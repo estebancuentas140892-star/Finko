@@ -1,6 +1,6 @@
 # ADR 206 - Lo de hoy en tarjetas (Día a día, teléfono)
 
-**Estado:** Aceptada y aplicada el 2026-11-27 (GAS.19).
+**Estado:** Revertida (2026-11-28, GAS.19r). Esteban pidió deshacer el cambio y dejar Día a día como estaba; el código regresó al estado de GAS.18 ([ADR 205](205-dia-a-dia-sin-filtro-y-el-ojo-junto-a-la-lupa.md)) y lo de hoy vuelve a la fila de SIT.2a. Antes: Aceptada y aplicada el 2026-11-27 (GAS.19).
 **Fecha:** 2026-11-27
 **Autores:** el pedido de Esteban ("apliquemos este cambio en el apartado específico que es hoy de día a día en la sección gastos"), con la propuesta `Propuestas Cambios de Diseño SVG/Gastos de hoy en Nequi.svg` (fuera del repo); Claude Opus 5.5 (implementación)
 **Relación:** **Cambia**, solo para el grupo "Hoy" de Día a día bajo 1024 px, el [ADR 203](203-lo-esencial-en-la-fila-el-resto-en-la-factura.md) D2 (la cifra arriba a la derecha, junto al primer renglón del nombre, que viene del [ADR 202](202-cada-dato-en-su-sitio.md) D1) y la regla de MV2.1 ([ADR 098](098-finko-movil-2-primera-entrega.md)) de juntar las filas de un día en una sola superficie con separadores. Los demás días, Movimientos ([ADR 204](204-movimientos-con-la-fila-de-dia-a-dia.md)) y escritorio no cambian.

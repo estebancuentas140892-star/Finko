@@ -1,6 +1,6 @@
 # Changelog - Finko Claude
 
-> Revisado: 2026-11-27.
+> Revisado: 2026-11-28.
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/).
 Versiones en [Semantic Versioning](https://semver.org/lang/es/).
@@ -11,6 +11,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 ---
 
 ## Mes corriente (2026-11)
+
+### revert(gastos): GAS.19r, lo de hoy vuelve a como estaba · 2026-11-28
+
+[ADR 206](DECISIONS/206-lo-de-hoy-en-tarjetas.md) pasa a Revertida. Ficha: [`contexto/gastos.md`](contexto/gastos.md). SW v872.
+
+- Esteban pidió deshacer GAS.19 y dejar Día a día como estaba. `gastos/view.js`, `identidad.css` y sus pruebas quedan idénticos a GAS.18: lo de hoy vuelve a la fila de SIT.2a (cifra arriba a la derecha, una superficie con separadores) y el total del día, sin pastilla.
+- De paso, dos pruebas unitarias que fallaban del 28 en adelante por la fecha (no por la app) se saltan esos días, como las demás que dependen del día: la fila de "Lo que tienes que pagar" con "mañana" y el fijo pagado frente a una deuda del 28.
+- Unitarias 6585/6585, E2E 667/667, 1 saltada por la fecha (2 intermitentes por tiempo, verdes al repetir: Distribuir sobre Inicio y deshacer un pago de dos cuentas).
 
 ### feat(gastos): GAS.19, lo de hoy en tarjetas · 2026-11-27
 

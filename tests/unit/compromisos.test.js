@@ -3626,6 +3626,8 @@ describe('Lo que tienes que pagar (escritorio) - anatomía de fila con teja', ()
   // AH.1d (ADR 150 D6): la teja de 36, el nombre, el estado en su propia
   // columna y el monto; sin badge ni flecha.
   it('la fila es teja, nombre, estado y monto, sin badge', () => {
+    // Del 28 en adelante DIA_MANANA vuelve al 1, que ya pasó: no es "mañana".
+    if (DIA_HOY >= 28) return;
     S.compromisos = [compromisoBase({ descripcion: 'Netflix', diaPago: DIA_MANANA })];
     renderPanelVencidos();
     const fila = document.querySelector('#panel-vencidos .prioridades-card__item--fila');
