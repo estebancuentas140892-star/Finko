@@ -46,6 +46,8 @@ import {
   nombreDeudaEntidad,
   htmlFacturaQuienDeuda,
   inicialesNombre,
+  fechaLargaDeuda,
+  htmlConfirmaPagoDeuda,
   renderFormAbono,
   renderFormAvance,
   renderFormGastoFijo,
@@ -71,7 +73,10 @@ import {
   filtroDeLente,
   lentePorPagar,
   setGrupoDeudas,
+  tipoDeLaPuertaVisible,
 } from './view.js';
+import { montarCalendario } from '../../ui/calendario-finko.js';
+import { sincronizarBotonCentral } from '../../ui/shell.js';
 import { renderResumenExtra, renderComparativaRenegociacion, renderComparativaConsolidacion } from './views/estrategia-impacto.js';
 import { htmlDetalleCompromiso } from './views/detalle.js';
 import { montoDeLaHoja } from './views/lista.js';
@@ -415,11 +420,25 @@ function _prellenarDatosPago(form, dp) {
   if (radio) radio.checked = true;
 }
 
+/**
+ * DEU.1a (ADR 207 D2): la hoja dice qué deuda es ("Deuda con una entidad",
+ * "Deuda con una persona"), con la teja de su tipo. `titulo` la reemplaza
+ * donde todavía no se sabe o es otra cosa (editar, la tarjeta).
+ * @param {HTMLElement} overlay
+ * @param {'deuda-entidad'|'deuda-personal'} tipo
+ * @param {string|null} [titulo]
+ */
+function _rotularHojaDeuda(overlay, tipo, titulo = null) {
+  const t = overlay.querySelector('.modal__title');
+  if (t) t.textContent = titulo ?? (tipo === 'deuda-personal' ? 'Deuda con una persona' : 'Deuda con una entidad');
+  overlay.querySelector('.modal__teja use')?.setAttribute('href', tipo === 'deuda-personal' ? '#i-personales' : '#i-deudas');
+}
+
 function _nuevoCompromiso() {
   const overlay = document.getElementById('modal-compromiso');
   if (!overlay) return;
-  const titulo = overlay.querySelector('.modal__title');
-  if (titulo) titulo.textContent = 'Nueva deuda';
+  // Sin pista del tipo, la hoja pregunta "¿Con quién es?" y se llama como siempre.
+  _rotularHojaDeuda(overlay, 'deuda-entidad', 'Nueva deuda');
   delete overlay.dataset.desde;
   // FORM.1b: arranca directo en el form (Entidad por defecto); el segmented
   // inline reemplaza el chooser de dos pasos.
@@ -494,8 +513,7 @@ function _editarCompromiso(el) {
   const overlay = document.getElementById('modal-compromiso');
   if (!overlay) return;
 
-  const titulo = overlay.querySelector('.modal__title');
-  if (titulo) titulo.textContent = 'Editar deuda';
+  _rotularHojaDeuda(overlay, comp.tipo, 'Editar deuda');
 
   _mostrarFormDeuda(overlay, comp.tipo, comp);
 
@@ -506,13 +524,15 @@ function _editarCompromiso(el) {
 }
 
 /**
- * GAS.15b (ADR 191): lo que la página 7 del lienzo mantiene al día mientras
- * se responde. Con una entidad: el nombre sale del tipo de crédito y la
- * entidad ("Libre inversión Davivienda") mientras no se haya escrito otro,
- * "Otra" pide su nombre, y la cuota con su día va en una fila. Con una
- * persona: sus iniciales, "Cómo pagas" (abre lo de la opción elegida y
- * escribe la cuota, el día y la fecha de siempre) y "Te cobra interés".
- * En los dos, lo elegido de cada paso y la cabecera de la factura.
+ * GAS.15b (ADR 191) y DEU.1 (ADR 207): lo que el formulario de deuda mantiene
+ * al día mientras se responde. Con una entidad: el nombre sale del tipo de
+ * crédito y la entidad ("Libre inversión Davivienda") mientras no se haya
+ * escrito otro; escribir en "Otra" la elige; las ayudas de Cuánto y Cuota
+ * nombran la entidad, y una línea confirma la cuota y el día. Con una
+ * persona: sus iniciales, la pregunta de Cuánto con su nombre, "Cómo pagas"
+ * (abre lo de la forma elegida y escribe la cuota, el día o la fecha de
+ * siempre) con su línea, "Te cobra interés" y la fecha del préstamo. En los
+ * dos, lo elegido de cada paso y la cabecera de la factura.
  * @param {HTMLElement} body - contenedor del form ya inyectado.
  */
 function _wireDeudaLienzo(body) {
@@ -520,31 +540,59 @@ function _wireDeudaLienzo(body) {
   if (!form) return;
   const tipo = form.querySelector('input[name="tipo"]')?.value;
   const quien = form.querySelector('#comp-factura-quien');
+  const saldo = form.querySelector('#grupo-comp-saldo');
   const decir = (sel, t) => { const el = form.querySelector(sel); if (el) el.textContent = t; };
   const marcada = (name) => form.querySelector(`input[name="${name}"]:checked`)?.value ?? '';
   const diaTxt = (d) => (d >= 31 ? 'el último día de cada mes' : `el ${d} de cada mes`);
+  const confirmar = (sel, html) => {
+    const p = form.querySelector(sel);
+    if (!p) return;
+    p.querySelector('[data-confirma-txt]').innerHTML = html;
+    p.hidden = !html;
+  };
 
   if (tipo === 'deuda-entidad') {
     const desc = form.querySelector('#comp-descripcion');
     const otra = form.querySelector('#comp-entidad-otra');
-    const grupoOtra = form.querySelector('#grupo-comp-entidad-otra');
+    const otraRadio = form.querySelector('#comp-entidad-otra-radio');
+    const otraTeja = form.querySelector('#comp-entidad-otra-teja');
+    const masTeja = otraTeja?.innerHTML ?? '';
+    const bloqueCuota = form.querySelector('#grupo-comp-cuota');
     const cuota = form.querySelector('#comp-cuota');
     const dia = form.querySelector('#comp-dia');
+    // DEU.1a (ADR 207 D3): escribir en "Otra" la elige; borrarla la suelta.
+    otra?.addEventListener('input', () => {
+      const lleno = Boolean(otra.value.trim());
+      if (lleno === Boolean(otraRadio?.checked) || !otraRadio) return;
+      if (lleno) form.querySelectorAll('input[name="entidad"]').forEach(r => { r.checked = r === otraRadio; });
+      else otraRadio.checked = false;
+      otraRadio.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    otraRadio?.addEventListener('change', () => { if (otraRadio.checked && !otra?.value.trim()) otra?.focus(); });
     const pintar = (e) => {
       const cat = marcada('categoria');
       const ent = marcada('entidad');
       const esOtra = ent === 'otra';
-      if (grupoOtra) grupoOtra.hidden = !esOtra;
       if (otra) otra.required = esOtra;
       const nombreEnt = esOtra ? (otra?.value.trim() ?? '') : ent;
+      if (otraTeja) {
+        const ini = esOtra ? inicialesNombre(nombreEnt) : '';
+        if (ini) otraTeja.textContent = ini;
+        else if (otraTeja.innerHTML !== masTeja) otraTeja.innerHTML = masTeja;
+      }
       // Cambiar el crédito o la entidad vuelve a nombrar la deuda.
       if (e?.target && desc && (e.target.name === 'categoria' || e.target.name === 'entidad' || e.target === otra)) desc.dataset.auto = '';
       if (desc && 'auto' in desc.dataset) desc.value = nombreEnt ? nombreDeudaEntidad(cat, nombreEnt) : '';
-      decir('#comp-credito-elegido', ENTIDADES_DEUDA.find(([id]) => id === ent)?.[1] ?? nombreEnt);
+      const corto = ENTIDADES_DEUDA.find(([id]) => id === ent)?.[1] ?? nombreEnt;
+      decir('#comp-credito-elegido', corto);
+      // DEU.1a (ADR 207 D4 y D5): las ayudas nombran la entidad.
+      if (saldo) saldo.dataset.ayuda = corto ? `Lo que te falta pagarle a ${corto}, no lo que te prestaron.` : 'Lo que te falta pagar, no lo que te prestaron.';
+      if (bloqueCuota) bloqueCuota.dataset.ayuda = corto ? `Está en tu extracto o en la app de ${corto}.` : 'Está en tu extracto o en la app de tu banco.';
       const c = desdeMiles(cuota?.value) ?? 0;
       const d = Number(dia?.value);
       decir('#comp-cuota-elegido', c > 0 ? f(c) : '');
-      decir('#comp-cuota-resumen', c > 0 ? `${f(c)}${d ? ` · ${diaTxt(d)}` : ''}` : '');
+      decir('#comp-cuota-resumen', c > 0 ? `${f(c)}${d ? ` ${diaTxt(d)}` : ''}` : '');
+      confirmar('#comp-cuota-confirma', htmlConfirmaPagoDeuda({ cuota: c, dia: d }));
       if (quien) quien.innerHTML = htmlFacturaQuienDeuda({ tipo, categoria: cat || null, entidad: nombreEnt });
     };
     form.addEventListener('change', pintar);
@@ -558,66 +606,55 @@ function _wireDeudaLienzo(body) {
   const avatar = form.querySelector('#comp-quien-avatar');
   const cuota = form.querySelector('#comp-cuota');
   const dia = form.querySelector('#comp-dia');
-  const diaOtro = form.querySelector('#comp-dia-otro');
   const fechaUnica = form.querySelector('#comp-fecha-unica');
   const fechaInicio = form.querySelector('#comp-fecha-inicio');
   const frecuencia = form.querySelector('#comp-frecuencia');
   const cobra = form.querySelector('#comp-cobra-interes');
+  const ayudaInteres = form.querySelector('#comp-cobra-interes-ayuda');
   const tasa = form.querySelector('#comp-tasa');
+  const prestamo = form.querySelector('#comp-fecha-prestamo');
   const pintar = () => {
     if (avatar) avatar.textContent = inicialesNombre(nombre?.value) || '';
-    decir('#comp-quien-elegido', nombre?.value.trim() ?? '');
+    const n = nombre?.value.trim() ?? '';
+    decir('#comp-quien-elegido', n);
+    // DEU.1c (ADR 207 D8): la pregunta de Cuánto lo nombra.
+    if (saldo) saldo.dataset.pregunta = n ? `¿Cuánto le debes a ${n}?` : '¿Cuánto le debes?';
     const forma = marcada('formaPago');
-    for (const op of form.querySelectorAll('.deuda-forma')) {
-      const on = op.dataset.forma === forma;
-      op.classList.toggle('deuda-forma--on', on);
-      const mas = op.querySelector('[data-forma-mas]');
-      if (mas) mas.hidden = !on;
-    }
-    const otroOn = form.querySelector('[data-dia-rapido="otro"]')?.getAttribute('aria-pressed') === 'true';
-    const cajaOtro = diaOtro?.closest('.deuda-dia-otro');
-    if (cajaOtro) cajaOtro.hidden = !(forma === 'cuota' && otroOn);
+    for (const mas of form.querySelectorAll('[data-forma-mas]')) mas.hidden = mas.dataset.formaMas !== forma;
     if (cuota) cuota.required = forma === 'cuota';
     if (dia) dia.required = forma === 'cuota';
     if (fechaUnica) fechaUnica.required = forma === 'fecha';
-    if (forma === 'cuota') {
-      if (otroOn && diaOtro) dia.value = diaOtro.value;
-      if (fechaInicio) fechaInicio.value = '';
-      if (frecuencia?.value === 'Única vez') frecuencia.value = 'Mensual';
-    } else if (forma === 'fecha') {
-      if (fechaInicio) fechaInicio.value = fechaUnica?.value ?? '';
-      if (dia) dia.value = fechaUnica?.value ? String(Number(fechaUnica.value.slice(8, 10))) : '';
-      if (frecuencia) frecuencia.value = 'Única vez';
-    } else if (forma === 'cuando') {
-      if (dia) dia.value = '';
-      if (fechaInicio) fechaInicio.value = '';
-      if (frecuencia?.value === 'Única vez') frecuencia.value = 'Mensual';
+    // La cuota, el día y la fecha de siempre; `datosDeFormaPago` deja el
+    // resto como lo pide cada forma al guardar.
+    if (fechaInicio) fechaInicio.value = forma === 'fecha' ? (fechaUnica?.value ?? '') : '';
+    if (frecuencia) {
+      if (forma === 'fecha') frecuencia.value = 'Única vez';
+      else if (frecuencia.value === 'Única vez') frecuencia.value = 'Mensual';
     }
     const c = desdeMiles(cuota?.value) ?? 0;
     const d = Number(dia?.value);
-    const leGa = forma === 'cuota' ? (c > 0 ? `${f(c)}${d ? ` · ${diaTxt(d)}` : ''}` : '')
-      : forma === 'fecha' ? (fechaUnica?.value ? `Todo el ${fechaLegible(fechaUnica.value)}` : '')
+    const leGa = forma === 'cuota' ? (c > 0 ? `${f(c)}${d ? ` ${diaTxt(d)}` : ''}` : '')
+      : forma === 'fecha' ? (fechaUnica?.value ? `Todo el ${fechaLargaDeuda(fechaUnica.value, { conDia: true })}` : '')
         : forma === 'cuando' ? 'Cuando pueda' : '';
     decir('#comp-como-resumen', leGa);
-    decir('#comp-como-elegido', { cuota: 'Cada mes', fecha: 'Una fecha', cuando: 'Cuando pueda' }[forma] ?? '');
+    decir('#comp-como-elegido', { cuota: 'Cada mes', fecha: 'En una fecha', cuando: 'Cuando pueda' }[forma] ?? '');
+    confirmar('#comp-como-confirma', forma ? htmlConfirmaPagoDeuda({ le: true, forma, cuota: c, dia: d, fecha: fechaUnica?.value }) : '');
     const grupoTasa = form.querySelector('#grupo-comp-tasa-valor');
     if (grupoTasa && cobra) grupoTasa.hidden = !cobra.checked;
     if (cobra && !cobra.checked && tasa) tasa.value = '';
+    // DEU.1c (ADR 207 D10): lo que suelen cobrar los prestamistas, solo a quien eligió Prestamista.
+    if (ayudaInteres) ayudaInteres.hidden = marcada('categoria') !== 'Prestamista particular';
+    decir('#comp-prestamo-resumen', fechaLargaDeuda(prestamo?.value, { hoyPrimero: true }));
     if (quien) quien.innerHTML = htmlFacturaQuienDeuda({ tipo, categoria: marcada('categoria') || null, nombre: nombre?.value });
   };
-  form.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-dia-rapido]');
-    if (!b) return;
-    form.querySelectorAll('[data-dia-rapido]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    if (b.dataset.diaRapido === 'otro') {
-      if (dia) dia.value = diaOtro?.value ?? '';
-      pintar();
-      diaOtro?.focus();
-      return;
-    }
-    if (dia) dia.value = b.dataset.diaRapido;
-    if (diaOtro) diaOtro.value = '';
-    pintar();
+  // DEU.1c (ADR 207 D9): la fecha única, en el calendario de Finko a la vista.
+  montarCalendario(form.querySelector('#comp-calendario'), {
+    valor: fechaUnica?.value ?? '',
+    alElegir: (iso) => {
+      if (!fechaUnica) return;
+      fechaUnica.value = iso;
+      fechaUnica.dispatchEvent(new Event('input', { bubbles: true }));
+    },
   });
   form.addEventListener('change', pintar);
   form.addEventListener('input', pintar);
@@ -758,6 +795,7 @@ function _elegirTipoDeuda(el) {
   const overlay = document.getElementById('modal-compromiso');
   if (!overlay) return;
 
+  _rotularHojaDeuda(overlay, tipo);
   _mostrarFormDeuda(overlay, tipo);
 }
 
@@ -778,7 +816,14 @@ function _elegirTipoNuevo() {
   // ADR 179 D1: la pestaña (Fijos o Deudas) también es pista, como el chip.
   const filtro = filtroDeLente() ?? getFiltroPorPagar();
   if (filtro === 'fijo')  { _nuevoGastoFijo(); return; }
-  if (filtro === 'deuda') { _nuevoCompromiso(); return; }
+  if (filtro === 'deuda') {
+    // DEU.1a (ADR 207 D1): en el teléfono, la puerta que se ve ya dice el
+    // tipo; sin deudas (o en escritorio) no hay puerta y se pregunta.
+    const tipo = tipoDeLaPuertaVisible();
+    if (tipo) _elegirTipoNuevoIr({ dataset: { tipo } });
+    else _nuevoCompromiso();
+    return;
+  }
   const overlay = document.getElementById('modal-compromiso-tipo');
   if (overlay) abrirModal(overlay);
 }
@@ -798,8 +843,7 @@ function _elegirTipoNuevoIr(el) {
     const tarjeta = el.dataset.desde === 'cuentas' && el.dataset.categoria === 'Tarjeta de crédito';
     if (tarjeta) destino.dataset.desde = 'cuentas';
     else delete destino.dataset.desde;
-    const titulo = destino.querySelector('.modal__title');
-    if (titulo) titulo.textContent = tarjeta ? 'Nueva tarjeta de crédito' : 'Nueva deuda';
+    _rotularHojaDeuda(destino, tipo, tarjeta ? 'Nueva tarjeta de crédito' : null);
     // GAS.15b (ADR 191): el tipo ya se eligió; no se vuelve a preguntar.
     _mostrarFormDeuda(destino, tipo, null, { conTipo: true });
     const categoria = el.dataset.categoria;
@@ -2494,6 +2538,8 @@ export function initCompromisos() {
   registrarAccion('deudas-grupo', (el) => {
     setGrupoDeudas(el?.dataset?.grupo);
     _renderTodo();
+    // DEU.1a (ADR 207 D1): Registrar abre la deuda de la puerta nueva.
+    sincronizarBotonCentral();
   });
 
   // Ficha 05 (ADR 069): "Por pagar" es la única entrada para crear un

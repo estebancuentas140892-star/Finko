@@ -252,7 +252,7 @@ test.describe('pestañas, tejas, días y cifras (TEL.1b, ADR 199 D1, D5, D6, D8,
     expect(tarjeta.fs).toBeGreaterThanOrEqual(28);
   });
 
-  test('a 360: entidades en columnas de su palabra más larga y días de 44 (D6, D8)', async ({ page }) => {
+  test('a 360: entidades en columnas de su palabra más larga y días de 44 (D6, D8; ADR 207 D3)', async ({ page }) => {
     test.setTimeout(60_000);
     await page.setViewportSize({ width: 360, height: 780 });
     await sembrar(page, ESTADO);
@@ -280,7 +280,8 @@ test.describe('pestañas, tejas, días y cifras (TEL.1b, ADR 199 D1, D5, D6, D8,
       return { columnas: new Set(ops.map(o => Math.round(o.getBoundingClientRect().left))).size, malos };
     });
     expect(tejas.malos).toEqual([]);
-    expect(tejas.columnas).toBe(3);
+    // DEU.1a (ADR 207 D3): cuatro columnas también a 360, con los nombres a 11 px.
+    expect(tejas.columnas).toBe(4);
 
     await form.locator('.chip-cat', { hasText: 'Libre inversión' }).click();
     await form.locator('.deuda-entidad__op', { hasText: 'Bancolombia' }).click();

@@ -2481,6 +2481,17 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
   font-weight: var(--fk-font-bold);
   color: var(--fk-text-secondary);
 }
+/* DEU.1 (ADR 207): en el teléfono la pregunta grande ya lo dice; el rótulo
+   se queda para el lector de pantalla. En escritorio, sin el armazón, se ve. */
+#form-compromiso.form-preguntas .deuda-k-escritorio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 /* "¿Con quién es?": dos tarjetas grandes y la salida a Mis cuentas. */
 .deuda-con { display: flex; flex-direction: column; gap: var(--fk-space-3); }
@@ -2546,15 +2557,17 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
 .deuda-con__tarjeta b { color: var(--fk-text-primary); }
 .deuda-con__tarjeta .icon { flex: none; width: 18px; height: 18px; }
 
-/* Crédito: el tipo y la entidad en una pantalla. */
-.deuda-credito { display: flex; flex-direction: column; gap: var(--fk-space-4); }
+/* Entidad (DEU.1a, ADR 207 D3): los logos, "Otra" escrita y el tipo de
+   crédito debajo, en una pantalla que cabe sin desplazar a 393 x 873. */
+.deuda-credito { display: flex; flex-direction: column; gap: var(--fk-space-5); }
 .deuda-credito > .form-group { margin: 0; }
-/* TEL.1b (ADR 199 D6): columnas de al menos 4,5 rem y de la palabra más
-   larga más 3 px ("Bancolombia", 77,4): 3 hasta 375 y 4 desde 393. */
+/* TEL.1b (ADR 199 D6): columnas de la palabra más larga más 3 px
+   ("Bancolombia"), como mínimo 4 rem: cuatro desde 360 (ADR 207 D3). */
 .deuda-entidad {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(max(4.5rem, var(--palabra-larga, 4.5rem)), 100%), 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(max(4rem, var(--palabra-larga, 4rem)), 100%), 1fr));
+  column-gap: 6px;
+  row-gap: 12px;
 }
 @media (max-width: 359.98px) {
   .deuda-entidad,
@@ -2565,20 +2578,94 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
 .deuda-entidad__teja {
   display: grid;
   place-items: center;
-  width: 54px;
-  height: 54px;
+  width: 48px;
+  height: 48px;
   overflow: hidden;
   border-radius: 16px;
   box-shadow: 0 0 0 1px var(--fk-border-subtle);
 }
 .deuda-entidad__teja > .bank-avatar { width: 100%; height: 100%; border-radius: inherit; }
-.deuda-entidad__teja--otra { border: 1.5px dashed var(--fk-border-strong); box-shadow: none; color: var(--fk-text-secondary); }
-.deuda-entidad__teja--otra .icon { width: 22px; height: 22px; }
 .deuda-entidad__n { max-width: 100%; font-size: var(--fk-text-xs); font-weight: var(--fk-font-semibold); line-height: 1.2; color: var(--fk-text-secondary); text-align: center; overflow-wrap: normal; }
 .deuda-entidad__radio:checked + .deuda-entidad__teja { box-shadow: 0 0 0 2px var(--fk-bg-surface), 0 0 0 4px var(--fk-section-accent); }
 .deuda-entidad__radio:checked ~ .deuda-entidad__n { color: var(--fk-text-primary); font-weight: var(--fk-font-bold); }
 .deuda-entidad__radio:focus-visible + .deuda-entidad__teja { outline: 2px solid var(--fk-border-focus); outline-offset: 4px; }
-.deuda-entidad__nombre { margin: var(--fk-space-3) 0 0; }
+/* "Otra": un campo siempre a la vista; escribir la elige (su radio va
+   oculto adentro) y la teja pasa del "+" a las iniciales. */
+.deuda-entidad__otra {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  margin-top: var(--fk-space-4);
+  padding: 0 14px 0 10px;
+  border: 1.5px solid var(--fk-border-default);
+  border-radius: 16px;
+  background: var(--fk-bg-elevated);
+}
+.deuda-entidad__otra:focus-within,
+.deuda-entidad__otra:has(.deuda-entidad__radio:checked) { border-color: var(--fk-section-accent); }
+.deuda-entidad__otra-teja {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1.5px dashed var(--fk-border-strong);
+  border-radius: 9px;
+  color: var(--fk-text-secondary);
+  font-family: var(--fk-font-display);
+  font-size: 0.75rem;
+  font-weight: var(--fk-font-extrabold);
+}
+.deuda-entidad__otra-teja .icon { width: 16px; height: 16px; }
+.deuda-entidad__otra:has(.deuda-entidad__radio:checked) .deuda-entidad__otra-teja {
+  border: 0;
+  background: color-mix(in srgb, var(--fk-section-accent) 22%, transparent);
+  color: var(--fk-section-accent);
+}
+.deuda-entidad__otra-in {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--fk-text-primary);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: var(--fk-font-semibold);
+  outline: none;
+}
+.deuda-entidad__otra-in::placeholder { color: var(--fk-text-secondary); font-weight: var(--fk-font-regular); }
+.deuda-entidad__otra-ok { display: none; flex: none; width: 20px; height: 20px; color: var(--fk-section-accent); }
+.deuda-entidad__otra:has(.deuda-entidad__radio:checked) .deuda-entidad__otra-ok { display: block; }
+.deuda-entidad__otra:has(.deuda-entidad__radio:focus-visible) { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }
+/* La tarjeta se agrega en Mis cuentas: un renglón con su enlace. */
+.deuda-sin-tarjeta {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: var(--fk-space-3) 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--fk-text-secondary);
+}
+.deuda-sin-tarjeta > .icon { flex: none; width: 16px; height: 16px; margin-top: 1px; }
+.deuda-sin-tarjeta .link { min-height: 0; padding: 0; font-size: inherit; }
+
+/* La línea que confirma la cuota o la fecha (ADR 207 D5 y D9). */
+.deuda-confirma {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--fk-text-secondary);
+}
+.deuda-confirma[hidden] { display: none; }
+.deuda-confirma > .icon { flex: none; width: 18px; height: 18px; margin-top: 1px; }
+.deuda-confirma b { color: var(--fk-text-primary); font-weight: var(--fk-font-bold); }
 
 /* El dinero de la cuota, con el teclado del teléfono. */
 .deuda-cuota { display: flex; flex-direction: column; gap: var(--fk-space-3); }
@@ -2643,55 +2730,27 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
 .deuda-quien__avatar:empty { display: none; }
 .deuda-quien__in { flex: 1; min-width: 0; border: 0; background: none; color: var(--fk-text-primary); font: inherit; font-size: 1.0625rem; font-weight: var(--fk-font-semibold); outline: none; }
 
-/* Cómo pagas: tres tarjetas; la elegida abre lo suyo. */
-.deuda-como { display: flex; flex-direction: column; gap: 10px; }
-.deuda-forma {
-  border: 1px solid var(--fk-border-subtle);
-  border-radius: 18px;
+/* Cómo pagas (DEU.1c, ADR 207 D9): las tres formas en una línea y debajo lo
+   de la elegida, sin cajas dentro de cajas. */
+.deuda-como { display: flex; flex-direction: column; gap: var(--fk-space-4); }
+/* Cada opción ocupa lo que dice: así "Cuando pueda" no se parte desde 360. */
+.deuda-seg {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--fk-radius-full);
   background: var(--fk-bg-elevated);
 }
-.deuda-forma--on {
-  border: 1.5px solid color-mix(in srgb, var(--fk-section-accent) 60%, transparent);
-  background: transparent;
-}
-.deuda-forma__op { position: relative; display: flex; align-items: center; gap: 12px; padding: 14px; cursor: pointer; }
-.deuda-forma__radio { position: absolute; opacity: 0; pointer-events: none; }
-.deuda-forma__punto {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  box-sizing: border-box;
-  border: 2px solid var(--fk-border-strong);
-  border-radius: var(--fk-radius-full);
-}
-.deuda-forma__radio:checked + .deuda-forma__punto { border-color: var(--fk-section-accent); }
-.deuda-forma__radio:checked + .deuda-forma__punto::after { content: ''; width: 10px; height: 10px; border-radius: var(--fk-radius-full); background: var(--fk-section-accent); }
-.deuda-forma__radio:focus-visible + .deuda-forma__punto { outline: 2px solid var(--fk-border-focus); outline-offset: 3px; }
-.deuda-forma__txt { display: flex; flex-direction: column; gap: 2px; }
-.deuda-forma__t { font-size: 0.9375rem; font-weight: var(--fk-font-bold); color: var(--fk-text-primary); }
-.deuda-forma__s { font-size: 0.8125rem; color: var(--fk-text-secondary); }
-.deuda-forma__mas { display: flex; flex-direction: column; gap: 10px; padding: 0 14px 14px 48px; }
+.deuda-seg__op { position: relative; display: grid; flex: 1 1 auto; place-items: center; min-height: 44px; padding: 0 8px; border-radius: var(--fk-radius-full); cursor: pointer; }
+.deuda-seg__radio { position: absolute; opacity: 0; pointer-events: none; }
+.deuda-seg__t { font-size: 0.875rem; font-weight: var(--fk-font-semibold); line-height: 1.2; color: var(--fk-text-secondary); text-align: center; }
+.deuda-seg__op:has(.deuda-seg__radio:checked) { background: var(--fk-bg-surface); box-shadow: 0 1px 2px color-mix(in srgb, var(--fk-text-primary) 12%, transparent); }
+.deuda-seg__op:has(.deuda-seg__radio:checked) .deuda-seg__t { color: var(--fk-text-primary); font-weight: var(--fk-font-bold); }
+.deuda-seg__op:has(.deuda-seg__radio:focus-visible) { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }
+.deuda-forma__mas { display: flex; flex-direction: column; gap: var(--fk-space-3); }
 .deuda-forma__mas[hidden] { display: none; }
 .deuda-forma__mas > .form-group { margin: 0; }
-.deuda-dias { display: flex; flex-wrap: wrap; gap: 6px; }
-.deuda-dia {
-  min-width: 40px;
-  min-height: 40px;
-  padding: 0 10px;
-  border: 0;
-  border-radius: 12px;
-  background: var(--fk-bg-surface);
-  color: var(--fk-text-primary);
-  font: inherit;
-  font-family: var(--fk-font-display);
-  font-weight: var(--fk-font-bold);
-  cursor: pointer;
-}
-.deuda-dia[aria-pressed="true"] { background: var(--fk-section-accent); color: var(--fk-hero-tinta); }
-.deuda-dia:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }
-.deuda-dia-otro[hidden] { display: none; }
+.deuda-forma__mas > .deuda-paso__k { margin: var(--fk-space-1) 0 0; }
 
 /* La factura con su teja: el nombre a la izquierda y la cifra a la derecha. */
 .factura__quien { display: flex; align-items: center; gap: 12px; padding: 12px 0; }
@@ -2747,11 +2806,23 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
 .deuda-chips .chip-cat:has(.chip-cat__radio:focus-visible) { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }
 /* "¿Con quién es?" va antes de los pasos: sin su barra. */
 #form-compromiso.form-preguntas[data-pregunta-actual="tipo"] .preguntas__cab > .etapas { display: none; }
-/* A 360 los seis días de la deuda con una persona caben en una fila. */
-@media (max-width: 370px) {
-  .deuda-forma__mas { padding-left: 14px; }
-  .deuda-dias { gap: 4px; }
-  .deuda-dia { min-width: 38px; padding: 0 8px; }
+/* La ayuda de un opcional de la factura, bajo su rótulo (ADR 207 D6). */
+.recibo__hint { display: block; font-size: 0.75rem; line-height: 1.3; color: var(--fk-factura-tinta-2); }
+/* A 360 (ADR 207 D3 y D9), como el lienzo: las cuatro columnas de logos
+   caben con los nombres a 11 px y las tejas de 44, y las tres formas de
+   pagar van en un renglón. */
+@media (max-width: 379.98px) {
+  .deuda-credito { gap: var(--fk-space-3); }
+  .deuda-entidad { row-gap: 8px; }
+  .deuda-entidad__teja { width: 42px; height: 42px; border-radius: 13px; }
+  .deuda-entidad__n { font-size: 0.6875rem; }
+  .deuda-entidad__otra { min-height: 48px; margin-top: var(--fk-space-3); }
+  .deuda-sin-tarjeta { margin-top: var(--fk-space-2); font-size: 0.75rem; }
+  .deuda-credito .deuda-paso__k { margin-bottom: 6px; }
+  .deuda-credito .deuda-chips { gap: 6px; }
+  .deuda-credito .deuda-chips .chip-cat { min-height: 38px; }
+  .deuda-seg__op { padding: 0 4px; }
+  .deuda-seg__t { font-size: 0.8125rem; }
 }
 
 /* ════════════════════════════════════════════════════════════

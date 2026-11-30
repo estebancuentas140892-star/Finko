@@ -1597,9 +1597,10 @@ test.describe('FORM.2e - Nueva deuda por preguntas (ADR 142 D5)', () => {
     await expect(form.locator('.preguntas__cab .etapas')).toBeHidden();
     await expect(form.locator('.deuda-con__tarjeta')).toContainText('Se agrega en Mis cuentas');
     await form.locator('[data-tipo="deuda-entidad"]').click();
-    // Crédito: el tipo y la entidad en una pantalla, sin título grande.
-    await expect(form.locator('.preguntas__cab .etapa')).toHaveText(['Crédito', 'Cuánto', 'Cuota', 'Revisar']);
-    await expect(titulo).toHaveText('¿Qué crédito es?');
+    // DEU.1a (ADR 207 D2 y D3): la hoja dice el tipo; Entidad, con su pregunta grande.
+    await expect(page.locator('#modal-compromiso .modal__title')).toHaveText('Deuda con una entidad');
+    await expect(form.locator('.preguntas__cab .etapa')).toHaveText(['Entidad', 'Cuánto', 'Cuota', 'Revisar']);
+    await expect(titulo).toHaveText('¿Con qué entidad es?');
     // GAS.9d (ADR 183 D4): desde Deudas no se crea una tarjeta: dice dónde.
     await expect(form.locator('.chip-cat', { hasText: 'Tarjeta de crédito' })).toHaveCount(0);
     await expect(form.locator('.deuda-sin-tarjeta [data-action="tc-agregar"]')).toHaveText('Agrégala en Mis cuentas');
@@ -1607,14 +1608,20 @@ test.describe('FORM.2e - Nueva deuda por preguntas (ADR 142 D5)', () => {
     await form.locator('.deuda-entidad__op', { hasText: 'Davivienda' }).click();
     await form.locator('[data-preguntas-seguir]').click();
     await expect(titulo).toHaveText('¿Cuánto debes hoy?');
+    // DEU.1a (ADR 207 D4): la ayuda nombra la entidad.
+    await expect(form.locator('[data-preguntas-s]')).toHaveText('Lo que te falta pagarle a Davivienda, no lo que te prestaron.');
     // El paso hecho dice lo elegido.
     await expect(form.locator('.preguntas__cab .etapa').first()).toHaveText('Davivienda');
     for (const t of ['3', '2', '0', '0', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
     await form.locator('[data-preguntas-seguir]').click();
     // Cuota: la cuota y el día en una pantalla, con el teclado del teléfono.
+    // DEU.1a (ADR 207 D5): su pregunta, su ayuda y una línea que confirma.
+    await expect(titulo).toHaveText('¿Cuánto pagas cada mes?');
+    await expect(form.locator('[data-preguntas-s]')).toHaveText('Está en tu extracto o en la app de Davivienda.');
     await expect(form.locator('[data-pregunta-on] [data-kp-zona]')).toHaveCount(0);
     await form.locator('#comp-cuota').fill('350000');
     await form.locator('[data-dia="28"]').first().click();
+    await expect(form.locator('#comp-cuota-confirma')).toHaveText('Pagas $350.000 el 28 de cada mes.');
     await form.locator('[data-preguntas-seguir]').click();
 
     await expect(titulo).toHaveText('Así queda tu deuda');
@@ -1624,7 +1631,7 @@ test.describe('FORM.2e - Nueva deuda por preguntas (ADR 142 D5)', () => {
     await expect(form.locator('.factura__quien .factura__quien-s')).toHaveText('Davivienda');
     await expect(form.locator('[data-resumen-monto]')).toHaveText('$3.200.000');
     await expect(form.locator('[data-resumen-que]')).toHaveText('debes hoy');
-    await expect(form.locator('[data-resumen-filas]')).toContainText('$350.000 · el 28 de cada mes');
+    await expect(form.locator('[data-resumen-filas]')).toContainText('$350.000 el 28 de cada mes');
     await form.locator('[data-resumen-notas] .recibo__fila', { hasText: 'Nota' }).click();
     await expect(titulo).toHaveText('Nota');
     await form.locator('#comp-nota').fill('Referencia 123');
@@ -1646,24 +1653,27 @@ test.describe('FORM.2e - Nueva deuda por preguntas (ADR 142 D5)', () => {
     await page.locator('.deudas-vacio [data-tipo="deuda-personal"]').click();
     const form = page.locator('#modal-compromiso[data-open] #form-compromiso');
     const titulo = form.locator('[data-preguntas-t]');
-    await expect(form.locator('.preguntas__cab .etapa')).toHaveText(['Quién', 'Cuánto', 'Cómo pagas', 'Revisar']);
+    await expect(form.locator('.preguntas__cab .etapa')).toHaveText(['Persona', 'Cuánto', 'Cómo pagas', 'Revisar']);
     await expect(titulo).toHaveText('¿A quién le debes?');
     await form.locator('#comp-descripcion').fill('Juan Diego');
     await expect(form.locator('#comp-quien-avatar')).toHaveText('JD');
     await form.locator('.chip-cat', { hasText: 'Familiar' }).click();
     await form.locator('[data-preguntas-seguir]').click();
+    // DEU.1c (ADR 207 D8): la pregunta de Cuánto lo nombra.
+    await expect(titulo).toHaveText('¿Cuánto le debes a Juan Diego?');
     for (const t of ['6', '0', '0', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
     await form.locator('[data-preguntas-seguir]').click();
-    await form.locator('.deuda-forma__op', { hasText: 'Una cuota cada mes' }).click();
+    // DEU.1c (ADR 207 D9): las tres formas en una línea y los 31 días.
+    await form.locator('.deuda-seg__op', { hasText: 'Cada mes' }).click();
     await form.locator('#comp-cuota').fill('100000');
-    await form.locator('[data-dia-rapido="10"]').click();
+    await form.locator('[data-pregunta-on] [data-dia="10"]').first().click();
     await form.locator('[data-preguntas-seguir]').click();
     await expect(titulo).toHaveText('Así queda tu deuda');
     await expect(form.locator('.preguntas__cab .etapa')).toHaveText(['Juan Diego', '$600.000', 'Cada mes', 'Revisar']);
     await expect(form.locator('.factura__quien')).toContainText('JD');
     await expect(form.locator('.factura__quien .factura__quien-s')).toHaveText('Familiar');
     await expect(form.locator('[data-resumen-que]')).toHaveText('le debes');
-    await expect(form.locator('[data-resumen-filas]')).toContainText('$100.000 · el 10 de cada mes');
+    await expect(form.locator('[data-resumen-filas]')).toContainText('$100.000 el 10 de cada mes');
     await form.locator('button[type="submit"]').click();
     await expect(page.locator('#modal-compromiso[data-open]')).toHaveCount(0);
     await expect.poll(async () => (await leerEstado(page)).compromisos?.at(-1)?.descripcion).toBe('Juan Diego');

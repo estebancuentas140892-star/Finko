@@ -12,6 +12,19 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-11)
 
+### feat(deudas): DEU.1, los formularios de deuda · 2026-11-30
+
+[ADR 207](DECISIONS/207-los-formularios-de-deuda.md), lienzo "Finko · Formularios de deuda"; cambia partes del [ADR 191](DECISIONS/191-las-deudas-del-lienzo.md). Ficha: [`contexto/deudas.md`](contexto/deudas.md). SW v873.
+
+- **Desde la pestaña, directo**: en Deudas del teléfono, Registrar y el "Agregar" abren el tipo de la puerta que se ve, y el botón central lo dice; sin deudas o en escritorio sigue "¿Con quién es?". La hoja se titula "Deuda con una entidad" o "Deuda con una persona", con su teja.
+- **Entidad**: el paso *Entidad* con "¿Con qué entidad es?", once logos en cuatro columnas ("Bogotá" y "Popular"), "Otra" escrita que se elige al escribir y el tipo de crédito debajo; cabe sin desplazar a 393 x 873. Cuánto y Cuota nombran la entidad, y la cuota tiene su pregunta y una línea que confirma ("Pagas $400.000 el 28 de cada mes.").
+- **Persona**: *Persona* con "¿Quién es para ti?", "¿Cuánto le debes a Juan Diego?" y tres formas de pagar en una línea, con los 31 días de la entidad o el calendario de Finko a la vista y su línea. En la factura, "Te prestó el" con la fecha entera ("Hoy, 30 de noviembre"), sin débito automático (salvo una guardada que ya lo tiene) y la ayuda de los prestamistas solo con Prestamista.
+- **Factura**: cada opcional lleva su ayuda en un renglón (`data-resumen-hint`); en la entidad la tasa va primero. "Para pagar" lleva la llave.
+- **Escritorio**: el mismo formulario sin el armazón; los rótulos que en el teléfono dice la pregunta grande se ven ahí (`deuda-k-escritorio`).
+- A 360 x 740 van cuatro columnas a 11 px; solo la pista de la tarjeta queda bajo "Continuar". `pnpm capturas` sigue los pasos nuevos (`deuda-entidad-1-entidad`, `deuda-persona-1-persona`).
+- De paso, cuatro E2E que dependen del día se saltan cuando su escenario no existe, como las unitarias de GAS.19r: dos de `cada-dato.test.js` (lunes y martes, el gasto de hace dos días cae en la semana anterior, plegada) y dos de `gastos-pestanas.test.js` (el último día del mes, el pago de "dentro de tres días" cae hoy). Fallaban igual en `main` el 30 de noviembre. `telefonos.test.js` pide cuatro columnas a 360.
+- Pruebas: unitarias de los pasos, la línea y la fecha; E2E nueva `formularios-deuda.test.js` y `movil-mv2.test.js` y `smoke.test.js` con los textos nuevos. Unitarias 6588/6588, E2E 666/666 con `--workers=2`, 7 saltadas por la fecha (1 intermitente de `nube.test.js`, verde al repetir).
+
 ### chore(herramientas): CAP.1, capturas del teléfono desde main · 2026-11-30
 
 Sin ADR: es una herramienta, la app no cambia. Sin ficha de contexto: no toca una sección.
@@ -427,24 +440,3 @@ Sin ADR: es una herramienta, la app no cambia. Sin ficha de contexto: no toca un
 - **Estados de pago:** lo vencido lleva la pastilla "Pagar" (no un círculo), en Fijos y en Deudas; lo pendiente, el círculo de contorno de 34 con el chulo gris, también lo de hoy o mañana; lo pagado, el círculo verde lleno y la fila al 62 %. La pastilla va al 12 % de rojo: al 18 % no llegaba a AA (ADR 123).
 - **Límites:** la fila pasada en rojo ya lo dice; sale la franja roja "pasó su límite". La ámbar del límite que va cerca se queda.
 - Pruebas: `bloque-gastos.test.js` (`partesDelMes`, la hoja), `compromisos.test.js` ("Pagar"), `presupuesto.test.js`, y en E2E el resumen que sigue abierto (`smoke.test.js`, `gastos-pestanas.test.js`). Unitarias 6470/6470, E2E 585/585.
-
-### feat(gastos): GAS.13d, cabecera con la lupa, insignias y el ojo junto a la cifra · 2026-11-21
-
-[ADR 188](DECISIONS/188-gastos-especificacion-integral.md) D4. Tablero "Gastos · Rediseño integral". Ficha: [`contexto/gastos.md`](contexto/gastos.md). SW v834.
-
-- **La fila del nombre vuelve** (cambia el ADR 185 D1): teja coral de 34 con el recibo, "Gastos" en 22/800 y la lupa de 44, la misma anatomía de Movimientos y Mis cuentas. La lupa es la única búsqueda de Gastos: sale de los filtros de Día a día y abre Movimientos con el apartado de la pestaña (Gastos, Gastos fijos o Deudas) y el mes a la vista.
-- **Pestañas:** riel con relleno 4, la activa en 700 con una marca de 16 x 3 en el color de su apartado (coral, índigo, frambuesa, amarillo). En vez del punto, una insignia roja con el número: pagos vencidos en Fijos, cuotas vencidas en Deudas, límites pasados en Límites. A 320 la letra baja a 12 y la insignia a 14 para que quepan.
-- **Tarjeta:** radio 24, el mes en pastilla de 28 al 14 % de blanco, la cifra de 38 y el ojo de 36 pegado a ella (en las cuatro). Con el ojo puesto salen la comparación, la barra y la leyenda. "Categorías" pasa a "Resumen", que abre la hoja de la pestaña.
-- **Un ojo por pestaña:** Fijos y Deudas guardan cada uno el suyo (antes compartían el de Por pagar); sin el suyo siguen lo que decía el de Por pagar.
-- La zona táctil sigue en 44 (R4): la pestaña de 38 y el ojo de 36 crecen con un `::before`. El ojo queda `position: relative` para que esa zona no cubra la tarjeta.
-- Pruebas: `bloque-gastos.test.js` (la fila, las insignias, la lupa con filtros), `gastos-pestanas.test.js`, `hub-ahorros.test.js`, `movil-mv2.test.js`. Unitarias 6467/6467, E2E 585/585.
-
-### feat(fijos): GAS.13c, el dato para pagar de cada fijo · 2026-11-21
-
-[ADR 188](DECISIONS/188-gastos-especificacion-integral.md) D3. Tablero "Gastos · Rediseño integral". Ficha: [`contexto/gastos.md`](contexto/gastos.md). SW v833.
-
-- **Un solo campo con el nombre del dato** en la factura del fijo (teléfono): Servicios públicos, "Número de contrato"; Internet y TV, "Número de cuenta"; Celular, "Número de la línea"; Arriendo, Administración y Servicio doméstico, "A quién le pagas"; Educación, "Código del estudiante"; Seguros y Medicina prepagada, "Número de póliza"; Seguridad social, "Dónde la pagas"; Impuestos, "Placa o ficha catastral"; lo demás, "Dato para pagar". La ayuda va dentro del campo y la pantalla se titula con el dato. Nunca "Para pagar".
-- **Lo que se cobra solo** (Streaming, Suscripciones, Gimnasio: "Se cobra solo a"; Cuota de manejo: "Se cobra en") no pide dato: la fila del débito toma ese nombre, sin interruptor, y elegir la cuenta prende el débito automático con ella.
-- El valor se guarda en la referencia de `datosPago`; la llave, el titular y la cuenta de antes siguen en el formulario (ocultos en el teléfono) y no se pierden al editar. Escritorio no cambia.
-- La ficha del fijo dice el nombre de su dato ("A quién le pagas · Martha Gómez").
-- Pruebas: `compromisos.test.js` (cada tipo y la ficha), `para-pagar.test.js`, `gastos-pestanas.test.js` y `movil-mv2.test.js` (la fila "Número de contrato"). Unitarias 6466/6466, E2E 585/585.

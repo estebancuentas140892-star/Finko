@@ -1,6 +1,6 @@
 # Ficha de contexto: Por pagar (antes Deudas)
 
-> Revisado: 2026-11-22 (GAS.14e).
+> Revisado: 2026-11-30 (DEU.1).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md).
 
@@ -117,31 +117,23 @@ Fuera de esas dos, la iniciativa "Deudas v2: de registro a asesor" (brief 2026-0
 
 ---
 
-## Formulario de deuda (FORM.1b, [ADR 042](../DECISIONS/042-formularios-v2-visual.md))
+## Formulario de deuda (DEU.1, [ADR 207](../DECISIONS/207-los-formularios-de-deuda.md); antes GAS.15b y FORM.1b)
 
-- **Objetivo**          : segunda rebanada de Formularios v2, el form de deuda adopta el lenguaje compartido de FORM.1a: segmented Entidad/Personal inline (reemplaza el chooser de dos pasos), categoría en chips 2col, saldo total como monto hero, cuota con prefijo `$`, tasa dentro de un disclosure colapsable, y el bloque D.14 como toggle switch.
-- **Estado actual**     : **FORM.1b CERRADA (2026-07-15)**. Cierra la iniciativa FORM.1 completa (FORM.1a gasto, FORM.1c gasto fijo).
-- **Verificado contra** : FORM.1b (2026-07-15).
+- **Objetivo**          : crear o editar una deuda con una entidad o con una persona: cuatro pasos con nombre en el teléfono (armazón de `ui/preguntas.js`) y el formulario entero en escritorio.
+- **Estado actual**     : **DEU.1 (2026-11-30)**. En la pestaña Deudas del teléfono, Registrar y el "Agregar" abren el tipo de la puerta que se ve (`tipoDeLaPuertaVisible()` en `views/lista.js`); sin deudas o en escritorio, "¿Con quién es?". La hoja se titula con el tipo (`_rotularHojaDeuda`). Entidad: *Entidad* (11 logos en cuatro columnas, "Otra" escrita que se elige al escribir, el tipo debajo) · *Cuánto* · *Cuota* (31 días y la línea `htmlConfirmaPagoDeuda`) · *Revisar*. Persona: *Persona* · *Cuánto* (con su nombre) · *Cómo pagas* (tres formas en una línea; 31 días o el calendario de Finko) · *Revisar*, sin débito automático salvo el ya guardado.
+- **Verificado contra** : DEU.1 (2026-11-30).
 
-**Decisiones de traducción del mockup (ADR 042 D4, resueltas al codificar)**:
+**Riesgos**:
 
-- **Solo la tasa vive dentro del disclosure "Condiciones del crédito"**, no frecuencia+día como agrupaba el mockup: ambos son obligatorios (`validarCompromiso` los exige siempre) y el día de pago no tiene un valor por defecto seguro para esconder (a diferencia de frecuencia, que ya trae 'Mensual' preseleccionado). Esconder un campo obligatorio sin default detrás de un colapsable cerrado habría generado errores de validación silenciosos. El disclosure abre por defecto al editar una deuda que ya tiene tasa guardada.
-- **El segmented reemplaza el chooser de dos pasos por completo**: `renderChooserCompromiso()`, `_mostrarChooser()`, `_volverChooser()` y la acción `comp-volver-chooser` se eliminaron (cero código muerto); el CSS `.comp-chooser*` (89 líneas en `charts.css`) también. `_inyectarForm()` (pre-inyectaba el chooser al arrancar) también se retiró: como en Gastos, el form se monta on-demand en cada apertura del modal.
-- **El segmented solo aparece al crear**: editar una deuda nunca permitió cambiar Entidad↔Personal (ni con el chooser viejo); se conserva la regla, solo cambia cómo se expresa (ausencia del bloque, no un paso saltado).
-- **Toggle switch: consolidado en TX.11 (2026-07-15).** El de FORM.1b (`.toggle-switch`/`.toggle-row` en `forms.css`) fue el tercer switch de la app (los otros: `.toggle` en `atoms.css`, entonces CSS muerto, y `.config-toggle` en `config.css`, vivo en Ajustes). TX.11 migró el bloque D.14 a `.toggle` de `atoms.css` (único switch de la app desde entonces): la etiqueta sigue siendo `.toggle-row` (layout label + hint, sin cambios), pero el track ahora es `<span class="toggle"><input/><span class="toggle__track"></span></span>` en vez de `.toggle-switch`/`.toggle-switch__knob`. `.toggle` ganó `var(--fk-section-accent, var(--fk-accent))` en su estado marcado, así que el tinte por dominio (frambuesa en Deudas) se conserva igual que antes. `.toggle-switch*` se eliminó de `forms.css`.
-- **`.form-disclosure` es un componente genérico**, no específico de tasa: trigger + panel con `aria-expanded`/`hidden`, reusable para futuros colapsables.
-
-**Wiring (todo delegado, sin `id` único en los radios de categoría)**: `_mostrarFormDeuda(overlay, tipo, deuda)` es el único punto de montaje (lo llaman `_nuevoCompromiso`, `_elegirTipoDeuda` y `_editarCompromiso`); `_wireToggleFiado`/`_wireIconoOtraCategoria` escuchan `change` delegado en el `<form>` filtrando `e.target.name === 'categoria'` (antes escuchaban un único `<select id="comp-categoria">`, que ya no existe).
-
-**Riesgos nuevos**:
-
-- **Ningún `id="comp-categoria"` existe más**: cualquier código o test que lo busque directamente falla en silencio (`querySelector` devuelve `null`). Usar `form.querySelector('input[name="categoria"]:checked')` para leer, o `elegirChip(form, valor)` en E2E (helper en `smoke.test.js`, compartido con FORM.1a).
-- **`#grupo-comp-tasa` ahora envuelve el disclosure completo** (trigger + panel), no solo el input: `_wireToggleFiado` lo sigue ocultando entero para Fiado, comportamiento intacto pero la superficie ocultada creció (ya no es solo un `form-group`).
+- **El radio de "Otra" no está en `.deuda-entidad`**: vive oculto en `#grupo-comp-entidad-otra`, junto a su campo. Leer siempre `input[name="entidad"]:checked`.
+- `_wireDeudaLienzo` reescribe `data-ayuda` y `data-pregunta` de `#grupo-comp-saldo` y de `#grupo-comp-cuota` con lo elegido; el armazón los lee al entrar a la pantalla.
+- **No existe `id="comp-categoria"`**: leer `input[name="categoria"]:checked`, o `elegirChip(form, valor)` en E2E.
 
 **Cambios realizados**:
 
+- 2026-11-30 (**DEU.1**): el lienzo "Finko · Formularios de deuda" (ADR 207).
 - 2026-10-17 (**HF.0e**, BUG-025): "deudas durmiendo" y el descarte de vencimientos anteriores al alta leen `fechaCreacion` en hora local.
-- 2026-07-15 a 2026-08-11: 3 hitos resumidos el 2026-11-15 para que la ficha quepa en su techo (GAS.2c, BUG-018, FORM.1b, D.14). Detalle en [2026-07](../changelog/2026-07.md), [2026-08](../changelog/2026-08.md).
+- 2026-07-15 a 2026-08-11: GAS.2c, BUG-018, FORM.1b y D.14. Detalle en [2026-07](../changelog/2026-07.md), [2026-08](../changelog/2026-08.md).
 
 ---
 

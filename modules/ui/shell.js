@@ -345,6 +345,14 @@ export function altaDeSeccion(activo) {
  *
  * @param {Element|null} activo - `.section.active`.
  */
+/**
+ * DEU.1a (ADR 207 D1): para quien cambia lo que abre el alta sin navegar ni
+ * guardar (la puerta de Deudas que se ve).
+ */
+export function sincronizarBotonCentral() {
+  _syncBotonCentral(document.querySelector('.section.active'));
+}
+
 function _syncBotonCentral(activo) {
   const boton = document.querySelector('.nav-item--registrar');
   if (!boton) return;

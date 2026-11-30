@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-11-30. Última tarea cerrada: CAP.1, capturas del teléfono desde main.
+> Revisado: 2026-11-30. Última tarea cerrada: DEU.1, los formularios de deuda.
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 6585/6585 (2026-11-28, GAS.19r) |
-| Tests E2E | 667/667, 1 saltada por la fecha (2026-11-28, GAS.19r, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 6588/6588 (2026-11-30, DEU.1) |
+| Tests E2E | 666/666, 7 saltadas por la fecha (2026-11-30, DEU.1, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15; la primera corrida en frío da 91) |
 | Cobertura lógica | 99,6 % líneas |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**DEU.1 - los formularios de deuda, 2026-11-30**
+Desde la pestaña Deudas, Registrar abre el tipo de la puerta que se ve; la entidad con logos, "Otra" escrita y el tipo debajo; la persona con tres formas de pagar y los 31 días ([ADR 207](DECISIONS/207-los-formularios-de-deuda.md)). SW v873.
 
 **CAP.1 - capturas del teléfono desde main, 2026-11-30**
 `pnpm capturas` deja en `../Capturas de la app` las pantallas del teléfono, en oscuro y en claro, con su LEEME; `cerrar-tarea` lo corre tras el commit si cambió algo visible.
@@ -36,9 +39,6 @@ En el teléfono salen los chips de categoría (buscar es la lupa) y el ojo de ca
 
 **MOV.5 - Movimientos con la fila de Día a día, 2026-11-27**
 En el teléfono, la fila de Día a día: la cifra arriba, el nombre a todo el ancho, qué es y la cuenta con su logo ([ADR 204](DECISIONS/204-movimientos-con-la-fila-de-dia-a-dia.md)). SW v869.
-
-**SIT.2c - lo esencial en Inicio y Tu plan (cierra SIT.2), 2026-11-27**
-"4 pagos más por $X" en un renglón con la flecha; Esta semana con teja de 44 y "Entra" y "Sale" en línea; Tu plan sin datos en una fila ([ADR 203](DECISIONS/203-lo-esencial-en-la-fila-el-resto-en-la-factura.md) D8 y D9). SW v868.
 
 ---
 

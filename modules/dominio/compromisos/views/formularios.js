@@ -32,6 +32,7 @@ import { renderSelectorCuenta, renderBloqueDebitoAutomatico, cuentaHabitualDe } 
 import { renderIconoPicker } from '../../../infra/icon-picker.js';
 import { htmlTinoSol } from '../../../infra/ilustraciones.js';
 import { htmlMiniHoja } from '../../../ui/mini-hoja.js';
+import { htmlCalendario } from '../../../ui/calendario-finko.js';
 import { CUOTAS_AVANCE, EFECTIVO_NUEVO, tasaEADe } from '../logic.js';
 
 // ── FORMULARIO MODAL: NUEVO GASTO FIJO (ficha 05, mudado desde Agenda) ──
@@ -292,7 +293,7 @@ export function htmlCamposPago(prefijo, dp = null) {
   // pierde al editar y escritorio no cambia.
   const fijo = prefijo === 'gfijo';
   return `
-      <div class="form-group pago-datos${fijo ? ' pago-datos--fijo' : ''}" id="${prefijo}-pago" data-opcional="Para pagar" data-no-avanza>
+      <div class="form-group pago-datos${fijo ? ' pago-datos--fijo' : ''}" id="${prefijo}-pago" data-opcional="Para pagar" data-no-avanza${fijo ? '' : ' data-resumen-hint="Llave o número de cuenta"'}>
         <span hidden data-resumen-valor id="${prefijo}-pago-resumen"></span>${fijo ? `
         <span hidden data-resumen-icono><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg></span>` : ''}
         <p class="form-hint pago-datos__extra">El dato que usas para pagarle: su llave de Bre-B, su cuenta o la referencia del recibo. Lo copias desde el pago.</p>
@@ -818,12 +819,13 @@ ${fondo > 0 ? `
 }
 
 /**
- * Las entidades del paso "Crédito" (GAS.15b, lienzo "Gastos · Rediseño
- * integral", página 7), con su nombre corto. "Otra" pide el nombre.
+ * Las entidades del paso "Entidad" (DEU.1a, ADR 207 D3), con su nombre corto
+ * bajo el logo ("Bogotá" y "Popular", como Occidente y Colpatria). Lo que no
+ * está se escribe en "Otra".
  */
 export const ENTIDADES_DEUDA = Object.freeze([
   ['Bancolombia', 'Bancolombia'], ['Davivienda', 'Davivienda'], ['BBVA Colombia', 'BBVA'],
-  ['Banco de Bogotá', 'Banco de Bogotá'], ['Banco Popular', 'Banco Popular'], ['Scotiabank Colpatria', 'Colpatria'],
+  ['Banco de Bogotá', 'Bogotá'], ['Banco Popular', 'Popular'], ['Scotiabank Colpatria', 'Colpatria'],
   ['Banco de Occidente', 'Occidente'], ['Banco AV Villas', 'AV Villas'], ['Nubank', 'Nubank'],
   ['Lulo Bank', 'Lulo Bank'], ['Daviplata', 'Daviplata'],
 ]);
@@ -890,23 +892,67 @@ export function htmlFacturaQuienDeuda({ tipo, categoria = null, entidad = '', no
     + `${corto ? `<span class="factura__quien-s">${_esc(corto)}</span>` : ''}</span>`;
 }
 
-/** Los días rápidos de "Qué día" en la deuda con una persona. */
-const _DIAS_RAPIDOS = [5, 10, 15, 20, 30];
+const _MESES_LARGOS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
+  'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const _DIAS_LARGOS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+
+/**
+ * Una fecha con su mes completo (DEU.1, ADR 207 D9 y D10): "martes 15 de
+ * diciembre" o, con `hoyPrimero`, "Hoy, 30 de noviembre". El año solo si no
+ * es el de hoy. Pura salvo por `hoyIso`, que se puede pasar.
+ *
+ * @param {string} iso YYYY-MM-DD
+ * @param {{ conDia?: boolean, hoyPrimero?: boolean, hoyIso?: string }} [opciones]
+ * @returns {string} '' si `iso` no es una fecha.
+ */
+export function fechaLargaDeuda(iso, { conDia = false, hoyPrimero = false, hoyIso = hoy() } = {}) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso ?? '').slice(0, 10));
+  if (!m) return '';
+  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  const base = `${Number(m[3])} de ${_MESES_LARGOS[Number(m[2]) - 1]}${m[1] === hoyIso.slice(0, 4) ? '' : ` de ${m[1]}`}`;
+  if (hoyPrimero && iso.slice(0, 10) === hoyIso) return `Hoy, ${base}`;
+  return conDia ? `${_DIAS_LARGOS[d.getDay()]} ${base}` : base;
+}
+
+/**
+ * La línea que confirma cómo se paga (DEU.1, ADR 207 D5 y D9), con las
+ * cifras en negrita: "Pagas $400.000 el 28 de cada mes.", "Le pagas todo el
+ * martes 15 de diciembre." '' mientras falte algo. Pura salvo por `hoyIso`.
+ *
+ * @param {{ le?: boolean, forma?: 'cuota'|'fecha'|'cuando', cuota?: number, dia?: number, fecha?: string, hoyIso?: string }} d
+ * @returns {string} HTML.
+ */
+export function htmlConfirmaPagoDeuda({ le = false, forma = 'cuota', cuota = 0, dia = 0, fecha = '', hoyIso = hoy() }) {
+  const verbo = le ? 'Le pagas' : 'Pagas';
+  if (forma === 'cuando') return 'Sin cuota ni fecha: abonas cuando puedas.';
+  if (forma === 'fecha') {
+    const larga = fechaLargaDeuda(fecha, { conDia: true, hoyIso });
+    return larga ? `${verbo} todo el <b>${_esc(larga)}</b>.` : '';
+  }
+  if (!(cuota > 0) || !(dia > 0)) return '';
+  const cuando = dia >= 31 ? '<b>último día</b> de cada mes' : `<b>${dia}</b> de cada mes`;
+  return `${verbo} <b>${_esc(f(cuota))}</b> el ${cuando}.`;
+}
+
+/** El contenedor de esa línea, con el calendario a la izquierda. */
+function _htmlConfirmaDeuda(id) {
+  return `<p class="deuda-confirma" id="${id}" aria-live="polite" hidden><svg class="icon" aria-hidden="true"><use href="#i-agenda"/></svg><span data-confirma-txt></span></p>`;
+}
 
 // ── FORMULARIO DEL MODAL: NUEVA DEUDA ────────────────────────────
 
 /**
  * Devuelve el HTML del formulario de deuda.
  *
- * GAS.15b ([ADR 191](../../../../docs/DECISIONS/191-las-deudas-del-lienzo.md)):
- * los pasos de la página 7 del lienzo. Con una entidad: Crédito (tipo de
- * crédito y entidad en la misma pantalla) · Cuánto · Cuota (la cuota y el
- * día) · Revisar. Con una persona: Quién (el nombre y qué es tuyo) · Cuánto ·
- * Cómo pagas (una cuota cada mes, todo en una fecha o cuando pueda) ·
+ * GAS.15b ([ADR 191](../../../../docs/DECISIONS/191-las-deudas-del-lienzo.md))
+ * y DEU.1 ([ADR 207](../../../../docs/DECISIONS/207-los-formularios-de-deuda.md)):
+ * cuatro pasos, una pregunta grande en cada uno. Con una entidad: Entidad
+ * (los logos, "Otra" escrita y debajo el tipo de crédito) · Cuánto · Cuota
+ * (la cuota y el día) · Revisar. Con una persona: Persona (el nombre y quién
+ * es para ti) · Cuánto · Cómo pagas (cada mes, en una fecha o cuando pueda) ·
  * Revisar. El nombre de la deuda con entidad sale de lo elegido ("Libre
  * inversión Davivienda"). "¿Con quién es?" solo se pregunta cuando no se
- * sabe (`conTipo` en false): desde "Agregar deuda con una entidad" no se
- * vuelve a preguntar.
+ * sabe (`conTipo` en false): desde la pestaña de Deudas no se pregunta.
  *
  * @param {'deuda-entidad'|'deuda-personal'} tipo
  * @param {import('../../../core/state.js').Compromiso|null} [deuda] Cuando se pasa, activa el modo edición (pre-rellena los campos).
@@ -954,7 +1000,7 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
   // D.14: solo al crear y con cuentas activas: el dinero de la deuda entró a una cuenta.
   const cuentasActivas = (S.cuentas ?? []).filter(c => c.activa !== false);
   const bloqueOrigen = (modoEdit || cuentasActivas.length === 0) ? '' : `
-      <div data-opcional="Recibí este dinero">
+      <div data-opcional="Recibí este dinero" data-resumen-hint="Si llegó a una de tus cuentas">
       <div class="form-group">
         <label class="toggle-row">
           <span class="toggle">
@@ -977,7 +1023,7 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
     selectedId: modoEdit ? (deuda.cuentaDebitoId ?? null) : null,
   });
 
-  const pasoUno = esEntidad ? 'Crédito' : 'Quién';
+  const pasoUno = esEntidad ? 'Entidad' : 'Persona';
   const pasoTres = esEntidad ? 'Cuota' : 'Cómo pagas';
   const pasos = `${pasoUno}|Cuánto|${pasoTres}|Revisar`;
 
@@ -1008,10 +1054,12 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
         ${sinTarjeta ? `<button type="button" class="deuda-con__tarjeta" data-action="tc-agregar"><svg class="icon" aria-hidden="true"><use href="#i-deudas"/></svg><span>¿Es una tarjeta de crédito? <b>Se agrega en Mis cuentas</b></span><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>` : ''}
       </div>`;
 
+  // DEU.1 (ADR 207 D4 y D8): la pregunta y la ayuda nombran a quién se le
+  // debe; `_wireDeudaLienzo` las mantiene al día con lo elegido.
   const saldo = `
-      <div class="monto-hero" data-pregunta="¿Cuánto debes hoy?" data-pregunta-id="saldo" data-paso="Cuánto" data-seguir="Continuar"
-           data-resumen="${esEntidad ? 'debes hoy' : 'le debes'}"
-           data-ayuda="Lo que te falta pagar, no lo que te prestaron." data-falta="Escribe cuánto debes hoy. Por ejemplo: 3.200.000">
+      <div class="monto-hero" data-pregunta="${esEntidad ? '¿Cuánto debes hoy?' : '¿Cuánto le debes?'}" data-pregunta-id="saldo" data-paso="Cuánto" data-seguir="Continuar"
+           data-resumen="${esEntidad ? 'debes hoy' : 'le debes'}" id="grupo-comp-saldo"
+           data-ayuda="${esEntidad ? 'Lo que te falta pagar, no lo que te prestaron.' : 'Lo que te falta pagarle, no lo que te prestó.'}" data-falta="Escribe cuánto debes hoy. Por ejemplo: 3.200.000">
         <label class="monto-hero__label" for="comp-saldo">¿Cuánto debes en total?</label>
         <div class="monto-hero__box">
           <span class="monto-hero__prefijo" aria-hidden="true">$</span>
@@ -1061,43 +1109,46 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
           </label>`;
     }).join('');
     const tasaHint = 'La encuentras en tu extracto, contrato o la app del banco. ¿No conoces tu tasa? Puedes continuar sin este dato, pero te recomendamos consultarla con tu banco o entidad financiera para obtener recomendaciones más precisas sobre tus deudas.';
+    // DEU.1a (ADR 207 D3): primero la entidad, en cuatro columnas, y "Otra"
+    // como campo siempre a la vista (cooperativas, almacenes y apps no tienen
+    // logo); debajo, el tipo de crédito. Escribir en "Otra" la elige: su
+    // radio va oculto junto al campo.
     return `
     <form id="form-compromiso" novalidate
           data-preguntas="${modoEdit ? 'Tu deuda' : 'Nueva deuda'}" data-resumen-titulo="Así queda tu deuda"
           data-preguntas-inicio="${modoEdit ? 'resumen' : ''}" data-pasos="${_esc(pasos)}" data-pasos-elegido
-          data-factura-tipo="Deuda" data-resumen-opcionales="Débito automático|Tasa de interés|Cuotas que faltan|Cupo de la tarjeta|Frecuencia|Nota|Recibí este dinero">
+          data-factura-tipo="Deuda" data-resumen-opcionales="Tasa de interés|Cuotas que faltan|Cupo de la tarjeta|Frecuencia|Débito automático|Recibí este dinero|Nota">
       <input type="hidden" name="tipo" value="${_esc(tipo)}" />
       <input type="hidden" id="comp-descripcion" name="descripcion" value="${_esc(vDesc)}"${auto ? ' data-auto' : ''} />
       <div hidden data-factura-quien id="comp-factura-quien"></div>
       ${conQuien}
 
-      <div class="deuda-credito" data-pregunta="¿Qué crédito es?" data-titulo-oculto data-pregunta-id="credito" data-paso="Crédito" data-seguir="Continuar"
-           data-no-avanza data-resumen="" data-falta="Elige el tipo de crédito y la entidad.">
+      <div class="deuda-credito" data-pregunta="¿Con qué entidad es?" data-pregunta-id="credito" data-paso="Entidad" data-seguir="Continuar"
+           data-no-avanza data-resumen="" data-falta="Elige la entidad y el tipo de crédito.">
         <span hidden data-etapa-valor id="comp-credito-elegido"></span>
         <div class="form-group">
-          <h4 class="deuda-paso__k" id="comp-categoria-label">Tipo de crédito</h4>
+          <h4 class="deuda-paso__k deuda-k-escritorio" id="comp-entidad-label">¿Con qué entidad es?</h4>
+          <div class="deuda-entidad" role="radiogroup" aria-labelledby="comp-entidad-label" data-tejas=".deuda-entidad__n">
+            ${opcionesEntidad}
+          </div>
+          <div class="deuda-entidad__otra" id="grupo-comp-entidad-otra">
+            <input type="radio" class="deuda-entidad__radio" name="entidad" value="otra" id="comp-entidad-otra-radio"
+                   aria-label="Otra entidad"${otraGuardada ? ' checked' : ''} required />
+            <span class="deuda-entidad__otra-teja" id="comp-entidad-otra-teja" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
+            <label for="comp-entidad-otra" class="sr-only">Otra entidad: cooperativa, almacén o app</label>
+            <input id="comp-entidad-otra" name="entidadOtra" class="deuda-entidad__otra-in" type="text" autocomplete="off"
+                   placeholder="Otra: cooperativa, almacén o app" value="${otraGuardada ? _esc(vDesc) : ''}"${otraGuardada ? ' required' : ''} />
+            <svg class="icon deuda-entidad__otra-ok" aria-hidden="true"><use href="#i-check-circle"/></svg>
+          </div>
+        </div>
+        <div class="form-group">
+          <h4 class="deuda-paso__k" id="comp-categoria-label">¿Qué crédito es?</h4>
           <div class="deuda-chips deuda-credito__tipos" role="radiogroup" aria-labelledby="comp-categoria-label">
             ${chipsCategoria}
           </div>
-          ${sinTarjeta ? '<p class="form-hint deuda-sin-tarjeta">¿Es una tarjeta de crédito? <button type="button" class="link" data-action="tc-agregar">Agrégala en Mis cuentas</button>, con su cupo: así sabes cuánto te queda.</p>' : ''}
+          ${sinTarjeta ? '<p class="deuda-sin-tarjeta"><svg class="icon" aria-hidden="true"><use href="#i-cuentas"/></svg><span>¿Es una tarjeta de crédito? <button type="button" class="link" data-action="tc-agregar">Agrégala en Mis cuentas</button></span></p>' : ''}
         </div>
         ${pickerIcono}
-        <div class="form-group">
-          <h4 class="deuda-paso__k" id="comp-entidad-label">Entidad</h4>
-          <div class="deuda-entidad" role="radiogroup" aria-labelledby="comp-entidad-label" data-tejas=".deuda-entidad__n">
-            ${opcionesEntidad}
-            <label class="deuda-entidad__op deuda-entidad__op--otra">
-              <input type="radio" class="deuda-entidad__radio" name="entidad" value="otra"${otraGuardada ? ' checked' : ''} required />
-              <span class="deuda-entidad__teja deuda-entidad__teja--otra" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
-              <span class="deuda-entidad__n">Otra</span>
-            </label>
-          </div>
-          <div class="form-group deuda-entidad__nombre"${otraGuardada ? '' : ' hidden'} id="grupo-comp-entidad-otra">
-            <label for="comp-entidad-otra" class="label">¿Cuál entidad?</label>
-            <input id="comp-entidad-otra" name="entidadOtra" class="input" type="text" autocomplete="off"
-                   placeholder="Ej. Cooperativa Confiar" value="${otraGuardada ? _esc(vDesc) : ''}"${otraGuardada ? ' required' : ''} />
-          </div>
-        </div>
       </div>
 
       ${saldo}
@@ -1112,26 +1163,28 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
         <p class="form-hint">Con el cupo, Finko calcula tu disponible y habilita pagar con esta tarjeta desde Gastos.</p>
       </div>
 
-      <div class="deuda-cuota" id="grupo-comp-cuota" data-pregunta="¿Cuánto y qué día pagas?" data-titulo-oculto data-pregunta-id="cuota"
+      <div class="deuda-cuota" id="grupo-comp-cuota" data-pregunta="¿Cuánto pagas cada mes?" data-pregunta-id="cuota"
+           data-ayuda="Está en tu extracto o en la app de tu banco."
            data-paso="Cuota" data-seguir="Continuar" data-no-avanza data-sin-teclado data-resumen="Cuota" data-falta="Escribe la cuota de cada mes y elige el día en que pagas.">
         <span hidden data-resumen-valor id="comp-cuota-resumen"></span>
         <span hidden data-etapa-valor id="comp-cuota-elegido"></span>
         <label class="deuda-monto" for="comp-cuota">
-          <span class="deuda-monto__k">Cuota de cada mes</span>
+          <span class="deuda-monto__k">Cuota</span>
           <span class="deuda-monto__caja"><span class="deuda-monto__signo" aria-hidden="true">$</span>
           <input id="comp-cuota" name="cuotaMensual" class="deuda-monto__in" type="text" inputmode="numeric" data-miles placeholder="0" required aria-required="true"
                  autocomplete="off" value="${miles(vCuota)}" /></span>
         </label>
-        <h4 class="deuda-paso__k">Qué día pagas</h4>
+        <h4 class="deuda-paso__k">¿Qué día pagas?</h4>
         <div class="form-group" data-control="dia">
           <label for="comp-dia" class="label sr-only">Día de pago del mes</label>
           <input id="comp-dia" name="diaPago" class="input" type="number" min="1" max="31" step="1" placeholder="Del 1 al 31" required aria-required="true" value="${vDia}" />
         </div>
+        ${_htmlConfirmaDeuda('comp-cuota-confirma')}
       </div>
 
       ${frecuencia}
 
-      <div class="form-group" id="grupo-comp-tasa" data-opcional="Tasa de interés" data-resumen-sufijo=" % E.A.">
+      <div class="form-group" id="grupo-comp-tasa" data-opcional="Tasa de interés" data-resumen-sufijo=" % E.A." data-resumen-hint="Hace más preciso tu plan">
         <label for="comp-tasa" class="label">Tasa de interés anual (% E.A.) <span class="form-optional">Opcional</span></label>
         <input id="comp-tasa" name="tasa" class="input" type="number" min="0" max="200" step="0.01" placeholder="28.5"
                aria-describedby="comp-tasa-hint" autocomplete="off" value="${vTasa}" />
@@ -1164,41 +1217,40 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
   // ── Con una persona ──
   const vNombre = modoEdit ? _esc(deuda.descripcion ?? '') : '';
   const forma = modoEdit ? formaPagoDeDeuda(deuda) : null;
-  const diaRapido = _DIAS_RAPIDOS.includes(Number(vDia)) ? Number(vDia) : null;
-  const diaOtro = forma === 'cuota' && vDia && !diaRapido;
-  const chipsDia = _DIAS_RAPIDOS.map(d => `
-              <button type="button" class="deuda-dia" data-dia-rapido="${d}" aria-pressed="${forma === 'cuota' && d === diaRapido}">${d}</button>`).join('');
   const vFechaUnica = forma === 'fecha' ? _esc(deuda.fechaInicio) : '';
   const vPrestamo = modoEdit ? _esc(deuda.fechaPrestamo ?? String(deuda.fechaCreacion ?? '').slice(0, 10)) : hoy();
   const cobra = modoEdit && Number(deuda.tasa) > 0;
-  const opcionForma = (valor, titulo, sub, mas = '') => `
-        <div class="deuda-forma${forma === valor ? ' deuda-forma--on' : ''}" data-forma="${valor}">
-          <label class="deuda-forma__op">
-            <input type="radio" class="deuda-forma__radio" name="formaPago" value="${valor}"${forma === valor ? ' checked' : ''} required />
-            <span class="deuda-forma__punto" aria-hidden="true"></span>
-            <span class="deuda-forma__txt"><span class="deuda-forma__t">${titulo}</span><span class="deuda-forma__s">${sub}</span></span>
-          </label>${mas}
-        </div>`;
+  // DEU.1c (ADR 207 D10): el débito automático es de los bancos. Solo se
+  // queda en una deuda guardada que ya lo tiene, para poder apagarlo.
+  const debitoPersona = modoEdit && deuda.debitoAutomatico === true ? debito : '';
+  // DEU.1c (ADR 207 D9): las tres formas en una línea y debajo lo de la
+  // elegida; el día, con los 31 días de la entidad; la fecha, con el
+  // calendario de Finko a la vista.
+  const opcionForma = (valor, texto) => `
+          <label class="deuda-seg__op">
+            <input type="radio" class="deuda-seg__radio" name="formaPago" value="${valor}"${forma === valor ? ' checked' : ''} required />
+            <span class="deuda-seg__t">${texto}</span>
+          </label>`;
   return `
     <form id="form-compromiso" novalidate
           data-preguntas="${modoEdit ? 'Tu deuda' : 'Nueva deuda'}" data-resumen-titulo="Así queda tu deuda"
           data-preguntas-inicio="${modoEdit ? 'resumen' : ''}" data-pasos="${_esc(pasos)}" data-pasos-elegido
-          data-factura-tipo="Deuda personal" data-resumen-opcionales="Te prestó el|Te cobra interés|Nota|Para pagar|Frecuencia|Débito automático|Recibí este dinero">
+          data-factura-tipo="Deuda personal" data-resumen-opcionales="Te cobra interés|Para pagar|Frecuencia|Débito automático|Recibí este dinero|Nota">
       <input type="hidden" name="tipo" value="${_esc(tipo)}" />
       <div hidden data-factura-quien id="comp-factura-quien"></div>
       ${conQuien}
 
-      <div class="deuda-quien" data-pregunta="¿A quién le debes?" data-titulo-oculto data-pregunta-id="nombre" data-paso="Quién" data-seguir="Continuar"
-           data-no-avanza data-resumen="" data-falta="Escribe el nombre de quien te prestó y elige qué es tuyo.">
+      <div class="deuda-quien" data-pregunta="¿A quién le debes?" data-pregunta-id="nombre" data-paso="Persona" data-seguir="Continuar"
+           data-no-avanza data-resumen="" data-falta="Escribe el nombre de quien te prestó y elige quién es para ti.">
         <span hidden data-etapa-valor id="comp-quien-elegido"></span>
         <label class="deuda-quien__campo" for="comp-descripcion">
-          <span class="deuda-paso__k">¿A quién le debes?</span>
+          <span class="deuda-paso__k deuda-k-escritorio">¿A quién le debes?</span>
           <span class="deuda-quien__caja"><span class="deuda-quien__avatar" id="comp-quien-avatar" aria-hidden="true"></span>
           <input id="comp-descripcion" name="descripcion" class="deuda-quien__in" type="text" placeholder="Ej. Mamá, Juan Pérez"
                  required aria-required="true" autocomplete="off" value="${vNombre}" /></span>
         </label>
         <div class="form-group">
-          <h4 class="deuda-paso__k" id="comp-categoria-label">Es tu</h4>
+          <h4 class="deuda-paso__k" id="comp-categoria-label">¿Quién es para ti?</h4>
           <div class="deuda-chips" role="radiogroup" aria-labelledby="comp-categoria-label">
             ${chipsCategoria}
           </div>
@@ -1208,40 +1260,39 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
 
       ${saldo}
 
-      <div class="deuda-como" data-pregunta="¿Cómo le pagas?" data-titulo-oculto data-pregunta-id="como" data-paso="Cómo pagas" data-seguir="Continuar"
+      <div class="deuda-como" data-pregunta="¿Cómo le vas a pagar?" data-pregunta-id="como" data-paso="Cómo pagas" data-seguir="Continuar"
            data-no-avanza data-sin-teclado data-resumen="Le pagas" data-falta="Elige cómo le pagas y completa lo que pide.">
         <span hidden data-resumen-valor id="comp-como-resumen"></span>
         <span hidden data-etapa-valor id="comp-como-elegido"></span>
-        <input type="hidden" id="comp-dia" name="diaPago" value="${forma === 'cuando' ? '' : _esc(vDia)}" />
         <input type="hidden" id="comp-fecha-inicio" name="fechaInicio" value="${vFechaUnica}" />
-        ${opcionForma('cuota', 'Una cuota cada mes', 'Le pagas lo mismo cada mes', `
-          <div class="deuda-forma__mas" data-forma-mas="cuota"${forma === 'cuota' ? '' : ' hidden'}>
-            <label class="deuda-monto deuda-monto--chico" for="comp-cuota">
-              <span class="deuda-monto__k">Cuota</span>
-              <span class="deuda-monto__caja"><span class="deuda-monto__signo" aria-hidden="true">$</span>
-              <input id="comp-cuota" name="cuotaMensual" class="deuda-monto__in" type="text" inputmode="numeric" data-miles placeholder="0"
-                     autocomplete="off" value="${forma === 'cuota' ? miles(vCuota) : ''}" /></span>
-            </label>
-            <span class="deuda-paso__k" id="comp-dia-label">Qué día</span>
-            <div class="deuda-dias" role="group" aria-labelledby="comp-dia-label">${chipsDia}
-              <button type="button" class="deuda-dia deuda-dia--otro" data-dia-rapido="otro" aria-pressed="${Boolean(diaOtro)}">Otro</button>
-            </div>
-            <div class="form-group deuda-dia-otro"${diaOtro ? '' : ' hidden'}>
-              <label for="comp-dia-otro" class="label">Día del mes</label>
-              <input id="comp-dia-otro" class="input" type="number" min="1" max="31" step="1" inputmode="numeric" placeholder="Del 1 al 31" value="${diaOtro ? _esc(vDia) : ''}" />
-            </div>
-          </div>`)}
-        ${opcionForma('fecha', 'Todo en una fecha', 'Le pagas todo de una vez', `
-          <div class="deuda-forma__mas" data-forma-mas="fecha"${forma === 'fecha' ? '' : ' hidden'}>
-            <label for="comp-fecha-unica" class="label">¿Qué día le pagas?</label>
-            <input id="comp-fecha-unica" class="input" type="date" value="${vFechaUnica}" />
-          </div>`)}
-        ${opcionForma('cuando', 'Cuando pueda', 'Sin fecha fija')}
+        <h4 class="deuda-paso__k deuda-k-escritorio" id="comp-como-label">¿Cómo le vas a pagar?</h4>
+        <div class="deuda-seg" role="radiogroup" aria-labelledby="comp-como-label">${opcionForma('cuota', 'Cada mes')}${opcionForma('fecha', 'En una fecha')}${opcionForma('cuando', 'Cuando pueda')}
+        </div>
+        <div class="deuda-forma__mas" data-forma-mas="cuota"${forma === 'cuota' ? '' : ' hidden'}>
+          <label class="deuda-monto" for="comp-cuota">
+            <span class="deuda-monto__k">Cuota</span>
+            <span class="deuda-monto__caja"><span class="deuda-monto__signo" aria-hidden="true">$</span>
+            <input id="comp-cuota" name="cuotaMensual" class="deuda-monto__in" type="text" inputmode="numeric" data-miles placeholder="0"
+                   autocomplete="off" value="${forma === 'cuota' ? miles(vCuota) : ''}" /></span>
+          </label>
+          <h4 class="deuda-paso__k">¿Qué día le pagas?</h4>
+          <div class="form-group" data-control="dia">
+            <label for="comp-dia" class="label sr-only">Día de pago del mes</label>
+            <input id="comp-dia" name="diaPago" class="input" type="number" min="1" max="31" step="1" placeholder="Del 1 al 31" value="${forma === 'cuota' ? _esc(vDia) : ''}" />
+          </div>
+        </div>
+        <div class="deuda-forma__mas" data-forma-mas="fecha"${forma === 'fecha' ? '' : ' hidden'}>
+          <h4 class="deuda-paso__k">¿Qué día le pagas todo?</h4>
+          <input type="hidden" id="comp-fecha-unica" value="${vFechaUnica}" />
+          ${htmlCalendario({ id: 'comp-calendario' })}
+        </div>
+        ${_htmlConfirmaDeuda('comp-como-confirma')}
       </div>
 
       ${frecuencia}
 
-      <div class="form-group" data-opcional="Te prestó el">
+      <div class="form-group" data-opcional="Te prestó el" data-resumen-fila>
+        <span hidden data-resumen-valor id="comp-prestamo-resumen"></span>
         <label for="comp-fecha-prestamo" class="label">¿Cuándo te prestó?</label>
         <input id="comp-fecha-prestamo" name="fechaPrestamo" class="input" type="date" value="${vPrestamo}" max="${hoy()}" />
       </div>
@@ -1254,7 +1305,7 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
           </span>
           <span class="toggle-row__text">
             <span class="toggle-row__label">Te cobra interés</span>
-            <span class="toggle-row__hint">Los prestamistas particulares suelen cobrar entre 5 % y 20 % al mes.</span>
+            <span class="toggle-row__hint" id="comp-cobra-interes-ayuda" hidden>Los prestamistas particulares suelen cobrar entre 5 % y 20 % al mes.</span>
           </span>
         </label>
         <div class="form-group" id="grupo-comp-tasa-valor"${cobra ? '' : ' hidden'}>
@@ -1266,10 +1317,10 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
         </div>
       </div>
 
-      ${nota}
       ${htmlCamposPago('comp', deuda?.datosPago ?? null)}
       ${bloqueOrigen}
-      ${debito}
+      ${debitoPersona}
+      ${nota}
       ${pie}
     </form>`;
 }

@@ -545,7 +545,12 @@ describe('simboloDeFilaFactura() - el ícono de contorno de una fila de la factu
     expect(simboloDeFilaFactura('Día de pago')).toBe('i-agenda');
     // GAS.10f (ADR 185 D7): el rayo y el billete, como el tablero.
     expect(simboloDeFilaFactura('Débito automático')).toBe('i-bolt');
-    expect(simboloDeFilaFactura('Para pagar')).toBe('c-billete');
+    // DEU.1 (ADR 207 D10): la llave para pagarle a alguien; el préstamo y lo
+    // que le pagas, como el lienzo de los formularios de deuda.
+    expect(simboloDeFilaFactura('Para pagar')).toBe('i-key');
+    expect(simboloDeFilaFactura('Te prestó el')).toBe('i-agenda');
+    expect(simboloDeFilaFactura('Le pagas')).toBe('i-saldo');
+    expect(simboloDeFilaFactura('Recibí este dinero')).toBe('i-cuentas');
     expect(simboloDeFilaFactura('Cuenta donde llega')).toBe('i-cuentas');
     expect(simboloDeFilaFactura('Tasa de interés')).toBe('i-percent');
     expect(simboloDeFilaFactura('Con quién')).toBe('i-users');

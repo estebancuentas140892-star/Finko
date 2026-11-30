@@ -21,6 +21,7 @@ const enTresDias = Math.min(hoy.getDate() + 3, new Date(hoy.getFullYear(), hoy.g
 
 test.describe('Fijos (GAS.7d, ADR 179 D4)', () => {
   test('la tarjeta dice lo pagado y la lista va por semana', async ({ page }) => {
+    test.skip(enTresDias <= hoy.getDate(), 'el pago de dentro de tres días tiene que caer después de hoy');
     await sembrar(page, estadoBase({
       cuentas: [CUENTA],
       compromisos: [
@@ -336,6 +337,7 @@ test.describe('Los resúmenes del lienzo (GAS.15d, ADR 192)', () => {
   });
 
   test('Fijos y Deudas: el estado de cada pago y lo que debías al cierre', async ({ page }) => {
+    test.skip(enTresDias <= hoy.getDate(), 'el pago de dentro de tres días tiene que caer después de hoy');
     const dia1 = iso(new Date(hoy.getFullYear(), hoy.getMonth(), 1));
     await sembrar(page, estadoBase({
       cuentas: [CUENTA],

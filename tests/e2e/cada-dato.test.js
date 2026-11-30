@@ -158,6 +158,7 @@ test.describe('Día a día del teléfono (SIT.1a, ADR 202 D1 y D3)', () => {
   test.use({ viewport: { width: 360, height: 800 } });
 
   test('la fila dice lo que fue, la clasificación y la cuenta; el día, "Hoy jueves 26" sin punto', async ({ page }) => {
+    test.skip((hoy.getDay() + 6) % 7 < 2, 'el gasto de hace dos días tiene que caer en esta semana');
     await sembrar(page, ESCENARIO_LARGO);
     await page.goto('/#gast');
     await page.waitForSelector('#sec-gast.active', { timeout: 15_000 });
@@ -205,6 +206,7 @@ test.describe('Lo esencial en la fila (SIT.2, ADR 203)', () => {
   test.use({ viewport: { width: 393, height: 900 } });
 
   test('Día a día: dos renglones con la cuenta; la categoría no se escribe (SIT.2a, D2)', async ({ page }) => {
+    test.skip((hoy.getDay() + 6) % 7 < 2, 'el gasto de hace dos días tiene que caer en esta semana');
     await sembrar(page, ESCENARIO_LARGO);
     await page.goto('/#gast');
     await page.waitForSelector('#sec-gast.active', { timeout: 15_000 });

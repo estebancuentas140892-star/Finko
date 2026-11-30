@@ -149,7 +149,7 @@ const PANTALLAS = [
     listo: '#modal-compromiso[data-open] #form-compromiso',
     pasos: [
       {
-        paso: '1-credito', titulo: 'Crédito',
+        paso: '1-entidad', titulo: 'Entidad',
         preparar: async (form) => {
           await form.locator('[data-pregunta-on] .chip-cat', { hasText: 'Libre inversión' }).click();
           await form.locator('[data-pregunta-on] .deuda-entidad__op', { hasText: 'Bancolombia' }).click();
@@ -181,7 +181,7 @@ const PANTALLAS = [
     listo: '#modal-compromiso[data-open] #form-compromiso',
     pasos: [
       {
-        paso: '1-quien', titulo: 'Quién',
+        paso: '1-persona', titulo: 'Persona',
         preparar: async (form) => {
           await form.locator('#comp-descripcion').fill('Juan Diego');
           await form.locator('[data-pregunta-on] .chip-cat', { hasText: 'Amigo' }).click();
@@ -196,9 +196,9 @@ const PANTALLAS = [
       {
         paso: '3-como-pagas', titulo: 'Cómo pagas',
         preparar: async (form) => {
-          await form.locator('.deuda-forma__op', { hasText: 'Una cuota cada mes' }).click();
+          await form.locator('.deuda-seg__op', { hasText: 'Cada mes' }).click();
           await form.locator('#comp-cuota').fill('100000');
-          await form.locator('[data-dia-rapido="15"]').click();
+          await form.locator('[data-pregunta-on] [data-dia="15"]').first().click();
         },
         seguir: (form) => seguirPregunta(form),
       },

@@ -354,9 +354,31 @@ export function renderListaCompromisos() {
   vigilarTejas(el);
 
   // ADR 137 D1: el "Agregar" del encabezado dice qué abre con el chip activo.
+  // DEU.1a (ADR 207 D1): en la pestaña Deudas del teléfono, el de la puerta
+  // que se ve; el botón central lo hereda (ADR 148 D4).
   const agregar = document.querySelector('#sec-compromisos [data-action="comp-elegir-tipo-nuevo"]');
+  const tipoPuerta = filtro === 'deuda' ? tipoDeLaPuertaVisible() : null;
   agregar?.setAttribute('aria-label', filtro === 'fijo' ? 'Agregar un gasto fijo'
-    : filtro === 'deuda' ? 'Agregar una deuda' : 'Agregar un gasto fijo o una deuda');
+    : tipoPuerta ? _PUERTAS_DEUDAS.find(p => p.tipo === tipoPuerta).agregar
+      : filtro === 'deuda' ? 'Agregar una deuda' : 'Agregar un gasto fijo o una deuda');
+}
+
+/**
+ * DEU.1a (ADR 207 D1): el tipo de deuda de la puerta que se ve en la pestaña
+ * Deudas del teléfono. Null fuera de ella o sin deudas: ahí no hay pista y
+ * el formulario pregunta "¿Con quién es?".
+ *
+ * @returns {'deuda-entidad'|'deuda-personal'|null}
+ */
+export function tipoDeLaPuertaVisible() {
+  if (filtroDeLente() !== 'deuda' || !_enMovil()) return null;
+  const deudas = compromisosActivos(S.compromisos).filter(c => esDeuda(c.tipo));
+  if (deudas.length === 0) return null;
+  const grupo = grupoDeudasVisible(
+    deudas.filter(c => c.tipo === 'deuda-entidad').length,
+    deudas.filter(c => c.tipo === 'deuda-personal').length,
+  );
+  return _PUERTAS_DEUDAS.find(p => p.grupo === grupo)?.tipo ?? null;
 }
 
 /**

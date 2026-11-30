@@ -61,6 +61,10 @@
  *   el interruptor. `[data-resumen-sub]` es lo que va al lado del valor
  *   ("Netflix  Streaming"); `data-resumen-orden` en una parte la ordena.
  *
+ * - DEU.1 (ADR 207): `data-resumen-hint` en un opcional de la línea es su
+ *   ayuda en un renglón bajo el rótulo ("Hace más preciso tu plan");
+ *   `data-resumen-fila` en un opcional con valor lo pone con las filas.
+ *
  * GAS.15b (ADR 191), para quien lo pide:
  *
  * - `data-pasos-elegido` en el formulario: los pasos ya hechos dicen lo
@@ -111,13 +115,14 @@ export function simboloDeFilaFactura(rotulo) {
   const r = String(rotulo ?? '').toLowerCase();
   if (/nota/.test(r)) return 'i-nota';
   if (/d[eé]bito|se cobra/.test(r)) return 'i-bolt';
-  if (/para pagar/.test(r)) return 'c-billete';
+  // DEU.1 (ADR 207 D10): la llave con la que se le paga a alguien.
+  if (/para pagar/.test(r)) return 'i-key';
   if (/cada cu[aá]nto|frecuencia/.test(r)) return 'i-recurring';
-  if (/d[ií]a|fecha|cu[aá]ndo|plazo|mes(es)?\b/.test(r)) return 'i-agenda';
-  if (/cuenta|sale de|llega|debita|banco|entidad|guardad/.test(r)) return 'i-cuentas';
+  if (/d[ií]a|fecha|cu[aá]ndo|plazo|mes(es)?\b|te prest[oó]/.test(r)) return 'i-agenda';
+  if (/cuenta|sale de|llega|debita|banco|entidad|guardad|recib[ií]/.test(r)) return 'i-cuentas';
   if (/tasa|inter[eé]s|rendimiento/.test(r)) return 'i-percent';
   if (/qui[eé]n|persona/.test(r)) return 'i-users';
-  if (/cuota|cupo|monto|cu[aá]nto|debes|saldo|necesitas|valor|l[ií]mite/.test(r)) return 'i-saldo';
+  if (/cuota|cupo|monto|cu[aá]nto|debes|saldo|necesitas|valor|l[ií]mite|le pagas/.test(r)) return 'i-saldo';
   if (/nombre|qu[eé] es|tipo|c[oó]mo|categor[ií]a|para qu[eé]|empresa|meta|reserva/.test(r)) return 'c-etiqueta';
   return 'i-doc';
 }
@@ -400,7 +405,10 @@ export function montarPreguntas(form, overlay, { reabierta }) {
         const finDos = casilla || !valor ? fin : '<svg class="icon recibo__chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>';
         return `<button type="button" class="recibo__fila recibo__fila--dos${valor ? '' : ' recibo__fila--vacia'}" data-preguntas-ir="${idDe(b)}" aria-label="${_esc(nombre)}">${ico(rotulo, icono)}<span class="recibo__txt"><span class="recibo__k">${_esc(rotulo)}</span>${debajo ? `<span class="recibo__v">${_esc(debajo)}</span>` : ''}</span>${finDos}</button>`;
       }
-      return `<button type="button" class="recibo__fila recibo__fila--linea${valor ? '' : ' recibo__fila--vacia'}" data-preguntas-ir="${idDe(b)}" aria-label="${_esc(nombre)}">${ico(rotulo, icono)}<span class="recibo__txt"><span class="recibo__k">${_esc(rotulo)}</span></span>${fin}</button>`;
+      // DEU.1 (ADR 207 D6): `data-resumen-hint` dice para qué sirve, en un
+      // renglón bajo el rótulo, mientras no tenga valor (o es un interruptor).
+      const hint = b.dataset.resumenHint && (casilla || !valor) ? `<span class="recibo__hint">${_esc(b.dataset.resumenHint)}</span>` : '';
+      return `<button type="button" class="recibo__fila recibo__fila--linea${valor ? '' : ' recibo__fila--vacia'}" data-preguntas-ir="${idDe(b)}" aria-label="${_esc(nombre)}">${ico(rotulo, icono)}<span class="recibo__txt"><span class="recibo__k">${_esc(rotulo)}</span>${hint}</span>${fin}</button>`;
     };
     const icono = (el) => {
       const i = el.querySelector('[data-resumen-icono]');
@@ -453,6 +461,12 @@ export function montarPreguntas(form, overlay, { reabierta }) {
       }
       const valor = valorDeBloque(b);
       const rotulo = b.dataset.resumen || b.dataset.opcional || b.dataset.pregunta;
+      // DEU.1 (ADR 207 D10): un opcional con valor de partida ("Te prestó el",
+      // hoy) va con las filas: el rótulo arriba y su valor entero abajo.
+      if (opcional && 'resumenFila' in b.dataset && valor) {
+        filas.push({ orden, html: fila(b, rotulo, valor, icono(b), subDe(b)) });
+        continue;
+      }
       if (opcional && enLinea) {
         const i = enLinea.indexOf(b.dataset.opcional);
         notas.push({ orden: i < 0 ? Infinity : i, html: filaOpcional(b, rotulo, valor, icono(b)) });

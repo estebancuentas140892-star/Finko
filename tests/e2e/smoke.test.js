@@ -4922,8 +4922,8 @@ test.describe('Deudas - picker de ícono en categoría "Otra"/"Otro" (CAT.2d)', 
     await expect(form.locator('#grupo-comp-icono')).toBeVisible();
     await form.locator('[data-icono-picker="comp-icono"] .icono-picker__recuadro').click();
     await form.locator('[data-icono-picker="comp-icono"] [data-icon="c-avion"]').click();
-    // GAS.15b (ADR 191): el nombre sale del tipo y la entidad; "Otra" pide su nombre.
-    await form.locator('.deuda-entidad__op--otra').click();
+    // GAS.15b (ADR 191): el nombre sale del tipo y la entidad. DEU.1a (ADR 207
+    // D3): "Otra" es un campo a la vista; escribir la elige.
     await form.locator('#comp-entidad-otra').fill('Viajes Ya');
     await form.locator('#comp-saldo').fill('2000000');
     await form.locator('#comp-cuota').fill('200000');
