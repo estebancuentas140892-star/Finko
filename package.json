@@ -16,7 +16,8 @@
     "test:e2e:ui": "playwright test --ui",
     "e2e:check": "node scripts/necesita-e2e.js",
     "hooks:on": "git config core.hooksPath .githooks && node -e \"console.log('Hook de pre-commit activado (.githooks).')\"",
-    "lighthouse": "node scripts/lighthouse.js"
+    "lighthouse": "node scripts/lighthouse.js",
+    "capturas": "node scripts/capturas.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.60.0",

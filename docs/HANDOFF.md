@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-11-28. Última tarea cerrada: GAS.19r, lo de hoy vuelve a como estaba (se revierte GAS.19).
+> Revisado: 2026-11-30. Última tarea cerrada: CAP.1, capturas del teléfono desde main.
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -25,6 +25,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**CAP.1 - capturas del teléfono desde main, 2026-11-30**
+`pnpm capturas` deja en `../Capturas de la app` las pantallas del teléfono, en oscuro y en claro, con su LEEME; `cerrar-tarea` lo corre tras el commit si cambió algo visible.
+
 **GAS.19r - lo de hoy vuelve a como estaba, 2026-11-28**
 Se revierte GAS.19 a pedido de Esteban: lo de hoy en Día a día vuelve a la fila de SIT.2a, sin tarjetas ni pastilla ([ADR 206](DECISIONS/206-lo-de-hoy-en-tarjetas.md) Revertida). SW v872.
 
@@ -36,9 +39,6 @@ En el teléfono, la fila de Día a día: la cifra arriba, el nombre a todo el an
 
 **SIT.2c - lo esencial en Inicio y Tu plan (cierra SIT.2), 2026-11-27**
 "4 pagos más por $X" en un renglón con la flecha; Esta semana con teja de 44 y "Entra" y "Sale" en línea; Tu plan sin datos en una fila ([ADR 203](DECISIONS/203-lo-esencial-en-la-fila-el-resto-en-la-factura.md) D8 y D9). SW v868.
-
-**SIT.2b - lo esencial en Fijos, Deudas y la factura del fijo, 2026-11-27**
-Fijos sin "N pagos de $X", Deudas sin entidad ni día, el total sin barra vacía y la factura del fijo sin puntos suspensivos ([ADR 203](DECISIONS/203-lo-esencial-en-la-fila-el-resto-en-la-factura.md) D5 a D7). SW v867.
 
 ---
 

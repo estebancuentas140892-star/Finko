@@ -7,7 +7,7 @@ description: Ejecuta el cierre de una tarea de Finko: las compuertas de verifica
 
 **Punto único de ejecución del cierre.** `CONTRIBUTING.md` es dueño de qué se exige; este archivo, de cómo se ejecuta.
 
-Orden: compuertas, commit, documentos, techos, reporte. No saltarse el orden: commitear antes de verificar deja la rama en rojo, y actualizar documentos antes del commit deja el hash sin conocer.
+Orden: compuertas, commit, capturas, documentos, techos, reporte. No saltarse el orden: commitear antes de verificar deja la rama en rojo, y actualizar documentos antes del commit deja el hash sin conocer.
 
 ---
 
@@ -21,7 +21,7 @@ Las cinco son obligatorias. Si alguna falla, se arregla la causa: no se commitea
 | 2 | Lint verde | `pnpm run lint` | siempre que se tocó `.js` |
 | 3 | Cero guion largo (U+2014, U+2013) | comando de abajo | siempre, también en tareas de solo documentación |
 | 4 | Bump del Service Worker | subir `CACHE_NAME` en `service-worker.js`, ver `OPERACION.md` runbook 3 | siempre que cambió un archivo que el SW precachea (`.js`, `.css`, `index.html`, `docs/legal/*.md`) |
-| 5 | E2E verdes si el cambio toca runtime | `pnpm run e2e:check`; si dice OBLIGATORIA, `pnpm run test:e2e` | lo decide el script, no el criterio de quien cierra. Además lo exige el hook de pre-commit |
+| 5 | E2E verdes si el cambio toca runtime | `pnpm run e2e:check`; si dice OBLIGATORIA, `pnpm run test:e2e` | lo decide el script, no quien cierra |
 
 Compuerta 3, en Git Bash. **Salida vacía significa que pasa:**
 
@@ -29,11 +29,11 @@ Compuerta 3, en Git Bash. **Salida vacía significa que pasa:**
 git ls-files -z '*.md' '*.js' '*.css' '*.html' | LC_ALL=C.UTF-8 xargs -0 grep -nP '[\x{2013}\x{2014}]'
 ```
 
-Dos detalles que costaron tres intentos: el `LC_ALL` va **sobre el `xargs`** (antes del `git` no llega al `grep`, y sin él `grep -P` falla con "supports only unibyte and UTF-8 locales"), y `git ls-files` evita colgarse en `node_modules` y los falsos positivos de `coverage/`, que es generado.
+El `LC_ALL` va **sobre el `xargs`** (antes del `git` no llega al `grep -P`, que falla sin UTF-8), y `git ls-files` evita `node_modules` y el `coverage/` generado.
 
-**Compuerta 5, desde 2026-07-30.** Dispara con `index.html`, `modules/`, `styles/` o `service-worker.js`; no con `docs/`, `scripts/` ni `tests/unit/`. Tarda ~3,5 min: conviene lanzarla en segundo plano al empezar el cierre. `pnpm run test:e2e` sella el runtime que aprobó, y `.githooks/pre-commit` bloquea el commit si falta ese sello, así que no depende de acordarse. Si el hook no está activo en el clon: `pnpm run hooks:on`. Motivo y diseño: `OPERACION.md` runbook 5.
+**Compuerta 5.** Dispara con `index.html`, `modules/`, `styles/` o `service-worker.js`; no con `docs/`, `scripts/` ni `tests/unit/`. Tarda ~3,5 min: lanzarla en segundo plano al empezar el cierre. `pnpm run test:e2e` sella el runtime que aprobó y `.githooks/pre-commit` bloquea el commit sin ese sello. Si el hook no está activo en el clon: `pnpm run hooks:on`. Motivo y diseño: `OPERACION.md` runbook 5.
 
-Si la tarea fue **solo de documentación**, aplican la 3 y nada más: decirlo explícitamente en el reporte ("sin tocar `modules/`, no hay tests que correr") en vez de dejar la duda.
+Si la tarea fue **solo de documentación**, aplica solo la 3: decirlo en el reporte ("sin tocar `modules/`, no hay tests que correr").
 
 ---
 
@@ -46,12 +46,18 @@ Formato, tipos y reglas del mensaje: `CONTRIBUTING.md` sección "Commits". Acá 
 
 ---
 
-## 3. Secuencia de documentos
+## 3. Capturas para Claude Design
 
-Cuatro ediciones siempre, dos condicionales. La única larga es la ficha de contexto: es la que se lee antes de volver a tocar esa funcionalidad.
+Si la tarea cambió algo visible (área Design o Ambos): `pnpm capturas` tras el commit, para que su `LEEME.md` cite ese hash. Rehace `../Capturas de la app`, la referencia de Claude Design. **No es compuerta:** el reporte dice si corrió o falló, y el cierre sigue. Desde un worktree, pasar como argumento la carpeta junto al clon.
+
+---
+
+## 4. Secuencia de documentos
+
+Cuatro ediciones siempre, dos condicionales. La única larga es la ficha de contexto: se lee antes de volver a tocar esa funcionalidad.
 
 1. **`docs/contexto/<sección>.md`** (edición sustantiva). Actualizar el bloque de la funcionalidad tocada: `Estado actual`, `Cambios pendientes`, `Riesgos` si aparecieron, y `Verificado contra` con el commit nuevo. En `Cambios realizados` va **una línea por hito** (`YYYY-MM-DD <ID>: qué`), nunca un párrafo: el detalle vive en el CHANGELOG. Si el bloque no existía, se escribió al empezar la tarea, no ahora.
-2. **`docs/CHANGELOG.md`** (una entrada). Antes de escribir, comprobar la rotación: si el mes de la última entrada no es el mes actual, mover el mes cerrado a `docs/changelog/YYYY-MM.md` y dejar CHANGELOG.md con el mes nuevo más el índice. Formato real del archivo, verificado el 2026-08-13: encabezado `### tipo(área): ID, título · fecha`, una línea de contexto con los ADR y la ficha, y viñetas. Cada viñeta trae el punto que **no** se deduce del diff.
+2. **`docs/CHANGELOG.md`** (una entrada). Antes de escribir, comprobar la rotación: si el mes de la última entrada no es el mes actual, mover el mes cerrado a `docs/changelog/YYYY-MM.md` y dejar CHANGELOG.md con el mes nuevo más el índice. Formato: encabezado `### tipo(área): ID, título · fecha`, una línea de contexto con los ADR y la ficha, y viñetas. Cada viñeta trae el punto que **no** se deduce del diff.
 3. **`docs/HANDOFF.md`** (una a tres líneas). Agregar la tarea al tope de "Últimas 5 tareas cerradas", **borrar la sexta** (su detalle vive en el CHANGELOG), y actualizar el sello `Revisado:` y la tabla de métricas si alguna cifra cambió. Su cabecera imprime el contrato: nada de comandos, runbooks, arquitectura ni identidad.
 4. **`docs/BOARD.md`** (borrar). Eliminar la tarjeta cerrada. Si la tarea era una rebanada, dejar la tarjeta padre con las rebanadas que faltan y **cero narrativa de lo que ya cerró**. Si la tarea destapó trabajo nuevo, entra por la skill `triaje-tarea`, no directo.
 
@@ -66,7 +72,7 @@ Y si la tarea introdujo una convención nueva, `docs/ARCHITECTURE.md` o `docs/CO
 
 ---
 
-## 4. Techos de tamaño y vigencia
+## 5. Techos de tamaño y vigencia
 
 Antes de cerrar, verificar que ningún archivo vivo superó su techo. Superarlo no se "deja pasar": obliga a podar o a partir por eje real.
 
@@ -75,11 +81,11 @@ Antes de cerrar, verificar que ningún archivo vivo superó su techo. Superarlo 
 | `CLAUDE.md` | 12 |
 | `docs/HANDOFF.md` | 6 |
 | `docs/BOARD.md` | 40 |
-| `docs/BUGS.md` | 9 (corregido 2026-08-11) |
+| `docs/BUGS.md` | 9 |
 | `docs/CHANGELOG.md` (mes corriente) | 60 (fusible: forzar rotacion, no se sube aunque el mes lo supere) |
-| `docs/ARCHITECTURE.md` | 36 (corregido 2026-08-13: el techo de 32 se fijo con las tablas 2.2 y 2.3 incompletas) |
+| `docs/ARCHITECTURE.md` | 36 |
 | `docs/CONTRIBUTING.md` | 5 |
-| `docs/DESIGN_SYSTEM.md` | 70 (corregido 2026-08-11) |
+| `docs/DESIGN_SYSTEM.md` | 70 |
 | `docs/SECURITY.md` | 8 |
 | `docs/OPERACION.md` | 10 |
 | ficha de `docs/contexto/` | 40 (objetivo 25) |
@@ -99,7 +105,7 @@ git ls-files -- '*.md' ':(exclude)docs/DECISIONS/*' ':(exclude)docs/changelog/*'
 
 ---
 
-## 5. Reporte de supervisión
+## 6. Reporte de supervisión
 
 El usuario no lee el diff: verifica en la app. **Los cuatro puntos del reporte y su orden los fija `CLAUDE.md` seccion 2** (archivos, qué cambió en cada uno, cómo verificarlo paso a paso, qué tests lo cubren); no se copian acá. Dos precisiones de ejecución: el paso a paso nombra ruta visual, sección, modal, botón y el dato exacto que debe verse distinto, y si hace falta servidor se dice el comando (`pnpm run serve`).
 

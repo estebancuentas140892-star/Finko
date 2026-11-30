@@ -1,6 +1,6 @@
 # Changelog - Finko Claude
 
-> Revisado: 2026-11-28.
+> Revisado: 2026-11-30.
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/).
 Versiones en [Semantic Versioning](https://semver.org/lang/es/).
@@ -11,6 +11,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 ---
 
 ## Mes corriente (2026-11)
+
+### chore(herramientas): CAP.1, capturas del teléfono desde main · 2026-11-30
+
+Sin ADR: es una herramienta, la app no cambia. Sin ficha de contexto: no toca una sección.
+
+- `pnpm capturas` (`scripts/capturas.mjs`) saca las pantallas que Claude Design usa como referencia: Redmi Note 11 (393 x 873, escala 2), en oscuro y en claro, 26 por tema. Escribe en `../Capturas de la app` (otra carpeta por argumento), vacía `oscuro/` y `claro/` antes y deja un `LEEME.md` con la fecha, el commit, el `CACHE_NAME` y la lista.
+- Levanta el servidor de los E2E en un puerto libre (un 8081 viejo puede ser de otra copia) y siembra con `helpers/estado.js` un escenario con fechas relativas a hoy: cada fijo y cada deuda con su pago anterior hecho, salvo una cuota vencida hace 4 días.
+- Los formularios (gasto, gasto fijo, deuda con una entidad y con una persona) salen paso a paso hasta la factura de Revisar. Si una pantalla falla, sigue con las demás y las lista al final; sale con 1 solo si no salió ninguna.
+- `cerrar-tarea` suma el paso 3: capturas tras el commit si la tarea cambió algo visible, sin ser compuerta. Para quedar bajo su techo de 8 KB se podaron frases de historia, sin cambiar reglas.
+- Salen las capturas viejas de `Entrega Claude/gastos-fijos-gf1` (con las pestañas de antes de GAS.7).
 
 ### revert(gastos): GAS.19r, lo de hoy vuelve a como estaba · 2026-11-28
 
@@ -438,14 +448,3 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 - El valor se guarda en la referencia de `datosPago`; la llave, el titular y la cuenta de antes siguen en el formulario (ocultos en el teléfono) y no se pierden al editar. Escritorio no cambia.
 - La ficha del fijo dice el nombre de su dato ("A quién le pagas · Martha Gómez").
 - Pruebas: `compromisos.test.js` (cada tipo y la ficha), `para-pagar.test.js`, `gastos-pestanas.test.js` y `movil-mv2.test.js` (la fila "Número de contrato"). Unitarias 6466/6466, E2E 585/585.
-
-### feat(gastos): GAS.13b, "Repetir este gasto" y la papelera · 2026-11-21
-
-[ADR 188](DECISIONS/188-gastos-especificacion-integral.md) D2. Tablero "Gastos · Rediseño integral". Ficha: [`contexto/gastos.md`](contexto/gastos.md). SW v832.
-
-- **"Repetir este gasto"** en vez de "Repetir hoy" (teléfono y escritorio). Abre la factura con todo igual y la fecha de hoy, lista para guardar: ahora copia también lo que se contestó de necesidad o deseo (cambia el ADR 162 D2, que lo volvía a preguntar); se cambia en la fila Detalle.
-- **La factura consultada:** la hoja dice "Gasto registrado"; "Repetir este gasto" es un secundario de 48 con borde y la papelera va a su lado, de 48. Sale "Cada cambio se guarda solo y lo puedes deshacer" (el tablero no lleva subtítulos que expliquen).
-- **La papelera** confirma con "Úsalo si lo anotaste por error." antes de lo que corrige en los saldos; no promete devoluciones.
-- **La factura de un gasto nuevo** se titula "Revisa tu gasto" (antes "Registrar gasto").
-- De paso, las pruebas de `import.test.js` que GAS.13a dejó en rojo (el importador ya traducía "Transporte") quedan con el nombre de hoy y una prueba del CSV viejo.
-- Pruebas: `gastos-telefono.test.js`, `gastos-detalle.test.js` y `movil-mv2.test.js` con los textos nuevos; Repetir un taxi llega a la factura con su respuesta. Unitarias 6464/6464, E2E 585/585 ("dos dispositivos abiertos" de `nube.test.js` en rojo una vez, verde al repetir).

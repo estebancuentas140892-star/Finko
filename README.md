@@ -1,6 +1,6 @@
 # Finko - Tu dinero, tu control
 
-> Revisado: 2026-08-11.
+> Revisado: 2026-11-30.
 
 PWA offline-first para gestión financiera personal en Colombia.
 Sin servidor. Sin cuenta. Sin rastreo. Tu información nunca sale de tu dispositivo.
@@ -72,6 +72,9 @@ pnpm perf
 
 # Fluidez en un navegador que emula un teléfono (CPU 4x): toques, scroll, arranque
 pnpm perf:fluidez            # --trazas <carpeta> guarda las trazas para DevTools
+
+# Capturas del teléfono para Claude Design (oscuro y claro, con LEEME.md)
+pnpm capturas                # → ../Capturas de la app; otra carpeta: pnpm capturas <ruta>
 ```
 
 ---
