@@ -304,11 +304,11 @@ function escenario() {
     compromiso({ id: 'f5', tipo: 'fijo', descripcion: 'Gimnasio', monto: 99_000, categoria: 'Gimnasio' }, 24),
     compromiso({
       id: 'd1', tipo: 'deuda-entidad', descripcion: 'Tarjeta Bancolombia', categoria: 'Tarjeta de crédito',
-      saldoTotal: 1_450_000, cupoTotal: 3_000_000, cuotaMensual: 180_000, tasa: 2.1,
+      saldoTotal: 1_450_000, cupoTotal: 3_000_000, cuotaMensual: 180_000, tasa: 0.28, tasaUnidad: 'EA',
     }, 6),
     compromiso({
       id: 'd2', tipo: 'deuda-entidad', descripcion: 'Libre inversión Davivienda', categoria: 'Libre inversión',
-      saldoTotal: 6_200_000, cuotaMensual: 410_000, tasa: 1.6,
+      saldoTotal: 6_200_000, cuotaMensual: 410_000, tasa: 0.22, tasaUnidad: 'EA',
     }, -4),
     compromiso({
       id: 'd3', tipo: 'deuda-personal', descripcion: 'Andrés', categoria: 'Familiar',

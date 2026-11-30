@@ -17,7 +17,7 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 Sin ADR: es una herramienta, la app no cambia. Sin ficha de contexto: no toca una sección.
 
 - `pnpm capturas` (`scripts/capturas.mjs`) saca las pantallas que Claude Design usa como referencia: Redmi Note 11 (393 x 873, escala 2), en oscuro y en claro, 26 por tema. Escribe en `../Capturas de la app` (otra carpeta por argumento), vacía `oscuro/` y `claro/` antes y deja un `LEEME.md` con la fecha, el commit, el `CACHE_NAME` y la lista.
-- Levanta el servidor de los E2E en un puerto libre (un 8081 viejo puede ser de otra copia) y siembra con `helpers/estado.js` un escenario con fechas relativas a hoy: cada fijo y cada deuda con su pago anterior hecho, salvo una cuota vencida hace 4 días.
+- Levanta el servidor de los E2E en un puerto libre (un 8081 viejo puede ser de otra copia) y siembra con `helpers/estado.js` un escenario con fechas relativas a hoy: cada fijo y cada deuda con su pago anterior hecho, salvo una cuota vencida hace 4 días. Las tasas van en decimal con `tasaUnidad`, como en `state.js` (un 1.6 se lee como 160 % y Tino avisa que la deuda crece).
 - Los formularios (gasto, gasto fijo, deuda con una entidad y con una persona) salen paso a paso hasta la factura de Revisar. Si una pantalla falla, sigue con las demás y las lista al final; sale con 1 solo si no salió ninguna.
 - `cerrar-tarea` suma el paso 3: capturas tras el commit si la tarea cambió algo visible, sin ser compuerta. Para quedar bajo su techo de 8 KB se podaron frases de historia, sin cambiar reglas.
 - Salen las capturas viejas de `Entrega Claude/gastos-fijos-gf1` (con las pestañas de antes de GAS.7).
