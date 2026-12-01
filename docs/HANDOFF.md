@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-01. Última tarea cerrada: GAS.20c y 20d, abonar, el límite y los gastos hormiga en papel.
+> Revisado: 2026-12-01. Última tarea cerrada: GAS.20f, pagar un fijo y pagar varios en papel.
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 6608/6608, 2 saltadas por la fecha (2026-12-01, GAS.20c y 20d) |
-| Tests E2E | 673/673, 5 saltadas por la fecha (2026-12-01, GAS.20c y 20d, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 6614/6614, 2 saltadas por la fecha (2026-12-01, GAS.20f) |
+| Tests E2E | 677/677, 5 saltadas por la fecha (2026-12-01, GAS.20f, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15; la primera corrida en frío da 91) |
 | Cobertura lógica | 99,6 % líneas |
@@ -25,6 +25,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**GAS.20f - pagar un fijo y pagar varios en papel, 2026-12-01**
+El papel del pago con "Sale de" y cómo queda cada cuenta; el lote con "Pagas en total", y "Pagar 3 pagos" sin otra hoja si la cuenta alcanza ([ADR 209](DECISIONS/209-un-papel-para-cada-operacion.md) D12). SW v878.
+
 **GAS.20d - el límite y los gastos hormiga en papel, 2026-12-01**
 La categoría con lo que llevas, el máximo propuesto con su medidor y lo que abarca tocando el papel; los gastos hormiga con lo que cuenta este mes ([ADR 209](DECISIONS/209-un-papel-para-cada-operacion.md) D10 y D11). SW v877.
 
@@ -34,9 +37,6 @@ La deuda, "Abonas" con las fichas "La cuota" y "Toda la deuda", lo que falta des
 **GAS.20b - el gasto fijo en papel y teclado, 2026-12-01**
 Cuánto, qué pagas en dos columnas, la empresa si es un servicio y cada cuánto con qué día en una pregunta ([ADR 209](DECISIONS/209-un-papel-para-cada-operacion.md) D7). SW v876.
 
-**GAS.20a - el papel crece y se recoge, 2026-12-01**
-Primera rebanada de "Un papel para cada operación" ([ADR 209](DECISIONS/209-un-papel-para-cada-operacion.md)): el papel solo dice lo respondido y lo que falta en una línea; si no cabe, se recoge en una tira. La deuda lo estrena. SW v875.
-
 **DEU.2 - papel y teclado, 2026-11-30**
 La deuda se escribe en su papel mientras se responde, con el teclado de Finko abajo; sin pasos ni Revisar: el papel completo es el resumen ([ADR 208](DECISIONS/208-papel-y-teclado.md)). SW v874.
 
@@ -44,7 +44,7 @@ La deuda se escribe en su papel mientras se responde, con el teclado de Finko ab
 
 ## 3. Qué sigue
 
-- **Un papel para cada operación** ([ADR 209](DECISIONS/209-un-papel-para-cada-operacion.md), GAS.20): GAS.20a a 20d cerradas; siguen 20e a 20g, un formulario por commit.
+- **Un papel para cada operación** ([ADR 209](DECISIONS/209-un-papel-para-cada-operacion.md), GAS.20): GAS.20a a 20d y 20f cerradas; siguen 20e (nuevo gasto) y 20g (las fichas).
 - **Cada dato en su sitio** ([ADR 202](DECISIONS/202-cada-dato-en-su-sitio.md), [203](DECISIONS/203-lo-esencial-en-la-fila-el-resto-en-la-factura.md)): SIT.1 y SIT.2 aplicadas enteras; Movimientos ya usa la fila de Día a día en el teléfono ([ADR 204](DECISIONS/204-movimientos-con-la-fila-de-dia-a-dia.md)).
 - **Movimientos y teléfonos** ([ADR 200](DECISIONS/200-movimientos-buscar-y-filtrar.md), [199](DECISIONS/199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md)): lienzos aplicados. Falta TalkBack, `text-scale` en el Redmi al 115 % y la isla de un iPhone instalado.
 - **Gastos, el lienzo** ([ADR 198](DECISIONS/198-gastos-accesibles.md)): aplicado; falta un recorrido con TalkBack.

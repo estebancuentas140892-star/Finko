@@ -207,6 +207,36 @@ const PANTALLAS = [
     ],
   },
   {
+    // GAS.20f (ADR 209 D12): pagar un fijo en papel.
+    nombre: 'pagar-fijo', titulo: 'Pagar un fijo', ruta: '#fijos',
+    antes: (page) => page.evaluate(() => {
+      const b = document.createElement('button');
+      b.dataset.action = 'agenda-marcar-pagado-fijo';
+      b.dataset.id = 'f1';
+      document.body.appendChild(b);
+      b.click();
+      b.remove();
+    }),
+    listo: '.modal--pago-papel',
+  },
+  {
+    // GAS.20f (ADR 209 D12): pagar varios en papel. La semilla no tiene nada
+    // vencido: el arriendo, EPM y Claro hogar se mueven a hoy solo en esta página.
+    nombre: 'pagar-varios', titulo: 'Pagar varios', ruta: '#fijos',
+    antes: (page) => page.evaluate(async () => {
+      const { S } = await import('/modules/core/state.js');
+      const hoy = new Date().getDate();
+      for (const c of S.compromisos) if (['f1', 'f2', 'f3'].includes(c.id)) c.diaPago = hoy;
+      const b = document.createElement('button');
+      b.dataset.action = 'compromisos-pagar-lote';
+      b.dataset.tipo = 'fijo';
+      document.body.appendChild(b);
+      b.click();
+      b.remove();
+    }),
+    listo: '#modal-pago-lote[data-open] .pago-papel',
+  },
+  {
     nombre: 'deuda-entidad', titulo: 'Deuda con una entidad', ruta: '#deudas',
     antes: (page) => page.locator('.deudas-agregar[data-tipo="deuda-entidad"]').click(),
     listo: '#modal-compromiso[data-open] #form-compromiso',

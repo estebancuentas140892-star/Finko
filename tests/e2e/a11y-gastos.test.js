@@ -160,5 +160,28 @@ for (const tema of ['dark', 'light']) {
       await revisar(page, 'nueva deuda', malos);
       expect(malos, malos.join('\n')).toEqual([]);
     });
+
+    // GAS.20f (ADR 209 D12): pagar un fijo y pagar varios en papel.
+    test('pagar un fijo y pagar varios en papel', async ({ page }) => {
+      test.setTimeout(90_000);
+      await sembrar(page, estadoBase({
+        cuentas: [CUENTA, { id: 'c2', nombre: 'Bancolombia', banco: 'Bancolombia', tipo: 'Ahorros', saldo: 20_000, activa: true, fechaCreacion: '2026-01-01T00:00:00.000Z' }],
+        compromisos: [
+          { id: 'f1', tipo: 'fijo', descripcion: 'Netflix', categoria: 'Streaming', marcaId: 'netflix', monto: 44_900, diaPago: 1, frecuencia: 'Mensual', activo: true, fechaCreacion: '2026-01-01T00:00:00.000Z' },
+          { id: 'f2', tipo: 'fijo', descripcion: 'Arriendo', categoria: 'Arriendo', monto: 1_350_000, diaPago: 1, frecuencia: 'Mensual', activo: true, fechaCreacion: '2026-01-01T00:00:00.000Z' },
+        ],
+      }));
+      const malos = [];
+      await page.goto('/#fijos');
+      await page.waitForTimeout(700);
+      await abrir(page, 'agenda-marcar-pagado-fijo', { id: 'f1' });
+      await expect(page.locator('.modal--pago-papel')).toBeVisible();
+      await revisar(page, 'pagar un fijo', malos);
+      await page.locator('.modal--pago-papel [data-role="cancelar"]').click();
+      await abrir(page, 'compromisos-pagar-lote', { tipo: 'fijo' });
+      await expect(page.locator('#modal-pago-lote .pago-papel')).toBeVisible();
+      await revisar(page, 'pagar varios', malos);
+      expect(malos, malos.join('\n')).toEqual([]);
+    });
   });
 }

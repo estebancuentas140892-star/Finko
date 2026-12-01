@@ -35,6 +35,8 @@ import { abrirModal, cerrarModal } from '../../ui/modales.js';
 import { hoy, f } from '../../infra/utils.js';
 import { confirmar } from '../../ui/confirm.js';
 import { resolverPagoConSelector, cuentaHabitualDe, mensajeSinSaldo } from '../../infra/cuenta-helper.js';
+import { tejaDePago } from '../../infra/fila-pago.js';
+import { htmlPapelPago } from '../../ui/papel.js';
 import { renderBannerProposito } from '../../ui/proposito.js';
 import { debitosAutomaticosVencidos, creditosAutomaticosVencidos, resolverDebitosContraCuentas, MESES_CATCHUP_AUTOMATICOS } from './logic.js';
 import { renderAgenda, renderFormAutomaticos, navegarMes, mostrarDia, abrirDia, soltarDia, marcarEntradaSeccion, resumenMesVisible, diaSeleccionado } from './view.js';
@@ -155,6 +157,8 @@ function _mostrarDia(el) {
  *
  * @param {HTMLElement} el - botón con data-id del compromiso y data-mes del mes visible.
  */
+const _MESES_LARGOS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
 async function _marcarPagadoGastoFijo(el) {
   const id = el.dataset.id;
   if (!id) return;
@@ -189,7 +193,21 @@ async function _marcarPagadoGastoFijo(el) {
     monto,
     `registrar el pago de "${comp.descripcion}"`,
     // PAG.1 (ADR 175 D2): a dónde se paga, arriba de las cuentas.
-    { preferidaId: cuentaHabitualDe(comp.id, S.gastos, S.cuentas), datosPago: comp.datosPago ?? null },
+    // GAS.20f (ADR 209 D12): en el teléfono, la hoja es el papel del pago.
+    {
+      preferidaId: cuentaHabitualDe(comp.id, S.gastos, S.cuentas),
+      datosPago: comp.datosPago ?? null,
+      papel: {
+        titulo: `Pagar ${comp.descripcion}`,
+        pintar: (cuenta) => htmlPapelPago({
+          teja: tejaDePago(comp, comp.descripcion, S.categoriasPersonalizadas),
+          nombre: comp.descripcion,
+          sub: `Gasto fijo de ${_MESES_LARGOS[Number(prefijo.slice(5, 7)) - 1] ?? ''}`,
+          monto,
+          cuenta,
+        }),
+      },
+    },
   );
   if (splits === null) return; // canceló o fue redirigido a Mis Cuentas
 

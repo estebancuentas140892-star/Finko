@@ -26,13 +26,13 @@ import { mostrarErroresForm } from '../../infra/form-errors.js';
 import { f, hoy, esc as _esc, fechaLegible } from '../../infra/utils.js';
 import { confirmar } from '../../ui/confirm.js';
 import { mostrarToast } from '../../ui/toast.js';
-import { resolverPagoConPreferida, resolverPagoConSelector, wireToggleDebitoAutomatico, cuentaHabitualDe, VOLVER, mensajeSinSaldo } from '../../infra/cuenta-helper.js';
+import { resolverPagoConPreferida, resolverPagoConSelector, wireToggleDebitoAutomatico, cuentaHabitualDe, cuentaPropuesta, nombreCortoCuenta, VOLVER, mensajeSinSaldo } from '../../infra/cuenta-helper.js';
 import { asignarSplitsPorItem } from '../../infra/distribuir-pago.js';
 import { gastoDePagoCompromiso, bajarSaldoDeuda, fechaPagoDelMes, aplicarPagosCompromisos, gmfDeRetiro, anotarPagadoPorFuera } from '../../infra/pago-compromiso.js';
 import { vencimientosSinPagar, ocurrenciasEnRango } from '../../infra/vencimientos.js';
 import { wireIconoPicker } from '../../infra/icon-picker.js';
 import { resolverMarca, marcaEnCategoriaAgenda, marcaPorId, tejaMarca } from '../../infra/marcas.js';
-import { htmlFilaPapel, fechaPapel } from '../../ui/papel.js';
+import { htmlFilaPapel, fechaPapel, saleDePapel } from '../../ui/papel.js';
 import { renderBannerProposito } from '../../ui/proposito.js';
 import { prefijoMesBloque } from '../../infra/mes-bloque.js';
 import { esCategoriaAgenda, datoPagoDeFijo, DATO_PAGO_FIJO_OTROS } from '../../core/constants.js';
@@ -1765,12 +1765,9 @@ function _pintarPapelAbono(form, deuda) {
   const cuentaId = form.querySelector('[name="cuentaId"]:checked')?.value ?? '';
   const cuenta = (S.cuentas ?? []).find(c => c.id === cuentaId);
   if (cuenta) {
-    const tiene = Number(cuenta.saldo) || 0;
-    const alcanza = tiene >= monto;
-    const sub = alcanza ? `Te quedan ${f(tiene - monto)}` : `Tiene ${f(tiene)}, faltan ${f(monto - tiene)}`;
-    renglon('#abono-papel-cuenta', htmlFilaPapel({ icono: 'i-cuentas', rotulo: 'Sale de', valor: cuenta.nombre, sub, alerta: !alcanza }),
-      `Sale de ${cuenta.nombre}. ${sub}. Cambiar`);
-    form.querySelector('#abono-papel-cuenta')?.classList.toggle('papel__fila--alerta', !alcanza);
+    const sale = saleDePapel(cuenta, monto);
+    renglon('#abono-papel-cuenta', sale.html, `Sale de ${cuenta.nombre}. ${sale.sub}. Cambiar`);
+    form.querySelector('#abono-papel-cuenta')?.classList.toggle('papel__fila--alerta', !sale.alcanza);
   }
   const fecha = form.querySelector('[name="fecha"]')?.value ?? '';
   const dicha = fechaPapel(fecha, hoy());
@@ -2479,7 +2476,9 @@ function _abrirLote(prefijoMes, marcados = null, tipo = null) {
   // Atención hoy que abrió este modal.
   const titulo = document.getElementById('modal-pago-lote-title');
   if (titulo) titulo.textContent = tituloObligaciones(resumenObligaciones(pendientes));
-  body.innerHTML   = renderFormPagoLote(pendientes, marcados);
+  // GAS.20f (ADR 209 D12): en el teléfono, el lote es su papel.
+  const tel = window.matchMedia?.('(max-width: 1023px)').matches ?? false;
+  body.innerHTML   = renderFormPagoLote(pendientes, marcados, { papel: tel });
   body.dataset.mes = prefijo;
   _actualizarTotalLote();
   abrirModal(overlay);
@@ -2491,6 +2490,20 @@ function _abrirLote(prefijoMes, marcados = null, tipo = null) {
  */
 function _pagarLote(el) {
   _abrirLote(el?.dataset?.mes || _prefijoMesActual(), null, el?.dataset?.tipo || null);
+}
+
+/**
+ * GAS.20f (ADR 209 D12): la cuenta que propone el lote: la habitual si todos
+ * los marcados la comparten (HF.2a); si no, la de mayor saldo. La misma que
+ * traía marcada "¿Desde qué cuenta pagas?".
+ * @param {string[]} ids
+ * @returns {import('../../core/state.js').Cuenta|null}
+ */
+function _cuentaDelLote(ids) {
+  const activas = (S.cuentas ?? []).filter(c => c.activa !== false);
+  if (activas.length === 0) return null;
+  const habituales = new Set(ids.map(id => cuentaHabitualDe(id, S.gastos, S.cuentas)));
+  return cuentaPropuesta(activas, habituales.size === 1 ? [...habituales][0] : null) ?? null;
 }
 
 /**
@@ -2515,15 +2528,43 @@ function _actualizarTotalLote() {
   const conteo = body.querySelector('[data-role="lote-conteo"]');
   if (conteo) conteo.textContent = `${marcados.length} de ${todos} ${todos === 1 ? 'seleccionado' : 'seleccionados'}`;
 
+  // GAS.20f (ADR 209 D12): en el papel, el botón dice cuántos pagos.
+  const papel = body.querySelector('.pago-papel') !== null;
   const textoEl = body.querySelector('[data-role="lote-cta-texto"]');
   if (textoEl) {
     textoEl.textContent = vacio
       ? 'Elige al menos un pago'
-      : marcados.length === 1 ? 'Pagar 1 pago' : `Pagar los ${marcados.length}`;
+      : marcados.length === 1 ? 'Pagar 1 pago' : papel ? `Pagar ${marcados.length} pagos` : `Pagar los ${marcados.length}`;
   }
 
-  const btn = body.querySelector('[data-action="compromisos-confirmar-lote"]');
+  const btn = body.querySelector('.lote-pie__pagar');
   if (btn) btn.disabled = marcados.length === 0;
+  if (papel) _pintarPapelLote(body, marcados.map(ch => ch.dataset.loteId), total);
+}
+
+/**
+ * GAS.20f (ADR 209 D12): "Pagas en total" con su lectura y "Sale de" con lo
+ * que le queda a la cuenta (en ámbar si no alcanza). Con una sola cuenta,
+ * "Sale de" no se toca: no hay otra que elegir.
+ * @param {HTMLElement} body
+ * @param {string[]} ids los marcados.
+ * @param {number} total
+ */
+function _pintarPapelLote(body, ids, total) {
+  const cifra = body.querySelector('[data-role="lote-cifra"]');
+  if (cifra) cifra.innerHTML = htmlCifraPapel('Pagas en total', total);
+  const sale = body.querySelector('[data-role="lote-sale"]');
+  const caja = body.querySelector('[data-role="lote-sale-caja"]');
+  const cuenta = ids.length > 0 ? _cuentaDelLote(ids) : null;
+  if (caja) caja.hidden = !cuenta;
+  if (!sale || !cuenta) return;
+  const varias = (S.cuentas ?? []).filter(c => c.activa !== false).length > 1;
+  const nombre = nombreCortoCuenta(cuenta);
+  const s = saleDePapel({ nombre, saldo: cuenta.saldo }, total, { chev: varias });
+  sale.innerHTML = s.html;
+  sale.disabled = !varias;
+  sale.classList.toggle('papel__fila--alerta', !s.alcanza);
+  sale.setAttribute('aria-label', `Sale de ${nombre}. ${s.sub}.${varias ? ' Elegir otra cuenta' : ''}`);
 }
 
 /**
@@ -2547,9 +2588,11 @@ function _actualizarTotalLote() {
  * cerrarse el de arriba. Si el usuario cancela ahí, vuelve a "Por pagar" con la
  * tarjeta del lote intacta (un toque para reintentar).
  */
-async function _confirmarLote() {
+async function _confirmarLote(_el, { elegir = false } = {}) {
   const body = document.getElementById('modal-pago-lote-body');
   if (!body) return;
+  // GAS.20f (ADR 209 D12): en el papel, "Sale de" ya dice de dónde sale.
+  const papel = body.querySelector('.pago-papel') !== null;
 
   const prefijo = body.dataset.mes || _prefijoMesActual();
   const ids = [...body.querySelectorAll('.lote-row__check:checked')]
@@ -2573,11 +2616,18 @@ async function _confirmarLote() {
   // selector abre en ella; si no coinciden, no hay una que proponer.
   const habituales = new Set(pendientes.map(p => cuentaHabitualDe(p.id, S.gastos, S.cuentas)));
   const preferidaId = habituales.size === 1 ? [...habituales][0] : null;
+  // GAS.20f: con el papel, "Pagar 3 pagos" sale de la cuenta que dice "Sale
+  // de" si le alcanza; tocar "Sale de", o una que no alcanza, abre la hoja de
+  // la cuenta, que sigue diciendo qué hacer si no alcanza (INI.3).
+  const propuesta = papel && !elegir ? _cuentaDelLote(ids) : null;
+  const directo = propuesta && (Number(propuesta.saldo) || 0) >= total
+    ? [{ cuentaId: propuesta.id, monto: total }]
+    : null;
   // OB.1: el contexto no repite cuántos ni en qué estado (el usuario los
   // acaba de marcar) y no puede decir "vencidos" de lo que vence hoy.
   // INI.2d (ADR 152 D6): la hoja de la cuenta trae "Volver", que regresa a
   // esta hoja con las mismas casillas.
-  const splits = await resolverPagoConSelector(
+  const splits = directo ?? await resolverPagoConSelector(
     S.cuentas,
     total,
     pendientes.length === 1 ? 'registrar este pago' : 'registrar estos pagos',
@@ -2721,6 +2771,8 @@ export function initCompromisos() {
     if (hecho) _renderTodo();
   });
   registrarAccion('compromisos-confirmar-lote', _confirmarLote);
+  // GAS.20f (ADR 209 D12): tocar "Sale de" en el papel del lote.
+  registrarAccion('compromisos-lote-cuenta', (el) => _confirmarLote(el, { elegir: true }));
 
   // ADR 132 D7: la fila de Por pagar abre su hoja, armada con los datos del
   // compromiso (la cuota del mes, cuánto falta, la tasa y el día de pago). Es

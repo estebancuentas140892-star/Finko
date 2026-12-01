@@ -4,7 +4,7 @@
  * sigue, y la fecha del papel.
  */
 import { describe, it, expect } from 'vitest';
-import { htmlFilaPapel, fechaPapel } from '../../modules/ui/papel.js';
+import { htmlFilaPapel, fechaPapel, saleDePapel, htmlPapelPago } from '../../modules/ui/papel.js';
 
 const texto = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 
@@ -34,5 +34,40 @@ describe('fechaPapel()', () => {
     expect(fechaPapel('2026-11-28', '2026-12-01')).toBe('Sábado 28 de noviembre');
     expect(fechaPapel('2025-12-31', '2026-01-02')).toBe('Miércoles 31 de diciembre de 2025');
     expect(fechaPapel('', '2026-12-01')).toBe('');
+  });
+});
+
+describe('GAS.20f (ADR 209 D12): el papel de un pago', () => {
+  it('"Sale de" dice lo que le queda a la cuenta, o lo que falta en ámbar', () => {
+    const alcanza = saleDePapel({ nombre: 'Bancolombia', saldo: 2_870_000 }, 1_350_000);
+    expect(alcanza.alcanza).toBe(true);
+    expect(alcanza.sub).toBe('Te quedan $1.520.000');
+    expect(texto(alcanza.html)).toBe('Sale de Bancolombia Te quedan $1.520.000');
+    expect(alcanza.html).not.toContain('papel__chev');
+    const falta = saleDePapel({ nombre: 'Nequi', saldo: 342_500 }, 350_000, { chev: true });
+    expect(falta.alcanza).toBe(false);
+    expect(falta.sub).toBe('Tiene $342.500, faltan $7.500');
+    expect(falta.html).toContain('papel__sub--alerta');
+    expect(falta.html).toContain('papel__chev');
+  });
+
+  it('el sello, lo que se paga con su mes, "Pagas" y "Sale de"', () => {
+    const d = document.createElement('div');
+    d.innerHTML = htmlPapelPago({ teja: '<span class="cat-teja">A</span>', nombre: 'Arriendo', sub: 'Gasto fijo de diciembre', monto: 1_350_000, cuenta: { nombre: 'Bancolombia', saldo: 2_870_000 } });
+    expect(d.querySelector('.factura__tipo').textContent).toBe('Pago');
+    expect([...d.querySelectorAll('.papel__quien .papel__v')].map(v => v.textContent)).toEqual(['Arriendo', 'Gasto fijo de diciembre']);
+    expect(d.querySelector('.papel__cifra .papel__k-cifra').textContent).toBe('Pagas');
+    expect(d.querySelector('.papel__cifra .papel__monto').textContent).toBe('$1.350.000');
+    const sale = d.querySelector('[data-role="papel-sale"]');
+    expect(texto(sale.innerHTML)).toBe('Sale de Bancolombia Te quedan $1.520.000');
+    expect(sale.classList.contains('papel__fila--alerta')).toBe(false);
+    expect(d.querySelector('.papel').getAttribute('aria-label')).toBe('Pagas $1.350.000: Arriendo');
+
+    d.innerHTML = htmlPapelPago({ nombre: 'Arriendo', monto: 1_350_000, cuenta: { nombre: 'Nequi', saldo: 342_500 } });
+    expect(d.querySelector('[data-role="papel-sale"]').classList.contains('papel__fila--alerta')).toBe(true);
+    expect(d.querySelector('.papel__teja')).toBeNull();
+    // Sin cuenta (no hay ninguna), sin "Sale de".
+    d.innerHTML = htmlPapelPago({ nombre: 'Arriendo', monto: 1_350_000 });
+    expect(d.querySelector('[data-role="papel-sale"]')).toBeNull();
   });
 });

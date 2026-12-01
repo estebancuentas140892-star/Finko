@@ -7362,3 +7362,28 @@ describe('GAS.20c (ADR 209 D9): abonar a una deuda en papel', () => {
     expect(quienPapelDeuda({ tipo: 'deuda-entidad', descripcion: 'Libre inversión Davivienda', categoria: 'Libre inversión' }).teja).toContain('bank-avatar');
   });
 });
+
+describe('GAS.20f (ADR 209 D12): pagar varios en papel', () => {
+  it('las filas en el papel, "Pagas en total", "Sale de" y el botón', () => {
+    document.body.innerHTML = renderFormPagoLote([
+      { id: 'a', descripcion: 'Arriendo', monto: 900_000, dia: 5, diasRestantes: -8 },
+      { id: 'b', descripcion: 'Netflix', monto: 40_000, dia: 12, diasRestantes: -1 },
+    ], null, { papel: true });
+    const raiz = document.querySelector('.pago-papel.pago-papel--lote');
+    expect(raiz.classList.contains('form-papel')).toBe(true);
+    expect(raiz.dataset.papelColor).toBe('indigo');
+    expect(raiz.querySelector('.papel .factura__tipo').textContent).toBe('Pagos');
+    const filas = raiz.querySelectorAll('.papel .lote-lista--papel .lote-row');
+    expect(filas).toHaveLength(2);
+    expect([...raiz.querySelectorAll('.lote-row__check')].every(c => c.checked)).toBe(true);
+    expect(raiz.querySelector('.papel [data-role="lote-cifra"]')).not.toBeNull();
+    const sale = raiz.querySelector('.papel [data-role="lote-sale"]');
+    expect(sale.dataset.action).toBe('compromisos-lote-cuenta');
+    expect(sale.closest('[data-role="lote-sale-caja"]').hidden).toBe(true);
+    const pagar = raiz.querySelector('.papel-teclado .lote-pie__pagar');
+    expect(pagar.dataset.action).toBe('compromisos-confirmar-lote');
+    expect(pagar.querySelector('[data-role="lote-cta-texto"]')).not.toBeNull();
+    // Sin el pie de escritorio.
+    expect(document.querySelector('.lote-pie-caja')).toBeNull();
+  });
+});

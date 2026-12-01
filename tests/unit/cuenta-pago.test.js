@@ -210,3 +210,59 @@ describe('resolverPagoConSelector(): la hoja', () => {
     expect(await promesa).toBe(VOLVER);
   });
 });
+
+describe('GAS.20f (ADR 209 D12): la hoja del pago en papel', () => {
+  const marcar = (id) => {
+    const r = document.querySelector(`input[name="cuentaId"][value="${id}"]`);
+    r.checked = true;
+    r.dispatchEvent(new Event('change', { bubbles: true }));
+  };
+  const papel = {
+    titulo: 'Pagar Arriendo',
+    pintar: (c) => `<div class="papel" data-papel-hoja><p data-prueba="sale">${c.nombre} ${c.saldo}</p></div>`,
+  };
+  const media = globalThis.matchMedia;
+  afterEach(() => { globalThis.matchMedia = media; });
+
+  it('cada cuenta dice cómo queda; sin "Total a pagar": lo dice "Pagas"', () => {
+    const d = div(htmlHojaCuentaPago(CUENTAS, 463_800, 'c1', { papel: true }));
+    expect(d.querySelector('.cuenta-pago__total')).toBeNull();
+    expect(d.querySelectorAll('.cuenta-pago__saldo')).toHaveLength(0);
+    const subs = [...d.querySelectorAll('.cuenta-pago__sub')];
+    expect(subs.map(s => s.textContent)).toEqual([`Te quedan ${f(1_376_200)}`, `Te quedan ${f(48_700)}`, `No alcanza: tiene ${f(9_800)}`]);
+    expect(subs.map(s => s.classList.contains('cuenta-pago__sub--alerta'))).toEqual([false, false, true]);
+    // El tipo va junto al nombre.
+    expect(d.querySelector('.cuenta-pago__nombre .cuenta-pago__tipo').textContent).toBe('Ahorros');
+  });
+
+  it('en el teléfono: el título, el papel de quien llama con la cuenta marcada y la pregunta abajo', async () => {
+    globalThis.matchMedia = () => ({ matches: true, addEventListener() {}, removeEventListener() {} });
+    const promesa = resolverPagoConSelector(CUENTAS, 463_800, 'pagar', { preferidaId: 'c1', papel });
+    await new Promise(r => setTimeout(r, 0));
+    expect(document.querySelector('.modal--pago-papel')).not.toBeNull();
+    expect(document.getElementById('cuenta-pref-title').textContent).toBe('Pagar Arriendo');
+    expect(document.getElementById('cuenta-pref-pregunta').textContent).toBe('¿Desde qué cuenta pagas?');
+    expect(document.querySelector('.pago-papel').dataset.papelColor).toBe('indigo');
+    expect(document.querySelector('[data-prueba="sale"]').textContent).toBe('Bancolombia 1840000');
+    const pagar = document.querySelector('[data-role="confirmar"]');
+    expect(pagar.querySelector('[data-texto]').textContent).toBe(`Pagar ${f(463_800)}`);
+    expect(pagar.querySelector('svg use').getAttribute('href')).toBe('#i-check-circle');
+    // Marcar otra cuenta: el papel la dice.
+    marcar('c2');
+    expect(document.querySelector('[data-prueba="sale"]').textContent).toBe('Nequi 512500');
+    // El toque cae en el texto del botón: también paga.
+    pagar.querySelector('[data-texto]').click();
+    expect(await promesa).toEqual([{ cuentaId: 'c2', monto: 463_800 }]);
+  });
+
+  it('en escritorio, la hoja de siempre', async () => {
+    globalThis.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
+    const promesa = resolverPagoConSelector(CUENTAS, 463_800, 'pagar', { preferidaId: 'c1', papel });
+    await new Promise(r => setTimeout(r, 0));
+    expect(document.querySelector('.modal--pago-papel')).toBeNull();
+    expect(document.getElementById('cuenta-pref-title').textContent).toBe('¿Desde qué cuenta pagas?');
+    expect(document.querySelector('.cuenta-pago__total')).not.toBeNull();
+    document.querySelector('[data-role="cancelar"]').click();
+    expect(await promesa).toBeNull();
+  });
+});

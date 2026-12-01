@@ -1,6 +1,6 @@
 # Ficha de contexto: Papel y teclado en Gastos
 
-> Revisado: 2026-12-01 (GAS.20c y 20d).
+> Revisado: 2026-12-01 (GAS.20f).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md). El motor (`ui/preguntas.js`, modo `data-papel`) vive en [`captura.md`](captura.md); el papel de la deuda, en [`deudas.md`](deudas.md). Esta ficha junta lo de cada formulario de Gastos que pasa a papel y teclado con el [ADR 209](../DECISIONS/209-un-papel-para-cada-operacion.md).
 
@@ -9,8 +9,8 @@
 ## Un papel para cada operación (GAS.20, ADR 209)
 
 - **Objetivo**          : llevar papel y teclado a los nueve formularios de Gastos (la "Propuesta 3" del lienzo "Finko · Formularios de deuda"): cada operación con su sello, su color, su cifra y sus renglones; una pregunta abajo y el papel que crece arriba.
-- **Estado actual**     : GAS.20a (el motor y las deudas), GAS.20b (el gasto fijo), GAS.20c (abonar) y GAS.20d (el límite y los gastos hormiga) cerradas. Faltan el nuevo gasto (20e), pagar (20f) y las fichas (20g).
-- **Verificado contra** : GAS.20c y 20d (2026-12-01).
+- **Estado actual**     : GAS.20a (el motor y las deudas), GAS.20b (el gasto fijo), GAS.20c (abonar), GAS.20d (el límite y los gastos hormiga) y GAS.20f (pagar un fijo y pagar varios) cerradas. Faltan el nuevo gasto (20e) y las fichas (20g).
+- **Verificado contra** : GAS.20f (2026-12-01).
 
 **Dónde vive**
 
@@ -23,6 +23,8 @@
 | Las piezas que comparten los dominios | `modules/ui/papel.js` | `htmlRenglonPapel`, `htmlCifraPapel`, `htmlFilaPapel`, `fechaPapel` | `views/formularios.js` las reexporta para no mover sus importadores |
 | El papel del abono | `compromisos/views/formularios.js` + `index.js` | `_htmlPapelAbono()`, `quienPapelDeuda()`; `_pintarPapelAbono(form, deuda)` | renglones `#abono-papel-*`; "Sale de" y "Fecha" con `data-papel-resumen`; las fichas en el `data-atajos` de la cifra |
 | El papel del límite | `presupuesto/view.js` + `index.js` | `renderFormLimiteTelefono({ categoria, modo, sub, paso, monto })`, `htmlMedidorLimite()`; `_cambiarHojaNueva()` | arma su papel a mano (sin el motor); `paso`: `1`, `2`, `'alcance'` o `'listo'`; `monto: null` es la propuesta del motor |
+| Pagar un fijo | `infra/cuenta-helper.js` + `agenda/index.js` | `resolverPagoConSelector(…, { papel })` → `_mostrarSelectorPreferida`; `htmlPapelPago()` y `saleDePapel()` de `ui/papel.js` | `papel: { titulo, pintar(cuenta) }`; solo bajo 1024 px y con dos o más cuentas (`.modal--pago-papel`) |
+| Pagar varios | `compromisos/views/lote.js` + `index.js` | `renderFormPagoLote(…, { papel })`, `_htmlLotePapel()`; `_pintarPapelLote()`, `_cuentaDelLote()`, acción `compromisos-lote-cuenta` | "Sale de" abre la hoja de la cuenta; "Pagar N pagos" paga directo si alcanza |
 | El papel de los gastos hormiga | `presupuesto/view.js` + `index.js` | `renderFormHormiga()`, `textoMesHormiga()`; `_pintarPapelHormiga(form)` | por el motor; "Máximo al mes" es su opcional |
 
 **Riesgos**:
@@ -33,6 +35,8 @@
 - **Las fichas no siguen** (`data-atajos`): escriben la cifra y despachan `input`; se confirma con "Listo". El motor las lee cada vez que muestra la pregunta: el dominio puede cambiarlas.
 - **Lo que va al final** (`data-papel-resumen`) se esconde mientras haya otra pregunta en pantalla; lo opcional también espera al final cuando lo obligatorio viene puesto desde el principio (el abono).
 - **El límite no usa el motor**: su hoja se repinta entera en cada paso (`_cambiarHojaNueva`), con el foco en `#limite-pregunta`; las reglas que esconden lo que no es la pregunta van con `.form-preguntas` para no tocarlo.
+- **Un `data-role` dentro de un botón de la hoja de la cuenta lo rompe**: su clic busca `closest('[data-role]')`; el texto del botón va en `[data-texto]` (GAS.20f).
+- **El lote en papel tiene dos botones con acción**: "Sale de" (`compromisos-lote-cuenta`) y el principal (`.lote-pie__pagar`, `compromisos-confirmar-lote`); `_actualizarTotalLote` apaga solo el segundo.
 - **Las reglas del fijo con pasos** (`#form-gasto-fijo.form-preguntas` de GF.2 a GAS.15i) siguen en `captura.css`: las que solo valen con pasos van con `:not(.form-papel)`.
 
 **Cambios pendientes**:
@@ -41,6 +45,7 @@
 
 **Cambios realizados**:
 
+- 2026-12-01 GAS.20f (ADR 209 D12): pagar un fijo y pagar varios en papel, en índigo.
 - 2026-12-01 GAS.20d (ADR 209 D10 y D11): el nuevo límite y los gastos hormiga en papel, en girasol.
 - 2026-12-01 GAS.20c (ADR 209 D9): abonar a una deuda en papel, con las fichas sobre el teclado.
 

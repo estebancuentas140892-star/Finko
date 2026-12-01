@@ -12,6 +12,17 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(gastos): GAS.20f, pagar un fijo y pagar varios en papel · 2026-12-01
+
+[ADR 209](DECISIONS/209-un-papel-para-cada-operacion.md) D12. Fichas: [`contexto/papel.md`](contexto/papel.md) y [`contexto/deudas.md`](contexto/deudas.md). SW v878.
+
+- **Pagar un fijo** ("Marcar pagado" en el teléfono, con dos o más cuentas): la hoja es el papel del pago ("Pagar Arriendo"), con el fijo y su mes, "Pagas" y "Sale de" con lo que le queda a la cuenta; abajo, "¿Desde qué cuenta pagas?" con cómo queda cada una ("No alcanza: tiene $342.500" en ámbar). Marcar otra cuenta la dice en el papel.
+- **`cuenta-helper.js` no importa la interfaz**: recibe `papel: { titulo, pintar(cuenta) }` y el dominio arma el papel con `htmlPapelPago` y `saleDePapel` (`ui/papel.js`); el abono usa la misma "Sale de".
+- **Pagar varios**: las filas del lote van en el papel, con "Pagas en total" y "Sale de" (la habitual si todos la comparten; si no, la de mayor saldo). "Pagar 3 pagos" paga sin otra hoja si esa cuenta alcanza; tocar "Sale de", o una que no alcanza, abre la hoja de la cuenta con "Volver" y "Completa el pago". El título sigue diciendo el estado ("Pagos vencidos").
+- **Si no cabe**: el pago de un fijo se desliza entero con el botón abajo; en el lote, a 360 px o menos, la cifra de cada pago baja bajo su nombre.
+- `pnpm capturas` saca "Pagar un fijo" y "Pagar varios".
+- Pruebas: unitarias de `saleDePapel`, `htmlPapelPago`, la hoja de la cuenta en papel (también el toque en el texto del botón) y el lote en papel; E2E nueva `pagar-papel.test.js` (390 y 320 px), la hoja en papel en `a11y-gastos.test.js` y las de Inicio que abrían la hoja con el botón del lote, que ahora la abren con "Sale de". Unitarias 6614/6614 (2 saltadas por la fecha), E2E 677/677 con `--workers=2`, 5 saltadas por la fecha.
+
 ### feat(limites): GAS.20d, el nuevo límite y los gastos hormiga en papel · 2026-12-01
 
 [ADR 209](DECISIONS/209-un-papel-para-cada-operacion.md) D10 y D11. Fichas: [`contexto/papel.md`](contexto/papel.md) y [`contexto/limites.md`](contexto/limites.md). Va en el mismo commit que GAS.20c (SW v877).

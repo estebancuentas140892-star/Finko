@@ -7,6 +7,7 @@
 
 import { esc as _esc, f } from '../infra/utils.js';
 import { montoEnPalabras } from './teclado-finko.js';
+import { htmlFacturaSello } from './factura.js';
 
 const _PUNTOS = '<span class="papel__puntos" aria-hidden="true"></span>';
 
@@ -25,6 +26,55 @@ export function htmlFilaPapel({ icono, rotulo, valor, sub = '', alerta = false, 
     + `<span class="papel__txt"><span class="papel__k-chico">${_esc(rotulo)}</span><span class="papel__v-fila">${_esc(valor)}</span>`
     + `${sub ? `<span class="papel__sub${alerta ? ' papel__sub--alerta' : ''}">${_esc(sub)}</span>` : ''}</span>`
     + (chev ? '<svg class="icon papel__chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>' : '');
+}
+
+/**
+ * GAS.20f (ADR 209 D12): "Sale de" en el papel de un pago o un abono: la
+ * cuenta y lo que le queda ("Te quedan $1.520.000") o, si no alcanza, lo que
+ * tiene y lo que falta, en ámbar.
+ *
+ * @param {{ nombre?: string, saldo?: number }} cuenta
+ * @param {number} monto
+ * @param {{ chev?: boolean }} [opciones] `chev`: la flecha de "se toca para cambiarla".
+ * @returns {{ html: string, sub: string, alcanza: boolean }}
+ */
+export function saleDePapel(cuenta, monto, { chev = false } = {}) {
+  const tiene = Number(cuenta?.saldo) || 0;
+  const m = Number(monto) || 0;
+  const alcanza = tiene >= m;
+  const sub = alcanza ? `Te quedan ${f(tiene - m)}` : `Tiene ${f(tiene)}, faltan ${f(m - tiene)}`;
+  const html = htmlFilaPapel({ icono: 'i-cuentas', rotulo: 'Sale de', valor: cuenta?.nombre ?? '', sub, alerta: !alcanza, chev });
+  return { html, sub, alcanza };
+}
+
+/**
+ * GAS.20f (ADR 209 D12): el papel de un pago ya decidido (pagar un fijo):
+ * el sello, lo que se paga con su teja y su mes, "Pagas" y "Sale de". No se
+ * toca: lo que se elige va debajo, en "¿Desde qué cuenta pagas?".
+ *
+ * @param {{ sello?: string, teja?: string, nombre: string, sub?: string, monto: number, cuenta?: { nombre?: string, saldo?: number }|null }} d
+ * @returns {string} HTML del `.papel` (sin su zona).
+ */
+export function htmlPapelPago({ sello = 'Pago', teja = '', nombre, sub = '', monto, cuenta = null }) {
+  const sale = cuenta ? saleDePapel(cuenta, monto) : null;
+  const corte = (clase) => `<div class="papel__corte papel__corte--${clase}" aria-hidden="true"></div>`;
+  return `<div class="papel" data-papel-hoja tabindex="-1" aria-label="${_esc(`Pagas ${f(monto)}: ${nombre}`)}">
+          <div class="papel__hoja">
+          ${htmlFacturaSello(sello)}
+          ${corte('puntos')}
+          <div class="papel__quien">
+            <span class="papel__teja-caja" aria-hidden="true">${teja ? `<span class="papel__teja papel__teja--cat">${teja}</span>` : ''}</span>
+            <div class="papel__quien-txt">
+              <p class="papel__l papel__l--n papel__l--quieto"><span class="papel__v">${_esc(nombre)}</span></p>${sub ? `
+              <p class="papel__l papel__l--s papel__l--quieto"><span class="papel__v">${_esc(sub)}</span></p>` : ''}
+            </div>
+          </div>
+          ${corte('guiones')}
+          <div class="papel__cifra papel__cifra--quieta">${htmlCifraPapel('Pagas', monto)}</div>${sale ? `
+          ${corte('guiones')}
+          <div class="papel__fila papel__fila--quieta${sale.alcanza ? '' : ' papel__fila--alerta'}" data-role="papel-sale">${sale.html}</div>` : ''}
+          </div>
+        </div>`;
 }
 
 /**

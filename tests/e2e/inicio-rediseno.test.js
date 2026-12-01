@@ -306,7 +306,8 @@ test.describe('INI.7b - Atención hoy en filas y Esta semana con el día (ADR 18
     await expect(lote.locator('.lote-row__check')).toHaveCount(3);
     await expect(lote.locator('.lote-row__check:checked')).toHaveCount(1);
     await expect(lote.locator('.lote-row', { has: page.locator('.lote-row__check:checked') })).toContainText('Netflix');
-    await expect(lote.locator('[data-role="lote-total"]')).toHaveText('$38.900');
+    // GAS.20f (ADR 209 D12): en el teléfono, el total va en el papel.
+    await expect(lote.locator('[data-role="lote-cifra"] .papel__monto')).toHaveText('$38.900');
   });
 
   test('Esta semana: "Calendario", "Sale" y el día al lado, a 28 de Atención hoy', async ({ page }) => {
@@ -329,10 +330,10 @@ test.describe('INI.7b - Atención hoy en filas y Esta semana con el día (ADR 18
   });
 });
 
-test.describe('INI.2c - la hoja "Pagos para hoy" (ADR 152 D5)', () => {
+test.describe('INI.2c - la hoja "Pagos para hoy" (ADR 152 D5; GAS.20f, ADR 209 D12)', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test('cada pago es una tarjeta con su logo y su estado; el pie cuenta', async ({ page }) => {
+  test('cada pago va en el papel con su logo y su estado; "Pagas en total" y "Sale de"', async ({ page }) => {
     await abrir(page);
     await page.locator('#panel-atencion-hoy [data-action="inicio-pagar-lote"]').click();
     const hoja = page.locator('#modal-pago-lote');
@@ -343,32 +344,43 @@ test.describe('INI.2c - la hoja "Pagos para hoy" (ADR 152 D5)', () => {
     await expect(filas.locator('.lote-row__name')).toHaveText(['Arriendo', 'Plan Claro', 'Netflix']);
     await expect(filas.locator('.lote-row__sub')).toHaveText(['Venció el 15', 'Vence hoy', 'Vence hoy']);
     await expect(filas.nth(2).locator('.lote-row__logo .bank-avatar')).toBeVisible();
-    await expect(hoja.locator('[data-role="lote-conteo"]')).toHaveText('3 de 3 seleccionados');
-    await expect(hoja.locator('[data-role="lote-total"]')).toHaveText('$1.453.900');
-    await expect(hoja.locator('[data-role="lote-cta-texto"]')).toHaveText('Pagar los 3');
+    // GAS.20f (ADR 209 D12): las filas van en el papel del pago, con "Pagas
+    // en total" y "Sale de" (la de mayor saldo, con lo que le queda).
+    await expect(hoja.locator('.papel .factura__tipo')).toHaveText('Pagos');
+    await expect(hoja.locator('.papel .lote-row')).toHaveCount(3);
+    const cifra = hoja.locator('[data-role="lote-cifra"]');
+    await expect(cifra.locator('.papel__k-cifra')).toHaveText('Pagas en total');
+    await expect(cifra.locator('.papel__monto')).toHaveText('$1.453.900');
+    const sale = hoja.locator('[data-role="lote-sale"]');
+    await expect(sale.locator('.papel__v-fila')).toHaveText('Bancolombia');
+    await expect(sale.locator('.papel__sub')).toHaveText('Te quedan $726.600');
+    await expect(hoja.locator('[data-role="lote-cta-texto"]')).toHaveText('Pagar 3 pagos');
 
     // La tarjeta se toca entera: la casilla la cubre toda.
     await filas.nth(0).click({ position: { x: 120, y: 20 } });
     await expect(filas.nth(0).locator('.lote-row__check')).not.toBeChecked();
-    await expect(hoja.locator('[data-role="lote-conteo"]')).toHaveText('2 de 3 seleccionados');
-    await expect(hoja.locator('[data-role="lote-total"]')).toHaveText('$103.900');
+    await expect(cifra.locator('.papel__monto')).toHaveText('$103.900');
+    await expect(hoja.locator('[data-role="lote-cta-texto"]')).toHaveText('Pagar 2 pagos');
 
     await filas.nth(1).click();
     await filas.nth(2).click();
     const boton = hoja.locator('[data-action="compromisos-confirmar-lote"]');
     await expect(boton).toBeDisabled();
     await expect(boton).toHaveText('Elige al menos un pago');
-    await expect(hoja.locator('[data-role="lote-total"]')).toHaveText('$0');
+    await expect(cifra.locator('.papel__monto--vacio')).toBeVisible();
+    await expect(hoja.locator('[data-role="lote-sale-caja"]')).toBeHidden();
   });
 });
 
 test.describe('INI.2d - "¿Desde qué cuenta pagas?" (ADR 152 D6)', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
+  // GAS.20f (ADR 209 D12): en el teléfono, la hoja de la cuenta se abre
+  // tocando "Sale de" en el papel del lote.
   async function hastaLaCuenta(page) {
     await abrir(page);
     await page.locator('#panel-atencion-hoy [data-action="inicio-pagar-lote"]').click();
-    await page.locator('#modal-pago-lote [data-action="compromisos-confirmar-lote"]').click();
+    await page.locator('#modal-pago-lote [data-action="compromisos-lote-cuenta"]').click();
     const hoja = page.locator('.modal--cuenta-pago');
     await expect(hoja.locator('#cuenta-pref-title')).toHaveText('¿Desde qué cuenta pagas?');
     return hoja;
@@ -392,20 +404,23 @@ test.describe('INI.2d - "¿Desde qué cuenta pagas?" (ADR 152 D6)', () => {
     await page.locator('#panel-atencion-hoy [data-action="inicio-pagar-lote"]').click();
     const lote = page.locator('#modal-pago-lote');
     await lote.locator('.lote-row').nth(2).click();
-    await lote.locator('[data-action="compromisos-confirmar-lote"]').click();
+    await lote.locator('[data-action="compromisos-lote-cuenta"]').click();
     const hoja = page.locator('.modal--cuenta-pago');
     await expect(hoja.locator('.cuenta-pago__total')).toHaveText('Total a pagar $1.415.000');
     await hoja.locator('[data-role="volver"]').click();
     await expect(hoja).toHaveCount(0);
     await expect(lote).toHaveAttribute('data-open', '');
     await expect(lote.locator('.lote-row__check')).toHaveCount(3);
-    await expect(lote.locator('[data-role="lote-conteo"]')).toHaveText('2 de 3 seleccionados');
+    await expect(lote.locator('.lote-row__check:checked')).toHaveCount(2);
   });
 
-  test('pagar desde Bancolombia registra los tres y Atención hoy queda sin pagos', async ({ page }) => {
-    const hoja = await hastaLaCuenta(page);
-    await hoja.locator('[data-role="confirmar"]').click();
-    await expect(hoja).toHaveCount(0);
+  test('GAS.20f: "Pagar 3 pagos" sale de Bancolombia sin otra hoja, y Atención hoy queda sin pagos', async ({ page }) => {
+    await abrir(page);
+    await page.locator('#panel-atencion-hoy [data-action="inicio-pagar-lote"]').click();
+    const hoja = page.locator('#modal-pago-lote');
+    await hoja.locator('[data-action="compromisos-confirmar-lote"]').click();
+    await expect(hoja).not.toHaveAttribute('data-open', '');
+    await expect(page.locator('.modal--cuenta-pago')).toHaveCount(0);
     await expect(page.locator('#panel-atencion-hoy')).not.toContainText('pagos para hoy');
     await page.click('#saldo-lado-bancos');
     await expect(page.locator('#saldo-detalle .hero-inicio__cuenta').nth(1)).toContainText('$726.600');
@@ -418,7 +433,7 @@ test.describe('INI.2e - "Completa el pago" (ADR 152 D7)', () => {
   test('Bogotá no alcanza: Nequi completa los $80.000 y el pago sale de las dos', async ({ page }) => {
     await abrir(page);
     await page.locator('#panel-atencion-hoy [data-action="inicio-pagar-lote"]').click();
-    await page.locator('#modal-pago-lote [data-action="compromisos-confirmar-lote"]').click();
+    await page.locator('#modal-pago-lote [data-action="compromisos-lote-cuenta"]').click();
     const cuenta = page.locator('.modal--cuenta-pago').first();
     await cuenta.locator('.cuenta-pago__opcion').nth(0).click();
     await cuenta.locator('[data-role="confirmar"]').click();
@@ -451,7 +466,7 @@ test.describe('INI.2e - "Completa el pago" (ADR 152 D7)', () => {
   test('volver desde "Completa el pago" regresa a la cuenta con Bogotá marcada', async ({ page }) => {
     await abrir(page);
     await page.locator('#panel-atencion-hoy [data-action="inicio-pagar-lote"]').click();
-    await page.locator('#modal-pago-lote [data-action="compromisos-confirmar-lote"]').click();
+    await page.locator('#modal-pago-lote [data-action="compromisos-lote-cuenta"]').click();
     await page.locator('.modal--cuenta-pago .cuenta-pago__opcion').nth(0).click();
     await page.locator('.modal--cuenta-pago [data-role="confirmar"]').click();
     await page.locator('.modal--completar [data-role="volver"]').click();

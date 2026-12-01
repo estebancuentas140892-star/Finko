@@ -9,6 +9,7 @@ import { S } from '../../../core/state.js';
 import { f, esc as _esc, fechaLegible } from '../../../infra/utils.js';
 import { textoEstadoObligacion, resumenObligaciones, fraseObligaciones } from '../../../infra/estado-obligacion.js';
 import { tejaDePago } from '../../../infra/fila-pago.js';
+import { htmlFacturaSello } from '../../../ui/factura.js';
 
 /**
  * Tarjeta "paga de una vez lo pendiente", sobre la lista de "Por pagar".
@@ -116,10 +117,16 @@ export function ordenarLote(lista) {
  * no están registrados"): lo dicen el título del modal y cada fila. Queda lo
  * que el usuario necesita para actuar.
  *
+ * GAS.20f (ADR 209 D12): con `papel` (el teléfono), las mismas filas van en
+ * el papel del pago, con "Pagas en total" y "Sale de" debajo; los pinta
+ * `_actualizarTotalLote` (index.js) con lo que quede marcado.
+ *
  * @param {ReturnType<typeof import('../../../infra/estado-obligacion.js').pagosPendientesDelMes>} pendientes
+ * @param {string[]|null} [marcados]
+ * @param {{ papel?: boolean }} [opciones]
  * @returns {string}
  */
-export function renderFormPagoLote(pendientes, marcados = null) {
+export function renderFormPagoLote(pendientes, marcados = null, { papel = false } = {}) {
   const lista = ordenarLote(pendientes);
   const marcado = (id) => (marcados ? marcados.includes(id) : true);
 
@@ -144,6 +151,8 @@ export function renderFormPagoLote(pendientes, marcados = null) {
     </label>`;
   }).join('');
 
+  if (papel) return _htmlLotePapel(items);
+
   return `
     <div class="lote-lista" role="group" aria-label="Pagos">${items}</div>
     <div class="modal__footer modal__footer--principal lote-pie-caja">
@@ -157,5 +166,40 @@ export function renderFormPagoLote(pendientes, marcados = null) {
       <button type="button" class="btn btn-primary lote-pie__pagar" data-action="compromisos-confirmar-lote">
         <span data-role="lote-cta-texto">Pagar</span>
       </button>
+    </div>`;
+}
+
+/**
+ * GAS.20f (ADR 209 D12): el papel de "pagar varios": cada pago con su teja,
+ * su estado, su cifra y su marca; "Pagas en total" y "Sale de", que se toca
+ * para elegir otra cuenta. El botón dice cuántos: "Pagar 3 pagos".
+ * @param {string} items las filas del lote.
+ * @returns {string}
+ */
+function _htmlLotePapel(items) {
+  const corte = (clase) => `<div class="papel__corte papel__corte--${clase}" aria-hidden="true"></div>`;
+  return `
+    <div class="form-papel pago-papel pago-papel--lote" data-papel-color="indigo">
+      <div class="papel-zona">
+        <div class="papel" data-papel-hoja tabindex="-1" aria-label="Los pagos que marcas">
+          <div class="papel__hoja">
+          ${htmlFacturaSello('Pagos')}
+          ${corte('puntos')}
+          <div class="lote-lista lote-lista--papel" role="group" aria-label="Pagos">${items}</div>
+          ${corte('guiones')}
+          <div class="papel__cifra papel__cifra--quieta" data-role="lote-cifra" aria-live="polite"></div>
+          <div data-role="lote-sale-caja" hidden>
+          ${corte('guiones')}
+          <button type="button" class="papel__l papel__fila" data-action="compromisos-lote-cuenta" data-role="lote-sale"></button>
+          </div>
+          </div>
+        </div>
+      </div>
+      <div class="papel-ranura" aria-hidden="true"></div>
+      <div class="papel-teclado">
+        <div class="modal__footer modal__footer--principal">
+          <button type="button" class="btn btn-primary lote-pie__pagar" data-action="compromisos-confirmar-lote"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg><span data-role="lote-cta-texto">Pagar</span></button>
+        </div>
+      </div>
     </div>`;
 }

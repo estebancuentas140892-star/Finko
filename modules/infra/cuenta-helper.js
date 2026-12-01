@@ -363,12 +363,13 @@ export function cuentaHabitualDe(compromisoId, gastos, cuentas) {
  * @param {import('../core/state.js').Cuenta[]} cuentas
  * @param {number} monto
  * @param {string} [contexto]
- * @param {{preferidaId?: string|null}} [opciones] `preferidaId`: la cuenta que
- *   el selector trae marcada (HF.2a, la habitual del compromiso). Sin ella, la
- *   de mayor saldo, como siempre.
+ * @param {{preferidaId?: string|null, volver?: boolean, datosPago?: object|null, papel?: object|null}} [opciones]
+ *   `preferidaId`: la cuenta que el selector trae marcada (HF.2a, la habitual
+ *   del compromiso). Sin ella, la de mayor saldo, como siempre. `papel`: la
+ *   hoja del pago en papel en el teléfono (GAS.20f, ver `_mostrarSelectorPreferida`).
  * @returns {Promise<Array<{cuentaId:string, monto:number}>|null>}
  */
-export async function resolverPagoConSelector(cuentas, monto, contexto = 'completar esta operación', { preferidaId = null, volver = false, datosPago = null } = {}) {
+export async function resolverPagoConSelector(cuentas, monto, contexto = 'completar esta operación', { preferidaId = null, volver = false, datosPago = null, papel = null } = {}) {
   const activas = (cuentas ?? []).filter(c => c.activa !== false);
   if (activas.length === 0) {
     _mostrarGuiadoCero(contexto);
@@ -387,7 +388,7 @@ export async function resolverPagoConSelector(cuentas, monto, contexto = 'comple
   // con otra; desde ahí, "Volver" regresa a esta hoja con la misma elegida.
   let elegidaId = preferidaId;
   for (;;) {
-    elegidaId = await _mostrarSelectorPreferida(activas, m, contexto, elegidaId, { volver, datosPago });
+    elegidaId = await _mostrarSelectorPreferida(activas, m, contexto, elegidaId, { volver, datosPago, papel });
     if (elegidaId === null || elegidaId === VOLVER) return elegidaId; // cerró o volvió
     const splits = await resolverPagoConPreferida(cuentas, m, elegidaId, contexto, { volver: true });
     if (splits !== VOLVER) return splits;
@@ -623,11 +624,26 @@ function _mensajeNoAlcanza(op) {
  *   defecto, el saldo de la cuenta.
  * @returns {string}
  */
-export function htmlOpcionCuenta(c, { marcada = false, saldo, tarjeta = false } = {}) {
+export function htmlOpcionCuenta(c, { marcada = false, saldo, tarjeta = false, sub = '', alerta = false } = {}) {
   const valor = tarjeta ? TARJETA_PREFIJO + c.id : c.id;
   const figura = tarjeta ? tejaTarjeta(c) : bancoAvatar(c.banco, c.icono);
   const nombre = tarjeta ? (c.descripcion ?? 'Tarjeta') : nombreCortoCuenta(c);
-  const tipo = tarjeta ? 'Cupo disponible' : tipoDeCuenta(c, true);
+  // GAS.20f (ADR 209 D12): con `sub`, la cuenta dice cómo queda tras el pago
+  // ("Te quedan", o "No alcanza" en ámbar) en lugar del saldo, y el tipo va
+  // corto junto al nombre ("Bancolombia Ahorros").
+  const tipo = tarjeta ? 'Cupo disponible' : tipoDeCuenta(c, !sub);
+  if (sub) {
+    return `
+          <label class="cuenta-pago__opcion cuenta-pago__opcion--papel">
+            <input type="radio" name="cuentaId" class="cuenta-pago__radio" value="${_esc(valor)}"${marcada ? ' checked' : ''} />
+            <span class="cuenta-pago__logo">${figura}</span>
+            <span class="cuenta-pago__textos">
+              <span class="cuenta-pago__nombre">${_esc(nombre)}${tipo ? ` <span class="cuenta-pago__tipo">${_esc(tipo)}</span>` : ''}</span>
+              <span class="cuenta-pago__sub${alerta ? ' cuenta-pago__sub--alerta' : ''}">${_esc(sub)}</span>
+            </span>
+            <span class="cuenta-pago__marca" aria-hidden="true"></span>
+          </label>`;
+  }
   return `
           <label class="cuenta-pago__opcion">
             <input type="radio" name="cuentaId" class="cuenta-pago__radio" value="${_esc(valor)}"${marcada ? ' checked' : ''} />
@@ -653,7 +669,7 @@ export function htmlOpcionCuenta(c, { marcada = false, saldo, tarjeta = false } 
  * @param {string|null} [elegidaId] - la marcada; sin ella, la propuesta.
  * @returns {string}
  */
-export function htmlHojaCuentaPago(activas, monto, elegidaId = null) {
+export function htmlHojaCuentaPago(activas, monto, elegidaId = null, { papel = false } = {}) {
   const elegida = cuentaPropuesta(activas, elegidaId);
   const op = opcionesSiNoAlcanza(activas, monto, elegida.id);
   const filas = activas.map((c) => {
@@ -662,11 +678,17 @@ export function htmlHojaCuentaPago(activas, monto, elegidaId = null) {
           <div class="cuenta-pago__falta" role="status">
             <p class="cuenta-pago__falta-caja"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>${_mensajeNoAlcanza(op)}</span></p>
           </div>` : '';
-    return htmlOpcionCuenta(c, { marcada }) + falta;
+    // GAS.20f (ADR 209 D12): en el papel, cada cuenta dice cómo queda.
+    const fc = cuentaFrenteAlPago(c, monto);
+    const enPapel = papel
+      ? { sub: fc.alcanza ? `Te quedan ${f(fc.queda)}` : `No alcanza: tiene ${f(c.saldo ?? 0)}`, alerta: !fc.alcanza }
+      : {};
+    return htmlOpcionCuenta(c, { marcada, ...enPapel }) + falta;
   }).join('');
 
-  return `
-        <p class="cuenta-pago__total">Total a pagar <strong>${f(monto)}</strong></p>
+  // En el papel, el total ya lo dice "Pagas".
+  return `${papel ? '' : `
+        <p class="cuenta-pago__total">Total a pagar <strong>${f(monto)}</strong></p>`}
         <fieldset class="cuenta-pago__lista">
           <legend class="sr-only">Cuenta de origen</legend>${filas}
         </fieldset>`;
@@ -708,7 +730,9 @@ function _botonPagarCuenta(activas, monto, elegidaId) {
 /** Pinta el botón de la hoja de la cuenta según la marcada. */
 function _pintarBotonCuenta(boton, activas, monto, elegidaId) {
   const b = _botonPagarCuenta(activas, monto, elegidaId);
-  boton.textContent = b.texto;
+  // GAS.20f: en el papel, el botón lleva su ícono y el texto va en su span.
+  const texto = boton.querySelector('[data-texto]') ?? boton;
+  texto.textContent = b.texto;
   boton.disabled = b.apagado;
 }
 
@@ -726,10 +750,22 @@ const _BOTON_VOLVER = '<button type="button" class="modal__volver" data-role="vo
  * @param {number} monto
  * @param {string} _contexto (ya no se dice en la hoja: el título basta)
  * @param {string|null} [preferidaId]
- * @param {{ volver?: boolean }} [opciones] - con `volver`, la flecha de volver.
+ * GAS.20f (ADR 209 D12): con `papel` (`{ titulo, pintar(cuenta) }`) y en el
+ * teléfono, la hoja es el papel del pago: arriba lo que se paga, con "Sale
+ * de" y lo que le queda a la cuenta marcada; abajo, "¿Desde qué cuenta
+ * pagas?" con cómo queda cada una. `pintar` lo arma quien llama (el dominio
+ * con `ui/papel.js`): infra no importa la capa de la interfaz.
+ *
+ * @param {{ volver?: boolean, datosPago?: object|null, papel?: { titulo: string, pintar: (cuenta: { nombre: string, saldo: number }) => string }|null }} [opciones]
+ *   con `volver`, la flecha de volver.
  * @returns {Promise<string|null>}
  */
-function _mostrarSelectorPreferida(activas, monto, _contexto, preferidaId = null, { volver = false, datosPago = null } = {}) {
+function _mostrarSelectorPreferida(activas, monto, _contexto, preferidaId = null, { volver = false, datosPago = null, papel = null } = {}) {
+  const enPapel = Boolean(papel?.pintar) && (globalThis.matchMedia?.('(max-width: 1023px)').matches ?? false);
+  const pintarPapel = (id) => {
+    const c = cuentaPropuesta(activas, id);
+    return papel.pintar({ nombre: nombreCortoCuenta(c), saldo: Number(c.saldo) || 0 });
+  };
   return new Promise(resolve => {
     const overlay = document.createElement('div');
     overlay.className = 'modal-overlay';
@@ -740,14 +776,35 @@ function _mostrarSelectorPreferida(activas, monto, _contexto, preferidaId = null
     overlay.setAttribute('aria-labelledby', 'cuenta-pref-title');
 
     let elegidaId = cuentaPropuesta(activas, preferidaId).id;
-    overlay.innerHTML = `
+    const lista = () => htmlHojaCuentaPago(activas, monto, elegidaId, { papel: enPapel });
+    overlay.innerHTML = enPapel ? `
+      <div class="modal modal--confirm modal--cuenta-pago modal--pago-papel" role="document">
+        <header class="modal__header">
+          ${volver ? _BOTON_VOLVER : ''}
+          <h2 id="cuenta-pref-title" class="modal__title">${_esc(papel.titulo || 'Pagar')}</h2>
+          <button type="button" class="modal__close btn btn-icon btn-ghost" data-role="cancelar" aria-label="Cerrar"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+        </header>
+        <div class="modal__body">
+          <div class="form-papel pago-papel" data-papel-color="indigo">
+            <div class="papel-zona" data-role="papel">${pintarPapel(elegidaId)}</div>
+            <div class="papel-ranura" aria-hidden="true"></div>
+            <div class="papel-teclado" role="group" aria-labelledby="cuenta-pref-pregunta">
+              <h3 class="pago-papel__t" id="cuenta-pref-pregunta">¿Desde qué cuenta pagas?</h3>
+              ${htmlDatoParaPagar(datosPago)}<div data-role="cuerpo">${lista()}</div>
+              <div class="modal__footer modal__footer--principal">
+                <button type="button" class="btn btn-primary cuenta-pago__pagar" data-role="confirmar"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg><span data-texto></span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>` : `
       <div class="modal modal--confirm modal--cuenta-pago" role="document">
         <header class="modal__header">
           ${volver ? _BOTON_VOLVER : ''}
           <h2 id="cuenta-pref-title" class="modal__title">¿Desde qué cuenta pagas?</h2>
           <button type="button" class="modal__close btn btn-icon btn-ghost" data-role="cancelar" aria-label="Cerrar"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
         </header>
-        ${htmlDatoParaPagar(datosPago)}<div class="modal__body" data-role="cuerpo">${htmlHojaCuentaPago(activas, monto, elegidaId)}
+        ${htmlDatoParaPagar(datosPago)}<div class="modal__body" data-role="cuerpo">${lista()}
         </div>
         <div class="modal__footer">
           <button type="button" class="btn btn-primary cuenta-pago__pagar" data-role="confirmar"></button>
@@ -780,8 +837,11 @@ function _mostrarSelectorPreferida(activas, monto, _contexto, preferidaId = null
     overlay.addEventListener('change', (e) => {
       if (!e.target.classList?.contains('cuenta-pago__radio')) return;
       elegidaId = e.target.value;
-      cuerpo.innerHTML = htmlHojaCuentaPago(activas, monto, elegidaId);
+      cuerpo.innerHTML = lista();
       _pintarBotonCuenta(boton, activas, monto, elegidaId);
+      // GAS.20f: el papel dice la cuenta marcada y lo que le queda.
+      const hoja = overlay.querySelector('[data-role="papel"]');
+      if (hoja) hoja.innerHTML = pintarPapel(elegidaId);
       cuerpo.querySelector('.cuenta-pago__radio:checked')?.focus();
     });
 

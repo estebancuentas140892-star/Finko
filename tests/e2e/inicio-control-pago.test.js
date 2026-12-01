@@ -131,9 +131,11 @@ test.describe('INI.3 - el desplegable de cuentas (ADR 153 D2)', () => {
 test.describe('INI.3 - el control del pago (ADR 153 D3 a D6)', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
+  // GAS.20f (ADR 209 D12): en el teléfono, la hoja de la cuenta se abre
+  // tocando "Sale de" en el papel del lote.
   async function hastaLaCuenta(page) {
     await page.locator('#panel-atencion-hoy [data-action="inicio-pagar-lote"]').click();
-    await page.locator('#modal-pago-lote [data-action="compromisos-confirmar-lote"]').click();
+    await page.locator('#modal-pago-lote [data-action="compromisos-lote-cuenta"]').click();
     const hoja = page.locator('.modal--cuenta-pago');
     await expect(hoja.locator('#cuenta-pref-title')).toHaveText('¿Desde qué cuenta pagas?');
     return hoja;
@@ -177,8 +179,8 @@ test.describe('INI.3 - el control del pago (ADR 153 D3 a D6)', () => {
     await page.locator('#panel-atencion-hoy [data-action="inicio-pagar-lote"]').click();
     const lote = page.locator('#modal-pago-lote');
     await lote.locator('.lote-row', { hasText: 'Netflix' }).click();
-    await expect(lote.locator('[data-role="lote-total"]')).toHaveText('$1.415.000');
-    await lote.locator('[data-action="compromisos-confirmar-lote"]').click();
+    await expect(lote.locator('[data-role="lote-cifra"] .papel__monto')).toHaveText('$1.415.000');
+    await lote.locator('[data-action="compromisos-lote-cuenta"]').click();
     const hoja = page.locator('.modal--cuenta-pago');
     await expect(hoja.locator('.cuenta-pago__total')).toHaveText('Total a pagar $1.415.000');
     await hoja.locator('[data-role="confirmar"]').click();
