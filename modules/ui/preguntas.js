@@ -107,6 +107,12 @@
  *   `data-papel-falta` ("la categoría") va a una sola línea al final ("Falta
  *   la categoría y el máximo"). Una parte del papel sin renglones a la vista
  *   se esconde, y los cortes solo van entre partes que se ven.
+ * - GAS.20c: `data-papel-resumen` en un renglón que ya viene puesto ("Sale
+ *   de", "Fecha"): no se ve mientras se responde lo demás; sí al final.
+ * - GAS.20c (ADR 209 D5): `data-atajos='[{"t":"La cuota","v":410000}]'` en
+ *   un bloque de dinero pone esas fichas sobre el teclado de Finko; tocar
+ *   una escribe su cifra (no sigue: se confirma con "Listo"). El dominio
+ *   puede cambiarlas: se leen cada vez que la pregunta se muestra.
  * - Si el papel no cabe sobre el control (un control alto, una pantalla
  *   baja), se recoge en una tira: la teja (`[data-papel-tira-teja]`), la
  *   cifra (`[data-papel-cifra]`, con `.papel__monto`) o lo primero respondido
@@ -131,7 +137,7 @@
  */
 
 import { esc as _esc, f } from '../infra/utils.js';
-import { desdeMiles } from '../infra/miles.js';
+import { desdeMiles, miles } from '../infra/miles.js';
 import { mostrarErroresForm } from '../infra/form-errors.js';
 import { marcarCambios } from './hojas.js';
 import { htmlTecladoFinko, montarTecladoFinko } from './teclado-finko.js';
@@ -347,7 +353,9 @@ export function montarPreguntas(form, overlay, { reabierta }) {
       if ('cifra' in bloque.dataset) {
         _montarCifra(bloque, dinero);
       } else {
-        bloque.insertAdjacentHTML('beforeend', `<div class="kp-zona" data-kp-zona>${htmlTecladoFinko({ icono: Boolean(papel) })}</div>`);
+        // GAS.20c: en el papel, las fichas de cifras que ya conoces van encima.
+        const fichas = papel ? '<div class="riel-chips papel-fichas" role="group" aria-label="Cifras que ya conoces" data-atajos-de hidden></div>' : '';
+        bloque.insertAdjacentHTML('beforeend', `${fichas}<div class="kp-zona" data-kp-zona>${htmlTecladoFinko({ icono: Boolean(papel) })}</div>`);
         montarTecladoFinko(bloque.querySelector('[data-kp-zona]'), dinero);
       }
     }
@@ -595,7 +603,9 @@ export function montarPreguntas(form, overlay, { reabierta }) {
       const tiene = l.dataset.papelDe.split(/\s+/).some(hecho);
       if (tiene) hechos.add(l);
       else if (on) deAhora = l;
-      l.hidden = !(on || tiene) || de(l, 'data-papel-cede');
+      // GAS.20c: lo que ya viene puesto ("Sale de", "Fecha") va al final.
+      const alFinal = 'papelResumen' in l.dataset && actual !== 'resumen' && !on;
+      l.hidden = !(on || tiene) || alFinal || de(l, 'data-papel-cede');
       if (!on && !tiene && l.dataset.papelFalta) faltan.push(l.dataset.papelFalta);
     }
     for (const l of papel.querySelectorAll('[data-papel-cede]:not([data-papel-de])')) l.hidden = de(l, 'data-papel-cede');
@@ -651,7 +661,10 @@ export function montarPreguntas(form, overlay, { reabierta }) {
   const pintarExtra = () => {
     const extra = papel.querySelector('[data-papel-extra]');
     if (!extra) return;
-    if (preguntas().some(falta)) { extra.innerHTML = ''; return; }
+    // GAS.20c: con lo obligatorio ya puesto desde el principio (el abono),
+    // lo opcional espera al final: se ve en el papel completo o al volver de él.
+    const alFinal = actual === 'resumen' || desdeResumen || !preguntas().some(b => idDe(b) === actual);
+    if (preguntas().some(falta) || !alFinal) { extra.innerHTML = ''; return; }
     const orden = form.dataset.resumenOpcionales ? form.dataset.resumenOpcionales.split('|') : [];
     const pos = (b) => { const i = orden.indexOf(b.dataset.opcional); return i < 0 ? Infinity : i; };
     const con = [];
@@ -801,6 +814,7 @@ export function montarPreguntas(form, overlay, { reabierta }) {
         if (plegado) plegado.hidden = false;
       }
       mostrar([bloque, pieSeguir]);
+      if (papel) _pintarAtajos(bloque);
       medirTejas(bloque);
       pintarProgreso(opcional ? total : i, total, opcional ? null : bloque.dataset.paso);
       if (pasos || papel) n.textContent = '';
@@ -935,6 +949,17 @@ export function montarPreguntas(form, overlay, { reabierta }) {
 
   form.addEventListener('click', (e) => {
     if (e.target.closest('[data-papel-tira]')) { abrirPapel(true); return; }
+    // GAS.20c: una ficha escribe su cifra en el campo de su pregunta.
+    const ficha = e.target.closest('[data-atajo-monto]');
+    if (ficha && papel) {
+      const campo = ficha.closest('[data-pregunta], [data-opcional]')?.querySelector('input[data-miles]');
+      if (campo) {
+        campo.value = miles(Number(ficha.dataset.atajoMonto) || 0);
+        campo.dispatchEvent(new Event('input', { bubbles: true }));
+        if (e.isTrusted) marcarCambios(campo);
+      }
+      return;
+    }
     if (e.target.closest('[data-sigues-b]')) { abrirPapel(false); return; }
     if (e.target.closest('[data-preguntas-seguir]')) { seguir(); return; }
     if (e.target.closest('[data-preguntas-saltar]')) { saltar(); return; }
@@ -1072,6 +1097,22 @@ export function faltaEnPalabras(lista) {
   // Si el último ya lleva su "y" ("la cuota y su día"), va tras una coma.
   const y = / y /.test(u.at(-1)) ? ', ' : ' y ';
   return `Falta ${u.length > 1 ? `${u.slice(0, -1).join(', ')}${y}${u.at(-1)}` : u[0]}`;
+}
+
+/**
+ * GAS.20c (ADR 209 D5): las fichas de un bloque de dinero, desde su
+ * `data-atajos` (JSON `[{ t, v }]`): "La cuota $410.000". Sin fichas, el
+ * riel no se ve.
+ * @param {HTMLElement} bloque
+ */
+function _pintarAtajos(bloque) {
+  const riel = bloque.querySelector('[data-atajos-de]');
+  if (!riel) return;
+  let atajos = [];
+  try { atajos = JSON.parse(bloque.dataset.atajos || '[]'); } catch { atajos = []; }
+  const validos = atajos.filter(a => a && a.t && Number(a.v) > 0);
+  riel.innerHTML = validos.map(a => `<button type="button" class="atajo-monto" data-atajo-monto="${Number(a.v)}"><span class="atajo-monto__k">${_esc(a.t)}</span><span class="atajo-monto__v">${_esc(f(Number(a.v)))}</span></button>`).join('');
+  riel.hidden = validos.length === 0;
 }
 
 /** ¿La pregunta se responde eligiendo (y avanza al tocar)? */

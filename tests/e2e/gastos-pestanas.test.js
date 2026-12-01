@@ -210,7 +210,7 @@ test.describe('Límites (GAS.8f, ADR 182 D6)', () => {
   });
 });
 
-test.describe('Nuevo límite en dos pasos (GAS.8g, ADR 182 D7)', () => {
+test.describe('Nuevo límite en papel (GAS.20d, ADR 209 D10)', () => {
   test('solo una parte: Domicilio con su máximo, y la fila se nombra por la parte', async ({ page }) => {
     const dia = iso(new Date(hoy.getFullYear(), hoy.getMonth(), 1));
     await sembrar(page, estadoBase({
@@ -224,25 +224,38 @@ test.describe('Nuevo límite en dos pasos (GAS.8g, ADR 182 D7)', () => {
     await page.goto('/#presupuesto');
     await page.locator('.limites-cabeza__nuevo').click();
     const hoja = page.locator('#modal-presupuesto[data-open]');
-    // GAS.15k (ADR 196 D3 y D4): las categorías por área; Mercado ya tiene
-    // límite. Tocar Restaurantes lleva al monto.
-    await expect(hoja.locator('.limite-pasos__etapas')).toHaveAttribute('aria-label', 'Paso 1 de 2');
-    await expect(hoja.locator('[data-categoria="Mercado"] .limite-cat__s')).toHaveText('Ya tiene límite');
-    await expect(hoja.locator('[data-categoria="Mercado"]')).toBeDisabled();
-    await expect(hoja.locator('[data-categoria="Restaurantes"] .limite-cat__s')).toHaveText('Llevas $107.000');
-    await hoja.locator('[data-action="limite-elegir-categoria"][data-categoria="Restaurantes"]').click();
-    await expect(hoja.locator('.limite-pasos__etapas')).toHaveAttribute('aria-label', 'Paso 2 de 2');
-    await expect(hoja.locator('.limite-monto__llevas')).toHaveText(/^Llevas \$107\.000 en /);
-    await expect(page.locator('#modal-presupuesto [data-limite-atras]')).toBeVisible();
-    await hoja.locator('[data-action="limite-modo"][data-modo="parte"]').click();
-    await hoja.locator('[data-action="limite-parte"][data-sub="rest-domicilio"]').click();
-    await expect(hoja.locator('.limite-pasos__nota')).toContainText('Los domicilios suelen crecer');
-    await expect(hoja.locator('label[for="presupuesto-monto"]')).toHaveText('Máximo al mes para Domicilio');
-    await expect(hoja.locator('.limite-monto__llevas')).toHaveText('Este mes llevas $45.000 en Domicilio');
-    // El teclado de Finko escribe el máximo.
-    for (const t of ['6', '0', '000']) await hoja.locator(`.limite-monto__teclado [data-tecla="${t}"]`).click();
-    await expect(hoja.locator('#presupuesto-monto')).toHaveValue('60.000');
-    await hoja.locator('button[type="submit"]').click();
+    const form = hoja.locator('#form-presupuesto');
+    // Sin nada todavía, el papel va en su tira; las categorías con lo que llevas.
+    await expect(form.locator('.papel-tira__s')).toHaveText('Falta la categoría y el máximo');
+    await expect(form.locator('#limite-pregunta')).toHaveText('¿A qué le pones límite?');
+    await expect(form.locator('[data-categoria="Mercado"] .limite-cat__s')).toHaveText('Ya tiene límite');
+    await expect(form.locator('[data-categoria="Mercado"]')).toBeDisabled();
+    await expect(form.locator('[data-categoria="Restaurantes"] .limite-cat__s')).toHaveText('Llevas $107.000');
+    await form.locator('[data-action="limite-elegir-categoria"][data-categoria="Restaurantes"]').click();
+    // El papel del límite: la categoría, lo que abarca, el máximo y el medidor.
+    await expect(form).toHaveAttribute('data-paso', '2');
+    await expect(form.locator('.papel .factura__tipo')).toHaveText('Límite');
+    await expect(form.locator('.papel [data-paso="alcance"]')).toHaveText('Toda la categoría');
+    await expect(form.locator('#limite-papel-medidor')).toContainText('Llevas $107.000');
+    await expect(form.locator('#limite-pregunta')).toHaveText('¿Cuánto es lo máximo al mes?');
+    await expect(page.locator('#modal-presupuesto [data-limite-atras]')).toBeHidden();
+    // Tocar lo que abarca: "Solo una parte" abre su lista.
+    await form.locator('.papel [data-paso="alcance"]').click();
+    await expect(form.locator('#limite-pregunta')).toHaveText('¿Todo Restaurantes o solo una parte?');
+    await form.locator('[data-action="limite-modo"][data-modo="parte"]').click();
+    await expect(form.locator('.limite-pasos__parte')).toHaveCount(4);
+    await form.locator('[data-action="limite-parte"][data-sub="rest-domicilio"]').click();
+    await expect(form).toHaveAttribute('data-paso', '2');
+    await expect(form.locator('.papel [data-paso="alcance"]')).toHaveText('Domicilio');
+    await expect(form.locator('#limite-papel-medidor')).toContainText('Llevas $45.000');
+    // El teclado de Finko escribe el máximo, y el papel lo dice.
+    for (const t of ['6', '0', '000']) await form.locator(`.limite-monto__teclado [data-tecla="${t}"]`).click();
+    await expect(form.locator('#presupuesto-monto')).toHaveValue('60.000');
+    await expect(form.locator('#limite-papel-monto .papel__monto')).toHaveText('$60.000');
+    await expect(form.locator('#limite-papel-medidor')).toContainText('Quedan $15.000');
+    await form.locator('[data-action="limite-paso"][data-paso="listo"]').click();
+    await expect(form).toHaveAttribute('data-paso', 'listo');
+    await form.locator('button[type="submit"]').click();
     await expect(page.locator('#modal-presupuesto[data-open]')).toHaveCount(0);
 
     const fila = page.locator('.limite-fila', { hasText: 'Restaurantes · Domicilio' });
@@ -250,7 +263,7 @@ test.describe('Nuevo límite en dos pasos (GAS.8g, ADR 182 D7)', () => {
     await expect(fila).toHaveAttribute('data-estado', 'alerta');
   });
 
-  test('GAS.15j y 15k (ADR 196): la primera vez, "La que más usas" abre el monto; un sugerido y "Crear límite"', async ({ page }) => {
+  test('GAS.15j (ADR 196): la primera vez, "La que más usas" abre el máximo; "Listo" sin cifra no sigue', async ({ page }) => {
     const dia = iso(new Date(hoy.getFullYear(), hoy.getMonth(), 1));
     await sembrar(page, estadoBase({
       cuentas: [CUENTA],
@@ -265,27 +278,54 @@ test.describe('Nuevo límite en dos pasos (GAS.8g, ADR 182 D7)', () => {
     await expect(page.locator('.limites-empieza .limites-empieza__titulo')).toHaveText('Mercado: $200.000');
     await expect(page.locator('.limites-otras__chip')).toHaveText(['Ropa']);
     await page.locator('.limites-empieza').click();
-    const hoja = page.locator('#modal-presupuesto[data-open]');
-    await expect(hoja.locator('.limite-pasos__etapas')).toHaveAttribute('aria-label', 'Paso 2 de 2');
-    await expect(hoja.locator('label[for="presupuesto-monto"]')).toHaveText('Máximo al mes para Mercado');
-    await expect(hoja.locator('[data-kp-sistema]')).toHaveCount(0);
-    // Un monto sugerido escribe la cifra y queda marcado.
-    const sugeridos = hoja.locator('.limite-monto__sugerido');
-    if (await sugeridos.count()) {
-      await sugeridos.last().click();
-      await expect(sugeridos.last()).toHaveAttribute('aria-pressed', 'true');
-    } else {
-      for (const t of ['2', '5', '0', '000']) await hoja.locator(`.limite-monto__teclado [data-tecla="${t}"]`).click();
-    }
-    // La flecha de la cabecera vuelve a la categoría.
-    await page.locator('#modal-presupuesto [data-limite-atras]').click();
-    await expect(hoja.locator('.limite-pasos__etapas')).toHaveAttribute('aria-label', 'Paso 1 de 2');
-    await expect(page.locator('#modal-presupuesto [data-limite-atras]')).toBeHidden();
-    await hoja.locator('[data-action="limite-elegir-categoria"][data-categoria="Mercado"]').click();
-    for (const t of ['3', '0', '0', '000']) await hoja.locator(`.limite-monto__teclado [data-tecla="${t}"]`).click();
-    await hoja.locator('button[type="submit"]').click();
+    const form = page.locator('#modal-presupuesto[data-open] #form-presupuesto');
+    // En el papel el campo va oculto (la cifra se ve en el papel): se vacía
+    // como lo dejaría el teclado.
+    const vaciarMonto = () => form.locator('#presupuesto-monto').evaluate((el) => {
+      el.value = '';
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    await expect(form).toHaveAttribute('data-paso', '2');
+    await expect(form.locator('.papel__l--n')).toHaveText('Mercado');
+    await expect(form.locator('[data-kp-sistema]')).toHaveCount(0);
+    // Sin cifra, "Listo" no sigue.
+    await vaciarMonto();
+    await form.locator('[data-action="limite-paso"][data-paso="listo"]').click();
+    await expect(form).toHaveAttribute('data-paso', '2');
+    // Tocar la categoría en el papel vuelve a elegirla.
+    await form.locator('[data-action="limite-cambiar-categoria"]').click();
+    await expect(form).toHaveAttribute('data-paso', '1');
+    await form.locator('[data-action="limite-elegir-categoria"][data-categoria="Mercado"]').click();
+    await vaciarMonto();
+    for (const t of ['3', '0', '0', '000']) await form.locator(`.limite-monto__teclado [data-tecla="${t}"]`).click();
+    await form.locator('[data-action="limite-paso"][data-paso="listo"]').click();
+    await form.locator('button[type="submit"]').click();
     await expect(page.locator('#modal-presupuesto[data-open]')).toHaveCount(0);
-    await expect(page.locator('.limite-fila', { hasText: 'Mercado' }).locator('.limite-fila__uso')).toHaveText(/ de \$/);
+    await expect(page.locator('.limite-fila', { hasText: 'Mercado' }).locator('.limite-fila__uso')).toHaveText('$200.000 de $300.000');
+  });
+
+  test('gastos hormiga en papel: el tope y lo que cuenta este mes; el máximo del mes, al final', async ({ page }) => {
+    const dia = iso(new Date(hoy.getFullYear(), hoy.getMonth(), 1));
+    await sembrar(page, estadoBase({
+      cuentas: [CUENTA],
+      gastos: [
+        { id: 'g1', categoria: 'Café', subcategoriaId: 'cafe-tinto', monto: 3_500, fecha: dia, cuentaId: 'c1', caracter: 'gusto' },
+        { id: 'g2', categoria: 'Antojos', monto: 6_000, fecha: dia, cuentaId: 'c1', caracter: 'gusto' },
+      ],
+    }));
+    await page.goto('/#presupuesto');
+    await page.waitForSelector('#sec-presupuesto.active', { timeout: 10_000 });
+    await page.evaluate(() => { const b = document.createElement('button'); b.dataset.action = 'hormiga-editar'; document.body.appendChild(b); b.click(); b.remove(); });
+    const form = page.locator('#modal-presupuesto[data-open] #form-hormiga');
+    await expect(form.locator('.papel .factura__tipo')).toHaveText('Gastos hormiga');
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Hasta cuánto es una compra pequeña?');
+    await expect(form.locator('#hormiga-papel-tope')).toHaveClass(/papel__l--on/);
+    await expect(form.locator('#hormiga-papel-mes')).toContainText('Este mes, con ese tope');
+    await form.locator('[data-preguntas-seguir]').click();
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+    await expect(form.locator('.papel__mas-t')).toHaveText(['Máximo al mes']);
+    await form.locator('button[type="submit"]').click();
+    await expect(page.locator('#modal-presupuesto[data-open]')).toHaveCount(0);
   });
 });
 

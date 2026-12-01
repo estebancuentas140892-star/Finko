@@ -1,6 +1,6 @@
 # Ficha de contexto: Por pagar (antes Deudas)
 
-> Revisado: 2026-12-01 (GAS.20a).
+> Revisado: 2026-12-01 (GAS.20c).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md).
 
@@ -84,7 +84,7 @@
 | Estimación de ingreso mensual (capacidad de pago; D.15d la sacó de `tesoreria`) | `modules/infra/financiero.js` | `estimarSalarioMensual()` | |
 | Fijos mensuales para la capacidad (suma compromisos tipo 'fijo') | `modules/dominio/compromisos/logic/modelo.js` | `calcularFijosMensuales()` | |
 | Form de deuda v2, segmented inline + chips + monto hero + disclosure (FORM.1b) | `modules/dominio/compromisos/views/formularios.js` | `renderFormDeuda(tipo, deuda)` | el chooser de dos pasos se retiró: el segmented vive dentro de este mismo render, solo al crear |
-| Form de abono | `modules/dominio/compromisos/views/formularios.js` | `renderFormAbono()` | |
+| Form de abono | `modules/dominio/compromisos/views/formularios.js` | `renderFormAbono()` | en el teléfono, papel y teclado (GAS.20c, ver [`papel.md`](papel.md)) |
 | Composición de escritorio: rejilla de la sección, estrategia pegajosa, banda del total y estado sin deudas (DSK.4a, ADR 073 D1/D2/D4) | `styles/responsive.css` | bloque "POR PAGAR EN ESCRITORIO" | desde 1440px; coloca por id los bloques que la sección ya tiene, sin envoltorios ni cambios de DOM |
 | Tarjeta de deuda a dos renglones y botón dimensionado (DSK.4b, ADR 073 D3) | `styles/responsive.css` | bloque "TARJETA DE DEUDA EN ESCRITORIO" | desde 1440px; rejilla con filas declaradas a mano porque el aviso de tasa se emite entre chips y acciones |
 | Hero "Te falta pagar este mes" (ADR 140, que ajusta el 036 D1) | `modules/dominio/compromisos/views/hero.js` | `renderHeroCompromisos()`; la cifra sale de `faltaPorPagarDelMes()` en `views/lista.js`, el saldo de abajo de `resumenDeudas()` | |

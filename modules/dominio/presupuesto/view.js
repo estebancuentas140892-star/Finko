@@ -9,6 +9,8 @@ import { f, esc as _esc, hoy } from '../../infra/utils.js';
 import { icon, iconoCategoria, tejaCategoria } from '../../infra/icons.js';
 import { htmlTinoSol } from '../../infra/ilustraciones.js';
 import { htmlTecladoFinko } from '../../ui/teclado-finko.js';
+import { htmlFacturaSello } from '../../ui/factura.js';
+import { htmlRenglonPapel, htmlCifraPapel } from '../../ui/papel.js';
 import {
   AREAS_GASTO,
   CATEGORIAS_GASTO_USUARIO,
@@ -1151,9 +1153,30 @@ export function renderFormHormiga(limitePropuesto) {
   const hint = p.gastado > 0
     ? `Este mes llevas ${f(p.gastado)} en gastos hormiga`
     : 'Aún no tienes gastos hormiga este mes';
+  // GAS.20d (ADR 209 D11): en el teléfono, el papel en girasol. La pregunta
+  // es el tope de una compra pequeña; el máximo del mes va al final, en
+  // "Agrega si quieres".
   return `
-    <form id="form-hormiga" novalidate data-captura>
-      <div class="monto-hero">
+    <form id="form-hormiga" novalidate data-preguntas="Gastos hormiga" data-papel data-papel-color="girasol"
+          data-resumen-opcionales="Máximo al mes">
+      <div class="papel" data-papel-hoja hidden>
+        <div class="papel__hoja">
+        ${htmlFacturaSello('Gastos hormiga')}
+        <div class="papel__corte papel__corte--puntos" aria-hidden="true"></div>
+        <button type="button" class="papel__l papel__cifra" id="hormiga-papel-tope" data-preguntas-ir="tope" data-papel-de="tope" data-papel-falta="hasta cuánto es una compra pequeña" data-papel-cifra></button>
+        <div class="papel__corte papel__corte--guiones" aria-hidden="true"></div>
+        <div class="papel__fila papel__fila--quieta" id="hormiga-papel-mes"></div>
+        <div class="papel__extra" data-papel-extra></div>
+        </div>
+      </div>
+      <div class="form-group hormiga-tope" data-pregunta="¿Hasta cuánto es una compra pequeña?" data-pregunta-id="tope" data-resumen=""
+           data-ayuda="Un tinto, un pasaje, una gaseosa." data-falta="Escribe hasta cuánto es una compra pequeña. Por ejemplo: 20.000">
+        <label for="hormiga-tope" class="label">Una compra es pequeña si cuesta hasta</label>
+        <input id="hormiga-tope" name="tope" class="input" type="text"
+               value="${miles(p.tope)}" required aria-required="true" inputmode="numeric" data-miles autocomplete="off" aria-describedby="hormiga-tope-hint" />
+        <p class="form-hint" id="hormiga-tope-hint">Con este valor se cuentan tus gastos hormiga en Límites, en tus lecciones y en el logro Hormiga a raya.</p>
+      </div>
+      <div class="monto-hero" data-opcional="Máximo al mes" data-titulo-opcional="¿Cuánto es lo máximo al mes en gastos hormiga?">
         <label class="monto-hero__label" for="hormiga-limite">Máximo al mes para tus gastos hormiga</label>
         <div class="monto-hero__box">
           <span class="monto-hero__prefijo" aria-hidden="true">$</span>
@@ -1162,17 +1185,24 @@ export function renderFormHormiga(limitePropuesto) {
         </div>
         <span class="monto-hero__hint" id="hormiga-limite-hint">${hint}</span>
       </div>
-      <div class="form-group">
-        <label for="hormiga-tope" class="label">Una compra es pequeña si cuesta hasta</label>
-        <input id="hormiga-tope" name="tope" class="input" type="text"
-               value="${miles(p.tope)}" required aria-required="true" inputmode="numeric" data-miles autocomplete="off" aria-describedby="hormiga-tope-hint" />
-        <p class="form-hint" id="hormiga-tope-hint">Con este valor se cuentan tus gastos hormiga en Límites, en tus lecciones y en el logro Hormiga a raya.</p>
-      </div>
       <div class="modal__footer modal__footer--principal">
         <button type="button" class="btn btn-ghost" data-action="modal-close">Cancelar</button>
         <button type="submit" class="btn btn-primary">${icon('check-circle')} Guardar gastos hormiga</button>
       </div>
     </form>`;
+}
+
+/**
+ * GAS.20d (ADR 209 D11): lo que dice el papel de los gastos hormiga bajo el
+ * tope: con ese tope, cuántas compras de este mes cuentan y cuánto suman.
+ * @param {{ cuantos: number, gastado: number }} d
+ * @returns {{ rotulo: string, valor: string }}
+ */
+export function textoMesHormiga({ cuantos = 0, gastado = 0 } = {}) {
+  const valor = cuantos > 0
+    ? `${cuantos} ${cuantos === 1 ? 'compra' : 'compras'} por ${f(gastado)}`
+    : 'Ninguna compra todavía';
+  return { rotulo: 'Este mes, con ese tope', valor };
 }
 
 // ── CATEGORÍAS HUÉRFANAS ─────────────────────────────────────────
@@ -1458,28 +1488,34 @@ const _NOTA_PARTE = {
 };
 
 /**
- * La hoja "Nuevo límite" del teléfono, como la página 9 del lienzo (GAS.15k,
- * [ADR 196](../../../docs/DECISIONS/196-los-limites-del-lienzo.md) D3 y D4).
- * Dos pasos con su barra ("Categoría · Monto"; hecho el primero, dice la
- * categoría y se toca para volver).
+ * La hoja "Nuevo límite" del teléfono en papel y teclado (GAS.20d,
+ * [ADR 209](../../../docs/DECISIONS/209-un-papel-para-cada-operacion.md)
+ * D10), sobre la de GAS.15k (ADR 196 D3 y D4). Arriba, el papel del límite:
+ * la categoría con lo que abarca ("Toda la categoría" o la parte), "Máximo al
+ * mes" y el medidor "Llevas" y "Quedan". Abajo, la pregunta de ahora:
  *
- * Paso 1, la categoría: las de cada área en tejas de dos por fila, con
- * "Llevas $X" o "Sin gastos"; las que ya tienen límite van apagadas, "Ya
- * tiene límite". Tocar una lleva al monto.
+ * - `paso: 1`, "¿A qué le pones límite?": las categorías en dos columnas con
+ *   "Llevas $X" o "Sin gastos" (la que no cabe toma la fila); las que ya
+ *   tienen límite, apagadas. El papel aún no tiene nada: va recogido en su
+ *   tira ("Falta la categoría y el máximo"). Tocar una lleva al máximo.
+ * - `paso: 2`, "¿Cuánto es lo máximo al mes?": el teclado de Finko con "El mes
+ *   pasado gastaste $X" encima y "Listo".
+ * - `paso: 'alcance'`, al tocar "Toda la categoría" en el papel: "¿Todo
+ *   Restaurantes o solo una parte?" con dos pastillas; "Solo una parte" abre
+ *   la lista con lo que lleva cada una.
+ * - `paso: 'listo'`: el papel completo y "Guardar límite".
  *
- * Paso 2, el monto: "Toda la categoría" o "Solo una parte" (con una pastilla
- * por subcategoría y lo que lleva), "Máximo al mes para Café" con la cifra
- * grande, lo que llevas este mes y el anterior, tres montos para tocar y el
- * teclado de Finko. "Crear límite".
+ * Es el mismo `#form-presupuesto` con los mismos campos (`categoria`,
+ * `modoLimite`, `soloParte`, `montoMensual` o `limiteSub.{id}`): lo guarda
+ * `_guardarPresupuesto` como siempre.
  *
- * Es el mismo `#form-presupuesto` con los mismos nombres de campo, así que
- * lo guarda `_guardarPresupuesto` como al de siempre; "Solo una parte"
- * agrega `soloParte` y el máximo va en `limiteSub.{id}`.
+ * `monto` en `null` (aún sin tocar): la propuesta del motor para la categoría
+ * (LIM.1c), que el papel ya dice.
  *
- * @param {{ categoria?: string, modo?: 'categoria'|'parte', sub?: string, paso?: 1|2 }} [estado]
+ * @param {{ categoria?: string, modo?: 'categoria'|'parte', sub?: string, paso?: 1|2|'alcance'|'listo', monto?: number|null }} [estado]
  * @returns {string}
  */
-export function renderFormLimiteTelefono({ categoria = '', modo = 'categoria', sub = '', paso = 1 } = {}) {
+export function renderFormLimiteTelefono({ categoria = '', modo = 'categoria', sub = '', paso = 1, monto = null } = {}) {
   const ahora = new Date();
   const anio = ahora.getFullYear();
   const mes = ahora.getMonth() + 1;
@@ -1487,117 +1523,165 @@ export function renderFormLimiteTelefono({ categoria = '', modo = 'categoria', s
   const gastos = S.gastos ?? [];
   const hijos = categoria ? hijosDeCategoria(SUBCATEGORIAS_GASTO, categoria) : [];
   const parte = modo === 'parte' && hijos.length > 0;
-  const porSub = parte ? gastoPorSubcategoria(gastos, categoria, anio, mes) : {};
+  const porSub = categoria ? gastoPorSubcategoria(gastos, categoria, anio, mes) : {};
   // Sin parte elegida, la que más lleva este mes (o la primera).
   const hijo = parte
     ? (hijos.find(h => h.id === sub)
       ?? [...hijos].sort((a, b) => (porSub[b.id]?.gastado ?? 0) - (porSub[a.id]?.gastado ?? 0))[0])
     : null;
-  const enPaso2 = paso === 2 && Boolean(categoria);
+  const etapa = !categoria ? 1 : (paso === 'alcance' && hijos.length > 0) || paso === 'listo' ? paso : 2;
   const cat = _esc(categoria);
   const teja = (c) => tejaCategoria(iconoDeCategoriaGasto(c, personalizadas), 'presupuesto', tonoDeCategoria(c));
-
-  const avance = `
-      <ol class="limite-pasos__etapas" aria-label="Paso ${enPaso2 ? 2 : 1} de 2">
-        <li class="limite-pasos__etapa${enPaso2 ? ' limite-pasos__etapa--hecha' : ' limite-pasos__etapa--on'}"${enPaso2 ? '' : ' aria-current="step"'}>${enPaso2
-          ? `<button type="button" class="limite-pasos__etapa-b" data-action="limite-paso" data-paso="1" aria-label="Categoría: ${cat}. Cambiar"><span class="limite-pasos__etapa-t">${cat}</span></button>`
-          : '<span class="limite-pasos__etapa-t">Categoría</span>'}</li>
-        <li class="limite-pasos__etapa${enPaso2 ? ' limite-pasos__etapa--on' : ''}"${enPaso2 ? ' aria-current="step"' : ''}><span class="limite-pasos__etapa-t">Monto</span></li>
-      </ol>`;
+  const sugerido = categoria && !parte ? (sugerirMontoTope(gastos, categoria, hoy(), { sinTope: _sinTopeDelPlan() })?.monto ?? 0) : 0;
+  const n = monto == null ? sugerido : (Number(monto) || 0);
+  const campoMonto = parte ? `limiteSub.${hijo.id}` : 'montoMensual';
   const ocultos = `
       <input type="hidden" name="categoria" value="${cat}" />
       <input type="hidden" name="modoLimite" value="${parte ? 'subcategorias' : 'categoria'}" />
-      ${parte ? '<input type="hidden" name="soloParte" value="1" />' : ''}`;
+      ${parte ? '<input type="hidden" name="soloParte" value="1" />' : ''}
+      ${etapa === 2 ? '' : `<input type="hidden" name="${_esc(campoMonto)}" value="${n > 0 ? n : ''}" />`}`;
 
-  if (enPaso2) {
-    const nombreMes = _MESES_CORTOS[mes - 1] ?? '';
-    const anterior = mes === 1 ? { anio: anio - 1, mes: 12 } : { anio, mes: mes - 1 };
-    const donde = parte ? _esc(hijo.nombre) : cat;
-    let llevas;
-    let sugeridos = '';
-    let valor = '';
-    if (parte) {
-      const lleva = porSub[hijo.id]?.gastado ?? 0;
-      llevas = lleva > 0 ? `Este mes llevas ${f(lleva)} en ${donde}` : `Este mes aún no tienes gastos en ${donde}`;
-    } else {
-      const lleva = calcularGastadoCategoria(gastos, categoria, anio, mes);
-      const antes = calcularGastadoCategoria(gastos, categoria, anterior.anio, anterior.mes);
-      llevas = [
-        lleva > 0 ? `Llevas ${f(lleva)} en ${nombreMes}` : `Aún no tienes gastos en ${nombreMes}`,
-        antes > 0 ? `${f(antes)} en ${_MESES_CORTOS[anterior.mes - 1] ?? ''}` : '',
-      ].filter(Boolean).join(' · ');
-      const sugerido = sugerirMontoTope(gastos, categoria, hoy(), { sinTope: _sinTopeDelPlan() })?.monto;
-      if (sugerido) {
-        valor = miles(sugerido);
-        sugeridos = `
-      <div class="limite-monto__sugeridos" role="group" aria-label="Montos sugeridos">${montosSugeridosLimite(sugerido).map(n => `
-        <button type="button" class="limite-monto__sugerido" data-limite-monto="${n}" aria-pressed="${n === sugerido}">${f(n)}</button>`).join('')}
+  const pregunta = (t, sub2 = '') => `
+      <div class="preguntas__cab">
+        <div class="preg__fila"><h3 class="preg__t" tabindex="-1" id="limite-pregunta">${t}</h3></div>${sub2 ? `
+        <p class="preg__s">${sub2}</p>` : ''}
       </div>`;
-      }
-    }
-    const modos = hijos.length === 0 ? '' : `
-      <div class="limite-pasos__modos" role="radiogroup" aria-label="Alcance del límite">${[['categoria', 'Toda la categoría'], ['parte', 'Solo una parte']].map(([v, t]) => `
-        <button type="button" role="radio" class="limite-pasos__modo${(v === 'parte') === parte ? ' limite-pasos__modo--on' : ''}"
-                aria-checked="${(v === 'parte') === parte}" data-action="limite-modo" data-modo="${v}">${t}</button>`).join('')}
-      </div>`;
-    const partes = !parte ? '' : `
-      <div class="limite-pasos__partes" role="radiogroup" aria-label="Parte de ${cat}">${hijos.map(h => `
-        <button type="button" role="radio" class="limite-pasos__parte${h.id === hijo.id ? ' limite-pasos__parte--on' : ''}" aria-checked="${h.id === hijo.id}"
-                data-action="limite-parte" data-sub="${_esc(h.id)}">${_esc(h.nombre)}<span class="limite-pasos__parte-monto">${f(porSub[h.id]?.gastado ?? 0)}</span></button>`).join('')}
-      </div>${_NOTA_PARTE[hijo.id] ? `
-      <p class="limite-pasos__nota">${icon('lightbulb')}<span>${_NOTA_PARTE[hijo.id]}</span></p>` : ''}`;
+
+  if (etapa === 1) {
+    const todas = [...CATEGORIAS_GASTO_USUARIO, ...personalizadas.map(c => c.nombre)];
+    const enAreas = new Set(AREAS_GASTO.flatMap(a => a.categorias));
+    const orden = [...AREAS_GASTO.flatMap(a => a.categorias.filter(c => todas.includes(c))), ...todas.filter(c => !enAreas.has(c))];
+    const tile = (c) => {
+      const tiene = tienePresupuesto(c, S.presupuestos);
+      const lleva = calcularGastadoCategoria(gastos, c, anio, mes);
+      const subTxt = tiene ? 'Ya tiene límite' : lleva > 0 ? `Llevas ${f(lleva)}` : 'Sin gastos';
+      return `
+          <button type="button" class="limite-cat${tiene ? ' limite-cat--tiene' : ''}" data-action="limite-elegir-categoria" data-categoria="${_esc(c)}"${tiene ? ' disabled' : ''}>
+            <span class="limite-cat__teja" aria-hidden="true">${teja(c)}</span>
+            <span class="limite-cat__txt"><span class="limite-cat__n" data-teja-nombre>${_esc(c)}</span><span class="limite-cat__s">${subTxt}</span></span>
+          </button>`;
+    };
+    const libres = todas.some(c => !tienePresupuesto(c, S.presupuestos));
     return `
-    <form id="form-presupuesto" class="limite-pasos limite-pasos--lienzo" novalidate data-paso="2">
-      ${avance}${ocultos}
-      <h3 class="limite-pasos__pregunta sr-only">¿Cuánto es lo máximo al mes para ${donde}?</h3>${modos}${partes}
-      <div class="limite-monto">
-        <label class="limite-monto__k" for="presupuesto-monto">Máximo al mes para ${donde}</label>
-        <span class="limite-monto__cifra">
-          <span class="limite-monto__signo" aria-hidden="true">$</span>
-          <input id="presupuesto-monto" name="${parte ? `limiteSub.${_esc(hijo.id)}` : 'montoMensual'}" class="limite-monto__campo" type="text" required aria-required="true"
-                 value="${valor}" placeholder="0" autocomplete="off" inputmode="numeric" data-miles
-                 aria-describedby="presupuesto-monto-hint" />
-        </span>
-        <p class="limite-monto__llevas" id="presupuesto-monto-hint">${llevas}</p>
-      </div>${sugeridos}
-      <div class="limite-monto__teclado">${htmlTecladoFinko({ etiqueta: 'Teclado para escribir el máximo', sistema: false })}</div>
-      <div class="limite-pasos__pie">
-        <button type="submit" class="btn btn-primary limite-pasos__principal">${icon('check')}Crear límite</button>
+    <form id="form-presupuesto" class="limite-pasos limite-pasos--papel form-papel form-papel--tira" novalidate data-paso="1" data-papel-color="girasol">
+      ${ocultos}
+      <div class="papel-zona">
+        <div class="papel-tira papel-tira--quieta">
+          <span class="papel-tira__hoja">
+            <span class="papel-tira__teja papel-tira__teja--vacia" aria-hidden="true"></span>
+            <span class="papel-tira__txt"><span class="papel-tira__t">Tu límite</span><span class="papel-tira__s">Falta la categoría y el máximo</span></span>
+          </span>
+        </div>
+      </div>
+      <div class="papel-ranura" aria-hidden="true"></div>
+      <div class="papel-teclado" role="group" aria-labelledby="limite-pregunta">
+        ${pregunta('¿A qué le pones límite?')}
+        ${libres ? '' : '<p class="form-hint">Ya le pusiste tope a todas tus categorías de gasto. Edita uno existente si quieres cambiar su monto.</p>'}
+        <div class="limite-cats__rejilla" data-tejas-ancha=".limite-cat">${orden.map(tile).join('')}
+        </div>
       </div>
     </form>`;
   }
 
-  // Paso 1: las categorías por área; las que no son de ninguna, al final.
-  const todas = [...CATEGORIAS_GASTO_USUARIO, ...personalizadas.map(c => c.nombre)];
-  const enAreas = new Set(AREAS_GASTO.flatMap(a => a.categorias));
-  const areas = AREAS_GASTO.map(a => ({ nombre: a.nombre, categorias: a.categorias.filter(c => todas.includes(c)) }))
-    .filter(a => a.categorias.length > 0);
-  const sueltas = todas.filter(c => !enAreas.has(c));
-  if (areas.length > 0) areas[areas.length - 1].categorias.push(...sueltas);
-  else if (sueltas.length > 0) areas.push({ nombre: '', categorias: sueltas });
-  const tile = (c) => {
-    const tiene = tienePresupuesto(c, S.presupuestos);
-    const lleva = calcularGastadoCategoria(gastos, c, anio, mes);
-    const subTxt = tiene ? 'Ya tiene límite' : lleva > 0 ? `Llevas ${f(lleva)}` : 'Sin gastos';
-    return `
-          <button type="button" class="limite-cat${tiene ? ' limite-cat--tiene' : ''}" data-action="limite-elegir-categoria" data-categoria="${_esc(c)}"${tiene ? ' disabled' : ''}>
-            <span class="limite-cat__teja" aria-hidden="true">${teja(c)}</span>
-            <span class="limite-cat__txt"><span class="limite-cat__n">${_esc(c)}</span><span class="limite-cat__s">${subTxt}</span></span>
-          </button>`;
-  };
-  const libres = todas.some(c => !tienePresupuesto(c, S.presupuestos));
-  const cuerpo = areas.map(a => `
-      <section class="limite-cats" aria-label="${_esc(a.nombre || 'Otras')}">${a.nombre ? `
-        <p class="limite-cats__t">${_esc(a.nombre)}</p>` : ''}
-        <div class="limite-cats__rejilla">${a.categorias.map(tile).join('')}
+  // El papel del límite: la categoría y lo que abarca, el máximo y el medidor.
+  const donde = parte ? hijo.nombre : categoria;
+  const lleva = parte ? (porSub[hijo.id]?.gastado ?? 0) : calcularGastadoCategoria(gastos, categoria, anio, mes);
+  const alcance = etapa === 'alcance'
+    ? htmlRenglonPapel('¿Toda o una parte?', '')
+    : `<span class="papel__v">${_esc(parte ? hijo.nombre : 'Toda la categoría')}</span>`;
+  const cifra = htmlCifraPapel('Máximo al mes', n, { caret: 'monto' })
+    .replace('class="papel__monto"', `class="papel__monto${etapa === 2 ? ' papel__caret' : ''}"`);
+  const papel = `
+      <div class="papel-zona">
+        <div class="papel" data-papel-hoja tabindex="-1" aria-label="Tu límite">
+          <div class="papel__hoja">
+          ${htmlFacturaSello('Límite')}
+          <div class="papel__corte papel__corte--puntos" aria-hidden="true"></div>
+          <div class="papel__quien">
+            <span class="papel__teja-caja" aria-hidden="true"><span class="papel__teja papel__teja--cat">${teja(categoria)}</span></span>
+            <div class="papel__quien-txt">
+              <button type="button" class="papel__l papel__l--n" data-action="limite-cambiar-categoria" aria-label="Categoría: ${cat}. Cambiar"><span class="papel__v">${cat}</span></button>${hijos.length > 0 ? `
+              <button type="button" class="papel__l papel__l--s${etapa === 'alcance' ? ' papel__l--on' : ''}" data-action="limite-paso" data-paso="alcance"${etapa === 'alcance' ? ' aria-current="true"' : ''}
+                      aria-label="${_esc(parte ? `Solo ${hijo.nombre}` : 'Toda la categoría')}. Cambiar">${alcance}</button>` : ''}
+            </div>
+          </div>
+          <div class="papel__corte papel__corte--guiones" aria-hidden="true"></div>
+          <button type="button" class="papel__l papel__cifra${etapa === 2 ? ' papel__l--on' : ''}" id="limite-papel-monto" data-action="limite-paso" data-paso="2"${etapa === 2 ? ' aria-current="true"' : ''}
+                  aria-label="${n > 0 ? `Máximo al mes ${f(n)}. Cambiar` : 'Máximo al mes: sin responder'}">${cifra}</button>
+          <div class="papel__corte papel__corte--guiones" aria-hidden="true"></div>
+          <div class="papel__medidor" id="limite-papel-medidor" data-lleva="${lleva}">${htmlMedidorLimite(lleva, n)}</div>
+          </div>
         </div>
-      </section>`).join('');
+      </div>
+      <div class="papel-ranura" aria-hidden="true"></div>`;
+
+  let teclado;
+  if (etapa === 2) {
+    const anterior = mes === 1 ? { anio: anio - 1, mes: 12 } : { anio, mes: mes - 1 };
+    const antes = parte
+      ? (gastoPorSubcategoria(gastos, categoria, anterior.anio, anterior.mes)[hijo.id]?.gastado ?? 0)
+      : calcularGastadoCategoria(gastos, categoria, anterior.anio, anterior.mes);
+    const ficha = antes > 0 ? `
+        <div class="riel-chips papel-fichas" role="group" aria-label="Cifras que ya conoces">
+          <button type="button" class="atajo-monto" data-limite-monto="${antes}"><span class="atajo-monto__k">El mes pasado gastaste</span><span class="atajo-monto__v">${f(antes)}</span></button>
+        </div>` : '';
+    teclado = `
+      <div class="papel-teclado" role="group" aria-labelledby="limite-pregunta">
+        ${pregunta('¿Cuánto es lo máximo al mes?', parte ? `Para ${_esc(donde)}.` : '')}
+        <div class="limite-monto">
+          <label class="limite-monto__k sr-only" for="presupuesto-monto">Máximo al mes para ${_esc(donde)}</label>
+          <input id="presupuesto-monto" name="${_esc(campoMonto)}" class="limite-monto__campo" type="text" required aria-required="true"
+                 value="${n > 0 ? miles(n) : ''}" placeholder="0" autocomplete="off" inputmode="numeric" data-miles />
+        </div>${ficha}
+        <div class="limite-monto__teclado">${htmlTecladoFinko({ etiqueta: 'Teclado para escribir el máximo', sistema: false })}</div>
+        <div class="modal__footer modal__footer--principal">
+          <button type="button" class="btn btn-primary" data-action="limite-paso" data-paso="listo">${icon('check-circle')}Listo</button>
+        </div>
+      </div>`;
+  } else if (etapa === 'alcance') {
+    const partes = !parte ? '' : `
+        <div class="limite-pasos__partes limite-pasos__partes--lista" role="radiogroup" aria-label="Parte de ${cat}">${hijos.map(h => `
+          <button type="button" role="radio" class="limite-pasos__parte${h.id === hijo.id ? ' limite-pasos__parte--on' : ''}" aria-checked="${h.id === hijo.id}"
+                  data-action="limite-parte" data-sub="${_esc(h.id)}">${_esc(h.nombre)}<span class="limite-pasos__parte-monto">${f(porSub[h.id]?.gastado ?? 0)} este mes</span></button>`).join('')}
+        </div>${_NOTA_PARTE[hijo.id] ? `
+        <p class="limite-pasos__nota">${icon('lightbulb')}<span>${_NOTA_PARTE[hijo.id]}</span></p>` : ''}`;
+    teclado = `
+      <div class="papel-teclado" role="group" aria-labelledby="limite-pregunta">
+        ${pregunta(`¿Todo ${cat} o solo una parte?`)}
+        <div class="limite-pasos__modos" role="radiogroup" aria-label="Alcance del límite">${[['categoria', 'Toda la categoría'], ['parte', 'Solo una parte']].map(([v, t]) => `
+          <button type="button" role="radio" class="limite-pasos__modo${(v === 'parte') === parte ? ' limite-pasos__modo--on' : ''}"
+                  aria-checked="${(v === 'parte') === parte}" data-action="limite-modo" data-modo="${v}">${t}</button>`).join('')}
+        </div>${partes}
+      </div>`;
+  } else {
+    teclado = `
+      <div class="papel-teclado" role="group" aria-label="Guardar el límite">
+        <div class="modal__footer modal__footer--principal">
+          <button type="submit" class="btn btn-primary limite-pasos__principal">${icon('check-circle')}Guardar límite</button>
+        </div>
+      </div>`;
+  }
   return `
-    <form id="form-presupuesto" class="limite-pasos limite-pasos--lienzo" novalidate data-paso="1">
-      ${avance}${ocultos}
-      <h3 class="limite-pasos__pregunta sr-only">¿A qué categoría le pones límite?</h3>
-      ${libres ? '' : '<p class="form-hint">Ya le pusiste tope a todas tus categorías de gasto. Edita uno existente si quieres cambiar su monto.</p>'}${cuerpo}
+    <form id="form-presupuesto" class="limite-pasos limite-pasos--papel form-papel" novalidate data-paso="${etapa}" data-papel-color="girasol">
+      ${ocultos}${papel}${teclado}
     </form>`;
+}
+
+/**
+ * GAS.20d (ADR 209 D10): el medidor del papel del límite: "Llevas $22.000" y
+ * "Quedan $128.000" (o "Te pasas por $X"), con la barra de lo que llevas.
+ * @param {number} lleva
+ * @param {number} maximo
+ * @returns {string} HTML.
+ */
+export function htmlMedidorLimite(lleva, maximo) {
+  const l = Number(lleva) || 0;
+  const m = Number(maximo) || 0;
+  const pasa = m > 0 && l > m;
+  const queda = m > 0 ? (pasa ? `Te pasas por <b>${_esc(f(l - m))}</b>` : `Quedan <b>${_esc(f(m - l))}</b>`) : '';
+  const ancho = m > 0 ? Math.min(100, Math.round((l / m) * 100)) : 0;
+  return `<span class="papel__medidor-fila"><span class="papel__medidor-k">Llevas <b>${_esc(f(l))}</b></span>${queda ? `<span class="papel__medidor-q${pasa ? ' papel__medidor-q--pasa' : ''}">${queda}</span>` : ''}</span>`
+    + `<span class="papel__medidor-barra" aria-hidden="true"><span class="papel__medidor-lleno" style="width: ${ancho}%"></span></span>`;
 }
 
 /**

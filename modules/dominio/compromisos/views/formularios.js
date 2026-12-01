@@ -34,7 +34,10 @@ import { htmlTinoSol } from '../../../infra/ilustraciones.js';
 import { htmlMiniHoja } from '../../../ui/mini-hoja.js';
 import { htmlCalendario } from '../../../ui/calendario-finko.js';
 import { htmlFacturaSello } from '../../../ui/factura.js';
-import { montoEnPalabras } from '../../../ui/teclado-finko.js';
+import { htmlRenglonPapel, htmlCifraPapel } from '../../../ui/papel.js';
+
+// GAS.20d: viven en ui/papel.js (las usa también el límite); se reexportan.
+export { htmlRenglonPapel, htmlCifraPapel };
 import { CUOTAS_AVANCE, EFECTIVO_NUEVO, tasaEADe } from '../logic.js';
 
 // ── FORMULARIO MODAL: NUEVO GASTO FIJO (ficha 05, mudado desde Agenda) ──
@@ -698,48 +701,56 @@ export function renderFormAbono(deuda) {
   // (BUG-018). El helper usa los getters locales de Date.
   const fechaHoy = hoy();
 
+  const atajos = _esc(JSON.stringify([
+    ...(cuota > 0 && cuota < saldo ? [{ t: 'La cuota', v: cuota }] : []),
+    ...(saldo > 0 ? [{ t: 'Toda la deuda', v: saldo }] : []),
+  ]));
+  const montoInicial = cuota > 0 ? Math.min(cuota, saldo) : 0;
+
   return `
     <form id="form-abono" novalidate
-          data-etapas-monto="¿Cuánto abonas?"
-          data-atajos="${_esc(JSON.stringify([
-            ...(cuota > 0 && cuota < saldo ? [{ t: 'La cuota', v: cuota }] : []),
-            ...(saldo > 0 ? [{ t: 'Toda la deuda', v: saldo }] : []),
-          ]))}"
+          data-preguntas="Abonar a una deuda" data-papel data-resumen-opcionales="Nota"
           data-saldo="${saldo}"
           data-cuota="${cuota}"
           data-tarjeta="${(Number(deuda.cupoTotal) || 0) > 0 ? '1' : ''}"
           data-tasa="${deuda.tasa != null ? Number((Number(deuda.tasa) * 100).toFixed(4)) : ''}"
           data-tasa-unidad="${_esc(deuda.tasaUnidad ?? '')}">
       <input type="hidden" name="compromisoId" value="${_esc(deuda.id)}" />
+      ${_htmlPapelAbono(deuda)}
 
       <p class="form-hint form-hint--muted">
         Saldo pendiente de <strong>${_esc(deuda.descripcion)}</strong>:
         <strong>${f(saldo)}</strong>
       </p>
 
-      <div class="form-group">
+      <div class="form-group abono-monto" data-pregunta="¿Cuánto abonas?" data-pregunta-id="monto" data-resumen=""
+           data-atajos="${atajos}" data-falta="Escribe cuánto abonas. Por ejemplo: 400.000">
         <label for="abono-monto" class="label">Monto del abono</label>
         <input id="abono-monto" name="monto" class="input" type="text" placeholder="0"
-               value="${cuota > 0 ? miles(Math.min(cuota, saldo)) : ''}"
+               value="${montoInicial > 0 ? miles(montoInicial) : ''}"
                required aria-required="true"
                autocomplete="off" inputmode="numeric" data-miles />
         <p class="form-hint form-hint--muted">${cuota > 0 ? `Pre-llenado con tu cuota mensual. ` : ''}Máximo ${f(saldo)}.</p>
         <p id="abono-tip-proyeccion" class="form-hint form-hint--muted" aria-live="polite"></p>
       </div>
 
+      <div data-pregunta="¿De qué cuenta sale?" data-pregunta-id="cuenta" data-resumen="" data-falta="Elige de qué cuenta sale el abono.">
       ${renderSelectorCuenta(cuentas, {
         label: '¿De qué cuenta sale el abono?',
         // HF.2a: abre en la cuenta del último abono a esta deuda.
         selectedId: cuentaHabitualDe(deuda.id, S.gastos, S.cuentas),
+        // GAS.20c (ADR 209 D9): en el papel, la cuenta es su pregunta.
+        plegable: false,
       })}
+      </div>
 
-      <div class="form-group">
+      <div class="form-group" data-pregunta="¿Cuándo abonaste?" data-pregunta-id="fecha" data-resumen="" data-falta="Elige la fecha del abono.">
         <label for="abono-fecha" class="label">Fecha del abono</label>
         <input id="abono-fecha" name="fecha" class="input" type="date"
                value="${_esc(fechaHoy)}" required aria-required="true" />
       </div>
 
-      <div class="form-group">
+      <div class="form-group" data-opcional="Nota">
         <label for="abono-nota" class="label">Nota <span class="form-optional">Opcional</span></label>
         <input id="abono-nota" name="nota" class="input" type="text"
                placeholder="Ej. Cuota extra de mayo" autocomplete="off" />
@@ -751,9 +762,63 @@ export function renderFormAbono(deuda) {
 
       <div class="modal__footer modal__footer--principal">
         <button type="button" class="btn btn-ghost" data-action="modal-close">Cancelar</button>
-        <button type="submit" class="btn btn-primary">Registrar abono</button>
+        <button type="submit" class="btn btn-primary" id="abono-guardar"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg><span data-abono-remate>${montoInicial > 0 ? `Abonar ${_esc(f(montoInicial))}` : 'Abonar'}</span></button>
       </div>
     </form>`;
+}
+
+/**
+ * GAS.20c (ADR 209 D9): el papel del abono (oculto: en el teléfono lo arma
+ * `ui/preguntas.js`; escritorio no lo usa). La deuda con su teja, "Abonas"
+ * con lo que falta después, y "Sale de" con "Fecha" en un par. Sus renglones
+ * los pinta `_pintarPapelAbono` (index.js).
+ * @param {import('../../../core/state.js').Compromiso} deuda
+ * @returns {string} HTML.
+ */
+function _htmlPapelAbono(deuda) {
+  const corte = (clase) => `<div class="papel__corte papel__corte--${clase}" aria-hidden="true"></div>`;
+  const { teja, nombre, sub } = quienPapelDeuda(deuda);
+  return `
+      <div class="papel" data-papel-hoja hidden>
+        <div class="papel__hoja">
+        ${htmlFacturaSello('Abono')}
+        ${corte('puntos')}
+        <div class="papel__quien">
+          <span class="papel__teja-caja" aria-hidden="true" data-papel-tira-teja>${teja}</span>
+          <div class="papel__quien-txt">
+            <p class="papel__l papel__l--n papel__l--quieto"><span class="papel__v">${_esc(nombre)}</span></p>
+            ${sub ? `<p class="papel__l papel__l--s papel__l--quieto"><span class="papel__v">${_esc(sub)}</span></p>` : ''}
+          </div>
+        </div>
+        ${corte('guiones')}
+        <button type="button" class="papel__l papel__cifra" id="abono-papel-monto" data-preguntas-ir="monto" data-papel-de="monto" data-papel-falta="cuánto abonas" data-papel-cifra></button>
+        <div class="papel__fila papel__fila--quieta" id="abono-papel-faltan" hidden></div>
+        ${corte('guiones')}
+        <div class="papel__par">
+          <button type="button" class="papel__l papel__fila" id="abono-papel-cuenta" data-preguntas-ir="cuenta" data-papel-de="cuenta" data-papel-falta="de qué cuenta sale" data-papel-resumen></button>
+          <button type="button" class="papel__l papel__fila" id="abono-papel-fecha" data-preguntas-ir="fecha" data-papel-de="fecha" data-papel-falta="la fecha" data-papel-resumen></button>
+        </div>
+        <div class="papel__extra" data-papel-extra></div>
+        </div>
+      </div>`;
+}
+
+/**
+ * GAS.20c (ADR 209 D9): quién es la deuda en el papel: su teja (el logo de la
+ * entidad o las iniciales) y dos renglones. Con una entidad, qué crédito es
+ * y con quién ("Libre inversión" / "Davivienda"); con una persona, su nombre
+ * y quién es ("Andrés" / "Familiar").
+ * @param {import('../../../core/state.js').Compromiso} deuda
+ * @returns {{ teja: string, nombre: string, sub: string }}
+ */
+export function quienPapelDeuda(deuda) {
+  const desc = String(deuda?.descripcion ?? '').trim();
+  const persona = deuda?.tipo === 'deuda-personal';
+  const que = deuda?.categoria ? etiquetaCategoriaDeuda(deuda.categoria) : '';
+  const teja = htmlTejaPapelDeuda({ tipo: persona ? 'deuda-personal' : 'deuda-entidad', entidad: desc, nombre: desc });
+  if (persona) return { teja, nombre: desc, sub: que };
+  const resto = que && desc.toLowerCase().startsWith(que.toLowerCase()) ? desc.slice(que.length).trim() : '';
+  return que && resto ? { teja, nombre: que, sub: resto } : { teja, nombre: desc, sub: que && que !== desc ? que : '' };
 }
 
 // ── FORMULARIO MODAL: SACAR UN AVANCE (AVC.1b, ADR 169) ──────────
@@ -984,17 +1049,6 @@ export function htmlConfirmaPagoDeuda({ le = false, forma = 'cuota', cuota = 0, 
 const _PUNTOS = '<span class="papel__puntos" aria-hidden="true"></span>';
 const _HUECO = '<span class="papel__hueco" aria-hidden="true"></span>';
 
-/**
- * Un renglón de texto del papel: lo respondido o, si falta, su rótulo sobre
- * la línea punteada ("Tipo de crédito ........").
- * @param {string} rotulo
- * @param {string} [valor]
- * @returns {string} HTML.
- */
-export function htmlRenglonPapel(rotulo, valor = '') {
-  const v = String(valor ?? '').trim();
-  return v ? `<span class="papel__v">${_esc(v)}</span>` : `<span class="papel__k">${_esc(rotulo)}</span>${_PUNTOS}`;
-}
 
 /**
  * La teja del papel: el logo de la entidad, las iniciales de otra entidad o
@@ -1012,27 +1066,6 @@ export function htmlTejaPapelDeuda({ tipo, entidad = '', nombre = '' }) {
   return `<span class="${clases}">${_esc(ini)}</span>`;
 }
 
-/**
- * La cifra del papel ("DEBES HOY", "LE DEBES"): el monto grande y su lectura
- * en palabras, o el "$" sobre la línea punteada.
- * GAS.20b (ADR 209 D7): `caret`, la pregunta que lleva el cursor (en el fijo,
- * "monto"), y `sufijo`, lo que va junto a la cifra ("cada mes").
- *
- * @param {string} rotulo
- * @param {number} monto
- * @param {{ caret?: string, sufijo?: string }} [opciones]
- * @returns {string} HTML.
- */
-export function htmlCifraPapel(rotulo, monto, { caret = 'saldo', sufijo = '' } = {}) {
-  const n = Number(monto) || 0;
-  const palabras = montoEnPalabras(n);
-  const cifra = n > 0
-    ? `<span class="papel__monto" data-papel-caret-de="${_esc(caret)}">${_esc(f(n))}</span>`
-    : `<span class="papel__monto papel__monto--vacio" data-papel-caret-de="${_esc(caret)}"><span class="papel__signo">$</span>${_PUNTOS}</span>`;
-  const fila = sufijo ? `<span class="papel__monto-fila">${cifra}<span class="papel__sufijo">${_esc(sufijo)}</span></span>` : cifra;
-  return `<span class="papel__k-cifra">${_esc(rotulo)}</span>${fila}`
-    + (n > 0 ? `<span class="papel__lee">${_esc(palabras.charAt(0).toLowerCase() + palabras.slice(1))}</span>` : '');
-}
 
 /**
  * GAS.20b (ADR 209 D7): "Se paga" en el papel del fijo: "El 15 de cada mes"

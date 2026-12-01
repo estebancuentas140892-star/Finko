@@ -82,7 +82,10 @@ test.describe('NAV.A2b - destinos de la hoja Registrar', () => {
     await items.first().click();
     await expect(page.locator('#modal-registrar[data-open]')).toHaveCount(0);
     await expect(page.locator('#modal-abono[data-open]')).toHaveCount(1);
-    await expect(page.locator('#modal-abono .modal__title')).toContainText('Tarjeta Bancolombia');
+    // GAS.20c (ADR 209 D9): en el teléfono la hoja dice la operación y el
+    // papel del abono, la deuda.
+    await expect(page.locator('#modal-abono .modal__title')).toHaveText('Abonar a una deuda');
+    await expect(page.locator('#modal-abono .papel__quien')).toContainText('Tarjeta Bancolombia');
   });
 
   test('Aporte con fondo, meta y apartado lista los 3 y enruta al fondo', async ({ page }) => {

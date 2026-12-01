@@ -20,8 +20,10 @@ import { renderSmart, registrarRender, programarRender } from '../../infra/rende
 import { announce }                  from '../../infra/a11y.js';
 import { mostrarErroresForm }        from '../../infra/form-errors.js';
 import { confirmar }                 from '../../ui/confirm.js';
-import { validarPresupuesto, normalizarPresupuesto, validarHormiga } from './logic.js';
-import { renderPanelPresupuesto, renderFormPresupuesto, renderFormHormiga, renderFormLimiteTelefono } from './view.js';
+import { validarPresupuesto, normalizarPresupuesto, validarHormiga, progresoHormiga } from './logic.js';
+import { renderPanelPresupuesto, renderFormPresupuesto, renderFormHormiga, renderFormLimiteTelefono, htmlMedidorLimite, textoMesHormiga } from './view.js';
+import { htmlCifraPapel, htmlFilaPapel } from '../../ui/papel.js';
+import { vigilarTejas, medirTejas } from '../../ui/tejas.js';
 import { topeHormiga, aprendidosDe, conRespuesta } from '../../infra/hormiga.js';
 import { f } from '../../infra/utils.js';
 import { renderBannerProposito } from '../../ui/proposito.js';
@@ -139,7 +141,7 @@ function _nuevoPresupuesto(el) {
     const categoria = el?.dataset.categoria ?? '';
     // GAS.15k (ADR 196 D3): con la categoría ya dicha ("Poner límite"), la
     // hoja abre en el monto.
-    _hojaNueva = { categoria, modo: sub ? 'parte' : 'categoria', sub, paso: categoria ? 2 : 1 };
+    _hojaNueva = { categoria, modo: sub ? 'parte' : 'categoria', sub, paso: categoria ? 2 : 1, monto: null };
     _pintarHojaNueva();
     _setTitulo(overlay, 'Nuevo límite');
     abrirModal(overlay);
@@ -159,7 +161,7 @@ function _enTelefono() {
 }
 
 /** Lo elegido en la hoja de dos pasos mientras está abierta. */
-let _hojaNueva = { categoria: '', modo: 'categoria', sub: '', paso: 1 };
+let _hojaNueva = { categoria: '', modo: 'categoria', sub: '', paso: 1, monto: null };
 
 /** Repinta la hoja con lo elegido y le devuelve el foco a su primer control. */
 function _pintarHojaNueva() {
@@ -176,16 +178,31 @@ function _pintarHojaNueva() {
   if (cab && !cab.querySelector('[data-limite-atras]')) {
     cab.insertAdjacentHTML('afterbegin', '<button type="button" class="btn btn-icon btn-ghost modal__atras" data-action="limite-paso" data-paso="1" data-limite-atras aria-label="Volver a la categoría" hidden><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>');
   }
+  // GAS.20d (ADR 209 D10): en el papel se corrige tocando el renglón, sin Atrás.
   const atras = cab?.querySelector('[data-limite-atras]');
-  if (atras) atras.hidden = form.dataset.paso !== '2';
-  // GAS.15k (ADR 196 D4): el monto con el teclado de Finko y los montos
-  // sugeridos, que lo escriben como si se hubiera tecleado.
+  if (atras) atras.hidden = true;
+  // La teja ancha en las categorías; con la tira, el teclado se desliza.
+  vigilarTejas(form);
+  medirTejas(form);
+  const teclado = form.querySelector('.papel-teclado');
+  const fin = () => teclado?.classList.toggle('papel-teclado--fin', teclado.scrollTop + teclado.clientHeight >= teclado.scrollHeight - 2);
+  teclado?.addEventListener('scroll', fin, { passive: true });
+  fin();
+  // GAS.15k (ADR 196 D4): el monto con el teclado de Finko; la ficha del mes
+  // pasado lo escribe como si se hubiera tecleado. El papel lo dice al momento.
   const campo = form.querySelector('#presupuesto-monto');
   if (!campo) return;
   montarTecladoFinko(form.querySelector('.limite-monto__teclado'), campo, null, { sistema: false });
-  const marcar = () => {
+  const pintar = () => {
     const n = desdeMiles(campo.value) ?? 0;
-    form.querySelectorAll('[data-limite-monto]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.limiteMonto) === n)));
+    _hojaNueva.monto = n;
+    const cifra = form.querySelector('#limite-papel-monto');
+    if (cifra) {
+      cifra.innerHTML = htmlCifraPapel('Máximo al mes', n, { caret: 'monto' }).replace('class="papel__monto"', 'class="papel__monto papel__caret"');
+      cifra.setAttribute('aria-label', n > 0 ? `Máximo al mes ${f(n)}. Cambiar` : 'Máximo al mes: sin responder');
+    }
+    const medidor = form.querySelector('#limite-papel-medidor');
+    if (medidor) medidor.innerHTML = htmlMedidorLimite(Number(medidor.dataset.lleva) || 0, n);
   };
   form.addEventListener('click', (e) => {
     const b = e.target.closest('[data-limite-monto]');
@@ -193,8 +210,8 @@ function _pintarHojaNueva() {
     campo.value = miles(Number(b.dataset.limiteMonto));
     campo.dispatchEvent(new Event('input', { bubbles: true }));
   });
-  campo.addEventListener('input', marcar);
-  marcar();
+  campo.addEventListener('input', pintar);
+  pintar();
 }
 
 /** Cambia lo elegido, repinta y pone el foco donde sigue la tarea. */
@@ -290,6 +307,13 @@ function _editarHormiga(limitePropuesto) {
   _setBody(renderFormHormiga(limitePropuesto));
   _setTitulo(overlay, 'Gastos hormiga');
   const form = document.getElementById('form-hormiga');
+  // GAS.20d (ADR 209 D11): el papel dice, con el tope que se escribe, cuántas
+  // compras de este mes cuentan y cuánto suman.
+  if (form) {
+    const pintar = () => _pintarPapelHormiga(form);
+    form.addEventListener('input', pintar);
+    pintar();
+  }
   form?.addEventListener('submit', (e) => {
     e.preventDefault();
     const datos = Object.fromEntries(new FormData(form));
@@ -305,6 +329,30 @@ function _editarHormiga(limitePropuesto) {
     announce(limite ? `Límite de gastos hormiga: ${f(limite)} al mes.` : 'Gastos hormiga sin límite.');
   });
   abrirModal(overlay);
+}
+
+/**
+ * GAS.20d (ADR 209 D11): el papel de los gastos hormiga: el tope que se
+ * escribe y lo que cuenta este mes con ese tope.
+ * @param {HTMLFormElement} form
+ */
+function _pintarPapelHormiga(form) {
+  const cifra = form.querySelector('#hormiga-papel-tope');
+  if (!cifra) return;
+  const tope = desdeMiles(form.querySelector('[name="tope"]')?.value ?? '') ?? 0;
+  const html = htmlCifraPapel('Una compra pequeña cuesta hasta', tope, { caret: 'tope' });
+  if (cifra.innerHTML !== html) cifra.innerHTML = html;
+  cifra.setAttribute('aria-label', tope > 0 ? `Una compra pequeña cuesta hasta ${f(tope)}. Cambiar` : 'Tope de una compra pequeña: sin responder');
+  const mes = form.querySelector('#hormiga-papel-mes');
+  if (!mes) return;
+  mes.hidden = !(tope > 0);
+  if (!(tope > 0)) return;
+  const ahora = new Date();
+  const config = { ...S.config, hormiga: { ...(S.config?.hormiga ?? {}), tope } };
+  const p = progresoHormiga(S.gastos ?? [], config, ahora.getFullYear(), ahora.getMonth() + 1, S.categoriasPersonalizadas ?? []);
+  const { rotulo, valor } = textoMesHormiga(p);
+  const fila = htmlFilaPapel({ icono: 'c-hormiga', rotulo, valor });
+  if (mes.innerHTML !== fila) mes.innerHTML = fila;
 }
 
 async function _quitarLimiteHormiga() {
@@ -338,17 +386,28 @@ export function initPresupuesto() {
   registrarAccion('nuevo-presupuesto',    _nuevoPresupuesto);
   // GAS.8g (ADR 182 D7): los controles de la hoja de dos pasos.
   // GAS.15k (ADR 196 D3): tocar la categoría lleva al monto.
+  // GAS.20d (ADR 209 D10): la categoría lleva al máximo; tocar lo que abarca
+  // en el papel pregunta "¿Todo o solo una parte?"; "Listo" deja el papel
+  // completo con "Guardar límite".
   registrarAccion('limite-elegir-categoria', (el) =>
-    _cambiarHojaNueva({ categoria: el?.dataset?.categoria ?? '', modo: 'categoria', sub: '', paso: 2 }, '#presupuesto-monto'));
+    _cambiarHojaNueva({ categoria: el?.dataset?.categoria ?? '', modo: 'categoria', sub: '', paso: 2, monto: null }, '#limite-pregunta'));
   registrarAccion('limite-cambiar-categoria', () =>
-    _cambiarHojaNueva({ categoria: '', modo: 'categoria', sub: '', paso: 1 }, '.limite-pasos__cat'));
-  registrarAccion('limite-modo', (el) =>
-    _cambiarHojaNueva({ modo: el?.dataset?.modo === 'parte' ? 'parte' : 'categoria', sub: '' }, '.limite-pasos__modo--on'));
+    _cambiarHojaNueva({ categoria: '', modo: 'categoria', sub: '', paso: 1, monto: null }, '#limite-pregunta'));
+  registrarAccion('limite-modo', (el) => {
+    const parte = el?.dataset?.modo === 'parte';
+    _cambiarHojaNueva(parte ? { modo: 'parte', sub: '', paso: 'alcance', monto: 0 } : { modo: 'categoria', sub: '', paso: 2, monto: null }, '#limite-pregunta');
+  });
   registrarAccion('limite-parte', (el) =>
-    _cambiarHojaNueva({ sub: el?.dataset?.sub ?? '' }, '.limite-pasos__parte--on'));
+    _cambiarHojaNueva({ sub: el?.dataset?.sub ?? '', paso: 2 }, '#limite-pregunta'));
   registrarAccion('limite-paso', (el) => {
-    const paso = Number(el?.dataset?.paso) === 2 ? 2 : 1;
-    _cambiarHojaNueva({ paso }, paso === 2 ? '#presupuesto-monto' : '.limite-pasos__principal');
+    const pedido = el?.dataset?.paso;
+    const paso = pedido === 'alcance' || pedido === 'listo' ? pedido : Number(pedido) === 2 ? 2 : 1;
+    const form = document.getElementById('form-presupuesto');
+    if (paso === 'listo' && !((_hojaNueva.monto ?? 0) > 0) && form) {
+      mostrarErroresForm(form, ['Escribe el máximo del mes. Por ejemplo: 300.000']);
+      return;
+    }
+    _cambiarHojaNueva({ paso }, paso === 'listo' ? '[data-papel-hoja]' : '#limite-pregunta');
   });
   registrarAccion('editar-presupuesto',   _editarPresupuesto);
   registrarAccion('eliminar-presupuesto', _eliminarPresupuesto);

@@ -12,6 +12,27 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(limites): GAS.20d, el nuevo límite y los gastos hormiga en papel · 2026-12-01
+
+[ADR 209](DECISIONS/209-un-papel-para-cada-operacion.md) D10 y D11. Fichas: [`contexto/papel.md`](contexto/papel.md) y [`contexto/limites.md`](contexto/limites.md). Va en el mismo commit que GAS.20c (SW v877).
+
+- **El límite arma su papel a mano** (`renderFormLimiteTelefono`): su hoja ya se repintaba en cada paso, así que no pasa por el motor. Sin "Atrás": tocar la categoría en el papel vuelve a elegirla y tocar lo que abarca pregunta "¿Todo Restaurantes o solo una parte?".
+- **Las categorías** en una rejilla con la teja ancha, sin áreas, con "Llevas $107.000" o "Sin gastos"; la que ya tiene límite, apagada.
+- **El máximo viene propuesto** por el motor (LIM.1c) con su medidor ("Llevas", "Quedan" o "Te pasas por", `htmlMedidorLimite`); "El mes pasado gastaste" es la ficha y salen los tres montos sugeridos. "Listo" sin cifra no sigue.
+- **Gastos hormiga** por el motor: el tope en el papel y "Este mes, con ese tope: 6 compras por $41.000"; el máximo al mes en "Agrega si quieres".
+- Pruebas: unitarias del papel del límite (la tira, las categorías, lo que abarca, el medidor) y E2E reescritas en `gastos-pestanas.test.js` (solo una parte, la primera vez, gastos hormiga) y `a11y-gastos.test.js`.
+
+### feat(deudas): GAS.20c, abonar a una deuda en papel · 2026-12-01
+
+[ADR 209](DECISIONS/209-un-papel-para-cada-operacion.md) D9. Fichas: [`contexto/papel.md`](contexto/papel.md) y [`contexto/deudas.md`](contexto/deudas.md). SW v877.
+
+- **El papel del abono** (`_htmlPapelAbono`, lo pinta `_pintarPapelAbono`): la deuda con su teja, "Abonas" y "Después te faltan" (o "Saldas la deuda"); "Sale de" y "Fecha" vienen puestos y salen en el papel completo. El remate dice la cifra: "Abonar $410.000".
+- **Las fichas sobre el teclado** (`data-atajos` en `ui/preguntas.js`): "La cuota" y "Toda la deuda" escriben su cifra sin seguir.
+- **La cuenta que no alcanza** lo dice en ámbar en su renglón; tocar "Sale de" abre las cuentas desplegadas (`plegable: false` en `cuenta-helper.js`).
+- **`ui/papel.js`**: el renglón y la cifra del papel salen de `views/formularios.js` (que los reexporta) junto a una fila nueva con ícono, para que el límite los use sin importar otro dominio.
+- De paso, la unitaria de GAS.12d esperaba los opcionales del fijo sin "Primer pago" (cambio de GAS.20b).
+- Pruebas: unitarias del motor (fichas, lo que va al final), de `ui/papel.js` y del papel del abono; E2E del abono en `formularios-deuda.test.js` y `registrar-destinos.test.js`. Unitarias 6608/6608 (2 saltadas por la fecha), E2E 673/673 con `--workers=2`, 5 saltadas por la fecha.
+
 ### feat(fijos): GAS.20b, el gasto fijo en papel y teclado · 2026-12-01
 
 [ADR 209](DECISIONS/209-un-papel-para-cada-operacion.md) D4 y D7. Ficha nueva: [`contexto/papel.md`](contexto/papel.md). SW v876.

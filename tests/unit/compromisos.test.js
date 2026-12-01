@@ -42,7 +42,7 @@ import {
   LABEL_TIPO,
   ICONO_TIPO,
 } from '../../modules/dominio/compromisos/logic.js';
-import { renderFormAbono, renderFormDeuda, renderFormGastoFijo, textoBannerGastoFijo, textoSePagaFijo, htmlFacturaQuienFijo, textoFrecuenciaGastoFijo, htmlContextoGastoFijo, ENTIDADES_DEUDA, nombreDeudaEntidad, htmlFacturaQuienDeuda, formaPagoDeDeuda, etiquetaCategoriaDeuda, htmlConfirmaPagoDeuda, fechaLargaDeuda, htmlRenglonPapel, htmlTejaPapelDeuda, htmlCifraPapel, htmlPagoPapel, htmlSePagaPapel } from '../../modules/dominio/compromisos/views/formularios.js';
+import { renderFormAbono, renderFormDeuda, renderFormGastoFijo, textoBannerGastoFijo, textoSePagaFijo, htmlFacturaQuienFijo, textoFrecuenciaGastoFijo, htmlContextoGastoFijo, ENTIDADES_DEUDA, nombreDeudaEntidad, htmlFacturaQuienDeuda, formaPagoDeDeuda, etiquetaCategoriaDeuda, htmlConfirmaPagoDeuda, fechaLargaDeuda, htmlRenglonPapel, htmlTejaPapelDeuda, htmlCifraPapel, htmlPagoPapel, htmlSePagaPapel, quienPapelDeuda } from '../../modules/dominio/compromisos/views/formularios.js';
 import { renderLoteCard, renderFormPagoLote, ordenarLote } from '../../modules/dominio/compromisos/views/lote.js';
 import { renderListaCompromisos, setFiltroPorPagar, getFiltroPorPagar, setGrupoDeudas, tituloDeuda } from '../../modules/dominio/compromisos/views/lista.js';
 import { navegarMesBloque, irAMesActualBloque, prefijoMesBloque } from '../../modules/infra/mes-bloque.js';
@@ -7320,5 +7320,45 @@ describe('textoSePagaFijo() y htmlFacturaQuienFijo() (GAS.15i, ADR 195 D6)', () 
     expect(solo.querySelector('.familia-ico use').getAttribute('href')).toBe('#i-home');
     expect(solo.querySelector('.factura__quien-s')).toBeNull();
     expect(htmlFacturaQuienFijo({})).toBe('');
+  });
+});
+
+describe('GAS.20c (ADR 209 D9): abonar a una deuda en papel', () => {
+  beforeEach(() => {
+    S.cuentas = [{ id: 'c1', nombre: 'Bancolombia', banco: 'Bancolombia', tipo: 'Ahorros', saldo: 2_870_000, activa: true }];
+    S.gastos = [];
+  });
+
+  it('el formulario pregunta cuánto, de qué cuenta y cuándo, con las fichas y el remate con la cifra', () => {
+    const div = document.createElement('div');
+    div.innerHTML = renderFormAbono({ id: 'd2', tipo: 'deuda-entidad', descripcion: 'Libre inversión Davivienda', categoria: 'Libre inversión', saldoTotal: 6_200_000, cuotaMensual: 410_000 });
+    const form = div.querySelector('#form-abono');
+    expect('papel' in form.dataset).toBe(true);
+    expect(form.dataset.preguntas).toBe('Abonar a una deuda');
+    expect('etapasMonto' in form.dataset).toBe(false);
+    expect([...form.querySelectorAll('[data-pregunta]')].map(b => b.dataset.preguntaId)).toEqual(['monto', 'cuenta', 'fecha']);
+    expect(JSON.parse(form.querySelector('[data-pregunta-id="monto"]').dataset.atajos)).toEqual([
+      { t: 'La cuota', v: 410_000 }, { t: 'Toda la deuda', v: 6_200_000 },
+    ]);
+    expect(form.querySelector('#abono-monto').value).toBe('410.000');
+    // La cuenta es su pregunta: la lista no se pliega.
+    expect(form.querySelector('.cuenta-sel--plegable')).toBeNull();
+    expect(form.querySelector('[data-abono-remate]').textContent).toBe('Abonar $410.000');
+    const papel = form.querySelector('[data-papel-hoja]');
+    expect(papel.querySelector('.factura__tipo').textContent).toBe('Abono');
+    expect([...papel.querySelectorAll('[data-papel-de]')].map(l => [l.id, l.dataset.papelDe, 'papelResumen' in l.dataset])).toEqual([
+      ['abono-papel-monto', 'monto', false], ['abono-papel-cuenta', 'cuenta', true], ['abono-papel-fecha', 'fecha', true],
+    ]);
+    expect(papel.querySelector('.papel__quien').textContent.replace(/\s+/g, ' ').trim()).toBe('Libre inversión Davivienda');
+  });
+
+  it('quién es la deuda: qué crédito y con quién, o la persona y quién es', () => {
+    expect(quienPapelDeuda({ tipo: 'deuda-entidad', descripcion: 'Libre inversión Davivienda', categoria: 'Libre inversión' }))
+      .toMatchObject({ nombre: 'Libre inversión', sub: 'Davivienda' });
+    expect(quienPapelDeuda({ tipo: 'deuda-entidad', descripcion: 'Crédito del carro con papá', categoria: 'Vehículo' }))
+      .toMatchObject({ nombre: 'Crédito del carro con papá', sub: 'Vehículo' });
+    expect(quienPapelDeuda({ tipo: 'deuda-personal', descripcion: 'Andrés', categoria: 'Familiar' }))
+      .toMatchObject({ nombre: 'Andrés', sub: 'Familiar' });
+    expect(quienPapelDeuda({ tipo: 'deuda-entidad', descripcion: 'Libre inversión Davivienda', categoria: 'Libre inversión' }).teja).toContain('bank-avatar');
   });
 });

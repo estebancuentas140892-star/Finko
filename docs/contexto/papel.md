@@ -1,6 +1,6 @@
 # Ficha de contexto: Papel y teclado en Gastos
 
-> Revisado: 2026-12-01 (GAS.20b).
+> Revisado: 2026-12-01 (GAS.20c y 20d).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md). El motor (`ui/preguntas.js`, modo `data-papel`) vive en [`captura.md`](captura.md); el papel de la deuda, en [`deudas.md`](deudas.md). Esta ficha junta lo de cada formulario de Gastos que pasa a papel y teclado con el [ADR 209](../DECISIONS/209-un-papel-para-cada-operacion.md).
 
@@ -9,8 +9,8 @@
 ## Un papel para cada operación (GAS.20, ADR 209)
 
 - **Objetivo**          : llevar papel y teclado a los nueve formularios de Gastos (la "Propuesta 3" del lienzo "Finko · Formularios de deuda"): cada operación con su sello, su color, su cifra y sus renglones; una pregunta abajo y el papel que crece arriba.
-- **Estado actual**     : GAS.20a (el motor y las deudas) y GAS.20b (el gasto fijo) cerradas. Faltan abonar (20c), el límite y los gastos hormiga (20d), el nuevo gasto (20e), pagar (20f) y las fichas (20g).
-- **Verificado contra** : GAS.20b (2026-12-01).
+- **Estado actual**     : GAS.20a (el motor y las deudas), GAS.20b (el gasto fijo), GAS.20c (abonar) y GAS.20d (el límite y los gastos hormiga) cerradas. Faltan el nuevo gasto (20e), pagar (20f) y las fichas (20g).
+- **Verificado contra** : GAS.20c y 20d (2026-12-01).
 
 **Dónde vive**
 
@@ -19,16 +19,30 @@
 | El papel del fijo | `modules/dominio/compromisos/views/formularios.js` | `_htmlPapelFijo()`, `htmlSePagaPapel()`, `htmlCifraPapel(…, { caret, sufijo })` | renglones `#gfijo-papel-monto`, `-que`, `-cat`, `-cuando` y la teja `#gfijo-papel-teja` |
 | Quién pinta el papel del fijo | `modules/dominio/compromisos/index.js` | `_pintarPapelFijo(form)` | corre con cada `change`, `input`, el ícono de la categoría nueva y `preguntas:ir`; decide si el primer renglón dice la empresa (`data-papel-de="empresa"`) o la categoría (`"que nueva"`) |
 | La teja ancha | `modules/ui/tejas.js` | `medirTejasAnchas(lista)` sobre `[data-tejas-ancha]` | marca `.teja--ancha` (toma la fila) en la teja cuya palabra más larga no cabe en su nombre; la mide `medirTejas` al mostrar la pregunta y el `ResizeObserver` al cambiar de ancho |
-| El CSS | `styles/components/captura.css` | bloque "GAS.20b" al final | las familias se aplanan (`display: contents`) en dos columnas; el riel de cada cuánto; los logos de 44 |
+| El CSS | `styles/components/captura.css` | bloques "GAS.20b", "GAS.20c" y "GAS.20d" al final | las familias se aplanan (`display: contents`) en dos columnas; el riel de cada cuánto; los logos de 44; el medidor del límite; las fichas sobre el teclado |
+| Las piezas que comparten los dominios | `modules/ui/papel.js` | `htmlRenglonPapel`, `htmlCifraPapel`, `htmlFilaPapel`, `fechaPapel` | `views/formularios.js` las reexporta para no mover sus importadores |
+| El papel del abono | `compromisos/views/formularios.js` + `index.js` | `_htmlPapelAbono()`, `quienPapelDeuda()`; `_pintarPapelAbono(form, deuda)` | renglones `#abono-papel-*`; "Sale de" y "Fecha" con `data-papel-resumen`; las fichas en el `data-atajos` de la cifra |
+| El papel del límite | `presupuesto/view.js` + `index.js` | `renderFormLimiteTelefono({ categoria, modo, sub, paso, monto })`, `htmlMedidorLimite()`; `_cambiarHojaNueva()` | arma su papel a mano (sin el motor); `paso`: `1`, `2`, `'alcance'` o `'listo'`; `monto: null` es la propuesta del motor |
+| El papel de los gastos hormiga | `presupuesto/view.js` + `index.js` | `renderFormHormiga()`, `textoMesHormiga()`; `_pintarPapelHormiga(form)` | por el motor; "Máximo al mes" es su opcional |
 
 **Riesgos**:
 
 - **El primer pago se muda**: en el papel, `_syncCuandoGastoFijo` lleva `#gfijo-inicio` a `#gfijo-ranura-inicio` (el opcional "Primer pago") salvo con "Una sola vez" o "Todos los días", donde queda en la pregunta; escritorio no lo mueve. El rótulo de lo opcional es su `data-resumen` ("Número de contrato") o su `data-opcional`.
 - **La empresa no tiene campo obligatorio**: el motor pregunta lo que no tiene respuesta (`respondido`), no solo lo que tiene un `required` vacío; sin eso, tras elegir "Servicios públicos" se saltaba a cuándo.
 - **"Una sola vez" espera su fecha**: su chip lleva `data-no-avanza` y elegir la fecha despacha `preguntas:elegido` desde el dominio. El resto de cada cuánto sigue si el día ya está.
+- **Las fichas no siguen** (`data-atajos`): escriben la cifra y despachan `input`; se confirma con "Listo". El motor las lee cada vez que muestra la pregunta: el dominio puede cambiarlas.
+- **Lo que va al final** (`data-papel-resumen`) se esconde mientras haya otra pregunta en pantalla; lo opcional también espera al final cuando lo obligatorio viene puesto desde el principio (el abono).
+- **El límite no usa el motor**: su hoja se repinta entera en cada paso (`_cambiarHojaNueva`), con el foco en `#limite-pregunta`; las reglas que esconden lo que no es la pregunta van con `.form-preguntas` para no tocarlo.
 - **Las reglas del fijo con pasos** (`#form-gasto-fijo.form-preguntas` de GF.2 a GAS.15i) siguen en `captura.css`: las que solo valen con pasos van con `:not(.form-papel)`.
 
+**Cambios pendientes**:
+
+- `montosSugeridosLimite` (`presupuesto/view.js`) quedó sin uso en la app con GAS.20d: solo lo prueba `limites-subcategoria.test.js`. Se borra con la próxima rebanada que toque el límite.
+
 **Cambios realizados**:
+
+- 2026-12-01 GAS.20d (ADR 209 D10 y D11): el nuevo límite y los gastos hormiga en papel, en girasol.
+- 2026-12-01 GAS.20c (ADR 209 D9): abonar a una deuda en papel, con las fichas sobre el teclado.
 
 - 2026-12-01 GAS.20b (ADR 209 D4 y D7): el gasto fijo en papel y teclado, con la teja ancha.
 - 2026-12-01 GAS.20a (ADR 209 D2, D3 y D8): el motor y las deudas (ver `captura.md` y `deudas.md`).

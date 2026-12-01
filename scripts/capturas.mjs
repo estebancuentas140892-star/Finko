@@ -151,6 +151,62 @@ const PANTALLAS = [
     ],
   },
   {
+    // GAS.20d (ADR 209 D10): el nuevo límite en papel; cada paso repinta la hoja.
+    nombre: 'limite', titulo: 'Nuevo límite', ruta: '#presupuesto',
+    antes: (page) => page.locator('.limites-cabeza__nuevo').click(),
+    listo: '#modal-presupuesto[data-open] #form-presupuesto',
+    pasos: [
+      {
+        paso: '1-categoria', titulo: 'A qué le pones límite',
+        seguir: async (form, page) => {
+          await form.locator('.limite-cat:not([disabled])', { hasText: 'Café' }).first().click();
+          await page.locator('#form-presupuesto[data-paso="2"]').waitFor();
+        },
+      },
+      {
+        paso: '2-maximo', titulo: 'Lo máximo al mes',
+        seguir: async (form, page) => {
+          await page.locator('#form-presupuesto [data-action="limite-paso"][data-paso="listo"]').click();
+          await page.locator('#form-presupuesto[data-paso="listo"]').waitFor();
+        },
+      },
+      { paso: '3-papel', titulo: 'Listo para guardar' },
+    ],
+  },
+  {
+    // GAS.20d (ADR 209 D11): gastos hormiga en papel.
+    nombre: 'hormiga', titulo: 'Gastos hormiga', ruta: '#presupuesto',
+    antes: (page) => page.evaluate(() => {
+      const b = document.createElement('button');
+      b.dataset.action = 'hormiga-editar';
+      document.body.appendChild(b);
+      b.click();
+      b.remove();
+    }),
+    listo: '#modal-presupuesto[data-open] #form-hormiga',
+    pasos: [
+      { paso: '1-tope', titulo: 'Hasta cuánto es una compra pequeña', seguir: (form) => seguirPregunta(form) },
+      { paso: '2-papel', titulo: 'Listo para guardar' },
+    ],
+  },
+  {
+    // GAS.20c (ADR 209 D9): abonar a una deuda en papel.
+    nombre: 'abono', titulo: 'Abonar a una deuda', ruta: '#deudas',
+    antes: (page) => page.evaluate(() => {
+      const b = document.createElement('button');
+      b.dataset.action = 'abrir-abono';
+      b.dataset.id = 'd2';
+      document.body.appendChild(b);
+      b.click();
+      b.remove();
+    }),
+    listo: '#modal-abono[data-open] #form-abono',
+    pasos: [
+      { paso: '1-cuanto', titulo: 'Cuánto abonas', seguir: (form) => seguirPregunta(form) },
+      { paso: '2-papel', titulo: 'Listo para abonar' },
+    ],
+  },
+  {
     nombre: 'deuda-entidad', titulo: 'Deuda con una entidad', ruta: '#deudas',
     antes: (page) => page.locator('.deudas-agregar[data-tipo="deuda-entidad"]').click(),
     listo: '#modal-compromiso[data-open] #form-compromiso',

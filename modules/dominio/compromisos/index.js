@@ -32,6 +32,7 @@ import { gastoDePagoCompromiso, bajarSaldoDeuda, fechaPagoDelMes, aplicarPagosCo
 import { vencimientosSinPagar, ocurrenciasEnRango } from '../../infra/vencimientos.js';
 import { wireIconoPicker } from '../../infra/icon-picker.js';
 import { resolverMarca, marcaEnCategoriaAgenda, marcaPorId, tejaMarca } from '../../infra/marcas.js';
+import { htmlFilaPapel, fechaPapel } from '../../ui/papel.js';
 import { renderBannerProposito } from '../../ui/proposito.js';
 import { prefijoMesBloque } from '../../infra/mes-bloque.js';
 import { esCategoriaAgenda, datoPagoDeFijo, DATO_PAGO_FIJO_OTROS } from '../../core/constants.js';
@@ -1707,23 +1708,75 @@ function _abrirAbono(el) {
   const overlay = document.getElementById('modal-abono');
   if (!overlay) return;
 
+  // GAS.20c (ADR 209 D9): en el teléfono la hoja dice la operación y el
+  // papel, la deuda; escritorio, sin papel, la nombra en el título.
   const titulo = overlay.querySelector('.modal__title');
-  if (titulo) titulo.textContent = `Abonar: ${deuda.descripcion}`;
+  const tel = window.matchMedia?.('(max-width: 1023px)').matches ?? false;
+  if (titulo) titulo.textContent = tel ? 'Abonar a una deuda' : `Abonar: ${deuda.descripcion}`;
 
   const body = overlay.querySelector('.modal__body');
   if (body) {
     body.innerHTML = renderFormAbono(deuda);
+    const form = body.querySelector('#form-abono');
 
-    body.querySelector('#form-abono')?.addEventListener('submit', (e) => {
+    form?.addEventListener('submit', (e) => {
       e.preventDefault();
       _guardarAbono();
     });
 
     body.querySelector('#abono-monto')?.addEventListener('input', _actualizarTipProyeccion);
     _actualizarTipProyeccion();
+    if (form) {
+      const pintar = () => _pintarPapelAbono(form, deuda);
+      form.addEventListener('input', pintar);
+      form.addEventListener('change', pintar);
+      pintar();
+    }
   }
 
   abrirModal(overlay);
+}
+
+/**
+ * GAS.20c (ADR 209 D9): el papel del abono (`_htmlPapelAbono`): la cifra que
+ * se abona y lo que falta después, la cuenta con lo que le queda (en ámbar si
+ * no alcanza) y la fecha. El remate dice la cifra: "Abonar $410.000".
+ * @param {HTMLFormElement} form
+ * @param {import('../../core/state.js').Compromiso} deuda
+ */
+function _pintarPapelAbono(form, deuda) {
+  if (!form.querySelector('[data-papel-hoja]')) return;
+  const renglon = (sel, html, nombre) => {
+    const el = form.querySelector(sel);
+    if (!el) return;
+    if (el.innerHTML !== html) el.innerHTML = html;
+    if (nombre) el.setAttribute('aria-label', nombre);
+  };
+  const monto = desdeMiles(form.querySelector('[name="monto"]')?.value ?? '') ?? 0;
+  const saldo = Number(deuda.saldoTotal) || 0;
+  renglon('#abono-papel-monto', htmlCifraPapel('Abonas', monto, { caret: 'monto' }), monto > 0 ? `Abonas ${f(monto)}. Cambiar` : 'Abonas: sin responder');
+  const faltan = form.querySelector('#abono-papel-faltan');
+  if (faltan) {
+    faltan.hidden = !(monto > 0);
+    const despues = Math.max(saldo - monto, 0);
+    const html = htmlFilaPapel({ icono: 'i-saldo', rotulo: despues > 0 ? 'Después te faltan' : 'Con este abono', valor: despues > 0 ? f(despues) : 'Saldas la deuda' });
+    if (faltan.innerHTML !== html) faltan.innerHTML = html;
+  }
+  const cuentaId = form.querySelector('[name="cuentaId"]:checked')?.value ?? '';
+  const cuenta = (S.cuentas ?? []).find(c => c.id === cuentaId);
+  if (cuenta) {
+    const tiene = Number(cuenta.saldo) || 0;
+    const alcanza = tiene >= monto;
+    const sub = alcanza ? `Te quedan ${f(tiene - monto)}` : `Tiene ${f(tiene)}, faltan ${f(monto - tiene)}`;
+    renglon('#abono-papel-cuenta', htmlFilaPapel({ icono: 'i-cuentas', rotulo: 'Sale de', valor: cuenta.nombre, sub, alerta: !alcanza }),
+      `Sale de ${cuenta.nombre}. ${sub}. Cambiar`);
+    form.querySelector('#abono-papel-cuenta')?.classList.toggle('papel__fila--alerta', !alcanza);
+  }
+  const fecha = form.querySelector('[name="fecha"]')?.value ?? '';
+  const dicha = fechaPapel(fecha, hoy());
+  renglon('#abono-papel-fecha', htmlFilaPapel({ icono: 'i-agenda', rotulo: 'Fecha', valor: dicha }), `Fecha: ${dicha}. Cambiar`);
+  const remate = form.querySelector('[data-abono-remate]');
+  if (remate) remate.textContent = monto > 0 ? `Abonar ${f(monto)}` : 'Abonar';
 }
 
 async function _guardarAbono() {

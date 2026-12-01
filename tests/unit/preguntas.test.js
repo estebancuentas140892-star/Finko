@@ -977,3 +977,69 @@ describe('GAS.20a (ADR 209): el papel crece con lo que respondes', () => {
     expect(form.classList.contains('form-papel--tira')).toBe(false);
   });
 });
+
+describe('GAS.20c (ADR 209 D5 y D9): las fichas y lo que ya viene puesto', () => {
+  const matchMediaReal = window.matchMedia;
+  const FORM = `
+    <div class="modal-overlay" id="hoja"><div class="modal">
+      <header class="modal__header"><h2 class="modal__title">Abonar a una deuda</h2></header>
+      <div class="modal__body">
+        <form id="f" novalidate data-preguntas="Abonar" data-papel data-resumen-opcionales="Nota">
+          <div class="papel" data-papel-hoja hidden>
+            <div class="papel__hoja">
+              <button type="button" class="papel__l" id="l-monto" data-preguntas-ir="monto" data-papel-de="monto" data-papel-cifra><span class="papel__monto">$410.000</span></button>
+              <button type="button" class="papel__l" id="l-cuenta" data-preguntas-ir="cuenta" data-papel-de="cuenta" data-papel-resumen>Nequi</button>
+              <div data-papel-extra></div>
+            </div>
+          </div>
+          <div data-pregunta="¿Cuánto abonas?" data-pregunta-id="monto" data-atajos='[{"t":"La cuota","v":410000},{"t":"Toda la deuda","v":6200000},{"t":"Nada","v":0}]'>
+            <input id="m" name="monto" data-miles value="410.000" required />
+          </div>
+          <div data-pregunta="¿De qué cuenta sale?" data-pregunta-id="cuenta">
+            <label class="chip-cat"><input type="radio" name="cuentaId" value="c1" required checked /><span class="chip-cat__label">Nequi</span></label>
+          </div>
+          <div class="form-group" data-opcional="Nota"><input id="nota" name="nota" type="text" /></div>
+          <div class="modal__footer modal__footer--principal"><button type="submit" class="btn btn-primary">Abonar</button></div>
+        </form>
+      </div>
+    </div></div>`;
+  const abrir = () => {
+    document.body.innerHTML = FORM;
+    const overlay = document.getElementById('hoja');
+    prepararHojaTelefono(overlay);
+    overlay.dataset.open = '';
+    return overlay.querySelector('form');
+  };
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    window.matchMedia = (q) => ({ matches: q.includes('max-width'), media: q, addEventListener() {}, removeEventListener() {} });
+    S.config.tecladoTelefono = false;
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    window.matchMedia = matchMediaReal;
+  });
+
+  it('las fichas van sobre el teclado; tocar una escribe su cifra y no sigue', () => {
+    const form = abrir();
+    expect(form.dataset.preguntaActual).toBe('monto');
+    const fichas = [...form.querySelectorAll('[data-pregunta-on] .papel-fichas .atajo-monto')];
+    // La de cero no va.
+    expect(fichas.map(b => [...b.children].map(c => c.textContent).join(' '))).toEqual(['La cuota $410.000', 'Toda la deuda $6.200.000']);
+    fichas[1].click();
+    expect(form.querySelector('#m').value).toBe('6.200.000');
+    vi.advanceTimersByTime(PAUSA_ELEGIR_MS + 10);
+    expect(form.dataset.preguntaActual).toBe('monto');
+  });
+
+  it('lo que ya viene puesto va al final, como lo opcional', () => {
+    const form = abrir();
+    expect(form.querySelector('#l-cuenta').hidden).toBe(true);
+    expect(form.querySelector('[data-papel-extra]').innerHTML).toBe('');
+    form.querySelector('[data-preguntas-seguir]').click();
+    expect(form.dataset.preguntaActual).toBe('resumen');
+    expect(form.querySelector('#l-cuenta').hidden).toBe(false);
+    expect([...form.querySelectorAll('.papel__mas-t')].map(t => t.textContent)).toEqual(['Nota']);
+  });
+});

@@ -12,6 +12,7 @@
  *   opcional al final y un solo botón.
  * - ADR 209 (GAS.20a): lo que falta va en una línea y, si el papel no cabe
  *   sobre el control, se recoge en una tira que se abre al tocarla.
+ * - ADR 209 (GAS.20c): abonar a una deuda en su papel.
  */
 
 import { test, expect } from '@playwright/test';
@@ -372,5 +373,62 @@ test.describe('ADR 209 (GAS.20a): el papel crece y, si no cabe, se recoge', () =
     await expect(form.locator('#grupo-comp-saldo .kp')).toBeVisible();
     await form.locator('[data-preguntas-seguir]').click();
     await expect(titulo).toHaveText('¿Cómo le vas a pagar?');
+  });
+});
+
+test.describe('ADR 209 (GAS.20c): abonar a una deuda en papel', () => {
+  test('la deuda, "Abonas" con las fichas, lo que falta después y "Sale de" con "Fecha" al final', async ({ page }) => {
+    await sembrar(page, estadoBase({ cuentas: [CUENTA], compromisos: DEUDAS }));
+    await page.goto('/#deudas');
+    await expect(page.locator('.deuda-inv__fila[data-id="d1"]')).toBeVisible({ timeout: 10_000 });
+    await page.evaluate(() => { const b = document.createElement('button'); b.dataset.action = 'abrir-abono'; b.dataset.id = 'd1'; document.body.appendChild(b); b.click(); b.remove(); });
+    const hoja = page.locator('#modal-abono[data-open]');
+    const form = hoja.locator('#form-abono');
+    await expect(hoja.locator('.modal__title')).toHaveText('Abonar a una deuda');
+    // El papel entero cabe a 393 x 873: la deuda, la cifra con la cuota y lo que falta después.
+    await expect(form).not.toHaveClass(/form-papel--tira/);
+    await expect(form.locator('.papel .factura__tipo')).toHaveText('Abono');
+    await expect(form.locator('.papel__quien')).toContainText('Libre inversión');
+    await expect(form.locator('.papel__quien')).toContainText('Davivienda');
+    await expect(form.locator('#abono-papel-monto')).toHaveClass(/papel__l--on/);
+    await expect(form.locator('#abono-papel-monto .papel__monto')).toHaveText('$400.000');
+    await expect(form.locator('#abono-papel-faltan')).toContainText('Después te faltan');
+    await expect(form.locator('#abono-papel-faltan')).toContainText('$5.600.000');
+    // "Sale de" y "Fecha" ya vienen puestos: van al final.
+    await expect(form.locator('#abono-papel-cuenta')).toBeHidden();
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cuánto abonas?');
+    const fichas = form.locator('[data-pregunta-on] .papel-fichas .atajo-monto');
+    await expect(fichas).toHaveText([/La cuota\s*\$400\.000/, /Toda la deuda\s*\$6\.000\.000/]);
+    await fichas.nth(1).click();
+    await expect(form.locator('#abono-papel-monto .papel__monto')).toHaveText('$6.000.000');
+    await expect(form.locator('#abono-papel-faltan')).toContainText('Saldas la deuda');
+    await form.locator('[data-preguntas-seguir]').click();
+
+    // El papel completo: la cuenta no alcanza y lo dice en ámbar; el remate dice la cifra.
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+    await expect(form.locator('#abono-papel-cuenta')).toContainText('Nequi');
+    await expect(form.locator('#abono-papel-cuenta')).toContainText('Tiene $900.000, faltan $5.100.000');
+    await expect(form.locator('#abono-papel-cuenta')).toHaveClass(/papel__fila--alerta/);
+    await expect(form.locator('#abono-papel-fecha')).toContainText('Hoy');
+    await expect(form.locator('.papel__mas-t')).toHaveText(['Nota']);
+    await expect(form.locator('button[type="submit"]')).toHaveText('Abonar $6.000.000');
+
+    // Tocar la cifra vuelve a su teclado; la cuota cabe en la cuenta.
+    await form.locator('#abono-papel-monto').click();
+    await form.locator('[data-pregunta-on] .papel-fichas .atajo-monto').first().click();
+    await form.locator('[data-preguntas-seguir]').click();
+    await expect(form.locator('#abono-papel-cuenta')).toContainText('Te quedan $500.000');
+    await expect(form.locator('#abono-papel-cuenta')).not.toHaveClass(/papel__fila--alerta/);
+    // Tocar "Sale de" abre las cuentas, abiertas.
+    await form.locator('#abono-papel-cuenta').click();
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿De qué cuenta sale?');
+    await expect(form.locator('[data-pregunta-on] .cuenta-sel__row')).toHaveCount(1);
+    await form.locator('[data-pregunta-on] .cuenta-sel__row').first().click();
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+    await form.locator('button[type="submit"]').click();
+    await expect(page.locator('#modal-abono[data-open]')).toHaveCount(0);
+    await expect.poll(async () => (await leerEstado(page)).compromisos?.find(c => c.id === 'd1')?.saldoTotal).toBe(5_600_000);
+    const estado = await leerEstado(page);
+    expect(estado.gastos.at(-1)).toMatchObject({ compromisoId: 'd1', monto: 400_000, cuentaId: 'c1' });
   });
 });

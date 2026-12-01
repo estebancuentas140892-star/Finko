@@ -65,11 +65,14 @@ export { nombreCortoCuenta };
  * formulario decide si las ofrece (hoy solo Gastos). Su valor lleva el prefijo
  * `TARJETA_PREFIJO`; nunca se pre-seleccionan.
  *
+ * `plegable: false` (GAS.20c, ADR 209 D5): la lista siempre abierta, para
+ * cuando la cuenta es su propia pregunta (en el papel, tocar "Sale de").
+ *
  * @param {import('../core/state.js').Cuenta[]} cuentas
- * @param {{ selectedId?: string|null, label?: string, name?: string, preseleccionar?: boolean, tarjetas?: import('../core/state.js').Compromiso[] }} [opts]
+ * @param {{ selectedId?: string|null, label?: string, name?: string, preseleccionar?: boolean, tarjetas?: import('../core/state.js').Compromiso[], plegable?: boolean }} [opts]
  * @returns {string}
  */
-export function renderSelectorCuenta(cuentas, { selectedId = null, label = '¿De qué cuenta sale?', name = 'cuentaId', preseleccionar = true, tarjetas = [], opcional = false } = {}) {
+export function renderSelectorCuenta(cuentas, { selectedId = null, label = '¿De qué cuenta sale?', name = 'cuentaId', preseleccionar = true, tarjetas = [], opcional = false, plegable: sePliega = true } = {}) {
   const activas = (cuentas ?? []).filter(c => c.activa !== false);
   const tjs     = tarjetas ?? [];
   if (activas.length === 0 && tjs.length === 0) return '';
@@ -82,7 +85,7 @@ export function renderSelectorCuenta(cuentas, { selectedId = null, label = '¿De
   // ADR 132 D9: con una opción ya elegida y más de una para elegir, el
   // selector se pliega en el teléfono a la elegida con "Cambiar" (CSS). Sin
   // elegida (`preseleccionar: false`) no hay nada que mostrar plegado.
-  const plegable = sel !== null && activas.length + tjs.length > 1;
+  const plegable = sePliega && sel !== null && activas.length + tjs.length > 1;
 
   // "Tienes" solo se ve con el selector plegado: en la lista abierta el saldo
   // se lee al lado del nombre, como siempre.

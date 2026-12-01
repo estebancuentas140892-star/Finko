@@ -191,7 +191,7 @@ describe('Solo una parte (GAS.8g, ADR 182 D7)', () => {
     });
   });
 
-  it('GAS.15k (ADR 196 D3): paso 1, las categorías por área con lo que llevas; las que ya tienen límite, apagadas', async () => {
+  it('GAS.20d (ADR 209 D10): paso 1, la tira y las categorías con lo que llevas; las que ya tienen límite, apagadas', async () => {
     const { S } = await import('../../modules/core/state.js');
     const { renderFormLimiteTelefono } = await import('../../modules/dominio/presupuesto/view.js');
     const antes = S.presupuestos;
@@ -199,43 +199,64 @@ describe('Solo una parte (GAS.8g, ADR 182 D7)', () => {
     try {
       const div = document.createElement('div');
       div.innerHTML = renderFormLimiteTelefono({ categoria: '' });
-      expect(div.querySelector('.limite-pasos__etapas').getAttribute('aria-label')).toBe('Paso 1 de 2');
-      expect([...div.querySelectorAll('.limite-pasos__etapa-t')].map(e => e.textContent)).toEqual(['Categoría', 'Monto']);
-      expect([...div.querySelectorAll('.limite-cats__t')].map(t => t.textContent)).toEqual(['Comida', 'Transporte', 'Personal', 'Casa y familia']);
+      const form = div.querySelector('form');
+      expect(form.classList.contains('form-papel')).toBe(true);
+      expect(form.classList.contains('form-papel--tira')).toBe(true);
+      expect(form.dataset.papelColor).toBe('girasol');
+      expect(div.querySelector('.papel-tira__s').textContent).toBe('Falta la categoría y el máximo');
+      expect(div.querySelector('#limite-pregunta').textContent).toBe('¿A qué le pones límite?');
+      // Sin áreas: todas en una rejilla, la teja que no cabe toma la fila.
+      expect(div.querySelectorAll('.limite-cats__t')).toHaveLength(0);
+      expect(div.querySelector('.limite-cats__rejilla').dataset.tejasAncha).toBe('.limite-cat');
       const mercado = div.querySelector('[data-categoria="Mercado"]');
       expect(mercado.disabled).toBe(true);
       expect(mercado.querySelector('.limite-cat__s').textContent).toBe('Ya tiene límite');
-      expect(div.querySelector('[data-categoria="Otros"]').closest('.limite-cats').querySelector('.limite-cats__t').textContent).toBe('Casa y familia');
       expect(div.querySelector('[data-categoria="Familia"] .limite-cat__s').textContent).toMatch(/^(Sin gastos|Llevas \$)/);
     } finally {
       S.presupuestos = antes;
     }
   });
 
-  it('GAS.15k (ADR 196 D4): paso 2, "Toda la categoría" o "Solo una parte", la cifra, lo que llevas y el teclado', async () => {
-    const { renderFormLimiteTelefono, montosSugeridosLimite } = await import('../../modules/dominio/presupuesto/view.js');
+  it('GAS.20d (ADR 209 D10): el máximo, lo que abarca y el papel completo', async () => {
+    const { renderFormLimiteTelefono, htmlMedidorLimite, montosSugeridosLimite } = await import('../../modules/dominio/presupuesto/view.js');
     const div = document.createElement('div');
-    div.innerHTML = renderFormLimiteTelefono({ categoria: 'Restaurantes', paso: 2 });
-    expect(div.querySelector('.limite-pasos__etapa-b').textContent).toBe('Restaurantes');
-    expect(div.querySelector('.limite-pasos__etapa--on').textContent.trim()).toBe('Monto');
-    expect([...div.querySelectorAll('.limite-pasos__modo')].map(b => [b.textContent.trim(), b.getAttribute('aria-checked')]))
-      .toEqual([['Toda la categoría', 'true'], ['Solo una parte', 'false']]);
-    expect(div.querySelector('label[for="presupuesto-monto"]').textContent).toBe('Máximo al mes para Restaurantes');
+    div.innerHTML = renderFormLimiteTelefono({ categoria: 'Restaurantes', paso: 2, monto: 150_000 });
+    const papel = div.querySelector('[data-papel-hoja]');
+    expect(papel.querySelector('.factura__tipo').textContent).toBe('Límite');
+    expect(papel.querySelector('.papel__l--n').textContent).toBe('Restaurantes');
+    expect(papel.querySelector('[data-paso="alcance"]').textContent).toBe('Toda la categoría');
+    expect(papel.querySelector('#limite-papel-monto').classList.contains('papel__l--on')).toBe(true);
+    expect(papel.querySelector('#limite-papel-monto .papel__monto').textContent).toBe('$150.000');
+    expect(div.querySelector('#limite-pregunta').textContent).toBe('¿Cuánto es lo máximo al mes?');
     expect(div.querySelector('#presupuesto-monto').name).toBe('montoMensual');
     expect(div.querySelector('.limite-monto__teclado .kp [data-tecla="000"]')).not.toBeNull();
-    expect(div.querySelector('.limite-pasos__principal').textContent.trim()).toBe('Crear límite');
+    expect(div.querySelector('[data-action="limite-paso"][data-paso="listo"]').textContent.trim()).toBe('Listo');
+    expect(div.querySelector('button[type="submit"]')).toBeNull();
 
-    div.innerHTML = renderFormLimiteTelefono({ categoria: 'Restaurantes', modo: 'parte', sub: 'rest-domicilio', paso: 2 });
+    // Tocar lo que abarca pregunta "¿Todo o solo una parte?".
+    div.innerHTML = renderFormLimiteTelefono({ categoria: 'Restaurantes', modo: 'parte', sub: 'rest-domicilio', paso: 'alcance', monto: 50_000 });
+    expect(div.querySelector('#limite-pregunta').textContent).toBe('¿Todo Restaurantes o solo una parte?');
+    expect([...div.querySelectorAll('.limite-pasos__modo')].map(b => [b.textContent.trim(), b.getAttribute('aria-checked')]))
+      .toEqual([['Toda la categoría', 'false'], ['Solo una parte', 'true']]);
     expect([...div.querySelectorAll('.limite-pasos__parte')].map(b => b.getAttribute('aria-checked')))
       .toEqual(['false', 'false', 'false', 'true']);
     expect(div.querySelector('.limite-pasos__nota').textContent).toContain('Los domicilios suelen crecer');
-    expect(div.querySelector('#presupuesto-monto').name).toBe('limiteSub.rest-domicilio');
-    expect(div.querySelector('label[for="presupuesto-monto"]').textContent).toBe('Máximo al mes para Domicilio');
+    expect(div.querySelector('.papel [data-paso="alcance"]').classList.contains('papel__l--on')).toBe(true);
+    expect(div.querySelector('input[name="limiteSub.rest-domicilio"]').value).toBe('50000');
     expect(div.querySelector('input[name="soloParte"]').value).toBe('1');
     expect(div.querySelector('input[name="modoLimite"]').value).toBe('subcategorias');
-    // Sin parte elegida, la que más lleva este mes.
-    div.innerHTML = renderFormLimiteTelefono({ categoria: 'Restaurantes', modo: 'parte', paso: 2 });
-    expect(div.querySelector('.limite-pasos__parte--on')).not.toBeNull();
+
+    // El papel completo y "Guardar límite".
+    div.innerHTML = renderFormLimiteTelefono({ categoria: 'Restaurantes', modo: 'parte', sub: 'rest-domicilio', paso: 'listo', monto: 50_000 });
+    expect(div.querySelector('.papel [data-paso="alcance"]').textContent).toBe('Domicilio');
+    expect(div.querySelector('button[type="submit"]').textContent.trim()).toBe('Guardar límite');
+    expect(div.querySelectorAll('.papel__l--on')).toHaveLength(0);
+
+    // El medidor: lo que llevas y lo que queda, o cuánto te pasas.
+    const txt = (h) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    expect(txt(htmlMedidorLimite(22_000, 150_000))).toBe('Llevas $22.000 Quedan $128.000');
+    expect(txt(htmlMedidorLimite(180_000, 150_000))).toBe('Llevas $180.000 Te pasas por $30.000');
+    expect(htmlMedidorLimite(22_000, 0)).not.toContain('Quedan');
 
     expect(montosSugeridosLimite(30_000)).toEqual([20_000, 30_000, 40_000]);
     expect(montosSugeridosLimite(450_000)).toEqual([350_000, 450_000, 550_000]);

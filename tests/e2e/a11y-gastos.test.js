@@ -129,6 +129,8 @@ for (const tema of ['dark', 'light']) {
       await revisar(page, 'límite categoría', malos);
       await page.locator('#form-presupuesto [data-categoria="Café"]').click();
       await revisar(page, 'límite monto', malos);
+      // GAS.20d (ADR 209 D10): "Solo una parte" se pide tocando lo que abarca.
+      await page.locator('#form-presupuesto .papel [data-paso="alcance"]').click();
       await page.locator('#form-presupuesto [data-modo="parte"]').click();
       await revisar(page, 'límite parte', malos);
       expect(malos, malos.join('\n')).toEqual([]);
