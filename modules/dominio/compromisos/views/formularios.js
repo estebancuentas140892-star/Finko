@@ -1027,23 +1027,28 @@ export function htmlPagoPapel({ le = false, forma = 'cuota', cuota = 0, dia = 0,
 function _htmlPapelDeuda(esEntidad) {
   const corte = (clase) => `<div class="papel__corte papel__corte--${clase}" aria-hidden="true"></div>`;
   const [uno, dos] = esEntidad ? ['entidad', 'credito'] : ['nombre', 'relacion'];
+  // GAS.20a (ADR 209 D2 y D8): lo que falta se dice en una línea al final
+  // (`data-papel-falta`); la tira lleva la teja, la cifra o quién es.
+  const [faltaUno, faltaDos, faltaSaldo, faltaPago] = esEntidad
+    ? ['la entidad', 'qué crédito es', 'cuánto debes', 'la cuota y su día']
+    : ['a quién le debes', 'quién es para ti', 'cuánto le debes', 'cómo le pagas'];
   return `
       <div class="papel" data-papel-hoja hidden>
         <div class="papel__hoja">
         ${htmlFacturaSello(esEntidad ? 'Deuda' : 'Deuda personal')}
         ${corte('puntos')}
         <div class="papel__quien">
-          <span class="papel__teja-caja" id="comp-papel-teja" aria-hidden="true"></span>
+          <span class="papel__teja-caja" id="comp-papel-teja" aria-hidden="true" data-papel-tira-teja></span>
           <div class="papel__quien-txt">
-            <button type="button" class="papel__l papel__l--n" id="comp-papel-${uno}" data-preguntas-ir="${uno}" data-papel-de="${uno}" data-papel-cede="${esEntidad ? 'otra' : 'nombre'}"></button>
+            <button type="button" class="papel__l papel__l--n" id="comp-papel-${uno}" data-preguntas-ir="${uno}" data-papel-de="${uno}" data-papel-cede="${esEntidad ? 'otra' : 'nombre'}" data-papel-falta="${faltaUno}" data-papel-tira-t></button>
             <div class="papel__ranura" data-papel-ranura="${esEntidad ? 'otra' : 'nombre'}"></div>
-            <button type="button" class="papel__l papel__l--s" id="comp-papel-${dos}" data-preguntas-ir="${dos}" data-papel-de="${dos}"></button>
+            <button type="button" class="papel__l papel__l--s" id="comp-papel-${dos}" data-preguntas-ir="${dos}" data-papel-de="${dos}" data-papel-falta="${faltaDos}"></button>
           </div>
         </div>
         ${corte('guiones')}
-        <button type="button" class="papel__l papel__cifra" id="comp-papel-saldo" data-preguntas-ir="saldo" data-papel-de="saldo"></button>
+        <button type="button" class="papel__l papel__cifra" id="comp-papel-saldo" data-preguntas-ir="saldo" data-papel-de="saldo" data-papel-falta="${faltaSaldo}" data-papel-cifra></button>
         ${corte('guiones')}
-        <button type="button" class="papel__l papel__fila" id="comp-papel-pago" data-preguntas-ir="${esEntidad ? 'cuota' : 'como'}" data-papel-de="${esEntidad ? 'cuota dia' : 'como cuota dia fecha'}"></button>
+        <button type="button" class="papel__l papel__fila" id="comp-papel-pago" data-preguntas-ir="${esEntidad ? 'cuota' : 'como'}" data-papel-de="${esEntidad ? 'cuota dia' : 'como cuota dia fecha'}" data-papel-falta="${faltaPago}"></button>
         <div class="papel__extra" data-papel-extra></div>
         </div>
       </div>`;
@@ -1355,7 +1360,7 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
 
       <div class="deuda-relacion" data-pregunta="¿Quién es para ti?" data-pregunta-id="relacion" data-resumen="" data-falta="Elige quién es para ti.">
         <h4 class="deuda-paso__k deuda-k-escritorio" id="comp-categoria-label">¿Quién es para ti?</h4>
-        <div class="deuda-chips deuda-tejas deuda-tejas--cuatro" role="radiogroup" aria-labelledby="comp-categoria-label">
+        <div class="deuda-chips deuda-tejas deuda-tejas--quien" role="radiogroup" aria-labelledby="comp-categoria-label">
           ${chipsCategoria}
         </div>
       </div>

@@ -180,7 +180,8 @@ test.describe('Inicio sin información (SIT.1d, ADR 202 D9)', () => {
   test('sin nada hoy y con algo en la semana: "Nada pendiente hoy" y lo próximo', async ({ page }) => {
     test.skip(hoy.getDate() > 24, 'el pago de dentro de dos días tiene que caer en este mes');
     await sembrar(page, { ...ESCENARIO_LARGO, gastos: [], presupuestos: [], cuentas: [cuenta],
-      compromisos: [{ id: 'f1', tipo: 'fijo', descripcion: 'Administración', monto: 320_000, frecuencia: 'Mensual', diaPago: enDiasExactos(2), categoria: 'Arriendo', activo: true, fechaCreacion: '2026-01-01' }],
+      // Creado hoy: sin pagos de meses pasados que hoy aparezcan vencidos.
+      compromisos: [{ id: 'f1', tipo: 'fijo', descripcion: 'Administración', monto: 320_000, frecuencia: 'Mensual', diaPago: enDiasExactos(2), categoria: 'Arriendo', activo: true, fechaCreacion: iso(hoy) }],
       ingresos: [] });
     await page.goto('/#dash');
     const hoyBloque = page.locator('#panel-atencion-hoy');

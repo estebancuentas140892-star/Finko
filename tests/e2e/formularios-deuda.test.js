@@ -10,6 +10,8 @@
  *   Elegir avanza; el dinero se confirma con "Listo"; "Otra" y el nombre se
  *   escriben en el papel; con todo respondido el papel es el resumen, con lo
  *   opcional al final y un solo botón.
+ * - ADR 209 (GAS.20a): lo que falta va en una línea y, si el papel no cabe
+ *   sobre el control, se recoge en una tira que se abre al tocarla.
  */
 
 import { test, expect } from '@playwright/test';
@@ -104,9 +106,10 @@ test.describe('ADR 208: deuda con una entidad', () => {
     // La hoja mide lo que necesita: el papel y el teclado caben sin desplazar.
     await expect.poll(async () => { const c = await hoja.locator('.modal').boundingBox(); return Math.round(c.y + c.height); }).toBeLessThanOrEqual(873);
     expect((await hoja.locator('.modal').boundingBox()).y).toBeGreaterThan(0);
-    // El renglón de ahora, en frambuesa; lo que falta, punteado.
+    // El renglón de ahora, en frambuesa; lo que falta, en una línea (ADR 209 D2).
     await expect(form.locator('#comp-papel-entidad')).toHaveClass(/papel__l--on/);
-    await expect(form.locator('#comp-papel-credito')).toHaveText('Tipo de crédito');
+    await expect(form.locator('#comp-papel-credito')).toBeHidden();
+    await expect(form.locator('[data-papel-falta-linea]')).toHaveText('Falta qué crédito es, cuánto debes, la cuota y su día');
 
     await form.locator('.deuda-entidad__op--otra').click();
     await expect(titulo).toHaveText('¿Cuál entidad?');
@@ -319,5 +322,55 @@ test.describe('ADR 208: accesibilidad del papel y el teclado', () => {
     await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
     await revisar('papel');
     expect(malos).toEqual([]);
+  });
+});
+
+test.describe('ADR 209 (GAS.20a): el papel crece y, si no cabe, se recoge', () => {
+  test('a 320 x 568: la tira con la cifra y lo que falta; abierta, "Sigues en" la vuelve a recoger', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await sembrar(page, estadoBase({ cuentas: [CUENTA], compromisos: DEUDAS }));
+    await page.goto('/#deudas');
+    await expect(page.locator('.deuda-inv__fila[data-id="d1"]')).toBeVisible({ timeout: 10_000 });
+    await page.locator('.deudas-puerta').nth(1).click();
+    await page.locator('.deudas-agregar').click();
+    const hoja = page.locator('#modal-compromiso[data-open]');
+    const form = hoja.locator('#form-compromiso');
+    const titulo = form.locator('[data-preguntas-t]');
+    // Lo que se escribe en el papel no se recoge: el nombre va en su renglón.
+    await expect(form).not.toHaveClass(/form-papel--tira/);
+    await expect(form.locator('[data-papel-falta-linea]')).toHaveText('Falta quién es para ti, cuánto le debes y cómo le pagas');
+    await form.locator('.papel #comp-descripcion').fill('Juan Diego');
+    await form.locator('.papel #comp-descripcion').press('Enter');
+    await expect(titulo).toHaveText('¿Quién es para ti?');
+    // Dos columnas a 320: "Prestamista" cabe entero.
+    expect(await form.locator('.deuda-tejas--quien').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(2);
+    await form.locator('.papel-teclado .chip-cat', { hasText: 'Amigo' }).click();
+    await expect(titulo).toHaveText('¿Cuánto le debes?');
+    await marcar(form, ['6', '0', '0', '000']);
+    // El teclado no deja sitio al papel: la tira dice la cifra y lo que falta.
+    const tira = form.locator('[data-papel-tira]');
+    await expect(form).toHaveClass(/form-papel--tira/);
+    await expect(tira).toBeVisible();
+    await expect(tira.locator('[data-tira-t]')).toHaveText('$600.000');
+    await expect(tira.locator('[data-tira-s]')).toHaveText('Falta cómo le pagas');
+    await expect(form.locator('.papel')).toBeHidden();
+    const tiraCaja = await tira.boundingBox();
+    expect(Math.round(tiraCaja.height)).toBeLessThanOrEqual(70);
+    // La hoja cabe y "Listo" se ve.
+    const listo = await form.locator('[data-preguntas-seguir]').boundingBox();
+    expect(listo.y + listo.height).toBeLessThanOrEqual(568);
+    await tira.click();
+    await expect(tira).toHaveAttribute('aria-expanded', 'true');
+    await expect(form.locator('.papel')).toBeVisible();
+    await expect(form.locator('#comp-papel-saldo .papel__monto')).toHaveText('$600.000');
+    const sigues = form.locator('[data-papel-sigues]');
+    await expect(sigues).toBeVisible();
+    await expect(sigues.locator('[data-sigues-t]')).toHaveText('¿Cuánto le debes?');
+    await expect(form.locator('#grupo-comp-saldo .kp')).toBeHidden();
+    await sigues.locator('[data-sigues-b]').click();
+    await expect(form).toHaveClass(/form-papel--tira/);
+    await expect(form.locator('#grupo-comp-saldo .kp')).toBeVisible();
+    await form.locator('[data-preguntas-seguir]').click();
+    await expect(titulo).toHaveText('¿Cómo le vas a pagar?');
   });
 });

@@ -33,7 +33,10 @@ export function estadoMovimientos(extra = {}) {
     if (fecha) pagos.push({ id, monto, categoria, compromisoId, fecha, cuentaId });
   };
   for (const k of [2, 1, 0]) pago(`nf${k}`, 'netflix', 'Gastos fijos', 44_900, _diaDelMes(k, 10), 'bc');
-  for (const k of [1, 0]) pago(`ms${k}`, 'm365', 'Gastos fijos', 37_000, _diaDelMes(k, 24), 'bc');
+  // El pago de este mes del 24: antes del 24 se pagó por adelantado, hoy (si
+  // no, del 1 al 23 Movimientos no tenía pago de Microsoft 365 en el mes).
+  pago('ms1', 'm365', 'Gastos fijos', 37_000, _diaDelMes(1, 24), 'bc');
+  pago('ms0', 'm365', 'Gastos fijos', 37_000, _diaDelMes(0, 24) ?? haceDias(0), 'bc');
   pago('arr0', 'arriendo', 'Gastos fijos', 1_200_000, _diaDelMes(0, 5) ?? _diaDelMes(1, 5), 'bc');
   pago('visa0', 'visa', 'Deudas', 300_000, _diaDelMes(0, 15) ?? _diaDelMes(1, 15), 'bc');
   pago('tia0', 'tia', 'Deudas', 100_000, _diaDelMes(0, 20) ?? _diaDelMes(1, 20), 'ef');

@@ -62,6 +62,16 @@
      es la superficie de cada control sobre el teclado de Finko. */
   --fk-papel-frambuesa:    #b3134a;
   --fk-papel-frambuesa-bg: rgba(234, 83, 133, 0.12);
+  /* GAS.20 (ADR 209 D1): cada operación, su color en el renglón de ahora.
+     Coral en el comprobante (5,8:1 sobre el papel; 5,2:1 sobre su fondo),
+     índigo en el fijo y los pagos (6,5 y 5,6) y girasol en el límite y los
+     gastos hormiga (5,8 y 5,3). */
+  --fk-papel-coral:        #b5361f;
+  --fk-papel-coral-bg:     rgba(251, 125, 95, 0.13);
+  --fk-papel-indigo:       #3f4fc7;
+  --fk-papel-indigo-bg:    rgba(125, 140, 240, 0.15);
+  --fk-papel-girasol:      #8a5a00;
+  --fk-papel-girasol-bg:   rgba(243, 183, 64, 0.18);
   --fk-papel-punteado:     rgba(18, 62, 44, 0.32);
   --fk-papel-ranura:       #070b0a;
   --fk-tecla-bg:           #29312f;

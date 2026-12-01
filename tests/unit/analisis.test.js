@@ -2419,10 +2419,12 @@ describe('renderAnalisis() - ANL.2c tendencia con chip + categorías agrupadas',
     expect(grupo.querySelector('.catg-card')).not.toBeNull();
   });
 
+  // El día 1 de cada mes: con el 2, el primer día del mes ese gasto aún no
+  // había pasado y la tendencia comparaba cero.
   it('el gasto que baja se celebra en verde con ícono de bajada (ADR 019)', () => {
     S.gastos = [
-      gasto({ id: 'g1', fecha: fechaMes(-1, 2), monto: 400_000 }),
-      gasto({ id: 'g2', fecha: fechaMes(0, 2),  monto: 300_000 }),
+      gasto({ id: 'g1', fecha: fechaMes(-1, 1), monto: 400_000 }),
+      gasto({ id: 'g2', fecha: fechaMes(0, 1),  monto: 300_000 }),
     ];
     renderAnalisis();
 
@@ -2434,8 +2436,8 @@ describe('renderAnalisis() - ANL.2c tendencia con chip + categorías agrupadas',
 
   it('el gasto que sube queda neutro, nunca en rojo', () => {
     S.gastos = [
-      gasto({ id: 'g1', fecha: fechaMes(-1, 2), monto: 200_000 }),
-      gasto({ id: 'g2', fecha: fechaMes(0, 2),  monto: 300_000 }),
+      gasto({ id: 'g1', fecha: fechaMes(-1, 1), monto: 200_000 }),
+      gasto({ id: 'g2', fecha: fechaMes(0, 1),  monto: 300_000 }),
     ];
     renderAnalisis();
 

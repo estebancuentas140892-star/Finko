@@ -75,10 +75,11 @@ describe('mes-bloque', () => {
   it('navegar cruza el año en los dos sentidos', () => {
     irAMesActualBloque();
     const { anio } = mesBloque();
-    navegarMesBloque(-13);
+    // Doce meses: con trece, en diciembre y en enero se cruzaban dos años.
+    navegarMesBloque(-12);
     expect(mesBloque().anio).toBe(anio - 1);
     irAMesActualBloque();
-    navegarMesBloque(13);
+    navegarMesBloque(12);
     expect(mesBloque().anio).toBe(anio + 1);
   });
 

@@ -1531,7 +1531,8 @@ describe('renderAhorro() en el teléfono (ADR 133 D2)', () => {
     const tarjeta = document.querySelector('.fondo-compromiso');
     expect(tarjeta.querySelector('h2').textContent).toMatch(/^Tu compromiso de [a-z]+$/);
     expect(tarjeta.querySelector('.fondo-compromiso__monto').textContent).toBe('$300.000 de $300.000');
-    expect(tarjeta.querySelector('.fondo-compromiso__estado').textContent).toMatch(/^Cumplido · el 1 de [a-z]+ vuelve a empezar$/);
+    expect(tarjeta.querySelector('.fondo-compromiso__estado').textContent).toMatch(/^Cumplido · el 1 de [a-z]+( de \d{4})? vuelve a empezar$/);
+    // En diciembre, el mes que sigue es de otro año y lo dice ("ene de 2027").
     expect(tarjeta.querySelector('[data-action="ahorro-editar-compromiso"]').textContent).toBe('Cambiar');
   });
 

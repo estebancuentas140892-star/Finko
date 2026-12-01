@@ -10,6 +10,7 @@
  *   pnpm capturas                       salida en "../Capturas de la app"
  *   pnpm capturas <carpeta>             salida en otra carpeta
  *   node scripts/capturas.mjs <carpeta> lo mismo, sin pnpm
+ *   pnpm capturas <carpeta> a,b          solo las pantallas "a" y "b" (sin el LEEME de todas)
  *
  * Qué hace:
  * - Levanta el servidor de los E2E (`webServer.command` de
@@ -46,6 +47,12 @@ const TELEFONO = {
   userAgent: 'Mozilla/5.0 (Linux; Android 13; 2201117TG) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Mobile Safari/537.36',
   locale: 'es-CO',
 };
+// GAS.20a: FK_VIEWPORT=320x568 saca las pantallas en otro tamaño (las pruebas
+// de teléfonos pequeños del lienzo).
+if (/^\d+x\d+$/.test(process.env.FK_VIEWPORT ?? '')) {
+  const [width, height] = process.env.FK_VIEWPORT.split('x').map(Number);
+  TELEFONO.viewport = { width, height };
+}
 
 /** Carpeta de salida y valor de `fk_theme`. */
 const TEMAS = [
@@ -534,6 +541,9 @@ async function escribirLeeme(salida, hechos, fallas) {
 
 async function main() {
   const salida = process.argv[2] ? path.resolve(process.argv[2]) : SALIDA_POR_DEFECTO;
+  // GAS.20a: un tercer argumento ("deuda-entidad,deuda-persona") saca solo esas.
+  const solo = process.argv[3] ? process.argv[3].split(',') : null;
+  const pantallas = solo ? PANTALLAS.filter(p => solo.includes(p.nombre)) : PANTALLAS;
   for (const t of TEMAS) {
     await rm(path.join(salida, t.carpeta), { recursive: true, force: true });
     await mkdir(path.join(salida, t.carpeta), { recursive: true });
@@ -559,7 +569,7 @@ async function main() {
       });
       await contexto.addInitScript((t) => localStorage.setItem('fk_theme', t), tema.fkTheme);
       const carpeta = path.join(salida, tema.carpeta);
-      for (const pantalla of PANTALLAS) {
+      for (const pantalla of pantallas) {
         try {
           anotar(await sacarPantalla(contexto, estado, pantalla, carpeta));
         } catch (err) {
@@ -574,7 +584,7 @@ async function main() {
     servidor.cerrar();
   }
 
-  await escribirLeeme(salida, hechos, fallas);
+  if (!solo) await escribirLeeme(salida, hechos, fallas);
   console.log(`${total} capturas en ${salida}`);
   if (fallas.length) {
     console.log(`\nFallaron ${fallas.length}:`);

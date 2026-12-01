@@ -100,6 +100,21 @@
  * - Un control que elige fuera del motor (el calendario) avisa con el evento
  *   `preguntas:elegido`.
  *
+ * GAS.20a (ADR 209), el papel crece con lo que respondes:
+ *
+ * - Un renglón `[data-papel-de]` se ve si es el de ahora o si alguna de sus
+ *   preguntas ya tiene respuesta. Los que faltan no se ven: su
+ *   `data-papel-falta` ("la categoría") va a una sola línea al final ("Falta
+ *   la categoría y el máximo"). Una parte del papel sin renglones a la vista
+ *   se esconde, y los cortes solo van entre partes que se ven.
+ * - Si el papel no cabe sobre el control (un control alto, una pantalla
+ *   baja), se recoge en una tira: la teja (`[data-papel-tira-teja]`), la
+ *   cifra (`[data-papel-cifra]`, con `.papel__monto`) o lo primero respondido
+ *   (`[data-papel-tira-t]`) o, sin nada, `data-papel-vacio` del formulario, y
+ *   lo que falta. Tocarla abre el papel; abajo queda "Sigues en" con su
+ *   pregunta y un botón que la vuelve a recoger. Con la tira, se desliza la
+ *   bandeja (el teclado), con un desvanecido abajo.
+ *
  * Con pasos con nombre, elegir es seguir (GF.3, ADR 178): tocar una opción,
  * un día o una opción del desplegable de Finko lleva a la pantalla siguiente
  * cuando la pantalla queda respondida (en "¿Cuándo lo pagas?", cada cuánto
@@ -311,6 +326,11 @@ export function montarPreguntas(form, overlay, { reabierta }) {
   // El pie de guardar va al final, para el resumen.
   if (pie) form.appendChild(pie);
   if (papel) _armarPapel(form, papel);
+  // GAS.20a (ADR 209 D3): la tira, la línea de lo que falta y "Sigues en".
+  const zona = papel ? form.querySelector('.papel-zona') : null;
+  const tira = papel ? form.querySelector('[data-papel-tira]') : null;
+  const teclado = papel ? form.querySelector('.papel-teclado') : null;
+  const sigues = papel ? form.querySelector('[data-papel-sigues]') : null;
   const cabTxt = form.querySelector('.preguntas__cab');
   // GF.3 (ADR 178 D3): lo que entra con cada pantalla, además del bloque (la
   // barra de pasos se queda quieta).
@@ -558,14 +578,75 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     if (!papel) return;
     papel.dataset.papelActual = actual ?? '';
     const de = (el, attr) => (el.getAttribute(attr) ?? '').split(/\s+/).includes(actual);
+    // GAS.20a (ADR 209 D2): se ve lo respondido y el renglón de ahora; lo
+    // demás se dice en la línea de lo que falta.
+    const porId = new Map(todos().map(b => [idDe(b), b]));
+    const hecho = (id) => { const b = porId.get(id); return Boolean(b) && respondido(b); };
+    const faltan = [];
+    const hechos = new Set();
+    let deAhora = null;
     for (const l of papel.querySelectorAll('[data-papel-de]')) {
       const on = de(l, 'data-papel-de');
       l.classList.toggle('papel__l--on', on);
       if (on) l.setAttribute('aria-current', 'true');
       else l.removeAttribute('aria-current');
+      const tiene = l.dataset.papelDe.split(/\s+/).some(hecho);
+      if (tiene) hechos.add(l);
+      else if (on) deAhora = l;
+      l.hidden = !(on || tiene) || de(l, 'data-papel-cede');
+      if (!on && !tiene && l.dataset.papelFalta) faltan.push(l.dataset.papelFalta);
     }
-    for (const l of papel.querySelectorAll('[data-papel-cede]')) l.hidden = de(l, 'data-papel-cede');
+    for (const l of papel.querySelectorAll('[data-papel-cede]:not([data-papel-de])')) l.hidden = de(l, 'data-papel-cede');
     for (const c of papel.querySelectorAll('[data-papel-caret-de]')) c.classList.toggle('papel__caret', de(c, 'data-papel-caret-de'));
+    pintarExtra();
+    // Las partes sin renglones a la vista se esconden; un corte va solo
+    // entre una parte que se ve y otra que se ve después.
+    const cuerpo = papel.querySelector('.papel__hoja') ?? papel;
+    const linea = [...cuerpo.children].find(el => el.matches('[data-papel-falta-linea]')) ?? null;
+    const seVe = (el) => {
+      if (el === linea) return false;
+      if (el.matches('[data-papel-extra]')) return el.innerHTML.trim() !== '';
+      if (el.matches('[data-papel-de]')) return !el.hidden;
+      const filas = [...el.querySelectorAll('[data-papel-de]')];
+      if (!filas.length) return !el.hidden;
+      const si = filas.some(x => !x.hidden) || Boolean(el.querySelector('[data-pregunta-on]'));
+      el.hidden = !si;
+      return si;
+    };
+    const partes = [...cuerpo.children];
+    const visibles = partes.map(el => (el.matches('.papel__corte') ? null : seVe(el)));
+    let antes = false;
+    partes.forEach((el, i) => {
+      if (visibles[i] !== null) { if (visibles[i]) antes = true; return; }
+      el.hidden = !(antes && visibles.slice(i + 1).some(Boolean));
+      if (!el.hidden) antes = false;
+    });
+    const dicho = faltaEnPalabras(faltan);
+    if (linea) {
+      linea.hidden = !dicho;
+      linea.querySelector('[data-papel-falta-t]').textContent = dicho;
+    }
+    // La tira dice lo de ahora y lo que falta (dos, para que quepa).
+    if (tira) {
+      const sub = faltaEnPalabras([...new Set([deAhora?.dataset.papelFalta, ...faltan].filter(Boolean))].slice(0, 2));
+      const cifra = [...papel.querySelectorAll('[data-papel-cifra]')].find(l => hechos.has(l))?.querySelector('.papel__monto');
+      const primero = [...papel.querySelectorAll('[data-papel-tira-t]')].find(l => hechos.has(l));
+      const titulo = cifra?.textContent.trim() || primero?.textContent.replace(/\s+/g, ' ').trim() || form.dataset.papelVacio || nombre || '';
+      const teja = papel.querySelector('[data-papel-tira-teja]');
+      const htmlTeja = teja && teja.innerHTML.trim() && !teja.querySelector('.papel__teja--vacia') ? _copia(teja) : '';
+      const cajaTeja = tira.querySelector('[data-tira-teja]');
+      if (cajaTeja.innerHTML !== htmlTeja) cajaTeja.innerHTML = htmlTeja;
+      cajaTeja.classList.toggle('papel-tira__teja--vacia', !htmlTeja);
+      const t = tira.querySelector('[data-tira-t]');
+      t.textContent = titulo;
+      t.classList.toggle('papel-tira__t--cifra', Boolean(cifra));
+      tira.querySelector('[data-tira-s]').textContent = sub || 'Toca para ver el papel';
+      tira.setAttribute('aria-label', `${titulo}. ${sub ? `${sub}. ` : ''}Ver el papel completo`);
+    }
+  };
+
+  /** Lo opcional al final del papel, con todo lo obligatorio respondido. */
+  const pintarExtra = () => {
     const extra = papel.querySelector('[data-papel-extra]');
     if (!extra) return;
     if (preguntas().some(falta)) { extra.innerHTML = ''; return; }
@@ -600,6 +681,46 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     extra.innerHTML = (filas.length ? `${corte}<div class="papel__filas">${filas.join('')}</div>` : '')
       + (mas.length ? `${corte}<p class="papel__agrega">Agrega si quieres</p><div class="papel__agregar" role="group" aria-label="Agrega si quieres">${mas.join('')}</div>` : '');
   };
+
+  /** GAS.20a (ADR 209 D3): ¿cabe el papel entero sobre el control? Si no, la tira. */
+  let escribeAhora = false;
+  const finTeclado = () => {
+    if (teclado) teclado.classList.toggle('papel-teclado--fin', teclado.scrollTop + teclado.clientHeight >= teclado.scrollHeight - 2);
+  };
+  const ajustarTira = () => {
+    if (!tira || !zona) return;
+    form.classList.remove('form-papel--tira');
+    if (actual !== 'resumen' && !escribeAhora && !form.classList.contains('form-papel--abierta')
+      && zona.scrollHeight > zona.clientHeight + 2) form.classList.add('form-papel--tira');
+    finTeclado();
+  };
+  /** Abre el papel entero desde la tira; abajo queda "Sigues en". */
+  const abrirPapel = (abrir) => {
+    if (!tira) return;
+    form.classList.toggle('form-papel--abierta', abrir);
+    teclado?.toggleAttribute('data-abierta', abrir);
+    tira.setAttribute('aria-expanded', String(abrir));
+    const t = cabTxt.querySelector('[data-preguntas-t]');
+    if (abrir) {
+      form.classList.remove('form-papel--tira');
+      const bloque = todos().find(b => idDe(b) === actual);
+      sigues.querySelector('[data-sigues-t]').textContent = t.textContent;
+      sigues.querySelector('[data-sigues-b]').firstChild.textContent = bloque && _esEleccion(bloque) ? 'Elegir' : 'Escribir';
+      zona.scrollTop = 0;
+      papel.focus({ preventScroll: true });
+      return;
+    }
+    ajustarTira();
+    t.focus({ preventScroll: true });
+  };
+  if (teclado) teclado.addEventListener('scroll', finTeclado, { passive: true });
+  if (tira) {
+    const alCambiar = () => {
+      if (!form.isConnected) { window.removeEventListener('resize', alCambiar); return; }
+      ajustarTira();
+    };
+    window.addEventListener('resize', alCambiar);
+  }
 
   // TEL.1c (ADR 199 D15): los frenos del toque; cada pantalla nueva vuelve
   // a contar la gracia (ui/toque.js).
@@ -638,9 +759,15 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     let enPapel = null;
     if (papel) {
       enPapel = id === 'resumen' ? null : todos().find(b => idDe(b) === id && 'papelEscribe' in b.dataset) ?? null;
+      escribeAhora = Boolean(enPapel);
       cabTxt.hidden = id === 'resumen' || Boolean(enPapel);
       form.classList.toggle('form-papel--escribe', Boolean(enPapel));
       form.classList.toggle('form-papel--listo', id === 'resumen');
+      // GAS.20a: cada pantalla empieza con la tira recogida.
+      form.classList.remove('form-papel--abierta');
+      teclado?.removeAttribute('data-abierta');
+      tira?.setAttribute('aria-expanded', 'false');
+      if (teclado) teclado.scrollTop = 0;
     }
     if (id === 'resumen') {
       desdeResumen = false;
@@ -709,6 +836,7 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     if (cuerpo) cuerpo.scrollTop = 0;
     if (papel) {
       pintarPapel();
+      ajustarTira();
       // El renglón de ahora, a la vista dentro del papel.
       const linea = papel.querySelector('.papel__l--on:not([hidden]), [data-pregunta-on]');
       linea?.scrollIntoView?.({ block: 'nearest' });
@@ -734,6 +862,9 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     if (c.matches('[data-miles]')) return !((desdeMiles(c.value) ?? 0) > 0);
     return !String(c.value ?? '').trim();
   });
+  /** GAS.20a: ¿la pregunta ya tiene respuesta? Sin campos obligatorios, si dice algo. */
+  const respondido = (bloque) => !bloque.hidden
+    && (bloque.querySelector('[required]') ? !falta(bloque) : Boolean(valorDeBloque(bloque)));
 
   const respondida = (bloque) => {
     if (!falta(bloque)) return true;
@@ -797,6 +928,8 @@ export function montarPreguntas(form, overlay, { reabierta }) {
   };
 
   form.addEventListener('click', (e) => {
+    if (e.target.closest('[data-papel-tira]')) { abrirPapel(true); return; }
+    if (e.target.closest('[data-sigues-b]')) { abrirPapel(false); return; }
     if (e.target.closest('[data-preguntas-seguir]')) { seguir(); return; }
     if (e.target.closest('[data-preguntas-saltar]')) { saltar(); return; }
     if (e.target.closest('[data-preguntas-volver]')) { volver(); return; }
@@ -888,6 +1021,18 @@ function _armarPapel(form, hoja) {
   zona.className = 'papel-zona';
   hoja.before(zona);
   zona.appendChild(hoja);
+  // GAS.20a (ADR 209 D2 y D3): la línea de lo que falta, al final del papel,
+  // y la tira en que se recoge cuando no cabe.
+  (hoja.querySelector('.papel__hoja') ?? hoja).insertAdjacentHTML('beforeend',
+    '<p class="papel__falta" data-papel-falta-linea hidden><span class="papel__falta-ico" aria-hidden="true"></span><span data-papel-falta-t></span></p>');
+  zona.insertAdjacentHTML('afterbegin', `
+      <button type="button" class="papel-tira" data-papel-tira aria-expanded="false">
+        <span class="papel-tira__hoja">
+          <span class="papel-tira__teja" data-tira-teja aria-hidden="true"></span>
+          <span class="papel-tira__txt"><span class="papel-tira__t" data-tira-t></span><span class="papel-tira__s" data-tira-s></span></span>
+          <span class="papel-tira__abre" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-chevron-up"/></svg></span>
+        </span>
+      </button>`);
   const ranura = document.createElement('div');
   ranura.className = 'papel-ranura';
   ranura.setAttribute('aria-hidden', 'true');
@@ -900,7 +1045,27 @@ function _armarPapel(form, hoja) {
     if (el === zona || el.matches('input[type="hidden"], .mini-hoja')) continue;
     teclado.appendChild(el);
   }
+  teclado.insertAdjacentHTML('afterbegin', `
+      <div class="papel-sigues" data-papel-sigues>
+        <p class="papel-sigues__txt"><span class="papel-sigues__k">Sigues en</span><span class="papel-sigues__t" data-sigues-t></span></p>
+        <button type="button" class="btn papel-sigues__b" data-sigues-b>Elegir<svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+      </div>`);
   form.append(zona, ranura, teclado);
+}
+
+/**
+ * GAS.20a (ADR 209 D2): lo que falta en una línea: "Falta la categoría",
+ * "Falta qué es y cuándo se paga", "Falta a, b y c", "Falta cuánto debes, la
+ * cuota y su día".
+ * @param {string[]} lista
+ * @returns {string} '' si no falta nada.
+ */
+export function faltaEnPalabras(lista) {
+  const u = [...new Set(lista.filter(Boolean))];
+  if (!u.length) return '';
+  // Si el último ya lleva su "y" ("la cuota y su día"), va tras una coma.
+  const y = / y /.test(u.at(-1)) ? ', ' : ' y ';
+  return `Falta ${u.length > 1 ? `${u.slice(0, -1).join(', ')}${y}${u.at(-1)}` : u[0]}`;
 }
 
 /** ¿La pregunta se responde eligiendo (y avanza al tocar)? */

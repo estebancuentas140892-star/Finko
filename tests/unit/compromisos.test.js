@@ -5662,7 +5662,9 @@ describe('renderListaCompromisos() - tarjeta de deuda D.16d', () => {
 
   // ── FD1 / FD2 / FD3: una pasada por _renderCompromisoItem ─────────
 
-  it('FD3: el chip de vencimiento vive en la fila de chips, no dentro del nombre', () => {
+  // Los dos primeros días del mes no hay un día pasado del mes: DIA_PASADO
+  // cae a fin de mes y la cuota aún no vence. Se saltan ese par de días.
+  it.skipIf(DIA_HOY <= 2)('FD3: el chip de vencimiento vive en la fila de chips, no dentro del nombre', () => {
     S.compromisos = [deudaCard({ diaPago: DIA_PASADO })];
     renderListaCompromisos();
     const card = document.querySelector('.deuda-card');
@@ -5678,7 +5680,7 @@ describe('renderListaCompromisos() - tarjeta de deuda D.16d', () => {
   // próximo pago. Antes decía "Vence en 21 días" sobre una cuota que venció el
   // 8 y seguía sin pagar, justo debajo de la tarjeta de lote que la anunciaba
   // como vencida: dos cifras del mismo dato, y la de la tarjeta era la falsa.
-  it('ficha 05: una cuota vencida y sin pagar afirma el atraso, no el próximo pago', () => {
+  it.skipIf(DIA_HOY <= 2)('ficha 05: una cuota vencida y sin pagar afirma el atraso, no el próximo pago', () => {
     S.compromisos = [deudaCard({ diaPago: DIA_PASADO })];
     S.gastos = [];
     renderListaCompromisos();

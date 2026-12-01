@@ -5103,8 +5103,9 @@ test.describe('Análisis v2 - score hero + chip de mes (ANL.2a)', () => {
     await parchar(page, {
       cuentas: [{ id: 'cu1', nombre: 'Nequi', banco: 'Nequi', tipo: 'Ahorros', saldo: 2_000_000, activa: true }],
       gastos: [
-        { id: 'g1', descripcion: 'Mercado', monto: 400_000, categoria: 'Mercado', fecha: fecha(-1, 2), cuentaId: 'cu1' },
-        { id: 'g2', descripcion: 'Mercado', monto: 300_000, categoria: 'Mercado', fecha: fecha(0, 2), cuentaId: 'cu1' },
+        // El día 1: con el 2, el primer día del mes el gasto aún no pasaba.
+        { id: 'g1', descripcion: 'Mercado', monto: 400_000, categoria: 'Mercado', fecha: fecha(-1, 1), cuentaId: 'cu1' },
+        { id: 'g2', descripcion: 'Mercado', monto: 300_000, categoria: 'Mercado', fecha: fecha(0, 1), cuentaId: 'cu1' },
       ],
     });
     await page.goto('/#analisis');
@@ -6207,7 +6208,8 @@ test.describe('DSK.1c - "Atención hoy" deja de ser un 2x2 dependiente del estad
       cuentas: [{ id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 500000, activa: true }],
       ingresos: [{ id: 'i1', descripcion: 'Nómina', monto: 2000000, frecuencia: 'Mensual', categoria: 'Salario', diaPago: new Date().getDate(), activo: true, cuentaId: 'c1', fechaCreacion: '2025-01-01T00:00:00Z' }],
       gastos: [
-        { id: 'g1', descripcion: 'Bus', categoria: 'Transporte', monto: 450000, fecha: hoyISO(-1), cuentaId: 'c1', nota: '' },
+        // Ayer, salvo el día 1: ayer era otro mes y el límite no se pasaba.
+        { id: 'g1', descripcion: 'Bus', categoria: 'Transporte', monto: 450000, fecha: hoyISO(new Date().getDate() > 1 ? -1 : 0), cuentaId: 'c1', nota: '' },
       ],
       presupuestos: [{ id: 'p1', categoria: 'Transporte', montoMensual: 420000, grupo: 'necesidades' }],
       compromisos: [

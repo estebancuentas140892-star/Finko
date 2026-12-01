@@ -9,7 +9,7 @@
  *   resumen con sus filas, "Agrega si quieres" y editar desde el resumen.
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { valorDeBloque, PAUSA_ELEGIR_MS, simboloDeFilaFactura } from '../../modules/ui/preguntas.js';
+import { valorDeBloque, PAUSA_ELEGIR_MS, simboloDeFilaFactura, faltaEnPalabras } from '../../modules/ui/preguntas.js';
 import { prepararHojaTelefono } from '../../modules/ui/captura-telefono.js';
 import { S } from '../../modules/core/state.js';
 
@@ -754,7 +754,7 @@ describe('DEU.2 (ADR 208): papel y teclado', () => {
     const [zona, ranura, teclado] = [...form.children].filter(el => !el.matches('input[type="hidden"], .mini-hoja'));
     expect(zona.className).toBe('papel-zona');
     expect(ranura.className).toBe('papel-ranura');
-    expect(teclado.className).toBe('papel-teclado');
+    expect(teclado.classList.contains('papel-teclado')).toBe(true);
     expect(form.querySelector('[data-papel-hoja]').hidden).toBe(false);
     // El nombre se escribe en el papel; la mini-hoja se queda en el formulario.
     expect(form.querySelector('[data-papel-ranura="nombre"] #n')).not.toBeNull();
@@ -838,5 +838,142 @@ describe('DEU.2 (ADR 208): papel y teclado', () => {
     form.querySelector('[data-pregunta-on]').dispatchEvent(new CustomEvent('preguntas:elegido', { bubbles: true }));
     vi.advanceTimersByTime(PAUSA_ELEGIR_MS + 10);
     expect(form.dataset.preguntaActual).toBe('resumen');
+  });
+});
+
+describe('GAS.20a (ADR 209): el papel crece con lo que respondes', () => {
+  const matchMediaReal = window.matchMedia;
+  const FORM = (inicio = '') => `
+    <div class="modal-overlay" id="hoja"><div class="modal">
+      <header class="modal__header"><h2 class="modal__title">Deuda con una persona</h2></header>
+      <div class="modal__body">
+        <form id="f" novalidate data-preguntas="Nueva deuda" data-papel data-papel-vacio="Tu deuda" data-preguntas-inicio="${inicio}">
+          <div class="papel" data-papel-hoja hidden>
+            <div class="papel__hoja">
+              <div class="sello" id="sello">Finko</div>
+              <div class="papel__corte" id="c1"></div>
+              <div class="papel__quien" id="quien">
+                <span id="teja" data-papel-tira-teja></span>
+                <button type="button" class="papel__l" id="l-nombre" data-preguntas-ir="nombre" data-papel-de="nombre" data-papel-cede="nombre" data-papel-falta="a quién le debes" data-papel-tira-t><span class="papel__v">Juan</span></button>
+                <div data-papel-ranura="nombre"></div>
+                <button type="button" class="papel__l" id="l-rel" data-preguntas-ir="relacion" data-papel-de="relacion" data-papel-falta="quién es para ti">Quién es</button>
+              </div>
+              <div class="papel__corte" id="c2"></div>
+              <button type="button" class="papel__l" id="l-saldo" data-preguntas-ir="saldo" data-papel-de="saldo" data-papel-falta="cuánto le debes" data-papel-cifra><span class="papel__monto">$500.000</span></button>
+              <div class="papel__corte" id="c3"></div>
+              <button type="button" class="papel__l" id="l-pago" data-preguntas-ir="como" data-papel-de="como" data-papel-falta="cómo le pagas">Cómo</button>
+              <div data-papel-extra></div>
+            </div>
+          </div>
+          <div data-pregunta="¿A quién le debes?" data-pregunta-id="nombre" data-papel-escribe data-resumen="">
+            <input id="n" name="descripcion" type="text" value="${inicio ? 'Juan' : ''}" required />
+          </div>
+          <div data-pregunta="¿Quién es para ti?" data-pregunta-id="relacion" data-resumen="">
+            <label class="chip-cat"><input type="radio" name="categoria" value="Amigo" required${inicio === 'resumen' ? ' checked' : ''} /><span class="chip-cat__label">Amigo</span></label>
+          </div>
+          <div class="monto-hero" data-pregunta="¿Cuánto le debes?" data-pregunta-id="saldo" data-resumen="">
+            <input id="s" name="saldoTotal" data-miles value="${inicio === 'resumen' ? '500.000' : ''}" required />
+          </div>
+          <div data-pregunta="¿Cómo le vas a pagar?" data-pregunta-id="como" data-resumen="">
+            <label class="chip-cat"><input type="radio" name="formaPago" value="cuando" required${inicio === 'resumen' ? ' checked' : ''} /><span class="chip-cat__label">Cuando pueda</span></label>
+          </div>
+          <div class="modal__footer modal__footer--principal"><button type="submit" class="btn btn-primary">Guardar deuda</button></div>
+        </form>
+      </div>
+    </div></div>`;
+  const abrir = (inicio = '') => {
+    document.body.innerHTML = FORM(inicio);
+    const overlay = document.getElementById('hoja');
+    prepararHojaTelefono(overlay);
+    overlay.dataset.open = '';
+    return overlay.querySelector('form');
+  };
+  const ve = (form, id) => !form.querySelector(`#${id}`).hidden;
+  const falta = (form) => {
+    const l = form.querySelector('[data-papel-falta-linea]');
+    return l.hidden ? '' : l.textContent.trim();
+  };
+  const desborda = (form) => {
+    const zona = form.querySelector('.papel-zona');
+    Object.defineProperty(zona, 'scrollHeight', { configurable: true, get: () => 600 });
+    Object.defineProperty(zona, 'clientHeight', { configurable: true, get: () => 120 });
+    window.dispatchEvent(new Event('resize'));
+  };
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    window.matchMedia = (q) => ({ matches: q.includes('max-width'), media: q, addEventListener() {}, removeEventListener() {} });
+    S.config.tecladoTelefono = false;
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    window.matchMedia = matchMediaReal;
+  });
+
+  it('dice lo que falta en una línea', () => {
+    expect(faltaEnPalabras([])).toBe('');
+    expect(faltaEnPalabras(['la categoría'])).toBe('Falta la categoría');
+    expect(faltaEnPalabras(['qué es', 'cuándo se paga'])).toBe('Falta qué es y cuándo se paga');
+    expect(faltaEnPalabras(['a', 'b', 'a', '', 'c'])).toBe('Falta a, b y c');
+    expect(faltaEnPalabras(['cuánto debes', 'la cuota y su día'])).toBe('Falta cuánto debes, la cuota y su día');
+  });
+
+  it('solo se ve lo respondido y el renglón de ahora; lo demás va en la línea "Falta"', () => {
+    const form = abrir();
+    // El nombre se escribe en el papel: su renglón cede y su parte se ve.
+    expect(ve(form, 'quien')).toBe(true);
+    expect(ve(form, 'l-rel')).toBe(false);
+    expect(ve(form, 'l-saldo')).toBe(false);
+    expect(ve(form, 'l-pago')).toBe(false);
+    expect(falta(form)).toBe('Falta quién es para ti, cuánto le debes y cómo le pagas');
+    // El sello y quién, con el primer corte entre los dos; los demás no.
+    expect([ve(form, 'c1'), ve(form, 'c2'), ve(form, 'c3')]).toEqual([true, false, false]);
+    form.querySelector('#n').value = 'Juan';
+    form.querySelector('[data-preguntas-seguir]').click();
+    expect(form.dataset.preguntaActual).toBe('relacion');
+    expect(ve(form, 'l-nombre')).toBe(true);
+    expect(ve(form, 'l-rel')).toBe(true);
+    expect(falta(form)).toBe('Falta cuánto le debes y cómo le pagas');
+    expect([ve(form, 'c1'), ve(form, 'c2'), ve(form, 'c3')]).toEqual([true, false, false]);
+  });
+
+  it('con todo respondido, todos los renglones y sus cortes; sin la línea "Falta"', () => {
+    const form = abrir('resumen');
+    for (const id of ['l-nombre', 'l-rel', 'l-saldo', 'l-pago', 'c1', 'c2', 'c3']) expect(ve(form, id)).toBe(true);
+    expect(falta(form)).toBe('');
+  });
+
+  it('si el papel no cabe, se recoge en la tira; abierta, abajo queda "Sigues en"', () => {
+    const form = abrir('relacion');
+    desborda(form);
+    expect(form.classList.contains('form-papel--tira')).toBe(true);
+    const tira = form.querySelector('[data-papel-tira]');
+    // Sin cifra todavía: lo primero respondido, y lo de ahora con lo que falta (dos).
+    expect(tira.querySelector('[data-tira-t]').textContent).toBe('Juan');
+    expect(tira.querySelector('[data-tira-s]').textContent).toBe('Falta quién es para ti y cuánto le debes');
+    expect(tira.getAttribute('aria-label')).toBe('Juan. Falta quién es para ti y cuánto le debes. Ver el papel completo');
+    expect(tira.querySelector('[data-tira-teja]').classList.contains('papel-tira__teja--vacia')).toBe(true);
+    tira.click();
+    expect(form.classList.contains('form-papel--abierta')).toBe(true);
+    expect(form.classList.contains('form-papel--tira')).toBe(false);
+    expect(tira.getAttribute('aria-expanded')).toBe('true');
+    const sigues = form.querySelector('[data-papel-sigues]');
+    expect(sigues.querySelector('[data-sigues-t]').textContent).toBe('¿Quién es para ti?');
+    expect(sigues.querySelector('[data-sigues-b]').textContent.trim()).toBe('Elegir');
+    sigues.querySelector('[data-sigues-b]').click();
+    expect(form.classList.contains('form-papel--abierta')).toBe(false);
+    expect(form.classList.contains('form-papel--tira')).toBe(true);
+    // Con la cifra respondida, la tira la dice.
+    form.querySelector('#s').value = '500.000';
+    form.querySelector('#s').dispatchEvent(new Event('input', { bubbles: true }));
+    const t = tira.querySelector('[data-tira-t]');
+    expect(t.textContent).toBe('$500.000');
+    expect(t.classList.contains('papel-tira__t--cifra')).toBe(true);
+  });
+
+  it('en el resumen no hay tira: se desliza el papel', () => {
+    const form = abrir('resumen');
+    desborda(form);
+    expect(form.classList.contains('form-papel--tira')).toBe(false);
   });
 });

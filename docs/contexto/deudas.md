@@ -1,6 +1,6 @@
 # Ficha de contexto: Por pagar (antes Deudas)
 
-> Revisado: 2026-11-30 (DEU.2).
+> Revisado: 2026-12-01 (GAS.20a).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md).
 
@@ -117,11 +117,11 @@ Fuera de esas dos, la iniciativa "Deudas v2: de registro a asesor" (brief 2026-0
 
 ---
 
-## Formulario de deuda (DEU.2, [ADR 208](../DECISIONS/208-papel-y-teclado.md); antes DEU.1, GAS.15b y FORM.1b)
+## Formulario de deuda (GAS.20a, [ADR 209](../DECISIONS/209-un-papel-para-cada-operacion.md); DEU.2, [ADR 208](../DECISIONS/208-papel-y-teclado.md); antes DEU.1, GAS.15b y FORM.1b)
 
 - **Objetivo**          : crear o editar una deuda con una entidad o con una persona: papel y teclado en el teléfono (`data-papel` del armazón `ui/preguntas.js`) y el formulario entero en escritorio.
-- **Estado actual**     : **DEU.2 (2026-11-30)**. Desde la pestaña Deudas del teléfono, Registrar y el "Agregar" abren el tipo de la puerta que se ve (`tipoDeLaPuertaVisible()`, ADR 207 D1); sin puerta, "¿Con quién es?" antes del papel. El papel (`_htmlPapelDeuda`, renglones `#comp-papel-*`) dice lo respondido y lo que falta; abajo, una pregunta por dato. Entidad: `entidad` (11 logos y "Otra") · `otra` (solo con "Otra", se escribe en el papel) · `credito` · `saldo` · `cuota` · `dia`. Persona: `nombre` (en el papel) · `relacion` · `saldo` · `como` · `cuota` y `dia`, o `fecha` (calendario). Con todo respondido, el papel es el resumen: lo opcional al final y un solo botón. Persona sin débito automático salvo el ya guardado.
-- **Verificado contra** : DEU.2 (2026-11-30).
+- **Estado actual**     : **DEU.2 (2026-11-30)**. Desde la pestaña Deudas del teléfono, Registrar y el "Agregar" abren el tipo de la puerta que se ve (`tipoDeLaPuertaVisible()`, ADR 207 D1); sin puerta, "¿Con quién es?" antes del papel. El papel (`_htmlPapelDeuda`, renglones `#comp-papel-*`) dice lo respondido y lo que falta; abajo, una pregunta por dato. Entidad: `entidad` (11 logos y "Otra") · `otra` (solo con "Otra", se escribe en el papel) · `credito` · `saldo` · `cuota` · `dia`. Persona: `nombre` (en el papel) · `relacion` · `saldo` · `como` · `cuota` y `dia`, o `fecha` (calendario). Con todo respondido, el papel es el resumen: lo opcional al final y un solo botón. Persona sin débito automático salvo el ya guardado. **GAS.20a (2026-12-01, ADR 209 D2, D3 y D8)**: el papel solo dice lo respondido y el renglón de ahora; cada renglón lleva su `data-papel-falta` ("cuánto debes") para la línea "Falta" del final, y la teja, la cifra y el nombre van a la tira cuando el papel no cabe. "¿Quién es para ti?" en tres columnas (dos bajo 360 px).
+- **Verificado contra** : GAS.20a (2026-12-01). Antes: DEU.2 (2026-11-30).
 
 **Riesgos**:
 
@@ -131,6 +131,7 @@ Fuera de esas dos, la iniciativa "Deudas v2: de registro a asesor" (brief 2026-0
 
 **Cambios realizados**:
 
+- 2026-12-01 (**GAS.20a**): el papel progresivo, la línea "Falta", la tira y quién es en tres columnas (ADR 209).
 - 2026-11-30 (**DEU.2**): papel y teclado, la Propuesta 2 del lienzo (ADR 208).
 - 2026-11-30 (**DEU.1**): el lienzo "Finko · Formularios de deuda", Propuesta 1 (ADR 207).
 - 2026-10-17 (**HF.0e**, BUG-025): "deudas durmiendo" y el descarte de vencimientos anteriores al alta leen `fechaCreacion` en hora local.
