@@ -11,6 +11,11 @@
  *
  * Se mide cuando la rejilla aparece o cambia de ancho (la letra del sistema
  * cambia el ancho de cada palabra): un solo ResizeObserver para todas.
+ *
+ * GAS.20b (ADR 209 D4), la teja ancha: en una rejilla `[data-tejas-ancha]`
+ * (su valor, el selector de cada teja), la teja cuya palabra más larga no
+ * cabe en su nombre a media fila toma la fila entera (`.teja--ancha`); las
+ * demás siguen en dos columnas, sin huecos (`grid-auto-flow: row dense`).
  */
 
 const _vigiladas = new WeakSet();
@@ -43,6 +48,38 @@ export function medirPalabraLarga(lista) {
   if (max > 0) lista.style.setProperty('--palabra-larga', `${Math.ceil(max + 3)}px`);
 }
 
+/** El nombre de una teja: el que se mide. */
+const _NOMBRE_TEJA = '[data-teja-nombre], .chip-cat__label, .teja__nombre';
+
+/**
+ * GAS.20b (ADR 209 D4): marca `.teja--ancha` en las tejas de `lista` cuya
+ * palabra más larga no cabe en el ancho de su nombre a media fila. Primero
+ * mide todas (con las marcas quitadas) y después marca: un solo reflujo.
+ *
+ * @param {HTMLElement} lista La rejilla, con `data-tejas-ancha` = selector de la teja.
+ */
+export function medirTejasAnchas(lista) {
+  _lienzo ??= document.createElement('canvas').getContext?.('2d') ?? null;
+  if (!_lienzo) return;
+  const tejas = [...lista.querySelectorAll(lista.dataset.tejasAncha || '.chip-cat')];
+  tejas.forEach(t => t.classList.remove('teja--ancha'));
+  const anchas = [];
+  let fuente = '';
+  for (const teja of tejas) {
+    const nombre = teja.querySelector(_NOMBRE_TEJA);
+    const ancho = nombre?.getBoundingClientRect().width ?? 0;
+    if (!ancho) continue;
+    const cs = getComputedStyle(nombre);
+    const f = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    if (f !== fuente) { _lienzo.font = f; fuente = f; }
+    const espacio = parseFloat(cs.letterSpacing) || 0;
+    const larga = Math.max(0, ...nombre.textContent.split(/\s+/).filter(Boolean)
+      .map(p => _lienzo.measureText(p).width + espacio * p.length));
+    if (larga > ancho + 0.5) anchas.push(teja);
+  }
+  anchas.forEach(t => t.classList.add('teja--ancha'));
+}
+
 /**
  * Mide ya las rejillas `[data-tejas]` de `raiz` que se ven. Se llama al
  * mostrar una pregunta, antes de que se pinte: así la rejilla no se ve un
@@ -53,6 +90,9 @@ export function medirPalabraLarga(lista) {
 export function medirTejas(raiz) {
   for (const lista of raiz.querySelectorAll('[data-tejas]')) {
     if (lista.getClientRects().length) medirPalabraLarga(lista);
+  }
+  for (const lista of raiz.querySelectorAll('[data-tejas-ancha]')) {
+    if (lista.getClientRects().length) medirTejasAnchas(lista);
   }
 }
 
@@ -65,9 +105,13 @@ export function medirTejas(raiz) {
 export function vigilarTejas(raiz) {
   if (typeof ResizeObserver === 'undefined') return;
   _observador ??= new ResizeObserver((entradas) => {
-    for (const e of entradas) if (e.contentRect.width > 0) medirPalabraLarga(e.target);
+    for (const e of entradas) {
+      if (!(e.contentRect.width > 0)) continue;
+      if ('tejas' in e.target.dataset) medirPalabraLarga(e.target);
+      if ('tejasAncha' in e.target.dataset) medirTejasAnchas(e.target);
+    }
   });
-  for (const lista of raiz.querySelectorAll('[data-tejas]')) {
+  for (const lista of raiz.querySelectorAll('[data-tejas], [data-tejas-ancha]')) {
     if (_vigiladas.has(lista)) continue;
     _vigiladas.add(lista);
     _observador.observe(lista);

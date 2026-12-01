@@ -2090,8 +2090,8 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
    Sin "Pagas $X", sin el título ni el aviso: la barra de pasos dice dónde
    estás y la cifra va bajo el título de la hoja. */
 #modal-gasto-fijo .modal__titulo-sub { display: none; }
-#modal-gasto-fijo:has(#form-gasto-fijo.form-preguntas:not([data-pregunta-actual="monto"]):not([data-pregunta-actual="resumen"])) .modal__titulo-sub { display: block; }
-#form-gasto-fijo.form-preguntas:is([data-pregunta-actual="que"], [data-pregunta-actual="empresa"], [data-pregunta-actual="servicio"], [data-pregunta-actual="cuando"]) .preguntas__cab > :not(.etapas) {
+#modal-gasto-fijo:has(#form-gasto-fijo.form-preguntas:not(.form-papel):not([data-pregunta-actual="monto"]):not([data-pregunta-actual="resumen"])) .modal__titulo-sub { display: block; }
+#form-gasto-fijo.form-preguntas:not(.form-papel):is([data-pregunta-actual="que"], [data-pregunta-actual="empresa"], [data-pregunta-actual="servicio"], [data-pregunta-actual="cuando"]) .preguntas__cab > :not(.etapas) {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -2099,7 +2099,7 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
   clip-path: inset(50%);
   white-space: nowrap;
 }
-#form-gasto-fijo.form-preguntas:is([data-pregunta-actual="que"], [data-pregunta-actual="empresa"], [data-pregunta-actual="servicio"], [data-pregunta-actual="cuando"]) .preguntas__cab { gap: 0; }
+#form-gasto-fijo.form-preguntas:not(.form-papel):is([data-pregunta-actual="que"], [data-pregunta-actual="empresa"], [data-pregunta-actual="servicio"], [data-pregunta-actual="cuando"]) .preguntas__cab { gap: 0; }
 #form-gasto-fijo.form-preguntas [data-pregunta-id="que"] > .form-group { margin-top: 0; }
 #form-gasto-fijo.form-preguntas #gfijo-categoria-label { position: absolute; }
 
@@ -3249,10 +3249,10 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
 .campo-finko--fila .campo-finko__v,
 .campo-finko--fila.campo-finko--vacio .campo-finko__v { color: var(--fk-text-primary); font-weight: var(--fk-font-bold); }
 /* Con el día elegido, la pantalla pide "Continuar". */
-#form-gasto-fijo.form-preguntas[data-pregunta-actual="cuando"]:not([data-cuando-listo]) [data-preguntas-pie] { display: none; }
+#form-gasto-fijo.form-preguntas:not(.form-papel)[data-pregunta-actual="cuando"]:not([data-cuando-listo]) [data-preguntas-pie] { display: none; }
 /* Revisar: la barra de pasos sigue arriba y la cabecera dice "Nuevo gasto fijo". */
-#form-gasto-fijo.form-preguntas[data-pregunta-actual="resumen"] .preguntas__cab { display: flex; }
-#form-gasto-fijo.form-preguntas[data-pregunta-actual="resumen"] .preguntas__cab > :not(.etapas) { display: none; }
+#form-gasto-fijo.form-preguntas:not(.form-papel)[data-pregunta-actual="resumen"] .preguntas__cab { display: flex; }
+#form-gasto-fijo.form-preguntas:not(.form-papel)[data-pregunta-actual="resumen"] .preguntas__cab > :not(.etapas) { display: none; }
 #modal-gasto-fijo:has(#form-gasto-fijo.form-preguntas[data-pregunta-actual="resumen"]) [data-titulo-base] { display: inline; }
 #modal-gasto-fijo:has(#form-gasto-fijo.form-preguntas[data-pregunta-actual="resumen"]) .modal__titulo-resumen { display: none; }
 /* La cabecera de la factura: la teja de la categoría o las iniciales llenan su cuadro. */
@@ -3746,7 +3746,7 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
   background: var(--fk-bg-elevated);
   box-shadow: 0 -1px 0 var(--fk-border-subtle);
 }
-.papel-teclado > :not([data-pregunta-on]):not(.preguntas__cab):not(.papel-sigues) { display: none; }
+.papel-teclado > :not([data-pregunta-on]):not(:has([data-pregunta-on])):not(.preguntas__cab):not(.papel-sigues) { display: none; }
 .papel-teclado .preguntas__cab { gap: 4px; }
 .papel-teclado :is(.preg__n, .preguntas__ctx, .preg__opcional) { display: none; }
 .papel-teclado .preg__fila { display: flex; align-items: flex-start; }
@@ -4002,3 +4002,107 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
 @media (max-width: 359.98px) {
   .papel-teclado .deuda-tejas--quien { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ════════════════════════════════════════════════════════════
+   GAS.20b (ADR 209 D4 y D7): el gasto fijo en papel y teclado.
+   Cuánto, qué pagas (dos columnas; la teja ancha toma la fila), la
+   empresa solo si es un servicio, y cada cuánto con qué día en una
+   sola pregunta. Lo opcional va al final del papel.
+   ════════════════════════════════════════════════════════════ */
+
+/* La teja ancha (D4): la que no cabe a media fila toma la fila entera. */
+[data-tejas-ancha] { grid-auto-flow: row dense; }
+.teja--ancha { grid-column: 1 / -1; }
+
+/* La cifra con "cada mes" y lo que va bajo un renglón. */
+.papel__monto-fila { display: flex; flex-wrap: wrap; align-items: flex-end; column-gap: 8px; }
+.papel__sufijo { padding-bottom: 4px; font-size: 0.9375rem; font-weight: var(--fk-font-medium); color: var(--fk-factura-tinta-2); white-space: nowrap; }
+.papel__sub { flex-basis: 100%; font-size: 0.75rem; line-height: 1.3; color: var(--fk-factura-tinta-2); }
+.papel__teja > :is(.familia-ico, .gfijo-servicio__iniciales) { width: 100%; height: 100%; border-radius: inherit; }
+.papel__teja > .familia-ico .icon { width: 22px; height: 22px; }
+#form-gasto-fijo .papel__teja > .gfijo-servicio__iniciales {
+  /* En el papel, la tinta del papel en los dos temas (el tono de la familia
+     del tema oscuro no contrasta sobre crema). */
+  background: color-mix(in srgb, var(--fk-familia) 22%, var(--fk-papel));
+  color: var(--fk-factura-tinta);
+  font-size: 0.9375rem;
+}
+
+/* "Más opciones" no se ve: lo opcional se agrega desde el papel. */
+#form-gasto-fijo.form-papel #gfijo-mas { margin: 0; padding: 0; border: 0; background: none; }
+#form-gasto-fijo.form-papel #gfijo-mas > .form-disclosure__trigger { display: none; }
+
+/* ¿Qué pagas?: todas las categorías en dos columnas, sin las familias. */
+#form-gasto-fijo.form-papel #gfijo-categoria-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#form-gasto-fijo.form-papel .familias-cat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+#form-gasto-fijo.form-papel :is(.familia-cat, .familia-cat > .chips-cat) { display: contents; }
+#form-gasto-fijo.form-papel .familia-cat__t { display: none; }
+#form-gasto-fijo.form-papel .familia-cat .chip-cat {
+  min-height: 52px;
+  padding: 6px 10px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: var(--fk-tecla-bg);
+  box-shadow: none;
+}
+#form-gasto-fijo.form-papel .familia-cat .chip-cat > .icon:not(.chip-cat__ok) { width: 30px; height: 30px; padding: 6px; border-radius: 9px; }
+#form-gasto-fijo.form-papel .familia-cat .chip-cat__label { font-size: 0.875rem; font-weight: var(--fk-font-semibold); text-wrap: balance; }
+#form-gasto-fijo.form-papel .chip-cat > .chip-cat__ok { display: none; }
+#form-gasto-fijo.form-papel .familia-cat .chip-cat:has(:checked) { border-color: var(--fk-section-accent); background: var(--fk-tecla-bg); box-shadow: none; }
+#form-gasto-fijo.form-papel .familia-cat .chip-cat--crear { justify-content: flex-start; border: 1.5px dashed var(--fk-border-strong); background: transparent; }
+/* Su nombre ocupa lo que queda: así la teja ancha lo mide (D4). */
+#form-gasto-fijo.form-papel .chip-cat--crear .chip-cat__label { flex: 1 1 auto; min-width: 0; }
+
+/* La empresa: los logos en cuatro columnas, el nombre en dos renglones y
+   "No está aquí" como una teja más. */
+#form-gasto-fijo.form-papel [data-plataforma-grupo] .chips-cat { gap: 12px 6px; }
+#form-gasto-fijo.form-papel .chip-cat--marca .bank-avatar { width: 44px; height: 44px; border-radius: 13px; font-size: 14px; }
+#form-gasto-fijo.form-papel .chip-cat--marca .chip-cat__label { font-size: 0.75rem; text-wrap: balance; }
+#form-gasto-fijo.form-papel .chip-cat--marca:has(:checked) .bank-avatar { box-shadow: 0 0 0 2px var(--fk-bg-elevated), 0 0 0 4px var(--fk-section-accent); }
+#form-gasto-fijo.form-papel .chip-cat__lapiz { width: 44px; height: 44px; border-radius: 13px; }
+#form-gasto-fijo.form-papel .chip-cat--sin .chip-cat__label { font-size: 0.75rem; }
+
+/* ¿Cada cuánto y qué día?: el riel y los días, sin rótulos ni aviso. */
+#form-gasto-fijo.form-papel #gfijo-cuando :is(#gfijo-frecuencia-label, #gfijo-semana-label, label[for="gfijo-dia"]) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#form-gasto-fijo.form-papel #gfijo-cuando .aviso-cal { display: none; }
+#form-gasto-fijo.form-papel #gfijo-cuando[data-pregunta-on] { gap: 14px; }
+#form-gasto-fijo.form-papel #gfijo-cuando .fecha-chips[aria-labelledby="gfijo-frecuencia-label"] {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  padding: 4px;
+  border: 0;
+  border-radius: var(--fk-radius-full);
+  background: var(--fk-tecla-bg);
+}
+#form-gasto-fijo.form-papel #gfijo-cuando .fecha-chips[aria-labelledby="gfijo-frecuencia-label"] > .chip-fecha {
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: var(--fk-radius-full);
+  background: none;
+  box-shadow: none;
+  font-size: 0.875rem;
+  font-weight: var(--fk-font-semibold);
+  white-space: nowrap;
+}
+#form-gasto-fijo.form-papel #gfijo-cuando .fecha-chips[aria-labelledby="gfijo-frecuencia-label"] > .chip-fecha:has(:checked) {
+  background: var(--fk-section-accent);
+  color: var(--fk-bg-surface);
+}
+#form-gasto-fijo.form-papel #gfijo-cuando .chip-fecha__chev { display: none; }

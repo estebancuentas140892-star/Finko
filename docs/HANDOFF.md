@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-01. Última tarea cerrada: GAS.20a, el papel crece y se recoge.
+> Revisado: 2026-12-01. Última tarea cerrada: GAS.20b, el gasto fijo en papel y teclado.
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,7 +13,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 6598/6598, 2 saltadas por la fecha (2026-12-01, GAS.20a) |
+| Tests unitarios + integración | 6600/6600, 2 saltadas por la fecha (2026-12-01, GAS.20b) |
 | Tests E2E | 671/671, 5 saltadas por la fecha (2026-12-01, GAS.20a, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15; la primera corrida en frío da 91) |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**GAS.20b - el gasto fijo en papel y teclado, 2026-12-01**
+Cuánto, qué pagas en dos columnas, la empresa si es un servicio y cada cuánto con qué día en una pregunta ([ADR 209](DECISIONS/209-un-papel-para-cada-operacion.md) D7). SW v876.
 
 **GAS.20a - el papel crece y se recoge, 2026-12-01**
 Primera rebanada de "Un papel para cada operación" ([ADR 209](DECISIONS/209-un-papel-para-cada-operacion.md)): el papel solo dice lo respondido y lo que falta en una línea; si no cabe, se recoge en una tira. La deuda lo estrena. SW v875.
@@ -37,14 +40,11 @@ Desde la pestaña Deudas, Registrar abre el tipo de la puerta que se ve; la enti
 **CAP.1 - capturas del teléfono desde main, 2026-11-30**
 `pnpm capturas` deja en `../Capturas de la app` las pantallas del teléfono, en oscuro y en claro, con su LEEME; `cerrar-tarea` lo corre tras el commit si cambió algo visible.
 
-**GAS.19r - lo de hoy vuelve a como estaba, 2026-11-28**
-Se revierte GAS.19 a pedido de Esteban: lo de hoy en Día a día vuelve a la fila de SIT.2a, sin tarjetas ni pastilla ([ADR 206](DECISIONS/206-lo-de-hoy-en-tarjetas.md) Revertida). SW v872.
-
 ---
 
 ## 3. Qué sigue
 
-- **Un papel para cada operación** ([ADR 209](DECISIONS/209-un-papel-para-cada-operacion.md), GAS.20): GAS.20a cerrada; siguen 20b a 20g, un formulario por commit.
+- **Un papel para cada operación** ([ADR 209](DECISIONS/209-un-papel-para-cada-operacion.md), GAS.20): GAS.20a y 20b cerradas; siguen 20c a 20g, un formulario por commit.
 - **Cada dato en su sitio** ([ADR 202](DECISIONS/202-cada-dato-en-su-sitio.md), [203](DECISIONS/203-lo-esencial-en-la-fila-el-resto-en-la-factura.md)): SIT.1 y SIT.2 aplicadas enteras; Movimientos ya usa la fila de Día a día en el teléfono ([ADR 204](DECISIONS/204-movimientos-con-la-fila-de-dia-a-dia.md)).
 - **Movimientos y teléfonos** ([ADR 200](DECISIONS/200-movimientos-buscar-y-filtrar.md), [199](DECISIONS/199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md)): lienzos aplicados. Falta TalkBack, `text-scale` en el Redmi al 115 % y la isla de un iPhone instalado.
 - **Gastos, el lienzo** ([ADR 198](DECISIONS/198-gastos-accesibles.md)): aplicado; falta un recorrido con TalkBack.

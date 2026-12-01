@@ -3418,7 +3418,7 @@ test.describe('Por pagar - "Otros" y las empresas de Colombia (GF.1)', () => {
     const grupo = form.locator('[data-plataforma-grupo="Servicios públicos"]');
     await elegirChip(form, 'Servicios públicos');
     await expect(grupo).toBeVisible();
-    await expect(grupo.locator('legend')).toContainText('¿Con qué empresa?');
+    await expect(grupo.locator('legend')).toContainText('¿Qué empresa es?');
     for (const id of ['epm', 'enel', 'vanti', 'eaab', 'emcali', 'aire', 'afinia']) {
       await expect(grupo.locator(`input[value="${id}"]`)).toHaveCount(1);
     }

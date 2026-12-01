@@ -1678,134 +1678,73 @@ test.describe('FORM.2f - Gasto fijo y cuenta por preguntas (ADR 142 D5)', () => 
     b.remove();
   }, accion);
 
-  test('GF.2 y GF.3 (ADR 177 y 178): el gasto fijo en cuatro pasos con nombre, elegir es seguir, y el resumen con íconos', async ({ page }) => {
+  test('GAS.20b (ADR 209 D7): el gasto fijo en papel: cuánto, qué pagas, la empresa y cada cuánto con qué día', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: CUENTAS }));
     await page.goto('/#compromisos');
     await page.waitForSelector('#sec-compromisos.active', { timeout: 10_000 });
     await abrir(page, 'nuevo-gasto-fijo');
     const form = page.locator('#form-gasto-fijo');
     const titulo = form.locator('[data-preguntas-t]');
-    const paso = form.locator('.preguntas__cab .etapa--on');
     const seguir = form.locator('[data-preguntas-seguir]');
-    await expect(form.locator('.preguntas__cab .etapa')).toHaveText(['Monto', 'Qué es', 'Cuándo', 'Revisar']);
-    await expect(paso).toHaveText('Monto');
-    // GF.1 (ADR 167 D1): el monto se ve como el de Registrar gasto: la
-    // pregunta al centro sobre la cifra, la lectura y el teclado de Finko,
-    // sin el título grande ni la salida al teclado del teléfono.
-    const cifra = form.locator('[data-pregunta-on] .pmonto');
-    await expect(cifra.locator('.pmonto__q')).toHaveText('¿Cuánto pagas?');
-    await expect(titulo).toBeHidden();
-    await expect(cifra.locator('.pmonto__lee')).toHaveText('Márcalo con el teclado de abajo');
-    await expect(form.locator('[data-kp-sistema]')).toHaveCount(0);
-    await expect(form.locator('#gfijo-monto')).toHaveAttribute('inputmode', 'none');
-    const centro = async (sel) => form.locator(sel).evaluate((el) => { const r = el.getBoundingClientRect(); return Math.round(r.left + r.width / 2); });
-    expect(Math.abs(await centro('[data-pregunta-on] .pmonto__q') - 195)).toBeLessThanOrEqual(2);
+    const falta = form.locator('[data-papel-falta-linea]');
+    // El papel del fijo, sin pasos: la cifra es el renglón de ahora.
+    await expect(form.locator('.papel .factura__tipo')).toHaveText('Gasto fijo');
+    await expect(form.locator('.etapas')).toHaveCount(0);
+    await expect(titulo).toHaveText('¿Cuánto pagas?');
+    await expect(form.locator('#gfijo-papel-monto')).toHaveClass(/papel__l--on/);
+    await expect(falta).toHaveText('Falta qué es y cuándo se paga');
     for (const t of ['8', '5', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
-    await expect(cifra.locator('.pmonto__lee')).toHaveText('Ochenta y cinco mil pesos');
+    await expect(form.locator('#gfijo-papel-monto .papel__monto')).toHaveText('$85.000');
+    await expect(form.locator('#gfijo-papel-monto .papel__lee')).toHaveText('ochenta y cinco mil pesos');
+    await expect(seguir).toHaveText('Listo');
     await seguir.click();
 
-    // "¿Qué es?": las familias; tocar una lleva a la pantalla siguiente, sin
-    // botón de seguir (GF.3, ADR 178). GAS.10e (ADR 185 D6): sin "Pagas $X"
-    // ni el título a la vista. GAS.15h (ADR 195 D3): la cifra la dice su paso
-    // en la barra, no el título de la hoja.
-    await expect(titulo).toHaveText('¿Qué es?');
-    await expect(paso).toHaveText('Qué es');
-    await expect(form.locator('[data-preguntas-ctx]')).toBeHidden();
-    await expect(page.locator('#modal-gasto-fijo .modal__titulo-sub')).toBeHidden();
-    await expect(form.locator('.preguntas__cab .etapa')).toHaveText(['$85.000', 'Qué es', 'Cuándo', 'Revisar']);
-    await expect(form.locator('[data-pregunta-on] .familia-cat__t')).toHaveText([
-      'Casa', 'Conexión y entretenimiento', 'Salud y bienestar', 'Estudio, banco e impuestos', '¿No está en la lista?',
-    ]);
+    // ¿Qué pagas?: las categorías en dos columnas, sin las familias; elegir sigue.
+    await expect(titulo).toHaveText('¿Qué pagas?');
+    await expect(form.locator('[data-pregunta-on] .familia-cat__t').first()).toBeHidden();
     await expect(seguir).toBeHidden();
+    const columnas = await form.locator('[data-pregunta-on] .familias-cat').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length);
+    expect(columnas).toBe(2);
     await form.locator('.chip-cat', { hasText: 'Servicios públicos' }).click();
 
-    // La empresa, en su pantalla del mismo paso: los logos y, al final, "No
-    // está aquí" (GAS.15h); sin tarjeta, aviso ni pie. El paso ya dice la
-    // categoría elegida (ADR 195 D3).
-    await expect(titulo).toHaveText('¿Con qué empresa?');
-    await expect(paso).toHaveText('Servicios públicos');
-    await expect(form.locator('[data-preguntas-saltar]')).toBeHidden();
-    await expect(seguir).toBeHidden();
-    await expect(form.locator('[data-preguntas-ctx]')).toBeHidden();
+    // La empresa: su renglón es el de ahora y la categoría va debajo.
+    await expect(titulo).toHaveText('¿Qué empresa es?');
+    await expect(form.locator('#gfijo-papel-que')).toHaveClass(/papel__l--on/);
+    await expect(form.locator('#gfijo-papel-que')).toContainText('Empresa');
+    await expect(form.locator('#gfijo-papel-cat')).toHaveText('Servicios públicos');
+    await expect(falta).toHaveText('Falta cuándo se paga');
     await expect(form.locator('[data-plataforma-grupo]:not([hidden]) .chip-cat--sin')).toBeVisible();
-    await page.locator('#modal-gasto-fijo [data-preguntas-atras]').click();
-    await expect(titulo).toHaveText('¿Qué es?');
-    // Tocar otra vez la ya elegida también sigue.
-    await form.locator('.chip-cat', { hasText: 'Servicios públicos' }).click();
-    await expect(titulo).toHaveText('¿Con qué empresa?');
     await form.locator('[data-pregunta-on] .chip-cat--marca:has(input[value="epm"])').click();
 
-    // "¿Cuándo lo pagas?" (GAS.15i, ADR 195 D5): los rótulos a la vista,
-    // "Otra" con seis; tocar el día lo marca y la pantalla pide "Continuar".
-    await expect(titulo).toHaveText('¿Cuándo lo pagas?');
-    await expect(paso).toHaveText('Cuándo');
-    await expect(form.locator('.preguntas__cab .etapa')).toHaveText(['$85.000', 'EPM', 'Cuándo', 'Revisar']);
-    await expect(form.locator('[data-preguntas-ctx]')).toHaveText(/EPM · \$85\.000/);
-    await expect(form.locator('#gfijo-frecuencia-label')).toBeVisible();
+    // Cada cuánto y qué día, en una pregunta: el riel, "Otra" con seis y los días.
+    await expect(titulo).toHaveText('¿Cada cuánto y qué día?');
+    await expect(form.locator('#gfijo-papel-monto .papel__sufijo')).toHaveText('cada mes');
+    await expect(form.locator('#gfijo-papel-cuando')).toHaveClass(/papel__l--on/);
+    await expect(form.locator('#gfijo-cuando .fecha-chips[aria-labelledby="gfijo-frecuencia-label"] .chip-fecha')).toHaveText(['Mensual', 'Quincenal', 'Anual', 'Otra']);
+    await expect(form.locator('#gfijo-inicio')).toBeHidden();
     await expect(seguir).toBeHidden();
-    await expect(form.locator('#gfijo-inicio .campo-finko')).toHaveText(/Primer pago\s*Elegir fecha/);
     await form.locator('#gfijo-cuando .chip-fecha', { hasText: 'Quincenal' }).click();
-    // GAS.10f (ADR 185 D7): "Otra" despliega sus chips; elegir uno escribe
-    // la frecuencia.
     await form.locator('#gfijo-cuando .chip-fecha', { hasText: 'Otra' }).click();
     await expect(form.locator('#gfijo-frecuencia-otra .chip-fecha')).toHaveText(['Cada semana', 'Cada 2 meses', 'Cada 3 meses', 'Cada 6 meses', 'Todos los días', 'Una sola vez']);
     await form.locator('#gfijo-frecuencia-otra .chip-fecha', { hasText: 'Cada 2 meses' }).click();
     await expect(form.locator('#gfijo-frecuencia')).toHaveValue('Bimestral');
-    // Cada semana: los siete días en vez de los del mes; el sábado deja el
-    // primer pago en el próximo sábado (hoy, si es sábado).
     await form.locator('#gfijo-frecuencia-otra .chip-fecha', { hasText: 'Cada semana' }).click();
     await expect(form.locator('#gfijo-semana')).toBeVisible();
     await expect(form.locator('#gfijo-cuando [data-control="dia"]')).toBeHidden();
-    await expect(seguir).toBeHidden();
-    await form.locator('.gfijo-semana__dia').nth(5).click();
-    const sabado = await page.evaluate(() => {
-      const d = new Date();
-      d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7));
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    });
-    await expect(form.locator('#gfijo-fecha-inicio')).toHaveValue(sabado);
-    await expect(form.locator('#gfijo-dia')).toHaveValue(String(Number(sabado.slice(8))));
-    await expect(form.locator('#gfijo-inicio .campo-finko')).toHaveText(/Primer pago\s*Sáb /);
-    await expect(seguir).toBeVisible();
-    // De vuelta a Mensual, sin primer pago: los días del mes.
+    await expect(titulo).toHaveText('¿Cada cuánto y qué día?');
     await form.locator('#gfijo-cuando .chip-fecha', { hasText: 'Mensual' }).click();
-    await expect(form.locator('#gfijo-frecuencia-otra')).toBeHidden();
     await expect(form.locator('#gfijo-semana')).toBeHidden();
-    await form.locator('#gfijo-fecha-inicio').evaluate((i) => { i.value = ''; i.dispatchEvent(new Event('change', { bubbles: true })); });
-    await expect(form.locator('.form-error, .form-errors')).toHaveCount(0);
+    // Tocar el día sigue: con todo respondido, el papel es el resumen.
     await form.locator('[data-dia="15"]').click();
-    await expect(titulo).toHaveText('¿Cuándo lo pagas?');
-    await expect(form.locator('#gfijo-inicio .campo-finko')).toHaveText(/Primer pago\s*\S{3} 15 \S{3}/);
-    await expect(seguir).toHaveText('Continuar');
-    await seguir.click();
-
-    await expect(titulo).toHaveText('Así queda tu gasto fijo');
-    await expect(paso).toHaveText('Revisar');
-    // GAS.15i (ADR 195 D6), como el lienzo: la hoja sigue diciendo "Nuevo
-    // gasto fijo" con la barra de pasos; la factura, la teja, el nombre y la
-    // categoría con la cifra y "cada mes"; "Se paga" con el próximo; lo
-    // opcional en dos líneas y el código de barras.
-    await expect(page.locator('#modal-gasto-fijo [data-titulo-base]')).toBeVisible();
-    await expect(page.locator('#modal-gasto-fijo .modal__titulo-resumen')).toBeHidden();
-    await expect(form.locator('.preguntas__cab .etapa')).toHaveText(['$85.000', 'EPM', 'Día 15', 'Revisar']);
-    await expect(titulo).toBeHidden();
-    await expect(form.locator('[data-resumen-quien] .factura__quien-n')).toHaveText('EPM');
-    await expect(form.locator('[data-resumen-quien] .factura__quien-s')).toHaveText('Servicios públicos');
-    await expect(form.locator('[data-resumen-quien] .factura__quien-teja .bank-avatar')).toHaveCount(1);
-    await expect(form.locator('[data-resumen-monto]')).toHaveText('$85.000');
-    await expect(form.locator('[data-resumen-que]')).toHaveText('cada mes');
-    await expect(form.locator('[data-resumen-filas] .recibo__k')).toHaveText(['Se paga']);
-    await expect(form.locator('[data-resumen-filas] .recibo__v')).toHaveText(['El 15 de cada mes']);
-    await expect(form.locator('[data-resumen-filas] .recibo__s')).toHaveText([/^próximo 15 /]);
-    await expect(form.locator('[data-resumen-aviso-caja]')).toBeHidden();
-    await expect(form.locator('[data-resumen-notas] .recibo__k')).toHaveText(['Débito automático', 'Número de contrato', 'Nota']);
-    await expect(form.locator('[data-resumen-notas] .recibo__interruptor')).toHaveCount(1);
-    await expect(form.locator('[data-resumen-notas] .recibo__v')).toHaveText(['Opcional', 'Opcional']);
-    await expect(form.locator('[data-resumen-notas] .recibo__agregar')).toHaveText(['Agregar', 'Agregar']);
-    await expect(form.locator('[data-preguntas-resumen] .factura__barras')).toBeVisible();
-    await expect(form.locator('[data-resumen-agregar]')).toBeHidden();
-    // La factura cabe sin desplazar a 390 x 844.
-    expect(await page.locator('#modal-gasto-fijo .modal__body').evaluate(b => b.scrollHeight - b.clientHeight)).toBeLessThanOrEqual(1);
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+    await expect(form.locator('#gfijo-papel-que')).toHaveText('EPM');
+    await expect(form.locator('#gfijo-papel-cat')).toHaveText('Servicios públicos');
+    await expect(form.locator('#gfijo-papel-teja .bank-avatar')).toHaveCount(1);
+    await expect(form.locator('#gfijo-papel-cuando .papel__v-fila')).toHaveText('El 15 de cada mes');
+    await expect(form.locator('#gfijo-papel-cuando .papel__sub')).toHaveText(/^El próximo, el 15 de /);
+    await expect(falta).toBeHidden();
+    await expect(form.locator('.papel__mas-t')).toHaveText(['Débito automático', 'Número de contrato', 'Nota', 'Primer pago']);
+    await expect(form.locator('#gfijo-mas > .form-disclosure__trigger')).toBeHidden();
     await form.locator('button[type="submit"]').click();
     await expect(page.locator('#modal-gasto-fijo[data-open]')).toHaveCount(0);
     await expect.poll(async () => (await leerEstado(page)).compromisos?.at(-1)?.monto).toBe(85_000);
@@ -1833,31 +1772,27 @@ test.describe('FORM.2f - Gasto fijo y cuenta por preguntas (ADR 142 D5)', () => 
     expect(xs[4]).toBeGreaterThan(xs[0]);
     await expect(seguir).toBeHidden();
     await form.locator('[data-plataforma-grupo]:not([hidden]) .chip-cat--sin').click();
-    // La misma pantalla: la tarjeta del nombre, a la vista sobre "Continuar",
-    // con la teja de la categoría y luego las iniciales de lo escrito.
+    // La misma pantalla: la tarjeta del nombre, con la teja de la categoría y
+    // luego las iniciales de lo escrito; "Listo" sigue.
     await expect(titulo).toHaveText('¿Cuál plataforma?');
     const tarjeta = form.locator('#gfijo-sin-empresa');
     await expect(tarjeta).toBeVisible();
     await expect(tarjeta.locator('label')).toHaveText('Nombre de la empresa o del servicio');
     await expect(form.locator('#gfijo-servicio-teja .familia-ico')).toHaveCount(1);
     await expect(form.locator('#gfijo-servicio')).toBeFocused();
-    await expect(seguir).toHaveText('Continuar');
+    await expect(seguir).toHaveText('Listo');
     await expect(seguir).toBeVisible();
-    const abajo = await tarjeta.evaluate(e => e.getBoundingClientRect().bottom);
-    const pie = await form.locator('.preguntas__pie').evaluate(e => e.getBoundingClientRect().top);
-    expect(abajo).toBeLessThanOrEqual(pie);
     await form.locator('#gfijo-servicio').fill('Cine de la casa');
     await expect(form.locator('#gfijo-servicio-teja .gfijo-servicio__iniciales')).toHaveText('CC');
     await form.locator('#gfijo-servicio').fill('Mubi');
     await expect(form.locator('#gfijo-servicio-teja .gfijo-servicio__iniciales')).toHaveText('M');
+    await expect(form.locator('#gfijo-papel-que')).toHaveText('Mubi');
     await seguir.click();
-    await expect(titulo).toHaveText('¿Cuándo lo pagas?');
-    await expect(form.locator('.preguntas__cab .etapa')).toHaveText(['$20.000', 'Mubi', 'Cuándo', 'Revisar']);
+    await expect(titulo).toHaveText('¿Cada cuánto y qué día?');
     await form.locator('[data-dia="15"]').click();
-    await seguir.click();
-    await expect(form.locator('[data-resumen-quien] .factura__quien-n')).toHaveText('Mubi');
-    await expect(form.locator('[data-resumen-quien] .factura__quien-s')).toHaveText('Streaming');
-    await expect(form.locator('[data-resumen-quien] .gfijo-servicio__iniciales')).toHaveText('M');
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+    await expect(form.locator('#gfijo-papel-cat')).toHaveText('Streaming');
+    await expect(form.locator('#gfijo-papel-teja .gfijo-servicio__iniciales')).toHaveText('M');
     await form.locator('button[type="submit"]').click();
     await expect(page.locator('#modal-gasto-fijo[data-open]')).toHaveCount(0);
     await expect.poll(async () => (await leerEstado(page)).compromisos?.at(-1)?.descripcion).toBe('Mubi');
@@ -1877,18 +1812,17 @@ test.describe('FORM.2f - Gasto fijo y cuenta por preguntas (ADR 142 D5)', () => 
     await form.locator('.chip-cat--crear').click();
     await expect(titulo).toHaveText('Crea tu categoría');
     // Lo que se escribe conserva su botón.
-    await expect(seguir).toHaveText('Usar esta categoría');
+    await expect(seguir).toHaveText('Listo');
     // Sin nombre ni ícono no sigue.
     await seguir.click();
     await expect(titulo).toHaveText('Crea tu categoría');
     await form.locator('#gfijo-categoria-nueva-nombre').fill('Parqueadero');
     await form.locator('[data-pregunta-on] .icono-picker__btn[data-icon="c-carro"]').click();
     await seguir.click();
-    await expect(titulo).toHaveText('¿Cuándo lo pagas?');
-    await expect(form.locator('[data-preguntas-ctx]')).toHaveText('Parqueadero · $40.000');
+    await expect(titulo).toHaveText('¿Cada cuánto y qué día?');
+    await expect(form.locator('#gfijo-papel-que')).toHaveText('Parqueadero');
     await form.locator('[data-dia="10"]').click();
-    await seguir.click();
-    await expect(form.locator('[data-resumen-quien] .factura__quien-n')).toHaveText('Parqueadero');
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
     await form.locator('button[type="submit"]').click();
     await expect(page.locator('#modal-gasto-fijo[data-open]')).toHaveCount(0);
     await expect.poll(async () => (await leerEstado(page)).compromisos?.at(-1)?.descripcion).toBe('Parqueadero');

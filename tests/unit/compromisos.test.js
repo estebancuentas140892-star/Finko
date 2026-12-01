@@ -42,7 +42,7 @@ import {
   LABEL_TIPO,
   ICONO_TIPO,
 } from '../../modules/dominio/compromisos/logic.js';
-import { renderFormAbono, renderFormDeuda, renderFormGastoFijo, textoBannerGastoFijo, textoSePagaFijo, htmlFacturaQuienFijo, textoFrecuenciaGastoFijo, htmlContextoGastoFijo, ENTIDADES_DEUDA, nombreDeudaEntidad, htmlFacturaQuienDeuda, formaPagoDeDeuda, etiquetaCategoriaDeuda, htmlConfirmaPagoDeuda, fechaLargaDeuda, htmlRenglonPapel, htmlTejaPapelDeuda, htmlCifraPapel, htmlPagoPapel } from '../../modules/dominio/compromisos/views/formularios.js';
+import { renderFormAbono, renderFormDeuda, renderFormGastoFijo, textoBannerGastoFijo, textoSePagaFijo, htmlFacturaQuienFijo, textoFrecuenciaGastoFijo, htmlContextoGastoFijo, ENTIDADES_DEUDA, nombreDeudaEntidad, htmlFacturaQuienDeuda, formaPagoDeDeuda, etiquetaCategoriaDeuda, htmlConfirmaPagoDeuda, fechaLargaDeuda, htmlRenglonPapel, htmlTejaPapelDeuda, htmlCifraPapel, htmlPagoPapel, htmlSePagaPapel } from '../../modules/dominio/compromisos/views/formularios.js';
 import { renderLoteCard, renderFormPagoLote, ordenarLote } from '../../modules/dominio/compromisos/views/lote.js';
 import { renderListaCompromisos, setFiltroPorPagar, getFiltroPorPagar, setGrupoDeudas, tituloDeuda } from '../../modules/dominio/compromisos/views/lista.js';
 import { navegarMesBloque, irAMesActualBloque, prefijoMesBloque } from '../../modules/infra/mes-bloque.js';
@@ -6054,29 +6054,34 @@ describe('renderFormGastoFijo() - lenguaje de formularios v2', () => {
     expect(div.querySelector('label[for="gfijo-dia"]').textContent).toBe('Qué día');
   });
 
-  it('GF.2 (ADR 177 D1): cuatro pasos con nombre, y cada bloque dice el suyo', () => {
+  it('GAS.20b (ADR 209 D7): papel y teclado, sin pasos; el papel con la cifra, qué es y "Se paga"', () => {
     const div = formFijo();
     const form = div.querySelector('form');
-    expect(form.dataset.pasos).toBe('Monto|Qué es|Cuándo|Revisar');
-    expect([...form.querySelectorAll('[data-pregunta]')].map(b => [b.dataset.preguntaId, b.dataset.paso])).toEqual([
-      ['monto', 'Monto'], ['que', 'Qué es'], ['empresa', 'Qué es'], ['nueva', 'Qué es'], ['cuando', 'Cuándo'],
+    expect('papel' in form.dataset).toBe(true);
+    expect(form.dataset.papelColor).toBe('indigo');
+    expect(form.dataset.pasos).toBeUndefined();
+    expect([...form.querySelectorAll('[data-pregunta]')].map(b => b.dataset.preguntaId)).toEqual(['monto', 'que', 'empresa', 'nueva', 'cuando']);
+    const papel = form.querySelector('[data-papel-hoja]');
+    expect(papel.querySelector('.factura__tipo').textContent).toBe('Gasto fijo');
+    expect([...papel.querySelectorAll('[data-papel-de]')].map(l => [l.id, l.dataset.papelDe, l.dataset.papelFalta])).toEqual([
+      ['gfijo-papel-monto', 'monto', 'cuánto pagas'],
+      ['gfijo-papel-que', 'que nueva', 'qué es'],
+      ['gfijo-papel-cuando', 'cuando', 'cuándo se paga'],
     ]);
-    // GAS.15h (ADR 195 D3): la barra dice lo elegido, también en el paso en curso.
-    expect(form.dataset.pasosElegido).toBe('actual');
-    expect([...form.querySelectorAll('[data-etapa-valor]')].map(s => [s.id, s.closest('[data-pregunta]').dataset.preguntaId]))
-      .toEqual([['gfijo-etapa-monto', 'monto'], ['gfijo-etapa-que', 'que'], ['gfijo-etapa-cuando', 'cuando']]);
-    expect(form.dataset.resumenAgregar).toBe('También puedes hacerlo después.');
+    expect(papel.querySelector('[data-papel-cifra]').id).toBe('gfijo-papel-monto');
+    // La teja ancha en las categorías; elegir el día ya sigue.
+    expect(form.querySelector('.familias-cat').dataset.tejasAncha).toBe('.chip-cat');
+    expect(form.querySelector('[data-pregunta-id="que"]').dataset.pregunta).toBe('¿Qué pagas?');
   });
 
-  it('GF.2 y GAS.15i: "¿Cuándo lo pagas?" junta frecuencia y día y pide "Continuar"; una fila "Se paga" y el aviso', () => {
+  it('GAS.20b: "¿Cada cuánto y qué día?" en una pregunta; tocar el día sigue; una fila "Se paga" y el aviso', () => {
     const div = formFijo();
     const cuando = div.querySelector('[data-pregunta-id="cuando"]');
-    expect(cuando.dataset.pregunta).toBe('¿Cuándo lo pagas?');
-    // GAS.15i (ADR 195 D5): tocar el día ya no sigue: la pantalla tiene la
-    // fila "Primer pago" y pide "Continuar", como el lienzo.
-    expect(cuando.hasAttribute('data-no-avanza')).toBe(true);
-    expect(cuando.dataset.seguir).toBe('Continuar');
+    expect(cuando.dataset.pregunta).toBe('¿Cada cuánto y qué día?');
+    // ADR 209 D7: el día sigue; "Otra" y "Una sola vez" esperan lo suyo.
+    expect(cuando.hasAttribute('data-no-avanza')).toBe(false);
     expect([...cuando.querySelectorAll('label[data-no-avanza] [name="frecuenciaOpcion"]')].map(r => r.value)).toEqual(['otra']);
+    expect([...cuando.querySelectorAll('label[data-no-avanza] [name="frecuenciaOtra"]')].map(r => r.value)).toEqual(['Única vez']);
     // En la factura, una sola fila: "Se paga" (la periodicidad va en su valor).
     expect([...cuando.querySelectorAll('[data-resumen-parte]')].map(p => [p.dataset.resumenParte, p.dataset.resumenOrden])).toEqual([['Se paga', '3']]);
     // "Otra" despliega seis, sin repetir Mensual.
@@ -6103,7 +6108,7 @@ describe('renderFormGastoFijo() - lenguaje de formularios v2', () => {
     try {
       const div = formFijo();
       const panel = div.querySelector('#gfijo-mas-panel');
-      expect([...panel.querySelectorAll('[data-opcional]')].map(b => b.dataset.opcional)).toEqual(['Nota', 'Para pagar', 'Débito automático']);
+      expect([...panel.querySelectorAll('[data-opcional]')].map(b => b.dataset.opcional)).toEqual(['Nota', 'Primer pago', 'Para pagar', 'Débito automático']);
       expect(div.querySelector('#gfijo-mas').hasAttribute('data-opcional')).toBe(false);
     } finally {
       S.cuentas = [];
@@ -6151,14 +6156,14 @@ describe('renderFormGastoFijo() - lenguaje de formularios v2', () => {
   it('el pie usa el botón primario a lo ancho con el chulo (GAS.10f, como "Guardar gasto")', () => {
     const html = renderFormGastoFijo();
     expect(html).toContain('modal__footer--principal');
-    expect(html).toContain('<use href="#i-check"/></svg>Guardar gasto fijo');
+    expect(html).toContain('<use href="#i-check-circle"/></svg>Guardar gasto fijo');
   });
 
   it('GAS.10f (ADR 185 D7): la factura se titula "Nuevo gasto fijo" y lleva lo opcional en línea, en orden', () => {
     const div = formFijo();
     const form = div.querySelector('#form-gasto-fijo');
     expect(form.dataset.facturaTitulo).toBe('Nuevo gasto fijo');
-    expect(form.dataset.resumenOpcionales).toBe('Débito automático|Para pagar|Nota');
+    expect(form.dataset.resumenOpcionales).toBe('Débito automático|Para pagar|Nota|Primer pago');
     // GAS.15i (ADR 195 D6): lo opcional en dos líneas; "Qué es" ya no es una
     // fila: la factura lo dice arriba, con la teja; bajo la cifra, "cada mes".
     expect('resumenOpcionalesDos' in form.dataset).toBe(true);
@@ -6245,10 +6250,10 @@ describe('renderFormGastoFijo() - "Otros" y categorías retiradas (GF.1, ADR 167
     expect(html).not.toContain('data-icono-picker="gfijo-icono"');
   });
 
-  it('el monto lleva data-cifra para vestirse como Registrar gasto en el teléfono', () => {
+  it('GAS.20b (ADR 209 D7): el monto se escribe en el papel, no en la cifra de Registrar gasto', () => {
     const div = document.createElement('div');
     div.innerHTML = renderFormGastoFijo();
-    expect(div.querySelector('[data-pregunta-id="monto"]').hasAttribute('data-cifra')).toBe(true);
+    expect(div.querySelector('[data-pregunta-id="monto"]').hasAttribute('data-cifra')).toBe(false);
   });
 
   it('una categoría retirada no se ofrece, salvo al editar un fijo que ya la tiene', () => {
@@ -7088,6 +7093,26 @@ describe('renderFormDeuda() - los pasos del lienzo (GAS.15b, ADR 191)', () => {
     expect(cifra).toContain('>$6.000.000<');
     expect(cifra).toContain('>seis millones de pesos<');
     expect(htmlCifraPapel('Le debes', 0)).toContain('papel__monto--vacio');
+  });
+
+  it('GAS.20b (ADR 209 D7): la cifra del fijo con "cada mes" y su cursor', () => {
+    const cifra = htmlCifraPapel('Pagas', 85_000, { caret: 'monto', sufijo: 'cada mes' });
+    expect(cifra).toContain('<span class="papel__monto-fila"><span class="papel__monto" data-papel-caret-de="monto">$85.000</span><span class="papel__sufijo">cada mes</span></span>');
+    expect(cifra).toContain('>ochenta y cinco mil pesos<');
+    // Sin sufijo, como la de la deuda.
+    expect(htmlCifraPapel('Debes hoy', 1_000)).not.toContain('papel__monto-fila');
+  });
+
+  it('GAS.20b (ADR 209 D7): "Se paga" con el próximo pago; sin el día, el hueco', () => {
+    const txt = (html) => html.replace(/<span class="papel__hueco"[^>]*><\/span>/g, '___').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    expect(txt(htmlSePagaPapel({ frecuencia: 'Mensual', dia: 15, proximo: '2026-12-15', hoyIso: '2026-12-01' })))
+      .toBe('Se paga El 15 de cada mes El próximo, el 15 de diciembre');
+    expect(htmlSePagaPapel({ frecuencia: 'Mensual', dia: 15, proximo: '2026-12-15' })).toContain('papel__chev');
+    expect(txt(htmlSePagaPapel({ frecuencia: 'Mensual' }))).toBe('Se paga El ___ de cada mes');
+    expect(htmlSePagaPapel({ frecuencia: 'Mensual' })).not.toContain('papel__chev');
+    expect(txt(htmlSePagaPapel({ frecuencia: 'Bimestral' }))).toBe('Se paga El ___ cada dos meses');
+    expect(txt(htmlSePagaPapel({ frecuencia: 'Semanal' }))).toBe('Se paga Cada semana');
+    expect(txt(htmlSePagaPapel({ frecuencia: 'Única vez', proximo: '2027-01-10', hoyIso: '2026-12-01' }))).toBe('Se paga El 10 ene');
   });
 
   it('DEU.2 (ADR 208 D4 y D7): el renglón de cómo se paga, con lo que falta punteado', () => {

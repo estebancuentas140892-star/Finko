@@ -12,6 +12,18 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(fijos): GAS.20b, el gasto fijo en papel y teclado · 2026-12-01
+
+[ADR 209](DECISIONS/209-un-papel-para-cada-operacion.md) D4 y D7. Ficha nueva: [`contexto/papel.md`](contexto/papel.md). SW v876.
+
+- **El papel del fijo** (`_htmlPapelFijo`, lo pinta `_pintarPapelFijo`): "Pagas $85.000 cada mes", qué es (la empresa con su categoría debajo, o la categoría) con su teja, y "Se paga / El 15 de cada mes / El próximo, el 15 de diciembre". Sin pasos ni Revisar: el papel completo es el resumen, con débito automático, número de contrato y nota al final.
+- **¿Qué pagas?**: las cuatro familias aplanadas en dos columnas (escritorio no cambia); el nombre baja a dos renglones equilibrados antes que cortarse.
+- **La teja ancha** (`ui/tejas.js`, `[data-tejas-ancha]`): la teja cuya palabra más larga no cabe a media fila toma la fila entera.
+- **La empresa** solo si es un servicio, con "¿Qué empresa es?", logos de 44 en cuatro columnas y "No está aquí" como una teja más.
+- **¿Cada cuánto y qué día?** en una pregunta: el riel (Mensual, Quincenal, Anual, Otra) y los días; tocar el día sigue. El primer pago es parte de la pregunta solo con "Una sola vez" o "Todos los días"; para lo demás va en "Agrega si quieres" (ADR 187 D4 sigue en pie). Sin el aviso del calendario.
+- **El motor** pregunta lo que no tiene respuesta (no solo lo que tiene un `required` vacío) y avisa al dominio al cambiar de pregunta (`preguntas:ir`); lo opcional del papel dice su título ("Número de contrato").
+- Pruebas: unitarias del papel del fijo (`htmlSePagaPapel`, la cifra con "cada mes", el formulario sin pasos); E2E del fijo en papel reescritas en `movil-mv2.test.js` (cuánto, qué pagas, la empresa, cada cuánto; Streaming sin empresa; crear categoría), `a11y-gastos.test.js`, `opciones-una-linea.test.js`, `smoke.test.js` y GAS.12d en `gastos-pestanas.test.js`. Unitarias 6600/6600 (2 saltadas por la fecha), E2E 671/671 con `--workers=2`, 5 saltadas por la fecha.
+
 ### feat(gastos): GAS.20a, el papel crece y se recoge · 2026-12-01
 
 [ADR 209](DECISIONS/209-un-papel-para-cada-operacion.md) D2, D3 y D8, página "Propuesta 3: toda la sección Gastos" del lienzo "Finko · Formularios de deuda"; cambia el D4 del [ADR 208](DECISIONS/208-papel-y-teclado.md). Fichas: [`contexto/captura.md`](contexto/captura.md) y [`contexto/deudas.md`](contexto/deudas.md). SW v875.

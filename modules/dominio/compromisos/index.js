@@ -31,7 +31,7 @@ import { asignarSplitsPorItem } from '../../infra/distribuir-pago.js';
 import { gastoDePagoCompromiso, bajarSaldoDeuda, fechaPagoDelMes, aplicarPagosCompromisos, gmfDeRetiro, anotarPagadoPorFuera } from '../../infra/pago-compromiso.js';
 import { vencimientosSinPagar, ocurrenciasEnRango } from '../../infra/vencimientos.js';
 import { wireIconoPicker } from '../../infra/icon-picker.js';
-import { resolverMarca, marcaEnCategoriaAgenda, marcaPorId } from '../../infra/marcas.js';
+import { resolverMarca, marcaEnCategoriaAgenda, marcaPorId, tejaMarca } from '../../infra/marcas.js';
 import { renderBannerProposito } from '../../ui/proposito.js';
 import { prefijoMesBloque } from '../../infra/mes-bloque.js';
 import { esCategoriaAgenda, datoPagoDeFijo, DATO_PAGO_FIJO_OTROS } from '../../core/constants.js';
@@ -50,6 +50,7 @@ import {
   htmlTejaPapelDeuda,
   htmlCifraPapel,
   htmlPagoPapel,
+  htmlSePagaPapel,
   renderFormAbono,
   renderFormAvance,
   renderFormGastoFijo,
@@ -1011,6 +1012,7 @@ function _inyectarFormGastoFijo(compromiso = null) {
   }
   _actualizarBannerGastoFijo(form);
   _pintarContextoGastoFijo(form);
+  _pintarPapelFijo(form);
   // FORM.1c: la categoría son chips-radio; un listener delegado de `change`
   // en el form cubre cualquiera de ellos (mismo patrón de Gastos/Deuda,
   // ADR 042). El banner se recalcula con cualquier `input` del form (tipeo
@@ -1067,16 +1069,23 @@ function _inyectarFormGastoFijo(compromiso = null) {
     }
     _syncCuandoGastoFijo(form);
     _pintarContextoGastoFijo(form);
+    _pintarPapelFijo(form);
+    // GAS.20b (ADR 209 D7): en el papel, la fecha de "Una sola vez" es elegir.
+    if (e.target.name === 'fechaInicio' && form.querySelector('[name="frecuencia"]')?.value === 'Única vez') {
+      e.target.dispatchEvent(new CustomEvent('preguntas:elegido', { bubbles: true }));
+    }
   });
   form.addEventListener('input', (e) => {
     _actualizarBannerGastoFijo(form);
     if (e.target.name === 'categoriaNuevaNombre' || e.target.name === 'nombreServicio') _rotularQueEsGastoFijo(form);
     if (e.target.name === 'nombreServicio') _pintarTejaSinEmpresa(form);
     _pintarContextoGastoFijo(form);
+    _pintarPapelFijo(form);
   });
   wireIconoPicker(form.querySelector('[data-icono-picker="gfijo-categoria-nueva-icono"]'), {
-    onSeleccionar: () => { _rotularQueEsGastoFijo(form); _pintarContextoGastoFijo(form); },
+    onSeleccionar: () => { _rotularQueEsGastoFijo(form); _pintarContextoGastoFijo(form); _pintarPapelFijo(form); },
   });
+  form.addEventListener('preguntas:ir', () => _pintarPapelFijo(form));
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -1191,6 +1200,78 @@ function _syncCuandoGastoFijo(form) {
   }
   const rotulo = document.getElementById('gfijo-fecha-inicio-finko')?.querySelector('.campo-finko__k');
   if (rotulo) rotulo.textContent = frecuencia === 'Única vez' ? 'Fecha del pago' : 'Primer pago';
+  // GAS.20b (ADR 209 D7): en el papel, "Cada cuánto y qué día" solo pide la
+  // fecha de lo que se paga una vez o todos los días; para lo demás, el
+  // primer pago (ADR 187 D4) pasa a "Agrega si quieres". Se muda el mismo
+  // nodo: la fecha elegida no se pierde.
+  const bloqueInicio = form.querySelector('#gfijo-inicio');
+  const ranura = form.querySelector('#gfijo-ranura-inicio');
+  if (bloqueInicio && ranura && 'papel' in form.dataset && (window.matchMedia?.('(max-width: 1023px)').matches ?? false)) {
+    const enLaPregunta = frecuencia === 'Única vez' || frecuencia === 'Diario';
+    const destino = enLaPregunta ? form.querySelector('#gfijo-cuando') : ranura;
+    if (bloqueInicio.parentElement !== destino) {
+      if (enLaPregunta) destino.querySelector('.aviso-cal')?.before(bloqueInicio);
+      else destino.appendChild(bloqueInicio);
+    }
+    ranura.hidden = enLaPregunta;
+  }
+}
+
+/**
+ * GAS.20b (ADR 209 D7): el papel del gasto fijo (`_htmlPapelFijo`). La cifra
+ * con "cada mes" en cuanto se pregunta cuándo; qué es: con una categoría de
+ * empresas, la empresa ("EPM", o "Empresa ......" mientras se elige) y la
+ * categoría debajo; sin empresas, la categoría; la teja, el logo, las
+ * iniciales del nombre escrito o el ícono de la categoría; y "Se paga" con
+ * el próximo pago. El armazón (`ui/preguntas.js`) decide qué se ve.
+ * @param {HTMLFormElement} form
+ */
+function _pintarPapelFijo(form) {
+  if (!form.querySelector('[data-papel-hoja]')) return;
+  const renglon = (sel, html, nombre) => {
+    const el = form.querySelector(sel);
+    if (!el) return;
+    if (el.innerHTML !== html) el.innerHTML = html;
+    if (nombre) el.setAttribute('aria-label', nombre);
+  };
+  const dicho = (k, v) => (v ? `${k}: ${v}. Cambiar` : `${k}: sin responder`);
+  const monto = desdeMiles(form.querySelector('[name="monto"]')?.value ?? '') ?? 0;
+  const frec = form.querySelector('[name="frecuencia"]')?.value || 'Mensual';
+  const dia = Number(form.querySelector('[name="diaPago"]')?.value) || 0;
+  const actual = form.dataset.preguntaActual ?? '';
+  const sufijo = dia > 0 || actual === 'cuando' || actual === 'resumen' ? textoFrecuenciaGastoFijo(frec).toLowerCase() : '';
+  renglon('#gfijo-papel-monto', htmlCifraPapel('Pagas', monto, { caret: 'monto', sufijo }), dicho('Pagas', monto > 0 ? `${f(monto)} ${sufijo}`.trim() : ''));
+  const elegida = _categoriaElegidaGastoFijo(form);
+  const conEmpresa = form.querySelector('#gfijo-empresa')?.hidden === false;
+  const servicio = form.querySelector('#gfijo-sin-empresa:not([hidden]) [name="nombreServicio"]')?.value.trim() ?? '';
+  const n = form.querySelector('#gfijo-papel-que');
+  const s = form.querySelector('#gfijo-papel-cat');
+  if (n && s) {
+    if (conEmpresa) {
+      const empresa = elegida?.marca?.nombre || servicio;
+      n.dataset.papelDe = 'empresa';
+      n.dataset.preguntasIr = 'empresa';
+      n.dataset.papelFalta = 'la empresa';
+      renglon('#gfijo-papel-que', htmlRenglonPapel('Empresa', empresa), dicho('Empresa', empresa));
+      s.dataset.papelDe = 'que nueva';
+      s.dataset.papelFalta = 'qué es';
+      renglon('#gfijo-papel-cat', htmlRenglonPapel('Qué pagas', elegida?.categoria ?? ''), dicho('Qué pagas', elegida?.categoria ?? ''));
+    } else {
+      n.dataset.papelDe = 'que nueva';
+      n.dataset.preguntasIr = 'que';
+      n.dataset.papelFalta = 'qué es';
+      renglon('#gfijo-papel-que', htmlRenglonPapel('Qué pagas', elegida?.categoria ?? ''), dicho('Qué pagas', elegida?.categoria ?? ''));
+      delete s.dataset.papelDe;
+      s.hidden = true;
+    }
+  }
+  const teja = !elegida ? ''
+    : elegida.marca ? tejaMarca(elegida.marca)
+      : servicio ? `<span class="gfijo-servicio__iniciales" data-familia="${_esc(elegida.familia)}">${_esc(_inicialesServicio(servicio))}</span>`
+        : `<span class="familia-ico" data-familia="${_esc(elegida.familia)}"><svg class="icon" aria-hidden="true"><use href="#${_esc(elegida.simbolo)}"/></svg></span>`;
+  renglon('#gfijo-papel-teja', teja ? `<span class="papel__teja">${teja}</span>` : '');
+  const sePaga = textoSePagaFijo(frec, dia, _proximoPagoGastoFijo(form));
+  renglon('#gfijo-papel-cuando', htmlSePagaPapel({ frecuencia: frec, dia, proximo: _proximoPagoGastoFijo(form) }), dicho('Se paga', sePaga.valor));
 }
 
 /**

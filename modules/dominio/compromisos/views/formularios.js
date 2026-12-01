@@ -200,9 +200,9 @@ const _GRUPO_MARCAS = {
 };
 
 const _PREGUNTA_PLATAFORMA = {
-  'Servicios públicos': '¿Con qué empresa?',
-  'Internet y TV':      '¿Con qué empresa?',
-  'Celular':            '¿Con qué empresa?',
+  'Servicios públicos': '¿Qué empresa es?',
+  'Internet y TV':      '¿Qué empresa es?',
+  'Celular':            '¿Qué empresa es?',
   'Streaming':          '¿Cuál plataforma?',
   'Suscripciones':      '¿Cuál servicio?',
   'Seguros':            '¿Con qué aseguradora?',
@@ -397,6 +397,37 @@ export function htmlContextoGastoFijo(forma, { monto, categoria = '', familia = 
 }
 
 /**
+ * GAS.20b (ADR 209 D7): el papel del gasto fijo (oculto: en el teléfono lo
+ * arma `ui/preguntas.js`; escritorio no lo usa). La cifra ("Pagas ... cada
+ * mes"), qué es (la empresa con su categoría debajo, o la categoría) y "Se
+ * paga". `_pintarPapelFijo` (index.js) escribe cada renglón y decide si el
+ * primero dice la empresa o la categoría.
+ * @returns {string} HTML.
+ */
+function _htmlPapelFijo() {
+  const corte = (clase) => `<div class="papel__corte papel__corte--${clase}" aria-hidden="true"></div>`;
+  return `
+      <div class="papel" data-papel-hoja hidden>
+        <div class="papel__hoja">
+        ${htmlFacturaSello('Gasto fijo')}
+        ${corte('puntos')}
+        <button type="button" class="papel__l papel__cifra" id="gfijo-papel-monto" data-preguntas-ir="monto" data-papel-de="monto" data-papel-falta="cuánto pagas" data-papel-cifra></button>
+        ${corte('guiones')}
+        <div class="papel__quien">
+          <span class="papel__teja-caja" id="gfijo-papel-teja" aria-hidden="true" data-papel-tira-teja></span>
+          <div class="papel__quien-txt">
+            <button type="button" class="papel__l papel__l--n" id="gfijo-papel-que" data-preguntas-ir="que" data-papel-de="que nueva" data-papel-falta="qué es" data-papel-tira-t></button>
+            <button type="button" class="papel__l papel__l--s" id="gfijo-papel-cat" data-preguntas-ir="que" hidden></button>
+          </div>
+        </div>
+        ${corte('guiones')}
+        <button type="button" class="papel__l papel__fila" id="gfijo-papel-cuando" data-preguntas-ir="cuando" data-papel-de="cuando" data-papel-falta="cuándo se paga"></button>
+        <div class="papel__extra" data-papel-extra></div>
+        </div>
+      </div>`;
+}
+
+/**
  * Devuelve el HTML del formulario de gasto fijo.
  *
  * Orden (REV.2b, ADR 141, que ajusta el ADR 042 D5): "¿Cuánto pagas?" (el
@@ -438,6 +469,12 @@ export function htmlContextoGastoFijo(forma, { monto, categoria = '', familia = 
  * al día (o sigue, si ya está). Solo "Otra" frecuencia (`data-no-avanza`) se
  * queda, porque pide el desplegable; elegir en él también sigue.
  *
+ * GAS.20b ([ADR 209](../../../../docs/DECISIONS/209-un-papel-para-cada-operacion.md)
+ * D7): en el teléfono, papel y teclado (`data-papel`, `_htmlPapelFijo`): sin
+ * pasos ni Revisar. Cuánto, qué pagas (las categorías en dos columnas, la
+ * teja ancha toma la fila), la empresa solo si es un servicio, y cada cuánto
+ * con qué día en una sola pregunta; lo opcional al final del papel.
+ *
  * @param {{ categoriaActual?: string }} [opciones]
  * @returns {string}
  */
@@ -461,8 +498,10 @@ export function renderFormGastoFijo({ categoriaActual = '' } = {}) {
             ${_esc(etiqueta)}${valor === FRECUENCIA_OTRA_FIJO ? '<svg class="icon chip-fecha__chev" aria-hidden="true"><use href="#i-chevron-down"/></svg>' : ''}
           </label>`;
   // GAS.10f (ADR 185 D7): "Otra" despliega cuatro chips en el teléfono.
+  // GAS.20b (ADR 209 D7): elegir es seguir cuando la pregunta queda
+  // respondida; "Una sola vez" espera su fecha.
   const chipsOtra = FRECUENCIAS_OTRA_FIJO.map(([valor, etiqueta]) => `
-              <label class="chip-fecha">
+              <label class="chip-fecha"${valor === 'Única vez' ? ' data-no-avanza' : ''}>
                 <input type="radio" name="frecuenciaOtra" class="chip-cat__radio" value="${_esc(valor)}" />
                 ${_esc(etiqueta)}
               </label>`).join('');
@@ -480,15 +519,16 @@ export function renderFormGastoFijo({ categoriaActual = '' } = {}) {
   const icono = (simbolo) => `<span hidden data-resumen-icono><svg class="icon" aria-hidden="true"><use href="#${simbolo}"/></svg></span>`;
 
   return `
-    <form id="form-gasto-fijo" novalidate data-preguntas="Nuevo gasto fijo" data-pasos="Monto|Qué es|Cuándo|Revisar" data-pasos-elegido="actual"
+    <form id="form-gasto-fijo" novalidate data-preguntas="Nuevo gasto fijo" data-papel data-papel-color="indigo"
           data-resumen-titulo="Así queda tu gasto fijo" data-resumen-agregar="También puedes hacerlo después."
-          data-factura-titulo="Nuevo gasto fijo" data-resumen-opcionales="Débito automático|Para pagar|Nota" data-resumen-opcionales-dos>
+          data-factura-titulo="Nuevo gasto fijo" data-resumen-opcionales="Débito automático|Para pagar|Nota|Primer pago" data-resumen-opcionales-dos>
       <input type="hidden" name="tipo" value="fijo" />
       <div hidden data-factura-quien id="gfijo-factura-quien"></div>
+      ${_htmlPapelFijo()}
 
       <div class="monto-hero" data-pregunta="¿Cuánto pagas?" data-pregunta-id="monto" data-paso="Monto"
            data-resumen="cada mes" data-resumen-orden="2"
-           data-falta="Escribe cuánto pagas. Por ejemplo: 1.200.000" data-cifra>
+           data-falta="Escribe cuánto pagas. Por ejemplo: 1.200.000">
         <span hidden data-resumen-icono><span class="recibo__signo-ico">$</span></span>
         <span hidden data-etapa-valor id="gfijo-etapa-monto"></span>
         <label class="monto-hero__label" for="gfijo-monto">¿Cuánto pagas?</label>
@@ -499,14 +539,14 @@ export function renderFormGastoFijo({ categoriaActual = '' } = {}) {
         </div>
       </div>
 
-      <div data-pregunta="¿Qué es?" data-pregunta-id="que" data-paso="Qué es" data-resumen="" data-resumen-orden="1"
+      <div data-pregunta="¿Qué pagas?" data-pregunta-id="que" data-paso="Qué es" data-resumen="" data-resumen-orden="1"
            data-falta="Elige qué es: toca una de las categorías.">
         <span hidden data-contexto id="gfijo-ctx-que"></span>
         <span hidden data-resumen-icono id="gfijo-resumen-que-icono"></span>
         <span hidden data-etapa-valor id="gfijo-etapa-que"></span>
         <div class="form-group">
           <span class="label" id="gfijo-categoria-label">¿Qué es?</span>
-          <div class="familias-cat">${familias}
+          <div class="familias-cat" data-tejas-ancha=".chip-cat">${familias}
           </div>
           <span hidden data-resumen-valor id="gfijo-resumen-que"></span>
           <span hidden data-resumen-sub id="gfijo-resumen-que-sub"></span>
@@ -550,8 +590,8 @@ export function renderFormGastoFijo({ categoriaActual = '' } = {}) {
         <p class="form-hint">La encontrarás en «Tus categorías» al registrar otro gasto fijo.</p>
       </div>
 
-      <div id="gfijo-cuando" data-pregunta="¿Cuándo lo pagas?" data-pregunta-id="cuando" data-paso="Cuándo" data-resumen-orden="3"
-           data-falta="Toca el día de pago." data-no-avanza data-seguir="Continuar">
+      <div id="gfijo-cuando" data-pregunta="¿Cada cuánto y qué día?" data-pregunta-id="cuando" data-paso="Cuándo" data-resumen-orden="3"
+           data-falta="Toca el día de pago.">
         <span hidden data-contexto id="gfijo-ctx-cuando"></span>
         <span hidden data-etapa-valor id="gfijo-etapa-cuando"></span>
         <div class="form-group">
@@ -611,6 +651,7 @@ export function renderFormGastoFijo({ categoriaActual = '' } = {}) {
         </button>
         <div class="form-disclosure__panel" id="gfijo-mas-panel" hidden>
           <div id="gfijo-ranura-nota" data-opcional="Nota" hidden></div>
+          <div id="gfijo-ranura-inicio" data-opcional="Primer pago" data-titulo-opcional="¿Desde cuándo lo pagas?" hidden></div>
           ${htmlCamposPago('gfijo')}
           ${debito ? `<div id="gfijo-ranura-debito" data-opcional="Débito automático">${debito}</div>` : ''}
         </div>
@@ -618,7 +659,7 @@ export function renderFormGastoFijo({ categoriaActual = '' } = {}) {
 
       <div class="modal__footer modal__footer--principal">
         <button type="button" class="btn btn-ghost" data-action="modal-close">Cancelar</button>
-        <button type="submit" class="btn btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Guardar gasto fijo</button>
+        <button type="submit" class="btn btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>Guardar gasto fijo</button>
       </div>
     </form>`;
 }
@@ -974,16 +1015,46 @@ export function htmlTejaPapelDeuda({ tipo, entidad = '', nombre = '' }) {
 /**
  * La cifra del papel ("DEBES HOY", "LE DEBES"): el monto grande y su lectura
  * en palabras, o el "$" sobre la línea punteada.
+ * GAS.20b (ADR 209 D7): `caret`, la pregunta que lleva el cursor (en el fijo,
+ * "monto"), y `sufijo`, lo que va junto a la cifra ("cada mes").
+ *
  * @param {string} rotulo
  * @param {number} monto
+ * @param {{ caret?: string, sufijo?: string }} [opciones]
  * @returns {string} HTML.
  */
-export function htmlCifraPapel(rotulo, monto) {
+export function htmlCifraPapel(rotulo, monto, { caret = 'saldo', sufijo = '' } = {}) {
   const n = Number(monto) || 0;
   const palabras = montoEnPalabras(n);
-  return `<span class="papel__k-cifra">${_esc(rotulo)}</span>` + (n > 0
-    ? `<span class="papel__monto" data-papel-caret-de="saldo">${_esc(f(n))}</span><span class="papel__lee">${_esc(palabras.charAt(0).toLowerCase() + palabras.slice(1))}</span>`
-    : `<span class="papel__monto papel__monto--vacio" data-papel-caret-de="saldo"><span class="papel__signo">$</span>${_PUNTOS}</span>`);
+  const cifra = n > 0
+    ? `<span class="papel__monto" data-papel-caret-de="${_esc(caret)}">${_esc(f(n))}</span>`
+    : `<span class="papel__monto papel__monto--vacio" data-papel-caret-de="${_esc(caret)}"><span class="papel__signo">$</span>${_PUNTOS}</span>`;
+  const fila = sufijo ? `<span class="papel__monto-fila">${cifra}<span class="papel__sufijo">${_esc(sufijo)}</span></span>` : cifra;
+  return `<span class="papel__k-cifra">${_esc(rotulo)}</span>${fila}`
+    + (n > 0 ? `<span class="papel__lee">${_esc(palabras.charAt(0).toLowerCase() + palabras.slice(1))}</span>` : '');
+}
+
+/**
+ * GAS.20b (ADR 209 D7): "Se paga" en el papel del fijo: "El 15 de cada mes"
+ * y, debajo, "El próximo, el 15 de diciembre". Sin el día todavía, el hueco
+ * punteado en su lugar ("El ...... de cada mes").
+ *
+ * @param {{ frecuencia?: string, dia?: number|string, proximo?: string, hoyIso?: string }} d
+ * @returns {string} HTML.
+ */
+export function htmlSePagaPapel({ frecuencia = 'Mensual', dia = 0, proximo = '', hoyIso = hoy() } = {}) {
+  const frec = frecuencia || 'Mensual';
+  const ico = '<span class="papel__ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-agenda"/></svg></span><span class="papel__barra" aria-hidden="true"></span>';
+  const { valor } = textoSePagaFijo(frec, dia, proximo);
+  let v = valor ? _esc(valor) : '';
+  if (!v) {
+    const frase = frec === 'Mensual' || frec === 'Quincenal' ? 'de cada mes' : (_FRASE_FRECUENCIA[frec] ?? 'de cada mes');
+    v = frec === 'Semanal' ? `Cada ${_HUECO}` : frec === 'Única vez' ? `El ${_HUECO}` : `El ${_HUECO} <span class="papel__nw">${_esc(frase)}</span>`;
+  }
+  const larga = frec !== 'Única vez' && valor ? fechaLargaDeuda(proximo, { hoyIso }) : '';
+  const sub = larga ? `<span class="papel__sub">El próximo, el ${_esc(larga)}</span>` : '';
+  return `${ico}<span class="papel__txt"><span class="papel__k-chico">Se paga</span><span class="papel__v-fila">${v}</span>${sub}</span>`
+    + (valor ? '<svg class="icon papel__chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>' : '');
 }
 
 const _ICONO_FORMA = { cuota: 'i-recurring', fecha: 'i-agenda', cuando: 'i-clock' };

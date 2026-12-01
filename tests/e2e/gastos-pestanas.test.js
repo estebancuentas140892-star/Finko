@@ -562,7 +562,7 @@ test.describe('Cada vencimiento con su pago (GAS.12, ADR 187)', () => {
     expect(estado.gastos).toMatchObject([{ compromisoId: 'dis', fecha: inicioISO, sinEfectoSaldo: true, cuentaId: null }]);
   });
 
-  test('GAS.12d: la fecha del primer pago va en "Cuándo", marca el día y la factura la dice sin una fila más', async ({ page }) => {
+  test('GAS.12d: la fecha del primer pago, en el papel, va en "Agrega si quieres" y marca el día', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
     await page.goto('/#compromisos');
     await page.waitForSelector('#sec-compromisos.active', { timeout: 10_000 });
@@ -573,26 +573,28 @@ test.describe('Cada vencimiento con su pago (GAS.12, ADR 187)', () => {
     await form.locator('[data-preguntas-seguir]').click();
     await form.locator('.chip-cat', { hasText: 'Servicios públicos' }).click();
     await form.locator('[data-pregunta-on] .chip-cat--marca:has(input[value="epm"])').click();
-    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cuándo lo pagas?');
-    await expect(form.locator('#gfijo-inicio .campo-finko')).toHaveText(/Primer pago\s*Elegir fecha/);
+    // GAS.20b (ADR 209 D7): "Cada cuánto y qué día" no pide el primer pago;
+    // con el día, el papel es el resumen y el primer pago se agrega al final.
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cada cuánto y qué día?');
+    await expect(form.locator('#gfijo-inicio')).toBeHidden();
+    await form.locator('[data-pregunta-on] [data-dia="15"]').click();
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+    await expect(form.locator('.papel__mas-t')).toHaveText(['Débito automático', 'Número de contrato', 'Nota', 'Primer pago']);
+    await form.locator('.papel__mas', { hasText: 'Primer pago' }).click();
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Desde cuándo lo pagas?');
+    await expect(form.locator('#gfijo-inicio .campo-finko')).toHaveText(/Primer pago\s*\S{3} \d+ /);
     // Lo que escribe la hoja del calendario de Finko al elegir el día.
     await form.locator('#gfijo-fecha-inicio').evaluate((i, v) => {
       i.value = v;
       i.dispatchEvent(new Event('input', { bubbles: true }));
       i.dispatchEvent(new Event('change', { bubbles: true }));
     }, inicioISO);
-    // GAS.15i (ADR 195 D5 y D6): la fecha marca su día y la fila la dice; la
-    // pantalla pide "Continuar"; la factura dice "Se paga" y el próximo.
+    // La fecha marca su día y vuelve al papel, que la dice con las filas.
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
     await expect(form.locator('[data-dia="15"]:not(.dia--ancho)')).toHaveAttribute('aria-pressed', 'true');
-    await expect(form.locator('#gfijo-inicio .campo-finko')).toHaveText(/Primer pago\s*\S{3} 15 /);
-    await form.locator('[data-preguntas-seguir]').click();
-    await expect(form.locator('[data-preguntas-t]')).toHaveText('Así queda tu gasto fijo');
-    const fecha = form.locator('[data-resumen-filas] .recibo__fila', { hasText: 'Se paga' });
-    await expect(fecha.locator('.recibo__v')).toHaveText('El 15 de cada mes');
-    await expect(fecha.locator('.recibo__s')).toHaveText(/^próximo 15 /);
-    // GAS.13c (ADR 188 D3): el dato de un servicio público es su número de contrato.
-    await expect(form.locator('[data-resumen-notas] .recibo__k')).toHaveText(['Débito automático', 'Número de contrato', 'Nota']);
-    expect(await page.locator('#modal-gasto-fijo .modal__body').evaluate(b => b.scrollHeight - b.clientHeight)).toBeLessThanOrEqual(1);
+    await expect(form.locator('#gfijo-papel-cuando .papel__v-fila')).toHaveText('El 15 de cada mes');
+    await expect(form.locator('#gfijo-papel-cuando .papel__sub')).toHaveText(/^El próximo, el 15 de /);
+    await expect(form.locator('.papel__filas')).toContainText('Primer pago');
     await form.locator('button[type="submit"]').click();
     await expect(page.locator('#modal-gasto-fijo[data-open]')).toHaveCount(0);
     await expect.poll(async () => (await page.evaluate(() => JSON.parse(localStorage.getItem('fk_v1')))).compromisos?.at(-1)?.fechaInicio)

@@ -1,6 +1,6 @@
 # ADR 209 - Un papel para cada operación de Gastos
 
-**Estado:** Aceptada (2026-12-01). Se aplica por rebanadas: GAS.20a (D1, D2, D3, D5 en parte y D8; aplicada el 2026-12-01), GAS.20b (D4 y D7), GAS.20c (D9), GAS.20d (D10 y D11), GAS.20e (D6), GAS.20f (D12) y GAS.20g (D13).
+**Estado:** Aceptada (2026-12-01). Se aplica por rebanadas: GAS.20a (D1, D2, D3, D5 en parte y D8; aplicada el 2026-12-01), GAS.20b (D4 y D7; aplicada el 2026-12-01), GAS.20c (D9), GAS.20d (D10 y D11), GAS.20e (D6), GAS.20f (D12) y GAS.20g (D13).
 **Fecha:** 2026-12-01
 **Autores:** el pedido de Esteban ("aplica los cambios sugeridos en este enlace"), con la página "Propuesta 3: toda la sección Gastos" del lienzo de Claude Design "Finko · Formularios de deuda" (`https://claude.ai/artifact/Mvv32FWcgJQdVPN1FJh2ps`, fuera del repo; la Propuesta 1 fue DEU.1 y la 2, DEU.2); Claude Opus 5.5 (implementación)
 **Relación:** **Extiende** el [ADR 208](208-papel-y-teclado.md) (papel y teclado) de las deudas a los nueve formularios de Gastos y **cambia** su D4 (lo que falta ya no va en renglones punteados: D2). Para esos formularios revisa el [ADR 142](142-formularios-por-tarea.md) D5 (pregunta, progreso y resumen aparte), el [ADR 180](180-la-pantalla-final-de-registro-es-una-factura.md) D4 (sin pantalla de Revisar: el papel completo es el resumen), el [ADR 199](199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md) D6 (la teja ancha: D4) y el [ADR 123](123-la-hoja-de-formulario-completa.md) D1 (con la tira, se desliza la bandeja: D3). No cambian los `validar*` ni los `normalizar*` de ningún dominio, los nombres de los campos (el `FormData` es el mismo), el modelo, los cálculos ni escritorio: sin migración.
@@ -100,6 +100,15 @@ Se escriben con cada rebanada.
 - **La línea "Falta"** une con "y"; si el último ya lleva la suya ("la cuota y su día"), va tras una coma: "Falta cuánto debes, la cuota y su día".
 - **El color de cada operación** es una variable (`--fk-papel-ahora`) que el formulario elige con `data-papel-color`; sin él, frambuesa (la deuda). Tokens nuevos: coral, índigo y girasol con su fondo.
 - **La teja ancha (D4)** llega con el primer formulario que la necesita, el gasto fijo (GAS.20b): las deudas no tienen nombres que la pidan.
+
+**GAS.20b (el gasto fijo):**
+
+- **Las familias se aplanan.** "¿Qué pagas?" son las mismas cuatro familias del formulario (escritorio no cambia), en el teléfono sin sus rótulos y en dos columnas; "Otros" y "Crear categoría" cierran la lista. El nombre de una categoría baja a dos renglones equilibrados antes que cortarse ("Servicios públicos"): cambia la regla de una línea del [ADR 197](197-las-opciones-en-una-linea.md) para el fijo.
+- **La teja ancha se mide.** `ui/tejas.js` compara la palabra más larga de cada nombre con el ancho de su nombre a media fila y marca la que no cabe; a 360 px con la letra al 115 %, "Crear categoría" toma la fila.
+- **Elegir es seguir, también en cada cuánto.** Tocar el día sigue; cambiar de cada cuánto sigue solo si el día ya está (como el GF.3); "Otra" y "Una sola vez" esperan lo suyo. El primer pago (ADR 187 D4) solo es parte de la pregunta con "Una sola vez" y "Todos los días"; para lo demás pasa a "Agrega si quieres" (el lienzo no lo dibuja, pero quitarlo borraba una función). El aviso del calendario no va: el papel ya dice "Se paga".
+- **"¿Qué empresa es?"** en servicios públicos, internet y celular (el lienzo); las plataformas y las aseguradoras conservan su pregunta. "No está aquí" es una teja más, con el lápiz.
+- **El primer renglón cambia** según la categoría: con empresas, la empresa ("Empresa ......" mientras se elige) y la categoría debajo; sin ellas, la categoría. El dominio repinta su papel al cambiar de pregunta (`preguntas:ir`), para "cada mes" junto a la cifra en cuanto se pregunta cuándo.
+- **Las iniciales en el papel** (un servicio sin empresa) van con la tinta del papel: en el tema oscuro el tono de la familia no contrastaba sobre crema.
 
 ## Consecuencias
 

@@ -26,7 +26,7 @@ El detalle completo de las tres rebanadas (plan por pasos, tabla de prioridad de
 - Depende de : nada
 - Modelo     : capacidad alta, esfuerzo alto
 
-Rebanadas que faltan: **GAS.20b** gasto fijo, con la teja ancha (D4 y D7); **GAS.20c** abonar a una deuda (D9); **GAS.20d** nuevo límite y gastos hormiga (D10 y D11); **GAS.20e** nuevo gasto (D6); **GAS.20f** pagar un fijo y pagar varios (D12); **GAS.20g** las fichas (D13).
+Rebanadas que faltan: **GAS.20c** abonar a una deuda (D9); **GAS.20d** nuevo límite y gastos hormiga (D10 y D11); **GAS.20e** nuevo gasto (D6); **GAS.20f** pagar un fijo y pagar varios (D12); **GAS.20g** las fichas (D13).
 
 ### GAS.15 - Las pantallas del lienzo "Gastos · Rediseño integral"
 - Prioridad  : alta

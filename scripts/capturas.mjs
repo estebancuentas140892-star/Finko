@@ -143,11 +143,11 @@ const PANTALLAS = [
         seguir: (form) => cambiaLaPregunta(form, () => form.locator('[data-pregunta-on] .chip-cat--marca:has(input[value="epm"])').click()),
       },
       {
-        paso: '3-cuando', titulo: 'Cuándo',
-        preparar: (form) => form.locator('[data-pregunta-on] [data-dia="15"]').click(),
-        seguir: (form) => seguirPregunta(form),
+        // GAS.20b (ADR 209 D7): cada cuánto y qué día; tocar el día sigue.
+        paso: '3-cuando', titulo: 'Cada cuánto y qué día',
+        seguir: (form) => cambiaLaPregunta(form, () => form.locator('[data-pregunta-on] [data-dia="15"]').click()),
       },
-      { paso: '4-revisar', titulo: 'Revisar' },
+      { paso: '4-papel', titulo: 'Listo para guardar' },
     ],
   },
   {

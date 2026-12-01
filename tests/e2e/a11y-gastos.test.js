@@ -97,11 +97,12 @@ for (const tema of ['dark', 'light']) {
       await f.locator('[data-preguntas-seguir]').click();
       await f.locator('#gfijo-cuando .chip-fecha', { hasText: 'Otra' }).click();
       await f.locator('#gfijo-frecuencia-otra .chip-fecha', { hasText: 'Cada semana' }).click();
-      await f.locator('.gfijo-semana__dia').nth(2).click();
       await revisar(page, 'cuándo', malos);
-      await f.locator('[data-preguntas-seguir]').click();
-      await expect(f.locator('[data-preguntas-t]')).toHaveText('Así queda tu gasto fijo');
-      await revisar(page, 'factura', malos);
+      // GAS.20b (ADR 209 D7): elegir el día de la semana sigue; con todo
+      // respondido, el papel es el resumen.
+      await f.locator('.gfijo-semana__dia').nth(2).click();
+      await expect(f).toHaveAttribute('data-pregunta-actual', 'resumen');
+      await revisar(page, 'papel', malos);
       expect(malos, malos.join('\n')).toEqual([]);
     });
 

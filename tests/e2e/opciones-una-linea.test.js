@@ -53,7 +53,7 @@ for (const ancho of [360, 393]) {
       });
     });
 
-    test('el gasto fijo: "¿Qué es?" en una línea por opción; "Cuándo" y la factura sin salirse', async ({ page }) => {
+    test('el gasto fijo: "¿Qué pagas?", "Cada cuánto" y el papel sin salirse ni partir palabras', async ({ page }) => {
       await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
       await page.goto('/#fijos');
       await page.waitForSelector('#sec-compromisos.active', { timeout: 10_000 });
@@ -64,15 +64,15 @@ for (const ancho of [360, 393]) {
       const que = '#form-gasto-fijo [data-pregunta-on] .chip-cat';
       await expect(form.locator('[data-pregunta-on] .chip-cat', { hasText: 'Administración' })).toBeVisible();
       expect(await page.evaluate(problemas, que)).toEqual([]);
-      expect(new Set(await page.evaluate(lineasDe, [que, '.chip-cat__label']))).toEqual(new Set([1]));
+      // GAS.20b (ADR 209 D4): el nombre baja a dos renglones antes que cortarse.
+      expect(Math.max(...await page.evaluate(lineasDe, [que, '.chip-cat__label']))).toBeLessThanOrEqual(2);
       await form.locator('.chip-cat', { hasText: 'Servicios públicos' }).click();
       expect(await page.evaluate(problemas, '#form-gasto-fijo [data-plataforma-grupo]:not([hidden]) .chip-cat')).toEqual([]);
       await form.locator('[data-pregunta-on] .chip-cat--marca:has(input[value="epm"])').click();
       expect(await page.evaluate(problemas, '#gfijo-cuando :is(.chip-fecha, .dia, .campo-finko)')).toEqual([]);
       await form.locator('[data-dia="15"]').click();
-      await form.locator('[data-preguntas-seguir]').click();
-      await expect(form.locator('[data-preguntas-t]')).toHaveText('Así queda tu gasto fijo');
-      expect(await page.evaluate(problemas, '#form-gasto-fijo [data-preguntas-resumen] :is(.factura__quien, .recibo__fila)')).toEqual([]);
+      await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+      expect(await page.evaluate(problemas, '#form-gasto-fijo .papel :is(.papel__l, .papel__mas)')).toEqual([]);
     });
 
     test('el gasto y el límite: la categoría en una línea por opción', async ({ page }) => {

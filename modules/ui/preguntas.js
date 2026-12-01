@@ -392,7 +392,9 @@ export function montarPreguntas(form, overlay, { reabierta }) {
         const delGrupo = lista.slice(i + 1).find(b => grupoPapel.includes(idDe(b)));
         if (delGrupo) return idDe(delGrupo);
       }
-      const pendiente = (b) => b !== bloque && falta(b);
+      // GAS.20b: lo que falta es lo que no tiene respuesta (la empresa del
+      // fijo no tiene campo obligatorio y también se pregunta).
+      const pendiente = (b) => b !== bloque && !respondido(b);
       const sig = lista.slice(i + 1).find(pendiente) ?? lista.slice(0, Math.max(i, 0)).find(pendiente);
       return sig ? idDe(sig) : 'resumen';
     }
@@ -672,7 +674,8 @@ export function montarPreguntas(form, overlay, { reabierta }) {
       return `<button type="button" class="papel__l papel__fila${id === actual ? ' papel__l--on' : ''}" data-preguntas-ir="${_esc(id)}" aria-label="${_esc(`${rotulo}: ${valor}. Cambiar`)}"><span class="papel__ico" aria-hidden="true">${ico(b, rotulo)}</span><span class="papel__barra" aria-hidden="true"></span><span class="papel__txt"><span class="papel__k-chico">${_esc(rotulo)}</span><span class="papel__v-fila">${_esc(valor)}</span></span><svg class="icon papel__chev" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>`;
     });
     const mas = sin.map(({ b }) => {
-      const rotulo = b.dataset.opcional;
+      // GAS.20b: el dato para pagar del fijo dice el suyo ("Número de contrato").
+      const rotulo = b.dataset.resumen || b.dataset.opcional;
       const id = idDe(b);
       const sugerida = 'papelSugerida' in b.dataset;
       return `<button type="button" class="papel__mas${id === actual ? ' papel__mas--on' : ''}" data-preguntas-ir="${_esc(id)}" aria-label="${_esc(`Agregar ${rotulo.toLowerCase()}${sugerida ? ', sugerida' : ''}`)}"><span class="papel__mas-ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="papel__mas-t">${_esc(rotulo)}</span>${sugerida ? '<span class="papel__sugerida" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Sugerida</span>' : ''}</button>`;
@@ -740,6 +743,9 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     }
     actual = id;
     form.dataset.preguntaActual = id;
+    // GAS.20b: el dominio que pinta su papel según la pregunta ("cada mes"
+    // en cuanto se pregunta cuándo) lo hace antes que el armazón.
+    if (papel) form.dispatchEvent(new CustomEvent('preguntas:ir', { detail: { id } }));
     const t = cabTxt.querySelector('[data-preguntas-t]');
     const s = cabTxt.querySelector('[data-preguntas-s]');
     const n = cabTxt.querySelector('[data-preguntas-n]');
