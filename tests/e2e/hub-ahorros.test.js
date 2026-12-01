@@ -291,7 +291,8 @@ test.describe('Ahorro en el teléfono (AH.7a, ADR 125)', () => {
         { id: 'p1', categoria: 'Restaurantes', montoMensual: 350_000, activo: true },
       ],
       gastos: [
-        { id: 'g1', monto: 412_000, fecha: `${new Date().toISOString().slice(0, 7)}-04`, categoria: 'Restaurantes' },
+        // El mes local: en UTC, las últimas horas del mes ya son el siguiente.
+        { id: 'g1', monto: 412_000, fecha: `${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, '0')}-04`, categoria: 'Restaurantes' },
       ],
     });
     await page.goto('/#gast');

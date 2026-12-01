@@ -44,10 +44,12 @@ import {
   renderFormDeuda,
   ENTIDADES_DEUDA,
   nombreDeudaEntidad,
-  htmlFacturaQuienDeuda,
-  inicialesNombre,
+  etiquetaCategoriaDeuda,
   fechaLargaDeuda,
-  htmlConfirmaPagoDeuda,
+  htmlRenglonPapel,
+  htmlTejaPapelDeuda,
+  htmlCifraPapel,
+  htmlPagoPapel,
   renderFormAbono,
   renderFormAvance,
   renderFormGastoFijo,
@@ -524,76 +526,65 @@ function _editarCompromiso(el) {
 }
 
 /**
- * GAS.15b (ADR 191) y DEU.1 (ADR 207): lo que el formulario de deuda mantiene
- * al día mientras se responde. Con una entidad: el nombre sale del tipo de
- * crédito y la entidad ("Libre inversión Davivienda") mientras no se haya
- * escrito otro; escribir en "Otra" la elige; las ayudas de Cuánto y Cuota
- * nombran la entidad, y una línea confirma la cuota y el día. Con una
- * persona: sus iniciales, la pregunta de Cuánto con su nombre, "Cómo pagas"
- * (abre lo de la forma elegida y escribe la cuota, el día o la fecha de
- * siempre) con su línea, "Te cobra interés" y la fecha del préstamo. En los
- * dos, lo elegido de cada paso y la cabecera de la factura.
+ * GAS.15b (ADR 191), DEU.1 (ADR 207) y DEU.2 (ADR 208): lo que el formulario
+ * de deuda mantiene al día mientras se responde. El papel (`_htmlPapelDeuda`)
+ * escribe cada renglón: la teja, quién, qué es, la cifra y cómo se paga.
+ * Con una entidad: "Otra" pregunta cuál y el nombre de la deuda sale del
+ * tipo de crédito y la entidad ("Libre inversión Davivienda") mientras no se
+ * haya escrito otro. Con una persona: lo que pide la forma de pagar elegida
+ * (la cuota y su día, o la fecha), con los campos de siempre, "Te cobra
+ * interés" y la fecha del préstamo.
  * @param {HTMLElement} body - contenedor del form ya inyectado.
  */
 function _wireDeudaLienzo(body) {
   const form = body.querySelector('#form-compromiso');
   if (!form) return;
   const tipo = form.querySelector('input[name="tipo"]')?.value;
-  const quien = form.querySelector('#comp-factura-quien');
-  const saldo = form.querySelector('#grupo-comp-saldo');
+  const saldo = form.querySelector('#comp-saldo');
+  const cuota = form.querySelector('#comp-cuota');
+  const dia = form.querySelector('#comp-dia');
   const decir = (sel, t) => { const el = form.querySelector(sel); if (el) el.textContent = t; };
   const marcada = (name) => form.querySelector(`input[name="${name}"]:checked`)?.value ?? '';
-  const diaTxt = (d) => (d >= 31 ? 'el último día de cada mes' : `el ${d} de cada mes`);
-  const confirmar = (sel, html) => {
-    const p = form.querySelector(sel);
-    if (!p) return;
-    p.querySelector('[data-confirma-txt]').innerHTML = html;
-    p.hidden = !html;
+  // Un renglón del papel: su contenido (sin volver a pintarlo si no cambió)
+  // y el nombre que lo dice para quien no lo ve.
+  const renglon = (sel, html, nombre) => {
+    const el = form.querySelector(sel);
+    if (!el) return;
+    if (el.innerHTML !== html) el.innerHTML = html;
+    if (nombre) el.setAttribute('aria-label', nombre);
   };
+  const dicho = (k, v) => (v ? `${k}: ${v}. Cambiar` : `${k}: sin responder`);
+  const pintarCifra = (k) => {
+    const n = desdeMiles(saldo?.value) ?? 0;
+    renglon('#comp-papel-saldo', htmlCifraPapel(k, n), dicho(k, n > 0 ? f(n) : ''));
+  };
+  const diaTxt = (d) => (d >= 31 ? 'el último día de cada mes' : `el ${d} de cada mes`);
 
   if (tipo === 'deuda-entidad') {
     const desc = form.querySelector('#comp-descripcion');
     const otra = form.querySelector('#comp-entidad-otra');
-    const otraRadio = form.querySelector('#comp-entidad-otra-radio');
-    const otraTeja = form.querySelector('#comp-entidad-otra-teja');
-    const masTeja = otraTeja?.innerHTML ?? '';
-    const bloqueCuota = form.querySelector('#grupo-comp-cuota');
-    const cuota = form.querySelector('#comp-cuota');
-    const dia = form.querySelector('#comp-dia');
-    // DEU.1a (ADR 207 D3): escribir en "Otra" la elige; borrarla la suelta.
-    otra?.addEventListener('input', () => {
-      const lleno = Boolean(otra.value.trim());
-      if (lleno === Boolean(otraRadio?.checked) || !otraRadio) return;
-      if (lleno) form.querySelectorAll('input[name="entidad"]').forEach(r => { r.checked = r === otraRadio; });
-      else otraRadio.checked = false;
-      otraRadio.dispatchEvent(new Event('change', { bubbles: true }));
-    });
-    otraRadio?.addEventListener('change', () => { if (otraRadio.checked && !otra?.value.trim()) otra?.focus(); });
+    const bloqueOtra = form.querySelector('#grupo-comp-entidad-otra');
     const pintar = (e) => {
       const cat = marcada('categoria');
       const ent = marcada('entidad');
       const esOtra = ent === 'otra';
+      // DEU.2 (ADR 208 D3): "Otra" pregunta cuál.
+      if (bloqueOtra) bloqueOtra.hidden = !esOtra;
       if (otra) otra.required = esOtra;
       const nombreEnt = esOtra ? (otra?.value.trim() ?? '') : ent;
-      if (otraTeja) {
-        const ini = esOtra ? inicialesNombre(nombreEnt) : '';
-        if (ini) otraTeja.textContent = ini;
-        else if (otraTeja.innerHTML !== masTeja) otraTeja.innerHTML = masTeja;
-      }
       // Cambiar el crédito o la entidad vuelve a nombrar la deuda.
       if (e?.target && desc && (e.target.name === 'categoria' || e.target.name === 'entidad' || e.target === otra)) desc.dataset.auto = '';
       if (desc && 'auto' in desc.dataset) desc.value = nombreEnt ? nombreDeudaEntidad(cat, nombreEnt) : '';
       const corto = ENTIDADES_DEUDA.find(([id]) => id === ent)?.[1] ?? nombreEnt;
-      decir('#comp-credito-elegido', corto);
-      // DEU.1a (ADR 207 D4 y D5): las ayudas nombran la entidad.
-      if (saldo) saldo.dataset.ayuda = corto ? `Lo que te falta pagarle a ${corto}, no lo que te prestaron.` : 'Lo que te falta pagar, no lo que te prestaron.';
-      if (bloqueCuota) bloqueCuota.dataset.ayuda = corto ? `Está en tu extracto o en la app de ${corto}.` : 'Está en tu extracto o en la app de tu banco.';
+      const que = cat ? etiquetaCategoriaDeuda(cat) : '';
+      renglon('#comp-papel-teja', htmlTejaPapelDeuda({ tipo, entidad: nombreEnt }));
+      renglon('#comp-papel-entidad', htmlRenglonPapel('Entidad', corto), dicho('Entidad', corto));
+      renglon('#comp-papel-credito', htmlRenglonPapel('Tipo de crédito', que), dicho('Tipo de crédito', que));
+      pintarCifra('Debes hoy');
       const c = desdeMiles(cuota?.value) ?? 0;
       const d = Number(dia?.value);
-      decir('#comp-cuota-elegido', c > 0 ? f(c) : '');
-      decir('#comp-cuota-resumen', c > 0 ? `${f(c)}${d ? ` ${diaTxt(d)}` : ''}` : '');
-      confirmar('#comp-cuota-confirma', htmlConfirmaPagoDeuda({ cuota: c, dia: d }));
-      if (quien) quien.innerHTML = htmlFacturaQuienDeuda({ tipo, categoria: cat || null, entidad: nombreEnt });
+      renglon('#comp-papel-pago', htmlPagoPapel({ cuota: c, dia: d }),
+        dicho('Cuota', c > 0 && d ? `${f(c)} ${diaTxt(d)}` : c > 0 ? f(c) : ''));
     };
     form.addEventListener('change', pintar);
     form.addEventListener('input', pintar);
@@ -603,9 +594,6 @@ function _wireDeudaLienzo(body) {
 
   // Con una persona.
   const nombre = form.querySelector('#comp-descripcion');
-  const avatar = form.querySelector('#comp-quien-avatar');
-  const cuota = form.querySelector('#comp-cuota');
-  const dia = form.querySelector('#comp-dia');
   const fechaUnica = form.querySelector('#comp-fecha-unica');
   const fechaInicio = form.querySelector('#comp-fecha-inicio');
   const frecuencia = form.querySelector('#comp-frecuencia');
@@ -614,13 +602,19 @@ function _wireDeudaLienzo(body) {
   const tasa = form.querySelector('#comp-tasa');
   const prestamo = form.querySelector('#comp-fecha-prestamo');
   const pintar = () => {
-    if (avatar) avatar.textContent = inicialesNombre(nombre?.value) || '';
     const n = nombre?.value.trim() ?? '';
-    decir('#comp-quien-elegido', n);
-    // DEU.1c (ADR 207 D8): la pregunta de Cuánto lo nombra.
-    if (saldo) saldo.dataset.pregunta = n ? `¿Cuánto le debes a ${n}?` : '¿Cuánto le debes?';
+    const cat = marcada('categoria');
+    const relacion = cat ? etiquetaCategoriaDeuda(cat) : '';
+    renglon('#comp-papel-teja', htmlTejaPapelDeuda({ tipo, nombre: n }));
+    renglon('#comp-papel-nombre', htmlRenglonPapel('A quién le debes', n), dicho('A quién le debes', n));
+    renglon('#comp-papel-relacion', htmlRenglonPapel('Quién es para ti', relacion), dicho('Quién es para ti', relacion));
+    pintarCifra('Le debes');
+    // DEU.2 (ADR 208 D6): lo que pide cada forma de pagar es su pregunta.
     const forma = marcada('formaPago');
-    for (const mas of form.querySelectorAll('[data-forma-mas]')) mas.hidden = mas.dataset.formaMas !== forma;
+    const mostrar = (sel, on) => { const b = form.querySelector(sel); if (b) b.hidden = !on; };
+    mostrar('#grupo-comp-cuota', forma === 'cuota');
+    mostrar('#grupo-comp-dia', forma === 'cuota');
+    mostrar('#grupo-comp-fecha', forma === 'fecha');
     if (cuota) cuota.required = forma === 'cuota';
     if (dia) dia.required = forma === 'cuota';
     if (fechaUnica) fechaUnica.required = forma === 'fecha';
@@ -636,24 +630,27 @@ function _wireDeudaLienzo(body) {
     const leGa = forma === 'cuota' ? (c > 0 ? `${f(c)}${d ? ` ${diaTxt(d)}` : ''}` : '')
       : forma === 'fecha' ? (fechaUnica?.value ? `Todo el ${fechaLargaDeuda(fechaUnica.value, { conDia: true })}` : '')
         : forma === 'cuando' ? 'Cuando pueda' : '';
-    decir('#comp-como-resumen', leGa);
-    decir('#comp-como-elegido', { cuota: 'Cada mes', fecha: 'En una fecha', cuando: 'Cuando pueda' }[forma] ?? '');
-    confirmar('#comp-como-confirma', forma ? htmlConfirmaPagoDeuda({ le: true, forma, cuota: c, dia: d, fecha: fechaUnica?.value }) : '');
+    renglon('#comp-papel-pago', htmlPagoPapel({ le: true, forma, cuota: c, dia: d, fecha: fechaUnica?.value ?? '' }), dicho('Le pagas', leGa));
     const grupoTasa = form.querySelector('#grupo-comp-tasa-valor');
     if (grupoTasa && cobra) grupoTasa.hidden = !cobra.checked;
     if (cobra && !cobra.checked && tasa) tasa.value = '';
+    // "Te cobra interés" dice la tasa ("2 % al mes") en el papel.
+    const t = String(tasa?.value ?? '').trim().replace('.', ',');
+    decir('#comp-interes-resumen', cobra?.checked ? (t ? `${t} % al mes` : 'Sí') : '');
     // DEU.1c (ADR 207 D10): lo que suelen cobrar los prestamistas, solo a quien eligió Prestamista.
-    if (ayudaInteres) ayudaInteres.hidden = marcada('categoria') !== 'Prestamista particular';
+    if (ayudaInteres) ayudaInteres.hidden = cat !== 'Prestamista particular';
     decir('#comp-prestamo-resumen', fechaLargaDeuda(prestamo?.value, { hoyPrimero: true }));
-    if (quien) quien.innerHTML = htmlFacturaQuienDeuda({ tipo, categoria: marcada('categoria') || null, nombre: nombre?.value });
   };
   // DEU.1c (ADR 207 D9): la fecha única, en el calendario de Finko a la vista.
-  montarCalendario(form.querySelector('#comp-calendario'), {
+  // DEU.2: elegirla sigue a lo que falta, como elegir un día.
+  const calendario = form.querySelector('#comp-calendario');
+  montarCalendario(calendario, {
     valor: fechaUnica?.value ?? '',
     alElegir: (iso) => {
       if (!fechaUnica) return;
       fechaUnica.value = iso;
       fechaUnica.dispatchEvent(new Event('input', { bubbles: true }));
+      calendario?.dispatchEvent(new CustomEvent('preguntas:elegido', { bubbles: true }));
     },
   });
   form.addEventListener('change', pintar);

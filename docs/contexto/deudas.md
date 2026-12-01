@@ -1,6 +1,6 @@
 # Ficha de contexto: Por pagar (antes Deudas)
 
-> Revisado: 2026-11-30 (DEU.1).
+> Revisado: 2026-11-30 (DEU.2).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md).
 
@@ -117,21 +117,22 @@ Fuera de esas dos, la iniciativa "Deudas v2: de registro a asesor" (brief 2026-0
 
 ---
 
-## Formulario de deuda (DEU.1, [ADR 207](../DECISIONS/207-los-formularios-de-deuda.md); antes GAS.15b y FORM.1b)
+## Formulario de deuda (DEU.2, [ADR 208](../DECISIONS/208-papel-y-teclado.md); antes DEU.1, GAS.15b y FORM.1b)
 
-- **Objetivo**          : crear o editar una deuda con una entidad o con una persona: cuatro pasos con nombre en el teléfono (armazón de `ui/preguntas.js`) y el formulario entero en escritorio.
-- **Estado actual**     : **DEU.1 (2026-11-30)**. En la pestaña Deudas del teléfono, Registrar y el "Agregar" abren el tipo de la puerta que se ve (`tipoDeLaPuertaVisible()` en `views/lista.js`); sin deudas o en escritorio, "¿Con quién es?". La hoja se titula con el tipo (`_rotularHojaDeuda`). Entidad: *Entidad* (11 logos en cuatro columnas, "Otra" escrita que se elige al escribir, el tipo debajo) · *Cuánto* · *Cuota* (31 días y la línea `htmlConfirmaPagoDeuda`) · *Revisar*. Persona: *Persona* · *Cuánto* (con su nombre) · *Cómo pagas* (tres formas en una línea; 31 días o el calendario de Finko) · *Revisar*, sin débito automático salvo el ya guardado.
-- **Verificado contra** : DEU.1 (2026-11-30).
+- **Objetivo**          : crear o editar una deuda con una entidad o con una persona: papel y teclado en el teléfono (`data-papel` del armazón `ui/preguntas.js`) y el formulario entero en escritorio.
+- **Estado actual**     : **DEU.2 (2026-11-30)**. Desde la pestaña Deudas del teléfono, Registrar y el "Agregar" abren el tipo de la puerta que se ve (`tipoDeLaPuertaVisible()`, ADR 207 D1); sin puerta, "¿Con quién es?" antes del papel. El papel (`_htmlPapelDeuda`, renglones `#comp-papel-*`) dice lo respondido y lo que falta; abajo, una pregunta por dato. Entidad: `entidad` (11 logos y "Otra") · `otra` (solo con "Otra", se escribe en el papel) · `credito` · `saldo` · `cuota` · `dia`. Persona: `nombre` (en el papel) · `relacion` · `saldo` · `como` · `cuota` y `dia`, o `fecha` (calendario). Con todo respondido, el papel es el resumen: lo opcional al final y un solo botón. Persona sin débito automático salvo el ya guardado.
+- **Verificado contra** : DEU.2 (2026-11-30).
 
 **Riesgos**:
 
-- **El radio de "Otra" no está en `.deuda-entidad`**: vive oculto en `#grupo-comp-entidad-otra`, junto a su campo. Leer siempre `input[name="entidad"]:checked`.
-- `_wireDeudaLienzo` reescribe `data-ayuda` y `data-pregunta` de `#grupo-comp-saldo` y de `#grupo-comp-cuota` con lo elegido; el armazón los lee al entrar a la pantalla.
-- **No existe `id="comp-categoria"`**: leer `input[name="categoria"]:checked`, o `elegirChip(form, valor)` en E2E.
+- **Lo que se escribe en el papel cambia de lugar**: `#grupo-comp-nombre` y `#grupo-comp-entidad-otra` pasan al `[data-papel-ranura]` de su renglón; el orden de las preguntas lo guarda `data-pregunta-orden`, no el DOM.
+- `_wireDeudaLienzo` pinta los renglones del papel (con las puras `htmlRenglonPapel`, `htmlTejaPapelDeuda`, `htmlCifraPapel` y `htmlPagoPapel`) y esconde las preguntas que no aplican (`otra`; `cuota`, `dia` y `fecha` según la forma de pagar): el armazón solo pregunta las visibles.
+- **No existe `id="comp-categoria"`**: leer `input[name="categoria"]:checked`, o `elegirChip(form, valor)` en E2E. El radio de "Otra" es la teja doce de `.deuda-entidad`.
 
 **Cambios realizados**:
 
-- 2026-11-30 (**DEU.1**): el lienzo "Finko · Formularios de deuda" (ADR 207).
+- 2026-11-30 (**DEU.2**): papel y teclado, la Propuesta 2 del lienzo (ADR 208).
+- 2026-11-30 (**DEU.1**): el lienzo "Finko · Formularios de deuda", Propuesta 1 (ADR 207).
 - 2026-10-17 (**HF.0e**, BUG-025): "deudas durmiendo" y el descarte de vencimientos anteriores al alta leen `fechaCreacion` en hora local.
 - 2026-07-15 a 2026-08-11: GAS.2c, BUG-018, FORM.1b y D.14. Detalle en [2026-07](../changelog/2026-07.md), [2026-08](../changelog/2026-08.md).
 

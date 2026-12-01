@@ -42,7 +42,7 @@ import {
   LABEL_TIPO,
   ICONO_TIPO,
 } from '../../modules/dominio/compromisos/logic.js';
-import { renderFormAbono, renderFormDeuda, renderFormGastoFijo, textoBannerGastoFijo, textoSePagaFijo, htmlFacturaQuienFijo, textoFrecuenciaGastoFijo, htmlContextoGastoFijo, ENTIDADES_DEUDA, nombreDeudaEntidad, htmlFacturaQuienDeuda, formaPagoDeDeuda, etiquetaCategoriaDeuda, htmlConfirmaPagoDeuda, fechaLargaDeuda } from '../../modules/dominio/compromisos/views/formularios.js';
+import { renderFormAbono, renderFormDeuda, renderFormGastoFijo, textoBannerGastoFijo, textoSePagaFijo, htmlFacturaQuienFijo, textoFrecuenciaGastoFijo, htmlContextoGastoFijo, ENTIDADES_DEUDA, nombreDeudaEntidad, htmlFacturaQuienDeuda, formaPagoDeDeuda, etiquetaCategoriaDeuda, htmlConfirmaPagoDeuda, fechaLargaDeuda, htmlRenglonPapel, htmlTejaPapelDeuda, htmlCifraPapel, htmlPagoPapel } from '../../modules/dominio/compromisos/views/formularios.js';
 import { renderLoteCard, renderFormPagoLote, ordenarLote } from '../../modules/dominio/compromisos/views/lote.js';
 import { renderListaCompromisos, setFiltroPorPagar, getFiltroPorPagar, setGrupoDeudas, tituloDeuda } from '../../modules/dominio/compromisos/views/lista.js';
 import { navegarMesBloque, irAMesActualBloque, prefijoMesBloque } from '../../modules/infra/mes-bloque.js';
@@ -52,6 +52,10 @@ import { renderResumenExtra, renderImpactoAvalancha, renderComparativaRenegociac
 import { renderEstrategiaPago, setEstrategiaUI, renderEntradaPlanSalida, htmlEntradaPlanSalida } from '../../modules/dominio/compromisos/views/estrategia.js';
 import { renderHeroCompromisos } from '../../modules/dominio/compromisos/views/hero.js';
 import { S } from '../../modules/core/state.js';
+
+/** El mes en curso en hora local (YYYY-MM), como lo lee la app: en UTC, las
+ *  últimas horas del mes en Bogotá ya son el mes siguiente. */
+const mesLocal = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; };
 import { f } from '../../modules/infra/utils.js';
 import { htmlDetalleCompromiso, cuandoCompromiso, textoTasa } from '../../modules/dominio/compromisos/views/detalle.js';
 import { htmlPlanSalida, analisisDelPlan, eleccionDelPlan } from '../../modules/dominio/compromisos/views/plan-salida.js';
@@ -2396,12 +2400,14 @@ describe('renderFormDeuda() - selector de categoría', () => {
 
   // ── D.15b: reorden del form (categoría/tipo antes que descripción) ──
 
-  it('GAS.15b: con una persona, el nombre y qué es tuyo van en la misma pantalla', () => {
+  it('DEU.2 (ADR 208): con una persona, el nombre se escribe en el papel y quién es para ti es otra pregunta', () => {
     const div = document.createElement('div');
     div.innerHTML = renderFormDeuda('deuda-personal');
     const quien = div.querySelector('[data-pregunta-id="nombre"]');
     expect(quien.querySelector('#comp-descripcion')).not.toBeNull();
-    expect(quien.querySelector('input[name="categoria"]')).not.toBeNull();
+    expect('papelEscribe' in quien.dataset).toBe(true);
+    expect(quien.querySelector('input[name="categoria"]')).toBeNull();
+    expect(div.querySelector('[data-pregunta-id="relacion"] input[name="categoria"]')).not.toBeNull();
   });
 
   it('FORM.1a/D2 se aplica también aquí: el saldo total vive en un monto hero', () => {
@@ -5682,7 +5688,7 @@ describe('renderListaCompromisos() - tarjeta de deuda D.16d', () => {
   });
 
   it('ficha 05: con la cuota del mes cubierta el chip pasa a neutro y afirma el pago', () => {
-    const mes = new Date().toISOString().slice(0, 7);
+    const mes = mesLocal();
     S.compromisos = [deudaCard({ id: 'dc1', diaPago: DIA_PASADO, cuotaMensual: 200_000 })];
     S.gastos = [{ id: 'g1', compromisoId: 'dc1', monto: 200_000, fecha: `${mes}-0${Math.min(DIA_PASADO, 9)}` }];
     renderListaCompromisos();
@@ -6494,12 +6500,12 @@ describe('renderListaCompromisos() - fijos y deudas juntos (ficha 05)', () => {
     S.compromisos = [fijoCard()];
     renderListaCompromisos();
     const btn = document.querySelector('[data-action="agenda-marcar-pagado-fijo"]');
-    expect(btn.dataset.mes).toBe(new Date().toISOString().slice(0, 7));
+    expect(btn.dataset.mes).toBe(mesLocal());
     expect(btn.dataset.id).toBe('f1');
   });
 
   it('un fijo ya pagado este mes pierde su botón de pagar (R7, estado terminal)', () => {
-    const mes = new Date().toISOString().slice(0, 7);
+    const mes = mesLocal();
     S.compromisos = [fijoCard({ diaPago: 3 })];
     S.gastos = [{ id: 'g1', compromisoId: 'f1', monto: 1_200_000, fecha: `${mes}-03` }];
     renderListaCompromisos();
@@ -6981,69 +6987,81 @@ describe('renderFormDeuda() - los pasos del lienzo (GAS.15b, ADR 191)', () => {
   const pinta = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild; };
   beforeEach(() => { S.cuentas = []; });
 
-  // DEU.1a (ADR 207 D3 a D6): el paso es "Entidad", con su pregunta grande; los
-  // logos primero y el tipo de crédito debajo; "Otra" es un campo a la vista.
-  it('con una entidad: Entidad (logos, "Otra" y el tipo) · Cuánto · Cuota (cuota y día) · Revisar', () => {
-    const form = pinta(renderFormDeuda('deuda-entidad', null, { sinTarjeta: true }));
-    expect(form.dataset.pasos).toBe('Entidad|Cuánto|Cuota|Revisar');
-    expect('pasosElegido' in form.dataset).toBe(true);
-    const credito = form.querySelector('[data-paso="Entidad"][data-pregunta-id="credito"]');
-    expect(credito.dataset.pregunta).toBe('¿Con qué entidad es?');
-    expect('tituloOculto' in credito.dataset).toBe(false);
-    // Primero la entidad, después el tipo de crédito.
-    const entidad = credito.querySelector('.deuda-entidad');
-    const tipos = credito.querySelector('.deuda-credito__tipos');
-    expect(entidad.compareDocumentPosition(tipos) & 4 /* DOCUMENT_POSITION_FOLLOWING */).toBeTruthy();
-    expect([...credito.querySelectorAll('.deuda-entidad__n')].map(n => n.textContent))
-      .toEqual(['Bancolombia', 'Davivienda', 'BBVA', 'Bogotá', 'Popular', 'Colpatria', 'Occidente', 'AV Villas', 'Nubank', 'Lulo Bank', 'Daviplata']);
-    expect(credito.querySelector('#comp-entidad-otra').placeholder).toBe('Otra: cooperativa, almacén o app');
-    expect(credito.querySelector('#grupo-comp-entidad-otra').hidden).toBe(false);
-    expect(credito.querySelector('.deuda-sin-tarjeta').textContent.replace(/\s+/g, ' ').trim()).toBe('¿Es una tarjeta de crédito? Agrégala en Mis cuentas');
-    expect(credito.querySelectorAll('input[name="categoria"]').length).toBe(6);
-    expect([...credito.querySelectorAll('input[name="entidad"]')].map(i => i.value))
-      .toEqual([...ENTIDADES_DEUDA.map(([id]) => id), 'otra']);
+  // DEU.2 (ADR 208 D2 y D3): papel y teclado. Cada dato es una pregunta: la
+  // entidad (con "Otra" como su teja número doce), cuál si es otra (se
+  // escribe en el papel), qué crédito es, cuánto debes, la cuota y su día.
+  it('con una entidad: el papel y una pregunta por dato', () => {
+    const form = pinta(renderFormDeuda('deuda-entidad', null, { sinTarjeta: true, conTipo: true }));
+    expect('papel' in form.dataset).toBe(true);
+    expect(form.dataset.pasos).toBeUndefined();
+    expect([...form.querySelectorAll('[data-pregunta]')].map(b => b.dataset.preguntaId)).toEqual(['entidad', 'otra', 'credito', 'saldo', 'cuota', 'dia']);
+    const entidad = form.querySelector('[data-pregunta-id="entidad"]');
+    expect(entidad.dataset.pregunta).toBe('¿Con qué entidad es?');
+    expect([...entidad.querySelectorAll('.deuda-entidad__n')].map(n => n.textContent))
+      .toEqual(['Bancolombia', 'Davivienda', 'BBVA', 'Bogotá', 'Popular', 'Colpatria', 'Occidente', 'AV Villas', 'Nubank', 'Lulo Bank', 'Daviplata', 'Otra']);
+    expect([...entidad.querySelectorAll('input[name="entidad"]')].map(i => i.value)).toEqual([...ENTIDADES_DEUDA.map(([id]) => id), 'otra']);
+    expect(entidad.querySelector('.deuda-entidad__pista').textContent).toBe('En «Otra»: cooperativas, almacenes, apps y fondos.');
+    // "Otra" pregunta cuál, y se escribe en el papel.
+    const otra = form.querySelector('[data-pregunta-id="otra"]');
+    expect(otra.dataset.pregunta).toBe('¿Cuál entidad?');
+    expect('papelEscribe' in otra.dataset).toBe(true);
+    expect(otra.hidden).toBe(true);
+    const credito = form.querySelector('[data-pregunta-id="credito"]');
+    expect(credito.dataset.pregunta).toBe('¿Qué crédito es?');
     expect([...credito.querySelectorAll('.chip-cat__label')].map(l => l.textContent))
       .toEqual(['Libre inversión', 'Vivienda', 'Vehículo', 'Estudio', 'Compra a cuotas', 'Otro']);
-    const cuota = form.querySelector('[data-paso="Cuota"]');
-    expect(cuota.dataset.pregunta).toBe('¿Cuánto pagas cada mes?');
-    expect('tituloOculto' in cuota.dataset).toBe(false);
-    expect(cuota.querySelector('#comp-cuota')).not.toBeNull();
-    expect(cuota.querySelector('[data-control="dia"] #comp-dia')).not.toBeNull();
-    expect(cuota.querySelector('#comp-cuota-confirma')).not.toBeNull();
-    expect('sinTeclado' in cuota.dataset).toBe(true);
+    expect(credito.querySelector('.deuda-sin-tarjeta').textContent.replace(/\s+/g, ' ').trim()).toBe('¿Es una tarjeta de crédito? Agrégala en Mis cuentas');
+    // Las dos ayudas: lo que falta y la ⓘ de la tasa.
+    expect(form.querySelector('[data-pregunta-id="saldo"]').dataset.ayuda).toBe('Lo que te falta, no lo que te prestaron.');
+    expect(form.querySelector('[data-pregunta-id="cuota"]').dataset.ayuda).toBeUndefined();
+    expect(form.querySelector('[data-pregunta-id="cuota"] #comp-cuota')).not.toBeNull();
+    const dia = form.querySelector('[data-pregunta-id="dia"]');
+    expect(dia.dataset.pregunta).toBe('¿Qué día pagas la cuota?');
+    expect(dia.dataset.control).toBe('dia');
     // El nombre no se pregunta: sale de lo elegido.
     expect(form.querySelector('#comp-descripcion').type).toBe('hidden');
-    // La tasa primero, con su porqué; el débito después de la tasa y las cuotas.
-    expect(form.dataset.resumenOpcionales.split('|')).toEqual(['Tasa de interés', 'Cuotas que faltan', 'Cupo de la tarjeta', 'Frecuencia', 'Débito automático', 'Recibí este dinero', 'Nota']);
-    expect(form.querySelector('#grupo-comp-tasa').dataset.resumenHint).toBe('Hace más preciso tu plan');
+    // Lo opcional al final del papel; la tasa, sugerida.
+    expect(form.dataset.resumenOpcionales.split('|')).toEqual(['Tasa de interés', 'Cuotas que faltan', 'Cupo de la tarjeta', 'Frecuencia', 'Débito automático', 'Recibí este dinero', 'Nota', 'Ícono']);
+    expect('papelSugerida' in form.querySelector('#grupo-comp-tasa').dataset).toBe(true);
+    // El papel: oculto hasta que el teléfono lo arma, con sus renglones.
+    const papel = form.querySelector('[data-papel-hoja]');
+    expect(papel.hidden).toBe(true);
+    expect([...papel.querySelectorAll('[data-papel-de]')].map(l => l.dataset.papelDe)).toEqual(['entidad', 'credito', 'saldo', 'cuota dia']);
+    expect(papel.querySelector('[data-papel-ranura="otra"]')).not.toBeNull();
+    expect(papel.querySelector('.factura__tipo').textContent).toBe('Deuda');
   });
 
-  // DEU.1c (ADR 207 D7 a D10).
-  it('con una persona: Persona (el nombre y quién es para ti) · Cuánto · Cómo pagas · Revisar', () => {
-    const form = pinta(renderFormDeuda('deuda-personal'));
-    expect(form.dataset.pasos).toBe('Persona|Cuánto|Cómo pagas|Revisar');
+  // DEU.2 (ADR 208 D5 y D6).
+  it('con una persona: el nombre en el papel, quién es, cuánto y cómo le vas a pagar', () => {
+    const form = pinta(renderFormDeuda('deuda-personal', null, { conTipo: true }));
     expect(form.dataset.facturaTipo).toBe('Deuda personal');
-    const quien = form.querySelector('[data-pregunta-id="nombre"]');
-    expect('tituloOculto' in quien.dataset).toBe(false);
-    expect(quien.querySelector('#comp-categoria-label').textContent).toBe('¿Quién es para ti?');
-    expect(quien.querySelector('#comp-descripcion')).not.toBeNull();
-    expect([...quien.querySelectorAll('.chip-cat__label')].map(l => l.textContent))
+    expect([...form.querySelectorAll('[data-pregunta]')].map(b => b.dataset.preguntaId)).toEqual(['nombre', 'relacion', 'saldo', 'como', 'cuota', 'dia', 'fecha']);
+    const relacion = form.querySelector('[data-pregunta-id="relacion"]');
+    expect(relacion.dataset.pregunta).toBe('¿Quién es para ti?');
+    expect([...relacion.querySelectorAll('.chip-cat__label')].map(l => l.textContent))
       .toEqual(['Familiar', 'Amigo', 'Vecino', 'Natillera', 'Prestamista', 'La tienda (fiado)', 'Otro']);
-    const como = form.querySelector('[data-paso="Cómo pagas"]');
+    expect(form.querySelector('[data-pregunta-id="saldo"]').dataset.pregunta).toBe('¿Cuánto le debes?');
+    expect(form.querySelector('[data-pregunta-id="saldo"]').dataset.ayuda).toBe('Lo que te falta, no lo que te prestó.');
+    const como = form.querySelector('[data-pregunta-id="como"]');
     expect(como.dataset.pregunta).toBe('¿Cómo le vas a pagar?');
     expect([...como.querySelectorAll('input[name="formaPago"]')].map(i => i.value)).toEqual(['cuota', 'fecha', 'cuando']);
-    expect([...como.querySelectorAll('.deuda-seg__t')].map(t => t.textContent)).toEqual(['Cada mes', 'En una fecha', 'Cuando pueda']);
-    // El mismo selector de día que la entidad y el calendario de Finko.
-    expect(como.querySelector('[data-control="dia"] #comp-dia')).not.toBeNull();
-    expect(como.querySelector('[data-calendario-finko]#comp-calendario')).not.toBeNull();
-    expect(como.querySelector('[data-dia-rapido]')).toBeNull();
-    expect(form.dataset.resumenOpcionales.split('|')).toEqual(['Te cobra interés', 'Para pagar', 'Frecuencia', 'Débito automático', 'Recibí este dinero', 'Nota']);
+    expect([...como.querySelectorAll('.deuda-forma__t')].map(t => t.textContent)).toEqual(['Una cuota cada mes', 'Todo en una fecha', 'Cuando pueda']);
+    // Lo de cada forma es su pregunta, oculta hasta elegirla.
+    expect(form.querySelector('[data-pregunta-id="cuota"]').hidden).toBe(true);
+    expect(form.querySelector('[data-pregunta-id="dia"]').hidden).toBe(true);
+    const fecha = form.querySelector('[data-pregunta-id="fecha"]');
+    expect(fecha.hidden).toBe(true);
+    expect('elige' in fecha.dataset).toBe(true);
+    expect(fecha.querySelector('[data-calendario-finko]#comp-calendario')).not.toBeNull();
+    expect(form.dataset.resumenOpcionales.split('|')).toEqual(['Te prestó el', 'Te cobra interés', 'Para pagar', 'Frecuencia', 'Débito automático', 'Recibí este dinero', 'Nota', 'Ícono']);
     expect('resumenFila' in form.querySelector('[data-opcional="Te prestó el"]').dataset).toBe(true);
     expect(form.querySelector('#comp-fecha-prestamo').value).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     // Sin débito automático: es de los bancos.
     expect(form.querySelector('[data-opcional="Débito automático"]')).toBeNull();
-    // La ayuda de los prestamistas nace oculta.
     expect(form.querySelector('#comp-cobra-interes-ayuda').hidden).toBe(true);
+    const papel = form.querySelector('[data-papel-hoja]');
+    expect([...papel.querySelectorAll('[data-papel-de]')].map(l => l.dataset.papelDe)).toEqual(['nombre', 'relacion', 'saldo', 'como cuota dia fecha']);
+    expect(papel.querySelector('.factura__tipo').textContent).toBe('Deuda personal');
   });
 
   it('"¿Con quién es?" solo cuando no se sabe: desde "Agregar deuda con una entidad" no se vuelve a preguntar', () => {
@@ -7052,9 +7070,40 @@ describe('renderFormDeuda() - los pasos del lienzo (GAS.15b, ADR 191)', () => {
     expect(sinSaber.querySelector('.deuda-con__tarjeta').textContent).toMatch(/¿Es una tarjeta de crédito\? Se agrega en Mis cuentas/);
     const conTipo = pinta(renderFormDeuda('deuda-entidad', null, { sinTarjeta: true, conTipo: true }));
     expect(conTipo.querySelector('.deuda-con')).toBeNull();
-    expect(conTipo.querySelector('[data-pregunta]').dataset.preguntaId).toBe('credito');
+    expect(conTipo.querySelector('[data-pregunta]').dataset.preguntaId).toBe('entidad');
   });
 
+  it('DEU.2 (ADR 208 D4): lo que dice cada renglón del papel', () => {
+    expect(htmlRenglonPapel('Tipo de crédito', '')).toBe('<span class="papel__k">Tipo de crédito</span><span class="papel__puntos" aria-hidden="true"></span>');
+    expect(htmlRenglonPapel('Entidad', 'Davivienda')).toBe('<span class="papel__v">Davivienda</span>');
+    // La teja: el logo, las iniciales de otra entidad o de la persona, o el punteado.
+    expect(htmlTejaPapelDeuda({ tipo: 'deuda-entidad', entidad: 'Davivienda' })).toContain('bank-avatar');
+    expect(htmlTejaPapelDeuda({ tipo: 'deuda-entidad', entidad: 'Cooperativa Confiar' })).toBe('<span class="papel__teja papel__teja--otra">CC</span>');
+    expect(htmlTejaPapelDeuda({ tipo: 'deuda-entidad' })).toBe('<span class="papel__teja papel__teja--otra papel__teja--vacia"></span>');
+    expect(htmlTejaPapelDeuda({ tipo: 'deuda-personal', nombre: 'Juan Diego' })).toBe('<span class="papel__teja papel__teja--persona">JD</span>');
+    // La cifra con su lectura, o el "$" punteado.
+    const cifra = htmlCifraPapel('Debes hoy', 6_000_000);
+    expect(cifra).toContain('>$6.000.000<');
+    expect(cifra).toContain('>seis millones de pesos<');
+    expect(htmlCifraPapel('Le debes', 0)).toContain('papel__monto--vacio');
+  });
+
+  it('DEU.2 (ADR 208 D4 y D7): el renglón de cómo se paga, con lo que falta punteado', () => {
+    const txt = (html) => html.replace(/<span class="papel__hueco"[^>]*><\/span>/g, '___').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    expect(txt(htmlPagoPapel({}))).toBe('Cuota y día');
+    expect(txt(htmlPagoPapel({ cuota: 400_000 }))).toBe('Cuota$400.000 el ___ de cada mes');
+    expect(txt(htmlPagoPapel({ cuota: 400_000, dia: 28 }))).toBe('Cuota$400.000 el 28 de cada mes');
+    expect(txt(htmlPagoPapel({ cuota: 400_000, dia: 31 }))).toBe('Cuota$400.000 el último día de cada mes');
+    expect(htmlPagoPapel({ cuota: 400_000, dia: 28 })).toContain('papel__chev');
+    expect(htmlPagoPapel({ cuota: 400_000 })).not.toContain('papel__chev');
+    expect(txt(htmlPagoPapel({ le: true, forma: '' }))).toBe('Cómo le pagas');
+    expect(txt(htmlPagoPapel({ le: true, forma: 'cuota' }))).toBe('Le pagas___ el ___ de cada mes');
+    expect(txt(htmlPagoPapel({ le: true, forma: 'fecha' }))).toBe('Le pagasTodo el ___');
+    expect(txt(htmlPagoPapel({ le: true, forma: 'fecha', fecha: '2026-12-15', hoyIso: '2026-11-30' }))).toBe('Le pagasTodo el martes 15 de diciembre');
+    expect(txt(htmlPagoPapel({ le: true, forma: 'cuando' }))).toBe('Le pagasCuando pueda');
+    expect(htmlPagoPapel({ le: true, forma: 'fecha', fecha: '2026-12-15' })).toContain('#i-agenda');
+    expect(htmlPagoPapel({ le: true, forma: 'cuando' })).toContain('#i-clock');
+  });
   it('al editar: la entidad y el tipo marcados; el nombre propio se conserva hasta cambiarlos', () => {
     const base = { id: 'd1', tipo: 'deuda-entidad', saldoTotal: 6_000_000, cuotaMensual: 400_000, diaPago: 28, frecuencia: 'Mensual', activo: true };
     let form = pinta(renderFormDeuda('deuda-entidad', { ...base, descripcion: 'Libre inversión Davivienda', categoria: 'Libre inversión' }));
@@ -7072,12 +7121,13 @@ describe('renderFormDeuda() - los pasos del lienzo (GAS.15b, ADR 191)', () => {
     expect(formaPagoDeDeuda({ ...base, cuotaMensual: 600_000, frecuencia: 'Única vez', fechaInicio: '2026-12-15', diaPago: 15 })).toBe('fecha');
     expect(formaPagoDeDeuda({ ...base, cuotaMensual: 0, diaPago: null })).toBe('cuando');
     const form = pinta(renderFormDeuda('deuda-personal', { ...base, cuotaMensual: 100_000, diaPago: 10 }));
+    expect(form.dataset.preguntasInicio).toBe('resumen');
     expect(form.querySelector('input[name="formaPago"]:checked').value).toBe('cuota');
     expect(form.querySelector('#comp-dia').value).toBe('10');
-    expect(form.querySelector('[data-forma-mas="cuota"]').hidden).toBe(false);
-    expect(form.querySelector('[data-forma-mas="fecha"]').hidden).toBe(true);
+    expect(form.querySelector('[data-pregunta-id="cuota"]').hidden).toBe(false);
+    expect(form.querySelector('[data-pregunta-id="dia"]').hidden).toBe(false);
+    expect(form.querySelector('[data-pregunta-id="fecha"]').hidden).toBe(true);
   });
-
   it('DEU.1c (ADR 207 D10): una guardada con débito automático lo conserva para poder apagarlo', () => {
     S.cuentas = [{ id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 100_000, activa: true }];
     const base = { id: 'p1', tipo: 'deuda-personal', descripcion: 'Juan', categoria: 'Familiar', saldoTotal: 600_000, cuotaMensual: 100_000, diaPago: 10, activo: true, frecuencia: 'Mensual' };

@@ -283,12 +283,15 @@ test.describe('pestañas, tejas, días y cifras (TEL.1b, ADR 199 D1, D5, D6, D8,
     // DEU.1a (ADR 207 D3): cuatro columnas también a 360, con los nombres a 11 px.
     expect(tejas.columnas).toBe(4);
 
-    await form.locator('.chip-cat', { hasText: 'Libre inversión' }).click();
+    // DEU.2 (ADR 208): la entidad, el tipo, cuánto, la cuota y su día.
     await form.locator('.deuda-entidad__op', { hasText: 'Bancolombia' }).click();
-    await form.locator('[data-preguntas-seguir]').click();
+    await form.locator('.papel-teclado .chip-cat', { hasText: 'Libre inversión' }).click();
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cuánto debes hoy?');
     for (const t of ['1', '000', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
     await form.locator('[data-preguntas-seguir]').click();
-    await expect(form.locator('[data-dia="10"]')).toBeVisible();
+    for (const t of ['1', '0', '0', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
+    await form.locator('[data-preguntas-seguir]').click();
+    await expect(form.locator('[data-pregunta-on] [data-dia="10"]')).toBeVisible();
     for (const ancho of [320, 360]) {
       await page.setViewportSize({ width: ancho, height: 780 });
       await page.waitForTimeout(150);

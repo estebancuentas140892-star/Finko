@@ -147,29 +147,31 @@ const PANTALLAS = [
     nombre: 'deuda-entidad', titulo: 'Deuda con una entidad', ruta: '#deudas',
     antes: (page) => page.locator('.deudas-agregar[data-tipo="deuda-entidad"]').click(),
     listo: '#modal-compromiso[data-open] #form-compromiso',
+    // DEU.2 (ADR 208): papel y teclado, una pregunta por dato.
     pasos: [
       {
         paso: '1-entidad', titulo: 'Entidad',
-        preparar: async (form) => {
-          await form.locator('[data-pregunta-on] .chip-cat', { hasText: 'Libre inversión' }).click();
-          await form.locator('[data-pregunta-on] .deuda-entidad__op', { hasText: 'Bancolombia' }).click();
-        },
-        seguir: (form) => seguirPregunta(form),
+        seguir: (form) => cambiaLaPregunta(form, () => form.locator('[data-pregunta-on] .deuda-entidad__op', { hasText: 'Bancolombia' }).click()),
       },
       {
-        paso: '2-cuanto', titulo: 'Cuánto',
+        paso: '2-credito', titulo: 'Qué crédito es',
+        seguir: (form) => cambiaLaPregunta(form, () => form.locator('[data-pregunta-on] .chip-cat', { hasText: 'Libre inversión' }).click()),
+      },
+      {
+        paso: '3-cuanto', titulo: 'Cuánto',
         preparar: (form) => teclear(form.locator('[data-pregunta-on]'), '4500000'),
         seguir: (form) => seguirPregunta(form),
       },
       {
-        paso: '3-cuota', titulo: 'Cuota',
-        preparar: async (form) => {
-          await form.locator('#comp-cuota').fill('320000');
-          await form.locator('[data-pregunta-on] [data-dia="10"]').first().click();
-        },
+        paso: '4-cuota', titulo: 'Cuota',
+        preparar: (form) => teclear(form.locator('[data-pregunta-on]'), '320000'),
         seguir: (form) => seguirPregunta(form),
       },
-      { paso: '4-revisar', titulo: 'Revisar' },
+      {
+        paso: '5-dia', titulo: 'Qué día',
+        seguir: (form) => cambiaLaPregunta(form, () => form.locator('[data-pregunta-on] [data-dia="10"]').first().click()),
+      },
+      { paso: '6-papel', titulo: 'Lista para guardar' },
     ],
   },
   {
@@ -181,28 +183,33 @@ const PANTALLAS = [
     listo: '#modal-compromiso[data-open] #form-compromiso',
     pasos: [
       {
-        paso: '1-persona', titulo: 'Persona',
-        preparar: async (form) => {
-          await form.locator('#comp-descripcion').fill('Juan Diego');
-          await form.locator('[data-pregunta-on] .chip-cat', { hasText: 'Amigo' }).click();
-        },
-        seguir: (form) => seguirPregunta(form),
+        paso: '1-nombre', titulo: 'A quién le debes',
+        preparar: (form) => form.locator('#comp-descripcion').fill('Juan Diego'),
+        seguir: (form) => cambiaLaPregunta(form, () => form.locator('#comp-descripcion').press('Enter')),
       },
       {
-        paso: '2-cuanto', titulo: 'Cuánto',
+        paso: '2-quien', titulo: 'Quién es para ti',
+        seguir: (form) => cambiaLaPregunta(form, () => form.locator('[data-pregunta-on] .chip-cat', { hasText: 'Amigo' }).click()),
+      },
+      {
+        paso: '3-cuanto', titulo: 'Cuánto',
         preparar: (form) => teclear(form.locator('[data-pregunta-on]'), '600000'),
         seguir: (form) => seguirPregunta(form),
       },
       {
-        paso: '3-como-pagas', titulo: 'Cómo pagas',
-        preparar: async (form) => {
-          await form.locator('.deuda-seg__op', { hasText: 'Cada mes' }).click();
-          await form.locator('#comp-cuota').fill('100000');
-          await form.locator('[data-pregunta-on] [data-dia="15"]').first().click();
-        },
+        paso: '4-como', titulo: 'Cómo le vas a pagar',
+        seguir: (form) => cambiaLaPregunta(form, () => form.locator('.deuda-forma', { hasText: 'Una cuota cada mes' }).click()),
+      },
+      {
+        paso: '5-cuota', titulo: 'Cuota',
+        preparar: (form) => teclear(form.locator('[data-pregunta-on]'), '100000'),
         seguir: (form) => seguirPregunta(form),
       },
-      { paso: '4-revisar', titulo: 'Revisar' },
+      {
+        paso: '6-dia', titulo: 'Qué día',
+        seguir: (form) => cambiaLaPregunta(form, () => form.locator('[data-pregunta-on] [data-dia="15"]').first().click()),
+      },
+      { paso: '7-papel', titulo: 'Lista para guardar' },
     ],
   },
 ];

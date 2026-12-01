@@ -141,11 +141,13 @@ const _TECLAS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '000', '0', 'borra
 /**
  * El teclado de 12 botones. `data-sin-arrastre`: tocarlo no arrastra la hoja.
  *
- * @param {{ etiqueta?: string, sistema?: boolean }} [opciones] `sistema`:
- *   ofrece "Usar el teclado del teléfono" (por defecto, sí).
+ * @param {{ etiqueta?: string, sistema?: boolean, icono?: boolean }} [opciones]
+ *   `sistema`: ofrece "Usar el teclado del teléfono" (por defecto, sí).
+ *   `icono` (DEU.2, ADR 208): esa salida es el ícono del teclado, junto a la
+ *   pregunta, y su nombre lo dice.
  * @returns {string}
  */
-export function htmlTecladoFinko({ etiqueta = 'Teclado para escribir el monto', sistema = true } = {}) {
+export function htmlTecladoFinko({ etiqueta = 'Teclado para escribir el monto', sistema = true, icono = false } = {}) {
   const tecla = (t) => {
     if (t === 'borrar') {
       return `<button type="button" class="kp__k kp__k--suave" data-tecla="borrar" aria-label="Borrar"><svg class="icon" aria-hidden="true"><use href="#i-borrar"/></svg></button>`;
@@ -156,8 +158,9 @@ export function htmlTecladoFinko({ etiqueta = 'Teclado para escribir el monto', 
   return `
     <div class="kp" role="group" aria-label="${etiqueta}" data-sin-arrastre>
       ${_TECLAS.map(tecla).join('')}
-    </div>${sistema ? `
-    <button type="button" class="kp__sistema" data-kp-sistema>Usar el teclado del teléfono</button>` : ''}`;
+    </div>${!sistema ? '' : icono ? `
+    <button type="button" class="kp__sistema kp__sistema--icono" data-kp-sistema aria-label="Usar el teclado del teléfono"><svg class="icon" aria-hidden="true"><use href="#i-teclado"/></svg></button>` : `
+    <button type="button" class="kp__sistema" data-kp-sistema>Usar el teclado del teléfono</button>`}`;
 }
 
 /**
@@ -183,7 +186,9 @@ export function montarTecladoFinko(raiz, campo, lectura = null, { vacio = '', si
     const sistema = usarSistema();
     campo.inputMode = sistema ? 'numeric' : 'none';
     raiz.classList.toggle('kp-oculto', sistema);
-    if (boton) boton.textContent = sistema ? 'Usar el teclado de Finko' : 'Usar el teclado del teléfono';
+    const dice = sistema ? 'Usar el teclado de Finko' : 'Usar el teclado del teléfono';
+    if (boton?.classList.contains('kp__sistema--icono')) boton.setAttribute('aria-label', dice);
+    else if (boton) boton.textContent = dice;
   };
   const leer = () => {
     if (!lectura) return;

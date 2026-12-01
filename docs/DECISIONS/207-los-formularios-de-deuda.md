@@ -1,6 +1,6 @@
 # ADR 207 - Los formularios de deuda
 
-**Estado:** Aceptada y aplicada (2026-11-30, DEU.1).
+**Estado:** Aceptada y aplicada (2026-11-30, DEU.1). Sus D3 a D9 y D11 los cambia el [ADR 208](208-papel-y-teclado.md) (DEU.2, la Propuesta 2 del mismo lienzo).
 **Fecha:** 2026-11-30
 **Autores:** el pedido de Esteban ("Vamos a aplicar los cambios propuestos en este enlace"), con el lienzo de Claude Design "Finko · Formularios de deuda" (`https://claude.ai/artifact/Mvv32FWcgJQdVPN1FJh2ps`, fuera del repo); Claude Opus 5.5 (implementación)
 **Relación:** **Cambia** el [ADR 191](191-las-deudas-del-lienzo.md): D1 (el primer paso de la entidad deja de ser *Crédito* con el tipo arriba y pasa a ser *Entidad* con el tipo debajo; el de la persona se llama *Persona*; la cuota y el día de la persona usan los 31 días), D2 (desde la pestaña Deudas del teléfono Registrar tampoco pregunta "¿Con quién es?"), D3 (el orden de lo opcional en la factura) y D4 (las formas de pagar en una línea, sin débito automático). Cambia el ícono de "Para pagar" del [ADR 185](185-gastos-movil-cada-lugar-con-una-funcion.md) D7 (billete por llave). Aplica el [ADR 148](148-el-boton-central-registra-segun-la-seccion.md) D4 (el botón central dice lo que abre) a la puerta de Deudas. No cambian `validarCompromiso`, `normalizarCompromiso`, `datosDeFormaPago`, los nombres de los campos ni el modelo: sin migración.

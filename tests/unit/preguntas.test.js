@@ -686,3 +686,157 @@ describe('GAS.15h (ADR 195 D3): con data-pasos-elegido="actual", el paso en curs
     expect(form.querySelector('.etapa--on').getAttribute('aria-current')).toBe('step');
   });
 });
+
+describe('DEU.2 (ADR 208): papel y teclado', () => {
+  const matchMediaReal = window.matchMedia;
+  const FORM = (inicio = '') => `
+    <div class="modal-overlay" id="hoja"><div class="modal">
+      <header class="modal__header"><h2 class="modal__title">Deuda con una persona</h2></header>
+      <div class="modal__body">
+        <form id="f" novalidate data-preguntas="Nueva deuda" data-papel data-resumen-titulo="Así queda tu deuda" data-preguntas-inicio="${inicio}"
+              data-resumen-opcionales="Te prestó el|Te cobra interés|Nota">
+          <input type="hidden" name="tipo" value="deuda-personal" />
+          <div class="papel" data-papel-hoja hidden>
+            <button type="button" class="papel__l" id="l-nombre" data-preguntas-ir="nombre" data-papel-de="nombre" data-papel-cede="nombre">Nombre</button>
+            <div data-papel-ranura="nombre"></div>
+            <button type="button" class="papel__l" id="l-rel" data-preguntas-ir="relacion" data-papel-de="relacion">Quién es</button>
+            <button type="button" class="papel__l" id="l-saldo" data-preguntas-ir="saldo" data-papel-de="saldo"><span data-papel-caret-de="saldo">$</span></button>
+            <button type="button" class="papel__l" id="l-pago" data-preguntas-ir="como" data-papel-de="como dia">Cómo</button>
+            <div data-papel-extra></div>
+          </div>
+          <div data-pregunta="¿A quién le debes?" data-pregunta-id="nombre" data-papel-escribe data-resumen="">
+            <input id="n" name="descripcion" type="text" value="${inicio ? 'Juan' : ''}" required />
+          </div>
+          <div data-pregunta="¿Quién es para ti?" data-pregunta-id="relacion" data-resumen="">
+            <label class="chip-cat"><input type="radio" name="categoria" value="Amigo" required${inicio ? ' checked' : ''} /><span class="chip-cat__label">Amigo</span></label>
+          </div>
+          <div class="monto-hero" data-pregunta="¿Cuánto le debes?" data-pregunta-id="saldo" data-resumen="">
+            <input id="s" name="saldoTotal" data-miles value="${inicio ? '500.000' : ''}" required />
+          </div>
+          <div data-pregunta="¿Cómo le vas a pagar?" data-pregunta-id="como" data-resumen="">
+            <label class="chip-cat"><input type="radio" name="formaPago" value="cuota" required${inicio ? ' checked' : ''} /><span class="chip-cat__label">Cada mes</span></label>
+          </div>
+          <div data-pregunta="¿Qué día le pagas?" data-pregunta-id="dia" data-control="dia" data-resumen="">
+            <input id="dia" name="diaPago" type="number" value="${inicio ? '10' : ''}" required />
+          </div>
+          <div class="form-group" data-opcional="Nota"><input id="nota" name="nota" type="text" /></div>
+          <div class="form-group" data-opcional="Te prestó el" data-resumen-fila><span hidden data-resumen-valor>Hoy, 30 de noviembre</span></div>
+          <div class="form-group" data-opcional="Te cobra interés" data-papel-sugerida><span hidden data-resumen-valor></span></div>
+          <div class="mini-hoja" id="mini" hidden></div>
+          <div class="modal__footer modal__footer--principal"><button type="submit" class="btn btn-primary">Guardar deuda</button></div>
+        </form>
+      </div>
+    </div></div>`;
+  const abrir = (inicio = '') => {
+    document.body.innerHTML = FORM(inicio);
+    const overlay = document.getElementById('hoja');
+    prepararHojaTelefono(overlay);
+    overlay.dataset.open = '';
+    return overlay.querySelector('form');
+  };
+  const titulo = (form) => form.querySelector('[data-preguntas-t]').textContent;
+  const seguir = (form) => form.querySelector('[data-preguntas-seguir]').click();
+  const tocar = (input) => input.dispatchEvent(new window.MouseEvent('click', { bubbles: true, detail: 1 }));
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    window.matchMedia = (q) => ({ matches: q.includes('max-width'), media: q, addEventListener() {}, removeEventListener() {} });
+    S.config.tecladoTelefono = false;
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    window.matchMedia = matchMediaReal;
+  });
+
+  it('arma el papel arriba y el teclado abajo; lo que se escribe va a su renglón', () => {
+    const form = abrir();
+    expect(form.classList.contains('form-papel')).toBe(true);
+    const [zona, ranura, teclado] = [...form.children].filter(el => !el.matches('input[type="hidden"], .mini-hoja'));
+    expect(zona.className).toBe('papel-zona');
+    expect(ranura.className).toBe('papel-ranura');
+    expect(teclado.className).toBe('papel-teclado');
+    expect(form.querySelector('[data-papel-hoja]').hidden).toBe(false);
+    // El nombre se escribe en el papel; la mini-hoja se queda en el formulario.
+    expect(form.querySelector('[data-papel-ranura="nombre"] #n')).not.toBeNull();
+    expect([...form.children].some(el => el.matches('.mini-hoja'))).toBe(true);
+    // Sin pasos, sin factura aparte y sin Atrás.
+    expect(form.querySelector('.etapas, .prog, .factura')).toBeNull();
+    expect(form.closest('.modal').querySelector('[data-preguntas-atras]').hidden).toBe(true);
+    // Empieza por el nombre: su renglón cede el lugar y la pregunta no va abajo.
+    expect(form.dataset.preguntaActual).toBe('nombre');
+    expect(form.querySelector('#l-nombre').hidden).toBe(true);
+    expect(form.querySelector('.preguntas__cab').hidden).toBe(true);
+    expect(form.querySelector('#l-nombre').classList.contains('papel__l--on')).toBe(true);
+  });
+
+  it('sigue el orden del formulario aunque el nombre viva en el papel; elegir lleva a lo que falta', () => {
+    const form = abrir();
+    form.querySelector('#n').value = 'Juan Diego';
+    seguir(form);
+    expect(titulo(form)).toBe('¿Quién es para ti?');
+    expect(form.querySelector('#l-nombre').hidden).toBe(false);
+    expect(form.querySelector('#l-rel').classList.contains('papel__l--on')).toBe(true);
+    const amigo = form.querySelector('input[value="Amigo"]');
+    amigo.checked = true;
+    tocar(amigo);
+    vi.advanceTimersByTime(PAUSA_ELEGIR_MS + 10);
+    expect(titulo(form)).toBe('¿Cuánto le debes?');
+    // El dinero lleva el teclado de Finko con su ícono y "Listo"; el cursor va arriba.
+    expect(form.querySelector('[data-pregunta-on] .kp__sistema--icono')).not.toBeNull();
+    expect(form.querySelector('[data-preguntas-seguir]').textContent.trim()).toBe('Listo');
+    expect(form.querySelector('[data-papel-caret-de="saldo"]').classList.contains('papel__caret')).toBe(true);
+    for (const t of ['5', '0', '0', '000']) form.querySelector(`[data-pregunta-on] [data-tecla="${t}"]`).click();
+    seguir(form);
+    expect(titulo(form)).toBe('¿Cómo le vas a pagar?');
+    // Sin todo respondido, nada de lo opcional en el papel.
+    expect(form.querySelector('[data-papel-extra]').innerHTML).toBe('');
+  });
+
+  it('con todo respondido, el papel es el resumen: lo opcional al final y el botón de guardar', () => {
+    const form = abrir('resumen');
+    expect(form.dataset.preguntaActual).toBe('resumen');
+    expect(form.classList.contains('form-papel--listo')).toBe(true);
+    expect(form.querySelector('.modal__footer--principal:not(.preguntas__pie)').hasAttribute('data-pregunta-on')).toBe(true);
+    const extra = form.querySelector('[data-papel-extra]');
+    // "Te prestó el" va con las filas; lo demás, bajo "Agrega si quieres", en su orden.
+    expect([...extra.querySelectorAll('.papel__fila .papel__k-chico')].map(k => k.textContent)).toEqual(['Te prestó el']);
+    expect(extra.querySelector('.papel__fila').textContent).toContain('Hoy, 30 de noviembre');
+    expect([...extra.querySelectorAll('.papel__mas-t')].map(k => k.textContent)).toEqual(['Te cobra interés', 'Nota']);
+    expect(extra.querySelector('.papel__mas .papel__sugerida').textContent).toBe('Sugerida');
+    expect(extra.querySelector('.papel__mas').getAttribute('aria-label')).toBe('Agregar te cobra interés, sugerida');
+    // Agregar una nota la pasa a las filas.
+    extra.querySelector('[data-preguntas-ir]:not(.papel__fila):last-child').click();
+    expect(titulo(form)).toBe('Nota');
+    form.querySelector('#nota').value = 'Pagar en efectivo';
+    form.querySelector('#nota').dispatchEvent(new Event('input', { bubbles: true }));
+    expect([...extra.querySelectorAll('.papel__fila .papel__k-chico')].map(k => k.textContent)).toEqual(['Te prestó el', 'Nota']);
+    seguir(form);
+    expect(form.dataset.preguntaActual).toBe('resumen');
+  });
+
+  it('tocar un renglón vuelve a su control con el valor puesto y, desde el renglón, recorre su grupo', () => {
+    const form = abrir('resumen');
+    form.querySelector('#l-pago').click();
+    expect(titulo(form)).toBe('¿Cómo le vas a pagar?');
+    expect(form.querySelector('input[value="cuota"]').checked).toBe(true);
+    expect(form.querySelector('#l-pago').classList.contains('papel__l--on')).toBe(true);
+    const cuota = form.querySelector('input[value="cuota"]');
+    tocar(cuota);
+    vi.advanceTimersByTime(PAUSA_ELEGIR_MS + 10);
+    // El renglón dice "como dia": sigue al día aunque ya tenga valor.
+    expect(titulo(form)).toBe('¿Qué día le pagas?');
+    form.querySelector('[data-dia="12"]').click();
+    vi.advanceTimersByTime(PAUSA_ELEGIR_MS + 10);
+    expect(form.dataset.preguntaActual).toBe('resumen');
+    expect(form.querySelector('#dia').value).toBe('12');
+  });
+
+  it('un control que elige fuera del motor avisa con "preguntas:elegido"', () => {
+    const form = abrir('resumen');
+    form.querySelector('#l-rel').click();
+    expect(titulo(form)).toBe('¿Quién es para ti?');
+    form.querySelector('[data-pregunta-on]').dispatchEvent(new CustomEvent('preguntas:elegido', { bubbles: true }));
+    vi.advanceTimersByTime(PAUSA_ELEGIR_MS + 10);
+    expect(form.dataset.preguntaActual).toBe('resumen');
+  });
+});

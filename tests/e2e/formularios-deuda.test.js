@@ -1,15 +1,15 @@
 /**
- * formularios-deuda.test.js - DEU.1 (ADR 207): los formularios de deuda del
- * lienzo "Finko · Formularios de deuda", en el teléfono de referencia
- * (393 x 873).
+ * formularios-deuda.test.js - DEU.1 (ADR 207) y DEU.2 (ADR 208): los
+ * formularios de deuda del lienzo "Finko · Formularios de deuda", en el
+ * teléfono de referencia (393 x 873).
  *
- * - D1: desde la pestaña Deudas, Registrar abre la deuda de la puerta que se
- *   ve; sin deudas no hay pista y se pregunta "¿Con quién es?".
- * - D2: la hoja se titula con el tipo.
- * - D3: la entidad en cuatro columnas, "Otra" escrita y el tipo debajo, sin
- *   desplazar.
- * - D9 y D10: "Cómo pagas" en una fecha con el calendario de Finko, y la
- *   factura de la persona sin débito automático.
+ * - ADR 207 D1 y D2: desde la pestaña Deudas, Registrar abre la deuda de la
+ *   puerta que se ve, con su título; sin deudas se pregunta "¿Con quién es?".
+ * - ADR 208, papel y teclado: el papel arriba dice lo respondido y lo que
+ *   falta, el renglón de ahora en frambuesa; abajo, la pregunta y su control.
+ *   Elegir avanza; el dinero se confirma con "Listo"; "Otra" y el nombre se
+ *   escriben en el papel; con todo respondido el papel es el resumen, con lo
+ *   opcional al final y un solo botón.
  */
 
 import { test, expect } from '@playwright/test';
@@ -33,8 +33,20 @@ async function cerrarHoja(page) {
   await expect(page.locator('#modal-compromiso[data-open]')).toHaveCount(0);
 }
 
-test.describe('DEU.1a (ADR 207 D1 y D2): desde la pestaña, directo al formulario', () => {
-  test('Registrar abre la deuda de la puerta que se ve, con su título', async ({ page }) => {
+/** Guarda y, si la cuota avisa de los intereses, registra igual. */
+async function guardar(page, form) {
+  await form.locator('button[type="submit"]').click();
+  const dialogo = page.locator('body > .modal-overlay[data-open]:not([id])');
+  if (await dialogo.count()) await dialogo.locator('[data-role="confirmar"]').click();
+}
+
+/** Marca una cifra en el teclado de Finko de la pregunta a la vista. */
+async function marcar(form, teclas) {
+  for (const t of teclas) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
+}
+
+test.describe('ADR 207 D1 y D2: desde la pestaña, directo al formulario', () => {
+  test('Registrar abre la deuda de la puerta que se ve, con su título y su papel', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: [CUENTA], compromisos: DEUDAS }));
     await page.goto('/#deudas');
     await expect(page.locator('.deuda-inv__fila[data-id="d1"]')).toBeVisible({ timeout: 10_000 });
@@ -43,21 +55,25 @@ test.describe('DEU.1a (ADR 207 D1 y D2): desde la pestaña, directo al formulari
     await registrar.click();
     const hoja = page.locator('#modal-compromiso[data-open]');
     await expect(hoja.locator('.modal__title')).toHaveText('Deuda con una entidad');
-    await expect(hoja.locator('.modal__teja use')).toHaveAttribute('href', '#i-deudas');
+    // ADR 208 D1: sin teja junto al título; el sello del papel dice "Deuda".
+    await expect(hoja.locator('.modal__teja')).toBeHidden();
+    await expect(hoja.locator('.papel .factura__tipo')).toHaveText('Deuda');
     await expect(hoja.locator('[data-preguntas-t]')).toHaveText('¿Con qué entidad es?');
     await expect(hoja.locator('.deuda-con')).toHaveCount(0);
+    await expect(hoja.locator('.etapas')).toHaveCount(0);
     await cerrarHoja(page);
 
     await page.locator('.deudas-puerta').nth(1).click();
     await expect(registrar).toHaveAttribute('aria-label', 'Agregar deuda con una persona');
     await registrar.click();
     await expect(hoja.locator('.modal__title')).toHaveText('Deuda con una persona');
-    await expect(hoja.locator('.modal__teja use')).toHaveAttribute('href', '#i-personales');
-    await expect(hoja.locator('[data-preguntas-t]')).toHaveText('¿A quién le debes?');
-    await expect(hoja.locator('.preguntas__cab .etapa')).toHaveText(['Persona', 'Cuánto', 'Cómo pagas', 'Revisar']);
+    await expect(hoja.locator('.papel .factura__tipo')).toHaveText('Deuda personal');
+    // El nombre se escribe en el papel.
+    await expect(hoja.locator('.papel #comp-descripcion')).toBeVisible();
+    await expect(hoja.locator('.papel .deuda-escribe__k')).toHaveText('¿A quién le debes?');
   });
 
-  test('sin deudas no hay puerta: Registrar pregunta "¿Con quién es?"', async ({ page }) => {
+  test('sin deudas no hay puerta: Registrar pregunta "¿Con quién es?" y sigue por el nombre', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
     await page.goto('/#deudas');
     await expect(page.locator('#sec-compromisos .deudas-vacio')).toBeVisible({ timeout: 10_000 });
@@ -65,67 +81,128 @@ test.describe('DEU.1a (ADR 207 D1 y D2): desde la pestaña, directo al formulari
     const hoja = page.locator('#modal-compromiso[data-open]');
     await expect(hoja.locator('[data-preguntas-t]')).toHaveText('¿Con quién es?');
     await expect(hoja.locator('.modal__title')).toHaveText('Nueva deuda');
-    // Elegir el tipo le pone su título a la hoja.
+    // El papel llega con el tipo elegido.
+    await expect(hoja.locator('.papel-zona')).toBeHidden();
     await hoja.locator('[data-tipo="deuda-personal"]').click();
     await expect(hoja.locator('.modal__title')).toHaveText('Deuda con una persona');
+    await expect(hoja.locator('#form-compromiso')).toHaveAttribute('data-pregunta-actual', 'nombre');
+    await expect(hoja.locator('.papel-zona')).toBeVisible();
   });
 });
 
-test.describe('DEU.1a (ADR 207 D3): la entidad, "Otra" escrita y el tipo debajo', () => {
-  test('cuatro columnas sin desplazar; escribir en "Otra" la elige y nombra la deuda', async ({ page }) => {
+test.describe('ADR 208: deuda con una entidad', () => {
+  test('logos y "Otra" escrita en el papel, el tipo, la cifra y la cuota; el papel es el resumen', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: [CUENTA], compromisos: DEUDAS }));
     await page.goto('/#deudas');
     await expect(page.locator('.deuda-inv__fila[data-id="d1"]')).toBeVisible({ timeout: 10_000 });
     await page.locator('.deudas-agregar').click();
-    const form = page.locator('#modal-compromiso[data-open] #form-compromiso');
-    await expect(form.locator('.deuda-entidad__n')).toHaveText(['Bancolombia', 'Davivienda', 'BBVA', 'Bogotá', 'Popular', 'Colpatria', 'Occidente', 'AV Villas', 'Nubank', 'Lulo Bank', 'Daviplata']);
-    const columnas = await form.locator('.deuda-entidad').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length);
-    expect(columnas).toBe(4);
-    // Todo cabe sobre "Continuar": la pista de la tarjeta, lo último.
-    const pie = await page.locator('#modal-compromiso [data-preguntas-pie]').boundingBox();
-    const pista = await form.locator('.deuda-sin-tarjeta').boundingBox();
-    expect(pista.y + pista.height).toBeLessThanOrEqual(pie.y);
+    const hoja = page.locator('#modal-compromiso[data-open]');
+    const form = hoja.locator('#form-compromiso');
+    const titulo = form.locator('[data-preguntas-t]');
+    await expect(form.locator('.deuda-entidad__n')).toHaveText(['Bancolombia', 'Davivienda', 'BBVA', 'Bogotá', 'Popular', 'Colpatria', 'Occidente', 'AV Villas', 'Nubank', 'Lulo Bank', 'Daviplata', 'Otra']);
+    expect(await form.locator('.deuda-entidad').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(4);
+    // La hoja mide lo que necesita: el papel y el teclado caben sin desplazar.
+    await expect.poll(async () => { const c = await hoja.locator('.modal').boundingBox(); return Math.round(c.y + c.height); }).toBeLessThanOrEqual(873);
+    expect((await hoja.locator('.modal').boundingBox()).y).toBeGreaterThan(0);
+    // El renglón de ahora, en frambuesa; lo que falta, punteado.
+    await expect(form.locator('#comp-papel-entidad')).toHaveClass(/papel__l--on/);
+    await expect(form.locator('#comp-papel-credito')).toHaveText('Tipo de crédito');
 
-    const otra = form.locator('#comp-entidad-otra');
+    await form.locator('.deuda-entidad__op--otra').click();
+    await expect(titulo).toHaveText('¿Cuál entidad?');
+    const otra = form.locator('.papel #comp-entidad-otra');
+    await expect(otra).toBeFocused();
     await otra.fill('Cooperativa Confiar');
-    await expect(form.locator('#comp-entidad-otra-radio')).toBeChecked();
-    await expect(form.locator('#comp-entidad-otra-teja')).toHaveText('CC');
-    await form.locator('.chip-cat', { hasText: 'Vehículo' }).click();
+    await expect(form.locator('#comp-papel-teja')).toHaveText('CC');
+    await otra.press('Enter');
+    await expect(titulo).toHaveText('¿Qué crédito es?');
+    await expect(form.locator('#comp-papel-entidad')).toHaveText('Cooperativa Confiar');
+    await form.locator('.papel-teclado .chip-cat', { hasText: 'Vehículo' }).click();
+
+    // Elegir avanza: la cifra se escribe en el papel con su lectura.
+    await expect(titulo).toHaveText('¿Cuánto debes hoy?');
+    await expect(form.locator('[data-preguntas-s]')).toHaveText('Lo que te falta, no lo que te prestaron.');
+    await expect(form.locator('[data-pregunta-on] .kp__sistema--icono')).toHaveAttribute('aria-label', 'Usar el teclado del teléfono');
+    await marcar(form, ['2', '000', '000']);
+    await expect(form.locator('#comp-papel-saldo .papel__monto')).toHaveText('$2.000.000');
+    await expect(form.locator('#comp-papel-saldo .papel__lee')).toHaveText('dos millones de pesos');
+    await expect(form.locator('[data-preguntas-seguir]')).toHaveText('Listo');
     await form.locator('[data-preguntas-seguir]').click();
-    await expect(form.locator('.preguntas__cab .etapa').first()).toHaveText('Cooperativa Confiar');
-    await expect(form.locator('[data-preguntas-s]')).toHaveText('Lo que te falta pagarle a Cooperativa Confiar, no lo que te prestaron.');
-    for (const t of ['2', '0', '0', '0', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
+
+    await expect(titulo).toHaveText('¿Cuánto pagas cada mes?');
+    await marcar(form, ['1', '5', '0', '000']);
     await form.locator('[data-preguntas-seguir]').click();
-    await form.locator('#comp-cuota').fill('150000');
-    await form.locator('[data-pregunta-on] [data-dia="31"]').last().click();
-    await expect(form.locator('#comp-cuota-confirma')).toHaveText('Pagas $150.000 el último día de cada mes.');
-    await form.locator('[data-preguntas-seguir]').click();
-    // ADR 207 D6: la tasa primero, con su porqué.
-    await expect(form.locator('[data-resumen-notas] .recibo__fila').first()).toContainText('Tasa de interés');
-    await expect(form.locator('[data-resumen-notas] .recibo__fila').first()).toContainText('Hace más preciso tu plan');
-    await form.locator('button[type="submit"]').click();
-    const dialogo = page.locator('body > .modal-overlay[data-open]:not([id])');
-    if (await dialogo.count()) await dialogo.locator('[data-role="confirmar"]').click();
+    await expect(titulo).toHaveText('¿Qué día pagas la cuota?');
+    await expect(form.locator('#comp-papel-pago')).toHaveClass(/papel__l--on/);
+    await expect(form.locator('#comp-papel-pago')).toContainText('$150.000 el');
+    await form.locator('[data-pregunta-on] .dia--ancho').click();
+
+    // Con todo respondido: el papel es el resumen y abajo, "Guardar deuda".
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+    await expect(form.locator('#comp-papel-pago')).toHaveText(/Cuota\s*\$150\.000 el último día de cada mes/);
+    await expect(form.locator('.papel__agrega')).toHaveText('Agrega si quieres');
+    const mas = form.locator('.papel__mas');
+    await expect(mas.first()).toContainText('Tasa de interés');
+    await expect(mas.first().locator('.papel__sugerida')).toHaveText('Sugerida');
+    await expect(form.locator('.papel-teclado button[type="submit"]')).toBeVisible();
+    await expect(form.locator('[data-preguntas-pie]')).toBeHidden();
+    await guardar(page, form);
     await expect.poll(async () => (await leerEstado(page)).compromisos?.at(-1)?.descripcion).toBe('Vehículo Cooperativa Confiar');
     expect((await leerEstado(page)).compromisos.at(-1)).toMatchObject({ saldoTotal: 2_000_000, cuotaMensual: 150_000, diaPago: 31 });
   });
 
-  test('a 360 x 740 también van cuatro columnas, sin palabras partidas', async ({ page }) => {
+  test('tocar un renglón vuelve a su control con el valor puesto; el de la cuota recorre la cuota y el día', async ({ page }) => {
+    await sembrar(page, estadoBase({ cuentas: [CUENTA], compromisos: DEUDAS }));
+    await page.goto('/#deudas');
+    await expect(page.locator('.deuda-inv__fila[data-id="d1"]')).toBeVisible({ timeout: 10_000 });
+    await page.evaluate(() => { const b = document.createElement('button'); b.dataset.action = 'editar-compromiso'; b.dataset.id = 'd1'; document.body.appendChild(b); b.click(); b.remove(); });
+    const form = page.locator('#modal-compromiso[data-open] #form-compromiso');
+    const titulo = form.locator('[data-preguntas-t]');
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+    await expect(form.locator('#comp-papel-entidad')).toHaveText('Davivienda');
+    await expect(form.locator('button[type="submit"]')).toHaveText('Actualizar deuda');
+    await form.locator('#comp-papel-saldo').click();
+    await expect(titulo).toHaveText('¿Cuánto debes hoy?');
+    await marcar(form, [...Array(7).fill('borrar'), '5', '5', '0', '0', '000']);
+    await expect(form.locator('#comp-papel-saldo .papel__monto')).toHaveText('$5.500.000');
+    await form.locator('[data-preguntas-seguir]').click();
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+    await form.locator('#comp-papel-pago').click();
+    await expect(titulo).toHaveText('¿Cuánto pagas cada mes?');
+    await form.locator('[data-preguntas-seguir]').click();
+    await expect(titulo).toHaveText('¿Qué día pagas la cuota?');
+    await form.locator('[data-pregunta-on] [data-dia="5"]').click();
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+    await guardar(page, form);
+    await expect.poll(async () => (await leerEstado(page)).compromisos?.find(c => c.id === 'd1')?.saldoTotal).toBe(5_500_000);
+    expect((await leerEstado(page)).compromisos.find(c => c.id === 'd1')).toMatchObject({ diaPago: 5, descripcion: 'Libre inversión Davivienda' });
+  });
+
+  test('a 360 x 740: cuatro columnas sin palabras partidas, y la hoja cabe', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
     await sembrar(page, estadoBase({ cuentas: [CUENTA], compromisos: DEUDAS }));
     await page.goto('/#deudas');
     await expect(page.locator('.deuda-inv__fila[data-id="d1"]')).toBeVisible({ timeout: 10_000 });
     await page.locator('.deudas-agregar').click();
-    const form = page.locator('#modal-compromiso[data-open] #form-compromiso');
+    const hoja = page.locator('#modal-compromiso[data-open]');
+    const form = hoja.locator('#form-compromiso');
     await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Con qué entidad es?');
     expect(await form.locator('.deuda-entidad').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(4);
     const cortados = await form.locator('.deuda-entidad__n').evaluateAll(els => els.filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent));
     expect(cortados).toEqual([]);
+    await expect.poll(async () => { const c = await hoja.locator('.modal').boundingBox(); return Math.round(c.y + c.height); }).toBeLessThanOrEqual(740);
+    expect((await hoja.locator('.modal').boundingBox()).y).toBeGreaterThanOrEqual(0);
+    // El teclado de Finko cabe entero bajo el papel.
+    await form.locator('.deuda-entidad__op', { hasText: 'Bancolombia' }).click();
+    await form.locator('.papel-teclado .chip-cat', { hasText: 'Libre inversión' }).click();
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cuánto debes hoy?');
+    const listo = await form.locator('[data-preguntas-seguir]').boundingBox();
+    expect(listo.y + listo.height).toBeLessThanOrEqual(740);
   });
 });
 
-test.describe('DEU.1c (ADR 207 D9 y D10): la deuda con una persona', () => {
-  test('en una fecha, con el calendario de Finko; la factura sin débito automático', async ({ page }) => {
+test.describe('ADR 208: deuda con una persona', () => {
+  test('el nombre en el papel, quién es, cuánto y todo en una fecha con el calendario de Finko', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: [CUENTA], compromisos: DEUDAS }));
     await page.goto('/#deudas');
     await expect(page.locator('.deuda-inv__fila[data-id="d1"]')).toBeVisible({ timeout: 10_000 });
@@ -133,48 +210,114 @@ test.describe('DEU.1c (ADR 207 D9 y D10): la deuda con una persona', () => {
     await page.locator('.deudas-agregar').click();
     const form = page.locator('#modal-compromiso[data-open] #form-compromiso');
     const titulo = form.locator('[data-preguntas-t]');
-    await form.locator('#comp-descripcion').fill('Juan Diego');
-    await form.locator('.chip-cat', { hasText: 'Prestamista' }).click();
-    await form.locator('[data-preguntas-seguir]').click();
-    await expect(titulo).toHaveText('¿Cuánto le debes a Juan Diego?');
-    await expect(form.locator('[data-preguntas-s]')).toHaveText('Lo que te falta pagarle, no lo que te prestó.');
-    for (const t of ['1', '2', '0', '0', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
+    const nombre = form.locator('.papel #comp-descripcion');
+    await nombre.fill('Juan Diego');
+    await expect(form.locator('#comp-papel-teja')).toHaveText('JD');
+    await nombre.press('Enter');
+    await expect(titulo).toHaveText('¿Quién es para ti?');
+    await expect(form.locator('#comp-papel-nombre')).toHaveText('Juan Diego');
+    await expect(form.locator('.papel-teclado .chip-cat__label')).toHaveText(['Familiar', 'Amigo', 'Vecino', 'Natillera', 'Prestamista', 'La tienda (fiado)', 'Otro']);
+    await form.locator('.papel-teclado .chip-cat', { hasText: 'Prestamista' }).click();
+    await expect(titulo).toHaveText('¿Cuánto le debes?');
+    await expect(form.locator('[data-preguntas-s]')).toHaveText('Lo que te falta, no lo que te prestó.');
+    await marcar(form, ['1', '2', '0', '0', '000']);
     await form.locator('[data-preguntas-seguir]').click();
     await expect(titulo).toHaveText('¿Cómo le vas a pagar?');
-    await expect(form.locator('.deuda-seg__t')).toHaveText(['Cada mes', 'En una fecha', 'Cuando pueda']);
-    // Las tres en un renglón.
-    const altos = await form.locator('.deuda-seg__op').evaluateAll(els => new Set(els.map(e => Math.round(e.getBoundingClientRect().top))).size);
-    expect(altos).toBe(1);
-    await form.locator('.deuda-seg__op', { hasText: 'Cuando pueda' }).click();
-    await expect(form.locator('#comp-como-confirma')).toHaveText('Sin cuota ni fecha: abonas cuando puedas.');
-    await form.locator('.deuda-seg__op', { hasText: 'En una fecha' }).click();
-    await expect(form.locator('#comp-calendario')).toBeVisible();
+    await expect(form.locator('.deuda-forma__t')).toHaveText(['Una cuota cada mes', 'Todo en una fecha', 'Cuando pueda']);
+    await form.locator('.deuda-forma', { hasText: 'Todo en una fecha' }).click();
+    await expect(titulo).toHaveText('¿Qué día le pagas todo?');
+    await expect(form.locator('#comp-papel-pago')).toContainText('Todo el');
     await form.locator('#comp-calendario [data-calf-mover="1"]').click();
     const dia = form.locator('#comp-calendario [data-calf-dia]').nth(14);
     const fecha = await dia.getAttribute('data-calf-dia');
     await dia.click();
-    await expect(form.locator('#comp-como-confirma')).toContainText('Le pagas todo el');
-    await expect(form.locator('#comp-como-confirma')).toContainText(`${Number(fecha.slice(8))} de`);
-    await form.locator('[data-preguntas-seguir]').click();
-    await expect(titulo).toHaveText('Así queda tu deuda');
-    await expect(form.locator('.preguntas__cab .etapa').nth(2)).toHaveText('En una fecha');
-    // "Te prestó el": el rótulo arriba y la fecha entera, con las filas.
-    await expect(form.locator('[data-resumen-filas]')).toContainText('Te prestó el');
-    await expect(form.locator('[data-resumen-filas]')).toContainText(/Hoy, \d+ de [a-z]+/);
-    // Sin débito automático: es de los bancos.
-    await expect(form.locator('[data-resumen-notas]')).not.toContainText('Débito automático');
-    await expect(form.locator('[data-resumen-notas] .recibo__fila', { hasText: 'Para pagar' })).toContainText('Llave o número de cuenta');
+    // Elegir la fecha sigue: con todo respondido, el papel es el resumen.
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+    await expect(form.locator('#comp-papel-pago')).toContainText(`Todo el`);
+    await expect(form.locator('#comp-papel-pago')).toContainText(`${Number(fecha.slice(8))} de`);
+    // "Te prestó el" con las filas; sin débito automático (es de los bancos).
+    await expect(form.locator('.papel__filas')).toContainText('Te prestó el');
+    await expect(form.locator('.papel__filas')).toContainText(/Hoy, \d+ de [a-z]+/);
+    await expect(form.locator('.papel__mas-t')).toHaveText(['Te cobra interés', 'Para pagar', 'Recibí este dinero', 'Nota']);
     // Con Prestamista, la ayuda de lo que suelen cobrar.
-    await form.locator('[data-resumen-notas] .recibo__fila', { hasText: 'Te cobra interés' }).click();
+    await form.locator('.papel__mas', { hasText: 'Te cobra interés' }).click();
     await expect(form.locator('#comp-cobra-interes-ayuda')).toBeVisible();
+    await form.locator('[data-pregunta-on] .toggle-row').click();
+    await form.locator('#comp-tasa').fill('3');
     await form.locator('[data-preguntas-seguir]').click();
-    await form.locator('button[type="submit"]').click();
-    const dialogo = page.locator('body > .modal-overlay[data-open]:not([id])');
-    if (await dialogo.count()) await dialogo.locator('[data-role="confirmar"]').click();
+    await expect(form.locator('.papel__filas')).toContainText('3 % al mes');
+    await guardar(page, form);
     await expect.poll(async () => (await leerEstado(page)).compromisos?.at(-1)?.descripcion).toBe('Juan Diego');
     expect((await leerEstado(page)).compromisos.at(-1)).toMatchObject({
       tipo: 'deuda-personal', categoria: 'Prestamista particular', saldoTotal: 1_200_000,
       frecuencia: 'Única vez', fechaInicio: fecha, diaPago: Number(fecha.slice(8)),
     });
+  });
+});
+
+test.describe('ADR 208: accesibilidad del papel y el teclado', () => {
+  /** axe sobre la hoja abierta: solo lo serio y lo crítico (WCAG 2.2 AA). */
+  async function violaciones(page) {
+    await page.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' });
+    return page.evaluate(async () => {
+      const raiz = document.querySelector('#modal-compromiso[data-open]');
+      const r = await window.axe.run(raiz, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } });
+      return r.violations.filter(v => v.impact === 'serious' || v.impact === 'critical')
+        .map(v => `${v.id}: ${v.nodes.map(n => n.html.slice(0, 90)).join(' | ')}`);
+    });
+  }
+
+  /** Los controles a la vista cuya zona de toque queda bajo 44 px. */
+  const zonasChicas = () => {
+    const raiz = document.querySelector('#modal-compromiso[data-open]');
+    const visible = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !e.closest('[hidden]'); };
+    const controles = [...raiz.querySelectorAll('.papel-teclado button, .papel button, .papel-teclado label:has(> input[type="radio"])')].filter(visible);
+    const out = [];
+    for (const c of controles) {
+      c.scrollIntoView({ block: 'center', inline: 'nearest' });
+      const r = c.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+      const es = (x, y) => { const e = document.elementFromPoint(x, y); return Boolean(e && (e === c || c.contains(e) || e.closest('label') === c)); };
+      const nombre = (c.getAttribute('aria-label') || c.textContent || c.className).replace(/\s+/g, ' ').trim().slice(0, 40);
+      if (!es(cx, cy)) { out.push(`tapado: ${nombre}`); continue; }
+      let up = 0; while (up < 30 && es(cx, cy - up - 1)) up++;
+      let dn = 0; while (dn < 30 && es(cx, cy + dn + 1)) dn++;
+      let lf = 0; while (lf < 30 && es(cx - lf - 1, cy)) lf++;
+      let rt = 0; while (rt < 30 && es(cx + rt + 1, cy)) rt++;
+      if (lf + rt + 1 < 44 || up + dn + 1 < 44) out.push(`${lf + rt + 1}x${up + dn + 1}: ${nombre}`);
+    }
+    return out;
+  };
+
+  test('cada pantalla de la entidad, sin violaciones graves y con zonas de 44', async ({ page }) => {
+    test.setTimeout(90_000);
+    await sembrar(page, estadoBase({ cuentas: [CUENTA], compromisos: DEUDAS }));
+    await page.goto('/#deudas');
+    await expect(page.locator('.deuda-inv__fila[data-id="d1"]')).toBeVisible({ timeout: 10_000 });
+    await page.locator('.deudas-agregar').click();
+    const form = page.locator('#modal-compromiso[data-open] #form-compromiso');
+    const malos = [];
+    const revisar = async (pantalla) => {
+      await page.waitForTimeout(300);
+      for (const v of await violaciones(page)) malos.push(`${pantalla} axe ${v}`);
+      for (const z of await page.evaluate(zonasChicas)) malos.push(`${pantalla} ${z}`);
+    };
+    await revisar('entidad');
+    await form.locator('.deuda-entidad__op', { hasText: 'Davivienda' }).click();
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Qué crédito es?');
+    await revisar('credito');
+    await form.locator('.papel-teclado .chip-cat', { hasText: 'Libre inversión' }).click();
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cuánto debes hoy?');
+    await marcar(form, ['6', '000', '000']);
+    await revisar('saldo');
+    await form.locator('[data-preguntas-seguir]').click();
+    await marcar(form, ['4', '0', '0', '000']);
+    await form.locator('[data-preguntas-seguir]').click();
+    await revisar('dia');
+    await form.locator('[data-pregunta-on] [data-dia="28"]').click();
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+    await revisar('papel');
+    expect(malos).toEqual([]);
   });
 });

@@ -12,6 +12,18 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-11)
 
+### feat(deudas): DEU.2, papel y teclado · 2026-11-30
+
+[ADR 208](DECISIONS/208-papel-y-teclado.md), página "Propuesta 2: papel y teclado" del lienzo "Finko · Formularios de deuda"; cambia los D3 a D9 y D11 del [ADR 207](DECISIONS/207-los-formularios-de-deuda.md) (la Propuesta 1, aplicada esa misma tarde). Ficha: [`contexto/deudas.md`](contexto/deudas.md). SW v874.
+
+- **Papel y teclado** (`data-papel` en `ui/preguntas.js`): arriba, el papel dice lo respondido y lo que falta, con el renglón de ahora en frambuesa; abajo, la pregunta y su control. Sin pasos, "Siguiente" ni Revisar: elegir lleva a lo que falta, el dinero se confirma con "Listo" y con todo respondido el papel es el resumen, con lo opcional al final y un solo botón. La hoja mide lo que necesita y pierde la teja del título.
+- **Entidad**, cinco respuestas: once logos y "Otra" (que se escribe en el papel), qué crédito es en tejas, cuánto debes, la cuota y su día. **Persona**, seis: el nombre en el papel, quién es para ti en tejas, cuánto le debes, cómo le vas a pagar en tres renglones y la cuota con su día o la fecha en el calendario.
+- **Corregir es tocar el renglón**: vuelve su control con el valor; el de la cuota recorre la cuota y el día. Editar abre con el papel completo.
+- Lo que se escribe en el papel cambia de lugar en el DOM; el motor ordena las preguntas por `data-pregunta-orden` (sin eso, tras "¿Con quién es?" la persona se saltaba el nombre).
+- Ícono nuevo `i-teclado` (la salida al teclado del teléfono, junto a la pregunta) y tokens `--fk-papel-frambuesa`, `--fk-tecla-bg` y compañía. Sale el CSS de DEU.1 que ya no tiene HTML. Escritorio: el mismo formulario sin el papel.
+- De paso, tres unitarias de `compromisos.test.js` y la siembra de una E2E de `hub-ahorros.test.js` leían el mes en UTC: de 7 p. m. a medianoche del último día del mes (hora de Bogotá) ya era el siguiente y tres fallaban, también en `main`. Leen el mes local.
+- Pruebas: unitarias del motor en modo papel y de los renglones; `formularios-deuda.test.js` reescrita (con axe WCAG 2.2 y zonas de 44 en cada pantalla de la entidad); `movil-mv2`, `formularios-telefono`, `telefonos` y `smoke` (CAT.2d) con el flujo nuevo; `pnpm capturas` sigue las preguntas nuevas. Unitarias 6595/6595, E2E 666/666 con `--workers=2`, 7 saltadas por la fecha (2 intermitentes, verdes al repetir: Día a día sin chips y Movimientos accesible).
+
 ### feat(deudas): DEU.1, los formularios de deuda · 2026-11-30
 
 [ADR 207](DECISIONS/207-los-formularios-de-deuda.md), lienzo "Finko · Formularios de deuda"; cambia partes del [ADR 191](DECISIONS/191-las-deudas-del-lienzo.md). Ficha: [`contexto/deudas.md`](contexto/deudas.md). SW v873.
@@ -431,12 +443,3 @@ Sin ADR: es una herramienta, la app no cambia. Sin ficha de contexto: no toca un
 - **La ficha:** si el gasto es hormiga, un aviso girasol lo dice ("Finko lo cuenta como gasto hormiga"), nunca una pregunta; "Los N gastos de X" pasa a un enlace "Ver en Movimientos" con chevrón, de 44.
 - **Después de guardar:** el aviso dice "Tinto · $4.500" (lo que dice la fila y el monto) con la consecuencia y "Deshacer".
 - Pruebas: `gastos-telefono.test.js` (el paso a paso, la fila Detalle, la ficha), `movil-mv2.test.js` (el enlace). Unitarias 6471/6471, E2E 585/585.
-
-### feat(gastos): GAS.13e, el resumen del apartado y los estados de pago · 2026-11-21
-
-[ADR 188](DECISIONS/188-gastos-especificacion-integral.md) D5. Tablero "Gastos · Rediseño integral". Ficha: [`contexto/gastos.md`](contexto/gastos.md). SW v835.
-
-- **"Resumen" en vez de "Elige el mes":** el mes de la tarjeta y "Resumen" abren una hoja con doce barras del año (la de un mes sin datos en 4 px, en el color del apartado); tocar una barra cambia de mes y la hoja sigue abierta. Debajo, el total del mes ("Sin gastos" si no hay; en Fijos y Deudas, cuántos están vencidos) y lo que lo hizo: Día a día y Límites por categoría, Fijos por pago y Deudas por deuda, con su glifo de 26 en su tono y sin fondo. Tocar una parte abre Movimientos con el apartado, el mes y la categoría puestos. Sale la frase que explicaba la hoja.
-- **Estados de pago:** lo vencido lleva la pastilla "Pagar" (no un círculo), en Fijos y en Deudas; lo pendiente, el círculo de contorno de 34 con el chulo gris, también lo de hoy o mañana; lo pagado, el círculo verde lleno y la fila al 62 %. La pastilla va al 12 % de rojo: al 18 % no llegaba a AA (ADR 123).
-- **Límites:** la fila pasada en rojo ya lo dice; sale la franja roja "pasó su límite". La ámbar del límite que va cerca se queda.
-- Pruebas: `bloque-gastos.test.js` (`partesDelMes`, la hoja), `compromisos.test.js` ("Pagar"), `presupuesto.test.js`, y en E2E el resumen que sigue abierto (`smoke.test.js`, `gastos-pestanas.test.js`). Unitarias 6470/6470, E2E 585/585.

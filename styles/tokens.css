@@ -56,6 +56,16 @@
   --fk-factura-oro:     #ebb13b;
   --fk-factura-coral:   #f77759;
 
+  /* DEU.2 (ADR 208): papel y teclado. El renglón de ahora va en frambuesa
+     sobre el papel (6,9:1 sobre --fk-papel; 6,1:1 sobre su fondo), lo que
+     falta sobre un punteado bosque y el papel sale de una ranura. La tecla
+     es la superficie de cada control sobre el teclado de Finko. */
+  --fk-papel-frambuesa:    #b3134a;
+  --fk-papel-frambuesa-bg: rgba(234, 83, 133, 0.12);
+  --fk-papel-punteado:     rgba(18, 62, 44, 0.32);
+  --fk-papel-ranura:       #070b0a;
+  --fk-tecla-bg:           #29312f;
+
   /* Los roles de color de las piezas del comprobante (assets/svg/comprobante/,
      prefijo cmp-): cada fill del dibujo de Illustrator es uno de estos, como
      las poses de Tino (ADR 095). Fijos en los dos temas: las piezas van sobre

@@ -80,6 +80,26 @@
  *   factura (la teja, el nombre y lo que es), con la cifra a la derecha, en
  *   lugar del título.
  *
+ * DEU.2 (ADR 208), papel y teclado, para quien lo pide con `data-papel` en
+ * el formulario y un `[data-papel-hoja]` (oculto) adentro:
+ *
+ * - El papel va siempre arriba y el teclado de Finko abajo: la pregunta de
+ *   ahora y su control. No hay pasos, "Siguiente" ni resumen aparte: elegir
+ *   lleva a lo que falta y, con todo respondido, el papel ya es el resumen y
+ *   abajo queda el botón de guardar.
+ * - El renglón de ahora va en frambuesa: los `[data-papel-de="saldo"]` del
+ *   papel (uno o varios ids) se marcan cuando esa es la pregunta. Tocar un
+ *   renglón (`data-preguntas-ir`) vuelve a su control con el valor puesto.
+ * - `data-papel-escribe` en un bloque de texto: va al `[data-papel-ranura]`
+ *   de su id y se escribe en el papel, con el teclado del teléfono; el
+ *   renglón `[data-papel-cede]` de ese id se esconde mientras tanto.
+ * - `[data-papel-caret-de]`: lo que se escribe abajo lleva el cursor arriba.
+ * - `[data-papel-extra]`: con todo respondido, lo opcional con valor como
+ *   filas y lo demás bajo "Agrega si quieres" (`data-papel-sugerida`: con la
+ *   estrella girasol), en el orden de `data-resumen-opcionales`.
+ * - Un control que elige fuera del motor (el calendario) avisa con el evento
+ *   `preguntas:elegido`.
+ *
  * Con pasos con nombre, elegir es seguir (GF.3, ADR 178): tocar una opción,
  * un día o una opción del desplegable de Finko lleva a la pantalla siguiente
  * cuando la pantalla queda respondida (en "¿Cuándo lo pagas?", cada cuánto
@@ -167,7 +187,8 @@ export function valorDeBloque(bloque) {
     .find(b => !b.parentElement.closest('[hidden]'));
   if (finko) return finko.querySelector('.campo-finko__v').textContent.trim();
   const pulsado = bloque.querySelector('[aria-pressed="true"]');
-  if (pulsado && !bloque.querySelector('input:not([type="hidden"]), select')) return _rotulo(pulsado);
+  // Un botón sin texto (el ícono elegido) dice su nombre accesible.
+  if (pulsado && !bloque.querySelector('input:not([type="hidden"]), select')) return _rotulo(pulsado) || pulsado.getAttribute('aria-label') || '';
   // Un interruptor con su cuenta ("Se debita sola", "Recibí este dinero").
   const casilla = bloque.querySelector('input[type="checkbox"]');
   if (casilla) {
@@ -222,30 +243,44 @@ export function montarPreguntas(form, overlay, { reabierta }) {
   const tituloResumen = form.dataset.resumenTitulo || 'Revisa antes de guardar';
   // GF.2 (ADR 177 D1): los pasos con nombre; el último es el resumen.
   const pasos = form.dataset.pasos ? form.dataset.pasos.split('|') : null;
+  // DEU.2 (ADR 208): papel y teclado.
+  const papel = 'papel' in form.dataset ? form.querySelector('[data-papel-hoja]') : null;
   const cab = overlay.querySelector('.modal__header');
   const cuerpo = form.closest('.modal__body');
   const pie = [...form.children].find(el => el.matches('.modal__footer--principal'));
-  const todos = () => [...form.querySelectorAll('[data-pregunta], [data-opcional]')];
-  const preguntas = () => [...form.querySelectorAll('[data-pregunta]')].filter(b => !b.hidden);
+  // DEU.2: en el papel, lo que se escribe en él cambia de lugar; el orden de
+  // las preguntas sigue siendo el del formulario (`data-pregunta-orden`).
+  const enOrden = (lista) => (papel ? lista.sort((a, b) => Number(a.dataset.preguntaOrden) - Number(b.dataset.preguntaOrden)) : lista);
+  const todos = () => enOrden([...form.querySelectorAll('[data-pregunta], [data-opcional]')]);
+  const preguntas = () => enOrden([...form.querySelectorAll('[data-pregunta]')]).filter(b => !b.hidden);
   const idDe = (b) => b.dataset.preguntaId || (b.dataset.preguntaId = `p${todos().indexOf(b)}`);
   todos().forEach(idDe);
+  if (papel) todos().forEach((b, i) => { b.dataset.preguntaOrden = String(i); });
 
-  const progreso = pasos
-    ? `<ol class="etapas" aria-label="Pasos" data-preguntas-pasos>${pasos.map(p => `<li class="etapa" data-paso-de="${_esc(p)}">${_esc(p)}</li>`).join('')}</ol>`
-    : `<div class="prog" role="progressbar" aria-label="${_esc(nombre)}" aria-valuemin="1"></div>`;
+  const progreso = papel ? ''
+    : pasos
+      ? `<ol class="etapas" aria-label="Pasos" data-preguntas-pasos>${pasos.map(p => `<li class="etapa" data-paso-de="${_esc(p)}">${_esc(p)}</li>`).join('')}</ol>`
+      : `<div class="prog" role="progressbar" aria-label="${_esc(nombre)}" aria-valuemin="1"></div>`;
   form.classList.add('form-preguntas');
+  if (papel) form.classList.add('form-papel');
   form.insertAdjacentHTML('afterbegin', `
       <div class="preguntas__cab">
         ${progreso}
         <p class="preg__n" data-preguntas-n></p>
         <div class="preguntas__ctx" data-preguntas-ctx hidden></div>
         <div class="preg__fila">
-          <h3 class="preg__t" tabindex="-1" data-preguntas-t></h3>
+          <h3 class="preg__t" tabindex="-1" id="${_esc(form.id || 'preguntas')}-t" data-preguntas-t></h3>
           <span class="form-optional preg__opcional" data-preguntas-opcional hidden>Opcional</span>
         </div>
         <p class="preg__s" data-preguntas-s></p>
       </div>`);
-  form.insertAdjacentHTML('beforeend', `
+  // En el papel, el resumen es el papel mismo (DEU.2): sin factura aparte.
+  form.insertAdjacentHTML('beforeend', papel ? `
+      <div class="preguntas__resumen" data-preguntas-resumen hidden></div>
+      <div class="modal__footer modal__footer--principal preguntas__pie" data-preguntas-pie>
+        <button type="button" class="btn btn-secondary preguntas__saltar" data-preguntas-saltar hidden></button>
+        <button type="button" class="btn btn-primary" data-preguntas-seguir></button>
+      </div>` : `
       <div class="preguntas__resumen" data-preguntas-resumen>
         <div class="factura factura--resumen">
           <div class="factura__papel">
@@ -275,6 +310,7 @@ export function montarPreguntas(form, overlay, { reabierta }) {
       </div>`);
   // El pie de guardar va al final, para el resumen.
   if (pie) form.appendChild(pie);
+  if (papel) _armarPapel(form, papel);
   const cabTxt = form.querySelector('.preguntas__cab');
   // GF.3 (ADR 178 D3): lo que entra con cada pantalla, además del bloque (la
   // barra de pasos se queda quieta).
@@ -291,7 +327,7 @@ export function montarPreguntas(form, overlay, { reabierta }) {
       if ('cifra' in bloque.dataset) {
         _montarCifra(bloque, dinero);
       } else {
-        bloque.insertAdjacentHTML('beforeend', `<div class="kp-zona" data-kp-zona>${htmlTecladoFinko()}</div>`);
+        bloque.insertAdjacentHTML('beforeend', `<div class="kp-zona" data-kp-zona>${htmlTecladoFinko({ icono: Boolean(papel) })}</div>`);
         montarTecladoFinko(bloque.querySelector('[data-kp-zona]'), dinero);
       }
     }
@@ -312,6 +348,7 @@ export function montarPreguntas(form, overlay, { reabierta }) {
   let actual = null;      // id de la pregunta, o 'resumen'
   let desdeResumen = false;
   let espera = null;      // el paso pendiente tras elegir (GF.3)
+  let grupoPapel = null;  // DEU.2: los ids del renglón tocado ("cuota dia")
 
   const mostrar = (on) => {
     for (const el of [...todos(), resumen, pie, pieSeguir].filter(Boolean)) el.toggleAttribute('data-pregunta-on', on.includes(el));
@@ -327,6 +364,18 @@ export function montarPreguntas(form, overlay, { reabierta }) {
   const destinoDe = (bloque) => {
     const lista = preguntas();
     const i = lista.indexOf(bloque);
+    // DEU.2 (ADR 208): en el papel, a lo que falta (después de esta y, si no,
+    // desde el principio); con todo respondido, el papel ya es el resumen.
+    if (papel) {
+      // Desde un renglón de varios datos, sus preguntas van en fila.
+      if (grupoPapel?.includes(idDe(bloque))) {
+        const delGrupo = lista.slice(i + 1).find(b => grupoPapel.includes(idDe(b)));
+        if (delGrupo) return idDe(delGrupo);
+      }
+      const pendiente = (b) => b !== bloque && falta(b);
+      const sig = lista.slice(i + 1).find(pendiente) ?? lista.slice(0, Math.max(i, 0)).find(pendiente);
+      return sig ? idDe(sig) : 'resumen';
+    }
     if (i < 0) return 'resumen';
     const sig = lista[i + 1];
     if (desdeResumen) return mismoPaso(bloque, sig) ? idDe(sig) : 'resumen';
@@ -345,6 +394,7 @@ export function montarPreguntas(form, overlay, { reabierta }) {
   };
 
   const pintarProgreso = (i, total, paso) => {
+    if (papel) return;
     if (pasos) {
       const n = paso ? Math.max(0, pasos.indexOf(paso)) : pasos.length - 1;
       const conElegido = 'pasosElegido' in form.dataset;
@@ -499,6 +549,58 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     cajaAviso.hidden = !cajaAviso.innerHTML;
   };
 
+  /**
+   * DEU.2 (ADR 208): el papel dice dónde vas. Marca el renglón de ahora, cede
+   * el renglón al bloque que se escribe en él, pone el cursor y, con todo lo
+   * obligatorio respondido, pinta lo opcional al final.
+   */
+  const pintarPapel = () => {
+    if (!papel) return;
+    papel.dataset.papelActual = actual ?? '';
+    const de = (el, attr) => (el.getAttribute(attr) ?? '').split(/\s+/).includes(actual);
+    for (const l of papel.querySelectorAll('[data-papel-de]')) {
+      const on = de(l, 'data-papel-de');
+      l.classList.toggle('papel__l--on', on);
+      if (on) l.setAttribute('aria-current', 'true');
+      else l.removeAttribute('aria-current');
+    }
+    for (const l of papel.querySelectorAll('[data-papel-cede]')) l.hidden = de(l, 'data-papel-cede');
+    for (const c of papel.querySelectorAll('[data-papel-caret-de]')) c.classList.toggle('papel__caret', de(c, 'data-papel-caret-de'));
+    const extra = papel.querySelector('[data-papel-extra]');
+    if (!extra) return;
+    if (preguntas().some(falta)) { extra.innerHTML = ''; return; }
+    const orden = form.dataset.resumenOpcionales ? form.dataset.resumenOpcionales.split('|') : [];
+    const pos = (b) => { const i = orden.indexOf(b.dataset.opcional); return i < 0 ? Infinity : i; };
+    const con = [];
+    const sin = [];
+    for (const b of todos()) {
+      if (!('opcional' in b.dataset) || b.hidden || b.dataset.resumen === '') continue;
+      const valor = valorDeBloque(b);
+      (valor ? con : sin).push({ b, valor });
+    }
+    // "Te prestó el" (`data-resumen-fila`) va primero, con las filas.
+    con.sort((x, y) => (Number('resumenFila' in y.b.dataset) - Number('resumenFila' in x.b.dataset)) || (pos(x.b) - pos(y.b)));
+    sin.sort((x, y) => pos(x.b) - pos(y.b));
+    const ico = (b, rotulo) => {
+      const propio = b.querySelector('[data-resumen-icono]');
+      return propio ? _copia(propio) : `<svg class="icon" aria-hidden="true" focusable="false"><use href="#${simboloDeFilaFactura(rotulo)}"/></svg>`;
+    };
+    const filas = con.map(({ b, valor }) => {
+      const rotulo = b.dataset.resumen || b.dataset.opcional;
+      const id = idDe(b);
+      return `<button type="button" class="papel__l papel__fila${id === actual ? ' papel__l--on' : ''}" data-preguntas-ir="${_esc(id)}" aria-label="${_esc(`${rotulo}: ${valor}. Cambiar`)}"><span class="papel__ico" aria-hidden="true">${ico(b, rotulo)}</span><span class="papel__barra" aria-hidden="true"></span><span class="papel__txt"><span class="papel__k-chico">${_esc(rotulo)}</span><span class="papel__v-fila">${_esc(valor)}</span></span><svg class="icon papel__chev" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>`;
+    });
+    const mas = sin.map(({ b }) => {
+      const rotulo = b.dataset.opcional;
+      const id = idDe(b);
+      const sugerida = 'papelSugerida' in b.dataset;
+      return `<button type="button" class="papel__mas${id === actual ? ' papel__mas--on' : ''}" data-preguntas-ir="${_esc(id)}" aria-label="${_esc(`Agregar ${rotulo.toLowerCase()}${sugerida ? ', sugerida' : ''}`)}"><span class="papel__mas-ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="papel__mas-t">${_esc(rotulo)}</span>${sugerida ? '<span class="papel__sugerida" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Sugerida</span>' : ''}</button>`;
+    });
+    const corte = '<div class="papel__corte papel__corte--puntos" aria-hidden="true"></div>';
+    extra.innerHTML = (filas.length ? `${corte}<div class="papel__filas">${filas.join('')}</div>` : '')
+      + (mas.length ? `${corte}<p class="papel__agrega">Agrega si quieres</p><div class="papel__agregar" role="group" aria-label="Agrega si quieres">${mas.join('')}</div>` : '');
+  };
+
   // TEL.1c (ADR 199 D15): los frenos del toque; cada pantalla nueva vuelve
   // a contar la gracia (ui/toque.js).
   const esToque = vigilarToques(form);
@@ -531,10 +633,23 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     ctx.hidden = true;
     opc.hidden = true;
     btnSaltar.hidden = true;
+    // DEU.2: lo que se escribe en el papel no lleva la pregunta abajo (su
+    // renglón la dice) y el papel completo tampoco: abajo queda el botón.
+    let enPapel = null;
+    if (papel) {
+      enPapel = id === 'resumen' ? null : todos().find(b => idDe(b) === id && 'papelEscribe' in b.dataset) ?? null;
+      cabTxt.hidden = id === 'resumen' || Boolean(enPapel);
+      form.classList.toggle('form-papel--escribe', Boolean(enPapel));
+      form.classList.toggle('form-papel--listo', id === 'resumen');
+    }
     if (id === 'resumen') {
       desdeResumen = false;
-      pintarResumen();
-      mostrar([resumen, pie]);
+      grupoPapel = null;
+      if (papel) mostrar([pie]);
+      else {
+        pintarResumen();
+        mostrar([resumen, pie]);
+      }
       pintarProgreso(total, total, null);
       n.textContent = '';
       t.textContent = tituloResumen;
@@ -555,7 +670,7 @@ export function montarPreguntas(form, overlay, { reabierta }) {
       mostrar([bloque, pieSeguir]);
       medirTejas(bloque);
       pintarProgreso(opcional ? total : i, total, opcional ? null : bloque.dataset.paso);
-      if (pasos) n.textContent = '';
+      if (pasos || papel) n.textContent = '';
       else n.textContent = opcional ? (nombre ?? '') : `${nombre ? `${nombre} · ` : ''}${i + 1} de ${total}${i + 1 === total ? ' · la última' : ''}`;
       const fuente = opcional ? null : bloque.querySelector('[data-contexto]');
       ctx.innerHTML = fuente ? _copia(fuente) : '';
@@ -569,24 +684,40 @@ export function montarPreguntas(form, overlay, { reabierta }) {
       btnSaltar.textContent = saltable ? bloque.dataset.saltar : '';
       const destino = destinoDe(bloque);
       const listo = opcional || (desdeResumen && destino === 'resumen');
-      btnSeguir.innerHTML = _esc(listo ? 'Listo' : (bloque.dataset.seguir || (destino === 'resumen' ? 'Ver el resumen' : 'Siguiente')));
-      if (!listo && (destino !== 'resumen' || pasos)) btnSeguir.insertAdjacentHTML('beforeend', '<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>');
+      // DEU.2 (ADR 208): en el papel, escribir se confirma con "Listo".
+      if (papel) btnSeguir.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>Listo';
+      else {
+        btnSeguir.innerHTML = _esc(listo ? 'Listo' : (bloque.dataset.seguir || (destino === 'resumen' ? 'Ver el resumen' : 'Siguiente')));
+        if (!listo && (destino !== 'resumen' || pasos)) btnSeguir.insertAdjacentHTML('beforeend', '<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>');
+      }
       // Elegir avanza al tocar: el pie sobra salvo que haya algo que escribir.
       // Con pasos con nombre, también desde el resumen; "Sin empresa" se
-      // queda solo en el pie (GF.3, ADR 178 D1).
-      const eleccion = _esEleccion(bloque) && !opcional && (!desdeResumen || Boolean(pasos));
+      // queda solo en el pie (GF.3, ADR 178 D1). En el papel, igual.
+      const eleccion = _esEleccion(bloque) && !opcional && (!desdeResumen || Boolean(pasos) || Boolean(papel));
       pieSeguir.classList.toggle('preguntas__pie--suave', eleccion && !saltable);
       btnSeguir.hidden = eleccion && saltable;
     }
     const iActual = lista.findIndex(b => idDe(b) === id);
     const anterior = id === 'resumen' ? lista.at(-1) : lista[iActual - 1];
     if (atras) {
-      atras.hidden = id === 'resumen'
+      // DEU.2: en el papel se corrige tocando el renglón, sin Atrás.
+      atras.hidden = papel ? true : id === 'resumen'
         ? form.dataset.preguntasInicio === 'resumen'
         : !anterior && !desdeResumen;
       atras.setAttribute('aria-label', id === 'resumen' ? 'Volver a la última pregunta' : 'Volver a la pregunta anterior');
     }
     if (cuerpo) cuerpo.scrollTop = 0;
+    if (papel) {
+      pintarPapel();
+      // El renglón de ahora, a la vista dentro del papel.
+      const linea = papel.querySelector('.papel__l--on:not([hidden]), [data-pregunta-on]');
+      linea?.scrollIntoView?.({ block: 'nearest' });
+      if (foco) {
+        const campo = enPapel?.querySelector('input:not([type="hidden"]):not([type="radio"]):not([type="checkbox"])');
+        (campo ?? (id === 'resumen' ? papel : t)).focus({ preventScroll: true });
+      }
+      return;
+    }
     // GF.3 (ADR 178 D3): el bloque entra solo (pasa de oculto a visible); la
     // cabecera es la misma, así que su animación se reinicia a mano.
     if (entran.length) {
@@ -634,7 +765,8 @@ export function montarPreguntas(form, overlay, { reabierta }) {
    * Sin pasos, como siempre: al momento, después del `change` del toque.
    */
   const seguirTrasElegir = () => {
-    if (!pasos) { setTimeout(seguir, 0); return; }
+    // DEU.2: en el papel también se ve lo elegido un instante.
+    if (!pasos && !papel) { setTimeout(seguir, 0); return; }
     if (espera) return;
     const desde = actual;
     espera = setTimeout(() => {
@@ -671,7 +803,12 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     const etapa = e.target.closest('[data-preguntas-paso]');
     if (etapa) { desdeResumen = false; ir(etapa.dataset.preguntasPaso); return; }
     const a = e.target.closest('[data-preguntas-ir]');
-    if (a) { desdeResumen = true; ir(a.dataset.preguntasIr); return; }
+    if (a) {
+      desdeResumen = true;
+      grupoPapel = a.dataset.papelDe ? a.dataset.papelDe.split(/\s+/) : null;
+      ir(a.dataset.preguntasIr);
+      return;
+    }
     const avanza = e.target.closest('[data-pregunta-avanza]');
     if (avanza) { estado.id = actual; estado.avanzar = !desdeResumen; estado.alResumen = desdeResumen; return; }
     // Una opción tocada con el dedo responde y sigue (ui/toque.js), salvo en
@@ -690,6 +827,15 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     const bloque = e.target.closest('[data-pregunta]');
     if (bloque?.matches('[data-pregunta-on]') && !e.target.closest('[data-no-avanza]')) seguirTrasElegir();
   });
+  if (papel) {
+    // DEU.2: lo que se escribe o se elige se ve en el papel al momento; un
+    // control que elige fuera del motor (el calendario) avisa con su evento.
+    form.addEventListener('input', pintarPapel);
+    form.addEventListener('change', pintarPapel);
+    form.addEventListener('preguntas:elegido', (e) => {
+      if (e.target.closest?.('[data-pregunta-on]')) seguirTrasElegir();
+    });
+  }
   form.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter' || e.isComposing || actual === 'resumen') return;
     if (e.target.matches('textarea, button')) return;
@@ -704,7 +850,7 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     if (bloque) { desdeResumen = true; ir(idDe(bloque)); }
   }).observe(form, { attributes: true, subtree: true, attributeFilter: ['aria-invalid'] });
 
-  _controles.set(form, { ir: (id) => ir(id), pasos: Boolean(pasos), elegido: seguirTrasElegir });
+  _controles.set(form, { ir: (id) => ir(id), pasos: Boolean(pasos) || Boolean(papel), elegido: seguirTrasElegir });
   // Primera vez, o el mismo formulario vuelto a pintar por el dominio.
   if (estado.id && estado.avanzar) {
     const lista = preguntas();
@@ -721,10 +867,47 @@ export function montarPreguntas(form, overlay, { reabierta }) {
 
 const _controles = new WeakMap();
 
+/**
+ * DEU.2 (ADR 208): arma papel y teclado. El papel (`[data-papel-hoja]`) va
+ * en su zona, que se desplaza si no cabe; debajo, la ranura de donde sale, y
+ * el teclado de Finko con la pregunta, los bloques y los pies. Los bloques
+ * `data-papel-escribe` pasan a su renglón del papel. Los campos ocultos se
+ * quedan donde estaban: el `FormData` no cambia.
+ * @param {HTMLFormElement} form
+ * @param {HTMLElement} hoja
+ */
+function _armarPapel(form, hoja) {
+  hoja.hidden = false;
+  hoja.tabIndex = -1;
+  if (!hoja.hasAttribute('aria-label')) hoja.setAttribute('aria-label', form.dataset.resumenTitulo || 'Revisa antes de guardar');
+  for (const b of form.querySelectorAll('[data-papel-escribe]')) {
+    const ranura = hoja.querySelector(`[data-papel-ranura="${CSS.escape(b.dataset.preguntaId ?? '')}"]`);
+    if (ranura) ranura.appendChild(b);
+  }
+  const zona = document.createElement('div');
+  zona.className = 'papel-zona';
+  hoja.before(zona);
+  zona.appendChild(hoja);
+  const ranura = document.createElement('div');
+  ranura.className = 'papel-ranura';
+  ranura.setAttribute('aria-hidden', 'true');
+  const teclado = document.createElement('div');
+  teclado.className = 'papel-teclado';
+  teclado.setAttribute('role', 'group');
+  teclado.setAttribute('aria-labelledby', `${form.id || 'preguntas'}-t`);
+  // La mini-hoja se queda en el formulario: se ubica contra la hoja entera.
+  for (const el of [...form.children]) {
+    if (el === zona || el.matches('input[type="hidden"], .mini-hoja')) continue;
+    teclado.appendChild(el);
+  }
+  form.append(zona, ranura, teclado);
+}
+
 /** ¿La pregunta se responde eligiendo (y avanza al tocar)? */
 function _esEleccion(bloque) {
   if ('noAvanza' in bloque.dataset) return false;
-  return Boolean(bloque.querySelector('input[type="radio"], [data-pregunta-avanza]')) || bloque.dataset.control === 'dia';
+  // DEU.2: `data-elige`, un control que elige fuera del motor (el calendario).
+  return Boolean(bloque.querySelector('input[type="radio"], [data-pregunta-avanza]')) || bloque.dataset.control === 'dia' || 'elige' in bloque.dataset;
 }
 
 /**

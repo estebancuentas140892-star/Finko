@@ -587,7 +587,7 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
 .form-preguntas { gap: var(--fk-space-4); }
 /* Un plegable que guarda bloques opcionales ("Más opciones" del gasto fijo)
    se ve cuando uno de ellos está en pantalla; sus otros bloques, no. */
-.form-preguntas > :not([data-pregunta-on]):not(:has([data-pregunta-on])):not(input[type="hidden"]):not(.preguntas__cab):not(.mini-hoja) { display: none; }
+.form-preguntas > :not([data-pregunta-on]):not(:has([data-pregunta-on])):not(input[type="hidden"]):not(.preguntas__cab):not(.mini-hoja):not(.papel-zona):not(.papel-ranura):not(.papel-teclado) { display: none; }
 .form-preguntas [data-opcional]:not([data-pregunta-on]) { display: none; }
 .preguntas__cab { display: flex; flex-direction: column; gap: var(--fk-space-2); }
 /* Pasos con nombre (GF.2, ADR 177 D1): las `.etapas` de Registrar gasto. */
@@ -2589,57 +2589,6 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
 .deuda-entidad__radio:checked + .deuda-entidad__teja { box-shadow: 0 0 0 2px var(--fk-bg-surface), 0 0 0 4px var(--fk-section-accent); }
 .deuda-entidad__radio:checked ~ .deuda-entidad__n { color: var(--fk-text-primary); font-weight: var(--fk-font-bold); }
 .deuda-entidad__radio:focus-visible + .deuda-entidad__teja { outline: 2px solid var(--fk-border-focus); outline-offset: 4px; }
-/* "Otra": un campo siempre a la vista; escribir la elige (su radio va
-   oculto adentro) y la teja pasa del "+" a las iniciales. */
-.deuda-entidad__otra {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 52px;
-  margin-top: var(--fk-space-4);
-  padding: 0 14px 0 10px;
-  border: 1.5px solid var(--fk-border-default);
-  border-radius: 16px;
-  background: var(--fk-bg-elevated);
-}
-.deuda-entidad__otra:focus-within,
-.deuda-entidad__otra:has(.deuda-entidad__radio:checked) { border-color: var(--fk-section-accent); }
-.deuda-entidad__otra-teja {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border: 1.5px dashed var(--fk-border-strong);
-  border-radius: 9px;
-  color: var(--fk-text-secondary);
-  font-family: var(--fk-font-display);
-  font-size: 0.75rem;
-  font-weight: var(--fk-font-extrabold);
-}
-.deuda-entidad__otra-teja .icon { width: 16px; height: 16px; }
-.deuda-entidad__otra:has(.deuda-entidad__radio:checked) .deuda-entidad__otra-teja {
-  border: 0;
-  background: color-mix(in srgb, var(--fk-section-accent) 22%, transparent);
-  color: var(--fk-section-accent);
-}
-.deuda-entidad__otra-in {
-  flex: 1;
-  min-width: 0;
-  min-height: 44px;
-  border: 0;
-  background: none;
-  color: var(--fk-text-primary);
-  font: inherit;
-  font-size: 0.9375rem;
-  font-weight: var(--fk-font-semibold);
-  outline: none;
-}
-.deuda-entidad__otra-in::placeholder { color: var(--fk-text-secondary); font-weight: var(--fk-font-regular); }
-.deuda-entidad__otra-ok { display: none; flex: none; width: 20px; height: 20px; color: var(--fk-section-accent); }
-.deuda-entidad__otra:has(.deuda-entidad__radio:checked) .deuda-entidad__otra-ok { display: block; }
-.deuda-entidad__otra:has(.deuda-entidad__radio:focus-visible) { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }
 /* La tarjeta se agrega en Mis cuentas: un renglón con su enlace. */
 .deuda-sin-tarjeta {
   display: flex;
@@ -2653,19 +2602,6 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
 .deuda-sin-tarjeta > .icon { flex: none; width: 16px; height: 16px; margin-top: 1px; }
 .deuda-sin-tarjeta .link { min-height: 0; padding: 0; font-size: inherit; }
 
-/* La línea que confirma la cuota o la fecha (ADR 207 D5 y D9). */
-.deuda-confirma {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  margin: 0;
-  font-size: 0.875rem;
-  line-height: 1.4;
-  color: var(--fk-text-secondary);
-}
-.deuda-confirma[hidden] { display: none; }
-.deuda-confirma > .icon { flex: none; width: 18px; height: 18px; margin-top: 1px; }
-.deuda-confirma b { color: var(--fk-text-primary); font-weight: var(--fk-font-bold); }
 
 /* El dinero de la cuota, con el teclado del teléfono. */
 .deuda-cuota { display: flex; flex-direction: column; gap: var(--fk-space-3); }
@@ -2696,61 +2632,9 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
   font-variant-numeric: tabular-nums;
   outline: none;
 }
-.deuda-monto--chico .deuda-monto__caja { min-height: 52px; }
-.deuda-monto--chico .deuda-monto__in { font-size: 1.375rem; }
 
-/* Quién: el nombre con sus iniciales y qué es tuyo. */
-.deuda-quien { display: flex; flex-direction: column; gap: var(--fk-space-4); }
-.deuda-quien > .form-group { margin: 0; }
-.deuda-quien__campo { display: flex; flex-direction: column; }
-.deuda-quien__caja {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 56px;
-  padding: 0 14px 0 10px;
-  border: 1.5px solid var(--fk-border-default);
-  border-radius: 16px;
-  background: var(--fk-bg-elevated);
-}
-.deuda-quien__caja:focus-within { border-color: var(--fk-section-accent); }
-.deuda-quien__avatar {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: var(--fk-radius-full);
-  background: color-mix(in srgb, var(--fk-section-accent) 22%, transparent);
-  color: var(--fk-section-accent);
-  font-family: var(--fk-font-display);
-  font-size: 0.8125rem;
-  font-weight: var(--fk-font-extrabold);
-}
-.deuda-quien__avatar:empty { display: none; }
-.deuda-quien__in { flex: 1; min-width: 0; border: 0; background: none; color: var(--fk-text-primary); font: inherit; font-size: 1.0625rem; font-weight: var(--fk-font-semibold); outline: none; }
-
-/* Cómo pagas (DEU.1c, ADR 207 D9): las tres formas en una línea y debajo lo
-   de la elegida, sin cajas dentro de cajas. */
+/* Cómo le vas a pagar (DEU.2, ADR 208 D6): sus formas, una por renglón. */
 .deuda-como { display: flex; flex-direction: column; gap: var(--fk-space-4); }
-/* Cada opción ocupa lo que dice: así "Cuando pueda" no se parte desde 360. */
-.deuda-seg {
-  display: flex;
-  gap: 4px;
-  padding: 4px;
-  border-radius: var(--fk-radius-full);
-  background: var(--fk-bg-elevated);
-}
-.deuda-seg__op { position: relative; display: grid; flex: 1 1 auto; place-items: center; min-height: 44px; padding: 0 8px; border-radius: var(--fk-radius-full); cursor: pointer; }
-.deuda-seg__radio { position: absolute; opacity: 0; pointer-events: none; }
-.deuda-seg__t { font-size: 0.875rem; font-weight: var(--fk-font-semibold); line-height: 1.2; color: var(--fk-text-secondary); text-align: center; }
-.deuda-seg__op:has(.deuda-seg__radio:checked) { background: var(--fk-bg-surface); box-shadow: 0 1px 2px color-mix(in srgb, var(--fk-text-primary) 12%, transparent); }
-.deuda-seg__op:has(.deuda-seg__radio:checked) .deuda-seg__t { color: var(--fk-text-primary); font-weight: var(--fk-font-bold); }
-.deuda-seg__op:has(.deuda-seg__radio:focus-visible) { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }
-.deuda-forma__mas { display: flex; flex-direction: column; gap: var(--fk-space-3); }
-.deuda-forma__mas[hidden] { display: none; }
-.deuda-forma__mas > .form-group { margin: 0; }
-.deuda-forma__mas > .deuda-paso__k { margin: var(--fk-space-1) 0 0; }
 
 /* La factura con su teja: el nombre a la izquierda y la cifra a la derecha. */
 .factura__quien { display: flex; align-items: center; gap: 12px; padding: 12px 0; }
@@ -2816,13 +2700,10 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
   .deuda-entidad { row-gap: 8px; }
   .deuda-entidad__teja { width: 42px; height: 42px; border-radius: 13px; }
   .deuda-entidad__n { font-size: 0.6875rem; }
-  .deuda-entidad__otra { min-height: 48px; margin-top: var(--fk-space-3); }
   .deuda-sin-tarjeta { margin-top: var(--fk-space-2); font-size: 0.75rem; }
   .deuda-credito .deuda-paso__k { margin-bottom: 6px; }
   .deuda-credito .deuda-chips { gap: 6px; }
   .deuda-credito .deuda-chips .chip-cat { min-height: 38px; }
-  .deuda-seg__op { padding: 0 4px; }
-  .deuda-seg__t { font-size: 0.8125rem; }
 }
 
 /* ════════════════════════════════════════════════════════════
@@ -3593,5 +3474,405 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
     color: var(--fk-factura-tinta-2);
     font-size: 0.8125rem;
     line-height: 1.125rem;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════
+   DEU.2 (ADR 208): papel y teclado, la propuesta 2 del lienzo
+   "Finko · Formularios de deuda". La deuda se escribe en su papel
+   mientras se responde; abajo, el teclado de Finko con la pregunta
+   de ahora y su control. Solo en el teléfono (ui/preguntas.js con
+   `data-papel`): escritorio no arma el papel.
+   ════════════════════════════════════════════════════════════ */
+
+/* La hoja mide lo que necesita (ADR 123 D1: alto máximo) y detrás se ve la
+   pestaña de donde vienes. Sin teja junto al título: el sello ya lo dice. */
+@media (max-width: 1023.98px) {
+  .modal:has(> .modal__body > .form-papel) { height: auto; }
+}
+.modal:has(> .modal__body > .form-papel) .modal__teja { display: none; }
+.modal__body:has(> .form-papel) { padding: 0; overflow: hidden; }
+.form-preguntas.form-papel { flex: 1 1 auto; min-height: 0; gap: 0; }
+/* "¿Con quién es?" va antes del papel. */
+.form-papel[data-pregunta-actual="tipo"] :is(.papel-zona, .papel-ranura) { display: none; }
+
+/* ── El papel ─────────────────────────────────────────────── */
+.papel-zona {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px 30px 0;
+  scrollbar-width: none;
+}
+.papel-zona::-webkit-scrollbar { display: none; }
+.papel { flex: none; margin-top: auto; filter: var(--fk-papel-sombra); }
+/* El papel completo recibe el foco para el lector: sin contorno. */
+.papel:focus { outline: none; }
+.papel__hoja {
+  container: papel / inline-size;
+  padding: 22px 16px 16px;
+  background: var(--fk-papel);
+  color: var(--fk-factura-tinta);
+  -webkit-mask:
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 16px 51% repeat-x,
+    linear-gradient(#000 0 0) bottom / 100% 51% no-repeat;
+  mask:
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 16px 51% repeat-x,
+    linear-gradient(#000 0 0) bottom / 100% 51% no-repeat;
+}
+.papel .factura__sello { justify-content: flex-start; gap: 8px; padding: 0; background: none; }
+.papel .factura__rayas { display: none; }
+.papel .factura__disco { width: 20px; height: 20px; border: 0; border-radius: 0; box-shadow: none; }
+.papel .factura__disco .marca-isotipo { width: 17px; }
+.papel .factura__marca { font-family: var(--fk-font-display); font-size: 0.9375rem; font-weight: var(--fk-font-extrabold); color: var(--fk-factura-tinta); }
+.papel .factura__tipo {
+  margin-inline-start: auto;
+  font-size: 0.6875rem;
+  font-weight: var(--fk-font-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fk-factura-tinta-2);
+}
+.papel__corte { height: 3px; margin: 10px 0; }
+.papel__corte--puntos { background: radial-gradient(circle, var(--fk-factura-marco) 1.2px, transparent 1.6px) left center / 7px 3px repeat-x; }
+.papel__corte--guiones { margin: 12px 0 10px; background: repeating-linear-gradient(90deg, var(--fk-factura-marco) 0 11px, transparent 11px 19px); }
+
+/* Un renglón: lo respondido, o su rótulo sobre la línea punteada. Se toca
+   para cambiarlo; la zona táctil llega a 44 px (ADR 199 D15). */
+.papel__l {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  width: 100%;
+  min-height: 32px;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.papel__l::before { content: ''; position: absolute; inset: -6px 0; }
+.papel__quien .papel__l { min-height: 28px; padding-block: 0; align-items: center; }
+/* Dos renglones a 24 px: cada zona crece hacia afuera (el sello arriba, el
+   corte abajo) para llegar a 44 sin pisar la del otro. */
+.papel__quien .papel__l--n::before { inset: -20px 0 0; }
+.papel__quien .papel__l--s::before { inset: 0 0 -20px; }
+.papel__l, .papel [data-pregunta] { scroll-margin: 16px 0 20px; }
+.papel__quien .papel__l--on { padding-block: 6px; }
+.papel__l:focus-visible { outline: 2px solid var(--fk-factura-marco); outline-offset: 2px; }
+.papel__k { font-size: 0.875rem; font-weight: var(--fk-font-medium); line-height: 1.3; color: var(--fk-factura-tinta-2); white-space: nowrap; }
+.papel__l--n .papel__k { font-size: 0.9375rem; }
+.papel__puntos { flex: 1; min-width: 24px; height: 0; border-bottom: 2px dotted var(--fk-papel-punteado); transform: translateY(-5px); }
+.papel__v { min-width: 0; font-size: 0.875rem; line-height: 1.3; color: var(--fk-factura-tinta-2); overflow-wrap: break-word; text-wrap: balance; }
+.papel__l--n .papel__v {
+  font-family: var(--fk-font-display);
+  font-size: 1.0625rem;
+  font-weight: var(--fk-font-extrabold);
+  line-height: 1.25;
+  color: var(--fk-factura-tinta);
+}
+/* El renglón de ahora, en frambuesa. */
+.papel__l--on,
+.papel [data-papel-escribe][data-pregunta-on],
+.papel__mas--on {
+  width: calc(100% + 16px);
+  margin-inline: -8px;
+  padding-inline: 8px;
+  background: var(--fk-papel-frambuesa-bg);
+  box-shadow: inset 3px 0 0 var(--fk-papel-frambuesa);
+}
+.papel__l--on :is(.papel__k, .papel__k-cifra, .papel__k-fila, .papel__k-chico) { font-weight: var(--fk-font-bold); color: var(--fk-papel-frambuesa); }
+.papel__l--on .papel__puntos { border-bottom-color: var(--fk-papel-frambuesa); }
+
+/* Quién: la teja y dos renglones. */
+.papel__quien { display: flex; align-items: flex-start; gap: 12px; padding: 2px 0; }
+.papel__teja-caja { flex: none; padding-top: 2px; }
+.papel__teja {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border-radius: 12px;
+  font-family: var(--fk-font-display);
+  font-size: 0.8125rem;
+  font-weight: var(--fk-font-extrabold);
+  color: var(--fk-factura-tinta-2);
+}
+.papel__teja > .bank-avatar { width: 100%; height: 100%; border-radius: inherit; font-size: 0.8125rem; }
+.papel__teja--otra { border: 1.5px dashed var(--fk-papel-punteado); }
+.papel__teja--persona { border-radius: 50%; background: var(--fk-papel-frambuesa-bg); color: var(--fk-factura-tinta); }
+.papel__teja--persona.papel__teja--vacia { border: 1.5px dashed var(--fk-papel-punteado); background: none; }
+.papel__quien-txt { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+.papel__ranura:empty { display: none; }
+/* Lo que se escribe en el papel (el nombre, otra entidad): su pregunta
+   pequeña en frambuesa y lo escrito grande, con el teclado del teléfono. */
+.papel [data-pregunta]:not([data-pregunta-on]) { display: none; }
+.papel [data-papel-escribe][data-pregunta-on] { display: flex; flex-direction: column; gap: 2px; padding-block: 6px; border-radius: 10px; }
+.papel .deuda-escribe__k { font-size: 0.75rem; font-weight: var(--fk-font-bold); color: var(--fk-papel-frambuesa); }
+.papel .deuda-escribe__in {
+  width: 100%;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--fk-factura-tinta);
+  font-family: var(--fk-font-display);
+  font-size: 1.0625rem;
+  font-weight: var(--fk-font-extrabold);
+  caret-color: var(--fk-papel-frambuesa);
+  outline: none;
+}
+.papel .deuda-escribe__in::placeholder { color: var(--fk-factura-tinta-2); font-weight: var(--fk-font-medium); }
+
+/* La cifra: grande, con el cursor mientras se escribe y su lectura. */
+.papel__cifra { flex-direction: column; align-items: stretch; gap: 4px; padding-block: 6px; }
+.papel__cifra::before { inset: 0; }
+.papel__k-cifra { font-size: 0.6875rem; font-weight: var(--fk-font-bold); letter-spacing: 0.08em; text-transform: uppercase; color: var(--fk-factura-tinta-2); }
+.papel__monto {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  min-height: 36px;
+  font-family: var(--fk-font-display);
+  font-size: clamp(1.5rem, 11cqi, 2.125rem);
+  font-weight: var(--fk-font-extrabold);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--fk-factura-tinta);
+  white-space: nowrap;
+}
+.papel__monto--vacio { color: var(--fk-papel-punteado); }
+.papel__signo { font-size: 1.625rem; }
+.papel__l--on .papel__monto--vacio .papel__signo { color: var(--fk-papel-frambuesa); }
+.papel__lee { font-size: 0.75rem; line-height: 1.3; color: var(--fk-factura-tinta-2); }
+.papel__l:not(.papel__l--on) .papel__lee { display: none; }
+.papel__caret:not(.papel__monto--vacio):not(:has(.papel__hueco))::after {
+  content: '';
+  align-self: center;
+  display: inline-block;
+  width: 2px;
+  height: 0.9em;
+  margin-inline-start: 1px;
+  background: var(--fk-papel-frambuesa);
+  vertical-align: -0.1em;
+  animation: papel-cursor 1.1s steps(1) infinite;
+}
+@keyframes papel-cursor { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .papel__caret::after { animation: none; }
+}
+
+/* Cómo se paga: ícono, raya y lo dicho; lo que falta, punteado. */
+.papel__fila { align-items: center; gap: 10px; min-height: 44px; }
+.papel__fila::before { inset: 0; }
+.papel__ico { display: grid; flex: none; place-items: center; width: 26px; color: var(--fk-factura-marco); }
+.papel__ico .icon { width: 22px; height: 22px; }
+.papel__ico > :is(.bank-avatar, .familia-ico) { width: 24px; height: 24px; border-radius: 7px; font-size: 9px; }
+.papel__barra { flex: none; align-self: center; width: 3px; height: 28px; border-radius: 2px; background: var(--fk-factura-marco); opacity: 0.35; }
+.papel__l--on .papel__barra { background: var(--fk-papel-frambuesa); opacity: 1; }
+.papel__l--on .papel__ico { color: var(--fk-papel-frambuesa); }
+.papel__txt { display: flex; flex: 1; flex-wrap: wrap; align-items: flex-end; column-gap: 8px; min-width: 0; }
+.papel__k-fila { font-size: 0.9375rem; font-weight: var(--fk-font-medium); color: var(--fk-factura-tinta-2); white-space: nowrap; }
+.papel__fila .papel__puntos { flex: 0 1 34px; min-width: 20px; }
+.papel__k-chico { flex-basis: 100%; font-size: 0.75rem; line-height: 1.3; color: var(--fk-factura-tinta-2); }
+.papel__v-fila { font-size: 0.9375rem; font-weight: var(--fk-font-bold); line-height: 1.3; color: var(--fk-factura-tinta); overflow-wrap: break-word; }
+.papel__nw { white-space: nowrap; }
+.papel__hueco { display: inline-block; width: 30px; height: 0; margin-inline: 2px; border-bottom: 2px dotted var(--fk-papel-punteado); vertical-align: 0.25em; }
+.papel__l--on .papel__hueco { border-bottom-color: var(--fk-papel-frambuesa); }
+.papel__chev { flex: none; width: 16px; height: 16px; color: var(--fk-factura-tinta-2); }
+
+/* Con todo respondido: lo opcional con valor, y "Agrega si quieres". */
+.papel__extra:empty { display: none; }
+.papel__filas { display: flex; flex-direction: column; }
+.papel__agrega { margin: 0 0 2px; font-size: 0.6875rem; font-weight: var(--fk-font-bold); letter-spacing: 0.08em; text-transform: uppercase; color: var(--fk-factura-tinta-2); }
+.papel__agregar { display: flex; flex-direction: column; }
+.papel__mas {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--fk-factura-tinta);
+  font: inherit;
+  font-size: 0.9375rem;
+  text-align: left;
+  cursor: pointer;
+}
+.papel__mas:focus-visible { outline: 2px solid var(--fk-factura-marco); outline-offset: 2px; }
+.papel__mas-ico { display: grid; flex: none; place-items: center; box-sizing: border-box; width: 24px; height: 24px; border: 1.5px dashed var(--fk-papel-punteado); border-radius: 50%; }
+.papel__mas-ico .icon { width: 14px; height: 14px; }
+.papel__mas-t { flex: 1; min-width: 0; }
+.papel__sugerida { display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem; font-weight: var(--fk-font-bold); color: var(--fk-papel-aviso); }
+.papel__sugerida .icon { width: 14px; height: 14px; }
+
+/* ── La ranura: el papel sale del teclado ─────────────────── */
+.papel-ranura {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  height: 10px;
+  margin: -5px 22px;
+  border-radius: var(--fk-radius-full);
+  background: var(--fk-papel-ranura);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--fk-border-subtle);
+}
+
+/* ── El teclado de Finko: la pregunta de ahora y su control ── */
+.papel-teclado {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+  border-radius: 28px 28px 0 0;
+  background: var(--fk-bg-elevated);
+  box-shadow: 0 -1px 0 var(--fk-border-subtle);
+}
+.papel-teclado > :not([data-pregunta-on]):not(.preguntas__cab) { display: none; }
+.papel-teclado .preguntas__cab { gap: 4px; }
+.papel-teclado :is(.preg__n, .preguntas__ctx, .preg__opcional) { display: none; }
+.papel-teclado .preg__fila { display: flex; align-items: flex-start; }
+.papel-teclado .preg__t {
+  margin: 0;
+  font-family: var(--fk-font-display);
+  font-size: 1.25rem;
+  font-weight: var(--fk-font-extrabold);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--fk-text-primary);
+}
+.papel-teclado .preg__s { margin: 0; font-size: 0.8125rem; line-height: 1.35; color: var(--fk-text-secondary); }
+.papel-teclado .modal__footer--principal { position: static; margin: 0; padding: 0; background: none; box-shadow: none; }
+.papel-teclado .modal__footer--principal .btn-primary { min-height: 48px; border-radius: var(--fk-radius-full); }
+/* Lo que se escribe en el papel: con el teclado del teléfono abierto, abajo
+   solo queda ese teclado. */
+html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { display: none; }
+
+/* El dinero: el teclado de Finko, y el ícono que lo cambia por el del
+   teléfono junto a la pregunta. La cifra se escribe en el papel. */
+.papel-teclado .kp-zona { gap: 0; }
+.papel-teclado .kp { gap: 8px; }
+.papel-teclado .kp__k { min-height: 52px; border-radius: 14px; background: var(--fk-tecla-bg); font-size: 1.5rem; }
+.papel-teclado .kp__k--suave { background: transparent; font-size: var(--fk-text-lg); }
+.papel-teclado .kp__sistema--icono {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--fk-text-secondary);
+}
+.papel-teclado .kp__sistema--icono .icon { width: 22px; height: 22px; }
+.papel-teclado:has(> [data-pregunta-on] .kp__sistema--icono) .preg__fila { padding-inline-end: 40px; }
+.papel-teclado :is(.monto-hero__label, .monto-hero__box, .deuda-monto) { display: none; }
+.papel-teclado [data-pregunta-on]:has(.kp-oculto) :is(.monto-hero__box, .deuda-monto) { display: flex; }
+
+/* La entidad: once logos y "Otra", en cuatro columnas. */
+.papel-teclado .deuda-credito { gap: 10px; }
+.papel-teclado .deuda-entidad { column-gap: 6px; row-gap: 10px; }
+.papel-teclado .deuda-entidad__teja { width: 44px; height: 44px; border-radius: 13px; box-shadow: none; }
+.papel-teclado .deuda-entidad__n { font-size: 0.75rem; white-space: nowrap; }
+.deuda-entidad__teja--otra { box-sizing: border-box; border: 1.5px dashed var(--fk-border-strong); color: var(--fk-text-secondary); }
+.deuda-entidad__teja--otra .icon { width: 18px; height: 18px; }
+.deuda-entidad__op--otra .deuda-entidad__n { font-weight: var(--fk-font-bold); color: var(--fk-text-primary); }
+.deuda-entidad__pista { margin: var(--fk-space-2) 0 0; font-size: 0.8125rem; line-height: 1.35; color: var(--fk-text-secondary); }
+.papel-teclado .deuda-entidad__pista { margin: 0; }
+.papel-teclado .deuda-sin-tarjeta { margin: 0; }
+
+/* Qué crédito es y quién es para ti: tejas con su ícono arriba. */
+.papel-teclado .deuda-tejas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.papel-teclado .deuda-tejas--cuatro { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.papel-teclado .deuda-tejas .chip-cat {
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-height: 76px;
+  padding: 8px 4px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--fk-tecla-bg);
+  text-align: center;
+}
+.papel-teclado .deuda-tejas .chip-cat .icon { --fk-icon-size: 24px; width: 24px; height: 24px; color: var(--fk-text-primary); }
+.papel-teclado .deuda-tejas .chip-cat__label { font-size: 0.8125rem; font-weight: var(--fk-font-bold); line-height: 1.2; text-wrap: balance; }
+.papel-teclado .deuda-tejas .chip-cat:has(.chip-cat__radio:checked) { padding: 8px 4px; border: 0; box-shadow: inset 0 0 0 2px var(--fk-section-accent); }
+
+/* Cómo le vas a pagar: una forma por renglón, con su ícono. */
+.deuda-formas { display: flex; flex-direction: column; gap: 8px; }
+.deuda-forma {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 14px;
+  border: 1px solid var(--fk-border-subtle);
+  border-radius: 16px;
+  background: var(--fk-tecla-bg);
+  cursor: pointer;
+}
+.deuda-forma__radio { position: absolute; opacity: 0; pointer-events: none; }
+.deuda-forma__ico { display: grid; flex: none; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: color-mix(in srgb, var(--fk-section-accent) 18%, transparent); color: var(--fk-section-accent); }
+.deuda-forma__ico .icon { width: 18px; height: 18px; }
+.deuda-forma__t { flex: 1; min-width: 0; font-size: 0.9375rem; font-weight: var(--fk-font-bold); color: var(--fk-text-primary); }
+.deuda-forma__chev { flex: none; width: 16px; height: 16px; color: var(--fk-text-muted); }
+.deuda-forma:has(.deuda-forma__radio:checked) { border-color: transparent; box-shadow: inset 0 0 0 2px var(--fk-section-accent); }
+.deuda-forma:has(.deuda-forma__radio:focus-visible) { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }
+
+/* El día y la fecha: los 31 días y el calendario de Finko, en tejas. */
+.papel-teclado .dia { border-radius: 10px; background: var(--fk-tecla-bg); font-size: 0.9375rem; }
+.papel-teclado .dia[aria-pressed="true"] { background: var(--fk-section-accent); color: var(--fk-bg-surface); }
+.papel-teclado .calf__rejilla { gap: 6px; }
+.papel-teclado .calf__semana { gap: 6px; }
+.papel-teclado .calf__dia { max-width: none; height: 40px; aspect-ratio: auto; border-radius: 10px; background: var(--fk-tecla-bg); font-family: var(--fk-font-display); font-weight: var(--fk-font-semibold); }
+.papel-teclado .calf__dia[aria-pressed="true"] { background: var(--fk-section-accent); color: var(--fk-bg-surface); }
+
+/* A 360 x 740 y menos (Prueba 360 del lienzo): la escala compacta. */
+@media (max-width: 379.98px) {
+  .papel-zona { padding-inline: 24px; }
+  .papel__hoja { padding: 18px 14px 12px; }
+  .papel-teclado { gap: 12px; padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px)); }
+  .papel-teclado .kp__k { min-height: 48px; }
+  .papel-teclado .deuda-entidad__teja { width: 42px; height: 42px; }
+  .papel-teclado .deuda-entidad__n { font-size: 0.6875rem; }
+  .papel-teclado .deuda-tejas .chip-cat { min-height: 70px; }
+}
+@media (max-height: 760px) {
+  .papel__corte { margin-block: 8px; }
+  .papel-teclado .kp__k { min-height: 46px; }
+  .papel-teclado .deuda-tejas .chip-cat { min-height: 66px; }
+  .papel-teclado .calf__dia { height: 36px; }
+}
+
+/* En escritorio no hay papel (ADR 208 D9): cada pregunta es un grupo del
+   formulario de siempre, con su rótulo a la vista. */
+.deuda-escribe__k { font-size: 0.8125rem; font-weight: var(--fk-font-bold); color: var(--fk-text-secondary); }
+@media (min-width: 1024px) {
+  #form-compromiso :is(.deuda-otra, .deuda-quien, .deuda-tipo, .deuda-relacion, .deuda-como, .deuda-cuota, .deuda-dia, .deuda-fecha) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--fk-space-2);
+    margin-bottom: var(--fk-space-4);
   }
 }
