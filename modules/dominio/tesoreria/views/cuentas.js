@@ -15,6 +15,8 @@ import { htmlTinoSol } from '../../../infra/ilustraciones.js';
 import { bancoAvatar, bancoClase } from '../../../infra/bancos.js';
 import { resolverMarca, tejaMarca } from '../../../infra/marcas.js';
 import { SALDO_MASCARA, SALDO_MASCARA_CUENTA } from '../../../infra/render.js';
+import { htmlCifraPapel, htmlFilaPapel } from '../../../ui/papel.js';
+import { htmlFacturaSello } from '../../../ui/factura.js';
 import { BANCOS_CO, TIPOS_LLAVE, MAX_LLAVES_CUENTA, ICONOS_CATEGORIA_PERSONALIZADA } from '../../../core/constants.js';
 import { renderIconoPicker } from '../../../infra/icon-picker.js';
 import {
@@ -291,99 +293,182 @@ function _renderCuentaItem(cuenta, oculto) {
 }
 
 /**
- * La hoja de una cuenta (ADR 135 D4): la cuenta con su saldo; tipo, 4x1000,
- * cuota de manejo y el dato para recibir en filas; "Ver sus movimientos" como
- * fila; "Editar la cuenta" y, aparte, "Eliminar la cuenta". Las acciones pasan
- * por `registrar-abrir`, que cierra la hoja antes de abrir su formulario o su
- * confirmación (mismo puente que la hoja de una reserva, ADR 133 D4).
+ * MCD.1b (ADR 210 D6): la ficha de una cuenta es su papel. Arriba, su nombre
+ * con la papelera junto a la ✕. El papel "Cuenta" (o "Efectivo"): quién, la
+ * cifra "Tienes" y las filas del 4x1000, la cuota de manejo, "Para recibir"
+ * (con "Copiar") y "Guardado aquí"; lo que le falta, en "Agrega si quieres".
+ * Cada renglón se toca para cambiarlo: abre "Editar cuenta" en su pregunta
+ * (`editar-cuenta` con `data-paso`, por `registrar-abrir`, que cierra la
+ * hoja antes). Abajo, "Ver sus movimientos". Antes (ADR 135 D4), una tabla
+ * con "Editar la cuenta" y "Eliminar la cuenta".
  *
  * @param {import('../../../core/state.js').Cuenta} cuenta
  * @returns {string}
  */
 export function htmlDetalleCuenta(cuenta) {
   const oculto = montosOcultos('tesoreria');
+  const m      = (n) => (oculto ? SALDO_MASCARA_CUENTA : f(n));
   const id     = _esc(cuenta.id);
   const banco  = cuenta.banco;
-  const tipo   = cuenta.tipo;
-  const combinado   = banco === tipo ? banco : `${banco} ${tipo}`;
-  const esAutoNombre = (cuenta.nombre ?? '').trim().toLowerCase() === combinado.trim().toLowerCase();
-  const nombre = _esc(esAutoNombre ? banco : cuenta.nombre);
-  const sub    = _esc(esAutoNombre ? _tipoLabel(cuenta) : `${tipo} · ${banco}`);
+  const esAuto = nombreCortoCuenta(cuenta).trim().toLowerCase() === String(banco ?? '').trim().toLowerCase();
+  const nombre = esAuto ? banco : cuenta.nombre;
   const clase  = bancoClase(banco);
-  const saldo  = oculto ? SALDO_MASCARA_CUENTA : f(cuenta.saldo);
+  const efectivo = clase === 'efectivo';
+  const queEs = efectivo ? 'Lo que llevas encima'
+    : clase === 'billetera' ? 'Billetera digital'
+      : cuenta.tipo === 'Ahorros' ? 'Cuenta de ahorros'
+        : cuenta.tipo === 'Corriente' ? 'Cuenta corriente'
+          : (cuenta.tipo || 'Cuenta');
+  const sub = esAuto ? queEs : `${queEs} · ${banco}`;
+  const saldo = Number(cuenta.saldo) || 0;
+  const corte = (c) => `<div class="papel__corte papel__corte--${c}" aria-hidden="true"></div>`;
+  const renglon = (paso, contenido, { clase: cl = 'papel__l papel__fila', etiqueta }) => `<button type="button" class="${cl}" data-dom="tesoreria"
+                data-action="registrar-abrir" data-target-action="editar-cuenta" data-id="${id}" data-paso="${_esc(paso)}"
+                aria-label="${_esc(etiqueta)}">${contenido}</button>`;
 
-  const cuota = cuenta.cuotaManejo
-    ? `${oculto ? SALDO_MASCARA_CUENTA : f(cuenta.cuotaManejo.monto)}, el día ${_esc(String(cuenta.cuotaManejo.diaCobro))}`
-    : 'No tiene';
-  const recibir = htmlParaRecibir(cuenta, oculto);
-  const datos = [
-    ['Tipo', clase === 'billetera' ? 'Billetera digital' : clase === 'efectivo' ? 'Efectivo' : _esc(tipo || 'Cuenta')],
-    clase !== 'efectivo' && ['4x1000', _esc(textoRegimenGMF(cuenta, f) || 'No aplica')],
-    clase !== 'efectivo' && ['Cuota de manejo', cuota],
-  ].filter(Boolean).map(([k, v]) => `
-      <div class="detalle-gasto__dato"><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  // Quién: el logo, el nombre y qué es; se toca para cambiar la entidad.
+  const quien = renglon('banco', `
+              <span class="papel__teja-caja" aria-hidden="true"><span class="papel__teja">${_bankAvatarHtml(banco, cuenta.icono)}</span></span>
+              <span class="papel__quien-txt">
+                <span class="papel__l--n"><span class="papel__v">${_esc(nombre)}</span></span>
+                <span class="papel__l--s"><span class="papel__v">${_esc(sub)}</span></span>
+              </span>
+              <svg class="icon papel__chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>`,
+  { clase: 'papel__quien papel__quien--toca', etiqueta: `${nombre}, ${sub}. Cambiar` });
+
+  // La cifra: "Tienes"; con el ojo cerrado o en cero, sin su lectura.
+  const cifra = oculto || saldo <= 0
+    ? `<span class="papel__k-cifra">Tienes</span><span class="papel__monto">${_esc(m(saldo))}</span>`
+    : htmlCifraPapel('Tienes', saldo);
+
+  const filas = [];
+  const agrega = [];
+  if (!efectivo) {
+    const regimen = regimenGMF(cuenta);
+    const marcada = regimen.tipo === 'exenta' && !esBajoMonto(cuenta);
+    const gmfRotulo = marcada ? '4x1000 · tu cuenta marcada' : '4x1000';
+    const gmfValor = marcada ? `Exenta hasta ${f(TOPE_GMF_MARCADA)} al mes` : (textoRegimenGMF(cuenta, f) || 'No aplica');
+    filas.push(renglon('gmf', htmlFilaPapel({ icono: 'i-percent', rotulo: gmfRotulo, valor: gmfValor, chev: true }),
+      { etiqueta: `${gmfRotulo}: ${gmfValor}. Cambiar` }));
+
+    if (cuenta.cuotaManejo) {
+      const cuota = `${m(cuenta.cuotaManejo.monto)} el día ${cuenta.cuotaManejo.diaCobro}`;
+      filas.push(renglon('Cuota de manejo', htmlFilaPapel({ icono: 'i-agenda', rotulo: 'Cuota de manejo', valor: cuota, chev: true }),
+        { etiqueta: `Cuota de manejo: ${oculto ? 'monto oculto' : cuota}. Cambiar` }));
+    } else agrega.push('Cuota de manejo');
+
+    // Para recibir: cada dato con su "Copiar" (el dato enmascarado no va en
+    // el HTML: el botón lleva `data-llave` y la acción lo busca en S).
+    const datos = datosParaRecibir(cuenta);
+    for (const d of datos) {
+      const nombreDato = nombreDatoRecibir(d.tipo);
+      const texto = textoLlave(d.tipo, d.valor, { oculto });
+      // El dato enmascarado (MC.19, ADR 170 D5) se ve completo al tocarlo.
+      const enmascarado = texto !== textoLlave(d.tipo, d.valor, { ver: true });
+      const valor = enmascarado && !oculto
+        ? `<button type="button" class="papel__ver" data-action="cuenta-llave-ver" data-cuenta-id="${id}" data-llave="${d.llave}" aria-label="Ver ${_esc(nombreDato)} completo">${_esc(texto)}</button>`
+        : _esc(texto);
+      filas.push(`<div class="papel__l papel__fila papel__fila--quieta papel__fila--copia">
+              <span class="papel__ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg></span>
+              <span class="papel__barra" aria-hidden="true"></span>
+              <span class="papel__txt"><span class="papel__k-chico">${_esc(`Para recibir · ${nombreDato.replace(/^tu /, '')}`)}</span><span class="papel__v-fila">${valor}</span></span>
+              <button type="button" class="papel__copiar" data-action="cuenta-llave-copiar" data-cuenta-id="${id}"
+                      data-llave="${d.llave}" aria-label="Copiar ${_esc(nombreDato)}">Copiar</button>
+            </div>`);
+    }
+    if (datos.length === 0) agrega.push('Datos para que te consignen');
+    else if (!cuenta.datosTransferencia?.numeroCuenta) agrega.push('Número de cuenta');
+  }
+
+  // Guardado aquí (AH.9, ADR 174 D3): lo que una meta, una reserva o el
+  // fondo dicen tener en esta cuenta.
+  const { bolsas, fondo } = guardadoEnCuenta(cuenta.id, { metas: S.metas, apartados: S.apartados, ahorro: S.ahorro });
+  // El fondo está dentro del saldo (ADR 020); metas y reservas ya salieron.
+  const guardados = [
+    ...(fondo ? [{ nombre: 'Fondo de emergencia', tipo: '', bolsillo: fondo.bolsillo, monto: fondo.monto, estado: 'está dentro de este saldo' }] : []),
+    ...bolsas.map(b => ({ nombre: b.nombre, tipo: b.tipo === 'meta' ? 'Meta' : 'Reserva', bolsillo: b.bolsillo, monto: b.monto, estado: 'ya salió de este saldo' })),
+  ];
+  for (const g of guardados) {
+    const partes = [g.tipo, g.bolsillo && `bolsillo ${g.bolsillo}`].filter(Boolean).join(' · ');
+    const sub = partes ? `${partes.charAt(0).toUpperCase()}${partes.slice(1)}: ${g.estado}` : `${g.estado.charAt(0).toUpperCase()}${g.estado.slice(1)}`;
+    filas.push(`<div class="papel__l papel__fila papel__fila--quieta papel__fila--guardado">${htmlFilaPapel({
+      icono: 'i-ahorro', rotulo: 'Guardado aquí', valor: `${g.nombre} · ${m(g.monto)}`, sub,
+    })}</div>`);
+  }
+
+  // Lo que falta, como en la ficha de la deuda. "Número de cuenta" y los
+  // datos para recibir abren la misma pregunta opcional.
+  const rotuloAgrega = (r) => (r === 'Datos para que te consignen' ? 'Datos para recibir' : r);
+  const pasoAgrega = (r) => (r === 'Número de cuenta' ? 'Datos para que te consignen' : r);
+  const agregaHtml = agrega.length === 0 ? '' : `
+          ${corte('puntos')}
+          <p class="papel__agrega">Agrega si quieres</p>
+          <div class="papel__agregar">${agrega.map(r => renglon(pasoAgrega(r),
+            `<span class="papel__mas-ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="papel__mas-t">${_esc(rotuloAgrega(r))}</span>`,
+            { clase: 'papel__mas', etiqueta: `Agregar: ${rotuloAgrega(r)}` })).join('')}
+          </div>`;
 
   const puente = (accion) => `data-action="registrar-abrir" data-target-action="${accion}" data-id="${id}"`;
   return `
-    <div class="detalle-fila__cabeza" data-cuenta-id="${id}">
-      <div class="detalle-fila__icono" aria-hidden="true">${_bankAvatarHtml(banco, cuenta.icono)}</div>
-      <div class="detalle-fila__textos">
-        <h2 class="detalle-fila__titulo" id="detalle-fila-titulo">${nombre}</h2>
-        <p class="detalle-fila__sub">${sub}</p>
+    <div class="ficha-fijo__cab ficha-cuenta__cab" data-cuenta-id="${id}">
+      <div class="ficha-fijo__cab-txt">
+        <h2 class="detalle-fila__titulo ficha-fijo__titulo" id="detalle-fila-titulo">${_esc(nombre)}</h2>
       </div>
+      <button type="button" class="btn btn-icon btn-ghost ficha-fijo__papelera" data-dom="tesoreria"
+              ${puente('eliminar-cuenta')} aria-label="Eliminar la cuenta">${icon('trash')}</button>
     </div>
-    <p class="detalle-fila__monto">${saldo}</p>
-    <dl class="detalle-gasto__datos">${datos}
-    </dl>${recibir}${htmlGuardadoAqui(cuenta.id, oculto)}
-    <button type="button" class="detalle-gasto__ver" ${puente('cuenta-ver-movimientos')}>
-      <span class="detalle-gasto__ver-textos">
-        <span class="detalle-gasto__ver-titulo">Ver sus movimientos</span>
-        <span class="detalle-gasto__ver-sub">Se abre Movimientos solo con esta cuenta</span>
-      </span>
-      ${icon('chevron-right')}
-    </button>
-    <div class="detalle-fila__acciones">
-      <button type="button" class="btn btn-secondary detalle-fila__accion" ${puente('editar-cuenta')}>${icon('edit')}Editar la cuenta</button>
-    </div>
-    <div class="detalle-fila__peligro">
-      <button type="button" class="btn btn-ghost detalle-fila__accion detalle-fila__accion--peligro" ${puente('eliminar-cuenta')}>${icon('trash')}Eliminar la cuenta</button>
-      <p class="detalle-gasto__al-borrar">Te pediremos confirmar.</p>
+    <div class="form-papel ficha-papel" data-papel-color="azul">
+      <div class="papel-zona">
+        <div class="papel" aria-label="${_esc(`Tu cuenta: ${nombre}`)}">
+          <div class="papel__hoja">
+          ${htmlFacturaSello(efectivo ? 'Efectivo' : 'Cuenta')}
+          ${corte('puntos')}
+          ${quien}
+          ${corte('guiones')}
+          ${renglon('saldo', cifra, { clase: 'papel__l papel__cifra', etiqueta: `Tienes ${oculto ? 'un monto oculto' : f(saldo)}. Cambiar el saldo` })}${filas.length ? `
+          ${corte('guiones')}
+          <div class="papel__filas">${filas.join('')}
+          </div>` : ''}${agregaHtml}
+          </div>
+        </div>
+      </div>
+      <div class="papel-ranura" aria-hidden="true"></div>
+      <div class="papel-teclado ficha-papel__bandeja">
+        <div class="ficha-papel__acciones">
+          <button type="button" class="btn btn-secondary" data-dom="tesoreria" ${puente('cuenta-ver-movimientos')}>${icon('doc')}Ver sus movimientos</button>
+        </div>
+      </div>
     </div>`;
 }
 
 /**
- * "Guardado aquí" en la hoja de la cuenta (AH.9, ADR 174 D3): las metas, las
- * reservas y el fondo que dicen estar en ella, con su monto, para compararlos
- * con los bolsillos de la app del banco. Las metas y reservas ya salieron del
- * saldo; el fondo está dentro de él (ADR 020). '' si no hay nada.
- * @param {string} cuentaId
- * @param {boolean} oculto - el ojo de Mis cuentas (ADR 166).
- * @returns {string}
+ * MCD.1b (ADR 210 D6): lo que cambia al eliminar una cuenta, para la
+ * confirmación: su saldo sale de tu dinero en cuentas y, si tiene cuota de
+ * manejo, esa cuota deja de estar en tus gastos fijos.
+ *
+ * @param {import('../../../core/state.js').Cuenta} cuenta
+ * @param {{ cuota?: number }} [opciones] `cuota`: el monto de la cuota de manejo vinculada.
+ * @returns {string} HTML ya escapado (la `tarjeta` de `confirmar`).
  */
-export function htmlGuardadoAqui(cuentaId, oculto) {
-  const { bolsas, fondo } = guardadoEnCuenta(cuentaId, { metas: S.metas, apartados: S.apartados, ahorro: S.ahorro });
-  if (bolsas.length === 0 && !fondo) return '';
+export function htmlEfectosEliminarCuenta(cuenta, { cuota = 0 } = {}) {
+  const oculto = montosOcultos('tesoreria');
   const m = (n) => (oculto ? SALDO_MASCARA_CUENTA : f(n));
-  const fila = (nombre, tipo, bolsillo, monto) => `
-        <li class="guardado-aqui__fila">
-          <span class="guardado-aqui__textos">
-            <span class="guardado-aqui__nombre">${_esc(nombre)}</span>
-            <span class="guardado-aqui__sub">${_esc([tipo, bolsillo && `bolsillo ${bolsillo}`].filter(Boolean).join(' · '))}</span>
-          </span>
-          <span class="guardado-aqui__monto">${m(monto)}</span>
-        </li>`;
-  const listaBolsas = bolsas.length === 0 ? '' : `
-      <ul class="guardado-aqui__lista" role="list">${bolsas.map(b => fila(b.nombre, b.tipo === 'meta' ? 'Meta' : 'Reserva', b.bolsillo, b.monto)).join('')}
-      </ul>
-      <p class="guardado-aqui__nota">Este dinero ya salió del saldo de la cuenta: lo apartaste.</p>`;
-  const listaFondo = !fondo ? '' : `
-      <ul class="guardado-aqui__lista" role="list">${fila('Fondo de emergencia', 'Fondo', fondo.bolsillo, fondo.monto)}
-      </ul>
-      <p class="guardado-aqui__nota">Tu fondo está dentro de este saldo.</p>`;
-  return `
-    <section class="guardado-aqui" aria-labelledby="guardado-aqui-${_esc(cuentaId)}">
-      <h3 class="guardado-aqui__titulo" id="guardado-aqui-${_esc(cuentaId)}">Guardado aquí</h3>${listaBolsas}${listaFondo}
-    </section>`;
+  const saldo = Number(cuenta.saldo) || 0;
+  const efectos = [`
+            <span class="confirm__efecto">
+              <span class="confirm__efecto-ico" aria-hidden="true">${_bankAvatarHtml(cuenta.banco, cuenta.icono)}</span>
+              <span class="confirm__efecto-t">Tu dinero en cuentas</span>
+              <span class="confirm__efecto-v confirm__efecto-v--menos">${saldo > 0 ? '\u2212' : ''}${m(saldo)}</span>
+            </span>`];
+  if (cuota > 0) {
+    efectos.push(`
+            <span class="confirm__efecto">
+              <span class="confirm__efecto-ico confirm__efecto-ico--peligro" aria-hidden="true">${icon('agenda')}</span>
+              <span class="confirm__efecto-t">Su cuota de manejo de ${m(cuota)} deja de estar en tus gastos fijos</span>
+            </span>`);
+  }
+  return `<span class="confirm__efectos">${efectos.join('')}
+          </span>`;
 }
 
 /**
@@ -436,39 +521,6 @@ function _primerDatoTransferencia(cuenta, oculto) {
   };
 }
 
-/**
- * "Para recibir" en la hoja de la cuenta (MC.19, ADR 170 D4 y D5): cada llave
- * y el número de cuenta con su botón Copiar. El documento y el número van
- * enmascarados (`•••• 4567`) y tocarlos los muestra completos hasta cerrar la
- * hoja; con el ojo de Mis cuentas cerrado, todo va enmascarado. Copiar
- * siempre copia el dato completo.
- * @param {import('../../../core/state.js').Cuenta} cuenta
- * @param {boolean} oculto
- * @returns {string} '' sin datos.
- */
-export function htmlParaRecibir(cuenta, oculto) {
-  const datos = datosParaRecibir(cuenta);
-  if (datos.length === 0) return '';
-  const id = _esc(cuenta.id);
-  const filas = datos.map(d => {
-    const texto = _esc(textoLlave(d.tipo, d.valor, { oculto }));
-    const enmascarado = textoLlave(d.tipo, d.valor, { oculto }) !== textoLlave(d.tipo, d.valor, { ver: true });
-    const valor = enmascarado && !oculto
-      ? `<button type="button" class="detalle-cuenta__ver" data-action="cuenta-llave-ver" data-cuenta-id="${id}" data-llave="${d.llave}" aria-label="Ver ${_esc(nombreDatoRecibir(d.tipo))} completo">${texto}</button>`
-      : `<span class="detalle-cuenta__valor">${texto}</span>`;
-    return `
-      <div class="detalle-gasto__dato detalle-cuenta__llave">
-        <dt>${_esc(d.tipo)}</dt>
-        <dd>${valor}</dd>
-        <button type="button" class="btn btn-ghost detalle-cuenta__copiar" data-action="cuenta-llave-copiar"
-                data-cuenta-id="${id}" data-llave="${d.llave}" aria-label="Copiar ${_esc(nombreDatoRecibir(d.tipo))}">Copiar</button>
-      </div>`;
-  }).join('');
-  return `
-    <p class="detalle-cuenta__rotulo">Para recibir</p>
-    <dl class="detalle-gasto__datos detalle-cuenta__llaves">${filas}
-    </dl>`;
-}
 
 /**
  * Una llave del formulario (MC.19, ADR 170 D6): su tipo en chips y su valor,

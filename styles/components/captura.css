@@ -3888,6 +3888,7 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
 .form-papel[data-papel-color="coral"] { --fk-papel-ahora: var(--fk-papel-coral); --fk-papel-ahora-bg: var(--fk-papel-coral-bg); }
 .form-papel[data-papel-color="indigo"] { --fk-papel-ahora: var(--fk-papel-indigo); --fk-papel-ahora-bg: var(--fk-papel-indigo-bg); }
 .form-papel[data-papel-color="girasol"] { --fk-papel-ahora: var(--fk-papel-girasol); --fk-papel-ahora-bg: var(--fk-papel-girasol-bg); }
+.form-papel[data-papel-color="azul"] { --fk-papel-ahora: var(--fk-papel-azul); --fk-papel-ahora-bg: var(--fk-papel-azul-bg); }
 
 /* Lo que falta, en una línea con su círculo punteado. */
 .papel__falta {
@@ -4514,4 +4515,97 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
 @media (max-width: 1023.98px) {
   .detalle-fila:has(.ficha-papel) .detalle-fila__body { padding-bottom: 0; }
   .detalle-fila__body > .ficha-papel { margin-inline: calc(-1 * var(--fk-space-5)); }
+}
+
+/* ════════════════════════════════════════════════════════════
+   MCD.1b (ADR 210 D6): LA FICHA DE UNA CUENTA ES SU PAPEL
+   ════════════════════════════════════════════════════════════ */
+/* MCD.1b (D6): la ficha de una cuenta es su papel. Quién es un solo botón
+   (el logo, el nombre y qué es); "Para recibir" lleva su "Copiar" y el dato
+   enmascarado se toca para verlo. Va en todos los anchos: la hoja de la fila
+   solo se abre en el teléfono. */
+.papel__quien--toca {
+  width: 100%;
+  align-items: center;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.papel__quien--toca .papel__quien-txt > span { display: block; }
+.papel__quien--toca .papel__chev { align-self: center; }
+/* La fila del grid de la teja es automática: sin alto fijo, el glifo del
+   efectivo (62 % de alto) tomaba el alto por defecto de un svg. */
+.papel__quien--toca .papel__teja > .bank-avatar { width: 40px; height: 40px; }
+/* La ficha de la cuenta: el nombre en 20 px, como el lienzo, y "Para
+   recibir" deja bajar "Copiar" a su renglón si no cabe (D13). */
+.ficha-cuenta__cab .ficha-fijo__titulo { font-family: var(--fk-font-sans); font-size: 1.25rem; font-weight: var(--fk-font-semibold); line-height: 1.25; overflow-wrap: break-word; }
+.papel__fila--copia { flex-wrap: wrap; row-gap: 4px; }
+.papel__fila--copia > .papel__txt { flex: 1 1 9rem; }
+.papel__fila--copia > .papel__copiar { margin-left: auto; }
+/* La zona táctil del renglón (::before) no tapa "Copiar" ni el dato que se
+   toca para verlo: el renglón no se toca, ellos sí. */
+.papel__fila--copia::before { content: none; }
+.papel__fila--copia :is(.papel__copiar, .papel__ver) { position: relative; z-index: 1; }
+.papel__quien--toca .papel__l--s .papel__v { font-size: 0.875rem; }
+.papel__copiar {
+  flex: none;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: var(--fk-radius-full);
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--fk-papel-azul-bg);
+  color: var(--fk-papel-azul);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: var(--fk-font-bold);
+  cursor: pointer;
+}
+.papel__ver {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* La confirmación de eliminar con lo que cambia (D6). */
+.confirm__tarjeta:has(.confirm__efectos) { display: block; padding: 0; }
+.confirm__efectos { display: flex; flex-direction: column; }
+.confirm__efecto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--fk-space-3);
+  row-gap: 2px;
+  min-height: 52px;
+  padding: var(--fk-space-2) 14px;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--fk-text-primary);
+}
+.confirm__efecto + .confirm__efecto { border-top: 1px solid var(--fk-border-subtle); }
+.confirm__efecto-ico { display: grid; flex: none; place-items: center; }
+.confirm__efecto-ico .bank-avatar { width: 32px; height: 32px; border-radius: 10px; font-size: 0.6875rem; }
+.confirm__efecto-ico--peligro {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--fk-danger) 14%, transparent);
+  color: var(--fk-danger-text);
+}
+.confirm__efecto-ico--peligro .icon { --fk-icon-size: 16px; }
+.confirm__efecto-t { flex: 1 1 8rem; min-width: 0; }
+.confirm__efecto-v { flex: none; margin-left: auto; font-weight: var(--fk-font-bold); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.confirm__efecto-v--menos { color: var(--fk-danger-text); }
+/* A 320 px el nombre baja bajo la papelera y la ✕: con la letra al 130 % no
+   cabía en una palabra al lado de ellas (D13). */
+@media (max-width: 359px) {
+  .ficha-cuenta__cab { padding-top: 40px; padding-inline-end: 0; }
 }

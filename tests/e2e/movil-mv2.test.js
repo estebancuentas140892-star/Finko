@@ -559,17 +559,16 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     }
     await expect(sec.locator('[data-action^="eliminar"]:visible')).toHaveCount(0);
 
-    // La cuenta: su hoja propia (ADR 135 D4) con el 4x1000 en sus filas, sus
-    // movimientos como fila, editar y, aparte, eliminar.
+    // La cuenta: su papel (MCD.1b, ADR 210 D6) con el 4x1000 en sus filas,
+    // "Ver sus movimientos" abajo y la papelera junto a la ✕.
     await sec.locator('.cuenta-card[data-id="c2"] .list-item__detalle').click();
     const hoja = page.locator('#modal-detalle-fila[data-open]');
-    await expect(hoja.locator('.detalle-gasto__datos')).toContainText('4x1000');
-    await expect(hoja.locator('.detalle-gasto__ver')).toContainText('Ver sus movimientos');
-    await expect(hoja.locator('.detalle-fila__acciones .detalle-fila__accion')).toHaveText(['Editar la cuenta']);
-    await expect(hoja.locator('.detalle-fila__peligro .detalle-fila__accion')).toHaveText('Eliminar la cuenta');
+    await expect(hoja.locator('.papel__filas')).toContainText('4x1000');
+    await expect(hoja.locator('.ficha-papel__acciones')).toContainText('Ver sus movimientos');
+    await expect(hoja.locator('.ficha-fijo__papelera')).toHaveAttribute('data-target-action', 'eliminar-cuenta');
 
-    // Editar desde la hoja abre el formulario de esa cuenta, sin apilar modales.
-    await hoja.locator('[data-target-action="editar-cuenta"]').click();
+    // Un renglón abre el formulario de esa cuenta, sin apilar modales.
+    await hoja.locator('[data-target-action="editar-cuenta"]').first().click();
     await expect(page.locator('#modal-cuenta[data-open]')).toHaveCount(1);
     await expect(page.locator('#modal-detalle-fila[data-open]')).toHaveCount(0);
   });

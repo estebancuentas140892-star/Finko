@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(cuentas): MCD.1b, la ficha de la cuenta es su papel · 2026-12-02
+
+[ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D6. Ficha: [`contexto/mis-cuentas.md`](contexto/mis-cuentas.md). SW v882.
+
+- **La hoja de la cuenta es el papel "Cuenta"** (o "Efectivo"), en azul: quién, "Tienes", el 4x1000, la cuota de manejo, "Para recibir" con "Copiar" y "Guardado aquí"; lo que falta, en "Agrega si quieres". Abajo, "Ver sus movimientos"; la papelera, junto a la ✕.
+- **Cada renglón abre "Editar cuenta" en su pregunta** con el valor puesto: `abrirEnPaso` pasa a `ui/preguntas.js` y lo usan Mis cuentas y Deudas.
+- **Eliminar dice qué cambia**: "Tu dinero en cuentas −$2.400.000" y, con cuota de manejo, que deja tus fijos.
+- **"Guardado aquí" dice si está dentro del saldo o si ya salió**, con su bolsillo. El dato enmascarado de "Para recibir" se sigue viendo al tocarlo; la zona táctil del renglón no tapa "Copiar".
+- Pruebas: unitarias de la ficha y de los efectos (`tesoreria.test.js`, `mis-cuentas-papel.test.js`); E2E de la ficha, el paso del saldo, eliminar y 320 px al 130 % (`mis-cuentas-papel.test.js`); `guardado-en`, `llaves` y `movil-mv2` al papel. `miles.test.js` toca "Tienes" (la ficha tiene varios renglones de editar). Unitarias 6636/6636 (2 saltadas por la fecha), E2E 692/692 (3 saltadas) con `--workers=2`.
+
 ### feat(cuentas): MCD.1a, la vista de Mis cuentas del lienzo · 2026-12-02
 
 [ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D1, D2 y D13; abre la iniciativa MCD.1 (pedido directo con el lienzo "Finko · Mis cuentas y Me deben"). Ficha: [`contexto/mis-cuentas.md`](contexto/mis-cuentas.md), podada bajo su techo. SW v881.

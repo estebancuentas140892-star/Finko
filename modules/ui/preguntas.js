@@ -1050,6 +1050,26 @@ export function irAPreguntaDesdeResumen(form, id) {
 }
 
 /**
+ * Lleva un formulario de preguntas recién abierto a la pregunta de un dato:
+ * su id (`data-pregunta-id`) o, si es opcional, su rótulo (`data-opcional`).
+ * Va por el mismo renglón del papel que se tocaría (`data-preguntas-ir`), así
+ * que al seguir vuelve al papel completo; sin renglón, desde el resumen.
+ * GAS.15g (el fijo) y GAS.20g (la deuda); MCD.1b (la cuenta) lo comparte.
+ * @param {HTMLFormElement|null} form
+ * @param {string|undefined} paso
+ */
+export function abrirEnPaso(form, paso) {
+  if (!form || !paso) return;
+  const bloque = form.querySelector(`[data-pregunta-id="${CSS.escape(paso)}"]`)
+    ?? form.querySelector(`[data-opcional="${CSS.escape(paso)}"]`);
+  const pid = bloque?.dataset.preguntaId;
+  if (!pid) return;
+  const fila = form.querySelector(`[data-preguntas-ir="${CSS.escape(pid)}"]`);
+  if (fila) fila.click();
+  else irAPreguntaDesdeResumen(form, pid);
+}
+
+/**
  * DEU.2 (ADR 208): arma papel y teclado. El papel (`[data-papel-hoja]`) va
  * en su zona, que se desplaza si no cabe; debajo, la ranura de donde sale, y
  * el teclado de Finko con la pregunta, los bloques y los pies. Los bloques

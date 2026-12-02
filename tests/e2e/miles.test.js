@@ -53,9 +53,12 @@ test.describe('Separador de miles en los montos (ADR 120)', () => {
     await page.goto('/#tesoreria');
     await page.waitForSelector('#sec-tesoreria.active', { timeout: 10_000 });
     await page.locator('#lista-tesoreria .cuenta-card[data-id="c1"] .list-item__detalle').click();
-    await page.locator('#modal-detalle-fila [data-target-action="editar-cuenta"]').click();
+    // MCD.1b (ADR 210 D6): la ficha es papel; "Tienes" abre la pregunta del
+    // saldo con el valor puesto y "Listo" vuelve al resumen.
+    await page.locator('#modal-detalle-fila [data-target-action="editar-cuenta"][data-paso="saldo"]').click();
     const saldo = page.locator('#cuenta-saldo');
     await expect(saldo).toHaveValue('-120.000');
+    await page.locator('#form-cuenta [data-preguntas-seguir]:visible').click();
     await page.locator('#form-cuenta button[type="submit"]').click();
     await expect.poll(async () => (await leerEstado(page)).cuentas?.[0]?.saldo).toBe(-120_000);
   });

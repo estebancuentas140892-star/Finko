@@ -32,9 +32,10 @@ test.describe('MC.19 - "Para recibir" a 390 px', () => {
     await page.waitForSelector('#sec-tesoreria.active', { timeout: 10_000 });
     await page.locator('.cuenta-card[data-id="n1"] .list-item__detalle').click();
     const hoja = page.locator('#modal-detalle-fila');
-    const filas = hoja.locator('.detalle-cuenta__llave');
-    await expect(filas.locator('dt')).toHaveText(['Celular', 'Documento', 'Número de cuenta']);
-    await expect(filas.locator('dd')).toHaveText(['300 123 4567', '•••• 4050', '•••• 6789']);
+    // MCD.1b (ADR 210 D6): cada dato es una fila del papel con su "Copiar".
+    const filas = hoja.locator('.papel__fila--copia');
+    await expect(filas.locator('.papel__k-chico')).toHaveText(['Para recibir · llave de celular', 'Para recibir · llave de documento', 'Para recibir · número de cuenta']);
+    await expect(filas.locator('.papel__v-fila')).toHaveText(['300 123 4567', '•••• 4050', '•••• 6789']);
 
     await filas.nth(0).getByRole('button', { name: 'Copiar tu llave de celular' }).click();
     await expect(page.locator('.fk-toast')).toContainText('Copiaste tu llave de celular de Nequi');
@@ -43,9 +44,9 @@ test.describe('MC.19 - "Para recibir" a 390 px', () => {
     // Copiar no necesita verlo; tocarlo lo muestra completo.
     await filas.nth(1).getByRole('button', { name: 'Copiar tu llave de documento' }).click();
     await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe('1020304050');
-    await expect(filas.nth(1).locator('dd')).toHaveText('•••• 4050');
+    await expect(filas.nth(1).locator('.papel__v-fila')).toHaveText('•••• 4050');
     await filas.nth(1).locator('[data-action="cuenta-llave-ver"]').click();
-    await expect(filas.nth(1).locator('dd')).toHaveText('1020304050');
+    await expect(filas.nth(1).locator('.papel__v-fila')).toHaveText('1020304050');
 
     // Con el ojo de Mis cuentas cerrado, todo enmascarado.
     await page.evaluate(async () => {
@@ -54,7 +55,7 @@ test.describe('MC.19 - "Para recibir" a 390 px', () => {
     });
     await hoja.locator('[data-action="modal-close"]').first().click();
     await page.locator('.cuenta-card[data-id="n1"] .list-item__detalle').click();
-    await expect(filas.locator('dd')).toHaveText(['•••• 4567', '•••• 4050', '•••• 6789']);
+    await expect(filas.locator('.papel__v-fila')).toHaveText(['•••• 4567', '•••• 4050', '•••• 6789']);
   });
 });
 

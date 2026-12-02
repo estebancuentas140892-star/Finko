@@ -1265,15 +1265,17 @@ describe('renderListaCuentas() - chip de datos de transferencia (MC.14, chip des
   });
 });
 
-describe('htmlDetalleCuenta() - Para recibir (MC.19, ADR 170 D4 y D5)', () => {
+describe('htmlDetalleCuenta() - Para recibir (MC.19, ADR 170 D4 y D5; en papel desde MCD.1b)', () => {
   const cuenta = cuentaBase({ nombre: 'Nequi', datosTransferencia: { numeroCuenta: '0123456789', llaves: [{ tipo: 'Celular', valor: '3001234567' }, { tipo: 'Documento', valor: '1020304050' }] } });
 
   it('cada llave y el número con Copiar; documento y número enmascarados con su botón para verlos', () => {
     S.config = { ...(S.config ?? {}), ocultarSaldo: false, ocultos: {} };
     document.body.innerHTML = htmlDetalleCuenta(cuenta);
-    const filas = [...document.querySelectorAll('.detalle-cuenta__llave')];
-    expect(filas.map(f => f.querySelector('dt').textContent)).toEqual(['Celular', 'Documento', 'Número de cuenta']);
-    expect(filas.map(f => f.querySelector('dd').textContent.trim())).toEqual(['300 123 4567', '•••• 4050', '•••• 6789']);
+    const filas = [...document.querySelectorAll('.papel__fila--copia')];
+    expect(filas.map(f => f.querySelector('.papel__k-chico').textContent)).toEqual([
+      'Para recibir · llave de celular', 'Para recibir · llave de documento', 'Para recibir · número de cuenta',
+    ]);
+    expect(filas.map(f => f.querySelector('.papel__v-fila').textContent.trim())).toEqual(['300 123 4567', '•••• 4050', '•••• 6789']);
     expect(filas[0].querySelector('[data-action="cuenta-llave-ver"]')).toBeNull();
     expect(filas[1].querySelector('[data-action="cuenta-llave-ver"]').dataset.llave).toBe('1');
     expect(filas.map(f => f.querySelector('[data-action="cuenta-llave-copiar"]').dataset.llave)).toEqual(['0', '1', 'numero']);
@@ -5648,40 +5650,58 @@ describe('renderFormIngreso() - bloque de cuenta (MC.13d)', () => {
   });
 });
 
-// ── htmlDetalleCuenta() - ADR 135 D4: la hoja de una cuenta ──────────
+// ── htmlDetalleCuenta() - MCD.1b (ADR 210 D6): la ficha es su papel ──
 
-describe('htmlDetalleCuenta() (ADR 135 D4)', () => {
+describe('htmlDetalleCuenta() (MCD.1b, ADR 210 D6)', () => {
   beforeEach(() => { S.config = { ...(S.config ?? {}), ocultarSaldo: false }; });
 
-  it('la cuenta con su saldo; tipo, 4x1000 y cuota en filas; tres acciones por el puente', () => {
+  it('el papel "Cuenta": quién, "Tienes" y las filas; cada renglón abre su pregunta por el puente', () => {
     document.body.innerHTML = htmlDetalleCuenta(cuentaBase({
       id: 'c1', nombre: 'Bancolombia Ahorros', banco: 'Bancolombia', tipo: 'Ahorros', saldo: 3_000_000,
       aplica4x1000: true, cuotaManejo: { monto: 15_900, diaCobro: 5 },
     }));
     expect(document.getElementById('detalle-fila-titulo').textContent).toBe('Bancolombia');
-    expect(document.querySelector('.detalle-fila__monto').textContent).toBe('$3.000.000');
-    const datos = Object.fromEntries([...document.querySelectorAll('.detalle-gasto__dato')]
-      .map(d => [d.querySelector('dt').textContent, d.querySelector('dd').textContent]));
-    expect(datos).toEqual({ Tipo: 'Ahorros', '4x1000': 'Paga 4x1000 en cada retiro', 'Cuota de manejo': '$15.900, el día 5' });
-    expect(document.querySelector('.detalle-gasto__ver-sub').textContent).toBe('Se abre Movimientos solo con esta cuenta');
-    const acciones = [...document.querySelectorAll('[data-action="registrar-abrir"]')].map(b => [b.dataset.targetAction, b.dataset.id]);
-    expect(acciones).toEqual([['cuenta-ver-movimientos', 'c1'], ['editar-cuenta', 'c1'], ['eliminar-cuenta', 'c1']]);
-    expect(document.querySelector('.detalle-gasto__al-borrar').textContent).toBe('Te pediremos confirmar.');
+    expect(document.querySelector('.ficha-papel').dataset.papelColor).toBe('azul');
+    expect(document.querySelector('.papel__quien').textContent.replace(/\s+/g, ' ').trim()).toBe('Bancolombia Cuenta de ahorros');
+    expect(document.querySelector('.papel__cifra .papel__monto').textContent).toBe('$3.000.000');
+    const filas = [...document.querySelectorAll('.papel__filas .papel__fila')]
+      .map(f => [f.querySelector('.papel__k-chico').textContent, f.querySelector('.papel__v-fila').textContent]);
+    expect(filas).toEqual([['4x1000', 'Paga 4x1000 en cada retiro'], ['Cuota de manejo', '$15.900 el día 5']]);
+    const pasos = [...document.querySelectorAll('[data-target-action="editar-cuenta"]')].map(b => [b.dataset.paso, b.dataset.id]);
+    expect(pasos).toEqual([
+      ['banco', 'c1'], ['saldo', 'c1'], ['gmf', 'c1'], ['Cuota de manejo', 'c1'], ['Datos para que te consignen', 'c1'],
+    ]);
+    expect([...document.querySelectorAll('.papel__mas-t')].map(e => e.textContent)).toEqual(['Datos para recibir']);
+    const otras = [...document.querySelectorAll('[data-action="registrar-abrir"]:not([data-target-action="editar-cuenta"])')]
+      .map(b => [b.dataset.targetAction, b.dataset.id]);
+    expect(otras).toEqual([['eliminar-cuenta', 'c1'], ['cuenta-ver-movimientos', 'c1']]);
   });
 
-  it('el efectivo no habla de 4x1000 ni de cuota; sin cuota dice "No tiene"', () => {
-    document.body.innerHTML = htmlDetalleCuenta(cuentaBase({ id: 'c9', nombre: 'Efectivo', banco: 'Efectivo', tipo: 'Efectivo' }));
-    const claves = [...document.querySelectorAll('.detalle-gasto__dato dt')].map(d => d.textContent);
-    expect(claves).toEqual(['Tipo']);
-    document.body.innerHTML = htmlDetalleCuenta(cuentaBase({ id: 'c2', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi' }));
-    expect(document.body.textContent).toContain('No tiene');
-    expect(document.body.textContent).toContain('Bajo monto: no paga 4x1000 hasta $3.404.310 al mes');
+  it('la cuenta marcada dice hasta cuánto está exenta; con llave sin número, "Número de cuenta" va a la misma pregunta', () => {
+    document.body.innerHTML = htmlDetalleCuenta(cuentaBase({
+      id: 'c1', nombre: 'Bancolombia Ahorros', banco: 'Bancolombia', tipo: 'Ahorros', exenta4x1000: true,
+      datosTransferencia: { llaves: [{ tipo: 'Celular', valor: '3001234567' }] },
+    }));
+    const gmf = document.querySelector('[data-paso="gmf"]');
+    expect(gmf.querySelector('.papel__k-chico').textContent).toBe('4x1000 · tu cuenta marcada');
+    expect(gmf.querySelector('.papel__v-fila').textContent).toBe('Exenta hasta $18.330.900 al mes');
+    const mas = [...document.querySelectorAll('.papel__mas')].map(b => [b.textContent.trim(), b.dataset.paso]);
+    expect(mas).toEqual([['Cuota de manejo', 'Cuota de manejo'], ['Número de cuenta', 'Datos para que te consignen']]);
   });
 
-  it('con el saldo oculto no dice el saldo', () => {
+  it('el efectivo: sello "Efectivo", sin 4x1000, cuota ni "Agrega si quieres"', () => {
+    document.body.innerHTML = htmlDetalleCuenta(cuentaBase({ id: 'c9', nombre: 'Efectivo', banco: 'Efectivo', tipo: 'Efectivo', saldo: 95_000 }));
+    expect(document.querySelector('.factura__sello, .papel__hoja').textContent).toContain('Efectivo');
+    expect(document.querySelector('.papel__filas')).toBeNull();
+    expect(document.querySelector('.papel__agregar')).toBeNull();
+    expect(document.querySelector('.papel__quien').textContent).toContain('Lo que llevas encima');
+  });
+
+  it('con el saldo oculto no dice el saldo ni la cuota', () => {
     S.config.ocultarSaldo = true;
-    document.body.innerHTML = htmlDetalleCuenta(cuentaBase({ id: 'c1', saldo: 3_000_000 }));
+    document.body.innerHTML = htmlDetalleCuenta(cuentaBase({ id: 'c1', saldo: 3_000_000, cuotaManejo: { monto: 15_900, diaCobro: 5 } }));
     expect(document.body.textContent).not.toContain('3.000.000');
+    expect(document.body.textContent).not.toContain('15.900');
     S.config.ocultarSaldo = false;
     S.config.ocultarPorSeccion = {};
   });

@@ -6,6 +6,8 @@
  * cuenta", "Transferir o retirar" en una fila, las tarjetas con lo usado, la
  * línea corta del ingreso, "Reparte tus $X" en una fila, el 4x1000 con el
  * nombre de la cuenta y el vacío con los tipos de "Agregar".
+ *
+ * MCD.1b (D6): la ficha de la cuenta es su papel; eliminar dice qué cambia.
  */
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
@@ -18,6 +20,8 @@ import {
   renderGMFIndicador,
   renderListaIngresos,
   renderDistribucionIngreso,
+  htmlDetalleCuenta,
+  htmlEfectosEliminarCuenta,
 } from '../../modules/dominio/tesoreria/view.js';
 import { cuentasConGastoGMF } from '../../modules/dominio/tesoreria/logic.js';
 import { lineaLlegaIngreso } from '../../modules/dominio/tesoreria/logic/ingresos.js';
@@ -216,5 +220,32 @@ describe('MCD.1a: "Reparte tus $X" en una fila (ADR 210 D1)', () => {
     const card = document.querySelector('#ingresos-distribucion .distribuir-card');
     expect(card.classList.contains('distribuir-card--con-boton')).toBe(false);
     expect(card.querySelector('.distribuir-card__chev')).toBeNull();
+  });
+});
+
+describe('MCD.1b: la ficha de la cuenta es su papel (ADR 210 D6)', () => {
+  it('"Guardado aquí": el fondo está dentro del saldo; la meta ya salió, con su bolsillo', () => {
+    S.metas = [{ id: 'm1', nombre: 'Viaje a la playa', montoActual: 300_000, guardadoEn: { cuentaId: 'c1', bolsillo: 'Viaje' } }];
+    S.ahorro = { fondoEmergencia: { activo: true, montoActual: 1_200_000, guardadoEn: { cuentaId: 'c1' } }, aportes: [] };
+    document.body.innerHTML = htmlDetalleCuenta(cuenta());
+    const filas = [...document.querySelectorAll('.papel__fila--guardado')].map(f => [
+      f.querySelector('.papel__v-fila').textContent, f.querySelector('.papel__sub').textContent,
+    ]);
+    expect(filas).toEqual([
+      ['Fondo de emergencia · $1.200.000', 'Está dentro de este saldo'],
+      ['Viaje a la playa · $300.000', 'Meta · bolsillo Viaje: ya salió de este saldo'],
+    ]);
+  });
+
+  it('eliminar dice qué cambia: el saldo sale de tu dinero en cuentas y, con cuota, de tus fijos', () => {
+    document.body.innerHTML = htmlEfectosEliminarCuenta(cuenta(), { cuota: 18_000 });
+    const efectos = [...document.querySelectorAll('.confirm__efecto')].map(e => e.textContent.replace(/\s+/g, ' ').trim());
+    expect(efectos).toEqual([
+      'Tu dinero en cuentas −$2.400.000',
+      'Su cuota de manejo de $18.000 deja de estar en tus gastos fijos',
+    ]);
+    document.body.innerHTML = htmlEfectosEliminarCuenta(cuenta({ saldo: 0 }));
+    expect(document.querySelectorAll('.confirm__efecto')).toHaveLength(1);
+    expect(document.querySelector('.confirm__efecto-v').textContent).toBe('$0');
   });
 });

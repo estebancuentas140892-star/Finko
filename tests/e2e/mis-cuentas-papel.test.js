@@ -131,3 +131,83 @@ test.describe('MCD.1a - nada se sale a 320 px con la letra al 130 % (ADR 210 D13
     expect(cortados).toEqual([]);
   });
 });
+
+test.describe('MCD.1b - la ficha de una cuenta es su papel (ADR 210 D6)', () => {
+  test.use({ viewport: { width: 393, height: 873 }, hasTouch: true });
+
+  const conCuota = () => {
+    const e = ESTADO();
+    e.cuentas[0] = { ...e.cuentas[0], cuotaManejo: { monto: 18_000, diaCobro: 5 }, datosTransferencia: { llaves: [{ tipo: 'Celular', valor: '3001234567' }] } };
+    // La cuota de manejo vive también como gasto fijo vinculado (v5).
+    e.compromisos.push({
+      id: 'cm1', tipo: 'fijo', descripcion: 'Cuota de manejo Bancolombia', categoria: 'Cuota de manejo', monto: 18_000,
+      esCuotaManejo: true, cuentaId: 'c1', frecuencia: 'Mensual', diaPago: 5, activo: true, fechaCreacion: CREADA,
+    });
+    return e;
+  };
+
+  test('el papel con sus renglones; "Tienes" abre la pregunta del saldo con el valor puesto', async ({ page }) => {
+    await sembrar(page, conCuota());
+    await page.goto('/#tesoreria');
+    await page.locator('.cuenta-card[data-id="c1"] .list-item__detalle').click({ timeout: 10_000 });
+    const hoja = page.locator('#modal-detalle-fila[data-open]');
+    await expect(hoja.locator('.ficha-fijo__titulo')).toHaveText('Bancolombia');
+    await expect(hoja.locator('.papel__cifra .papel__monto')).toHaveText('$2.400.000');
+    await expect(hoja.locator('[data-paso="gmf"] .papel__v-fila')).toHaveText('Exenta hasta $18.330.900 al mes');
+    await expect(hoja.locator('[data-paso="Cuota de manejo"] .papel__v-fila')).toHaveText('$18.000 el día 5');
+    await expect(hoja.locator('.papel__fila--copia .papel__copiar')).toHaveText('Copiar');
+    await expect(hoja.locator('.papel__mas')).toHaveText(['Número de cuenta']);
+
+    await hoja.locator('[data-paso="saldo"]').click();
+    const form = page.locator('#modal-cuenta[data-open] #form-cuenta');
+    await expect(form.locator('[data-pregunta-id="saldo"][data-pregunta-on]')).toBeVisible();
+    await expect(form.locator('[name="saldo"]')).toHaveValue('2.400.000');
+    await expect(page.locator('#modal-detalle-fila[data-open]')).toHaveCount(0);
+  });
+
+  test('la papelera confirma diciendo qué cambia y elimina la cuenta con su cuota', async ({ page }) => {
+    await sembrar(page, conCuota());
+    await page.goto('/#tesoreria');
+    await page.locator('.cuenta-card[data-id="c1"] .list-item__detalle').click({ timeout: 10_000 });
+    await page.locator('#modal-detalle-fila[data-open] .ficha-fijo__papelera').click();
+    const dialogo = page.locator('.modal--confirm');
+    await expect(dialogo.locator('.modal__title')).toHaveText('¿Eliminar Bancolombia?');
+    await expect(dialogo.locator('.confirm__efecto')).toHaveText([
+      /Tu dinero en cuentas\s*−\$2\.400\.000/,
+      'Su cuota de manejo de $18.000 deja de estar en tus gastos fijos',
+    ]);
+    await dialogo.getByRole('button', { name: 'Eliminar la cuenta' }).click();
+    await expect(page.locator('.cuenta-card[data-id="c1"]')).toHaveCount(0);
+    const st = await page.evaluate(async () => {
+      const { S } = await import('/modules/core/state.js');
+      return { cuentas: S.cuentas.map(c => c.id), cuotas: S.compromisos.filter(c => c.esCuotaManejo && c.cuentaId === 'c1').length };
+    });
+    expect(st.cuentas).not.toContain('c1');
+    expect(st.cuotas).toBe(0);
+  });
+});
+
+test.describe('MCD.1b - la ficha a 320 px con la letra al 130 % (ADR 210 D13)', () => {
+  test.use({ viewport: { width: 320, height: 640 }, hasTouch: true });
+
+  test('nada se sale de su caja', async ({ page }) => {
+    const e = ESTADO();
+    e.cuentas[0] = { ...e.cuentas[0], cuotaManejo: { monto: 18_000, diaCobro: 5 }, datosTransferencia: { llaves: [{ tipo: 'Celular', valor: '3001234567' }] } };
+    await sembrar(page, e);
+    await page.addInitScript(() => {
+      document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '20.8px'; });
+    });
+    await page.goto('/#tesoreria');
+    await page.locator('.cuenta-card[data-id="c1"] .list-item__detalle').click({ timeout: 10_000 });
+    const hoja = page.locator('#modal-detalle-fila[data-open]');
+    await expect(hoja.locator('.ficha-papel')).toBeVisible();
+    const cortados = await hoja.evaluate((h) => {
+      const borde = h.querySelector('.modal, .detalle-fila')?.getBoundingClientRect().right ?? 320;
+      return [...h.querySelectorAll('.ficha-fijo__titulo, .papel__v, .papel__v-fila, .papel__k-chico, .papel__monto, .papel__copiar, .btn')]
+        .filter(e => e.getBoundingClientRect().width > 0)
+        .filter(e => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().right > borde + 1)
+        .map(e => e.textContent.trim());
+    });
+    expect(cortados).toEqual([]);
+  });
+});

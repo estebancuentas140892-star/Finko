@@ -72,6 +72,10 @@
   --fk-papel-indigo-bg:    rgba(125, 140, 240, 0.15);
   --fk-papel-girasol:      #8a5a00;
   --fk-papel-girasol-bg:   rgba(243, 183, 64, 0.18);
+  /* MCD.1 (ADR 210 D4): el azul de Mis cuentas en el renglón de ahora
+     (5,8:1 sobre el papel; 5,2:1 sobre su fondo). */
+  --fk-papel-azul:         #1a5fd4;
+  --fk-papel-azul-bg:      rgba(91, 149, 240, 0.16);
   --fk-papel-punteado:     rgba(18, 62, 44, 0.32);
   --fk-papel-ranura:       #070b0a;
   --fk-tecla-bg:           #29312f;

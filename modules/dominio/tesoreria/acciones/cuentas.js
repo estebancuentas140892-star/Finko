@@ -14,6 +14,7 @@ import { guardar, editar, eliminar } from '../../../infra/crud.js';
 import { registrarAccion, dispatch } from '../../../ui/actions.js';
 import { abrirModal, cerrarModal, resetModal } from '../../../ui/modales.js';
 import { confirmar } from '../../../ui/confirm.js';
+import { abrirEnPaso } from '../../../ui/preguntas.js';
 import { updSaldo, renderSmart } from '../../../infra/render.js';
 import { save } from '../../../core/storage.js';
 import { announce } from '../../../infra/a11y.js';
@@ -31,8 +32,9 @@ import {
   compromisoDesdeCuotaManejo,
   compromisoCuotaManejoDeCuenta,
   textoLlave,
+  nombreCortoCuenta,
 } from '../logic/cuentas.js';
-import { renderFormCuenta, renderTesoreria, htmlDetalleCuenta, htmlFilaLlave, datosParaRecibir, nombreDatoRecibir, htmlAgregarCuenta } from '../view.js';
+import { renderFormCuenta, renderTesoreria, htmlDetalleCuenta, htmlEfectosEliminarCuenta, htmlFilaLlave, datosParaRecibir, nombreDatoRecibir, htmlAgregarCuenta } from '../view.js';
 import { alternarMontosOcultos } from '../../../infra/privacidad.js';
 
 // ── HANDLERS DE ACCIÓN ───────────────────────────────────────────
@@ -565,6 +567,9 @@ function _editarCuenta(el) {
   }
 
   abrirModal(overlay);
+  // MCD.1b (ADR 210 D6): desde la ficha en papel, el renglón tocado abre su
+  // pregunta con el valor puesto (como la ficha de la deuda, GAS.20g).
+  abrirEnPaso(formCuenta, el.dataset.paso);
 }
 
 /** Actualiza el display visual del bank-picker mostrando el avatar + nombre del banco. */
@@ -594,16 +599,22 @@ async function _eliminarCuenta(el) {
   const cuenta = S.cuentas.find(c => c.id === id);
   if (!cuenta) return;
 
+  // MCD.1b (ADR 210 D6): la confirmación dice qué cambia al eliminarla: el
+  // saldo sale de tu dinero en cuentas y, si tiene cuota de manejo, sale de
+  // tus gastos fijos.
+  const compromisoVinc = compromisoCuotaManejoDeCuenta(S.compromisos, id);
   const ok = await confirmar({
-    titulo:         'Eliminar cuenta',
-    mensaje:        `¿Quieres eliminar "${cuenta.nombre}"? Esta acción no se puede deshacer.`,
-    confirmarTexto: 'Eliminar',
+    titulo:         `¿Eliminar ${nombreCortoCuenta(cuenta)}?`,
+    mensaje:        'No se puede deshacer.',
+    confirmarTexto: 'Eliminar la cuenta',
     peligroso:      true,
+    icono:          'trash',
+    apilado:        true,
+    tarjeta:        htmlEfectosEliminarCuenta(cuenta, { cuota: compromisoVinc ? (cuenta.cuotaManejo?.monto ?? compromisoVinc.monto) : 0 }),
   });
   if (!ok) return;
 
   // Si la cuenta tenía cuota de manejo, eliminar también el compromiso vinculado.
-  const compromisoVinc = compromisoCuotaManejoDeCuenta(S.compromisos, id);
   if (compromisoVinc) eliminar('compromisos', compromisoVinc.id);
 
   eliminar('cuentas', id);

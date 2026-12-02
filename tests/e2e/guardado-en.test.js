@@ -26,19 +26,18 @@ test.describe('¿Dónde lo guardas? (AH.9, ADR 174)', () => {
     const sec = page.locator('#sec-tesoreria');
     await sec.locator('.cuenta-card[data-id="c2"] .list-item__detalle').click({ timeout: 10_000 });
     const hoja = page.locator('#modal-detalle-fila[data-open]');
-    const aqui = hoja.locator('.guardado-aqui');
-    await expect(aqui.locator('.guardado-aqui__titulo')).toHaveText('Guardado aquí');
-    await expect(aqui.locator('.guardado-aqui__nombre')).toHaveText('Viaje a la playa');
-    await expect(aqui.locator('.guardado-aqui__sub')).toHaveText('Meta · bolsillo Viaje');
-    await expect(aqui.locator('.guardado-aqui__monto')).toHaveText('$300.000');
-    await expect(aqui).toContainText('Este dinero ya salió del saldo de la cuenta');
+    // MCD.1b (ADR 210 D6): "Guardado aquí" es una fila del papel de la cuenta.
+    const aqui = hoja.locator('.papel__fila--guardado');
+    await expect(aqui.locator('.papel__k-chico')).toHaveText('Guardado aquí');
+    await expect(aqui.locator('.papel__v-fila')).toHaveText('Viaje a la playa · $300.000');
+    await expect(aqui.locator('.papel__sub')).toHaveText('Meta · bolsillo Viaje: ya salió de este saldo');
     await page.keyboard.press('Escape');
     await expect(page.locator('#modal-detalle-fila[data-open]')).toHaveCount(0);
 
     // Bancolombia no tiene nada guardado.
     await sec.locator('.cuenta-card[data-id="c1"] .list-item__detalle').click();
     await expect(page.locator('#modal-detalle-fila[data-open] .detalle-fila__titulo')).toHaveText('Bancolombia');
-    await expect(page.locator('#modal-detalle-fila[data-open] .guardado-aqui')).toHaveCount(0);
+    await expect(page.locator('#modal-detalle-fila[data-open] .papel__fila--guardado')).toHaveCount(0);
     await page.keyboard.press('Escape');
 
     // La ficha de la meta dice dónde está, y aportar propone Nequi.
