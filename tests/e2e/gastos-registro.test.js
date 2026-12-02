@@ -47,23 +47,27 @@ test.describe('GAS.3: Registrar gasto (ADR 156)', () => {
     await expect(form.locator('[name="categoria"][value="Mercado"]')).toBeChecked();
   });
 
-  test('de principio a fin: tres etapas sin desplazar, saldo que no alcanza, otra fecha, nota y un solo registro', async ({ page }) => {
+  test('de principio a fin en papel (GAS.20e, ADR 209 D6): cuánto, en qué fue, qué fue, saldo que no alcanza, otra fecha, nota y un solo registro', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: CUENTAS }));
     await page.goto('/#gast');
     await page.locator('.nav-item--registrar').click();
     const form = page.locator('#form-gasto');
 
-    // 1. Monto: el teclado de Finko y nada más.
+    // 1. Monto: el teclado de Finko y nada más; la cifra se escribe en el papel.
     await expect(form.locator('.kp__k')).toHaveCount(12, { timeout: 10_000 });
     await expect(form.locator('[data-kp-sistema]')).toHaveCount(0);
+    await expect(form.locator('.etapas')).toHaveCount(0);
     for (const t of ['4', '5', '000']) await form.locator(`[data-tecla="${t}"]`).click();
     await expect(form.locator('#gasto-monto')).toHaveValue('45.000');
+    await expect(form.locator('#gasto-papel-monto .papel__monto')).toHaveText('$45.000');
+    await expect(form.locator('#gasto-papel-falta')).toHaveText('Falta la categoría');
     expect(await sobra(page)).toBe(0);
     await form.locator('[data-gasto-seguir="monto"]').click();
 
-    // 2. Categoría (GAS.10c, ADR 185 D4): por áreas, todas a la vista a
-    // 390; ningún nombre pasa de dos líneas y Entretenimiento va en una.
-    await expect(form.locator('.tejas__area')).toHaveText(['Comida', 'Transporte', 'Personal', 'Casa y familia']);
+    // 2. "¿En qué fue?": todas en dos columnas; ningún nombre pasa de dos
+    // líneas y Entretenimiento va en una.
+    await expect(form.locator('#gasto-cat-q')).toHaveText('¿En qué fue?');
+    await expect(form.locator('.tejas__area')).toHaveCount(0);
     expect(await sobra(page)).toBe(0);
     const partidas = await form.locator('.teja-op__t').evaluateAll(ts => ts
       .filter(t => t.getBoundingClientRect().height > parseFloat(getComputedStyle(t).lineHeight) * 2.5)
@@ -73,45 +77,43 @@ test.describe('GAS.3: Registrar gasto (ADR 156)', () => {
     expect(await entret.evaluate(t => t.getBoundingClientRect().height <= parseFloat(getComputedStyle(t).lineHeight) * 1.5)).toBe(true);
     await form.locator('.teja-op', { hasText: 'Bus, taxi y apps' }).click();
 
-    // 3. El detalle (GAS.10c): la categoría arriba; Taxi depende del
-    // momento, así que "Necesidad" y "Deseo" aparecen dentro de la opción.
-    // GAS.15e (ADR 193 D1): "¿Qué fue?" con la teja; la categoría, para el lector.
+    // 3. "¿Qué fue?": Taxi depende del momento, así que "¿Fue una necesidad
+    // o un deseo?" aparece debajo y el papel lo pide en su pastilla.
     await expect(form.locator('#gasto-detalle-q')).toHaveText('¿Qué fue?');
     await expect(form.locator('#gasto-detalle-q')).toHaveAttribute('aria-label', '¿Qué fue? Bus, taxi y apps');
+    await expect(form.locator('#gasto-papel-categoria')).toHaveText('Bus, taxi y apps');
     const detalle = form.locator('[data-etapa="detalle"]');
     await detalle.locator('.chip-cat', { hasText: 'Taxi' }).click();
     await expect(form).toHaveAttribute('data-etapa-actual', 'detalle');
+    await expect(form.locator('#gasto-papel-detalle .papel__pastilla--falta')).toHaveText('¿Necesidad o deseo?');
     const deseo = detalle.locator('[data-caracter-grupo] .chip-cat', { hasText: 'Deseo' });
     await expect(deseo).toBeVisible();
     const taxi = await detalle.locator('.chip-cat', { hasText: 'Taxi' }).boundingBox();
-    const caja = await deseo.boundingBox();
-    expect(caja.y).toBeGreaterThan(taxi.y + taxi.height - 1);
-    expect(caja.y).toBeLessThan(taxi.y + taxi.height + 20);
+    expect((await deseo.boundingBox()).y).toBeGreaterThan(taxi.y + taxi.height - 1);
     expect(await sobra(page)).toBe(0);
     await deseo.click();
 
-    // 4. Recibo: cada dato una vez y un solo botón.
-    await expect(form.locator('#gasto-fila-detalle [data-fila-v]')).toHaveText('Taxi');
-    await expect(form.locator('#gasto-fila-detalle [data-fila-s]')).toHaveText('· Deseo');
-    await expect(form.locator('[data-recibo-cat]')).toHaveText('Bus, taxi y apps');
-    await expect(form.locator('[data-recibo-monto]')).toHaveText('$45.000');
-    await expect(form.locator('[data-etapa="revisar"]')).not.toContainText('Cuarenta y cinco mil');
-    await expect(form.locator('[data-etapa="revisar"]')).not.toContainText('Toca cualquier dato');
+    // 4. El papel completo: cada dato una vez y un solo botón.
+    await expect(form.locator('#gasto-papel-detalle .papel__v')).toHaveText('Taxi');
+    await expect(form.locator('#gasto-papel-detalle .papel__pastilla')).toHaveText('Deseo');
+    await expect(form.locator('#gasto-papel-monto .papel__monto')).toHaveText('$45.000');
     await expect(form.locator('.recibo__pie button')).toHaveCount(1);
     expect(await sobra(page)).toBe(0);
 
-    // "Sale de": Nequi en $0 apaga "Guardar gasto" con un solo mensaje.
-    await form.locator('#gasto-fila-cuenta').click();
+    // "Sale de": Nequi en $0 va en ámbar y la bandeja ofrece completar con Bancolombia.
+    await form.locator('#gasto-papel-cuenta').click();
     await form.locator('#gasto-mini-cuenta .cuenta-pago__opcion', { hasText: 'Nequi' }).click();
-    await expect(form.locator('#gasto-aviso-saldo')).toHaveText('No tienes saldo suficiente en esta cuenta: faltan $45.000. Elige otro método de pago para completar el gasto.');
+    await expect(form.locator('#gasto-papel-cuenta .papel__sub')).toHaveText('Tiene $0, faltan $45.000');
+    await expect(form.locator('#gasto-completa-t')).toHaveText('¿Con qué completas los $45.000?');
+    await expect(form.locator('#gasto-completa .cuenta-pago__sub')).toHaveText(['Pone $45.000, te quedan $2.300.678']);
     await expect(form.locator('.recibo__pie [type="submit"]')).toBeDisabled();
-    await form.locator('#gasto-fila-cuenta').click();
+    await form.locator('#gasto-papel-cuenta').click();
     await form.locator('#gasto-mini-cuenta .cuenta-pago__opcion', { hasText: 'Bancolombia' }).click();
-    await expect(form.locator('#gasto-aviso-saldo')).toBeHidden();
-    await expect(form.locator('#gasto-fila-cuenta')).toContainText('queda $2.300.678');
+    await expect(form.locator('#gasto-completa')).toBeHidden();
+    await expect(form.locator('#gasto-papel-cuenta .papel__sub')).toHaveText('Te quedan $2.300.678');
 
     // "Otra fecha": cada día bajo su letra, y el elegido queda.
-    await form.locator('#gasto-fila-fecha').click();
+    await form.locator('#gasto-papel-fecha').click();
     await form.locator('#gasto-mini-fecha .chip-fecha', { hasText: 'Otra fecha' }).click();
     const descentrados = await form.locator('#gasto-calendario').evaluate((cal) => {
       const letras = [...cal.querySelectorAll('.calf__nombre')].map(n => { const r = n.getBoundingClientRect(); return r.left + r.width / 2; });
@@ -134,13 +136,13 @@ test.describe('GAS.3: Registrar gasto (ADR 156)', () => {
     await primero.click();
     await expect(form.locator('[name="fecha"]')).toHaveValue(fecha);
 
-    // Nota: se escribe, se conserva y no mueve la hoja.
-    await form.locator('#gasto-fila-nota').click();
+    // Nota: en "Agrega si quieres"; se escribe y queda en el papel.
+    await form.locator('#gasto-papel-nota').click();
     // GAS.10d (ADR 185 D5): "Nota", el campo y "Listo"; la factura no se mueve.
     await expect(form.locator('#gasto-mini-nota .mini-hoja__sub')).toHaveCount(0);
     await form.locator('#gasto-nota').fill('Con el equipo');
     await form.locator('#gasto-mini-nota .mini-hoja__pie .btn').click();
-    await expect(form.locator('#gasto-fila-nota [data-fila-v]')).toHaveText('Con el equipo');
+    await expect(form.locator('#gasto-papel-nota .papel__v-fila')).toHaveText('Con el equipo');
 
     await form.locator('.recibo__pie [type="submit"]').click();
     await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(0);
@@ -150,5 +152,39 @@ test.describe('GAS.3: Registrar gasto (ADR 156)', () => {
     }).toEqual({ gastos: 1, saldo: 2_300_678, nequi: 0 });
     const [gasto] = (await leerEstado(page)).gastos;
     expect(gasto).toMatchObject({ monto: 45_000, categoria: 'Bus, taxi y apps', subcategoriaId: 'transp-taxi', caracter: 'gusto', cuentaId: 'c1', fecha, nota: 'Con el equipo' });
+  });
+
+  test('a 320 x 568 el papel se recoge en la tira, se abre con "Sigues en" y en el papel completo el par se apila (GAS.20e, ADR 209 D3 y D4)', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await sembrar(page, estadoBase({ cuentas: CUENTAS }));
+    await page.goto('/#gast');
+    await page.locator('.nav-item--registrar').click();
+    const form = page.locator('#form-gasto');
+    await expect(form.locator('.kp__k')).toHaveCount(12, { timeout: 10_000 });
+    for (const t of ['4', '5', '000']) await form.locator(`[data-tecla="${t}"]`).click();
+    await expect(form).toHaveClass(/form-papel--tira/);
+    const tira = form.locator('[data-gasto-tira]');
+    await expect(tira.locator('[data-tira-t]')).toHaveText('$45.000');
+    await expect(tira.locator('[data-tira-s]')).toHaveText('Falta la categoría');
+    await tira.click();
+    await expect(form).toHaveClass(/form-papel--abierta/);
+    await expect(form.locator('[data-sigues-t]')).toHaveText('¿Cuánto gastaste?');
+    await expect(form.locator('[data-sigues-b-t]')).toHaveText('Escribir');
+    await form.locator('[data-gasto-sigues-b]').click();
+    await expect(form).not.toHaveClass(/form-papel--abierta/);
+    await expect(form).toHaveClass(/form-papel--tira/);
+    // "Listo" se alcanza deslizando la bandeja.
+    const listo = form.locator('[data-gasto-seguir="monto"]');
+    await listo.scrollIntoViewIfNeeded();
+    await expect(listo).toBeInViewport();
+    await listo.click();
+    await form.locator('.teja-op', { hasText: 'Restaurantes' }).click();
+    await form.locator('[data-etapa="detalle"] .chip-cat', { hasText: 'Almuerzo de trabajo' }).click();
+    await expect(form).toHaveAttribute('data-etapa-actual', 'revisar');
+    await expect(form).not.toHaveClass(/form-papel--tira/);
+    // "Bancolombia" no cabe a media fila: "Sale de" y "Fecha", uno debajo del otro.
+    await expect(form.locator('.papel__par')).toHaveClass(/papel__par--apilado/);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+    await expect(form.locator('.recibo__pie [type="submit"]')).toBeInViewport();
   });
 });

@@ -32,7 +32,7 @@ import { gastoDePagoCompromiso, bajarSaldoDeuda, fechaPagoDelMes, aplicarPagosCo
 import { vencimientosSinPagar, ocurrenciasEnRango } from '../../infra/vencimientos.js';
 import { wireIconoPicker } from '../../infra/icon-picker.js';
 import { resolverMarca, marcaEnCategoriaAgenda, marcaPorId, tejaMarca } from '../../infra/marcas.js';
-import { htmlFilaPapel, fechaPapel, saleDePapel } from '../../ui/papel.js';
+import { htmlFilaPapel, fechaPapel, saleDePapel, apilarParPapel } from '../../ui/papel.js';
 import { renderBannerProposito } from '../../ui/proposito.js';
 import { prefijoMesBloque } from '../../infra/mes-bloque.js';
 import { esCategoriaAgenda, datoPagoDeFijo, DATO_PAGO_FIJO_OTROS } from '../../core/constants.js';
@@ -1730,6 +1730,9 @@ function _abrirAbono(el) {
       const pintar = () => _pintarPapelAbono(form, deuda);
       form.addEventListener('input', pintar);
       form.addEventListener('change', pintar);
+      // GAS.20e (ADR 209 D4): el par se mide ya a la vista (el motor lo
+      // muestra después de avisar que cambió de pregunta).
+      form.addEventListener('preguntas:ir', () => requestAnimationFrame(pintar));
       pintar();
     }
   }
@@ -1772,6 +1775,9 @@ function _pintarPapelAbono(form, deuda) {
   const fecha = form.querySelector('[name="fecha"]')?.value ?? '';
   const dicha = fechaPapel(fecha, hoy());
   renglon('#abono-papel-fecha', htmlFilaPapel({ icono: 'i-agenda', rotulo: 'Fecha', valor: dicha }), `Fecha: ${dicha}. Cambiar`);
+  // GAS.20e (ADR 209 D4): si un nombre no cabe en su mitad, uno debajo del otro.
+  const par = form.querySelector('#abono-papel-cuenta')?.closest('.papel__par') ?? null;
+  if (par?.getClientRects().length) apilarParPapel(par);
   const remate = form.querySelector('[data-abono-remate]');
   if (remate) remate.textContent = monto > 0 ? `Abonar ${f(monto)}` : 'Abonar';
 }

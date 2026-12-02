@@ -26,7 +26,7 @@ El detalle completo de las tres rebanadas (plan por pasos, tabla de prioridad de
 - Depende de : nada
 - Modelo     : capacidad alta, esfuerzo alto
 
-Rebanadas que faltan: **GAS.20e** nuevo gasto (D6); **GAS.20g** las fichas (D13).
+Rebanada que falta: **GAS.20g** las fichas (D13).
 
 ### GAS.15 - Las pantallas del lienzo "Gastos · Rediseño integral"
 - Prioridad  : alta

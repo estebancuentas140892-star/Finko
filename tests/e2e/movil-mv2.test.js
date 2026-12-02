@@ -318,7 +318,8 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await form.locator('[data-gasto-seguir="monto"]').click();
     await form.locator('.teja-op').first().click();
     await pasarDetalle(form);
-    await form.locator('#gasto-fila-nota').click();
+    // GAS.20e (ADR 209 D6): la nota va en "Agrega si quieres", en el papel.
+    await form.locator('#gasto-papel-nota').click();
     await expect(form.locator('#gasto-nota')).toBeFocused();
 
     // El teclado de iOS deja visible algo menos de la mitad de arriba.
@@ -891,22 +892,23 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     for (const t of ['4', '5', '000']) await form.locator(`[data-tecla="${t}"]`).click();
     await expect(form.locator('#gasto-monto-lee')).toHaveText('Cuarenta y cinco mil pesos');
     await form.locator('[data-gasto-seguir="monto"]').click();
-    await expect(form.locator('.tejas__area').first()).toHaveText('Comida');
+    await expect(form.locator('#gasto-cat-q')).toHaveText('¿En qué fue?');
     await form.locator('.teja-op', { hasText: 'Mercado' }).click();
     await pasarDetalle(form);
 
-    // El recibo muestra la cuenta (la de más saldo, sin historial) y lo que le queda.
-    const fila = form.locator('#gasto-fila-cuenta');
-    await expect(fila).toContainText('Bancolombia');
-    await expect(fila).toContainText('queda $2.955.000');
+    // GAS.20e (ADR 209 D6): el papel dice la cuenta (la de más saldo, sin
+    // historial) y lo que le queda; se toca para cambiarla.
+    const fila = form.locator('#gasto-papel-cuenta');
+    await expect(fila.locator('.papel__v-fila')).toHaveText('Bancolombia');
+    await expect(fila.locator('.papel__sub')).toHaveText('Te quedan $2.955.000');
     await fila.click();
     const mini = form.locator('#gasto-mini-cuenta');
     await expect(mini).toBeVisible();
     await mini.locator('.cuenta-pago__opcion', { hasText: 'Nequi' }).click();
-    // Elegir otra la deja elegida y vuelve al recibo.
+    // Elegir otra la deja elegida y vuelve al papel.
     await expect(form.locator('input[name="cuentaId"][value="c2"]')).toBeChecked();
     await expect(mini).toBeHidden();
-    await expect(fila).toContainText('Nequi');
+    await expect(fila.locator('.papel__v-fila')).toHaveText('Nequi');
     await expect(fila).toBeFocused();
   });
 

@@ -27,6 +27,15 @@
  * `#grupo-gasto-cuotas`, `#grupo-gasto-avance`...) también.
  *
  * Escritorio conserva `renderFormGasto()` (ADR 142, "Solo bajo 1024 px").
+ *
+ * GAS.20e (ADR 209 D6): el gasto nuevo es papel y teclado. Arriba, el papel
+ * ("Comprobante", en coral) crece con lo respondido: "Gastaste", la
+ * categoría con su detalle y "¿Necesidad o deseo?", y al final "Sale de" y
+ * "Fecha" con "Agrega si quieres". Abajo, la etapa de ahora sin la barra de
+ * pasos ni "Volver": se corrige tocando su renglón en el papel. Si la
+ * categoría no deja ver el papel, se recoge en una tira. Si la cuenta no
+ * alcanza, la bandeja ofrece completar con otra. La ficha (`ficha`) sigue
+ * con su factura hasta GAS.20g.
  */
 
 import { S } from '../../core/state.js';
@@ -35,7 +44,7 @@ import {
 } from '../../core/constants.js';
 import { f, hoy, esc as _esc } from '../../infra/utils.js';
 import { miles, desdeMiles } from '../../infra/miles.js';
-import { icon, iconoCategoria, isotipo } from '../../infra/icons.js';
+import { icon, iconoCategoria, isotipo, tejaCategoria } from '../../infra/icons.js';
 import { bancoAvatar, bancoClase } from '../../infra/bancos.js';
 import { tejaTarjeta, htmlOpcionCuenta, nombreCortoCuenta } from '../../infra/cuenta-helper.js';
 import { renderIconoPicker } from '../../infra/icon-picker.js';
@@ -45,7 +54,7 @@ import { htmlTecladoFinko, montarTecladoFinko } from '../../ui/teclado-finko.js'
 import { htmlFacturaSello, htmlFacturaBarras } from '../../ui/factura.js';
 import { htmlMiniHoja, abrirMiniHoja, cerrarMiniHoja, miniHojaAbierta } from '../../ui/mini-hoja.js';
 import { htmlCalendario, montarCalendario } from '../../ui/calendario-finko.js';
-import { vigilarToques } from '../../ui/toque.js';
+import { vigilarToques, GRACIA_MS } from '../../ui/toque.js';
 import {
   gastosFrecuentes, tarjetasDeCredito, cuentaHabitual,
   planSiNoAlcanza, validarCategoriaPersonalizada, preguntaNecesidadODeseo,
@@ -55,6 +64,8 @@ import { gmfDeRetiro } from '../../infra/pago-compromiso.js';
 import { htmlExtrasDetalleGasto, htmlSalidaFichaGasto } from './detalle.js';
 import { montosOcultos } from '../../infra/privacidad.js';
 import { hormigaDelGasto, topeHormiga } from '../../infra/hormiga.js';
+import { htmlCifraPapel, htmlFilaPapel, saleDePapel, fechaPapel, apilarParPapel } from '../../ui/papel.js';
+import { vigilarTejas, medirTejas } from '../../ui/tejas.js';
 
 const MQ_MOVIL = '(max-width: 1023.98px)';
 
@@ -124,11 +135,15 @@ const _pieza = (id, cls) => `<svg class="${cls}" aria-hidden="true" focusable="f
 
 // ── HTML ─────────────────────────────────────────────────────────
 
-/** Etapa 1: el monto, los frecuentes y el teclado de Finko. */
-function _htmlMonto({ sugerencias }) {
+/**
+ * Etapa 1: el monto, los frecuentes y el teclado de Finko. GAS.20e (ADR 209
+ * D5): en el papel, los gastos de siempre son fichas sobre el teclado y el
+ * botón dice "Listo".
+ */
+function _htmlMonto({ sugerencias, papel = false }) {
   const frecuentes = sugerencias ? gastosFrecuentes(S.gastos ?? [], hoy()) : [];
   const riel = frecuentes.length === 0 ? '' : `
-      <div class="riel-chips" role="group" aria-label="Repetir un gasto frecuente">
+      <div class="riel-chips${papel ? ' papel-fichas gasto-fichas' : ''}" role="group" aria-label="Repetir un gasto frecuente">
         ${frecuentes.map(gr => {
     const nombre = gr.descripcion || gr.categoria;
     return `
@@ -162,7 +177,9 @@ function _htmlMonto({ sugerencias }) {
       ${riel}
       <div class="kp-zona" data-kp-zona>${htmlTecladoFinko({ sistema: false })}</div>
       <div class="modal__footer modal__footer--principal">
-        <button type="button" class="btn btn-primary" data-gasto-seguir="monto">Continuar${icon('arrow-right')}</button>
+        ${papel
+    ? `<button type="button" class="btn btn-primary" data-gasto-seguir="monto">${icon('check-circle')}Listo</button>`
+    : `<button type="button" class="btn btn-primary" data-gasto-seguir="monto">Continuar${icon('arrow-right')}</button>`}
       </div>
     </section>`;
 }
@@ -174,16 +191,41 @@ function _htmlMonto({ sugerencias }) {
  * Otros, las propias y "Crear categoría". El orden es el del tablero, fijo:
  * el área ya ordena.
  */
-function _htmlCategoria({ categoriaFija }) {
+function _htmlCategoria({ categoriaFija, papel = false }) {
   if (categoriaFija) return '';
   const personalizadas = S.categoriasPersonalizadas ?? [];
   const teja = (valor, etiqueta, simbolo, { mas = false, tono = null } = {}) => `
         <label class="teja-op${mas ? ' teja-op--mas' : ''}">
           <input type="radio" name="categoria" value="${_esc(valor)}" />
           <span class="teja-op__teja" aria-hidden="true"${tono ? ` style="--teja-tono:var(--fk-cat-${tono})"` : ''}>${iconoCategoria(simbolo)}</span>
-          <span class="teja-op__t">${_esc(etiqueta)}</span>
+          <span class="teja-op__t" data-teja-nombre>${_esc(etiqueta)}</span>
         </label>`;
   const deCategoria = (n) => teja(n, n, iconoDeCategoriaGasto(n, personalizadas), { tono: tonoDeCategoria(n) });
+  // GAS.20e (ADR 209 D4 y D6): en el papel, "¿En qué fue?" y todas en una
+  // rejilla de dos columnas, en el orden de las áreas; la que no cabe a
+  // media fila toma la fila entera.
+  if (papel) {
+    const todas = [...AREAS_GASTO.flatMap(a => a.categorias), 'Otros', ...personalizadas.map(c => c.nombre)];
+    return `
+    <section class="etapa-gasto etapa-gasto--areas" data-etapa="categoria" aria-labelledby="gasto-cat-q" hidden>
+      <div class="preg">
+        <h3 class="gasto-papel__t" id="gasto-cat-q" tabindex="-1" data-etapa-foco>¿En qué fue?</h3>
+        <div class="tejas tejas--papel" role="radiogroup" aria-labelledby="gasto-cat-q" data-tejas-ancha=".teja-op">
+          ${todas.map(deCategoria).join('')}
+          ${teja(CATEGORIA_NUEVA_VALUE, 'Crear categoría', 'i-plus', { mas: true })}
+        </div>
+      </div>
+      <div class="form-group" id="categoria-nueva-fields" hidden>
+        <label for="categoria-nueva-nombre" class="label">¿Cómo se llama?</label>
+        <input id="categoria-nueva-nombre" name="categoriaNuevaNombre" class="input" type="text"
+               placeholder="Ej. Gimnasio" autocomplete="off" enterkeyhint="done" />
+        ${renderIconoPicker(ICONOS_CATEGORIA_GASTO_PROPIA, { id: 'categoria-nueva-icono', nombreCampo: 'categoriaNuevaIcono' })}
+      </div>
+      <div class="modal__footer modal__footer--principal" data-gasto-pie-nueva hidden>
+        <button type="button" class="btn btn-primary" data-gasto-seguir="categoria">${icon('check-circle')}Listo</button>
+      </div>
+    </section>`;
+  }
   const areas = AREAS_GASTO.map((a, i) => `
         <p class="tejas__area" id="gasto-area-${i}">${_esc(a.nombre)}</p>
         <div class="tejas" role="radiogroup" aria-labelledby="gasto-area-${i}">
@@ -308,6 +350,88 @@ function _htmlRevisar({ edicion, ficha, categoriaFija = null }) {
 }
 
 /**
+ * GAS.20e (ADR 209 D1, D2 y D6): el papel del gasto. Sus renglones los pinta
+ * `_pintarPapelGasto` con lo respondido: la cifra siempre; la categoría, su
+ * detalle y "¿Necesidad o deseo?" en cuanto hay categoría; "Sale de",
+ * "Fecha", las cuotas, "Agrega si quieres" y la hormiga en "Revisar". Cada
+ * renglón se toca para cambiarlo. La tira es el papel recogido.
+ * @param {{ edicion?: boolean }} [opciones]
+ * @returns {string}
+ */
+function _htmlPapelGasto({ edicion = false } = {}) {
+  const corte = (clase) => `<div class="papel__corte papel__corte--${clase}" aria-hidden="true"></div>`;
+  return `
+    <div class="papel-zona">
+      <button type="button" class="papel-tira" data-gasto-tira aria-expanded="false">
+        <span class="papel-tira__hoja">
+          <span class="papel-tira__teja papel-tira__teja--vacia" data-tira-teja aria-hidden="true"></span>
+          <span class="papel-tira__txt"><span class="papel-tira__t papel-tira__t--cifra" data-tira-t></span><span class="papel-tira__s" data-tira-s></span></span>
+          <span class="papel-tira__abre" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-chevron-up"/></svg></span>
+        </span>
+      </button>
+      <div class="papel" data-papel-hoja tabindex="-1" aria-label="${edicion ? 'Tu gasto' : 'Tu gasto nuevo'}">
+        <div class="papel__hoja">
+        ${htmlFacturaSello('Comprobante')}
+        ${corte('puntos')}
+        <button type="button" class="papel__l papel__cifra" id="gasto-papel-monto" data-gasto-ir="monto"></button>
+        <div class="gasto-papel__cat" data-gasto-papel-cat hidden>
+          ${corte('guiones')}
+          <div class="papel__quien">
+            <span class="papel__teja-caja" aria-hidden="true" data-gasto-papel-teja></span>
+            <div class="papel__quien-txt">
+              <button type="button" class="papel__l papel__l--n" id="gasto-papel-categoria" data-gasto-ir="categoria"><span class="papel__v"></span></button>
+              <button type="button" class="papel__l papel__l--s gasto-papel__detalle" id="gasto-papel-detalle" data-gasto-ir="detalle" hidden></button>
+            </div>
+          </div>
+        </div>
+        <div class="gasto-papel__final" data-gasto-papel-final hidden>
+          ${corte('guiones')}
+          <div class="papel__par">
+            <button type="button" class="papel__l papel__fila" id="gasto-papel-cuenta" data-mini="gasto-mini-cuenta"></button>
+            <button type="button" class="papel__l papel__fila" id="gasto-papel-fecha" data-mini="gasto-mini-fecha"></button>
+          </div>
+          <button type="button" class="papel__l papel__fila" id="grupo-gasto-cuotas" data-mini="gasto-mini-cuotas" hidden></button>
+          ${corte('puntos')}
+          <div class="papel__extra" data-gasto-papel-extra></div>
+          <p class="recibo__hormiga papel__hormiga" id="gasto-hormiga" hidden><svg class="icon" aria-hidden="true"><use href="#c-hormiga"/></svg><span data-hormiga-texto></span></p>
+        </div>
+        <p class="papel__falta" id="gasto-papel-falta"><span class="papel__falta-ico" aria-hidden="true"></span><span data-falta-t>Falta la categoría</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="papel-ranura" aria-hidden="true"></div>`;
+}
+
+/**
+ * GAS.20e (ADR 209 D6 y D14): "Revisar" en el papel: el papel completo es el
+ * resumen, así que abajo solo queda el botón; si la cuenta no alcanza, antes
+ * "¿Con qué completas los $7.500?" con las otras cuentas.
+ * @param {{ edicion?: boolean }} [opciones]
+ */
+function _htmlRevisarPapel({ edicion = false } = {}) {
+  return `
+    <section class="etapa-gasto etapa-gasto--listo" data-etapa="revisar" aria-labelledby="gasto-recibo-t" hidden>
+      <h3 class="sr-only" id="gasto-recibo-t" tabindex="-1" data-etapa-foco>Revisa el gasto antes de guardarlo</h3>
+      <div class="gasto-completa" id="gasto-completa" role="group" aria-labelledby="gasto-completa-t" hidden>
+        <h3 class="gasto-papel__t" id="gasto-completa-t"></h3>
+        <div class="gasto-completa__lista" data-completa-filas></div>
+        <p class="gasto-completa__o">O cambia la cuenta: toca «Sale de» en el papel.</p>
+      </div>
+      <div class="recibo-extra" id="grupo-gasto-avance" hidden>
+        <label class="recibo-interruptor">
+          <span class="recibo-interruptor__t">Lo pagué con un avance</span>
+          <span class="toggle"><input type="checkbox" name="avanceTC" value="1" role="switch" /><span class="toggle__track" aria-hidden="true"></span></span>
+        </label>
+        <p class="aviso-ambar" id="gasto-avance-nudge" hidden>${icon('alert')}<span>Un avance cobra intereses desde el mismo día: no tiene los días sin intereses de una compra, y casi siempre suma un cobro fijo. Si el dinero llegó a tu cuenta o lo sacaste en efectivo, regístralo en la tarjeta, con Sacar un avance.</span></p>
+      </div>
+      <p class="aviso-ambar" id="gasto-sobrecupo-nudge" aria-live="polite" hidden></p>
+      <div class="modal__footer modal__footer--principal recibo__pie">
+        <button type="submit" class="btn btn-primary">${icon('check-circle')} ${edicion ? 'Guardar cambios' : 'Guardar gasto'}</button>
+      </div>
+    </section>`;
+}
+
+/**
  * La ficha editable (FORM.2d, ADR 142 D6): el mismo recibo, sin "Guardar".
  * Cada dato abre su mini-hoja y se guarda al volver, con "Deshacer" en el
  * aviso. GAS.15f (ADR 194 D1), como el lienzo: debajo, el límite si lo hay,
@@ -395,16 +519,17 @@ function _htmlMiniFecha() {
  * `sincronizarDetalleCategoria` (index.js) deja habilitado el que toca.
  * Sin subcategorías (Otros, una categoría propia) el título es la pregunta.
  */
-function _htmlDetalle({ categoriaFija }) {
+function _htmlDetalle({ categoriaFija, papel = false }) {
   if (categoriaFija) return '';
   // GAS.10c (ADR 185 D4): la pregunta va dentro de la opción elegida.
   // GAS.15e (ADR 193 D1): la teja de la categoría y "¿Qué fue?" a la vista,
   // como el lienzo (GAS.13f la había dejado solo para el lector).
+  // GAS.20e (ADR 209 D6): en el papel, la teja la dice el papel.
   return `
     <section class="etapa-gasto etapa-gasto--detalle" data-etapa="detalle" aria-labelledby="gasto-detalle-q" hidden>
       <div class="preg">
         <div class="detalle-cab">
-          <span class="detalle-cab__teja" aria-hidden="true" data-detalle-teja></span>
+          ${papel ? '' : '<span class="detalle-cab__teja" aria-hidden="true" data-detalle-teja></span>'}
           <h3 class="detalle-cab__t" id="gasto-detalle-q" tabindex="-1" data-etapa-foco></h3>
         </div>
         ${htmlDetalleCategoriaGasto()}
@@ -447,6 +572,28 @@ export function renderFormGastoTelefono({ sugerencias = true, categoriaFija = nu
   const fija = categoriaFija
     ? `<input type="radio" name="categoria" value="${_esc(categoriaFija)}" checked hidden />`
     : '';
+  // GAS.20e (ADR 209 D6): el gasto nuevo es papel y teclado; la ficha, aún no.
+  if (!ficha) {
+    return `
+    <form id="form-gasto" class="form-etapas form-papel form-papel--gasto" novalidate data-etapas data-gasto-papel data-papel-color="coral">
+      ${fija}
+      ${_htmlPapelGasto({ edicion })}
+      <div class="papel-teclado" role="group" aria-label="Nuevo gasto">
+        <div class="papel-sigues" data-gasto-sigues>
+          <p class="papel-sigues__txt"><span class="papel-sigues__k">Sigues en</span><span class="papel-sigues__t" data-sigues-t></span></p>
+          <button type="button" class="btn papel-sigues__b" data-gasto-sigues-b><span data-sigues-b-t>Elegir</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+        </div>
+        ${_htmlMonto({ sugerencias, papel: true })}
+        ${_htmlCategoria({ categoriaFija, papel: true })}
+        ${_htmlDetalle({ categoriaFija, papel: true })}
+        ${_htmlRevisarPapel({ edicion })}
+      </div>
+      ${_htmlMiniCuenta({ cuentas, tarjetas, sel })}
+      ${_htmlMiniCuotas()}
+      ${_htmlMiniFecha()}
+      ${_htmlMiniNota()}
+    </form>`;
+  }
   return `
     <form id="form-gasto" class="form-etapas" novalidate data-etapas${ficha ? ' data-ficha' : ''}>
       ${fija}
@@ -514,6 +661,12 @@ export function montarFormGastoTelefono(form, { titulo, etapa = 'monto' }) {
   const etapas = [...form.querySelectorAll('[data-etapa]')].map(s => s.dataset.etapa);
   const tieneCategoria = etapas.includes('categoria');
   let actual = 'monto';
+  // GAS.20e (ADR 209 D6): el gasto nuevo en papel.
+  const enPapel = 'gastoPapel' in form.dataset;
+  const zona = form.querySelector('.papel-zona');
+  const tira = form.querySelector('[data-gasto-tira]');
+  const teclado = form.querySelector('.papel-teclado');
+  const sigues = form.querySelector('[data-gasto-sigues]');
 
   // Cabecera: "Volver" a la izquierda en las etapas 2 y 3.
   let atras = cab?.querySelector('[data-gasto-atras]');
@@ -609,6 +762,8 @@ export function montarFormGastoTelefono(form, { titulo, etapa = 'monto' }) {
     const casa = form.querySelector('[data-caracter-casa]');
     if (!g || !casa) return;
     const marcada = form.querySelector('[data-sub-grupo]:not([disabled]) input[name="subcategoriaId"]:checked');
+    // GAS.20e: en el papel, la pregunta va debajo de las opciones, en su casa.
+    if (enPapel) { casa.before(g); return; }
     // Se decide con lo marcado, no con el estado del grupo: el `change` de
     // index.js (que lo habilita) puede llegar después de este.
     if (marcada && pide(categoria(), marcada.value)) marcada.closest('.chip-cat').after(g);
@@ -646,7 +801,9 @@ export function montarFormGastoTelefono(form, { titulo, etapa = 'monto' }) {
     // GAS.15e (ADR 193 D2): la hoja dice su título en todos los pasos, con la
     // barra de pasos también en "Revisar"; "Revisa tu gasto" va en el papel.
     tituloEl.textContent = titulo;
-    if (atras) {
+    // GAS.20e: en el papel no hay "Volver": se toca el renglón.
+    if (atras && enPapel) atras.hidden = true;
+    else if (atras) {
       atras.hidden = actual === 'monto';
       const volver = anterior(actual);
       atras.setAttribute('aria-label', volver === 'detalle' ? 'Volver a en qué fue'
@@ -672,14 +829,70 @@ export function montarFormGastoTelefono(form, { titulo, etapa = 'monto' }) {
     form.requestSubmit();
   };
 
+  /**
+   * GAS.20e (ADR 209 D3): si el papel no cabe sobre la etapa (la categoría,
+   * una pantalla baja), se recoge en la tira; tocarla lo abre entero con
+   * "Sigues en" abajo, que lo vuelve a recoger. En "Revisar" se desliza.
+   */
+  const ajustarTira = () => {
+    if (!enPapel || !zona) return;
+    form.classList.remove('form-papel--tira');
+    if (actual !== 'revisar' && !form.classList.contains('form-papel--abierta')
+      && zona.scrollHeight > zona.clientHeight + 2) form.classList.add('form-papel--tira');
+  };
+  const abrirPapel = (abrir) => {
+    if (!enPapel || !tira) return;
+    form.classList.toggle('form-papel--abierta', abrir);
+    teclado?.toggleAttribute('data-abierta', abrir);
+    tira.setAttribute('aria-expanded', String(abrir));
+    if (abrir) {
+      form.classList.remove('form-papel--tira');
+      const pregunta = form.querySelector(`[data-etapa="${actual}"] [data-etapa-foco]`);
+      if (sigues) {
+        sigues.querySelector('[data-sigues-t]').textContent = actual === 'monto' ? '¿Cuánto gastaste?' : (pregunta?.textContent?.trim() || '');
+        sigues.querySelector('[data-sigues-b-t]').textContent = actual === 'monto' ? 'Escribir' : 'Elegir';
+      }
+      if (zona) zona.scrollTop = 0;
+      form.querySelector('[data-papel-hoja]')?.focus({ preventScroll: true });
+      return;
+    }
+    ajustarTira();
+    form.querySelector(`[data-etapa="${actual}"] [data-etapa-foco]`)?.focus({ preventScroll: true });
+  };
+  if (enPapel) {
+    vigilarTejas(form);
+    const fin = () => teclado?.classList.toggle('papel-teclado--fin', teclado.scrollTop + teclado.clientHeight >= teclado.scrollHeight - 2);
+    teclado?.addEventListener('scroll', fin, { passive: true });
+    const alCambiar = () => {
+      if (!form.isConnected) { window.removeEventListener('resize', alCambiar); return; }
+      ajustarTira();
+    };
+    window.addEventListener('resize', alCambiar);
+  }
+
   // TEL.1c (ADR 199 D15): los frenos del toque; cada etapa nueva vuelve a
   // contar la gracia (ui/toque.js).
   const esToque = vigilarToques(form);
+  // GAS.20e (ADR 199 D15): un renglón del papel tampoco cuenta si el dedo lo
+  // toca en los primeros 350 ms de la pantalla (el segundo toque de un
+  // temblor caía en el papel y volvía atrás).
+  let pantallaDesde = performance.now();
+  let puntero = 'mouse';
+  form.addEventListener('pointerdown', (e) => { puntero = e.pointerType || 'mouse'; }, true);
+  const temprano = (e) => enPapel && e.detail > 0 && puntero !== 'mouse' && performance.now() - pantallaDesde < GRACIA_MS;
   const irA = (etapa, { foco = true } = {}) => {
     if (!etapas.includes(etapa)) return;
     esToque.nuevaPantalla();
+    pantallaDesde = performance.now();
     actual = etapa;
     form.dataset.etapaActual = etapa;
+    if (enPapel) {
+      form.classList.remove('form-papel--abierta');
+      teclado?.removeAttribute('data-abierta');
+      tira?.setAttribute('aria-expanded', 'false');
+      form.classList.toggle('form-papel--listo', etapa === 'revisar');
+      if (teclado) teclado.scrollTop = 0;
+    }
     for (const s of form.querySelectorAll('[data-etapa]')) s.hidden = s.dataset.etapa !== etapa;
     const i = etapas.indexOf(etapa);
     for (const li of form.querySelectorAll('.etapa')) {
@@ -703,6 +916,12 @@ export function montarFormGastoTelefono(form, { titulo, etapa = 'monto' }) {
     }
     if (etapa === 'revisar') pintar();
     if (etapa === 'detalle') pintarDetalle();
+    if (enPapel) {
+      if (etapa !== 'revisar') _pintarRecibo(form);
+      medirTejas(form);
+      if (zona) zona.scrollTop = etapa === 'revisar' ? 0 : zona.scrollHeight;
+      ajustarTira();
+    }
     pintarCabecera();
     if (cuerpo) cuerpo.scrollTop = 0;
     if (foco) form.querySelector(`[data-etapa="${etapa}"] [data-etapa-foco]`)?.focus({ preventScroll: true });
@@ -749,6 +968,8 @@ export function montarFormGastoTelefono(form, { titulo, etapa = 'monto' }) {
     sistema: false,
   });
   monto.addEventListener('input', pintarMonto);
+  // GAS.20e: el papel dice la cifra mientras se teclea.
+  if (enPapel) monto.addEventListener('input', () => _pintarRecibo(form));
 
   // Calendario de Finko para "Otra fecha".
   const mostrarFecha = montarCalendario(form.querySelector('#gasto-calendario'), {
@@ -760,6 +981,10 @@ export function montarFormGastoTelefono(form, { titulo, etapa = 'monto' }) {
   });
 
   form.addEventListener('click', (e) => {
+    // GAS.20e (ADR 209 D3): la tira abre el papel; "Sigues en" lo recoge.
+    if (enPapel && e.target.closest('[data-gasto-tira], [data-gasto-ir], [data-mini]') && temprano(e)) return;
+    if (enPapel && e.target.closest('[data-gasto-tira]')) { abrirPapel(true); return; }
+    if (enPapel && e.target.closest('[data-gasto-sigues-b]')) { abrirPapel(false); return; }
     const seguir = e.target.closest('[data-gasto-seguir]');
     if (seguir) {
       if (seguir.dataset.gastoSeguir === 'monto') seguirDesdeMonto();
@@ -812,9 +1037,12 @@ export function montarFormGastoTelefono(form, { titulo, etapa = 'monto' }) {
       if (nueva) form.querySelector('#categoria-nueva-nombre')?.focus();
     }
     if (t.name === 'cuentaId' || t.name === 'cuotas') {
+      // GAS.20e: otra cuenta deja sin efecto lo elegido para completar.
+      if (t.name === 'cuentaId') form.querySelectorAll('input[name="completa"]').forEach(r => { r.checked = false; });
       cerrarMiniHoja(t.closest('.mini-hoja'));
       _pintarRecibo(form);
     }
+    if (t.name === 'completa') _pintarRecibo(form);
     if (t.name === 'fechaOpcion') {
       if (t.value === 'otra') {
         form.querySelector('#gasto-calendario [aria-pressed="true"], #gasto-calendario .calf__dia--hoy')?.focus();
@@ -822,7 +1050,7 @@ export function montarFormGastoTelefono(form, { titulo, etapa = 'monto' }) {
         cerrarMiniHoja(t.closest('.mini-hoja'));
       }
     }
-    if (t.name === 'subcategoriaId' || t.name === 'caracter') _pintarRecibo(form);
+    if (t.name === 'subcategoriaId' || t.name === 'caracter' || t.name === 'categoria') _pintarRecibo(form);
     // GAS.10c: la pregunta aparece dentro de la opción elegida: que se vea.
     if (t.name === 'subcategoriaId' && actual === 'detalle') {
       colocarPregunta();
@@ -874,6 +1102,7 @@ export function montarFormGastoTelefono(form, { titulo, etapa = 'monto' }) {
  * @param {HTMLFormElement} form
  */
 function _pintarRecibo(form) {
+  if ('gastoPapel' in form.dataset) { _pintarPapelGasto(form); return; }
   const m = desdeMiles(form.querySelector('#gasto-monto')?.value) ?? 0;
   const cat = form.querySelector('input[name="categoria"]:checked')?.value ?? '';
   const personalizadas = S.categoriasPersonalizadas ?? [];
@@ -982,6 +1211,184 @@ function _pintarRecibo(form) {
 
   _pintarAvisoSaldo(form, plan);
   _pintarHormiga(form, { cat, m, origen });
+}
+
+/**
+ * GAS.20e (ADR 209 D2 y D6): pinta el papel del gasto con lo respondido y la
+ * etapa de ahora (`data-etapa-actual`): la cifra, la categoría con su
+ * detalle y la pastilla de necesidad o deseo, y en "Revisar" "Sale de",
+ * "Fecha", las cuotas, "Agrega si quieres" y la hormiga. Si la cuenta no
+ * alcanza, "Sale de" va en ámbar y la bandeja ofrece completar con otra.
+ * @param {HTMLFormElement} form
+ */
+function _pintarPapelGasto(form) {
+  const actual = form.dataset.etapaActual || 'monto';
+  const m = desdeMiles(form.querySelector('#gasto-monto')?.value) ?? 0;
+  const cat = form.querySelector('input[name="categoria"]:checked')?.value ?? '';
+  const personalizadas = S.categoriasPersonalizadas ?? [];
+  const nombreNueva = form.querySelector('[name="categoriaNuevaNombre"]')?.value?.trim();
+  const nombreCat = cat === CATEGORIA_NUEVA_VALUE ? (nombreNueva || '') : cat;
+  const simbolo = cat === CATEGORIA_NUEVA_VALUE
+    ? (form.querySelector('[name="categoriaNuevaIcono"]')?.value || 'i-plus')
+    : iconoDeCategoriaGasto(cat, personalizadas);
+  const set = (el, html) => { if (el && el.innerHTML !== html) el.innerHTML = html; };
+
+  // La cifra: "Gastaste $48.500", con el cursor mientras se escribe.
+  const cifra = form.querySelector('#gasto-papel-monto');
+  if (cifra) {
+    const html = htmlCifraPapel('Gastaste', m, { caret: 'monto' })
+      .replace('class="papel__monto"', `class="papel__monto${actual === 'monto' ? ' papel__caret' : ''}"`);
+    set(cifra, html);
+    cifra.classList.toggle('papel__l--on', actual === 'monto');
+    cifra.setAttribute('aria-label', m > 0 ? `Gastaste ${_plata(m)}. Cambiar` : 'Gastaste: sin responder');
+  }
+
+  // La categoría, su detalle y la pastilla.
+  const bloqueCat = form.querySelector('[data-gasto-papel-cat]');
+  if (bloqueCat) bloqueCat.hidden = !nombreCat;
+  set(form.querySelector('[data-gasto-papel-teja]'), nombreCat
+    ? `<span class="papel__teja papel__teja--cat">${tejaCategoria(simbolo, 'gastos', tonoDeCategoria(cat))}</span>` : '');
+  const filaCat = form.querySelector('#gasto-papel-categoria');
+  if (filaCat) {
+    set(filaCat, `<span class="papel__v">${_esc(nombreCat)}</span>`);
+    filaCat.classList.toggle('papel__l--on', actual === 'categoria');
+    filaCat.setAttribute('aria-label', `Categoría: ${nombreCat}. Cambiar`);
+  }
+  const grupoSub = form.querySelector('[data-sub-grupo]:not([disabled])');
+  const conPregunta = Boolean(form.querySelector('[data-caracter-grupo]:not([disabled])'));
+  const filaDet = form.querySelector('#gasto-papel-detalle');
+  if (filaDet) {
+    const subId = grupoSub?.querySelector('input[name="subcategoriaId"]:checked')?.value;
+    const sub = subId === undefined ? null : (subId ? nombreSubcategoriaGasto({ categoria: cat, subcategoriaId: subId }) : 'Otra cosa');
+    const respuesta = conPregunta ? form.querySelector('[data-caracter-grupo] input[name="caracter"]:checked')?.value : null;
+    const pastilla = !conPregunta ? ''
+      : respuesta === 'gusto' ? `<span class="papel__pastilla">${icon('star')}Deseo</span>`
+        : respuesta === 'necesidad' ? `<span class="papel__pastilla">${icon('check-circle')}Necesidad</span>`
+          : '<span class="papel__pastilla papel__pastilla--falta">¿Necesidad o deseo?</span>';
+    filaDet.hidden = !(grupoSub || conPregunta) || (!sub && !pastilla);
+    set(filaDet, `${sub ? `<span class="papel__v">${_esc(sub)}</span>` : ''}${pastilla}`);
+    filaDet.classList.toggle('papel__l--on', actual === 'detalle');
+    filaDet.setAttribute('aria-label', [sub, respuesta === 'gusto' ? 'Deseo' : respuesta === 'necesidad' ? 'Necesidad' : (conPregunta ? 'Falta si fue necesidad o deseo' : '')].filter(Boolean).join(', ') + '. Cambiar');
+  }
+
+  // Lo que falta, en una línea (D2).
+  const falta = form.querySelector('#gasto-papel-falta');
+  if (falta) {
+    const texto = !nombreCat ? 'Falta la categoría' : '';
+    falta.hidden = !texto || actual === 'revisar';
+    set(falta.querySelector('[data-falta-t]'), _esc(texto));
+  }
+
+  // La tira: la teja, la cifra y lo que falta (o la categoría).
+  const tira = form.querySelector('[data-gasto-tira]');
+  if (tira) {
+    const teja = tira.querySelector('[data-tira-teja]');
+    set(teja, nombreCat ? tejaCategoria(simbolo, 'gastos', tonoDeCategoria(cat)) : '');
+    teja?.classList.toggle('papel-tira__teja--vacia', !nombreCat);
+    set(tira.querySelector('[data-tira-t]'), _esc(m > 0 ? _plata(m) : 'Nuevo gasto'));
+    set(tira.querySelector('[data-tira-s]'), _esc(nombreCat || 'Falta la categoría'));
+    tira.setAttribute('aria-label', `${m > 0 ? `Gastaste ${_plata(m)}` : 'Nuevo gasto'}. ${nombreCat || 'Falta la categoría'}. Ver el papel entero`);
+  }
+
+  // "Revisar": el papel completo.
+  const final = form.querySelector('[data-gasto-papel-final]');
+  if (final) final.hidden = actual !== 'revisar';
+  const origen = form.querySelector('input[name="cuentaId"]:checked')?.value ?? '';
+  const esTarjeta = origen.startsWith(TARJETA_PREFIJO);
+  const edicion = Boolean(form.dataset.id);
+  const filaCuenta = form.querySelector('#gasto-papel-cuenta');
+  let plan = null;
+  if (filaCuenta) {
+    if (esTarjeta) {
+      const t = (S.compromisos ?? []).find(c => c.id === origen.slice(TARJETA_PREFIJO.length));
+      set(filaCuenta, htmlFilaPapel({ icono: 'i-deudas', rotulo: 'Tarjeta de crédito', valor: t?.descripcion ?? 'Tarjeta', sub: t ? `Cupo ${_plata(Math.max(_cupo(t) - m, 0))}` : '' }));
+      filaCuenta.classList.remove('papel__fila--alerta');
+      filaCuenta.setAttribute('aria-label', `Con ${t?.descripcion ?? 'la tarjeta'}. Cambiar`);
+    } else {
+      const c = (S.cuentas ?? []).find(x => x.id === origen);
+      const homonima = c && (S.cuentas ?? []).some(x => x.activa !== false && x.id !== c.id && nombreCortoCuenta(x) === nombreCortoCuenta(c));
+      const nombre = c ? (homonima ? c.nombre : nombreCortoCuenta(c)) : 'Elige una cuenta';
+      const anterior = edicion ? (S.gastos ?? []).find(g => g.id === form.dataset.id) ?? null : null;
+      const devuelve = anterior && anterior.cuentaId === c?.id && anterior.sinEfectoSaldo !== true ? Number(anterior.monto) || 0 : 0;
+      const disponible = (c?.saldo ?? 0) + devuelve;
+      plan = c && anterior?.sinEfectoSaldo !== true ? planSiNoAlcanza(S.cuentas, m, c.id, anterior) : null;
+      const gmf = c && !plan && anterior?.sinEfectoSaldo !== true
+        ? gmfDeRetiro(c.id, m, form.querySelector('#gasto-fecha')?.value || hoy(), { excluirId: anterior?.id ?? null, disponible })
+        : 0;
+      const sale = saleDePapel({ nombre, saldo: disponible - gmf }, m);
+      const sub = _oculto() ? '' : sale.sub + (gmf > 0 ? ` · incluye ${f(gmf)} de 4x1000` : '');
+      set(filaCuenta, htmlFilaPapel({ icono: 'i-cuentas', rotulo: 'Sale de', valor: nombre, sub, alerta: Boolean(plan), chev: Boolean(plan) }));
+      filaCuenta.classList.toggle('papel__fila--alerta', Boolean(plan));
+
+      filaCuenta.setAttribute('aria-label', `Sale de ${nombre}${sub ? `. ${sub}` : ''}. Cambiar`);
+    }
+  }
+  const filaFecha = form.querySelector('#gasto-papel-fecha');
+  if (filaFecha) {
+    const dicha = fechaPapel(form.querySelector('#gasto-fecha')?.value ?? '', hoy());
+    set(filaFecha, htmlFilaPapel({ icono: 'i-agenda', rotulo: 'Fecha', valor: dicha }));
+    filaFecha.setAttribute('aria-label', `Fecha: ${dicha}. Cambiar`);
+  }
+  const filaCuotas = form.querySelector('#grupo-gasto-cuotas');
+  if (filaCuotas) {
+    const cuotas = Number(form.querySelector('input[name="cuotas"]:checked')?.value) || 1;
+    const dichas = cuotas === 1 ? '1 cuota' : `${cuotas} cuotas`;
+    set(filaCuotas, htmlFilaPapel({ icono: 'i-recurring', rotulo: 'Cuotas', valor: dichas }));
+    filaCuotas.setAttribute('aria-label', `Cuotas: ${dichas}. Cambiar`);
+  }
+  const extra = form.querySelector('[data-gasto-papel-extra]');
+  if (extra) {
+    const nota = form.querySelector('[name="nota"]')?.value?.trim() ?? '';
+    set(extra, nota
+      ? `<button type="button" class="papel__l papel__fila" id="gasto-papel-nota" data-mini="gasto-mini-nota" aria-label="Nota: ${_esc(nota)}. Cambiar">${htmlFilaPapel({ icono: 'i-nota', rotulo: 'Nota', valor: nota })}</button>`
+      : `<p class="papel__agrega">Agrega si quieres</p><div class="papel__agregar"><button type="button" class="papel__mas" id="gasto-papel-nota" data-mini="gasto-mini-nota"><span class="papel__mas-ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="papel__mas-t">Nota</span></button></div>`);
+  }
+
+  // Si no alcanza, "Sale de" toma la fila (D6); si un nombre no cabe, también (D4).
+  if (actual === 'revisar') apilarParPapel(filaCuenta?.closest('.papel__par') ?? null, Boolean(plan));
+  _pintarCompleta(form, plan);
+  _pintarHormiga(form, { cat, m, origen });
+}
+
+/**
+ * GAS.20e (ADR 209 D6 y D14): si la cuenta no alcanza, "¿Con qué completas
+ * los $7.500?" con las otras cuentas que lo cubren ("Pone $7.500, te quedan
+ * $87.500"); elegir una deja guardar el gasto repartido entre las dos.
+ * "Guardar gasto" espera una respuesta.
+ * @param {HTMLFormElement} form
+ * @param {ReturnType<typeof planSiNoAlcanza>} plan
+ */
+function _pintarCompleta(form, plan) {
+  const caja = form.querySelector('#gasto-completa');
+  const guardar = form.querySelector('.recibo__pie [type="submit"]');
+  const elegida = form.querySelector('input[name="completa"]:checked')?.value ?? '';
+  if (!caja) return;
+  if (!plan || form.dataset.etapaActual !== 'revisar') {
+    caja.hidden = true;
+    if (guardar) guardar.disabled = Boolean(plan);
+    return;
+  }
+  const otras = (S.cuentas ?? []).filter(c => c.activa !== false && c.id !== plan.cuenta.id && (Number(c.saldo) || 0) >= plan.falta);
+  const t = caja.querySelector('#gasto-completa-t');
+  if (t) t.textContent = otras.length > 0 ? `¿Con qué completas los ${_plata(plan.falta)}?` : `Te faltan ${_plata(plan.falta)}`;
+  const filas = caja.querySelector('[data-completa-filas]');
+  const html = otras.length === 0
+    ? '<p class="gasto-completa__nada">Ninguna otra cuenta los completa sola.</p>'
+    : `<fieldset class="cuenta-pago__lista"><legend class="sr-only">Completar con otra cuenta</legend>${otras.map(c => `
+          <label class="cuenta-pago__opcion cuenta-pago__opcion--papel">
+            <input type="radio" name="completa" class="cuenta-pago__radio" value="${_esc(c.id)}"${c.id === elegida ? ' checked' : ''} />
+            <span class="cuenta-pago__logo">${bancoAvatar(c.banco, c.icono)}</span>
+            <span class="cuenta-pago__textos">
+              <span class="cuenta-pago__nombre">${_esc(nombreCortoCuenta(c))}${tipoDeCuenta(c) ? ` <span class="cuenta-pago__tipo">${_esc(tipoDeCuenta(c))}</span>` : ''}</span>
+              <span class="cuenta-pago__sub">Pone ${_plata(plan.falta)}, te quedan ${_plata((Number(c.saldo) || 0) - plan.falta)}</span>
+            </span>
+            <span class="cuenta-pago__marca" aria-hidden="true"></span>
+          </label>`).join('')}
+        </fieldset>`;
+  if (filas && filas.dataset.firma !== html) { filas.innerHTML = html; filas.dataset.firma = html; }
+  caja.hidden = false;
+  const valida = otras.some(c => c.id === elegida);
+  if (guardar) guardar.disabled = !valida;
 }
 
 /**

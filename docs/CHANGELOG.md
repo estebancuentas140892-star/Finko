@@ -12,6 +12,18 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(gastos): GAS.20e, el nuevo gasto en papel y teclado · 2026-12-01
+
+[ADR 209](DECISIONS/209-un-papel-para-cada-operacion.md) D6. Fichas: [`contexto/papel.md`](contexto/papel.md) y [`contexto/gastos-registro.md`](contexto/gastos-registro.md). SW v879.
+
+- **El papel "Comprobante"**, en coral, crece con lo respondido: "Gastaste" con su lectura, "Falta la categoría", la categoría con su teja y lo que fue con la pastilla de necesidad o deseo, y al final "Sale de" y "Fecha" con "Agrega si quieres: Nota". Sin barra de pasos ni "Volver": cada renglón se toca para volver a su pregunta.
+- **Abajo, la pregunta de ahora**: "¿Cuánto gastaste?" con los gastos de siempre como fichas y "Listo"; "¿En qué fue?" con todas las categorías en dos columnas (la que no cabe toma la fila); "¿Qué fue?" en pastillas y "¿Fue una necesidad o un deseo?" debajo; al final, "Guardar gasto".
+- **Si no cabe, la tira** con la cifra y lo que falta; tocarla abre el papel con "Sigues en".
+- **Si la cuenta no alcanza**, "Sale de" va en ámbar y la bandeja pregunta "¿Con qué completas los $15.000?" con las cuentas que lo cubren; el gasto se guarda repartido entre las dos y "Deshacer" quita las dos partes.
+- **"Sale de" y "Fecha" se apilan** si un nombre no cabe en su mitad (`apilarParPapel`), también en el abono, donde a 320 "Bancolombia" se montaba sobre "Fecha".
+- Los renglones del papel tienen el freno del toque (ADR 199 D15). La ficha de un gasto guardado sigue con su factura (GAS.20g).
+- Pruebas: unitarias del gasto reescritas en papel (`gastos-telefono.test.js`: el recorrido, completar con otra cuenta, la cuenta, la fecha, la nota, el 4x1000, el detalle; las de la factura pasan a la ficha) y de `apilarParPapel`; E2E en `gastos-registro.test.js` (de principio a fin y a 320 x 568), `movil-mv2.test.js` y `telefonos.test.js` (D11 se mide en el tope de la hoja). Unitarias 6616/6616 (2 saltadas por la fecha), E2E 678/678 (5 saltadas) con `--workers=2`.
+
 ### feat(gastos): GAS.20f, pagar un fijo y pagar varios en papel · 2026-12-01
 
 [ADR 209](DECISIONS/209-un-papel-para-cada-operacion.md) D12. Fichas: [`contexto/papel.md`](contexto/papel.md) y [`contexto/deudas.md`](contexto/deudas.md). SW v878.

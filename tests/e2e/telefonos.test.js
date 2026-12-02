@@ -311,10 +311,14 @@ test.describe('hojas, teclas, ficha, búsqueda y tinta (TEL.1c, ADR 199 D11, D12
     const hoja = page.locator('#modal-gasto[data-open] > .modal');
     await expect(hoja).toBeVisible();
     await page.waitForTimeout(500);
-    expect(Math.round((await hoja.boundingBox()).y)).toBe(40);
+    // GAS.20e (ADR 209 D6): el papel del gasto mide lo que necesita; el
+    // tope de la hoja sigue siendo 40 del borde (o la zona superior + 8).
+    const tope = () => hoja.evaluate(h => Math.round(window.innerHeight - parseFloat(getComputedStyle(h).maxHeight)));
+    expect(await tope()).toBe(40);
+    expect(Math.round((await hoja.boundingBox()).y)).toBeGreaterThanOrEqual(40);
     await page.addStyleTag({ content: ':root { --fk-zona-arriba: 59px; }' });
     await page.waitForTimeout(100);
-    expect(Math.round((await hoja.boundingBox()).y)).toBe(67);
+    expect(await tope()).toBe(67);
   });
 
   test('a 932 de alto las teclas de "Nuevo límite" miden 56 (D12)', async ({ page }) => {

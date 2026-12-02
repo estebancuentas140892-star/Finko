@@ -101,10 +101,25 @@ function _gastoSinSaldo(datos, idEdit, porEtapas) {
   if (anterior?.sinEfectoSaldo === true) return null;
   const plan = planSiNoAlcanza(S.cuentas, base.monto, base.cuentaId, anterior);
   if (!plan) return null;
+  // GAS.20e (ADR 209 D6): en el papel, la otra cuenta que completa lo que falta.
+  if (!anterior && _completaDelGasto(datos, plan)) return null;
   const otras = (S.cuentas ?? []).filter(c => c.activa !== false && c.id !== base.cuentaId);
   if (!anterior && !porEtapas && otras.length > 0) return null;
   const nombre = plan.cuenta.nombre || 'esta cuenta';
   return `No tienes saldo suficiente en ${nombre}: faltan ${f(plan.falta)}. Elige otra cuenta o una tarjeta de crédito.`;
+}
+
+/**
+ * GAS.20e (ADR 209 D6): la cuenta elegida en "¿Con qué completas los
+ * $7.500?" si de verdad cubre lo que falta; si no, null.
+ * @param {Record<string, string>} datos
+ * @param {ReturnType<typeof planSiNoAlcanza>} plan
+ * @returns {import('../../core/state.js').Cuenta|null}
+ */
+function _completaDelGasto(datos, plan) {
+  if (!plan || !datos.completa || datos.completa === plan.cuenta.id) return null;
+  const c = (S.cuentas ?? []).find(x => x.id === datos.completa && x.activa !== false);
+  return c && (Number(c.saldo) || 0) >= plan.falta ? c : null;
 }
 
 async function _guardarGasto() {
@@ -283,9 +298,15 @@ async function _guardarGasto() {
       // GAS.3 (ADR 156 D6): en el teléfono el gasto sale entero de la cuenta
       // elegida, y solo si alcanza (`_gastoSinSaldo`, arriba). En escritorio,
       // si la elegida no alcanza y hay otras, "Completa el pago".
-      const splits = porEtapas
-        ? [{ cuentaId: base.cuentaId, monto: base.monto }]
-        : await resolverPagoConPreferida(S.cuentas, base.monto, base.cuentaId, 'registrar el gasto');
+      // GAS.20e (ADR 209 D6): con "¿Con qué completas?", la elegida pone lo
+      // que tiene y la otra lo que falta.
+      const plan = porEtapas ? planSiNoAlcanza(S.cuentas, base.monto, base.cuentaId, null) : null;
+      const completa = plan ? _completaDelGasto(datos, plan) : null;
+      const splits = completa
+        ? [{ cuentaId: base.cuentaId, monto: base.monto - plan.falta }, { cuentaId: completa.id, monto: plan.falta }]
+        : porEtapas
+          ? [{ cuentaId: base.cuentaId, monto: base.monto }]
+          : await resolverPagoConPreferida(S.cuentas, base.monto, base.cuentaId, 'registrar el gasto');
       if (splits === null) return; // canceló o fue redirigido a Mis Cuentas
       // GAS.5b: ya no hay "¿Registrar de todas formas?". Una sola cuenta que
       // no alcanza se detuvo arriba; el reparto nunca deja una en negativo.

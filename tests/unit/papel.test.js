@@ -4,7 +4,7 @@
  * sigue, y la fecha del papel.
  */
 import { describe, it, expect } from 'vitest';
-import { htmlFilaPapel, fechaPapel, saleDePapel, htmlPapelPago } from '../../modules/ui/papel.js';
+import { htmlFilaPapel, fechaPapel, saleDePapel, htmlPapelPago, apilarParPapel } from '../../modules/ui/papel.js';
 
 const texto = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 
@@ -69,5 +69,28 @@ describe('GAS.20f (ADR 209 D12): el papel de un pago', () => {
     // Sin cuenta (no hay ninguna), sin "Sale de".
     d.innerHTML = htmlPapelPago({ nombre: 'Arriendo', monto: 1_350_000 });
     expect(d.querySelector('[data-role="papel-sale"]')).toBeNull();
+  });
+});
+
+describe('GAS.20e (ADR 209 D4): apilarParPapel()', () => {
+  it('con un dato que no cabe, o forzado, uno debajo del otro; si caben, en par', () => {
+    const par = document.createElement('div');
+    par.className = 'papel__par';
+    par.innerHTML = '<button class="papel__fila"></button><button class="papel__fila"></button>';
+    const [a] = par.children;
+    let ancho = 120;
+    Object.defineProperty(a, 'clientWidth', { get: () => 120 });
+    Object.defineProperty(a, 'scrollWidth', { get: () => ancho });
+    apilarParPapel(par);
+    expect(par.classList.contains('papel__par--apilado')).toBe(false);
+    ancho = 150;
+    apilarParPapel(par);
+    expect(par.classList.contains('papel__par--apilado')).toBe(true);
+    ancho = 120;
+    apilarParPapel(par, true);
+    expect(par.classList.contains('papel__par--apilado')).toBe(true);
+    apilarParPapel(par);
+    expect(par.classList.contains('papel__par--apilado')).toBe(false);
+    expect(() => apilarParPapel(null)).not.toThrow();
   });
 });

@@ -99,19 +99,20 @@ const PANTALLAS = [
     listo: '#modal-gasto[data-open] #form-gasto',
     pasos: [
       {
-        paso: '1-monto', titulo: 'Monto',
+        // GAS.20e (ADR 209 D6): el gasto en papel y teclado.
+        paso: '1-monto', titulo: 'Cuánto gastaste',
         preparar: (form) => teclear(form.locator('[data-etapa="monto"]'), '48500'),
         seguir: (form) => form.locator('[data-gasto-seguir="monto"]').click(),
       },
       {
-        paso: '2-categoria', titulo: 'Categoría',
+        paso: '2-categoria', titulo: 'En qué fue',
         seguir: async (form) => {
           await form.locator('.teja-op', { hasText: 'Restaurantes' }).click();
           await esperarAtributo(form, 'data-etapa-actual', 'detalle');
         },
       },
       {
-        paso: '3-detalle', titulo: 'Detalle',
+        paso: '3-detalle', titulo: 'Qué fue',
         seguir: async (form) => {
           await form.locator('[data-etapa="detalle"] fieldset:not([disabled]) .chip-cat').first().click();
           // Algunas categorías preguntan además si fue necesidad o gusto.
@@ -121,7 +122,7 @@ const PANTALLAS = [
           await esperarAtributo(form, 'data-etapa-actual', 'revisar');
         },
       },
-      { paso: '4-revisar', titulo: 'Revisar' },
+      { paso: '4-revisar', titulo: 'Listo para guardar' },
     ],
   },
   {

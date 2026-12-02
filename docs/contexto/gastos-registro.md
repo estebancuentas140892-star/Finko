@@ -1,6 +1,6 @@
 # Ficha de contexto: Gastos, el registro
 
-> Revisado: 2026-11-19 (GAS.9a).
+> Revisado: 2026-12-01 (GAS.20e).
 
 > Cómo se registra un gasto: el formulario, la confirmación tras guardar y "Repetir". Partida de [`gastos.md`](gastos.md) el 2026-11-19 (GAS.9a) por el techo de 40 KB; los bloques se movieron sin cambios. Reglas de uso en [`README.md`](README.md).
 
@@ -10,7 +10,7 @@
 
 - **Objetivo**          : rediseñar el formulario de registrar gasto para que la categoría sea el dato principal (no la descripción), soporte categorías creadas por el usuario, y no pida una descripción redundante cuando la categoría ya representa el concepto. Desde FORM.1a ([ADR 042](../DECISIONS/042-formularios-v2-visual.md)) es además el flagship del lenguaje de formularios v2: monto hero al frente, categoría con chips de ícono (sin select), fecha con atajos Hoy/Ayer/Otra fecha.
 - **Estado actual**     : **TX.9 completa** (categoría primero y categorías personalizadas); IN.5 y FORM.1a cerradas: el ADR 042 D2 puso el monto primero. GAS.2, en "Confirmación tras guardar".
-- **Verificado contra** : GAS.5c (2026-11-17, [ADR 162](../DECISIONS/162-en-que-fue-y-necesidad-o-deseo-en-cada-gasto.md)): `_htmlDetalle` y la etapa `detalle` (`telefono.js`), `preguntaNecesidadODeseo` (`logic.js`), `_anotarCaracter` (`index.js`). Antes: GAS.5b, GAS.C, GAS.3, FORM.2b y lo anterior: en el CHANGELOG de noviembre y los meses cerrados.
+- **Verificado contra** : GAS.20e (2026-12-01): `_htmlPapelGasto`, `_pintarPapelGasto` y `_pintarCompleta` (`telefono.js`), `_completaDelGasto` (`index.js`). Antes: GAS.5c (2026-11-17, [ADR 162](../DECISIONS/162-en-que-fue-y-necesidad-o-deseo-en-cada-gasto.md)): `_htmlDetalle` y la etapa `detalle` (`telefono.js`), `preguntaNecesidadODeseo` (`logic.js`), `_anotarCaracter` (`index.js`). Antes: GAS.5b, GAS.C, GAS.3, FORM.2b y lo anterior: en el CHANGELOG de noviembre y los meses cerrados.
 
 **Dónde vive (FORM.1a)**
 
@@ -74,6 +74,7 @@
 
 **Cambios realizados**:
 
+- 2026-12-01 GAS.20e ([ADR 209](../DECISIONS/209-un-papel-para-cada-operacion.md) D6): en el teléfono, el gasto nuevo es papel y teclado, sin barra de pasos; si la cuenta no alcanza, se completa con otra (detalle en [`papel.md`](papel.md)).
 - 2026-11-17 GAS.5c ([ADR 162](../DECISIONS/162-en-que-fue-y-necesidad-o-deseo-en-cada-gasto.md)): "¿En qué fue?" es una etapa del teléfono (subcategoría con "Otra cosa"); "¿Fue una necesidad o un deseo?" obligatoria al registrar cuando lo elegido depende del día, y vale solo para ese gasto (`preguntaNecesidadODeseo`).
 - 2026-11-17 GAS.5b ([ADR 161](../DECISIONS/161-dia-a-dia-tino-anota-sin-flecha.md) D2): ningún gasto deja la cuenta bajo $0, en los dos anchos y al editar (`_gastoSinSaldo`, `planSiNoAlcanza` con el gasto anterior); sale "¿Registrar de todas formas?".
 - 2026-11-17 GAS.C ([ADR 158](../DECISIONS/158-el-recibo-de-gasto-es-un-comprobante.md)): el recibo del teléfono es un comprobante con las piezas de `assets/svg/comprobante/` (sprite `cmp-*`); la cabecera de "Revisar" es la banda de Finko. Falta el arte de GAS.C2.

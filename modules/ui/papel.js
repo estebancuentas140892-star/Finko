@@ -78,6 +78,21 @@ export function htmlPapelPago({ sello = 'Pago', teja = '', nombre, sub = '', mon
 }
 
 /**
+ * GAS.20e (ADR 209 D4): "Sale de" y "Fecha" van en un par; si alguno no
+ * cabe en su mitad (un nombre largo, 320 px), uno debajo del otro. Se mide
+ * con el par a la vista. `forzar`: apilarlos igual (la cuenta que no alcanza
+ * toma la fila).
+ * @param {HTMLElement|null} par
+ * @param {boolean} [forzar]
+ */
+export function apilarParPapel(par, forzar = false) {
+  if (!par) return;
+  par.classList.remove('papel__par--apilado');
+  const noCabe = [...par.children].some(c => !c.hidden && c.scrollWidth > c.clientWidth + 1);
+  par.classList.toggle('papel__par--apilado', forzar || noCabe);
+}
+
+/**
  * La fecha del papel: "Hoy" o "Sábado 28 de noviembre".
  * @param {string} iso 'YYYY-MM-DD'
  * @param {string} hoyIso

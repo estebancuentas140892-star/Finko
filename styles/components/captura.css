@@ -4326,3 +4326,149 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
   }
   #modal-pago-lote .lote-lista--papel .lote-row__amount { justify-self: start; padding-top: 0; }
 }
+
+/* ════════════════════════════════════════════════════════════
+   GAS.20e (ADR 209 D6): el nuevo gasto en papel y teclado, en coral.
+   El papel "Comprobante" crece con lo respondido; abajo, la etapa de
+   ahora sin barra de pasos. La ficha (data-ficha) sigue con su
+   factura.
+   ════════════════════════════════════════════════════════════ */
+#form-gasto.form-papel { flex: 1 1 auto; min-height: 0; gap: 0; }
+#form-gasto.form-papel:not(.form-papel--tira) > .papel-teclado { flex: none; }
+#form-gasto.form-papel .etapa-gasto { flex: none; gap: 14px; }
+
+/* La pregunta de cada etapa, como las del motor. */
+#form-gasto.form-papel :is(.gasto-papel__t, .pmonto__q, .detalle-cab__t) {
+  margin: 0;
+  font-family: var(--fk-font-display);
+  font-size: 1.25rem;
+  font-weight: var(--fk-font-extrabold);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-align: left;
+  color: var(--fk-text-primary);
+}
+
+/* El monto: la cifra y su lectura las dice el papel; el campo sigue ahí. */
+#form-gasto.form-papel .pmonto { display: block; flex: none; min-height: 0; margin: 0; padding: 0; text-align: left; }
+#form-gasto.form-papel :is(.pmonto__v, .pmonto__lee) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#form-gasto.form-papel .kp-zona { gap: 0; }
+#form-gasto.form-papel .kp { gap: 8px; }
+#form-gasto.form-papel .kp__k { min-height: 52px; border-radius: 14px; background: var(--fk-tecla-bg); font-size: 1.5rem; }
+#form-gasto.form-papel .kp__k--suave { background: transparent; font-size: var(--fk-text-lg); }
+#form-gasto.form-papel .modal__footer--principal { position: static; margin: 0; padding: 0; background: none; box-shadow: none; }
+#form-gasto.form-papel .modal__footer--principal .btn-primary { width: 100%; min-height: 48px; border-radius: var(--fk-radius-full); }
+
+/* Los gastos de siempre, fichas de dos columnas sobre el teclado. */
+#form-gasto.form-papel .gasto-fichas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; overflow: visible; }
+#form-gasto.form-papel .gasto-fichas .gastos-frecuentes__chip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  min-height: 56px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--fk-border-subtle);
+  border-radius: 14px;
+  background: transparent;
+  text-align: left;
+}
+#form-gasto.form-papel .gasto-fichas .gastos-frecuentes__chip > .icon { display: none; }
+#form-gasto.form-papel .gasto-fichas .gastos-frecuentes__nombre { max-width: 100%; font-size: 0.8125rem; font-weight: var(--fk-font-semibold); line-height: 1.25; color: var(--fk-text-primary); white-space: normal; overflow-wrap: break-word; }
+#form-gasto.form-papel .gasto-fichas .gastos-frecuentes__monto { font-size: 0.875rem; font-weight: var(--fk-font-extrabold); color: var(--fk-text-secondary); }
+
+/* "¿En qué fue?": las categorías en una rejilla de dos columnas. */
+#form-gasto.form-papel .etapa-gasto--areas .preg { display: flex; flex-direction: column; gap: 14px; }
+#form-gasto.form-papel .tejas--papel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; }
+
+/* "¿Qué fue?" y "¿Fue una necesidad o un deseo?", debajo de las opciones. */
+#form-gasto.form-papel .detalle-cab { display: block; margin: 0; }
+#form-gasto.form-papel .etapa-gasto--detalle .preg { display: flex; flex-direction: column; gap: 14px; }
+
+/* El papel: la categoría con su detalle y la pastilla. */
+.gasto-papel__detalle { flex-wrap: wrap; align-items: center; column-gap: 8px; row-gap: 4px; }
+.papel__pastilla {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: var(--fk-radius-full);
+  background: color-mix(in srgb, var(--fk-factura-tinta) 9%, var(--fk-papel));
+  font-size: 0.75rem;
+  font-weight: var(--fk-font-bold);
+  line-height: 1.5;
+  color: var(--fk-factura-tinta);
+  white-space: nowrap;
+}
+.papel__pastilla .icon { width: 12px; height: 12px; }
+.papel__pastilla--falta { border: 1.5px dashed var(--fk-papel-coral); background: transparent; color: var(--fk-papel-coral); }
+.papel__hormiga { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; font-size: 0.75rem; line-height: 1.35; color: var(--fk-factura-tinta-2); }
+.papel__hormiga[hidden] { display: none; }
+.papel__hormiga .icon { flex: none; width: 18px; height: 18px; }
+
+/* "¿Con qué completas los $7.500?": las otras cuentas, una por fila. */
+#form-gasto.form-papel .gasto-completa { display: flex; flex-direction: column; gap: 10px; }
+#form-gasto.form-papel .gasto-completa[hidden] { display: none; }
+#form-gasto.form-papel .gasto-completa .cuenta-pago__lista { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; overflow: visible; }
+#form-gasto.form-papel .gasto-completa .cuenta-pago__opcion {
+  gap: 12px;
+  min-height: 56px;
+  padding: 10px 14px;
+  border: 1.5px solid transparent;
+  border-radius: 16px;
+  background: var(--fk-tecla-bg);
+}
+#form-gasto.form-papel .gasto-completa .cuenta-pago__opcion:has(.cuenta-pago__radio:checked) { border-color: var(--fk-papel-ahora); background: var(--fk-tecla-bg); }
+#form-gasto.form-papel .gasto-completa .cuenta-pago__opcion:has(.cuenta-pago__radio:checked) .cuenta-pago__marca { border-color: var(--fk-papel-ahora); }
+#form-gasto.form-papel .gasto-completa .cuenta-pago__opcion:has(.cuenta-pago__radio:checked) .cuenta-pago__marca::after { background: var(--fk-papel-ahora); }
+#form-gasto.form-papel .gasto-completa .cuenta-pago__marca { border-color: var(--fk-border-default); }
+#form-gasto.form-papel .gasto-completa .cuenta-pago__logo { width: 36px; height: 36px; border-radius: 10px; }
+#form-gasto.form-papel .gasto-completa .cuenta-pago__nombre { font-size: 0.9375rem; font-weight: var(--fk-font-bold); }
+#form-gasto.form-papel .gasto-completa .cuenta-pago__nombre .cuenta-pago__tipo { font-weight: var(--fk-font-medium); white-space: normal; }
+.gasto-completa__o, .gasto-completa__nada { margin: 0; font-size: 0.8125rem; line-height: 1.4; text-align: center; color: var(--fk-text-secondary); }
+
+/* La hoja del papel va a todo el ancho también en "Revisar" (el recibo
+   de antes le daba margen y fondo propio). */
+.modal__body:has(> #form-gasto.form-papel[data-etapa-actual]) { padding-inline: 0; background: none; }
+.modal__body:has(> #form-gasto.form-papel[data-etapa-actual]) .modal__footer--principal { margin-inline: 0; padding-inline: 0; }
+
+/* El nombre de una categoría baja de línea antes que cortarse (D4). */
+#form-gasto.form-papel .tejas--papel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#form-gasto.form-papel .tejas--papel .teja-op__t { overflow: visible; white-space: normal; text-overflow: clip; text-wrap: balance; }
+
+/* "¿Qué fue?": pastillas que bajan de línea; la elegida, en coral. */
+#form-gasto.form-papel .etapa-gasto--detalle [data-sub-grupo] .chips-cat {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  overflow: visible;
+}
+#form-gasto.form-papel .etapa-gasto--detalle [data-sub-grupo] .chip-cat {
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--fk-border-subtle);
+  border-radius: var(--fk-radius-full);
+  background: transparent;
+}
+#form-gasto.form-papel .etapa-gasto--detalle [data-sub-grupo] .chip-cat:last-child { border-bottom: 1px solid var(--fk-border-subtle); }
+#form-gasto.form-papel .etapa-gasto--detalle [data-sub-grupo] .chip-cat::after { display: none; }
+#form-gasto.form-papel .etapa-gasto--detalle [data-sub-grupo] .chip-cat:has(:checked) { border-color: transparent; background: var(--fk-papel-ahora); }
+#form-gasto.form-papel .etapa-gasto--detalle [data-sub-grupo] .chip-cat:has(:checked) .chip-cat__label { color: var(--fk-factura-tinta); }
+#form-gasto.form-papel .etapa-gasto--detalle [data-sub-grupo] .chip-cat:has(:focus-visible) { outline-offset: 2px; }
+#form-gasto.form-papel .etapa-gasto--detalle [data-caracter-grupo] { margin-top: 4px; }
+#form-gasto.form-papel .etapa-gasto--detalle [data-caracter-grupo] > legend { padding: 0 0 10px; font-size: 1.0625rem; font-weight: var(--fk-font-extrabold); }
+#form-gasto.form-papel [data-caracter-grupo] .chip-cat { flex-direction: row; gap: 8px; min-height: 52px; }
