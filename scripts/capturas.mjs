@@ -605,7 +605,8 @@ async function asentar(page) {
 
 async function capturar(page, archivo) {
   await asentar(page);
-  await page.screenshot({ path: archivo, animations: 'disabled', caret: 'hide' });
+  // MCD.1a: FK_COMPLETA=1 saca la página entera (para comparar con un lienzo).
+  await page.screenshot({ path: archivo, animations: 'disabled', caret: 'hide', fullPage: process.env.FK_COMPLETA === '1' });
 }
 
 /**

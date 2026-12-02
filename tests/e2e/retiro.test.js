@@ -30,7 +30,9 @@ test.describe('Retirar efectivo (MC.20a, ADR 171)', () => {
 
     // Con una sola cuenta no hay "Transferir", pero sí "Retirar efectivo".
     await expect(page.locator('#tesoreria-transferir [data-action="abrir-transferencia"]')).toHaveCount(0);
-    await page.locator('#tesoreria-transferir [data-action="abrir-retiro"]').click();
+    // MCD.1a (ADR 210 D1): en el teléfono, "Transferir o retirar" y luego "Lo saqué en efectivo".
+    await page.locator('#tesoreria-transferir .transferir-accion').click();
+    await page.locator('#registrar-vista-destino .registrar__destino-item', { hasText: 'Lo saqué en efectivo' }).click();
     const modal = page.locator('#modal-transferencia[data-open]');
     await expect(modal.locator('#modal-transferencia-title')).toHaveText('Retirar efectivo');
     const form = modal.locator('#form-transferencia[data-modo="retiro"]');
@@ -75,7 +77,9 @@ test.describe('Retirar efectivo (MC.20a, ADR 171)', () => {
     await page.waitForSelector('#sec-tesoreria.active', { timeout: 10_000 });
     await expect(page.locator('#tesoreria-transferir .transferir-entrada')).toHaveText(['Transferir entre cuentas', 'Retirar efectivo']);
 
-    await page.locator('#tesoreria-transferir [data-action="abrir-retiro"]').click();
+    // MCD.1a (ADR 210 D1): en el teléfono, "Transferir o retirar" y luego "Lo saqué en efectivo".
+    await page.locator('#tesoreria-transferir .transferir-accion').click();
+    await page.locator('#registrar-vista-destino .registrar__destino-item', { hasText: 'Lo saqué en efectivo' }).click();
     const form = page.locator('#modal-transferencia[data-open] #form-transferencia[data-modo="retiro"]');
     await expect(form.locator('input[name="cuentaDestinoId"]')).toHaveValue('ef');
     await teclear(form, ['1', '0', '0', '000']);
@@ -90,7 +94,8 @@ test.describe('Retirar efectivo (MC.20a, ADR 171)', () => {
     expect(st.transferencias[0].comision).toBeUndefined();
 
     // "Transferir" vuelve a decir su título.
-    await page.locator('#tesoreria-transferir [data-action="abrir-transferencia"]').click();
+    await page.locator('#tesoreria-transferir .transferir-accion').click();
+    await page.locator('#registrar-vista-destino .registrar__destino-item', { hasText: 'A otra cuenta tuya' }).click();
     await expect(page.locator('#modal-transferencia-title')).toHaveText('Transferir entre cuentas');
   });
 });

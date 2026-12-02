@@ -1350,7 +1350,8 @@ describe('renderListaCuentas() - MC.18b: tarjeta de cuenta con nombre + tipo + c
     S.cuentas = [cuentaBase({ nombre: 'Nequi principal', banco: 'Nequi', tipo: 'Ahorros', aplica4x1000: true })];
     renderListaCuentas();
     const gmf = document.querySelector('.cuenta-card__tipo .cuenta-card__gmf');
-    expect(gmf.textContent).toBe(' · aplica 4x1000');
+    // MCD.1a (ADR 210 D1): "paga 4x1000", como lo dice el lienzo.
+    expect(gmf.textContent).toBe(' · paga 4x1000');
     expect(gmf.hasAttribute('data-solo-fila')).toBe(true);
   });
 });
@@ -1396,8 +1397,13 @@ describe('renderTarjetasTC()', () => {
     renderTarjetasTC();
     const el = document.getElementById('tesoreria-tarjetas');
     expect(el.querySelector('.cuenta-card__nombre').textContent).toBe('Tarjeta Bancolombia Visa');
-    expect(el.querySelector('.cuenta-card__tipo').textContent).toBe('Cupo $1.000.000');
-    expect(el.querySelector('.cuenta-card__saldo').textContent).toBe('$680.000');
+    expect(el.querySelector('.cuenta-card__cupo').textContent).toBe('Cupo $1.000.000');
+    // MCD.1a (ADR 210 D1): en la fila del teléfono, cuánto usaste del cupo y
+    // "disponible" bajo la cifra; ninguno viaja a la hoja (`data-solo-fila`).
+    expect(el.querySelector('.cuenta-card__usaste').textContent).toBe('Usaste $320.000 de $1.000.000');
+    expect(el.querySelector('.cuenta-card__usaste').hasAttribute('data-solo-fila')).toBe(true);
+    expect(el.querySelector('.cuenta-card__saldo').textContent).toBe('$680.000disponible');
+    expect(el.querySelector('.cuenta-card__barra-uso').style.width).toBe('32%');
     expect(el.querySelector('.chip__label').textContent).toBe('Usado $320.000');
   });
 
@@ -1905,7 +1911,8 @@ describe('renderGMFIndicador() - tarjeta insight del 4x1000', () => {
     expect(el.querySelector('.gmf-insight')).not.toBeNull();
     expect(el.innerHTML).toContain('#i-percent');
     expect(el.querySelector('.gmf-insight__title').textContent).toContain('4x1000 estimado este mes');
-    expect(el.querySelector('.gmf-insight__desc').textContent).toContain('1 cuenta');
+    // MCD.1a (ADR 210 D1): la tarjeta nombra la cuenta de la que salieron.
+    expect(el.querySelector('.gmf-insight__desc').textContent).toBe(`Por $500.000 en gastos desde ${S.cuentas[0].nombre}.`);
   });
 
   // MC-DIS.9 C10 (regla R24): es informativa y estable, y la sección la
@@ -2359,7 +2366,7 @@ describe('renderListaIngresos() - iconografía de categorías (MC.9, teja en ID.
     expect(teja.getAttribute('data-dom')).toBe('ingresos');
     expect(teja.innerHTML).toContain(`#${CATEGORIA_INGRESO_ICONO['Arriendo']}`);
     // ADR 135 D2: la categoría la dice la teja; la línea, cuándo llega.
-    expect(document.querySelector('.list-item__subtitle').textContent).toBe('Cada mes');
+    expect(document.querySelector('.list-item__subtitle .ingreso-fijo__cuando').textContent).toBe('Cada mes');
   });
 
   it('sin categoría no muestra separador y la teja cae a la moneda i-saldo', () => {
@@ -2386,19 +2393,22 @@ describe('renderListaIngresos() - ADR 135 D2: la línea dice cuándo llega', () 
   it('sin día de pago, solo la frecuencia', () => {
     S.ingresos = [{ id: 'i3', descripcion: 'Salario mínimo', monto: 1_300_000, frecuencia: 'Quincenal', categoria: 'Salario mínimo', activo: true }];
     renderListaIngresos();
-    expect(document.querySelector('.list-item__subtitle').textContent).toBe('Cada quincena');
+    expect(document.querySelector('.list-item__subtitle .ingreso-fijo__cuando').textContent).toBe('Cada quincena');
   });
 
   it('mensual con día: el día y en cuánto llega el próximo', () => {
     S.ingresos = [{ id: 'i4', descripcion: 'Salario', monto: 4_200_000, frecuencia: 'Mensual', diaPago: 1, activo: true }];
     renderListaIngresos();
-    expect(document.querySelector('.list-item__subtitle').textContent).toBe('Cada mes, el día 1 · el próximo llega en 18 días');
+    expect(document.querySelector('.list-item__subtitle .ingreso-fijo__cuando').textContent).toBe('Cada mes, el día 1 · el próximo llega en 18 días');
+    // MCD.1a (ADR 210 D1): la fila del teléfono dice la línea corta.
+    expect(document.querySelector('.list-item__subtitle .ingreso-fijo__corto').textContent).toBe('Llega el 1');
   });
 
   it('quincenal con día: los dos días del mes', () => {
     S.ingresos = [{ id: 'i5', descripcion: 'Sueldo', monto: 1_300_000, frecuencia: 'Quincenal', diaPago: 15, activo: true }];
     renderListaIngresos();
-    expect(document.querySelector('.list-item__subtitle').textContent).toBe('Cada quincena, los días 15 y 30 · el próximo llega en 2 días');
+    expect(document.querySelector('.list-item__subtitle .ingreso-fijo__cuando').textContent).toBe('Cada quincena, los días 15 y 30 · el próximo llega en 2 días');
+    expect(document.querySelector('.list-item__subtitle .ingreso-fijo__corto').textContent).toBe('Llega el 15 y el 30');
   });
 
   it('el monto va en el verde de lo que entra', () => {

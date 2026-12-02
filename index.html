@@ -1235,7 +1235,13 @@
              pantalla (cuentas, transferir y el 4x1000) no colgaba de ningún h2 y
              no se podía llegar navegando por encabezados. Invisible porque el h1
              ya nombra la sección y un "Tus cuentas" visible sonaría redundante. -->
-        <h2 class="tesoreria-lb">Tus cuentas</h2>
+        <!-- MCD.1a (ADR 210 D1): en el teléfono el rótulo se ve con "Suman a tu
+             dinero" al lado; en escritorio el envoltorio no es caja y la frase
+             no se ve. -->
+        <div class="tesoreria-sec tesoreria-sec--cuentas">
+          <h2 class="tesoreria-lb">Tus cuentas</h2>
+          <p class="tesoreria-sec__s">Suman a tu dinero</p>
+        </div>
         <div id="lista-tesoreria">
           <!-- Fase 8: tesoreria/view.js renderiza aquí -->
         </div>

@@ -208,6 +208,10 @@ function _registrarAgregarCuenta() {
     if (tipo === 'efectivo') { _seguirConCuenta({ banco: 'Efectivo', tipo: '' }); return; }
     _agregar = { tipo, banco: '', escribir: false };
     _pintarAgregar(tipo === 'tarjeta' ? '.agregar-cuenta__entidad' : '[data-agregar-buscar]');
+    // MCD.1a (ADR 210 D2): desde el vacío de la sección la hoja aún no está
+    // abierta; se abre ya en el tipo elegido.
+    const hoja = document.getElementById('modal-agregar-cuenta');
+    if (hoja && !hoja.hasAttribute('data-open')) abrirModal(hoja);
   });
   registrarAccion('cuenta-agregar-atras', () => {
     _agregar = { tipo: '', banco: '', escribir: false };

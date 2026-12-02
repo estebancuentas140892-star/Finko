@@ -359,16 +359,18 @@ test.describe('MV2 - móvil (ADR 098)', () => {
       cuentas: CUENTAS,
       personales: [{ id: 'p1', persona: 'Camila', monto: 300_000, pagado: 0, fecha: fechaDelMes(1), liquidado: false, fechaCreacion: '2026-07-01T00:00:00.000Z' }],
     }));
-    await page.goto('/#tesoreria');
-    const hd = page.locator('#sec-tesoreria > .section__header');
+    // MCD.1a (ADR 210 D1) devuelve la frase y el "+" a Mis cuentas
+    // (mis-cuentas-papel.test.js); Metas sigue con la regla de GAS.4a.
+    await page.goto('/#metas');
+    const hd = page.locator('#sec-metas > .section__header');
     await expect(hd.locator('.section__title')).toBeVisible({ timeout: 10_000 });
     // El primario sigue en el DOM (lo leen el central y la barra de escritorio),
     // pero no se ve; tampoco la frase.
     const crear = hd.locator(':scope > .btn-primary');
-    await expect(crear).toHaveAttribute('aria-label', 'Nueva cuenta');
+    await expect(crear).toHaveAttribute('aria-label', 'Nueva meta de ahorro');
     await expect(crear).toBeHidden();
     await expect(hd.locator('.section__linea')).toBeHidden();
-    await expect(page.locator('.nav-item--registrar')).toHaveAttribute('aria-label', 'Nueva cuenta');
+    await expect(page.locator('.nav-item--registrar')).toHaveAttribute('aria-label', 'Nueva meta de ahorro');
     const caja = async (l) => l.boundingBox();
     const [h, t, o] = await Promise.all([hd, hd.locator('.section__title'), hd.locator('.section__ojo')].map(caja));
     // Una sola fila: el ojo a la altura del nombre y el encabezado no pasa de 60px.
@@ -1568,19 +1570,23 @@ test.describe('MV2.30 - Mis cuentas en el teléfono (ADR 135 D1 a D3)', () => {
     await page.goto('/#tesoreria');
     await expect(page.locator('#sec-tesoreria.active')).toBeVisible({ timeout: 10_000 });
 
-    await expect(page.locator('.hero-tesoreria__cuantas')).toHaveText('2 cuentas activas');
+    // MCD.1a (ADR 210 D1): la pastilla de cuántas cuentas pasa a dos, bancos
+    // y efectivo (mis-cuentas-papel.test.js).
+    await expect(page.locator('.hero-tesoreria__parte-k')).toHaveText(['Bancos y billeteras', 'Efectivo']);
     await expect(page.locator('.hero-tesoreria__compo')).toBeHidden();
-    await expect(page.locator('.tesoreria-col--cuentas > .tesoreria-lb')).toBeVisible();
+    await expect(page.locator('.tesoreria-col--cuentas .tesoreria-lb')).toBeVisible();
     await expect(page.locator('.cuenta-card', { hasText: 'Efectivo' }).locator('.cuenta-card__tipo')).toHaveText('Lo que llevas encima');
 
-    await expect(page.locator('#lista-ingresos .list-item__subtitle')).toHaveText(/^Cada mes, el día 1/);
+    // MCD.1a: en la fila, la línea corta; la larga sigue en la hoja.
+    await expect(page.locator('#lista-ingresos .list-item__subtitle')).toHaveText(/Llega el 1$/);
     await expect(page.locator('#ingresos-nudge-proximo')).toBeHidden();
     await expect(page.locator('#ingresos-altas [data-action="nuevo-ingreso-puntual"]')).toHaveText('De una vez');
 
+    // MCD.1a: "Reparte" se compacta en una fila; los grupos, en escritorio.
     const reparte = page.locator('.distribuir-card');
     await expect(reparte.locator('.distribuir-card__title')).toHaveText('Reparte tus $4.200.000');
-    await expect(reparte.locator('.distribuir-card__item')).toHaveCount(3);
-    await expect(reparte.locator('.distribuir-card__pct').first()).toHaveText(/lo recomendado es 50%$/);
+    await expect(reparte.locator('.distribuir-card__que')).toHaveText('Lo que toca pagar y apartar con él');
+    await expect(reparte.locator('.distribuir-card__item').first()).toBeHidden();
   });
 });
 
@@ -1874,7 +1880,9 @@ test.describe('MV2.30 - Transferir en el teléfono (ADR 135 D5)', () => {
       ],
     }));
     await page.goto('/#tesoreria');
-    await page.locator('[data-action="abrir-transferencia"]:visible').click({ timeout: 10_000 });
+    // MCD.1a (ADR 210 D1): en el teléfono, "Transferir o retirar" y luego "A otra cuenta tuya".
+    await page.locator('#tesoreria-transferir .transferir-accion').click({ timeout: 10_000 });
+    await page.locator('#registrar-vista-destino .registrar__destino-item', { hasText: 'A otra cuenta tuya' }).click();
     const hoja = page.locator('#modal-transferencia[data-open]');
     // ADR 142 D4 (FORM.2c): el monto con el teclado de Finko, después las cuentas.
     for (const t of ['2', '0', '0', '000']) await hoja.locator(`[data-tecla="${t}"]`).click();

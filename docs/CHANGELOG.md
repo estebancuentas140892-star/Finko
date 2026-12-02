@@ -1,6 +1,6 @@
 # Changelog - Finko Claude
 
-> Revisado: 2026-12-01.
+> Revisado: 2026-12-02.
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/).
 Versiones en [Semantic Versioning](https://semver.org/lang/es/).
@@ -11,6 +11,20 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 ---
 
 ## Mes corriente (2026-12)
+
+### feat(cuentas): MCD.1a, la vista de Mis cuentas del lienzo · 2026-12-02
+
+[ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D1, D2 y D13; abre la iniciativa MCD.1 (pedido directo con el lienzo "Finko · Mis cuentas y Me deben"). Ficha: [`contexto/mis-cuentas.md`](contexto/mis-cuentas.md), podada bajo su techo. SW v881.
+
+- **La cabecera vuelve a tener la frase y el "+"** en esta sección (revisa el ADR 157 D2 solo aquí); sin cuentas, ni el ojo ni el "+".
+- **El orden es del CSS**: la sección es una columna flexible y "Tus tarjetas" sube con `order` bajo "Transferir o retirar"; el marcado y escritorio no cambian. "Solo informativo" se ve por fin bajo 1440 px (`.tesoreria-lb` lo ocultaba desde el ADR 080).
+- **"Transferir o retirar" abre la hoja de registrar en "¿A dónde fue el dinero?"** (acción `registrar-transferir`); escritorio sigue con sus dos botones.
+- **La fila del ingreso dice cuándo llega y a qué cuenta**; la hoja de la fila sigue con cuántos días faltan (la parte corta es `data-solo-fila`).
+- **"Reparte tus $X" es la tarjeta de siempre compactada**, con su botón cubriéndola: una fila aparte duplicaba la acción y los E2E de escritorio tocaban la oculta.
+- **El 4x1000 nombra la cuenta** ("desde Davivienda") y pierde la frase de la nómina y la AFC: es el único texto que cambia también en escritorio.
+- **Un nombre igual al banco no se repite ni se corta**; a 320 px con la letra al 130 % la cifra baja a su renglón.
+- `pnpm capturas` saca Mis cuentas, sus fichas y sus formularios, y Me deben; `FK_COMPLETA=1` saca la página entera.
+- Pruebas: unitarias nuevas en `mis-cuentas-papel.test.js`; E2E nuevo `mis-cuentas-papel.test.js` (la vista, sus dos salidas, el vacío y 320 px al 130 %); `tesoreria.test.js`, `detalle-fila.test.js`, `a11y.test.js` y `movil-mv2.test.js` al lienzo. Las E2E que tocaban "Transferir entre cuentas" o "Retirar efectivo" en el teléfono (`retiro`, `retiro-tarjeta`, `movil-mv2`) pasan por la fila; la de GAS.4a mira Metas; la del 4x1000 de `smoke.test.js`, el texto nuevo. Unitarias 6633/6633 (2 saltadas por la fecha), E2E 689/689 (3 saltadas) con `--workers=2`.
 
 ### feat(gastos): GAS.20g, las fichas del gasto y de la deuda son su papel · 2026-12-01
 

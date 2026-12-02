@@ -1,0 +1,133 @@
+/**
+ * mis-cuentas-papel.test.js - Mis cuentas y Me deben en papel (MCD.1, ADR 210).
+ *
+ * MCD.1a (D1, D2, D13): la vista de Mis cuentas en el teléfono. La cabecera
+ * con su frase y el "+", el total con bancos y efectivo, "+ Agregar cuenta"
+ * al pie de la lista, "Transferir o retirar" que abre "¿A dónde fue el
+ * dinero?", las tarjetas bajo las cuentas y antes de tu ingreso, "Solo
+ * informativo" al pie y, sin cuentas, los tipos de "Agregar" en la pantalla.
+ * A 320 px con la letra al 130 % nada se sale.
+ */
+
+import { test, expect } from '@playwright/test';
+import { sembrar, estadoBase } from './helpers/estado.js';
+
+const CREADA = '2026-01-01T00:00:00.000Z';
+const hoyIso = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+const ESTADO = () => estadoBase({
+  cuentas: [
+    { id: 'c1', nombre: 'Bancolombia Ahorros', banco: 'Bancolombia', tipo: 'Ahorros', saldo: 2_400_000, activa: true, exenta4x1000: true, fechaCreacion: CREADA },
+    { id: 'c2', nombre: 'Davivienda Corriente', banco: 'Davivienda', tipo: 'Corriente', saldo: 680_000, activa: true, exenta4x1000: false, aplica4x1000: true, fechaCreacion: CREADA },
+    { id: 'c3', nombre: 'Efectivo', banco: 'Efectivo', tipo: 'Efectivo', saldo: 95_000, activa: true, fechaCreacion: CREADA },
+  ],
+  ingresos: [{ id: 'i1', descripcion: 'Salario', monto: 3_200_000, frecuencia: 'Mensual', diaPago: 28, cuentaId: 'c1', activo: true, fechaCreacion: '2026-01-01' }],
+  gastos: [{ id: 'g1', descripcion: 'Mercado', monto: 680_000, categoria: 'Mercado', fecha: hoyIso(), cuentaId: 'c2' }],
+  compromisos: [{
+    id: 'd1', tipo: 'deuda-entidad', descripcion: 'Tarjeta Bancolombia', categoria: 'Tarjeta de crédito',
+    saldoTotal: 1_250_000, cupoTotal: 4_000_000, cuotaMensual: 350_000, tasa: 0.285, tasaUnidad: 'EA',
+    frecuencia: 'Mensual', diaPago: 15, activo: true, fechaCreacion: CREADA,
+  }],
+});
+
+test.describe('MCD.1a - la vista de Mis cuentas (ADR 210 D1)', () => {
+  test.use({ viewport: { width: 393, height: 873 }, hasTouch: true });
+
+  test('la cabecera, el total, la lista con "+ Agregar cuenta" y el orden de los bloques', async ({ page }) => {
+    await sembrar(page, ESTADO());
+    await page.goto('/#tesoreria');
+    await expect(page.locator('#sec-tesoreria.active')).toBeVisible({ timeout: 10_000 });
+
+    const cab = page.locator('#sec-tesoreria > .section__header');
+    await expect(cab.locator('.section__linea')).toBeVisible();
+    await expect(cab.locator('.section__linea')).toHaveText('Dónde está tu dinero y de dónde viene');
+    await expect(cab.locator('[data-action="nueva-cuenta"]')).toBeVisible();
+    await expect(cab.locator('[data-action="nueva-cuenta"] .btn__texto')).toBeHidden();
+
+    await expect(page.locator('.hero-tesoreria__parte')).toHaveText([/Bancos y billeteras\s*\$3\.080\.000/, /Efectivo\s*\$95\.000/]);
+    await expect(page.locator('.tesoreria-sec--cuentas .tesoreria-sec__s')).toHaveText('Suman a tu dinero');
+    await expect(page.locator('.cuenta-card[data-id="c2"] .cuenta-card__tipo')).toHaveText('Corriente · paga 4x1000');
+    await expect(page.locator('#lista-tesoreria .cuentas-mas')).toBeVisible();
+
+    // Las tarjetas suben bajo las cuentas y antes de tu ingreso; "Solo
+    // informativo" va al pie, con el 4x1000 que nombra la cuenta.
+    const y = async (sel) => (await page.locator(sel).first().boundingBox()).y;
+    const transferir = await y('.transferir-accion');
+    const tarjetas = await y('#tesoreria-tarjetas .tesoreria-sec');
+    const ingreso = await y('#sec-tesoreria .section__sub-header');
+    const informativo = await y('.tesoreria-lb--informativo');
+    expect(transferir).toBeLessThan(tarjetas);
+    expect(tarjetas).toBeLessThan(ingreso);
+    expect(ingreso).toBeLessThan(informativo);
+    await expect(page.locator('#tesoreria-tarjetas .cuenta-card__usaste')).toHaveText('Usaste $1.250.000 de $4.000.000');
+    await expect(page.locator('#tesoreria-tarjetas .tarjeta-mini')).toBeVisible();
+    await expect(page.locator('.tesoreria-lb--informativo')).toBeVisible();
+    await expect(page.locator('#tesoreria-gmf .gmf-insight__desc')).toHaveText('Por $680.000 en gastos desde Davivienda.');
+    await expect(page.locator('#lista-ingresos .ingreso-fijo__corto')).toHaveText('Llega el 28 · a Bancolombia');
+  });
+
+  test('"Transferir o retirar" abre "¿A dónde fue el dinero?" y "+ Agregar cuenta", la hoja de agregar', async ({ page }) => {
+    await sembrar(page, ESTADO());
+    await page.goto('/#tesoreria');
+    await expect(page.locator('#sec-tesoreria.active')).toBeVisible({ timeout: 10_000 });
+
+    await expect(page.locator('#tesoreria-transferir .transferir-entradas')).toBeHidden();
+    await page.locator('.transferir-accion').click();
+    await expect(page.locator('#modal-registrar[data-open]')).toBeVisible();
+    await expect(page.locator('#modal-registrar-title')).toHaveText('¿A dónde fue el dinero?');
+    await expect(page.locator('#registrar-vista-destino .registrar__destino-nombre').first()).toHaveText('A otra cuenta tuya');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#modal-registrar[data-open]')).toHaveCount(0);
+
+    // "Reparte tus $X": la fila entera abre el asistente.
+    await page.locator('.distribuir-card--con-boton').click();
+    await expect(page.locator('#modal-distribuir[data-open]')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#modal-distribuir[data-open]')).toHaveCount(0);
+
+    await page.locator('#lista-tesoreria .cuentas-mas').click();
+    await expect(page.locator('#modal-agregar-cuenta[data-open]')).toBeVisible();
+  });
+
+  test('sin cuentas: los tipos en la pantalla, y tocar uno abre la hoja en ese tipo (D2)', async ({ page }) => {
+    await sembrar(page, estadoBase());
+    await page.goto('/#tesoreria');
+    await expect(page.locator('#sec-tesoreria.active')).toBeVisible({ timeout: 10_000 });
+
+    await expect(page.locator('.cuentas-vacio__t')).toHaveText('Agrega tu primera cuenta');
+    await expect(page.locator('#lista-tesoreria > .empty-state')).toBeHidden();
+    await expect(page.locator('#sec-tesoreria > .section__header > .btn-primary')).toBeHidden();
+    await expect(page.locator('#sec-tesoreria > .section__header > .section__ojo')).toBeHidden();
+    await expect(page.locator('.tesoreria-sec--cuentas')).toBeHidden();
+
+    await page.locator('.cuentas-vacio [data-tipo="ahorros"]').click();
+    const hoja = page.locator('#modal-agregar-cuenta[data-open]');
+    await expect(hoja).toBeVisible();
+    await expect(hoja.locator('.agregar-cuenta[data-tipo="ahorros"]')).toBeVisible();
+  });
+});
+
+test.describe('MCD.1a - nada se sale a 320 px con la letra al 130 % (ADR 210 D13)', () => {
+  test.use({ viewport: { width: 320, height: 640 }, hasTouch: true });
+
+  test('sin desplazamiento de lado y sin textos cortados en las filas', async ({ page }) => {
+    await sembrar(page, ESTADO());
+    await page.addInitScript(() => {
+      document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '20.8px'; });
+    });
+    await page.goto('/#tesoreria');
+    await expect(page.locator('#sec-tesoreria.active')).toBeVisible({ timeout: 10_000 });
+
+    const ancho = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(ancho).toBeLessThanOrEqual(320);
+    const cortados = await page.evaluate(() => [...document.querySelectorAll(
+      '#sec-tesoreria .cuenta-card__nombre, #sec-tesoreria .cuenta-card__tipo, #sec-tesoreria .cuenta-card__saldo, '
+      + '.hero-tesoreria__parte-v, .transferir-accion__t, .distribuir-card__title, #ingresos-altas .btn',
+    )].filter(e => e.getBoundingClientRect().width > 0)
+      .filter(e => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().right > 320)
+      .map(e => e.textContent.trim()));
+    expect(cortados).toEqual([]);
+  });
+});

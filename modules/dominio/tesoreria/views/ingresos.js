@@ -16,7 +16,8 @@ import { icon, tejaCategoria } from '../../../infra/icons.js';
 import { renderSelectorCuenta } from '../../../infra/cuenta-helper.js';
 import { SALDO_MASCARA_CUENTA } from '../../../infra/render.js';
 import { FRECUENCIAS, CATEGORIAS_INGRESO, CATEGORIA_INGRESO_ICONO } from '../../../core/constants.js';
-import { FRECUENCIAS_CON_DIA, calcularSalarioMinimo, detectarNudgeProximoIngreso, cuandoLlegaIngreso } from '../logic/ingresos.js';
+import { FRECUENCIAS_CON_DIA, calcularSalarioMinimo, detectarNudgeProximoIngreso, cuandoLlegaIngreso, lineaLlegaIngreso } from '../logic/ingresos.js';
+import { nombreCortoCuenta } from '../logic/cuentas.js';
 import { montosOcultos } from '../../../infra/privacidad.js';
 
 // ── INGRESOS RECURRENTES ─────────────────────────────────────────
@@ -135,6 +136,11 @@ function _renderIngresoItem(ing, oculto) {
   // segunda línea con el calendario) y el aviso del próximo cobro, que en el
   // teléfono se calla. La categoría ya la dice la teja.
   const cuando = _esc(cuandoLlegaIngreso(ing));
+  // MCD.1a (ADR 210 D1): en la fila del teléfono, la línea corta con la
+  // cuenta ("Llega el 30 · a Bancolombia"); la larga queda para la hoja y
+  // para escritorio (`data-solo-fila` no viaja a la hoja).
+  const cuentaIng = ing.cuentaId ? (S.cuentas ?? []).find(c => c.id === ing.cuentaId && c.activa !== false) : null;
+  const corto = _esc(lineaLlegaIngreso(ing, cuentaIng ? nombreCortoCuenta(cuentaIng) : ''));
 
   // ID.3: teja de categoría de ingreso como ícono de la fila (verde del
   // dominio ingresos); sin categoría, la moneda genérica i-saldo.
@@ -150,7 +156,7 @@ function _renderIngresoItem(ing, oculto) {
       <div class="list-item__icon" aria-hidden="true">${teja}</div>
       <div class="list-item__body">
         <p class="list-item__title">${desc}</p>
-        <p class="list-item__subtitle">${cuando}</p>
+        <p class="list-item__subtitle"><span class="ingreso-fijo__cuando">${cuando}</span><span class="ingreso-fijo__corto" data-solo-fila>${corto}</span></p>
       </div>
       <div class="list-item__meta">
         <p class="list-item__value ingreso-fijo__monto">${montoTxt}</p>

@@ -189,6 +189,26 @@ export function cuandoLlegaIngreso(ingreso, hoy = new Date()) {
 }
 
 /**
+ * MCD.1a (ADR 210 D1): la línea corta de la fila de un ingreso en el teléfono:
+ * cuándo llega y a qué cuenta ("Llega el 30 · a Bancolombia", "Llega el 15 y
+ * el 30"); sin día, la frecuencia ("Cada semana"). La hoja de la fila sigue
+ * con `cuandoLlegaIngreso` (cuántos días faltan). Pura.
+ *
+ * @param {{frecuencia?: string, diaPago?: number}} ingreso
+ * @param {string} [cuenta] nombre corto de la cuenta donde llega.
+ * @returns {string}
+ */
+export function lineaLlegaIngreso(ingreso, cuenta = '') {
+  const frecuencia = ingreso?.frecuencia ?? '';
+  const dia = Number(ingreso?.diaPago) || 0;
+  const cuando = dia && frecuencia === 'Mensual' ? `Llega el ${dia}`
+    : dia && frecuencia === 'Quincenal' ? `Llega el ${dia} y el ${dia + 15}`
+    : (_CADA_INGRESO[frecuencia] ?? frecuencia);
+  const a = String(cuenta ?? '').trim();
+  return [cuando, a && `a ${a}`].filter(Boolean).join(' · ');
+}
+
+/**
  * Detecta el nudge de próximo ingreso a cobrar.
  * Devuelve el ingreso más próximo con su urgencia y cuántos más llegan esa semana.
  * Devuelve null si no hay ingresos con próximo pago calculable.

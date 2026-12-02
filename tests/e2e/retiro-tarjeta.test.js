@@ -23,7 +23,9 @@ test('elegir la tarjeta en Retirar efectivo abre Sacar un avance con el monto es
   await sembrar(page, estadoBase({ cuentas: CUENTAS, compromisos: [TARJETA] }));
   await page.goto('/#tesoreria');
   await page.waitForSelector('#sec-tesoreria.active', { timeout: 10_000 });
-  await page.locator('#tesoreria-transferir [data-action="abrir-retiro"]').click();
+  // MCD.1a (ADR 210 D1): en el teléfono, "Transferir o retirar" y luego "Lo saqué en efectivo".
+  await page.locator('#tesoreria-transferir .transferir-accion').click();
+  await page.locator('#registrar-vista-destino .registrar__destino-item', { hasText: 'Lo saqué en efectivo' }).click();
 
   const form = page.locator('#modal-transferencia[data-open] #form-transferencia[data-modo="retiro"]');
   for (const t of ['3', '0', '0', '000']) await form.locator('[data-kp-zona] button', { hasText: new RegExp(`^${t}$`) }).first().click();

@@ -1,0 +1,220 @@
+/**
+ * mis-cuentas-papel.test.js - MCD.1 (ADR 210): Mis cuentas y Me deben en papel.
+ *
+ * MCD.1a (D1, D2, D13): la vista de Mis cuentas en el teléfono. El total con
+ * cuánto es de bancos y cuánto efectivo, la lista que cierra con "+ Agregar
+ * cuenta", "Transferir o retirar" en una fila, las tarjetas con lo usado, la
+ * línea corta del ingreso, "Reparte tus $X" en una fila, el 4x1000 con el
+ * nombre de la cuenta y el vacío con los tipos de "Agregar".
+ */
+
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { S } from '../../modules/core/state.js';
+import {
+  renderHeroTesoreria,
+  renderListaCuentas,
+  renderTarjetasTC,
+  renderBotonTransferir,
+  renderGMFIndicador,
+  renderListaIngresos,
+  renderDistribucionIngreso,
+} from '../../modules/dominio/tesoreria/view.js';
+import { cuentasConGastoGMF } from '../../modules/dominio/tesoreria/logic.js';
+import { lineaLlegaIngreso } from '../../modules/dominio/tesoreria/logic/ingresos.js';
+
+const cuenta = (o = {}) => ({
+  id: 'c1', nombre: 'Bancolombia Ahorros', banco: 'Bancolombia', tipo: 'Ahorros',
+  saldo: 2_400_000, activa: true, fechaCreacion: '2026-01-01T00:00:00.000Z', ...o,
+});
+const efectivo = (o = {}) => cuenta({ id: 'ce', nombre: 'Efectivo', banco: 'Efectivo', tipo: 'Efectivo', saldo: 95_000, ...o });
+
+beforeEach(() => {
+  S.config = { ...(S.config ?? {}), ocultarSaldo: false, ocultarPorSeccion: {} };
+  S.cuentas = [];
+  S.compromisos = [];
+  S.gastos = [];
+  S.ingresos = [];
+  S.ingresosPuntuales = [];
+  S.metas = []; S.apartados = []; S.inversiones = [];
+  S.ahorro = { fondoEmergencia: { activo: false } };
+});
+afterEach(() => { vi.useRealTimers(); });
+
+describe('MCD.1a: el total dice cuánto es de bancos y cuánto efectivo (ADR 210 D1)', () => {
+  beforeEach(() => { document.body.innerHTML = '<div id="tesoreria-hero"></div>'; });
+
+  it('con las dos clases, dos pastillas con su cifra', () => {
+    S.cuentas = [cuenta(), cuenta({ id: 'c2', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 132_500 }), efectivo()];
+    renderHeroTesoreria();
+    const partes = [...document.querySelectorAll('.hero-tesoreria__parte')];
+    expect(partes.map(p => p.querySelector('.hero-tesoreria__parte-k').textContent)).toEqual(['Bancos y billeteras', 'Efectivo']);
+    expect(partes.map(p => p.querySelector('.hero-tesoreria__parte-v').textContent)).toEqual(['$2.532.500', '$95.000']);
+  });
+
+  it('sin efectivo, una sola pastilla', () => {
+    S.cuentas = [cuenta()];
+    renderHeroTesoreria();
+    expect(document.querySelectorAll('.hero-tesoreria__parte')).toHaveLength(1);
+  });
+
+  it('con el ojo puesto, las pastillas no dicen la cifra', () => {
+    S.cuentas = [cuenta(), efectivo()];
+    S.config.ocultarSaldo = true;
+    renderHeroTesoreria();
+    for (const v of document.querySelectorAll('.hero-tesoreria__parte-v')) expect(v.textContent).not.toMatch(/\d/);
+  });
+
+  it('sin cuentas, no hay pastillas', () => {
+    renderHeroTesoreria();
+    expect(document.querySelector('.hero-tesoreria__partes')).toBeNull();
+  });
+});
+
+describe('MCD.1a: la lista de cuentas (ADR 210 D1, D2, D13)', () => {
+  beforeEach(() => { document.body.innerHTML = '<div id="lista-tesoreria"></div>'; });
+
+  it('cierra con "+ Agregar cuenta", que abre agregar', () => {
+    S.cuentas = [cuenta()];
+    renderListaCuentas();
+    const mas = document.querySelector('#lista-tesoreria > :last-child');
+    expect(mas.classList.contains('cuentas-mas')).toBe(true);
+    expect(mas.dataset.action).toBe('nueva-cuenta');
+    expect(mas.textContent.trim()).toBe('Agregar cuenta');
+  });
+
+  it('un nombre igual al banco no se repite en la línea', () => {
+    S.cuentas = [cuenta({ nombre: 'Bancolombia', exenta4x1000: true })];
+    renderListaCuentas();
+    expect(document.querySelector('.cuenta-card__nombre').textContent).toBe('Bancolombia');
+    expect(document.querySelector('.cuenta-card__tipo').textContent).toBe('Ahorros · exenta del 4x1000');
+  });
+
+  it('sin cuentas: "Agrega tu primera cuenta" con los cuatro tipos y el vacío de escritorio', () => {
+    renderListaCuentas();
+    const vacio = document.querySelector('.cuentas-vacio');
+    expect(vacio.querySelector('.cuentas-vacio__t').textContent).toBe('Agrega tu primera cuenta');
+    expect(vacio.querySelector('.cuentas-vacio__s').textContent).toBe('Empieza por la que más usas, como la de tu sueldo.');
+    const tipos = [...vacio.querySelectorAll('[data-action="cuenta-agregar-tipo"]')].map(b => b.dataset.tipo);
+    expect(tipos).toEqual(['efectivo', 'ahorros', 'corriente', 'tarjeta']);
+    expect(vacio.querySelector('[data-tipo="efectivo"] .agregar-cuenta__nota-tipo').textContent).toBe('Solo te preguntamos cuánto tienes');
+    expect(vacio.querySelector('[data-tipo="tarjeta"] .agregar-cuenta__nota-tipo').textContent).toBe('También aparece en Deudas');
+    // Los rótulos de grupo no chocan con los de la hoja "Agregar".
+    expect(vacio.querySelector('#cuentas-vacio-tuyo')).not.toBeNull();
+    expect(document.querySelector('#lista-tesoreria > .empty-state')).not.toBeNull();
+  });
+});
+
+describe('MCD.1a: "Transferir o retirar" es una fila (ADR 210 D1)', () => {
+  beforeEach(() => { document.body.innerHTML = '<div id="tesoreria-transferir"></div>'; });
+
+  it('abre el elegir de la hoja de registrar; los dos botones quedan para escritorio', () => {
+    S.cuentas = [cuenta(), efectivo()];
+    renderBotonTransferir();
+    const fila = document.querySelector('.transferir-accion');
+    expect(fila.dataset.action).toBe('registrar-transferir');
+    expect(fila.textContent.replace(/\s+/g, ' ').trim()).toBe('Transferir o retirarEntre tus cuentas o a efectivo');
+    expect(document.querySelectorAll('.transferir-entradas .transferir-entrada')).toHaveLength(2);
+  });
+
+  it('sin nada que transferir ni retirar, no hay fila', () => {
+    S.cuentas = [efectivo()];
+    renderBotonTransferir();
+    expect(document.querySelector('.transferir-accion')).toBeNull();
+  });
+});
+
+describe('MCD.1a: "Tus tarjetas" (ADR 210 D1)', () => {
+  beforeEach(() => { document.body.innerHTML = '<div id="tesoreria-tarjetas"></div>'; });
+
+  it('el rótulo con "Dinero prestado: no suma" y la tarjeta dibujada con su logo', () => {
+    S.compromisos = [{
+      id: 'd1', tipo: 'deuda-entidad', descripcion: 'Tarjeta Bancolombia', categoria: 'Tarjeta de crédito',
+      saldoTotal: 1_250_000, cupoTotal: 4_000_000, cuotaMensual: 350_000, activo: true,
+    }];
+    renderTarjetasTC();
+    expect(document.querySelector('.tesoreria-sec__s').textContent).toBe('Dinero prestado: no suma');
+    expect(document.querySelector('.tarjeta-mini .tarjeta-mini__logo').children).toHaveLength(1);
+    expect(document.querySelector('.cuenta-card__usaste').textContent).toBe('Usaste $1.250.000 de $4.000.000');
+    expect(document.querySelector('.cuenta-card__barra-uso').style.width).toBe('31%');
+  });
+});
+
+describe('MCD.1a: el 4x1000 nombra la cuenta (ADR 210 D1)', () => {
+  const hoyIso = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  };
+
+  it('cuentasConGastoGMF: solo las que pagan 4x1000 y tuvieron gastos del mes, en su orden', () => {
+    const cuentas = [
+      cuenta({ id: 'a', aplica4x1000: true }),
+      cuenta({ id: 'b', aplica4x1000: true }),
+      cuenta({ id: 'c', aplica4x1000: false }),
+    ];
+    const gastos = [
+      { id: 'g1', cuentaId: 'b', monto: 10_000, fecha: '2026-12-01' },
+      { id: 'g2', cuentaId: 'c', monto: 10_000, fecha: '2026-12-01' },
+      { id: 'g3', cuentaId: 'a', monto: 10_000, fecha: '2026-11-30' },
+    ];
+    expect(cuentasConGastoGMF(gastos, cuentas, 2026, 12)).toEqual(['b']);
+    expect(cuentasConGastoGMF(null, null, 2026, 12)).toEqual([]);
+  });
+
+  it('con dos cuentas, las dos por su nombre', () => {
+    document.body.innerHTML = '<div id="tesoreria-gmf"></div>';
+    S.cuentas = [
+      cuenta({ id: 'a', nombre: 'Davivienda Corriente', banco: 'Davivienda', tipo: 'Corriente', aplica4x1000: true }),
+      cuenta({ id: 'b', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', aplica4x1000: true }),
+    ];
+    S.gastos = [
+      { id: 'g1', cuentaId: 'a', monto: 500_000, fecha: hoyIso() },
+      { id: 'g2', cuentaId: 'b', monto: 180_000, fecha: hoyIso() },
+    ];
+    renderGMFIndicador();
+    expect(document.querySelector('.gmf-insight__desc').textContent).toBe('Por $680.000 en gastos desde Davivienda y Nequi.');
+  });
+});
+
+describe('MCD.1a: la línea corta del ingreso (ADR 210 D1)', () => {
+  it('lineaLlegaIngreso: el día, los dos de la quincena, la frecuencia y la cuenta', () => {
+    expect(lineaLlegaIngreso({ frecuencia: 'Mensual', diaPago: 30 }, 'Bancolombia')).toBe('Llega el 30 · a Bancolombia');
+    expect(lineaLlegaIngreso({ frecuencia: 'Quincenal', diaPago: 15 })).toBe('Llega el 15 y el 30');
+    expect(lineaLlegaIngreso({ frecuencia: 'Semanal' }, 'Nequi')).toBe('Cada semana · a Nequi');
+    expect(lineaLlegaIngreso({})).toBe('');
+  });
+
+  it('la fila la dice solo en la fila (no viaja a la hoja) y la cuenta sale de `cuentaId`', () => {
+    document.body.innerHTML = '<div id="lista-ingresos"></div>';
+    S.cuentas = [cuenta()];
+    S.ingresos = [{ id: 'i1', descripcion: 'Salario', monto: 3_200_000, frecuencia: 'Mensual', diaPago: 30, cuentaId: 'c1', activo: true }];
+    renderListaIngresos();
+    const corto = document.querySelector('.ingreso-fijo__corto');
+    expect(corto.textContent).toBe('Llega el 30 · a Bancolombia');
+    expect(corto.hasAttribute('data-solo-fila')).toBe(true);
+  });
+});
+
+describe('MCD.1a: "Reparte tus $X" en una fila (ADR 210 D1)', () => {
+  beforeEach(() => { document.body.innerHTML = '<div id="ingresos-distribucion"></div>'; });
+
+  it('la tarjeta se compacta en el teléfono con un solo botón que la cubre', () => {
+    // Con dos cuentas hay a dónde repartir (el estilo de vida entre ellas).
+    S.cuentas = [cuenta(), efectivo()];
+    S.ingresos = [{ id: 'i1', descripcion: 'Salario', monto: 3_000_000, frecuencia: 'Mensual', activo: true }];
+    renderDistribucionIngreso();
+    const card = document.querySelector('#ingresos-distribucion .distribuir-card');
+    expect(card.classList.contains('distribuir-card--compacta')).toBe(true);
+    expect(card.classList.contains('distribuir-card--con-boton')).toBe(true);
+    expect(card.querySelector('.distribuir-card__que').textContent).toBe('Lo que toca pagar y apartar con él');
+    // Un solo control con la acción: los E2E de escritorio lo tocan por ella.
+    expect(document.querySelectorAll('[data-action="toggle-distribuir-ingreso"]')).toHaveLength(1);
+  });
+
+  it('sin a dónde repartir, la fila no lleva botón ni flecha', () => {
+    S.ingresos = [{ id: 'i1', descripcion: 'Salario', monto: 3_000_000, frecuencia: 'Mensual', activo: true }];
+    renderDistribucionIngreso();
+    const card = document.querySelector('#ingresos-distribucion .distribuir-card');
+    expect(card.classList.contains('distribuir-card--con-boton')).toBe(false);
+    expect(card.querySelector('.distribuir-card__chev')).toBeNull();
+  });
+});

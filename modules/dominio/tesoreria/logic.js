@@ -34,6 +34,7 @@ export {
   compromisoDesdeCuotaManejo,
   compromisoCuotaManejoDeCuenta,
   calcularCostoGMF,
+  cuentasConGastoGMF,
   detectarNudgeGMF,
 } from './logic/cuentas.js';
 

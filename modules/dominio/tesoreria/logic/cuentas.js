@@ -494,6 +494,27 @@ export function calcularCostoGMF(gastos, cuentas, anio, mes) {
 }
 
 /**
+ * MCD.1a (ADR 210 D1): las cuentas con 4x1000 desde las que salieron gastos
+ * del mes, en el orden de `cuentas`. La tarjeta del 4x1000 las nombra ("Por
+ * $680.000 en gastos desde Davivienda"). Pura.
+ *
+ * @param {import('../../../core/state.js').Gasto[]}  gastos
+ * @param {import('../../../core/state.js').Cuenta[]} cuentas
+ * @param {number} anio
+ * @param {number} mes  1-12.
+ * @returns {string[]} ids.
+ */
+export function cuentasConGastoGMF(gastos, cuentas, anio, mes) {
+  const prefijo = `${anio}-${String(mes).padStart(2, '0')}`;
+  const conGasto = new Set((Array.isArray(gastos) ? gastos : [])
+    .filter(g => g?.fecha?.startsWith(prefijo) && (Number(g.monto) || 0) > 0)
+    .map(g => g.cuentaId));
+  return (Array.isArray(cuentas) ? cuentas : [])
+    .filter(c => c?.aplica4x1000 === true && conGasto.has(c.id))
+    .map(c => c.id);
+}
+
+/**
  * Detecta si aplica mostrar el nudge de costo del GMF.
  * Devuelve un objeto de nudge cuando el costo estimado del mes es mayor a 0,
  * o null cuando no hay nada que reportar.

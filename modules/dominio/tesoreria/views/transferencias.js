@@ -43,7 +43,15 @@ export function renderBotonTransferir() {
   // ADR 080 D2: conserva su anatomía de R38 (ancho completo, 44px, borde).
   // ADR 135 D1 le quita la marca "Atajo": en Mis cuentas transferir es lo que
   // se viene a hacer, y el botón dice el verbo completo.
+  // MCD.1a (ADR 210 D1): en el teléfono, una sola fila "Transferir o
+  // retirar" que abre el mismo elegir de la hoja de registrar (MC.20b); desde
+  // 1024px, los dos botones de siempre.
   el.innerHTML = `
+    <button type="button" class="transferir-accion" data-action="registrar-transferir">
+      <span class="transferir-accion__ico" aria-hidden="true">${icon('transferencia')}</span>
+      <span class="transferir-accion__t">Transferir o retirar<span class="transferir-accion__s">Entre tus cuentas o a efectivo</span></span>
+      ${icon('chevron-right', 'icon icon--sm transferir-accion__chev')}
+    </button>
     <div class="transferir-entradas">${transferir ? `
       <button type="button" class="transferir-entrada btn-dominio" data-dom="tesoreria" data-action="abrir-transferencia">
         ${icon('transferencia')}

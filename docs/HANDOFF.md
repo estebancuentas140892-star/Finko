@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-01. Última tarea cerrada: GAS.20g, las fichas en papel (cierra GAS.20).
+> Revisado: 2026-12-02. Última tarea cerrada: MCD.1a, la vista de Mis cuentas del lienzo (abre MCD.1).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 6617/6617, 2 saltadas por la fecha (2026-12-01, GAS.20g) |
-| Tests E2E | 683/683, 5 saltadas por la fecha (2026-12-01, GAS.20g, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 6633/6633, 2 saltadas por la fecha (2026-12-02, MCD.1a) |
+| Tests E2E | 689/689, 3 saltadas por la fecha (2026-12-02, MCD.1a, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15; la primera corrida en frío da 91) |
 | Cobertura lógica | 99,6 % líneas |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**MCD.1a - la vista de Mis cuentas del lienzo, 2026-12-02**
+La cabecera con su frase y el "+", el total con bancos y efectivo, "+ Agregar cuenta", "Transferir o retirar" en una fila, las tarjetas bajo las cuentas y el vacío con los tipos ([ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D1, D2 y D13). SW v881.
 
 **GAS.20g - las fichas del gasto y de la deuda en papel, 2026-12-01**
 Cada renglón se toca para cambiarlo; abajo, "Repetir este gasto" o "Abonar $410.000", y la papelera junto a la ✕ ([ADR 209](DECISIONS/209-un-papel-para-cada-operacion.md) D13). SW v880.
@@ -37,19 +40,14 @@ El papel del pago con "Sale de" y cómo queda cada cuenta; el lote con "Pagas en
 **GAS.20d - el límite y los gastos hormiga en papel, 2026-12-01**
 La categoría con lo que llevas, el máximo propuesto con su medidor y lo que abarca tocando el papel; los gastos hormiga con lo que cuenta este mes ([ADR 209](DECISIONS/209-un-papel-para-cada-operacion.md) D10 y D11). SW v877.
 
-**GAS.20c - abonar a una deuda en papel, 2026-12-01**
-La deuda, "Abonas" con las fichas "La cuota" y "Toda la deuda", lo que falta después y "Sale de" al final ([ADR 209](DECISIONS/209-un-papel-para-cada-operacion.md) D9). SW v877.
-
 ---
 
 ## 3. Qué sigue
 
-- **Un papel para cada operación** ([ADR 209](DECISIONS/209-un-papel-para-cada-operacion.md), GAS.20): aplicado entero (20a a 20g); la ficha del fijo sigue con su factura.
+- **Mis cuentas y Me deben en papel** ([ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md), MCD.1): MCD.1a cerrada; siguen la ficha de la cuenta en papel (1b), agregar por tipo (1c y 1d), la tarjeta (1e) y Me deben con su vale (1f a 1i).
 - **Cada dato en su sitio** ([ADR 202](DECISIONS/202-cada-dato-en-su-sitio.md), [203](DECISIONS/203-lo-esencial-en-la-fila-el-resto-en-la-factura.md)): SIT.1 y SIT.2 aplicadas enteras; Movimientos ya usa la fila de Día a día en el teléfono ([ADR 204](DECISIONS/204-movimientos-con-la-fila-de-dia-a-dia.md)).
-- **Movimientos y teléfonos** ([ADR 200](DECISIONS/200-movimientos-buscar-y-filtrar.md), [199](DECISIONS/199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md)): lienzos aplicados. Falta TalkBack, `text-scale` en el Redmi al 115 % y la isla de un iPhone instalado.
-- **Gastos, el lienzo** ([ADR 198](DECISIONS/198-gastos-accesibles.md)): aplicado; falta un recorrido con TalkBack.
+- **Movimientos, Gastos y teléfonos** ([ADR 200](DECISIONS/200-movimientos-buscar-y-filtrar.md), [199](DECISIONS/199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md), [198](DECISIONS/198-gastos-accesibles.md)): lienzos aplicados. Falta TalkBack, `text-scale` en el Redmi al 115 % y la isla de un iPhone instalado.
 - **Gastos en el teléfono** ([ADR 182](DECISIONS/182-gastos-cada-cosa-con-su-forma-y-su-color.md)): GAS.8a a 8h cerradas; faltan las poses de Tino que entrega Esteban ([`board/gastos.md`](board/gastos.md)).
-- **Iniciativa FORM.2** ([ADR 142](DECISIONS/142-formularios-por-tarea.md), formularios por tarea): **completa** (FORM.2a a 2h). Queda probarla en un iPhone real con REV.3b.
 - **El tablero quedó en orden de valor** ([`BOARD.md`](BOARD.md), índice). Arriba: REV.3b (la app instalada con tus datos y la versión publicada, espera una prueba en un iPhone real; ahí se verifica también el campo sobre el teclado de REV.2b, y el número del ícono y los accesos directos de HF.3e); lo demás es de prioridad baja o espera algo. Lo que salió y por qué: [ADR 138](DECISIONS/138-la-poda-del-tablero-del-13-de-noviembre.md).
 - **Iniciativa HF** ([ADR 091](DECISIONS/091-un-hecho-financiero-se-informa-una-vez.md)): HF.1b, HF.1d y HF.3e cerradas ([ADR 139](DECISIONS/139-la-naturaleza-de-un-gasto.md), [143](DECISIONS/143-todo-cambio-de-saldo-deja-registro.md), [144](DECISIONS/144-lo-que-finko-muestra-fuera-de-la-app.md)); HF.1c, HF.2a y HF.2b cerradas: la iniciativa queda sin tarjetas. Conectar el banco vive en NUBE.4, "no iniciar".
 - **Iniciativa SUS** ([ADR 146](DECISIONS/146-finko-reconoce-el-tipo-de-gasto.md), hormiga, fantasma y vampiro sin preguntarlos): SUS.1a a SUS.1c y SUS.2 (2a a 2d) cerradas ([ADR 147](DECISIONS/147-gusto-o-necesidad-hormiga-sin-adivinar.md): hormiga es lo pequeño que es un gusto); sigue SUS.1d (vampiro, espera su superficie).

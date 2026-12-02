@@ -1001,14 +1001,25 @@ function _renderTarjetaDistribuir({ dist, estado, hayDestinos, distribuir }) {
   const recomendado = Object.fromEntries(_REFERENCIA_EXPERTOS.map(r => [r.clave, r.pct]));
   const notaHtml = `<p class="distribuir-card__nota">La rayita marca lo recomendado.${alertas[0] ? ` ${_esc(alertas[0])}` : ''}</p>`;
 
+  // MCD.1a (ADR 210 D1): en el teléfono la tarjeta se compacta en una fila
+  // ("Reparte tus $X" / "Lo que toca pagar y apartar con él") y su botón la
+  // cubre entera: un solo control con la acción, como en escritorio. Con la
+  // pregunta de si llegó el ingreso (MC.13f) sigue entera (CSS).
+  const compacta = est !== 'por-confirmar';
+  const que = est === 'distribuido' ? 'Este periodo ya quedó repartido' : 'Lo que toca pagar y apartar con él';
+  const conBoton = est !== 'distribuido' && est !== 'por-confirmar' && hayDestinos;
+
   return `
-    <div class="distribuir-card">
+    <div class="distribuir-card${compacta ? ' distribuir-card--compacta' : ''}${conBoton ? ' distribuir-card--con-boton' : ''}">
       <div class="distribuir-card__top">
+        <span class="distribuir-card__ico" aria-hidden="true">${icon('check-circle')}</span>
         ${htmlTinoSol('pensando', { tamano: 60, clase: 'distribuir-card__tino' })}
         <div class="distribuir-card__body">
           <h2 class="distribuir-card__title">Reparte tus ${f(montoCobro)}</h2>
           <p class="distribuir-card__sub${avisoTxt ? ' distribuir-aviso' : ''}">${avisoTxt || 'Entre necesidades, estilo de vida y ahorro.'}</p>
+          <p class="distribuir-card__que">${que}</p>
         </div>
+        ${conBoton ? icon('chevron-right', 'icon icon--sm distribuir-card__chev') : ''}
       </div>
       <ul class="distribuir-card__leyenda">
         ${filaGrupo(necesidades, recomendado.necesidades)}

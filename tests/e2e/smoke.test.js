@@ -1517,7 +1517,8 @@ test.describe('Tesorería - cuenta y saldo', () => {
 
     const insight = page.locator('.gmf-insight');
     await expect(insight).toContainText('4x1000 estimado este mes: $2.000');
-    await expect(insight).toContainText('1 cuenta');
+    // MCD.1a (ADR 210 D1): nombra la cuenta de la que salieron los gastos.
+    await expect(insight).toContainText('Por $500.000 en gastos desde Bancolombia.');
   });
 
   test('MC.18d: fuentes de ingreso fijas y puntuales agrupadas bajo un solo encabezado', async ({ page }) => {

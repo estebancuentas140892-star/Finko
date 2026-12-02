@@ -171,7 +171,11 @@ describe('Accesibilidad - index.html (axe-core WCAG 2.1 AA)', () => {
     const lista = document.getElementById('lista-tesoreria');
     expect(lista, 'Falta id="lista-tesoreria" en el HTML').not.toBeNull();
 
-    const previo = lista.previousElementSibling;
+    // MCD.1a (ADR 210 D1): el h2 va con su frase ("Suman a tu dinero") en un
+    // envoltorio que en escritorio no es caja.
+    const envoltorio = lista.previousElementSibling;
+    expect(envoltorio.classList.contains('tesoreria-sec')).toBe(true);
+    const previo = envoltorio.firstElementChild;
     expect(previo.tagName).toBe('H2');
     // DSK.6b (ADR 075 D4): el rótulo deja de ser `sr-only` permanente y pasa a
     // `.tesoreria-lb`, que lo oculta igual bajo 1440px y lo muestra en las dos

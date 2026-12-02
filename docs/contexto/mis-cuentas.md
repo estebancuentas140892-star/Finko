@@ -1,6 +1,6 @@
 # Ficha de contexto: Mis cuentas
 
-> Revisado: 2026-11-19 (MC.20c).
+> Revisado: 2026-12-02 (MCD.1a; podada el mismo día, DOC.5).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md).
 
@@ -9,13 +9,19 @@
 ## Cuentas (dominio `tesoreria`, subsistema cuentas)
 
 - **Objetivo**          : registro de las cuentas del usuario (banco, billetera digital, efectivo, otro) con saldo, cuota de manejo opcional (genera un Compromiso fijo mensual vinculado), GMF (4x1000) opcional, datos de transferencia opcionales para consulta rápida (MC.14) y, desde MC.17b, transferencias reales entre cuentas propias (con rastro en el ledger de Movimientos y deshacer, MC.17c/f). Es la fuente de verdad del saldo total mostrado en Inicio.
-- **Estado actual**     : estable. **MV2.30 (2026-11-13, [ADR 135](../DECISIONS/135-mis-cuentas-y-me-deben-en-el-telefono.md) D1 a D3)**: en el teléfono, pastilla de cuentas en la tarjeta de identidad; la línea de cada cuenta dice qué es ("aplica 4x1000" solo en la fila), "Tu ingreso" con `cuandoLlegaIngreso()` y "Reparte tus $X" frente a la referencia. Base: la ficha 06 de la auditoría móvil ([ADR 080](../DECISIONS/080-mis-cuentas-un-primario-y-lo-informativo-al-pie.md), acota el [ADR 075](../DECISIONS/075-mis-cuentas-dos-trabajos-a-la-vista.md) D1 y D5): hero, cuentas, transferir, fuentes de ingreso, reparto y la banda "Solo informativo" al pie (tarjetas de crédito y 4x1000); un solo primario, "Nueva cuenta". Las tres iniciativas cerradas: **MC.18** (visual, [ADR 035](../DECISIONS/035-mis-cuentas-v2.md)), **MC.17** (transferencias) y **MC.13** (distribución), con bloque propio abajo. Contrato de **MC.16c** (ADR 051 D6): las tarjetas de crédito son **solo lectura y fuera del total disponible**; `tarjetasCredito()` duplica el filtro de `gastos/logic.js` sin importar el dominio (ADN 10) y "Ver en Por pagar" emite `porPagar:ver-deuda` (ADR 080 D5).
-- **Verificado contra** : MC.20c (2026-11-19, ADR 171 D3). Antes: MC.20b (2026-11-19, ADR 171 D2): `ui/registrar.js`. Antes: MC.20a (2026-11-19, ADR 171): `logic/transferencias.js`, `views/transferencias.js`, `acciones/transferencias.js`. Antes: MC.19 (2026-11-18, ADR 170): las llaves, la migración v57 y "Para recibir". Antes: MV2.30, ADR 135 tanda 1 (2026-11-13, `views/cuentas.js`, `views/ingresos.js`, `views/distribucion.js`, `views/transferencias.js`). Antes: ficha 06 de la auditoría móvil (2026-08-20, ADR 080). Antes: DSK.6 (2026-08-18, sus dos rebanadas). Antes: MC.13e-2g (f755c40, 2026-08-05); el subsistema de cuentas, contra MC.16c (1e0e143, 2026-07-30).
+- **Estado actual**     : estable. **MCD.1a (2026-12-02, [ADR 210](../DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D1, D2 y D13)**: en el teléfono la vista sigue el lienzo "Finko · Mis cuentas y Me deben": cabecera con la frase y el "+", el total en el bosque con "Bancos y billeteras" y "Efectivo", la lista que cierra con "+ Agregar cuenta", "Transferir o retirar" en una fila, "Tus tarjetas" bajo las cuentas (orden por CSS), la línea corta del ingreso, "Reparte tus $X" en una fila, "Solo informativo" al pie y el vacío con los tipos de "Agregar". Escritorio no cambia. Siguen MCD.1b a 1e (la ficha en papel, el alta por tipo y la tarjeta). **MV2.30 (2026-11-13, [ADR 135](../DECISIONS/135-mis-cuentas-y-me-deben-en-el-telefono.md) D1 a D3)**: en el teléfono, pastilla de cuentas en la tarjeta de identidad; la línea de cada cuenta dice qué es ("aplica 4x1000" solo en la fila), "Tu ingreso" con `cuandoLlegaIngreso()` y "Reparte tus $X" frente a la referencia. Base: la ficha 06 de la auditoría móvil ([ADR 080](../DECISIONS/080-mis-cuentas-un-primario-y-lo-informativo-al-pie.md), acota el [ADR 075](../DECISIONS/075-mis-cuentas-dos-trabajos-a-la-vista.md) D1 y D5): hero, cuentas, transferir, fuentes de ingreso, reparto y la banda "Solo informativo" al pie (tarjetas de crédito y 4x1000); un solo primario, "Nueva cuenta". Las tres iniciativas cerradas: **MC.18** (visual, [ADR 035](../DECISIONS/035-mis-cuentas-v2.md)), **MC.17** (transferencias) y **MC.13** (distribución), con bloque propio abajo. Contrato de **MC.16c** (ADR 051 D6): las tarjetas de crédito son **solo lectura y fuera del total disponible**; `tarjetasCredito()` duplica el filtro de `gastos/logic.js` sin importar el dominio (ADN 10) y "Ver en Por pagar" emite `porPagar:ver-deuda` (ADR 080 D5).
+- **Verificado contra** : MCD.1a (2026-12-02, ADR 210): `views/cuentas.js`, `views/ingresos.js`, `views/distribucion.js`, `views/transferencias.js`, `ui/registrar.js`, `styles/identidad.css` (bloque "MIS CUENTAS Y ME DEBEN EN PAPEL"). Antes: MC.20c (2026-11-19, ADR 171 D3). Antes: MC.20b (2026-11-19, ADR 171 D2): `ui/registrar.js`. Antes: MC.20a (2026-11-19, ADR 171): `logic/transferencias.js`, `views/transferencias.js`, `acciones/transferencias.js`. Antes: MC.19 (2026-11-18, ADR 170): las llaves, la migración v57 y "Para recibir". Antes: MV2.30, ADR 135 tanda 1 (2026-11-13, `views/cuentas.js`, `views/ingresos.js`, `views/distribucion.js`, `views/transferencias.js`). Antes: ficha 06 de la auditoría móvil (2026-08-20, ADR 080). Antes: DSK.6 (2026-08-18, sus dos rebanadas). Antes: MC.13e-2g (f755c40, 2026-08-05); el subsistema de cuentas, contra MC.16c (1e0e143, 2026-07-30).
 
 **Dónde vive**
 
 | Pieza | Archivo | Ancla | Línea |
 |---|---|---|---|
+| MCD.1a en el teléfono: cabecera, orden de bloques (`order`), total en bosque, filas, "+ Agregar cuenta", tarjetas, ingreso, "Reparte" y el vacío | `styles/identidad.css` | bloque "MIS CUENTAS Y ME DEBEN EN PAPEL (MCD.1, ADR 210)" | lo de solo teléfono se oculta fuera del media query |
+| Pastillas del total (bancos y efectivo, MCD.1a) | `modules/dominio/tesoreria/views/cuentas.js` | `renderHeroTesoreria()` con `repartoBancosEfectivo()`, `.hero-tesoreria__parte` | |
+| Vacío con los tipos de "Agregar" y la lista con "+ Agregar cuenta" (MCD.1a) | `modules/dominio/tesoreria/views/cuentas.js` | `_renderEmptyState()` (`.cuentas-vacio` + `.empty-state` de escritorio), `_htmlTiposAgregar()` (compartido con la hoja), `.cuentas-mas` | |
+| "Transferir o retirar" en una fila (MCD.1a) | `views/transferencias.js` + `modules/ui/registrar.js` | `.transferir-accion`, acción `registrar-transferir` (abre la hoja en "¿A dónde fue el dinero?") | |
+| Línea corta del ingreso y "Reparte" en una fila (MCD.1a) | `logic/ingresos.js`, `views/ingresos.js`, `views/distribucion.js` | `lineaLlegaIngreso()`, `.ingreso-fijo__corto` (`data-solo-fila`), `.distribuir-accion` | |
+| El 4x1000 nombra la cuenta (MCD.1a) | `logic/cuentas.js` + `views/cuentas.js` | `cuentasConGastoGMF()`, `_renderGMFInsight()` | |
 | Composición de escritorio: dos columnas 7 + 5, transferir dimensionado, párrafo del 4x1000 acotado (DSK.6a, ADR 075 D1/D3/D6) | `styles/responsive.css` | bloque "MIS CUENTAS EN ESCRITORIO" | desde 1440px; los envoltorios `.tesoreria-fila` y `.tesoreria-col` viven en `index.html` |
 | Separación entre tarjetas de cuenta y rótulos de bloque (DSK.6a D2, DSK.6b D4) | `styles/components/domain.css` | `#lista-tesoreria`, `.tesoreria-lb` | la separación vale en todos los anchos; el rótulo se ve desde 1440 |
 | Schema de la cuenta | `modules/core/state.js` | `@typedef Cuenta`, `@typedef DatosTransferencia` (MC.14) | ~19 |
@@ -53,11 +59,9 @@
 
 **Recursos**: estilos en `styles/components/*.css` (`.cuenta-card`, `.hero-tesoreria`, `.bank-picker__*`, `.distribuir-card`, `.transferir-par`, `.transferir-entrada`); avatares de banco en `infra/bancos.js`; catálogo `BANCOS_CO` en `core/constants.js` (su `clase` decide qué campos muestra el form); iconos en `assets/svg/iconos/simbolos/` vía `scripts/sync-sprite.py`. Sin emojis desde DIS.9.
 
-**Dos alturas de la sección medidas a 390px** (dato de referencia para futuras auditorías): 2.136,9px antes de DIS.9 y 2.260,3px después. El crecimiento es el precio declarado de C3 (la entrada a transferir gana 8px de alto) y C7 (las acciones de cada tarjeta ganan 8px), y no incluye la reordenación de H12, que espera decisión.
-
 **Dependencias y relaciones**: `tesoreria/logic/cuentas.js` es puro (sin `S`, sin DOM). `acciones/cuentas.js` usa `infra/crud.js` (`guardar`/`editar`/`eliminar`) para `S.cuentas` y, cuando hay `cuotaManejo`, sincroniza un `Compromiso` fijo vinculado en `S.compromisos` (`_sincronizarCuotaManejo`, único cruce de dominio permitido aquí, vía `infra/crud.js` no vía import directo de `compromisos/logic.js`). Otros dominios leen `S.cuentas` para acreditar/descontar saldo (`compromisos` D.14, `tesoreria` ingresos NAV.A1, `gastos`, abonos) siempre vía `editar('cuentas', ...)` de `infra/crud.js`, nunca importándose entre sí (ADN 10).
 
-**No existe una vista de "detalle de cuenta" separada**: la tarjeta de `_renderCuentaItem()` en la lista (`#lista-tesoreria`) es el único lugar donde se ve una cuenta fuera del formulario de edición. Los datos opcionales (cuota de manejo, GMF, y desde MC.14 los de transferencia) se comunican como chips (MC.18b; antes hints de una línea con emoji) dentro de esa misma tarjeta, no en una pantalla propia.
+**La hoja de la cuenta** (`htmlDetalleCuenta()`, ADR 135 D4) es el único lugar donde se ve una cuenta fuera del formulario; MCD.1b la vuelve su papel (ADR 210 D6).
 
 **Riesgos**:
 
@@ -80,6 +84,7 @@ Además: rediseño visual ADR 035 completo. Ver "Transferencias" y "Distribució
 
 **Cambios realizados**:
 
+- 2026-12-02 MCD.1a ([ADR 210](../DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D1, D2 y D13): la vista del lienzo en el teléfono; "Solo informativo" se ve bajo 1440 px.
 - 2026-11-19 MC.20c ([ADR 171](../DECISIONS/171-transferir-y-retirar-a-donde-fue-el-dinero.md) D3): las tarjetas con cupo en "Sale de" de Retirar efectivo abren Sacar un avance con el monto (`_irAlAvance`, `abrir-avance` con `data-monto`); cierra MC.20.
 - 2026-11-19 MC.20b ([ADR 171](../DECISIONS/171-transferir-y-retirar-a-donde-fue-el-dinero.md) D2): "Transferir o retirar" en la hoja de registrar (`ui/registrar.js`, `opcionesTransferirORetirar`, picker `transferir`).
 - 2026-11-19 MC.20a ([ADR 171](../DECISIONS/171-transferir-y-retirar-a-donde-fue-el-dinero.md) D3 a D6): "Retirar efectivo" (`renderFormRetiro`, `data-modo="retiro"`, `abrir-retiro`), `Transferencia.comision` en el cálculo, el efecto y deshacer, la cuenta Efectivo creada al guardar (`EFECTIVO_NUEVO`) y "Retiro de ..." en Movimientos (`esRetiro`).
@@ -91,16 +96,7 @@ Además: rediseño visual ADR 035 completo. Ver "Transferencias" y "Distribució
 - 2026-11-13 (**MV2.30 Mis cuentas tanda 2**, [ADR 135](../DECISIONS/135-mis-cuentas-y-me-deben-en-el-telefono.md) D4 y D5): la hoja propia de la cuenta (`htmlDetalleCuenta()`, `cuenta-detalle`) y Transferir con "Sale de", "Entra a", "Cambiar" y el monto en el botón.
 - 2026-11-13 (**MV2.30 Mis cuentas tanda 1**, [ADR 135](../DECISIONS/135-mis-cuentas-y-me-deben-en-el-telefono.md) D1 a D3): la pastilla de cuentas, "Tus cuentas" a la vista, la línea de cada cuenta, "Tu ingreso" con cuándo llega, "Ingreso fijo" y "De una vez", el vacío en tarjeta y "Reparte tus $X".
 
-- 2026-10-30 (**MV2.9**, [ADR 109](../DECISIONS/109-mis-cuentas-en-filas-con-hoja.md)): bajo 1024px cuentas, tarjetas y fuentes son filas de 64px con la hoja de detalle; chips y día de pago van a la hoja.
-- 2026-08-20 (ficha 06, ADR 080): tres envoltorios y los bloques de solo lectura al pie, bajo "Solo información".
-- 2026-07-27 (DIS.9): chip de un dato con truncado (`.chip__label`) y entrada a transferir a lo ancho. Detalle en el changelog de julio.
-- 2026-07-12 (MC.18d): "Fuentes de ingreso" fusiona los 2 sub-headers de ingresos en uno con dos acciones; tarjetas de ingreso con radio y sombra del ADR 033; mascara de saldo por item.
-- 2026-07-12 (MC.18c): el indicador del 4x1000 deja el formato nudge y pasa a tarjeta `.gmf-insight` con tinte tesoreria; cero cambios de calculo.
-- 2026-07-12 (MC.18b, absorbe MC.15b): `_renderCuentaItem()` pasa de `.list-item` a `.cuenta-card` (teja de banco 44px, saldo prominente, chips en vez de emoji); simbolo `i-key` nuevo.
-- 2026-07-12 (MC.18a): hero de la seccion con total, ojo de privacidad, barra de composicion y resumen; `composicionCuentas()` y `resumenCuentas()` nuevas en `logic/cuentas.js`.
-- 2026-07-12 (MC.15c + MC.15d): hint de cuota de manejo visible solo con el toggle sin marcar; reorden de campos del form de ingreso puntual (este form ya cumple el criterio de CAT.4).
-- 2026-07-11 (MC.15a): se omite el subtitulo "banco y tipo" cuando el nombre es el autogenerado, y la categoria del ingreso cuando repite su descripcion.
-- 2026-07-11 (MC.14): datos de transferencia opcionales por cuenta (numero, llave con su tipo, alias) tras un toggle; catalogo `TIPOS_LLAVE` nuevo; sin bump de schema. Primer analisis a fondo de la seccion, ficha nueva.
+- 2026-07-11 a 2026-10-30: MC.14 (primer análisis, ficha nueva), MC.15a a 15d, MC.18a a 18d, DIS.9, ficha 06 (ADR 080) y MV2.9 (ADR 109), resumidos el 2026-12-02 para el techo de la ficha. Detalle en [2026-07](../changelog/2026-07.md), [2026-08](../changelog/2026-08.md) y [2026-10](../changelog/2026-10.md).
 
 ---
 
@@ -108,27 +104,17 @@ Además: rediseño visual ADR 035 completo. Ver "Transferencias" y "Distribució
 
 > Bloque de diseño escrito en la fase de análisis, **antes de codificar**. Las 5 rebanadas (MC.17a a MC.17e) cerraron el 2026-07-12 y MC.17f el 2026-08-12: qué hizo cada una está en "Cambios realizados", al final del bloque.
 
-- **Objetivo**: mover dinero entre dos cuentas propias en un solo paso, con ambas cuentas actualizadas solas y rastro en el historial. Hoy exige editar dos saldos a mano (propenso a error, sin atomicidad, sin registro).
-- **Invariante crítico (lo que no se puede romper)**: una transferencia NO es ingreso ni gasto, es traslado interno. El patrimonio neto (Σ saldos - Σ deudas) no cambia. Por eso NO entra a `S.gastos` (Análisis, Límites de gasto, resumen semanal y monitor de renta no la ven, y así debe ser). En el ledger de Movimientos es un tipo propio con dirección **neutra** (ni `+` verde ni `-` rojo).
-- **Modelo de datos**: colección nueva `S.transferencias` (no se deriva de colecciones existentes: no encaja en gastos ni ingresos puntuales). Precedente idéntico: `ingresosPuntuales` (NAV.A1, v22). Shape `Transferencia`: `{ id, cuentaOrigenId, cuentaDestinoId, monto, fecha (YYYY-MM-DD, default hoy editable), nota?, fechaCreacion }`. Bump `SCHEMA_VERSION` v25→v26 con migración idempotente (`if (!Array.isArray(data.transferencias)) data.transferencias = []`) + el campo en `createInitialState()` (segunda red vía `_applyToS`, que restaura cualquier colección ausente del snapshot).
-- **Apply atómico**: validar ANTES de tocar saldos (ambas cuentas existen y activas, `cuentaOrigenId !== cuentaDestinoId`, monto > 0, saldo origen suficiente o confirmar sobregiro). Luego débito origen + crédito destino vía `editar('cuentas', ...)` ×2; como todo es síncrono en memoria y `save()` es debounced, ambas mutaciones caen en el mismo flush (no hay ventana de inconsistencia persistida). El helper de apply vive en `logic/transferencias.js` (puro sobre datos) y lo invoca la acción.
-- **Automatización por conteo (0/1/2/varias)**: con 0 o 1 cuenta activa no hay entrada; con 2, "De A a B" con botón para invertir; con 3 o más, dos selectores. El destino no excluye el origen: `validarTransferencia()` bloquea origen igual a destino al confirmar (MC.17b).
-- **GMF del retiro (MC.17d)**: con el origen no exento, casilla marcada por defecto; sale `monto + costoGMF`, entra `monto`. Se guarda como `costoGMF` opcional en la Transferencia, **no** como `Gasto` (no ensucia Análisis ni Límites). Salvaguarda dura: `origenSujetoAGMF` en la acción. El ledger lo dice en el subtítulo, sin sumarlo al monto.
-- **Ledger (MC.17c)**: `movimientosDesdeTransferencias()`, una fila por transferencia, dirección `'neutro'`; "Origen → Destino" se resuelve en vivo en `view.js` (`_nombreCuenta()`), no en `logic.js`. `'transferencias'` está en `_SECCIONES_MOVIMIENTOS` y `_SECCIONES_FUENTE`.
-- **Historial = el ledger**: la vista completa `#movimientos` ES el historial de transferencias. No se crea una lista aparte en Mis cuentas (cero duplicación).
-- **Punto de entrada**: dos accesos, ambos cerrados. **MC.17b**: botón "Transferir entre cuentas" en Mis cuentas, bajo la lista de cuentas. **MC.17e**: teja "Transferir" en la hoja "Registrar" (accesible desde cualquier sección), visible solo con 2+ cuentas (patrón 0/1/varias de `registrar.js`), reutiliza la misma acción `abrir-transferencia`.
-- **Forward-compat MC.16 (confirmado por el ADR 051, aceptado el 2026-07-27)**: "pagar la tarjeta" es un abono a deuda, NO una transferencia, y **una tarjeta nunca será una `Cuenta`**, así que no puede ser endpoint de una transferencia ni por accidente. El aviso se cumplió: MC.17 no necesita cambios por MC.16.
+- **Objetivo**: mover dinero entre dos cuentas propias en un paso, con las dos actualizadas y rastro en Movimientos.
+- **Invariante crítico**: una transferencia NO es ingreso ni gasto. El patrimonio neto no cambia; no entra a `S.gastos` (Análisis, Límites, resumen y renta no la ven). En el ledger es dirección **neutra**.
+- **Modelo**: `S.transferencias` (v26), `{ id, cuentaOrigenId, cuentaDestinoId, monto, fecha, nota?, costoGMF?, comision?, fechaCreacion }`. Se valida antes de tocar saldos y los dos `editar('cuentas', ...)` caen en el mismo flush de `save()`.
+- **GMF del retiro**: `costoGMF` en la transferencia, no un `Gasto`; desde GMF.1a sale solo según el régimen de la cuenta (ADR 165 D3).
+- **Historial = el ledger** (`movimientosDesdeTransferencias()`); "Origen → Destino" se resuelve en vivo en `view.js`. Una tarjeta nunca es `Cuenta` (ADR 051): no puede ser extremo de una transferencia.
 
 **MC.17f - Deshacer una transferencia**: `_eliminarTransferencia()` revierte los deltas exactos de `calcularTransferencia()` (el `costoGMF` vuelve completo) y borra el registro. Deshacer = eliminar + revertir, sin editar y sin fila de reversa, como `eliminar-gasto`. Si una cuenta ya no existe, revierte solo la otra.
 
 **Cambios realizados**:
 
-- 2026-08-12 (MC.17f): deshacer transferencia desde el ledger (eliminar + revertir saldos y GMF).
-- 2026-07-12 (MC.17e, cierra MC.17): teja "Transferir" en Registrar, visible solo con 2+ cuentas; reutiliza la accion de MC.17b.
-- 2026-07-12 (MC.17d): GMF del retiro como campo opcional `costoGMF` de la Transferencia (no un Gasto), checkbox marcado por defecto y salvaguarda dura `origenSujetoAGMF`. GMF.1a (2026-11-17, [ADR 165](../DECISIONS/165-el-4x1000-segun-la-cuenta.md) D3) quitó la casilla: el 4x1000 sale solo (mismo banco no paga; la marcada y la de bajo monto, solo sobre su tope).
-- 2026-07-12 (MC.17c): la transferencia entra al ledger de Movimientos como fila unica de direccion neutra; simbolo `i-transferencia` nuevo en el sprite.
-- 2026-07-12 (MC.17b): boton, modal y accion con el patron 0/1/2/varias; `renderSelectorCuenta()` gana el parametro opcional `name`.
-- 2026-07-12 (MC.17a): coleccion `S.transferencias` y su typedef, bump v25 a v26 con migracion idempotente, y las 4 funciones puras de `logic/transferencias.js`.
+- 2026-07-12 a 2026-08-12: MC.17a a MC.17f (colección y lógica pura, botón y modal, ledger, GMF del retiro, teja en Registrar, deshacer). Detalle en [2026-07](../changelog/2026-07.md) y [2026-08](../changelog/2026-08.md).
 
 ---
 
@@ -187,14 +173,4 @@ Además: rediseño visual ADR 035 completo. Ver "Transferencias" y "Distribució
 **Cambios realizados**:
 
 - 2026-11-15 (**HF.1d-2**, ADR 143 D6): Distribuir deja el cobro como `IngresoPuntual` y lo movido como `transferencias`; se deja de escribir `cobrosDistribuidos`.
-- 2026-11-04 (**BUG-036**, 5c97b98): cada Necesidad se paga fechada en el mes que cubre (`pagosDeNecesidadPorMes`); lo del mes siguiente lleva su vencimiento. Ver CHANGELOG.
-- 2026-10-30 (**MV2.19**, [ADR 110](../DECISIONS/110-distribuir-sin-salir-de-donde-estas.md)): bajo 1024px el asistente se abre donde estás, con el pie pegado, la fila "qué se reparte" con la cuenta al empezar, la educación compacta en el paso 1 y la cara final con "Deshacer".
-- 2026-10-17 (**HF.0e**, BUG-025): `estadoDistribucion()` lee la creación del ingreso en hora local.
-- 2026-10-17 (**HF.0i**, BUG-033 y BUG-034): Distribuir propone, acredita y sella solo ocurrencias identificadas; pregunta qué llegó cuando el monto no cuadra. Ver CHANGELOG.
-- 2026-10-17 (**HF.0h**, BUG-032): Distribuir sella las ocurrencias que acredita (`cobrosDistribuidos`) y la hoja de automáticos no las vuelve a ofrecer. Ver CHANGELOG.
-- 2026-10-16 (**HF.0b**, BUG-030): Distribuir deja de acreditar otra vez el cobro que la hoja de créditos automáticos ya acreditó (`montoYaAcreditadoDelCobro`). Ver CHANGELOG.
-- 2026-08-05 (**MC.13e-2g**, cierra el rediseno del asistente y MC.13 completa, [ADR 061](../DECISIONS/061-educacion-antes-de-repartir.md)): bloque educativo delante del reparto y `ctas` repartidos uno por paso (`_ctasDelPaso`). Ver CHANGELOG.
-- 2026-08-02 (**MC.13c-3**, cierra el pendiente del ADR 041 D2): `ultimoVencimientoHasta` en el motor data el ultimo cobro de las seis frecuencias con dia del mes; `ultimoPagoHasta` queda como envoltorio que recibe el ingreso entero y `FRECUENCIAS_CON_DIA` reexporta `FRECUENCIAS_DATABLES` de infra. Un ingreso Bimestral a Anual deja de caer en `'sin-fecha'` y gana su guard de de-duplicacion.
-- 2026-08-01 (**MC.13e-2f-2**, cierra MC.13e-2f): el remanente pide destino explícito (`seccionRemanente`) y "Distribuir" espera la decisión. Ver CHANGELOG.
-- 2026-08-01 (**MC.13e-2c**): nota por fila de deuda en `renderFormDeuda()` y `normalizarCompromiso()`, más `.distribuir__nota`. Ver CHANGELOG.
-- 2026-07-12 a 2026-07-31: 14 hitos de MC.13 y MC.18e resumidos el 2026-11-18 para que la ficha quepa en su techo (MC.13a a 13d, MC.13c-1 a 13c-2, MC.13e-1, 13e-2a, 13e-2b, 13e-2d, 13e-2e, 13e-2f-1, 13f, MC.18e y BUG-014). Detalle en [2026-07](../changelog/2026-07.md).
+- 2026-07-12 a 2026-11-04: MC.13a a 13f, MC.13e-1 a 13e-2g (ADR 061), MC.18e, BUG-014, HF.0b, HF.0e, HF.0h, HF.0i (BUG-025, 030, 032 a 034), MV2.19 (ADR 110) y BUG-036, resumidos para el techo de la ficha. Detalle en el CHANGELOG de cada mes ([2026-07](../changelog/2026-07.md), [2026-08](../changelog/2026-08.md), [2026-10](../changelog/2026-10.md), [2026-11](../changelog/2026-11.md)).

@@ -3912,10 +3912,9 @@ body:not(.light-theme) .cov__fill {
    ADR 135 (rediseño4), tanda 1: Mis cuentas, tu ingreso y "Reparte".
    ════════════════════════════════════════════════════════════ */
 
-/* D1: la pastilla con cuántas cuentas hay vive solo en el teléfono, y la
-   parte del 4x1000 de la línea de la cuenta también (en escritorio lo dice
-   su chip). */
-.hero-tesoreria__cuantas,
+/* D1: la parte del 4x1000 de la línea de la cuenta vive solo en el teléfono
+   (en escritorio lo dice su chip). MCD.1a: las pastillas del total también. */
+.hero-tesoreria__partes,
 .cuenta-card__gmf { display: none; }
 
 /* D2: el monto de un ingreso fijo va en el verde de lo que entra, la nota
@@ -3947,23 +3946,10 @@ body:not(.light-theme) .cov__fill {
   /* D1: dentro de la tarjeta de identidad, la pastilla en vez de la barra. */
   .hero-tesoreria__compo,
   .hero-tesoreria__resumen { display: none; }
-  .hero-tesoreria__cuantas {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--fk-space-1);
-    min-height: 32px;
-    margin: var(--fk-space-3) 0 0;
-    padding: var(--fk-space-1) var(--fk-space-3);
-    border-radius: var(--fk-radius-full);
-    background: var(--fk-hero-capa);
-    font-size: var(--fk-text-sm);
-    color: var(--fk-hero-texto);
-    font-variant-numeric: tabular-nums;
-  }
   .cuenta-card__gmf { display: inline; }
 
   /* "Tus cuentas" a la vista (ADR 075 D4 lo dejaba solo para lectores). */
-  .tesoreria-col--cuentas > .tesoreria-lb {
+  .tesoreria-sec--cuentas > .tesoreria-lb {
     position: static;
     width: auto;
     height: auto;
@@ -9366,4 +9352,413 @@ body:not(.light-theme) .cov__fill {
      tarjeta se queda con la cifra sola (Día a día ya no lo pinta). */
   #compromisos-hero .hero-compromisos__ojo,
   .hero-limites .tarjeta-ojo { display: none; }
+}
+
+/* ════════════════════════════════════════════════════════════
+   MIS CUENTAS Y ME DEBEN EN PAPEL (MCD.1, ADR 210)
+   ════════════════════════════════════════════════════════════ */
+
+/* MCD.1a (D1, D2): lo que solo vive en el teléfono. */
+.tesoreria-sec { display: contents; }
+.tesoreria-sec__s,
+.cuentas-mas,
+.cuentas-vacio,
+.transferir-accion,
+.distribuir-card__ico,
+.distribuir-card__que,
+.distribuir-card__chev,
+.tarjeta-mini,
+.cuenta-card__usaste,
+.cuenta-card__saldo-k,
+.cuenta-card__barra,
+.ingreso-fijo__corto { display: none; }
+
+@media (max-width: 1023px) {
+  /* D1: la cabecera con la frase de la sección y el "+" redondo, y el ojo
+     en su círculo (como la lupa de Gastos). Sin cuentas no van (D2). */
+  #sec-tesoreria > .section__header .section__linea {
+    display: block;
+    grid-column: 2 / -1;
+    grid-row: 2;
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    color: var(--fk-text-secondary);
+  }
+  #sec-tesoreria > .section__header > .section__ojo {
+    background: var(--fk-bg-elevated);
+    color: var(--fk-text-primary);
+  }
+  #sec-tesoreria > .section__header > .btn-primary {
+    display: inline-grid;
+    grid-column: 4;
+    grid-row: 1;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    border-radius: var(--fk-radius-full);
+  }
+  #sec-tesoreria > .section__header > .btn-primary { box-shadow: none; }
+  #sec-tesoreria > .section__header > .btn-primary .btn__texto { display: none; }
+  #sec-tesoreria > .section__header > .btn-primary .icon { --fk-icon-size: 22px; margin: 0; }
+  #sec-tesoreria:has(.cuentas-vacio) > .section__header > :is(.section__ojo, .btn-primary),
+  #sec-tesoreria:has(.cuentas-vacio) .tesoreria-sec--cuentas { display: none; }
+
+  /* D1: el orden de la sección. Las tarjetas suben bajo las cuentas, antes
+     de tu ingreso; "Solo informativo" queda al pie con el 4x1000. Los
+     envoltorios de escritorio ya son `display: contents` aquí. */
+  #sec-tesoreria.active { display: flex; flex-direction: column; }
+  #sec-tesoreria #tesoreria-tarjetas { order: 1; }
+  #sec-tesoreria .tesoreria-col--ingresos > * { order: 2; }
+  #sec-tesoreria .tesoreria-lb--informativo,
+  #sec-tesoreria #tesoreria-gmf { order: 3; }
+
+  /* El total, en el bosque con anillos (como Gastos), con sus dos pastillas. */
+  .hero-tesoreria {
+    --fk-hero-texto-2: var(--fk-resumen-texto-2);
+    padding: 18px 20px 20px; /* sin token: el lienzo */
+    border-radius: 26px; /* sin token: el radio del lienzo */
+    background:
+      radial-gradient(circle at calc(100% - 45px) calc(100% - 25px),
+        transparent 47px, var(--fk-resumen-anillo) 47.5px,
+        var(--fk-resumen-anillo) 65px, transparent 65.5px,
+        transparent 89px, var(--fk-resumen-anillo) 89.5px,
+        var(--fk-resumen-anillo) 115px, transparent 115.5px),
+      var(--fk-resumen);
+    box-shadow: var(--fk-resumen-sombra);
+    margin-block-end: 0; /* el aire lo pone el rótulo de abajo: en la columna flex no se juntan */
+  }
+  .hero-tesoreria__partes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--fk-space-2);
+    margin-top: 14px; /* sin token: el lienzo */
+  }
+  .hero-tesoreria__parte {
+    display: flex;
+    align-items: center;
+    gap: var(--fk-space-2);
+    min-width: 0;
+    margin: 0;
+    padding: 7px 14px 7px 7px; /* sin token: el lienzo */
+    border-radius: var(--fk-radius-full);
+    background: var(--fk-hero-capa);
+  }
+  .hero-tesoreria__parte-ico {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--fk-radius-full);
+    background: var(--fk-hero-capa);
+    color: var(--fk-hero-texto);
+  }
+  .hero-tesoreria__parte-ico .icon { --fk-icon-size: 18px; }
+  .hero-tesoreria__parte-txt { display: flex; flex-direction: column; min-width: 0; }
+  .hero-tesoreria__parte-k { font-size: 0.6875rem; line-height: 1.2; color: var(--fk-hero-texto-2); }
+  .hero-tesoreria__parte-v {
+    font-family: var(--fk-font-display);
+    font-size: 0.9375rem;
+    font-weight: var(--fk-font-extrabold);
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    color: var(--fk-hero-texto);
+  }
+
+  /* Los rótulos de bloque: "Tus cuentas · Suman a tu dinero", "Tus
+     tarjetas · Dinero prestado: no suma", "Tu ingreso". */
+  .tesoreria-sec {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: var(--fk-space-3);
+    row-gap: 2px;
+    margin: var(--fk-space-6) var(--fk-space-1) 10px; /* 10: el lienzo */
+  }
+  .tesoreria-sec > .tesoreria-lb {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    font-family: var(--fk-font-display);
+    font-size: 1.1875rem;
+    font-weight: var(--fk-font-extrabold);
+    letter-spacing: -0.01em;
+    color: var(--fk-text-primary);
+  }
+  .tesoreria-lb__largo { display: none; }
+  .tesoreria-sec__s { display: block; margin: 0; font-size: 0.8125rem; color: var(--fk-text-secondary); }
+  #sec-tesoreria .section__sub-header { margin: var(--fk-space-6) var(--fk-space-1) 10px; }
+  #sec-tesoreria .section__sub-header .section__subtitle {
+    font-family: var(--fk-font-display);
+    font-size: 1.1875rem;
+    font-weight: var(--fk-font-extrabold);
+    letter-spacing: -0.01em;
+  }
+  /* "Solo informativo" se ve (ADR 080 D1): `.tesoreria-lb`, más abajo en
+     domain.css, lo dejaba oculto bajo 1440 px. */
+  #sec-tesoreria .tesoreria-lb--informativo {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    margin: var(--fk-space-6) var(--fk-space-1) 10px;
+    font-size: 0.9375rem;
+    font-weight: var(--fk-font-bold);
+    color: var(--fk-text-secondary);
+  }
+
+  /* D13: la línea de cada cuenta baja de renglón antes que cortarse. */
+  .cuenta-card.list-item--detalle .cuenta-card__nombre,
+  .cuenta-card.list-item--detalle .cuenta-card__tipo {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+  }
+  .cuenta-card.list-item--detalle .cuenta-card__tipo { line-height: 1.35; text-wrap: pretty; }
+  /* Si el nombre y la cifra no caben lado a lado (320 px, letra al 130 %),
+     la cifra baja a su renglón, a la derecha. */
+  .cuenta-card.list-item--detalle > .cuenta-card__top { flex-wrap: wrap; row-gap: 2px; }
+  .cuenta-card.list-item--detalle .cuenta-card__info { flex: 1 1 8.5rem; }
+  .cuenta-card.list-item--detalle .cuenta-card__saldo { margin-left: auto; }
+  .agregar-cuenta__teja { background: var(--fk-dom-tesoreria-bg); color: var(--fk-dom-tesoreria-text); }
+
+  /* La lista cierra con "+ Agregar cuenta", dentro de la misma tarjeta. */
+  #lista-tesoreria:has(.cuentas-mas) .cuenta-card.list-item--detalle:nth-last-child(1 of .cuenta-card) {
+    border-bottom-width: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  #lista-tesoreria .cuentas-mas {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--fk-space-2);
+    width: 100%;
+    min-height: 56px;
+    border: 1px solid var(--fk-border-subtle);
+    border-radius: 0 0 var(--fk-radius-lg) var(--fk-radius-lg);
+    background: var(--fk-bg-surface);
+    color: var(--fk-text-accent);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: var(--fk-font-semibold);
+    cursor: pointer;
+  }
+  #lista-tesoreria .cuentas-mas .icon { --fk-icon-size: 20px; }
+
+  /* D2: sin cuentas, el vacío con los tipos de "Agregar". */
+  #lista-tesoreria > .empty-state { display: none; }
+  .cuentas-vacio { display: flex; flex-direction: column; gap: 6px; padding: var(--fk-space-2) var(--fk-space-1) 0; }
+  .cuentas-vacio__t {
+    margin: 0;
+    font-family: var(--fk-font-display);
+    font-size: 1.3125rem;
+    font-weight: var(--fk-font-extrabold);
+    line-height: 1.25;
+    color: var(--fk-text-primary);
+  }
+  .cuentas-vacio__s { margin: 0; font-size: var(--fk-text-sm); line-height: 1.45; color: var(--fk-text-secondary); }
+  .cuentas-vacio .agregar-cuenta__grupo { display: flex; flex-direction: column; gap: var(--fk-space-2); margin-top: var(--fk-space-4); }
+  .cuentas-vacio .agregar-cuenta__grupo-t {
+    margin: 0 var(--fk-space-1);
+    font-size: 0.8125rem;
+    font-weight: var(--fk-font-bold);
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--fk-text-secondary);
+  }
+  .cuentas-vacio .agregar-cuenta__lista { display: flex; flex-direction: column; gap: var(--fk-space-2); margin: 0; padding: 0; list-style: none; border: 0; background: none; overflow: visible; }
+  .cuentas-vacio .agregar-cuenta__lista > li + li { border-top: 0; }
+  .cuentas-vacio .agregar-cuenta__tipo {
+    border: 1px solid var(--fk-border-subtle);
+    border-radius: 18px;
+    background: var(--fk-bg-surface);
+  }
+  .agregar-cuenta__nota-tipo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fk-space-1);
+    margin-top: 6px;
+    font-size: 0.75rem;
+    font-weight: var(--fk-font-semibold);
+    color: var(--fk-text-muted);
+  }
+  .agregar-cuenta__teja--efectivo { background: var(--fk-success-bg); color: var(--fk-success-text); }
+
+  /* D1: "Transferir o retirar", una fila con su teja azul. */
+  #tesoreria-transferir .transferir-entradas { display: none; }
+  .transferir-accion {
+    display: flex;
+    align-items: center;
+    gap: var(--fk-space-3);
+    width: 100%;
+    min-height: 56px;
+    margin-top: 10px; /* sin token: el lienzo */
+    padding: 10px var(--fk-space-4);
+    border: 1px solid var(--fk-border-subtle);
+    border-radius: var(--fk-radius-lg);
+    background: var(--fk-bg-surface);
+    color: var(--fk-text-primary);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: var(--fk-font-semibold);
+    text-align: start;
+    cursor: pointer;
+  }
+  .transferir-accion__ico {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--fk-radius-full);
+    background: var(--fk-dom-tesoreria-bg);
+    color: var(--fk-dom-tesoreria-text);
+  }
+  .transferir-accion__t { flex: 1; min-width: 0; line-height: 1.3; }
+  .transferir-accion__s {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: var(--fk-font-regular);
+    color: var(--fk-text-secondary);
+  }
+  .transferir-accion__chev { flex: none; color: var(--fk-text-muted); }
+
+  /* D1: "Reparte tus $X": la tarjeta se compacta en una fila con su teja
+     verde; el botón de siempre la cubre entera (un solo control). */
+  #ingresos-distribucion { margin-top: 10px; } /* sin token: el lienzo */
+  .distribuir-card--compacta {
+    position: relative;
+    min-height: 56px;
+    padding: 10px var(--fk-space-4);
+    border: 1px solid var(--fk-border-subtle);
+    border-radius: var(--fk-radius-lg);
+    background: var(--fk-bg-surface);
+  }
+  .distribuir-card--compacta > :not(.distribuir-card__top, .distribuir-card__cta),
+  .distribuir-card--compacta .distribuir-card__tino,
+  .distribuir-card--compacta .distribuir-card__sub,
+  .distribuir-card--compacta .distribuir__hecho { display: none; }
+  .distribuir-card--compacta .distribuir-card__top { display: flex; align-items: center; gap: var(--fk-space-3); }
+  .distribuir-card--compacta .distribuir-card__ico {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--fk-radius-full);
+    background: var(--fk-success-bg);
+    color: var(--fk-success-text);
+  }
+  .distribuir-card--compacta .distribuir-card__body { flex: 1; min-width: 0; }
+  .distribuir-card--compacta .distribuir-card__title {
+    margin: 0;
+    font-family: var(--fk-font-sans);
+    font-size: 0.9375rem;
+    font-weight: var(--fk-font-semibold);
+    line-height: 1.3;
+  }
+  .distribuir-card--compacta .distribuir-card__que {
+    display: block;
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    color: var(--fk-text-secondary);
+  }
+  .distribuir-card--compacta .distribuir-card__chev { display: block; flex: none; color: var(--fk-text-muted); }
+  .distribuir-card--con-boton .distribuir-card__cta {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    border-radius: inherit;
+    opacity: 0;
+  }
+  .distribuir-card--con-boton:has(.distribuir-card__cta:focus-visible) {
+    outline: 2px solid var(--fk-border-focus);
+    outline-offset: 2px;
+  }
+
+  /* D1: "Tus tarjetas": la tarjeta dibujada con su logo, cuánto usaste, lo
+     disponible y la barra de lo usado. */
+  .cuenta-card--tarjeta.list-item--detalle > .cuenta-card__top { flex-wrap: wrap; row-gap: 0; }
+  .cuenta-card--tarjeta .cuenta-card__icon,
+  .cuenta-card--tarjeta .cuenta-card__cupo { display: none; }
+  .cuenta-card--tarjeta .cuenta-card__usaste,
+  .cuenta-card--tarjeta .cuenta-card__saldo-k { display: block; }
+  .cuenta-card--tarjeta .cuenta-card__saldo { text-align: end; }
+  .cuenta-card__saldo-k {
+    font-family: var(--fk-font-sans);
+    font-size: 0.75rem;
+    font-weight: var(--fk-font-regular);
+    color: var(--fk-text-muted);
+  }
+  .tarjeta-mini {
+    position: relative;
+    display: block;
+    flex: none;
+    width: 44px;
+    height: 30px;
+    margin-block: 7px;
+    border-radius: 6px;
+    background: var(--fk-tarjeta-dibujo);
+    box-shadow: var(--fk-shadow-sm);
+  }
+  /* El chip dorado y la raya de la tarjeta dibujada (sin token: el dibujo). */
+  .tarjeta-mini::before { content: ""; position: absolute; left: 6px; top: 8px; width: 9px; height: 7px; border-radius: 2px; background: #d9b55a; }
+  .tarjeta-mini::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: 6px; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, 0.4); }
+  .tarjeta-mini__logo { position: absolute; right: -6px; bottom: -7px; display: flex; }
+  .tarjeta-mini__logo > * {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    font-size: 9px;
+    box-shadow: 0 0 0 2px var(--fk-bg-surface);
+  }
+  .cuenta-card__barra {
+    display: block;
+    flex-basis: 100%;
+    height: 6px;
+    margin: 6px 0 2px calc(44px + var(--fk-space-3));
+    border-radius: var(--fk-radius-full);
+    background: var(--fk-border-default);
+    overflow: hidden;
+  }
+  .cuenta-card__barra-uso { display: block; height: 100%; border-radius: inherit; background: var(--fk-dom-compromisos); }
+
+  /* D13: "Ingreso fijo" y "De una vez" se apilan si no caben lado a lado. */
+  #ingresos-altas { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+
+  /* Tu ingreso: la línea corta con la cuenta y el monto en la tinta. */
+  #lista-ingresos .ingreso-fijo__cuando { display: none; }
+  #lista-ingresos .ingreso-fijo__corto { display: inline; }
+  #lista-ingresos .ingreso-fijo__monto { color: var(--fk-text-primary); }
+
+  /* Solo informativo: la tarjeta del 4x1000, blanca con su teja azul. */
+  #tesoreria-gmf .gmf-insight {
+    align-items: center;
+    margin-top: 0;
+    padding: 14px var(--fk-space-4);
+    border: 1px solid var(--fk-border-subtle);
+    background: var(--fk-bg-surface);
+  }
+  #tesoreria-gmf .gmf-insight__icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--fk-radius-full);
+    background: var(--fk-dom-tesoreria-bg);
+    color: var(--fk-dom-tesoreria-text);
+  }
 }

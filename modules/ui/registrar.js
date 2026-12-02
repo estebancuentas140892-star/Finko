@@ -320,5 +320,8 @@ function _abrirHoja() {
 export function initRegistrar() {
   registrarAccion('registrar-abrir-hoja', _abrirHoja);
   registrarAccion('registrar-elegir-destino', (el) => _abrirPicker(el.dataset.picker));
+  // MCD.1a (ADR 210 D1): "Transferir o retirar" de Mis cuentas abre la hoja
+  // ya en "¿A dónde fue el dinero?".
+  registrarAccion('registrar-transferir', () => { _abrirHoja(); _abrirPicker('transferir'); });
   registrarAccion('registrar-volver', _volverARaiz);
 }

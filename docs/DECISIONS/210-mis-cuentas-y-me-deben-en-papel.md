@@ -1,6 +1,6 @@
 # ADR 210 - Mis cuentas y Me deben en papel
 
-**Estado:** Aceptada (2026-12-02). Se aplica por rebanadas: MCD.1a (D1, D2 y D13 en la vista), MCD.1b (D6), MCD.1c (D3 a D5), MCD.1d (D3, lo opcional), MCD.1e (D7), MCD.1f (D8 y D9), MCD.1g (D10), MCD.1h (D11) y MCD.1i (D12).
+**Estado:** Aceptada (2026-12-02). Se aplica por rebanadas: MCD.1a (D1, D2 y D13 en la vista; aplicada el 2026-12-02), MCD.1b (D6), MCD.1c (D3 a D5), MCD.1d (D3, lo opcional), MCD.1e (D7), MCD.1f (D8 y D9), MCD.1g (D10), MCD.1h (D11) y MCD.1i (D12).
 **Fecha:** 2026-12-02
 **Autores:** el pedido de Esteban ("vamos a aplicar los cambios sugeridos en este enlace"), con el lienzo de Claude Design "Finko · Mis cuentas y Me deben" (`https://claude.ai/artifact/GaW72MnS1eq6ejhw1Y5wgC`, fuera del repo; páginas "Mis cuentas", "Me deben" y "Pruebas de ancho"); Claude Opus 5.5 (implementación)
 **Relación:** **Extiende** el [ADR 209](209-un-papel-para-cada-operacion.md) (un papel para cada operación) a Mis cuentas y Me deben, y el [ADR 208](208-papel-y-teclado.md) (papel y teclado) a sus formularios. En el teléfono **revisa** el [ADR 135](135-mis-cuentas-y-me-deben-en-el-telefono.md) D1 a D8 (la vista de las dos secciones, la hoja de la cuenta y la del préstamo), el [ADR 080](080-mis-cuentas-un-primario-y-lo-informativo-al-pie.md) D5 (las tarjetas suben de "Solo informativo" a su bloque, D1) y el [ADR 109](109-mis-cuentas-en-filas-con-hoja.md) (la hoja de detalle pasa a ser el papel, D6). No cambian el modelo, los `validar*` ni los `normalizar*`, la regla del [ADR 051](051-tarjeta-de-credito-producto-integrado.md) (la tarjeta es una deuda, no una cuenta: vive en `compromisos`), el orden por urgencia del [ADR 088](088-me-deben-urgencia-de-cobro-y-direccion-con-forma.md) ni borrar un préstamo, que ya revierte sus cuentas (HF.1d-1, [ADR 143](143-todo-cambio-de-saldo-deja-registro.md) D4). Escritorio (desde 1024 px) no cambia: sin migración.
@@ -94,3 +94,15 @@ De 320 a 430 px y con el texto del sistema al 100, 115 y 130 %: las líneas baja
 ## Ajustes al aplicar
 
 Se escriben con cada rebanada.
+
+**MCD.1a (la vista de Mis cuentas):**
+
+- **Revisa también el [ADR 157](157-gastos-encabezados-sin-registro-y-lista-del-mes.md) D2 en esta sección**: la frase bajo el título y el "+" vuelven a la cabecera del teléfono, como dibuja el lienzo. Las demás secciones siguen sin ellos.
+- **El orden lo pone el CSS.** La sección se vuelve una columna flexible y las tarjetas suben con `order`, bajo "Transferir o retirar" y antes de tu ingreso; el marcado y escritorio no cambian. De paso se ve "Solo informativo", que `.tesoreria-lb` dejaba oculto bajo 1440 px desde el ADR 080.
+- **"Transferir o retirar" abre la hoja de registrar ya en "¿A dónde fue el dinero?"** (acción `registrar-transferir` en `ui/registrar.js`): es el mismo elegir de MC.20b, con una cuenta tuya, el cajero, un pago o un préstamo. Escritorio sigue con sus dos botones.
+- **Lo que el lienzo no dibuja se queda**: "Ingreso fijo" y "De una vez" bajo tu ingreso (se apilan si no caben), y el banner de propósito de la sección vacía. Borrarlos quitaba funciones.
+- **La línea del ingreso** en la fila dice cuándo llega y a qué cuenta (`lineaLlegaIngreso`); la hoja de la fila sigue con cuántos días faltan (`cuandoLlegaIngreso`), porque la parte corta no viaja a ella (`data-solo-fila`). El monto va en la tinta, como el lienzo.
+- **"Reparte tus $X" es la misma tarjeta, compactada** en una fila con "Lo que toca pagar y apartar con él": su botón de siempre la cubre entera, así hay un solo control con la acción (una fila aparte duplicaba `toggle-distribuir-ingreso` y en escritorio se tocaba la oculta). Ya repartido, la fila lo dice sin botón; con la pregunta de si llegó el ingreso (MC.13f), la tarjeta sigue entera.
+- **El 4x1000 nombra la cuenta** ("desde Davivienda", "desde Davivienda y Nequi"; con tres o más, cuántas) con `cuentasConGastoGMF`, y sale la frase de la nómina y la AFC, que la marcada ya resuelve (ADR 165). Es el único texto que cambia también en escritorio.
+- **Un nombre igual al banco** ("Bancolombia") se trata como el del banco: la línea dice "Ahorros · exenta del 4x1000" y no repite el banco ni se corta. A 320 px con la letra al 130 % la cifra baja a su renglón, a la derecha.
+- **La tarjeta en la lista** es la dibujada del alta (GAS.8e) con su logo en la esquina, "Usaste $1.250.000 de $4.000.000", lo disponible y la barra en frambuesa; su fila sigue abriendo la hoja de la tarjeta hasta MCD.1e.

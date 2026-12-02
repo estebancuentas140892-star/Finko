@@ -26,6 +26,9 @@ import {
   detectarNudgeGMF,
   tarjetasCredito,
   textoLlave,
+  cuentasConGastoGMF,
+  repartoBancosEfectivo,
+  nombreCortoCuenta,
 } from '../logic/cuentas.js';
 import { montosOcultos } from '../../../infra/privacidad.js';
 import { guardadoEnCuenta } from '../../../infra/guardado-en.js';
@@ -96,10 +99,22 @@ export function renderHeroTesoreria() {
     ? `<p class="hero-tesoreria__resumen">${_esc(resumen)}</p>`
     : '';
 
-  // ADR 135 D1: en el teléfono la composición cede su lugar a una pastilla
-  // con cuántas cuentas hay; desde 1024px sigue la barra (CSS).
-  const cuantasHtml = sinCuentas ? '' : `
-      <p class="hero-tesoreria__cuantas">${icon('cuentas', 'icon icon--sm')}<span>${activas.length} ${activas.length === 1 ? 'cuenta activa' : 'cuentas activas'}</span></p>`;
+  // MCD.1a (ADR 210 D1): en el teléfono la composición cede su lugar a dos
+  // pastillas, cuánto es de bancos y billeteras y cuánto efectivo (sin uno de
+  // los dos, una sola); desde 1024px sigue la barra (CSS).
+  const reparto = sinCuentas ? null : repartoBancosEfectivo(S.cuentas);
+  const parte = (svg, rotulo, total) => `
+        <p class="hero-tesoreria__parte">
+          <span class="hero-tesoreria__parte-ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#${svg}"/></svg></span>
+          <span class="hero-tesoreria__parte-txt"><span class="hero-tesoreria__parte-k">${rotulo}</span><span class="hero-tesoreria__parte-v">${oculto ? SALDO_MASCARA_CUENTA : f(total)}</span></span>
+        </p>`;
+  const partes = reparto ? [
+    reparto.bancos.cuentas.length > 0 && parte('i-cuentas', 'Bancos y billeteras', reparto.bancos.total),
+    reparto.efectivo.cuentas.length > 0 && parte('c-billete', 'Efectivo', reparto.efectivo.total),
+  ].filter(Boolean) : [];
+  const cuantasHtml = partes.length === 0 ? '' : `
+      <div class="hero-tesoreria__partes">${partes.join('')}
+      </div>`;
 
   el.innerHTML = `
     <div class="hero-tesoreria">
@@ -135,9 +150,12 @@ export function renderListaCuentas() {
 
   const cuentas = cuentasActivas(S.cuentas);
   const oculto  = montosOcultos('tesoreria');
+  // MCD.1a (ADR 210 D1): en el teléfono la lista cierra con "+ Agregar
+  // cuenta"; en escritorio no se ve (el primario vive en la barra de arriba).
   el.innerHTML = cuentas.length === 0
     ? _renderEmptyState()
-    : cuentas.map(c => _renderCuentaItem(c, oculto)).join('');
+    : cuentas.map(c => _renderCuentaItem(c, oculto)).join('') + `
+    <button type="button" class="cuentas-mas" data-action="nueva-cuenta">${icon('plus')}Agregar cuenta</button>`;
 }
 
 /**
@@ -182,8 +200,9 @@ function _renderCuentaItem(cuenta, oculto) {
   // algún día se habilita ese campo (ver sus tests): ahí el nombre completo
   // se conserva y el subtítulo vuelve a ser "banco · tipo" (informa a qué
   // cuenta real corresponde el nombre elegido).
-  const combinado = banco === tipo ? banco : `${banco} ${tipo}`;
-  const esAutoNombre = (cuenta.nombre ?? '').trim().toLowerCase() === combinado.trim().toLowerCase();
+  // MCD.1a (ADR 210 D13): un nombre igual al banco ("Bancolombia") también es
+  // el del banco: la línea dice qué es, sin repetirlo ni cortarse.
+  const esAutoNombre = nombreCortoCuenta(cuenta).trim().toLowerCase() === String(banco ?? '').trim().toLowerCase();
   const nombre    = _esc(esAutoNombre ? banco : cuenta.nombre);
   // ADR 135 D1: con nombre propio, qué es y de qué banco ("Ahorros ·
   // Bancolombia"), en ese orden.
@@ -224,7 +243,8 @@ function _renderCuentaItem(cuenta, oculto) {
   // MC-DIS.9 C11: sin subtítulo (clase efectivo) el párrafo no se emite.
   // ADR 135 D1: en el teléfono los chips se callan y el 4x1000 viaja en la
   // línea; desde 1024px lo dice su chip y esta parte se oculta (CSS).
-  const gmfHtml = regimen.tipo === 'sujeta' ? '<span class="cuenta-card__gmf" data-solo-fila> · aplica 4x1000</span>'
+  // MCD.1a (ADR 210 D1): "paga 4x1000", como lo dice el lienzo.
+  const gmfHtml = regimen.tipo === 'sujeta' ? '<span class="cuenta-card__gmf" data-solo-fila> · paga 4x1000</span>'
     : regimen.tipo === 'exenta' && !esBajoMonto(cuenta) ? '<span class="cuenta-card__gmf" data-solo-fila> · exenta del 4x1000</span>' : '';
   const subtituloHtml = subtitulo
     ? `<p class="cuenta-card__tipo">${_esc(subtitulo)}${gmfHtml}</p>`
@@ -478,8 +498,18 @@ export function htmlFilaLlave({ tipo = 'Celular', valor = '' } = {}) {
         </div>`;
 }
 
+/**
+ * El vacío (R51). MCD.1a (ADR 210 D2): en el teléfono, "Agrega tu primera
+ * cuenta" con los tipos de "Agregar" en la misma pantalla, así el primer toque
+ * ya elige qué agregar; en escritorio, el vacío de siempre.
+ */
 function _renderEmptyState() {
   return `
+    <div class="cuentas-vacio">
+      <h2 class="cuentas-vacio__t">Agrega tu primera cuenta</h2>
+      <p class="cuentas-vacio__s">Empieza por la que más usas, como la de tu sueldo.</p>
+      ${_htmlTiposAgregar({ prefijo: 'cuentas-vacio' })}
+    </div>
     <div class="empty-state">
       <div class="empty-state__icon">${emptyArt('cuentas')}</div>
       <p class="empty-state__title">Agrega tu primera cuenta</p>
@@ -512,9 +542,16 @@ export function renderTarjetasTC() {
 
   const oculto = montosOcultos('tesoreria');
 
+  // MCD.1a (ADR 210 D1): en el teléfono el bloque sube bajo las cuentas, con
+  // "Dinero prestado: no suma" al lado del rótulo (CSS ordena la sección).
   el.innerHTML = `
-    <h2 class="tesoreria-lb">Tus tarjetas de crédito</h2>
+    <div class="tesoreria-sec">
+      <h2 class="tesoreria-lb">Tus tarjetas<span class="tesoreria-lb__largo"> de crédito</span></h2>
+      <p class="tesoreria-sec__s">Dinero prestado: no suma</p>
+    </div>
     ${tarjetas.map(t => _renderTarjetaTC(t, oculto)).join('')}`;
+  // Cero style="" en el HTML generado: el ancho de lo usado va por JS.
+  el.querySelectorAll('.cuenta-card__barra-uso[data-pct]').forEach(b => { b.style.width = `${b.dataset.pct}%`; });
 }
 
 /**
@@ -539,6 +576,8 @@ function _renderTarjetaTC(tarjeta, oculto) {
 
   const disponibleTxt = oculto ? SALDO_MASCARA_CUENTA : f(disponible);
   const usadoTxt       = oculto ? SALDO_MASCARA_CUENTA : f(usado);
+  const pctUsado       = cupoTotal > 0 ? Math.min(100, Math.round((usado / cupoTotal) * 100)) : 0;
+  const logo           = marca ? tejaMarca(marca) : _bankAvatarHtml('otro');
 
   // ADR 109: misma fila con hoja que las cuentas; lo usado viaja como nota.
   return `
@@ -546,12 +585,14 @@ function _renderTarjetaTC(tarjeta, oculto) {
       <button class="list-item__detalle" type="button" data-action="compromiso-detalle" data-id="${_esc(tarjeta.id)}"
               aria-label="Ver detalle: ${nombre}, disponible ${disponibleTxt}"></button>
       <div class="cuenta-card__top">
-        <div class="cuenta-card__icon" aria-hidden="true">${marca ? tejaMarca(marca) : _bankAvatarHtml('otro')}</div>
+        <div class="cuenta-card__icon" aria-hidden="true">${logo}</div>
+        <span class="tarjeta-mini" aria-hidden="true"><span class="tarjeta-mini__logo">${logo}</span></span>
         <div class="cuenta-card__info">
           <p class="cuenta-card__nombre">${nombre}</p>
-          <p class="cuenta-card__tipo">Cupo ${f(cupoTotal)}</p>
+          <p class="cuenta-card__tipo"><span class="cuenta-card__cupo">Cupo ${f(cupoTotal)}</span><span class="cuenta-card__usaste" data-solo-fila>Usaste ${usadoTxt} de ${oculto ? SALDO_MASCARA_CUENTA : f(cupoTotal)}</span></p>
         </div>
-        <span class="cuenta-card__saldo" aria-label="Disponible ${disponibleTxt}">${disponibleTxt}</span>
+        <span class="cuenta-card__saldo" aria-label="Disponible ${disponibleTxt}">${disponibleTxt}<span class="cuenta-card__saldo-k" data-solo-fila>disponible</span></span>
+        <span class="cuenta-card__barra" aria-hidden="true"><span class="cuenta-card__barra-uso" data-pct="${pctUsado}"></span></span>
       </div>
       <div class="cuenta-card__bottom">
         <div class="cuenta-card__chips">
@@ -776,7 +817,7 @@ export function renderGMFIndicador() {
   const gmfData = calcularCostoGMF(S.gastos, S.cuentas, anio, mes);
   const nudge   = detectarNudgeGMF(gmfData);
 
-  el.innerHTML = nudge ? _renderGMFInsight(nudge) : '';
+  el.innerHTML = nudge ? _renderGMFInsight({ ...nudge, cuentasIds: cuentasConGastoGMF(S.gastos, S.cuentas, anio, mes) }) : '';
 }
 
 /**
@@ -818,7 +859,16 @@ function _renderPreguntaMarcada() {
  * @returns {string}
  */
 function _renderGMFInsight(nudge) {
-  const n = nudge.cantidadCuentasGMF === 1 ? '1 cuenta' : `${nudge.cantidadCuentasGMF} cuentas`;
+  // MCD.1a (ADR 210 D1): de qué cuenta salieron, por su nombre ("desde
+  // Davivienda", "desde Davivienda y Nequi"); con tres o más, cuántas. La
+  // frase de la nómina y la AFC se va: la marcada ya lo resuelve (ADR 165).
+  const nombres = (nudge.cuentasIds ?? [])
+    .map(id => (S.cuentas ?? []).find(c => c.id === id))
+    .filter(Boolean)
+    .map(c => nombreCortoCuenta(c));
+  const desde = nombres.length === 1 ? nombres[0]
+    : nombres.length === 2 ? `${nombres[0]} y ${nombres[1]}`
+    : `${nudge.cantidadCuentasGMF} cuentas`;
   return `
     <div class="gmf-insight">
       <span class="gmf-insight__icon" aria-hidden="true">
@@ -826,7 +876,7 @@ function _renderGMFInsight(nudge) {
       </span>
       <div class="gmf-insight__body">
         <p class="gmf-insight__title">4x1000 estimado este mes: ${f(nudge.costoGMF)}</p>
-        <p class="gmf-insight__desc">Calculado desde ${f(nudge.gastosGravados)} en gastos registrados desde ${_esc(n)} con GMF. Las cuentas de nómina y AFC están exentas: consulta con tu banco si aplica.</p>
+        <p class="gmf-insight__desc">Por ${f(nudge.gastosGravados)} en gastos desde ${_esc(desde)}.</p>
       </div>
     </div>`;
 }
@@ -850,11 +900,51 @@ function _bankAvatarHtml(bancoId, icono = null) {
 
 /** Los tipos del primer paso, en dos grupos. */
 const _TIPOS_AGREGAR = {
-  efectivo:  { titulo: 'Efectivo', sub: 'Billetes y monedas que llevas contigo', icono: 'c-billete', grupo: 'tuyo' },
+  efectivo:  { titulo: 'Efectivo', sub: 'Billetes y monedas que llevas contigo', nota: 'Solo te preguntamos cuánto tienes', icono: 'c-billete', grupo: 'tuyo' },
   ahorros:   { titulo: 'Cuenta de ahorros', sub: 'En un banco o en una billetera como Nequi', icono: 'i-ahorro', grupo: 'tuyo' },
   corriente: { titulo: 'Cuenta corriente', sub: 'Para pagos frecuentes; suele tener chequera', icono: 'i-cuentas', grupo: 'tuyo' },
-  tarjeta:   { titulo: 'Tarjeta de crédito', sub: 'Compras con un cupo que pagas después. También aparece en Deudas.', grupo: 'prestado' },
+  tarjeta:   { titulo: 'Tarjeta de crédito', sub: 'Un cupo que usas y pagas después', nota: 'También aparece en Deudas', notaIcono: 'deudas', grupo: 'prestado' },
 };
+
+/**
+ * Los tipos de "¿Qué quieres agregar?" en sus dos grupos (ADR 182 D8). MCD.1a
+ * (ADR 210 D3): cada uno con su nota ("Solo te preguntamos cuánto tienes",
+ * "También aparece en Deudas"). Los usan la hoja "Agregar" y el vacío de la
+ * sección; `subtitulos` pone la frase de cada grupo (la hoja).
+ *
+ * @param {{ subtitulos?: boolean }} [opciones]
+ * @returns {string}
+ */
+function _htmlTiposAgregar({ subtitulos = false, prefijo = 'agregar' } = {}) {
+  const fila = (clave) => {
+    const x = _TIPOS_AGREGAR[clave];
+    const teja = clave === 'tarjeta' ? _tarjetaDibujada('')
+      : `<span class="agregar-cuenta__teja${clave === 'efectivo' ? ' agregar-cuenta__teja--efectivo' : ''}" aria-hidden="true"><svg class="icon"><use href="#${x.icono}"/></svg></span>`;
+    const nota = x.nota ? `<span class="agregar-cuenta__nota-tipo">${x.notaIcono ? icon(x.notaIcono, 'icon icon--sm') : ''}${x.nota}</span>` : '';
+    return `
+          <li>
+            <button type="button" class="agregar-cuenta__tipo${clave === 'tarjeta' ? ' agregar-cuenta__tipo--prestado' : ''}" data-action="cuenta-agregar-tipo" data-tipo="${clave}">
+              ${teja}
+              <span class="agregar-cuenta__textos">
+                <span class="agregar-cuenta__titulo">${x.titulo}</span>
+                <span class="agregar-cuenta__sub">${x.sub}</span>${nota}
+              </span>
+              ${icon('chevron-right')}
+            </button>
+          </li>`;
+  };
+  return `
+      <section class="agregar-cuenta__grupo" aria-labelledby="${prefijo}-tuyo">
+        <p class="agregar-cuenta__grupo-t" id="${prefijo}-tuyo">Dinero tuyo</p>${subtitulos ? `
+        <p class="agregar-cuenta__grupo-s">Lo que tienes guardado o a la mano.</p>` : ''}
+        <ul class="agregar-cuenta__lista">${['efectivo', 'ahorros', 'corriente'].map(fila).join('')}</ul>
+      </section>
+      <section class="agregar-cuenta__grupo" aria-labelledby="${prefijo}-prestado">
+        <p class="agregar-cuenta__grupo-t" id="${prefijo}-prestado">Dinero prestado</p>${subtitulos ? `
+        <p class="agregar-cuenta__grupo-s">El banco te presta y tú le pagas después.</p>` : ''}
+        <ul class="agregar-cuenta__lista agregar-cuenta__lista--sola">${fila('tarjeta')}</ul>
+      </section>`;
+}
 
 /** Nombres cortos para la grilla de entidades. */
 const _NOMBRE_CORTO = { 'BBVA Colombia': 'BBVA', 'Banco AV Villas': 'AV Villas' };
@@ -907,39 +997,13 @@ export function htmlAgregarCuenta({ tipo = '', banco = '', escribir = false } = 
       </div>`;
 
   if (!t) {
-    const fila = (clave) => {
-      const x = _TIPOS_AGREGAR[clave];
-      const teja = clave === 'tarjeta' ? _tarjetaDibujada('')
-        : `<span class="agregar-cuenta__teja" aria-hidden="true"><svg class="icon"><use href="#${x.icono}"/></svg></span>`;
-      return `
-          <li>
-            <button type="button" class="agregar-cuenta__tipo${clave === 'tarjeta' ? ' agregar-cuenta__tipo--prestado' : ''}" data-action="cuenta-agregar-tipo" data-tipo="${clave}">
-              ${teja}
-              <span class="agregar-cuenta__textos">
-                <span class="agregar-cuenta__titulo">${x.titulo}</span>
-                <span class="agregar-cuenta__sub">${x.sub}</span>
-              </span>
-              ${icon('chevron-right')}
-            </button>
-          </li>`;
-    };
     const primera = !(S.cuentas ?? []).some(c => c.activa !== false);
     const tino = primera ? `
       <p class="agregar-cuenta__primera">${htmlTinoSol('saluda', { tamano: 48, clase: 'agregar-cuenta__tino' })}<span>¿Es tu primera cuenta? Empieza por la que usas más, como la de tu sueldo.</span></p>` : '';
     return `
     <div class="agregar-cuenta" data-paso="1">
       ${cabeza(1)}
-      <h3 class="limite-pasos__pregunta">¿Qué quieres agregar?</h3>
-      <section class="agregar-cuenta__grupo" aria-labelledby="agregar-tuyo">
-        <p class="agregar-cuenta__grupo-t" id="agregar-tuyo">Dinero tuyo</p>
-        <p class="agregar-cuenta__grupo-s">Lo que tienes guardado o a la mano.</p>
-        <ul class="agregar-cuenta__lista">${['efectivo', 'ahorros', 'corriente'].map(fila).join('')}</ul>
-      </section>
-      <section class="agregar-cuenta__grupo" aria-labelledby="agregar-prestado">
-        <p class="agregar-cuenta__grupo-t" id="agregar-prestado">Dinero prestado</p>
-        <p class="agregar-cuenta__grupo-s">El banco te presta y tú le pagas después.</p>
-        <ul class="agregar-cuenta__lista agregar-cuenta__lista--sola">${fila('tarjeta')}</ul>
-      </section>${tino}
+      <h3 class="limite-pasos__pregunta">¿Qué quieres agregar?</h3>${_htmlTiposAgregar({ subtitulos: true })}${tino}
     </div>`;
   }
 

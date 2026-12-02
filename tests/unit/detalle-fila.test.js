@@ -183,8 +183,8 @@ describe('Mis cuentas trae la hoja (ADR 109)', () => {
     const d = datosDeFila(fila);
     expect([d.titulo, d.subtitulo, d.monto]).toEqual(['Bancolombia', 'Ahorros', '$3.412.800']);
     expect(d.notas).toEqual(['Cuota $15.900 · día 5', '4x1000']);
-    // ADR 135 D1: el "aplica 4x1000" de la línea es solo de la fila.
-    expect(fila.querySelector('.cuenta-card__tipo').textContent).toBe('Ahorros · aplica 4x1000');
+    // ADR 135 D1: el "paga 4x1000" de la línea es solo de la fila (MCD.1a).
+    expect(fila.querySelector('.cuenta-card__tipo').textContent).toBe('Ahorros · paga 4x1000');
     expect(d.acciones.map(a => [a.accion, textoAccion(a.etiqueta)])).toEqual([
       ['cuenta-ver-movimientos', 'Ver sus movimientos'],
       ['editar-cuenta', 'Editar cuenta'],
