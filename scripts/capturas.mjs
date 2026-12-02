@@ -332,7 +332,46 @@ const PANTALLAS = [
       { paso: '7-papel', titulo: 'Lista para guardar' },
     ],
   },
+  { nombre: 'mis-cuentas', titulo: 'Mis cuentas', ruta: '#tesoreria', listo: '#sec-tesoreria.active #lista-tesoreria' },
+  {
+    nombre: 'ficha-cuenta', titulo: 'Ficha de una cuenta', ruta: '#tesoreria',
+    antes: (page) => tocarAccion(page, 'cuenta-detalle', 'c1'),
+    listo: '#modal-detalle-fila[data-open]',
+  },
+  {
+    nombre: 'agregar-cuenta', titulo: 'Agregar a Mis cuentas', ruta: '#tesoreria',
+    antes: (page) => tocarAccion(page, 'nueva-cuenta'),
+    listo: '.modal-overlay[data-open][data-dom="tesoreria"]',
+  },
+  { nombre: 'me-deben', titulo: 'Me deben', ruta: '#personales', listo: '#sec-personales.active #lista-personales' },
+  {
+    nombre: 'ficha-prestamo', titulo: 'Ficha de un préstamo', ruta: '#personales',
+    antes: (page) => tocarAccion(page, 'personal-detalle', 'pe2'),
+    listo: '#modal-detalle-fila[data-open]',
+  },
+  {
+    nombre: 'nuevo-prestamo', titulo: 'Nuevo préstamo', ruta: '#personales',
+    antes: (page) => tocarAccion(page, 'nuevo-personal'),
+    listo: '#modal-personal[data-open]',
+  },
+  {
+    nombre: 'me-pago', titulo: 'Me pagó', ruta: '#personales',
+    antes: (page) => tocarAccion(page, 'pagar-personal', 'pe2'),
+    listo: '#modal-pago-personal[data-open]',
+  },
 ];
+
+/** Toca una acción delegada sin buscar su botón (como la ficha de la deuda). */
+function tocarAccion(page, accion, id = '') {
+  return page.evaluate(([a, i]) => {
+    const b = document.createElement('button');
+    b.dataset.action = a;
+    if (i) b.dataset.id = i;
+    document.body.appendChild(b);
+    b.click();
+    b.remove();
+  }, [accion, id]);
+}
 
 // ── AYUDAS DE LOS PASOS ──────────────────────────────────────────
 
@@ -452,7 +491,10 @@ function escenario() {
   return estadoBase({
     perfil: { nombre: 'Laura', smmlv: 1_750_905 },
     cuentas: [
-      { id: 'c1', nombre: 'Bancolombia', banco: 'Bancolombia', tipo: 'Ahorros', saldo: 2_870_000, activa: true, fechaCreacion: '2026-01-01T00:00:00.000Z' },
+      {
+        id: 'c1', nombre: 'Bancolombia', banco: 'Bancolombia', tipo: 'Ahorros', saldo: 2_870_000, activa: true, fechaCreacion: '2026-01-01T00:00:00.000Z',
+        exenta4x1000: true, cuotaManejo: { monto: 18_000, diaCobro: 5 }, datosTransferencia: { llaves: [{ tipo: 'Celular', valor: '3001234567' }] },
+      },
       { id: 'c2', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 342_500, activa: true, fechaCreacion: '2026-01-01T00:00:00.000Z' },
       { id: 'c3', nombre: 'Efectivo', banco: 'Efectivo', tipo: 'Efectivo', saldo: 95_000, activa: true, fechaCreacion: '2026-01-01T00:00:00.000Z' },
     ],
@@ -486,6 +528,20 @@ function escenario() {
     ],
     personales: [
       { id: 'pe1', persona: 'Camila', monto: 250_000, pagado: 100_000, fecha: iso(masDias(-40)), fechaLimite: iso(masDias(20)), liquidado: false, fechaCreacion: `${iso(masDias(-40))}T00:00:00.000Z` },
+      {
+        id: 'pe2', persona: 'Andrés Gómez', monto: 500_000, pagado: 200_000, capitalPagado: 200_000, motivo: 'Para el arriendo', cuentaId: 'c1',
+        fecha: iso(masDias(-29)), fechaLimite: iso(masDias(-3)), liquidado: false, fechaCreacion: `${iso(masDias(-29))}T00:00:00.000Z`,
+        abonos: [
+          { fecha: iso(masDias(-21)), monto: 100_000, aCapital: 100_000, aInteres: 0, cuentaId: 'c1' },
+          { fecha: iso(masDias(-7)), monto: 100_000, aCapital: 100_000, aInteres: 0, cuentaId: 'c1' },
+        ],
+      },
+      { id: 'pe3', persona: 'Tía Marta', monto: 250_000, pagado: 0, motivo: 'Para el mercado', fecha: iso(masDias(-60)), liquidado: false, fechaCreacion: `${iso(masDias(-60))}T00:00:00.000Z` },
+      {
+        id: 'pe4', persona: 'Laura', monto: 150_000, pagado: 150_000, capitalPagado: 150_000, motivo: 'Para el bus', cuentaId: 'c2',
+        fecha: iso(masDias(-30)), fechaLimite: iso(masDias(-2)), liquidado: true, fechaCreacion: `${iso(masDias(-30))}T00:00:00.000Z`,
+        abonos: [{ fecha: iso(masDias(-11)), monto: 150_000, aCapital: 150_000, aInteres: 0, cuentaId: 'c2' }],
+      },
     ],
     ahorro: {
       fondoEmergencia: { activo: true, metaMeses: 3, montoActual: 2_100_000 },
