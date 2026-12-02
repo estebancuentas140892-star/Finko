@@ -16,7 +16,7 @@
 import { S } from '../../../core/state.js';
 import { f, esc as _esc, hoy, formateadorFecha, fechaLegible } from '../../../infra/utils.js';
 import { SALDO_MASCARA_CUENTA } from '../../../infra/render.js';
-import { esDeuda, tasaEADe, estadoPagoMes, vencidosSinPagar, LABEL_TIPO, esTarjetaOperable } from '../logic.js';
+import { tasaEADe, estadoPagoMes, vencidosSinPagar, esTarjetaOperable } from '../logic.js';
 import { situacionDelFijo } from '../../../infra/vencimientos.js';
 import { tejaCompromiso } from './lista.js';
 import { montosOcultos } from '../../../infra/privacidad.js';
@@ -24,6 +24,8 @@ import { datosDePago, nombreDatoPago, textoLlave } from '../../../infra/llaves.j
 import { datoPagoDeFijo, DATO_PAGO_FIJO_OTROS } from '../../../core/constants.js';
 import { htmlFacturaSello, htmlFacturaBarras } from '../../../ui/factura.js';
 import { bancoAvatar } from '../../../infra/bancos.js';
+import { htmlCifraPapel, htmlFilaPapel } from '../../../ui/papel.js';
+import { quienPapelDeuda, formaPagoDeDeuda, fechaLargaDeuda } from './formularios.js';
 
 const _MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
   'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -105,28 +107,6 @@ export function cuandoCompromiso(c, prefijoMes) {
   return v ? `Venció el ${fecha}` : `Vence el ${fecha}`;
 }
 
-/**
- * Sobre qué es el monto de la hoja: "Pago de noviembre", "Cuota de
- * noviembre" o, con varios vencimientos de un fijo sin pagar (GAS.12b, ADR
- * 187 D2), "Pagos pendientes": la cifra los suma todos.
- */
-function _rotuloDelMonto(c, deuda, mes, prefijoMes) {
-  if (deuda) return `Cuota de ${mes}`;
-  const v = prefijoMes === hoy().slice(0, 7)
-    ? vencidosSinPagar(S.compromisos ?? [], S.gastos ?? [], hoy()).find(x => x.id === c.id)
-    : null;
-  return (v?.pendientes ?? 1) > 1 ? 'Pagos pendientes' : `Pago de ${mes}`;
-}
-
-/**
- * HTML de la hoja de un pago. El título lleva el id que nombra a la hoja
- * (`#modal-detalle-fila`, `aria-labelledby`).
- *
- * @param {import('../../../core/state.js').Compromiso} c
- * @param {{ prefijoMes: string, monto: number }} contexto el mes del bloque y
- *   lo que falta ese mes (lo mismo que dice la fila).
- * @returns {string}
- */
 /**
  * "Para pagar" en la ficha del pago (PAG.1, ADR 175 D2 y D3): la llave, el
  * número de cuenta y la referencia, cada uno con Copiar, que no cierra la
@@ -215,90 +195,179 @@ function _fechasDelFijo(c) {
   ].filter(Boolean);
 }
 
+/**
+ * HTML de la hoja de un pago de Por pagar. El título lleva el id que nombra
+ * a la hoja (`#modal-detalle-fila`, `aria-labelledby`).
+ *
+ * @param {import('../../../core/state.js').Compromiso} c
+ * @param {{ prefijoMes: string, monto: number }} contexto el mes del bloque y
+ *   lo que falta ese mes (lo mismo que dice la fila).
+ * @returns {string}
+ */
 export function htmlDetalleCompromiso(c, { prefijoMes, monto }) {
   // GAS.15g (ADR 194 D3): el gasto fijo tiene su ficha del lienzo.
   if (c.tipo === 'fijo') return htmlDetalleFijo(c, { prefijoMes });
+  // GAS.20g (ADR 209 D13): la ficha de una deuda es su papel.
+  return htmlFichaDeuda(c, { prefijoMes, monto });
+}
+
+/**
+ * Un renglón de la ficha de la deuda: se toca y abre "Editar deuda" en su
+ * pregunta (`data-paso`: el id de la pregunta o el rótulo de lo opcional),
+ * como las filas de la ficha del fijo.
+ */
+function _renglonDeuda(id, paso, contenido, { clase = 'papel__l papel__fila', etiqueta, alerta = false } = {}) {
+  return `<button type="button" class="${clase}${alerta ? ' papel__fila--alerta' : ''}" data-dom="compromisos"
+                data-action="registrar-abrir" data-target-action="editar-compromiso" data-id="${id}" data-paso="${_esc(paso)}"
+                aria-label="${_esc(etiqueta)}">${contenido}</button>`;
+}
+
+/**
+ * GAS.20g ([ADR 209](../../../../docs/DECISIONS/209-un-papel-para-cada-operacion.md)
+ * D13): la ficha de una deuda, como el lienzo. Arriba, su nombre con la
+ * papelera junto a la ✕. El papel "Deuda" (o "Deuda personal"): quién es,
+ * "Te falta" y los renglones que se tocan para cambiarlos (la cuota del mes
+ * con su vencimiento, cuándo se paga, la tasa; en una tarjeta, el cupo), y
+ * lo opcional que falta en "Agrega si quieres". Abajo, "Abonar $410.000" y
+ * "Ver sus pagos"; lo de pagar (la llave) y los avances de una tarjeta van
+ * encima de los botones.
+ *
+ * @param {import('../../../core/state.js').Compromiso} c
+ * @param {{ prefijoMes: string, monto: number }} contexto
+ * @returns {string}
+ */
+export function htmlFichaDeuda(c, { prefijoMes, monto }) {
   const oculto = montosOcultos();
   const m = (n) => (oculto ? SALDO_MASCARA_CUENTA : f(n));
   const id = _esc(c.id);
-  const deuda = esDeuda(c.tipo);
+  const persona = c.tipo === 'deuda-personal';
   const saldo = Number(c.saldoTotal) || 0;
   const mes = _MESES[Number(prefijoMes.slice(5, 7)) - 1] ?? '';
   const pagado = estadoPagoMes(S.gastos ?? [], c, prefijoMes) === 'completo';
-  const saldada = deuda && saldo <= 0;
-
-  const sub = [LABEL_TIPO[c.tipo], c.categoria].filter(Boolean).map(_esc).join(' · ');
-  // GAS.9d (ADR 183 D4): la tarjeta dice su cupo y lo que queda de él.
+  const saldada = saldo <= 0;
   const tarjeta = esTarjetaOperable(c);
-  const cupo = Number(c.cupoTotal) || 0;
-  const datos = (deuda
-    ? [['Te falta pagar', m(saldo)],
-      tarjeta && ['Cupo', m(cupo)],
-      tarjeta && ['Disponible', m(Math.max(cupo - saldo, 0))],
-      ['Tasa', textoTasa(c)], ['Se paga', _sePaga(c)]]
-    : [['Se paga', _sePaga(c)], c.categoria && ['Categoría', _esc(c.categoria)], c.debitoAutomatico && ['Se debita solo', 'Sí'], ..._fechasDelFijo(c)]
-  ).filter(Boolean).map(([k, v]) => `
-      <div class="detalle-gasto__dato"><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  const corte = (clase) => `<div class="papel__corte papel__corte--${clase}" aria-hidden="true"></div>`;
 
+  // Quién: la teja y dos renglones ("Libre inversión" / "Davivienda"; "Andrés" / "Familiar").
+  const quien = quienPapelDeuda(c);
+  const partida = !persona && quien.nombre !== c.descripcion;
+  const pasoUno = persona ? 'nombre' : (partida ? 'credito' : 'entidad');
+  const pasoDos = persona ? 'relacion' : (partida ? 'entidad' : 'credito');
+  const lineaQuien = (paso, texto, clase) => _renglonDeuda(id, paso, `<span class="papel__v">${_esc(texto)}</span>`, {
+    clase: `papel__l ${clase}`, etiqueta: `${texto}. Cambiar`,
+  });
+
+  // La cifra: lo que falta de toda la deuda; con el ojo cerrado, tapada.
+  const cifra = saldada || oculto
+    ? `<span class="papel__k-cifra">Te falta</span><span class="papel__monto">${_esc(m(saldada ? 0 : saldo))}</span>${saldada ? '<span class="papel__sub">Sin saldo pendiente</span>' : ''}`
+    : htmlCifraPapel('Te falta', saldo);
+
+  // Cómo se paga.
+  const forma = persona ? formaPagoDeDeuda(c) : 'cuota';
+  const cuando = saldada ? '' : cuandoCompromiso(c, prefijoMes);
+  const vencida = !pagado && !saldada && cuando.startsWith('Venció');
+  const filas = [];
+  if (forma === 'cuota' && monto > 0 && !saldada) {
+    filas.push(_renglonDeuda(id, 'cuota', htmlFilaPapel({
+      icono: 'i-saldo', rotulo: `Cuota de ${mes}`, valor: m(monto), sub: cuando, alerta: vencida, chev: true,
+    }), { etiqueta: `Cuota de ${mes}: ${oculto ? 'monto oculto' : f(monto)}. ${cuando}. Cambiar`, alerta: vencida }));
+  }
+  const sePaga = forma === 'fecha'
+    ? (fechaLargaDeuda(c.fechaInicio, { conDia: true }) ? `Todo el ${fechaLargaDeuda(c.fechaInicio, { conDia: true })}` : 'En una fecha')
+    : forma === 'cuando' ? 'Cuando pueda' : _sePaga(c).replace(/<[^>]+>/g, '');
+  const pasoSePaga = persona ? (forma === 'cuota' ? 'dia' : forma === 'fecha' ? 'fecha' : 'como') : 'dia';
+  filas.push(_renglonDeuda(id, pasoSePaga, htmlFilaPapel({ icono: 'i-agenda', rotulo: 'Se paga', valor: sePaga, chev: true }),
+    { etiqueta: `Se paga: ${sePaga}. Cambiar` }));
+  if (tarjeta) {
+    const cupo = Number(c.cupoTotal) || 0;
+    filas.push(_renglonDeuda(id, 'Cupo de la tarjeta', htmlFilaPapel({
+      icono: 'i-deudas', rotulo: 'Cupo', valor: m(cupo), sub: `Disponible ${m(Math.max(cupo - saldo, 0))}`, chev: true,
+    }), { etiqueta: `Cupo: ${oculto ? 'oculto' : f(cupo)}. Cambiar` }));
+  }
+
+  // La tasa y lo opcional: con valor, un renglón; sin él, "Agrega si quieres".
+  const tasaConocida = persona ? Number(c.tasa) > 0 : !(c.tasa === null || c.tasa === undefined || c.tasa === '');
+  const rotuloTasa = persona ? 'Te cobra interés' : 'Tasa de interés';
+  const agrega = [];
+  if (tasaConocida) {
+    const tasa = textoTasa(c);
+    filas.push(_renglonDeuda(id, rotuloTasa, htmlFilaPapel({ icono: 'i-percent', rotulo: rotuloTasa, valor: tasa, chev: true }),
+      { etiqueta: `${rotuloTasa}: ${tasa}. Cambiar` }));
+  } else agrega.push(rotuloTasa);
+  const cuotas = Number(c.cuotasRestantes) || 0;
+  if (!persona && cuotas > 0) {
+    filas.push(_renglonDeuda(id, 'Cuotas que faltan', htmlFilaPapel({ icono: 'i-recurring', rotulo: 'Cuotas que faltan', valor: `${cuotas} ${cuotas === 1 ? 'cuota' : 'cuotas'}`, chev: true }),
+      { etiqueta: `Cuotas que faltan: ${cuotas}. Cambiar` }));
+  } else if (!persona) agrega.push('Cuotas que faltan');
+  const nota = String(c.nota ?? '').trim();
+  if (nota) {
+    filas.push(_renglonDeuda(id, 'Nota', htmlFilaPapel({ icono: 'i-nota', rotulo: 'Nota', valor: nota, chev: true }),
+      { etiqueta: `Nota: ${nota}. Cambiar` }));
+  } else agrega.push('Nota');
+  const agregaHtml = agrega.length === 0 ? '' : `
+          ${corte('puntos')}
+          <p class="papel__agrega">Agrega si quieres</p>
+          <div class="papel__agregar">${agrega.map(r => _renglonDeuda(id, r,
+            `<span class="papel__mas-ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="papel__mas-t">${_esc(r)}</span>`,
+            { clase: 'papel__mas', etiqueta: `Agregar: ${r}` })).join('')}
+          </div>`;
+
+  // Abajo: lo principal y lo demás.
   const boton = (accion, etiqueta, clase, extra = '') => `
-        <button type="button" class="${clase} detalle-fila__accion" data-dom="compromisos"
+        <button type="button" class="${clase}" data-dom="compromisos"
                 data-action="registrar-abrir" data-target-action="${accion}" data-id="${id}"${extra}>${etiqueta}</button>`;
-  const pagar = pagado || saldada ? ''
-    : deuda
-      ? boton('abrir-abono', monto > 0 && !oculto ? `Abonar ${f(monto)}` : 'Abonar', 'btn-dominio btn-dominio--bloque')
-      : boton('agenda-marcar-pagado-fijo', 'Marcar pagado', 'btn-dominio btn-dominio--bloque', ` data-mes="${_esc(prefijoMes)}"`);
-  // AVC.1b (ADR 169 D1): una tarjeta con cupo saca avances, deba o no.
+  const ico = (simbolo) => `<svg class="icon" aria-hidden="true"><use href="#${simbolo}"/></svg>`;
+  const principal = saldada
+    ? boton('archivar-compromiso', `${ico('i-check-circle')}Archivar esta deuda`, 'btn btn-primary')
+    : pagado ? ''
+      : boton('abrir-abono', `${ico('i-check-circle')}${monto > 0 && !oculto ? `Abonar ${f(monto)}` : 'Abonar'}`, 'btn btn-primary');
+  const verPagos = (S.gastos ?? []).some(g => g.compromisoId === c.id && !g.consumoTC)
+    ? boton('compromiso-ver-pagos', `${ico('i-doc')}Ver sus pagos`, 'btn btn-secondary') : '';
   const avance = tarjeta ? boton('abrir-avance', 'Sacar un avance', 'btn btn-secondary') : '';
-  // GAS.12c (ADR 187 D3): un fijo con vencimientos sin pagar se puede anotar
-  // como pagado por fuera de Finko, sin mover dinero. Uno por toque, del más
-  // viejo al más nuevo; la hoja se queda abierta con lo que falta.
-  const vencido = !deuda && prefijoMes === hoy().slice(0, 7)
-    ? vencidosSinPagar(S.compromisos ?? [], S.gastos ?? [], hoy()).find(x => x.id === c.id && x.desde < hoy())
-    : null;
-  const porFuera = !vencido ? '' : `
-        <button type="button" class="btn btn-secondary detalle-fila__accion" data-dom="compromisos"
-                data-action="fijo-ya-pagado" data-id="${id}" data-mes="${_esc(prefijoMes)}"
-                aria-label="Ya lo había pagado: anotar el del ${_esc(fechaLegible(vencido.desde))} sin mover dinero">Ya lo había pagado</button>`;
   // GAS.9d (ADR 183 D4): fuera de Mis cuentas, la tarjeta lleva a donde se
   // administra; en Mis cuentas, a su deuda.
   const enCuentas = typeof location !== 'undefined' && location.hash.slice(1) === 'tesoreria';
   const ir = !tarjeta ? '' : `
-        <button type="button" class="btn btn-ghost detalle-fila__accion" data-action="${enCuentas ? 'tc-ver-deuda' : 'tc-ver-en-cuentas'}"
+        <button type="button" class="btn btn-ghost" data-action="${enCuentas ? 'tc-ver-deuda' : 'tc-ver-en-cuentas'}"
                 data-id="${id}">${enCuentas ? 'Ver la deuda en Deudas' : 'Ver en Mis cuentas'}</button>`;
-  // AVC.1d (ADR 169 D6): los avances de la tarjeta, cada uno con "Deshacer",
-  // el mismo de Movimientos. Un avance no se edita: se deshace y se vuelve a sacar.
-  const avances = _htmlAvances(c, m);
   const paraPagar = _htmlParaPagar(c, oculto);
-  // GAS.14c (ADR 189 D3): los pagos de este fijo o esta deuda, en Movimientos.
-  const verPagos = (S.gastos ?? []).some(g => g.compromisoId === c.id && !g.consumoTC)
-    ? boton('compromiso-ver-pagos', 'Ver sus pagos en Movimientos', 'btn btn-ghost') : '';
-  const editar = boton(deuda ? 'editar-compromiso' : 'agenda-editar-fijo',
-    '<svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>Editar', 'btn btn-secondary');
-  const peligro = saldada
-    ? boton('archivar-compromiso', '<svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>Archivar esta deuda', 'btn btn-ghost')
-    : boton(deuda ? 'eliminar-compromiso' : 'agenda-eliminar-fijo',
-      `<svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>${deuda ? 'Eliminar esta deuda' : 'Eliminar este gasto fijo'}`,
-      'btn btn-ghost detalle-fila__accion--peligro');
+  const avances = _htmlAvances(c, m);
+  const papelera = saldada ? '' : `
+      <button type="button" class="btn btn-icon btn-ghost ficha-fijo__papelera" data-dom="compromisos"
+              data-action="registrar-abrir" data-target-action="eliminar-compromiso" data-id="${id}" aria-label="Eliminar esta deuda">${ico('i-trash')}</button>`;
 
   return `
-    <div class="detalle-fila__cabeza">
-      <div class="detalle-fila__icono" aria-hidden="true">${tejaCompromiso(c)}</div>
-      <div class="detalle-fila__textos">
-        <h2 class="detalle-fila__titulo" id="detalle-fila-titulo">${_esc(c.descripcion)}</h2>
-        ${sub ? `<p class="detalle-fila__sub">${sub}</p>` : ''}
+    <div class="ficha-fijo__cab ficha-deuda__cab">
+      <div class="ficha-fijo__cab-txt">
+        <h2 class="detalle-fila__titulo ficha-fijo__titulo" id="detalle-fila-titulo">${_esc(c.descripcion)}</h2>
+      </div>${papelera}
+    </div>
+    <div class="form-papel ficha-papel" data-papel-color="frambuesa">
+      <div class="papel-zona">
+        <div class="papel" aria-label="${_esc(`Tu deuda: ${c.descripcion}`)}">
+          <div class="papel__hoja">
+          ${htmlFacturaSello(persona ? 'Deuda personal' : 'Deuda')}
+          ${corte('puntos')}
+          <div class="papel__quien">
+            <span class="papel__teja-caja" aria-hidden="true">${quien.teja}</span>
+            <div class="papel__quien-txt">
+              ${lineaQuien(pasoUno, quien.nombre, 'papel__l--n')}${quien.sub ? `
+              ${lineaQuien(pasoDos, quien.sub, 'papel__l--s')}` : ''}
+            </div>
+          </div>
+          ${corte('guiones')}
+          ${_renglonDeuda(id, 'saldo', cifra, { clase: 'papel__l papel__cifra', etiqueta: `Te falta ${oculto ? 'un monto oculto' : f(saldo)}. Cambiar` })}
+          ${corte('guiones')}
+          <div class="papel__filas">${filas.join('')}
+          </div>${agregaHtml}
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="detalle-gasto__monto detalle-compromiso__monto">
-      <p class="detalle-compromiso__rotulo">${_rotuloDelMonto(c, deuda, mes, prefijoMes)}</p>
-      <p class="detalle-fila__monto">${m(saldada ? 0 : monto)}</p>
-      <p class="detalle-fila__cuando">${_esc(saldada ? 'Sin saldo pendiente' : cuandoCompromiso(c, prefijoMes))}</p>
-    </div>
-    <dl class="detalle-gasto__datos">${datos}
-    </dl>${paraPagar}${avances}
-    <div class="detalle-fila__acciones detalle-compromiso__acciones">${pagar}${porFuera}${avance}${editar}${ir}${verPagos}
-    </div>
-    <div class="detalle-fila__peligro">${peligro}
-      <p class="detalle-gasto__al-borrar">Te pediremos confirmar.</p>
+      <div class="papel-ranura" aria-hidden="true"></div>
+      <div class="papel-teclado ficha-papel__bandeja">${paraPagar}${avances}
+        <div class="ficha-papel__acciones">${principal}${verPagos}${avance}${ir}
+        </div>
+      </div>
     </div>`;
 }
 

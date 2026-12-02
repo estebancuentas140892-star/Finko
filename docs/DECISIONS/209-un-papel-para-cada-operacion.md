@@ -1,6 +1,6 @@
 # ADR 209 - Un papel para cada operación de Gastos
 
-**Estado:** Aceptada (2026-12-01). Se aplica por rebanadas: GAS.20a (D1, D2, D3, D5 en parte y D8; aplicada el 2026-12-01), GAS.20b (D4 y D7; aplicada el 2026-12-01), GAS.20c (D9; aplicada el 2026-12-01), GAS.20d (D10 y D11; aplicada el 2026-12-01), GAS.20e (D6; aplicada el 2026-12-01), GAS.20f (D12; aplicada el 2026-12-01) y GAS.20g (D13).
+**Estado:** Aceptada (2026-12-01). Se aplica por rebanadas: GAS.20a (D1, D2, D3, D5 en parte y D8; aplicada el 2026-12-01), GAS.20b (D4 y D7; aplicada el 2026-12-01), GAS.20c (D9; aplicada el 2026-12-01), GAS.20d (D10 y D11; aplicada el 2026-12-01), GAS.20e (D6; aplicada el 2026-12-01), GAS.20f (D12; aplicada el 2026-12-01) y GAS.20g (D13; aplicada el 2026-12-01, cierra GAS.20).
 **Fecha:** 2026-12-01
 **Autores:** el pedido de Esteban ("aplica los cambios sugeridos en este enlace"), con la página "Propuesta 3: toda la sección Gastos" del lienzo de Claude Design "Finko · Formularios de deuda" (`https://claude.ai/artifact/Mvv32FWcgJQdVPN1FJh2ps`, fuera del repo; la Propuesta 1 fue DEU.1 y la 2, DEU.2); Claude Opus 5.5 (implementación)
 **Relación:** **Extiende** el [ADR 208](208-papel-y-teclado.md) (papel y teclado) de las deudas a los nueve formularios de Gastos y **cambia** su D4 (lo que falta ya no va en renglones punteados: D2). Para esos formularios revisa el [ADR 142](142-formularios-por-tarea.md) D5 (pregunta, progreso y resumen aparte), el [ADR 180](180-la-pantalla-final-de-registro-es-una-factura.md) D4 (sin pantalla de Revisar: el papel completo es el resumen), el [ADR 199](199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md) D6 (la teja ancha: D4) y el [ADR 123](123-la-hoja-de-formulario-completa.md) D1 (con la tira, se desliza la bandeja: D3). No cambian los `validar*` ni los `normalizar*` de ningún dominio, los nombres de los campos (el `FormData` es el mismo), el modelo, los cálculos ni escritorio: sin migración.
@@ -145,8 +145,18 @@ Se escriben con cada rebanada.
 - **Un renglón del papel también tiene el freno del toque** (ADR 199 D15): el segundo toque de un temblor caía en el papel y volvía atrás.
 - **La fecha** dice "Hoy" o el día con su nombre ("Viernes 13 de noviembre"), como el abono.
 
+**GAS.20g (las fichas):**
+
+- **La ficha del gasto es el papel del gasto nuevo** con `data-ficha`, sin renglón de ahora. Abajo, "Toca un renglón para cambiarlo.", el límite de su categoría si lo tiene, "Repetir este gasto" y la salida a Movimientos (ADR 194 D1): el lienzo no dibuja los dos del medio, pero quitarlos borraba funciones. Se van del teléfono la factura del gasto, sus barras, la banda bosque con el isotipo y "Volver".
+- **Cada cambio se guarda al volver al papel**, con "Deshacer" (FORM.2d, como antes). En la ficha, "Listo" en la cifra vuelve al papel sin pasar por la categoría.
+- **La tira se quita antes de mover el papel:** a 320 x 568 el papel completo empezaba cortado arriba (el navegador conservaba el desplazamiento de la tira). Pasaba también en el gasto nuevo.
+- **La deuda vive en la hoja de la fila** (`#modal-detalle-fila`): el nombre y la papelera, como la ficha del fijo; el papel frambuesa con quién (dos renglones), "Te falta", la cuota del mes con su vencimiento (en ámbar si venció), "Se paga", la tasa y, en una tarjeta, el cupo con lo disponible; en "Agrega si quieres", la tasa si falta, las cuotas que faltan y la nota. Cada renglón abre "Editar deuda" en su pregunta y, al seguir, vuelve a su papel completo; el día, que no tiene renglón propio en el papel del formulario, va con `irAPreguntaDesdeResumen` (`ui/preguntas.js`).
+- **Abajo:** "Abonar $410.000" ("Archivar esta deuda" si ya no debe nada; nada si la cuota del mes está pagada) y "Ver sus pagos" si los hay; en una tarjeta, "Sacar un avance" y "Ver en Mis cuentas". La llave para pagar y los avances, encima de los botones. Sale "Editar": cada renglón edita.
+- **Sin la pista en la deuda:** el lienzo no la dibuja; la flecha de cada renglón dice que se toca.
+- **La ficha del fijo no cambia** (la factura con filas que se tocan de GAS.15g): D13 nombra el gasto y la deuda.
+
 ## Consecuencias
 
-- `ui/preguntas.js` (modo `data-papel`): el papel progresivo, la línea "Falta", la tira, las fichas sobre el teclado (`data-atajos`) y lo que va al final (`data-papel-resumen`); `ui/tejas.js`: la teja ancha; `ui/papel.js`: el renglón, la cifra, la fila, "Sale de" (`saleDePapel`) el papel de un pago (`htmlPapelPago`) y el par que se apila (`apilarParPapel`) que comparten los dominios.
-- Cada dominio pinta su papel con los renglones de `views/formularios.js` (deudas) o los suyos; el sello sale de `htmlFacturaSello`.
+- `ui/preguntas.js` (modo `data-papel`): el papel progresivo, la línea "Falta", la tira, las fichas sobre el teclado (`data-atajos`) y lo que va al final (`data-papel-resumen`); `ui/tejas.js`: la teja ancha; `ui/papel.js`: el renglón, la cifra, la fila, "Sale de" (`saleDePapel`) el papel de un pago (`htmlPapelPago`) y el par que se apila (`apilarParPapel`) que comparten los dominios; `irAPreguntaDesdeResumen` (`ui/preguntas.js`) para abrir una pregunta desde una ficha.
+- Cada dominio pinta su papel con los renglones de `views/formularios.js` (deudas) o los suyos; el sello sale de `htmlFacturaSello`. Las fichas: `_htmlFichaPapel` (`gastos/telefono.js`) y `htmlFichaDeuda` (`compromisos/views/detalle.js`).
 - Pruebas: unitarias del motor y de cada papel; E2E por formulario, con axe y zonas de 44 px.

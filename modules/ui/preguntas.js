@@ -1014,7 +1014,13 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     if (bloque) { desdeResumen = true; ir(idDe(bloque)); }
   }).observe(form, { attributes: true, subtree: true, attributeFilter: ['aria-invalid'] });
 
-  _controles.set(form, { ir: (id) => ir(id), pasos: Boolean(pasos) || Boolean(papel), elegido: seguirTrasElegir });
+  _controles.set(form, {
+    ir: (id) => ir(id),
+    // GAS.20g: desde una ficha, como tocar su renglón: al seguir, el resumen.
+    irDesdeResumen: (id) => { desdeResumen = true; grupoPapel = null; ir(id); },
+    pasos: Boolean(pasos) || Boolean(papel),
+    elegido: seguirTrasElegir,
+  });
   // Primera vez, o el mismo formulario vuelto a pintar por el dominio.
   if (estado.id && estado.avanzar) {
     const lista = preguntas();
@@ -1030,6 +1036,18 @@ export function montarPreguntas(form, overlay, { reabierta }) {
 }
 
 const _controles = new WeakMap();
+
+/**
+ * GAS.20g (ADR 209 D13): lleva un formulario de preguntas ya montado a una
+ * pregunta, como si se hubiera tocado su renglón en el resumen: al seguir,
+ * vuelve al resumen. Para el dato que no tiene renglón propio en el papel
+ * (el día de la cuota va en el de la cuota).
+ * @param {HTMLFormElement} form
+ * @param {string} id `data-pregunta-id` (o el id que el motor le dio).
+ */
+export function irAPreguntaDesdeResumen(form, id) {
+  _controles.get(form)?.irDesdeResumen(id);
+}
 
 /**
  * DEU.2 (ADR 208): arma papel y teclado. El papel (`[data-papel-hoja]`) va

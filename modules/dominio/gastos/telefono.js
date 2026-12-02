@@ -34,8 +34,13 @@
  * "Fecha" con "Agrega si quieres". Abajo, la etapa de ahora sin la barra de
  * pasos ni "Volver": se corrige tocando su renglón en el papel. Si la
  * categoría no deja ver el papel, se recoge en una tira. Si la cuenta no
- * alcanza, la bandeja ofrece completar con otra. La ficha (`ficha`) sigue
- * con su factura hasta GAS.20g.
+ * alcanza, la bandeja ofrece completar con otra.
+ *
+ * GAS.20g (ADR 209 D13): la ficha de un gasto guardado (`ficha`) es el mismo
+ * papel. Cada renglón se toca y vuelve su control con el valor puesto; al
+ * volver al papel, el cambio se guarda solo (FORM.2d). Abajo, "Toca un
+ * renglón para cambiarlo." y "Repetir este gasto"; la papelera va junto a
+ * la ✕.
  */
 
 import { S } from '../../core/state.js';
@@ -44,22 +49,22 @@ import {
 } from '../../core/constants.js';
 import { f, hoy, esc as _esc } from '../../infra/utils.js';
 import { miles, desdeMiles } from '../../infra/miles.js';
-import { icon, iconoCategoria, isotipo, tejaCategoria } from '../../infra/icons.js';
-import { bancoAvatar, bancoClase } from '../../infra/bancos.js';
-import { tejaTarjeta, htmlOpcionCuenta, nombreCortoCuenta } from '../../infra/cuenta-helper.js';
+import { icon, iconoCategoria, tejaCategoria } from '../../infra/icons.js';
+import { bancoAvatar } from '../../infra/bancos.js';
+import { htmlOpcionCuenta, nombreCortoCuenta } from '../../infra/cuenta-helper.js';
 import { renderIconoPicker } from '../../infra/icon-picker.js';
 import { mostrarErroresForm } from '../../infra/form-errors.js';
 import { SALDO_MASCARA_CUENTA, tipoDeCuenta } from '../../infra/render.js';
 import { htmlTecladoFinko, montarTecladoFinko } from '../../ui/teclado-finko.js';
-import { htmlFacturaSello, htmlFacturaBarras } from '../../ui/factura.js';
-import { htmlMiniHoja, abrirMiniHoja, cerrarMiniHoja, miniHojaAbierta } from '../../ui/mini-hoja.js';
+import { htmlFacturaSello } from '../../ui/factura.js';
+import { htmlMiniHoja, abrirMiniHoja, cerrarMiniHoja } from '../../ui/mini-hoja.js';
 import { htmlCalendario, montarCalendario } from '../../ui/calendario-finko.js';
 import { vigilarToques, GRACIA_MS } from '../../ui/toque.js';
 import {
   gastosFrecuentes, tarjetasDeCredito, cuentaHabitual,
   planSiNoAlcanza, validarCategoriaPersonalizada, preguntaNecesidadODeseo,
 } from './logic.js';
-import { CATEGORIA_NUEVA_VALUE, ayerIso, htmlDetalleCategoriaGasto, nombreSubcategoriaGasto, textosFilaGasto } from './view.js';
+import { CATEGORIA_NUEVA_VALUE, htmlDetalleCategoriaGasto, nombreSubcategoriaGasto, textosFilaGasto } from './view.js';
 import { gmfDeRetiro } from '../../infra/pago-compromiso.js';
 import { htmlExtrasDetalleGasto, htmlSalidaFichaGasto } from './detalle.js';
 import { montosOcultos } from '../../infra/privacidad.js';
@@ -107,31 +112,9 @@ export function fechaCortaGasto(iso) {
   return corta ? corta.charAt(0).toUpperCase() + corta.slice(1) : '';
 }
 
-/**
- * La fecha del recibo en una línea. GAS.15e (ADR 193 D2), como la página 3
- * del lienzo: "Hoy, sáb 21 nov", "Ayer, vie 20 nov" o "Sáb 14 nov" (antes
- * "Hoy, 21 de noviembre", GAS.3). Exportada para los tests.
- * @param {string} iso YYYY-MM-DD
- * @returns {string}
- */
-export function fechaDelRecibo(iso) {
-  const corta = _fechaCorta(iso);
-  if (!corta) return '';
-  if (iso === hoy()) return `Hoy, ${corta}`;
-  if (iso === ayerIso()) return `Ayer, ${corta}`;
-  return corta.charAt(0).toUpperCase() + corta.slice(1);
-}
-
 const _oculto = () => montosOcultos();
 const _plata = (n) => (_oculto() ? SALDO_MASCARA_CUENTA : f(n));
 const _cupo = (t) => Math.max((Number(t.cupoTotal) || 0) - (Number(t.saldoTotal) || 0), 0);
-
-/**
- * Una pieza del comprobante (GAS.C): un `<symbol>` cmp-* del sprite
- * (assets/svg/comprobante/), con sus colores por rol (`--fk-cmp-*`).
- * Decorativa: quien la pinta ya dice lo que significa.
- */
-const _pieza = (id, cls) => `<svg class="${cls}" aria-hidden="true" focusable="false"><use href="#cmp-${id}"/></svg>`;
 
 // ── HTML ─────────────────────────────────────────────────────────
 
@@ -254,102 +237,6 @@ function _htmlCategoria({ categoriaFija, papel = false }) {
 }
 
 /**
- * Una fila del recibo (GAS.3, ADR 156 D3): el ícono de su campo, el rótulo y
- * el valor (con su figura, si tiene: el logo de la cuenta) y lo que abre. Una
- * fila vacía dice qué hacer ("Elegir", "Agregar") en el color de la acción.
- * FAC.1 (ADR 180 D3): el ícono es de contorno, del sprite, como en la
- * factura; la fila de la categoría lleva el glifo de la elegida
- * (`data-recibo-teja`, lo pinta `_pintarRecibo`). GAS.10d (ADR 185 D5): en
- * la factura del gasto la flecha se ve, a la derecha de cada dato.
- */
-function _fila({ id, mini, ir, simbolo, k, vacia = false, oculta = false }) {
-  const abre = ir ? `data-gasto-ir="${ir}"` : `data-mini="${mini}"`;
-  const ico = simbolo
-    ? `<span class="recibo__icono"><svg class="icon recibo__campo" aria-hidden="true" focusable="false"><use href="#${simbolo}"/></svg></span>`
-    : '<span class="recibo__icono" aria-hidden="true" data-recibo-teja></span>';
-  return `
-        <button type="button" class="recibo__fila${vacia ? ' recibo__fila--vacia' : ''}"${id ? ` id="${id}"` : ''} ${abre}${oculta ? ' hidden' : ''}>
-          ${ico}
-          <span class="recibo__k">${k}</span>
-          <span class="recibo__figura" data-fila-figura></span>
-          <span class="recibo__txt">
-            <span class="recibo__v" data-fila-v></span>
-            <span class="recibo__s" data-fila-s></span>
-          </span>
-          <svg class="icon recibo__chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>
-        </button>`;
-}
-
-/**
- * El recibo, que es también el formulario, con forma de factura (FAC.1, ADR
- * 180): el sello con el isotipo, el título ("Nuevo gasto" o "Gasto
- * registrado"), la cifra con "COP" (tocarla vuelve al monto), las filas de
- * los datos (la categoría, el detalle, la cuenta, las cuotas y la fecha)
- * con su ícono de contorno, la nota aparte tras una línea y un código de
- * barras que solo adorna. GAS.10d (ADR 185 D5): cabe entera en 375 x 667
- * con "Guardar gasto" a la vista; la nota es una línea con "Agregar". El marco, la franja de tres colores y los cortes
- * son CSS (`.factura`). El aviso de saldo va pegado a la cuenta. Lo comparten
- * la etapa "Revisar" y la ficha.
- * @param {{ avance: string, titulo: string, semilla: string, categoriaFija?: string|null }} textos
- */
-function _htmlRecibo({ avance, titulo, semilla, categoriaFija = null }) {
-  return `
-      <div class="comprobante factura">
-        <div class="recibo comprobante__papel factura__papel">
-          ${htmlFacturaSello('Comprobante')}
-          <p class="factura__titulo" data-recibo-titulo>${_esc(titulo)}</p>
-          <button type="button" class="recibo__cab factura__cifra" data-gasto-ir="monto">
-            <span class="recibo__monto" data-recibo-monto></span>
-            <span class="factura__moneda">COP</span>
-            <span class="sr-only">. Cambiar el monto</span>
-          </button>
-          <div class="factura__filas">
-            ${_fila({ id: 'gasto-fila-categoria', ir: categoriaFija ? 'monto' : 'categoria', simbolo: null, k: 'Categoría' })}
-            ${_fila({ id: 'gasto-fila-detalle', ir: 'detalle', simbolo: 'c-etiqueta', k: 'Detalle', vacia: true, oculta: true })}
-            ${_fila({ id: 'gasto-fila-cuenta', mini: 'gasto-mini-cuenta', simbolo: 'i-cuentas', k: 'Pagado con' })}
-            <div class="recibo__aviso" id="gasto-aviso-saldo" role="status" hidden></div>
-            ${_fila({ id: 'grupo-gasto-cuotas', mini: 'gasto-mini-cuotas', simbolo: 'i-recurring', k: 'Cuotas', oculta: true })}
-            ${_fila({ id: 'gasto-fila-fecha', mini: 'gasto-mini-fecha', simbolo: 'i-agenda', k: 'Fecha' })}
-          </div>
-          <div class="factura__filas factura__filas--nota">
-            <button type="button" class="recibo__fila recibo__fila--nota recibo__fila--vacia" id="gasto-fila-nota" data-mini="gasto-mini-nota">
-              <span class="recibo__icono"><svg class="icon recibo__campo" aria-hidden="true" focusable="false"><use href="#i-nota"/></svg></span>
-              <span class="recibo__k">Nota</span>
-              <span class="recibo__v" data-fila-v>Opcional</span>
-              <span class="recibo__agregar" data-fila-accion></span>
-            </button>
-          </div>
-          <p class="recibo__hormiga" id="gasto-hormiga" hidden><svg class="icon" aria-hidden="true"><use href="#c-hormiga"/></svg><span data-hormiga-texto></span></p>
-          ${htmlFacturaBarras(semilla)}
-        </div>
-      </div>
-      <div class="recibo-extra" id="grupo-gasto-avance" hidden>
-        <label class="recibo-interruptor">
-          <span class="recibo-interruptor__t">Lo pagué con un avance</span>
-          <span class="toggle"><input type="checkbox" name="avanceTC" value="1" role="switch" /><span class="toggle__track" aria-hidden="true"></span></span>
-        </label>
-        <p class="aviso-ambar" id="gasto-avance-nudge" hidden>${icon('alert')}<span>${avance}</span></p>
-      </div>
-      <p class="aviso-ambar" id="gasto-sobrecupo-nudge" aria-live="polite" hidden></p>`;
-}
-
-/**
- * Etapa 3: el recibo y un solo botón, "Guardar gasto" (GAS.3, ADR 156 D7: sin
- * "Guardar y registrar otro" ni la instrucción de tocar los datos).
- */
-function _htmlRevisar({ edicion, ficha, categoriaFija = null }) {
-  if (ficha) return _htmlFicha(ficha, { categoriaFija });
-  return `
-    <section class="etapa-gasto" data-etapa="revisar" aria-labelledby="gasto-recibo-t" hidden>
-      <h3 class="sr-only" id="gasto-recibo-t" tabindex="-1" data-etapa-foco>Revisa el gasto antes de guardarlo</h3>
-      ${_htmlRecibo({ titulo: edicion ? 'Gasto registrado' : 'Revisa tu gasto', semilla: edicion ? 'editar' : 'nuevo', categoriaFija, avance: 'Un avance cobra intereses desde el mismo día: no tiene los días sin intereses de una compra, y casi siempre suma un cobro fijo. Si el dinero llegó a tu cuenta o lo sacaste en efectivo, regístralo en la tarjeta, con Sacar un avance.' })}
-      <div class="modal__footer modal__footer--principal recibo__pie">
-        <button type="submit" class="btn btn-primary">${icon('check')} ${edicion ? 'Guardar cambios' : 'Guardar gasto'}</button>
-      </div>
-    </section>`;
-}
-
-/**
  * GAS.20e (ADR 209 D1, D2 y D6): el papel del gasto. Sus renglones los pinta
  * `_pintarPapelGasto` con lo respondido: la cifra siempre; la categoría, su
  * detalle y "¿Necesidad o deseo?" en cuanto hay categoría; "Sale de",
@@ -432,20 +319,27 @@ function _htmlRevisarPapel({ edicion = false } = {}) {
 }
 
 /**
- * La ficha editable (FORM.2d, ADR 142 D6): el mismo recibo, sin "Guardar".
- * Cada dato abre su mini-hoja y se guarda al volver, con "Deshacer" en el
- * aviso. GAS.15f (ADR 194 D1), como el lienzo: debajo, el límite si lo hay,
- * "Repetir este gasto" a todo el ancho y la salida a Movimientos; la
- * papelera va en la cabecera.
+ * GAS.20g (ADR 209 D13): la ficha de un gasto guardado es su papel. Abajo,
+ * lo que se hace con él: "Toca un renglón para cambiarlo.", el límite de su
+ * categoría si lo tiene (GAS.15f), "Repetir este gasto" y la salida a
+ * Movimientos. Cada cambio se guarda al volver al papel (FORM.2d); el botón
+ * escondido es el que lo envía.
  * @param {import('../../core/state.js').Gasto} gasto
  */
-function _htmlFicha(gasto, { categoriaFija = null } = {}) {
+function _htmlFichaPapel(gasto) {
   return `
-    <section class="etapa-gasto" data-etapa="revisar" aria-labelledby="gasto-recibo-t" hidden>
-      <h3 class="sr-only" id="gasto-recibo-t" tabindex="-1" data-etapa-foco>Tu gasto: toca un dato para cambiarlo</h3>
-      ${_htmlRecibo({ titulo: 'Gasto registrado', semilla: String(gasto.id ?? 'gasto'), categoriaFija, avance: 'Un avance cobra intereses desde el mismo día. Si el dinero llegó a tu cuenta o en efectivo, regístralo en la tarjeta, con Sacar un avance.' })}
-      <p class="ficha__pista" aria-hidden="true">Toca un dato para cambiarlo.</p>
+    <section class="etapa-gasto etapa-gasto--listo etapa-gasto--ficha" data-etapa="revisar" aria-labelledby="gasto-recibo-t" hidden>
+      <h3 class="sr-only" id="gasto-recibo-t" tabindex="-1" data-etapa-foco>Tu gasto: toca un renglón para cambiarlo</h3>
+      <p class="ficha__pista" aria-hidden="true">Toca un renglón para cambiarlo.</p>
       <div class="ficha__extras">${htmlExtrasDetalleGasto(gasto)}</div>
+      <div class="recibo-extra" id="grupo-gasto-avance" hidden>
+        <label class="recibo-interruptor">
+          <span class="recibo-interruptor__t">Lo pagué con un avance</span>
+          <span class="toggle"><input type="checkbox" name="avanceTC" value="1" role="switch" /><span class="toggle__track" aria-hidden="true"></span></span>
+        </label>
+        <p class="aviso-ambar" id="gasto-avance-nudge" hidden>${icon('alert')}<span>Un avance cobra intereses desde el mismo día. Si el dinero llegó a tu cuenta o en efectivo, regístralo en la tarjeta, con Sacar un avance.</span></p>
+      </div>
+      <p class="aviso-ambar" id="gasto-sobrecupo-nudge" aria-live="polite" hidden></p>
       <div class="ficha__acciones">
         <button type="button" class="btn btn-secondary ficha__repetir" data-action="repetir-gasto" data-id="${_esc(gasto.id)}">${icon('recurring')} Repetir este gasto</button>
       </div>
@@ -567,18 +461,16 @@ export function renderFormGastoTelefono({ sugerencias = true, categoriaFija = nu
   const cuentas = (S.cuentas ?? []).filter(c => c.activa !== false);
   const tarjetas = categoriaFija ? [] : tarjetasDeCredito(S.compromisos);
   const sel = cuentaHabitual(cuentas, S.gastos ?? []);
-  const etapas = [['monto', 'Monto'], ...(categoriaFija ? [] : [['categoria', 'Categoría'], ['detalle', 'Detalle']]), ['revisar', 'Revisar']];
   // BUG-038: el pago de un compromiso conserva su categoría; va oculta.
   const fija = categoriaFija
     ? `<input type="radio" name="categoria" value="${_esc(categoriaFija)}" checked hidden />`
     : '';
-  // GAS.20e (ADR 209 D6): el gasto nuevo es papel y teclado; la ficha, aún no.
-  if (!ficha) {
-    return `
-    <form id="form-gasto" class="form-etapas form-papel form-papel--gasto" novalidate data-etapas data-gasto-papel data-papel-color="coral">
+  // GAS.20e (ADR 209 D6): el gasto es papel y teclado; GAS.20g (D13), también su ficha.
+  return `
+    <form id="form-gasto" class="form-etapas form-papel form-papel--gasto" novalidate data-etapas data-gasto-papel data-papel-color="coral"${ficha ? ' data-ficha' : ''}>
       ${fija}
       ${_htmlPapelGasto({ edicion })}
-      <div class="papel-teclado" role="group" aria-label="Nuevo gasto">
+      <div class="papel-teclado" role="group" aria-label="${ficha ? 'Tu gasto' : 'Nuevo gasto'}">
         <div class="papel-sigues" data-gasto-sigues>
           <p class="papel-sigues__txt"><span class="papel-sigues__k">Sigues en</span><span class="papel-sigues__t" data-sigues-t></span></p>
           <button type="button" class="btn papel-sigues__b" data-gasto-sigues-b><span data-sigues-b-t>Elegir</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
@@ -586,24 +478,8 @@ export function renderFormGastoTelefono({ sugerencias = true, categoriaFija = nu
         ${_htmlMonto({ sugerencias, papel: true })}
         ${_htmlCategoria({ categoriaFija, papel: true })}
         ${_htmlDetalle({ categoriaFija, papel: true })}
-        ${_htmlRevisarPapel({ edicion })}
+        ${ficha ? _htmlFichaPapel(ficha) : _htmlRevisarPapel({ edicion })}
       </div>
-      ${_htmlMiniCuenta({ cuentas, tarjetas, sel })}
-      ${_htmlMiniCuotas()}
-      ${_htmlMiniFecha()}
-      ${_htmlMiniNota()}
-    </form>`;
-  }
-  return `
-    <form id="form-gasto" class="form-etapas" novalidate data-etapas${ficha ? ' data-ficha' : ''}>
-      ${fija}
-      <ol class="etapas" aria-label="Etapas">
-        ${etapas.map(([id, t]) => `<li class="etapa" data-etapa-de="${id}"><button type="button" class="etapa__b" data-gasto-ir="${id}" data-rotulo="${t}" disabled><span class="etapa__t">${t}</span></button></li>`).join('')}
-      </ol>
-      ${_htmlMonto({ sugerencias })}
-      ${_htmlCategoria({ categoriaFija })}
-      ${_htmlDetalle({ categoriaFija })}
-      ${_htmlRevisar({ edicion, ficha, categoriaFija })}
       ${_htmlMiniCuenta({ cuentas, tarjetas, sel })}
       ${_htmlMiniCuotas()}
       ${_htmlMiniFecha()}
@@ -668,21 +544,8 @@ export function montarFormGastoTelefono(form, { titulo, etapa = 'monto' }) {
   const teclado = form.querySelector('.papel-teclado');
   const sigues = form.querySelector('[data-gasto-sigues]');
 
-  // Cabecera: "Volver" a la izquierda en las etapas 2 y 3.
-  let atras = cab?.querySelector('[data-gasto-atras]');
-  if (cab && !atras) {
-    cab.insertAdjacentHTML('afterbegin', `<button type="button" class="btn btn-icon btn-ghost modal__atras" data-gasto-atras aria-label="Volver" hidden>${icon('arrow-left')}</button>`);
-    atras = cab.querySelector('[data-gasto-atras]');
-  }
-  // El comprobante lleva la cabecera bosque con el isotipo al centro y
-  // hojas en los extremos (GAS.C).
-  let marca = cab?.querySelector('[data-gasto-marca]');
-  if (cab && tituloEl && !marca) {
-    tituloEl.insertAdjacentHTML('beforebegin', `<span class="modal__marca" data-gasto-marca hidden>${isotipo()}</span>`);
-    cab.insertAdjacentHTML('beforeend', `<span class="modal__hojas" data-gasto-hojas hidden>${_pieza('decoracion-hojas', 'modal__hoja')}${_pieza('decoracion-hojas', 'modal__hoja modal__hoja--der')}</span>`);
-    marca = cab.querySelector('[data-gasto-marca]');
-  }
-  const hojas = cab?.querySelector('[data-gasto-hojas]');
+  // GAS.20e y 20g (ADR 209): sin "Volver" ni la banda bosque con el isotipo
+  // (GAS.C): se corrige tocando el renglón del papel.
   // GAS.15f (ADR 194 D1): la ficha dice su fecha bajo el nombre y lleva la
   // papelera junto a la ✕.
   const esFicha0 = 'ficha' in form.dataset;
@@ -695,21 +558,6 @@ export function montarFormGastoTelefono(form, { titulo, etapa = 'monto' }) {
   }
 
   const valorMonto = () => desdeMiles(monto.value) ?? 0;
-  /** Lo elegido en un paso, para su segmento (GAS.13f). */
-  const valorDeEtapa = (id) => {
-    if (id === 'monto') return valorMonto() > 0 ? f(valorMonto()) : '';
-    const cat = form.querySelector('input[name="categoria"]:checked')?.value ?? '';
-    if (id === 'categoria') {
-      if (cat === CATEGORIA_NUEVA_VALUE) return form.querySelector('[name="categoriaNuevaNombre"]')?.value.trim() ?? '';
-      return cat;
-    }
-    if (id === 'detalle') {
-      const marcada = form.querySelector('[data-sub-grupo]:not([disabled]) input[name="subcategoriaId"]:checked');
-      if (!marcada) return '';
-      return marcada.value ? (marcada.closest('label')?.querySelector('.chip-cat__label')?.textContent.trim() ?? '') : 'Otra cosa';
-    }
-    return '';
-  };
   const categoria = () => form.querySelector('input[name="categoria"]:checked')?.value ?? '';
   // GAS.5c (ADR 162 D1): "¿En qué fue?" va si la categoría tiene
   // subcategorías o si hay que preguntar si fue necesidad o deseo. Se decide
@@ -720,11 +568,6 @@ export function montarFormGastoTelefono(form, { titulo, etapa = 'monto' }) {
     || preguntaNecesidadODeseo(cat, sub, S.categoriasPersonalizadas ?? []);
   const necesitaDetalle = (cat = categoria()) => etapas.includes('detalle') && (tieneSub(cat) || pide(cat, null));
   const grupoCaracter = () => form.querySelector('[data-caracter-grupo]');
-  const anterior = (e) => {
-    let i = etapas.indexOf(e) - 1;
-    if (etapas[i] === 'detalle' && !necesitaDetalle()) i -= 1;
-    return etapas[Math.max(0, i)];
-  };
   /**
    * GAS.10c (ADR 185 D4): la cabecera es la categoría (su teja en su tono y
    * su nombre) y "Necesidad" y "Deseo" van dentro de la opción elegida, sin
@@ -779,8 +622,6 @@ export function montarFormGastoTelefono(form, { titulo, etapa = 'monto' }) {
   const esFicha = 'ficha' in form.dataset;
   const pintarCabecera = () => {
     if (!tituloEl) return;
-    if (marca) marca.hidden = !(esFicha && actual === 'revisar');
-    if (hojas) hojas.hidden = !(esFicha && actual === 'revisar');
     if (esFicha && actual === 'revisar') {
       // GAS.15f (ADR 194 D1): el nombre del gasto, como su fila, y debajo su
       // fecha; sin la banda bosque.
@@ -794,22 +635,11 @@ export function montarFormGastoTelefono(form, { titulo, etapa = 'monto' }) {
       if (subCab) { subCab.textContent = fecha ? _fechaLargaGasto(fecha) : ''; subCab.hidden = true; }
       const papelera = cab?.querySelector('[data-gasto-papelera]');
       if (papelera && form.dataset.id) papelera.dataset.id = form.dataset.id;
-      if (atras) atras.hidden = true;
       cab?.setAttribute('data-etapa-cab', 'ficha');
       return;
     }
-    // GAS.15e (ADR 193 D2): la hoja dice su título en todos los pasos, con la
-    // barra de pasos también en "Revisar"; "Revisa tu gasto" va en el papel.
+    // GAS.15e (ADR 193 D2): la hoja dice su título en todas las etapas.
     tituloEl.textContent = titulo;
-    // GAS.20e: en el papel no hay "Volver": se toca el renglón.
-    if (atras && enPapel) atras.hidden = true;
-    else if (atras) {
-      atras.hidden = actual === 'monto';
-      const volver = anterior(actual);
-      atras.setAttribute('aria-label', volver === 'detalle' ? 'Volver a en qué fue'
-        : volver === 'categoria' ? 'Volver a la categoría' : 'Volver al monto');
-    }
-    // "revisar" es la banda bosque de la ficha; el recibo nuevo va sin ella.
     cab?.setAttribute('data-etapa-cab', actual === 'revisar' ? 'recibo' : actual);
   };
 
@@ -887,33 +717,16 @@ export function montarFormGastoTelefono(form, { titulo, etapa = 'monto' }) {
     actual = etapa;
     form.dataset.etapaActual = etapa;
     if (enPapel) {
-      form.classList.remove('form-papel--abierta');
+      // GAS.20g: sin la tira antes de mover el papel; si no, al volver a
+      // aparecer el papel el navegador conserva el desplazamiento de la tira
+      // y el papel completo empieza cortado arriba (320 x 568).
+      form.classList.remove('form-papel--abierta', 'form-papel--tira');
       teclado?.removeAttribute('data-abierta');
       tira?.setAttribute('aria-expanded', 'false');
       form.classList.toggle('form-papel--listo', etapa === 'revisar');
       if (teclado) teclado.scrollTop = 0;
     }
     for (const s of form.querySelectorAll('[data-etapa]')) s.hidden = s.dataset.etapa !== etapa;
-    const i = etapas.indexOf(etapa);
-    for (const li of form.querySelectorAll('.etapa')) {
-      const j = etapas.indexOf(li.dataset.etapaDe);
-      li.classList.toggle('etapa--hecha', j < i);
-      li.classList.toggle('etapa--on', j === i);
-      if (j === i) li.setAttribute('aria-current', 'step');
-      else li.removeAttribute('aria-current');
-      // GAS.13f (ADR 188 D6): lo hecho dice lo elegido ("$4.500", "Café") y
-      // se toca para volver a ese paso.
-      const b = li.querySelector('.etapa__b');
-      if (b) {
-        b.disabled = !(j < i);
-        const t = b.querySelector('.etapa__t');
-        if (t) t.textContent = j < i ? (valorDeEtapa(li.dataset.etapaDe) || b.dataset.rotulo) : b.dataset.rotulo;
-        // TEL.1c (ADR 199 D18): el nombre empieza por lo que se ve y dice
-        // para qué sirve ("$4.500, monto: volver a este paso").
-        if (j < i && t) b.setAttribute('aria-label', `${t.textContent}, ${b.dataset.rotulo.toLowerCase()}: volver a este paso`);
-        else b.removeAttribute('aria-label');
-      }
-    }
     if (etapa === 'revisar') pintar();
     if (etapa === 'detalle') pintarDetalle();
     if (enPapel) {
@@ -933,8 +746,9 @@ export function montarFormGastoTelefono(form, { titulo, etapa = 'monto' }) {
       return;
     }
     // Desde el monto se pasa por la categoría (se puede cambiar; tocar la
-    // misma teja sigue). Un pago de compromiso no tiene esa etapa.
-    irA(tieneCategoria ? 'categoria' : 'revisar');
+    // misma teja sigue). Un pago de compromiso no tiene esa etapa. GAS.20g
+    // (ADR 209 D13): en la ficha se cambió solo la cifra: vuelve al papel.
+    irA(tieneCategoria && !esFicha ? 'categoria' : 'revisar');
   };
 
   const seguirDesdeCategoria = () => {
@@ -1080,14 +894,6 @@ export function montarFormGastoTelefono(form, { titulo, etapa = 'monto' }) {
     }
   });
 
-  if (atras) {
-    atras.onclick = () => {
-      // Con una mini-hoja abierta la cabecera está inert; por si acaso.
-      if ([...form.querySelectorAll('.mini-hoja')].some(miniHojaAbierta)) return;
-      irA(anterior(actual));
-    };
-  }
-
   _controles.set(form, { irA, pintar });
   pintarMonto();
   irA(etapa, { foco: false });
@@ -1096,121 +902,12 @@ export function montarFormGastoTelefono(form, { titulo, etapa = 'monto' }) {
 // ── EL RECIBO ────────────────────────────────────────────────────
 
 /**
- * Pinta el recibo desde los campos: la categoría y el monto arriba, la
- * cuenta con lo que le queda, las cuotas si es una tarjeta, la fecha, la nota
- * y, si la cuenta no alcanza, el aviso y "Guardar gasto" apagado.
+ * Pinta el papel desde los campos (GAS.20e y 20g, ADR 209): lo comparten el
+ * gasto nuevo y su ficha.
  * @param {HTMLFormElement} form
  */
 function _pintarRecibo(form) {
-  if ('gastoPapel' in form.dataset) { _pintarPapelGasto(form); return; }
-  const m = desdeMiles(form.querySelector('#gasto-monto')?.value) ?? 0;
-  const cat = form.querySelector('input[name="categoria"]:checked')?.value ?? '';
-  const personalizadas = S.categoriasPersonalizadas ?? [];
-  const nombreNueva = form.querySelector('[name="categoriaNuevaNombre"]')?.value?.trim();
-  const nombreCat = cat === CATEGORIA_NUEVA_VALUE ? (nombreNueva || 'Otra categoría') : cat;
-  const simbolo = cat === CATEGORIA_NUEVA_VALUE
-    ? (form.querySelector('[name="categoriaNuevaIcono"]')?.value || 'i-plus')
-    : iconoDeCategoriaGasto(cat, personalizadas);
-
-  const set = (sel, html) => { const el = form.querySelector(sel); if (el) el.innerHTML = html; };
-  // La categoría y el monto, una vez cada uno (ADR 156 D3). FAC.1 (ADR 180
-  // D3): la categoría es la primera fila de la factura, con su glifo de
-  // contorno, y la cifra queda sola arriba con "COP".
-  set('[data-recibo-teja]', iconoCategoria(simbolo));
-  // GAS.10d (ADR 185 D5): el glifo de la categoría va en su tono.
-  form.querySelector('#gasto-fila-categoria')?.style.setProperty('--recibo-tono', `var(--fk-cat-${tonoDeCategoria(cat)})`);
-  set('#gasto-fila-categoria [data-fila-v]', `<span data-recibo-cat>${_esc(nombreCat || 'Elegir')}</span>`);
-  form.querySelector('#gasto-fila-categoria')?.classList.toggle('recibo__fila--vacia', !nombreCat);
-  set('[data-recibo-monto]', `<span class="recibo__signo">$</span>${_esc(f(m).replace(/^-?\$/, ''))}`);
-  // La cifra comparte el ancho con la ilustración: baja de tamaño antes de partirse.
-  const cifra = form.querySelector('[data-recibo-monto]');
-  cifra?.classList.toggle('recibo__monto--largo', f(m).length > 8);
-  cifra?.classList.toggle('recibo__monto--enorme', f(m).length > 11);
-  const sub = nombreSubcategoriaGasto({ categoria: cat, subcategoriaId: form.querySelector('[data-sub-grupo]:not([disabled]) input[name="subcategoriaId"]:checked')?.value });
-  _pintarFilaDetalle(form, sub);
-
-  // Sale de.
-  const origen = form.querySelector('input[name="cuentaId"]:checked')?.value ?? '';
-  const filaCuenta = form.querySelector('#gasto-fila-cuenta');
-  const esTarjeta = origen.startsWith(TARJETA_PREFIJO);
-  const edicion = Boolean(form.dataset.id);
-  let plan = null;
-  if (filaCuenta) {
-    const figura = filaCuenta.querySelector('[data-fila-figura]');
-    const k = filaCuenta.querySelector('.recibo__k');
-    const v = filaCuenta.querySelector('[data-fila-v]');
-    const s = filaCuenta.querySelector('[data-fila-s]');
-    filaCuenta.querySelector('.recibo__campo use')?.setAttribute('href', esTarjeta ? '#i-deudas' : '#i-cuentas');
-    // GAS.13g (ADR 188 D6): la cuenta va con el logo de su banco o el billete
-    // del efectivo, en el lugar del ícono.
-    filaCuenta.classList.toggle('recibo__fila--con-logo', !esTarjeta && (S.cuentas ?? []).some(x => x.id === origen));
-    if (esTarjeta) {
-      const t = (S.compromisos ?? []).find(c => c.id === origen.slice(TARJETA_PREFIJO.length));
-      k.textContent = 'Tarjeta de crédito';
-      figura.innerHTML = t ? tejaTarjeta(t) : '';
-      v.textContent = t?.descripcion ?? 'Tarjeta';
-      // GAS.10d (ADR 185 D5): lo que queda, al lado del nombre.
-      s.innerHTML = t ? `cupo ${_plata(Math.max(_cupo(t) - m, 0))}` : '';
-    } else {
-      const c = (S.cuentas ?? []).find(x => x.id === origen);
-      // "Pagado con" (GAS.15e, ADR 193 D2; antes "Cuenta de origen", FAC.1):
-      // la entidad ("Bancolombia") y a su lado lo que queda (GAS.10d, ADR 185
-      // D5: sin el tipo, como el tablero). El efectivo dice "Sale de".
-      k.textContent = c && bancoClase(c.banco) === 'efectivo' ? 'Sale de' : 'Pagado con';
-      figura.innerHTML = c ? bancoAvatar(c.banco, c.icono) : '';
-      // Sin el tipo, dos cuentas del mismo banco se distinguen por su nombre.
-      const homonima = c && (S.cuentas ?? []).some(x => x.activa !== false && x.id !== c.id
-        && nombreCortoCuenta(x) === nombreCortoCuenta(c));
-      const nombreCuenta = c ? (homonima ? c.nombre : nombreCortoCuenta(c)) : 'Elige una cuenta';
-      // SIT.2a (ADR 203 D4): en la ficha, "Bancolombia Ahorros" es una
-      // unidad (el tipo atenuado al lado) y "Te queda" va en el renglón de abajo.
-      const tipoFicha = c && 'ficha' in form.dataset ? tipoDeCuenta(c) : '';
-      v.innerHTML = `${_esc(nombreCuenta)}${tipoFicha ? ` <span class="fk-unidad recibo__cuenta-tipo">${_esc(tipoFicha)}</span>` : ''}`;
-      // GAS.5b (ADR 161 D2): al editar, lo que este gasto ya había
-      // descontado de la misma cuenta vuelve a contar como disponible.
-      const anterior = edicion ? (S.gastos ?? []).find(g => g.id === form.dataset.id) ?? null : null;
-      const devuelve = anterior && anterior.cuentaId === c?.id && anterior.sinEfectoSaldo !== true
-        ? Number(anterior.monto) || 0 : 0;
-      const disponible = (c?.saldo ?? 0) + devuelve;
-      plan = c && anterior?.sinEfectoSaldo !== true ? planSiNoAlcanza(S.cuentas, m, c.id, anterior) : null;
-      // GMF.1b (ADR 165 D4): lo que queda ya descuenta el 4x1000, y se dice.
-      const gmf = c && !plan && anterior?.sinEfectoSaldo !== true
-        ? gmfDeRetiro(c.id, m, form.querySelector('#gasto-fecha')?.value || hoy(), { excluirId: anterior?.id ?? null, disponible })
-        : 0;
-      // SIT.1d (ADR 202 D8): en la ficha, la entidad, su tipo y lo que queda,
-      // cada uno en su renglón ("Bancolombia", "Ahorros", "Te queda
-      // $2.845.300"). Al registrar sigue "queda $X" sin el tipo (ADR 185 D5).
-      const enFicha = 'ficha' in form.dataset;
-      const saldo = !c ? ''
-        : plan ? (enFicha ? `Tienes <span class="fk-unidad">${_plata(disponible)}</span>` : `tienes ${_plata(disponible)}`)
-          : (enFicha ? `Te queda <span class="fk-unidad">${_plata(disponible - m - gmf)}</span>` : `queda ${_plata(disponible - m - gmf)}`);
-      const lineaGMF = gmf > 0 ? `<span class="recibo__gmf">Incluye ${_plata(gmf)} de 4x1000</span>` : '';
-      s.innerHTML = [saldo && `<span>${saldo}</span>`, lineaGMF].filter(Boolean).join('');
-    }
-    filaCuenta.classList.toggle('recibo__fila--alerta', Boolean(plan));
-  }
-
-  // Cuotas (solo con tarjeta: index.js muestra u oculta la fila).
-  const cuotas = Number(form.querySelector('input[name="cuotas"]:checked')?.value) || 1;
-  const filaCuotas = form.querySelector('#grupo-gasto-cuotas');
-  if (filaCuotas) filaCuotas.querySelector('[data-fila-v]').textContent = cuotas === 1 ? '1 cuota' : `${cuotas} cuotas`;
-
-  // Fecha, en una línea: "Hoy, 16 de noviembre".
-  const filaFecha = form.querySelector('#gasto-fila-fecha');
-  if (filaFecha) filaFecha.querySelector('[data-fila-v]').textContent = fechaDelRecibo(form.querySelector('#gasto-fecha')?.value ?? '');
-
-  // Nota.
-  const nota = form.querySelector('[name="nota"]')?.value?.trim() ?? '';
-  const filaNota = form.querySelector('#gasto-fila-nota');
-  if (filaNota) {
-    filaNota.querySelector('[data-fila-v]').textContent = nota || 'Opcional';
-    filaNota.querySelector('[data-fila-accion]').innerHTML = nota ? 'Cambiar' : `${icon('plus')}Agregar`;
-    filaNota.setAttribute('aria-label', nota ? `Nota: ${nota}. Cambiar` : 'Agregar nota');
-    filaNota.classList.toggle('recibo__fila--vacia', !nota);
-  }
-
-  _pintarAvisoSaldo(form, plan);
-  _pintarHormiga(form, { cat, m, origen });
+  _pintarPapelGasto(form);
 }
 
 /**
@@ -1411,69 +1108,6 @@ function _pintarHormiga(form, { cat, m, origen }) {
   caja.hidden = !h;
   const t = caja.querySelector('[data-hormiga-texto]');
   if (t) t.innerHTML = h ? `Finko lo cuenta como <strong>gasto hormiga</strong>: ${h.veces}.º ${_esc(h.etiqueta.toLowerCase())} en 30 días` : '';
-}
-
-/**
- * La fila "Detalle" del recibo (SUS.2a; GAS.5c, ADR 162 D1; GAS.10d, ADR 185
- * D5, antes "¿En qué fue?" o "¿Necesidad o deseo?"): se ve si la
- * categoría elegida tiene subcategorías o lleva la pregunta, que es lo que
- * `sincronizarDetalleCategoria` (index.js) dejó habilitado. Dice lo elegido y
- * la respuesta ("Taxi · Deseo") y lleva a la etapa "¿En qué fue?".
- * @param {HTMLFormElement} form
- * @param {string|null} sub - nombre de la subcategoría elegida.
- */
-function _pintarFilaDetalle(form, sub) {
-  const fila = form.querySelector('#gasto-fila-detalle');
-  if (!fila) return;
-  const grupoSub = form.querySelector('[data-sub-grupo]:not([disabled])');
-  const conPregunta = Boolean(form.querySelector('[data-caracter-grupo]:not([disabled])'));
-  fila.hidden = !grupoSub && !conPregunta;
-  if (fila.hidden) return;
-  const respuesta = conPregunta ? form.querySelector('[data-caracter-grupo] input[name="caracter"]:checked')?.value : null;
-  const otra = grupoSub?.querySelector('input[name="subcategoriaId"][value=""]:checked') ? 'Otra cosa' : null;
-  // GAS.13f (ADR 188 D6): lo que depende y no se contestó se pregunta aquí,
-  // en la fila Detalle, no en un bloque aparte.
-  const sinContestar = conPregunta && !respuesta ? '¿Necesidad o deseo?' : null;
-  // GAS.15e (ADR 193 D2): "Tinto" y, al lado y más chica, "· Necesidad".
-  const eleccion = grupoSub ? (sub ?? otra) : null;
-  const caracter = { gusto: 'Deseo', necesidad: 'Necesidad' }[respuesta] ?? sinContestar;
-  // SIT.2a (ADR 203 D4): en la factura, la subcategoría va en el segundo
-  // renglón de la categoría (se toca una vez y se cambian las dos); la fila
-  // Detalle solo queda para "¿Necesidad o deseo?".
-  if ('ficha' in form.dataset) {
-    const sCat = form.querySelector('#gasto-fila-categoria [data-fila-s]');
-    if (sCat) sCat.textContent = sub ?? '';
-    fila.hidden = !conPregunta;
-    if (fila.hidden) return;
-    fila.querySelector('[data-fila-v]').textContent = caracter || 'Elegir';
-    const sD = fila.querySelector('[data-fila-s]');
-    if (sD) sD.textContent = '';
-    fila.classList.toggle('recibo__fila--vacia', !caracter);
-    return;
-  }
-  const v = eleccion ?? caracter;
-  fila.querySelector('[data-fila-v]').textContent = v || 'Elegir';
-  const s = fila.querySelector('[data-fila-s]');
-  if (s) s.textContent = eleccion && caracter ? `· ${caracter}` : '';
-  fila.classList.toggle('recibo__fila--vacia', !v);
-}
-
-/**
- * Cuando la cuenta elegida no alcanza (GAS.3, ADR 156 D6): un solo mensaje,
- * pegado a "Sale de", con lo que falta, y "Guardar gasto" apagado hasta que
- * se elija otra cuenta que alcance o una tarjeta. Cambiar de cuenta vuelve a
- * pintar el recibo, así que el mensaje sigue a la elegida.
- * @param {HTMLFormElement} form
- * @param {ReturnType<typeof planSiNoAlcanza>} plan
- */
-function _pintarAvisoSaldo(form, plan) {
-  const caja = form.querySelector('#gasto-aviso-saldo');
-  const guardar = form.querySelector('.recibo__pie [type="submit"]');
-  if (guardar) guardar.disabled = Boolean(plan);
-  if (!caja) return;
-  if (!plan) { caja.hidden = true; caja.innerHTML = ''; return; }
-  caja.hidden = false;
-  caja.innerHTML = `<p class="cuenta-pago__falta-caja">${icon('info')}<span><strong>No tienes saldo suficiente en esta cuenta: faltan ${_plata(plan.falta)}.</strong> Elige otro método de pago para completar el gasto.</span></p>`;
 }
 
 /** Escribe un monto en el campo del teclado de Finko (prellenar). */

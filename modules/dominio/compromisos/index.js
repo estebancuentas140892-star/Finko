@@ -34,6 +34,7 @@ import { wireIconoPicker } from '../../infra/icon-picker.js';
 import { resolverMarca, marcaEnCategoriaAgenda, marcaPorId, tejaMarca } from '../../infra/marcas.js';
 import { htmlFilaPapel, fechaPapel, saleDePapel, apilarParPapel } from '../../ui/papel.js';
 import { renderBannerProposito } from '../../ui/proposito.js';
+import { irAPreguntaDesdeResumen } from '../../ui/preguntas.js';
 import { prefijoMesBloque } from '../../infra/mes-bloque.js';
 import { esCategoriaAgenda, datoPagoDeFijo, DATO_PAGO_FIJO_OTROS } from '../../core/constants.js';
 import { validarCategoriaPersonalizada } from '../gastos/logic.js';
@@ -525,6 +526,28 @@ function _editarCompromiso(el) {
   if (formEl) formEl.dataset.id = id;
 
   abrirModal(overlay);
+  // GAS.20g (ADR 209 D13): desde la ficha de la deuda, el renglón tocado abre
+  // su pregunta con el valor puesto, como en la ficha del fijo.
+  _abrirEnPaso(formEl, el.dataset.paso);
+}
+
+/**
+ * Lleva un formulario de preguntas recién abierto a la pregunta de un dato:
+ * su id (`data-pregunta-id`) o, si es opcional, su rótulo (`data-opcional`).
+ * Va por el mismo renglón del papel que se tocaría (`data-preguntas-ir`), así
+ * que al seguir vuelve al papel completo. GAS.15g (el fijo) y GAS.20g (la deuda).
+ * @param {HTMLFormElement|null} form
+ * @param {string|undefined} paso
+ */
+function _abrirEnPaso(form, paso) {
+  if (!form || !paso) return;
+  const bloque = form.querySelector(`[data-pregunta-id="${CSS.escape(paso)}"]`)
+    ?? form.querySelector(`[data-opcional="${CSS.escape(paso)}"]`);
+  const pid = bloque?.dataset.preguntaId;
+  if (!pid) return;
+  const fila = form.querySelector(`[data-preguntas-ir="${CSS.escape(pid)}"]`);
+  if (fila) fila.click();
+  else irAPreguntaDesdeResumen(form, pid);
 }
 
 /**
@@ -904,14 +927,7 @@ function _editarGastoFijo(el) {
   abrirModal(overlay);
   // GAS.15g (ADR 194 D3): desde la ficha del fijo, el dato tocado abre su
   // pregunta, que vuelve a la factura al seguir (como tocarlo en ella).
-  const paso = el.dataset.paso;
-  if (paso) {
-    const form = document.getElementById('form-gasto-fijo');
-    const bloque = form?.querySelector(`[data-pregunta-id="${CSS.escape(paso)}"]`)
-      ?? form?.querySelector(`[data-opcional="${CSS.escape(paso)}"]`);
-    const pid = bloque?.dataset.preguntaId;
-    if (pid) form.querySelector(`[data-preguntas-ir="${CSS.escape(pid)}"]`)?.click();
-  }
+  _abrirEnPaso(document.getElementById('form-gasto-fijo'), el.dataset.paso);
 }
 
 /**

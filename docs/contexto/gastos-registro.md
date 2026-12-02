@@ -1,6 +1,6 @@
 # Ficha de contexto: Gastos, el registro
 
-> Revisado: 2026-12-01 (GAS.20e).
+> Revisado: 2026-12-01 (GAS.20g).
 
 > Cómo se registra un gasto: el formulario, la confirmación tras guardar y "Repetir". Partida de [`gastos.md`](gastos.md) el 2026-11-19 (GAS.9a) por el techo de 40 KB; los bloques se movieron sin cambios. Reglas de uso en [`README.md`](README.md).
 
@@ -20,7 +20,7 @@
 | Wiring de chips y atajos de fecha | `modules/dominio/gastos/index.js` | `_montarFormGasto()` | listener delegado de `change` en el form (categoría revela `#categoria-nueva-fields`; hoy/ayer escriben el date, "otra" lo revela) |
 | Edición: marcar chip de categoría y de fecha | `modules/dominio/gastos/index.js` | `_editarGasto()` | categoría legacy fuera de catálogo → ningún chip marcado, se re-elige (mismo comportamiento que tenía el select) |
 | Teléfono: etapas, recibo y mini-hojas (FORM.2b, ADR 142 D4) | `modules/dominio/gastos/telefono.js` | `renderFormGastoTelefono()`, `montarFormGastoTelefono()`, `irAEtapaGasto()`, `fechaDelRecibo()` | mismos `name` e ids que la columna (`#gasto-fecha` es `hidden` dentro de la mini-hoja de la fecha; `#grupo-gasto-cuotas` es la fila "Cuotas" del recibo). Editar, "Repetir" y un frecuente llaman `irAEtapaGasto(form, 'revisar')` tras prellenar. "Deshacer" (`_deshacerGastos`) vale también en escritorio |
-| Teléfono: la ficha editable (FORM.2d, ADR 142 D6) | `modules/dominio/gastos/telefono.js`, `index.js`, `detalle.js` | `_htmlFicha()`, `renderFormGastoTelefono({ ficha })`, `_guardarGasto` con `form.dataset.quedarse`, `_restaurarGasto()`, `htmlExtrasDetalleGasto()` | en el teléfono `gasto-detalle` y `editar-gasto` abren la ficha (`#form-gasto[data-ficha]`). Al volver al recibo se compara la firma de `FormData`; si cambió, `requestSubmit()` con `quedarse` (no cierra, repinta y avisa con "Deshacer"). Escritorio conserva la hoja del ADR 119 |
+| Teléfono: la ficha editable (FORM.2d, ADR 142 D6) | `modules/dominio/gastos/telefono.js`, `index.js`, `detalle.js` | `_htmlFichaPapel()` (GAS.20g: el papel del gasto con `data-ficha`), `renderFormGastoTelefono({ ficha })`, `_guardarGasto` con `form.dataset.quedarse`, `_restaurarGasto()`, `htmlExtrasDetalleGasto()` | en el teléfono `gasto-detalle` y `editar-gasto` abren la ficha (`#form-gasto[data-ficha]`). Al volver al recibo se compara la firma de `FormData`; si cambió, `requestSubmit()` con `quedarse` (no cierra, repinta y avisa con "Deshacer"). Escritorio conserva la hoja del ADR 119 |
 | Teléfono: lógica pura | `modules/dominio/gastos/logic.js` | `ordenarCategoriasPorUso()`, `cuentaHabitual()`, `planSiNoAlcanza()` | el plan es la cuenta y lo que falta: apaga "Guardar gasto" (ADR 156 D6); el teléfono no reparte |
 | Ayer en ISO local | `modules/dominio/gastos/view.js` | `ayerIso()` | exportada desde FORM.1a (antes `_ayerIso` privada) |
 | Componentes CSS del lenguaje | `styles/components/forms.css` | bloque "FORMULARIOS V2" | ver ficha [`captura.md`](captura.md), sección "Lenguaje de formularios v2" |

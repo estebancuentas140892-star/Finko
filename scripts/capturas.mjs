@@ -238,6 +238,32 @@ const PANTALLAS = [
     listo: '#modal-pago-lote[data-open] .pago-papel',
   },
   {
+    // GAS.20g (ADR 209 D13): la ficha del gasto es su papel.
+    nombre: 'ficha-gasto', titulo: 'Ficha de un gasto', ruta: '#gast',
+    antes: (page) => page.evaluate(() => {
+      const b = document.createElement('button');
+      b.dataset.action = 'editar-gasto';
+      b.dataset.id = 'g2';
+      document.body.appendChild(b);
+      b.click();
+      b.remove();
+    }),
+    listo: '#modal-gasto[data-open] #form-gasto[data-ficha]',
+  },
+  {
+    // GAS.20g (ADR 209 D13): la ficha de la deuda es su papel.
+    nombre: 'ficha-deuda', titulo: 'Ficha de una deuda', ruta: '#deudas',
+    antes: (page) => page.evaluate(() => {
+      const b = document.createElement('button');
+      b.dataset.action = 'compromiso-detalle';
+      b.dataset.id = 'd2';
+      document.body.appendChild(b);
+      b.click();
+      b.remove();
+    }),
+    listo: '#modal-detalle-fila[data-open] .ficha-papel',
+  },
+  {
     nombre: 'deuda-entidad', titulo: 'Deuda con una entidad', ruta: '#deudas',
     antes: (page) => page.locator('.deudas-agregar[data-tipo="deuda-entidad"]').click(),
     listo: '#modal-compromiso[data-open] #form-compromiso',

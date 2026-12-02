@@ -4330,8 +4330,8 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
 /* ════════════════════════════════════════════════════════════
    GAS.20e (ADR 209 D6): el nuevo gasto en papel y teclado, en coral.
    El papel "Comprobante" crece con lo respondido; abajo, la etapa de
-   ahora sin barra de pasos. La ficha (data-ficha) sigue con su
-   factura.
+   ahora sin barra de pasos. La ficha (data-ficha) también, desde
+   GAS.20g.
    ════════════════════════════════════════════════════════════ */
 #form-gasto.form-papel { flex: 1 1 auto; min-height: 0; gap: 0; }
 #form-gasto.form-papel:not(.form-papel--tira) > .papel-teclado { flex: none; }
@@ -4472,3 +4472,46 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
 #form-gasto.form-papel .etapa-gasto--detalle [data-caracter-grupo] { margin-top: 4px; }
 #form-gasto.form-papel .etapa-gasto--detalle [data-caracter-grupo] > legend { padding: 0 0 10px; font-size: 1.0625rem; font-weight: var(--fk-font-extrabold); }
 #form-gasto.form-papel [data-caracter-grupo] .chip-cat { flex-direction: row; gap: 8px; min-height: 52px; }
+
+/* ════════════════════════════════════════════════════════════
+   GAS.20g (ADR 209 D13): las fichas son el mismo papel. Cada
+   renglón se toca para cambiarlo; abajo, una acción principal.
+   La papelera va junto a la ✕.
+   ════════════════════════════════════════════════════════════ */
+/* El gasto: la pista, el límite si lo hay, "Repetir este gasto" y la
+   salida a Movimientos. */
+#form-gasto.form-papel .etapa-gasto--ficha { gap: 12px; }
+#form-gasto.form-papel .etapa-gasto--ficha .ficha__pista { margin: 0; }
+#form-gasto.form-papel .etapa-gasto--ficha .ficha__extras:empty { display: none; }
+#form-gasto.form-papel .etapa-gasto--ficha .ficha__extras .detalle-gasto__limite { margin: 0; text-align: center; }
+#form-gasto.form-papel .etapa-gasto--ficha .ficha__acciones { margin: 0; }
+#form-gasto.form-papel .etapa-gasto--ficha .ficha__repetir {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid var(--fk-border-default);
+  border-radius: var(--fk-radius-full);
+  background: none;
+  font-size: 0.9375rem;
+  font-weight: var(--fk-font-semibold);
+}
+#form-gasto.form-papel .etapa-gasto--ficha .ficha__salida { align-self: center; margin: 0; }
+
+/* La deuda: la hoja de la fila con el papel arriba y la bandeja abajo, a
+   todo el ancho. */
+.ficha-papel { display: flex; flex-direction: column; }
+.ficha-papel .papel { display: block; }
+.ficha-papel .papel-zona { overflow: visible; }
+.ficha-papel .papel__fila { width: 100%; }
+.ficha-papel .papel__cifra { display: flex; }
+.ficha-papel .papel__cifra .papel__sub { font-size: 0.8125rem; color: var(--fk-factura-tinta-2); }
+.ficha-papel__bandeja { gap: 12px; }
+.ficha-papel__bandeja > :is(.detalle-cuenta__rotulo, .detalle-compromiso__rotulo) { margin: 0; }
+.ficha-papel__acciones { display: flex; flex-direction: column; gap: 10px; }
+.ficha-papel__acciones .btn { width: 100%; min-height: 48px; justify-content: center; gap: 8px; border-radius: var(--fk-radius-full); }
+.ficha-papel__acciones .btn-secondary { min-height: 46px; border: 1px solid var(--fk-border-default); background: none; }
+.ficha-papel__acciones .btn .icon { width: 18px; height: 18px; }
+.ficha-deuda__cab { align-items: center; }
+@media (max-width: 1023.98px) {
+  .detalle-fila:has(.ficha-papel) .detalle-fila__body { padding-bottom: 0; }
+  .detalle-fila__body > .ficha-papel { margin-inline: calc(-1 * var(--fk-space-5)); }
+}

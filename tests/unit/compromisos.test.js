@@ -2936,9 +2936,6 @@ describe('htmlDetalleCompromiso() - la hoja de un pago (ADR 132 D7)', () => {
     document.body.innerHTML = `<div id="h">${htmlDetalleCompromiso(c, { prefijoMes: '2026-11', monto })}</div>`;
     return document.getElementById('h');
   };
-  const datos = (el) => Object.fromEntries([...el.querySelectorAll('.detalle-gasto__dato')]
-    .map(d => [d.querySelector('dt').textContent, d.querySelector('dd').textContent]));
-  const acciones = (el) => [...el.querySelectorAll('[data-action="registrar-abrir"]')].map(b => b.dataset.targetAction);
 
   beforeEach(() => {
     vi.useFakeTimers();
@@ -2949,17 +2946,37 @@ describe('htmlDetalleCompromiso() - la hoja de un pago (ADR 132 D7)', () => {
   });
   afterEach(() => vi.useRealTimers());
 
-  it('una deuda: la cuota del mes, cuándo vence, cuánto falta, la tasa y el día de pago', () => {
+  // GAS.20g (ADR 209 D13): la ficha de la deuda es su papel; cada renglón
+  // abre "Editar deuda" en su pregunta.
+  it('una deuda: el papel con quién, "Te falta", la cuota con su vencimiento, cuándo se paga y la tasa; "Abonar" abajo', () => {
     const el = hoja(visa, 385_000);
     expect(el.querySelector('#detalle-fila-titulo').textContent).toBe('Tarjeta Bancolombia');
-    expect(el.querySelector('.detalle-fila__sub').textContent).toBe('Deuda con entidad · Tarjeta de crédito');
-    expect(el.querySelector('.detalle-compromiso__rotulo').textContent).toBe('Cuota de noviembre');
-    expect(el.querySelector('.detalle-fila__monto').textContent).toBe(f(385_000));
-    expect(el.querySelector('.detalle-fila__cuando').textContent).toBe('Vence el miércoles 25');
-    expect(datos(el)).toEqual({ 'Te falta pagar': f(4_850_000), 'Tasa': '2,1 % mensual', 'Se paga': 'El 25 de cada mes' });
-    expect(acciones(el)).toEqual(['abrir-abono', 'editar-compromiso', 'eliminar-compromiso']);
-    expect(el.querySelector('[data-target-action="abrir-abono"]').textContent.trim()).toBe(`Abonar ${f(385_000)}`);
-    expect(el.querySelector('.detalle-fila__accion--peligro').textContent.trim()).toBe('Eliminar esta deuda');
+    expect(el.querySelector('.papel .factura__tipo').textContent).toBe('Deuda');
+    expect([...el.querySelectorAll('.papel__quien .papel__v')].map(v => v.textContent)).toEqual(['Tarjeta Bancolombia', 'Tarjeta de crédito']);
+    expect(el.querySelector('.papel__cifra .papel__k-cifra').textContent).toBe('Te falta');
+    expect(el.querySelector('.papel__cifra .papel__monto').textContent).toBe(f(4_850_000));
+    const filas = Object.fromEntries([...el.querySelectorAll('.papel__fila')]
+      .map(b => [b.querySelector('.papel__k-chico').textContent, b.querySelector('.papel__v-fila').textContent]));
+    expect(filas).toEqual({ 'Cuota de noviembre': f(385_000), 'Se paga': 'El 25 de cada mes', 'Tasa de interés': '2,1 % mensual' });
+    expect(el.querySelector('[data-paso="cuota"] .papel__sub').textContent).toBe('Vence el miércoles 25');
+    const pasos = [...el.querySelectorAll('[data-target-action="editar-compromiso"]')].map(b => b.dataset.paso);
+    expect(pasos).toEqual(['entidad', 'credito', 'saldo', 'cuota', 'dia', 'Tasa de interés', 'Cuotas que faltan', 'Nota']);
+    expect([...el.querySelectorAll('.papel__mas')].map(b => b.textContent.trim())).toEqual(['Cuotas que faltan', 'Nota']);
+    // Abajo, "Abonar" con la cifra; eliminar es la papelera junto a la ✕.
+    expect(el.querySelector('.ficha-papel__acciones [data-target-action="abrir-abono"]').textContent.trim()).toBe(`Abonar ${f(385_000)}`);
+    const papelera = el.querySelector('.ficha-fijo__papelera');
+    expect([papelera.dataset.targetAction, papelera.getAttribute('aria-label')]).toEqual(['eliminar-compromiso', 'Eliminar esta deuda']);
+    expect(el.querySelector('.detalle-fila__accion--peligro, .detalle-gasto__dato')).toBeNull();
+  });
+
+  it('GAS.20g (ADR 209 D14): la cuota vencida va en ámbar en su renglón; con pagos, "Ver sus pagos"', () => {
+    vi.setSystemTime(new Date(2026, 10, 27, 10));
+    S.gastos = [{ id: 'p1', compromisoId: 'd1', fecha: '2026-10-25', monto: 385_000 }];
+    const el = hoja(visa, 385_000);
+    const cuota = el.querySelector('[data-paso="cuota"]');
+    expect(cuota.classList.contains('papel__fila--alerta')).toBe(true);
+    expect(cuota.querySelector('.papel__sub').textContent).toBe('Venció el miércoles 25');
+    expect(el.querySelector('[data-target-action="compromiso-ver-pagos"]').textContent.trim()).toBe('Ver sus pagos');
   });
 
   // GAS.15g (ADR 194 D3): la ficha del fijo es la del lienzo: el papel con
@@ -2994,8 +3011,9 @@ describe('htmlDetalleCompromiso() - la hoja de un pago (ADR 132 D7)', () => {
 
   it('una deuda saldada se archiva en vez de eliminarse', () => {
     const el = hoja({ ...visa, saldoTotal: 0 }, 0);
-    expect(el.querySelector('.detalle-fila__cuando').textContent).toBe('Sin saldo pendiente');
-    expect(acciones(el)).toEqual(['editar-compromiso', 'archivar-compromiso']);
+    expect(el.querySelector('.papel__cifra .papel__sub').textContent).toBe('Sin saldo pendiente');
+    expect(el.querySelector('[data-target-action="archivar-compromiso"]')).not.toBeNull();
+    expect(el.querySelector('[data-target-action="abrir-abono"], [data-target-action="eliminar-compromiso"]')).toBeNull();
   });
 
   it('con el ojo puesto se tapan los montos y el botón dice solo "Abonar"', () => {

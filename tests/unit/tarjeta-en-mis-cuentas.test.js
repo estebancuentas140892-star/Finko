@@ -73,14 +73,14 @@ describe('la hoja de la tarjeta', () => {
     div.innerHTML = htmlDetalleCompromiso(c, { prefijoMes: '2026-11', monto: 120_000 });
     return div;
   };
-  const datos = (div) => Object.fromEntries([...div.querySelectorAll('.detalle-gasto__dato')]
-    .map(d => [d.querySelector('dt').textContent, d.querySelector('dd').textContent]));
 
+  // GAS.20g (ADR 209 D13): en el papel, el cupo es un renglón con lo disponible.
   it('dice su cupo y lo que queda de él', () => {
-    const d = datos(hoja(visa()));
-    expect(d.Cupo).toBe('$3.000.000');
-    expect(d.Disponible).toBe('$2.200.000');
-    expect(d['Te falta pagar']).toBe('$800.000');
+    const el = hoja(visa());
+    const cupo = el.querySelector('.papel__fila[data-paso="Cupo de la tarjeta"]');
+    expect(cupo.querySelector('.papel__v-fila').textContent).toBe('$3.000.000');
+    expect(cupo.querySelector('.papel__sub').textContent).toBe('Disponible $2.200.000');
+    expect(el.querySelector('.papel__cifra .papel__monto').textContent).toBe('$800.000');
   });
 
   it('desde Deudas lleva a Mis cuentas, donde se administra', () => {
@@ -97,7 +97,7 @@ describe('la hoja de la tarjeta', () => {
 
   it('una deuda que no es tarjeta no trae cupo ni la salida', () => {
     const div = hoja(credito());
-    expect(datos(div).Cupo).toBeUndefined();
+    expect(div.querySelector('[data-paso="Cupo de la tarjeta"]')).toBeNull();
     expect(div.querySelector('[data-action^="tc-ver"]')).toBeNull();
   });
 

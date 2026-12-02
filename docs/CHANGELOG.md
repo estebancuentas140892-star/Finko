@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(gastos): GAS.20g, las fichas del gasto y de la deuda son su papel · 2026-12-01
+
+[ADR 209](DECISIONS/209-un-papel-para-cada-operacion.md) D13; cierra GAS.20. Fichas: [`contexto/papel.md`](contexto/papel.md), [`contexto/gastos-registro.md`](contexto/gastos-registro.md) y [`contexto/deudas.md`](contexto/deudas.md). SW v880.
+
+- **La ficha de un gasto** es su papel "Comprobante": la cifra, la categoría con su detalle y la pastilla, "Sale de" y "Fecha", la nota. Cada renglón se toca y vuelve su control con el valor puesto; al volver, el cambio se guarda solo con "Deshacer". Abajo, "Toca un renglón para cambiarlo.", "Repetir este gasto" y la salida a Movimientos; la papelera, junto a la ✕. Sale la factura del teléfono.
+- **La ficha de una deuda** es su papel "Deuda": quién, "Te falta", la cuota del mes con su vencimiento (en ámbar si venció), "Se paga", la tasa y, en una tarjeta, el cupo; lo que falta, en "Agrega si quieres". Cada renglón abre "Editar deuda" en su pregunta. Abajo, "Abonar $410.000" y "Ver sus pagos"; la papelera, junto a la ✕.
+- **A 320 x 568 el papel completo ya no empieza cortado** al volver de la tira (también en el gasto nuevo).
+- `pnpm capturas` saca "Ficha de un gasto" y "Ficha de una deuda".
+- Pruebas: unitarias de las dos fichas (`gastos-telefono.test.js`, `compromisos.test.js`, `tarjeta-en-mis-cuentas.test.js`); E2E nuevo `fichas-papel.test.js` (las dos fichas a 393 y a 320) y en `a11y-gastos.test.js` (axe y zonas de 44 en los dos temas); `movil-mv2.test.js` y `formularios-telefono.test.js` al papel. Unitarias 6617/6617 (2 saltadas por la fecha), E2E 683/683 (5 saltadas; el puntaje de Análisis de `smoke.test.js` pasó al reintentar) con `--workers=2`.
+
 ### feat(gastos): GAS.20e, el nuevo gasto en papel y teclado · 2026-12-01
 
 [ADR 209](DECISIONS/209-un-papel-para-cada-operacion.md) D6. Fichas: [`contexto/papel.md`](contexto/papel.md) y [`contexto/gastos-registro.md`](contexto/gastos-registro.md). SW v879.

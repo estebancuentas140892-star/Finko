@@ -2,7 +2,7 @@
  * gastos-telefono.test.js - Registrar gasto en el teléfono (FORM.2b, ADR 142 D4).
  *
  * - Lógica pura: el orden de las tejas por uso, la cuenta habitual, qué falta
- *   cuando la cuenta no alcanza (GAS.3, ADR 156 D6) y la fecha del recibo.
+ *   cuando la cuenta no alcanza (GAS.3, ADR 156 D6) y la fecha de la ficha.
  * - Piezas de `ui/`: las semanas del calendario de Finko (meses que empiezan
  *   en cualquier día, bisiestos, cambio de año), la mini-hoja (se cierra sola
  *   con Escape, sin cerrar la hoja) y "Deshacer" en el aviso.
@@ -19,7 +19,7 @@ import { vaciarRendersProgramados } from '../../modules/infra/render.js';
 import { initGastos } from '../../modules/dominio/gastos/index.js';
 import { ordenarCategoriasPorUso, cuentaHabitual, planSiNoAlcanza } from '../../modules/dominio/gastos/logic.js';
 import { semanasDelMes, htmlCalendario, montarCalendario } from '../../modules/ui/calendario-finko.js';
-import { fechaDelRecibo, escribirMontoGasto, pintarReciboGasto } from '../../modules/dominio/gastos/telefono.js';
+import { fechaCortaGasto, escribirMontoGasto } from '../../modules/dominio/gastos/telefono.js';
 import { CATEGORIA_ILUSTRACION } from '../../modules/core/constants.js';
 import { htmlMiniHoja, abrirMiniHoja, miniHojaAbierta } from '../../modules/ui/mini-hoja.js';
 import { mostrarToast } from '../../modules/ui/toast.js';
@@ -122,17 +122,15 @@ describe('planSiNoAlcanza()', () => {
   });
 });
 
-describe('fechaDelRecibo()', () => {
+describe('fechaCortaGasto()', () => {
   beforeAll(() => { vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date(2026, 10, 16, 9, 0, 0)); });
   afterAll(() => { vi.useRealTimers(); });
 
-  // GAS.15e (ADR 193 D2): corta, como el lienzo.
-  it('hoy y ayer con el día; otro día con su nombre; otro año con el año', () => {
-    expect(fechaDelRecibo('2026-11-16')).toBe('Hoy, lun 16 nov');
-    expect(fechaDelRecibo('2026-11-15')).toBe('Ayer, dom 15 nov');
-    expect(fechaDelRecibo('2026-11-14')).toBe('Sáb 14 nov');
-    expect(fechaDelRecibo('2025-12-31')).toBe('Mié 31 dic 2025');
-    expect(fechaDelRecibo('no')).toBe('');
+  // GAS.15f (ADR 194 D2): la de "¿Eliminar este gasto?", corta.
+  it('el día con su nombre corto; otro año con el año', () => {
+    expect(fechaCortaGasto('2026-11-14')).toBe('Sáb 14 nov');
+    expect(fechaCortaGasto('2025-12-31')).toBe('Mié 31 dic 2025');
+    expect(fechaCortaGasto('no')).toBe('');
   });
 });
 
@@ -599,29 +597,59 @@ describe('FORM.2b - Registrar gasto por etapas en el teléfono', () => {
     expect(S.gastos.some(g => g.id === 'g1')).toBe(true);
   });
 
-  it('FORM.2d: editar abre la ficha del gasto, sin "Guardar"; GAS.15f: eliminar en la cabecera', () => {
+  it('GAS.20g (ADR 209 D13): la ficha es su papel, sin "Guardar"; abajo "Toca un renglón" y "Repetir este gasto"; la papelera junto a la ✕', () => {
     accion('editar-gasto', { id: 'g1' });
     const form = document.getElementById('form-gasto');
     expect('ficha' in form.dataset).toBe(true);
+    expect('gastoPapel' in form.dataset).toBe(true);
+    expect(form.dataset.papelColor).toBe('coral');
     expect(form.dataset.etapaActual).toBe('revisar');
-    expect(form.querySelector('[data-recibo-monto]').textContent).toBe('$10.000');
+    // Ni barra de pasos ni factura: el papel completo, sin renglón de ahora.
+    expect(form.querySelector('.etapas, .factura, [data-recibo-monto]')).toBeNull();
+    const cifra = form.querySelector('#gasto-papel-monto');
+    expect(cifra.querySelector('.papel__k-cifra').textContent).toBe('Gastaste');
+    expect(cifra.querySelector('.papel__monto').textContent).toBe('$10.000');
+    expect(form.querySelector('.papel__l--on')).toBeNull();
+    expect(form.querySelector('#gasto-papel-categoria').textContent.trim()).toBe('Café');
+    expect(form.querySelector('[data-gasto-papel-final]').hidden).toBe(false);
+    expect(form.querySelector('#gasto-papel-cuenta .papel__v-fila').textContent).toBe('Efectivo');
+    expect(form.querySelector('#gasto-papel-fecha .papel__v-fila').textContent).toBe('Martes 10 de noviembre');
+    expect(form.querySelector('#gasto-papel-falta').hidden).toBe(true);
     expect(form.querySelector('button[type="submit"]').hidden).toBe(true);
-    expect(form.querySelector('[data-gasto-otro]')).toBeNull();
-    // GAS.15f (ADR 194 D1): el nombre del gasto, su fecha y la papelera en la
-    // cabecera; "Gasto registrado" en el papel; "Repetir este gasto" y la salida.
+    expect(form.querySelector('[data-gasto-otro], .recibo__pie')).toBeNull();
+    // La cabecera: el nombre del gasto, la papelera y la ✕; sin isotipo, hojas ni "Volver".
     const papelera = document.querySelector('#modal-gasto .modal__header [data-gasto-papelera]');
     expect(papelera.dataset.id).toBe('g1');
     expect(papelera.getAttribute('aria-label')).toBe('Eliminar este gasto');
     expect(document.getElementById('modal-gasto-title').textContent).toBe('Café');
-    // SIT.2a (ADR 203 D4): la fecha solo en el comprobante; bajo el título no
-    // se repite. La instrucción va al pie.
     expect(document.querySelector('#modal-gasto [data-gasto-sub]').hidden).toBe(true);
-    expect(document.querySelector('#modal-gasto .ficha__pista').textContent).toBe('Toca un dato para cambiarlo.');
     expect(document.querySelector('#modal-gasto .modal__header').dataset.etapaCab).toBe('ficha');
-    expect(form.querySelector('[data-recibo-titulo]').textContent).toBe('Gasto registrado');
-    expect(form.querySelector('.ficha__salida').textContent.trim()).toBe('Ver los 2 gastos de Café en Movimientos');
+    expect(document.querySelector('#modal-gasto :is([data-gasto-marca], [data-gasto-hojas], [data-gasto-atras])')).toBeNull();
+    // Abajo: la pista, "Repetir este gasto" y la salida a Movimientos.
+    expect(form.querySelector('.ficha__pista').textContent).toBe('Toca un renglón para cambiarlo.');
     expect(form.querySelector('[data-action="repetir-gasto"]').textContent.trim()).toBe('Repetir este gasto');
-    expect(form.querySelector('.recibo__ayuda')).toBeNull();
+    expect(form.querySelector('.ficha__salida').textContent.trim()).toBe('Ver los 2 gastos de Café en Movimientos');
+  });
+
+  it('GAS.20g (ADR 209 D13): tocar la cifra vuelve al teclado con el valor puesto; al seguir, el papel y el cambio guardado', async () => {
+    document.querySelectorAll('.fk-toast__cerrar').forEach(b => b.click());
+    await new Promise(r => setTimeout(r, 450));
+    accion('editar-gasto', { id: 'g1' });
+    const form = document.getElementById('form-gasto');
+    form.querySelector('#gasto-papel-monto').click();
+    expect(form.dataset.etapaActual).toBe('monto');
+    expect(form.querySelector('#gasto-monto').value).toBe('10.000');
+    expect(form.querySelector('#gasto-papel-monto').classList.contains('papel__l--on')).toBe(true);
+    // Mientras cambia, la cabecera no ofrece borrar.
+    expect(document.querySelector('#modal-gasto .modal__header').dataset.etapaCab).toBe('monto');
+    escribirMontoGasto(form, 12_000);
+    form.querySelector('[data-gasto-seguir="monto"]').click();
+    // En la ficha, la cifra no pasa por la categoría: vuelve al papel.
+    expect(form.dataset.etapaActual).toBe('revisar');
+    await esperar();
+    expect(S.gastos.find(g => g.id === 'g1').monto).toBe(12_000);
+    expect(document.querySelector('#modal-gasto[data-open]')).not.toBeNull();
+    expect(form.querySelector('#gasto-papel-monto .papel__monto').textContent).toBe('$12.000');
   });
 
   it('FORM.2d: un cambio en la ficha se guarda solo y "Deshacer" lo devuelve', async () => {
@@ -629,7 +657,7 @@ describe('FORM.2b - Registrar gasto por etapas en el teléfono', () => {
     await new Promise(r => setTimeout(r, 450));
     accion('editar-gasto', { id: 'g1' });
     const form = document.getElementById('form-gasto');
-    form.querySelector('#gasto-fila-fecha').click();
+    form.querySelector('#gasto-papel-fecha').click();
     const ayer = form.querySelector('input[name="fechaOpcion"][value="ayer"]');
     ayer.checked = true;
     ayer.dispatchEvent(new Event('change', { bubbles: true }));
@@ -672,8 +700,8 @@ describe('FORM.2b - Registrar gasto por etapas en el teléfono', () => {
     accion('editar-gasto', { id: 'g1' });
     const form = document.getElementById('form-gasto');
     // Lo que el gasto ya descontó cuenta: en Efectivo le quedan sus $30.000.
-    expect(form.querySelector('#gasto-fila-cuenta').textContent).toContain('queda $30.000');
-    form.querySelector('#gasto-fila-cuenta').click();
+    expect(form.querySelector('#gasto-papel-cuenta .papel__sub').textContent).toBe('Te quedan $30.000');
+    form.querySelector('#gasto-papel-cuenta').click();
     const cero = form.querySelector('#gasto-mini-cuenta input[value="cero"]');
     cero.checked = true;
     cero.dispatchEvent(new Event('change', { bubbles: true }));
@@ -681,9 +709,10 @@ describe('FORM.2b - Registrar gasto por etapas en el teléfono', () => {
     expect(S.gastos.find(g => g.id === 'g1').cuentaId).toBe('efe');
     expect(S.cuentas.find(c => c.id === 'cero').saldo).toBe(0);
     expect(S.cuentas.find(c => c.id === 'efe').saldo).toBe(30_000);
-    const aviso = form.querySelector('#gasto-aviso-saldo');
-    expect(aviso.hidden).toBe(false);
-    expect(aviso.textContent).toContain('faltan $10.000');
+    // GAS.20g (ADR 209 D14): el renglón con el problema lo dice, en ámbar.
+    const fila = form.querySelector('#gasto-papel-cuenta');
+    expect(fila.classList.contains('papel__fila--alerta')).toBe(true);
+    expect(fila.querySelector('.papel__sub').textContent).toBe('Tiene $0, faltan $10.000');
   });
 
   // ── SUS.2a (ADR 147 D5): la subcategoría y "¿gusto o necesidad?" ──
@@ -855,55 +884,56 @@ describe('FORM.2b - Registrar gasto por etapas en el teléfono', () => {
     expect(S.gastos.find(g => g.id === 'r1').caracter).toBeNull();
   });
 
-  it('GAS.13f (ADR 188 D6): en la ficha, necesidad o deseo se contesta en la fila Detalle, sin bloque aparte', () => {
+  it('GAS.20g (ADR 209 D13): en la ficha, necesidad o deseo es la pastilla del detalle y se cambia tocándola', () => {
     S.config.hormiga = { tope: 20_000, limite: null, conceptos: {} };
     guardar('gastos', { id: 'g9', monto: 8_000, categoria: 'Otros', caracter: 'gusto', nota: 'Recarga celular', cuentaId: 'efe', fecha: '2026-11-12' });
     accion('editar-gasto', { id: 'g9' });
     const form = document.getElementById('form-gasto');
     expect(form.querySelector('.ficha__extras .detalle-gasto__caracter')).toBeNull();
-    expect(form.querySelector('#gasto-fila-detalle [data-fila-v]').textContent).toBe('Deseo');
-    form.querySelector('#gasto-fila-detalle').click();
+    const detalle = form.querySelector('#gasto-papel-detalle');
+    expect(detalle.hidden).toBe(false);
+    expect(detalle.querySelector('.papel__pastilla').textContent).toBe('Deseo');
+    detalle.click();
     expect(form.dataset.etapaActual).toBe('detalle');
     expect(form.querySelector('[data-caracter-grupo] input[value="gusto"]').checked).toBe(true);
+    // La nota del gasto es un renglón del papel, no "Agrega si quieres".
+    expect(form.querySelector('#gasto-papel-nota .papel__v-fila').textContent).toBe('Recarga celular');
     expect(form.querySelector('.ficha__salida').textContent.trim()).toBe('Ver el gasto de Otros en Movimientos');
   });
 
-  it('SUS.2a: editar un gasto con subcategoría la trae elegida', () => {
+  it('SUS.2a: editar un gasto con subcategoría la trae elegida; sin contestar, el papel pregunta', () => {
     guardar('gastos', { id: 'g3', monto: 4_000, categoria: 'Café', subcategoriaId: 'cafe-tinto', cuentaId: 'efe', fecha: '2026-11-12' });
     accion('editar-gasto', { id: 'g3' });
     const form = document.getElementById('form-gasto');
     expect(form.querySelector('[data-sub-grupo="Café"] input[value="cafe-tinto"]').checked).toBe(true);
-    expect(form.querySelector('[data-recibo-cat]').textContent).toBe('Café');
-    // SIT.2a (ADR 203 D4): en la factura la subcategoría va bajo la categoría;
-    // la fila Detalle queda para la pregunta (GAS.13f: un tinto depende y sin
-    // contestar se pregunta ahí).
-    expect(form.querySelector('#gasto-fila-categoria [data-fila-s]').textContent).toBe('Tinto');
-    expect(form.querySelector('#gasto-fila-detalle').hidden).toBe(false);
-    expect(form.querySelector('#gasto-fila-detalle [data-fila-v]').textContent).toBe('¿Necesidad o deseo?');
+    expect(form.querySelector('#gasto-papel-categoria').textContent.trim()).toBe('Café');
+    // GAS.20g: el detalle va bajo la categoría con su pastilla; un tinto
+    // depende del día (GAS.13f) y sin contestar se pregunta ahí.
+    const detalle = form.querySelector('#gasto-papel-detalle');
+    expect(detalle.querySelector('.papel__v').textContent).toBe('Tinto');
+    expect(detalle.querySelector('.papel__pastilla--falta').textContent).toBe('¿Necesidad o deseo?');
   });
 
   it('GAS.20e (ADR 209 D6): sin pasos ni "Volver"; cada renglón del papel vuelve a su pregunta', () => {
     const form = hastaElRecibo('Mercado');
     expect(form.querySelector('.etapa .etapa__t')).toBeNull();
-    expect(document.querySelector('#modal-gasto [data-gasto-atras]').hidden).toBe(true);
+    expect(document.querySelector('#modal-gasto [data-gasto-atras]')).toBeNull();
     form.querySelector('#gasto-papel-categoria').click();
     expect(form.dataset.etapaActual).toBe('categoria');
-    expect(document.querySelector('#modal-gasto [data-gasto-atras]').hidden).toBe(true);
+    expect(document.querySelector('#modal-gasto [data-gasto-atras]')).toBeNull();
     form.querySelector('#gasto-papel-monto').click();
     expect(form.dataset.etapaActual).toBe('monto');
     expect(form.querySelector('[data-gasto-papel-final]').hidden).toBe(true);
   });
 
-  it('GAS.13g (ADR 188 D6): el papel es "Finko" y el tipo; en la ficha, la cuenta va con el logo de su banco', () => {
+  it('GAS.13g (ADR 188 D6): el papel es "Finko" y el tipo, también en la ficha', () => {
     const form = hastaElRecibo('Mercado');
     const sello = form.querySelector('.papel .factura__sello');
     expect(sello.querySelector('.factura__marca').textContent).toBe('Finko');
     expect(sello.querySelector('.factura__tipo').textContent).toBe('Comprobante');
     accion('editar-gasto', { id: 'g1' });
     const ficha = document.getElementById('form-gasto');
-    const cuenta = ficha.querySelector('#gasto-fila-cuenta');
-    expect(cuenta.classList.contains('recibo__fila--con-logo')).toBe(true);
-    expect(cuenta.querySelector('.recibo__figura').innerHTML).not.toBe('');
+    expect(ficha.querySelector('.papel .factura__tipo').textContent).toBe('Comprobante');
   });
 
   // ── FAC.1 (ADR 180): el recibo es una factura ──
@@ -926,44 +956,10 @@ describe('FORM.2b - Registrar gasto por etapas en el teléfono', () => {
     expect(form.querySelector('#gasto-hormiga').hidden).toBe(true);
   });
 
-  it('FAC.1: la ficha es una factura: sello, título, cifra con COP, filas con su ícono, la nota aparte y barras', () => {
-    // GAS.20e (ADR 209 D6): el gasto nuevo es papel; la factura queda en la ficha (hasta GAS.20g).
-    guardar('gastos', { id: 'gm', monto: 5_000, categoria: 'Mercado', subcategoriaId: 'mercado-super', cuentaId: 'efe', fecha: '2026-11-12' });
-    accion('editar-gasto', { id: 'gm' });
-    const form = document.getElementById('form-gasto');
-    const factura = form.querySelector('[data-etapa="revisar"] .factura');
-    expect(factura.querySelector('.factura__sello').getAttribute('aria-hidden')).toBe('true');
-    expect(usoDe(factura, '.factura__disco')).toBe('#id-isotipo');
-    expect(factura.querySelector('[data-recibo-titulo]').textContent).toBe('Gasto registrado');
-    expect(factura.querySelector('.factura__cifra .factura__moneda').textContent).toBe('COP');
-    // La cifra va sola: la categoría es la primera fila, con su glifo, una vez.
-    expect(factura.querySelector('.factura__cifra').textContent).not.toContain('Mercado');
-    const filas = [...factura.querySelectorAll('.factura__filas:not(.factura__filas--nota) > .recibo__fila')].map(f => f.id);
-    expect(filas).toEqual(['gasto-fila-categoria', 'gasto-fila-detalle', 'gasto-fila-cuenta', 'grupo-gasto-cuotas', 'gasto-fila-fecha']);
-    expect(factura.querySelector('#gasto-fila-categoria .recibo__k').textContent).toBe('Categoría');
-    expect(factura.querySelector('#gasto-fila-categoria [data-recibo-cat]').textContent).toBe('Mercado');
-    expect(usoDe(factura, '#gasto-fila-categoria [data-recibo-teja]')).toBe('#c-mercado');
-    // Cada campo con su ícono de contorno del sprite; la nota, tras otro corte.
-    const iconos = {
-      'gasto-fila-detalle': 'c-etiqueta', 'gasto-fila-cuenta': 'i-cuentas', 'grupo-gasto-cuotas': 'i-recurring',
-      'gasto-fila-fecha': 'i-agenda', 'gasto-fila-nota': 'i-nota',
-    };
-    for (const [id, simbolo] of Object.entries(iconos)) {
-      expect(usoDe(factura, `#${id} .recibo__campo`)).toBe(`#${simbolo}`);
-      expect(HTML).toContain(`<symbol id="${simbolo}"`);
-    }
-    expect(factura.querySelector('.factura__filas--nota #gasto-fila-nota')).not.toBeNull();
-    const barras = factura.querySelector('.factura__barras');
-    expect(barras.getAttribute('aria-hidden')).toBe('true');
-    expect(barras.querySelector('path').getAttribute('d')).toMatch(/^M0 0h\d/);
-    // Ya no lleva las piezas del comprobante de GAS.C.
-    expect(factura.querySelector('.comprobante__pestana, .comprobante__destello, .comprobante__dibujo, .comprobante__glifo')).toBeNull();
-  });
-
-  it('FAC.1: cada categoría lleva su glifo en su fila; el catálogo de ilustraciones sigue en el sprite', () => {
+  it('GAS.20g (ADR 209 D13): en la ficha, la teja de la categoría lleva su glifo; el catálogo de ilustraciones sigue en el sprite', () => {
     accion('editar-gasto', { id: 'g1' });
     const form = document.getElementById('form-gasto');
-    expect(usoDe(form, '#gasto-fila-categoria [data-recibo-teja]')).toBe('#c-cafe');
+    expect(usoDe(form, '[data-gasto-papel-teja]')).toBe('#c-cafe');
     for (const id of new Set(Object.values(CATEGORIA_ILUSTRACION))) {
       expect(HTML).toContain(`<symbol id="${id}"`);
     }
@@ -973,8 +969,7 @@ describe('FORM.2b - Registrar gasto por etapas en el teléfono', () => {
     const form = hastaElRecibo('Mercado');
     const cab = document.querySelector('#modal-gasto .modal__header');
     expect(cab.dataset.etapaCab).toBe('recibo');
-    expect(cab.querySelector('[data-gasto-marca]').hidden).toBe(true);
-    expect(cab.querySelector('[data-gasto-hojas]').hidden).toBe(true);
+    expect(cab.querySelector('[data-gasto-marca], [data-gasto-hojas]')).toBeNull();
     expect(document.getElementById('modal-gasto-title').textContent).toBe('Nuevo gasto');
     form.querySelector('[data-gasto-ir="monto"]').click();
     expect(cab.dataset.etapaCab).toBe('monto');
@@ -1005,18 +1000,10 @@ describe('FORM.2b - Registrar gasto por etapas en el teléfono', () => {
     expect(usoDe(form, '#gasto-papel-cuenta .papel__ico')).toBe('#i-deudas');
   });
 
-  it('GAS.C: en la ficha, una cifra larga baja de tamaño para no partirse', () => {
+  it('GAS.20g (ADR 209 D4): en la ficha, una cifra larga se dice entera, sin puntos suspensivos', () => {
     accion('editar-gasto', { id: 'g1' });
     const form = document.getElementById('form-gasto');
-    const cifra = form.querySelector('[data-recibo-monto]');
-    expect(cifra.className).toBe('recibo__monto');
-    escribirMontoGasto(form, 12_345_678);
-    pintarReciboGasto(form);
-    expect(cifra.classList.contains('recibo__monto--largo')).toBe(true);
-    expect(cifra.classList.contains('recibo__monto--enorme')).toBe(false);
     escribirMontoGasto(form, 1_234_567_890);
-    pintarReciboGasto(form);
-    expect(cifra.textContent).toBe('$1.234.567.890');
-    expect(cifra.classList.contains('recibo__monto--enorme')).toBe(true);
+    expect(form.querySelector('#gasto-papel-monto .papel__monto').textContent).toBe('$1.234.567.890');
   });
 });

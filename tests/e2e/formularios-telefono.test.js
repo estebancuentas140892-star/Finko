@@ -207,7 +207,8 @@ test.describe('Agregar cuenta por tipo y por entidad (GAS.8h, ADR 182 D8)', () =
     await page.locator('#tesoreria-tarjetas .cuenta-card--tarjeta[data-id="t1"] .list-item__detalle').click();
     const hoja = page.locator('#modal-detalle-fila[data-open]');
     await expect(hoja.locator('.detalle-fila__titulo')).toHaveText('Visa Bancolombia');
-    await expect(hoja.locator('.detalle-gasto__dato', { hasText: 'Disponible' }).locator('dd')).toHaveText('$2.200.000');
+    // GAS.20g (ADR 209 D13): el cupo es un renglón del papel, con lo disponible.
+    await expect(hoja.locator('.papel__fila[data-paso="Cupo de la tarjeta"] .papel__sub')).toHaveText('Disponible $2.200.000');
     await expect(hoja.locator('[data-target-action="abrir-abono"]')).toBeVisible();
     await expect(hoja.locator('[data-target-action="abrir-avance"]')).toHaveText('Sacar un avance');
     await hoja.locator('[data-action="tc-ver-deuda"]').click();

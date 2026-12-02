@@ -183,5 +183,33 @@ for (const tema of ['dark', 'light']) {
       await revisar(page, 'pagar varios', malos);
       expect(malos, malos.join('\n')).toEqual([]);
     });
+
+    // GAS.20g (ADR 209 D13): las fichas del gasto y de la deuda son su papel.
+    test('la ficha del gasto y la de la deuda, en papel', async ({ page }) => {
+      test.setTimeout(90_000);
+      await sembrar(page, estadoBase({
+        cuentas: [CUENTA],
+        compromisos: [{
+          id: 'd1', tipo: 'deuda-entidad', descripcion: 'Libre inversión Davivienda', categoria: 'Libre inversión',
+          saldoTotal: 6_200_000, cuotaMensual: 410_000, diaPago: 27, tasa: 0.22, tasaUnidad: 'EA', frecuencia: 'Mensual',
+          activo: true, fechaCreacion: '2026-01-01T00:00:00.000Z',
+        }],
+        gastos: [{ id: 'g1', categoria: 'Café', subcategoriaId: 'cafe-tinto', caracter: 'necesidad', monto: 9_500, fecha: DIA, cuentaId: 'c1' }],
+      }));
+      const malos = [];
+      await page.goto('/#gast');
+      await page.waitForTimeout(700);
+      await abrir(page, 'editar-gasto', { id: 'g1' });
+      await expect(page.locator('#form-gasto[data-ficha]')).toBeVisible();
+      await revisar(page, 'ficha del gasto', malos);
+      await page.keyboard.press('Escape');
+      await page.goto('about:blank');
+      await page.goto('/#deudas');
+      await page.waitForTimeout(700);
+      await abrir(page, 'compromiso-detalle', { id: 'd1' });
+      await expect(page.locator('#modal-detalle-fila .ficha-papel')).toBeVisible();
+      await revisar(page, 'ficha de la deuda', malos);
+      expect(malos, malos.join('\n')).toEqual([]);
+    });
   });
 }

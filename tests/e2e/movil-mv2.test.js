@@ -248,10 +248,10 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     // FORM.2d (ADR 142 D6): la ficha es el formulario; editar ya no reabre el de crear.
     const hoja = page.locator('#modal-gasto[data-open]');
     await expect(hoja).toHaveCount(1);
-    // GAS.15f (ADR 194 D1): el nombre del gasto arriba; "Gasto registrado" en el papel.
-    await expect(hoja.locator('[data-recibo-titulo]')).toHaveText('Gasto registrado');
-    // SIT.1d (ADR 202 D8): la instrucción va al pie del recibo.
-    await expect(hoja.locator('.ficha__pista')).toHaveText('Toca un dato para cambiarlo.');
+    // GAS.20g (ADR 209 D13): la ficha es su papel "Comprobante"; la
+    // instrucción, abajo.
+    await expect(hoja.locator('#form-gasto .papel .factura__tipo')).toHaveText('Comprobante');
+    await expect(hoja.locator('.ficha__pista')).toHaveText('Toca un renglón para cambiarlo.');
     // GAS.13b (ADR 188 D2): "Repetir este gasto" y la papelera a su lado.
     await expect(hoja.locator('.ficha__acciones .btn')).toHaveText(['Repetir este gasto']);
     await expect(hoja.locator('.modal__header [data-gasto-papelera]')).toHaveAttribute('aria-label', 'Eliminar este gasto');
@@ -259,10 +259,10 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect(page.locator('#gasto-monto')).not.toHaveValue('');
 
     // Un dato se cambia en dos toques y se puede deshacer.
-    await hoja.locator('#gasto-fila-fecha').click();
+    await hoja.locator('#gasto-papel-fecha').click();
     await hoja.locator('#gasto-mini-fecha .chip-fecha', { hasText: 'Ayer' }).click();
-    // GAS.15e (ADR 193 D2): la fecha corta, "Ayer, sáb 21 nov".
-    await expect(hoja.locator('#gasto-fila-fecha [data-fila-v]')).toHaveText(/^Ayer, [a-záé]{3} \d{1,2} [a-z]{3}$/);
+    // GAS.20e: la fecha del papel con el nombre del día ("Viernes 13 de noviembre").
+    await expect(hoja.locator('#gasto-papel-fecha .papel__v-fila')).toHaveText(/^[A-ZÁÉ][a-záé]+ \d{1,2} de [a-z]+$/);
     await expect(page.locator('.fk-toast__accion')).toHaveText('Deshacer');
     await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(1);
   });
@@ -836,9 +836,11 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await fila.locator('.list-item__detalle').click();
     const hoja = page.locator('#modal-detalle-fila[data-open]');
     await expect(hoja.locator('.detalle-fila__titulo')).toHaveText('Tarjeta Visa Bancolombia');
-    await expect(hoja.locator('.detalle-compromiso__rotulo')).toHaveText(/^Cuota de /);
-    await expect(hoja.locator('.detalle-gasto__dato dt')).toHaveText(['Te falta pagar', 'Tasa', 'Se paga']);
-    await expect(hoja.locator('.detalle-fila__accion')).toHaveText(['Abonar $420.000', 'Editar', 'Eliminar esta deuda']);
+    // GAS.20g (ADR 209 D13): su papel, con los renglones que se tocan.
+    await expect(hoja.locator('.papel__cifra .papel__k-cifra')).toHaveText('Te falta');
+    await expect(hoja.locator('.papel__fila .papel__k-chico')).toHaveText([/^Cuota de /, 'Se paga', 'Tasa de interés']);
+    await expect(hoja.locator('.ficha-papel__acciones [data-target-action="abrir-abono"]')).toHaveText('Abonar $420.000');
+    await expect(hoja.locator('.ficha-fijo__papelera')).toHaveAttribute('aria-label', 'Eliminar esta deuda');
   });
 
   test('Límites: los topes son filas en una tarjeta y cada una abre su hoja (ADR 132 D8)', async ({ page }) => {
@@ -1054,8 +1056,8 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect(fila).toBeVisible({ timeout: 10_000 });
     await fila.locator('.list-item__detalle').click();
     const hoja = page.locator('#modal-gasto[data-open]');
-    await expect(hoja.locator('[data-recibo-cat]')).toHaveText('Mercado');
-    await expect(hoja.locator('#gasto-fila-cuenta')).toContainText('Nequi');
+    await expect(hoja.locator('#gasto-papel-categoria')).toHaveText('Mercado');
+    await expect(hoja.locator('#gasto-papel-cuenta')).toContainText('Nequi');
     await expect(hoja.locator('.detalle-gasto__limite')).toContainText('de su límite de $25.000');
 
     const ver = hoja.locator('[data-action="gasto-ver-categoria"]');
