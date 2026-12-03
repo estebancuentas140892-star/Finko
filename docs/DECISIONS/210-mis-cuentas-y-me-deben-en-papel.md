@@ -1,6 +1,6 @@
 # ADR 210 - Mis cuentas y Me deben en papel
 
-**Estado:** Aceptada (2026-12-02). Se aplica por rebanadas: MCD.1a (D1, D2 y D13 en la vista; aplicada el 2026-12-02), MCD.1b (D6; aplicada el 2026-12-02), MCD.1c (D3 a D5; aplicada el 2026-12-02), MCD.1d (D3, lo opcional; aplicada el 2026-12-02), MCD.1e (D7; aplicada el 2026-12-02), MCD.1f (D8 y D9; aplicada el 2026-12-02), MCD.1g (D10), MCD.1h (D11) y MCD.1i (D12).
+**Estado:** Aceptada (2026-12-02). Se aplica por rebanadas: MCD.1a (D1, D2 y D13 en la vista; aplicada el 2026-12-02), MCD.1b (D6; aplicada el 2026-12-02), MCD.1c (D3 a D5; aplicada el 2026-12-02), MCD.1d (D3, lo opcional; aplicada el 2026-12-02), MCD.1e (D7; aplicada el 2026-12-02), MCD.1f (D8 y D9; aplicada el 2026-12-02), MCD.1g (D10; aplicada el 2026-12-02), MCD.1h (D11) y MCD.1i (D12).
 **Fecha:** 2026-12-02
 **Autores:** el pedido de Esteban ("vamos a aplicar los cambios sugeridos en este enlace"), con el lienzo de Claude Design "Finko · Mis cuentas y Me deben" (`https://claude.ai/artifact/GaW72MnS1eq6ejhw1Y5wgC`, fuera del repo; páginas "Mis cuentas", "Me deben" y "Pruebas de ancho"); Claude Opus 5.5 (implementación)
 **Relación:** **Extiende** el [ADR 209](209-un-papel-para-cada-operacion.md) (un papel para cada operación) a Mis cuentas y Me deben, y el [ADR 208](208-papel-y-teclado.md) (papel y teclado) a sus formularios. En el teléfono **revisa** el [ADR 135](135-mis-cuentas-y-me-deben-en-el-telefono.md) D1 a D8 (la vista de las dos secciones, la hoja de la cuenta y la del préstamo), el [ADR 080](080-mis-cuentas-un-primario-y-lo-informativo-al-pie.md) D5 (las tarjetas suben de "Solo informativo" a su bloque, D1) y el [ADR 109](109-mis-cuentas-en-filas-con-hoja.md) (la hoja de detalle pasa a ser el papel, D6). No cambian el modelo, los `validar*` ni los `normalizar*`, la regla del [ADR 051](051-tarjeta-de-credito-producto-integrado.md) (la tarjeta es una deuda, no una cuenta: vive en `compromisos`), el orden por urgencia del [ADR 088](088-me-deben-urgencia-de-cobro-y-direccion-con-forma.md) ni borrar un préstamo, que ya revierte sus cuentas (HF.1d-1, [ADR 143](143-todo-cambio-de-saldo-deja-registro.md) D4). Escritorio (desde 1024 px) no cambia: sin migración.
@@ -141,3 +141,8 @@ Se escriben con cada rebanada.
 
 - **Revisa el ADR 157 D2 aquí también**: la frase y el "+" vuelven a la cabecera. Sin préstamos, el banner de propósito se queda y el vacío del lienzo va debajo.
 - **Con fecha pactada, la fila dice solo la fecha**; sin ella, desde cuándo y para qué. Lo devuelto va en verde y las iniciales crecen con la letra.
+
+**MCD.1g (el vale):**
+
+- **"Salió de" no se toca**: la cuenta no cambia al editar (EDIT.1). Lo que falta va en "Agrega si quieres" (para qué fue, cuándo te lo devuelve, el interés).
+- **Borrar usa la tarjeta de `confirmar`**: la frase arriba, lo que vuelve o sale de cada cuenta y la nota de lo prestado y lo devuelto.

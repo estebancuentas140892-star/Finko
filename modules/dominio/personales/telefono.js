@@ -22,6 +22,9 @@ import {
   historialAbonos, tieneInteres,
 } from './logic.js';
 import { montosOcultos } from '../../infra/privacidad.js';
+import { htmlFacturaSello } from '../../ui/factura.js';
+import { htmlFilaPapel } from '../../ui/papel.js';
+import { bancoAvatar } from '../../infra/bancos.js';
 
 /** Las iniciales de una persona ("Andrés Gómez" → "AG"). */
 export function inicialesPersona(nombre) {
@@ -194,11 +197,24 @@ export function htmlPersonalesTelefono({ lista, hoy, oculto, porPersona = '' }) 
 }
 
 /**
- * La hoja de un préstamo (ADR 135 D8): cuánto falta, cuánto devolvió y su
- * parte; cuándo le prestaste y de qué cuenta, lo pactado, el motivo y los
- * abonos; "Me pagó", "Editar el préstamo" y, aparte, "Eliminar el préstamo".
- * Las acciones pasan por `registrar-abrir`, que cierra la hoja antes de abrir
- * su formulario o su confirmación (ADR 133 D4).
+ * Un renglón del vale: se toca y abre "Editar préstamo" en su pregunta
+ * (`data-paso`: el id de la pregunta o el rótulo de lo opcional), como la
+ * ficha de la deuda (GAS.20g).
+ */
+function _renglonVale(id, paso, contenido, { clase = 'papel__l papel__fila', etiqueta, alerta = false } = {}) {
+  return `<button type="button" class="${clase}${alerta ? ' papel__fila--alerta' : ''}" data-dom="personales"
+                data-action="registrar-abrir" data-target-action="editar-personal" data-id="${id}" data-paso="${_esc(paso)}"
+                aria-label="${_esc(etiqueta)}">${contenido}</button>`;
+}
+
+/**
+ * MCD.1g (ADR 210 D10): la ficha de un préstamo es su vale. El cuerpo (sello
+ * "Préstamo"): quién con para qué fue, "Le prestaste", cuándo y de qué cuenta
+ * salió y lo pactado (en rojo si ya pasó). La perforación. El talón rosa: "Te
+ * debe", cuánto te ha devuelto, su barra y cada pago; pagado, el talón va en
+ * verde con el sello "Pagado" y cuánto tardó. Los renglones del cuerpo se
+ * tocan para cambiarlos; abajo, "Me pagó"; la papelera, junto a la ✕. Antes
+ * (ADR 135 D8), una tabla con "Editar el préstamo" y "Eliminar el préstamo".
  *
  * @param {import('./logic.js').Personal} prestamo
  * @param {Date} [hoy]
@@ -208,56 +224,165 @@ export function htmlDetallePrestamo(prestamo, hoy = new Date()) {
   const oculto    = montosOcultos('personales');
   const m         = (n) => (oculto ? SALDO_MASCARA_CUENTA : f(n));
   const id        = _esc(prestamo.id);
-  const persona   = _esc(prestamo.persona);
+  const persona   = String(prestamo.persona ?? '');
+  const motivo    = String(prestamo.motivo ?? '').trim();
   const pendiente = calcularPendiente(prestamo, hoy);
   const liquidado = pendiente <= 0;
-  const devuelto  = Number(prestamo.pagado) || 0;
   const pct       = porcentajePagado(prestamo);
-
+  const corte = (c) => `<div class="papel__corte papel__corte--${c}" aria-hidden="true"></div>`;
+  const nombreCuenta = (cid) => (S.cuentas ?? []).find(c => c.id === cid)?.nombre ?? '';
   const cuenta = prestamo.cuentaId ? (S.cuentas ?? []).find(c => c.id === prestamo.cuentaId) : null;
-  const prestaste = [prestamo.fecha ? fechaLegible(prestamo.fecha) : '', cuenta ? `de ${_esc(cuenta.nombre)}` : 'solo seguimiento']
-    .filter(Boolean).join(' · ');
-  const estado = estadoPrestamo(prestamo, hoy);
-  const enDias = estado.tipo === 'proximo' ? ` · en ${estado.dias} ${estado.dias === 1 ? 'día' : 'días'}`
-    : estado.tipo === 'hoy' ? ' · hoy'
-      : '';
-  const pacto = prestamo.fechaLimite ? `${fechaLegible(prestamo.fechaLimite)}${enDias}` : 'Sin fecha';
-  const abonos = historialAbonos(prestamo)
-    .map(a => `${a.agrupado ? 'Antes de este historial' : (a.fecha ? fechaLegible(a.fecha) : 'Sin fecha')} · ${m(a.monto)}`);
-  const datos = [
-    ['Le prestaste', prestaste],
-    ['Pactó devolver', pacto],
-    tieneInteres(prestamo) && ['Interés', `${_esc(String(prestamo.tasa))}% mensual`],
-    (prestamo.motivo ?? '').trim() && ['Motivo', _esc(prestamo.motivo.trim())],
-    abonos.length > 0 && ['Abonos', abonos.join('<br>')],
-  ].filter(Boolean).map(([k, v]) => `
-      <div class="detalle-gasto__dato"><dt>${k}</dt><dd>${v}</dd></div>`).join('');
 
-  const puente = (accion) => `data-action="registrar-abrir" data-target-action="${accion}" data-id="${id}"`;
+  // Quién y para qué fue.
+  const quien = _renglonVale(id, 'persona', `
+              <span class="papel__teja-caja" aria-hidden="true"><span class="papel__teja papel__teja--persona">${_esc(inicialesPersona(persona))}</span></span>
+              <span class="papel__quien-txt">
+                <span class="papel__l--n"><span class="papel__v">${_esc(persona)}</span></span>${motivo ? `
+                <span class="papel__l--s"><span class="papel__v">${_esc(motivo)}</span></span>` : ''}
+              </span>
+              <svg class="icon papel__chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>`,
+  { clase: 'papel__quien papel__quien--toca', etiqueta: `${persona}${motivo ? `, ${motivo}` : ''}. Cambiar` });
+
+  const cifra = _renglonVale(id, 'monto',
+    `<span class="papel__k-cifra">Le prestaste</span><span class="papel__monto vale__prestado">${_esc(m(prestamo.monto))}</span>`,
+    { clase: 'papel__l papel__cifra', etiqueta: `Le prestaste ${oculto ? 'un monto oculto' : f(prestamo.monto)}. Cambiar` });
+
+  // Cuándo y de dónde salió (la cuenta no se cambia al editar, EDIT.1).
+  const cuando = prestamo.fecha ? `El ${fechaLegible(prestamo.fecha)}` : 'Sin fecha';
+  const salio = `<div class="papel__l papel__fila papel__fila--quieta">
+              <span class="papel__ico${cuenta ? ' papel__ico--banco' : ''}" aria-hidden="true">${cuenta ? bancoAvatar(cuenta.banco, cuenta.icono) : icon('doc')}</span>
+              <span class="papel__barra" aria-hidden="true"></span>
+              <span class="papel__txt"><span class="papel__k-chico">${_esc(cuenta ? `${cuando} · salió de` : cuando)}</span><span class="papel__v-fila">${_esc(cuenta ? cuenta.nombre : 'No salió de una cuenta')}</span></span>
+            </div>`;
+
+  const filas = [salio];
+  const agrega = [];
+  const estado = estadoPrestamo(prestamo, hoy);
+  if (prestamo.fechaLimite) {
+    const rel = liquidado ? ''
+      : estado.tipo === 'vencido' ? ` · hace ${estado.dias} ${estado.dias === 1 ? 'día' : 'días'}`
+        : estado.tipo === 'hoy' ? ' · hoy'
+          : estado.tipo === 'proximo' ? ` · en ${estado.dias} ${estado.dias === 1 ? 'día' : 'días'}` : '';
+    const valor = `El ${fechaLegible(prestamo.fechaLimite)}${rel}`;
+    filas.push(_renglonVale(id, 'Fecha pactada', htmlFilaPapel({ icono: 'i-agenda', rotulo: 'Pactó devolver', valor, chev: true }),
+      { etiqueta: `Pactó devolver: ${valor}. Cambiar`, alerta: !liquidado && estado.tipo === 'vencido' }));
+  } else if (!liquidado) agrega.push(['Fecha pactada', 'Cuándo te lo devuelve']);
+  if (tieneInteres(prestamo)) {
+    const tasa = `${String(prestamo.tasa).replace('.', ',')} % al mes`;
+    filas.push(_renglonVale(id, 'Interés', htmlFilaPapel({ icono: 'i-percent', rotulo: 'Le cobras interés', valor: tasa, chev: true }),
+      { etiqueta: `Le cobras interés: ${tasa}. Cambiar` }));
+  } else if (!liquidado) agrega.push(['Interés', 'Le cobras interés']);
+  if (!motivo) agrega.unshift(['Motivo', 'Para qué fue']);
+  const agregaHtml = agrega.length === 0 ? '' : `
+          ${corte('puntos')}
+          <p class="papel__agrega">Agrega si quieres</p>
+          <div class="papel__agregar">${agrega.map(([paso, r]) => _renglonVale(id, paso,
+            `<span class="papel__mas-ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="papel__mas-t">${_esc(r)}</span>`,
+            { clase: 'papel__mas', etiqueta: `Agregar: ${r}` })).join('')}
+          </div>`;
+
+  // El talón: lo que falta (o "Te pagó todo") y cada pago.
+  const pagos = historialAbonos(prestamo).filter(a => Number(a.monto) > 0).map(a => {
+    const fecha = a.agrupado ? 'Antes de este historial' : (a.fecha ? fechaLegible(a.fecha) : 'Sin fecha');
+    const donde = a.cuentaId && nombreCuenta(a.cuentaId) ? `Entró a ${nombreCuenta(a.cuentaId)}` : 'No entró a una cuenta';
+    return `
+            <li class="vale__pago">
+              <span class="vale__pago-ico" aria-hidden="true">${icon('check')}</span>
+              <span class="vale__pago-txt"><span class="vale__pago-f">${_esc(fecha)}</span><span class="vale__pago-d">${_esc(donde)}</span></span>
+              <span class="vale__pago-v">+${_esc(m(a.monto))}</span>
+            </li>`;
+  }).join('');
+  let talon;
+  if (liquidado) {
+    const ultimo = historialAbonos(prestamo).find(a => a.fecha)?.fecha ?? '';
+    const dias = prestamo.fecha && ultimo ? _diasDesde(prestamo.fecha, new Date(`${ultimo}T12:00:00`)) : null;
+    const pactado = prestamo.fechaLimite && ultimo
+      ? (ultimo <= prestamo.fechaLimite ? `, antes del ${fechaLegible(prestamo.fechaLimite)} que acordaron` : `, después del ${fechaLegible(prestamo.fechaLimite)} que acordaron`)
+      : '';
+    const tardo = dias === null ? '' : `Te pagó ${dias === 0 ? 'el mismo día' : `en ${dias} ${dias === 1 ? 'día' : 'días'}`}${pactado}`;
+    talon = `
+        <div class="vale__talon vale__talon--pagado">
+          <span class="vale__sello" aria-hidden="true">Pagado</span>
+          <span class="papel__k-cifra">Te pagó todo</span>
+          <span class="papel__monto vale__talon-monto">${_esc(m(prestamo.monto))}</span>${tardo ? `
+          <span class="vale__talon-s">${_esc(tardo)}</span>` : ''}${pagos ? `
+          <ul class="vale__pagos" role="list">${pagos}
+          </ul>` : ''}
+        </div>`;
+  } else {
+    talon = `
+        <div class="vale__talon">
+          <span class="vale__talon-fila"><span class="papel__k-cifra">Te debe</span></span>
+          <span class="vale__talon-fila vale__talon-fila--cifra"><span class="papel__monto vale__talon-monto">${_esc(m(pendiente))}</span><span class="vale__talon-pct">Te devolvió el ${pct}%</span></span>
+          <span class="medeben-barra vale__barra" aria-hidden="true"><span style="width:${pct}%"></span></span>${pagos ? `
+          <ul class="vale__pagos" role="list">${pagos}
+          </ul>` : ''}
+        </div>`;
+  }
+
+  const puente = (accion) => `data-dom="personales" data-action="registrar-abrir" data-target-action="${accion}" data-id="${id}"`;
   const pagar = liquidado ? '' : `
-      <button type="button" class="btn-dominio btn-dominio--bloque detalle-fila__accion" data-dom="personales" ${puente('pagar-personal')}>${icon('check')}Me pagó</button>`;
+        <div class="ficha-papel__acciones">
+          <button type="button" class="btn btn-primary" ${puente('pagar-personal')}><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>Me pagó</button>
+        </div>`;
 
   return `
-    <div class="detalle-fila__cabeza" data-prestamo-id="${id}">
-      <div class="detalle-fila__icono medeben-fila__teja${liquidado ? ' medeben-fila__teja--pagado' : ''}" aria-hidden="true">${icon(liquidado ? 'check' : 'personales')}</div>
-      <div class="detalle-fila__textos">
-        <h2 class="detalle-fila__titulo" id="detalle-fila-titulo">${persona}</h2>
-        <p class="detalle-fila__sub">Préstamo</p>
+    <div class="ficha-fijo__cab ficha-deuda__cab" data-prestamo-id="${id}">
+      <div class="ficha-fijo__cab-txt">
+        <h2 class="detalle-fila__titulo ficha-fijo__titulo" id="detalle-fila-titulo">${_esc(persona)}</h2>
       </div>
+      <button type="button" class="btn btn-icon btn-ghost ficha-fijo__papelera" ${puente('eliminar-personal')} aria-label="Borrar este préstamo">${icon('trash')}</button>
     </div>
-    <div class="detalle-prestamo__cifra">
-      <p class="detalle-fila__monto">${liquidado ? m(prestamo.monto) : m(pendiente)}</p>
-      <span class="detalle-prestamo__que">${liquidado ? 'te pagó todo' : 'por cobrar'}</span>
-    </div>
-    ${liquidado ? '' : `<p class="detalle-prestamo__devuelto">Te devolvió ${m(devuelto)} de ${m(prestamo.monto)} · ${pct}%</p>
-    <span class="medeben-barra" aria-hidden="true"><span style="width:${pct}%"></span></span>`}
-    <dl class="detalle-gasto__datos">${datos}
-    </dl>
-    <div class="detalle-fila__acciones">${pagar}
-      <button type="button" class="btn btn-secondary detalle-fila__accion" ${puente('editar-personal')}>${icon('edit')}Editar el préstamo</button>
-    </div>
-    <div class="detalle-fila__peligro">
-      <button type="button" class="btn btn-ghost detalle-fila__accion detalle-fila__accion--peligro" ${puente('eliminar-personal')}>${icon('trash')}Eliminar el préstamo</button>
-      <p class="detalle-gasto__al-borrar">Te pediremos confirmar.</p>
+    <div class="form-papel ficha-papel" data-papel-color="frambuesa">
+      <div class="papel-zona">
+        <div class="papel vale${liquidado ? ' vale--pagado' : ''}" aria-label="${_esc(`El préstamo a ${persona}`)}">
+          <div class="papel__hoja">
+          ${htmlFacturaSello('Préstamo')}
+          ${corte('puntos')}
+          ${quien}
+          ${corte('guiones')}
+          ${cifra}
+          <div class="papel__filas">${filas.join('')}
+          </div>${agregaHtml}
+          </div>
+          <div class="vale__perfora" aria-hidden="true"></div>${talon}
+        </div>
+      </div>
+      <div class="papel-ranura" aria-hidden="true"></div>${pagar ? `
+      <div class="papel-teclado ficha-papel__bandeja">${pagar}
+      </div>` : ''}
     </div>`;
+}
+
+/**
+ * MCD.1g (ADR 210 D10): qué cambia al borrar un préstamo, para la tarjeta de
+ * la confirmación: cuánto vuelve (o sale) de cada cuenta y, de la cuenta del
+ * préstamo, lo prestado y lo devuelto a ella.
+ * @param {import('./logic.js').Personal} prestamo
+ * @param {Record<string, number>} deltas lo de `reversionAlBorrar`.
+ * @returns {string}
+ */
+export function htmlEfectosBorrarPrestamo(prestamo, deltas) {
+  const oculto = montosOcultos('personales');
+  const m = (n) => (oculto ? SALDO_MASCARA_CUENTA : f(n));
+  const cuentaDe = (cid) => (S.cuentas ?? []).find(c => c.id === cid);
+  const pagos = (prestamo.abonos ?? []).filter(a => Number(a?.monto) > 0).length;
+  const efectos = Object.entries(deltas).map(([cid, d]) => {
+    const c = cuentaDe(cid);
+    return `
+            <span class="confirm__efecto">
+              <span class="confirm__efecto-ico" aria-hidden="true">${c ? bancoAvatar(c.banco, c.icono) : icon('cuentas')}</span>
+              <span class="confirm__efecto-t">${d > 0 ? 'Vuelven a' : 'Salen de'} ${_esc(c?.nombre ?? 'una cuenta')}</span>
+              <span class="confirm__efecto-v${d > 0 ? ' confirm__efecto-v--mas' : ' confirm__efecto-v--menos'}">${d > 0 ? '+' : '−'}${_esc(m(Math.abs(d)))}</span>
+            </span>`;
+  }).join('');
+  const c = prestamo.cuentaId ? cuentaDe(prestamo.cuentaId) : null;
+  const devueltoAhi = (prestamo.abonos ?? []).filter(a => a?.cuentaId && a.cuentaId === prestamo.cuentaId).reduce((s, a) => s + (Number(a.monto) || 0), 0);
+  const nota = c
+    ? `Le prestaste ${m(prestamo.monto)} de ahí${devueltoAhi > 0 ? ` y te devolvió ${m(devueltoAhi)} a la misma cuenta` : ''}.`
+    : 'No salió de una cuenta: ningún saldo cambia.';
+  return `<p class="confirm__sub">Queda como si no hubiera existido${pagos > 0 ? `, también ${pagos === 1 ? 'su pago' : `sus ${pagos} pagos`}` : ''}.</p>${efectos ? `
+          <span class="confirm__efectos">${efectos}
+          </span>` : ''}
+          <p class="confirm__nota">${_esc(nota)}</p>`;
 }

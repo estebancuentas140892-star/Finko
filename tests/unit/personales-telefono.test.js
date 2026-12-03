@@ -87,31 +87,33 @@ describe('htmlPersonalesTelefono (ADR 135 D7)', () => {
   });
 });
 
-describe('htmlDetallePrestamo (ADR 135 D8)', () => {
+describe('htmlDetallePrestamo: el vale (MCD.1g, ADR 210 D10)', () => {
   beforeEach(() => { S.config = {}; S.cuentas = [{ id: 'c1', nombre: 'Bancolombia', activa: true }]; });
 
-  it('cuánto falta, lo devuelto, cuándo y de dónde, el motivo, los abonos y sus tres acciones', () => {
+  it('el cuerpo con quién, lo prestado, de dónde y lo pactado; el talón con lo que falta y cada pago', () => {
     vi.useFakeTimers();
     vi.setSystemTime(HOY);
-    const p = prestamo({ pagado: 100_000, fechaLimite: '2026-11-30', motivo: 'Arreglo del carro', abonos: [{ fecha: '2026-11-01', monto: 100_000 }] });
+    const p = prestamo({ pagado: 100_000, fechaLimite: '2026-11-30', motivo: 'Arreglo del carro', abonos: [{ fecha: '2026-11-01', monto: 100_000, cuentaId: 'c1' }] });
     document.body.innerHTML = htmlDetallePrestamo(p, HOY);
     expect(document.getElementById('detalle-fila-titulo').textContent).toBe('Andrés');
-    expect(document.querySelector('.detalle-fila__monto').textContent).toBe('$150.000');
-    expect(document.querySelector('.detalle-prestamo__devuelto').textContent).toBe('Te devolvió $100.000 de $250.000 · 40%');
-    const datos = Object.fromEntries([...document.querySelectorAll('.detalle-gasto__dato')]
-      .map(d => [d.querySelector('dt').textContent, d.querySelector('dd').textContent]));
-    expect(datos['Le prestaste']).toMatch(/ · de Bancolombia$/);
-    expect(datos['Pactó devolver']).toMatch(/ · en 17 días$/);
-    expect(datos.Motivo).toBe('Arreglo del carro');
-    expect(Object.keys(datos)).toContain('Abonos');
+    expect(document.querySelector('.factura__tipo').textContent).toBe('Préstamo');
+    expect(document.querySelector('[data-paso="persona"]').textContent).toContain('Arreglo del carro');
+    expect(document.querySelector('.vale__prestado').textContent).toBe('$250.000');
+    expect(document.querySelector('.papel__fila--quieta .papel__v-fila').textContent).toBe('Bancolombia');
+    expect(document.querySelector('[data-paso="Fecha pactada"] .papel__v-fila').textContent).toMatch(/ · en 17 días$/);
+    expect(document.querySelector('.vale__talon-monto').textContent).toBe('$150.000');
+    expect(document.querySelector('.vale__talon-pct').textContent).toBe('Te devolvió el 40%');
+    expect(document.querySelector('.vale__pago-d').textContent).toBe('Entró a Bancolombia');
+    expect(document.querySelector('.vale__pago-v').textContent).toBe('+$100.000');
     const acciones = [...document.querySelectorAll('[data-action="registrar-abrir"]')].map(b => b.dataset.targetAction);
-    expect(acciones).toEqual(['pagar-personal', 'editar-personal', 'eliminar-personal']);
+    expect(new Set(acciones)).toEqual(new Set(['editar-personal', 'eliminar-personal', 'pagar-personal']));
     vi.useRealTimers();
   });
 
   it('liquidado: sin "Me pagó" y con "te pagó todo"', () => {
     document.body.innerHTML = htmlDetallePrestamo(prestamo({ pagado: 250_000, liquidado: true }), HOY);
-    expect(document.querySelector('.detalle-prestamo__que').textContent).toBe('te pagó todo');
+    expect(document.querySelector('.vale__talon--pagado .papel__k-cifra').textContent).toBe('Te pagó todo');
+    expect(document.querySelector('.vale__sello').textContent).toBe('Pagado');
     expect(document.querySelector('[data-target-action="pagar-personal"]')).toBeNull();
   });
 });

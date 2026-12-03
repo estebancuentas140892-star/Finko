@@ -4749,3 +4749,71 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
 .modal__footer:has(.deuda-tarjeta-nota) { flex-wrap: wrap; }
 .deuda-tarjeta-nota { display: flex; flex: 1 0 100%; align-items: center; gap: 8px; margin: 0; font-size: 0.8125rem; color: var(--fk-text-secondary); }
 .deuda-tarjeta-nota .icon { flex: none; width: 16px; height: 16px; }
+
+/* ════════════════════════════════════════════════════════════
+   MCD.1g (ADR 210 D10): EL VALE DE UN PRÉSTAMO Y SU TALÓN
+   ════════════════════════════════════════════════════════════ */
+.vale { position: relative; }
+.vale .papel__hoja { padding-bottom: 14px; }
+.vale__prestado { font-size: 1.5rem; }
+.papel__ico--banco > .bank-avatar { width: 26px; height: 26px; border-radius: 7px; font-size: 0.6875rem; }
+/* El talón: se corta del vale por la perforación (los dos medios círculos y
+   la línea de guiones) y es lo que baja cuando te pagan. */
+.vale__talon {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 16px 14px;
+  border-top: 2px dashed var(--fk-papel-punteado);
+  background: color-mix(in srgb, var(--fk-papel-frambuesa) 10%, var(--fk-papel));
+  color: var(--fk-factura-tinta);
+  -webkit-mask:
+    radial-gradient(circle 9px at left top, #0000 9px, #000 9.5px) left / 51% 100% no-repeat,
+    radial-gradient(circle 9px at right top, #0000 9px, #000 9.5px) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle 9px at left top, #0000 9px, #000 9.5px) left / 51% 100% no-repeat,
+    radial-gradient(circle 9px at right top, #0000 9px, #000 9.5px) right / 51% 100% no-repeat;
+}
+.vale__talon--pagado { background: color-mix(in srgb, var(--fk-factura-acento) 12%, var(--fk-papel)); }
+.vale__talon-fila { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
+.vale__talon-monto { font-size: 2rem; }
+.vale__talon--pagado .vale__talon-monto { color: var(--fk-factura-acento); }
+.vale__talon-pct { font-size: 0.8125rem; font-weight: var(--fk-font-bold); color: var(--fk-factura-tinta-2); }
+.vale__talon-s { font-size: 0.8125rem; line-height: 1.4; color: var(--fk-factura-tinta-2); }
+.vale__barra { height: 8px; margin: 6px 0 4px; background: rgba(18, 62, 44, 0.12); }
+.vale__barra > span { background: var(--fk-factura-acento); }
+.vale__sello {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  padding: 2px 10px;
+  border: 2px solid var(--fk-factura-acento);
+  border-radius: 8px;
+  color: var(--fk-factura-acento);
+  font-family: var(--fk-font-display);
+  font-size: 0.8125rem;
+  font-weight: var(--fk-font-extrabold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  rotate: -6deg;
+}
+.vale__pagos { margin: 8px 0 0; padding: 0; list-style: none; }
+.vale__pago { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px dashed var(--fk-papel-punteado); }
+.vale__pago:last-child { border-bottom: 1px dashed var(--fk-papel-punteado); }
+.vale__pago-ico { display: grid; flex: none; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: rgba(18, 62, 44, 0.1); color: var(--fk-factura-acento); }
+.vale__pago-ico .icon { width: 14px; height: 14px; }
+.vale__pago-txt { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.vale__pago-f { font-size: 0.875rem; font-weight: var(--fk-font-bold); }
+.vale__pago-d { font-size: 0.8125rem; color: var(--fk-factura-tinta-2); overflow-wrap: break-word; }
+.vale__pago-v { flex: none; font-weight: var(--fk-font-extrabold); font-variant-numeric: tabular-nums; color: var(--fk-factura-acento); }
+/* La confirmación de borrar: lo que pasa, lo que vuelve a cada cuenta y su nota. */
+.confirm__sub { margin: 0 0 12px; color: var(--fk-text-secondary); line-height: 1.4; }
+.confirm__nota { margin: 8px 0 0; font-size: 0.8125rem; line-height: 1.4; color: var(--fk-text-secondary); }
+.confirm__efecto-v--mas { color: var(--fk-success-text); }
+/* Con frase y nota, la tarjeta es solo lo que vuelve a cada cuenta. */
+.confirm__tarjeta:has(> .confirm__sub) { background: none; }
+.confirm__tarjeta:has(> .confirm__sub) > .confirm__efectos { border-radius: 16px; background: var(--fk-bg-elevated); }
+/* Lo pactado que ya pasó, en rojo sobre el papel (no el ámbar de la cuota). */
+.vale .papel__fila--alerta { background: none; }
+.vale .papel__fila--alerta .papel__v-fila { color: var(--fk-papel-frambuesa); }

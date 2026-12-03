@@ -231,8 +231,9 @@ describe('R-HF2: el saldo es su apertura más sus filas, ruta por ruta', () => {
 
     accion('eliminar-personal', { id: prestamo.id });
     const texto = await aceptarDialogo();
-    expect(texto).toContain('vuelven a Nequi');
-    expect(texto).toContain('salen de Banco');
+    // MCD.1g (ADR 210 D10): la confirmación dice qué vuelve a cada cuenta.
+    expect(texto).toContain('Vuelven a Nequi');
+    expect(texto).toContain('Salen de Banco');
     expect(saldo('c1')).toBe(APERTURA.c1);
     expect(saldo('c2')).toBe(APERTURA.c2);
     expect(filas()).toHaveLength(0);

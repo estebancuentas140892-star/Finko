@@ -30,7 +30,8 @@ import { f } from '../../infra/utils.js';
 import { desdeMiles } from '../../infra/miles.js';
 import { updSaldo } from '../../infra/render.js';
 import { renderListaPersonales, renderFormPersonal, renderFormPagoPersonal } from './view.js';
-import { htmlDetallePrestamo } from './telefono.js';
+import { htmlDetallePrestamo, htmlEfectosBorrarPrestamo } from './telefono.js';
+import { abrirEnPaso } from '../../ui/preguntas.js';
 import { renderBannerProposito } from '../../ui/proposito.js';
 
 /**
@@ -108,6 +109,8 @@ function _editarPersonal(el) {
 
   _inyectarForm(prestamo);
   abrirModal(overlay);
+  // MCD.1g (ADR 210 D10): desde el vale, el renglón tocado abre su pregunta.
+  abrirEnPaso(document.getElementById('form-personal'), el.dataset.paso);
 }
 
 function _inyectarForm(prestamo = null) {
@@ -318,19 +321,16 @@ async function _eliminarPersonal(el) {
   // préstamo no hubiera existido. Desde PE.6b cada abono guarda su cuenta, así
   // que el desembolso vuelve a la suya y cada abono sale de donde entró; uno
   // sin cuenta no movió ninguna. La confirmación lo dice antes.
+  // MCD.1g (ADR 210 D10): la confirmación dice qué vuelve a cada cuenta.
   const { deltas, abonosSinCuenta } = reversionAlBorrar(prestamo);
-  const nombreDe = (cid) => S.cuentas.find(c => c.id === cid)?.nombre ?? 'una cuenta';
-  const efectos = Object.entries(deltas).map(([cid, d]) => d > 0
-    ? `${f(d)} vuelven a ${nombreDe(cid)}`
-    : `${f(-d)} salen de ${nombreDe(cid)}`);
-  const avisoSaldo = efectos.length > 0
-    ? ` En tus cuentas: ${efectos.join(' y ')}.${abonosSinCuenta > 0 ? ' Los cobros que no anotaste en una cuenta no se tocan.' : ''}`
-    : ' No mueve ninguna cuenta.';
   const ok = await confirmar({
-    titulo:         'Borrar préstamo',
-    mensaje:        `¿Borrar el préstamo a ${prestamo.persona}? Queda como si no hubiera existido.${avisoSaldo}`,
-    confirmarTexto: 'Borrar',
+    titulo:         `¿Borrar el préstamo a ${prestamo.persona}?`,
+    mensaje:        abonosSinCuenta > 0 ? 'Los cobros que no anotaste en una cuenta no se tocan.' : 'No se puede deshacer.',
+    confirmarTexto: 'Borrar el préstamo',
     peligroso:      true,
+    icono:          'trash',
+    apilado:        true,
+    tarjeta:        htmlEfectosBorrarPrestamo(prestamo, deltas),
   });
   if (!ok) return;
 

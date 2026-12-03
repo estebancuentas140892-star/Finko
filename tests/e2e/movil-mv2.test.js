@@ -1927,7 +1927,8 @@ test.describe('MV2.30 - Me deben en el teléfono (ADR 135 D7 y D8)', () => {
     await page.locator('.medeben-fila__abrir[data-id="p2"]').click();
     const hoja = page.locator('#modal-detalle-fila[data-open]');
     await expect(hoja.locator('#detalle-fila-titulo')).toHaveText('Andrés');
-    await expect(hoja.locator('.detalle-prestamo__devuelto')).toHaveText('Te devolvió $100.000 de $250.000 · 40%');
+    // MCD.1g (ADR 210 D10): el talón del vale.
+    await expect(hoja.locator('.vale__talon-pct')).toHaveText('Te devolvió el 40%');
     await page.keyboard.press('Escape');
 
     await page.locator('.medeben-fila__pago[data-id="p2"]').click();

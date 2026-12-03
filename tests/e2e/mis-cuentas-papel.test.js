@@ -507,3 +507,54 @@ test.describe('MCD.1f - Me deben a 320 px con la letra al 130 % (ADR 210 D13)', 
     expect(cortados).toEqual([]);
   });
 });
+
+test.describe('MCD.1g - el vale: ficha, pagado y borrar (ADR 210 D10)', () => {
+  test.use({ viewport: { width: 393, height: 873 }, hasTouch: true });
+
+  test('el vale con su talón; un renglón abre su pregunta; "Me pagó" abajo', async ({ page }) => {
+    await sembrar(page, ESTADO_MD());
+    await page.goto('/#personales');
+    await page.locator('.medeben-fila__abrir[data-id="p1"]').click({ timeout: 10_000 });
+    const hoja = page.locator('#modal-detalle-fila[data-open]');
+    await expect(hoja.locator('.factura__tipo')).toHaveText('Préstamo');
+    await expect(hoja.locator('.vale__prestado')).toHaveText('$500.000');
+    await expect(hoja.locator('.papel__fila--quieta .papel__k-chico')).toContainText('salió de');
+    await expect(hoja.locator('[data-paso="Fecha pactada"]')).toHaveClass(/papel__fila--alerta/);
+    await expect(hoja.locator('[data-paso="Fecha pactada"] .papel__v-fila')).toContainText('hace 4 días');
+    await expect(hoja.locator('.vale__talon-monto')).toHaveText('$300.000');
+    await expect(hoja.locator('.vale__talon-pct')).toHaveText('Te devolvió el 40%');
+    await expect(hoja.locator('.vale__pago')).toHaveCount(2);
+    await expect(hoja.locator('[data-target-action="pagar-personal"]')).toHaveText('Me pagó');
+
+    await hoja.locator('[data-paso="monto"]').click();
+    const form = page.locator('#modal-personal[data-open] #form-personal');
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cuánto le prestaste?');
+    await expect(form.locator('[name="monto"]')).toHaveValue('500.000');
+  });
+
+  test('pagado: el talón en verde con el sello y cuánto tardó, sin "Me pagó"', async ({ page }) => {
+    await sembrar(page, ESTADO_MD());
+    await page.goto('/#personales');
+    await page.locator('.medeben-fila__abrir[data-id="p4"]').click({ timeout: 10_000 });
+    const hoja = page.locator('#modal-detalle-fila[data-open]');
+    await expect(hoja.locator('.vale__talon--pagado .vale__sello')).toHaveText('Pagado');
+    await expect(hoja.locator('.vale__talon-s')).toHaveText(/^Te pagó en 19 días, antes del .+ que acordaron$/);
+    await expect(hoja.locator('[data-target-action="pagar-personal"]')).toHaveCount(0);
+  });
+
+  test('borrar dice qué vuelve a la cuenta y la deja como si no hubiera existido', async ({ page }) => {
+    await sembrar(page, ESTADO_MD());
+    await page.goto('/#personales');
+    await page.locator('.medeben-fila__abrir[data-id="p1"]').click({ timeout: 10_000 });
+    await page.locator('#modal-detalle-fila[data-open] .ficha-fijo__papelera').click();
+    const dialogo = page.locator('.modal--confirm');
+    await expect(dialogo.locator('.modal__title')).toHaveText('¿Borrar el préstamo a Andrés Gómez?');
+    await expect(dialogo.locator('.confirm__sub')).toHaveText('Queda como si no hubiera existido, también sus 2 pagos.');
+    await expect(dialogo.locator('.confirm__efecto')).toHaveText([/Vuelven a Bancolombia Ahorros\s*\+\$300\.000/]);
+    await expect(dialogo.locator('.confirm__nota')).toHaveText('Le prestaste $500.000 de ahí y te devolvió $200.000 a la misma cuenta.');
+    await dialogo.getByRole('button', { name: 'Borrar el préstamo' }).click();
+    await expect(page.locator('.medeben-fila__abrir[data-id="p1"]')).toHaveCount(0);
+    const saldo = await page.evaluate(async () => (await import('/modules/core/state.js')).S.cuentas.find(c => c.id === 'c1').saldo);
+    expect(saldo).toBe(2_700_000);
+  });
+});

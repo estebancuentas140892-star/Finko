@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(personales): MCD.1g, el vale del préstamo · 2026-12-02
+
+[ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D10. Ficha: [`contexto/me-deben.md`](contexto/me-deben.md). SW v887.
+
+- **La hoja del préstamo es un vale**: el cuerpo con quién y para qué fue, "Le prestaste", de dónde salió y lo pactado (en rojo si pasó); la perforación y el talón rosa con "Te debe", "Te devolvió el 40%" y cada pago. Abajo, "Me pagó"; la papelera, junto a la ✕.
+- **Pagado**: el talón en verde con el sello "Pagado" y cuánto tardó ("antes del 30 de nov que acordaron").
+- **Cada renglón abre "Editar préstamo" en su pregunta** (`abrirEnPaso`).
+- **Borrar dice qué vuelve a cada cuenta** ("Vuelven a Bancolombia +$300.000") y lo prestado y devuelto a ella.
+- Pruebas: E2E del vale, el pagado y borrar (`mis-cuentas-papel.test.js`); `personales-telefono`, `registro-saldo` y `movil-mv2` al vale. Unitarias 6639/6639 (2 saltadas por la fecha), E2E 705/705 (3 saltadas) con `--workers=2`.
+
 ### feat(personales): MCD.1f, la vista de Me deben del lienzo · 2026-12-02
 
 [ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D8 y D9. Ficha: [`contexto/me-deben.md`](contexto/me-deben.md). SW v886.
