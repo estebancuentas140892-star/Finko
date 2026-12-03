@@ -4817,3 +4817,46 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
 /* Lo pactado que ya pasó, en rojo sobre el papel (no el ámbar de la cuota). */
 .vale .papel__fila--alerta { background: none; }
 .vale .papel__fila--alerta .papel__v-fila { color: var(--fk-papel-frambuesa); }
+
+/* ════════════════════════════════════════════════════════════
+   MCD.1h (ADR 210 D11): REGISTRAR UN PRÉSTAMO EN EL VALE
+   ════════════════════════════════════════════════════════════ */
+/* Fuera del papel, sin fichas ni la nota de "No salió". */
+.pers-fichas,
+.pers-cuenta__no-s { display: none; }
+/* El monto se escribe en el vale ("Le prestaste" con su cursor). */
+.papel-teclado .pers-monto > :is(label[for="pers-monto"], #pers-monto) { display: none; }
+.papel-teclado .pers-monto[data-pregunta-on]:has(.kp-oculto) > #pers-monto { display: block; }
+/* "Ya le has prestado a": fichas con sus iniciales, solo mientras se escribe a quién. */
+#form-personal[data-pregunta-actual="persona"] .papel-teclado > .pers-fichas { display: flex; flex-direction: column; gap: 8px; }
+.pers-fichas__t { margin: 0; font-size: 0.75rem; font-weight: var(--fk-font-bold); letter-spacing: 0.08em; text-transform: uppercase; color: var(--fk-text-secondary); }
+.pers-fichas__lista { display: flex; flex-wrap: wrap; gap: 8px; }
+.pers-ficha {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 14px 4px 6px;
+  border: 1px solid var(--fk-border-subtle);
+  border-radius: 999px;
+  background: var(--fk-tecla-bg);
+  color: var(--fk-text-primary);
+  font: inherit;
+  font-weight: var(--fk-font-semibold);
+  cursor: pointer;
+}
+.pers-ficha__ini { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--fk-dom-personales-bg); color: var(--fk-dom-personales-text); font-size: 0.6875rem; font-weight: var(--fk-font-extrabold); }
+/* "No salió de una cuenta", con su ícono y su línea. */
+.form-papel .pers-cuenta__no-s { display: block; font-size: 0.8125rem; font-weight: var(--fk-font-regular); color: var(--fk-text-secondary); }
+.pers-cuenta__no-ico { display: grid; flex: none; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--fk-bg-elevated); color: var(--fk-text-secondary); }
+.form-papel .pers-cuenta__nota,
+.form-papel .pers-cuenta > .cuenta-sel > .label { display: none; }
+/* El talón mientras se arma: "Te debe" repite lo prestado. */
+.vale__talon--arma { gap: 2px; padding-top: 14px; }
+.vale__talon--arma .vale__talon-monto { font-size: 1.5rem; }
+/* D13: con la letra grande, el saldo de una cuenta baja a su renglón antes
+   que pisar el nombre (en todo papel que pregunta la cuenta). */
+.form-papel .cuenta-sel__row { flex-wrap: wrap; row-gap: 2px; }
+.form-papel .cuenta-sel__row .cuenta-picker__main { flex: 1 1 8em; }
+.form-papel .cuenta-sel__row .cuenta-picker__nombre { overflow-wrap: anywhere; }
+.form-papel .cuenta-sel__row .cuenta-picker__saldo { margin-inline-start: auto; }

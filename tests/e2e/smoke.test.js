@@ -2536,8 +2536,10 @@ test.describe('Me deben conectado a cuentas y patrimonio (PE.7)', () => {
     await page.locator('#pers-persona').fill('Tía Marta');
     await page.locator('#pers-monto').fill('400000');
 
-    // El selector de cuenta aparece y viene preseleccionado (una sola cuenta).
-    await expect(page.locator('#form-personal input[name="cuentaId"]')).toBeChecked();
+    // El selector de cuenta aparece y viene preseleccionado (una sola cuenta);
+    // MCD.1h (ADR 210 D11) suma "No salió de una cuenta".
+    await expect(page.locator('#form-personal input[name="cuentaId"][value="c-pe7"]')).toBeChecked();
+    await expect(page.locator('#form-personal input[name="cuentaId"][value=""]')).not.toBeChecked();
     await page.locator('#form-personal button[type="submit"]').click();
 
     await expect.poll(() => saldoDe(page, 'c-pe7'), { timeout: 5_000 }).toBe(600_000);

@@ -558,3 +558,65 @@ test.describe('MCD.1g - el vale: ficha, pagado y borrar (ADR 210 D10)', () => {
     expect(saldo).toBe(2_700_000);
   });
 });
+
+test.describe('MCD.1h - registrar un préstamo en el vale (ADR 210 D11)', () => {
+  test.use({ viewport: { width: 393, height: 873 }, hasTouch: true });
+
+  const teclear = async (zona, cifra) => { for (const t of cifra) await zona.locator(`[data-tecla="${t}"]`).first().click(); };
+
+  test('a quién (con sus fichas), cuánto, de dónde salió y el vale completo con su talón', async ({ page }) => {
+    await sembrar(page, ESTADO_MD());
+    await page.goto('/#personales');
+    await page.locator('#sec-personales > .section__header [data-action="nuevo-personal"]').click({ timeout: 10_000 });
+    const form = page.locator('#modal-personal[data-open] #form-personal');
+    await expect(form.locator('[data-papel-hoja] .factura__tipo')).toHaveText('Préstamo');
+    await expect(form.locator('.pers-ficha')).toHaveText(['AGAndrés Gómez', 'TMTía Marta', 'LLaura']);
+    // Una ficha escribe a quién y sigue.
+    await form.locator('.pers-ficha', { hasText: 'Tía Marta' }).click();
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cuánto le prestaste?');
+    await expect(form.locator('#pers-papel-teja')).toHaveText('TM');
+    await teclear(form.locator('[data-pregunta-on]'), ['5', '0', '0', '000']);
+    await expect(form.locator('#pers-papel-monto .papel__monto')).toHaveText('$500.000');
+    await expect(form.locator('#pers-papel-talon .vale__talon-monto')).toHaveText('$500.000');
+    await form.locator('[data-preguntas-seguir]:visible').click();
+
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿De dónde salió el dinero?');
+    await expect(form.locator('[data-pregunta-on] .pers-cuenta__no')).toContainText('No salió de una cuenta');
+    await form.locator('[data-pregunta-on] .cuenta-sel__row', { hasText: 'Bancolombia' }).first().click();
+    await expect(form.locator('#pers-papel-cuenta .papel__sub')).toHaveText('Te quedan $1.900.000');
+    await expect(form.locator('.papel__mas')).toHaveText(['Cuándo te lo devuelve', 'Para qué fue', 'Le cobras interés']);
+    const guardar = form.locator('button[type="submit"]:visible');
+    await expect(guardar).toHaveText('Guardar préstamo');
+    await guardar.click();
+
+    await expect(page.locator('#modal-personal[data-open]')).toHaveCount(0);
+    const st = await page.evaluate(async () => {
+      const { S } = await import('/modules/core/state.js');
+      const nuevos = S.personales.filter(p => p.persona === 'Tía Marta');
+      return { prestamo: nuevos.at(-1), saldo: S.cuentas.find(c => c.id === 'c1').saldo };
+    });
+    expect(st.prestamo).toMatchObject({ monto: 500_000, cuentaId: 'c1' });
+    expect(st.saldo).toBe(1_900_000);
+  });
+
+  test('"No salió de una cuenta": solo seguimiento, no mueve saldos', async ({ page }) => {
+    await sembrar(page, ESTADO_MD());
+    await page.goto('/#personales');
+    await page.locator('#sec-personales > .section__header [data-action="nuevo-personal"]').click({ timeout: 10_000 });
+    const form = page.locator('#modal-personal[data-open] #form-personal');
+    await form.locator('[name="persona"]').fill('Sebas');
+    await form.locator('[data-preguntas-seguir]:visible').click();
+    await teclear(form.locator('[data-pregunta-on]'), ['8', '0', '000']);
+    await form.locator('[data-preguntas-seguir]:visible').click();
+    await form.locator('[data-pregunta-on] .pers-cuenta__no').click();
+    await expect(form.locator('#pers-papel-cuenta .papel__v-fila')).toHaveText('No salió de una cuenta');
+    await form.locator('button[type="submit"]:visible').click();
+    const st = await page.evaluate(async () => {
+      const { S } = await import('/modules/core/state.js');
+      return { p: S.personales.find(x => x.persona === 'Sebas'), saldo: S.cuentas.find(c => c.id === 'c1').saldo };
+    });
+    expect(st.p.monto).toBe(80_000);
+    expect(st.p.cuentaId ?? null).toBeNull();
+    expect(st.saldo).toBe(2_400_000);
+  });
+});

@@ -32,6 +32,8 @@ import { updSaldo } from '../../infra/render.js';
 import { renderListaPersonales, renderFormPersonal, renderFormPagoPersonal } from './view.js';
 import { htmlDetallePrestamo, htmlEfectosBorrarPrestamo } from './telefono.js';
 import { abrirEnPaso } from '../../ui/preguntas.js';
+import { htmlCifraPapel, htmlFilaPapel, htmlRenglonPapel } from '../../ui/papel.js';
+import { inicialesPersona } from './telefono.js';
 import { renderBannerProposito } from '../../ui/proposito.js';
 
 /**
@@ -86,6 +88,12 @@ function _nuevoPersonal() {
   // preseleccionada) y vacía los `value` del HTML (dejaba en blanco la fecha
   // del préstamo, que el propio form rellena con hoy).
   _inyectarForm();
+  // MCD.1h (ADR 210 D11): en el teléfono la cuenta se pregunta; la de mayor
+  // saldo queda elegida solo en escritorio (PE.7).
+  if (window.matchMedia?.('(max-width: 1023.98px)').matches === true) {
+    for (const r of document.querySelectorAll('#form-personal input[name="cuentaId"]')) r.checked = false;
+    _pintarPapelPrestamo(document.getElementById('form-personal'));
+  }
   abrirModal(overlay);
 }
 
@@ -125,6 +133,63 @@ function _inyectarForm(prestamo = null) {
     e.preventDefault();
     _guardarPersonal();
   });
+  // MCD.1h (ADR 210 D11): el vale se arma con lo que se responde; una ficha
+  // escribe a quién.
+  form.addEventListener('input', () => _pintarPapelPrestamo(form));
+  form.addEventListener('change', () => _pintarPapelPrestamo(form));
+  form.addEventListener('click', (e) => {
+    const ficha = e.target.closest('[data-persona-ficha]');
+    if (!ficha) return;
+    const campo = form.querySelector('[name="persona"]');
+    if (!campo) return;
+    campo.value = ficha.dataset.personaFicha;
+    campo.dispatchEvent(new Event('input', { bubbles: true }));
+    form.querySelector('[data-preguntas-seguir]')?.click();
+  });
+  _pintarPapelPrestamo(form);
+}
+
+/**
+ * MCD.1h (ADR 210 D11): pinta el vale del formulario: las iniciales y a
+ * quién, "Le prestaste", "Salió de" con lo que le queda a la cuenta y, en el
+ * talón, "Te debe". Sin papel (escritorio, o aún sin montar) no hace nada.
+ * @param {HTMLFormElement|null} form
+ */
+function _pintarPapelPrestamo(form) {
+  const hoja = form?.querySelector('[data-papel-hoja]');
+  if (!hoja) return;
+  const renglon = (sel, html, nombre) => {
+    const el = form.querySelector(sel);
+    if (!el) return;
+    if (el.innerHTML !== html) el.innerHTML = html;
+    if (nombre) el.setAttribute('aria-label', nombre);
+  };
+  const persona = form.querySelector('[name="persona"]')?.value.trim() ?? '';
+  renglon('#pers-papel-teja', persona
+    ? `<span class="papel__teja papel__teja--persona">${inicialesPersona(persona).replace(/[<>&"]/g, '')}</span>`
+    : '<span class="papel__teja papel__teja--persona papel__teja--vacia"></span>');
+  renglon('#pers-papel-persona', htmlRenglonPapel('A quién le prestaste', persona),
+    persona ? `${persona}. Cambiar` : 'A quién le prestaste: sin responder');
+  const n = desdeMiles(form.querySelector('[name="monto"]')?.value) ?? 0;
+  renglon('#pers-papel-monto', htmlCifraPapel('Le prestaste', n, { caret: 'monto' }),
+    n > 0 ? `Le prestaste ${f(n)}. Cambiar` : 'Le prestaste: sin responder');
+  const radio = form.querySelector('input[name="cuentaId"]:checked');
+  if (form.querySelector('#pers-papel-cuenta')) {
+    const cuenta = radio?.value ? (S.cuentas ?? []).find(c => c.id === radio.value) : null;
+    const saldo = Number(cuenta?.saldo) || 0;
+    renglon('#pers-papel-cuenta', cuenta
+      ? htmlFilaPapel({ icono: 'i-cuentas', rotulo: 'Salió de', valor: cuenta.nombre, sub: saldo >= n ? `Te quedan ${f(saldo - n)}` : `Tiene ${f(saldo)}, faltan ${f(n - saldo)}`, alerta: saldo < n, chev: true })
+      : radio
+        ? htmlFilaPapel({ icono: 'i-doc', rotulo: 'Salió de', valor: 'No salió de una cuenta', sub: 'Solo para llevar el registro', chev: true })
+        : '<span class="papel__ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-cuentas"/></svg></span><span class="papel__barra" aria-hidden="true"></span><span class="papel__txt"><span class="papel__k-fila">Salió de</span><span class="papel__puntos" aria-hidden="true"></span></span>',
+    cuenta ? `Salió de ${cuenta.nombre}. Cambiar` : radio ? 'No salió de una cuenta. Cambiar' : 'Salió de: sin responder');
+  }
+  const talon = form.querySelector('#pers-papel-talon');
+  if (talon) {
+    talon.hidden = !(n > 0);
+    const html = `<span class="papel__k-cifra">Te debe</span><span class="papel__monto vale__talon-monto">${f(n)}</span>`;
+    if (talon.innerHTML !== html) talon.innerHTML = html;
+  }
 }
 
 async function _guardarPersonal() {

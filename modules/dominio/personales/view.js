@@ -23,7 +23,8 @@ import {
   calcularRendimiento,
   estadisticasPorPersona,
 } from './logic.js';
-import { htmlPersonalesTelefono, htmlPuenteDeudas } from './telefono.js';
+import { htmlPersonalesTelefono, htmlPuenteDeudas, inicialesPersona } from './telefono.js';
+import { htmlFacturaSello } from '../../ui/factura.js';
 import { montosOcultos } from '../../infra/privacidad.js';
 
 /**
@@ -459,33 +460,42 @@ export function renderFormPersonal({ prestamo = null } = {}) {
     ? _renderCuentaEditable(prestamo)
     : _renderCuentaSelector();
   const botonTexto = prestamo ? 'Actualizar préstamo' : 'Guardar préstamo';
+  // MCD.1h (ADR 210 D11): las personas a las que ya le prestaste, como fichas.
+  const personas = prestamo ? [] : [...new Set((S.personales ?? []).map(x => String(x.persona ?? '').trim()).filter(Boolean))].slice(0, 6);
+  const fichas = personas.length === 0 ? '' : `
+      <div class="pers-fichas" role="group" aria-labelledby="pers-fichas-t">
+        <p class="pers-fichas__t" id="pers-fichas-t">Ya le has prestado a</p>
+        <div class="pers-fichas__lista">${personas.map(n => `<button type="button" class="pers-ficha" data-persona-ficha="${_esc(n)}"><span class="pers-ficha__ini" aria-hidden="true">${_esc(inicialesPersona(n))}</span>${_esc(n)}</button>`).join('')}</div>
+      </div>`;
 
   return `
     <form id="form-personal" novalidate data-preguntas="${prestamo ? 'Tu préstamo' : 'Le prestaste'}"
-          data-resumen-titulo="Así queda tu préstamo" data-preguntas-inicio="${prestamo ? 'resumen' : ''}">
-      <div class="form-group" data-pregunta="¿A quién le prestaste?" data-pregunta-id="persona" data-resumen="A quién"
+          data-resumen-titulo="Así queda tu préstamo" data-preguntas-inicio="${prestamo ? 'resumen' : ''}"
+          data-papel data-papel-color="frambuesa" data-papel-vacio="Tu préstamo" data-resumen-opcionales="Fecha del préstamo|Fecha pactada|Motivo|Interés">
+      ${_htmlPapelPrestamo({ conCuenta: Boolean(cuentaHtml) && !prestamo, prestamo })}
+      <div class="form-group pers-persona" data-pregunta="¿A quién le prestaste?" data-pregunta-id="persona" data-resumen="A quién" data-papel-escribe
            data-falta="Escribe a quién le prestaste.">
-        <label for="pers-persona" class="label">A quién le prestaste</label>
-        <input id="pers-persona" name="persona" class="input" type="text"
+        <label for="pers-persona" class="label deuda-escribe__k">¿A quién le prestaste?</label>
+        <input id="pers-persona" name="persona" class="input deuda-escribe__in" type="text"
                placeholder="Ej. Tía Marta" required aria-required="true"
-               autocomplete="off" maxlength="60"
+               autocomplete="off" autocapitalize="words" enterkeyhint="next" maxlength="60"
                value="${_esc(prestamo?.persona ?? '')}" />
-      </div>
-      <div class="form-group" data-pregunta="¿Cuánto le prestaste?" data-pregunta-id="monto" data-resumen="Le prestaste"
+      </div>${fichas}
+      <div class="form-group pers-monto" data-pregunta="¿Cuánto le prestaste?" data-pregunta-id="monto" data-resumen="Le prestaste"
            data-falta="Escribe cuánto le prestaste. Por ejemplo: 200.000">
         <label for="pers-monto" class="label">Monto prestado</label>
         <input id="pers-monto" name="monto" class="input" type="text" inputmode="numeric" data-miles autocomplete="off" placeholder="0" required aria-required="true"
                value="${miles(prestamo ? Number(prestamo.monto) || '' : '')}" />
       </div>
-      <div class="form-group" data-opcional="Fecha del préstamo">
+      ${cuentaHtml && !prestamo ? `<div class="pers-cuenta" data-pregunta="¿De dónde salió el dinero?" data-pregunta-id="cuenta" data-resumen="Salió de"
+           data-ayuda="Se descuenta de esa cuenta. Cuando te pague, vuelve a entrar." data-falta="Elige de dónde salió el dinero.">${cuentaHtml}</div>` : cuentaHtml}
+      <div class="form-group" data-opcional="Fecha del préstamo" data-resumen="Fecha" data-titulo-opcional="¿Cuándo le prestaste?">
         <label for="pers-fecha" class="label">Fecha del préstamo</label>
         <input id="pers-fecha" name="fecha" class="input" type="date"
                value="${prestamo ? _esc(prestamo.fecha ?? '') : hoy}" required aria-required="true" />
       </div>
 
-      ${cuentaHtml ? `<div data-opcional="De qué cuenta salió">${cuentaHtml}</div>` : ''}
-
-      <div class="form-group" data-opcional="Interés" data-resumen-sufijo=" % al mes">
+      <div class="form-group" data-opcional="Interés" data-resumen="Le cobras interés" data-titulo-opcional="¿Le cobras interés?" data-resumen-sufijo=" % al mes">
         <label for="pers-tasa" class="label">Interés mensual (%) <span class="form-optional">Opcional</span></label>
         <input id="pers-tasa" name="tasa" class="input" type="number"
                min="0" max="100" step="0.1" placeholder="Ej. 2"
@@ -493,14 +503,14 @@ export function renderFormPersonal({ prestamo = null } = {}) {
                value="${prestamo && tieneInteres(prestamo) ? prestamo.tasa : ''}" />
         <p class="form-hint">Se calcula sobre el capital pendiente; cada pago cubre primero el interés.</p>
       </div>
-      <div class="form-group" data-opcional="Motivo">
+      <div class="form-group" data-opcional="Motivo" data-resumen="Para qué fue" data-titulo-opcional="¿Para qué fue?">
         <label for="pers-motivo" class="label">Motivo <span class="form-optional">Opcional</span></label>
         <input id="pers-motivo" name="motivo" class="input" type="text"
                placeholder="Ej. mercado, favor" maxlength="80"
                autocomplete="off"
                value="${_esc(prestamo?.motivo ?? '')}" />
       </div>
-      <div class="form-group" data-opcional="Fecha pactada">
+      <div class="form-group" data-opcional="Fecha pactada" data-resumen="Cuándo te lo devuelve" data-titulo-opcional="¿Cuándo te lo devuelve?">
         <label for="pers-limite" class="label">Fecha pactada de devolución <span class="form-optional">Opcional</span></label>
         <input id="pers-limite" name="fechaLimite" class="input" type="date"
                value="${_esc(prestamo?.fechaLimite ?? '')}" />
@@ -509,21 +519,62 @@ export function renderFormPersonal({ prestamo = null } = {}) {
 
       <div class="modal__footer modal__footer--principal">
         <button type="button" class="btn btn-ghost" data-action="modal-close">Cancelar</button>
-        <button type="submit" class="btn btn-primary">${botonTexto}</button>
+        <button type="submit" class="btn btn-primary">${icon('check-circle')}${botonTexto}</button>
       </div>
     </form>`;
 }
 
-/** Selector de cuenta de origen al crear (PE.7). */
+/**
+ * MCD.1h (ADR 210 D11): el vale que se arma mientras se registra el préstamo
+ * (oculto: en el teléfono lo arma `ui/preguntas.js`; escritorio no lo usa).
+ * Quién se escribe en él; "Le prestaste" con su lectura, "Salió de" con lo que
+ * le queda a la cuenta y, en el talón, "Te debe". Lo pinta `personales/index.js`.
+ * @param {{ conCuenta: boolean, prestamo: import('./logic.js').Personal|null }} d
+ * @returns {string}
+ */
+function _htmlPapelPrestamo({ conCuenta, prestamo }) {
+  const corte = (c) => `<div class="papel__corte papel__corte--${c}" aria-hidden="true"></div>`;
+  const cuenta = prestamo?.cuentaId ? (S.cuentas ?? []).find(c => c.id === prestamo.cuentaId) : null;
+  return `
+      <div class="papel vale" data-papel-hoja hidden>
+        <div class="papel__hoja">
+        ${htmlFacturaSello('Préstamo')}
+        ${corte('puntos')}
+        <div class="papel__quien">
+          <span class="papel__teja-caja" id="pers-papel-teja" aria-hidden="true" data-papel-tira-teja></span>
+          <div class="papel__quien-txt">
+            <button type="button" class="papel__l papel__l--n" id="pers-papel-persona" data-preguntas-ir="persona" data-papel-de="persona" data-papel-cede="persona" data-papel-falta="a quién le prestaste" data-papel-tira-t></button>
+            <div class="papel__ranura" data-papel-ranura="persona"></div>
+          </div>
+        </div>
+        ${corte('guiones')}
+        <button type="button" class="papel__l papel__cifra" id="pers-papel-monto" data-preguntas-ir="monto" data-papel-de="monto" data-papel-falta="cuánto le prestaste" data-papel-cifra></button>${conCuenta ? `
+        <button type="button" class="papel__l papel__fila" id="pers-papel-cuenta" data-preguntas-ir="cuenta" data-papel-de="cuenta" data-papel-falta="de dónde salió"></button>` : cuenta ? `
+        <div class="papel__l papel__fila papel__fila--quieta" id="pers-papel-cuenta-fija"><span class="papel__ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-cuentas"/></svg></span><span class="papel__barra" aria-hidden="true"></span><span class="papel__txt"><span class="papel__k-chico">Salió de</span><span class="papel__v-fila">${_esc(cuenta.nombre)}</span></span></div>` : ''}
+        <div class="papel__extra" data-papel-extra></div>
+        </div>
+        <div class="vale__talon vale__talon--arma" id="pers-papel-talon" hidden></div>
+      </div>`;
+}
+
+/** Selector de cuenta de origen al crear (PE.7). MCD.1h: con "No salió de una cuenta". */
 function _renderCuentaSelector() {
   const cuentasActivas = (S.cuentas ?? []).filter(c => c.activa !== false);
   const cuentaHtml = renderSelectorCuenta(cuentasActivas, {
     label: '¿De qué cuenta sale el dinero?',
+    plegable: false,
   });
-  const notaCuenta = cuentaHtml
-    ? `<p class="form-hint">Se descontará de esa cuenta, porque el dinero deja de estar disponible. Cuando te paguen, vuelve a entrar.</p>`
-    : '';
-  return `${cuentaHtml}${notaCuenta}`;
+  if (!cuentaHtml) return '';
+  const noSalio = `
+      <label class="cuenta-sel__row pers-cuenta__no">
+        <input type="radio" name="cuentaId" class="cuenta-sel__radio" value="" required />
+        <span class="cuenta-picker__main">
+          <span class="pers-cuenta__no-ico" aria-hidden="true">${icon('doc')}</span>
+          <span class="cuenta-picker__nombre">No salió de una cuenta<span class="pers-cuenta__no-s">Solo para llevar el registro</span></span>
+        </span>
+      </label>`;
+  return `${cuentaHtml}${noSalio}
+    <p class="form-hint pers-cuenta__nota">Se descontará de esa cuenta, porque el dinero deja de estar disponible. Cuando te paguen, vuelve a entrar.</p>`;
 }
 
 /**
@@ -536,7 +587,7 @@ function _renderCuentaEditable(prestamo) {
   if (!prestamo.cuentaId) return '';
   const cuenta = (S.cuentas ?? []).find(c => c.id === prestamo.cuentaId);
   return `
-      <p class="form-hint">Este dinero salió de <strong>${_esc(cuenta?.nombre ?? 'una cuenta')}</strong>. Si cambias el monto, Finko ajusta el saldo de esa cuenta.</p>`;
+      <p class="form-hint pers-cuenta__fija">Este dinero salió de <strong>${_esc(cuenta?.nombre ?? 'una cuenta')}</strong>. Si cambias el monto, Finko ajusta el saldo de esa cuenta.</p>`;
 }
 
 // ── FORM PAGO PARCIAL ────────────────────────────────────────────

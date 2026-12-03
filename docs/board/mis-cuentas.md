@@ -3,7 +3,7 @@
 > Revisado: 2026-12-02.
 
 > Satélite de [`BOARD.md`](../BOARD.md) (dominio `tesoreria`, mismo nombre que su ficha [`contexto/mis-cuentas.md`](../contexto/mis-cuentas.md)). Reglas de uso, plantilla de tarjeta y skill `triaje-tarea`: ver el índice.
-> **Estado: una iniciativa viva, MCD.1 (Mis cuentas y Me deben en papel, [ADR 210](../DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md)), abajo; MCD.1a a 1g cerraron el 2026-12-02.** MC.20 (transferir y retirar, [ADR 171](../DECISIONS/171-transferir-y-retirar-a-donde-fue-el-dinero.md)) quedó completa el 2026-11-19: MC.20a (Retirar efectivo), MC.20b ("Transferir o retirar") y MC.20c (la tarjeta lleva a Sacar un avance). MC.19 (tus llaves a un toque, [ADR 170](../DECISIONS/170-tus-llaves-a-un-toque.md)) quedó completa el 2026-11-18. "Mis Cuentas v2" está completa: MC.13, MC.16, MC.17 (incluye MC.17f) y MC.18 en producción.
+> **Estado: una iniciativa viva, MCD.1 (Mis cuentas y Me deben en papel, [ADR 210](../DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md)), abajo; MCD.1a a 1h cerraron el 2026-12-02.** MC.20 (transferir y retirar, [ADR 171](../DECISIONS/171-transferir-y-retirar-a-donde-fue-el-dinero.md)) quedó completa el 2026-11-19: MC.20a (Retirar efectivo), MC.20b ("Transferir o retirar") y MC.20c (la tarjeta lleva a Sacar un avance). MC.19 (tus llaves a un toque, [ADR 170](../DECISIONS/170-tus-llaves-a-un-toque.md)) quedó completa el 2026-11-18. "Mis Cuentas v2" está completa: MC.13, MC.16, MC.17 (incluye MC.17f) y MC.18 en producción.
 
 
 ---
@@ -15,7 +15,7 @@
 - Estado     : pendiente
 - Área       : ambos (vista y formularios; la lógica de dominio no cambia)
 - Objetivo   : aplicar el ADR 210 una pantalla por rebanada, cada una probada antes de la siguiente
-- Rebanadas  : **MCD.1h** registrar un préstamo en el vale (D11); **MCD.1i** "Me pagó" en el talón (D12)
+- Rebanadas  : **MCD.1i** "Me pagó" en el talón (D12)
 - Secciones  : Mis cuentas, Me deben (y la ficha de la tarjeta en Deudas)
 - Archivos   : `modules/dominio/tesoreria/views/*.js`, `acciones/cuentas.js`, `modules/dominio/personales/telefono.js`, `view.js`, `index.js`, `modules/ui/papel.js`, `styles/components/*.css`
 - Depende de : nada (cada rebanada, de la anterior de su sección)

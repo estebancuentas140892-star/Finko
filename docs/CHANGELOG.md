@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(personales): MCD.1h, registrar un préstamo en el vale · 2026-12-02
+
+[ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D11. Ficha: [`contexto/me-deben.md`](contexto/me-deben.md). SW v888.
+
+- **El formulario del préstamo es papel**: a quién se escribe en el vale (las personas a las que ya le prestaste, como fichas), cuánto con el teclado de Finko y el talón que repite "Te debe", y de dónde salió con su saldo o "No salió de una cuenta".
+- **Completo**: "Salió de · Te quedan $1.900.000", la fecha y "Agrega si quieres" con cuándo te lo devuelve, para qué fue y si le cobras interés; "Guardar préstamo".
+- **En todo papel que pregunta la cuenta**, el saldo baja a su renglón antes que pisar el nombre (320 px al 130 %).
+- Pruebas: E2E del préstamo con cuenta (por ficha) y sin cuenta (`mis-cuentas-papel.test.js`); `smoke` (PE.7) con la opción nueva. Unitarias 6639/6639 (2 saltadas por la fecha), E2E 707/707 (3 saltadas) con `--workers=2`.
+
 ### feat(personales): MCD.1g, el vale del préstamo · 2026-12-02
 
 [ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D10. Ficha: [`contexto/me-deben.md`](contexto/me-deben.md). SW v887.
