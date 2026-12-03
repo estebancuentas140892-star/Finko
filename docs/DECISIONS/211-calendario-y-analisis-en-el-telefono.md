@@ -1,9 +1,9 @@
 # ADR 211 - Calendario y Análisis en el teléfono
 
-**Estado:** Aceptada (2026-12-03). Se aplica por rebanadas: CYA.1 (el Calendario, D1 a D9; aplicada el 2026-12-03) y CYA.2 (Análisis): CYA.2a, Tus gastos (D10 a D14; aplicada el 2026-12-03); CYA.2b, el detalle de una categoría, y CYA.2c, Tu situación, se escriben con su rebanada.
+**Estado:** Aceptada (2026-12-03). Se aplica por rebanadas: CYA.1 (el Calendario, D1 a D9; aplicada el 2026-12-03) y CYA.2 (Análisis): CYA.2a, Tus gastos (D10 a D14; aplicada el 2026-12-03); CYA.2b, el detalle de una categoría (D15; aplicada el 2026-12-03), y CYA.2c, Tu situación, se escribe con su rebanada.
 **Fecha:** 2026-12-03
 **Autores:** el pedido de Esteban ("vamos a aplicar los cambios sugeridos en este enlace"), con el lienzo de Claude Design "Finko · Calendario y Análisis" (`https://claude.ai/artifact/8ewtY3uSoBuPN4RyJUXaLZ`, fuera del repo; páginas "Calendario", "Análisis" y "Pruebas"); Claude Opus 5.5 (implementación)
-**Relación:** En el teléfono **revisa** el [ADR 134](134-consultar-del-adulto-en-el-telefono.md) D2 a D5 (la tarjeta del mes, lo del mes en listas y la hoja del día), el [ADR 118](118-el-dia-en-hoja-y-las-hojas-se-cierran-de-tres-formas.md) en lo que la hoja del día muestra (sigue siendo hoja y se cierra igual) y el [ADR 111](111-calendario-el-mes-entero-en-el-telefono.md) (el mes entra entero, ahora con marcas en vez de puntos). **Extiende** el papel del [ADR 209](209-un-papel-para-cada-operacion.md) y el [ADR 210](210-mis-cuentas-y-me-deben-en-papel.md) al día del Calendario (la hoja de taco). En Análisis **revisa** el [ADR 176](176-analisis-en-dos-lentes.md) D2 (las cuatro pastillas del periodo y la del encabezado) y D5 ("Ver menos" de las otras categorías); la anatomía de los periodos (D3) y la comparación a la misma altura (D4) siguen. Escritorio no cambia ([ADR 071](071-calendario-como-mapa-del-mes-en-escritorio.md)); el motor tampoco: `eventosDelMes`, `flujoDelMes`, `pendientesDePagoDelMes` y `pagosPendientesDelMes` ([ADR 081](081-calendario-la-forma-del-mes-entradas-incluidas.md), [ADR 187](187-cada-pestana-con-su-cifra-y-cada-vencimiento-con-su-pago.md)) dan las mismas cifras.
+**Relación:** En el teléfono **revisa** el [ADR 134](134-consultar-del-adulto-en-el-telefono.md) D2 a D5 (la tarjeta del mes, lo del mes en listas y la hoja del día), el [ADR 118](118-el-dia-en-hoja-y-las-hojas-se-cierran-de-tres-formas.md) en lo que la hoja del día muestra (sigue siendo hoja y se cierra igual) y el [ADR 111](111-calendario-el-mes-entero-en-el-telefono.md) (el mes entra entero, ahora con marcas en vez de puntos). **Extiende** el papel del [ADR 209](209-un-papel-para-cada-operacion.md) y el [ADR 210](210-mis-cuentas-y-me-deben-en-papel.md) al día del Calendario (la hoja de taco). En Análisis **revisa** el [ADR 176](176-analisis-en-dos-lentes.md) D2 (las cuatro pastillas del periodo y la del encabezado) D5 ("Ver menos" de las otras categorías) y D8 (en el detalle de una categoría, la barra apilada de las subcategorías y su frase); la anatomía de los periodos (D3) y la comparación a la misma altura (D4) siguen. Escritorio no cambia ([ADR 071](071-calendario-como-mapa-del-mes-en-escritorio.md)); el motor tampoco: `eventosDelMes`, `flujoDelMes`, `pendientesDePagoDelMes` y `pagosPendientesDelMes` ([ADR 081](081-calendario-la-forma-del-mes-entradas-incluidas.md), [ADR 187](187-cada-pestana-con-su-cifra-y-cada-vencimiento-con-su-pago.md)) dan las mismas cifras.
 
 ---
 
@@ -71,6 +71,10 @@ Las cinco mayores y una fila "Otras 8 categorías" con los nombres ("Restaurante
 
 El primer mes (o semana) con gastos no inventa la comparación: "3 gastos desde el miércoles 2" y un aviso punteado, "Aún no hay un mes anterior con qué comparar. Desde enero verás aquí tu ritmo contra diciembre." Un periodo sin gastos va en su tarjeta con Tino tranquilo y "Registrar un gasto del 29". Sin ningún gasto: Tino, "Aquí vas a entender en qué se va tu dinero", "Registrar un gasto" y "Mientras tanto, mira tu situación de hoy".
 
+### D15. El detalle de una categoría
+
+Arriba, "‹ Análisis" y el periodo. La cabeza: la teja, el nombre, "11% de tus gastos de noviembre, en 14 gastos", la cifra, la comparación y lo del periodo anterior. "En qué se va": cada subcategoría con su teja, su cifra, su barra y su parte; "Sin detalle", en gris, dice qué junta. "Cómo ha cambiado": seis meses contra el promedio de los anteriores, que dice de qué meses sale ("Tu promedio de junio a octubre"; con uno solo, "Lo de octubre"). "Tus gastos más grandes": la fecha en una ficha ("13" sobre "VIE"), lo anotado y "Viernes 13, con Nequi" o "Miércoles 18, en efectivo".
+
 ## Alternativas descartadas
 
 - **Las iniciales en vez del logo.** El lienzo dibuja "AR" o "TI" porque no tiene los logos; la app sí, y son lo que se reconoce de un vistazo (igual que en el [ADR 210](210-mis-cuentas-y-me-deben-en-papel.md)).
@@ -100,3 +104,13 @@ El primer mes (o semana) con gastos no inventa la comparación: "3 gastos desde 
 - **El año, en la hoja, con `i-analisis`**: es el mismo dibujo de barras del lienzo.
 - **A 320 px con la letra al 130 %**: la cifra del total se encoge con el ancho de la tarjeta; si el nombre y la cifra de una fila no caben juntos, la cifra baja a su renglón, a la derecha; el rótulo del promedio del día se corre con su marca sin salirse del riel.
 - **En la gráfica de una categoría, las columnas en cero no dicen "$0".**
+
+**CYA.2b (el detalle de una categoría):**
+
+- **"Sin detalle" dice "\"Otra cosa\", o anotados antes de las subcategorías"**: el lienzo dice solo lo segundo, pero elegir "Otra cosa" también deja el gasto sin subcategoría.
+- **Cada subcategoría lleva la teja de su categoría**: el catálogo no tiene íconos propios (el lienzo dibuja un camión para Domicilios).
+- **Salen la barra apilada y la frase "X es la mitad de lo que gastas aquí"**, que el lienzo no tiene: la parte queda en cada fila.
+- **En el año, la línea del gasto lleva el mes** ("Viernes 13 de marzo"): la ficha solo dice el día.
+- **El límite como en el lienzo**: la cifra en negrita y la barra del color de Gastos; pasado el límite, ámbar (gastar no es incumplir, [ADR 019](019-limites-por-rol.md)).
+- **A 320 px con la letra al 130 %**: las cifras de "Cómo ha cambiado" parten en dos renglones ("$464" sobre "mil") antes que pisarse; "Tu límite del mes" y "5 de 14" bajan bajo su título.
+- **"En efectivo" usa la regla de Tesorería** (`esCuentaEfectivo`, reexportada por `analisis/logic.js`, la única capa de Análisis que cruza dominios).

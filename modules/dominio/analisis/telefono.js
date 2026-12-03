@@ -30,6 +30,7 @@ import {
   calcularScoreSalud, clasificarScore, repartirPorcentajes,
   PERIODOS_ANALISIS, rangoPeriodo, moverPeriodo, datosPeriodo,
   hallazgosDelPeriodo, hormigaEnRango, datosCategoria, SIN_DETALLE, primerGastoDe,
+  esCuentaEfectivo,
 } from './logic.js';
 import { topeHormiga, aprendidosDe } from '../../infra/hormiga.js';
 import { montosOcultos } from '../../infra/privacidad.js';
@@ -1264,8 +1265,8 @@ function _htmlLimite(c, hoyISO, m) {
   return `
     <section class="ana-tarjeta ana-limite" aria-labelledby="ana-limite-titulo">
       <div class="ana-tarjeta__cuerpo">
-        <div class="ana-limite__linea"><h2 class="ana-limite__titulo" id="ana-limite-titulo">Tu límite del mes</h2><span class="ana-limite__cifras">${m(c.total)} de ${m(asignado)}</span></div>
-        <span class="ana-barra ana-barra--limite" aria-hidden="true"><span style="width:${pct}%"></span></span>
+        <div class="ana-limite__linea"><h2 class="ana-limite__titulo" id="ana-limite-titulo">Tu límite del mes</h2><span class="ana-limite__cifras"><strong>${m(c.total)}</strong> de ${m(asignado)}</span></div>
+        <span class="ana-barra ana-barra--limite${restante < 0 ? ' ana-barra--excede' : ''}" aria-hidden="true"><span style="width:${pct}%"></span></span>
         <p class="ana-limite__texto">${texto}</p>
       </div>
     </section>`;
@@ -1278,28 +1279,30 @@ function _diasHasta(hoyISO, hasta) {
   return Math.round((Date.UTC(b.a, b.m - 1, b.d) - Date.UTC(a.a, a.m - 1, a.d)) / 86_400_000);
 }
 
-/** "En qué se va": las subcategorías con su parte, en barra y en filas. */
+/**
+ * "En qué se va" (ADR 211 D15): cada subcategoría con la teja de su
+ * categoría, su cifra, su barra y su parte. "Sin detalle" dice qué junta.
+ */
 function _htmlSubcategorias(c, m) {
   const subs = c.subcategorias;
   if (subs.length === 0 || (subs.length === 1 && subs[0].nombre === SIN_DETALLE)) return '';
-  const mayor = subs[0];
-  const frase = mayor.nombre === SIN_DETALLE ? ''
-    : `<p class="ana-frase">${_esc(mayor.nombre)} ${subs.length === 1 ? 'es todo' : `es <strong>${parteEnPalabras(mayor.pct)}</strong>`} de lo que gastas aquí.</p>`;
-  const tono = (i) => `--tono:${Math.max(25, 100 - i * 22)}%`;
+  const icono = iconoDeCategoriaGasto(c.categoria, S.categoriasPersonalizadas) || 'c-otros';
   return `
     <section class="ana-bloque" aria-labelledby="ana-subs-titulo">
       <h2 class="ana-titulo" id="ana-subs-titulo">En qué se va</h2>
-      ${frase}
-      <div class="ana-tarjeta ana-subs">
-        <span class="ana-subs__barra" aria-hidden="true">${subs.map((s, i) => `<span style="width:${s.pct}%;${tono(i)}"></span>`).join('')}</span>
-        <ul class="ana-cats" role="list">${subs.map((s, i) => `
-          <li class="ana-sub-fila">
-            <span class="ana-sub-fila__punto" style="${tono(i)}" aria-hidden="true"></span>
-            <span class="ana-parte__info"><span class="ana-parte__nombre">${_esc(s.nombre)}</span><span class="ana-parte__sub">${s.cuantos} ${s.cuantos === 1 ? 'gasto' : 'gastos'}</span></span>
-            <span class="ana-sub-fila__cifras"><span class="ana-parte__monto">${m(s.total)}</span><span class="ana-parte__pct">${s.pct}%</span></span>
-          </li>`).join('')}
-        </ul>
-      </div>
+      <ul class="ana-tarjeta ana-cats" role="list">${subs.map((s) => {
+    const sin = s.nombre === SIN_DETALLE;
+    return `
+        <li class="ana-parte ana-parte--sub${sin ? ' ana-parte--sin' : ''}">
+          <span class="ana-parte__teja" aria-hidden="true">${tejaCategoria(sin ? 'c-otros' : icono, 'gastos')}</span>
+          <span class="ana-parte__info">
+            <span class="ana-parte__linea"><span class="ana-parte__nombre">${_esc(s.nombre)}</span><span class="ana-parte__monto">${m(s.total)}</span></span>
+            ${sin ? '<span class="ana-parte__sub">"Otra cosa", o anotados antes de las subcategorías</span>' : ''}
+            <span class="ana-parte__linea"><span class="ana-barra ana-barra--gastos" aria-hidden="true"><span style="width:${s.pct}%"></span></span><span class="ana-parte__pct">${s.pct}%</span></span>
+          </span>
+        </li>`;
+  }).join('')}
+      </ul>
     </section>`;
 }
 
@@ -1308,6 +1311,9 @@ function _htmlComoCambio(c, hoyISO, m) {
   if (!c.meses.some(x => x.total > 0)) return '';
   const ultimo = c.meses[c.meses.length - 1];
   const nombre = _MESES[ultimo.mes - 1];
+  // Los meses del promedio: los que hay desde el primer gasto, antes del último.
+  const base = c.meses.slice(5 - c.mesesPromedio, 5);
+  const uno = c.mesesPromedio === 1 ? _MESES[base[0].mes - 1] : '';
   let frase = '';
   if (c.promedioMeses > 0) {
     const pct = Math.round((ultimo.total / c.promedioMeses) * 100);
@@ -1316,28 +1322,36 @@ function _htmlComoCambio(c, hoyISO, m) {
       frase = `Ya vas en el <strong>${pct}% de tu promedio</strong> mensual${faltan > 0 ? ` y ${faltan === 1 ? 'falta 1 día' : `faltan ${faltan} días`}` : ''}.`;
     } else {
       const dif = pct - 100;
-      frase = dif === 0 ? `${nombre.charAt(0).toUpperCase()}${nombre.slice(1)} quedó en tu promedio.`
-        : `${nombre.charAt(0).toUpperCase()}${nombre.slice(1)} quedó <strong>${Math.abs(dif)}% ${dif > 0 ? 'sobre' : 'bajo'} tu promedio</strong>.`;
+      const contra = uno ? `lo de ${uno}` : 'tu promedio';
+      frase = dif === 0 ? `${_mayuscula(nombre)} quedó igual que ${contra}.`
+        : `${_mayuscula(nombre)} quedó <strong>${Math.abs(dif)}% ${dif > 0 ? 'sobre' : 'bajo'} ${contra}</strong>.`;
     }
   }
   const items = c.meses.map(x => ({
     total: x.total, futuro: false, actual: x === ultimo,
     lb: `${_MESES_CORTOS[x.mes - 1].charAt(0).toUpperCase()}${_MESES_CORTOS[x.mes - 1].slice(1)}`,
   }));
-  const desde = _MESES[c.meses[0].mes - 1];
-  const hasta = _MESES[c.meses[4].mes - 1];
   return `
     <section class="ana-bloque" aria-labelledby="ana-cambio-titulo">
       <h2 class="ana-titulo" id="ana-cambio-titulo">Cómo ha cambiado</h2>
       ${frase ? `<p class="ana-frase">${frase}</p>` : ''}
       <div class="ana-tarjeta ana-tarjeta__cuerpo ana-cambio">
         ${_barras({ clase: 'ana-barras--cambio', items, promedio: c.promedioMeses, valores: 'todos' })}
-        ${c.promedioMeses > 0 ? `<p class="ana-ritmo__leyenda"><span class="ana-ritmo__clave ana-ritmo__clave--previo"></span>Tu promedio de ${c.mesesPromedio === 5 ? `${desde} a ${hasta}` : `los ${c.mesesPromedio} meses anteriores`}: ${m(c.promedioMeses)}</p>` : ''}
+        ${c.promedioMeses > 0 ? `<p class="ana-ritmo__leyenda"><span class="ana-ritmo__clave ana-ritmo__clave--previo"></span><span>${uno ? `Lo de ${uno}` : `Tu promedio de ${_MESES[base[0].mes - 1]} a ${_MESES[base[base.length - 1].mes - 1]}`}: <strong>${m(c.promedioMeses)}</strong></span></p>` : ''}
       </div>
     </section>`;
 }
 
-/** "Tus gastos más grandes": cinco, con la salida a Movimientos. */
+/** "Viernes 13, con Nequi", "Miércoles 18, en efectivo"; en el año, con su mes. */
+function _lineaMayor(g, conMes) {
+  const d = _partes(String(g.fecha ?? '').slice(0, 10));
+  const cuenta = (S.cuentas ?? []).find(x => x.id === g.cuentaId);
+  const dia = `${_mayuscula(_DIAS[d.dow])} ${d.d}${conMes ? ` de ${_MESES[d.m - 1]}` : ''}`;
+  if (!cuenta) return dia;
+  return `${dia}, ${esCuentaEfectivo(cuenta) ? 'en efectivo' : `con ${cuenta.nombre}`}`;
+}
+
+/** "Tus gastos más grandes" (ADR 211 D15): cinco, con la salida a Gastos. */
 function _htmlMayores(c, m) {
   if (c.mayores.length === 0) return '';
   return `
@@ -1346,8 +1360,7 @@ function _htmlMayores(c, m) {
       <ul class="ana-tarjeta ana-cats" role="list">${c.mayores.map(g => `
         <li class="ana-parte ana-parte--gasto">
           ${_ficha(g.fecha)}
-          <span class="ana-parte__info"><span class="ana-parte__nombre">${_esc(_nombreSub(g.subcategoriaId) || (g.descripcion ?? '').trim() || c.categoria)}</span><span class="ana-parte__sub">${_esc((S.cuentas ?? []).find(x => x.id === g.cuentaId)?.nombre ?? '')}</span></span>
-          <span class="ana-parte__monto">${m(Number(g.monto) || 0)}</span>
+          <span class="ana-parte__info"><span class="ana-parte__linea"><span class="ana-parte__nombre">${_esc(_nombreSub(g.subcategoriaId) || (g.descripcion ?? '').trim() || c.categoria)}</span><span class="ana-parte__monto">${m(Number(g.monto) || 0)}</span></span><span class="ana-parte__sub">${_esc(_lineaMayor(g, c.tipo === 'anio'))}</span></span>
         </li>`).join('')}
       </ul>
       <button type="button" class="ana-salida ana-salida--centro" data-action="analisis-ver-movimientos" data-categoria="${_esc(c.categoria)}" data-desde="${c.desde}" data-hasta="${c.corte}">Ver ${c.cuantos === 1 ? 'el gasto' : `los ${c.cuantos}`} en Gastos<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
@@ -1372,7 +1385,7 @@ function _htmlCategoria(hoyISO) {
   const cabeza = `
     <section class="ana-cat" aria-labelledby="ana-cat-titulo">
       <div class="ana-cat__cabeza">${teja}<div><h2 class="ana-cat__titulo" id="ana-cat-titulo">${_esc(c.categoria)}</h2>
-        <p class="ana-cat__sub">${c.pctDelPeriodo}% de tu gasto ${_dePeriodo(c, hoyISO).replace(/^de tu día$/, 'del día')} · ${c.cuantos} ${c.cuantos === 1 ? 'gasto' : 'gastos'}</p></div></div>
+        <p class="ana-cat__sub">${c.pctDelPeriodo}% de tus gastos ${_dePeriodo(c, hoyISO).replace(/^de tu día$/, 'del día')}, en ${c.cuantos} ${c.cuantos === 1 ? 'gasto' : 'gastos'}</p></div></div>
       <p class="ana-cat__total">${oculto ? SALDO_MASCARA : f(c.total)}</p>
       ${c.variacion && c.tipo !== 'anio' ? _htmlPastilla(comparacionPeriodo(c, hoyISO, m)).replace('ana-pastilla', 'ana-pastilla ana-pastilla--suelta') : ''}
       ${c.anterior.total > 0 && c.tipo !== 'anio' ? `<p class="ana-cat__nota">${_esc(_notaAnterior(c, hoyISO, m))}</p>` : ''}

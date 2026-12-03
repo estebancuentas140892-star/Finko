@@ -3791,16 +3791,6 @@ body:not(.light-theme) .cov__fill {
   .ana-limite__texto { margin: var(--fk-space-3) 0 0; font-size: var(--fk-text-sm); color: var(--fk-text-secondary); }
   .ana-limite__texto strong { font-weight: var(--fk-font-bold); color: var(--fk-text-primary); }
 
-  .ana-subs { padding-top: var(--fk-space-4); }
-  .ana-subs__barra { display: flex; gap: 3px; height: 12px; margin: 0 var(--fk-space-4) var(--fk-space-2); overflow: hidden; border-radius: var(--fk-radius-full); }
-  .ana-subs__barra > span,
-  .ana-sub-fila__punto { background: color-mix(in srgb, var(--fk-dom-gastos) var(--tono), var(--fk-bg-elevated)); }
-  .ana-subs__barra > span { min-width: 4px; }
-  .ana-sub-fila { display: flex; align-items: center; gap: var(--fk-space-3); padding: var(--fk-space-3) var(--fk-space-4); }
-  .ana-cats > .ana-sub-fila + .ana-sub-fila { border-top: 1px solid var(--fk-border-subtle); }
-  .ana-sub-fila__punto { flex: none; width: 12px; height: 12px; border-radius: 3px; }
-  .ana-sub-fila__cifras { display: flex; flex-direction: column; align-items: flex-end; }
-
   /* "Cómo ha cambiado": las barras fuera de la tarjeta de identidad. */
   .ana-cambio { align-items: stretch; }
   .ana-barras--cambio { margin-top: 0; }
@@ -10828,4 +10818,47 @@ body:not(.light-theme) .cov__fill {
   .ana-vacio--nunca .ana-vacio__boton { align-self: stretch; min-height: 52px; }
   .ana-vacio--nunca .ana-salida { min-height: 44px; margin-top: var(--fk-space-2); border: 0; background: none; font: inherit; font-size: 0.875rem; font-weight: var(--fk-font-bold); cursor: pointer; }
   #sec-analisis:has(.ana-vacio--nunca) :is(#proposito-analisis, .section__ojo) { display: none; }
+}
+
+/* ════════════════════════════════════════════════════════════
+   EL DETALLE DE UNA CATEGORÍA, DEL LIENZO (CYA.2b, ADR 211 D15)
+   La cifra que cabe, "En qué se va" con teja y barra, y los gastos más
+   grandes con su día y su cuenta. Lo pinta analisis/telefono.js.
+   ════════════════════════════════════════════════════════════ */
+@media (max-width: 1023px) {
+  .ana-cat { align-self: stretch; container-type: inline-size; }
+  .ana-cat__cabeza > .cat-teja { width: 3.25rem; height: 3.25rem; border-radius: 16px; } /* sin token: el lienzo */
+  .ana-cat__cabeza > .cat-teja .icon { width: 1.5rem; height: 1.5rem; }
+  .ana-cat__sub { line-height: 1.35; text-wrap: pretty; }
+  .ana-cat__total { font-size: clamp(1.75rem, 12.5cqi, 2.5rem); }
+
+  /* "En qué se va": la barra bajo el nombre, como En qué gastas. */
+  .ana-parte--sub { align-items: flex-start; }
+  .ana-parte--sub .ana-parte__info { gap: var(--fk-space-1); }
+  .ana-parte--sub .ana-parte__sub { line-height: 1.35; }
+  .ana-parte--sin .cat-teja[data-dom] { background: var(--fk-bg-elevated); color: var(--fk-text-secondary); }
+  .ana-parte.ana-parte--sin .ana-barra > span { background: var(--fk-text-secondary); }
+
+  /* La ficha del día: el número y el día en tres letras, en mayúsculas. */
+  .ana-fecha { border: 1px solid var(--fk-border-subtle); }
+  .ana-fecha__dia { font-size: 1.0625rem; }
+  .ana-fecha__sem { font-weight: var(--fk-font-bold); letter-spacing: 0.04em; text-transform: uppercase; }
+  .ana-cambio .ana-ritmo__leyenda strong { font-weight: var(--fk-font-bold); color: var(--fk-text-primary); }
+
+  /* El límite: la cifra en negrita y la barra del color de Gastos; pasado
+     el límite, ámbar (gastar no es incumplir, ADR 019). Si no caben, la
+     cifra baja bajo el título. */
+  .ana-limite__linea { flex-wrap: wrap; row-gap: 2px; }
+  .ana-limite__cifras strong { font-weight: var(--fk-font-bold); color: var(--fk-text-primary); }
+  .ana-barra--limite > span { background: var(--fk-dom-gastos); }
+  .ana-barra--limite.ana-barra--excede > span { background: var(--fk-warning); }
+
+  /* Las cifras de "Cómo ha cambiado" usan el ancho de su columna y, si no
+     caben, parten en dos renglones ("$464" sobre "mil") antes que pisarse. */
+  .ana-barras--cambio { margin-top: var(--fk-space-3); }
+  .ana-barras--cambio .ana-barras__valor { inset-inline: -3px; translate: none; line-height: 1.15; text-align: center; white-space: normal; }
+
+  /* "5 de 14" baja bajo el título si no cabe al lado, sin partirse. */
+  .ana-sub--titulo { flex-wrap: wrap; row-gap: 0; }
+  .ana-sub--titulo .ana-sub__nota { white-space: nowrap; }
 }

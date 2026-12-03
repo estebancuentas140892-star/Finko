@@ -1,6 +1,7 @@
 /**
- * analisis-lienzo.test.js - Tus gastos del lienzo "Calendario y Análisis"
- * en el teléfono (CYA.2a, ADR 211 D1 a D5 y D9).
+ * analisis-lienzo.test.js - Análisis del lienzo "Calendario y Análisis" en
+ * el teléfono: Tus gastos (CYA.2a, ADR 211 D10 a D14) y el detalle de una
+ * categoría (CYA.2b, D15).
  *
  * El periodo en una fila con su hoja, el total en el bosque con gráficas que
  * se consultan, "Otras N" en su sitio, el día con lo anotado, el primer mes
@@ -187,5 +188,80 @@ describe('CYA.2a - Tus gastos del lienzo (ADR 211)', () => {
     expect(panel().querySelector('.ana-vacio--nunca')).not.toBeNull();
     expect(panel().querySelector('[data-lente="situacion"]')).toBeNull();
     expect(panel().querySelector('.ana-lentes')).toBeNull();
+  });
+});
+
+describe('CYA.2b - el detalle de una categoría del lienzo (ADR 211 D15)', () => {
+  const matchMediaReal = window.matchMedia;
+
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2026, 11, 3, 10));
+    window.matchMedia = q => ({ matches: /max-width/.test(q), addEventListener() {} });
+    document.body.innerHTML = '<div id="panel-analisis"></div>';
+    S.config = {};
+    S.cuentas = [
+      { id: 'c1', nombre: 'Bancolombia', saldo: 1_000_000, activa: true },
+      { id: 'c2', nombre: 'Nequi', saldo: 200_000, activa: true },
+      { id: 'c3', nombre: 'Billetera', tipo: 'efectivo', saldo: 50_000, activa: true },
+    ];
+    S.compromisos = []; S.metas = []; S.apartados = []; S.inversiones = []; S.personales = [];
+    S.ingresos = []; S.ingresosPuntuales = []; S.presupuestos = []; S.categoriasPersonalizadas = [];
+    S.ahorro = { fondoEmergencia: { activo: false }, aportes: [] };
+    S.gastos = [
+      g('o1', '2026-10-10', 300_000, 'Restaurantes'),
+      g('r1', '2026-11-13', 48_500, 'Restaurantes', { subcategoriaId: 'rest-domicilio', cuentaId: 'c2' }),
+      g('r2', '2026-11-18', 34_000, 'Restaurantes', { subcategoriaId: 'rest-almuerzo', cuentaId: 'c3' }),
+      g('r3', '2026-11-21', 22_000, 'Restaurantes'),
+      g('m1', '2026-11-05', 845_500, 'Mercado'),
+    ];
+    cambiarLenteAnalisis('gastos');
+    cambiarPeriodoAnalisis('mes', '2026-11-01');
+    abrirCategoriaAnalisis('Restaurantes');
+  });
+
+  afterEach(() => {
+    window.matchMedia = matchMediaReal;
+    vi.useRealTimers();
+    abrirCategoriaAnalisis(null);
+    cambiarPeriodoAnalisis('mes');
+  });
+
+  it('la cabeza dice su parte del mes y en cuántos gastos', () => {
+    renderAnalisis();
+    expect(txt('.ana-cat__sub')).toBe('11% de tus gastos de noviembre, en 3 gastos');
+  });
+
+  it('"En qué se va": teja, cifra y barra; "Sin detalle" dice qué junta', () => {
+    renderAnalisis();
+    const filas = [...panel().querySelectorAll('.ana-parte--sub')];
+    expect(filas.map(f => f.querySelector('.ana-parte__nombre').textContent)).toEqual(['Domicilio', 'Almuerzo de trabajo', 'Sin detalle']);
+    expect(filas.every(f => f.querySelector('.cat-teja') && f.querySelector('.ana-barra'))).toBe(true);
+    expect(filas[2].classList.contains('ana-parte--sin')).toBe(true);
+    expect(filas[2].querySelector('.ana-parte__sub').textContent).toBe('"Otra cosa", o anotados antes de las subcategorías');
+    expect(panel().querySelector('.ana-subs__barra')).toBeNull();
+  });
+
+  it('"Cómo ha cambiado" con un solo mes antes no dice "los 1 meses"', () => {
+    renderAnalisis();
+    expect(txt('.ana-cambio .ana-ritmo__leyenda')).toBe('Lo de octubre: $300.000');
+    expect(panel().querySelector('#ana-cambio-titulo + .ana-frase').textContent).toBe('Noviembre quedó 65% bajo lo de octubre.');
+  });
+
+  it('los gastos más grandes dicen el día y la cuenta, o "en efectivo"', () => {
+    renderAnalisis();
+    const subs = [...panel().querySelectorAll('[aria-labelledby="ana-mayores-titulo"] .ana-parte__sub')].map(s => s.textContent);
+    expect(subs).toEqual(['Viernes 13, con Nequi', 'Miércoles 18, en efectivo', 'Sábado 21, con Bancolombia']);
+    expect(panel().querySelector('.ana-fecha__sem').textContent).toBe('vie');
+  });
+
+  it('en el año, la línea del gasto lleva el mes; el límite pasado va en ámbar', () => {
+    S.presupuestos = [{ id: 'p1', categoria: 'Restaurantes', montoMensual: 100_000, activo: true }];
+    renderAnalisis();
+    expect(panel().querySelector('.ana-barra--limite').classList.contains('ana-barra--excede')).toBe(true);
+    expect(txt('.ana-limite__cifras')).toBe('$104.500 de $100.000');
+    cambiarPeriodoAnalisis('anio');
+    renderAnalisis();
+    expect(panel().querySelector('[aria-labelledby="ana-mayores-titulo"] .ana-parte__sub').textContent).toBe('Sábado 10 de octubre, con Bancolombia');
   });
 });

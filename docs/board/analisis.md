@@ -12,9 +12,9 @@
 
 #### CYA.2 - Análisis del lienzo "Finko · Calendario y Análisis"
 - Prioridad  : alta
-- Estado     : en curso. CYA.2a (Tus gastos, ADR 211 D10 a D14) cerrada el 2026-12-03; faltan CYA.2b y CYA.2c
+- Estado     : en curso. CYA.2a (Tus gastos, ADR 211 D10 a D14) y CYA.2b (el detalle de una categoría, D15) cerradas el 2026-12-03; falta CYA.2c
 - Área       : ambos
-- Objetivo   : ADR 211 (D15 en adelante, se escriben con su rebanada). CYA.2b, el detalle de una categoría: la línea "11% de tus gastos de noviembre, en 14 gastos", "En qué se va" con teja y barra, "Sin detalle" explicado, "los 1 meses anteriores" corregido y los gastos más grandes con su fecha en teja. CYA.2c, Tu situación: la salud en una barra por tramos con su marca y "A 1 punto de Buena", los cuatro factores en la tarjeta (sale la hoja de factores), lo que tienes y lo que debes en la misma escala y la renta
+- Objetivo   : ADR 211 (D16, se escribe con su rebanada). CYA.2c, Tu situación: la salud en una barra por tramos con su marca y "A 1 punto de Buena", los cuatro factores en la tarjeta (sale la hoja de factores), lo que tienes y lo que debes en la misma escala y la renta
 - Riesgo     : revisa en el teléfono lo que dibujó el ADR 176; escritorio no cambia
 - Secciones  : Análisis (teléfono)
 - Archivos   : `modules/dominio/analisis/telefono.js`, `styles/identidad.css`

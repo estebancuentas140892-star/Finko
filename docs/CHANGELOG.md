@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(analisis): CYA.2b, el detalle de una categoría del lienzo · 2026-12-03
+
+[ADR 211](DECISIONS/211-calendario-y-analisis-en-el-telefono.md) D15. Ficha: [`contexto/analisis.md`](contexto/analisis.md). SW v892.
+
+- **La cabeza** dice "11% de tus gastos de noviembre, en 14 gastos" y la cifra se encoge con el ancho; **el límite** lleva su cifra en negrita y la barra del color de Gastos (ámbar si se pasa).
+- **"En qué se va"**: cada subcategoría con su teja, su cifra, su barra y su parte; "Sin detalle", en gris, dice que junta "Otra cosa" y lo anotado antes de las subcategorías. Salen la barra apilada y su frase.
+- **"Cómo ha cambiado"** dice de qué meses sale el promedio ("Tu promedio de junio a octubre"; con uno solo, "Lo de octubre", nunca "los 1 meses"); a 320 px con la letra al 130 % las cifras parten en dos renglones antes que pisarse.
+- **"Tus gastos más grandes"**: la ficha con el día en mayúsculas y "Viernes 13, con Nequi" o "en efectivo" (la regla de Tesorería); en el año, con el mes.
+- Pruebas: `analisis-lienzo.test.js` suma 5 (16). Unitarias 6673/6673, E2E 713/713 (2 saltadas) con `--workers=2`.
+
 ### feat(analisis): CYA.2a, Tus gastos del lienzo en el teléfono · 2026-12-03
 
 [ADR 211](DECISIONS/211-calendario-y-analisis-en-el-telefono.md) D10 a D14, del lienzo "Finko · Calendario y Análisis". Ficha: [`contexto/analisis.md`](contexto/analisis.md). SW v891.

@@ -1553,6 +1553,9 @@ export function hallazgosDelPeriodo(p, gastos, hoyISO, opciones = {}) {
 /** Lo que se llama "Sin detalle": los gastos sin subcategoría (los de antes de la v52). */
 export const SIN_DETALLE = 'Sin detalle';
 
+/** La regla de Tesorería para decir "en efectivo" (ADR 211 D15). */
+export { esCuentaEfectivo } from '../tesoreria/logic/transferencias.js';
+
 /**
  * Todo lo que dice el detalle de una categoría en un periodo: su total y su
  * parte del periodo, la comparación a la misma altura, sus subcategorías, sus
