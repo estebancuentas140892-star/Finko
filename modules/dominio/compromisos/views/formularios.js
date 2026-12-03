@@ -1128,8 +1128,25 @@ export function htmlPagoPapel({ le = false, forma = 'cuota', cuota = 0, dia = 0,
  * @param {boolean} esEntidad
  * @returns {string} HTML.
  */
-function _htmlPapelDeuda(esEntidad) {
+function _htmlPapelDeuda(esEntidad, { tarjeta = false } = {}) {
   const corte = (clase) => `<div class="papel__corte papel__corte--${clase}" aria-hidden="true"></div>`;
+  // MCD.1e (ADR 210 D7): la tarjeta se dibuja con su banco y su cupo; la
+  // cifra lleva el medidor de lo usado. La entidad y el tipo ya vienen puestos.
+  if (tarjeta) {
+    return `
+      <div class="papel" data-papel-hoja hidden>
+        <div class="papel__hoja">
+        ${htmlFacturaSello('Tarjeta de crédito')}
+        ${corte('puntos')}
+        <span class="papel__teja-caja" id="comp-papel-teja" aria-hidden="true" data-papel-tira-teja hidden></span>
+        <button type="button" class="papel__l papel__tarjeta" id="comp-papel-tarjeta" data-preguntas-ir="cupo" data-papel-de="entidad cupo" data-papel-falta="el cupo" data-papel-tira-t></button>
+        <button type="button" class="papel__l papel__cifra" id="comp-papel-saldo" data-preguntas-ir="saldo" data-papel-de="saldo" data-papel-falta="cuánto debes" data-papel-cifra></button>
+        ${corte('guiones')}
+        <button type="button" class="papel__l papel__fila" id="comp-papel-pago" data-preguntas-ir="cuota" data-papel-de="cuota dia" data-papel-falta="cuánto pagas y qué día"></button>
+        <div class="papel__extra" data-papel-extra></div>
+        </div>
+      </div>`;
+  }
   const [uno, dos] = esEntidad ? ['entidad', 'credito'] : ['nombre', 'relacion'];
   // GAS.20a (ADR 209 D2 y D8): lo que falta se dice en una línea al final
   // (`data-papel-falta`); la tira lleva la teja, la cifra o quién es.
@@ -1179,7 +1196,7 @@ function _htmlPapelDeuda(esEntidad) {
  * @param {{ sinTarjeta?: boolean, conTipo?: boolean }} [opciones]
  * @returns {string}
  */
-export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTipo = false } = {}) {
+export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTipo = false, tarjeta = false } = {}) {
   const esEntidad = tipo === 'deuda-entidad';
   // GAS.9d (ADR 183 D4): sin la tarjeta, el formulario dice dónde se agrega.
   const ofreceTarjeta = esEntidad && !sinTarjeta;
@@ -1220,7 +1237,7 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
 
   // D.14: solo al crear y con cuentas activas: el dinero de la deuda entró a una cuenta.
   const cuentasActivas = (S.cuentas ?? []).filter(c => c.activa !== false);
-  const bloqueOrigen = (modoEdit || cuentasActivas.length === 0) ? '' : `
+  const bloqueOrigen = (modoEdit || tarjeta || cuentasActivas.length === 0) ? '' : `
       <div data-opcional="Recibí este dinero" data-resumen-hint="Si llegó a una de tus cuentas">
       <div class="form-group">
         <label class="toggle-row">
@@ -1273,9 +1290,9 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
 
   // DEU.2 (ADR 208 D3): una de las dos ayudas que quedan.
   const saldo = `
-      <div class="monto-hero" data-pregunta="${esEntidad ? '¿Cuánto debes hoy?' : '¿Cuánto le debes?'}" data-pregunta-id="saldo"
+      <div class="monto-hero" data-pregunta="${tarjeta ? '¿Cuánto debes hoy en ella?' : esEntidad ? '¿Cuánto debes hoy?' : '¿Cuánto le debes?'}" data-pregunta-id="saldo"
            data-resumen="" id="grupo-comp-saldo"
-           data-ayuda="${esEntidad ? 'Lo que te falta, no lo que te prestaron.' : 'Lo que te falta, no lo que te prestó.'}" data-falta="Escribe cuánto debes hoy. Por ejemplo: 3.200.000">
+           data-ayuda="${tarjeta ? 'Lo que has usado y aún no pagas.' : esEntidad ? 'Lo que te falta, no lo que te prestaron.' : 'Lo que te falta, no lo que te prestó.'}" data-falta="Escribe cuánto debes hoy. Por ejemplo: 3.200.000">
         <label class="monto-hero__label" for="comp-saldo">¿Cuánto debes en total?</label>
         <div class="monto-hero__box">
           <span class="monto-hero__prefijo" aria-hidden="true">$</span>
@@ -1283,6 +1300,29 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
                  autocomplete="off" value="${miles(vSaldo)}" />
         </div>
         <span class="monto-hero__hint">COP</span>
+      </div>`;
+
+  // MCD.1e (ADR 210 D7): en la tarjeta, el cupo se pregunta primero (se
+  // dibuja en el papel); fuera de ella, opcional y oculto.
+  const cupoHtml = tarjeta ? `
+      <div class="form-group" id="grupo-comp-cupo" data-pregunta="¿Cuál es el cupo de tu tarjeta?" data-pregunta-id="cupo" data-resumen=""
+           data-ayuda="Lo que el banco te deja usar. Está en tu extracto o en la app." data-falta="Escribe el cupo de la tarjeta. Por ejemplo: 4.000.000">
+        <label for="comp-cupo" class="label">Cupo aprobado de la tarjeta</label>
+        <div class="input-group">
+          <span class="input-prefix" aria-hidden="true">$</span>
+          <input id="comp-cupo" name="cupoTotal" class="input input--has-prefix" type="text" inputmode="numeric" data-miles placeholder="0"
+                 autocomplete="off" value="${miles(vCupo)}" required aria-required="true" />
+        </div>
+        <p class="form-hint">Con el cupo, Finko calcula tu disponible y habilita pagar con esta tarjeta desde Gastos.</p>
+      </div>` : `
+      <div class="form-group" id="grupo-comp-cupo" data-opcional="Cupo de la tarjeta"${catSel === 'Tarjeta de crédito' ? '' : ' hidden'}>
+        <label for="comp-cupo" class="label">Cupo aprobado de la tarjeta <span class="form-optional">Opcional</span></label>
+        <div class="input-group">
+          <span class="input-prefix" aria-hidden="true">$</span>
+          <input id="comp-cupo" name="cupoTotal" class="input input--has-prefix" type="text" inputmode="numeric" data-miles placeholder="0"
+                 autocomplete="off" value="${miles(vCupo)}" />
+        </div>
+        <p class="form-hint">Con el cupo, Finko calcula tu disponible y habilita pagar con esta tarjeta desde Gastos.</p>
       </div>`;
 
   const nota = `
@@ -1304,7 +1344,8 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
   const pie = `
       <div class="modal__footer modal__footer--principal">
         <button type="button" class="btn btn-ghost" data-action="modal-close">Cancelar</button>
-        <button type="submit" class="btn btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>${modoEdit ? 'Actualizar deuda' : 'Guardar deuda'}</button>
+        ${tarjeta ? '<p class="deuda-tarjeta-nota"><svg class="icon" aria-hidden="true"><use href="#i-deudas"/></svg>Lo que debes también queda en Gastos, en Deudas.</p>' : ''}
+        <button type="submit" class="btn btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>${modoEdit ? 'Actualizar deuda' : tarjeta ? 'Guardar tarjeta' : 'Guardar deuda'}</button>
       </div>`;
 
   if (esEntidad) {
@@ -1332,11 +1373,11 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
     return `
     <form id="form-compromiso" novalidate
           data-preguntas="${modoEdit ? 'Tu deuda' : 'Nueva deuda'}" data-resumen-titulo="Así queda tu deuda"
-          data-preguntas-inicio="${modoEdit ? 'resumen' : ''}" data-papel
+          data-preguntas-inicio="${modoEdit ? 'resumen' : tarjeta ? 'cupo' : ''}" data-papel
           data-factura-tipo="Deuda" data-resumen-opcionales="Tasa de interés|Cuotas que faltan|Cupo de la tarjeta|Frecuencia|Débito automático|Recibí este dinero|Nota|Ícono">
       <input type="hidden" name="tipo" value="${_esc(tipo)}" />
       <input type="hidden" id="comp-descripcion" name="descripcion" value="${_esc(vDesc)}"${auto ? ' data-auto' : ''} />
-      ${_htmlPapelDeuda(true)}
+      ${_htmlPapelDeuda(true, { tarjeta })}
       ${conQuien}
 
       <div class="deuda-credito" data-pregunta="¿Con qué entidad es?" data-pregunta-id="entidad" data-resumen="" data-falta="Elige la entidad.">
@@ -1368,17 +1409,10 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
       </div>
       ${pickerIcono}
 
+      ${tarjeta ? cupoHtml : ''}
       ${saldo}
 
-      <div class="form-group" id="grupo-comp-cupo" data-opcional="Cupo de la tarjeta"${catSel === 'Tarjeta de crédito' ? '' : ' hidden'}>
-        <label for="comp-cupo" class="label">Cupo aprobado de la tarjeta <span class="form-optional">Opcional</span></label>
-        <div class="input-group">
-          <span class="input-prefix" aria-hidden="true">$</span>
-          <input id="comp-cupo" name="cupoTotal" class="input input--has-prefix" type="text" inputmode="numeric" data-miles placeholder="0"
-                 autocomplete="off" value="${miles(vCupo)}" />
-        </div>
-        <p class="form-hint">Con el cupo, Finko calcula tu disponible y habilita pagar con esta tarjeta desde Gastos.</p>
-      </div>
+${tarjeta ? '' : cupoHtml}
 
       <div class="deuda-cuota" id="grupo-comp-cuota" data-pregunta="¿Cuánto pagas cada mes?" data-pregunta-id="cuota"
            data-resumen="" data-falta="Escribe la cuota de cada mes. Por ejemplo: 400.000">
@@ -1408,7 +1442,7 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
         <p class="aviso-ambar" id="comp-tasa-aviso" role="status" hidden></p>
       </div>
 
-      <div class="form-group" data-opcional="Cuotas que faltan" data-resumen-sufijo=" cuotas">
+      <div class="form-group" data-opcional="Cuotas que faltan" data-resumen-sufijo=" cuotas"${tarjeta ? ' hidden' : ''}>
         <label for="comp-cuotas-restantes" class="label">¿Cuántas cuotas te faltan? <span class="form-optional">Opcional</span></label>
         <input id="comp-cuotas-restantes" name="cuotasRestantes" class="input" type="number" min="1" max="600" step="1" inputmode="numeric"
                placeholder="Ej. 24" autocomplete="off" value="${modoEdit && deuda.cuotasRestantes ? _esc(deuda.cuotasRestantes) : ''}" />

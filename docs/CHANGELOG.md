@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(cuentas): MCD.1e, la tarjeta de crédito en su papel · 2026-12-02
+
+[ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D7. Fichas: [`contexto/mis-cuentas.md`](contexto/mis-cuentas.md), [`contexto/deudas.md`](contexto/deudas.md). SW v885.
+
+- **La ficha de la tarjeta** (en Mis cuentas y en Deudas): sello "Tarjeta de crédito", la tarjeta dibujada con su banco y su cupo, "Te queda disponible" con el medidor "Usaste $1.250.000 de tu cupo", "Pagar $350.000" y en par "Sacar un avance" y "Ver en Deudas".
+- **Agregarla pregunta el cupo, lo que debes, la cuota y su día**: el papel dibuja la tarjeta y, bajo "Debes hoy", lo disponible o "Pasaste el cupo por" en rojo; "Guardar tarjeta" con la nota de que queda en Deudas.
+- `ui/papel.js` gana `htmlTarjetaPapel` y `htmlMedidorPapel`; la cabecera de la ficha de toda deuda baja el nombre bajo la papelera a 320 px.
+- Pruebas: E2E del alta de punta a punta y de la ficha (`mis-cuentas-papel.test.js`); `tarjeta-en-mis-cuentas` y `formularios-telefono` al papel de la tarjeta. Unitarias 6639/6639 (2 saltadas por la fecha), E2E 699/699 (3 saltadas; "dos dispositivos abiertos" de `nube` pasó al reintento) con `--workers=2`.
+
 ### feat(cuentas): MCD.1d, la cuota de manejo y los datos para recibir en el papel · 2026-12-02
 
 [ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D3. Ficha: [`contexto/mis-cuentas.md`](contexto/mis-cuentas.md). SW v884.

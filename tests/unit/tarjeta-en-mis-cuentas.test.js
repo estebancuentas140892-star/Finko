@@ -74,13 +74,18 @@ describe('la hoja de la tarjeta', () => {
     return div;
   };
 
-  // GAS.20g (ADR 209 D13): en el papel, el cupo es un renglón con lo disponible.
+  // MCD.1e (ADR 210 D7): el papel de la tarjeta la dibuja con su cupo; la
+  // cifra es lo disponible y el medidor, lo usado.
   it('dice su cupo y lo que queda de él', () => {
     const el = hoja(visa());
-    const cupo = el.querySelector('.papel__fila[data-paso="Cupo de la tarjeta"]');
-    expect(cupo.querySelector('.papel__v-fila').textContent).toBe('$3.000.000');
-    expect(cupo.querySelector('.papel__sub').textContent).toBe('Disponible $2.200.000');
-    expect(el.querySelector('.papel__cifra .papel__monto').textContent).toBe('$800.000');
+    expect(el.querySelector('.factura__tipo').textContent).toBe('Tarjeta de crédito');
+    const tarjeta = el.querySelector('.papel__tarjeta[data-paso="cupo"]');
+    expect(tarjeta.querySelector('.papel-tarjeta__cupo strong').textContent).toBe('$3.000.000');
+    expect(el.querySelector('.papel__cifra .papel__k-cifra').textContent).toBe('Te queda disponible');
+    expect(el.querySelector('.papel__cifra .papel__monto').textContent).toBe('$2.200.000');
+    expect(el.querySelector('.papel-medidor__ley').textContent).toBe('Usaste $800.000 de tu cupo');
+    expect(el.querySelector('[data-target-action="abrir-abono"]').textContent).toBe('Pagar $120.000');
+    expect(el.querySelector('[data-paso="Cuotas que faltan"]')).toBeNull();
   });
 
   it('desde Deudas lleva a Mis cuentas, donde se administra', () => {
@@ -92,12 +97,13 @@ describe('la hoja de la tarjeta', () => {
   it('desde Mis cuentas lleva a su deuda', () => {
     location.hash = 'tesoreria';
     const ir = hoja(visa()).querySelector('[data-action="tc-ver-deuda"]');
-    expect([ir.textContent, ir.dataset.id]).toEqual(['Ver la deuda en Deudas', 'visa']);
+    expect([ir.textContent, ir.dataset.id]).toEqual(['Ver en Deudas', 'visa']);
+    expect(ir.closest('.ficha-papel__par').querySelector('[data-target-action="abrir-avance"]')).not.toBeNull();
   });
 
   it('una deuda que no es tarjeta no trae cupo ni la salida', () => {
     const div = hoja(credito());
-    expect(div.querySelector('[data-paso="Cupo de la tarjeta"]')).toBeNull();
+    expect(div.querySelector('.papel__tarjeta')).toBeNull();
     expect(div.querySelector('[data-action^="tc-ver"]')).toBeNull();
   });
 

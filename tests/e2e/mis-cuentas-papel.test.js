@@ -364,3 +364,70 @@ test.describe('MCD.1d - la cuota de manejo y los datos para recibir en el papel 
     await expect(form.locator('[data-pregunta-on] [name="llaveValor"]').first()).toHaveValue('3001234567');
   });
 });
+
+test.describe('MCD.1e - la tarjeta de crédito en su papel (ADR 210 D7)', () => {
+  test.use({ viewport: { width: 393, height: 873 }, hasTouch: true });
+
+  const teclear = async (zona, cifra) => { for (const t of cifra) await zona.locator(`[data-tecla="${t}"]`).first().click(); };
+
+  test('agregarla: el cupo primero, lo que debes con el medidor, la cuota y su día, y "Guardar tarjeta"', async ({ page }) => {
+    await sembrar(page, ESTADO());
+    await page.goto('/#tesoreria');
+    await page.locator('#sec-tesoreria > .section__header > .btn-primary').click({ timeout: 10_000 });
+    const hoja = page.locator('#modal-agregar-cuenta[data-open]');
+    await hoja.locator('[data-tipo="tarjeta"]').click();
+    await hoja.locator('[data-banco="Davivienda"]').click();
+    await hoja.locator('[data-action="cuenta-agregar-continuar"]').click();
+
+    const form = page.locator('#modal-compromiso[data-open] #form-compromiso');
+    await expect(form.locator('[data-papel-hoja] .factura__tipo')).toHaveText('Tarjeta de crédito');
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cuál es el cupo de tu tarjeta?');
+    await expect(form.locator('.papel-tarjeta__banco')).toHaveText('Davivienda');
+    await teclear(form.locator('[data-pregunta-on]'), ['4', '000', '000']);
+    await expect(form.locator('.papel-tarjeta__cupo strong')).toHaveText('$4.000.000');
+    await form.locator('[data-preguntas-seguir]:visible').click();
+
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cuánto debes hoy en ella?');
+    await teclear(form.locator('[data-pregunta-on]'), ['4', '5', '0', '0', '000']);
+    // Pasar el cupo se dice en rojo.
+    await expect(form.locator('#comp-papel-saldo .papel-medidor--alerta .papel-medidor__ley')).toHaveText('Pasaste el cupo por $500.000');
+    for (let i = 0; i < 7; i++) await form.locator('[data-pregunta-on] [data-tecla="borrar"]').first().click();
+    await teclear(form.locator('[data-pregunta-on]'), ['1', '2', '5', '0', '000']);
+    await expect(form.locator('#comp-papel-saldo .papel-medidor__ley')).toHaveText('Te queda disponible $2.750.000');
+    await form.locator('[data-preguntas-seguir]:visible').click();
+
+    await teclear(form.locator('[data-pregunta-on]'), ['3', '5', '0', '000']);
+    await form.locator('[data-preguntas-seguir]:visible').click();
+    await form.locator('[data-pregunta-on] [data-dia="15"]').first().click();
+    await expect(form.locator('.deuda-tarjeta-nota')).toHaveText('Lo que debes también queda en Gastos, en Deudas.');
+    await expect(form.locator('.papel__mas')).not.toContainText(['Cuotas que faltan']);
+    const guardar = form.locator('button[type="submit"]:visible');
+    await expect(guardar).toHaveText('Guardar tarjeta');
+    await guardar.click();
+
+    await expect(page.locator('#modal-compromiso[data-open]')).toHaveCount(0);
+    const t = await page.evaluate(async () => {
+      const { S } = await import('/modules/core/state.js');
+      return S.compromisos.find(c => c.categoria === 'Tarjeta de crédito' && /Davivienda/.test(c.descripcion));
+    });
+    expect(t).toMatchObject({ tipo: 'deuda-entidad', cupoTotal: 4_000_000, saldoTotal: 1_250_000, cuotaMensual: 350_000, diaPago: 15 });
+  });
+
+  test('su ficha: la tarjeta dibujada, lo disponible y lo usado, "Pagar" y en par "Sacar un avance" y "Ver en Deudas"', async ({ page }) => {
+    await sembrar(page, ESTADO());
+    await page.goto('/#tesoreria');
+    await page.locator('#tesoreria-tarjetas .cuenta-card--tarjeta[data-id="d1"] .list-item__detalle').click({ timeout: 10_000 });
+    const hoja = page.locator('#modal-detalle-fila[data-open]');
+    await expect(hoja.locator('.factura__tipo')).toHaveText('Tarjeta de crédito');
+    await expect(hoja.locator('.papel-tarjeta__cupo strong')).toHaveText('$4.000.000');
+    await expect(hoja.locator('.papel__cifra .papel__k-cifra')).toHaveText('Te queda disponible');
+    await expect(hoja.locator('.papel__cifra .papel__monto')).toHaveText('$2.750.000');
+    await expect(hoja.locator('.papel-medidor__ley')).toHaveText('Usaste $1.250.000 de tu cupo');
+    await expect(hoja.locator('[data-target-action="abrir-abono"]')).toHaveText('Pagar $350.000');
+    await expect(hoja.locator('.ficha-papel__par .btn')).toHaveText(['Sacar un avance', 'Ver en Deudas']);
+    // El dibujo abre el cupo.
+    await hoja.locator('.papel__tarjeta').click();
+    await expect(page.locator('#modal-compromiso[data-open] [data-preguntas-t]')).toHaveText('¿Cuál es el cupo de tu tarjeta?');
+    await expect(page.locator('#modal-compromiso[data-open] #comp-cupo')).toHaveValue('4.000.000');
+  });
+});

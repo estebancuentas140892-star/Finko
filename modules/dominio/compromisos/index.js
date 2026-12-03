@@ -32,7 +32,7 @@ import { gastoDePagoCompromiso, bajarSaldoDeuda, fechaPagoDelMes, aplicarPagosCo
 import { vencimientosSinPagar, ocurrenciasEnRango } from '../../infra/vencimientos.js';
 import { wireIconoPicker } from '../../infra/icon-picker.js';
 import { resolverMarca, marcaEnCategoriaAgenda, marcaPorId, tejaMarca } from '../../infra/marcas.js';
-import { htmlFilaPapel, fechaPapel, saleDePapel, apilarParPapel } from '../../ui/papel.js';
+import { htmlFilaPapel, fechaPapel, saleDePapel, apilarParPapel, htmlTarjetaPapel, htmlMedidorPapel } from '../../ui/papel.js';
 import { renderBannerProposito } from '../../ui/proposito.js';
 import { abrirEnPaso } from '../../ui/preguntas.js';
 import { prefijoMesBloque } from '../../infra/mes-bloque.js';
@@ -351,7 +351,7 @@ function _mostrarFormDeuda(overlay, tipo, deuda = null, { conTipo = false } = {}
   const conTarjeta = deuda
     ? deuda.categoria === 'Tarjeta de crédito'
     : overlay.dataset.desde === 'cuentas';
-  body.innerHTML = renderFormDeuda(tipo, deuda, { sinTarjeta: !conTarjeta, conTipo });
+  body.innerHTML = renderFormDeuda(tipo, deuda, { sinTarjeta: !conTarjeta, conTipo, tarjeta: conTarjeta });
 
   body.querySelector('#form-compromiso')?.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -586,7 +586,21 @@ function _wireDeudaLienzo(body) {
       renglon('#comp-papel-teja', htmlTejaPapelDeuda({ tipo, entidad: nombreEnt }));
       renglon('#comp-papel-entidad', htmlRenglonPapel('Entidad', corto), dicho('Entidad', corto));
       renglon('#comp-papel-credito', htmlRenglonPapel('Tipo de crédito', que), dicho('Tipo de crédito', que));
-      pintarCifra('Debes hoy');
+      if (form.querySelector('#comp-papel-tarjeta')) {
+        // MCD.1e (ADR 210 D7): la tarjeta dibujada con su cupo y, bajo lo que
+        // debes, cuánto te queda o en cuánto pasaste el cupo.
+        const cupo = desdeMiles(form.querySelector('#comp-cupo')?.value) ?? 0;
+        const n = desdeMiles(saldo?.value) ?? 0;
+        renglon('#comp-papel-tarjeta', htmlTarjetaPapel({ logo: htmlTejaPapelDeuda({ tipo, entidad: nombreEnt }), banco: corto || 'Tu banco', cupo: cupo > 0 ? f(cupo) : '' }),
+          dicho('Cupo', cupo > 0 ? `${corto}, ${f(cupo)}` : ''));
+        const pasa = cupo > 0 && n > cupo;
+        const medidor = cupo > 0 && n > 0 ? htmlMedidorPapel({
+          pct: (n / cupo) * 100,
+          leyenda: pasa ? `Pasaste el cupo por <strong>${f(n - cupo)}</strong>` : `Te queda disponible <strong>${f(cupo - n)}</strong>`,
+          alerta: pasa,
+        }) : '';
+        renglon('#comp-papel-saldo', `${htmlCifraPapel('Debes hoy', n)}${medidor}`, dicho('Debes hoy', n > 0 ? f(n) : ''));
+      } else pintarCifra('Debes hoy');
       const c = desdeMiles(cuota?.value) ?? 0;
       const d = Number(dia?.value);
       renglon('#comp-papel-pago', htmlPagoPapel({ cuota: c, dia: d }),

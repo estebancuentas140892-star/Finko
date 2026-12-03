@@ -24,7 +24,7 @@ import { datosDePago, nombreDatoPago, textoLlave } from '../../../infra/llaves.j
 import { datoPagoDeFijo, DATO_PAGO_FIJO_OTROS } from '../../../core/constants.js';
 import { htmlFacturaSello, htmlFacturaBarras } from '../../../ui/factura.js';
 import { bancoAvatar } from '../../../infra/bancos.js';
-import { htmlCifraPapel, htmlFilaPapel } from '../../../ui/papel.js';
+import { htmlCifraPapel, htmlFilaPapel, htmlTarjetaPapel, htmlMedidorPapel } from '../../../ui/papel.js';
 import { quienPapelDeuda, formaPagoDeDeuda, fechaLargaDeuda } from './formularios.js';
 
 const _MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
@@ -250,6 +250,7 @@ export function htmlFichaDeuda(c, { prefijoMes, monto }) {
 
   // Quién: la teja y dos renglones ("Libre inversión" / "Davivienda"; "Andrés" / "Familiar").
   const quien = quienPapelDeuda(c);
+  const bancoTarjeta = String(c.descripcion ?? '').replace(/^tarjeta\s+(de\s+cr[eé]dito\s+)?/i, '').trim() || c.descripcion;
   const partida = !persona && quien.nombre !== c.descripcion;
   const pasoUno = persona ? 'nombre' : (partida ? 'credito' : 'entidad');
   const pasoDos = persona ? 'relacion' : (partida ? 'entidad' : 'credito');
@@ -258,9 +259,18 @@ export function htmlFichaDeuda(c, { prefijoMes, monto }) {
   });
 
   // La cifra: lo que falta de toda la deuda; con el ojo cerrado, tapada.
-  const cifra = saldada || oculto
+  const cupo = Number(c.cupoTotal) || 0;
+  const cifraDeuda = saldada || oculto
     ? `<span class="papel__k-cifra">Te falta</span><span class="papel__monto">${_esc(m(saldada ? 0 : saldo))}</span>${saldada ? '<span class="papel__sub">Sin saldo pendiente</span>' : ''}`
     : htmlCifraPapel('Te falta', saldo);
+  // MCD.1e (ADR 210 D7): la tarjeta dice lo que te queda del cupo y, en el
+  // medidor, lo que usaste.
+  const cifra = !tarjeta ? cifraDeuda
+    : `${oculto ? `<span class="papel__k-cifra">Te queda disponible</span><span class="papel__monto">${_esc(m(0))}</span>` : htmlCifraPapel('Te queda disponible', Math.max(cupo - saldo, 0))}${htmlMedidorPapel({
+      pct: cupo > 0 ? (saldo / cupo) * 100 : 0,
+      leyenda: saldo > cupo ? `Pasaste el cupo por <strong>${_esc(m(saldo - cupo))}</strong>` : `Usaste <strong>${_esc(m(saldo))}</strong> de tu cupo`,
+      alerta: saldo > cupo,
+    })}`;
 
   // Cómo se paga.
   const forma = persona ? formaPagoDeDeuda(c) : 'cuota';
@@ -278,12 +288,6 @@ export function htmlFichaDeuda(c, { prefijoMes, monto }) {
   const pasoSePaga = persona ? (forma === 'cuota' ? 'dia' : forma === 'fecha' ? 'fecha' : 'como') : 'dia';
   filas.push(_renglonDeuda(id, pasoSePaga, htmlFilaPapel({ icono: 'i-agenda', rotulo: 'Se paga', valor: sePaga, chev: true }),
     { etiqueta: `Se paga: ${sePaga}. Cambiar` }));
-  if (tarjeta) {
-    const cupo = Number(c.cupoTotal) || 0;
-    filas.push(_renglonDeuda(id, 'Cupo de la tarjeta', htmlFilaPapel({
-      icono: 'i-deudas', rotulo: 'Cupo', valor: m(cupo), sub: `Disponible ${m(Math.max(cupo - saldo, 0))}`, chev: true,
-    }), { etiqueta: `Cupo: ${oculto ? 'oculto' : f(cupo)}. Cambiar` }));
-  }
 
   // La tasa y lo opcional: con valor, un renglón; sin él, "Agrega si quieres".
   const tasaConocida = persona ? Number(c.tasa) > 0 : !(c.tasa === null || c.tasa === undefined || c.tasa === '');
@@ -298,7 +302,7 @@ export function htmlFichaDeuda(c, { prefijoMes, monto }) {
   if (!persona && cuotas > 0) {
     filas.push(_renglonDeuda(id, 'Cuotas que faltan', htmlFilaPapel({ icono: 'i-recurring', rotulo: 'Cuotas que faltan', valor: `${cuotas} ${cuotas === 1 ? 'cuota' : 'cuotas'}`, chev: true }),
       { etiqueta: `Cuotas que faltan: ${cuotas}. Cambiar` }));
-  } else if (!persona) agrega.push('Cuotas que faltan');
+  } else if (!persona && !tarjeta) agrega.push('Cuotas que faltan');
   const nota = String(c.nota ?? '').trim();
   if (nota) {
     filas.push(_renglonDeuda(id, 'Nota', htmlFilaPapel({ icono: 'i-nota', rotulo: 'Nota', valor: nota, chev: true }),
@@ -320,7 +324,7 @@ export function htmlFichaDeuda(c, { prefijoMes, monto }) {
   const principal = saldada
     ? boton('archivar-compromiso', `${ico('i-check-circle')}Archivar esta deuda`, 'btn btn-primary')
     : pagado ? ''
-      : boton('abrir-abono', `${ico('i-check-circle')}${monto > 0 && !oculto ? `Abonar ${f(monto)}` : 'Abonar'}`, 'btn btn-primary');
+      : boton('abrir-abono', `${ico('i-check-circle')}${tarjeta ? 'Pagar' : 'Abonar'}${monto > 0 && !oculto ? ` ${f(monto)}` : ''}`, 'btn btn-primary');
   const verPagos = (S.gastos ?? []).some(g => g.compromisoId === c.id && !g.consumoTC)
     ? boton('compromiso-ver-pagos', `${ico('i-doc')}Ver sus pagos`, 'btn btn-secondary') : '';
   const avance = tarjeta ? boton('abrir-avance', 'Sacar un avance', 'btn btn-secondary') : '';
@@ -329,7 +333,7 @@ export function htmlFichaDeuda(c, { prefijoMes, monto }) {
   const enCuentas = typeof location !== 'undefined' && location.hash.slice(1) === 'tesoreria';
   const ir = !tarjeta ? '' : `
         <button type="button" class="btn btn-ghost" data-action="${enCuentas ? 'tc-ver-deuda' : 'tc-ver-en-cuentas'}"
-                data-id="${id}">${enCuentas ? 'Ver la deuda en Deudas' : 'Ver en Mis cuentas'}</button>`;
+                data-id="${id}">${enCuentas ? 'Ver en Deudas' : 'Ver en Mis cuentas'}</button>`;
   const paraPagar = _htmlParaPagar(c, oculto);
   const avances = _htmlAvances(c, m);
   const papelera = saldada ? '' : `
@@ -346,17 +350,22 @@ export function htmlFichaDeuda(c, { prefijoMes, monto }) {
       <div class="papel-zona">
         <div class="papel" aria-label="${_esc(`Tu deuda: ${c.descripcion}`)}">
           <div class="papel__hoja">
-          ${htmlFacturaSello(persona ? 'Deuda personal' : 'Deuda')}
-          ${corte('puntos')}
+          ${htmlFacturaSello(tarjeta ? 'Tarjeta de crédito' : persona ? 'Deuda personal' : 'Deuda')}
+          ${corte('puntos')}${tarjeta ? `
+          ${_renglonDeuda(id, 'cupo', htmlTarjetaPapel({ logo: quien.teja, banco: bancoTarjeta, cupo: m(cupo) }), {
+            clase: 'papel__l papel__tarjeta', etiqueta: `${c.descripcion}, cupo ${oculto ? 'oculto' : f(cupo)}. Cambiar el cupo`,
+          })}` : `
           <div class="papel__quien">
             <span class="papel__teja-caja" aria-hidden="true">${quien.teja}</span>
             <div class="papel__quien-txt">
               ${lineaQuien(pasoUno, quien.nombre, 'papel__l--n')}${quien.sub ? `
               ${lineaQuien(pasoDos, quien.sub, 'papel__l--s')}` : ''}
             </div>
-          </div>
-          ${corte('guiones')}
-          ${_renglonDeuda(id, 'saldo', cifra, { clase: 'papel__l papel__cifra', etiqueta: `Te falta ${oculto ? 'un monto oculto' : f(saldo)}. Cambiar` })}
+          </div>`}
+          ${tarjeta ? '' : corte('guiones')}
+          ${_renglonDeuda(id, 'saldo', cifra, { clase: 'papel__l papel__cifra', etiqueta: tarjeta
+            ? `Te queda disponible ${oculto ? 'un monto oculto' : f(Math.max(cupo - saldo, 0))}; usaste ${oculto ? 'un monto oculto' : f(saldo)}. Cambiar lo que debes`
+            : `Te falta ${oculto ? 'un monto oculto' : f(saldo)}. Cambiar` })}
           ${corte('guiones')}
           <div class="papel__filas">${filas.join('')}
           </div>${agregaHtml}
@@ -365,7 +374,9 @@ export function htmlFichaDeuda(c, { prefijoMes, monto }) {
       </div>
       <div class="papel-ranura" aria-hidden="true"></div>
       <div class="papel-teclado ficha-papel__bandeja">${paraPagar}${avances}
-        <div class="ficha-papel__acciones">${principal}${verPagos}${avance}${ir}
+        <div class="ficha-papel__acciones">${principal}${verPagos}${tarjeta ? `
+          <div class="ficha-papel__par">${avance}${ir}
+          </div>` : `${avance}${ir}`}
         </div>
       </div>
     </div>`;

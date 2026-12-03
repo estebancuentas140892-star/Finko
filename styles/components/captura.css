@@ -4609,6 +4609,10 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
 @media (max-width: 359px) {
   .ficha-cuenta__cab { padding-top: 40px; padding-inline-end: 0; }
 }
+/* MCD.1e: también la ficha de la tarjeta (y de toda deuda) en el teléfono. */
+@media (max-width: 359px) {
+  .ficha-deuda__cab { padding-top: 40px; padding-inline-end: 0; }
+}
 
 /* ════════════════════════════════════════════════════════════
    MCD.1c (ADR 210 D3 a D5): AGREGAR UNA CUENTA EN PAPEL
@@ -4702,3 +4706,46 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
 /* El número de cuenta, solo si se pide o ya tiene. */
 .form-papel .cuenta-recibir__numero:not(.cuenta-recibir__numero--on):not(:has(input:not(:placeholder-shown))) { display: none; }
 .form-papel .cuenta-recibir:has(.cuenta-recibir__numero--on, .cuenta-recibir__numero input:not(:placeholder-shown)) .cuenta-recibir__numero-mas { display: none; }
+
+/* ════════════════════════════════════════════════════════════
+   MCD.1e (ADR 210 D7): LA TARJETA DE CRÉDITO EN SU PAPEL
+   ════════════════════════════════════════════════════════════ */
+/* La tarjeta dibujada: el chip, el logo de su banco, el nombre y el cupo. */
+.papel__tarjeta { display: block; padding: 6px 0; }
+.papel-tarjeta {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 96px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2f3a37 0%, #1c2422 100%);
+  box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.6);
+  color: #f3f1ea;
+}
+.papel-tarjeta__arriba { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.papel-tarjeta__chip { width: 30px; height: 22px; border-radius: 5px; background: linear-gradient(135deg, #e9c874, #c79a3b); }
+.papel-tarjeta__logo { display: grid; place-items: center; width: 32px; height: 32px; overflow: hidden; border-radius: 8px; background: #fff; }
+.papel-tarjeta__logo :is(.papel__teja, .bank-avatar, .marca-teja) { width: 100%; height: 100%; border-radius: inherit; }
+.papel-tarjeta__abajo { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 4px 12px; }
+.papel-tarjeta__banco { font-family: var(--fk-font-display); font-size: 1rem; font-weight: var(--fk-font-extrabold); overflow-wrap: anywhere; color: #fff; }
+.papel-tarjeta__cupo { display: inline-flex; align-items: baseline; gap: 4px; font-size: 0.75rem; color: rgba(243, 241, 234, 0.86); }
+.papel-tarjeta__cupo strong { font-weight: var(--fk-font-bold); color: #fff; }
+.papel-tarjeta__cupo .papel__puntos { min-width: 48px; border-color: rgba(243, 241, 234, 0.5); }
+.papel__tarjeta.papel__l--on .papel-tarjeta { outline: 2px solid var(--fk-papel-ahora); outline-offset: 3px; }
+/* El medidor de lo usado del cupo, bajo la cifra. */
+.papel-medidor { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.papel-medidor__barra { display: flex; height: 10px; overflow: hidden; border-radius: 999px; background: rgba(18, 62, 44, 0.12); }
+.papel-medidor__usado { background: var(--fk-papel-frambuesa); }
+.papel-medidor__ley { font-size: 0.75rem; font-weight: var(--fk-font-regular); color: var(--fk-factura-tinta-2); }
+.papel-medidor__ley strong { font-weight: var(--fk-font-bold); color: var(--fk-factura-tinta); }
+.papel-medidor--alerta .papel-medidor__ley { color: var(--fk-papel-frambuesa); }
+.papel-medidor--alerta .papel-medidor__ley strong { color: var(--fk-papel-frambuesa); }
+/* "Sacar un avance" y "Ver en Deudas", en par. */
+.ficha-papel__par { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 10px; }
+.ficha-papel__par .btn { min-height: 46px; border: 1px solid var(--fk-border-default); background: none; }
+/* La nota de la tarjeta sobre "Guardar tarjeta". */
+.modal__footer:has(.deuda-tarjeta-nota) { flex-wrap: wrap; }
+.deuda-tarjeta-nota { display: flex; flex: 1 0 100%; align-items: center; gap: 8px; margin: 0; font-size: 0.8125rem; color: var(--fk-text-secondary); }
+.deuda-tarjeta-nota .icon { flex: none; width: 16px; height: 16px; }

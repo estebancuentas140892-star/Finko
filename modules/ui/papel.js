@@ -143,3 +143,31 @@ export function htmlCifraPapel(rotulo, monto, { caret = 'saldo', sufijo = '' } =
   return `<span class="papel__k-cifra">${_esc(rotulo)}</span>${fila}`
     + (n > 0 ? `<span class="papel__lee">${_esc(palabras.charAt(0).toLowerCase() + palabras.slice(1))}</span>` : '');
 }
+
+/**
+ * MCD.1e (ADR 210 D7): la tarjeta dibujada del papel de una tarjeta de
+ * crédito: el chip, el logo de su banco, el nombre y el cupo.
+ * @param {{ logo?: string, banco: string, cupo?: string }} d `logo`: HTML de
+ *   la teja del banco; `cupo`: el cupo ya escrito ("$4.000.000"), o '' si falta.
+ * @returns {string} HTML.
+ */
+export function htmlTarjetaPapel({ logo = '', banco, cupo = '' }) {
+  return '<span class="papel-tarjeta" aria-hidden="true">'
+    + `<span class="papel-tarjeta__arriba"><span class="papel-tarjeta__chip"></span>${logo ? `<span class="papel-tarjeta__logo">${logo}</span>` : ''}</span>`
+    + `<span class="papel-tarjeta__abajo"><span class="papel-tarjeta__banco">${_esc(banco)}</span>`
+    + `<span class="papel-tarjeta__cupo">Cupo ${cupo ? `<strong>${_esc(cupo)}</strong>` : _PUNTOS}</span></span>`
+    + '</span>';
+}
+
+/**
+ * MCD.1e (ADR 210 D7): el medidor de lo usado del cupo, bajo la cifra: la
+ * barra y su leyenda ("Usaste $1.250.000 de tu cupo"). `alerta`: pasó el cupo.
+ * @param {{ pct: number, leyenda: string, alerta?: boolean }} d `leyenda`: HTML ya escapado.
+ * @returns {string} HTML.
+ */
+export function htmlMedidorPapel({ pct, leyenda, alerta = false }) {
+  const ancho = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
+  return `<span class="papel-medidor${alerta ? ' papel-medidor--alerta' : ''}">`
+    + `<span class="papel-medidor__barra" aria-hidden="true"><span class="papel-medidor__usado" style="width:${ancho}%"></span></span>`
+    + `<span class="papel-medidor__ley">${leyenda}</span></span>`;
+}
