@@ -608,50 +608,78 @@ export function renderFormPagoPersonal(prestamo) {
   const conInteres = tieneInteres(prestamo);
   const pendiente  = calcularPendiente(prestamo);
 
-  // Con tasa (PE.1): mostrar el desglose capital/interés del pendiente y
-  // explicar el orden de aplicación del pago.
-  const desgloseHtml = conInteres
-    ? `<br />Capital: <strong>${f(calcularCapitalPendiente(prestamo))}</strong> · Interés acumulado: <strong>${f(calcularInteresPendiente(prestamo))}</strong>`
-    : '';
+  // Con tasa (PE.1): el desglose capital/interés del pendiente y el orden en
+  // que se aplica el pago.
   const hintInteres = conInteres
-    ? ' El pago cubre primero el interés acumulado y el resto baja el capital.'
+    ? `<p class="form-hint">Capital: <strong>${f(calcularCapitalPendiente(prestamo))}</strong> · Interés acumulado: <strong>${f(calcularInteresPendiente(prestamo))}</strong>. El pago cubre primero el interés acumulado y el resto baja el capital.</p>`
     : '';
 
-  // PE.7: la cuenta del préstamo viene preseleccionada si sigue activa; si no
-  // (o si el préstamo no tenía cuenta), cae al criterio normal del selector.
+  // PE.7: la cuenta del préstamo viene preseleccionada si sigue activa.
   const cuentasActivas = (S.cuentas ?? []).filter(c => c.activa !== false);
   const cuentaHtml = renderSelectorCuenta(cuentasActivas, {
     label:      '¿A qué cuenta entró?',
     selectedId: prestamo.cuentaId ?? null,
+    plegable:   false,
   });
 
-  // ADR 135 D8: arriba, lo prestado y lo devuelto, y cuánto falta con lo
-  // pactado; el monto viene con todo lo que falta y el botón lo dice.
-  const devuelto = Number(prestamo.pagado) || 0;
-  const pacto = prestamo.fechaLimite ? ` · pactó devolver el ${fechaLegible(prestamo.fechaLimite)}` : '';
+  // MCD.1i (ADR 210 D12): el vale "Devolución". Arriba, quién y cuánto le
+  // prestaste; en el talón, lo que te paga hoy con el teclado de Finko y la
+  // ficha "Todo lo que falta", la barra que crece y lo que queda. Luego a qué
+  // cuenta entra. El botón dice la cifra.
+  const atajos = pendiente > 0 ? [{ t: 'Todo lo que falta', v: pendiente }] : [];
   return `
-    <form id="form-pago-personal" novalidate data-id="${_esc(prestamo.id)}" data-etapas-monto="¿Cuánto te pagó ${persona}?"
-          data-atajos="${_esc(JSON.stringify(pendiente > 0 ? [{ t: 'Todo lo que falta', v: pendiente }] : []))}">
-      <div class="modal__intro pago-prestamo__resumen">
-        <p>Le prestaste ${f(prestamo.monto)}${devuelto > 0 ? ` · ya te devolvió ${f(devuelto)}` : ''}</p>
-        <span class="medeben-barra" aria-hidden="true"><span style="width:${porcentajePagado(prestamo)}%"></span></span>
-        <p>Faltan <strong>${f(pendiente)}</strong>${pacto}${desgloseHtml}</p>
+    <form id="form-pago-personal" novalidate data-id="${_esc(prestamo.id)}" data-preguntas="Me pagó"
+          data-resumen-titulo="Así queda el pago" data-papel data-papel-color="frambuesa" data-papel-vacio="Me pagó">
+      ${_htmlPapelPago(prestamo)}
+      <div class="form-group pago-monto" data-pregunta="¿Cuánto te pagó?" data-pregunta-id="monto" data-resumen="Te paga"
+           data-falta="Escribe cuánto te pagó ${persona}." data-atajos="${_esc(JSON.stringify(atajos))}">
+        <label for="pago-monto" class="label">¿Cuánto te pagó ${persona}?</label>
+        <input id="pago-monto" name="monto" class="input input--big-amount" type="text" inputmode="numeric" data-miles autocomplete="off"
+               value="${miles(pendiente)}" required aria-required="true" />
+        <p class="form-hint pago-monto__nota">Es todo lo que falta. Si solo te pagó una parte, cámbialo.</p>${hintInteres}
       </div>
-      <div class="monto-hero">
-        <label for="pago-monto" class="monto-hero__label">¿Cuánto te pagó ${persona}?</label>
-        <div class="monto-hero__box">
-          <span class="monto-hero__prefijo" aria-hidden="true">$</span>
-          <input id="pago-monto" name="monto" class="input input--big-amount" type="text" inputmode="numeric" data-miles autocomplete="off"
-                 value="${miles(pendiente)}" required aria-required="true" />
-        </div>
-      </div>
-      <p class="form-hint">Es todo lo que falta. Si solo te pagó una parte, cámbialo.${hintInteres}</p>
-      ${cuentaHtml}
+      ${cuentaHtml ? `<div class="pago-cuenta" data-pregunta="¿A qué cuenta entró?" data-pregunta-id="cuenta" data-resumen="Entra a" data-falta="Elige a qué cuenta entró.">${cuentaHtml}</div>` : ''}
       <div class="modal__footer modal__footer--principal">
         <button type="button" class="btn btn-ghost" data-action="modal-close">Cancelar</button>
-        <button type="submit" class="btn btn-primary">${icon('check')}<span data-pago-texto>Registrar ${f(pendiente)}</span></button>
+        <button type="submit" class="btn btn-primary">${icon('check-circle')}<span data-pago-texto>Registrar ${f(pendiente)}</span></button>
       </div>
     </form>`;
+}
+
+/**
+ * MCD.1i (ADR 210 D12): el papel de "Me pagó" (oculto: en el teléfono lo arma
+ * `ui/preguntas.js`). Lo pinta `personales/index.js` (`_pintarPapelPago`).
+ * @param {import('./logic.js').Personal} prestamo
+ * @returns {string}
+ */
+function _htmlPapelPago(prestamo) {
+  const corte = (c) => `<div class="papel__corte papel__corte--${c}" aria-hidden="true"></div>`;
+  const devuelto = Number(prestamo.pagado) || 0;
+  const pagos = (prestamo.abonos ?? []).filter(a => Number(a?.monto) > 0).length;
+  return `
+      <div class="papel vale" data-papel-hoja hidden>
+        <div class="papel__hoja">
+        ${htmlFacturaSello('Devolución')}
+        ${corte('puntos')}
+        <div class="papel__quien">
+          <span class="papel__teja-caja" aria-hidden="true" data-papel-tira-teja><span class="papel__teja papel__teja--persona">${_esc(inicialesPersona(prestamo.persona))}</span></span>
+          <div class="papel__quien-txt">
+            <p class="papel__l papel__l--n papel__l--quieto" data-papel-tira-t><span class="papel__v">${_esc(prestamo.persona)}</span></p>
+            <p class="papel__l papel__l--s papel__l--quieto"><span class="papel__v">Le prestaste ${f(prestamo.monto)}</span></p>
+          </div>
+        </div>${devuelto > 0 ? `
+        <p class="vale__ya"><span class="vale__pago-ico" aria-hidden="true">${icon('check')}</span>Ya te pagó ${f(devuelto)}${pagos > 1 ? ` en ${pagos} pagos` : ''}</p>` : ''}
+        <button type="button" class="papel__l papel__fila" id="pago-papel-cuenta" data-preguntas-ir="cuenta" data-papel-de="cuenta" data-papel-resumen></button>
+        <div class="papel__extra" data-papel-extra></div>
+        </div>
+        <div class="vale__talon vale__talon--pago">
+          <div class="vale__previos" id="pago-papel-previos"></div>
+          <button type="button" class="papel__l papel__cifra" id="pago-papel-monto" data-preguntas-ir="monto" data-papel-de="monto" data-papel-falta="cuánto te pagó" data-papel-cifra></button>
+          <p class="vale__queda" id="pago-papel-queda" aria-live="polite"></p>
+          <span class="medeben-barra vale__barra" aria-hidden="true"><span id="pago-papel-barra"></span></span>
+          <p class="vale__habra" id="pago-papel-habra"></p>
+        </div>
+      </div>`;
 }
 
 // ── HELPERS ──────────────────────────────────────────────────────

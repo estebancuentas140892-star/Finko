@@ -26,7 +26,7 @@ import {
   tieneInteres,
   reversionAlBorrar,
 } from './logic.js';
-import { f } from '../../infra/utils.js';
+import { f, fechaDiaMes } from '../../infra/utils.js';
 import { desdeMiles } from '../../infra/miles.js';
 import { updSaldo } from '../../infra/render.js';
 import { renderListaPersonales, renderFormPersonal, renderFormPagoPersonal } from './view.js';
@@ -292,17 +292,74 @@ function _abrirPagoPersonal(el) {
     e.preventDefault();
     _confirmarPagoPersonal();
   });
-  // ADR 135 D8: el título dice quién pagó y el botón, cuánto se registra.
+  // MCD.1i (ADR 210 D12): la hoja se llama "Me pagó" (el vale dice quién) y
+  // el botón, cuánto se registra.
   const titulo = document.getElementById('modal-pago-personal-title');
-  if (titulo) titulo.textContent = `Te pagó ${prestamo.persona}`;
+  if (titulo) titulo.textContent = 'Me pagó';
   form?.addEventListener('input', (e) => {
+    _pintarPapelPago(form, prestamo);
     if (e.target.name !== 'monto') return;
     const texto = form.querySelector('[data-pago-texto]');
     const monto = desdeMiles(e.target.value) ?? 0;
     if (texto) texto.textContent = monto > 0 ? `Registrar ${f(monto)}` : 'Registrar el pago';
   });
+  form?.addEventListener('change', () => _pintarPapelPago(form, prestamo));
+  _pintarPapelPago(form, prestamo);
 
   abrirModal(overlay);
+}
+
+/**
+ * MCD.1i (ADR 210 D12): pinta el vale de "Me pagó": lo que te paga hoy, la
+ * barra con lo que habrá devuelto, lo que queda ("Después te debe", "Con esto
+ * te pagó todo" o, si se escribe de más, "Solo te debe"), los pagos de antes
+ * y a qué cuenta entra con lo que tendrá. Sin papel no hace nada.
+ * @param {HTMLFormElement|null} form
+ * @param {import('./logic.js').Personal} prestamo
+ */
+function _pintarPapelPago(form, prestamo) {
+  if (!form?.querySelector('[data-papel-hoja]')) return;
+  const renglon = (sel, html, nombre) => {
+    const el = form.querySelector(sel);
+    if (!el) return;
+    if (el.innerHTML !== html) el.innerHTML = html;
+    if (nombre) el.setAttribute('aria-label', nombre);
+  };
+  const pendiente = calcularPendiente(prestamo);
+  const devuelto = Number(prestamo.pagado) || 0;
+  const total = devuelto + pendiente;
+  const n = desdeMiles(form.querySelector('[name="monto"]')?.value) ?? 0;
+  const aplicado = Math.min(n, pendiente);
+  renglon('#pago-papel-monto', htmlCifraPapel('Te paga hoy', n, { caret: 'monto' }),
+    n > 0 ? `Te paga hoy ${f(n)}. Cambiar` : 'Te paga hoy: sin responder');
+  const queda = pendiente - aplicado;
+  const linea = n > pendiente ? `Solo te debe <strong>${f(pendiente)}</strong>`
+    : n > 0 && queda <= 0 ? 'Con esto te pagó todo'
+      : `Después te debe <strong>${f(queda)}</strong>`;
+  const q = form.querySelector('#pago-papel-queda');
+  if (q) {
+    if (q.innerHTML !== linea) q.innerHTML = linea;
+    q.classList.toggle('vale__queda--todo', n > 0 && n <= pendiente && queda <= 0);
+    q.classList.toggle('vale__queda--sobra', n > pendiente);
+  }
+  const pct = total > 0 ? Math.round(((devuelto + aplicado) / total) * 100) : 0;
+  const barra = form.querySelector('#pago-papel-barra');
+  if (barra) barra.style.width = `${pct}%`;
+  renglon('#pago-papel-habra', `Te habrá devuelto el ${pct}%`);
+  const previos = (prestamo.abonos ?? []).filter(a => Number(a?.monto) > 0);
+  const fechas = previos.map(a => a.fecha).filter(Boolean).sort();
+  const dias = [...new Set(fechas.map(x => fechaDiaMes(x)))];
+  // "10 y 24 de nov" si son del mismo mes.
+  const partes = dias.map(d => d.split(' de '));
+  const mismoMes = partes.length === 2 && partes[0][1] && partes[0][1] === partes[1][1];
+  const cuando = dias.length > 2 ? `${dias.length} fechas` : mismoMes ? `${partes[0][0]} y ${partes[1][0]} de ${partes[0][1]}` : dias.join(' y ');
+  renglon('#pago-papel-previos', previos.length === 0 ? ''
+    : `<span class="vale__pago-ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span class="vale__pago-txt"><span class="vale__pago-f">${cuando}</span><span class="vale__pago-d">${previos.length === 1 ? '1 pago' : `${previos.length} pagos`}</span></span><span class="vale__pago-v">+${f(devuelto)}</span>`);
+  const radio = form.querySelector('input[name="cuentaId"]:checked');
+  const cuenta = radio?.value ? (S.cuentas ?? []).find(c => c.id === radio.value) : null;
+  renglon('#pago-papel-cuenta', cuenta
+    ? htmlFilaPapel({ icono: 'i-cuentas', rotulo: 'Entra a', valor: cuenta.nombre, sub: `Tendrás ${f((Number(cuenta.saldo) || 0) + aplicado)}`, chev: true })
+    : '', cuenta ? `Entra a ${cuenta.nombre}. Cambiar` : null);
 }
 
 function _confirmarPagoPersonal() {

@@ -4860,3 +4860,23 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
 .form-papel .cuenta-sel__row .cuenta-picker__main { flex: 1 1 8em; }
 .form-papel .cuenta-sel__row .cuenta-picker__nombre { overflow-wrap: anywhere; }
 .form-papel .cuenta-sel__row .cuenta-picker__saldo { margin-inline-start: auto; }
+
+/* ════════════════════════════════════════════════════════════
+   MCD.1i (ADR 210 D12): "ME PAGÓ" EN EL TALÓN
+   ════════════════════════════════════════════════════════════ */
+.vale__ya { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; font-size: 0.8125rem; color: var(--fk-factura-tinta-2); }
+.vale__talon--pago { gap: 6px; }
+.vale__previos:empty { display: none; }
+.vale__previos { display: flex; align-items: center; gap: 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--fk-papel-punteado); }
+.form-papel:not(.form-papel--listo) .vale__previos,
+.form-papel:not(.form-papel--listo) .vale__habra { display: none; }
+.vale__queda { margin: 0; font-size: 0.8125rem; color: var(--fk-factura-tinta-2); }
+.vale__queda strong { color: var(--fk-factura-tinta); }
+.vale__queda--todo { font-weight: var(--fk-font-bold); color: var(--fk-factura-acento); }
+.vale__queda--sobra,
+.vale__queda--sobra strong { color: var(--fk-papel-frambuesa); }
+.vale__habra { margin: 0; font-size: 0.8125rem; font-weight: var(--fk-font-bold); color: var(--fk-factura-tinta); }
+/* El monto se escribe en el talón; la nota la dice la ficha "Todo lo que falta". */
+.papel-teclado .pago-monto > :is(label[for="pago-monto"], #pago-monto, .pago-monto__nota) { display: none; }
+.papel-teclado .pago-monto[data-pregunta-on]:has(.kp-oculto) > #pago-monto { display: block; }
+.form-papel .pago-cuenta > .cuenta-sel > .label { display: none; }

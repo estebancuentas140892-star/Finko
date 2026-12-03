@@ -1933,7 +1933,8 @@ test.describe('MV2.30 - Me deben en el teléfono (ADR 135 D7 y D8)', () => {
 
     await page.locator('.medeben-fila__pago[data-id="p2"]').click();
     const pago = page.locator('#modal-pago-personal[data-open]');
-    await expect(pago.locator('#modal-pago-personal-title')).toHaveText('Te pagó Andrés');
+    // MCD.1i (ADR 210 D12): la hoja se llama "Me pagó"; el vale dice quién.
+    await expect(pago.locator('#modal-pago-personal-title')).toHaveText('Me pagó');
     await expect(pago.locator('[data-pago-texto]')).toHaveText('Registrar $150.000');
   });
 });

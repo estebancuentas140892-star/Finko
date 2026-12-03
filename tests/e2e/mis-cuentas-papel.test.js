@@ -620,3 +620,47 @@ test.describe('MCD.1h - registrar un préstamo en el vale (ADR 210 D11)', () => 
     expect(st.saldo).toBe(2_400_000);
   });
 });
+
+test.describe('MCD.1i - "Me pagó" en el talón (ADR 210 D12)', () => {
+  test.use({ viewport: { width: 393, height: 873 }, hasTouch: true });
+
+  const teclear = async (zona, cifra) => { for (const t of cifra) await zona.locator(`[data-tecla="${t}"]`).first().click(); };
+
+  test('el talón baja con lo que te paga; "Todo lo que falta"; de más lo dice; el botón dice la cifra', async ({ page }) => {
+    await sembrar(page, ESTADO_MD());
+    await page.goto('/#personales');
+    await page.locator('.medeben-fila__pago[data-id="p1"]').click({ timeout: 10_000 });
+    const pago = page.locator('#modal-pago-personal[data-open]');
+    await expect(pago.locator('#modal-pago-personal-title')).toHaveText('Me pagó');
+    const form = pago.locator('#form-pago-personal');
+    await expect(form.locator('[data-papel-hoja] .factura__tipo')).toHaveText('Devolución');
+    await expect(form.locator('.vale__ya')).toHaveText('Ya te pagó $200.000 en 2 pagos');
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cuánto te pagó?');
+    await expect(form.locator('.atajo-monto')).toContainText('Todo lo que falta');
+
+    for (let i = 0; i < 6; i++) await form.locator('[data-pregunta-on] [data-tecla="borrar"]').first().click();
+    await teclear(form.locator('[data-pregunta-on]'), ['2', '0', '0', '000']);
+    await expect(form.locator('#pago-papel-queda')).toHaveText('Después te debe $100.000');
+    await teclear(form.locator('[data-pregunta-on]'), ['0']);
+    await expect(form.locator('#pago-papel-queda')).toHaveText('Solo te debe $300.000');
+    await form.locator('.atajo-monto').click();
+    await expect(form.locator('#pago-papel-queda')).toHaveText('Con esto te pagó todo');
+    for (let i = 0; i < 6; i++) await form.locator('[data-pregunta-on] [data-tecla="borrar"]').first().click();
+    await teclear(form.locator('[data-pregunta-on]'), ['2', '0', '0', '000']);
+    await form.locator('[data-preguntas-seguir]:visible').click();
+
+    await expect(form.locator('#pago-papel-cuenta .papel__sub')).toHaveText('Tendrás $2.600.000');
+    await expect(form.locator('#pago-papel-habra')).toHaveText('Te habrá devuelto el 80%');
+    await expect(form.locator('#pago-papel-previos .vale__pago-d')).toHaveText('2 pagos');
+    await expect(form.locator('#pago-papel-previos .vale__pago-f')).toHaveText(/^\d+ (y \d+ de \w+|de \w+ y \d+ de \w+)$/);
+    const registrar = form.locator('button[type="submit"]:visible');
+    await expect(registrar).toHaveText('Registrar $200.000');
+    await registrar.click();
+    await expect(page.locator('#modal-pago-personal[data-open]')).toHaveCount(0);
+    const st = await page.evaluate(async () => {
+      const { S } = await import('/modules/core/state.js');
+      return { pagado: S.personales.find(p => p.id === 'p1').pagado, saldo: S.cuentas.find(c => c.id === 'c1').saldo };
+    });
+    expect(st).toEqual({ pagado: 400_000, saldo: 2_600_000 });
+  });
+});

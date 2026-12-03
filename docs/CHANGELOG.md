@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(personales): MCD.1i, "Me pagó" en el talón · 2026-12-02
+
+[ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D12; cierra la iniciativa MCD.1. Ficha: [`contexto/me-deben.md`](contexto/me-deben.md). SW v889.
+
+- **"Me pagó" es el vale "Devolución"**: quién y cuánto le prestaste, "Ya te pagó $200.000 en 2 pagos" y, en el talón, "Te paga hoy" con el teclado de Finko y la ficha "Todo lo que falta"; la barra crece y una línea dice qué queda ("Después te debe", "Con esto te pagó todo" en verde, "Solo te debe" si se escribe de más).
+- **Completo**: "Entra a Bancolombia · Tendrás $2.600.000", los pagos de antes, "Te habrá devuelto el 80%" y "Registrar $200.000".
+- Pruebas: E2E de punta a punta con el saldo y lo pagado (`mis-cuentas-papel.test.js`); `movil-mv2` al título "Me pagó". Unitarias 6639/6639 (2 saltadas por la fecha), E2E 708/708 (3 saltadas) con `--workers=2`.
+
 ### feat(personales): MCD.1h, registrar un préstamo en el vale · 2026-12-02
 
 [ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D11. Ficha: [`contexto/me-deben.md`](contexto/me-deben.md). SW v888.
