@@ -104,7 +104,8 @@ describe('el detalle en el teléfono (ADR 176 D8)', () => {
     expect(document.querySelector('.ana-limite__texto').textContent).toMatch(/^Te quedan \$150\.000/);
     const ver = document.querySelector('[data-action="analisis-ver-movimientos"][data-categoria="Restaurantes"]');
     expect(ver.textContent.trim()).toBe('Ver el gasto en Gastos');
-    expect(document.querySelector('.ana-periodos')).toBeNull();
+    expect(document.querySelector('.ana-periodo-fila')).toBeNull();
+    expect(document.querySelector('.ana-cat-fila .ana-pastilla-periodo__label')).not.toBeNull();
     expect(document.querySelector('.ana-lentes')).toBeNull();
   });
 
@@ -113,6 +114,6 @@ describe('el detalle en el teléfono (ADR 176 D8)', () => {
     abrirCategoriaAnalisis('Restaurantes');
     abrirCategoriaAnalisis(null);
     renderAnalisis();
-    expect(document.querySelector('.ana-periodos__btn.active').dataset.periodo).toBe('anio');
+    expect(document.querySelector('.ana-periodo-tipo').textContent.trim()).toBe('Año');
   });
 });

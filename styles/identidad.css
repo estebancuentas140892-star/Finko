@@ -3542,30 +3542,7 @@ body:not(.light-theme) .cov__fill {
   .ana-tarjeta > .ana-fila { min-height: 64px; padding-inline: var(--fk-space-4) var(--fk-space-3); }
   .ana-hoja + .ana-nota { margin-top: calc(-1 * var(--fk-space-2)); }
 
-  /* Tus gastos (ADR 176 D2 a D5): las pastillas del periodo. */
-  .ana-periodos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--fk-space-2); }
-  .ana-periodos__btn {
-    min-height: 44px; /* R4 */
-    padding: 0 var(--fk-space-2);
-    border: 1px solid var(--fk-border-subtle);
-    border-radius: var(--fk-radius-full);
-    background: var(--fk-bg-surface);
-    font: inherit;
-    font-size: var(--fk-text-sm);
-    font-weight: var(--fk-font-medium);
-    text-align: center;
-    color: var(--fk-text-secondary);
-    cursor: pointer;
-  }
-  .ana-periodos__btn.active {
-    border-color: var(--fk-border-default);
-    background: var(--fk-bg-elevated);
-    color: var(--fk-text-primary);
-    font-weight: var(--fk-font-bold);
-    box-shadow: var(--fk-shadow-filo);
-  }
-
-  /* La pastilla del encabezado: "‹ Noviembre ›", como la del bloque Gastos. */
+  /* La pastilla del periodo: "‹ Noviembre ›", como la del bloque Gastos. */
   .ana-pastilla-periodo {
     display: inline-flex;
     align-items: center;
@@ -3578,7 +3555,6 @@ body:not(.light-theme) .cov__fill {
     background: var(--fk-bg-elevated);
     box-shadow: var(--fk-shadow-filo);
   }
-  .ana-pastilla-periodo[hidden] { display: none; }
   .ana-pastilla-periodo__btn {
     position: relative;
     display: grid;
@@ -3616,11 +3592,6 @@ body:not(.light-theme) .cov__fill {
     white-space: nowrap;
     color: var(--fk-text-primary);
   }
-  /* Con la pastilla, el título va sin su teja, como el bloque Gastos. */
-  #sec-analisis > .section__header--periodo .section__icon { display: none; }
-  #sec-analisis > .section__header--periodo .section__title { grid-column: 1 / 3; }
-  #sec-analisis > .section__header--periodo > .ana-pastilla-periodo { grid-column: 3; grid-row: 1; margin: 0; }
-  #sec-analisis > .section__header--periodo > .section__ojo { grid-column: 4; }
 
   /* El encabezado: la tarjeta de identidad de Análisis (127 D5). */
   .ana-hero { display: flex; flex-direction: column; align-items: flex-start; gap: var(--fk-space-1); padding: var(--fk-space-5); }
@@ -10597,4 +10568,264 @@ body:not(.light-theme) .cov__fill {
     color: var(--fk-text-secondary);
   }
   .cal-despejado strong { font-weight: var(--fk-font-bold); color: var(--fk-text-primary); }
+}
+
+/* ════════════════════════════════════════════════════════════
+   ANÁLISIS EN EL TELÉFONO, DEL LIENZO (CYA.2, ADR 211 D1 a D5 y D9)
+   El periodo en una fila con su hoja, el total en el bosque, gráficas
+   que se consultan tocándolas y "Otras N" que se despliega en su sitio.
+   Lo pinta analisis/telefono.js; desde 1024px sigue el escritorio.
+   ════════════════════════════════════════════════════════════ */
+@media (max-width: 1023px) {
+  /* D1: la cabecera dice para qué es, bajo el título. */
+  #sec-analisis > .section__header .section__linea {
+    display: block;
+    grid-column: 2 / -1;
+    grid-row: 2;
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    color: var(--fk-text-secondary);
+  }
+
+  /* D1: el periodo en una fila: "Mes" abre su hoja, "‹ Noviembre ›" recorre. */
+  .ana-periodo-fila { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fk-space-2); }
+  .ana-periodo-tipo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 14px 0 16px;
+    border: 1px solid var(--fk-border-default);
+    border-radius: var(--fk-radius-full);
+    background: var(--fk-bg-surface);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: var(--fk-font-bold);
+    color: var(--fk-text-primary);
+    cursor: pointer;
+  }
+  .ana-periodo-tipo .icon { width: 16px; height: 16px; color: var(--fk-text-secondary); }
+  :is(.ana-periodo-fila, .ana-cat-fila) > .ana-pastilla-periodo { height: 44px; margin: 0 0 0 auto; }
+  :is(.ana-periodo-fila, .ana-cat-fila) .ana-pastilla-periodo__btn { height: 44px; }
+  :is(.ana-periodo-fila, .ana-cat-fila) .ana-pastilla-periodo__label { font-size: 0.9375rem; font-weight: var(--fk-font-bold); }
+  .ana-cat-fila { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fk-space-2); }
+
+  /* La hoja "¿Qué quieres mirar?": cuatro opciones con su pregunta. */
+  .ana-opciones { display: flex; flex-direction: column; gap: 10px; margin-top: var(--fk-space-3); }
+  .ana-opcion {
+    display: flex;
+    align-items: center;
+    gap: var(--fk-space-3);
+    width: 100%;
+    min-height: 64px;
+    padding: 12px 14px;
+    border: 1px solid var(--fk-border-default);
+    border-radius: 16px; /* sin token: el lienzo */
+    background: var(--fk-bg-surface);
+    font: inherit;
+    text-align: left;
+    color: var(--fk-text-primary);
+    cursor: pointer;
+  }
+  .ana-opcion[aria-checked="true"] { border: 2px solid var(--fk-success); padding: 11px 13px; }
+  .ana-opcion__teja {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--fk-bg-elevated);
+    color: var(--fk-text-secondary);
+  }
+  .ana-opcion__teja .icon { width: 20px; height: 20px; }
+  .ana-opcion__txt { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+  .ana-opcion__n { font-size: 1rem; font-weight: var(--fk-font-bold); }
+  .ana-opcion__d { font-size: 0.8125rem; line-height: 1.35; text-wrap: pretty; color: var(--fk-text-secondary); }
+  .ana-opcion__radio {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--fk-border-default);
+    border-radius: 50%;
+  }
+  .ana-opcion[aria-checked="true"] .ana-opcion__radio { border-color: var(--fk-success); background: var(--fk-success); color: var(--fk-text-on-accent); }
+  .ana-opcion__radio .icon { width: 14px; height: 14px; stroke-width: 3; }
+  .ana-opciones + .ana-nota { margin-top: var(--fk-space-4); }
+
+  /* D2: el total en el bosque con anillos, como los demás totales. */
+  .ana-hero {
+    gap: 2px;
+    padding: 18px 20px 20px; /* sin token: el lienzo */
+    border-radius: 26px; /* sin token: el radio del lienzo */
+    background:
+      radial-gradient(circle at calc(100% - 45px) calc(100% - 25px),
+        transparent 47px, var(--fk-resumen-anillo) 47.5px,
+        var(--fk-resumen-anillo) 65px, transparent 65.5px,
+        transparent 89px, var(--fk-resumen-anillo) 89.5px,
+        var(--fk-resumen-anillo) 115px, transparent 115.5px),
+      var(--fk-resumen);
+    box-shadow: var(--fk-resumen-sombra);
+  }
+  .ana-hero { container-type: inline-size; }
+  .ana-hero__rotulo { font-size: 0.875rem; line-height: 1.3; color: var(--fk-resumen-texto-2); }
+  /* La cifra cabe entera de 320 a 430 con la letra grande (ADR 209 D4). */
+  .ana-hero__monto { font-size: clamp(1.75rem, 12.5cqi, 2.5rem); line-height: 1.1; color: var(--fk-hero-texto); }
+  .ana-hero .ana-pastilla { margin: 6px 0 0; }
+  .ana-hero__nota { font-size: 0.8125rem; color: var(--fk-resumen-texto-2); }
+
+  /* D9: el primer periodo dice desde cuándo y por qué no compara. */
+  .ana-hero__linea { margin: 0; font-size: 0.875rem; color: var(--fk-resumen-texto-2); }
+  .ana-hero__aviso {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    align-self: stretch;
+    margin: 14px 0 0;
+    padding: 14px 16px;
+    border: 1px dashed var(--fk-hero-borde-fuerte);
+    border-radius: 14px; /* sin token: el lienzo */
+    font-size: 0.875rem;
+    line-height: 1.45;
+    text-wrap: pretty;
+    color: var(--fk-hero-texto);
+  }
+  .ana-hero__aviso .icon { flex: none; width: 18px; height: 18px; margin-top: 1px; color: var(--fk-hero-ok); }
+
+  /* D3: cada gráfica se consulta. El deslizador va invisible sobre el
+     trazo; su foco se ve en la gráfica. */
+  .ana-grafica { position: relative; align-self: stretch; }
+  .ana-consulta {
+    position: absolute;
+    inset: 0 auto 0 0;
+    z-index: 2;
+    width: var(--hasta, 100%);
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+    background: none;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    touch-action: pan-y;
+  }
+  .ana-consulta::-webkit-slider-runnable-track { height: 100%; background: none; }
+  .ana-consulta::-webkit-slider-thumb { width: 2px; height: 100%; -webkit-appearance: none; appearance: none; }
+  .ana-consulta::-moz-range-thumb { width: 2px; height: 100%; border: 0; }
+  .ana-grafica:has(.ana-consulta:focus-visible) :is(.ana-ritmo, .ana-barras__plot) {
+    outline: 2px solid var(--fk-hero-texto);
+    outline-offset: 4px;
+    border-radius: 8px;
+  }
+  .ana-ritmo { margin-top: var(--fk-space-4); }
+  .ana-ritmo__actual { stroke: var(--fk-hero-ok); }
+  .ana-ritmo__area { fill: color-mix(in srgb, var(--fk-hero-ok) 22%, transparent); }
+  .ana-ritmo__cursor {
+    position: absolute;
+    top: -6px;
+    bottom: 0;
+    left: var(--sel-x);
+    border-left: 1px solid var(--fk-hero-texto-2);
+    pointer-events: none;
+  }
+  .ana-ritmo__punto {
+    left: var(--sel-x);
+    top: var(--sel-y);
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--fk-resumen);
+    background: var(--fk-hero-ok);
+    box-shadow: 0 0 0 2px var(--fk-hero-ok);
+    pointer-events: none;
+  }
+  .ana-consulta__caja {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    margin-top: var(--fk-space-3);
+    padding: 10px 14px;
+    border-radius: 12px; /* sin token: el lienzo */
+    background: var(--fk-hero-capa);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--fk-hero-texto);
+  }
+  .ana-consulta__caja strong { font-weight: var(--fk-font-extrabold); font-variant-numeric: tabular-nums; }
+  .ana-consulta__t { font-weight: var(--fk-font-bold); }
+  .ana-consulta__caja--col { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; }
+  .ana-consulta__txt { display: flex; flex-direction: column; min-width: 0; }
+  .ana-consulta__cifra { font-family: var(--fk-font-display); font-size: 1.25rem; line-height: 1.2; }
+  .ana-consulta__ver {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    min-height: 44px;
+    margin: -8px -4px -8px auto;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: var(--fk-font-bold);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    color: var(--fk-hero-texto);
+    cursor: pointer;
+  }
+  .ana-consulta__ver .icon { width: 16px; height: 16px; }
+  .ana-barras__col--sel .ana-barras__barra { background: var(--fk-hero-ok); }
+  .ana-barras--anio .ana-barras__col--actual:not(.ana-barras__col--sel) .ana-barras__barra {
+    background: repeating-linear-gradient(135deg, var(--fk-hero-texto-2) 0 2px, transparent 2px 5px);
+    box-shadow: inset 0 0 0 1px var(--fk-hero-borde-fuerte);
+  }
+  .ana-barras--anio .ana-barras__plot { padding-top: 8px; }
+  .ana-ritmo__leyenda strong { font-weight: var(--fk-font-bold); color: var(--fk-hero-texto); }
+  .ana-ritmo__leyenda { gap: 4px 16px; }
+  .ana-ritmo__item { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 6px; }
+  .ana-ritmo__item > .ana-ritmo__clave { margin: 0; }
+  .ana-ritmo__leyenda--lista { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .ana-ritmo__leyenda--lista > p { display: flex; align-items: center; gap: var(--fk-space-2); margin: 0; }
+  .ana-ritmo__clave--actual { border-top-color: var(--fk-hero-ok); }
+  .ana-ritmo__clave--rayado {
+    width: 12px;
+    height: 10px;
+    border: 0;
+    border-radius: 2px;
+    background: repeating-linear-gradient(135deg, var(--fk-hero-texto-2) 0 2px, transparent 2px 4px);
+  }
+
+  /* D4: "Otras N" con sus nombres (sin cortarlos), que se despliega. */
+  .ana-parte__otras { overflow: visible; white-space: normal; text-overflow: clip; line-height: 1.35; text-wrap: pretty; }
+  .ana-parte .ana-barra--otras > span { background: var(--fk-text-secondary); }
+
+  /* El día: la barra en menta contra la marca del promedio; cada gasto con
+     su cifra arriba, junto al nombre. */
+  .ana-dia__lleno { background: var(--fk-hero-ok); }
+  /* El rótulo del promedio se corre con la marca sin salirse del riel:
+     en 0 % arranca en ella, en 100 % termina en ella. */
+  .ana-dia__marca-txt { translate: calc(var(--x) * -1) 0; font-weight: var(--fk-font-medium); }
+  .ana-dia__marca-txt strong { font-weight: var(--fk-font-extrabold); }
+  .ana-parte--gasto { align-items: flex-start; }
+
+  /* Nada se corta: si el nombre y la cifra no caben juntos, la cifra baja a
+     su renglón, a la derecha. */
+  .ana-parte__linea:has(> .ana-parte__nombre) { flex-wrap: wrap; align-items: baseline; row-gap: 0; }
+  .ana-parte__linea > .ana-parte__monto { margin-left: auto; white-space: nowrap; }
+  .ana-parte--gasto .ana-parte__monto { line-height: 1.5; }
+  .ana-parte--otras .ana-parte__chev { transition: rotate var(--fk-transition-fast); }
+  .ana-parte--otras[aria-expanded="true"] .ana-parte__chev { rotate: 180deg; }
+  .ana-otras .ana-parte { padding-left: calc(var(--fk-space-4) + 12px); }
+
+  /* D9: un periodo vacío va en su tarjeta; sin ningún gasto, Tino al centro. */
+  .ana-vacio--periodo { padding: var(--fk-space-6) var(--fk-space-4) var(--fk-space-5); }
+  .ana-vacio--periodo .ana-vacio__titulo { margin-top: var(--fk-space-2); }
+  .ana-vacio--nunca { padding-top: var(--fk-space-6); }
+  .ana-vacio--nunca .ana-vacio__titulo { max-width: 18ch; text-wrap: balance; }
+  .ana-vacio--nunca .ana-vacio__boton { align-self: stretch; min-height: 52px; }
+  .ana-vacio--nunca .ana-salida { min-height: 44px; margin-top: var(--fk-space-2); border: 0; background: none; font: inherit; font-size: 0.875rem; font-weight: var(--fk-font-bold); cursor: pointer; }
+  #sec-analisis:has(.ana-vacio--nunca) :is(#proposito-analisis, .section__ojo) { display: none; }
 }

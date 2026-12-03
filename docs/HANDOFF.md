@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-03. Última tarea cerrada: CYA.1, el Calendario del teléfono en el lienzo.
+> Revisado: 2026-12-03. Última tarea cerrada: CYA.2a, Tus gastos del lienzo en el teléfono.
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 6657/6657 (2026-12-03, CYA.1) |
-| Tests E2E | 712/712, 2 saltadas por la fecha (2026-12-03, CYA.1, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 6668/6668 (2026-12-03, CYA.2a) |
+| Tests E2E | 713/713 (2 saltadas) (2026-12-03, CYA.2a, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15; la primera corrida en frío da 91) |
 | Cobertura lógica | 99,6 % líneas |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**CYA.2a - Tus gastos del lienzo en el teléfono, 2026-12-03**
+El periodo en una fila con su hoja, el total en el bosque con gráficas que se consultan, "Otras N" en su sitio, el primer mes y los vacíos ([ADR 211](DECISIONS/211-calendario-y-analisis-en-el-telefono.md) D10 a D14). SW v891.
 
 **CYA.1 - el Calendario del teléfono en el lienzo, 2026-12-03**
 La banda del mes, el mes con marcas, la agenda partida por tu ingreso y el día como hoja de taco ([ADR 211](DECISIONS/211-calendario-y-analisis-en-el-telefono.md) D1 a D9). SW v890.
@@ -37,14 +40,11 @@ A quién, cuánto y de dónde salió; el vale se arma con su talón y lo opciona
 **MCD.1g - el vale del préstamo, 2026-12-02**
 El cuerpo con lo prestado y lo pactado, el talón con lo que falta y cada pago; pagado, en verde con su sello; borrar dice qué vuelve a cada cuenta ([ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D10). SW v887.
 
-**MCD.1f - la vista de Me deben del lienzo, 2026-12-02**
-El total en el bosque con las iniciales de quienes te deben, las filas con "Me pagó" y el puente a Deudas; el vacío con su vale ([ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D8 y D9). SW v886.
-
 ---
 
 ## 3. Qué sigue
 
-- **Calendario y Análisis en el teléfono** ([ADR 211](DECISIONS/211-calendario-y-analisis-en-el-telefono.md)): CYA.1 (el Calendario) aplicada; sigue CYA.2, Análisis del mismo lienzo.
+- **Calendario y Análisis en el teléfono** ([ADR 211](DECISIONS/211-calendario-y-analisis-en-el-telefono.md)): CYA.1 (el Calendario) y CYA.2a (Tus gastos) aplicadas; siguen CYA.2b (el detalle de una categoría) y CYA.2c (Tu situación).
 - **Mis cuentas y Me deben en papel** ([ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md), MCD.1): aplicada entera (MCD.1a a 1i, 2026-12-02), las dos secciones en el teléfono. Falta probarla en el Redmi con la letra al 115 %.
 - **Cada dato en su sitio** ([ADR 202](DECISIONS/202-cada-dato-en-su-sitio.md), [203](DECISIONS/203-lo-esencial-en-la-fila-el-resto-en-la-factura.md)): SIT.1 y SIT.2 aplicadas enteras; Movimientos ya usa la fila de Día a día en el teléfono ([ADR 204](DECISIONS/204-movimientos-con-la-fila-de-dia-a-dia.md)).
 - **Movimientos, Gastos y teléfonos** ([ADR 200](DECISIONS/200-movimientos-buscar-y-filtrar.md), [199](DECISIONS/199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md), [198](DECISIONS/198-gastos-accesibles.md)): lienzos aplicados. Falta TalkBack, `text-scale` en el Redmi al 115 % y la isla de un iPhone instalado.

@@ -20,10 +20,10 @@ import {
   calcularEstadoRenta, detectarNudgesRenta, inferirEstadoDeclarante,
   repartirPorcentajes,
   lecturaPatrimonio, lecturaTendencia, lecturaCategorias, lecturaComparacion,
-  datosPeriodo, primerGastoDe,
+  datosPeriodo,
 } from './logic.js';
 import {
-  htmlAnalisisTelefono, htmlHojaSituacion, htmlHojaHormiga, htmlPastillaPeriodo, lenteAnalisis, SUB_DETALLE, subRenta,
+  htmlAnalisisTelefono, htmlAnalisisVacioTelefono, htmlHojaSituacion, htmlHojaHormiga, htmlHojaPeriodo, SUB_DETALLE, subRenta,
 } from './telefono.js';
 import { montosOcultos } from '../../infra/privacidad.js';
 
@@ -134,22 +134,6 @@ const _mesALaAlturaMemo = memoizar(
 );
 
 /**
- * ADR 176 D2: la pastilla del periodo vive en el encabezado de la sección
- * (`#analisis-periodo`), solo en el teléfono y en Tus gastos. Sin ella, el
- * título vuelve a llevar su teja.
- *
- * @param {boolean} visible
- * @param {string} fechaHoy
- */
-function _pintarPastillaPeriodo(visible, fechaHoy) {
-  const pastilla = document.getElementById('analisis-periodo');
-  if (!pastilla) return;
-  pastilla.hidden = !visible;
-  pastilla.closest('.section__header')?.classList.toggle('section__header--periodo', visible);
-  pastilla.innerHTML = visible ? htmlPastillaPeriodo(fechaHoy, primerGastoDe(S.gastos)) : '';
-}
-
-/**
  * PERF.7d: `calcularEstadoRenta()` (barrido de patrimonio bruto + gastos del
  * año) se llamaba sin memoizar en cada `renderAnalisis()`. Memoizarla a ciegas
  * contra `['gastos', 'cuentas', 'inversiones']` con la clave por defecto
@@ -247,8 +231,10 @@ export function renderAnalisis() {
     && resumen.pasivos.cantidadDeudas === 0
     && !tieneSenalFiscal;
   if (sinDatos) {
-    _pintarPastillaPeriodo(false, fechaHoy);
-    el.innerHTML = _renderEmptyAnalisis();
+    // ADR 211 D9: en el teléfono, el vacío de Tus gastos con Tino.
+    el.innerHTML = window.matchMedia?.('(max-width: 1023.98px)').matches === true
+      ? htmlAnalisisVacioTelefono(fechaHoy)
+      : _renderEmptyAnalisis();
     return;
   }
 
@@ -286,7 +272,6 @@ export function renderAnalisis() {
   // ADR 176: bajo 1024px, las dos lentes (telefono.js); sus filas abren su
   // hoja. Desde 1024 sigue el escritorio del ADR 078 (D10).
   const enTelefono = window.matchMedia?.('(max-width: 1023.98px)').matches === true;
-  _pintarPastillaPeriodo(enTelefono && lenteAnalisis() === 'gastos', fechaHoy);
   if (enTelefono) {
     el.innerHTML = htmlAnalisisTelefono({
       resumen, lecturas, anio, fechaHoy,
@@ -394,7 +379,7 @@ function _renderEmptyAnalisis() {
  * cuáles" (D6). El detalle de gastos ya no es fila en el teléfono (D6): su
  * rama queda para quien la pida.
  *
- * @param {'detalle' | 'renta' | 'factores' | 'tienes' | 'debes' | 'hormiga'} cual
+ * @param {'detalle' | 'renta' | 'factores' | 'tienes' | 'debes' | 'hormiga' | 'periodo'} cual
  * @returns {string} HTML del cuerpo de `#modal-detalle-fila`.
  */
 export function htmlHojaAnalisis(cual) {
@@ -402,6 +387,7 @@ export function htmlHojaAnalisis(cual) {
   const anio = Number(fechaHoy.slice(0, 4));
   const mes  = Number(fechaHoy.slice(5, 7));
   if (cual === 'hormiga') return htmlHojaHormiga(fechaHoy);
+  if (cual === 'periodo') return htmlHojaPeriodo(fechaHoy);
   if (cual === 'factores' || cual === 'tienes' || cual === 'debes') {
     const { resumen } = _calcularDatosAnalisisMemo(
       S.gastos, S.compromisos, S.cuentas, S.metas, S.apartados, S.inversiones, S.personales, anio, mes,

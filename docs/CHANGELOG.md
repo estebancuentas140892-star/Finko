@@ -12,6 +12,17 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(analisis): CYA.2a, Tus gastos del lienzo en el teléfono · 2026-12-03
+
+[ADR 211](DECISIONS/211-calendario-y-analisis-en-el-telefono.md) D10 a D14, del lienzo "Finko · Calendario y Análisis". Ficha: [`contexto/analisis.md`](contexto/analisis.md). SW v891.
+
+- **El periodo en una fila**: "Mes" abre la hoja "¿Qué quieres mirar?" con las cuatro preguntas y la pastilla "‹ Noviembre ›" recorre; salen las cuatro pastillas y la del encabezado. La cabecera dice "Qué pasa con tu dinero y por qué".
+- **El total en el bosque y gráficas que se consultan**: tocar, arrastrar o las flechas eligen un día o un mes y la caja dice qué pasó ("Llevabas $1.400.000; octubre al día 15: $1.500.000"); en la semana y el año, "Ver noviembre". La leyenda nombra los dos meses con su cifra y el mes en curso del año va rayado.
+- **"Otras 8 categorías"** con sus nombres se despliega en su sitio (sale "Ver menos"). **El día** dice "en 3 gastos" y cada gasto trae lo anotado, su categoría y la cuenta.
+- **El primer mes no compara** ("3 gastos desde el miércoles 2" y el aviso de cuándo podrá); un periodo sin gastos va en su tarjeta; sin ningún gasto, Tino y "Mientras tanto, mira tu situación de hoy".
+- **A 320 px con la letra al 130 %** la cifra del total se encoge con la tarjeta y la cifra de una fila baja de renglón antes que pisar el nombre.
+- Pruebas: `analisis-lienzo.test.js` (11); `analisis-periodo` y `analisis-categoria` a la fila nueva; E2E `movil-mv2` con la hoja del periodo y la consulta de la gráfica. Unitarias 6668/6668, E2E 713/713 (2 saltadas) con `--workers=2`.
+
 ### feat(agenda): CYA.1, el Calendario del teléfono en el lienzo · 2026-12-03
 
 [ADR 211](DECISIONS/211-calendario-y-analisis-en-el-telefono.md) D1 a D9, pedido directo con el lienzo "Finko · Calendario y Análisis". Ficha: [`contexto/calendario.md`](contexto/calendario.md). SW v890.

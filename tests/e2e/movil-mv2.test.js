@@ -1519,7 +1519,8 @@ test.describe('MV2.30 - Análisis en el teléfono (ADR 134 D7)', () => {
     await page.goto('/#analisis');
     await expect(page.locator('#sec-analisis.active')).toBeVisible({ timeout: 10_000 });
 
-    await expect(page.locator('#sec-analisis .section__linea')).toBeHidden();
+    // ADR 211 D1: la línea del lienzo vuelve bajo el título.
+    await expect(page.locator('#sec-analisis .section__linea')).toHaveText('Qué pasa con tu dinero y por qué');
     await expect(page.locator('#panel-analisis details.analisis-grupo')).toHaveCount(0);
     // Entra por Tus gastos.
     await expect(page.locator('.ana-lentes__tab.active')).toHaveText('Tus gastos');
@@ -1558,34 +1559,82 @@ test.describe('MV2.30 - Análisis en el teléfono (ADR 134 D7)', () => {
     await page.goto('/#analisis');
     await expect(page.locator('#sec-analisis.active')).toBeVisible({ timeout: 10_000 });
 
-    // Entra por el mes: la pastilla del encabezado, el ritmo y la parte de cada categoría.
-    const pastilla = page.locator('#analisis-periodo');
+    // Entra por el mes (ADR 211 D1): "Mes" abre su hoja y la pastilla
+    // recorre. Es el primer mes con gastos: no compara (D9).
+    const pastilla = page.locator('#panel-analisis .ana-periodo-fila .ana-pastilla-periodo');
+    const tipo = page.locator('.ana-periodo-tipo');
+    const hoja = page.locator('#modal-detalle-fila[data-open]');
+    const elegir = async (periodo) => {
+      await tipo.click();
+      await expect(hoja.locator('#detalle-fila-titulo')).toHaveText('¿Qué quieres mirar?');
+      await hoja.locator(`.ana-opcion[data-periodo="${periodo}"]`).click();
+      await expect(hoja).toHaveCount(0);
+      await expect(tipo).toBeFocused();
+    };
     await expect(pastilla).toBeVisible();
-    await expect(page.locator('.ana-periodos__btn.active')).toHaveText('Mes');
-    await expect(page.locator('.hero-analisis .ana-ritmo')).toBeVisible();
+    await expect(tipo).toHaveText('Mes');
+    await expect(page.locator('.hero-analisis .ana-hero__aviso')).toContainText('Aún no hay un mes anterior con qué comparar');
     await expect(pastilla.locator('[data-delta="1"]')).toBeDisabled();
     await expect(page.locator('.ana-frase')).toContainText('Mercado es tu mayor gasto: 67%');
 
-    // El año: doce barras y el promedio por mes.
-    await page.locator('.ana-periodos__btn[data-periodo="anio"]').click();
+    // El año: doce columnas, el promedio por mes y la consulta de la más alta.
+    await elegir('anio');
+    await expect(tipo).toHaveText('Año');
     await expect(page.locator('.ana-barras--anio .ana-barras__col')).toHaveCount(12);
     await expect(page.locator('.hero-analisis .ana-pastilla')).toContainText('Promedio por mes');
+    await expect(page.locator('.ana-barras--anio .ana-barras__col--sel')).toHaveCount(1);
 
-    // La semana: siete barras.
-    await page.locator('.ana-periodos__btn[data-periodo="semana"]').click();
+    // La semana.
+    await elegir('semana');
     await expect(pastilla.locator('.ana-pastilla-periodo__label')).not.toHaveText('');
 
-    // El día de hoy, sin gastos si hoy no es el 1: Tino tranquilo y registrar.
-    await page.locator('.ana-periodos__btn[data-periodo="dia"]').click();
+    // El día de hoy, sin gastos si hoy no es el 1: Tino tranquilo y registrar, en su tarjeta.
+    await elegir('dia');
     await expect(pastilla.locator('.ana-pastilla-periodo__label')).toHaveText('Hoy');
     if (new Date().getDate() !== 1) {
-      await expect(page.locator('.ana-vacio .tino-sol[data-pose="tranquilo"]')).toBeVisible();
-      await expect(page.locator('.ana-vacio [data-action="nuevo-gasto"]')).toHaveText(/Registrar un gasto/);
+      await expect(page.locator('.ana-vacio--periodo .tino-sol[data-pose="tranquilo"]')).toBeVisible();
+      await expect(page.locator('.ana-vacio--periodo [data-action="nuevo-gasto"]')).toHaveText(/Registrar un gasto/);
     }
 
-    // Tu situación no lleva la pastilla del periodo.
+    // Tu situación no lleva la fila del periodo.
     await page.locator('.ana-lentes__tab[data-lente="situacion"]').click();
-    await expect(pastilla).toBeHidden();
+    await expect(page.locator('.ana-periodo-fila')).toHaveCount(0);
+  });
+
+  test('CYA.2a: la gráfica del mes se consulta tocándola (ADR 211 D3)', async ({ page }) => {
+    // Hace dos meses hay un gasto: el mes pasado no es el primero y compara (D9).
+    const mesPasado = (d, atras = 1) => {
+      const x = new Date();
+      const f = new Date(x.getFullYear(), x.getMonth() - atras, d);
+      return `${f.getFullYear()}-${String(f.getMonth() + 1).padStart(2, '0')}-${String(f.getDate()).padStart(2, '0')}`;
+    };
+    await sembrar(page, estadoBase({
+      cuentas: CUENTAS,
+      gastos: [
+        { id: 'g0', descripcion: '', monto: 100_000, categoria: 'Mercado', fecha: mesPasado(10, 2), cuentaId: 'c1' },
+        { id: 'g1', descripcion: '', monto: 300_000, categoria: 'Mercado', fecha: mesPasado(5), cuentaId: 'c1' },
+        { id: 'g2', descripcion: '', monto: 150_000, categoria: 'Ropa', fecha: mesPasado(20), cuentaId: 'c1' },
+        { id: 'g3', descripcion: '', monto: 80_000, categoria: 'Mercado', fecha: fechaDelMes(1), cuentaId: 'c1' },
+      ],
+    }));
+    await page.goto('/#analisis');
+    await expect(page.locator('#sec-analisis.active')).toBeVisible({ timeout: 10_000 });
+    await page.locator('.ana-periodo-fila [data-delta="-1"]').click();
+
+    // El mes cerrado se consulta en el 15; tocar el principio lo lleva al 1.
+    const caja = page.locator('.hero-analisis .ana-consulta__caja');
+    await expect(caja).toContainText(' 15 de ');
+    await expect(caja).toContainText('Llevabas $300.000');
+    const rango = page.locator('.hero-analisis .ana-consulta');
+    const caja0 = await rango.boundingBox();
+    await page.mouse.click(caja0.x + 2, caja0.y + caja0.height / 2);
+    await expect(caja).toContainText(' 1 de ');
+    await expect(rango).toHaveAttribute('aria-valuetext', /: llevabas \$0/);
+    // Con el teclado, día por día.
+    await rango.focus();
+    for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowRight');
+    await expect(caja).toContainText(' 5 de ');
+    await expect(caja).toContainText('Llevabas $300.000');
   });
 
   test('una categoría abre su detalle y "‹ Análisis" vuelve al mismo periodo (ADR 176 D8)', async ({ page }) => {
@@ -1603,11 +1652,11 @@ test.describe('MV2.30 - Análisis en el teléfono (ADR 134 D7)', () => {
     await expect(page.locator('#ana-cat-titulo')).toHaveText('Mercado');
     await expect(page.locator('.ana-cat__total')).toHaveText('$300.000');
     await expect(page.locator('[data-action="analisis-ver-movimientos"][data-categoria="Mercado"]')).toHaveText(/Ver el gasto en Gastos/);
-    await expect(page.locator('#analisis-periodo')).toBeVisible();
+    await expect(page.locator('.ana-cat-fila .ana-pastilla-periodo')).toBeVisible();
 
     await page.locator('.ana-volver').click();
     await expect(page.locator('#ana-cat-titulo')).toHaveCount(0);
-    await expect(page.locator('.ana-periodos__btn.active')).toHaveText('Mes');
+    await expect(page.locator('.ana-periodo-tipo')).toHaveText('Mes');
   });
 });
 

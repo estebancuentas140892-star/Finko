@@ -221,7 +221,14 @@ describe('Tus gastos en el teléfono (ADR 176 D3, D5 y D7)', () => {
     S.compromisos = []; S.metas = []; S.apartados = []; S.inversiones = []; S.personales = [];
     S.ingresos = []; S.ingresosPuntuales = []; S.presupuestos = [];
     S.ahorro = { fondoEmergencia: { activo: false }, aportes: [] };
-    S.gastos = [g('g1', hoy(), 300_000, 'Mercado', { cuentaId: 'c1' }), g('g2', hoy(), 100_000, 'Ropa', { cuentaId: 'c1' })];
+    // Un gasto del mes pasado: este no es el primer mes, así que compara (ADR 211 D9).
+    const d = new Date();
+    const antes = new Date(d.getFullYear(), d.getMonth() - 1, 5);
+    const mesPasado = `${antes.getFullYear()}-${String(antes.getMonth() + 1).padStart(2, '0')}-05`;
+    S.gastos = [
+      g('g0', mesPasado, 50_000, 'Mercado', { cuentaId: 'c1' }),
+      g('g1', hoy(), 300_000, 'Mercado', { cuentaId: 'c1' }), g('g2', hoy(), 100_000, 'Ropa', { cuentaId: 'c1' }),
+    ];
   });
 
   afterEach(() => {
@@ -232,8 +239,8 @@ describe('Tus gastos en el teléfono (ADR 176 D3, D5 y D7)', () => {
 
   it('el mes: tarjeta de identidad, ritmo y la barra mide la parte del total', () => {
     renderAnalisis();
-    expect(document.querySelectorAll('.ana-periodos__btn')).toHaveLength(4);
-    expect(document.querySelector('.ana-periodos__btn.active').dataset.periodo).toBe('mes');
+    expect(document.querySelector('.ana-periodo-tipo').textContent.trim()).toBe('Mes');
+    expect(document.querySelector('.ana-periodo-fila .ana-pastilla-periodo')).not.toBeNull();
     expect(document.querySelector('.hero-analisis .ana-hero__monto').textContent).toBe('$400.000');
     expect(document.querySelector('.ana-ritmo__actual')).not.toBeNull();
     expect([...document.querySelectorAll('.ana-barra--gastos > span')].map(s => s.style.width)).toEqual(['75%', '25%']);

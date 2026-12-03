@@ -16,6 +16,7 @@ import { abrirModal, cerrarModal } from '../../ui/modales.js';
 import { renderAnalisis, htmlHojaAnalisis } from './view.js';
 import {
   cambiarLenteAnalisis, cambiarPeriodoAnalisis, moverPeriodoAnalisis, abrirCategoriaAnalisis, alternarOtrasCategorias,
+  consultarGrafica,
 } from './telefono.js';
 import { primerGastoDe } from './logic.js';
 import { hoy } from '../../infra/utils.js';
@@ -62,24 +63,32 @@ export function initAnalisis() {
     document.querySelector(`#panel-analisis .ana-lentes__tab[data-lente="${lente === 'situacion' ? 'situacion' : 'gastos'}"]`)?.focus();
   });
 
-  // ADR 176 D2: el periodo de Tus gastos. Cambiar de tipo vuelve al que
-  // contiene hoy; las flechas no pasan del periodo en curso ni antes del
-  // primer gasto. El foco se queda en el control tocado.
+  // ADR 176 D2 y ADR 211 D1: el periodo de Tus gastos. Elegirlo en su hoja
+  // ("¿Qué quieres mirar?") la cierra y vuelve al que contiene hoy; las
+  // flechas no pasan del periodo en curso ni antes del primer gasto. El foco
+  // vuelve a "Mes" o se queda en la flecha tocada.
   registrarAccion('analisis-periodo', (el) => {
     const tipo = el?.dataset?.periodo;
     // "Ver julio" (ADR 176 D6) salta a un periodo concreto con `data-ancla`.
     const ancla = /^\d{4}-\d{2}-\d{2}$/.test(el?.dataset?.ancla ?? '') ? el.dataset.ancla : null;
+    const hoja = el?.closest?.('#modal-detalle-fila');
     abrirCategoriaAnalisis(null);
     cambiarPeriodoAnalisis(tipo, ancla && ancla < hoy() ? ancla : null);
     renderSmart(renderAnalisis, 'analisis');
-    document.querySelector(`#panel-analisis .ana-periodos__btn[data-periodo="${tipo}"]`)?.focus();
+    if (hoja) cerrarModal(hoja);
+    document.querySelector('#panel-analisis .ana-periodo-tipo')?.focus();
   });
   registrarAccion('analisis-periodo-mover', (el) => {
     const delta = Number(el?.dataset?.delta) || 0;
     moverPeriodoAnalisis(delta, hoy(), primerGastoDe(S.gastos));
     renderSmart(renderAnalisis, 'analisis');
-    const destino = document.querySelector(`#analisis-periodo [data-delta="${delta}"]`);
-    (destino && !destino.disabled ? destino : document.querySelector('#analisis-periodo [data-delta]:not(:disabled)'))?.focus();
+    const pastilla = '#panel-analisis .ana-pastilla-periodo';
+    const destino = document.querySelector(`${pastilla} [data-delta="${delta}"]`);
+    (destino && !destino.disabled ? destino : document.querySelector(`${pastilla} [data-delta]:not(:disabled)`))?.focus();
+  });
+  // ADR 211 D3: tocar o arrastrar una gráfica la consulta, sin repintar.
+  document.getElementById('panel-analisis')?.addEventListener('input', (e) => {
+    if (e.target?.matches?.('.ana-consulta')) consultarGrafica(e.target);
   });
   // ADR 176 D8: una fila de En qué gastas (o "Ver Restaurantes") abre el
   // detalle de su categoría; "‹ Análisis" vuelve al periodo. La pantalla
@@ -96,9 +105,12 @@ export function initAnalisis() {
     if (destino && categoria) destino.setAttribute('tabindex', '-1');
     destino?.focus?.();
   });
+  // "Otras N categorías" se despliega en su sitio (ADR 211 D4); el foco se
+  // queda en la fila.
   registrarAccion('analisis-otras', () => {
     alternarOtrasCategorias();
     renderSmart(renderAnalisis, 'analisis');
+    document.querySelector('#panel-analisis .ana-parte--otras')?.focus();
   });
 
   // "Ver el día en Gastos": Movimientos con los gastos y el rango puestos
@@ -111,7 +123,7 @@ export function initAnalisis() {
   // En el teléfono, cada fila de Análisis abre su hoja (`#modal-detalle-fila`):
   // la renta y el detalle de gastos (ADR 134 D7), y los factores, lo que
   // tienes y lo que debes (ADR 176 D9).
-  const _HOJAS = new Set(['renta', 'factores', 'tienes', 'debes', 'hormiga']);
+  const _HOJAS = new Set(['renta', 'factores', 'tienes', 'debes', 'hormiga', 'periodo']);
   registrarAccion('analisis-hoja', (el) => {
     const hoja = document.getElementById('modal-detalle-fila');
     const cuerpo = document.getElementById('detalle-fila-body');

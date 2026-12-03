@@ -1,9 +1,9 @@
 # ADR 211 - Calendario y Análisis en el teléfono
 
-**Estado:** Aceptada (2026-12-03). Se aplica por rebanadas: CYA.1 (el Calendario, D1 a D9; aplicada el 2026-12-03) y CYA.2 (Análisis, D10 en adelante; se escribe con su rebanada).
+**Estado:** Aceptada (2026-12-03). Se aplica por rebanadas: CYA.1 (el Calendario, D1 a D9; aplicada el 2026-12-03) y CYA.2 (Análisis): CYA.2a, Tus gastos (D10 a D14; aplicada el 2026-12-03); CYA.2b, el detalle de una categoría, y CYA.2c, Tu situación, se escriben con su rebanada.
 **Fecha:** 2026-12-03
 **Autores:** el pedido de Esteban ("vamos a aplicar los cambios sugeridos en este enlace"), con el lienzo de Claude Design "Finko · Calendario y Análisis" (`https://claude.ai/artifact/8ewtY3uSoBuPN4RyJUXaLZ`, fuera del repo; páginas "Calendario", "Análisis" y "Pruebas"); Claude Opus 5.5 (implementación)
-**Relación:** En el teléfono **revisa** el [ADR 134](134-consultar-del-adulto-en-el-telefono.md) D2 a D5 (la tarjeta del mes, lo del mes en listas y la hoja del día), el [ADR 118](118-el-dia-en-hoja-y-las-hojas-se-cierran-de-tres-formas.md) en lo que la hoja del día muestra (sigue siendo hoja y se cierra igual) y el [ADR 111](111-calendario-el-mes-entero-en-el-telefono.md) (el mes entra entero, ahora con marcas en vez de puntos). **Extiende** el papel del [ADR 209](209-un-papel-para-cada-operacion.md) y el [ADR 210](210-mis-cuentas-y-me-deben-en-papel.md) al día del Calendario (la hoja de taco). Escritorio no cambia ([ADR 071](071-calendario-como-mapa-del-mes-en-escritorio.md)); el motor tampoco: `eventosDelMes`, `flujoDelMes`, `pendientesDePagoDelMes` y `pagosPendientesDelMes` ([ADR 081](081-calendario-la-forma-del-mes-entradas-incluidas.md), [ADR 187](187-cada-pestana-con-su-cifra-y-cada-vencimiento-con-su-pago.md)) dan las mismas cifras.
+**Relación:** En el teléfono **revisa** el [ADR 134](134-consultar-del-adulto-en-el-telefono.md) D2 a D5 (la tarjeta del mes, lo del mes en listas y la hoja del día), el [ADR 118](118-el-dia-en-hoja-y-las-hojas-se-cierran-de-tres-formas.md) en lo que la hoja del día muestra (sigue siendo hoja y se cierra igual) y el [ADR 111](111-calendario-el-mes-entero-en-el-telefono.md) (el mes entra entero, ahora con marcas en vez de puntos). **Extiende** el papel del [ADR 209](209-un-papel-para-cada-operacion.md) y el [ADR 210](210-mis-cuentas-y-me-deben-en-papel.md) al día del Calendario (la hoja de taco). En Análisis **revisa** el [ADR 176](176-analisis-en-dos-lentes.md) D2 (las cuatro pastillas del periodo y la del encabezado) y D5 ("Ver menos" de las otras categorías); la anatomía de los periodos (D3) y la comparación a la misma altura (D4) siguen. Escritorio no cambia ([ADR 071](071-calendario-como-mapa-del-mes-en-escritorio.md)); el motor tampoco: `eventosDelMes`, `flujoDelMes`, `pendientesDePagoDelMes` y `pagosPendientesDelMes` ([ADR 081](081-calendario-la-forma-del-mes-entradas-incluidas.md), [ADR 187](187-cada-pestana-con-su-cifra-y-cada-vencimiento-con-su-pago.md)) dan las mismas cifras.
 
 ---
 
@@ -51,10 +51,31 @@ Un mes que viene muestra lo que vence desde el día 1, sin "Vencido" ni lo pagad
 
 Sin nada con fecha: Tino con su calendario, "Tus pagos del mes, en un solo lugar", "Agregar un pago fijo" y el enlace a agregar tu ingreso fijo en Mis cuentas; la rejilla sigue debajo. Un mes sin nada (habiendo pagos en otros): "Enero está despejado. No hay pagos ni ingresos con fecha este mes." Un día sin nada en el taco: "No hay pagos ni ingresos este día." y un botón a lo siguiente con fecha ("Jueves 10: Jorge Ospina, $200.000").
 
+### D10. El periodo en una fila, con su hoja
+
+Tus gastos empieza con una fila: a la izquierda el periodo ("Mes", con su flecha), que abre la hoja "¿Qué quieres mirar?" con las cuatro opciones y su pregunta ("Qué gastaste un día, contra tu promedio diario", hasta "Cómo vas, mes a mes, contra tu promedio"); a la derecha, la pastilla "‹ Noviembre ›" que recorre. Elegir cierra la hoja y deja el foco en "Mes". Salen las cuatro pastillas y la del encabezado. La cabecera vuelve a tener su línea: "Qué pasa con tu dinero y por qué".
+
+### D11. El total en el bosque y gráficas que se consultan
+
+El total va en el bosque con anillos de los demás totales. El mes dibuja la línea de este mes (menta) sobre la del anterior (punteada); la semana, siete columnas; el año, doce, con el mes en curso rayado. Tocar o arrastrar la gráfica elige un día o un mes y una caja debajo dice qué pasó ahí ("Domingo 15 de noviembre. Llevabas $1.400.000; octubre al día 15: $1.500.000"); en la semana y el año lleva a ese día o mes ("Ver noviembre"). De entrada se consulta hoy en el mes en curso, el 15 en uno cerrado y la columna más alta en la semana y el año. La leyenda nombra los dos meses con su cifra. Es un deslizador invisible sobre el trazo: se mueve con las flechas, el lector oye la caja entera y el foco se ve en la gráfica.
+
+### D12. "Otras N categorías", con sus nombres y en su sitio
+
+Las cinco mayores y una fila "Otras 8 categorías" con los nombres ("Restaurantes, Servicios, Bus, taxi y apps y 5 más"), que se despliega debajo de sí misma con su chevron. Sale "Ver menos".
+
+### D13. El día dice cuántos y qué
+
+"Gastaste el sábado 28, en 3 gastos." Cada gasto con lo anotado (la descripción, o la subcategoría, o la categoría), su categoría si es otra y la cuenta. La barra del día va en menta contra la marca del promedio.
+
+### D14. El primer periodo y los vacíos
+
+El primer mes (o semana) con gastos no inventa la comparación: "3 gastos desde el miércoles 2" y un aviso punteado, "Aún no hay un mes anterior con qué comparar. Desde enero verás aquí tu ritmo contra diciembre." Un periodo sin gastos va en su tarjeta con Tino tranquilo y "Registrar un gasto del 29". Sin ningún gasto: Tino, "Aquí vas a entender en qué se va tu dinero", "Registrar un gasto" y "Mientras tanto, mira tu situación de hoy".
+
 ## Alternativas descartadas
 
 - **Las iniciales en vez del logo.** El lienzo dibuja "AR" o "TI" porque no tiene los logos; la app sí, y son lo que se reconoce de un vistazo (igual que en el [ADR 210](210-mis-cuentas-y-me-deben-en-papel.md)).
 - **Conservar las tres listas del ADR 134 D4 bajo el mes.** Repetían el mes en otro orden; el lienzo las reemplaza por una sola agenda partida por el ingreso, que responde "qué pago antes de que me paguen".
+- **Una burbuja flotante sobre la gráfica de Análisis.** El dedo la tapa y el lector no la oye; la caja fija debajo se lee siempre.
 - **El taco también en escritorio.** El escritorio es un mapa del mes con el día al lado ([ADR 071](071-calendario-como-mapa-del-mes-en-escritorio.md)); el lienzo es del teléfono.
 
 ## Ajustes al aplicar
@@ -69,3 +90,13 @@ Sin nada con fecha: Tino con su calendario, "Tus pagos del mes, en un solo lugar
 - **El banner de propósito no va con el vacío de Tino**: el vacío ya dice para qué es la pantalla.
 - **La ✕ de la hoja baja a la fila de los saltos** para no pisar el lomo del taco.
 - **Colores del papel nuevos en `tokens.css`**: rojo, verde y morado del papel, y el lomo y las anillas del taco. El papel crema no cambia con el tema.
+
+**CYA.2a (Tus gastos):**
+
+- **"44%" sin espacio**, como el resto de la app (el lienzo escribe "44 %").
+- **La pastilla del encabezado baja a la fila del periodo**: un solo lugar para el periodo.
+- **En el detalle de una categoría la pastilla conserva sus flechas** (el lienzo dibuja solo el nombre): recorrer el periodo desde ahí ya existía.
+- **Sin nada en ninguna lente** (ni cuentas ni gastos), el vacío de Tino sin lentes ni el enlace a Tu situación, que estaría vacía. El banner de propósito y el ojo no van con ese vacío.
+- **El año, en la hoja, con `i-analisis`**: es el mismo dibujo de barras del lienzo.
+- **A 320 px con la letra al 130 %**: la cifra del total se encoge con el ancho de la tarjeta; si el nombre y la cifra de una fila no caben juntos, la cifra baja a su renglón, a la derecha; el rótulo del promedio del día se corre con su marca sin salirse del riel.
+- **En la gráfica de una categoría, las columnas en cero no dicen "$0".**

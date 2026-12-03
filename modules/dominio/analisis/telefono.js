@@ -10,6 +10,11 @@
  * tienes con lo que tienes y lo que debes en filas que abren su hoja, y la
  * renta. Desde 1024px sigue el escritorio del ADR 078 (D10).
  *
+ * ADR 211 (lienzo "Calendario y Análisis"): el periodo en una fila con su
+ * hoja ("Mes" y "‹ Noviembre ›"), el total en el bosque, gráficas que se
+ * consultan tocándolas, "Otras N" que se despliega en su sitio, el primer
+ * periodo sin comparación inventada y los vacíos con Tino.
+ *
  * Puede leer S. No puede mutarlo.
  */
 
@@ -24,7 +29,7 @@ import { htmlTinoSol } from '../../infra/ilustraciones.js';
 import {
   calcularScoreSalud, clasificarScore, repartirPorcentajes,
   PERIODOS_ANALISIS, rangoPeriodo, moverPeriodo, datosPeriodo,
-  hallazgosDelPeriodo, hormigaEnRango, datosCategoria, SIN_DETALLE,
+  hallazgosDelPeriodo, hormigaEnRango, datosCategoria, SIN_DETALLE, primerGastoDe,
 } from './logic.js';
 import { topeHormiga, aprendidosDe } from '../../infra/hormiga.js';
 import { montosOcultos } from '../../infra/privacidad.js';
@@ -478,10 +483,16 @@ export function nombrePeriodo(rango, hoyISO) {
   return `${mes.charAt(0).toUpperCase()}${mes.slice(1)}${conAnio(d.a)}`;
 }
 
-/** "Llevas hoy, miércoles 18", "Gastaste en octubre": la línea sobre el total. */
+/**
+ * "Llevas en diciembre", "Gastaste en octubre": la línea sobre el total. El
+ * día dice también en cuántos gastos ("Gastaste el sábado 28, en 3 gastos").
+ */
 function _rotuloTotal(p, hoyISO) {
   const d = _partes(p.desde);
-  if (p.tipo === 'dia') return p.desde === hoyISO ? `Llevas hoy, ${_DIAS[d.dow]} ${d.d}` : `Gastaste el ${_DIAS[d.dow]} ${d.d}`;
+  if (p.tipo === 'dia') {
+    const en = `, en ${p.cuantos} ${p.cuantos === 1 ? 'gasto' : 'gastos'}`;
+    return p.desde === hoyISO ? `Llevas hoy, ${_DIAS[d.dow]} ${d.d}${en}` : `Gastaste el ${_DIAS[d.dow]} ${d.d}${en}`;
+  }
   if (p.tipo === 'semana') return p.enCurso ? 'Llevas esta semana' : `Gastaste del ${nombrePeriodo(p, hoyISO)}`;
   if (p.tipo === 'anio') return p.enCurso ? `Llevas en ${d.a}` : `Gastaste en ${d.a}`;
   return p.enCurso ? `Llevas en ${_MESES[d.m - 1]}` : `Gastaste en ${_mesEnPalabras(p.desde, hoyISO)}`;
@@ -526,7 +537,19 @@ function _htmlPastilla(c) {
   return `<p class="ana-pastilla${c.baja ? ' ana-pastilla--baja' : ''}">${icono}${_esc(c.texto)}</p>`;
 }
 
-// ── LAS GRÁFICAS DEL ENCABEZADO (D3) ─────────────────────────────
+// ── LAS GRÁFICAS DEL ENCABEZADO (D3; ADR 211 D3: se consultan) ───
+
+/** "Domingo 15 de noviembre", "Hoy, jueves 3 de diciembre": el día de una caja. */
+function _diaLargo(iso, hoyISO) {
+  const d = _partes(iso);
+  const dia = `${_DIAS[d.dow]} ${d.d} de ${_MESES[d.m - 1]}`;
+  return iso === hoyISO ? `Hoy, ${dia}` : `${dia.charAt(0).toUpperCase()}${dia.slice(1)}`;
+}
+
+/** "Noviembre": la inicial en mayúscula. */
+function _mayuscula(s) {
+  return `${s.charAt(0).toUpperCase()}${s.slice(1)}`;
+}
 
 /** Día: una barra contra el promedio diario del mes. */
 function _graficaDia(p, m) {
@@ -536,38 +559,122 @@ function _graficaDia(p, m) {
   const nombreMes = _MESES[_partes(p.desde).m - 1];
   return `
       <div class="ana-dia" aria-hidden="true">
-        <span class="ana-dia__marca-txt" style="--x:${marca}%">Promedio ${m(p.promedioDiario)}</span>
+        <span class="ana-dia__marca-txt" style="--x:${marca}%">Promedio <strong>${m(p.promedioDiario)}</strong></span>
         <span class="ana-dia__riel"><span class="ana-dia__lleno" style="width:${lleno}%"></span><span class="ana-dia__marca" style="--x:${marca}%"></span></span>
       </div>
       <p class="ana-hero__nota">Tu promedio sale de ${p.diasPromedio === 1 ? `el día 1 de ${nombreMes}` : `los ${p.diasPromedio} días de ${nombreMes}`}.</p>`;
 }
 
+/** @type {{ clave: string|null, valor: number|null }} El punto consultado de la gráfica visible. */
+const _consulta = { clave: null, valor: null };
+
+/** El punto elegido de una gráfica: el que se consultó si es la misma, o `porDefecto`. */
+function _elegido(clave, n, porDefecto) {
+  const v = _consulta.clave === clave ? _consulta.valor : null;
+  return v !== null && v >= 0 && v < n ? v : Math.max(0, Math.min(n - 1, porDefecto));
+}
+
 /**
- * Barras sobre la tarjeta: una columna por día o por mes, con el monto de la
- * más alta (y de la actual) encima y, si hay, la línea del promedio.
+ * El deslizador que consulta una gráfica (ADR 211 D3): invisible sobre el
+ * trazo, se toca, se arrastra o se mueve con las flechas. Cubre solo lo que
+ * tiene dato (`hasta`, en % del ancho). Cada punto trae su lugar, la caja y lo
+ * que oye el lector.
+ *
+ * @param {{ clave: string, puntos: Array<{ x: number, y?: number, col?: number, caja: string, texto: string }>, sel: number, etiqueta: string, hasta?: number }} p
+ * @returns {string}
  */
-function _barras({ clase, items, promedio = 0 }) {
+function _htmlConsulta({ clave, puntos, sel, etiqueta, hasta = 100 }) {
+  if (puntos.length < 2) return '';
+  const datos = puntos.map(x => ({ x: Number(x.x.toFixed(2)), y: x.y === undefined ? null : Number(x.y.toFixed(2)), i: x.col ?? null, c: x.caja, v: x.texto }));
+  return `
+          <input type="range" class="ana-consulta" min="0" max="${puntos.length - 1}" step="1" value="${sel}"
+                 data-consulta="${_esc(clave)}" data-puntos="${_esc(JSON.stringify(datos))}" style="--hasta:${hasta.toFixed(2)}%"
+                 aria-label="${_esc(etiqueta)}" aria-valuetext="${_esc(puntos[sel].texto)}">`;
+}
+
+/**
+ * Lleva la consulta de una gráfica al valor de su deslizador sin repintar la
+ * sección (el dedo sigue arrastrando): la línea, el punto, la columna y la
+ * caja. Lo elegido se recuerda para el próximo repintado.
+ *
+ * @param {HTMLInputElement} input
+ */
+export function consultarGrafica(input) {
+  let puntos;
+  try { puntos = JSON.parse(input?.dataset?.puntos ?? '[]'); } catch { return; }
+  const i = Math.max(0, Math.min(puntos.length - 1, Math.round(Number(input.value) || 0)));
+  const p = puntos[i];
+  if (!p) return;
+  _consulta.clave = input.dataset.consulta ?? null;
+  _consulta.valor = i;
+  input.setAttribute('aria-valuetext', p.v);
+  const zona = input.closest('[data-grafica]');
+  if (!zona) return;
+  zona.style.setProperty('--sel-x', `${p.x}%`);
+  if (p.y !== null) zona.style.setProperty('--sel-y', `${p.y}%`);
+  zona.querySelectorAll('.ana-barras__col').forEach((c, k) => c.classList.toggle('ana-barras__col--sel', k === p.i));
+  const caja = zona.querySelector('.ana-consulta__caja');
+  if (caja) caja.innerHTML = p.c;
+}
+
+/**
+ * Columnas: una por día o por mes, con la línea del promedio si hay, la
+ * elegida en menta y el monto encima solo donde se pide (`valores`).
+ *
+ * @param {{ clase: string, items: Array<{ total: number, futuro?: boolean, actual?: boolean, lb: string }>, promedio?: number, sel?: number, valores?: 'todos'|'ninguno', consulta?: string }} p
+ */
+function _barras({ clase, items, promedio = 0, sel = -1, valores = 'ninguno', consulta = '' }) {
   const max = Math.max(1, promedio, ...items.map(x => x.total));
-  const iMax = items.findIndex(x => x.total === max && x.total > 0);
   const cols = items.map((x, i) => {
-    const valor = (i === iMax || (x.actual && x.rotularActual)) && x.total > 0 ? `<span class="ana-barras__valor">${montoCorto(x.total)}</span>` : '';
-    return `<span class="ana-barras__col${x.actual ? ' ana-barras__col--actual' : ''}${x.futuro ? ' ana-barras__col--futuro' : ''}"><span class="ana-barras__barra" style="height:${x.futuro ? 0 : Math.round((x.total / max) * 100)}%">${valor}</span></span>`;
+    const valor = valores === 'todos' && !x.futuro && x.total > 0 ? `<span class="ana-barras__valor">${montoCorto(x.total)}</span>` : '';
+    const clases = `ana-barras__col${x.actual ? ' ana-barras__col--actual' : ''}${x.futuro ? ' ana-barras__col--futuro' : ''}${i === sel ? ' ana-barras__col--sel' : ''}`;
+    return `<span class="${clases}" aria-hidden="true"><span class="ana-barras__barra" style="height:${x.futuro ? 0 : Math.round((x.total / max) * 100)}%">${valor}</span></span>`;
   }).join('');
-  const linea = promedio > 0 ? `<span class="ana-barras__promedio" style="--y:${(promedio / max).toFixed(3)}"></span>` : '';
+  const linea = promedio > 0 ? `<span class="ana-barras__promedio" style="--y:${(promedio / max).toFixed(3)}" aria-hidden="true"></span>` : '';
   const lbs = items.map(x => `<span class="ana-barras__lb${x.actual ? ' ana-barras__lb--actual' : ''}">${x.lb}</span>`).join('');
   return `
-      <div class="ana-barras ${clase}" aria-hidden="true">
-        <div class="ana-barras__plot">${linea}${cols}</div>
-        <div class="ana-barras__lbs">${lbs}</div>
+      <div class="ana-barras ${clase}">
+        <div class="ana-barras__plot">${linea}${cols}${consulta}</div>
+        <div class="ana-barras__lbs" aria-hidden="true">${lbs}</div>
       </div>`;
 }
 
-/** Semana: siete barras, de lunes a domingo; los días que no llegan, punteados. */
+/** La caja de una columna: qué es, cuánto y la salida a ese periodo. */
+function _cajaColumna({ titulo, cifra, ver, periodo, ancla }) {
+  return `<span class="ana-consulta__txt"><span class="ana-consulta__t">${titulo}</span><strong class="ana-consulta__cifra">${cifra}</strong></span>`
+    + `<button type="button" class="ana-consulta__ver" data-action="analisis-periodo" data-periodo="${periodo}" data-ancla="${ancla}">${ver}<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>`;
+}
+
+/** La posición del centro de la columna `i` de `n`, en % del ancho. */
+function _centro(i, n) {
+  return ((i + 0.5) / n) * 100;
+}
+
+/** El índice de la columna más alta entre las que tienen dato (0 si no hay). */
+function _masAlta(items) {
+  return items.reduce((iMax, x, i) => (x.total > items[iMax].total ? i : iMax), 0);
+}
+
+/**
+ * Semana: siete columnas de lunes a domingo; los días que no llegan,
+ * punteados. Tocar una da su valor y lleva a ese día.
+ */
 function _graficaSemana(p, hoyISO, m) {
   const items = p.dias.map((x, i) => ({
-    total: x.total, futuro: x.futuro, actual: x.fecha === hoyISO, rotularActual: true,
+    total: x.total, futuro: x.futuro, actual: x.fecha === hoyISO,
     lb: x.fecha === hoyISO ? 'Hoy' : _DIAS_CORTOS[i],
   }));
+  const conDato = items.filter(x => !x.futuro);
+  const puntos = conDato.map((x, i) => {
+    const titulo = _diaLargo(p.dias[i].fecha, hoyISO);
+    return {
+      x: _centro(i, 7), col: i,
+      caja: _cajaColumna({ titulo, cifra: m(x.total), ver: 'Ver el día', periodo: 'dia', ancla: p.dias[i].fecha }),
+      texto: `${titulo}: ${m(x.total)}`,
+    };
+  });
+  const clave = `semana:${p.desde}`;
+  const sel = _elegido(clave, puntos.length, _masAlta(conDato));
   const previo = _partes(p.anterior.desde);
   const corte = _partes(p.anterior.hasta);
   const nota = p.anterior.alaAltura
@@ -575,11 +682,20 @@ function _graficaSemana(p, hoyISO, m) {
       ? `El lunes ${previo.d} llevabas ${m(p.anterior.total)}.`
       : `Del lunes ${previo.d} al ${_DIAS[corte.dow]} ${corte.d} llevabas ${m(p.anterior.total)}.`)
     : `La semana anterior sumó ${m(p.anterior.total)}.`;
-  return `${_barras({ clase: 'ana-barras--semana', items })}
+  const consulta = _htmlConsulta({ clave, puntos, sel, etiqueta: 'Consultar un día de la semana', hasta: (puntos.length / 7) * 100 });
+  return `
+      <div class="ana-grafica" data-grafica>
+        ${_barras({ clase: 'ana-barras--semana', items, sel, consulta })}
+        <div class="ana-consulta__caja ana-consulta__caja--col">${puntos[sel]?.caja ?? ''}</div>
+      </div>
       <p class="ana-hero__nota">${nota}</p>`;
 }
 
-/** Mes: el acumulado día a día contra el del mes anterior. */
+/**
+ * Mes: el acumulado día a día contra el del mes anterior, punteado y con su
+ * nombre. Tocar la línea dice el día, lo que llevabas y lo del mes anterior a
+ * ese día (ADR 211 D3).
+ */
 function _graficaMes(p, hoyISO, m) {
   const actual = p.ritmo;
   const previo = p.ritmoAnterior;
@@ -595,43 +711,111 @@ function _graficaMes(p, hoyISO, m) {
   const puntosPrevio = previo.slice(0, n).map((v, i) => `${x(i, n).toFixed(1)},${y(v).toFixed(1)}`);
   const ultimo = actual.reduce((u, v, i) => (v === null ? u : i), 0);
   const ux = x(ultimo, n);
-  const uy = y(actual[ultimo] ?? 0);
   const area = puntos.length > 1 ? `<polygon class="ana-ritmo__area" points="0,${alto} ${puntos.join(' ')} ${ux.toFixed(1)},${alto}"/>` : '';
-  const d = _partes(p.desde);
   const h = _partes(p.hasta);
-  const mesCorto = _MESES_CORTOS[d.m - 1];
-  const nombreMes = _MESES[d.m - 1];
+  const mesCorto = _MESES_CORTOS[_partes(p.desde).m - 1];
+  const nombreMes = _MESES[_partes(p.desde).m - 1];
   const nombrePrevio = _MESES[_partes(p.anterior.desde).m - 1];
+
+  // Cada día con dato se consulta: hoy en el mes en curso, el 15 en uno cerrado.
+  const consultables = [];
+  for (let i = 0; i <= ultimo; i++) {
+    const v = actual[i] ?? 0;
+    const iso = `${p.desde.slice(0, 8)}${String(i + 1).padStart(2, '0')}`;
+    const fecha = _diaLargo(iso, hoyISO);
+    const antes = i < previo.length ? previo[i] : null;
+    const verbo = iso === hoyISO ? 'Llevas' : 'Llevabas';
+    consultables.push({
+      x: (x(i, n) / ancho) * 100,
+      y: (y(v) / alto) * 100,
+      caja: `<strong class="ana-consulta__t">${fecha}</strong><span>${verbo} <strong>${m(v)}</strong></span>`
+        + (antes !== null ? `<span>${nombrePrevio} al día ${i + 1}: <strong>${m(antes)}</strong></span>` : ''),
+      texto: `${fecha}: ${verbo.toLowerCase()} ${m(v)}${antes !== null ? `; ${nombrePrevio} al día ${i + 1}, ${m(antes)}` : ''}`,
+    });
+  }
+  const clave = `mes:${p.desde}`;
+  const sel = _elegido(clave, consultables.length, p.enCurso ? consultables.length - 1 : 14);
+  const elegido = consultables[sel];
   const leyendaPrevio = p.anterior.alaAltura
-    ? `${nombrePrevio.charAt(0).toUpperCase()}${nombrePrevio.slice(1)} al día ${_partes(p.anterior.hasta).d}: ${m(p.anterior.total)}`
-    : `${nombrePrevio.charAt(0).toUpperCase()}${nombrePrevio.slice(1)}: ${m(p.anterior.total)}`;
-  const marcaHoy = p.enCurso
-    ? `<span class="ana-ritmo__hoy" style="--x:${((ux / ancho) * 100).toFixed(1)}%">Hoy, ${_partes(hoyISO).d}</span>`
-    : '';
+    ? `${_mayuscula(nombrePrevio)} al día ${_partes(p.anterior.hasta).d}: <strong>${m(p.anterior.total)}</strong>`
+    : `${_mayuscula(nombrePrevio)} <strong>${m(p.anterior.total)}</strong>`;
   return `
-      <div class="ana-ritmo" aria-hidden="true">
-        <svg class="ana-ritmo__svg" viewBox="0 0 ${ancho} ${alto}" preserveAspectRatio="none">
-          <line class="ana-ritmo__base" x1="0" y1="${alto}" x2="${ancho}" y2="${alto}"/>
-          ${area}
-          <polyline class="ana-ritmo__previo" points="${puntosPrevio.join(' ')}"/>
-          <polyline class="ana-ritmo__actual" points="${puntos.join(' ')}"/>
-          ${p.enCurso ? `<line class="ana-ritmo__corte" x1="${ux.toFixed(1)}" y1="${uy.toFixed(1)}" x2="${ux.toFixed(1)}" y2="${alto}"/>` : ''}
-        </svg>
-        <span class="ana-ritmo__punto" style="--x:${((ux / ancho) * 100).toFixed(1)}%;--y:${((uy / alto) * 100).toFixed(1)}%"></span>
+      <div class="ana-grafica" data-grafica style="--sel-x:${elegido.x.toFixed(2)}%;--sel-y:${elegido.y.toFixed(2)}%">
+        <div class="ana-ritmo">
+          <svg class="ana-ritmo__svg" viewBox="0 0 ${ancho} ${alto}" preserveAspectRatio="none" aria-hidden="true">
+            <line class="ana-ritmo__base" x1="0" y1="${alto}" x2="${ancho}" y2="${alto}"/>
+            ${area}
+            <polyline class="ana-ritmo__previo" points="${puntosPrevio.join(' ')}"/>
+            <polyline class="ana-ritmo__actual" points="${puntos.join(' ')}"/>
+          </svg>
+          <span class="ana-ritmo__cursor" aria-hidden="true"></span>
+          <span class="ana-ritmo__punto" aria-hidden="true"></span>${_htmlConsulta({ clave, puntos: consultables, sel, etiqueta: `Consultar un día de ${nombreMes}`, hasta: (ux / ancho) * 100 })}
+        </div>
+        <div class="ana-ritmo__ejes" aria-hidden="true"><span>1 ${mesCorto}</span><span>${h.d} ${mesCorto}</span></div>
+        <div class="ana-consulta__caja">${elegido.caja}</div>
       </div>
-      <div class="ana-ritmo__ejes" aria-hidden="true"><span>1 ${mesCorto}</span>${marcaHoy}<span>${h.d} ${mesCorto}</span></div>
-      <p class="ana-ritmo__leyenda"><span class="ana-ritmo__clave ana-ritmo__clave--actual"></span>${nombreMes.charAt(0).toUpperCase()}${nombreMes.slice(1)}<span class="ana-ritmo__clave ana-ritmo__clave--previo"></span>${_esc(leyendaPrevio)}</p>`;
+      <p class="ana-ritmo__leyenda"><span class="ana-ritmo__item"><span class="ana-ritmo__clave ana-ritmo__clave--actual"></span>${_mayuscula(nombreMes)} <strong>${m(p.total)}</strong></span><span class="ana-ritmo__item"><span class="ana-ritmo__clave ana-ritmo__clave--previo"></span>${leyendaPrevio}</span></p>`;
 }
 
-/** Año: doce barras con la línea del promedio de los meses cerrados. */
-function _graficaAnio(p) {
+/**
+ * Año: doce columnas con la línea del promedio de los meses cerrados y el mes
+ * en curso rayado. Tocar una da su valor y "Ver julio" (ADR 211 D3).
+ */
+function _graficaAnio(p, hoyISO, m) {
+  const anio = _partes(p.desde).a;
   const items = p.meses.map((x, i) => ({
-    total: x.total, futuro: x.futuro, actual: x.enCurso, rotularActual: false, lb: _MESES[i].charAt(0).toUpperCase(),
+    total: x.total, futuro: x.futuro, actual: x.enCurso, lb: _MESES[i].charAt(0).toUpperCase(),
   }));
+  const conDato = items.filter(x => !x.futuro);
+  const puntos = conDato.map((x, i) => {
+    const titulo = `${_mayuscula(_MESES[i])}${x.actual ? ', en curso' : ''}`;
+    return {
+      x: _centro(i, 12), col: i,
+      caja: _cajaColumna({ titulo, cifra: m(x.total), ver: `Ver ${_MESES[i]}`, periodo: 'mes', ancla: `${anio}-${String(i + 1).padStart(2, '0')}-01` }),
+      texto: `${titulo}: ${m(x.total)}`,
+    };
+  });
+  const clave = `anio:${p.desde}`;
+  const sel = _elegido(clave, puntos.length, _masAlta(conDato));
   const enCurso = p.meses.find(x => x.enCurso);
-  const nombre = enCurso ? _MESES[enCurso.mes - 1] : '';
-  return `${_barras({ clase: 'ana-barras--anio', items, promedio: p.promedioMes })}
-      <p class="ana-ritmo__leyenda">${p.promedioMes > 0 ? '<span class="ana-ritmo__clave ana-ritmo__clave--previo"></span>Promedio' : ''}${enCurso ? `<span class="ana-ritmo__clave ana-ritmo__clave--mes"></span>${nombre.charAt(0).toUpperCase()}${nombre.slice(1)}, en curso` : ''}</p>`;
+  const consulta = _htmlConsulta({ clave, puntos, sel, etiqueta: `Consultar un mes de ${anio}`, hasta: (puntos.length / 12) * 100 });
+  const leyenda = [
+    p.promedioMes > 0 ? '<span class="ana-ritmo__clave ana-ritmo__clave--previo"></span><span>Promedio de los meses cerrados</span>' : '',
+    enCurso ? `<span class="ana-ritmo__clave ana-ritmo__clave--rayado"></span><span>${_mayuscula(_MESES[enCurso.mes - 1])}, en curso</span>` : '',
+  ].filter(Boolean);
+  return `
+      <div class="ana-grafica" data-grafica>
+        ${_barras({ clase: 'ana-barras--anio', items, promedio: p.promedioMes, sel, consulta })}
+        <div class="ana-consulta__caja ana-consulta__caja--col">${puntos[sel]?.caja ?? ''}</div>
+      </div>
+      ${leyenda.length ? `<div class="ana-ritmo__leyenda ana-ritmo__leyenda--lista">${leyenda.map(l => `<p>${l}</p>`).join('')}</div>` : ''}`;
+}
+
+/**
+ * El primer mes o la primera semana con gastos (ADR 211 D9): sin un periodo
+ * anterior no se inventa la comparación; se dice desde cuándo verás el ritmo.
+ */
+function _htmlPrimerPeriodo(p) {
+  const primero = p.gastos.reduce((min, g) => {
+    const f = String(g.fecha ?? '').slice(0, 10);
+    return !min || f < min ? f : min;
+  }, null) ?? p.desde;
+  const d = _partes(primero);
+  const linea = `${p.cuantos} ${p.cuantos === 1 ? 'gasto' : 'gastos'} desde el ${_DIAS[d.dow]} ${d.d}`;
+  let aviso;
+  if (p.tipo === 'mes') {
+    const mes = _partes(p.desde).m;
+    aviso = p.enCurso
+      ? `Aún no hay un mes anterior con qué comparar. Desde ${_MESES[mes % 12]} verás aquí tu ritmo contra ${_MESES[mes - 1]}.`
+      : `${_mayuscula(_MESES[mes - 1])} fue tu primer mes con gastos: no hay uno anterior con qué comparar.`;
+  } else {
+    aviso = p.enCurso
+      ? 'Aún no hay una semana anterior con qué comparar. Desde el lunes verás aquí cómo va la semana contra esta.'
+      : 'Fue tu primera semana con gastos: no hay una anterior con qué comparar.';
+  }
+  return `
+      <p class="ana-hero__linea">${linea}</p>
+      <p class="ana-hero__aviso"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span>${aviso}</span></p>`;
 }
 
 // ── EN QUÉ GASTAS (D5) ───────────────────────────────────────────
@@ -672,39 +856,64 @@ export function alternarOtrasCategorias() {
   _todasLasCategorias = !_todasLasCategorias;
 }
 
-/** "En qué gastas" de una semana, un mes o un año. */
+/** Una fila de En qué gastas que abre su categoría (D5). */
+function _filaCategoria(x, m) {
+  return `
+        <li><button type="button" class="ana-parte ana-parte--abre" data-action="analisis-categoria" data-categoria="${_esc(x.categoria)}">
+          <span class="ana-parte__teja" aria-hidden="true">${tejaCategoria(iconoDeCategoriaGasto(x.categoria, S.categoriasPersonalizadas) || 'c-otros', 'gastos')}</span>
+          <span class="ana-parte__info">
+            <span class="ana-parte__linea"><span class="ana-parte__nombre">${_esc(x.categoria)}</span><span class="ana-parte__monto">${m(x.total)}</span></span>
+            <span class="ana-parte__linea"><span class="ana-barra ana-barra--gastos" aria-hidden="true"><span style="width:${x.pct}%"></span></span><span class="ana-parte__pct">${x.pct}%</span></span>
+          </span>
+          <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+        </button></li>`;
+}
+
+/**
+ * "En qué gastas" de una semana, un mes o un año: la frase de la mayor, cinco
+ * filas y "Otras N" con sus nombres, que se despliega en su sitio (ADR 211 D4).
+ */
 function _htmlEnQueGastas(p, hoyISO, m) {
-  const filas = _todasLasCategorias ? p.categorias.map(c => ({ ...c, otras: null })) : filasCategorias(p.categorias);
+  const filas = filasCategorias(p.categorias);
+  const otras = filas.find(x => x.otras);
   const mayor = p.categorias[0];
   const frase = mayor
     ? `${_esc(mayor.categoria)} es tu mayor gasto: <strong>${mayor.pct}% ${_dePeriodo(p, hoyISO)}</strong>.`
     : '';
+  const filaOtras = otras ? `
+        <li><button type="button" class="ana-parte ana-parte--abre ana-parte--otras" data-action="analisis-otras"
+                    aria-expanded="${_todasLasCategorias}" aria-controls="ana-otras">
+          <span class="ana-parte__teja" aria-hidden="true">${tejaCategoria('c-otros', 'analisis')}</span>
+          <span class="ana-parte__info">
+            <span class="ana-parte__linea"><span class="ana-parte__nombre">${_esc(otras.categoria)}</span><span class="ana-parte__monto">${m(otras.total)}</span></span>
+            <span class="ana-parte__otras">${_esc(nombresEnLinea(otras.otras))}</span>
+            <span class="ana-parte__linea"><span class="ana-barra ana-barra--otras" aria-hidden="true"><span style="width:${otras.pct}%"></span></span><span class="ana-parte__pct">${otras.pct}%</span></span>
+          </span>
+          <svg class="icon ana-parte__chev" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+        </button></li>
+        <li class="ana-otras" id="ana-otras"${_todasLasCategorias ? '' : ' hidden'}>
+          <ul class="ana-cats" role="list">${p.categorias.slice(5).map(x => _filaCategoria(x, m)).join('')}
+          </ul>
+        </li>` : '';
   return `
     <section class="ana-bloque" aria-labelledby="ana-que-titulo">
       <div class="ana-sub ana-sub--titulo"><h2 class="ana-titulo" id="ana-que-titulo">En qué gastas</h2><p class="ana-sub__nota">${p.categorias.length} ${p.categorias.length === 1 ? 'categoría' : 'categorías'}</p></div>
       ${frase ? `<p class="ana-frase">${frase}</p>` : ''}
-      <ul class="ana-tarjeta ana-cats" role="list">${filas.map(x => `
-        <li><button type="button" class="ana-parte ana-parte--abre" ${x.otras
-          ? 'data-action="analisis-otras" aria-expanded="false"'
-          : `data-action="analisis-categoria" data-categoria="${_esc(x.categoria)}"`}>
-          <span class="ana-parte__teja" aria-hidden="true">${tejaCategoria(x.otras ? 'c-otros' : (iconoDeCategoriaGasto(x.categoria, S.categoriasPersonalizadas) || 'c-otros'), x.otras ? 'analisis' : 'gastos')}</span>
-          <span class="ana-parte__info">
-            <span class="ana-parte__linea"><span class="ana-parte__nombre">${_esc(x.categoria)}</span><span class="ana-parte__monto">${m(x.total)}</span></span>
-            ${x.otras ? `<span class="ana-parte__linea"><span class="ana-parte__otras">${_esc(nombresEnLinea(x.otras))}</span><span class="ana-parte__pct">${x.pct}%</span></span>`
-              : `<span class="ana-parte__linea"><span class="ana-barra ana-barra--gastos" aria-hidden="true"><span style="width:${x.pct}%"></span></span><span class="ana-parte__pct">${x.pct}%</span></span>`}
-          </span>
-          <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
-        </button></li>`).join('')}
+      <ul class="ana-tarjeta ana-cats" role="list">${filas.filter(x => !x.otras).map(x => _filaCategoria(x, m)).join('')}${filaOtras}
       </ul>
-      ${_todasLasCategorias && p.categorias.length > 6 ? '<button type="button" class="ana-salida ana-salida--centro" data-action="analisis-otras" aria-expanded="true">Ver menos</button>' : ''}
     </section>`;
 }
 
-/** Lo que dice una fila del día bajo la categoría: "Taxi o app · Nequi". */
-function _subDelGasto(g) {
-  const sub = hijoPorId(SUBCATEGORIAS_GASTO, g.subcategoriaId)?.nombre || (g.descripcion ?? '').trim();
+/**
+ * Las tres líneas de un gasto del día (ADR 211 D4): qué fue (lo anotado, la
+ * subcategoría o la categoría), su categoría si no es lo mismo, y la cuenta.
+ */
+function _lineasDelGasto(g) {
+  const categoria = g.categoria || 'Otros';
+  const sub = hijoPorId(SUBCATEGORIAS_GASTO, g.subcategoriaId)?.nombre ?? '';
+  const nombre = (g.descripcion ?? '').trim() || sub || categoria;
   const cuenta = (S.cuentas ?? []).find(c => c.id === g.cuentaId)?.nombre ?? '';
-  return [sub, cuenta].filter(Boolean).join(' · ');
+  return { nombre, categoria: nombre === categoria ? '' : categoria, cuenta };
 }
 
 /** El día: cada gasto, de mayor a menor, y su salida a Gastos. */
@@ -713,26 +922,31 @@ function _htmlGastosDelDia(p, hoyISO, m) {
   const mayor = p.categorias[0];
   const veces = mayor && mayor.cuantos > 1 ? ` en ${mayor.cuantos <= 10 ? _NUMEROS[mayor.cuantos] : mayor.cuantos} gastos` : '';
   const frase = mayor && gastos.length > 1
-    ? `${_esc(mayor.categoria)} suma <strong>${m(mayor.total)}${veces}</strong>: ${parteEnPalabras(mayor.pct)} ${_dePeriodo(p, hoyISO)}.`
+    ? `${_esc(mayor.categoria)} suma <strong>${m(mayor.total)}</strong>${veces}: ${parteEnPalabras(mayor.pct)} ${_dePeriodo(p, hoyISO)}.`
     : '';
   const d = _partes(p.desde);
   const titulo = p.desde === hoyISO ? 'En qué gastaste hoy' : `En qué gastaste el ${_DIAS[d.dow]} ${d.d}`;
   return `
     <section class="ana-bloque" aria-labelledby="ana-que-titulo">
-      <div class="ana-sub ana-sub--titulo"><h2 class="ana-titulo" id="ana-que-titulo">${titulo}</h2><p class="ana-sub__nota">De mayor a menor</p></div>
+      <h2 class="ana-titulo" id="ana-que-titulo">${titulo}</h2>
       ${frase ? `<p class="ana-frase">${frase}</p>` : ''}
-      <ul class="ana-tarjeta ana-cats" role="list">${gastos.map(g => `
+      <ul class="ana-tarjeta ana-cats" role="list">${gastos.map(g => {
+    const l = _lineasDelGasto(g);
+    return `
         <li class="ana-parte ana-parte--gasto">
           <span class="ana-parte__teja" aria-hidden="true">${tejaCategoria(iconoDeCategoriaGasto(g.categoria, S.categoriasPersonalizadas) || 'c-otros', 'gastos')}</span>
-          <span class="ana-parte__info"><span class="ana-parte__nombre">${_esc(g.categoria || 'Otros')}</span><span class="ana-parte__sub">${_esc(_subDelGasto(g))}</span></span>
-          <span class="ana-parte__monto">${m(Number(g.monto) || 0)}</span>
-        </li>`).join('')}
+          <span class="ana-parte__info"><span class="ana-parte__linea"><span class="ana-parte__nombre">${_esc(l.nombre)}</span><span class="ana-parte__monto">${m(Number(g.monto) || 0)}</span></span>${l.categoria ? `<span class="ana-parte__sub">${_esc(l.categoria)}</span>` : ''}${l.cuenta ? `<span class="ana-parte__sub">${_esc(l.cuenta)}</span>` : ''}</span>
+        </li>`;
+  }).join('')}
       </ul>
       <button type="button" class="ana-salida ana-salida--centro" data-action="analisis-ver-movimientos" data-desde="${p.desde}" data-hasta="${p.hasta}">Ver el día en Gastos<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
     </section>`;
 }
 
-/** Un periodo sin gastos: Tino tranquilo y, en un día o en el periodo en curso, registrar (D7). */
+/**
+ * Un periodo sin gastos (ADR 211 D9): en su tarjeta, Tino tranquilo y, en un
+ * día o en el periodo en curso, registrar con su fecha.
+ */
 function _htmlSinGastos(p, hoyISO) {
   const d = _partes(p.desde);
   let titulo;
@@ -741,7 +955,7 @@ function _htmlSinGastos(p, hoyISO) {
   if (p.tipo === 'dia') {
     const hoy = p.desde === hoyISO;
     titulo = hoy ? 'Hoy todavía no registras gastos' : `El ${_DIAS[d.dow]} ${d.d} no registraste gastos`;
-    texto = hoy ? 'Cuando registres uno, aquí verás en qué se va tu día.' : 'Si se te pasó anotar algo, puedes registrarlo con la fecha de ese día.';
+    texto = hoy ? 'Cuando registres uno, aquí verás en qué se va tu día.' : 'Si se te pasó anotar algo, regístralo con la fecha de ese día.';
     boton = `<button type="button" class="btn btn-secondary ana-vacio__boton" data-action="nuevo-gasto" data-fecha="${p.desde}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>${hoy ? 'Registrar un gasto' : `Registrar un gasto del ${d.d}`}</button>`;
   } else {
     const cual = p.tipo === 'semana' ? (p.enCurso ? 'Esta semana' : 'Esa semana')
@@ -751,26 +965,87 @@ function _htmlSinGastos(p, hoyISO) {
     if (p.enCurso) boton = `<button type="button" class="btn btn-secondary ana-vacio__boton" data-action="nuevo-gasto" data-fecha="${hoyISO}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Registrar un gasto</button>`;
   }
   return `
-    <section class="ana-vacio">
-      ${htmlTinoSol('tranquilo', { tamano: 176, clase: 'ana-vacio__tino' })}
+    <section class="ana-tarjeta ana-vacio ana-vacio--periodo">
+      ${htmlTinoSol('tranquilo', { tamano: 112, clase: 'ana-vacio__tino' })}
       <h2 class="ana-vacio__titulo">${titulo}</h2>
       <p class="ana-vacio__texto">${texto}</p>
       ${boton}
     </section>`;
 }
 
-/** Las cuatro pastillas del periodo. */
-function _htmlPeriodos(tipo) {
-  const nombres = { dia: 'Día', semana: 'Semana', mes: 'Mes', anio: 'Año' };
+/**
+ * Sin ningún gasto registrado (ADR 211 D9): para qué es la pantalla,
+ * registrar el primero y, mientras tanto, Tu situación. Sin la fila del periodo.
+ */
+function _htmlNuncaGastos(hoyISO, conSituacion = true) {
   return `
-    <nav class="ana-periodos" aria-label="Periodo de tus gastos">${PERIODOS_ANALISIS.map(t => `
-      <button type="button" class="ana-periodos__btn${t === tipo ? ' active' : ''}" data-action="analisis-periodo" data-periodo="${t}" aria-pressed="${t === tipo}">${nombres[t]}</button>`).join('')}
-    </nav>`;
+    <section class="ana-vacio ana-vacio--nunca">
+      ${htmlTinoSol('tranquilo', { tamano: 152, clase: 'ana-vacio__tino' })}
+      <h2 class="ana-vacio__titulo">Aquí vas a entender en qué se va tu dinero</h2>
+      <p class="ana-vacio__texto">Registra tus gastos y verás cuánto llevas, en qué categorías y cómo cambia de un mes a otro.</p>
+      <button type="button" class="btn btn-primary ana-vacio__boton" data-action="nuevo-gasto" data-fecha="${hoyISO}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Registrar un gasto</button>
+      ${conSituacion ? '<button type="button" class="ana-salida" data-action="analisis-lente" data-lente="situacion">Mientras tanto, mira tu situación de hoy<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>' : ''}
+    </section>`;
 }
 
 /**
- * La pastilla del encabezado de la sección: "‹ Noviembre ›" (D2). Atrás se
- * apaga en el periodo del primer gasto; adelante, en el periodo en curso.
+ * Análisis sin nada que mostrar en el teléfono (ni gastos, ni cuentas, ni
+ * deudas): el vacío de Tus gastos, sin las lentes ni la salida a Tu situación.
+ * @param {string} hoyISO
+ */
+export function htmlAnalisisVacioTelefono(hoyISO) {
+  return _htmlNuncaGastos(hoyISO, false);
+}
+
+/** Cada periodo: su nombre, qué pregunta contesta y su ícono (ADR 211 D1). */
+const _PERIODO = {
+  dia:    { nombre: 'Día',    desc: 'Qué gastaste un día, contra tu promedio diario', icono: 'i-agenda' },
+  semana: { nombre: 'Semana', desc: 'Cómo va, de lunes a domingo, contra la anterior', icono: 'i-agenda' },
+  mes:    { nombre: 'Mes',    desc: 'En qué se te va el mes, contra el anterior', icono: 'i-agenda' },
+  anio:   { nombre: 'Año',    desc: 'Cómo vas, mes a mes, contra tu promedio', icono: 'i-analisis' },
+};
+
+/**
+ * La fila del periodo (ADR 211 D1): "Mes" abre la hoja de periodos y
+ * "‹ Noviembre ›" recorre.
+ */
+function _htmlFilaPeriodo(tipo, hoyISO, primerGasto) {
+  const nombre = _PERIODO[tipo]?.nombre ?? 'Mes';
+  return `
+    <div class="ana-periodo-fila">
+      <button type="button" class="ana-periodo-tipo" data-action="analisis-hoja" data-hoja="periodo" aria-haspopup="dialog"
+              aria-label="Mirar por ${nombre.toLowerCase()}. Cambiar el periodo">${nombre}<svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+      <div class="ana-pastilla-periodo" role="group" aria-label="Periodo de tus gastos">${htmlPastillaPeriodo(hoyISO, primerGasto)}
+      </div>
+    </div>`;
+}
+
+/**
+ * La hoja "¿Qué quieres mirar?" (ADR 211 D1): los cuatro periodos con la
+ * pregunta que contesta cada uno; elegir cierra la hoja.
+ *
+ * @param {string} hoyISO
+ * @returns {string} HTML del cuerpo de `#modal-detalle-fila`.
+ */
+export function htmlHojaPeriodo(hoyISO) {
+  const { tipo } = periodoAnalisis(hoyISO);
+  return `
+    <div class="detalle-fila__cabeza" data-hoja-analisis>
+      <div class="detalle-fila__textos"><h2 class="detalle-fila__titulo" id="detalle-fila-titulo">¿Qué quieres mirar?</h2></div>
+    </div>
+    <div class="ana-opciones" role="radiogroup" aria-labelledby="detalle-fila-titulo">${PERIODOS_ANALISIS.map(t => `
+      <button type="button" class="ana-opcion" role="radio" aria-checked="${t === tipo}" data-action="analisis-periodo" data-periodo="${t}">
+        <span class="ana-opcion__teja" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#${_PERIODO[t].icono}"/></svg></span>
+        <span class="ana-opcion__txt"><span class="ana-opcion__n">${_PERIODO[t].nombre}</span><span class="ana-opcion__d">${_PERIODO[t].desc}</span></span>
+        <span class="ana-opcion__radio" aria-hidden="true">${t === tipo ? '<svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>' : ''}</span>
+      </button>`).join('')}
+    </div>
+    <p class="ana-nota">Con las flechas recorres el periodo. Tu salud, lo que tienes y tu renta son de hoy: viven en Tu situación.</p>`;
+}
+
+/**
+ * Los controles de "‹ Noviembre ›" (D2). Atrás se apaga en el periodo del
+ * primer gasto; adelante, en el periodo en curso.
  *
  * @param {string} hoyISO
  * @param {string|null} primerGasto
@@ -783,38 +1058,44 @@ export function htmlPastillaPeriodo(hoyISO, primerGasto) {
   const sinAdelante = rango.hasta >= hoyISO;
   const etiquetas = { dia: ['Día anterior', 'Día siguiente'], semana: ['Semana anterior', 'Semana siguiente'], mes: ['Mes anterior', 'Mes siguiente'], anio: ['Año anterior', 'Año siguiente'] }[tipo];
   return `
-    <button type="button" class="ana-pastilla-periodo__btn" data-action="analisis-periodo-mover" data-delta="-1" aria-label="${etiquetas[0]}"${sinAtras ? ' disabled' : ''}>
-      <svg class="icon ana-pastilla-periodo__atras" aria-hidden="true"><use href="#i-chevron-right"/></svg>
-    </button>
-    <span class="ana-pastilla-periodo__label" aria-live="polite">${_esc(nombrePeriodo(rango, hoyISO))}</span>
-    <button type="button" class="ana-pastilla-periodo__btn" data-action="analisis-periodo-mover" data-delta="1" aria-label="${etiquetas[1]}"${sinAdelante ? ' disabled' : ''}>
-      <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
-    </button>`;
+        <button type="button" class="ana-pastilla-periodo__btn" data-action="analisis-periodo-mover" data-delta="-1" aria-label="${etiquetas[0]}"${sinAtras ? ' disabled' : ''}>
+          <svg class="icon ana-pastilla-periodo__atras" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+        </button>
+        <span class="ana-pastilla-periodo__label" aria-live="polite">${_esc(nombrePeriodo(rango, hoyISO))}</span>
+        <button type="button" class="ana-pastilla-periodo__btn" data-action="analisis-periodo-mover" data-delta="1" aria-label="${etiquetas[1]}"${sinAdelante ? ' disabled' : ''}>
+          <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+        </button>`;
 }
 
-/** Tus gastos: las pastillas, el encabezado con su gráfica y en qué gastas. */
+/**
+ * Tus gastos: la fila del periodo, el total en el bosque con su gráfica, en
+ * qué gastas y lo que Finko encontró. Sin ningún gasto, el vacío de Tino.
+ */
 function _htmlTusGastos({ hoyISO }) {
   if (_categoria) return _htmlCategoria(hoyISO);
   const oculto = montosOcultos('analisis');
   const m = (n) => (oculto ? SALDO_MASCARA_CUENTA : f(n));
   const { tipo, ancla } = periodoAnalisis(hoyISO);
   const p = datosPeriodo(S.gastos, tipo, ancla, hoyISO);
-  if (p.cuantos === 0) return `${_htmlPeriodos(tipo)}${_htmlSinGastos(p, hoyISO)}`;
+  if (!p.primerGasto) return _htmlNuncaGastos(hoyISO);
+  const fila = _htmlFilaPeriodo(tipo, hoyISO, p.primerGasto);
+  if (p.cuantos === 0) return `${fila}${_htmlSinGastos(p, hoyISO)}`;
 
-  const grafica = p.tipo === 'dia' ? _graficaDia(p, m)
-    : p.tipo === 'semana' ? _graficaSemana(p, hoyISO, m)
-      : p.tipo === 'anio' ? _graficaAnio(p)
-        : _graficaMes(p, hoyISO, m);
-  const cuantos = p.tipo === 'dia' ? `<span class="ana-hero__cuantos">en ${p.cuantos} ${p.cuantos === 1 ? 'gasto' : 'gastos'}</span>` : '';
+  const primero = (p.tipo === 'mes' || p.tipo === 'semana') && p.primerGasto >= p.desde;
+  const grafica = primero ? _htmlPrimerPeriodo(p)
+    : p.tipo === 'dia' ? _graficaDia(p, m)
+      : p.tipo === 'semana' ? _graficaSemana(p, hoyISO, m)
+        : p.tipo === 'anio' ? _graficaAnio(p, hoyISO, m)
+          : _graficaMes(p, hoyISO, m);
   const hero = `
     <section class="hero-analisis ana-hero" aria-labelledby="ana-hero-rotulo">
       <p class="ana-hero__rotulo" id="ana-hero-rotulo">${_esc(_rotuloTotal(p, hoyISO))}</p>
-      <p class="ana-hero__total"><span class="ana-hero__monto">${oculto ? SALDO_MASCARA : f(p.total)}</span>${cuantos}</p>
-      ${_htmlPastilla(comparacionPeriodo(p, hoyISO, m))}
+      <p class="ana-hero__total"><span class="ana-hero__monto">${oculto ? SALDO_MASCARA : f(p.total)}</span></p>
+      ${primero ? '' : _htmlPastilla(comparacionPeriodo(p, hoyISO, m))}
       ${grafica}
     </section>`;
   const enQue = p.tipo === 'dia' ? _htmlGastosDelDia(p, hoyISO, m) : _htmlEnQueGastas(p, hoyISO, m);
-  return `${_htmlPeriodos(tipo)}${hero}${enQue}${_htmlEncontro(p, hoyISO, m)}`;
+  return `${fila}${hero}${enQue}${_htmlEncontro(p, hoyISO, m)}`;
 }
 
 // ── LO QUE FINKO ENCONTRÓ (ADR 176 D6 y D7) ──────────────────────
@@ -1040,7 +1321,7 @@ function _htmlComoCambio(c, hoyISO, m) {
     }
   }
   const items = c.meses.map(x => ({
-    total: x.total, futuro: false, actual: x === ultimo, rotularActual: true,
+    total: x.total, futuro: false, actual: x === ultimo,
     lb: `${_MESES_CORTOS[x.mes - 1].charAt(0).toUpperCase()}${_MESES_CORTOS[x.mes - 1].slice(1)}`,
   }));
   const desde = _MESES[c.meses[0].mes - 1];
@@ -1050,7 +1331,7 @@ function _htmlComoCambio(c, hoyISO, m) {
       <h2 class="ana-titulo" id="ana-cambio-titulo">Cómo ha cambiado</h2>
       ${frase ? `<p class="ana-frase">${frase}</p>` : ''}
       <div class="ana-tarjeta ana-tarjeta__cuerpo ana-cambio">
-        ${_barras({ clase: 'ana-barras--cambio', items, promedio: c.promedioMeses })}
+        ${_barras({ clase: 'ana-barras--cambio', items, promedio: c.promedioMeses, valores: 'todos' })}
         ${c.promedioMeses > 0 ? `<p class="ana-ritmo__leyenda"><span class="ana-ritmo__clave ana-ritmo__clave--previo"></span>Tu promedio de ${c.mesesPromedio === 5 ? `${desde} a ${hasta}` : `los ${c.mesesPromedio} meses anteriores`}: ${m(c.promedioMeses)}</p>` : ''}
       </div>
     </section>`;
@@ -1079,7 +1360,14 @@ function _htmlCategoria(hoyISO) {
   const m = (n) => (oculto ? SALDO_MASCARA_CUENTA : f(n));
   const { tipo, ancla } = periodoAnalisis(hoyISO);
   const c = datosCategoria(S.gastos, _categoria, tipo, ancla, hoyISO, _nombreSub);
-  const volver = `<button type="button" class="ana-volver" data-action="analisis-categoria" data-categoria=""><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>Análisis</button>`;
+  // "‹ Análisis" y el periodo en la misma fila (ADR 211 D6): las flechas
+  // siguen recorriendo el periodo de la categoría.
+  const volver = `
+    <div class="ana-cat-fila">
+      <button type="button" class="ana-volver" data-action="analisis-categoria" data-categoria=""><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>Análisis</button>
+      <div class="ana-pastilla-periodo" role="group" aria-label="Periodo de tus gastos">${htmlPastillaPeriodo(hoyISO, primerGastoDe(S.gastos))}
+      </div>
+    </div>`;
   const teja = tejaCategoria(iconoDeCategoriaGasto(c.categoria, S.categoriasPersonalizadas) || 'c-otros', 'gastos');
   const cabeza = `
     <section class="ana-cat" aria-labelledby="ana-cat-titulo">
