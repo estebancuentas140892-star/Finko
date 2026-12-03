@@ -278,3 +278,89 @@ test.describe('MCD.1c - agregar una cuenta en papel (ADR 210 D3 a D5)', () => {
     await expect(page.locator('.fk-toast')).toContainText('Tu dinero en cuentas sube a $3.175.000');
   });
 });
+
+test.describe('MCD.1d - la cuota de manejo y los datos para recibir en el papel (ADR 210 D3)', () => {
+  test.use({ viewport: { width: 393, height: 873 }, hasTouch: true });
+
+  const teclear = async (zona, cifra) => { for (const t of cifra) await zona.locator(`[data-tecla="${t}"]`).first().click(); };
+  const hastaElPapel = async (page) => {
+    await sembrar(page, ESTADO());
+    await page.goto('/#tesoreria');
+    await page.locator('#sec-tesoreria > .section__header > .btn-primary').click({ timeout: 10_000 });
+    const hoja = page.locator('#modal-agregar-cuenta[data-open]');
+    await hoja.locator('[data-tipo="ahorros"]').click();
+    await hoja.locator('[data-banco="Banco de Bogotá"]').click();
+    const form = page.locator('#modal-cuenta[data-open] #form-cuenta');
+    await teclear(form.locator('[data-pregunta-on]'), ['9', '0', '0', '000']);
+    await form.locator('[data-preguntas-seguir]:visible').click();
+    await form.locator('#form-group-4x1000 .cuenta-op', { hasText: 'Paga 4x1000 en cada retiro' }).click();
+    await expect(form.locator('.papel__mas')).toHaveText(['Cuota de manejo', 'Datos para que te consignen']);
+    return form;
+  };
+
+  test('la cuota en dos preguntas, la llave por tipo, y se guardan con el gasto fijo de la cuota', async ({ page }) => {
+    const form = await hastaElPapel(page);
+    await form.locator('.papel__mas', { hasText: 'Cuota de manejo' }).click();
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cuánto te cobran de cuota de manejo?');
+    await teclear(form.locator('[data-pregunta-on]'), ['1', '8', '000']);
+    await expect(form.locator('#cuenta-papel-cuota .papel__v-fila')).toHaveText('$18.000');
+    await form.locator('[data-preguntas-seguir]:visible').click();
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Qué día te la cobran?');
+    await form.locator('[data-pregunta-on] [data-dia="5"]').first().click();
+    await expect(form.locator('#cuenta-papel-cuota .papel__v-fila')).toHaveText('$18.000 el día 5');
+    // Ya no se ofrece: tiene su renglón.
+    await expect(form.locator('.papel__mas')).toHaveText(['Datos para que te consignen']);
+
+    await form.locator('.papel__mas', { hasText: 'Datos para que te consignen' }).click();
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Qué llave de Bre‑B compartes?');
+    await form.locator('[data-pregunta-on] .chip-fecha', { hasText: 'Correo' }).click();
+    // Elegir el tipo no cierra la pregunta.
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Qué llave de Bre‑B compartes?');
+    await form.locator('[data-pregunta-on] [name="llaveValor"]').fill('ana@correo.com');
+    await expect(form.locator('#cuenta-papel-llaves .papel__k-chico')).toHaveText('Tu llave de correo');
+    await form.locator('[data-pregunta-on] [data-action="cuenta-numero-mostrar"]').click();
+    await form.locator('[name="numeroCuenta"]').fill('0123456789');
+    await form.locator('[data-preguntas-seguir]:visible').click();
+    await expect(form.locator('#cuenta-papel-llaves .papel__v-fila')).toHaveText('Correo ana@correo.com · N.° de cuenta 0123456789');
+    await expect(form.locator('.papel__mas')).toHaveCount(0);
+    await form.locator('button[type="submit"]:visible').click();
+
+    await expect(page.locator('#modal-cuenta[data-open]')).toHaveCount(0);
+    const st = await page.evaluate(async () => {
+      const { S } = await import('/modules/core/state.js');
+      const c = S.cuentas.find(x => x.banco === 'Banco de Bogotá');
+      return { cuota: c.cuotaManejo, dt: c.datosTransferencia, fijo: S.compromisos.filter(k => k.esCuotaManejo && k.cuentaId === c.id).map(k => [k.monto, k.diaPago]) };
+    });
+    expect(st.cuota).toEqual({ monto: 18_000, diaCobro: 5 });
+    expect(st.dt).toMatchObject({ numeroCuenta: '0123456789', llaves: [{ tipo: 'Correo', valor: 'ana@correo.com' }] });
+    expect(st.fijo).toEqual([[18_000, 5]]);
+  });
+
+  test('"Quitar la cuota" la saca y vuelve a "Agrega si quieres"', async ({ page }) => {
+    const form = await hastaElPapel(page);
+    await form.locator('.papel__mas', { hasText: 'Cuota de manejo' }).click();
+    await form.locator('[data-preguntas-saltar]:visible').click();
+    await expect(form.locator('#cuenta-papel-cuota')).toBeHidden();
+    await expect(form.locator('[data-papel-falta-linea]')).toBeHidden();
+    await expect(form.locator('.papel__mas')).toHaveText(['Cuota de manejo', 'Datos para que te consignen']);
+    await expect(form.locator('#cuenta-cuota-toggle')).not.toBeChecked();
+  });
+
+  test('desde la ficha, el renglón de la cuota abre su pregunta con el valor y "Número de cuenta" la de recibir', async ({ page }) => {
+    const e = ESTADO();
+    e.cuentas[0] = { ...e.cuentas[0], cuotaManejo: { monto: 18_000, diaCobro: 5 }, datosTransferencia: { llaves: [{ tipo: 'Celular', valor: '3001234567' }] } };
+    await sembrar(page, e);
+    await page.goto('/#tesoreria');
+    await page.locator('.cuenta-card[data-id="c1"] .list-item__detalle').click({ timeout: 10_000 });
+    await page.locator('#modal-detalle-fila[data-open] [data-paso="Cuota de manejo"]').click();
+    const form = page.locator('#modal-cuenta[data-open] #form-cuenta');
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cuánto te cobran de cuota de manejo?');
+    await expect(form.locator('[name="cuotaManejoMonto"]')).toHaveValue('18.000');
+    await page.locator('#modal-cuenta [data-action="modal-close"]').first().click();
+
+    await page.locator('.cuenta-card[data-id="c1"] .list-item__detalle').click();
+    await page.locator('#modal-detalle-fila[data-open] .papel__mas', { hasText: 'Número de cuenta' }).click();
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Qué llave de Bre‑B compartes?');
+    await expect(form.locator('[data-pregunta-on] [name="llaveValor"]').first()).toHaveValue('3001234567');
+  });
+});

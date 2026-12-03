@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-02. Última tarea cerrada: MCD.1c, agregar una cuenta en papel.
+> Revisado: 2026-12-02. Última tarea cerrada: MCD.1d, la cuota y los datos para recibir en el papel.
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 6638/6638, 2 saltadas por la fecha (2026-12-02, MCD.1c) |
-| Tests E2E | 694/694, 3 saltadas por la fecha (2026-12-02, MCD.1c, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 6639/6639, 2 saltadas por la fecha (2026-12-02, MCD.1d) |
+| Tests E2E | 697/697, 3 saltadas por la fecha (2026-12-02, MCD.1d, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15; la primera corrida en frío da 91) |
 | Cobertura lógica | 99,6 % líneas |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**MCD.1d - la cuota y los datos para recibir en el papel, 2026-12-02**
+La cuota en dos preguntas (cuánto y qué día) y la llave por tipo, desde "Agrega si quieres" ([ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D3). SW v884.
 
 **MCD.1c - agregar una cuenta en papel, 2026-12-02**
 Cada tipo pregunta solo lo suyo; el efectivo guarda de un toque; "Guardaste" con "Ver" y la fila "Nueva" ([ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D3 a D5). SW v883.
@@ -37,14 +40,11 @@ La cabecera con su frase y el "+", el total con bancos y efectivo, "+ Agregar cu
 **GAS.20g - las fichas del gasto y de la deuda en papel, 2026-12-01**
 Cada renglón se toca para cambiarlo; abajo, "Repetir este gasto" o "Abonar $410.000", y la papelera junto a la ✕ ([ADR 209](DECISIONS/209-un-papel-para-cada-operacion.md) D13). SW v880.
 
-**GAS.20e - el nuevo gasto en papel y teclado, 2026-12-01**
-El papel crece con lo respondido y cada renglón se toca para cambiarlo; si la cuenta no alcanza, se completa con otra ([ADR 209](DECISIONS/209-un-papel-para-cada-operacion.md) D6). SW v879.
-
 ---
 
 ## 3. Qué sigue
 
-- **Mis cuentas y Me deben en papel** ([ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md), MCD.1): MCD.1a a 1c cerradas; siguen lo opcional del alta (1d), la tarjeta (1e) y Me deben con su vale (1f a 1i).
+- **Mis cuentas y Me deben en papel** ([ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md), MCD.1): MCD.1a a 1d cerradas; siguen la tarjeta (1e) y Me deben con su vale (1f a 1i).
 - **Cada dato en su sitio** ([ADR 202](DECISIONS/202-cada-dato-en-su-sitio.md), [203](DECISIONS/203-lo-esencial-en-la-fila-el-resto-en-la-factura.md)): SIT.1 y SIT.2 aplicadas enteras; Movimientos ya usa la fila de Día a día en el teléfono ([ADR 204](DECISIONS/204-movimientos-con-la-fila-de-dia-a-dia.md)).
 - **Movimientos, Gastos y teléfonos** ([ADR 200](DECISIONS/200-movimientos-buscar-y-filtrar.md), [199](DECISIONS/199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md), [198](DECISIONS/198-gastos-accesibles.md)): lienzos aplicados. Falta TalkBack, `text-scale` en el Redmi al 115 % y la isla de un iPhone instalado.
 - **Gastos en el teléfono** ([ADR 182](DECISIONS/182-gastos-cada-cosa-con-su-forma-y-su-color.md)): GAS.8a a 8h cerradas; faltan las poses de Tino que entrega Esteban ([`board/gastos.md`](board/gastos.md)).

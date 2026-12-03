@@ -707,6 +707,8 @@ function _htmlPapelCuenta() {
         <button type="button" class="papel__l papel__cifra" id="cuenta-papel-saldo" data-preguntas-ir="saldo" data-papel-de="saldo" data-papel-falta="cuánto tienes" data-papel-cifra></button>
         ${corte('guiones')}
         <button type="button" class="papel__l papel__fila" id="cuenta-papel-gmf" data-preguntas-ir="gmf" data-papel-de="gmf" data-papel-falta="si es tu cuenta marcada del 4x1000"></button>
+        <button type="button" class="papel__l papel__fila" id="cuenta-papel-cuota" data-preguntas-ir="cuota" data-papel-de="cuota cuotaDia"></button>
+        <button type="button" class="papel__l papel__fila" id="cuenta-papel-llaves" data-preguntas-ir="llaves" data-papel-de="llaves"></button>
         <div class="papel__extra" data-papel-extra></div>
         </div>
       </div>`;
@@ -808,7 +810,12 @@ export function renderFormCuenta() {
         <p class="form-hint" id="cuenta-4x1000-hint">Casi siempre es la de nómina y solo puede haber una: no paga 4x1000 hasta ${f(TOPE_GMF_MARCADA)} al mes. Las demás pagan en cada retiro.</p>
       </div>
 
-      <div data-opcional="Cuota de manejo">
+      <!-- MCD.1d (ADR 210 D3): en el papel, "Agrega si quieres" abre la cuota
+           en dos preguntas (cuánto, con el teclado de Finko, y qué día) y los
+           datos para recibir en la suya; tocarlo prende su interruptor. En
+           escritorio, el interruptor y sus campos de siempre. -->
+      <div data-opcional="Cuota de manejo" data-opcional-abre="cuota cuotaDia" id="cuenta-cuota-opcional">
+      <span hidden data-resumen-valor></span>
       <div class="form-group form-group--checkbox">
         <label class="checkbox-row">
           <input type="checkbox"
@@ -821,9 +828,12 @@ export function renderFormCuenta() {
           ¿Seguro que esta cuenta no cobra cuota de manejo, seguros u otros costos periódicos?
         </p>
       </div>
+      </div>
 
       <fieldset id="cuenta-cuota-fieldset" class="cuota-fieldset" hidden>
-        <div class="form-group">
+        <div class="form-group" data-pregunta="¿Cuánto te cobran de cuota de manejo?" data-pregunta-id="cuota" data-resumen="Cuota de manejo"
+             data-ayuda="Lo que el banco te descuenta cada mes por tener la cuenta." data-falta="Escribe cuánto te cobran de cuota de manejo."
+             data-saltar="Quitar la cuota" data-saltar-quita="#cuenta-cuota-toggle" hidden>
           <label for="cuenta-cuota-monto" class="label">
             Monto de la cuota
           </label>
@@ -831,24 +841,25 @@ export function renderFormCuenta() {
                  name="cuotaManejoMonto"
                  class="input"
                  type="text" inputmode="numeric" data-miles autocomplete="off"
-                 placeholder="Ej. 15000" />
+                 placeholder="Ej. 15000" required />
         </div>
-        <div class="form-group">
+        <div class="form-group" data-pregunta="¿Qué día te la cobran?" data-pregunta-id="cuotaDia" data-control="dia" data-resumen=""
+             data-ayuda="Queda en tus gastos fijos y en el Calendario." data-falta="Elige el día en que te la cobran." hidden>
           <label for="cuenta-cuota-dia" class="label">Día de cobro</label>
           <input id="cuenta-cuota-dia"
                  name="cuotaManejoDia"
                  class="input"
                  type="number"
                  min="1" max="31" step="1"
-                 placeholder="Ej. 15" />
+                 placeholder="Ej. 15" required />
         </div>
-        <p class="form-hint form-hint--muted">
+        <p class="form-hint form-hint--muted cuota-fieldset__nota">
           Finko crea un gasto fijo mensual con este monto y día. Lo verás en Por pagar y en tu Calendario.
         </p>
       </fieldset>
-      </div>
 
-      <div data-opcional="Datos para que te consignen">
+      <div data-opcional="Datos para que te consignen" data-opcional-abre="llaves" id="cuenta-transferencia-opcional">
+      <span hidden data-resumen-valor></span>
       <div class="form-group form-group--checkbox" id="form-group-transferencia">
         <label class="checkbox-row">
           <input type="checkbox"
@@ -858,9 +869,27 @@ export function renderFormCuenta() {
           <span>Guardar los datos que compartes cuando alguien te va a consignar</span>
         </label>
       </div>
+      </div>
 
       <fieldset id="cuenta-transferencia-fieldset" class="cuota-fieldset" hidden>
-        <div class="form-group">
+        <div class="cuenta-recibir" data-pregunta="¿Qué llave de Bre‑B compartes?" data-pregunta-id="llaves" data-resumen="Para recibir" data-no-avanza
+             data-ayuda="Finko solo la guarda para que la copies rápido. No hace transferencias ni pide claves."
+             data-saltar="Quitar estos datos" data-saltar-quita="#cuenta-transferencia-toggle" hidden>
+        <span hidden data-resumen-valor id="cuenta-recibir-resumen"></span>
+        <div class="form-group llaves" id="cuenta-llaves" data-no-avanza>
+          <span class="label" id="cuenta-llaves-label">Tus llaves de Bre-B <span class="form-optional">Opcional</span></span>
+          <div class="llaves__lista" data-llaves-lista>${htmlFilaLlave()}
+          </div>
+          <div class="cuenta-recibir__mas">
+            <button type="button" class="btn btn-ghost llaves__agregar" data-action="cuenta-llave-agregar" data-max="${MAX_LLAVES_CUENTA}">
+              <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span class="llaves__agregar-esc">Agregar otra llave</span><span class="llaves__agregar-tel">Otra llave</span>
+            </button>
+            <button type="button" class="btn btn-ghost cuenta-recibir__numero-mas" data-action="cuenta-numero-mostrar">
+              <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>N.° de cuenta
+            </button>
+          </div>
+        </div>
+        <div class="form-group cuenta-recibir__numero" id="cuenta-numero-grupo">
           <label for="cuenta-numero" class="label">
             Número de cuenta <span class="form-optional">Opcional</span>
           </label>
@@ -871,17 +900,10 @@ export function renderFormCuenta() {
                  autocomplete="off"
                  placeholder="Ej. 1234567890" />
         </div>
-        <div class="form-group llaves" id="cuenta-llaves" data-no-avanza>
-          <span class="label" id="cuenta-llaves-label">Tus llaves de Bre-B <span class="form-optional">Opcional</span></span>
-          <div class="llaves__lista" data-llaves-lista>${htmlFilaLlave()}
-          </div>
-          <button type="button" class="btn btn-ghost llaves__agregar" data-action="cuenta-llave-agregar" data-max="${MAX_LLAVES_CUENTA}">
-            <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Agregar otra llave
-          </button>
-        </div>
-        <p class="form-hint form-hint--muted">
+        <p class="form-hint form-hint--muted cuota-fieldset__nota">
           Finko solo guarda estos datos como referencia para que los consultes rápido. No ejecuta transferencias ni pide contraseñas o claves.
         </p>
+        </div>
       </fieldset>
       </div>
 

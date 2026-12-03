@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(cuentas): MCD.1d, la cuota de manejo y los datos para recibir en el papel · 2026-12-02
+
+[ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D3. Ficha: [`contexto/mis-cuentas.md`](contexto/mis-cuentas.md). SW v884.
+
+- **"Cuota de manejo" pregunta cuánto y qué día** (teclado de Finko y la rejilla de días) y queda en su renglón: "$18.000 el día 5". "Quitar la cuota" la saca.
+- **"Datos para que te consignen" pregunta la llave por tipo** en pastillas, con "+ Otra llave" y "+ N.° de cuenta"; el renglón dice "Tu llave de correo" o, con varios, cada uno.
+- **El motor gana dos atributos**: `data-opcional-abre` (la ficha de un opcional prende su interruptor y recorre sus preguntas) y `data-saltar-quita` (saltar apaga ese interruptor). Desde la ficha, el renglón de la cuota y "Número de cuenta" abren su pregunta (`abrirEnPaso`).
+- Escritorio no cambia: el interruptor y los campos de siempre (`smoke`, `llaves`).
+- Pruebas: E2E de la cuota y la llave de punta a punta (con el gasto fijo de la cuota), "Quitar la cuota" y la ficha (`mis-cuentas-papel.test.js`); unitaria de las preguntas ocultas y sus renglones. Unitarias 6639/6639 (2 saltadas por la fecha), E2E 697/697 (3 saltadas) con `--workers=2`.
+
 ### feat(cuentas): MCD.1c, agregar una cuenta en papel · 2026-12-02
 
 [ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D3 a D5. Ficha: [`contexto/mis-cuentas.md`](contexto/mis-cuentas.md). SW v883.

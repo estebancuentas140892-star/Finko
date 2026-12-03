@@ -4653,3 +4653,52 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
    solo se ve con el teclado del teléfono, como el monto de la deuda. */
 .papel-teclado [data-pregunta-id="saldo"] > :is(label[for="cuenta-saldo"], #cuenta-saldo) { display: none; }
 .papel-teclado [data-pregunta-id="saldo"][data-pregunta-on]:has(.kp-oculto) > #cuenta-saldo { display: block; }
+
+/* ════════════════════════════════════════════════════════════
+   MCD.1d (ADR 210 D3): LO OPCIONAL DE LA CUENTA EN EL PAPEL
+   ════════════════════════════════════════════════════════════ */
+/* Fuera del papel, "Agregar otra llave" y sin el botón del número. */
+.cuenta-recibir__mas .cuenta-recibir__numero-mas,
+.llaves__agregar .llaves__agregar-tel { display: none; }
+/* En el papel, las preguntas de la cuota y de los datos para recibir van
+   sueltas: sin el recuadro del fieldset ni su nota (la ayuda la dice). */
+.form-papel .cuota-fieldset { margin: 0; padding: 0; border: 0; background: none; min-width: 0; }
+.form-papel .cuota-fieldset > [data-pregunta]:not([data-pregunta-on]),
+.form-papel .cuota-fieldset__nota,
+.form-papel #cuenta-llaves-label { display: none; }
+.form-papel .cuenta-recibir[data-pregunta-on] { display: flex; flex-direction: column; gap: 12px; }
+.form-papel .cuenta-recibir .llaves { display: flex; flex-direction: column; gap: 12px; margin: 0; }
+/* Los tipos de llave en pastillas; la elegida, en azul. */
+.form-papel .llave-fila__tipos { display: flex; flex-wrap: wrap; gap: 8px; }
+.form-papel .llave-fila__tipos .chip-fecha {
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--fk-border-subtle);
+  border-radius: 999px;
+  background: var(--fk-tecla-bg);
+  font-size: 0.9375rem;
+  font-weight: var(--fk-font-semibold);
+  color: var(--fk-text-primary);
+}
+.form-papel .llave-fila__tipos .chip-fecha:has(:checked) { border-color: var(--fk-papel-azul); background: var(--fk-papel-azul); color: #fff; }
+/* "+ Otra llave" y "+ N.° de cuenta", en par. */
+.form-papel .cuenta-recibir__mas { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 8px; }
+.form-papel .cuenta-recibir__mas .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  border: 1px solid var(--fk-border-subtle);
+  border-radius: 16px;
+  background: var(--fk-tecla-bg);
+  color: var(--fk-text-primary);
+  font-weight: var(--fk-font-semibold);
+}
+.form-papel .cuenta-recibir__mas .btn[hidden] { display: none; }
+.form-papel .llaves__agregar .llaves__agregar-esc { display: none; }
+.form-papel .llaves__agregar .llaves__agregar-tel { display: inline; }
+/* El número de cuenta, solo si se pide o ya tiene. */
+.form-papel .cuenta-recibir__numero:not(.cuenta-recibir__numero--on):not(:has(input:not(:placeholder-shown))) { display: none; }
+.form-papel .cuenta-recibir:has(.cuenta-recibir__numero--on, .cuenta-recibir__numero input:not(:placeholder-shown)) .cuenta-recibir__numero-mas { display: none; }

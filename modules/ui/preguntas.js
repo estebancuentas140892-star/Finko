@@ -116,6 +116,11 @@
  * - MCD.1c (ADR 210 D3): `data-seguir-guarda="Guardar efectivo"` en la
  *   última pregunta pone ese texto en su botón y guarda al confirmarla, sin
  *   pasar por el papel completo (el efectivo tiene una sola pregunta).
+ * - MCD.1d (ADR 210 D3): `data-opcional-abre="cuota cuotaDia"` en un
+ *   opcional: su ficha de "Agrega si quieres" prende el interruptor del
+ *   opcional (el dominio muestra esas preguntas) y las recorre en fila hasta
+ *   volver al papel. `data-saltar-quita="#interruptor"` en una pregunta: su
+ *   botón de saltar apaga ese interruptor y vuelve al papel.
  * - Si el papel no cabe sobre el control (un control alto, una pantalla
  *   baja), se recoge en una tira: la teja (`[data-papel-tira-teja]`), la
  *   cifra (`[data-papel-cifra]`, con `.papel__monto`) o lo primero respondido
@@ -948,6 +953,14 @@ export function montarPreguntas(form, overlay, { reabierta }) {
       c.checked = false;
       c.dispatchEvent(new Event('change', { bubbles: true }));
     }
+    // MCD.1d: "Quitar la cuota" apaga su interruptor; sus preguntas se van.
+    const quita = bloque.dataset.saltarQuita ? form.querySelector(bloque.dataset.saltarQuita) : null;
+    if (quita?.checked) {
+      quita.checked = false;
+      quita.dispatchEvent(new Event('change', { bubbles: true }));
+      marcarCambios(quita);
+      grupoPapel = null;
+    }
     ir(destinoDe(bloque));
   };
 
@@ -979,6 +992,21 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     const etapa = e.target.closest('[data-preguntas-paso]');
     if (etapa) { desdeResumen = false; ir(etapa.dataset.preguntasPaso); return; }
     const a = e.target.closest('[data-preguntas-ir]');
+    // MCD.1d: un opcional que abre sus propias preguntas.
+    const abre = a && papel ? todos().find(b => idDe(b) === a.dataset.preguntasIr)?.dataset.opcionalAbre : '';
+    if (abre) {
+      const ids = abre.split(/\s+/).filter(Boolean);
+      const sw = todos().find(b => idDe(b) === a.dataset.preguntasIr)?.querySelector('input[type="checkbox"]');
+      if (sw && !sw.checked) {
+        sw.checked = true;
+        sw.dispatchEvent(new Event('change', { bubbles: true }));
+        if (e.isTrusted) marcarCambios(sw);
+      }
+      desdeResumen = true;
+      grupoPapel = ids;
+      ir(ids[0]);
+      return;
+    }
     if (a) {
       desdeResumen = true;
       grupoPapel = a.dataset.papelDe ? a.dataset.papelDe.split(/\s+/) : null;
@@ -1074,7 +1102,10 @@ export function abrirEnPaso(form, paso) {
   if (!form || !paso) return;
   const bloque = form.querySelector(`[data-pregunta-id="${CSS.escape(paso)}"]`)
     ?? form.querySelector(`[data-opcional="${CSS.escape(paso)}"]`);
-  const pid = bloque?.dataset.preguntaId;
+  // MCD.1d: un opcional que abre sus preguntas y ya está puesto (oculto en
+  // "Agrega si quieres") va a la primera, por su renglón.
+  const abre = bloque?.hidden ? bloque.dataset.opcionalAbre?.split(/\s+/).filter(Boolean)[0] : '';
+  const pid = abre || bloque?.dataset.preguntaId;
   if (!pid) return;
   const fila = form.querySelector(`[data-preguntas-ir="${CSS.escape(pid)}"]`);
   if (fila) fila.click();

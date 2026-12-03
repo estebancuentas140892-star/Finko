@@ -261,6 +261,7 @@ describe('MCD.1c: agregar en papel y la cuenta recién guardada (ADR 210 D3 a D5
     const hoja = form.querySelector('[data-papel-hoja]');
     expect([...hoja.querySelectorAll('[data-papel-de]')].map(r => r.id)).toEqual([
       'cuenta-papel-banco', 'cuenta-papel-tipo', 'cuenta-papel-saldo', 'cuenta-papel-gmf',
+      'cuenta-papel-cuota', 'cuenta-papel-llaves',
     ]);
     expect(form.querySelector('[data-pregunta-id="gmf"]').dataset.pregunta).toBe('¿Es tu cuenta marcada del 4x1000?');
   });
@@ -280,5 +281,19 @@ describe('MCD.1c: agregar en papel y la cuenta recién guardada (ADR 210 D3 a D5
     renderListaCuentas();
     expect(document.querySelector('#lista-tesoreria .cuenta-card').dataset.id).toBe('c1');
     expect(document.querySelector('.cuenta-card--nueva')).toBeNull();
+  });
+});
+
+describe('MCD.1d: lo opcional de la cuenta en el papel (ADR 210 D3)', () => {
+  it('la cuota y los datos para recibir son preguntas ocultas que abre su opcional', () => {
+    document.body.innerHTML = renderFormCuenta();
+    expect(document.getElementById('cuenta-cuota-opcional').dataset.opcionalAbre).toBe('cuota cuotaDia');
+    expect(document.getElementById('cuenta-transferencia-opcional').dataset.opcionalAbre).toBe('llaves');
+    for (const id of ['cuota', 'cuotaDia', 'llaves']) expect(document.querySelector(`[data-pregunta-id="${id}"]`).hidden).toBe(true);
+    expect(document.querySelector('[data-pregunta-id="cuota"]').dataset.saltarQuita).toBe('#cuenta-cuota-toggle');
+    expect(document.querySelector('[data-pregunta-id="llaves"]').dataset.saltarQuita).toBe('#cuenta-transferencia-toggle');
+    // El papel tiene sus renglones.
+    expect(document.querySelector('#cuenta-papel-cuota').dataset.papelDe).toBe('cuota cuotaDia');
+    expect(document.querySelector('#cuenta-papel-llaves').dataset.papelDe).toBe('llaves');
   });
 });

@@ -73,6 +73,7 @@ function _abrirFormNuevaCuenta({ antesDeAbrir } = {}) {
     form.dataset.preguntas = 'Nueva cuenta';
     form.dataset.preguntasInicio = '';
     _pintarLlaves(form, []);
+    form.querySelector('#cuenta-numero-grupo')?.classList.remove('cuenta-recibir__numero--on');
   }
   // resetModal desmarca checkboxes pero no dispara `change`, así que
   // sincronizamos manualmente el estado de los campos según la clase del banco
@@ -571,6 +572,7 @@ function _editarCuenta(el) {
   const tieneTransf   = !!dt;
   if (transfToggle)  transfToggle.checked = tieneTransf;
   if (numeroCuenta)   numeroCuenta.value  = dt?.numeroCuenta ?? '';
+  form.querySelector('#cuenta-numero-grupo')?.classList.remove('cuenta-recibir__numero--on');
   // MC.19: las llaves guardadas, cada una en su fila.
   _pintarLlaves(form, dt?.llaves ?? []);
   _toggleTransferenciaFieldset();
@@ -717,6 +719,11 @@ function _toggleCuotaFieldset() {
   if (!cb || !set) return;
   set.hidden = !cb.checked;
   if (hint) hint.hidden = cb.checked;
+  // MCD.1d (ADR 210 D3): sus dos preguntas del papel se preguntan solo con
+  // la cuota puesta; entonces sale de "Agrega si quieres" y tiene su renglón.
+  for (const b of set.querySelectorAll('[data-pregunta]')) b.hidden = !cb.checked;
+  const opcional = document.getElementById('cuenta-cuota-opcional');
+  if (opcional) opcional.hidden = cb.checked && _enTelefono();
 }
 
 /** MC.14: muestra u oculta el bloque de datos de transferencia según el checkbox. */
@@ -725,6 +732,31 @@ function _toggleTransferenciaFieldset() {
   const set = document.getElementById('cuenta-transferencia-fieldset');
   if (!cb || !set) return;
   set.hidden = !cb.checked;
+  // MCD.1d: su pregunta del papel; "Agrega si quieres" la ofrece mientras
+  // no tenga ningún dato escrito.
+  for (const b of set.querySelectorAll('[data-pregunta]')) b.hidden = !cb.checked;
+  const opcional = document.getElementById('cuenta-transferencia-opcional');
+  if (opcional) opcional.hidden = cb.checked && _enTelefono() && _datosRecibirDelForm(set).length > 0;
+}
+
+/** ¿El teléfono? Ahí el formulario de la cuenta es papel (`ui/preguntas.js`). */
+const _enTelefono = () => window.matchMedia?.('(max-width: 1023.98px)').matches === true;
+
+/**
+ * MCD.1d: los datos para recibir escritos en el formulario, en orden: las
+ * llaves con valor y el número de cuenta.
+ * @param {ParentNode} raiz
+ * @returns {Array<{tipo: string, valor: string}>}
+ */
+function _datosRecibirDelForm(raiz) {
+  const datos = [];
+  for (const fila of raiz.querySelectorAll('[data-llave-fila]')) {
+    const valor = fila.querySelector('[name="llaveValor"]')?.value.trim();
+    if (valor) datos.push({ tipo: fila.querySelector('input[type="radio"]:checked')?.value || 'Otro', valor });
+  }
+  const numero = raiz.querySelector('[name="numeroCuenta"]')?.value.trim();
+  if (numero) datos.push({ tipo: 'Número de cuenta', valor: numero });
+  return datos;
 }
 
 /**
@@ -792,6 +824,32 @@ function _pintarPapelCuenta() {
     if (form.querySelector('#form-group-4x1000')?.hidden) delete gmfEl.dataset.papelFalta;
     else gmfEl.dataset.papelFalta = 'si es tu cuenta marcada del 4x1000';
   }
+
+  // MCD.1d (ADR 210 D3 y D4): la cuota y los datos para recibir, con la
+  // cuota o los datos puestos; sin ellos, su renglón no falta.
+  _toggleCuotaFieldset();
+  _toggleTransferenciaFieldset();
+  const conCuota = form.querySelector('[data-cuota-toggle]')?.checked === true;
+  const cuota = desdeMiles(form.querySelector('[name="cuotaManejoMonto"]')?.value) ?? 0;
+  const diaCuota = Number(form.querySelector('[name="cuotaManejoDia"]')?.value) || 0;
+  const cuotaTxt = cuota > 0 ? `${f(cuota)}${diaCuota ? ` el día ${diaCuota}` : ''}` : '';
+  renglon('#cuenta-papel-cuota', conCuota
+    ? htmlFilaPapel({ icono: 'i-agenda', rotulo: 'Cuota de manejo', valor: cuotaTxt || 'Sin responder', chev: true })
+    : '', conCuota ? `Cuota de manejo: ${cuotaTxt || 'sin responder'}. Cambiar` : null);
+  const cuotaEl = form.querySelector('#cuenta-papel-cuota');
+  if (cuotaEl) {
+    if (conCuota) cuotaEl.dataset.papelFalta = 'la cuota de manejo';
+    else delete cuotaEl.dataset.papelFalta;
+  }
+  const recibir = _datosRecibirDelForm(form);
+  const recibirTxt = recibir.map(d => (recibir.length > 1 ? `${d.tipo === 'Número de cuenta' ? 'N.° de cuenta' : d.tipo} ${d.valor}` : d.valor)).join(' · ');
+  const recibirK = recibir.length === 1 ? nombreDatoRecibir(recibir[0].tipo).replace(/^tu /, 'Tu ') : 'Para recibir';
+  const resumenRecibir = form.querySelector('#cuenta-recibir-resumen');
+  if (resumenRecibir) resumenRecibir.textContent = recibirTxt;
+  renglon('#cuenta-papel-llaves', recibir.length
+    ? htmlFilaPapel({ icono: 'i-key', rotulo: recibirK, valor: recibirTxt, chev: true })
+    : '<span class="papel__ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg></span><span class="papel__barra" aria-hidden="true"></span><span class="papel__txt"><span class="papel__k-fila">Para recibir</span><span class="papel__puntos" aria-hidden="true"></span></span>',
+  recibir.length ? `${recibirK}: ${recibirTxt}. Cambiar` : 'Para recibir: sin datos');
 
   const bloqueSaldo = form.querySelector('[data-pregunta-id="saldo"]');
   if (bloqueSaldo) {
@@ -1142,6 +1200,7 @@ export function initAccionesCuentas() {
     if (!lista || lista.querySelectorAll('[data-llave-fila]').length >= MAX_LLAVES_CUENTA) return;
     lista.insertAdjacentHTML('beforeend', htmlFilaLlave());
     _sincronizarLlaves(form);
+    form.dispatchEvent(new Event('input', { bubbles: true }));
     lista.querySelector('[data-llave-fila]:last-child [name="llaveValor"]')?.focus();
   });
   registrarAccion('cuenta-llave-quitar', (el) => {
@@ -1149,6 +1208,14 @@ export function initAccionesCuentas() {
     el.closest('[data-llave-fila]')?.remove();
     if (form && !form.querySelector('[data-llave-fila]')) _pintarLlaves(form, []);
     else if (form) _sincronizarLlaves(form);
+    form?.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  // MCD.1d (ADR 210 D3): en el papel, el número de cuenta se pide con su botón.
+  registrarAccion('cuenta-numero-mostrar', (el) => {
+    const grupo = el.closest('form')?.querySelector('#cuenta-numero-grupo');
+    if (!grupo) return;
+    grupo.classList.add('cuenta-recibir__numero--on');
+    grupo.querySelector('input')?.focus();
   });
   registrarAccion('cuenta-llave-copiar', _copiarDatoCuenta);
   registrarAccion('cuenta-llave-ver', (el) => {
