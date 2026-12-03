@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { eventosDelMes, eventosIngresosDelMes, eventosMetasDelMes, totalEventosDelMes, totalDia, eventosDeHoy, eventosEnProximos, tiposPresentesEnMes, totalesDelMes, pendientesDePagoDelMes, debitosAutomaticosVencidos, debitosAutomaticosProximos, resolverDebitosContraCuentas, estadosDebitosAutomaticos, pendientesDeCreditoDelMes, creditosAutomaticosVencidos } from '../../modules/dominio/agenda/logic.js';
 import { renderFormAutomaticos, renderAgenda, mostrarDia, abrirDia, soltarDia, navegarMes, resetearVistaAlMesActual, marcarEntradaSeccion, resumenMesVisible, diaSeleccionado } from '../../modules/dominio/agenda/view.js';
-import { htmlListasMes, fraseLoProximo } from '../../modules/dominio/agenda/listas.js';
+import { fraseLoProximo } from '../../modules/dominio/agenda/listas.js';
 import { S } from '../../modules/core/state.js';
 // Solo para el espejo de BUG-032: los tests sí cruzan dominios, el código no (ADN 10).
 import { cobrosQueAcreditaLaDistribucion } from '../../modules/dominio/tesoreria/logic.js';
@@ -3033,8 +3033,8 @@ describe('ADR 118 - el día del Calendario en su hoja', () => {
     expect(panel().querySelector('.cal-detail')).toBeNull();
     expect(hoja().querySelector('.cal-detail__title').id).toBe('cal-detail-titulo');
     expect(hoja().textContent).toContain('Arriendo');
-    // La celda del día queda marcada mientras la hoja está abierta.
-    expect(panel().querySelector('.cal-day[data-day="15"]').className).toContain('cal-day--selected');
+    // La celda del día queda marcada mientras la hoja está abierta (ADR 211).
+    expect(panel().querySelector('.cal-d[data-day="15"]').className).toContain('cal-d--abierto');
   });
 
   it('tocar el mismo día otra vez lo deja abierto (sin toggle)', () => {
@@ -3062,60 +3062,8 @@ describe('ADR 118 - el día del Calendario en su hoja', () => {
 });
 
 // ════════════════════════════════════════════════════════════════
-// ADR 134 D4 - lo del mes en listas, bajo el calendario del teléfono
+// ADR 134 D2 - la frase de lo próximo (la banda del teléfono, ADR 211 D2)
 // ════════════════════════════════════════════════════════════════
-
-describe('htmlListasMes() (ADR 134 D4)', () => {
-  const armar = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
-  const eventosDe = (lista) => {
-    const ev = {};
-    for (const c of lista) (ev[c.dia] ??= []).push(c);
-    return ev;
-  };
-
-  beforeEach(() => {
-    S.config = {};
-    S.gastos = [];
-    S.cuentas = [{ id: 'c1', nombre: 'Bancolombia' }];
-    S.ingresos = [{ id: 'i1', descripcion: 'Salario', monto: 4_200_000, frecuencia: 'Mensual', diaPago: 1, activo: true, cuentaId: 'c1' }];
-    S.compromisos = [
-      { id: 'f1', tipo: 'fijo', descripcion: 'Arriendo', monto: 1_350_000, frecuencia: 'Mensual', diaPago: 5, activo: true },
-      { id: 'f2', tipo: 'fijo', descripcion: 'Plan Claro', monto: 65_000, frecuencia: 'Mensual', diaPago: 13, activo: true },
-      { id: 'f3', tipo: 'fijo', descripcion: 'Colegio', monto: 682_016, frecuencia: 'Mensual', diaPago: 14, activo: true },
-      { id: 'd1', tipo: 'deuda-entidad', descripcion: 'Tarjeta', saldoTotal: 3_000_000, cuotaMensual: 385_000, frecuencia: 'Mensual', diaPago: 25, activo: true },
-    ];
-  });
-
-  it('separa lo vencido, lo que falta y lo que entró, cada uno con su suma', () => {
-    const eventos = eventosDe(S.compromisos.map(c => ({ ...c, dia: c.diaPago })));
-    const d = armar(htmlListasMes({ eventos, year: 2026, month: 10, hoyISO: '2026-11-13', idsVencidos: new Set(['f1']) }));
-    const titulos = [...d.querySelectorAll('.cal-lista__titulo')].map(e => e.textContent);
-    expect(titulos).toEqual(['Vencido', 'Lo que falta este mes', 'Lo que entró']);
-    const sumas = [...d.querySelectorAll('.cal-lista__suma')].map(e => e.textContent);
-    expect(sumas).toEqual(['$1.350.000', '$1.132.016', '+$4.200.000']);
-  });
-
-  it('cada fila dice el monto, cuándo y qué es, y abre su día', () => {
-    const eventos = eventosDe(S.compromisos.map(c => ({ ...c, dia: c.diaPago })));
-    const d = armar(htmlListasMes({ eventos, year: 2026, month: 10, hoyISO: '2026-11-13', idsVencidos: new Set(['f1']) }));
-    const datos = [...d.querySelectorAll('.cal-lista__dato')].map(e => e.textContent);
-    expect(datos[0]).toBe('$1.350.000 · Venció el 5 de nov · gasto fijo');
-    expect(datos[1]).toBe('$65.000 · Hoy · gasto fijo');
-    expect(datos[2]).toMatch(/^\$682\.016 · Mañana, sáb 14 · gasto fijo$/);
-    expect(datos[3]).toMatch(/^\$385\.000 · Mié 25 · cuota de deuda$/);
-    expect(datos[4]).toBe('+$4.200.000 · Dom 1 · llegó a Bancolombia');
-    const fila = d.querySelector('.cal-lista__fila');
-    expect(fila.dataset.action).toBe('agenda-mostrar-dia');
-    expect(fila.dataset.day).toBe('5');
-  });
-
-  it('lo ya pagado no aparece en lo que falta', () => {
-    S.gastos = [{ id: 'g1', compromisoId: 'f2', monto: 65_000, fecha: '2026-11-13', categoria: 'Otro' }];
-    const eventos = eventosDe(S.compromisos.map(c => ({ ...c, dia: c.diaPago })));
-    const d = armar(htmlListasMes({ eventos, year: 2026, month: 10, hoyISO: '2026-11-13', idsVencidos: new Set(['f1']) }));
-    expect(d.textContent).not.toContain('Plan Claro');
-  });
-});
 
 describe('fraseLoProximo() (ADR 134 D2)', () => {
   beforeEach(() => {
@@ -3132,6 +3080,11 @@ describe('fraseLoProximo() (ADR 134 D2)', () => {
   it('sin pagos por delante dice solo el ingreso', () => {
     expect(fraseLoProximo({ eventos: {}, year: 2026, month: 10, hoyISO: '2026-11-13' }))
       .toBe('Tu siguiente ingreso llega el 1 de dic.');
+  });
+
+  it('con `largo` dice el mes entero, como la banda del teléfono (ADR 211 D2)', () => {
+    expect(fraseLoProximo({ eventos: {}, year: 2026, month: 10, hoyISO: '2026-11-13', largo: true }))
+      .toBe('Tu siguiente ingreso llega el 1 de diciembre.');
   });
 });
 

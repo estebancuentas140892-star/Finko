@@ -20,7 +20,8 @@ import { SALDO_MASCARA, SALDO_MASCARA_CUENTA } from '../../infra/render.js';
 import { LABEL_TIPO, ICONO_TIPO, calcularAbonosDelMes, estadoPagoMes } from '../compromisos/logic.js';
 import { pagosPendientesDelMes, resumenObligaciones, tituloObligaciones } from '../../infra/estado-obligacion.js';
 import { eventosDelMes, eventosIngresosDelMes, eventosMetasDelMes, totalEventosDelMes, totalDia, tiposPresentesEnMes, flujoDelMes, pendientesDePagoDelMes } from './logic.js';
-import { htmlListasMes, fraseLoProximo } from './listas.js';
+import { fraseLoProximo } from './listas.js';
+import { htmlCalendarioTelefono, htmlTacoDia } from './telefono.js';
 import { montosOcultos } from '../../infra/privacidad.js';
 import { vencimientoCubierto } from '../../infra/vencimientos.js';
 
@@ -252,12 +253,17 @@ export function renderAgenda() {
   // compromiso desde otra sección, o el usuario seleccionó a propósito un
   // día vacío), `_renderDetalleDia` muestra un estado vacío explícito en
   // vez de cerrarse solo (CAL.3).
-  const detalleHtml = _diaSeleccionado !== null
+  const detalleHtml = enEscritorio && _diaSeleccionado !== null
     ? _renderDetalleDia(eventos[_diaSeleccionado] ?? [], _viewYear, _viewMonth, _diaSeleccionado)
     : '';
   // ADR 118: en el teléfono el detalle va en la hoja del día, no bajo el mes.
+  // ADR 211 D6: y la hoja es un taco (agenda/telefono.js).
   const hojaDia = document.getElementById('dia-calendario-body');
-  if (hojaDia) hojaDia.innerHTML = enEscritorio ? '' : detalleHtml;
+  if (hojaDia) {
+    hojaDia.innerHTML = !enEscritorio && _diaSeleccionado !== null
+      ? htmlTacoDia({ eventos, year: _viewYear, month: _viewMonth, dia: _diaSeleccionado, hoyISO: hoy() })
+      : '';
+  }
 
   // DIS.11 C1/V-3 (revisa AG.6): la leyenda pasa a pie de la tarjeta del
   // calendario (dentro de .cal-card, sin sticky) y el detalle del día queda
@@ -304,9 +310,17 @@ export function renderAgenda() {
   const hoyD = new Date();
   const esMesEnCurso = _viewYear === hoyD.getFullYear() && _viewMonth === hoyD.getMonth();
   const vencidosBanda = esMesEnCurso ? pagosPendientesDelMes(compromisos, gastosS, prefijoMes, hoy()) : [];
-  // GAS.12b (ADR 187 D2): el mapa, no solo los ids: la lista de lo vencido
-  // dice desde cuándo y cuánto suma, como el lote.
-  const idsVencidos   = new Map(vencidosBanda.map(p => [p.id, p]));
+  // ADR 211: el teléfono tiene su propia pantalla (agenda/telefono.js): la
+  // banda en el bosque, el mes con cuatro marcas y la agenda partida por tu
+  // próximo ingreso. Mismos mapas y el mismo lote; el día sigue en su hoja.
+  if (!enEscritorio) {
+    const sinNada = compromisos.length === 0 && ingresos.length === 0 && totalEventosDelMes(eventos) === 0;
+    el.innerHTML = htmlCalendarioTelefono({
+      eventos, year: _viewYear, month: _viewMonth, hoyISO: hoy(), diaSel: _diaSeleccionado,
+      vencidosPorDia, lote: vencidosBanda, pendientes, sinNada,
+    });
+    return;
+  }
 
   // DSK.2a (ADR 071 D1/D4): dos envoltorios nuevos, `display: contents` bajo
   // 1024px, así que móvil no cambia ni un nodo. Desde 1024px la banda funde
@@ -321,12 +335,9 @@ export function renderAgenda() {
         ${_renderGrid(_viewYear, _viewMonth, eventos, vencidosPorDia)}
         ${_renderLeyenda(eventos, { vencidos: Object.keys(vencidosPorDia).length > 0, esMesEnCurso })}
       </article>
-      ${enEscritorio ? detalleHtml : ''}
+      ${detalleHtml}
     </div>
-    ${emptyMesHtml}
-    ${!enEscritorio && esMesEnCurso && totalEventosDelMes(eventos) > 0
-      ? htmlListasMes({ eventos, year: _viewYear, month: _viewMonth, hoyISO: hoy(), idsVencidos })
-      : ''}`;
+    ${emptyMesHtml}`;
 }
 
 /** true si el mes visible es el de hoy. */

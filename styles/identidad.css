@@ -3245,48 +3245,6 @@ body:not(.light-theme) .cov__fill {
     color: var(--fk-danger-text);
   }
   #panel-agenda .cal-legend { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: var(--fk-space-2) var(--fk-space-4); }
-
-  /* D4: lo del mes, en listas bajo el calendario. */
-  .cal-listas { display: flex; flex-direction: column; gap: var(--fk-space-5); margin-top: var(--fk-space-5); }
-  .cal-lista__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--fk-space-3); padding: 0 var(--fk-space-1); }
-  .cal-lista__titulo { margin: 0; font-size: var(--fk-text-base); font-weight: var(--fk-font-bold); color: var(--fk-text-primary); }
-  .cal-lista__suma { margin: 0; font-weight: var(--fk-font-bold); font-variant-numeric: tabular-nums; color: var(--fk-text-primary); }
-  .cal-lista__head--danger :is(.cal-lista__titulo, .cal-lista__suma) { color: var(--fk-danger-text); }
-  .cal-lista__tarjeta {
-    display: flex;
-    flex-direction: column;
-    margin-top: var(--fk-space-2);
-    overflow: hidden;
-    border: 1px solid var(--fk-border-subtle);
-    border-radius: var(--fk-radius-xl);
-    background: var(--fk-bg-surface);
-  }
-  .cal-lista__fila {
-    display: flex;
-    align-items: center;
-    gap: var(--fk-space-3);
-    width: 100%;
-    min-height: 64px;
-    padding: var(--fk-space-3) var(--fk-space-4);
-    border: 0;
-    background: none;
-    font: inherit;
-    text-align: left;
-    color: inherit;
-    cursor: pointer;
-  }
-  .cal-lista__fila + .cal-lista__fila { border-top: 1px solid var(--fk-border-subtle); }
-  .cal-lista__fila:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: -2px; }
-  .cal-lista__teja { flex: none; }
-  .cal-lista__teja .cat-teja,
-  .cal-lista__teja .bank-avatar { width: 2.5rem; height: 2.5rem; }
-  .cal-lista__info { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
-  .cal-lista__nombre { font-weight: var(--fk-font-bold); color: var(--fk-text-primary); }
-  .cal-lista__dato { font-size: var(--fk-text-xs); line-height: var(--fk-leading-snug); color: var(--fk-text-secondary); font-variant-numeric: tabular-nums; }
-  .cal-lista__dato strong { color: var(--fk-text-primary); }
-  .cal-lista__cuando--danger { font-weight: var(--fk-font-semibold); color: var(--fk-danger-text); }
-  .cal-lista__cuando--warning { font-weight: var(--fk-font-semibold); color: var(--fk-warning-text); }
-  .cal-lista__dato .cal-lista__entra { color: var(--fk-success-text); }
 }
 
 /* D5 (tanda 2): la hoja de un día y el vacío de quien no tiene nada con
@@ -9904,4 +9862,739 @@ body:not(.light-theme) .cov__fill {
   .medeben-vacio__t { margin: 0; font-family: var(--fk-font-display); font-size: 1.3125rem; font-weight: var(--fk-font-extrabold); line-height: 1.25; color: var(--fk-text-primary); }
   .medeben-vacio__s { margin: 0 0 12px; font-size: 0.875rem; line-height: 1.45; color: var(--fk-text-secondary); }
   .medeben-vacio__boton { width: 100%; min-height: 52px; border-radius: var(--fk-radius-full); font-size: var(--fk-text-base); }
+}
+
+/* ════════════════════════════════════════════════════════════
+   EL CALENDARIO EN EL TELÉFONO (CYA.1, ADR 211)
+   La banda en el bosque, el mes con cuatro marcas y la agenda partida
+   por tu próximo ingreso. Lo pinta agenda/telefono.js; desde 1024px
+   sigue el calendario de escritorio (ADR 071).
+   ════════════════════════════════════════════════════════════ */
+@media (max-width: 1023px) {
+  /* D1: la cabecera dice para qué es; el ojo vive en la banda. */
+  #sec-agenda > .section__header .section__linea {
+    display: block;
+    grid-column: 2 / -1;
+    grid-row: 2;
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    color: var(--fk-text-secondary);
+  }
+  #sec-agenda > .section__header > .section__ojo { display: none; }
+
+  /* D2: lo que te queda del mes, en el bosque con anillos (como Gastos y
+     Mis cuentas), con Entra y Sale en dos pastillas y lo próximo. */
+  .cal-banda {
+    container-type: inline-size;
+    padding: 18px 20px 20px; /* sin token: el lienzo */
+    border-radius: 26px; /* sin token: el radio del lienzo */
+    background:
+      radial-gradient(circle at calc(100% - 45px) calc(100% - 25px),
+        transparent 47px, var(--fk-resumen-anillo) 47.5px,
+        var(--fk-resumen-anillo) 65px, transparent 65.5px,
+        transparent 89px, var(--fk-resumen-anillo) 89.5px,
+        var(--fk-resumen-anillo) 115px, transparent 115.5px),
+      var(--fk-resumen);
+    box-shadow: var(--fk-resumen-sombra);
+  }
+  .cal-banda__arriba { display: flex; align-items: flex-start; gap: var(--fk-space-2); }
+  .cal-banda .hero-agenda__label {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.3;
+    color: var(--fk-resumen-texto-2);
+  }
+  .cal-banda .hero-agenda__ojo {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: -10px -10px 0 0; /* el círculo de 44 sin empujar el rótulo */
+    padding: 0;
+    border: 0;
+    border-radius: var(--fk-radius-full);
+    background: none;
+    color: var(--fk-hero-texto);
+    cursor: pointer;
+  }
+  .cal-banda .hero-agenda__ojo .icon { width: 20px; height: 20px; }
+  .cal-banda .hero-agenda__valor {
+    margin: 2px 0 0;
+    font-family: var(--fk-font-display);
+    font-size: clamp(1.75rem, 12.5cqi, 2.5rem);
+    font-weight: var(--fk-font-extrabold);
+    line-height: 1.08;
+    font-variant-numeric: tabular-nums;
+    color: var(--fk-hero-texto);
+  }
+  .cal-banda__pie { display: flex; flex-wrap: wrap; gap: var(--fk-space-2); margin-top: 14px; }
+  .cal-banda__pill {
+    display: flex;
+    align-items: center;
+    gap: var(--fk-space-2);
+    min-width: 0;
+    margin: 0;
+    padding: 6px 14px 6px 6px; /* sin token: el lienzo */
+    border-radius: var(--fk-radius-full);
+    background: var(--fk-hero-capa);
+    box-shadow: var(--fk-hero-filo);
+  }
+  .cal-banda__pill-ico {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--fk-radius-full);
+    background: var(--fk-hero-capa);
+    color: var(--fk-hero-texto);
+  }
+  .cal-banda__pill-ico--entra { background: var(--fk-hero-ok-capa); color: var(--fk-hero-ok); }
+  .cal-banda__pill-ico .icon { width: 16px; height: 16px; stroke-width: 2.2; }
+  .cal-banda__pill-txt { display: flex; flex-direction: column; min-width: 0; }
+  .cal-banda__pill-k { font-size: 0.6875rem; line-height: 1.2; color: var(--fk-resumen-texto-2); }
+  .cal-banda__pill-v {
+    font-family: var(--fk-font-display);
+    font-size: 0.9375rem;
+    font-weight: var(--fk-font-extrabold);
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--fk-hero-texto);
+  }
+  .cal-banda .hero-agenda__linea {
+    margin: 12px 0 0;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--fk-resumen-texto-2);
+    text-wrap: pretty;
+  }
+  .cal-banda .hero-agenda__linea strong { font-weight: var(--fk-font-bold); color: var(--fk-hero-texto); }
+
+  /* D1 y D8: el mes. ‹ y › siempre; "Volver a hoy" fuera del mes en curso. */
+  .cal-mes {
+    margin-top: 14px;
+    padding: 8px 6px 4px;
+    border: 1px solid var(--fk-border-subtle);
+    border-radius: 22px; /* sin token: el lienzo */
+    background: var(--fk-bg-surface);
+    box-shadow: var(--fk-shadow-sm);
+  }
+  .cal-mes__cab { display: flex; align-items: center; gap: var(--fk-space-1); padding: 0 2px 6px; }
+  .cal-mes__t { flex: 1; min-width: 0; text-align: center; }
+  .cal-mes__n {
+    margin: 0;
+    font-family: var(--fk-font-display);
+    font-size: 1.125rem;
+    font-weight: var(--fk-font-extrabold);
+    line-height: 1.25;
+    color: var(--fk-text-primary);
+  }
+  .cal-mes__s { margin: 0; font-size: 0.8125rem; line-height: 1.3; color: var(--fk-text-secondary); }
+  /* La pastilla mide 32 a la vista y 44 al dedo: el borde transparente
+     agranda la zona sin agrandar el dibujo. */
+  .cal-mes__hoy {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: -2px;
+    padding: 0 12px;
+    border: 0;
+    border-block: 6px solid transparent;
+    border-radius: var(--fk-radius-full);
+    background: var(--fk-dom-agenda-bg);
+    background-clip: padding-box;
+    color: var(--fk-dom-agenda-text);
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: var(--fk-font-bold);
+    cursor: pointer;
+  }
+  .cal-mes__nav {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--fk-radius-full);
+    background: none;
+    color: var(--fk-text-primary);
+    cursor: pointer;
+  }
+  .cal-mes__nav .icon { width: 20px; height: 20px; }
+  .cal-chev--atras { transform: scaleX(-1); }
+  .cal-semana,
+  .cal-rejilla { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .cal-semana span {
+    padding: 2px 0 4px;
+    text-align: center;
+    font-size: 0.6875rem;
+    font-weight: var(--fk-font-bold);
+    letter-spacing: 0.04em;
+    color: var(--fk-text-muted);
+  }
+  .cal-d {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    min-height: 52px;
+    padding: 3px 0 6px;
+    border: 0;
+    border-radius: var(--fk-radius-md);
+    background: none;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+  .cal-d:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: -2px; }
+  .cal-d--vacio { visibility: hidden; }
+  .cal-d__n {
+    display: grid;
+    place-items: center;
+    width: min(2.0625rem, 100%);
+    aspect-ratio: 1;
+    border-radius: var(--fk-radius-full);
+    font-family: var(--fk-font-display);
+    font-size: 0.9375rem;
+    font-weight: var(--fk-font-semibold);
+    font-variant-numeric: tabular-nums;
+    color: var(--fk-text-primary);
+  }
+  .cal-d__m { display: flex; align-items: center; justify-content: center; gap: 3px; height: 6px; }
+  .cal-d__mas {
+    font-size: 0.5625rem;
+    font-weight: var(--fk-font-extrabold);
+    line-height: 6px;
+    letter-spacing: -0.02em;
+    color: var(--fk-text-secondary);
+  }
+  .cal-d--pasado .cal-d__n { color: var(--fk-text-muted); font-weight: var(--fk-font-medium); }
+  .cal-d--hoy .cal-d__n {
+    box-shadow: inset 0 0 0 2px var(--fk-dom-agenda-text);
+    color: var(--fk-dom-agenda-text);
+    font-weight: var(--fk-font-extrabold);
+  }
+  .cal-d--ingreso .cal-d__n { background: var(--fk-success-bg); color: var(--fk-success-text); font-weight: var(--fk-font-extrabold); }
+  .cal-d--venc .cal-d__n { background: var(--fk-danger-bg); color: var(--fk-danger-text); font-weight: var(--fk-font-extrabold); }
+  .cal-d--abierto .cal-d__n {
+    background: var(--fk-dom-agenda-text);
+    box-shadow: none;
+    color: var(--fk-text-on-accent);
+    font-weight: var(--fk-font-extrabold);
+  }
+
+  /* Cuatro marcas, cuatro significados: sale, ya pagado, entra y meta. */
+  .cal-m { flex: none; width: 6px; height: 6px; border-radius: var(--fk-radius-full); }
+  .cal-m--sale { background: var(--fk-dom-agenda-text); }
+  .cal-m--pagado { box-shadow: inset 0 0 0 1.5px var(--fk-dom-agenda-text); }
+  .cal-m--entra { background: var(--fk-success-text); }
+  .cal-m--meta { background: var(--fk-dom-metas-text); }
+  .cal-ley {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 12px;
+    margin: 6px 6px 0;
+    padding: 10px 6px 8px;
+    border-top: 1px solid var(--fk-border-subtle);
+    font-size: 0.75rem;
+    line-height: 1.3;
+    color: var(--fk-text-secondary);
+  }
+  .cal-ley__i { display: flex; align-items: center; gap: var(--fk-space-2); min-width: 0; }
+  .cal-ley__marca { display: grid; flex: none; place-items: center; width: 16px; height: 16px; }
+  .cal-ley__c { width: 16px; height: 16px; border-radius: var(--fk-radius-full); }
+  .cal-ley__c--venc { background: var(--fk-danger-bg); box-shadow: inset 0 0 0 1px var(--fk-danger-text); }
+  .cal-ley__c--hoy { box-shadow: inset 0 0 0 2px var(--fk-dom-agenda-text); }
+
+  /* D3 a D5: la agenda. Encabezado de grupo con su suma, y días con filas. */
+  .cal-sec {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: var(--fk-space-3);
+    row-gap: 2px;
+    margin: var(--fk-space-6) var(--fk-space-1) 10px; /* 10: el lienzo */
+  }
+  .cal-sec__txt { flex: 1 1 auto; min-width: 0; }
+  .cal-sec__t {
+    margin: 0;
+    font-family: var(--fk-font-display);
+    font-size: 1.125rem;
+    font-weight: var(--fk-font-extrabold);
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    color: var(--fk-text-primary);
+  }
+  .cal-sec__s { margin: 2px 0 0; font-size: 0.8125rem; line-height: 1.3; color: var(--fk-text-secondary); }
+  .cal-sec__suma { margin: 0; font-size: 0.9375rem; color: var(--fk-text-primary); }
+  .cal-sec__suma .cal-sec__s { margin: 0; }
+  .cal-sec__suma--peligro { color: var(--fk-danger-text); }
+  .cal-cifra {
+    font-family: var(--fk-font-display);
+    font-weight: var(--fk-font-extrabold);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .cal-nb { white-space: nowrap; }
+  .cal-grupo,
+  .cal-ag {
+    overflow: hidden;
+    border: 1px solid var(--fk-border-subtle);
+    border-radius: var(--fk-radius-lg);
+    background: var(--fk-bg-surface);
+    box-shadow: var(--fk-shadow-sm);
+  }
+  .cal-grupo__lista { margin: 0; padding: 0; list-style: none; }
+  .cal-grupo__lista > li + li { border-top: 1px solid var(--fk-border-subtle); }
+  .cal-grupo .cal-ev { min-height: 64px; padding: 12px 16px; }
+  .cal-grupo__pie {
+    display: flex;
+    align-items: center;
+    gap: var(--fk-space-3);
+    padding: 10px 16px 14px;
+    border-top: 1px solid var(--fk-border-subtle);
+  }
+  .cal-grupo__pie p { flex: 1; min-width: 0; margin: 0; font-size: 0.8125rem; line-height: 1.35; color: var(--fk-text-secondary); }
+  .cal-pagar {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: var(--fk-radius-full);
+    background: var(--fk-btn-primary-bg);
+    color: var(--fk-btn-primary-text);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: var(--fk-font-bold);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .cal-ag__dia + .cal-ag__dia { border-top: 1px solid var(--fk-border-subtle); }
+  .cal-ag__fecha {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: 10px;
+    padding: 12px 16px 0;
+  }
+  .cal-ag__f { margin: 0; font-size: 0.8125rem; font-weight: var(--fk-font-bold); line-height: 1.3; color: var(--fk-text-secondary); }
+  .cal-ag__f strong { font-weight: var(--fk-font-extrabold); color: var(--fk-text-primary); }
+  .cal-ag__f--hoy,
+  .cal-ag__f--hoy strong { color: var(--fk-dom-agenda-text); }
+  .cal-ag__suma { margin: 0; font-size: 0.75rem; color: var(--fk-text-muted); }
+  .cal-ev {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--fk-space-3);
+    width: 100%;
+    padding: 8px 16px 12px;
+    border: 0;
+    background: none;
+    font: inherit;
+    text-align: left;
+    color: inherit;
+    cursor: pointer;
+  }
+  .cal-ev + .cal-ev { padding-top: 4px; }
+  .cal-ev:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: -2px; }
+  .cal-ev__teja { flex: none; margin-top: 1px; }
+  .cal-ev__teja :is(.cat-teja, .bank-avatar) { width: 40px; height: 40px; }
+  .cal-ev__txt { display: flow-root; flex: 1; min-width: 0; }
+  /* La cifra flota a la altura del nombre, ni un píxel más: si bajara, el
+     renglón de abajo se partiría a su lado. */
+  .cal-ev__cifra {
+    float: right;
+    margin: 0 0 0 10px;
+    font-family: var(--fk-font-display);
+    font-size: 1rem;
+    font-weight: var(--fk-font-extrabold);
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--fk-text-primary);
+  }
+  .cal-ev__cifra--entra { color: var(--fk-success-text); }
+  .cal-ev__cifra--meta { font-weight: var(--fk-font-bold); color: var(--fk-dom-metas-text); }
+  .cal-ev__n { display: block; font-size: 0.9375rem; font-weight: var(--fk-font-semibold); line-height: 1.33; text-wrap: pretty; color: var(--fk-text-primary); }
+  .cal-ev__l { display: block; font-size: 0.8125rem; line-height: 1.38; text-wrap: pretty; color: var(--fk-text-secondary); }
+  .cal-ev--meta .cal-ev__n { font-weight: var(--fk-font-medium); }
+  .cal-ev--pagado :is(.cal-ev__n, .cal-ev__cifra) { color: var(--fk-text-secondary); }
+
+  /* D7: el estado de un pago, con verbo y día entero, y su ícono. */
+  .cal-est {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 3px;
+    font-size: 0.8125rem;
+    font-weight: var(--fk-font-semibold);
+    line-height: 1.35;
+  }
+  .cal-est .icon { flex: none; width: 15px; height: 15px; stroke-width: 2.1; }
+  .cal-est--peligro { color: var(--fk-danger-text); }
+  .cal-est--aviso { color: var(--fk-warning-text); }
+  .cal-est--ok { color: var(--fk-success-text); }
+
+  /* D5: lo ya pagado se dobla en una fila al final; tocarla lo abre. */
+  .cal-pasado {
+    display: flex;
+    align-items: center;
+    gap: var(--fk-space-3);
+    width: 100%;
+    min-height: 56px;
+    margin-top: 10px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 16px; /* sin token: el lienzo */
+    background: var(--fk-bg-elevated);
+    font: inherit;
+    font-size: 0.875rem;
+    text-align: left;
+    color: var(--fk-text-secondary);
+    cursor: pointer;
+  }
+  .cal-pasado strong { font-weight: var(--fk-font-bold); color: var(--fk-text-primary); }
+  .cal-pasado__ico {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--fk-radius-full);
+    background: var(--fk-success-bg);
+    color: var(--fk-success-text);
+  }
+  .cal-pasado__ico .icon { width: 18px; height: 18px; stroke-width: 2.2; }
+  .cal-pasado__t { flex: 1; min-width: 0; text-wrap: pretty; }
+  .cal-pasado__chev { flex: none; width: 18px; height: 18px; color: var(--fk-text-muted); transition: transform var(--fk-transition-fast); }
+  .cal-pasado[aria-expanded="true"] .cal-pasado__chev { transform: rotate(90deg); }
+  .cal-ag--pagado { margin-top: var(--fk-space-2); }
+}
+
+/* CYA.1b (ADR 211 D6, D7 y D9): el día como una hoja de taco. Lomo índigo
+   con dos anillas, papel crema y tinta fijos en los dos temas, como el
+   comprobante y la factura. Solo vive en la hoja del teléfono. */
+@media (max-width: 1023px) {
+  /* La ✕ de la hoja, en la fila de los saltos. */
+  #modal-dia-calendario .mas-sheet__close { top: 24px; right: 12px; }
+  .taco-dia { padding: 0 var(--fk-space-5) var(--fk-space-5); }
+  .taco-dia__saltos {
+    display: flex;
+    gap: var(--fk-space-2);
+    min-height: 44px;
+    margin: 0 56px 12px 0; /* 56: la ✕ de la hoja */
+  }
+  .taco-salto {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    min-height: 44px;
+    padding: 0 12px 0 6px;
+    border: 0;
+    border-radius: var(--fk-radius-full);
+    background: var(--fk-bg-elevated);
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: var(--fk-font-bold);
+    white-space: nowrap;
+    color: var(--fk-text-primary);
+    cursor: pointer;
+  }
+  .taco-salto--der { padding: 0 6px 0 12px; }
+  .taco-salto .icon { width: 16px; height: 16px; }
+  .taco {
+    container-type: inline-size;
+    position: relative;
+    filter: var(--fk-papel-sombra);
+  }
+  .taco__lomo {
+    position: relative;
+    height: 26px;
+    border-radius: 16px 16px 0 0;
+    background: var(--fk-taco-lomo);
+  }
+  .taco__lomo::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 4px;
+    background: var(--fk-taco-lomo-sombra);
+  }
+  .taco__anilla {
+    position: absolute;
+    top: -11px;
+    width: 11px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--fk-taco-anilla);
+    box-shadow: var(--fk-taco-anilla-sombra);
+  }
+  .taco__anilla--i { left: 26%; }
+  .taco__anilla--d { right: 26%; }
+  .taco__hoja {
+    padding: 14px 16px 12px;
+    border-radius: 0 0 16px 16px;
+    background: var(--fk-papel);
+    color: var(--fk-papel-tinta);
+  }
+  .taco__fecha { display: flex; align-items: center; gap: 14px; }
+  .taco__num {
+    flex: none;
+    min-width: 1.1em;
+    margin: 0;
+    font-family: var(--fk-font-display);
+    font-size: 3.25rem;
+    font-weight: var(--fk-font-extrabold);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: var(--fk-papel-indigo);
+  }
+  .taco__dia { flex: 1; min-width: 0; }
+  .taco__sem {
+    margin: 0;
+    font-family: var(--fk-font-display);
+    font-size: 1.1875rem;
+    font-weight: var(--fk-font-extrabold);
+    line-height: 1.2;
+    color: var(--fk-papel-tinta);
+  }
+  .taco__sem:focus { outline: none; }
+  .taco__sem:focus-visible { outline: 2px solid var(--fk-papel-indigo); outline-offset: 2px; }
+  .taco__mes { margin: 0; font-size: 0.875rem; line-height: 1.3; color: var(--fk-papel-tinta-2); }
+  .p-tag {
+    display: inline-flex;
+    align-items: center;
+    margin: 4px 0 0;
+    padding: 2px 9px;
+    border-radius: var(--fk-radius-full);
+    background: var(--fk-papel-indigo-bg);
+    font-size: 0.75rem;
+    font-weight: var(--fk-font-bold);
+    line-height: 1.45;
+    white-space: nowrap;
+    color: var(--fk-papel-indigo);
+  }
+  .p-tag--rojo { background: var(--fk-papel-rojo-bg); color: var(--fk-papel-rojo); }
+  .taco__pares { display: flex; flex-wrap: wrap; gap: var(--fk-space-2); margin-top: 14px; }
+  .par {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+    padding: 7px 12px 8px;
+    border-radius: var(--fk-radius-md);
+    background: var(--fk-papel-linea);
+  }
+  .par__k {
+    font-size: 0.6875rem;
+    font-weight: var(--fk-font-bold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fk-papel-tinta-2);
+  }
+  .par__v {
+    font-family: var(--fk-font-display);
+    font-size: 1.0625rem;
+    font-weight: var(--fk-font-extrabold);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--fk-papel-tinta);
+  }
+  .par__s { font-size: 0.75rem; color: var(--fk-papel-tinta-2); }
+  .par--entra .par__v { color: var(--fk-papel-acento); }
+  .par--falta { background: var(--fk-papel-rojo-bg); }
+  .par--falta :is(.par__k, .par__v) { color: var(--fk-papel-rojo); }
+  .taco__corte {
+    height: 3px;
+    margin: 12px 0 4px;
+    background: radial-gradient(circle, var(--fk-papel-tinta-2) 1.2px, transparent 1.6px) left center / 7px 3px repeat-x;
+  }
+  .tev {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--fk-space-3);
+    width: 100%;
+    padding: 10px 0;
+    border: 0;
+    border-bottom: 1px dashed var(--fk-papel-punteado);
+    background: none;
+    font: inherit;
+    text-align: left;
+    color: var(--fk-papel-tinta);
+  }
+  button.tev { cursor: pointer; }
+  .tev:has(+ .taco__nota),
+  .tev:last-child { border-bottom: 0; }
+  .tev:focus-visible { outline: 2px solid var(--fk-papel-indigo); outline-offset: 2px; border-radius: var(--fk-radius-sm); }
+  .tev__teja { flex: none; }
+  .tev__teja :is(.cat-teja, .bank-avatar) { width: 32px; height: 32px; border-radius: 10px; }
+  .tev__txt { display: flow-root; flex: 1; min-width: 0; }
+  .tev__cifra {
+    float: right;
+    margin: 0 0 0 10px;
+    font-family: var(--fk-font-display);
+    font-size: 1rem;
+    font-weight: var(--fk-font-extrabold);
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--fk-papel-tinta);
+  }
+  .tev__cifra--entra { color: var(--fk-papel-acento); }
+  .tev__cifra--meta { font-weight: var(--fk-font-bold); color: var(--fk-papel-morado); }
+  .tev--pagado :is(.tev__cifra, .tev__n) { color: var(--fk-papel-tinta-2); }
+  .tev__n {
+    display: block;
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: var(--fk-font-bold);
+    line-height: 1.33;
+    text-wrap: pretty;
+    color: var(--fk-papel-tinta);
+  }
+  .tev--meta .tev__n { font-weight: var(--fk-font-semibold); }
+  .tev__l { display: block; font-size: 0.8125rem; line-height: 1.38; text-wrap: pretty; color: var(--fk-papel-tinta-2); }
+  .tev__est {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 3px;
+    font-size: 0.8125rem;
+    font-weight: var(--fk-font-bold);
+    line-height: 1.35;
+    color: var(--fk-papel-tinta-2);
+  }
+  .tev__est .icon { flex: none; width: 15px; height: 15px; stroke-width: 2.1; }
+  .tev__est--rojo { color: var(--fk-papel-rojo); }
+  .tev__est--ambar { color: var(--fk-papel-aviso); }
+  .tev__est--ok { color: var(--fk-papel-acento); }
+  .tev__chev { flex: none; align-self: center; width: 16px; height: 16px; color: var(--fk-papel-tinta-2); }
+  .tev__acc { display: flex; flex-wrap: wrap; gap: var(--fk-space-2); margin-top: var(--fk-space-2); }
+  .taco-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: var(--fk-radius-full);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: var(--fk-font-bold);
+    white-space: nowrap;
+    color: var(--fk-papel);
+    cursor: pointer;
+  }
+  .taco-btn--azul { background: var(--fk-papel-azul); }
+  .taco-btn--morado { background: var(--fk-papel-morado); }
+  .taco__nota {
+    margin: 10px 0 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--fk-papel-linea);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    text-wrap: pretty;
+    color: var(--fk-papel-tinta-2);
+  }
+  .taco__vacio { margin: 12px 0 0; font-size: 0.9375rem; line-height: 1.45; color: var(--fk-papel-tinta-2); }
+  .taco-ir {
+    display: flex;
+    align-items: center;
+    gap: var(--fk-space-3);
+    width: 100%;
+    min-height: 56px;
+    margin-top: 12px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 14px; /* sin token: el lienzo */
+    background: var(--fk-papel-indigo-bg);
+    font: inherit;
+    text-align: left;
+    color: var(--fk-papel-tinta);
+    cursor: pointer;
+  }
+  .taco-ir__txt { flex: 1; min-width: 0; font-size: 0.875rem; line-height: 1.35; color: var(--fk-papel-tinta-2); }
+  .taco-ir__txt strong { display: block; font-size: 0.9375rem; color: var(--fk-papel-tinta); }
+  .taco-ir .icon { flex: none; width: 18px; height: 18px; color: var(--fk-papel-indigo); }
+}
+
+/* CYA.1c (ADR 211 D9): sin nada con fecha, Tino con su calendario y por
+   dónde empezar, con la rejilla debajo; un mes despejado lo dice bajo ella.
+   El banner de propósito no va: el vacío ya dice para qué es la pantalla. */
+@media (max-width: 1023px) {
+  #sec-agenda:has(.cal-vacio) #proposito-agenda { display: none; }
+  .cal-vacio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--fk-space-2);
+    padding: 6px var(--fk-space-2) 6px;
+    text-align: center;
+  }
+  .cal-vacio__t {
+    margin: 6px 0 0;
+    font-family: var(--fk-font-display);
+    font-size: 1.3125rem;
+    font-weight: var(--fk-font-extrabold);
+    line-height: 1.25;
+    text-wrap: balance;
+    color: var(--fk-text-primary);
+  }
+  .cal-vacio__s {
+    max-width: 32ch;
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    text-wrap: pretty;
+    color: var(--fk-text-secondary);
+  }
+  .cal-vacio__btn {
+    gap: var(--fk-space-2);
+    width: 100%;
+    min-height: 52px;
+    margin-top: 10px;
+    border-radius: var(--fk-radius-full);
+    font-size: 1rem;
+  }
+  .cal-vacio__btn .icon { width: 18px; height: 18px; }
+  .cal-vacio__enlace {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    min-height: 44px;
+    font-size: 0.875rem;
+    font-weight: var(--fk-font-bold);
+    text-decoration: none;
+    color: var(--fk-text-accent);
+  }
+  .cal-vacio__enlace .icon { width: 16px; height: 16px; }
+  .cal-vacio + .cal-mes { margin-top: 18px; }
+  .cal-despejado {
+    display: flex;
+    align-items: center;
+    gap: var(--fk-space-3);
+    margin: 14px 0 0;
+    padding: 12px 16px;
+    border-radius: 16px; /* sin token: el lienzo */
+    background: var(--fk-bg-elevated);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--fk-text-secondary);
+  }
+  .cal-despejado strong { font-weight: var(--fk-font-bold); color: var(--fk-text-primary); }
 }

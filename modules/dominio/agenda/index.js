@@ -39,7 +39,8 @@ import { tejaDePago } from '../../infra/fila-pago.js';
 import { htmlPapelPago } from '../../ui/papel.js';
 import { renderBannerProposito } from '../../ui/proposito.js';
 import { debitosAutomaticosVencidos, creditosAutomaticosVencidos, resolverDebitosContraCuentas, MESES_CATCHUP_AUTOMATICOS } from './logic.js';
-import { renderAgenda, renderFormAutomaticos, navegarMes, mostrarDia, abrirDia, soltarDia, marcarEntradaSeccion, resumenMesVisible, diaSeleccionado } from './view.js';
+import { renderAgenda, renderFormAutomaticos, navegarMes, mostrarDia, abrirDia, soltarDia, marcarEntradaSeccion, resumenMesVisible, diaSeleccionado, resetearVistaAlMesActual } from './view.js';
+import { alternarPagados, cerrarPagados } from './telefono.js';
 import { alternarMontosOcultos } from '../../infra/privacidad.js';
 
 // ── HANDLERS DE NAVEGACIÓN ───────────────────────────────────────
@@ -58,6 +59,7 @@ function _devolverFoco(selector) {
 
 function _prevMes() {
   navegarMes(-1);
+  cerrarPagados();
   renderAgenda();
   _devolverFoco('[data-action="agenda-prev-mes"]');
   announce(resumenMesVisible());
@@ -65,6 +67,7 @@ function _prevMes() {
 
 function _nextMes() {
   navegarMes(+1);
+  cerrarPagados();
   renderAgenda();
   _devolverFoco('[data-action="agenda-next-mes"]');
   announce(resumenMesVisible());
@@ -483,6 +486,33 @@ export function initAgenda() {
   registrarAccion('agenda-mostrar-dia',       _mostrarDia);
   registrarAccion('agenda-marcar-pagado-fijo', _marcarPagadoGastoFijo);
   registrarAccion('agenda-distribuir-ingreso', _distribuirDesdeAgenda);
+
+  // ADR 211 D8: fuera del mes en curso, "Volver a hoy" trae el mes de hoy.
+  registrarAccion('agenda-volver-hoy', () => {
+    resetearVistaAlMesActual();
+    cerrarPagados();
+    renderAgenda();
+    _devolverFoco('.cal-mes__n');
+    announce(resumenMesVisible());
+  });
+
+  // ADR 211 D6 y D9: dentro del taco, ‹ y › saltan al día anterior o
+  // siguiente con algo, y el día vacío lleva a lo siguiente con fecha. La
+  // hoja sigue abierta; el foco va al nombre del día nuevo.
+  registrarAccion('agenda-saltar-dia', (el) => {
+    const dia = parseInt(el?.dataset?.day, 10);
+    if (!Number.isInteger(dia)) return;
+    abrirDia(dia);
+    renderAgenda();
+    _hojaDia()?.querySelector('.cal-detail__title')?.focus();
+  });
+
+  // ADR 211 D5: lo ya pagado del mes se dobla en una fila; tocarla lo abre.
+  registrarAccion('agenda-ver-pagados', () => {
+    alternarPagados();
+    renderAgenda();
+    _devolverFoco('[data-action="agenda-ver-pagados"]');
+  });
 
   // Ficha 08 (K3): el detalle del día pasa a ser lectura. Su única salida
   // manda el id a "Por pagar", que es la lente dueña de los tres tipos, y allá

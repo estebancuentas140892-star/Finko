@@ -1,6 +1,6 @@
 # Changelog - Finko Claude
 
-> Revisado: 2026-12-02.
+> Revisado: 2026-12-03.
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/).
 Versiones en [Semantic Versioning](https://semver.org/lang/es/).
@@ -11,6 +11,17 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 ---
 
 ## Mes corriente (2026-12)
+
+### feat(agenda): CYA.1, el Calendario del teléfono en el lienzo · 2026-12-03
+
+[ADR 211](DECISIONS/211-calendario-y-analisis-en-el-telefono.md) D1 a D9, pedido directo con el lienzo "Finko · Calendario y Análisis". Ficha: [`contexto/calendario.md`](contexto/calendario.md). SW v890.
+
+- **La banda del mes** en el bosque: "Te queda en diciembre", el ojo, "Entra" y "Sale" con sus íconos nuevos y lo próximo con la fecha entera; la sección vuelve a decir "Tus pagos e ingresos con fecha".
+- **El mes con marcas** (entra, sale, pagado y meta, hasta tres y "+N"), el día que el lector oye entero ("Miércoles 2: dos pagos, dos vencidos") y la leyenda de lo que aparece.
+- **La agenda**: "Vencido" con "Pagar los N" (el lote de Por pagar), lo que viene por día partido por tu ingreso ("Antes de tu ingreso", "Desde tu ingreso del 15") y "Ya pagaste N" plegado. Otro mes: "Volver a hoy"; enero desde el día 1; noviembre con lo que quedó vencido.
+- **El día es una hoja de taco**: el número grande, "Hoy" o "Ayer", Entra, Sale y Falta pagar, cada cosa con su estado y los saltos al día anterior y siguiente con algo. Un día vacío lleva a lo siguiente con fecha.
+- **Sin nada con fecha**, Tino con su calendario y "Agregar un pago fijo"; un mes sin nada, "está despejado". Sale `htmlListasMes()` y su CSS.
+- Pruebas: `agenda-telefono.test.js` (18), `agenda` y `gastos-cifras-vencimientos` al calendario nuevo; E2E `movil-mv2` con el bloque CYA.1. Unitarias 6657/6657, E2E 712/712 (2 saltadas) con `--workers=2`.
 
 ### feat(personales): MCD.1i, "Me pagó" en el talón · 2026-12-02
 

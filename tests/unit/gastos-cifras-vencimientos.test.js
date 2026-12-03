@@ -23,7 +23,7 @@ import { S, createInitialState } from '../../modules/core/state.js';
 import { aplicarPagosCompromisos, anotarPagadoPorFuera } from '../../modules/infra/pago-compromiso.js';
 import { cuandoCompromiso, htmlDetalleCompromiso } from '../../modules/dominio/compromisos/views/detalle.js';
 import { renderFormPagoLote } from '../../modules/dominio/compromisos/views/lote.js';
-import { htmlListasMes } from '../../modules/dominio/agenda/listas.js';
+import { htmlCalendarioTelefono } from '../../modules/dominio/agenda/telefono.js';
 import { normalizarCompromiso, validarCompromiso, fechaInicioValida } from '../../modules/dominio/compromisos/logic/modelo.js';
 import { renderFormGastoFijo } from '../../modules/dominio/compromisos/views/formularios.js';
 import { primerMesFinko } from '../../modules/infra/mes-bloque.js';
@@ -431,17 +431,16 @@ describe('GAS.12b: el pago que cubre varios vencimientos y lo que dicen las vist
     expect(Number(document.querySelector('.lote-row__check').dataset.loteMonto)).toBe(500_000);
   });
 
-  it('la lista "Vencido" del Calendario dice lo mismo que el lote', () => {
+  it('lo "Vencido" del Calendario dice lo mismo que el lote (ADR 211 D3)', () => {
     const pend = pagosPendientesDelMes(S.compromisos, S.gastos, '2026-11', HOY);
-    const html = htmlListasMes({
+    document.body.innerHTML = htmlCalendarioTelefono({
       eventos: eventosDelMes(S.compromisos, 2026, 10), year: 2026, month: 10, hoyISO: HOY,
-      idsVencidos: new Map(pend.map(p => [p.id, p])),
+      diaSel: null, vencidosPorDia: {}, lote: pend, pendientes: [],
     });
-    document.body.innerHTML = html;
-    const fila = document.querySelector('.cal-lista__fila');
-    expect(fila.textContent).toContain('Venció el 15 de jul · 5 pagos');
+    const fila = document.querySelector('.cal-agenda .cal-ev');
+    expect(fila.textContent).toContain('Venció el 15 de jul: 5 pagos');
     expect(fila.dataset.day).toBe('15');
-    expect(document.querySelector('.cal-lista__suma').textContent).toContain('500.000');
+    expect(document.querySelector('.cal-sec__suma--peligro').textContent).toContain('500.000');
   });
 });
 

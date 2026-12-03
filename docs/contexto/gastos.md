@@ -115,7 +115,7 @@
 | El lote paga todos | `infra/estado-obligacion.js`, `compromisos/index.js`, `infra/pago-compromiso.js` | `pagosPendientesDelMes()` (`periodos`), `_confirmarLote()`, `aplicarPagosCompromisos()` | un gasto por pago con su `periodos`; con uno no se guarda |
 | "Ya lo había pagado" | `compromisos/views/detalle.js`, `compromisos/index.js`, `infra/pago-compromiso.js` | `[data-action="fijo-ya-pagado"]`, `anotarPagadoPorFuera()`, `NOTA_PAGADO_POR_FUERA` | uno por toque, sin cuenta y con `sinEfectoSaldo`; el aviso trae "Deshacer" |
 | La fecha del primer pago | `compromisos/views/formularios.js`, `compromisos/index.js`, `logic/modelo.js`, `infra/vencimientos.js` | `#gfijo-inicio` en `#gfijo-cuando`, `#gfijo-resumen-inicio` (`data-resumen-sub`), `fechaInicioValida()`, `_creacionLocal()`, `ocurrenciasEnMes()` | elegirla toca su día en la rejilla y sigue; `data-vacio` del campo de fecha (`ui/captura-telefono.js`) |
-| Lo que dicen las vistas | `compromisos/views/lista.js`, `detalle.js`, `lote.js`, `agenda/listas.js`, `agenda/view.js`, `infra/notificaciones.js` | `_textoVencido()`, `cuandoCompromiso()`, `_rotuloDelMonto()`, `_subFilaLote()`, `htmlListasMes()`, `_pagadoEnElDia()` | la lista del Calendario recibe el mapa del lote |
+| Lo que dicen las vistas | `compromisos/views/lista.js`, `detalle.js`, `lote.js`, `agenda/telefono.js`, `agenda/view.js`, `infra/notificaciones.js` | `_textoVencido()`, `cuandoCompromiso()`, `_rotuloDelMonto()`, `_subFilaLote()`, `htmlCalendarioTelefono()`, `_pagadoEnElDia()` | la lista del Calendario recibe el mapa del lote |
 
 **Riesgos**:
 

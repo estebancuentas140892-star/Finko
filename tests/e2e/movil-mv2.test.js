@@ -480,6 +480,14 @@ test.describe('MV2 - móvil (ADR 098)', () => {
         await expect(page.locator('#sec-personales > .section__header .section__ojo')).toBeHidden();
         continue;
       }
+      // CYA.1 (ADR 211 D2 y D9): en el Calendario el ojo vive en la banda del
+      // mes; sin nada con fecha no hay montos ni ojo (se mira con datos en
+      // "la banda, el mes y la agenda").
+      if (sec === 'agenda') {
+        await expect(page.locator('#sec-agenda .cal-vacio')).toBeVisible({ timeout: 10_000 });
+        await expect(page.locator('#sec-agenda > .section__header .section__ojo')).toBeHidden();
+        continue;
+      }
       await expect(page.locator(`#sec-${sec} > .section__header .section__ojo`), sec).toBeVisible({ timeout: 10_000 });
     }
     // Ajustes no tiene montos: no lleva ojo.
@@ -651,12 +659,12 @@ test.describe('MV2 - móvil (ADR 098)', () => {
   test('Calendario: el mes cabe de 320 a 430 y desde 358 la celda mide 44 (ADR 111 D1, D2)', async ({ page }) => {
     await seedCalendario(page);
     await page.goto('/#agenda');
-    await expect(page.locator('.cal-card')).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('.cal-mes')).toBeVisible({ timeout: 10_000 });
     for (const ancho of [320, 360, 375, 390, 412, 430]) {
       await page.setViewportSize({ width: ancho, height: 844 });
       const m = await page.evaluate(() => {
-        const card = document.querySelector('.cal-card').getBoundingClientRect();
-        const dias = [...document.querySelectorAll('.cal-card .cal-day:not(.cal-day--empty)')].map(d => d.getBoundingClientRect());
+        const card = document.querySelector('.cal-mes').getBoundingClientRect();
+        const dias = [...document.querySelectorAll('.cal-mes .cal-d:not(.cal-d--vacio)')].map(d => d.getBoundingClientRect());
         return {
           fuera: dias.filter(d => d.left < card.left || d.right > card.right).length,
           ancho: Math.min(...dias.map(d => d.width)),
@@ -673,42 +681,43 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await page.setViewportSize({ width: 360, height: 844 });
     await seedCalendario(page);
     await page.goto('/#agenda');
-    const hoy = page.locator('.cal-day--today');
+    // CYA.1 (ADR 211 D1): hoy es un aro índigo en un círculo; la celda no se pinta.
+    const hoy = page.locator('.cal-d--hoy');
     await expect(hoy).toBeVisible({ timeout: 10_000 });
     const estilo = await hoy.evaluate((el) => ({
       celda: getComputedStyle(el).backgroundColor,
-      circulo: getComputedStyle(el.querySelector('.cal-day__num')).backgroundColor,
-      radio: getComputedStyle(el.querySelector('.cal-day__num')).borderTopLeftRadius,
+      aro: getComputedStyle(el.querySelector('.cal-d__n')).boxShadow,
+      radio: getComputedStyle(el.querySelector('.cal-d__n')).borderTopLeftRadius,
     }));
     expect(estilo.celda).toBe('rgba(0, 0, 0, 0)');
-    expect(estilo.circulo).not.toBe('rgba(0, 0, 0, 0)');
+    expect(estilo.aro).toContain('inset');
     expect(parseFloat(estilo.radio)).toBeGreaterThanOrEqual(16);
 
-    // "este mes" calla y el subtítulo cabe en un renglón.
-    await expect(page.locator('.cal-card__sub-mes')).toBeHidden();
-    expect(await renglones(page.locator('.cal-card__subtitle'))).toBe(1);
+    // El subtítulo del mes cabe en un renglón.
+    expect(await renglones(page.locator('.cal-mes__s'))).toBe(1);
 
-    // El 18 trae el ingreso y el abono parcial: cada lado del día va entero y
-    // el estado de pago ocupa un solo renglón.
-    await page.locator('.cal-day[data-day="18"]').click();
-    const lados = page.locator('.cal-detail__total .cal-detail__lado');
-    await expect(lados).toHaveCount(2);
-    for (const lado of await lados.all()) expect(await renglones(lado)).toBe(1);
-    const pill = page.locator('.cal-detail__badge-abono--parcial');
-    await expect(pill).toBeVisible();
-    expect(await renglones(pill)).toBe(1);
-    await expect(page.locator('.cal-detail__title')).toHaveText(/ de [a-z]+$/);
+    // El 18 trae el ingreso y el abono parcial (ADR 211 D6): cada par del taco
+    // y lo abonado van enteros.
+    await page.locator('.cal-d[data-day="18"]').click();
+    const hoja = page.locator('#modal-dia-calendario[data-open]');
+    const pares = hoja.locator('.par__v');
+    expect(await pares.count()).toBeGreaterThanOrEqual(2);
+    for (const par of await pares.all()) expect(await renglones(par)).toBe(1);
+    const abono = hoja.locator('.tev', { hasText: 'Préstamo de mi hermano' }).locator('.cal-nb').first();
+    await expect(abono).toBeVisible();
+    expect(await renglones(abono)).toBe(1);
+    await expect(hoja.locator('.cal-detail__title')).toHaveText(/ 18 de [a-z]+$/);
   });
 
   test('Calendario: un mes vacío de alguien con datos conserva su mensaje y su botón es verde lleno (ADR 111 D5)', async ({ page }) => {
     await seedCalendario(page, { inactivo: true });
     await page.goto('/#agenda');
-    const vacio = page.locator('.cal-empty');
+    // CYA.1c (ADR 211 D9): el mes despejado conserva la rejilla y lo dice.
+    const vacio = page.locator('.cal-despejado');
     await expect(vacio).toBeVisible({ timeout: 10_000 });
+    await expect(vacio).toContainText('está despejado.');
     await expect(page.locator('#sec-agenda .banner-proposito')).toHaveCount(0);
-    await expect(vacio.locator('.cal-empty__title')).toBeVisible();
-    const fondo = await vacio.locator('.btn-primary').evaluate((el) => getComputedStyle(el).backgroundColor);
-    expect(fondo).not.toBe('rgba(0, 0, 0, 0)');
+    await expect(page.locator('.cal-mes .cal-d:not(.cal-d--vacio)').first()).toBeVisible();
   });
   test('Ajustes: un índice de filas que se abren en su sitio (ADR 112)', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: CUENTAS, perfil: { nombre: 'Laura', smmlv: 1750905 } }));
@@ -772,8 +781,8 @@ test.describe('MV2 - móvil (ADR 098)', () => {
   test('lo que faltaba del canvas: resaltado al llegar, enlaces de 44 y la pregunta de cada modalidad (ADR 116)', async ({ page }) => {
     await seedCalendario(page);
     await page.goto('/#agenda');
-    await page.locator('.cal-day[data-day="18"]').click();
-    await page.locator('.cal-detail [data-action="agenda-ver-en-por-pagar"]').first().click();
+    await page.locator('.cal-d[data-day="18"]').click();
+    await page.locator('#modal-dia-calendario [data-action="agenda-ver-en-por-pagar"]').first().click();
     await expect(page.locator('#sec-compromisos.active')).toBeVisible();
     // D1 (N7): la tarjeta pedida se marca al llegar.
     await expect(page.locator('#lista-compromisos .deuda-card.list-item--nuevo')).toHaveCount(1, { timeout: 3_000 });
@@ -925,7 +934,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
   test('Calendario: el día se abre en una hoja sobre el mes y al cerrarla vuelve a su celda (ADR 118 D1)', async ({ page }) => {
     await seedCalendario(page);
     await page.goto('/#agenda');
-    const celda = page.locator('.cal-day[data-day="18"]');
+    const celda = page.locator('.cal-d[data-day="18"]');
     await expect(celda).toBeVisible({ timeout: 10_000 });
     // Al entrar no se abre nada solo: la hoja taparía el mes.
     await expect(page.locator('#modal-dia-calendario[data-open]')).toHaveCount(0);
@@ -940,14 +949,14 @@ test.describe('MV2 - móvil (ADR 098)', () => {
 
     await hoja.locator('.mas-sheet__close').click();
     await expect(page.locator('#modal-dia-calendario[data-open]')).toHaveCount(0);
-    await expect(page.locator('.cal-day--selected')).toHaveCount(0);
-    await expect(page.locator('.cal-day[data-day="18"]')).toBeFocused();
+    await expect(page.locator('.cal-d--abierto')).toHaveCount(0);
+    await expect(page.locator('.cal-d[data-day="18"]')).toBeFocused();
   });
 
   test('Calendario: a "Por pagar" desde la hoja y de vuelta, el día sigue abierto (ADR 118 D2)', async ({ page }) => {
     await seedCalendario(page);
     await page.goto('/#agenda');
-    await page.locator('.cal-day[data-day="18"]').click();
+    await page.locator('.cal-d[data-day="18"]').click();
     await page.locator('#modal-dia-calendario [data-action="agenda-ver-en-por-pagar"]').first().click();
     await expect(page.locator('#sec-compromisos.active')).toBeVisible();
     await expect(page.locator('#modal-dia-calendario[data-open]')).toHaveCount(0);
@@ -1438,21 +1447,61 @@ test.describe('MV2.30 - la hoja "Nueva reserva" (ADR 133 D7)', () => {
   });
 });
 
-test.describe('MV2.30 - Calendario en el teléfono (ADR 134)', () => {
+test.describe('CYA.1 - Calendario en el teléfono (ADR 211)', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test('lo del mes va en listas bajo el mes y cada fila abre su día (D4)', async ({ page }) => {
+  test('la banda, el mes y la agenda; cada fila abre su día (D1 a D4)', async ({ page }) => {
     await seedCalendario(page);
     await page.goto('/#agenda');
     await expect(page.locator('#sec-agenda.active')).toBeVisible({ timeout: 10_000 });
 
-    await expect(page.locator('.cal-card__subtitle')).toContainText('8 pagos');
-    await expect(page.locator('.cal-legend')).toContainText('Sale un pago');
-    const listas = page.locator('#panel-agenda .cal-listas .cal-lista');
-    expect(await listas.count()).toBeGreaterThan(0);
+    await expect(page.locator('#sec-agenda .section__linea')).toHaveText('Tus pagos e ingresos con fecha');
+    await expect(page.locator('.cal-banda .hero-agenda__label')).toHaveText(/^Te (queda|falta) en [a-z]+$/);
+    await expect(page.locator('.cal-banda .cal-banda__pill')).toHaveCount(2);
+    await expect(page.locator('.cal-banda .hero-agenda__ojo')).toBeVisible();
+    await expect(page.locator('#sec-agenda > .section__header .section__ojo')).toBeHidden();
+    await expect(page.locator('.cal-mes__s')).toContainText('8 pagos');
+    await expect(page.locator('.cal-ley')).toContainText('Sale un pago');
+    expect(await page.locator('#panel-agenda .cal-agenda .cal-ev').count()).toBeGreaterThan(0);
 
-    await page.locator('.cal-listas .cal-lista__fila').first().click();
-    await expect(page.locator('#modal-dia-calendario[data-open]')).toHaveCount(1);
+    await page.locator('.cal-agenda .cal-ev').first().click();
+    await expect(page.locator('#modal-dia-calendario[data-open] .taco')).toHaveCount(1);
+  });
+
+  test('el taco salta al día siguiente con algo sin cerrarse (D6)', async ({ page }) => {
+    await seedCalendario(page);
+    await page.goto('/#agenda');
+    await page.locator('.cal-d[data-day="18"]').click();
+    const hoja = page.locator('#modal-dia-calendario[data-open]');
+    await expect(hoja.locator('.taco__num')).toHaveText('18');
+    await hoja.locator('.taco-salto--der').click();
+    await expect(hoja.locator('.taco__num')).toHaveText('21');
+    await expect(hoja.locator('.cal-detail__title')).toBeFocused();
+    await expect(page.locator('.cal-d--abierto')).toHaveAttribute('data-day', '21');
+  });
+
+  test('fuera del mes en curso, "Volver a hoy" trae el mes de hoy (D8)', async ({ page }) => {
+    await seedCalendario(page);
+    await page.goto('/#agenda');
+    await expect(page.locator('.cal-mes')).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('[data-action="agenda-volver-hoy"]')).toHaveCount(0);
+    await page.locator('[data-action="agenda-next-mes"]').click();
+    await expect(page.locator('.cal-banda .hero-agenda__label')).toHaveText(/^Te (quedaría|faltaría) en /);
+    await page.locator('[data-action="agenda-volver-hoy"]').click();
+    await expect(page.locator('[data-action="agenda-volver-hoy"]')).toHaveCount(0);
+    await expect(page.locator('.cal-d--hoy')).toHaveCount(1);
+    await expect(page.locator('.cal-mes__n')).toBeFocused();
+  });
+
+  test('sin nada con fecha, Tino con su calendario y cómo empezar (D9)', async ({ page }) => {
+    await sembrar(page, estadoBase({ cuentas: CUENTAS }));
+    await page.goto('/#agenda');
+    const vacio = page.locator('.cal-vacio');
+    await expect(vacio).toBeVisible({ timeout: 10_000 });
+    await expect(vacio.locator('.tino-sol')).toHaveAttribute('data-pose', 'con-calendario');
+    await expect(page.locator('#sec-agenda .banner-proposito')).toBeHidden();
+    await expect(vacio.locator('[data-action="comp-elegir-tipo-nuevo-ir"]')).toBeVisible();
+    await expect(page.locator('.cal-mes')).toBeVisible();
   });
 });
 
