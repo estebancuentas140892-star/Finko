@@ -3411,12 +3411,6 @@ body:not(.light-theme) .cov__fill {
     background: var(--fk-border-default);
   }
   .ana-barra > span { display: block; height: 100%; border-radius: inherit; background: var(--fk-text-secondary); }
-  .ana-barra--salud { flex: none; align-self: stretch; height: 8px; margin-top: var(--fk-space-2); }
-  /* La barra de la salud en el color de su banda, como su pastilla. */
-  .ana-barra--excelente > span,
-  .ana-barra--buena > span { background: var(--fk-success); }
-  .ana-barra--ajustada > span { background: var(--fk-warning); }
-  .ana-barra--critica > span { background: var(--fk-danger); }
   .ana-salud__frase { margin: var(--fk-space-3) 0 0; font-size: 0.9375rem; line-height: var(--fk-leading-snug); color: var(--fk-text-primary); } /* 15px: la frase que se lee entera */
   .ana-salida {
     display: inline-flex;
@@ -3447,14 +3441,7 @@ body:not(.light-theme) .cov__fill {
     border-radius: var(--fk-radius-xl);
     background: var(--fk-bg-surface);
   }
-  .ana-factor { display: flex; align-items: center; gap: var(--fk-space-3); min-height: 56px; padding: var(--fk-space-2) var(--fk-space-4); }
-  .ana-factor + .ana-factor,
   .ana-parte + .ana-parte { border-top: 1px solid var(--fk-border-subtle); }
-  .ana-factor__textos { display: flex; flex: 1 1 8rem; flex-direction: column; min-width: 0; }
-  .ana-factor__nombre { font-weight: var(--fk-font-bold); color: var(--fk-text-primary); }
-  .ana-factor__desc { font-size: var(--fk-text-xs); color: var(--fk-text-secondary); }
-  .ana-factor__barra { flex: 0 0 4.5rem; }
-  .ana-factor__valor { flex: none; min-width: 2ch; text-align: right; font-weight: var(--fk-font-bold); font-variant-numeric: tabular-nums; color: var(--fk-text-primary); }
 
   .ana-neto {
     margin: 0;
@@ -10861,4 +10848,91 @@ body:not(.light-theme) .cov__fill {
   /* "5 de 14" baja bajo el título si no cabe al lado, sin partirse. */
   .ana-sub--titulo { flex-wrap: wrap; row-gap: 0; }
   .ana-sub--titulo .ana-sub__nota { white-space: nowrap; }
+}
+
+/* ════════════════════════════════════════════════════════════
+   TU SITUACIÓN, DEL LIENZO (CYA.2c, ADR 211 D16)
+   La salud en una escala por tramos con su marca, los cuatro factores en
+   la tarjeta, tienes y debes en la misma escala y las filas con la cifra
+   en el renglón del título. Lo pinta analisis/telefono.js.
+   ════════════════════════════════════════════════════════════ */
+@media (max-width: 1023px) {
+  .ana-rotulo {
+    font-size: 0.75rem;
+    font-weight: var(--fk-font-bold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fk-text-secondary);
+  }
+  .ana-salud__cifra { margin-top: var(--fk-space-1); }
+
+  /* La escala: crítica, ajustada, buena y excelente a su medida; la marca
+     cuadrada en el puntaje. */
+  .ana-escala { position: relative; display: block; align-self: stretch; margin-top: var(--fk-space-3); padding: 5px 0; }
+  .ana-escala__tramos { display: flex; gap: 3px; height: 10px; }
+  .ana-escala__tramo { flex-basis: 0; border-radius: var(--fk-radius-full); }
+  .ana-escala__tramo--critica { background: var(--fk-escala-critica); }
+  .ana-escala__tramo--ajustada { background: var(--fk-escala-ajustada); }
+  .ana-escala__tramo--buena { background: var(--fk-escala-buena); }
+  .ana-escala__tramo--excelente { background: var(--fk-escala-excelente); }
+  .ana-escala__marca {
+    position: absolute;
+    top: 50%;
+    left: var(--x);
+    width: 20px;
+    height: 20px;
+    translate: -50% -50%;
+    border: 2.5px solid var(--fk-text-primary); /* sin token: el lienzo */
+    border-radius: 5px;
+    background: var(--fk-bg-surface);
+  }
+  .ana-escala__pie {
+    display: flex;
+    flex-wrap: wrap;
+    align-self: stretch;
+    justify-content: space-between;
+    gap: 0 var(--fk-space-2);
+    margin: var(--fk-space-1) 0 0;
+    font-size: var(--fk-text-xs);
+    color: var(--fk-text-secondary);
+  }
+  .ana-escala__pie strong { font-weight: var(--fk-font-bold); color: var(--fk-text-primary); }
+
+  /* Los cuatro factores en dos columnas; el más bajo en ámbar. */
+  .ana-factores { padding: var(--fk-space-4); border-top: 1px solid var(--fk-border-subtle); }
+  .ana-factores__lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--fk-space-4) var(--fk-space-5);
+    margin: var(--fk-space-3) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ana-factor { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .ana-factor__linea { display: flex; align-items: baseline; justify-content: space-between; gap: var(--fk-space-2); }
+  .ana-factor__nombre { font-weight: var(--fk-font-bold); color: var(--fk-text-primary); }
+  .ana-factor__valor { font-weight: var(--fk-font-extrabold); font-variant-numeric: tabular-nums; color: var(--fk-text-primary); }
+  .ana-factor__barra { flex: none; }
+  .ana-factor .ana-barra > span { background: var(--fk-success); }
+  .ana-factor__desc { font-size: var(--fk-text-xs); line-height: 1.35; text-wrap: pretty; color: var(--fk-text-secondary); }
+  .ana-factor--bajo .ana-factor__valor { color: var(--fk-warning-text); }
+  .ana-factor.ana-factor--bajo .ana-barra > span { background: var(--fk-warning); }
+
+  /* Tienes y debes en la misma escala, y la frase del peso. */
+  .ana-neto { font-size: clamp(1.75rem, 11cqi, 2.5rem); }
+  .ana-tienes > .ana-tarjeta__cuerpo { container-type: inline-size; }
+  .ana-balanza { display: flex; flex-direction: column; gap: 6px; align-self: stretch; margin-top: var(--fk-space-3); }
+  .ana-balanza__linea { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--fk-space-2); font-size: 0.9375rem; color: var(--fk-text-secondary); }
+  .ana-balanza__linea strong { font-weight: var(--fk-font-extrabold); font-variant-numeric: tabular-nums; color: var(--fk-text-primary); }
+  .ana-balanza__barra { flex: none; height: 10px; }
+  .ana-balanza--tienes .ana-barra > span { background: var(--fk-success); }
+  .ana-balanza--debes .ana-barra > span { background: var(--fk-dom-compromisos); }
+  .ana-tienes .ana-texto { margin: var(--fk-space-3) 0 0; font-size: 0.9375rem; color: var(--fk-text-primary); }
+  .ana-tienes .ana-texto strong { font-weight: var(--fk-font-bold); }
+
+  /* La fila con cifra: la cifra en el renglón del título; la línea de abajo
+     usa todo el ancho. Si no caben, la cifra baja a su renglón. */
+  .ana-fila__linea { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--fk-space-2); }
+  .ana-fila__linea > .ana-fila__monto { margin-left: auto; white-space: nowrap; }
+  .ana-fila__titulo { font-weight: var(--fk-font-bold); }
 }

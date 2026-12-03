@@ -121,9 +121,9 @@ export function initAnalisis() {
   });
 
   // En el teléfono, cada fila de Análisis abre su hoja (`#modal-detalle-fila`):
-  // la renta y el detalle de gastos (ADR 134 D7), y los factores, lo que
-  // tienes y lo que debes (ADR 176 D9).
-  const _HOJAS = new Set(['renta', 'factores', 'tienes', 'debes', 'hormiga', 'periodo']);
+  // la renta y el detalle de gastos (ADR 134 D7), lo que tienes y lo que
+  // debes (ADR 176 D9; los factores van en su tarjeta, ADR 211 D16).
+  const _HOJAS = new Set(['renta', 'tienes', 'debes', 'hormiga', 'periodo']);
   registrarAccion('analisis-hoja', (el) => {
     const hoja = document.getElementById('modal-detalle-fila');
     const cuerpo = document.getElementById('detalle-fila-body');

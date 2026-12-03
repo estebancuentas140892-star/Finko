@@ -282,6 +282,13 @@
   --fk-warning-bg:    rgba(255, 184, 46, 0.12);
   --fk-warning-text:  #ffb82e;
 
+  /* La escala de la salud (CYA.2c, ADR 211 D16): los cuatro tramos, de
+     crítica a excelente. Decorativos: el puntaje y su banda van en texto. */
+  --fk-escala-critica:   #8e3b47;
+  --fk-escala-ajustada:  #a87d1f;
+  --fk-escala-buena:     #2f7d5f;
+  --fk-escala-excelente: #33b07f;
+
   --fk-danger:        #ff4757;
   --fk-danger-bg:     rgba(255, 71, 87, 0.12);
   --fk-danger-text:   #ff4757;

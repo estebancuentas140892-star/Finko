@@ -55,6 +55,12 @@ body.light-theme {
   --fk-warning-bg:   rgba(138, 90, 0, 0.1);
   --fk-warning-text: #8a5a00;
 
+  /* La escala de la salud (CYA.2c): los tonos del lienzo en claro. */
+  --fk-escala-critica:   #e9b4ba;
+  --fk-escala-ajustada:  #e7c677;
+  --fk-escala-buena:     #a9d5c0;
+  --fk-escala-excelente: #5f9f82;
+
   --fk-danger:       #c0202f;
   --fk-danger-bg:    rgba(192, 32, 47, 0.1);
   --fk-danger-text:  #c0202f;

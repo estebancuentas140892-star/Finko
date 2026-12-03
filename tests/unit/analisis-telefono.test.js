@@ -130,7 +130,9 @@ describe('Análisis bajo 1024px (ADR 134 D7)', () => {
     const panel = document.getElementById('panel-analisis');
     expect(panel.querySelector('.ana-alcance').textContent).toMatch(/^Hoy, \S+ \d+ de \S+$/);
     expect(panel.querySelector('.ana-salud .ana-salud__num')).not.toBeNull();
-    expect([...panel.querySelectorAll('.ana-fila')].map(f => f.dataset.hoja)).toEqual(['factores', 'tienes', 'debes', 'renta']);
+    // Los factores van en la tarjeta de la salud (ADR 211 D16), sin hoja.
+    expect([...panel.querySelectorAll('.ana-fila')].map(f => f.dataset.hoja)).toEqual(['tienes', 'debes', 'renta']);
+    expect(panel.querySelectorAll('.ana-salud .ana-factores .ana-factor')).toHaveLength(4);
     expect(panel.querySelector('.ana-fila[data-hoja="debes"]').textContent).toContain('2 deudas: Tarjeta y Carro');
     expect(panel.querySelector('.ana-tienes .ana-texto').innerHTML).toContain('<strong>30% de lo que tienes</strong>');
   });
@@ -152,21 +154,18 @@ describe('Análisis bajo 1024px (ADR 134 D7)', () => {
     expect(anchos).toEqual(['67%', '33%']);
   });
 
-  it('la banda de la salud lleva su ícono y la barra su color', () => {
+  it('la banda de la salud lleva su ícono y la escala su marca en el puntaje (ADR 211 D16)', () => {
     cambiarLenteAnalisis('situacion');
     renderAnalisis();
     expect(document.querySelector('.ana-salud__banda use')).not.toBeNull();
-    const banda = [...document.querySelector('.ana-salud__banda').classList].find(c => c.startsWith('ana-salud__banda--')).slice('ana-salud__banda--'.length);
-    expect(document.querySelector('.ana-barra--salud').classList.contains(`ana-barra--${banda}`)).toBe(true);
+    const num = document.querySelector('.ana-salud__num').textContent;
+    expect(document.querySelector('.ana-escala__marca').style.getPropertyValue('--x')).toBe(`${num}%`);
+    expect(document.querySelectorAll('.ana-escala__tramo')).toHaveLength(4);
   });
 
-  it('las hojas de Tu situación: los cuatro factores, las partes y las deudas', () => {
+  it('las hojas de Tu situación: las partes y las deudas', () => {
     S.compromisos = [{ id: 'd1', tipo: 'deuda-entidad', descripcion: 'Tarjeta', saldoTotal: 200_000, activo: true },
       { id: 'd2', tipo: 'deuda-entidad', descripcion: 'Sin saldo', activo: true }];
-    document.body.innerHTML = `<div>${htmlHojaAnalisis('factores')}</div>`;
-    expect(document.getElementById('detalle-fila-titulo').textContent).toMatch(/^De dónde sale el \d+$/);
-    expect(document.querySelectorAll('.ana-factor')).toHaveLength(4);
-
     document.body.innerHTML = `<div>${htmlHojaAnalisis('tienes')}</div>`;
     expect(document.getElementById('detalle-fila-titulo').textContent).toBe('Lo que tienes');
     expect([...document.querySelectorAll('.ana-parte__nombre')].map(n => n.textContent)).toEqual(['Cuentas']);

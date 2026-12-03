@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-03. Última tarea cerrada: CYA.2b, el detalle de una categoría del lienzo.
+> Revisado: 2026-12-03. Última tarea cerrada: CYA.2c, Tu situación del lienzo (cierra ADR 211).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 6673/6673 (2026-12-03, CYA.2b) |
-| Tests E2E | 713/713 (2 saltadas) (2026-12-03, CYA.2b, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 6676/6676 (2026-12-03, CYA.2c) |
+| Tests E2E | 717/717 (2 saltadas) (2026-12-03, CYA.2c, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15; la primera corrida en frío da 91) |
 | Cobertura lógica | 99,6 % líneas |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**CYA.2c - Tu situación del lienzo, 2026-12-03**
+La salud en una escala por tramos, los factores en la tarjeta y tienes y debes en la misma escala; cierra el lienzo ([ADR 211](DECISIONS/211-calendario-y-analisis-en-el-telefono.md) D16). SW v893.
 
 **CYA.2b - el detalle de una categoría del lienzo, 2026-12-03**
 "En qué se va" con teja y barra, el promedio que dice de qué meses sale y los gastos más grandes con su día y su cuenta ([ADR 211](DECISIONS/211-calendario-y-analisis-en-el-telefono.md) D15). SW v892.
@@ -37,14 +40,11 @@ La banda del mes, el mes con marcas, la agenda partida por tu ingreso y el día 
 **MCD.1i - "Me pagó" en el talón, 2026-12-02**
 El talón baja con lo que te paga y dice qué queda; "Entra a" con lo que tendrá la cuenta; cierra MCD.1 ([ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D12). SW v889.
 
-**MCD.1h - registrar un préstamo en el vale, 2026-12-02**
-A quién, cuánto y de dónde salió; el vale se arma con su talón y lo opcional va al final ([ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D11). SW v888.
-
 ---
 
 ## 3. Qué sigue
 
-- **Calendario y Análisis en el teléfono** ([ADR 211](DECISIONS/211-calendario-y-analisis-en-el-telefono.md)): CYA.1 (el Calendario), CYA.2a (Tus gastos) y CYA.2b (el detalle de una categoría) aplicadas; sigue CYA.2c (Tu situación).
+- **Calendario y Análisis en el teléfono** ([ADR 211](DECISIONS/211-calendario-y-analisis-en-el-telefono.md)): aplicado entero (CYA.1 a CYA.2c, 2026-12-03). Falta probarlo en el Redmi con la letra al 115 %.
 - **Mis cuentas y Me deben en papel** ([ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md), MCD.1): aplicada entera (MCD.1a a 1i, 2026-12-02), las dos secciones en el teléfono. Falta probarla en el Redmi con la letra al 115 %.
 - **Cada dato en su sitio** ([ADR 202](DECISIONS/202-cada-dato-en-su-sitio.md), [203](DECISIONS/203-lo-esencial-en-la-fila-el-resto-en-la-factura.md)): SIT.1 y SIT.2 aplicadas enteras; Movimientos ya usa la fila de Día a día en el teléfono ([ADR 204](DECISIONS/204-movimientos-con-la-fila-de-dia-a-dia.md)).
 - **Movimientos, Gastos y teléfonos** ([ADR 200](DECISIONS/200-movimientos-buscar-y-filtrar.md), [199](DECISIONS/199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md), [198](DECISIONS/198-gastos-accesibles.md)): lienzos aplicados. Falta TalkBack, `text-scale` en el Redmi al 115 % y la isla de un iPhone instalado.

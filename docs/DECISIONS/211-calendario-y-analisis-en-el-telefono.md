@@ -1,9 +1,9 @@
 # ADR 211 - Calendario y Análisis en el teléfono
 
-**Estado:** Aceptada (2026-12-03). Se aplica por rebanadas: CYA.1 (el Calendario, D1 a D9; aplicada el 2026-12-03) y CYA.2 (Análisis): CYA.2a, Tus gastos (D10 a D14; aplicada el 2026-12-03); CYA.2b, el detalle de una categoría (D15; aplicada el 2026-12-03), y CYA.2c, Tu situación, se escribe con su rebanada.
+**Estado:** Aceptada y aplicada entera el 2026-12-03, en cuatro rebanadas: CYA.1 (el Calendario, D1 a D9), CYA.2a (Tus gastos, D10 a D14), CYA.2b (el detalle de una categoría, D15) y CYA.2c (Tu situación, D16).
 **Fecha:** 2026-12-03
 **Autores:** el pedido de Esteban ("vamos a aplicar los cambios sugeridos en este enlace"), con el lienzo de Claude Design "Finko · Calendario y Análisis" (`https://claude.ai/artifact/8ewtY3uSoBuPN4RyJUXaLZ`, fuera del repo; páginas "Calendario", "Análisis" y "Pruebas"); Claude Opus 5.5 (implementación)
-**Relación:** En el teléfono **revisa** el [ADR 134](134-consultar-del-adulto-en-el-telefono.md) D2 a D5 (la tarjeta del mes, lo del mes en listas y la hoja del día), el [ADR 118](118-el-dia-en-hoja-y-las-hojas-se-cierran-de-tres-formas.md) en lo que la hoja del día muestra (sigue siendo hoja y se cierra igual) y el [ADR 111](111-calendario-el-mes-entero-en-el-telefono.md) (el mes entra entero, ahora con marcas en vez de puntos). **Extiende** el papel del [ADR 209](209-un-papel-para-cada-operacion.md) y el [ADR 210](210-mis-cuentas-y-me-deben-en-papel.md) al día del Calendario (la hoja de taco). En Análisis **revisa** el [ADR 176](176-analisis-en-dos-lentes.md) D2 (las cuatro pastillas del periodo y la del encabezado) D5 ("Ver menos" de las otras categorías) y D8 (en el detalle de una categoría, la barra apilada de las subcategorías y su frase); la anatomía de los periodos (D3) y la comparación a la misma altura (D4) siguen. Escritorio no cambia ([ADR 071](071-calendario-como-mapa-del-mes-en-escritorio.md)); el motor tampoco: `eventosDelMes`, `flujoDelMes`, `pendientesDePagoDelMes` y `pagosPendientesDelMes` ([ADR 081](081-calendario-la-forma-del-mes-entradas-incluidas.md), [ADR 187](187-cada-pestana-con-su-cifra-y-cada-vencimiento-con-su-pago.md)) dan las mismas cifras.
+**Relación:** En el teléfono **revisa** el [ADR 134](134-consultar-del-adulto-en-el-telefono.md) D2 a D5 (la tarjeta del mes, lo del mes en listas y la hoja del día), el [ADR 118](118-el-dia-en-hoja-y-las-hojas-se-cierran-de-tres-formas.md) en lo que la hoja del día muestra (sigue siendo hoja y se cierra igual) y el [ADR 111](111-calendario-el-mes-entero-en-el-telefono.md) (el mes entra entero, ahora con marcas en vez de puntos). **Extiende** el papel del [ADR 209](209-un-papel-para-cada-operacion.md) y el [ADR 210](210-mis-cuentas-y-me-deben-en-papel.md) al día del Calendario (la hoja de taco). En Análisis **revisa** el [ADR 176](176-analisis-en-dos-lentes.md) D2 (las cuatro pastillas del periodo y la del encabezado) D5 ("Ver menos" de las otras categorías), D8 (en el detalle de una categoría, la barra apilada de las subcategorías y su frase) y D9 (los cuatro factores en su hoja y la barra de la salud de un solo color); la anatomía de los periodos (D3) y la comparación a la misma altura (D4) siguen. Escritorio no cambia ([ADR 071](071-calendario-como-mapa-del-mes-en-escritorio.md)); el motor tampoco: `eventosDelMes`, `flujoDelMes`, `pendientesDePagoDelMes` y `pagosPendientesDelMes` ([ADR 081](081-calendario-la-forma-del-mes-entradas-incluidas.md), [ADR 187](187-cada-pestana-con-su-cifra-y-cada-vencimiento-con-su-pago.md)) dan las mismas cifras.
 
 ---
 
@@ -75,6 +75,10 @@ El primer mes (o semana) con gastos no inventa la comparación: "3 gastos desde 
 
 Arriba, "‹ Análisis" y el periodo. La cabeza: la teja, el nombre, "11% de tus gastos de noviembre, en 14 gastos", la cifra, la comparación y lo del periodo anterior. "En qué se va": cada subcategoría con su teja, su cifra, su barra y su parte; "Sin detalle", en gris, dice qué junta. "Cómo ha cambiado": seis meses contra el promedio de los anteriores, que dice de qué meses sale ("Tu promedio de junio a octubre"; con uno solo, "Lo de octubre"). "Tus gastos más grandes": la fecha en una ficha ("13" sobre "VIE"), lo anotado y "Viernes 13, con Nequi" o "Miércoles 18, en efectivo".
 
+### D16. Tu situación
+
+"Hoy, jueves 3 de diciembre" encima de todo. La salud: el rótulo en versalitas, el puntaje con su banda y una escala por tramos (crítica, ajustada, buena y excelente, cada uno a su medida) con una marca cuadrada en el puntaje; debajo, "De crítica a excelente" y cuánto falta para el tramo de arriba ("A 1 punto de Buena"). La frase de lo que más la frena y su salida siguen. "De dónde sale el 59" va en la misma tarjeta: los cuatro factores en dos columnas, cada uno con su cifra, su barra y lo que mide; el más bajo, en ámbar. "Lo que realmente tienes": el neto, "Tienes" y "Debes" en barras de la misma escala y "Tus deudas pesan el 30% de lo que tienes."; las filas dicen todos los nombres ("Cuentas, inversión, metas, reservas y por cobrar"; "3 deudas: Crédito libre inversión, Tarjeta Bancolombia y Jorge Ospina") con la cifra en el renglón del título. La renta sigue con su aviso ("Estás cerca de un tope para declarar").
+
 ## Alternativas descartadas
 
 - **Las iniciales en vez del logo.** El lienzo dibuja "AR" o "TI" porque no tiene los logos; la app sí, y son lo que se reconoce de un vistazo (igual que en el [ADR 210](210-mis-cuentas-y-me-deben-en-papel.md)).
@@ -114,3 +118,12 @@ Arriba, "‹ Análisis" y el periodo. La cabeza: la teja, el nombre, "11% de tus
 - **El límite como en el lienzo**: la cifra en negrita y la barra del color de Gastos; pasado el límite, ámbar (gastar no es incumplir, [ADR 019](019-limites-por-rol.md)).
 - **A 320 px con la letra al 130 %**: las cifras de "Cómo ha cambiado" parten en dos renglones ("$464" sobre "mil") antes que pisarse; "Tu límite del mes" y "5 de 14" bajan bajo su título.
 - **"En efectivo" usa la regla de Tesorería** (`esCuentaEfectivo`, reexportada por `analisis/logic.js`, la única capa de Análisis que cruza dominios).
+
+**CYA.2c (Tu situación):**
+
+- **Sale la hoja "De dónde sale"**: los factores van en la tarjeta y `analisis-hoja` ya no la abre.
+- **Tonos propios para la escala, en los dos temas** (`--fk-escala-*`): el ámbar del sistema en claro es oscuro, hecho para texto, y el tramo salía caqui. La escala es decorativa: el puntaje y su banda van en texto.
+- **En la banda más alta** no hay "A N puntos" ni factor en ámbar.
+- **Con más de cuatro deudas**, la fila dice tres y "y N más", como antes: el lienzo trae tres.
+- **"Debes" sigue aunque sea $0**: las dos barras se leen juntas. Con el patrimonio negativo, la frase sigue diciendo por qué ("Hoy debes más de lo que tienes").
+- **"Tienes $X y debes $Y." sale de la frase**: lo dicen las barras.

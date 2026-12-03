@@ -1,7 +1,7 @@
 /**
  * analisis-lienzo.test.js - Análisis del lienzo "Calendario y Análisis" en
- * el teléfono: Tus gastos (CYA.2a, ADR 211 D10 a D14) y el detalle de una
- * categoría (CYA.2b, D15).
+ * el teléfono: Tus gastos (CYA.2a, ADR 211 D10 a D14), el detalle de una
+ * categoría (CYA.2b, D15) y Tu situación (CYA.2c, D16).
  *
  * El periodo en una fila con su hoja, el total en el bosque con gráficas que
  * se consultan, "Otras N" en su sitio, el día con lo anotado, el primer mes
@@ -12,7 +12,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import {
   cambiarPeriodoAnalisis, cambiarLenteAnalisis, alternarOtrasCategorias, abrirCategoriaAnalisis,
-  htmlHojaPeriodo, consultarGrafica,
+  htmlHojaPeriodo, consultarGrafica, aLaSiguienteBanda,
 } from '../../modules/dominio/analisis/telefono.js';
 import { renderAnalisis } from '../../modules/dominio/analisis/view.js';
 import { S } from '../../modules/core/state.js';
@@ -263,5 +263,68 @@ describe('CYA.2b - el detalle de una categoría del lienzo (ADR 211 D15)', () =>
     cambiarPeriodoAnalisis('anio');
     renderAnalisis();
     expect(panel().querySelector('[aria-labelledby="ana-mayores-titulo"] .ana-parte__sub').textContent).toBe('Sábado 10 de octubre, con Bancolombia');
+  });
+});
+
+describe('CYA.2c - Tu situación del lienzo (ADR 211 D16)', () => {
+  const matchMediaReal = window.matchMedia;
+
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2026, 11, 3, 10));
+    window.matchMedia = q => ({ matches: /max-width/.test(q), addEventListener() {} });
+    document.body.innerHTML = '<div id="panel-analisis"></div>';
+    S.config = {};
+    S.cuentas = [
+      { id: 'c1', nombre: 'Bancolombia', saldo: 1_000_000, activa: true },
+      { id: 'c2', nombre: 'Nequi', saldo: 200_000, activa: true },
+      { id: 'c3', nombre: 'Efectivo', saldo: 50_000, activa: true },
+    ];
+    S.compromisos = [
+      { id: 'd1', tipo: 'deuda-entidad', descripcion: 'Crédito libre inversión', saldoTotal: 300_000, cuotaMensual: 50_000, activo: true },
+      { id: 'd2', tipo: 'deuda-entidad', descripcion: 'Tarjeta Bancolombia', saldoTotal: 200_000, cuotaMensual: 40_000, activo: true },
+      { id: 'd3', tipo: 'deuda-personal', descripcion: 'Jorge Ospina', saldoTotal: 100_000, cuotaMensual: 20_000, activo: true },
+    ];
+    S.metas = []; S.apartados = []; S.inversiones = []; S.personales = [];
+    S.ingresos = []; S.ingresosPuntuales = []; S.presupuestos = []; S.categoriasPersonalizadas = [];
+    S.ahorro = { fondoEmergencia: { activo: false }, aportes: [] };
+    S.gastos = GASTOS.map(x => ({ ...x }));
+    cambiarLenteAnalisis('situacion');
+  });
+
+  afterEach(() => {
+    window.matchMedia = matchMediaReal;
+    vi.useRealTimers();
+    cambiarLenteAnalisis('gastos');
+  });
+
+  it('"A 1 punto de Buena": cuánto falta para el tramo de arriba', () => {
+    expect(aLaSiguienteBanda(59)).toBe('A 1 punto de Buena');
+    expect(aLaSiguienteBanda(25)).toBe('A 15 puntos de Ajustada');
+    expect(aLaSiguienteBanda(79)).toBe('A 1 punto de Excelente');
+    expect(aLaSiguienteBanda(80)).toBe('');
+  });
+
+  it('la escala por tramos con su marca y su pie; los factores en la tarjeta, el más bajo en ámbar', () => {
+    renderAnalisis();
+    const num = Number(txt('.ana-salud__num'));
+    expect(panel().querySelector('.ana-escala__marca').style.getPropertyValue('--x')).toBe(`${num}%`);
+    expect(panel().querySelector('.ana-escala__pie').textContent).toBe(`De crítica a excelente${aLaSiguienteBanda(num)}`);
+    const factores = [...panel().querySelectorAll('.ana-factores .ana-factor')];
+    expect(factores.map(f => f.querySelector('.ana-factor__nombre').textContent)).toEqual(['Deuda', 'Liquidez', 'Control', 'Ahorro']);
+    expect(factores[0].querySelector('.ana-factor__valor').textContent).toMatch(/^\d+ de 100$/);
+    expect(panel().querySelectorAll('.ana-factor--bajo')).toHaveLength(num >= 80 ? 0 : 1);
+    expect(txt('#ana-factores-titulo')).toBe(`De dónde sale el ${num}`);
+  });
+
+  it('tienes y debes en la misma escala, la frase del peso y las filas con todos los nombres', () => {
+    renderAnalisis();
+    const anchos = [...panel().querySelectorAll('.ana-balanza__barra > span')].map(s => s.style.width);
+    expect(anchos).toEqual(['100%', '48%']);
+    expect(txt('.ana-balanza--debes .ana-balanza__linea')).toBe('Debes $600.000');
+    expect(panel().querySelector('.ana-tienes .ana-texto').innerHTML).toBe('Tus deudas pesan el <strong>48% de lo que tienes</strong>.');
+    const debes = panel().querySelector('.ana-fila[data-hoja="debes"]');
+    expect(debes.querySelector('.ana-fila__linea .ana-fila__monto').textContent).toBe('$600.000');
+    expect(debes.querySelector('.ana-fila__sub').textContent).toBe('3 deudas: Crédito libre inversión, Tarjeta Bancolombia y Jorge Ospina');
   });
 });

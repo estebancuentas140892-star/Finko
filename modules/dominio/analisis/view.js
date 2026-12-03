@@ -379,7 +379,7 @@ function _renderEmptyAnalisis() {
  * cuáles" (D6). El detalle de gastos ya no es fila en el teléfono (D6): su
  * rama queda para quien la pida.
  *
- * @param {'detalle' | 'renta' | 'factores' | 'tienes' | 'debes' | 'hormiga' | 'periodo'} cual
+ * @param {'detalle' | 'renta' | 'tienes' | 'debes' | 'hormiga' | 'periodo'} cual
  * @returns {string} HTML del cuerpo de `#modal-detalle-fila`.
  */
 export function htmlHojaAnalisis(cual) {
@@ -388,7 +388,7 @@ export function htmlHojaAnalisis(cual) {
   const mes  = Number(fechaHoy.slice(5, 7));
   if (cual === 'hormiga') return htmlHojaHormiga(fechaHoy);
   if (cual === 'periodo') return htmlHojaPeriodo(fechaHoy);
-  if (cual === 'factores' || cual === 'tienes' || cual === 'debes') {
+  if (cual === 'tienes' || cual === 'debes') {
     const { resumen } = _calcularDatosAnalisisMemo(
       S.gastos, S.compromisos, S.cuentas, S.metas, S.apartados, S.inversiones, S.personales, anio, mes,
       topeHormiga(S.config),

@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(analisis): CYA.2c, Tu situación del lienzo · 2026-12-03
+
+[ADR 211](DECISIONS/211-calendario-y-analisis-en-el-telefono.md) D16; cierra CYA.2 y el lienzo "Finko · Calendario y Análisis", aplicado entero. Ficha: [`contexto/analisis.md`](contexto/analisis.md). SW v893.
+
+- **La salud en una escala por tramos** (crítica, ajustada, buena y excelente, a su medida) con su marca en el puntaje, "De crítica a excelente" y "A 1 punto de Buena". Tonos propios en los dos temas (`--fk-escala-*`).
+- **"De dónde sale el 59" en la tarjeta**: los cuatro factores en dos columnas con cifra, barra y lo que miden; el más bajo, en ámbar. Sale la hoja de los factores.
+- **"Lo que realmente tienes"**: "Tienes" y "Debes" en barras de la misma escala y "Tus deudas pesan el 30% de lo que tienes."; las filas dicen todos los nombres, con la cifra en el renglón del título (ya no se corta la lista de deudas).
+- **Accesibilidad medida**: `a11y-calendario-analisis.test.js` pasa axe (WCAG 2.2 AA) y mide zonas de 44 px tocando en el Calendario, el taco, Tus gastos, la hoja del periodo, el año, una categoría y Tu situación, en los dos temas.
+- Pruebas: `analisis-lienzo.test.js` suma 3 (19); `analisis-telefono` y `movil-mv2` sin la hoja de los factores; `a11y-calendario-analisis.test.js` (4). Unitarias 6676/6676, E2E 717/717 (2 saltadas) con `--workers=2`.
+
 ### feat(analisis): CYA.2b, el detalle de una categoría del lienzo · 2026-12-03
 
 [ADR 211](DECISIONS/211-calendario-y-analisis-en-el-telefono.md) D15. Ficha: [`contexto/analisis.md`](contexto/analisis.md). SW v892.

@@ -46,6 +46,28 @@ const _BANDA = {
   critica: 'Crítica',
 };
 
+/** Las cuatro bandas del puntaje, de abajo arriba, con dónde empieza cada una (`clasificarScore`). */
+const _BANDAS = [
+  { banda: 'critica',   desde: 0 },
+  { banda: 'ajustada',  desde: 40 },
+  { banda: 'buena',     desde: 60 },
+  { banda: 'excelente', desde: 80 },
+];
+
+/**
+ * "A 1 punto de Buena": cuánto le falta al puntaje para la banda de arriba
+ * (ADR 211 D16). En la más alta, nada.
+ *
+ * @param {number} score
+ * @returns {string}
+ */
+export function aLaSiguienteBanda(score) {
+  const sig = _BANDAS.find(b => b.desde > score);
+  if (!sig) return '';
+  const n = Math.ceil(sig.desde - score);
+  return `A ${n} ${n === 1 ? 'punto' : 'puntos'} de ${_BANDA[sig.banda]}`;
+}
+
 /** Los cuatro factores, con lo que mide cada uno dicho en una línea. */
 export const FACTORES_TELEFONO = [
   { key: 'deuda',    label: 'Deuda',    desc: 'Cuánto pesan tus deudas' },
@@ -103,7 +125,7 @@ function _htmlLentes() {
  */
 export function loQueFrena(banda, factors) {
   if (banda === 'excelente') return { frase: 'Vas muy bien: tu base financiera es sólida.', salida: null };
-  const peor = FACTORES_TELEFONO.reduce((min, x) => (factors[x.key] < factors[min.key] ? x : min), FACTORES_TELEFONO[0]);
+  const peor = _peorFactor(factors);
   const salida = _SALIDA[peor.key];
   // Con la banda buena no hay nada que frene: hay algo que puede mejorar.
   if (banda === 'buena') {
@@ -119,6 +141,11 @@ export function loQueFrena(banda, factors) {
     return { frase, salida };
   }
   return { frase: `Lo que más la frena ${peor.key === 'control' ? 'son' : 'es'} ${_LO_QUE[peor.key]}.`, salida };
+}
+
+/** El factor más bajo (el primero, si empatan). */
+function _peorFactor(factors) {
+  return FACTORES_TELEFONO.reduce((min, x) => (factors[x.key] < factors[min.key] ? x : min), FACTORES_TELEFONO[0]);
 }
 
 /** Cada factor dicho como cosa, para "Lo que más la frena es ...". */
@@ -199,8 +226,9 @@ function _fila({ hoja, teja, titulo, sub, monto = '', extra = '' }) {
   return `
         <button type="button" class="ana-fila" data-action="analisis-hoja" data-hoja="${hoja}" aria-haspopup="dialog">
           ${teja}
-          <span class="ana-fila__textos"><span class="ana-fila__titulo">${titulo}</span><span class="ana-fila__sub">${sub}</span>${extra}</span>
-          ${monto ? `<span class="ana-fila__monto">${monto}</span>` : ''}
+          <span class="ana-fila__textos">${monto
+    ? `<span class="ana-fila__linea"><span class="ana-fila__titulo">${titulo}</span><span class="ana-fila__monto">${monto}</span></span>`
+    : `<span class="ana-fila__titulo">${titulo}</span>`}<span class="ana-fila__sub">${sub}</span>${extra}</span>
           <svg class="icon ana-fila__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
         </button>`;
 }
@@ -264,6 +292,18 @@ function _htmlTuSituacion({ resumen, lecturas, anio, fechaHoy, criterios }) {
   const { score, banda } = _salud(resumen);
   const frena = loQueFrena(banda, score.factors);
 
+  // La escala (ADR 211 D16): los cuatro tramos a su medida y la marca en
+  // el puntaje; debajo, cuánto falta para el tramo de arriba.
+  const siguiente = aLaSiguienteBanda(score.score);
+  const tramos = _BANDAS.map((b, i) => `<span class="ana-escala__tramo ana-escala__tramo--${b.banda}" style="flex-grow:${(_BANDAS[i + 1]?.desde ?? 100) - b.desde}"></span>`).join('');
+  // Los factores en la tarjeta: el más bajo en ámbar, salvo en la banda más alta.
+  const bajo = banda === 'excelente' ? null : _peorFactor(score.factors).key;
+  const factores = FACTORES_TELEFONO.map(x => `
+            <li class="ana-factor${x.key === bajo ? ' ana-factor--bajo' : ''}">
+              <span class="ana-factor__linea"><span class="ana-factor__nombre">${x.label}</span><span class="ana-factor__valor">${score.factors[x.key]}<span class="sr-only"> de 100</span></span></span>
+              <span class="ana-barra ana-factor__barra" aria-hidden="true"><span style="width:${score.factors[x.key]}%"></span></span>
+              <span class="ana-factor__desc">${x.desc}</span>
+            </li>`).join('');
   const salud = `
     <section class="ana-tarjeta ana-salud" aria-labelledby="ana-salud-titulo">
       <div class="ana-tarjeta__cuerpo">
@@ -272,11 +312,16 @@ function _htmlTuSituacion({ resumen, lecturas, anio, fechaHoy, criterios }) {
           <span class="ana-salud__num">${score.score}</span><span class="ana-salud__de">de 100</span>
           <span class="ana-salud__banda ana-salud__banda--${banda}"><svg class="icon" aria-hidden="true"><use href="#${banda === 'excelente' || banda === 'buena' ? 'i-check' : 'i-alert'}"/></svg>${_BANDA[banda]}</span>
         </p>
-        <span class="ana-barra ana-barra--salud ana-barra--${banda}" aria-hidden="true"><span style="width:${score.score}%"></span></span>
+        <span class="ana-escala" aria-hidden="true"><span class="ana-escala__tramos">${tramos}</span><span class="ana-escala__marca" style="--x:${Math.max(0, Math.min(100, score.score))}%"></span></span>
+        <p class="ana-escala__pie"><span>De crítica a excelente</span>${siguiente ? `<strong>${siguiente}</strong>` : ''}</p>
         <p class="ana-salud__frase">${_esc(frena.frase)}</p>
         ${frena.salida ? `<a class="ana-salida" href="${frena.salida.href}">${_esc(frena.salida.texto)}<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>` : ''}
       </div>
-      ${_fila({ hoja: 'factores', teja: '', titulo: `De dónde sale el ${score.score}`, sub: 'Deuda, liquidez, control y ahorro' })}
+      <div class="ana-factores">
+        <h3 class="ana-rotulo" id="ana-factores-titulo">De dónde sale el ${score.score}</h3>
+        <ul class="ana-factores__lista" role="list" aria-labelledby="ana-factores-titulo">${factores}
+        </ul>
+      </div>
     </section>`;
 
   // Lo que realmente tienes: el neto, una frase y dos filas (lo que tienes y
@@ -284,14 +329,16 @@ function _htmlTuSituacion({ resumen, lecturas, anio, fechaHoy, criterios }) {
   const { activos, pasivos, patrimonioNeto } = resumen;
   const partes = _partesConValor(activos);
   const neto = oculto ? SALDO_MASCARA : `${patrimonioNeto < 0 ? '−' : ''}${f(Math.abs(patrimonioNeto))}`;
-  const lectura = _esc(lecturas?.patrimonio ?? '').replace(/(\d+% de lo que tienes)/, '<strong>$1</strong>');
+  const lectura = _esc(lecturas?.patrimonio ?? '')
+    .replace(/^Tus deudas equivalen al (\d+% de lo que tienes)/, 'Tus deudas pesan el $1')
+    .replace(/(\d+% de lo que tienes)/, '<strong>$1</strong>');
   const deudas = _deudasConSaldo();
   const filaTienes = partes.length > 0
     ? _fila({
       hoja: 'tienes',
       teja: tejaCategoria('i-saldo', 'tesoreria'),
       titulo: 'Lo que tienes',
-      sub: _esc(nombresEnLinea(partes.map(p => p.label), { minuscula: true })),
+      sub: _esc(_enLista(partes.map((p, i) => (i > 0 ? p.label.charAt(0).toLowerCase() + p.label.slice(1) : p.label)))),
       monto: m(activos.total),
     })
     : '';
@@ -301,12 +348,19 @@ function _htmlTuSituacion({ resumen, lecturas, anio, fechaHoy, criterios }) {
   const filaDebes = pasivos.cantidadDeudas > 0
     ? _fila({ hoja: 'debes', teja: tejaCategoria('i-deudas', 'compromisos'), titulo: 'Lo que debes', sub: subDebes, monto: m(pasivos.total) })
     : '';
+  // Tienes y debes en la misma escala (ADR 211 D16): la mayor llena la barra.
+  const tope = Math.max(Number(activos.total) || 0, Number(pasivos.total) || 0, 1);
+  const balanza = (clase, etiqueta, valor) => `
+        <div class="ana-balanza ana-balanza--${clase}">
+          <span class="ana-balanza__linea"><span>${etiqueta}</span><strong>${m(valor)}</strong></span>
+          <span class="ana-barra ana-balanza__barra" aria-hidden="true"><span style="width:${Math.round(((Number(valor) || 0) / tope) * 100)}%"></span></span>
+        </div>`;
   const tienes = `
     <section class="ana-tarjeta ana-tienes" aria-labelledby="ana-tienes-titulo">
       <div class="ana-tarjeta__cuerpo">
         <h2 class="ana-rotulo" id="ana-tienes-titulo">Lo que realmente tienes</h2>
-        <p class="ana-neto${patrimonioNeto < 0 ? ' ana-neto--negativo' : ''}">${neto}</p>
-        <p class="ana-texto">Tienes ${m(activos.total)} y debes ${m(pasivos.total)}.${lectura ? ` ${lectura}` : ''}</p>
+        <p class="ana-neto${patrimonioNeto < 0 ? ' ana-neto--negativo' : ''}">${neto}</p>${balanza('tienes', 'Tienes', activos.total)}${balanza('debes', 'Debes', pasivos.total)}
+        ${lectura ? `<p class="ana-texto">${lectura}</p>` : ''}
       </div>${filaTienes}${filaDebes}
     </section>`;
 
@@ -335,27 +389,16 @@ function _cabezaHoja({ teja, titulo, sub }) {
 }
 
 /**
- * La hoja de una fila de Tu situación (ADR 176 D9): los cuatro factores, las
- * partes de lo que tienes o las deudas.
+ * La hoja de una fila de Tu situación (ADR 176 D9): las partes de lo que
+ * tienes o las deudas. Los factores van en la tarjeta (ADR 211 D16).
  *
- * @param {'factores' | 'tienes' | 'debes'} cual
+ * @param {'tienes' | 'debes'} cual
  * @param {object} resumen - el de la vista.
  * @returns {string} HTML del cuerpo de `#modal-detalle-fila`.
  */
 export function htmlHojaSituacion(cual, resumen) {
   const oculto = montosOcultos('analisis');
   const m = (n) => (oculto ? SALDO_MASCARA_CUENTA : f(n));
-  if (cual === 'factores') {
-    const { score } = _salud(resumen);
-    return `${_cabezaHoja({ teja: `<span class="analisis-grupo__teja detalle-fila__icono" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-analisis"/></svg></span>`, titulo: `De dónde sale el ${score.score}`, sub: 'Cuatro factores de 0 a 100: el puntaje los pondera' })}
-    <div class="ana-tarjeta ana-hoja">${FACTORES_TELEFONO.map(x => `
-      <div class="ana-factor">
-        <span class="ana-factor__textos"><span class="ana-factor__nombre">${x.label}</span><span class="ana-factor__desc">${x.desc}</span></span>
-        <span class="ana-barra ana-factor__barra" aria-hidden="true"><span style="width:${score.factors[x.key]}%"></span></span>
-        <span class="ana-factor__valor" aria-label="${x.label}: ${score.factors[x.key]} de 100">${score.factors[x.key]}</span>
-      </div>`).join('')}
-    </div>`;
-  }
   if (cual === 'tienes') {
     const { activos } = resumen;
     const partes = _partesConValor(activos);

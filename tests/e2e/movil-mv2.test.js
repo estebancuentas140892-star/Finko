@@ -1544,8 +1544,9 @@ test.describe('MV2.30 - Análisis en el teléfono (ADR 134 D7)', () => {
     await page.locator('.ana-fila[data-hoja="tienes"]').click();
     await expect(hoja.locator('#detalle-fila-titulo')).toHaveText('Lo que tienes');
     await page.keyboard.press('Escape');
-    await page.locator('.ana-fila[data-hoja="factores"]').click();
-    await expect(hoja.locator('.ana-factor')).toHaveCount(4);
+    // Los cuatro factores van en la tarjeta de la salud (ADR 211 D16).
+    await expect(page.locator('.ana-salud .ana-factores .ana-factor')).toHaveCount(4);
+    await expect(page.locator('.ana-fila[data-hoja="factores"]')).toHaveCount(0);
   });
 
   test('Tus gastos por periodo: día, semana, mes y año con flechas (ADR 176 D2 a D5 y D7)', async ({ page }) => {
