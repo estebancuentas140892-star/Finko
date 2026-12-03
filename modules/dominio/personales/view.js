@@ -23,7 +23,7 @@ import {
   calcularRendimiento,
   estadisticasPorPersona,
 } from './logic.js';
-import { htmlPersonalesTelefono } from './telefono.js';
+import { htmlPersonalesTelefono, htmlPuenteDeudas } from './telefono.js';
 import { montosOcultos } from '../../infra/privacidad.js';
 
 /**
@@ -405,7 +405,22 @@ function _renderHistorialAbonos(prestamo, conInteres, m) {
  * dentro de la tarjeta del banner (como el vacío de Reservas, ADR 133 D4).
  */
 function _renderEmptyState() {
+  // MCD.1f (ADR 210 D9): en el teléfono, un vale vacío dibujado, "Nadie te
+  // debe dinero", el botón y el puente a Deudas; en escritorio, el de siempre.
   return `
+    <div class="medeben-vacio">
+      <div class="medeben-vacio__vale" aria-hidden="true">
+        <span class="medeben-vacio__cara"></span>
+        <span class="medeben-vacio__raya medeben-vacio__raya--larga"></span>
+        <span class="medeben-vacio__monto"></span>
+        <span class="medeben-vacio__raya"></span>
+        <span class="medeben-vacio__raya medeben-vacio__raya--corta"></span>
+      </div>
+      <h2 class="medeben-vacio__t">Nadie te debe dinero</h2>
+      <p class="medeben-vacio__s">Cuando le prestes a alguien, anótalo. Verás cuánto te ha devuelto y cuánto falta.</p>
+      <button type="button" class="btn btn-primary medeben-vacio__boton" data-action="nuevo-personal">${icon('plus')}Registrar un préstamo</button>
+      ${htmlPuenteDeudas()}
+    </div>
     <div class="empty-state">
       <div class="empty-state__icon">${emptyArt('personales')}</div>
       <p class="empty-state__title">Nadie te debe nada (o no lo registraste)</p>

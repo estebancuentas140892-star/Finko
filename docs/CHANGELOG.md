@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(personales): MCD.1f, la vista de Me deben del lienzo · 2026-12-02
+
+[ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D8 y D9. Ficha: [`contexto/me-deben.md`](contexto/me-deben.md). SW v886.
+
+- **La cabecera con su frase y el "+"**; el total en el bosque con lo devuelto y las iniciales de quienes te deben ("3 personas te deben").
+- **Cada préstamo con sus iniciales**, lo devuelto en verde, la fecha pactada en rojo o ámbar, "Solo seguimiento" como etiqueta y "Me pagó" bajo el círculo; sale la nota "Toca el círculo".
+- **"+ Registrar un préstamo" cierra la lista** y el puente "¿Tú le debes a alguien? Eso va en Gastos › Deudas" lleva a Deudas.
+- **Nadie te debe**: bajo el banner, el vale vacío dibujado, "Nadie te debe dinero", un solo botón y el puente.
+- Pruebas: E2E de la vista, el vacío y 320 px al 130 % (`mis-cuentas-papel.test.js`); `personales-telefono` y `movil-mv2` a la vista nueva (la del ojo de toda pantalla exime a Me deben vacío, que no tiene montos). Unitarias 6639/6639 (2 saltadas por la fecha), E2E 701/701 (3 saltadas; "dos dispositivos abiertos" de `nube` pasó al reintento; la del ojo de `movil-mv2` se ajustó al vacío y su archivo pasó entero) con `--workers=2`.
+
 ### feat(cuentas): MCD.1e, la tarjeta de crédito en su papel · 2026-12-02
 
 [ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D7. Fichas: [`contexto/mis-cuentas.md`](contexto/mis-cuentas.md), [`contexto/deudas.md`](contexto/deudas.md). SW v885.

@@ -431,3 +431,79 @@ test.describe('MCD.1e - la tarjeta de crédito en su papel (ADR 210 D7)', () => 
     await expect(page.locator('#modal-compromiso[data-open] #comp-cupo')).toHaveValue('4.000.000');
   });
 });
+
+const HACE = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const ESTADO_MD = () => estadoBase({
+  cuentas: ESTADO().cuentas,
+  personales: [
+    { id: 'p1', persona: 'Andrés Gómez', monto: 500_000, pagado: 200_000, fecha: HACE(29), fechaLimite: HACE(4), motivo: 'Para el arriendo', cuentaId: 'c1', liquidado: false,
+      abonos: [{ id: 'a1', fecha: HACE(22), monto: 100_000, aCapital: 100_000, aInteres: 0, cuentaId: 'c1' }, { id: 'a2', fecha: HACE(8), monto: 100_000, aCapital: 100_000, aInteres: 0, cuentaId: 'c1' }] },
+    { id: 'p2', persona: 'Tía Marta', monto: 250_000, pagado: 0, fecha: HACE(62), motivo: 'Para el mercado', liquidado: false },
+    { id: 'p4', persona: 'Laura', monto: 150_000, pagado: 150_000, fecha: HACE(30), fechaLimite: HACE(2), motivo: 'Para el bus', cuentaId: 'c1', liquidado: true,
+      abonos: [{ id: 'a4', fecha: HACE(11), monto: 150_000, aCapital: 150_000, aInteres: 0, cuentaId: 'c1' }] },
+  ],
+});
+
+test.describe('MCD.1f - la vista de Me deben (ADR 210 D8 y D9)', () => {
+  test.use({ viewport: { width: 393, height: 873 }, hasTouch: true });
+
+  test('la cabecera, el total con quiénes te deben, las filas, "+ Registrar un préstamo" y el puente a Deudas', async ({ page }) => {
+    await sembrar(page, ESTADO_MD());
+    await page.goto('/#personales');
+    await expect(page.locator('#sec-personales.active')).toBeVisible({ timeout: 10_000 });
+    const cab = page.locator('#sec-personales > .section__header');
+    await expect(cab.locator('.section__linea')).toHaveText('Dinero que prestaste y te van a devolver');
+    await expect(cab.locator('[data-action="nuevo-personal"]')).toBeVisible();
+
+    await expect(page.locator('.medeben-total__cifra')).toHaveText('$550.000');
+    await expect(page.locator('.medeben-total__quienes')).toContainText('2 personas te deben');
+    await expect(page.locator('.medeben-total__cara')).toHaveText(['AG', 'TM']);
+    await expect(page.locator('.medeben-nota')).toHaveCount(0);
+
+    const andres = page.locator('.medeben-fila', { has: page.locator('[data-id="p1"]') }).first();
+    await expect(andres.locator('.medeben-fila__teja--ini')).toHaveText('AG');
+    await expect(andres.locator('.medeben-fila__cuando--peligro')).toContainText('Pactó devolver el');
+    await expect(andres.locator('.medeben-fila__pago-t')).toHaveText('Me pagó');
+    const marta = page.locator('.medeben-fila', { has: page.locator('[data-id="p2"]') }).first();
+    await expect(marta.locator('.medeben-fila__detalle')).toHaveText('Prestado hace 2 meses · para el mercado');
+    await expect(marta.locator('.medeben-fila__etiqueta')).toHaveText('Solo seguimiento');
+    await expect(page.locator('.medeben-fila--pagado .medeben-fila__linea')).toHaveText('$150.000 · te pagó todo');
+
+    await page.locator('.medeben-mas').click();
+    await expect(page.locator('#modal-personal[data-open]')).toHaveCount(1);
+    await page.keyboard.press('Escape');
+    await page.locator('.medeben-puente').click();
+    await expect(page).toHaveURL(/#deudas$/);
+  });
+
+  test('nadie te debe: el vale vacío, un solo botón y el puente', async ({ page }) => {
+    await sembrar(page, estadoBase({ cuentas: ESTADO().cuentas }));
+    await page.goto('/#personales');
+    const sec = page.locator('#sec-personales');
+    await expect(sec.locator('.medeben-vacio__t')).toHaveText('Nadie te debe dinero', { timeout: 10_000 });
+    await expect(sec.locator('.section__header [data-action="nuevo-personal"]')).toBeHidden();
+    await expect(sec.locator('[data-action="nuevo-personal"]:visible')).toHaveCount(1);
+    await expect(sec.locator('.medeben-vacio .medeben-puente')).toBeVisible();
+  });
+});
+
+test.describe('MCD.1f - Me deben a 320 px con la letra al 130 % (ADR 210 D13)', () => {
+  test.use({ viewport: { width: 320, height: 640 }, hasTouch: true });
+
+  test('sin desplazamiento de lado y sin textos cortados', async ({ page }) => {
+    await sembrar(page, ESTADO_MD());
+    await page.addInitScript(() => {
+      document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '20.8px'; });
+    });
+    await page.goto('/#personales');
+    await expect(page.locator('#sec-personales.active')).toBeVisible({ timeout: 10_000 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    const cortados = await page.evaluate(() => [...document.querySelectorAll(
+      '.medeben-total__cifra, .medeben-total__chip, .medeben-total__quienes, .medeben-fila__nombre, .medeben-fila__linea, '
+      + '.medeben-fila__etiqueta, .medeben-fila__pago-t, .medeben-grupo__titulo, .medeben-grupo__suma, .medeben-mas, .medeben-puente__t',
+    )].filter(e => e.getBoundingClientRect().width > 0)
+      .filter(e => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().right > 320)
+      .map(e => e.textContent.trim()));
+    expect(cortados).toEqual([]);
+  });
+});

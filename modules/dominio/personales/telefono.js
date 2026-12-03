@@ -1,5 +1,8 @@
 /**
- * personales/telefono.js - Me deben en el teléfono (ADR 135 D7).
+ * personales/telefono.js - Me deben en el teléfono (ADR 135 D7; MCD.1f,
+ * ADR 210 D8 y D9: el total en el bosque con las iniciales de quienes te
+ * deben, las filas con sus iniciales y "Me pagó" bajo el círculo, "+ Registrar
+ * un préstamo" y el puente a Gastos › Deudas).
  *
  * El tablero "rediseño4" dice lo mismo que la lista de escritorio, en filas:
  * arriba "Te deben" suelto con lo devuelto en una pastilla y su barra; los
@@ -19,6 +22,29 @@ import {
   historialAbonos, tieneInteres,
 } from './logic.js';
 import { montosOcultos } from '../../infra/privacidad.js';
+
+/** Las iniciales de una persona ("Andrés Gómez" → "AG"). */
+export function inicialesPersona(nombre) {
+  return String(nombre ?? '').trim().split(/\s+/).filter(Boolean).slice(0, 2)
+    .map(p => p.charAt(0).toUpperCase()).join('');
+}
+
+/** "Para el mercado" a mitad de frase: "para el mercado". */
+const _enFrase = (s) => (s ? s.charAt(0).toLowerCase() + s.slice(1) : s);
+
+/**
+ * MCD.1f (ADR 210 D8 y D9): "¿Tú le debes a alguien? Eso va en Gastos ›
+ * Deudas": lo que no es Me deben, a un toque.
+ * @returns {string}
+ */
+export function htmlPuenteDeudas() {
+  return `
+    <a class="medeben-puente" href="#deudas">
+      <span class="medeben-puente__ico" aria-hidden="true">${icon('deudas')}</span>
+      <span class="medeben-puente__t">¿Tú le debes a alguien? Eso va en <strong>Gastos › Deudas</strong></span>
+      ${icon('chevron-right')}
+    </a>`;
+}
 
 /** Días enteros entre una fecha ISO y `hoy`, a medianoche. */
 function _diasDesde(iso, hoy) {
@@ -69,7 +95,7 @@ function _fila(p, hoy, m) {
   const liquidado = pendiente <= 0;
 
   if (liquidado) {
-    const partes = [`<strong class="medeben-fila__monto">${m(p.monto)}</strong>`, motivo && _esc(motivo), 'te pagó todo'].filter(Boolean);
+    // MCD.1f (ADR 210 D8): "$150.000 · te pagó todo"; el motivo va en su vale.
     return `
         <li class="medeben-fila medeben-fila--pagado">
           <button type="button" class="medeben-fila__abrir" data-action="personal-detalle" data-id="${id}"
@@ -77,8 +103,9 @@ function _fila(p, hoy, m) {
             <span class="medeben-fila__teja medeben-fila__teja--pagado" aria-hidden="true">${icon('check')}</span>
             <span class="medeben-fila__textos">
               <span class="medeben-fila__nombre">${persona}</span>
-              <span class="medeben-fila__linea">${partes.join(' · ')}</span>
+              <span class="medeben-fila__linea"><strong class="medeben-fila__monto">${m(p.monto)}</strong> · te pagó todo</span>
             </span>
+            <span class="medeben-fila__chev" aria-hidden="true">${icon('chevron-right')}</span>
           </button>
         </li>`;
   }
@@ -89,27 +116,27 @@ function _fila(p, hoy, m) {
   const cuandoHtml = cuando.tono
     ? `<span class="medeben-fila__cuando medeben-fila__cuando--${cuando.tono}">${_esc(cuando.texto)}</span>`
     : _esc(cuando.texto);
-  const detalle = [
-    cuandoHtml,
-    motivo && _esc(motivo),
-    !p.cuentaId && '<span class="medeben-fila__cuando medeben-fila__cuando--atencion">solo seguimiento</span>',
-  ].filter(Boolean).join(' · ');
+  // MCD.1f (ADR 210 D8): con fecha pactada, la fecha; sin ella, desde cuándo
+  // y para qué. "Solo seguimiento" es una etiqueta aparte.
+  const detalle = [cuandoHtml, !p.fechaLimite && motivo && _esc(_enFrase(motivo))].filter(Boolean).join(' · ');
+  const seguimiento = p.cuentaId ? '' : '<span class="medeben-fila__etiqueta">Solo seguimiento</span>';
 
   return `
         <li class="medeben-fila">
           <button type="button" class="medeben-fila__abrir" data-action="personal-detalle" data-id="${id}"
                   aria-haspopup="dialog" aria-label="Ver detalle: ${persona}">
-            <span class="medeben-fila__teja" aria-hidden="true">${icon('personales')}</span>
+            <span class="medeben-fila__teja medeben-fila__teja--ini" aria-hidden="true">${_esc(inicialesPersona(p.persona))}</span>
             <span class="medeben-fila__textos">
               <span class="medeben-fila__nombre">${persona}</span>
               <span class="medeben-fila__linea"><strong class="medeben-fila__monto">${m(pendiente)}</strong> por cobrar${abonado ? ` · de ${m(p.monto)}` : ''}</span>
               ${abonado ? `<span class="medeben-barra medeben-barra--fila" aria-hidden="true"><span style="width:${pct}%"></span></span>` : ''}
-              <span class="medeben-fila__linea medeben-fila__detalle">${detalle}</span>
+              <span class="medeben-fila__linea medeben-fila__detalle">${detalle}</span>${seguimiento}
             </span>
           </button>
           <button type="button" class="medeben-fila__pago" data-action="pagar-personal" data-id="${id}"
                   aria-label="Me pagó ${persona}">
             <span class="medeben-fila__circulo" aria-hidden="true">${icon('check')}</span>
+            <span class="medeben-fila__pago-t" aria-hidden="true">Me pagó</span>
           </button>
         </li>`;
 }
@@ -126,23 +153,25 @@ export function htmlPersonalesTelefono({ lista, hoy, oculto, porPersona = '' }) 
   const { vencidos, vencenHoy, sinFecha, adelante, liquidados } = agruparPersonalesPorUrgencia(lista, hoy);
   const pctDevuelto = r.totalPrestado > 0 ? Math.min(100, Math.round((r.totalCobrado / r.totalPrestado) * 100)) : 0;
 
+  // MCD.1f (ADR 210 D8): quienes te deben, por sus iniciales (tres a la vista).
+  const deudores = [...new Set(lista.filter(p => calcularPendiente(p, hoy) > 0).map(p => String(p.persona ?? '').trim()).filter(Boolean))];
+  const caras = deudores.slice(0, 3).map(n => `<span class="medeben-total__cara">${_esc(inicialesPersona(n))}</span>`).join('');
+  const quienes = deudores.length === 0 ? ''
+    : `<p class="medeben-total__quienes"><span class="medeben-total__caras" aria-hidden="true">${caras}</span><span>${deudores.length === 1 ? '1 persona te debe' : `${deudores.length} personas te deben`}</span></p>`;
   const total = `
     <section class="medeben-total" aria-label="Te deben">
       <p class="medeben-total__rotulo">Te deben</p>
       <p class="medeben-total__cifra">${oculto ? SALDO_MASCARA : f(r.totalPendiente)}</p>
-      <p class="medeben-total__chip">${icon('personales')}<span>Te han devuelto <strong>${m(r.totalCobrado)}</strong> de ${m(r.totalPrestado)}</span></p>
+      <p class="medeben-total__chip"><span>Te han devuelto <strong>${m(r.totalCobrado)}</strong> de ${m(r.totalPrestado)}</span></p>
       <span class="medeben-barra" aria-hidden="true"><span style="width:${pctDevuelto}%"></span></span>
+      ${quienes}
     </section>`;
-
-  const hayActivos = vencidos.length + vencenHoy.length + sinFecha.length + adelante.length > 0;
-  const nota = hayActivos ? `
-    <p class="medeben-nota"><span class="medeben-fila__circulo medeben-fila__circulo--nota" aria-hidden="true">${icon('check')}</span><span>Toca el círculo cuando te paguen, aunque sea una parte. Finko te pregunta cuánto y a qué cuenta entró.</span></p>` : '';
 
   const grupo = (titulo, g, conSuma = true) => {
     if (g.length === 0) return '';
     const suma = g.reduce((s, p) => s + Math.max(0, calcularPendiente(p, hoy)), 0);
     return `
-    <section class="medeben-grupo" aria-label="${titulo}">
+    <section class="medeben-grupo${titulo === 'La fecha ya pasó' ? ' medeben-grupo--vencido' : ''}" aria-label="${titulo}">
       <div class="medeben-grupo__cabeza">
         <h2 class="medeben-grupo__titulo${conSuma ? '' : ' medeben-grupo__titulo--pasado'}">${titulo}</h2>
         ${conSuma ? `<p class="medeben-grupo__suma">${m(suma)}</p>` : ''}
@@ -154,13 +183,14 @@ export function htmlPersonalesTelefono({ lista, hoy, oculto, porPersona = '' }) 
 
   return `
     ${total}
-    ${nota}
     ${grupo('La fecha ya pasó', vencidos)}
     ${grupo('La fecha es hoy', vencenHoy)}
     ${grupo('Sin fecha pactada', sinFecha)}
     ${grupo('Con fecha por delante', adelante)}
     ${grupo('Ya te pagaron', liquidados, false)}
-    ${porPersona}`;
+    <button type="button" class="medeben-mas" data-action="nuevo-personal">${icon('plus')}Registrar un préstamo</button>
+    ${porPersona}
+    ${htmlPuenteDeudas()}`;
 }
 
 /**

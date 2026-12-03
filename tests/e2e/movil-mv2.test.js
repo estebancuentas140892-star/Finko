@@ -474,6 +474,12 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await page.goto('/#movimientos');
     for (const sec of ['movimientos', 'fondo', 'metas', 'apartados', 'inversion', 'tesoreria', 'personales', 'agenda', 'analisis']) {
       await page.goto(`/#${sec}`);
+      await expect(page.locator(`#sec-${sec}.active`)).toBeVisible({ timeout: 10_000 });
+      // MCD.1f (ADR 210 D9): Me deben sin préstamos no tiene montos ni ojo.
+      if (sec === 'personales' && await page.locator('#sec-personales .medeben-vacio').count()) {
+        await expect(page.locator('#sec-personales > .section__header .section__ojo')).toBeHidden();
+        continue;
+      }
       await expect(page.locator(`#sec-${sec} > .section__header .section__ojo`), sec).toBeVisible({ timeout: 10_000 });
     }
     // Ajustes no tiene montos: no lleva ojo.
@@ -497,12 +503,13 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     const sec = page.locator('#sec-personales');
     await expect(sec.locator('.banner-proposito__titulo')).toHaveText(
       '¿Le prestaste dinero a alguien y ya no recuerdas cuánto ni a quién?', { timeout: 10_000 });
-    // El vacío calla su propio mensaje y queda un solo "Registrar un préstamo"
-    // (ADR 135 D7), dentro de la tarjeta del banner.
+    // MCD.1f (ADR 210 D9): bajo el banner, "Nadie te debe dinero" con un
+    // solo "Registrar un préstamo" y el puente a Deudas.
     await expect(sec.locator('.empty-state__title')).toBeHidden();
+    await expect(sec.locator('.medeben-vacio__t')).toHaveText('Nadie te debe dinero');
     await expect(sec.locator('[data-action="nuevo-personal"]:visible')).toHaveCount(1);
-    await expect(sec.locator('.empty-state [data-action="nuevo-personal"]')).toBeVisible();
-    await expect(sec.locator('.empty-state [data-action="nuevo-personal"]')).toHaveText('Registrar un préstamo');
+    await expect(sec.locator('.medeben-vacio [data-action="nuevo-personal"]')).toHaveText('Registrar un préstamo');
+    await expect(sec.locator('.medeben-vacio .medeben-puente')).toBeVisible();
   });
 
   test('Movimientos desde "Más" no tiene volver: es nivel raíz (ADR 106 D6)', async ({ page }) => {
@@ -1911,7 +1918,8 @@ test.describe('MV2.30 - Me deben en el teléfono (ADR 135 D7 y D8)', () => {
     await page.goto('/#personales');
     await expect(page.locator('#sec-personales.active')).toBeVisible({ timeout: 10_000 });
 
-    await expect(page.locator('#sec-personales .section__linea')).toBeHidden();
+    // MCD.1f (ADR 210 D8): la frase vuelve a la cabecera.
+    await expect(page.locator('#sec-personales .section__linea')).toHaveText('Dinero que prestaste y te van a devolver');
     await expect(page.locator('.medeben-total__cifra')).toHaveText('$270.000');
     await expect(page.locator('.medeben-grupo__titulo')).toHaveText(['Sin fecha pactada']);
     await expect(page.locator('.medeben-grupo__suma')).toHaveText(['$270.000']);

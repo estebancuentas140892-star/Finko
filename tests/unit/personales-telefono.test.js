@@ -51,6 +51,10 @@ describe('htmlPersonalesTelefono (ADR 135 D7)', () => {
 
     expect(document.querySelector('.medeben-total__cifra').textContent).toBe('$270.000');
     expect(document.querySelector('.medeben-total__chip').textContent).toBe('Te han devuelto $180.000 de $450.000');
+    expect(document.querySelector('.medeben-total__quienes').textContent).toBe('MA2 personas te deben');
+    expect(document.querySelector('.medeben-nota')).toBeNull();
+    expect(document.querySelector('.medeben-mas').textContent).toBe('Registrar un préstamo');
+    expect(document.querySelector('.medeben-puente').getAttribute('href')).toBe('#deudas');
     const grupos = [...document.querySelectorAll('.medeben-grupo')].map(g => [
       g.querySelector('.medeben-grupo__titulo').textContent,
       g.querySelector('.medeben-grupo__suma')?.textContent ?? null,
@@ -62,14 +66,18 @@ describe('htmlPersonalesTelefono (ADR 135 D7)', () => {
     ]);
 
     const mama = document.querySelector('[data-id="a"].medeben-fila__abrir').closest('.medeben-fila');
-    expect(mama.querySelector('.medeben-fila__detalle').textContent).toBe('Prestado hace 1 mes · mercado · solo seguimiento');
+    // MCD.1f (ADR 210 D8): las iniciales; "Solo seguimiento" es una etiqueta.
+    expect(mama.querySelector('.medeben-fila__teja--ini').textContent).toBe('M');
+    expect(mama.querySelector('.medeben-fila__detalle').textContent).toBe('Prestado hace 1 mes · mercado');
+    expect(mama.querySelector('.medeben-fila__etiqueta').textContent).toBe('Solo seguimiento');
+    expect(mama.querySelector('.medeben-fila__pago-t').textContent).toBe('Me pagó');
     const andres = document.querySelector('[data-id="b"].medeben-fila__abrir').closest('.medeben-fila');
     expect(andres.querySelectorAll('.medeben-fila__linea')[0].textContent).toBe('$150.000 por cobrar · de $250.000');
     expect(andres.querySelector('.medeben-barra--fila')).not.toBeNull();
     expect(andres.querySelector('[data-action="pagar-personal"]').getAttribute('aria-label')).toBe('Me pagó Andrés');
 
     const camila = document.querySelector('.medeben-fila--pagado');
-    expect(camila.textContent.replace(/\s+/g, ' ').trim()).toBe('Camila $80.000 · boletas · te pagó todo');
+    expect(camila.textContent.replace(/\s+/g, ' ').trim()).toBe('Camila $80.000 · te pagó todo');
     expect(camila.querySelector('[data-action="pagar-personal"]')).toBeNull();
   });
 
