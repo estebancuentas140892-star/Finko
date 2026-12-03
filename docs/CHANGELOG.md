@@ -12,6 +12,18 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(cuentas): MCD.1c, agregar una cuenta en papel · 2026-12-02
+
+[ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D3 a D5. Ficha: [`contexto/mis-cuentas.md`](contexto/mis-cuentas.md). SW v883.
+
+- **Retoma un borrador sin commitear** que la otra máquina dejó preparado en el `main` de OneDrive (11 h quieto): se llevó a un worktree, se revisó contra el lienzo y se completó.
+- **"Agregar" sin pasos** y el formulario de la cuenta en papel azul: el sello dice qué es, quién con su logo, "Tienes hoy" y el 4x1000 con sus dos opciones explicadas.
+- **El efectivo es una pregunta y su botón guarda**: `data-seguir-guarda` en `ui/preguntas.js` sirve a cualquier papel de una sola pregunta.
+- **"Guardaste Banco de Bogotá"** con "Tu dinero en cuentas sube a" y "Ver" (abre la ficha); la fila nueva va arriba con "Nueva" hasta salir de la sección.
+- **Todo aviso con acción** baja la acción y la ✕ a su renglón cuando no caben (320 px al 130 %): antes partía palabras.
+- "Nueva" va en el `::after` del saldo: un `<span>` oculto entraba en el texto de la cifra en escritorio. Se poda `.guardado-aqui` (sin uso desde MCD.1b).
+- Pruebas: unitarias del papel y de "Nueva" (`mis-cuentas-papel.test.js`); E2E de ahorros y efectivo de punta a punta (`mis-cuentas-papel.test.js`); `formularios-telefono`, `registrar-sheet` y `movil-mv2` al título "Agregar", sin pasos, y al papel. Unitarias 6638/6638 (2 saltadas por la fecha), E2E 694/694 (3 saltadas) con `--workers=2`.
+
 ### feat(cuentas): MCD.1b, la ficha de la cuenta es su papel · 2026-12-02
 
 [ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D6. Ficha: [`contexto/mis-cuentas.md`](contexto/mis-cuentas.md). SW v882.

@@ -146,17 +146,31 @@ export function renderHeroTesoreria() {
  * MC.18b (ADR 035 D5): el ojo del hero enmascara también el saldo de cada
  * tarjeta, mismo flag `S.config.ocultarSaldo` que el total y el saldo de Inicio.
  */
+/** MCD.1c (ADR 210 D5): la cuenta recién guardada, hasta salir de la sección. */
+let _cuentaNueva = null;
+
+/**
+ * Marca la cuenta recién guardada (o ninguna, con `null`): va arriba de la
+ * lista con fondo azul y "Nueva" bajo su saldo.
+ * @param {string|null} id
+ */
+export function marcarCuentaNueva(id) {
+  _cuentaNueva = id ?? null;
+}
+
 export function renderListaCuentas() {
   const el = document.getElementById('lista-tesoreria');
   if (!el) return;
 
-  const cuentas = cuentasActivas(S.cuentas);
+  const activas = cuentasActivas(S.cuentas);
+  const nueva = activas.find(c => c.id === _cuentaNueva);
+  const cuentas = nueva ? [nueva, ...activas.filter(c => c !== nueva)] : activas;
   const oculto  = montosOcultos('tesoreria');
   // MCD.1a (ADR 210 D1): en el teléfono la lista cierra con "+ Agregar
   // cuenta"; en escritorio no se ve (el primario vive en la barra de arriba).
   el.innerHTML = cuentas.length === 0
     ? _renderEmptyState()
-    : cuentas.map(c => _renderCuentaItem(c, oculto)).join('') + `
+    : cuentas.map(c => _renderCuentaItem(c, oculto, c === nueva)).join('') + `
     <button type="button" class="cuentas-mas" data-action="nueva-cuenta">${icon('plus')}Agregar cuenta</button>`;
 }
 
@@ -188,7 +202,7 @@ function _tipoLabel(cuenta) {
  * @param {boolean} oculto - S.config.ocultarSaldo (MC.18b, ADR 035 D5).
  * @returns {string}
  */
-function _renderCuentaItem(cuenta, oculto) {
+function _renderCuentaItem(cuenta, oculto, nueva = false) {
   const banco = cuenta.banco;
   const tipo  = cuenta.tipo;
 
@@ -256,9 +270,9 @@ function _renderCuentaItem(cuenta, oculto) {
   // hoja de detalle (ui/detalle-fila.js) con sus acciones y sus chips. En
   // escritorio el botón no se ve y la tarjeta sigue como siempre.
   return `
-    <article class="cuenta-card list-item--detalle" data-id="${_esc(cuenta.id)}">
+    <article class="cuenta-card list-item--detalle${nueva ? ' cuenta-card--nueva' : ''}" data-id="${_esc(cuenta.id)}">
       <button class="list-item__detalle" type="button" data-action="cuenta-detalle" data-id="${_esc(cuenta.id)}"
-              aria-label="Ver detalle: ${nombre}, ${saldoTxt}"></button>
+              aria-label="Ver detalle: ${nombre}, ${saldoTxt}${nueva ? ', nueva' : ''}"></button>
       <div class="cuenta-card__top">
         <div class="cuenta-card__icon" aria-hidden="true">${_bankAvatarHtml(cuenta.banco, cuenta.icono)}</div>
         <div class="cuenta-card__info">
@@ -669,6 +683,36 @@ function _renderTarjetaTC(tarjeta, oculto) {
 // ── FORMULARIO DEL MODAL ─────────────────────────────────────────
 
 /**
+ * MCD.1c (ADR 210 D4): el papel de la cuenta (oculto: en el teléfono lo arma
+ * `ui/preguntas.js`; escritorio no lo usa). El sello dice qué se agrega
+ * ("Efectivo", "Cuenta de ahorros"); quién, la cifra "Tienes hoy" y el
+ * 4x1000. Sus renglones los pinta `_pintarPapelCuenta` (acciones).
+ * @returns {string} HTML.
+ */
+function _htmlPapelCuenta() {
+  const corte = (clase) => `<div class="papel__corte papel__corte--${clase}" aria-hidden="true"></div>`;
+  return `
+      <div class="papel" data-papel-hoja hidden>
+        <div class="papel__hoja">
+        ${htmlFacturaSello('Cuenta')}
+        ${corte('puntos')}
+        <div class="papel__quien">
+          <span class="papel__teja-caja" id="cuenta-papel-teja" aria-hidden="true" data-papel-tira-teja></span>
+          <div class="papel__quien-txt">
+            <button type="button" class="papel__l papel__l--n" id="cuenta-papel-banco" data-preguntas-ir="banco" data-papel-de="banco" data-papel-falta="dónde está" data-papel-tira-t></button>
+            <button type="button" class="papel__l papel__l--s" id="cuenta-papel-tipo" data-preguntas-ir="banco" data-papel-de="banco tipo"></button>
+          </div>
+        </div>
+        ${corte('guiones')}
+        <button type="button" class="papel__l papel__cifra" id="cuenta-papel-saldo" data-preguntas-ir="saldo" data-papel-de="saldo" data-papel-falta="cuánto tienes" data-papel-cifra></button>
+        ${corte('guiones')}
+        <button type="button" class="papel__l papel__fila" id="cuenta-papel-gmf" data-preguntas-ir="gmf" data-papel-de="gmf" data-papel-falta="si es tu cuenta marcada del 4x1000"></button>
+        <div class="papel__extra" data-papel-extra></div>
+        </div>
+      </div>`;
+}
+
+/**
  * Devuelve el HTML del formulario de nueva cuenta para inyectar en `#modal-cuenta-body`.
  * La función es pura: no toca el DOM.
  *
@@ -686,7 +730,9 @@ export function renderFormCuenta() {
     </li>`).join('');
 
   return `
-    <form id="form-cuenta" novalidate data-preguntas="Nueva cuenta" data-resumen-titulo="Así queda tu cuenta">
+    <form id="form-cuenta" novalidate data-preguntas="Nueva cuenta" data-resumen-titulo="Así queda tu cuenta"
+          data-papel data-papel-color="azul" data-papel-vacio="Tu cuenta" data-resumen-opcionales="Cuota de manejo|Datos para que te consignen">
+      ${_htmlPapelCuenta()}
       <div data-pregunta="¿Dónde tienes este dinero?" data-pregunta-id="banco" data-resumen="Banco o billetera"
            data-ayuda="Tu banco, tu billetera o el efectivo." data-falta="Elige el banco o la billetera.">
       <div class="form-group">
@@ -741,17 +787,22 @@ export function renderFormCuenta() {
         <input id="cuenta-saldo" name="saldo" class="input" type="text" inputmode="numeric" data-miles autocomplete="off" placeholder="0" value="0" />
       </div>
 
-      <div class="form-group" id="form-group-4x1000" data-pregunta="¿Es tu cuenta marcada exenta del 4x1000?" data-pregunta-id="gmf"
-           data-resumen="4x1000" data-falta="Dinos si es tu cuenta marcada exenta del 4x1000." hidden>
+      <div class="form-group" id="form-group-4x1000" data-pregunta="¿Es tu cuenta marcada del 4x1000?" data-pregunta-id="gmf"
+           data-resumen="4x1000" data-falta="Dinos si es tu cuenta marcada exenta del 4x1000."
+           data-ayuda="Casi siempre es la de nómina. Solo puede haber una." hidden>
         <span class="label" id="cuenta-4x1000-label">¿Es tu cuenta marcada exenta del 4x1000?</span>
         <div class="chips-cat chips-cat--2col" role="radiogroup" aria-labelledby="cuenta-4x1000-label">
-          <label class="chip-cat">
+          <label class="chip-cat cuenta-op">
             <input type="radio" name="exenta4x1000" value="si" class="chip-cat__radio" required />
-            <span class="chip-cat__label">Sí, es la marcada</span>
+            <span class="cuenta-op__ico" aria-hidden="true">${icon('check-circle')}</span>
+            <span class="chip-cat__label">Sí, es la marcada<span class="cuenta-op__sub">No paga 4x1000 hasta ${f(TOPE_GMF_MARCADA)} al mes</span></span>
+            <span class="cuenta-op__chev" aria-hidden="true">${icon('chevron-right')}</span>
           </label>
-          <label class="chip-cat">
+          <label class="chip-cat cuenta-op">
             <input type="radio" name="exenta4x1000" value="no" class="chip-cat__radio" />
-            <span class="chip-cat__label">No</span>
+            <span class="cuenta-op__ico cuenta-op__ico--gris" aria-hidden="true">${icon('percent')}</span>
+            <span class="chip-cat__label">No<span class="cuenta-op__sub">Paga 4x1000 en cada retiro</span></span>
+            <span class="cuenta-op__chev" aria-hidden="true">${icon('chevron-right')}</span>
           </label>
         </div>
         <p class="form-hint" id="cuenta-4x1000-hint">Casi siempre es la de nómina y solo puede haber una: no paga 4x1000 hasta ${f(TOPE_GMF_MARCADA)} al mes. Las demás pagan en cada retiro.</p>
@@ -838,9 +889,7 @@ export function renderFormCuenta() {
         <button type="button" class="btn btn-ghost" data-action="modal-close">
           Cancelar
         </button>
-        <button type="submit" class="btn btn-primary">
-          Guardar cuenta
-        </button>
+        <button type="submit" class="btn btn-primary">${icon('check-circle')}Guardar cuenta</button>
       </div>
     </form>`;
 }
@@ -1041,12 +1090,10 @@ function _entidadAgregar(b, elegido) {
  */
 export function htmlAgregarCuenta({ tipo = '', banco = '', escribir = false } = {}) {
   const t = _TIPOS_AGREGAR[tipo];
-  const cabeza = (paso, pastilla = '') => `
-      <div class="limite-pasos__cabeza agregar-cuenta__cabeza">
-        <p class="limite-pasos__paso">Paso ${paso} de 3${pastilla}</p>
-        <div class="limite-pasos__avance limite-pasos__avance--3" aria-hidden="true">${[1, 2, 3].map(i =>
-          `<span class="limite-pasos__tramo${i <= paso ? ' limite-pasos__tramo--on' : ''}"></span>`).join('')}</div>
-      </div>`;
+  // MCD.1c (ADR 210 D3): sin "Paso 1 de 3"; en el segundo paso queda la
+  // pastilla de qué dinero es.
+  const cabeza = (paso, pastilla = '') => (pastilla ? `
+      <div class="agregar-cuenta__cabeza"><p class="agregar-cuenta__grupo-de">${pastilla}</p></div>` : '');
 
   if (!t) {
     const primera = !(S.cuentas ?? []).some(c => c.activa !== false);

@@ -414,6 +414,11 @@
 .fk-toast__accion:hover,
 .fk-toast__accion:focus-visible { background: var(--fk-bg-hover); }
 .fk-toast:has(.fk-toast__accion) .fk-toast__cerrar { align-self: center; margin-left: 0; }
+/* MCD.1c (ADR 210 D13): en 320 px con la letra grande, la acción y la ✕
+   bajan a su renglón antes que partir las palabras del aviso. */
+.fk-toast:has(.fk-toast__accion) { flex-wrap: wrap; }
+.fk-toast:has(.fk-toast__accion) .fk-toast__body { flex: 1 1 8em; }
+.fk-toast:has(.fk-toast__accion) .fk-toast__accion { margin-inline-start: auto; }
 
 @media (max-width: 1023.98px) {
   .fk-toast {

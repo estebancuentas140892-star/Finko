@@ -25,7 +25,11 @@ import { BANCOS_CO, TIPOS_POR_CLASE, MAX_LLAVES_CUENTA } from '../../../core/con
 import { copiarTexto } from '../../../infra/portapapeles.js';
 import { mostrarToast } from '../../../ui/toast.js';
 import { wireIconoPicker, resetIconoPicker, setIconoPickerValor } from '../../../infra/icon-picker.js';
-import { iconoCategoria } from '../../../infra/icons.js';
+import { icon, iconoCategoria } from '../../../infra/icons.js';
+import { bancoAvatar } from '../../../infra/bancos.js';
+import { desdeMiles } from '../../../infra/miles.js';
+import { htmlCifraPapel, htmlFilaPapel, htmlRenglonPapel } from '../../../ui/papel.js';
+import { montosOcultos } from '../../../infra/privacidad.js';
 import {
   validarCuenta,
   normalizarCuenta,
@@ -33,8 +37,9 @@ import {
   compromisoCuotaManejoDeCuenta,
   textoLlave,
   nombreCortoCuenta,
+  calcularTotalCuentas,
 } from '../logic/cuentas.js';
-import { renderFormCuenta, renderTesoreria, htmlDetalleCuenta, htmlEfectosEliminarCuenta, htmlFilaLlave, datosParaRecibir, nombreDatoRecibir, htmlAgregarCuenta } from '../view.js';
+import { renderFormCuenta, renderTesoreria, htmlDetalleCuenta, htmlEfectosEliminarCuenta, marcarCuentaNueva, htmlFilaLlave, datosParaRecibir, nombreDatoRecibir, htmlAgregarCuenta } from '../view.js';
 import { alternarMontosOcultos } from '../../../infra/privacidad.js';
 
 // ── HANDLERS DE ACCIÓN ───────────────────────────────────────────
@@ -145,7 +150,8 @@ function _seguirConCuenta({ banco, tipo, nombre = '' }) {
       // su ícono y su tipo).
       form.dataset.preguntasInicio = banco === 'Otro' ? 'banco' : 'saldo';
       const titulo = overlay.querySelector('.modal__title');
-      if (titulo) titulo.textContent = nombre || banco;
+      if (titulo) titulo.textContent = _queEsCuenta(banco, sel?.value || tipo || '');
+      _pintarPapelCuenta();
     },
   });
 }
@@ -445,9 +451,22 @@ async function _guardarCuenta() {
   const overlay = document.getElementById('modal-cuenta');
   if (overlay) cerrarModal(overlay);
 
+  // MCD.1c (ADR 210 D5): la cuenta nueva va arriba con "Nueva" hasta salir
+  // de la sección, y un aviso dice cuánto queda tu dinero en cuentas, con
+  // "Ver" para abrir su ficha.
+  if (!idEdit && persistida) marcarCuentaNueva(persistida.id);
   updSaldo();
   renderTesoreria();
-  announce(idEdit ? 'Cuenta actualizada.' : 'Cuenta guardada correctamente.');
+  if (!idEdit && persistida) {
+    const total = calcularTotalCuentas(S.cuentas);
+    mostrarToast({
+      titulo:  `Guardaste ${nombreCortoCuenta(persistida)}`,
+      detalle: montosOcultos('tesoreria') ? 'Ya suma a tu dinero en cuentas' : `Tu dinero en cuentas ${Number(persistida.saldo) > 0 ? 'sube a' : 'queda en'} ${f(total)}`,
+      accion:  { texto: 'Ver', alTocar: () => _abrirFichaCuenta(persistida.id) },
+    });
+  } else {
+    announce('Cuenta actualizada.');
+  }
 }
 
 /**
@@ -566,6 +585,7 @@ function _editarCuenta(el) {
     formCuenta.dataset.preguntasInicio = 'resumen';
   }
 
+  _pintarPapelCuenta();
   abrirModal(overlay);
   // MCD.1b (ADR 210 D6): desde la ficha en papel, el renglón tocado abre su
   // pregunta con el valor puesto (como la ficha de la deuda, GAS.20g).
@@ -623,6 +643,20 @@ async function _eliminarCuenta(el) {
   announce(`Cuenta "${cuenta.nombre}" eliminada.`);
 }
 
+/**
+ * La ficha de una cuenta (MCD.1b) en `#modal-detalle-fila`: desde su fila y
+ * desde "Ver" del aviso de la cuenta guardada (MCD.1c).
+ * @param {string|undefined} id
+ */
+function _abrirFichaCuenta(id) {
+  const cuenta = (S.cuentas ?? []).find(c => c.id === id);
+  const hoja   = document.getElementById('modal-detalle-fila');
+  const cuerpo = document.getElementById('detalle-fila-body');
+  if (!cuenta || !hoja || !cuerpo) return;
+  cuerpo.innerHTML = htmlDetalleCuenta(cuenta);
+  abrirModal(hoja);
+}
+
 // ── INICIALIZACIÓN ───────────────────────────────────────────────
 
 /**
@@ -640,6 +674,10 @@ export function inyectarFormCuenta() {
     e.preventDefault();
     _guardarCuenta();
   });
+
+  // MCD.1c (ADR 210 D4): el papel de la cuenta sigue lo que se responde.
+  body.querySelector('#form-cuenta')?.addEventListener('input', _pintarPapelCuenta);
+  body.querySelector('#form-cuenta')?.addEventListener('change', _pintarPapelCuenta);
 
   // Toggle para mostrar/ocultar el fieldset de cuota de manejo.
   body.querySelector('[data-cuota-toggle]')?.addEventListener('change', _toggleCuotaFieldset);
@@ -687,6 +725,85 @@ function _toggleTransferenciaFieldset() {
   const set = document.getElementById('cuenta-transferencia-fieldset');
   if (!cb || !set) return;
   set.hidden = !cb.checked;
+}
+
+/**
+ * Qué es la cuenta, para el sello y el título de su hoja (MCD.1c, ADR 210
+ * D3 y D4): "Efectivo", "Billetera digital", "Cuenta de ahorros"...
+ * @param {string} banco
+ * @param {string} tipo
+ * @returns {string}
+ */
+function _queEsCuenta(banco, tipo) {
+  const clase = BANCOS_CO.find(b => b.id === banco)?.clase ?? null;
+  if (clase === 'efectivo') return 'Efectivo';
+  if (clase === 'billetera') return 'Billetera digital';
+  if (tipo === 'Ahorros') return 'Cuenta de ahorros';
+  if (tipo === 'Corriente') return 'Cuenta corriente';
+  return tipo || 'Cuenta';
+}
+
+/**
+ * MCD.1c (ADR 210 D4): el papel de la cuenta en el teléfono. El sello dice
+ * qué es; quién lleva el logo, el nombre y el tipo; la cifra "Tienes hoy" y
+ * el 4x1000 con lo que significa. La pregunta del saldo y el botón dicen el
+ * efectivo cuando lo es ("¿Cuánto efectivo tienes hoy?", "Guardar efectivo").
+ * Sin papel (escritorio, o el formulario aún no montado) no hace nada.
+ */
+function _pintarPapelCuenta() {
+  const form = document.getElementById('form-cuenta');
+  const hoja = form?.querySelector('[data-papel-hoja]');
+  if (!form || !hoja) return;
+  const banco = form.querySelector('[name="banco"]')?.value ?? '';
+  const clase = BANCOS_CO.find(b => b.id === banco)?.clase ?? null;
+  const efectivo = clase === 'efectivo';
+  const tipo = clase === 'billetera' ? banco : (form.querySelector('[name="tipo"]')?.value ?? '');
+  const nombre = form.querySelector('input[name="nombre"][data-agregar-nombre]')?.value || banco;
+  const queEs = _queEsCuenta(banco, tipo);
+  const renglon = (sel, html, nombreAccesible) => {
+    const el = form.querySelector(sel);
+    if (!el) return;
+    if (el.innerHTML !== html) el.innerHTML = html;
+    if (nombreAccesible) el.setAttribute('aria-label', nombreAccesible);
+  };
+
+  const sello = hoja.querySelector('.factura__tipo');
+  if (sello) sello.textContent = efectivo ? 'Efectivo' : queEs;
+  const icono = form.querySelector('[name="icono"]')?.value || null;
+  renglon('#cuenta-papel-teja', banco ? `<span class="papel__teja">${bancoAvatar(banco, icono)}</span>` : '<span class="papel__teja papel__teja--otra"></span>');
+  renglon('#cuenta-papel-banco', banco ? `<span class="papel__v">${_esc(nombre)}</span>` : htmlRenglonPapel('Dónde está'),
+    banco ? `${nombre}. Cambiar` : 'Dónde está: sin responder');
+  renglon('#cuenta-papel-tipo', banco ? `<span class="papel__v">${_esc(efectivo ? 'Lo que llevas encima' : queEs)}</span>` : '');
+
+  const saldo = desdeMiles(form.querySelector('[name="saldo"]')?.value) ?? 0;
+  renglon('#cuenta-papel-saldo', htmlCifraPapel('Tienes hoy', saldo, { caret: 'saldo' }),
+    saldo > 0 ? `Tienes hoy ${f(saldo)}. Cambiar` : 'Tienes hoy: sin responder');
+
+  const marcada = form.querySelector('input[name="exenta4x1000"]:checked')?.value ?? '';
+  const gmf = marcada === 'si'
+    ? htmlFilaPapel({ icono: 'i-percent', rotulo: '4x1000 · tu cuenta marcada', valor: `Exenta hasta ${f(TOPE_GMF_MARCADA)} al mes`, chev: true })
+    : marcada === 'no'
+      ? htmlFilaPapel({ icono: 'i-percent', rotulo: '4x1000', valor: 'Paga 4x1000 en cada retiro', chev: true })
+      : '<span class="papel__ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-percent"/></svg></span><span class="papel__barra" aria-hidden="true"></span><span class="papel__txt"><span class="papel__k-fila">4x1000</span><span class="papel__puntos" aria-hidden="true"></span></span>';
+  renglon('#cuenta-papel-gmf', gmf, marcada ? `4x1000: ${marcada === 'si' ? 'tu cuenta marcada' : 'paga en cada retiro'}. Cambiar` : '4x1000: sin responder');
+  // Sin la pregunta (efectivo, cuenta corriente), el 4x1000 no falta.
+  const gmfEl = form.querySelector('#cuenta-papel-gmf');
+  if (gmfEl) {
+    if (form.querySelector('#form-group-4x1000')?.hidden) delete gmfEl.dataset.papelFalta;
+    else gmfEl.dataset.papelFalta = 'si es tu cuenta marcada del 4x1000';
+  }
+
+  const bloqueSaldo = form.querySelector('[data-pregunta-id="saldo"]');
+  if (bloqueSaldo) {
+    bloqueSaldo.dataset.pregunta = efectivo ? '¿Cuánto efectivo tienes hoy?' : '¿Cuánto tienes hoy en esta cuenta?';
+    bloqueSaldo.dataset.ayuda = efectivo ? 'Es la única pregunta: el efectivo no paga 4x1000 ni cuota de manejo.'
+      : banco && clase !== 'otro' ? `Míralo en la app de ${banco}. Si está en cero, sigue.` : 'Míralo en la app de tu banco. Si está en cero, sigue.';
+    // El efectivo nuevo es una sola pregunta: su botón ya guarda.
+    if (efectivo && !form.dataset.id) bloqueSaldo.dataset.seguirGuarda = 'Guardar efectivo';
+    else delete bloqueSaldo.dataset.seguirGuarda;
+  }
+  const enviar = form.querySelector('button[type="submit"]');
+  if (enviar && !form.dataset.id) enviar.innerHTML = `${icon('check-circle')}${efectivo ? 'Guardar efectivo' : 'Guardar cuenta'}`;
 }
 
 /**
@@ -747,6 +864,10 @@ function _toggleCamposPorClase() {
     _toggleCuotaFieldset(); // el fieldset lo controla el toggle, no la clase
   }
 
+  // MCD.1c (ADR 210 D3): el efectivo no ofrece lo opcional de una cuenta
+  // (ni cuota de manejo ni datos para recibir) en "Agrega si quieres".
+  for (const op of document.querySelectorAll('#form-cuenta [data-opcional]')) op.hidden = clase === 'efectivo';
+
   // ── Datos de transferencia (MC.14) ────────────────────────────────
   // El efectivo no tiene número de cuenta ni llave a la que consignar.
   const toggleTransf   = document.getElementById('cuenta-transferencia-toggle');
@@ -760,6 +881,7 @@ function _toggleCamposPorClase() {
     if (grupoTransf)    grupoTransf.hidden = false;
     _toggleTransferenciaFieldset(); // el fieldset lo controla el toggle, no la clase
   }
+  _pintarPapelCuenta();
 }
 
 /**
@@ -1000,18 +1122,15 @@ async function _copiarDatoCuenta(el) {
 /** Registra los data-action del subsistema de cuentas. */
 export function initAccionesCuentas() {
   registrarAccion('nueva-cuenta', _nuevaCuenta);
+  // MCD.1c (ADR 210 D5): "Nueva" dura hasta salir de la sección.
+  window.addEventListener('hashchange', () => marcarCuentaNueva(null));
   _registrarAgregarCuenta();
   registrarAccion('tc-ver-en-por-pagar', _verEnPorPagar);
   registrarAccion('cuenta-ver-movimientos', _verMovimientosDeCuenta);
   // ADR 135 D4: la fila de una cuenta abre su hoja propia (tipo, 4x1000,
   // cuota de manejo, sus movimientos), en `#modal-detalle-fila`.
   registrarAccion('cuenta-detalle', (el) => {
-    const cuenta = (S.cuentas ?? []).find(c => c.id === el?.dataset?.id);
-    const hoja   = document.getElementById('modal-detalle-fila');
-    const cuerpo = document.getElementById('detalle-fila-body');
-    if (!cuenta || !hoja || !cuerpo) return;
-    cuerpo.innerHTML = htmlDetalleCuenta(cuenta);
-    abrirModal(hoja);
+    _abrirFichaCuenta(el?.dataset?.id);
   });
   registrarAccion('editar-cuenta', _editarCuenta);
   registrarAccion('eliminar-cuenta', _eliminarCuenta);

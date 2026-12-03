@@ -3608,6 +3608,9 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
   color: var(--fk-factura-tinta-2);
 }
 .papel__teja > .bank-avatar { width: 100%; height: 100%; border-radius: inherit; font-size: 0.8125rem; }
+/* MCD.1c: la fila de la teja es automática; sin alto propio, el glifo del
+   efectivo (62 % de alto) tomaba el alto por defecto de un svg. */
+.papel__teja > .bank-avatar { width: 40px; height: 40px; }
 .papel__teja--otra { border: 1.5px dashed var(--fk-papel-punteado); }
 .papel__teja--persona { border-radius: 50%; background: var(--fk-papel-frambuesa-bg); color: var(--fk-factura-tinta); }
 .papel__teja--persona.papel__teja--vacia { border: 1.5px dashed var(--fk-papel-punteado); background: none; }
@@ -4536,9 +4539,6 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
 }
 .papel__quien--toca .papel__quien-txt > span { display: block; }
 .papel__quien--toca .papel__chev { align-self: center; }
-/* La fila del grid de la teja es automática: sin alto fijo, el glifo del
-   efectivo (62 % de alto) tomaba el alto por defecto de un svg. */
-.papel__quien--toca .papel__teja > .bank-avatar { width: 40px; height: 40px; }
 /* La ficha de la cuenta: el nombre en 20 px, como el lienzo, y "Para
    recibir" deja bajar "Copiar" a su renglón si no cabe (D13). */
 .ficha-cuenta__cab .ficha-fijo__titulo { font-family: var(--fk-font-sans); font-size: 1.25rem; font-weight: var(--fk-font-semibold); line-height: 1.25; overflow-wrap: break-word; }
@@ -4609,3 +4609,47 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
 @media (max-width: 359px) {
   .ficha-cuenta__cab { padding-top: 40px; padding-inline-end: 0; }
 }
+
+/* ════════════════════════════════════════════════════════════
+   MCD.1c (ADR 210 D3 a D5): AGREGAR UNA CUENTA EN PAPEL
+   ════════════════════════════════════════════════════════════ */
+/* Las dos opciones del 4x1000: fuera del papel, las fichas de siempre. */
+.cuenta-op__ico,
+.cuenta-op__sub,
+.cuenta-op__chev { display: none; }
+.form-papel #cuenta-4x1000-hint { display: none; }
+.form-papel #form-group-4x1000 .chips-cat { display: flex; flex-direction: column; gap: 8px; }
+.form-papel #form-group-4x1000 .cuenta-op {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--fk-tecla-bg);
+  box-shadow: inset 0 0 0 1px var(--fk-border-subtle);
+  text-align: start;
+}
+.form-papel #form-group-4x1000 .cuenta-op:has(.chip-cat__radio:checked) { box-shadow: inset 0 0 0 2px var(--fk-dom-tesoreria-text); }
+.form-papel .cuenta-op__ico {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--fk-dom-tesoreria-bg);
+  color: var(--fk-dom-tesoreria-text);
+}
+.form-papel .cuenta-op__chev { display: grid; flex: none; place-items: center; color: var(--fk-text-secondary); }
+.form-papel .cuenta-op__ico--gris { background: var(--fk-bg-elevated); color: var(--fk-text-secondary); }
+.form-papel .cuenta-op .chip-cat__label { display: flex; flex: 1; flex-direction: column; min-width: 0; font-size: 0.9375rem; font-weight: var(--fk-font-bold); line-height: 1.3; white-space: normal; }
+.form-papel .cuenta-op__sub { display: block; font-size: 0.8125rem; font-weight: var(--fk-font-regular); line-height: 1.35; color: var(--fk-text-secondary); }
+/* El saldo se escribe en el papel ("Tienes hoy" con su cursor): el campo
+   solo se ve con el teclado del teléfono, como el monto de la deuda. */
+.papel-teclado [data-pregunta-id="saldo"] > :is(label[for="cuenta-saldo"], #cuenta-saldo) { display: none; }
+.papel-teclado [data-pregunta-id="saldo"][data-pregunta-on]:has(.kp-oculto) > #cuenta-saldo { display: block; }

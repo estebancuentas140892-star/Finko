@@ -1848,7 +1848,8 @@ test.describe('FORM.2f - Gasto fijo y cuenta por preguntas (ADR 142 D5)', () => 
     // GAS.8h (ADR 182 D8): "Agregar cuenta" pregunta qué y en qué entidad;
     // el formulario llega con el banco y el tipo, en el saldo.
     const hoja = page.locator('#modal-agregar-cuenta[data-open]');
-    await expect(hoja.locator('.limite-pasos__paso')).toHaveText('Paso 1 de 3');
+    // MCD.1c (ADR 210 D3): sin "Paso 1 de 3".
+    await expect(hoja.locator('.limite-pasos__paso')).toHaveCount(0);
     await hoja.locator('[data-action="cuenta-agregar-tipo"][data-tipo="ahorros"]').click();
     await hoja.locator('[data-action="cuenta-agregar-entidad"][data-banco="Davivienda"]').click();
     await expect(page.locator('#modal-agregar-cuenta[data-open]')).toHaveCount(0);
@@ -1859,7 +1860,7 @@ test.describe('FORM.2f - Gasto fijo y cuenta por preguntas (ADR 142 D5)', () => 
     for (const t of ['5', '0', '0', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
     await form.locator('[data-preguntas-seguir]').click();
     // GMF.1 (ADR 165): una de ahorros dice si es la marcada exenta del 4x1000.
-    await expect(titulo).toHaveText('¿Es tu cuenta marcada exenta del 4x1000?');
+    await expect(titulo).toHaveText('¿Es tu cuenta marcada del 4x1000?');
     await form.locator('#form-group-4x1000 .chip-cat:has(input[value="si"])').click();
     await expect(titulo).toHaveText('Así queda tu cuenta');
     await form.locator('button[type="submit"]').click();

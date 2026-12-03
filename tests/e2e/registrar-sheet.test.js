@@ -83,7 +83,8 @@ test.describe('NAV.A2a - registro sin cuentas guía a crear la cuenta', () => {
     await expect(page.locator('#modal-ingreso-puntual[data-open]')).toHaveCount(0);
     // GAS.8h (ADR 182 D8): en el teléfono, "Agregar cuenta" pregunta primero qué.
     await expect(page.locator('#modal-agregar-cuenta[data-open]')).toHaveCount(1);
-    await expect(page.locator('#modal-agregar-cuenta .modal__title')).toHaveText('Agregar cuenta');
+    // MCD.1c (ADR 210 D3): la hoja se llama "Agregar".
+    await expect(page.locator('#modal-agregar-cuenta .modal__title')).toHaveText('Agregar');
     await expect(page).toHaveURL(/#tesoreria$/);
   });
 
@@ -100,7 +101,8 @@ test.describe('NAV.A2a - registro sin cuentas guía a crear la cuenta', () => {
     await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(0);
     // GAS.8h (ADR 182 D8): en el teléfono, "Agregar cuenta" pregunta primero qué.
     await expect(page.locator('#modal-agregar-cuenta[data-open]')).toHaveCount(1);
-    await expect(page.locator('#modal-agregar-cuenta .modal__title')).toHaveText('Agregar cuenta');
+    // MCD.1c (ADR 210 D3): la hoja se llama "Agregar".
+    await expect(page.locator('#modal-agregar-cuenta .modal__title')).toHaveText('Agregar');
     await expect(page).toHaveURL(/#tesoreria$/);
   });
 });

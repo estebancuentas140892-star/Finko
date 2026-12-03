@@ -5052,43 +5052,8 @@ body:not(.light-theme) .cov__fill {
   .mes-vacio__siguiente { color: var(--fk-text-accent); font-weight: var(--fk-font-semibold); }
 }
 
-/* AH.9 (ADR 174 D3): "Guardado aquí" en la hoja de la cuenta, el bolsillo
-   del formulario y "Tu colchón para emergencias". */
-.guardado-aqui {
-  display: flex;
-  flex-direction: column;
-  gap: var(--fk-space-2);
-  margin-block: var(--fk-space-4) var(--fk-space-2);
-}
-.guardado-aqui__titulo {
-  margin: 0;
-  font-family: var(--fk-font-display);
-  font-size: var(--fk-text-base);
-  font-weight: var(--fk-font-bold);
-  color: var(--fk-text-primary);
-}
-.guardado-aqui__lista {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border: 1px solid var(--fk-border-subtle);
-  border-radius: var(--fk-radius-lg);
-  background: var(--fk-bg-surface);
-}
-.guardado-aqui__fila {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--fk-space-3);
-  min-height: 52px;
-  padding: var(--fk-space-2) var(--fk-space-4);
-}
-.guardado-aqui__fila + .guardado-aqui__fila { border-top: 1px solid var(--fk-border-subtle); }
-.guardado-aqui__textos { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.guardado-aqui__nombre { font-weight: var(--fk-font-semibold); color: var(--fk-text-primary); overflow-wrap: anywhere; }
-.guardado-aqui__sub { font-size: var(--fk-text-xs); color: var(--fk-text-secondary); }
-.guardado-aqui__monto { flex: none; font-weight: var(--fk-font-bold); font-variant-numeric: tabular-nums; color: var(--fk-text-primary); }
-.guardado-aqui__nota { margin: 0; font-size: var(--fk-text-xs); color: var(--fk-text-secondary); }
+/* AH.9 (ADR 174 D3): el bolsillo del formulario y "Tu colchón para
+   emergencias". "Guardado aquí" en la ficha de la cuenta es papel (MCD.1b). */
 .guardado-en > .label { margin-top: var(--fk-space-3); }
 .fondo-card__colchon,
 .fondo-movil__colchon {
@@ -9760,5 +9725,41 @@ body:not(.light-theme) .cov__fill {
     border-radius: var(--fk-radius-full);
     background: var(--fk-dom-tesoreria-bg);
     color: var(--fk-dom-tesoreria-text);
+  }
+}
+
+/* MCD.1c (D3, D5): "Agregar" sin pasos y la cuenta recién guardada. "Nueva"
+   va bajo el saldo sin entrar en su texto (escritorio no lo muestra); el
+   lector de pantalla la oye en el nombre de la fila. */
+@media (max-width: 1023px) {
+  .agregar-cuenta[data-paso="1"] .agregar-cuenta__grupo { gap: var(--fk-space-2); }
+  .agregar-cuenta[data-paso="1"] .agregar-cuenta__grupo-s { display: none; }
+  .agregar-cuenta[data-paso="1"] .agregar-cuenta__lista { display: flex; flex-direction: column; gap: var(--fk-space-2); border: 0; background: none; overflow: visible; }
+  .agregar-cuenta[data-paso="1"] .agregar-cuenta__lista > li + li { border-top: 0; }
+  .agregar-cuenta[data-paso="1"] .agregar-cuenta__tipo { border: 1px solid var(--fk-border-subtle); border-radius: 18px; background: var(--fk-bg-surface); }
+  .agregar-cuenta[data-paso="1"] .agregar-cuenta__grupo-t { font-size: 0.8125rem; letter-spacing: 0; text-transform: none; }
+  .agregar-cuenta__cabeza { margin: 0; }
+  .agregar-cuenta__grupo-de { margin: 0; }
+  .cuenta-card--nueva.list-item--detalle { background: var(--fk-dom-tesoreria-bg); }
+  .cuenta-card--nueva .cuenta-card__saldo::after {
+    content: 'Nueva';
+    display: block;
+    font-family: var(--fk-font-sans);
+    font-size: 0.75rem;
+    font-weight: var(--fk-font-semibold);
+    text-align: end;
+    color: var(--fk-dom-tesoreria-text);
+  }
+  /* Sobre el tinte azul, el azul de texto del tema claro queda en 4,4:1. */
+  body.light-theme .cuenta-card--nueva .cuenta-card__saldo::after { color: var(--fk-papel-azul); }
+}
+@media (max-width: 1023px) {
+  /* La pregunta de "Agregar" en 20 px, como la de las hojas en papel. */
+  .agregar-cuenta[data-paso="1"] .limite-pasos__pregunta {
+    font-family: var(--fk-font-display);
+    font-size: 1.25rem;
+    font-weight: var(--fk-font-extrabold);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
   }
 }

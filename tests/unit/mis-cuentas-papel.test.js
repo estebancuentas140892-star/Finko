@@ -22,6 +22,8 @@ import {
   renderDistribucionIngreso,
   htmlDetalleCuenta,
   htmlEfectosEliminarCuenta,
+  renderFormCuenta,
+  marcarCuentaNueva,
 } from '../../modules/dominio/tesoreria/view.js';
 import { cuentasConGastoGMF } from '../../modules/dominio/tesoreria/logic.js';
 import { lineaLlegaIngreso } from '../../modules/dominio/tesoreria/logic/ingresos.js';
@@ -247,5 +249,36 @@ describe('MCD.1b: la ficha de la cuenta es su papel (ADR 210 D6)', () => {
     document.body.innerHTML = htmlEfectosEliminarCuenta(cuenta({ saldo: 0 }));
     expect(document.querySelectorAll('.confirm__efecto')).toHaveLength(1);
     expect(document.querySelector('.confirm__efecto-v').textContent).toBe('$0');
+  });
+});
+
+describe('MCD.1c: agregar en papel y la cuenta recién guardada (ADR 210 D3 a D5)', () => {
+  it('el formulario pide papel en azul y trae su papel con quién, la cifra y el 4x1000', () => {
+    document.body.innerHTML = renderFormCuenta();
+    const form = document.getElementById('form-cuenta');
+    expect('papel' in form.dataset).toBe(true);
+    expect(form.dataset.papelColor).toBe('azul');
+    const hoja = form.querySelector('[data-papel-hoja]');
+    expect([...hoja.querySelectorAll('[data-papel-de]')].map(r => r.id)).toEqual([
+      'cuenta-papel-banco', 'cuenta-papel-tipo', 'cuenta-papel-saldo', 'cuenta-papel-gmf',
+    ]);
+    expect(form.querySelector('[data-pregunta-id="gmf"]').dataset.pregunta).toBe('¿Es tu cuenta marcada del 4x1000?');
+  });
+
+  it('la cuenta marcada como nueva va primero, con "Nueva", hasta que se desmarca', () => {
+    document.body.innerHTML = '<div id="lista-tesoreria"></div>';
+    S.cuentas = [cuenta(), efectivo()];
+    marcarCuentaNueva('ce');
+    renderListaCuentas();
+    const primera = document.querySelector('#lista-tesoreria .cuenta-card');
+    expect(primera.dataset.id).toBe('ce');
+    expect(primera.classList.contains('cuenta-card--nueva')).toBe(true);
+    // "Nueva" no entra en el texto del saldo (la pinta el CSS); el lector la oye en la fila.
+    expect(primera.querySelector('.cuenta-card__saldo').textContent).not.toContain('Nueva');
+    expect(primera.querySelector('.list-item__detalle').getAttribute('aria-label')).toMatch(/, nueva$/);
+    marcarCuentaNueva(null);
+    renderListaCuentas();
+    expect(document.querySelector('#lista-tesoreria .cuenta-card').dataset.id).toBe('c1');
+    expect(document.querySelector('.cuenta-card--nueva')).toBeNull();
   });
 });

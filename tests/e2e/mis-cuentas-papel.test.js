@@ -211,3 +211,70 @@ test.describe('MCD.1b - la ficha a 320 px con la letra al 130 % (ADR 210 D13)', 
     expect(cortados).toEqual([]);
   });
 });
+
+test.describe('MCD.1c - agregar una cuenta en papel (ADR 210 D3 a D5)', () => {
+  test.use({ viewport: { width: 393, height: 873 }, hasTouch: true });
+
+  const teclear = async (zona, cifra) => { for (const t of cifra) await zona.locator(`[data-tecla="${t}"]`).first().click(); };
+
+  test('ahorros: el papel crece, el 4x1000 con lo que significa y, al guardar, "Guardaste" y la fila "Nueva"', async ({ page }) => {
+    await sembrar(page, ESTADO());
+    await page.goto('/#tesoreria');
+    await page.locator('#sec-tesoreria > .section__header > .btn-primary').click({ timeout: 10_000 });
+    const hoja = page.locator('#modal-agregar-cuenta[data-open]');
+    await expect(hoja.locator('.modal__title')).toHaveText('Agregar');
+    await expect(hoja.locator('.limite-pasos__paso')).toHaveCount(0);
+    await hoja.locator('[data-tipo="ahorros"]').click();
+    await hoja.locator('[data-banco="Banco de Bogotá"]').click();
+
+    const form = page.locator('#modal-cuenta[data-open] #form-cuenta');
+    await expect(page.locator('#modal-cuenta .modal__title')).toHaveText('Cuenta de ahorros');
+    await expect(form.locator('[data-papel-hoja] .factura__tipo')).toHaveText('Cuenta de ahorros');
+    await expect(form.locator('#cuenta-papel-banco')).toHaveText('Banco de Bogotá');
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cuánto tienes hoy en esta cuenta?');
+    await teclear(form.locator('[data-pregunta-on]'), ['1', '5', '0', '0', '000']);
+    await expect(form.locator('#cuenta-papel-saldo .papel__monto')).toHaveText('$1.500.000');
+    await expect(form.locator('[data-papel-falta-t]')).toHaveText('Falta si es tu cuenta marcada del 4x1000');
+    await form.locator('[data-preguntas-seguir]:visible').click();
+
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Es tu cuenta marcada del 4x1000?');
+    await expect(form.locator('#form-group-4x1000 .cuenta-op__sub')).toHaveText(['No paga 4x1000 hasta $18.330.900 al mes', 'Paga 4x1000 en cada retiro']);
+    await form.locator('#form-group-4x1000 .cuenta-op', { hasText: 'Paga 4x1000 en cada retiro' }).click();
+    await expect(form.locator('#cuenta-papel-gmf .papel__v-fila')).toHaveText('Paga 4x1000 en cada retiro');
+    await expect(form.locator('.papel__mas')).toHaveText(['Cuota de manejo', 'Datos para que te consignen']);
+    await form.locator('button[type="submit"]:visible').click();
+
+    await expect(page.locator('#modal-cuenta[data-open]')).toHaveCount(0);
+    const aviso = page.locator('.fk-toast');
+    await expect(aviso).toContainText('Guardaste Banco de Bogotá');
+    await expect(aviso).toContainText('Tu dinero en cuentas sube a $4.675.000');
+    const nueva = page.locator('#lista-tesoreria .cuenta-card').first();
+    await expect(nueva).toHaveClass(/cuenta-card--nueva/);
+    await expect(nueva.locator('.cuenta-card__saldo')).toHaveText('$1.500.000');
+    expect(await nueva.locator('.cuenta-card__saldo').evaluate(el => getComputedStyle(el, '::after').content)).toBe('"Nueva"');
+    await aviso.getByRole('button', { name: 'Ver' }).click();
+    await expect(page.locator('#modal-detalle-fila[data-open] .ficha-fijo__titulo')).toHaveText('Banco de Bogotá');
+  });
+
+  test('efectivo: una sola pregunta, sin 4x1000 ni "Agrega si quieres", y "Guardar efectivo"', async ({ page }) => {
+    const e = ESTADO();
+    e.cuentas = e.cuentas.filter(c => c.banco !== 'Efectivo');
+    await sembrar(page, e);
+    await page.goto('/#tesoreria');
+    await page.locator('#sec-tesoreria > .section__header > .btn-primary').click({ timeout: 10_000 });
+    await page.locator('#modal-agregar-cuenta[data-open] [data-tipo="efectivo"]').click();
+    const form = page.locator('#modal-cuenta[data-open] #form-cuenta');
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cuánto efectivo tienes hoy?');
+    await expect(form.locator('[data-preguntas-s]')).toHaveText('Es la única pregunta: el efectivo no paga 4x1000 ni cuota de manejo.');
+    await teclear(form.locator('[data-pregunta-on]'), ['9', '5', '000']);
+    await expect(form.locator('[data-papel-falta-linea]')).toBeHidden();
+    await expect(form.locator('.papel__mas:visible')).toHaveCount(0);
+    // Una sola pregunta: su botón ya guarda.
+    const seguir = form.locator('[data-preguntas-seguir]:visible');
+    await expect(seguir).toHaveText('Guardar efectivo');
+    await seguir.click();
+    await expect(page.locator('#modal-cuenta[data-open]')).toHaveCount(0);
+    await expect(page.locator('.fk-toast')).toContainText('Guardaste Efectivo');
+    await expect(page.locator('.fk-toast')).toContainText('Tu dinero en cuentas sube a $3.175.000');
+  });
+});

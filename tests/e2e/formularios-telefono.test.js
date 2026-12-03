@@ -125,8 +125,9 @@ test.describe('FORM.2h: Ajustes, la tasa alta y el banco (ADR 142 D2, D7, D9 y D
     await hoja.locator('[data-action="cuenta-agregar-entidad"][data-banco="Daviplata"]').click();
     const form = page.locator('#form-cuenta');
     await expect(form.locator('[name="banco"]')).toHaveValue('Daviplata');
-    // Y el desplegable de Finko sigue sirviendo para cambiarla.
-    await page.locator('#modal-cuenta [data-preguntas-atras]').click();
+    // Y el desplegable de Finko sigue sirviendo para cambiarla: en el papel
+    // (MCD.1c, ADR 210 D4) se toca quién es.
+    await form.locator('#cuenta-papel-banco').click();
     await form.locator('.bank-picker__trigger').click();
     const mini = form.locator('#cuenta-banco-mini');
     await expect(mini).toBeVisible();
@@ -153,7 +154,9 @@ test.describe('Agregar cuenta por tipo y por entidad (GAS.8h, ADR 182 D8)', () =
     await expect(hoja.locator('.agregar-cuenta__primera')).toContainText('¿Es tu primera cuenta?');
     await hoja.locator('[data-action="cuenta-agregar-tipo"][data-tipo="efectivo"]').click();
     await expect(page.locator('#form-cuenta [name="banco"]')).toHaveValue('Efectivo');
-    await expect(page.locator('#form-cuenta [data-preguntas-t]')).toHaveText('¿Cuánto tienes hoy en esta cuenta?');
+    // MCD.1c (ADR 210 D3): el efectivo tiene su pregunta y su papel.
+    await expect(page.locator('#form-cuenta [data-preguntas-t]')).toHaveText('¿Cuánto efectivo tienes hoy?');
+    await expect(page.locator('#form-cuenta [data-papel-hoja] .factura__tipo')).toHaveText('Efectivo');
   });
 
   test('la tarjeta: el banco en la tarjeta dibujada y la deuda llega con su nombre', async ({ page }) => {

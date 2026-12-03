@@ -113,6 +113,9 @@
  *   un bloque de dinero pone esas fichas sobre el teclado de Finko; tocar
  *   una escribe su cifra (no sigue: se confirma con "Listo"). El dominio
  *   puede cambiarlas: se leen cada vez que la pregunta se muestra.
+ * - MCD.1c (ADR 210 D3): `data-seguir-guarda="Guardar efectivo"` en la
+ *   última pregunta pone ese texto en su botón y guarda al confirmarla, sin
+ *   pasar por el papel completo (el efectivo tiene una sola pregunta).
  * - Si el papel no cabe sobre el control (un control alto, una pantalla
  *   baja), se recoge en una tira: la teja (`[data-papel-tira-teja]`), la
  *   cifra (`[data-papel-cifra]`, con `.papel__monto`) o lo primero respondido
@@ -832,7 +835,10 @@ export function montarPreguntas(form, overlay, { reabierta }) {
       const destino = destinoDe(bloque);
       const listo = opcional || (desdeResumen && destino === 'resumen');
       // DEU.2 (ADR 208): en el papel, escribir se confirma con "Listo".
-      if (papel) btnSeguir.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>Listo';
+      // MCD.1c (ADR 210 D3): la última pregunta con `data-seguir-guarda`
+      // dice cómo se guarda ("Guardar efectivo") y guarda al confirmarla.
+      const guarda = papel && !opcional && destino === 'resumen' ? bloque.dataset.seguirGuarda : '';
+      if (papel) btnSeguir.innerHTML = `<svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>${guarda ? _esc(guarda) : 'Listo'}`;
       else {
         btnSeguir.innerHTML = _esc(listo ? 'Listo' : (bloque.dataset.seguir || (destino === 'resumen' ? 'Ver el resumen' : 'Siguiente')));
         if (!listo && (destino !== 'resumen' || pasos)) btnSeguir.insertAdjacentHTML('beforeend', '<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>');
@@ -905,7 +911,13 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     if (actual === 'resumen') return;
     const bloque = todos().find(b => idDe(b) === actual);
     if (!bloque || !respondida(bloque)) return;
-    ir(destinoDe(bloque));
+    const destino = destinoDe(bloque);
+    ir(destino);
+    // MCD.1c (ADR 210 D3): una sola pregunta (el efectivo) guarda al confirmarla.
+    if (papel && destino === 'resumen' && bloque.dataset.seguirGuarda) {
+      if (typeof form.requestSubmit === 'function') form.requestSubmit();
+      else form.querySelector('button[type="submit"]')?.click();
+    }
   };
 
   /**
