@@ -22,7 +22,7 @@ import { gastosFijosMensuales }     from '../../infra/bolsas.js';
 import { announce }                 from '../../infra/a11y.js';
 import { mostrarErroresForm }       from '../../infra/form-errors.js';
 import { confirmar }                from '../../ui/confirm.js';
-import { hoy }                      from '../../infra/utils.js';
+import { f, hoy }                   from '../../infra/utils.js';
 import { genId }                    from '../../infra/crud.js';
 import { frecuenciaPrincipalIngresos } from '../../infra/vencimientos.js';
 import {
@@ -38,7 +38,7 @@ import {
 import {
   renderAhorro, renderFormFondo,
   renderFormAporte, renderFormCompromisoMensual,
-  renderCajaSugerencia,
+  renderCajaSugerencia, fondoEnTelefono, papelAporteFondo,
 } from './view.js';
 import { renderBannerProposito } from '../../ui/proposito.js';
 
@@ -330,12 +330,14 @@ function _nuevoAporte() {
   const overlay = _getOverlay();
   if (!overlay) return;
 
+  // AHO.1f (ADR 212 D9): en el teléfono, "Aportar al fondo" en papel.
+  const papel = fondoEnTelefono();
   const titulo = overlay.querySelector('.modal__title');
-  if (titulo) titulo.textContent = 'Registrar aporte';
+  if (titulo) titulo.textContent = papel ? 'Aportar al fondo' : 'Registrar aporte';
 
   // AH.5a: mismo cálculo (AH.2) que ya se sugiere para el compromiso mensual,
   // aplicado aquí para prellenar el aporte real en vez de dejarlo en blanco.
-  _setBody(renderFormAporte({ fecha: hoy(), sugerencia: _construirSugerenciaAporte() }));
+  _setBody(renderFormAporte({ fecha: hoy(), sugerencia: _construirSugerenciaAporte(), papel }));
 
   const form = document.getElementById('form-aporte');
   if (form) {
@@ -343,8 +345,44 @@ function _nuevoAporte() {
       e.preventDefault();
       _guardarAporte(form);
     });
+    if (papel) {
+      const pintar = () => _pintarPapelAporteFondo(form);
+      form.addEventListener('input', pintar);
+      form.addEventListener('change', pintar);
+      pintar();
+    }
   }
   abrirModal(overlay);
+}
+
+/**
+ * AHO.1f (ADR 212 D9): pinta la libreta del aporte al fondo: "Apartas", los
+ * días que ganas, el compromiso, la fecha y la cifra en el botón.
+ * @param {HTMLFormElement} form
+ */
+function _pintarPapelAporteFondo(form) {
+  if (!form.querySelector('[data-papel-hoja]')) return;
+  const poner = (sel, html, nombre) => {
+    const el = form.querySelector(sel);
+    if (!el) return;
+    if (el.innerHTML !== html) el.innerHTML = html;
+    if (nombre) el.setAttribute('aria-label', nombre);
+  };
+  const monto = desdeMiles(form.querySelector('[name="monto"]')?.value ?? '') ?? 0;
+  const fecha = form.querySelector('[name="fecha"]')?.value || hoy();
+  const papel = papelAporteFondo(monto, fecha);
+  poner('#aporte-fondo-papel-monto', papel.cifra, monto > 0 ? `Apartas ${f(monto)}. Cambiar` : 'Apartas: sin responder');
+  const dif = form.querySelector('#aporte-fondo-papel-dif');
+  if (dif) {
+    dif.hidden = !papel.dif;
+    if (dif.innerHTML !== papel.dif) dif.innerHTML = papel.dif;
+  }
+  poner('#aporte-fondo-papel-compromiso', papel.compromiso);
+  const ok = /Con esto lo cumples|Ya lo habías cumplido/.test(papel.compromiso);
+  form.querySelector('#aporte-fondo-papel-compromiso')?.classList.toggle('fondo-papel__ren--ok', ok);
+  poner('#aporte-fondo-papel-fecha', papel.fecha, `Fecha: ${papel.fechaDicha}. Cambiar`);
+  const remate = form.querySelector('[data-aporte-remate]');
+  if (remate) remate.textContent = monto > 0 ? `Aportar ${f(monto)}` : 'Aportar';
 }
 
 /** @param {HTMLFormElement} form */

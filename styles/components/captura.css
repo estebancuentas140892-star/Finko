@@ -5219,3 +5219,48 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
 #form-abono-meta.form-papel .meta-aporta > :is(.label, .input) { display: none; }
 #form-abono-meta.form-papel .meta-aporta[data-pregunta-on] { display: flex; flex-direction: column; gap: 14px; }
 #form-abono-meta.form-papel .meta-aporta[data-pregunta-on]:has(.kp-oculto) > .input { display: block; }
+
+/* ──────────────────────────────────────────────────────────────────
+   AHO.1f (ADR 212 D9): aportar al fondo en papel. La libreta verde del
+   fondo: los días que ganas con la barra partida en los meses de la meta
+   (lo que tenías lleno, lo que sumas rayado), el compromiso y "No sale de
+   tus cuentas".
+   ────────────────────────────────────────────────────────────────── */
+.form-papel[data-papel-color="verde"] { --fk-papel-ahora: var(--fk-factura-acento); --fk-papel-ahora-bg: var(--fk-papel-ok-bg); }
+.libreta--fondo .libreta__lomo { background: var(--fk-factura-acento); }
+.libreta--fondo :is(.aporte-papel__antes) { background: var(--fk-factura-acento); }
+.libreta--fondo .aporte-papel__suma {
+  background: repeating-linear-gradient(135deg, var(--fk-factura-acento) 0 3px, transparent 3px 6px);
+  box-shadow: inset 0 0 0 1.5px var(--fk-factura-acento);
+}
+.fondo-papel__teja {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--fk-papel-ok-bg);
+  color: var(--fk-factura-acento);
+}
+.fondo-papel__teja > .icon { width: 28px; height: 28px; }
+.aporte-papel__dia {
+  margin: 1px 0 0;
+  font-family: var(--fk-font-display);
+  font-size: 1.125rem;
+  font-weight: var(--fk-font-extrabold);
+  line-height: 1.25;
+  color: var(--fk-factura-tinta);
+  overflow-wrap: break-word;
+}
+.aporte-papel__lect { margin: 2px 0 0; font-size: 0.875rem; color: var(--fk-factura-tinta-2); }
+.aporte-papel__lect b { color: var(--fk-factura-tinta); }
+.aporte-papel__tramos { display: grid; grid-template-columns: repeat(var(--tramos, 3), minmax(0, 1fr)); gap: 4px; margin-top: 10px; }
+.aporte-papel__tramos > span { display: flex; height: 10px; overflow: hidden; border-radius: 5px; background: rgba(23, 32, 29, 0.09); /* sin token: el riel del lienzo */ }
+.aporte-papel__tramos i { display: block; height: 100%; }
+.fondo-papel__ren { min-height: 56px; }
+.fondo-papel__ren--ok .papel__v-fila,
+.fondo-papel__ren--ok .papel__ico { color: var(--fk-factura-acento); }
+/* La cifra se escribe en el papel, con el teclado de Finko. */
+#form-aporte.form-papel .fondo-aporta > :is(.label, .input) { display: none; }
+#form-aporte.form-papel .fondo-aporta[data-pregunta-on] { display: flex; flex-direction: column; gap: 14px; }
+#form-aporte.form-papel .fondo-aporta[data-pregunta-on]:has(.kp-oculto) > .input { display: block; }

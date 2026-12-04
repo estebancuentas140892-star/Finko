@@ -33,6 +33,10 @@ import {
 } from './logic.js';
 import { montosOcultos } from '../../infra/privacidad.js';
 import { htmlCampoGuardadoEn, lugarGuardado } from '../../infra/guardado-en.js';
+import { gastosFijosMensuales } from '../../infra/bolsas.js';
+import { frecuenciaPrincipalIngresos } from '../../infra/vencimientos.js';
+import { htmlFacturaSello } from '../../ui/factura.js';
+import { htmlCifraPapel, htmlFilaPapel, fechaPapel } from '../../ui/papel.js';
 
 /** Bajo 1024px el Fondo se pinta con la anatomía del tablero (ADR 133 D2). */
 export function fondoEnTelefono() {
@@ -850,9 +854,12 @@ export function renderFormFondo({ editando, metaMeses, montoActual, gastosFijosM
  *   `calcularAporteSugerido()` (AH.2): con un monto > 0 prellena el campo en
  *   vez de dejarlo en blanco (el mismo número que ya se sugiere para el
  *   compromiso mensual). Sigue siendo editable.
+ *   AHO.1f (ADR 212 D9): con `papel`, en el teléfono, el aporte en papel y
+ *   teclado (`_formAporteFondoPapel`).
  * @returns {string}
  */
-export function renderFormAporte({ fecha, sugerencia = null }) {
+export function renderFormAporte({ fecha, sugerencia = null, papel = false }) {
+  if (papel) return _formAporteFondoPapel({ fecha, sugerencia });
   const montoSugerido = sugerencia?.monto > 0 ? sugerencia.monto : null;
   const valorHtml   = montoSugerido ? ` value="${montoSugerido}"` : '';
   const hintPrefill = montoSugerido
@@ -886,6 +893,221 @@ export function renderFormAporte({ fecha, sugerencia = null }) {
         <button type="submit" class="btn btn-primary">Guardar aporte</button>
       </div>
     </form>`;
+}
+
+// ── APORTAR AL FONDO EN PAPEL (AHO.1f, ADR 212 D9) ──────────────
+
+const _DIAS_MES = 30.44;
+
+/** "1 mes y 9 días", "3 semanas" no: meses y días, para leer la barra. */
+function _mesesYDias(meses) {
+  const n = Math.max(0, Number(meses) || 0);
+  let enteros = Math.floor(n);
+  let dias = Math.round((n - enteros) * _DIAS_MES);
+  if (dias >= 30) { enteros += 1; dias = 0; }
+  const partes = [];
+  if (enteros > 0) partes.push(`${enteros} ${enteros === 1 ? 'mes' : 'meses'}`);
+  if (dias > 0) partes.push(`${dias} ${dias === 1 ? 'día' : 'días'}`);
+  return partes.join(' y ') || '0 días';
+}
+
+/** Días entre dos fechas ISO (b - a). */
+function _diasEntre(a, b) {
+  const [ay, am, ad] = a.split('-').map(Number);
+  const [by, bm, bd] = b.split('-').map(Number);
+  return Math.round((Date.UTC(by, bm - 1, bd) - Date.UTC(ay, am - 1, ad)) / 86_400_000);
+}
+
+/** El año se dice solo si la fecha está a casi un año o más. */
+const _conAnio = (iso, hoyISO) => _diasEntre(hoyISO, iso) >= 330;
+
+/** "12 de enero" (y el año, si está lejos). */
+function _diaYMes(iso, hoyISO) {
+  const [y, m, d] = String(iso).split('-').map(Number);
+  const texto = formateadorFecha('es-CO', { day: 'numeric', month: 'long' }).format(new Date(y, m - 1, d));
+  return _conAnio(iso, hoyISO) ? `${texto} de ${y}` : texto;
+}
+
+/** "Domingo 17 de enero" (y el año, si está lejos). */
+function _fechaLarga(iso, hoyISO) {
+  return fechaPapel(iso, _conAnio(iso, hoyISO) ? hoyISO : `${iso.slice(0, 4)}-00-00`);
+}
+
+/**
+ * Lo que el papel del fondo sabe del estado: lo apartado, los gastos fijos,
+ * la meta en meses y el compromiso del período.
+ * @param {string} hoyISO
+ */
+function _estadoFondoPapel(hoyISO) {
+  const fondo = S.ahorro?.fondoEmergencia ?? {};
+  const aportes = Array.isArray(S.ahorro?.aportes) ? S.ahorro.aportes : [];
+  const total = calcularMontoTotalFondo(fondo.montoActual, aportes);
+  const fijos = gastosFijosMensuales(S.compromisos);
+  const metaMeses = Number(fondo.metaMeses) || 3;
+  const { faltante } = calcularProgresoFondo(total, calcularObjetivoFondo(fijos, metaMeses));
+  const frecuencia = frecuenciaPrincipalIngresos(S.ingresos);
+  const compromisoMensual = Number(S.ahorro?.compromisoMensual) || 0;
+  const compromiso = compromisoMensual > 0
+    ? progresoCompromiso(compromisoMensual, aportadoEnPeriodo(aportes, hoyISO, frecuencia), hoyISO, frecuencia)
+    : null;
+  return { fondo, total, fijos, metaMeses, faltante, frecuencia, compromiso };
+}
+
+/**
+ * El papel de "Aportar al fondo" (AHO.1f, ADR 212 D9) según lo que apartas:
+ * "Apartas" con su lectura; con una cifra, los días que ganas ("Después
+ * cubres tus gastos fijos hasta el Domingo 17 de enero", "Antes, hasta el
+ * 12 de enero: 5 días más") con la barra partida en los meses de tu meta; el
+ * compromiso del período con este aporte; y la fecha. Lee el estado (S).
+ *
+ * @param {number} monto
+ * @param {string} fechaISO la fecha del aporte.
+ * @param {string} [hoyISO]
+ * @returns {{ cifra: string, dif: string, compromiso: string, fecha: string, fechaDicha: string }}
+ */
+export function papelAporteFondo(monto, fechaISO, hoyISO = hoy()) {
+  const e = _estadoFondoPapel(hoyISO);
+  const m = (n) => (montosOcultos('fondo') ? SALDO_MASCARA_CUENTA : f(n));
+  const n = Math.max(0, Number(monto) || 0);
+  const cifra = htmlCifraPapel('Apartas', n, { caret: 'monto' });
+
+  let dif = '';
+  if (n > 0 && e.fijos > 0) {
+    const antes = e.total / e.fijos;
+    const despues = (e.total + n) / e.fijos;
+    const hastaA = antes > 0 ? fechaCobertura(antes, hoyISO) : null;
+    const hastaD = fechaCobertura(despues, hoyISO);
+    const mas = hastaD ? _diasEntre(hastaA ?? hoyISO, hastaD) : 0;
+    const dias = `${mas} ${mas === 1 ? 'día' : 'días'} más`;
+    const lectura = hastaA
+      ? `Antes, hasta el ${_esc(_diaYMes(hastaA, hoyISO))}: <b>${dias}</b>.`
+      : `Antes no tenías días cubiertos: <b>${dias}</b>.`;
+    const ta = tramosCobertura(antes, e.metaMeses);
+    const td = tramosCobertura(despues, e.metaMeses);
+    const tramos = ta.map((a, i) => `<span><i class="aporte-papel__antes" style="width:${a}%"></i><i class="aporte-papel__suma" style="width:${Math.max(0, td[i] - a)}%"></i></span>`).join('');
+    const de = `${e.metaMeses} ${e.metaMeses === 1 ? 'mes' : 'meses'}`;
+    dif = `
+          <p class="aporte-papel__k">Después cubres tus gastos fijos hasta el</p>
+          <p class="aporte-papel__dia">${_esc(_fechaLarga(hastaD, hoyISO))}</p>
+          <p class="aporte-papel__lect">${lectura}</p>
+          <div class="aporte-papel__tramos" role="img" aria-label="Pasas de ${_mesesYDias(antes)} a ${_mesesYDias(despues)} de ${de}" style="--tramos:${ta.length}">${tramos}</div>`;
+  } else if (n > 0) {
+    dif = `
+          <p class="aporte-papel__k">Después tienes</p>
+          <p class="aporte-papel__v">${_esc(m(e.total + n))}</p>`;
+  }
+
+  let compromiso = '';
+  if (e.compromiso) {
+    const { objetivo, aportado } = e.compromiso;
+    const con = aportado + n;
+    const valor = aportado >= objetivo
+      ? 'Ya lo habías cumplido'
+      : con >= objetivo
+        ? 'Con esto lo cumples'
+        : `Te faltan ${m(objetivo - con)}`;
+    compromiso = htmlFilaPapel({ icono: 'i-refresh', rotulo: tituloCompromiso(e.frecuencia, hoyISO), valor, sub: `${m(con)} de ${m(objetivo)}` });
+  }
+
+  const dicha = fechaISO === hoyISO
+    ? `Hoy, ${fechaPapel(fechaISO, `${hoyISO.slice(0, 4)}-00-00`).toLowerCase()}`
+    : fechaPapel(fechaISO, hoyISO);
+  const fecha = htmlFilaPapel({ icono: 'i-agenda', rotulo: 'Fecha', valor: dicha, chev: true });
+  return { cifra, dif, compromiso, fecha, fechaDicha: dicha };
+}
+
+/**
+ * Aportar al fondo en papel y teclado (AHO.1f, ADR 212 D9). La libreta verde
+ * con el sello "FONDO": el fondo y lo que te cubre hoy, "Apartas" con su
+ * lectura y los días que ganas, tu compromiso del período y "No sale de tus
+ * cuentas". Abajo, "¿Cuánto apartas?" con el teclado de Finko y las fichas
+ * "Tu compromiso" y "Lo que falta"; viene con lo que te falta del compromiso
+ * (o con el aporte sugerido). La fecha viene en hoy y se toca para cambiarla.
+ *
+ * @param {{ fecha: string, sugerencia?: {monto:number}|null }} opts
+ * @returns {string}
+ */
+function _formAporteFondoPapel({ fecha, sugerencia }) {
+  const hoyISO = hoy();
+  const e = _estadoFondoPapel(hoyISO);
+  const cuota = e.compromiso?.faltante > 0 ? e.compromiso.faltante : 0;
+  const inicial = cuota > 0 ? cuota : (sugerencia?.monto > 0 ? sugerencia.monto : 0);
+  const atajos = [
+    ...(cuota > 0 ? [{ t: 'Tu compromiso', v: cuota }] : []),
+    ...(e.faltante > 0 && e.faltante !== cuota ? [{ t: 'Lo que falta', v: e.faltante }] : []),
+  ];
+  return `
+    <form id="form-aporte" novalidate data-preguntas="Aportar al fondo" data-papel data-papel-color="verde"
+          data-papel-vacio="Fondo de emergencia" data-resumen-opcionales="Nota">
+      ${_htmlPapelAporteFondo(e)}
+      <div class="form-group fondo-aporta" data-pregunta="¿Cuánto apartas?" data-pregunta-id="monto" data-resumen=""
+           data-atajos="${_esc(JSON.stringify(atajos))}" data-falta="Escribe cuánto apartas. Por ejemplo: 100.000">
+        <label for="aporte-monto" class="label">Monto del aporte</label>
+        <input id="aporte-monto" name="monto" class="input" type="text" placeholder="0" value="${inicial > 0 ? miles(inicial) : ''}"
+               required aria-required="true" inputmode="numeric" data-miles autocomplete="off" />
+      </div>
+      <div class="form-group" data-pregunta="¿Cuándo lo apartaste?" data-pregunta-id="fecha" data-resumen="" data-falta="Elige la fecha del aporte.">
+        <label for="aporte-fecha" class="label">Fecha</label>
+        <input id="aporte-fecha" name="fecha" class="input" type="date"
+               value="${_esc(fecha)}" required aria-required="true" />
+      </div>
+      <div class="form-group" data-opcional="Nota">
+        <label for="aporte-nota" class="label">Nota <span class="form-optional">Opcional</span></label>
+        <input id="aporte-nota" name="nota" class="input" type="text"
+               maxlength="80" placeholder="Ej. Parte de la quincena de mayo" autocomplete="off" />
+      </div>
+      <div class="modal__footer modal__footer--principal">
+        <button type="button" class="btn btn-ghost" data-action="modal-close">Cancelar</button>
+        <button type="submit" class="btn btn-primary">${icon('check-circle')}<span data-aporte-remate>${inicial > 0 ? `Aportar ${_esc(f(inicial))}` : 'Aportar'}</span></button>
+      </div>
+    </form>`;
+}
+
+/**
+ * AHO.1f: la libreta del aporte al fondo (oculta: en el teléfono la arma
+ * `ui/preguntas.js`).
+ * @param {ReturnType<typeof _estadoFondoPapel>} e
+ * @returns {string}
+ */
+function _htmlPapelAporteFondo(e) {
+  const corte = (c) => `<div class="papel__corte papel__corte--${c}" aria-hidden="true"></div>`;
+  const m = (n) => (montosOcultos('fondo') ? SALDO_MASCARA_CUENTA : f(n));
+  const colchon = mesesDeColchon(e.total, e.fijos);
+  const sub = colchon === null
+    ? `Tienes ${m(e.total)}`
+    : e.total > 0
+      ? `Hoy te cubre ${cifraCobertura(colchon)} de ${e.metaMeses}`
+      : `Tu meta es cubrir ${e.metaMeses} ${e.metaMeses === 1 ? 'mes' : 'meses'}`;
+  const lugar = lugarGuardado(e.fondo?.guardadoEn, S.cuentas);
+  const noSale = htmlFilaPapel({
+    icono: 'i-cuentas',
+    rotulo: 'No sale de tus cuentas',
+    valor: 'El dinero sigue donde está',
+    sub: lugar ? `Solo queda apartado para el fondo, en ${lugar}.` : 'Solo queda apartado para el fondo.',
+  });
+  return `
+      <div class="papel libreta libreta--fondo aporte-papel" data-papel-hoja hidden>
+        <div class="libreta__lomo" aria-hidden="true"></div>
+        <div class="papel__hoja">
+        ${htmlFacturaSello('Fondo')}
+        ${corte('puntos')}
+        <div class="papel__quien">
+          <span class="papel__teja-caja" aria-hidden="true" data-papel-tira-teja><span class="fondo-papel__teja"><svg class="icon" aria-hidden="true"><use href="#i-ahorro"/></svg></span></span>
+          <div class="papel__quien-txt">
+            <p class="papel__l papel__l--n papel__l--quieto"><span class="papel__v">Fondo de emergencia</span></p>
+            <p class="papel__l papel__l--s papel__l--quieto"><span class="papel__v">${_esc(sub)}</span></p>
+          </div>
+        </div>
+        ${corte('guiones')}
+        <button type="button" class="papel__l papel__cifra" id="aporte-fondo-papel-monto" data-preguntas-ir="monto" data-papel-de="monto" data-papel-falta="cuánto apartas" data-papel-cifra></button>
+        <div class="aporte-papel__dif" id="aporte-fondo-papel-dif" hidden></div>
+        ${corte('guiones')}${e.compromiso ? `
+        <div class="papel__fila papel__fila--quieta fondo-papel__ren" id="aporte-fondo-papel-compromiso"></div>` : ''}
+        <div class="papel__fila papel__fila--quieta fondo-papel__ren">${noSale}</div>
+        <button type="button" class="papel__l papel__fila" id="aporte-fondo-papel-fecha" data-preguntas-ir="fecha" data-papel-de="fecha" data-papel-falta="la fecha" data-papel-resumen></button>
+        <div class="papel__extra" data-papel-extra></div>
+        </div>
+      </div>`;
 }
 
 // ── FORMULARIO MODAL - COMPROMISO MENSUAL (J.1b) ─────────────────

@@ -52,6 +52,7 @@ import {
   renderFormAporte,
   renderFormFondo,
   renderAhorro,
+  papelAporteFondo,
 } from '../../modules/dominio/ahorro/view.js';
 
 // ── calcularObjetivoFondo ────────────────────────────────────────
@@ -1563,5 +1564,100 @@ describe('renderAhorro() en el teléfono (ADR 133 D2)', () => {
     renderAhorro(1_000_000, null, null);
     const texto = ['.fondo-movil', '.fondo-compromiso'].map(sel => document.querySelector(sel).textContent).join(' ');
     expect(texto).not.toMatch(/\$\d/);
+  });
+});
+
+// ── AHO.1f (ADR 212 D9): aportar al fondo en papel ───────────────
+
+describe('papelAporteFondo() y renderFormAporte({ papel }) (AHO.1f, ADR 212 D9)', () => {
+  const HOY = '2026-12-03';
+  const div = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
+  const texto = (el) => el.textContent.replace(/\s+/g, ' ').trim();
+  let antes;
+  beforeEach(() => {
+    antes = { ahorro: S.ahorro, compromisos: S.compromisos, ingresos: S.ingresos, config: S.config, cuentas: S.cuentas };
+    S.config = {};
+    S.cuentas = [];
+    S.ingresos = [{ id: 'i1', descripcion: 'Salario', monto: 4_000_000, frecuencia: 'Quincenal', activo: true }];
+    S.compromisos = [{ id: 'f1', tipo: 'fijo', descripcion: 'Fijos', monto: 1_850_200, frecuencia: 'Mensual', activo: true }];
+    S.ahorro = { fondoEmergencia: { activo: true, metaMeses: 3, montoActual: 2_400_000 }, aportes: [], compromisoMensual: 150_000 };
+  });
+  afterEach(() => { Object.assign(S, antes); });
+
+  it('sin cifra: "Apartas" sobre la línea, sin días ganados; la fecha de hoy dicha entera', () => {
+    const p = papelAporteFondo(0, HOY, HOY);
+    expect(div(p.cifra).querySelector('.papel__k-cifra').textContent).toBe('Apartas');
+    expect(div(p.cifra).querySelector('.papel__monto--vacio')).not.toBeNull();
+    expect(p.dif).toBe('');
+    expect(p.fechaDicha).toBe('Hoy, jueves 3 de diciembre');
+    expect(div(p.fecha).querySelector('.papel__k-chico').textContent).toBe('Fecha');
+  });
+
+  it('con cifra: hasta cuándo cubres, los días que ganas y la barra partida en los meses de la meta', () => {
+    const d = div(papelAporteFondo(300_000, HOY, HOY).dif);
+    expect(d.querySelector('.aporte-papel__k').textContent).toBe('Después cubres tus gastos fijos hasta el');
+    expect(d.querySelector('.aporte-papel__dia').textContent).toBe('Sábado 16 de enero');
+    expect(d.querySelector('.aporte-papel__lect').textContent).toBe('Antes, hasta el 11 de enero: 5 días más.');
+    const tramos = d.querySelector('.aporte-papel__tramos');
+    expect(tramos.getAttribute('aria-label')).toBe('Pasas de 1 mes y 9 días a 1 mes y 14 días de 3 meses');
+    expect(tramos.children).toHaveLength(3);
+    expect(tramos.children[1].querySelector('.aporte-papel__antes').getAttribute('style')).toBe('width:30%');
+    expect(tramos.children[1].querySelector('.aporte-papel__suma').getAttribute('style')).toBe('width:16%');
+  });
+
+  it('el compromiso del período con este aporte: lo cumples o lo que te falta', () => {
+    const cumple = div(papelAporteFondo(300_000, HOY, HOY).compromiso);
+    expect(cumple.querySelector('.papel__k-chico').textContent).toBe('Tu compromiso de esta quincena');
+    expect(cumple.querySelector('.papel__v-fila').textContent).toBe('Con esto lo cumples');
+    expect(cumple.querySelector('.papel__sub').textContent).toBe('$300.000 de $150.000');
+    const falta = div(papelAporteFondo(100_000, HOY, HOY).compromiso);
+    expect(falta.querySelector('.papel__v-fila').textContent).toBe('Te faltan $50.000');
+    S.ahorro.compromisoMensual = 0;
+    expect(papelAporteFondo(100_000, HOY, HOY).compromiso).toBe('');
+  });
+
+  it('sin gastos fijos no hay días que contar: dice cuánto tendrás', () => {
+    S.compromisos = [];
+    const d = div(papelAporteFondo(300_000, HOY, HOY).dif);
+    expect(texto(d)).toBe('Después tienes $2.700.000');
+  });
+
+  it('con el ojo cerrado, el compromiso no dice cifras', () => {
+    S.config = { ocultarSaldo: true };
+    const c = div(papelAporteFondo(100_000, HOY, HOY).compromiso);
+    expect(c.textContent).not.toContain('50.000');
+    expect(c.textContent).not.toContain('150.000');
+  });
+
+  it('el formulario: "Aportar al fondo" en papel verde, sellado "Fondo", con tu compromiso puesto', () => {
+    const d = div(renderFormAporte({ fecha: HOY, sugerencia: { monto: 300_000 }, papel: true }));
+    const form = d.querySelector('#form-aporte');
+    expect(form.dataset.preguntas).toBe('Aportar al fondo');
+    expect(form.dataset.papelColor).toBe('verde');
+    const hoja = form.querySelector('[data-papel-hoja]');
+    expect(hoja.classList.contains('libreta--fondo')).toBe(true);
+    expect(hoja.textContent).toContain('Fondo');
+    expect(texto(hoja.querySelector('.papel__quien'))).toBe('Fondo de emergencia Hoy te cubre 1 mes de 3');
+    const noSale = hoja.querySelector('.fondo-papel__ren:not([id])');
+    expect([...noSale.querySelectorAll('.papel__k-chico, .papel__v-fila, .papel__sub')].map(e => e.textContent)).toEqual([
+      'No sale de tus cuentas', 'El dinero sigue donde está', 'Solo queda apartado para el fondo.',
+    ]);
+    expect(JSON.parse(form.querySelector('[data-pregunta-id="monto"]').dataset.atajos)).toEqual([
+      { t: 'Tu compromiso', v: 150_000 },
+      { t: 'Lo que falta', v: 3_150_600 },
+    ]);
+    expect(form.querySelector('#aporte-monto').value).toBe('150.000');
+    expect(form.querySelector('[data-aporte-remate]').textContent).toBe('Aportar $150.000');
+    expect(form.querySelector('#aporte-fondo-papel-fecha').hasAttribute('data-papel-resumen')).toBe(true);
+  });
+
+  it('sin compromiso viene con el aporte sugerido; el escritorio no cambia', () => {
+    S.ahorro.compromisoMensual = 0;
+    const d = div(renderFormAporte({ fecha: HOY, sugerencia: { monto: 300_000 }, papel: true }));
+    expect(d.querySelector('#aporte-monto').value).toBe('300.000');
+    expect(d.querySelector('#aporte-fondo-papel-compromiso')).toBeNull();
+    const escritorio = div(renderFormAporte({ fecha: HOY, sugerencia: null }));
+    expect(escritorio.querySelector('[data-papel-hoja]')).toBeNull();
+    expect(escritorio.querySelector('button[type="submit"]').textContent).toBe('Guardar aporte');
   });
 });

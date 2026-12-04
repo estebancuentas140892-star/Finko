@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(ahorro): AHO.1f, aportar al fondo en papel · 2026-12-03
+
+[ADR 212](DECISIONS/212-ahorro-del-lienzo.md) D9. Ficha: [`contexto/ahorro.md`](contexto/ahorro.md). SW v899.
+
+- **"Aportar al fondo" en su libreta verde**: el sello "FONDO", "Hoy te cubre 1 mes de 3" y "Apartas" con el teclado de Finko y las fichas "Tu compromiso" y "Lo que falta". Viene con lo que te falta del compromiso.
+- **Los días que ganas**: "Después cubres tus gastos fijos hasta el Sábado 16 de enero", "Antes, hasta el 11 de enero: 5 días más" y la barra partida en los meses de la meta, con lo que sumas rayado.
+- **El compromiso con este aporte** ("Con esto lo cumples"), "No sale de tus cuentas" y la fecha ("Hoy, jueves 3 de diciembre"), que se toca para cambiarla. El botón dice la cifra: "Aportar $300.000".
+- Pruebas: `ahorro.test.js` (`papelAporteFondo` y el formulario en papel) y el E2E nuevo `ahorro-aportar-fondo`.
+
 ### feat(metas): AHO.1e, aportar a una meta en papel · 2026-12-03
 
 [ADR 212](DECISIONS/212-ahorro-del-lienzo.md) D8. Ficha: [`contexto/metas.md`](contexto/metas.md). SW v898.

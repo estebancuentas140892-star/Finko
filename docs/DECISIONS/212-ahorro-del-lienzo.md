@@ -1,6 +1,6 @@
 # ADR 212 - Ahorro del lienzo: Todo, la libreta y aportar en papel
 
-**Estado:** Aceptada. En aplicación por rebanadas: AHO.1a (D1 y D2), AHO.1b (D3 y D4), AHO.1c (D5 y D6), AHO.1d (D7) y AHO.1e (D8) el 2026-12-03.
+**Estado:** Aceptada. En aplicación por rebanadas: AHO.1a (D1 y D2), AHO.1b (D3 y D4), AHO.1c (D5 y D6), AHO.1d (D7), AHO.1e (D8) y AHO.1f (D9) el 2026-12-03.
 **Fecha:** 2026-12-03
 **Autores:** el pedido de Esteban ("vamos a aplicar los cambios sugeridos en este enlace"), con el lienzo de Claude Design "Finko · Ahorro" (`https://claude.ai/artifact/KY5c3WW4FUfFRmyDGRZGdQ`, fuera del repo; 21 tableros: inventario, Todo en los dos temas, las cuatro lentes, la meta, la meta lograda, Metas vacía, nueva meta en cuatro pasos, aportar a una meta y al fondo, y pruebas a 320, 360, 375 y 430 px); Claude Opus 5.5 (implementación)
 **Relación:** **Revisa** el [ADR 125](125-ahorro-abre-en-el-fondo.md): "Ahorro" vuelve a tener una pantalla de arriba, Todo (`#ahorro`), pero no es la casa de DIS.18: suma, no resume carriles, y es una lente más del riel, no un nivel encima. **Revisa** para este bloque la R9 del [ADR 098](098-finko-movil-2-primera-entrega.md) D3 y el [ADR 104](104-una-sola-barra-para-ir-de-lado.md): con cinco lentes el riel se desliza cuando no cabe. **Revisa** el [ADR 133](133-ahorro-del-adulto-en-el-telefono.md) D5 (la fila y la hoja de una meta) y, para los nombres del estante, el [ADR 202](202-cada-dato-en-su-sitio.md) D5 (el lienzo los deja partir con guion). **Extiende** el papel y el teclado de los [ADR 208](208-papel-y-teclado.md) y [209](209-un-papel-para-cada-operacion.md) a nueva meta y a los aportes. Escritorio no cambia; el ojo sigue siendo uno por sección ([ADR 166](166-un-ojo-por-seccion.md)).
@@ -128,3 +128,13 @@ De 320 a 430 px y con la letra del sistema del 100 al 130 %, nada se corta ni se
 - **La teja va vacía, como en la nueva meta** (AHO.1d): si el papel no cabe sobre el teclado se recoge en su tira, y la tira copia la teja; un recorte copiado no se ve. Lo que llevas lo dicen "Llevas" y la barra.
 - **La hoja dice la operación ("Aportar a una meta") y el papel, la meta**: su silueta vacía en la teja (la tira la copia) y "Llevas $X de $Y". Con el ojo cerrado, lo reunido no se dice (R20).
 - **El escritorio no cambia**: el formulario de siempre con "Registrar aporte".
+
+**AHO.1f (aportar al fondo en papel):**
+
+- **Es el motor de papel y teclado, como el aporte a una meta** (AHO.1e): "¿Cuánto apartas?" abajo con el teclado de Finko; la fecha viene en hoy, así que con la cifra el papel queda completo y abajo "Aportar $X". La libreta es verde, el color del fondo.
+- **Viene con lo que te falta del compromiso** del período ("Tu compromiso"); sin compromiso, con el aporte sugerido de siempre (AH.5a). "Lo que falta" es lo que le falta al fondo para su meta.
+- **Los días que ganas salen con la cifra**: "Después cubres tus gastos fijos hasta el Sábado 16 de enero", "Antes, hasta el 11 de enero: 5 días más" y la barra partida en los meses de la meta, con lo que tenías lleno y lo que sumas rayado. La fecha usa la cuenta de siempre del fondo (`fechaCobertura`: 30,44 días por mes), así que puede correr un día frente al lienzo. Sin gastos fijos no hay días que contar: dice cuánto tendrás.
+- **El compromiso del período con este aporte**: "Con esto lo cumples" en verde, "Te faltan $X" o "Ya lo habías cumplido", con "$300.000 de $150.000" debajo. Sin compromiso no va el renglón.
+- **"No sale de tus cuentas"** (ADR 009): el dinero sigue donde está; si el fondo dice dónde lo guardas, lo nombra.
+- **La fecha dice "Hoy, jueves 3 de diciembre"** y se toca para cambiarla ("¿Cuándo lo apartaste?").
+- **El escritorio no cambia**: "Registrar aporte" con el formulario de siempre.
