@@ -1,6 +1,6 @@
 # Ficha de contexto: la orientación del teléfono
 
-> Revisado: 2026-12-04.
+> Revisado: 2026-12-04 (ORI.1g).
 
 > Cómo cada lugar del teléfono se explica solo y dice a dónde ir cuando lo que se busca vive en otro (iniciativa ORI.1, [ADR 215](../DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md), lienzo "Finko · Orientación, vacíos y Tino (móvil)"). Transversal: cada vacío sigue en la ficha de su sección; acá van las piezas comunes y dónde viven. Reglas de uso en [`README.md`](README.md).
 >
@@ -11,7 +11,7 @@
 ## El (?) y la hoja "¿Para qué sirve?"
 
 - **Objetivo**          : que la explicación de cada lugar quede a un toque, con datos o sin ellos (ADR 215 D2).
-- **Estado actual**     : en evolución (ORI.1, siguen ORI.1b a 1g).
+- **Estado actual**     : estable. ORI.1 aplicada entera (1a a 1g, 2026-12-04); los dibujos nuevos de Tino esperan en ORI.2.
 - **Verificado contra** : ORI.1a (2026-12-04, ADR 215), capturas a 393 px en los dos temas.
 
 **Dónde vive**
@@ -65,8 +65,8 @@
 ## El vacío corto
 
 - **Objetivo**          : que el vacío de cada lugar sea Tino, una frase de propósito y la acción, sin desplazar con la letra al 115 % (D1, D6).
-- **Estado actual**     : en evolución. Fondo, Reservas, Metas e Inversión desde ORI.1b; Mis cuentas y Me deben desde ORI.1c; Más, Movimientos, Calendario y Análisis desde ORI.1e.
-- **Verificado contra** : ORI.1e (2026-12-04), capturas a 393, 360 y 320 px con la letra al 115 y 130 %. Antes: ORI.1c y 1b.
+- **Estado actual**     : estable. Fondo, Reservas, Metas e Inversión desde ORI.1b; Mis cuentas y Me deben desde ORI.1c; Más, Movimientos, Calendario y Análisis desde ORI.1e; Deudas y Fijos con la letra grande desde ORI.1g.
+- **Verificado contra** : ORI.1g (2026-12-04), pase de medidas de los trece vacíos a 320, 360, 393 y 430 px con la letra al 100, 115 y 130 %: la acción queda sobre la barra en los 156 casos. Antes: ORI.1e, 1c y 1b.
 
 **Dónde vive**
 
@@ -83,8 +83,10 @@
 | Calendario, la semana de hoy | `modules/dominio/agenda/telefono.js` | `_htmlVacio()`, `_htmlSemanaVacia()` (`.cal-mes--semana`) |
 | Análisis | `modules/dominio/analisis/telefono.js` | `_htmlNuncaGastos()` (pose `grafica`), `_htmlSinGastos()` |
 | Para qué sirve cada destino de Más | `modules/ui/menu-mas.js`, `index.html` | `PROPOSITO_MAS`, `sincronizarEstadosMas()`; `.mas-sheet__group-nota` |
+| Deudas y Fijos con la letra grande (ORI.1g) | `styles/identidad.css` | contenedores `deudasv` (16.5em y 14.5em) y `fijos` (19em y 15em) |
+| Las poses de cada lugar y sus interinas | `modules/infra/ilustraciones.js` | `POSE_TINO_INTERINA` (`anota`, `separa`, `factura`, `ataja` y las de ORI.1b a 1e) |
 | Estilos | `styles/identidad.css` | `.vacio-corto*`, contenedor `vacio` |
 
 **Riesgos**: cada vista elige el vacío corto con `matchMedia` al pintar y se repinta al cruzar 1024px; llamar `htmlVacioCorto()` en escritorio anotaría la visita. Con `.vacio-corto` en la sección, `[id^="proposito-"]` se esconde bajo 1024px: una sección migrada no necesita tocar `renderBannerProposito`. Los tamaños de Tino van por consulta de contenedor en em (`vacio`): la letra grande cuenta como ancho menos. Sin `primaria` no hay botón y la acción va en `pie`; `suelto` quita la tarjeta y deja a Tino en 48 donde el vacío con tarjeta lo saca. Me deben pinta su vacío en los dos anchos y el CSS elige: no anota visita. Movimientos y Análisis bajan a Tino a 64 px con el contenedor `consulta` (17em): sin eso, a 320 px con la letra al 130 % la acción queda bajo la barra. La línea de propósito de Más va en el mismo `.mas-tile__estado` que la de estado: `--proposito` le deja dos renglones; la hoja a 360 px no debe pasar de 444 px.
 
-**Cambios realizados**: 2026-12-04 ORI.1e: Más, Movimientos, Calendario y Análisis; 2026-12-04 ORI.1c: Mis cuentas y Me deben; 2026-12-04 ORI.1b: los cuatro vacíos de Ahorro (detalle en CHANGELOG).
+**Cambios realizados**: 2026-12-04 ORI.1g: Deudas y Fijos con la letra grande, las poses que cuentan su lugar; 2026-12-04 ORI.1e: Más, Movimientos, Calendario y Análisis; 2026-12-04 ORI.1c: Mis cuentas y Me deben; 2026-12-04 ORI.1b: los cuatro vacíos de Ahorro (detalle en CHANGELOG).

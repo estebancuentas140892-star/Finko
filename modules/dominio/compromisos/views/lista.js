@@ -1446,7 +1446,7 @@ function _renderVacioDeudas() {
   return `
     <div class="deudas-vacio">
       <div class="deudas-vacio__cab">
-        ${htmlTinoSol('con-lupa', { tamano: 104, clase: 'deudas-vacio__tino tino-sol--libre' })}
+        ${htmlTinoSol('separa', { tamano: 104, clase: 'deudas-vacio__tino tino-sol--libre' })}
         <p class="dia-nuevo__titulo">¿Le debes dinero a alguien?</p>
         <p class="dia-nuevo__texto">Anótalo y Finko te dice cuánto debes, a quién y cuándo pagas.</p>
       </div>
@@ -1527,7 +1527,7 @@ function _renderVacioFijos() {
   return `
     <div class="pestana-vacia fijos-vacio">
       <div class="fijos-vacio__tarjeta">
-        ${htmlTinoSol('con-calendario', { tamano: 112, clase: 'pestana-vacia__tino fijos-vacio__tino' })}
+        ${htmlTinoSol('factura', { tamano: 104, clase: 'pestana-vacia__tino fijos-vacio__tino' })}
         <div class="fijos-vacio__textos">
           <p class="pestana-vacia__titulo">Anota lo que pagas cada mes</p>
           <p class="pestana-vacia__texto">Finko te recuerda cada pago y te dice cuánto te falta en el mes.</p>

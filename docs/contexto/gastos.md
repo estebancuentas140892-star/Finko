@@ -11,7 +11,7 @@
 ## Gastos: la especificación integral (GAS.13, ADR 188)
 
 - **Objetivo**          : el tablero "Gastos · Rediseño integral" ([ADR 188](../DECISIONS/188-gastos-especificacion-integral.md)): la especificación de componentes, estados y recorridos de Gastos y cuatro decisiones (áreas, ojo, repetir, dato para pagar).
-- **Estado actual**     : completa. GAS.13a a 13h cerradas (D1 a D7). Queda la pose de Tino con el paraguas, que entrega Esteban (GAS.8).
+- **Estado actual**     : completa. GAS.13a a 13h cerradas (D1 a D7). Las poses que faltan esperan en ORI.2; el paraguas ya no se pide (ADR 215 D7).
 - **Verificado contra** : GAS.13h (2026-11-21).
 
 **Dónde vive**: el detalle de cada pieza está en los "Ajustes al aplicar" del [ADR 188](../DECISIONS/188-gastos-especificacion-integral.md) y en las entradas GAS.13a a 13h del CHANGELOG.

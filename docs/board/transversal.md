@@ -24,19 +24,22 @@
 
 > **Iniciativa SIT.2: lo esencial en la fila, el resto en la factura, completa** ([ADR 203](../DECISIONS/203-lo-esencial-en-la-fila-el-resto-en-la-factura.md), entrega de Claude Design en `Entrega Claude/`): SIT.2a a 2c cerradas el 2026-11-27. Movimientos con la fila de Día a día (D10) queda fuera: si se quiere, entra por triaje.
 
-> **Iniciativa ORI.1: orientación, vacíos y Tino en el teléfono** ([ADR 215](../DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md), aceptada 2026-12-04, pedido directo con el lienzo "Finko · Orientación, vacíos y Tino (móvil)"). ORI.1a cerrada (D2 a D4: el (?), la hoja "¿Para qué sirve?", el puente y la primera visita como piezas); ORI.1b cerrada (D1, D4 y D6: los vacíos de Ahorro); ORI.1c cerrada (D1, D4 y D6: Mis cuentas y Me deben); ORI.1d cerrada (D3 y D4: los puentes de Gastos); ORI.1e cerrada (D1, D6 y D7: Más, Movimientos, Calendario y Análisis); ORI.1f cerrada (D5: la guía de Inicio, la hamaca y "Atención hoy"). Ficha: [`contexto/orientacion.md`](../contexto/orientacion.md).
+> **Iniciativa ORI.1: orientación, vacíos y Tino en el teléfono** ([ADR 215](../DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md), aceptada 2026-12-04, pedido directo con el lienzo "Finko · Orientación, vacíos y Tino (móvil)"). ORI.1a cerrada (D2 a D4: el (?), la hoja "¿Para qué sirve?", el puente y la primera visita como piezas); ORI.1b cerrada (D1, D4 y D6: los vacíos de Ahorro); ORI.1c cerrada (D1, D4 y D6: Mis cuentas y Me deben); ORI.1d cerrada (D3 y D4: los puentes de Gastos); ORI.1e cerrada (D1, D6 y D7: Más, Movimientos, Calendario y Análisis); ORI.1f cerrada (D5: la guía de Inicio, la hamaca y "Atención hoy"); ORI.1g cerrada (D5 a D7: el error de saldo, las poses y el riel). Queda ORI.2, los dibujos. Ficha: [`contexto/orientacion.md`](../contexto/orientacion.md).
 
-#### ORI.1 - Orientación, vacíos y Tino en el teléfono (ORI.1g)
-- Prioridad  : alta
-- Estado     : pendiente
+#### ORI.2 - Los dibujos nuevos de Tino (ADR 215 D7)
+- Prioridad  : media
+- Estado     : en espera de los SVG de Esteban
 - Área       : ambos
-- Objetivo   : que cada vacío del teléfono sea Tino, una frase y una acción, con puentes en los dos sentidos y la acción sin desplazar al 115 %.
-- Secciones  : Ahorro, Mis cuentas, Me deben, Gastos, Movimientos, Calendario, Análisis, menú Más, Inicio
-- Archivos   : `modules/ui/orientacion.js`, `ui/proposito.js`, las vistas de cada vacío, `styles/identidad.css`
-- Depende de : nada
-- Modelo     : alta capacidad, esfuerzo alto
-- Rebanadas  :
-  - ORI.1g: el error de saldo, las poses y los tamaños de Tino, el riel a 320 px y 130 % (D5 a D7).
+- Objetivo   : que cada lugar tenga la pose que cuenta lo que se hace allí, sin interinas.
+- Secciones  : Gastos (Día a día, Fijos, Deudas, Límites), Ahorro (Reservas, Metas), Mis cuentas, Análisis
+- Archivos   : `assets/tino/`, `modules/infra/ilustraciones.js` (`TINO_ORIGINAL`, `POSE_TINO_INTERINA`), `service-worker.js`
+- Depende de : los SVG de Esteban, con las fichas del lienzo "Finko · Orientación, vacíos y Tino (móvil)", página 5 ("Inventario de SVG")
+- Modelo     : capacidad media, esfuerzo bajo
+- Qué falta  :
+  1. Prioridad 1 (desbloquea Gastos): `tino-anota.svg` (Día a día), `tino-separa.svg` (Deudas), `tino-ataja.svg` (Límites).
+  2. Prioridad 2: `tino-factura.svg` (Fijos), `tino-frascos.svg` (Reservas), `tino-catalejo.svg` (Metas), `tino-cuenta.svg` (Mis cuentas), `tino-grafica.svg` (Análisis).
+  3. Prioridad 3 (avisos con datos): `tino-sorpresa.svg`, `tino-sorpresa-cabeza.svg`, `tino-fantasma.svg`.
+  4. Al llegar cada uno: sumarlo a `TINO_ORIGINAL`, `assets/tino/` y el SW, y borrar su línea de `POSE_TINO_INTERINA`. El código de cada pantalla ya pide la pose por su nombre.
 
 #### REV.3b - La app instalada tiene tus datos y la versión publicada
 - Prioridad  : alta

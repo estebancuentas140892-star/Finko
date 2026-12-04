@@ -1,6 +1,6 @@
 # ADR 199 - Inicio, Gastos y Movimientos en todos los teléfonos
 
-**Estado:** Aceptada y aplicada (2026-11-25), en tres rebanadas: TEL.1a (D2 a D4), TEL.1b (D1 y D5 a D10) y TEL.1c (D11 a D19).
+**Estado:** Aceptada y aplicada (2026-11-25), en tres rebanadas: TEL.1a (D2 a D4), TEL.1b (D1 y D5 a D10) y TEL.1c (D11 a D19). El 2 x 2 de las pestañas de D5 lo reemplaza el riel de una fila del [ADR 215](215-orientacion-vacios-y-tino-en-el-telefono.md) D6 (ORI.1g, 2026-12-04).
 **Fecha:** 2026-11-25
 **Autores:** el lienzo de Claude Design "Finko · Inicio, Gastos y Movimientos en todos los teléfonos" (7 páginas con 21 cambios) y el pedido "realiza las 7 propuestas" (primero el 2026-11-22, en una sesión que se cortó por el límite de uso; repetido el 2026-11-25), Claude Opus 5.5 (auditoría e implementación)
 **Relación:** Supera el ADR 122 D2 y el ADR 126 D1 (el saludo y el nombre se cortaban con puntos), el 5rem del ADR 117 D4 (el cuerpo de la fila), la fila deslizable de categorías del ADR 157 D5 y las letras de 12 y 12,5 px de las pestañas a 320 (GAS.10a, ADR 185 D1). Completa GAS.16 ([ADR 197](197-las-opciones-en-una-linea.md)) y GAS.17 ([ADR 198](198-gastos-accesibles.md)) fuera de las hojas.

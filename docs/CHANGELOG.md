@@ -12,6 +12,17 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(orientacion): ORI.1g, el error de saldo, las poses y el riel · 2026-12-04
+
+[ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D5 a D7. Fichas: [`contexto/orientacion.md`](contexto/orientacion.md), [`contexto/telefonos.md`](contexto/telefonos.md), [`contexto/papel.md`](contexto/papel.md). SW v909. Con esta rebanada ORI.1 queda aplicada entera; los dibujos nuevos de Tino pasan a ORI.2.
+
+- **El error de saldo del gasto**: mientras la cuenta no alcance y nada complete lo que falta, el primario es "Elegir otra cuenta" (abre la hoja de "Sale de") y "Guardar gasto" queda al lado, apagado. Al elegir con qué completar, el primario vuelve a "Guardar gasto". A 320 px con la letra al 130 % los dos se apilan.
+- **Las poses**: Día a día pide `anota`, Deudas `separa` (la lupa vuelve a ser solo de buscar), Fijos `factura` y Límites `ataja` (el paraguas queda en el Fondo). Mientras llegan los SVG, `explica` y `con-calendario` hacen de interinas. Tino de Fijos pasa de 112 a 104 px y cede a 64 con la letra al 115 % y a 48 al 130 %.
+- **Las pestañas de Gastos y Ahorro son un riel de una fila** (antes, 2 x 2 si no cabían, TEL.1b): si no caben, se deslizan; `shell.js` (`ajustarRieles`) deja la activa a la vista al entrar, al cambiar de ancho y cuando llega la fuente o cambia la letra (un `ResizeObserver` por pestaña), y el borde derecho se desvanece mientras quede algo por ver (`data-sigue`).
+- **Deudas y Fijos vacíos con la letra grande**: en Deudas, Tino va al lado del título a 320 px al 115 % y a 360 px al 130 %; a 320 px al 130 % quedan el título y las dos tarjetas, sin la frase ni los ejemplos. En Fijos, a 320 px al 130 %, el título y los chips. "Agregar" y el primer chip quedan sobre la barra en todos los anchos de 320 a 430 px con la letra al 100, 115 y 130 % (pase de medidas de los trece vacíos).
+- Escritorio no cambia.
+- Pruebas: E2E de `orientacion` (+6: las poses, el riel a 320 y 360 con la letra grande, Deudas y Fijos en tres tamaños); se ajustan `gastos-registro` (los dos botones), `telefonos` (una fila; el riel no cuenta como texto fuera), `hub-ahorros` (el riel en Inversión) y las unitarias de `presupuesto` y `gastos-telefono`.
+
 ### feat(orientacion): ORI.1f, Inicio no celebra antes de tiempo · 2026-12-04
 
 [ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D5. Ficha: [`contexto/inicio.md`](contexto/inicio.md). SW v908.

@@ -210,18 +210,21 @@ test.describe('Ahorro en el teléfono (AH.7a, ADR 212)', () => {
     // La barra inferior sigue diciendo el bloque mientras la de lentes dice el lugar.
     await expect(page.locator('.nav-item--mobile-only[data-section="ahorro"]')).toHaveClass(/active/);
 
-    // ADR 213: las pestañas de Gastos, en dos pares (TEL.1b). A 390 una fila;
-    // a 320 con la letra grande, 2 x 2. Nunca se deslizan.
+    // ORI.1g (ADR 215 D6): una fila siempre. A 390 caben las cuatro; a 320
+    // con la letra grande el riel se desliza y la activa queda a la vista
+    // (antes, 2 x 2 de TEL.1b).
     const fila = async (sel) => page.locator(sel).evaluate((el) => {
       const tops = new Set([...el.querySelectorAll('.bloque-tabs__tab')].map(t => Math.round(t.getBoundingClientRect().top)));
-      return { filas: tops.size, desliza: el.scrollWidth > el.clientWidth + 1 };
+      const caja = el.getBoundingClientRect();
+      const a = el.querySelector('.bloque-tabs__tab.active').getBoundingClientRect();
+      return { filas: tops.size, desliza: el.scrollWidth > el.clientWidth + 1, activaVisible: a.left >= caja.left - 1 && a.right <= caja.right + 1 };
     });
-    expect(await fila('#sec-apartados .bloque-tabs')).toEqual({ filas: 1, desliza: false });
+    expect(await fila('#sec-apartados .bloque-tabs')).toEqual({ filas: 1, desliza: false, activaVisible: true });
 
     await page.setViewportSize({ width: 320, height: 700 });
     await page.evaluate(() => { document.documentElement.style.fontSize = '20.8px'; window.location.hash = '#inversion'; });
     await page.waitForSelector('#sec-inversion.active', { timeout: 5_000 });
-    expect(await fila('#sec-inversion .bloque-tabs')).toEqual({ filas: 2, desliza: false });
+    await expect.poll(() => fila('#sec-inversion .bloque-tabs')).toEqual({ filas: 1, desliza: true, activaVisible: true });
   });
 
   // AH1: tres textos mandaban al usuario móvil a "la pestaña Fondo (arriba)",

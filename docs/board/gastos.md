@@ -37,7 +37,7 @@ Cerrada el 2026-11-22: las páginas del lienzo están en la app (GAS.13 y GAS.15
 - Modelo     : capacidad alta, esfuerzo alto
 
 Lo que falta:
-1. Al llegar las poses de Tino (fantasma, atajando, sorprendido, sorprendido solo cabeza, separando y, desde GAS.13h, con el paraguas para Límites la primera vez): sumarlas a `TINO_ORIGINAL`, `assets/tino/` y el SW, y quitar su línea de `POSE_TINO_INTERINA`.
+1. Al llegar las poses de Tino (fantasma, atajando, sorprendido, sorprendido solo cabeza y separando; el paraguas ya no se pide, [ADR 215](../DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D7): sumarlas a `TINO_ORIGINAL`, `assets/tino/` y el SW, y quitar su línea de `POSE_TINO_INTERINA`. Las fichas de cada dibujo viven en ORI.2 ([`transversal.md`](transversal.md)).
 
 ### GAS.5 - Pedido "Gastos día a día" (Esteban, 2026-11-17)
 - Prioridad  : alta

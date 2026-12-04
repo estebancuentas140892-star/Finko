@@ -409,8 +409,10 @@ describe('FORM.2b - Registrar gasto por etapas en el teléfono', () => {
     expect(form.dataset.etapaActual).toBe('revisar');
     expect(form.querySelector('#gasto-papel-detalle').textContent).toBe('Supermercado');
     expect(form.querySelector('[data-gasto-papel-final]').hidden).toBe(false);
-    // Un solo botón: "Guardar gasto" (ADR 156 D7).
-    expect(form.querySelectorAll('.recibo__pie button')).toHaveLength(1);
+    // ORI.1g (ADR 215 D5): mientras la cuenta no alcance, "Elegir otra cuenta"
+    // va primero y "Guardar gasto" al lado (antes, un solo botón, ADR 156 D7).
+    expect([...form.querySelectorAll('.recibo__pie button')].filter(b => !b.hidden).map(b => b.textContent.trim()))
+      .toEqual(['Elegir otra cuenta', 'Guardar gasto']);
     // Habitual: Efectivo (los dos cafés); no alcanza: en ámbar, toma la fila
     // y la bandeja ofrece completar con Nequi.
     const cuenta = form.querySelector('#gasto-papel-cuenta');
@@ -425,6 +427,10 @@ describe('FORM.2b - Registrar gasto por etapas en el teléfono', () => {
       .toEqual([['neq', 'Pone $15.000, te quedan $1.225.000']]);
     expect(completa.querySelector('.gasto-completa__o').textContent).toBe('O cambia la cuenta: toca «Sale de» en el papel.');
     expect(form.querySelector('.recibo__pie [type="submit"]').disabled).toBe(true);
+    // Elegir una cuenta que complete devuelve el primario a "Guardar gasto".
+    tocarOpcion(form, 'completa', 'neq');
+    expect(form.querySelector('.recibo__otra').hidden).toBe(true);
+    expect(form.querySelector('.recibo__pie [type="submit"]').disabled).toBe(false);
   });
 
   it('GAS.20e (ADR 209 D6): completar con Nequi guarda el gasto entre las dos cuentas; "Deshacer" lo devuelve', async () => {

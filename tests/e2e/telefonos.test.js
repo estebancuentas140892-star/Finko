@@ -61,7 +61,9 @@ function problemas() {
           const rects = [...r.getClientRects()].filter(x => x.width > 0);
           if (rects.length > 1) out.push(`parte: ${m[0]}`);
           const ultimo = rects.at(-1);
-          if (ultimo && ultimo.right > window.innerWidth + 1) out.push(`fuera: ${m[0]}`);
+          // ORI.1g (ADR 215 D6): el riel de pestañas se desliza; lo que queda
+          // a su derecha no está cortado (lo mide su prueba en orientacion).
+          if (ultimo && ultimo.right > window.innerWidth + 1 && !el.closest('.bloque-tabs')) out.push(`fuera: ${m[0]}`);
           if (ultimo && cs.display !== 'inline' && ultimo.right > caja.right + 1.5) out.push(`sale: ${m[0]}`);
         }
       }
@@ -189,8 +191,10 @@ test.describe('pestañas, tejas, días y cifras (TEL.1b, ADR 199 D1, D5, D6, D8,
     await expect(page.locator('meta[name="text-scale"]')).toHaveAttribute('content', 'scale');
   });
 
-  for (const [ancho, alto, letra, filas] of [[320, 568, '20.8px', 2], [430, 932, '16px', 1]]) {
-    test(`las cuatro pestañas a ${ancho} con la raíz a ${letra}: ${filas === 1 ? 'una fila' : '2 x 2'}, ninguna se sale (D5)`, async ({ page }) => {
+  // ORI.1g (ADR 215 D6): una fila siempre; a 320 con la letra al 130 % el
+  // riel se desplaza y la activa queda a la vista (antes, 2 x 2).
+  for (const [ancho, alto, letra] of [[320, 568, '20.8px'], [430, 932, '16px']]) {
+    test(`las cuatro pestañas a ${ancho} con la raíz a ${letra}: una fila, la activa a la vista, ninguna cortada (D5)`, async ({ page }) => {
       await page.setViewportSize({ width: ancho, height: alto });
       await conLetra(page, letra);
       await sembrar(page, ESTADO);
@@ -205,13 +209,12 @@ test.describe('pestañas, tejas, días y cifras (TEL.1b, ADR 199 D1, D5, D6, D8,
           filas: new Set(tabs.map(t => Math.round(t.getBoundingClientRect().top))).size,
           orden: tabs.map(t => t.dataset.section),
           salen: tabs.filter(t => t.scrollWidth > t.clientWidth + 1).length,
-          fuera: tabs.filter(t => t.getBoundingClientRect().right > window.innerWidth).length,
+          fuera: [r.querySelector('.bloque-tabs__tab.active')].filter(t => t.getBoundingClientRect().right > window.innerWidth).length,
         };
       });
-      expect(m.filas).toBe(filas);
-      // Una fila: 46 más el borde; dos: 86 al 100 % y algo más con la letra grande.
-      if (filas === 1) expect(m.alto).toBeLessThanOrEqual(48);
-      else expect(m.alto).toBeGreaterThanOrEqual(86);
+      expect(m.filas).toBe(1);
+      // Una fila: 46 más el borde; con la letra grande, algo más.
+      expect(m.alto).toBeLessThanOrEqual(ancho === 320 ? 60 : 48);
       expect(m.orden).toEqual(['gast', 'fijos', 'deudas', 'presupuesto']);
       expect(m.salen + m.fuera).toBe(0);
     });

@@ -313,6 +313,7 @@ function _htmlRevisarPapel({ edicion = false } = {}) {
       </div>
       <p class="aviso-ambar" id="gasto-sobrecupo-nudge" aria-live="polite" hidden></p>
       <div class="modal__footer modal__footer--principal recibo__pie">
+        <button type="button" class="btn btn-primary recibo__otra" data-mini="gasto-mini-cuenta" hidden>Elegir otra cuenta</button>
         <button type="submit" class="btn btn-primary">${icon('check-circle')} ${edicion ? 'Guardar cambios' : 'Guardar gasto'}</button>
       </div>
     </section>`;
@@ -1058,11 +1059,16 @@ function _pintarPapelGasto(form) {
 function _pintarCompleta(form, plan) {
   const caja = form.querySelector('#gasto-completa');
   const guardar = form.querySelector('.recibo__pie [type="submit"]');
+  // ORI.1g (ADR 215 D5): mientras la cuenta no alcance, el primario es
+  // "Elegir otra cuenta" (abre la hoja de "Sale de"); "Guardar gasto" queda
+  // al lado, apagado, hasta que algo cubra lo que falta.
+  const otra = form.querySelector('.recibo__otra');
   const elegida = form.querySelector('input[name="completa"]:checked')?.value ?? '';
   if (!caja) return;
   if (!plan || form.dataset.etapaActual !== 'revisar') {
     caja.hidden = true;
     if (guardar) guardar.disabled = Boolean(plan);
+    if (otra) otra.hidden = true;
     return;
   }
   const otras = (S.cuentas ?? []).filter(c => c.activa !== false && c.id !== plan.cuenta.id && (Number(c.saldo) || 0) >= plan.falta);
@@ -1086,6 +1092,7 @@ function _pintarCompleta(form, plan) {
   caja.hidden = false;
   const valida = otras.some(c => c.id === elegida);
   if (guardar) guardar.disabled = !valida;
+  if (otra) otra.hidden = valida;
 }
 
 /**

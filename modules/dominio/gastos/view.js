@@ -1170,7 +1170,7 @@ function _renderDiaNuevo() {
   // mes."; la de Tino solo queda la primera vez, cuando no hay tarjeta.
   const tarjeta = !primero ? '' : `
       <div class="dia-nuevo__tarjeta dia-nuevo__tarjeta--fila">
-        ${htmlTinoSol('explica', { tamano: 76, clase: 'dia-nuevo__tino tino-sol--libre' })}
+        ${htmlTinoSol('anota', { tamano: 76, clase: 'dia-nuevo__tino tino-sol--libre' })}
         <div class="dia-nuevo__textos">
           <p class="dia-nuevo__titulo fk-balance">Aquí verás en qué se va tu dinero</p>
           <p class="dia-nuevo__texto">Cada gasto que registres aparece aquí, ordenado por día.</p>

@@ -1,6 +1,6 @@
 # Ficha de contexto: Inicio, Gastos y Movimientos en todos los teléfonos
 
-> Revisado: 2026-11-27.
+> Revisado: 2026-12-04 (ORI.1g).
 
 > Cómo se adaptan las pantallas del teléfono al ancho, al alto y a la letra del sistema (iniciativa TEL.1, [ADR 199](../DECISIONS/199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md)). Transversal a Inicio, Gastos y Movimientos: cada sección sigue en su ficha ([`inicio.md`](inicio.md), [`gastos.md`](gastos.md), [`movimientos.md`](movimientos.md)); acá van las reglas comunes y dónde viven. Reglas de uso en [`README.md`](README.md).
 >
@@ -29,7 +29,7 @@
 | Barra de abajo en cinco columnas, "Registrar" del ancho de su texto | `styles/identidad.css`, sección 10 | `.sidebar__nav > .nav-group:first-child > [role="group"]` |
 | Saludo y nombre de Inicio | `styles/responsive.css` | `#sec-dash .perfil-inicio__nombre` |
 | La letra del sistema a 1 rem | `index.html` | `<meta name="text-scale">` |
-| Pestañas de Gastos en dos pares | `modules/ui/bloque-gastos.js`, `styles/identidad.css` | `.bloque-tabs__par` |
+| Pestañas de Gastos y Ahorro en un riel de una fila (ORI.1g; antes, dos pares) | `modules/ui/shell.js`, `styles/identidad.css` | `ajustarRieles()`, `.bloque-tabs[data-sigue]` |
 | Columnas por la palabra más larga (empresas, entidades) | `modules/ui/tejas.js`, `styles/components/captura.css` | `[data-tejas]`, `--palabra-larga` |
 | Días del mes de 44 | `modules/ui/preguntas.js`, `styles/components/captura.css` | `.dias` (contenedor), `.dias__rejilla` |
 | Cifras que caben con su ojo | `modules/infra/cifra-que-cabe.js`, `styles/tokens.css` | `[data-cabe]`, `data-cabe-final`, `--fk-cifra-*` |
@@ -45,11 +45,13 @@
 - Los frenos del toque solo miran `pointerType` touch o pen: una prueba con mouse no los ve; la E2E del temblor usa `hasTouch` y `touchscreen.tap`.
 - Un `min-width: 0` heredado en la columna de textos vuelve a dejar que la palabra se parta (pasó en Fijos: `.deuda-card__info` de `domain.css`). La columna de textos va con `min-width: auto`.
 - Un texto con `white-space: nowrap` dentro de una celda del bento ensancha la portada entera (el mínimo de la columna es el de su contenido).
+- El riel se ajusta al entrar a la sección, al cambiar el ancho y cuando una pestaña cambia de ancho (`ResizeObserver`): la fuente que llega tarde o la letra del sistema que cambia no disparan `resize`.
 - `reset.css` deja `overflow-wrap: break-word` en párrafos: solo parte una palabra si su caja es más angosta que ella, así que basta con que la caja no baje de su palabra más larga.
 
 **Cambios realizados**
 - 2026-11-25 TEL.1a: filas, leyenda, barra de abajo y saludo sin puntos ni palabras partidas ([ADR 199](../DECISIONS/199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md) D2 a D4).
 - 2026-11-25 TEL.1b: `text-scale`, pestañas en pares, tejas por la palabra más larga, días de 44 y cifras que caben ([ADR 199](../DECISIONS/199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md) D1, D5 a D10).
+- 2026-12-04 ORI.1g: las pestañas pasan del 2 x 2 a un riel de una fila con la activa a la vista ([ADR 215](../DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D6); `problemas()` de la E2E no cuenta como fuera lo que queda a la derecha del riel.
 - 2026-11-25 TEL.1c: hojas fuera de la isla, teclas, papelera a 8 de la ✕, toques con frenos, aviso que espera, búsqueda corta, nombres y tinta sobre el rojo ([ADR 199](../DECISIONS/199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md) D11 a D19).
 
 **Cambios pendientes**

@@ -36,6 +36,7 @@
 **Cambios realizados**
 
 - 2026-11-05 ADR 127: identidad v3 "Bosque y sol".
+- 2026-12-04 ORI.1g ([ADR 215](../DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D7): Día a día, Deudas, Fijos y Límites piden `anota`, `separa`, `factura` y `ataja`; sale `paraguas`.
 
 **Cambios pendientes**
 
@@ -57,6 +58,7 @@
 | Tino sobre su sol (HTML) | `modules/infra/ilustraciones.js` | `htmlTinoSol()`, `TINO_ORIGINAL` | ~86 |
 | Encaje de los dibujos anchos | `modules/infra/ilustraciones.js` | `encajeTinoSol()` | ~138 |
 | Pose por sección del vacío | `modules/ui/proposito.js` | `TINO_POR_SECCION` | ~80 |
+| Poses pedidas que aún no llegan (ADR 215 D7, ORI.2) | `modules/infra/ilustraciones.js` | `POSE_TINO_INTERINA`: cada lugar pide su pose por nombre y se pinta la interina | - |
 | "¿Cómo salir más rápido?" | `modules/dominio/compromisos/views/estrategia.js` | `plan-salida__tino`, `estrategia-card__tino` | ~110 |
 | Movimientos vacío y sin resultados | `modules/dominio/movimientos/view.js` | `empty-state__tino` | ~560 |
 | "Nada que atender hoy" | `modules/ui/atencion-hoy.js` | `atencion-hoy__tino` | ~441 |

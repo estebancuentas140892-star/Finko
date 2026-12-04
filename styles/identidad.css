@@ -11821,4 +11821,60 @@ body:not(.light-theme) .cov__fill {
   @container guia (max-width: 16em) {
     #sec-dash .hero-guia__hito:not(:first-child) .hero-guia__hito-d { display: none; }
   }
+  /* D5 (ORI.1g): con el error de saldo, "Elegir otra cuenta" va primero y
+     "Guardar gasto" al lado, apagado. Si los dos no caben con su texto en
+     una línea (320 px, letra al 130 %), se apilan. */
+  #form-gasto .recibo__pie:has(> .recibo__otra:not([hidden])) { flex-wrap: wrap; gap: var(--fk-space-2); }
+  #form-gasto .recibo__pie:has(> .recibo__otra:not([hidden])) > .btn-primary { flex: 1 1 9em; }
+
+  /* D6 (ORI.1g): Fijos vacía. Tino (factura) de 104 cede antes que la letra:
+     64 con la letra al 115 % y 48 al 130 % (en em de la tarjeta). */
+  .fijos-vacio__tarjeta { container: fijos / inline-size; }
+  @container fijos (max-width: 19em) {
+    .fijos-vacio__tarjeta .fijos-vacio__tino { width: 64px; height: 64px; }
+  }
+  @container fijos (max-width: 15em) {
+    .fijos-vacio__tarjeta .fijos-vacio__tino { width: 48px; height: 48px; }
+    /* A 320 px con la letra al 130 %: el título y los chips; la frase vive
+       en la hoja del (?). */
+    .fijos-vacio__textos .pestana-vacia__texto { display: none; }
+  }
+
+  /* D6 (ORI.1g): Deudas vacía con la letra grande. Donde el vacío mide menos
+     de 16.5em (320 px al 115 %, 360 px al 130 %), Tino va al lado del título,
+     no encima; bajo 14.5em (320 px al 130 %) quedan el título y las dos
+     tarjetas: la frase y los ejemplos viven en la hoja del (?). */
+  .deudas-vacio { container: deudasv / inline-size; }
+  @container deudasv (max-width: 16.5em) {
+    .deudas-vacio__cab {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      column-gap: 12px;
+      text-align: start;
+    }
+    .deudas-vacio__cab .deudas-vacio__tino.tino-sol--libre { width: 56px; margin: 0; }
+    .deudas-vacio__cab .dia-nuevo__texto { grid-column: 1 / -1; max-width: none; }
+  }
+  @container deudasv (max-width: 14.5em) {
+    .deudas-vacio__cab .dia-nuevo__texto,
+    .deudas-camino .vacio-caminos__ejemplo { display: none; }
+  }
+
+  /* D6 (ORI.1g): las pestañas son un riel de una fila (antes 2 x 2 si no
+     cabían, TEL.1b). Si no caben, se desplaza; la activa queda a la vista
+     (shell.js, ajustarRieles) y el borde derecho se desvanece mientras quede
+     algo por ver. La letra no baja. */
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs::-webkit-scrollbar { display: none; }
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__par { flex: 1 0 auto; }
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs[data-sigue] {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+  }
 }

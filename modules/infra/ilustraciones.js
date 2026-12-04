@@ -138,7 +138,8 @@ export const POSE_TINO_INTERINA = Object.freeze({
   sorpresa:          'pensando',   // la alerta de un límite o un pago
   'sorpresa-cabeza': 'pensando',
   separa:            'explica',    // Deudas sin registros: los dos grupos
-  paraguas:          'explica',    // GAS.13h: Límites la primera vez (lo entrega Esteban)
+  anota:             'explica',    // ORI.1g (ADR 215 D7): Día a día, escribe en su libreta
+  factura:           'con-calendario', // ORI.1g (ADR 215 D7): Fijos, el recibo largo
   frascos:           'explica',    // ORI.1b (ADR 215 D7): Reservas, semillas en frascos
   catalejo:          'anima',      // ORI.1b (ADR 215 D7): Metas, la meta a lo lejos
   cuenta:            'explica',    // ORI.1c (ADR 215 D7): Mis cuentas, cuenta granos de café

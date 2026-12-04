@@ -260,6 +260,7 @@ export function markActiveNav(hash) {
   }
 
   _syncSubnavAhorro(hash);
+  ajustarRieles();
 
   _syncTopbar(hash);
   _syncBotonCentral(document.querySelector('.section.active'));
@@ -270,6 +271,47 @@ export function markActiveNav(hash) {
   // así que es el único punto que garantiza la sincronía sin agregar un
   // listener por dominio.
   updSaldo();
+}
+
+/**
+ * ORI.1g (ADR 215 D6): las pestañas de Gastos y Ahorro son un riel de una
+ * fila; si no caben (320 px con la letra al 130 %), se desplaza. La activa
+ * queda a la vista y el borde derecho se desvanece mientras quede algo por
+ * ver (`data-sigue`, identidad.css). Un riel oculto mide 0 y se salta: se
+ * ajusta cuando su sección se muestra.
+ * @param {ParentNode} [raiz=document]
+ */
+export function ajustarRieles(raiz = document) {
+  raiz.querySelectorAll(':is(.bloque-gastos, .bloque-ahorro) .bloque-tabs').forEach((riel) => {
+    _vigilarRiel(riel);
+    if (!riel.clientWidth) return;
+    const activa = riel.querySelector('.bloque-tabs__tab.active');
+    if (activa && riel.scrollWidth > riel.clientWidth + 1) {
+      const r = riel.getBoundingClientRect();
+      const a = activa.getBoundingClientRect();
+      if (a.left < r.left) riel.scrollLeft -= r.left - a.left + 8;
+      else if (a.right > r.right) riel.scrollLeft += a.right - r.right + 32;
+    }
+    _marcarRiel(riel);
+  });
+}
+
+function _marcarRiel(riel) {
+  riel.toggleAttribute('data-sigue', riel.scrollLeft + riel.clientWidth < riel.scrollWidth - 1);
+}
+
+// Las pestañas cambian de ancho sin que cambie la ventana: cuando llega la
+// fuente o cambia la letra del sistema. Se vigila cada pestaña una vez.
+const _pestanasVigiladas = new WeakSet();
+let _vigiaRiel = null;
+function _vigilarRiel(riel) {
+  if (typeof ResizeObserver === 'undefined') return;
+  _vigiaRiel ??= new ResizeObserver(() => ajustarRieles());
+  riel.querySelectorAll('.bloque-tabs__tab').forEach((tab) => {
+    if (_pestanasVigiladas.has(tab)) return;
+    _pestanasVigiladas.add(tab);
+    _vigiaRiel.observe(tab);
+  });
 }
 
 /**
@@ -536,4 +578,10 @@ export function initShell() {
     _syncPrimarioTopbar(activo);
     _syncBotonCentral(activo);
   });
+
+  // ORI.1g (ADR 215 D6): el desvanecido sigue al dedo y al ancho.
+  document.addEventListener('scroll', (e) => {
+    if (e.target?.matches?.('.bloque-tabs')) _marcarRiel(e.target);
+  }, { capture: true, passive: true });
+  window.addEventListener('resize', () => ajustarRieles(), { passive: true });
 }

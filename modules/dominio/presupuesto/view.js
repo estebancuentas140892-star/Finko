@@ -645,7 +645,7 @@ function _renderSugerenciaLimite(s, anio, mes) {
 function _renderPonleUnTope(conGastos = false) {
   return `
       <section class="limites-vacio${conGastos ? ' limites-vacio--chico' : ''}" aria-labelledby="limites-vacio-t">
-        ${htmlTinoSol('reserva', { tamano: conGastos ? 56 : 104, clase: 'limites-vacio__tino' })}
+        ${htmlTinoSol('ataja', { tamano: conGastos ? 56 : 104, clase: 'limites-vacio__tino' })}
         <div class="limites-vacio__textos">
           <h2 class="limites-vacio__titulo" id="limites-vacio-t">Ponle un tope a lo que más gastas</h2>${conGastos ? '' : `
           <p class="limites-vacio__texto">Finko te avisa cuando llegues al ${Math.round(UMBRAL_ALERTA * 100)} % del límite.</p>`}

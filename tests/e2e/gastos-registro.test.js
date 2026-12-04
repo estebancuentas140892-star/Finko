@@ -97,7 +97,7 @@ test.describe('GAS.3: Registrar gasto (ADR 156)', () => {
     await expect(form.locator('#gasto-papel-detalle .papel__v')).toHaveText('Taxi');
     await expect(form.locator('#gasto-papel-detalle .papel__pastilla')).toHaveText('Deseo');
     await expect(form.locator('#gasto-papel-monto .papel__monto')).toHaveText('$45.000');
-    await expect(form.locator('.recibo__pie button')).toHaveCount(1);
+    await expect(form.locator('.recibo__pie button:visible')).toHaveCount(1);
     expect(await sobra(page)).toBe(0);
 
     // "Sale de": Nequi en $0 va en ámbar y la bandeja ofrece completar con Bancolombia.
@@ -107,9 +107,13 @@ test.describe('GAS.3: Registrar gasto (ADR 156)', () => {
     await expect(form.locator('#gasto-completa-t')).toHaveText('¿Con qué completas los $45.000?');
     await expect(form.locator('#gasto-completa .cuenta-pago__sub')).toHaveText(['Pone $45.000, te quedan $2.300.678']);
     await expect(form.locator('.recibo__pie [type="submit"]')).toBeDisabled();
-    await form.locator('#gasto-papel-cuenta').click();
+    // ORI.1g (ADR 215 D5): mientras falte, el primario es "Elegir otra cuenta",
+    // antes de "Guardar gasto", y abre la hoja de "Sale de".
+    await expect(form.locator('.recibo__pie button:visible')).toHaveText(['Elegir otra cuenta', 'Guardar gasto']);
+    await form.locator('.recibo__otra').click();
     await form.locator('#gasto-mini-cuenta .cuenta-pago__opcion', { hasText: 'Bancolombia' }).click();
     await expect(form.locator('#gasto-completa')).toBeHidden();
+    await expect(form.locator('.recibo__otra')).toBeHidden();
     await expect(form.locator('#gasto-papel-cuenta .papel__sub')).toHaveText('Te quedan $2.300.678');
 
     // "Otra fecha": cada día bajo su letra, y el elegido queda.

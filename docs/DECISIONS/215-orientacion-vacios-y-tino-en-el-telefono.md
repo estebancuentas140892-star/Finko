@@ -1,6 +1,6 @@
 # ADR 215 - Orientación, vacíos y Tino en el teléfono
 
-**Estado:** Aceptada el 2026-12-04. Se aplica por rebanadas, ORI.1a a ORI.1g.
+**Estado:** Aceptada el 2026-12-04. Aplicada entera el 2026-12-04 (ORI.1a a ORI.1g); quedan los SVG de Tino que entrega Esteban (ORI.2, [`board/transversal.md`](../board/transversal.md)) y la prueba en el Redmi con la letra al 115 %.
 **Fecha:** 2026-12-04
 **Autores:** el lienzo "Finko · Orientación, vacíos y Tino (móvil)" de Claude Design, aplicado entero por pedido de Esteban.
 **Relación:** Cambia, solo bajo 1024px, el [ADR 016](016-banner-proposito-de-seccion.md) (el banner de propósito como vacío) y el [ADR 107](107-el-peso-de-cada-cosa.md) D5. Cambia la hamaca del [ADR 155](155-inicio-tino-descansa-en-la-hamaca.md) y del [ADR 153](153-inicio-control-del-pago-y-desplegable-de-cuentas.md) D7, las poses del [ADR 129](129-tino-ronda-2-en-el-adulto.md) D3 y del [ADR 188](188-gastos-especificacion-integral.md), y el tono del [ADR 094](094-tino-el-guatin.md) D2 y del [ADR 127](127-identidad-bosque-y-sol.md) D6 para la pose atenta. Mantiene la cabecera "Ahorro" del [ADR 213](213-ahorro-sin-todo-como-gastos.md) y el puente de Día a día del ADR 188. Escritorio no cambia.
@@ -79,7 +79,7 @@ En 393 y 360 px con la letra al 115 %, la acción principal de cada vacío queda
 
 Se reasignan las quince poses que existen: la lupa solo para buscar, el paraguas solo en el Fondo, el calendario solo en Calendario, "tranquilo" solo en "Nada que atender hoy". Análisis deja a Tino dormido por "pensando". Se piden cinco poses nuevas (anota, frascos, factura, catalejo, cuenta) y se completan las fichas de las seis ya pedidas. "Preocupado mirando una fecha" pasa a "atento": sin susto ni tristeza.
 
-Mientras Esteban no entregue los SVG, cada pose nueva se nombra en el código con su interina (`POSE_TINO_INTERINA`): anota y frascos con explica, factura con con-calendario, catalejo con anima, cuenta con saluda, gráfica con pensando.
+Mientras Esteban no entregue los SVG, cada pose nueva se nombra en el código con su interina (`POSE_TINO_INTERINA`): anota y frascos con explica, factura con con-calendario, catalejo con anima, cuenta con explica (saluda queda para las bienvenidas), gráfica con pensando; separa y ataja, ya pedidas, con explica.
 
 ## Aplicación por rebanadas
 
@@ -105,6 +105,10 @@ Mientras Esteban no entregue los SVG, cada pose nueva se nombra en el código co
 - Lo que se llena solo dice de dónde se llena (ORI.1e). La hoja Más sin datos lleva, en cada destino, la línea de para qué sirve, y en cada grupo su regla ("se llena solo", "aquí anotas"); con datos vuelve la línea de estado. El Calendario sin nada con fecha pliega la rejilla a la semana de hoy, sin flechas: el mes completo vuelve con el primer pago o ingreso. Movimientos vacío dice qué lo llena y, sin cuentas, lleva el puente a Mis cuentas.
 - Con la letra al 130 % en 320 px, Movimientos y Análisis vacíos dejan a Tino en 64 px por consulta de contenedor en em: la acción queda sobre la barra.
 - "Tus primeros pasos" (ORI.1f) no guarda pasos: los lee de los datos (una cuenta activa, un gasto, un fijo o una deuda activa). Solo guarda dos marcas en `config.seccionesVistas`: que la guía se vio abierta en Inicio y que su cierre ya salió. El cierre sale una vez y solo a quien vio la guía abierta; quien ya tenía todo anotado no lo ve. Mientras la guía está abierta, o su cierre a la vista, no cuelga la hamaca: con un fijo y sin gastos, Inicio dice "2 de 3" y "Nada pendiente hoy", no "¡Fuera preocupaciones!".
+- El error de saldo del gasto en el teléfono (ORI.1g) cambia el primario: mientras la cuenta no alcance y nada complete lo que falta, "Elegir otra cuenta" va primero y abre la hoja de "Sale de"; "Guardar gasto" queda al lado, apagado. Si los dos no caben en una línea, se apilan.
+- Las pestañas de Gastos y Ahorro dejan el 2 x 2 de TEL.1b ([ADR 199](199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md) D5): siempre una fila; si no cabe, el riel se desplaza, `shell.js` deja la activa a la vista y el borde derecho se desvanece mientras quede algo (`data-sigue`).
+- Deudas y Fijos vacíos con la letra grande (ORI.1g): donde el vacío de Deudas mide menos de 16.5em, Tino va al lado del título; bajo 14.5em quedan el título y las dos tarjetas, y en la tarjeta de Fijos bajo 15em, el título y los chips. La frase y los ejemplos viven en la hoja del (?). Así la acción queda sobre la barra a 320 px con la letra al 115 y 130 % y a 360 px al 130 %.
+- `paraguas` sale de `POSE_TINO_INTERINA`: el paraguas es `reserva` y queda en el Fondo; Límites usa `ataja`.
 
 ## Alternativas
 
