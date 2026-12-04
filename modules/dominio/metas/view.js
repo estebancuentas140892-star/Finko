@@ -7,6 +7,8 @@ import { miles } from '../../infra/miles.js';
 import { S } from '../../core/state.js';
 import { f, fechaLegible, esc as _esc } from '../../infra/utils.js';
 import { emptyArt, iconoCategoria, icon } from '../../infra/icons.js';
+import { htmlFacturaSello } from '../../ui/factura.js';
+import { htmlCalendario } from '../../ui/calendario-finko.js';
 import { htmlTinoSol } from '../../infra/ilustraciones.js';
 import { coberturaFondo, mesesEnPalabras } from '../../infra/bolsas.js';
 import { arcoProgreso, siluetaMeta } from '../../infra/svg.js';
@@ -15,7 +17,7 @@ import { renderSelectorCuenta } from '../../infra/cuenta-helper.js';
 import { htmlCampoGuardadoEn, cuentaDeGuardado } from '../../infra/guardado-en.js';
 import { renderIconoPicker } from '../../infra/icon-picker.js';
 import {
-  CATEGORIAS_META_USUARIO, CATEGORIA_META_ICONO,
+  CATEGORIAS_META_USUARIO, CATEGORIA_META_ICONO, CATEGORIA_META_SILUETA,
   ICONOS_CATEGORIA_PERSONALIZADA, SUBCATEGORIAS_META,
 } from '../../core/constants.js';
 import { categoriasConHijos, hijosDeCategoria } from '../../infra/taxonomia.js';
@@ -24,7 +26,7 @@ import {
   etiquetaPeriodoAhorro, frecuenciaPrincipalIngresos,
   ordenarMetasPorPlazo, resumenMetas,
 } from './logic.js';
-import { htmlFilaMeta, htmlSiguienteMeta, formaSilueta as _formaSilueta, iconoMeta as _iconoMeta } from './detalle.js';
+import { htmlFilaMeta, htmlSiguienteMeta, formaSilueta as _formaSilueta, iconoMeta as _iconoMeta, fechaLargaMeta } from './detalle.js';
 import { montosOcultos } from '../../infra/privacidad.js';
 
 // ── LISTA DE METAS ───────────────────────────────────────────────
@@ -519,10 +521,15 @@ export function renderFormAbonoMeta(meta) {
  * nunca lo ya aportado (eso es lo que `normalizarMeta(datos, metaExistente)`
  * preserva al guardar).
  *
+ * AHO.1d (ADR 212 D7): en el teléfono (`papel`), el formulario de papel y
+ * teclado (`_formMetaPapel`).
+ *
  * @param {import('../../core/state.js').Meta|null} [meta] modo edición si se pasa.
+ * @param {{ papel?: boolean }} [opciones]
  * @returns {string}
  */
-export function renderFormMeta(meta = null) {
+export function renderFormMeta(meta = null, { papel = false } = {}) {
+  if (papel) return _formMetaPapel(meta);
   const categoriaActual = meta?.categoria ?? '';
   const esOtra          = categoriaActual === 'Otra';
   const botonTexto      = meta ? 'Actualizar meta' : 'Guardar meta';
@@ -581,6 +588,144 @@ export function renderFormMeta(meta = null) {
     </form>`;
 }
 
+/**
+ * Nueva meta en papel y teclado (AHO.1d, ADR 212 D7). La libreta arriba se
+ * arma con lo que respondes (la pinta `metas/index.js`); abajo, una
+ * pregunta a la vez: el nombre se escribe en el papel; "¿Qué es?" con las
+ * siluetas en tejas y "Prefiero no elegir"; "Otra" pide su ícono; "¿Cuánto
+ * necesitas reunir?" con el teclado de Finko; "¿Para cuándo la quieres?" con
+ * el calendario y "Sin fecha". Lo demás va en "Agrega si quieres": dónde lo
+ * guardas, qué es exactamente y la nota. Los campos son los de siempre: el
+ * `FormData` no cambia.
+ *
+ * @param {import('../../core/state.js').Meta|null} meta
+ * @returns {string}
+ */
+function _formMetaPapel(meta) {
+  const categoriaActual = meta?.categoria ?? '';
+  const esOtra = categoriaActual === 'Otra';
+  const fecha = meta?.fechaLimite ?? '';
+  const picker = renderIconoPicker(ICONOS_CATEGORIA_PERSONALIZADA, {
+    id: 'meta-icono', nombreCampo: 'icono', label: '', valorActual: _valorIconoEditable(meta), abierto: true,
+  }).replace('type="hidden" name="icono"', 'type="hidden" name="icono" required');
+  return `
+    <form id="form-meta" novalidate data-preguntas="${meta ? 'Tu meta' : 'Nueva meta'}"
+          data-resumen-titulo="Así queda tu meta" data-preguntas-inicio="${meta ? 'resumen' : ''}"
+          data-papel data-papel-color="morado" data-papel-vacio="Tu meta" data-resumen-opcionales="Dónde lo guardas|Sé más específico|Nota">
+      ${_htmlPapelMeta()}
+      <div class="form-group" data-pregunta="¿Qué quieres lograr?" data-pregunta-id="nombre" data-papel-escribe
+           data-falta="Ponle un nombre a tu meta.">
+        <label for="meta-nombre" class="label deuda-escribe__k">¿Qué quieres lograr?</label>
+        <input id="meta-nombre" name="nombre" class="input deuda-escribe__in" type="text"
+               placeholder="Ej. Vacaciones en San Andrés" required aria-required="true" autocomplete="off"
+               autocapitalize="sentences" enterkeyhint="next" maxlength="60"
+               value="${_esc(meta?.nombre ?? '')}" />
+      </div>
+      <div class="meta-que" data-pregunta="¿Qué es?" data-pregunta-id="categoria" data-resumen="Es para"
+           data-ayuda="Le da su forma: se va llenando con lo que reúnas.">
+        <div class="tejas meta-tejas" id="meta-categoria-chips" role="radiogroup" aria-label="Qué es" data-tejas-ancha=".teja-op">
+          ${_tejasMeta(categoriaActual)}
+        </div>
+        <label class="meta-que__saltar">
+          <input type="radio" name="categoria" value=""${meta && !categoriaActual ? ' checked' : ''} />
+          Prefiero no elegir
+        </label>
+      </div>
+      <div class="meta-icono" id="form-group-meta-icono" data-pregunta="¿Qué ícono le pones?" data-pregunta-id="icono"
+           data-ayuda="Es el de tu meta en la lista." data-falta="Elige un ícono para tu meta." data-resumen=""${esOtra ? '' : ' hidden'}>
+        ${picker}
+      </div>
+      <div class="form-group meta-monto" data-pregunta="¿Cuánto necesitas reunir?" data-pregunta-id="objetivo" data-resumen="Necesitas"
+           data-falta="Escribe cuánto necesitas. Por ejemplo: 2.000.000">
+        <label for="meta-objetivo" class="label">Monto objetivo</label>
+        <input id="meta-objetivo" name="montoObjetivo" class="input" type="text" inputmode="numeric" data-miles autocomplete="off" placeholder="0" required aria-required="true"
+               value="${miles(meta ? Number(meta.montoObjetivo) || '' : '')}" />
+      </div>
+      <div class="meta-cuando" data-pregunta="¿Para cuándo la quieres?" data-pregunta-id="fecha" data-elige data-resumen="Para el">
+        <span hidden data-resumen-valor id="meta-fecha-resumen">${meta ? _esc(fecha ? fechaLargaMeta(fecha) : 'Sin fecha') : ''}</span>
+        <input type="hidden" id="meta-fecha" name="fechaLimite" value="${_esc(fecha)}" />
+        <div class="meta-cuando__chips">
+          <button type="button" class="meta-cuando__sin" data-meta-sin-fecha aria-pressed="${meta && !fecha ? 'true' : 'false'}">Sin fecha</button>
+        </div>
+        ${htmlCalendario({ id: 'meta-calendario' })}
+      </div>
+      ${_gruposSubcategoria(categoriaActual, meta?.subcategoriaId ?? null, { papel: true })}
+      ${htmlCampoGuardadoEn({ guardadoEn: meta?.guardadoEn, cuentas: S.cuentas, prefijo: 'meta' }).replace('data-opcional="Dónde lo guardas"', 'data-opcional="Dónde lo guardas" data-papel-mas="Dónde lo guardas" data-papel-mas-sub="La cuenta y el bolsillo"')}
+      <div class="form-group" data-opcional="Nota" data-titulo-opcional="¿Quieres anotar algo?">
+        <label for="meta-nota" class="label">Nota <span class="form-optional">Opcional</span></label>
+        <input id="meta-nota" name="nota" class="input" type="text" maxlength="80"
+               placeholder="Ej. Cotización en Despegar, código de la reserva"
+               value="${_esc(meta?.nota ?? '')}" />
+        <p class="form-hint">Se muestra junto a la meta en el asistente de "Distribuir mi ingreso".</p>
+      </div>
+      <div class="modal__footer modal__footer--principal">
+        <button type="button" class="btn btn-ghost" data-action="modal-close">Cancelar</button>
+        <button type="submit" class="btn btn-primary">${icon('check-circle')}${meta ? 'Guardar cambios' : 'Guardar meta'}</button>
+      </div>
+    </form>`;
+}
+
+/**
+ * AHO.1d: la libreta que se arma mientras se crea la meta (oculta: en el
+ * teléfono la arma `ui/preguntas.js`). Sus renglones los pinta
+ * `metas/index.js` con `papelNuevaMeta` (`detalle.js`).
+ * @returns {string}
+ */
+function _htmlPapelMeta() {
+  const corte = (c) => `<div class="papel__corte papel__corte--${c}" aria-hidden="true"></div>`;
+  return `
+      <div class="papel libreta meta-papel" data-papel-hoja hidden>
+        <div class="libreta__lomo" aria-hidden="true"></div>
+        <div class="papel__hoja">
+        ${htmlFacturaSello('Meta')}
+        ${corte('puntos')}
+        <div class="meta-papel__quien">
+          <p class="meta-papel__eyb" aria-hidden="true">Tu meta</p>
+          <div class="papel__quien">
+            <span class="papel__teja-caja" id="meta-papel-teja" aria-hidden="true" data-papel-tira-teja></span>
+            <div class="papel__quien-txt">
+              <button type="button" class="papel__l papel__l--n" id="meta-papel-nombre" data-preguntas-ir="nombre" data-papel-de="nombre" data-papel-cede="nombre" data-papel-falta="el nombre" data-papel-tira-t></button>
+              <div class="papel__ranura" data-papel-ranura="nombre"></div>
+              <button type="button" class="papel__l papel__l--s meta-papel__que" id="meta-papel-que" data-preguntas-ir="categoria" data-papel-de="categoria icono" data-papel-falta="qué es"></button>
+            </div>
+          </div>
+          <div class="meta-papel__hero" id="meta-papel-hero"></div>
+        </div>
+        ${corte('guiones')}
+        <button type="button" class="papel__l meta-papel__ren" id="meta-papel-objetivo" data-preguntas-ir="objetivo" data-papel-de="objetivo" data-papel-falta="cuánto necesitas" data-papel-cifra></button>
+        <button type="button" class="papel__l meta-papel__ren" id="meta-papel-fecha" data-preguntas-ir="fecha" data-papel-de="fecha" data-papel-falta="para cuándo"></button>
+        <p class="meta-papel__plan" id="meta-papel-plan" hidden></p>
+        <div class="papel__extra" data-papel-extra></div>
+        </div>
+      </div>`;
+}
+
+/** AHO.1d: el orden de las tejas de "¿Qué es?", el del lienzo; "Otra" al final. */
+const _ORDEN_TEJAS = ['Viajes', 'Vivienda', 'Vehículo', 'Computador', 'Celular', 'Educación', 'Hijo(s)', 'Boda', 'Emprendimiento'];
+
+/**
+ * AHO.1d (ADR 212 D7): "¿Qué es?" en tejas, cada una con la silueta vacía de
+ * su categoría, y "Otra: eliges su ícono" a toda la fila. Una categoría ya
+ * retirada se agrega solo si es la de la meta que se edita (CAT.1c).
+ * @param {string} seleccionada
+ * @returns {string}
+ */
+function _tejasMeta(seleccionada = '') {
+  const lista = [
+    ..._ORDEN_TEJAS.filter(c => CATEGORIAS_META_USUARIO.includes(c)),
+    ...CATEGORIAS_META_USUARIO.filter(c => !_ORDEN_TEJAS.includes(c) && c !== 'Otra'),
+  ];
+  if (seleccionada && seleccionada !== 'Otra' && !lista.includes(seleccionada)) lista.push(seleccionada);
+  const teja = (valor, nombre, clase = '') => `
+          <label class="teja-op meta-teja${clase}">
+            <input type="radio" name="categoria" value="${_esc(valor)}"${valor === seleccionada ? ' checked' : ''} />
+            <span class="teja-op__teja" aria-hidden="true">${siluetaMeta(0, { forma: CATEGORIA_META_SILUETA[valor] ?? 'caja', decorativa: true })}</span>
+            <span class="teja-op__t" data-teja-nombre>${nombre}</span>
+          </label>`;
+  return lista.map(c => teja(c, _esc(c))).join('')
+    + teja('Otra', 'Otra<span class="meta-teja__s">: eliges su ícono</span>', ' meta-teja--otra');
+}
+
 // ── HELPERS ──────────────────────────────────────────────────────
 
 /**
@@ -629,14 +774,22 @@ function _chipsCategoria(seleccionada = '') {
  * riesgo que anotó la tarjeta MT.6b). `index.js` (`_syncCategoriaMeta`)
  * alterna cuál de los grupos queda visible/habilitado al cambiar de chip.
  *
+ * AHO.1d: en el papel cada grupo es "Sé más específico" en "Agrega si
+ * quieres", con sus opciones dichas debajo ("Vuelos, hospedaje, plan o
+ * pasaporte").
+ *
  * @param {string} categoriaActual
  * @param {string|null} subcategoriaActual
+ * @param {{ papel?: boolean }} [opciones]
  * @returns {string}
  */
-function _gruposSubcategoria(categoriaActual, subcategoriaActual) {
-  return categoriasConHijos(SUBCATEGORIAS_META).map(cat => {
+function _gruposSubcategoria(categoriaActual, subcategoriaActual, { papel = false } = {}) {
+  return categoriasConHijos(SUBCATEGORIAS_META).map((cat, i) => {
     const hijos   = hijosDeCategoria(SUBCATEGORIAS_META, cat);
     const visible = cat === categoriaActual;
+    const opcional = papel
+      ? ` data-opcional="Sé más específico" data-pregunta-id="meta-sub-${i}" data-resumen="Qué es" data-papel-mas="Sé más específico" data-titulo-opcional="¿Qué es, exactamente?" data-papel-mas-sub="${_esc(_opcionesEnFrase(hijos))}"`
+      : '';
 
     const chips = hijos.map(h => `
           <label class="chip-cat">
@@ -645,11 +798,25 @@ function _gruposSubcategoria(categoriaActual, subcategoriaActual) {
           </label>`).join('');
 
     return `
-      <fieldset class="subcategoria-fieldset" data-subcategoria-grupo="${_esc(cat)}"${visible ? '' : ' hidden disabled'}>
+      <fieldset class="subcategoria-fieldset" data-subcategoria-grupo="${_esc(cat)}"${opcional}${visible ? '' : ' hidden disabled'}>
         <legend>Sé más específico <span class="form-optional">Opcional</span></legend>
         <div class="chips-cat">${chips}</div>
       </fieldset>`;
   }).join('');
+}
+
+/**
+ * AHO.1d: las opciones de "Sé más específico" en una frase, con la primera
+ * palabra de cada una: "Vuelos, hospedaje, plan o pasaporte".
+ * @param {{ nombre: string }[]} hijos
+ * @returns {string}
+ */
+function _opcionesEnFrase(hijos) {
+  const partes = hijos.map((h, i) => {
+    const corta = h.nombre.split(/\s+(?:o|y)\s+/)[0];
+    return i === 0 ? corta : corta.charAt(0).toLowerCase() + corta.slice(1);
+  });
+  return partes.length < 2 ? partes.join('') : `${partes.slice(0, -1).join(', ')} o ${partes.at(-1)}`;
 }
 
 /**

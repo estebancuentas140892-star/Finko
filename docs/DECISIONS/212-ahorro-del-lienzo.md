@@ -1,6 +1,6 @@
 # ADR 212 - Ahorro del lienzo: Todo, la libreta y aportar en papel
 
-**Estado:** Aceptada. En aplicación por rebanadas: AHO.1a (D1 y D2), AHO.1b (D3 y D4) y AHO.1c (D5 y D6) el 2026-12-03.
+**Estado:** Aceptada. En aplicación por rebanadas: AHO.1a (D1 y D2), AHO.1b (D3 y D4), AHO.1c (D5 y D6) y AHO.1d (D7) el 2026-12-03.
 **Fecha:** 2026-12-03
 **Autores:** el pedido de Esteban ("vamos a aplicar los cambios sugeridos en este enlace"), con el lienzo de Claude Design "Finko · Ahorro" (`https://claude.ai/artifact/KY5c3WW4FUfFRmyDGRZGdQ`, fuera del repo; 21 tableros: inventario, Todo en los dos temas, las cuatro lentes, la meta, la meta lograda, Metas vacía, nueva meta en cuatro pasos, aportar a una meta y al fondo, y pruebas a 320, 360, 375 y 430 px); Claude Opus 5.5 (implementación)
 **Relación:** **Revisa** el [ADR 125](125-ahorro-abre-en-el-fondo.md): "Ahorro" vuelve a tener una pantalla de arriba, Todo (`#ahorro`), pero no es la casa de DIS.18: suma, no resume carriles, y es una lente más del riel, no un nivel encima. **Revisa** para este bloque la R9 del [ADR 098](098-finko-movil-2-primera-entrega.md) D3 y el [ADR 104](104-una-sola-barra-para-ir-de-lado.md): con cinco lentes el riel se desliza cuando no cabe. **Revisa** el [ADR 133](133-ahorro-del-adulto-en-el-telefono.md) D5 (la fila y la hoja de una meta) y, para los nombres del estante, el [ADR 202](202-cada-dato-en-su-sitio.md) D5 (el lienzo los deja partir con guion). **Extiende** el papel y el teclado de los [ADR 208](208-papel-y-teclado.md) y [209](209-un-papel-para-cada-operacion.md) a nueva meta y a los aportes. Escritorio no cambia; el ojo sigue siendo uno por sección ([ADR 166](166-un-ojo-por-seccion.md)).
@@ -105,3 +105,16 @@ De 320 a 430 px y con la letra del sistema del 100 al 130 %, nada se corta ni se
 - **El mes del aporte lleva el año corto** ("DIC 25") solo si no es el de este año.
 - **La cifra de lo reunido se achica con el papel** (hasta 12,5 % de su ancho) y no se parte: diez dígitos caben a 320 px con la letra al 130 %.
 - **La papelera va junto a la ✕** y pide confirmar, como en el vale; "Editar la meta" y "Eliminar esta meta" salen de la hoja.
+
+**AHO.1d (nueva meta en papel y teclado):**
+
+- **Es el motor de papel y teclado** (`ui/preguntas.js`, DEU.2): el nombre se escribe en el papel; "¿Qué es?", "¿Cuánto necesitas reunir?" y "¿Para cuándo la quieres?" van abajo, una a la vez. Elegir lleva a lo que falta; con todo respondido, el papel es el resumen y abajo queda "Guardar meta".
+- **Si el papel no cabe sobre el control, se recoge en su tira** (GAS.20a, ADR 209 D3): pasa con el calendario y, en una pantalla baja (390 × 844), también con las tejas. El calendario es el de Finko, con días de 44 px (R4), no los de 40 del lienzo.
+- **"Prefiero no elegir" es una respuesta**: la meta queda sin categoría y no se vuelve a preguntar.
+- **"Otra: eliges su ícono" lleva a "¿Qué ícono le pones?"**, con la rejilla de íconos de siempre; elegir uno sigue.
+- **"Sin fecha" también es una respuesta**: sin plan, y en el papel "Para cuándo · Sin fecha". Una fecha que ya pasó se dice en rojo y no tiene plan.
+- **La teja del papel va vacía** (solo la forma); lo reunido lo dice el héroe del final. La tira copia la teja y un recorte copiado no se ve.
+- **Lo opcional sigue el orden del lienzo**: Dónde lo guardas, Sé más específico (con sus opciones en una frase, "Vuelos, hospedaje, plan o pasaporte") y Nota. El motor gana `data-papel-mas` y `data-papel-mas-sub` para lo que dice cada uno y su línea de debajo.
+- **Editar usa el mismo papel**: abre completo con "Guardar cambios", y cada renglón de la libreta (AHO.1c) abre su pregunta (`data-paso`). El héroe dice "lleva $X" en vez de "empieza en $0".
+- **El escritorio no cambia**: el formulario de siempre, con la fecha del sistema y los chips.
+- **El error de lo que se escribe en el papel va en su rojo** (`--fk-papel-rojo`): el papel es claro también en el tema oscuro, y el rojo del tema no daba el contraste AA sobre él.

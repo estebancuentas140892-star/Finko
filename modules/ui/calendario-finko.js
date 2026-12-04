@@ -81,7 +81,8 @@ export function htmlCalendario({ id = '' } = {}) {
 
 /**
  * Pinta el mes de `valor` (o el de hoy) y atiende las flechas y los días.
- * Devuelve una función para mostrar otra fecha desde afuera.
+ * Devuelve una función para mostrar otra fecha desde afuera; con '' quita
+ * lo elegido y se queda en el mes que se ve (AHO.1d: "Sin fecha").
  *
  * @param {HTMLElement} raiz `[data-calendario-finko]`
  * @param {{ valor?: string, alElegir: (iso: string) => void }} opciones
@@ -115,6 +116,7 @@ export function montarCalendario(raiz, { valor = '', alElegir }) {
   pintar();
 
   return (iso) => {
+    if (iso === '') { estado.valor = ''; pintar(); return; }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return;
     estado.valor = iso;
     estado.vista = { anio: Number(iso.slice(0, 4)), mes0: Number(iso.slice(5, 7)) - 1 };

@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(metas): AHO.1d, nueva meta en papel y teclado · 2026-12-03
+
+[ADR 212](DECISIONS/212-ahorro-del-lienzo.md) D7. Ficha: [`contexto/metas.md`](contexto/metas.md). SW v897.
+
+- **La libreta se arma con lo que respondes**: el nombre se escribe en el papel; "¿Qué es?" con las siluetas en tejas (Viajes, Vivienda, Vehículo... y "Otra: eliges su ícono") y "Prefiero no elegir"; la teja punteada toma su forma.
+- **"¿Cuánto necesitas reunir?"** con el teclado de Finko: "Necesitas" grande con la cifra en palabras; **"¿Para cuándo la quieres?"** con el calendario y "Sin fecha": la fecha grande, "En 209 días" y el plan ("14 aportes de $200.000, uno por quincena").
+- **Con todo respondido**, el héroe con la silueta de 96 ("Viajes · empieza en $0"), los renglones que se tocan, el plan, "Agrega si quieres" (Dónde lo guardas, Sé más específico, Nota, cada uno con su línea de debajo) y "Guardar meta".
+- **Desde la libreta**, cada renglón abre el formulario en su pregunta. El motor gana `data-papel-mas` y `data-papel-mas-sub`; el calendario de Finko quita lo elegido con ''.
+- Pruebas: `metas.test.js` (el formulario en papel, `papelNuevaMeta` y los pasos de la libreta), `preguntas.test.js` y el E2E nuevo `ahorro-nueva-meta`.
+
 ### feat(metas): AHO.1c, la libreta de una meta y la meta lograda · 2026-12-03
 
 [ADR 212](DECISIONS/212-ahorro-del-lienzo.md) D5 y D6. Ficha: [`contexto/metas.md`](contexto/metas.md). SW v896.

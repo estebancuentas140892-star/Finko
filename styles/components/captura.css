@@ -4994,3 +4994,185 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
 .libreta__logro > div { min-width: 0; }
 .libreta__logro-t { margin: 0; font-family: var(--fk-font-display); font-size: 1.125rem; font-weight: var(--fk-font-extrabold); line-height: 1.25; color: var(--fk-text-primary); }
 .libreta__logro-s { margin: 2px 0 0; font-size: 0.875rem; color: var(--fk-text-secondary); }
+
+/* ──────────────────────────────────────────────────────────────────
+   AHO.1d (ADR 212 D7): nueva meta en papel y teclado. La libreta de la
+   ficha (AHO.1c) se arma con lo que se responde: arriba quién (la teja de
+   52 y el nombre), "Necesitas" y "Para el", grandes mientras se responden
+   y en renglón después, y el plan; al final, el héroe con la silueta de 96.
+   ────────────────────────────────────────────────────────────────── */
+.meta-papel__eyb {
+  display: none;
+  margin: 0 0 8px;
+  font-size: 0.75rem;
+  font-weight: var(--fk-font-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fk-papel-ahora);
+}
+/* Mientras se escribe el nombre o se elige qué es, quién entero es lo de ahora. */
+.meta-papel:is([data-papel-actual="nombre"], [data-papel-actual="categoria"], [data-papel-actual="icono"]) .meta-papel__quien {
+  margin-inline: -8px;
+  padding: 10px 12px 12px 14px;
+  border-radius: 14px;
+  background: var(--fk-papel-ahora-bg);
+  box-shadow: inset 3px 0 0 var(--fk-papel-ahora);
+}
+.meta-papel:is([data-papel-actual="nombre"], [data-papel-actual="categoria"], [data-papel-actual="icono"]) .meta-papel__eyb { display: block; }
+.meta-papel__quien :is(.papel__l--on, [data-papel-escribe][data-pregunta-on]) {
+  width: 100%;
+  margin-inline: 0;
+  padding-inline: 0;
+  background: none;
+  box-shadow: none;
+}
+.meta-papel__quien .papel__quien { align-items: center; }
+.meta-papel__que:empty { display: none; }
+.meta-papel__teja {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--fk-papel-morado-bg);
+  color: var(--fk-papel-morado);
+}
+.meta-papel__teja > svg { width: 38px; height: 38px; }
+.meta-papel__teja--vacia { border: 2px dashed var(--fk-papel-punteado); background: none; }
+
+/* Con todo respondido, el héroe: la silueta de 96, el nombre y qué es. */
+.meta-papel__hero { display: none; }
+.meta-papel[data-papel-actual="resumen"] .meta-papel__quien .papel__quien { display: none; }
+.meta-papel[data-papel-actual="resumen"] .meta-papel__hero { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; }
+.meta-papel__jar { display: grid; flex: none; place-items: center; width: 96px; height: 96px; color: var(--fk-papel-morado); }
+.meta-papel__jar > svg { width: 96px; height: 96px; }
+.meta-papel__hero-tx { display: flex; flex: 1 1 10em; flex-direction: column; align-items: flex-start; min-width: 0; }
+.meta-papel__hero-n,
+.meta-papel__hero-s {
+  position: relative;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.meta-papel__hero-n {
+  font-family: var(--fk-font-display);
+  font-size: 1.25rem;
+  font-weight: var(--fk-font-extrabold);
+  line-height: 1.2;
+  color: var(--fk-factura-tinta);
+  overflow-wrap: break-word;
+}
+.meta-papel__hero-s { margin-top: 4px; font-size: 0.875rem; line-height: 1.3; color: var(--fk-factura-tinta-2); }
+/* Dos renglones juntos: cada zona crece hacia afuera hasta 44 px. */
+.meta-papel__hero-n::before { content: ''; position: absolute; inset: -20px 0 0; }
+.meta-papel__hero-s::before { content: ''; position: absolute; inset: 0 0 -24px; }
+.meta-papel__hero-n:focus-visible,
+.meta-papel__hero-s:focus-visible { outline: 2px solid var(--fk-factura-marco); outline-offset: 2px; }
+
+/* "Necesitas" y "Para el": grandes mientras se responden; después, renglón. */
+.meta-papel__ren { display: block; }
+.meta-papel__grande { display: flex; flex-direction: column; gap: 4px; padding-block: 4px; }
+.meta-papel__ren:not(.papel__l--on) > .meta-papel__grande,
+.meta-papel__ren.papel__l--on > .meta-papel__fila { display: none; }
+.meta-papel__fila { display: flex; align-items: center; gap: 10px; min-height: 56px; }
+.meta-papel__dia {
+  font-family: var(--fk-font-display);
+  font-size: 1.25rem;
+  font-weight: var(--fk-font-extrabold);
+  line-height: 1.25;
+  color: var(--fk-factura-tinta);
+  overflow-wrap: break-word;
+}
+.meta-papel__puntos { display: block; height: 0; margin: 14px 0 6px; border-bottom: 2px dotted var(--fk-papel-ahora); }
+.meta-papel .papel__lee.meta-papel__lee--alerta { color: var(--fk-papel-rojo); }
+.meta-papel__plan {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--fk-papel-morado-bg);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--fk-factura-tinta);
+}
+.meta-papel__plan[hidden] { display: none; }
+.meta-papel__plan .icon { flex: none; width: 18px; height: 18px; margin-top: 1px; color: var(--fk-papel-morado); }
+.meta-papel__plan b { font-weight: var(--fk-font-bold); }
+/* "Agrega si quieres" con su línea de debajo ("La cuenta y el bolsillo"). */
+.papel__mas-s { display: block; font-size: 0.78125rem; font-weight: 400; line-height: 1.35; color: var(--fk-factura-tinta-2); }
+/* Lo que se escribe en el papel (el nombre) deja su error ahí: el papel es
+   claro también en el tema oscuro, así que va en su rojo (AA). */
+.papel .form-error { color: var(--fk-papel-rojo); }
+
+/* "¿Qué es?": las siluetas en tejas de dos columnas; "Otra", la fila entera. */
+#form-meta .meta-tejas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+#form-meta .meta-teja {
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 52px;
+  padding: 8px 12px;
+  border-width: 1px;
+  border-radius: 16px;
+  text-align: left;
+}
+#form-meta .meta-teja .teja-op__teja { flex: none; width: 30px; height: 30px; border-radius: 0; background: none; color: var(--fk-dom-metas); }
+#form-meta .meta-teja .teja-op__teja > svg { width: 30px; height: 30px; }
+/* La silueta con su trazo entero, como el estante de Todo (AHO.1a). */
+:is(#form-meta .meta-teja, .meta-papel__teja, .meta-papel__jar) .silueta__vacia { fill: currentColor; fill-opacity: 0.1; }
+:is(#form-meta .meta-teja, .meta-papel__teja, .meta-papel__jar) .silueta__borde { stroke-width: 1.25; stroke-opacity: 1; }
+#form-meta .meta-teja .teja-op__t { min-width: 0; font-size: 0.9375rem; line-height: 1.25; text-wrap: balance; }
+#form-meta .meta-teja.teja--ancha,
+#form-meta .meta-teja--otra { grid-column: 1 / -1; }
+#form-meta .meta-teja--otra { border-style: dashed; border-color: var(--fk-border-strong); background: transparent; }
+#form-meta .meta-teja:has(:checked) {
+  border-color: color-mix(in srgb, var(--fk-dom-metas) 62%, transparent);
+  background: color-mix(in srgb, var(--fk-dom-metas) 12%, var(--fk-bg-elevated));
+}
+.meta-que__saltar {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  font-weight: var(--fk-font-semibold);
+  color: var(--fk-accent-text, var(--fk-accent));
+  cursor: pointer;
+}
+.meta-que__saltar input { position: absolute; opacity: 0; pointer-events: none; }
+.meta-que__saltar:has(:focus-visible) { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; border-radius: 10px; }
+
+/* "¿Cuánto necesitas reunir?": la cifra se escribe en el papel, con el teclado de Finko. */
+.papel-teclado .meta-monto > :is(label[for="meta-objetivo"], #meta-objetivo) { display: none; }
+.papel-teclado .meta-monto[data-pregunta-on]:has(.kp-oculto) > #meta-objetivo { display: block; }
+
+/* "¿Para cuándo la quieres?": "Sin fecha" sobre el calendario. */
+.meta-cuando__chips { display: flex; gap: 8px; margin: 0 0 12px; }
+.meta-cuando__sin {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--fk-border-strong);
+  border-radius: var(--fk-radius-full);
+  background: transparent;
+  color: var(--fk-text-primary);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: var(--fk-font-semibold);
+  cursor: pointer;
+}
+.meta-cuando__sin[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--fk-dom-metas) 62%, transparent);
+  background: color-mix(in srgb, var(--fk-dom-metas) 12%, var(--fk-bg-elevated));
+}
+.meta-cuando__sin:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }

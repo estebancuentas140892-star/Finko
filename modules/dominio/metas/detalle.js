@@ -28,7 +28,7 @@ import { CATEGORIA_META_ICONO, CATEGORIA_META_SILUETA, SUBCATEGORIAS_META } from
 import { hijoPorId } from '../../infra/taxonomia.js';
 import { htmlTinoSol } from '../../infra/ilustraciones.js';
 import { htmlFacturaSello } from '../../ui/factura.js';
-import { htmlFilaPapel, fechaPapel } from '../../ui/papel.js';
+import { htmlFilaPapel, htmlCifraPapel, htmlRenglonPapel, fechaPapel } from '../../ui/papel.js';
 import { calcularProgreso, calcularAhorroPorPeriodo, frecuenciaPrincipalIngresos, fechaMetaAlcanzada } from './logic.js';
 import { montosOcultos } from '../../infra/privacidad.js';
 import { cuentaDeGuardado } from '../../infra/guardado-en.js';
@@ -241,6 +241,17 @@ export function htmlSiguienteMeta(meta, frecuencia, oculto, hoyISO = hoy()) {
 
 /** "Miércoles 30 de diciembre", con el año solo si no es este; nunca "Hoy". */
 const _fechaLarga = (iso, hoyISO) => fechaPapel(iso, `${String(hoyISO).slice(0, 4)}-00-00`);
+
+/**
+ * La fecha de una meta en su papel: "Miércoles 30 de diciembre", con el año
+ * solo si no es este ("Miércoles 30 de junio de 2027"). Nunca "Hoy".
+ * @param {string} iso
+ * @param {string} [hoyISO=hoy()]
+ * @returns {string} '' sin fecha.
+ */
+export function fechaLargaMeta(iso, hoyISO = hoy()) {
+  return _fechaLarga(iso, hoyISO);
+}
 const _MES_CORTO = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
 
 /**
@@ -274,12 +285,18 @@ export function libretaMeta(meta, cuentas = new Map()) {
   return { filas, antes: Math.max(0, saldo) };
 }
 
-/** Un renglón de la libreta que se toca: abre el editar de la meta. */
-function _renglonMeta(id, contenido, etiqueta, clase = '') {
+/**
+ * Un renglón de la libreta que se toca: abre el editar de la meta en su
+ * pregunta (AHO.1d, `data-paso`: el id de la pregunta o el opcional).
+ */
+function _renglonMeta(id, contenido, etiqueta, clase = '', paso = '') {
   return `<button type="button" class="papel__l papel__fila${clase}" data-dom="metas"
-                data-action="registrar-abrir" data-target-action="editar-meta" data-id="${id}"
+                data-action="registrar-abrir" data-target-action="editar-meta" data-id="${id}"${paso ? ` data-paso="${_esc(paso)}"` : ''}
                 aria-label="${_esc(etiqueta)}">${contenido}</button>`;
 }
+
+/** AHO.1d: la pregunta del formulario que abre cada cosa de "Agrega si quieres". */
+const _PASO_AGREGA = { 'Para cuándo': 'fecha', 'Dónde lo guardas': 'Dónde lo guardas', 'Qué es': 'categoria' };
 
 /**
  * La ficha de una meta es su libreta (AHO.1c, ADR 212 D5 y D6). El papel con
@@ -331,13 +348,13 @@ export function htmlDetalleMeta(meta, hoyISO = hoy()) {
   const renglones = [];
   const agrega = [];
   renglones.push(_renglonMeta(id, htmlFilaPapel({ icono: 'i-metas', rotulo: cumplida ? 'Necesitabas' : 'Necesitas', valor: m(objetivo), chev: true }),
-    `${cumplida ? 'Necesitabas' : 'Necesitas'} ${oculto ? 'un monto oculto' : f(objetivo)}. Cambiar`, cumplida ? ' libreta__ren--ok' : ''));
+    `${cumplida ? 'Necesitabas' : 'Necesitas'} ${oculto ? 'un monto oculto' : f(objetivo)}. Cambiar`, cumplida ? ' libreta__ren--ok' : '', 'objetivo'));
   if (!cumplida) {
     const fecha = _fechaLarga(meta.fechaLimite ?? '', hoyISO);
     if (fecha) {
       const cuando = cuandoMeta(diasHastaFecha(meta.fechaLimite, hoyISO));
       renglones.push(_renglonMeta(id, htmlFilaPapel({ icono: 'i-agenda', rotulo: 'Para el', valor: fecha, sub: cuando, chev: true }),
-        `Para el ${fecha}${cuando ? `, ${cuando.toLowerCase()}` : ''}. Cambiar`, cuando === 'La fecha ya pasó' ? ' papel__fila--alerta' : ''));
+        `Para el ${fecha}${cuando ? `, ${cuando.toLowerCase()}` : ''}. Cambiar`, cuando === 'La fecha ya pasó' ? ' papel__fila--alerta' : '', 'fecha'));
       if (ahorro) {
         const valor = ahorro.numPeriodos === 1 ? `1 aporte de ${m(ahorro.montoPorPeriodo)}` : `${ahorro.numPeriodos} aportes de ${m(ahorro.montoPorPeriodo)}`;
         const sub = `${ahorro.numPeriodos === 1 ? 'Para' : `Uno ${ahorro.etiqueta} para`} llegar a tiempo · te faltan ${m(faltante)}`;
@@ -353,7 +370,7 @@ export function htmlDetalleMeta(meta, hoyISO = hoy()) {
   if (cuenta) {
     const bolsillo = meta.guardadoEn?.bolsillo ? `Bolsillo ${meta.guardadoEn.bolsillo}` : '';
     renglones.push(_renglonMeta(id, htmlFilaPapel({ icono: 'i-cuentas', rotulo: 'Guardado en', valor: cuenta.nombre, sub: bolsillo, chev: true }),
-      `Guardado en ${cuenta.nombre}${bolsillo ? `, ${bolsillo.toLowerCase()}` : ''}. Cambiar`));
+      `Guardado en ${cuenta.nombre}${bolsillo ? `, ${bolsillo.toLowerCase()}` : ''}. Cambiar`, '', 'Dónde lo guardas'));
   } else if (!cumplida) {
     agrega.push('Dónde lo guardas');
   }
@@ -363,7 +380,7 @@ export function htmlDetalleMeta(meta, hoyISO = hoy()) {
       + '<span class="papel__barra" aria-hidden="true"></span>'
       + `<span class="papel__txt"><span class="papel__k-chico">Es para</span><span class="papel__v-fila">${_esc(meta.categoria)}</span>${sub ? `<span class="papel__sub">${_esc(sub)}</span>` : ''}</span>`
       + '<svg class="icon papel__chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>',
-    `Es para ${meta.categoria}${sub ? `, ${sub}` : ''}. Cambiar`));
+    `Es para ${meta.categoria}${sub ? `, ${sub}` : ''}. Cambiar`, '', 'categoria'));
   } else if (!cumplida) {
     agrega.push('Qué es');
   }
@@ -372,7 +389,7 @@ export function htmlDetalleMeta(meta, hoyISO = hoy()) {
           <p class="papel__agrega">Agrega si quieres</p>
           <div class="papel__agregar">${agrega.map(r => _renglonMeta(id,
             `<span class="papel__mas-ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="papel__mas-t">${_esc(r)}</span>`,
-            `Agregar: ${r}`, '').replace('papel__l papel__fila', 'papel__mas')).join('')}
+            `Agregar: ${r}`, '', _PASO_AGREGA[r]).replace('papel__l papel__fila', 'papel__mas')).join('')}
           </div>`;
 
   // Los aportes, con su saldo.
@@ -440,4 +457,92 @@ export function htmlDetalleMeta(meta, hoyISO = hoy()) {
         <p class="libreta__pista">Toca un renglón para cambiarlo.</p>${aportar}
       </div>
     </div>`;
+}
+
+/**
+ * El papel de "Nueva meta" (AHO.1d, ADR 212 D7): lo que dice cada renglón
+ * mientras se responde. La teja (punteada hasta que se elige qué es; luego
+ * su silueta), qué es, el héroe del final (la silueta de 96, el nombre y
+ * "Viajes · empieza en $0"), "Necesitas" (la cifra grande mientras se
+ * escribe; después, un renglón), "Para el" (la fecha grande con "En 209
+ * días" mientras se elige; después, un renglón) y el plan. Lo pinta
+ * `metas/index.js`; qué variante se ve lo decide el CSS con la pregunta de
+ * ahora (`papel__l--on`, `data-papel-actual`).
+ *
+ * @param {{ id?: string, nombre: string, categoria: string, elegida: boolean,
+ *   icono?: string, objetivo: number, fecha: string, sinFecha: boolean,
+ *   montoActual?: number }} d `elegida`: ya se respondió qué es (también
+ *   "Prefiero no elegir", con `categoria` '').
+ * @param {string} [hoyISO=hoy()]
+ * @returns {{ teja: string, nombre: string, que: string, hero: string,
+ *   objetivo: string, fecha: string, plan: string }} HTML de cada renglón.
+ */
+export function papelNuevaMeta(d, hoyISO = hoy()) {
+  const objetivo = Number(d.objetivo) || 0;
+  const actual   = Math.max(0, Number(d.montoActual) || 0);
+  const meta = {
+    id: d.id || 'nueva',
+    nombre: d.nombre,
+    categoria: d.categoria || undefined,
+    icono: d.icono || undefined,
+    montoObjetivo: objetivo,
+    montoActual: actual,
+    fechaLimite: d.fecha || undefined,
+  };
+  const pct = objetivo > 0 ? Math.min(100, Math.round((actual / objetivo) * 100)) : 0;
+  const m = (n) => (montosOcultos('metas') ? SALDO_MASCARA_CUENTA : f(n));
+
+  // La teja va vacía: la tira la copia y un recorte copiado apunta al del
+  // papel, que entonces no se ve. Lo reunido lo dice el héroe.
+  const teja = d.elegida
+    ? `<span class="meta-papel__teja">${figuraMeta(meta, 0, 'papel')}</span>`
+    : '<span class="meta-papel__teja meta-papel__teja--vacia"></span>';
+  const nombre = htmlRenglonPapel('Nombre de la meta', d.nombre);
+  const que = d.elegida ? `<span class="papel__v">${_esc(d.categoria || 'Sin categoría')}</span>` : '';
+  const lleva = actual > 0 ? `lleva ${m(actual)}` : 'empieza en $0';
+  const hero = `
+            <span class="meta-papel__jar" aria-hidden="true">${figuraMeta(meta, pct, 'papel-hero')}</span>
+            <span class="meta-papel__hero-tx">
+              <button type="button" class="meta-papel__hero-n" data-preguntas-ir="nombre" aria-label="${_esc(`${d.nombre}. Cambiar el nombre`)}">${_esc(d.nombre)}</button>
+              <button type="button" class="meta-papel__hero-s" data-preguntas-ir="categoria" aria-label="${_esc(`${d.categoria || 'Sin categoría'}. Cambiar qué es`)}">${d.categoria ? `${_esc(d.categoria)} · ${lleva}` : lleva.charAt(0).toUpperCase() + lleva.slice(1)}</button>
+            </span>`;
+
+  const grandeObjetivo = `<span class="meta-papel__grande">${htmlCifraPapel('Necesitas', objetivo, { caret: 'objetivo' })}</span>`;
+  const filaObjetivo = objetivo > 0
+    ? `<span class="meta-papel__fila">${htmlFilaPapel({ icono: 'i-metas', rotulo: 'Necesitas', valor: f(objetivo), chev: true })}</span>`
+    : '';
+
+  const fechaTxt = d.fecha ? fechaLargaMeta(d.fecha, hoyISO) : '';
+  const cuando = d.fecha ? cuandoMeta(diasHastaFecha(d.fecha, hoyISO)) : '';
+  const pasada = cuando === 'La fecha ya pasó';
+  let grandeFecha = '<span class="papel__k-cifra">Para el</span><span class="meta-papel__puntos" aria-hidden="true"></span>';
+  let filaFecha = '';
+  if (d.fecha) {
+    grandeFecha = `<span class="papel__k-cifra">Para el</span><span class="meta-papel__dia">${_esc(fechaTxt)}</span><span class="papel__lee${pasada ? ' meta-papel__lee--alerta' : ''}">${_esc(cuando)}</span>`;
+    filaFecha = htmlFilaPapel({ icono: 'i-agenda', rotulo: 'Para el', valor: fechaTxt, sub: cuando, alerta: pasada, chev: true });
+  } else if (d.sinFecha) {
+    grandeFecha = '<span class="papel__k-cifra">Para cuándo</span><span class="meta-papel__dia">Sin fecha</span><span class="papel__lee">Queda abierta, sin plan de aportes</span>';
+    filaFecha = htmlFilaPapel({ icono: 'i-agenda', rotulo: 'Para cuándo', valor: 'Sin fecha', chev: true });
+  }
+
+  let plan = '';
+  if (d.fecha && objetivo > 0 && !pasada) {
+    const ahorro = calcularAhorroPorPeriodo(meta, frecuenciaPrincipalIngresos(S.ingresos));
+    if (ahorro) {
+      plan = ahorro.numPeriodos === 1
+        ? `<b>1 aporte de ${_esc(f(ahorro.montoPorPeriodo))}</b>.`
+        : `<b>${ahorro.numPeriodos} aportes de ${_esc(f(ahorro.montoPorPeriodo))}</b>, uno ${_esc(ahorro.etiqueta)}.`;
+      plan = `${_icono('i-refresh')}<span>Tu plan: ${plan}</span>`;
+    }
+  }
+
+  return {
+    teja,
+    nombre,
+    que,
+    hero,
+    objetivo: grandeObjetivo + filaObjetivo,
+    fecha: `<span class="meta-papel__grande">${grandeFecha}</span>${filaFecha ? `<span class="meta-papel__fila">${filaFecha}</span>` : ''}`,
+    plan,
+  };
 }

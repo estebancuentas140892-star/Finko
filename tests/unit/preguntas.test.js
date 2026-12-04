@@ -792,6 +792,17 @@ describe('DEU.2 (ADR 208): papel y teclado', () => {
     expect(form.querySelector('[data-papel-extra]').innerHTML).toBe('');
   });
 
+  it('AHO.1d: en "Agrega si quieres", lo que dice (`data-papel-mas`) y su línea de debajo', () => {
+    document.body.innerHTML = FORM('resumen').replace('data-opcional="Nota"', 'data-opcional="Nota" data-resumen="Tu nota" data-papel-mas="Anotar algo" data-papel-mas-sub="Lo que quieras recordar"');
+    const overlay = document.getElementById('hoja');
+    prepararHojaTelefono(overlay);
+    overlay.dataset.open = '';
+    const mas = [...overlay.querySelectorAll('[data-papel-extra] .papel__mas')].at(-1);
+    expect(mas.querySelector('.papel__mas-t').firstChild.textContent).toBe('Anotar algo');
+    expect(mas.querySelector('.papel__mas-s').textContent).toBe('Lo que quieras recordar');
+    expect(mas.getAttribute('aria-label')).toBe('Agregar anotar algo');
+  });
+
   it('con todo respondido, el papel es el resumen: lo opcional al final y el botón de guardar', () => {
     const form = abrir('resumen');
     expect(form.dataset.preguntaActual).toBe('resumen');

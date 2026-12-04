@@ -22,9 +22,12 @@ import { resolverPagoConPreferida, mensajeSinSaldo } from '../../infra/cuenta-he
 import { wireIconoPicker, resetIconoPicker } from '../../infra/icon-picker.js';
 import { validarGuardadoEn } from '../../infra/guardado-en.js';
 import { validarMeta, normalizarMeta, validarAbono, calcularProgreso, consecuenciaDeAporte, generarPlanAportes } from './logic.js';
-import { renderListaMetas, renderFormMeta, renderFormAbonoMeta } from './view.js';
+import { renderListaMetas, renderFormMeta, renderFormAbonoMeta, metasEnTelefono } from './view.js';
 import { renderBannerProposito } from '../../ui/proposito.js';
-import { htmlDetalleMeta } from './detalle.js';
+import { htmlDetalleMeta, papelNuevaMeta, fechaLargaMeta } from './detalle.js';
+import { montarCalendario } from '../../ui/calendario-finko.js';
+import { abrirEnPaso } from '../../ui/preguntas.js';
+import { desdeMiles } from '../../infra/miles.js';
 import { montosOcultos } from '../../infra/privacidad.js';
 
 // ── HANDLERS DE ACCIÓN ───────────────────────────────────────────
@@ -72,7 +75,8 @@ function _nuevaMeta() {
   if (!overlay) return;
 
   const titulo = overlay.querySelector('.modal__title');
-  if (titulo) titulo.textContent = 'Nueva meta de ahorro';
+  // AHO.1d (ADR 212 D7): en el teléfono la hoja se llama como el lienzo.
+  if (titulo) titulo.textContent = metasEnTelefono() ? 'Nueva meta' : 'Nueva meta de ahorro';
 
   _inyectarFormMeta();
   abrirModal(overlay);
@@ -100,6 +104,8 @@ function _editarMeta(el) {
 
   _inyectarFormMeta(meta);
   abrirModal(overlay);
+  // AHO.1d (ADR 212 D7): desde la libreta, el renglón tocado abre su pregunta.
+  abrirEnPaso(document.getElementById('form-meta'), el.dataset.paso);
 }
 
 function _guardarMeta() {
@@ -301,7 +307,8 @@ function _inyectarFormMeta(meta = null) {
   const body = document.getElementById('modal-meta-body');
   if (!body) return;
 
-  body.innerHTML = renderFormMeta(meta);
+  const papel = metasEnTelefono();
+  body.innerHTML = renderFormMeta(meta, { papel });
 
   const form = body.querySelector('#form-meta');
   if (!form) return;
@@ -313,7 +320,80 @@ function _inyectarFormMeta(meta = null) {
     _guardarMeta();
   });
   form.querySelector('#meta-categoria-chips')?.addEventListener('change', () => _syncCategoriaMeta(form));
-  wireIconoPicker(form.querySelector('[data-icono-picker="meta-icono"]'));
+  const picker = form.querySelector('[data-icono-picker="meta-icono"]');
+  if (!papel) {
+    wireIconoPicker(picker);
+    return;
+  }
+  // AHO.1d (ADR 212 D7): la libreta se arma con lo que se responde; elegir
+  // el ícono, un día o "Sin fecha" sigue a lo que falta.
+  const pintar = () => _pintarPapelMeta(form, meta);
+  wireIconoPicker(picker, {
+    onSeleccionar: () => {
+      pintar();
+      picker?.dispatchEvent(new CustomEvent('preguntas:elegido', { bubbles: true }));
+    },
+  });
+  const fecha = form.querySelector('#meta-fecha');
+  const sinFecha = form.querySelector('[data-meta-sin-fecha]');
+  const dicho = form.querySelector('#meta-fecha-resumen');
+  const calendario = form.querySelector('#meta-calendario');
+  const elegir = (iso, origen) => {
+    if (!fecha) return;
+    fecha.value = iso;
+    sinFecha?.setAttribute('aria-pressed', String(!iso));
+    if (dicho) dicho.textContent = iso ? fechaLargaMeta(iso) : 'Sin fecha';
+    fecha.dispatchEvent(new Event('input', { bubbles: true }));
+    origen?.dispatchEvent(new CustomEvent('preguntas:elegido', { bubbles: true }));
+  };
+  const mostrarFecha = montarCalendario(calendario, {
+    valor: fecha?.value ?? '',
+    alElegir: (iso) => elegir(iso, calendario),
+  });
+  sinFecha?.addEventListener('click', () => {
+    mostrarFecha('');
+    elegir('', sinFecha);
+  });
+  form.addEventListener('input', pintar);
+  form.addEventListener('change', pintar);
+  pintar();
+}
+
+/**
+ * AHO.1d (ADR 212 D7): pinta la libreta de "Nueva meta" con lo respondido:
+ * la teja y qué es, el héroe del final, "Necesitas", "Para el" y el plan.
+ * Sin papel (escritorio) no hace nada.
+ * @param {HTMLFormElement} form
+ * @param {import('../../core/state.js').Meta|null} meta
+ */
+function _pintarPapelMeta(form, meta) {
+  if (!form.querySelector('[data-papel-hoja]')) return;
+  const valor = (sel) => form.querySelector(sel)?.value ?? '';
+  const radio = form.querySelector('input[name="categoria"]:checked');
+  const papel = papelNuevaMeta({
+    id: meta?.id,
+    nombre: valor('#meta-nombre').trim(),
+    categoria: radio?.value ?? '',
+    elegida: Boolean(radio),
+    icono: radio?.value === 'Otra' ? valor('#meta-icono') : '',
+    objetivo: desdeMiles(valor('#meta-objetivo')) ?? 0,
+    fecha: valor('#meta-fecha'),
+    sinFecha: form.querySelector('[data-meta-sin-fecha]')?.getAttribute('aria-pressed') === 'true',
+    montoActual: meta?.montoActual ?? 0,
+  });
+  const poner = (sel, html) => {
+    const el = form.querySelector(sel);
+    if (el && el.innerHTML !== html) el.innerHTML = html;
+  };
+  poner('#meta-papel-teja', papel.teja);
+  poner('#meta-papel-nombre', papel.nombre);
+  poner('#meta-papel-que', papel.que);
+  poner('#meta-papel-hero', papel.hero);
+  poner('#meta-papel-objetivo', papel.objetivo);
+  poner('#meta-papel-fecha', papel.fecha);
+  poner('#meta-papel-plan', papel.plan);
+  const plan = form.querySelector('#meta-papel-plan');
+  if (plan) plan.hidden = !papel.plan;
 }
 
 export function initMetas() {

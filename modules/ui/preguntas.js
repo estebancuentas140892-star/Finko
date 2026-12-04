@@ -99,6 +99,10 @@
  *   estrella girasol), en el orden de `data-resumen-opcionales`.
  * - Un control que elige fuera del motor (el calendario) avisa con el evento
  *   `preguntas:elegido`.
+ * - AHO.1d (ADR 212 D7): `data-papel-mas-sub="La cuenta y el bolsillo"` en
+ *   un opcional es su línea de debajo en "Agrega si quieres", y
+ *   `data-papel-mas="Dónde lo guardas"`, lo que dice ahí si no es su rótulo
+ *   de fila ("Guardado en").
  *
  * GAS.20a (ADR 209), el papel crece con lo que respondes:
  *
@@ -696,10 +700,10 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     });
     const mas = sin.map(({ b }) => {
       // GAS.20b: el dato para pagar del fijo dice el suyo ("Número de contrato").
-      const rotulo = b.dataset.resumen || b.dataset.opcional;
+      const rotulo = b.dataset.papelMas || b.dataset.resumen || b.dataset.opcional;
       const id = idDe(b);
       const sugerida = 'papelSugerida' in b.dataset;
-      return `<button type="button" class="papel__mas${id === actual ? ' papel__mas--on' : ''}" data-preguntas-ir="${_esc(id)}" aria-label="${_esc(`Agregar ${rotulo.toLowerCase()}${sugerida ? ', sugerida' : ''}`)}"><span class="papel__mas-ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="papel__mas-t">${_esc(rotulo)}</span>${sugerida ? '<span class="papel__sugerida" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Sugerida</span>' : ''}</button>`;
+      return `<button type="button" class="papel__mas${id === actual ? ' papel__mas--on' : ''}" data-preguntas-ir="${_esc(id)}" aria-label="${_esc(`Agregar ${rotulo.toLowerCase()}${sugerida ? ', sugerida' : ''}`)}"><span class="papel__mas-ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="papel__mas-t">${_esc(rotulo)}${b.dataset.papelMasSub ? `<small class="papel__mas-s">${_esc(b.dataset.papelMasSub)}</small>` : ''}</span>${sugerida ? '<span class="papel__sugerida" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Sugerida</span>' : ''}</button>`;
     });
     const corte = '<div class="papel__corte papel__corte--puntos" aria-hidden="true"></div>';
     extra.innerHTML = (filas.length ? `${corte}<div class="papel__filas">${filas.join('')}</div>` : '')

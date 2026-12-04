@@ -15,7 +15,7 @@ import {
   generarPlanAportes,
 } from '../../modules/dominio/metas/logic.js';
 import { renderFormAbonoMeta, renderFormMeta, renderListaMetas } from '../../modules/dominio/metas/view.js';
-import { planMeta, htmlDetalleMeta, cuandoMeta, htmlSiguienteMeta, libretaMeta } from '../../modules/dominio/metas/detalle.js';
+import { planMeta, htmlDetalleMeta, cuandoMeta, htmlSiguienteMeta, libretaMeta, papelNuevaMeta, fechaLargaMeta } from '../../modules/dominio/metas/detalle.js';
 import { CATEGORIAS_META_USUARIO } from '../../modules/core/constants.js';
 import { SILUETAS } from '../../modules/infra/svg.js';
 import { S } from '../../modules/core/state.js';
@@ -1753,5 +1753,160 @@ describe('libretaMeta() (AHO.1c)', () => {
     const r = libretaMeta(metaBase({ montoActual: 300_000, aportes: [{ id: 'x', fecha: '', monto: 5 }, { id: 'y', fecha: '2026-10-01', monto: 0 }, { id: 'z', fecha: '2026-10-02', monto: 300_000, cuentaId: null }] }));
     expect(r.antes).toBe(0);
     expect(r.filas).toEqual([{ fecha: '2026-10-02', monto: 300_000, desde: null, distribucion: false, saldo: 300_000 }]);
+  });
+});
+
+describe('renderFormMeta({ papel }): nueva meta en papel y teclado (AHO.1d, ADR 212 D7)', () => {
+  beforeEach(() => {
+    S.config = {};
+    S.cuentas = [{ id: 'c1', nombre: 'Nequi', activa: true }];
+  });
+  const armar = (meta = null) => {
+    const div = document.createElement('div');
+    div.innerHTML = renderFormMeta(meta, { papel: true });
+    return div.querySelector('#form-meta');
+  };
+
+  it('el papel morado, la libreta oculta, las preguntas en orden y lo opcional en el suyo', () => {
+    const form = armar();
+    expect('papel' in form.dataset).toBe(true);
+    expect(form.dataset.papelColor).toBe('morado');
+    expect(form.dataset.resumenOpcionales).toBe('Dónde lo guardas|Sé más específico|Nota');
+    expect(form.querySelector('[data-papel-hoja]').classList.contains('libreta')).toBe(true);
+    expect(form.querySelector('[data-papel-hoja]').hidden).toBe(true);
+    expect(form.querySelector('.factura__tipo').textContent).toBe('Meta');
+    expect([...form.querySelectorAll('[data-pregunta]')].map(b => b.dataset.preguntaId)).toEqual(['nombre', 'categoria', 'icono', 'objetivo', 'fecha']);
+    expect(form.querySelector('[data-pregunta-id="nombre"]').hasAttribute('data-papel-escribe')).toBe(true);
+    expect(form.querySelector('[data-pregunta-id="icono"]').hidden).toBe(true);
+    expect(form.querySelector('button[type="submit"]').textContent.trim()).toBe('Guardar meta');
+    expect(form.querySelector('select, input[type="date"], input[type="number"]')).toBeNull();
+  });
+
+  it('"¿Qué es?": las siluetas en tejas en el orden del lienzo, "Otra" y "Prefiero no elegir"', () => {
+    const form = armar();
+    const nombres = [...form.querySelectorAll('.meta-teja .teja-op__t')].map(t => t.textContent);
+    expect(nombres.slice(0, 9)).toEqual(['Viajes', 'Vivienda', 'Vehículo', 'Computador', 'Celular', 'Educación', 'Hijo(s)', 'Boda', 'Emprendimiento']);
+    expect(nombres.at(-1)).toBe('Otra: eliges su ícono');
+    expect(nombres).not.toContain('Cumpleaños');
+    expect(form.querySelectorAll('.meta-teja .teja-op__teja svg.silueta')).toHaveLength(nombres.length);
+    expect(form.querySelector('.meta-teja--otra input').value).toBe('Otra');
+    expect(form.querySelector('input[name="categoria"]:checked')).toBeNull();
+    expect(form.querySelector('.meta-que__saltar input').value).toBe('');
+    expect(form.querySelector('.meta-que__saltar').textContent.trim()).toBe('Prefiero no elegir');
+    expect(form.querySelector('[data-pregunta-id="categoria"]').dataset.ayuda).toBe('Le da su forma: se va llenando con lo que reúnas.');
+  });
+
+  it('"¿Para cuándo la quieres?": la fecha oculta, "Sin fecha" y el calendario de Finko', () => {
+    const form = armar();
+    expect(form.querySelector('#meta-fecha').type).toBe('hidden');
+    expect(form.querySelector('#meta-fecha').name).toBe('fechaLimite');
+    expect(form.querySelector('[data-meta-sin-fecha]').getAttribute('aria-pressed')).toBe('false');
+    expect(form.querySelector('#meta-calendario[data-calendario-finko]')).not.toBeNull();
+    expect(form.querySelector('#meta-fecha-resumen').textContent).toBe('');
+  });
+
+  it('"Agrega si quieres": dónde lo guardas y qué es exactamente, con su línea de debajo', () => {
+    const form = armar();
+    const donde = form.querySelector('[data-opcional="Dónde lo guardas"]');
+    expect(donde.dataset.papelMas).toBe('Dónde lo guardas');
+    expect(donde.dataset.papelMasSub).toBe('La cuenta y el bolsillo');
+    const viajes = form.querySelector('[data-subcategoria-grupo="Viajes"]');
+    expect(viajes.dataset.opcional).toBe('Sé más específico');
+    expect(viajes.dataset.papelMasSub).toBe('Vuelos, hospedaje, plan o pasaporte');
+    expect(viajes.hidden).toBe(true);
+    const ids = [...form.querySelectorAll('[data-subcategoria-grupo]')].map(g => g.dataset.preguntaId);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('al editar: lo elegido viene puesto, "Sin fecha" si no tiene y "Otra" pide su ícono', () => {
+    const form = armar(metaBase({ categoria: '', fechaLimite: null }));
+    expect(form.dataset.preguntasInicio).toBe('resumen');
+    expect(form.querySelector('.meta-que__saltar input').checked).toBe(true);
+    expect(form.querySelector('[data-meta-sin-fecha]').getAttribute('aria-pressed')).toBe('true');
+    expect(form.querySelector('#meta-fecha-resumen').textContent).toBe('Sin fecha');
+    expect(form.querySelector('button[type="submit"]').textContent.trim()).toBe('Guardar cambios');
+    const otra = armar(metaBase({ categoria: 'Otra', icono: 'c-carro' }));
+    expect(otra.querySelector('[data-pregunta-id="icono"]').hidden).toBe(false);
+    expect(otra.querySelector('#meta-icono').value).toBe('c-carro');
+    expect(otra.querySelector('#meta-icono').required).toBe(true);
+    expect(otra.querySelector('.icono-picker__recuadro')).toBeNull();
+  });
+
+  it('en el escritorio, el formulario de siempre', () => {
+    const div = document.createElement('div');
+    div.innerHTML = renderFormMeta();
+    expect(div.querySelector('#form-meta').hasAttribute('data-papel')).toBe(false);
+    expect(div.querySelector('#meta-fecha').type).toBe('date');
+  });
+});
+
+describe('papelNuevaMeta() (AHO.1d)', () => {
+  beforeEach(() => {
+    S.config = {};
+    S.ingresos = [{ id: 'i1', descripcion: 'Salario', monto: 4_000_000, frecuencia: 'Quincenal', activo: true }];
+  });
+  const base = { nombre: 'Vacaciones en San Andrés', categoria: '', elegida: false, objetivo: 0, fecha: '', sinFecha: false };
+  const div = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
+
+  it('sin qué es: la teja punteada; elegido, su silueta vacía (sin recorte, la tira la copia)', () => {
+    const vacia = papelNuevaMeta(base, '2026-12-03');
+    expect(vacia.teja).toContain('meta-papel__teja--vacia');
+    expect(vacia.que).toBe('');
+    expect(div(vacia.nombre).textContent).toBe('Vacaciones en San Andrés');
+    const viajes = papelNuevaMeta({ ...base, categoria: 'Viajes', elegida: true, montoActual: 500_000, objetivo: 1_000_000 }, '2026-12-03');
+    expect(viajes.teja).toContain('silueta');
+    expect(viajes.teja).not.toContain('clipPath');
+    expect(div(viajes.que).textContent).toBe('Viajes');
+    expect(div(papelNuevaMeta({ ...base, elegida: true }, '2026-12-03').que).textContent).toBe('Sin categoría');
+  });
+
+  it('"Necesitas": grande con su lectura mientras se escribe; después, su renglón', () => {
+    const d = div(papelNuevaMeta({ ...base, objetivo: 2_800_000 }, '2026-12-03').objetivo);
+    expect(d.querySelector('.meta-papel__grande .papel__k-cifra').textContent).toBe('Necesitas');
+    expect(d.querySelector('.meta-papel__grande .papel__monto').textContent).toBe('$2.800.000');
+    expect(d.querySelector('.meta-papel__grande .papel__lee').textContent).toBe('dos millones ochocientos mil pesos');
+    expect(d.querySelector('.meta-papel__fila .papel__v-fila').textContent).toBe('$2.800.000');
+    expect(div(papelNuevaMeta(base, '2026-12-03').objetivo).querySelector('.meta-papel__fila')).toBeNull();
+  });
+
+  it('"Para el": la fecha con su año si no es este y cuántos días faltan', () => {
+    const d = div(papelNuevaMeta({ ...base, fecha: '2027-06-30' }, '2026-12-03').fecha);
+    expect(d.querySelector('.meta-papel__grande .meta-papel__dia').textContent).toBe('Miércoles 30 de junio de 2027');
+    expect(d.querySelector('.meta-papel__grande .papel__lee').textContent).toBe('En 209 días');
+    expect(d.querySelector('.meta-papel__fila .papel__k-chico').textContent).toBe('Para el');
+    expect(fechaLargaMeta('2026-12-30', '2026-12-03')).toBe('Miércoles 30 de diciembre');
+    // Sin responder, la línea punteada; sin renglón.
+    const nada = div(papelNuevaMeta(base, '2026-12-03').fecha);
+    expect(nada.querySelector('.meta-papel__puntos')).not.toBeNull();
+    expect(nada.querySelector('.meta-papel__fila')).toBeNull();
+  });
+
+  it('el plan con la frecuencia de tus ingresos; sin fecha o con la fecha pasada, sin plan', () => {
+    const conFecha = papelNuevaMeta({ ...base, objetivo: 2_800_000, fecha: isoEnDias(209) });
+    expect(conFecha.plan).toMatch(/Tu plan: <b>\d+ aportes de \$[\d.]+<\/b>, uno por quincena\./);
+    const sin = papelNuevaMeta({ ...base, objetivo: 2_800_000, sinFecha: true }, '2026-12-03');
+    expect(sin.plan).toBe('');
+    expect(div(sin.fecha).querySelector('.meta-papel__fila .papel__v-fila').textContent).toBe('Sin fecha');
+    const pasada = papelNuevaMeta({ ...base, objetivo: 2_800_000, fecha: '2026-11-01' }, '2026-12-03');
+    expect(pasada.plan).toBe('');
+    expect(div(pasada.fecha).querySelector('.meta-papel__lee--alerta').textContent).toBe('La fecha ya pasó');
+  });
+
+  it('el héroe: la silueta, el nombre y qué es con lo que lleva; cada uno vuelve a su pregunta', () => {
+    const nueva = div(papelNuevaMeta({ ...base, categoria: 'Viajes', elegida: true, objetivo: 2_800_000 }, '2026-12-03').hero);
+    expect(nueva.querySelector('.meta-papel__jar svg')).not.toBeNull();
+    expect(nueva.querySelector('.meta-papel__hero-n').dataset.preguntasIr).toBe('nombre');
+    expect(nueva.querySelector('.meta-papel__hero-s').textContent).toBe('Viajes · empieza en $0');
+    expect(nueva.querySelector('.meta-papel__hero-s').dataset.preguntasIr).toBe('categoria');
+    const lleva = div(papelNuevaMeta({ ...base, elegida: true, objetivo: 2_800_000, montoActual: 700_000 }, '2026-12-03').hero);
+    expect(lleva.querySelector('.meta-papel__hero-s').textContent).toBe('Lleva $700.000');
+  });
+
+  it('la libreta abre el formulario en la pregunta de cada renglón', () => {
+    S.cuentas = [{ id: 'c2', nombre: 'Nequi' }];
+    const d = div(htmlDetalleMeta(metaBase({ categoria: 'Viajes', fechaLimite: isoEnDias(30), guardadoEn: { cuentaId: 'c2', bolsillo: '' } })));
+    expect([...d.querySelectorAll('.papel__filas [data-paso]')].map(b => b.dataset.paso)).toEqual(['objetivo', 'fecha', 'Dónde lo guardas', 'categoria']);
+    const falta = div(htmlDetalleMeta(metaBase({ categoria: undefined, fechaLimite: null })));
+    expect([...falta.querySelectorAll('.papel__agregar [data-paso]')].map(b => b.dataset.paso)).toEqual(['fecha', 'Dónde lo guardas', 'categoria']);
   });
 });
