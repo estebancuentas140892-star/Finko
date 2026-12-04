@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-04. Última tarea cerrada: ORI.1d, los puentes de Gastos en el teléfono (ADR 215).
+> Revisado: 2026-12-04. Última tarea cerrada: ORI.1e, las pantallas de consulta en el teléfono (ADR 215).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 6757/6757 (2026-12-04, ORI.1d) |
-| Tests E2E | 760/760 (2 saltadas) (2026-12-04, ORI.1d, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 6759/6759 (2026-12-04, ORI.1e) |
+| Tests E2E | 778/778 (2 saltadas) (2026-12-04, ORI.1e, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15; la primera corrida en frío da 91) |
 | Cobertura lógica | 99,6 % líneas |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**ORI.1e - las pantallas de consulta, 2026-12-04**
+Más, Movimientos, Calendario y Análisis dicen de dónde se llenan; el Calendario vacío es una semana ([ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md)). SW v907.
 
 **ORI.1d - los puentes de Gastos, 2026-12-04**
 Fijos lleva a Deudas, Deudas a Me deben, el fijo a la deuda y la persona al préstamo; Límites dice con qué se mide. "Por pagar" sale del teléfono ([ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md)). SW v906.
@@ -35,16 +38,13 @@ Sin banner: Mis cuentas con los cuatro tipos en tejas de 2 x 2 y Me deben con un
 Fondo, Reservas, Metas e Inversión sin banner: Tino, una frase, la acción y un puente; la acción se ve al 115 % ([ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md)). SW v904.
 
 **ORI.1a - el (?) y "¿Para qué sirve?", 2026-12-04**
-En el teléfono cada encabezado lleva un (?) que abre la hoja del lugar, con datos o sin ellos ([ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md)). SW v903.
-
-**AHO.3 - el compromiso del fondo en Inicio, 2026-12-04**
-El compromiso que falta avisa en Esta semana y, el día del cierre, en Atención hoy con "Aportar" ([ADR 214](DECISIONS/214-compromiso-del-fondo-en-inicio.md)). SW v902.
+Cada encabezado del teléfono lleva un (?) con la hoja del lugar ([ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md)). SW v903.
 
 ---
 
 ## 3. Qué sigue
 
-- **Orientación del teléfono** ([ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md), ORI.1): ORI.1a a 1d cerradas; siguen 1e a 1g ([`board/transversal.md`](board/transversal.md)).
+- **Orientación del teléfono** ([ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md), ORI.1): ORI.1a a 1e cerradas; siguen 1f y 1g ([`board/transversal.md`](board/transversal.md)).
 - **Ahorro, Calendario y Análisis, Mis cuentas y Me deben** ([ADR 212](DECISIONS/212-ahorro-del-lienzo.md) a [214](DECISIONS/214-compromiso-del-fondo-en-inicio.md), [211](DECISIONS/211-calendario-y-analisis-en-el-telefono.md), [210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md)): lienzos aplicados enteros. Falta el Redmi al 115 %.
 - **Cada dato en su sitio** ([ADR 202](DECISIONS/202-cada-dato-en-su-sitio.md), [203](DECISIONS/203-lo-esencial-en-la-fila-el-resto-en-la-factura.md)): SIT.1 y SIT.2 aplicadas enteras; Movimientos ya usa la fila de Día a día en el teléfono ([ADR 204](DECISIONS/204-movimientos-con-la-fila-de-dia-a-dia.md)).
 - **Movimientos, Gastos y teléfonos** ([ADR 200](DECISIONS/200-movimientos-buscar-y-filtrar.md), [199](DECISIONS/199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md), [198](DECISIONS/198-gastos-accesibles.md)): lienzos aplicados. Falta TalkBack, `text-scale` en el Redmi al 115 % y la isla de un iPhone instalado.

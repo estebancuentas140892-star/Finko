@@ -258,11 +258,11 @@ describe('Tus gastos en el teléfono (ADR 176 D3, D5 y D7)', () => {
     expect(document.querySelector('.ana-frase').textContent).toBe('Mercado suma $300.000: más de la mitad de tu día.');
   });
 
-  it('un día sin gastos: Tino tranquilo y registrar con la fecha de ese día', () => {
+  it('un día sin gastos: Tino pensando (ORI.1e) y registrar con la fecha de ese día', () => {
     S.gastos = [g('g1', '2020-01-01', 1000)];
     cambiarPeriodoAnalisis('dia');
     renderAnalisis();
-    expect(document.querySelector('.ana-vacio .tino-sol').dataset.pose).toBe('tranquilo');
+    expect(document.querySelector('.ana-vacio .tino-sol').dataset.pose).toBe('pensando');
     expect(document.querySelector('.ana-vacio__titulo').textContent).toBe('Hoy todavía no registras gastos');
     expect(document.querySelector('[data-action="nuevo-gasto"][data-fecha]').dataset.fecha).toBe(hoy());
     expect(document.querySelector('.hero-analisis')).toBeNull();

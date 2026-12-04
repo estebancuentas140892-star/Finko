@@ -537,3 +537,145 @@ test.describe('escritorio no cambia en los formularios (ORI.1d)', () => {
     await expect(page.locator('#modal-compromiso .deuda-puente')).toBeHidden();
   });
 });
+
+// ── ORI.1e: lo que se llena solo dice de dónde se llena ───────────
+
+const abrirMas = async (page) => {
+  await despejar(page);
+  await page.locator('.nav-item[data-modal="modal-mas"]').click();
+  await expect(page.locator('#modal-mas[data-open]')).toHaveCount(1);
+};
+
+test.describe('las pantallas de consulta en el teléfono (ORI.1e, ADR 215 D1 y D6)', () => {
+  test.use({ viewport: { width: 393, height: 873 } });
+
+  test('Más sin datos: cada grupo dice su regla y cada destino para qué sirve', async ({ page }) => {
+    await sembrar(page, estadoBase());
+    await page.goto('/#dash');
+    await expect(page.locator('#sec-dash.active')).toBeVisible({ timeout: 10_000 });
+    await abrirMas(page);
+    const hoja = page.locator('#modal-mas');
+    await expect(hoja.locator('#mas-label-consultar .mas-sheet__group-nota')).toHaveText('se llena solo');
+    await expect(hoja.locator('#mas-label-tu-dinero .mas-sheet__group-nota')).toHaveText('aquí anotas');
+    const linea = s => hoja.locator(`.mas-tile[data-section="${s}"] .mas-tile__estado`);
+    await expect(linea('agenda')).toHaveText('Tus pagos e ingresos con fecha');
+    await expect(linea('movimientos')).toHaveText('Todo lo que mueve tu dinero, por fecha');
+    await expect(linea('analisis')).toHaveText('Qué pasa con tu dinero y por qué');
+    await expect(linea('tesoreria')).toHaveText('Dónde está tu dinero y de dónde viene');
+    await expect(linea('personales')).toHaveText('Dinero que prestaste y te van a devolver');
+    // Nada cortado: la línea del propósito toma dos renglones si hace falta.
+    const cortadas = await hoja.locator('.mas-tile__estado--proposito').evaluateAll(els => els.filter(e => e.scrollWidth > e.clientWidth + 1).length);
+    expect(cortadas).toBe(0);
+  });
+
+  test('Más con una cuenta: Mis cuentas vuelve a decir cuánto tienes', async ({ page }) => {
+    await sembrar(page, UNA_CUENTA);
+    await page.goto('/#dash');
+    await expect(page.locator('#sec-dash.active')).toBeVisible({ timeout: 10_000 });
+    await abrirMas(page);
+    const linea = page.locator('#modal-mas .mas-tile[data-section="tesoreria"] .mas-tile__estado');
+    await expect(linea).toHaveText(/\$850\.000 en 1/);
+    await expect(linea).not.toHaveClass(/mas-tile__estado--proposito/);
+  });
+
+  test('Movimientos sin cuentas: se llena solo, registrar y el puente a Mis cuentas; con una cuenta, sin puente', async ({ page }) => {
+    await sembrar(page, estadoBase());
+    await page.goto('/#movimientos');
+    const v = page.locator('#lista-movimientos .mov-vacio--telefono');
+    await expect(v.locator('.empty-state__title')).toHaveText('Aquí queda todo lo que registras', { timeout: 10_000 });
+    await expect(v.locator('.empty-state__desc')).toHaveText('Se llena solo con tus gastos, ingresos, pagos y transferencias. Después podrás buscar cualquiera.');
+    await expect(v.locator('.tino-sol')).toHaveAttribute('data-pose', 'con-lupa');
+    await expect(v.locator('[data-action="registrar-abrir-hoja"]')).toHaveText('Registrar un movimiento');
+    await expect(v.locator('a.puente')).toHaveAttribute('href', '#tesoreria');
+    await expect(v.locator('a.puente')).toContainText('Primero agrega dónde tienes tu dinero: Más › Mis cuentas');
+    await expect(v.locator('.mov-vacio__nota')).toHaveCount(0);
+  });
+
+  test('Movimientos con una cuenta y sin registros: sin puente', async ({ page }) => {
+    await sembrar(page, UNA_CUENTA);
+    await page.goto('/#movimientos');
+    const v = page.locator('#lista-movimientos .mov-vacio--telefono');
+    await expect(v).toBeVisible({ timeout: 10_000 });
+    await expect(v.locator('.puente')).toHaveCount(0);
+  });
+
+  test('Movimientos: al cruzar 1024 px vuelve el vacío de escritorio', async ({ page }) => {
+    await sembrar(page, estadoBase());
+    await page.goto('/#movimientos');
+    await expect(page.locator('#lista-movimientos .mov-vacio--telefono')).toBeVisible({ timeout: 10_000 });
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await expect(page.locator('#lista-movimientos .empty-state__title')).toHaveText('Todavía no hay movimientos');
+    await expect(page.locator('#lista-movimientos .mov-vacio--telefono')).toHaveCount(0);
+  });
+
+  test('Calendario sin nada con fecha: dice de dónde se llena y la rejilla es la semana de hoy', async ({ page }) => {
+    await sembrar(page, UNA_CUENTA);
+    await page.goto('/#agenda');
+    const v = page.locator('#sec-agenda .cal-vacio');
+    await expect(v.locator('.cal-vacio__s')).toHaveText('Se llena solo con tus fijos, cuotas, ingresos y el plan de tus metas.', { timeout: 10_000 });
+    const semana = page.locator('#sec-agenda .cal-mes--semana');
+    await expect(semana.locator('.cal-rejilla > .cal-d')).toHaveCount(7);
+    await expect(semana.locator('.cal-d--hoy')).toHaveText(String(hoy.getDate()));
+    await expect(semana.locator('.cal-mes__nota')).toHaveText('El mes completo aparece cuando haya algo con fecha.');
+    await expect(page.locator('#sec-agenda .cal-mes__nav')).toHaveCount(0);
+    const alto = await semana.evaluate(e => e.getBoundingClientRect().height);
+    expect(alto).toBeLessThan(170);
+  });
+
+  test('Análisis sin gastos: Tino lee (interina pensando), la línea dice de dónde se arma', async ({ page }) => {
+    await sembrar(page, UNA_CUENTA);
+    await page.goto('/#analisis');
+    const v = page.locator('#sec-analisis .ana-vacio--nunca');
+    await expect(v.locator('.ana-vacio__texto')).toHaveText('Se arma solo con tus gastos. Registra el primero y vuelve en unos días.', { timeout: 10_000 });
+    await expect(v.locator('.tino-sol')).toHaveAttribute('data-pose', 'pensando');
+    await expect(v.locator('[data-lente="situacion"]')).toBeVisible();
+  });
+
+  for (const [ancho, alto, letra, pct] of [[393, 873, '18.4px', 115], [360, 740, '18.4px', 115], [320, 640, '20.8px', 130]]) {
+    test(`a ${ancho} con la letra al ${pct} %: la acción de Movimientos, Calendario y Análisis se ve sin desplazar (D6)`, async ({ page }) => {
+      await page.setViewportSize({ width: ancho, height: alto });
+      await conLetra(page, letra);
+      await sembrar(page, UNA_CUENTA);
+      for (const [hash, sel] of [['movimientos', '.mov-vacio__boton'], ['agenda', '.cal-vacio__btn'], ['analisis', '.ana-vacio--nunca .ana-vacio__boton']]) {
+        await page.goto(`/#${hash}`);
+        const boton = page.locator(`#sec-${hash} ${sel}`);
+        await expect(boton).toBeVisible({ timeout: 10_000 });
+        await despejar(page);
+        const barra = await page.locator('#sidebar').boundingBox();
+        const b = await boton.boundingBox();
+        expect(b.y + b.height, hash).toBeLessThanOrEqual(barra.y);
+      }
+    });
+  }
+});
+
+for (const tema of ['dark', 'light']) {
+  test.describe(`las pantallas de consulta vacías, tema ${tema === 'dark' ? 'oscuro' : 'claro'} (ORI.1e)`, () => {
+    test.use({ viewport: { width: 393, height: 873 }, colorScheme: tema });
+    test.beforeEach(async ({ page }) => {
+      if (tema === 'light') await page.addInitScript(() => localStorage.setItem('fk_theme', 'light'));
+    });
+
+    for (const [hash, sel] of [['movimientos', '.mov-vacio--telefono'], ['agenda', '.cal-vacio'], ['analisis', '.ana-vacio--nunca']]) {
+      test(`${hash} vacía pasa axe y 44 px`, async ({ page }) => {
+        await sembrar(page, estadoBase());
+        await page.goto(`/#${hash}`);
+        await expect(page.locator(`#sec-${hash} ${sel}`)).toBeVisible({ timeout: 10_000 });
+        await despejar(page);
+        await page.waitForTimeout(250);
+        const malos = [...(await violaciones(page)), ...(await page.evaluate(zonasChicas))];
+        expect(malos, malos.join('\n')).toEqual([]);
+      });
+    }
+
+    test('la hoja Más sin datos pasa axe y 44 px', async ({ page }) => {
+      await sembrar(page, estadoBase());
+      await page.goto('/#dash');
+      await expect(page.locator('#sec-dash.active')).toBeVisible({ timeout: 10_000 });
+      await abrirMas(page);
+      await page.waitForTimeout(250);
+      const malos = [...(await violaciones(page)), ...(await page.evaluate(zonasChicas))];
+      expect(malos, malos.join('\n')).toEqual([]);
+    });
+  });
+}

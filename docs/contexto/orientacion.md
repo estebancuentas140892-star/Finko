@@ -41,7 +41,7 @@
 ## El puente y la primera visita
 
 - **Objetivo**          : llevar al lugar correcto con una fila punteada (D3) y separar "es la primera vez" de "ya lo conoces y sigue vacío" (D4).
-- **Estado actual**     : en uso en Ahorro (ORI.1b), Me deben (ORI.1c) y Gastos (ORI.1d); siguen Movimientos y las pantallas de consulta (ORI.1e).
+- **Estado actual**     : en uso en Ahorro (ORI.1b), Me deben (ORI.1c), Gastos (ORI.1d) y Movimientos (ORI.1e).
 - **Verificado contra** : ORI.1d (2026-12-04), capturas a 393, 360 y 320 px. Antes: ORI.1a, pruebas unitarias.
 
 **Dónde vive**
@@ -65,8 +65,8 @@
 ## El vacío corto
 
 - **Objetivo**          : que el vacío de cada lugar sea Tino, una frase de propósito y la acción, sin desplazar con la letra al 115 % (D1, D6).
-- **Estado actual**     : en evolución. Fondo, Reservas, Metas e Inversión desde ORI.1b; Mis cuentas y Me deben desde ORI.1c; siguen las pantallas de consulta.
-- **Verificado contra** : ORI.1c (2026-12-04), capturas a 393, 360 y 320 px con la letra al 100, 115 y 130 %. Antes: ORI.1b.
+- **Estado actual**     : en evolución. Fondo, Reservas, Metas e Inversión desde ORI.1b; Mis cuentas y Me deben desde ORI.1c; Más, Movimientos, Calendario y Análisis desde ORI.1e.
+- **Verificado contra** : ORI.1e (2026-12-04), capturas a 393, 360 y 320 px con la letra al 115 y 130 %. Antes: ORI.1c y 1b.
 
 **Dónde vive**
 
@@ -79,8 +79,12 @@
 | Inversión | `modules/dominio/inversiones/view.js` | `_vacioTelefono()` |
 | Mis cuentas, suelto y sin botón | `modules/dominio/tesoreria/views/cuentas.js` | `_vacioTelefono()`, `_TIPOS_VACIO` (las tejas en `.vacio-cuentas`) |
 | Me deben (no es vacío corto: el vale y Tino) | `modules/dominio/personales/view.js` | `_renderEmptyState()`, `.medeben-vacio__dibujo` |
+| Movimientos (con su puente a Mis cuentas) | `modules/dominio/movimientos/view.js` | `_vacioTelefono()` (`.mov-vacio--telefono`) |
+| Calendario, la semana de hoy | `modules/dominio/agenda/telefono.js` | `_htmlVacio()`, `_htmlSemanaVacia()` (`.cal-mes--semana`) |
+| Análisis | `modules/dominio/analisis/telefono.js` | `_htmlNuncaGastos()` (pose `grafica`), `_htmlSinGastos()` |
+| Para qué sirve cada destino de Más | `modules/ui/menu-mas.js`, `index.html` | `PROPOSITO_MAS`, `sincronizarEstadosMas()`; `.mas-sheet__group-nota` |
 | Estilos | `styles/identidad.css` | `.vacio-corto*`, contenedor `vacio` |
 
-**Riesgos**: cada vista elige el vacío corto con `matchMedia` al pintar y se repinta al cruzar 1024px; llamar `htmlVacioCorto()` en escritorio anotaría la visita. Con `.vacio-corto` en la sección, `[id^="proposito-"]` se esconde bajo 1024px: una sección migrada no necesita tocar `renderBannerProposito`. Los tamaños de Tino van por consulta de contenedor en em (`vacio`): la letra grande cuenta como ancho menos. Sin `primaria` no hay botón y la acción va en `pie`; `suelto` quita la tarjeta y deja a Tino en 48 donde el vacío con tarjeta lo saca. Me deben pinta su vacío en los dos anchos y el CSS elige: no anota visita.
+**Riesgos**: cada vista elige el vacío corto con `matchMedia` al pintar y se repinta al cruzar 1024px; llamar `htmlVacioCorto()` en escritorio anotaría la visita. Con `.vacio-corto` en la sección, `[id^="proposito-"]` se esconde bajo 1024px: una sección migrada no necesita tocar `renderBannerProposito`. Los tamaños de Tino van por consulta de contenedor en em (`vacio`): la letra grande cuenta como ancho menos. Sin `primaria` no hay botón y la acción va en `pie`; `suelto` quita la tarjeta y deja a Tino en 48 donde el vacío con tarjeta lo saca. Me deben pinta su vacío en los dos anchos y el CSS elige: no anota visita. Movimientos y Análisis bajan a Tino a 64 px con el contenedor `consulta` (17em): sin eso, a 320 px con la letra al 130 % la acción queda bajo la barra. La línea de propósito de Más va en el mismo `.mas-tile__estado` que la de estado: `--proposito` le deja dos renglones; la hoja a 360 px no debe pasar de 444 px.
 
-**Cambios realizados**: 2026-12-04 ORI.1c: Mis cuentas y Me deben; 2026-12-04 ORI.1b: los cuatro vacíos de Ahorro (detalle en CHANGELOG).
+**Cambios realizados**: 2026-12-04 ORI.1e: Más, Movimientos, Calendario y Análisis; 2026-12-04 ORI.1c: Mis cuentas y Me deben; 2026-12-04 ORI.1b: los cuatro vacíos de Ahorro (detalle en CHANGELOG).

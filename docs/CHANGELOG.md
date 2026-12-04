@@ -12,6 +12,17 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(orientacion): ORI.1e, las pantallas de consulta en el teléfono · 2026-12-04
+
+[ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D1, D6 y D7. Ficha: [`contexto/orientacion.md`](contexto/orientacion.md). SW v907.
+
+- **La hoja Más sin datos**: cada destino dice para qué sirve ("Tus pagos e ingresos con fecha", "Todo lo que mueve tu dinero, por fecha", "Qué pasa con tu dinero y por qué", "Dónde está tu dinero y de dónde viene", "Dinero que prestaste y te van a devolver") y cada grupo su regla: Consultar "se llena solo", Tu dinero "aquí anotas". Con datos vuelve la línea de estado. La línea toma dos renglones antes que cortarse; la hoja mide 439 px a 360 (techo 444).
+- **Movimientos vacío** en el teléfono: "Aquí queda todo lo que registras", qué lo llena y "Registrar un movimiento" a todo el ancho; sin cuentas, el puente "Primero agrega dónde tienes tu dinero: Más › Mis cuentas". Escritorio sigue con "Todavía no hay movimientos"; la vista se repinta al cruzar 1024 px.
+- **Calendario sin nada con fecha**: "Se llena solo con tus fijos, cuotas, ingresos y el plan de tus metas." y la rejilla se pliega a la semana de hoy, sin flechas, con "El mes completo aparece cuando haya algo con fecha."
+- **Análisis**: sin gastos nunca, Tino lee una hoja de barras (pose `grafica`, interina `pensando`) y la línea dice "Se arma solo con tus gastos"; el día sin gastos cambia a Tino dormido por `pensando` de 56 px a la izquierda.
+- **Letra grande**: a 320 px con la letra al 130 %, Movimientos y Análisis dejan a Tino en 64 px (consulta de contenedor `consulta` en em) y la acción de las tres pantallas queda sobre la barra.
+- Pruebas: E2E de `orientacion` (+18: Más con y sin datos, Movimientos sin cuentas, con una y al cruzar 1024, la semana del Calendario, Análisis, la acción sobre la barra a 393, 360 y 320 con la letra al 115 y 130 %, axe y 44 px en los dos temas); se ajustan `menu-mas`, `agenda-telefono`, `analisis-lienzo`, `analisis-periodo`, `movil-mv2`, `movimientos-filtros` y `hub-ahorros`.
+
 ### feat(orientacion): ORI.1d, los puentes de Gastos en el teléfono · 2026-12-04
 
 [ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D3 y D4. Ficha: [`contexto/orientacion.md`](contexto/orientacion.md). SW v906.

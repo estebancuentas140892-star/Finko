@@ -80,7 +80,7 @@
 | Marcado del tile activo, y despliegue del sub-nivel de Ahorro en escritorio (INT.1b/AH.7a; desde DSK.10b también por ancho) | `modules/ui/shell.js` | `markActiveNav()` (selector `.nav-item, .mas-tile`), `GRUPO_AHORRO`, `_syncSubnavAhorro()` | ~85 |
 | Sincronización de TODOS los toggles de tema | `modules/ui/shell.js` | `_syncThemeButton()` (`querySelectorAll`, swap `#i-moon`/`#i-sun`) | ~58 |
 | Cierre al navegar (el botón de tema NO cierra) | `modules/ui/menu-mas.js` | `initMenuMas()` (click en `a[href]`) | ~20 |
-| Línea de estado por destino ([ADR 108](../DECISIONS/108-mas-dice-como-esta-cada-destino.md)) | `modules/ui/menu-mas.js` | `estadosMas()`, `sincronizarEstadosMas()`, `.mas-tile__estado` | |
+| Línea de estado por destino ([ADR 108](../DECISIONS/108-mas-dice-como-esta-cada-destino.md)); sin datos, para qué sirve (ORI.1e) | `modules/ui/menu-mas.js` | `estadosMas()`, `sincronizarEstadosMas()`, `PROPOSITO_MAS`, `.mas-tile__estado` | |
 | Resaltado del botón "Más" por sección | `modules/ui/shell.js` | `MAS_SECTIONS` (6 secciones; AH.7a sacó el grupo Ahorro y sumó Agenda, la ficha 01 sacó Deudas y Límites) | ~13 |
 | Franja de lentes del bloque Gastos (ficha 01) | `modules/ui/bloque-gastos.js` + `index.html` | `LENTES_BLOQUE_GASTOS`, `initBloqueGastos()`, slots `#tabs-gast`/`#tabs-compromisos`/`#tabs-presupuesto` | ~28 |
 | Barra de lentes, una receta para Gastos y Ahorro ([ADR 104](../DECISIONS/104-una-sola-barra-para-ir-de-lado.md), solo bajo 1024px) | `styles/responsive.css` (bloque MV2) | `.bloque-tabs`, `.bloque-tabs__tab`, `.bloque-tabs__badge--punto` | |

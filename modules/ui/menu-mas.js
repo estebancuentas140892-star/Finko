@@ -33,6 +33,19 @@ import { montosOcultos } from '../infra/privacidad.js';
 /** La linea de Ajustes en "Mas": que guarda, no como esta (ADR 108 D4). */
 const LINEA_AJUSTES = Object.freeze({ texto: 'Perfil, Familia, nube y datos' });
 
+/**
+ * ORI.1e (ADR 215 D1): mientras un destino no tiene linea de estado, su
+ * linea dice para que sirve, con la frase de su encabezado. Con datos vuelve
+ * a decir como esta (ADR 108).
+ */
+export const PROPOSITO_MAS = Object.freeze({
+  agenda:      'Tus pagos e ingresos con fecha',
+  movimientos: 'Todo lo que mueve tu dinero, por fecha',
+  analisis:    'Qué pasa con tu dinero y por qué',
+  tesoreria:   'Dónde está tu dinero y de dónde viene',
+  personales:  'Dinero que prestaste y te van a devolver',
+});
+
 // Mismas claves que el memo de Movimientos y el de Analisis en sus vistas.
 const _ultimosMovimientos = memoizar(
   movimientosRecientes,
@@ -123,7 +136,8 @@ export function estadosMas(state = S, hoyISO = hoy()) {
 /**
  * Escribe las lineas en la hoja. Cada fila guarda su nombre en `data-nombre`
  * la primera vez para armar el nombre accesible ("Calendario, 3 pagos esta
- * semana"). No-op si la hoja no esta en el DOM.
+ * semana"). Sin estado, la linea es su proposito (ORI.1e) y la fila se
+ * nombra con su texto. No-op si la hoja no esta en el DOM.
  *
  * @param {ReturnType<typeof estadosMas>} [estados]
  */
@@ -134,9 +148,11 @@ export function sincronizarEstadosMas(estados = estadosMas()) {
     const estado = estados[tile.dataset.section] ?? null;
     const nombre = tile.dataset.nombre
       || (tile.dataset.nombre = tile.querySelector('.mas-tile__label')?.textContent.trim() ?? '');
-    linea.textContent = estado?.texto ?? '';
-    linea.hidden = !estado;
+    const proposito = estado ? null : (PROPOSITO_MAS[tile.dataset.section] ?? null);
+    linea.textContent = estado?.texto ?? proposito ?? '';
+    linea.hidden = !estado && !proposito;
     linea.classList.toggle('mas-tile__estado--aviso', estado?.aviso === true);
+    linea.classList.toggle('mas-tile__estado--proposito', Boolean(proposito));
     if (estado) tile.setAttribute('aria-label', `${nombre}, ${estado.largo ?? estado.texto}`);
     else tile.removeAttribute('aria-label');
   });

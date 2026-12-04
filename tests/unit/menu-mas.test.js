@@ -111,10 +111,29 @@ describe('sincronizarEstadosMas()', () => {
     expect(fila('tesoreria').getAttribute('aria-label')).toBe('Mis cuentas, tienes $1.500.000 en 2 cuentas');
   });
 
-  it('sin datos la línea se oculta y la fila se nombra sola', () => {
+  it('sin datos la línea dice para qué sirve y la fila se nombra con su texto (ORI.1e)', () => {
     sincronizarEstadosMas({ tesoreria: null, personales: null });
-    expect(linea('personales').hidden).toBe(true);
+    expect(linea('personales').hidden).toBe(false);
+    expect(linea('personales').textContent).toBe('Dinero que prestaste y te van a devolver');
+    expect(linea('personales').classList.contains('mas-tile__estado--proposito')).toBe(true);
     expect(fila('personales').hasAttribute('aria-label')).toBe(false);
+    expect(linea('tesoreria').textContent).toBe('Dónde está tu dinero y de dónde viene');
+  });
+
+  it('con datos vuelve la línea de estado, sin la marca de propósito (ORI.1e)', () => {
+    sincronizarEstadosMas({ tesoreria: null, personales: null });
+    sincronizarEstadosMas({ tesoreria: { texto: '$1.500.000 en 2', largo: 'tienes $1.500.000 en 2 cuentas' }, personales: null });
+    expect(linea('tesoreria').textContent).toBe('$1.500.000 en 2');
+    expect(linea('tesoreria').classList.contains('mas-tile__estado--proposito')).toBe(false);
+  });
+
+  it('un destino sin propósito y sin datos sigue sin línea', () => {
+    document.getElementById('modal-mas').insertAdjacentHTML('beforeend', `
+      <a class="mas-tile" href="#otro" data-section="otro">
+        <span class="mas-tile__label">Otro</span><span class="mas-tile__estado" hidden></span>
+      </a>`);
+    sincronizarEstadosMas({});
+    expect(linea('otro').hidden).toBe(true);
   });
 
   it('una línea que pide atención va en ámbar', () => {

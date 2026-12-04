@@ -22,6 +22,7 @@ import { f, esc as _esc, formateadorFecha, hoy } from '../../infra/utils.js';
 import { icon, tejaCategoria } from '../../infra/icons.js';
 import { htmlRenglonCuenta } from '../../infra/cuenta-helper.js';
 import { htmlTinoSol } from '../../infra/ilustraciones.js';
+import { htmlPuente } from '../../ui/orientacion.js';
 import { SALDO_MASCARA_CUENTA } from '../../infra/render.js';
 import { memoizar } from '../../infra/memo.js';
 import { movimientosCompletos, descripcionMovimiento, sumaDeMovimientos, esRetiro } from './logic.js';
@@ -495,8 +496,13 @@ function _renderMovimientoItem(m) {
 
 // ── VACÍOS (M10, M11) ────────────────────────────────────────────
 
-/** M11: sin ningún movimiento no hay buscador ni Filtros. */
+/**
+ * M11: sin ningún movimiento no hay buscador ni Filtros. ORI.1e (ADR 215
+ * D1): en el teléfono dice que aquí no se escribe, que se llena solo, y si
+ * no hay cuentas lleva primero a Mis cuentas.
+ */
 function _renderEmptyMovimientos() {
+  if (_enTelefono()) return _vacioTelefono();
   return `
     <div class="empty-state mov-vacio">
       ${htmlTinoSol('con-lupa', { tamano: 112, clase: 'empty-state__tino' })}
@@ -504,6 +510,18 @@ function _renderEmptyMovimientos() {
       <p class="empty-state__desc">Cada gasto, ingreso, pago o transferencia que registres en Finko aparece aquí, ordenado por fecha. Luego podrás buscarlo por nombre, cuenta, categoría o monto.</p>
       <button type="button" class="btn btn-primary" data-action="registrar-abrir-hoja" data-modal="modal-registrar">Registrar un movimiento</button>
       <p class="mov-vacio__nota">El buscador y los filtros aparecen con tu primer registro.</p>
+    </div>`;
+}
+
+function _vacioTelefono() {
+  const sinCuentas = !(S.cuentas ?? []).some(c => c.activa !== false);
+  return `
+    <div class="empty-state mov-vacio mov-vacio--telefono">
+      ${htmlTinoSol('con-lupa', { tamano: 112, clase: 'empty-state__tino' })}
+      <h2 class="empty-state__title">Aquí queda todo lo que registras</h2>
+      <p class="empty-state__desc">Se llena solo con tus gastos, ingresos, pagos y transferencias. Después podrás buscar cualquiera.</p>
+      <button type="button" class="btn btn-primary mov-vacio__boton" data-action="registrar-abrir-hoja" data-modal="modal-registrar">${icon('plus')}Registrar un movimiento</button>${sinCuentas ? `
+      ${htmlPuente({ lugar: 'tesoreria', pregunta: 'Primero agrega dónde tienes tu dinero:', destino: 'Más › Mis cuentas' })}` : ''}
     </div>`;
 }
 

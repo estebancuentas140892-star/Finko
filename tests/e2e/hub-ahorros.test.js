@@ -59,9 +59,13 @@ test.describe('Ahorro en el teléfono (AH.7a, ADR 212)', () => {
     // "Gestión del dinero" cubría las 15 secciones de una app de finanzas, así
     // que no reducía nada (hallazgo H7). Lo reemplazan dos rótulos que sí
     // dejan secciones fuera.
+    // ORI.1e (ADR 215 D1): cada rótulo lleva su regla en una nota aparte.
     const grupos = await page.$$eval('#modal-mas .mas-sheet__group-label', els =>
-      els.map(e => e.textContent.trim()));
+      els.map(e => e.firstChild.textContent.trim()));
     expect(grupos).toEqual(['Consultar', 'Tu dinero']);
+    const notas = await page.$$eval('#modal-mas .mas-sheet__group-nota', els =>
+      els.map(e => e.textContent.trim()));
+    expect(notas).toEqual(['se llena solo', 'aquí anotas']);
 
     // Deudas y Límites salen de la hoja: son lentes del bloque Gastos. Ahorro
     // ya se había ido a la barra inferior (AH.7a, ADR 065 D2).

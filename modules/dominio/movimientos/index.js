@@ -234,6 +234,8 @@ export function initMovimientos() {
   window.addEventListener('resize', () => {
     if (!hojaFiltrosAbierta()) reacomodarChipsMovimientos();
   });
+  // ORI.1e: el vacío del teléfono no es el de escritorio; al cruzar 1024 px se repinta.
+  window.matchMedia?.('(max-width: 1023.98px)').addEventListener?.('change', () => programarRender(_renderTodo));
 
   registrarRender(_renderTodo);
   _vigilarBarraPegada();

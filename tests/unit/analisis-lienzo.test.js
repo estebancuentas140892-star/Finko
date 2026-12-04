@@ -170,13 +170,19 @@ describe('CYA.2a - Tus gastos del lienzo (ADR 211)', () => {
     const registrar = panel().querySelector('.ana-vacio--periodo [data-action="nuevo-gasto"]');
     expect(registrar.dataset.fecha).toBe('2026-11-29');
     expect(registrar.textContent.trim()).toBe('Registrar un gasto del 29');
+    // ORI.1e: Tino pensando y pequeño; dormir queda para "Nada que atender hoy".
+    const tino = panel().querySelector('.ana-vacio--periodo .tino-sol');
+    expect(tino.dataset.pose).toBe('pensando');
+    expect(tino.getAttribute('style')).toContain('--tino-sol:56px');
   });
 
   it('D9: sin ningún gasto, Tino y "Mientras tanto, mira tu situación de hoy"', () => {
     S.gastos = [];
     renderAnalisis();
     expect(txt('.ana-vacio--nunca .ana-vacio__titulo')).toBe('Aquí vas a entender en qué se va tu dinero');
-    expect(panel().querySelector('.ana-vacio--nunca .tino-sol').dataset.pose).toBe('tranquilo');
+    // ORI.1e (ADR 215 D7): Tino lee una hoja de barras (grafica, interina pensando).
+    expect(panel().querySelector('.ana-vacio--nunca .tino-sol').dataset.pose).toBe('pensando');
+    expect(txt('.ana-vacio--nunca .ana-vacio__texto')).toBe('Se arma solo con tus gastos. Registra el primero y vuelve en unos días.');
     expect(panel().querySelector('.ana-vacio--nunca [data-lente="situacion"]')).not.toBeNull();
     expect(panel().querySelector('.ana-periodo-fila')).toBeNull();
   });

@@ -235,7 +235,8 @@ test.describe('Sin movimientos (M11)', () => {
   test('no hay buscador ni Filtros; la salida es registrar', async ({ page }) => {
     await sembrar(page, estadoMovimientos({ gastos: [], ingresosPuntuales: [], transferencias: [], personales: [] }));
     await page.goto('/#movimientos');
-    await expect(page.locator('#lista-movimientos .empty-state__title')).toHaveText('Todavía no hay movimientos', { timeout: 15_000 });
+    // ORI.1e (ADR 215 D1): en el teléfono dice que se llena solo.
+    await expect(page.locator('#lista-movimientos .empty-state__title')).toHaveText('Aquí queda todo lo que registras', { timeout: 15_000 });
     await expect(page.locator('#movimientos-buscar')).toHaveCount(0);
     await expect(page.locator('#lista-movimientos [data-action="registrar-abrir-hoja"]')).toHaveText('Registrar un movimiento');
   });

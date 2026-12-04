@@ -483,11 +483,43 @@ function _htmlVacio() {
     <section class="cal-vacio" aria-labelledby="cal-vacio-t">
       ${htmlTinoSol('con-calendario', { tamano: 128 })}
       <h2 class="cal-vacio__t" id="cal-vacio-t">Tus pagos del mes, en un solo lugar</h2>
-      <p class="cal-vacio__s">Agrega tu arriendo, tus servicios o tus deudas. Aquí verás qué día sale cada uno y qué día entra tu ingreso.</p>
+      <p class="cal-vacio__s">Se llena solo con tus fijos, cuotas, ingresos y el plan de tus metas.</p>
       <button type="button" class="btn btn-primary cal-vacio__btn" data-action="comp-elegir-tipo-nuevo-ir" data-tipo="fijo">
         <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Agregar un pago fijo
       </button>
       <a class="cal-vacio__enlace" href="#tesoreria">Agregar tu ingreso fijo en Mis cuentas<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+    </section>`;
+}
+
+/**
+ * ORI.1e (ADR 215 D6): sin nada con fecha la rejilla se pliega a la semana de
+ * hoy (la primera, en otro mes) y dice cuándo aparece el mes completo. Sin
+ * flechas ni días que tocar: no hay nada que ver en otro mes ni en un día.
+ *
+ * @param {number} year
+ * @param {number} month 0 a 11
+ * @param {string} hoyISO
+ * @returns {string}
+ */
+function _htmlSemanaVacia(year, month, hoyISO) {
+  const { cuando, diaHoy } = tiempoDelMes(year, month, hoyISO);
+  const inicio = (new Date(year, month, 1).getDay() + 6) % 7; // lunes primero
+  const diasEnMes = new Date(year, month + 1, 0).getDate();
+  const fila = Math.floor((inicio + (cuando === 'curso' ? diaHoy : 1) - 1) / 7);
+  const celdas = [];
+  for (let i = fila * 7; i < fila * 7 + 7; i++) {
+    const d = i - inicio + 1;
+    const esHoy = cuando === 'curso' && d === diaHoy;
+    celdas.push(d >= 1 && d <= diasEnMes
+      ? `<span class="cal-d${esHoy ? ' cal-d--hoy' : ''}"><span class="cal-d__n">${d}</span></span>`
+      : '<span class="cal-d cal-d--vacio"></span>');
+  }
+  return `
+    <section class="cal-mes cal-mes--semana" aria-labelledby="cal-semana-t">
+      <h2 class="cal-mes__n" id="cal-semana-t">${_cap(_MESES[month])} ${year}</h2>
+      <div class="cal-semana" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+      <div class="cal-rejilla" aria-hidden="true">${celdas.join('')}</div>
+      <p class="cal-mes__nota">El mes completo aparece cuando haya algo con fecha.</p>
     </section>`;
 }
 
@@ -510,7 +542,7 @@ export function htmlCalendarioTelefono({ eventos, year, month, hoyISO, diaSel, v
   const { cuando, diaHoy } = tiempoDelMes(year, month, hoyISO);
   const mes = _htmlMes({ eventos, year, month, hoyISO, diaSel, vencidosPorDia, pagado });
 
-  if (sinNada) return `${_htmlVacio()}${mes}`;
+  if (sinNada) return `${_htmlVacio()}${_htmlSemanaVacia(year, month, hoyISO)}`;
   if (totalEventosDelMes(eventos) === 0) {
     // D9: un mes despejado conserva la rejilla y lo dice.
     return `${mes}

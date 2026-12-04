@@ -1613,11 +1613,11 @@ test.describe('MV2.30 - Análisis en el teléfono (ADR 134 D7)', () => {
     await elegir('semana');
     await expect(pastilla.locator('.ana-pastilla-periodo__label')).not.toHaveText('');
 
-    // El día de hoy, sin gastos si hoy no es el 1: Tino tranquilo y registrar, en su tarjeta.
+    // El día de hoy, sin gastos si hoy no es el 1: Tino pensando y registrar, en su tarjeta (ORI.1e).
     await elegir('dia');
     await expect(pastilla.locator('.ana-pastilla-periodo__label')).toHaveText('Hoy');
     if (new Date().getDate() !== 1) {
-      await expect(page.locator('.ana-vacio--periodo .tino-sol[data-pose="tranquilo"]')).toBeVisible();
+      await expect(page.locator('.ana-vacio--periodo .tino-sol[data-pose="pensando"]')).toBeVisible();
       await expect(page.locator('.ana-vacio--periodo [data-action="nuevo-gasto"]')).toHaveText(/Registrar un gasto/);
     }
 

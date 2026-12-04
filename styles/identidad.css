@@ -3294,6 +3294,15 @@ body:not(.light-theme) .cov__fill {
 
 /* D1: la hoja Más. Rótulos en frase; cada destino con su estado debajo del
    nombre y una flecha a la derecha. La teja ocupa las dos líneas. */
+/* ORI.1e (ADR 215 D1): cada grupo dice su regla a la derecha ("se llena
+   solo", "aquí anotas") y, sin datos, la línea de un destino es su
+   propósito: puede tomar dos renglones. */
+.mas-sheet__group-label { display: flex; align-items: baseline; justify-content: space-between; gap: var(--fk-space-2); }
+.mas-sheet__group-nota { font-size: var(--fk-text-xs); font-weight: var(--fk-font-regular); color: var(--fk-text-muted); }
+.mas-sheet__grid > .mas-tile .mas-tile__estado--proposito { white-space: normal; text-wrap: pretty; }
+/* Con dos renglones la hoja sigue bajo su techo de 444 px (R83): menos aire
+   entre los grupos (antes 16). */
+.mas-sheet__grid { margin-bottom: var(--fk-space-2); }
 .mas-sheet__group-label {
   font-size: var(--fk-text-sm);
   font-weight: var(--fk-font-semibold);
@@ -3308,7 +3317,7 @@ body:not(.light-theme) .cov__fill {
   column-gap: var(--fk-space-3);
   row-gap: 0;
   align-content: center;
-  padding-block: 6px; /* dos líneas sin pasar el techo de la hoja (R83) */
+  padding-block: 3px; /* dos líneas sin pasar el techo de la hoja (R83); 3 desde ORI.1e, con el propósito de cada destino */
 }
 .mas-sheet__grid > .mas-tile .mas-tile__teja,
 .mas-sheet__footer .mas-tile--full .mas-tile__teja { grid-column: 1; grid-row: 1 / span 2; align-self: center; }
@@ -11678,4 +11687,36 @@ body:not(.light-theme) .cov__fill {
   }
   .deuda-direccion--te-debe { color: var(--fk-dom-personales-text); }
   .deuda-direccion .icon { --fk-icon-size: 18px; flex: none; }
+  /* ORI.1e (ADR 215 D1 y D6): las pantallas de consulta dicen de dónde se
+     llenan. Movimientos con el botón a lo ancho y, sin cuentas, el puente a
+     Mis cuentas; Calendario con la semana de hoy y no el mes vacío; el vacío
+     de un periodo de Análisis con Tino pequeño al lado del título. */
+  .mov-vacio--telefono .mov-vacio__boton { align-self: stretch; gap: var(--fk-space-2); min-height: 52px; border-radius: var(--fk-radius-full); }
+  .mov-vacio--telefono .mov-vacio__boton .icon { width: 18px; height: 18px; }
+  .mov-vacio--telefono .puente { align-self: stretch; margin-top: var(--fk-space-2); text-align: left; }
+  .cal-mes--semana { padding: 12px 6px 8px; text-align: center; }
+  .cal-mes--semana .cal-mes__n { margin-bottom: 6px; font-size: 0.9375rem; }
+  .cal-mes--semana .cal-d { min-height: 40px; padding-bottom: 2px; }
+  .cal-mes__nota { margin: 2px 0 0; font-size: 0.75rem; line-height: 1.35; color: var(--fk-text-muted); }
+  .ana-vacio--periodo {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--fk-space-3);
+    row-gap: 2px;
+    align-items: center;
+    text-align: left;
+  }
+  .ana-vacio--periodo .ana-vacio__tino { grid-row: 1 / span 2; }
+  .ana-vacio--periodo .ana-vacio__titulo { margin: 0; font-size: 1rem; }
+  .ana-vacio--periodo .ana-vacio__texto { max-width: none; }
+  .ana-vacio--periodo .ana-vacio__boton { grid-column: 1 / -1; justify-self: stretch; margin-top: var(--fk-space-3); }
+  /* Con la letra grande en un teléfono angosto cede el dibujo, no la letra
+     (D6): Tino a 64 y menos aire arriba, para que el botón quede sobre la barra. */
+  :is(.mov-vacio--telefono, .ana-vacio--nunca) { container: consulta / inline-size; }
+  @container consulta (max-width: 17em) {
+    :is(.mov-vacio--telefono, .ana-vacio--nunca) .tino-sol { width: 64px; }
+    .ana-vacio--nunca { padding-top: var(--fk-space-2); }
+    .ana-vacio--nunca .ana-vacio__titulo { margin-top: var(--fk-space-2); }
+    .ana-vacio--nunca .ana-vacio__boton { margin-top: var(--fk-space-2); }
+  }
 }

@@ -102,6 +102,8 @@ Mientras Esteban no entregue los SVG, cada pose nueva se nombra en el código co
 - "Por pagar" sale de lo que ve el teléfono (ORI.1d), no de escritorio, donde sigue siendo el nombre de la barra. Un texto que solo ve el teléfono nombra la ruta ("Gastos › Fijos", "Gastos › Deudas"); uno que comparten los dos anchos dice "tus fijos" o "tus deudas"; uno que solo ve escritorio no cambia.
 - El puente de Deudas vacía es más alto que la calma que reemplaza: en pantallas bajas Tino cede 18 px más (sigue entre 64 y 104 de ancho) para que el puente quede sobre la barra desde 360 x 640.
 - Una pieza fija dentro de un formulario de preguntas en papel (la dirección del dinero, "¿Es al revés?") se muda a `.papel-teclado`, que esconde lo que no es la pregunta a la vista; `captura.css` las exceptúa y `identidad.css` decide cuándo se ven.
+- Lo que se llena solo dice de dónde se llena (ORI.1e). La hoja Más sin datos lleva, en cada destino, la línea de para qué sirve, y en cada grupo su regla ("se llena solo", "aquí anotas"); con datos vuelve la línea de estado. El Calendario sin nada con fecha pliega la rejilla a la semana de hoy, sin flechas: el mes completo vuelve con el primer pago o ingreso. Movimientos vacío dice qué lo llena y, sin cuentas, lleva el puente a Mis cuentas.
+- Con la letra al 130 % en 320 px, Movimientos y Análisis vacíos dejan a Tino en 64 px por consulta de contenedor en em: la acción queda sobre la barra.
 
 ## Alternativas
 

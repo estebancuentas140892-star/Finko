@@ -185,7 +185,7 @@ describe('Calendario en el teléfono (ADR 211)', () => {
     expect(ir.textContent).toContain('Jueves 10: Jorge Ospina, $200.000');
   });
 
-  it('D9: sin nada con fecha, Tino con su calendario y la rejilla sin marcas', () => {
+  it('D9: sin nada con fecha, Tino con su calendario y la semana de hoy sin marcas (ORI.1e)', () => {
     S.compromisos = [];
     S.ingresos = [];
     S.metas = [];
@@ -195,7 +195,13 @@ describe('Calendario en el teléfono (ADR 211)', () => {
     expect(vacio.querySelector('[data-action="comp-elegir-tipo-nuevo-ir"]').dataset.tipo).toBe('fijo');
     expect(vacio.querySelector('a[href="#tesoreria"]').textContent).toContain('Agregar tu ingreso fijo en Mis cuentas');
     expect(panel().querySelector('.cal-banda')).toBeNull();
-    expect(panel().querySelector('.cal-mes__s').textContent).toBe('Sin pagos ni ingresos');
+    // ORI.1e (ADR 215 D1 y D6): dice de dónde se llena y la rejilla se pliega a una semana.
+    expect(vacio.querySelector('.cal-vacio__s').textContent).toBe('Se llena solo con tus fijos, cuotas, ingresos y el plan de tus metas.');
+    const semana = panel().querySelector('.cal-mes--semana');
+    expect(semana.querySelectorAll('.cal-rejilla > .cal-d')).toHaveLength(7);
+    expect(semana.querySelector('.cal-mes__nota').textContent).toBe('El mes completo aparece cuando haya algo con fecha.');
+    expect(semana.querySelector('[data-action]')).toBeNull();
+    expect(panel().querySelector('.cal-mes__s')).toBeNull();
     expect(panel().querySelector('.cal-m')).toBeNull();
   });
 
