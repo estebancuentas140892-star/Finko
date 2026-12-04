@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-03. Última tarea cerrada: AHO.1b, Metas y Metas vacía del lienzo (ADR 212).
+> Revisado: 2026-12-03. Última tarea cerrada: AHO.1c, la libreta de una meta (ADR 212).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 6694/6694 (2026-12-03, AHO.1b) |
-| Tests E2E | 717/717 (2 saltadas) (2026-12-03, AHO.1a, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 6698/6698 (2026-12-03, AHO.1c) |
+| Tests E2E | 717/717 (2 saltadas) (2026-12-03, AHO.1c, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15; la primera corrida en frío da 91) |
 | Cobertura lógica | 99,6 % líneas |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**AHO.1c - la libreta de una meta, 2026-12-03**
+La ficha de una meta en papel con renglones que se tocan y sus aportes con saldo; la lograda con Tino y el sello ([ADR 212](DECISIONS/212-ahorro-del-lienzo.md) D5 y D6). SW v896.
 
 **AHO.1b - Metas y Metas vacía del lienzo, 2026-12-03**
 La siguiente meta en grande con su plan, las demás en fila con silueta, "Ponle fecha", "Lograda el" y el vacío con Tino ([ADR 212](DECISIONS/212-ahorro-del-lienzo.md) D3 y D4). SW v895.
@@ -37,14 +40,11 @@ La salud en una escala por tramos, los factores en la tarjeta y tienes y debes e
 **CYA.2b - el detalle de una categoría del lienzo, 2026-12-03**
 "En qué se va" con teja y barra, el promedio que dice de qué meses sale y los gastos más grandes con su día y su cuenta ([ADR 211](DECISIONS/211-calendario-y-analisis-en-el-telefono.md) D15). SW v892.
 
-**CYA.2a - Tus gastos del lienzo en el teléfono, 2026-12-03**
-El periodo en una fila con su hoja, el total en el bosque con gráficas que se consultan, "Otras N" en su sitio, el primer mes y los vacíos ([ADR 211](DECISIONS/211-calendario-y-analisis-en-el-telefono.md) D10 a D14). SW v891.
-
 ---
 
 ## 3. Qué sigue
 
-- **Ahorro del lienzo** ([ADR 212](DECISIONS/212-ahorro-del-lienzo.md), AHO.1): AHO.1a y 1b cerradas; siguen AHO.1c a 1g ([`board/ahorro.md`](board/ahorro.md)).
+- **Ahorro del lienzo** ([ADR 212](DECISIONS/212-ahorro-del-lienzo.md), AHO.1): AHO.1a a 1c cerradas; siguen AHO.1d a 1g ([`board/ahorro.md`](board/ahorro.md)).
 - **Calendario y Análisis en el teléfono** ([ADR 211](DECISIONS/211-calendario-y-analisis-en-el-telefono.md)): aplicado entero. Falta el Redmi al 115 %.
 - **Mis cuentas y Me deben en papel** ([ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md)): aplicada entera. Falta el Redmi al 115 %.
 - **Cada dato en su sitio** ([ADR 202](DECISIONS/202-cada-dato-en-su-sitio.md), [203](DECISIONS/203-lo-esencial-en-la-fila-el-resto-en-la-factura.md)): SIT.1 y SIT.2 aplicadas enteras; Movimientos ya usa la fila de Día a día en el teléfono ([ADR 204](DECISIONS/204-movimientos-con-la-fila-de-dia-a-dia.md)).

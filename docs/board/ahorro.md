@@ -8,18 +8,11 @@
 
 ### Ahorro (dominio `ahorro`)
 
-> **Iniciativa AHO.1 - Ahorro del lienzo** ([ADR 212](../DECISIONS/212-ahorro-del-lienzo.md), aceptada 2026-12-03, pedido directo con el lienzo "Finko · Ahorro"). AHO.1a cerrada (D1 y D2: la cabecera, el riel de cinco y Todo); AHO.1b cerrada (D3 y D4: Metas y Metas vacía). Siguen, en orden: AHO.1c a 1g. Historia en [`contexto/ahorro.md`](../contexto/ahorro.md) y el CHANGELOG.
-
-#### AHO.1c - La libreta y la meta lograda
-- Prioridad  : alta
-- Estado     : siguiente
-- Área       : design
-- Objetivo   : ADR 212 D5 y D6: la ficha de una meta en papel con renglones que se tocan y sus aportes con saldo; la lograda con Tino y el sello
-- Archivos   : `modules/dominio/metas/detalle.js`, `styles/identidad.css`
+> **Iniciativa AHO.1 - Ahorro del lienzo** ([ADR 212](../DECISIONS/212-ahorro-del-lienzo.md), aceptada 2026-12-03, pedido directo con el lienzo "Finko · Ahorro"). AHO.1a cerrada (D1 y D2: la cabecera, el riel de cinco y Todo); AHO.1b cerrada (D3 y D4: Metas y Metas vacía); AHO.1c cerrada (D5 y D6: la libreta y la lograda). Siguen, en orden: AHO.1d a 1g. Historia en [`contexto/ahorro.md`](../contexto/ahorro.md) y el CHANGELOG.
 
 #### AHO.1d - Nueva meta en papel y teclado
 - Prioridad  : alta
-- Estado     : en espera de AHO.1c
+- Estado     : siguiente
 - Objetivo   : ADR 212 D7, sobre el motor de `ui/preguntas.js`
 
 #### AHO.1e - Aportar a una meta en papel

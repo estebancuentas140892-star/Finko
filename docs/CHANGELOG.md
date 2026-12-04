@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(metas): AHO.1c, la libreta de una meta y la meta lograda · 2026-12-03
+
+[ADR 212](DECISIONS/212-ahorro-del-lienzo.md) D5 y D6. Ficha: [`contexto/metas.md`](contexto/metas.md). SW v896.
+
+- **La libreta**: el papel con lomo morado y sello "META"; la silueta de 96 con "Reuniste" y el porcentaje; renglones que se tocan para cambiarlos (Necesitas, Para el, Guardado en, Es para) y el plan, que no; lo que falta en "Agrega si quieres".
+- **Tus aportes**: la perforación y cada aporte con su día, de dónde salió ("Distribuir, desde Bancolombia") y el saldo que dejó; al final "Antes", lo que ya tenías al empezar a anotar.
+- **La lograda**: Tino "Lograste tu meta", la silueta llena en verde, el sello "LOGRADA" con su fecha y "Necesitabas" en verde; sin "Aportar".
+- Pruebas: `metas.test.js` (la libreta, "Agrega si quieres", los aportes con saldo, la lograda, el ojo y `libretaMeta`), `movil-mv2`, `smoke` y `guardado-en`.
+
 ### feat(metas): AHO.1b, Metas y Metas vacía del lienzo · 2026-12-03
 
 [ADR 212](DECISIONS/212-ahorro-del-lienzo.md) D3 y D4. Ficha: [`contexto/metas.md`](contexto/metas.md). SW v895.

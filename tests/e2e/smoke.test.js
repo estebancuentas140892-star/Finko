@@ -5973,7 +5973,7 @@ test.describe('Metas - la lista gana cabeza y orden (ADR 082)', () => {
     expect(alto).toBeLessThan(90);
 
     await fila.locator('.list-item__detalle').click();
-    await page.locator('#modal-detalle-fila [data-target-action="editar-meta"]').click();
+    await page.locator('#modal-detalle-fila [data-target-action="editar-meta"]').first().click();
     await page.waitForSelector('#modal-meta[data-open]');
     await expect(page.locator('#modal-meta-body form #meta-nombre')).toHaveValue('Moto');
   });

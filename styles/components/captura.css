@@ -4880,3 +4880,117 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
 .papel-teclado .pago-monto > :is(label[for="pago-monto"], #pago-monto, .pago-monto__nota) { display: none; }
 .papel-teclado .pago-monto[data-pregunta-on]:has(.kp-oculto) > #pago-monto { display: block; }
 .form-papel .pago-cuenta > .cuenta-sel > .label { display: none; }
+
+/* ════════════════════════════════════════════════════════════
+   AHO.1c (ADR 212 D5 y D6): la libreta de una meta. El papel de la ficha
+   (MCD.1g) con lomo morado en vez del borde rasgado; la silueta de 96 con
+   lo reunido; los renglones que se tocan; la perforación y los aportes con
+   su saldo. La lograda: Tino, la silueta en verde y el sello.
+   ════════════════════════════════════════════════════════════ */
+.form-papel[data-papel-color="morado"] { --fk-papel-ahora: var(--fk-papel-morado); --fk-papel-ahora-bg: var(--fk-papel-morado-bg); }
+.libreta { border-radius: 5px 5px 8px 8px; }
+.libreta > .papel__hoja {
+  padding: 14px 18px 16px;
+  border-radius: 0 0 8px 8px;
+  -webkit-mask: none;
+  mask: none;
+}
+.libreta__lomo { position: relative; height: 18px; border-radius: 5px 5px 0 0; background: var(--fk-papel-morado); }
+.libreta__lomo::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  left: 12px;
+  border-top: 2px dashed rgba(255, 255, 255, 0.5); /* sin token: la costura del lienzo */
+}
+.libreta .papel__hoja { position: relative; }
+.libreta__hero { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; }
+.libreta__sil { display: grid; flex: none; place-items: center; width: 96px; height: 96px; color: var(--fk-papel-morado); }
+.libreta__sil svg { width: 96px; height: 96px; }
+.libreta__sil .icon { --fk-icon-size: 64px; }
+.libreta--lograda .libreta__sil { color: var(--fk-factura-acento); }
+.libreta__hero-tx { flex: 1 1 10em; min-width: 0; }
+.libreta__hero-tx > p { margin: 0; }
+.libreta__eyb {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: var(--fk-font-bold);
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fk-factura-tinta-2);
+}
+.libreta__hero-tx > .libreta__cifra {
+  margin-top: 4px;
+  font-family: var(--fk-font-display);
+  font-size: min(2.0625rem, 12.5cqi); /* diez dígitos caben a 320 con la letra grande (D11) */
+  font-weight: var(--fk-font-extrabold);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--fk-factura-tinta);
+  font-variant-numeric: tabular-nums;
+}
+.libreta__hero-tx > .libreta__lee { margin-top: 4px; font-size: 0.875rem; color: var(--fk-factura-tinta-2); }
+.libreta__lee b { color: var(--fk-factura-tinta); }
+.libreta__sellito {
+  position: absolute;
+  top: 4px;
+  right: 12px;
+  padding: 6px 10px 5px;
+  border: 3px double var(--fk-factura-acento);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--fk-papel) 86%, transparent);
+  color: var(--fk-factura-acento);
+  font-family: var(--fk-font-display);
+  font-size: 0.9375rem;
+  font-weight: var(--fk-font-extrabold);
+  line-height: 1.1;
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-transform: uppercase;
+  rotate: -9deg;
+}
+.libreta__sellito small { display: block; font-family: var(--fk-font-sans); font-size: 0.75rem; font-weight: var(--fk-font-bold); line-height: 1.2; letter-spacing: 0.04em; }
+.libreta .papel__fila { min-height: 56px; }
+.libreta__ren--ok :is(.papel__v-fila, .papel__ico) { color: var(--fk-factura-acento); }
+.libreta .papel__fila--alerta .papel__sub { color: var(--fk-papel-rojo); }
+/* La perforación: una fila de agujeros a todo el ancho del papel. */
+.libreta__perfora {
+  height: 10px;
+  margin: 16px -18px;
+  background: radial-gradient(circle, var(--fk-bg-elevated) 3.2px, transparent 3.8px) 4px 0 / 14px 10px repeat-x;
+}
+.libreta__aportes { display: flex; flex-direction: column; margin: 6px 0 0; padding: 0; list-style: none; }
+.libreta__fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--fk-papel-linea);
+}
+.libreta__dia {
+  flex: none;
+  min-width: 44px;
+  padding: 5px;
+  border-radius: 10px;
+  background: rgba(24, 78, 64, 0.06); /* sin token: la casilla del lienzo */
+  text-align: center;
+}
+.libreta__dia b { display: block; font-family: var(--fk-font-display); font-size: 1.0625rem; font-weight: var(--fk-font-extrabold); line-height: 1; }
+.libreta__dia small { display: block; margin-top: 2px; font-size: 0.75rem; font-weight: var(--fk-font-bold); line-height: 1.2; letter-spacing: 0.06em; color: var(--fk-factura-tinta-2); }
+.libreta__fila--antes .libreta__dia { border: 1.5px dashed var(--fk-papel-trazo); background: transparent; }
+.libreta__de { flex: 1 1 110px; min-width: 0; }
+.libreta__de b { font-family: var(--fk-font-display); font-size: 0.96875rem; font-weight: var(--fk-font-bold); font-variant-numeric: tabular-nums; }
+.libreta__de small { display: block; font-size: 0.78125rem; color: var(--fk-factura-tinta-2); overflow-wrap: break-word; }
+.libreta__saldo { margin-left: auto; padding-left: 10px; border-left: 1px solid rgba(24, 78, 64, 0.18); /* sin token: la del lienzo */ text-align: right; }
+.libreta__saldo b { display: block; font-family: var(--fk-font-display); font-size: 0.9375rem; font-weight: var(--fk-font-bold); font-variant-numeric: tabular-nums; }
+.libreta__saldo small { display: block; font-size: 0.75rem; color: var(--fk-factura-tinta-2); }
+.libreta__nada { margin: 6px 0 0; font-size: 0.875rem; color: var(--fk-factura-tinta-2); }
+.libreta__pista { margin: 0; font-size: 0.8125rem; text-align: center; color: var(--fk-text-secondary); }
+.libreta__logro { display: flex; align-items: center; gap: 14px; }
+.libreta__logro > div { min-width: 0; }
+.libreta__logro-t { margin: 0; font-family: var(--fk-font-display); font-size: 1.125rem; font-weight: var(--fk-font-extrabold); line-height: 1.25; color: var(--fk-text-primary); }
+.libreta__logro-s { margin: 2px 0 0; font-size: 0.875rem; color: var(--fk-text-secondary); }

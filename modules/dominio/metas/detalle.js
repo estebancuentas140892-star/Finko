@@ -24,10 +24,14 @@ import { iconoCategoria } from '../../infra/icons.js';
 import { siluetaMeta } from '../../infra/svg.js';
 import { diasHastaFecha } from '../../infra/bolsas.js';
 import { SALDO_MASCARA_CUENTA } from '../../infra/render.js';
-import { CATEGORIA_META_ICONO, CATEGORIA_META_SILUETA } from '../../core/constants.js';
+import { CATEGORIA_META_ICONO, CATEGORIA_META_SILUETA, SUBCATEGORIAS_META } from '../../core/constants.js';
+import { hijoPorId } from '../../infra/taxonomia.js';
+import { htmlTinoSol } from '../../infra/ilustraciones.js';
+import { htmlFacturaSello } from '../../ui/factura.js';
+import { htmlFilaPapel, fechaPapel } from '../../ui/papel.js';
 import { calcularProgreso, calcularAhorroPorPeriodo, frecuenciaPrincipalIngresos, fechaMetaAlcanzada } from './logic.js';
 import { montosOcultos } from '../../infra/privacidad.js';
-import { lugarGuardado } from '../../infra/guardado-en.js';
+import { cuentaDeGuardado } from '../../infra/guardado-en.js';
 
 const _icono = (id) => `<svg class="icon" aria-hidden="true"><use href="#${id}"/></svg>`;
 const _DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
@@ -235,70 +239,205 @@ export function htmlSiguienteMeta(meta, frecuencia, oculto, hoyISO = hoy()) {
     </article>`;
 }
 
+/** "Miércoles 30 de diciembre", con el año solo si no es este; nunca "Hoy". */
+const _fechaLarga = (iso, hoyISO) => fechaPapel(iso, `${String(hoyISO).slice(0, 4)}-00-00`);
+const _MES_CORTO = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
+
 /**
- * HTML de la hoja de una meta. El título lleva el id que nombra a la hoja
- * (`#modal-detalle-fila`, `aria-labelledby`).
+ * Los aportes de la libreta (AHO.1c, ADR 212 D5): del más nuevo al más viejo,
+ * cada uno con el saldo que dejó, y al final "Antes", lo que la meta ya tenía
+ * cuando empezó a anotar aportes (lo anterior a la v50, o lo que se puso al
+ * crearla). Puro: recibe la meta y los nombres de las cuentas.
  *
  * @param {import('../../core/state.js').Meta} meta
+ * @param {Map<string, string>} [cuentas] id → nombre.
+ * @returns {{ filas: { fecha: string, monto: number, desde: string|null, distribucion: boolean, saldo: number }[], antes: number }}
+ */
+export function libretaMeta(meta, cuentas = new Map()) {
+  const aportes = (Array.isArray(meta?.aportes) ? meta.aportes : [])
+    .filter(a => a && /^\d{4}-\d{2}-\d{2}/.test(String(a.fecha ?? '')) && Number(a.monto) > 0)
+    .map((a, i) => ({ a, i }))
+    .sort((x, y) => (String(y.a.fecha).slice(0, 10).localeCompare(String(x.a.fecha).slice(0, 10))) || (y.i - x.i))
+    .map(({ a }) => a);
+  let saldo = Math.max(0, Number(meta?.montoActual) || 0);
+  const filas = aportes.map((a) => {
+    const fila = {
+      fecha: String(a.fecha).slice(0, 10),
+      monto: Number(a.monto),
+      desde: a.cuentaId ? (cuentas.get(a.cuentaId) ?? null) : null,
+      distribucion: a.origen === 'distribucion',
+      saldo,
+    };
+    saldo -= Number(a.monto);
+    return fila;
+  });
+  return { filas, antes: Math.max(0, saldo) };
+}
+
+/** Un renglón de la libreta que se toca: abre el editar de la meta. */
+function _renglonMeta(id, contenido, etiqueta, clase = '') {
+  return `<button type="button" class="papel__l papel__fila${clase}" data-dom="metas"
+                data-action="registrar-abrir" data-target-action="editar-meta" data-id="${id}"
+                aria-label="${_esc(etiqueta)}">${contenido}</button>`;
+}
+
+/**
+ * La ficha de una meta es su libreta (AHO.1c, ADR 212 D5 y D6). El papel con
+ * lomo morado y el sello "META": la silueta de 96 con lo reunido y el
+ * porcentaje; los renglones que se tocan para cambiarlos (Necesitas, Para el,
+ * Guardado en, Es para) y el plan, que no se toca; la perforación y "Tus
+ * aportes", cada uno con su día, de dónde salió y el saldo que dejó, y al
+ * final "Antes". Abajo, "Toca un renglón para cambiarlo." y "Aportar". La
+ * lograda: Tino arriba, la silueta llena en verde, el sello "LOGRADA" con su
+ * fecha y "Necesitabas" en verde; sin plan ni "Aportar". Antes (ADR 133 D5),
+ * una tabla con "Editar la meta" y "Eliminar esta meta".
+ *
+ * El título lleva el id que nombra a la hoja (`#modal-detalle-fila`).
+ *
+ * @param {import('../../core/state.js').Meta} meta
+ * @param {string} [hoyISO=hoy()]
  * @returns {string}
  */
-export function htmlDetalleMeta(meta) {
+export function htmlDetalleMeta(meta, hoyISO = hoy()) {
   const oculto = montosOcultos('metas');
   const m      = (n) => (oculto ? SALDO_MASCARA_CUENTA : f(n));
   const id     = _esc(meta.id);
-  const nombre = _esc(meta.nombre ?? 'Meta');
+  const nombre = String(meta.nombre ?? 'Meta');
   const { porcentaje, faltante, completada } = calcularProgreso(meta);
   const cumplida  = meta.completada === true || completada;
   const acumulado = Number(meta.montoActual) || 0;
+  const objetivo  = Number(meta.montoObjetivo) || 0;
   const ahorro    = cumplida ? null : calcularAhorroPorPeriodo(meta, frecuenciaPrincipalIngresos(S.ingresos));
-  const dias      = diasHastaFecha(meta.fechaLimite, hoy());
+  const corte     = (c) => `<div class="papel__corte papel__corte--${c}" aria-hidden="true"></div>`;
+  const cuentas   = new Map((S.cuentas ?? []).map(c => [c.id, c.nombre]));
+  const lograda   = cumplida ? fechaMetaAlcanzada(meta) : null;
 
-  const sub = ['Meta', meta.categoria && meta.categoria !== 'Otra' ? _esc(meta.categoria) : ''].filter(Boolean).join(' · ');
-  const fecha = !meta.fechaLimite
-    ? 'Sin fecha'
-    : dias === null || dias < 0 ? fechaLegible(meta.fechaLimite)
-      : dias === 0 ? `${fechaLegible(meta.fechaLimite)} · hoy`
-        : `${fechaLegible(meta.fechaLimite)} · en ${dias} ${dias === 1 ? 'día' : 'días'}`;
-  // AH.9 (ADR 174 D3): "Guardado en Nequi, bolsillo Viaje".
-  const lugar = lugarGuardado(meta.guardadoEn, S.cuentas);
-  const datos = [...(cumplida
-    ? [['Fecha de la meta', fecha], ['Reuniste', m(acumulado)]]
-    : [
-      ['Fecha de la meta', fecha],
-      ['Para llegar', ahorro
-        ? (ahorro.numPeriodos === 1 ? `1 aporte de ${m(ahorro.montoPorPeriodo)}` : `${ahorro.numPeriodos} aportes de ${m(ahorro.montoPorPeriodo)}, uno ${_esc(ahorro.etiqueta)}`)
-        : 'Ponle fecha y Finko calcula cuánto guardar'],
-      ['Te faltan', m(faltante)],
-    ]), ...(lugar ? [['Guardado en', _esc(lugar)]] : [])].map(([k, v]) => `
-      <div class="detalle-gasto__dato"><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  // Lo reunido, con la silueta.
+  const lectura = cumplida
+    ? (lograda ? _esc(_fechaLarga(lograda, hoyISO)) : 'Lograste tu meta')
+    : `<b>${porcentaje}%</b> de tu meta`;
+  const cabeza = `
+          <div class="libreta__hero">
+            <span class="libreta__sil" aria-hidden="true">${figuraMeta(meta, cumplida ? 100 : porcentaje, 'lib')}</span>
+            <div class="libreta__hero-tx">
+              <p class="libreta__eyb">Reuniste</p>
+              <p class="libreta__cifra">${_esc(m(acumulado))}</p>
+              <p class="libreta__lee">${lectura}</p>
+            </div>
+          </div>${cumplida && lograda ? `
+          <div class="libreta__sellito" aria-hidden="true">Lograda<small>${Number(lograda.slice(8, 10))} ${_MES_CORTO[Number(lograda.slice(5, 7)) - 1]} ${lograda.slice(0, 4)}</small></div>` : ''}`;
 
-  const boton = (accion, etiqueta, clase) => `
-        <button type="button" class="${clase} detalle-fila__accion" data-dom="metas"
-                data-action="registrar-abrir" data-target-action="${accion}" data-id="${id}">${etiqueta}</button>`;
-  const aportar = cumplida ? '' : boton('abonar-meta',
-    `${_icono('i-plus')}${ahorro && !oculto ? `Aportar ${f(ahorro.montoPorPeriodo)}` : 'Aportar'}`, 'btn-dominio btn-dominio--bloque');
+  // Los renglones.
+  const renglones = [];
+  const agrega = [];
+  renglones.push(_renglonMeta(id, htmlFilaPapel({ icono: 'i-metas', rotulo: cumplida ? 'Necesitabas' : 'Necesitas', valor: m(objetivo), chev: true }),
+    `${cumplida ? 'Necesitabas' : 'Necesitas'} ${oculto ? 'un monto oculto' : f(objetivo)}. Cambiar`, cumplida ? ' libreta__ren--ok' : ''));
+  if (!cumplida) {
+    const fecha = _fechaLarga(meta.fechaLimite ?? '', hoyISO);
+    if (fecha) {
+      const cuando = cuandoMeta(diasHastaFecha(meta.fechaLimite, hoyISO));
+      renglones.push(_renglonMeta(id, htmlFilaPapel({ icono: 'i-agenda', rotulo: 'Para el', valor: fecha, sub: cuando, chev: true }),
+        `Para el ${fecha}${cuando ? `, ${cuando.toLowerCase()}` : ''}. Cambiar`, cuando === 'La fecha ya pasó' ? ' papel__fila--alerta' : ''));
+      if (ahorro) {
+        const valor = ahorro.numPeriodos === 1 ? `1 aporte de ${m(ahorro.montoPorPeriodo)}` : `${ahorro.numPeriodos} aportes de ${m(ahorro.montoPorPeriodo)}`;
+        const sub = `${ahorro.numPeriodos === 1 ? 'Para' : `Uno ${ahorro.etiqueta} para`} llegar a tiempo · te faltan ${m(faltante)}`;
+        renglones.push(`<div class="papel__l papel__fila papel__fila--quieta">${htmlFilaPapel({ icono: 'i-refresh', rotulo: 'Tu plan', valor, sub })}</div>`);
+      } else {
+        renglones.push(`<div class="papel__l papel__fila papel__fila--quieta">${htmlFilaPapel({ icono: 'i-refresh', rotulo: 'Te faltan', valor: m(faltante) })}</div>`);
+      }
+    } else {
+      agrega.push('Para cuándo');
+    }
+  }
+  const cuenta = cuentaDeGuardado(meta.guardadoEn, S.cuentas);
+  if (cuenta) {
+    const bolsillo = meta.guardadoEn?.bolsillo ? `Bolsillo ${meta.guardadoEn.bolsillo}` : '';
+    renglones.push(_renglonMeta(id, htmlFilaPapel({ icono: 'i-cuentas', rotulo: 'Guardado en', valor: cuenta.nombre, sub: bolsillo, chev: true }),
+      `Guardado en ${cuenta.nombre}${bolsillo ? `, ${bolsillo.toLowerCase()}` : ''}. Cambiar`));
+  } else if (!cumplida) {
+    agrega.push('Dónde lo guardas');
+  }
+  if (meta.categoria) {
+    const sub = hijoPorId(SUBCATEGORIAS_META, meta.subcategoriaId)?.nombre ?? '';
+    renglones.push(_renglonMeta(id, `<span class="papel__ico" aria-hidden="true">${iconoMeta(meta, 'icon')}</span>`
+      + '<span class="papel__barra" aria-hidden="true"></span>'
+      + `<span class="papel__txt"><span class="papel__k-chico">Es para</span><span class="papel__v-fila">${_esc(meta.categoria)}</span>${sub ? `<span class="papel__sub">${_esc(sub)}</span>` : ''}</span>`
+      + '<svg class="icon papel__chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>',
+    `Es para ${meta.categoria}${sub ? `, ${sub}` : ''}. Cambiar`));
+  } else if (!cumplida) {
+    agrega.push('Qué es');
+  }
+  const agregaHtml = agrega.length === 0 ? '' : `
+          ${corte('puntos')}
+          <p class="papel__agrega">Agrega si quieres</p>
+          <div class="papel__agregar">${agrega.map(r => _renglonMeta(id,
+            `<span class="papel__mas-ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="papel__mas-t">${_esc(r)}</span>`,
+            `Agregar: ${r}`, '').replace('papel__l papel__fila', 'papel__mas')).join('')}
+          </div>`;
+
+  // Los aportes, con su saldo.
+  const { filas, antes } = libretaMeta(meta, cuentas);
+  const anio = hoyISO.slice(0, 4);
+  const filasHtml = filas.map((a) => {
+    const desde = a.desde ? `desde ${a.desde}` : 'sin cuenta';
+    const mes = `${_MES_CORTO[Number(a.fecha.slice(5, 7)) - 1]}${a.fecha.slice(0, 4) === anio ? '' : ` ${a.fecha.slice(2, 4)}`}`;
+    return `
+            <li class="libreta__fila">
+              <span class="libreta__dia"><b>${Number(a.fecha.slice(8, 10))}</b><small>${mes}</small></span>
+              <span class="libreta__de"><b>+${_esc(m(a.monto))}</b><small>${_esc(a.distribucion ? `Distribuir, ${desde}` : desde)}</small></span>
+              <span class="libreta__saldo"><b>${_esc(m(a.saldo))}</b><small>saldo</small></span>
+            </li>`;
+  }).join('') + (antes > 0 ? `
+            <li class="libreta__fila libreta__fila--antes">
+              <span class="libreta__dia"><b>·</b><small>ANTES</small></span>
+              <span class="libreta__de"><b>${_esc(m(antes))}</b><small>Lo que ya tenías al empezar a anotar</small></span>
+              <span class="libreta__saldo"><b>${_esc(m(antes))}</b><small>saldo</small></span>
+            </li>` : '');
+  const aportes = filasHtml
+    ? `<ol class="libreta__aportes" role="list">${filasHtml}
+          </ol>`
+    : '<p class="libreta__nada">Todavía no le has aportado.</p>';
+
+  const aportar = cumplida ? '' : `
+        <div class="ficha-papel__acciones">
+          <button type="button" class="btn btn-primary" data-dom="metas" data-action="registrar-abrir" data-target-action="abonar-meta" data-id="${id}">${_icono('i-plus')}${ahorro && !oculto ? `Aportar ${f(ahorro.montoPorPeriodo)}` : 'Aportar'}</button>
+        </div>`;
+
+  const logro = cumplida ? `
+    <div class="libreta__logro">
+      ${htmlTinoSol('meta-cumplida', { tamano: 84 })}
+      <div>
+        <p class="libreta__logro-t">Lograste tu meta</p>
+        <p class="libreta__logro-s">Reuniste todo el dinero que te propusiste.</p>
+      </div>
+    </div>` : '';
 
   return `
-    <div class="detalle-fila__cabeza">
-      <div class="detalle-fila__icono meta-linea__teja" aria-hidden="true">${iconoMeta(meta, 'icon')}</div>
-      <div class="detalle-fila__textos">
-        <h2 class="detalle-fila__titulo" id="detalle-fila-titulo">${nombre}</h2>
-        <p class="detalle-fila__sub">${sub}</p>
+    <div class="ficha-fijo__cab ficha-deuda__cab" data-meta-id="${id}">
+      <div class="ficha-fijo__cab-txt">
+        <h2 class="detalle-fila__titulo ficha-fijo__titulo" id="detalle-fila-titulo">${_esc(nombre)}</h2>
       </div>
-    </div>
-    <div class="detalle-meta__cifra">
-      <span class="detalle-meta__silueta" aria-hidden="true">${figuraMeta(meta, cumplida ? 100 : porcentaje, 'hoja')}</span>
-      <div>
-        <p class="detalle-fila__monto">${m(acumulado)}</p>
-        <p class="detalle-meta__de">${cumplida ? 'Meta cumplida' : `de ${m(Number(meta.montoObjetivo) || 0)} · <strong>${porcentaje}%</strong>`}</p>
+      <button type="button" class="btn btn-icon btn-ghost ficha-fijo__papelera" data-dom="metas" data-action="registrar-abrir" data-target-action="eliminar-meta" data-id="${id}" aria-label="Eliminar esta meta">${_icono('i-trash')}</button>
+    </div>${logro}
+    <div class="form-papel ficha-papel" data-papel-color="morado">
+      <div class="papel-zona">
+        <div class="papel libreta${cumplida ? ' libreta--lograda' : ''}" aria-label="${_esc(`La meta ${nombre}`)}">
+          <div class="libreta__lomo" aria-hidden="true"></div>
+          <div class="papel__hoja">
+          ${htmlFacturaSello(cumplida ? '' : 'Meta')}
+          ${corte('puntos')}${cabeza}
+          ${corte('guiones')}
+          <div class="papel__filas">${renglones.join('')}
+          </div>${agregaHtml}
+          <div class="libreta__perfora" aria-hidden="true"></div>
+          <p class="libreta__eyb">Tus aportes</p>
+          ${aportes}
+          </div>
+        </div>
       </div>
-    </div>
-    <span class="meta-linea__barra detalle-meta__barra" aria-hidden="true"><span style="width:${cumplida ? 100 : porcentaje}%"></span></span>
-    <dl class="detalle-gasto__datos">${datos}
-    </dl>
-    <div class="detalle-fila__acciones detalle-compromiso__acciones">${aportar}${boton('editar-meta', `${_icono('i-edit')}Editar la meta`, 'btn btn-secondary')}
-    </div>
-    <div class="detalle-fila__peligro">${boton('eliminar-meta', `${_icono('i-trash')}Eliminar esta meta`, 'btn btn-ghost detalle-fila__accion--peligro')}
-      <p class="detalle-gasto__al-borrar">Te pediremos confirmar.</p>
+      <div class="papel-ranura" aria-hidden="true"></div>
+      <div class="papel-teclado ficha-papel__bandeja">
+        <p class="libreta__pista">Toca un renglón para cambiarlo.</p>${aportar}
+      </div>
     </div>`;
 }

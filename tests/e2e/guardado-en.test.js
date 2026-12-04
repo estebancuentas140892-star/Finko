@@ -44,8 +44,9 @@ test.describe('¿Dónde lo guardas? (AH.9, ADR 174)', () => {
     await page.goto('/#metas');
     await page.locator('#lista-metas [data-id="m1"] .list-item__detalle').first().click({ timeout: 10_000 });
     const ficha = page.locator('#modal-detalle-fila[data-open]');
-    await expect(ficha.locator('.detalle-gasto__datos')).toContainText('Guardado en');
-    await expect(ficha.locator('.detalle-gasto__datos')).toContainText('Nequi, bolsillo Viaje');
+    // AHO.1c (ADR 212 D5): en la libreta, el renglón "Guardado en".
+    await expect(ficha.locator('.libreta')).toContainText('Guardado en');
+    await expect(ficha.locator('.libreta')).toContainText('NequiBolsillo Viaje');
     await ficha.locator('[data-target-action="abonar-meta"]').click();
     await expect(page.locator('#modal-abono-meta[data-open] input[name="cuentaId"][value="c2"]')).toBeChecked();
   });

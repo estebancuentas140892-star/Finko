@@ -15,7 +15,7 @@ import {
   generarPlanAportes,
 } from '../../modules/dominio/metas/logic.js';
 import { renderFormAbonoMeta, renderFormMeta, renderListaMetas } from '../../modules/dominio/metas/view.js';
-import { planMeta, htmlDetalleMeta, cuandoMeta, htmlSiguienteMeta } from '../../modules/dominio/metas/detalle.js';
+import { planMeta, htmlDetalleMeta, cuandoMeta, htmlSiguienteMeta, libretaMeta } from '../../modules/dominio/metas/detalle.js';
 import { CATEGORIAS_META_USUARIO } from '../../modules/core/constants.js';
 import { SILUETAS } from '../../modules/infra/svg.js';
 import { S } from '../../modules/core/state.js';
@@ -1670,34 +1670,88 @@ describe('cuandoMeta() y htmlSiguienteMeta() (AHO.1b, ADR 212 D3)', () => {
   });
 });
 
-describe('htmlDetalleMeta() (ADR 133 D5)', () => {
-  beforeEach(() => { S.config = {}; S.ingresos = []; });
-
-  it('dice lo reunido con su porcentaje, la fecha, el plan y lo que falta', () => {
-    const div = document.createElement('div');
-    div.innerHTML = htmlDetalleMeta(metaBase({ nombre: 'Viaje', categoria: 'Viajes', montoActual: 2_610_000, montoObjetivo: 4_500_000, fechaLimite: isoEnDias(32) }));
-    expect(div.querySelector('.detalle-fila__titulo').id).toBe('detalle-fila-titulo');
-    expect(div.querySelector('.detalle-fila__sub').textContent).toBe('Meta · Viajes');
-    expect(div.querySelector('.detalle-fila__monto').textContent).toBe('$2.610.000');
-    expect(div.querySelector('.detalle-meta__de').textContent).toBe('de $4.500.000 · 58%');
-    const datos = [...div.querySelectorAll('.detalle-gasto__dato dt')].map(e => e.textContent);
-    expect(datos).toEqual(['Fecha de la meta', 'Para llegar', 'Te faltan']);
-    expect(div.textContent).toContain('en 32 días');
+describe('htmlDetalleMeta(): la libreta de una meta (AHO.1c, ADR 212 D5 y D6)', () => {
+  beforeEach(() => {
+    S.config = {};
+    S.ingresos = [];
+    S.cuentas = [{ id: 'c1', nombre: 'Bancolombia' }, { id: 'c2', nombre: 'Nequi' }];
   });
 
-  it('las acciones cierran la hoja antes de abrir la suya; eliminar va aparte', () => {
+  it('lo reunido con la silueta, los renglones que se tocan y el plan, que no', () => {
+    const div = document.createElement('div');
+    div.innerHTML = htmlDetalleMeta(metaBase({ nombre: 'Viaje', categoria: 'Viajes', subcategoriaId: 'viajes-vuelo', montoActual: 2_610_000, montoObjetivo: 4_500_000, fechaLimite: isoEnDias(32), guardadoEn: { cuentaId: 'c2', bolsillo: 'Viaje' } }));
+    expect(div.querySelector('.detalle-fila__titulo').id).toBe('detalle-fila-titulo');
+    expect(div.querySelector('.factura__tipo').textContent).toBe('Meta');
+    expect(div.querySelector('.libreta__cifra').textContent).toBe('$2.610.000');
+    expect(div.querySelector('.libreta__lee').textContent).toBe('58% de tu meta');
+    expect(div.querySelector('.libreta__sil svg')).not.toBeNull();
+    const rotulos = [...div.querySelectorAll('.papel__filas .papel__k-chico')].map(e => e.textContent);
+    expect(rotulos).toEqual(['Necesitas', 'Para el', 'Tu plan', 'Guardado en', 'Es para']);
+    const tocan = [...div.querySelectorAll('.papel__filas button.papel__fila')].map(b => b.dataset.targetAction);
+    expect(tocan).toEqual(['editar-meta', 'editar-meta', 'editar-meta', 'editar-meta']);
+    expect(div.querySelector('.papel__filas .papel__fila--quieta').textContent).toContain('Tu plan');
+    expect(div.textContent).toContain('En 32 días');
+    expect(div.textContent).toContain('Bolsillo Viaje');
+    expect(div.textContent).toContain('Vuelos o tiquetes');
+    expect(div.querySelector('.papel__agregar')).toBeNull();
+    expect(div.querySelector('.libreta__pista').textContent).toBe('Toca un renglón para cambiarlo.');
+  });
+
+  it('lo que falta se ofrece en "Agrega si quieres"', () => {
+    const div = document.createElement('div');
+    div.innerHTML = htmlDetalleMeta(metaBase({ categoria: undefined }));
+    const agrega = [...div.querySelectorAll('.papel__agregar .papel__mas-t')].map(e => e.textContent);
+    expect(agrega).toEqual(['Para cuándo', 'Dónde lo guardas', 'Qué es']);
+    expect(div.querySelector('.papel__agregar button').dataset.targetAction).toBe('editar-meta');
+  });
+
+  it('los aportes, del más nuevo al más viejo, con su saldo y "Antes"', () => {
+    const div = document.createElement('div');
+    div.innerHTML = htmlDetalleMeta(metaBase({ montoActual: 2_010_000, montoObjetivo: 2_500_000, aportes: [
+      { id: 'a1', fecha: '2026-11-15', monto: 245_000, cuentaId: 'c1', origen: 'distribucion' },
+      { id: 'a2', fecha: '2026-12-01', monto: 245_000, cuentaId: 'c2' },
+    ] }), '2026-12-03');
+    const filas = [...div.querySelectorAll('.libreta__fila')];
+    expect(filas.map(f => f.querySelector('.libreta__dia').textContent)).toEqual(['1DIC', '15NOV', '·ANTES']);
+    expect(filas[0].querySelector('.libreta__de').textContent).toBe('+$245.000desde Nequi');
+    expect(filas[1].querySelector('.libreta__de small').textContent).toBe('Distribuir, desde Bancolombia');
+    expect(filas.map(f => f.querySelector('.libreta__saldo b').textContent)).toEqual(['$2.010.000', '$1.765.000', '$1.520.000']);
+  });
+
+  it('el botón aporta y la papelera elimina, por la hoja', () => {
     const div = document.createElement('div');
     div.innerHTML = htmlDetalleMeta(metaBase());
-    const destinos = [...div.querySelectorAll('button[data-action="registrar-abrir"]')].map(b => b.dataset.targetAction);
-    expect(destinos).toEqual(['abonar-meta', 'editar-meta', 'eliminar-meta']);
-    expect(div.querySelector('.detalle-fila__peligro').textContent).toContain('Eliminar esta meta');
+    expect(div.querySelector('.ficha-fijo__papelera').dataset.targetAction).toBe('eliminar-meta');
+    expect(div.querySelector('.ficha-papel__acciones .btn-primary').dataset.targetAction).toBe('abonar-meta');
   });
 
-  it('una meta cumplida no ofrece aportar', () => {
+  it('la lograda: Tino, el sello con su fecha, "Necesitabas" y sin Aportar', () => {
     const div = document.createElement('div');
-    div.innerHTML = htmlDetalleMeta(metaBase({ montoActual: 5_000_000, completada: true }));
-    const destinos = [...div.querySelectorAll('button[data-action="registrar-abrir"]')].map(b => b.dataset.targetAction);
-    expect(destinos).toEqual(['editar-meta', 'eliminar-meta']);
-    expect(div.querySelector('.detalle-meta__de').textContent).toBe('Meta cumplida');
+    div.innerHTML = htmlDetalleMeta(metaBase({ montoActual: 1_200_000, montoObjetivo: 1_200_000, completada: true, categoria: 'Celular',
+      aportes: [{ id: 'a3', fecha: '2026-11-30', monto: 400_000, cuentaId: 'c1' }] }), '2026-12-03');
+    expect(div.querySelector('.libreta__logro-t').textContent).toBe('Lograste tu meta');
+    expect(div.querySelector('.tino-sol')).not.toBeNull();
+    expect(div.querySelector('.libreta--lograda')).not.toBeNull();
+    expect(div.querySelector('.libreta__sellito').textContent).toBe('Lograda30 NOV 2026');
+    expect(div.querySelector('.libreta__lee').textContent).toBe('Lunes 30 de noviembre');
+    expect(div.querySelector('.papel__k-chico').textContent).toBe('Necesitabas');
+    expect(div.querySelector('[data-target-action="abonar-meta"]')).toBeNull();
+    expect(div.querySelector('.papel__agregar')).toBeNull();
+  });
+
+  it('con el saldo oculto ninguna cifra en pesos queda a la vista (R20)', () => {
+    S.config = { ocultarSaldo: true };
+    const div = document.createElement('div');
+    div.innerHTML = htmlDetalleMeta(metaBase({ fechaLimite: isoEnDias(60), aportes: [{ id: 'a1', fecha: '2026-11-15', monto: 245_000, cuentaId: 'c1' }] }));
+    expect(div.textContent).not.toMatch(/\$\d/);
+  });
+});
+
+describe('libretaMeta() (AHO.1c)', () => {
+  it('sin aportes, todo es "Antes"; los aportes sin fecha o en cero no cuentan', () => {
+    expect(libretaMeta(metaBase({ montoActual: 500_000 }))).toEqual({ filas: [], antes: 500_000 });
+    const r = libretaMeta(metaBase({ montoActual: 300_000, aportes: [{ id: 'x', fecha: '', monto: 5 }, { id: 'y', fecha: '2026-10-01', monto: 0 }, { id: 'z', fecha: '2026-10-02', monto: 300_000, cuentaId: null }] }));
+    expect(r.antes).toBe(0);
+    expect(r.filas).toEqual([{ fecha: '2026-10-02', monto: 300_000, desde: null, distribucion: false, saldo: 300_000 }]);
   });
 });
