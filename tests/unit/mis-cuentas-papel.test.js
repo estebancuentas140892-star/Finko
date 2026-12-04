@@ -95,18 +95,35 @@ describe('MCD.1a: la lista de cuentas (ADR 210 D1, D2, D13)', () => {
     expect(document.querySelector('.cuenta-card__tipo').textContent).toBe('Ahorros · exenta del 4x1000');
   });
 
-  it('sin cuentas: "Agrega tu primera cuenta" con los cuatro tipos y el vacío de escritorio', () => {
+  it('sin cuentas, en escritorio: el vacío de siempre y nada del teléfono (ORI.1c)', () => {
     renderListaCuentas();
-    const vacio = document.querySelector('.cuentas-vacio');
-    expect(vacio.querySelector('.cuentas-vacio__t').textContent).toBe('Agrega tu primera cuenta');
-    expect(vacio.querySelector('.cuentas-vacio__s').textContent).toBe('Empieza por la que más usas, como la de tu sueldo.');
-    const tipos = [...vacio.querySelectorAll('[data-action="cuenta-agregar-tipo"]')].map(b => b.dataset.tipo);
-    expect(tipos).toEqual(['efectivo', 'ahorros', 'corriente', 'tarjeta']);
-    expect(vacio.querySelector('[data-tipo="efectivo"] .agregar-cuenta__nota-tipo').textContent).toBe('Solo te preguntamos cuánto tienes');
-    expect(vacio.querySelector('[data-tipo="tarjeta"] .agregar-cuenta__nota-tipo').textContent).toBe('También aparece en Deudas');
-    // Los rótulos de grupo no chocan con los de la hoja "Agregar".
-    expect(vacio.querySelector('#cuentas-vacio-tuyo')).not.toBeNull();
+    expect(document.querySelector('.cuentas-vacio')).toBeNull();
     expect(document.querySelector('#lista-tesoreria > .empty-state')).not.toBeNull();
+  });
+
+  it('sin cuentas, en el teléfono: "Empieza por dónde tienes tu dinero" y los cuatro tipos en tejas con su etiqueta (ORI.1c, ADR 215 D1)', () => {
+    const real = window.matchMedia;
+    window.matchMedia = () => ({ matches: true, addEventListener() {} });
+    try {
+      renderListaCuentas();
+    } finally {
+      window.matchMedia = real;
+    }
+    const vacio = document.querySelector('.cuentas-vacio > .vacio-corto');
+    expect(vacio.classList.contains('vacio-corto--suelto')).toBe(true);
+    expect(vacio.querySelector('.vacio-corto__titulo').textContent).toBe('Empieza por dónde tienes tu dinero');
+    // Sin botón: las tejas son la acción.
+    expect(vacio.querySelector('.vacio-corto__acciones')).toBeNull();
+    const tipos = [...vacio.querySelectorAll('.vacio-cuentas [data-action="cuenta-agregar-tipo"]')];
+    expect(tipos.map(b => b.dataset.tipo)).toEqual(['efectivo', 'ahorros', 'corriente', 'tarjeta']);
+    expect(tipos.map(b => b.querySelector('.vacio-cuentas__grupo').textContent)).toEqual(['Tuyo', 'Tuyo', 'Tuyo', 'Prestado']);
+    expect(vacio.querySelector('[data-tipo="efectivo"] .vacio-cuentas__sub').textContent).toBe('Lo que llevas encima');
+    expect(vacio.querySelector('[data-tipo="tarjeta"] .vacio-cuentas__sub').textContent).toBe('Dinero prestado: también aparece en Deudas');
+    // El nombre corto, para cuando la letra grande no deja ancho.
+    expect(vacio.querySelector('[data-tipo="ahorros"] .vacio-cuentas__largo').textContent).toBe('Cuenta de ahorros');
+    expect(vacio.querySelector('[data-tipo="ahorros"] .vacio-cuentas__corto').textContent).toBe('Ahorros');
+    expect(vacio.querySelector('[data-tipo="efectivo"] .vacio-cuentas__corto')).toBeNull();
+    expect(document.querySelector('#lista-tesoreria > .empty-state')).toBeNull();
   });
 });
 

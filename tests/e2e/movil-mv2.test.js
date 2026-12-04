@@ -513,16 +513,16 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect(page.locator('#sec-movimientos .section__ojo')).toHaveAttribute('aria-pressed', 'true');
   });
 
-  test('un vacío, un mensaje: el propósito es su título y queda un solo botón (ADR 107 D5)', async ({ page }) => {
+  test('un vacío, un mensaje: un título y queda un solo botón (ADR 107 D5; ORI.1c, ADR 215 D1)', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: CUENTAS }));
     await page.goto('/#personales');
     const sec = page.locator('#sec-personales');
-    await expect(sec.locator('.banner-proposito__titulo')).toHaveText(
-      '¿Le prestaste dinero a alguien y ya no recuerdas cuánto ni a quién?', { timeout: 10_000 });
-    // MCD.1f (ADR 210 D9): bajo el banner, "Nadie te debe dinero" con un
-    // solo "Registrar un préstamo" y el puente a Deudas.
+    // MCD.1f (ADR 210 D9): "Nadie te debe dinero" con un solo "Registrar un
+    // préstamo" y el puente a Deudas. ORI.1c: la pregunta del banner sale en
+    // el teléfono; su texto queda en la hoja "¿Para qué sirve?".
+    await expect(sec.locator('.medeben-vacio__t')).toHaveText('Nadie te debe dinero', { timeout: 10_000 });
+    await expect(sec.locator('.banner-proposito')).toBeHidden();
     await expect(sec.locator('.empty-state__title')).toBeHidden();
-    await expect(sec.locator('.medeben-vacio__t')).toHaveText('Nadie te debe dinero');
     await expect(sec.locator('[data-action="nuevo-personal"]:visible')).toHaveCount(1);
     await expect(sec.locator('.medeben-vacio [data-action="nuevo-personal"]')).toHaveText('Registrar un préstamo');
     await expect(sec.locator('.medeben-vacio .medeben-puente')).toBeVisible();

@@ -377,24 +377,26 @@ function _botonVacio({ texto, accion = '', href = '', icono = 'plus', dom = '' }
  * @param {{
  *   lugar: string, pose: string, titulo: string, linea?: string,
  *   lineaFija?: boolean,
- *   primaria: { texto: string, accion?: string, href?: string, icono?: string },
+ *   primaria?: { texto: string, accion?: string, href?: string, icono?: string } | null,
  *   secundaria?: { texto: string, accion?: string, href?: string, icono?: string } | null,
- *   extra?: string, pie?: string, puentes?: string[], state?: typeof S,
+ *   extra?: string, pie?: string, puentes?: string[], suelto?: boolean,
+ *   state?: typeof S,
  * }} p - `extra` va dentro de la tarjeta, bajo el título; `pie`, bajo la
  *   acción; `lineaFija` deja la línea también al volver (cuando es la razón
- *   del botón).
+ *   del botón). Sin `primaria` no hay botón: la acción va en `pie` (los
+ *   tipos de Mis cuentas, ORI.1c); `suelto` quita la tarjeta.
  * @returns {string}
  */
 export function htmlVacioCorto({
-  lugar, pose, titulo, linea = '', lineaFija = false, primaria, secundaria = null,
-  extra = '', pie = '', puentes = [], state = S,
+  lugar, pose, titulo, linea = '', lineaFija = false, primaria = null, secundaria = null,
+  extra = '', pie = '', puentes = [], suelto = false, state = S,
 }) {
   const primera = esPrimeraVisita(lugar, state);
   const id = `vacio-${esc(lugar)}-titulo`;
   const verLinea = linea && (primera || lineaFija);
   const dom = LUGARES[lugar]?.dom ? ` data-dom="${LUGARES[lugar].dom}"` : '';
   return `
-    <section class="vacio-corto" data-lugar="${esc(lugar)}"${dom} data-visita="${primera ? 'primera' : 'vuelta'}" aria-labelledby="${id}">
+    <section class="vacio-corto${suelto ? ' vacio-corto--suelto' : ''}" data-lugar="${esc(lugar)}"${dom} data-visita="${primera ? 'primera' : 'vuelta'}" aria-labelledby="${id}">
       <div class="vacio-corto__tarjeta">
         <div class="vacio-corto__cab">
           ${htmlTinoSol(pose, { tamano: primera ? 104 : 56, clase: 'vacio-corto__tino' })}
@@ -403,11 +405,11 @@ export function htmlVacioCorto({
             <p class="vacio-corto__linea">${esc(linea)}</p>` : ''}
           </div>
         </div>${extra}
-      </div>
+      </div>${primaria ? `
       <div class="vacio-corto__acciones">
         ${_botonVacio(primaria, 'btn btn-primary vacio-corto__primaria')}${secundaria ? `
         ${_botonVacio(secundaria, 'btn-dominio vacio-corto__secundaria')}` : ''}
-      </div>${pie}${puentes.join('')}${primera ? `
+      </div>` : ''}${pie}${puentes.join('')}${primera ? `
       ${htmlVerParaQue(lugar)}` : ''}
     </section>`;
 }

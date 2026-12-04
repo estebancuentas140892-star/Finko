@@ -141,6 +141,7 @@ export const POSE_TINO_INTERINA = Object.freeze({
   paraguas:          'explica',    // GAS.13h: Límites la primera vez (lo entrega Esteban)
   frascos:           'explica',    // ORI.1b (ADR 215 D7): Reservas, semillas en frascos
   catalejo:          'anima',      // ORI.1b (ADR 215 D7): Metas, la meta a lo lejos
+  cuenta:            'explica',    // ORI.1c (ADR 215 D7): Mis cuentas, cuenta granos de café
 });
 
 /**

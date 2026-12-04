@@ -17,6 +17,7 @@ import { resolverMarca, tejaMarca } from '../../../infra/marcas.js';
 import { SALDO_MASCARA, SALDO_MASCARA_CUENTA } from '../../../infra/render.js';
 import { htmlCifraPapel, htmlFilaPapel } from '../../../ui/papel.js';
 import { htmlFacturaSello } from '../../../ui/factura.js';
+import { htmlVacioCorto } from '../../../ui/orientacion.js';
 import { BANCOS_CO, TIPOS_LLAVE, MAX_LLAVES_CUENTA, ICONOS_CATEGORIA_PERSONALIZADA } from '../../../core/constants.js';
 import { renderIconoPicker } from '../../../infra/icon-picker.js';
 import {
@@ -169,7 +170,7 @@ export function renderListaCuentas() {
   // MCD.1a (ADR 210 D1): en el teléfono la lista cierra con "+ Agregar
   // cuenta"; en escritorio no se ve (el primario vive en la barra de arriba).
   el.innerHTML = cuentas.length === 0
-    ? _renderEmptyState()
+    ? (window.matchMedia?.('(max-width: 1023.98px)').matches === true ? _vacioTelefono() : _renderEmptyState())
     : cuentas.map(c => _renderCuentaItem(c, oculto, c === nueva)).join('') + `
     <button type="button" class="cuentas-mas" data-action="nueva-cuenta">${icon('plus')}Agregar cuenta</button>`;
 }
@@ -565,17 +566,10 @@ export function htmlFilaLlave({ tipo = 'Celular', valor = '' } = {}) {
 }
 
 /**
- * El vacío (R51). MCD.1a (ADR 210 D2): en el teléfono, "Agrega tu primera
- * cuenta" con los tipos de "Agregar" en la misma pantalla, así el primer toque
- * ya elige qué agregar; en escritorio, el vacío de siempre.
+ * El vacío de escritorio (R51). En el teléfono va `_vacioTelefono()`.
  */
 function _renderEmptyState() {
   return `
-    <div class="cuentas-vacio">
-      <h2 class="cuentas-vacio__t">Agrega tu primera cuenta</h2>
-      <p class="cuentas-vacio__s">Empieza por la que más usas, como la de tu sueldo.</p>
-      ${_htmlTiposAgregar({ prefijo: 'cuentas-vacio' })}
-    </div>
     <div class="empty-state">
       <div class="empty-state__icon">${emptyArt('cuentas')}</div>
       <p class="empty-state__title">Agrega tu primera cuenta</p>
@@ -584,6 +578,58 @@ function _renderEmptyState() {
       <p class="empty-state__tip">${icon('lightbulb')} Tip: Nequi, Daviplata y el efectivo también cuentan. Todo lo que tienes, en un solo lugar.</p>
     </div>`;
 }
+
+/** Cada tipo en el vacío del teléfono: su nombre corto y una línea. */
+const _TIPOS_VACIO = {
+  efectivo:  { corto: 'Efectivo', sub: 'Lo que llevas encima' },
+  ahorros:   { corto: 'Ahorros', sub: 'En un banco o en Nequi' },
+  corriente: { corto: 'Corriente', sub: 'Para pagos frecuentes' },
+  tarjeta:   { corto: 'Tarjeta de crédito', sub: 'Dinero prestado: también aparece en Deudas' },
+};
+
+/**
+ * Mis cuentas vacía en el teléfono (ORI.1c, ADR 215 D1; antes MCD.1a, ADR
+ * 210 D2): Tino al lado de "Empieza por dónde tienes tu dinero" y los cuatro
+ * tipos de "Agregar" en tejas de 2 x 2, cada una con su etiqueta "Tuyo" o
+ * "Prestado"; tocar una abre la hoja ya en ese tipo. Va suelto, sin tarjeta:
+ * las tejas son la acción. Con poco ancho (la letra grande) cada teja queda
+ * en su nombre corto y la línea baja a la hoja del siguiente paso.
+ *
+ * Marca Mis cuentas como vista: llamarla solo bajo 1024px.
+ */
+function _vacioTelefono() {
+  const teja = (clave) => {
+    const x = _TIPOS_AGREGAR[clave];
+    const v = _TIPOS_VACIO[clave];
+    const dibujo = clave === 'tarjeta' ? _tarjetaDibujada('')
+      : `<span class="agregar-cuenta__teja${clave === 'efectivo' ? ' agregar-cuenta__teja--efectivo' : ''}" aria-hidden="true"><svg class="icon"><use href="#${x.icono}"/></svg></span>`;
+    const titulo = v.corto === x.titulo ? x.titulo
+      : `<span class="vacio-cuentas__largo">${x.titulo}</span><span class="vacio-cuentas__corto">${v.corto}</span>`;
+    return `
+        <li>
+          <button type="button" class="vacio-cuentas__tipo" data-action="cuenta-agregar-tipo" data-tipo="${clave}">
+            ${dibujo}
+            <span class="vacio-cuentas__titulo">${titulo}</span>
+            <span class="vacio-cuentas__sub">${v.sub}</span>
+            <span class="vacio-cuentas__grupo">${x.grupo === 'prestado' ? 'Prestado' : 'Tuyo'}</span>
+          </button>
+        </li>`;
+  };
+  const tejas = `
+      <ul class="vacio-cuentas" aria-label="¿Qué quieres agregar?">${['efectivo', 'ahorros', 'corriente', 'tarjeta'].map(teja).join('')}
+      </ul>`;
+  return `
+    <div class="cuentas-vacio">${htmlVacioCorto({
+    lugar: 'tesoreria',
+    pose: 'cuenta',
+    titulo: 'Empieza por dónde tienes tu dinero',
+    linea: 'Con tus cuentas, Finko sabe cuánto tienes hoy. Empieza por la que más usas.',
+    suelto: true,
+    pie: tejas,
+  })}
+    </div>`;
+}
+
 
 // ── TARJETAS DE CRÉDITO (MC.16c, ADR 051 D6) ──────────────────────
 
@@ -1032,13 +1078,14 @@ const _TIPOS_AGREGAR = {
 /**
  * Los tipos de "¿Qué quieres agregar?" en sus dos grupos (ADR 182 D8). MCD.1a
  * (ADR 210 D3): cada uno con su nota ("Solo te preguntamos cuánto tienes",
- * "También aparece en Deudas"). Los usan la hoja "Agregar" y el vacío de la
- * sección; `subtitulos` pone la frase de cada grupo (la hoja).
+ * "También aparece en Deudas"). Los usa la hoja "Agregar"; el vacío de la
+ * sección los pone en tejas (ORI.1c). `subtitulos` pone la frase de cada
+ * grupo.
  *
  * @param {{ subtitulos?: boolean }} [opciones]
  * @returns {string}
  */
-function _htmlTiposAgregar({ subtitulos = false, prefijo = 'agregar' } = {}) {
+function _htmlTiposAgregar({ subtitulos = false } = {}) {
   const fila = (clave) => {
     const x = _TIPOS_AGREGAR[clave];
     const teja = clave === 'tarjeta' ? _tarjetaDibujada('')
@@ -1057,13 +1104,13 @@ function _htmlTiposAgregar({ subtitulos = false, prefijo = 'agregar' } = {}) {
           </li>`;
   };
   return `
-      <section class="agregar-cuenta__grupo" aria-labelledby="${prefijo}-tuyo">
-        <p class="agregar-cuenta__grupo-t" id="${prefijo}-tuyo">Dinero tuyo</p>${subtitulos ? `
+      <section class="agregar-cuenta__grupo" aria-labelledby="agregar-tuyo">
+        <p class="agregar-cuenta__grupo-t" id="agregar-tuyo">Dinero tuyo</p>${subtitulos ? `
         <p class="agregar-cuenta__grupo-s">Lo que tienes guardado o a la mano.</p>` : ''}
         <ul class="agregar-cuenta__lista">${['efectivo', 'ahorros', 'corriente'].map(fila).join('')}</ul>
       </section>
-      <section class="agregar-cuenta__grupo" aria-labelledby="${prefijo}-prestado">
-        <p class="agregar-cuenta__grupo-t" id="${prefijo}-prestado">Dinero prestado</p>${subtitulos ? `
+      <section class="agregar-cuenta__grupo" aria-labelledby="agregar-prestado">
+        <p class="agregar-cuenta__grupo-t" id="agregar-prestado">Dinero prestado</p>${subtitulos ? `
         <p class="agregar-cuenta__grupo-s">El banco te presta y tú le pagas después.</p>` : ''}
         <ul class="agregar-cuenta__lista agregar-cuenta__lista--sola">${fila('tarjeta')}</ul>
       </section>`;

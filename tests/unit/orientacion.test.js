@@ -219,6 +219,15 @@ describe('htmlVacioCorto (ORI.1b, D1 y D4)', () => {
     expect(v.lastElementChild.classList.contains('puente')).toBe(true);
   });
 
+  it('sin primaria no hay botón y la acción va en el pie; suelto quita la tarjeta (ORI.1c)', () => {
+    const v = _dom(htmlVacioCorto({
+      ...BASE, primaria: null, suelto: true, pie: '<ul class="tejas"></ul>', state: { config: {} },
+    })).firstElementChild;
+    expect(v.classList.contains('vacio-corto--suelto')).toBe(true);
+    expect(v.querySelector('.vacio-corto__acciones')).toBeNull();
+    expect(v.querySelector('.vacio-corto__tarjeta + .tejas')).not.toBeNull();
+  });
+
   it('el texto se escapa', () => {
     const html = htmlVacioCorto({ ...BASE, titulo: '<b>x</b>', state: { config: {} } });
     expect(html).not.toContain('<b>x</b>');

@@ -91,12 +91,12 @@ test.describe('MCD.1a - la vista de Mis cuentas (ADR 210 D1)', () => {
     await expect(page.locator('#modal-agregar-cuenta[data-open]')).toBeVisible();
   });
 
-  test('sin cuentas: los tipos en la pantalla, y tocar uno abre la hoja en ese tipo (D2)', async ({ page }) => {
+  test('sin cuentas: los tipos en la pantalla, y tocar uno abre la hoja en ese tipo (D2; ORI.1c, ADR 215 D1)', async ({ page }) => {
     await sembrar(page, estadoBase());
     await page.goto('/#tesoreria');
     await expect(page.locator('#sec-tesoreria.active')).toBeVisible({ timeout: 10_000 });
 
-    await expect(page.locator('.cuentas-vacio__t')).toHaveText('Agrega tu primera cuenta');
+    await expect(page.locator('.cuentas-vacio .vacio-corto__titulo')).toHaveText('Empieza por dónde tienes tu dinero');
     await expect(page.locator('#lista-tesoreria > .empty-state')).toBeHidden();
     await expect(page.locator('#sec-tesoreria > .section__header > .btn-primary')).toBeHidden();
     await expect(page.locator('#sec-tesoreria > .section__header > .section__ojo')).toBeHidden();

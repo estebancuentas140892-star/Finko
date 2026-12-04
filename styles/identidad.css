@@ -9512,32 +9512,7 @@ body:not(.light-theme) .cov__fill {
 
   /* D2: sin cuentas, el vacío con los tipos de "Agregar". */
   #lista-tesoreria > .empty-state { display: none; }
-  .cuentas-vacio { display: flex; flex-direction: column; gap: 6px; padding: var(--fk-space-2) var(--fk-space-1) 0; }
-  .cuentas-vacio__t {
-    margin: 0;
-    font-family: var(--fk-font-display);
-    font-size: 1.3125rem;
-    font-weight: var(--fk-font-extrabold);
-    line-height: 1.25;
-    color: var(--fk-text-primary);
-  }
-  .cuentas-vacio__s { margin: 0; font-size: var(--fk-text-sm); line-height: 1.45; color: var(--fk-text-secondary); }
-  .cuentas-vacio .agregar-cuenta__grupo { display: flex; flex-direction: column; gap: var(--fk-space-2); margin-top: var(--fk-space-4); }
-  .cuentas-vacio .agregar-cuenta__grupo-t {
-    margin: 0 var(--fk-space-1);
-    font-size: 0.8125rem;
-    font-weight: var(--fk-font-bold);
-    letter-spacing: 0;
-    text-transform: none;
-    color: var(--fk-text-secondary);
-  }
-  .cuentas-vacio .agregar-cuenta__lista { display: flex; flex-direction: column; gap: var(--fk-space-2); margin: 0; padding: 0; list-style: none; border: 0; background: none; overflow: visible; }
-  .cuentas-vacio .agregar-cuenta__lista > li + li { border-top: 0; }
-  .cuentas-vacio .agregar-cuenta__tipo {
-    border: 1px solid var(--fk-border-subtle);
-    border-radius: 18px;
-    background: var(--fk-bg-surface);
-  }
+  .cuentas-vacio { display: block; padding-block-start: var(--fk-space-2); }
   .agregar-cuenta__nota-tipo {
     display: inline-flex;
     align-items: center;
@@ -11583,9 +11558,10 @@ body:not(.light-theme) .cov__fill {
     .vacio-corto .vacio-corto__tino { width: 48px; }
     .vacio-corto[data-visita="vuelta"] .vacio-corto__tino { display: none; }
   }
-  /* A 320 con la letra al 130 % Tino sale: no cabe sin empujar la acción. */
+  /* A 320 con la letra al 130 % Tino sale: no cabe sin empujar la acción.
+     El vacío suelto (sin el borde de la tarjeta, ORI.1c) lo deja en 48. */
   @container vacio (max-width: 15em) {
-    .vacio-corto .vacio-corto__tino { display: none; }
+    .vacio-corto:not(.vacio-corto--suelto) .vacio-corto__tino { display: none; }
   }
 
   /* El Fondo vacío: los tres niveles en una barra de tres tramos, apagada. */
@@ -11614,4 +11590,78 @@ body:not(.light-theme) .cov__fill {
     font-size: var(--fk-text-sm);
     color: var(--fk-text-secondary);
   }
+  /* D1 (ORI.1c): Mis cuentas vacía. El vacío va suelto, sin tarjeta: los
+     cuatro tipos de "Agregar" son la acción, en tejas de 2 x 2 con su
+     etiqueta "Tuyo" o "Prestado" (antes, dos grupos en filas). Con poco
+     ancho (la letra grande) cada teja queda en su dibujo y su nombre corto. */
+  .vacio-corto--suelto .vacio-corto__tarjeta { padding: 0; border: 0; background: none; }
+  /* Sin cuentas, el total en $0 no dice nada: sale y las tejas suben. A 320
+     con la letra al 130 % la línea pasa a la hoja: las tejas son la acción. */
+  #sec-tesoreria:has(.cuentas-vacio) #tesoreria-hero { display: none; }
+  @container vacio (max-width: 15em) {
+    .vacio-corto--suelto .vacio-corto__linea { display: none; }
+  }
+  .vacio-cuentas {
+    container: vcuentas / inline-size;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--fk-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .vacio-cuentas > li { display: flex; min-width: 0; }
+  .vacio-cuentas__tipo {
+    display: grid;
+    flex: 1;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "dibujo grupo" "titulo titulo" "sub sub";
+    align-content: start;
+    gap: 2px var(--fk-space-2);
+    min-width: 0;
+    padding: var(--fk-space-3);
+    border: 1px solid var(--fk-border-subtle);
+    border-radius: 18px;
+    background: var(--fk-bg-surface);
+    color: var(--fk-text-primary);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  .vacio-cuentas__tipo > :is(.agregar-cuenta__teja, .agregar-cuenta__tarjeta-mini) { grid-area: dibujo; margin-block-end: var(--fk-space-2); }
+  .vacio-cuentas .agregar-cuenta__teja { width: 36px; height: 36px; border-radius: 11px; }
+  .vacio-cuentas .agregar-cuenta__teja .icon { --fk-icon-size: 18px; }
+  .vacio-cuentas .agregar-cuenta__tarjeta-mini { width: 44px; height: 30px; border-radius: 6px; margin-block-start: 3px; }
+  .vacio-cuentas .agregar-cuenta__tarjeta-mini .agregar-cuenta__tarjeta-chip { top: 9px; left: 6px; width: 9px; height: 7px; }
+  .vacio-cuentas .agregar-cuenta__tarjeta-mini .agregar-cuenta__tarjeta-raya { bottom: 5px; left: 6px; width: 20px; }
+  .vacio-cuentas__grupo {
+    grid-area: grupo;
+    justify-self: end;
+    font-size: var(--fk-text-xs);
+    font-weight: var(--fk-font-bold);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--fk-text-muted);
+  }
+  .vacio-cuentas__titulo { grid-area: titulo; font-size: 0.90625rem; font-weight: var(--fk-font-bold); line-height: 1.25; }
+  .vacio-cuentas__sub { grid-area: sub; font-size: var(--fk-text-xs); line-height: 1.35; color: var(--fk-text-muted); }
+  .vacio-cuentas__corto { display: none; }
+  @container vcuentas (max-width: 17em) {
+    .vacio-cuentas :is(.vacio-cuentas__largo, .vacio-cuentas__sub, .vacio-cuentas__grupo) { display: none; }
+    .vacio-cuentas__corto { display: inline; }
+  }
+
+  /* D1 (ORI.1c): Me deben vacía, un título y un dibujo. El vale del ADR 210,
+     más chico y al centro, con Tino pequeño que lo entrega; la pregunta del
+     banner sale (su texto queda en la hoja "¿Para qué sirve?"). */
+  #sec-personales:has(.medeben-vacio) #proposito-personales { display: none; }
+  .medeben-vacio { align-items: center; text-align: center; }
+  .medeben-vacio > :is(.medeben-vacio__boton, .medeben-puente) { align-self: stretch; }
+  .medeben-vacio > .medeben-puente { text-align: start; }
+  .medeben-vacio__dibujo { position: relative; width: min(13.5rem, 70%); margin: var(--fk-space-2) 0 var(--fk-space-5); }
+  .medeben-vacio__dibujo > .medeben-vacio__vale { grid-template-columns: 32px 1fr; gap: 10px 12px; margin: 0; padding: 14px 16px; }
+  .medeben-vacio__dibujo .medeben-vacio__cara { width: 32px; height: 32px; }
+  .medeben-vacio__dibujo .medeben-vacio__raya { height: 8px; }
+  .medeben-vacio__dibujo .medeben-vacio__monto { height: 20px; }
+  .medeben-vacio__tino { position: absolute; right: -24px; bottom: -20px; }
 }

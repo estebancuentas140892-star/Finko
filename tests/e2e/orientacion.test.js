@@ -259,3 +259,136 @@ test.describe('escritorio no cambia en Ahorro (ORI.1b)', () => {
     await expect(page.locator('#sec-apartados .vacio-corto')).toHaveCount(0);
   });
 });
+
+// ── ORI.1c: Mis cuentas y Me deben ────────────────────────────────
+
+for (const tema of ['dark', 'light']) {
+  test.describe(`Mis cuentas y Me deben vacías, tema ${tema === 'dark' ? 'oscuro' : 'claro'} (ORI.1c, ADR 215 D1)`, () => {
+    test.use({ viewport: { width: 393, height: 873 }, colorScheme: tema });
+    test.beforeEach(async ({ page }) => {
+      if (tema === 'light') await page.addInitScript(() => localStorage.setItem('fk_theme', 'light'));
+    });
+
+    test('Mis cuentas: sin banner, Tino al lado del título y los cuatro tipos en 2 x 2; pasa axe y 44 px', async ({ page }) => {
+      await sembrar(page, estadoBase());
+      await page.goto('/#tesoreria');
+      await expect(page.locator('#sec-tesoreria.active')).toBeVisible({ timeout: 10_000 });
+      await despejar(page);
+      const v = page.locator('#sec-tesoreria .vacio-corto');
+      await expect(v.locator('.vacio-corto__titulo')).toHaveText('Empieza por dónde tienes tu dinero');
+      await expect(v).toHaveAttribute('data-visita', 'primera');
+      await expect(page.locator('#sec-tesoreria .banner-proposito')).toBeHidden();
+      await expect(v.locator('.vacio-corto__tino')).toBeVisible();
+      const tejas = v.locator('.vacio-cuentas__tipo');
+      await expect(tejas).toHaveCount(4);
+      const cajas = await tejas.evaluateAll(els => els.map(e => {
+        const r = e.getBoundingClientRect();
+        return [Math.round(r.x), Math.round(r.y)];
+      }));
+      expect(cajas[0][1]).toBe(cajas[1][1]);
+      expect(cajas[2][1]).toBe(cajas[3][1]);
+      expect(cajas[0][0]).toBe(cajas[2][0]);
+      expect(cajas[1][0]).toBeGreaterThan(cajas[0][0]);
+      await expect(v.locator('.vacio-cuentas__grupo')).toHaveText(['Tuyo', 'Tuyo', 'Tuyo', 'Prestado']);
+      await expect(v.locator('.ver-para-que')).toBeVisible();
+      await page.waitForTimeout(250);
+      const malos = [...(await violaciones(page)), ...(await page.evaluate(zonasChicas))];
+      expect(malos, malos.join('\n')).toEqual([]);
+    });
+
+    test('Me deben: un título, el vale con Tino y el puente a Deudas; sin banner; pasa axe y 44 px', async ({ page }) => {
+      await sembrar(page, UNA_CUENTA);
+      await page.goto('/#personales');
+      await expect(page.locator('#sec-personales.active')).toBeVisible({ timeout: 10_000 });
+      await despejar(page);
+      const v = page.locator('#sec-personales .medeben-vacio');
+      await expect(v.locator('.medeben-vacio__t')).toHaveText('Nadie te debe dinero');
+      await expect(page.locator('#sec-personales .banner-proposito')).toBeHidden();
+      await expect(v.locator('.medeben-vacio__tino')).toBeVisible();
+      await expect(v.locator('.medeben-vacio__s')).toHaveText('Cuando le prestes a alguien, anótalo: verás cuánto te ha devuelto y cuánto falta.');
+      await expect(v.locator('a.medeben-puente')).toHaveAttribute('href', '#deudas');
+      await page.waitForTimeout(250);
+      const malos = [...(await violaciones(page)), ...(await page.evaluate(zonasChicas))];
+      expect(malos, malos.join('\n')).toEqual([]);
+    });
+  });
+}
+
+test.describe('Mis cuentas y Me deben en el teléfono (ORI.1c, ADR 215 D1, D4 y D6)', () => {
+  test.use({ viewport: { width: 393, height: 873 } });
+
+  test('Mis cuentas: la tarjeta abre "Agregar" en la tarjeta; al volver, sin la línea ni "Ver para qué sirve"', async ({ page }) => {
+    await sembrar(page, estadoBase());
+    await page.goto('/#tesoreria');
+    const v = page.locator('#sec-tesoreria .vacio-corto');
+    await expect(v).toHaveAttribute('data-visita', 'primera', { timeout: 10_000 });
+    await despejar(page);
+    await v.locator('[data-tipo="tarjeta"]').click();
+    const hoja = page.locator('#modal-agregar-cuenta[data-open]');
+    await expect(hoja.locator('.agregar-cuenta[data-tipo="tarjeta"]')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(hoja).toHaveCount(0);
+
+    await page.evaluate(() => { location.hash = '#personales'; });
+    await expect(page.locator('#sec-personales.active')).toBeVisible();
+    await page.evaluate(() => { location.hash = '#tesoreria'; });
+    await expect(v).toHaveAttribute('data-visita', 'vuelta');
+    await expect(v.locator('.vacio-corto__linea')).toHaveCount(0);
+    await expect(v.locator('.ver-para-que')).toHaveCount(0);
+  });
+
+  test('Mis cuentas: al cruzar 1024 px vuelve el vacío de escritorio', async ({ page }) => {
+    await sembrar(page, estadoBase());
+    await page.goto('/#tesoreria');
+    await expect(page.locator('#sec-tesoreria .vacio-corto')).toBeVisible({ timeout: 10_000 });
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await expect(page.locator('#sec-tesoreria .vacio-corto')).toHaveCount(0);
+    await expect(page.locator('#lista-tesoreria > .empty-state')).toBeVisible();
+  });
+
+  for (const [ancho, alto, letra, pct] of [[393, 873, '18.4px', 115], [360, 740, '18.4px', 115], [320, 640, '20.8px', 130]]) {
+    test(`a ${ancho} con la letra al ${pct} %: los cuatro tipos y el botón de Me deben se ven sin desplazar (D6)`, async ({ page }) => {
+      await page.setViewportSize({ width: ancho, height: alto });
+      await conLetra(page, letra);
+      await sembrar(page, estadoBase());
+      await page.goto('/#tesoreria');
+      const tarjeta = page.locator('#sec-tesoreria .vacio-cuentas__tipo[data-tipo="tarjeta"]');
+      await expect(tarjeta).toBeVisible({ timeout: 10_000 });
+      await despejar(page);
+      const barra = await page.locator('#sidebar').boundingBox();
+      const t = await tarjeta.boundingBox();
+      expect(t.y + t.height).toBeLessThanOrEqual(barra.y);
+      if (pct === 130) {
+        // Sin ancho, cada teja queda en su dibujo y su nombre corto, y Tino en 48.
+        await expect(page.locator('#sec-tesoreria [data-tipo="ahorros"] .vacio-cuentas__corto')).toBeVisible();
+        await expect(page.locator('#sec-tesoreria .vacio-cuentas__sub').first()).toBeHidden();
+        await expect(page.locator('#sec-tesoreria .vacio-cuentas__grupo').first()).toBeHidden();
+        const tino = await page.locator('#sec-tesoreria .vacio-corto__tino').boundingBox();
+        expect(tino.width).toBeLessThanOrEqual(48);
+      }
+
+      await page.goto('/#personales');
+      const boton = page.locator('#sec-personales .medeben-vacio__boton');
+      await expect(boton).toBeVisible({ timeout: 10_000 });
+      await despejar(page);
+      const b = await boton.boundingBox();
+      expect(b.y + b.height).toBeLessThanOrEqual(barra.y);
+    });
+  }
+});
+
+test.describe('escritorio no cambia en Mis cuentas y Me deben (ORI.1c)', () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+
+  test('Mis cuentas vacía sigue con el banner y su vacío de siempre; Me deben, igual', async ({ page }) => {
+    await sembrar(page, estadoBase());
+    await page.goto('/#tesoreria');
+    await expect(page.locator('#sec-tesoreria.active')).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('#sec-tesoreria .banner-proposito')).toBeVisible();
+    await expect(page.locator('#lista-tesoreria > .empty-state')).toBeVisible();
+    await expect(page.locator('#sec-tesoreria .vacio-corto')).toHaveCount(0);
+    await page.goto('/#personales');
+    await expect(page.locator('#sec-personales .banner-proposito')).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('#sec-personales .medeben-vacio')).toBeHidden();
+  });
+});

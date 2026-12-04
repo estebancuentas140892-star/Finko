@@ -1,6 +1,6 @@
 # Ficha de contexto: Mis cuentas
 
-> Revisado: 2026-12-02 (MCD.1e).
+> Revisado: 2026-12-04 (ORI.1c).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md).
 
@@ -18,7 +18,7 @@
 |---|---|---|---|
 | MCD.1a en el teléfono: cabecera, orden de bloques (`order`), total en bosque, filas, "+ Agregar cuenta", tarjetas, ingreso, "Reparte" y el vacío | `styles/identidad.css` | bloque "MIS CUENTAS Y ME DEBEN EN PAPEL (MCD.1, ADR 210)" | lo de solo teléfono se oculta fuera del media query |
 | Pastillas del total (bancos y efectivo, MCD.1a) | `modules/dominio/tesoreria/views/cuentas.js` | `renderHeroTesoreria()` con `repartoBancosEfectivo()`, `.hero-tesoreria__parte` | |
-| Vacío con los tipos de "Agregar" y la lista con "+ Agregar cuenta" (MCD.1a) | `modules/dominio/tesoreria/views/cuentas.js` | `_renderEmptyState()` (`.cuentas-vacio` + `.empty-state` de escritorio), `_htmlTiposAgregar()` (compartido con la hoja), `.cuentas-mas` | |
+| Vacío con los tipos en tejas de 2 x 2 (ORI.1c, [ADR 215](../DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md)) y la lista con "+ Agregar cuenta" (MCD.1a) | `modules/dominio/tesoreria/views/cuentas.js` | `_vacioTelefono()` (`.cuentas-vacio` con el vacío corto, solo bajo 1024px), `_renderEmptyState()` (escritorio), `_htmlTiposAgregar()` (la hoja), `.cuentas-mas` | |
 | "Transferir o retirar" en una fila (MCD.1a) | `views/transferencias.js` + `modules/ui/registrar.js` | `.transferir-accion`, acción `registrar-transferir` (abre la hoja en "¿A dónde fue el dinero?") | |
 | Línea corta del ingreso y "Reparte" en una fila (MCD.1a) | `logic/ingresos.js`, `views/ingresos.js`, `views/distribucion.js` | `lineaLlegaIngreso()`, `.ingreso-fijo__corto` (`data-solo-fila`), `.distribuir-accion` | |
 | La ficha de la cuenta en papel y eliminar con efectos (MCD.1b) | `views/cuentas.js` + `acciones/cuentas.js` | `htmlDetalleCuenta()` (renglones `editar-cuenta` con `data-paso`), `htmlEfectosEliminarCuenta()`, `_editarCuenta()` → `abrirEnPaso()`, `_eliminarCuenta()` | CSS en `captura.css`, bloque "MCD.1b"; color `data-papel-color="azul"` |
@@ -88,6 +88,7 @@ Además: rediseño visual ADR 035 completo. Ver "Transferencias" y "Distribució
 
 **Cambios realizados**:
 
+- 2026-12-04 ORI.1c ([ADR 215](../DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D1): el vacío sin banner ni total en $0; los cuatro tipos en tejas de 2 x 2 con "Tuyo" o "Prestado".
 - 2026-12-02 MCD.1e ([ADR 210](../DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D7): la tarjeta dibujada en su ficha y en su alta, que pregunta primero el cupo.
 - 2026-12-02 MCD.1d ([ADR 210](../DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D3): la cuota de manejo y los datos para recibir se agregan desde el papel.
 - 2026-12-02 MCD.1c ([ADR 210](../DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D3 a D5): agregar en papel por tipo; el efectivo guarda de un toque; "Guardaste" y la fila "Nueva".

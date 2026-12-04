@@ -62,8 +62,8 @@
 ## El vacío corto
 
 - **Objetivo**          : que el vacío de cada lugar sea Tino, una frase de propósito y la acción, sin desplazar con la letra al 115 % (D1, D6).
-- **Estado actual**     : en evolución. Fondo, Reservas, Metas e Inversión desde ORI.1b; siguen Mis cuentas, Me deben y las pantallas de consulta.
-- **Verificado contra** : ORI.1b (2026-12-04), capturas a 393, 360 y 320 px con la letra al 100, 115 y 130 %.
+- **Estado actual**     : en evolución. Fondo, Reservas, Metas e Inversión desde ORI.1b; Mis cuentas y Me deben desde ORI.1c; siguen las pantallas de consulta.
+- **Verificado contra** : ORI.1c (2026-12-04), capturas a 393, 360 y 320 px con la letra al 100, 115 y 130 %. Antes: ORI.1b.
 
 **Dónde vive**
 
@@ -74,8 +74,10 @@
 | Reservas | `modules/dominio/apartados/view.js` | `_vacioTelefono()` |
 | Metas | `modules/dominio/metas/view.js` | `_vacioTelefono()` |
 | Inversión | `modules/dominio/inversiones/view.js` | `_vacioTelefono()` |
+| Mis cuentas, suelto y sin botón | `modules/dominio/tesoreria/views/cuentas.js` | `_vacioTelefono()`, `_TIPOS_VACIO` (las tejas en `.vacio-cuentas`) |
+| Me deben (no es vacío corto: el vale y Tino) | `modules/dominio/personales/view.js` | `_renderEmptyState()`, `.medeben-vacio__dibujo` |
 | Estilos | `styles/identidad.css` | `.vacio-corto*`, contenedor `vacio` |
 
-**Riesgos**: cada vista elige el vacío corto con `matchMedia` al pintar y se repinta al cruzar 1024px; llamar `htmlVacioCorto()` en escritorio anotaría la visita. Con `.vacio-corto` en la sección, `[id^="proposito-"]` se esconde bajo 1024px: una sección migrada no necesita tocar `renderBannerProposito`. Los tamaños de Tino van por consulta de contenedor en em (`vacio`): la letra grande cuenta como ancho menos.
+**Riesgos**: cada vista elige el vacío corto con `matchMedia` al pintar y se repinta al cruzar 1024px; llamar `htmlVacioCorto()` en escritorio anotaría la visita. Con `.vacio-corto` en la sección, `[id^="proposito-"]` se esconde bajo 1024px: una sección migrada no necesita tocar `renderBannerProposito`. Los tamaños de Tino van por consulta de contenedor en em (`vacio`): la letra grande cuenta como ancho menos. Sin `primaria` no hay botón y la acción va en `pie`; `suelto` quita la tarjeta y deja a Tino en 48 donde el vacío con tarjeta lo saca. Me deben pinta su vacío en los dos anchos y el CSS elige: no anota visita.
 
-**Cambios realizados**: 2026-12-04 ORI.1b: los cuatro vacíos de Ahorro (detalle en CHANGELOG).
+**Cambios realizados**: 2026-12-04 ORI.1c: Mis cuentas y Me deben; 2026-12-04 ORI.1b: los cuatro vacíos de Ahorro (detalle en CHANGELOG).

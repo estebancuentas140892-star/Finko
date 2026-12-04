@@ -71,6 +71,12 @@ export function initTesoreria() {
     renderSmart(renderNudgeDistribucionInicio, 'dash');
   });
 
+  // ORI.1c (ADR 215 D1): bajo 1024px Mis cuentas vacía tiene otro vacío; al
+  // cruzar el ancho se vuelve a pintar (patrón de Límites, ADR 132 D8).
+  window.matchMedia?.('(max-width: 1023.98px)').addEventListener?.('change', () => {
+    renderSmart(renderTesoreria, 'tesoreria');
+  });
+
   // Para que renderAll() (bootstrap) también pinte el nudge de Inicio.
   registrarRender(() => renderSmart(renderNudgeDistribucionInicio, 'dash'));
 

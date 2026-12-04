@@ -1,6 +1,6 @@
 # Ficha de contexto: Me deben
 
-> Revisado: 2026-12-02 (MCD.1i, ADR 210 D12).
+> Revisado: 2026-12-04 (ORI.1c, ADR 215 D1).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md).
 
@@ -85,6 +85,7 @@
 
 **Cambios realizados**:
 
+- 2026-12-04 ORI.1c ([ADR 215](../DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D1): el vacío sin la pregunta del banner en el teléfono; el vale más chico y al centro, con Tino (compartir) que lo entrega.
 - 2026-12-02 MCD.1i ([ADR 210](../DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D12): "Me pagó" en el talón; cierra MCD.1.
 - 2026-12-02 MCD.1h ([ADR 210](../DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D11): registrar un préstamo en el vale; "No salió de una cuenta".
 - 2026-12-02 MCD.1g ([ADR 210](../DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D10): la hoja del préstamo es su vale; borrar dice qué vuelve a cada cuenta.

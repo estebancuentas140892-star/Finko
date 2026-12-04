@@ -7,6 +7,7 @@ import { miles } from '../../infra/miles.js';
 import { S } from '../../core/state.js';
 import { f, fechaLegible, esc as _esc, hoy as hoyISO } from '../../infra/utils.js';
 import { icon, emptyArt } from '../../infra/icons.js';
+import { htmlTinoSol } from '../../infra/ilustraciones.js';
 import { renderSelectorCuenta } from '../../infra/cuenta-helper.js';
 import { SALDO_MASCARA, SALDO_MASCARA_CUENTA } from '../../infra/render.js';
 import {
@@ -408,17 +409,23 @@ function _renderHistorialAbonos(prestamo, conInteres, m) {
 function _renderEmptyState() {
   // MCD.1f (ADR 210 D9): en el teléfono, un vale vacío dibujado, "Nadie te
   // debe dinero", el botón y el puente a Deudas; en escritorio, el de siempre.
+  // ORI.1c (ADR 215 D1): un título y un dibujo. El vale, más chico y al
+  // centro, con Tino pequeño que lo entrega; la pregunta del banner sale en
+  // el teléfono (su texto queda en la hoja "¿Para qué sirve?").
   return `
     <div class="medeben-vacio">
-      <div class="medeben-vacio__vale" aria-hidden="true">
-        <span class="medeben-vacio__cara"></span>
-        <span class="medeben-vacio__raya medeben-vacio__raya--larga"></span>
-        <span class="medeben-vacio__monto"></span>
-        <span class="medeben-vacio__raya"></span>
-        <span class="medeben-vacio__raya medeben-vacio__raya--corta"></span>
+      <div class="medeben-vacio__dibujo">
+        <div class="medeben-vacio__vale" aria-hidden="true">
+          <span class="medeben-vacio__cara"></span>
+          <span class="medeben-vacio__raya medeben-vacio__raya--larga"></span>
+          <span class="medeben-vacio__monto"></span>
+          <span class="medeben-vacio__raya"></span>
+          <span class="medeben-vacio__raya medeben-vacio__raya--corta"></span>
+        </div>
+        ${htmlTinoSol('compartir', { tamano: 56, clase: 'medeben-vacio__tino' })}
       </div>
       <h2 class="medeben-vacio__t">Nadie te debe dinero</h2>
-      <p class="medeben-vacio__s">Cuando le prestes a alguien, anótalo. Verás cuánto te ha devuelto y cuánto falta.</p>
+      <p class="medeben-vacio__s">Cuando le prestes a alguien, anótalo: verás cuánto te ha devuelto y cuánto falta.</p>
       <button type="button" class="btn btn-primary medeben-vacio__boton" data-action="nuevo-personal">${icon('plus')}Registrar un préstamo</button>
       ${htmlPuenteDeudas()}
     </div>

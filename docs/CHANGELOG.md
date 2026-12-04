@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(orientacion): ORI.1c, Mis cuentas y Me deben en el teléfono · 2026-12-04
+
+[ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D1, D4 y D6. Ficha: [`contexto/orientacion.md`](contexto/orientacion.md). SW v905.
+
+- **Mis cuentas vacía**: salen el banner y el total en $0. Tino al lado de "Empieza por dónde tienes tu dinero" y los cuatro tipos de "Agregar" suben a la primera pantalla en tejas de 2 x 2, cada una con su etiqueta "Tuyo" o "Prestado"; la tarjeta dice que también aparece en Deudas. Tocar una abre la hoja ya en ese tipo, como antes. A 320 px con la letra al 130 % cada teja queda en su dibujo y su nombre corto ("Ahorros", "Corriente") y la línea pasa a la hoja: los cuatro tipos terminan en 467 px, sobre la barra (580).
+- **El vacío corto sin botón**: `htmlVacioCorto()` acepta `primaria: null` (la acción va en el pie) y `suelto` (sin tarjeta). El suelto deja a Tino en 48 a 320 px con la letra al 130 %.
+- **Me deben vacía**: sale la pregunta del banner. El vale del ADR 210, más chico y al centro, con Tino pequeño (compartir) que lo entrega; el título y la línea al centro.
+- **Escritorio no cambia**: Mis cuentas elige su vacío al pintar y se repinta al cruzar 1024 px. Pose nueva con interina: cuenta (explica; saluda sale de Mis cuentas).
+- Pruebas: unitarias de `orientacion` y `mis-cuentas-papel` (+2); E2E de `orientacion` (+10: axe y 44 px en los dos temas, los cuatro tipos y el botón de Me deben sin desplazar a 393 y 360 con la letra al 115 % y a 320 con el 130 %, el cruce de 1024 px y escritorio); se ajustan las de Mis cuentas y Me deben vacías.
+
 ### feat(orientacion): ORI.1b, los vacíos de Ahorro en el teléfono · 2026-12-04
 
 [ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D1, D4 y D6. Ficha: [`contexto/orientacion.md`](contexto/orientacion.md). SW v904.
