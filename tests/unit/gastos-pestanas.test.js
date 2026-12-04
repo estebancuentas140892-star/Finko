@@ -327,7 +327,7 @@ describe('Día a día en el teléfono (GAS.7c, ADR 179 D3; GAS.8b, ADR 182 D2)',
     expect(tejas.map(t => t.textContent.trim())).toEqual(['Mercado', 'Restaurantes', 'Bus, taxi y apps', 'Café']);
     const pista = vacio.querySelector('.dia-nuevo__pista');
     expect(pista.getAttribute('href')).toBe('#fijos');
-    expect(pista.textContent.replace(/\s+/g, ' ').trim()).toBe('¿Pagas algo cada mes? Anótalo en Fijos');
+    expect(pista.textContent.replace(/\s+/g, ' ').trim()).toBe('¿Pagas algo cada mes? Anótalo en Gastos › Fijos');
   });
 
   it('con un fijo no va la pista; con gastos de otro mes, la tarjeta del mes lo dice y Tino no repite (SIT.1a, ADR 202 D4)', () => {

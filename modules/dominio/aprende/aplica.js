@@ -293,7 +293,7 @@ export const APLICA = {
         sinDato: true,
         lead: 'No tienes deudas anotadas en Finko.',
         linea: 'Si tienes alguna, anotarla te muestra cuánto pagas al mes y cuándo terminas.',
-        acciones: [_ir('Ver Por pagar', 'compromisos')],
+        acciones: [_ir('Ver tus deudas', 'compromisos')],
       };
     }
     const saldo = deudas.reduce((s, c) => s + (Number(c.saldoTotal) || 0), 0);

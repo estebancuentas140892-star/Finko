@@ -469,6 +469,19 @@ async function _eliminarPersonal(el) {
 
 export function initPersonales() {
   registrarAccion('nuevo-personal',    _nuevoPersonal);
+  // ORI.1d (ADR 215 D3): "¿Es al revés y te debe a ti?" desde la deuda con
+  // una persona abre el préstamo con el nombre ya escrito.
+  registrarAccion('prestamo-desde-deuda', (el) => {
+    const nombre = el?.closest('form')?.querySelector('[name="descripcion"]')?.value?.trim() ?? '';
+    const deuda = el?.closest('.modal-overlay');
+    if (deuda) cerrarModal(deuda);
+    _nuevoPersonal();
+    const campo = document.querySelector('#form-personal [name="persona"]');
+    if (campo && nombre) {
+      campo.value = nombre;
+      campo.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+  });
   registrarAccion('pagar-personal',    _abrirPagoPersonal);
   // ADR 135 D8: en el teléfono cada préstamo es una fila que abre su hoja
   // (`#modal-detalle-fila`).

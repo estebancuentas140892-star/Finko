@@ -1221,7 +1221,7 @@ export function sugerirDistribucionIngreso(ingresoMensual, {
       if (deficitReal) {
         const pctGastado = Math.round(gastosDelMes / ingresoMensual * 100);
         razon = `Este mes tus gastos registrados ya van en el ${pctGastado}% de tu ingreso: estás gastando más de lo que entra, así que no sugerimos ahorro hasta cerrar ese hueco.`;
-        alertas.push('Gastos del mes por encima del ingreso: revisa tus gastos en Análisis y recorta primero Estilo de vida. Si un gasto fijo no está en Por pagar, regístralo para que el plan lo tenga en cuenta.');
+        alertas.push('Gastos del mes por encima del ingreso: revisa tus gastos en Análisis y recorta primero Estilo de vida. Si un gasto fijo aún no está anotado, regístralo en tus fijos para que el plan lo tenga en cuenta.');
       } else {
         // Razón: refleja qué componentes influyeron.
         const partesRazon = [];

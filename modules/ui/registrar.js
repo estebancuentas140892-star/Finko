@@ -131,7 +131,7 @@ export function opcionesTransferirORetirar({ cuentas, compromisos, gastos, hoyIS
   }
   const dia = hoyISO && /^\d{4}-\d{2}-\d{2}$/.test(hoyISO) ? hoyISO : hoy();
   if (pagosPendientesDelMes(compromisos, gastos, dia.slice(0, 7), dia).length > 0) {
-    opciones.push({ targetAction: 'inicio-pagar-lote', label: 'Pagué algo de Por pagar', desc: 'Un gasto fijo o la cuota de una deuda' });
+    opciones.push({ targetAction: 'inicio-pagar-lote', label: 'Pagué un fijo o una cuota', desc: 'Un gasto fijo o la cuota de una deuda' });
   }
   opciones.push({ targetAction: 'nuevo-gasto', label: 'Le pagué algo a alguien', desc: 'Queda como un gasto' });
   opciones.push({ targetAction: 'nuevo-personal', label: 'Le presté dinero', desc: 'Queda en Me deben' });

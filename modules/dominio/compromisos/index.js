@@ -944,6 +944,8 @@ function _inyectarFormGastoFijo(compromiso = null) {
   // el resumen de las preguntas (ADR 142 D5).
   if (compromiso) {
     form.dataset.id = compromiso.id;
+    // ORI.1d: el puente a Deudas es para crear; editar un fijo no lo cambia de lugar.
+    form.querySelector('.gfijo-puente')?.remove();
     form.dataset.preguntas = 'Tu gasto fijo';
     form.dataset.preguntasInicio = 'resumen';
     const f_desc = form.querySelector('[name="descripcion"]');
@@ -2746,6 +2748,19 @@ export function initCompromisos() {
   // el suyo, mudado de Agenda).
   registrarAccion('comp-elegir-tipo-nuevo',    _elegirTipoNuevo);
   registrarAccion('comp-elegir-tipo-nuevo-ir', _elegirTipoNuevoIr);
+  // ORI.1d (ADR 215 D3): "¿Es la cuota de un crédito?" desde el fijo abre la
+  // deuda con una entidad con lo que pagas ya puesto como cuota.
+  registrarAccion('comp-fijo-a-deuda', (el) => {
+    const monto = el?.closest('form')?.querySelector('[name="monto"]')?.value ?? '';
+    const fijo = document.getElementById('modal-gasto-fijo');
+    if (fijo) cerrarModal(fijo);
+    _elegirTipoNuevoIr({ dataset: { tipo: 'deuda-entidad' } });
+    const cuota = document.querySelector('#form-compromiso [name="cuotaMensual"]');
+    if (cuota && monto) {
+      cuota.value = monto;
+      cuota.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+  });
 
   // Gasto fijo (ficha 05, ADR 069): crear/editar son de "Por pagar"; el botón
   // "Editar" del detalle del día del Calendario sigue abriendo el mismo

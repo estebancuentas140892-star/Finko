@@ -99,6 +99,9 @@ Mientras Esteban no entregue los SVG, cada pose nueva se nombra en el código co
 - Un dato nuevo en `S.config` sin migración: un respaldo viejo se lee como "nada visto" y la primera visita se repite una vez.
 - El encabezado de Movimientos, Calendario, Me deben, Mis cuentas y Análisis pasa a una rejilla de columnas explícitas (título, (?), ojo, +) bajo 1024px; la línea de cada sección sigue ocupando todo el ancho bajo el título. Con la letra grande en un teléfono angosto la teja de la sección cede su sitio al (?) (D6: cede el dibujo, no la letra).
 - Los textos de los vacíos dejan de vivir en `PROPOSITOS_SECCION` para el teléfono; las pruebas comparan la hoja contra ese texto para que no se separen.
+- "Por pagar" sale de lo que ve el teléfono (ORI.1d), no de escritorio, donde sigue siendo el nombre de la barra. Un texto que solo ve el teléfono nombra la ruta ("Gastos › Fijos", "Gastos › Deudas"); uno que comparten los dos anchos dice "tus fijos" o "tus deudas"; uno que solo ve escritorio no cambia.
+- El puente de Deudas vacía es más alto que la calma que reemplaza: en pantallas bajas Tino cede 18 px más (sigue entre 64 y 104 de ancho) para que el puente quede sobre la barra desde 360 x 640.
+- Una pieza fija dentro de un formulario de preguntas en papel (la dirección del dinero, "¿Es al revés?") se muda a `.papel-teclado`, que esconde lo que no es la pregunta a la vista; `captura.css` las exceptúa y `identidad.css` decide cuándo se ven.
 
 ## Alternativas
 

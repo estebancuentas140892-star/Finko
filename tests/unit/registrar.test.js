@@ -121,7 +121,7 @@ describe('opcionesTransferirORetirar (MC.20b, ADR 171 D2)', () => {
     expect(acciones({ cuentas: [efectivo] })).toEqual(['nuevo-gasto', 'nuevo-personal']);
   });
 
-  it('con algo pendiente este mes, "Pagué algo de Por pagar" va antes que el gasto', () => {
+  it('con algo pendiente este mes, "Pagué un fijo o una cuota" va antes que el gasto', () => {
     const fijo = { id: 'k1', tipo: 'fijo', descripcion: 'Arriendo', monto: 900_000, frecuencia: 'Mensual', diaPago: 5, activo: true, fechaCreacion: '2025-01-01T00:00:00.000Z' };
     expect(acciones({ cuentas: [banco], compromisos: [fijo] })).toEqual(['abrir-retiro', 'inicio-pagar-lote', 'nuevo-gasto', 'nuevo-personal']);
   });

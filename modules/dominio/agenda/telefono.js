@@ -605,7 +605,7 @@ function _htmlTevPago(c, { vencido, pagado, dif, m, abonado, prefijo }) {
   const etiqueta = [desc, m(cuota), aria].filter(Boolean).join(', ');
   return `
           <button type="button" class="tev${pagado ? ' tev--pagado' : ''}" data-action="agenda-ver-en-por-pagar" data-id="${_esc(c.id)}"
-                  aria-label="${etiqueta}. Ver en Por pagar">
+                  aria-label="${etiqueta}. Ver en ${deuda ? 'Gastos › Deudas' : 'Gastos › Fijos'}">
             <span class="tev__teja" aria-hidden="true">${_teja(c)}</span>
             <span class="tev__txt">
               <span class="tev__cifra">${m(cuota)}</span>
@@ -736,8 +736,8 @@ export function htmlTacoDia({ eventos, year, month, dia, hoyISO }) {
       ...evs.filter(_esMeta).map(e => _htmlTevMeta(e, m)),
     ].join('');
     const nota = nPagos === 0 ? ''
-      : vencidos.length > 0 ? 'Lo vencido se paga en Por pagar, junto o uno por uno. Al volver, este día sigue abierto.'
-        : 'Los pagos se marcan en Por pagar. Al volver, este día sigue abierto.';
+      : vencidos.length > 0 ? 'Lo vencido se paga en Gastos, junto o uno por uno. Al volver, este día sigue abierto.'
+        : 'Los pagos se marcan en Gastos. Al volver, este día sigue abierto.';
     cuerpo = `
         ${pares ? `<div class="taco__pares">${pares}</div>` : ''}
         <div class="taco__corte" aria-hidden="true"></div>

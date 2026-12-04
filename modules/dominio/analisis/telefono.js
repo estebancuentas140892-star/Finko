@@ -159,7 +159,7 @@ const _LO_QUE = {
 /** A dónde ir a mejorar cada factor. */
 const _SALIDA = {
   ahorro:   { href: '#fondo',       texto: 'Ir a tu fondo de emergencia' },
-  deuda:    { href: '#compromisos', texto: 'Ver lo que debes en Por pagar' },
+  deuda:    { href: '#deudas',      texto: 'Ver lo que debes en Gastos › Deudas' },
   liquidez: { href: '#tesoreria',   texto: 'Ver tus cuentas' },
   control:  { href: '#presupuesto', texto: 'Ver tus límites' },
 };
@@ -431,7 +431,7 @@ export function htmlHojaSituacion(cual, resumen) {
         <span class="ana-parte__info"><span class="ana-parte__linea"><span class="ana-parte__nombre">${_esc(d.descripcion ?? '')}</span><span class="ana-parte__monto">${m(Number(d.saldoTotal))}</span></span></span>
       </div>`).join('')}
     </div>` : ''}${sinSaldo}
-    <a class="ana-salida" href="#compromisos">Ver lo que debes en Por pagar<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>`;
+    <a class="ana-salida" href="#deudas">Ver lo que debes en Gastos › Deudas<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>`;
 }
 
 // ── EL PERIODO (ADR 176 D2) ──────────────────────────────────────

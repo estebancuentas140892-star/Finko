@@ -1205,7 +1205,7 @@ describe('renderPanelPresupuesto() - correcciones de la auditoría (DIS.7)', () 
     expect(filas[0].querySelector('.plan-franja__salida')).toBeNull();
     expect(filas[0].querySelector('.plan-franja__aqui').textContent).toBe('Se mide aquí, con tus límites');
     expect(filas[1].querySelector('.plan-franja__salida').getAttribute('href')).toBe('#compromisos');
-    expect(filas[1].querySelector('.plan-franja__salida').textContent).toBe('Se mide en Por pagar');
+    expect(filas[1].querySelector('.plan-franja__salida').textContent).toBe('Se mide en tus fijos y deudas');
     expect(filas[2].querySelector('.plan-franja__salida').getAttribute('href')).toBe('#fondo');
   });
 
@@ -1258,7 +1258,7 @@ describe('renderPanelPresupuesto() - correcciones de la auditoría (DIS.7)', () 
     renderPanelPresupuesto();
     const fila = panel().querySelector('.envelope-huerfanas__fija');
     expect(fila.querySelector('button')).toBeNull();
-    expect(fila.textContent).toContain('Se controla en Por pagar');
+    expect(fila.textContent).toContain('Se controla en tus fijos');
     expect(fila.textContent).not.toContain('Calendario');
   });
 
@@ -1844,13 +1844,16 @@ describe('Límites en el teléfono (ADR 132 D8)', () => {
     expect(panel().querySelector('.limites-sugerencia')).toBeNull();
   });
 
-  it('sin límites: "Ponle un tope", "La que más usas" y las otras con gastos (GAS.15j, ADR 196 D2)', () => {
+  it('sin límites: "Ponle un tope" pequeño, "La que más usas" y las otras con gastos (GAS.15j, ADR 196 D2; ORI.1d)', () => {
     S.presupuestos = [];
     S.gastos.push(gasto({ id: 'g4', categoria: 'Mercado', monto: 20_000, fecha: dia(2) }));
     renderPanelPresupuesto();
     expect(panel().querySelector('.hero-limites')).toBeNull();
     expect(panel().querySelector('.limites-vacio__titulo').textContent).toBe('Ponle un tope a lo que más gastas');
-    expect(panel().querySelector('.limites-vacio__texto').textContent).toBe('Finko te avisa cuando llegues al 75 % del límite.');
+    // ORI.1d (ADR 215 D3): con gastos, Tino pequeño y solo el título; sin puente.
+    expect(panel().querySelector('.limites-vacio--chico')).not.toBeNull();
+    expect(panel().querySelector('.limites-vacio__texto')).toBeNull();
+    expect(panel().querySelector('.puente')).toBeNull();
     expect(panel().querySelector('.limites-vacio__tino').dataset.pose).toBe('reserva');
     const masUsa = panel().querySelector('.limites-empieza');
     expect(masUsa.dataset.categoria).toBe('Mercado');
@@ -1866,6 +1869,12 @@ describe('Límites en el teléfono (ADR 132 D8)', () => {
     S.gastos = [];
     renderPanelPresupuesto();
     expect(panel().querySelector('.limites-vacio')).not.toBeNull();
+    expect(panel().querySelector('.limites-vacio--chico')).toBeNull();
+    expect(panel().querySelector('.limites-vacio__texto').textContent).toBe('Finko te avisa cuando llegues al 75 % del límite.');
+    // ORI.1d (ADR 215 D3): sin gastos, el puente dice con qué se mide un límite.
+    const puente = panel().querySelector('a.puente');
+    expect(puente.getAttribute('href')).toBe('#gast');
+    expect(puente.textContent.replace(/\s+/g, ' ').trim()).toContain('Un límite se mide con lo que anotas en Gastos › Día a día');
     expect(panel().querySelector('.limites-primero__cta').textContent.trim()).toBe('Crear mi primer límite');
     expect(panel().querySelector('.limites-otras')).toBeNull();
   });

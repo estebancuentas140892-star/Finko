@@ -150,7 +150,7 @@ describe('Calendario en el teléfono (ADR 211)', () => {
     expect(t.textContent).toContain('Venció ayer');
     expect(t.textContent).toContain('Te faltan $320.000');
     expect(t.querySelectorAll('[data-action="agenda-ver-en-por-pagar"]')).toHaveLength(2);
-    expect(t.querySelector('.taco__nota').textContent).toContain('Lo vencido se paga en Por pagar');
+    expect(t.querySelector('.taco__nota').textContent).toContain('Lo vencido se paga en Gastos');
     // La celda queda marcada como abierta.
     expect(panel().querySelector('.cal-d[data-day="2"]').className).toContain('cal-d--abierto');
 

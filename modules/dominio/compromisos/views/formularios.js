@@ -35,6 +35,7 @@ import { htmlMiniHoja } from '../../../ui/mini-hoja.js';
 import { htmlCalendario } from '../../../ui/calendario-finko.js';
 import { htmlFacturaSello } from '../../../ui/factura.js';
 import { htmlRenglonPapel, htmlCifraPapel } from '../../../ui/papel.js';
+import { htmlPuente } from '../../../ui/orientacion.js';
 
 // GAS.20d: viven en ui/papel.js (las usa también el límite); se reexportan.
 export { htmlRenglonPapel, htmlCifraPapel };
@@ -554,6 +555,10 @@ export function renderFormGastoFijo({ categoriaActual = '' } = {}) {
           <span hidden data-resumen-valor id="gfijo-resumen-que"></span>
           <span hidden data-resumen-sub id="gfijo-resumen-que-sub"></span>
         </div>
+        ${htmlPuente({
+    lugar: 'deudas', pregunta: '¿Es la cuota de un crédito?', destino: 'Anótala como deuda y verás cuánto te falta',
+    accion: 'comp-fijo-a-deuda', clase: 'gfijo-puente',
+  })}
 
         <div id="gfijo-ranura-nombre">
           <div class="form-group" id="gfijo-grupo-descripcion">
@@ -1487,6 +1492,7 @@ ${tarjeta ? '' : cupoHtml}
           data-factura-tipo="Deuda personal" data-resumen-opcionales="Te prestó el|Te cobra interés|Para pagar|Frecuencia|Débito automático|Recibí este dinero|Nota|Ícono">
       <input type="hidden" name="tipo" value="${_esc(tipo)}" />
       ${_htmlPapelDeuda(false)}
+      <p class="deuda-direccion"><svg class="icon" aria-hidden="true"><use href="#i-sale"/></svg>Tú le debes a esta persona</p>
       ${conQuien}
 
       <div class="deuda-quien" id="grupo-comp-nombre" data-pregunta="¿A quién le debes?" data-pregunta-id="nombre" data-papel-escribe
@@ -1494,7 +1500,11 @@ ${tarjeta ? '' : cupoHtml}
         <label for="comp-descripcion" class="deuda-escribe__k">¿A quién le debes?</label>
         <input id="comp-descripcion" name="descripcion" class="input deuda-escribe__in" type="text" placeholder="Ej. Mamá, Juan Pérez"
                required aria-required="true" autocomplete="off" autocapitalize="words" enterkeyhint="next" value="${vNombre}" />
-      </div>
+      </div>${modoEdit ? '' : `
+      ${htmlPuente({
+    lugar: 'personales', pregunta: '¿Es al revés y te debe a ti?', destino: 'Anótalo en Me deben',
+    accion: 'prestamo-desde-deuda', clase: 'deuda-puente',
+  })}`}
 
       <div class="deuda-relacion" data-pregunta="¿Quién es para ti?" data-pregunta-id="relacion" data-resumen="" data-falta="Elige quién es para ti.">
         <h4 class="deuda-paso__k deuda-k-escritorio" id="comp-categoria-label">¿Quién es para ti?</h4>

@@ -392,3 +392,148 @@ test.describe('escritorio no cambia en Mis cuentas y Me deben (ORI.1c)', () => {
     await expect(page.locator('#sec-personales .medeben-vacio')).toBeHidden();
   });
 });
+
+// ── ORI.1d: los puentes de Gastos ─────────────────────────────────
+
+const disparar = (page, accion, datos = {}) => page.evaluate(([a, d]) => {
+  const b = document.createElement('button');
+  b.dataset.action = a;
+  Object.assign(b.dataset, d);
+  document.body.appendChild(b);
+  b.click();
+  b.remove();
+}, [accion, datos]);
+
+test.describe('los puentes de Gastos (ORI.1d, ADR 215 D3 y D4)', () => {
+  test.use({ viewport: { width: 393, height: 873 } });
+
+  test('Día a día la primera vez: "Anótalo en Gastos › Fijos" y "Ver para qué sirve"; al volver, sin él', async ({ page }) => {
+    await sembrar(page, UNA_CUENTA);
+    await page.goto('/#gast');
+    const v = page.locator('.dia-nuevo');
+    await expect(v.locator('.dia-nuevo__pista')).toContainText('Anótalo en Gastos › Fijos', { timeout: 10_000 });
+    await despejar(page);
+    await v.locator('.ver-para-que').click();
+    await expect(page.locator('#modal-para-que[data-open] #para-que-titulo')).toHaveText('¿Para qué sirve Día a día?');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#modal-para-que[data-open]')).toHaveCount(0);
+    await page.evaluate(() => { location.hash = '#fijos'; });
+    await expect(page.locator('.fijos-vacio')).toBeVisible();
+    await page.evaluate(() => { location.hash = '#gast'; });
+    await expect(v.locator('.dia-nuevo__pista')).toBeVisible();
+    await expect(v.locator('.ver-para-que')).toHaveCount(0);
+  });
+
+  test('Fijos vacío lleva a Deudas; en el fijo, "¿Es la cuota de un crédito?" abre la deuda con lo que pagas como cuota', async ({ page }) => {
+    await sembrar(page, UNA_CUENTA);
+    await page.goto('/#fijos');
+    const puente = page.locator('.fijos-vacio a.puente');
+    await expect(puente).toHaveAttribute('href', '#deudas', { timeout: 10_000 });
+    await expect(puente).toContainText('¿Es la cuota de un crédito? Va en Gastos › Deudas');
+    await despejar(page);
+
+    await disparar(page, 'nuevo-gasto-fijo');
+    const f = page.locator('#modal-gasto-fijo[data-open] #form-gasto-fijo');
+    for (const t of ['8', '5', '000']) await f.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
+    await f.locator('[data-preguntas-seguir]').click();
+    const alFijo = f.locator('.gfijo-puente');
+    await expect(alFijo).toBeVisible();
+    await expect(alFijo).toContainText('Anótala como deuda y verás cuánto te falta');
+    await alFijo.click();
+
+    const hoja = page.locator('#modal-compromiso[data-open]');
+    await expect(hoja.locator('.modal__title')).toHaveText('Deuda con una entidad');
+    await expect(page.locator('#modal-gasto-fijo[data-open]')).toHaveCount(0);
+    await expect(hoja.locator('[name="cuotaMensual"]')).toHaveValue('85.000');
+  });
+
+  test('Deudas vacía: el puente a Me deben reemplaza la calma', async ({ page }) => {
+    await sembrar(page, UNA_CUENTA);
+    await page.goto('/#deudas');
+    const v = page.locator('.deudas-vacio');
+    await expect(v.locator('a.puente')).toHaveAttribute('href', '#personales', { timeout: 10_000 });
+    await expect(v.locator('a.puente')).toContainText('¿Alguien te debe a ti? Eso va en Más › Me deben');
+    await expect(page.locator('.deudas-vacio__calma')).toHaveCount(0);
+    await expect(page).not.toHaveURL(/personales/);
+  });
+
+  test('la deuda con una persona dice la dirección y, al revés, abre el préstamo con el nombre', async ({ page }) => {
+    await sembrar(page, UNA_CUENTA);
+    await page.goto('/#deudas');
+    await expect(page.locator('.deudas-vacio')).toBeVisible({ timeout: 10_000 });
+    await despejar(page);
+    await page.locator('.deudas-vacio .vacio-caminos__fila', { hasText: 'Con una persona' }).click();
+    const form = page.locator('#modal-compromiso[data-open] #form-compromiso');
+    await expect(form.locator('.deuda-direccion')).toHaveText('Tú le debes a esta persona');
+    const alReves = form.locator('.deuda-puente');
+    await expect(alReves).toBeVisible();
+    await form.locator('#comp-descripcion').fill('Tía Marta');
+    await alReves.click();
+
+    const prestamo = page.locator('#modal-personal[data-open] #form-personal');
+    await expect(prestamo).toBeVisible();
+    await expect(page.locator('#modal-compromiso[data-open]')).toHaveCount(0);
+    await expect(prestamo.locator('[name="persona"]')).toHaveValue('Tía Marta');
+    await expect(prestamo.locator('.deuda-direccion')).toHaveText('Esta persona te debe');
+  });
+
+  test('Límites sin gastos: el puente a Día a día y "Ver para qué sirve"', async ({ page }) => {
+    await sembrar(page, UNA_CUENTA);
+    await page.goto('/#presupuesto');
+    const v = page.locator('.estilo-limites--primera');
+    await expect(v.locator('a.puente')).toHaveAttribute('href', '#gast', { timeout: 10_000 });
+    await expect(v.locator('a.puente')).toContainText('Un límite se mide con lo que anotas en Gastos › Día a día');
+    await expect(v.locator('.ver-para-que')).toBeVisible();
+    await expect(v.locator('.limites-vacio__texto')).toBeVisible();
+  });
+
+  test('Límites con gastos y sin topes: Tino pequeño, solo el título y sin puente', async ({ page }) => {
+    await sembrar(page, CON_DATOS);
+    await page.goto('/#presupuesto');
+    const v = page.locator('.estilo-limites--primera');
+    await expect(v.locator('.limites-empieza')).toBeVisible({ timeout: 10_000 });
+    await expect(v.locator('a.puente')).toHaveCount(0);
+    await expect(v.locator('.limites-vacio__texto')).toHaveCount(0);
+    const tino = await v.locator('.limites-vacio__tino').boundingBox();
+    expect(tino.width).toBeLessThanOrEqual(56);
+  });
+});
+
+for (const tema of ['dark', 'light']) {
+  test.describe(`los puentes de Gastos, tema ${tema === 'dark' ? 'oscuro' : 'claro'} (ORI.1d)`, () => {
+    test.use({ viewport: { width: 393, height: 873 }, colorScheme: tema });
+    test.beforeEach(async ({ page }) => {
+      if (tema === 'light') await page.addInitScript(() => localStorage.setItem('fk_theme', 'light'));
+    });
+
+    for (const lugar of ['deudas', 'presupuesto']) {
+      test(`${lugar === 'deudas' ? 'Deudas' : 'Límites'} vacía pasa axe y 44 px`, async ({ page }) => {
+        await sembrar(page, UNA_CUENTA);
+        await page.goto(`/#${lugar}`);
+        await expect(page.locator('.puente').first()).toBeVisible({ timeout: 10_000 });
+        await despejar(page);
+        await page.waitForTimeout(250);
+        const malos = [...(await violaciones(page)), ...(await page.evaluate(zonasChicas))];
+        expect(malos, malos.join('\n')).toEqual([]);
+      });
+    }
+  });
+}
+
+test.describe('escritorio no cambia en los formularios (ORI.1d)', () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+
+  test('el fijo y la deuda con una persona no muestran puentes ni la dirección', async ({ page }) => {
+    await sembrar(page, UNA_CUENTA);
+    await page.goto('/#compromisos');
+    await expect(page.locator('#sec-compromisos.active')).toBeVisible({ timeout: 10_000 });
+    await disparar(page, 'nuevo-gasto-fijo');
+    await expect(page.locator('#modal-gasto-fijo[data-open]')).toBeVisible();
+    await expect(page.locator('#modal-gasto-fijo .gfijo-puente')).toBeHidden();
+    await page.keyboard.press('Escape');
+    await disparar(page, 'comp-elegir-tipo-nuevo-ir', { tipo: 'deuda-personal' });
+    await expect(page.locator('#modal-compromiso[data-open]')).toBeVisible();
+    await expect(page.locator('#modal-compromiso .deuda-direccion')).toBeHidden();
+    await expect(page.locator('#modal-compromiso .deuda-puente')).toBeHidden();
+  });
+});

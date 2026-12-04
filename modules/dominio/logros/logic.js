@@ -291,8 +291,8 @@ export const LOGROS = [
     nombre: 'Deuda bajo control',
     emoji:  '📅',
     desc:   'Registraste tu primer compromiso.',
-    hint:   'Registra tu primera deuda o gasto fijo en Por pagar.',
-    ir:     { hash: 'compromisos', texto: 'Por pagar' },
+    hint:   'Registra tu primera deuda o tu primer gasto fijo en Fijos y deudas.',
+    ir:     { hash: 'compromisos', texto: 'Fijos y deudas' },
     eval:   s => Array.isArray(s.compromisos) && s.compromisos.length > 0,
   },
   {

@@ -480,6 +480,7 @@ export function renderFormPersonal({ prestamo = null } = {}) {
           data-resumen-titulo="Así queda tu préstamo" data-preguntas-inicio="${prestamo ? 'resumen' : ''}"
           data-papel data-papel-color="frambuesa" data-papel-vacio="Tu préstamo" data-resumen-opcionales="Fecha del préstamo|Fecha pactada|Motivo|Interés">
       ${_htmlPapelPrestamo({ conCuenta: Boolean(cuentaHtml) && !prestamo, prestamo })}
+      <p class="deuda-direccion deuda-direccion--te-debe">${icon('entra')}Esta persona te debe</p>
       <div class="form-group pers-persona" data-pregunta="¿A quién le prestaste?" data-pregunta-id="persona" data-resumen="A quién" data-papel-escribe
            data-falta="Escribe a quién le prestaste.">
         <label for="pers-persona" class="label deuda-escribe__k">¿A quién le prestaste?</label>

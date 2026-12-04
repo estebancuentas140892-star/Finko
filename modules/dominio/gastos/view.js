@@ -13,6 +13,7 @@ import { renderSelectorCuenta, htmlRenglonCuenta } from '../../infra/cuenta-help
 import { presupuestosActivos } from '../presupuesto/logic.js';
 import { renderIconoPicker } from '../../infra/icon-picker.js';
 import { htmlTinoSol } from '../../infra/ilustraciones.js';
+import { esPrimeraVisita, htmlVerParaQue } from '../../ui/orientacion.js';
 import { topeHormiga, aprendidosDe, preguntaHormiga, gastosHormiga, caracterDeGasto } from '../../infra/hormiga.js';
 import { mesBloque, navegarMesBloque, irAMesActualBloque, htmlMesDelRotulo, primerMesFinko } from '../../infra/mes-bloque.js';
 import { CATEGORIAS_INTERNAS_GASTO, esDelDiaADia, gastosMes, filtrarGastos, ordenarRecientesPrimero, agruparPorDia, totalGastos, variacionMensualGasto, detectarHormigas, iconoPorOrigen, gastosFrecuentes, tarjetasDeCredito, comparacionDelMes, repartoPorCategoria, semanasDelMes } from './logic.js';
@@ -1160,7 +1161,7 @@ function _renderDiaNuevo() {
   const pista = !sinFijos ? '' : `
       <a class="dia-nuevo__pista dia-nuevo__pista--punteada" href="#fijos">
         ${icon('recurring', 'icon dia-nuevo__pista-ciclo')}
-        <span class="dia-nuevo__pista-texto fk-balance">¿Pagas algo cada mes? <strong class="fk-unidad">Anótalo en Fijos</strong></span>
+        <span class="dia-nuevo__pista-texto fk-balance">¿Pagas algo cada mes? <strong class="fk-unidad">Anótalo en Gastos › Fijos</strong></span>
         ${icon('chevron-right')}
       </a>`;
   // GAS.10a (ADR 185 D2): Tino al lado de la frase y sin botón: registrar
@@ -1175,11 +1176,14 @@ function _renderDiaNuevo() {
           <p class="dia-nuevo__texto">Cada gasto que registres aparece aquí, ordenado por día.</p>
         </div>
       </div>`;
+  // ORI.1d (ADR 215 D4): la primera vez, "Ver para qué sirve" al pie.
+  const verParaQue = primero && esPrimeraVisita('gast') ? `
+      ${htmlVerParaQue('gast')}` : '';
   return `
     <div class="dia-nuevo">${tarjeta}
       <p class="dia-nuevo__pregunta" id="dia-nuevo-q">¿En qué gastaste hoy?</p>
       <ul class="dia-nuevo__tejas" aria-labelledby="dia-nuevo-q">${tejas}
-      </ul>${pista}
+      </ul>${pista}${verParaQue}
     </div>`;
 }
 
@@ -1305,7 +1309,7 @@ export function renderFormGasto({ sugerencias = true, categoriaFija = null } = {
       chipCat(CATEGORIA_NUEVA_VALUE, 'Otra categoría', 'i-plus'),
     ].join('');
   const hintCategoriaFija = categoriaFija
-    ? '<p class="form-hint form-hint--muted">Es el pago de un compromiso de Por pagar: su categoría no cambia.</p>'
+    ? '<p class="form-hint form-hint--muted">Es el pago de un fijo o de una deuda: su categoría no cambia.</p>'
     : '';
 
   // ADR 042 D1: atajos de fecha. Radios de presentación (name="fechaOpcion");

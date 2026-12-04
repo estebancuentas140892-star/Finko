@@ -852,7 +852,7 @@ export function renderFormFondo({ editando, metaMeses, montoActual, gastosFijosM
   const objetivoPreview = calcularObjetivoFondo(gastosFijosMensuales, metaMeses);
   const previewHtml = objetivoPreview > 0
     ? `<p class="form-hint">Con esa meta tu objetivo sería <strong>${f(objetivoPreview)}</strong>: ${metaMeses} ${metaMeses === 1 ? 'mes' : 'meses'} × ${f(gastosFijosMensuales)}, que es lo que suman al mes tus gastos fijos de Por pagar (arriendo, servicios, cuotas...).</p>`
-    : `<p class="form-hint">Aún no hay gastos fijos registrados. Cuando los agregues desde Por pagar, Finko calcula automáticamente el objetivo.</p>`;
+    : `<p class="form-hint">Aún no hay gastos fijos registrados. Cuando los anotes, Finko calcula automáticamente el objetivo.</p>`;
 
   // DIS.12 (hallazgo A3, regla R53): al editar, "Desactivar fondo" ocupaba el
   // sitio de Cancelar con el mismo `btn-ghost` y el mismo aspecto, y Cancelar

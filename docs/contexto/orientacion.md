@@ -41,8 +41,8 @@
 ## El puente y la primera visita
 
 - **Objetivo**          : llevar al lugar correcto con una fila punteada (D3) y separar "es la primera vez" de "ya lo conoces y sigue vacío" (D4).
-- **Estado actual**     : piezas listas en ORI.1a; los vacíos que las usan llegan con ORI.1b a 1e.
-- **Verificado contra** : ORI.1a (2026-12-04), pruebas unitarias.
+- **Estado actual**     : en uso en Ahorro (ORI.1b), Me deben (ORI.1c) y Gastos (ORI.1d); siguen Movimientos y las pantallas de consulta (ORI.1e).
+- **Verificado contra** : ORI.1d (2026-12-04), capturas a 393, 360 y 320 px. Antes: ORI.1a, pruebas unitarias.
 
 **Dónde vive**
 
@@ -52,10 +52,13 @@
 | "Ver para qué sirve" | `modules/ui/orientacion.js` | `htmlVerParaQue(lugar)` |
 | Los lugares vistos | `modules/ui/orientacion.js` | `lugaresVistos()`, `esPrimeraVisita()`, `alCambiarDeLugar()` |
 | El dato | `modules/core/state.js` | `config.seccionesVistas` (sin bump de esquema) |
+| Los puentes de Gastos | `modules/dominio/compromisos/views/lista.js`, `views/formularios.js`, `modules/dominio/presupuesto/view.js` | `_renderVacioFijos()`, `_renderVacioDeudas()`, `renderFormGastoFijo()` (`.gfijo-puente`), la deuda con una persona (`.deuda-puente`), `_renderPonleUnTope(conGastos)` |
+| Los puentes que abren otro formulario | `modules/dominio/compromisos/index.js`, `modules/dominio/personales/index.js` | `comp-fijo-a-deuda` (la cuota), `prestamo-desde-deuda` (el nombre) |
+| La dirección del dinero | `compromisos/views/formularios.js`, `personales/view.js` | `.deuda-direccion` ("Tú le debes a esta persona", "Esta persona te debe") |
 
-**Riesgos**: `esPrimeraVisita()` anota y guarda solo si el lugar está a la vista, y sigue diciendo "primera" mientras no te vayas (un repintado no cambia la pantalla). El `hashchange` de `initOrientacion()` es el que la suelta.
+**Riesgos**: `esPrimeraVisita()` anota y guarda solo si el lugar está a la vista, y sigue diciendo "primera" mientras no te vayas (un repintado no cambia la pantalla). El `hashchange` de `initOrientacion()` es el que la suelta. En un formulario de preguntas en papel, lo que no es la pregunta a la vista se esconde en `.papel-teclado` (`captura.css`, capa posterior a `identidad.css`): `.deuda-direccion` y `.deuda-puente` están exentas allí, y `identidad.css` decide cuándo se ven.
 
-**Cambios realizados**: 2026-12-04 ORI.1a: las piezas (detalle en CHANGELOG).
+**Cambios realizados**: 2026-12-04 ORI.1d: los puentes de Gastos y la dirección del dinero; 2026-12-04 ORI.1a: las piezas (detalle en CHANGELOG).
 
 ---
 

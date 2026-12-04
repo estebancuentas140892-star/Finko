@@ -1,6 +1,6 @@
 # Ficha de contexto: Por pagar (antes Deudas)
 
-> Revisado: 2026-12-02 (MCD.1e).
+> Revisado: 2026-12-04 (ORI.1d).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md).
 
@@ -48,6 +48,7 @@
 
 **Cambios realizados**:
 
+- 2026-12-04 ORI.1d ([ADR 215](../DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D3): en el teléfono, Deudas vacía lleva el puente a Me deben en lugar de la calma; el fijo nuevo ofrece "¿Es la cuota de un crédito?" y la deuda con una persona dice la dirección y ofrece "¿Es al revés?".
 - 2026-12-01 GAS.20f ([ADR 209](../DECISIONS/209-un-papel-para-cada-operacion.md) D12): en el teléfono, el lote es un papel con "Pagas en total" y "Sale de", y "Marcar pagado" un fijo abre su papel (detalle en [`papel.md`](papel.md)).
 - 2026-11-16 OB.1 ([ADR 151](../DECISIONS/151-el-estado-de-una-obligacion-se-decide-una-vez.md)): el lote, "Por pagar" y sus textos leen `pagosPendientesDelMes` y `textoEstadoObligacion`; `marcaDeGasto` hereda la plataforma del fijo por `compromisoId` (desde OB.1b vive en `infra/fila-pago.js`, con la regla de la teja, `marcaDePago`).
 - 2026-11-15: 2 hitos resumidos el 2026-11-18 para que la ficha quepa en su techo (SUS.1a, la plataforma del fijo, y FORM.2h, la tasa muy alta en ámbar). Detalle en [2026-11](../changelog/2026-11.md).

@@ -55,7 +55,7 @@ export default {
         tipo: 'concepto',
         titulo: 'Con varias deudas, paga el mínimo en todas y el extra a una sola.',
         texto: 'Avalancha: el extra va a la de tasa más alta, y ahorras más intereses. Bola de nieve: va a la más pequeña, y cierras deudas más rápido.',
-        nota: 'En Por pagar, Finko te propone el orden con tus deudas.',
+        nota: 'En tus deudas, Finko te propone el orden para pagarlas.',
       },
       {
         tipo: 'elegir',

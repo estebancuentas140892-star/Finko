@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(orientacion): ORI.1d, los puentes de Gastos en el teléfono · 2026-12-04
+
+[ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D3 y D4. Ficha: [`contexto/orientacion.md`](contexto/orientacion.md). SW v906.
+
+- **Fijos y Deudas**: Fijos vacía lleva al pie "¿Es la cuota de un crédito? Va en Gastos › Deudas". En el formulario del fijo, al final de "¿Qué pagas?", "¿Es la cuota de un crédito?" cierra el fijo y abre la deuda con una entidad con lo que escribiste como cuota. Deudas vacía cambia la calma por "¿Alguien te debe a ti? Eso va en Más › Me deben"; en pantallas bajas Tino cede 18 px más y el puente queda sobre la barra desde 360 x 640.
+- **La deuda con una persona** dice arriba "Tú le debes a esta persona" y, en la pregunta del nombre, "¿Es al revés y te debe a ti?" abre el préstamo de Me deben con el nombre ya escrito; el préstamo dice "Esta persona te debe". El motor de preguntas en papel deja ver las dos piezas (`captura.css`).
+- **Límites**: sin gastos, el puente "Un límite se mide con lo que anotas en Gastos › Día a día"; con gastos y sin topes, Tino pequeño y solo el título, porque "La que más usas" ya dice por dónde empezar. Día a día y Límites llevan "Ver para qué sirve" la primera vez.
+- **"Por pagar" sale de lo que ve el teléfono**: los textos solo del teléfono nombran la ruta ("Gastos › Fijos", "Gastos › Deudas": la pista de Día a día, Calendario, Análisis, Movimientos y Registrar); los que comparten los dos anchos dicen "tus fijos" o "tus deudas" (Límites, Fondo, el plan del ingreso, los logros y Aprende). Escritorio sigue con "Por pagar", el nombre de su barra.
+- Pruebas: E2E de `orientacion` (+11: los cinco puentes, la dirección del dinero, Límites con y sin gastos, axe y 44 px en los dos temas, escritorio); se ajustan las de Deudas vacía, la pista de Día a día, Límites, Calendario, el plan del ingreso, los logros y Registrar.
+
 ### feat(orientacion): ORI.1c, Mis cuentas y Me deben en el teléfono · 2026-12-04
 
 [ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D1, D4 y D6. Ficha: [`contexto/orientacion.md`](contexto/orientacion.md). SW v905.

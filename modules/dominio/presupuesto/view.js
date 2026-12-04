@@ -8,6 +8,7 @@ import { S }                  from '../../core/state.js';
 import { f, esc as _esc, hoy } from '../../infra/utils.js';
 import { icon, iconoCategoria, tejaCategoria } from '../../infra/icons.js';
 import { htmlTinoSol } from '../../infra/ilustraciones.js';
+import { esPrimeraVisita, htmlPuente, htmlVerParaQue } from '../../ui/orientacion.js';
 import { htmlTecladoFinko } from '../../ui/teclado-finko.js';
 import { htmlFacturaSello } from '../../ui/factura.js';
 import { htmlRenglonPapel, htmlCifraPapel } from '../../ui/papel.js';
@@ -285,7 +286,7 @@ function _renderFranjaPlan(resumen, mes, avisos = []) {
   // grupo dice dónde se mide; la salida de los otros dos es esa misma línea.
   const SALIDAS = {
     'estilo-de-vida': { texto: 'Se mide aquí, con tus límites' },
-    'necesidades':    { href: '#compromisos', texto: 'Se mide en Por pagar' },
+    'necesidades':    { href: '#compromisos', texto: 'Se mide en tus fijos y deudas' },
     'ahorro':         { href: '#fondo',       texto: 'Se mide en Ahorro' },
   };
 
@@ -487,9 +488,11 @@ function _renderDetalleEstiloVida(anio, mes, presupuestoEV, notasCategoria = new
       const empieza = [...sinLimite].sort((a, b) => b.cantidad - a.cantidad || b.gastado - a.gastado)[0];
       return `
     <div class="estilo-limites estilo-limites--primera">
-      ${_renderPonleUnTope()}
+      ${_renderPonleUnTope(Boolean(empieza))}
       ${_renderLaQueMasUsas(empieza)}
-      ${_renderOtrasConGastos(sinLimite.filter(x => x.categoria !== empieza?.categoria))}
+      ${_renderOtrasConGastos(sinLimite.filter(x => x.categoria !== empieza?.categoria))}${empieza ? '' : `
+      ${htmlPuente({ lugar: 'gast', pregunta: 'Un límite se mide con lo que anotas en', destino: 'Gastos › Día a día' })}`}${esPrimeraVisita('presupuesto') ? `
+      ${htmlVerParaQue('presupuesto')}` : ''}
       ${extra}
     </div>`;
     }
@@ -633,15 +636,19 @@ function _renderSugerenciaLimite(s, anio, mes) {
  * GAS.15j ([ADR 196](../../../docs/DECISIONS/196-los-limites-del-lienzo.md)
  * D2): la primera vez, como la página 9 del lienzo: Tino con su paraguas de
  * hoja en una tarjeta, "Ponle un tope a lo que más gastas" y cuándo avisa
- * Finko (antes "¿Qué es un límite?" con tres pasos, GAS.13h).
+ * Finko (antes "¿Qué es un límite?" con tres pasos, GAS.13h). ORI.1d (ADR
+ * 215 D3): con gastos, Tino pequeño y solo el título; "La que más usas"
+ * ya dice por dónde empezar.
+ *
+ * @param {boolean} [conGastos]
  */
-function _renderPonleUnTope() {
+function _renderPonleUnTope(conGastos = false) {
   return `
-      <section class="limites-vacio" aria-labelledby="limites-vacio-t">
-        ${htmlTinoSol('reserva', { tamano: 104, clase: 'limites-vacio__tino' })}
+      <section class="limites-vacio${conGastos ? ' limites-vacio--chico' : ''}" aria-labelledby="limites-vacio-t">
+        ${htmlTinoSol('reserva', { tamano: conGastos ? 56 : 104, clase: 'limites-vacio__tino' })}
         <div class="limites-vacio__textos">
-          <h2 class="limites-vacio__titulo" id="limites-vacio-t">Ponle un tope a lo que más gastas</h2>
-          <p class="limites-vacio__texto">Finko te avisa cuando llegues al ${Math.round(UMBRAL_ALERTA * 100)} % del límite.</p>
+          <h2 class="limites-vacio__titulo" id="limites-vacio-t">Ponle un tope a lo que más gastas</h2>${conGastos ? '' : `
+          <p class="limites-vacio__texto">Finko te avisa cuando llegues al ${Math.round(UMBRAL_ALERTA * 100)} % del límite.</p>`}
         </div>
       </section>`;
 }
@@ -784,7 +791,7 @@ function _renderSuscripcionLarga(s) {
       <span class="nudge__icon" aria-hidden="true">${iconoCategoria('i-info')}</span>
       <div class="nudge__body">
         <p class="nudge__title">Llevas ${s.mesesPagados} meses pagando ${_esc(s.descripcion)}: ${f(s.costoAnual)} al año.</p>
-        <p class="nudge__desc">Si ya no lo usas, darlo de baja libera ese dinero. <a href="#compromisos" class="estilo-olla__link">Revisar en Por pagar</a></p>
+        <p class="nudge__desc">Si ya no lo usas, darlo de baja libera ese dinero. <a href="#compromisos" class="estilo-olla__link">Revisar tus fijos</a></p>
       </div>
     </div>`;
 }
@@ -1221,10 +1228,10 @@ export function textoMesHormiga({ cuantos = 0, gastado = 0 } = {}) {
 // donde el usuario sí puede hacer algo es el punto de estas filas: mandarlo al
 // Calendario, que ya no crea ni edita nada, era una puerta cerrada.
 const _MOTIVO_SIN_TOPE = {
-  'Vivienda':           'Se controla en Por pagar',
-  'Servicios públicos': 'Se controla en Por pagar',
-  'Gastos fijos':       'Se controla en Por pagar',
-  'Deudas':             'Se controla en Por pagar',
+  'Vivienda':           'Se controla en tus fijos',
+  'Servicios públicos': 'Se controla en tus fijos',
+  'Gastos fijos':       'Se controla en tus fijos',
+  'Deudas':             'Se controla en tus deudas',
   'Ahorro':             'Se controla en Ahorro',
   // SUS.1b (ADR 146 D5): ya no se ofrece como categoría; lo pequeño tiene su
   // propio límite en esta misma pantalla, por eso sin destino.

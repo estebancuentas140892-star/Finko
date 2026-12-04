@@ -164,7 +164,7 @@ function _panelEstado(f, movs) {
         ${_radio({ nombre: 'Cualquiera', name: 'mov-estado', valor: '', marcada: !f.estado, id: 'mov-estado-todos' })}
         ${opciones.map(o => _radio({ nombre: o.nombre, name: 'mov-estado', valor: o.valor, marcada: f.estado === o.valor, n: o.n, id: `mov-estado-${o.valor}` })).join('')}
       </div>
-      <p class="mov-hoja__nota">Lo pendiente está en Por pagar.</p>`;
+      <p class="mov-hoja__nota">Lo pendiente está en Gastos › Fijos y Deudas.</p>`;
 }
 
 function _panelCuentas(f, movs) {

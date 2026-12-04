@@ -587,7 +587,7 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
 .form-preguntas { gap: var(--fk-space-4); }
 /* Un plegable que guarda bloques opcionales ("Más opciones" del gasto fijo)
    se ve cuando uno de ellos está en pantalla; sus otros bloques, no. */
-.form-preguntas > :not([data-pregunta-on]):not(:has([data-pregunta-on])):not(input[type="hidden"]):not(.preguntas__cab):not(.mini-hoja):not(.papel-zona):not(.papel-ranura):not(.papel-teclado) { display: none; }
+.form-preguntas > :not([data-pregunta-on]):not(:has([data-pregunta-on])):not(input[type="hidden"]):not(.preguntas__cab):not(.mini-hoja):not(.papel-zona):not(.papel-ranura):not(.papel-teclado):not(.deuda-direccion):not(.deuda-puente) { display: none; }
 .form-preguntas [data-opcional]:not([data-pregunta-on]) { display: none; }
 .preguntas__cab { display: flex; flex-direction: column; gap: var(--fk-space-2); }
 /* Pasos con nombre (GF.2, ADR 177 D1): las `.etapas` de Registrar gasto. */
@@ -3749,7 +3749,10 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
   background: var(--fk-bg-elevated);
   box-shadow: 0 -1px 0 var(--fk-border-subtle);
 }
-.form-preguntas .papel-teclado > :not([data-pregunta-on]):not(:has([data-pregunta-on])):not(.preguntas__cab):not(.papel-sigues) { display: none; }
+/* ORI.1d (ADR 215 D3): la dirección del dinero ("Tú le debes a esta persona")
+   se ve en todas las preguntas y "¿Es al revés?" decide en identidad.css
+   cuándo se ve; el motor no los esconde. */
+.form-preguntas .papel-teclado > :not([data-pregunta-on]):not(:has([data-pregunta-on])):not(.preguntas__cab):not(.papel-sigues):not(.deuda-direccion):not(.deuda-puente) { display: none; }
 .papel-teclado .preguntas__cab { gap: 4px; }
 .papel-teclado :is(.preg__n, .preguntas__ctx, .preg__opcional) { display: none; }
 .papel-teclado .preg__fila { display: flex; align-items: flex-start; }

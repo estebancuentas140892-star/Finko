@@ -12,6 +12,7 @@ import { S } from '../../../core/state.js';
 import { f, esc as _esc, fechaLegible, hoy } from '../../../infra/utils.js';
 import { icon, emptyArt, tejaCategoria } from '../../../infra/icons.js';
 import { htmlTinoSol } from '../../../infra/ilustraciones.js';
+import { htmlPuente } from '../../../ui/orientacion.js';
 import { SALDO_MASCARA_CUENTA, inicialesDe } from '../../../infra/render.js';
 import { resolverMarca, tejaMarca } from '../../../infra/marcas.js';
 import {
@@ -1427,8 +1428,10 @@ const _CAMINOS_DEUDAS = [
 /**
  * La pestaña Deudas sin deudas (GAS.8e, ADR 182 D5). GAS.10g (ADR 185 D8):
  * un solo Tino, sin el sol, la pregunta y lo que hace Finko, dos tarjetas
- * lado a lado (Con una entidad, Con una persona) con "+ Agregar", y la
- * calma en una línea. Cabe en 393 x 740 sin desplazar.
+ * lado a lado (Con una entidad, Con una persona) con "+ Agregar". ORI.1d
+ * (ADR 215 D3): al pie, el puente a Me deben, la confusión más común del
+ * bloque; reemplaza la calma ("Si no le debes a nadie..."), que el puente
+ * ya responde. Cabe en 393 x 740 sin desplazar.
  */
 function _renderVacioDeudas() {
   const caminos = _CAMINOS_DEUDAS.map(c => `
@@ -1448,7 +1451,7 @@ function _renderVacioDeudas() {
         <p class="dia-nuevo__texto">Anótalo y Finko te dice cuánto debes, a quién y cuándo pagas.</p>
       </div>
       <ul class="vacio-caminos deudas-vacio__caminos" aria-label="Qué deuda quieres anotar">${caminos}</ul>
-      <p class="deudas-vacio__calma">Si no le debes a nadie, no tienes que hacer nada aquí.</p>
+      ${htmlPuente({ lugar: 'personales', pregunta: '¿Alguien te debe a ti?' })}
     </div>`;
 }
 
@@ -1509,7 +1512,8 @@ const _FIJOS_SUGERIDOS = [
  * La pestaña Fijos sin fijos. GAS.15h ([ADR 195](../../../../docs/DECISIONS/195-los-fijos-del-lienzo.md)
  * D2), como la página 4 del lienzo: una tarjeta con Tino y su calendario a la
  * izquierda y la frase a la derecha; debajo, "¿Cuál pagas? Empieza con uno" en
- * tejas de cuatro por fila, cada una en el tono de su familia.
+ * tejas de cuatro por fila, cada una en el tono de su familia. ORI.1d (ADR
+ * 215 D3): al pie, el puente a Deudas: la cuota del carro no es un fijo.
  */
 function _renderVacioFijos() {
   const chips = _FIJOS_SUGERIDOS.map(x => `
@@ -1531,6 +1535,7 @@ function _renderVacioFijos() {
       </div>
       <p class="fijos-vacio__pregunta" id="fijos-vacio-pregunta">¿Cuál pagas? Empieza con uno</p>
       <ul class="fijos-vacio__chips" aria-labelledby="fijos-vacio-pregunta" data-tejas=".fijos-vacio__nombre">${chips}</ul>
+      ${htmlPuente({ lugar: 'deudas', pregunta: '¿Es la cuota de un crédito?', destino: 'Va en Gastos › Deudas' })}
     </div>`;
 }
 
