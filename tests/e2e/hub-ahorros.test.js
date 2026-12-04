@@ -4,9 +4,9 @@
  * Cubre:
  * - Menú "Más" v2 (NAV2.1a, ADR 040): hoja agrupada, tile activo por dominio,
  *   toggle de tema.
- * - Ahorro abre directo en el fondo (ADR 125): la casa `#ahorro` de DIS.18 se
- *   retiró, un enlace viejo a `#ahorro` llega a `#fondo` y las cuatro lentes
- *   se recorren con su barra, sin "volver" a una pantalla de arriba.
+ * - Ahorro abre en Todo (AHO.1a, ADR 212 D2, revisa el ADR 125): `#ahorro`
+ *   dice cuánto tienes guardado y las cinco lentes se recorren con su riel,
+ *   sin "volver" a una pantalla de arriba.
  * - Sidebar desktop: la fila "Ahorro" abre el fondo y despliega las cuatro.
  */
 
@@ -45,7 +45,7 @@ async function seedConAhorros(page) {
 
 // ── MÓVIL: menú Más y la entrada a Ahorro ───────────────────────────────────
 
-test.describe('Ahorro en el teléfono (AH.7a, ADR 125)', () => {
+test.describe('Ahorro en el teléfono (AH.7a, ADR 212)', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
   test('el menú Más queda en dos rótulos que sí excluyen (ADR 069)', async ({ page }) => {
@@ -74,7 +74,7 @@ test.describe('Ahorro en el teléfono (AH.7a, ADR 125)', () => {
     ]);
   });
 
-  test('la entrada "Ahorro" de la barra inferior abre directo el fondo, sin abrir "Más" (ADR 125)', async ({ page }) => {
+  test('la entrada "Ahorro" de la barra inferior abre Todo, sin abrir "Más" (ADR 212 D2)', async ({ page }) => {
     await seedVacio(page);
     await page.goto('/#dash');
     await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
@@ -82,10 +82,10 @@ test.describe('Ahorro en el teléfono (AH.7a, ADR 125)', () => {
     await expect(page.locator('#modal-mas a[href="#ahorro"]')).toHaveCount(0);
     await page.click('.nav-item--mobile-only[data-section="ahorro"]');
 
-    await expect(page.locator('#sec-fondo.active')).toBeVisible();
-    await expect(page.locator('#title-fondo')).toHaveText('Fondo de emergencia');
-    await expect(page.locator('#sec-fondo .bloque-tabs__tab[data-section="fondo"]')).toHaveClass(/active/);
-    await expect(page.locator('#sec-ahorro')).toHaveCount(0);
+    await expect(page.locator('#sec-ahorro.active')).toBeVisible();
+    await expect(page.locator('#sec-ahorro .bloque-ahorro__titulo')).toHaveText('Ahorro');
+    await expect(page.locator('#sec-ahorro .bloque-tabs__tab[data-section="ahorro"]')).toHaveClass(/active/);
+    await expect(page.locator('#sec-ahorro .ahorro-banda__rotulo')).toHaveText('Tienes guardado');
   });
 
   test('el tile "Calendario" abre la sección y cierra la hoja (AH.7a)', async ({ page }) => {
@@ -122,16 +122,17 @@ test.describe('Ahorro en el teléfono (AH.7a, ADR 125)', () => {
     await expect(page.locator('body')).not.toHaveClass(/light-theme/);
   });
 
-  // ADR 125: la casa se retiró. Un enlace o marcador viejo a #ahorro no se
-  // pierde: llega al fondo. Y ninguna lente ofrece subir a una pantalla que ya
-  // no existe; ir de lado es la barra.
-  test('un enlace viejo a #ahorro llega al fondo y ninguna lente tiene "volver"', async ({ page }) => {
+  // ADR 212 D2: `#ahorro` es Todo, con lo guardado en las cuatro formas.
+  // Ninguna lente ofrece subir a otra pantalla; ir de lado es el riel.
+  test('#ahorro suma lo guardado y ninguna lente tiene "volver"', async ({ page }) => {
     await seedConAhorros(page);
     await page.goto('/#ahorro');
-    await page.waitForSelector('#sec-fondo.active', { timeout: 10_000 });
-    await expect(page).toHaveURL(/#fondo$/);
+    await page.waitForSelector('#sec-ahorro.active', { timeout: 10_000 });
+    await expect(page).toHaveURL(/#ahorro$/);
+    await expect(page.locator('#sec-ahorro .ahorro-banda__total')).toHaveText('$1.500.000');
+    await expect(page.locator('#sec-ahorro .ahorro-pildora')).toHaveCount(4);
 
-    for (const hash of ['#fondo', '#apartados', '#metas', '#inversion']) {
+    for (const hash of ['#ahorro', '#fondo', '#apartados', '#metas', '#inversion']) {
       await page.evaluate((h) => { window.location.hash = h; }, hash);
       const sec = page.locator(`${hash.replace('#', '#sec-')}.active`);
       await expect(sec).toHaveCount(1);
@@ -140,7 +141,7 @@ test.describe('Ahorro en el teléfono (AH.7a, ADR 125)', () => {
     }
   });
 
-  test('la pestaña "Ahorro" se resalta en las cuatro lentes, y "Más" se queda apagado (AH.7a)', async ({ page }) => {
+  test('la pestaña "Ahorro" se resalta en Todo y en las cuatro lentes, y "Más" se queda apagado (AH.7a)', async ({ page }) => {
     await seedVacio(page);
     await page.goto('/#fondo');
     await page.waitForSelector('#sec-fondo.active', { timeout: 10_000 });
@@ -151,7 +152,7 @@ test.describe('Ahorro en el teléfono (AH.7a, ADR 125)', () => {
     await expect(masBtn).not.toHaveClass(/active/);
     await expect(masBtn.locator('.nav-item__label')).toHaveText('Más');
 
-    for (const hija of ['fondo', 'metas', 'apartados', 'inversion']) {
+    for (const hija of ['ahorro', 'fondo', 'metas', 'apartados', 'inversion']) {
       await page.evaluate((h) => { window.location.hash = `#${h}`; }, hija);
       await page.waitForSelector(`#sec-${hija}.active`, { timeout: 5_000 });
       await expect(ahorroBtn).toHaveClass(/active/);
@@ -186,32 +187,43 @@ test.describe('Ahorro en el teléfono (AH.7a, ADR 125)', () => {
   // Gastos cambiar de lente cuesta 1 toque. ADR 104: ir de lado es la misma
   // barra que la de Gastos, no una fila de chips que parece un filtro. ADR
   // 125: sin casa, la barra es la única forma de recorrer el bloque.
-  test('las cuatro modalidades se alcanzan entre sí con un toque (ADR 069 D7, ADR 104)', async ({ page }) => {
+  test('las cinco lentes se alcanzan entre sí con un toque (ADR 069 D7, ADR 104, ADR 212 D1)', async ({ page }) => {
     await seedConAhorros(page);
     await page.goto('/#metas');
     await page.waitForSelector('#sec-metas.active', { timeout: 10_000 });
 
     const celdas = page.locator('#sec-metas .bloque-tabs--ahorro .bloque-tabs__tab');
-    // ADR 098 D3: cuatro celdas.
-    await expect(celdas).toHaveText(['Fondo', 'Reservas', 'Metas', 'Inversión']);
-    await expect(celdas.first()).toHaveAttribute('aria-label', 'Fondo de emergencia');
+    // ADR 212 D1: Todo y las cuatro modalidades.
+    await expect(celdas).toHaveText(['Todo', 'Fondo', 'Reservas', 'Metas', 'Inversión']);
+    await expect(celdas.nth(1)).toHaveAttribute('aria-label', 'Fondo de emergencia');
     await expect(celdas.filter({ hasText: 'Metas' })).toHaveClass(/active/);
 
     // De Metas a Reservas con un toque.
-    await celdas.nth(1).click();
+    await celdas.nth(2).click();
     await page.waitForSelector('#sec-apartados.active', { timeout: 5_000 });
     await expect(page.locator('#sec-apartados .bloque-tabs__tab[data-section="apartados"]'))
       .toHaveClass(/active/);
     // La barra inferior sigue diciendo el bloque mientras la de lentes dice el lugar.
     await expect(page.locator('.nav-item--mobile-only[data-section="ahorro"]')).toHaveClass(/active/);
 
-    // Las cuatro caben sin desplazar la barra (R9), también a 320 (ADR 104 D2).
-    for (const ancho of [390, 320]) {
-      await page.setViewportSize({ width: ancho, height: 700 });
-      const desborda = await page.locator('#sec-apartados .bloque-tabs').evaluate(
-        el => el.scrollWidth > el.clientWidth + 1);
-      expect(desborda, `la barra de Ahorro se desliza a ${ancho}px`).toBe(false);
-    }
+    // A 390 las cinco caben. A 320 el riel se desliza (ADR 212 D1, revisa la
+    // R9 para este bloque): la celda vigente queda entera a la vista y el
+    // lado que tiene más se desvanece.
+    const riel = page.locator('#sec-apartados .bloque-tabs');
+    const desborda = await riel.evaluate(el => el.scrollWidth > el.clientWidth + 1);
+    expect(desborda, 'el riel de Ahorro se desliza a 390px').toBe(false);
+
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.evaluate(() => { window.location.hash = '#inversion'; });
+    await page.waitForSelector('#sec-inversion.active', { timeout: 5_000 });
+    const rielInv = page.locator('#sec-inversion .bloque-tabs');
+    await expect(rielInv).toHaveClass(/bloque-tabs--mas-izq/);
+    const entera = await rielInv.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      const t = el.querySelector('.bloque-tabs__tab.active').getBoundingClientRect();
+      return t.left >= r.left - 1 && t.right <= r.right + 1;
+    });
+    expect(entera, 'Inversión se ve entera a 320px').toBe(true);
   });
 
   // AH1: tres textos mandaban al usuario móvil a "la pestaña Fondo (arriba)",
@@ -377,7 +389,7 @@ test.describe('DIS.18 - sidebar desktop', () => {
     await expect(compromisos.locator('a[href="#personales"] .nav-item__label')).toHaveText('Me deben');
 
     // Mi dinero: las cuentas y Ahorro con sus 4 modalidades anidadas. La fila
-    // "Ahorro" abre el fondo (ADR 125): ya no hay casa a la cual llevar.
+    // "Ahorro" abre el fondo (ADR 125): Todo es del teléfono (ADR 212 D2).
     const miDinero = page.locator('.nav-group', { has: page.locator('#nav-label-mi-dinero') });
     await expect(miDinero.locator('a')).toHaveCount(6);
     await expect(miDinero.locator('a').first()).toHaveAttribute('href', '#tesoreria');

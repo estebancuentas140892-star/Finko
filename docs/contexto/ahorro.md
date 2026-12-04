@@ -1,6 +1,6 @@
 # Ficha de contexto: Ahorro
 
-> Revisado: 2026-11-19 (AH.9).
+> Revisado: 2026-12-03 (AHO.1a).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md).
 
@@ -86,31 +86,35 @@
 
 ---
 
-## Entrada a Ahorro y las cuatro lentes (dominio `ahorro` + `ui/bloque-ahorro.js`)
+## Entrada a Ahorro, el riel y Todo (dominio `ahorro` + `ui/bloque-ahorro.js` + `ui/ahorro-todo.js`)
 
-- **Objetivo**          : que "Ahorro" lleve directo a las cuatro modalidades (Fondo, Reservas, Metas e Inversión) y que se pueda ir de una a otra con un toque, sin una pantalla de resumen en medio.
-- **Estado actual**     : estable. **La casa de Ahorro se retiró** (2026-11-05, [ADR 125](../DECISIONS/125-ahorro-abre-en-el-fondo.md), pedido de Esteban): la entrada de la barra inferior y la fila de la barra lateral abren `#fondo`; `#ahorro` redirige ahí; las cuatro secciones ya no tienen "‹ Ahorro". En el teléfono se recorren con la barra de lentes (ADR 104) y en escritorio con el sub-nivel del sidebar (INT.1b).
-- **Verificado contra** : ADR 125 (2026-11-05).
+- **Objetivo**          : que "Ahorro" diga cuánto tienes guardado y para qué, y que se pueda ir de una forma de ahorro a otra con un toque.
+- **Estado actual**     : en cambio por el lienzo "Finko · Ahorro" ([ADR 212](../DECISIONS/212-ahorro-del-lienzo.md), AHO.1). **AHO.1a (2026-12-03)**: en el teléfono el bloque tiene una sola cabecera (teja, "Ahorro" y el ojo de la lente) con el riel `Todo | Fondo | Reservas | Metas | Inversión` y la línea de para qué sirve cada lente; los encabezados propios se ocultan. La entrada "Ahorro" de la barra de abajo abre **Todo** (`#ahorro`): lo guardado en las cuatro formas, el estante de metas, lo que pide atención y los últimos aportes. La fila "Ahorro" del sidebar sigue abriendo `#fondo`.
+- **Verificado contra** : ADR 212 D1 y D2 (2026-12-03).
 
 **Dónde vive**
 
 | Pieza | Archivo | Ancla | Línea |
 |---|---|---|---|
-| Orden y etiquetas de las cuatro | `modules/dominio/ahorro/logic.js` | `MODALIDADES_AHORRO` (con `cuando`), `partirEtiquetaModalidad()` | |
-| Barra de las cuatro (solo bajo 1024px) | `modules/ui/bloque-ahorro.js` + `index.html` | `MODALIDADES_BLOQUE_AHORRO`, `initBloqueAhorro()`, `sincronizarBloqueAhorro()` (punto de Reservas), slots `#chips-fondo`/`#chips-apartados`/`#chips-metas`/`#chips-inversion` | |
-| `#ahorro` lleva al fondo | `modules/infra/router.js` | `REDIRECTS` | |
-| Entradas "Ahorro" (barra inferior y sidebar) | `index.html` | `.nav-item--mobile-only[data-section="ahorro"]`, `[aria-controls="nav-subnav-ahorro"]`, las dos con `href="#fondo"` | |
-| Resaltado del grupo | `modules/ui/shell.js` | `GRUPO_AHORRO`, `markActiveNav()`, `_syncSubnavAhorro()` | |
+| Orden y etiquetas de las cuatro | `modules/dominio/ahorro/logic.js` | `MODALIDADES_AHORRO` (con `para`), `partirEtiquetaModalidad()`, `tituloCompromiso()` | |
+| Cabecera y riel (solo bajo 1024px) | `modules/ui/bloque-ahorro.js` + `index.html` | `MODALIDADES_BLOQUE_AHORRO` (Todo primero), `htmlBloqueAhorro()`, `initBloqueAhorro()`, `marcarDesborde()`, slots `#chips-ahorro`/`#chips-fondo`/`#chips-apartados`/`#chips-metas`/`#chips-inversion` | |
+| Todo | `modules/ui/ahorro-todo.js` + `#sec-ahorro` | `modeloAhorroTodo()`, `htmlAhorroTodo()`, `initAhorroTodo()` (acción `ahorro-ver-aportes`) | |
+| Ruta `#ahorro` | `modules/infra/router.js` | `SECTIONS` (`sec-ahorro`); ya no está en `REDIRECTS` | |
+| Entradas "Ahorro" | `index.html` | `.nav-item--mobile-only[data-section="ahorro"]` (`href="#ahorro"`), `[aria-controls="nav-subnav-ahorro"]` (`href="#fondo"`) | |
+| Resaltado del grupo | `modules/ui/shell.js` | `GRUPO_AHORRO` (con `ahorro`), `markActiveNav()`, `_syncSubnavAhorro()` | |
+| CSS | `styles/identidad.css` | bloque "AHO.1a" al final | |
 
 **Riesgos**:
 
-- **`data-section="ahorro"` nombra el grupo, no una ruta.** Ninguna de las dos entradas se marca vigente por el bucle general de `markActiveNav()`; la de la barra inferior la enciende `GRUPO_AHORRO`. Si alguien les pone `data-section="fondo"`, el fondo quedaría marcado dos veces en el sidebar.
-- **El orden de `MODALIDADES_AHORRO` decide cuál abre Ahorro**: la primera. Reordenarla cambia la puerta del bloque, no solo la barra.
+- **Todo suma cuatro dominios**: vive en `ui/` (ADN 10) y usa las acciones de cada uno. Si una cifra de Todo no cuadra con su lente, el cálculo está en el dominio, no acá.
+- **Metas en Todo cuenta solo las metas en curso** (`resumenMetas`), como la tarjeta de Metas.
+- **El encabezado oculto de cada lente sigue mandando**: su primario lo lee el botón central y su `h1` la barra de escritorio.
 
-**Cambios pendientes**: el tablero de Ahorro de Claude Design (`Diseño Finko/`, "rediseño2") se aplica sobre las cuatro lentes; sus tres pantallas de la "Casa de Ahorro" no.
+**Cambios pendientes**: AHO.1b a 1g ([`board/ahorro.md`](../board/ahorro.md)).
 
 **Cambios realizados**:
 
+- 2026-12-03 (**AHO.1a**, [ADR 212](../DECISIONS/212-ahorro-del-lienzo.md) D1 y D2, revisa el 125): una cabecera "Ahorro" con el riel de cinco y la línea de para qué; nace Todo en `#ahorro` y la barra de abajo abre ahí.
 - 2026-11-05 ([ADR 125](../DECISIONS/125-ahorro-abre-en-el-fondo.md)): se retira la casa de Ahorro; "Ahorro" abre el fondo en todos los anchos, `#ahorro` redirige y las cuatro pierden el "‹ Ahorro".
 - 2026-10-29 (**MV2.12**, [ADR 104](../DECISIONS/104-una-sola-barra-para-ir-de-lado.md)): las hijas y la casa dibujan la barra de lentes de Gastos en vez de chips; Reservas avisa con un punto ámbar cuando una reserva está lista para reiniciar.
 - 2026-10-29 (MV2.1, [ADR 098](../DECISIONS/098-finko-movil-2-primera-entrega.md) D3, cambia el 069 D7): la casa sale de la fila; las cuatro van en cuatro columnas con la etiqueta corta (`partirEtiquetaModalidad()`), también en la fila de la casa, y el chip vigente se ve.

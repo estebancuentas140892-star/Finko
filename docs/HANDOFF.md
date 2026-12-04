@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-03. Última tarea cerrada: CYA.2c, Tu situación del lienzo (cierra ADR 211).
+> Revisado: 2026-12-03. Última tarea cerrada: AHO.1a, la cabecera del bloque Ahorro y Todo (ADR 212).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 6676/6676 (2026-12-03, CYA.2c) |
-| Tests E2E | 717/717 (2 saltadas) (2026-12-03, CYA.2c, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 6689/6689 (2026-12-03, AHO.1a) |
+| Tests E2E | 717/717 (2 saltadas) (2026-12-03, AHO.1a, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15; la primera corrida en frío da 91) |
 | Cobertura lógica | 99,6 % líneas |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**AHO.1a - la cabecera del bloque Ahorro y Todo, 2026-12-03**
+"Ahorro" con el riel de cinco y la lente Todo: lo guardado, el estante de metas, lo que pide atención y los últimos aportes ([ADR 212](DECISIONS/212-ahorro-del-lienzo.md) D1 y D2). SW v894.
 
 **CYA.2c - Tu situación del lienzo, 2026-12-03**
 La salud en una escala por tramos, los factores en la tarjeta y tienes y debes en la misma escala; cierra el lienzo ([ADR 211](DECISIONS/211-calendario-y-analisis-en-el-telefono.md) D16). SW v893.
@@ -37,15 +40,13 @@ El periodo en una fila con su hoja, el total en el bosque con gráficas que se c
 **CYA.1 - el Calendario del teléfono en el lienzo, 2026-12-03**
 La banda del mes, el mes con marcas, la agenda partida por tu ingreso y el día como hoja de taco ([ADR 211](DECISIONS/211-calendario-y-analisis-en-el-telefono.md) D1 a D9). SW v890.
 
-**MCD.1i - "Me pagó" en el talón, 2026-12-02**
-El talón baja con lo que te paga y dice qué queda; "Entra a" con lo que tendrá la cuenta; cierra MCD.1 ([ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D12). SW v889.
-
 ---
 
 ## 3. Qué sigue
 
-- **Calendario y Análisis en el teléfono** ([ADR 211](DECISIONS/211-calendario-y-analisis-en-el-telefono.md)): aplicado entero (CYA.1 a CYA.2c, 2026-12-03). Falta probarlo en el Redmi con la letra al 115 %.
-- **Mis cuentas y Me deben en papel** ([ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md), MCD.1): aplicada entera (MCD.1a a 1i, 2026-12-02), las dos secciones en el teléfono. Falta probarla en el Redmi con la letra al 115 %.
+- **Ahorro del lienzo** ([ADR 212](DECISIONS/212-ahorro-del-lienzo.md), AHO.1): AHO.1a cerrada; siguen AHO.1b a 1g ([`board/ahorro.md`](board/ahorro.md)).
+- **Calendario y Análisis en el teléfono** ([ADR 211](DECISIONS/211-calendario-y-analisis-en-el-telefono.md)): aplicado entero. Falta el Redmi al 115 %.
+- **Mis cuentas y Me deben en papel** ([ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md)): aplicada entera. Falta el Redmi al 115 %.
 - **Cada dato en su sitio** ([ADR 202](DECISIONS/202-cada-dato-en-su-sitio.md), [203](DECISIONS/203-lo-esencial-en-la-fila-el-resto-en-la-factura.md)): SIT.1 y SIT.2 aplicadas enteras; Movimientos ya usa la fila de Día a día en el teléfono ([ADR 204](DECISIONS/204-movimientos-con-la-fila-de-dia-a-dia.md)).
 - **Movimientos, Gastos y teléfonos** ([ADR 200](DECISIONS/200-movimientos-buscar-y-filtrar.md), [199](DECISIONS/199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md), [198](DECISIONS/198-gastos-accesibles.md)): lienzos aplicados. Falta TalkBack, `text-scale` en el Redmi al 115 % y la isla de un iPhone instalado.
 - **Gastos en el teléfono** ([ADR 182](DECISIONS/182-gastos-cada-cosa-con-su-forma-y-su-color.md)): GAS.8a a 8h cerradas; faltan las poses de Tino que entrega Esteban ([`board/gastos.md`](board/gastos.md)).

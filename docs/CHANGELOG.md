@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(ahorro): AHO.1a, la cabecera del bloque y Todo · 2026-12-03
+
+[ADR 212](DECISIONS/212-ahorro-del-lienzo.md) D1 y D2, del lienzo "Finko · Ahorro" (pedido directo); revisa el ADR 125. Ficha: [`contexto/ahorro.md`](contexto/ahorro.md). SW v894.
+
+- **Una cabecera para el bloque**: teja, "Ahorro" y el ojo de la lente en las cinco; el riel `Todo | Fondo | Reservas | Metas | Inversión` con la vigente en píldora y su rayita, y bajo el riel para qué sirve la lente. A 320 px el riel se desliza, con la vigente entera y un desvanecido del lado que tiene más.
+- **Todo (`#ahorro`)**, que abre la entrada "Ahorro": "Tienes guardado" en el bosque con las cuatro píldoras; el estante de metas con su silueta y "Casi"; "Pide tu atención" (la reserva que vence, la lista para usar y el compromiso del fondo, cada una con su botón); y los tres últimos aportes con "Ver todos" hacia Movimientos.
+- Pruebas: `ahorro-todo.test.js` (11) y `bloque-ahorro.test.js` con Todo; `router.test.js`, `hub-ahorros` y `movil-mv2` al ADR 212.
+
 ### feat(analisis): CYA.2c, Tu situación del lienzo · 2026-12-03
 
 [ADR 211](DECISIONS/211-calendario-y-analisis-en-el-telefono.md) D16; cierra CYA.2 y el lienzo "Finko · Calendario y Análisis", aplicado entero. Ficha: [`contexto/analisis.md`](contexto/analisis.md). SW v893.

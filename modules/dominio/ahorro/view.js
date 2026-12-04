@@ -29,12 +29,10 @@ import {
   cifraCobertura,
   tramosCobertura,
   inicioPeriodoSiguiente,
+  tituloCompromiso,
 } from './logic.js';
 import { montosOcultos } from '../../infra/privacidad.js';
 import { htmlCampoGuardadoEn, lugarGuardado } from '../../infra/guardado-en.js';
-
-const _MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
-  'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
 /** Bajo 1024px el Fondo se pinta con la anatomía del tablero (ADR 133 D2). */
 export function fondoEnTelefono() {
@@ -329,8 +327,7 @@ function _cabezaFondoTelefono({ colchon, metaMeses, enCero, completado, montoTot
  */
 function _compromisoTelefono(compromisoMensual, aportes, sugerencia, frecuencia, m) {
   const hoyISO = hoy();
-  const titulo = { Diario: 'Tu compromiso de hoy', Semanal: 'Tu compromiso de esta semana', Quincenal: 'Tu compromiso de esta quincena' }[frecuencia]
-    ?? `Tu compromiso de ${_MESES[Number(hoyISO.slice(5, 7)) - 1]}`;
+  const titulo = tituloCompromiso(frecuencia, hoyISO);
   const p = compromisoMensual > 0
     ? progresoCompromiso(compromisoMensual, aportadoEnPeriodo(aportes, hoyISO, frecuencia), hoyISO, frecuencia)
     : null;

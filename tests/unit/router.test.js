@@ -18,6 +18,7 @@ function montarDom() {
       <section class="section" id="sec-dash" tabindex="-1"></section>
       <section class="section" id="sec-gast" tabindex="-1"></section>
       <section class="section" id="sec-tesoreria" tabindex="-1"></section>
+      <section class="section" id="sec-ahorro" tabindex="-1"></section>
       <section class="section" id="sec-fondo" tabindex="-1"></section>
     </div>
     <div class="modal-overlay" id="modal-cuenta">
@@ -66,12 +67,13 @@ describe('el foco al navegar', () => {
   });
 });
 
-// ADR 125: la casa de Ahorro se retiró. Un enlace o bookmark viejo a #ahorro
-// llega al fondo, la primera lente, y la barra de direcciones lo dice.
-describe('#ahorro lleva al fondo', () => {
-  it('muestra el fondo y reescribe el hash', async () => {
+// ADR 212 D2 (revisa el 125): #ahorro ya no redirige al fondo; es la lente
+// Todo del bloque, con sección propia.
+describe('#ahorro abre Todo', () => {
+  it('muestra su sección y conserva el hash', async () => {
     await ir('#ahorro');
-    expect(document.getElementById('sec-fondo').classList.contains('active')).toBe(true);
-    expect(location.hash).toBe('#fondo');
+    expect(document.getElementById('sec-ahorro').classList.contains('active')).toBe(true);
+    expect(document.getElementById('sec-fondo').classList.contains('active')).toBe(false);
+    expect(location.hash).toBe('#ahorro');
   });
 });

@@ -1,0 +1,84 @@
+# ADR 212 - Ahorro del lienzo: Todo, la libreta y aportar en papel
+
+**Estado:** Aceptada. En aplicación por rebanadas: AHO.1a (D1 y D2) el 2026-12-03.
+**Fecha:** 2026-12-03
+**Autores:** el pedido de Esteban ("vamos a aplicar los cambios sugeridos en este enlace"), con el lienzo de Claude Design "Finko · Ahorro" (`https://claude.ai/artifact/KY5c3WW4FUfFRmyDGRZGdQ`, fuera del repo; 21 tableros: inventario, Todo en los dos temas, las cuatro lentes, la meta, la meta lograda, Metas vacía, nueva meta en cuatro pasos, aportar a una meta y al fondo, y pruebas a 320, 360, 375 y 430 px); Claude Opus 5.5 (implementación)
+**Relación:** **Revisa** el [ADR 125](125-ahorro-abre-en-el-fondo.md): "Ahorro" vuelve a tener una pantalla de arriba, Todo (`#ahorro`), pero no es la casa de DIS.18: suma, no resume carriles, y es una lente más del riel, no un nivel encima. **Revisa** para este bloque la R9 del [ADR 098](098-finko-movil-2-primera-entrega.md) D3 y el [ADR 104](104-una-sola-barra-para-ir-de-lado.md): con cinco lentes el riel se desliza cuando no cabe. **Revisa** el [ADR 133](133-ahorro-del-adulto-en-el-telefono.md) D5 (la fila y la hoja de una meta) y, para los nombres del estante, el [ADR 202](202-cada-dato-en-su-sitio.md) D5 (el lienzo los deja partir con guion). **Extiende** el papel y el teclado de los [ADR 208](208-papel-y-teclado.md) y [209](209-un-papel-para-cada-operacion.md) a nueva meta y a los aportes. Escritorio no cambia; el ojo sigue siendo uno por sección ([ADR 166](166-un-ojo-por-seccion.md)).
+
+---
+
+## Contexto
+
+El inventario del lienzo compara la app de hoy contra lo propuesto: Ahorro abre en el Fondo (ADR 125) y nada dice cuánto tienes guardado en total; el título cambia en cada lente y "Fondo de emergencia" ocupa dos renglones; las filas de Metas y Reservas se ven iguales; nueva meta y aportar no tienen papel ni teclado; el aporte no dice qué cambia antes de confirmarlo; la ficha de una meta es una tabla de datos y sus aportes no se ven; "te faltan" queda solo en un renglón a 393 px.
+
+Lo que el lienzo dice que **no existe y no se inventa**: retirar dinero de una meta, dinero inicial al crear una meta, fecha o nota en el aporte a una meta o reserva, historia anterior a la v50, qué pasa con el dinero de una meta lograda, y transferencias.
+
+## Decisión
+
+### D1. Una cabecera para el bloque, con un riel de cinco
+
+En las cinco lentes, la misma fila: la teja verde de Ahorro, "Ahorro" y el ojo (el de la lente, ADR 166). Debajo, el riel `Todo | Fondo | Reservas | Metas | Inversión`: la vigente en píldora con una rayita del acento. Si no cabe (320 px, o la letra grande), se desliza y el lado que tiene más se desvanece; la vigente queda entera a la vista; ninguna palabra se parte. Bajo el riel, para qué sirve la lente ("Para cuando algo se dañe o te quedes sin ingresos"); en Todo esa línea va bajo el nombre: "Lo que guardas y para qué". El encabezado propio de cada sección se oculta en el teléfono, con su primario dentro para el botón central.
+
+### D2. Todo: lo guardado y lo que pide tu atención
+
+`#ahorro` es la lente Todo y la entrada "Ahorro" de la barra de abajo abre ahí. Arriba, el bosque con anillos: "Tienes guardado", la suma y cuatro píldoras (Fondo, Reservas, Metas, Inversión) que llevan a su lente. Metas cuenta solo las metas en curso. Debajo:
+
+- **Tus metas**: "3 en curso · 25% reunido" y un estante con las tres más cercanas (con plazo primero), cada una con su silueta, su porcentaje ("Casi" desde el 80 %) y su nombre; tocar abre la meta.
+- **Pide tu atención**: la reserva que vence en 30 días y no está reunida ("Vence el 15 de dic, en 12 días", y "Vas un aporte atrás" si va atrás) con su "+"; la reserva lista ("Ya la reuniste: márcala cuando la uses") con su visto; el compromiso del fondo que falta ("Te faltan $150.000 · quedan 12 días") con su "+".
+- **Últimos aportes**: los tres más nuevos de metas, reservas y fondo, con su día ("Martes 1 de dic · desde Nequi"; el del fondo, "sigue en tus cuentas") y "Ver todos", que abre Movimientos con "Ahorro y metas".
+
+### D3. Metas
+
+La tarjeta morada "Reunido en tus 3 metas" con su barra y "25% de $31.300.000 · te faltan $23.400.000"; el aviso del fondo con "Ir al fondo"; "Con plazo": la más cercana en grande (silueta de 92, porcentaje, "En 27 días", cuánto falta, lo reunido de cuánto, la fecha entera, el plan "2 aportes de $245.000, uno por quincena" y "Aportar $245.000") y las demás en filas con su silueta; "Sin plazo" con "Ponle fecha"; "Cumplidas" con "Lograda el 30 de nov"; al final, "Nueva meta". Sale la pista "Toca + para aportar".
+
+### D4. Metas vacía
+
+Tino en un sol, "¿Para qué quieres ahorrar?", lo que hace una meta y "Crear mi primera meta"; debajo, el aviso de que los pagos que ya sabes que llegan van en Reservas, con su enlace.
+
+### D5. La libreta de una meta
+
+La ficha de una meta es papel: lomo morado y sello "META"; la silueta de 96 con "Reuniste" y el porcentaje; renglones que se tocan para cambiarlos (Necesitas, Para el, Guardado en, Es para) y el plan, que no se toca; un corte perforado y "Tus aportes" como libreta, con el día, de dónde salió y el saldo que va quedando, y al final "Antes: lo que ya tenías al empezar a anotar". Al pie, "Toca un renglón para cambiarlo." y "Aportar".
+
+### D6. La meta lograda
+
+Tino "Lograste tu meta", la silueta llena en verde, "Reuniste" y el sello "LOGRADA" con su fecha; "Necesitabas" en verde, dónde estaba guardado y para qué era; la libreta; sin "Aportar".
+
+### D7. Nueva meta en papel y teclado
+
+"Tu meta" en papel, pregunta por pregunta: qué es (tejas con silueta: Viajes, Vivienda, Vehículo, Computador, Celular, Educación, Hijo(s), Boda, Emprendimiento y "Otra: eliges su ícono"; o "Prefiero no elegir"), cuánto (el teclado de Finko, la cifra en palabras), para cuándo (un calendario con "Sin fecha"; el papel dice "En 209 días" y el plan) y al final "Agrega si quieres": dónde lo guardas, más específico y nota. "Guardar meta".
+
+### D8. Aportar a una meta en papel
+
+El papel "APORTE" con la meta y lo que llevas; "Aportas" con la cifra en palabras; lo que cambia antes de confirmar ("Después llevas $2.255.000 de $2.500.000 · 90%", la barra antes y lo agregado, "Antes 80% / Después 90%", "Después te faltan $245.000" o "Con esto cumples tu meta"); fichas "Tu cuota" y "Lo que falta"; y "Sale de" con lo que le queda a la cuenta.
+
+### D9. Aportar al fondo en papel
+
+El papel verde "FONDO": cuánto cubre hoy, "Apartas", hasta qué día cubres tus gastos fijos después y cuántos días ganas; el compromiso del periodo y si este aporte lo cumple; "No sale de tus cuentas"; la fecha y la nota.
+
+### D10. Fondo, Reservas e Inversión
+
+Ajustes de cada lente a la anatomía del lienzo: en el Fondo, "Tienes" y "Te faltan" en dos tarjetas y los aportes sin teja; en Reservas, la pastilla con el aviso y la pista al pie; en Inversión, la etapa con lo que pusiste y lo que pone el tiempo.
+
+### D11. Nada cortado
+
+De 320 a 430 px y con la letra del sistema del 100 al 130 %, nada se corta ni se sale de su caja; las cifras de diez dígitos caben.
+
+## Consecuencias
+
+- `#ahorro` vuelve al router como sección (`sec-ahorro`); deja de redirigir al fondo. La fila "Ahorro" del sidebar de escritorio sigue abriendo el fondo: Todo es del teléfono, aunque se pinta si se llega por la URL.
+- Todo suma cuatro dominios y por eso vive en `ui/ahorro-todo.js` (ADN 10). Sus filas usan las acciones de cada dominio; no muta nada.
+- El primario de cada lente sigue en su encabezado oculto: lo lee el botón central.
+
+## Ajustes al aplicar
+
+**AHO.1a (cabecera, riel y Todo):**
+
+- **El ojo sigue siendo uno por lente**: el del lienzo es uno solo para el bloque, pero el ADR 166 da a cada sección el suyo; Todo tiene el suyo (`ahorro`).
+- **La pestaña mide 40, como el lienzo, y se toca en 44** (R4): un `::before` que no se ve, la receta del riel de Gastos.
+- **La rayita de la vigente usa el acento de la app**, no el verde de Ahorro: es la del lienzo (`--acc`).
+- **El desvanecido va solo del lado que tiene más**: el lienzo lo dibuja a los dos lados; al principio del riel taparía "Todo".
+- **Con más de tres metas en curso**, el estante muestra las tres más cercanas y "Ver tus N metas" lleva a Metas; sin metas en curso, "Tus metas" no aparece. Sin pendientes ni aportes, sus bloques tampoco.
+- **"Hoy" y "Ayer"** en los últimos aportes, como el papel; el resto con el día de la semana.
+- **Un aporte repartido entre dos cuentas** se ve como dos filas, una por cuenta, como en Movimientos.
+- **Los nombres del estante parten con guion** a 320 px con la letra al 130 % ("Carta-gena"): es lo que hace el lienzo (`hyphens: auto`) en una columna de 85 px.
+- **`tituloCompromiso()`** pasa a `ahorro/logic.js`: lo dicen la tarjeta del fondo y la fila de Todo con las mismas palabras.

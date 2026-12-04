@@ -584,6 +584,23 @@ export function progresoCompromiso(compromisoMensual, aportadoMes, hoyISO, frecu
   };
 }
 
+const _MESES_COMPROMISO = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
+  'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+/**
+ * El nombre del compromiso del período: "Tu compromiso de esta quincena", o
+ * "Tu compromiso de diciembre" si cobras cada mes. Lo dicen la tarjeta del
+ * fondo y la fila de Todo (AHO.1a, ADR 212 D2), con las mismas palabras.
+ *
+ * @param {string} frecuencia una de FRECUENCIAS_APORTE.
+ * @param {string} hoyISO YYYY-MM-DD.
+ * @returns {string}
+ */
+export function tituloCompromiso(frecuencia, hoyISO) {
+  return { Diario: 'Tu compromiso de hoy', Semanal: 'Tu compromiso de esta semana', Quincenal: 'Tu compromiso de esta quincena' }[frecuencia]
+    ?? `Tu compromiso de ${_MESES_COMPROMISO[Number(String(hoyISO).slice(5, 7)) - 1]}`;
+}
+
 /**
  * Convierte un monto mensual al equivalente del período de `frecuencia`
  * (AH.5, ADR 049 D4): la sugerencia de AH.2 razona en mensual (ingresos y

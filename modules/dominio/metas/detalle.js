@@ -69,9 +69,14 @@ export function iconoMeta(meta, cls = 'icon icon--sm') {
  * La figura de la teja: la silueta llena con lo reunido, o el ícono. La clave
  * del `clipPath` lleva un prefijo propio: la tarjeta de escritorio usa el id
  * a secas y dos siluetas con la misma clave se recortan con la figura
- * equivocada.
+ * equivocada. El estante de Todo la usa también (AHO.1a, ADR 212 D2).
+ *
+ * @param {import('../../core/state.js').Meta} meta
+ * @param {number} porcentaje
+ * @param {string} prefijo
+ * @returns {string} HTML.
  */
-function _figura(meta, porcentaje, prefijo) {
+export function figuraMeta(meta, porcentaje, prefijo) {
   const forma = formaSilueta(meta);
   return forma
     ? siluetaMeta(porcentaje, { forma, clave: `${prefijo}-${meta.id}`, decorativa: true })
@@ -129,7 +134,7 @@ export function htmlFilaMeta(meta, frecuencia, oculto) {
     <article class="meta-linea list-item--detalle${cumplida ? ' meta-linea--cumplida' : ''}" data-id="${id}" data-dom="metas">
       <button type="button" class="list-item__detalle" data-action="meta-detalle" data-id="${id}"
               aria-label="Ver detalle: ${nombre}"></button>
-      <span class="meta-linea__teja" aria-hidden="true">${_figura(meta, cumplida ? 100 : porcentaje, 'fila')}</span>
+      <span class="meta-linea__teja" aria-hidden="true">${figuraMeta(meta, cumplida ? 100 : porcentaje, 'fila')}</span>
       <div class="meta-linea__info">
         <p class="meta-linea__nombre">${nombre}</p>
         <p class="meta-linea__dato">${dato}</p>
@@ -191,7 +196,7 @@ export function htmlDetalleMeta(meta) {
       </div>
     </div>
     <div class="detalle-meta__cifra">
-      <span class="detalle-meta__silueta" aria-hidden="true">${_figura(meta, cumplida ? 100 : porcentaje, 'hoja')}</span>
+      <span class="detalle-meta__silueta" aria-hidden="true">${figuraMeta(meta, cumplida ? 100 : porcentaje, 'hoja')}</span>
       <div>
         <p class="detalle-fila__monto">${m(acumulado)}</p>
         <p class="detalle-meta__de">${cumplida ? 'Meta cumplida' : `de ${m(Number(meta.montoObjetivo) || 0)} · <strong>${porcentaje}%</strong>`}</p>

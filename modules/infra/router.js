@@ -17,6 +17,9 @@ const SECTIONS = new Map([
   ['agenda',      'sec-agenda'],
   ['personales',  'sec-personales'],
   ['tesoreria',   'sec-tesoreria'],
+  // AHO.1a (ADR 212 D2, revisa el ADR 125): vuelve `#ahorro`, ahora como la
+  // lente "Todo" del bloque: cuánto tienes guardado y qué pide tu atención.
+  ['ahorro',      'sec-ahorro'],
   ['fondo',       'sec-fondo'],
   ['metas',       'sec-metas'],
   ['apartados',   'sec-apartados'],
@@ -29,13 +32,11 @@ const SECTIONS = new Map([
 // Hashes retirados: redirigen al destino indicado (bookmarks viejos, etc.).
 // ADR 101 D2: Aprende y Tu progreso salieron de la app del adulto. Un enlace
 // viejo a cualquiera de los dos llega a Inicio en vez de quedar en blanco.
-// ADR 125: la casa de Ahorro (`#ahorro`, DIS.18) se retiró; Ahorro abre en el
-// fondo, la primera de sus cuatro lentes.
+// ADR 212 D2: `#ahorro` dejó de redirigir al fondo; es la lente Todo.
 const REDIRECTS = new Map([
   ['calc', 'dash'],
   ['aprende', 'dash'],
   ['progreso', 'dash'],
-  ['ahorro', 'fondo'],
 ]);
 
 const DEFAULT_HASH = 'dash';

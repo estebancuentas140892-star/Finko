@@ -360,19 +360,21 @@ test.describe('MV2 - móvil (ADR 098)', () => {
       personales: [{ id: 'p1', persona: 'Camila', monto: 300_000, pagado: 0, fecha: fechaDelMes(1), liquidado: false, fechaCreacion: '2026-07-01T00:00:00.000Z' }],
     }));
     // MCD.1a (ADR 210 D1) devuelve la frase y el "+" a Mis cuentas
-    // (mis-cuentas-papel.test.js); Metas sigue con la regla de GAS.4a.
+    // (mis-cuentas-papel.test.js). AHO.1a (ADR 212 D1): en Metas la fila del
+    // título es la cabecera del bloque Ahorro; el encabezado propio se oculta.
     await page.goto('/#metas');
-    const hd = page.locator('#sec-metas > .section__header');
-    await expect(hd.locator('.section__title')).toBeVisible({ timeout: 10_000 });
+    const propio = page.locator('#sec-metas > .section__header');
+    const hd = page.locator('#sec-metas .bloque-ahorro__cab');
+    await expect(hd.locator('.bloque-ahorro__titulo')).toBeVisible({ timeout: 10_000 });
+    await expect(propio).toBeHidden();
     // El primario sigue en el DOM (lo leen el central y la barra de escritorio),
-    // pero no se ve; tampoco la frase.
-    const crear = hd.locator(':scope > .btn-primary');
+    // pero no se ve.
+    const crear = propio.locator(':scope > .btn-primary');
     await expect(crear).toHaveAttribute('aria-label', 'Nueva meta de ahorro');
     await expect(crear).toBeHidden();
-    await expect(hd.locator('.section__linea')).toBeHidden();
     await expect(page.locator('.nav-item--registrar')).toHaveAttribute('aria-label', 'Nueva meta de ahorro');
     const caja = async (l) => l.boundingBox();
-    const [h, t, o] = await Promise.all([hd, hd.locator('.section__title'), hd.locator('.section__ojo')].map(caja));
+    const [h, t, o] = await Promise.all([hd, hd.locator('.bloque-ahorro__titulo'), hd.locator('.bloque-ahorro__ojo')].map(caja));
     // Una sola fila: el ojo a la altura del nombre y el encabezado no pasa de 60px.
     expect(Math.abs((o.y + o.height / 2) - (t.y + t.height / 2))).toBeLessThan(6);
     expect(h.height).toBeLessThanOrEqual(60);
@@ -486,6 +488,11 @@ test.describe('MV2 - móvil (ADR 098)', () => {
       if (sec === 'agenda') {
         await expect(page.locator('#sec-agenda .cal-vacio')).toBeVisible({ timeout: 10_000 });
         await expect(page.locator('#sec-agenda > .section__header .section__ojo')).toBeHidden();
+        continue;
+      }
+      // AHO.1a (ADR 212 D1): en Ahorro el ojo va en la cabecera del bloque.
+      if (['fondo', 'metas', 'apartados', 'inversion'].includes(sec)) {
+        await expect(page.locator(`#sec-${sec} .bloque-ahorro__ojo`), sec).toBeVisible({ timeout: 10_000 });
         continue;
       }
       await expect(page.locator(`#sec-${sec} > .section__header .section__ojo`), sec).toBeVisible({ timeout: 10_000 });
@@ -800,10 +807,13 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     expect(zona).toEqual({ alto: '44px', ancho: '44px' });
 
     // ADR 133 D1 escribió para qué sirve cada hija de Ahorro bajo el título;
-    // GAS.4a (ADR 157 D2) la calla en el teléfono: la frase vive en escritorio.
+    // GAS.4a (ADR 157 D2) la calló en el teléfono. AHO.1a (ADR 212 D1) la
+    // devuelve bajo el riel del bloque; la del encabezado sigue oculta.
     await page.goto('/#metas');
     await expect(page.locator('#sec-metas .section__linea')).toHaveText('Para algo que quieres comprar o hacer');
     await expect(page.locator('#sec-metas .section__linea')).toBeHidden();
+    await expect(page.locator('#sec-metas .bloque-ahorro__para')).toHaveText('Para algo que quieres comprar o hacer');
+    await expect(page.locator('#sec-metas .bloque-ahorro__para')).toBeVisible();
   });
 
   test('Fijos y Deudas van por urgencia, marcan con un círculo y la fila abre su hoja (ADR 117 D1, ADR 132 D7, ADR 179 D1)', async ({ page }) => {
