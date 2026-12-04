@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(orientacion): ORI.1f, Inicio no celebra antes de tiempo · 2026-12-04
+
+[ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D5. Ficha: [`contexto/inicio.md`](contexto/inicio.md). SW v908.
+
+- **La guía sin cuentas** dice "0 de 3" con su barra; Tino saluda a 56 px (antes 44). Los pasos se acortan: "Efectivo, bancos y billeteras.", "Con el botón + de abajo: cuánto y en qué." y el tercero pasa a "Anota lo que pagas cada mes" con "Fijos y deudas: Inicio te avisa antes de que venzan." Donde la guía mide menos de 16em (320 px con la letra al 130 %), los pasos 2 y 3 van en una línea cada uno.
+- **"Tus primeros pasos"** (`ui/primeros-pasos.js`, nuevo): con la primera cuenta la guía no se va. Dice "1 de 3" o "2 de 3", los pasos hechos en una línea ("Agregaste Nequi"), el siguiente abierto en su caja con Tino (anima) y lo que falta con su ruta ("Gastos › Fijos y Deudas"). El paso abierto registra el gasto o lleva a Fijos. Con los tres hechos se va; el cierre ("3 de 3", "Completaste tus primeros pasos", Tino con su grano de café y "Listo") sale una sola vez y solo a quien vio la guía abierta.
+- **La hamaca es un premio**: sale solo con un fijo o una deuda activa, todo al día y la guía completa; mientras sale el cierre, tampoco. Sin fijos ni deudas, "Atención hoy" dice en una línea "Aquí te avisaremos qué pagar hoy y esta semana, cuando anotes tus fijos y deudas.", sin Tino.
+- Escritorio no cambia: la tarjeta queda oculta desde 1024 px.
+- Pruebas: unitarias de `primeros-pasos` (+16); E2E de `orientacion` (+13: el hero en 0 de 3, la tarjeta en 1 y 2 de 3, el cierre una vez, la hamaca solo con pagos, escritorio, 360 y 320 con la letra grande, axe y 44 px en los dos temas); se ajustan las semillas de Inicio que esperaban la hamaca sin gastos.
+
 ### feat(orientacion): ORI.1e, las pantallas de consulta en el teléfono · 2026-12-04
 
 [ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D1, D6 y D7. Ficha: [`contexto/orientacion.md`](contexto/orientacion.md). SW v907.

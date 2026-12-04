@@ -39,6 +39,10 @@ const fijo = (id, descripcion, monto, diaPago, categoria = 'Servicios') => ({
   diaPago, activo: true, fechaCreacion: FIJO_CREADO,
 });
 
+// ORI.1f (ADR 215 D5): la hamaca es un premio; sale con la guía de primeros
+// pasos completa (una cuenta, un gasto y un fijo o una deuda).
+const GASTO_VIEJO = { id: 'g0', descripcion: 'Mercado', categoria: 'Mercado', monto: 42_000, fecha: '2026-11-10', cuentaId: 'c1', caracter: 'necesidad' };
+
 /** El caso del tablero: un arriendo vencido ayer, Netflix y Claro hoy, el colegio el jueves. */
 function estado(extra = {}) {
   return estadoBase({
@@ -481,7 +485,7 @@ test.describe('INI.2f - "Todo al día" (ADR 152 D8)', () => {
 
   // INI.4 (ADR 155): la hamaca del tablero "Inicio · Tino descansa".
   test('sin nada hoy ni esta semana, Tino descansa en su hamaca en lugar de las dos tarjetas', async ({ page }) => {
-    await abrir(page, estado({ compromisos: [fijo('k9', 'Seguro', 90_000, 28)] }));
+    await abrir(page, estado({ compromisos: [fijo('k9', 'Seguro', 90_000, 28)], gastos: [GASTO_VIEJO] }));
     const tino = page.locator('#panel-todo-al-dia');
     await expect(tino).toBeVisible();
     await expect(tino.getByRole('heading', { level: 2 })).toHaveText('¡Fuera preocupaciones!');
@@ -537,7 +541,7 @@ test.describe('INI.2f - "Todo al día" (ADR 152 D8)', () => {
   for (const [ancho, alto] of [[360, 640], [375, 667], [412, 915]]) {
     test(`a ${ancho} x ${alto}, Tino y su mensaje caben sobre "Registrar"`, async ({ page }) => {
       await page.setViewportSize({ width: ancho, height: alto });
-      await abrir(page, estado({ compromisos: [fijo('k9', 'Seguro', 90_000, 28)] }));
+      await abrir(page, estado({ compromisos: [fijo('k9', 'Seguro', 90_000, 28)], gastos: [GASTO_VIEJO] }));
       await expect(page.locator('#panel-todo-al-dia')).toBeVisible();
       await expect.poll(() => cabeSobreRegistrar(page)).toBe(true);
     });
@@ -549,7 +553,7 @@ test.describe('INI.2f - "Todo al día" (ADR 152 D8)', () => {
   // mensaje termina sobre "Registrar".
   test('a 320 x 568 manda el mínimo de la hamaca y, al desplazar, el mensaje termina sobre "Registrar"', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 568 });
-    await abrir(page, estado({ compromisos: [fijo('k9', 'Seguro', 90_000, 28)] }));
+    await abrir(page, estado({ compromisos: [fijo('k9', 'Seguro', 90_000, 28)], gastos: [GASTO_VIEJO] }));
     await expect(page.locator('#panel-todo-al-dia')).toBeVisible();
     await page.waitForTimeout(400);
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
@@ -570,7 +574,7 @@ test.describe('INI.2f - "Todo al día" (ADR 152 D8)', () => {
 
   test('con la letra más grande y al cambiar el alto, la hamaca se vuelve a medir', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 });
-    await abrir(page, estado({ compromisos: [fijo('k9', 'Seguro', 90_000, 28)] }));
+    await abrir(page, estado({ compromisos: [fijo('k9', 'Seguro', 90_000, 28)], gastos: [GASTO_VIEJO] }));
     await expect.poll(() => cabeSobreRegistrar(page)).toBe(true);
     const anchoDe = () => page.locator('#panel-todo-al-dia .todo-al-dia__mece').evaluate(el => el.offsetWidth);
     const antes = await anchoDe();
@@ -584,7 +588,7 @@ test.describe('INI.2f - "Todo al día" (ADR 152 D8)', () => {
 
   // INI.6c (ADR 181 D3): se mece Tino con su hamaca; la luna se queda quieta.
   test('Tino se mece y la luna no; con "reducir movimiento" nada se mueve', async ({ page }) => {
-    await abrir(page, estado({ compromisos: [fijo('k9', 'Seguro', 90_000, 28)] }));
+    await abrir(page, estado({ compromisos: [fijo('k9', 'Seguro', 90_000, 28)], gastos: [GASTO_VIEJO] }));
     const tino = page.locator('#panel-todo-al-dia .todo-al-dia__tino');
     const luna = page.locator('#panel-todo-al-dia .todo-al-dia__luna');
     await expect(tino).toBeVisible();

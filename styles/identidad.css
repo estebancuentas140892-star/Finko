@@ -1168,8 +1168,8 @@
 .todo-al-dia { display: none; }
 
 @media (max-width: 1023px) {
-  #sec-dash .bento__group-cells:has(#panel-atencion-hoy .atencion-hoy__ok):not(:has(#panel-prioridades .esta-semana__lista)) > #panel-atencion-hoy,
-  #sec-dash .bento__group-cells:has(#panel-atencion-hoy .atencion-hoy__ok):not(:has(#panel-prioridades .esta-semana__lista)) #panel-prioridades {
+  #sec-dash .bento__group-cells:has(#panel-atencion-hoy:not([data-sin-hamaca]) .atencion-hoy__ok):not(:has(#panel-prioridades .esta-semana__lista)) > #panel-atencion-hoy,
+  #sec-dash .bento__group-cells:has(#panel-atencion-hoy:not([data-sin-hamaca]) .atencion-hoy__ok):not(:has(#panel-prioridades .esta-semana__lista)) #panel-prioridades {
     display: none;
   }
   .todo-al-dia {
@@ -1187,14 +1187,14 @@
      (`--hamaca-libre`); antes de medir, una cota por el alto de la ventana.
      Sube 28 (el espacio del bento bajo el saldo) más lo que los ganchos
      pisan el saldo. */
-  #sec-dash .bento__group-cells:has(#panel-atencion-hoy .atencion-hoy__ok):not(:has(#panel-prioridades .esta-semana__lista)) > #panel-todo-al-dia {
+  #sec-dash .bento__group-cells:has(#panel-atencion-hoy:not([data-sin-hamaca]) .atencion-hoy__ok):not(:has(#panel-prioridades .esta-semana__lista)) > #panel-todo-al-dia {
     --hamaca: max(120px, min(78vw, 300px, var(--hamaca-libre, calc((100svh - 415px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) * 0.91))));
     --hamaca-colgar: calc(-28px - var(--hamaca) * 0.0347);
     display: block;
   }
   /* Los anillos: desde el borde del saldo hacia abajo, a lo ancho de la
      pantalla, detrás del dibujo y del texto. */
-  #sec-dash .bento__group-cells:has(#panel-atencion-hoy .atencion-hoy__ok):not(:has(#panel-prioridades .esta-semana__lista)) > #panel-todo-al-dia .todo-al-dia__escena::before {
+  #sec-dash .bento__group-cells:has(#panel-atencion-hoy:not([data-sin-hamaca]) .atencion-hoy__ok):not(:has(#panel-prioridades .esta-semana__lista)) > #panel-todo-al-dia .todo-al-dia__escena::before {
     content: '';
     position: absolute;
     z-index: -1;
@@ -1212,7 +1212,7 @@
      deben), Tino dice "Todo al día" debajo de esa tarjeta, más chico y sin
      colgar. Con un pago hoy o un débito sin saldo no aparece: no sería
      cierto. */
-  #sec-dash .bento__group-cells:has(#panel-atencion-hoy .atencion-hoy__lista):not(:has(#panel-atencion-hoy [data-seccion="compromisos"], #panel-atencion-hoy [data-seccion="debitos"])):not(:has(#panel-prioridades .esta-semana__lista)) > #panel-todo-al-dia {
+  #sec-dash .bento__group-cells:has(#panel-atencion-hoy:not([data-sin-hamaca]) .atencion-hoy__lista):not(:has(#panel-atencion-hoy [data-seccion="compromisos"], #panel-atencion-hoy [data-seccion="debitos"])):not(:has(#panel-prioridades .esta-semana__lista)) > #panel-todo-al-dia {
     display: block;
   }
   .todo-al-dia__escena {
@@ -9181,12 +9181,11 @@ body:not(.light-theme) .cov__fill {
     display: none;
   }
 
-  /* D9: Inicio sin cuentas. Tino (44) y su saludo en una fila; el título
-     debajo, a todo el ancho. */
+  /* D9: Inicio sin cuentas. Tino (56 desde ORI.1f; antes 44) y su saludo
+     en una fila; el título debajo, a todo el ancho. */
   #sec-dash .hero-guia__movil .hero-guia__bienvenida--fila { gap: 10px; }
-  #sec-dash .hero-guia__movil .hero-guia__bienvenida--fila .hero-guia__tino { --tino-sol: 44px; flex: none; }
+  #sec-dash .hero-guia__movil .hero-guia__bienvenida--fila .hero-guia__tino { --tino-sol: 56px; flex: none; }
   #sec-dash .hero-guia__movil .hero-guia__bienvenida--fila .hero-guia__kicker { margin: 0; }
-  #sec-dash .hero-guia__movil .hero-guia__bienvenida--fila + .hero-guia__title { margin: 12px 0 0; }
 }
 @media (max-width: 1023px) {
   .limites-cabeza__titulo .limites-cabeza__cuantos { display: inline-block; vertical-align: 2px; margin-inline-start: 4px; color: var(--fk-text-secondary); }
@@ -11718,5 +11717,108 @@ body:not(.light-theme) .cov__fill {
     .ana-vacio--nunca { padding-top: var(--fk-space-2); }
     .ana-vacio--nunca .ana-vacio__titulo { margin-top: var(--fk-space-2); }
     .ana-vacio--nunca .ana-vacio__boton { margin-top: var(--fk-space-2); }
+  }
+  /* D5 (ORI.1f): Inicio deja de celebrar antes de tiempo. La guía sin cuentas
+     dice "0 de 3"; con la primera cuenta, "Tus primeros pasos" sigue hasta
+     completar los tres, con el paso abierto en su caja y Tino (anima). Sin
+     fijos ni deudas, "Atención hoy" dice en una línea qué va a mostrar. */
+  #sec-dash .hero-guia__movil .hero-guia__bienvenida--fila + .hero-guia__cuenta { margin: 12px 0 0; }
+  #sec-dash .hero-guia__movil .hero-guia__cuenta + .hero-guia__title { margin: 4px 0 0; }
+  :is(.hero-guia__cuenta, .primeros-pasos__cuenta) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: var(--fk-font-bold);
+    color: var(--fk-text-accent);
+  }
+  :is(.hero-guia__barra, .primeros-pasos__barra) {
+    flex: 1;
+    height: 4px;
+    border-radius: var(--fk-radius-full);
+    background: linear-gradient(to right, var(--fk-accent) var(--paso, 0%), var(--fk-border-subtle) 0);
+  }
+  .primeros-pasos__barra--1 { --paso: 33.4%; }
+  .primeros-pasos__barra--2 { --paso: 66.7%; }
+  .primeros-pasos__barra--3 { --paso: 100%; }
+
+  #panel-primeros-pasos.primeros-pasos {
+    margin-top: var(--fk-space-3);
+    padding: 14px 16px 16px;
+    border: 1px solid var(--fk-border-subtle);
+    border-radius: var(--fk-radius-xl);
+    background: var(--fk-bg-surface);
+    box-shadow: var(--fk-shadow-sm);
+  }
+  #panel-primeros-pasos[hidden] { display: none; }
+  .primeros-pasos__titulo {
+    margin: 8px 0 8px;
+    font-size: 1rem;
+    font-weight: 750;
+    line-height: 1.3;
+    color: var(--fk-text-primary);
+  }
+  .primeros-pasos__lista { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .primeros-pasos__paso { display: flex; align-items: center; gap: var(--fk-space-3); min-width: 0; }
+  .primeros-pasos__n {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: 1.5px solid var(--fk-border-default);
+    border-radius: var(--fk-radius-full);
+    font-size: var(--fk-text-sm);
+    font-weight: 650;
+    color: var(--fk-text-secondary);
+  }
+  .primeros-pasos__paso--hecho .primeros-pasos__n { border-color: transparent; background: var(--fk-success-bg); color: var(--fk-success-text); }
+  .primeros-pasos__n .icon { --fk-icon-size: 16px; }
+  .primeros-pasos__textos { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .primeros-pasos__t { font-size: 0.9375rem; font-weight: 650; line-height: 1.35; color: var(--fk-text-primary); }
+  .primeros-pasos__d { font-size: 0.8125rem; line-height: 1.35; color: var(--fk-text-secondary); }
+  .primeros-pasos__paso--ahora { display: block; }
+  .primeros-pasos__abierto {
+    display: flex;
+    align-items: center;
+    gap: var(--fk-space-3);
+    width: 100%;
+    min-height: 64px;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: var(--fk-radius-lg);
+    background: var(--fk-accent-subtle);
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .primeros-pasos__tino { flex: none; }
+  /* El cierre (3 de 3): Tino con su grano de café, una sola vez. */
+  .primeros-pasos__cierre { display: flex; align-items: center; gap: var(--fk-space-3); margin-top: 10px; }
+  .primeros-pasos__cierre .primeros-pasos__titulo { margin: 0 0 2px; }
+  .primeros-pasos__cierre .primeros-pasos__d { margin: 0; }
+  .primeros-pasos__listo { width: 100%; min-height: 44px; margin-top: var(--fk-space-3); }
+
+  #sec-dash .atencion-hoy__explica {
+    display: flex;
+    align-items: center;
+    gap: var(--fk-space-3);
+    padding: 12px 14px;
+    border: 1px dashed var(--fk-border-default);
+    border-radius: var(--fk-radius-lg);
+    color: var(--fk-text-secondary);
+  }
+  #sec-dash .atencion-hoy__explica .icon { --fk-icon-size: 20px; flex: none; color: var(--fk-text-muted); }
+  #sec-dash .atencion-hoy__explica-t { margin: 0; font-size: 0.875rem; line-height: 1.45; }
+  /* A 320 px con la letra al 130 % (y donde la guía mida menos de 16em),
+     los pasos 2 y 3 van en una línea cada uno: su descripción se esconde y
+     el título dice lo que hay que hacer. */
+  #sec-dash .hero-guia__movil { container: guia / inline-size; }
+  @container guia (max-width: 16em) {
+    #sec-dash .hero-guia__hito:not(:first-child) .hero-guia__hito-d { display: none; }
   }
 }

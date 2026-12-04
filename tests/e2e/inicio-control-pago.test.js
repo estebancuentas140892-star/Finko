@@ -227,6 +227,8 @@ test.describe('INI.3 - "Esta semana" vacía y "Todo al día" (ADR 153 D7)', () =
   test('sin pagos pero con algo para hoy (me deben): Tino debajo de Atención hoy', async ({ page }) => {
     await abrir(page, estado({
       compromisos: [fijo('k9', 'Seguro', 90_000, 28)],
+      // ORI.1f (ADR 215 D5): con la guía completa (también un gasto) sale Tino.
+      gastos: [{ id: 'g0', descripcion: 'Mercado', categoria: 'Mercado', monto: 42_000, fecha: '2026-11-10', cuentaId: 'c1', caracter: 'necesidad' }],
       personales: [{ id: 'pe1', persona: 'Juan', monto: 100_000, pagado: 0, fecha: '2026-11-01', fechaLimite: '2026-11-16', liquidado: false, fechaCreacion: '2026-11-01T00:00:00.000Z' }],
     }));
     const hoy = page.locator('#panel-atencion-hoy');

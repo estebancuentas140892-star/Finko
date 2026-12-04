@@ -33,9 +33,9 @@ async function violaciones(page) {
   });
 }
 
-/** Los controles de la hoja (o de la sección) cuya zona de toque real queda bajo 44 px. */
-function zonasChicas() {
-  const raiz = [...document.querySelectorAll('.modal-overlay[data-open]')].at(-1) ?? document.querySelector('section.section.active');
+/** Los controles de la hoja (o de la sección, o de `sel`) cuya zona de toque real queda bajo 44 px. */
+function zonasChicas(sel) {
+  const raiz = (sel && document.querySelector(sel)) ?? [...document.querySelectorAll('.modal-overlay[data-open]')].at(-1) ?? document.querySelector('section.section.active');
   const visible = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden' && !e.closest('[hidden], [inert]'); };
   const out = [];
   for (const c of [...raiz.querySelectorAll('button:not(:disabled), a[href]')].filter(visible)) {
@@ -675,6 +675,149 @@ for (const tema of ['dark', 'light']) {
       await abrirMas(page);
       await page.waitForTimeout(250);
       const malos = [...(await violaciones(page)), ...(await page.evaluate(zonasChicas))];
+      expect(malos, malos.join('\n')).toEqual([]);
+    });
+  });
+}
+
+// ── ORI.1f: Inicio no celebra antes de tiempo ─────────────────────
+
+const RELOJ = new Date('2026-11-16T10:00:00');
+const FIJO = { id: 'k9', descripcion: 'Seguro', tipo: 'fijo', categoria: 'Servicios', monto: 90_000, frecuencia: 'Mensual', diaPago: 28, activo: true, fechaCreacion: '2026-11-01T15:00:00.000Z' };
+const GASTO = { id: 'g1', categoria: 'Mercado', monto: 42_000, fecha: '2026-11-10', cuentaId: 'c1' };
+const conVistas = (st, vistas) => ({ ...st, config: { ...st.config, seccionesVistas: vistas } });
+const EXPLICA = 'Aquí te avisaremos qué pagar hoy y esta semana, cuando anotes tus fijos y deudas.';
+
+async function abrirInicio(page, st) {
+  await page.clock.setFixedTime(RELOJ);
+  await sembrar(page, st);
+  await page.goto('/#dash');
+  await expect(page.locator('#sec-dash.active')).toBeVisible({ timeout: 10_000 });
+  await despejar(page);
+}
+
+test.describe('Inicio en el teléfono: la guía hasta completarla (ORI.1f, ADR 215 D5)', () => {
+  test.use({ viewport: { width: 393, height: 873 } });
+
+  test('sin cuentas: el hero dice 0 de 3, Tino de 56 y los pasos cortos; no hay tarjeta', async ({ page }) => {
+    await abrirInicio(page, estadoBase());
+    const guia = page.locator('#sec-dash .hero-guia__movil');
+    await expect(guia.locator('.hero-guia__cuenta')).toHaveText('0 de 3');
+    const tino = await guia.locator('.hero-guia__bienvenida--fila .hero-guia__tino').boundingBox();
+    expect(Math.round(tino.width)).toBe(56);
+    await expect(guia.locator('.hero-guia__hito-t').last()).toHaveText('Anota lo que pagas cada mes');
+    await expect(guia.locator('.hero-guia__hito-d').last()).toHaveText('Fijos y deudas: Inicio te avisa antes de que venzan.');
+    await expect(page.locator('#panel-primeros-pasos')).toBeHidden();
+  });
+
+  test('con una cuenta: 1 de 3 y el gasto abierto con Tino; Atención hoy explica y no hay hamaca', async ({ page }) => {
+    await abrirInicio(page, UNA_CUENTA);
+    const card = page.locator('#panel-primeros-pasos');
+    await expect(card).toBeVisible();
+    await expect(card.locator('.primeros-pasos__cuenta')).toHaveText('1 de 3');
+    await expect(card.locator('#primeros-pasos-t')).toHaveText('Tus primeros pasos');
+    await expect(card.locator('.primeros-pasos__paso--hecho')).toHaveText('Agregaste Nequi');
+    await expect(card.locator('.primeros-pasos__abierto .tino-sol')).toHaveAttribute('data-pose', 'anima');
+    await expect(card.locator('.primeros-pasos__paso').last()).toContainText('Gastos › Fijos y Deudas');
+    await expect(page.locator('#panel-atencion-hoy .atencion-hoy__explica')).toHaveText(EXPLICA);
+    await expect(page.locator('#panel-atencion-hoy')).toHaveAttribute('data-sin-hamaca', '');
+    await expect(page.locator('#panel-todo-al-dia')).toBeHidden();
+    // La tarjeta va antes de "Atención hoy".
+    const [t, a] = await Promise.all([card.boundingBox(), page.locator('#panel-atencion-hoy').boundingBox()]);
+    expect(t.y).toBeLessThan(a.y);
+    // El paso abierto abre el gasto.
+    await card.locator('[data-action="nuevo-gasto"]').click();
+    await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(1);
+  });
+
+  test('con cuenta y gasto: 2 de 3, y el paso abierto lleva a Fijos', async ({ page }) => {
+    await abrirInicio(page, estadoBase({ cuentas: [NEQUI], gastos: [GASTO] }));
+    const card = page.locator('#panel-primeros-pasos');
+    await expect(card.locator('.primeros-pasos__cuenta')).toHaveText('2 de 3');
+    await expect(card.locator('.primeros-pasos__paso--hecho')).toHaveText(['Agregaste Nequi', 'Registraste tu primer gasto']);
+    await card.locator('a.primeros-pasos__abierto').click();
+    await expect(page).toHaveURL(/#fijos$/);
+  });
+
+  test('con fijos y sin gasto: la guía sigue y la hamaca espera; "Nada pendiente hoy" vuelve', async ({ page }) => {
+    await abrirInicio(page, estadoBase({ cuentas: [NEQUI], compromisos: [FIJO] }));
+    await expect(page.locator('#panel-primeros-pasos .primeros-pasos__cuenta')).toHaveText('2 de 3');
+    await expect(page.locator('#panel-todo-al-dia')).toBeHidden();
+    await expect(page.locator('#panel-atencion-hoy .atencion-hoy__frase')).toHaveText('Nada pendiente hoy');
+    await expect(page.locator('#panel-atencion-hoy .atencion-hoy__explica')).toHaveCount(0);
+  });
+
+  test('con los tres pasos y la guía vista: el cierre sale una vez; "Listo" lo quita y no vuelve', async ({ page }) => {
+    await abrirInicio(page, conVistas(estadoBase({ cuentas: [NEQUI], gastos: [GASTO], compromisos: [FIJO] }), ['guia-inicio']));
+    const card = page.locator('#panel-primeros-pasos');
+    await expect(card.locator('.primeros-pasos__cuenta')).toHaveText('3 de 3');
+    await expect(card.locator('#primeros-pasos-t')).toHaveText('Completaste tus primeros pasos');
+    await expect(card.locator('.tino-sol')).toHaveAttribute('data-pose', 'tino');
+    await card.locator('[data-action="primeros-pasos-listo"]').click();
+    await expect(card).toBeHidden();
+    await expect.poll(async () => (await leerEstado(page)).config?.seccionesVistas ?? []).toContain('guia-inicio-cerrada');
+    await page.goto('/#gast');
+    await page.goto('/#dash');
+    await expect(page.locator('#sec-dash.active')).toBeVisible();
+    await expect(card).toBeHidden();
+  });
+
+  test('quien ya tenía todo anotado no ve la guía ni el cierre, y con el pago al día cuelga la hamaca', async ({ page }) => {
+    await abrirInicio(page, estadoBase({ cuentas: [NEQUI], gastos: [GASTO], compromisos: [FIJO] }));
+    await expect(page.locator('#panel-todo-al-dia')).toBeVisible();
+    await expect(page.locator('#panel-primeros-pasos')).toBeHidden();
+    await expect(page.locator('#panel-atencion-hoy')).not.toHaveAttribute('data-sin-hamaca', '');
+  });
+
+  test('en escritorio no hay tarjeta', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await abrirInicio(page, UNA_CUENTA);
+    await expect(page.locator('#panel-primeros-pasos')).toBeHidden();
+  });
+
+  for (const [ancho, alto, letra, pct] of [[360, 740, '18.4px', 115], [320, 640, '20.8px', 130]]) {
+    test(`a ${ancho} con la letra al ${pct} %: la tarjeta cabe a lo ancho y nada se corta`, async ({ page }) => {
+      await page.setViewportSize({ width: ancho, height: alto });
+      await conLetra(page, letra);
+      await abrirInicio(page, UNA_CUENTA);
+      const card = page.locator('#panel-primeros-pasos');
+      await expect(card).toBeVisible();
+      const m = await card.evaluate(e => ({
+        ancho: e.getBoundingClientRect().right,
+        desborda: [...e.querySelectorAll('*')].filter(x => x.scrollWidth > x.clientWidth + 1 && getComputedStyle(x).overflow !== 'visible').length,
+      }));
+      expect(m.ancho).toBeLessThanOrEqual(ancho);
+      expect(m.desborda).toBe(0);
+    });
+  }
+});
+
+for (const tema of ['dark', 'light']) {
+  test.describe(`Inicio con la guía abierta, tema ${tema === 'dark' ? 'oscuro' : 'claro'} (ORI.1f)`, () => {
+    test.use({ viewport: { width: 393, height: 873 }, colorScheme: tema });
+    test.beforeEach(async ({ page }) => {
+      if (tema === 'light') await page.addInitScript(() => localStorage.setItem('fk_theme', 'light'));
+    });
+
+    test('la tarjeta y "Atención hoy" pasan axe y 44 px', async ({ page }) => {
+      await abrirInicio(page, UNA_CUENTA);
+      await expect(page.locator('#panel-primeros-pasos')).toBeVisible();
+      await page.waitForTimeout(250);
+      const malos = [
+        ...(await violaciones(page)),
+        ...(await page.evaluate(zonasChicas, '#panel-primeros-pasos')),
+      ];
+      expect(malos, malos.join('\n')).toEqual([]);
+    });
+
+    test('el cierre pasa axe y 44 px', async ({ page }) => {
+      await abrirInicio(page, conVistas(estadoBase({ cuentas: [NEQUI], gastos: [GASTO], compromisos: [FIJO] }), ['guia-inicio']));
+      await expect(page.locator('#panel-primeros-pasos .primeros-pasos__listo')).toBeVisible();
+      await page.waitForTimeout(250);
+      const malos = [
+        ...(await violaciones(page)),
+        ...(await page.evaluate(zonasChicas, '#panel-primeros-pasos')),
+      ];
       expect(malos, malos.join('\n')).toEqual([]);
     });
   });

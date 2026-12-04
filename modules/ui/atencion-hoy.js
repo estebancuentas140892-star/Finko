@@ -75,6 +75,7 @@ import { registrarRender, programarRender, SALDO_MASCARA_CUENTA } from '../infra
 import { registrarAccion } from './actions.js';
 import { abrirModal } from './modales.js';
 import { montosOcultos } from '../infra/privacidad.js';
+import { guiaAbierta, cierreEnCurso } from './primeros-pasos.js';
 
 /**
  * Los montos de la lista y de su hoja obedecen al ojo de la pantalla (ADR 106
@@ -922,7 +923,7 @@ function _htmlMas(tejas, texto, monto) {
  * @param {ReturnType<typeof gruposAtencionHoy>} grupos
  * @returns {string}
  */
-export function htmlAtencionHoy(grupos, { proximo = '' } = {}) {
+export function htmlAtencionHoy(grupos, { proximo = '', conPagos = true } = {}) {
   const cabeza = `
     <div class="atencion-hoy__cabeza">
       <h2 class="atencion-hoy__titulo" id="atencion-hoy-titulo">Atención hoy</h2>
@@ -931,6 +932,15 @@ export function htmlAtencionHoy(grupos, { proximo = '' } = {}) {
   // SIT.1d (ADR 202 D9): sin nada hoy, el bloque queda con una fila que lo
   // confirma y dice cuándo es lo próximo; no ocupa más que una fila normal.
   // Si tampoco hay nada en la semana, Tino descansa (identidad.css 12).
+  // ORI.1f (ADR 215 D5): sin fijos ni deudas no hay calma que celebrar; la
+  // tarjeta dice en una línea qué va a mostrar, sin Tino.
+  if (grupos.length === 0 && !conPagos) {
+    return `${cabeza}
+    <div class="atencion-hoy__explica">
+      ${icon('agenda')}
+      <p class="atencion-hoy__explica-t">Aquí te avisaremos qué pagar hoy y esta semana, cuando anotes tus fijos y deudas.</p>
+    </div>`;
+  }
   if (grupos.length === 0) {
     return `${cabeza}
     <div class="atencion-hoy__ok atencion-hoy__ok--fila">
@@ -1087,7 +1097,12 @@ export function renderAtencionHoy() {
     return;
   }
   el.hidden = false;
-  el.innerHTML = htmlAtencionHoy(grupos, { proximo: grupos.length ? '' : _proximoPago() });
+  // ORI.1f (ADR 215 D5): la hamaca sale solo con un fijo o una deuda activa,
+  // con la guía de primeros pasos completa y sin su cierre a la vista;
+  // identidad.css 12 lee la marca.
+  const conPagos = (S.compromisos ?? []).some(c => c.activo !== false);
+  el.toggleAttribute('data-sin-hamaca', !conPagos || guiaAbierta(S) || cierreEnCurso(S));
+  el.innerHTML = htmlAtencionHoy(grupos, { proximo: grupos.length ? '' : _proximoPago(), conPagos });
 }
 
 /**

@@ -786,29 +786,32 @@
                 <!-- ADR 127 D6: Tino saluda a quien llega por primera vez, con
                      su dibujo original sobre su sol. Decorativo: el saludo va
                      escrito al lado. -->
-                <!-- SIT.1d (ADR 202 D9): Tino (44) y su saludo en una fila; el
+                <!-- SIT.1d (ADR 202 D9): Tino (56 desde ORI.1f) y su saludo en una fila; el
                      título debajo, a todo el ancho y con balance. -->
                 <div class="hero-guia__bienvenida hero-guia__bienvenida--fila">
                   <span class="tino-sol hero-guia__tino" data-pose="saluda" aria-hidden="true"><img class="tino-sol__img" src="assets/tino/tino-saluda.svg" alt="" width="662" height="1004" decoding="async" draggable="false"></span>
                   <p class="hero-guia__kicker">Hola, soy Tino. Te acompaño en tus primeros pasos.</p>
                 </div>
+                <!-- ORI.1f (ADR 215 D5): el contador, que sigue en "Tus primeros
+                     pasos" (ui/primeros-pasos.js) con la primera cuenta. -->
+                <p class="hero-guia__cuenta"><span class="fk-unidad">0 de 3</span><span class="hero-guia__barra" aria-hidden="true"></span></p>
                 <p class="hero-guia__title fk-balance">Empecemos por saber cuánto tienes</p>
                 <p class="hero-guia__desc">Finko no se conecta a tu banco ni te pide datos. Tú registras, Finko calcula.</p>
                 <ol class="hero-guia__linea">
                   <li class="hero-guia__hito hero-guia__hito--ahora">
                     <span class="hero-guia__hito-n" aria-hidden="true">1</span>
                     <p class="hero-guia__hito-t">Agrega tus cuentas</p>
-                    <p class="hero-guia__hito-d">Efectivo, bancos y billeteras. Con eso Finko ya sabe cuánto tienes disponible hoy.</p>
+                    <p class="hero-guia__hito-d">Efectivo, bancos y billeteras.</p>
                   </li>
                   <li class="hero-guia__hito">
                     <span class="hero-guia__hito-n" aria-hidden="true">2</span>
                     <p class="hero-guia__hito-t">Registra un gasto</p>
-                    <p class="hero-guia__hito-d">Con el botón Registrar de abajo. Dos datos: cuánto y en qué.</p>
+                    <p class="hero-guia__hito-d">Con el botón + de abajo: cuánto y en qué.</p>
                   </li>
                   <li class="hero-guia__hito">
                     <span class="hero-guia__hito-n" aria-hidden="true">3</span>
-                    <p class="hero-guia__hito-t">Anota lo que debes</p>
-                    <p class="hero-guia__hito-d">Deudas y pagos fijos. Esta pantalla te avisa antes de que se venzan.</p>
+                    <p class="hero-guia__hito-t">Anota lo que pagas cada mes</p>
+                    <p class="hero-guia__hito-d">Fijos y deudas: Inicio te avisa antes de que venzan.</p>
                   </li>
                 </ol>
                 <a class="btn btn-primary btn-lg hero-guia__cta" href="#tesoreria">
@@ -875,6 +878,12 @@
           </div>
 
           </div><!-- /.banda-inicio -->
+
+          <!-- TUS PRIMEROS PASOS (ORI.1f, ADR 215 D5): con la primera cuenta
+               la guía no se va; dice "N de 3" hasta completar los tres pasos,
+               antes de "Atención hoy". Solo bajo 1024px: ui/primeros-pasos.js
+               la llena y la deja [hidden] sin nada que decir. -->
+          <section id="panel-primeros-pasos" class="primeros-pasos" hidden></section>
 
           <!-- ATENCIÓN HOY (IN.8a, ADR 034 D1): lo accionable del día, justo
                debajo del hero. Cada panel se aplana (bento__cell--flat): el

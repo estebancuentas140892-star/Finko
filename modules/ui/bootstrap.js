@@ -73,6 +73,7 @@ import { vigilarCifras } from '../infra/cifra-que-cabe.js';
 import { vigilarEnvios } from './toque.js';
 import { initHamaca } from './hamaca.js';
 import { initPorCompletar } from './por-completar.js';
+import { initPrimerosPasos } from './primeros-pasos.js';
 import { initHojaPerfil } from './hoja-perfil.js';
 import { initOrientacion } from './orientacion.js';
 import { initTeclado } from './teclado.js';
@@ -150,6 +151,8 @@ initMiles();
 initAtencionHoy();
 // ADR 149 D3: "Por completar" de Inicio, en los dos anchos.
 initPorCompletar();
+// ORI.1f (ADR 215 D5): "Tus primeros pasos" sigue hasta completar los tres.
+initPrimerosPasos();
 // ADR 181 D2 (INI.6b): la hamaca de "Todo al día" mide el alto que le queda.
 initHamaca();
 // ADR 099 D6: el avatar de Inicio en móvil abre la hoja de perfil.

@@ -104,6 +104,7 @@ Mientras Esteban no entregue los SVG, cada pose nueva se nombra en el código co
 - Una pieza fija dentro de un formulario de preguntas en papel (la dirección del dinero, "¿Es al revés?") se muda a `.papel-teclado`, que esconde lo que no es la pregunta a la vista; `captura.css` las exceptúa y `identidad.css` decide cuándo se ven.
 - Lo que se llena solo dice de dónde se llena (ORI.1e). La hoja Más sin datos lleva, en cada destino, la línea de para qué sirve, y en cada grupo su regla ("se llena solo", "aquí anotas"); con datos vuelve la línea de estado. El Calendario sin nada con fecha pliega la rejilla a la semana de hoy, sin flechas: el mes completo vuelve con el primer pago o ingreso. Movimientos vacío dice qué lo llena y, sin cuentas, lleva el puente a Mis cuentas.
 - Con la letra al 130 % en 320 px, Movimientos y Análisis vacíos dejan a Tino en 64 px por consulta de contenedor en em: la acción queda sobre la barra.
+- "Tus primeros pasos" (ORI.1f) no guarda pasos: los lee de los datos (una cuenta activa, un gasto, un fijo o una deuda activa). Solo guarda dos marcas en `config.seccionesVistas`: que la guía se vio abierta en Inicio y que su cierre ya salió. El cierre sale una vez y solo a quien vio la guía abierta; quien ya tenía todo anotado no lo ve. Mientras la guía está abierta, o su cierre a la vista, no cuelga la hamaca: con un fijo y sin gastos, Inicio dice "2 de 3" y "Nada pendiente hoy", no "¡Fuera preocupaciones!".
 
 ## Alternativas
 

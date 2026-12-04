@@ -24,9 +24,9 @@
 
 > **Iniciativa SIT.2: lo esencial en la fila, el resto en la factura, completa** ([ADR 203](../DECISIONS/203-lo-esencial-en-la-fila-el-resto-en-la-factura.md), entrega de Claude Design en `Entrega Claude/`): SIT.2a a 2c cerradas el 2026-11-27. Movimientos con la fila de Día a día (D10) queda fuera: si se quiere, entra por triaje.
 
-> **Iniciativa ORI.1: orientación, vacíos y Tino en el teléfono** ([ADR 215](../DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md), aceptada 2026-12-04, pedido directo con el lienzo "Finko · Orientación, vacíos y Tino (móvil)"). ORI.1a cerrada (D2 a D4: el (?), la hoja "¿Para qué sirve?", el puente y la primera visita como piezas); ORI.1b cerrada (D1, D4 y D6: los vacíos de Ahorro); ORI.1c cerrada (D1, D4 y D6: Mis cuentas y Me deben); ORI.1d cerrada (D3 y D4: los puentes de Gastos); ORI.1e cerrada (D1, D6 y D7: Más, Movimientos, Calendario y Análisis). Ficha: [`contexto/orientacion.md`](../contexto/orientacion.md).
+> **Iniciativa ORI.1: orientación, vacíos y Tino en el teléfono** ([ADR 215](../DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md), aceptada 2026-12-04, pedido directo con el lienzo "Finko · Orientación, vacíos y Tino (móvil)"). ORI.1a cerrada (D2 a D4: el (?), la hoja "¿Para qué sirve?", el puente y la primera visita como piezas); ORI.1b cerrada (D1, D4 y D6: los vacíos de Ahorro); ORI.1c cerrada (D1, D4 y D6: Mis cuentas y Me deben); ORI.1d cerrada (D3 y D4: los puentes de Gastos); ORI.1e cerrada (D1, D6 y D7: Más, Movimientos, Calendario y Análisis); ORI.1f cerrada (D5: la guía de Inicio, la hamaca y "Atención hoy"). Ficha: [`contexto/orientacion.md`](../contexto/orientacion.md).
 
-#### ORI.1 - Orientación, vacíos y Tino en el teléfono (ORI.1f y 1g)
+#### ORI.1 - Orientación, vacíos y Tino en el teléfono (ORI.1g)
 - Prioridad  : alta
 - Estado     : pendiente
 - Área       : ambos
@@ -36,7 +36,6 @@
 - Depende de : nada
 - Modelo     : alta capacidad, esfuerzo alto
 - Rebanadas  :
-  - ORI.1f: Inicio: la guía hasta completarla, la hamaca solo con pagos al día, "Atención hoy" (D5).
   - ORI.1g: el error de saldo, las poses y los tamaños de Tino, el riel a 320 px y 130 % (D5 a D7).
 
 #### REV.3b - La app instalada tiene tus datos y la versión publicada
