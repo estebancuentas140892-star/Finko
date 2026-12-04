@@ -25,11 +25,36 @@ import { siluetaMeta } from '../../infra/svg.js';
 import { diasHastaFecha } from '../../infra/bolsas.js';
 import { SALDO_MASCARA_CUENTA } from '../../infra/render.js';
 import { CATEGORIA_META_ICONO, CATEGORIA_META_SILUETA } from '../../core/constants.js';
-import { calcularProgreso, calcularAhorroPorPeriodo, frecuenciaPrincipalIngresos } from './logic.js';
+import { calcularProgreso, calcularAhorroPorPeriodo, frecuenciaPrincipalIngresos, fechaMetaAlcanzada } from './logic.js';
 import { montosOcultos } from '../../infra/privacidad.js';
 import { lugarGuardado } from '../../infra/guardado-en.js';
 
 const _icono = (id) => `<svg class="icon" aria-hidden="true"><use href="#${id}"/></svg>`;
+const _DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+
+/** "miércoles 30 de dic": el día de la semana y la fecha de la app. */
+function _conDia(iso) {
+  const d = String(iso ?? '').slice(0, 10);
+  const fecha = fechaLegible(d);
+  if (!fecha) return '';
+  const [a, mm, dd] = d.split('-').map(Number);
+  return `${_DIAS[new Date(a, mm - 1, dd).getDay()]} ${fecha}`;
+}
+
+/**
+ * Cuánto falta para la fecha de una meta, como lo dice la siguiente meta
+ * (AHO.1b, ADR 212 D3): "En 27 días", "Mañana", "Hoy" o "La fecha ya pasó".
+ *
+ * @param {number|null} dias - de `diasHastaFecha()`.
+ * @returns {string} '' sin fecha.
+ */
+export function cuandoMeta(dias) {
+  if (dias === null || dias === undefined || Number.isNaN(dias)) return '';
+  if (dias < 0) return 'La fecha ya pasó';
+  if (dias === 0) return 'Hoy';
+  if (dias === 1) return 'Mañana';
+  return `En ${dias} días`;
+}
 
 /**
  * Forma de la silueta de una meta, o `null` si le toca conservar su ícono:
@@ -98,9 +123,12 @@ export function planMeta(ahorro, enCero, m) {
 }
 
 /**
- * La fila de una meta en el teléfono. La fila entera abre su hoja
- * (`meta-detalle`); el círculo de la derecha aporta. Una meta cumplida no
- * tiene círculo.
+ * La fila de una meta en el teléfono (AHO.1b, ADR 212 D3). La fila entera
+ * abre su hoja (`meta-detalle`); el círculo de la derecha aporta. Dice el
+ * porcentaje con lo reunido de cuánto y, debajo, la fecha con su plan ("30 de
+ * abr · 10 aportes de $266.000"); sin fecha, "Ponle fecha", que abre el
+ * editar. La cumplida dice cuándo se logró y lo reunido a la derecha, sin
+ * círculo.
  *
  * @param {import('../../core/state.js').Meta} meta
  * @param {string} frecuencia frecuencia de ingresos (MT.4).
@@ -111,24 +139,35 @@ export function htmlFilaMeta(meta, frecuencia, oculto) {
   const id     = _esc(meta.id);
   const nombre = _esc(meta.nombre ?? 'Meta');
   const m      = (n) => (oculto ? SALDO_MASCARA_CUENTA : f(n));
+  const nw     = (n) => `<span class="nw">${m(n)}</span>`;
   const { porcentaje, faltante, completada } = calcularProgreso(meta);
   const cumplida  = meta.completada === true || completada;
   const acumulado = Number(meta.montoActual) || 0;
   const objetivo  = Number(meta.montoObjetivo) || 0;
 
-  let dato;
-  let pie = '';
+  let lineas;
+  let derecha;
   if (cumplida) {
-    dato = `<span class="meta-linea__cumplida">Cumplida</span> · ${m(acumulado)}${meta.fechaLimite ? ` · meta del ${fechaLegible(meta.fechaLimite)}` : ''}`;
+    const lograda = fechaLegible(fechaMetaAlcanzada(meta) ?? '');
+    lineas = `<p class="meta-linea__dato">${lograda ? `Lograda el ${lograda}` : 'Meta lograda'}</p>`;
+    derecha = `<span class="meta-linea__monto">${m(acumulado)}</span>`;
   } else {
-    dato = `<strong>${m(acumulado)}</strong> de ${m(objetivo)} · ${meta.fechaLimite ? fechaLegible(meta.fechaLimite) : 'sin fecha'}`;
-    const ahorro = calcularAhorroPorPeriodo(meta, frecuencia);
-    pie = `<p class="meta-linea__plan">${ahorro ? planMeta(ahorro, acumulado <= 0, m) : `Te faltan ${m(faltante)}`}</p>`;
-  }
-
-  const circulo = cumplida ? '' : `
+    lineas = `<p class="meta-linea__dato"><strong>${porcentaje}%</strong> · ${nw(acumulado)} de ${nw(objetivo)}</p>`;
+    const fecha = fechaLegible(meta.fechaLimite ?? '');
+    if (fecha) {
+      const ahorro = calcularAhorroPorPeriodo(meta, frecuencia);
+      const plan = !ahorro ? `te faltan ${m(faltante)}`
+        : ahorro.numPeriodos === 1 ? `1 aporte de&nbsp;${m(ahorro.montoPorPeriodo)}`
+          : `${ahorro.numPeriodos} aportes de&nbsp;${m(ahorro.montoPorPeriodo)}`;
+      lineas += `<p class="meta-linea__plan">${fecha} · ${plan}</p>`;
+    } else {
+      lineas += `<p class="meta-linea__plan"><button type="button" class="meta-linea__fecha" data-action="editar-meta" data-id="${id}"
+              aria-label="Ponle fecha a ${nombre}">Ponle fecha</button></p>`;
+    }
+    derecha = `
       <button type="button" class="bolsa-circulo bolsa-circulo--metas" data-action="abonar-meta" data-id="${id}"
               aria-label="Aportar a ${nombre}">${_icono('i-plus')}</button>`;
+  }
 
   return `
     <article class="meta-linea list-item--detalle${cumplida ? ' meta-linea--cumplida' : ''}" data-id="${id}" data-dom="metas">
@@ -137,10 +176,62 @@ export function htmlFilaMeta(meta, frecuencia, oculto) {
       <span class="meta-linea__teja" aria-hidden="true">${figuraMeta(meta, cumplida ? 100 : porcentaje, 'fila')}</span>
       <div class="meta-linea__info">
         <p class="meta-linea__nombre">${nombre}</p>
-        <p class="meta-linea__dato">${dato}</p>
-        ${cumplida ? '' : `<span class="meta-linea__barra" aria-hidden="true"><span style="width:${porcentaje}%"></span></span>`}
-        ${pie}
-      </div>${circulo}
+        ${lineas}
+      </div>${derecha}
+    </article>`;
+}
+
+/**
+ * La siguiente meta, en grande (AHO.1b, ADR 212 D3): la de plazo más
+ * cercano encabeza "Con plazo" con su silueta de 92 sobre la tabla, el
+ * porcentaje, cuánto falta para la fecha, lo que te falta, lo reunido de
+ * cuánto, la fecha entera, el plan y "Aportar" con la cuota. La tarjeta
+ * entera abre su hoja; el botón aporta.
+ *
+ * @param {import('../../core/state.js').Meta} meta - con fecha límite.
+ * @param {string} frecuencia frecuencia de ingresos (MT.4).
+ * @param {boolean} oculto `S.config.ocultarSaldo` (R20).
+ * @param {string} [hoyISO=hoy()]
+ * @returns {string}
+ */
+export function htmlSiguienteMeta(meta, frecuencia, oculto, hoyISO = hoy()) {
+  const id     = _esc(meta.id);
+  const nombre = _esc(meta.nombre ?? 'Meta');
+  const m      = (n) => (oculto ? SALDO_MASCARA_CUENTA : f(n));
+  const nw     = (n) => `<span class="nw">${m(n)}</span>`;
+  const { porcentaje, faltante } = calcularProgreso(meta);
+  const acumulado = Number(meta.montoActual) || 0;
+  const objetivo  = Number(meta.montoObjetivo) || 0;
+  const cuando    = cuandoMeta(diasHastaFecha(meta.fechaLimite, hoyISO));
+  const dia       = _conDia(meta.fechaLimite);
+  const ahorro    = calcularAhorroPorPeriodo(meta, frecuencia);
+
+  const plan = !ahorro ? '' : `
+      <p class="meta-sig__plan">${_icono('i-refresh')}<span>${ahorro.numPeriodos === 1
+    ? `<b>1 aporte de ${m(ahorro.montoPorPeriodo)}</b>`
+    : `<b>${ahorro.numPeriodos} aportes de ${m(ahorro.montoPorPeriodo)}</b>, uno ${_esc(ahorro.etiqueta)}`}</span></p>`;
+  const aportar = ahorro && !oculto ? `Aportar ${f(ahorro.montoPorPeriodo)}` : 'Aportar';
+
+  return `
+    <article class="meta-sig list-item--detalle" data-id="${id}" data-dom="metas">
+      <button type="button" class="list-item__detalle" data-action="meta-detalle" data-id="${id}"
+              aria-label="Ver detalle: ${nombre}"></button>
+      <div class="meta-sig__hd">
+        <div class="meta-sig__fig">
+          <span class="meta-sig__sil" aria-hidden="true">${figuraMeta(meta, porcentaje, 'sig')}</span>
+          <span class="meta-sig__tabla" aria-hidden="true"></span>
+          <span class="meta-sig__pct">${porcentaje}%</span>
+        </div>
+        <div class="meta-sig__tx">
+          ${cuando ? `<p class="meta-sig__cuando">${cuando}</p>` : ''}
+          <p class="meta-sig__nombre">${nombre}</p>
+          <p class="meta-sig__falta"><span class="meta-sig__k">Te faltan</span>${m(faltante)}</p>
+          <p class="meta-sig__linea">Reuniste ${nw(acumulado)} de ${nw(objetivo)}</p>
+          ${dia ? `<p class="meta-sig__linea">Para el ${dia}</p>` : ''}
+        </div>
+      </div>${plan}
+      <button type="button" class="meta-sig__aportar" data-action="abonar-meta" data-id="${id}"
+              aria-label="Aportar a ${nombre}">${_icono('i-plus')}${aportar}</button>
     </article>`;
 }
 

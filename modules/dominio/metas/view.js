@@ -7,6 +7,7 @@ import { miles } from '../../infra/miles.js';
 import { S } from '../../core/state.js';
 import { f, fechaLegible, esc as _esc } from '../../infra/utils.js';
 import { emptyArt, iconoCategoria, icon } from '../../infra/icons.js';
+import { htmlTinoSol } from '../../infra/ilustraciones.js';
 import { coberturaFondo, mesesEnPalabras } from '../../infra/bolsas.js';
 import { arcoProgreso, siluetaMeta } from '../../infra/svg.js';
 import { SALDO_MASCARA_CUENTA } from '../../infra/render.js';
@@ -23,7 +24,7 @@ import {
   etiquetaPeriodoAhorro, frecuenciaPrincipalIngresos,
   ordenarMetasPorPlazo, resumenMetas,
 } from './logic.js';
-import { htmlFilaMeta, formaSilueta as _formaSilueta, iconoMeta as _iconoMeta } from './detalle.js';
+import { htmlFilaMeta, htmlSiguienteMeta, formaSilueta as _formaSilueta, iconoMeta as _iconoMeta } from './detalle.js';
 import { montosOcultos } from '../../infra/privacidad.js';
 
 // ── LISTA DE METAS ───────────────────────────────────────────────
@@ -65,7 +66,7 @@ export function renderListaMetas() {
   const hayActivas = conPlazo.length + sinPlazo.length > 0;
 
   if (!hayActivas && cumplidas.length === 0) {
-    el.innerHTML = _renderEmptyState();
+    el.innerHTML = metasEnTelefono() ? _vacioTelefono() : _renderEmptyState();
     return;
   }
 
@@ -114,36 +115,34 @@ export function metasEnTelefono() {
 }
 
 /**
- * La lista en el teléfono (ADR 133 D5): la tarjeta de identidad (ADR 127 D5),
- * el aviso del fondo en tarjeta, la pista de cómo se lee cada fila y los
- * grupos en frase ("Con plazo", "Sin plazo", "Cumplidas"), cada uno una
- * tarjeta con una fila por meta. Las cumplidas abren su hoja como las demás.
+ * La lista en el teléfono (ADR 133 D5, AHO.1b del ADR 212 D3): la tarjeta de
+ * identidad, el aviso del fondo y los grupos en frase. "Con plazo" abre con
+ * la meta más cercana en grande (`htmlSiguienteMeta`) y sigue con las demás
+ * en filas; "Sin plazo" ofrece ponerles fecha; "Cumplidas" dice cuándo se
+ * lograron. Al final, "Nueva meta". La pista "Toca + para aportar" sale: el
+ * botón de la siguiente meta ya lo dice.
  */
 function _listaTelefono({ conPlazo, sinPlazo, cumplidas, hayActivas, frecuenciaIngresos, oculto }) {
+  const lista = metas => (metas.length === 0 ? ''
+    : `<div class="bolsa-lista">${metas.map(meta => htmlFilaMeta(meta, frecuenciaIngresos, oculto)).join('')}</div>`);
+  const grupo = (titulo, sub, cuerpo) => `
+    <section class="bolsa-grupo metas-grupo" aria-label="${_esc(titulo)}">
+      <div class="bolsa-grupo__head"><h2 class="bolsa-grupo__titulo">${_esc(titulo)}</h2>${sub ? `<span class="bolsa-grupo__sub">${_esc(sub)}</span>` : ''}</div>
+      ${cuerpo}
+    </section>`;
+
+  const [siguiente, ...resto] = conPlazo;
   const grupos = [
-    ['Con plazo', conPlazo, 'La más cercana primero'],
-    ['Sin plazo', sinPlazo, `Ponles fecha y Finko calcula cuánto guardar ${etiquetaPeriodoAhorro(frecuenciaIngresos)}`],
-    [`Cumplidas · ${cumplidas.length}`, cumplidas, ''],
-  ].filter(([, items]) => items.length > 0);
-  const conTitulo = grupos.length > 1;
-
-  const gruposHtml = grupos.map(([titulo, items, sub]) => `
-    <section class="bolsa-grupo"${conTitulo ? ` aria-label="${_esc(titulo)}"` : ''}>
-      ${conTitulo ? `
-      <div class="bolsa-grupo__head"><h2 class="bolsa-grupo__titulo">${_esc(titulo)}</h2></div>
-      ${sub ? `<p class="bolsa-grupo__sub">${_esc(sub)}</p>` : ''}` : ''}
-      <div class="bolsa-lista">${items.map(meta => htmlFilaMeta(meta, frecuenciaIngresos, oculto)).join('')}</div>
-    </section>`).join('');
-
-  const pista = hayActivas
-    ? `<p class="bolsa-pista bolsa-pista--metas"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Toca + para aportar. La silueta se llena con lo que ya reuniste.</p>`
-    : '';
+    siguiente ? grupo('Con plazo', 'La más cercana primero', htmlSiguienteMeta(siguiente, frecuenciaIngresos, oculto) + lista(resto)) : '',
+    sinPlazo.length > 0 ? grupo('Sin plazo', `Con fecha, Finko calcula cuánto guardar ${etiquetaPeriodoAhorro(frecuenciaIngresos)}`, lista(sinPlazo)) : '',
+    cumplidas.length > 0 ? grupo(`Cumplidas · ${cumplidas.length}`, '', lista(cumplidas)) : '',
+  ].join('');
 
   return `
-    ${hayActivas ? _renderFranjaMetas(oculto) : ''}
+    ${hayActivas ? _renderFranjaMetas(oculto, true) : ''}
     ${hayActivas ? _lineaFondo() : ''}
-    ${pista}
-    ${gruposHtml}`;
+    ${grupos}
+    <div class="bolsa-lista metas-nueva"><button type="button" class="metas-nueva__btn" data-action="nueva-meta">${icon('plus')}Nueva meta</button></div>`;
 }
 
 /**
@@ -164,7 +163,7 @@ function _lineaFondo() {
   } else {
     const c = coberturaFondo(S.ahorro, S.compromisos);
     if (!c || c.meses >= c.metaMeses) return '';
-    frase = `Tu fondo de emergencia va en ${mesesEnPalabras(c.meses)} de ${c.metaMeses}. Conviene completarlo primero.`;
+    frase = `Tu fondo de emergencia va en <b>${mesesEnPalabras(c.meses)} de ${c.metaMeses}</b>. Conviene completarlo primero.`;
   }
   return `<p class="metas-fondo">${icon('ahorro')}<span class="metas-fondo__texto">${frase}</span> ${ir}</p>`;
 }
@@ -182,11 +181,15 @@ function _lineaFondo() {
  * cuenta el Fondo, ni las Reservas, ni las metas ya cumplidas. El conteo y el
  * porcentaje van sin máscara: no son magnitudes de dinero (regla R20).
  *
+ * En el teléfono la línea dice también de cuánto es el porcentaje ("25% de
+ * $31.300.000 · te faltan $23.400.000", AHO.1b del ADR 212 D3).
+ *
  * @param {boolean} oculto `S.config.ocultarSaldo`.
+ * @param {boolean} [telefono=false]
  * @returns {string}
  */
-function _renderFranjaMetas(oculto) {
-  const { reunido, faltante, porcentaje, enCurso } = resumenMetas(S.metas);
+function _renderFranjaMetas(oculto, telefono = false) {
+  const { reunido, faltante, objetivo, porcentaje, enCurso } = resumenMetas(S.metas);
   const m = valor => (oculto ? SALDO_MASCARA_CUENTA : f(valor));
 
   const alcance = enCurso === 1 ? 'en tu meta' : `en tus ${enCurso} metas`;
@@ -198,7 +201,7 @@ function _renderFranjaMetas(oculto) {
       <div class="hero-metas__barra" role="img" aria-label="${porcentaje}% de lo que suman tus objetivos">
         <div class="hero-metas__barra-fill" style="width:${porcentaje}%"></div>
       </div>
-      <p class="hero-metas__meta"><strong>${porcentaje}%</strong> · te faltan ${m(faltante)}</p>
+      <p class="hero-metas__meta"><strong>${porcentaje}%</strong>${telefono ? ` de ${m(objetivo)}` : ''} · te faltan ${m(faltante)}</p>
     </div>`;
 }
 
@@ -414,6 +417,24 @@ function _renderMetaCard(meta, frecuenciaIngresos, oculto = false) {
         </div>
       </div>
     </article>`;
+}
+
+/**
+ * Metas vacía en el teléfono (AHO.1b, ADR 212 D4): Tino en su sol, la
+ * pregunta, qué hace una meta y "Crear mi primera meta"; debajo, el aviso de
+ * que los pagos que ya sabes que llegan van en Reservas.
+ */
+function _vacioTelefono() {
+  return `
+    <div class="metas-vacio">
+      <section class="metas-vacio__tarjeta" aria-labelledby="metas-vacio-titulo">
+        ${htmlTinoSol('anima', { tamano: 112 })}
+        <h2 class="metas-vacio__titulo" id="metas-vacio-titulo">¿Para qué quieres ahorrar?</h2>
+        <p class="metas-vacio__texto">Un viaje, un computador, la cuota inicial de algo. Le pones nombre y cifra, y Finko te dice cuánto guardar cada vez que te pagan.</p>
+        <button type="button" class="btn btn-primary metas-vacio__crear" data-action="nueva-meta">${icon('plus')}Crear mi primera meta</button>
+      </section>
+      <p class="metas-fondo">${icon('apartados')}<span class="metas-fondo__texto">Para pagos que ya sabes que llegan, como el SOAT o la matrícula, usa <b>Reservas</b>.</span> <a class="link metas-fondo__ir" href="#apartados">Ir a Reservas</a></p>
+    </div>`;
 }
 
 function _renderEmptyState() {

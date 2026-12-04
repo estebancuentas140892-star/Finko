@@ -15,7 +15,7 @@ import {
   generarPlanAportes,
 } from '../../modules/dominio/metas/logic.js';
 import { renderFormAbonoMeta, renderFormMeta, renderListaMetas } from '../../modules/dominio/metas/view.js';
-import { planMeta, htmlDetalleMeta } from '../../modules/dominio/metas/detalle.js';
+import { planMeta, htmlDetalleMeta, cuandoMeta, htmlSiguienteMeta } from '../../modules/dominio/metas/detalle.js';
 import { CATEGORIAS_META_USUARIO } from '../../modules/core/constants.js';
 import { SILUETAS } from '../../modules/infra/svg.js';
 import { S } from '../../modules/core/state.js';
@@ -1570,7 +1570,8 @@ describe('renderListaMetas() en el teléfono (ADR 133 D5)', () => {
     renderListaMetas();
     const lista = document.getElementById('lista-metas');
     expect(lista.firstElementChild.classList.contains('hero-metas')).toBe(true);
-    expect(lista.querySelector('.hero-metas__meta').textContent).toMatch(/^\d+% · te faltan \$/);
+    // AHO.1b (ADR 212 D3): el porcentaje dice de cuánto es.
+    expect(lista.querySelector('.hero-metas__meta').textContent).toMatch(/^\d+% de \$[\d.]+ · te faltan \$/);
     expect(lista.querySelector('.metas-fondo .metas-fondo__ir').getAttribute('href')).toBe('#fondo');
   });
 
@@ -1579,30 +1580,93 @@ describe('renderListaMetas() en el teléfono (ADR 133 D5)', () => {
     const titulos = [...document.querySelectorAll('.bolsa-grupo__titulo')].map(e => e.textContent);
     expect(titulos).toEqual(['Con plazo', 'Sin plazo', 'Cumplidas · 1']);
     const subs = [...document.querySelectorAll('.bolsa-grupo__sub')].map(e => e.textContent);
-    expect(subs).toEqual(['La más cercana primero', 'Ponles fecha y Finko calcula cuánto guardar al mes']);
+    expect(subs).toEqual(['La más cercana primero', 'Con fecha, Finko calcula cuánto guardar al mes']);
     expect(document.querySelector('.meta-card')).toBeNull();
   });
 
-  it('cada fila abre su hoja; el círculo aporta y la cumplida no lo tiene', () => {
+  it('la más cercana va en grande: cuándo, lo que falta, el plan y Aportar (AHO.1b)', () => {
     renderListaMetas();
-    const viaje = document.querySelector('.meta-linea[data-id="viaje"]');
+    const viaje = document.querySelector('.meta-sig[data-id="viaje"]');
     expect(viaje.querySelector('.list-item__detalle').dataset.action).toBe('meta-detalle');
-    expect(viaje.querySelector('.meta-linea__dato').textContent).toContain('$2.610.000 de $4.500.000');
-    expect(viaje.querySelector('.meta-linea__plan').textContent).toMatch(/^Falta/);
-    expect(viaje.querySelector('.bolsa-circulo').dataset.action).toBe('abonar-meta');
-    expect(viaje.querySelector('.meta-linea__teja svg')).not.toBeNull();
+    expect(viaje.querySelector('.meta-sig__cuando').textContent).toBe('En 60 días');
+    expect(viaje.querySelector('.meta-sig__pct').textContent).toBe('58%');
+    expect(viaje.querySelector('.meta-sig__falta').textContent).toBe('Te faltan$1.890.000');
+    expect(viaje.textContent).toContain('Reuniste $2.610.000 de $4.500.000');
+    expect(viaje.textContent).toMatch(/Para el (domingo|lunes|martes|miércoles|jueves|viernes|sábado) \d+ de [a-z]{3}/);
+    expect(viaje.querySelector('.meta-sig__plan b').textContent).toMatch(/^\d+ aportes? de \$/);
+    const aportar = viaje.querySelector('.meta-sig__aportar');
+    expect(aportar.dataset.action).toBe('abonar-meta');
+    expect(aportar.textContent).toMatch(/^Aportar \$/);
+    expect(viaje.querySelector('.meta-sig__sil svg')).not.toBeNull();
+    expect(document.querySelector('.meta-linea[data-id="viaje"]')).toBeNull();
+  });
+
+  it('las filas: porcentaje con lo reunido, la fecha con el plan, "Ponle fecha" y "Lograda" (AHO.1b)', () => {
+    S.metas.push(metaBase({ id: 'moto', nombre: 'Moto', montoActual: 1_000_000, montoObjetivo: 4_000_000, fechaLimite: isoEnDias(200) }));
+    S.metas[2].aportes = [{ fecha: '2026-11-30', monto: 500_000 }, { fecha: '2026-10-02', monto: 500_000 }];
+    renderListaMetas();
+    const moto = document.querySelector('.meta-linea[data-id="moto"]');
+    expect(moto.querySelector('.meta-linea__dato').textContent).toBe('25% · $1.000.000 de $4.000.000');
+    expect(moto.querySelector('.meta-linea__plan').textContent).toMatch(/^\d+ de [a-z]{3}( de \d{4})? · \d+ aportes? de\u00a0\$/);
+    expect(moto.querySelector('.bolsa-circulo').dataset.action).toBe('abonar-meta');
+    expect(moto.querySelector('.meta-linea__barra')).toBeNull();
     const carro = document.querySelector('.meta-linea[data-id="carro"]');
-    expect(carro.querySelector('.meta-linea__dato').textContent).toContain('sin fecha');
-    expect(carro.querySelector('.meta-linea__plan').textContent).toBe('Te faltan $80.800.000');
+    expect(carro.querySelector('.meta-linea__dato').textContent).toBe('5% · $4.200.000 de $85.000.000');
+    const fecha = carro.querySelector('.meta-linea__fecha');
+    expect(fecha.textContent).toBe('Ponle fecha');
+    expect(fecha.dataset.action).toBe('editar-meta');
     const maestria = document.querySelector('.meta-linea[data-id="maestria"]');
-    expect(maestria.querySelector('.meta-linea__cumplida').textContent).toBe('Cumplida');
+    expect(maestria.querySelector('.meta-linea__dato').textContent).toBe('Lograda el 30 de nov');
+    expect(maestria.querySelector('.meta-linea__monto').textContent).toBe('$36.500.000');
     expect(maestria.querySelector('.bolsa-circulo')).toBeNull();
+  });
+
+  it('sin aportes con fecha, la cumplida dice "Meta lograda"; al final va "Nueva meta"', () => {
+    renderListaMetas();
+    expect(document.querySelector('.meta-linea[data-id="maestria"] .meta-linea__dato').textContent).toBe('Meta lograda');
+    const lista = document.getElementById('lista-metas');
+    expect(lista.lastElementChild.querySelector('.metas-nueva__btn').dataset.action).toBe('nueva-meta');
+    expect(lista.querySelector('.bolsa-pista')).toBeNull();
+  });
+
+  it('sin ninguna meta: Tino, la pregunta, el primer paso y el aviso de Reservas (AHO.1b, D4)', () => {
+    S.metas = [];
+    renderListaMetas();
+    const lista = document.getElementById('lista-metas');
+    expect(lista.querySelector('.tino-sol')).not.toBeNull();
+    expect(lista.querySelector('.metas-vacio__titulo').textContent).toBe('¿Para qué quieres ahorrar?');
+    expect(lista.querySelector('.metas-vacio__crear').dataset.action).toBe('nueva-meta');
+    expect(lista.querySelector('.metas-vacio__crear').textContent).toBe('Crear mi primera meta');
+    expect(lista.querySelector('.metas-fondo a').getAttribute('href')).toBe('#apartados');
+    expect(lista.querySelector('.empty-state')).toBeNull();
   });
 
   it('con el saldo oculto ninguna cifra en pesos queda a la vista (R20)', () => {
     S.config = { ocultarSaldo: true };
     renderListaMetas();
-    expect(document.querySelector('.bolsa-lista').textContent).not.toMatch(/\$\d/);
+    expect(document.getElementById('lista-metas').textContent).not.toMatch(/\$\d/);
+    expect(document.querySelector('.meta-sig__aportar').textContent).toBe('Aportar');
+  });
+});
+
+describe('cuandoMeta() y htmlSiguienteMeta() (AHO.1b, ADR 212 D3)', () => {
+  beforeEach(() => { S.config = {}; S.ingresos = []; });
+
+  it('dice cuánto falta para la fecha', () => {
+    expect(cuandoMeta(27)).toBe('En 27 días');
+    expect(cuandoMeta(1)).toBe('Mañana');
+    expect(cuandoMeta(0)).toBe('Hoy');
+    expect(cuandoMeta(-3)).toBe('La fecha ya pasó');
+    expect(cuandoMeta(null)).toBe('');
+  });
+
+  it('con la fecha vencida no hay plan y el botón dice solo Aportar', () => {
+    const div = document.createElement('div');
+    div.innerHTML = htmlSiguienteMeta(metaBase({ id: 'v', fechaLimite: '2026-11-01', montoActual: 100_000, montoObjetivo: 400_000 }), 'Mensual', false, '2026-12-03');
+    expect(div.querySelector('.meta-sig__cuando').textContent).toBe('La fecha ya pasó');
+    expect(div.querySelector('.meta-sig__plan')).toBeNull();
+    expect(div.querySelector('.meta-sig__aportar').textContent).toBe('Aportar');
+    expect(div.textContent).toContain('Para el domingo 1 de nov');
   });
 });
 

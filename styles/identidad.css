@@ -11339,3 +11339,257 @@ body.light-theme .ahorro-todo__tarjeta {
   color: #06140f; /* sin token: la tinta del lienzo sobre el verde */
 }
 .ahorro-fila > .bolsa-circulo:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }
+
+/* ════════════════════════════════════════════════════════════
+   AHO.1b (ADR 212 D3 y D4): Metas del lienzo, solo bajo 1024px.
+   La tarjeta morada con su barra blanca, el aviso del fondo, la siguiente
+   meta en grande, las filas con su silueta de 56 y "Nueva meta" al final.
+   ════════════════════════════════════════════════════════════ */
+@media (max-width: 1023px) {
+  #lista-metas { display: flex; flex-direction: column; gap: 22px; }
+  #lista-metas > .bolsa-grupo { margin-top: 0; display: flex; flex-direction: column; gap: 10px; }
+  #lista-metas .bolsa-lista { margin-top: 0; border-radius: 22px; container-type: inline-size; }
+  body.light-theme #lista-metas .bolsa-lista,
+  body.light-theme #lista-metas .meta-sig,
+  body.light-theme #lista-metas .metas-fondo,
+  body.light-theme .metas-vacio__tarjeta {
+    box-shadow: 0 1px 2px rgba(24, 78, 64, 0.06), 0 8px 20px rgba(24, 78, 64, 0.06); /* sin token: la del lienzo */
+  }
+
+  /* La tarjeta morada: la barra va en blanco, como el lienzo. */
+  #lista-metas .hero-metas { margin-block-end: 0; border-radius: 26px; }
+  #lista-metas .hero-metas__barra { height: 8px; margin-top: 14px; }
+  #lista-metas .hero-metas__barra-fill { background: var(--fk-hero-texto); }
+  #lista-metas .hero-metas__meta { margin-top: 6px; font-size: 0.875rem; line-height: 1.4; }
+
+  /* El aviso del fondo (y el de Reservas en el vacío): el ícono sin teja. */
+  #lista-metas .metas-fondo {
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 10px 12px 10px 14px;
+    border-radius: 16px;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--fk-text-secondary);
+  }
+  #lista-metas .metas-fondo > .icon {
+    --fk-icon-size: 22px;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--fk-dom-ahorro-text);
+  }
+  #lista-metas .metas-fondo__texto { flex: 1 1 180px; }
+  #lista-metas .metas-fondo b { font-weight: var(--fk-font-semibold); color: var(--fk-text-primary); }
+  #lista-metas .metas-fondo__ir { padding: 0; font-size: 0.9375rem; font-weight: var(--fk-font-semibold); color: var(--fk-success-text); }
+
+  /* El título del grupo y su criterio en la misma fila. */
+  #lista-metas .bolsa-grupo__head { flex-wrap: wrap; gap: 4px 10px; padding: 4px 2px 0; }
+  #lista-metas .bolsa-grupo__titulo { font-family: var(--fk-font-display); font-size: 1rem; line-height: 1.3; }
+  #lista-metas .bolsa-grupo__sub { padding: 0; font-size: 0.8125rem; }
+
+  /* La siguiente meta. */
+  .meta-sig {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid var(--fk-border-subtle);
+    border-radius: 24px;
+    background: var(--fk-bg-surface);
+  }
+  .meta-sig > .list-item__detalle { border-radius: inherit; }
+  .meta-sig__hd { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 16px; }
+  .meta-sig__fig { display: flex; flex: none; flex-direction: column; align-items: center; gap: 4px; width: 92px; color: var(--fk-dom-metas); }
+  .meta-sig__sil { display: grid; place-items: center; width: 92px; height: 92px; }
+  .meta-sig__sil svg { width: 92px; height: 92px; }
+  .meta-sig__sil .icon { --fk-icon-size: 56px; }
+  .meta-sig__tabla { width: 84px; height: 5px; margin-top: -2px; border-radius: 3px; background: var(--fk-border-default); }
+  .meta-sig__pct {
+    margin-top: 6px;
+    font-family: var(--fk-font-display);
+    font-size: 1.375rem;
+    font-weight: var(--fk-font-extrabold);
+    line-height: 1;
+    color: var(--fk-dom-metas-text);
+  }
+  .meta-sig__tx { flex: 1 1 10.5em; min-width: 0; }
+  .meta-sig__tx > p { margin: 0; }
+  .meta-sig__cuando {
+    font-size: 0.75rem;
+    font-weight: var(--fk-font-bold);
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fk-dom-metas-text);
+  }
+  .meta-sig__tx > .meta-sig__nombre {
+    margin-top: 4px;
+    font-family: var(--fk-font-display);
+    font-size: 1.125rem;
+    font-weight: var(--fk-font-bold);
+    line-height: 1.25;
+    color: var(--fk-text-primary);
+    overflow-wrap: anywhere;
+  }
+  .meta-sig__tx > .meta-sig__falta {
+    margin-top: 10px;
+    font-family: var(--fk-font-display);
+    font-size: 1.375rem;
+    font-weight: var(--fk-font-extrabold);
+    line-height: 1.15;
+    color: var(--fk-text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .meta-sig__k { display: block; font-family: var(--fk-font-sans); font-size: 0.8125rem; font-weight: var(--fk-font-regular); color: var(--fk-text-secondary); }
+  .meta-sig__tx > .meta-sig__linea { margin-top: 6px; font-size: 0.875rem; color: var(--fk-text-secondary); }
+  .meta-sig__tx > .meta-sig__linea + .meta-sig__linea { margin-top: 2px; }
+  .meta-sig__plan {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: var(--fk-dom-metas-bg);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--fk-text-primary);
+  }
+  .meta-sig__plan .icon { --fk-icon-size: 20px; flex: none; margin-top: 1px; color: var(--fk-dom-metas-text); }
+  .meta-sig__plan b { font-weight: var(--fk-font-bold); }
+  .meta-sig__aportar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 20px;
+    border: 1px solid color-mix(in srgb, var(--fk-dom-metas) 38%, transparent);
+    border-radius: var(--fk-radius-full);
+    background: var(--fk-dom-metas-bg);
+    font-family: var(--fk-font-display);
+    font-size: 1rem;
+    font-weight: var(--fk-font-bold);
+    line-height: 1.2;
+    color: var(--fk-dom-metas-text);
+    cursor: pointer;
+  }
+  .meta-sig__aportar .icon { --fk-icon-size: 20px; }
+  .meta-sig__aportar:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 3px; }
+
+  /* Las filas: la silueta de 56 en su teja, sin barra. */
+  #lista-metas .meta-linea { gap: 10px; min-height: 72px; padding: 12px 10px 12px 12px; }
+  #lista-metas .meta-linea__teja {
+    width: 56px;
+    height: 56px;
+    padding: 8px;
+    border-radius: 16px;
+    color: var(--fk-dom-metas);
+  }
+  #lista-metas .meta-linea--cumplida .meta-linea__teja { color: var(--fk-dom-ahorro); }
+  #lista-metas .meta-linea__info { gap: 2px; }
+  #lista-metas .meta-linea__nombre {
+    display: block;
+    overflow: visible;
+    -webkit-line-clamp: unset;
+    line-clamp: none;
+    font-size: 0.9375rem;
+    font-weight: var(--fk-font-semibold);
+    line-height: 1.3;
+    overflow-wrap: break-word;
+  }
+  #lista-metas .meta-linea__dato,
+  #lista-metas .meta-linea__plan { font-size: 0.8125rem; line-height: 1.35; }
+  #lista-metas .meta-linea__dato strong { font-weight: var(--fk-font-semibold); }
+  #lista-metas .meta-linea__monto {
+    flex: none;
+    margin-left: auto;
+    font-family: var(--fk-font-display);
+    font-size: 0.9375rem;
+    font-weight: var(--fk-font-bold);
+    line-height: 1.3;
+    white-space: nowrap;
+    color: var(--fk-text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .meta-linea__fecha {
+    position: relative;
+    z-index: 2;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: var(--fk-font-semibold);
+    color: var(--fk-success-text);
+    cursor: pointer;
+  }
+  /* El "+" del lienzo: el círculo lleno, con su borde. */
+  #lista-metas .bolsa-circulo--metas {
+    border: 1px solid color-mix(in srgb, var(--fk-dom-metas) 38%, transparent);
+    border-radius: var(--fk-radius-full);
+    background: var(--fk-dom-metas-bg);
+  }
+  #lista-metas .bolsa-circulo--metas::before { content: none; }
+  #lista-metas .bolsa-circulo--metas .icon { --fk-icon-size: 22px; width: 22px; height: 22px; }
+  #lista-metas .bolsa-circulo--metas:focus-visible { outline-offset: 2px; }
+  .meta-linea__fecha::after { content: ""; position: absolute; inset: -12px -8px; } /* 44 px tocando */
+  /* En una tarjeta angosta (320 px, o la letra grande) la teja baja a 44,
+     como el lienzo: el texto gana el ancho. */
+  @container (max-width: 290px) {
+    #lista-metas .meta-linea__teja { width: 44px; height: 44px; padding: 6px; border-radius: 14px; }
+  }
+  .nw { white-space: nowrap; }
+
+  /* "Nueva meta" al final, en su tarjeta. */
+  .metas-nueva__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 56px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-weight: var(--fk-font-semibold);
+    color: var(--fk-success-text);
+    cursor: pointer;
+  }
+  .metas-nueva__btn .icon { --fk-icon-size: 20px; }
+
+  /* Metas vacía: Tino en su sol, la pregunta y el primer paso. */
+  #sec-metas:has(.metas-vacio) #proposito-metas { display: none; } /* el vacío ya dice para qué sirve */
+  .metas-vacio { display: flex; flex-direction: column; gap: 22px; }
+  .metas-vacio__tarjeta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 22px 20px;
+    border: 1px solid var(--fk-border-subtle);
+    border-radius: 22px;
+    background: var(--fk-bg-surface);
+    text-align: center;
+  }
+  .metas-vacio__titulo {
+    margin: 0;
+    font-family: var(--fk-font-display);
+    font-size: 1.375rem;
+    font-weight: var(--fk-font-extrabold);
+    line-height: 1.2;
+    color: var(--fk-text-primary);
+  }
+  .metas-vacio__texto { max-width: 300px; margin: 0; font-size: 0.9375rem; color: var(--fk-text-secondary); }
+  .metas-vacio__crear { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; }
+  .metas-vacio__crear .icon { --fk-icon-size: 20px; }
+}

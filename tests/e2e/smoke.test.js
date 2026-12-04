@@ -5950,7 +5950,8 @@ test.describe('Metas - la lista gana cabeza y orden (ADR 082)', () => {
     // D2: urgencia primero. "Laptop" vence en septiembre y "Viaje" en
     // diciembre, aunque "Viaje" se creó antes. ADR 133 D5: en el telefono
     // cada meta es una fila y los grupos se titulan en frase.
-    const nombres = page.locator('#lista-metas .meta-linea:not(.meta-linea--cumplida) .meta-linea__nombre');
+    // AHO.1b (ADR 212 D3): la primera va en grande, las demás en fila.
+    const nombres = page.locator('#lista-metas :is(.meta-sig__nombre, .meta-linea:not(.meta-linea--cumplida) .meta-linea__nombre)');
     await expect(nombres).toHaveText(['Laptop nueva', 'Viaje a Cartagena', 'Curso de inglés']);
 
     // La meta sin plazo va al final, bajo su grupo.
@@ -5963,7 +5964,9 @@ test.describe('Metas - la lista gana cabeza y orden (ADR 082)', () => {
     const fila = page.locator('#lista-metas .meta-linea--cumplida');
     await expect(fila).toHaveCount(1);
     await expect(fila).toContainText('Moto');
-    await expect(fila.locator('.meta-linea__dato')).toContainText('Cumplida · $1.400.000');
+    // AHO.1b (ADR 212 D3): "Lograda" y lo reunido a la derecha.
+    await expect(fila.locator('.meta-linea__dato')).toHaveText('Meta lograda');
+    await expect(fila.locator('.meta-linea__monto')).toHaveText('$1.400.000');
     await expect(page.locator('#lista-metas .meta-card--cumplida')).toHaveCount(0);
 
     const alto = await fila.evaluate(el => Math.round(el.getBoundingClientRect().height));

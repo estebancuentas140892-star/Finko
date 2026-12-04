@@ -1362,7 +1362,8 @@ test.describe('MV2.30 - Metas en el teléfono (ADR 133 D5)', () => {
     await expect(page.locator('#lista-metas > .hero-metas')).toBeVisible();
     await expect(page.locator('.bolsa-grupo__titulo')).toHaveText(['Con plazo', 'Sin plazo']);
 
-    await page.locator('.meta-linea[data-id="m1"] .list-item__detalle').click();
+    // AHO.1b (ADR 212 D3): la más cercana va en grande y abre su hoja igual.
+    await page.locator('.meta-sig[data-id="m1"] .list-item__detalle').click();
     const hoja = page.locator('#modal-detalle-fila');
     await expect(hoja.locator('.detalle-fila__titulo')).toHaveText('Viaje a San Andrés');
     await expect(hoja.locator('.detalle-meta__de')).toHaveText('de $4.500.000 · 58%');
@@ -1372,6 +1373,16 @@ test.describe('MV2.30 - Metas en el teléfono (ADR 133 D5)', () => {
 
     await page.locator('.meta-linea[data-id="m2"] .bolsa-circulo').click();
     await expect(page.locator('#modal-abono-meta[data-open], #modal-aporte-meta[data-open]')).toHaveCount(1);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#modal-abono-meta[data-open], #modal-aporte-meta[data-open]')).toHaveCount(0);
+
+    // El botón de la grande aporta; "Nueva meta" al final abre el formulario.
+    await page.locator('.meta-sig[data-id="m1"] .meta-sig__aportar').click();
+    await expect(page.locator('#modal-abono-meta[data-open], #modal-aporte-meta[data-open]')).toHaveCount(1);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#modal-abono-meta[data-open], #modal-aporte-meta[data-open]')).toHaveCount(0);
+    await page.locator('.metas-nueva__btn').click();
+    await expect(page.locator('#modal-meta[data-open]')).toHaveCount(1);
   });
 });
 

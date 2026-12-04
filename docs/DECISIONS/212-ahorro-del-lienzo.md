@@ -1,6 +1,6 @@
 # ADR 212 - Ahorro del lienzo: Todo, la libreta y aportar en papel
 
-**Estado:** Aceptada. En aplicación por rebanadas: AHO.1a (D1 y D2) el 2026-12-03.
+**Estado:** Aceptada. En aplicación por rebanadas: AHO.1a (D1 y D2) y AHO.1b (D3 y D4) el 2026-12-03.
 **Fecha:** 2026-12-03
 **Autores:** el pedido de Esteban ("vamos a aplicar los cambios sugeridos en este enlace"), con el lienzo de Claude Design "Finko · Ahorro" (`https://claude.ai/artifact/KY5c3WW4FUfFRmyDGRZGdQ`, fuera del repo; 21 tableros: inventario, Todo en los dos temas, las cuatro lentes, la meta, la meta lograda, Metas vacía, nueva meta en cuatro pasos, aportar a una meta y al fondo, y pruebas a 320, 360, 375 y 430 px); Claude Opus 5.5 (implementación)
 **Relación:** **Revisa** el [ADR 125](125-ahorro-abre-en-el-fondo.md): "Ahorro" vuelve a tener una pantalla de arriba, Todo (`#ahorro`), pero no es la casa de DIS.18: suma, no resume carriles, y es una lente más del riel, no un nivel encima. **Revisa** para este bloque la R9 del [ADR 098](098-finko-movil-2-primera-entrega.md) D3 y el [ADR 104](104-una-sola-barra-para-ir-de-lado.md): con cinco lentes el riel se desliza cuando no cabe. **Revisa** el [ADR 133](133-ahorro-del-adulto-en-el-telefono.md) D5 (la fila y la hoja de una meta) y, para los nombres del estante, el [ADR 202](202-cada-dato-en-su-sitio.md) D5 (el lienzo los deja partir con guion). **Extiende** el papel y el teclado de los [ADR 208](208-papel-y-teclado.md) y [209](209-un-papel-para-cada-operacion.md) a nueva meta y a los aportes. Escritorio no cambia; el ojo sigue siendo uno por sección ([ADR 166](166-un-ojo-por-seccion.md)).
@@ -82,3 +82,15 @@ De 320 a 430 px y con la letra del sistema del 100 al 130 %, nada se corta ni se
 - **Un aporte repartido entre dos cuentas** se ve como dos filas, una por cuenta, como en Movimientos.
 - **Los nombres del estante parten con guion** a 320 px con la letra al 130 % ("Carta-gena"): es lo que hace el lienzo (`hyphens: auto`) en una columna de 85 px.
 - **`tituloCompromiso()`** pasa a `ahorro/logic.js`: lo dicen la tarjeta del fondo y la fila de Todo con las mismas palabras.
+
+**AHO.1b (Metas y Metas vacía):**
+
+- **Solo la más cercana va en grande**; las demás con plazo, en fila debajo, en la misma sección.
+- **Si la fecha ya pasó**, la grande dice "La fecha ya pasó", no tiene plan y su botón dice "Aportar", sin cifra; igual con el ojo cerrado.
+- **"Lograda el 30 de nov" sale del último aporte** (`fechaMetaAlcanzada`); sin aportes con fecha (anterior a la v50 o lograda al bajar el objetivo) dice "Meta lograda": la historia que no existe no se inventa.
+- **"Ponle fecha" abre el editar de la meta**: no hay un formulario solo para la fecha.
+- **"de $31.300.000" en la tarjeta morada es del teléfono**; el escritorio no cambia.
+- **Los títulos de grupo van siempre**, también con un solo grupo, como el lienzo.
+- **El aviso de Reservas usa el ícono de Reservas de la app**, el mismo de su riel.
+- **El banner de propósito de Metas no sale junto al vacío** en el teléfono: el vacío del lienzo ya dice para qué sirve una meta (como Calendario, CYA.1).
+- **Los nombres no se cortan con puntos**: bajan de renglón; en una tarjeta de menos de 290 px la teja baja a 44, como el lienzo.

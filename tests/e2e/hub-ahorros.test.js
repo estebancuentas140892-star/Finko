@@ -236,7 +236,8 @@ test.describe('Ahorro en el teléfono (AH.7a, ADR 212)', () => {
     await page.goto('/#metas');
     await page.waitForSelector('#sec-metas.active', { timeout: 10_000 });
 
-    const tip = page.locator('#sec-metas .empty-state__tip');
+    // AHO.1b (ADR 212 D4): el aviso de Reservas va bajo la tarjeta de Tino.
+    const tip = page.locator('#sec-metas .metas-vacio .metas-fondo');
     await expect(tip).not.toContainText('pestaña');
     await expect(tip.locator('a')).toHaveAttribute('href', '#apartados');
 

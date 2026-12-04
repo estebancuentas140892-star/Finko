@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(metas): AHO.1b, Metas y Metas vacía del lienzo · 2026-12-03
+
+[ADR 212](DECISIONS/212-ahorro-del-lienzo.md) D3 y D4. Ficha: [`contexto/metas.md`](contexto/metas.md). SW v895.
+
+- **La siguiente meta en grande**: la de plazo más cercano abre "Con plazo" con su silueta de 92 sobre la tabla, el porcentaje, "En 27 días", "Te faltan", lo reunido de cuánto, "Para el miércoles 30 de dic", el plan ("2 aportes de $245.000, uno por quincena") y "Aportar $245.000".
+- **Las demás en fila**, sin barra: la silueta de 56, "30% · $1.140.000 de $3.800.000" y "30 de abr · 10 aportes de $266.000"; sin plazo, "Ponle fecha"; cumplidas, "Lograda el 30 de nov" con lo reunido a la derecha. "Nueva meta" al final; sale la pista.
+- **La tarjeta morada** con la barra blanca y "25% de $31.300.000 · te faltan $23.400.000"; el aviso del fondo con "1 mes de 3" en negrita.
+- **Metas vacía**: Tino en su sol, "¿Para qué quieres ahorrar?", "Crear mi primera meta" y el aviso de Reservas con su enlace.
+- Pruebas: `metas.test.js` (la grande, las filas, el vacío, `cuandoMeta`), `smoke` y `movil-mv2` al ADR 212.
+
 ### feat(ahorro): AHO.1a, la cabecera del bloque y Todo · 2026-12-03
 
 [ADR 212](DECISIONS/212-ahorro-del-lienzo.md) D1 y D2, del lienzo "Finko · Ahorro" (pedido directo); revisa el ADR 125. Ficha: [`contexto/ahorro.md`](contexto/ahorro.md). SW v894.
