@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(orientacion): ORI.1a, el (?) y la hoja "¿Para qué sirve?" en el teléfono · 2026-12-04
+
+[ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D2 a D4, lienzo "Finko · Orientación, vacíos y Tino (móvil)". Ficha nueva: [`contexto/orientacion.md`](contexto/orientacion.md). SW v903.
+
+- **El (?)**: en el encabezado de Gastos, Ahorro, Movimientos, Calendario, Me deben, Mis cuentas y Análisis, antes del ojo, solo bajo 1024px. En Gastos y Ahorro explica la pestaña activa. Queda con datos: Tino se va, la explicación no.
+- **La hoja**: el texto del ADR 016 tal cual (Fijos, Deudas y Movimientos estrenan uno), "Bueno saber", "Lo verás también en" y las filas que llevan al lugar correcto: en Ahorro los cuatro lugares con "estás aquí", en Gastos "No va aquí". Tocar una fila cierra la hoja y navega.
+- **Encabezados**: los de Más pasan a columnas explícitas (título, (?), ojo, +), con la línea de la sección a todo el ancho. Con la letra grande en un teléfono angosto cede la teja, que es decorativa: el nombre no se parte y el ojo sigue de 44 (consulta de contenedor en em).
+- **Piezas para las rebanadas que siguen**: `htmlPuente()` (la fila punteada con la ruta de la barra) y la primera visita en `config.seccionesVistas`, con lectura defensiva y sin subir el esquema.
+- Pruebas: `orientacion.test.js` unitaria (17) y E2E (7, axe y zonas de 44 px en los dos temas).
+
 ### feat(ahorro): AHO.3, el compromiso del fondo avisa en Inicio · 2026-12-04
 
 [ADR 214](DECISIONS/214-compromiso-del-fondo-en-inicio.md) (cierra la consecuencia del 213). Fichas: [`contexto/ahorro.md`](contexto/ahorro.md) e [`inicio.md`](contexto/inicio.md). SW v902.

@@ -23,6 +23,7 @@ import { save } from '../core/storage.js';
 import { hoy, f } from '../infra/utils.js';
 import { registrarRender, renderAll, SALDO_MASCARA_CUENTA } from '../infra/render.js';
 import { registrarAccion } from './actions.js';
+import { htmlBotonAyuda } from './orientacion.js';
 import { abrirModal, cerrarModal } from './modales.js';
 import { mesBloque, primerMesFinko, rangoMesBloque } from '../infra/mes-bloque.js';
 import {
@@ -117,11 +118,13 @@ export function htmlBloqueGastos() {
   // Movimientos y Mis cuentas: la teja coral, "Gastos" y la lupa, la única
   // búsqueda del bloque (abre Movimientos con el apartado y el mes).
   // GAS.18 (ADR 205 D2): el ojo a su lado, con la misma anatomía.
+  // ORI.1a (ADR 215 D2): el (?) antes de la lupa abre la hoja de la pestaña.
   return `
     <div class="bloque-gastos">
       <div class="bloque-gastos__cab">
         <span class="cat-teja bloque-gastos__teja" data-dom="gastos" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-gastos"/></svg></span>
         <p class="bloque-gastos__titulo">Gastos</p>
+        ${htmlBotonAyuda('bloque-gastos__ayuda')}
         <button type="button" class="bloque-gastos__lupa" data-action="bloque-buscar"
                 aria-label="Buscar en Movimientos"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
         <button type="button" class="bloque-gastos__ojo" data-action="bloque-saldo-visibilidad"

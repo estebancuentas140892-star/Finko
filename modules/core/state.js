@@ -615,6 +615,12 @@ export function createInitialState() {
        */
       tecladoTelefono: false,
       /**
+       * Los lugares del teléfono ya abiertos (ORI.1a, ADR 215 D4), para
+       * separar la primera visita del vacío de siempre. Sin bump de schema:
+       * ausente se lee como `[]` (`lugaresVistos`).
+       */
+      seccionesVistas: [],
+      /**
        * Candado de acceso local (CFG.5a, schema v36, ADR 063). null = sin
        * candado (default). Activo: `{ hash, salt, creado }`. Es pantalla de
        * privacidad, no cifrado: `fk_v1` sigue en texto plano.

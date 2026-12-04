@@ -280,6 +280,7 @@
     <symbol id="i-teclado" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h1M10.25 10h1M13.75 10h1M17.5 10h-1M8 14h8"/></symbol>
     <symbol id="i-entra" viewBox="0 0 24 24"><path d="M12 4v13"/><path d="m6.5 11.5 5.5 5.5 5.5-5.5"/><path d="M5 20.5h14"/></symbol>
     <symbol id="i-sale" viewBox="0 0 24 24"><path d="M12 17V4"/><path d="m6.5 9.5 5.5-5.5 5.5 5.5"/><path d="M5 20.5h14"/></symbol>
+    <symbol id="i-ayuda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.9.7c0 1.7-2.5 2.2-2.5 3.9"/><circle cx="12" cy="17" r="1.3" fill="var(--fk-icon-dot, currentColor)" stroke="none"/></symbol>
     <!-- FIN bloque generado por scripts/sync-sprite.py -->
   </svg>
 
@@ -1030,6 +1031,11 @@
           </div>
           <!-- ADR 106 D3: el ojo de la pantalla, solo bajo 1024px. Misma acción
                y misma sincronización que el del bloque Gastos. -->
+          <!-- ORI.1a (ADR 215 D2): el (?) abre "¿Para qué sirve?", solo bajo 1024px. -->
+          <button class="section__ayuda boton-ayuda" type="button" data-action="para-que-sirve"
+                  aria-label="Para qué sirve esta pantalla">
+            <svg class="icon" aria-hidden="true"><use href="#i-ayuda"/></svg>
+          </button>
           <button class="section__ojo" type="button" data-action="bloque-saldo-visibilidad"
                   aria-pressed="false" aria-label="Ocultar tus saldos">
             <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>
@@ -1142,6 +1148,11 @@
           </div>
           <!-- ADR 106 D3: el ojo de la pantalla, solo bajo 1024px. Misma acción
                y misma sincronización que el del bloque Gastos. -->
+          <!-- ORI.1a (ADR 215 D2): el (?) abre "¿Para qué sirve?", solo bajo 1024px. -->
+          <button class="section__ayuda boton-ayuda" type="button" data-action="para-que-sirve"
+                  aria-label="Para qué sirve esta pantalla">
+            <svg class="icon" aria-hidden="true"><use href="#i-ayuda"/></svg>
+          </button>
           <button class="section__ojo" type="button" data-action="bloque-saldo-visibilidad"
                   aria-pressed="false" aria-label="Ocultar tus saldos">
             <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>
@@ -1170,6 +1181,11 @@
                el aria-label dice lo mismo que la pantalla. -->
           <!-- ADR 106 D3: el ojo de la pantalla, solo bajo 1024px. Misma acción
                y misma sincronización que el del bloque Gastos. -->
+          <!-- ORI.1a (ADR 215 D2): el (?) abre "¿Para qué sirve?", solo bajo 1024px. -->
+          <button class="section__ayuda boton-ayuda" type="button" data-action="para-que-sirve"
+                  aria-label="Para qué sirve esta pantalla">
+            <svg class="icon" aria-hidden="true"><use href="#i-ayuda"/></svg>
+          </button>
           <button class="section__ojo" type="button" data-action="bloque-saldo-visibilidad"
                   aria-pressed="false" aria-label="Ocultar tus saldos">
             <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>
@@ -1207,6 +1223,11 @@
           </div>
           <!-- ADR 106 D3: el ojo de la pantalla, solo bajo 1024px. Misma acción
                y misma sincronización que el del bloque Gastos. -->
+          <!-- ORI.1a (ADR 215 D2): el (?) abre "¿Para qué sirve?", solo bajo 1024px. -->
+          <button class="section__ayuda boton-ayuda" type="button" data-action="para-que-sirve"
+                  aria-label="Para qué sirve esta pantalla">
+            <svg class="icon" aria-hidden="true"><use href="#i-ayuda"/></svg>
+          </button>
           <button class="section__ojo" type="button" data-action="bloque-saldo-visibilidad"
                   aria-pressed="false" aria-label="Ocultar tus saldos">
             <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>
@@ -1515,6 +1536,11 @@
                declaran su propio alcance junto a su título). -->
           <!-- ADR 106 D3: el ojo de la pantalla, solo bajo 1024px. Misma acción
                y misma sincronización que el del bloque Gastos. -->
+          <!-- ORI.1a (ADR 215 D2): el (?) abre "¿Para qué sirve?", solo bajo 1024px. -->
+          <button class="section__ayuda boton-ayuda" type="button" data-action="para-que-sirve"
+                  aria-label="Para qué sirve esta pantalla">
+            <svg class="icon" aria-hidden="true"><use href="#i-ayuda"/></svg>
+          </button>
           <button class="section__ojo" type="button" data-action="bloque-saldo-visibilidad"
                   aria-pressed="false" aria-label="Ocultar tus saldos">
             <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>
@@ -2308,6 +2334,22 @@
         <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
       </button>
       <div class="hoja-perfil__body" id="perfil-hoja-body"></div>
+    </div>
+  </div>
+
+  <!-- Hoja "¿Para qué sirve?" (ORI.1a, ADR 215 D2): la abre el (?) del
+       encabezado o "Ver para qué sirve" en un vacío. ui/orientacion.js la
+       arma al abrirla con el texto del lugar a la vista. -->
+  <div class="modal-overlay modal-overlay--sheet" id="modal-para-que"
+       role="dialog" aria-modal="true"
+       aria-labelledby="para-que-titulo" aria-hidden="true">
+    <div class="modal modal--sheet para-que">
+      <span class="mas-sheet__handle" aria-hidden="true"></span>
+      <button class="modal__close mas-sheet__close" type="button"
+              data-action="modal-close" aria-label="Cerrar">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+      <div class="para-que__body" id="para-que-body"></div>
     </div>
   </div>
 

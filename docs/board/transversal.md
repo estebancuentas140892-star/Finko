@@ -1,6 +1,6 @@
 # Tablero - Transversal
 
-> Revisado: 2026-11-25.
+> Revisado: 2026-12-04.
 
 > Satélite de [`BOARD.md`](../BOARD.md) (afecta varias secciones). Reglas de uso, plantilla de tarjeta y skill `triaje-tarea`: ver el índice.
 
@@ -23,6 +23,25 @@
 > **Iniciativa SIT.1: cada dato en su sitio, completa** ([ADR 202](../DECISIONS/202-cada-dato-en-su-sitio.md), lienzo "Finko móvil: cada dato en su sitio"): SIT.1a a 1d cerradas el 2026-11-26. Los chips de categoría se quedan como están (decisión de Esteban, ADR 202).
 
 > **Iniciativa SIT.2: lo esencial en la fila, el resto en la factura, completa** ([ADR 203](../DECISIONS/203-lo-esencial-en-la-fila-el-resto-en-la-factura.md), entrega de Claude Design en `Entrega Claude/`): SIT.2a a 2c cerradas el 2026-11-27. Movimientos con la fila de Día a día (D10) queda fuera: si se quiere, entra por triaje.
+
+> **Iniciativa ORI.1: orientación, vacíos y Tino en el teléfono** ([ADR 215](../DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md), aceptada 2026-12-04, pedido directo con el lienzo "Finko · Orientación, vacíos y Tino (móvil)"). ORI.1a cerrada (D2 a D4: el (?), la hoja "¿Para qué sirve?", el puente y la primera visita como piezas). Ficha: [`contexto/orientacion.md`](../contexto/orientacion.md).
+
+#### ORI.1 - Orientación, vacíos y Tino en el teléfono (ORI.1b a 1g)
+- Prioridad  : alta
+- Estado     : pendiente
+- Área       : ambos
+- Objetivo   : que cada vacío del teléfono sea Tino, una frase y una acción, con puentes en los dos sentidos y la acción sin desplazar al 115 %.
+- Secciones  : Ahorro, Mis cuentas, Me deben, Gastos, Movimientos, Calendario, Análisis, menú Más, Inicio
+- Archivos   : `modules/ui/orientacion.js`, `ui/proposito.js`, las vistas de cada vacío, `styles/identidad.css`
+- Depende de : nada
+- Modelo     : alta capacidad, esfuerzo alto
+- Rebanadas  :
+  - ORI.1b: Fondo, Reservas, Metas e Inversión con el vacío corto y la primera visita; sin banner en el teléfono (D1, D4, D6).
+  - ORI.1c: Mis cuentas (tipos en 2 x 2) y Me deben (un solo título, puente a Deudas).
+  - ORI.1d: los puentes nuevos de Gastos: Fijos a Deudas, el formulario del fijo, Deudas a Me deben, la persona al revés, Límites sin gastos (D3).
+  - ORI.1e: Movimientos, Calendario, Análisis y el menú Más sin datos.
+  - ORI.1f: Inicio: la guía hasta completarla, la hamaca solo con pagos al día, "Atención hoy" (D5).
+  - ORI.1g: el error de saldo, las poses y los tamaños de Tino, el riel a 320 px y 130 % (D5 a D7).
 
 #### REV.3b - La app instalada tiene tus datos y la versión publicada
 - Prioridad  : alta

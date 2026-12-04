@@ -74,6 +74,7 @@ import { vigilarEnvios } from './toque.js';
 import { initHamaca } from './hamaca.js';
 import { initPorCompletar } from './por-completar.js';
 import { initHojaPerfil } from './hoja-perfil.js';
+import { initOrientacion } from './orientacion.js';
 import { initTeclado } from './teclado.js';
 import { initHojas } from './hojas.js';
 import { initCapturaTelefono } from './captura-telefono.js';
@@ -153,6 +154,7 @@ initPorCompletar();
 initHamaca();
 // ADR 099 D6: el avatar de Inicio en móvil abre la hoja de perfil.
 initHojaPerfil();
+initOrientacion();
 // ADR 100 D5: "Este teléfono es de un adulto" desde la app del niño.
 initTelefonoAdulto();
 initOnboarding();

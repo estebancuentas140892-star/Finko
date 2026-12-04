@@ -294,13 +294,13 @@ describe('cabecera en una fila (GAS.4a, ADR 157 D1)', () => {
     expect(document.querySelector('#sec-gast > .section__header > .btn-primary')).not.toBeNull();
   });
 
-  it('GAS.18 (ADR 205 D2): la fila del nombre con la teja, "Gastos", la lupa y el ojo; luego las pestañas', () => {
+  it('GAS.18 (ADR 205 D2) y ORI.1a (ADR 215 D2): la fila del nombre con la teja, "Gastos", el (?), la lupa y el ojo; luego las pestañas', () => {
     montar();
     const bloque = document.querySelector('#sec-gast .bloque-gastos');
     expect([...bloque.children].map(el => el.className)).toEqual(['bloque-gastos__cab', 'bloque-tabs']);
     expect(bloque.querySelector('.bloque-gastos__titulo').textContent).toBe('Gastos');
     expect([...bloque.querySelectorAll('.bloque-gastos__cab button')].map(b => b.dataset.action))
-      .toEqual(['bloque-buscar', 'bloque-saldo-visibilidad']);
+      .toEqual(['para-que-sirve', 'bloque-buscar', 'bloque-saldo-visibilidad']);
   });
 
   it('GAS.18 (ADR 205 D2): el ojo de la cabecera tapa su pestaña; Fijos y Deudas, cada una el suyo', () => {

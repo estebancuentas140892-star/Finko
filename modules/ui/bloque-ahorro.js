@@ -34,6 +34,7 @@ import { registrarRender } from '../infra/render.js';
 import { MODALIDADES_AHORRO, partirEtiquetaModalidad } from '../dominio/ahorro/logic.js';
 import { apartadosActivos, estaListoParaReiniciar } from '../dominio/apartados/logic.js';
 import { pintarEstadoLente } from './bloque-gastos.js';
+import { htmlBotonAyuda } from './orientacion.js';
 
 /**
  * Las cuatro pestañas, en su orden. `seccion` de `MODALIDADES_AHORRO` es el
@@ -89,7 +90,8 @@ export function htmlBarraBloqueAhorro() {
  * su ojo y debajo las pestañas (ADR 213). Pura.
  *
  * El ojo es el de cada sección (`bloque-saldo-visibilidad`, ADR 166): tapa
- * la lente donde está (`claveDelOjo` lee `sec-*`).
+ * la lente donde está (`claveDelOjo` lee `sec-*`). ORI.1a (ADR 215 D2): el
+ * (?) antes del ojo abre la hoja de la pestaña a la vista.
  *
  * @returns {string} HTML.
  */
@@ -99,6 +101,7 @@ export function htmlBloqueAhorro() {
       <div class="bloque-ahorro__cab">
         <span class="cat-teja bloque-ahorro__teja" data-dom="ahorro" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-ahorro"/></svg></span>
         <p class="bloque-ahorro__titulo">Ahorro</p>
+        ${htmlBotonAyuda('bloque-ahorro__ayuda')}
         <button type="button" class="bloque-ahorro__ojo" data-action="bloque-saldo-visibilidad"
                 aria-pressed="false" aria-label="Ocultar tus saldos"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button>
       </div>
