@@ -1,6 +1,6 @@
 # Changelog - Finko Claude
 
-> Revisado: 2026-12-03.
+> Revisado: 2026-12-04.
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/).
 Versiones en [Semantic Versioning](https://semver.org/lang/es/).
@@ -11,6 +11,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 ---
 
 ## Mes corriente (2026-12)
+
+### feat(ahorro): AHO.2, Ahorro sin Todo y con la cabecera de Gastos · 2026-12-04
+
+[ADR 213](DECISIONS/213-ahorro-sin-todo-como-gastos.md) (revisa el 212 D1 y D2). Ficha: [`contexto/ahorro.md`](contexto/ahorro.md). SW v901.
+
+- **Sin Todo**: Ahorro tiene cuatro lentes (Fondo, Reservas, Metas, Inversión). La entrada "Ahorro" abre el fondo y `#ahorro` redirige ahí, con la pestaña Fondo marcada. Sale `ui/ahorro-todo.js`. Lo que Todo avisaba de las reservas ya lo dice Inicio.
+- **La cabecera es la de Gastos**: el nombre arriba (teja, "Ahorro" y el ojo) y debajo las cuatro pestañas en dos pares que se envuelven en 2 x 2 si no caben; ya no se deslizan ni llevan la línea de para qué. Las reglas de estilo de Gastos se comparten (`:is(.bloque-gastos, .bloque-ahorro)`).
+- **Router**: con un hash redirigido, la navegación se marca con el destino, no con el hash viejo.
+- Pruebas: `bloque-ahorro.test.js`, `router.test.js`, `hub-ahorros` y `movil-mv2` al ADR 213; sale `ahorro-todo.test.js`.
 
 ### feat(ahorro): AHO.1g, Fondo, Reservas e Inversión del lienzo · 2026-12-03
 

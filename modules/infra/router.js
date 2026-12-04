@@ -17,9 +17,6 @@ const SECTIONS = new Map([
   ['agenda',      'sec-agenda'],
   ['personales',  'sec-personales'],
   ['tesoreria',   'sec-tesoreria'],
-  // AHO.1a (ADR 212 D2, revisa el ADR 125): vuelve `#ahorro`, ahora como la
-  // lente "Todo" del bloque: cuánto tienes guardado y qué pide tu atención.
-  ['ahorro',      'sec-ahorro'],
   ['fondo',       'sec-fondo'],
   ['metas',       'sec-metas'],
   ['apartados',   'sec-apartados'],
@@ -32,11 +29,13 @@ const SECTIONS = new Map([
 // Hashes retirados: redirigen al destino indicado (bookmarks viejos, etc.).
 // ADR 101 D2: Aprende y Tu progreso salieron de la app del adulto. Un enlace
 // viejo a cualquiera de los dos llega a Inicio en vez de quedar en blanco.
-// ADR 212 D2: `#ahorro` dejó de redirigir al fondo; es la lente Todo.
+// ADR 213 (revisa el 212 D2): la lente Todo (`#ahorro`) se retiró; un enlace
+// viejo llega al fondo, la primera de las cuatro lentes.
 const REDIRECTS = new Map([
   ['calc', 'dash'],
   ['aprende', 'dash'],
   ['progreso', 'dash'],
+  ['ahorro', 'fondo'],
 ]);
 
 const DEFAULT_HASH = 'dash';
@@ -93,7 +92,9 @@ export function initRouter(onNavigate) {
   const handler = () => {
     const hash = currentHash();
     const targetId = showSection(hash);
-    onNavigate?.(hash);
+    // Con el hash ya resuelto: un hash retirado (`#ahorro`) marca la lente a
+    // la que redirige (ADR 213), no la vieja.
+    onNavigate?.(currentHash());
     // El foco va al final, después de onNavigate (PERF.12): `focus()` obliga
     // a estilizar y maquetar en el acto la sección recién mostrada (~120 ms
     // con Gastos en un teléfono de gama media), y si onNavigate toca clases

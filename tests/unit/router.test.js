@@ -18,7 +18,6 @@ function montarDom() {
       <section class="section" id="sec-dash" tabindex="-1"></section>
       <section class="section" id="sec-gast" tabindex="-1"></section>
       <section class="section" id="sec-tesoreria" tabindex="-1"></section>
-      <section class="section" id="sec-ahorro" tabindex="-1"></section>
       <section class="section" id="sec-fondo" tabindex="-1"></section>
     </div>
     <div class="modal-overlay" id="modal-cuenta">
@@ -33,13 +32,14 @@ async function ir(hash) {
   await llego;
 }
 
-/** Quién tenía el foco cuando corrió onNavigate. */
+/** Quién tenía el foco cuando corrió onNavigate, y con qué hash. */
 let focoEnOnNavigate = null;
+let hashEnOnNavigate = null;
 
 beforeAll(async () => {
   montarDom();
   location.hash = '';
-  initRouter(() => { focoEnOnNavigate = document.activeElement; });
+  initRouter((h) => { focoEnOnNavigate = document.activeElement; hashEnOnNavigate = h; });
 });
 
 beforeEach(montarDom);
@@ -67,13 +67,14 @@ describe('el foco al navegar', () => {
   });
 });
 
-// ADR 212 D2 (revisa el 125): #ahorro ya no redirige al fondo; es la lente
-// Todo del bloque, con sección propia.
-describe('#ahorro abre Todo', () => {
-  it('muestra su sección y conserva el hash', async () => {
+// ADR 213 (revisa el 212 D2): la lente Todo se retiró. Un enlace o bookmark
+// viejo a #ahorro llega al fondo, la primera lente, y la barra de direcciones
+// lo dice. onNavigate recibe el hash resuelto: es el que marca la pestaña.
+describe('#ahorro lleva al fondo', () => {
+  it('muestra el fondo, reescribe el hash y avisa "fondo"', async () => {
     await ir('#ahorro');
-    expect(document.getElementById('sec-ahorro').classList.contains('active')).toBe(true);
-    expect(document.getElementById('sec-fondo').classList.contains('active')).toBe(false);
-    expect(location.hash).toBe('#ahorro');
+    expect(document.getElementById('sec-fondo').classList.contains('active')).toBe(true);
+    expect(location.hash).toBe('#fondo');
+    expect(hashEnOnNavigate).toBe('fondo');
   });
 });

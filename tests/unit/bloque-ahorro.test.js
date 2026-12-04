@@ -3,15 +3,15 @@
  * (ADR 069 D7, ADR 104).
  *
  * Cubre:
- * - htmlBarraBloqueAhorro(): Todo y las cuatro modalidades, en el orden de
+ * - htmlBarraBloqueAhorro(): las cuatro modalidades, en el orden de
  *   MODALIDADES_AHORRO, con el hash de destino de cada una y la misma barra
- *   de Gastos (AHO.1a, ADR 212 D1 y D2).
- * - htmlBloqueAhorro(): la cabecera "Ahorro" con su ojo y la línea de para
- *   qué sirve la lente.
+ *   de Gastos, en dos pares (AHO.2, ADR 213).
+ * - htmlBloqueAhorro(): la cabecera de Gastos: "Ahorro" con su ojo y debajo
+ *   las pestañas, sin línea de para qué.
  * - estadoBloqueAhorro() y sincronizarBloqueAhorro(): el punto de Reservas
  *   cuando una reserva está lista para reiniciar (ADR 104 D3).
  * - partirEtiquetaModalidad(): la etiqueta corta de móvil y su cola.
- * - initBloqueAhorro(): inyecta la cabecera en las cinco lentes.
+ * - initBloqueAhorro(): inyecta la cabecera en las cuatro lentes.
  * - markActiveNav() marca la celda vigente: la barra es navegación.
  */
 
@@ -38,17 +38,19 @@ describe('htmlBarraBloqueAhorro()', () => {
     document.body.innerHTML = htmlBarraBloqueAhorro();
   });
 
-  it('pinta Todo y las cuatro modalidades en la barra de Gastos (ADR 212 D2)', () => {
+  it('pinta las cuatro modalidades en dos pares, como Gastos (ADR 213)', () => {
     expect(document.querySelector('nav.bloque-tabs.bloque-tabs--ahorro')).not.toBeNull();
     expect(celdas().map(c => c.dataset.section))
-      .toEqual(['ahorro', 'fondo', 'apartados', 'metas', 'inversion']);
+      .toEqual(['fondo', 'apartados', 'metas', 'inversion']);
+    expect([...document.querySelectorAll('.bloque-tabs__par')].map(par => [...par.children].map(c => c.dataset.section)))
+      .toEqual([['fondo', 'apartados'], ['metas', 'inversion']]);
   });
 
   it('se lee corto y se oye completo: "Fondo" dice "Fondo de emergencia" al lector', () => {
     expect(celdas().map(c => c.textContent.trim()))
-      .toEqual(['Todo', 'Fondo', 'Reservas', 'Metas', 'Inversión']);
+      .toEqual(['Fondo', 'Reservas', 'Metas', 'Inversión']);
     expect(celdas().map(c => c.getAttribute('aria-label')))
-      .toEqual(['Todo tu ahorro', 'Fondo de emergencia', 'Reservas', 'Metas', 'Inversión']);
+      .toEqual(['Fondo de emergencia', 'Reservas', 'Metas', 'Inversión']);
   });
 
   it('solo Reservas trae punto, y nace oculto', () => {
@@ -62,13 +64,13 @@ describe('htmlBarraBloqueAhorro()', () => {
   // tres formas distintas. El de MODALIDADES_AHORRO es el único que significa
   // algo (va por certeza de uso) y es el que se repite en todas las superficies.
   it('el orden sale de MODALIDADES_AHORRO, no de una lista propia', () => {
-    expect(MODALIDADES_BLOQUE_AHORRO.slice(1).map(c => c.hash))
+    expect(MODALIDADES_BLOQUE_AHORRO.map(c => c.hash))
       .toEqual(MODALIDADES_AHORRO.map(m => m.seccion));
   });
 
   it('cada celda navega por hash, no por acción', () => {
     expect(celdas().map(c => c.getAttribute('href')))
-      .toEqual(['#ahorro', '#fondo', '#apartados', '#metas', '#inversion']);
+      .toEqual(['#fondo', '#apartados', '#metas', '#inversion']);
     expect(document.querySelectorAll('.bloque-tabs__tab[data-action]')).toHaveLength(0);
   });
 });
@@ -105,41 +107,34 @@ describe('el punto de Reservas (ADR 104 D3)', () => {
   });
 });
 
-describe('htmlBloqueAhorro() (ADR 212 D1)', () => {
-  it('nombra el bloque y trae su ojo en todas las lentes', () => {
-    for (const hash of ['ahorro', 'fondo', 'apartados', 'metas', 'inversion']) {
-      document.body.innerHTML = htmlBloqueAhorro(hash);
-      expect(document.querySelector('.bloque-ahorro__titulo').textContent).toBe('Ahorro');
-      expect(document.querySelector('.bloque-ahorro__ojo').dataset.action).toBe('bloque-saldo-visibilidad');
-    }
+describe('htmlBloqueAhorro() (ADR 213)', () => {
+  it('es la cabecera de Gastos: el nombre con su ojo arriba y las pestañas debajo', () => {
+    document.body.innerHTML = htmlBloqueAhorro();
+    const bloque = document.querySelector('.bloque-ahorro');
+    expect([...bloque.children].map(el => el.className)).toEqual(['bloque-ahorro__cab', 'bloque-tabs bloque-tabs--ahorro']);
+    expect(bloque.querySelector('.bloque-ahorro__titulo').textContent).toBe('Ahorro');
+    expect(bloque.querySelector('.bloque-ahorro__ojo').dataset.action).toBe('bloque-saldo-visibilidad');
   });
 
-  it('en Todo la línea va bajo el nombre; en las demás, bajo el riel', () => {
-    document.body.innerHTML = htmlBloqueAhorro('ahorro');
-    const todo = document.querySelector('.bloque-ahorro__para');
-    expect(todo.textContent).toBe('Lo que guardas y para qué');
-    expect(todo.nextElementSibling.matches('.bloque-tabs')).toBe(true);
-
-    document.body.innerHTML = htmlBloqueAhorro('fondo');
-    const fondo = document.querySelector('.bloque-ahorro__para');
-    expect(fondo.textContent).toBe(MODALIDADES_AHORRO.find(m => m.seccion === 'fondo').para);
-    expect(fondo.previousElementSibling.matches('.bloque-tabs')).toBe(true);
+  it('sin línea de para qué ni la lente Todo', () => {
+    document.body.innerHTML = htmlBloqueAhorro();
+    expect(document.querySelector('.bloque-ahorro__para')).toBeNull();
+    expect(document.querySelector('[data-section="ahorro"]')).toBeNull();
   });
 });
 
 describe('initBloqueAhorro()', () => {
-  it('inyecta la cabecera en las cinco lentes', () => {
+  it('inyecta la cabecera en las cuatro lentes', () => {
     document.body.innerHTML = `
-      <div id="chips-ahorro"></div>
       <div id="chips-fondo"></div>
       <div id="chips-apartados"></div>
       <div id="chips-metas"></div>
       <div id="chips-inversion"></div>`;
     initBloqueAhorro();
 
-    expect(document.querySelectorAll('.bloque-ahorro')).toHaveLength(5);
-    expect(document.querySelectorAll('.bloque-tabs--ahorro')).toHaveLength(5);
-    expect(document.querySelectorAll('.bloque-tabs__tab')).toHaveLength(25);
+    expect(document.querySelectorAll('.bloque-ahorro')).toHaveLength(4);
+    expect(document.querySelectorAll('.bloque-tabs--ahorro')).toHaveLength(4);
+    expect(document.querySelectorAll('.bloque-tabs__tab')).toHaveLength(16);
   });
 
   it('no revienta si los slots no están en el DOM', () => {
@@ -163,10 +158,10 @@ describe('la celda vigente la marca markActiveNav()', () => {
     expect(celda('fondo').classList.contains('active')).toBe(false);
   });
 
-  // ADR 212 D2: la entrada "Ahorro" abre Todo, la primera celda.
-  it('al llegar por la entrada de Ahorro, Todo es la celda vigente', () => {
-    markActiveNav('ahorro');
-    expect(celda('ahorro').classList.contains('active')).toBe(true);
+  // ADR 213: la entrada "Ahorro" abre el fondo, la primera celda.
+  it('al llegar por la entrada de Ahorro, Fondo es la celda vigente', () => {
+    markActiveNav('fondo');
+    expect(celda('fondo').classList.contains('active')).toBe(true);
     expect(document.querySelectorAll('.bloque-tabs__tab.active')).toHaveLength(1);
   });
 

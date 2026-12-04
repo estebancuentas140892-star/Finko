@@ -44,7 +44,7 @@ const GRUPO_GASTOS = new Set(['gast', 'compromisos', 'fijos', 'deudas', 'presupu
 const GRUPO_INICIO = new Set(['dash', 'aprende', 'progreso']);
 
 /**
- * Grupo Ahorro: Todo (`ahorro`, AHO.1a, ADR 212 D2) y sus cuatro lentes.
+ * Grupo Ahorro: sus cuatro lentes (Todo, `ahorro`, se retiró con el ADR 213).
  * Dos usos, uno por plataforma:
  *
  * - Desktop (INT.1b, ADR 059 D6): `.nav-subnav` solo se despliega mientras el
@@ -54,7 +54,7 @@ const GRUPO_INICIO = new Set(['dash', 'aprende', 'progreso']);
  *   las cuatro. En móvil es la única puerta al grupo, así que hereda el "estás
  *   aquí" de grupo que antes daba el botón "Más".
  */
-const GRUPO_AHORRO = new Set(['ahorro', 'fondo', 'metas', 'apartados', 'inversion']);
+const GRUPO_AHORRO = new Set(['fondo', 'metas', 'apartados', 'inversion']);
 
 /**
  * Umbral de monitor (DSK.10b, ADR 079 D4/D7). Desde acá la barra no se
@@ -248,10 +248,10 @@ export function markActiveNav(hash) {
     inicioBtn.classList.toggle('nav-item--bloque-activo', GRUPO_INICIO.has(hash) && hash !== 'dash');
   }
 
-  // La entrada de Ahorro en la barra inferior (AH.7a) se resalta en Todo y
-  // en sus cuatro lentes: en móvil es la única puerta al grupo. El bucle de
-  // arriba solo la enciende en `#ahorro` (ADR 212 D2). La entrada de desktop
-  // no entra: allá cada hija tiene su propia fila.
+  // La entrada de Ahorro en la barra inferior (AH.7a) se resalta en sus cuatro
+  // lentes: en móvil es la única puerta al grupo. Su data-section ("ahorro")
+  // no es un hash (ADR 213), así que el bucle de arriba nunca la enciende.
+  // La entrada de desktop no entra: allá cada hija tiene su propia fila.
   const ahorroBtn = document.querySelector('.nav-item--mobile-only[data-section="ahorro"]');
   if (ahorroBtn) {
     const enGrupo = GRUPO_AHORRO.has(hash);

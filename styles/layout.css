@@ -590,7 +590,7 @@
    Nace oculto: solo existe bajo 1024px (responsive.css), donde la barra
    inferior es la única puerta a las tres. En escritorio cada sección
    conserva su propio hero con su propio selector. */
-.bloque-gastos {
+:is(.bloque-gastos, .bloque-ahorro) {
   display: none;
   flex-direction: column;
   gap: var(--fk-space-3);

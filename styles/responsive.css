@@ -42,7 +42,7 @@
   /* Encabezado del bloque Gastos (ADR 069 D8): acá la barra inferior es la
      única puerta a las tres lentes, así que el bloque es el que las nombra,
      las enseña y les pone el reloj común. */
-  .bloque-gastos { display: flex; }
+  :is(.bloque-gastos, .bloque-ahorro) { display: flex; }
 
   /* Con el bloque puesto, el hero de la portada pierde su fila de arriba: el
      selector de mes y el ojo viven ahora en el encabezado del bloque y
@@ -2044,10 +2044,10 @@
      cambia. Los márgenes reponen el `gap` y el margen del envoltorio. */
   #tabs-gast, #tabs-compromisos, #tabs-presupuesto,
   #chips-fondo, #chips-apartados, #chips-metas, #chips-inversion,
-  .bloque-gastos {
+  :is(.bloque-gastos, .bloque-ahorro) {
     display: contents;
   }
-  .bloque-gastos > .bloque-tabs {
+  :is(.bloque-gastos, .bloque-ahorro) > .bloque-tabs {
     margin-bottom: var(--fk-space-8);
   }
   .bloque-tabs {

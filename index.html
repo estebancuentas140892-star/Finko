@@ -367,9 +367,10 @@
                  "Mi dinero" con sus 4 lentes anidadas (INT.1b), y ese grupo
                  no se pinta en móvil (.nav-group:not(:first-child) en
                  responsive.css). Sin aria-controls: el sub-nivel del sidebar
-                 lo gobierna solo la entrada de desktop. ADR 212 D2 (revisa
-                 el 125): abre Todo, lo guardado en las cuatro formas. -->
-            <a class="nav-item nav-item--mobile-only" href="#ahorro" data-section="ahorro"
+                 lo gobierna solo la entrada de desktop. ADR 213 (revisa
+                 el 212 D2): abre el fondo, la primera de las cuatro lentes,
+                 como "Gastos" abre Día a día. -->
+            <a class="nav-item nav-item--mobile-only" href="#fondo" data-section="ahorro"
                aria-label="Ahorro: fondo, reservas, metas e inversión">
               <svg class="nav-item__icon icon" aria-hidden="true"><use href="#i-ahorro"/></svg>
               <span class="nav-item__label">Ahorro</span>
@@ -1349,34 +1350,9 @@
         </div>
       </section>
 
-      <!-- AHORRO · TODO (AHO.1a, ADR 212 D2). La entrada "Ahorro" de la
-           barra de abajo abre acá: cuánto tienes guardado, tus metas en un
-           estante, lo que pide tu atención y los últimos aportes.
-           ui/ahorro-todo.js pinta el panel. En escritorio nada enlaza acá:
-           la fila del sidebar sigue abriendo el fondo. -->
-      <section class="section" id="sec-ahorro" tabindex="-1" aria-labelledby="title-ahorro">
-        <header class="section__header">
-          <div class="section__title-group">
-            <span class="cat-teja section__icon" data-dom="ahorro" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-ahorro"/></svg></span>
-            <div class="section__titulo">
-              <h1 class="section__title" id="title-ahorro">Ahorro</h1>
-              <p class="section__linea">Lo que guardas y para qué</p>
-            </div>
-          </div>
-          <button class="section__ojo" type="button" data-action="bloque-saldo-visibilidad"
-                  aria-pressed="false" aria-label="Ocultar tus saldos">
-            <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>
-          </button>
-        </header>
-        <!-- Cabecera y riel del bloque Ahorro (ui/bloque-ahorro.js). -->
-        <div id="chips-ahorro"></div>
-        <div id="panel-ahorro-todo" class="ahorro-todo">
-          <!-- ui/ahorro-todo.js renderiza aquí -->
-        </div>
-      </section>
-
       <!-- FONDO DE EMERGENCIA (J.1). Su ruta pasó de #ahorro a #fondo en
-           DIS.18. Desde el ADR 212, #ahorro es la lente Todo. -->
+           DIS.18; #ahorro redirige acá (ADR 213): es la primera de las
+           cuatro lentes y la que abre la entrada "Ahorro". -->
       <section class="section section--con-carril" id="sec-fondo" tabindex="-1" aria-labelledby="title-fondo">
         <header class="section__header">
           <div class="section__title-group">

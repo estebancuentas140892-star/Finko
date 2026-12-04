@@ -361,7 +361,8 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     }));
     // MCD.1a (ADR 210 D1) devuelve la frase y el "+" a Mis cuentas
     // (mis-cuentas-papel.test.js). AHO.1a (ADR 212 D1): en Metas la fila del
-    // título es la cabecera del bloque Ahorro; el encabezado propio se oculta.
+    // título es la cabecera del bloque Ahorro (la de Gastos desde AHO.2,
+    // ADR 213); el encabezado propio se oculta.
     await page.goto('/#metas');
     const propio = page.locator('#sec-metas > .section__header');
     const hd = page.locator('#sec-metas .bloque-ahorro__cab');
@@ -808,12 +809,13 @@ test.describe('MV2 - móvil (ADR 098)', () => {
 
     // ADR 133 D1 escribió para qué sirve cada hija de Ahorro bajo el título;
     // GAS.4a (ADR 157 D2) la calló en el teléfono. AHO.1a (ADR 212 D1) la
-    // devuelve bajo el riel del bloque; la del encabezado sigue oculta.
+    // devolvió bajo el riel; AHO.2 (ADR 213) la quita otra vez: la cabecera
+    // es la de Gastos, el nombre y las pestañas. La del encabezado sigue en
+    // el DOM para escritorio.
     await page.goto('/#metas');
     await expect(page.locator('#sec-metas .section__linea')).toHaveText('Para algo que quieres comprar o hacer');
     await expect(page.locator('#sec-metas .section__linea')).toBeHidden();
-    await expect(page.locator('#sec-metas .bloque-ahorro__para')).toHaveText('Para algo que quieres comprar o hacer');
-    await expect(page.locator('#sec-metas .bloque-ahorro__para')).toBeVisible();
+    await expect(page.locator('#sec-metas .bloque-ahorro__para')).toHaveCount(0);
   });
 
   test('Fijos y Deudas van por urgencia, marcan con un círculo y la fila abre su hoja (ADR 117 D1, ADR 132 D7, ADR 179 D1)', async ({ page }) => {

@@ -66,7 +66,6 @@ import { initMenuMas, precalentarMas } from './menu-mas.js';
 import { despertarOverlaysEnIdle } from './modales.js';
 import { initBloqueGastos } from './bloque-gastos.js';
 import { initBloqueAhorro } from './bloque-ahorro.js';
-import { initAhorroTodo } from './ahorro-todo.js';
 import { initVolver } from './volver.js';
 import { initDetalleFila } from './detalle-fila.js';
 import { initAtencionHoy } from './atencion-hoy.js';
@@ -123,8 +122,6 @@ initSidebarCollapse();
 // las pestañas ya en el DOM para marcar la activa.
 initBloqueGastos();
 initBloqueAhorro();
-// AHO.1a (ADR 212 D2): la lente Todo de Ahorro suma los cuatro dominios.
-initAhorroTodo();
 initRouter(markActiveNav);
 // ADR 098 D1-D2: el volver de móvil (origen real y scroll recuperado). Va
 // detrás del router para que su `hashchange` corra con la sección ya visible.

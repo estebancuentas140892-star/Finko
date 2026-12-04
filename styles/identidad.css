@@ -4435,7 +4435,7 @@ body:not(.light-theme) .cov__fill {
   /* D1: cuatro pestañas en la misma barra. El punto de Límites va junto a su
      nombre, como el número de Fijos, y no en la esquina: con cuatro celdas
      la esquina queda encima de la palabra. */
-  .bloque-gastos .bloque-tabs__badge--punto {
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__badge--punto {
     position: static;
     flex: none;
   }
@@ -5066,15 +5066,15 @@ body:not(.light-theme) .cov__fill {
 @media (max-width: 1023px) {
   /* D1: el riel de las pestañas. La fila del nombre, la teja coral, la
      lupa y el ojo salieron en GAS.10a (ADR 185 D1). */
-  .bloque-gastos .bloque-tabs {
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs {
     background: var(--fk-riel);
     box-shadow: none;
   }
-  .bloque-gastos .bloque-tabs__tab {
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__tab {
     font-size: 0.78125rem; /* 12,5 px: cuatro pestañas caben a 320 */
     color: var(--fk-text-secondary);
   }
-  .bloque-gastos .bloque-tabs__tab.active {
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__tab.active {
     background: var(--fk-riel-activo);
     box-shadow: var(--fk-riel-sombra);
     color: var(--fk-text-primary);
@@ -5324,7 +5324,7 @@ body:not(.light-theme) .cov__fill {
   .gastos-compacta .hero-gastos__signo { font-size: inherit; }
 
   /* Entre las pestañas y la tarjeta, el aire del tablero (16). */
-  .bloque-gastos > .bloque-tabs { margin-bottom: var(--fk-space-4); }
+  :is(.bloque-gastos, .bloque-ahorro) > .bloque-tabs { margin-bottom: var(--fk-space-4); }
 }
 
 /* D3 (GAS.8c): Gastos fantasma y la primera vez de Día a día. */
@@ -6713,11 +6713,11 @@ body:not(.light-theme) .cov__fill {
 @media (max-width: 1023px) {
   /* Las pestañas en 13,5 (12,5 bajo 375, donde cuatro no caben) con el
      punto rojo de lo vencido junto al nombre. */
-  .bloque-gastos .bloque-tabs__tab {
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__tab {
     gap: 6px;
     font-size: 0.84375rem;
   }
-  .bloque-gastos .bloque-tabs__badge--punto {
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__badge--punto {
     width: 6px;
     min-width: 6px;
     height: 6px;
@@ -7041,26 +7041,26 @@ body:not(.light-theme) .cov__fill {
    GAS.13d (ADR 188 D4): CABECERA, PESTAÑAS, TARJETA Y OJO
    Tablero "Gastos · Rediseño integral", medidas a 393. Bajo 1024 px.
    ════════════════════════════════════════════════════════════ */
-.bloque-gastos__cab { display: none; }
+:is(.bloque-gastos__cab, .bloque-ahorro__cab) { display: none; }
 @media (max-width: 1023px) {
   /* La fila del nombre: alto 52 (46 en compacto), teja de 34 con radio 11,
      "Gastos" en 22/800 y la lupa de 44 al final. */
-  .bloque-gastos__cab {
+  :is(.bloque-gastos__cab, .bloque-ahorro__cab) {
     display: flex;
     align-items: center;
     gap: 10px;
     min-height: 52px;
     margin-block-end: var(--fk-space-2);
   }
-  .bloque-gastos__teja.cat-teja {
+  :is(.bloque-gastos__teja, .bloque-ahorro__teja).cat-teja {
     width: 34px;
     height: 34px;
     border-radius: 11px;
     background: color-mix(in srgb, var(--fk-dom-gastos) 18%, transparent);
     color: var(--fk-dom-gastos);
   }
-  .bloque-gastos__teja .icon { --fk-icon-size: 18px; }
-  .bloque-gastos__titulo {
+  :is(.bloque-gastos__teja, .bloque-ahorro__teja) .icon { --fk-icon-size: 18px; }
+  :is(.bloque-gastos__titulo, .bloque-ahorro__titulo) {
     flex: 1;
     margin: 0;
     font-family: var(--fk-font-display);
@@ -7072,7 +7072,7 @@ body:not(.light-theme) .cov__fill {
   /* GAS.18 (ADR 205 D2): el ojo de la pestaña, junto a la lupa y igual a
      ella. */
   .bloque-gastos__lupa,
-  .bloque-gastos__ojo {
+  :is(.bloque-gastos__ojo, .bloque-ahorro__ojo) {
     display: inline-grid;
     place-items: center;
     width: 44px;
@@ -7084,20 +7084,20 @@ body:not(.light-theme) .cov__fill {
     cursor: pointer;
   }
   .bloque-gastos__lupa .icon,
-  .bloque-gastos__ojo .icon { --fk-icon-size: 20px; }
+  :is(.bloque-gastos__ojo, .bloque-ahorro__ojo) .icon { --fk-icon-size: 20px; }
   .bloque-gastos__lupa:focus-visible,
-  .bloque-gastos__ojo:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }
+  :is(.bloque-gastos__ojo, .bloque-ahorro__ojo):focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }
 
   /* Las pestañas: riel de 46 con relleno 4; la activa en píldora (700) con
      una marca de 16 x 3 en el color de su apartado. */
-  .bloque-gastos .bloque-tabs { padding: 4px; }
-  .bloque-gastos .bloque-tabs__tab { min-height: 38px; }
-  .bloque-gastos .bloque-tabs__tab.active { font-weight: var(--fk-font-bold); }
-  .bloque-gastos .bloque-tabs__tab[data-section="gast"]        { --marca-apartado: var(--fk-dom-gastos); }
-  .bloque-gastos .bloque-tabs__tab[data-section="fijos"]       { --marca-apartado: var(--fk-dom-agenda); }
-  .bloque-gastos .bloque-tabs__tab[data-section="deudas"]      { --marca-apartado: var(--fk-dom-compromisos); }
-  .bloque-gastos .bloque-tabs__tab[data-section="presupuesto"] { --marca-apartado: var(--fk-dom-presupuesto); }
-  .bloque-gastos .bloque-tabs__tab.active::after {
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs { padding: 4px; }
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__tab { min-height: 38px; }
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__tab.active { font-weight: var(--fk-font-bold); }
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__tab[data-section="gast"]        { --marca-apartado: var(--fk-dom-gastos); }
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__tab[data-section="fijos"]       { --marca-apartado: var(--fk-dom-agenda); }
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__tab[data-section="deudas"]      { --marca-apartado: var(--fk-dom-compromisos); }
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__tab[data-section="presupuesto"] { --marca-apartado: var(--fk-dom-presupuesto); }
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__tab.active::after {
     content: '';
     position: absolute;
     bottom: 4px;
@@ -7112,28 +7112,28 @@ body:not(.light-theme) .cov__fill {
      menos su rótulo con la insignia y 2 px de aire por lado: una fila si
      caben las cuatro (riel de 46); si no, 2 x 2 (riel de 86). La letra no
      baja en los teléfonos angostos. */
-  .bloque-gastos .bloque-tabs {
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs {
     display: flex;
     flex-wrap: wrap;
     gap: 2px;
   }
   /* El par es una rejilla de dos columnas iguales: su mínimo es dos veces
      la pestaña más ancha, así que en una fila las cuatro miden parecido. */
-  .bloque-gastos .bloque-tabs__par {
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__par {
     display: grid;
     flex: 1 1 0;
     grid-template-columns: 1fr 1fr;
     gap: 2px;
   }
-  .bloque-gastos .bloque-tabs__tab {
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__tab {
     flex-wrap: nowrap;
     min-width: max-content;
     padding-inline: 2px;
     white-space: nowrap;
   }
-  .bloque-gastos .bloque-tabs__label { overflow-wrap: normal; hyphens: manual; }
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__label { overflow-wrap: normal; hyphens: manual; }
   /* La insignia roja de 16 con el número. */
-  .bloque-gastos .bloque-tabs__badge {
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__badge {
     position: static;
     display: inline-grid;
     place-items: center;
@@ -7148,7 +7148,7 @@ body:not(.light-theme) .cov__fill {
     font-weight: var(--fk-font-bold);
     line-height: 1;
   }
-  .bloque-gastos .bloque-tabs__badge[hidden] { display: none; }
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__badge[hidden] { display: none; }
 
   /* La tarjeta: radio 24 y relleno 14 y 16; el mes en pastilla de 28 al
      14 % de blanco; la cifra de 38 con el ojo de 36 pegado a ella. */
@@ -7197,7 +7197,7 @@ body:not(.light-theme) .cov__fill {
   }
   /* Las zonas táctiles siguen en 44 (R4): la pestaña de 38 y el ojo de 36
      crecen con un ::before que no se ve. */
-  .bloque-gastos .bloque-tabs__tab::before,
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__tab::before,
   :is(#sec-gast .hero-gastos__ojo, #compromisos-hero .hero-compromisos__ojo, .hero-limites .tarjeta-ojo)::before {
     content: '';
     position: absolute;
@@ -7218,7 +7218,7 @@ body:not(.light-theme) .cov__fill {
   }
 }
 @media (max-width: 374px) {
-  .bloque-gastos__cab { min-height: 46px; }
+  :is(.bloque-gastos__cab, .bloque-ahorro__cab) { min-height: 46px; }
   #sec-gast .hero-gastos,
   #compromisos-hero .hero-compromisos,
   .hero-limites { border-radius: 20px; }
@@ -8061,7 +8061,7 @@ body:not(.light-theme) .cov__fill {
    dos temas: la insignia de las pestañas, la de los avisos y los botones
    rojos ("Eliminar gasto", "Deshacer"). */
 .badge:not(.badge-accent):not(.badge-warning),
-.bloque-gastos .bloque-tabs__badge,
+:is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__badge,
 .btn-danger:hover:not(:disabled),
 .modal__footer--apilado .btn-danger {
   color: var(--fk-on-danger);
@@ -11055,411 +11055,37 @@ body:not(.light-theme) .cov__fill {
 }
 
 /* ════════════════════════════════════════════════════════════
-   AHO.1a (ADR 212 D1 y D2): LA CABECERA DEL BLOQUE AHORRO, SU RIEL Y TODO
-   Lienzo "Finko · Ahorro", medidas a 393. La cabecera y el riel, bajo
-   1024 px; Todo se ve igual en los dos anchos.
+   AHO.2 (ADR 213, revisa el 212 D1 y D2): LA CABECERA DE AHORRO ES LA DE GASTOS
+   Sin Todo: el nombre arriba y debajo las cuatro pestañas, con las mismas
+   reglas que Gastos (`:is(.bloque-gastos, .bloque-ahorro)` en layout.css,
+   responsive.css y esta hoja). Acá solo lo propio de Ahorro: el color de la
+   teja, la marca de cada pestaña y el punto de Reservas, que avisa algo
+   bueno (una reserva lista) y va en ámbar. Bajo 1024 px.
    ════════════════════════════════════════════════════════════ */
-.bloque-ahorro { display: none; }
 @media (max-width: 1023px) {
-  /* Una sola cabecera en las cinco lentes: el encabezado propio de cada
-     sección se oculta, con su primario dentro para el botón central. */
-  #chips-ahorro,
-  .bloque-ahorro { display: contents; }
-  #sec-ahorro > .section__header,
+  /* El encabezado propio de cada sección se oculta, con su primario dentro
+     para el botón central (AHO.1a). */
   #sec-fondo > .section__header,
   #sec-apartados > .section__header,
   #sec-metas > .section__header,
   #sec-inversion > .section__header { display: none; }
 
-  /* Teja de 44 con radio 14, "Ahorro" en 28/800 y el ojo de 44. */
-  .bloque-ahorro__cab {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-height: 44px;
-  }
   .bloque-ahorro__teja.cat-teja {
-    width: 44px;
-    height: 44px;
-    border-radius: 14px;
-    background: color-mix(in srgb, var(--fk-dom-ahorro) 14%, transparent);
+    background: color-mix(in srgb, var(--fk-dom-ahorro) 18%, transparent);
     color: var(--fk-dom-ahorro-text);
   }
-  .bloque-ahorro__teja .icon { --fk-icon-size: 24px; }
-  .bloque-ahorro__titulo {
-    flex: 1;
-    min-width: 0;
-    margin: 0;
-    font-family: var(--fk-font-display);
-    font-size: 1.75rem;
-    font-weight: var(--fk-font-extrabold);
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    color: var(--fk-text-primary);
-  }
-  .bloque-ahorro__ojo {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border: 0;
-    border-radius: var(--fk-radius-full);
-    background: var(--fk-bg-elevated);
-    color: var(--fk-text-primary);
-    cursor: pointer;
-  }
-  .bloque-ahorro__ojo .icon { --fk-icon-size: 22px; }
-  .bloque-ahorro__ojo:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }
-
-  /* Para qué sirve la lente: bajo el riel; en Todo, bajo el nombre. */
-  .bloque-ahorro__para {
-    margin: 0 0 var(--fk-space-4);
-    font-size: 0.875rem;
-    line-height: 1.4;
-    color: var(--fk-text-secondary);
-  }
-  .bloque-ahorro__para--cab { margin: 4px 0 0; padding-left: 56px; }
-
-  /* El riel: píldoras de 40 en un carril redondo. Si las cinco no caben,
-     se desliza y el lado con más se desvanece; ninguna palabra se parte. */
-  .bloque-ahorro > .bloque-tabs--ahorro {
-    display: flex;
-    gap: 2px;
-    margin: 14px 0 var(--fk-space-4);
-    padding: 4px;
-    border: 0;
-    border-radius: var(--fk-radius-full);
-    background: var(--fk-bg-elevated);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-  }
-  .bloque-ahorro > .bloque-tabs--ahorro::-webkit-scrollbar { display: none; }
-  .bloque-ahorro .bloque-tabs__tab {
-    flex: 1 0 auto;
-    flex-wrap: nowrap;
-    min-height: 40px;
-    padding: 0 9px;
-    border-radius: var(--fk-radius-full);
-    font-size: 0.875rem;
-    font-weight: var(--fk-font-semibold);
-    white-space: nowrap;
-  }
-  /* La pestaña de 40 toca en 44 (R4) con un ::before que no se ve; cabe en
-     el relleno del carril, así no lo recorta el deslizamiento. */
-  .bloque-ahorro .bloque-tabs__tab::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 0;
-    width: 100%;
-    min-width: 44px;
-    height: 44px;
-    translate: 0 -50%;
-  }
-  .bloque-ahorro .bloque-tabs__tab.active {
-    background: var(--fk-riel-activo);
-    color: var(--fk-text-primary);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22); /* sin token: la del lienzo */
-  }
-  .bloque-ahorro .bloque-tabs__tab.active::after {
-    content: "";
-    position: absolute;
-    bottom: 5px;
-    left: 50%;
-    width: 16px;
-    height: 3px;
-    border-radius: 3px;
-    background: var(--fk-accent);
-    translate: -50% 0;
-  }
-  .bloque-tabs--ahorro.bloque-tabs--mas-der { mask-image: linear-gradient(90deg, #000 0, #000 88%, transparent); }
-  .bloque-tabs--ahorro.bloque-tabs--mas-izq { mask-image: linear-gradient(90deg, transparent 0, #000 10%, #000 100%); }
-  .bloque-tabs--ahorro.bloque-tabs--mas-izq.bloque-tabs--mas-der {
-    mask-image: linear-gradient(90deg, transparent 0, #000 10%, #000 88%, transparent);
+  .bloque-ahorro .bloque-tabs__tab[data-section="fondo"]     { --marca-apartado: var(--fk-dom-ahorro); }
+  .bloque-ahorro .bloque-tabs__tab[data-section="apartados"] { --marca-apartado: var(--fk-dom-ahorro); }
+  .bloque-ahorro .bloque-tabs__tab[data-section="metas"]     { --marca-apartado: var(--fk-dom-metas); }
+  .bloque-ahorro .bloque-tabs__tab[data-section="inversion"] { --marca-apartado: var(--fk-dom-inversion); }
+  .bloque-ahorro .bloque-tabs__badge--punto {
+    width: 8px;
+    min-width: 8px;
+    height: 8px;
+    padding: 0;
+    background: var(--fk-warning);
   }
 }
-
-/* ── Todo ─────────────────────────────────────────────────────────────── */
-.ahorro-todo { display: flex; flex-direction: column; gap: 22px; }
-@media (min-width: 1024px) {
-  .ahorro-todo { max-width: 720px; }
-}
-
-/* La banda de marca: el bosque de la tarjeta de resumen, con sus anillos. */
-.ahorro-banda {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  container-type: inline-size;
-  padding: 20px;
-  border-radius: 26px;
-  color: #fff;
-  /* sin token: el degradado del lienzo, alrededor de --fk-resumen */
-  background: linear-gradient(140deg, #22694f 0%, var(--fk-resumen) 46%, #0e3329 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), var(--fk-resumen-sombra);
-}
-.ahorro-banda::before,
-.ahorro-banda::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  border: 26px solid var(--fk-resumen-anillo);
-  border-radius: 50%;
-  pointer-events: none;
-}
-.ahorro-banda::before { width: 240px; height: 240px; right: -90px; top: -70px; }
-.ahorro-banda::after { width: 130px; height: 130px; right: -30px; top: -14px; }
-.ahorro-banda__rotulo { margin: 0; font-size: 0.9375rem; color: var(--fk-resumen-texto-2); }
-.ahorro-banda__total {
-  margin: 4px 0 0;
-  color: #fff;
-  font-family: var(--fk-font-display);
-  font-size: min(2.5rem, 12cqi);
-  font-weight: var(--fk-font-extrabold);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-}
-.ahorro-banda__pildoras { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.ahorro-pildora {
-  display: flex;
-  flex: 1 1 calc(50% - 4px);
-  align-items: center;
-  gap: 10px;
-  min-width: max-content;
-  min-height: 58px;
-  padding: 10px 12px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.12); /* sin token: velo blanco sobre el bosque */
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  color: #fff;
-  text-decoration: none;
-}
-.ahorro-pildora .icon { --fk-icon-size: 22px; flex: none; opacity: 0.92; }
-.ahorro-pildora__k { display: block; font-size: 0.8125rem; line-height: 1.25; color: var(--fk-resumen-texto-2); }
-.ahorro-pildora__v {
-  display: block;
-  color: #fff;
-  font-family: var(--fk-font-display);
-  font-size: 1rem;
-  font-weight: var(--fk-font-bold);
-  line-height: 1.25;
-  font-variant-numeric: tabular-nums;
-}
-.ahorro-pildora:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-
-/* Cada bloque: su título a la izquierda y su dato o enlace a la derecha. */
-.ahorro-todo__sec { display: flex; flex-direction: column; gap: 10px; }
-.ahorro-todo__cab {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 2px 10px;
-  padding: 0 2px;
-}
-.ahorro-todo__titulo {
-  margin: 0;
-  font-family: var(--fk-font-display);
-  font-size: 1.25rem;
-  font-weight: var(--fk-font-bold);
-  line-height: 1.25;
-  color: var(--fk-text-primary);
-}
-.ahorro-todo__dato { font-size: 0.875rem; color: var(--fk-text-secondary); }
-.ahorro-todo__enlace,
-.ahorro-todo__mas {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
-  font-size: 0.9375rem;
-  font-weight: var(--fk-font-semibold);
-  color: var(--fk-success-text);
-  text-decoration: none;
-  cursor: pointer;
-}
-.ahorro-todo__enlace .icon,
-.ahorro-todo__mas .icon { --fk-icon-size: 18px; }
-.ahorro-todo__mas { display: flex; justify-content: center; border-top: 1px solid var(--fk-border-subtle); }
-.ahorro-todo__tarjeta {
-  overflow: hidden;
-  container-type: inline-size;
-  border: 1px solid var(--fk-border-subtle);
-  border-radius: 22px;
-  background: var(--fk-bg-surface);
-}
-body.light-theme .ahorro-todo__tarjeta {
-  box-shadow: 0 1px 2px rgba(24, 78, 64, 0.06), 0 8px 20px rgba(24, 78, 64, 0.06); /* sin token: la del lienzo */
-}
-
-/* El estante: tres frascos sobre una tabla, cada uno con su silueta. */
-.ahorro-estante {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  padding: 16px 12px 14px;
-}
-.ahorro-estante__tabla {
-  position: absolute;
-  top: 84px;
-  left: 14px;
-  right: 14px;
-  height: 5px;
-  border-radius: 3px;
-  background: var(--fk-border-default);
-}
-.ahorro-frasco {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  min-width: 0;
-  padding: 0;
-  border: 0;
-  border-radius: var(--fk-radius-md);
-  background: none;
-  font: inherit;
-  color: inherit;
-  text-align: center;
-  cursor: pointer;
-}
-.ahorro-frasco:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }
-.ahorro-frasco__fig { display: grid; place-items: center; width: 68px; height: 68px; color: var(--fk-dom-metas); }
-.ahorro-frasco__fig .icon { --fk-icon-size: 44px; }
-.ahorro-frasco__pct {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 6px;
-  margin-top: 12px;
-  font-family: var(--fk-font-display);
-  font-size: 1.125rem;
-  font-weight: var(--fk-font-extrabold);
-  line-height: 1.1;
-  color: var(--fk-dom-metas-text);
-}
-.ahorro-frasco__nombre {
-  max-width: 100%;
-  font-size: 0.8125rem;
-  line-height: 1.3;
-  color: var(--fk-text-secondary);
-  overflow-wrap: break-word;
-  hyphens: auto;
-}
-/* AHO.1g (ADR 212 D11): con la letra grande en 320 px el nombre se encoge con
-   su frasco antes de partir una palabra ("Cartagena", "apartamento"). */
-.ahorro-frasco { container-type: inline-size; }
-.ahorro-frasco__nombre { font-size: min(0.8125rem, 14.5cqi); }
-.ahorro-etiqueta {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 8px;
-  border-radius: var(--fk-radius-full);
-  background: color-mix(in srgb, var(--fk-dom-metas) 15%, transparent);
-  font-family: var(--fk-font-sans);
-  font-size: 0.75rem;
-  font-weight: var(--fk-font-bold);
-  line-height: 1;
-  color: var(--fk-dom-metas-text);
-}
-
-/* La silueta del lienzo: el vacío es un tinte del color, el borde se marca y
-   la línea del agua es blanca. */
-.ahorro-todo .silueta__vacia { fill: currentColor; fill-opacity: 0.1; }
-.ahorro-todo .silueta__borde { stroke-width: 1.25; stroke-opacity: 1; }
-.ahorro-todo .silueta__linea { stroke: #fff; stroke-width: 0.55; stroke-opacity: 0.75; }
-
-/* Las filas: teja de 44, nombre y dato; a la derecha el círculo o el monto. */
-.ahorro-fila {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 72px;
-  padding: 12px 12px 12px 14px;
-}
-.ahorro-fila + .ahorro-fila { border-top: 1px solid var(--fk-border-subtle); }
-.ahorro-fila > .list-item__detalle {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-.ahorro-fila > .list-item__detalle:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: -2px; }
-.ahorro-fila__teja {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  background: var(--fk-dom-ahorro-bg);
-  color: var(--fk-dom-ahorro-text);
-}
-.ahorro-fila__teja .icon { --fk-icon-size: 22px; }
-.ahorro-fila__teja--glifo { font-size: 1.25rem; line-height: 1; }
-.ahorro-fila__teja--metas { background: color-mix(in srgb, var(--fk-dom-metas) 15%, transparent); color: var(--fk-dom-metas); }
-.ahorro-fila__teja--metas .silueta,
-.ahorro-fila__teja--metas .icon { width: 30px; height: 30px; }
-.ahorro-fila__info { flex: 1; min-width: 0; }
-.ahorro-fila__linea {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  column-gap: 10px;
-}
-.ahorro-fila__nombre { margin: 0; font-size: 0.9375rem; font-weight: var(--fk-font-semibold); line-height: 1.3; color: var(--fk-text-primary); }
-.ahorro-fila__dato { margin: 2px 0 0; font-size: 0.8125rem; line-height: 1.35; color: var(--fk-text-secondary); }
-.ahorro-fila__dato strong { font-weight: var(--fk-font-semibold); color: var(--fk-text-primary); }
-.ahorro-fila__dato--atras { font-weight: var(--fk-font-semibold); color: var(--fk-warning-text); }
-.ahorro-fila__monto {
-  margin-left: auto;
-  font-family: var(--fk-font-display);
-  font-size: 0.9375rem;
-  font-weight: var(--fk-font-bold);
-  line-height: 1.3;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-  color: var(--fk-dom-ahorro-text);
-}
-.ahorro-fila__monto--metas { color: var(--fk-dom-metas-text); }
-.ahorro-fila > .bolsa-circulo {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 1px solid color-mix(in srgb, var(--fk-dom-ahorro-text) 36%, transparent);
-  border-radius: var(--fk-radius-full);
-  background: color-mix(in srgb, var(--fk-dom-ahorro) 14%, transparent);
-  color: var(--fk-dom-ahorro-text);
-  cursor: pointer;
-}
-.ahorro-fila > .bolsa-circulo::before { content: none; }
-.ahorro-fila > .bolsa-circulo .icon { --fk-icon-size: 22px; width: 22px; height: 22px; }
-.ahorro-fila > .bolsa-circulo--hecho {
-  border-color: transparent;
-  background: var(--fk-dom-ahorro);
-  color: #06140f; /* sin token: la tinta del lienzo sobre el verde */
-}
-.ahorro-fila > .bolsa-circulo:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }
 
 /* ════════════════════════════════════════════════════════════
    AHO.1b (ADR 212 D3 y D4): Metas del lienzo, solo bajo 1024px.
