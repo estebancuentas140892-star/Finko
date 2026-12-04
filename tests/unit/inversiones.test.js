@@ -1100,31 +1100,38 @@ describe('renderInversion() en el teléfono (ADR 133 D6)', () => {
   });
   afterEach(() => { window.matchMedia = matchMediaReal; });
 
-  it('arriba lo que pusiste a crecer, con lo que suma el tiempo en una pastilla', () => {
+  it('arriba lo que pusiste a crecer, con lo que suma el tiempo en una etiqueta (AHO.1g)', () => {
     renderInversion();
-    expect(document.querySelector('.reservas-resumen__rotulo').textContent).toBe('Lo que pusiste a crecer');
+    expect(document.querySelector('.reservas-resumen__rotulo').textContent).toBe('Pusiste a crecer');
     expect(document.querySelector('.reservas-resumen__total').textContent).toBe('$5.000.000');
-    expect(document.querySelector('.reservas-resumen__pastilla').textContent).toContain('Al vencer, el tiempo le suma $');
+    expect(document.querySelector('.inv-resumen__tag').textContent).toMatch(/^\+\$[\d.]+ al vencer$/);
     expect(document.querySelector('.inversion-momento')).toBeNull();
   });
 
-  it('la etapa con su barra partida y la leyenda de una sola inversión', () => {
+  it('AHO.1g (ADR 212 D10): la etapa con lo que pusiste y lo que pone el tiempo', () => {
     renderInversion();
     const etapa = document.querySelector('.inv-etapa');
-    expect(etapa.querySelector('.inv-etapa__kicker').textContent).toBe('Aprendiendo · 1 inversión');
-    expect(etapa.querySelector('.inv-etapa__titulo').textContent).toBe('Diste tu primer paso');
-    expect(etapa.querySelectorAll('.inv-barra > span')).toHaveLength(2);
-    const leyenda = [...etapa.querySelectorAll('.inv-leyenda > li > span')].map(e => e.textContent);
-    expect(leyenda[0]).toBe('Lo pusiste tú');
-    expect(leyenda[1]).toMatch(/^Lo pone el tiempo, a [a-z]{3} de 2027$/);
-    expect(etapa.querySelector('.inv-etapa__sigue').textContent).toMatch(/^Siguiente momento: cuando tengas/);
+    expect(etapa.querySelector('.inv-etapa__kicker').textContent).toBe('Tu etapa');
+    expect(etapa.querySelector('.inv-etapa__tag').textContent).toBe('Aprendiendo');
+    expect(etapa.querySelector('.inv-etapa__frase').textContent).toBe('Lo que pusiste y lo que pone el tiempo');
+    const barra = etapa.querySelector('.inv-etapa__barra');
+    expect(barra.children).toHaveLength(2);
+    expect(barra.getAttribute('aria-label')).toMatch(/^\$5\.000\.000 tuyos y \$[\d.]+ del tiempo$/);
+    const lg = [...etapa.querySelectorAll('.inv-etapa__lg > span')].map(e => e.textContent);
+    expect(lg[0]).toBe('Tú $5.000.000');
+    expect(lg[1]).toMatch(/^El tiempo \$[\d.]+$/);
+    expect(etapa.querySelector('.inv-leyenda, .inv-etapa__sigue, .inv-etapa__nota')).toBeNull();
   });
 
-  it('con varias, la leyenda va por tipo con su porcentaje', () => {
+  it('con varias, lo tuyo suma todas; sin nada que proyectar, solo lo tuyo', () => {
     S.inversiones = [cdt, { id: 'v2', tipo: 'Acciones', nombre: 'Ecopetrol', monto: 1_000_000, tasaEA: 0, plazoMeses: 0, fechaInicio: '2024-04-01' }];
     renderInversion();
-    const leyenda = [...document.querySelectorAll('.inv-leyenda > li')].map(e => [...e.children].map(c => c.textContent).filter(Boolean).join(' '));
-    expect(leyenda).toEqual(['CDT · plazo fijo 83%', 'Acciones · sube o baja 17%']);
+    expect(document.querySelector('.inv-etapa__lg > span').textContent).toBe('Tú $6.000.000');
+    S.inversiones = [S.inversiones[1]];
+    renderInversion();
+    expect(document.querySelector('.inv-etapa__frase').textContent).toBe('Lo que pusiste a crecer');
+    expect(document.querySelector('.inv-etapa__barra').children).toHaveLength(1);
+    expect(document.querySelector('.inv-resumen__tag')).toBeNull();
   });
 
   it('el aviso del fondo es una tarjeta con "Ir al fondo"', () => {
@@ -1138,7 +1145,8 @@ describe('renderInversion() en el teléfono (ADR 133 D6)', () => {
     renderInversion();
     const fila = document.querySelector('.inv-fila[data-id="v1"]');
     expect(fila.querySelector('.list-item__detalle').dataset.action).toBe('inversion-detalle');
-    expect(fila.querySelector('.inv-fila__dato').textContent).toMatch(/^\$5\.000\.000 · CDT · 10,2% al año · vence en [a-z]{3} de 2027$/);
+    expect(fila.querySelector('.inv-fila__monto').textContent).toBe('$5.000.000');
+    expect(fila.querySelector('.inv-fila__dato').textContent).toMatch(/^10,2% EA · vence el \d{1,2} de [a-z]{3} de 2027$/);
     expect(fila.querySelector('[data-action="inversion-editar"], [data-action="inversion-eliminar"]')).toBeNull();
     expect(document.querySelector('.inv-pie').textContent).toContain('no una promesa');
   });

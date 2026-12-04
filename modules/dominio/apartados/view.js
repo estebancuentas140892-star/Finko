@@ -97,8 +97,9 @@ export function reservasEnTelefono() {
 
 /**
  * La lista en el teléfono (ADR 133 D4): arriba lo reservado con la pastilla
- * de lo que vence en 30 días y la pista de cómo se lee cada fila; debajo los
- * grupos en frase, cada uno una tarjeta con una fila por reserva. El aviso de
+ * de lo que vence en 30 días; debajo los grupos en frase, cada uno una
+ * tarjeta con una fila por reserva. AHO.1g (ADR 212 D10): la pista de la
+ * rayita va al pie, con "Nueva reserva" al final, como en el lienzo. El aviso de
  * proximidad y el comparador quedan para escritorio: la pastilla dice lo mismo
  * que el aviso y cada barra ya trae su rayita.
  */
@@ -109,15 +110,15 @@ function _renderListaTelefono({ listas, proximas, adelante, sinFecha }, activos,
   const vencen = apartadosProximos(S.apartados, hoy()).length;
 
   const pastilla = vencen > 0
-    ? `<p class="reservas-resumen__pastilla"><svg class="icon" aria-hidden="true"><use href="#i-agenda"/></svg>${vencen} ${vencen === 1 ? 'vence' : 'vencen'} en ${DIAS_PROXIMO} días · te faltan <strong>${m(faltaProximas)}</strong></p>`
+    ? `<p class="reservas-resumen__pastilla"><svg class="icon" aria-hidden="true"><use href="#i-agenda"/></svg>${vencen} ${vencen === 1 ? 'vence' : 'vencen'} en ${DIAS_PROXIMO} días · faltan <strong>${m(faltaProximas)}</strong></p>`
     : '';
   const pista = activos.some(a => !estaListoParaReiniciar(a))
-    ? `<p class="bolsa-pista"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Toca + para aportar lo que te toca. La rayita de cada barra marca dónde deberías ir hoy.</p>`
+    ? '<p class="bolsa-pista bolsa-pista--pie">La rayita marca dónde deberías ir hoy.</p>'
     : '';
 
   const grupos = [
     ['Listas para usar', listas, ''],
-    [`Vencen en ${DIAS_PROXIMO} días`, proximas, faltaProximas > 0 ? `faltan ${m(faltaProximas)}` : ''],
+    [`Vencen en ${DIAS_PROXIMO} días`, proximas, faltaProximas > 0 ? `Faltan ${m(faltaProximas)}` : ''],
     ['Más adelante', adelante, ''],
     ['Sin fecha', sinFecha, '', 'Ponles fecha y Finko calcula cuánto separar'],
   ].filter(([, items]) => items.length > 0);
@@ -140,8 +141,9 @@ function _renderListaTelefono({ listas, proximas, adelante, sinFecha }, activos,
       <p class="reservas-resumen__total">${m(total)}</p>
       ${pastilla}
     </section>
+    ${gruposHtml}
     ${pista}
-    ${gruposHtml}`;
+    <div class="bolsa-lista metas-nueva"><button type="button" class="metas-nueva__btn" data-action="nuevo-apartado"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Nueva reserva</button></div>`;
 }
 
 /**

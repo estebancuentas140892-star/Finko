@@ -65,15 +65,10 @@ export function renderInversion() {
   }
 
   // ADR 133 D6: bajo 1024px, lo que pusiste a crecer arriba, la etapa con su
-  // barra partida y las inversiones en filas con su hoja (detalle.js).
+  // barra (AHO.1g: lo tuyo y lo del tiempo) y las inversiones en filas con su
+  // hoja (detalle.js).
   if (inversionEnTelefono()) {
-    const fondo = S.ahorro?.fondoEmergencia;
-    const momento = momentoInversion(inversiones, {
-      fondoActivo:     fondo?.activo === true,
-      fondoCompletado: fondo?.completado === true,
-    });
-    const nota = momento ? _renderNotaMomento(inversiones, columnasPortafolio(inversiones), momento) : '';
-    el.innerHTML = htmlInversionTelefono(inversiones, { nota });
+    el.innerHTML = htmlInversionTelefono(inversiones);
     return;
   }
 

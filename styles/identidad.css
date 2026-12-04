@@ -2584,6 +2584,7 @@ body:not(.light-theme) .cov__fill {
   /* El compromiso del período como tarjeta. */
   .fondo-compromiso__tarjeta {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--fk-space-3);
     padding: var(--fk-space-3) var(--fk-space-2) var(--fk-space-3) var(--fk-space-4);
@@ -2592,7 +2593,8 @@ body:not(.light-theme) .cov__fill {
     background: var(--fk-bg-surface);
   }
   .fondo-compromiso__teja .cat-teja { width: 2.5rem; height: 2.5rem; }
-  .fondo-compromiso__textos { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+  /* AHO.1g (ADR 212 D11): si las cifras no tienen 8em, "Cambiar" baja a su renglón. */
+  .fondo-compromiso__textos { display: flex; flex: 1 1 8em; flex-direction: column; gap: 2px; min-width: 0; }
   .fondo-compromiso__monto { margin: 0; font-weight: var(--fk-font-semibold); color: var(--fk-text-primary); font-variant-numeric: tabular-nums; }
   .fondo-compromiso__estado { margin: 0; font-size: var(--fk-text-xs); line-height: var(--fk-leading-snug); color: var(--fk-text-secondary); }
   .fondo-compromiso__ok { font-weight: var(--fk-font-semibold); color: var(--fk-success-text); }
@@ -2607,6 +2609,7 @@ body:not(.light-theme) .cov__fill {
   .fondo-compromiso__barra > span { display: block; height: 100%; background: var(--fk-dom-ahorro); }
   .fondo-compromiso__accion {
     flex: none;
+    margin-left: auto;
     min-height: 44px;
     padding: 0 var(--fk-space-2);
     border: 0;
@@ -2914,7 +2917,9 @@ body:not(.light-theme) .cov__fill {
     border-radius: var(--fk-radius-md);
     background: var(--fk-dom-ahorro-bg);
   }
-  .metas-fondo__texto { flex: 1; min-width: 0; }
+  /* AHO.1g (ADR 212 D11): si la frase no tiene 10em, "Ir al fondo" baja a su renglón. */
+  .metas-fondo__texto { flex: 1 1 10em; min-width: 0; }
+  .metas-fondo__ir { margin-left: auto; }
   #lista-metas .metas-fondo__ir {
     display: inline-flex;
     align-items: center;
@@ -3002,6 +3007,7 @@ body:not(.light-theme) .cov__fill {
 @media (max-width: 1023px) {
   /* El aviso del fondo como tarjeta, en Metas y en Inversión. */
   #panel-inversion .metas-fondo {
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--fk-space-3);
     margin: var(--fk-space-4) 0 0;
@@ -3117,6 +3123,117 @@ body:not(.light-theme) .cov__fill {
   .inv-fila__dato { margin: 0; font-size: var(--fk-text-xs); line-height: var(--fk-leading-snug); color: var(--fk-text-secondary); font-variant-numeric: tabular-nums; }
   .inv-fila__dato strong { color: var(--fk-text-primary); }
   .inv-pie { margin: var(--fk-space-3) var(--fk-space-1) 0; font-size: var(--fk-text-xs); line-height: var(--fk-leading-snug); color: var(--fk-text-secondary); }
+
+  /* AHO.1g (ADR 212 D10): Fondo, Reservas e Inversión del lienzo. En el
+     Fondo, "Tienes" y "Te faltan" en dos tarjetas y los aportes sin teja,
+     tres a la vista; en Reservas, la pista al pie; en Inversión, la etapa
+     con lo que pusiste y lo que pone el tiempo, y la cifra a la derecha. */
+  .fondo-movil__par { display: flex; flex-wrap: wrap; gap: var(--fk-space-2); margin-top: var(--fk-space-3); }
+  .fondo-movil__par-c {
+    display: flex;
+    flex: 1 1 calc(50% - var(--fk-space-1));
+    flex-direction: column;
+    min-width: max-content;
+    margin: 0;
+    padding: var(--fk-space-2) var(--fk-space-3);
+    border: 1px solid var(--fk-border-subtle);
+    border-radius: var(--fk-radius-lg);
+    background: var(--fk-bg-surface);
+  }
+  .fondo-movil__par-k { font-size: var(--fk-text-xs); color: var(--fk-text-secondary); }
+  .fondo-movil__par-v {
+    font-family: var(--fk-font-display);
+    font-size: 1.0625rem;
+    font-weight: var(--fk-font-bold);
+    line-height: 1.25;
+    color: var(--fk-text-primary);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .fondo-aportes__tarjeta {
+    overflow: hidden;
+    border: 1px solid var(--fk-border-subtle);
+    border-radius: var(--fk-radius-xl);
+    background: var(--fk-bg-surface);
+  }
+  .fondo-aportes__tarjeta .fondo-aportes__lista { margin: 0; }
+  .fondo-aporte { min-height: 64px; }
+  .fondo-aportes__mas { border-top: 1px solid var(--fk-border-subtle); }
+  .fondo-aportes__ver {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--fk-space-2);
+    min-height: 56px;
+    font-weight: var(--fk-font-semibold);
+    color: var(--fk-dom-ahorro-text);
+    list-style: none;
+    cursor: pointer;
+  }
+  .fondo-aportes__ver::-webkit-details-marker { display: none; }
+  .fondo-aportes__ver .icon { width: 20px; height: 20px; transition: transform var(--fk-duration-fast, 150ms) ease; }
+  .fondo-aportes__mas[open] > .fondo-aportes__ver .icon { transform: rotate(180deg); }
+  .fondo-aportes__mas[open] > .fondo-aportes__ver { border-bottom: 1px solid var(--fk-border-subtle); }
+  .fondo-aportes__ver:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: -2px; }
+
+  .bolsa-pista--pie { justify-content: center; margin-top: var(--fk-space-4); text-align: center; }
+
+  .inv-resumen__tag {
+    display: inline-flex;
+    margin: var(--fk-space-2) 0 0;
+    padding: 6px 10px;
+    border-radius: var(--fk-radius-full);
+    background: var(--fk-success-bg);
+    font-size: 0.8125rem;
+    font-weight: var(--fk-font-semibold);
+    color: var(--fk-success-text);
+    font-variant-numeric: tabular-nums;
+  }
+  .inv-etapa__cabeza { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--fk-space-2); }
+  .inv-etapa__cabeza .inv-etapa__kicker { color: var(--fk-text-secondary); text-transform: uppercase; letter-spacing: 0.06em; }
+  .inv-etapa__tag {
+    padding: 4px 10px;
+    border-radius: var(--fk-radius-full);
+    background: var(--fk-dom-inversion-bg);
+    font-size: var(--fk-text-xs);
+    font-weight: var(--fk-font-semibold);
+    color: var(--fk-dom-inversion-text);
+  }
+  .inv-etapa .inv-etapa__frase { font-size: 0.9375rem; color: var(--fk-text-primary); }
+  .inv-etapa__barra { display: flex; gap: 2px; height: 10px; overflow: hidden; border-radius: 5px; }
+  .inv-etapa__tuyo { display: block; height: 100%; background: var(--fk-dom-inversion); }
+  .inv-etapa__tiempo {
+    display: block;
+    height: 100%;
+    background: repeating-linear-gradient(135deg, var(--fk-dom-inversion) 0 3px, transparent 3px 6px);
+    box-shadow: inset 0 0 0 1.5px var(--fk-dom-inversion);
+  }
+  .inv-etapa__lg { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--fk-space-2); margin: 0; font-size: 0.8125rem; color: var(--fk-text-secondary); }
+  .inv-etapa__lg b { color: var(--fk-text-primary); font-variant-numeric: tabular-nums; }
+  .inv-etapa__lg b.inv-tiempo { color: var(--fk-dom-inversion-text); }
+  .inv-fila__ln { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: var(--fk-space-3); margin: 0; }
+  /* El nombre se parte en su columna; la cifra baja solo si no caben 7em de nombre. */
+  .inv-fila__ln .inv-fila__nombre { flex: 1 1 0; min-width: min(7em, 100%); }
+  .inv-fila__monto {
+    margin-left: auto;
+    font-family: var(--fk-font-display);
+    font-weight: var(--fk-font-bold);
+    white-space: nowrap;
+    color: var(--fk-text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* AHO.1g (ADR 212 D11): ninguna cifra se parte ni se sale, ni con diez dígitos
+     a 320 px con la letra al 130 %. El total se encoge con su caja; en la fila
+     de una reserva, con la letra grande, la teja y el aire ceden. */
+  .reservas-resumen { container-type: inline-size; }
+  .reservas-resumen__total { font-size: min(2.5rem, 13cqi); }
+  .reserva-fila__dato strong, .reserva-fila__cifra { white-space: nowrap; }
+  #lista-apartados .bolsa-lista { container-type: inline-size; }
+  @container (max-width: 17em) {
+    .reserva-fila { gap: var(--fk-space-2); padding-inline: var(--fk-space-3) var(--fk-space-2); }
+    .reserva-fila__glifo { width: 2rem; height: 2rem; font-size: 1rem; }
+  }
 
   /* La hoja de una inversión. */
   .detalle-inv__rotulo { margin: 0; font-size: var(--fk-text-sm); color: var(--fk-text-secondary); }
@@ -11237,6 +11354,10 @@ body.light-theme .ahorro-todo__tarjeta {
   overflow-wrap: break-word;
   hyphens: auto;
 }
+/* AHO.1g (ADR 212 D11): con la letra grande en 320 px el nombre se encoge con
+   su frasco antes de partir una palabra ("Cartagena", "apartamento"). */
+.ahorro-frasco { container-type: inline-size; }
+.ahorro-frasco__nombre { font-size: min(0.8125rem, 14.5cqi); }
 .ahorro-etiqueta {
   display: inline-flex;
   align-items: center;

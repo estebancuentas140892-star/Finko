@@ -34,6 +34,7 @@ import {
   rasgoTipo,
 } from './logic.js';
 import { montosOcultos } from '../../infra/privacidad.js';
+import { coberturaFondo, mesesEnPalabras } from '../../infra/bolsas.js';
 
 const _m = (valor) => (montosOcultos('inversion') ? SALDO_MASCARA_CUENTA : f(valor));
 const _icono = (id) => `<svg class="icon" aria-hidden="true"><use href="#${id}"/></svg>`;
@@ -70,6 +71,28 @@ export function datoInversion(inv) {
   return partes.join(' · ');
 }
 
+/**
+ * El dato de la fila en el teléfono (AHO.1g, ADR 212 D10), sin la cifra (va
+ * a la derecha): la tasa y cuándo vence ("10,2% EA · vence el 3 de jun de
+ * 2027") o, sin plazo, dónde está ("Sin plazo · en Bancolombia").
+ *
+ * @param {import('../../core/state.js').Inversion} inv
+ * @returns {string}
+ */
+export function datoFilaInversion(inv) {
+  const partes = [];
+  const tasa = Number(inv.tasaEA) > 0;
+  if (tasa) partes.push(`${fmtTasa(inv.tasaEA)}% EA`);
+  const vence = fechaVencimientoInversion(inv);
+  if (vence) partes.push(`vence el ${Number(vence.slice(8, 10))} de ${mesCorto(vence)}`);
+  else partes.push('sin plazo');
+  const entidad = inv.entidad ? (marcaPorId(inv.entidad)?.nombre ?? inv.entidad) : '';
+  if (!vence && entidad) partes.push(`en ${_esc(entidad)}`);
+  else if (!vence && !tasa && inv.fechaInicio) partes.push(`desde ${mesCorto(inv.fechaInicio)}`);
+  const texto = partes.join(' · ');
+  return texto.charAt(0).toUpperCase() + texto.slice(1);
+}
+
 /** La fila de una inversión: la fila entera abre su hoja. */
 /**
  * La teja de una inversión (MK.3b, ADR 172 D5): el avatar del banco o la
@@ -95,34 +118,21 @@ function _fila(inv) {
               aria-label="Ver detalle: ${nombre}"></button>
       <span class="inv-fila__teja${conMarca ? ' inv-fila__teja--marca' : ''}" aria-hidden="true">${tejaInversion(inv)}</span>
       <div class="inv-fila__info">
-        <p class="inv-fila__nombre">${nombre}</p>
-        <p class="inv-fila__dato">${datoInversion(inv)}</p>
+        <p class="inv-fila__ln"><span class="inv-fila__nombre">${nombre}</span><span class="inv-fila__monto">${_m(Number(inv.monto) || 0)}</span></p>
+        <p class="inv-fila__dato">${datoFilaInversion(inv)}</p>
       </div>
     </article>`;
 }
 
 /**
- * La barra partida: un tramo por tipo (con una sola inversión, uno) y, al
- * final, rayado, lo que pone el tiempo. Los anchos salen de la misma escala de
- * `columnasPortafolio()` que dibujaba las columnas.
- */
-function _barra(cols) {
-  const escala = cols.totalInvertido + cols.rendimiento;
-  const ancho = (n) => Math.max(0, Math.round((n / escala) * 10000) / 100);
-  const tramos = cols.segmentos.map((s, i) => `<span data-seg="${Math.min(i, 4)}" style="width:${ancho(s.monto)}%"></span>`).join('');
-  const tiempo = cols.rendimiento > 0 ? `<span data-seg="tiempo" style="width:${ancho(cols.rendimiento)}%"></span>` : '';
-  return `<span class="inv-barra" aria-hidden="true">${tramos}${tiempo}</span>`;
-}
-
-/**
- * Inversión en el teléfono. `nota` es la frase de la inflación que arma la
- * vista (`_renderNotaMomento`), así no se calcula dos veces.
+ * Inversión en el teléfono. AHO.1g (ADR 212 D10): la etapa es la del lienzo,
+ * lo que pusiste y lo que pone el tiempo; la lección de cada momento (la
+ * frase, la nota de la inflación y lo que sigue) queda en escritorio.
  *
  * @param {import('../../core/state.js').Inversion[]} inversiones
- * @param {{ nota: string }} extra
  * @returns {string}
  */
-export function htmlInversionTelefono(inversiones, { nota }) {
+export function htmlInversionTelefono(inversiones) {
   const fondo = S.ahorro?.fondoEmergencia;
   const momento = momentoInversion(inversiones, {
     fondoActivo: fondo?.activo === true,
@@ -130,36 +140,42 @@ export function htmlInversionTelefono(inversiones, { nota }) {
   });
   const total = calcularTotalInvertido(inversiones);
   const cols = columnasPortafolio(inversiones);
-  const unica = momento?.numero === 1 ? inversiones.find(i => Number(i?.monto) > 0) : null;
-  const vence = unica ? fechaVencimientoInversion(unica) : null;
 
-  const pastilla = cols && cols.rendimiento > 0
-    ? `<p class="reservas-resumen__pastilla">${_icono('i-trending-up')}Al vencer, el tiempo le suma <strong class="inv-tiempo">${_m(cols.rendimiento)}</strong></p>`
+  // AHO.1g (ADR 212 D10): lo que suma el tiempo en una etiqueta verde; la
+  // etapa con lo que pusiste y lo que pone el tiempo, en una barra; y el aviso
+  // del fondo con cuánto lleva.
+  const tiempo = cols && cols.rendimiento > 0 ? cols.rendimiento : 0;
+  const pastilla = tiempo > 0
+    ? `<p class="inv-resumen__tag">+${_m(tiempo)} al vencer</p>`
     : '';
 
-  let leyenda = '';
-  if (cols && unica) {
-    leyenda = `
-        <li><i data-seg="0"></i><span>Lo pusiste tú</span><strong>${_m(cols.totalInvertido)}</strong></li>
-        ${cols.rendimiento > 0 ? `<li><i data-seg="tiempo"></i><span>Lo pone el tiempo${vence ? `, a ${mesCorto(vence)}` : ''}</span><strong class="inv-tiempo">${_m(cols.rendimiento)}</strong></li>` : ''}`;
-  } else if (cols) {
-    leyenda = cols.segmentos.map((s, i) => `
-        <li><i data-seg="${Math.min(i, 4)}"></i><span>${_esc(s.tipo)}${rasgoTipo(s.tipo) ? ` · ${_esc(rasgoTipo(s.tipo))}` : ''}</span><strong>${s.pct}%</strong></li>`).join('');
+  let etapa = '';
+  if (momento) {
+    const tuyo = cols ? cols.totalInvertido : total;
+    const escala = tuyo + tiempo;
+    const pct = (n) => (escala > 0 ? Math.round((n / escala) * 1000) / 10 : 0);
+    const barra = tiempo > 0
+      ? `<span class="inv-etapa__barra" role="img" aria-label="${_m(tuyo)} tuyos y ${_m(tiempo)} del tiempo"><span class="inv-etapa__tuyo" style="width:${pct(tuyo)}%"></span><span class="inv-etapa__tiempo" style="width:${pct(tiempo)}%"></span></span>`
+      : `<span class="inv-etapa__barra" role="img" aria-label="${_m(tuyo)} tuyos"><span class="inv-etapa__tuyo" style="width:100%"></span></span>`;
+    etapa = `
+    <article class="inv-etapa" data-dom="inversion" aria-labelledby="inv-etapa-titulo">
+      <div class="inv-etapa__cabeza">
+        <h2 class="inv-etapa__kicker" id="inv-etapa-titulo">Tu etapa</h2>
+        <span class="inv-etapa__tag">${_esc(momento.etapa)}</span>
+      </div>
+      <p class="inv-etapa__frase">${tiempo > 0 ? 'Lo que pusiste y lo que pone el tiempo' : 'Lo que pusiste a crecer'}</p>
+      ${barra}
+      <p class="inv-etapa__lg"><span>Tú <b>${_m(tuyo)}</b></span>${tiempo > 0 ? `<span>El tiempo <b class="inv-tiempo">${_m(tiempo)}</b></span>` : ''}</p>
+    </article>`;
   }
 
-  const etapa = momento ? `
-    <article class="inv-etapa" data-dom="inversion" aria-labelledby="inv-etapa-titulo">
-      <p class="inv-etapa__kicker">${_esc(momento.etapa)} · ${_esc(momento.chip)}</p>
-      <h2 class="inv-etapa__titulo" id="inv-etapa-titulo">${_esc(momento.titulo)}</h2>
-      <p class="inv-etapa__frase">${_esc(momento.frase)}</p>
-      ${cols ? _barra(cols) : ''}
-      ${leyenda ? `<ul class="inv-leyenda" role="list">${leyenda}</ul>` : ''}
-      ${nota ? `<div class="inv-etapa__nota">${nota}</div>` : ''}
-      <p class="inv-etapa__sigue"><strong>${_esc(momento.anticipoKicker)}:</strong> ${_esc(momento.anticipo.charAt(0).toLowerCase() + momento.anticipo.slice(1))}</p>
-    </article>` : '';
-
-  const aviso = momento?.aviso ? `
-    <p class="metas-fondo">${_icono('i-ahorro')}<span class="metas-fondo__texto">${_esc(momento.aviso.titulo)}. ${_esc(momento.aviso.desc)}</span> <a class="link metas-fondo__ir" href="#fondo">Ir al fondo</a></p>` : '';
+  // El aviso del fondo dice cuánto lleva, como en Metas (AHO.1b).
+  const cob = momento?.aviso ? coberturaFondo(S.ahorro, S.compromisos) : null;
+  const avisoTexto = cob
+    ? `Tu fondo de emergencia va en <b>${_esc(mesesEnPalabras(cob.meses))} de ${cob.metaMeses}</b>. Conviene completarlo antes de invertir más.`
+    : momento?.aviso ? `${_esc(momento.aviso.titulo)}. ${_esc(momento.aviso.desc)}` : '';
+  const aviso = avisoTexto ? `
+    <p class="metas-fondo">${_icono('i-ahorro')}<span class="metas-fondo__texto">${avisoTexto}</span> <a class="link metas-fondo__ir" href="#fondo">Ir al fondo</a></p>` : '';
 
   const ordenadas = ordenarInversionesPorMonto(inversiones);
   const pie = cols && cols.proyectables > 0
@@ -168,7 +184,7 @@ export function htmlInversionTelefono(inversiones, { nota }) {
 
   return `
     <section class="reservas-resumen" aria-labelledby="inv-resumen-titulo">
-      <h2 class="reservas-resumen__rotulo" id="inv-resumen-titulo">Lo que pusiste a crecer</h2>
+      <h2 class="reservas-resumen__rotulo" id="inv-resumen-titulo">Pusiste a crecer</h2>
       <p class="reservas-resumen__total">${_m(total)}</p>
       ${pastilla}
     </section>
@@ -177,7 +193,6 @@ export function htmlInversionTelefono(inversiones, { nota }) {
     <section class="bolsa-grupo" aria-labelledby="inv-lista-titulo">
       <div class="bolsa-grupo__head">
         <h2 class="bolsa-grupo__titulo inv-lista__titulo" id="inv-lista-titulo">Tus inversiones</h2>
-        ${ordenadas.length > 1 ? `<p class="bolsa-grupo__suma">${ordenadas.length}</p>` : ''}
       </div>
       <div class="bolsa-lista">${ordenadas.map(_fila).join('')}</div>
     </section>

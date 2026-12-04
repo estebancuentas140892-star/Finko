@@ -106,7 +106,7 @@ export function htmlFilaReserva(apartado, oculto) {
   let estado = '';
   let boton;
   if (listo) {
-    dato = `<span class="reserva-fila__lista">Lista</span> · ${m(acumulado)}${apartado.fechaObjetivo ? ` · ${fechaLegible(apartado.fechaObjetivo)}` : ''}`;
+    dato = `<span class="reserva-fila__lista">Lista</span> · <span class="reserva-fila__cifra">${m(acumulado)}</span>${apartado.fechaObjetivo ? ` · ${fechaLegible(apartado.fechaObjetivo)}` : ''}`;
     boton = `
       <button type="button" class="bolsa-circulo bolsa-circulo--hecho" data-action="reiniciar-apartado" data-id="${id}"
               aria-label="Ya usé ${nombre}">${_icono('i-check')}</button>`;
@@ -114,7 +114,7 @@ export function htmlFilaReserva(apartado, oculto) {
     const repite = apartado.recurrente
       ? ` · ${_esc(etiquetaPeriodoMeses(apartado.periodoMeses ?? PERIODO_RECURRENCIA_DEFAULT))}`
       : '';
-    dato = `<strong>${m(acumulado)}</strong> de ${m(objetivo)} · ${cuandoReserva(apartado.fechaObjetivo, dias)}${repite}`;
+    dato = `<strong>${m(acumulado)}</strong> de <span class="reserva-fila__cifra">${m(objetivo)}</span> · ${cuandoReserva(apartado.fechaObjetivo, dias)}${repite}`;
     const ritmo = ritmoReserva(planDeReferencia(apartado, hoyISO));
     if (ritmo) estado = `<p class="reserva-fila__estado reserva-fila__estado--${ritmo.tono}">${ritmo.texto}</p>`;
     const sugerido = calcularAporteSugerido(apartado, hoyISO);

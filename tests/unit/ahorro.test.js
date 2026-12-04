@@ -1488,7 +1488,28 @@ describe('renderAhorro() en el teléfono (ADR 133 D2)', () => {
     expect(document.querySelector('.fondo-movil__de').textContent).toBe('de 3');
     expect(document.querySelectorAll('.fondo-movil__tramo')).toHaveLength(3);
     expect(document.querySelector('.fondo-movil__frase').textContent).toContain('Si hoy dejaras de recibir ingresos');
-    expect(document.querySelector('.fondo-movil__dato').textContent).toBe('Tienes $1.300.000 de $3.000.000 · te faltan $1.700.000');
+    // AHO.1g (ADR 212 D10): "Tienes" y "Te faltan" en dos tarjetas.
+    expect([...document.querySelectorAll('.fondo-movil__par-c')].map(c => [...c.children].map(e => e.textContent))).toEqual([
+      ['Tienes', '$1.300.000'], ['Te faltan', '$1.700.000'],
+    ]);
+    expect(document.querySelector('.fondo-movil__colchon')).toBeNull();
+  });
+
+  it('AHO.1g: los aportes sin teja y con el día; tres a la vista y "Ver los N aportes"', () => {
+    S.ahorro.aportes = [
+      { id: 'a1', monto: 300_000, fecha: '2026-11-15', nota: 'Aporte de la quincena' },
+      { id: 'a2', monto: 300_000, fecha: '2026-10-30', nota: 'Aporte de la quincena' },
+      { id: 'a3', monto: 900_000, fecha: '2026-06-30', nota: 'Prima de junio' },
+      { id: 'a4', monto: 100_000, fecha: '2026-03-02' },
+    ];
+    renderAhorro(1_000_000, null, null);
+    const tarjeta = document.querySelector('.fondo-aportes__tarjeta');
+    const visibles = tarjeta.querySelector('.fondo-aportes__lista').querySelectorAll('.fondo-aporte');
+    expect(visibles).toHaveLength(3);
+    expect(visibles[0].querySelector('.list-item__icon')).toBeNull();
+    expect(visibles[0].querySelector('.list-item__subtitle').textContent).toMatch(/^Domingo 15 de nov/);
+    expect(tarjeta.querySelector('.fondo-aportes__ver').textContent).toBe('Ver los 4 aportes');
+    expect(tarjeta.querySelectorAll('.fondo-aportes__mas .fondo-aporte')).toHaveLength(1);
   });
 
   it('aportar no es un primario sólido (ADR 049 D2) y "Ajustar" abre el fondo', () => {
@@ -1503,7 +1524,7 @@ describe('renderAhorro() en el teléfono (ADR 133 D2)', () => {
     S.ahorro.fondoEmergencia.montoActual = 3_000_000;
     renderAhorro(1_000_000, null, null);
     expect(document.querySelector('.fondo-movil [data-action="ahorro-editar"]').textContent.trim()).toBe('Subir a 6 meses');
-    expect(document.querySelector('.fondo-movil__dato').textContent).toContain('cumpliste tu meta');
+    expect(document.querySelector('.fondo-movil__par').textContent).toContain('Cumpliste tu meta de');
   });
 
   it('en cero la cifra grande es la meta, no "0 meses"', () => {

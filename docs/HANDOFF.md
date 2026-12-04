@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-03. Última tarea cerrada: AHO.1f, aportar al fondo en papel (ADR 212).
+> Revisado: 2026-12-03. Última tarea cerrada: AHO.1g, Fondo, Reservas e Inversión del lienzo; cierra AHO.1 (ADR 212).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 6729/6729 (2026-12-03, AHO.1f) |
-| Tests E2E | 724/724 (2 saltadas) (2026-12-03, AHO.1f, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 6731/6731 (2026-12-03, AHO.1g) |
+| Tests E2E | 724/724 (2 saltadas) (2026-12-03, AHO.1g, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15; la primera corrida en frío da 91) |
 | Cobertura lógica | 99,6 % líneas |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**AHO.1g - Fondo, Reservas e Inversión del lienzo, 2026-12-03**
+Tienes y Te faltan en dos tarjetas, la pista de Reservas al pie y la etapa de Inversión con lo tuyo y lo del tiempo; cierra el lienzo ([ADR 212](DECISIONS/212-ahorro-del-lienzo.md) D10 y D11). SW v900.
 
 **AHO.1f - aportar al fondo en papel, 2026-12-03**
 Aportar al fondo se hace en su libreta verde: los días que ganas con la barra partida, el compromiso y "No sale de tus cuentas" ([ADR 212](DECISIONS/212-ahorro-del-lienzo.md) D9). SW v899.
@@ -37,14 +40,11 @@ La meta nueva se arma en su libreta: el nombre en el papel, qué es en tejas con
 **AHO.1c - la libreta de una meta, 2026-12-03**
 La ficha de una meta en papel con renglones que se tocan y sus aportes con saldo; la lograda con Tino y el sello ([ADR 212](DECISIONS/212-ahorro-del-lienzo.md) D5 y D6). SW v896.
 
-**AHO.1b - Metas y Metas vacía del lienzo, 2026-12-03**
-La siguiente meta en grande con su plan, las demás en fila con silueta, "Ponle fecha", "Lograda el" y el vacío con Tino ([ADR 212](DECISIONS/212-ahorro-del-lienzo.md) D3 y D4). SW v895.
-
 ---
 
 ## 3. Qué sigue
 
-- **Ahorro del lienzo** ([ADR 212](DECISIONS/212-ahorro-del-lienzo.md), AHO.1): AHO.1a a 1f cerradas; sigue AHO.1g ([`board/ahorro.md`](board/ahorro.md)).
+- **Ahorro del lienzo** ([ADR 212](DECISIONS/212-ahorro-del-lienzo.md), AHO.1): aplicado entero (AHO.1a a 1g). Falta el Redmi al 115 %.
 - **Calendario y Análisis en el teléfono** ([ADR 211](DECISIONS/211-calendario-y-analisis-en-el-telefono.md)): aplicado entero. Falta el Redmi al 115 %.
 - **Mis cuentas y Me deben en papel** ([ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md)): aplicada entera. Falta el Redmi al 115 %.
 - **Cada dato en su sitio** ([ADR 202](DECISIONS/202-cada-dato-en-su-sitio.md), [203](DECISIONS/203-lo-esencial-en-la-fila-el-resto-en-la-factura.md)): SIT.1 y SIT.2 aplicadas enteras; Movimientos ya usa la fila de Día a día en el teléfono ([ADR 204](DECISIONS/204-movimientos-con-la-fila-de-dia-a-dia.md)).

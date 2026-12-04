@@ -268,7 +268,6 @@ function _renderFondoTelefono(fondo, gastosFijosMensuales, tasaAhorro, sugerenci
 
   return `
     <section class="fondo-movil" data-dom="ahorro" aria-labelledby="fondo-movil-titulo">
-      <p class="fondo-movil__colchon">Tu colchón para emergencias</p>
       ${_cabezaFondoTelefono({ colchon, metaMeses, enCero, completado, montoTotal, objetivo, faltante, m })}
       <div class="fondo-movil__acciones">
         <button class="btn-dominio fondo-movil__aportar" type="button" data-dom="ahorro" data-action="ahorro-nuevo-aporte">
@@ -306,12 +305,19 @@ function _cabezaFondoTelefono({ colchon, metaMeses, enCero, completado, montoTot
   const hasta = fechaCobertura(colchon, hoy());
   const frase = enCero || !hasta
     ? 'Todavía no tienes días cubiertos. El primer aporte ya te compra tiempo.'
-    : `Si hoy dejaras de recibir ingresos, cubres tus gastos fijos hasta el <strong>${fechaLegible(hasta)}</strong>.`;
+    : `Si hoy dejaras de recibir ingresos, cubres tus gastos fijos hasta el <strong>${_esc(_diaYMes(hasta, hoy()))}</strong>.`;
+  // AHO.1g (ADR 212 D10): "Tienes" y "Te faltan" en dos tarjetas; cumplida,
+  // la segunda dice tu meta. En cero sigue la frase de la meta (DIS.16).
+  const par = (k1, v1, k2, v2) => `
+      <div class="fondo-movil__par">
+        <p class="fondo-movil__par-c"><span class="fondo-movil__par-k">${k1}</span><span class="fondo-movil__par-v">${v1}</span></p>
+        <p class="fondo-movil__par-c"><span class="fondo-movil__par-k">${k2}</span><span class="fondo-movil__par-v">${v2}</span></p>
+      </div>`;
   const dato = enCero
-    ? `Tu meta hoy son ${m(objetivo)}`
+    ? `<p class="fondo-movil__dato">Tu meta hoy son ${m(objetivo)}</p>`
     : completado
-      ? `Tienes ${m(montoTotal)} · cumpliste tu meta de ${m(objetivo)}`
-      : `Tienes ${m(montoTotal)} de ${m(objetivo)} · te faltan ${m(faltante)}`;
+      ? par('Tienes', m(montoTotal), 'Cumpliste tu meta de', m(objetivo))
+      : par('Tienes', m(montoTotal), 'Te faltan', m(faltante));
 
   return `
       <h2 class="fondo-movil__rotulo" id="fondo-movil-titulo">${enCero ? 'Tu meta es cubrir' : 'Tu fondo te cubre'}</h2>
@@ -321,7 +327,7 @@ function _cabezaFondoTelefono({ colchon, metaMeses, enCero, completado, montoTot
       </p>
       <span class="fondo-movil__tramos" aria-hidden="true">${tramos}</span>
       <p class="fondo-movil__frase">${frase}</p>
-      <p class="fondo-movil__dato">${dato}</p>`;
+      ${dato}`;
 }
 
 /**
@@ -371,14 +377,25 @@ function _compromisoTelefono(compromisoMensual, aportes, sugerencia, frecuencia,
     </section>`;
 }
 
-/** "Aportes" con cuántos van este año; cada fila abre su hoja (ADR 098 D4). */
+/**
+ * "Aportes" con cuántos van este año; cada fila abre su hoja (ADR 098 D4).
+ * AHO.1g (ADR 212 D10): las filas sin teja, con el día de la semana, y solo
+ * las tres últimas a la vista; las demás, tras "Ver los N aportes".
+ */
 function _aportesTelefono(aportes) {
   const ordenados = ordenarAportesPorFecha(aportes);
   const anio = hoy().slice(0, 4);
   const esteAnio = ordenados.filter(a => String(a.fecha ?? '').startsWith(anio)).length;
+  const fila = (a) => _renderAporteItem(a, { telefono: true });
+  const resto = ordenados.slice(3);
+  const mas = resto.length > 0 ? `
+      <details class="fondo-aportes__mas">
+        <summary class="fondo-aportes__ver">Ver los ${ordenados.length} aportes<svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+        <ul class="ahorro-habito__lista fondo-aportes__lista" role="list">${resto.map(fila).join('')}</ul>
+      </details>` : '';
   const lista = ordenados.length === 0
     ? `<p class="ahorro-habito__empty">Aún no has registrado aportes. Cada vez que apartes dinero para el fondo, regístralo aquí.</p>`
-    : `<ul class="ahorro-habito__lista fondo-aportes__lista" role="list">${ordenados.map(_renderAporteItem).join('')}</ul>`;
+    : `<div class="fondo-aportes__tarjeta"><ul class="ahorro-habito__lista fondo-aportes__lista" role="list">${ordenados.slice(0, 3).map(fila).join('')}</ul>${mas}</div>`;
   return `
     <section class="fondo-aportes" aria-labelledby="fondo-aportes-titulo">
       <div class="fondo-aportes__head">
@@ -712,20 +729,26 @@ function _renderMedidorCompromiso(compromisoMensual, aportes, frecuencia = 'Mens
  *
  * @param {{id:string, monto:number, fecha:string, nota?:string}} aporte
  */
-function _renderAporteItem(aporte) {
+const _DIA_SEMANA = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+
+function _renderAporteItem(aporte, { telefono = false } = {}) {
   const nota = aporte.nota ? _esc(aporte.nota) : 'Aporte al fondo';
   const fecha = fechaLegible(aporte.fecha);
+  // AHO.1g (ADR 212 D10): en el teléfono, sin teja y con el día ("Domingo 15 de nov").
+  const [y, mm, d] = String(aporte.fecha ?? '').split('-').map(Number);
+  const dia = telefono && y && mm && d ? `${_DIA_SEMANA[new Date(y, mm - 1, d).getDay()]} ${fecha}` : fecha;
+  const teja = telefono ? '' : `
+      <div class="list-item__icon" aria-hidden="true">${tejaCategoria('i-ahorro', 'ahorro')}</div>`;
   // ADR 133 D2: la nota arriba y la fecha debajo, como la fila de un gasto
   // (ADR 132 D4). En el teléfono la fila entera abre su hoja (ADR 098 D4),
   // que copia "Eliminar este aporte"; en escritorio el botón sigue a la vista.
   return `
-    <li class="list-item list-item--detalle" data-id="${_esc(aporte.id)}">
+    <li class="list-item list-item--detalle${telefono ? ' fondo-aporte' : ''}" data-id="${_esc(aporte.id)}">
       <button type="button" class="list-item__detalle" data-action="fila-detalle"
-              aria-label="Ver aporte del ${fecha}"></button>
-      <div class="list-item__icon" aria-hidden="true">${tejaCategoria('i-ahorro', 'ahorro')}</div>
+              aria-label="Ver aporte del ${fecha}"></button>${teja}
       <div class="list-item__body">
         <p class="list-item__title">${nota}</p>
-        <p class="list-item__subtitle">${fecha}</p>
+        <p class="list-item__subtitle">${dia}</p>
       </div>
       <div class="list-item__meta">
         <p class="list-item__amount">+${f(aporte.monto)}</p>

@@ -1799,7 +1799,7 @@ describe('renderListaApartados() en el teléfono (ADR 133 D4)', () => {
   it('arriba lo reservado y la pastilla de lo que vence en 30 días; sin comparador', () => {
     renderListaApartados();
     expect(document.querySelector('.reservas-resumen__total').textContent).toBe('$1.640.000');
-    expect(document.querySelector('.reservas-resumen__pastilla').textContent).toContain(`1 vence en ${DIAS_PROXIMO} días · te faltan $130.000`);
+    expect(document.querySelector('.reservas-resumen__pastilla').textContent).toContain(`1 vence en ${DIAS_PROXIMO} días · faltan $130.000`);
     expect(document.querySelector('.apartados-comparador')).toBeNull();
     expect(document.querySelector('.apartado-card')).toBeNull();
   });
@@ -1808,8 +1808,20 @@ describe('renderListaApartados() en el teléfono (ADR 133 D4)', () => {
     renderListaApartados();
     const titulos = [...document.querySelectorAll('.bolsa-grupo__titulo')].map(e => e.textContent);
     expect(titulos).toEqual(['Listas para usar', `Vencen en ${DIAS_PROXIMO} días`, 'Más adelante', 'Sin fecha']);
-    expect(document.querySelector('.bolsa-grupo__suma').textContent).toBe('faltan $130.000');
+    expect(document.querySelector('.bolsa-grupo__suma').textContent).toBe('Faltan $130.000');
     expect(document.querySelector('.bolsa-grupo__sub').textContent).toBe('Ponles fecha y Finko calcula cuánto separar');
+  });
+
+  it('AHO.1g (ADR 212 D10): la pista de la rayita va al pie, y al final "Nueva reserva"', () => {
+    renderListaApartados();
+    const lista = document.getElementById('lista-apartados');
+    const pista = lista.querySelector('.bolsa-pista--pie');
+    expect(pista.textContent).toBe('La rayita marca dónde deberías ir hoy.');
+    const grupos = [...lista.querySelectorAll('.bolsa-grupo')];
+    const hijos = [...lista.children];
+    expect(hijos.indexOf(pista)).toBeGreaterThan(hijos.indexOf(grupos.at(-1).closest('#lista-apartados > *')));
+    const nueva = lista.lastElementChild.querySelector('[data-action="nuevo-apartado"]');
+    expect(nueva.textContent).toBe('Nueva reserva');
   });
 
   it('cada fila abre su hoja; el círculo aporta o, si está lista, la marca como usada', () => {

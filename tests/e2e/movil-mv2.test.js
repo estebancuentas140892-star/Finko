@@ -1400,7 +1400,7 @@ test.describe('MV2.30 - Inversión en el teléfono (ADR 133 D6)', () => {
     await expect(page.locator('#sec-inversion.active')).toBeVisible({ timeout: 10_000 });
 
     await expect(page.locator('#panel-inversion .reservas-resumen__total')).toHaveText('$5.000.000');
-    await expect(page.locator('.inv-etapa__kicker')).toHaveText('Aprendiendo · 1 inversión');
+    await expect(page.locator('.inv-etapa__tag')).toHaveText('Aprendiendo');
     // GAS.4a (ADR 157 D2): el primario del encabezado se oculta y el central lo dispara.
     await expect(page.locator('#sec-inversion .section__header [data-action="inversion-nueva"]')).toBeAttached();
     await expect(page.locator('.nav-item--registrar')).toHaveAttribute('aria-label', 'Nueva inversión');

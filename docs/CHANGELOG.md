@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(ahorro): AHO.1g, Fondo, Reservas e Inversión del lienzo · 2026-12-03
+
+[ADR 212](DECISIONS/212-ahorro-del-lienzo.md) D10 y D11. Ficha: [`contexto/ahorro.md`](contexto/ahorro.md), [`contexto/apartados.md`](contexto/apartados.md) y [`contexto/inversion.md`](contexto/inversion.md). SW v900.
+
+- **Fondo**: "Tienes" y "Te faltan" en dos tarjetas; los aportes en una tarjeta, sin teja y con el día, tres a la vista y "Ver los N aportes".
+- **Reservas**: "faltan $X" en la pastilla, la pista de la rayita al pie y "Nueva reserva" al final.
+- **Inversión**: "Pusiste a crecer" con "+$X al vencer"; "Tu etapa" con lo que pusiste y lo que pone el tiempo en una barra; el aviso del fondo con cuánto lleva; las filas con la cifra a la derecha y "10,2% EA · vence el 3 de jun de 2027".
+- **Nada cortado** (D11): capturas a 320 px con la letra al 130 % y a 430 px. **Cierra AHO.1: el lienzo "Finko · Ahorro" queda aplicado entero.**
+- Pruebas: `ahorro.test.js`, `apartados.test.js`, `inversiones.test.js` y `movil-mv2` al día con el lienzo.
+
 ### feat(ahorro): AHO.1f, aportar al fondo en papel · 2026-12-03
 
 [ADR 212](DECISIONS/212-ahorro-del-lienzo.md) D9. Ficha: [`contexto/ahorro.md`](contexto/ahorro.md). SW v899.
