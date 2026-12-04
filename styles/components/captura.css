@@ -5176,3 +5176,46 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
   background: color-mix(in srgb, var(--fk-dom-metas) 12%, var(--fk-bg-elevated));
 }
 .meta-cuando__sin:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }
+
+/* ──────────────────────────────────────────────────────────────────
+   AHO.1e (ADR 212 D8): aportar a una meta en papel. Con la cifra, el antes
+   y el después: lo que llevarás, la barra con lo que ya tenías (lleno) y lo
+   que sumas (rayado) y, al final, lo que te faltará.
+   ────────────────────────────────────────────────────────────────── */
+.aporte-papel__dif { margin-top: 10px; }
+.aporte-papel__dif[hidden] { display: none; }
+.aporte-papel__k { margin: 0; font-size: 0.78125rem; color: var(--fk-factura-tinta-2); }
+.aporte-papel__v {
+  margin: 1px 0 0;
+  font-family: var(--fk-font-display);
+  font-size: 0.96875rem;
+  font-weight: var(--fk-font-bold);
+  font-variant-numeric: tabular-nums;
+  color: var(--fk-factura-tinta);
+  overflow-wrap: break-word;
+}
+.aporte-papel__barra {
+  display: flex;
+  height: 10px;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: rgba(23, 32, 29, 0.09); /* sin token: el riel del lienzo */
+}
+.aporte-papel__antes { width: var(--antes, 0%); background: var(--fk-papel-morado); }
+.aporte-papel__suma {
+  width: var(--suma, 0%);
+  background: repeating-linear-gradient(135deg, var(--fk-papel-morado) 0 3px, transparent 3px 6px);
+  box-shadow: inset 0 0 0 1.5px var(--fk-papel-morado);
+}
+.aporte-papel__lg { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin: 6px 0 0; font-size: 0.78125rem; color: var(--fk-factura-tinta-2); }
+.aporte-papel__lg b { color: var(--fk-factura-tinta); }
+.aporte-papel__falta { margin: 8px 0 0; font-size: 0.875rem; color: var(--fk-factura-tinta-2); }
+.aporte-papel__falta b { color: var(--fk-factura-tinta); }
+/* Lo que falta después se dice con el papel completo. */
+.aporte-papel:not([data-papel-actual="resumen"]) .aporte-papel__falta { display: none; }
+.aporte-papel .papel__quien { align-items: center; }
+/* La cifra se escribe en el papel, con el teclado de Finko (como el abono). */
+#form-abono-meta.form-papel .meta-aporta > :is(.label, .input) { display: none; }
+#form-abono-meta.form-papel .meta-aporta[data-pregunta-on] { display: flex; flex-direction: column; gap: 14px; }
+#form-abono-meta.form-papel .meta-aporta[data-pregunta-on]:has(.kp-oculto) > .input { display: block; }

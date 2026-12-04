@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(metas): AHO.1e, aportar a una meta en papel · 2026-12-03
+
+[ADR 212](DECISIONS/212-ahorro-del-lienzo.md) D8. Ficha: [`contexto/metas.md`](contexto/metas.md). SW v898.
+
+- **"Aportar a una meta" en su libreta**: el sello "APORTE", la meta con su silueta y "Llevas $2.010.000 de $2.500.000", y "Aportas" con el teclado de Finko y las fichas "Tu cuota" y "Lo que falta". Viene con tu cuota.
+- **El antes y el después**: "Después llevas $2.255.000 de $2.500.000 · 90%", la barra con lo que tenías y lo que sumas (rayado) y "Antes 80% / Después 90%"; con el papel completo, "Después te faltan $245.000" o "Con este aporte logras tu meta".
+- **"Sale de" al final**, con lo que le queda y "es donde la guardas, bolsillo Viaje"; se toca para cambiar la cuenta. El botón dice la cifra: "Aportar $245.000".
+- Pruebas: `metas.test.js` (el formulario en papel y `papelAporteMeta`) y el E2E nuevo `ahorro-aportar-meta`.
+
 ### feat(metas): AHO.1d, nueva meta en papel y teclado · 2026-12-03
 
 [ADR 212](DECISIONS/212-ahorro-del-lienzo.md) D7. Ficha: [`contexto/metas.md`](contexto/metas.md). SW v897.

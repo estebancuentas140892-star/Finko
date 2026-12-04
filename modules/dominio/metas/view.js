@@ -26,7 +26,7 @@ import {
   etiquetaPeriodoAhorro, frecuenciaPrincipalIngresos,
   ordenarMetasPorPlazo, resumenMetas,
 } from './logic.js';
-import { htmlFilaMeta, htmlSiguienteMeta, formaSilueta as _formaSilueta, iconoMeta as _iconoMeta, fechaLargaMeta } from './detalle.js';
+import { htmlFilaMeta, htmlSiguienteMeta, formaSilueta as _formaSilueta, iconoMeta as _iconoMeta, fechaLargaMeta, figuraMeta } from './detalle.js';
 import { montosOcultos } from '../../infra/privacidad.js';
 
 // ── LISTA DE METAS ───────────────────────────────────────────────
@@ -465,10 +465,15 @@ function _renderEmptyState() {
  * bolsas de ahorro (Apartados, Fondo). Los identificadores del DOM y las
  * `data-action` conservan su nombre: renombrarlos sería un refactor sin efecto
  * para el usuario.
+ * AHO.1e (ADR 212 D8): en el teléfono (`papel`), el aporte en papel y
+ * teclado (`_formAporteMetaPapel`).
+ *
  * @param {import('../../core/state.js').Meta} meta
+ * @param {{ papel?: boolean }} [opciones]
  * @returns {string}
  */
-export function renderFormAbonoMeta(meta) {
+export function renderFormAbonoMeta(meta, { papel = false } = {}) {
+  if (papel) return _formAporteMetaPapel(meta);
   const { porcentaje, faltante } = calcularProgreso(meta);
   const faltanteHtml = faltante > 0
     ? ` · Faltante: <strong>${f(faltante)}</strong>`
@@ -507,6 +512,87 @@ export function renderFormAbonoMeta(meta) {
         <button type="submit" class="btn btn-primary">Registrar aporte</button>
       </div>
     </form>`;
+}
+
+/**
+ * Aportar a una meta en papel y teclado (AHO.1e, ADR 212 D8). La libreta con
+ * el sello "APORTE", la meta con lo que llevas, "Aportas" y, con la cifra, el
+ * antes y el después (lo pinta `metas/index.js`). Abajo, "¿Cuánto aportas?"
+ * con el teclado de Finko y las fichas "Tu cuota" y "Lo que falta"; viene
+ * con tu cuota. La cuenta viene elegida (donde la guardas o la de más
+ * saldo): "Sale de", con lo que le queda, se ve al final y se toca para
+ * cambiarla. El botón dice la cifra: "Aportar $245.000".
+ *
+ * @param {import('../../core/state.js').Meta} meta
+ * @returns {string}
+ */
+function _formAporteMetaPapel(meta) {
+  const { faltante } = calcularProgreso(meta);
+  const cuentasActivas = (S.cuentas ?? []).filter(c => c.activa !== false);
+  const guardada = cuentaDeGuardado(meta.guardadoEn, cuentasActivas);
+  const ahorro = calcularAhorroPorPeriodo(meta, frecuenciaPrincipalIngresos(S.ingresos));
+  const cuota = ahorro?.montoPorPeriodo > 0 ? Math.min(ahorro.montoPorPeriodo, faltante) : 0;
+  const atajos = [
+    ...(cuota > 0 ? [{ t: 'Tu cuota', v: cuota }] : []),
+    ...(faltante > 0 && faltante !== cuota ? [{ t: 'Lo que falta', v: faltante }] : []),
+  ];
+  const cuentaHtml = renderSelectorCuenta(cuentasActivas, {
+    label: '¿De qué cuenta sale el aporte?',
+    selectedId: guardada?.id ?? null,
+    plegable: false,
+  });
+  return `
+    <form id="form-abono-meta" novalidate data-preguntas="Aportar a una meta" data-papel data-papel-color="morado"
+          data-papel-vacio="${_esc(meta.nombre)}">
+      <input type="hidden" name="metaId" value="${_esc(meta.id)}" />
+      ${_htmlPapelAporteMeta(meta, Boolean(cuentaHtml))}
+      <div class="form-group meta-aporta" data-pregunta="¿Cuánto aportas?" data-pregunta-id="monto" data-resumen=""
+           data-atajos="${_esc(JSON.stringify(atajos))}" data-falta="Escribe cuánto aportas. Por ejemplo: 100.000">
+        <label for="abono-meta-monto" class="label">Monto del aporte</label>
+        <input id="abono-meta-monto" name="monto" class="input" type="text" placeholder="0" value="${cuota > 0 ? miles(cuota) : ''}"
+               required aria-required="true" autocomplete="off" inputmode="numeric" data-miles />
+      </div>
+      ${cuentaHtml ? `<div data-pregunta="¿De qué cuenta sale?" data-pregunta-id="cuenta" data-resumen="" data-falta="Elige de qué cuenta sale el aporte.">
+      ${cuentaHtml}
+      </div>` : ''}
+      <div class="modal__footer modal__footer--principal">
+        <button type="button" class="btn btn-ghost" data-action="modal-close">Cancelar</button>
+        <button type="submit" class="btn btn-primary">${icon('check-circle')}<span data-aporte-remate>${cuota > 0 ? `Aportar ${_esc(f(cuota))}` : 'Aportar'}</span></button>
+      </div>
+    </form>`;
+}
+
+/**
+ * AHO.1e: la libreta del aporte (oculta: en el teléfono la arma
+ * `ui/preguntas.js`). La meta con su silueta y lo que llevas, "Aportas", el
+ * antes y el después y "Sale de" (con `data-papel-resumen`: al final).
+ * @param {import('../../core/state.js').Meta} meta
+ * @param {boolean} conCuenta
+ * @returns {string}
+ */
+function _htmlPapelAporteMeta(meta, conCuenta) {
+  const corte = (c) => `<div class="papel__corte papel__corte--${c}" aria-hidden="true"></div>`;
+  const m = (n) => (montosOcultos('metas') ? SALDO_MASCARA_CUENTA : f(n));
+  return `
+      <div class="papel libreta aporte-papel" data-papel-hoja hidden>
+        <div class="libreta__lomo" aria-hidden="true"></div>
+        <div class="papel__hoja">
+        ${htmlFacturaSello('Aporte')}
+        ${corte('puntos')}
+        <div class="papel__quien">
+          <span class="papel__teja-caja" aria-hidden="true" data-papel-tira-teja><span class="meta-papel__teja">${figuraMeta(meta, 0, 'aporte-papel')}</span></span>
+          <div class="papel__quien-txt">
+            <p class="papel__l papel__l--n papel__l--quieto"><span class="papel__v">${_esc(meta.nombre)}</span></p>
+            <p class="papel__l papel__l--s papel__l--quieto"><span class="papel__v">Llevas ${_esc(m(meta.montoActual ?? 0))} de ${_esc(m(meta.montoObjetivo ?? 0))}</span></p>
+          </div>
+        </div>
+        ${corte('guiones')}
+        <button type="button" class="papel__l papel__cifra" id="aporte-meta-papel-monto" data-preguntas-ir="monto" data-papel-de="monto" data-papel-falta="cuánto aportas" data-papel-cifra></button>
+        <div class="aporte-papel__dif" id="aporte-meta-papel-dif" hidden></div>${conCuenta ? `
+        ${corte('guiones')}
+        <button type="button" class="papel__l papel__fila" id="aporte-meta-papel-cuenta" data-preguntas-ir="cuenta" data-papel-de="cuenta" data-papel-falta="de qué cuenta sale" data-papel-resumen></button>` : ''}
+        </div>
+      </div>`;
 }
 
 /**

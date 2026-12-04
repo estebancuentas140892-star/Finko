@@ -546,3 +546,40 @@ export function papelNuevaMeta(d, hoyISO = hoy()) {
     plan,
   };
 }
+
+/**
+ * El papel de "Aportar a una meta" (AHO.1e, ADR 212 D8): "Aportas" con su
+ * lectura y, con una cifra, el antes y el después: "Después llevas $2.255.000
+ * de $2.500.000 · 90%", la barra con lo que ya tenías y lo que sumas, y lo
+ * que falta después (o que con este aporte la logras). Con el ojo cerrado,
+ * lo reunido no se dice (R20).
+ *
+ * @param {import('../../core/state.js').Meta} meta
+ * @param {number} monto
+ * @returns {{ cifra: string, dif: string }} HTML; `dif` '' sin cifra.
+ */
+export function papelAporteMeta(meta, monto) {
+  const m = (n) => (montosOcultos('metas') ? SALDO_MASCARA_CUENTA : f(n));
+  const objetivo = Math.max(0, Number(meta?.montoObjetivo) || 0);
+  const antes = Math.max(0, Number(meta?.montoActual) || 0);
+  const n = Math.max(0, Number(monto) || 0);
+  const cifra = htmlCifraPapel('Aportas', n, { caret: 'monto' });
+  if (!(n > 0)) return { cifra, dif: '' };
+  const despues = antes + n;
+  const pct = (v) => (objetivo > 0 ? Math.min(100, Math.round((v / objetivo) * 100)) : 0);
+  const pa = pct(antes);
+  const pd = pct(despues);
+  const falta = Math.max(0, objetivo - despues);
+  const cierre = falta > 0
+    ? `Después te faltan <b>${_esc(m(falta))}</b>.`
+    : despues > objetivo
+      ? `Con este aporte logras tu meta y te sobran <b>${_esc(m(despues - objetivo))}</b>.`
+      : 'Con este aporte logras tu meta.';
+  const dif = `
+          <p class="aporte-papel__k">Después llevas</p>
+          <p class="aporte-papel__v">${_esc(m(despues))} de ${_esc(m(objetivo))} · ${pd}%</p>
+          <div class="aporte-papel__barra" role="img" aria-label="De ${pa}% a ${pd}%" style="--antes:${pa}%;--suma:${pd - pa}%"><span class="aporte-papel__antes"></span><span class="aporte-papel__suma"></span></div>
+          <p class="aporte-papel__lg"><span>Antes <b>${pa}%</b></span><span>Después <b>${pd}%</b></span></p>
+          <p class="aporte-papel__falta">${cierre}</p>`;
+  return { cifra, dif };
+}

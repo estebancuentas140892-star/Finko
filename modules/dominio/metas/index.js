@@ -20,11 +20,12 @@ import { mostrarToast } from '../../ui/toast.js';
 import { f, hoy } from '../../infra/utils.js';
 import { resolverPagoConPreferida, mensajeSinSaldo } from '../../infra/cuenta-helper.js';
 import { wireIconoPicker, resetIconoPicker } from '../../infra/icon-picker.js';
-import { validarGuardadoEn } from '../../infra/guardado-en.js';
+import { validarGuardadoEn, cuentaDeGuardado } from '../../infra/guardado-en.js';
 import { validarMeta, normalizarMeta, validarAbono, calcularProgreso, consecuenciaDeAporte, generarPlanAportes } from './logic.js';
 import { renderListaMetas, renderFormMeta, renderFormAbonoMeta, metasEnTelefono } from './view.js';
 import { renderBannerProposito } from '../../ui/proposito.js';
-import { htmlDetalleMeta, papelNuevaMeta, fechaLargaMeta } from './detalle.js';
+import { htmlDetalleMeta, papelNuevaMeta, fechaLargaMeta, papelAporteMeta } from './detalle.js';
+import { saleDePapel, htmlFilaPapel } from '../../ui/papel.js';
 import { montarCalendario } from '../../ui/calendario-finko.js';
 import { abrirEnPaso } from '../../ui/preguntas.js';
 import { desdeMiles } from '../../infra/miles.js';
@@ -174,20 +175,69 @@ function _abrirAbonoMeta(el) {
   const overlay = document.getElementById('modal-abono-meta');
   if (!overlay) return;
 
+  // AHO.1e (ADR 212 D8): en el teléfono la hoja dice la operación y el
+  // papel, la meta; el escritorio la nombra en el título.
+  const papel = metasEnTelefono();
   const titulo = overlay.querySelector('.modal__title');
-  if (titulo) titulo.textContent = `Aportar a ${meta.nombre}`;
+  if (titulo) titulo.textContent = papel ? 'Aportar a una meta' : `Aportar a ${meta.nombre}`;
 
   const body = overlay.querySelector('.modal__body');
   if (body) {
-    body.innerHTML = renderFormAbonoMeta(meta);
-    body.querySelector('#form-abono-meta')?.addEventListener('submit', (e) => {
+    body.innerHTML = renderFormAbonoMeta(meta, { papel });
+    const form = body.querySelector('#form-abono-meta');
+    form?.addEventListener('submit', (e) => {
       e.preventDefault();
       _guardarAbonoMeta();
     });
-    body.querySelector('#abono-meta-monto')?.focus();
+    if (form && papel) {
+      const pintar = () => _pintarPapelAporteMeta(form, meta);
+      form.addEventListener('input', pintar);
+      form.addEventListener('change', pintar);
+      pintar();
+    } else {
+      body.querySelector('#abono-meta-monto')?.focus();
+    }
   }
 
   abrirModal(overlay);
+}
+
+/**
+ * AHO.1e (ADR 212 D8): pinta la libreta del aporte: "Aportas", el antes y el
+ * después, "Sale de" con lo que le queda (y si es donde la guardas) y la
+ * cifra en el botón. Sin papel no hace nada.
+ * @param {HTMLFormElement} form
+ * @param {import('../../core/state.js').Meta} meta
+ */
+function _pintarPapelAporteMeta(form, meta) {
+  if (!form.querySelector('[data-papel-hoja]')) return;
+  const poner = (sel, html, nombre) => {
+    const el = form.querySelector(sel);
+    if (!el) return;
+    if (el.innerHTML !== html) el.innerHTML = html;
+    if (nombre) el.setAttribute('aria-label', nombre);
+  };
+  const monto = desdeMiles(form.querySelector('[name="monto"]')?.value ?? '') ?? 0;
+  const papel = papelAporteMeta(meta, monto);
+  poner('#aporte-meta-papel-monto', papel.cifra, monto > 0 ? `Aportas ${f(monto)}. Cambiar` : 'Aportas: sin responder');
+  const dif = form.querySelector('#aporte-meta-papel-dif');
+  if (dif) {
+    dif.hidden = !papel.dif;
+    if (dif.innerHTML !== papel.dif) dif.innerHTML = papel.dif;
+  }
+  const cuentaId = form.querySelector('[name="cuentaId"]:checked')?.value ?? '';
+  const cuenta = (S.cuentas ?? []).find(c => c.id === cuentaId);
+  if (cuenta) {
+    const sale = saleDePapel(cuenta, monto);
+    const guardada = cuentaDeGuardado(meta.guardadoEn, S.cuentas)?.id === cuenta.id;
+    const bolsillo = meta.guardadoEn?.bolsillo ? `, bolsillo ${meta.guardadoEn.bolsillo}` : '';
+    const sub = `${sale.sub}${guardada ? ` · es donde la guardas${bolsillo}` : ''}`;
+    poner('#aporte-meta-papel-cuenta', htmlFilaPapel({ icono: 'i-cuentas', rotulo: 'Sale de', valor: cuenta.nombre, sub, alerta: !sale.alcanza, chev: true }),
+      `Sale de ${cuenta.nombre}. ${sub}. Cambiar`);
+    form.querySelector('#aporte-meta-papel-cuenta')?.classList.toggle('papel__fila--alerta', !sale.alcanza);
+  }
+  const remate = form.querySelector('[data-aporte-remate]');
+  if (remate) remate.textContent = monto > 0 ? `Aportar ${f(monto)}` : 'Aportar';
 }
 
 /**

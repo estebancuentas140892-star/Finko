@@ -15,7 +15,7 @@ import {
   generarPlanAportes,
 } from '../../modules/dominio/metas/logic.js';
 import { renderFormAbonoMeta, renderFormMeta, renderListaMetas } from '../../modules/dominio/metas/view.js';
-import { planMeta, htmlDetalleMeta, cuandoMeta, htmlSiguienteMeta, libretaMeta, papelNuevaMeta, fechaLargaMeta } from '../../modules/dominio/metas/detalle.js';
+import { planMeta, htmlDetalleMeta, cuandoMeta, htmlSiguienteMeta, libretaMeta, papelNuevaMeta, fechaLargaMeta, papelAporteMeta } from '../../modules/dominio/metas/detalle.js';
 import { CATEGORIAS_META_USUARIO } from '../../modules/core/constants.js';
 import { SILUETAS } from '../../modules/infra/svg.js';
 import { S } from '../../modules/core/state.js';
@@ -1908,5 +1908,126 @@ describe('papelNuevaMeta() (AHO.1d)', () => {
     expect([...d.querySelectorAll('.papel__filas [data-paso]')].map(b => b.dataset.paso)).toEqual(['objetivo', 'fecha', 'Dónde lo guardas', 'categoria']);
     const falta = div(htmlDetalleMeta(metaBase({ categoria: undefined, fechaLimite: null })));
     expect([...falta.querySelectorAll('.papel__agregar [data-paso]')].map(b => b.dataset.paso)).toEqual(['fecha', 'Dónde lo guardas', 'categoria']);
+  });
+});
+
+describe('renderFormAbonoMeta({ papel }): aportar a una meta en papel (AHO.1e, ADR 212 D8)', () => {
+  const CUENTAS = [
+    { id: 'c1', nombre: 'Bancolombia', saldo: 3_000_000, activa: true },
+    { id: 'c2', nombre: 'Nequi', saldo: 342_500, activa: true },
+  ];
+  const conPlazo = (o = {}) => metaBase({
+    nombre: 'Viaje a Cartagena', montoObjetivo: 2_500_000, montoActual: 2_010_000,
+    fechaLimite: '2027-06-30', categoria: 'Viajes', guardadoEn: { cuentaId: 'c2', bolsillo: 'Viaje' }, ...o,
+  });
+  const form = (meta) => {
+    const d = document.createElement('div');
+    d.innerHTML = renderFormAbonoMeta(meta, { papel: true });
+    return d.querySelector('#form-abono-meta');
+  };
+  beforeEach(() => {
+    S.config = {};
+    S.cuentas = CUENTAS;
+    S.ingresos = [{ id: 'i1', descripcion: 'Salario', monto: 4_000_000, frecuencia: 'Quincenal', activo: true }];
+  });
+  afterEach(() => { S.cuentas = []; S.ingresos = []; S.config = {}; });
+
+  it('es "Aportar a una meta" en papel morado, con la libreta sellada "Aporte"', () => {
+    const f = form(conPlazo());
+    expect(f.dataset.preguntas).toBe('Aportar a una meta');
+    expect(f.hasAttribute('data-papel')).toBe(true);
+    expect(f.dataset.papelColor).toBe('morado');
+    const hoja = f.querySelector('[data-papel-hoja]');
+    expect(hoja.classList.contains('libreta')).toBe(true);
+    expect(hoja.textContent).toContain('Aporte');
+    expect(hoja.querySelector('.papel__quien').textContent.replace(/\s+/g, ' ').trim()).toBe('Viaje a Cartagena Llevas $2.010.000 de $2.500.000');
+    expect(hoja.querySelector('[data-papel-tira-teja] .meta-papel__teja svg')).not.toBeNull();
+  });
+
+  it('viene con tu cuota; las fichas son "Tu cuota" y "Lo que falta"; el botón dice la cifra', () => {
+    const meta = conPlazo();
+    const cuota = Math.min(calcularAhorroPorPeriodo(meta, frecuenciaPrincipalIngresos(S.ingresos)).montoPorPeriodo, 490_000);
+    const f = form(meta);
+    const monto = f.querySelector('[data-pregunta-id="monto"]');
+    expect(monto.dataset.pregunta).toBe('¿Cuánto aportas?');
+    const atajos = JSON.parse(monto.dataset.atajos);
+    expect(atajos[0]).toEqual({ t: 'Tu cuota', v: cuota });
+    expect(atajos.at(-1)).toEqual({ t: 'Lo que falta', v: 490_000 });
+    expect(f.querySelector('#abono-meta-monto').value).toBe(cuota.toLocaleString('es-CO').replace(/,/g, '.'));
+    expect(f.querySelector('[data-aporte-remate]').textContent).toBe(`Aportar $${cuota.toLocaleString('es-CO').replace(/,/g, '.')}`);
+  });
+
+  it('sin plazo no hay cuota: solo "Lo que falta" y el campo vacío', () => {
+    const f = form(conPlazo({ fechaLimite: null }));
+    expect(JSON.parse(f.querySelector('[data-pregunta-id="monto"]').dataset.atajos)).toEqual([{ t: 'Lo que falta', v: 490_000 }]);
+    expect(f.querySelector('#abono-meta-monto').value).toBe('');
+    expect(f.querySelector('[data-aporte-remate]').textContent).toBe('Aportar');
+  });
+
+  it('la cuenta viene elegida (donde la guardas) y "Sale de" va al final del papel', () => {
+    const f = form(conPlazo());
+    expect(f.querySelector('input[name="cuentaId"][value="c2"]').checked).toBe(true);
+    expect(f.querySelector('[data-pregunta-id="cuenta"]').dataset.pregunta).toBe('¿De qué cuenta sale?');
+    expect(f.querySelector('#aporte-meta-papel-cuenta').hasAttribute('data-papel-resumen')).toBe(true);
+  });
+
+  it('sin cuentas no pregunta de dónde sale', () => {
+    S.cuentas = [];
+    const f = form(conPlazo());
+    expect(f.querySelector('[data-pregunta-id="cuenta"]')).toBeNull();
+    expect(f.querySelector('#aporte-meta-papel-cuenta')).toBeNull();
+  });
+
+  it('con el ojo cerrado, lo que llevas no se dice', () => {
+    S.config = { ocultarSaldo: true };
+    expect(form(conPlazo()).querySelector('.papel__quien').textContent).not.toContain('2.010.000');
+  });
+
+  it('el escritorio no cambia: "Registrar aporte"', () => {
+    const d = document.createElement('div');
+    d.innerHTML = renderFormAbonoMeta(conPlazo());
+    expect(d.querySelector('[data-papel-hoja]')).toBeNull();
+    expect(d.querySelector('button[type="submit"]').textContent).toBe('Registrar aporte');
+  });
+});
+
+describe('papelAporteMeta() (AHO.1e)', () => {
+  const meta = metaBase({ nombre: 'Viaje a Cartagena', montoObjetivo: 2_500_000, montoActual: 2_010_000 });
+  const div = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
+  beforeEach(() => { S.config = {}; });
+
+  it('sin cifra: "Aportas" sobre la línea y sin antes y después', () => {
+    const p = papelAporteMeta(meta, 0);
+    expect(div(p.cifra).querySelector('.papel__k-cifra').textContent).toBe('Aportas');
+    expect(div(p.cifra).querySelector('.papel__monto--vacio')).not.toBeNull();
+    expect(p.dif).toBe('');
+  });
+
+  it('con cifra: su lectura, "Después llevas" con el porcentaje, la barra y lo que falta', () => {
+    const p = papelAporteMeta(meta, 245_000);
+    expect(div(p.cifra).querySelector('.papel__monto').textContent).toBe('$245.000');
+    expect(div(p.cifra).querySelector('.papel__lee').textContent).toBe('doscientos cuarenta y cinco mil pesos');
+    const d = div(p.dif);
+    expect(d.querySelector('.aporte-papel__k').textContent).toBe('Después llevas');
+    expect(d.querySelector('.aporte-papel__v').textContent).toBe('$2.255.000 de $2.500.000 · 90%');
+    const barra = d.querySelector('.aporte-papel__barra');
+    expect(barra.getAttribute('style')).toBe('--antes:80%;--suma:10%');
+    expect(barra.getAttribute('aria-label')).toBe('De 80% a 90%');
+    expect(d.querySelector('.aporte-papel__lg').textContent).toBe('Antes 80%Después 90%');
+    expect(d.querySelector('.aporte-papel__falta').textContent).toBe('Después te faltan $245.000.');
+  });
+
+  it('con lo que falta, la logras; con más, te sobra', () => {
+    expect(div(papelAporteMeta(meta, 490_000).dif).querySelector('.aporte-papel__falta').textContent).toBe('Con este aporte logras tu meta.');
+    const sobra = div(papelAporteMeta(meta, 600_000).dif);
+    expect(sobra.querySelector('.aporte-papel__falta').textContent).toBe('Con este aporte logras tu meta y te sobran $110.000.');
+    expect(sobra.querySelector('.aporte-papel__v').textContent).toContain('· 100%');
+  });
+
+  it('con el ojo cerrado, lo reunido no se dice (R20)', () => {
+    S.config = { ocultarSaldo: true };
+    const d = div(papelAporteMeta(meta, 245_000).dif);
+    expect(d.textContent).not.toContain('2.255.000');
+    expect(d.textContent).not.toContain('2.500.000');
   });
 });
