@@ -4,11 +4,12 @@
  * El (?) del encabezado abre "¿Para qué sirve?" con el texto del lugar a la
  * vista; sus filas llevan al lugar correcto y cierran la hoja. La hoja pasa
  * axe y la zona de toque de 44 px en los dos temas (misma vara que
- * a11y-gastos.test.js). En escritorio el (?) no existe.
+ * a11y-gastos.test.js). En escritorio el (?) no existe. Los vacíos de Ahorro
+ * (ORI.1b) son Tino, una frase y la acción, sin desplazar con la letra al 115 %.
  */
 
 import { test, expect } from '@playwright/test';
-import { sembrar, estadoBase } from './helpers/estado.js';
+import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
 
 const CREADO = '2026-01-01T00:00:00.000Z';
 const hoy = new Date();
@@ -138,5 +139,123 @@ test.describe('escritorio no cambia (ORI.1a)', () => {
     await page.goto('/#tesoreria');
     await expect(page.locator('#sec-tesoreria.active')).toBeVisible({ timeout: 10_000 });
     await expect(page.locator('.boton-ayuda:visible')).toHaveCount(0);
+  });
+});
+
+// ── ORI.1b: los vacíos de Ahorro ──────────────────────────────────
+
+const SIN_FONDO = { fondoEmergencia: { activo: false, metaMeses: 3, montoActual: 0 }, aportes: [], compromisoMensual: 0 };
+const conLetra = (page, tam) => page.addInitScript((t) => {
+  document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = t; });
+}, tam);
+
+for (const tema of ['dark', 'light']) {
+  test.describe(`los vacíos de Ahorro, tema ${tema === 'dark' ? 'oscuro' : 'claro'} (ORI.1b, ADR 215 D1)`, () => {
+    test.use({ viewport: { width: 393, height: 873 }, colorScheme: tema });
+    test.beforeEach(async ({ page }) => {
+      if (tema === 'light') await page.addInitScript(() => localStorage.setItem('fk_theme', 'light'));
+    });
+
+    test('el Fondo vacío: sin banner, los niveles en barra, la nota y el puente a Fijos; pasa axe y 44 px', async ({ page }) => {
+      await sembrar(page, estadoBase({ cuentas: [NEQUI], ahorro: SIN_FONDO }));
+      await page.goto('/#fondo');
+      await expect(page.locator('#sec-fondo.active')).toBeVisible({ timeout: 10_000 });
+      await despejar(page);
+      const v = page.locator('#sec-fondo .vacio-corto');
+      await expect(v.locator('.vacio-corto__titulo')).toHaveText('Tu colchón para imprevistos');
+      await expect(v).toHaveAttribute('data-visita', 'primera');
+      await expect(page.locator('#sec-fondo .banner-proposito')).toBeHidden();
+      await expect(v.locator('.vacio-fondo__niveles li')).toHaveText(['Un mes', 'Tres meses', 'Seis meses']);
+      await expect(v.locator('.vacio-corto__primaria')).toHaveText('Empezar mi fondo');
+      await expect(v.locator('.fondo-movil__nota')).toContainText('no descuenta saldo');
+      await expect(v.locator('a.puente')).toHaveAttribute('href', '#fijos');
+      await expect(v.locator('a.puente')).toContainText('Anótalos en Gastos › Fijos');
+      await expect(page.locator('#sec-fondo')).not.toContainText('Por pagar');
+      await page.waitForTimeout(250);
+      const malos = [...(await violaciones(page)), ...(await page.evaluate(zonasChicas))];
+      expect(malos, malos.join('\n')).toEqual([]);
+    });
+  });
+}
+
+test.describe('los vacíos de Ahorro en el teléfono (ORI.1b, ADR 215 D1, D4 y D6)', () => {
+  test.use({ viewport: { width: 393, height: 873 } });
+
+  test('Reservas la primera vez: la línea y "Ver para qué sirve"; queda anotada y al volver es más corta', async ({ page }) => {
+    await sembrar(page, UNA_CUENTA);
+    await page.goto('/#apartados');
+    await expect(page.locator('#sec-apartados.active')).toBeVisible({ timeout: 10_000 });
+    await despejar(page);
+    const v = page.locator('#sec-apartados .vacio-corto');
+    await expect(v).toHaveAttribute('data-visita', 'primera');
+    await expect(v.locator('.vacio-corto__titulo')).toHaveText('Separa hoy lo que pagarás después');
+    await expect(v.locator('.vacio-corto__linea')).toBeVisible();
+    await expect(v.locator('a.puente')).toHaveAttribute('href', '#presupuesto');
+    await expect(page.locator('#sec-apartados .banner-proposito')).toBeHidden();
+    await expect.poll(async () => (await leerEstado(page)).config?.seccionesVistas ?? []).toContain('apartados');
+
+    await v.locator('.ver-para-que').click();
+    await expect(page.locator('#modal-para-que[data-open] #para-que-titulo')).toHaveText('¿Para qué sirve Reservas?');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#modal-para-que[data-open]')).toHaveCount(0);
+
+    await page.evaluate(() => { location.hash = '#metas'; });
+    await expect(page.locator('#sec-metas .vacio-corto')).toHaveAttribute('data-visita', 'primera');
+    await page.evaluate(() => { location.hash = '#apartados'; });
+    await expect(v).toHaveAttribute('data-visita', 'vuelta');
+    await expect(v.locator('.vacio-corto__linea')).toHaveCount(0);
+    await expect(v.locator('.ver-para-que')).toHaveCount(0);
+  });
+
+  test('Metas: el puente a Reservas reemplaza el aviso de 13 px', async ({ page }) => {
+    await sembrar(page, UNA_CUENTA);
+    await page.goto('/#metas');
+    await expect(page.locator('#sec-metas.active')).toBeVisible({ timeout: 10_000 });
+    const v = page.locator('#sec-metas .vacio-corto');
+    await expect(v.locator('.vacio-corto__titulo')).toHaveText('Ponle fecha a lo que quieres lograr');
+    await expect(v.locator('.vacio-corto__primaria')).toHaveAttribute('data-action', 'nueva-meta');
+    await expect(v.locator('a.puente')).toHaveAttribute('href', '#apartados');
+    await expect(page.locator('#sec-metas .metas-fondo')).toHaveCount(0);
+  });
+
+  test('Inversión sin fondo: la razón es la línea, "Ir a mi fondo" primero y registrar a la mano', async ({ page }) => {
+    await sembrar(page, estadoBase({ cuentas: [NEQUI], ahorro: SIN_FONDO }));
+    await page.goto('/#inversion');
+    await expect(page.locator('#sec-inversion.active')).toBeVisible({ timeout: 10_000 });
+    const v = page.locator('#sec-inversion .vacio-corto');
+    await expect(v.locator('.vacio-corto__linea')).toHaveText('Antes de invertir, conviene tener tu fondo de emergencia completo.');
+    await expect(v.locator('.vacio-corto__primaria')).toHaveAttribute('href', '#fondo');
+    await expect(v.locator('.vacio-corto__secundaria')).toHaveAttribute('data-action', 'inversion-nueva');
+    await expect(v.locator('.vacio-corto__secundaria')).toBeVisible();
+  });
+
+  for (const [ancho, alto] of [[393, 873], [360, 740]]) {
+    test(`a ${ancho} con la letra al 115 %: la acción de cada vacío se ve sin desplazar (D6)`, async ({ page }) => {
+      await page.setViewportSize({ width: ancho, height: alto });
+      await conLetra(page, '18.4px');
+      await sembrar(page, estadoBase({ cuentas: [NEQUI], ahorro: SIN_FONDO }));
+      for (const lugar of ['fondo', 'apartados', 'metas', 'inversion']) {
+        await page.goto(`/#${lugar}`);
+        const accion = page.locator(`#sec-${lugar} .vacio-corto__primaria`);
+        await expect(accion).toBeVisible({ timeout: 10_000 });
+        await despejar(page);
+        const [a, barra, tino] = await Promise.all([accion.boundingBox(), page.locator('#sidebar').boundingBox(), page.locator(`#sec-${lugar} .vacio-corto__tino`).boundingBox()]);
+        expect(a.y + a.height, lugar).toBeLessThanOrEqual(barra.y);
+        // Tino cede antes que la letra: ya no va a 104.
+        expect(tino.width, lugar).toBeLessThanOrEqual(64);
+      }
+    });
+  }
+});
+
+test.describe('escritorio no cambia en Ahorro (ORI.1b)', () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+
+  test('Reservas vacía sigue con el banner y su vacío de siempre', async ({ page }) => {
+    await sembrar(page, UNA_CUENTA);
+    await page.goto('/#apartados');
+    await expect(page.locator('#sec-apartados.active')).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('#sec-apartados .banner-proposito')).toBeVisible();
+    await expect(page.locator('#sec-apartados .vacio-corto')).toHaveCount(0);
   });
 });

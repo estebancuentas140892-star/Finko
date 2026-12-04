@@ -11314,31 +11314,6 @@ body:not(.light-theme) .cov__fill {
   }
   .metas-nueva__btn .icon { --fk-icon-size: 20px; }
 
-  /* Metas vacía: Tino en su sol, la pregunta y el primer paso. */
-  #sec-metas:has(.metas-vacio) #proposito-metas { display: none; } /* el vacío ya dice para qué sirve */
-  .metas-vacio { display: flex; flex-direction: column; gap: 22px; }
-  .metas-vacio__tarjeta {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-    padding: 22px 20px;
-    border: 1px solid var(--fk-border-subtle);
-    border-radius: 22px;
-    background: var(--fk-bg-surface);
-    text-align: center;
-  }
-  .metas-vacio__titulo {
-    margin: 0;
-    font-family: var(--fk-font-display);
-    font-size: 1.375rem;
-    font-weight: var(--fk-font-extrabold);
-    line-height: 1.2;
-    color: var(--fk-text-primary);
-  }
-  .metas-vacio__texto { max-width: 300px; margin: 0; font-size: 0.9375rem; color: var(--fk-text-secondary); }
-  .metas-vacio__crear { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; }
-  .metas-vacio__crear .icon { --fk-icon-size: 20px; }
 }
 
 
@@ -11536,4 +11511,107 @@ body:not(.light-theme) .cov__fill {
     cursor: pointer;
   }
   .ver-para-que .icon { --fk-icon-size: 18px; }
+  /* D1 (ORI.1b): el vacío corto. Con él en la sección, el banner del ADR 016
+     no se pinta: su texto está en la hoja "¿Para qué sirve?". */
+  .section:has(.vacio-corto) [id^="proposito-"] { display: none; }
+  .vacio-corto {
+    container: vacio / inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: var(--fk-space-3);
+  }
+  .vacio-corto__tarjeta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--fk-space-3);
+    padding: var(--fk-space-4);
+    border: 1px solid var(--fk-border-subtle);
+    border-radius: var(--fk-radius-xl);
+    background: var(--fk-bg-surface);
+  }
+  .vacio-corto__cab {
+    display: flex;
+    align-items: center;
+    gap: var(--fk-space-3);
+  }
+  .vacio-corto__textos {
+    display: grid;
+    gap: var(--fk-space-1);
+    min-width: 0;
+  }
+  .vacio-corto__titulo {
+    margin: 0;
+    font-family: var(--fk-font-display);
+    font-size: var(--fk-text-lg);
+    font-weight: var(--fk-font-extrabold);
+    line-height: 1.2;
+    color: var(--fk-text-primary);
+    text-wrap: balance;
+  }
+  .vacio-corto__linea {
+    margin: 0;
+    font-size: var(--fk-text-sm);
+    color: var(--fk-text-secondary);
+  }
+  .vacio-corto__acciones {
+    display: grid;
+    gap: var(--fk-space-2);
+  }
+  .vacio-corto__acciones > :is(.btn, .btn-dominio) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--fk-space-2);
+    width: 100%;
+    min-height: 48px;
+  }
+  .vacio-corto__acciones .icon { --fk-icon-size: 20px; }
+  .vacio-corto .ver-para-que { align-self: center; }
+  .vacio-corto .fondo-movil__nota { margin: 0; }
+
+  /* D6: Tino al lado del título, en tres tamaños según cuánto texto cabe a
+     lo ancho (la consulta va en em: la letra grande cuenta como ancho
+     menos). Primera visita 104, 64, 48 y sale; al volver 56, 48 y sale. La
+     letra no se reduce. */
+  .vacio-corto .vacio-corto__tino { width: 104px; }
+  .vacio-corto[data-visita="vuelta"] .vacio-corto__tino { width: 56px; }
+  @container vacio (max-width: 20em) {
+    .vacio-corto .vacio-corto__tino { width: 64px; }
+    .vacio-corto[data-visita="vuelta"] .vacio-corto__tino { width: 48px; }
+  }
+  @container vacio (max-width: 18em) {
+    .vacio-corto .vacio-corto__tino { width: 48px; }
+    .vacio-corto[data-visita="vuelta"] .vacio-corto__tino { display: none; }
+  }
+  /* A 320 con la letra al 130 % Tino sale: no cabe sin empujar la acción. */
+  @container vacio (max-width: 15em) {
+    .vacio-corto .vacio-corto__tino { display: none; }
+  }
+
+  /* El Fondo vacío: los tres niveles en una barra de tres tramos, apagada. */
+  .vacio-fondo__niveles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--fk-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--fk-text-xs);
+    color: var(--fk-text-secondary);
+  }
+  .vacio-fondo__niveles > li::before {
+    content: "";
+    display: block;
+    height: 6px;
+    margin-block-end: var(--fk-space-1);
+    border-radius: var(--fk-radius-full);
+    background: var(--fk-border-subtle);
+  }
+  .vacio-fondo__niveles > li:nth-child(2) { text-align: center; }
+  .vacio-fondo__niveles > li:nth-child(3) { text-align: end; }
+  .vacio-fondo__pista {
+    margin: 0;
+    font-size: var(--fk-text-sm);
+    color: var(--fk-text-secondary);
+  }
 }

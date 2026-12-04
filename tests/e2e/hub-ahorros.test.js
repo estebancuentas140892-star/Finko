@@ -230,12 +230,12 @@ test.describe('Ahorro en el teléfono (AH.7a, ADR 212)', () => {
     await page.goto('/#metas');
     await page.waitForSelector('#sec-metas.active', { timeout: 10_000 });
 
-    // AHO.1b (ADR 212 D4): el aviso de Reservas va bajo la tarjeta de Tino.
-    const tip = page.locator('#sec-metas .metas-vacio .metas-fondo');
+    // ORI.1b (ADR 215 D3): el aviso de Reservas es un puente bajo la acción.
+    const tip = page.locator('#sec-metas .vacio-corto a.puente');
     await expect(tip).not.toContainText('pestaña');
-    await expect(tip.locator('a')).toHaveAttribute('href', '#apartados');
+    await expect(tip).toHaveAttribute('href', '#apartados');
 
-    await tip.locator('a').click();
+    await tip.click();
     await expect(page.locator('#sec-apartados.active')).toBeVisible();
   });
 

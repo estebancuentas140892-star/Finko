@@ -55,6 +55,27 @@
 
 **Riesgos**: `esPrimeraVisita()` anota y guarda solo si el lugar está a la vista, y sigue diciendo "primera" mientras no te vayas (un repintado no cambia la pantalla). El `hashchange` de `initOrientacion()` es el que la suelta.
 
-**Cambios pendientes**: ningún vacío llama todavía a `esPrimeraVisita()` (ORI.1b).
-
 **Cambios realizados**: 2026-12-04 ORI.1a: las piezas (detalle en CHANGELOG).
+
+---
+
+## El vacío corto
+
+- **Objetivo**          : que el vacío de cada lugar sea Tino, una frase de propósito y la acción, sin desplazar con la letra al 115 % (D1, D6).
+- **Estado actual**     : en evolución. Fondo, Reservas, Metas e Inversión desde ORI.1b; siguen Mis cuentas, Me deben y las pantallas de consulta.
+- **Verificado contra** : ORI.1b (2026-12-04), capturas a 393, 360 y 320 px con la letra al 100, 115 y 130 %.
+
+**Dónde vive**
+
+| Pieza | Archivo | Ancla |
+|---|---|---|
+| El vacío | `modules/ui/orientacion.js` | `htmlVacioCorto()`, `_botonVacio()` |
+| Fondo | `modules/dominio/ahorro/view.js` | `_vacioTelefono()` (los niveles en `.vacio-fondo__niveles`) |
+| Reservas | `modules/dominio/apartados/view.js` | `_vacioTelefono()` |
+| Metas | `modules/dominio/metas/view.js` | `_vacioTelefono()` |
+| Inversión | `modules/dominio/inversiones/view.js` | `_vacioTelefono()` |
+| Estilos | `styles/identidad.css` | `.vacio-corto*`, contenedor `vacio` |
+
+**Riesgos**: cada vista elige el vacío corto con `matchMedia` al pintar y se repinta al cruzar 1024px; llamar `htmlVacioCorto()` en escritorio anotaría la visita. Con `.vacio-corto` en la sección, `[id^="proposito-"]` se esconde bajo 1024px: una sección migrada no necesita tocar `renderBannerProposito`. Los tamaños de Tino van por consulta de contenedor en em (`vacio`): la letra grande cuenta como ancho menos.
+
+**Cambios realizados**: 2026-12-04 ORI.1b: los cuatro vacíos de Ahorro (detalle en CHANGELOG).

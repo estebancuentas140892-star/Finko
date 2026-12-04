@@ -1629,15 +1629,15 @@ describe('renderListaMetas() en el teléfono (ADR 133 D5)', () => {
     expect(lista.querySelector('.bolsa-pista')).toBeNull();
   });
 
-  it('sin ninguna meta: Tino, la pregunta, el primer paso y el aviso de Reservas (AHO.1b, D4)', () => {
+  it('sin ninguna meta: el vacío corto con Tino, el propósito, el primer paso y el puente a Reservas (ORI.1b, ADR 215 D1)', () => {
     S.metas = [];
     renderListaMetas();
     const lista = document.getElementById('lista-metas');
-    expect(lista.querySelector('.tino-sol')).not.toBeNull();
-    expect(lista.querySelector('.metas-vacio__titulo').textContent).toBe('¿Para qué quieres ahorrar?');
-    expect(lista.querySelector('.metas-vacio__crear').dataset.action).toBe('nueva-meta');
-    expect(lista.querySelector('.metas-vacio__crear').textContent).toBe('Crear mi primera meta');
-    expect(lista.querySelector('.metas-fondo a').getAttribute('href')).toBe('#apartados');
+    expect(lista.querySelector('.vacio-corto .tino-sol')).not.toBeNull();
+    expect(lista.querySelector('.vacio-corto__titulo').textContent).toBe('Ponle fecha a lo que quieres lograr');
+    expect(lista.querySelector('.vacio-corto__primaria').dataset.action).toBe('nueva-meta');
+    expect(lista.querySelector('.vacio-corto__primaria').textContent).toBe('Crear mi primera meta');
+    expect(lista.querySelector('.puente').getAttribute('href')).toBe('#apartados');
     expect(lista.querySelector('.empty-state')).toBeNull();
   });
 

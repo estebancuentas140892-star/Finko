@@ -351,6 +351,67 @@ export function _reiniciarPrimeraVisita() {
   _primera = '';
 }
 
+// ── EL VACÍO CORTO (D1, D4, D6) ──────────────────────────────────
+
+/**
+ * Un botón del vacío: navega si trae `href`, si no dispara su `accion`. El
+ * secundario viste el color de su lugar (`dom`, ADR 107 D1).
+ */
+function _botonVacio({ texto, accion = '', href = '', icono = 'plus', dom = '' }, cls) {
+  const ic = icono ? icon(icono) : '';
+  const d = dom ? ` data-dom="${esc(dom)}"` : '';
+  return href
+    ? `<a class="${cls}" href="${esc(href)}"${d}>${ic}${esc(texto)}</a>`
+    : `<button type="button" class="${cls}" data-action="${esc(accion)}"${d}>${ic}${esc(texto)}</button>`;
+}
+
+/**
+ * El vacío de un lugar en el teléfono (D1): Tino con su pose al lado del
+ * título, una línea con un ejemplo y la acción, que hace lo mismo que el +
+ * de la barra. La primera visita (D4) trae la línea, Tino grande y "Ver para
+ * qué sirve"; al volver queda el título, Tino pequeño y la acción más arriba.
+ * El tamaño de Tino según el ancho y la letra (D6) lo pone el CSS.
+ *
+ * Marca el lugar como visto si está a la vista: llamarla solo bajo 1024px.
+ *
+ * @param {{
+ *   lugar: string, pose: string, titulo: string, linea?: string,
+ *   lineaFija?: boolean,
+ *   primaria: { texto: string, accion?: string, href?: string, icono?: string },
+ *   secundaria?: { texto: string, accion?: string, href?: string, icono?: string } | null,
+ *   extra?: string, pie?: string, puentes?: string[], state?: typeof S,
+ * }} p - `extra` va dentro de la tarjeta, bajo el título; `pie`, bajo la
+ *   acción; `lineaFija` deja la línea también al volver (cuando es la razón
+ *   del botón).
+ * @returns {string}
+ */
+export function htmlVacioCorto({
+  lugar, pose, titulo, linea = '', lineaFija = false, primaria, secundaria = null,
+  extra = '', pie = '', puentes = [], state = S,
+}) {
+  const primera = esPrimeraVisita(lugar, state);
+  const id = `vacio-${esc(lugar)}-titulo`;
+  const verLinea = linea && (primera || lineaFija);
+  const dom = LUGARES[lugar]?.dom ? ` data-dom="${LUGARES[lugar].dom}"` : '';
+  return `
+    <section class="vacio-corto" data-lugar="${esc(lugar)}"${dom} data-visita="${primera ? 'primera' : 'vuelta'}" aria-labelledby="${id}">
+      <div class="vacio-corto__tarjeta">
+        <div class="vacio-corto__cab">
+          ${htmlTinoSol(pose, { tamano: primera ? 104 : 56, clase: 'vacio-corto__tino' })}
+          <div class="vacio-corto__textos">
+            <h2 class="vacio-corto__titulo" id="${id}">${esc(titulo)}</h2>${verLinea ? `
+            <p class="vacio-corto__linea">${esc(linea)}</p>` : ''}
+          </div>
+        </div>${extra}
+      </div>
+      <div class="vacio-corto__acciones">
+        ${_botonVacio(primaria, 'btn btn-primary vacio-corto__primaria')}${secundaria ? `
+        ${_botonVacio(secundaria, 'btn-dominio vacio-corto__secundaria')}` : ''}
+      </div>${pie}${puentes.join('')}${primera ? `
+      ${htmlVerParaQue(lugar)}` : ''}
+    </section>`;
+}
+
 // ── DOM ──────────────────────────────────────────────────────────
 
 function _abrir(el) {

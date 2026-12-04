@@ -12,6 +12,17 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(orientacion): ORI.1b, los vacíos de Ahorro en el teléfono · 2026-12-04
+
+[ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D1, D4 y D6. Ficha: [`contexto/orientacion.md`](contexto/orientacion.md). SW v904.
+
+- **El vacío corto** (`htmlVacioCorto()`): Tino al lado del título, una línea con un ejemplo y la acción; puentes y "Ver para qué sirve" al pie. Con él en la sección, el banner del ADR 016 no se pinta en el teléfono: su texto está en la hoja.
+- **Primera visita y vuelta**: la primera vez trae la línea, Tino grande y "Ver para qué sirve", y anota el lugar en `seccionesVistas`; al volver queda el título, Tino pequeño y la acción más arriba.
+- **Fondo**: "Tu colchón para imprevistos", los niveles en una barra de tres tramos apagada, la nota de que no descuenta saldo y, sin fijos, el puente "Anótalos en Gastos › Fijos" (antes "Ir a Por pagar"). Al 115 % el botón termina en 424 px (antes, bajo la barra).
+- **Reservas, Metas e Inversión**: "Separa hoy lo que pagarás después" con el puente a Límites; "Ponle fecha a lo que quieres lograr" con el puente a Reservas en lugar del aviso de 13 px; "Haz crecer lo que no vas a necesitar pronto" con "Ir a mi fondo" y registrar como secundario, y la razón en la línea mientras el fondo no esté completo.
+- **Tino según el ancho en em** (consulta de contenedor): 104, 64, 48 o sale la primera vez; 56, 48 o sale al volver. Poses nuevas con interina: frascos (explica) y catalejo (anima).
+- Pruebas: `orientacion.test.js` unitaria (+4) y E2E (+8: axe y 44 px en los dos temas, la acción sin desplazar a 393 y 360 con la letra al 115 %); se ajustan las de Reservas, Metas e Inversión vacías.
+
 ### feat(orientacion): ORI.1a, el (?) y la hoja "¿Para qué sirve?" en el teléfono · 2026-12-04
 
 [ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D2 a D4, lienzo "Finko · Orientación, vacíos y Tino (móvil)". Ficha nueva: [`contexto/orientacion.md`](contexto/orientacion.md). SW v903.

@@ -517,11 +517,13 @@ test.describe('Inversión - el vacio hereda la jerarquia del momento 1 (ADR 086)
     await page.goto('/#inversion');
     await expect(page.locator('#sec-inversion.active')).toBeVisible({ timeout: 10_000 });
 
-    const primario = page.locator('#panel-inversion .empty-state .btn-primary');
-    await expect(primario).toHaveText('Ir al Fondo de emergencia');
+    // ORI.1b (ADR 215 D1): en el teléfono, el vacío corto con la misma
+    // jerarquía; registrar queda a la mano como secundario.
+    const primario = page.locator('#panel-inversion .vacio-corto__primaria');
+    await expect(primario).toHaveText('Ir a mi fondo');
     await expect(primario).toHaveAttribute('href', '#fondo');
-    await expect(page.locator('#panel-inversion .empty-state [data-action="inversion-nueva"]'))
-      .toHaveClass(/btn-ghost/);
+    await expect(page.locator('#panel-inversion .vacio-corto [data-action="inversion-nueva"]'))
+      .toHaveClass(/vacio-corto__secundaria/);
 
     // El tip se fue: el consejo es el boton, y con el se va la frase que
     // nombraba una posicion de pantalla (R85).
@@ -544,9 +546,9 @@ test.describe('Inversión - el vacio hereda la jerarquia del momento 1 (ADR 086)
     await page.goto('/#inversion');
     await expect(page.locator('#sec-inversion.active')).toBeVisible({ timeout: 10_000 });
 
-    const primario = page.locator('#panel-inversion .empty-state .btn-primary');
+    const primario = page.locator('#panel-inversion .vacio-corto__primaria');
     await expect(primario).toHaveAttribute('data-action', 'inversion-nueva');
-    await expect(page.locator('#panel-inversion .empty-state [href="#fondo"]')).toHaveCount(0);
+    await expect(page.locator('#panel-inversion .vacio-corto [href="#fondo"]')).toHaveCount(0);
     await expect(page.locator('#panel-inversion .empty-state__tip')).toHaveCount(0);
   });
 });

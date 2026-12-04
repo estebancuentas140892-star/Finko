@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import {
   LUGARES, HOJAS_PARA_QUE, lugarDeHash, tituloParaQue, htmlHojaParaQue, htmlPuente,
   htmlVerParaQue, htmlBotonAyuda, lugaresVistos, esPrimeraVisita, alCambiarDeLugar, _reiniciarPrimeraVisita,
+  htmlVacioCorto,
 } from '../../modules/ui/orientacion.js';
 import { PROPOSITOS_SECCION } from '../../modules/ui/proposito.js';
 
@@ -162,5 +163,64 @@ describe('primera visita (D4)', () => {
     location.hash = '#metas';
     expect(esPrimeraVisita('apartados', st)).toBe(true);
     expect(st.config.seccionesVistas).toBeUndefined();
+  });
+});
+
+describe('htmlVacioCorto (ORI.1b, D1 y D4)', () => {
+  const BASE = {
+    lugar: 'apartados', pose: 'frascos', titulo: 'Separa hoy lo que pagarás después',
+    linea: 'Como el SOAT o la matrícula.', primaria: { texto: 'Crear mi primera reserva', accion: 'nuevo-apartado' },
+  };
+
+  beforeEach(() => {
+    _reiniciarPrimeraVisita();
+    location.hash = '#apartados';
+  });
+
+  it('la primera vez: Tino de 104, el título, la línea, la acción y "Ver para qué sirve"; queda anotada', () => {
+    const st = { config: {} };
+    const v = _dom(htmlVacioCorto({ ...BASE, state: st })).firstElementChild;
+    expect(v.dataset.visita).toBe('primera');
+    expect(v.dataset.dom).toBe('ahorro');
+    expect(v.getAttribute('aria-labelledby')).toBe(v.querySelector('h2').id);
+    expect(v.querySelector('.vacio-corto__titulo').textContent).toBe(BASE.titulo);
+    expect(v.querySelector('.vacio-corto__linea').textContent).toBe(BASE.linea);
+    expect(v.querySelector('.vacio-corto__primaria').dataset.action).toBe('nuevo-apartado');
+    expect(v.querySelector('.vacio-corto__primaria').textContent).toBe('Crear mi primera reserva');
+    expect(v.querySelector('.ver-para-que').dataset.lugar).toBe('apartados');
+    expect(v.querySelector('.tino-sol').getAttribute('style')).toContain('--tino-sol:104px');
+    // La pose nueva se nombra; mientras llega, su interina.
+    expect(v.querySelector('.tino-sol').dataset.pose).toBe('explica');
+    expect(st.config.seccionesVistas).toEqual(['apartados']);
+  });
+
+  it('al volver: el mismo título, sin la línea ni "Ver para qué sirve", Tino de 56', () => {
+    const v = _dom(htmlVacioCorto({ ...BASE, state: { config: { seccionesVistas: ['apartados'] } } })).firstElementChild;
+    expect(v.dataset.visita).toBe('vuelta');
+    expect(v.querySelector('.vacio-corto__titulo').textContent).toBe(BASE.titulo);
+    expect(v.querySelector('.vacio-corto__linea')).toBeNull();
+    expect(v.querySelector('.ver-para-que')).toBeNull();
+    expect(v.querySelector('.tino-sol').getAttribute('style')).toContain('--tino-sol:56px');
+  });
+
+  it('la línea fija se queda al volver; un href navega; el secundario viste su lugar; los puentes van al pie', () => {
+    const v = _dom(htmlVacioCorto({
+      ...BASE, lugar: 'inversion', lineaFija: true,
+      primaria: { texto: 'Ir a mi fondo', href: '#fondo', icono: 'ahorro' },
+      secundaria: { texto: 'Registrar una inversión', accion: 'inversion-nueva', dom: 'inversion' },
+      puentes: [htmlPuente({ lugar: 'fondo', pregunta: '¿Y el fondo?' })],
+      state: { config: { seccionesVistas: ['inversion'] } },
+    })).firstElementChild;
+    expect(v.querySelector('.vacio-corto__linea')).not.toBeNull();
+    expect(v.querySelector('a.vacio-corto__primaria').getAttribute('href')).toBe('#fondo');
+    const sec = v.querySelector('.vacio-corto__secundaria');
+    expect(sec.dataset.action).toBe('inversion-nueva');
+    expect(sec.dataset.dom).toBe('inversion');
+    expect(v.lastElementChild.classList.contains('puente')).toBe(true);
+  });
+
+  it('el texto se escapa', () => {
+    const html = htmlVacioCorto({ ...BASE, titulo: '<b>x</b>', state: { config: {} } });
+    expect(html).not.toContain('<b>x</b>');
   });
 });

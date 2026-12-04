@@ -1337,13 +1337,13 @@ test.describe('MV2.30 - Ahorro en el teléfono (ADR 133)', () => {
     await expect(page.locator('.reserva-fila[data-id="r1"] .reserva-fila__dato')).toContainText('$480.000 de $520.000');
   });
 
-  test('Reservas vacía: el botón vive dentro de la tarjeta y el "+" del encabezado se va (D4)', async ({ page }) => {
+  test('Reservas vacía: la acción va en el vacío y el "+" del encabezado se va (D4; ORI.1b, ADR 215 D1)', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: CUENTAS, apartados: [] }));
     await page.goto('/#apartados');
     await expect(page.locator('#sec-apartados.active')).toBeVisible({ timeout: 10_000 });
-    await expect(page.locator('.reservas-vacio__crear')).toBeVisible();
+    await expect(page.locator('#sec-apartados .vacio-corto__primaria')).toHaveText('Crear mi primera reserva');
     await expect(page.locator('#sec-apartados .section__header > .btn-primary')).toBeHidden();
-    await expect(page.locator('.reservas-vacio__pie a')).toHaveAttribute('href', '#presupuesto');
+    await expect(page.locator('#sec-apartados .vacio-corto a.puente')).toHaveAttribute('href', '#presupuesto');
   });
 });
 

@@ -9,7 +9,6 @@ import { f, fechaLegible, esc as _esc } from '../../infra/utils.js';
 import { emptyArt, iconoCategoria, icon } from '../../infra/icons.js';
 import { htmlFacturaSello } from '../../ui/factura.js';
 import { htmlCalendario } from '../../ui/calendario-finko.js';
-import { htmlTinoSol } from '../../infra/ilustraciones.js';
 import { coberturaFondo, mesesEnPalabras } from '../../infra/bolsas.js';
 import { arcoProgreso, siluetaMeta } from '../../infra/svg.js';
 import { SALDO_MASCARA_CUENTA } from '../../infra/render.js';
@@ -28,6 +27,7 @@ import {
 } from './logic.js';
 import { htmlFilaMeta, htmlSiguienteMeta, formaSilueta as _formaSilueta, iconoMeta as _iconoMeta, fechaLargaMeta, figuraMeta } from './detalle.js';
 import { montosOcultos } from '../../infra/privacidad.js';
+import { htmlVacioCorto, htmlPuente } from '../../ui/orientacion.js';
 
 // ── LISTA DE METAS ───────────────────────────────────────────────
 
@@ -422,21 +422,21 @@ function _renderMetaCard(meta, frecuenciaIngresos, oculto = false) {
 }
 
 /**
- * Metas vacía en el teléfono (AHO.1b, ADR 212 D4): Tino en su sol, la
- * pregunta, qué hace una meta y "Crear mi primera meta"; debajo, el aviso de
- * que los pagos que ya sabes que llegan van en Reservas.
+ * Metas vacía en el teléfono (ORI.1b, ADR 215 D1; antes AHO.1b, ADR 212 D4):
+ * Tino mira su meta a lo lejos, para qué es con un ejemplo, "Crear mi primera
+ * meta" y el puente a Reservas, que ya no es un aviso de 13 px.
  */
 function _vacioTelefono() {
-  return `
-    <div class="metas-vacio">
-      <section class="metas-vacio__tarjeta" aria-labelledby="metas-vacio-titulo">
-        ${htmlTinoSol('anima', { tamano: 112 })}
-        <h2 class="metas-vacio__titulo" id="metas-vacio-titulo">¿Para qué quieres ahorrar?</h2>
-        <p class="metas-vacio__texto">Un viaje, un computador, la cuota inicial de algo. Le pones nombre y cifra, y Finko te dice cuánto guardar cada vez que te pagan.</p>
-        <button type="button" class="btn btn-primary metas-vacio__crear" data-action="nueva-meta">${icon('plus')}Crear mi primera meta</button>
-      </section>
-      <p class="metas-fondo">${icon('apartados')}<span class="metas-fondo__texto">Para pagos que ya sabes que llegan, como el SOAT o la matrícula, usa <b>Reservas</b>.</span> <a class="link metas-fondo__ir" href="#apartados">Ir a Reservas</a></p>
-    </div>`;
+  return htmlVacioCorto({
+    lugar: 'metas',
+    pose: 'catalejo',
+    titulo: 'Ponle fecha a lo que quieres lograr',
+    linea: 'Un viaje, un computador: Finko te dice cuánto apartar y cuándo llegas.',
+    primaria: { texto: 'Crear mi primera meta', accion: 'nueva-meta' },
+    puentes: [htmlPuente({
+      lugar: 'apartados', pregunta: '¿Un gasto que ya sabes que viene, como el SOAT?', destino: 'Va en Ahorro › Reservas',
+    })],
+  });
 }
 
 function _renderEmptyState() {

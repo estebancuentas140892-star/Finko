@@ -26,6 +26,7 @@ import {
 } from './logic.js';
 import { htmlInversionTelefono } from './detalle.js';
 import { montosOcultos } from '../../infra/privacidad.js';
+import { htmlVacioCorto } from '../../ui/orientacion.js';
 
 /** IPC observado más reciente (E.5): el descuento real de poder adquisitivo. */
 const IPC_VIGENTE = ipcObservadoVigente();
@@ -60,7 +61,7 @@ export function renderInversion() {
   const inversiones = Array.isArray(S.inversiones) ? S.inversiones : [];
 
   if (inversiones.length === 0) {
-    el.innerHTML = _renderEmptyState();
+    el.innerHTML = window.matchMedia?.('(max-width: 1023.98px)').matches === true ? _vacioTelefono() : _renderEmptyState();
     return;
   }
 
@@ -133,6 +134,31 @@ function _renderEmptyState() {
       <p class="empty-state__desc">${desc}</p>
       ${acciones}
     </div>${avisoFondo}`;
+}
+
+/**
+ * Inversión vacía en el teléfono (ORI.1b, ADR 215 D1): Tino siembra y la
+ * línea dice por qué ir primero al Fondo; sin fondo, "Ir a mi fondo" es el
+ * primario y registrar queda a la mano como secundario (la jerarquía del
+ * ADR 086). Mientras el fondo no esté completo la línea se queda también al
+ * volver: es la razón del botón.
+ */
+function _vacioTelefono() {
+  const fondo = S.ahorro?.fondoEmergencia;
+  const faltaFondo = fondo?.activo !== true;
+  const completo = fondo?.completado === true;
+  const registrar = { texto: 'Registrar una inversión', accion: 'inversion-nueva' };
+  return htmlVacioCorto({
+    lugar: 'inversion',
+    pose: 'sembrar',
+    titulo: 'Haz crecer lo que no vas a necesitar pronto',
+    linea: completo
+      ? 'CDT, fondos, acciones o cripto: anótalos y ves cuánto le suma el tiempo.'
+      : 'Antes de invertir, conviene tener tu fondo de emergencia completo.',
+    lineaFija: !completo,
+    primaria: faltaFondo ? { texto: 'Ir a mi fondo', href: '#fondo', icono: 'ahorro' } : registrar,
+    secundaria: faltaFondo ? { ...registrar, dom: 'ahorro' } : null,
+  });
 }
 
 // ── LA TARJETA DEL MOMENTO (DIS.17) ──────────────────────────────

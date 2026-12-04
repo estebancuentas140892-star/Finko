@@ -32,6 +32,7 @@ import {
   ICONO_APARTADO_DEFAULT,
 } from './logic.js';
 import { montosOcultos } from '../../infra/privacidad.js';
+import { htmlVacioCorto, htmlPuente } from '../../ui/orientacion.js';
 
 /**
  * Tope de casillas que se dibujan para el plan (DIS.15). Un apartado a dos años
@@ -63,7 +64,7 @@ export function renderListaApartados() {
   const oculto  = montosOcultos('apartados');
 
   if (activos.length === 0) {
-    el.innerHTML = _renderEmptyState();
+    el.innerHTML = reservasEnTelefono() ? _vacioTelefono() : _renderEmptyState();
     return;
   }
 
@@ -570,6 +571,23 @@ function _renderEmptyState() {
       <p>¿Buscabas ponerle tope a lo que gastas? Eso va en Límites, dentro de Gastos.</p>
       <a class="fondo-vacio__salida" href="#presupuesto">Ir a Límites<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
     </div>`;
+}
+
+/**
+ * Reservas vacía en el teléfono (ORI.1b, ADR 215 D1): Tino reparte en
+ * frascos, para qué es con un ejemplo, "Crear mi primera reserva" y el
+ * puente a Límites, la confusión de siempre. Que el dinero se aparta al
+ * aportar lo dice el aporte, donde ocurre.
+ */
+function _vacioTelefono() {
+  return htmlVacioCorto({
+    lugar: 'apartados',
+    pose: 'frascos',
+    titulo: 'Separa hoy lo que pagarás después',
+    linea: 'Como el SOAT o la matrícula: Finko te dice cuánto apartar en cada pago.',
+    primaria: { texto: 'Crear mi primera reserva', accion: 'nuevo-apartado' },
+    puentes: [htmlPuente({ lugar: 'presupuesto', pregunta: '¿Buscabas ponerle tope a lo que gastas?' })],
+  });
 }
 
 // ── NUDGE DE PROXIMIDAD ──────────────────────────────────────────

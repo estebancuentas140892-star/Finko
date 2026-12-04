@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-04. Última tarea cerrada: ORI.1a, el (?) y la hoja "¿Para qué sirve?" (ADR 215).
+> Revisado: 2026-12-04. Última tarea cerrada: ORI.1b, los vacíos de Ahorro en el teléfono (ADR 215).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 6751/6751 (2026-12-04, ORI.1a) |
-| Tests E2E | 730/730 (2 saltadas) (2026-12-04, ORI.1a, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 6755/6755 (2026-12-04, ORI.1b) |
+| Tests E2E | 739/739 (2 saltadas) (2026-12-04, ORI.1b, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15; la primera corrida en frío da 91) |
 | Cobertura lógica | 99,6 % líneas |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**ORI.1b - los vacíos de Ahorro, 2026-12-04**
+Fondo, Reservas, Metas e Inversión sin banner: Tino, una frase, la acción y un puente; la acción se ve al 115 % ([ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md)). SW v904.
 
 **ORI.1a - el (?) y "¿Para qué sirve?", 2026-12-04**
 En el teléfono cada encabezado lleva un (?) que abre la hoja del lugar, con datos o sin ellos ([ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md)). SW v903.
@@ -37,14 +40,11 @@ Sin la lente Todo; la cabecera de Ahorro es la de Gastos: el nombre y las cuatro
 **AHO.1g - Fondo, Reservas e Inversión del lienzo, 2026-12-03**
 Tienes y Te faltan en dos tarjetas, la pista de Reservas al pie y la etapa de Inversión con lo tuyo y lo del tiempo; cierra el lienzo ([ADR 212](DECISIONS/212-ahorro-del-lienzo.md) D10 y D11). SW v900.
 
-**AHO.1f - aportar al fondo en papel, 2026-12-03**
-Aportar al fondo se hace en su libreta verde: los días que ganas con la barra partida, el compromiso y "No sale de tus cuentas" ([ADR 212](DECISIONS/212-ahorro-del-lienzo.md) D9). SW v899.
-
 ---
 
 ## 3. Qué sigue
 
-- **Orientación del teléfono** ([ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md), ORI.1): ORI.1a cerrada; siguen 1b a 1g ([`board/transversal.md`](board/transversal.md)).
+- **Orientación del teléfono** ([ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md), ORI.1): ORI.1a y 1b cerradas; siguen 1c a 1g ([`board/transversal.md`](board/transversal.md)).
 - **Ahorro, Calendario y Análisis, Mis cuentas y Me deben** ([ADR 212](DECISIONS/212-ahorro-del-lienzo.md) a [214](DECISIONS/214-compromiso-del-fondo-en-inicio.md), [211](DECISIONS/211-calendario-y-analisis-en-el-telefono.md), [210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md)): lienzos aplicados enteros. Falta el Redmi al 115 %.
 - **Cada dato en su sitio** ([ADR 202](DECISIONS/202-cada-dato-en-su-sitio.md), [203](DECISIONS/203-lo-esencial-en-la-fila-el-resto-en-la-factura.md)): SIT.1 y SIT.2 aplicadas enteras; Movimientos ya usa la fila de Día a día en el teléfono ([ADR 204](DECISIONS/204-movimientos-con-la-fila-de-dia-a-dia.md)).
 - **Movimientos, Gastos y teléfonos** ([ADR 200](DECISIONS/200-movimientos-buscar-y-filtrar.md), [199](DECISIONS/199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md), [198](DECISIONS/198-gastos-accesibles.md)): lienzos aplicados. Falta TalkBack, `text-scale` en el Redmi al 115 % y la isla de un iPhone instalado.

@@ -36,6 +36,7 @@ import { htmlCampoGuardadoEn, lugarGuardado } from '../../infra/guardado-en.js';
 import { gastosFijosMensuales } from '../../infra/bolsas.js';
 import { frecuenciaPrincipalIngresos } from '../../infra/vencimientos.js';
 import { htmlFacturaSello } from '../../ui/factura.js';
+import { htmlVacioCorto, htmlPuente } from '../../ui/orientacion.js';
 import { htmlCifraPapel, htmlFilaPapel, fechaPapel } from '../../ui/papel.js';
 
 /** Bajo 1024px el Fondo se pinta con la anatomía del tablero (ADR 133 D2). */
@@ -70,7 +71,7 @@ export function renderAhorro(gastosFijosMensuales, tasaAhorro = null, sugerencia
   const fondo = S.ahorro?.fondoEmergencia ?? { activo: false, metaMeses: 3, montoActual: 0 };
 
   if (!fondo.activo) {
-    el.innerHTML = _renderEmptyState(gastosFijosMensuales);
+    el.innerHTML = fondoEnTelefono() ? _vacioTelefono(gastosFijosMensuales) : _renderEmptyState(gastosFijosMensuales);
     if (carrilEl) carrilEl.innerHTML = '';
     return;
   }
@@ -153,6 +154,34 @@ function _renderEmptyState(gastosFijosMensuales) {
         <button class="fondo-card__principal" type="button" data-action="ahorro-activar-fondo">Empezar mi fondo</button>
       </div>
     </article>${pieHtml}`;
+}
+
+/**
+ * El Fondo vacío en el teléfono (ORI.1b, ADR 215 D1): Tino con su paraguas,
+ * para qué es en una línea, los tres niveles en una barra apagada y "Empezar
+ * mi fondo". Debajo, la nota que lo distingue de Reservas y Metas (no
+ * descuenta saldo) y, si aún no hay fijos, el puente a Gastos › Fijos. El
+ * texto largo del ADR 016 está en la hoja "¿Para qué sirve?".
+ */
+function _vacioTelefono(gastosFijosMensuales) {
+  const primerNivel = calcularObjetivoFondo(gastosFijosMensuales, NIVELES_FONDO[0].meses);
+  const extra = `
+        <ol class="vacio-fondo__niveles" aria-label="Los tres niveles del fondo">${NIVELES_FONDO.map(n => `<li>${_esc(n.titulo)}</li>`).join('')}</ol>${primerNivel > 0 ? `
+        <p class="vacio-fondo__pista">Con lo que pagas cada mes, tu primer nivel serían <strong>${f(primerNivel)}</strong>.</p>` : ''}`;
+  const nota = `
+      <p class="fondo-movil__nota">${icon('info')}<span>Este dinero sigue en tus cuentas: solo queda apartado. Aportar al fondo no descuenta saldo.</span></p>`;
+  return htmlVacioCorto({
+    lugar: 'fondo',
+    pose: 'reserva',
+    titulo: 'Tu colchón para imprevistos',
+    linea: 'Aparta poco a poco hasta cubrir tres meses de tus gastos fijos.',
+    primaria: { texto: 'Empezar mi fondo', accion: 'ahorro-activar-fondo' },
+    extra,
+    pie: nota,
+    puentes: primerNivel > 0 ? [] : [htmlPuente({
+      lugar: 'fijos', pregunta: 'Los meses se miden con tus gastos fijos.', destino: 'Anótalos en Gastos › Fijos',
+    })],
+  });
 }
 
 // ── HERO DEL FONDO (estado activo) ───────────────────────────────
