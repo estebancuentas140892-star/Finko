@@ -35,8 +35,9 @@ import { estadoPrestamo, calcularPendiente } from '../dominio/personales/logic.j
 import { estadoDistribucion } from '../dominio/tesoreria/logic.js';
 import { estadosDebitosAutomaticos } from '../dominio/agenda/logic.js';
 import { fechaMetaAlcanzada } from '../dominio/metas/logic.js';
+import { progresoCompromiso, aportadoEnPeriodo } from '../dominio/ahorro/logic.js';
 import { diasHastaFecha } from './bolsas.js';
-import { ocurrenciasEnMes } from './vencimientos.js';
+import { ocurrenciasEnMes, frecuenciaPrincipalIngresos } from './vencimientos.js';
 import { pagosPendientesDelMes } from './estado-obligacion.js';
 import { leerSesion } from './nube.js';
 
@@ -44,8 +45,8 @@ import { leerSesion } from './nube.js';
 
 /**
  * Los tipos de aviso, en el orden de la tabla del ADR 066 D3; los últimos
- * llegaron después (CFG.4b, MV2.15a con el ADR 099 D4, y el conflicto de la
- * nube con el ADR 122 D6).
+ * llegaron después (CFG.4b, MV2.15a con el ADR 099 D4, el conflicto de la
+ * nube con el ADR 122 D6 y el compromiso del fondo con el ADR 214).
  */
 export const TIPOS_AVISO = Object.freeze([
   'compromiso-vencido',
@@ -64,6 +65,7 @@ export const TIPOS_AVISO = Object.freeze([
   'suscripciones-varias',
   'meta-alcanzada',
   'avances-seguidos',
+  'fondo-compromiso',
 ]);
 
 /** Severidades de mayor a menor. El orden del array ES el ranking. */
@@ -100,6 +102,14 @@ export const DIAS_APARTADO_PROXIMO = 7;
  * va sola, sin pedir que nadie la descarte.
  */
 export const DIAS_META_ALCANZADA = 7;
+
+/**
+ * Días antes del cierre del período en que el compromiso del fondo que falta
+ * empieza a avisar (AHO.3, ADR 214 D1): la misma semana de
+ * `apartado-proximo`. Antes, al período le queda tiempo y lo dice la tarjeta
+ * del compromiso en la lente Fondo.
+ */
+export const DIAS_FONDO_COMPROMISO = 7;
 
 /** Días de anticipación de `prestamo-proximo` (fecha pactada de devolución). */
 export const DIAS_PRESTAMO_PROXIMO = 3;
@@ -356,6 +366,55 @@ function _deMetas(metas, hoyISO) {
 }
 
 /**
+ * El compromiso del fondo que falta cuando su período está por cerrar (AHO.3,
+ * [ADR 214](../../docs/DECISIONS/214-compromiso-del-fondo-en-inicio.md) D1). Lo decía la lente Todo de
+ * Ahorro, que se retiró (ADR 213). La medida es la de la tarjeta del
+ * compromiso en la lente Fondo: lo prometido contra lo aportado en el período
+ * de la frecuencia de cobro (`progresoCompromiso`, `aportadoEnPeriodo`).
+ *
+ * Avisa desde `DIAS_FONDO_COMPROMISO` días antes del cierre; `dias` es cuántos
+ * faltan para el último día del período (0, el último) y `monto`, lo que
+ * falta para cumplirlo. Severidad media: no despierta el teléfono. Sin
+ * interruptor en Ajustes, como la meta alcanzada: lo apaga quitar el
+ * compromiso.
+ *
+ * Exportada: "Esta semana" y la tarjeta de escritorio pintan la misma fecha y
+ * la misma cifra sin pedir el motor entero.
+ *
+ * @param {{ ahorro?: object|null, ingresos?: Array, hoyISO: string }} params
+ *        `S.ahorro` (con `fondoEmergencia`, `compromisoMensual` y `aportes`) y
+ *        `S.ingresos` (la frecuencia de cobro).
+ * @returns {Aviso|null}
+ */
+export function avisoCompromisoFondo({ ahorro = null, ingresos = [], hoyISO } = {}) {
+  if (!_RX_HOY.test(String(hoyISO ?? ''))) return null;
+  if (ahorro?.fondoEmergencia?.activo !== true) return null;
+  const compromiso = Number(ahorro.compromisoMensual) || 0;
+  if (compromiso <= 0) return null;
+
+  const frecuencia = frecuenciaPrincipalIngresos((Array.isArray(ingresos) ? ingresos : []).filter(Boolean));
+  const aportes = Array.isArray(ahorro.aportes) ? ahorro.aportes : [];
+  const p = progresoCompromiso(compromiso, aportadoEnPeriodo(aportes, hoyISO, frecuencia), hoyISO, frecuencia);
+  if (!p || p.completo) return null;
+
+  // `diasRestantes` cuenta hoy: el último día del período vale 1.
+  const dias = Math.max(0, p.diasRestantes - 1);
+  if (dias > DIAS_FONDO_COMPROMISO) return null;
+
+  return _aviso({
+    tipo:      'fondo-compromiso',
+    severidad: 'media',
+    id:        'fondo',
+    nombre:    '',
+    monto:     p.faltante,
+    dias,
+    sentido:   'restante',
+    seccion:   'fondo',
+    extra:     { frecuencia, objetivo: p.objetivo, aportado: p.aportado },
+  });
+}
+
+/**
  * Préstamos personales con fecha pactada: la que ya pasó y la que está cerca.
  *
  * **Nunca pasan de `media`**, ni con un año de atraso: el ADR 047 fija que el
@@ -604,6 +663,8 @@ export function hayDatosParaRespaldar({
  *        hay `ingreso-por-distribuir` (MV2.15a, ADR 099 D4).
  * @param {string|null} [params.suscripcionesRevisadas] `S.config.suscripcionesRevisadas` ('YYYY-MM'):
  *        el mes en que el usuario ya revisó sus suscripciones (SUS.1c).
+ * @param {object|null} [params.ahorro] `S.ahorro`: el compromiso del fondo (AHO.3, ADR 214).
+ *        Sin él no hay `fondo-compromiso`.
  * @param {string} params.hoyISO         'YYYY-MM-DD' de referencia (inyectable).
  * @returns {Aviso[]} `[]` si `hoyISO` no es una fecha con forma válida.
  */
@@ -622,6 +683,7 @@ export function recolectarAvisos({
   distribucion = null,
   nubePorDecidir = false,
   suscripcionesRevisadas = null,
+  ahorro       = null,
   hoyISO,
 } = {}) {
   const m = _RX_HOY.exec(String(hoyISO ?? ''));
@@ -657,6 +719,7 @@ export function recolectarAvisos({
     ...sinSaldo,
     ..._deLimites(presupuestos, gastos, anio, mes),
     ..._deApartados(apartados, hoyISO),
+    ...[avisoCompromisoFondo({ ahorro, ingresos, hoyISO })].filter(Boolean),
     ..._deMetas(metas, hoyISO),
     ..._dePrestamos(personales, hoyISO),
     ..._deDiaDePago(ingresos, anio, mes, dia),
@@ -751,6 +814,7 @@ export function avisosDeHoy(state, hoyISO) {
       },
       nubePorDecidir: leerSesion()?.porDecidir === true,
       suscripcionesRevisadas: state.config?.suscripcionesRevisadas ?? null,
+      ahorro:       state.ahorro ?? null,
       hoyISO,
     }),
     state.config?.avisosPorSeccion,

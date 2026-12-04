@@ -33,7 +33,7 @@ En escritorio no había Todo (la fila "Ahorro" del sidebar ya abría el fondo) n
 
 - Ahorro y Gastos se recorren igual: quien aprende uno sabe el otro.
 - Se pierde el total "Tienes guardado" de las cuatro formas en una sola cifra; cada lente dice el suyo. Si vuelve a hacer falta, el lugar natural es Inicio o Análisis, no una quinta pestaña.
-- El compromiso del fondo que falta deja de tener aviso fuera de la lente Fondo. Llevarlo a Inicio es una tarjeta aparte si se quiere: "Atención hoy" solo lleva lo que es para hoy (ADR 099 D2).
+- El compromiso del fondo que falta deja de tener aviso fuera de la lente Fondo. Llevarlo a Inicio es una tarjeta aparte si se quiere: "Atención hoy" solo lleva lo que es para hoy (ADR 099 D2). **Hecho en AHO.3 ([ADR 214](214-compromiso-del-fondo-en-inicio.md))**: desde 7 días antes del cierre, en "Esta semana"; el día del cierre, en "Atención hoy".
 - Corrige de paso un error viejo del router: con un hash redirigido, la navegación se marcaba con el hash de antes.
 
 ## Alternativas

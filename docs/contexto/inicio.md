@@ -1,6 +1,6 @@
 # Ficha de contexto: Inicio (dashboard)
 
-> Revisado: 2026-11-26 (INI.8).
+> Revisado: 2026-12-04 (AHO.3).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md).
 
@@ -154,14 +154,14 @@
 
 **Cambios realizados** (una línea por hito; el detalle vive en el [CHANGELOG](../CHANGELOG.md)):
 
+- 2026-12-04 AHO.3 ([ADR 214](../DECISIONS/214-compromiso-del-fondo-en-inicio.md)): aviso `fondo-compromiso`; el día del cierre, fila en Atención hoy con "Aportar"; antes, en Esta semana; en escritorio, entre lo próximo.
 - 2026-11-26 INI.8 ([ADR 201](../DECISIONS/201-inicio-el-desplegable-de-bancos-no-corre-la-banda.md)): las cuentas abiertas bajan de línea y la banda ya no se corre al abrir "Bancos" con la letra grande.
 - 2026-11-19 INI.7b ([ADR 184](../DECISIONS/184-inicio-dos-fichas-en-la-banda-y-atencion-hoy-en-filas.md) D2): "Atención hoy" en filas; lo que no es un pago, aparte.
 - 2026-11-19 INI.7a ([ADR 184](../DECISIONS/184-inicio-dos-fichas-en-la-banda-y-atencion-hoy-en-filas.md) D1): Bancos y Efectivo, dos fichas en la banda; cada una abre su grupo.
 - 2026-11-19 INI.6a a 6d ([ADR 181](../DECISIONS/181-inicio-bancos-y-efectivo-y-la-hamaca-que-cabe.md)): la ficha partida, la hamaca medida, la luna quieta y la junta sin raya.
 - 2026-11-16: 5 hitos resumidos el 2026-11-19 para que la ficha quepa en su techo (INI.4, la hamaca; INI.3, el desplegable que se cierra y las hojas del pago; INI.2a a 2f, el saldo al centro y "Pagos para hoy"; AH.1 y OB.1, logos y estado de un pago; INI.1, "Por completar" y "Novedades"; ADR 149 a 155). Detalle en [2026-11](../changelog/2026-11.md).
 
-- 2026-11-18 AVC.1c ([ADR 169](../DECISIONS/169-un-avance-no-es-un-gasto.md) D8): aviso `avances-seguidos` en Novedades (fila propia, `_contenidoAvances`); su botón abre el plan de salida en Por pagar.
-- 2026-11-15 SUS.1c ([ADR 146](../DECISIONS/146-finko-reconoce-el-tipo-de-gasto.md) D6): aviso `suscripciones-varias` en Atención hoy (fila propia) y en el panel de avisos; "Revisarlas" (`revisarSuscripciones`) lo calla hasta el mes siguiente.
+- 2026-11-15 a 2026-11-18: 2 hitos resumidos el 2026-12-04 para que la ficha quepa en su techo (SUS.1c, aviso `suscripciones-varias`; AVC.1c, aviso `avances-seguidos`). Detalle en [2026-11](../changelog/2026-11.md).
 
 - 2026-11-13 (REV.2a, [ADR 140](../DECISIONS/140-por-pagar-dice-cuanto-te-falta-este-mes.md) D2): el pie de "Lo que tienes que pagar" dice "N pagos · suman $X" en vez de "en total debes", que es el nombre del saldo de las deudas en Por pagar.
 - 2026-11-05 MV2.30 tandas 1 a 5 ([ADR 126](../DECISIONS/126-inicio-del-adulto-en-el-telefono.md) D1 a D8): Inicio del teléfono según su tablero (encabezado, saldo, "Atención hoy", "Esta semana", "Pagos para hoy", "Registrar" y la barra). Resumidas el 2026-11-16 para que la ficha quepa en su techo; detalle en [2026-11](../changelog/2026-11-a.md).

@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(ahorro): AHO.3, el compromiso del fondo avisa en Inicio · 2026-12-04
+
+[ADR 214](DECISIONS/214-compromiso-del-fondo-en-inicio.md) (cierra la consecuencia del 213). Fichas: [`contexto/ahorro.md`](contexto/ahorro.md) e [`inicio.md`](contexto/inicio.md). SW v902.
+
+- **Motor**: aviso `fondo-compromiso` (`avisoCompromisoFondo()`): fondo activo, compromiso y período sin cumplir, desde 7 días antes del cierre; trae lo que falta. Severidad media, sin interruptor propio.
+- **Teléfono**: el día del cierre, "Tu compromiso de esta quincena · Cierra hoy" en Atención hoy, y tocarla abre "Aportar al fondo"; antes, "Compromiso del fondo" en Esta semana, sin signo, como una reserva.
+- **Escritorio**: entre lo próximo de "Lo que tienes que pagar"; lo de hoy dice "hoy", no "en 0 días".
+- Pruebas: `fondo-compromiso-inicio.test.js` (14).
+
 ### feat(ahorro): AHO.2, Ahorro sin Todo y con la cabecera de Gastos · 2026-12-04
 
 [ADR 213](DECISIONS/213-ahorro-sin-todo-como-gastos.md) (revisa el 212 D1 y D2). Ficha: [`contexto/ahorro.md`](contexto/ahorro.md). SW v901.

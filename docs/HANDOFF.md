@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-04. Última tarea cerrada: AHO.2, Ahorro sin Todo y con la cabecera de Gastos (ADR 213).
+> Revisado: 2026-12-04. Última tarea cerrada: AHO.3, el compromiso del fondo avisa en Inicio (ADR 214).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 6720/6720 (2026-12-04, AHO.2) |
-| Tests E2E | 724/724 (2 saltadas) (2026-12-04, AHO.2, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 6734/6734 (2026-12-04, AHO.3) |
+| Tests E2E | 724/724 (2 saltadas) (2026-12-04, AHO.3, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15; la primera corrida en frío da 91) |
 | Cobertura lógica | 99,6 % líneas |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**AHO.3 - el compromiso del fondo en Inicio, 2026-12-04**
+El compromiso que falta avisa en Esta semana y, el día del cierre, en Atención hoy con "Aportar" ([ADR 214](DECISIONS/214-compromiso-del-fondo-en-inicio.md)). SW v902.
 
 **AHO.2 - Ahorro sin Todo, como Gastos, 2026-12-04**
 Sin la lente Todo; la cabecera de Ahorro es la de Gastos: el nombre y las cuatro pestañas en dos pares ([ADR 213](DECISIONS/213-ahorro-sin-todo-como-gastos.md)). SW v901.
@@ -37,14 +40,11 @@ Aportar al fondo se hace en su libreta verde: los días que ganas con la barra p
 **AHO.1e - aportar a una meta en papel, 2026-12-03**
 Aportar se hace en la libreta: la cuota puesta, el antes y el después con su barra, y "Sale de" con lo que le queda ([ADR 212](DECISIONS/212-ahorro-del-lienzo.md) D8). SW v898.
 
-**AHO.1d - nueva meta en papel y teclado, 2026-12-03**
-La meta nueva se arma en su libreta: el nombre en el papel, qué es en tejas con silueta, cuánto con el teclado y para cuándo en el calendario ([ADR 212](DECISIONS/212-ahorro-del-lienzo.md) D7). SW v897.
-
 ---
 
 ## 3. Qué sigue
 
-- **Ahorro del lienzo** ([ADR 212](DECISIONS/212-ahorro-del-lienzo.md), AHO.1): aplicado entero; sin Todo y con la cabecera de Gastos desde AHO.2 ([ADR 213](DECISIONS/213-ahorro-sin-todo-como-gastos.md)). Falta el Redmi al 115 %.
+- **Ahorro del lienzo** ([ADR 212](DECISIONS/212-ahorro-del-lienzo.md), AHO.1): aplicado entero; sin Todo y con la cabecera de Gastos desde AHO.2 ([ADR 213](DECISIONS/213-ahorro-sin-todo-como-gastos.md)); el compromiso del fondo avisa en Inicio (AHO.3). Falta el Redmi al 115 %.
 - **Calendario y Análisis en el teléfono** ([ADR 211](DECISIONS/211-calendario-y-analisis-en-el-telefono.md)): aplicado entero. Falta el Redmi al 115 %.
 - **Mis cuentas y Me deben en papel** ([ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md)): aplicada entera. Falta el Redmi al 115 %.
 - **Cada dato en su sitio** ([ADR 202](DECISIONS/202-cada-dato-en-su-sitio.md), [203](DECISIONS/203-lo-esencial-en-la-fila-el-resto-en-la-factura.md)): SIT.1 y SIT.2 aplicadas enteras; Movimientos ya usa la fila de Día a día en el teléfono ([ADR 204](DECISIONS/204-movimientos-con-la-fila-de-dia-a-dia.md)).

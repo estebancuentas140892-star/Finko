@@ -145,6 +145,7 @@
 | `compromiso-proximo` | `compromisosProximos` (0 a 3 días, sin pagar, recibe `gastos`) | `dominio/compromisos/logic.js` |
 | `limite-excedido`, `limite-alerta` | `alertasLimites` | `dominio/presupuesto/logic.js` |
 | `apartado-proximo`, `apartado-listo` | `apartadosProximos`, `estaListoParaReiniciar` | `dominio/apartados/logic.js` |
+| `fondo-compromiso` (ADR 214) | `progresoCompromiso`, `aportadoEnPeriodo` | `dominio/ahorro/logic.js` |
 | `prestamo-vencido`, `prestamo-proximo` | `estadoPrestamo` | `dominio/personales/logic.js` |
 | `dia-de-pago` | `ocurrenciasEnMes` sobre los ingresos activos | `infra/vencimientos.js` |
 

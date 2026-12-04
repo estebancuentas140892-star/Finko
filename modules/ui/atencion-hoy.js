@@ -51,6 +51,11 @@
  * más"; "Pagar los N" al pie. Lo que no es un pago va aparte, con las mismas
  * filas, en "También necesita tu atención". El destacado de antes queda solo
  * en "Novedades" y "Por completar", que usan `_htmlFila`.
+ *
+ * AHO.3 ([ADR 214](../../docs/DECISIONS/214-compromiso-del-fondo-en-inicio.md)
+ * D2): el día que cierra el período, el compromiso del fondo que falta es una
+ * fila más, con "Aportar" (`ahorro-nuevo-aporte`, la acción de la lente Fondo,
+ * invocada por nombre).
  */
 
 import { S, EventBus } from '../core/state.js';
@@ -61,6 +66,7 @@ import { bancoAvatar } from '../infra/bancos.js';
 import { tejaDePago, chipEstadoPago, diaDelProximo } from '../infra/fila-pago.js';
 import { avisosDeHoy } from '../infra/avisos.js';
 import { compromisosProximos } from '../dominio/compromisos/logic.js';
+import { tituloCompromiso } from '../dominio/ahorro/logic.js';
 import {
   textoEstadoObligacion, diasRestantesDeAviso, resumenObligaciones,
   fraseObligaciones, detalleObligaciones, tituloObligaciones,
@@ -112,6 +118,8 @@ const _DOM_POR_SECCION = {
   metas:       'metas',
   // AVC.1c: los avances son de la tarjeta, en Por pagar.
   avances:     'compromisos',
+  // AHO.3: el compromiso del fondo (ADR 214 D2).
+  fondo:       'ahorro',
 };
 
 /**
@@ -530,6 +538,25 @@ function _contenidoMetas(avisos) {
   };
 }
 
+/**
+ * AHO.3 (ADR 214 D2): el compromiso del fondo, el día que cierra su período.
+ * Se nombra como en la tarjeta del Fondo ("Tu compromiso de esta quincena") y
+ * "Aportar" abre el papel de Aportar al fondo: mueve dinero, viste Ahorro.
+ */
+function _contenidoFondo(avisos) {
+  const a = avisos[0];
+  const titulo = tituloCompromiso(a.extra?.frecuencia, hoy());
+  const falta = _m(Number(a.monto) || 0);
+  return {
+    icono: 'ahorro',
+    titulo: `${titulo} cierra hoy`,
+    detalle: `Te faltan ${falta}`,
+    cta: { texto: 'Aportar', largo: 'Aportar al fondo de emergencia', accion: 'ahorro-nuevo-aporte', mueve: true },
+    grupo: { titulo: 'Fondo de emergencia', cta: 'Aportar al fondo' },
+    item: () => ({ t: titulo, s: 'Cierra hoy', tono: '', v: falta }),
+  };
+}
+
 /** ADR 122 D6: este teléfono y la nube tienen datos distintos. */
 function _contenidoNube() {
   return {
@@ -554,6 +581,7 @@ const _CONTENIDO_POR_SECCION = {
   suscripciones: _contenidoSuscripciones,
   metas:       _contenidoMetas,
   avances:     _contenidoAvances,
+  fondo:       _contenidoFondo,
 };
 
 /**
@@ -795,6 +823,12 @@ export function filasDeGrupo(g) {
       }));
     case 'nube':
       return [{ logo: teja(c.icono), nombre: 'Tu copia en la nube', estado: info('Falta decidir qué hacer'), valor: '', cta: c.cta }];
+    case 'fondo':
+      // AHO.3 (ADR 214 D2): como la reserva de hoy, la cifra es lo que falta.
+      return g.avisos.map(x => ({
+        logo: teja(c.icono), nombre: tituloCompromiso(x.extra?.frecuencia, hoy()),
+        estado: info('Cierra hoy'), valor: monto(x), cta: c.cta,
+      }));
     default:
       return [{ logo: teja(c.icono), nombre: c.titulo, estado: info(c.detalle), valor: '', cta: c.cta }];
   }

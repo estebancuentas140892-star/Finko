@@ -25,6 +25,7 @@ import {
   pagosPendientesDelMes, textoEstadoObligacion, resumenObligaciones, tituloObligaciones,
 } from '../../../infra/estado-obligacion.js';
 import { montosOcultos } from '../../../infra/privacidad.js';
+import { avisoCompromisoFondo } from '../../../infra/avisos.js';
 
 /**
  * Los montos de Inicio obedecen al ojo de la pantalla (ADR 106 D3, ADR 116 D2).
@@ -64,14 +65,15 @@ function _tipoBadgeCorto(tipo) {
  *
  * Un apartado no lleva ninguna de las dos: su fecha objetivo no mueve dinero
  * a nadie, solo lo pasa de un bolsillo tuyo a otro. Es el mismo `neutro` que
- * la lista de Movimientos deja sin signo.
+ * la lista de Movimientos deja sin signo. El compromiso del fondo (AHO.3,
+ * ADR 214 D3) tampoco: es dinero tuyo que va a tu fondo.
  *
  * @param {string} tipo `it.tipo`: 'fijo' | 'deuda' | 'personal' | 'apartado' | 'ingreso'
- *   (el día de pago de "Esta semana", MV2.15b).
+ *   (el día de pago de "Esta semana", MV2.15b) | 'fondo' (ADR 214).
  * @returns {{ flecha: string, signo: string }} HTML del glifo y prefijo del monto.
  */
 function _direccionFila(tipo) {
-  if (tipo === 'apartado') return { flecha: '', signo: '' };
+  if (tipo === 'apartado' || tipo === 'fondo') return { flecha: '', signo: '' };
   const entra = tipo === 'personal' || tipo === 'ingreso';
   return {
     flecha: `<span class="obligacion-dir" aria-hidden="true">${entra ? '↙' : '↗'}</span>`,
@@ -101,6 +103,7 @@ function _enEscritorio() {
 function _tejaObligacion(it) {
   const tipo = it.tipo ?? 'fijo';
   if (tipo === 'personal') return tejaCategoria('i-personales', 'personales');
+  if (tipo === 'fondo') return tejaCategoria('i-ahorro', 'ahorro');
   if (tipo === 'apartado') {
     // CAT.2c: `icono` es un id del catálogo o un emoji legacy.
     const v = it.icono;
@@ -169,7 +172,7 @@ function _renderObligaciones(el) {
   // misma tarjeta en vez de en dos. Con los gastos, lo pagado antes de vencer
   // no sale (HF.0d).
   const proxComp = compromisosProximos(S.compromisos, 7, new Date(), S.gastos).filter(c => c.diasRestantes > 0);
-  const proximos = [...proxComp, ..._personalesProximos(7), ..._apartadosProximos(7)]
+  const proximos = [...proxComp, ..._personalesProximos(7), ..._apartadosProximos(7), ..._fondoProximo()]
     .sort((a, b) => a.diasRestantes - b.diasRestantes);
 
   const compActivos = compromisosActivos(S.compromisos).length > 0;
@@ -398,6 +401,7 @@ const _TIPO_SEMANA = {
   'personal':       'préstamo',
   'apartado':       'reserva',
   'ingreso':        'ingreso',
+  'fondo':          'fondo de emergencia',
 };
 
 /** "Vie", "Lun": el día de la semana corto, sin punto. */
@@ -410,13 +414,17 @@ function _diaCorto(fecha) {
  * Cuándo, dicho como lo dice la pastilla de "próximo" (ADR 150 D1): "Mar 17 ·
  * mañana", "Jue 19 · en 3 días". Lo usan las filas de escritorio (AH.1d).
  *
- * @param {number} dias - de 1 a 7.
+ * La tarjeta de escritorio también trae lo de hoy (una reserva o el
+ * compromiso del fondo que cierran hoy): "Vie 4 · hoy", no "en 0 días".
+ *
+ * @param {number} dias - de 0 a 7.
  * @param {Date} [hoy]
  * @returns {string}
  */
 export function cuandoSemana(dias, hoy = new Date()) {
   const fecha = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + dias);
-  return `${_diaCorto(fecha)} ${fecha.getDate()} · ${dias === 1 ? 'mañana' : `en ${dias} días`}`;
+  const cuando = dias === 0 ? 'hoy' : dias === 1 ? 'mañana' : `en ${dias} días`;
+  return `${_diaCorto(fecha)} ${fecha.getDate()} · ${cuando}`;
 }
 
 /**
@@ -472,6 +480,8 @@ function _filaSemana(c, i, lista) {
  *   - S.personales   (fechaLimite, si el préstamo no está liquidado)
  *   - S.apartados    (fechaObjetivo, si el apartado no está completado)
  *   - S.ingresos     (día de pago de los fijos activos)
+ *   - S.ahorro       (el cierre del compromiso del fondo que falta, AHO.3,
+ *                     ADR 214 D2)
  *
  * Lo de hoy no entra: vive en "Atención hoy" (ADR 099 D2). Tope de cuatro
  * filas; al pie, lo que entra y lo que sale en toda la semana (un apartado
@@ -501,16 +511,17 @@ export function renderPanelPrioridades() {
   const proxPers = _personalesProximos(7).filter(p => p.diasRestantes > 0);
   const proxApar = _apartadosProximos(7).filter(a => a.diasRestantes > 0);
   const proxIngr = _ingresosProximos(7);
+  const proxFondo = _fondoProximo().filter(c => c.diasRestantes > 0);
 
   const compActivos = compromisosActivos(S.compromisos).length > 0;
   const ingrActivos = (Array.isArray(S.ingresos) ? S.ingresos : []).some(i => i && i.activo !== false);
-  if (!compActivos && !ingrActivos && proxPers.length === 0 && proxApar.length === 0) {
+  if (!compActivos && !ingrActivos && proxPers.length === 0 && proxApar.length === 0 && proxFondo.length === 0) {
     el.innerHTML = '';
     el.hidden = true;
     return;
   }
   // Por día; el mismo día, lo que entra primero (sort estable).
-  const todos = [...proxIngr, ...proxPers, ...proxComp, ...proxApar]
+  const todos = [...proxIngr, ...proxPers, ...proxComp, ...proxApar, ...proxFondo]
     .sort((a, b) => a.diasRestantes - b.diasRestantes);
 
   // INI.3 (ADR 153 D7): sin nada en la semana el vacío lo dice Tino ("Todo
@@ -660,6 +671,19 @@ function _ingresosProximos(diasLimite) {
     }
   }
   return resultado;
+}
+
+/**
+ * El compromiso del fondo que falta, en el día que cierra su período (AHO.3,
+ * ADR 214 D2 y D3), como una fila más: la fecha y la cifra son las del aviso
+ * del motor (`avisoCompromisoFondo`), una sola regla para Inicio entero. Trae
+ * hoy (0); "Esta semana" lo filtra, porque lo de hoy vive en "Atención hoy".
+ *
+ * @returns {Array<{diasRestantes:number, tipo:'fondo', descripcion:string, monto:number}>}
+ */
+function _fondoProximo() {
+  const a = avisoCompromisoFondo({ ahorro: S.ahorro, ingresos: S.ingresos, hoyISO: _hoyISOLocal() });
+  return a ? [{ diasRestantes: a.dias, tipo: 'fondo', descripcion: 'Compromiso del fondo', monto: a.monto }] : [];
 }
 
 /**
