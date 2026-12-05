@@ -831,17 +831,14 @@ test.describe('el error de saldo, las poses y el riel (ORI.1g, ADR 215 D5 a D7)'
   test('cada pose cuenta lo que se hace en su lugar: la lupa no está en Deudas ni el paraguas en Límites', async ({ page }) => {
     await sembrar(page, UNA_CUENTA);
     await page.goto('/#deudas');
-    // separa: interina explica mientras llega el SVG.
-    await expect(page.locator('#sec-compromisos .deudas-vacio__tino')).toHaveAttribute('data-pose', 'explica', { timeout: 10_000 });
+    // ORI.2: las poses de Esteban, sin interinas.
+    await expect(page.locator('#sec-compromisos .deudas-vacio__tino')).toHaveAttribute('data-pose', 'separa', { timeout: 10_000 });
     await page.goto('/#fijos');
-    // factura: interina con-calendario.
-    await expect(page.locator('#sec-compromisos .fijos-vacio__tino')).toHaveAttribute('data-pose', 'con-calendario');
+    await expect(page.locator('#sec-compromisos .fijos-vacio__tino')).toHaveAttribute('data-pose', 'factura');
     await page.goto('/#presupuesto');
-    // ataja: interina explica.
-    await expect(page.locator('#sec-presupuesto .limites-vacio__tino')).toHaveAttribute('data-pose', 'explica');
+    await expect(page.locator('#sec-presupuesto .limites-vacio__tino')).toHaveAttribute('data-pose', 'ataja');
     await page.goto('/#gast');
-    // anota: interina explica.
-    await expect(page.locator('#lista-gastos .dia-nuevo__tino')).toHaveAttribute('data-pose', 'explica');
+    await expect(page.locator('#lista-gastos .dia-nuevo__tino')).toHaveAttribute('data-pose', 'anota');
   });
 
   for (const [ancho, alto, letra, pct] of [[320, 640, '20.8px', 130], [360, 740, '18.4px', 115]]) {

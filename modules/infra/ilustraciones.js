@@ -124,6 +124,14 @@ export const TINO_ORIGINAL = Object.freeze({
   'con-calendario': { ancho: 619, alto: 738 },
   'meta-cumplida':  { ancho: 978, alto: 781 },
   tranquilo:        { ancho: 1240, alto: 727 },
+  // ORI.2 (ADR 215 D7): las poses de cada lugar. La factura venía con la mesa
+  // de trabajo más grande que el dibujo: su viewBox se ajustó al dibujo.
+  anota:            { ancho: 627, alto: 930 },
+  ataja:            { ancho: 2448, alto: 1634 },
+  separa:           { ancho: 1229, alto: 1124 },
+  factura:          { ancho: 229, alto: 228 },
+  frasco:           { ancho: 141, alto: 201 },
+  cuenta:           { ancho: 158, alto: 170 },
 });
 
 /**
@@ -134,15 +142,9 @@ export const TINO_ORIGINAL = Object.freeze({
  */
 export const POSE_TINO_INTERINA = Object.freeze({
   fantasma:          'con-lupa',   // Gastos fantasma: Tino encontró algo
-  ataja:             'explica',    // "¿Qué es un límite?"
   sorpresa:          'pensando',   // la alerta de un límite o un pago
   'sorpresa-cabeza': 'pensando',
-  separa:            'explica',    // Deudas sin registros: los dos grupos
-  anota:             'explica',    // ORI.1g (ADR 215 D7): Día a día, escribe en su libreta
-  factura:           'con-calendario', // ORI.1g (ADR 215 D7): Fijos, el recibo largo
-  frascos:           'explica',    // ORI.1b (ADR 215 D7): Reservas, semillas en frascos
   catalejo:          'anima',      // ORI.1b (ADR 215 D7): Metas, la meta a lo lejos
-  cuenta:            'explica',    // ORI.1c (ADR 215 D7): Mis cuentas, cuenta granos de café
   grafica:           'pensando',   // ORI.1e (ADR 215 D7): Análisis, lee una hoja de barras
 });
 

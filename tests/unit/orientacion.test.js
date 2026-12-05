@@ -168,7 +168,7 @@ describe('primera visita (D4)', () => {
 
 describe('htmlVacioCorto (ORI.1b, D1 y D4)', () => {
   const BASE = {
-    lugar: 'apartados', pose: 'frascos', titulo: 'Separa hoy lo que pagarás después',
+    lugar: 'apartados', pose: 'frasco', titulo: 'Separa hoy lo que pagarás después',
     linea: 'Como el SOAT o la matrícula.', primaria: { texto: 'Crear mi primera reserva', accion: 'nuevo-apartado' },
   };
 
@@ -189,8 +189,8 @@ describe('htmlVacioCorto (ORI.1b, D1 y D4)', () => {
     expect(v.querySelector('.vacio-corto__primaria').textContent).toBe('Crear mi primera reserva');
     expect(v.querySelector('.ver-para-que').dataset.lugar).toBe('apartados');
     expect(v.querySelector('.tino-sol').getAttribute('style')).toContain('--tino-sol:104px');
-    // La pose nueva se nombra; mientras llega, su interina.
-    expect(v.querySelector('.tino-sol').dataset.pose).toBe('explica');
+    // ORI.2: la pose del lugar, el dibujo de Esteban.
+    expect(v.querySelector('.tino-sol').dataset.pose).toBe('frasco');
     expect(st.config.seccionesVistas).toEqual(['apartados']);
   });
 

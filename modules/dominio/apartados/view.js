@@ -582,7 +582,7 @@ function _renderEmptyState() {
 function _vacioTelefono() {
   return htmlVacioCorto({
     lugar: 'apartados',
-    pose: 'frascos',
+    pose: 'frasco',
     titulo: 'Separa hoy lo que pagarás después',
     linea: 'Como el SOAT o la matrícula: Finko te dice cuánto apartar en cada pago.',
     primaria: { texto: 'Crear mi primera reserva', accion: 'nuevo-apartado' },

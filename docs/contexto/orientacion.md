@@ -1,6 +1,6 @@
 # Ficha de contexto: la orientación del teléfono
 
-> Revisado: 2026-12-04 (ORI.1g).
+> Revisado: 2026-12-05 (ORI.2a).
 
 > Cómo cada lugar del teléfono se explica solo y dice a dónde ir cuando lo que se busca vive en otro (iniciativa ORI.1, [ADR 215](../DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md), lienzo "Finko · Orientación, vacíos y Tino (móvil)"). Transversal: cada vacío sigue en la ficha de su sección; acá van las piezas comunes y dónde viven. Reglas de uso en [`README.md`](README.md).
 >
@@ -11,7 +11,7 @@
 ## El (?) y la hoja "¿Para qué sirve?"
 
 - **Objetivo**          : que la explicación de cada lugar quede a un toque, con datos o sin ellos (ADR 215 D2).
-- **Estado actual**     : estable. ORI.1 aplicada entera (1a a 1g, 2026-12-04); los dibujos nuevos de Tino esperan en ORI.2.
+- **Estado actual**     : estable. ORI.1 aplicada entera (1a a 1g, 2026-12-04); de los dibujos nuevos de Tino llegaron seis (ORI.2a) y cinco esperan en ORI.2b.
 - **Verificado contra** : ORI.1a (2026-12-04, ADR 215), capturas a 393 px en los dos temas.
 
 **Dónde vive**

@@ -1,6 +1,6 @@
 # Ficha de contexto: Identidad visual v3 y Tino en el adulto
 
-> Revisado: 2026-11-05.
+> Revisado: 2026-12-05 (ORI.2a).
 
 > El lenguaje visual de la app (paleta del isotipo, tipografía, forma, profundidad, banda de marca, tarjetas de identidad, barra de abajo) y Tino en la app del adulto (vacíos, bienvenida, explicación, celebraciones). Nace partida de [`sistema-visual.md`](sistema-visual.md), que estaba en su techo de 40 KB: allá sigue el color por sección, las tejas de marca y la navegación. Reglas de uso en [`README.md`](README.md).
 >
@@ -47,18 +47,18 @@
 ## Tino en la app del adulto
 
 - **Objetivo**          : que Tino acompañe donde suma (vacíos, bienvenida, explicación, celebración) con su dibujo original, nunca redibujado.
-- **Estado actual**     : estable.
-- **Verificado contra** : `67ba9df` más el ADR 130 (2026-11-05).
+- **Estado actual**     : estable. ORI.2a trajo seis poses de lugar; faltan cinco (ORI.2b).
+- **Verificado contra** : ORI.2a (2026-12-05), capturas de los seis vacíos a 393 px, a 360 px con la letra al 115 % y a 320 px al 130 %.
 
 **Dónde vive**
 
 | Pieza | Archivo | Ancla | Línea |
 |---|---|---|---|
-| Los catorce dibujos originales | `assets/tino/` | `tino-<pose>.svg` | - |
+| Los veinte dibujos originales (más la hamaca) | `assets/tino/` | `tino-<pose>.svg` | - |
 | Tino sobre su sol (HTML) | `modules/infra/ilustraciones.js` | `htmlTinoSol()`, `TINO_ORIGINAL` | ~86 |
 | Encaje de los dibujos anchos | `modules/infra/ilustraciones.js` | `encajeTinoSol()` | ~138 |
 | Pose por sección del vacío | `modules/ui/proposito.js` | `TINO_POR_SECCION` | ~80 |
-| Poses pedidas que aún no llegan (ADR 215 D7, ORI.2) | `modules/infra/ilustraciones.js` | `POSE_TINO_INTERINA`: cada lugar pide su pose por nombre y se pinta la interina | - |
+| Poses pedidas que aún no llegan (ADR 215 D7, ORI.2b: `fantasma`, `sorpresa`, `sorpresa-cabeza`, `catalejo`, `grafica`) | `modules/infra/ilustraciones.js` | `POSE_TINO_INTERINA`: cada lugar pide su pose por nombre y se pinta la interina | - |
 | "¿Cómo salir más rápido?" | `modules/dominio/compromisos/views/estrategia.js` | `plan-salida__tino`, `estrategia-card__tino` | ~110 |
 | Movimientos vacío y sin resultados | `modules/dominio/movimientos/view.js` | `empty-state__tino` | ~560 |
 | "Nada que atender hoy" | `modules/ui/atencion-hoy.js` | `atencion-hoy__tino` | ~441 |
@@ -78,6 +78,7 @@
 
 - Un aviso con Tino vive 7 s sobre la barra: una prueba E2E que toque algo en esa franja justo después de crear el primer ingreso, la primera reserva, el primer límite o la primera meta puede chocar con él.
 - Una descarga de la nube que traiga un solo ingreso a un teléfono sin ingresos se celebra como primer ingreso: es el único caso que la regla "de 0 a exactamente 1" no distingue.
+- Un SVG con la mesa de trabajo más grande que el dibujo sale diminuto en el sol: antes de sumarlo, medir su caja (`getBBox()` del `<svg>`) contra el `viewBox`. Los originales la llenan entera; `tino-factura.svg` llegó al 21 % y se le ajustó solo el `viewBox`.
 - Desde que el catálogo de novedades tiene entradas (ADR 130 D3), un estado guardado con `_version` 32 o más y un `config` sin `ultimaVersionVista` abre el modal al arrancar: la migración v32 solo rellena ese campo por debajo de la 32. Una semilla E2E así taparía los clics; las de hoy van por debajo o sin `_version`.
 
 **Cambios realizados**
@@ -85,6 +86,7 @@
 - 2026-11-05 ADR 127 D6 y D9: Tino en vacíos, bienvenida, distribución y celebraciones.
 - 2026-11-05 ADR 129: las ocho poses de la ronda 2, cada una en su vacío o aviso; los dibujos anchos caben en el sol con `encajeTinoSol()`.
 - 2026-11-05 ADR 130: Tino en el paso del nombre del onboarding y en las novedades; primera entrada del catálogo (672).
+- 2026-12-05 ORI.2a ([ADR 215](../DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D7): llegan `anota`, `ataja`, `separa`, `factura`, `frasco` y `cuenta`; salen de las interinas.
 
 **Cambios pendientes**
 

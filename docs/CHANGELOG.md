@@ -1,6 +1,6 @@
 # Changelog - Finko Claude
 
-> Revisado: 2026-12-04.
+> Revisado: 2026-12-05.
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/).
 Versiones en [Semantic Versioning](https://semver.org/lang/es/).
@@ -11,6 +11,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 ---
 
 ## Mes corriente (2026-12)
+
+### feat(orientacion): ORI.2a, seis dibujos de Tino en su lugar · 2026-12-05
+
+[ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D7. Ficha: [`contexto/identidad.md`](contexto/identidad.md). SW v910. Llegan seis de los once SVG que dibuja Esteban; los otros cinco quedan en ORI.2b.
+
+- **Las poses**: Día a día `anota` (en el teléfono y en el vacío de escritorio, el que pedía el [ADR 161](DECISIONS/161-dia-a-dia-tino-anota-sin-flecha.md) D1), Deudas `separa`, Fijos `factura`, Límites `ataja`, Reservas `frasco` y Mis cuentas `cuenta`. Salen de `POSE_TINO_INTERINA`; siguen como interinas `fantasma`, `sorpresa`, `sorpresa-cabeza`, `catalejo` y `grafica`.
+- **Los archivos entran como los quince originales**, sin cambiar un trazo: solo sale el envoltorio de Illustrator (`<metadata>`, `id` y `data-name` de la capa). `tino-factura.svg` traía la mesa de trabajo más grande que el dibujo (el dibujo ocupaba el 21 %): su `viewBox` se ajustó a la caja del dibujo para que no salga diminuto en el sol.
+- **Reservas es `frasco`, no `frascos`**: Esteban dibujó un frasco y así nombró el archivo; la clave de la pose sigue al archivo.
+- **Lo demás no cambia**: cada lugar ya pedía su pose por nombre; tamaños y textos quedan iguales. `ataja` y `separa` son más anchos que altos y caen en el encaje de dibujo ancho. Visto a 393 px, a 360 px con la letra al 115 % y a 320 px al 130 %: nada se corta ni se sale de su celda.
 
 ### feat(orientacion): ORI.1g, el error de saldo, las poses y el riel · 2026-12-04
 

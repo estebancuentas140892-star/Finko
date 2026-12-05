@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-04. Última tarea cerrada: ORI.1g, el error de saldo, las poses y el riel (ADR 215).
+> Revisado: 2026-12-05. Última tarea cerrada: ORI.2a, seis dibujos de Tino en su lugar (ADR 215).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 6775/6775 (2026-12-04, ORI.1g) |
-| Tests E2E | 797/797 (2 saltadas) (2026-12-04, ORI.1g, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 6775/6775 (2026-12-05, ORI.2a) |
+| Tests E2E | 797/797 (2 saltadas) (2026-12-05, ORI.2a, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15; la primera corrida en frío da 91) |
 | Cobertura lógica | 99,6 % líneas |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**ORI.2a - seis dibujos de Tino, 2026-12-05**
+Día a día, Deudas, Fijos, Límites, Reservas y Mis cuentas con su pose dibujada; quedan cinco ([ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md)). SW v910.
 
 **ORI.1g - error de saldo, poses y riel, 2026-12-04**
 Sin saldo, "Elegir otra cuenta" va primero; pestañas en riel; ORI.1 entera ([ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md)). SW v909.
@@ -37,14 +40,11 @@ Más, Movimientos, Calendario y Análisis dicen de dónde se llenan; el Calendar
 **ORI.1d - los puentes de Gastos, 2026-12-04**
 Fijos lleva a Deudas, Deudas a Me deben, el fijo a la deuda y la persona al préstamo; Límites dice con qué se mide. "Por pagar" sale del teléfono ([ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md)). SW v906.
 
-**ORI.1c - Mis cuentas y Me deben, 2026-12-04**
-Sin banner: Mis cuentas con los cuatro tipos en tejas de 2 x 2 y Me deben con un título, el vale y Tino; todo cabe al 115 % ([ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md)). SW v905.
-
 ---
 
 ## 3. Qué sigue
 
-- **Orientación del teléfono** ([ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md)): ORI.1 entera. ORI.2 espera los SVG de Tino ([`board/transversal.md`](board/transversal.md)); falta el Redmi al 115 %.
+- **Orientación del teléfono** ([ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md)): ORI.1 entera; de ORI.2 llegaron seis dibujos de Tino y faltan cinco ([`board/transversal.md`](board/transversal.md)); falta el Redmi al 115 %.
 - **Ahorro, Calendario y Análisis, Mis cuentas y Me deben** ([ADR 212](DECISIONS/212-ahorro-del-lienzo.md) a [214](DECISIONS/214-compromiso-del-fondo-en-inicio.md), [211](DECISIONS/211-calendario-y-analisis-en-el-telefono.md), [210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md)): lienzos aplicados enteros. Falta el Redmi al 115 %.
 - **Cada dato en su sitio** ([ADR 202](DECISIONS/202-cada-dato-en-su-sitio.md), [203](DECISIONS/203-lo-esencial-en-la-fila-el-resto-en-la-factura.md)): SIT.1 y SIT.2 aplicadas enteras; Movimientos ya usa la fila de Día a día en el teléfono ([ADR 204](DECISIONS/204-movimientos-con-la-fila-de-dia-a-dia.md)).
 - **Movimientos, Gastos y teléfonos** ([ADR 200](DECISIONS/200-movimientos-buscar-y-filtrar.md), [199](DECISIONS/199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md), [198](DECISIONS/198-gastos-accesibles.md)): lienzos aplicados. Falta TalkBack, `text-scale` en el Redmi al 115 % y la isla de un iPhone instalado.

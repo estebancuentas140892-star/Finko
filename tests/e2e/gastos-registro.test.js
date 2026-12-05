@@ -34,7 +34,7 @@ test.describe('GAS.3: Registrar gasto (ADR 156)', () => {
     await page.goto('/#gast');
     const vacio = page.locator('#lista-gastos .dia-nuevo');
     await expect(vacio.locator('.dia-nuevo__titulo')).toHaveText('Aquí verás en qué se va tu dinero', { timeout: 10_000 });
-    await expect(vacio.locator('.tino-sol')).toHaveAttribute('data-pose', 'explica');
+    await expect(vacio.locator('.tino-sol')).toHaveAttribute('data-pose', 'anota');
     await expect(vacio.locator('.dia-nuevo__cta')).toHaveCount(0);
     await expect(vacio.locator('.dia-nuevo__teja')).toHaveText(['Mercado', 'Restaurantes', 'Bus, taxi y apps', 'Café']);
     await expect(vacio.locator('.dia-nuevo__pista')).toHaveCount(0);

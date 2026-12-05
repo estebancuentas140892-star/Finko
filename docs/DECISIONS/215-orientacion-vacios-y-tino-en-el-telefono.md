@@ -1,6 +1,6 @@
 # ADR 215 - Orientación, vacíos y Tino en el teléfono
 
-**Estado:** Aceptada el 2026-12-04. Aplicada entera el 2026-12-04 (ORI.1a a ORI.1g); quedan los SVG de Tino que entrega Esteban (ORI.2, [`board/transversal.md`](../board/transversal.md)) y la prueba en el Redmi con la letra al 115 %.
+**Estado:** Aceptada el 2026-12-04. Aplicada entera el 2026-12-04 (ORI.1a a ORI.1g). De los once SVG de Tino que entrega Esteban llegaron seis el 2026-12-05 (ORI.2a); quedan cinco (ORI.2b, [`board/transversal.md`](../board/transversal.md)) y la prueba en el Redmi con la letra al 115 %.
 **Fecha:** 2026-12-04
 **Autores:** el lienzo "Finko · Orientación, vacíos y Tino (móvil)" de Claude Design, aplicado entero por pedido de Esteban.
 **Relación:** Cambia, solo bajo 1024px, el [ADR 016](016-banner-proposito-de-seccion.md) (el banner de propósito como vacío) y el [ADR 107](107-el-peso-de-cada-cosa.md) D5. Cambia la hamaca del [ADR 155](155-inicio-tino-descansa-en-la-hamaca.md) y del [ADR 153](153-inicio-control-del-pago-y-desplegable-de-cuentas.md) D7, las poses del [ADR 129](129-tino-ronda-2-en-el-adulto.md) D3 y del [ADR 188](188-gastos-especificacion-integral.md), y el tono del [ADR 094](094-tino-el-guatin.md) D2 y del [ADR 127](127-identidad-bosque-y-sol.md) D6 para la pose atenta. Mantiene la cabecera "Ahorro" del [ADR 213](213-ahorro-sin-todo-como-gastos.md) y el puente de Día a día del ADR 188. Escritorio no cambia.

@@ -10,7 +10,7 @@
  *     o los usuarios seguirán viendo la versión vieja.
  */
 
-const CACHE_NAME = 'finko-v909';
+const CACHE_NAME = 'finko-v910';
 
 // ── Assets críticos - si falla uno, el install falla (correcto) ───────────
 const CORE_ASSETS = [
@@ -323,6 +323,13 @@ const OPTIONAL_ASSETS = [
   './assets/tino/tino-con-calendario.svg',
   './assets/tino/tino-meta-cumplida.svg',
   './assets/tino/tino-tranquilo.svg',
+  // ORI.2 (ADR 215 D7): la pose de cada lugar.
+  './assets/tino/tino-anota.svg',
+  './assets/tino/tino-ataja.svg',
+  './assets/tino/tino-separa.svg',
+  './assets/tino/tino-factura.svg',
+  './assets/tino/tino-frasco.svg',
+  './assets/tino/tino-cuenta.svg',
   // ADR 155: "Todo al día" en Inicio.
   './assets/tino/tino-hamaca.svg',
 

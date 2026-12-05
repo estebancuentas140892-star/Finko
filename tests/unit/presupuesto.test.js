@@ -1854,8 +1854,8 @@ describe('Límites en el teléfono (ADR 132 D8)', () => {
     expect(panel().querySelector('.limites-vacio--chico')).not.toBeNull();
     expect(panel().querySelector('.limites-vacio__texto')).toBeNull();
     expect(panel().querySelector('.puente')).toBeNull();
-    // ORI.1g (ADR 215 D7): el paraguas es del Fondo; Límites ataja (interina explica).
-    expect(panel().querySelector('.limites-vacio__tino').dataset.pose).toBe('explica');
+    // ORI.1g (ADR 215 D7): el paraguas es del Fondo; Límites ataja (ORI.2).
+    expect(panel().querySelector('.limites-vacio__tino').dataset.pose).toBe('ataja');
     const masUsa = panel().querySelector('.limites-empieza');
     expect(masUsa.dataset.categoria).toBe('Mercado');
     expect(masUsa.querySelector('.limites-empieza__k').textContent).toBe('La que más usas');

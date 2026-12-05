@@ -1095,10 +1095,11 @@ function _renderEmptyState() {
   // GAS.3 (ADR 156 D2): sin botón propio. Registrar es del botón central de
   // la barra (ADR 148), y el halo late en él; en escritorio, del primario
   // del encabezado. Cada ancho lee su frase (CSS). GAS.5a (ADR 161 D1):
-  // la flecha punteada se fue (era ruido).
+  // la flecha punteada se fue (era ruido). ORI.2 (ADR 215 D7): Tino anota
+  // en su libreta, el dibujo de Esteban.
   return `
     <div class="gastos-empty gastos-empty--primera">
-      ${htmlTinoSol('explica', { tamano: 136, clase: 'gastos-empty__tino' })}
+      ${htmlTinoSol('anota', { tamano: 136, clase: 'gastos-empty__tino' })}
       <p class="gastos-empty__title">Anota tu primera compra</p>
       <p class="gastos-empty__desc gastos-empty__desc--movil">Toca el botón <b class="gastos-empty__mas">+</b> de abajo y regístrala en tres pasos.</p>
       <p class="gastos-empty__desc gastos-empty__desc--escritorio">Usa «Registrar gasto», arriba, y verás aquí a dónde se va tu dinero.</p>
