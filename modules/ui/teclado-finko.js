@@ -180,6 +180,35 @@ export function porcentajeEnPalabras(valor, unidad = 'EA') {
   return texto.charAt(0).toUpperCase() + texto.slice(1);
 }
 
+/**
+ * ENT.3 (ADR 218 D7): la unidad de una cantidad, en singular y en plural, y
+ * si la palabra es femenina ("veintiuna cuotas", "veintiún meses").
+ */
+export const UNIDADES_CANTIDAD = Object.freeze({
+  cuotas: { una: 'cuota', varias: 'cuotas', femenina: true },
+  meses:  { una: 'mes',   varias: 'meses',  femenina: false },
+});
+
+/**
+ * Una cantidad en palabras con su unidad: "Veinticuatro cuotas", "Una
+ * cuota", "Seiscientas cuotas", "Doce meses". Pura. Lo que no es un entero de
+ * 1 a 999 devuelve ''.
+ *
+ * @param {string|number} valor
+ * @param {'cuotas'|'meses'|string} unidad
+ * @returns {string}
+ */
+export function cantidadEnPalabras(valor, unidad) {
+  const s = String(valor ?? '').trim();
+  if (!/^\d{1,3}$/.test(s) || Number(s) === 0) return '';
+  const n = Number(s);
+  const u = UNIDADES_CANTIDAD[unidad];
+  let texto = _hasta999(n);
+  if (u?.femenina) texto = texto.replace(/ientos/g, 'ientas').replace(/veintiún$/, 'veintiuna').replace(/(^|\s)un$/, '$1una');
+  if (u) texto += ` ${n === 1 ? u.una : u.varias}`;
+  return texto.charAt(0).toUpperCase() + texto.slice(1);
+}
+
 /** ¿El modo escribe una coma? */
 const _conComa = (modo) => modo === 'decimal' || modo === 'porcentaje';
 
@@ -260,7 +289,9 @@ export function escritoEnBarra(valor, modo = '', unidad = '') {
     return n > 0 ? f(n) : 'Sin escribir';
   }
   if (!v) return 'Sin escribir';
-  const u = modo === 'porcentaje' ? ` ${UNIDADES_TASA[unidad]?.corta ?? '%'}` : '';
+  const cantidad = UNIDADES_CANTIDAD[unidad];
+  const u = modo === 'porcentaje' ? ` ${UNIDADES_TASA[unidad]?.corta ?? '%'}`
+    : cantidad ? ` ${v === '1' ? cantidad.una : cantidad.varias}` : '';
   return `${v.replace('.', ',')}${u}`;
 }
 
@@ -434,7 +465,9 @@ export function montarTecladoFinko(raiz, campo, lectura = null, { vacio = '', si
   const leer = () => {
     apagar();
     if (!lectura) return;
-    const palabras = modo === 'porcentaje' ? porcentajeEnPalabras(campo.value, unidad) : montoEnPalabras(desdeMiles(campo.value) ?? 0);
+    const palabras = modo === 'porcentaje' ? porcentajeEnPalabras(campo.value, unidad)
+      : modo === 'entero' ? cantidadEnPalabras(campo.value, unidad)
+        : montoEnPalabras(desdeMiles(campo.value) ?? 0);
     lectura.textContent = palabras || vacio;
     lectura.classList.toggle('pmonto__lee--vacia', !palabras);
   };

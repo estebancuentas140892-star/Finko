@@ -42,7 +42,7 @@ Las tarjetas del tablero, **en orden de valor** desde la poda del 2026-11-13 ([A
 
 | ID | Título | Sección | Prioridad | Depende de |
 |---|---|---|---|---|
-| ENT | Un teclado para cada dato: ENT.3 a ENT.5 (cantidad, montos sueltos, texto por propósito) | Transversal | alta | nada |
+| ENT | Un teclado para cada dato: ENT.4 y ENT.5 (montos sueltos, texto por propósito) | Transversal | alta | nada |
 | ORI.2 | Los dibujos nuevos de Tino (faltan cinco SVG de once; mientras, interinas) | Transversal | media | SVG de Esteban |
 | REV.3b | La app instalada tiene tus datos y la versión publicada (absorbe REV.5) | Transversal | alta | una prueba en un iPhone real y los datos del teléfono de Esteban |
 | GAS.15 | Las pantallas del lienzo "Gastos · Rediseño integral" (páginas 3 a 7 y 9) | Gastos y Deudas | alta | nada |

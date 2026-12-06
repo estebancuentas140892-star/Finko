@@ -621,9 +621,10 @@ function _formInversionPapel(fechaInicio, inversion) {
                autocomplete="off" placeholder="0" value="${_esc(tasa)}" />
       </div>
       <div class="form-group inv-plazo" data-opcional="Plazo" data-pregunta-id="plazo" data-titulo-opcional="¿A cuántos meses?"
-           data-ayuda="Hasta cuándo queda quieta. Sin plazo no se proyecta." data-papel-mas-sub="Cuándo vence" data-papel-en-tarjeta data-resumen-sufijo=" meses">
+           data-ayuda="Hasta cuándo queda quieta. Sin plazo no se proyecta." data-papel-mas-sub="Cuándo vence" data-papel-en-tarjeta data-resumen-sufijo=" meses"
+           data-atajos='[{"t":"Sin plazo fijo","v":0}]'>
         <label for="inv-plazo" class="label">Plazo en meses</label>
-        <input id="inv-plazo" name="plazoMeses" class="input" type="text" inputmode="numeric" data-teclado="entero" data-teclado-max="3"
+        <input id="inv-plazo" name="plazoMeses" class="input" type="text" inputmode="numeric" data-teclado="entero" data-teclado-unidad="meses" data-teclado-max="3"
                autocomplete="off" placeholder="0" value="${_esc(plazo)}" />
       </div>
       <div class="form-group" data-opcional="Fecha de inicio" data-pregunta-id="fecha" data-titulo-opcional="¿Cuándo empezó?">

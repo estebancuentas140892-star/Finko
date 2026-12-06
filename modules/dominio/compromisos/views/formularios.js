@@ -1458,6 +1458,7 @@ ${tarjeta ? '' : cupoHtml}
       <div class="form-group" data-opcional="Cuotas que faltan" data-resumen-sufijo=" cuotas"${tarjeta ? ' hidden' : ''}>
         <label for="comp-cuotas-restantes" class="label">¿Cuántas cuotas te faltan? <span class="form-optional">Opcional</span></label>
         <input id="comp-cuotas-restantes" name="cuotasRestantes" class="input" type="number" min="1" max="600" step="1" inputmode="numeric"
+               data-teclado="entero" data-teclado-unidad="cuotas" data-teclado-max="3"
                placeholder="Ej. 24" autocomplete="off" value="${modoEdit && deuda.cuotasRestantes ? _esc(deuda.cuotasRestantes) : ''}" />
         <p class="form-hint">Está en tu extracto o en la app del banco. Si no lo sabes, déjalo en blanco.</p>
       </div>

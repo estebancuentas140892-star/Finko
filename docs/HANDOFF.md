@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-06. Última tarea cerrada: ENT.2, el teclado de porcentaje (ADR 218).
+> Revisado: 2026-12-06. Última tarea cerrada: ENT.3, el teclado de cantidad (ADR 218).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 6906/6906 (2026-12-06, ENT.2) |
-| Tests E2E | 867/867 (2 saltadas) (2026-12-06, ENT.2, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 6909/6909 (2026-12-06, ENT.3) |
+| Tests E2E | 870/870 (2 saltadas) (2026-12-06, ENT.3, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**ENT.3 - el teclado de cantidad, 2026-12-06**
+Las cuotas que faltan y el plazo de la inversión sin coma ni "000", con "12 cuotas" y su lectura; 700 cuotas no sigue, en ámbar. "Sin plazo fijo · 0" ([ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md) D7). SW v922.
 
 **ENT.2 - el teclado de porcentaje, 2026-12-06**
 Las tasas de deuda, Me deben e inversión con coma, "% E.A." o "% al mes" y su lectura; se guardan con punto (`formdata`). 0,28 % E.A. ofrece "Usar 28 %" ([ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md) D5 y D6). SW v921.
@@ -36,9 +39,6 @@ Cuenta, saldo o separado, el espacio de su entidad (Bolsillo, Cajita) y su nombr
 
 **AHO.4h - registrar una inversión, 2026-12-06**
 Tejas, el origen con lo que le queda a cada cuenta, la tasa con coma y el plazo; lo tuyo y lo del tiempo en la barra, "Deshacer" ([ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md)). SW v918.
-
-**AHO.4g - aportar a una reserva y "Ya la usé", 2026-12-06**
-La barra con la rayita de hoy, "Te pones al día", "Te toca"; "Ya la usé" en tinta y coral, los dos con "Deshacer" ([ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md)). SW v917.
 
 ---
 

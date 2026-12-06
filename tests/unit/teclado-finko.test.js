@@ -9,12 +9,13 @@
  *   "borrar".
  * - ENT.2 (ADR 218 D5): el teclado de porcentaje, su lectura y sus teclas
  *   apagadas.
+ * - ENT.3 (ADR 218 D7): el teclado de cantidad y su lectura con la unidad.
  */
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import {
   aplicarTecla, montoEnPalabras, htmlTecladoFinko, montarTecladoFinko, DIGITOS_MAX,
-  escritoEnBarra, recogerBandeja, BORRAR_TODO_MS, porcentajeEnPalabras, decimalesDe,
+  escritoEnBarra, recogerBandeja, BORRAR_TODO_MS, porcentajeEnPalabras, decimalesDe, cantidadEnPalabras,
 } from '../../modules/ui/teclado-finko.js';
 import { S } from '../../modules/core/state.js';
 
@@ -403,5 +404,47 @@ describe('ENT.2 (ADR 218 D5) - el teclado de porcentaje', () => {
     expect(campo.value).toBe('12,45');
     expect(escritoEnBarra('28.5', 'porcentaje', 'EA')).toBe('28,5 % E.A.');
     expect(escritoEnBarra('10', 'porcentaje', 'mensual')).toBe('10 % al mes');
+  });
+});
+
+describe('ENT.3 (ADR 218 D7) - el teclado de cantidad', () => {
+  const matchMediaReal = window.matchMedia;
+  afterEach(() => { window.matchMedia = matchMediaReal; });
+
+  it('cantidadEnPalabras dice la unidad y concuerda con ella', () => {
+    expect(cantidadEnPalabras('24', 'cuotas')).toBe('Veinticuatro cuotas');
+    expect(cantidadEnPalabras('1', 'cuotas')).toBe('Una cuota');
+    expect(cantidadEnPalabras('21', 'cuotas')).toBe('Veintiuna cuotas');
+    expect(cantidadEnPalabras('31', 'cuotas')).toBe('Treinta y una cuotas');
+    expect(cantidadEnPalabras('101', 'cuotas')).toBe('Ciento una cuotas');
+    expect(cantidadEnPalabras('100', 'cuotas')).toBe('Cien cuotas');
+    expect(cantidadEnPalabras('200', 'cuotas')).toBe('Doscientas cuotas');
+    expect(cantidadEnPalabras('600', 'cuotas')).toBe('Seiscientas cuotas');
+    expect(cantidadEnPalabras('1', 'meses')).toBe('Un mes');
+    expect(cantidadEnPalabras('21', 'meses')).toBe('Veintiún meses');
+    expect(cantidadEnPalabras('12', 'meses')).toBe('Doce meses');
+    expect(cantidadEnPalabras('', 'cuotas')).toBe('');
+    expect(cantidadEnPalabras('0', 'cuotas')).toBe('');
+    expect(cantidadEnPalabras('1000', 'cuotas')).toBe('');
+  });
+
+  it('la barra recogida dice la cantidad con su unidad, en singular o plural', () => {
+    expect(escritoEnBarra('24', 'entero', 'cuotas')).toBe('24 cuotas');
+    expect(escritoEnBarra('1', 'entero', 'cuotas')).toBe('1 cuota');
+    expect(escritoEnBarra('12', 'entero', 'meses')).toBe('12 meses');
+    expect(escritoEnBarra('3', 'entero')).toBe('3');
+    expect(escritoEnBarra('', 'entero', 'cuotas')).toBe('Sin escribir');
+  });
+
+  it('el teclado de una cantidad lee las cuotas en palabras, sin coma ni "000"', () => {
+    window.matchMedia = () => ({ matches: true, addEventListener() {} });
+    document.body.innerHTML = `<input id="c" type="text" data-teclado-unidad="cuotas" /><p id="lee"></p><div id="raiz">${htmlTecladoFinko({ modo: 'entero' })}</div>`;
+    const raiz = document.getElementById('raiz');
+    const campo = document.getElementById('c');
+    montarTecladoFinko(raiz, campo, document.getElementById('lee'), { modo: 'entero', max: 3 });
+    expect(raiz.querySelector('[data-tecla=","]')).toBeNull();
+    for (const t of ['2', '4']) raiz.querySelector(`[data-tecla="${t}"]`).click();
+    expect(campo.value).toBe('24');
+    expect(document.getElementById('lee').textContent).toBe('Veinticuatro cuotas');
   });
 });

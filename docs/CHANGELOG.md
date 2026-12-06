@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(captura): ENT.3, el teclado de cantidad para las cuotas y el plazo, con su unidad y su rango · 2026-12-06
+
+[ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md) D7. Fichas: [`contexto/entrada.md`](contexto/entrada.md). SW v922. Tercera rebanada del lienzo "Finko · Un teclado para cada dato": las cuotas y el plazo abrían el teclado numérico del teléfono.
+
+- **Sin coma y sin "000"** en "¿Cuántas cuotas te faltan?" y el plazo de la inversión, con la unidad pegada a la cifra ("1 cuota", "12 cuotas", "6 meses") y la lectura ("Doce cuotas", "Veintiuna cuotas"). El campo guarda el número de siempre.
+- **El rango sale del campo**: 700 cuotas no sigue; el renglón va en ámbar con "600 cuotas es lo máximo." y lo escrito se queda. Escribir otra vez quita el aviso.
+- **"Sin plazo fijo · 0"** en el plazo de la inversión, desde su ayuda. Los meses del fondo ya eran fichas (AHO.4).
+- **Pruebas**: unitarias de `cantidadEnPalabras` y la barra; `teclado-cantidad.test.js` (3 E2E: unidad y lectura, el tope de 600, la ficha del plazo, axe).
+
 ### feat(captura): ENT.2, el teclado de porcentaje para las tasas, con su unidad y el aviso de la tasa baja · 2026-12-06
 
 [ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md) D5 y D6. Fichas: [`contexto/entrada.md`](contexto/entrada.md). SW v921. Segunda rebanada del lienzo "Finko · Un teclado para cada dato": las tasas abrían el teclado decimal del teléfono.

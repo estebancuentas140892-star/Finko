@@ -185,7 +185,7 @@ import { esc as _esc, f } from '../infra/utils.js';
 import { desdeMiles, miles } from '../infra/miles.js';
 import { mostrarErroresForm } from '../infra/form-errors.js';
 import { marcarCambios } from './hojas.js';
-import { htmlTecladoFinko, montarTecladoFinko, recogerBandeja, UNIDADES_TASA } from './teclado-finko.js';
+import { htmlTecladoFinko, montarTecladoFinko, recogerBandeja, UNIDADES_TASA, UNIDADES_CANTIDAD } from './teclado-finko.js';
 import { vigilarToques } from './toque.js';
 import { vigilarTejas, medirTejas } from './tejas.js';
 import { ajustarCifra } from '../infra/cifra-que-cabe.js';
@@ -439,7 +439,8 @@ export function montarPreguntas(form, overlay, { reabierta }) {
         // ENT.2 (ADR 218 D5): la tasa lleva su "%", su unidad y su lectura, y
         // su teclado va con su grupo (el interés de una persona se esconde
         // con su interruptor). En la tarjeta viva la cifra ya se ve arriba.
-        const tasa = modo === 'porcentaje';
+        // ENT.3 (ADR 218 D7): una cantidad con su unidad ("24 cuotas") también.
+        const tasa = modo === 'porcentaje' || (modo === 'entero' && dinero.dataset.tecladoUnidad in UNIDADES_CANTIDAD);
         const lee = tasa && !('papelEnTarjeta' in bloque.dataset) ? _vestirPorcentaje(dinero) : null;
         const grupo = tasa ? dinero.closest('.form-group') : null;
         const destino = grupo && grupo !== bloque && bloque.contains(grupo) ? grupo : bloque;
@@ -1054,6 +1055,9 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     if (actual === 'resumen') return;
     const bloque = todos().find(b => idDe(b) === actual);
     if (!bloque || !respondida(bloque)) return;
+    // ENT.3 (ADR 218 D7): una cantidad fuera de su mínimo o su máximo no
+    // sigue; se valida al confirmar, no en cada tecla, y no se borra.
+    if (_fueraDeRango(bloque)) return;
     // AHO.4a (ADR 216 D5): el dominio puede decidir otra cosa antes de
     // seguir (la cuenta no alcanza: "Elegir otra cuenta").
     if (papel && !form.dispatchEvent(new CustomEvent('preguntas:seguir', { cancelable: true, detail: { id: actual } }))) return;
@@ -1385,10 +1389,57 @@ function _vestirPorcentaje(input) {
   caja.className = 'kp-cifra';
   input.before(caja);
   caja.append(input);
-  caja.insertAdjacentHTML('beforeend', `<span class="kp-cifra__u" aria-hidden="true">${_esc(UNIDADES_TASA[input.dataset.tecladoUnidad]?.corta ?? '%')}</span>`);
+  // ENT.3: una cantidad dice su unidad en singular o plural ("1 cuota", "24 cuotas").
+  const cantidad = input.dataset.teclado === 'entero' ? UNIDADES_CANTIDAD[input.dataset.tecladoUnidad] : null;
+  const unidad = () => (cantidad ? (input.value.trim() === '1' ? cantidad.una : cantidad.varias) : UNIDADES_TASA[input.dataset.tecladoUnidad]?.corta ?? '%');
+  caja.insertAdjacentHTML('beforeend', `<span class="kp-cifra__u" aria-hidden="true">${_esc(unidad())}</span>`);
+  if (cantidad) input.addEventListener('input', () => { caja.querySelector('.kp-cifra__u').textContent = unidad(); });
   caja.insertAdjacentHTML('afterend', `<p class="kp-cifra__lee" id="${_esc(input.id || 'tasa')}-lee" aria-live="polite"></p>`);
   input.setAttribute('aria-describedby', [input.getAttribute('aria-describedby'), `${input.id || 'tasa'}-lee`].filter(Boolean).join(' '));
   return caja.nextElementSibling;
+}
+
+/**
+ * ENT.3 (ADR 218 D7): ¿la cantidad escrita se sale de su `min` o su `max`?
+ * Si se sale, el campo va en ámbar y la bandeja dice qué hacer ("600 cuotas
+ * es lo máximo."); al escribir otra vez, el aviso se va.
+ * @param {HTMLElement} bloque
+ * @returns {boolean}
+ */
+function _fueraDeRango(bloque) {
+  const campo = bloque.querySelector('input[data-teclado="entero"][min], input[data-teclado="entero"][max]');
+  if (!campo) return false;
+  const v = campo.value.trim();
+  const n = Number(v);
+  const min = campo.hasAttribute('min') ? Number(campo.getAttribute('min')) : -Infinity;
+  const max = campo.hasAttribute('max') ? Number(campo.getAttribute('max')) : Infinity;
+  const u = UNIDADES_CANTIDAD[campo.dataset.tecladoUnidad];
+  const nombre = (k) => (u ? ` ${k === 1 ? u.una : u.varias}` : '');
+  let texto = '';
+  if (v !== '' && Number.isFinite(n)) {
+    if (n > max) texto = `${max}${nombre(max)} es lo máximo.`;
+    else if (n < min) texto = `Lo mínimo es ${min}${nombre(min)}.`;
+  }
+  let aviso = bloque.querySelector('[data-rango-aviso]');
+  if (!aviso && texto) {
+    const zona = campo.closest('.form-group')?.querySelector('.kp-zona') ?? null;
+    const p = document.createElement('p');
+    p.className = 'aviso-ambar kp-cifra__rango';
+    p.setAttribute('role', 'status');
+    p.dataset.rangoAviso = '';
+    if (zona) zona.before(p); else campo.closest('.kp-cifra, .form-group')?.after(p);
+    aviso = p;
+    campo.addEventListener('input', () => {
+      p.hidden = true;
+      campo.closest('.form-group')?.classList.remove('form-group--ambar');
+    });
+  }
+  if (aviso) {
+    aviso.textContent = texto;
+    aviso.hidden = !texto;
+  }
+  campo.closest('.form-group')?.classList.toggle('form-group--ambar', Boolean(texto));
+  return Boolean(texto);
 }
 
 /** ¿La pregunta se responde eligiendo (y avanza al tocar)? */
