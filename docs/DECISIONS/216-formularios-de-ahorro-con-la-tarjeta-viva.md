@@ -1,0 +1,125 @@
+# ADR 216 - Los formularios de Ahorro con la tarjeta viva
+
+**Estado:** Aceptada el 2026-12-05. En aplicación por rebanadas: AHO.4a (aportar a una meta) el 2026-12-05.
+**Fecha:** 2026-12-05
+**Autores:** el pedido de Esteban ("apliquemos todos los cambios sugeridos en este enlace"), con el lienzo de Claude Design "Finko · Formularios de Ahorro" (`https://claude.ai/artifact/VF3Y9e9MS8AzhTRAPsizCJ`, fuera del repo; diagnóstico, lenguaje, Metas, Fondo, Reservas, Inversión, campos y estados, oscuro, pruebas de ancho y letra, antes y después); Claude Opus 5.5 (implementación).
+**Relación:** **Revisa**, solo bajo 1024px, el [ADR 212](212-ahorro-del-lienzo.md) D5 (la libreta de una meta), D7 (nueva meta en papel), D8 (aportar a una meta en papel) y D9 (aportar al fondo en papel): el papel deja Ahorro y en su lugar va la tarjeta viva. **Revisa** el [ADR 062](062-toast-de-consecuencia-en-abono-y-aporte.md) para los aportes de Ahorro: el aviso dice la cifra y cómo quedó, y trae "Deshacer". **Extiende** el motor de preguntas y papel de los [ADR 208](208-papel-y-teclado.md) y [209](209-un-papel-para-cada-operacion.md) con una piel nueva. **Aplica** el [ADR 023](023-lenguaje-de-iconografia-propio.md) a las plantillas de reserva. Respeta el [ADR 009](009-consolidado-de-ahorro.md) (aportar al fondo no descuenta saldo) y la identidad del [ADR 127](127-identidad-bosque-y-sol.md). Escritorio no cambia.
+
+---
+
+## Contexto
+
+El lienzo revisó los once formularios de Ahorro en el teléfono (crear, aportar, consultar y editar una meta; activar, ajustar, aportar y el compromiso del fondo; crear, aportar y usar una reserva; registrar una inversión) y encontró cinco problemas:
+
+1. **Tres lenguajes en una sección.** Papel en Metas y en el aporte al fondo; preguntas sin vista previa en Reservas e Inversión; modal clásico en Ajustar fondo, Compromiso y Aportar a una reserva.
+2. **El papel vuelve el ahorro un recibo.** Sello, lomo y cortes dicen "comprobante"; la figura que se llena, lo propio de Ahorro, queda chica y vacía en una teja de 44 px.
+3. **Muchas palabras alrededor de una cifra.** La consecuencia del aporte se dice en frase, en barra y en porcentajes; el aporte al fondo explica dos veces que no sale de tus cuentas.
+4. **Pasos de más.** "Listo" y después "Aportar", cuando la cifra viene propuesta y la cuenta, elegida.
+5. **Instrucciones en vez de opciones.** "Pon 0 para quitar", "Déjalo en 0", "Usar este monto".
+
+La manera de escribir de Gastos, Deudas, Mis cuentas y Me deben (una pregunta a la vez, el teclado de Finko, lo que viene puesto no se pregunta) funciona y se conserva. Lo que cambia es la vista previa.
+
+## Decisión
+
+### D1. La tarjeta viva y su gramática
+
+El papel es la metáfora de Gastos: dinero que sale y deja un comprobante. Ahorro es dinero que se queda y crece, así que su vista previa es una **tarjeta viva**: el tono profundo de su lente, como las tarjetas de identidad (ADR 127), igual en claro y en oscuro, sin sello, sin lomo y sin cortes.
+
+- **Lleno** es lo que ya tienes, **rayado** lo que suma este movimiento y **punteado** lo que sale (usar una reserva).
+- **Un tono por lente:** Metas en morado, Fondo y Reservas en el verde de Ahorro, Inversión en turquesa, la salida en tinta y coral. La meta pasa al verde al lograrse.
+- **La figura es la medida de la lente** y es la misma de la lista: la silueta de la meta, los meses del fondo, la barra de la reserva con su rayita de hoy, lo tuyo y lo del tiempo en la inversión.
+- **La cifra manda:** grande, con su cursor y su lectura en palabras. Si no cabe, se achica hasta un límite; nunca se parte.
+
+La tarjeta es una piel del motor de papel (`data-papel-viva` en el formulario; `ui/tarjeta-viva.js` arma sus piezas). El motor, las preguntas, el teclado y la tira son los de siempre.
+
+### D2. Lo respondido es una ficha que se toca
+
+Completa, la tarjeta es el resumen: cada dato es una ficha de 44 px que abre solo su control. No hay pantalla de Revisar.
+
+### D3. Tres tamaños, que decide la pantalla
+
+**Completa** en el resumen y la ficha; **compacta** mientras respondes en una pantalla baja (figura de 80 y sin la lectura en palabras); **tira de 64 px** si aun así no cabe, que se abre con su botón. La pregunta y el botón final nunca se van.
+
+### D4. Una línea de consecuencia y el camino
+
+La consecuencia se dice una vez: una pastilla y una frase ("80 % → 90 % · Después te faltan $245.000"). Lo pendiente cabe en una línea "Falta...". Al elegir una fecha aparece **el camino**: un punto por aporte entre hoy y la fecha, con la cuota según tu frecuencia real de cobro (metas, reservas y el compromiso del fondo).
+
+### D5. Un toque para aportar
+
+La cifra viene propuesta y la cuenta elegida, así que el botón ya dice "Aportar $100.000" y aporta, sin "Listo" de por medio. Lo logístico vive abajo, cerca del pulgar: **"Sale de"** con lo que le queda a la cuenta, que se toca para cambiarla. Si no alcanza, "Sale de" pasa a ámbar con lo que tiene y lo que falta, y el botón dice **"Elegir otra cuenta"**. Sin cifra el botón se ve apagado; tocado, la pregunta dice lo que falta.
+
+### D6. El fondo se mide en tiempo
+
+Activar y ajustar son doce botones para los meses (1 a 12, 3 por defecto, puntos en el 3 y el 6 con el porqué); la tarjeta dibuja los meses y los llena con lo que ya tienes ("Te cubre 1 mes y 9 días de 3"). "Nada todavía" es una ficha. Sin gastos fijos los meses se dibujan sin pesos y una línea dice qué hacer.
+
+### D7. Ajustar el fondo dice lo que ajusta
+
+Ajustar abre completo, sin repetir nada. El monto se llama **"Al empezar"** y la tarjeta cuenta tus aportes aparte. "Desactivar fondo" queda abajo, separado y con lo que pasa.
+
+### D8. Aportar al fondo y tu compromiso
+
+El aporte viene con lo que falta del compromiso del período y dice lo que ganas: "Cubres hasta el 18 de enero · 5 días más". **"Sigue en tus cuentas"** es una pastilla que reemplaza los renglones de explicación. La fecha viene en hoy y la nota es opcional. El compromiso es una pregunta con las fichas "Sugerido" y "Sin compromiso" (se van "Usar este monto" y "Pon 0 para quitar"); con $0 el botón dice "Quitar compromiso" y el camino dice cuándo llegas a tus meses.
+
+### D9. Guardado: un aviso con "Deshacer"; el logro, con Tino
+
+La hoja se cierra y queda un aviso con la cifra y cómo quedó ("Aportaste $245.000 a Viaje" · "Llevas el 90 % · te faltan $245.000") y **"Deshacer"**, que devuelve todo como estaba (la meta, la cuenta y el registro del aporte). Cuando un aporte logra la meta, la hoja no se cierra: se vuelve **la celebración**, con Tino (el único lugar del flujo donde aparece), lo reunido, "Listo" y "Ver la meta". El aviso de celebraciones no la repite.
+
+### D10. Reservas: el pago al final del camino
+
+Crear una reserva empieza por las plantillas en tejas con **íconos de Finko**, no emoji (seis a la vista, "14 más" y "Escribir otro"). Tocar una pone el nombre y el ícono y avanza. La frecuencia de aporte viene de tu cobro y se toca en la tarjeta. La repetición se sigue activando en su ficha.
+
+### D11. Aportar y usar una reserva se ven distintos
+
+Aportar es el patrón del aporte a una meta, con la barra y la rayita de hoy ("Te pones al día"). **"Ya la usé"** es una hoja corta en tinta y coral: la barra vacía y punteada, qué pasa después (vuelve a $0 con la próxima fecha, o se cierra si no se repite) y que queda como gasto en Otros sin tocar tus cuentas.
+
+### D12. El error va en el dato, en ámbar
+
+Siempre en la pregunta con el problema, encima de su control y con cómo resolverlo; nunca un aviso suelto lejos de él.
+
+### D13. El ojo esconde pesos, no progreso
+
+Con el ojo cerrado se esconden los pesos que ya existen (lo reunido, lo que falta, el saldo de la cuenta); el porcentaje, la figura y la cifra que escribes, no.
+
+### D14. Nada se corta
+
+A 320 px con la letra al 130 %, nada se sale ni se parte: lo que no cabe baja de renglón, toma la fila o se recoge en la tira. Lo prueba `ahorro-tarjeta-viva.test.js`, con axe y zonas de 44 px en los dos temas.
+
+### Para decidir (resuelto con la opción del lienzo)
+
+- **Las plantillas de reserva con íconos de Finko:** sí. Se guarda el nombre del ícono de Finko; los emoji ya guardados se siguen leyendo (AHO.4f).
+- **"Empezar mi meta"** es el remate de la meta nueva (antes "Guardar meta").
+- **El camino del compromiso** dice cuándo llegas al fondo completo: es un cálculo con datos que ya existen, no un campo.
+- **Retirar dinero** de una meta, del fondo o de una inversión no existe y no se diseña; si se quiere, es una función nueva con su ADR.
+
+## Aplicación por rebanadas
+
+| Rebanada | Qué |
+|---|---|
+| AHO.4a | La tarjeta viva (piezas y motor) y aportar a una meta (D1 a D5, D9, D12 a D14). |
+| AHO.4b | Nueva meta y editar. |
+| AHO.4c | La ficha de la meta y cambiar solo la fecha. |
+| AHO.4d | Fondo: activar y ajustar (D6, D7). |
+| AHO.4e | Fondo: aportar y el compromiso (D8). |
+| AHO.4f | Reserva nueva con íconos de Finko (D10). |
+| AHO.4g | Reserva: aportar y "Ya la usé" (D11). |
+| AHO.4h | Inversión. |
+
+## Consecuencias
+
+- Ahorro habla un solo lenguaje en el teléfono. El papel sigue siendo de Gastos, Deudas, Mis cuentas y Me deben.
+- Cero campos nuevos: el mismo FormData, las mismas validaciones y el mismo modelo. El único dato que cambia de forma es el ícono de una reserva nueva (AHO.4f).
+- El motor de preguntas gana cuatro cosas que cualquier formulario en papel puede usar: el botón que se rotula solo (`data-seguir-guarda`, `data-seguir-icono`, `data-seguir-apagado`), el evento cancelable `preguntas:seguir`, la copia de la teja con ids propios para la tira (`_copiaTeja`) y el rótulo de la tira (`data-papel-tira-k`).
+- "Deshacer" de un aporte revierte en la memoria lo que el aporte cambió (la meta y el saldo de cada cuenta de la que salió), no un respaldo entero.
+
+## Ajustes al aplicar
+
+**AHO.4a (la tarjeta viva y aportar a una meta):**
+
+- **La tarjeta es la receta del héroe de identidad** (`--hero-c` toma el tono de la lente) y redefine dentro de sí los tokens de texto, para que todo lo que pinta el motor (la falta, la fila de "Sale de") se lea en blanco sobre el tono profundo.
+- **La cifra se mide por su largo:** el dominio pone `--tv-largo` (los caracteres de la cifra) y la letra es `clamp(1rem, 100cqi / (largo × 0,64), 2rem)` sobre la caja del texto. La cifra de la tira hace lo mismo, de 14 a 19 px. Así $1.000.000.000 cabe a 320 px con la letra al 130 %.
+- **"Sale de" vive en la bandeja**, sobre las fichas y el teclado, y repite en la tarjeta completa como fila. El botón de la pregunta se rotula solo: "Aportar $X", "Aportar" apagado (gris, sin `aria-disabled`, para que tocarlo diga el error) o "Elegir otra cuenta" con el ícono de cuentas. Con "Elegir otra cuenta", el dominio cancela `preguntas:seguir` y abre la pregunta de la cuenta.
+- **La figura no va vacía:** la silueta de la meta con lo que llevas lleno y lo que suma rayado (patrón a 45°), recortada por la silueta. La tira copia la figura con ids `-tira` para que su recorte se vea.
+- **El ámbar del aviso en claro** se mezcla al 6 % con el fondo de la tecla: al 10 % el texto quedaba en 4,4 de contraste.
+- **La celebración borra la marca de cambios de la hoja** antes de pintarse, para que "Listo" cierre sin preguntar si descartas. `celebraciones.js` no repite el logro si la hoja lo está celebrando.
+- **`consecuenciaDeAporte` pasa a `avisoDeAporte`**: título y detalle del aviso, con el porcentaje tope en 99 hasta lograrla.
+- **El escritorio no cambia:** el formulario de siempre con "Registrar aporte".

@@ -143,6 +143,18 @@
   /* ADR 176 D4: bajar el gasto, en verde sobre la tarjeta (igual en los dos temas). */
   --fk-hero-ok:      #4fdcaa;
   --fk-hero-ok-capa: rgba(43, 212, 154, 0.16);
+  /* AHO.4 (ADR 216 D1): la tarjeta viva de Ahorro, igual en los dos temas.
+     El relleno de cada lente (lo que ya tienes y lo que suma), la tinta de
+     la salida y las pastillas de consecuencia. Valores del lienzo
+     "Finko · Formularios de Ahorro". */
+  --fk-viva-relleno-ahorro:    #5fe0b0;
+  --fk-viva-relleno-inversion: #6fe6d6;
+  --fk-viva-relleno-salida:    #ff9a82;
+  --fk-viva-salida:            #6b7472;
+  --fk-viva-salida-cifra:      #ffb3a1;
+  --fk-viva-pill-avance:       #ffe08a;
+  --fk-viva-pill-avance-bg:    rgba(243, 193, 60, 0.22);
+  --fk-viva-pill-logro:        #06241a;
 
   /* ── GASTOS EN EL TELÉFONO: UN COLOR POR TRABAJO (ADR 182 D1) ──
      Bosque resume, rojo avisa, ámbar acerca, girasol sugiere y el neutro

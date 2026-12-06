@@ -1,14 +1,16 @@
 /**
- * ahorro-aportar-meta.test.js - AHO.1e (ADR 212 D8): en el teléfono, aportar
- * a una meta se hace en papel y teclado: la libreta con el sello "APORTE",
- * "Aportas" con las fichas "Tu cuota" y "Lo que falta", el antes y el después
- * con su barra y, al final, "Sale de" con lo que le queda y "Aportar $X".
+ * ahorro-aportar-meta.test.js - AHO.4a (ADR 216): en el teléfono, aportar a
+ * una meta es la tarjeta viva (antes la libreta de AHO.1e): la figura de la
+ * meta, "Aportas" grande y una línea de consecuencia; abajo "Sale de" ya
+ * elegido, las fichas y el teclado. Un toque guarda ("Aportar $X"); si la
+ * cuenta no alcanza, el botón lleva a elegir otra. El aviso trae
+ * "Deshacer" y la meta lograda se celebra en la hoja.
  */
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
 
-test.use({ viewport: { width: 390, height: 844 } });
+test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
 const CUENTAS = [
   { id: 'c1', nombre: 'Bancolombia', banco: 'Bancolombia', tipo: 'Ahorros', saldo: 3_000_000, activa: true, fechaCreacion: '2026-01-01T00:00:00.000Z' },
@@ -34,65 +36,106 @@ const META = {
 
 const estado = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('fk_v1')));
 
-test.describe('AHO.1e (ADR 212 D8): aportar a una meta en papel', () => {
-  test('la cuota viene puesta; "Lo que falta" la cambia; al final "Sale de" y "Aportar $245.000"', async ({ page }) => {
-    await sembrar(page, estadoBase({ cuentas: CUENTAS, ingresos: INGRESOS, metas: [META] }));
-    await page.goto('/#metas');
-    await page.waitForSelector('#sec-metas.active', { timeout: 10_000 });
-    await page.locator('[data-action="abonar-meta"][data-id="m1"]:visible').first().click();
+async function abrir(page, extra = {}) {
+  await sembrar(page, estadoBase({ cuentas: CUENTAS, ingresos: INGRESOS, metas: [META], ...extra }));
+  await page.goto('/#metas');
+  await page.waitForSelector('#sec-metas.active', { timeout: 10_000 });
+  await page.locator('[data-action="abonar-meta"][data-id="m1"]:visible').first().click();
+  return page.locator('#modal-abono-meta #form-abono-meta');
+}
 
-    const hoja = page.locator('#modal-abono-meta');
-    const form = hoja.locator('#form-abono-meta');
-    await expect(hoja.locator('.modal__title')).toHaveText('Aportar a una meta');
+const teclear = async (form, teclas) => {
+  for (let i = 0; i < 9; i++) await form.locator('[data-pregunta-on] [data-tecla="borrar"]').click();
+  for (const t of teclas) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
+};
+
+test.describe('AHO.4a (ADR 216): aportar a una meta con la tarjeta viva', () => {
+  test('la cuota viene puesta y un toque guarda; el aviso trae "Deshacer"', async ({ page }) => {
+    const form = await abrir(page);
+    await expect(page.locator('#modal-abono-meta .modal__title')).toHaveText('Aportar a una meta');
+    await expect(form).toHaveAttribute('data-papel-viva', 'metas');
     await expect(form).toHaveAttribute('data-pregunta-actual', 'monto');
-    await expect(form.locator('.aporte-papel .papel__quien')).toContainText('Llevas $2.010.000 de $2.500.000');
-    await expect(form.locator('#abono-meta-monto')).toBeHidden();
+    await expect(form.locator('.tviva__titulo')).toHaveText('Viaje a Cartagena');
+    await expect(form.locator('#aporte-meta-fig .tviva-fig')).toHaveAttribute('aria-label', /^Viaje a Cartagena: llevas el 80 % y con este aporte llegas al 8\d %$/);
     await expect(form.locator('[data-pregunta-on] .atajo-monto__k')).toHaveText(['Tu cuota', 'Lo que falta']);
+    await expect(form.locator('#aporte-meta-sale .tviva-sale__t')).toHaveText('Sale de Nequi');
+    await expect(form.locator('#aporte-meta-sale .tviva-sale__s')).toHaveText(/^Te quedan \$[\d.]+ · es donde la guardas$/);
+    const cuota = await form.locator('.tviva__big').textContent();
+    await expect(form.locator('[data-preguntas-seguir]')).toHaveText(`Aportar ${cuota}`);
 
-    // "Lo que falta": con este aporte la logras.
-    await form.locator('[data-pregunta-on] .atajo-monto', { hasText: 'Lo que falta' }).click();
-    await expect(form.locator('#aporte-meta-papel-monto .papel__monto')).toHaveText('$490.000');
-    await expect(form.locator('.aporte-papel__v')).toHaveText('$2.500.000 de $2.500.000 · 100%');
-
-    // Con el teclado: $245.000, el antes y el después.
-    const teclado = (t) => form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
-    for (let i = 0; i < 7; i++) await teclado('borrar');
-    for (const t of ['2', '4', '5', '000']) await teclado(t);
-    await expect(form.locator('#aporte-meta-papel-monto .papel__monto')).toHaveText('$245.000');
-    await expect(form.locator('.aporte-papel__v')).toHaveText('$2.255.000 de $2.500.000 · 90%');
-    await expect(form.locator('.aporte-papel__lg')).toHaveText('Antes 80%Después 90%');
+    // Con el teclado: la consecuencia en una línea y el botón con la cifra.
+    await teclear(form, ['2', '4', '5', '000']);
+    await expect(form.locator('.tviva__big')).toHaveText('$245.000');
+    await expect(form.locator('.tviva__sub')).toHaveText('doscientos cuarenta y cinco mil pesos');
+    await expect(form.locator('.tviva__pill')).toHaveText('80 % → 90 %');
+    await expect(form.locator('.tviva__consec-t')).toHaveText('Después te faltan $245.000');
+    await expect(form.locator('#aporte-meta-sale .tviva-sale__s')).toHaveText('Te quedan $97.500 · es donde la guardas');
     await form.locator('[data-preguntas-seguir]').click();
 
-    // Con todo respondido: lo que falta después y de dónde sale.
-    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
-    await expect(form.locator('.aporte-papel__falta')).toHaveText('Después te faltan $245.000.');
-    const cuenta = form.locator('#aporte-meta-papel-cuenta');
-    await expect(cuenta.locator('.papel__v-fila')).toHaveText('Nequi');
-    await expect(cuenta.locator('.papel__sub')).toHaveText('Te quedan $97.500 · es donde la guardas, bolsillo Viaje');
-    await expect(form.locator('button[type="submit"]')).toHaveText('Aportar $245.000');
-    await form.locator('button[type="submit"]').click();
-
+    await expect(page.locator('#modal-abono-meta[data-open]')).toHaveCount(0);
     await expect.poll(async () => (await estado(page)).metas[0].montoActual).toBe(2_255_000);
+    expect((await estado(page)).cuentas.find(c => c.id === 'c2').saldo).toBe(97_500);
+    const aviso = page.locator('.fk-toast').last();
+    await expect(aviso).toContainText('Aportaste $245.000 a Viaje a Cartagena');
+    await expect(aviso).toContainText('Llevas el 90 % · te faltan $245.000');
+
+    await aviso.locator('.fk-toast__accion').click();
+    await expect.poll(async () => (await estado(page)).metas[0].montoActual).toBe(2_010_000);
     const s = await estado(page);
-    expect(s.cuentas.find(c => c.id === 'c2').saldo).toBe(97_500);
+    expect(s.cuentas.find(c => c.id === 'c2').saldo).toBe(342_500);
+    expect(s.metas[0].aportes).toEqual([]);
   });
 
-  test('"Sale de" se toca para cambiar la cuenta; si no alcanza, lo dice', async ({ page }) => {
-    await sembrar(page, estadoBase({ cuentas: CUENTAS, ingresos: INGRESOS, metas: [META] }));
-    await page.goto('/#metas');
-    await page.waitForSelector('#sec-metas.active', { timeout: 10_000 });
-    await page.locator('[data-action="abonar-meta"][data-id="m1"]:visible').first().click();
-    const form = page.locator('#form-abono-meta');
+  test('sin cifra el botón se ve apagado y, tocado, dice lo que falta en el campo', async ({ page }) => {
+    const form = await abrir(page);
+    await teclear(form, []);
+    await expect(form.locator('.tviva__big')).toHaveText('$0');
+    await expect(form.locator('.tviva__sub')).toHaveText('Escribe la cifra o toca una ficha');
+    await expect(form.locator('#aporte-meta-consec')).toHaveText('Falta cuánto aportas');
+    const boton = form.locator('[data-preguntas-seguir]');
+    await expect(boton).toHaveText('Aportar');
+    await expect(boton).toHaveClass(/preguntas__seguir--apagado/);
+    await boton.click();
+    await expect(form.locator('[data-pregunta-on] > .form-error')).toHaveText('Escribe cuánto aportas. Por ejemplo: 100.000');
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'monto');
+  });
+
+  test('si la cuenta no alcanza, "Elegir otra cuenta"; la meta lograda se celebra en la hoja', async ({ page }) => {
+    const form = await abrir(page);
     await form.locator('[data-pregunta-on] .atajo-monto', { hasText: 'Lo que falta' }).click();
-    await form.locator('[data-preguntas-seguir]').click();
-    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
-    const cuenta = form.locator('#aporte-meta-papel-cuenta');
-    await expect(cuenta.locator('.papel__sub')).toHaveText('Tiene $342.500, faltan $147.500 · es donde la guardas, bolsillo Viaje');
-    await cuenta.click();
+    await expect(form).toHaveAttribute('data-viva-logro', '');
+    await expect(form.locator('.tviva__pill')).toHaveText('100 %');
+    await expect(form.locator('.tviva__consec-t')).toHaveText('Con este aporte logras tu meta');
+    await expect(form.locator('#aporte-meta-sale .tviva-sale')).toHaveClass(/tviva-sale--aviso/);
+    await expect(form.locator('#aporte-meta-sale .tviva-sale__s')).toHaveText('Tiene $342.500, faltan $147.500');
+    const boton = form.locator('[data-preguntas-seguir]');
+    await expect(boton).toHaveText('Elegir otra cuenta');
+    await boton.click();
+
     await expect(form).toHaveAttribute('data-pregunta-actual', 'cuenta');
     await form.locator('[data-pregunta-on] .cuenta-sel__row', { hasText: 'Bancolombia' }).click();
     await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
-    await expect(cuenta.locator('.papel__sub')).toHaveText('Te quedan $2.510.000');
-    await expect(form.locator('.aporte-papel__falta')).toHaveText('Con este aporte logras tu meta.');
+    await expect(form.locator('#aporte-meta-papel-cuenta .papel__sub')).toHaveText('Te quedan $2.510.000');
+    await form.locator('button[type="submit"]').click();
+
+    const celebra = page.locator('#modal-abono-meta [data-celebra-meta]');
+    await expect(celebra.locator('.tviva-celebra__t')).toHaveText('Lograste tu meta');
+    await expect(celebra.locator('.tviva-celebra__s')).toHaveText('Reuniste $2.500.000 para Viaje a Cartagena.');
+    await expect(celebra.locator('.tino-sol')).toHaveAttribute('data-pose', 'meta-cumplida');
+    await expect.poll(async () => (await estado(page)).metas[0].completada).toBe(true);
+    // El logro no se celebra dos veces: no llega el aviso de celebraciones.
+    await page.waitForTimeout(400);
+    await expect(page.locator('.fk-toast', { hasText: 'Lograste tu meta' })).toHaveCount(0);
+    await celebra.locator('[data-action="modal-close"]').click();
+    await expect(page.locator('#modal-abono-meta[data-open]')).toHaveCount(0);
+  });
+
+  test('con el ojo cerrado no se dicen los pesos que ya existen; el avance y la cifra sí', async ({ page }) => {
+    const form = await abrir(page, { config: { ocultarSaldo: true } });
+    await teclear(form, ['2', '4', '5', '000']);
+    await expect(form.locator('.tviva__big')).toHaveText('$245.000');
+    await expect(form.locator('.tviva__pill')).toHaveText('80 % → 90 %');
+    await expect(form.locator('.tviva__consec-t')).toHaveText('Después te faltan ••••');
+    await expect(form.locator('#aporte-meta-sale .tviva-sale__s')).toHaveText('Te quedan •••• · es donde la guardas');
   });
 });

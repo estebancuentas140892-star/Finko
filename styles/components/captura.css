@@ -5181,9 +5181,8 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
 .meta-cuando__sin:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }
 
 /* ──────────────────────────────────────────────────────────────────
-   AHO.1e (ADR 212 D8): aportar a una meta en papel. Con la cifra, el antes
-   y el después: lo que llevarás, la barra con lo que ya tenías (lleno) y lo
-   que sumas (rayado) y, al final, lo que te faltará.
+   AHO.1e (ADR 212 D8): las piezas del antes y el después que el fondo
+   sigue usando (AHO.1f). La meta pasó a la tarjeta viva (AHO.4a).
    ────────────────────────────────────────────────────────────────── */
 .aporte-papel__dif { margin-top: 10px; }
 .aporte-papel__dif[hidden] { display: none; }
@@ -5197,31 +5196,12 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
   color: var(--fk-factura-tinta);
   overflow-wrap: break-word;
 }
-.aporte-papel__barra {
-  display: flex;
-  height: 10px;
-  margin-top: 8px;
-  overflow: hidden;
-  border-radius: 5px;
-  background: rgba(23, 32, 29, 0.09); /* sin token: el riel del lienzo */
-}
 .aporte-papel__antes { width: var(--antes, 0%); background: var(--fk-papel-morado); }
 .aporte-papel__suma {
   width: var(--suma, 0%);
   background: repeating-linear-gradient(135deg, var(--fk-papel-morado) 0 3px, transparent 3px 6px);
   box-shadow: inset 0 0 0 1.5px var(--fk-papel-morado);
 }
-.aporte-papel__lg { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin: 6px 0 0; font-size: 0.78125rem; color: var(--fk-factura-tinta-2); }
-.aporte-papel__lg b { color: var(--fk-factura-tinta); }
-.aporte-papel__falta { margin: 8px 0 0; font-size: 0.875rem; color: var(--fk-factura-tinta-2); }
-.aporte-papel__falta b { color: var(--fk-factura-tinta); }
-/* Lo que falta después se dice con el papel completo. */
-.aporte-papel:not([data-papel-actual="resumen"]) .aporte-papel__falta { display: none; }
-.aporte-papel .papel__quien { align-items: center; }
-/* La cifra se escribe en el papel, con el teclado de Finko (como el abono). */
-#form-abono-meta.form-papel .meta-aporta > :is(.label, .input) { display: none; }
-#form-abono-meta.form-papel .meta-aporta[data-pregunta-on] { display: flex; flex-direction: column; gap: 14px; }
-#form-abono-meta.form-papel .meta-aporta[data-pregunta-on]:has(.kp-oculto) > .input { display: block; }
 
 /* ──────────────────────────────────────────────────────────────────
    AHO.1f (ADR 212 D9): aportar al fondo en papel. La libreta verde del
@@ -5267,3 +5247,273 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
 #form-aporte.form-papel .fondo-aporta > :is(.label, .input) { display: none; }
 #form-aporte.form-papel .fondo-aporta[data-pregunta-on] { display: flex; flex-direction: column; gap: 14px; }
 #form-aporte.form-papel .fondo-aporta[data-pregunta-on]:has(.kp-oculto) > .input { display: block; }
+
+/* ════════════════════════════════════════════════════════════
+   AHO.4 (ADR 216): la tarjeta viva de Ahorro, el lienzo "Finko ·
+   Formularios de Ahorro". El papel es de Gastos (dinero que sale y deja
+   un comprobante); Ahorro muestra lo que crece. Una tarjeta en el tono
+   profundo de su lente, igual en los dos temas (la receta de las
+   tarjetas de identidad), sin sello, sin lomo y sin cortes. Lleno es lo
+   que ya tienes, rayado lo que suma este movimiento y punteado lo que
+   sale (D1). El motor es el del papel: `data-papel-viva` en el
+   formulario.
+   ════════════════════════════════════════════════════════════ */
+.form-papel[data-papel-viva] {
+  --tv-c: var(--fk-dom-metas);
+  --tv-relleno: var(--fk-brand-girasol);
+  --hero-c: var(--tv-c);
+  --fk-papel-ahora: var(--tv-relleno);
+  --fk-papel-ahora-bg: var(--fk-hero-capa-suave);
+}
+.form-papel:is([data-papel-viva="fondo"], [data-papel-viva="reservas"]) { --tv-c: var(--fk-dom-ahorro); --tv-relleno: var(--fk-viva-relleno-ahorro); }
+.form-papel[data-papel-viva="inversion"] { --tv-c: var(--fk-dom-inversion); --tv-relleno: var(--fk-viva-relleno-inversion); }
+.form-papel[data-papel-viva="salida"] { --tv-c: var(--fk-viva-salida); --tv-relleno: var(--fk-viva-relleno-salida); }
+/* D9: el aporte que completa la meta pasa la tarjeta a logro. */
+.form-papel[data-papel-viva][data-viva-logro] { --tv-c: var(--fk-dom-ahorro); --tv-relleno: var(--fk-hero-ok); }
+
+.form-papel[data-papel-viva] .papel-zona { padding: 12px 16px; }
+.form-papel[data-papel-viva] .papel-ranura { display: none; }
+.form-papel[data-papel-viva] .papel-teclado { border-radius: 24px 24px 0 0; }
+.tviva { flex: none; margin-top: auto; }
+.tviva:focus { outline: none; }
+
+/* La tarjeta: el fondo de identidad, y adentro los tonos del papel en
+   blanco para que sus renglones ("Sale de") se lean sin regla propia. */
+.tviva__tarjeta {
+  --fk-factura-tinta: var(--fk-hero-texto);
+  --fk-factura-tinta-2: var(--fk-hero-texto-2);
+  --fk-factura-marco: var(--fk-hero-texto-2);
+  --fk-papel-punteado: var(--fk-hero-texto-2);
+  --fk-text-primary: var(--fk-hero-texto);
+  --fk-text-secondary: var(--fk-hero-texto-2);
+  --fk-text-muted: var(--fk-hero-texto-2);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+  padding: 16px;
+  border-radius: 22px;
+  color: var(--fk-hero-texto);
+  background:
+    radial-gradient(circle at 104% 112%, transparent 31%, var(--fk-hero-anillo) 31.4%, var(--fk-hero-anillo) 43%, transparent 43.4%, transparent 55%, var(--fk-hero-anillo) 55.4%, var(--fk-hero-anillo) 64%, transparent 64.4%),
+    linear-gradient(150deg,
+      color-mix(in srgb, var(--hero-c) 52%, var(--fk-hero-tinta)) 0%,
+      color-mix(in srgb, var(--hero-c) 30%, var(--fk-hero-tinta)) 100%);
+  box-shadow: var(--fk-hero-filo), 0 14px 26px -18px color-mix(in srgb, var(--fk-hero-tinta) 80%, transparent);
+  -webkit-mask: none;
+  mask: none;
+}
+.tviva__cab { display: flex; align-items: center; gap: 14px; }
+.tviva__fig-caja {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 100px;
+  height: 100px;
+  border-radius: 20px;
+  background: var(--fk-hero-capa-suave);
+}
+.tviva__fig-caja:empty { box-sizing: border-box; border: 1.5px dashed var(--fk-hero-borde-fuerte); background: none; }
+.tviva-fig { display: block; width: 82%; height: 82%; overflow: visible; }
+.tviva-fig__vacia { fill: var(--fk-hero-capa); }
+:is(.tviva-fig__llena, .tviva-fig__raya) { fill: var(--tv-relleno); }
+.tviva-fig__borde { fill: none; stroke: var(--fk-hero-texto-2); stroke-width: 0.6; stroke-linejoin: round; }
+.tviva__cab-txt { container: tvcab / inline-size; display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+.tviva__eyebrow { margin: 0; font-size: 0.8125rem; font-weight: var(--fk-font-semibold); color: var(--fk-hero-texto-2); }
+.tviva__titulo {
+  margin: 0;
+  font-family: var(--fk-font-display);
+  font-size: 1.375rem;
+  font-weight: var(--fk-font-extrabold);
+  line-height: 1.15;
+  color: var(--fk-hero-texto);
+  overflow-wrap: anywhere;
+}
+.tviva__titulo--chico { font-family: var(--fk-font-sans); font-size: 0.9375rem; font-weight: var(--fk-font-semibold); line-height: 1.3; }
+
+/* La cifra: se toca para escribirla; la letra sale de su largo, así no
+   baja de línea ni se corta (D14). */
+.tviva__cifra {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.tviva__cifra::before { display: none; }
+.tviva__cifra.papel__l--on { width: 100%; margin: 0; padding: 0; background: none; box-shadow: none; }
+.tviva .tviva__big {
+  min-height: 0;
+  font-size: clamp(1rem, calc(100cqi / (var(--tv-largo, 8) * 0.64)), 2rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--fk-hero-texto);
+}
+.tviva .tviva__big--cero { color: var(--fk-hero-texto-2); }
+.tviva__sub { font-size: 0.8125rem; line-height: 1.3; color: var(--fk-hero-texto-2); }
+
+/* La consecuencia: una línea, la pastilla y la frase (D4). */
+.tviva__consecs:empty { display: none; }
+.tviva__consec { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0; }
+.tviva__pill {
+  padding: 5px 10px;
+  border-radius: var(--fk-radius-full);
+  font-size: 0.8125rem;
+  font-weight: var(--fk-font-bold);
+  white-space: nowrap;
+  background: var(--fk-viva-pill-avance-bg);
+  color: var(--fk-viva-pill-avance);
+}
+.tviva__pill--logro { background: var(--fk-hero-ok); color: var(--fk-viva-pill-logro); }
+.tviva__pill--bien { background: var(--fk-hero-ok-capa); color: var(--fk-hero-ok); }
+.tviva__consec-t { flex: 1 1 140px; font-size: 0.875rem; font-weight: var(--fk-font-medium); line-height: 1.35; color: var(--fk-hero-texto); }
+.tviva__linea { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-size: 0.875rem; line-height: 1.35; color: var(--fk-hero-texto-2); }
+.tviva__linea--claro { color: var(--fk-hero-texto); }
+.tviva__linea .icon { flex: none; width: 18px; height: 18px; margin-top: 1px; }
+.tviva__linea b { font-weight: var(--fk-font-bold); color: var(--fk-hero-texto); }
+
+/* Lo que falta y los renglones del papel, sobre la tarjeta. */
+.tviva .papel__falta { margin: 0; color: var(--fk-hero-texto-2); }
+.tviva .papel__fila { min-height: 48px; }
+.tviva .papel__fila.papel__l--on { width: 100%; margin: 0; padding-inline: 0; background: none; box-shadow: none; }
+.tviva .papel__fila.papel__fila--alerta:not(.papel__l--on) { width: 100%; margin-inline: 0; padding-inline: 0; background: none; }
+.tviva .papel__fila--alerta :is(.papel__k-chico, .papel__sub) { color: var(--fk-viva-pill-avance); }
+
+/* El camino: un punto por aporte de hoy a la fecha (D4). */
+.tviva-camino { display: flex; flex-direction: column; gap: 8px; }
+.tviva-camino__ruta { display: flex; align-items: center; gap: 8px; }
+.tviva-camino__hoy { font-size: 0.75rem; font-weight: var(--fk-font-semibold); color: var(--fk-hero-texto-2); }
+.tviva-camino__puntos { position: relative; display: flex; flex: 1; align-items: center; justify-content: space-between; height: 14px; }
+.tviva-camino__puntos::before { content: ''; position: absolute; inset: 6px 0 auto; height: 2px; background: var(--fk-hero-borde); }
+.tviva-camino__p { position: relative; box-sizing: border-box; width: 8px; height: 8px; border: 1.5px solid var(--fk-hero-texto-2); border-radius: 50%; background: var(--tv-relleno); }
+.tviva-camino__fin { display: flex; align-items: center; gap: 4px; font-size: 0.75rem; font-weight: var(--fk-font-bold); white-space: nowrap; }
+.tviva-camino__fin .icon { width: 16px; height: 16px; color: var(--tv-relleno); }
+.tviva-camino__plan { margin: 0; font-size: 0.875rem; line-height: 1.35; color: var(--fk-hero-texto); }
+.tviva-camino__plan b { font-weight: var(--fk-font-bold); }
+
+/* Los meses del fondo, en bloques (D6). */
+.tviva-bloques { display: flex; flex-direction: column; gap: 5px; }
+.tviva-bloques__fila { display: flex; gap: 5px; }
+.tviva-bloques__b { position: relative; display: block; flex: 1; height: 14px; overflow: hidden; border-radius: 5px; background: var(--fk-hero-capa); }
+.tviva-bloques__a { position: absolute; inset: 0 auto 0 0; background: var(--tv-relleno); }
+.tviva-bloques__s { position: absolute; inset-block: 0; background: repeating-linear-gradient(135deg, var(--tv-relleno) 0 3px, transparent 3px 6px); }
+.tviva-bloques__ley { display: flex; justify-content: space-between; font-size: 0.6875rem; color: var(--fk-hero-texto-2); }
+
+/* La barra de una reserva o una inversión, con la rayita de hoy (D10). */
+.tviva-barra { position: relative; }
+.tviva-barra--con-hoy { padding-top: 16px; }
+.tviva-barra__hoy { position: absolute; top: 0; z-index: 1; transform: translateX(-50%); font-size: 0.6875rem; font-weight: var(--fk-font-bold); }
+.tviva-barra__hoy::after { content: ''; position: absolute; top: 15px; left: 50%; width: 2px; height: 18px; margin-left: -1px; border-radius: 1px; background: var(--fk-hero-texto); }
+.tviva-barra__pista { position: relative; display: block; height: 12px; overflow: hidden; border-radius: var(--fk-radius-full); background: var(--fk-hero-capa); }
+.tviva-barra__a { position: absolute; inset: 0 auto 0 0; background: var(--tv-relleno); }
+.tviva-barra__s { position: absolute; inset-block: 0; background: repeating-linear-gradient(135deg, var(--tv-relleno) 0 3px, transparent 3px 6px); }
+.tviva-barra--salida .tviva-barra__pista { box-sizing: border-box; border: 1.5px dashed var(--tv-relleno); background: none; }
+.tviva-barra__ley { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 0.75rem; color: var(--fk-hero-texto-2); }
+
+/* Los datos de la tarjeta completa: se tocan para cambiarlos (D2). */
+.tviva__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.tviva__chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--fk-hero-borde-fuerte);
+  border-radius: var(--fk-radius-full);
+  background: var(--fk-hero-capa-suave);
+  color: var(--fk-hero-texto);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: var(--fk-font-semibold);
+  cursor: pointer;
+}
+.tviva__chip .icon { width: 14px; height: 14px; opacity: 0.8; }
+.tviva :is(.tviva__chip, .tviva__cifra, .papel__l):focus-visible { outline: 2px solid var(--fk-hero-texto); outline-offset: 2px; }
+
+/* Compacta (D3): sin lugar, la figura baja a 80 y la lectura se va. */
+.form-papel--compacta .tviva__fig-caja { width: 80px; height: 80px; border-radius: 18px; }
+.form-papel--compacta .tviva__sub { display: none; }
+
+/* La tira de 64 px: la figura, lo que dice la tarjeta y la cifra. */
+.form-papel--tira .tviva { display: none; }
+.form-papel[data-papel-viva] .papel-tira { filter: none; }
+.form-papel[data-papel-viva] .papel-tira__hoja {
+  min-height: 64px;
+  box-sizing: border-box;
+  padding: 10px 4px 10px 12px;
+  border-radius: 18px;
+  color: var(--fk-hero-texto);
+  background:
+    linear-gradient(150deg,
+      color-mix(in srgb, var(--hero-c) 52%, var(--fk-hero-tinta)) 0%,
+      color-mix(in srgb, var(--hero-c) 30%, var(--fk-hero-tinta)) 100%);
+  -webkit-mask: none;
+  mask: none;
+}
+.form-papel[data-papel-viva] .papel-tira__teja .tviva-fig { width: 40px; height: 40px; }
+.form-papel[data-papel-viva] .papel-tira__teja--vacia { border-color: var(--fk-hero-borde-fuerte); }
+.form-papel[data-papel-viva] .papel-tira__s { order: -1; font-size: 0.75rem; color: var(--fk-hero-texto-2); }
+.form-papel[data-papel-viva] .papel-tira__t { font-size: 1.1875rem; color: var(--fk-hero-texto); overflow-wrap: anywhere; }
+.form-papel[data-papel-viva] .papel-tira__txt { container-type: inline-size; }
+.form-papel[data-papel-viva] .papel-tira__t--cifra { font-size: clamp(0.875rem, calc(100cqi / (var(--tv-largo, 8) * 0.64)), 1.1875rem); }
+.form-papel[data-papel-viva] .papel-tira__abre { width: 44px; height: 44px; background: var(--fk-hero-capa-suave); }
+
+/* "Sale de" en la bandeja: el logo, la cuenta y lo que le queda (D5). */
+.tviva-sale-caja:empty { display: none; }
+.tviva-sale {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  box-sizing: border-box;
+  padding: 8px 6px 8px 10px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--fk-tecla-bg);
+  color: var(--fk-text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.tviva-sale__logo { display: block; flex: none; width: 36px; height: 36px; overflow: hidden; border-radius: 10px; box-shadow: 0 0 0 1px var(--fk-border-subtle); }
+.tviva-sale__logo > .bank-avatar { width: 36px; height: 36px; border-radius: inherit; }
+.tviva-sale__txt { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.tviva-sale__t { font-size: 0.9375rem; font-weight: var(--fk-font-semibold); overflow-wrap: anywhere; }
+.tviva-sale__s { font-size: 0.8125rem; color: var(--fk-text-secondary); }
+.tviva-sale__chev { flex: none; width: 20px; height: 20px; color: var(--fk-text-muted); }
+.tviva-sale--aviso { box-shadow: inset 0 0 0 1.5px var(--fk-warning-text); background: color-mix(in srgb, var(--fk-warning-text) 6%, var(--fk-tecla-bg)); }
+.tviva-sale--aviso .tviva-sale__s { font-weight: var(--fk-font-semibold); color: var(--fk-warning-text); }
+.tviva-sale:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }
+
+/* El botón sin cifra se ve apagado y, tocado, dice lo que falta (D5). */
+/* Gris, no transparente: el texto conserva su contraste y se puede tocar. */
+.btn-primary.preguntas__seguir--apagado { background: var(--fk-tecla-bg); color: var(--fk-text-secondary); box-shadow: none; }
+/* El error va en ámbar, en el campo: bajo la pregunta (D12). */
+.form-papel[data-papel-viva] [data-pregunta-on] > .form-error { order: -1; margin: -4px 0 0; color: var(--fk-warning-text); }
+
+/* La meta lograda, en la misma hoja (D9). */
+.tviva-celebra { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px 20px calc(20px + env(safe-area-inset-bottom, 0px)); text-align: center; }
+.tviva-celebra__t { margin: 4px 0 0; font-family: var(--fk-font-display); font-size: 1.5rem; font-weight: var(--fk-font-extrabold); line-height: 1.2; color: var(--fk-text-primary); }
+.tviva-celebra__t:focus { outline: none; }
+.tviva-celebra__s { margin: 0; font-size: 0.9375rem; line-height: 1.4; color: var(--fk-text-secondary); }
+.tviva-celebra__s b { color: var(--fk-text-primary); }
+.tviva-celebra__pie { display: flex; flex-direction: column; gap: 4px; width: 100%; margin-top: 12px; }
+.tviva-celebra__pie .btn { width: 100%; min-height: 48px; }
+.tviva-celebra__pie .btn-primary { min-height: 52px; border-radius: var(--fk-radius-full); }
+
+/* AHO.4a: la cifra se escribe en la tarjeta, con el teclado de Finko. */
+#form-abono-meta.form-papel .meta-aporta > :is(.label, .input) { display: none; }
+#form-abono-meta.form-papel .meta-aporta[data-pregunta-on] { display: flex; flex-direction: column; gap: 12px; }
+#form-abono-meta.form-papel .meta-aporta[data-pregunta-on]:has(.kp-oculto) > .input { display: block; }

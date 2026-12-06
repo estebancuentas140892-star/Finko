@@ -28,6 +28,7 @@ import { CATEGORIA_META_ICONO, CATEGORIA_META_SILUETA, SUBCATEGORIAS_META } from
 import { hijoPorId } from '../../infra/taxonomia.js';
 import { htmlTinoSol } from '../../infra/ilustraciones.js';
 import { htmlFacturaSello } from '../../ui/factura.js';
+import { figuraViva, htmlCifraViva, htmlConsecuenciaViva } from '../../ui/tarjeta-viva.js';
 import { htmlFilaPapel, htmlCifraPapel, htmlRenglonPapel, fechaPapel } from '../../ui/papel.js';
 import { calcularProgreso, calcularAhorroPorPeriodo, frecuenciaPrincipalIngresos, fechaMetaAlcanzada } from './logic.js';
 import { montosOcultos } from '../../infra/privacidad.js';
@@ -548,38 +549,41 @@ export function papelNuevaMeta(d, hoyISO = hoy()) {
 }
 
 /**
- * El papel de "Aportar a una meta" (AHO.1e, ADR 212 D8): "Aportas" con su
- * lectura y, con una cifra, el antes y el después: "Después llevas $2.255.000
- * de $2.500.000 · 90%", la barra con lo que ya tenías y lo que sumas, y lo
- * que falta después (o que con este aporte la logras). Con el ojo cerrado,
- * lo reunido no se dice (R20).
+ * La tarjeta viva de "Aportar a una meta" (AHO.4a, ADR 216 D3 y D4): la
+ * figura de la meta con lo que llevas lleno y lo que suma este aporte
+ * rayado, "Aportas" grande con su lectura y, con una cifra, una sola línea
+ * de consecuencia: "80 % → 84 %" · "Después te faltan $400.000". Si este
+ * aporte la completa, la tarjeta pasa a logro: "100 %" · "Con este aporte
+ * logras tu meta". Con el ojo cerrado, lo que ya existe no se dice (R20); el
+ * avance y la cifra que se escribe, sí (D13).
  *
  * @param {import('../../core/state.js').Meta} meta
  * @param {number} monto
- * @returns {{ cifra: string, dif: string }} HTML; `dif` '' sin cifra.
+ * @returns {{ figura: string, cifra: string, consec: string, logra: boolean }} HTML.
  */
-export function papelAporteMeta(meta, monto) {
+export function vivaAporteMeta(meta, monto) {
   const m = (n) => (montosOcultos('metas') ? SALDO_MASCARA_CUENTA : f(n));
   const objetivo = Math.max(0, Number(meta?.montoObjetivo) || 0);
   const antes = Math.max(0, Number(meta?.montoActual) || 0);
   const n = Math.max(0, Number(monto) || 0);
-  const cifra = htmlCifraPapel('Aportas', n, { caret: 'monto' });
-  if (!(n > 0)) return { cifra, dif: '' };
   const despues = antes + n;
-  const pct = (v) => (objetivo > 0 ? Math.min(100, Math.round((v / objetivo) * 100)) : 0);
+  const pct = (v) => (objetivo > 0 ? Math.min(100, (v / objetivo) * 100) : 0);
   const pa = pct(antes);
   const pd = pct(despues);
-  const falta = Math.max(0, objetivo - despues);
-  const cierre = falta > 0
-    ? `Después te faltan <b>${_esc(m(falta))}</b>.`
-    : despues > objetivo
-      ? `Con este aporte logras tu meta y te sobran <b>${_esc(m(despues - objetivo))}</b>.`
-      : 'Con este aporte logras tu meta.';
-  const dif = `
-          <p class="aporte-papel__k">Después llevas</p>
-          <p class="aporte-papel__v">${_esc(m(despues))} de ${_esc(m(objetivo))} · ${pd}%</p>
-          <div class="aporte-papel__barra" role="img" aria-label="De ${pa}% a ${pd}%" style="--antes:${pa}%;--suma:${pd - pa}%"><span class="aporte-papel__antes"></span><span class="aporte-papel__suma"></span></div>
-          <p class="aporte-papel__lg"><span>Antes <b>${pa}%</b></span><span>Después <b>${pd}%</b></span></p>
-          <p class="aporte-papel__falta">${cierre}</p>`;
-  return { cifra, dif };
+  const logra = n > 0 && objetivo > 0 && despues >= objetivo;
+  // Redondeado como la lista (calcularProgreso), sin decir 100 % antes de tiempo.
+  const r = (x) => (x >= 100 ? 100 : Math.min(99, Math.round(x)));
+  const etiqueta = n > 0 ? `${meta.nombre}: llevas el ${r(pa)} % y con este aporte llegas al ${r(pd)} %` : `${meta.nombre}: llevas el ${r(pa)} %`;
+  const figura = figuraViva({ forma: formaSilueta(meta), antes: pa, suma: pd - pa, clave: `aporte-${meta.id}`, etiqueta });
+  const cifra = htmlCifraViva(n, { caret: 'monto' });
+  let consec = '';
+  if (logra) {
+    const sobra = despues - objetivo;
+    consec = htmlConsecuenciaViva({ pill: '100 %', tono: 'logro', texto: `Con este aporte logras tu meta${sobra > 0 ? ` y te sobran ${m(sobra)}` : ''}` });
+  } else if (n > 0) {
+    consec = htmlConsecuenciaViva({ pill: `${r(pa)} % → ${r(pd)} %`, texto: `Después te faltan ${m(objetivo - despues)}` });
+  } else {
+    consec = '<p class="papel__falta"><span class="papel__falta-ico" aria-hidden="true"></span><span>Falta cuánto aportas</span></p>';
+  }
+  return { figura, cifra, consec, logra };
 }

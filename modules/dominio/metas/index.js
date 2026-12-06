@@ -12,20 +12,22 @@ import { S, EventBus } from '../../core/state.js';
 import { guardar, editar, eliminar, filasDeAporte } from '../../infra/crud.js';
 import { registrarAccion } from '../../ui/actions.js';
 import { abrirModal, cerrarModal } from '../../ui/modales.js';
-import { renderSmart, updSaldo } from '../../infra/render.js';
+import { renderSmart, updSaldo, SALDO_MASCARA_CUENTA } from '../../infra/render.js';
 import { announce } from '../../infra/a11y.js';
 import { mostrarErroresForm } from '../../infra/form-errors.js';
 import { confirmar } from '../../ui/confirm.js';
 import { mostrarToast } from '../../ui/toast.js';
-import { f, hoy } from '../../infra/utils.js';
+import { f, hoy, esc as _esc } from '../../infra/utils.js';
 import { resolverPagoConPreferida, mensajeSinSaldo } from '../../infra/cuenta-helper.js';
 import { wireIconoPicker, resetIconoPicker } from '../../infra/icon-picker.js';
 import { validarGuardadoEn, cuentaDeGuardado } from '../../infra/guardado-en.js';
-import { validarMeta, normalizarMeta, validarAbono, calcularProgreso, consecuenciaDeAporte, generarPlanAportes } from './logic.js';
+import { validarMeta, normalizarMeta, validarAbono, calcularProgreso, avisoDeAporte, generarPlanAportes } from './logic.js';
 import { renderListaMetas, renderFormMeta, renderFormAbonoMeta, metasEnTelefono } from './view.js';
 import { renderBannerProposito } from '../../ui/proposito.js';
-import { htmlDetalleMeta, papelNuevaMeta, fechaLargaMeta, papelAporteMeta } from './detalle.js';
-import { saleDePapel, htmlFilaPapel } from '../../ui/papel.js';
+import { htmlDetalleMeta, papelNuevaMeta, fechaLargaMeta, vivaAporteMeta } from './detalle.js';
+import { htmlFilaPapel } from '../../ui/papel.js';
+import { saleViva } from '../../ui/tarjeta-viva.js';
+import { htmlTinoSol } from '../../infra/ilustraciones.js';
 import { montarCalendario } from '../../ui/calendario-finko.js';
 import { abrirEnPaso } from '../../ui/preguntas.js';
 import { desdeMiles } from '../../infra/miles.js';
@@ -190,9 +192,15 @@ function _abrirAbonoMeta(el) {
       _guardarAbonoMeta();
     });
     if (form && papel) {
-      const pintar = () => _pintarPapelAporteMeta(form, meta);
+      const pintar = () => _pintarVivaAporteMeta(form, meta);
       form.addEventListener('input', pintar);
       form.addEventListener('change', pintar);
+      // AHO.4a (ADR 216 D5): si la cuenta no alcanza, el botón lleva a elegir otra.
+      form.addEventListener('preguntas:seguir', (e) => {
+        if (e.detail?.id !== 'monto' || _alcanzaAporte(form)) return;
+        e.preventDefault();
+        form.querySelector('#aporte-meta-sale [data-preguntas-ir]')?.click();
+      });
       pintar();
     } else {
       body.querySelector('#abono-meta-monto')?.focus();
@@ -203,13 +211,27 @@ function _abrirAbonoMeta(el) {
 }
 
 /**
- * AHO.1e (ADR 212 D8): pinta la libreta del aporte: "Aportas", el antes y el
- * después, "Sale de" con lo que le queda (y si es donde la guardas) y la
- * cifra en el botón. Sin papel no hace nada.
+ * ¿La cuenta elegida alcanza para el aporte escrito? Sin cuenta o sin
+ * cifra, sí: lo que falta lo dice el motor.
+ * @param {HTMLFormElement} form
+ * @returns {boolean}
+ */
+function _alcanzaAporte(form) {
+  const monto = desdeMiles(form.querySelector('[name="monto"]')?.value ?? '') ?? 0;
+  const cuentaId = form.querySelector('[name="cuentaId"]:checked')?.value ?? '';
+  const cuenta = (S.cuentas ?? []).find(c => c.id === cuentaId);
+  return !cuenta || !(monto > 0) || (Number(cuenta.saldo) || 0) >= monto;
+}
+
+/**
+ * AHO.4a (ADR 216 D3 a D5): pinta la tarjeta viva del aporte (la figura, la
+ * cifra, la consecuencia y el paso a logro), "Sale de" en la bandeja con lo
+ * que le queda, y el botón: "Aportar $100.000", apagado sin cifra, o
+ * "Elegir otra cuenta" si la cuenta no alcanza. Sin tarjeta no hace nada.
  * @param {HTMLFormElement} form
  * @param {import('../../core/state.js').Meta} meta
  */
-function _pintarPapelAporteMeta(form, meta) {
+function _pintarVivaAporteMeta(form, meta) {
   if (!form.querySelector('[data-papel-hoja]')) return;
   const poner = (sel, html, nombre) => {
     const el = form.querySelector(sel);
@@ -218,26 +240,83 @@ function _pintarPapelAporteMeta(form, meta) {
     if (nombre) el.setAttribute('aria-label', nombre);
   };
   const monto = desdeMiles(form.querySelector('[name="monto"]')?.value ?? '') ?? 0;
-  const papel = papelAporteMeta(meta, monto);
-  poner('#aporte-meta-papel-monto', papel.cifra, monto > 0 ? `Aportas ${f(monto)}. Cambiar` : 'Aportas: sin responder');
-  const dif = form.querySelector('#aporte-meta-papel-dif');
-  if (dif) {
-    dif.hidden = !papel.dif;
-    if (dif.innerHTML !== papel.dif) dif.innerHTML = papel.dif;
-  }
+  const viva = vivaAporteMeta(meta, monto);
+  poner('#aporte-meta-fig', viva.figura);
+  poner('#aporte-meta-papel-monto', viva.cifra, monto > 0 ? `Aportas ${f(monto)}. Cambiar` : 'Aportas: sin responder');
+  poner('#aporte-meta-consec', viva.consec);
+  form.toggleAttribute('data-viva-logro', viva.logra);
   const cuentaId = form.querySelector('[name="cuentaId"]:checked')?.value ?? '';
   const cuenta = (S.cuentas ?? []).find(c => c.id === cuentaId);
   if (cuenta) {
-    const sale = saleDePapel(cuenta, monto);
     const guardada = cuentaDeGuardado(meta.guardadoEn, S.cuentas)?.id === cuenta.id;
-    const bolsillo = meta.guardadoEn?.bolsillo ? `, bolsillo ${meta.guardadoEn.bolsillo}` : '';
-    const sub = `${sale.sub}${guardada ? ` · es donde la guardas${bolsillo}` : ''}`;
-    poner('#aporte-meta-papel-cuenta', htmlFilaPapel({ icono: 'i-cuentas', rotulo: 'Sale de', valor: cuenta.nombre, sub, alerta: !sale.alcanza, chev: true }),
-      `Sale de ${cuenta.nombre}. ${sub}. Cambiar`);
+    const sale = saleViva({ cuenta, monto, nota: guardada ? 'es donde la guardas' : '', oculto: montosOcultos('metas'), mascara: SALDO_MASCARA_CUENTA });
+    poner('#aporte-meta-sale', sale.html);
+    poner('#aporte-meta-papel-cuenta', htmlFilaPapel({ icono: 'i-cuentas', rotulo: 'Sale de', valor: cuenta.nombre, sub: sale.sub, alerta: !sale.alcanza, chev: true }),
+      `Sale de ${cuenta.nombre}. ${sale.sub}. Cambiar`);
     form.querySelector('#aporte-meta-papel-cuenta')?.classList.toggle('papel__fila--alerta', !sale.alcanza);
+  }
+  const alcanza = _alcanzaAporte(form);
+  const bloque = form.querySelector('[data-pregunta-id="monto"]');
+  if (bloque) {
+    bloque.dataset.seguirGuarda = !(monto > 0) ? 'Aportar' : alcanza ? `Aportar ${f(monto)}` : 'Elegir otra cuenta';
+    bloque.toggleAttribute('data-seguir-apagado', !(monto > 0));
+    if (monto > 0 && !alcanza) bloque.dataset.seguirIcono = 'i-cuentas';
+    else delete bloque.dataset.seguirIcono;
   }
   const remate = form.querySelector('[data-aporte-remate]');
   if (remate) remate.textContent = monto > 0 ? `Aportar ${f(monto)}` : 'Aportar';
+}
+
+/**
+ * AHO.4a (ADR 216 D9): la meta lograda se celebra en la misma hoja, con
+ * Tino junto a su frasco lleno: "Lograste tu meta", lo reunido, "Listo" y
+ * "Ver la meta". `data-celebra-meta` le dice a `ui/celebraciones.js` que
+ * este logro ya se está celebrando.
+ * @param {HTMLElement} overlay
+ * @param {import('../../core/state.js').Meta} meta
+ * @param {number} reunido
+ */
+function _celebrarMeta(overlay, meta, reunido) {
+  const body = overlay.querySelector('.modal__body');
+  if (!body) { cerrarModal(overlay); return; }
+  // Lo escrito ya se guardó: cerrar no pregunta si se descarta.
+  delete overlay.dataset.cambios;
+  const titulo = overlay.querySelector('.modal__title');
+  if (titulo) titulo.textContent = meta.nombre;
+  const monto = montosOcultos('metas') ? SALDO_MASCARA_CUENTA : f(reunido);
+  body.innerHTML = `
+    <div class="tviva-celebra" data-celebra-meta>
+      ${htmlTinoSol('meta-cumplida', { tamano: 150 })}
+      <h3 class="tviva-celebra__t" tabindex="-1">Lograste tu meta</h3>
+      <p class="tviva-celebra__s">Reuniste <b>${_esc(monto)}</b> para ${_esc(meta.nombre)}.</p>
+      <div class="tviva-celebra__pie">
+        <button type="button" class="btn btn-primary" data-action="modal-close">Listo</button>
+        <button type="button" class="btn btn-ghost" data-celebra-ver>Ver la meta</button>
+      </div>
+    </div>`;
+  body.querySelector('[data-celebra-ver]')?.addEventListener('click', () => {
+    cerrarModal(overlay);
+    document.querySelector(`[data-action="meta-detalle"][data-id="${CSS.escape(meta.id)}"]`)?.click();
+  });
+  body.querySelector('.tviva-celebra__t')?.focus({ preventScroll: true });
+  announce(`Lograste tu meta. Reuniste ${monto} para ${meta.nombre}.`);
+}
+
+/**
+ * AHO.4a (ADR 216 D9): "Deshacer" del aviso: la meta vuelve a como estaba
+ * (lo reunido, el plan y sus filas de aporte) y cada cuenta recupera lo que
+ * puso.
+ * @param {string} id
+ * @param {object} antes
+ * @param {{ cuentaId: string, monto: number }[]} splits
+ */
+function _deshacerAporte(id, antes, splits) {
+  if (!S.metas.some(m => m.id === id)) return;
+  editar('metas', id, antes);
+  for (const s of splits) _ajustarSaldoCuenta(s.cuentaId, s.monto);
+  renderListaMetas();
+  updSaldo();
+  announce('Aporte deshecho.');
 }
 
 /**
@@ -294,8 +373,14 @@ async function _guardarAbonoMeta() {
     }
   }
 
+  const antes = {
+    montoActual: meta.montoActual ?? 0,
+    completada: Boolean(meta.completada),
+    planAportes: meta.planAportes,
+    aportes: Array.isArray(meta.aportes) ? [...meta.aportes] : [],
+  };
   const nuevoMonto = (meta.montoActual ?? 0) + abono;
-  const { completada, faltante } = calcularProgreso({ ...meta, montoActual: nuevoMonto });
+  const { completada } = calcularProgreso({ ...meta, montoActual: nuevoMonto });
   // MT.6c: el aporte cambia el faltante, el plan se regenera completo.
   const planAportes = generarPlanAportes({ ...meta, montoActual: nuevoMonto, completada }, S.ingresos);
 
@@ -307,23 +392,32 @@ async function _guardarAbonoMeta() {
     _ajustarSaldoCuenta(s.cuentaId, -s.monto);
   }
 
+  // AHO.4a (ADR 216 D9): la meta lograda se celebra en la hoja; lo demás,
+  // con el aviso y "Deshacer".
   const overlay = document.getElementById('modal-abono-meta');
-  if (overlay) cerrarModal(overlay);
+  const celebra = completada && !antes.completada && Boolean(overlay?.querySelector('[data-papel-viva]'));
+  if (overlay) {
+    if (celebra) _celebrarMeta(overlay, meta, nuevoMonto);
+    else cerrarModal(overlay);
+  }
 
   renderListaMetas();
   updSaldo();
+  if (celebra) return;
 
   // ADR 062: mismo patron de gastos (GAS.2a/2b), el toast sustituye a announce().
-  const detalle = consecuenciaDeAporte({
-    completada,
-    faltante,
+  const aviso = avisoDeAporte({
+    nombre: meta.nombre,
+    abono,
+    montoActual: nuevoMonto,
+    montoObjetivo: meta.montoObjetivo,
     ocultarSaldo: montosOcultos('metas'),
+    mascara: SALDO_MASCARA_CUENTA,
   });
-
   mostrarToast({
-    titulo:  `Aporte ${f(abono)} a ${meta.nombre}`,
-    detalle: detalle?.texto,
-    tono:    detalle?.tono ?? 'ok',
+    ...aviso,
+    tono: 'ok',
+    accion: { texto: 'Deshacer', alTocar: () => _deshacerAporte(meta.id, antes, splits) },
   });
 }
 

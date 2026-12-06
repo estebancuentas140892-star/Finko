@@ -1054,3 +1054,88 @@ describe('GAS.20c (ADR 209 D5 y D9): las fichas y lo que ya viene puesto', () =>
     expect([...form.querySelectorAll('.papel__mas-t')].map(t => t.textContent)).toEqual(['Nota']);
   });
 });
+
+describe('AHO.4a (ADR 216): la tarjeta viva en el motor del papel', () => {
+  const matchMediaReal = window.matchMedia;
+  const FORM = `
+    <div class="modal-overlay" id="hoja"><div class="modal">
+      <header class="modal__header"><h2 class="modal__title">Aportar a una meta</h2></header>
+      <div class="modal__body">
+        <form id="f" novalidate data-preguntas="Aportar a una meta" data-papel data-papel-viva="metas">
+          <div class="tviva" data-papel-hoja hidden>
+            <div class="papel__hoja tviva__tarjeta">
+              <span data-papel-tira-teja><svg viewBox="0 0 24 24"><defs><clipPath id="tv-x-c"><path d="M0 0h24v24H0z"/></clipPath><pattern id="tv-x-p" width="2" height="2"><rect width="1" height="2"/></pattern></defs><g clip-path="url(#tv-x-c)"><rect width="24" height="24" fill="url(#tv-x-p)"/></g><use href="#i-metas"/></svg></span>
+              <p data-papel-tira-k>Aportas</p>
+              <button type="button" class="papel__l" data-preguntas-ir="monto" data-papel-de="monto" data-papel-cifra><span class="papel__monto">$100.000</span></button>
+            </div>
+          </div>
+          <div data-pregunta="¿Cuánto aportas?" data-pregunta-id="monto" data-resumen="" data-seguir-guarda="Aportar $100.000">
+            <input id="m" name="monto" data-miles value="100.000" required />
+          </div>
+          <div class="modal__footer modal__footer--principal"><button type="submit" class="btn btn-primary">Aportar</button></div>
+        </form>
+      </div>
+    </div></div>`;
+  const abrir = () => {
+    document.body.innerHTML = FORM;
+    const overlay = document.getElementById('hoja');
+    prepararHojaTelefono(overlay);
+    overlay.dataset.open = '';
+    return overlay.querySelector('form');
+  };
+  const boton = (form) => form.querySelector('[data-preguntas-seguir]');
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    window.matchMedia = (q) => ({ matches: q.includes('max-width'), media: q, addEventListener() {}, removeEventListener() {} });
+    S.config.tecladoTelefono = false;
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    window.matchMedia = matchMediaReal;
+  });
+
+  it('el botón dice lo que guarda y se rotula de nuevo con cada cambio', () => {
+    const form = abrir();
+    expect(boton(form).textContent).toBe('Aportar $100.000');
+    const bloque = form.querySelector('[data-pregunta-id="monto"]');
+    bloque.dataset.seguirGuarda = 'Elegir otra cuenta';
+    bloque.dataset.seguirIcono = 'i-cuentas';
+    form.querySelector('#m').dispatchEvent(new Event('input', { bubbles: true }));
+    expect(boton(form).textContent).toBe('Elegir otra cuenta');
+    expect(boton(form).querySelector('use').getAttribute('href')).toBe('#i-cuentas');
+    bloque.dataset.seguirGuarda = 'Aportar';
+    delete bloque.dataset.seguirIcono;
+    bloque.toggleAttribute('data-seguir-apagado', true);
+    form.querySelector('#m').dispatchEvent(new Event('input', { bubbles: true }));
+    expect(boton(form).classList.contains('preguntas__seguir--apagado')).toBe(true);
+    expect(boton(form).querySelector('use').getAttribute('href')).toBe('#i-check-circle');
+  });
+
+  it('"preguntas:seguir" cancelado deja al dominio hacer otra cosa: no guarda', () => {
+    const form = abrir();
+    let enviado = 0;
+    form.requestSubmit = () => { enviado++; };
+    form.addEventListener('preguntas:seguir', (e) => e.preventDefault(), { once: true });
+    boton(form).click();
+    expect(enviado).toBe(0);
+    expect(form.dataset.preguntaActual).toBe('monto');
+    boton(form).click();
+    expect(enviado).toBe(1);
+  });
+
+  it('la tira lleva arriba lo que dice la tarjeta y la figura con su recorte', () => {
+    const form = abrir();
+    const tira = form.querySelector('[data-papel-tira]');
+    expect(tira.querySelector('[data-tira-s]').textContent).toBe('Aportas');
+    expect(tira.querySelector('[data-tira-t]').textContent).toBe('$100.000');
+    expect(tira.getAttribute('aria-label')).toBe('Aportas $100.000. Ver la tarjeta completa');
+    const teja = tira.querySelector('[data-tira-teja]');
+    expect(teja.querySelector('clipPath').id).toBe('tv-x-c-tira');
+    expect(teja.querySelector('g').getAttribute('clip-path')).toBe('url(#tv-x-c-tira)');
+    expect(teja.querySelector('g rect').getAttribute('fill')).toBe('url(#tv-x-p-tira)');
+    // Lo que no es de la figura (el sprite) no cambia.
+    expect(teja.querySelector('use').getAttribute('href')).toBe('#i-metas');
+    expect(form.querySelectorAll('#tv-x-c')).toHaveLength(1);
+  });
+});

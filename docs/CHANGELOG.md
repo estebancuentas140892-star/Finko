@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(ahorro): AHO.4a, aportar a una meta con la tarjeta viva · 2026-12-05
+
+[ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md) D1 a D5, D9, D12 a D14. Fichas: [`contexto/metas.md`](contexto/metas.md), [`contexto/captura.md`](contexto/captura.md). SW v911. Primera rebanada del lienzo "Finko · Formularios de Ahorro": bajo 1024px el papel deja Ahorro y la vista previa es una tarjeta viva.
+
+- **La tarjeta viva** (`ui/tarjeta-viva.js`): el tono profundo de la lente, igual en claro y en oscuro; la figura de la meta con lo que llevas lleno y lo que suma rayado; "Aportas" con la cifra grande, que se achica por su largo y nunca se parte; una línea de consecuencia ("80 % → 90 %" y "Después te faltan $245.000"). Si no cabe, se compacta y después se recoge en su tira.
+- **Un toque para aportar**: la cuota viene puesta y "Sale de" (en la bandeja, con lo que le queda a la cuenta) ya elegida, así que el botón dice "Aportar $X" y aporta. Sin cifra se ve apagado y, tocado, dice lo que falta en ámbar sobre el teclado. Si la cuenta no alcanza, "Sale de" pasa a ámbar y el botón dice "Elegir otra cuenta".
+- **El aviso trae "Deshacer"**: "Aportaste $245.000 a Viaje" y "Llevas el 90 % · te faltan $245.000"; "Deshacer" devuelve la meta, la cuenta y el registro del aporte. Si el aporte logra la meta, la hoja se vuelve la celebración con Tino, "Listo" y "Ver la meta", y el aviso de celebraciones no la repite.
+- **El motor de preguntas** gana el botón que se rotula solo, el evento cancelable `preguntas:seguir` y la copia de la teja con ids propios para la tira. Con el ojo cerrado se esconden los pesos que ya existen, no el avance ni la cifra que escribes.
+- **Pruebas**: `ahorro-tarjeta-viva.test.js` (320 x 640 con la letra al 130 % y una cifra de diez dígitos; axe y zonas de 44 px en los dos temas) y `ahorro-aportar-meta.test.js` reescrita. El escritorio no cambia.
+
 ### feat(orientacion): ORI.2a, seis dibujos de Tino en su lugar · 2026-12-05
 
 [ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D7. Ficha: [`contexto/identidad.md`](contexto/identidad.md). SW v910. Llegan seis de los once SVG que dibuja Esteban; los otros cinco quedan en ORI.2b.

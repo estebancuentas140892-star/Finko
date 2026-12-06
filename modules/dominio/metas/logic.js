@@ -171,18 +171,23 @@ export function resumenMetas(metas) {
 }
 
 /**
- * Segunda linea del toast de confirmacion (ADR 062, mismo patron que
- * `consecuenciaDeGasto` de `gastos/logic.js`). Prioridad: meta completada
- * gana a cuanto falta. Con el ojo de privacidad activo no hay cifra que
- * mostrar, asi que corta antes de mirar nada mas.
+ * El aviso de un aporte guardado (AHO.4a, ADR 216 D9; antes ADR 062): la
+ * cifra y la meta arriba, y abajo cómo quedó: "Llevas el 84 % · te faltan
+ * $400.000" o, si la completó, "Lograste tu meta". Con el ojo cerrado, lo que
+ * falta va con la máscara; el porcentaje no es dinero y se dice (D13).
  *
- * @param {{ completada: boolean, faltante: number, ocultarSaldo: boolean }} datos
- * @returns {{ texto: string, tono: 'ok' } | null}
+ * @param {{ nombre: string, abono: number, montoActual: number, montoObjetivo: number, ocultarSaldo: boolean, mascara?: string }} d
+ *   `montoActual`: lo reunido después del aporte.
+ * @returns {{ titulo: string, detalle: string }}
  */
-export function consecuenciaDeAporte({ completada, faltante, ocultarSaldo }) {
-  if (ocultarSaldo) return null;
-  if (completada) return { texto: 'Meta completada.', tono: 'ok' };
-  return { texto: `Faltan ${f(faltante)} para tu meta.`, tono: 'ok' };
+export function avisoDeAporte({ nombre, abono, montoActual, montoObjetivo, ocultarSaldo, mascara = '' }) {
+  const objetivo = Math.max(0, Number(montoObjetivo) || 0);
+  const reunido = Math.max(0, Number(montoActual) || 0);
+  const titulo = `Aportaste ${f(abono)} a ${nombre}`;
+  if (objetivo > 0 && reunido >= objetivo) return { titulo, detalle: 'Lograste tu meta' };
+  const pct = objetivo > 0 ? Math.min(99, Math.round((reunido / objetivo) * 100)) : 0;
+  const falta = objetivo - reunido;
+  return { titulo, detalle: `Llevas el ${pct} % · te faltan ${ocultarSaldo ? mascara : f(falta)}` };
 }
 
 /**

@@ -1,0 +1,146 @@
+/**
+ * ahorro-tarjeta-viva.test.js - AHO.4 (ADR 216 D14): la tarjeta viva de
+ * Ahorro en todos los teléfonos. Por cada formulario:
+ *  - a 320 x 640 con la letra al 130 %, nada se sale ni se corta (la cifra
+ *    de diez dígitos tampoco): la tarjeta se compacta y, si no cabe, se
+ *    recoge en su tira;
+ *  - axe sin violaciones graves de WCAG 2.2 AA y zonas de toque de 44 px,
+ *    en oscuro y en claro (la tarjeta es igual en los dos).
+ */
+
+import { test, expect } from '@playwright/test';
+import { sembrar, estadoBase } from './helpers/estado.js';
+
+const CUENTAS = [
+  { id: 'c1', nombre: 'Bancolombia', banco: 'Bancolombia', tipo: 'Ahorros', saldo: 3_000_000, activa: true, fechaCreacion: '2026-01-01T00:00:00.000Z' },
+  { id: 'c2', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 342_500, activa: true, fechaCreacion: '2026-01-01T00:00:00.000Z' },
+];
+const INGRESOS = [
+  { id: 'i1', descripcion: 'Salario', monto: 4_000_000, frecuencia: 'Quincenal', diaPago: 15, activo: true, fechaCreacion: '2026-01-01' },
+];
+function enDias(n) {
+  const d = new Date();
+  d.setHours(12, 0, 0, 0);
+  d.setDate(d.getDate() + n);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+const META = {
+  id: 'm1', nombre: 'Viaje a San Andrés con toda la familia', montoObjetivo: 2_500_000, montoActual: 2_000_000, fechaLimite: enDias(200),
+  categoria: 'Viajes', nota: '', completada: false, planAportes: [], aportes: [],
+  guardadoEn: { cuentaId: 'c2', bolsillo: 'Viaje' }, fechaCreacion: '2026-01-01T00:00:00.000Z',
+};
+const ESTADO = () => estadoBase({ cuentas: CUENTAS, ingresos: INGRESOS, metas: [META] });
+
+/** axe sobre la hoja abierta: solo lo serio y lo crítico. */
+async function violaciones(page) {
+  await page.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' });
+  return page.evaluate(async () => {
+    const raiz = [...document.querySelectorAll('.modal-overlay[data-open]')].at(-1) ?? document.body;
+    const r = await window.axe.run(raiz, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } });
+    return r.violations.filter(v => v.impact === 'serious' || v.impact === 'critical')
+      .map(v => `${v.id}: ${v.nodes.map(n => n.html.slice(0, 90)).join(' | ')}`);
+  });
+}
+
+/** Los controles habilitados cuya zona de toque real queda bajo 44 px. */
+function zonasChicas() {
+  const raiz = [...document.querySelectorAll('.modal-overlay[data-open]')].at(-1);
+  const visible = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden' && !e.closest('[hidden], [inert]'); };
+  const controles = [...raiz.querySelectorAll('button:not(:disabled), a[href], input:not([type="hidden"]):not([type="radio"]):not([type="checkbox"]), select, textarea, label:has(> input[type="radio"]), label:has(> input[type="checkbox"])')].filter(visible);
+  const out = [];
+  for (const c of controles) {
+    c.scrollIntoView({ block: 'center', inline: 'nearest' });
+    const r = c.getBoundingClientRect();
+    const cx = r.left + r.width / 2;
+    const cy = r.top + r.height / 2;
+    const es = (x, y) => { const e = document.elementFromPoint(x, y); return Boolean(e && (e === c || c.contains(e) || e.closest('label') === c)); };
+    const nombre = (c.getAttribute('aria-label') || c.textContent || c.id || c.className).replace(/\s+/g, ' ').trim().slice(0, 40);
+    if (!es(cx, cy)) { out.push(`tapado: ${nombre}`); continue; }
+    let up = 0; while (up < 30 && es(cx, cy - up - 1)) up++;
+    let dn = 0; while (dn < 30 && es(cx, cy + dn + 1)) dn++;
+    let lf = 0; while (lf < 30 && es(cx - lf - 1, cy)) lf++;
+    let rt = 0; while (rt < 30 && es(cx + rt + 1, cy)) rt++;
+    if (lf + rt + 1 < 44 || up + dn + 1 < 44) out.push(`${lf + rt + 1}x${up + dn + 1}: ${nombre}`);
+  }
+  return out;
+}
+
+/** Lo que se sale de la pantalla o se corta dentro de la hoja abierta. */
+function cortados() {
+  const raiz = [...document.querySelectorAll('.modal-overlay[data-open]')].at(-1);
+  const ancho = document.documentElement.clientWidth;
+  const sel = '.tviva__big, .tviva__titulo, .tviva__eyebrow, .tviva__sub, .tviva__consec-t, .tviva__pill, .tviva-sale__t, .tviva-sale__s, '
+    + '.papel-tira__t, .papel-tira__s, .papel__falta, .atajo-monto, .preg__t, [data-preguntas-seguir]';
+  const rango = document.createRange();
+  return [...raiz.querySelectorAll(sel)].filter(e => e.getClientRects().length).filter(e => {
+    const r = e.getBoundingClientRect();
+    rango.selectNodeContents(e);
+    const t = rango.getBoundingClientRect();
+    return r.right > ancho + 0.5 || r.left < -0.5 || t.right > ancho + 0.5 || e.scrollWidth > e.clientWidth + 1;
+  }).map(e => `${e.className}: ${e.textContent.trim().slice(0, 40)}`);
+}
+
+test.describe('AHO.4 (ADR 216 D14): a 320 px con la letra al 130 % nada se corta', () => {
+  test.use({ viewport: { width: 320, height: 640 }, hasTouch: true });
+
+  test('aportar a una meta, con una cifra de diez dígitos', async ({ page }) => {
+    await sembrar(page, ESTADO());
+    await page.addInitScript(() => {
+      document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '20.8px'; });
+    });
+    await page.goto('/#metas');
+    await page.waitForSelector('#sec-metas.active', { timeout: 10_000 });
+    await page.locator('[data-action="abonar-meta"][data-id="m1"]:visible').first().click();
+    const form = page.locator('#form-abono-meta');
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'monto');
+    expect(await page.evaluate(cortados)).toEqual([]);
+
+    for (let i = 0; i < 9; i++) await form.locator('[data-pregunta-on] [data-tecla="borrar"]').click();
+    for (const t of ['1', '000', '000', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
+    await expect(form.locator('.papel-tira__t')).toHaveText('$1.000.000.000');
+    await expect(form).toHaveClass(/form-papel--tira/);
+    await expect(form.locator('.papel-tira__s')).toHaveText('Aportas');
+    expect(await page.evaluate(cortados)).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+
+    // La tira abre la tarjeta entera; ahí tampoco se corta nada.
+    await form.locator('[data-papel-tira]').click();
+    await expect(form).toHaveClass(/form-papel--abierta/);
+    expect(await page.evaluate(cortados)).toEqual([]);
+  });
+});
+
+for (const tema of ['dark', 'light']) {
+  test.describe(`La tarjeta viva accesible, tema ${tema === 'dark' ? 'oscuro' : 'claro'} (AHO.4, ADR 216)`, () => {
+    test.use({ viewport: { width: 393, height: 740 }, colorScheme: tema, hasTouch: true });
+
+    test('aportar a una meta: la cifra, sin cifra, sin saldo y la celebración', async ({ page }) => {
+      await sembrar(page, ESTADO());
+      await page.addInitScript((t) => { localStorage.setItem('fk_theme', t); }, tema);
+      await page.goto('/#metas');
+      await page.waitForSelector('#sec-metas.active', { timeout: 10_000 });
+      await page.locator('[data-action="abonar-meta"][data-id="m1"]:visible').first().click();
+      const form = page.locator('#form-abono-meta');
+      const malos = [];
+      const revisar = async (pantalla) => {
+        await page.waitForTimeout(250);
+        for (const v of await violaciones(page)) malos.push(`${pantalla} axe ${v}`);
+        for (const z of await page.evaluate(zonasChicas)) malos.push(`${pantalla} toque ${z}`);
+      };
+      await revisar('con la cuota');
+      for (let i = 0; i < 9; i++) await form.locator('[data-pregunta-on] [data-tecla="borrar"]').click();
+      await form.locator('[data-preguntas-seguir]').click();
+      await revisar('sin cifra, con el error');
+      await form.locator('[data-pregunta-on] .atajo-monto', { hasText: 'Lo que falta' }).click();
+      await revisar('no alcanza, logro');
+      await form.locator('[data-preguntas-seguir]').click();
+      await form.locator('[data-pregunta-on] .cuenta-sel__row', { hasText: 'Bancolombia' }).click();
+      await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+      await revisar('la tarjeta completa');
+      await form.locator('button[type="submit"]').click();
+      await expect(page.locator('[data-celebra-meta]')).toBeVisible();
+      await revisar('la celebración');
+      expect(malos).toEqual([]);
+    });
+  });
+}

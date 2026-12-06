@@ -155,6 +155,8 @@ function _revisar() {
   // Uno por cambio: si dos hitos coinciden, el más grande habla.
   const [hito] = hitosNuevos(antes, ahora);
   if (!hito) return;
+  // AHO.4a (ADR 216 D9): la meta lograda al aportar ya se celebra en la hoja.
+  if (hito.id === 'meta-lograda' && document.querySelector('[data-celebra-meta]')) return;
   mostrarToast({ titulo: hito.titulo, detalle: hito.detalle, tino: hito.pose });
 }
 

@@ -125,6 +125,14 @@
  *   opcional (el dominio muestra esas preguntas) y las recorre en fila hasta
  *   volver al papel. `data-saltar-quita="#interruptor"` en una pregunta: su
  *   botón de saltar apaga ese interruptor y vuelve al papel.
+ * - AHO.4a (ADR 216): `data-papel-viva="metas"` en el formulario es la
+ *   tarjeta viva de Ahorro, otra piel del mismo papel. Si no cabe, primero
+ *   se compacta (`form-papel--compacta`) y después se recoge; su tira lleva
+ *   arriba `[data-papel-tira-k]` ("Aportas"). La teja de la tira conserva su
+ *   recorte (ids con `-tira`). El botón de `data-seguir-guarda` se rotula de
+ *   nuevo con cada cambio (`data-seguir-icono`, `data-seguir-apagado`) y,
+ *   antes de seguir, el evento cancelable `preguntas:seguir` deja al dominio
+ *   hacer otra cosa.
  * - Si el papel no cabe sobre el control (un control alto, una pantalla
  *   baja), se recoge en una tira: la teja (`[data-papel-tira-teja]`), la
  *   cifra (`[data-papel-cifra]`, con `.papel__monto`) o lo primero respondido
@@ -190,6 +198,29 @@ export function simboloDeFilaFactura(rotulo) {
 const _copia = (el) => {
   const c = el.cloneNode(true);
   c.querySelectorAll('[id], [aria-live]').forEach(x => { x.removeAttribute('id'); x.removeAttribute('aria-live'); });
+  return c.innerHTML.trim();
+};
+
+/**
+ * AHO.4a (ADR 216 D3): la copia de la teja para la tira. Una figura con
+ * recorte o rayado (`clipPath`, `pattern`) los nombra por su id: quitarlo la
+ * deja sin forma. Aquí cada id cambia a `<id>-tira` y sus referencias con él.
+ * @param {HTMLElement} el
+ * @returns {string}
+ */
+const _copiaTeja = (el) => {
+  const c = el.cloneNode(true);
+  const ids = new Map();
+  c.querySelectorAll('[id]').forEach(x => { ids.set(x.id, `${x.id}-tira`); x.id = `${x.id}-tira`; });
+  c.querySelectorAll('[aria-live]').forEach(x => x.removeAttribute('aria-live'));
+  if (ids.size) {
+    for (const x of c.querySelectorAll('[clip-path], [fill], [mask], [href]')) {
+      for (const a of ['clip-path', 'fill', 'mask', 'href']) {
+        const v = x.getAttribute(a);
+        if (v?.includes('#')) x.setAttribute(a, v.replace(/#([\w-]+)/g, (m, id) => (ids.has(id) ? `#${ids.get(id)}` : m)));
+      }
+    }
+  }
   return c.innerHTML.trim();
 };
 
@@ -296,6 +327,8 @@ export function montarPreguntas(form, overlay, { reabierta }) {
       : `<div class="prog" role="progressbar" aria-label="${_esc(nombre)}" aria-valuemin="1"></div>`;
   form.classList.add('form-preguntas');
   if (papel) form.classList.add('form-papel');
+  // AHO.4a (ADR 216): la tarjeta viva de Ahorro es una piel del papel.
+  const viva = Boolean(papel) && 'papelViva' in form.dataset;
   form.insertAdjacentHTML('afterbegin', `
       <div class="preguntas__cab">
         ${progreso}
@@ -657,16 +690,41 @@ export function montarPreguntas(form, overlay, { reabierta }) {
       const primero = [...papel.querySelectorAll('[data-papel-tira-t]')].find(l => hechos.has(l));
       const titulo = cifra?.textContent.trim() || primero?.textContent.replace(/\s+/g, ' ').trim() || form.dataset.papelVacio || nombre || '';
       const teja = papel.querySelector('[data-papel-tira-teja]');
-      const htmlTeja = teja && teja.innerHTML.trim() && !teja.querySelector('.papel__teja--vacia') ? _copia(teja) : '';
+      const htmlTeja = teja && teja.innerHTML.trim() && !teja.querySelector('.papel__teja--vacia') ? _copiaTeja(teja) : '';
       const cajaTeja = tira.querySelector('[data-tira-teja]');
       if (cajaTeja.innerHTML !== htmlTeja) cajaTeja.innerHTML = htmlTeja;
       cajaTeja.classList.toggle('papel-tira__teja--vacia', !htmlTeja);
       const t = tira.querySelector('[data-tira-t]');
       t.textContent = titulo;
       t.classList.toggle('papel-tira__t--cifra', Boolean(cifra));
-      tira.querySelector('[data-tira-s]').textContent = sub || 'Toca para ver el papel';
-      tira.setAttribute('aria-label', `${titulo}. ${sub ? `${sub}. ` : ''}Ver el papel completo`);
+      // AHO.4a (ADR 216 D14): la cifra de la tira tampoco baja de línea: su
+      // largo decide la letra (captura.css).
+      if (viva) t.style.setProperty('--tv-largo', String(titulo.length));
+      // AHO.4a (ADR 216 D3): la tira de la tarjeta viva lleva arriba lo que
+      // dice la tarjeta ("Aportas") y abajo la cifra.
+      const k = viva ? papel.querySelector('[data-papel-tira-k]')?.textContent.trim() : '';
+      tira.querySelector('[data-tira-s]').textContent = k || sub || (viva ? 'Toca para ver la tarjeta' : 'Toca para ver el papel');
+      tira.setAttribute('aria-label', `${k ? `${k} ` : ''}${titulo}. ${sub ? `${sub}. ` : ''}${viva ? 'Ver la tarjeta completa' : 'Ver el papel completo'}`);
     }
+    // AHO.4a (ADR 216 D5): el botón que guarda dice lo que guarda mientras
+    // se escribe ("Aportar $100.000").
+    const ahora = actual && actual !== 'resumen' ? todos().find(b => idDe(b) === actual) : null;
+    if (ahora && ahora.dataset.seguirGuarda && destinoDe(ahora) === 'resumen') rotularSeguir(ahora);
+  };
+
+  /**
+   * MCD.1c (ADR 210 D3): la última pregunta con `data-seguir-guarda` dice en
+   * su botón cómo se guarda. AHO.4a (ADR 216 D5): `data-seguir-icono` cambia
+   * su ícono ("Elegir otra cuenta") y `data-seguir-apagado` lo deja apagado
+   * sin desactivarlo: tocarlo dice lo que falta.
+   * @param {HTMLElement|null} bloque
+   */
+  const rotularSeguir = (bloque) => {
+    const guarda = bloque?.dataset.seguirGuarda ?? '';
+    const ico = (guarda && bloque.dataset.seguirIcono) || 'i-check-circle';
+    const html = `<svg class="icon" aria-hidden="true"><use href="#${_esc(ico)}"/></svg>${guarda ? _esc(guarda) : 'Listo'}`;
+    if (btnSeguir.innerHTML !== html) btnSeguir.innerHTML = html;
+    btnSeguir.classList.toggle('preguntas__seguir--apagado', Boolean(guarda) && 'seguirApagado' in bloque.dataset);
   };
 
   /** Lo opcional al final del papel, con todo lo obligatorio respondido. */
@@ -717,9 +775,14 @@ export function montarPreguntas(form, overlay, { reabierta }) {
   };
   const ajustarTira = () => {
     if (!tira || !zona) return;
-    form.classList.remove('form-papel--tira');
-    if (actual !== 'resumen' && !escribeAhora && !form.classList.contains('form-papel--abierta')
-      && zona.scrollHeight > zona.clientHeight + 2) form.classList.add('form-papel--tira');
+    form.classList.remove('form-papel--tira', 'form-papel--compacta');
+    const sobra = () => zona.scrollHeight > zona.clientHeight + 2;
+    if (actual !== 'resumen' && !escribeAhora && !form.classList.contains('form-papel--abierta') && sobra()) {
+      // AHO.4a (ADR 216 D3): la tarjeta viva primero se compacta (la figura
+      // más chica, sin la lectura en palabras) y solo después se recoge.
+      if (viva) form.classList.add('form-papel--compacta');
+      if (!viva || sobra()) form.classList.add('form-papel--tira');
+    }
     finTeclado();
   };
   /** Abre el papel entero desde la tira; abajo queda "Sigues en". */
@@ -847,8 +910,9 @@ export function montarPreguntas(form, overlay, { reabierta }) {
       // MCD.1c (ADR 210 D3): la última pregunta con `data-seguir-guarda`
       // dice cómo se guarda ("Guardar efectivo") y guarda al confirmarla.
       const guarda = papel && !opcional && destino === 'resumen' ? bloque.dataset.seguirGuarda : '';
-      if (papel) btnSeguir.innerHTML = `<svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>${guarda ? _esc(guarda) : 'Listo'}`;
+      if (papel) rotularSeguir(guarda ? bloque : null);
       else {
+        btnSeguir.classList.remove('preguntas__seguir--apagado');
         btnSeguir.innerHTML = _esc(listo ? 'Listo' : (bloque.dataset.seguir || (destino === 'resumen' ? 'Ver el resumen' : 'Siguiente')));
         if (!listo && (destino !== 'resumen' || pasos)) btnSeguir.insertAdjacentHTML('beforeend', '<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>');
       }
@@ -920,6 +984,9 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     if (actual === 'resumen') return;
     const bloque = todos().find(b => idDe(b) === actual);
     if (!bloque || !respondida(bloque)) return;
+    // AHO.4a (ADR 216 D5): el dominio puede decidir otra cosa antes de
+    // seguir (la cuenta no alcanza: "Elegir otra cuenta").
+    if (papel && !form.dispatchEvent(new CustomEvent('preguntas:seguir', { cancelable: true, detail: { id: actual } }))) return;
     const destino = destinoDe(bloque);
     ir(destino);
     // MCD.1c (ADR 210 D3): una sola pregunta (el efectivo) guarda al confirmarla.
