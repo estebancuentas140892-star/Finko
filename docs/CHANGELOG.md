@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(captura): ENT.4, las comisiones y la tasa del avance en una mini-hoja con el teclado de Finko · 2026-12-06
+
+[ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md) D8. Fichas: [`contexto/entrada.md`](contexto/entrada.md). SW v923. Cuarta rebanada del lienzo "Finko · Un teclado para cada dato": los montos sueltos de "Revisar" abrían el teclado del teléfono.
+
+- **Una fila con su valor** en "Revisar": "Comisión $8.900" en el retiro y el avance, "Tasa 25,5 % E.A." en el avance. Tocarla abre una mini-hoja con la pregunta, el campo, la misma bandeja y "Listo"; Enter también vuelve al recibo.
+- **La tasa del avance** con el teclado de porcentaje y el aviso de 0,28 % E.A.
+- El fondo, el compromiso y el ingreso aproximado ya usaban el teclado de Finko (AHO.4).
+- **Pruebas**: `montos-sueltos.test.js` (2 E2E: el retiro y el avance, guardados como siempre, axe); `avance.test.js` y `retiro.test.js` con el camino nuevo.
+
 ### feat(captura): ENT.3, el teclado de cantidad para las cuotas y el plazo, con su unidad y su rango · 2026-12-06
 
 [ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md) D7. Fichas: [`contexto/entrada.md`](contexto/entrada.md). SW v922. Tercera rebanada del lienzo "Finko · Un teclado para cada dato": las cuotas y el plazo abrían el teclado numérico del teléfono.

@@ -441,7 +441,7 @@ export function montarPreguntas(form, overlay, { reabierta }) {
         // con su interruptor). En la tarjeta viva la cifra ya se ve arriba.
         // ENT.3 (ADR 218 D7): una cantidad con su unidad ("24 cuotas") también.
         const tasa = modo === 'porcentaje' || (modo === 'entero' && dinero.dataset.tecladoUnidad in UNIDADES_CANTIDAD);
-        const lee = tasa && !('papelEnTarjeta' in bloque.dataset) ? _vestirPorcentaje(dinero) : null;
+        const lee = tasa && !('papelEnTarjeta' in bloque.dataset) ? vestirCifra(dinero) : null;
         const grupo = tasa ? dinero.closest('.form-group') : null;
         const destino = grupo && grupo !== bloque && bloque.contains(grupo) ? grupo : bloque;
         destino.insertAdjacentHTML('beforeend', papel ? `${fichas}${kp}` : `<div class="bandeja bandeja--suelta">${kp}</div>`);
@@ -1384,7 +1384,7 @@ function _pintarAtajos(bloque) {
  * @param {HTMLInputElement} input
  * @returns {HTMLElement} donde va la lectura.
  */
-function _vestirPorcentaje(input) {
+export function vestirCifra(input) {
   const caja = document.createElement('span');
   caja.className = 'kp-cifra';
   input.before(caja);

@@ -272,7 +272,7 @@ export function renderFormRetiro() {
                  inputmode="numeric" data-miles autocomplete="off" required />
         </div>
       </div>
-      <div class="form-group">
+      <div class="form-group" data-fila="Comisión">
         <label for="transferencia-comision" class="label">¿Te cobraron por el retiro? <span class="form-optional">Opcional</span></label>
         <div class="input-group">
           <span class="input-prefix" aria-hidden="true">$</span>

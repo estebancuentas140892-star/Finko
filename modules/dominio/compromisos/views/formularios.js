@@ -902,13 +902,21 @@ export function renderFormAvance(tarjeta) {
         </div>
       </div>
 ${pideTasa ? `
-      <div class="form-group">
+      <div class="form-group" data-fila="Tasa">
         <label for="avance-tasa" class="label">¿Qué tasa tiene tu tarjeta?</label>
         <input id="avance-tasa" name="tasa" class="input" type="text" placeholder="Ej. 25,5"
-               autocomplete="off" inputmode="decimal" />
+               autocomplete="off" inputmode="decimal"
+               data-teclado="porcentaje" data-teclado-unidad="EA" data-teclado-decimales="2" data-teclado-max="3" />
         <p class="form-hint form-hint--muted">Está en el extracto, como EA. Queda guardada en la tarjeta.</p>
+        <div class="aviso-ambar aviso-tasa-baja" id="avance-tasa-baja" role="group" aria-labelledby="avance-tasa-baja-t" hidden>
+          <p class="aviso-tasa-baja__t" id="avance-tasa-baja-t" role="status"></p>
+          <div class="aviso-tasa-baja__b">
+            <button type="button" class="btn btn-secondary" data-tasa-baja="usar"></button>
+            <button type="button" class="btn btn-ghost" data-tasa-baja="dejar"></button>
+          </div>
+        </div>
       </div>` : ''}
-      <div class="form-group">
+      <div class="form-group" data-fila="Comisión">
         <label for="avance-comision" class="label">¿Cuánto te cobraron de comisión? <span class="form-optional">Opcional</span></label>
         <input id="avance-comision" name="comision" class="input" type="text" placeholder="0"
                autocomplete="off" inputmode="numeric" data-miles />

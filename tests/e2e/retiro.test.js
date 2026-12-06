@@ -42,7 +42,12 @@ test.describe('Retirar efectivo (MC.20a, ADR 171)', () => {
     await expect(form.locator('.pmonto__q')).toHaveText('¿Cuánto sacaste?');
     await teclear(form, ['2', '0', '0', '000']);
     await form.locator('[data-etapa-seguir]').click();
-    await form.locator('#transferencia-comision').fill('7200');
+    // ENT.4 (ADR 218 D8): lo que cobró el cajero es una fila que abre su
+    // mini-hoja con el teclado de Finko.
+    await form.locator('.recibo--sueltos .recibo__fila', { hasText: 'Comisión' }).click();
+    const mini = form.locator('.mini-hoja:not([hidden])');
+    for (const t of ['7', '2', '0', '0']) await mini.locator(`[data-tecla="${t}"]`).click();
+    await mini.getByRole('button', { name: 'Listo' }).click();
     await expect(form.locator('#transferencia-gmf-hint')).toContainText('Se descontarán $800 de 4x1000, además de los $200.000 que sacas.');
     await expect(form.locator('[data-transferir-texto]')).toHaveText('Retirar $200.000');
     await form.locator('button[type="submit"]').click();

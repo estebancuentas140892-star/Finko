@@ -26,10 +26,10 @@ import { esc as _esc, f, hoy } from '../infra/utils.js';
 import { desdeMiles, miles } from '../infra/miles.js';
 import { registrarAlAbrir } from './modales.js';
 import { marcarCambios } from './hojas.js';
-import { htmlTecladoFinko, montarTecladoFinko, montoEnPalabras, recogerBandeja } from './teclado-finko.js';
+import { htmlTecladoFinko, montarTecladoFinko, montoEnPalabras, recogerBandeja, escritoEnBarra } from './teclado-finko.js';
 import { htmlMiniHoja, abrirMiniHoja, cerrarMiniHoja, miniHojaAbierta } from './mini-hoja.js';
 import { htmlCalendario, montarCalendario } from './calendario-finko.js';
-import { montarPreguntas, valorDeBloque } from './preguntas.js';
+import { montarPreguntas, valorDeBloque, vestirCifra } from './preguntas.js';
 
 const MQ_MOVIL = '(max-width: 1023.98px)';
 const _esMovil = () => window.matchMedia?.(MQ_MOVIL).matches === true;
@@ -462,7 +462,104 @@ export function montarEtapasMonto(form) {
     if (campo.getAttribute('aria-invalid') === 'true' && actual !== 'monto') irA('monto');
   }).observe(campo, { attributes: true, attributeFilter: ['aria-invalid'] });
 
+  // ENT.4 (ADR 218 D8): los montos sueltos y la tasa de "Revisar", en filas
+  // que abren una mini-hoja con la bandeja.
+  for (const suelto of [...revisar.querySelectorAll('input[data-miles], input[data-teclado="porcentaje"]')]) {
+    if (suelto !== campo) _montarSuelto(form, suelto);
+  }
+
   _etapas.set(form, { irA, pintarMonto });
+}
+
+// ── Montos sueltos en una mini-hoja (ENT.4, ADR 218 D8) ──────────
+
+/**
+ * ENT.4 (ADR 218 D8): un monto suelto de "Revisar" (la comisión del retiro o
+ * del avance) o la tasa del avance se lee como una fila con su valor
+ * ("Comisión $8.900", "Tasa 25,5 % E.A."); tocarla abre una mini-hoja con el
+ * campo de siempre, la misma bandeja del teclado de Finko y "Listo". El campo
+ * no cambia de nombre ni de formato. `data-fila` en el grupo da el nombre
+ * corto de la fila; sin él, la fila dice el rótulo.
+ *
+ * @param {HTMLFormElement} form
+ * @param {HTMLInputElement} campo
+ */
+function _montarSuelto(form, campo) {
+  const grupo = campo.closest('.form-group');
+  if (!grupo || grupo.closest('.mini-hoja')) return;
+  const id = _idPara(campo, 'suelto');
+  const modo = campo.dataset.teclado === 'porcentaje' ? 'porcentaje' : '';
+  const unidad = campo.dataset.tecladoUnidad ?? '';
+  const label = grupo.querySelector(`label[for="${CSS.escape(id)}"]`);
+  const titulo = _rotulo(label) || 'Dato';
+  const nombre = grupo.dataset.fila || titulo;
+
+  // La fila va donde estaba el grupo; las sueltas seguidas, en el mismo recibo.
+  let lista = grupo.previousElementSibling;
+  if (!lista?.matches('.recibo--sueltos')) {
+    lista = document.createElement('div');
+    lista.className = 'recibo recibo--sueltos';
+    grupo.before(lista);
+  }
+  const fila = document.createElement('button');
+  fila.type = 'button';
+  fila.className = 'recibo__fila campo-finko';
+  fila.setAttribute('aria-haspopup', 'dialog');
+  fila.innerHTML = `<span class="recibo__txt"><span class="recibo__k">${_esc(nombre)}</span><span class="recibo__v" data-suelto-valor></span></span><svg class="icon recibo__chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>`;
+  lista.appendChild(fila);
+
+  // La mini-hoja: el título es la pregunta; el rótulo queda para el lector.
+  form.insertAdjacentHTML('beforeend', htmlMiniHoja({ id: `${id}-mini`, titulo, cuerpo: '' }));
+  const mini = form.querySelector(`#${CSS.escape(id)}-mini`);
+  const cuerpo = mini.querySelector('.mini-hoja__cuerpo');
+  cuerpo.appendChild(grupo);
+  grupo.classList.add('suelto');
+  label?.classList.add('sr-only');
+  let lectura;
+  if (modo === 'porcentaje') {
+    lectura = vestirCifra(campo);
+  } else {
+    if (!campo.closest('.input-group')) {
+      const caja = document.createElement('div');
+      caja.className = 'input-group';
+      campo.before(caja);
+      caja.innerHTML = '<span class="input-prefix" aria-hidden="true">$</span>';
+      caja.append(campo);
+      campo.classList.add('input--has-prefix');
+    }
+    campo.closest('.input-group').insertAdjacentHTML('afterend', `<p class="kp-cifra__lee" id="${_esc(id)}-lee" aria-live="polite"></p>`);
+    lectura = grupo.querySelector(`#${CSS.escape(id)}-lee`);
+    campo.setAttribute('aria-describedby', [campo.getAttribute('aria-describedby'), `${id}-lee`].filter(Boolean).join(' '));
+  }
+  cuerpo.insertAdjacentHTML('beforeend', `
+      <div class="bandeja bandeja--mini">
+        <div class="kp-zona" data-kp-zona>${htmlTecladoFinko({ icono: true, ocultar: false, modo })}</div>
+        <div class="modal__footer modal__footer--principal">
+          <button type="button" class="btn btn-primary" data-mini-cerrar><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Listo</button>
+        </div>
+      </div>`);
+  montarTecladoFinko(cuerpo.querySelector('[data-kp-zona]'), campo, lectura, { modo, max: Number(campo.dataset.tecladoMax) || 3 });
+
+  const pintar = () => {
+    const v = escritoEnBarra(campo.value, modo, unidad);
+    fila.querySelector('[data-suelto-valor]').textContent = v;
+    fila.classList.toggle('recibo__fila--vacia', v === 'Sin escribir');
+  };
+  pintar();
+  _refrescos.set(fila, pintar);
+  campo.addEventListener('input', pintar);
+  fila.addEventListener('click', () => abrirMiniHoja(mini, { origen: fila, alCerrar: pintar }));
+  // Enter en el campo es "Listo", no guardar el formulario.
+  grupo.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.isComposing && e.target === campo) {
+      e.preventDefault();
+      cerrarMiniHoja(mini);
+    }
+  });
+  // Un error del campo al guardar se ve en su fila.
+  new MutationObserver(() => {
+    fila.classList.toggle('recibo__fila--alerta', campo.getAttribute('aria-invalid') === 'true');
+  }).observe(campo, { attributes: true, attributeFilter: ['aria-invalid'] });
 }
 
 // ── Ajustes: lista con su valor y una mini-hoja (ADR 142 D7) ──────

@@ -105,7 +105,12 @@ test.describe('AVC.1b - sacar un avance a 390 px', () => {
     await expect(form.locator('[data-etapa="revisar"]')).toBeVisible();
 
     await form.locator('.chip-fecha', { hasText: '24 cuotas' }).click();
-    await form.locator('#avance-comision').fill('9870');
+    // ENT.4 (ADR 218 D8): la comisión es una fila que abre su mini-hoja con
+    // el teclado de Finko.
+    await form.locator('.recibo--sueltos .recibo__fila', { hasText: 'Comisión' }).click();
+    const mini = form.locator('.mini-hoja:not([hidden])');
+    for (const tecla of ['9', '8', '7', '0']) await mini.locator(`[data-tecla="${tecla}"]`).click();
+    await mini.getByRole('button', { name: 'Listo' }).click();
     await expect(form.locator('[data-avance-costo]')).toHaveText(COSTO);
     await form.getByRole('button', { name: 'Guardar avance' }).click();
     await expect(form).toBeHidden();

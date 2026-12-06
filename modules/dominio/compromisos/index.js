@@ -729,6 +729,45 @@ function _wireCupoTarjeta(body) {
  * seguro para ocultar.
  * @param {HTMLElement} body - contenedor del form ya inyectado.
  */
+/**
+ * ENT.2 y ENT.4 (ADR 218 D6): una tasa E.A. de una entidad bajo 1 % pone su
+ * grupo en ámbar y el aviso ofrece "Usar 28 %" o "Dejar 0,28 %". Nunca
+ * corrige solo; "Dejar" respeta lo escrito hasta que cambie.
+ * @param {HTMLInputElement} tasa
+ * @param {HTMLElement} baja `.aviso-tasa-baja`
+ * @param {string} tipo El tipo de deuda (`deuda-entidad` para el avance).
+ */
+function _vigilarTasaBaja(tasa, baja, tipo) {
+  let dejada = null;
+  const usar = baja.querySelector('[data-tasa-baja="usar"]');
+  const dejar = baja.querySelector('[data-tasa-baja="dejar"]');
+  const pintar = () => {
+    const a = avisoTasaBaja({ tipo, tasa: tasa.value });
+    const ver = Boolean(a) && tasa.value !== dejada;
+    baja.hidden = !ver;
+    tasa.closest('.form-group')?.classList.toggle('form-group--ambar', ver);
+    if (!ver) return;
+    baja.querySelector('.aviso-tasa-baja__t').textContent = a.texto;
+    usar.textContent = `Usar ${a.propuesta} %`;
+    usar.dataset.valor = a.valor;
+    dejar.textContent = `Dejar ${a.escrita} %`;
+  };
+  tasa.addEventListener('input', pintar);
+  baja.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-tasa-baja]');
+    if (!b) return;
+    if (b.dataset.tasaBaja === 'usar') {
+      // En el teléfono la tasa se ve con coma; en escritorio puede ser un número.
+      tasa.value = tasa.type === 'text' ? usar.dataset.valor.replace('.', ',') : usar.dataset.valor;
+      tasa.dispatchEvent(new Event('input', { bubbles: true }));
+      if (e.isTrusted) marcarCambios(tasa);
+    } else {
+      dejada = tasa.value;
+      pintar();
+    }
+  });
+}
+
 function _wireCondicionesColapsable(body) {
   // ADR 142 D9: una tasa muy alta avisa en ámbar mientras se escribe; se
   // puede guardar igual.
@@ -742,39 +781,9 @@ function _wireCondicionesColapsable(body) {
       aviso.hidden = !texto;
     });
   }
-  // ENT.2 (ADR 218 D6): 0,28 % E.A. es casi siempre 28 %: la bandeja ofrece
-  // la corrección y deja seguir con lo escrito.
+  // ENT.2 (ADR 218 D6): 0,28 % E.A. es casi siempre 28 %.
   const baja = body.querySelector('#comp-tasa-baja');
-  if (tasa && baja) {
-    let dejada = null;
-    const usar = baja.querySelector('[data-tasa-baja="usar"]');
-    const dejar = baja.querySelector('[data-tasa-baja="dejar"]');
-    const pintar = () => {
-      const a = avisoTasaBaja({ tipo, tasa: tasa.value });
-      const ver = Boolean(a) && tasa.value !== dejada;
-      baja.hidden = !ver;
-      tasa.closest('.form-group')?.classList.toggle('form-group--ambar', ver);
-      if (!ver) return;
-      baja.querySelector('#comp-tasa-baja-t').textContent = a.texto;
-      usar.textContent = `Usar ${a.propuesta} %`;
-      usar.dataset.valor = a.valor;
-      dejar.textContent = `Dejar ${a.escrita} %`;
-    };
-    tasa.addEventListener('input', pintar);
-    baja.addEventListener('click', (e) => {
-      const b = e.target.closest('[data-tasa-baja]');
-      if (!b) return;
-      if (b.dataset.tasaBaja === 'usar') {
-        // En el teléfono la tasa se ve con coma; en escritorio es un número.
-        tasa.value = tasa.type === 'text' ? usar.dataset.valor.replace('.', ',') : usar.dataset.valor;
-        tasa.dispatchEvent(new Event('input', { bubbles: true }));
-        if (e.isTrusted) marcarCambios(tasa);
-      } else {
-        dejada = tasa.value;
-        pintar();
-      }
-    });
-  }
+  if (tasa && baja) _vigilarTasaBaja(tasa, baja, tipo);
   // ENT.2 (ADR 218 D5): el interés mensual dice cuánto es al año.
   const equivale = body.querySelector('#comp-tasa-equivale');
   if (tasa && equivale) {
@@ -1960,6 +1969,10 @@ function _abrirAvance(el) {
   form.addEventListener('input', _actualizarCostoAvance);
   form.addEventListener('change', _actualizarCostoAvance);
   _actualizarCostoAvance();
+  // ENT.4 (ADR 218 D6 y D8): la tasa que se pide trae el aviso de la tasa baja.
+  const tasaAvance = form.querySelector('#avance-tasa');
+  const bajaAvance = form.querySelector('#avance-tasa-baja');
+  if (tasaAvance && bajaAvance) _vigilarTasaBaja(tasaAvance, bajaAvance, 'deuda-entidad');
 
   abrirModal(overlay);
 }

@@ -230,6 +230,7 @@ const _bandejaDe = (el) => el?.closest?.('.papel-teclado, .bandeja') ?? null;
 /** La pregunta de ahora de una bandeja, para la barra recogida. */
 function _preguntaDe(bandeja) {
   const q = bandeja.querySelector('[data-bandeja-q], [data-preguntas-t]')
+    ?? bandeja.closest('.mini-hoja')?.querySelector('.mini-hoja__t')
     ?? bandeja.closest('form')?.querySelector('[data-preguntas-t]');
   return q?.textContent.trim() ?? '';
 }

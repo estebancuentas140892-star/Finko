@@ -3984,6 +3984,29 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
 .aviso-tasa-baja__b { display: flex; flex-wrap: wrap; gap: 8px; }
 .aviso-tasa-baja__b .btn { flex: 1 1 auto; min-height: 44px; }
 
+/* ENT.4 (ADR 218 D8): los montos sueltos de "Revisar" son filas que abren una
+   mini-hoja con la misma bandeja (solo el ícono del teléfono, sin "Ocultar":
+   "Listo" cierra). */
+.recibo--sueltos { flex: none; border: 1px solid var(--fk-border-subtle); }
+.mini-hoja__cuerpo:has(> .bandeja--mini) { padding-bottom: 0; }
+.mini-hoja .bandeja--mini {
+  margin: 2px calc(-1 * var(--fk-space-5)) 0;
+  padding-top: 8px;
+  gap: 0;
+  border-radius: 28px 28px 0 0;
+}
+.mini-hoja .bandeja--mini .kp-zona { gap: 6px; }
+.bandeja.bandeja--mini .kp__cab { position: static; order: -1; align-self: flex-end; margin-inline-end: -10px; }
+.mini-hoja .bandeja--mini .modal__footer--principal { margin-top: 14px; }
+.suelto { display: flex; flex-direction: column; gap: var(--fk-space-2); margin: 0; }
+.suelto :is(.input-group, .kp-cifra) > .input {
+  min-height: 56px;
+  font-family: var(--fk-font-display);
+  font-size: 1.5rem;
+  font-weight: var(--fk-font-extrabold);
+  font-variant-numeric: tabular-nums;
+}
+
 /* En escritorio no hay papel (ADR 208 D9): cada pregunta es un grupo del
    formulario de siempre, con su rótulo a la vista. */
 .deuda-escribe__k { font-size: 0.8125rem; font-weight: var(--fk-font-bold); color: var(--fk-text-secondary); }
