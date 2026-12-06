@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(ahorro): AHO.4c, la ficha de la meta y cambiar solo la fecha · 2026-12-05
+
+[ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md) D2, D4, D9, D13 y D14. Fichas: [`contexto/metas.md`](contexto/metas.md). SW v913. Bajo 1024px, la ficha de una meta deja la libreta y es su tarjeta viva en grande.
+
+- **La tarjeta**: la figura con lo reunido, "Reuniste" con la cifra, "80 % de $2.500.000" y el plan en una línea ("Te faltan $500.000 · 5 aportes de $100.000, uno por quincena").
+- **Los datos son renglones que se tocan**: Necesitas, Para el, Es para, Guardado en y la nota abren el editar en su pregunta; lo que falta va con "+". "Tus aportes" dice el día, de dónde salió y cómo quedó la meta, y "Aportar $X" queda fijo abajo.
+- **Cambiar solo la fecha**: "Para el" abre en la misma hoja solo el calendario. La tarjeta compara "Antes" (tachado) y "Ahora", el botón dice "Cambiar al 30 de enero" y un día que ya pasó no vale. Al volver, el aviso trae "Deshacer".
+- **La lograda**: Tino, la tarjeta en verde y "La lograste el ...", sin "Aportar".
+- **Pruebas**: `ahorro-ficha-meta.test.js` nueva; la ficha y el calendario a 320 px con la letra al 130 % y en axe con zonas de 44 px en los dos temas. El escritorio no cambia.
+
 ### feat(ahorro): AHO.4b, nueva meta y editar con la tarjeta viva · 2026-12-05
 
 [ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md) D1 a D4, D9, D12 a D14. Fichas: [`contexto/metas.md`](contexto/metas.md), [`contexto/captura.md`](contexto/captura.md). SW v912. Bajo 1024px, crear y editar una meta deja la libreta y se arma en la tarjeta viva.

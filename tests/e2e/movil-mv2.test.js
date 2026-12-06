@@ -1368,8 +1368,8 @@ test.describe('MV2.30 - Metas en el teléfono (ADR 133 D5)', () => {
     await page.locator('.meta-sig[data-id="m1"] .list-item__detalle').click();
     const hoja = page.locator('#modal-detalle-fila');
     await expect(hoja.locator('.detalle-fila__titulo')).toHaveText('Viaje a San Andrés');
-    // AHO.1c (ADR 212 D5): la ficha es la libreta.
-    await expect(hoja.locator('.libreta__lee')).toHaveText('58% de tu meta');
+    // AHO.4c (ADR 216 D2): la ficha es la tarjeta viva en grande.
+    await expect(hoja.locator('.meta-ficha .tviva__sub')).toHaveText('58 % de $4.500.000');
     await hoja.locator('[data-target-action="editar-meta"]').first().click();
     await expect(page.locator('#modal-meta[data-open]')).toHaveCount(1);
     await page.keyboard.press('Escape');

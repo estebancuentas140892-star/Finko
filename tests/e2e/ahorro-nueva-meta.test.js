@@ -118,28 +118,29 @@ test.describe('AHO.4b (ADR 216): nueva meta con la tarjeta viva', () => {
     await expect(form.locator('#meta-viva-fig .tviva-fig')).toBeVisible();
   });
 
-  test('desde la libreta, "Para el" abre su pregunta; "Sin fecha" y "Prefiero no elegir" se guardan y se deshacen', async ({ page }) => {
+  test('desde la ficha, "Es para" abre su pregunta; "Prefiero no elegir" y "Sin fecha" se guardan y se deshacen', async ({ page }) => {
     const fecha = enDias(40);
     const META = { id: 'm1', nombre: 'Viaje', montoObjetivo: 1_000_000, montoActual: 200_000, fechaLimite: fecha, categoria: 'Viajes', fechaCreacion: '2026-06-01', aportes: [] };
     await sembrar(page, estadoBase({ cuentas: CUENTAS, ingresos: INGRESOS, metas: [META] }));
     await page.goto('/#metas');
     await page.waitForSelector('#sec-metas.active', { timeout: 10_000 });
     await page.locator('[data-action="meta-detalle"][data-id="m1"]').first().click();
-    await page.locator('#modal-detalle-fila .libreta [data-paso="fecha"]').click();
+    // AHO.4c: el renglón de la ficha abre el editar en su pregunta.
+    await page.locator('#modal-detalle-fila .meta-ficha [data-paso="categoria"]').click();
     const form = page.locator('#form-meta');
-    await expect(form).toHaveAttribute('data-pregunta-actual', 'fecha');
-    await form.locator('[data-meta-sin-fecha]').click();
-    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
-    await expect(form.locator('#meta-viva-chips .tviva__chip')).toHaveText(['Viajes', '$1.000.000', 'Sin fecha']);
-    await expect(form.locator('.tviva-camino')).toHaveCount(0);
-    // Al editar, la figura se llena con lo ya reunido.
-    await expect(form.locator('#meta-viva-fig .tviva-fig')).toHaveAttribute('aria-label', 'Viaje: llevas el 20 %');
-    // Qué es, desde su ficha: "Prefiero no elegir" vuelve a la tarjeta.
-    await form.locator('#meta-viva-chips .tviva__chip', { hasText: 'Viajes' }).click();
     await expect(form).toHaveAttribute('data-pregunta-actual', 'categoria');
     await form.locator('.meta-que__saltar').click();
     await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
     await expect(form.locator('#meta-viva-chips .tviva__chip').first()).toHaveText('Sin categoría');
+    // Al editar, la figura se llena con lo ya reunido.
+    await expect(form.locator('#meta-viva-fig .tviva-fig')).toHaveAttribute('aria-label', 'Viaje: llevas el 20 %');
+    // Para cuándo, desde su ficha de la tarjeta: "Sin fecha" vuelve a ella.
+    await form.locator('#meta-viva-chips [data-preguntas-ir="fecha"]').click();
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'fecha');
+    await form.locator('[data-meta-sin-fecha]').click();
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+    await expect(form.locator('#meta-viva-chips .tviva__chip')).toHaveText(['Sin categoría', '$1.000.000', 'Sin fecha']);
+    await expect(form.locator('.tviva-camino')).toHaveCount(0);
     await expect(form.locator('button[type="submit"]')).toHaveText('Guardar cambios');
     await form.locator('button[type="submit"]').click();
     await expect.poll(async () => (await metasGuardadas(page))[0].fechaLimite ?? null).toBeNull();

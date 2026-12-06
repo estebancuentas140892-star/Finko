@@ -30,6 +30,19 @@ const META = {
   guardadoEn: { cuentaId: 'c2', bolsillo: 'Viaje' }, fechaCreacion: '2026-01-01T00:00:00.000Z',
 };
 const ESTADO = () => estadoBase({ cuentas: CUENTAS, ingresos: INGRESOS, metas: [META] });
+/** AHO.4c: la meta con sus aportes, y una lograda. */
+const CON_APORTES = (extra = {}) => ({
+  ...META,
+  aportes: [
+    { id: 'a1', fecha: enDias(-40), monto: 1_500_000, cuentaId: 'c1', origen: 'distribucion' },
+    { id: 'a2', fecha: enDias(-10), monto: 500_000, cuentaId: 'c2' },
+  ],
+  ...extra,
+});
+const LOGRADA = {
+  id: 'm2', nombre: 'Celular nuevo', montoObjetivo: 1_200_000, montoActual: 1_200_000, completada: true, categoria: 'Celular',
+  planAportes: [], aportes: [{ id: 'b1', fecha: enDias(-6), monto: 400_000, cuentaId: 'c1' }], fechaCreacion: '2026-01-01T00:00:00.000Z',
+};
 
 /** axe sobre la hoja abierta: solo lo serio y lo crítico. */
 async function violaciones(page) {
@@ -71,7 +84,9 @@ function cortados() {
   const ancho = document.documentElement.clientWidth;
   const sel = '.tviva__big, .tviva__titulo, .tviva__eyebrow, .tviva__sub, .tviva__consec-t, .tviva__pill, .tviva-sale__t, .tviva-sale__s, '
     + '.tviva__que, .tviva__chip, .tviva-camino__plan, .tviva-camino__fin, .tviva__linea, .tviva-pista, .papel__mas-t, '
-    + '.papel-tira__t, .papel-tira__s, .papel__falta, .atajo-monto, .preg__t, [data-preguntas-seguir]';
+    + '.papel-tira__t, .papel-tira__s, .papel__falta, .atajo-monto, .preg__t, [data-preguntas-seguir], '
+    + '.meta-ficha__k, .meta-ficha__v, .meta-ficha__mas, .meta-ficha__h, .meta-ficha__n, .meta-ficha__dia, .meta-ficha__de, '
+    + '.meta-ficha__aporte-m b, .meta-ficha__aporte-m small, .meta-ficha__plan-l, .meta-ficha__q, .meta-ficha__botones .btn, .meta-ficha__pie .btn';
   const rango = document.createRange();
   return [...raiz.querySelectorAll(sel)].filter(e => e.getClientRects().length).filter(e => {
     const r = e.getBoundingClientRect();
@@ -130,6 +145,27 @@ test.describe('AHO.4 (ADR 216 D14): a 320 px con la letra al 130 % nada se corta
     await form.locator('[data-preguntas-seguir]').click();
     await form.locator('[data-meta-sin-fecha]').click();
     await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+    expect(await page.evaluate(cortados)).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  });
+
+  test('la ficha de una meta y cambiar solo la fecha, con cifras de diez dígitos (AHO.4c)', async ({ page }) => {
+    await sembrar(page, estadoBase({ cuentas: CUENTAS, ingresos: INGRESOS, metas: [CON_APORTES({ montoObjetivo: 1_000_000_000, montoActual: 250_000_000 })] }));
+    await page.addInitScript(() => {
+      document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '20.8px'; });
+    });
+    await page.goto('/#metas');
+    await page.waitForSelector('#sec-metas.active', { timeout: 10_000 });
+    await page.locator('[data-action="meta-detalle"][data-id="m1"]').first().click();
+    const hoja = page.locator('#modal-detalle-fila[data-open]');
+    await expect(hoja.locator('.meta-ficha .tviva__big')).toHaveText('$250.000.000');
+    expect(await page.evaluate(cortados)).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+
+    await hoja.locator('.meta-ficha__dato[data-action="meta-fecha"]').click();
+    await hoja.locator('[data-calf-mover="-1"]').click();
+    await hoja.locator('[data-calf-dia]').last().click();
+    await expect(hoja.locator('[data-meta-fecha-cambiar]')).toBeEnabled();
     expect(await page.evaluate(cortados)).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   });
@@ -194,6 +230,35 @@ for (const tema of ['dark', 'light']) {
       await form.locator('[data-calf-dia]:not([disabled])').last().click();
       await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
       await revisar('la tarjeta completa');
+      expect(malos).toEqual([]);
+    });
+
+    test('la ficha de una meta, cambiar solo la fecha y la lograda (AHO.4c)', async ({ page }) => {
+      await sembrar(page, estadoBase({ cuentas: CUENTAS, ingresos: INGRESOS, metas: [CON_APORTES(), LOGRADA] }));
+      await page.addInitScript((t) => { localStorage.setItem('fk_theme', t); }, tema);
+      await page.goto('/#metas');
+      await page.waitForSelector('#sec-metas.active', { timeout: 10_000 });
+      await page.locator('[data-action="meta-detalle"][data-id="m1"]').first().click();
+      const hoja = page.locator('#modal-detalle-fila[data-open]');
+      const malos = [];
+      const revisar = async (pantalla) => {
+        await page.waitForTimeout(250);
+        for (const v of await violaciones(page)) malos.push(`${pantalla} axe ${v}`);
+        for (const z of await page.evaluate(zonasChicas)) malos.push(`${pantalla} toque ${z}`);
+      };
+      await expect(hoja.locator('.meta-ficha')).toBeVisible();
+      await revisar('la ficha');
+      await hoja.locator('.meta-ficha__dato[data-action="meta-fecha"]').click();
+      await revisar('el calendario');
+      await hoja.locator('[data-calf-mover="-1"]').click();
+      await hoja.locator('[data-calf-dia]').last().click();
+      await expect(hoja.locator('[data-meta-fecha-cambiar]')).toBeEnabled();
+      await revisar('antes y ahora');
+      await page.keyboard.press('Escape');
+      await expect(page.locator('#modal-detalle-fila[data-open]')).toHaveCount(0);
+      await page.locator('[data-action="meta-detalle"][data-id="m2"]').first().click();
+      await expect(hoja.locator('.meta-ficha--lograda')).toBeVisible();
+      await revisar('la lograda');
       expect(malos).toEqual([]);
     });
   });

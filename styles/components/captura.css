@@ -5516,3 +5516,134 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
 .tviva-agrega .papel__fila { min-height: 52px; padding: 8px 12px; border-radius: 14px; background: var(--fk-tecla-bg); }
 .tviva-agrega :is(.papel__k-chico, .papel__sub) { color: var(--fk-text-secondary); }
 .tviva-agrega .papel__v-fila { color: var(--fk-text-primary); }
+
+/* AHO.4c (ADR 216 D2): la ficha de una meta es su tarjeta en grande, con
+   los datos como renglones que se tocan, "Tus aportes" y "Aportar" fijo
+   abajo. "Para el" abre solo el calendario, con el antes y el después del
+   plan en la tarjeta. */
+.meta-ficha {
+  --tv-c: var(--fk-dom-metas);
+  --tv-relleno: var(--fk-brand-girasol);
+  --hero-c: var(--tv-c);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.meta-ficha--lograda { --tv-c: var(--fk-dom-ahorro); --tv-relleno: var(--fk-hero-ok); }
+.meta-ficha .tviva { margin-top: 0; }
+.meta-ficha .tviva__fig-caja { width: 112px; height: 112px; }
+.meta-ficha__cifra { min-height: 0; cursor: auto; }
+.meta-ficha__datos { display: flex; flex-direction: column; }
+.meta-ficha__dato {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  margin: 0;
+  padding: 6px 0;
+  border: 0;
+  border-bottom: 1px solid var(--fk-border-default);
+  border-radius: 0;
+  background: none;
+  color: var(--fk-text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.meta-ficha__dato-txt { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.meta-ficha__k { font-size: 0.8125rem; line-height: 1.3; color: var(--fk-text-secondary); }
+.meta-ficha__v { font-size: 0.9375rem; font-weight: var(--fk-font-semibold); line-height: 1.35; overflow-wrap: anywhere; }
+.meta-ficha__dato--alerta .meta-ficha__v { color: var(--fk-danger-text); }
+.meta-ficha__chev { flex: none; width: 18px; height: 18px; color: var(--fk-text-secondary); }
+.meta-ficha__mas {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  margin: 0;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--fk-text-secondary);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: var(--fk-font-semibold);
+  text-align: left;
+  cursor: pointer;
+}
+.meta-ficha__mas-ico {
+  display: grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  border: 1.5px dashed var(--fk-border-default);
+  border-radius: 50%;
+}
+.meta-ficha__mas-ico .icon { width: 14px; height: 14px; }
+.meta-ficha__aportes-cab { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 2px; }
+.meta-ficha__h { margin: 0; font-family: var(--fk-font-display); font-size: 1.0625rem; font-weight: var(--fk-font-bold); color: var(--fk-text-primary); }
+.meta-ficha__n { font-size: 0.8125rem; color: var(--fk-text-secondary); }
+.meta-ficha__lista { margin: 0; padding: 0; list-style: none; }
+.meta-ficha__aporte {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  min-height: 56px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--fk-border-default);
+}
+.meta-ficha__aporte-txt { display: flex; flex: 1 1 150px; flex-direction: column; min-width: 0; }
+.meta-ficha__dia { font-size: 0.9375rem; font-weight: var(--fk-font-semibold); line-height: 1.35; color: var(--fk-text-primary); }
+.meta-ficha__de { font-size: 0.8125rem; line-height: 1.3; color: var(--fk-text-secondary); }
+.meta-ficha__aporte-m { display: flex; flex: none; flex-direction: column; align-items: flex-end; margin-left: auto; text-align: right; }
+.meta-ficha__aporte-m b { font-family: var(--fk-font-display); font-size: 0.9375rem; font-weight: var(--fk-font-bold); color: var(--fk-success-text); white-space: nowrap; }
+.meta-ficha__aporte--antes .meta-ficha__aporte-m b { color: var(--fk-text-primary); }
+.meta-ficha__aporte-m small { font-size: 0.75rem; color: var(--fk-text-secondary); white-space: nowrap; }
+.meta-ficha__nada { margin: 8px 0 0; font-size: 0.875rem; color: var(--fk-text-secondary); }
+.meta-ficha__pie {
+  position: sticky;
+  bottom: calc(-1 * var(--fk-space-5));
+  z-index: 1;
+  margin: auto calc(-1 * var(--fk-space-5)) calc(-1 * var(--fk-space-5));
+  padding: 10px var(--fk-space-5) calc(14px + env(safe-area-inset-bottom, 0px));
+  background: var(--fk-bg-surface);
+  box-shadow: 0 -1px 0 var(--fk-border-subtle);
+}
+.meta-ficha__pie .btn { width: 100%; min-height: 52px; justify-content: center; gap: 8px; border-radius: var(--fk-radius-full); }
+.meta-ficha__pie .btn .icon { width: 18px; height: 18px; }
+
+/* Cambiar solo la fecha: el plan de antes y el de ahora, y el calendario. */
+.meta-ficha__plan { display: flex; flex-direction: column; gap: 4px; }
+.meta-ficha__plan-l { margin: 0; font-size: 0.875rem; line-height: 1.35; color: var(--fk-hero-texto); }
+.meta-ficha__plan-l b { font-weight: var(--fk-font-bold); }
+.meta-ficha__plan-l--antes { color: var(--fk-hero-texto-2); }
+.meta-ficha__plan-k { font-weight: var(--fk-font-semibold); }
+.meta-ficha__plan-k--ahora { font-weight: var(--fk-font-bold); color: var(--tv-relleno); }
+.meta-ficha__plan-l--alerta { color: var(--fk-viva-salida-cifra); }
+.meta-ficha__bandeja {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: auto calc(-1 * var(--fk-space-5)) calc(-1 * var(--fk-space-5));
+  padding: 18px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+  border-radius: 28px 28px 0 0;
+  background: var(--fk-bg-elevated);
+  box-shadow: 0 -1px 0 var(--fk-border-subtle);
+}
+.meta-ficha__q { margin: 0; font-family: var(--fk-font-display); font-size: 1.25rem; font-weight: var(--fk-font-bold); line-height: 1.25; color: var(--fk-text-primary); }
+.meta-ficha__q:focus { outline: none; }
+.meta-ficha__botones { display: flex; flex-wrap: wrap; gap: 10px; }
+.meta-ficha__botones .btn { flex: 1 1 120px; min-height: 52px; justify-content: center; border-radius: var(--fk-radius-full); }
+.meta-ficha__botones .btn-secondary { border: 1px solid var(--fk-border-default); background: none; }
+.meta-ficha__botones .btn-primary { flex-grow: 2; }
+/* El día elegido, con el par del botón primario: el acento de la sección
+   sobre la hoja no llega a 4,5 de contraste. */
+:is(.meta-ficha__bandeja, .form-papel[data-papel-viva] .papel-teclado) .calf__dia[aria-pressed="true"] { background: var(--fk-btn-primary-bg); color: var(--fk-btn-primary-text); }
+/* La ✕ sobre la tarjeta: al desplazar la hoja, la tarjeta (que aísla su
+   pintura) pasaba por encima y la tapaba. */
+.detalle-fila:has(.meta-ficha) .mas-sheet__close { z-index: 2; }

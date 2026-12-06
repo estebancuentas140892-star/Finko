@@ -44,9 +44,9 @@ test.describe('¿Dónde lo guardas? (AH.9, ADR 174)', () => {
     await page.goto('/#metas');
     await page.locator('#lista-metas [data-id="m1"] .list-item__detalle').first().click({ timeout: 10_000 });
     const ficha = page.locator('#modal-detalle-fila[data-open]');
-    // AHO.1c (ADR 212 D5): en la libreta, el renglón "Guardado en".
-    await expect(ficha.locator('.libreta')).toContainText('Guardado en');
-    await expect(ficha.locator('.libreta')).toContainText('NequiBolsillo Viaje');
+    // AHO.4c (ADR 216 D2): en la ficha, el renglón "Guardado en".
+    await expect(ficha.locator('.meta-ficha__dato[data-paso="Dónde lo guardas"]')).toContainText('Guardado en');
+    await expect(ficha.locator('.meta-ficha__dato[data-paso="Dónde lo guardas"] .meta-ficha__v')).toHaveText('Nequi, bolsillo Viaje');
     await ficha.locator('[data-target-action="abonar-meta"]').click();
     await expect(page.locator('#modal-abono-meta[data-open] input[name="cuentaId"][value="c2"]')).toBeChecked();
   });

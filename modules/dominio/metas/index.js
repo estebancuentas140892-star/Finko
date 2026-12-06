@@ -24,7 +24,7 @@ import { validarGuardadoEn, cuentaDeGuardado } from '../../infra/guardado-en.js'
 import { validarMeta, normalizarMeta, validarAbono, calcularProgreso, avisoDeAporte, generarPlanAportes } from './logic.js';
 import { renderListaMetas, renderFormMeta, renderFormAbonoMeta, metasEnTelefono } from './view.js';
 import { renderBannerProposito } from '../../ui/proposito.js';
-import { htmlDetalleMeta, vivaNuevaMeta, fechaLargaMeta, fechaDiaMes, vivaAporteMeta } from './detalle.js';
+import { htmlDetalleMeta, htmlFechaMeta, planFechaMeta, htmlPlanFechaMeta, vivaNuevaMeta, fechaLargaMeta, fechaDiaMes, vivaAporteMeta } from './detalle.js';
 import { htmlFilaPapel } from '../../ui/papel.js';
 import { saleViva } from '../../ui/tarjeta-viva.js';
 import { htmlTinoSol } from '../../infra/ilustraciones.js';
@@ -585,11 +585,85 @@ function _pintarVivaMeta(form, meta) {
   form.querySelector('#meta-viva-objetivo')?.setAttribute('aria-label', objetivo > 0 ? `Necesitas ${f(objetivo)}. Cambiar` : 'Cuánto necesitas');
 }
 
+/**
+ * AHO.4c (ADR 216 D2): pinta la ficha de una meta en la hoja abierta y, si
+ * se pide, devuelve el foco a uno de sus botones.
+ * @param {string} id
+ * @param {string} [foco] selector dentro de la hoja.
+ */
+function _pintarFichaMeta(id, foco = '') {
+  const meta = (S.metas ?? []).find(m => m.id === id);
+  const cuerpo = document.getElementById('detalle-fila-body');
+  if (!meta || !cuerpo) return;
+  cuerpo.innerHTML = htmlDetalleMeta(meta);
+  if (foco) cuerpo.querySelector(foco)?.focus();
+}
+
+/**
+ * AHO.4c (ADR 216 D2): "Para el" abre solo el calendario en la misma hoja.
+ * La tarjeta compara el plan de antes con el de ahora y el botón dice el
+ * cambio; "Cancelar" vuelve a la ficha.
+ * @param {string} id
+ */
+function _abrirFechaMeta(id) {
+  const meta = (S.metas ?? []).find(m => m.id === id);
+  const cuerpo = document.getElementById('detalle-fila-body');
+  if (!meta || !cuerpo) return;
+  cuerpo.innerHTML = htmlFechaMeta(meta);
+  const plan = cuerpo.querySelector('#meta-fecha-plan');
+  const boton = cuerpo.querySelector('[data-meta-fecha-cambiar]');
+  let elegida = '';
+  montarCalendario(cuerpo.querySelector('#meta-fecha-cal'), {
+    valor: meta.fechaLimite ?? '',
+    alElegir: (iso) => {
+      elegida = iso;
+      const p = planFechaMeta(meta, iso);
+      plan.innerHTML = htmlPlanFechaMeta(p);
+      boton.textContent = p.boton;
+      boton.disabled = !p.valida;
+    },
+  });
+  cuerpo.querySelector('[data-meta-fecha-cancelar]')?.addEventListener('click', () => _pintarFichaMeta(id, '[data-action="meta-fecha"]'));
+  boton?.addEventListener('click', () => _cambiarFechaMeta(id, elegida));
+  cuerpo.scrollTop = 0;
+  cuerpo.querySelector('#meta-fecha-q')?.focus();
+}
+
+/**
+ * AHO.4c (ADR 216 D2 y D9): guarda la fecha nueva con su plan, vuelve a la
+ * ficha y avisa con "Deshacer", que devuelve la fecha y el plan de antes.
+ * @param {string} id
+ * @param {string} iso
+ */
+function _cambiarFechaMeta(id, iso) {
+  const meta = (S.metas ?? []).find(m => m.id === id);
+  if (!meta || !iso) return;
+  const { ahora, valida } = planFechaMeta(meta, iso);
+  if (!valida) return;
+  const antes = { fechaLimite: meta.fechaLimite, planAportes: meta.planAportes };
+  const nombre = meta.nombre;
+  editar('metas', id, { fechaLimite: iso, planAportes: generarPlanAportes({ ...meta, fechaLimite: iso }, S.ingresos) });
+  _pintarFichaMeta(id, '[data-action="meta-fecha"]');
+  mostrarToast({
+    titulo: `Cambiaste la fecha de «${nombre}»`,
+    detalle: `Ahora: ${ahora}`,
+    tono: 'ok',
+    accion: {
+      texto: 'Deshacer',
+      alTocar: () => {
+        editar('metas', id, antes);
+        if (document.querySelector(`#detalle-fila-body [data-meta-ficha="${CSS.escape(id)}"]`)) _pintarFichaMeta(id);
+      },
+    },
+  });
+}
+
 export function initMetas() {
   registrarAccion('nueva-meta',    _nuevaMeta);
   registrarAccion('editar-meta',   _editarMeta);
   registrarAccion('eliminar-meta', _eliminarMeta);
   registrarAccion('abonar-meta',   _abrirAbonoMeta);
+  registrarAccion('meta-fecha',    (el) => _abrirFechaMeta(el.dataset.id));
 
   // ADR 133 D5: en el teléfono cada meta es una fila que abre su hoja
   // (`#modal-detalle-fila`), armada con los datos de la meta.

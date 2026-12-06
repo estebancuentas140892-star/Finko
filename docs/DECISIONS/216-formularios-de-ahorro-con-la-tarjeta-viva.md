@@ -1,6 +1,6 @@
 # ADR 216 - Los formularios de Ahorro con la tarjeta viva
 
-**Estado:** Aceptada el 2026-12-05. En aplicación por rebanadas: AHO.4a (aportar a una meta) y AHO.4b (nueva meta y editar) el 2026-12-05.
+**Estado:** Aceptada el 2026-12-05. En aplicación por rebanadas: AHO.4a (aportar a una meta), AHO.4b (nueva meta y editar) y AHO.4c (la ficha y cambiar solo la fecha) el 2026-12-05.
 **Fecha:** 2026-12-05
 **Autores:** el pedido de Esteban ("apliquemos todos los cambios sugeridos en este enlace"), con el lienzo de Claude Design "Finko · Formularios de Ahorro" (`https://claude.ai/artifact/VF3Y9e9MS8AzhTRAPsizCJ`, fuera del repo; diagnóstico, lenguaje, Metas, Fondo, Reservas, Inversión, campos y estados, oscuro, pruebas de ancho y letra, antes y después); Claude Opus 5.5 (implementación).
 **Relación:** **Revisa**, solo bajo 1024px, el [ADR 212](212-ahorro-del-lienzo.md) D5 (la libreta de una meta), D7 (nueva meta en papel), D8 (aportar a una meta en papel) y D9 (aportar al fondo en papel): el papel deja Ahorro y en su lugar va la tarjeta viva. **Revisa** el [ADR 062](062-toast-de-consecuencia-en-abono-y-aporte.md) para los aportes de Ahorro: el aviso dice la cifra y cómo quedó, y trae "Deshacer". **Extiende** el motor de preguntas y papel de los [ADR 208](208-papel-y-teclado.md) y [209](209-un-papel-para-cada-operacion.md) con una piel nueva. **Aplica** el [ADR 023](023-lenguaje-de-iconografia-propio.md) a las plantillas de reserva. Respeta el [ADR 009](009-consolidado-de-ahorro.md) (aportar al fondo no descuenta saldo) y la identidad del [ADR 127](127-identidad-bosque-y-sol.md). Escritorio no cambia.
@@ -97,7 +97,7 @@ A 320 px con la letra al 130 %, nada se sale ni se parte: lo que no cabe baja de
 |---|---|
 | AHO.4a | La tarjeta viva (piezas y motor) y aportar a una meta (D1 a D5, D9, D12 a D14). |
 | AHO.4b | Nueva meta y editar (D1 a D4, D9, D12 a D14). |
-| AHO.4c | La ficha de la meta y cambiar solo la fecha. |
+| AHO.4c | La ficha de la meta y cambiar solo la fecha (D2, D4, D9, D13, D14). |
 | AHO.4d | Fondo: activar y ajustar (D6, D7). |
 | AHO.4e | Fondo: aportar y el compromiso (D8). |
 | AHO.4f | Reserva nueva con íconos de Finko (D10). |
@@ -135,3 +135,12 @@ A 320 px con la letra al 130 %, nada se sale ni se parte: lo que no cabe baja de
 - **El aviso al guardar es "Guardaste «X»"** con el primer aporte del plan ("Tu primer aporte: $533.334 el 15 de diciembre"; el año solo si falta casi un año) o "Aporta cuando quieras desde Metas", y "Deshacer": borra la meta nueva o devuelve la editada como estaba, también lo que la edición le agregó.
 - **El botón de crear dice "Empezar mi meta"**; al editar, "Guardar cambios".
 - **La libreta de la meta nueva (AHO.1d) se retira** con su CSS (`.meta-papel*`); la silueta del formulario de escritorio sigue igual.
+
+**AHO.4c (la ficha de la meta y cambiar solo la fecha):**
+
+- **La ficha es la tarjeta de crearla, en grande** (la figura de 112 px): "Reuniste" con la cifra, "80 % de $2.500.000" y el plan en una línea ("Te faltan $500.000 · 5 aportes de $100.000, uno por quincena"). Con la fecha pasada, la línea va en rojo; sin fecha, "aporta cuando quieras". Reemplaza la libreta de AHO.1c (sello, lomo y perforación).
+- **Cada dato es un renglón que se toca:** Necesitas, Para el ("15 de febrero · en 72 días"), Es para ("Viajes · Vuelos o tiquetes"), Guardado en ("Nequi, bolsillo Viaje") y la nota. Lo que falta va con el "+" punteado (Para cuándo, Qué es, Dónde lo guardas, Nota), no en "Agrega si quieres". Todos abren el editar en su pregunta, menos "Para el" y "Para cuándo".
+- **"Para el" cambia la hoja, no abre otra:** la misma tarjeta con "Tu plan" y, abajo, solo el calendario, "Cancelar" y el botón apagado ("Elige otro día") hasta elegir un día que venga. Elegido, la tarjeta dice "Antes" tachado y "Ahora", y el botón "Cambiar al 30 de enero". Un día que ya pasó, u hoy, no deja plan: lo dice en rojo y el botón sigue apagado. El calendario no pregunta "Sin fecha": quitar la fecha sigue en el editar.
+- **Al cambiar**, la fecha se guarda con su plan regenerado, la hoja vuelve a la ficha con el foco en "Para el" y el aviso dice "Cambiaste la fecha de «X»" y "Ahora: ...", con "Deshacer" (devuelve la fecha y el plan; si la ficha sigue abierta, se repinta).
+- **"Tus aportes"** cuenta los aportes y dice de cada uno el día ("Martes 1 de diciembre"), de dónde salió ("Desde Nequi", "Distribuir, desde Bancolombia") y cómo quedó la meta ("Quedó en $2.010.000"); al final, "Antes". "Aportar $X" va fijo al fondo de la hoja.
+- **La lograda:** Tino arriba, la tarjeta en verde y "La lograste el lunes 30 de noviembre."; sin "Aportar" ni datos por agregar.
