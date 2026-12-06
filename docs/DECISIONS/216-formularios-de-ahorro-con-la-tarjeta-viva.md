@@ -1,6 +1,6 @@
 # ADR 216 - Los formularios de Ahorro con la tarjeta viva
 
-**Estado:** Aceptada el 2026-12-05. En aplicación por rebanadas: AHO.4a (aportar a una meta) el 2026-12-05.
+**Estado:** Aceptada el 2026-12-05. En aplicación por rebanadas: AHO.4a (aportar a una meta) y AHO.4b (nueva meta y editar) el 2026-12-05.
 **Fecha:** 2026-12-05
 **Autores:** el pedido de Esteban ("apliquemos todos los cambios sugeridos en este enlace"), con el lienzo de Claude Design "Finko · Formularios de Ahorro" (`https://claude.ai/artifact/VF3Y9e9MS8AzhTRAPsizCJ`, fuera del repo; diagnóstico, lenguaje, Metas, Fondo, Reservas, Inversión, campos y estados, oscuro, pruebas de ancho y letra, antes y después); Claude Opus 5.5 (implementación).
 **Relación:** **Revisa**, solo bajo 1024px, el [ADR 212](212-ahorro-del-lienzo.md) D5 (la libreta de una meta), D7 (nueva meta en papel), D8 (aportar a una meta en papel) y D9 (aportar al fondo en papel): el papel deja Ahorro y en su lugar va la tarjeta viva. **Revisa** el [ADR 062](062-toast-de-consecuencia-en-abono-y-aporte.md) para los aportes de Ahorro: el aviso dice la cifra y cómo quedó, y trae "Deshacer". **Extiende** el motor de preguntas y papel de los [ADR 208](208-papel-y-teclado.md) y [209](209-un-papel-para-cada-operacion.md) con una piel nueva. **Aplica** el [ADR 023](023-lenguaje-de-iconografia-propio.md) a las plantillas de reserva. Respeta el [ADR 009](009-consolidado-de-ahorro.md) (aportar al fondo no descuenta saldo) y la identidad del [ADR 127](127-identidad-bosque-y-sol.md). Escritorio no cambia.
@@ -96,7 +96,7 @@ A 320 px con la letra al 130 %, nada se sale ni se parte: lo que no cabe baja de
 | Rebanada | Qué |
 |---|---|
 | AHO.4a | La tarjeta viva (piezas y motor) y aportar a una meta (D1 a D5, D9, D12 a D14). |
-| AHO.4b | Nueva meta y editar. |
+| AHO.4b | Nueva meta y editar (D1 a D4, D9, D12 a D14). |
 | AHO.4c | La ficha de la meta y cambiar solo la fecha. |
 | AHO.4d | Fondo: activar y ajustar (D6, D7). |
 | AHO.4e | Fondo: aportar y el compromiso (D8). |
@@ -123,3 +123,15 @@ A 320 px con la letra al 130 %, nada se sale ni se parte: lo que no cabe baja de
 - **La celebración borra la marca de cambios de la hoja** antes de pintarse, para que "Listo" cierre sin preguntar si descartas. `celebraciones.js` no repite el logro si la hoja lo está celebrando.
 - **`consecuenciaDeAporte` pasa a `avisoDeAporte`**: título y detalle del aviso, con el porcentaje tope en 99 hasta lograrla.
 - **El escritorio no cambia:** el formulario de siempre con "Registrar aporte".
+
+**AHO.4b (nueva meta y editar):**
+
+- **El nombre se escribe en la tarjeta**, grande y con el cursor del tono, en un `textarea` de un renglón que baja cuando el nombre es largo (`data-enter-sigue`: Enter sigue y el motor le quita los saltos). Un `input` cortaba "Computador para estudiar" a 393 px.
+- **La tarjeta dice lo de ahora con la fase de la pregunta** (`data-viva-fase` del formulario): "Tu meta" con el nombre grande mientras se escribe y se elige qué es; "Necesitas" con la cifra grande y el nombre chico al escribir cuánto y al elegir cuándo; la tarjeta completa en el resumen, con la figura de 108 px y qué es, cuánto y cuándo en fichas.
+- **Antes de elegir qué es, la figura es un cuadro punteado** con "Elige qué es: le da su forma". "Prefiero no elegir" deja "Sin categoría" y la diana de siempre.
+- **El camino cuenta los aportes con tu frecuencia de ingreso**: "6 aportes de $533.334 · uno por quincena · en 85 días" y un punto por aporte hasta la bandera con la fecha corta ("28 feb"). Sin fecha, "la meta queda abierta, sin plan de aportes"; con la fecha pasada, la línea va en el rojo de salida y no hay plan.
+- **La pregunta se queda abajo**: en la tarjeta viva el motor deja el título y la ayuda de la pregunta en la bandeja, también la del nombre. "Agrega si quieres" (dónde lo guardas, sé más específico, nota) y la pista "Toca un dato de tu meta para cambiarlo." van en la bandeja de la tarjeta completa, no dentro de la tarjeta.
+- **Los días del calendario miden 44 px** en la tarjeta viva aunque la pantalla sea baja (el papel los baja a 36 bajo 760 px de alto).
+- **El aviso al guardar es "Guardaste «X»"** con el primer aporte del plan ("Tu primer aporte: $533.334 el 15 de diciembre"; el año solo si falta casi un año) o "Aporta cuando quieras desde Metas", y "Deshacer": borra la meta nueva o devuelve la editada como estaba, también lo que la edición le agregó.
+- **El botón de crear dice "Empezar mi meta"**; al editar, "Guardar cambios".
+- **La libreta de la meta nueva (AHO.1d) se retira** con su CSS (`.meta-papel*`); la silueta del formulario de escritorio sigue igual.

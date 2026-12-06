@@ -70,6 +70,7 @@ function cortados() {
   const raiz = [...document.querySelectorAll('.modal-overlay[data-open]')].at(-1);
   const ancho = document.documentElement.clientWidth;
   const sel = '.tviva__big, .tviva__titulo, .tviva__eyebrow, .tviva__sub, .tviva__consec-t, .tviva__pill, .tviva-sale__t, .tviva-sale__s, '
+    + '.tviva__que, .tviva__chip, .tviva-camino__plan, .tviva-camino__fin, .tviva__linea, .tviva-pista, .papel__mas-t, '
     + '.papel-tira__t, .papel-tira__s, .papel__falta, .atajo-monto, .preg__t, [data-preguntas-seguir]';
   const rango = document.createRange();
   return [...raiz.querySelectorAll(sel)].filter(e => e.getClientRects().length).filter(e => {
@@ -108,6 +109,30 @@ test.describe('AHO.4 (ADR 216 D14): a 320 px con la letra al 130 % nada se corta
     await expect(form).toHaveClass(/form-papel--abierta/);
     expect(await page.evaluate(cortados)).toEqual([]);
   });
+
+  test('la meta nueva, con un nombre largo y una cifra de diez dígitos (AHO.4b)', async ({ page }) => {
+    await sembrar(page, ESTADO());
+    await page.addInitScript(() => {
+      document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '20.8px'; });
+    });
+    await page.goto('/#metas');
+    await page.waitForSelector('#sec-metas.active', { timeout: 10_000 });
+    await page.locator('[data-action="nueva-meta"]:visible').first().click();
+    const form = page.locator('#form-meta');
+    await form.locator('#meta-nombre').fill('Emprendimiento de panadería artesanal');
+    expect(await page.evaluate(cortados)).toEqual([]);
+    await form.locator('#meta-nombre').press('Enter');
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'categoria');
+    expect(await page.evaluate(cortados)).toEqual([]);
+    await form.locator('.meta-teja', { hasText: 'Emprendimiento' }).click();
+    for (const t of ['1', '000', '000', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
+    expect(await page.evaluate(cortados)).toEqual([]);
+    await form.locator('[data-preguntas-seguir]').click();
+    await form.locator('[data-meta-sin-fecha]').click();
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+    expect(await page.evaluate(cortados)).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  });
 });
 
 for (const tema of ['dark', 'light']) {
@@ -140,6 +165,35 @@ for (const tema of ['dark', 'light']) {
       await form.locator('button[type="submit"]').click();
       await expect(page.locator('[data-celebra-meta]')).toBeVisible();
       await revisar('la celebración');
+      expect(malos).toEqual([]);
+    });
+
+    test('la meta nueva: el nombre, qué es, la cifra, la fecha y la tarjeta completa (AHO.4b)', async ({ page }) => {
+      await sembrar(page, ESTADO());
+      await page.addInitScript((t) => { localStorage.setItem('fk_theme', t); }, tema);
+      await page.goto('/#metas');
+      await page.waitForSelector('#sec-metas.active', { timeout: 10_000 });
+      await page.locator('[data-action="nueva-meta"]:visible').first().click();
+      const form = page.locator('#form-meta');
+      const malos = [];
+      const revisar = async (pantalla) => {
+        await page.waitForTimeout(250);
+        for (const v of await violaciones(page)) malos.push(`${pantalla} axe ${v}`);
+        for (const z of await page.evaluate(zonasChicas)) malos.push(`${pantalla} toque ${z}`);
+      };
+      await revisar('el nombre');
+      await form.locator('#meta-nombre').fill('Computador para estudiar');
+      await form.locator('[data-preguntas-seguir]').click();
+      await revisar('qué es');
+      await form.locator('.meta-teja', { hasText: 'Computador' }).click();
+      for (const t of ['3', '2', '0', '0', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
+      await revisar('cuánto');
+      await form.locator('[data-preguntas-seguir]').click();
+      await revisar('para cuándo');
+      await form.locator('[data-calf-mover="1"]').click();
+      await form.locator('[data-calf-dia]:not([disabled])').last().click();
+      await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+      await revisar('la tarjeta completa');
       expect(malos).toEqual([]);
     });
   });

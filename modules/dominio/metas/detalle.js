@@ -28,8 +28,8 @@ import { CATEGORIA_META_ICONO, CATEGORIA_META_SILUETA, SUBCATEGORIAS_META } from
 import { hijoPorId } from '../../infra/taxonomia.js';
 import { htmlTinoSol } from '../../infra/ilustraciones.js';
 import { htmlFacturaSello } from '../../ui/factura.js';
-import { figuraViva, htmlCifraViva, htmlConsecuenciaViva } from '../../ui/tarjeta-viva.js';
-import { htmlFilaPapel, htmlCifraPapel, htmlRenglonPapel, fechaPapel } from '../../ui/papel.js';
+import { figuraViva, htmlCifraViva, htmlConsecuenciaViva, htmlLineaViva, htmlCaminoViva, htmlFichaViva } from '../../ui/tarjeta-viva.js';
+import { htmlFilaPapel, fechaPapel } from '../../ui/papel.js';
 import { calcularProgreso, calcularAhorroPorPeriodo, frecuenciaPrincipalIngresos, fechaMetaAlcanzada } from './logic.js';
 import { montosOcultos } from '../../infra/privacidad.js';
 import { cuentaDeGuardado } from '../../infra/guardado-en.js';
@@ -460,26 +460,46 @@ export function htmlDetalleMeta(meta, hoyISO = hoy()) {
     </div>`;
 }
 
+const _MES_LARGO = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+/** "30 jun": la fecha corta del final del camino. */
+function _fechaCamino(iso) {
+  return `${Number(iso.slice(8, 10))} ${_MES_LARGO[Number(iso.slice(5, 7)) - 1].slice(0, 3)}`;
+}
+
 /**
- * El papel de "Nueva meta" (AHO.1d, ADR 212 D7): lo que dice cada renglón
- * mientras se responde. La teja (punteada hasta que se elige qué es; luego
- * su silueta), qué es, el héroe del final (la silueta de 96, el nombre y
- * "Viajes · empieza en $0"), "Necesitas" (la cifra grande mientras se
- * escribe; después, un renglón), "Para el" (la fecha grande con "En 209
- * días" mientras se elige; después, un renglón) y el plan. Lo pinta
- * `metas/index.js`; qué variante se ve lo decide el CSS con la pregunta de
- * ahora (`papel__l--on`, `data-papel-actual`).
+ * "15 de febrero" o, a 330 días o más, "30 de junio de 2027": la fecha de
+ * una ficha de la tarjeta y del aviso (AHO.4b).
+ * @param {string} iso
+ * @param {string} [hoyISO=hoy()]
+ * @returns {string}
+ */
+export function fechaDiaMes(iso, hoyISO = hoy()) {
+  const lejos = (diasHastaFecha(iso, hoyISO) ?? 0) >= 330;
+  return `${Number(iso.slice(8, 10))} de ${_MES_LARGO[Number(iso.slice(5, 7)) - 1]}${lejos ? ` de ${iso.slice(0, 4)}` : ''}`;
+}
+
+/**
+ * La tarjeta viva de "Nueva meta" y de editar una meta (AHO.4b, ADR 216 D1 a
+ * D4; antes el papel de AHO.1d): lo que dice cada pieza mientras se
+ * responde. La figura (punteada hasta que se elige qué es; luego su silueta,
+ * llena con lo ya reunido al editar), qué es ("Es para Viajes"), la cifra con
+ * su lectura, el camino de aportes con la fecha (o "Sin fecha", o "La fecha
+ * ya pasó") y los datos de la tarjeta completa, que se tocan. Lo pinta
+ * `metas/index.js`; qué se ve en cada pregunta lo decide el CSS
+ * (`data-viva-fase`).
  *
  * @param {{ id?: string, nombre: string, categoria: string, elegida: boolean,
  *   icono?: string, objetivo: number, fecha: string, sinFecha: boolean,
  *   montoActual?: number }} d `elegida`: ya se respondió qué es (también
  *   "Prefiero no elegir", con `categoria` '').
  * @param {string} [hoyISO=hoy()]
- * @returns {{ teja: string, nombre: string, que: string, hero: string,
- *   objetivo: string, fecha: string, plan: string }} HTML de cada renglón.
+ * @returns {{ figura: string, que: string, cifra: string, cuando: string,
+ *   chips: string, cuota: { monto: number, n: number }|null }} HTML de cada
+ *   pieza; `cuota`, el plan si lo hay.
  */
-export function papelNuevaMeta(d, hoyISO = hoy()) {
-  const objetivo = Number(d.objetivo) || 0;
+export function vivaNuevaMeta(d, hoyISO = hoy()) {
+  const objetivo = Math.max(0, Number(d.objetivo) || 0);
   const actual   = Math.max(0, Number(d.montoActual) || 0);
   const meta = {
     id: d.id || 'nueva',
@@ -490,61 +510,56 @@ export function papelNuevaMeta(d, hoyISO = hoy()) {
     montoActual: actual,
     fechaLimite: d.fecha || undefined,
   };
-  const pct = objetivo > 0 ? Math.min(100, Math.round((actual / objetivo) * 100)) : 0;
-  const m = (n) => (montosOcultos('metas') ? SALDO_MASCARA_CUENTA : f(n));
+  const pct = objetivo > 0 ? Math.min(100, (actual / objetivo) * 100) : 0;
+  const r = (x) => (x >= 100 ? 100 : Math.min(99, Math.round(x)));
+  const nombre = d.nombre || 'Tu meta';
+  const que = d.categoria || 'Sin categoría';
 
-  // La teja va vacía: la tira la copia y un recorte copiado apunta al del
-  // papel, que entonces no se ve. Lo reunido lo dice el héroe.
-  const teja = d.elegida
-    ? `<span class="meta-papel__teja">${figuraMeta(meta, 0, 'papel')}</span>`
-    : '<span class="meta-papel__teja meta-papel__teja--vacia"></span>';
-  const nombre = htmlRenglonPapel('Nombre de la meta', d.nombre);
-  const que = d.elegida ? `<span class="papel__v">${_esc(d.categoria || 'Sin categoría')}</span>` : '';
-  const lleva = actual > 0 ? `lleva ${m(actual)}` : 'empieza en $0';
-  const hero = `
-            <span class="meta-papel__jar" aria-hidden="true">${figuraMeta(meta, pct, 'papel-hero')}</span>
-            <span class="meta-papel__hero-tx">
-              <button type="button" class="meta-papel__hero-n" data-preguntas-ir="nombre" aria-label="${_esc(`${d.nombre}. Cambiar el nombre`)}">${_esc(d.nombre)}</button>
-              <button type="button" class="meta-papel__hero-s" data-preguntas-ir="categoria" aria-label="${_esc(`${d.categoria || 'Sin categoría'}. Cambiar qué es`)}">${d.categoria ? `${_esc(d.categoria)} · ${lleva}` : lleva.charAt(0).toUpperCase() + lleva.slice(1)}</button>
-            </span>`;
+  // La figura aparece con qué es; al editar, llena con lo ya reunido (el
+  // porcentaje no es plata: se dice con el ojo cerrado, D13).
+  const figura = d.elegida
+    ? figuraViva({ forma: formaSilueta(meta), antes: pct, clave: `meta-${meta.id}`, etiqueta: actual > 0 ? `${nombre}: llevas el ${r(pct)} %` : `${nombre}: empieza en $0` })
+    : '<span class="tviva__fig-vacia papel__teja--vacia" aria-hidden="true"></span>';
+  const queTxt = !d.elegida ? 'Elige qué es: le da su forma' : d.categoria ? `Es para ${d.categoria}` : 'Sin categoría';
 
-  const grandeObjetivo = `<span class="meta-papel__grande">${htmlCifraPapel('Necesitas', objetivo, { caret: 'objetivo' })}</span>`;
-  const filaObjetivo = objetivo > 0
-    ? `<span class="meta-papel__fila">${htmlFilaPapel({ icono: 'i-metas', rotulo: 'Necesitas', valor: f(objetivo), chev: true })}</span>`
-    : '';
-
-  const fechaTxt = d.fecha ? fechaLargaMeta(d.fecha, hoyISO) : '';
-  const cuando = d.fecha ? cuandoMeta(diasHastaFecha(d.fecha, hoyISO)) : '';
-  const pasada = cuando === 'La fecha ya pasó';
-  let grandeFecha = '<span class="papel__k-cifra">Para el</span><span class="meta-papel__puntos" aria-hidden="true"></span>';
-  let filaFecha = '';
-  if (d.fecha) {
-    grandeFecha = `<span class="papel__k-cifra">Para el</span><span class="meta-papel__dia">${_esc(fechaTxt)}</span><span class="papel__lee${pasada ? ' meta-papel__lee--alerta' : ''}">${_esc(cuando)}</span>`;
-    filaFecha = htmlFilaPapel({ icono: 'i-agenda', rotulo: 'Para el', valor: fechaTxt, sub: cuando, alerta: pasada, chev: true });
-  } else if (d.sinFecha) {
-    grandeFecha = '<span class="papel__k-cifra">Para cuándo</span><span class="meta-papel__dia">Sin fecha</span><span class="papel__lee">Queda abierta, sin plan de aportes</span>';
-    filaFecha = htmlFilaPapel({ icono: 'i-agenda', rotulo: 'Para cuándo', valor: 'Sin fecha', chev: true });
-  }
-
-  let plan = '';
-  if (d.fecha && objetivo > 0 && !pasada) {
+  // El camino sale con la fecha (D4); sin fecha, la meta queda abierta.
+  const dias = d.fecha ? diasHastaFecha(d.fecha, hoyISO) : null;
+  let cuando = '';
+  let cuota = null;
+  if (d.fecha && dias !== null && dias < 0) {
+    cuando = htmlLineaViva({ texto: 'La fecha ya pasó: elige otra para tener un plan.', icono: 'i-alert', tono: 'alerta' });
+  } else if (d.fecha && objetivo > 0) {
     const ahorro = calcularAhorroPorPeriodo(meta, frecuenciaPrincipalIngresos(S.ingresos));
     if (ahorro) {
-      plan = ahorro.numPeriodos === 1
-        ? `<b>1 aporte de ${_esc(f(ahorro.montoPorPeriodo))}</b>.`
-        : `<b>${ahorro.numPeriodos} aportes de ${_esc(f(ahorro.montoPorPeriodo))}</b>, uno ${_esc(ahorro.etiqueta)}.`;
-      plan = `${_icono('i-refresh')}<span>Tu plan: ${plan}</span>`;
+      const n = ahorro.numPeriodos;
+      cuota = { monto: ahorro.montoPorPeriodo, n };
+      cuando = htmlCaminoViva({
+        n,
+        hasta: _fechaCamino(d.fecha),
+        plan: `${n} ${n === 1 ? 'aporte' : 'aportes'} de ${f(ahorro.montoPorPeriodo)}`,
+        resto: n === 1 ? '' : ` · uno ${ahorro.etiqueta}`,
+        despues: dias > 1 ? ` · en ${dias} días` : '',
+      });
     }
+  } else if (d.sinFecha) {
+    cuando = htmlLineaViva({ texto: 'Sin fecha: la meta queda abierta, sin plan de aportes.', icono: 'i-info' });
   }
 
+  // Completa, la tarjeta es el resumen: cada dato se toca (D2).
+  const fechaTxt = d.fecha ? fechaDiaMes(d.fecha, hoyISO) : '';
+  const chips = [
+    d.elegida ? htmlFichaViva({ texto: que, pregunta: 'categoria', etiqueta: `${d.categoria ? `Es para ${d.categoria}` : 'Sin categoría'}. Cambiar` }) : '',
+    objetivo > 0 ? htmlFichaViva({ texto: f(objetivo), pregunta: 'objetivo', etiqueta: `Necesitas ${f(objetivo)}. Cambiar` }) : '',
+    d.fecha || d.sinFecha ? htmlFichaViva({ texto: d.fecha ? fechaTxt : 'Sin fecha', pregunta: 'fecha', etiqueta: `${d.fecha ? `Para el ${fechaTxt}` : 'Sin fecha'}. Cambiar` }) : '',
+  ].join('');
+
   return {
-    teja,
-    nombre,
-    que,
-    hero,
-    objetivo: grandeObjetivo + filaObjetivo,
-    fecha: `<span class="meta-papel__grande">${grandeFecha}</span>${filaFecha ? `<span class="meta-papel__fila">${filaFecha}</span>` : ''}`,
-    plan,
+    figura,
+    que: queTxt,
+    cifra: htmlCifraViva(objetivo, { caret: 'objetivo', vacio: 'Escribe la cifra' }),
+    cuando,
+    chips,
+    cuota,
   };
 }
 

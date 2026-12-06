@@ -3752,7 +3752,7 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
 /* ORI.1d (ADR 215 D3): la dirección del dinero ("Tú le debes a esta persona")
    se ve en todas las preguntas y "¿Es al revés?" decide en identidad.css
    cuándo se ve; el motor no los esconde. */
-.form-preguntas .papel-teclado > :not([data-pregunta-on]):not(:has([data-pregunta-on])):not(.preguntas__cab):not(.papel-sigues):not(.deuda-direccion):not(.deuda-puente) { display: none; }
+.form-preguntas .papel-teclado > :not([data-pregunta-on]):not(:has([data-pregunta-on])):not(.preguntas__cab):not(.papel-sigues):not(.deuda-direccion):not(.deuda-puente):not(.tviva-pista):not(.tviva-agrega) { display: none; }
 .papel-teclado .preguntas__cab { gap: 4px; }
 .papel-teclado :is(.preg__n, .preguntas__ctx, .preg__opcional) { display: none; }
 .papel-teclado .preg__fila { display: flex; align-items: flex-start; }
@@ -4999,115 +4999,9 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
 .libreta__logro-s { margin: 2px 0 0; font-size: 0.875rem; color: var(--fk-text-secondary); }
 
 /* ──────────────────────────────────────────────────────────────────
-   AHO.1d (ADR 212 D7): nueva meta en papel y teclado. La libreta de la
-   ficha (AHO.1c) se arma con lo que se responde: arriba quién (la teja de
-   52 y el nombre), "Necesitas" y "Para el", grandes mientras se responden
-   y en renglón después, y el plan; al final, el héroe con la silueta de 96.
+   AHO.1d (ADR 212 D7): las preguntas de la meta nueva. Su vista previa es
+   la tarjeta viva desde AHO.4b (ADR 216, bloque "AHO.4" al final).
    ────────────────────────────────────────────────────────────────── */
-.meta-papel__eyb {
-  display: none;
-  margin: 0 0 8px;
-  font-size: 0.75rem;
-  font-weight: var(--fk-font-bold);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--fk-papel-ahora);
-}
-/* Mientras se escribe el nombre o se elige qué es, quién entero es lo de ahora. */
-.meta-papel:is([data-papel-actual="nombre"], [data-papel-actual="categoria"], [data-papel-actual="icono"]) .meta-papel__quien {
-  margin-inline: -8px;
-  padding: 10px 12px 12px 14px;
-  border-radius: 14px;
-  background: var(--fk-papel-ahora-bg);
-  box-shadow: inset 3px 0 0 var(--fk-papel-ahora);
-}
-.meta-papel:is([data-papel-actual="nombre"], [data-papel-actual="categoria"], [data-papel-actual="icono"]) .meta-papel__eyb { display: block; }
-.meta-papel__quien :is(.papel__l--on, [data-papel-escribe][data-pregunta-on]) {
-  width: 100%;
-  margin-inline: 0;
-  padding-inline: 0;
-  background: none;
-  box-shadow: none;
-}
-.meta-papel__quien .papel__quien { align-items: center; }
-.meta-papel__que:empty { display: none; }
-.meta-papel__teja {
-  display: grid;
-  place-items: center;
-  box-sizing: border-box;
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
-  background: var(--fk-papel-morado-bg);
-  color: var(--fk-papel-morado);
-}
-.meta-papel__teja > svg { width: 38px; height: 38px; }
-.meta-papel__teja--vacia { border: 2px dashed var(--fk-papel-punteado); background: none; }
-
-/* Con todo respondido, el héroe: la silueta de 96, el nombre y qué es. */
-.meta-papel__hero { display: none; }
-.meta-papel[data-papel-actual="resumen"] .meta-papel__quien .papel__quien { display: none; }
-.meta-papel[data-papel-actual="resumen"] .meta-papel__hero { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; }
-.meta-papel__jar { display: grid; flex: none; place-items: center; width: 96px; height: 96px; color: var(--fk-papel-morado); }
-.meta-papel__jar > svg { width: 96px; height: 96px; }
-.meta-papel__hero-tx { display: flex; flex: 1 1 10em; flex-direction: column; align-items: flex-start; min-width: 0; }
-.meta-papel__hero-n,
-.meta-papel__hero-s {
-  position: relative;
-  max-width: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.meta-papel__hero-n {
-  font-family: var(--fk-font-display);
-  font-size: 1.25rem;
-  font-weight: var(--fk-font-extrabold);
-  line-height: 1.2;
-  color: var(--fk-factura-tinta);
-  overflow-wrap: break-word;
-}
-.meta-papel__hero-s { margin-top: 4px; font-size: 0.875rem; line-height: 1.3; color: var(--fk-factura-tinta-2); }
-/* Dos renglones juntos: cada zona crece hacia afuera hasta 44 px. */
-.meta-papel__hero-n::before { content: ''; position: absolute; inset: -20px 0 0; }
-.meta-papel__hero-s::before { content: ''; position: absolute; inset: 0 0 -24px; }
-.meta-papel__hero-n:focus-visible,
-.meta-papel__hero-s:focus-visible { outline: 2px solid var(--fk-factura-marco); outline-offset: 2px; }
-
-/* "Necesitas" y "Para el": grandes mientras se responden; después, renglón. */
-.meta-papel__ren { display: block; }
-.meta-papel__grande { display: flex; flex-direction: column; gap: 4px; padding-block: 4px; }
-.meta-papel__ren:not(.papel__l--on) > .meta-papel__grande,
-.meta-papel__ren.papel__l--on > .meta-papel__fila { display: none; }
-.meta-papel__fila { display: flex; align-items: center; gap: 10px; min-height: 56px; }
-.meta-papel__dia {
-  font-family: var(--fk-font-display);
-  font-size: 1.25rem;
-  font-weight: var(--fk-font-extrabold);
-  line-height: 1.25;
-  color: var(--fk-factura-tinta);
-  overflow-wrap: break-word;
-}
-.meta-papel__puntos { display: block; height: 0; margin: 14px 0 6px; border-bottom: 2px dotted var(--fk-papel-ahora); }
-.meta-papel .papel__lee.meta-papel__lee--alerta { color: var(--fk-papel-rojo); }
-.meta-papel__plan {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin: 10px 0 0;
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: var(--fk-papel-morado-bg);
-  font-size: 0.875rem;
-  line-height: 1.4;
-  color: var(--fk-factura-tinta);
-}
-.meta-papel__plan[hidden] { display: none; }
-.meta-papel__plan .icon { flex: none; width: 18px; height: 18px; margin-top: 1px; color: var(--fk-papel-morado); }
-.meta-papel__plan b { font-weight: var(--fk-font-bold); }
 /* "Agrega si quieres" con su línea de debajo ("La cuenta y el bolsillo"). */
 .papel__mas-s { display: block; font-size: 0.78125rem; font-weight: 400; line-height: 1.35; color: var(--fk-factura-tinta-2); }
 /* Lo que se escribe en el papel (el nombre) deja su error ahí: el papel es
@@ -5129,8 +5023,8 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
 #form-meta .meta-teja .teja-op__teja { flex: none; width: 30px; height: 30px; border-radius: 0; background: none; color: var(--fk-dom-metas); }
 #form-meta .meta-teja .teja-op__teja > svg { width: 30px; height: 30px; }
 /* La silueta con su trazo entero, como el estante de Todo (AHO.1a). */
-:is(#form-meta .meta-teja, .meta-papel__teja, .meta-papel__jar) .silueta__vacia { fill: currentColor; fill-opacity: 0.1; }
-:is(#form-meta .meta-teja, .meta-papel__teja, .meta-papel__jar) .silueta__borde { stroke-width: 1.25; stroke-opacity: 1; }
+#form-meta .meta-teja .silueta__vacia { fill: currentColor; fill-opacity: 0.1; }
+#form-meta .meta-teja .silueta__borde { stroke-width: 1.25; stroke-opacity: 1; }
 #form-meta .meta-teja .teja-op__t { min-width: 0; font-size: 0.9375rem; line-height: 1.25; text-wrap: balance; }
 #form-meta .meta-teja.teja--ancha,
 #form-meta .meta-teja--otra { grid-column: 1 / -1; }
@@ -5517,3 +5411,108 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
 #form-abono-meta.form-papel .meta-aporta > :is(.label, .input) { display: none; }
 #form-abono-meta.form-papel .meta-aporta[data-pregunta-on] { display: flex; flex-direction: column; gap: 12px; }
 #form-abono-meta.form-papel .meta-aporta[data-pregunta-on]:has(.kp-oculto) > .input { display: block; }
+
+/* AHO.4b (ADR 216): la meta nueva y editarla. La tarjeta dice lo de ahora
+   con data-viva-fase del formulario: "escribe" (el nombre, en la
+   tarjeta), "que", "cifra" (cuánto), "cuando" y "lista" (la tarjeta
+   completa, que es el resumen). */
+.tviva__fig-vacia { display: block; box-sizing: border-box; width: 56%; height: 56%; border: 1.5px dashed var(--fk-hero-borde-fuerte); border-radius: 14px; }
+.tviva__cab-txt > .papel__l.meta-viva__nombre {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 46px;
+  margin: 0;
+  padding: 0;
+}
+.tviva__cab-txt > .papel__l.meta-viva__nombre::before { display: none; }
+.tviva .meta-viva__nombre.papel__l--on { width: 100%; margin: 0; padding: 0; background: none; box-shadow: none; }
+.tviva__que { margin: 0; font-size: 0.8125rem; line-height: 1.3; color: var(--fk-hero-texto-2); }
+.tviva__que.papel__l--on { width: auto; margin: 0; padding: 0; background: none; box-shadow: none; }
+.tviva__cuando:empty { display: none; }
+.tviva__cuando.papel__l--on { width: auto; margin: 0; padding: 0; background: none; box-shadow: none; }
+.tviva__linea--alerta { color: var(--fk-viva-salida-cifra); }
+.tviva__linea--alerta b { color: var(--fk-viva-salida-cifra); }
+.tviva__chips:empty { display: none; }
+/* El calendario de Finko en la tarjeta viva: días de 44 px (D14). */
+.form-papel[data-papel-viva] .papel-teclado .calf__dia { height: 44px; }
+
+/* El nombre se escribe en la tarjeta, grande, con el cursor del tono. */
+.tviva__ranura:empty { display: none; }
+.tviva [data-pregunta]:not([data-pregunta-on]) { display: none; }
+.tviva [data-papel-escribe][data-pregunta-on] { display: flex; flex-direction: column; gap: 4px; }
+.tviva [data-papel-escribe] > .label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.tviva .deuda-escribe__in {
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--fk-hero-texto);
+  font-family: var(--fk-font-display);
+  font-size: 1.375rem;
+  font-weight: var(--fk-font-extrabold);
+  line-height: 1.15;
+  caret-color: var(--tv-relleno);
+  overflow: hidden;
+  resize: none;
+  field-sizing: content;
+  overflow-wrap: anywhere;
+}
+.tviva .deuda-escribe__in:focus { outline: none; box-shadow: none; }
+.tviva .deuda-escribe__in::placeholder { color: var(--fk-hero-texto-2); font-weight: var(--fk-font-semibold); }
+.tviva [data-papel-escribe] > .form-error { margin: 0; color: var(--fk-viva-pill-avance); }
+
+/* Qué se ve con cada pregunta. */
+.form-papel[data-papel-viva]:not([data-viva-fase="que"]) .tviva__que { display: none; }
+.form-papel[data-papel-viva]:is([data-viva-fase="escribe"], [data-viva-fase="que"], [data-viva-fase="lista"]) #meta-viva-objetivo { display: none; }
+.form-papel[data-papel-viva]:is([data-viva-fase="cifra"], [data-viva-fase="cuando"]) .meta-viva__nombre {
+  font-family: var(--fk-font-sans);
+  font-size: 0.9375rem;
+  font-weight: var(--fk-font-semibold);
+  line-height: 1.3;
+}
+.form-papel[data-papel-viva]:not([data-viva-fase="lista"]) .tviva__chips { display: none; }
+.form-papel[data-papel-viva][data-viva-fase="lista"] :is(.tviva-camino__despues, .tviva__cuando .tviva__linea--suave) { display: none; }
+.form-papel[data-papel-viva][data-viva-fase="lista"]:not(.form-papel--compacta) .tviva--meta .tviva__fig-caja { width: 108px; height: 108px; }
+
+/* La bandeja de la tarjeta completa: la pista y "Agrega si quieres". */
+.form-papel[data-papel-viva]:not(.form-papel--listo) :is(.tviva-pista, .tviva-agrega) { display: none; }
+.tviva-pista { margin: 0; font-size: 0.875rem; line-height: 1.35; color: var(--fk-text-secondary); }
+.tviva-agrega:empty { display: none; }
+.tviva-agrega { display: flex; flex-direction: column; gap: 8px; }
+.tviva-agrega > .papel__corte { display: none; }
+.tviva-agrega .papel__agrega { margin: 0; font-size: 0.8125rem; font-weight: var(--fk-font-bold); color: var(--fk-text-secondary); }
+.tviva-agrega .papel__agregar { display: flex; flex-direction: column; gap: 6px; }
+.tviva-agrega .papel__mas {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1.5px dashed var(--fk-border-default);
+  border-radius: 14px;
+  background: none;
+  color: var(--fk-text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.tviva-agrega .papel__mas-ico { display: grid; flex: none; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--fk-tecla-bg); color: var(--fk-text-primary); }
+.tviva-agrega .papel__mas-t { display: flex; flex-direction: column; font-size: 0.9375rem; font-weight: var(--fk-font-semibold); color: var(--fk-text-primary); }
+.tviva-agrega .papel__mas-s { font-size: 0.8125rem; font-weight: var(--fk-font-regular); color: var(--fk-text-secondary); }
+.tviva-agrega .papel__filas { display: flex; flex-direction: column; gap: 6px; }
+.tviva-agrega .papel__fila { min-height: 52px; padding: 8px 12px; border-radius: 14px; background: var(--fk-tecla-bg); }
+.tviva-agrega :is(.papel__k-chico, .papel__sub) { color: var(--fk-text-secondary); }
+.tviva-agrega .papel__v-fila { color: var(--fk-text-primary); }

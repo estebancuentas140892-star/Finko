@@ -15,7 +15,7 @@ import {
   generarPlanAportes,
 } from '../../modules/dominio/metas/logic.js';
 import { renderFormAbonoMeta, renderFormMeta, renderListaMetas } from '../../modules/dominio/metas/view.js';
-import { planMeta, htmlDetalleMeta, cuandoMeta, htmlSiguienteMeta, libretaMeta, papelNuevaMeta, fechaLargaMeta, vivaAporteMeta } from '../../modules/dominio/metas/detalle.js';
+import { planMeta, htmlDetalleMeta, cuandoMeta, htmlSiguienteMeta, libretaMeta, vivaNuevaMeta, fechaDiaMes, fechaLargaMeta, vivaAporteMeta } from '../../modules/dominio/metas/detalle.js';
 import { CATEGORIAS_META_USUARIO } from '../../modules/core/constants.js';
 import { SILUETAS } from '../../modules/infra/svg.js';
 import { S } from '../../modules/core/state.js';
@@ -1763,7 +1763,7 @@ describe('libretaMeta() (AHO.1c)', () => {
   });
 });
 
-describe('renderFormMeta({ papel }): nueva meta en papel y teclado (AHO.1d, ADR 212 D7)', () => {
+describe('renderFormMeta({ papel }): nueva meta con la tarjeta viva (AHO.4b, ADR 216; antes AHO.1d)', () => {
   beforeEach(() => {
     S.config = {};
     S.cuentas = [{ id: 'c1', nombre: 'Nequi', activa: true }];
@@ -1774,18 +1774,27 @@ describe('renderFormMeta({ papel }): nueva meta en papel y teclado (AHO.1d, ADR 
     return div.querySelector('#form-meta');
   };
 
-  it('el papel morado, la libreta oculta, las preguntas en orden y lo opcional en el suyo', () => {
+  it('la tarjeta viva morada, oculta, las preguntas en orden y lo opcional en el suyo', () => {
     const form = armar();
     expect('papel' in form.dataset).toBe(true);
-    expect(form.dataset.papelColor).toBe('morado');
+    expect(form.dataset.papelViva).toBe('metas');
     expect(form.dataset.resumenOpcionales).toBe('Dónde lo guardas|Sé más específico|Nota');
-    expect(form.querySelector('[data-papel-hoja]').classList.contains('libreta')).toBe(true);
-    expect(form.querySelector('[data-papel-hoja]').hidden).toBe(true);
-    expect(form.querySelector('.factura__tipo').textContent).toBe('Meta');
+    const hoja = form.querySelector('[data-papel-hoja]');
+    expect(hoja.classList.contains('tviva')).toBe(true);
+    expect(hoja.hidden).toBe(true);
+    expect(hoja.querySelector('.tviva__tarjeta.papel__hoja')).not.toBeNull();
+    expect(hoja.querySelector('[data-papel-tira-k]').textContent).toBe('Tu meta');
+    expect(hoja.querySelector('[data-papel-ranura="nombre"]')).not.toBeNull();
+    expect(hoja.querySelector('#meta-viva-objetivo').dataset.papelCifra).toBe('');
+    expect([...hoja.querySelectorAll('[data-papel-falta]')].map(e => e.dataset.papelFalta)).toEqual(['el nombre', 'qué es', 'cuánto', 'para cuándo']);
+    // "Agrega si quieres" y la pista van en la bandeja, fuera de la tarjeta.
+    expect(form.querySelector('.tviva-agrega[data-papel-extra]').closest('[data-papel-hoja]')).toBeNull();
+    expect(form.querySelector('.tviva-pista').textContent).toBe('Toca un dato de tu meta para cambiarlo.');
     expect([...form.querySelectorAll('[data-pregunta]')].map(b => b.dataset.preguntaId)).toEqual(['nombre', 'categoria', 'icono', 'objetivo', 'fecha']);
     expect(form.querySelector('[data-pregunta-id="nombre"]').hasAttribute('data-papel-escribe')).toBe(true);
     expect(form.querySelector('[data-pregunta-id="icono"]').hidden).toBe(true);
-    expect(form.querySelector('button[type="submit"]').textContent.trim()).toBe('Guardar meta');
+    expect(form.querySelector('button[type="submit"]').textContent.trim()).toBe('Empezar mi meta');
+    expect(form.querySelector('[data-pregunta-id="nombre"]').dataset.ayuda).toBe('Un viaje, un computador, la cuota inicial de algo.');
     expect(form.querySelector('select, input[type="date"], input[type="number"]')).toBeNull();
   });
 
@@ -1820,6 +1829,7 @@ describe('renderFormMeta({ papel }): nueva meta en papel y teclado (AHO.1d, ADR 
     const viajes = form.querySelector('[data-subcategoria-grupo="Viajes"]');
     expect(viajes.dataset.opcional).toBe('Sé más específico');
     expect(viajes.dataset.papelMasSub).toBe('Vuelos, hospedaje, plan o pasaporte');
+    expect(form.querySelector('[data-opcional="Nota"]').dataset.papelMasSub).toBe('Se ve cuando repartes tu ingreso');
     expect(viajes.hidden).toBe(true);
     const ids = [...form.querySelectorAll('[data-subcategoria-grupo]')].map(g => g.dataset.preguntaId);
     expect(new Set(ids).size).toBe(ids.length);
@@ -1847,74 +1857,71 @@ describe('renderFormMeta({ papel }): nueva meta en papel y teclado (AHO.1d, ADR 
   });
 });
 
-describe('papelNuevaMeta() (AHO.1d)', () => {
+describe('vivaNuevaMeta() (AHO.4b, ADR 216 D1 a D4)', () => {
   beforeEach(() => {
     S.config = {};
     S.ingresos = [{ id: 'i1', descripcion: 'Salario', monto: 4_000_000, frecuencia: 'Quincenal', activo: true }];
   });
-  const base = { nombre: 'Vacaciones en San Andrés', categoria: '', elegida: false, objetivo: 0, fecha: '', sinFecha: false };
+  const base = { nombre: 'Computador para estudiar', categoria: '', elegida: false, objetivo: 0, fecha: '', sinFecha: false };
   const div = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
 
-  it('sin qué es: la teja punteada; elegido, su silueta vacía (sin recorte, la tira la copia)', () => {
-    const vacia = papelNuevaMeta(base, '2026-12-03');
-    expect(vacia.teja).toContain('meta-papel__teja--vacia');
-    expect(vacia.que).toBe('');
-    expect(div(vacia.nombre).textContent).toBe('Vacaciones en San Andrés');
-    const viajes = papelNuevaMeta({ ...base, categoria: 'Viajes', elegida: true, montoActual: 500_000, objetivo: 1_000_000 }, '2026-12-03');
-    expect(viajes.teja).toContain('silueta');
-    expect(viajes.teja).not.toContain('clipPath');
-    expect(div(viajes.que).textContent).toBe('Viajes');
-    expect(div(papelNuevaMeta({ ...base, elegida: true }, '2026-12-03').que).textContent).toBe('Sin categoría');
+  it('sin qué es: la figura punteada; elegido, su silueta, llena con lo reunido al editar', () => {
+    const vacia = vivaNuevaMeta(base, '2026-12-03');
+    expect(div(vacia.figura).querySelector('.tviva__fig-vacia.papel__teja--vacia')).not.toBeNull();
+    expect(vacia.que).toBe('Elige qué es: le da su forma');
+    const nueva = div(vivaNuevaMeta({ ...base, categoria: 'Computador', elegida: true, objetivo: 3_200_000 }, '2026-12-03').figura).querySelector('svg');
+    expect(nueva.getAttribute('aria-label')).toBe('Computador para estudiar: empieza en $0');
+    expect(nueva.querySelector('clipPath').id).toBe('tv-meta-nueva-c');
+    expect(nueva.querySelector('.tviva-fig__llena')).toBeNull();
+    const editada = vivaNuevaMeta({ ...base, id: 'm1', categoria: 'Viajes', elegida: true, montoActual: 500_000, objetivo: 1_000_000 }, '2026-12-03');
+    expect(div(editada.figura).querySelector('svg').getAttribute('aria-label')).toBe('Computador para estudiar: llevas el 50 %');
+    expect(div(editada.figura).querySelector('.tviva-fig__llena')).not.toBeNull();
+    expect(editada.que).toBe('Es para Viajes');
+    expect(vivaNuevaMeta({ ...base, elegida: true }, '2026-12-03').que).toBe('Sin categoría');
   });
 
-  it('"Necesitas": grande con su lectura mientras se escribe; después, su renglón', () => {
-    const d = div(papelNuevaMeta({ ...base, objetivo: 2_800_000 }, '2026-12-03').objetivo);
-    expect(d.querySelector('.meta-papel__grande .papel__k-cifra').textContent).toBe('Necesitas');
-    expect(d.querySelector('.meta-papel__grande .papel__monto').textContent).toBe('$2.800.000');
-    expect(d.querySelector('.meta-papel__grande .papel__lee').textContent).toBe('dos millones ochocientos mil pesos');
-    expect(d.querySelector('.meta-papel__fila .papel__v-fila').textContent).toBe('$2.800.000');
-    expect(div(papelNuevaMeta(base, '2026-12-03').objetivo).querySelector('.meta-papel__fila')).toBeNull();
+  it('la cifra con su lectura; sin cifra, "$0" y "Escribe la cifra"', () => {
+    const d = div(vivaNuevaMeta({ ...base, objetivo: 3_200_000 }, '2026-12-03').cifra);
+    expect(d.querySelector('.tviva__big').textContent).toBe('$3.200.000');
+    expect(d.querySelector('.tviva__big').dataset.papelCaretDe).toBe('objetivo');
+    expect(d.querySelector('.tviva__sub').textContent).toBe('tres millones doscientos mil pesos');
+    expect(div(vivaNuevaMeta(base, '2026-12-03').cifra).querySelector('.tviva__sub').textContent).toBe('Escribe la cifra');
   });
 
-  it('"Para el": la fecha con su año si no es este y cuántos días faltan', () => {
-    const d = div(papelNuevaMeta({ ...base, fecha: '2027-06-30' }, '2026-12-03').fecha);
-    expect(d.querySelector('.meta-papel__grande .meta-papel__dia').textContent).toBe('Miércoles 30 de junio de 2027');
-    expect(d.querySelector('.meta-papel__grande .papel__lee').textContent).toBe('En 209 días');
-    expect(d.querySelector('.meta-papel__fila .papel__k-chico').textContent).toBe('Para el');
+  it('con la fecha, el camino: un punto por aporte, la cuota con tu frecuencia y los días', () => {
+    const v = vivaNuevaMeta({ ...base, objetivo: 3_200_000, fecha: isoEnDias(90) });
+    const d = div(v.cuando);
+    const n = d.querySelectorAll('.tviva-camino__p').length;
+    expect(n).toBeGreaterThan(1);
+    expect(v.cuota.n).toBe(n);
+    expect(d.querySelector('.tviva-camino__plan').textContent).toMatch(new RegExp(`^${n} aportes de \\$[\\d.]+ · uno por quincena · en 90 días$`));
+    expect(d.querySelector('.tviva-camino__despues').textContent).toBe(' · en 90 días');
+    expect(d.querySelector('.tviva-camino__fin').textContent).toMatch(/^\d{1,2} [a-z]{3}$/);
+  });
+
+  it('sin fecha, la meta queda abierta; con la fecha pasada, sin plan y en rojo', () => {
+    const sin = div(vivaNuevaMeta({ ...base, objetivo: 3_200_000, sinFecha: true }, '2026-12-03').cuando);
+    expect(sin.textContent).toBe('Sin fecha: la meta queda abierta, sin plan de aportes.');
+    expect(sin.querySelector('.tviva__linea--suave use').getAttribute('href')).toBe('#i-info');
+    const pasada = vivaNuevaMeta({ ...base, objetivo: 3_200_000, fecha: '2026-11-01' }, '2026-12-03');
+    expect(pasada.cuota).toBeNull();
+    expect(div(pasada.cuando).querySelector('.tviva__linea--alerta').textContent).toBe('La fecha ya pasó: elige otra para tener un plan.');
+  });
+
+  it('completa: qué es, cuánto y cuándo son fichas que abren su pregunta', () => {
+    const v = vivaNuevaMeta({ ...base, categoria: 'Computador', elegida: true, objetivo: 3_200_000, fecha: '2027-06-30' }, '2026-12-03');
+    const fichas = [...div(v.chips).querySelectorAll('.tviva__chip')];
+    expect(fichas.map(b => b.textContent)).toEqual(['Computador', '$3.200.000', '30 de junio']);
+    expect(fichas.map(b => b.dataset.preguntasIr)).toEqual(['categoria', 'objetivo', 'fecha']);
+    expect(fichas[2].getAttribute('aria-label')).toBe('Para el 30 de junio. Cambiar');
+    const abierta = vivaNuevaMeta({ ...base, elegida: true, objetivo: 1, sinFecha: true }, '2026-12-03');
+    expect([...div(abierta.chips).querySelectorAll('.tviva__chip')].map(b => b.textContent)).toEqual(['Sin categoría', '$1', 'Sin fecha']);
+  });
+
+  it('fechaDiaMes(): el año solo si falta un año o casi', () => {
+    expect(fechaDiaMes('2027-02-15', '2026-12-03')).toBe('15 de febrero');
+    expect(fechaDiaMes('2027-12-01', '2026-12-03')).toBe('1 de diciembre de 2027');
     expect(fechaLargaMeta('2026-12-30', '2026-12-03')).toBe('Miércoles 30 de diciembre');
-    // Sin responder, la línea punteada; sin renglón.
-    const nada = div(papelNuevaMeta(base, '2026-12-03').fecha);
-    expect(nada.querySelector('.meta-papel__puntos')).not.toBeNull();
-    expect(nada.querySelector('.meta-papel__fila')).toBeNull();
-  });
-
-  it('el plan con la frecuencia de tus ingresos; sin fecha o con la fecha pasada, sin plan', () => {
-    const conFecha = papelNuevaMeta({ ...base, objetivo: 2_800_000, fecha: isoEnDias(209) });
-    expect(conFecha.plan).toMatch(/Tu plan: <b>\d+ aportes de \$[\d.]+<\/b>, uno por quincena\./);
-    const sin = papelNuevaMeta({ ...base, objetivo: 2_800_000, sinFecha: true }, '2026-12-03');
-    expect(sin.plan).toBe('');
-    expect(div(sin.fecha).querySelector('.meta-papel__fila .papel__v-fila').textContent).toBe('Sin fecha');
-    const pasada = papelNuevaMeta({ ...base, objetivo: 2_800_000, fecha: '2026-11-01' }, '2026-12-03');
-    expect(pasada.plan).toBe('');
-    expect(div(pasada.fecha).querySelector('.meta-papel__lee--alerta').textContent).toBe('La fecha ya pasó');
-  });
-
-  it('el héroe: la silueta, el nombre y qué es con lo que lleva; cada uno vuelve a su pregunta', () => {
-    const nueva = div(papelNuevaMeta({ ...base, categoria: 'Viajes', elegida: true, objetivo: 2_800_000 }, '2026-12-03').hero);
-    expect(nueva.querySelector('.meta-papel__jar svg')).not.toBeNull();
-    expect(nueva.querySelector('.meta-papel__hero-n').dataset.preguntasIr).toBe('nombre');
-    expect(nueva.querySelector('.meta-papel__hero-s').textContent).toBe('Viajes · empieza en $0');
-    expect(nueva.querySelector('.meta-papel__hero-s').dataset.preguntasIr).toBe('categoria');
-    const lleva = div(papelNuevaMeta({ ...base, elegida: true, objetivo: 2_800_000, montoActual: 700_000 }, '2026-12-03').hero);
-    expect(lleva.querySelector('.meta-papel__hero-s').textContent).toBe('Lleva $700.000');
-  });
-
-  it('la libreta abre el formulario en la pregunta de cada renglón', () => {
-    S.cuentas = [{ id: 'c2', nombre: 'Nequi' }];
-    const d = div(htmlDetalleMeta(metaBase({ categoria: 'Viajes', fechaLimite: isoEnDias(30), guardadoEn: { cuentaId: 'c2', bolsillo: '' } })));
-    expect([...d.querySelectorAll('.papel__filas [data-paso]')].map(b => b.dataset.paso)).toEqual(['objetivo', 'fecha', 'Dónde lo guardas', 'categoria']);
-    const falta = div(htmlDetalleMeta(metaBase({ categoria: undefined, fechaLimite: null })));
-    expect([...falta.querySelectorAll('.papel__agregar [data-paso]')].map(b => b.dataset.paso)).toEqual(['fecha', 'Dónde lo guardas', 'categoria']);
   });
 });
 

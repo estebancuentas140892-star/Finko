@@ -24,7 +24,7 @@ import { validarGuardadoEn, cuentaDeGuardado } from '../../infra/guardado-en.js'
 import { validarMeta, normalizarMeta, validarAbono, calcularProgreso, avisoDeAporte, generarPlanAportes } from './logic.js';
 import { renderListaMetas, renderFormMeta, renderFormAbonoMeta, metasEnTelefono } from './view.js';
 import { renderBannerProposito } from '../../ui/proposito.js';
-import { htmlDetalleMeta, papelNuevaMeta, fechaLargaMeta, vivaAporteMeta } from './detalle.js';
+import { htmlDetalleMeta, vivaNuevaMeta, fechaLargaMeta, fechaDiaMes, vivaAporteMeta } from './detalle.js';
 import { htmlFilaPapel } from '../../ui/papel.js';
 import { saleViva } from '../../ui/tarjeta-viva.js';
 import { htmlTinoSol } from '../../infra/ilustraciones.js';
@@ -132,17 +132,41 @@ function _guardarMeta() {
   // se regenera completo, nunca se parcha.
   const planAportes  = generarPlanAportes(normalizado, S.ingresos);
 
+  // AHO.4b (ADR 216 D9): con la tarjeta viva, el aviso trae "Deshacer".
+  const viva = form.matches('[data-papel-viva]');
+  const antes = existente ? JSON.parse(JSON.stringify(existente)) : null;
+  let nuevaId = null;
   if (idEdit) {
     editar('metas', idEdit, { ...normalizado, planAportes });
   } else {
-    guardar('metas', { ...normalizado, planAportes });
+    nuevaId = guardar('metas', { ...normalizado, planAportes })?.id ?? null;
   }
 
   const overlay = document.getElementById('modal-meta');
   if (overlay) cerrarModal(overlay);
 
   renderListaMetas();
-  announce(idEdit ? 'Meta actualizada.' : 'Meta creada correctamente.');
+  if (!viva) {
+    announce(idEdit ? 'Meta actualizada.' : 'Meta creada correctamente.');
+    return;
+  }
+  const primero = planAportes[0];
+  mostrarToast({
+    titulo: `Guardaste «${normalizado.nombre}»`,
+    detalle: primero ? `Tu primer aporte: ${f(primero.monto)} el ${fechaDiaMes(primero.fecha)}` : 'Aporta cuando quieras desde Metas',
+    tono: 'ok',
+    accion: {
+      texto: 'Deshacer',
+      alTocar: () => {
+        if (antes) {
+          // Lo que la edición agregó (una nota, dónde la guardas) también se va.
+          const ahora = S.metas.find(m => m.id === antes.id) ?? {};
+          editar('metas', antes.id, { ...Object.fromEntries(Object.keys(ahora).map(k => [k, undefined])), ...antes });
+        } else if (nuevaId) eliminar('metas', nuevaId);
+        renderListaMetas();
+      },
+    },
+  });
 }
 
 /** @param {HTMLElement} el */
@@ -469,9 +493,11 @@ function _inyectarFormMeta(meta = null) {
     wireIconoPicker(picker);
     return;
   }
-  // AHO.1d (ADR 212 D7): la libreta se arma con lo que se responde; elegir
-  // el ícono, un día o "Sin fecha" sigue a lo que falta.
-  const pintar = () => _pintarPapelMeta(form, meta);
+  // AHO.4b (ADR 216): la tarjeta viva se arma con lo que se responde;
+  // elegir el ícono, un día o "Sin fecha" sigue a lo que falta. Cada
+  // pregunta dice qué se ve de la tarjeta (`data-viva-fase`).
+  const pintar = () => _pintarVivaMeta(form, meta);
+  form.addEventListener('preguntas:ir', (e) => _faseVivaMeta(form, e.detail?.id));
   wireIconoPicker(picker, {
     onSeleccionar: () => {
       pintar();
@@ -503,24 +529,44 @@ function _inyectarFormMeta(meta = null) {
   pintar();
 }
 
+/** AHO.4b: qué se ve de la tarjeta en cada pregunta; lo demás es la tarjeta completa. */
+const _FASE_META = { nombre: 'escribe', categoria: 'que', icono: 'que', objetivo: 'cifra', fecha: 'cuando' };
+
 /**
- * AHO.1d (ADR 212 D7): pinta la libreta de "Nueva meta" con lo respondido:
- * la teja y qué es, el héroe del final, "Necesitas", "Para el" y el plan.
- * Sin papel (escritorio) no hace nada.
+ * AHO.4b (ADR 216 D3): con cada pregunta, la tarjeta dice lo de ahora:
+ * "Tu meta" con el nombre grande, o "Necesitas" con la cifra mientras se
+ * escribe cuánto y se elige cuándo. Corre antes de que el motor pinte (así
+ * la tira dice lo mismo).
+ * @param {HTMLFormElement} form
+ * @param {string} [id]
+ */
+function _faseVivaMeta(form, id) {
+  const fase = _FASE_META[id] ?? 'lista';
+  form.dataset.vivaFase = fase;
+  const k = form.querySelector('#meta-viva-k');
+  if (k) k.textContent = fase === 'cifra' || fase === 'cuando' ? 'Necesitas' : 'Tu meta';
+}
+
+/**
+ * AHO.4b (ADR 216): pinta la tarjeta viva de la meta con lo respondido: la
+ * figura, el nombre, qué es, la cifra, el camino y los datos de la tarjeta
+ * completa. Sin tarjeta (escritorio) no hace nada.
  * @param {HTMLFormElement} form
  * @param {import('../../core/state.js').Meta|null} meta
  */
-function _pintarPapelMeta(form, meta) {
+function _pintarVivaMeta(form, meta) {
   if (!form.querySelector('[data-papel-hoja]')) return;
   const valor = (sel) => form.querySelector(sel)?.value ?? '';
   const radio = form.querySelector('input[name="categoria"]:checked');
-  const papel = papelNuevaMeta({
+  const nombre = valor('#meta-nombre').trim();
+  const objetivo = desdeMiles(valor('#meta-objetivo')) ?? 0;
+  const viva = vivaNuevaMeta({
     id: meta?.id,
-    nombre: valor('#meta-nombre').trim(),
+    nombre,
     categoria: radio?.value ?? '',
     elegida: Boolean(radio),
     icono: radio?.value === 'Otra' ? valor('#meta-icono') : '',
-    objetivo: desdeMiles(valor('#meta-objetivo')) ?? 0,
+    objetivo,
     fecha: valor('#meta-fecha'),
     sinFecha: form.querySelector('[data-meta-sin-fecha]')?.getAttribute('aria-pressed') === 'true',
     montoActual: meta?.montoActual ?? 0,
@@ -529,15 +575,14 @@ function _pintarPapelMeta(form, meta) {
     const el = form.querySelector(sel);
     if (el && el.innerHTML !== html) el.innerHTML = html;
   };
-  poner('#meta-papel-teja', papel.teja);
-  poner('#meta-papel-nombre', papel.nombre);
-  poner('#meta-papel-que', papel.que);
-  poner('#meta-papel-hero', papel.hero);
-  poner('#meta-papel-objetivo', papel.objetivo);
-  poner('#meta-papel-fecha', papel.fecha);
-  poner('#meta-papel-plan', papel.plan);
-  const plan = form.querySelector('#meta-papel-plan');
-  if (plan) plan.hidden = !papel.plan;
+  poner('#meta-viva-fig', viva.figura);
+  poner('#meta-viva-nombre', _esc(nombre));
+  poner('#meta-viva-que', _esc(viva.que));
+  poner('#meta-viva-objetivo', viva.cifra);
+  poner('#meta-viva-cuando', viva.cuando);
+  poner('#meta-viva-chips', viva.chips);
+  form.querySelector('#meta-viva-nombre')?.setAttribute('aria-label', `${nombre}. Cambiar el nombre`);
+  form.querySelector('#meta-viva-objetivo')?.setAttribute('aria-label', objetivo > 0 ? `Necesitas ${f(objetivo)}. Cambiar` : 'Cuánto necesitas');
 }
 
 export function initMetas() {

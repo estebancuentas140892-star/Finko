@@ -77,7 +77,7 @@ export function htmlConsecuenciaViva({ pill, texto, tono = 'avance' }) {
  * Una línea de la tarjeta con su ícono: lo que no es consecuencia ("Sin
  * fecha: la meta queda abierta").
  *
- * @param {{ texto: string, negrita?: string, icono?: string, tono?: 'suave'|'claro' }} d
+ * @param {{ texto: string, negrita?: string, icono?: string, tono?: 'suave'|'claro'|'alerta' }} d
  *   `negrita`: lo que va primero en negrita; `icono`: id del sprite.
  * @returns {string}
  */
@@ -90,11 +90,13 @@ export function htmlLineaViva({ texto, negrita = '', icono = '', tono = 'suave' 
  * El camino (D4): un punto por aporte entre hoy y la fecha, con la bandera en
  * la fecha, y debajo el plan ("3 aportes de $173.400" · "uno al mes").
  * Más de 14 aportes se dibujan como 14: el texto dice cuántos son.
+ * `despues` (" · en 207 días") se dice mientras se elige la fecha y no en la
+ * tarjeta completa (captura.css).
  *
- * @param {{ n: number, hasta: string, plan: string, resto?: string }} d
+ * @param {{ n: number, hasta: string, plan: string, resto?: string, despues?: string }} d
  * @returns {string}
  */
-export function htmlCaminoViva({ n, hasta, plan, resto = '' }) {
+export function htmlCaminoViva({ n, hasta, plan, resto = '', despues = '' }) {
   const puntos = Array.from({ length: Math.max(0, Math.min(14, Number(n) || 0)) }, () => '<span class="tviva-camino__p"></span>').join('');
   return `<div class="tviva-camino">`
     + `<div class="tviva-camino__ruta" role="img" aria-label="${_esc(`${n} ${n === 1 ? 'aporte' : 'aportes'} desde hoy hasta el ${hasta}`)}">`
@@ -102,7 +104,7 @@ export function htmlCaminoViva({ n, hasta, plan, resto = '' }) {
     + `<span class="tviva-camino__puntos">${puntos}</span>`
     + `<span class="tviva-camino__fin"><svg class="icon" aria-hidden="true"><use href="#i-bandera"/></svg>${_esc(hasta)}</span>`
     + '</div>'
-    + `<p class="tviva-camino__plan"><b>${_esc(plan)}</b>${_esc(resto)}</p>`
+    + `<p class="tviva-camino__plan"><b>${_esc(plan)}</b>${_esc(resto)}${despues ? `<span class="tviva-camino__despues">${_esc(despues)}</span>` : ''}</p>`
     + '</div>';
 }
 

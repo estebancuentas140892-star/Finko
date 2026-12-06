@@ -133,6 +133,11 @@
  *   nuevo con cada cambio (`data-seguir-icono`, `data-seguir-apagado`) y,
  *   antes de seguir, el evento cancelable `preguntas:seguir` deja al dominio
  *   hacer otra cosa.
+ * - AHO.4b (ADR 216): `textarea[data-enter-sigue]` es una línea que baja
+ *   de renglón (un nombre largo): sin saltos y Enter sigue.
+ * - AHO.4b (ADR 216): en la tarjeta viva, lo que se escribe en ella lleva
+ *   abajo su pregunta y su ayuda, y "Agrega si quieres"
+ *   (`[data-papel-extra]`) puede ir en la bandeja, fuera de la tarjeta.
  * - Si el papel no cabe sobre el control (un control alto, una pantalla
  *   baja), se recoge en una tira: la teja (`[data-papel-tira-teja]`), la
  *   cifra (`[data-papel-cifra]`, con `.papel__monto`) o lo primero respondido
@@ -729,7 +734,8 @@ export function montarPreguntas(form, overlay, { reabierta }) {
 
   /** Lo opcional al final del papel, con todo lo obligatorio respondido. */
   const pintarExtra = () => {
-    const extra = papel.querySelector('[data-papel-extra]');
+    // AHO.4b (ADR 216): la tarjeta viva lo pone en la bandeja.
+    const extra = papel.querySelector('[data-papel-extra]') ?? (viva ? form.querySelector('[data-papel-extra]') : null);
     if (!extra) return;
     // GAS.20c: con lo obligatorio ya puesto desde el principio (el abono),
     // lo opcional espera al final: se ve en el papel completo o al volver de él.
@@ -854,7 +860,8 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     if (papel) {
       enPapel = id === 'resumen' ? null : todos().find(b => idDe(b) === id && 'papelEscribe' in b.dataset) ?? null;
       escribeAhora = Boolean(enPapel);
-      cabTxt.hidden = id === 'resumen' || Boolean(enPapel);
+      // AHO.4b (ADR 216): en la tarjeta viva la pregunta se queda abajo.
+      cabTxt.hidden = id === 'resumen' || (Boolean(enPapel) && !viva);
       form.classList.toggle('form-papel--escribe', Boolean(enPapel));
       form.classList.toggle('form-papel--listo', id === 'resumen');
       // GAS.20a: cada pantalla empieza con la tira recogida.
@@ -940,7 +947,7 @@ export function montarPreguntas(form, overlay, { reabierta }) {
       const linea = papel.querySelector('.papel__l--on:not([hidden]), [data-pregunta-on]');
       linea?.scrollIntoView?.({ block: 'nearest' });
       if (foco) {
-        const campo = enPapel?.querySelector('input:not([type="hidden"]):not([type="radio"]):not([type="checkbox"])');
+        const campo = enPapel?.querySelector('input:not([type="hidden"]):not([type="radio"]):not([type="checkbox"]), textarea');
         (campo ?? (id === 'resumen' ? papel : t)).focus({ preventScroll: true });
       }
       return;
@@ -1107,13 +1114,30 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     // control que elige fuera del motor (el calendario) avisa con su evento.
     form.addEventListener('input', pintarPapel);
     form.addEventListener('change', pintarPapel);
+    // AHO.4b (ADR 216 D14): lo que se escribe en una línea que baja de
+    // renglón no lleva saltos y mide lo que su texto.
+    const medirLinea = (ta) => {
+      ta.style.height = 'auto';
+      ta.style.height = `${ta.scrollHeight}px`;
+    };
+    form.addEventListener('input', (e) => {
+      const ta = e.target;
+      if (!ta.matches?.('textarea[data-enter-sigue]')) return;
+      if (/[\r\n]/.test(ta.value)) ta.value = ta.value.replace(/[\r\n]+/g, ' ');
+      medirLinea(ta);
+    });
+    form.addEventListener('preguntas:ir', () => {
+      requestAnimationFrame(() => form.querySelectorAll('[data-pregunta-on] textarea[data-enter-sigue]').forEach(medirLinea));
+    });
     form.addEventListener('preguntas:elegido', (e) => {
       if (e.target.closest?.('[data-pregunta-on]')) seguirTrasElegir();
     });
   }
   form.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter' || e.isComposing || actual === 'resumen') return;
-    if (e.target.matches('textarea, button')) return;
+    // AHO.4b: un nombre largo baja de renglón (`textarea[data-enter-sigue]`)
+    // y Enter igual sigue.
+    if (e.target.matches('textarea:not([data-enter-sigue]), button')) return;
     if (e.target.closest('[data-pregunta-on]')) { e.preventDefault(); seguir(); }
   });
   atras?.addEventListener('click', volver);

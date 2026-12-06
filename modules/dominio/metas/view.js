@@ -7,7 +7,6 @@ import { miles } from '../../infra/miles.js';
 import { S } from '../../core/state.js';
 import { f, fechaLegible, esc as _esc } from '../../infra/utils.js';
 import { emptyArt, iconoCategoria, icon } from '../../infra/icons.js';
-import { htmlFacturaSello } from '../../ui/factura.js';
 import { htmlCalendario } from '../../ui/calendario-finko.js';
 import { coberturaFondo, mesesEnPalabras } from '../../infra/bolsas.js';
 import { arcoProgreso, siluetaMeta } from '../../infra/svg.js';
@@ -605,8 +604,9 @@ function _htmlVivaAporteMeta(meta, conCuenta) {
  * nunca lo ya aportado (eso es lo que `normalizarMeta(datos, metaExistente)`
  * preserva al guardar).
  *
- * AHO.1d (ADR 212 D7): en el teléfono (`papel`), el formulario de papel y
- * teclado (`_formMetaPapel`).
+ * AHO.1d (ADR 212 D7): en el teléfono (`papel`), una pregunta a la vez con
+ * el teclado de Finko (`_formMetaPapel`); desde AHO.4b (ADR 216), con la
+ * tarjeta viva.
  *
  * @param {import('../../core/state.js').Meta|null} [meta] modo edición si se pasa.
  * @param {{ papel?: boolean }} [opciones]
@@ -673,14 +673,16 @@ export function renderFormMeta(meta = null, { papel = false } = {}) {
 }
 
 /**
- * Nueva meta en papel y teclado (AHO.1d, ADR 212 D7). La libreta arriba se
- * arma con lo que respondes (la pinta `metas/index.js`); abajo, una
- * pregunta a la vez: el nombre se escribe en el papel; "¿Qué es?" con las
- * siluetas en tejas y "Prefiero no elegir"; "Otra" pide su ícono; "¿Cuánto
- * necesitas reunir?" con el teclado de Finko; "¿Para cuándo la quieres?" con
- * el calendario y "Sin fecha". Lo demás va en "Agrega si quieres": dónde lo
- * guardas, qué es exactamente y la nota. Los campos son los de siempre: el
- * `FormData` no cambia.
+ * Nueva meta con la tarjeta viva (AHO.4b, ADR 216; antes la libreta de
+ * AHO.1d). La tarjeta arriba se arma con lo que respondes (la pinta
+ * `metas/index.js`): el nombre se escribe en ella, la figura aparece al
+ * elegir qué es y se llena con lo que reúnas, la cifra manda mientras se
+ * escribe y el camino de aportes sale con la fecha. Abajo, una pregunta a la
+ * vez: "¿Qué es?" con las siluetas en tejas y "Prefiero no elegir"; "Otra"
+ * pide su ícono; "¿Cuánto necesitas reunir?" con el teclado de Finko; "¿Para
+ * cuándo la quieres?" con el calendario y "Sin fecha". Completa, la tarjeta
+ * es el resumen (sus datos se tocan) y abajo esperan "Agrega si quieres" y
+ * "Empezar mi meta". Los campos son los de siempre: el `FormData` no cambia.
  *
  * @param {import('../../core/state.js').Meta|null} meta
  * @returns {string}
@@ -695,15 +697,14 @@ function _formMetaPapel(meta) {
   return `
     <form id="form-meta" novalidate data-preguntas="${meta ? 'Tu meta' : 'Nueva meta'}"
           data-resumen-titulo="Así queda tu meta" data-preguntas-inicio="${meta ? 'resumen' : ''}"
-          data-papel data-papel-color="morado" data-papel-vacio="Tu meta" data-resumen-opcionales="Dónde lo guardas|Sé más específico|Nota">
-      ${_htmlPapelMeta()}
+          data-papel data-papel-viva="metas" data-papel-vacio="Tu meta" data-resumen-opcionales="Dónde lo guardas|Sé más específico|Nota">
+      ${_htmlVivaMeta()}
       <div class="form-group" data-pregunta="¿Qué quieres lograr?" data-pregunta-id="nombre" data-papel-escribe
-           data-falta="Ponle un nombre a tu meta.">
+           data-ayuda="Un viaje, un computador, la cuota inicial de algo." data-falta="Ponle un nombre a tu meta.">
         <label for="meta-nombre" class="label deuda-escribe__k">¿Qué quieres lograr?</label>
-        <input id="meta-nombre" name="nombre" class="input deuda-escribe__in" type="text"
+        <textarea id="meta-nombre" name="nombre" class="input deuda-escribe__in" rows="1" data-enter-sigue
                placeholder="Ej. Vacaciones en San Andrés" required aria-required="true" autocomplete="off"
-               autocapitalize="sentences" enterkeyhint="next" maxlength="60"
-               value="${_esc(meta?.nombre ?? '')}" />
+               autocapitalize="sentences" enterkeyhint="next" maxlength="60">${_esc(meta?.nombre ?? '')}</textarea>
       </div>
       <div class="meta-que" data-pregunta="¿Qué es?" data-pregunta-id="categoria" data-resumen="Es para"
            data-ayuda="Le da su forma: se va llenando con lo que reúnas.">
@@ -735,51 +736,47 @@ function _formMetaPapel(meta) {
       </div>
       ${_gruposSubcategoria(categoriaActual, meta?.subcategoriaId ?? null, { papel: true })}
       ${htmlCampoGuardadoEn({ guardadoEn: meta?.guardadoEn, cuentas: S.cuentas, prefijo: 'meta' }).replace('data-opcional="Dónde lo guardas"', 'data-opcional="Dónde lo guardas" data-papel-mas="Dónde lo guardas" data-papel-mas-sub="La cuenta y el bolsillo"')}
-      <div class="form-group" data-opcional="Nota" data-titulo-opcional="¿Quieres anotar algo?">
+      <div class="form-group" data-opcional="Nota" data-titulo-opcional="¿Quieres anotar algo?" data-papel-mas-sub="Se ve cuando repartes tu ingreso">
         <label for="meta-nota" class="label">Nota <span class="form-optional">Opcional</span></label>
         <input id="meta-nota" name="nota" class="input" type="text" maxlength="80"
                placeholder="Ej. Cotización en Despegar, código de la reserva"
                value="${_esc(meta?.nota ?? '')}" />
         <p class="form-hint">Se muestra junto a la meta en el asistente de "Distribuir mi ingreso".</p>
       </div>
+      <p class="tviva-pista">Toca un dato de tu meta para cambiarlo.</p>
+      <div class="tviva-agrega" data-papel-extra></div>
       <div class="modal__footer modal__footer--principal">
         <button type="button" class="btn btn-ghost" data-action="modal-close">Cancelar</button>
-        <button type="submit" class="btn btn-primary">${icon('check-circle')}${meta ? 'Guardar cambios' : 'Guardar meta'}</button>
+        <button type="submit" class="btn btn-primary">${icon('check-circle')}${meta ? 'Guardar cambios' : 'Empezar mi meta'}</button>
       </div>
     </form>`;
 }
 
 /**
- * AHO.1d: la libreta que se arma mientras se crea la meta (oculta: en el
- * teléfono la arma `ui/preguntas.js`). Sus renglones los pinta
- * `metas/index.js` con `papelNuevaMeta` (`detalle.js`).
+ * AHO.4b (ADR 216 D1 a D4): la tarjeta viva de la meta que se crea o se
+ * edita (oculta: en el teléfono la arma `ui/preguntas.js`). La figura, lo
+ * que dice arriba ("Tu meta", "Necesitas"), el nombre (se escribe aquí), qué
+ * es, la cifra, el camino y los datos de la tarjeta completa los pinta
+ * `metas/index.js` con `vivaNuevaMeta` (`detalle.js`); qué se ve en cada
+ * pregunta lo decide el CSS con `data-viva-fase` del formulario.
  * @returns {string}
  */
-function _htmlPapelMeta() {
-  const corte = (c) => `<div class="papel__corte papel__corte--${c}" aria-hidden="true"></div>`;
+function _htmlVivaMeta() {
   return `
-      <div class="papel libreta meta-papel" data-papel-hoja hidden>
-        <div class="libreta__lomo" aria-hidden="true"></div>
-        <div class="papel__hoja">
-        ${htmlFacturaSello('Meta')}
-        ${corte('puntos')}
-        <div class="meta-papel__quien">
-          <p class="meta-papel__eyb" aria-hidden="true">Tu meta</p>
-          <div class="papel__quien">
-            <span class="papel__teja-caja" id="meta-papel-teja" aria-hidden="true" data-papel-tira-teja></span>
-            <div class="papel__quien-txt">
-              <button type="button" class="papel__l papel__l--n" id="meta-papel-nombre" data-preguntas-ir="nombre" data-papel-de="nombre" data-papel-cede="nombre" data-papel-falta="el nombre" data-papel-tira-t></button>
-              <div class="papel__ranura" data-papel-ranura="nombre"></div>
-              <button type="button" class="papel__l papel__l--s meta-papel__que" id="meta-papel-que" data-preguntas-ir="categoria" data-papel-de="categoria icono" data-papel-falta="qué es"></button>
+      <div class="tviva tviva--metas tviva--meta" data-papel-hoja hidden>
+        <div class="papel__hoja tviva__tarjeta" id="meta-viva">
+          <div class="tviva__cab">
+            <span class="tviva__fig-caja" id="meta-viva-fig" data-papel-tira-teja></span>
+            <div class="tviva__cab-txt">
+              <p class="tviva__eyebrow" id="meta-viva-k" data-papel-tira-k>Tu meta</p>
+              <button type="button" class="papel__l tviva__titulo meta-viva__nombre" id="meta-viva-nombre" data-preguntas-ir="nombre" data-papel-de="nombre" data-papel-cede="nombre" data-papel-falta="el nombre" data-papel-tira-t></button>
+              <div class="tviva__ranura" data-papel-ranura="nombre"></div>
+              <p class="tviva__que" id="meta-viva-que" data-papel-de="categoria icono" data-papel-falta="qué es"></p>
+              <button type="button" class="papel__l tviva__cifra" id="meta-viva-objetivo" data-preguntas-ir="objetivo" data-papel-de="objetivo" data-papel-falta="cuánto" data-papel-cifra></button>
             </div>
           </div>
-          <div class="meta-papel__hero" id="meta-papel-hero"></div>
-        </div>
-        ${corte('guiones')}
-        <button type="button" class="papel__l meta-papel__ren" id="meta-papel-objetivo" data-preguntas-ir="objetivo" data-papel-de="objetivo" data-papel-falta="cuánto necesitas" data-papel-cifra></button>
-        <button type="button" class="papel__l meta-papel__ren" id="meta-papel-fecha" data-preguntas-ir="fecha" data-papel-de="fecha" data-papel-falta="para cuándo"></button>
-        <p class="meta-papel__plan" id="meta-papel-plan" hidden></p>
-        <div class="papel__extra" data-papel-extra></div>
+          <div class="tviva__cuando" id="meta-viva-cuando" data-papel-de="fecha" data-papel-falta="para cuándo"></div>
+          <div class="tviva__chips" id="meta-viva-chips"></div>
         </div>
       </div>`;
 }

@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-05. Última tarea cerrada: AHO.4a, aportar a una meta con la tarjeta viva (ADR 216).
+> Revisado: 2026-12-05. Última tarea cerrada: AHO.4b, nueva meta y editar con la tarjeta viva (ADR 216).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 6793/6793 (2026-12-05, AHO.4a) |
-| Tests E2E | 802/802 (2 saltadas) (2026-12-05, AHO.4a, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 6793/6793 (2026-12-05, AHO.4b) |
+| Tests E2E | 805/805 (2 saltadas) (2026-12-05, AHO.4b, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15; la primera corrida en frío da 91) |
 | Cobertura lógica | 99,6 % líneas |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**AHO.4b - nueva meta y editar con la tarjeta viva, 2026-12-05**
+El nombre en la tarjeta, la figura con qué es, el camino de aportes y "Guardaste" con "Deshacer" ([ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md)). SW v912.
 
 **AHO.4a - aportar a una meta con la tarjeta viva, 2026-12-05**
 La figura se llena, un toque aporta, "Deshacer" en el aviso y la meta lograda con Tino ([ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md)). SW v911.
@@ -37,14 +40,11 @@ Sin saldo, "Elegir otra cuenta" va primero; pestañas en riel; ORI.1 entera ([AD
 **ORI.1f - Inicio no celebra antes de tiempo, 2026-12-04**
 La guía sigue hasta completar los tres pasos; la hamaca sale solo con pagos al día ([ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md)). SW v908.
 
-**ORI.1e - las pantallas de consulta, 2026-12-04**
-Más, Movimientos, Calendario y Análisis dicen de dónde se llenan; el Calendario vacío es una semana ([ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md)). SW v907.
-
 ---
 
 ## 3. Qué sigue
 
-- **Formularios de Ahorro** ([ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md)): AHO.4a cerrada; siguen AHO.4b a AHO.4h ([`board/ahorro.md`](board/ahorro.md)).
+- **Formularios de Ahorro** ([ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md)): AHO.4a y AHO.4b cerradas; siguen AHO.4c a AHO.4h ([`board/ahorro.md`](board/ahorro.md)).
 - **Orientación del teléfono** ([ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md)): ORI.1 entera; de ORI.2 llegaron seis dibujos de Tino y faltan cinco ([`board/transversal.md`](board/transversal.md)); falta el Redmi al 115 %.
 - **Ahorro, Calendario y Análisis, Mis cuentas y Me deben** ([ADR 212](DECISIONS/212-ahorro-del-lienzo.md) a [214](DECISIONS/214-compromiso-del-fondo-en-inicio.md), [211](DECISIONS/211-calendario-y-analisis-en-el-telefono.md), [210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md)): aplicados; falta el Redmi al 115 %.
 - **Cada dato en su sitio** ([ADR 202](DECISIONS/202-cada-dato-en-su-sitio.md), [203](DECISIONS/203-lo-esencial-en-la-fila-el-resto-en-la-factura.md)): SIT.1 y SIT.2 aplicadas enteras; Movimientos ya usa la fila de Día a día en el teléfono ([ADR 204](DECISIONS/204-movimientos-con-la-fila-de-dia-a-dia.md)).

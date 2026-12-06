@@ -12,6 +12,17 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(ahorro): AHO.4b, nueva meta y editar con la tarjeta viva · 2026-12-05
+
+[ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md) D1 a D4, D9, D12 a D14. Fichas: [`contexto/metas.md`](contexto/metas.md), [`contexto/captura.md`](contexto/captura.md). SW v912. Bajo 1024px, crear y editar una meta deja la libreta y se arma en la tarjeta viva.
+
+- **El nombre se escribe en la tarjeta**, grande, y baja de renglón si es largo. "¿Qué es?" con las siluetas en tejas le da su forma a la figura (antes, un cuadro punteado); "Otra" pide su ícono y "Prefiero no elegir" deja "Sin categoría".
+- **"Necesitas"**: la cifra grande con su lectura en palabras mientras escribes cuánto, y con la fecha, el camino: un punto por aporte hasta la bandera y "6 aportes de $533.334 · uno por quincena · en 85 días". Sin fecha, la meta queda abierta; con la fecha pasada, la línea va en rojo y no hay plan.
+- **La tarjeta completa** dice qué es, cuánto y cuándo en fichas que abren su pregunta; abajo, "Toca un dato de tu meta para cambiarlo", "Agrega si quieres" y "Empezar mi meta" (al editar, "Guardar cambios"). Desde la libreta, cada renglón abre la tarjeta en su pregunta.
+- **El aviso** dice "Guardaste «Computador para estudiar»" con tu primer aporte y trae "Deshacer", que borra la meta nueva o devuelve la editada como estaba.
+- **El motor de preguntas**: `textarea[data-enter-sigue]` (una línea que baja y Enter sigue); en la tarjeta viva la pregunta se queda abajo y "Agrega si quieres" puede ir en la bandeja. Los días del calendario miden 44 px aunque la pantalla sea baja.
+- **Pruebas**: `ahorro-nueva-meta.test.js` reescrita (crear con Enter, "Otra", editar desde la libreta y deshacer), la meta nueva a 320 px con la letra al 130 % y en axe con zonas de 44 px en los dos temas. El escritorio no cambia.
+
 ### feat(ahorro): AHO.4a, aportar a una meta con la tarjeta viva · 2026-12-05
 
 [ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md) D1 a D5, D9, D12 a D14. Fichas: [`contexto/metas.md`](contexto/metas.md), [`contexto/captura.md`](contexto/captura.md). SW v911. Primera rebanada del lienzo "Finko · Formularios de Ahorro": bajo 1024px el papel deja Ahorro y la vista previa es una tarjeta viva.

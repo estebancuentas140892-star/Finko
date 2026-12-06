@@ -1,6 +1,6 @@
 # Ficha de contexto: Captura (formularios y selector de ícono)
 
-> Revisado: 2026-12-05 (AHO.4a).
+> Revisado: 2026-12-05 (AHO.4b).
 
 > Cómo se capturan datos en un formulario de la app: el lenguaje visual compartido de los formularios y el selector de ícono que varios de ellos incrustan. Partida de `transversal.md` el 2026-07-24. Reglas de uso y plantilla en [`README.md`](README.md).
 >
@@ -57,6 +57,7 @@
 - **`[hidden]` no se pisa con CSS**: el reset lo declara `!important` en la capa más baja, y en capas el `!important` de la más baja gana. Lo que deba verse siempre en el teléfono se abre por JS o por una opción del componente (GF.2: `renderIconoPicker` con `abierto`).
 - **La tira se mide (GAS.20a)**: `ajustarTira` compara `scrollHeight` y `clientHeight` de `.papel-zona` al mostrar cada pregunta y al cambiar el tamaño de la ventana. En unitarias (happy-dom, sin diseño) nunca se recoge: la prueba fija esas dos medidas a mano. Un atributo `data-papel-tira*` en el formulario mismo lo vuelve la tira para `closest()`: el texto de la tira vacía es `data-papel-vacio`.
 - **El botón que se rotula solo (AHO.4a)**: un bloque con `data-seguir-guarda="Aportar $X"` cambia el texto del botón de la pregunta en cada `input` (`rotularSeguir`), con `data-seguir-icono` y `data-seguir-apagado` (gris, sin `aria-disabled`: tocado tiene que decir el error). Sigue siendo "Listo" para el motor: guarda porque la pregunta siguiente es el resumen. Para desviar (la cuenta no alcanza), el dominio cancela el evento `preguntas:seguir` y abre otra pregunta.
+- **Un nombre largo en la tarjeta viva (AHO.4b)**: `textarea[data-enter-sigue]` es un renglón que baja; Enter sigue, y el motor le quita los saltos y mide su alto en cada `input` y al abrir su pregunta. En la tarjeta viva la pregunta y su ayuda quedan en la bandeja, y `[data-papel-extra]` puede ir fuera de la hoja.
 - **Capa `captura`**: va sobre `modals` y `responsive` a propósito. Puesta en `components`, la regla genérica `.modal__body h3` (capa `modals`) achicaba el título de la pregunta sin importar la especificidad.
 - **Tejas que avanzan al tocarlas**: el formulario avanza con el `click` del radio cuando `e.detail > 0` (el navegador lo reenvía desde el label con `detail` 1). Con el teclado (flechas, espacio) llega con `detail` 0 y no avanza: se sigue con Enter. En unitarias el toque se simula con `MouseEvent('click', { detail: 1 })` sobre el radio; en E2E, `click()` sobre `.teja-op`.
 - **`inert` es atributo, no propiedad**: happy-dom no implementa la propiedad `inert`; `mini-hoja.js` usa `setAttribute('inert', '')`, que vale igual en los navegadores.
@@ -67,6 +68,7 @@
 
 **Cambios realizados**:
 
+- 2026-12-05 AHO.4b ([ADR 216](../DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md)): `textarea[data-enter-sigue]`; la pregunta abajo y "Agrega si quieres" en la bandeja de la tarjeta viva; días del calendario de 44 px en ella.
 - 2026-12-05 AHO.4a ([ADR 216](../DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md)): la tarjeta viva, una piel del papel para Ahorro (`ui/tarjeta-viva.js`); en el motor, el botón que se rotula solo, el evento cancelable `preguntas:seguir`, la copia de la teja para la tira y su rótulo, y compacta antes de la tira.
 - 2026-12-01 GAS.20a ([ADR 209](../DECISIONS/209-un-papel-para-cada-operacion.md) D2 y D3): el papel progresivo, la línea "Falta", la tira (`[data-papel-tira]`, `form-papel--tira`, `--abierta`) y el color de cada operación (`data-papel-color`, `--fk-papel-ahora`).
 - 2026-11-18 GF.3 ([ADR 178](../DECISIONS/178-elegir-es-seguir-en-el-gasto-fijo.md)): elegir es seguir con pasos con nombre: la pausa, la pantalla respondida, el pie y el fundido.
@@ -85,8 +87,6 @@
 - **MV2.3 segunda pasada (2026-11-04, [ADR 123](../DECISIONS/123-la-hoja-de-formulario-completa.md))**: teja en los 16 formularios que no la tenían, pie fijo en 14 más, agarradera y alto del 94 % en la hoja del teléfono, errores bajo su campo con ícono y la prueba de contraste en los dos temas.
 - **MV2.3 tanda 5 (2026-11-04, [ADR 120](../DECISIONS/120-separador-de-miles-en-todos-los-campos-de-dinero.md))**: separador de miles en los 33 campos de dinero; el par `miles` / `desdeMiles` sube a infra y Reservas y Ajustes lo reexportan.
 - **FORM.1a (2026-07-15)**: fundación CSS + Registrar gasto v2 + fix del hueco preexistente de `responsive.css` (el 16px anti-zoom achicaba `.input--big-amount` en móvil, también en el ingreso puntual). Ver [CHANGELOG](../CHANGELOG.md).
-
----
 
 ---
 
@@ -146,16 +146,6 @@
 
 - 2026-08-14 (DOC.3, sin código): sello re-verificado contra el código. Los 4 exports y los 6 consumidores siguen vivos y el componente no cambió desde CAT.2c; se registró el séptimo picker montado, que llegó con CAT.3c.
 
-- 2026-07-13 (CAT.2f, cierra la iniciativa CAT.2): Gasto fijo/Calendario migrado como sexto y ultimo consumidor, categoria "Otro".
-
-- 2026-07-13 (CAT.2e): Mis cuentas migrada como quinto consumidor, banco "Otro"; `cuenta.icono` ya existia en el schema sin uso real y esta rebanada lo redefine (ver Riesgos).
-
-- 2026-07-13 (CAT.2d): Deudas migrada como cuarto consumidor; a diferencia de los 3 previos no habia campo de icono que reemplazar, se agrega `compromiso.icono` nuevo.
-
-- 2026-07-13 (CAT.2c): Apartados migrado como tercer consumidor; el componente gana `setIconoPickerValor()` para fijar un valor fuera del catalogo.
-
-- 2026-07-13 (CAT.2b): Metas migrada como segundo consumidor; el componente gana `resetIconoPicker()` y el input oculto pasa a tener `id` propio.
-
-- 2026-07-13 (CAT.2a): componente compartido `infra/icon-picker.js` nuevo (`renderIconoPicker`, `wireIconoPicker`); Gastos migrado como primer consumidor.
+- 2026-07-13 (CAT.2a a CAT.2f): `infra/icon-picker.js` y sus seis consumidores, en orden: Gastos, Metas (gana `resetIconoPicker()`), Apartados (`setIconoPickerValor()`), Deudas (`compromiso.icono` nuevo), Mis cuentas (`cuenta.icono` redefinido, ver Riesgos) y Gasto fijo.
 
 ---
