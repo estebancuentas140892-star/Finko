@@ -52,7 +52,11 @@ import {
   renderFormAporte,
   renderFormFondo,
   renderAhorro,
-  papelAporteFondo,
+  renderFormCompromisoMensual,
+  vivaAporteFondo,
+  fechaAporteFondo,
+  vivaCompromiso,
+  atajosCompromiso,
   vivaFondo,
   faseVivaFondo,
   textoCoberturaFondo,
@@ -1593,10 +1597,11 @@ describe('renderAhorro() en el teléfono (ADR 133 D2)', () => {
 
 // ── AHO.1f (ADR 212 D9): aportar al fondo en papel ───────────────
 
-describe('papelAporteFondo() y renderFormAporte({ papel }) (AHO.1f, ADR 212 D9)', () => {
+describe('vivaAporteFondo() y renderFormAporte({ papel }) (AHO.4e, ADR 216 D8)', () => {
   const HOY = '2026-12-03';
   const div = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
   const texto = (el) => el.textContent.replace(/\s+/g, ' ').trim();
+  const lineas = (html) => [...div(html).querySelectorAll('.tviva__linea')].map(texto);
   let antes;
   beforeEach(() => {
     antes = { ahorro: S.ahorro, compromisos: S.compromisos, ingresos: S.ingresos, config: S.config, cuentas: S.cuentas };
@@ -1608,81 +1613,190 @@ describe('papelAporteFondo() y renderFormAporte({ papel }) (AHO.1f, ADR 212 D9)'
   });
   afterEach(() => { Object.assign(S, antes); });
 
-  it('sin cifra: "Apartas" sobre la línea, sin días ganados; la fecha de hoy dicha entera', () => {
-    const p = papelAporteFondo(0, HOY, HOY);
-    expect(div(p.cifra).querySelector('.papel__k-cifra').textContent).toBe('Apartas');
-    expect(div(p.cifra).querySelector('.papel__monto--vacio')).not.toBeNull();
-    expect(p.dif).toBe('');
-    expect(p.fechaDicha).toBe('Hoy, jueves 3 de diciembre');
-    expect(div(p.fecha).querySelector('.papel__k-chico').textContent).toBe('Fecha');
+  it('la fecha: "Hoy, jueves 3 de diciembre" y, angosta, "Hoy, 3 de diciembre"; otro día, sin "Hoy"', () => {
+    expect(fechaAporteFondo(HOY, HOY)).toEqual({ larga: 'Hoy, jueves 3 de diciembre', corta: 'Hoy, 3 de diciembre' });
+    expect(fechaAporteFondo('2026-11-30', HOY)).toEqual({ larga: 'Lunes 30 de noviembre', corta: '30 de noviembre' });
+    expect(fechaAporteFondo('2025-12-31', HOY)).toEqual({ larga: 'Miércoles 31 de diciembre de 2025', corta: '31 de diciembre de 2025' });
   });
 
-  it('con cifra: hasta cuándo cubres, los días que ganas y la barra partida en los meses de la meta', () => {
-    const d = div(papelAporteFondo(300_000, HOY, HOY).dif);
-    expect(d.querySelector('.aporte-papel__k').textContent).toBe('Después cubres tus gastos fijos hasta el');
-    expect(d.querySelector('.aporte-papel__dia').textContent).toBe('Sábado 16 de enero');
-    expect(d.querySelector('.aporte-papel__lect').textContent).toBe('Antes, hasta el 11 de enero: 5 días más.');
-    const tramos = d.querySelector('.aporte-papel__tramos');
-    expect(tramos.getAttribute('aria-label')).toBe('Pasas de 1 mes y 9 días a 1 mes y 14 días de 3 meses');
-    expect(tramos.children).toHaveLength(3);
-    expect(tramos.children[1].querySelector('.aporte-papel__antes').getAttribute('style')).toBe('width:30%');
-    expect(tramos.children[1].querySelector('.aporte-papel__suma').getAttribute('style')).toBe('width:16%');
+  it('sin cifra: los meses con lo que tienes y ninguna línea', () => {
+    const v = vivaAporteFondo(0, {}, HOY);
+    expect(div(v.cifra).querySelector('.tviva__sub').textContent).toBe('Escribe la cifra o toca una ficha');
+    expect(v.lineas).toBe('');
+    expect(div(v.bloques).querySelector('.tviva-bloques').getAttribute('aria-label')).toBe('Te cubre 1 mes y 9 días de 3 meses');
+    expect(v.hasta).toBe('');
   });
 
-  it('el compromiso del período con este aporte: lo cumples o lo que te falta', () => {
-    const cumple = div(papelAporteFondo(300_000, HOY, HOY).compromiso);
-    expect(cumple.querySelector('.papel__k-chico').textContent).toBe('Tu compromiso de esta quincena');
-    expect(cumple.querySelector('.papel__v-fila').textContent).toBe('Con esto lo cumples');
-    expect(cumple.querySelector('.papel__sub').textContent).toBe('$300.000 de $150.000');
-    const falta = div(papelAporteFondo(100_000, HOY, HOY).compromiso);
-    expect(falta.querySelector('.papel__v-fila').textContent).toBe('Te faltan $50.000');
+  it('con cifra: lleno lo que tenías, rayado lo que entra; hasta cuándo cubres y los días que ganas', () => {
+    const v = vivaAporteFondo(300_000, {}, HOY);
+    expect(div(v.cifra).querySelector('.tviva__big').textContent).toBe('$300.000');
+    const b = div(v.bloques).querySelector('.tviva-bloques');
+    expect(b.getAttribute('aria-label')).toBe('Pasas de 1 mes y 9 días a 1 mes y 14 días de 3 meses');
+    expect(b.querySelectorAll('.tviva-bloques__b')[1].querySelector('.tviva-bloques__a').getAttribute('style')).toBe('width:29.72%');
+    expect(lineas(v.lineas)).toEqual(['Cubres hasta el 16 de enero · 5 días más', 'Cumples tu compromiso de la quincena']);
+    expect(div(v.lineas).querySelector('b').textContent).toBe('Cubres hasta el 16 de enero');
+    expect(v.hasta).toBe('16 de enero');
+  });
+
+  it('el compromiso del período: lo cumples, le falta o ya lo habías cumplido', () => {
+    expect(lineas(vivaAporteFondo(100_000, {}, HOY).lineas)[1]).toBe('A tu compromiso le faltan $50.000');
+    S.ahorro.aportes = [{ id: 'a1', monto: 200_000, fecha: HOY }];
+    expect(lineas(vivaAporteFondo(100_000, {}, HOY).lineas)[1]).toBe('Ya habías cumplido tu compromiso de la quincena');
     S.ahorro.compromisoMensual = 0;
-    expect(papelAporteFondo(100_000, HOY, HOY).compromiso).toBe('');
+    expect(lineas(vivaAporteFondo(100_000, {}, HOY).lineas)).toHaveLength(1);
   });
 
-  it('sin gastos fijos no hay días que contar: dice cuánto tendrás', () => {
+  it('sin gastos fijos no hay meses que llenar: lo dice', () => {
     S.compromisos = [];
-    const d = div(papelAporteFondo(300_000, HOY, HOY).dif);
-    expect(texto(d)).toBe('Después tienes $2.700.000');
+    const v = vivaAporteFondo(300_000, {}, HOY);
+    expect(v.bloques).toBe('');
+    expect(lineas(v.lineas)).toEqual(['Cuando anotes tus gastos fijos, Finko calcula cuánto te cubre.', 'Cumples tu compromiso de la quincena']);
   });
 
-  it('con el ojo cerrado, el compromiso no dice cifras', () => {
+  it('con el ojo cerrado, lo que le falta al compromiso no dice cifras; la que escribes, sí', () => {
     S.config = { ocultarSaldo: true };
-    const c = div(papelAporteFondo(100_000, HOY, HOY).compromiso);
-    expect(c.textContent).not.toContain('50.000');
-    expect(c.textContent).not.toContain('150.000');
+    const v = vivaAporteFondo(100_000, {}, HOY);
+    expect(v.lineas).not.toContain('50.000');
+    expect(v.cifra).toContain('$100.000');
   });
 
-  it('el formulario: "Aportar al fondo" en papel verde, sellado "Fondo", con tu compromiso puesto', () => {
+  it('la fecha y la nota son renglones de la tarjeta', () => {
+    const v = vivaAporteFondo(100_000, { fecha: '2026-11-30', nota: 'Prima' }, HOY);
+    expect([...div(v.fecha.fila).querySelectorAll('.papel__k-chico, .papel__v-fila')].map(e => e.textContent)).toEqual(['Fecha', 'Lunes 30 de noviembre']);
+    expect([...div(v.nota).querySelectorAll('.papel__k-chico, .papel__v-fila')].map(e => e.textContent)).toEqual(['Nota', 'Prima']);
+  });
+
+  it('el formulario: la tarjeta del fondo con "Sigue en tus cuentas", tu compromiso puesto y un toque que aporta', () => {
     const d = div(renderFormAporte({ fecha: HOY, sugerencia: { monto: 300_000 }, papel: true }));
     const form = d.querySelector('#form-aporte');
     expect(form.dataset.preguntas).toBe('Aportar al fondo');
-    expect(form.dataset.papelColor).toBe('verde');
+    expect(form.dataset.papelViva).toBe('fondo');
+    expect(form.dataset.papelColor).toBeUndefined();
     const hoja = form.querySelector('[data-papel-hoja]');
-    expect(hoja.classList.contains('libreta--fondo')).toBe(true);
-    expect(hoja.textContent).toContain('Fondo');
-    expect(texto(hoja.querySelector('.papel__quien'))).toBe('Fondo de emergencia Hoy te cubre 1 mes de 3');
-    const noSale = hoja.querySelector('.fondo-papel__ren:not([id])');
-    expect([...noSale.querySelectorAll('.papel__k-chico, .papel__v-fila, .papel__sub')].map(e => e.textContent)).toEqual([
-      'No sale de tus cuentas', 'El dinero sigue donde está', 'Solo queda apartado para el fondo.',
-    ]);
-    expect(JSON.parse(form.querySelector('[data-pregunta-id="monto"]').dataset.atajos)).toEqual([
+    expect(hoja.querySelector('[data-papel-tira-k]').textContent).toBe('Apartas');
+    expect(texto(hoja.querySelector('.tviva__pill--cuentas'))).toBe('Sigue en tus cuentas');
+    const monto = form.querySelector('[data-pregunta-id="monto"]');
+    expect(JSON.parse(monto.dataset.atajos)).toEqual([
       { t: 'Tu compromiso', v: 150_000 },
       { t: 'Lo que falta', v: 3_150_600 },
     ]);
+    expect(monto.dataset.seguirGuarda).toBe('Aportar $150.000');
+    expect(monto.hasAttribute('data-seguir-apagado')).toBe(false);
     expect(form.querySelector('#aporte-monto').value).toBe('150.000');
+    expect(form.querySelector('.fondo-aporta__larga').textContent).toBe(fechaAporteFondo(HOY).larga);
+    expect(form.querySelector('#aporte-fondo-fecha-b').dataset.preguntasIr).toBe('fecha');
+    expect(form.querySelector('#aporte-fondo-nota-b').dataset.preguntasIr).toBe('nota');
+    const dia = form.querySelector('[data-pregunta-id="fecha"]');
+    expect('elige' in dia.dataset).toBe(true);
+    expect(dia.querySelector('#aporte-fecha').value).toBe(HOY);
+    expect(dia.querySelector('[data-calendario-finko]')).not.toBeNull();
+    expect(form.querySelector('[data-opcional="Nota"]').dataset.preguntaId).toBe('nota');
+    expect(hoja.querySelector('#aporte-fondo-papel-fecha').hasAttribute('data-papel-resumen')).toBe(true);
+    expect(hoja.querySelector('#aporte-fondo-papel-nota').dataset.papelDe).toBe('nota');
     expect(form.querySelector('[data-aporte-remate]').textContent).toBe('Aportar $150.000');
-    expect(form.querySelector('#aporte-fondo-papel-fecha').hasAttribute('data-papel-resumen')).toBe(true);
   });
 
-  it('sin compromiso viene con el aporte sugerido; el escritorio no cambia', () => {
+  it('sin compromiso viene con el aporte sugerido; sin nada, el botón queda apagado; el escritorio no cambia', () => {
     S.ahorro.compromisoMensual = 0;
     const d = div(renderFormAporte({ fecha: HOY, sugerencia: { monto: 300_000 }, papel: true }));
     expect(d.querySelector('#aporte-monto').value).toBe('300.000');
-    expect(d.querySelector('#aporte-fondo-papel-compromiso')).toBeNull();
+    expect(JSON.parse(d.querySelector('[data-pregunta-id="monto"]').dataset.atajos)).toEqual([{ t: 'Lo que falta', v: 3_150_600 }]);
+    const vacio = div(renderFormAporte({ fecha: HOY, sugerencia: null, papel: true }));
+    expect(vacio.querySelector('[data-pregunta-id="monto"]').hasAttribute('data-seguir-apagado')).toBe(true);
+    expect(vacio.querySelector('[data-aporte-remate]').textContent).toBe('Aportar');
     const escritorio = div(renderFormAporte({ fecha: HOY, sugerencia: null }));
     expect(escritorio.querySelector('[data-papel-hoja]')).toBeNull();
     expect(escritorio.querySelector('button[type="submit"]').textContent).toBe('Guardar aporte');
+  });
+});
+
+describe('vivaCompromiso() y renderFormCompromisoMensual({ papel }) (AHO.4e, ADR 216 D8)', () => {
+  const HOY = '2026-12-03';
+  const div = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
+  const texto = (el) => el.textContent.replace(/\s+/g, ' ').trim();
+  let antes;
+  beforeEach(() => {
+    antes = { ahorro: S.ahorro, compromisos: S.compromisos, ingresos: S.ingresos, config: S.config };
+    S.config = {};
+    S.ingresos = [{ id: 'i1', descripcion: 'Salario', monto: 4_000_000, frecuencia: 'Quincenal', activo: true }];
+    S.compromisos = [{ id: 'f1', tipo: 'fijo', descripcion: 'Fijos', monto: 1_850_200, frecuencia: 'Mensual', activo: true }];
+    S.ahorro = { fondoEmergencia: { activo: true, metaMeses: 3, montoActual: 2_400_000 }, aportes: [], compromisoMensual: 150_000 };
+  });
+  afterEach(() => { Object.assign(S, antes); });
+
+  it('"Cada quincena apartas", lo que llevas y el camino a tus 3 meses', () => {
+    const v = vivaCompromiso(300_000, 'Quincenal', HOY);
+    expect(v.k).toBe('Cada quincena apartas');
+    expect(div(v.cifra).querySelector('.tviva__big').textContent).toBe('$300.000');
+    expect(div(v.cifra).querySelector('.tviva__sub').textContent).toBe('Esta quincena llevas $0');
+    const c = div(v.camino);
+    expect(c.querySelectorAll('.tviva-camino__p')).toHaveLength(11);
+    expect(texto(c.querySelector('.tviva-camino__fin'))).toBe('3 meses');
+    expect(texto(c.querySelector('.tviva-camino__plan'))).toBe('Llegas a tus 3 meses hacia finales de mayo de 2027 · en 11 quincenas');
+    expect(c.querySelector('.tviva-camino__ruta').getAttribute('aria-label')).toBe('11 aportes de $300.000: llegas a tus 3 meses hacia finales de mayo de 2027');
+  });
+
+  it('cada mes: "Este mes llevas" y el camino en meses', () => {
+    S.ahorro.aportes = [{ id: 'a1', monto: 80_000, fecha: HOY }];
+    const v = vivaCompromiso(500_000, 'Mensual', HOY);
+    expect(v.k).toBe('Cada mes apartas');
+    expect(div(v.cifra).querySelector('.tviva__sub').textContent).toBe('Este mes llevas $80.000');
+    expect(texto(div(v.camino).querySelector('.tviva-camino__plan'))).toBe('Llegas a tus 3 meses hacia mediados de julio de 2027 · en 7 meses');
+  });
+
+  it('en $0, sin gastos fijos o con el fondo completo, una línea lo dice', () => {
+    expect(texto(div(vivaCompromiso(0, 'Quincenal', HOY).camino))).toBe('Sin compromiso: Finko no te recuerda apartar.');
+    S.ahorro.fondoEmergencia.montoActual = 6_000_000;
+    expect(texto(div(vivaCompromiso(100_000, 'Quincenal', HOY).camino))).toBe('Ya tienes tus 3 meses: con tu compromiso los mantienes.');
+    S.compromisos = [];
+    expect(texto(div(vivaCompromiso(100_000, 'Quincenal', HOY).camino))).toBe('Cuando anotes tus gastos fijos, Finko calcula cuándo llegas a tu meta.');
+  });
+
+  it('con el ojo cerrado, lo que llevas no dice cifras', () => {
+    S.config = { ocultarSaldo: true };
+    S.ahorro.aportes = [{ id: 'a1', monto: 80_000, fecha: HOY }];
+    expect(vivaCompromiso(300_000, 'Quincenal', HOY).cifra).not.toContain('80.000');
+  });
+
+  it('las fichas: "Sugerido" en tu frecuencia y "Sin compromiso" si hay uno que quitar', () => {
+    expect(atajosCompromiso({ monto: 263_000 }, 'Quincenal', 0)).toEqual([{ t: 'Sugerido', v: 131_500 }]);
+    expect(atajosCompromiso({ monto: 263_000 }, 'Quincenal', 150_000)).toEqual([
+      { t: 'Sugerido', v: 131_500 },
+      { t: 'Sin compromiso', v: 0, cero: true },
+    ]);
+    expect(atajosCompromiso(null, 'Mensual', 0)).toEqual([]);
+  });
+
+  it('el formulario: una pregunta en tu frecuencia, con el compromiso de hoy y su ayuda', () => {
+    const d = div(renderFormCompromisoMensual(150_000, { monto: 263_000, base: 'ingreso' }, 'Quincenal', { papel: true }));
+    const form = d.querySelector('#form-compromiso');
+    expect(form.dataset.preguntas).toBe('Tu compromiso');
+    expect(form.dataset.papelViva).toBe('fondo');
+    const monto = form.querySelector('[data-pregunta-id="monto"]');
+    expect(monto.dataset.pregunta).toBe('¿Cuánto quieres apartar cada quincena?');
+    expect(monto.dataset.ayuda).toBe('Finko te lo recuerda; el aporte lo anotas tú.');
+    expect(monto.dataset.seguirGuarda).toBe('Guardar compromiso');
+    expect(monto.hasAttribute('data-seguir-apagado')).toBe(false);
+    expect(form.querySelector('#compromiso-monto').value).toBe('150.000');
+    expect(form.querySelector('#compromiso-monto').required).toBe(false);
+    expect(form.querySelector('.compromiso-afinar')).toBeNull();
+    expect(form.querySelector('[data-compromiso-remate]').textContent).toBe('Guardar compromiso');
+  });
+
+  it('sin compromiso viene vacío y apagado; sin ingresos, "Afinar con tu ingreso" (no se guarda); el escritorio no cambia', () => {
+    const d = div(renderFormCompromisoMensual(0, { monto: 300_000, base: 'sin-ingreso' }, 'Mensual', { papel: true }));
+    const monto = d.querySelector('[data-pregunta-id="monto"]');
+    expect(monto.dataset.pregunta).toBe('¿Cuánto quieres apartar cada mes?');
+    expect(monto.hasAttribute('data-seguir-apagado')).toBe(true);
+    expect(d.querySelector('#compromiso-monto').value).toBe('');
+    expect(d.querySelector('#compromiso-monto').required).toBe(true);
+    expect(d.querySelector('.compromiso-afinar').dataset.preguntasIr).toBe('ingreso');
+    const ingreso = d.querySelector('[data-pregunta-id="ingreso"]');
+    expect(ingreso.dataset.opcional).toBe('Tu ingreso');
+    expect(ingreso.querySelector('#sugerencia-ingreso').hasAttribute('name')).toBe(false);
+    const escritorio = div(renderFormCompromisoMensual(0, null, 'Quincenal'));
+    expect(escritorio.querySelector('[data-papel-hoja]')).toBeNull();
+    expect(escritorio.querySelector('.form-hint').textContent).toContain('Pon 0 para quitar el compromiso');
   });
 });
 

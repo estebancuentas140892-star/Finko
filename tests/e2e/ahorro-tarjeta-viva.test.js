@@ -94,7 +94,8 @@ function cortados() {
     + '.papel-tira__t, .papel-tira__s, .papel__falta, .atajo-monto, .preg__t, [data-preguntas-seguir], '
     + '.meta-ficha__k, .meta-ficha__v, .meta-ficha__mas, .meta-ficha__h, .meta-ficha__n, .meta-ficha__dia, .meta-ficha__de, '
     + '.meta-ficha__aporte-m b, .meta-ficha__aporte-m small, .meta-ficha__plan-l, .meta-ficha__q, .meta-ficha__botones .btn, .meta-ficha__pie .btn, '
-    + '.fondo-meses__b, .fondo-meses__por, .fondo-viva__quitar-b, .fondo-viva__quitar-s';
+    + '.fondo-meses__b, .fondo-meses__por, .fondo-viva__quitar-b, .fondo-viva__quitar-s, '
+    + '.fondo-aporta__fecha-t, .fondo-aporta__nota, .tviva__pill--cuentas, .compromiso-afinar';
   const rango = document.createRange();
   return [...raiz.querySelectorAll(sel)].filter(e => e.getClientRects().length).filter(e => {
     const r = e.getBoundingClientRect();
@@ -199,6 +200,36 @@ test.describe('AHO.4 (ADR 216 D14): a 320 px con la letra al 130 % nada se corta
     expect(await page.evaluate(cortados)).toEqual([]);
     await form.locator('[data-preguntas-seguir]').click();
     await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+    expect(await page.evaluate(cortados)).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  });
+
+  test('aportar al fondo y tu compromiso con cifras de diez dígitos; la fecha corta (AHO.4e)', async ({ page }) => {
+    const ahorro = { ...FONDO(true, 1_800_000_000), compromisoMensual: 150_000_000 };
+    await sembrar(page, estadoBase({ cuentas: CUENTAS, ingresos: INGRESOS, compromisos: FIJO(1_850_200_000), ahorro }));
+    await page.addInitScript(() => {
+      document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '20.8px'; });
+    });
+    await page.goto('/#fondo');
+    await page.waitForSelector('#sec-fondo.active', { timeout: 10_000 });
+    await page.locator('.fondo-movil [data-action="ahorro-nuevo-aporte"]').click();
+    const form = page.locator('#form-aporte');
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'monto');
+    await expect(form.locator('.fondo-aporta__corta')).toBeVisible();
+    await expect(form.locator('.fondo-aporta__corta')).toContainText('Hoy, ');
+    await expect(form.locator('.fondo-aporta__nota-t')).toBeHidden();
+    for (let i = 0; i < 12; i++) await form.locator('[data-pregunta-on] [data-tecla="borrar"]').click();
+    for (const t of ['2', '4', '0', '0', '000', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
+    await expect(form.locator('#aporte-fondo-papel-monto .tviva__big')).toHaveText('$2.400.000.000');
+    expect(await page.evaluate(cortados)).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+
+    await page.reload();
+    await page.waitForSelector('#sec-fondo.active', { timeout: 10_000 });
+    await page.locator('#sec-fondo [data-action="ahorro-editar-compromiso"]:visible').first().click();
+    const comp = page.locator('#form-compromiso');
+    await expect(comp).toHaveAttribute('data-pregunta-actual', 'monto');
+    await expect(comp.locator('#compromiso-viva-cifra .tviva__big')).toHaveText('$150.000.000');
     expect(await page.evaluate(cortados)).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   });
@@ -324,6 +355,41 @@ for (const tema of ['dark', 'light']) {
       await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
       await expect(form.locator('.fondo-viva__quitar')).toBeVisible();
       await revisar('ajustar');
+      expect(malos).toEqual([]);
+    });
+
+    test('aportar al fondo y tu compromiso (AHO.4e)', async ({ page }) => {
+      const ahorro = { ...FONDO(true, 1_800_000), compromisoMensual: 150_000 };
+      await sembrar(page, estadoBase({ cuentas: CUENTAS, ingresos: [], compromisos: FIJO(1_850_200), ahorro }));
+      await page.addInitScript((t) => { localStorage.setItem('fk_theme', t); }, tema);
+      await page.goto('/#fondo');
+      await page.waitForSelector('#sec-fondo.active', { timeout: 10_000 });
+      await page.locator('.fondo-movil [data-action="ahorro-nuevo-aporte"]').click();
+      const form = page.locator('#form-aporte');
+      const malos = [];
+      const revisar = async (pantalla) => {
+        await page.waitForTimeout(250);
+        for (const v of await violaciones(page)) malos.push(`${pantalla} axe ${v}`);
+        for (const z of await page.evaluate(zonasChicas)) malos.push(`${pantalla} toque ${z}`);
+      };
+      await expect(form).toHaveAttribute('data-pregunta-actual', 'monto');
+      await revisar('aportar');
+      await form.locator('#aporte-fondo-fecha-b').click();
+      await expect(form).toHaveAttribute('data-pregunta-actual', 'fecha');
+      await revisar('la fecha');
+      await form.locator('[data-aporte-hoy]').click();
+      await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+      await revisar('la tarjeta completa');
+      await page.keyboard.press('Escape');
+      await page.locator('#sec-fondo [data-action="ahorro-editar-compromiso"]:visible').first().click();
+      const comp = page.locator('#form-compromiso');
+      await expect(comp).toHaveAttribute('data-pregunta-actual', 'monto');
+      await revisar('tu compromiso');
+      await comp.locator('[data-pregunta-on] [data-atajo-monto="0"]').click();
+      await revisar('sin compromiso');
+      await comp.locator('.compromiso-afinar').click();
+      await expect(comp).toHaveAttribute('data-pregunta-actual', 'ingreso');
+      await revisar('afinar con tu ingreso');
       expect(malos).toEqual([]);
     });
   });

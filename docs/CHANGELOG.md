@@ -12,6 +12,18 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(ahorro): AHO.4e, aportar al fondo y tu compromiso con la tarjeta viva · 2026-12-05
+
+[ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md) D8 y D14. Fichas: [`contexto/ahorro.md`](contexto/ahorro.md). SW v915. Bajo 1024px, aportar al fondo deja la libreta verde de AHO.1f y tu compromiso deja el formulario de siempre: los dos son la tarjeta viva del fondo.
+
+- **Aportar al fondo**: "Apartas" con la pastilla "Sigue en tus cuentas" (reemplaza "No sale de tus cuentas" y sus dos frases), los meses de tu meta con lo que tenías lleno y lo que entra rayado, y lo que ganas en una línea: "Cubres hasta el 16 de enero · 5 días más". Con compromiso, otra línea: lo cumples, le falta o ya lo habías cumplido.
+- **Un toque aporta**: viene con lo que falta del compromiso (o el sugerido) y el botón dice la cifra ("Aportar $300.000"); sin cifra queda apagado. El aviso: "Apartaste $300.000 para el fondo" · "Cubres hasta el 16 de enero · sigue en tus cuentas".
+- **La fecha y la nota en una fila**: "Hoy, sábado 5 de diciembre" se toca para el calendario (con "Hoy"); "+ Nota" abre la nota. Bajo 340 px, "Hoy, 5 de diciembre" y la nota sin su palabra. Las dos quedan como renglones en la tarjeta completa.
+- **Tu compromiso**: una pregunta, cuánto apartas cada quincena (tu frecuencia de cobro), con "Sugerido" y "Sin compromiso"; la tarjeta dice "Cada quincena apartas", lo que llevas y el camino: "Llegas a tus 3 meses hacia finales de mayo de 2027 · en 11 quincenas". En $0, "Quitar compromiso" y "Sin compromiso: Finko no te recuerda apartar.". Sin ingresos, "Afinar con tu ingreso" pregunta cuánto recibes (no se guarda).
+- **El botón con la cifra baja de renglón** en la tarjeta viva: a 320 px con la letra grande, "Aportar $2.400.000.000" no se corta.
+- **Sale la libreta de AHO.1f**: `papelAporteFondo()`, su CSS y el color "verde" del papel.
+- **Pruebas**: `ahorro-aportar-fondo.test.js` reescrita (aportar, la fecha, la nota y el compromiso); a 320 px con la letra al 130 % y en axe con zonas de 44 px en los dos temas. El escritorio no cambia.
+
 ### feat(ahorro): AHO.4d, activar y ajustar el fondo con la tarjeta viva · 2026-12-05
 
 [ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md) D6, D7, D13 y D14. Fichas: [`contexto/ahorro.md`](contexto/ahorro.md). SW v914. Bajo 1024px, activar y ajustar el fondo dejan el formulario de siempre: el fondo se mide en tiempo y la tarjeta dibuja los meses que quieres cubrir.

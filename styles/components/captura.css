@@ -5075,68 +5075,10 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
 .meta-cuando__sin:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }
 
 /* ──────────────────────────────────────────────────────────────────
-   AHO.1e (ADR 212 D8): las piezas del antes y el después que el fondo
-   sigue usando (AHO.1f). La meta pasó a la tarjeta viva (AHO.4a).
+   AHO.1f (ADR 212 D9): aportar al fondo en el teléfono. Desde AHO.4e
+   (ADR 216 D8) es la tarjeta viva; la cifra sigue escribiéndose arriba,
+   con el teclado de Finko.
    ────────────────────────────────────────────────────────────────── */
-.aporte-papel__dif { margin-top: 10px; }
-.aporte-papel__dif[hidden] { display: none; }
-.aporte-papel__k { margin: 0; font-size: 0.78125rem; color: var(--fk-factura-tinta-2); }
-.aporte-papel__v {
-  margin: 1px 0 0;
-  font-family: var(--fk-font-display);
-  font-size: 0.96875rem;
-  font-weight: var(--fk-font-bold);
-  font-variant-numeric: tabular-nums;
-  color: var(--fk-factura-tinta);
-  overflow-wrap: break-word;
-}
-.aporte-papel__antes { width: var(--antes, 0%); background: var(--fk-papel-morado); }
-.aporte-papel__suma {
-  width: var(--suma, 0%);
-  background: repeating-linear-gradient(135deg, var(--fk-papel-morado) 0 3px, transparent 3px 6px);
-  box-shadow: inset 0 0 0 1.5px var(--fk-papel-morado);
-}
-
-/* ──────────────────────────────────────────────────────────────────
-   AHO.1f (ADR 212 D9): aportar al fondo en papel. La libreta verde del
-   fondo: los días que ganas con la barra partida en los meses de la meta
-   (lo que tenías lleno, lo que sumas rayado), el compromiso y "No sale de
-   tus cuentas".
-   ────────────────────────────────────────────────────────────────── */
-.form-papel[data-papel-color="verde"] { --fk-papel-ahora: var(--fk-factura-acento); --fk-papel-ahora-bg: var(--fk-papel-ok-bg); }
-.libreta--fondo .libreta__lomo { background: var(--fk-factura-acento); }
-.libreta--fondo :is(.aporte-papel__antes) { background: var(--fk-factura-acento); }
-.libreta--fondo .aporte-papel__suma {
-  background: repeating-linear-gradient(135deg, var(--fk-factura-acento) 0 3px, transparent 3px 6px);
-  box-shadow: inset 0 0 0 1.5px var(--fk-factura-acento);
-}
-.fondo-papel__teja {
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
-  background: var(--fk-papel-ok-bg);
-  color: var(--fk-factura-acento);
-}
-.fondo-papel__teja > .icon { width: 28px; height: 28px; }
-.aporte-papel__dia {
-  margin: 1px 0 0;
-  font-family: var(--fk-font-display);
-  font-size: 1.125rem;
-  font-weight: var(--fk-font-extrabold);
-  line-height: 1.25;
-  color: var(--fk-factura-tinta);
-  overflow-wrap: break-word;
-}
-.aporte-papel__lect { margin: 2px 0 0; font-size: 0.875rem; color: var(--fk-factura-tinta-2); }
-.aporte-papel__lect b { color: var(--fk-factura-tinta); }
-.aporte-papel__tramos { display: grid; grid-template-columns: repeat(var(--tramos, 3), minmax(0, 1fr)); gap: 4px; margin-top: 10px; }
-.aporte-papel__tramos > span { display: flex; height: 10px; overflow: hidden; border-radius: 5px; background: rgba(23, 32, 29, 0.09); /* sin token: el riel del lienzo */ }
-.aporte-papel__tramos i { display: block; height: 100%; }
-.fondo-papel__ren { min-height: 56px; }
-.fondo-papel__ren--ok .papel__v-fila,
-.fondo-papel__ren--ok .papel__ico { color: var(--fk-factura-acento); }
 /* La cifra se escribe en el papel, con el teclado de Finko. */
 #form-aporte.form-papel .fondo-aporta > :is(.label, .input) { display: none; }
 #form-aporte.form-papel .fondo-aporta[data-pregunta-on] { display: flex; flex-direction: column; gap: 14px; }
@@ -5721,3 +5663,106 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
 }
 .fondo-viva__quitar-b:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }
 .fondo-viva__quitar-s { margin: 0; font-size: 0.8125rem; line-height: 1.35; text-align: center; color: var(--fk-text-secondary); }
+
+/* AHO.4e (ADR 216 D8): aportar al fondo y tu compromiso con la tarjeta
+   viva. Aportar no saca dinero de tus cuentas: lo dice la pastilla, junto
+   a "Apartas". La fecha (hoy) y "+ Nota" van en una fila de la bandeja. */
+.aporte-fondo-viva__k { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; }
+/* La pastilla no agranda la fila de "Apartas": así la tarjeta compacta cabe. */
+.tviva__pill--cuentas {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-block: -3px;
+  padding: 5px 10px;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  font-weight: var(--fk-font-semibold);
+  background: var(--fk-hero-capa);
+  color: var(--fk-hero-texto);
+}
+.tviva__pill--cuentas .icon { width: 14px; height: 14px; }
+/* El fondo no tiene teja: su tira empieza por lo que dice. */
+.form-papel[data-papel-viva="fondo"] .papel-tira__teja { display: none; }
+
+.fondo-aporta__cuando { display: flex; gap: 8px; }
+.fondo-aporta__fecha {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 6px 4px 6px 10px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--fk-tecla-bg);
+  color: var(--fk-text-primary);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: var(--fk-font-semibold);
+  text-align: left;
+  cursor: pointer;
+}
+.fondo-aporta__fecha > .icon:first-child { flex: none; width: 20px; height: 20px; color: var(--fk-text-secondary); }
+.fondo-aporta__fecha-t { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.fondo-aporta__chev { flex: none; width: 16px; height: 16px; color: var(--fk-text-muted); }
+.fondo-aporta__corta { display: none; }
+.fondo-aporta__nota {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1.5px dashed var(--fk-border-strong);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--fk-text-secondary);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: var(--fk-font-semibold);
+  cursor: pointer;
+}
+.fondo-aporta__nota .icon { width: 16px; height: 16px; }
+:is(.fondo-aporta__fecha, .fondo-aporta__nota):focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }
+/* En pantalla angosta, "Hoy, 5 de diciembre" y la nota sin su palabra. */
+@media (max-width: 339.98px) {
+  .fondo-aporta__larga { display: none; }
+  .fondo-aporta__corta { display: inline; }
+  .fondo-aporta__nota { padding: 0; }
+  .fondo-aporta__nota-t { display: none; }
+}
+.fondo-aporta-dia__hoy[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--fk-dom-ahorro) 62%, transparent);
+  background: color-mix(in srgb, var(--fk-dom-ahorro) 12%, var(--fk-bg-elevated));
+}
+
+/* Tu compromiso: la cifra se escribe en la tarjeta; "Afinar con tu
+   ingreso", sin ingresos, debajo de las fichas. */
+.papel-teclado .compromiso-monto > :is(label[for="compromiso-monto"], #compromiso-monto) { display: none; }
+.papel-teclado .compromiso-monto[data-pregunta-on] { display: flex; flex-direction: column; gap: 12px; }
+.papel-teclado .compromiso-monto[data-pregunta-on]:has(.kp-oculto) > #compromiso-monto { display: block; }
+.papel-teclado .compromiso-monto > .compromiso-afinar { order: 1; }
+.papel-teclado .compromiso-monto > .kp-zona { order: 2; }
+.compromiso-afinar {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--fk-accent-text, var(--fk-accent));
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: var(--fk-font-semibold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.compromiso-afinar:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; border-radius: 8px; }
+
+/* Con la cifra en el botón ("Aportar $2.400.000.000"), a 320 px con la
+   letra grande no cabe en una línea: baja de renglón, no se corta (D14). */
+.form-papel[data-papel-viva] :is([data-preguntas-seguir], .modal__footer--principal .btn-primary) { white-space: normal; text-wrap: balance; }

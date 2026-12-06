@@ -91,15 +91,16 @@ export function htmlLineaViva({ texto, negrita = '', icono = '', tono = 'suave' 
  * la fecha, y debajo el plan ("3 aportes de $173.400" · "uno al mes").
  * Más de 14 aportes se dibujan como 14: el texto dice cuántos son.
  * `despues` (" · en 207 días") se dice mientras se elige la fecha y no en la
- * tarjeta completa (captura.css).
+ * tarjeta completa (captura.css). `etiqueta` dice el camino entero cuando la
+ * bandera no es una fecha (AHO.4e: "3 meses").
  *
- * @param {{ n: number, hasta: string, plan: string, resto?: string, despues?: string }} d
+ * @param {{ n: number, hasta: string, plan: string, resto?: string, despues?: string, etiqueta?: string }} d
  * @returns {string}
  */
-export function htmlCaminoViva({ n, hasta, plan, resto = '', despues = '' }) {
+export function htmlCaminoViva({ n, hasta, plan, resto = '', despues = '', etiqueta = '' }) {
   const puntos = Array.from({ length: Math.max(0, Math.min(14, Number(n) || 0)) }, () => '<span class="tviva-camino__p"></span>').join('');
   return `<div class="tviva-camino">`
-    + `<div class="tviva-camino__ruta" role="img" aria-label="${_esc(`${n} ${n === 1 ? 'aporte' : 'aportes'} desde hoy hasta el ${hasta}`)}">`
+    + `<div class="tviva-camino__ruta" role="img" aria-label="${_esc(etiqueta || `${n} ${n === 1 ? 'aporte' : 'aportes'} desde hoy hasta el ${hasta}`)}">`
     + '<span class="tviva-camino__hoy">Hoy</span>'
     + `<span class="tviva-camino__puntos">${puntos}</span>`
     + `<span class="tviva-camino__fin"><svg class="icon" aria-hidden="true"><use href="#i-bandera"/></svg>${_esc(hasta)}</span>`
@@ -171,17 +172,19 @@ export function htmlFichaViva({ texto, pregunta, etiqueta = '' }) {
  * se escribe no se tapa con el ojo (D13): es la que estás escribiendo.
  *
  * @param {number} monto
- * @param {{ caret: string, vacio?: string, signo?: string }} d
- *   `caret`: la pregunta que lleva el cursor; `signo`: "-" en la salida.
+ * @param {{ caret: string, vacio?: string, signo?: string, sub?: string }} d
+ *   `caret`: la pregunta que lleva el cursor; `signo`: "-" en la salida;
+ *   `sub`: lo que va debajo en vez de la lectura (AHO.4e: "Esta quincena
+ *   llevas $0").
  * @returns {string}
  */
-export function htmlCifraViva(monto, { caret, vacio = 'Escribe la cifra o toca una ficha', signo = '' }) {
+export function htmlCifraViva(monto, { caret, vacio = 'Escribe la cifra o toca una ficha', signo = '', sub = '' }) {
   const n = Math.max(0, Number(monto) || 0);
   const palabras = n > 0 ? montoEnPalabras(n) : '';
   const texto = `${signo}${f(n)}`;
   // El largo decide la letra: la cifra no baja de línea (captura.css).
   return `<span class="papel__monto tviva__big${n > 0 ? '' : ' tviva__big--cero'}" data-papel-caret-de="${_esc(caret)}" style="--tv-largo:${texto.length}">${_esc(texto)}</span>`
-    + `<span class="tviva__sub">${_esc(n > 0 ? palabras.charAt(0).toLowerCase() + palabras.slice(1) : vacio)}</span>`;
+    + `<span class="tviva__sub">${_esc(sub || (n > 0 ? palabras.charAt(0).toLowerCase() + palabras.slice(1) : vacio))}</span>`;
 }
 
 /**

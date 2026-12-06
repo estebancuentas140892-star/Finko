@@ -1,6 +1,6 @@
 # ADR 216 - Los formularios de Ahorro con la tarjeta viva
 
-**Estado:** Aceptada el 2026-12-05. En aplicación por rebanadas: AHO.4a (aportar a una meta), AHO.4b (nueva meta y editar), AHO.4c (la ficha y cambiar solo la fecha) y AHO.4d (activar y ajustar el fondo) el 2026-12-05.
+**Estado:** Aceptada el 2026-12-05. En aplicación por rebanadas: AHO.4a (aportar a una meta), AHO.4b (nueva meta y editar), AHO.4c (la ficha y cambiar solo la fecha), AHO.4d (activar y ajustar el fondo) y AHO.4e (aportar al fondo y tu compromiso) el 2026-12-05.
 **Fecha:** 2026-12-05
 **Autores:** el pedido de Esteban ("apliquemos todos los cambios sugeridos en este enlace"), con el lienzo de Claude Design "Finko · Formularios de Ahorro" (`https://claude.ai/artifact/VF3Y9e9MS8AzhTRAPsizCJ`, fuera del repo; diagnóstico, lenguaje, Metas, Fondo, Reservas, Inversión, campos y estados, oscuro, pruebas de ancho y letra, antes y después); Claude Opus 5.5 (implementación).
 **Relación:** **Revisa**, solo bajo 1024px, el [ADR 212](212-ahorro-del-lienzo.md) D5 (la libreta de una meta), D7 (nueva meta en papel), D8 (aportar a una meta en papel) y D9 (aportar al fondo en papel): el papel deja Ahorro y en su lugar va la tarjeta viva. **Revisa** el [ADR 062](062-toast-de-consecuencia-en-abono-y-aporte.md) para los aportes de Ahorro: el aviso dice la cifra y cómo quedó, y trae "Deshacer". **Extiende** el motor de preguntas y papel de los [ADR 208](208-papel-y-teclado.md) y [209](209-un-papel-para-cada-operacion.md) con una piel nueva. **Aplica** el [ADR 023](023-lenguaje-de-iconografia-propio.md) a las plantillas de reserva. Respeta el [ADR 009](009-consolidado-de-ahorro.md) (aportar al fondo no descuenta saldo) y la identidad del [ADR 127](127-identidad-bosque-y-sol.md). Escritorio no cambia.
@@ -99,7 +99,7 @@ A 320 px con la letra al 130 %, nada se sale ni se parte: lo que no cabe baja de
 | AHO.4b | Nueva meta y editar (D1 a D4, D9, D12 a D14). |
 | AHO.4c | La ficha de la meta y cambiar solo la fecha (D2, D4, D9, D13, D14). |
 | AHO.4d | Fondo: activar y ajustar (D6, D7, D13, D14). |
-| AHO.4e | Fondo: aportar y el compromiso (D8). |
+| AHO.4e | Fondo: aportar y el compromiso (D8, D14). |
 | AHO.4f | Reserva nueva con íconos de Finko (D10). |
 | AHO.4g | Reserva: aportar y "Ya la usé" (D11). |
 | AHO.4h | Inversión. |
@@ -154,3 +154,14 @@ A 320 px con la letra al 130 %, nada se sale ni se parte: lo que no cabe baja de
 - **"Desactivar fondo" sigue pidiendo confirmar**: la línea de lo que pasa no reemplaza la confirmación de siempre.
 - **En 320 px los meses van de a cuatro por fila**: seis no llegan a 44 px (D14).
 - **El motor**: una ficha con `"cero": true` vale $0; `data-tras-pie` pone algo debajo del botón de guardar.
+
+**AHO.4e (aportar al fondo y tu compromiso):**
+
+- **La fecha se elige con el calendario de Finko** y la ficha "Hoy"; elegir lleva a la tarjeta completa, con "Fecha" y el botón. "+ Nota" abre la nota como opcional; con texto, la nota es un renglón de la tarjeta completa.
+- **"Sin compromiso" solo sale si hay uno que quitar.** Sin compromiso, la cifra viene vacía y el botón "Guardar compromiso" queda apagado en $0: "Quitar compromiso" no tiene sentido si no hay nada que quitar.
+- **El camino del compromiso estima la llegada con los días del período** (15 la quincena, 30 el mes) desde hoy, y dice "mediados" hasta el 15 y "finales" después; el año, si no es el de hoy. Sin gastos fijos, o con el fondo completo, una línea lo dice en vez del camino.
+- **"Afinar con tu ingreso"** va debajo de las fichas; su pregunta muestra el campo con su rótulo (la cifra grande tapaba la pregunta) y "Listo" vuelve a la cifra con el sugerido nuevo.
+- **La línea "Cumples tu compromiso" va en blanco**, no en el verde menta del lienzo: el menta sobre la tarjeta verde no llega al contraste.
+- **La pastilla "Sigue en tus cuentas" no agranda la fila de "Apartas"**: así la tarjeta compacta cabe a 393 px sin recogerse en la tira. El fondo no tiene teja: su tira empieza por lo que dice.
+- **El botón con la cifra baja de renglón** en la tarjeta viva (D14), también en metas.
+- **Sale la libreta verde de AHO.1f** ([ADR 212](212-ahorro-del-lienzo.md) D9): `papelAporteFondo()`, su CSS y el color "verde" del papel.

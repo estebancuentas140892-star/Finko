@@ -26,6 +26,7 @@ import { mostrarToast }             from '../../ui/toast.js';
 import { f, hoy }                   from '../../infra/utils.js';
 import { genId }                    from '../../infra/crud.js';
 import { frecuenciaPrincipalIngresos } from '../../infra/vencimientos.js';
+import { montarCalendario }         from '../../ui/calendario-finko.js';
 import {
   validarMetaMeses, validarMontoActual,
   normalizarMetaMeses, normalizarMontoActual,
@@ -35,12 +36,14 @@ import {
   gastoDelMesQueSaleDelIngreso,
   calcularObjetivoFondo, calcularProgresoFondo, calcularMontoTotalFondo,
   calcularAporteSugerido, calcularTotalAportes,
+  etiquetaCadaPeriodo,
 } from './logic.js';
 import {
   renderAhorro, renderFormFondo,
   renderFormAporte, renderFormCompromisoMensual,
-  renderCajaSugerencia, fondoEnTelefono, papelAporteFondo,
+  renderCajaSugerencia, fondoEnTelefono,
   vivaFondo, faseVivaFondo, textoCoberturaFondo,
+  vivaAporteFondo, vivaCompromiso, atajosCompromiso,
 } from './view.js';
 import { renderBannerProposito } from '../../ui/proposito.js';
 
@@ -432,7 +435,7 @@ function _nuevoAporte() {
   const overlay = _getOverlay();
   if (!overlay) return;
 
-  // AHO.1f (ADR 212 D9): en el teléfono, "Aportar al fondo" en papel.
+  // AHO.4e (ADR 216 D8): en el teléfono, "Aportar al fondo" con la tarjeta viva.
   const papel = fondoEnTelefono();
   const titulo = overlay.querySelector('.modal__title');
   if (titulo) titulo.textContent = papel ? 'Aportar al fondo' : 'Registrar aporte';
@@ -447,22 +450,45 @@ function _nuevoAporte() {
       e.preventDefault();
       _guardarAporte(form);
     });
-    if (papel) {
-      const pintar = () => _pintarPapelAporteFondo(form);
-      form.addEventListener('input', pintar);
-      form.addEventListener('change', pintar);
-      pintar();
-    }
+    if (papel) _wireAporteFondoPapel(form);
   }
   abrirModal(overlay);
 }
 
 /**
- * AHO.1f (ADR 212 D9): pinta la libreta del aporte al fondo: "Apartas", los
- * días que ganas, el compromiso, la fecha y la cifra en el botón.
+ * AHO.4e (ADR 216 D8): la tarjeta viva del aporte al fondo. La fecha viene
+ * en hoy: "Hoy" o un día del calendario la eligen y siguen.
  * @param {HTMLFormElement} form
  */
-function _pintarPapelAporteFondo(form) {
+function _wireAporteFondoPapel(form) {
+  const fecha = form.querySelector('#aporte-fecha');
+  const hoyBtn = form.querySelector('[data-aporte-hoy]');
+  const elegir = (iso, origen) => {
+    if (!fecha) return;
+    fecha.value = iso;
+    hoyBtn?.setAttribute('aria-pressed', String(iso === hoy()));
+    fecha.dispatchEvent(new Event('input', { bubbles: true }));
+    origen?.dispatchEvent(new CustomEvent('preguntas:elegido', { bubbles: true }));
+  };
+  const calendario = form.querySelector('#aporte-calendario');
+  const mostrar = montarCalendario(calendario, { valor: fecha?.value ?? '', alElegir: (iso) => elegir(iso, calendario) });
+  hoyBtn?.addEventListener('click', () => {
+    mostrar(hoy());
+    elegir(hoy(), hoyBtn);
+  });
+  const pintar = () => _pintarVivaAporteFondo(form);
+  form.addEventListener('input', pintar);
+  form.addEventListener('change', pintar);
+  pintar();
+}
+
+/**
+ * AHO.4e (ADR 216 D8): pinta la tarjeta viva del aporte al fondo (la cifra,
+ * los meses, lo que ganas y el compromiso), la fecha y la nota, y el botón:
+ * "Aportar $300.000", apagado sin cifra. Sin tarjeta no hace nada.
+ * @param {HTMLFormElement} form
+ */
+function _pintarVivaAporteFondo(form) {
   if (!form.querySelector('[data-papel-hoja]')) return;
   const poner = (sel, html, nombre) => {
     const el = form.querySelector(sel);
@@ -471,18 +497,29 @@ function _pintarPapelAporteFondo(form) {
     if (nombre) el.setAttribute('aria-label', nombre);
   };
   const monto = desdeMiles(form.querySelector('[name="monto"]')?.value ?? '') ?? 0;
-  const fecha = form.querySelector('[name="fecha"]')?.value || hoy();
-  const papel = papelAporteFondo(monto, fecha);
-  poner('#aporte-fondo-papel-monto', papel.cifra, monto > 0 ? `Apartas ${f(monto)}. Cambiar` : 'Apartas: sin responder');
-  const dif = form.querySelector('#aporte-fondo-papel-dif');
-  if (dif) {
-    dif.hidden = !papel.dif;
-    if (dif.innerHTML !== papel.dif) dif.innerHTML = papel.dif;
+  const nota = form.querySelector('[name="nota"]')?.value.trim() ?? '';
+  const viva = vivaAporteFondo(monto, { fecha: form.querySelector('[name="fecha"]')?.value || hoy(), nota });
+  poner('#aporte-fondo-papel-monto', viva.cifra, monto > 0 ? `Apartas ${f(monto)}. Cambiar` : 'Apartas: sin responder');
+  poner('#aporte-fondo-viva-bloques', viva.bloques);
+  poner('#aporte-fondo-viva-lineas', viva.lineas);
+  poner('#aporte-fondo-papel-fecha', viva.fecha.fila, `Fecha: ${viva.fecha.larga}. Cambiar`);
+  poner('#aporte-fondo-papel-nota', viva.nota, nota ? `Nota: ${nota}. Cambiar` : 'Nota');
+  const dicha = form.querySelector('#aporte-fecha-resumen');
+  if (dicha && dicha.textContent !== viva.fecha.larga) dicha.textContent = viva.fecha.larga;
+  const b = form.querySelector('#aporte-fondo-fecha-b');
+  if (b) {
+    const larga = b.querySelector('.fondo-aporta__larga');
+    const corta = b.querySelector('.fondo-aporta__corta');
+    if (larga && larga.textContent !== viva.fecha.larga) larga.textContent = viva.fecha.larga;
+    if (corta && corta.textContent !== viva.fecha.corta) corta.textContent = viva.fecha.corta;
+    b.setAttribute('aria-label', `Fecha: ${viva.fecha.larga}. Cambiar`);
   }
-  poner('#aporte-fondo-papel-compromiso', papel.compromiso);
-  const ok = /Con esto lo cumples|Ya lo habías cumplido/.test(papel.compromiso);
-  form.querySelector('#aporte-fondo-papel-compromiso')?.classList.toggle('fondo-papel__ren--ok', ok);
-  poner('#aporte-fondo-papel-fecha', papel.fecha, `Fecha: ${papel.fechaDicha}. Cambiar`);
+  form.querySelector('#aporte-fondo-nota-b')?.setAttribute('aria-label', nota ? `Nota: ${nota}. Cambiar` : 'Agregar una nota');
+  const bloque = form.querySelector('[data-pregunta-id="monto"]');
+  if (bloque) {
+    bloque.dataset.seguirGuarda = monto > 0 ? `Aportar ${f(monto)}` : 'Aportar';
+    bloque.toggleAttribute('data-seguir-apagado', !(monto > 0));
+  }
   const remate = form.querySelector('[data-aporte-remate]');
   if (remate) remate.textContent = monto > 0 ? `Aportar ${f(monto)}` : 'Aportar';
 }
@@ -504,6 +541,8 @@ function _guardarAporte(form) {
     fecha: datos.fecha.trim(),
     nota:  datos.nota?.trim() || undefined,
   };
+  // AHO.4e: hasta cuándo cubres, antes de sumar el aporte.
+  const viva = form.matches('[data-papel-viva]') ? vivaAporteFondo(aporte.monto) : null;
 
   if (!Array.isArray(S.ahorro.aportes)) S.ahorro.aportes = [];
   S.ahorro.aportes.push(aporte);
@@ -515,6 +554,15 @@ function _guardarAporte(form) {
   if (overlay) cerrarModal(overlay);
 
   _renderAhorroBound();
+  // AHO.4e (ADR 216 D8): en el teléfono, el aviso dice lo que ganas.
+  if (viva) {
+    mostrarToast({
+      titulo: `Apartaste ${f(aporte.monto)} para el fondo`,
+      detalle: viva.hasta ? `Cubres hasta el ${viva.hasta} · sigue en tus cuentas` : 'Sigue en tus cuentas',
+      tono: 'ok',
+    });
+    return;
+  }
   announce(`Aporte de ${aporte.monto.toLocaleString('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 })} registrado.`);
 }
 
@@ -554,19 +602,27 @@ function _editarCompromisoMensual() {
   const overlay = _getOverlay();
   if (!overlay) return;
 
+  // AHO.4e (ADR 216 D8): en el teléfono, con la tarjeta viva.
+  const papel = fondoEnTelefono();
   const titulo = overlay.querySelector('.modal__title');
-  if (titulo) titulo.textContent = 'Compromiso de ahorro';
+  if (titulo) titulo.textContent = papel ? 'Tu compromiso' : 'Compromiso de ahorro';
 
   const compromisoActual = Number(S.ahorro?.compromisoMensual) || 0;
   const frecuencia = _frecuenciaCompromiso();
-  _setBody(renderFormCompromisoMensual(compromisoActual, _construirSugerenciaAporte(), frecuencia));
+  _setBody(renderFormCompromisoMensual(compromisoActual, _construirSugerenciaAporte(), frecuencia, { papel }));
 
-  const form = document.getElementById('form-compromiso');
+  // Gastos fijos y deudas también tienen un #form-compromiso: el de esta hoja.
+  const form = overlay.querySelector('#form-compromiso');
   if (form) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       _guardarCompromisoMensual(form);
     });
+  }
+  if (form && papel) {
+    _wireCompromisoPapel(form, frecuencia, compromisoActual);
+    abrirModal(overlay);
+    return;
   }
 
   // AH.2: sin ingresos registrados, el form pide el promedio mensual y la
@@ -583,6 +639,62 @@ function _editarCompromisoMensual() {
   }
 
   abrirModal(overlay);
+}
+
+/**
+ * AHO.4e (ADR 216 D8): la tarjeta viva del compromiso. "Afinar con tu
+ * ingreso" pregunta cuánto recibes (no se guarda): el sugerido cambia y,
+ * al confirmar, se vuelve a la cifra.
+ * @param {HTMLFormElement} form
+ * @param {string} frecuencia
+ * @param {number} actual el compromiso de hoy.
+ */
+function _wireCompromisoPapel(form, frecuencia, actual) {
+  const pintar = () => _pintarVivaCompromiso(form, frecuencia, actual);
+  const ingreso = form.querySelector('#sugerencia-ingreso');
+  ingreso?.addEventListener('input', () => {
+    const val = desdeMiles(ingreso.value) ?? 0;
+    const bloque = form.querySelector('[data-pregunta-id="monto"]');
+    if (bloque) bloque.dataset.atajos = JSON.stringify(atajosCompromiso(_construirSugerenciaAporte(val > 0 ? val : null), frecuencia, actual));
+  });
+  form.addEventListener('preguntas:seguir', (e) => {
+    if (e.detail?.id !== 'ingreso') return;
+    e.preventDefault();
+    form.querySelector('#compromiso-viva-cifra')?.click();
+  });
+  form.addEventListener('input', pintar);
+  pintar();
+}
+
+/**
+ * AHO.4e: pinta la tarjeta viva del compromiso y el botón: "Guardar
+ * compromiso" o, en $0 con uno que quitar, "Quitar compromiso"; sin
+ * compromiso que quitar, en $0 queda apagado.
+ * @param {HTMLFormElement} form
+ * @param {string} frecuencia
+ * @param {number} actual
+ */
+function _pintarVivaCompromiso(form, frecuencia, actual) {
+  if (!form.querySelector('[data-papel-hoja]')) return;
+  const n = desdeMiles(form.querySelector('#compromiso-monto')?.value ?? '') ?? 0;
+  const viva = vivaCompromiso(n, frecuencia);
+  const k = form.querySelector('#compromiso-viva-k');
+  if (k && k.textContent !== viva.k) k.textContent = viva.k;
+  const cifra = form.querySelector('#compromiso-viva-cifra');
+  if (cifra) {
+    if (cifra.innerHTML !== viva.cifra) cifra.innerHTML = viva.cifra;
+    cifra.setAttribute('aria-label', `${viva.k} ${f(n)}. Cambiar`);
+  }
+  const camino = form.querySelector('#compromiso-viva-camino');
+  if (camino && camino.innerHTML !== viva.camino) camino.innerHTML = viva.camino;
+  const texto = n > 0 || !(actual > 0) ? 'Guardar compromiso' : 'Quitar compromiso';
+  const bloque = form.querySelector('[data-pregunta-id="monto"]');
+  if (bloque) {
+    bloque.dataset.seguirGuarda = texto;
+    bloque.toggleAttribute('data-seguir-apagado', !(n > 0) && !(actual > 0));
+  }
+  const remate = form.querySelector('[data-compromiso-remate]');
+  if (remate) remate.textContent = texto;
 }
 
 /**
@@ -615,6 +727,14 @@ function _guardarCompromisoMensual(form) {
   if (overlay) cerrarModal(overlay);
 
   _renderAhorroBound();
+  // AHO.4e (ADR 216 D8): en el teléfono, el aviso dice el compromiso.
+  if (form.matches('[data-papel-viva]')) {
+    const n = S.ahorro.compromisoMensual;
+    mostrarToast(n > 0
+      ? { titulo: `Tu compromiso: ${f(n)} ${etiquetaCadaPeriodo(_frecuenciaCompromiso())}`, detalle: 'Te avisamos en Inicio si falta', tono: 'ok' }
+      : { titulo: 'Quitaste el compromiso', detalle: 'Puedes ponerlo cuando quieras', tono: 'ok' });
+    return;
+  }
   announce(S.ahorro.compromisoMensual > 0
     ? `Compromiso mensual de ${S.ahorro.compromisoMensual.toLocaleString('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 })} guardado.`
     : 'Compromiso mensual eliminado.'

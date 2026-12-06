@@ -35,11 +35,11 @@ import {
 import { montosOcultos } from '../../infra/privacidad.js';
 import { htmlCampoGuardadoEn, lugarGuardado } from '../../infra/guardado-en.js';
 import { gastosFijosMensuales } from '../../infra/bolsas.js';
-import { frecuenciaPrincipalIngresos } from '../../infra/vencimientos.js';
-import { htmlFacturaSello } from '../../ui/factura.js';
+import { frecuenciaPrincipalIngresos, diasPorPeriodo } from '../../infra/vencimientos.js';
 import { htmlVacioCorto, htmlPuente } from '../../ui/orientacion.js';
-import { htmlCifraPapel, htmlFilaPapel, fechaPapel } from '../../ui/papel.js';
-import { htmlBloquesViva, htmlLineaViva, htmlFichaViva, htmlCifraViva } from '../../ui/tarjeta-viva.js';
+import { htmlFilaPapel, fechaPapel } from '../../ui/papel.js';
+import { htmlBloquesViva, htmlLineaViva, htmlFichaViva, htmlCifraViva, htmlCaminoViva } from '../../ui/tarjeta-viva.js';
+import { htmlCalendario } from '../../ui/calendario-finko.js';
 
 /** Bajo 1024px el Fondo se pinta con la anatomía del tablero (ADR 133 D2). */
 export function fondoEnTelefono() {
@@ -1168,11 +1168,6 @@ function _diaYMes(iso, hoyISO) {
   return _conAnio(iso, hoyISO) ? `${texto} de ${y}` : texto;
 }
 
-/** "Domingo 17 de enero" (y el año, si está lejos). */
-function _fechaLarga(iso, hoyISO) {
-  return fechaPapel(iso, _conAnio(iso, hoyISO) ? hoyISO : `${iso.slice(0, 4)}-00-00`);
-}
-
 /**
  * Lo que el papel del fondo sabe del estado: lo apartado, los gastos fijos,
  * la meta en meses y el compromiso del período.
@@ -1193,76 +1188,94 @@ function _estadoFondoPapel(hoyISO) {
   return { fondo, total, fijos, metaMeses, faltante, frecuencia, compromiso };
 }
 
+/** "de la quincena": el período del compromiso, dicho en una línea. */
+const _DEL_PERIODO = { Diario: 'de hoy', Semanal: 'de la semana', Quincenal: 'de la quincena', Mensual: 'del mes' };
+
 /**
- * El papel de "Aportar al fondo" (AHO.1f, ADR 212 D9) según lo que apartas:
- * "Apartas" con su lectura; con una cifra, los días que ganas ("Después
- * cubres tus gastos fijos hasta el Domingo 17 de enero", "Antes, hasta el
- * 12 de enero: 5 días más") con la barra partida en los meses de tu meta; el
- * compromiso del período con este aporte; y la fecha. Lee el estado (S).
+ * La fecha del aporte al fondo (AHO.4e, ADR 216 D8): "Hoy, sábado 5 de
+ * diciembre" o, en pantalla angosta, "Hoy, 5 de diciembre"; otro día,
+ * "Lunes 30 de noviembre" y "30 de noviembre".
  *
- * @param {number} monto
- * @param {string} fechaISO la fecha del aporte.
+ * @param {string} fechaISO
  * @param {string} [hoyISO]
- * @returns {{ cifra: string, dif: string, compromiso: string, fecha: string, fechaDicha: string }}
+ * @returns {{ larga: string, corta: string }}
  */
-export function papelAporteFondo(monto, fechaISO, hoyISO = hoy()) {
-  const e = _estadoFondoPapel(hoyISO);
-  const m = (n) => (montosOcultos('fondo') ? SALDO_MASCARA_CUENTA : f(n));
-  const n = Math.max(0, Number(monto) || 0);
-  const cifra = htmlCifraPapel('Apartas', n, { caret: 'monto' });
-
-  let dif = '';
-  if (n > 0 && e.fijos > 0) {
-    const antes = e.total / e.fijos;
-    const despues = (e.total + n) / e.fijos;
-    const hastaA = antes > 0 ? fechaCobertura(antes, hoyISO) : null;
-    const hastaD = fechaCobertura(despues, hoyISO);
-    const mas = hastaD ? _diasEntre(hastaA ?? hoyISO, hastaD) : 0;
-    const dias = `${mas} ${mas === 1 ? 'día' : 'días'} más`;
-    const lectura = hastaA
-      ? `Antes, hasta el ${_esc(_diaYMes(hastaA, hoyISO))}: <b>${dias}</b>.`
-      : `Antes no tenías días cubiertos: <b>${dias}</b>.`;
-    const ta = tramosCobertura(antes, e.metaMeses);
-    const td = tramosCobertura(despues, e.metaMeses);
-    const tramos = ta.map((a, i) => `<span><i class="aporte-papel__antes" style="width:${a}%"></i><i class="aporte-papel__suma" style="width:${Math.max(0, td[i] - a)}%"></i></span>`).join('');
-    const de = `${e.metaMeses} ${e.metaMeses === 1 ? 'mes' : 'meses'}`;
-    dif = `
-          <p class="aporte-papel__k">Después cubres tus gastos fijos hasta el</p>
-          <p class="aporte-papel__dia">${_esc(_fechaLarga(hastaD, hoyISO))}</p>
-          <p class="aporte-papel__lect">${lectura}</p>
-          <div class="aporte-papel__tramos" role="img" aria-label="Pasas de ${_mesesYDias(antes)} a ${_mesesYDias(despues)} de ${de}" style="--tramos:${ta.length}">${tramos}</div>`;
-  } else if (n > 0) {
-    dif = `
-          <p class="aporte-papel__k">Después tienes</p>
-          <p class="aporte-papel__v">${_esc(m(e.total + n))}</p>`;
+export function fechaAporteFondo(fechaISO, hoyISO = hoy()) {
+  const sinDia = (t) => t.replace(/^\S+\s/, '');
+  if (fechaISO === hoyISO) {
+    const larga = fechaPapel(fechaISO, `${hoyISO.slice(0, 4)}-00-00`);
+    return { larga: `Hoy, ${larga.charAt(0).toLowerCase()}${larga.slice(1)}`, corta: `Hoy, ${sinDia(larga)}` };
   }
-
-  let compromiso = '';
-  if (e.compromiso) {
-    const { objetivo, aportado } = e.compromiso;
-    const con = aportado + n;
-    const valor = aportado >= objetivo
-      ? 'Ya lo habías cumplido'
-      : con >= objetivo
-        ? 'Con esto lo cumples'
-        : `Te faltan ${m(objetivo - con)}`;
-    compromiso = htmlFilaPapel({ icono: 'i-refresh', rotulo: tituloCompromiso(e.frecuencia, hoyISO), valor, sub: `${m(con)} de ${m(objetivo)}` });
-  }
-
-  const dicha = fechaISO === hoyISO
-    ? `Hoy, ${fechaPapel(fechaISO, `${hoyISO.slice(0, 4)}-00-00`).toLowerCase()}`
-    : fechaPapel(fechaISO, hoyISO);
-  const fecha = htmlFilaPapel({ icono: 'i-agenda', rotulo: 'Fecha', valor: dicha, chev: true });
-  return { cifra, dif, compromiso, fecha, fechaDicha: dicha };
+  const larga = fechaPapel(fechaISO, hoyISO);
+  return { larga, corta: sinDia(larga) };
 }
 
 /**
- * Aportar al fondo en papel y teclado (AHO.1f, ADR 212 D9). La libreta verde
- * con el sello "FONDO": el fondo y lo que te cubre hoy, "Apartas" con su
- * lectura y los días que ganas, tu compromiso del período y "No sale de tus
- * cuentas". Abajo, "¿Cuánto apartas?" con el teclado de Finko y las fichas
- * "Tu compromiso" y "Lo que falta"; viene con lo que te falta del compromiso
- * (o con el aporte sugerido). La fecha viene en hoy y se toca para cambiarla.
+ * Aportar al fondo con la tarjeta viva (AHO.4e, ADR 216 D8; antes la
+ * libreta de AHO.1f). "Apartas" con la cifra, los meses de tu meta con lo
+ * que tenías lleno y lo que entra rayado, y lo que ganas en una línea:
+ * "Cubres hasta el 16 de enero · 5 días más"; con compromiso, si lo cumples
+ * o lo que le falta. La fecha y la nota son renglones de la tarjeta
+ * completa. Lee el estado (S).
+ *
+ * @param {number} monto
+ * @param {{ fecha?: string, nota?: string }} [datos]
+ * @param {string} [hoyISO]
+ * @returns {{ cifra: string, bloques: string, lineas: string, hasta: string, fecha: { larga: string, corta: string, fila: string }, nota: string }}
+ */
+export function vivaAporteFondo(monto, { fecha = '', nota = '' } = {}, hoyISO = hoy()) {
+  const e = _estadoFondoPapel(hoyISO);
+  const m = (x) => (montosOcultos('fondo') ? SALDO_MASCARA_CUENTA : f(x));
+  const n = Math.max(0, Number(monto) || 0);
+  const de = `${e.metaMeses} ${e.metaMeses === 1 ? 'mes' : 'meses'}`;
+  let bloques = '';
+  let hasta = '';
+  const lineas = [];
+  if (e.fijos > 0) {
+    const antes = e.total / e.fijos;
+    const despues = (e.total + n) / e.fijos;
+    bloques = htmlBloquesViva({
+      meses: e.metaMeses,
+      antes,
+      despues,
+      etiqueta: n > 0 ? `Pasas de ${_mesesYDias(antes)} a ${_mesesYDias(despues)} de ${de}` : textoCoberturaFondo(antes, e.metaMeses),
+    });
+    const hastaD = n > 0 ? fechaCobertura(despues, hoyISO) : null;
+    if (hastaD) {
+      const hastaA = antes > 0 ? fechaCobertura(antes, hoyISO) : null;
+      const mas = _diasEntre(hastaA ?? hoyISO, hastaD);
+      hasta = _diaYMes(hastaD, hoyISO);
+      lineas.push(htmlLineaViva({ negrita: `Cubres hasta el ${hasta}`, texto: ` · ${mas} ${mas === 1 ? 'día' : 'días'} más`, tono: 'claro' }));
+    }
+  } else if (n > 0) {
+    lineas.push(htmlLineaViva({ texto: 'Cuando anotes tus gastos fijos, Finko calcula cuánto te cubre.', icono: 'i-info' }));
+  }
+  if (n > 0 && e.compromiso) {
+    const { objetivo, aportado } = e.compromiso;
+    const del = _DEL_PERIODO[e.frecuencia] ?? _DEL_PERIODO.Mensual;
+    if (aportado >= objetivo) lineas.push(htmlLineaViva({ texto: `Ya habías cumplido tu compromiso ${del}`, icono: 'i-check-circle', tono: 'claro' }));
+    else if (aportado + n >= objetivo) lineas.push(htmlLineaViva({ texto: `Cumples tu compromiso ${del}`, icono: 'i-check-circle', tono: 'claro' }));
+    else lineas.push(htmlLineaViva({ texto: `A tu compromiso le faltan ${m(objetivo - aportado - n)}`, icono: 'i-refresh' }));
+  }
+  const dicha = fechaAporteFondo(fecha || hoyISO, hoyISO);
+  return {
+    cifra: htmlCifraViva(n, { caret: 'monto' }),
+    bloques,
+    lineas: lineas.join(''),
+    hasta,
+    fecha: { ...dicha, fila: htmlFilaPapel({ icono: 'i-agenda', rotulo: 'Fecha', valor: dicha.larga, chev: true }) },
+    nota: htmlFilaPapel({ icono: 'i-edit', rotulo: 'Nota', valor: nota, chev: true }),
+  };
+}
+
+/**
+ * Aportar al fondo en el teléfono (AHO.4e, ADR 216 D8). Arriba la tarjeta
+ * del fondo: "Apartas" con la pastilla "Sigue en tus cuentas", la cifra,
+ * los meses de tu meta y lo que ganas. Abajo, "¿Cuánto apartas?" con las
+ * fichas "Tu compromiso" y "Lo que falta", la fecha (hoy, se toca para
+ * cambiarla) y "+ Nota" en una fila, y el teclado de Finko. Viene con lo
+ * que falta del compromiso (o con el aporte sugerido) y un toque guarda:
+ * el botón dice la cifra ("Aportar $300.000").
  *
  * @param {{ fecha: string, sugerencia?: {monto:number}|null }} opts
  * @returns {string}
@@ -1276,76 +1289,70 @@ function _formAporteFondoPapel({ fecha, sugerencia }) {
     ...(cuota > 0 ? [{ t: 'Tu compromiso', v: cuota }] : []),
     ...(e.faltante > 0 && e.faltante !== cuota ? [{ t: 'Lo que falta', v: e.faltante }] : []),
   ];
+  const dicha = fechaAporteFondo(fecha, hoyISO);
+  const remate = inicial > 0 ? `Aportar ${f(inicial)}` : 'Aportar';
   return `
-    <form id="form-aporte" novalidate data-preguntas="Aportar al fondo" data-papel data-papel-color="verde"
-          data-papel-vacio="Fondo de emergencia" data-resumen-opcionales="Nota">
-      ${_htmlPapelAporteFondo(e)}
+    <form id="form-aporte" novalidate data-preguntas="Aportar al fondo" data-papel data-papel-viva="fondo"
+          data-papel-vacio="Fondo de emergencia">
+      ${_htmlVivaAporteFondo()}
       <div class="form-group fondo-aporta" data-pregunta="¿Cuánto apartas?" data-pregunta-id="monto" data-resumen=""
-           data-atajos="${_esc(JSON.stringify(atajos))}" data-falta="Escribe cuánto apartas. Por ejemplo: 100.000">
+           data-atajos="${_esc(JSON.stringify(atajos))}" data-falta="Escribe cuánto apartas. Por ejemplo: 100.000"
+           data-seguir-guarda="${_esc(remate)}"${inicial > 0 ? '' : ' data-seguir-apagado'}>
         <label for="aporte-monto" class="label">Monto del aporte</label>
         <input id="aporte-monto" name="monto" class="input" type="text" placeholder="0" value="${inicial > 0 ? miles(inicial) : ''}"
                required aria-required="true" inputmode="numeric" data-miles autocomplete="off" />
+        <div class="fondo-aporta__cuando">
+          <button type="button" class="fondo-aporta__fecha" id="aporte-fondo-fecha-b" data-preguntas-ir="fecha" aria-label="${_esc(`Fecha: ${dicha.larga}. Cambiar`)}">
+            <svg class="icon" aria-hidden="true"><use href="#i-agenda"/></svg>
+            <span class="fondo-aporta__fecha-t"><span class="fondo-aporta__larga">${_esc(dicha.larga)}</span><span class="fondo-aporta__corta">${_esc(dicha.corta)}</span></span>
+            <svg class="icon fondo-aporta__chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </button>
+          <button type="button" class="fondo-aporta__nota" id="aporte-fondo-nota-b" data-preguntas-ir="nota" aria-label="Agregar una nota">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span class="fondo-aporta__nota-t">Nota</span>
+          </button>
+        </div>
       </div>
-      <div class="form-group" data-pregunta="¿Cuándo lo apartaste?" data-pregunta-id="fecha" data-resumen="" data-falta="Elige la fecha del aporte.">
-        <label for="aporte-fecha" class="label">Fecha</label>
-        <input id="aporte-fecha" name="fecha" class="input" type="date"
-               value="${_esc(fecha)}" required aria-required="true" />
+      <div class="fondo-aporta-dia" data-pregunta="¿Cuándo lo apartaste?" data-pregunta-id="fecha" data-elige data-resumen="Fecha">
+        <span hidden data-resumen-valor id="aporte-fecha-resumen">${_esc(dicha.larga)}</span>
+        <input type="hidden" id="aporte-fecha" name="fecha" value="${_esc(fecha)}" />
+        <div class="meta-cuando__chips">
+          <button type="button" class="meta-cuando__sin fondo-aporta-dia__hoy" data-aporte-hoy aria-pressed="${fecha === hoyISO}">Hoy</button>
+        </div>
+        ${htmlCalendario({ id: 'aporte-calendario' })}
       </div>
-      <div class="form-group" data-opcional="Nota">
+      <div class="form-group" data-opcional="Nota" data-pregunta-id="nota" data-titulo-opcional="¿Quieres anotar algo?">
         <label for="aporte-nota" class="label">Nota <span class="form-optional">Opcional</span></label>
         <input id="aporte-nota" name="nota" class="input" type="text"
                maxlength="80" placeholder="Ej. Parte de la quincena de mayo" autocomplete="off" />
       </div>
       <div class="modal__footer modal__footer--principal">
         <button type="button" class="btn btn-ghost" data-action="modal-close">Cancelar</button>
-        <button type="submit" class="btn btn-primary">${icon('check-circle')}<span data-aporte-remate>${inicial > 0 ? `Aportar ${_esc(f(inicial))}` : 'Aportar'}</span></button>
+        <button type="submit" class="btn btn-primary">${icon('check-circle')}<span data-aporte-remate>${_esc(remate)}</span></button>
       </div>
     </form>`;
 }
 
 /**
- * AHO.1f: la libreta del aporte al fondo (oculta: en el teléfono la arma
- * `ui/preguntas.js`).
- * @param {ReturnType<typeof _estadoFondoPapel>} e
+ * AHO.4e: la tarjeta del aporte al fondo (oculta: en el teléfono la arma
+ * `ui/preguntas.js`). La fecha y la nota van en la tarjeta completa
+ * (`data-papel-resumen`), después de cambiarlas.
  * @returns {string}
  */
-function _htmlPapelAporteFondo(e) {
-  const corte = (c) => `<div class="papel__corte papel__corte--${c}" aria-hidden="true"></div>`;
-  const m = (n) => (montosOcultos('fondo') ? SALDO_MASCARA_CUENTA : f(n));
-  const colchon = mesesDeColchon(e.total, e.fijos);
-  const sub = colchon === null
-    ? `Tienes ${m(e.total)}`
-    : e.total > 0
-      ? `Hoy te cubre ${cifraCobertura(colchon)} de ${e.metaMeses}`
-      : `Tu meta es cubrir ${e.metaMeses} ${e.metaMeses === 1 ? 'mes' : 'meses'}`;
-  const lugar = lugarGuardado(e.fondo?.guardadoEn, S.cuentas);
-  const noSale = htmlFilaPapel({
-    icono: 'i-cuentas',
-    rotulo: 'No sale de tus cuentas',
-    valor: 'El dinero sigue donde está',
-    sub: lugar ? `Solo queda apartado para el fondo, en ${lugar}.` : 'Solo queda apartado para el fondo.',
-  });
+function _htmlVivaAporteFondo() {
   return `
-      <div class="papel libreta libreta--fondo aporte-papel" data-papel-hoja hidden>
-        <div class="libreta__lomo" aria-hidden="true"></div>
-        <div class="papel__hoja">
-        ${htmlFacturaSello('Fondo')}
-        ${corte('puntos')}
-        <div class="papel__quien">
-          <span class="papel__teja-caja" aria-hidden="true" data-papel-tira-teja><span class="fondo-papel__teja"><svg class="icon" aria-hidden="true"><use href="#i-ahorro"/></svg></span></span>
-          <div class="papel__quien-txt">
-            <p class="papel__l papel__l--n papel__l--quieto"><span class="papel__v">Fondo de emergencia</span></p>
-            <p class="papel__l papel__l--s papel__l--quieto"><span class="papel__v">${_esc(sub)}</span></p>
+      <div class="tviva tviva--fondo" data-papel-hoja hidden>
+        <div class="papel__hoja tviva__tarjeta" id="aporte-fondo-viva">
+          <div class="tviva__cab-txt">
+            <div class="aporte-fondo-viva__k">
+              <p class="tviva__eyebrow" data-papel-tira-k>Apartas</p>
+              <span class="tviva__pill tviva__pill--cuentas"><svg class="icon" aria-hidden="true"><use href="#i-cuentas"/></svg>Sigue en tus cuentas</span>
+            </div>
+            <button type="button" class="papel__l tviva__cifra" id="aporte-fondo-papel-monto" data-preguntas-ir="monto" data-papel-de="monto" data-papel-falta="cuánto apartas" data-papel-cifra></button>
           </div>
-        </div>
-        ${corte('guiones')}
-        <button type="button" class="papel__l papel__cifra" id="aporte-fondo-papel-monto" data-preguntas-ir="monto" data-papel-de="monto" data-papel-falta="cuánto apartas" data-papel-cifra></button>
-        <div class="aporte-papel__dif" id="aporte-fondo-papel-dif" hidden></div>
-        ${corte('guiones')}${e.compromiso ? `
-        <div class="papel__fila papel__fila--quieta fondo-papel__ren" id="aporte-fondo-papel-compromiso"></div>` : ''}
-        <div class="papel__fila papel__fila--quieta fondo-papel__ren">${noSale}</div>
-        <button type="button" class="papel__l papel__fila" id="aporte-fondo-papel-fecha" data-preguntas-ir="fecha" data-papel-de="fecha" data-papel-falta="la fecha" data-papel-resumen></button>
-        <div class="papel__extra" data-papel-extra></div>
+          <div class="fondo-viva__bloques" id="aporte-fondo-viva-bloques"></div>
+          <div class="tviva__consecs fondo-viva__lineas" id="aporte-fondo-viva-lineas"></div>
+          <button type="button" class="papel__l papel__fila" id="aporte-fondo-papel-fecha" data-preguntas-ir="fecha" data-papel-de="fecha" data-papel-resumen></button>
+          <button type="button" class="papel__l papel__fila" id="aporte-fondo-papel-nota" data-preguntas-ir="nota" data-papel-de="nota" data-papel-resumen></button>
         </div>
       </div>`;
 }
@@ -1364,9 +1371,12 @@ function _htmlPapelAporteFondo(e) {
  *                                        pregunta y la caja de sugerencia se
  *                                        hacen en esa frecuencia, no en mensual
  *                                        asumido. Por defecto 'Mensual'.
+ * @param {{ papel?: boolean }} [opciones] AHO.4e (ADR 216 D8): en el
+ *   teléfono, con la tarjeta viva (`_formCompromisoPapel`).
  * @returns {string}
  */
-export function renderFormCompromisoMensual(compromisoMensual, sugerencia = null, frecuencia = 'Mensual') {
+export function renderFormCompromisoMensual(compromisoMensual, sugerencia = null, frecuencia = 'Mensual', { papel = false } = {}) {
+  if (papel) return _formCompromisoPapel(compromisoMensual, sugerencia, frecuencia);
   // AH.2: sin ingresos registrados, la sugerencia pide el promedio mensual
   // para afinarse. El valor no se guarda: solo recalcula la caja en vivo.
   const inputIngresoHtml = sugerencia?.base === 'sin-ingreso'
@@ -1397,6 +1407,131 @@ export function renderFormCompromisoMensual(compromisoMensual, sugerencia = null
       <div class="modal__footer modal__footer--principal">
         <button type="button" class="btn btn-ghost" data-action="modal-close">Cancelar</button>
         <button type="submit" class="btn btn-primary">Guardar compromiso</button>
+      </div>
+    </form>`;
+}
+
+/** "Esta quincena": el período que corre, para decir lo que llevas. */
+const _ESTE_PERIODO = { Diario: 'Hoy', Semanal: 'Esta semana', Quincenal: 'Esta quincena', Mensual: 'Este mes' };
+/** "quincena" y "quincenas": en cuántos aportes llegas. */
+const _PERIODOS = { Diario: ['día', 'días'], Semanal: ['semana', 'semanas'], Quincenal: ['quincena', 'quincenas'], Mensual: ['mes', 'meses'] };
+
+/**
+ * Las fichas de "Tu compromiso" (AHO.4e, ADR 216 D8): "Sugerido", en tu
+ * frecuencia de cobro, y "Sin compromiso" si hay uno que quitar.
+ *
+ * @param {{ monto: number }|null} sugerencia la mensual de AH.2.
+ * @param {string} frecuencia
+ * @param {number} actual el compromiso de hoy.
+ * @returns {{ t: string, v: number, cero?: boolean }[]}
+ */
+export function atajosCompromiso(sugerencia, frecuencia, actual) {
+  const sugerido = sugerencia?.monto > 0 ? montoPorPeriodo(sugerencia.monto, frecuencia) : 0;
+  return [
+    ...(sugerido > 0 ? [{ t: 'Sugerido', v: sugerido }] : []),
+    ...(Number(actual) > 0 ? [{ t: 'Sin compromiso', v: 0, cero: true }] : []),
+  ];
+}
+
+/** "mediados de abril" o "finales de abril de 2028". */
+function _haciaFecha(iso, hoyISO) {
+  const [y, mm, d] = iso.split('-').map(Number);
+  const mes = formateadorFecha('es-CO', { month: 'long' }).format(new Date(y, mm - 1, 1));
+  return `${d <= 15 ? 'mediados' : 'finales'} de ${mes}${String(y) === hoyISO.slice(0, 4) ? '' : ` de ${y}`}`;
+}
+
+/**
+ * Tu compromiso con la tarjeta viva (AHO.4e, ADR 216 D8): "Cada quincena
+ * apartas" con la cifra y lo que llevas en el período; con cifra, el
+ * camino a la meta del fondo ("Llegas a tus 3 meses hacia mediados de
+ * abril · en 11 quincenas"); sin ella, que Finko no te recuerda apartar.
+ * Lee el estado (S).
+ *
+ * @param {number} monto
+ * @param {string} frecuencia
+ * @param {string} [hoyISO]
+ * @returns {{ k: string, cifra: string, camino: string }}
+ */
+export function vivaCompromiso(monto, frecuencia, hoyISO = hoy()) {
+  const e = _estadoFondoPapel(hoyISO);
+  const m = (x) => (montosOcultos('fondo') ? SALDO_MASCARA_CUENTA : f(x));
+  const n = Math.max(0, Number(monto) || 0);
+  const cada = etiquetaCadaPeriodo(frecuencia);
+  const aportes = Array.isArray(S.ahorro?.aportes) ? S.ahorro.aportes : [];
+  const este = _ESTE_PERIODO[frecuencia] ?? _ESTE_PERIODO.Mensual;
+  const cifra = htmlCifraViva(n, { caret: 'monto', sub: `${este} llevas ${m(aportadoEnPeriodo(aportes, hoyISO, frecuencia))}` });
+  const uno = e.metaMeses === 1;
+  const de = `${e.metaMeses} ${uno ? 'mes' : 'meses'}`;
+  const tus = uno ? 'tu mes' : `tus ${de}`;
+  let camino;
+  if (!(n > 0)) {
+    camino = htmlLineaViva({ texto: 'Sin compromiso: Finko no te recuerda apartar.', icono: 'i-info' });
+  } else if (!(e.fijos > 0)) {
+    camino = htmlLineaViva({ texto: 'Cuando anotes tus gastos fijos, Finko calcula cuándo llegas a tu meta.', icono: 'i-info' });
+  } else if (!(e.faltante > 0)) {
+    camino = htmlLineaViva({ texto: `Ya tienes ${tus}: con tu compromiso ${uno ? 'lo' : 'los'} mantienes.`, icono: 'i-check-circle', tono: 'claro' });
+  } else {
+    const veces = Math.ceil(e.faltante / n);
+    const llega = new Date(`${hoyISO}T12:00:00Z`);
+    llega.setUTCDate(llega.getUTCDate() + Math.round(veces * diasPorPeriodo(frecuencia)));
+    const hacia = _haciaFecha(llega.toISOString().slice(0, 10), hoyISO);
+    const [unPeriodo, periodos] = _PERIODOS[frecuencia] ?? _PERIODOS.Mensual;
+    camino = htmlCaminoViva({
+      n: veces,
+      hasta: de,
+      plan: `Llegas a ${tus} hacia ${hacia}`,
+      resto: ` · en ${veces} ${veces === 1 ? unPeriodo : periodos}`,
+      etiqueta: `${veces} ${veces === 1 ? 'aporte' : 'aportes'} de ${f(n)}: llegas a ${tus} hacia ${hacia}`,
+    });
+  }
+  return { k: `${cada.charAt(0).toUpperCase()}${cada.slice(1)} apartas`, cifra, camino };
+}
+
+/**
+ * Tu compromiso en el teléfono (AHO.4e, ADR 216 D8): una pregunta, cuánto
+ * apartas cada quincena (tu frecuencia de cobro), con las fichas
+ * "Sugerido" y "Sin compromiso" y el teclado de Finko; arriba, la tarjeta
+ * con el camino a tu meta. Viene con el compromiso de hoy (vacío si no
+ * hay) y un toque guarda: "Guardar compromiso" o, en $0, "Quitar
+ * compromiso". Sin ingresos, "Afinar con tu ingreso" pregunta cuánto
+ * recibes para afinar el sugerido (no se guarda).
+ *
+ * @param {number} compromisoMensual
+ * @param {Object|null} sugerencia
+ * @param {string} frecuencia
+ * @returns {string}
+ */
+function _formCompromisoPapel(compromisoMensual, sugerencia, frecuencia) {
+  const actual = Math.max(0, Number(compromisoMensual) || 0);
+  const afinar = sugerencia?.base === 'sin-ingreso';
+  return `
+    <form id="form-compromiso" novalidate data-preguntas="Tu compromiso" data-papel data-papel-viva="fondo" data-papel-vacio="Tu compromiso">
+      <div class="tviva tviva--fondo" data-papel-hoja hidden>
+        <div class="papel__hoja tviva__tarjeta" id="compromiso-viva">
+          <div class="tviva__cab-txt">
+            <p class="tviva__eyebrow" id="compromiso-viva-k" data-papel-tira-k></p>
+            <button type="button" class="papel__l tviva__cifra" id="compromiso-viva-cifra" data-preguntas-ir="monto" data-papel-de="monto" data-papel-cifra></button>
+          </div>
+          <div class="tviva__consecs fondo-viva__lineas" id="compromiso-viva-camino"></div>
+        </div>
+      </div>
+      <div class="form-group compromiso-monto" data-pregunta="¿Cuánto quieres apartar ${_esc(etiquetaCadaPeriodo(frecuencia))}?" data-pregunta-id="monto" data-resumen=""
+           data-atajos="${_esc(JSON.stringify(atajosCompromiso(sugerencia, frecuencia, actual)))}"
+           data-ayuda="Finko te lo recuerda; el aporte lo anotas tú." data-falta="Escribe cuánto quieres apartar. Por ejemplo: 100.000"
+           data-seguir-guarda="Guardar compromiso"${actual > 0 ? '' : ' data-seguir-apagado'}>
+        <label for="compromiso-monto" class="label">Compromiso</label>
+        <input id="compromiso-monto" name="compromisoMensual" class="input" type="text" value="${actual > 0 ? miles(actual) : ''}"
+               placeholder="0" inputmode="numeric" data-miles autocomplete="off"${actual > 0 ? '' : ' required aria-required="true"'} />${afinar ? `
+        <button type="button" class="compromiso-afinar" data-preguntas-ir="ingreso">Afinar con tu ingreso</button>` : ''}
+      </div>${afinar ? `
+      <div class="form-group compromiso-ingreso" data-opcional="Tu ingreso" data-pregunta-id="ingreso"
+           data-titulo-opcional="¿Cuánto recibes al mes, aproximadamente?" data-ayuda="Solo afina el sugerido. No se guarda.">
+        <label for="sugerencia-ingreso" class="label">Tu ingreso al mes</label>
+        <input id="sugerencia-ingreso" class="input" type="text" placeholder="0" inputmode="numeric" data-miles autocomplete="off" />
+      </div>` : ''}
+      <div class="modal__footer modal__footer--principal">
+        <button type="button" class="btn btn-ghost" data-action="modal-close">Cancelar</button>
+        <button type="submit" class="btn btn-primary">${icon('check-circle')}<span data-compromiso-remate>Guardar compromiso</span></button>
       </div>
     </form>`;
 }
