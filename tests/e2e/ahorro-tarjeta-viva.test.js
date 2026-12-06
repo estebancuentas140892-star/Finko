@@ -51,6 +51,14 @@ const LOGRADA = {
   planAportes: [], aportes: [{ id: 'b1', fecha: enDias(-6), monto: 400_000, cuentaId: 'c1' }], fechaCreacion: '2026-01-01T00:00:00.000Z',
 };
 
+/** AHO.4g: una reserva a medio camino (un aporte atrás) y una lista para usar. */
+const RESERVA = (extra = {}) => ({
+  id: 'r1', nombre: 'SOAT', icono: 'c-carro', montoObjetivo: 520_000, montoActual: 100_000,
+  fechaCreacion: enDias(-91), fechaObjetivo: enDias(89), frecuenciaAporte: 'Mensual',
+  recurrente: true, periodoMeses: 12, completado: false, aportes: [], guardadoEn: { cuentaId: 'c2', bolsillo: 'SOAT' }, ...extra,
+});
+const RESERVA_LISTA = (extra = {}) => RESERVA({ id: 'r2', nombre: 'Impuestos', icono: 'c-recibo', montoActual: 520_000, completado: true, fechaObjetivo: enDias(20), ...extra });
+
 /** axe sobre la hoja abierta: solo lo serio y lo crítico. */
 async function violaciones(page) {
   await page.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' });
@@ -96,7 +104,7 @@ function cortados() {
     + '.meta-ficha__aporte-m b, .meta-ficha__aporte-m small, .meta-ficha__plan-l, .meta-ficha__q, .meta-ficha__botones .btn, .meta-ficha__pie .btn, '
     + '.fondo-meses__b, .fondo-meses__por, .fondo-viva__quitar-b, .fondo-viva__quitar-s, '
     + '.fondo-aporta__fecha-t, .fondo-aporta__nota, .tviva__pill--cuentas, .compromiso-afinar, '
-    + '.reserva-teja .teja-op__t, .reserva-teja__s';
+    + '.reserva-teja .teja-op__t, .reserva-teja__s, .tviva-barra__ley > span';
   const rango = document.createRange();
   return [...raiz.querySelectorAll(sel)].filter(e => e.getClientRects().length).filter(e => {
     const r = e.getBoundingClientRect();
@@ -228,6 +236,37 @@ test.describe('AHO.4 (ADR 216 D14): a 320 px con la letra al 130 % nada se corta
     await form.locator('[data-calf-mover="1"]').click();
     await form.locator('[data-calf-dia]:not([disabled])').last().click();
     await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+    expect(await page.evaluate(cortados)).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  });
+
+  test('aportar a una reserva y "Ya la usé", con un nombre largo y cifras de diez dígitos (AHO.4g)', async ({ page }) => {
+    const nombre = 'Mantenimiento anual de la motocicleta';
+    const grande = { nombre, montoObjetivo: 2_400_000_000, guardadoEn: null };
+    await sembrar(page, estadoBase({
+      cuentas: CUENTAS, ingresos: INGRESOS,
+      apartados: [RESERVA({ ...grande, montoActual: 900_000_000 }), RESERVA_LISTA({ ...grande, montoActual: 2_400_000_000 })],
+    }));
+    await page.addInitScript(() => {
+      document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '20.8px'; });
+    });
+    await page.goto('/#apartados');
+    await page.waitForSelector('#sec-apartados.active', { timeout: 10_000 });
+    await page.locator('.reserva-fila[data-id="r1"] .bolsa-circulo').click();
+    const form = page.locator('#form-aporte-apartado');
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'monto');
+    for (let i = 0; i < 12; i++) await form.locator('[data-pregunta-on] [data-tecla="borrar"]').click();
+    for (const t of ['1', '2', '0', '0', '000', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
+    expect(await page.evaluate(cortados)).toEqual([]);
+    await form.locator('[data-pregunta-on] .atajo-monto', { hasText: 'Lo que falta' }).click();
+    await expect(form.locator('.tviva__pill')).toHaveText('Reunida');
+    expect(await page.evaluate(cortados)).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+
+    await page.reload();
+    await page.waitForSelector('#sec-apartados.active', { timeout: 10_000 });
+    await page.locator('.reserva-fila[data-id="r2"] .bolsa-circulo--hecho').click();
+    await expect(page.locator('.tviva-usar .tviva__big')).toHaveText('−$2.400.000.000');
     expect(await page.evaluate(cortados)).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   });
@@ -419,6 +458,38 @@ for (const tema of ['dark', 'light']) {
       await form.locator('.reserva-viva__frec').click();
       await expect(form).toHaveAttribute('data-pregunta-actual', 'frecuencia');
       await revisar('cada cuánto');
+      expect(malos).toEqual([]);
+    });
+
+    test('aportar a una reserva y "Ya la usé" (AHO.4g)', async ({ page }) => {
+      await sembrar(page, estadoBase({ cuentas: CUENTAS, ingresos: INGRESOS, apartados: [RESERVA(), RESERVA_LISTA()] }));
+      await page.addInitScript((t) => { localStorage.setItem('fk_theme', t); }, tema);
+      await page.goto('/#apartados');
+      await page.waitForSelector('#sec-apartados.active', { timeout: 10_000 });
+      await page.locator('.reserva-fila[data-id="r1"] .bolsa-circulo').click();
+      const form = page.locator('#form-aporte-apartado');
+      const malos = [];
+      const revisar = async (pantalla) => {
+        await page.waitForTimeout(250);
+        for (const v of await violaciones(page)) malos.push(`${pantalla} axe ${v}`);
+        for (const z of await page.evaluate(zonasChicas)) malos.push(`${pantalla} toque ${z}`);
+      };
+      await expect(form).toHaveAttribute('data-pregunta-actual', 'monto');
+      await revisar('con lo que te toca');
+      for (let i = 0; i < 9; i++) await form.locator('[data-pregunta-on] [data-tecla="borrar"]').click();
+      await form.locator('[data-preguntas-seguir]').click();
+      await revisar('sin cifra, con el error');
+      await form.locator('[data-pregunta-on] .atajo-monto', { hasText: 'Lo que falta' }).click();
+      await revisar('reunida, no alcanza');
+      await form.locator('[data-preguntas-seguir]').click();
+      await form.locator('[data-pregunta-on] .cuenta-sel__row', { hasText: 'Bancolombia' }).click();
+      await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+      await revisar('la tarjeta completa');
+      await form.locator('button[type="submit"]').click();
+      await expect(page.locator('#modal-aporte-apartado[data-open]')).toHaveCount(0);
+      await page.locator('.reserva-fila[data-id="r2"] .bolsa-circulo--hecho').click();
+      await expect(page.locator('.tviva-usar')).toBeVisible();
+      await revisar('ya la usé');
       expect(malos).toEqual([]);
     });
 

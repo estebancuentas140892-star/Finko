@@ -22,7 +22,7 @@ import { iconoCategoria } from '../../infra/icons.js';
 import { SALDO_MASCARA_CUENTA } from '../../infra/render.js';
 import { estadoDeBolsa, diasHastaFecha } from '../../infra/bolsas.js';
 import { fechasAportePlan } from '../../infra/vencimientos.js';
-import { htmlCifraViva, htmlCaminoViva, htmlLineaViva, htmlFichaViva } from '../../ui/tarjeta-viva.js';
+import { htmlCifraViva, htmlCaminoViva, htmlLineaViva, htmlFichaViva, htmlBarraViva, htmlConsecuenciaViva } from '../../ui/tarjeta-viva.js';
 import {
   estaListoParaReiniciar,
   calcularProgreso,
@@ -31,6 +31,7 @@ import {
   etiquetaPeriodoMeses,
   PERIODO_RECURRENCIA_DEFAULT,
   ICONO_APARTADO_DEFAULT,
+  reiniciarCiclo,
 } from './logic.js';
 import { montosOcultos } from '../../infra/privacidad.js';
 import { lugarGuardado } from '../../infra/guardado-en.js';
@@ -340,5 +341,146 @@ export function vivaNuevaReserva(d, hoyISO = hoy()) {
     cuando,
     chips,
     aviso,
+  };
+}
+
+// ── AHO.4g (ADR 216 D11): aportar a una reserva y "Ya la usé" ─────
+
+/**
+ * "SOAT · para el 15 de marzo": la reserva como la nombra la tarjeta del
+ * aporte (AHO.4g). Sin fecha, o si ya pasó, solo el nombre.
+ *
+ * @param {import('../../core/state.js').Apartado} apartado
+ * @param {string} [hoyISO=hoy()]
+ * @returns {string} Texto plano.
+ */
+export function tituloAporteReserva(apartado, hoyISO = hoy()) {
+  const nombre = String(apartado?.nombre ?? '').trim() || 'Reserva';
+  const fecha = apartado?.fechaObjetivo;
+  const dias = fecha ? diasHastaFecha(fecha, hoyISO) : null;
+  return dias !== null && dias >= 0 ? `${nombre} · para el ${fechaCortaReserva(fecha, hoyISO)}` : nombre;
+}
+
+/**
+ * La tarjeta viva del aporte a una reserva (AHO.4g, ADR 216 D11): el patrón
+ * del aporte a una meta con la barra de la reserva. Lleno lo que llevas,
+ * rayado lo que suma el aporte y la rayita de hoy donde deberías ir según tu
+ * plan; arriba la cifra y debajo una sola línea: "Te pones al día", "Sigues
+ * un aporte atrás" o "Con esto la reúnes completa". Atrás se cuenta en
+ * aportes enteros, como la fila y la hoja (`ritmoReserva`). Con el ojo
+ * cerrado no dice los pesos que ya existen; la cifra que escribes sí (D13).
+ *
+ * @param {import('../../core/state.js').Apartado} apartado
+ * @param {number} monto
+ * @param {string} [hoyISO=hoy()]
+ * @returns {{ barra: string, cifra: string, consec: string, reune: boolean }}
+ */
+export function vivaAporteReserva(apartado, monto, hoyISO = hoy()) {
+  const m = (n) => (montosOcultos('apartados') ? SALDO_MASCARA_CUENTA : f(n));
+  const nombre = String(apartado?.nombre ?? '').trim() || 'Reserva';
+  const objetivo = Math.max(0, Number(apartado?.montoObjetivo) || 0);
+  const antes = Math.max(0, Number(apartado?.montoActual) || 0);
+  const n = Math.max(0, Number(monto) || 0);
+  const despues = antes + n;
+  const pct = (v) => (objetivo > 0 ? Math.min(100, (v / objetivo) * 100) : 0);
+  // Redondeado como la lista, sin decir 100 % antes de tiempo.
+  const r = (x) => (x >= 100 ? 100 : Math.min(99, Math.round(x)));
+  const reune = n > 0 && objetivo > 0 && despues >= objetivo;
+
+  // Dónde deberías ir hoy: los aportes del plan que ya pasaron.
+  const plan = planDeReferencia(apartado, hoyISO);
+  const esperado = plan ? Math.min(objetivo, plan.aportesEsperados * plan.cuotaPrevista) : 0;
+  const atras = (v) => (plan ? Math.max(0, plan.aportesEsperados - Math.min(plan.totalAportes, Math.floor(v / plan.cuotaPrevista))) : 0);
+  const cuantos = (k) => (k === 1 ? 'un aporte' : `${k} aportes`);
+  const hoyPct = plan && esperado > 0 && esperado < objetivo ? pct(esperado) : null;
+
+  const etiqueta = `${nombre}: llevas el ${r(pct(antes))} %`
+    + (n > 0 ? ` y con este aporte llegas al ${r(pct(despues))} %` : '')
+    + (hoyPct !== null ? `; hoy deberías ir en el ${r(hoyPct)} %` : '');
+  const barra = htmlBarraViva({
+    antes: pct(antes), suma: pct(despues) - pct(antes), hoy: hoyPct,
+    izq: `Llevas ${m(antes)}`, der: `de ${m(objetivo)}`, etiqueta,
+  });
+
+  const faltan = m(Math.max(0, objetivo - despues));
+  let consec;
+  if (reune) {
+    consec = htmlConsecuenciaViva({ pill: 'Reunida', tono: 'logro', texto: 'Con esto la reúnes completa' });
+  } else if (n > 0 && !plan) {
+    consec = htmlConsecuenciaViva({ pill: `${r(pct(antes))} % → ${r(pct(despues))} %`, texto: `Después te faltan ${faltan}` });
+  } else if (n > 0 && atras(despues) === 0) {
+    consec = htmlConsecuenciaViva({ pill: 'Al día', tono: 'bien', texto: `${atras(antes) > 0 ? 'Te pones al día' : 'Sigues al día'} · después te faltan ${faltan}` });
+  } else if (n > 0) {
+    const k = atras(despues);
+    consec = htmlConsecuenciaViva({ pill: k === 1 ? 'Un aporte atrás' : `${k} aportes atrás`, texto: `Sigues ${cuantos(k)} atrás · te faltan ${faltan}` });
+  } else {
+    const k = atras(antes);
+    consec = `<p class="papel__falta"><span class="papel__falta-ico" aria-hidden="true"></span><span>Falta cuánto aportas${k > 0 ? ` · vas ${cuantos(k)} atrás` : ''}</span></p>`;
+  }
+  return { barra, cifra: htmlCifraViva(n, { caret: 'monto' }), consec, reune };
+}
+
+/**
+ * El aviso del aporte a una reserva (AHO.4g): cuánto aportaste y cómo
+ * queda. La que no se repite se cierra al reunirla (AP.5): el aviso lo dice.
+ *
+ * @param {import('../../core/state.js').Apartado} apartado
+ * @param {number} aporte
+ * @param {number} montoActual Lo que la reserva tiene después del aporte.
+ * @returns {{ titulo: string, detalle: string }}
+ */
+export function avisoAporteReserva(apartado, aporte, montoActual) {
+  const m = (n) => (montosOcultos('apartados') ? SALDO_MASCARA_CUENTA : f(n));
+  const nombre = String(apartado?.nombre ?? '').trim() || 'Reserva';
+  const objetivo = Math.max(0, Number(apartado?.montoObjetivo) || 0);
+  const titulo = `Aportaste ${f(aporte)} a ${nombre}`;
+  if (objetivo > 0 && montoActual >= objetivo) {
+    return { titulo, detalle: apartado?.recurrente === true ? 'La reuniste completa' : 'La reuniste completa: se cierra porque no se repite' };
+  }
+  return { titulo, detalle: `Llevas ${m(montoActual)} de ${m(objetivo)}` };
+}
+
+/**
+ * "Ya la usé" (AHO.4g, ADR 216 D11): la única salida de una reserva, en
+ * tinta y coral. Lo que sale ("−$520.000"), la barra vacía y punteada, qué
+ * pasa después (empieza otra vez para la próxima fecha, o se cierra si no se
+ * repite) y que queda como gasto en Otros sin tocar tus cuentas. También el
+ * aviso. Con el ojo cerrado no dice los pesos: ya existen (D13).
+ *
+ * @param {import('../../core/state.js').Apartado} apartado
+ * @param {string} [hoyISO=hoy()]
+ * @returns {{ titulo: string, cifra: string, barra: string, lineas: string, aviso: { titulo: string, detalle: string } }}
+ */
+export function vivaUsarReserva(apartado, hoyISO = hoy()) {
+  const m = (n) => (montosOcultos('apartados') ? SALDO_MASCARA_CUENTA : f(n));
+  const nombre = String(apartado?.nombre ?? '').trim() || 'Reserva';
+  const objetivo = Math.max(0, Number(apartado?.montoObjetivo) || 0);
+  const tenia = Math.max(0, Number(apartado?.montoActual) || 0);
+  const sigue = apartado?.recurrente === true ? reiniciarCiclo(apartado, hoyISO) : null;
+  // Lo reunido de más se queda para el ciclo que empieza (`reiniciarCiclo`).
+  const queda = sigue ? Math.max(0, Number(sigue.montoActual) || 0) : 0;
+  const sale = Math.max(0, tenia - queda);
+
+  const texto = `−${m(sale)}`;
+  const cifra = `<span class="papel__monto tviva__big tviva__big--salida" style="--tv-largo:${texto.length}">${_esc(texto)}</span>`;
+  const barra = htmlBarraViva({
+    antes: objetivo > 0 ? Math.min(100, (queda / objetivo) * 100) : 0,
+    salida: true,
+    izq: `Tenías ${m(tenia)}`,
+    der: `Queda en ${m(queda)}`,
+    etiqueta: `${nombre}: tenías ${m(tenia)} y queda en ${m(queda)}`,
+  });
+  const periodo = etiquetaPeriodoMeses(Number(apartado?.periodoMeses) > 0 ? Number(apartado.periodoMeses) : PERIODO_RECURRENCIA_DEFAULT);
+  const despues = sigue?.fechaObjetivo
+    ? htmlLineaViva({ negrita: 'Empieza otra vez', texto: ` para el ${fechaCortaReserva(sigue.fechaObjetivo, hoyISO)}: se repite ${periodo}.`, icono: 'i-recurring', tono: 'claro' })
+    : htmlLineaViva({ negrita: 'Se cierra', texto: ': no se repite.', icono: 'i-check-circle', tono: 'claro' });
+  const lineas = despues + htmlLineaViva({ texto: 'Queda como gasto en Otros y no toca tus cuentas.', icono: 'c-otros' });
+
+  return {
+    titulo: `${nombre} · la reuniste completa`,
+    cifra,
+    barra,
+    lineas,
+    aviso: { titulo: `Usaste ${m(sale)} de ${nombre}`, detalle: sigue ? 'Quedó como gasto en Otros · vuelve a empezar' : 'Quedó como gasto en Otros' },
   };
 }

@@ -5839,3 +5839,30 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
 #form-apartado .reserva-teja:is(:focus-visible, :has(:focus-visible)) { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }
 #form-apartado .reserva-tejas:has(.reserva-teja--mas[hidden]) .reserva-teja--otro { grid-column: 1 / -1; }
 #form-apartado .reserva-teja--frec { justify-content: center; min-height: 52px; text-align: center; }
+
+/* AHO.4g (ADR 216 D11): aportar a una reserva y "Ya la usé". El aporte es
+   el de la meta, con la barra y la rayita de hoy; usarla es una hoja corta
+   en tinta y coral, con la barra vacía y punteada. */
+#form-aporte-apartado.form-papel .reserva-aporta > :is(.label, .input) { display: none; }
+#form-aporte-apartado.form-papel .reserva-aporta[data-pregunta-on] { display: flex; flex-direction: column; gap: 12px; }
+#form-aporte-apartado.form-papel .reserva-aporta[data-pregunta-on]:has(.kp-oculto) > .input { display: block; }
+/* La teja que no se toca: la reserva que ya existe (un emoji de antes, o su ícono). */
+span.tviva__teja { font-size: 1.5rem; line-height: 1; cursor: default; }
+
+.tviva-usar {
+  --tv-c: var(--fk-viva-salida);
+  --tv-relleno: var(--fk-viva-relleno-salida);
+  --hero-c: var(--tv-c);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.tviva-usar .tviva { margin-top: 0; }
+/* Los bordes de la zona del papel: la cifra de diez dígitos cabe a 320 px (D14). */
+.modal__body:has(> .tviva-usar) { padding: 12px 16px calc(16px + env(safe-area-inset-bottom, 0px)); }
+/* Sin teja junto al título, como las hojas de la tarjeta viva: la tarjeta ya la lleva. */
+.modal:has(> .modal__body > .tviva-usar) .modal__teja { display: none; }
+.tviva-usar .tviva__teja { background: color-mix(in srgb, var(--fk-viva-relleno-salida) 16%, transparent); }
+.tviva .tviva__big--salida { color: var(--fk-viva-salida-cifra); }
+.tviva-usar .tviva-barra--salida .tviva-barra__pista { background: color-mix(in srgb, var(--fk-viva-relleno-salida) 6%, transparent); }
+.tviva-usar .modal__footer { margin-top: 0; }

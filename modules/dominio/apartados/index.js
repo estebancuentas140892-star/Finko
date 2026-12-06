@@ -8,12 +8,12 @@
  * - Coordinar logic.js + view.js sin hacer cálculos ni generar HTML aquí.
  */
 
-import { validarGuardadoEn } from '../../infra/guardado-en.js';
+import { validarGuardadoEn, cuentaDeGuardado } from '../../infra/guardado-en.js';
 import { S, EventBus } from '../../core/state.js';
 import { guardar, editar, eliminar, filasDeAporte, genId } from '../../infra/crud.js';
 import { registrarAccion } from '../../ui/actions.js';
 import { abrirModal, cerrarModal } from '../../ui/modales.js';
-import { renderSmart, updSaldo } from '../../infra/render.js';
+import { renderSmart, updSaldo, SALDO_MASCARA_CUENTA } from '../../infra/render.js';
 import { announce } from '../../infra/a11y.js';
 import { mostrarErroresForm } from '../../infra/form-errors.js';
 import { confirmar } from '../../ui/confirm.js';
@@ -23,6 +23,9 @@ import { f, fechaLegible, hoy, esc as _esc } from '../../infra/utils.js';
 import { mostrarToast } from '../../ui/toast.js';
 import { iconoCategoria } from '../../infra/icons.js';
 import { montarCalendario } from '../../ui/calendario-finko.js';
+import { saleViva } from '../../ui/tarjeta-viva.js';
+import { htmlFilaPapel } from '../../ui/papel.js';
+import { montosOcultos } from '../../infra/privacidad.js';
 import {
   validarApartado, normalizarApartado, validarAbonoApartado,
   calcularProgreso, calcularAporteSugerido, reiniciarCiclo,
@@ -30,10 +33,13 @@ import {
 } from './logic.js';
 import {
   renderListaApartados, renderFormApartado, renderFormAporteApartado,
-  renderNudgeApartadosProximos, desdeMiles, SUGERENCIA_INICIAL, reservasEnTelefono,
+  renderNudgeApartadosProximos, desdeMiles, SUGERENCIA_INICIAL, reservasEnTelefono, renderUsarReserva,
 } from './view.js';
 import { renderBannerProposito } from '../../ui/proposito.js';
-import { htmlDetalleApartado, vivaNuevaReserva, fechaCortaReserva } from './detalle.js';
+import {
+  htmlDetalleApartado, vivaNuevaReserva, fechaCortaReserva,
+  vivaAporteReserva, avisoAporteReserva, vivaUsarReserva,
+} from './detalle.js';
 
 // ── HANDLERS: CREAR / ELIMINAR ───────────────────────────────────
 
@@ -173,6 +179,12 @@ async function _reiniciarApartado(el) {
   const apartado = S.apartados.find(a => a.id === id);
   if (!apartado) return;
 
+  // AHO.4g (ADR 216 D11): en el teléfono, la hoja corta en tinta y coral.
+  if (reservasEnTelefono()) {
+    _abrirUsarReserva(apartado);
+    return;
+  }
+
   const reiniciado = reiniciarCiclo(apartado, hoy());
   const liberado   = (apartado.montoActual ?? 0) - (reiniciado.montoActual ?? 0);
 
@@ -187,20 +199,84 @@ async function _reiniciarApartado(el) {
   });
   if (!ok) return;
 
-  // V5 (HF.1c, ADR 145 D4): lo que se usó queda como gasto. `sinEfectoSaldo`:
-  // el dinero ya había salido de las cuentas con cada aporte.
-  const gasto = gastoDeReservaUsada(apartado, liberado, hoy());
-  if (gasto) guardar('gastos', { id: genId(), ...gasto });
+  _usarReserva(apartado);
 
-  editar('apartados', id, {
+  renderListaApartados();
+  announce(`Reserva "${apartado.nombre}" reiniciada para el próximo ciclo.`);
+}
+
+/**
+ * Marca la reserva como usada y arranca su ciclo siguiente. Devuelve lo
+ * necesario para deshacerlo (AHO.4g).
+ *
+ * V5 (HF.1c, ADR 145 D4): lo que se usó queda como gasto. `sinEfectoSaldo`:
+ * el dinero ya había salido de las cuentas con cada aporte.
+ *
+ * @param {import('../../core/state.js').Apartado} apartado
+ * @returns {{ antes: object, gastoId: string|null }}
+ */
+function _usarReserva(apartado) {
+  const reiniciado = reiniciarCiclo(apartado, hoy());
+  const liberado   = (apartado.montoActual ?? 0) - (reiniciado.montoActual ?? 0);
+  const gasto = gastoDeReservaUsada(apartado, liberado, hoy());
+  const gastoId = gasto ? genId() : null;
+  if (gasto) guardar('gastos', { id: gastoId, ...gasto });
+
+  const antes = {
+    montoActual:     apartado.montoActual,
+    completado:      apartado.completado,
+    fechaObjetivo:   apartado.fechaObjetivo,
+    fechaInicioPlan: apartado.fechaInicioPlan,
+  };
+  editar('apartados', apartado.id, {
     montoActual:     reiniciado.montoActual,
     completado:      reiniciado.completado,
     fechaObjetivo:   reiniciado.fechaObjetivo,
     fechaInicioPlan: reiniciado.fechaInicioPlan,
   });
+  return { antes, gastoId };
+}
 
+/**
+ * "Deshacer" del aviso de "Ya la usé" (AHO.4g): el gasto se va y la reserva
+ * vuelve a como estaba.
+ * @param {string} id
+ * @param {{ antes: object, gastoId: string|null }} hecho
+ */
+function _deshacerUsoReserva(id, hecho) {
+  if (hecho.gastoId) eliminar('gastos', hecho.gastoId);
+  if (S.apartados.some(a => a.id === id)) editar('apartados', id, hecho.antes);
   renderListaApartados();
-  announce(`Reserva "${apartado.nombre}" reiniciada para el próximo ciclo.`);
+  announce('La reserva vuelve a como estaba.');
+}
+
+/**
+ * "Ya la usé" en el teléfono (AHO.4g, ADR 216 D11): la hoja corta con la
+ * tarjeta de la salida, en tinta y coral. "Sí, ya la usé" la marca como
+ * usada y el aviso trae "Deshacer"; "Cancelar" no cambia nada.
+ * @param {import('../../core/state.js').Apartado} apartado
+ */
+function _abrirUsarReserva(apartado) {
+  const overlay = document.getElementById('modal-aporte-apartado');
+  const body = overlay?.querySelector('.modal__body');
+  if (!overlay || !body) return;
+  const titulo = overlay.querySelector('.modal__title');
+  if (titulo) titulo.textContent = 'Usar la reserva';
+  body.innerHTML = renderUsarReserva(apartado);
+  body.querySelector('[data-usar-si]')?.addEventListener('click', () => {
+    const actual = S.apartados.find(a => a.id === apartado.id);
+    if (!actual) return;
+    const { aviso } = vivaUsarReserva(actual);
+    const hecho = _usarReserva(actual);
+    cerrarModal(overlay);
+    renderListaApartados();
+    mostrarToast({
+      ...aviso,
+      tono: 'ok',
+      accion: { texto: 'Deshacer', alTocar: () => _deshacerUsoReserva(actual.id, hecho) },
+    });
+  }, { once: true });
+  abrirModal(overlay);
 }
 
 /**
@@ -317,8 +393,11 @@ function _abrirAporte(el) {
   const overlay = document.getElementById('modal-aporte-apartado');
   if (!overlay) return;
 
+  // AHO.4g (ADR 216 D11): en el teléfono la hoja dice la operación y la
+  // tarjeta, la reserva; el escritorio la nombra en el título.
+  const papel = reservasEnTelefono();
   const titulo = overlay.querySelector('.modal__title');
-  if (titulo) titulo.textContent = `Aportar a ${apartado.nombre}`;
+  if (titulo) titulo.textContent = papel ? 'Aportar a una reserva' : `Aportar a ${apartado.nombre}`;
 
   // AP.5a: mismo cálculo que el hint en vivo del formulario de creación
   // (`_actualizarSugerenciaLive`), aplicado aquí al apartado ya guardado para
@@ -327,27 +406,116 @@ function _abrirAporte(el) {
 
   const body = overlay.querySelector('.modal__body');
   if (body) {
-    body.innerHTML = renderFormAporteApartado(apartado, sugerencia);
-    body.querySelector('#form-aporte-apartado')?.addEventListener('submit', (e) => {
+    body.innerHTML = renderFormAporteApartado(apartado, sugerencia, { papel });
+    const form = body.querySelector('#form-aporte-apartado');
+    form?.addEventListener('submit', (e) => {
       e.preventDefault();
       _guardarAporte();
     });
-    // ADR 133 D4: el botón dice el monto que se va a aportar.
-    const monto  = body.querySelector('#aporte-apartado-monto');
-    const enviar = body.querySelector('#aporte-apartado-enviar span');
-    monto?.addEventListener('input', () => {
-      const n = Number(desdeMiles(monto.value)) || 0;
-      if (enviar) enviar.textContent = n > 0 ? `Aportar ${f(n)}` : 'Aportar a la reserva';
-    });
-    monto?.focus();
+    if (form && papel) {
+      const pintar = () => _pintarVivaAporteReserva(form, apartado);
+      form.addEventListener('input', pintar);
+      form.addEventListener('change', pintar);
+      // Si la cuenta no alcanza, el botón lleva a elegir otra (ADR 216 D5).
+      form.addEventListener('preguntas:seguir', (e) => {
+        if (e.detail?.id !== 'monto' || _alcanzaAporteReserva(form)) return;
+        e.preventDefault();
+        form.querySelector('#aporte-reserva-sale [data-preguntas-ir]')?.click();
+      });
+      pintar();
+    } else {
+      // ADR 133 D4: el botón dice el monto que se va a aportar.
+      const monto  = body.querySelector('#aporte-apartado-monto');
+      const enviar = body.querySelector('#aporte-apartado-enviar span');
+      monto?.addEventListener('input', () => {
+        const n = Number(desdeMiles(monto.value)) || 0;
+        if (enviar) enviar.textContent = n > 0 ? `Aportar ${f(n)}` : 'Aportar a la reserva';
+      });
+      monto?.focus();
+    }
   }
 
   abrirModal(overlay);
 }
 
+/**
+ * ¿La cuenta elegida alcanza para el aporte escrito? Sin cuenta o sin
+ * cifra, sí: lo que falta lo dice el motor (AHO.4g).
+ * @param {HTMLFormElement} form
+ * @returns {boolean}
+ */
+function _alcanzaAporteReserva(form) {
+  const monto = desdeMiles(form.querySelector('[name="monto"]')?.value ?? '') ?? 0;
+  const cuentaId = form.querySelector('[name="cuentaId"]:checked')?.value ?? '';
+  const cuenta = (S.cuentas ?? []).find(c => c.id === cuentaId);
+  return !cuenta || !(monto > 0) || (Number(cuenta.saldo) || 0) >= monto;
+}
+
+/**
+ * AHO.4g (ADR 216 D11): pinta la tarjeta viva del aporte a una reserva (la
+ * cifra, la barra con la rayita de hoy y la consecuencia), "Sale de" en la
+ * bandeja con lo que le queda, y el botón: "Aportar $86.700", apagado sin
+ * cifra, o "Elegir otra cuenta" si la cuenta no alcanza. El patrón del
+ * aporte a una meta (`metas/index.js`). Sin tarjeta no hace nada.
+ * @param {HTMLFormElement} form
+ * @param {import('../../core/state.js').Apartado} apartado
+ */
+function _pintarVivaAporteReserva(form, apartado) {
+  if (!form.querySelector('[data-papel-hoja]')) return;
+  const poner = (sel, html, nombre) => {
+    const el = form.querySelector(sel);
+    if (!el) return;
+    if (el.innerHTML !== html) el.innerHTML = html;
+    if (nombre) el.setAttribute('aria-label', nombre);
+  };
+  const monto = desdeMiles(form.querySelector('[name="monto"]')?.value ?? '') ?? 0;
+  const viva = vivaAporteReserva(apartado, monto);
+  poner('#aporte-reserva-papel-monto', viva.cifra, monto > 0 ? `Aportas ${f(monto)}. Cambiar` : 'Aportas: sin responder');
+  poner('#aporte-reserva-barra', viva.barra);
+  poner('#aporte-reserva-consec', viva.consec);
+  form.toggleAttribute('data-viva-logro', viva.reune);
+  const cuentaId = form.querySelector('[name="cuentaId"]:checked')?.value ?? '';
+  const cuenta = (S.cuentas ?? []).find(c => c.id === cuentaId);
+  if (cuenta) {
+    const guardada = cuentaDeGuardado(apartado.guardadoEn, S.cuentas)?.id === cuenta.id;
+    const sale = saleViva({ cuenta, monto, nota: guardada ? 'es donde la guardas' : '', oculto: montosOcultos('apartados'), mascara: SALDO_MASCARA_CUENTA });
+    poner('#aporte-reserva-sale', sale.html);
+    poner('#aporte-reserva-papel-cuenta', htmlFilaPapel({ icono: 'i-cuentas', rotulo: 'Sale de', valor: cuenta.nombre, sub: sale.sub, alerta: !sale.alcanza, chev: true }),
+      `Sale de ${cuenta.nombre}. ${sale.sub}. Cambiar`);
+    form.querySelector('#aporte-reserva-papel-cuenta')?.classList.toggle('papel__fila--alerta', !sale.alcanza);
+  }
+  const alcanza = _alcanzaAporteReserva(form);
+  const bloque = form.querySelector('[data-pregunta-id="monto"]');
+  if (bloque) {
+    bloque.dataset.seguirGuarda = !(monto > 0) ? 'Aportar' : alcanza ? `Aportar ${f(monto)}` : 'Elegir otra cuenta';
+    bloque.toggleAttribute('data-seguir-apagado', !(monto > 0));
+    if (monto > 0 && !alcanza) bloque.dataset.seguirIcono = 'i-cuentas';
+    else delete bloque.dataset.seguirIcono;
+  }
+  const remate = form.querySelector('[data-aporte-remate]');
+  if (remate) remate.textContent = monto > 0 ? `Aportar ${f(monto)}` : 'Aportar';
+}
+
+/**
+ * AHO.4g: "Deshacer" del aviso del aporte: la reserva vuelve a como estaba
+ * (lo reunido y sus filas de aporte) y cada cuenta recupera lo que puso.
+ * @param {string} id
+ * @param {object} antes
+ * @param {{ cuentaId: string, monto: number }[]} splits
+ */
+function _deshacerAporteReserva(id, antes, splits) {
+  if (!S.apartados.some(a => a.id === id)) return;
+  editar('apartados', id, antes);
+  for (const s of splits) _ajustarSaldoCuenta(s.cuentaId, s.monto);
+  renderListaApartados();
+  updSaldo();
+  announce('Aporte deshecho.');
+}
+
 async function _guardarAporte() {
   const form = document.getElementById('form-aporte-apartado');
   if (!form) return;
+  const viva = form.matches('[data-papel-viva]');
 
   const datos   = Object.fromEntries(new FormData(form));
   // T9 (A6/R16): el campo llega como "220.000".
@@ -393,6 +561,11 @@ async function _guardarAporte() {
     }
   }
 
+  const antes = {
+    montoActual: apartado.montoActual ?? 0,
+    completado:  Boolean(apartado.completado),
+    aportes:     Array.isArray(apartado.aportes) ? [...apartado.aportes] : [],
+  };
   const nuevoMonto = (apartado.montoActual ?? 0) + aporte;
   const { completado } = calcularProgreso({ ...apartado, montoActual: nuevoMonto });
 
@@ -410,6 +583,15 @@ async function _guardarAporte() {
 
   renderListaApartados();
   updSaldo();
+  // AHO.4g (ADR 216 D11): en el teléfono, el aviso con "Deshacer".
+  if (viva) {
+    mostrarToast({
+      ...avisoAporteReserva(apartado, aporte, nuevoMonto),
+      tono: 'ok',
+      accion: { texto: 'Deshacer', alTocar: () => _deshacerAporteReserva(apartado.id, antes, splits) },
+    });
+    return;
+  }
   announce(completado
     ? `¡Reserva "${apartado.nombre}" completada! 🎉`
     : `Aporte de ${f(aporte)} registrado en "${apartado.nombre}".`

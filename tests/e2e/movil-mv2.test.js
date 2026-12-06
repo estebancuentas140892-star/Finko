@@ -1324,16 +1324,16 @@ test.describe('MV2.30 - Ahorro en el teléfono (ADR 133)', () => {
     await page.keyboard.press('Escape');
     await expect(page.locator('.reserva-fila[data-id="r1"] .reserva-fila__dato')).toContainText('cada año');
 
-    // El círculo abre "Aportar": la pregunta en frase y el botón con el monto.
+    // El círculo abre "Aportar": la tarjeta viva de la reserva (AHO.4g, ADR
+    // 216 D11; el detalle, en ahorro-reserva-aportar.test.js).
     await page.locator('.reserva-fila[data-id="r1"] .bolsa-circulo').click();
     const aporte = page.locator('#modal-aporte-apartado');
-    await expect(aporte.locator('.modal__title')).toHaveText('Aportar a SOAT de la moto');
-    // ADR 142 D4 (FORM.2c): primero el monto, con su pregunta; luego "Revisar".
-    await expect(aporte.locator('.pmonto__q')).toHaveText('¿Cuánto vas a aportar?');
-    await aporte.locator('#aporte-apartado-monto').fill('90.000');
-    await aporte.locator('[data-etapa-seguir]').click();
-    await expect(aporte.locator('#aporte-apartado-enviar')).toHaveText('Aportar $90.000');
-    await aporte.locator('#aporte-apartado-enviar').click();
+    await expect(aporte.locator('.modal__title')).toHaveText('Aportar a una reserva');
+    await expect(aporte.locator('.tviva__titulo')).toHaveText(/^SOAT de la moto · para el /);
+    for (let i = 0; i < 9; i++) await aporte.locator('[data-pregunta-on] [data-tecla="borrar"]').click();
+    for (const t of ['9', '0', '000']) await aporte.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
+    await expect(aporte.locator('[data-preguntas-seguir]')).toHaveText('Aportar $90.000');
+    await aporte.locator('[data-preguntas-seguir]').click();
     await expect(page.locator('.reserva-fila[data-id="r1"] .reserva-fila__dato')).toContainText('$480.000 de $520.000');
   });
 

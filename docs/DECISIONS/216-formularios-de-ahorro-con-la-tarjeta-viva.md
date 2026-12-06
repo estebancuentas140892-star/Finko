@@ -1,6 +1,6 @@
 # ADR 216 - Los formularios de Ahorro con la tarjeta viva
 
-**Estado:** Aceptada el 2026-12-05. En aplicación por rebanadas: AHO.4a (aportar a una meta), AHO.4b (nueva meta y editar), AHO.4c (la ficha y cambiar solo la fecha), AHO.4d (activar y ajustar el fondo) y AHO.4e (aportar al fondo y tu compromiso) el 2026-12-05; AHO.4f (reserva nueva) el 2026-12-06.
+**Estado:** Aceptada el 2026-12-05. En aplicación por rebanadas: AHO.4a (aportar a una meta), AHO.4b (nueva meta y editar), AHO.4c (la ficha y cambiar solo la fecha), AHO.4d (activar y ajustar el fondo) y AHO.4e (aportar al fondo y tu compromiso) el 2026-12-05; AHO.4f (reserva nueva) y AHO.4g (aportar y usar una reserva) el 2026-12-06.
 **Fecha:** 2026-12-05
 **Autores:** el pedido de Esteban ("apliquemos todos los cambios sugeridos en este enlace"), con el lienzo de Claude Design "Finko · Formularios de Ahorro" (`https://claude.ai/artifact/VF3Y9e9MS8AzhTRAPsizCJ`, fuera del repo; diagnóstico, lenguaje, Metas, Fondo, Reservas, Inversión, campos y estados, oscuro, pruebas de ancho y letra, antes y después); Claude Opus 5.5 (implementación).
 **Relación:** **Revisa**, solo bajo 1024px, el [ADR 212](212-ahorro-del-lienzo.md) D5 (la libreta de una meta), D7 (nueva meta en papel), D8 (aportar a una meta en papel) y D9 (aportar al fondo en papel): el papel deja Ahorro y en su lugar va la tarjeta viva. **Revisa** el [ADR 062](062-toast-de-consecuencia-en-abono-y-aporte.md) para los aportes de Ahorro: el aviso dice la cifra y cómo quedó, y trae "Deshacer". **Extiende** el motor de preguntas y papel de los [ADR 208](208-papel-y-teclado.md) y [209](209-un-papel-para-cada-operacion.md) con una piel nueva. **Aplica** el [ADR 023](023-lenguaje-de-iconografia-propio.md) a las plantillas de reserva. Respeta el [ADR 009](009-consolidado-de-ahorro.md) (aportar al fondo no descuenta saldo) y la identidad del [ADR 127](127-identidad-bosque-y-sol.md). Escritorio no cambia.
@@ -175,3 +175,14 @@ A 320 px con la letra al 130 %, nada se sale ni se parte: lo que no cabe baja de
 - **La frecuencia es una pregunta que no se pregunta**: viene marcada con tu cobro y solo se abre tocando "Cada mes"; sus opciones dicen "Cada mes", "Cada quincena", "Cada semana" y "Cada día".
 - **El camino usa el cálculo de siempre** (`calcularAporteSugerido`, días del período desde hoy), no las fechas de fin de mes del prototipo; el primer aporte del aviso es el primero de ese plan.
 - **Hoy o una fecha pasada** lo dice en ámbar en la tarjeta: "Elige un día después de hoy: así caben tus aportes."
+
+**AHO.4g (aportar y usar una reserva):**
+
+- **"Te toca" es lo de este período**: lo que falta repartido en los períodos que quedan hasta la fecha (`calcularAporteSugerido`), el mismo número del botón de la fila. Viene puesto y un toque aporta; "Lo que falta" la completa.
+- **La rayita, "al día" y "atrás" salen del plan de siempre** (`planDeReferencia`): la rayita marca lo que llevarías con los aportes del plan que ya pasaron y "atrás" se cuenta en aportes enteros, como la fila ("Vas un aporte atrás"). Si ya ibas al día, la línea dice "Sigues al día". Sin fecha no hay plan: la línea dice el avance en porcentaje, como en una meta.
+- **La reserva reunida pasa la tarjeta a logro**, como la meta, pero sin la celebración con Tino: el lienzo no la dibuja para reservas. El aviso dice "La reuniste completa".
+- **"Ya la usé" sigue solo en las reservas que se repiten.** La que no se repite se cierra sola al reunirla (AP.5, sin cambio), y el aviso del aporte lo dice: "La reuniste completa: se cierra porque no se repite". La hoja sabe decir "Se cierra: no se repite" si una reserva así llega a "Lista".
+- **"Ya la usé" trae "Deshacer"** en el aviso, como los aportes (D9): el gasto en Otros se borra y la reserva vuelve a su cifra y su fecha. Antes era una confirmación de 40 palabras; el escritorio la conserva.
+- **Lo reunido de más se queda** para el ciclo que empieza (`reiniciarCiclo`): la barra lo muestra y la leyenda dice "Queda en $X".
+- **Con 873 px de alto la tarjeta del aporte se recoge en su tira** desde el comienzo: la barra suma 64 px y, compacta, sobran 33 px sobre el teclado (D3). Se abre con la flecha; en pantallas más altas se ve entera.
+- **La hoja de "Ya la usé" usa los bordes de la zona del papel** (16 px) y no lleva teja junto al título, como las hojas de la tarjeta viva: así "−$2.400.000.000" cabe a 320 px con la letra al 130 %.

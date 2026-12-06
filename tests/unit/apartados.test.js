@@ -27,10 +27,13 @@ import {
 } from '../../modules/dominio/apartados/logic.js';
 import {
   renderFormAporteApartado, renderFormApartado, renderListaApartados,
-  renderNudgeApartadosProximos, miles, desdeMiles, SUGERENCIA_INICIAL,
+  renderNudgeApartadosProximos, miles, desdeMiles, SUGERENCIA_INICIAL, renderUsarReserva,
 } from '../../modules/dominio/apartados/view.js';
 import { S } from '../../modules/core/state.js';
-import { htmlDetalleApartado, cuandoReserva, ritmoReserva, vivaNuevaReserva, cadaFrecuencia, fechaCortaReserva } from '../../modules/dominio/apartados/detalle.js';
+import {
+  htmlDetalleApartado, cuandoReserva, ritmoReserva, vivaNuevaReserva, cadaFrecuencia, fechaCortaReserva,
+  tituloAporteReserva, vivaAporteReserva, avisoAporteReserva, vivaUsarReserva,
+} from '../../modules/dominio/apartados/detalle.js';
 import { fechaLegible } from '../../modules/infra/utils.js';
 
 // ── FIXTURES ─────────────────────────────────────────────────────
@@ -2061,5 +2064,178 @@ describe('renderFormApartado({ papel }) - la reserva nueva con la tarjeta viva (
     const d = armar(renderFormApartado(apartadoBase(), 'Mensual', { papel: true }));
     expect(d.querySelector('[data-papel-viva]')).toBeNull();
     expect(d.querySelector('#apartado-nombre').value).toBe('SOAT');
+  });
+});
+
+// ── AHO.4g (ADR 216 D11): aportar a una reserva y "Ya la usé" ──────
+
+describe('vivaAporteReserva() (AHO.4g, ADR 216 D11)', () => {
+  const HOY = '2026-12-05';
+  // Seis aportes de $86.667 en 180 días; a 91 días van tres: deberías llevar
+  // $260.001 (la rayita en el 50 %).
+  const SOAT = (extra = {}) => ({
+    id: 'r1', nombre: 'SOAT', montoObjetivo: 520_000, montoActual: 200_000, frecuenciaAporte: 'Mensual',
+    fechaCreacion: '2026-09-05', fechaObjetivo: '2027-03-04', ...extra,
+  });
+  const armar = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
+  afterEach(() => { S.config = {}; });
+
+  it('un aporte atrás, el que te pone al día lo dice; la barra lleva la rayita de hoy', () => {
+    const v = vivaAporteReserva(SOAT(), 86_700, HOY);
+    const c = armar(v.consec);
+    expect(c.querySelector('.tviva__pill').textContent).toBe('Al día');
+    expect(c.querySelector('.tviva__pill').classList.contains('tviva__pill--bien')).toBe(true);
+    expect(c.querySelector('.tviva__consec-t').textContent).toBe('Te pones al día · después te faltan $233.300');
+    const b = armar(v.barra);
+    expect(b.querySelector('.tviva-barra__pista').getAttribute('aria-label')).toBe('SOAT: llevas el 38 % y con este aporte llegas al 55 %; hoy deberías ir en el 50 %');
+    expect(b.querySelector('.tviva-barra__hoy').getAttribute('style')).toBe('left:50%');
+    expect([...b.querySelectorAll('.tviva-barra__ley span')].map(e => e.textContent)).toEqual(['Llevas $200.000', 'de $520.000']);
+    expect(v.reune).toBe(false);
+  });
+
+  it('sin cifra dice que vas atrás; un aporte corto sigue atrás, en ámbar', () => {
+    expect(armar(vivaAporteReserva(SOAT(), 0, HOY).consec).textContent).toBe('Falta cuánto aportas · vas un aporte atrás');
+    const c = armar(vivaAporteReserva(SOAT(), 20_000, HOY).consec);
+    expect(c.querySelector('.tviva__pill').textContent).toBe('Un aporte atrás');
+    expect(c.querySelector('.tviva__pill').className).toBe('tviva__pill tviva__pill--avance');
+    expect(c.querySelector('.tviva__consec-t').textContent).toBe('Sigues un aporte atrás · te faltan $300.000');
+    const dos = SOAT({ montoActual: 100_000 });
+    expect(armar(vivaAporteReserva(dos, 0, HOY).consec).textContent).toBe('Falta cuánto aportas · vas 2 aportes atrás');
+    expect(armar(vivaAporteReserva(dos, 10_000, HOY).consec).querySelector('.tviva__pill').textContent).toBe('2 aportes atrás');
+  });
+
+  it('al día, sigue al día; lo que falta la reúne completa', () => {
+    const c = armar(vivaAporteReserva(SOAT({ montoActual: 300_000 }), 50_000, HOY).consec);
+    expect(c.querySelector('.tviva__consec-t').textContent).toBe('Sigues al día · después te faltan $170.000');
+    expect(armar(vivaAporteReserva(SOAT({ montoActual: 300_000 }), 0, HOY).consec).textContent).toBe('Falta cuánto aportas');
+    const v = vivaAporteReserva(SOAT(), 320_000, HOY);
+    expect(v.reune).toBe(true);
+    expect(armar(v.consec).querySelector('.tviva__pill').textContent).toBe('Reunida');
+    expect(armar(v.consec).querySelector('.tviva__consec-t').textContent).toBe('Con esto la reúnes completa');
+  });
+
+  it('sin fecha no hay plan: el avance en porcentaje y sin rayita', () => {
+    const v = vivaAporteReserva(SOAT({ fechaObjetivo: null }), 86_700, HOY);
+    expect(armar(v.consec).querySelector('.tviva__pill').textContent).toBe('38 % → 55 %');
+    expect(armar(v.consec).querySelector('.tviva__consec-t').textContent).toBe('Después te faltan $233.300');
+    expect(armar(v.barra).querySelector('.tviva-barra__hoy')).toBeNull();
+  });
+
+  it('con el ojo cerrado no dice los pesos que ya existen; la cifra que escribes sí', () => {
+    S.config = { ocultarSaldo: true };
+    const v = vivaAporteReserva(SOAT(), 86_700, HOY);
+    expect(armar(v.consec).querySelector('.tviva__consec-t').textContent).toBe('Te pones al día · después te faltan ••••');
+    expect(armar(v.barra).querySelector('.tviva-barra__ley').textContent).toBe('Llevas ••••de ••••');
+    expect(armar(v.cifra).querySelector('.tviva__big').textContent).toBe('$86.700');
+  });
+
+  it('tituloAporteReserva(): el nombre con la fecha; sin fecha o vencida, el nombre', () => {
+    expect(tituloAporteReserva(SOAT(), HOY)).toBe('SOAT · para el 4 de marzo');
+    expect(tituloAporteReserva(SOAT({ fechaObjetivo: null }), HOY)).toBe('SOAT');
+    expect(tituloAporteReserva(SOAT({ fechaObjetivo: '2026-11-30' }), HOY)).toBe('SOAT');
+  });
+
+  it('avisoAporteReserva(): cuánto llevas; reunida, y la que no se repite se cierra', () => {
+    expect(avisoAporteReserva(SOAT(), 86_700, 286_700)).toEqual({ titulo: 'Aportaste $86.700 a SOAT', detalle: 'Llevas $286.700 de $520.000' });
+    expect(avisoAporteReserva(SOAT({ recurrente: true }), 320_000, 520_000).detalle).toBe('La reuniste completa');
+    expect(avisoAporteReserva(SOAT(), 320_000, 520_000).detalle).toBe('La reuniste completa: se cierra porque no se repite');
+    S.config = { ocultarSaldo: true };
+    expect(avisoAporteReserva(SOAT(), 86_700, 286_700)).toEqual({ titulo: 'Aportaste $86.700 a SOAT', detalle: 'Llevas •••• de ••••' });
+  });
+});
+
+describe('vivaUsarReserva() (AHO.4g, ADR 216 D11)', () => {
+  const HOY = '2026-12-05';
+  const LISTA = (extra = {}) => ({
+    id: 'r1', nombre: 'SOAT', montoObjetivo: 520_000, montoActual: 520_000, recurrente: true, periodoMeses: 12,
+    fechaObjetivo: '2027-03-15', frecuenciaAporte: 'Mensual', completado: true, ...extra,
+  });
+  const armar = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
+  afterEach(() => { S.config = {}; });
+
+  it('lo que sale, la barra vacía y punteada, y que empieza otra vez', () => {
+    const v = vivaUsarReserva(LISTA(), HOY);
+    expect(v.titulo).toBe('SOAT · la reuniste completa');
+    expect(armar(v.cifra).textContent).toBe('−$520.000');
+    const b = armar(v.barra);
+    expect(b.querySelector('.tviva-barra').classList.contains('tviva-barra--salida')).toBe(true);
+    expect(b.querySelector('.tviva-barra__a').getAttribute('style')).toBe('width:0%');
+    expect([...b.querySelectorAll('.tviva-barra__ley span')].map(e => e.textContent)).toEqual(['Tenías $520.000', 'Queda en $0']);
+    const l = [...armar(v.lineas).querySelectorAll('.tviva__linea')].map(e => e.textContent);
+    expect(l).toEqual(['Empieza otra vez para el 15 de marzo de 2028: se repite cada año.', 'Queda como gasto en Otros y no toca tus cuentas.']);
+    expect(v.aviso).toEqual({ titulo: 'Usaste $520.000 de SOAT', detalle: 'Quedó como gasto en Otros · vuelve a empezar' });
+  });
+
+  it('lo reunido de más se queda para el ciclo que empieza', () => {
+    const v = vivaUsarReserva(LISTA({ montoActual: 540_000 }), HOY);
+    expect(armar(v.cifra).textContent).toBe('−$520.000');
+    expect(armar(v.barra).querySelector('.tviva-barra__ley').textContent).toBe('Tenías $540.000Queda en $20.000');
+  });
+
+  it('cada mes, la fecha que sigue sin año; la que no se repite se cierra', () => {
+    const mes = vivaUsarReserva(LISTA({ periodoMeses: 1, fechaObjetivo: '2026-12-10' }), HOY);
+    expect(armar(mes.lineas).querySelector('.tviva__linea').textContent).toBe('Empieza otra vez para el 10 de enero: se repite cada mes.');
+    const una = vivaUsarReserva(LISTA({ recurrente: false }), HOY);
+    expect(armar(una.lineas).querySelector('.tviva__linea').textContent).toBe('Se cierra: no se repite.');
+    expect(una.aviso.detalle).toBe('Quedó como gasto en Otros');
+  });
+
+  it('con el ojo cerrado no dice los pesos', () => {
+    S.config = { ocultarSaldo: true };
+    const v = vivaUsarReserva(LISTA(), HOY);
+    expect(armar(v.cifra).textContent).toBe('−••••');
+    expect(v.aviso.titulo).toBe('Usaste •••• de SOAT');
+  });
+});
+
+describe('renderFormAporteApartado({ papel }) y renderUsarReserva() (AHO.4g)', () => {
+  const armar = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
+  beforeEach(() => {
+    S.cuentas = [
+      { id: 'c1', nombre: 'Bancolombia', saldo: 3_000_000, activa: true },
+      { id: 'c2', nombre: 'Nequi', saldo: 342_500, activa: true },
+    ];
+  });
+  afterEach(() => { S.cuentas = []; });
+
+  it('la tarjeta viva de reservas: "Te toca" puesto, "Lo que falta" y "Sale de" donde la guardas', () => {
+    const ap = apartadoBase({ montoActual: 100_000, guardadoEn: { cuentaId: 'c2' } });
+    const d = armar(renderFormAporteApartado(ap, { aportePorPeriodo: 86_700 }, { papel: true }));
+    const form = d.querySelector('#form-aporte-apartado');
+    expect(form.dataset.papelViva).toBe('reservas');
+    expect(form.dataset.preguntas).toBe('Aportar a una reserva');
+    expect(d.querySelector('.tviva__eyebrow').textContent).toBe('Aportas');
+    expect(d.querySelector('.tviva__titulo').textContent).toBe('SOAT');
+    const bloque = d.querySelector('[data-pregunta-id="monto"]');
+    expect(bloque.dataset.pregunta).toBe('¿Cuánto aportas?');
+    expect(JSON.parse(bloque.dataset.atajos)).toEqual([{ t: 'Te toca', v: 86_700 }, { t: 'Lo que falta', v: 260_000 }]);
+    expect(bloque.dataset.seguirGuarda).toBe('Aportar $86.700');
+    expect(d.querySelector('#aporte-apartado-monto').value).toBe('86.700');
+    expect(d.querySelector('input[name="cuentaId"]:checked').value).toBe('c2');
+    expect(d.querySelector('[data-aporte-remate]').textContent).toBe('Aportar $86.700');
+  });
+
+  it('sin plan, solo "Lo que falta" y el botón apagado', () => {
+    const d = armar(renderFormAporteApartado(apartadoBase({ montoActual: 100_000 }), null, { papel: true }));
+    const bloque = d.querySelector('[data-pregunta-id="monto"]');
+    expect(JSON.parse(bloque.dataset.atajos)).toEqual([{ t: 'Lo que falta', v: 260_000 }]);
+    expect(bloque.hasAttribute('data-seguir-apagado')).toBe(true);
+    expect(d.querySelector('#aporte-apartado-monto').value).toBe('');
+  });
+
+  it('en el escritorio sigue el formulario de siempre', () => {
+    const d = armar(renderFormAporteApartado(apartadoBase(), null));
+    expect(d.querySelector('[data-papel-viva]')).toBeNull();
+    expect(d.querySelector('.monto-hero')).not.toBeNull();
+  });
+
+  it('"Ya la usé": la hoja corta, "Sale de la reserva", "Sí, ya la usé" y "Cancelar"', () => {
+    const d = armar(renderUsarReserva(apartadoBase({ montoActual: 360_000, recurrente: true, periodoMeses: 12, fechaObjetivo: '2099-03-15' })));
+    expect(d.querySelector('.tviva-usar').dataset.usarReserva).toBe('a1');
+    expect(d.querySelector('.tviva__eyebrow').textContent).toBe('Sale de la reserva');
+    expect(d.querySelector('.tviva__titulo').textContent).toBe('SOAT · la reuniste completa');
+    expect(d.querySelector('.tviva__big--salida').textContent).toBe('−$360.000');
+    expect(d.querySelector('[data-usar-si]').textContent.trim()).toBe('Sí, ya la usé');
+    expect(d.querySelector('[data-action="modal-close"]').textContent.trim()).toBe('Cancelar');
   });
 });

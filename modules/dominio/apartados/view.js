@@ -34,7 +34,7 @@ import {
 import { montosOcultos } from '../../infra/privacidad.js';
 import { htmlVacioCorto, htmlPuente } from '../../ui/orientacion.js';
 import { htmlCalendario } from '../../ui/calendario-finko.js';
-import { cadaFrecuencia } from './detalle.js';
+import { cadaFrecuencia, glifoApartado, tituloAporteReserva, vivaUsarReserva } from './detalle.js';
 
 /**
  * Tope de casillas que se dibujan para el plan (DIS.15). Un apartado a dos años
@@ -929,9 +929,12 @@ function _valorIconoEditable(apartado) {
  *   frecuencia, el monto ya calculado prellena el campo en vez de dejarlo en
  *   blanco (el usuario ya vio este número en el hint del propio apartado; no
  *   tiene sentido pedirle que lo vuelva a escribir). Sigue siendo editable.
+ * @param {{ papel?: boolean }} [opciones] AHO.4g (ADR 216 D11): en el
+ *   teléfono, el aporte con la tarjeta viva (`_formAporteReservaPapel`).
  * @returns {string}
  */
-export function renderFormAporteApartado(apartado, sugerencia = null) {
+export function renderFormAporteApartado(apartado, sugerencia = null, { papel = false } = {}) {
+  if (papel) return _formAporteReservaPapel(apartado, sugerencia);
   const { faltante } = calcularProgreso(apartado);
 
   // T10 (A12): una sola línea de contexto, legible, arriba del campo. Antes
@@ -987,4 +990,119 @@ export function renderFormAporteApartado(apartado, sugerencia = null) {
         <button type="submit" class="btn btn-primary" id="aporte-apartado-enviar"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>${montoSugerido ? `Aportar ${f(montoSugerido)}` : 'Aportar a la reserva'}</span></button>
       </div>
     </form>`;
+}
+
+/**
+ * Aportar a una reserva con la tarjeta viva (AHO.4g, ADR 216 D11): el
+ * patrón del aporte a una meta, con la barra de la reserva. Arriba la
+ * tarjeta verde: su teja, "Aportas", "SOAT · para el 15 de marzo", la
+ * cifra, la barra con lo que llevas y la rayita de hoy, y una línea de
+ * consecuencia (la pinta `apartados/index.js`). Abajo "¿Cuánto aportas?"
+ * con "Sale de" ya elegido (donde la guardas o la de más saldo, se toca
+ * para cambiarla), las fichas "Te toca" (lo de este período) y "Lo que
+ * falta" y el teclado de Finko. Viene con lo que te toca, y un toque
+ * guarda: el botón dice la cifra ("Aportar $86.700").
+ *
+ * @param {import('../../core/state.js').Apartado} apartado
+ * @param {{aportePorPeriodo:number}|null} sugerencia
+ * @returns {string}
+ */
+function _formAporteReservaPapel(apartado, sugerencia) {
+  const { faltante } = calcularProgreso(apartado);
+  const cuentasActivas = (S.cuentas ?? []).filter(c => c.activa !== false);
+  const cuota = sugerencia?.aportePorPeriodo > 0 ? Math.min(sugerencia.aportePorPeriodo, faltante) : 0;
+  const atajos = [
+    ...(cuota > 0 ? [{ t: 'Te toca', v: cuota }] : []),
+    ...(faltante > 0 && faltante !== cuota ? [{ t: 'Lo que falta', v: faltante }] : []),
+  ];
+  const cuentaHtml = renderSelectorCuenta(cuentasActivas, {
+    label: '¿De qué cuenta sale el aporte?',
+    selectedId: cuentaDeGuardado(apartado.guardadoEn, cuentasActivas)?.id ?? null,
+    plegable: false,
+  });
+  const remate = cuota > 0 ? `Aportar ${f(cuota)}` : 'Aportar';
+  return `
+    <form id="form-aporte-apartado" novalidate data-preguntas="Aportar a una reserva" data-papel data-papel-viva="reservas"
+          data-papel-vacio="${_esc(apartado.nombre ?? 'Reserva')}">
+      <input type="hidden" name="apartadoId" value="${_esc(apartado.id)}" />
+      ${_htmlVivaAporteReserva(apartado, Boolean(cuentaHtml))}
+      <div class="form-group reserva-aporta" data-pregunta="¿Cuánto aportas?" data-pregunta-id="monto" data-resumen=""
+           data-atajos="${_esc(JSON.stringify(atajos))}" data-falta="Escribe cuánto aportas. Por ejemplo: 100.000"
+           data-seguir-guarda="${_esc(remate)}"${cuota > 0 ? '' : ' data-seguir-apagado'}>
+        <label for="aporte-apartado-monto" class="label">Monto del aporte</label>
+        <input id="aporte-apartado-monto" name="monto" class="input" type="text" placeholder="0" value="${cuota > 0 ? miles(cuota) : ''}"
+               required aria-required="true" autocomplete="off" inputmode="numeric" data-miles />
+        ${cuentaHtml ? '<div class="tviva-sale-caja" id="aporte-reserva-sale"></div>' : ''}
+      </div>
+      ${cuentaHtml ? `<div data-pregunta="¿De qué cuenta sale?" data-pregunta-id="cuenta" data-resumen="" data-falta="Elige de qué cuenta sale el aporte.">
+      ${cuentaHtml}
+      </div>` : ''}
+      <div class="modal__footer modal__footer--principal">
+        <button type="button" class="btn btn-ghost" data-action="modal-close">Cancelar</button>
+        <button type="submit" class="btn btn-primary">${icon('check-circle')}<span data-aporte-remate>${_esc(remate)}</span></button>
+      </div>
+    </form>`;
+}
+
+/**
+ * AHO.4g: la tarjeta del aporte (oculta: en el teléfono la arma
+ * `ui/preguntas.js`). La teja de la reserva, "Aportas", su nombre con la
+ * fecha, la cifra, la barra y la consecuencia; "Sale de" va en la tarjeta
+ * completa (`data-papel-resumen`), después de cambiar la cuenta.
+ * @param {import('../../core/state.js').Apartado} apartado
+ * @param {boolean} conCuenta
+ * @returns {string}
+ */
+function _htmlVivaAporteReserva(apartado, conCuenta) {
+  return `
+      <div class="tviva tviva--reservas" data-papel-hoja hidden>
+        <div class="papel__hoja tviva__tarjeta" id="aporte-reserva-viva">
+          <div class="tviva__cab">
+            <span class="tviva__teja" data-papel-tira-teja aria-hidden="true">${glifoApartado(apartado)}</span>
+            <div class="tviva__cab-txt">
+              <p class="tviva__eyebrow" data-papel-tira-k>Aportas</p>
+              <p class="tviva__titulo tviva__titulo--chico">${_esc(tituloAporteReserva(apartado))}</p>
+              <button type="button" class="papel__l tviva__cifra" id="aporte-reserva-papel-monto" data-preguntas-ir="monto" data-papel-de="monto" data-papel-falta="cuánto aportas" data-papel-cifra></button>
+            </div>
+          </div>
+          <div id="aporte-reserva-barra"></div>
+          <div class="tviva__consecs" id="aporte-reserva-consec"></div>${conCuenta ? `
+          <button type="button" class="papel__l tviva__fila" id="aporte-reserva-papel-cuenta" data-preguntas-ir="cuenta" data-papel-de="cuenta" data-papel-falta="de qué cuenta sale" data-papel-resumen></button>` : ''}
+        </div>
+      </div>`;
+}
+
+/**
+ * "Ya la usé" en el teléfono (AHO.4g, ADR 216 D11): una hoja corta en tinta
+ * y coral, sin preguntas. La tarjeta dice lo que sale ("−$520.000"), la
+ * barra vacía y punteada, qué pasa después y que queda como gasto en Otros
+ * sin tocar tus cuentas; abajo "Sí, ya la usé" y "Cancelar". Lo guarda
+ * `apartados/index.js`.
+ *
+ * @param {import('../../core/state.js').Apartado} apartado
+ * @returns {string}
+ */
+export function renderUsarReserva(apartado) {
+  const v = vivaUsarReserva(apartado);
+  return `
+    <div class="tviva-usar" data-usar-reserva="${_esc(apartado.id)}">
+      <div class="tviva tviva--salida">
+        <div class="tviva__tarjeta" id="usar-reserva-viva">
+          <div class="tviva__cab">
+            <span class="tviva__teja" aria-hidden="true">${glifoApartado(apartado)}</span>
+            <div class="tviva__cab-txt">
+              <p class="tviva__eyebrow">Sale de la reserva</p>
+              <p class="tviva__titulo tviva__titulo--chico">${_esc(v.titulo)}</p>
+              ${v.cifra}
+            </div>
+          </div>
+          ${v.barra}
+          ${v.lineas}
+        </div>
+      </div>
+      <div class="modal__footer modal__footer--principal">
+        <button type="button" class="btn btn-ghost" data-action="modal-close">Cancelar</button>
+        <button type="button" class="btn btn-primary" data-usar-si>${icon('check')}<span>Sí, ya la usé</span></button>
+      </div>
+    </div>`;
 }
