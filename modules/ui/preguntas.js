@@ -150,6 +150,14 @@
  *   queda tal cual ("10,2"). `data-papel-en-tarjeta` en un opcional: con
  *   valor lo dice la tarjeta (sus fichas) y no va en las filas; sin valor,
  *   sigue en "Agrega si quieres".
+ * - GUA.1 (ADR 217 D2): un opcional puede tener sus propias preguntas, una
+ *   por pantalla ("¿Dónde lo guardas?": la cuenta, saldo o separado, el
+ *   espacio y el nombre). `data-sigue-a="guardadoLugar"` en un bloque lleva
+ *   ahí al seguir, si se ve (el dominio lo pone según lo respondido); los
+ *   pasos sin fila propia llevan `data-resumen=""`. `data-opcional-elige`:
+ *   el opcional se responde eligiendo (sin "Listo"). `data-saltar` también
+ *   vale en un opcional ("Omitir"), y lo deja vacío. `[data-papel-sub]` en
+ *   un opcional con valor son los renglones de debajo de su fila.
  * - Si el papel no cabe sobre el control (un control alto, una pantalla
  *   baja), se recoge en una tira: la teja (`[data-papel-tira-teja]`), la
  *   cifra (`[data-papel-cifra]`, con `.papel__monto`) o lo primero respondido
@@ -456,6 +464,13 @@ export function montarPreguntas(form, overlay, { reabierta }) {
    * resumen. Desde el resumen, solo las del mismo paso (GF.2).
    */
   const destinoDe = (bloque) => {
+    // GUA.1 (ADR 217 D2): un opcional que sigue en otra pregunta suya, si
+    // se ve ("¿Dónde lo guardas?": la cuenta, saldo o separado, el espacio y
+    // el nombre, una por pantalla). El dominio pone `data-sigue-a` según lo
+    // respondido; sin él, al resumen como siempre.
+    const sigueA = bloque.dataset.sigueA;
+    const sigue = sigueA ? todos().find(b => idDe(b) === sigueA && !b.hidden) : null;
+    if (sigue) return idDe(sigue);
     const lista = preguntas();
     const i = lista.indexOf(bloque);
     // DEU.2 (ADR 208): en el papel, a lo que falta (después de esta y, si no,
@@ -778,7 +793,11 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     const filas = con.map(({ b, valor }) => {
       const rotulo = b.dataset.resumen || b.dataset.opcional;
       const id = idDe(b);
-      return `<button type="button" class="papel__l papel__fila${id === actual ? ' papel__l--on' : ''}" data-preguntas-ir="${_esc(id)}" aria-label="${_esc(`${rotulo}: ${valor}. Cambiar`)}"><span class="papel__ico" aria-hidden="true">${ico(b, rotulo)}</span><span class="papel__barra" aria-hidden="true"></span><span class="papel__txt"><span class="papel__k-chico">${_esc(rotulo)}</span><span class="papel__v-fila">${_esc(valor)}</span></span><svg class="icon papel__chev" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>`;
+      // GUA.1 (ADR 217 D5): `[data-papel-sub]` son los renglones de debajo
+      // ("«Viaje a Cartagena»", cómo encontrarlo en la app).
+      const subs = [...b.querySelectorAll('[data-papel-sub]')].map(s => s.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean);
+      const htmlSubs = subs.map((s, i) => `<span class="papel__sub${i > 0 ? ' papel__sub--nota' : ''}">${_esc(s)}</span>`).join('');
+      return `<button type="button" class="papel__l papel__fila${id === actual ? ' papel__l--on' : ''}" data-preguntas-ir="${_esc(id)}" aria-label="${_esc(`${rotulo}: ${[valor, ...subs].map(x => x.replace(/\.$/, '')).join('. ')}. Cambiar`)}"><span class="papel__ico" aria-hidden="true">${ico(b, rotulo)}</span><span class="papel__barra" aria-hidden="true"></span><span class="papel__txt"><span class="papel__k-chico">${_esc(rotulo)}</span><span class="papel__v-fila">${_esc(valor)}</span>${htmlSubs}</span><svg class="icon papel__chev" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>`;
     });
     const mas = sin.map(({ b }) => {
       // GAS.20b: el dato para pagar del fijo dice el suyo ("Número de contrato").
@@ -928,7 +947,9 @@ export function montarPreguntas(form, overlay, { reabierta }) {
       t.textContent = bloque.dataset.pregunta || bloque.dataset.tituloOpcional || bloque.dataset.opcional || '';
       s.textContent = bloque.dataset.ayuda || '';
       s.hidden = !bloque.dataset.ayuda;
-      const saltable = !opcional && 'saltar' in bloque.dataset;
+      // GUA.1 (ADR 217 D2): un opcional también puede saltarse ("Omitir"
+      // el nombre de tu Bolsillo): queda sin respuesta y vuelve al resumen.
+      const saltable = 'saltar' in bloque.dataset;
       opc.hidden = !saltable;
       btnSaltar.hidden = !saltable;
       btnSaltar.textContent = saltable ? bloque.dataset.saltar : '';
@@ -947,7 +968,10 @@ export function montarPreguntas(form, overlay, { reabierta }) {
       // Elegir avanza al tocar: el pie sobra salvo que haya algo que escribir.
       // Con pasos con nombre, también desde el resumen; "Sin empresa" se
       // queda solo en el pie (GF.3, ADR 178 D1). En el papel, igual.
-      const eleccion = _esEleccion(bloque) && !opcional && (!desdeResumen || Boolean(pasos) || Boolean(papel));
+      // GUA.1 (ADR 217 D2): un opcional `data-opcional-elige` se responde
+      // eligiendo, como una pregunta: sin "Listo", elegir sigue.
+      const eleccion = _esEleccion(bloque)
+        && (opcional ? 'opcionalElige' in bloque.dataset : (!desdeResumen || Boolean(pasos) || Boolean(papel)));
       pieSeguir.classList.toggle('preguntas__pie--suave', eleccion && !saltable);
       btnSeguir.hidden = eleccion && saltable;
     }
@@ -1052,6 +1076,15 @@ export function montarPreguntas(form, overlay, { reabierta }) {
       c.checked = false;
       c.dispatchEvent(new Event('change', { bubbles: true }));
     }
+    // GUA.1 (ADR 217 D2): saltar un opcional de escribir lo deja vacío.
+    if ('opcional' in bloque.dataset) {
+      for (const c of bloque.querySelectorAll('input[type="text"], textarea')) {
+        if (!c.value) continue;
+        c.value = '';
+        c.dispatchEvent(new Event('input', { bubbles: true }));
+        marcarCambios(c);
+      }
+    }
     // MCD.1d: "Quitar la cuota" apaga su interruptor; sus preguntas se van.
     const quita = bloque.dataset.saltarQuita ? form.querySelector(bloque.dataset.saltarQuita) : null;
     if (quita?.checked) {
@@ -1066,6 +1099,10 @@ export function montarPreguntas(form, overlay, { reabierta }) {
   const volver = () => {
     const lista = preguntas();
     if (actual === 'resumen') { ir(idDe(lista.at(-1))); return; }
+    // GUA.1 (ADR 217 D2): a un opcional que vino de otro suyo, Atrás vuelve
+    // a ese (del nombre al espacio, del espacio a saldo o separado).
+    const previo = todos().find(b => !b.hidden && b.dataset.sigueA === actual);
+    if (previo) { ir(idDe(previo)); return; }
     const i = lista.findIndex(b => idDe(b) === actual);
     if (desdeResumen) { ir(i > 0 && mismoPaso(lista[i], lista[i - 1]) ? idDe(lista[i - 1]) : 'resumen'); return; }
     if (i > 0) ir(idDe(lista[i - 1]));

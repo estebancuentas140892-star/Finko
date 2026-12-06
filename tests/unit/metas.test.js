@@ -1681,12 +1681,12 @@ describe('htmlDetalleMeta(): la ficha de una meta con la tarjeta viva (AHO.4c, A
   beforeEach(() => {
     S.config = {};
     S.ingresos = [{ id: 'i1', descripcion: 'Salario', monto: 4_000_000, frecuencia: 'Quincenal', activo: true }];
-    S.cuentas = [{ id: 'c1', nombre: 'Bancolombia' }, { id: 'c2', nombre: 'Nequi' }];
+    S.cuentas = [{ id: 'c1', nombre: 'Bancolombia' }, { id: 'c2', nombre: 'Nequi', banco: 'Nequi' }];
   });
   const div = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
 
   it('la tarjeta con lo reunido y el plan en una línea; cada dato es un renglón que se toca', () => {
-    const d = div(htmlDetalleMeta(metaBase({ nombre: 'Viaje', categoria: 'Viajes', subcategoriaId: 'viajes-vuelo', montoActual: 2_000_000, montoObjetivo: 2_500_000, fechaLimite: isoEnDias(32), guardadoEn: { cuentaId: 'c2', bolsillo: 'Viaje' } })));
+    const d = div(htmlDetalleMeta(metaBase({ nombre: 'Viaje', categoria: 'Viajes', subcategoriaId: 'viajes-vuelo', montoActual: 2_000_000, montoObjetivo: 2_500_000, fechaLimite: isoEnDias(32), guardadoEn: { cuentaId: 'c2', lugar: 'separado', espacio: 'nequi-bolsillo', bolsillo: 'Viaje' } })));
     expect(d.querySelector('.detalle-fila__titulo').id).toBe('detalle-fila-titulo');
     const ficha = d.querySelector('.meta-ficha[data-meta-ficha="m1"]');
     expect(ficha.querySelector('.tviva__eyebrow').textContent).toBe('Reuniste');
@@ -1703,7 +1703,7 @@ describe('htmlDetalleMeta(): la ficha de una meta con la tarjeta viva (AHO.4c, A
     expect(datos[1].getAttribute('aria-label')).toMatch(/^Para el .+, en 32 días\. Cambiar la fecha$/);
     expect(datos.filter(b => b.dataset.targetAction === 'editar-meta').map(b => b.dataset.paso)).toEqual(['objetivo', 'categoria', 'Dónde lo guardas']);
     expect(datos[2].querySelector('.meta-ficha__v').textContent).toBe('Viajes · Vuelos o tiquetes');
-    expect(datos[3].querySelector('.meta-ficha__v').textContent).toBe('Nequi, bolsillo Viaje');
+    expect(datos[3].querySelector('.meta-ficha__v').textContent).toBe('Nequi · Bolsillo «Viaje»');
     expect([...ficha.querySelectorAll('.meta-ficha__mas')].map(b => b.textContent.trim())).toEqual(['Nota']);
     expect(d.querySelector('.meta-ficha__pie .btn-primary').dataset.targetAction).toBe('abonar-meta');
     expect(d.querySelector('.meta-ficha__pie .btn-primary').textContent).toMatch(/^Aportar \$[\d.]+$/);
@@ -1902,7 +1902,7 @@ describe('renderFormMeta({ papel }): nueva meta con la tarjeta viva (AHO.4b, ADR
     const form = armar();
     const donde = form.querySelector('[data-opcional="Dónde lo guardas"]');
     expect(donde.dataset.papelMas).toBe('Dónde lo guardas');
-    expect(donde.dataset.papelMasSub).toBe('La cuenta y el bolsillo');
+    expect(donde.dataset.papelMasSub).toBe('La cuenta y si está separado');
     const viajes = form.querySelector('[data-subcategoria-grupo="Viajes"]');
     expect(viajes.dataset.opcional).toBe('Sé más específico');
     expect(viajes.dataset.papelMasSub).toBe('Vuelos, hospedaje, plan o pasaporte');

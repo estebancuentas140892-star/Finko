@@ -65,6 +65,7 @@
 
 **Cambios realizados**:
 
+- 2026-12-06 (**GUA.1**, [ADR 217](../DECISIONS/217-donde-lo-guardas-por-entidad.md), enmienda el 174 D2 y D3): "¿Dónde lo guardas?" pregunta de a uno la cuenta, saldo o separado, el espacio de la entidad (`ESPACIOS_AHORRO`: Bolsillo, Cajita) y su nombre; `guardadoEn` suma `lugar` y `espacio`, el de AH.9 se lee sin migrar.
 - 2026-12-04 (**AHO.3**, [ADR 214](../DECISIONS/214-compromiso-del-fondo-en-inicio.md)): el compromiso del fondo que falta avisa en Inicio (Esta semana, Atención hoy y la tarjeta de escritorio); lo decía solo la lente Todo.
 - 2026-12-03 (**AHO.1g**, [ADR 212](../DECISIONS/212-ahorro-del-lienzo.md) D10 y D11): el Fondo del lienzo en el teléfono (las dos tarjetas y los aportes sin teja); cierra AHO.1.
 - 2026-12-05 (**AHO.4e**, [ADR 216](../DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md) D8 y D14): aportar al fondo y tu compromiso con la tarjeta viva en el teléfono; sale la libreta de AHO.1f.

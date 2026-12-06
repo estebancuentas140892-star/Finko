@@ -735,7 +735,7 @@ function _formMetaPapel(meta) {
         ${htmlCalendario({ id: 'meta-calendario' })}
       </div>
       ${_gruposSubcategoria(categoriaActual, meta?.subcategoriaId ?? null, { papel: true })}
-      ${htmlCampoGuardadoEn({ guardadoEn: meta?.guardadoEn, cuentas: S.cuentas, prefijo: 'meta' }).replace('data-opcional="Dónde lo guardas"', 'data-opcional="Dónde lo guardas" data-papel-mas="Dónde lo guardas" data-papel-mas-sub="La cuenta y el bolsillo"')}
+      ${htmlCampoGuardadoEn({ guardadoEn: meta?.guardadoEn, cuentas: S.cuentas, prefijo: 'meta', papel: true })}
       <div class="form-group" data-opcional="Nota" data-titulo-opcional="¿Quieres anotar algo?" data-papel-mas-sub="Se ve cuando repartes tu ingreso">
         <label for="meta-nota" class="label">Nota <span class="form-optional">Opcional</span></label>
         <input id="meta-nota" name="nota" class="input" type="text" maxlength="80"

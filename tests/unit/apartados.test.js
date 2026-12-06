@@ -2056,7 +2056,7 @@ describe('renderFormApartado({ papel }) - la reserva nueva con la tarjeta viva (
   it('"Agrega si quieres": dónde lo guardas y la nota, con su línea de debajo', () => {
     const d = armar(renderFormApartado(null, 'Mensual', { papel: true }));
     expect(d.querySelector('#form-apartado').dataset.resumenOpcionales).toBe('Dónde lo guardas|Nota');
-    expect(d.querySelector('[data-opcional="Dónde lo guardas"]').dataset.papelMasSub).toBe('La cuenta y el bolsillo');
+    expect(d.querySelector('[data-opcional="Dónde lo guardas"]').dataset.papelMasSub).toBe('La cuenta y si está separado');
     expect(d.querySelector('[data-opcional="Nota"]').dataset.papelMasSub).toBe('Por ejemplo: la moto de Andrés');
   });
 

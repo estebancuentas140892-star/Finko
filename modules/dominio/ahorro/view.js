@@ -1044,7 +1044,7 @@ function _formFondoPapel({ editando, metaMeses, montoActual, guardadoEn = null }
         <input id="fondo-monto-actual" name="montoActual" class="input" type="text" value="${conMonto ? miles(monto) : ''}"
                placeholder="0" inputmode="numeric" data-miles autocomplete="off" />
       </div>
-      ${htmlCampoGuardadoEn({ guardadoEn, cuentas: S.cuentas, prefijo: 'fondo' }).replace('data-opcional="Dónde lo guardas"', 'data-opcional="Dónde lo guardas" data-papel-mas="Dónde lo guardas" data-papel-mas-sub="La cuenta y el bolsillo"')}
+      ${htmlCampoGuardadoEn({ guardadoEn, cuentas: S.cuentas, prefijo: 'fondo', papel: true })}
       <p class="tviva-pista">Toca un dato para cambiarlo.</p>
       <div class="tviva-agrega" data-papel-extra></div>
       <div class="modal__footer modal__footer--principal">

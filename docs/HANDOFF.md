@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-06. Última tarea cerrada: AHO.4h, registrar una inversión con la tarjeta viva; AHO.4 entera (ADR 216).
+> Revisado: 2026-12-06. Última tarea cerrada: GUA.1, ¿Dónde lo guardas? por entidad (ADR 217).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 6866/6866 (2026-12-06, AHO.4h) |
-| Tests E2E | 847/847 (2 saltadas) (2026-12-06, AHO.4h, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 6890/6890 (2026-12-06, GUA.1) |
+| Tests E2E | 856/856 (2 saltadas) (2026-12-06, GUA.1, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**GUA.1 - ¿Dónde lo guardas? por entidad, 2026-12-06**
+Cuenta, saldo o separado, el espacio de su entidad (Bolsillo, Cajita) y su nombre, de a uno; "Nequi · Bolsillo «Viaje»" ([ADR 217](DECISIONS/217-donde-lo-guardas-por-entidad.md)). SW v919.
 
 **AHO.4h - registrar una inversión, 2026-12-06**
 Tejas, el origen con lo que le queda a cada cuenta, la tasa con coma y el plazo; lo tuyo y lo del tiempo en la barra, "Deshacer" ([ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md)). SW v918.
@@ -37,17 +40,13 @@ Las plantillas en tejas con íconos de Finko, "14 más" y "Escribir otro", el ca
 **AHO.4e - aportar al fondo y tu compromiso con la tarjeta viva, 2026-12-05**
 "Sigue en tus cuentas", "Cubres hasta el ... · N días más", la fecha y la nota en una fila; el compromiso con su camino ([ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md)). SW v915.
 
-**AHO.4d - activar y ajustar el fondo con la tarjeta viva, 2026-12-05**
-Doce botones de meses, "Nada todavía", "Te cubre" con sus datos; ajustar dice "Al empezar" ([ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md)). SW v914.
-
 ---
 
 ## 3. Qué sigue
 
-- **Formularios de Ahorro** ([ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md)): AHO.4 aplicada entera (AHO.4a a AHO.4h); falta el Redmi al 115 % ([`board/ahorro.md`](board/ahorro.md)).
+- **Formularios de Ahorro y dónde lo guardas** ([ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md), [217](DECISIONS/217-donde-lo-guardas-por-entidad.md)): AHO.4 y GUA.1 aplicadas enteras; falta el Redmi al 115 % ([`board/ahorro.md`](board/ahorro.md)).
 - **Orientación del teléfono** ([ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md)): ORI.1 entera; de ORI.2 llegaron seis dibujos de Tino y faltan cinco ([`board/transversal.md`](board/transversal.md)); falta el Redmi al 115 %.
 - **Ahorro, Calendario y Análisis, Mis cuentas y Me deben** ([ADR 212](DECISIONS/212-ahorro-del-lienzo.md) a [214](DECISIONS/214-compromiso-del-fondo-en-inicio.md), [211](DECISIONS/211-calendario-y-analisis-en-el-telefono.md), [210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md)): aplicados; falta el Redmi al 115 %.
-- **Cada dato en su sitio** ([ADR 202](DECISIONS/202-cada-dato-en-su-sitio.md), [203](DECISIONS/203-lo-esencial-en-la-fila-el-resto-en-la-factura.md)): SIT.1 y SIT.2 aplicadas enteras.
 - **Movimientos, Gastos y teléfonos** ([ADR 200](DECISIONS/200-movimientos-buscar-y-filtrar.md), [199](DECISIONS/199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md), [198](DECISIONS/198-gastos-accesibles.md)): lienzos aplicados. Falta TalkBack, `text-scale` en el Redmi al 115 % y la isla de un iPhone instalado.
 - **Gastos en el teléfono** ([ADR 182](DECISIONS/182-gastos-cada-cosa-con-su-forma-y-su-color.md)): GAS.8 cerrada; faltan poses de Tino ([`board/gastos.md`](board/gastos.md)).
 - **El tablero quedó en orden de valor** ([`BOARD.md`](BOARD.md), índice). Arriba: REV.3b (la app instalada con tus datos y la versión publicada, espera una prueba en un iPhone real; ahí se verifica también el campo sobre el teclado de REV.2b, y el número del ícono y los accesos directos de HF.3e); lo demás es de prioridad baja o espera algo.

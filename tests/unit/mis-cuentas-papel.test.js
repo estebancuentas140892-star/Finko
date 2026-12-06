@@ -243,8 +243,8 @@ describe('MCD.1a: "Reparte tus $X" en una fila (ADR 210 D1)', () => {
 });
 
 describe('MCD.1b: la ficha de la cuenta es su papel (ADR 210 D6)', () => {
-  it('"Guardado aquí": el fondo está dentro del saldo; la meta ya salió, con su bolsillo', () => {
-    S.metas = [{ id: 'm1', nombre: 'Viaje a la playa', montoActual: 300_000, guardadoEn: { cuentaId: 'c1', bolsillo: 'Viaje' } }];
+  it('"Guardado aquí": el fondo está dentro del saldo; la meta ya salió, con su espacio (GUA.1)', () => {
+    S.metas = [{ id: 'm1', nombre: 'Viaje a la playa', montoActual: 300_000, guardadoEn: { cuentaId: 'c1', lugar: 'separado', espacio: 'bancolombia-bolsillo', bolsillo: 'Viaje' } }];
     S.ahorro = { fondoEmergencia: { activo: true, montoActual: 1_200_000, guardadoEn: { cuentaId: 'c1' } }, aportes: [] };
     document.body.innerHTML = htmlDetalleCuenta(cuenta());
     const filas = [...document.querySelectorAll('.papel__fila--guardado')].map(f => [
@@ -252,7 +252,7 @@ describe('MCD.1b: la ficha de la cuenta es su papel (ADR 210 D6)', () => {
     ]);
     expect(filas).toEqual([
       ['Fondo de emergencia · $1.200.000', 'Está dentro de este saldo'],
-      ['Viaje a la playa · $300.000', 'Meta · bolsillo Viaje: ya salió de este saldo'],
+      ['Viaje a la playa · $300.000', 'Meta · Bolsillo «Viaje»: ya salió de este saldo'],
     ]);
   });
 

@@ -1,6 +1,6 @@
 # Changelog - Finko Claude
 
-> Revisado: 2026-12-05.
+> Revisado: 2026-12-06.
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/).
 Versiones en [Semantic Versioning](https://semver.org/lang/es/).
@@ -11,6 +11,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 ---
 
 ## Mes corriente (2026-12)
+
+### feat(ahorro): GUA.1, ¿Dónde lo guardas? con saldo o separado y el espacio de cada entidad · 2026-12-06
+
+[ADR 217](DECISIONS/217-donde-lo-guardas-por-entidad.md), enmienda el [ADR 174](DECISIONS/174-donde-lo-guardas.md) D2 y D3. Fichas: [`contexto/ahorro.md`](contexto/ahorro.md). SW v919. Pedido directo con el lienzo "Finko · ¿Dónde lo guardas?: espacios de ahorro por entidad". "Bolsillo" era palabra de Nequi: ahora cada entidad habla con sus nombres y Finko sabe si el dinero está en el saldo o aparte.
+
+- **Una pregunta por pantalla** en el teléfono: la cuenta (ninguna elegida, "Ahora no"), "¿Dónde tienes ese dinero?" en dos tejas con su dibujo, "¿En qué espacio de Nequi?" con la lista de la entidad y "No lo veo aquí", y "¿Qué nombre le pusiste a tu Bolsillo?" con "Omitir". Arriba, la línea "Guardado en" crece paso a paso y lo de antes se toca para volver.
+- **El catálogo por entidad** (`ESPACIOS_AHORRO`): Nequi (Bolsillo, Bolsillo Interesante, Meta, Colchón), Bancolombia, Nu (Cajita), Daviplata, Popular, AV Villas y Scotiabank Colpatria. Nu no pregunta el espacio; sin catálogo confirmado se escribe; Efectivo no tiene pasos; nunca opciones de otra entidad.
+- **Se dice el tipo**: "Nequi · Bolsillo «Viaje a Cartagena»" y "En tu app lo verás aparte, en tu Bolsillo." en el resumen, la ficha y "Guardado aquí" de la cuenta. Cambiar a otra entidad quita solo su espacio y lo avisa.
+- **El dato** suma `lugar` y `espacio`; el de AH.9 se lee sin migrar (con nombre, separado). El motor de preguntas gana `data-sigue-a`, `data-opcional-elige`, `data-saltar` en un opcional y `[data-papel-sub]`.
+- **Pruebas**: `guardado-en.test.js` (unitaria y E2E reescritas: el flujo de Nequi, Nu, Davivienda, Efectivo, el cambio de entidad, "Quitar", escritorio, y axe con zonas de 44 px a 320 y 393 px en los dos temas, con la letra al 115 %); el motor en `preguntas.test.js`. El escritorio muestra los pasos juntos.
 
 ### feat(inversiones): AHO.4h, registrar una inversión con la tarjeta viva · 2026-12-06
 

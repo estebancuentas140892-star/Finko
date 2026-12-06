@@ -32,7 +32,7 @@ import { fechaPapel } from '../../ui/papel.js';
 import { htmlCalendario } from '../../ui/calendario-finko.js';
 import { calcularProgreso, calcularAhorroPorPeriodo, frecuenciaPrincipalIngresos, fechaMetaAlcanzada } from './logic.js';
 import { montosOcultos } from '../../infra/privacidad.js';
-import { cuentaDeGuardado } from '../../infra/guardado-en.js';
+import { lugarGuardado } from '../../infra/guardado-en.js';
 
 const _icono = (id) => `<svg class="icon" aria-hidden="true"><use href="#${id}"/></svg>`;
 const _DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
@@ -413,9 +413,9 @@ export function htmlDetalleMeta(meta, hoyISO = hoy()) {
   } else if (!cumplida) {
     mas.push(_masMeta(id, 'Qué es', 'categoria'));
   }
-  const cuenta = cuentaDeGuardado(meta.guardadoEn, S.cuentas);
-  if (cuenta) {
-    const donde = `${cuenta.nombre}${meta.guardadoEn?.bolsillo ? `, bolsillo ${meta.guardadoEn.bolsillo}` : ''}`;
+  // GUA.1 (ADR 217 D5): "Nequi · Bolsillo «Viaje»", con el espacio de su entidad.
+  const donde = lugarGuardado(meta.guardadoEn, S.cuentas);
+  if (donde) {
     datos.push(_datoMeta(id, { k: 'Guardado en', v: donde, paso: 'Dónde lo guardas', etiqueta: `Guardado en ${donde}. Cambiar` }));
   } else if (!cumplida) {
     mas.push(_masMeta(id, 'Dónde lo guardas', 'Dónde lo guardas'));

@@ -85,7 +85,7 @@ test.describe('AHO.4b (ADR 216): nueva meta con la tarjeta viva', () => {
     await expect(form.locator('.tviva-camino__despues')).toBeHidden();
     await expect(form.locator('.tviva-pista')).toBeVisible();
     await expect(form.locator('.tviva-agrega .papel__mas-t')).toHaveText([
-      'Dónde lo guardasLa cuenta y el bolsillo',
+      'Dónde lo guardasLa cuenta y si está separado',
       'Sé más específicoVuelos, hospedaje, plan o pasaporte',
       'NotaSe ve cuando repartes tu ingreso',
     ]);

@@ -12,6 +12,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { valorDeBloque, PAUSA_ELEGIR_MS, simboloDeFilaFactura, faltaEnPalabras } from '../../modules/ui/preguntas.js';
 import { prepararHojaTelefono } from '../../modules/ui/captura-telefono.js';
 import { S } from '../../modules/core/state.js';
+import { htmlCampoGuardadoEn } from '../../modules/infra/guardado-en.js';
 
 const div = (html) => {
   const d = document.createElement('div');
@@ -1137,5 +1138,130 @@ describe('AHO.4a (ADR 216): la tarjeta viva en el motor del papel', () => {
     // Lo que no es de la figura (el sprite) no cambia.
     expect(teja.querySelector('use').getAttribute('href')).toBe('#i-metas');
     expect(form.querySelectorAll('#tv-x-c')).toHaveLength(1);
+  });
+});
+
+describe('GUA.1 (ADR 217 D2): un opcional en varias pantallas, "¿Dónde lo guardas?"', () => {
+  const matchMediaReal = window.matchMedia;
+  const cuentas = [
+    { id: 'c2', nombre: 'Nequi', banco: 'Nequi', activa: true },
+    { id: 'c3', nombre: 'Mi Nu', banco: 'Nubank', activa: true },
+  ];
+  const FORM = () => `
+    <div class="modal-overlay" id="hoja"><div class="modal">
+      <header class="modal__header"><h2 class="modal__title">Nueva meta</h2></header>
+      <div class="modal__body">
+        <form id="f" novalidate data-preguntas="Nueva meta" data-papel data-preguntas-inicio="resumen" data-resumen-opcionales="Dónde lo guardas">
+          <div class="papel" data-papel-hoja hidden>
+            <button type="button" class="papel__l" data-preguntas-ir="nombre" data-papel-de="nombre">Nombre</button>
+            <div data-papel-extra></div>
+          </div>
+          <div data-pregunta="¿Cómo se llama tu meta?" data-pregunta-id="nombre" data-resumen="">
+            <input id="n" name="nombre" type="text" value="Viaje" required />
+          </div>
+          ${htmlCampoGuardadoEn({ cuentas, prefijo: 'meta', papel: true })}
+          <div class="modal__footer modal__footer--principal"><button type="submit" class="btn btn-primary">Guardar</button></div>
+        </form>
+      </div>
+    </div></div>`;
+  const abrir = () => {
+    document.body.innerHTML = FORM();
+    const overlay = document.getElementById('hoja');
+    prepararHojaTelefono(overlay);
+    overlay.dataset.open = '';
+    return overlay.querySelector('form');
+  };
+  const titulo = (form) => form.querySelector('[data-preguntas-t]').textContent;
+  const ayuda = (form) => form.querySelector('[data-preguntas-s]').textContent;
+  const elegir = (form, name, value) => {
+    const r = [...form.querySelectorAll(`input[name="${name}"]`)].find(x => x.value === value);
+    r.checked = true;
+    r.dispatchEvent(new Event('change', { bubbles: true }));
+    r.dispatchEvent(new window.MouseEvent('click', { bubbles: true, detail: 1 }));
+    vi.advanceTimersByTime(PAUSA_ELEGIR_MS + 10);
+  };
+  const agrega = (form) => [...form.querySelectorAll('[data-papel-extra] .papel__mas')].map(b => b.textContent.replace(/\s+/g, ' ').trim());
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    window.matchMedia = (q) => ({ matches: q.includes('max-width'), media: q, addEventListener() {}, removeEventListener() {} });
+    S.config.tecladoTelefono = false;
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    window.matchMedia = matchMediaReal;
+  });
+
+  it('una pregunta por pantalla: la cuenta, saldo o separado, el espacio y el nombre; el papel dice el tipo', () => {
+    const form = abrir();
+    // Solo "Dónde lo guardas" se ofrece: sus pasos no tienen ficha propia.
+    expect(agrega(form)).toEqual(['Dónde lo guardasLa cuenta y si está separado']);
+    form.querySelector('[data-papel-extra] [data-preguntas-ir="guardado"]').click();
+    expect(titulo(form)).toBe('¿En qué cuenta lo guardas?');
+    elegir(form, 'guardadoCuentaId', 'c2');
+    expect(form.dataset.preguntaActual).toBe('guardadoLugar');
+    expect(titulo(form)).toBe('¿Dónde tienes ese dinero?');
+    expect(ayuda(form)).toBe('Piensa en cómo lo ves en tu app de Nequi.');
+    elegir(form, 'guardadoLugar', 'separado');
+    expect(titulo(form)).toBe('¿En qué espacio de Nequi?');
+    elegir(form, 'guardadoEspacio', 'nequi-bolsillo');
+    expect(titulo(form)).toBe('¿Qué nombre le pusiste a tu Bolsillo?');
+    const saltar = form.querySelector('[data-preguntas-saltar]');
+    expect(saltar.hidden).toBe(false);
+    expect(saltar.textContent).toBe('Omitir');
+    const campo = form.querySelector('input[name="guardadoBolsillo"]');
+    campo.value = 'Viaje a Cartagena';
+    campo.dispatchEvent(new Event('input', { bubbles: true }));
+    form.querySelector('[data-preguntas-seguir]').click();
+    expect(form.dataset.preguntaActual).toBe('resumen');
+    const fila = form.querySelector('[data-papel-extra] .papel__fila');
+    expect(fila.querySelector('.papel__k-chico').textContent).toBe('Guardado en');
+    expect(fila.querySelector('.papel__v-fila').textContent).toBe('Nequi · Bolsillo');
+    expect([...fila.querySelectorAll('.papel__sub')].map(s => s.textContent)).toEqual(['«Viaje a Cartagena»', 'En tu app lo verás aparte, en tu Bolsillo.']);
+    expect(fila.querySelector('.papel__sub--nota')).not.toBeNull();
+    expect(fila.getAttribute('aria-label')).toBe('Guardado en: Nequi · Bolsillo. «Viaje a Cartagena». En tu app lo verás aparte, en tu Bolsillo. Cambiar');
+    expect(agrega(form)).toEqual([]);
+  });
+
+  it('Nu va de separado al nombre; "Omitir" deja el nombre vacío y vuelve al papel', () => {
+    const form = abrir();
+    form.querySelector('[data-papel-extra] [data-preguntas-ir="guardado"]').click();
+    elegir(form, 'guardadoCuentaId', 'c3');
+    elegir(form, 'guardadoLugar', 'separado');
+    expect(titulo(form)).toBe('¿Qué nombre le pusiste a tu Cajita?');
+    const campo = form.querySelector('input[name="guardadoBolsillo"]');
+    campo.value = 'Algo';
+    campo.dispatchEvent(new Event('input', { bubbles: true }));
+    form.querySelector('[data-preguntas-saltar]').click();
+    expect(campo.value).toBe('');
+    expect(form.dataset.preguntaActual).toBe('resumen');
+    const fila = form.querySelector('[data-papel-extra] .papel__fila');
+    expect(fila.querySelector('.papel__v-fila').textContent).toBe('Mi Nu · Cajita');
+    expect([...fila.querySelectorAll('.papel__sub')].map(s => s.textContent)).toEqual(['En tu app lo verás aparte, en tu Cajita.']);
+  });
+
+  it('"En mi saldo disponible" termina ahí; "Quitar dónde lo guardas" lo borra y vuelve a ofrecerlo', () => {
+    const form = abrir();
+    form.querySelector('[data-papel-extra] [data-preguntas-ir="guardado"]').click();
+    elegir(form, 'guardadoCuentaId', 'c2');
+    elegir(form, 'guardadoLugar', 'disponible');
+    expect(form.dataset.preguntaActual).toBe('resumen');
+    expect(form.querySelector('[data-papel-extra] .papel__sub').textContent).toBe('En el saldo disponible');
+    form.querySelector('[data-papel-extra] .papel__fila').click();
+    expect(titulo(form)).toBe('¿En qué cuenta lo guardas?');
+    form.querySelector('[data-guardado-quitar]').click();
+    expect(form.dataset.preguntaActual).toBe('resumen');
+    expect(form.querySelector('input[name="guardadoCuentaId"]:checked')).toBeNull();
+    expect(agrega(form)).toEqual(['Dónde lo guardasLa cuenta y si está separado']);
+  });
+
+  it('Atrás desde un paso vuelve al paso de antes, no al papel', () => {
+    const form = abrir();
+    form.querySelector('[data-papel-extra] [data-preguntas-ir="guardado"]').click();
+    elegir(form, 'guardadoCuentaId', 'c2');
+    elegir(form, 'guardadoLugar', 'separado');
+    expect(form.dataset.preguntaActual).toBe('guardadoEspacio');
+    form.closest('.modal').querySelector('[data-preguntas-atras]').click();
+    expect(form.dataset.preguntaActual).toBe('guardadoLugar');
   });
 });

@@ -94,7 +94,7 @@ test.describe('AHO.4f (ADR 216 D10): reserva nueva con la tarjeta viva', () => {
     await expect(form.locator('#reserva-viva-objetivo')).toBeHidden();
     await expect(form.locator('.tviva-camino__plan')).toContainText(/^\d+ aportes de \$[\d.]+ · uno al mes/);
     await expect(form.locator('.tviva-agrega .papel__mas-t')).toHaveText([
-      'Dónde lo guardasLa cuenta y el bolsillo',
+      'Dónde lo guardasLa cuenta y si está separado',
       'NotaPor ejemplo: la moto de Andrés',
     ]);
     await expect(form.locator('button[type="submit"]')).toHaveText('Crear reserva');

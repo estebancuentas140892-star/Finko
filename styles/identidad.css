@@ -5049,9 +5049,225 @@ body:not(.light-theme) .cov__fill {
   .mes-vacio__siguiente { color: var(--fk-text-accent); font-weight: var(--fk-font-semibold); }
 }
 
-/* AH.9 (ADR 174 D3): el bolsillo del formulario y "Tu colchón para
-   emergencias". "Guardado aquí" en la ficha de la cuenta es papel (MCD.1b). */
-.guardado-en > .label { margin-top: var(--fk-space-3); }
+/* AH.9 (ADR 174 D3): "Tu colchón para emergencias". "Guardado aquí" en la
+   ficha de la cuenta es papel (MCD.1b).
+   GUA.1 (ADR 217 D2 a D6): "¿Dónde lo guardas?" en cuatro pasos: la cuenta,
+   saldo o separado (dos tejas con su dibujo), el espacio de esa entidad (una
+   lista con su nombre oficial) y el nombre que le puso. En el teléfono el
+   motor de preguntas los muestra de a uno y su título es la pregunta; en
+   escritorio se ven juntos, cada uno cuando hace falta. Todo en rem: crece
+   con la letra del sistema. */
+.guardado-en-grupo { display: flex; flex-direction: column; gap: var(--fk-space-4); }
+.guardado-en-grupo [hidden] { display: none !important; }
+.guardado-en__salir { display: flex; justify-content: center; }
+.guardado-en__salir .btn {
+  min-height: 44px;
+  padding-inline: 1rem;
+  color: var(--fk-text-accent);
+  font-weight: var(--fk-font-semibold);
+}
+/* "Ahora no" es del teléfono, donde la cuenta es una pantalla sola. */
+.guardado-en__ahora-no { display: none; }
+.form-preguntas .guardado-en__ahora-no { display: inline-flex; }
+/* En el teléfono la pregunta es el título de la pantalla: el rótulo queda
+   para el lector de pantalla. */
+.form-preguntas .guardado-en-grupo :is(.guardado-en__k, .cuenta-sel > .label) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.form-preguntas .guardado-en-grupo .guardado-en__ayuda { display: none; }
+.guardado-en__aviso { margin: 0 0 var(--fk-space-1); }
+
+/* La línea "Guardado en" que crece paso a paso: la cuenta, saldo o
+   separado, el espacio y el nombre. Solo en el teléfono, donde cada paso es
+   una pantalla y el papel no tiene Atrás: lo de antes se toca para volver. */
+.guardado-camino { display: none; }
+.form-preguntas .guardado-camino {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.5rem;
+  margin: 0 0 var(--fk-space-1);
+  color: var(--fk-text-primary);
+}
+.guardado-camino__cuenta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--fk-font-bold);
+  cursor: pointer;
+}
+.guardado-camino__avatar { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; }
+.guardado-camino__avatar > * { width: 100%; height: 100%; }
+/* Las piezas fluyen con la cuenta en el mismo renglón mientras quepan. */
+.guardado-camino__piezas { display: contents; }
+.guardado-camino__sep { color: var(--fk-text-secondary); }
+.guardado-camino__btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.guardado-camino__pieza {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--fk-border-default);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: var(--fk-font-semibold);
+  overflow-wrap: anywhere;
+}
+.guardado-camino__pieza--ahora {
+  min-height: 2.25rem;
+  box-sizing: border-box;
+  border: 0;
+  border-left: 0.2rem solid var(--fk-accent);
+  border-radius: 0.5rem;
+  background: var(--fk-accent-subtle);
+  color: var(--fk-text-accent);
+}
+:is(.guardado-camino__cuenta, .guardado-camino__btn):focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; border-radius: var(--fk-radius-md); }
+
+/* Paso 1: ¿dónde tienes ese dinero? */
+.guardado-lugar__ops { container-type: inline-size; display: flex; flex-direction: column; gap: 0.625rem; }
+.guardado-lugar__op {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 4.5rem;
+  padding: 1rem 2.75rem 1rem 1rem;
+  border: 2px solid transparent;
+  border-radius: 1.25rem;
+  background: var(--fk-tecla-bg);
+  box-shadow: 0 1px 2px rgba(20, 44, 36, 0.06), 0 3px 10px rgba(20, 44, 36, 0.05);
+  color: var(--fk-text-primary);
+  cursor: pointer;
+}
+.guardado-lugar__op:has(input:checked) { border-color: var(--fk-accent); }
+.guardado-lugar__op:has(input:focus-visible) { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }
+.guardado-lugar__dib {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 4rem;
+  height: 3rem;
+  border-radius: 0.875rem;
+  background: var(--fk-bg-elevated);
+}
+.guardado-lugar__svg { width: 3rem; height: 2.15rem; overflow: visible; }
+.guardado-lugar__cuenta { fill: none; stroke: currentColor; stroke-width: 2; }
+.guardado-lugar__cuenta--llena,
+.guardado-lugar__aparte { fill: var(--fk-accent-subtle); }
+.guardado-lugar__aparte { stroke: currentColor; stroke-width: 1.75; }
+.guardado-lugar__moneda { fill: var(--fk-brand-girasol); stroke: currentColor; stroke-width: 1.75; }
+.guardado-lugar__moneda--chica { stroke-width: 1.5; }
+.guardado-lugar__txt { display: flex; flex: 1 1 auto; flex-direction: column; gap: 0.2rem; min-width: 0; }
+.guardado-lugar__t { font-size: 1.0625rem; font-weight: var(--fk-font-bold); line-height: 1.25; }
+.guardado-lugar__s { font-size: 0.875rem; line-height: 1.4; color: var(--fk-text-secondary); }
+/* Angosto (320 px con la letra grande): el dibujo sube sobre el texto. */
+@container (max-width: 16.25rem) {
+  .guardado-lugar__op { flex-direction: column; align-items: flex-start; }
+}
+
+/* El visto de lo elegido, como en las teclas de Finko. */
+.guardado-marca {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  box-sizing: border-box;
+  border: 2px solid var(--fk-border-strong);
+  border-radius: 50%;
+  color: transparent;
+}
+.guardado-marca .icon { width: 0.95rem; height: 0.95rem; }
+.guardado-lugar__op > .guardado-marca { position: absolute; top: 0.875rem; right: 0.875rem; }
+:is(.guardado-lugar__op, .guardado-esp__op):has(input:checked) > .guardado-marca {
+  border-color: var(--fk-accent);
+  background: var(--fk-accent);
+  color: var(--fk-text-on-accent);
+}
+
+/* Paso 2: el espacio de esa entidad. */
+.guardado-esp { display: flex; flex-direction: column; gap: 0.5rem; }
+.guardado-esp__lista {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 1.125rem;
+  background: var(--fk-tecla-bg);
+  box-shadow: 0 1px 2px rgba(20, 44, 36, 0.06), 0 3px 10px rgba(20, 44, 36, 0.05);
+}
+.guardado-esp__op {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.75rem;
+  padding: 0.75rem 0.9rem;
+  color: var(--fk-text-primary);
+  cursor: pointer;
+}
+.guardado-esp__op + .guardado-esp__op { border-top: 1px solid var(--fk-border-subtle); }
+.guardado-esp__op:has(input:checked) { background: var(--fk-accent-subtle); }
+.guardado-esp__op:has(input:focus-visible) { outline: 2px solid var(--fk-border-focus); outline-offset: -2px; }
+.guardado-esp__ico {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background: var(--fk-bg-elevated);
+  color: var(--fk-text-accent);
+}
+.guardado-esp__svg { width: 1.4rem; height: 1.4rem; }
+.guardado-esp__txt { display: flex; flex: 1 1 auto; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.guardado-esp__t { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.5rem; }
+.guardado-esp__n { font-size: 1.0625rem; font-weight: var(--fk-font-bold); line-height: 1.25; }
+.guardado-esp__chip {
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--fk-border-strong);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: var(--fk-font-semibold);
+  color: var(--fk-text-secondary);
+  white-space: nowrap;
+}
+.guardado-esp__s { font-size: 0.875rem; line-height: 1.4; color: var(--fk-text-secondary); }
+/* Angosto: los dibujos de la lista se van y el texto toma el ancho. */
+@container (max-width: 16.25rem) {
+  .guardado-esp__ico { display: none; }
+}
+.guardado-esp__no {
+  display: inline-flex;
+  align-self: center;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1rem;
+  font-weight: var(--fk-font-semibold);
+  color: var(--fk-text-accent);
+  cursor: pointer;
+}
+.guardado-esp__no:has(input:focus-visible) { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; border-radius: var(--fk-radius-md); }
 .fondo-card__colchon,
 .fondo-movil__colchon {
   margin: 0 0 var(--fk-space-1);

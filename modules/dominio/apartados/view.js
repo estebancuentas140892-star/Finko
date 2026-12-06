@@ -829,7 +829,7 @@ function _formApartadoPapel(frecuencia) {
         <div class="tejas reserva-tejas reserva-frecs" role="radiogroup" aria-label="Cada cuánto aportas">${frecs}
         </div>
       </div>
-      ${htmlCampoGuardadoEn({ guardadoEn: null, cuentas: S.cuentas, prefijo: 'apartado' }).replace('data-opcional="Dónde lo guardas"', 'data-opcional="Dónde lo guardas" data-papel-mas="Dónde lo guardas" data-papel-mas-sub="La cuenta y el bolsillo"')}
+      ${htmlCampoGuardadoEn({ guardadoEn: null, cuentas: S.cuentas, prefijo: 'apartado', papel: true })}
       <div class="form-group" data-opcional="Nota" data-pregunta-id="nota" data-titulo-opcional="¿Quieres anotar algo?" data-papel-mas-sub="Por ejemplo: la moto de Andrés">
         <label for="apartado-nota" class="label">Nota <span class="form-optional">Opcional</span></label>
         <input id="apartado-nota" name="nota" class="input" type="text" maxlength="80"

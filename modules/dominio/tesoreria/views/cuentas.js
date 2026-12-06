@@ -34,7 +34,7 @@ import {
   nombreCortoCuenta,
 } from '../logic/cuentas.js';
 import { montosOcultos } from '../../../infra/privacidad.js';
-import { guardadoEnCuenta } from '../../../infra/guardado-en.js';
+import { guardadoEnCuenta, espacioEnPalabras } from '../../../infra/guardado-en.js';
 
 // ── HERO: TOTAL EN CUENTAS (MC.18a, ADR 035 D1+D3+D5) ────────────
 
@@ -399,12 +399,14 @@ export function htmlDetalleCuenta(cuenta) {
   // fondo dicen tener en esta cuenta.
   const { bolsas, fondo } = guardadoEnCuenta(cuenta.id, { metas: S.metas, apartados: S.apartados, ahorro: S.ahorro });
   // El fondo está dentro del saldo (ADR 020); metas y reservas ya salieron.
+  // GUA.1 (ADR 217 D5): el espacio con el nombre de su entidad ("Bolsillo
+  // «Viaje»", "en el saldo disponible").
   const guardados = [
-    ...(fondo ? [{ nombre: 'Fondo de emergencia', tipo: '', bolsillo: fondo.bolsillo, monto: fondo.monto, estado: 'está dentro de este saldo' }] : []),
-    ...bolsas.map(b => ({ nombre: b.nombre, tipo: b.tipo === 'meta' ? 'Meta' : 'Reserva', bolsillo: b.bolsillo, monto: b.monto, estado: 'ya salió de este saldo' })),
+    ...(fondo ? [{ nombre: 'Fondo de emergencia', tipo: '', donde: espacioEnPalabras(fondo.guardadoEn, cuenta), monto: fondo.monto, estado: 'está dentro de este saldo' }] : []),
+    ...bolsas.map(b => ({ nombre: b.nombre, tipo: b.tipo === 'meta' ? 'Meta' : 'Reserva', donde: espacioEnPalabras(b.guardadoEn, cuenta), monto: b.monto, estado: 'ya salió de este saldo' })),
   ];
   for (const g of guardados) {
-    const partes = [g.tipo, g.bolsillo && `bolsillo ${g.bolsillo}`].filter(Boolean).join(' · ');
+    const partes = [g.tipo, g.donde].filter(Boolean).join(' · ');
     const sub = partes ? `${partes.charAt(0).toUpperCase()}${partes.slice(1)}: ${g.estado}` : `${g.estado.charAt(0).toUpperCase()}${g.estado.slice(1)}`;
     filas.push(`<div class="papel__l papel__fila papel__fila--quieta papel__fila--guardado">${htmlFilaPapel({
       icono: 'i-ahorro', rotulo: 'Guardado aquí', valor: `${g.nombre} · ${m(g.monto)}`, sub,

@@ -49,7 +49,7 @@ const VIAJE = (extra = {}) => ({
   montoObjetivo: 2_500_000,
   montoActual: 2_000_000,
   fechaLimite: enDias(72),
-  guardadoEn: { cuentaId: 'c1', bolsillo: 'Viaje' },
+  guardadoEn: { cuentaId: 'c1', lugar: 'separado', espacio: 'nequi-bolsillo', bolsillo: 'Viaje' },
   fechaCreacion: '2026-06-01',
   aportes: [
     { id: 'a1', fecha: enDias(-35), monto: 300_000, cuentaId: 'c2' },
@@ -82,7 +82,7 @@ test.describe('AHO.4c (ADR 216 D2): la ficha de una meta con la tarjeta viva', (
     await expect(tarjeta.locator('.tviva__linea')).toHaveText(/^Te faltan \$500\.000 · \d+ aportes de \$[\d.]+, uno por quincena$/);
 
     await expect(hoja.locator('.meta-ficha__k')).toHaveText(['Necesitas', 'Para el', 'Es para', 'Guardado en']);
-    await expect(hoja.locator('.meta-ficha__v')).toHaveText(['$2.500.000', `${diaMes(enDias(72))} · en 72 días`, 'Viajes · Vuelos o tiquetes', 'Nequi, bolsillo Viaje']);
+    await expect(hoja.locator('.meta-ficha__v')).toHaveText(['$2.500.000', `${diaMes(enDias(72))} · en 72 días`, 'Viajes · Vuelos o tiquetes', 'Nequi · Bolsillo «Viaje»']);
     await expect(hoja.locator('.meta-ficha__mas')).toHaveText(['Nota']);
 
     await expect(hoja.locator('.meta-ficha__n')).toHaveText('3 aportes');

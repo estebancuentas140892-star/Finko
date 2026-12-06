@@ -306,6 +306,49 @@ export const BANCOS_CO = [
 ];
 
 /**
+ * GUA.1 (ADR 217 D3): los espacios que cada entidad ofrece para separar
+ * ahorro, con su nombre oficial. Llave: el id de `BANCOS_CO`. Solo entra lo
+ * verificado en la fuente oficial (el 6 de diciembre de 2026); una entidad
+ * sin entrada no tiene catálogo confirmado y su espacio se escribe a mano
+ * (Davivienda, Banco de Bogotá, Occidente, Lulo Bank, BBVA y Otro). Efectivo
+ * no tiene saldo ni espacios. Sumar una entidad es una entrada: el
+ * formulario lee la lista de la cuenta elegida.
+ *
+ *   id     - estable: es lo que se guarda en `guardadoEn.espacio`.
+ *   nombre - el nombre oficial, como lo ve la persona en su app.
+ *   art    - el artículo ("un Bolsillo", "una Cajita").
+ *   icono  - el dibujo de su fila (`infra/guardado-en.js`).
+ *   chip   - opcional: lo que lo distingue ("A plazo").
+ *   desc   - qué hace, en simple. Sin tasas: cambian seguido.
+ */
+export const ESPACIOS_AHORRO = {
+  'Nequi': [
+    { id: 'nequi-bolsillo',    nombre: 'Bolsillo',             art: 'un',  icono: 'bolsillo',    desc: 'Para separar y organizar tu plata.' },
+    { id: 'nequi-interesante', nombre: 'Bolsillo Interesante', art: 'un',  icono: 'interesante', desc: 'Un monto a plazo fijo que rinde.', chip: 'A plazo' },
+    { id: 'nequi-meta',        nombre: 'Meta',                 art: 'una', icono: 'meta',        desc: 'Ahorras para algo, con fecha.' },
+    { id: 'nequi-colchon',     nombre: 'Colchón',              art: 'un',  icono: 'colchon',     desc: 'Con candado, para no gastarlo.' },
+  ],
+  'Bancolombia': [
+    { id: 'bancolombia-bolsillo', nombre: 'Bolsillo', art: 'un', icono: 'bolsillo', desc: 'Separas plata dentro de tu cuenta de ahorros.' },
+  ],
+  'Nubank': [
+    { id: 'nu-cajita', nombre: 'Cajita', art: 'una', icono: 'cajita', desc: 'Separas plata de tu saldo y genera rendimiento.' },
+  ],
+  'Daviplata': [
+    { id: 'daviplata-bolsillo', nombre: 'Bolsillo', art: 'un', icono: 'bolsillo', desc: 'Separas plata para una meta, dentro de Daviplata.' },
+  ],
+  'Banco Popular': [
+    { id: 'popular-bolsillo', nombre: 'Bolsillo de Ahorro', art: 'un', icono: 'bolsillo', desc: 'Separas plata dentro de tu cuenta de ahorros.' },
+  ],
+  'Banco AV Villas': [
+    { id: 'avvillas-bolsillo', nombre: 'Bolsillo de Ahorro', art: 'un', icono: 'bolsillo', desc: 'Una alcancía virtual dentro de tu cuenta.' },
+  ],
+  'Scotiabank Colpatria': [
+    { id: 'colpatria-bolsillo', nombre: 'Bolsillo', art: 'un', icono: 'bolsillo', desc: 'Separas plata dentro de tu cuenta principal.' },
+  ],
+};
+
+/**
  * Marcas globales de suscripciones y servicios (MK.2, ADR 025 D2/D4).
  *
  * Cada entrada tiene:

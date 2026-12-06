@@ -5458,6 +5458,12 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
 .tviva-agrega .papel__fila { min-height: 52px; padding: 8px 12px; border-radius: 14px; background: var(--fk-tecla-bg); }
 .tviva-agrega :is(.papel__k-chico, .papel__sub) { color: var(--fk-text-secondary); }
 .tviva-agrega .papel__v-fila { color: var(--fk-text-primary); }
+/* GUA.1 (ADR 217 D5): con una nota debajo ("En tu app lo verás aparte, en
+   tu Bolsillo."), el renglón de arriba («Viaje a Cartagena») pesa más y la
+   nota es la más chica, como en el lienzo. */
+.papel__fila .papel__sub:has(+ .papel__sub--nota) { font-size: 0.875rem; color: var(--fk-text-primary); }
+.papel__fila .papel__sub--nota { font-size: 0.75rem; }
+.tviva-agrega .papel__sub:has(+ .papel__sub--nota) { color: var(--fk-text-primary); }
 
 /* AHO.4c (ADR 216 D2): la ficha de una meta es su tarjeta en grande, con
    los datos como renglones que se tocan, "Tus aportes" y "Aportar" fijo
