@@ -48,28 +48,32 @@ export { diasHastaFecha, planDeReferencia };
  * que se planea como Meta; entran Veterinario, Mantenimiento del hogar, Seguro
  * del hogar y Reparaciones inesperadas; "Útiles escolares" se amplía a
  * "Útiles y uniformes".
+ *
+ * AHO.4f (ADR 216 D10, ADR 023): cada plantilla lleva un ícono de Finko, no
+ * un emoji; se guarda su nombre (`c-carro`). Los emoji ya guardados se
+ * siguen leyendo (`_iconoApartado()`, `detalle.js`).
  */
 export const PLANTILLAS_APARTADO = [
-  { nombre: 'SOAT',                        icono: '🚗' },
-  { nombre: 'Revisión técnico-mecánica',   icono: '📋' },
-  { nombre: 'Mantenimiento del vehículo',  icono: '🔧' },
-  { nombre: 'Impuestos',                   icono: '🧾' },
-  { nombre: 'Impuesto predial',            icono: '🏛️' },
-  { nombre: 'Arriendo',                    icono: '🏠' },
-  { nombre: 'Mercado',                     icono: '🛒' },
-  { nombre: 'Alimento para mascotas',      icono: '🐾' },
-  { nombre: 'Arena para gatos',            icono: '🐱' },
-  { nombre: 'Veterinario',                 icono: '🩺' },
-  { nombre: 'Productos personales',        icono: '🧴' },
-  { nombre: 'Útiles y uniformes',          icono: '🎒' },
-  { nombre: 'Matrícula escolar',           icono: '🎓' },
-  { nombre: 'Mantenimiento del hogar',     icono: '🛠️' },
-  { nombre: 'Seguro del hogar',            icono: '🛡️' },
-  { nombre: 'Reparaciones inesperadas',    icono: '🧰' },
-  { nombre: 'Renovación de documentos',    icono: '🪪' },
-  { nombre: 'Regalos',                     icono: '🎁' },
-  { nombre: 'Cumpleaños',                  icono: '🎂' },
-  { nombre: 'Navidad',                     icono: '🎄' },
+  { nombre: 'SOAT',                        icono: 'c-carro' },
+  { nombre: 'Revisión técnico-mecánica',   icono: 'i-check-circle' },
+  { nombre: 'Mantenimiento del vehículo',  icono: 'i-key' },
+  { nombre: 'Impuestos',                   icono: 'c-recibo' },
+  { nombre: 'Impuesto predial',            icono: 'c-edificio' },
+  { nombre: 'Arriendo',                    icono: 'c-hogar' },
+  { nombre: 'Mercado',                     icono: 'c-mercado' },
+  { nombre: 'Alimento para mascotas',      icono: 'c-mascotas' },
+  { nombre: 'Arena para gatos',            icono: 'c-mascotas' },
+  { nombre: 'Veterinario',                 icono: 'c-salud' },
+  { nombre: 'Productos personales',        icono: 'c-cuidado' },
+  { nombre: 'Útiles y uniformes',          icono: 'c-birrete' },
+  { nombre: 'Matrícula escolar',           icono: 'c-libro' },
+  { nombre: 'Mantenimiento del hogar',     icono: 'i-ajustes' },
+  { nombre: 'Seguro del hogar',            icono: 'c-escudo' },
+  { nombre: 'Reparaciones inesperadas',    icono: 'c-paraguas' },
+  { nombre: 'Renovación de documentos',    icono: 'i-doc' },
+  { nombre: 'Regalos',                     icono: 'c-regalo' },
+  { nombre: 'Cumpleaños',                  icono: 'c-torta' },
+  { nombre: 'Navidad',                     icono: 'i-star' },
 ];
 
 /**

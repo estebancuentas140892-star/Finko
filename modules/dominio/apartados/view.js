@@ -33,6 +33,8 @@ import {
 } from './logic.js';
 import { montosOcultos } from '../../infra/privacidad.js';
 import { htmlVacioCorto, htmlPuente } from '../../ui/orientacion.js';
+import { htmlCalendario } from '../../ui/calendario-finko.js';
+import { cadaFrecuencia } from './detalle.js';
 
 /**
  * Tope de casillas que se dibujan para el plan (DIS.15). Un apartado a dos años
@@ -662,11 +664,16 @@ export const SUGERENCIA_INICIAL = 'Con fecha, Finko calcula cuánto separar en c
  * `normalizarApartado(datos, apartadoExistente)`, la recurrencia vive en su
  * propio toggle sobre la tarjeta).
  *
+ * AHO.4f (ADR 216 D10): en el teléfono (`papel`), la reserva nueva es la
+ * tarjeta viva (`_formApartadoPapel`). Editar sigue con este formulario.
+ *
  * @param {import('../../core/state.js').Apartado|null} [apartado] modo edición si se pasa.
  * @param {string} [frecuenciaPreferida] Pre-selección derivada de S.ingresos (solo al crear).
+ * @param {{ papel?: boolean }} [opciones]
  * @returns {string}
  */
-export function renderFormApartado(apartado = null, frecuenciaPreferida = 'Mensual') {
+export function renderFormApartado(apartado = null, frecuenciaPreferida = 'Mensual', { papel = false } = {}) {
+  if (papel && !apartado) return _formApartadoPapel(frecuenciaPreferida);
   // T4 (A8): las 6 frecuentes a la vista, las otras 14 plegadas.
   // AP.5b (ADR 042 D9): lenguaje de chips-cat compartido en vez del `.chip`
   // pildora suelto. No son radios: el nombre sigue siendo texto libre debajo
@@ -676,7 +683,7 @@ export function renderFormApartado(apartado = null, frecuenciaPreferida = 'Mensu
       <button type="button" class="chip-cat"
               data-action="apartado-plantilla"
               data-nombre="${_esc(p.nombre)}" data-icono="${_esc(p.icono)}">
-        <span class="chip-cat__icono" aria-hidden="true">${_esc(p.icono)}</span>
+        <span class="chip-cat__icono" aria-hidden="true">${iconoCategoria(p.icono)}</span>
         <span class="chip-cat__label">${_esc(p.nombre)}</span>
       </button>`;
 
@@ -761,6 +768,139 @@ export function renderFormApartado(apartado = null, frecuenciaPreferida = 'Mensu
         <button type="submit" class="btn btn-primary">${botonTexto}</button>
       </div>
     </form>`;
+}
+
+/**
+ * Reserva nueva con la tarjeta viva (AHO.4f, ADR 216 D10). La tarjeta arriba
+ * se arma con lo que respondes (la pinta `apartados/index.js` con
+ * `vivaNuevaReserva`): "Un pago que ya sabes que llega" hasta que eliges
+ * para qué pago es; luego su teja con el ícono de Finko, la cifra mientras
+ * se escribe y el camino de aportes con la fecha. Abajo, una pregunta a la
+ * vez: las plantillas en tejas (seis a la vista, "14 más" y "Escribir
+ * otro", que escribe en la tarjeta); "¿Cuánto necesitas reunir?" con el
+ * teclado de Finko, sin fichas; "¿Para cuándo lo necesitas?" con el
+ * calendario y "Sin fecha". La frecuencia viene de tu cobro y se cambia
+ * tocando "Cada mes" en la tarjeta. Completa, la tarjeta es el resumen y
+ * abajo esperan "Agrega si quieres" y "Crear reserva". Los campos son los de
+ * siempre: el `FormData` no cambia (la plantilla elegida no se guarda).
+ *
+ * @param {string} frecuencia la de tu cobro (`frecuenciaPrincipalIngresos`).
+ * @returns {string}
+ */
+function _formApartadoPapel(frecuencia) {
+  const frecs = FRECUENCIAS_APORTE.slice().reverse().map(fr => `
+          <label class="teja-op reserva-teja reserva-teja--frec">
+            <input type="radio" name="frecuenciaAporte" value="${_esc(fr)}"${fr === frecuencia ? ' checked' : ''} />
+            <span class="teja-op__t">${_esc(cadaFrecuencia(fr))}</span>
+          </label>`).join('');
+  return `
+    <form id="form-apartado" novalidate data-preguntas="Nueva reserva" data-resumen-titulo="Así queda tu reserva"
+          data-papel data-papel-viva="reservas" data-papel-vacio="Nueva reserva" data-resumen-opcionales="Dónde lo guardas|Nota">
+      ${_htmlVivaReserva()}
+      <input type="hidden" id="apartado-icono" name="icono" value="" />
+      <div class="reserva-que" data-pregunta="¿Para qué pago te quieres preparar?" data-pregunta-id="plantilla"
+           data-ayuda="Toca uno o escribe el tuyo.">
+        <div class="tejas reserva-tejas" role="radiogroup" aria-label="Para qué pago" data-tejas-ancha=".teja-op">
+          ${_tejasReserva()}
+        </div>
+      </div>
+      <div class="form-group" data-pregunta="¿Cómo se llama ese pago?" data-pregunta-id="nombre" data-papel-escribe
+           data-ayuda="La matrícula, el seguro de la moto, la revisión." data-falta="Ponle un nombre a la reserva.">
+        <label for="apartado-nombre" class="label deuda-escribe__k">¿Cómo se llama ese pago?</label>
+        <textarea id="apartado-nombre" name="nombre" class="input deuda-escribe__in" rows="1" data-enter-sigue
+               placeholder="Ej. Revisión de la moto" required aria-required="true" autocomplete="off"
+               autocapitalize="sentences" enterkeyhint="next" maxlength="60"></textarea>
+      </div>
+      <div class="form-group reserva-monto" data-pregunta="¿Cuánto necesitas reunir?" data-pregunta-id="objetivo" data-resumen="Necesitas"
+           data-falta="Escribe cuánto necesitas. Por ejemplo: 520.000">
+        <label for="apartado-objetivo" class="label">Monto objetivo</label>
+        <input id="apartado-objetivo" name="montoObjetivo" class="input" type="text" inputmode="numeric" data-miles autocomplete="off" placeholder="0" required aria-required="true" />
+      </div>
+      <div class="meta-cuando reserva-cuando" data-pregunta="¿Para cuándo lo necesitas?" data-pregunta-id="fecha" data-elige data-resumen="Para el">
+        <span hidden data-resumen-valor id="apartado-fecha-resumen"></span>
+        <input type="hidden" id="apartado-fecha" name="fechaObjetivo" value="" />
+        <div class="meta-cuando__chips">
+          <button type="button" class="meta-cuando__sin" data-reserva-sin-fecha aria-pressed="false">Sin fecha</button>
+        </div>
+        ${htmlCalendario({ id: 'apartado-calendario' })}
+      </div>
+      <div class="reserva-frec" data-pregunta="¿Cada cuánto puedes aportar?" data-pregunta-id="frecuencia"
+           data-ayuda="Viene de tu cobro. Con otra, cambia el plan de aportes.">
+        <div class="tejas reserva-tejas reserva-frecs" role="radiogroup" aria-label="Cada cuánto aportas">${frecs}
+        </div>
+      </div>
+      ${htmlCampoGuardadoEn({ guardadoEn: null, cuentas: S.cuentas, prefijo: 'apartado' }).replace('data-opcional="Dónde lo guardas"', 'data-opcional="Dónde lo guardas" data-papel-mas="Dónde lo guardas" data-papel-mas-sub="La cuenta y el bolsillo"')}
+      <div class="form-group" data-opcional="Nota" data-pregunta-id="nota" data-titulo-opcional="¿Quieres anotar algo?" data-papel-mas-sub="Por ejemplo: la moto de Andrés">
+        <label for="apartado-nota" class="label">Nota <span class="form-optional">Opcional</span></label>
+        <input id="apartado-nota" name="nota" class="input" type="text" maxlength="80"
+               placeholder="Ej.: la moto de Andrés" value="" />
+      </div>
+      <p class="tviva-pista">Toca un dato de tu reserva para cambiarlo.</p>
+      <div class="tviva-agrega" data-papel-extra></div>
+      <div class="modal__footer modal__footer--principal">
+        <button type="button" class="btn btn-ghost" data-action="modal-close">Cancelar</button>
+        <button type="submit" class="btn btn-primary">${icon('check-circle')}Crear reserva</button>
+      </div>
+    </form>`;
+}
+
+/**
+ * AHO.4f (ADR 216 D10): la tarjeta viva de la reserva nueva (oculta: en el
+ * teléfono la arma `ui/preguntas.js`). La teja (se toca para elegir otro
+ * pago), lo que dice arriba ("Tu reserva", "Necesitas"), el nombre (se
+ * escribe aquí con "Escribir otro"), la cifra, el camino y las fichas los
+ * pinta `apartados/index.js` con `vivaNuevaReserva` (`detalle.js`).
+ * @returns {string}
+ */
+function _htmlVivaReserva() {
+  return `
+      <div class="tviva tviva--reserva" data-papel-hoja hidden>
+        <div class="papel__hoja tviva__tarjeta" id="reserva-viva">
+          <div class="tviva__cab">
+            <button type="button" class="tviva__teja" id="reserva-viva-teja" data-preguntas-ir="plantilla" data-papel-de="plantilla" data-papel-tira-teja aria-label="Elegir para qué pago es"></button>
+            <div class="tviva__cab-txt">
+              <p class="tviva__eyebrow" id="reserva-viva-k" data-papel-tira-k>Tu reserva</p>
+              <p class="tviva__titulo reserva-viva__lema" id="reserva-viva-lema">Un pago que ya sabes que llega</p>
+              <button type="button" class="papel__l tviva__titulo meta-viva__nombre" id="reserva-viva-nombre" data-preguntas-ir="nombre" data-papel-de="nombre" data-papel-cede="nombre" data-papel-falta="para qué pago" data-papel-tira-t></button>
+              <div class="tviva__ranura" data-papel-ranura="nombre"></div>
+              <button type="button" class="papel__l tviva__cifra" id="reserva-viva-objetivo" data-preguntas-ir="objetivo" data-papel-de="objetivo" data-papel-falta="cuánto" data-papel-cifra></button>
+            </div>
+          </div>
+          <div class="tviva__cuando" id="reserva-viva-cuando" data-papel-de="fecha" data-papel-falta="para cuándo"></div>
+          <div class="tviva__chips" id="reserva-viva-chips"></div>
+        </div>
+      </div>`;
+}
+
+/**
+ * AHO.4f (ADR 216 D10): las plantillas en tejas con su ícono de Finko. Las
+ * seis frecuentes a la vista; las demás esperan detrás de "14 más"; al
+ * final, "Escribir otro" (su nombre se escribe en la tarjeta).
+ * @returns {string}
+ */
+function _tejasReserva() {
+  const teja = (p, extra) => `
+          <label class="teja-op reserva-teja${extra ? ' reserva-teja--extra' : ''}"${extra ? ' hidden' : ''}>
+            <input type="radio" name="plantilla" value="${_esc(p.nombre)}" data-icono="${_esc(p.icono)}" />
+            <span class="teja-op__teja" aria-hidden="true">${iconoCategoria(p.icono)}</span>
+            <span class="teja-op__t" data-teja-nombre>${_esc(p.nombre)}</span>
+          </label>`;
+  const frecuentes = PLANTILLAS_APARTADO_FRECUENTES.map(n => PLANTILLAS_APARTADO.find(p => p.nombre === n)).filter(Boolean);
+  const resto = PLANTILLAS_APARTADO.filter(p => !PLANTILLAS_APARTADO_FRECUENTES.includes(p.nombre));
+  const mas = resto.length === 0 ? '' : `
+          <button type="button" class="teja-op reserva-teja reserva-teja--punteada reserva-teja--mas" data-reserva-mas aria-expanded="false" aria-label="Ver las otras ${resto.length} plantillas">
+            <span class="teja-op__teja" aria-hidden="true">${icon('chevron-down')}</span>
+            <span class="reserva-teja__txt" aria-hidden="true"><span class="teja-op__t">${resto.length} más</span><span class="reserva-teja__s">Arriendo, matrícula…</span></span>
+          </button>`;
+  return frecuentes.map(p => teja(p, false)).join('')
+    + resto.map(p => teja(p, true)).join('')
+    + mas
+    + `
+          <label class="teja-op reserva-teja reserva-teja--punteada reserva-teja--otro">
+            <input type="radio" name="plantilla" value="" data-icono="i-apartados" />
+            <span class="teja-op__teja" aria-hidden="true">${icon('edit')}</span>
+            <span class="reserva-teja__txt"><span class="teja-op__t">Escribir otro</span><span class="reserva-teja__s">Con tu nombre</span></span>
+          </label>`;
 }
 
 /**

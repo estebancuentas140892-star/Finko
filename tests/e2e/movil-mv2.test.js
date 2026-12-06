@@ -1428,48 +1428,7 @@ test.describe('MV2.30 - Inversión en el teléfono (ADR 133 D6)', () => {
   });
 });
 
-test.describe('MV2.30 - la hoja "Nueva reserva" (ADR 133 D7)', () => {
-  test.use({ viewport: { width: 390, height: 844 } });
-
-  test('las plantillas llenan el nombre, "N más" abre las otras y la frecuencia se elige a la vista', async ({ page }) => {
-    await sembrar(page, estadoBase({ cuentas: CUENTAS, apartados: [{
-      id: 'r0', nombre: 'Predial', icono: '🏠', montoActual: 0, montoObjetivo: 900_000, fechaObjetivo: null,
-      frecuenciaAporte: 'Mensual', recurrente: false, periodoMeses: null, completado: false, fechaCreacion: '2026-03-01T00:00:00.000Z',
-    }] }));
-    await page.goto('/#apartados');
-    await expect(page.locator('#sec-apartados.active')).toBeVisible({ timeout: 10_000 });
-    await page.click('.nav-item--registrar');
-    const form = page.locator('#modal-apartado[data-open] form');
-    await expect(form.locator('.reserva-form__pregunta')).toHaveText('¿Para qué pago te quieres preparar?');
-
-    await form.locator('[data-action="apartado-plantilla"][data-nombre="SOAT"]').click();
-    await expect(form.locator('#apartado-nombre')).toHaveValue('SOAT');
-
-    await form.locator('.chip-cat--mas').click();
-    await expect(form.locator('.chips-mas [data-action="apartado-plantilla"]').first()).toBeVisible();
-
-    // ADR 142 D5 (FORM.2g): de a una pregunta; la fecha y la frecuencia, en el resumen.
-    await form.locator('[data-preguntas-seguir]').click();
-    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cuánto necesitas reunir?');
-    await form.locator('#apartado-objetivo').fill('520.000');
-    await form.locator('[data-preguntas-seguir]').click();
-    await expect(form.locator('[data-preguntas-t]')).toHaveText('Así queda tu reserva');
-    await form.locator('[data-preguntas-ir]', { hasText: 'Cada cuánto aportas' }).click();
-    // Elegir una opción responde y vuelve solo al resumen.
-    await form.locator('.familia-segmento__op', { hasText: 'Quincenal' }).click();
-    await expect(form.locator('[data-preguntas-t]')).toHaveText('Así queda tu reserva');
-    await form.locator('[data-preguntas-ir]', { hasText: 'Para cuándo' }).click();
-    await form.locator('#apartado-fecha-finko').click();
-    for (let i = 0; i < 4; i++) await form.locator('#apartado-fecha-mini [data-calf-mover="1"]').click();
-    await form.locator('#apartado-fecha-mini [data-calf-dia$="-15"]').click();
-    await expect(form.locator('#apartado-sugerencia-live')).toContainText('por quincena');
-    await form.locator('[data-preguntas-seguir]').click();
-
-    await form.locator('button[type="submit"]').click();
-    await expect(page.locator('#modal-apartado[data-open]')).toHaveCount(0);
-    await expect(page.locator('.reserva-fila .reserva-fila__nombre', { hasText: 'SOAT' })).toBeVisible();
-  });
-});
+// MV2.30 (la hoja "Nueva reserva") vive desde AHO.4f en ahorro-reserva-nueva.test.js.
 
 test.describe('CYA.1 - Calendario en el teléfono (ADR 211)', () => {
   test.use({ viewport: { width: 390, height: 844 } });

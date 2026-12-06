@@ -20,17 +20,20 @@ import { confirmar } from '../../ui/confirm.js';
 import { resolverPagoConPreferida, mensajeSinSaldo } from '../../infra/cuenta-helper.js';
 import { wireIconoPicker, setIconoPickerValor } from '../../infra/icon-picker.js';
 import { f, fechaLegible, hoy, esc as _esc } from '../../infra/utils.js';
+import { mostrarToast } from '../../ui/toast.js';
+import { iconoCategoria } from '../../infra/icons.js';
+import { montarCalendario } from '../../ui/calendario-finko.js';
 import {
   validarApartado, normalizarApartado, validarAbonoApartado,
   calcularProgreso, calcularAporteSugerido, reiniciarCiclo,
-  frecuenciaPrincipalIngresos, alternarRecurrencia, gastoDeReservaUsada,
+  frecuenciaPrincipalIngresos, alternarRecurrencia, gastoDeReservaUsada, PLANTILLAS_APARTADO,
 } from './logic.js';
 import {
   renderListaApartados, renderFormApartado, renderFormAporteApartado,
-  renderNudgeApartadosProximos, desdeMiles, SUGERENCIA_INICIAL,
+  renderNudgeApartadosProximos, desdeMiles, SUGERENCIA_INICIAL, reservasEnTelefono,
 } from './view.js';
 import { renderBannerProposito } from '../../ui/proposito.js';
-import { htmlDetalleApartado } from './detalle.js';
+import { htmlDetalleApartado, vivaNuevaReserva, fechaCortaReserva } from './detalle.js';
 
 // ── HANDLERS: CREAR / ELIMINAR ───────────────────────────────────
 
@@ -93,17 +96,36 @@ function _guardarApartado() {
 
   const idEdit = form.dataset.id || null;
 
+  let nuevaId = null;
   if (idEdit) {
     const existente = S.apartados.find(a => a.id === idEdit);
     editar('apartados', idEdit, normalizarApartado(datos, existente));
   } else {
-    guardar('apartados', normalizarApartado(datos));
+    nuevaId = guardar('apartados', normalizarApartado(datos))?.id ?? null;
   }
 
   const overlay = document.getElementById('modal-apartado');
   if (overlay) cerrarModal(overlay);
 
   renderListaApartados();
+  // AHO.4f (ADR 216 D9 y D10): con la tarjeta viva, el aviso dice el primer
+  // aporte y trae "Deshacer".
+  if (form.matches('[data-papel-viva]') && nuevaId) {
+    const viva = vivaNuevaReserva({ objetivo: datos.montoObjetivo, fecha: datos.fechaObjetivo ?? '', frecuencia: datos.frecuenciaAporte });
+    mostrarToast({
+      titulo: `Creaste la reserva ${datos.nombre.trim()}`,
+      detalle: viva.aviso,
+      tono: 'ok',
+      accion: {
+        texto: 'Deshacer',
+        alTocar: () => {
+          eliminar('apartados', nuevaId);
+          renderListaApartados();
+        },
+      },
+    });
+    return;
+  }
   // T11 (A9): crear un apartado no mueve dinero (nace en $0 y no toca ninguna
   // cuenta). El anuncio dice cuál es el paso que falta, en vez de dar por
   // hecho que el usuario ya apartó algo.
@@ -243,7 +265,8 @@ function _aplicarPlantilla(el) {
   const icono  = el.dataset.icono ?? '';
   const nombreInput = form.querySelector('[name="nombre"]');
   if (nombreInput) nombreInput.value = nombre;
-  setIconoPickerValor(form.querySelector('[data-icono-picker="apartado-icono"]'), icono, _esc(icono));
+  // AHO.4f (ADR 216 D10): la plantilla trae un ícono de Finko, no un emoji.
+  setIconoPickerValor(form.querySelector('[data-icono-picker="apartado-icono"]'), icono, /^[a-z]-/.test(icono) ? iconoCategoria(icono) : _esc(icono));
   form.querySelector('[name="montoObjetivo"]')?.focus();
 }
 
@@ -419,7 +442,8 @@ function _inyectarFormApartado(apartado = null) {
   if (!body) return;
 
   const frecuenciaPreferida = frecuenciaPrincipalIngresos(S.ingresos);
-  body.innerHTML = renderFormApartado(apartado, frecuenciaPreferida);
+  const papel = !apartado && reservasEnTelefono();
+  body.innerHTML = renderFormApartado(apartado, frecuenciaPreferida, { papel });
 
   const form = body.querySelector('#form-apartado');
   if (!form) return;
@@ -430,6 +454,10 @@ function _inyectarFormApartado(apartado = null) {
     e.preventDefault();
     _guardarApartado();
   });
+  if (papel) {
+    _wireReservaPapel(form);
+    return;
+  }
 
   // Recalcular el aporte sugerido cada vez que cambian monto, fecha o frecuencia.
   form.addEventListener('input', _actualizarSugerenciaLive);
@@ -440,6 +468,115 @@ function _inyectarFormApartado(apartado = null) {
   // no hace falta resetIconoPicker (a diferencia de Metas, que reusa un form
   // singleton entre aperturas).
   wireIconoPicker(form.querySelector('[data-icono-picker="apartado-icono"]'));
+}
+
+/** AHO.4f: qué se ve de la tarjeta en cada pregunta; lo demás es la tarjeta completa. */
+const _FASE_RESERVA = { plantilla: 'que', nombre: 'escribe', objetivo: 'cifra', fecha: 'cuando', frecuencia: 'cuando' };
+
+/**
+ * AHO.4f (ADR 216 D10): cablea la reserva nueva con la tarjeta viva. Tocar
+ * una plantilla pone el nombre y su ícono (el motor sigue a lo que falta);
+ * "Escribir otro" deja el nombre para escribirlo en la tarjeta; "14 más"
+ * muestra las demás. Elegir un día o "Sin fecha" sigue. Cada pregunta dice
+ * qué se ve de la tarjeta (`data-viva-fase`).
+ * @param {HTMLFormElement} form
+ */
+function _wireReservaPapel(form) {
+  const pintar = () => _pintarVivaReserva(form);
+  form.addEventListener('preguntas:ir', (e) => _faseVivaReserva(form, e.detail?.id));
+  const nombre = form.querySelector('#apartado-nombre');
+  const icono = form.querySelector('#apartado-icono');
+  form.querySelector('.reserva-que')?.addEventListener('change', (e) => {
+    const r = e.target.closest('input[name="plantilla"]');
+    if (!r || !nombre || !icono) return;
+    if (r.value) nombre.value = r.value;
+    // "Escribir otro" borra el nombre de una plantilla; uno propio se queda.
+    else if (PLANTILLAS_APARTADO.some(p => p.nombre === nombre.value.trim())) nombre.value = '';
+    icono.value = r.dataset.icono ?? '';
+    nombre.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  form.querySelector('[data-reserva-mas]')?.addEventListener('click', (e) => {
+    const mas = e.currentTarget;
+    const extras = [...form.querySelectorAll('.reserva-teja--extra')];
+    extras.forEach((t) => { t.hidden = false; });
+    mas.hidden = true;
+    mas.setAttribute('aria-expanded', 'true');
+    form.dispatchEvent(new CustomEvent('preguntas:medir'));
+    extras[0]?.querySelector('input')?.focus();
+  });
+
+  const fecha = form.querySelector('#apartado-fecha');
+  const sinFecha = form.querySelector('[data-reserva-sin-fecha]');
+  const dicho = form.querySelector('#apartado-fecha-resumen');
+  const calendario = form.querySelector('#apartado-calendario');
+  const elegir = (iso, origen) => {
+    if (!fecha) return;
+    fecha.value = iso;
+    sinFecha?.setAttribute('aria-pressed', String(!iso));
+    if (dicho) dicho.textContent = iso ? fechaCortaReserva(iso) : 'Sin fecha';
+    fecha.dispatchEvent(new Event('input', { bubbles: true }));
+    origen?.dispatchEvent(new CustomEvent('preguntas:elegido', { bubbles: true }));
+  };
+  const mostrarFecha = montarCalendario(calendario, {
+    valor: '',
+    alElegir: (iso) => elegir(iso, calendario),
+  });
+  sinFecha?.addEventListener('click', () => {
+    mostrarFecha('');
+    elegir('', sinFecha);
+  });
+  form.addEventListener('input', pintar);
+  form.addEventListener('change', pintar);
+  pintar();
+}
+
+/**
+ * AHO.4f (ADR 216 D3): con cada pregunta, la tarjeta dice lo de ahora: "Tu
+ * reserva" con el nombre grande, o "Necesitas" con la cifra mientras se
+ * escribe cuánto y se elige cuándo. Corre antes de que el motor pinte (así
+ * la tira dice lo mismo).
+ * @param {HTMLFormElement} form
+ * @param {string} [id]
+ */
+function _faseVivaReserva(form, id) {
+  const fase = _FASE_RESERVA[id] ?? 'lista';
+  form.dataset.vivaFase = fase;
+  const k = form.querySelector('#reserva-viva-k');
+  if (k) k.textContent = fase === 'cifra' || fase === 'cuando' ? 'Necesitas' : 'Tu reserva';
+}
+
+/**
+ * AHO.4f (ADR 216 D10): pinta la tarjeta viva de la reserva nueva con lo
+ * respondido: la teja, el nombre, la cifra, el camino y las fichas.
+ * @param {HTMLFormElement} form
+ */
+function _pintarVivaReserva(form) {
+  if (!form.querySelector('[data-papel-hoja]')) return;
+  const valor = (sel) => form.querySelector(sel)?.value ?? '';
+  const nombre = valor('#apartado-nombre').trim();
+  const objetivo = desdeMiles(valor('#apartado-objetivo')) ?? 0;
+  const viva = vivaNuevaReserva({
+    nombre,
+    icono: valor('#apartado-icono'),
+    objetivo,
+    fecha: valor('#apartado-fecha'),
+    sinFecha: form.querySelector('[data-reserva-sin-fecha]')?.getAttribute('aria-pressed') === 'true',
+    frecuencia: form.querySelector('input[name="frecuenciaAporte"]:checked')?.value ?? 'Mensual',
+  });
+  const poner = (sel, html) => {
+    const el = form.querySelector(sel);
+    if (el && el.innerHTML !== html) el.innerHTML = html;
+  };
+  poner('#reserva-viva-teja', viva.teja);
+  poner('#reserva-viva-nombre', _esc(nombre));
+  poner('#reserva-viva-objetivo', viva.cifra);
+  poner('#reserva-viva-cuando', viva.cuando);
+  poner('#reserva-viva-chips', viva.chips);
+  const lema = form.querySelector('#reserva-viva-lema');
+  if (lema) lema.hidden = Boolean(nombre);
+  form.querySelector('#reserva-viva-teja')?.setAttribute('aria-label', nombre ? `${nombre}. Elegir otro pago` : 'Elegir para qué pago es');
+  form.querySelector('#reserva-viva-nombre')?.setAttribute('aria-label', `${nombre}. Cambiar el nombre`);
+  form.querySelector('#reserva-viva-objetivo')?.setAttribute('aria-label', objetivo > 0 ? `Necesitas ${f(objetivo)}. Cambiar` : 'Cuánto necesitas');
 }
 
 export function initApartados() {

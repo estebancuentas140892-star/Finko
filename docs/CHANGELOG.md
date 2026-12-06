@@ -12,6 +12,17 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(apartados): AHO.4f, reserva nueva con la tarjeta viva y los íconos de Finko · 2026-12-06
+
+[ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md) D10. Fichas: [`contexto/apartados.md`](contexto/apartados.md). SW v916. Bajo 1024px, "Nueva reserva" deja el formulario de preguntas de ADR 133 D7 y es la tarjeta viva de reservas.
+
+- **Las plantillas en tejas con íconos de Finko**: seis a la vista (SOAT, Impuestos, Impuesto predial, Útiles y uniformes, Regalos, Navidad), "14 más" (abre las demás) y "Escribir otro" (el nombre se escribe en la tarjeta). Tocar una pone el nombre y el ícono y sigue. La teja de la tarjeta se toca para elegir otro pago.
+- **El dato del ícono cambia de forma**: `PLANTILLAS_APARTADO` guarda el nombre de un ícono de Finko (`c-carro`, `i-star`), no un emoji, también en escritorio; los emoji ya guardados se siguen leyendo. "Escribir otro" guarda `i-apartados`.
+- **La tarjeta**: "Un pago que ya sabes que llega" hasta que hay nombre; "Necesitas" con la cifra mientras se escribe cuánto (sin fichas); con el día, el camino: "4 aportes de $130.000 · uno al mes". "Cada mes" sale de tu cobro y se toca en la tarjeta para cambiarlo.
+- **Completa, la tarjeta es el resumen**: las fichas de la cifra, la fecha y "Cada mes"; "Agrega si quieres" con dónde lo guardas y la nota; "Crear reserva". El aviso: "Creaste la reserva SOAT" · "Tu primer aporte: $130.000 el 5 de enero", con "Deshacer".
+- **El motor**: el evento `preguntas:medir` vuelve a medir si la tarjeta cabe (lo usa "14 más"); la teja ancha de `ui/tejas.js` también en las plantillas ("Mantenimiento del vehículo" toma la fila).
+- **Pruebas**: `ahorro-reserva-nueva.test.js` (reemplaza MV2.30 de `movil-mv2.test.js`); a 320 px con la letra al 130 % y en axe con zonas de 44 px en los dos temas. Editar una reserva y el escritorio siguen con su formulario.
+
 ### feat(ahorro): AHO.4e, aportar al fondo y tu compromiso con la tarjeta viva · 2026-12-05
 
 [ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md) D8 y D14. Fichas: [`contexto/ahorro.md`](contexto/ahorro.md). SW v915. Bajo 1024px, aportar al fondo deja la libreta verde de AHO.1f y tu compromiso deja el formulario de siempre: los dos son la tarjeta viva del fondo.

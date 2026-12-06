@@ -20,7 +20,9 @@
 import { f, fechaLegible, hoy, esc as _esc } from '../../infra/utils.js';
 import { iconoCategoria } from '../../infra/icons.js';
 import { SALDO_MASCARA_CUENTA } from '../../infra/render.js';
-import { estadoDeBolsa } from '../../infra/bolsas.js';
+import { estadoDeBolsa, diasHastaFecha } from '../../infra/bolsas.js';
+import { fechasAportePlan } from '../../infra/vencimientos.js';
+import { htmlCifraViva, htmlCaminoViva, htmlLineaViva, htmlFichaViva } from '../../ui/tarjeta-viva.js';
 import {
   estaListoParaReiniciar,
   calcularProgreso,
@@ -244,4 +246,99 @@ export function htmlDetalleApartado(apartado) {
     <div class="detalle-fila__peligro">${boton('eliminar-apartado', `${_icono('i-trash')}Eliminar esta reserva`, 'btn btn-ghost detalle-fila__accion--peligro')}
       <p class="detalle-gasto__al-borrar">Te pediremos confirmar.</p>
     </div>`;
+}
+
+// ── AHO.4f (ADR 216 D10): la reserva nueva con la tarjeta viva ────
+
+const _MES_LARGO = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+/** "15 mar": la fecha corta del final del camino. */
+function _fechaCamino(iso) {
+  return `${Number(iso.slice(8, 10))} ${_MES_LARGO[Number(iso.slice(5, 7)) - 1].slice(0, 3)}`;
+}
+
+const _CADA = { Diario: 'Cada día', Semanal: 'Cada semana', Quincenal: 'Cada quincena', Mensual: 'Cada mes' };
+
+/**
+ * "Cada mes": cada cuánto aportas, como lo dice la ficha de la tarjeta y su
+ * pregunta (AHO.4f).
+ * @param {string} frecuencia una de `FRECUENCIAS_APORTE`.
+ * @returns {string}
+ */
+export function cadaFrecuencia(frecuencia) {
+  return _CADA[frecuencia] ?? _CADA.Mensual;
+}
+
+/**
+ * "15 de marzo" o, a 330 días o más, "15 de marzo de 2028": la fecha de la
+ * ficha de la tarjeta y del aviso (AHO.4f).
+ * @param {string} iso
+ * @param {string} [hoyISO=hoy()]
+ * @returns {string}
+ */
+export function fechaCortaReserva(iso, hoyISO = hoy()) {
+  const lejos = (diasHastaFecha(iso, hoyISO) ?? 0) >= 330;
+  return `${Number(iso.slice(8, 10))} de ${_MES_LARGO[Number(iso.slice(5, 7)) - 1]}${lejos ? ` de ${iso.slice(0, 4)}` : ''}`;
+}
+
+/**
+ * La tarjeta viva de "Nueva reserva" (AHO.4f, ADR 216 D10): lo que dice
+ * cada pieza mientras se responde. La teja con el ícono de Finko del pago
+ * (punteada hasta que se elige), la cifra con su lectura, el camino de
+ * aportes que caben antes de la fecha ("3 aportes de $173.334 · uno al
+ * mes") y las fichas de la tarjeta completa, que se tocan; "Cada mes" sale
+ * de tu cobro y se toca para cambiarlo. También el aviso al crearla. Lo
+ * pinta `apartados/index.js`; qué se ve en cada pregunta lo decide el CSS
+ * (`data-viva-fase`).
+ *
+ * @param {{ nombre?: string, icono?: string, objetivo: number, fecha: string,
+ *   sinFecha?: boolean, frecuencia: string }} d
+ * @param {string} [hoyISO=hoy()]
+ * @returns {{ teja: string, cifra: string, cuando: string, chips: string, aviso: string }}
+ *   HTML de cada pieza; `aviso`, la línea de debajo del aviso al crearla.
+ */
+export function vivaNuevaReserva(d, hoyISO = hoy()) {
+  const objetivo = Math.max(0, Number(d.objetivo) || 0);
+  const frecuencia = _CADA[d.frecuencia] ? d.frecuencia : 'Mensual';
+  const dias = d.fecha ? diasHastaFecha(d.fecha, hoyISO) : null;
+
+  // El pago al final del camino: los aportes que caben antes (D10).
+  let cuando = '';
+  let aviso = 'Aporta cuando quieras';
+  if (d.fecha && dias !== null && dias <= 0) {
+    cuando = htmlLineaViva({ texto: 'Elige un día después de hoy: así caben tus aportes.', icono: 'i-alert', tono: 'alerta' });
+  } else if (d.fecha && objetivo > 0) {
+    const sug = calcularAporteSugerido({ montoObjetivo: objetivo, montoActual: 0, fechaObjetivo: d.fecha, frecuenciaAporte: frecuencia }, hoyISO);
+    if (sug) {
+      const n = sug.numPeriodos;
+      cuando = htmlCaminoViva({
+        n,
+        hasta: _fechaCamino(d.fecha),
+        plan: `${n} ${n === 1 ? 'aporte' : 'aportes'} de ${f(sug.aportePorPeriodo)}`,
+        resto: n === 1 ? '' : ` · uno ${sug.etiquetaPeriodo}`,
+        despues: dias > 1 ? ` · en ${dias} días` : '',
+      });
+      const primero = fechasAportePlan({ faltante: objetivo, fechaObjetivoISO: d.fecha, frecuencia, hoyISO })[0];
+      if (primero) aviso = `Tu primer aporte: ${f(sug.aportePorPeriodo)} el ${fechaCortaReserva(primero.fecha, hoyISO)}`;
+    }
+  } else if (d.sinFecha) {
+    cuando = htmlLineaViva({ texto: 'Sin fecha: aportas cuando quieras, sin plan de aportes.', icono: 'i-info' });
+  }
+
+  // Completa, la tarjeta es el resumen: cada dato se toca (D2).
+  const fechaTxt = d.fecha ? fechaCortaReserva(d.fecha, hoyISO) : '';
+  const cada = cadaFrecuencia(frecuencia);
+  const chips = [
+    objetivo > 0 ? htmlFichaViva({ texto: f(objetivo), pregunta: 'objetivo', etiqueta: `Necesitas ${f(objetivo)}. Cambiar` }) : '',
+    d.fecha || d.sinFecha ? htmlFichaViva({ texto: d.fecha ? fechaTxt : 'Sin fecha', pregunta: 'fecha', etiqueta: `${d.fecha ? `Para el ${fechaTxt}` : 'Sin fecha'}. Cambiar` }) : '',
+    htmlFichaViva({ texto: cada, pregunta: 'frecuencia', etiqueta: `Aportas ${cada.toLowerCase()}. Cambiar`, icono: 'i-chevron-down', clase: 'reserva-viva__frec' }),
+  ].join('');
+
+  return {
+    teja: d.icono ? iconoCategoria(d.icono) : '',
+    cifra: htmlCifraViva(objetivo, { caret: 'objetivo', vacio: 'Escribe la cifra' }),
+    cuando,
+    chips,
+    aviso,
+  };
 }

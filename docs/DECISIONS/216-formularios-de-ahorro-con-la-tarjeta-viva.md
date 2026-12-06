@@ -1,6 +1,6 @@
 # ADR 216 - Los formularios de Ahorro con la tarjeta viva
 
-**Estado:** Aceptada el 2026-12-05. En aplicación por rebanadas: AHO.4a (aportar a una meta), AHO.4b (nueva meta y editar), AHO.4c (la ficha y cambiar solo la fecha), AHO.4d (activar y ajustar el fondo) y AHO.4e (aportar al fondo y tu compromiso) el 2026-12-05.
+**Estado:** Aceptada el 2026-12-05. En aplicación por rebanadas: AHO.4a (aportar a una meta), AHO.4b (nueva meta y editar), AHO.4c (la ficha y cambiar solo la fecha), AHO.4d (activar y ajustar el fondo) y AHO.4e (aportar al fondo y tu compromiso) el 2026-12-05; AHO.4f (reserva nueva) el 2026-12-06.
 **Fecha:** 2026-12-05
 **Autores:** el pedido de Esteban ("apliquemos todos los cambios sugeridos en este enlace"), con el lienzo de Claude Design "Finko · Formularios de Ahorro" (`https://claude.ai/artifact/VF3Y9e9MS8AzhTRAPsizCJ`, fuera del repo; diagnóstico, lenguaje, Metas, Fondo, Reservas, Inversión, campos y estados, oscuro, pruebas de ancho y letra, antes y después); Claude Opus 5.5 (implementación).
 **Relación:** **Revisa**, solo bajo 1024px, el [ADR 212](212-ahorro-del-lienzo.md) D5 (la libreta de una meta), D7 (nueva meta en papel), D8 (aportar a una meta en papel) y D9 (aportar al fondo en papel): el papel deja Ahorro y en su lugar va la tarjeta viva. **Revisa** el [ADR 062](062-toast-de-consecuencia-en-abono-y-aporte.md) para los aportes de Ahorro: el aviso dice la cifra y cómo quedó, y trae "Deshacer". **Extiende** el motor de preguntas y papel de los [ADR 208](208-papel-y-teclado.md) y [209](209-un-papel-para-cada-operacion.md) con una piel nueva. **Aplica** el [ADR 023](023-lenguaje-de-iconografia-propio.md) a las plantillas de reserva. Respeta el [ADR 009](009-consolidado-de-ahorro.md) (aportar al fondo no descuenta saldo) y la identidad del [ADR 127](127-identidad-bosque-y-sol.md). Escritorio no cambia.
@@ -165,3 +165,13 @@ A 320 px con la letra al 130 %, nada se sale ni se parte: lo que no cabe baja de
 - **La pastilla "Sigue en tus cuentas" no agranda la fila de "Apartas"**: así la tarjeta compacta cabe a 393 px sin recogerse en la tira. El fondo no tiene teja: su tira empieza por lo que dice.
 - **El botón con la cifra baja de renglón** en la tarjeta viva (D14), también en metas.
 - **Sale la libreta verde de AHO.1f** ([ADR 212](212-ahorro-del-lienzo.md) D9): `papelAporteFondo()`, su CSS y el color "verde" del papel.
+
+**AHO.4f (reserva nueva):**
+
+- **Editar una reserva sigue con el formulario de siempre**: el lienzo dibuja crearla, no editarla.
+- **Los íconos de las catorce plantillas que el lienzo no dibuja** son del sprite de Finko: la revisión técnico-mecánica `i-check-circle`, el mantenimiento del vehículo `i-key`, el del hogar `i-ajustes`, los documentos `i-doc`; Arriendo `c-hogar`, Matrícula `c-libro`, Reparaciones `c-paraguas`, Cumpleaños `c-torta`. El escritorio guarda lo mismo: el dato es uno solo y allí la ficha de la plantilla no muestra el ícono.
+- **"Escribir otro" guarda `i-apartados`** (el del lienzo) y deja el nombre de una plantilla vacío para escribirlo; un nombre propio se queda.
+- **La teja de la tarjeta se toca** para volver a las plantillas: es el único modo de cambiar el pago sin borrar el nombre.
+- **La frecuencia es una pregunta que no se pregunta**: viene marcada con tu cobro y solo se abre tocando "Cada mes"; sus opciones dicen "Cada mes", "Cada quincena", "Cada semana" y "Cada día".
+- **El camino usa el cálculo de siempre** (`calcularAporteSugerido`, días del período desde hoy), no las fechas de fin de mes del prototipo; el primer aporte del aviso es el primero de ese plan.
+- **Hoy o una fecha pasada** lo dice en ámbar en la tarjeta: "Elige un día después de hoy: así caben tus aportes."

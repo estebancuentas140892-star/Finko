@@ -4834,7 +4834,7 @@ test.describe('Reservas - la lista se ordena por urgencia (ADR 083)', () => {
 
 test.describe('Apartados - selector de ícono compacto (CAT.2c)', () => {
 
-  test('crear un apartado con una plantilla rápida conserva su emoji propio', async ({ page }) => {
+  test('crear un apartado con una plantilla rápida lleva su ícono de Finko (AHO.4f)', async ({ page }) => {
     await saltearOnboarding(page);
     await page.goto('/#apartados');
     await page.waitForSelector('#sec-apartados.active', { timeout: 10_000 });
@@ -4842,8 +4842,8 @@ test.describe('Apartados - selector de ícono compacto (CAT.2c)', () => {
     await page.waitForSelector('#modal-apartado[data-open]');
 
     const form = page.locator('#modal-apartado-body form');
-    // La plantilla SOAT (🚗) rellena nombre + ícono sin pasar por la grilla
-    // del picker: el emoji curado de la plantilla se conserva tal cual.
+    // La plantilla SOAT rellena nombre + ícono sin pasar por la grilla del
+    // picker: desde AHO.4f (ADR 216 D10) es el ícono de Finko, no un emoji.
     await form.locator('[data-action="apartado-plantilla"][data-nombre="SOAT"]').click();
     await expect(form.locator('#apartado-nombre')).toHaveValue('SOAT');
     await form.locator('#apartado-objetivo').fill('300000');
@@ -4854,7 +4854,7 @@ test.describe('Apartados - selector de ícono compacto (CAT.2c)', () => {
     const titulo = page.locator('#lista-apartados .apartado-card__nombre');
     await expect(titulo).toContainText('SOAT');
     // DIS.15: retirado el anillo, la identidad vive en el glifo de la cabecera.
-    await expect(page.locator('#lista-apartados .apartado-card__glifo')).toContainText('🚗');
+    await expect(page.locator('#lista-apartados .apartado-card__glifo use[href="#c-carro"]')).toHaveCount(1);
   });
 
   test('crear un apartado con nombre propio y un ícono elegido en el picker', async ({ page }) => {
@@ -4881,7 +4881,7 @@ test.describe('Apartados - selector de ícono compacto (CAT.2c)', () => {
     await expect(page.locator('#lista-apartados .apartado-card__glifo use[href="#c-carro"]')).toHaveCount(1);
   });
 
-  test('elegir una plantilla y luego cambiar el ícono a mano reemplaza el emoji de la plantilla', async ({ page }) => {
+  test('elegir una plantilla y luego cambiar el ícono a mano reemplaza el de la plantilla', async ({ page }) => {
     await saltearOnboarding(page);
     await page.goto('/#apartados');
     await page.waitForSelector('#sec-apartados.active', { timeout: 10_000 });
@@ -4890,7 +4890,7 @@ test.describe('Apartados - selector de ícono compacto (CAT.2c)', () => {
 
     const form = page.locator('#modal-apartado-body form');
     await form.locator('[data-action="apartado-plantilla"][data-nombre="Regalos"]').click();
-    // El usuario se arrepiente del emoji de la plantilla y elige uno propio.
+    // El usuario se arrepiente del ícono de la plantilla y elige uno propio.
     await form.locator('[data-icono-picker="apartado-icono"] .icono-picker__recuadro').click();
     await form.locator('[data-icono-picker="apartado-icono"] [data-icon="c-torta"]').click();
     await form.locator('#apartado-objetivo').fill('200000');

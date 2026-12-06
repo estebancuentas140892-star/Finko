@@ -5766,3 +5766,76 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
 /* Con la cifra en el botón ("Aportar $2.400.000.000"), a 320 px con la
    letra grande no cabe en una línea: baja de renglón, no se corta (D14). */
 .form-papel[data-papel-viva] :is([data-preguntas-seguir], .modal__footer--principal .btn-primary) { white-space: normal; text-wrap: balance; }
+
+/* AHO.4f (ADR 216 D10): la reserva nueva con la tarjeta viva. La teja
+   lleva el ícono de Finko del pago (punteada hasta elegirlo) y se toca para
+   elegir otro; "Un pago que ya sabes que llega" hasta que hay nombre. */
+.tviva__teja {
+  display: grid;
+  flex: none;
+  place-items: center;
+  align-self: flex-start;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: var(--fk-hero-capa-suave);
+  color: var(--fk-hero-texto);
+  cursor: pointer;
+}
+.tviva__teja .icon { width: 26px; height: 26px; }
+.tviva__teja:empty { box-sizing: border-box; border: 1.5px dashed var(--fk-hero-borde-fuerte); background: none; }
+.tviva .tviva__teja:focus-visible { outline: 2px solid var(--fk-hero-texto); outline-offset: 2px; }
+/* Es el renglón de "¿Para qué pago?": sin la marca del renglón de ahora. */
+.tviva .tviva__teja.papel__l--on { width: 48px; margin: 0; padding: 0; box-shadow: none; background: var(--fk-hero-capa-suave); }
+.tviva .tviva__teja.papel__l--on:empty { background: none; }
+.form-papel[data-papel-viva] .papel-tira__teja > .icon { width: 24px; height: 24px; color: var(--fk-hero-texto); }
+.form-papel[data-papel-viva]:is([data-viva-fase="que"], [data-viva-fase="escribe"], [data-viva-fase="lista"]) #reserva-viva-objetivo { display: none; }
+.form-papel[data-papel-viva][data-viva-fase="escribe"] .reserva-viva__lema { display: none; }
+/* Al elegir cuándo, "Cada mes" ya está en la tarjeta: se toca para cambiarlo. */
+.form-papel[data-papel-viva="reservas"][data-viva-fase="cuando"] #reserva-viva-chips:not(:empty) { display: flex; }
+.form-papel[data-papel-viva="reservas"][data-viva-fase="cuando"] #reserva-viva-chips > :not(.reserva-viva__frec) { display: none; }
+
+/* La cifra se escribe en la tarjeta, con el teclado de Finko. */
+.papel-teclado .reserva-monto > :is(label[for="apartado-objetivo"], #apartado-objetivo) { display: none; }
+.papel-teclado .reserva-monto[data-pregunta-on]:has(.kp-oculto) > #apartado-objetivo { display: block; }
+
+/* Las plantillas en tejas de dos columnas, con su ícono de Finko; "14 más"
+   y "Escribir otro", punteadas. La frecuencia, en las mismas tejas. */
+#form-apartado .reserva-tejas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+#form-apartado .reserva-teja {
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 60px;
+  padding: 8px 10px;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  background: var(--fk-tecla-bg);
+  color: var(--fk-text-primary);
+  font: inherit;
+  text-align: left;
+}
+#form-apartado .reserva-teja[hidden] { display: none; }
+#form-apartado .reserva-teja .teja-op__teja {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--fk-dom-ahorro) 14%, transparent);
+  color: var(--fk-dom-ahorro-text);
+}
+#form-apartado .reserva-teja .teja-op__teja .icon { width: 21px; height: 21px; }
+#form-apartado .reserva-teja .teja-op__t { min-width: 0; font-size: 0.9375rem; line-height: 1.2; text-wrap: balance; overflow-wrap: anywhere; }
+.reserva-teja__txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.reserva-teja__s { font-size: 0.75rem; line-height: 1.3; color: var(--fk-text-secondary); overflow-wrap: anywhere; }
+#form-apartado .reserva-teja--punteada { border: 1.5px dashed var(--fk-border-strong); background: transparent; }
+#form-apartado .reserva-teja--punteada .teja-op__teja { background: none; color: var(--fk-text-secondary); }
+#form-apartado .reserva-teja:has(:checked) {
+  border-color: color-mix(in srgb, var(--fk-dom-ahorro) 62%, transparent);
+  background: color-mix(in srgb, var(--fk-dom-ahorro) 12%, var(--fk-bg-elevated));
+}
+#form-apartado .reserva-teja:is(:focus-visible, :has(:focus-visible)) { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }
+#form-apartado .reserva-tejas:has(.reserva-teja--mas[hidden]) .reserva-teja--otro { grid-column: 1 / -1; }
+#form-apartado .reserva-teja--frec { justify-content: center; min-height: 52px; text-align: center; }

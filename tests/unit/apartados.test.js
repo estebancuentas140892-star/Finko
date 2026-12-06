@@ -30,7 +30,7 @@ import {
   renderNudgeApartadosProximos, miles, desdeMiles, SUGERENCIA_INICIAL,
 } from '../../modules/dominio/apartados/view.js';
 import { S } from '../../modules/core/state.js';
-import { htmlDetalleApartado, cuandoReserva, ritmoReserva } from '../../modules/dominio/apartados/detalle.js';
+import { htmlDetalleApartado, cuandoReserva, ritmoReserva, vivaNuevaReserva, cadaFrecuencia, fechaCortaReserva } from '../../modules/dominio/apartados/detalle.js';
 import { fechaLegible } from '../../modules/infra/utils.js';
 
 // ── FIXTURES ─────────────────────────────────────────────────────
@@ -1945,5 +1945,121 @@ describe('renderFormApartado() - la hoja "Nueva reserva" (ADR 133 D7)', () => {
     const d = armar(renderFormApartado(apartadoBase({ frecuenciaAporte: 'Semanal' })));
     expect(d.querySelector('input[name="frecuenciaAporte"]:checked').value).toBe('Semanal');
     expect(d.querySelector('.reserva-form__pregunta')).toBeNull();
+  });
+});
+
+// ── AHO.4f (ADR 216 D10): la reserva nueva con la tarjeta viva ─────
+
+describe('PLANTILLAS_APARTADO con íconos de Finko (AHO.4f)', () => {
+  it('cada plantilla guarda el nombre de un ícono de Finko, no un emoji', () => {
+    for (const p of PLANTILLAS_APARTADO) expect(p.icono).toMatch(/^[ci]-[a-z-]+$/);
+  });
+
+  it('las seis frecuentes llevan los íconos del lienzo', () => {
+    const icono = (n) => PLANTILLAS_APARTADO.find(p => p.nombre === n).icono;
+    expect(PLANTILLAS_APARTADO_FRECUENTES.map(icono)).toEqual(['c-carro', 'c-recibo', 'c-edificio', 'c-birrete', 'c-regalo', 'i-star']);
+  });
+});
+
+describe('vivaNuevaReserva() (AHO.4f, ADR 216 D10)', () => {
+  const HOY = '2026-12-05';
+  const armar = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
+
+  it('con cifra y fecha: el camino de aportes que caben, uno al mes, y el primer aporte del aviso', () => {
+    const v = vivaNuevaReserva({ icono: 'c-carro', objetivo: 520_000, fecha: '2027-03-15', frecuencia: 'Mensual' }, HOY);
+    expect(v.teja).toContain('href="#c-carro"');
+    const c = armar(v.cuando);
+    expect(c.querySelectorAll('.tviva-camino__p')).toHaveLength(4);
+    expect(c.querySelector('.tviva-camino__fin').textContent).toBe('15 mar');
+    expect(c.querySelector('.tviva-camino__plan').textContent).toBe('4 aportes de $130.000 · uno al mes · en 100 días');
+    expect(v.aviso).toBe('Tu primer aporte: $130.000 el 4 de enero');
+  });
+
+  it('cada quincena: más aportes, más chicos', () => {
+    const v = vivaNuevaReserva({ objetivo: 520_000, fecha: '2027-03-15', frecuencia: 'Quincenal' }, HOY);
+    expect(armar(v.cuando).querySelector('.tviva-camino__plan b').textContent).toBe('7 aportes de $74.286');
+    expect(armar(v.chips).querySelector('.reserva-viva__frec').textContent).toBe('Cada quincena');
+  });
+
+  it('las fichas de la tarjeta completa: la cifra, la fecha y "Cada mes" con su flecha', () => {
+    const d = armar(vivaNuevaReserva({ objetivo: 520_000, fecha: '2027-03-15', frecuencia: 'Mensual' }, HOY).chips);
+    const chips = [...d.querySelectorAll('.tviva__chip')];
+    expect(chips.map(c => c.textContent)).toEqual(['$520.000', '15 de marzo', 'Cada mes']);
+    expect(chips.map(c => c.dataset.preguntasIr)).toEqual(['objetivo', 'fecha', 'frecuencia']);
+    expect(chips[2].querySelector('use').getAttribute('href')).toBe('#i-chevron-down');
+    expect(chips[0].querySelector('use').getAttribute('href')).toBe('#i-edit');
+  });
+
+  it('sin fecha: una línea en vez del camino, y el aviso invita a aportar', () => {
+    const v = vivaNuevaReserva({ objetivo: 520_000, fecha: '', sinFecha: true, frecuencia: 'Mensual' }, HOY);
+    expect(armar(v.cuando).textContent).toBe('Sin fecha: aportas cuando quieras, sin plan de aportes.');
+    expect(armar(v.chips).querySelectorAll('.tviva__chip')[1].textContent).toBe('Sin fecha');
+    expect(v.aviso).toBe('Aporta cuando quieras');
+  });
+
+  it('una fecha de hoy o pasada lo dice en ámbar: no caben aportes', () => {
+    for (const fecha of [HOY, '2026-11-30']) {
+      const c = armar(vivaNuevaReserva({ objetivo: 520_000, fecha, frecuencia: 'Mensual' }, HOY).cuando);
+      expect(c.querySelector('.tviva__linea--alerta').textContent).toBe('Elige un día después de hoy: así caben tus aportes.');
+    }
+  });
+
+  it('sin ícono la teja va vacía (punteada); sin cifra, la lectura dice qué hacer', () => {
+    const v = vivaNuevaReserva({ objetivo: 0, fecha: '', frecuencia: 'Mensual' }, HOY);
+    expect(v.teja).toBe('');
+    expect(armar(v.cifra).querySelector('.tviva__sub').textContent).toBe('Escribe la cifra');
+    expect(armar(v.chips).querySelectorAll('.tviva__chip')).toHaveLength(1);
+  });
+
+  it('cadaFrecuencia() y fechaCortaReserva()', () => {
+    expect(['Diario', 'Semanal', 'Quincenal', 'Mensual', 'Anual'].map(cadaFrecuencia))
+      .toEqual(['Cada día', 'Cada semana', 'Cada quincena', 'Cada mes', 'Cada mes']);
+    expect(fechaCortaReserva('2027-03-15', HOY)).toBe('15 de marzo');
+    expect(fechaCortaReserva('2027-11-20', HOY)).toBe('20 de noviembre de 2027');
+  });
+});
+
+describe('renderFormApartado({ papel }) - la reserva nueva con la tarjeta viva (AHO.4f)', () => {
+  const armar = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
+
+  it('la tarjeta viva de reservas, las seis plantillas a la vista y las demás detrás de "14 más"', () => {
+    const d = armar(renderFormApartado(null, 'Quincenal', { papel: true }));
+    const form = d.querySelector('#form-apartado');
+    expect(form.dataset.papelViva).toBe('reservas');
+    expect(d.querySelector('#reserva-viva-lema').textContent).toBe('Un pago que ya sabes que llega');
+    const tejas = [...d.querySelectorAll('.reserva-que .reserva-teja:not([hidden])')];
+    expect(tejas.map(t => t.querySelector('.teja-op__t').textContent)).toEqual([
+      'SOAT', 'Impuestos', 'Impuesto predial', 'Útiles y uniformes', 'Regalos', 'Navidad', '14 más', 'Escribir otro',
+    ]);
+    expect(tejas.slice(-2).map(t => t.querySelector('.reserva-teja__s').textContent)).toEqual(['Arriendo, matrícula…', 'Con tu nombre']);
+    expect(d.querySelectorAll('.reserva-teja--extra[hidden]')).toHaveLength(14);
+    expect(d.querySelector('.reserva-teja input[value="SOAT"]').dataset.icono).toBe('c-carro');
+    expect(d.querySelector('.reserva-teja--otro input').value).toBe('');
+  });
+
+  it('la frecuencia de tu cobro viene marcada, en frase; las preguntas son las del lienzo', () => {
+    const d = armar(renderFormApartado(null, 'Quincenal', { papel: true }));
+    const frecs = [...d.querySelectorAll('input[name="frecuenciaAporte"]')];
+    expect(frecs.map(r => r.closest('label').textContent.trim())).toEqual(['Cada mes', 'Cada quincena', 'Cada semana', 'Cada día']);
+    expect(frecs.find(r => r.checked).value).toBe('Quincenal');
+    expect([...d.querySelectorAll('[data-pregunta]')].map(b => b.dataset.pregunta)).toEqual([
+      '¿Para qué pago te quieres preparar?', '¿Cómo se llama ese pago?', '¿Cuánto necesitas reunir?',
+      '¿Para cuándo lo necesitas?', '¿Cada cuánto puedes aportar?',
+    ]);
+    expect(d.querySelector('.reserva-monto [data-atajos]')).toBeNull();
+    expect(d.querySelector('button[type="submit"]').textContent.trim()).toBe('Crear reserva');
+  });
+
+  it('"Agrega si quieres": dónde lo guardas y la nota, con su línea de debajo', () => {
+    const d = armar(renderFormApartado(null, 'Mensual', { papel: true }));
+    expect(d.querySelector('#form-apartado').dataset.resumenOpcionales).toBe('Dónde lo guardas|Nota');
+    expect(d.querySelector('[data-opcional="Dónde lo guardas"]').dataset.papelMasSub).toBe('La cuenta y el bolsillo');
+    expect(d.querySelector('[data-opcional="Nota"]').dataset.papelMasSub).toBe('Por ejemplo: la moto de Andrés');
+  });
+
+  it('editar sigue con el formulario de siempre', () => {
+    const d = armar(renderFormApartado(apartadoBase(), 'Mensual', { papel: true }));
+    expect(d.querySelector('[data-papel-viva]')).toBeNull();
+    expect(d.querySelector('#apartado-nombre').value).toBe('SOAT');
   });
 });

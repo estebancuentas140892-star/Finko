@@ -125,6 +125,8 @@
  *   opcional (el dominio muestra esas preguntas) y las recorre en fila hasta
  *   volver al papel. `data-saltar-quita="#interruptor"` en una pregunta: su
  *   botón de saltar apaga ese interruptor y vuelve al papel.
+ * - AHO.4f (ADR 216 D3): el evento `preguntas:medir` en el formulario
+ *   vuelve a medir si el papel cabe (el dominio agrandó la pregunta).
  * - AHO.4a (ADR 216): `data-papel-viva="metas"` en el formulario es la
  *   tarjeta viva de Ahorro, otra piel del mismo papel. Si no cabe, primero
  *   se compacta (`form-papel--compacta`) y después se recoge; su tira lleva
@@ -823,6 +825,9 @@ export function montarPreguntas(form, overlay, { reabierta }) {
       ajustarTira();
     };
     window.addEventListener('resize', alCambiar);
+    // AHO.4f (ADR 216 D3): el dominio que agranda la pregunta ("14 más")
+    // pide medir otra vez si la tarjeta cabe.
+    form.addEventListener('preguntas:medir', ajustarTira);
   }
 
   // TEL.1c (ADR 199 D15): los frenos del toque; cada pantalla nueva vuelve

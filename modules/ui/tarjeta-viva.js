@@ -158,12 +158,13 @@ export function htmlBarraViva({ antes, suma = 0, hoy = null, izq = '', der = '',
  * Un dato de la tarjeta completa que se toca para cambiarlo (D2): abre solo
  * su pregunta.
  *
- * @param {{ texto: string, pregunta: string, etiqueta?: string }} d
+ * @param {{ texto: string, pregunta: string, etiqueta?: string, icono?: string, clase?: string }} d
+ *   `icono`: el de la derecha (AHO.4f: "Cada mes" lleva `i-chevron-down`).
  * @returns {string}
  */
-export function htmlFichaViva({ texto, pregunta, etiqueta = '' }) {
-  return `<button type="button" class="tviva__chip" data-preguntas-ir="${_esc(pregunta)}" aria-label="${_esc(etiqueta || `${texto}. Cambiar`)}">`
-    + `${_esc(texto)}<svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg></button>`;
+export function htmlFichaViva({ texto, pregunta, etiqueta = '', icono = 'i-edit', clase = '' }) {
+  return `<button type="button" class="tviva__chip${clase ? ` ${_esc(clase)}` : ''}" data-preguntas-ir="${_esc(pregunta)}" aria-label="${_esc(etiqueta || `${texto}. Cambiar`)}">`
+    + `${_esc(texto)}<svg class="icon" aria-hidden="true"><use href="#${_esc(icono)}"/></svg></button>`;
 }
 
 /**

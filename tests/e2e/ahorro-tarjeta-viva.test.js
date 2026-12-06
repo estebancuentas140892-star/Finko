@@ -95,7 +95,8 @@ function cortados() {
     + '.meta-ficha__k, .meta-ficha__v, .meta-ficha__mas, .meta-ficha__h, .meta-ficha__n, .meta-ficha__dia, .meta-ficha__de, '
     + '.meta-ficha__aporte-m b, .meta-ficha__aporte-m small, .meta-ficha__plan-l, .meta-ficha__q, .meta-ficha__botones .btn, .meta-ficha__pie .btn, '
     + '.fondo-meses__b, .fondo-meses__por, .fondo-viva__quitar-b, .fondo-viva__quitar-s, '
-    + '.fondo-aporta__fecha-t, .fondo-aporta__nota, .tviva__pill--cuentas, .compromiso-afinar';
+    + '.fondo-aporta__fecha-t, .fondo-aporta__nota, .tviva__pill--cuentas, .compromiso-afinar, '
+    + '.reserva-teja .teja-op__t, .reserva-teja__s';
   const rango = document.createRange();
   return [...raiz.querySelectorAll(sel)].filter(e => e.getClientRects().length).filter(e => {
     const r = e.getBoundingClientRect();
@@ -199,6 +200,33 @@ test.describe('AHO.4 (ADR 216 D14): a 320 px con la letra al 130 % nada se corta
     await expect(form.locator('#fondo-viva-cifra .tviva__big')).toHaveText('$2.400.000.000');
     expect(await page.evaluate(cortados)).toEqual([]);
     await form.locator('[data-preguntas-seguir]').click();
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+    expect(await page.evaluate(cortados)).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  });
+
+  test('la reserva nueva: todas las plantillas, un nombre largo y una cifra de diez dígitos (AHO.4f)', async ({ page }) => {
+    await sembrar(page, estadoBase({ cuentas: CUENTAS, ingresos: INGRESOS, apartados: [] }));
+    await page.addInitScript(() => {
+      document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '20.8px'; });
+    });
+    await page.goto('/#apartados');
+    await page.waitForSelector('#sec-apartados.active', { timeout: 10_000 });
+    await page.click('.nav-item--registrar');
+    const form = page.locator('#form-apartado');
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'plantilla');
+    await form.locator('[data-reserva-mas]').click();
+    expect(await page.evaluate(cortados)).toEqual([]);
+    await form.locator('.reserva-teja--otro').click();
+    await form.locator('#apartado-nombre').fill('Mantenimiento anual de la motocicleta');
+    expect(await page.evaluate(cortados)).toEqual([]);
+    await form.locator('#apartado-nombre').press('Enter');
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'objetivo');
+    for (const t of ['2', '4', '0', '0', '000', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
+    expect(await page.evaluate(cortados)).toEqual([]);
+    await form.locator('[data-preguntas-seguir]').click();
+    await form.locator('[data-calf-mover="1"]').click();
+    await form.locator('[data-calf-dia]:not([disabled])').last().click();
     await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
     expect(await page.evaluate(cortados)).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
@@ -355,6 +383,42 @@ for (const tema of ['dark', 'light']) {
       await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
       await expect(form.locator('.fondo-viva__quitar')).toBeVisible();
       await revisar('ajustar');
+      expect(malos).toEqual([]);
+    });
+
+    test('la reserva nueva: las plantillas, escribir otro, la cifra, la fecha, la frecuencia y la tarjeta completa (AHO.4f)', async ({ page }) => {
+      await sembrar(page, estadoBase({ cuentas: CUENTAS, ingresos: INGRESOS, apartados: [] }));
+      await page.addInitScript((t) => { localStorage.setItem('fk_theme', t); }, tema);
+      await page.goto('/#apartados');
+      await page.waitForSelector('#sec-apartados.active', { timeout: 10_000 });
+      await page.click('.nav-item--registrar');
+      const form = page.locator('#form-apartado');
+      const malos = [];
+      const revisar = async (pantalla) => {
+        await page.waitForTimeout(250);
+        for (const v of await violaciones(page)) malos.push(`${pantalla} axe ${v}`);
+        for (const z of await page.evaluate(zonasChicas)) malos.push(`${pantalla} toque ${z}`);
+      };
+      await expect(form).toHaveAttribute('data-pregunta-actual', 'plantilla');
+      await revisar('las plantillas');
+      await form.locator('[data-reserva-mas]').click();
+      await revisar('las 14 más');
+      await form.locator('.reserva-teja--otro').click();
+      await expect(form).toHaveAttribute('data-pregunta-actual', 'nombre');
+      await revisar('escribir otro');
+      await form.locator('#apartado-nombre').fill('Revisión de la moto');
+      await form.locator('#apartado-nombre').press('Enter');
+      for (const t of ['5', '2', '0', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
+      await revisar('cuánto');
+      await form.locator('[data-preguntas-seguir]').click();
+      await revisar('para cuándo');
+      await form.locator('[data-calf-mover="1"]').click();
+      await form.locator('[data-calf-dia]:not([disabled])').last().click();
+      await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+      await revisar('la tarjeta completa');
+      await form.locator('.reserva-viva__frec').click();
+      await expect(form).toHaveAttribute('data-pregunta-actual', 'frecuencia');
+      await revisar('cada cuánto');
       expect(malos).toEqual([]);
     });
 
