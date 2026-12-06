@@ -516,8 +516,10 @@ function _inyectarFormMeta(meta = null) {
     fecha.dispatchEvent(new Event('input', { bubbles: true }));
     origen?.dispatchEvent(new CustomEvent('preguntas:elegido', { bubbles: true }));
   };
+  // ENT.5 (ADR 218 D10): una fecha por venir; lo que ya pasó se apaga.
   const mostrarFecha = montarCalendario(calendario, {
     valor: fecha?.value ?? '',
+    futura: true,
     alElegir: (iso) => elegir(iso, calendario),
   });
   sinFecha?.addEventListener('click', () => {

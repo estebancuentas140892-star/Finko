@@ -1,6 +1,6 @@
 # ADR 218 - Un teclado para cada dato: una sola bandeja y el control según el dato
 
-**Estado:** Aceptada. En curso: ENT.1 a ENT.4 aplicadas el 2026-12-06; falta ENT.5.
+**Estado:** Aceptada. Aplicada entera el 2026-12-06 (ENT.1 a ENT.5). Falta probarla en un teléfono real.
 **Fecha:** 2026-12-06
 **Autores:** el pedido de Esteban ("Realiza los cambios sugeridos en este enlace"), con el lienzo de Claude Design "Finko · Un teclado para cada dato" (`https://claude.ai/artifact/2D2WxWGhr8jfw8vJ1fJgFw`, fuera del repo; la arquitectura, los cuatro teclados, el texto nativo, las fechas, los estados, las transiciones, la adaptación al espacio, el mismo sistema en cada módulo y las pruebas de ancho); Claude Opus 5.5 (implementación).
 **Relación:** **Extiende** el teclado de Finko del [ADR 142](142-formularios-por-tarea.md) D3, la bandeja del papel del [ADR 208](208-papel-y-teclado.md) (el ícono de DEU.2) y del [ADR 209](209-un-papel-para-cada-operacion.md) D3 (la tira), y los modos de número del [ADR 216](216-formularios-de-ahorro-con-la-tarjeta-viva.md) D15. **Deja sin efecto** la escala propia del Límite ([ADR 196](196-los-limites-del-lienzo.md) D4 y [ADR 199](199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md) D12: teclas de 52 a 56). **Respeta** el [ADR 156](156-registrar-gasto-en-el-telefono-tablero-integral.md) D4 (Nuevo gasto sin salida al teclado del teléfono) y el contrato de siempre: cada campo guarda lo mismo, con el mismo formato, sin migración.
@@ -93,6 +93,33 @@ La comisión de un retiro, la de un avance y la tasa de la tarjeta en un avance 
 
 **Alternativas descartadas:** una pregunta más en el papel para cada comisión (alarga un registro donde casi siempre es cero); el teclado de Finko suelto debajo de "Revisar" (dos bandejas en la misma pantalla); un `type="number"` con el teclado del teléfono (lo que había).
 
+### D9. El teclado del teléfono, configurado por propósito (ENT.5)
+
+Nombres, notas, descripciones y búsquedas siguen con el teclado del sistema: conserva autocorrección, tildes, sugerencias, dictado y lectores de pantalla, y no hay ventaja que justifique un QWERTY propio. Lo que cambia es **cómo se configura**. Cada campo dice su propósito con `data-texto` y `vestirTextos(form)` le pone los atributos (`ui/texto-telefono.js`):
+
+| Propósito | Ejemplos | Mayúsculas | Autocorrección | Teclado | Enter |
+|---|---|---|---|---|---|
+| `persona` | ¿A quién le debes?, ¿A quién le prestaste?, el titular | cada palabra | no | texto | siguiente |
+| `entidad` | otra entidad, la meta, la inversión, la reserva, la cuenta, el servicio, la categoría | cada palabra | sí | texto | siguiente |
+| `nota` | la nota, ¿Para qué fue?, la descripción de un ingreso o un fijo | al empezar | sí | texto | listo |
+| `busqueda` | el buscador del desplegable de Finko | no | no | búsqueda | buscar |
+| `identificador` | el número de una cuenta | no | no | numérico | listo |
+| `referencia` | la referencia o el contrato de un pago | no | no | texto | listo |
+| `llave` | la llave de Bre-B | no | no | según el tipo | listo |
+
+- **La llave cambia de teclado con su tipo**: celular, el de marcar; correo, el de correo; documento, el numérico; alfanumérica u otra, texto (`TECLADO_LLAVE`). En Mis cuentas, `_sincronizarLlaves` usa el mismo mapa.
+- **La referencia de un pago usa texto**, aunque el lienzo la pone con el número de cuenta como numérica: hay contratos y referencias con letras, y el teclado numérico no deja escribirlas.
+- **Se viste al preparar el formulario** (`_prepararForm`) y en Nuevo gasto al montarse (su nota y su categoría nueva). Vale para `input` y `textarea`: en el papel del teléfono, el nombre de una meta, una inversión o una reserva es un `textarea` de un renglón.
+
+### D10. Saltar a mes y año en el calendario de Finko, y apagar lo que ya pasó (ENT.5)
+
+Una meta a dos años no debería costar 24 toques. En el calendario de Finko, **el nombre del mes es un botón** que cambia la rejilla por los doce meses del año; ahí las flechas cambian de año y tocar el año vuelve a los días. **Elegir un mes vuelve a sus días** con el mismo alto de bandeja (la rejilla de meses toma el alto de la de días). Vale en todos los calendarios: las fechas de Ahorro, Nuevo gasto, Me deben, Deudas y cada "Otra fecha".
+
+- **`futura`**: en una fecha por venir, los días, los meses y la flecha hacia atrás que ya pasaron se apagan (`disabled`). Se usa en la fecha de una meta nueva, la de una reserva nueva y el pago único de una deuda.
+- **No se usa en "¿Cuándo te lo devuelve?" ni en la fecha de la ficha de una meta**: un préstamo se puede anotar cuando la fecha pactada ya pasó (Me deben dice "vencido"), y la ficha de la meta ya explica una fecha que no sirve. Los dos tienen el salto.
+
+**Alternativas descartadas:** el selector de fechas del sistema (ADR 142 D2); una rueda de años (más gestos que tres toques); apagar lo pasado en todos los calendarios (un gasto de ayer o un préstamo vencido son fechas pasadas legítimas).
+
 ## Consecuencias
 
 - `htmlTecladoFinko({ icono, ocultar })` arma la cabecera; `montarTecladoFinko` escucha "Ocultar" y el borrar mantenido, y vigila la bandeja que lo contiene. `recogerBandeja(bandeja, recoger, { pregunta, valor })`, `escritoEnBarra(valor, modo)` y `tecladoALaVista(bandeja)` son públicas.
@@ -101,6 +128,7 @@ La comisión de un retiro, la de un avance y la tasa de la tarjeta en un avance 
 - ENT.2: `UNIDADES_TASA`, `porcentajeEnPalabras`, `decimalesDe` y `entregarConPunto` son públicas en `ui/teclado-finko.js`; `escritoEnBarra` recibe la unidad. En el motor de preguntas, `_vestirPorcentaje` pone la cifra con su unidad y su lectura, y el teclado de una tasa anidada va dentro de su grupo (el interés de una persona se esconde con su interruptor). `mejorarNumero` deja el modo del teclado de Finko y, en una tasa, cambia el punto por coma.
 - ENT.3: `UNIDADES_CANTIDAD` y `cantidadEnPalabras` son públicas en `ui/teclado-finko.js`; `escritoEnBarra` dice la unidad de una cantidad. En el motor, `_vestirPorcentaje` viste también una cantidad con unidad (singular o plural según la cifra) y `seguir()` se detiene en `_fueraDeRango(bloque)`, que pone `p.kp-cifra__rango[data-rango-aviso]` antes del teclado.
 - ENT.4: `vestirCifra` (antes `_vestirPorcentaje`) es pública en `ui/preguntas.js`; `_montarSuelto(form, campo)` en `ui/captura-telefono.js` arma la fila (`.recibo--sueltos`), la mini-hoja (`htmlMiniHoja`) y su bandeja (`.bandeja--mini`). La pregunta de la barra también sale de `.mini-hoja__t`. En Deudas, `_vigilarTasaBaja(tasa, baja, tipo)` sirve a la deuda y al avance. Las pruebas del avance y del retiro en el teléfono tocan la fila, las teclas y "Listo".
+- ENT.5: `ui/texto-telefono.js` es nuevo (`PROPOSITOS_TEXTO`, `TECLADO_LLAVE`, `atributosTexto`, `vestirTexto`, `vestirTextos`). `montarCalendario(raiz, { valor, futura, alElegir })` gana `futura`, `mesPasado` es pública y la raíz dice `data-calf-vista="dias|meses"`; el título es `button.calf__mes[data-calf-meses]`.
 
 ## Pruebas
 
@@ -109,4 +137,5 @@ La comisión de un retiro, la de un avance y la tasa de la tarjeta en un avance 
 - ENT.2, unitarias: `porcentajeEnPalabras` con sus tres unidades, `decimalesDe`, la coma y los números apagados, un decimal en Me deben, lo que el campo traía y `FormData` con punto (`teclado-finko.test.js`); `avisoTasaBaja` (`compromisos.test.js`); la tasa de la inversión en modo porcentaje (`inversiones.test.js`). E2E (`teclado-porcentaje.test.js`): la tasa E.A. con su unidad, su lectura y sus teclas apagadas, guardada como 0.285; el aviso de 0,28 con "Usar 28 %" y "Dejar"; el interés de Me deben con un decimal; axe en cada uno.
 - ENT.3, unitarias (`teclado-finko.test.js`): `cantidadEnPalabras` en singular, plural y femenino hasta 600, `escritoEnBarra` con la unidad. E2E (`teclado-cantidad.test.js`): las cuotas sin coma ni "000", "1 cuota" y "Doce cuotas"; 700 no sigue, con el aviso ámbar, lo escrito intacto y el aviso que se va al escribir; el plazo con "Sin plazo fijo" que escribe 0; axe en cada uno.
 - ENT.4, E2E (`montos-sueltos.test.js`): la comisión del retiro y la tasa y la comisión del avance como filas, la mini-hoja con su bandeja y "Listo", la fila al día, el aviso de 0,25 % E.A. con "Usar 25 %" dentro de la mini-hoja; guardadas como siempre (`comision: 7200` en el retiro; `tasa: 0.25` y `comision: 9870` en el avance); axe en la mini-hoja. `avance.test.js` y `retiro.test.js` siguen el camino nuevo.
+- ENT.5, unitarias (`texto-y-calendario.test.js`): cada propósito con sus atributos, la llave según su tipo y al cambiarlo; `mesPasado`, el salto a los meses y de año, volver a los días, `futura` en días, meses y flechas, y mostrar otra fecha desde afuera. E2E (`texto-y-fechas.test.js`): el nombre y la nota de una meta con sus atributos; la fecha con ayer apagado, los doce meses en el mismo alto, un año adelante y junio, guardada; axe.
 - Falta el teléfono real (Redmi con la letra al 115 % y un iPhone), como pide el ADR 142.

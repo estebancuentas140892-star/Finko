@@ -305,7 +305,7 @@ export function htmlCamposPago(prefijo, dp = null) {
         <p class="form-hint pago-datos__extra">El dato que usas para pagarle: su llave de Bre-B, su cuenta o la referencia del recibo. Lo copias desde el pago.</p>
         <div class="form-group pago-datos__extra"${prefijo === 'comp' ? ' hidden' : ''}>
           <label for="${prefijo}-pago-titular" class="label">¿A nombre de quién? <span class="form-optional">Opcional</span></label>
-          <input id="${prefijo}-pago-titular" name="pagoTitular" class="input" type="text" autocomplete="off"
+          <input data-texto="persona" id="${prefijo}-pago-titular" name="pagoTitular" class="input" type="text" autocomplete="off"
                  placeholder="Ej. Martha Gómez, Conjunto Los Pinos" value="${valor(dp?.titular)}" />
         </div>
         <div class="form-group pago-datos__extra">
@@ -313,12 +313,12 @@ export function htmlCamposPago(prefijo, dp = null) {
           <div class="fecha-chips fecha-chips--rejilla" role="radiogroup" aria-labelledby="${prefijo}-pago-llave-label">${chips}
           </div>
           <label for="${prefijo}-pago-llave" class="sr-only">Llave</label>
-          <input id="${prefijo}-pago-llave" name="pagoLlaveValor" class="input" type="text" autocomplete="off"
+          <input data-texto="llave" data-texto-tipo="pagoLlaveTipo" id="${prefijo}-pago-llave" name="pagoLlaveValor" class="input" type="text" autocomplete="off"
                  placeholder="Ej. 300 123 4567, @martha" value="${valor(dp?.llave?.valor)}" />
         </div>
         <div class="form-group pago-datos__extra">
           <label for="${prefijo}-pago-numero" class="label">O su número de cuenta</label>
-          <input id="${prefijo}-pago-numero" name="pagoNumeroCuenta" class="input" type="text" autocomplete="off"
+          <input data-texto="identificador" id="${prefijo}-pago-numero" name="pagoNumeroCuenta" class="input" type="text" autocomplete="off"
                  placeholder="Ej. 1234567890" value="${valor(dp?.numeroCuenta)}" />
           <label for="${prefijo}-pago-entidad" class="sr-only">Banco o billetera de esa cuenta</label>
           <select id="${prefijo}-pago-entidad" name="pagoEntidad" class="input">
@@ -327,7 +327,7 @@ export function htmlCamposPago(prefijo, dp = null) {
         </div>
         <div class="form-group pago-datos__dato">
           <label for="${prefijo}-pago-referencia" class="label"><span class="pago-datos__k-esc">${prefijo === 'comp' ? 'Otra referencia' : 'Referencia o número de contrato'}</span>${fijo ? '<span class="pago-datos__k-tel">Dato para pagar</span>' : ''}</label>
-          <input id="${prefijo}-pago-referencia" name="pagoReferencia" class="input" type="text" autocomplete="off"
+          <input data-texto="referencia" id="${prefijo}-pago-referencia" name="pagoReferencia" class="input" type="text" autocomplete="off"
                  placeholder="Ej. el número de contrato del recibo" value="${valor(dp?.referencia)}" />
         </div>
       </div>`;
@@ -563,7 +563,7 @@ export function renderFormGastoFijo({ categoriaActual = '' } = {}) {
         <div id="gfijo-ranura-nombre">
           <div class="form-group" id="gfijo-grupo-descripcion">
             <label for="gfijo-descripcion" class="label" id="gfijo-descripcion-label">Descripción</label>
-            <input id="gfijo-descripcion" name="descripcion" class="input" type="text"
+            <input data-texto="nota" id="gfijo-descripcion" name="descripcion" class="input" type="text"
                    placeholder="Ej. Arriendo, Netflix, agua" required aria-required="true"
                    autocomplete="off" />
           </div>
@@ -577,7 +577,7 @@ export function renderFormGastoFijo({ categoriaActual = '' } = {}) {
           <label class="gfijo-sin-empresa__k" for="gfijo-servicio">Nombre de la empresa o del servicio</label>
           <span class="gfijo-servicio">
             <span class="gfijo-servicio__teja" id="gfijo-servicio-teja" aria-hidden="true"></span>
-            <input id="gfijo-servicio" name="nombreServicio" class="gfijo-servicio__campo" type="text"
+            <input data-texto="entidad" id="gfijo-servicio" name="nombreServicio" class="gfijo-servicio__campo" type="text"
                    placeholder="Ej. Agua del conjunto" autocomplete="off" enterkeyhint="next" maxlength="60" />
           </span>
           <p class="gfijo-sin-empresa__ayuda">Sin logo, Finko usa sus iniciales en el tono de la categoría.</p>
@@ -591,7 +591,7 @@ export function renderFormGastoFijo({ categoriaActual = '' } = {}) {
         <span hidden data-contexto id="gfijo-ctx-nueva"></span>
         <div class="gfijo-nueva__campo">
           <label for="gfijo-categoria-nueva-nombre" class="label">¿Cómo se llama?</label>
-          <input id="gfijo-categoria-nueva-nombre" name="categoriaNuevaNombre" class="input" type="text"
+          <input data-texto="entidad" id="gfijo-categoria-nueva-nombre" name="categoriaNuevaNombre" class="input" type="text"
                  placeholder="Ej. Parqueadero, Clases de inglés" autocomplete="off" required aria-required="true" />
         </div>
         ${renderIconoPicker(ICONOS_CATEGORIA_PERSONALIZADA, { id: 'gfijo-categoria-nueva-icono', nombreCampo: 'categoriaNuevaIcono', label: 'Elige un ícono', abierto: true })}
@@ -757,7 +757,7 @@ export function renderFormAbono(deuda) {
 
       <div class="form-group" data-opcional="Nota">
         <label for="abono-nota" class="label">Nota <span class="form-optional">Opcional</span></label>
-        <input id="abono-nota" name="nota" class="input" type="text"
+        <input data-texto="nota" id="abono-nota" name="nota" class="input" type="text"
                placeholder="Ej. Cuota extra de mayo" autocomplete="off" />
       </div>
 
@@ -1341,7 +1341,7 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
   const nota = `
       <div class="form-group" data-opcional="Nota">
         <label for="comp-nota" class="label">Nota <span class="form-optional">Opcional</span></label>
-        <input id="comp-nota" name="nota" class="input" type="text" maxlength="80"
+        <input data-texto="nota" id="comp-nota" name="nota" class="input" type="text" maxlength="80"
                placeholder="Ej. Número de cuenta, referencia de pago"
                value="${vNota}" />
         <p class="form-hint">Se muestra junto a la deuda en el asistente de "Distribuir mi ingreso".</p>
@@ -1409,7 +1409,7 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
       <div class="deuda-otra" id="grupo-comp-entidad-otra" data-pregunta="¿Cuál entidad?" data-pregunta-id="otra" data-papel-escribe
            data-resumen="" data-falta="Escribe el nombre de la entidad."${otraGuardada ? '' : ' hidden'}>
         <label for="comp-entidad-otra" class="deuda-escribe__k">¿Cuál entidad?</label>
-        <input id="comp-entidad-otra" name="entidadOtra" class="input deuda-escribe__in" type="text" autocomplete="off" autocapitalize="words" enterkeyhint="next"
+        <input data-texto="entidad" id="comp-entidad-otra" name="entidadOtra" class="input deuda-escribe__in" type="text" autocomplete="off" autocapitalize="words" enterkeyhint="next"
                placeholder="Cooperativa, almacén o app" value="${otraGuardada ? _esc(vDesc) : ''}"${otraGuardada ? ' required' : ''} />
       </div>
 
@@ -1515,7 +1515,7 @@ ${tarjeta ? '' : cupoHtml}
       <div class="deuda-quien" id="grupo-comp-nombre" data-pregunta="¿A quién le debes?" data-pregunta-id="nombre" data-papel-escribe
            data-resumen="" data-falta="Escribe el nombre de quien te prestó.">
         <label for="comp-descripcion" class="deuda-escribe__k">¿A quién le debes?</label>
-        <input id="comp-descripcion" name="descripcion" class="input deuda-escribe__in" type="text" placeholder="Ej. Mamá, Juan Pérez"
+        <input data-texto="persona" id="comp-descripcion" name="descripcion" class="input deuda-escribe__in" type="text" placeholder="Ej. Mamá, Juan Pérez"
                required aria-required="true" autocomplete="off" autocapitalize="words" enterkeyhint="next" value="${vNombre}" />
       </div>${modoEdit ? '' : `
       ${htmlPuente({

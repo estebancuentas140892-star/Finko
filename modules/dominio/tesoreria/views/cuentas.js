@@ -558,7 +558,7 @@ export function htmlFilaLlave({ tipo = 'Celular', valor = '' } = {}) {
           </div>
           <div class="llave-fila__valor">
             <label class="sr-only" for="llave-${uid}">Llave</label>
-            <input id="llave-${uid}" name="llaveValor" class="input" type="text" autocomplete="off"
+            <input data-texto="llave" id="llave-${uid}" name="llaveValor" class="input" type="text" autocomplete="off"
                    value="${_esc(valor)}" placeholder="Ej. 300 123 4567, @maria123" />
             <button type="button" class="btn btn-icon btn-ghost" data-action="cuenta-llave-quitar" aria-label="Quitar esta llave">
               <svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>
@@ -941,7 +941,7 @@ export function renderFormCuenta() {
           <label for="cuenta-numero" class="label">
             Número de cuenta <span class="form-optional">Opcional</span>
           </label>
-          <input id="cuenta-numero"
+          <input data-texto="identificador" id="cuenta-numero"
                  name="numeroCuenta"
                  class="input"
                  type="text"
@@ -1202,7 +1202,7 @@ export function htmlAgregarCuenta({ tipo = '', banco = '', escribir = false } = 
   const escribe = escribir ? `
       <div class="agregar-cuenta__escribe">
         <label class="label" for="agregar-cuenta-nombre">¿Cómo se llama tu entidad?</label>
-        <input id="agregar-cuenta-nombre" class="input" type="text" autocomplete="off" placeholder="Ej. Cooperativa Confiar" />
+        <input data-texto="entidad" id="agregar-cuenta-nombre" class="input" type="text" autocomplete="off" placeholder="Ej. Cooperativa Confiar" />
         <button type="button" class="btn btn-primary limite-pasos__principal" data-action="cuenta-agregar-continuar">Continuar${icon('arrow-right')}</button>
       </div>` : `
       <button type="button" class="agregar-cuenta__otra" data-action="cuenta-agregar-escribir">

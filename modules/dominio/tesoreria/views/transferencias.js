@@ -193,7 +193,7 @@ export function renderFormTransferencia() {
         </div>
         <div class="form-group">
           <label for="transferencia-nota" class="label">Nota <span class="form-optional">Opcional</span></label>
-          <input id="transferencia-nota" name="nota" type="text" class="input"
+          <input data-texto="nota" id="transferencia-nota" name="nota" type="text" class="input"
                  placeholder="Ej. ahorro del mes, pasar a Nequi" />
         </div>
       </details>
@@ -291,7 +291,7 @@ export function renderFormRetiro() {
         </div>
         <div class="form-group">
           <label for="transferencia-nota" class="label">Nota <span class="form-optional">Opcional</span></label>
-          <input id="transferencia-nota" name="nota" type="text" class="input" placeholder="Ej. para el mercado de la plaza" />
+          <input data-texto="nota" id="transferencia-nota" name="nota" type="text" class="input" placeholder="Ej. para el mercado de la plaza" />
         </div>
       </details>
       <div class="modal__footer modal__footer--principal">

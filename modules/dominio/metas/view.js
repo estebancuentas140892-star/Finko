@@ -625,7 +625,7 @@ export function renderFormMeta(meta = null, { papel = false } = {}) {
       <div class="form-group" data-pregunta="¿Qué quieres lograr?" data-pregunta-id="nombre" data-resumen="Meta"
            data-ayuda="Un viaje, un computador, la cuota inicial de algo." data-falta="Ponle un nombre a tu meta.">
         <label for="meta-nombre" class="label">Nombre de la meta</label>
-        <input id="meta-nombre" name="nombre" class="input" type="text"
+        <input data-texto="entidad" id="meta-nombre" name="nombre" class="input" type="text"
                placeholder="Ej. Viaje a la playa, laptop nueva, boda" required aria-required="true" autocomplete="off"
                value="${_esc(meta?.nombre ?? '')}" />
       </div>
@@ -660,7 +660,7 @@ export function renderFormMeta(meta = null, { papel = false } = {}) {
       ${htmlCampoGuardadoEn({ guardadoEn: meta?.guardadoEn, cuentas: S.cuentas, prefijo: 'meta' })}
       <div class="form-group" data-opcional="Nota">
         <label for="meta-nota" class="label">Nota <span class="form-optional">Opcional</span></label>
-        <input id="meta-nota" name="nota" class="input" type="text" maxlength="80"
+        <input data-texto="nota" id="meta-nota" name="nota" class="input" type="text" maxlength="80"
                placeholder="Ej. Cotización en Despegar, código de la reserva"
                value="${_esc(meta?.nota ?? '')}" />
         <p class="form-hint">Se muestra junto a la meta en el asistente de "Distribuir mi ingreso".</p>
@@ -702,7 +702,7 @@ function _formMetaPapel(meta) {
       <div class="form-group" data-pregunta="¿Qué quieres lograr?" data-pregunta-id="nombre" data-papel-escribe
            data-ayuda="Un viaje, un computador, la cuota inicial de algo." data-falta="Ponle un nombre a tu meta.">
         <label for="meta-nombre" class="label deuda-escribe__k">¿Qué quieres lograr?</label>
-        <textarea id="meta-nombre" name="nombre" class="input deuda-escribe__in" rows="1" data-enter-sigue
+        <textarea data-texto="entidad" id="meta-nombre" name="nombre" class="input deuda-escribe__in" rows="1" data-enter-sigue
                placeholder="Ej. Vacaciones en San Andrés" required aria-required="true" autocomplete="off"
                autocapitalize="sentences" enterkeyhint="next" maxlength="60">${_esc(meta?.nombre ?? '')}</textarea>
       </div>
@@ -738,7 +738,7 @@ function _formMetaPapel(meta) {
       ${htmlCampoGuardadoEn({ guardadoEn: meta?.guardadoEn, cuentas: S.cuentas, prefijo: 'meta', papel: true })}
       <div class="form-group" data-opcional="Nota" data-titulo-opcional="¿Quieres anotar algo?" data-papel-mas-sub="Se ve cuando repartes tu ingreso">
         <label for="meta-nota" class="label">Nota <span class="form-optional">Opcional</span></label>
-        <input id="meta-nota" name="nota" class="input" type="text" maxlength="80"
+        <input data-texto="nota" id="meta-nota" name="nota" class="input" type="text" maxlength="80"
                placeholder="Ej. Cotización en Despegar, código de la reserva"
                value="${_esc(meta?.nota ?? '')}" />
         <p class="form-hint">Se muestra junto a la meta en el asistente de "Distribuir mi ingreso".</p>

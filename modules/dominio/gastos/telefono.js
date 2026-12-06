@@ -59,6 +59,7 @@ import { htmlTecladoFinko, montarTecladoFinko } from '../../ui/teclado-finko.js'
 import { htmlFacturaSello } from '../../ui/factura.js';
 import { htmlMiniHoja, abrirMiniHoja, cerrarMiniHoja } from '../../ui/mini-hoja.js';
 import { htmlCalendario, montarCalendario } from '../../ui/calendario-finko.js';
+import { vestirTextos } from '../../ui/texto-telefono.js';
 import { vigilarToques, GRACIA_MS } from '../../ui/toque.js';
 import {
   gastosFrecuentes, tarjetasDeCredito, cuentaHabitual,
@@ -200,7 +201,7 @@ function _htmlCategoria({ categoriaFija, papel = false }) {
       </div>
       <div class="form-group" id="categoria-nueva-fields" hidden>
         <label for="categoria-nueva-nombre" class="label">¿Cómo se llama?</label>
-        <input id="categoria-nueva-nombre" name="categoriaNuevaNombre" class="input" type="text"
+        <input data-texto="entidad" id="categoria-nueva-nombre" name="categoriaNuevaNombre" class="input" type="text"
                placeholder="Ej. Gimnasio" autocomplete="off" enterkeyhint="done" />
         ${renderIconoPicker(ICONOS_CATEGORIA_GASTO_PROPIA, { id: 'categoria-nueva-icono', nombreCampo: 'categoriaNuevaIcono' })}
       </div>
@@ -226,7 +227,7 @@ function _htmlCategoria({ categoriaFija, papel = false }) {
       </div>
       <div class="form-group" id="categoria-nueva-fields" hidden>
         <label for="categoria-nueva-nombre" class="label">¿Cómo se llama?</label>
-        <input id="categoria-nueva-nombre" name="categoriaNuevaNombre" class="input" type="text"
+        <input data-texto="entidad" id="categoria-nueva-nombre" name="categoriaNuevaNombre" class="input" type="text"
                placeholder="Ej. Gimnasio" autocomplete="off" enterkeyhint="done" />
         ${renderIconoPicker(ICONOS_CATEGORIA_GASTO_PROPIA, { id: 'categoria-nueva-icono', nombreCampo: 'categoriaNuevaIcono' })}
       </div>
@@ -444,7 +445,7 @@ function _htmlMiniNota() {
     titulo: 'Nota',
     cuerpo: `
         <label for="gasto-nota" class="sr-only">Nota del gasto</label>
-        <textarea id="gasto-nota" name="nota" class="input mini-nota__campo" rows="3" maxlength="140"
+        <textarea data-texto="nota" id="gasto-nota" name="nota" class="input mini-nota__campo" rows="3" maxlength="140"
                   placeholder="Ej.: almuerzo con el equipo" autocomplete="off" enterkeyhint="done" data-gasto-nota></textarea>`,
     pie: '<button type="button" class="btn btn-primary" data-mini-cerrar>Listo</button>',
   });
@@ -783,6 +784,8 @@ export function montarFormGastoTelefono(form, { titulo, etapa = 'monto' }) {
     sistema: false,
   });
   monto.addEventListener('input', pintarMonto);
+  // ENT.5 (ADR 218 D9): la nota y el nombre de una categoría nueva, con su teclado.
+  vestirTextos(form);
   // GAS.20e: el papel dice la cifra mientras se teclea.
   if (enPapel) monto.addEventListener('input', () => _pintarRecibo(form));
 

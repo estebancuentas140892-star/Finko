@@ -24,18 +24,9 @@
 
 > **Iniciativa SIT.2: lo esencial en la fila, el resto en la factura, completa** ([ADR 203](../DECISIONS/203-lo-esencial-en-la-fila-el-resto-en-la-factura.md), entrega de Claude Design en `Entrega Claude/`): SIT.2a a 2c cerradas el 2026-11-27. Movimientos con la fila de Día a día (D10) queda fuera: si se quiere, entra por triaje.
 
-> **Iniciativa ORI.1: orientación, vacíos y Tino en el teléfono** ([ADR 215](../DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md), aceptada 2026-12-04, pedido directo con el lienzo "Finko · Orientación, vacíos y Tino (móvil)"). ORI.1a cerrada (D2 a D4: el (?), la hoja "¿Para qué sirve?", el puente y la primera visita como piezas); ORI.1b cerrada (D1, D4 y D6: los vacíos de Ahorro); ORI.1c cerrada (D1, D4 y D6: Mis cuentas y Me deben); ORI.1d cerrada (D3 y D4: los puentes de Gastos); ORI.1e cerrada (D1, D6 y D7: Más, Movimientos, Calendario y Análisis); ORI.1f cerrada (D5: la guía de Inicio, la hamaca y "Atención hoy"); ORI.1g cerrada (D5 a D7: el error de saldo, las poses y el riel). ORI.2a cerrada (seis dibujos); queda ORI.2b, cinco. Ficha: [`contexto/orientacion.md`](../contexto/orientacion.md).
+> **Iniciativa ENT: un teclado para cada dato, completa** ([ADR 218](../DECISIONS/218-un-teclado-para-cada-dato.md), pedido directo con el lienzo "Finko · Un teclado para cada dato"): ENT.1 a ENT.5 cerradas el 2026-12-06. Falta probarla en un iPhone y el Redmi reales; si algo falla, entra por triaje. Ficha: [`contexto/entrada.md`](../contexto/entrada.md).
 
-#### ENT - Un teclado para cada dato (ADR 218)
-- Prioridad  : alta
-- Estado     : pendiente (ENT.1 a ENT.4 cerradas)
-- Área       : ambos
-- Objetivo   : que cada número del teléfono abra el teclado de Finko con su juego de teclas, y cada texto el del teléfono que le sirve.
-- Rebanadas  : ENT.5 texto por propósito y saltar a mes y año en el calendario.
-- Secciones  : Deudas, Me deben, Mis cuentas, Inversión, Ahorro, Calendario de Finko
-- Archivos   : `modules/ui/teclado-finko.js`, `modules/ui/captura-telefono.js`, `modules/ui/preguntas.js`, `modules/ui/calendario-finko.js`, los formularios de cada dominio
-- Depende de : nada
-- Modelo     : Opus, esfuerzo medio
+> **Iniciativa ORI.1: orientación, vacíos y Tino en el teléfono** ([ADR 215](../DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md), aceptada 2026-12-04, pedido directo con el lienzo "Finko · Orientación, vacíos y Tino (móvil)"). ORI.1a cerrada (D2 a D4: el (?), la hoja "¿Para qué sirve?", el puente y la primera visita como piezas); ORI.1b cerrada (D1, D4 y D6: los vacíos de Ahorro); ORI.1c cerrada (D1, D4 y D6: Mis cuentas y Me deben); ORI.1d cerrada (D3 y D4: los puentes de Gastos); ORI.1e cerrada (D1, D6 y D7: Más, Movimientos, Calendario y Análisis); ORI.1f cerrada (D5: la guía de Inicio, la hamaca y "Atención hoy"); ORI.1g cerrada (D5 a D7: el error de saldo, las poses y el riel). ORI.2a cerrada (seis dibujos); queda ORI.2b, cinco. Ficha: [`contexto/orientacion.md`](../contexto/orientacion.md).
 
 #### ORI.2 - Los dibujos nuevos de Tino (ADR 215 D7)
 - Prioridad  : media

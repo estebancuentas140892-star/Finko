@@ -5971,7 +5971,8 @@ describe('renderFormGastoFijo() - selector de categoría', () => {
   it('AG.4: en el estado por defecto (sin categoría), el campo nace requerido con label "Descripción"', () => {
     const html = renderFormGastoFijo();
     expect(html).toContain('id="gfijo-descripcion-label">Descripción<');
-    const inputMatch = html.match(/<input id="gfijo-descripcion"[^>]*>/);
+    // ENT.5: la etiqueta trae antes su propósito (`data-texto="nota"`).
+    const inputMatch = html.match(/<input [^>]*id="gfijo-descripcion"[^>]*>/);
     expect(inputMatch).not.toBeNull();
     expect(inputMatch[0]).toContain('required');
   });

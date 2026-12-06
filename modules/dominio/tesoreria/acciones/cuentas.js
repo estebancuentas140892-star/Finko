@@ -41,6 +41,7 @@ import {
 } from '../logic/cuentas.js';
 import { renderFormCuenta, renderTesoreria, htmlDetalleCuenta, htmlEfectosEliminarCuenta, marcarCuentaNueva, htmlFilaLlave, datosParaRecibir, nombreDatoRecibir, htmlAgregarCuenta } from '../view.js';
 import { alternarMontosOcultos } from '../../../infra/privacidad.js';
+import { vestirTexto } from '../../../ui/texto-telefono.js';
 
 // ── HANDLERS DE ACCIÓN ───────────────────────────────────────────
 
@@ -365,7 +366,8 @@ function _sincronizarLlaves(form) {
     const tipo = fila.querySelector('input[type="radio"]:checked')?.value;
     const campo = fila.querySelector('[name="llaveValor"]');
     if (!campo) continue;
-    campo.inputMode = tipo === 'Celular' ? 'tel' : tipo === 'Correo' ? 'email' : 'text';
+    // ENT.5 (ADR 218 D9): el tipo elige el teclado; un documento, el numérico.
+    vestirTexto(campo, tipo ?? '');
     campo.placeholder = _EJEMPLO_LLAVE[tipo] ?? 'Ej. 300 123 4567, @maria123';
   }
 }

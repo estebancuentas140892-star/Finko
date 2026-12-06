@@ -503,7 +503,7 @@ export function renderFormInversion({ fechaInicio, inversion = null, papel = fal
       <div class="form-group" data-pregunta="¿Cómo la reconoces?" data-pregunta-id="nombre" data-resumen="Nombre"
            data-falta="Ponle un nombre para reconocerla.">
         <label for="inv-nombre" class="label">Nombre</label>
-        <input id="inv-nombre" name="nombre" class="input" type="text"
+        <input data-texto="entidad" id="inv-nombre" name="nombre" class="input" type="text"
                maxlength="60" placeholder="Ej. CDT Bancolombia, ETF S&amp;P 500, Bitcoin"
                required aria-required="true" autocomplete="off" autofocus
                value="${_esc(inversion?.nombre ?? '')}" />
@@ -603,7 +603,7 @@ function _formInversionPapel(fechaInicio, inversion) {
       <div class="form-group" data-pregunta="¿Cómo la llamas?" data-pregunta-id="nombre" data-papel-escribe
            data-ayuda="Como la reconoces: el banco o la plataforma y lo que es." data-falta="Ponle un nombre para reconocerla.">
         <label for="inv-nombre" class="label deuda-escribe__k">¿Cómo la llamas?</label>
-        <textarea id="inv-nombre" name="nombre" class="input deuda-escribe__in" rows="1" data-enter-sigue
+        <textarea data-texto="entidad" id="inv-nombre" name="nombre" class="input deuda-escribe__in" rows="1" data-enter-sigue
                placeholder="${_esc(TEJAS_INVERSION.find(t => t.tipo === inversion?.tipo)?.ej ?? TEJAS_INVERSION[0].ej)}" required aria-required="true" autocomplete="off"
                autocapitalize="sentences" enterkeyhint="next" maxlength="60">${_esc(inversion?.nombre ?? '')}</textarea>
       </div>

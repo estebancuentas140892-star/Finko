@@ -665,8 +665,10 @@ function _wireDeudaLienzo(body) {
   // DEU.1c (ADR 207 D9): la fecha única, en el calendario de Finko a la vista.
   // DEU.2: elegirla sigue a lo que falta, como elegir un día.
   const calendario = form.querySelector('#comp-calendario');
+  // ENT.5 (ADR 218 D10): es un pago por venir; lo que ya pasó se apaga.
   montarCalendario(calendario, {
     valor: fechaUnica?.value ?? '',
+    futura: true,
     alElegir: (iso) => {
       if (!fechaUnica) return;
       fechaUnica.value = iso;

@@ -484,7 +484,7 @@ export function renderFormPersonal({ prestamo = null } = {}) {
       <div class="form-group pers-persona" data-pregunta="¿A quién le prestaste?" data-pregunta-id="persona" data-resumen="A quién" data-papel-escribe
            data-falta="Escribe a quién le prestaste.">
         <label for="pers-persona" class="label deuda-escribe__k">¿A quién le prestaste?</label>
-        <input id="pers-persona" name="persona" class="input deuda-escribe__in" type="text"
+        <input data-texto="persona" id="pers-persona" name="persona" class="input deuda-escribe__in" type="text"
                placeholder="Ej. Tía Marta" required aria-required="true"
                autocomplete="off" autocapitalize="words" enterkeyhint="next" maxlength="60"
                value="${_esc(prestamo?.persona ?? '')}" />
@@ -514,7 +514,7 @@ export function renderFormPersonal({ prestamo = null } = {}) {
       </div>
       <div class="form-group" data-opcional="Motivo" data-resumen="Para qué fue" data-titulo-opcional="¿Para qué fue?">
         <label for="pers-motivo" class="label">Motivo <span class="form-optional">Opcional</span></label>
-        <input id="pers-motivo" name="motivo" class="input" type="text"
+        <input data-texto="nota" id="pers-motivo" name="motivo" class="input" type="text"
                placeholder="Ej. mercado, favor" maxlength="80"
                autocomplete="off"
                value="${_esc(prestamo?.motivo ?? '')}" />

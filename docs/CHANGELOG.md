@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(captura): ENT.5, el teclado del teléfono por propósito y saltar a mes y año en el calendario · 2026-12-06
+
+[ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md) D9 y D10, aplicada entera. Fichas: [`contexto/entrada.md`](contexto/entrada.md). SW v924. Última rebanada del lienzo "Finko · Un teclado para cada dato".
+
+- **Cada texto con su teclado**: nombres de personas y de cosas con mayúscula en cada palabra y "siguiente"; notas con mayúscula al empezar y "listo"; el buscador de bancos con "buscar"; el número de cuenta con el teclado numérico; la llave de Bre-B con el teclado de su tipo (celular, el de marcar). La referencia de un pago queda en texto: hay contratos con letras.
+- **Saltar a mes y año**: tocar el nombre del mes muestra los doce; las flechas cambian de año y elegir un mes vuelve a sus días, con el mismo alto. Vale en todos los calendarios de Finko.
+- **Lo que ya pasó se apaga** en la fecha de una meta nueva, una reserva nueva y el pago único de una deuda.
+- **Pruebas**: `texto-y-calendario.test.js` (unitarias de los propósitos, la llave y el calendario); `texto-y-fechas.test.js` (E2E de la meta: sus textos, ayer apagado, los doce meses en el mismo alto y una fecha a un año, axe).
+
 ### feat(captura): ENT.4, las comisiones y la tasa del avance en una mini-hoja con el teclado de Finko · 2026-12-06
 
 [ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md) D8. Fichas: [`contexto/entrada.md`](contexto/entrada.md). SW v923. Cuarta rebanada del lienzo "Finko · Un teclado para cada dato": los montos sueltos de "Revisar" abrían el teclado del teléfono.

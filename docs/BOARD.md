@@ -42,7 +42,6 @@ Las tarjetas del tablero, **en orden de valor** desde la poda del 2026-11-13 ([A
 
 | ID | Título | Sección | Prioridad | Depende de |
 |---|---|---|---|---|
-| ENT | Un teclado para cada dato: ENT.5 (texto por propósito y saltar a mes y año) | Transversal | alta | nada |
 | ORI.2 | Los dibujos nuevos de Tino (faltan cinco SVG de once; mientras, interinas) | Transversal | media | SVG de Esteban |
 | REV.3b | La app instalada tiene tus datos y la versión publicada (absorbe REV.5) | Transversal | alta | una prueba en un iPhone real y los datos del teléfono de Esteban |
 | GAS.15 | Las pantallas del lienzo "Gastos · Rediseño integral" (páginas 3 a 7 y 9) | Gastos y Deudas | alta | nada |
@@ -98,7 +97,7 @@ _(CFG.1 a CFG.6 cerraron completas. CFG.6, la auditoría móvil de Ajustes, cerr
 
 ## Transversal (afecta varias secciones)
 
-ENT, ORI.2, REV.3b, SUS.1d y NUBE.4 → [`board/transversal.md`](board/transversal.md) (ENT: iniciativa "un teclado para cada dato", [ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md); ORI: iniciativa "orientación, vacíos y Tino en el teléfono", [ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md); SIT: iniciativa "cada dato en su sitio", SIT.1 y SIT.2 completas, [ADR 202](DECISIONS/202-cada-dato-en-su-sitio.md); MK.3: iniciativa "las marcas que faltaban", [ADR 172](DECISIONS/172-las-marcas-que-faltaban.md); SUS: iniciativa "Finko reconoce el tipo de gasto", [ADR 146](DECISIONS/146-finko-reconoce-el-tipo-de-gasto.md); FORM: iniciativa "formularios por tarea", [ADR 142](DECISIONS/142-formularios-por-tarea.md); HF: iniciativa "un hecho financiero se informa una sola vez", [ADR 091](DECISIONS/091-un-hecho-financiero-se-informa-una-vez.md), seis tarjetas desde el [ADR 138](DECISIONS/138-la-poda-del-tablero-del-13-de-noviembre.md); APR: iniciativa "Aprende y aplícalo", [ADR 092](DECISIONS/092-aprende-y-aplicalo-la-capa-de-aprendizaje.md) y [ADR 093](DECISIONS/093-perfiles-en-el-dispositivo-y-modo-nino.md), en Propuesta)
+ORI.2, REV.3b, SUS.1d y NUBE.4 → [`board/transversal.md`](board/transversal.md) (ENT: iniciativa "un teclado para cada dato", completa, [ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md); ORI: iniciativa "orientación, vacíos y Tino en el teléfono", [ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md); SIT: iniciativa "cada dato en su sitio", SIT.1 y SIT.2 completas, [ADR 202](DECISIONS/202-cada-dato-en-su-sitio.md); MK.3: iniciativa "las marcas que faltaban", [ADR 172](DECISIONS/172-las-marcas-que-faltaban.md); SUS: iniciativa "Finko reconoce el tipo de gasto", [ADR 146](DECISIONS/146-finko-reconoce-el-tipo-de-gasto.md); FORM: iniciativa "formularios por tarea", [ADR 142](DECISIONS/142-formularios-por-tarea.md); HF: iniciativa "un hecho financiero se informa una sola vez", [ADR 091](DECISIONS/091-un-hecho-financiero-se-informa-una-vez.md), seis tarjetas desde el [ADR 138](DECISIONS/138-la-poda-del-tablero-del-13-de-noviembre.md); APR: iniciativa "Aprende y aplícalo", [ADR 092](DECISIONS/092-aprende-y-aplicalo-la-capa-de-aprendizaje.md) y [ADR 093](DECISIONS/093-perfiles-en-el-dispositivo-y-modo-nino.md), en Propuesta)
 
 ---
 

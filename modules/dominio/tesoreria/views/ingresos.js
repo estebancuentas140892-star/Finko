@@ -276,7 +276,7 @@ export function renderFormIngreso(ingreso = null) {
       <div class="form-group" data-pregunta="¿Cómo lo llamas?" data-pregunta-id="nombre" data-resumen="Nombre"
            data-falta="Ponle un nombre para reconocerlo.">
         <label for="ingreso-desc" class="label">Descripción</label>
-        <input id="ingreso-desc" name="descripcion" class="input" type="text"
+        <input data-texto="nota" id="ingreso-desc" name="descripcion" class="input" type="text"
                value="${ingreso ? _esc(ingreso.descripcion) : ''}"
                placeholder="Ej. Salario empresa, Arriendo apartamento"
                required aria-required="true" autocomplete="off" />
@@ -452,7 +452,7 @@ export function renderFormIngresoPuntual() {
       </div>
       <div class="form-group">
         <label for="ingreso-p-desc" class="label">Descripción <span class="form-optional">Opcional</span></label>
-        <input id="ingreso-p-desc" name="descripcion" class="input" type="text"
+        <input data-texto="nota" id="ingreso-p-desc" name="descripcion" class="input" type="text"
                placeholder="Ej. Venta de la bici, Freelance, Regalo" autocomplete="off" />
       </div>
       <div class="form-group">

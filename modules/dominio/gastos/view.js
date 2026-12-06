@@ -1342,7 +1342,7 @@ export function renderFormGasto({ sugerencias = true, categoriaFija = null } = {
       </div>
       <div class="form-group" id="categoria-nueva-fields" hidden>
         <label for="categoria-nueva-nombre" class="label">Nombre de tu categoría</label>
-        <input id="categoria-nueva-nombre" name="categoriaNuevaNombre" class="input" type="text"
+        <input data-texto="entidad" id="categoria-nueva-nombre" name="categoriaNuevaNombre" class="input" type="text"
                placeholder="Ej. Gimnasio" autocomplete="off" />
         ${renderIconoPicker(ICONOS_CATEGORIA_GASTO_PROPIA, { id: 'categoria-nueva-icono', nombreCampo: 'categoriaNuevaIcono' })}
       </div>

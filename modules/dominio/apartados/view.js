@@ -726,7 +726,7 @@ export function renderFormApartado(apartado = null, frecuenciaPreferida = 'Mensu
         <label for="apartado-nombre" class="label">Nombre</label>
         <div class="apartado-nombre-row">
           ${renderIconoPicker(ICONOS_CATEGORIA_PERSONALIZADA, { id: 'apartado-icono', nombreCampo: 'icono', label: '', valorActual: _valorIconoEditable(apartado) })}
-          <input id="apartado-nombre" name="nombre" class="input apartado-nombre-row__nombre" type="text"
+          <input data-texto="entidad" id="apartado-nombre" name="nombre" class="input apartado-nombre-row__nombre" type="text"
                  placeholder="Ej. SOAT, Productos personales" required aria-required="true" autocomplete="off"
                  value="${_esc(apartado?.nombre ?? '')}" />
         </div>
@@ -758,7 +758,7 @@ export function renderFormApartado(apartado = null, frecuenciaPreferida = 'Mensu
       ${htmlCampoGuardadoEn({ guardadoEn: apartado?.guardadoEn, cuentas: S.cuentas, prefijo: 'apartado' })}
       <div class="form-group" data-opcional="Nota">
         <label for="apartado-nota" class="label">Nota <span class="form-optional">Opcional</span></label>
-        <input id="apartado-nota" name="nota" class="input" type="text" maxlength="80"
+        <input data-texto="nota" id="apartado-nota" name="nota" class="input" type="text" maxlength="80"
                placeholder="Ej.: la moto de Andrés"
                value="${_esc(apartado?.nota ?? '')}" />
       </div>
@@ -807,7 +807,7 @@ function _formApartadoPapel(frecuencia) {
       <div class="form-group" data-pregunta="¿Cómo se llama ese pago?" data-pregunta-id="nombre" data-papel-escribe
            data-ayuda="La matrícula, el seguro de la moto, la revisión." data-falta="Ponle un nombre a la reserva.">
         <label for="apartado-nombre" class="label deuda-escribe__k">¿Cómo se llama ese pago?</label>
-        <textarea id="apartado-nombre" name="nombre" class="input deuda-escribe__in" rows="1" data-enter-sigue
+        <textarea data-texto="entidad" id="apartado-nombre" name="nombre" class="input deuda-escribe__in" rows="1" data-enter-sigue
                placeholder="Ej. Revisión de la moto" required aria-required="true" autocomplete="off"
                autocapitalize="sentences" enterkeyhint="next" maxlength="60"></textarea>
       </div>
@@ -832,7 +832,7 @@ function _formApartadoPapel(frecuencia) {
       ${htmlCampoGuardadoEn({ guardadoEn: null, cuentas: S.cuentas, prefijo: 'apartado', papel: true })}
       <div class="form-group" data-opcional="Nota" data-pregunta-id="nota" data-titulo-opcional="¿Quieres anotar algo?" data-papel-mas-sub="Por ejemplo: la moto de Andrés">
         <label for="apartado-nota" class="label">Nota <span class="form-optional">Opcional</span></label>
-        <input id="apartado-nota" name="nota" class="input" type="text" maxlength="80"
+        <input data-texto="nota" id="apartado-nota" name="nota" class="input" type="text" maxlength="80"
                placeholder="Ej.: la moto de Andrés" value="" />
       </div>
       <p class="tviva-pista">Toca un dato de tu reserva para cambiarlo.</p>

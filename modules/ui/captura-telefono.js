@@ -30,6 +30,7 @@ import { htmlTecladoFinko, montarTecladoFinko, montoEnPalabras, recogerBandeja, 
 import { htmlMiniHoja, abrirMiniHoja, cerrarMiniHoja, miniHojaAbierta } from './mini-hoja.js';
 import { htmlCalendario, montarCalendario } from './calendario-finko.js';
 import { montarPreguntas, valorDeBloque, vestirCifra } from './preguntas.js';
+import { vestirTextos } from './texto-telefono.js';
 
 const MQ_MOVIL = '(max-width: 1023.98px)';
 const _esMovil = () => window.matchMedia?.(MQ_MOVIL).matches === true;
@@ -186,7 +187,7 @@ export function mejorarSelect(select, form) {
     }
     if (filas.length === 0) filas.push('<p class="mini-hoja__ayuda">No hay nada con ese nombre.</p>');
     if (buscador && !mini.querySelector('[data-desplegable-buscar]')) {
-      lista.insertAdjacentHTML('beforebegin', `<label class="buscar-finko"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Buscar</span><input type="search" class="buscar-finko__in" placeholder="Buscar" autocomplete="off" data-desplegable-buscar /></label>`);
+      lista.insertAdjacentHTML('beforebegin', `<label class="buscar-finko"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Buscar</span><input type="search" class="buscar-finko__in" placeholder="Buscar" autocomplete="off" data-texto="busqueda" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="search" enterkeyhint="search" data-desplegable-buscar /></label>`);
       mini.querySelector('[data-desplegable-buscar]').addEventListener('input', (e) => pintar(e.target.value));
     }
     lista.innerHTML = filas.join('');
@@ -657,6 +658,8 @@ function _prepararForm(form, overlay, reabierta) {
     _etapas.get(form)?.irA('monto', { foco: false });
   }
   if ('ajustes' in form.dataset) montarAjustes(form);
+  // ENT.5 (ADR 218 D9): cada texto con el teclado del teléfono que le sirve.
+  vestirTextos(form);
   for (const b of form.querySelectorAll('.campo-finko')) _refrescos.get(b)?.();
 }
 

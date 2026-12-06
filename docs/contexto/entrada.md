@@ -1,6 +1,6 @@
 # Ficha de contexto: Un teclado para cada dato
 
-> Revisado: 2026-12-06 (ENT.4).
+> Revisado: 2026-12-06 (ENT.5).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md). El teclado de Finko y el motor de preguntas viven en [`captura.md`](captura.md); el papel de cada operación, en [`papel.md`](papel.md). Esta ficha junta el sistema de entrada del [ADR 218](../DECISIONS/218-un-teclado-para-cada-dato.md): la bandeja única, los juegos de teclas y el teclado del teléfono por propósito.
 
@@ -9,8 +9,8 @@
 ## Sistema de entrada (ENT, ADR 218)
 
 - **Objetivo**          : que el control que aparece dependa del dato que se pide, con una sola bandeja y un solo lenguaje visual (lienzo "Finko · Un teclado para cada dato").
-- **Estado actual**     : ENT.1 cerrada (la bandeja única, "Ocultar" y la barra recogida, el ícono del teclado del teléfono en todas las bandejas, mantener "borrar"), ENT.2 cerrada (el teclado de porcentaje y el aviso de la tasa baja), ENT.3 cerrada (el teclado de cantidad con su unidad y su rango) y ENT.4 cerrada (las comisiones y la tasa del avance en una mini-hoja). Falta ENT.5 (texto por propósito y saltar a mes y año).
-- **Verificado contra** : ENT.4 (2026-12-06).
+- **Estado actual**     : ENT.1 cerrada (la bandeja única, "Ocultar" y la barra recogida, el ícono del teclado del teléfono en todas las bandejas, mantener "borrar"), ENT.2 cerrada (el teclado de porcentaje y el aviso de la tasa baja), ENT.3 cerrada (el teclado de cantidad con su unidad y su rango), ENT.4 cerrada (las comisiones y la tasa del avance en una mini-hoja) y ENT.5 cerrada (el texto por propósito y saltar a mes y año). La iniciativa está entera; falta el teléfono real.
+- **Verificado contra** : ENT.5 (2026-12-06).
 
 **Dónde vive**
 
@@ -28,6 +28,8 @@
 | La cifra con su unidad | `modules/ui/preguntas.js` | `_vestirPorcentaje(input)` → `.kp-cifra` > input + `.kp-cifra__u`, y `p.kp-cifra__lee` | no en `data-papel-en-tarjeta`; el teclado de una tasa anidada va en su `.form-group` |
 | El modo `entero` con unidad | `modules/ui/teclado-finko.js` + `modules/ui/preguntas.js` | `UNIDADES_CANTIDAD`, `cantidadEnPalabras(valor, unidad)`; `_fueraDeRango(bloque)` en `seguir()` | el campo dice `data-teclado="entero" data-teclado-unidad="cuotas\|meses"` y su `min`/`max`; el aviso es `p.kp-cifra__rango[data-rango-aviso]` |
 | Los montos sueltos | `modules/ui/captura-telefono.js` | `_montarSuelto(form, campo)` al final de `montarEtapasMonto`, para `input[data-miles]` y `input[data-teclado="porcentaje"]` de "Revisar" que no son el monto | la fila es `.recibo--sueltos > .recibo__fila.campo-finko`; `data-fila` en el grupo le da el nombre; la mini-hoja tiene `.bandeja--mini` y `[data-mini-cerrar]` |
+| El texto por propósito | `modules/ui/texto-telefono.js` | `vestirTextos(form)` en `_prepararForm` (y en Nuevo gasto); `vestirTexto(input, tipo?)` | el campo dice `data-texto="persona\|entidad\|nota\|busqueda\|identificador\|referencia\|llave"`; una llave busca su tipo en `data-texto-tipo` o en su `[data-llave-fila]` |
+| Saltar a mes y año | `modules/ui/calendario-finko.js` | `montarCalendario(raiz, { valor, futura, alElegir })`, `_htmlMeses`, `mesPasado` | `futura` solo en la meta nueva, la reserva nueva y el pago único de una deuda |
 | El aviso de la tasa baja | `compromisos/logic/modelo.js` + `compromisos/index.js` | `avisoTasaBaja({ tipo, tasa })`; `#comp-tasa-baja` con `[data-tasa-baja="usar\|dejar"]` en `_wireCondicionesColapsable` | también `#comp-tasa-equivale` (interés mensual → E.A. con `tasaMensualToEA`) |
 | El CSS | `styles/components/captura.css` | bloque "ENT.1 (ADR 218)" antes de "En escritorio no hay papel" | escala de teclas `:is(.papel-teclado, .bandeja) .kp__k` con sus `@media` después de la base; `.kp__cab` absoluta (en la suelta, en el flujo con `order: -1`); `[data-recogida] > :not(.bandeja-barra)` con `!important` para ganarles a las reglas de cada formulario |
 
@@ -38,6 +40,8 @@
 - **La hoja se ajusta al contenido**: recoger la acorta. Si un día la hoja se fija en alto, la barra queda abajo y el papel arriba sin cambios.
 - **Una tasa se lee con `FormData`, no con `.value`**: el campo tiene coma. Quien lea `.value` para calcular debe aceptar coma (lo hacen `leerTasaEscrita`, `avisoTasa*` y la tarjeta viva). Un `type="number"` (escritorio) no acepta coma: "Usar 28 %" escribe punto allí.
 - **El pie del motor también lleva `[data-pregunta-on]`**: en una prueba, la pregunta de ahora es `[data-pregunta-on][data-pregunta-id]`.
+- **En el papel del teléfono, un nombre es un `textarea`** de un renglón: `data-texto` va en el `input` de escritorio y en el `textarea` del teléfono.
+- **happy-dom no desmarca los otros radios** de un grupo al marcar uno: en una unitaria, se desmarcan a mano.
 - **Playwright no toca una tecla con `aria-disabled`**: para probar que no escribe, `click({ force: true })`.
 
 **Cambios realizados**
@@ -46,6 +50,7 @@
 - 2026-12-06 ENT.2 (ADR 218 D5 y D6): el teclado de porcentaje en las tasas de deuda, Me deben e inversión, con su unidad, su lectura y coma a la vista; el aviso de 0,28 % E.A.
 - 2026-12-06 ENT.3 (ADR 218 D7): el teclado de cantidad en las cuotas que faltan (1 a 600, aviso ámbar al pasarse) y el plazo de la inversión ("Sin plazo fijo · 0"), con su unidad y su lectura.
 - 2026-12-06 ENT.4 (ADR 218 D8): la comisión del retiro y del avance y la tasa del avance como filas de "Revisar" que abren una mini-hoja con la bandeja.
+- 2026-12-06 ENT.5 (ADR 218 D9 y D10): cada texto con el teclado del teléfono de su propósito (la llave según su tipo) y el calendario que salta a los doce meses y de año, con lo pasado apagado en las fechas por venir.
 
 **Cambios pendientes**
 

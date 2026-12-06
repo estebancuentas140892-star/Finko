@@ -4007,6 +4007,44 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
   font-variant-numeric: tabular-nums;
 }
 
+/* ENT.5 (ADR 218 D10): el nombre del mes es un botón que salta a los doce
+   meses; las flechas cambian de año. Lo que ya pasó, apagado. */
+button.calf__mes {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--fk-radius-full);
+  background: none;
+  cursor: pointer;
+}
+button.calf__mes .icon { width: 16px; height: 16px; color: var(--fk-text-muted); }
+button.calf__mes:hover { background: var(--fk-bg-hover); }
+button.calf__mes:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 1px; }
+.calf__cab .btn-icon:disabled { opacity: 0.36; }
+.calf__dia:disabled { opacity: 0.36; cursor: default; background: none; }
+.calf__meses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 8px; }
+.calf__m {
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--fk-tecla-bg, var(--fk-bg-hover));
+  color: var(--fk-text-primary);
+  font-family: var(--fk-font-display);
+  font-size: 1rem;
+  font-weight: var(--fk-font-semibold);
+  text-align: center;
+  cursor: pointer;
+}
+.calf__m--hoy { box-shadow: inset 0 0 0 1.5px var(--fk-section-accent); }
+.calf__m:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 1px; }
+.calf__m:disabled { opacity: 0.36; cursor: default; }
+.calf__m[aria-pressed="true"] { background: var(--fk-section-accent); color: var(--fk-bg-surface); font-weight: var(--fk-font-bold); }
+:is(.meta-ficha__bandeja, .form-papel[data-papel-viva] .papel-teclado) .calf__m[aria-pressed="true"] { background: var(--fk-btn-primary-bg); color: var(--fk-btn-primary-text); }
+
 /* En escritorio no hay papel (ADR 208 D9): cada pregunta es un grupo del
    formulario de siempre, con su rótulo a la vista. */
 .deuda-escribe__k { font-size: 0.8125rem; font-weight: var(--fk-font-bold); color: var(--fk-text-secondary); }

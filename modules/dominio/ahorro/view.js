@@ -1123,7 +1123,7 @@ export function renderFormAporte({ fecha, sugerencia = null, papel = false }) {
 
       <div class="form-group">
         <label for="aporte-nota" class="label">Nota <span class="form-optional">Opcional</span></label>
-        <input id="aporte-nota" name="nota" class="input" type="text"
+        <input data-texto="nota" id="aporte-nota" name="nota" class="input" type="text"
                maxlength="80" placeholder="Ej. Parte de la quincena de mayo"
                autocomplete="off" />
       </div>
@@ -1322,7 +1322,7 @@ function _formAporteFondoPapel({ fecha, sugerencia }) {
       </div>
       <div class="form-group" data-opcional="Nota" data-pregunta-id="nota" data-titulo-opcional="¿Quieres anotar algo?">
         <label for="aporte-nota" class="label">Nota <span class="form-optional">Opcional</span></label>
-        <input id="aporte-nota" name="nota" class="input" type="text"
+        <input data-texto="nota" id="aporte-nota" name="nota" class="input" type="text"
                maxlength="80" placeholder="Ej. Parte de la quincena de mayo" autocomplete="off" />
       </div>
       <div class="modal__footer modal__footer--principal">
