@@ -138,6 +138,10 @@
  * - AHO.4b (ADR 216): en la tarjeta viva, lo que se escribe en ella lleva
  *   abajo su pregunta y su ayuda, y "Agrega si quieres"
  *   (`[data-papel-extra]`) puede ir en la bandeja, fuera de la tarjeta.
+ * - AHO.4d (ADR 216): una ficha con `"cero": true` vale $0 ("Nada
+ *   todavía"); sin esa marca, las fichas en cero no se ponen. Lo que lleva
+ *   `data-tras-pie` (hijo del formulario) va debajo del botón de guardar
+ *   ("Desactivar fondo").
  * - Si el papel no cabe sobre el control (un control alto, una pantalla
  *   baja), se recoge en una tira: la teja (`[data-papel-tira-teja]`), la
  *   cifra (`[data-papel-cifra]`, con `.papel__monto`) o lo primero respondido
@@ -381,6 +385,8 @@ export function montarPreguntas(form, overlay, { reabierta }) {
       </div>`);
   // El pie de guardar va al final, para el resumen.
   if (pie) form.appendChild(pie);
+  // AHO.4d: lo que va debajo del botón de guardar.
+  for (const el of form.querySelectorAll(':scope > [data-tras-pie]')) form.appendChild(el);
   if (papel) _armarPapel(form, papel);
   // GAS.20a (ADR 209 D3): la tira, la línea de lo que falta y "Sigues en".
   const zona = papel ? form.querySelector('.papel-zona') : null;
@@ -1278,7 +1284,7 @@ export function faltaEnPalabras(lista) {
 /**
  * GAS.20c (ADR 209 D5): las fichas de un bloque de dinero, desde su
  * `data-atajos` (JSON `[{ t, v }]`): "La cuota $410.000". Sin fichas, el
- * riel no se ve.
+ * riel no se ve. AHO.4d: `cero: true` deja una ficha de $0 ("Nada todavía").
  * @param {HTMLElement} bloque
  */
 function _pintarAtajos(bloque) {
@@ -1286,7 +1292,7 @@ function _pintarAtajos(bloque) {
   if (!riel) return;
   let atajos = [];
   try { atajos = JSON.parse(bloque.dataset.atajos || '[]'); } catch { atajos = []; }
-  const validos = atajos.filter(a => a && a.t && Number(a.v) > 0);
+  const validos = atajos.filter(a => a && a.t && (Number(a.v) > 0 || (a.cero === true && Number(a.v) === 0)));
   riel.innerHTML = validos.map(a => `<button type="button" class="atajo-monto" data-atajo-monto="${Number(a.v)}"><span class="atajo-monto__k">${_esc(a.t)}</span><span class="atajo-monto__v">${_esc(f(Number(a.v)))}</span></button>`).join('');
   riel.hidden = validos.length === 0;
 }

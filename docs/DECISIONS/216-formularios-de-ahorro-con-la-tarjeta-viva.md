@@ -1,6 +1,6 @@
 # ADR 216 - Los formularios de Ahorro con la tarjeta viva
 
-**Estado:** Aceptada el 2026-12-05. En aplicación por rebanadas: AHO.4a (aportar a una meta), AHO.4b (nueva meta y editar) y AHO.4c (la ficha y cambiar solo la fecha) el 2026-12-05.
+**Estado:** Aceptada el 2026-12-05. En aplicación por rebanadas: AHO.4a (aportar a una meta), AHO.4b (nueva meta y editar), AHO.4c (la ficha y cambiar solo la fecha) y AHO.4d (activar y ajustar el fondo) el 2026-12-05.
 **Fecha:** 2026-12-05
 **Autores:** el pedido de Esteban ("apliquemos todos los cambios sugeridos en este enlace"), con el lienzo de Claude Design "Finko · Formularios de Ahorro" (`https://claude.ai/artifact/VF3Y9e9MS8AzhTRAPsizCJ`, fuera del repo; diagnóstico, lenguaje, Metas, Fondo, Reservas, Inversión, campos y estados, oscuro, pruebas de ancho y letra, antes y después); Claude Opus 5.5 (implementación).
 **Relación:** **Revisa**, solo bajo 1024px, el [ADR 212](212-ahorro-del-lienzo.md) D5 (la libreta de una meta), D7 (nueva meta en papel), D8 (aportar a una meta en papel) y D9 (aportar al fondo en papel): el papel deja Ahorro y en su lugar va la tarjeta viva. **Revisa** el [ADR 062](062-toast-de-consecuencia-en-abono-y-aporte.md) para los aportes de Ahorro: el aviso dice la cifra y cómo quedó, y trae "Deshacer". **Extiende** el motor de preguntas y papel de los [ADR 208](208-papel-y-teclado.md) y [209](209-un-papel-para-cada-operacion.md) con una piel nueva. **Aplica** el [ADR 023](023-lenguaje-de-iconografia-propio.md) a las plantillas de reserva. Respeta el [ADR 009](009-consolidado-de-ahorro.md) (aportar al fondo no descuenta saldo) y la identidad del [ADR 127](127-identidad-bosque-y-sol.md). Escritorio no cambia.
@@ -98,7 +98,7 @@ A 320 px con la letra al 130 %, nada se sale ni se parte: lo que no cabe baja de
 | AHO.4a | La tarjeta viva (piezas y motor) y aportar a una meta (D1 a D5, D9, D12 a D14). |
 | AHO.4b | Nueva meta y editar (D1 a D4, D9, D12 a D14). |
 | AHO.4c | La ficha de la meta y cambiar solo la fecha (D2, D4, D9, D13, D14). |
-| AHO.4d | Fondo: activar y ajustar (D6, D7). |
+| AHO.4d | Fondo: activar y ajustar (D6, D7, D13, D14). |
 | AHO.4e | Fondo: aportar y el compromiso (D8). |
 | AHO.4f | Reserva nueva con íconos de Finko (D10). |
 | AHO.4g | Reserva: aportar y "Ya la usé" (D11). |
@@ -144,3 +144,13 @@ A 320 px con la letra al 130 %, nada se sale ni se parte: lo que no cabe baja de
 - **Al cambiar**, la fecha se guarda con su plan regenerado, la hoja vuelve a la ficha con el foco en "Para el" y el aviso dice "Cambiaste la fecha de «X»" y "Ahora: ...", con "Deshacer" (devuelve la fecha y el plan; si la ficha sigue abierta, se repinta).
 - **"Tus aportes"** cuenta los aportes y dice de cada uno el día ("Martes 1 de diciembre"), de dónde salió ("Desde Nequi", "Distribuir, desde Bancolombia") y cómo quedó la meta ("Quedó en $2.010.000"); al final, "Antes". "Aportar $X" va fijo al fondo de la hoja.
 - **La lograda:** Tino arriba, la tarjeta en verde y "La lograste el lunes 30 de noviembre."; sin "Aportar" ni datos por agregar.
+
+**AHO.4d (activar y ajustar el fondo):**
+
+- **Tocar el 3 que ya viene puesto lo confirma y sigue**: en "¿Cuántos meses quieres cubrir?" no hay botón de seguir (es una pregunta de elegir), como en el lienzo.
+- **"Listo" sin cifra vale $0**, igual que "Nada todavía": el lienzo dice "Si aún no tienes nada, deja $0". Con $0 y gastos fijos, la tarjeta completa dice "Te cubre 0 días".
+- **"Al empezar" va también al activar de nuevo con aportes ya hechos**: la cifra que se escribe es lo que tenías al empezar y los aportes se cuentan aparte, como al ajustar.
+- **Sin gastos fijos**, la tarjeta completa dice "3 meses" con "de gastos fijos · tienes $X" y la línea "Cuando anotes tus gastos fijos, Finko calcula cuánto te cubre." (el lienzo, en ese caso, decía "0 días").
+- **"Desactivar fondo" sigue pidiendo confirmar**: la línea de lo que pasa no reemplaza la confirmación de siempre.
+- **En 320 px los meses van de a cuatro por fila**: seis no llegan a 44 px (D14).
+- **El motor**: una ficha con `"cero": true` vale $0; `data-tras-pie` pone algo debajo del botón de guardar.

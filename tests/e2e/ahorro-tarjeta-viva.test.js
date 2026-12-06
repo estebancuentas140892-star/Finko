@@ -39,6 +39,13 @@ const CON_APORTES = (extra = {}) => ({
   ],
   ...extra,
 });
+/** AHO.4d: el fondo, sin activar y activo con aportes. */
+const FIJO = (monto) => [{ id: 'f1', tipo: 'fijo', descripcion: 'Arriendo', monto, categoria: 'Arriendo', frecuencia: 'Mensual', diaPago: 5, activo: true, fechaCreacion: '2026-01-01' }];
+const FONDO = (activo, montoActual = 0) => ({
+  fondoEmergencia: { activo, metaMeses: 3, montoActual },
+  aportes: activo ? [{ id: 'a1', fecha: enDias(-10), monto: 900_000 }] : [],
+  compromisoMensual: 0,
+});
 const LOGRADA = {
   id: 'm2', nombre: 'Celular nuevo', montoObjetivo: 1_200_000, montoActual: 1_200_000, completada: true, categoria: 'Celular',
   planAportes: [], aportes: [{ id: 'b1', fecha: enDias(-6), monto: 400_000, cuentaId: 'c1' }], fechaCreacion: '2026-01-01T00:00:00.000Z',
@@ -86,7 +93,8 @@ function cortados() {
     + '.tviva__que, .tviva__chip, .tviva-camino__plan, .tviva-camino__fin, .tviva__linea, .tviva-pista, .papel__mas-t, '
     + '.papel-tira__t, .papel-tira__s, .papel__falta, .atajo-monto, .preg__t, [data-preguntas-seguir], '
     + '.meta-ficha__k, .meta-ficha__v, .meta-ficha__mas, .meta-ficha__h, .meta-ficha__n, .meta-ficha__dia, .meta-ficha__de, '
-    + '.meta-ficha__aporte-m b, .meta-ficha__aporte-m small, .meta-ficha__plan-l, .meta-ficha__q, .meta-ficha__botones .btn, .meta-ficha__pie .btn';
+    + '.meta-ficha__aporte-m b, .meta-ficha__aporte-m small, .meta-ficha__plan-l, .meta-ficha__q, .meta-ficha__botones .btn, .meta-ficha__pie .btn, '
+    + '.fondo-meses__b, .fondo-meses__por, .fondo-viva__quitar-b, .fondo-viva__quitar-s';
   const rango = document.createRange();
   return [...raiz.querySelectorAll(sel)].filter(e => e.getClientRects().length).filter(e => {
     const r = e.getBoundingClientRect();
@@ -166,6 +174,31 @@ test.describe('AHO.4 (ADR 216 D14): a 320 px con la letra al 130 % nada se corta
     await hoja.locator('[data-calf-mover="-1"]').click();
     await hoja.locator('[data-calf-dia]').last().click();
     await expect(hoja.locator('[data-meta-fecha-cambiar]')).toBeEnabled();
+    expect(await page.evaluate(cortados)).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  });
+
+  test('activar el fondo con cifras de diez dígitos; los meses en cuatro por fila (AHO.4d)', async ({ page }) => {
+    await sembrar(page, estadoBase({ cuentas: CUENTAS, ingresos: INGRESOS, compromisos: FIJO(1_850_200_000), ahorro: FONDO(false) }));
+    await page.addInitScript(() => {
+      document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '20.8px'; });
+    });
+    await page.goto('/#fondo');
+    await page.waitForSelector('#sec-fondo.active', { timeout: 10_000 });
+    await page.locator('#sec-fondo [data-action="ahorro-activar-fondo"]:visible').first().click();
+    const form = page.locator('#form-fondo');
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'meses');
+    expect(await page.evaluate(cortados)).toEqual([]);
+    expect((await page.evaluate(zonasChicas)).filter(z => /^\d/.test(z))).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+
+    await form.locator('[data-fondo-meses="12"]').click();
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'monto');
+    for (const t of ['2', '4', '0', '0', '000', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
+    await expect(form.locator('#fondo-viva-cifra .tviva__big')).toHaveText('$2.400.000.000');
+    expect(await page.evaluate(cortados)).toEqual([]);
+    await form.locator('[data-preguntas-seguir]').click();
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
     expect(await page.evaluate(cortados)).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   });
@@ -259,6 +292,38 @@ for (const tema of ['dark', 'light']) {
       await page.locator('[data-action="meta-detalle"][data-id="m2"]').first().click();
       await expect(hoja.locator('.meta-ficha--lograda')).toBeVisible();
       await revisar('la lograda');
+      expect(malos).toEqual([]);
+    });
+
+    test('activar y ajustar el fondo (AHO.4d)', async ({ page }) => {
+      await sembrar(page, estadoBase({ cuentas: CUENTAS, ingresos: INGRESOS, compromisos: FIJO(1_850_200), ahorro: FONDO(false) }));
+      await page.addInitScript((t) => { localStorage.setItem('fk_theme', t); }, tema);
+      await page.goto('/#fondo');
+      await page.waitForSelector('#sec-fondo.active', { timeout: 10_000 });
+      await page.locator('#sec-fondo [data-action="ahorro-activar-fondo"]:visible').first().click();
+      const form = page.locator('#form-fondo');
+      const malos = [];
+      const revisar = async (pantalla) => {
+        await page.waitForTimeout(250);
+        for (const v of await violaciones(page)) malos.push(`${pantalla} axe ${v}`);
+        for (const z of await page.evaluate(zonasChicas)) malos.push(`${pantalla} toque ${z}`);
+      };
+      await expect(form).toHaveAttribute('data-pregunta-actual', 'meses');
+      await revisar('los meses');
+      await form.locator('[data-fondo-meses="3"]').click();
+      await expect(form).toHaveAttribute('data-pregunta-actual', 'monto');
+      for (const t of ['2', '4', '0', '0', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
+      await revisar('lo que tienes');
+      await form.locator('[data-preguntas-seguir]').click();
+      await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+      await revisar('la tarjeta completa');
+      await form.locator('button[type="submit"]').click();
+      await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('fk_v1')).ahorro.fondoEmergencia.activo)).toBe(true);
+      await page.locator('.fk-toast__cerrar, .fk-toast [aria-label="Cerrar"]').first().click().catch(() => {});
+      await page.locator('#sec-fondo [data-action="ahorro-editar"]:visible').first().click();
+      await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+      await expect(form.locator('.fondo-viva__quitar')).toBeVisible();
+      await revisar('ajustar');
       expect(malos).toEqual([]);
     });
   });

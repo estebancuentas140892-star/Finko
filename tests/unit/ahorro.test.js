@@ -53,6 +53,9 @@ import {
   renderFormFondo,
   renderAhorro,
   papelAporteFondo,
+  vivaFondo,
+  faseVivaFondo,
+  textoCoberturaFondo,
 } from '../../modules/dominio/ahorro/view.js';
 
 // ── calcularObjetivoFondo ────────────────────────────────────────
@@ -1680,5 +1683,134 @@ describe('papelAporteFondo() y renderFormAporte({ papel }) (AHO.1f, ADR 212 D9)'
     const escritorio = div(renderFormAporte({ fecha: HOY, sugerencia: null }));
     expect(escritorio.querySelector('[data-papel-hoja]')).toBeNull();
     expect(escritorio.querySelector('button[type="submit"]').textContent).toBe('Guardar aporte');
+  });
+});
+
+describe('vivaFondo() y renderFormFondo({ papel }) (AHO.4d, ADR 216 D6)', () => {
+  const HOY = '2026-12-03';
+  const FIJOS = 1_850_200;
+  const div = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
+  const texto = (html) => div(html).textContent.replace(/\s+/g, ' ').trim();
+  let antes;
+  beforeEach(() => {
+    antes = { ahorro: S.ahorro, compromisos: S.compromisos, config: S.config, cuentas: S.cuentas };
+    S.config = {};
+    S.cuentas = [];
+    S.compromisos = [{ id: 'f1', tipo: 'fijo', descripcion: 'Fijos', monto: FIJOS, frecuencia: 'Mensual', activo: true }];
+    S.ahorro = { fondoEmergencia: { activo: false, metaMeses: 3, montoActual: 0 }, aportes: [], compromisoMensual: 0 };
+  });
+  afterEach(() => { Object.assign(S, antes); });
+
+  it('la fase sale de la pregunta; lo demás es la tarjeta completa', () => {
+    expect(faseVivaFondo('meses')).toBe('meses');
+    expect(faseVivaFondo('monto')).toBe('cifra');
+    expect(faseVivaFondo('resumen')).toBe('lista');
+    expect(faseVivaFondo(undefined)).toBe('lista');
+    expect(textoCoberturaFondo(2_400_000 / FIJOS, 3)).toBe('Te cubre 1 mes y 9 días de 3 meses');
+    expect(textoCoberturaFondo(0, 1)).toBe('Te cubre 0 días de 1 mes');
+  });
+
+  it('los meses: "3 meses" con su objetivo, los bloques vacíos y lo que suman tus gastos fijos', () => {
+    const v = vivaFondo({ fase: 'meses', metaMeses: 3, monto: 0, fijos: FIJOS }, HOY);
+    expect(v.k).toBe('Tu fondo de emergencia');
+    expect(texto(v.meses)).toBe('3 meses');
+    expect(v.mesesSub).toBe('de gastos fijos · $5.550.600');
+    expect(texto(v.lineas)).toBe('Tus gastos fijos suman $1.850.200 al mes.');
+    const b = div(v.bloques).querySelector('.tviva-bloques');
+    expect(b.querySelectorAll('.tviva-bloques__b')).toHaveLength(3);
+    expect(b.getAttribute('aria-label')).toBe('Te cubre 0 días de 3 meses');
+  });
+
+  it('lo que tienes: "Ya tienes", te cubre y hasta qué día; en cero, la meta', () => {
+    const v = vivaFondo({ fase: 'cifra', metaMeses: 3, monto: 2_400_000, fijos: FIJOS }, HOY);
+    expect(v.k).toBe('Ya tienes');
+    expect(div(v.cifra).querySelector('.tviva__big').textContent).toBe('$2.400.000');
+    const l = div(v.lineas).querySelectorAll('.tviva__linea');
+    expect(l[0].querySelector('b').textContent).toBe('Te cubre 1 mes y 9 días de 3');
+    expect(l[1].textContent).toBe('Cubres tus gastos fijos hasta el 11 de enero.');
+    expect(div(v.bloques).querySelector('.tviva-bloques__a').getAttribute('style')).toBe('width:100%');
+    const cero = vivaFondo({ fase: 'cifra', metaMeses: 6, monto: 0, fijos: FIJOS }, HOY);
+    expect(texto(cero.lineas)).toBe('Empiezas en cero: tu meta es cubrir 6 meses.');
+    expect(div(cero.cifra).querySelector('.tviva__sub').textContent).toBe('Si aún no tienes nada, deja $0');
+  });
+
+  it('completa: "Te cubre" con sus dos datos, que se tocan', () => {
+    const v = vivaFondo({ fase: 'lista', metaMeses: 3, monto: 2_400_000, fijos: FIJOS }, HOY);
+    expect(v.k).toBe('Te cubre');
+    expect(div(v.cubre).querySelector('.tviva__big').textContent).toBe('1 mes y 9 días');
+    expect(div(v.cubre).querySelector('.tviva__sub').textContent).toBe('de 3 meses · tienes $2.400.000 de $5.550.600');
+    const chips = [...div(v.chips).querySelectorAll('.tviva__chip')];
+    expect(chips.map(c => c.textContent)).toEqual(['3 meses', 'Tienes $2.400.000']);
+    expect(chips.map(c => c.dataset.preguntasIr)).toEqual(['meses', 'monto']);
+    expect(v.lineas).toBe('');
+  });
+
+  it('al ajustar: "Al empezar" y los aportes aparte, que no cambian aquí', () => {
+    const v = vivaFondo({ fase: 'lista', metaMeses: 3, monto: 1_800_000, aportes: 900_000, fijos: FIJOS, editando: true }, HOY);
+    expect(div(v.cubre).querySelector('.tviva__big').textContent).toBe('1 mes y 14 días');
+    expect([...div(v.chips).querySelectorAll('.tviva__chip')].map(c => c.textContent)).toEqual(['3 meses', 'Al empezar $1.800.000']);
+    expect(texto(v.lineas)).toBe('Más tus aportes: $900.000. Se cuentan aparte y no cambian aquí.');
+    expect(vivaFondo({ fase: 'cifra', metaMeses: 3, monto: 1_800_000, aportes: 900_000, fijos: FIJOS, editando: true }, HOY).k).toBe('Al empezar tenías');
+  });
+
+  it('sin gastos fijos no hay objetivo en pesos: lo dice', () => {
+    const meses = vivaFondo({ fase: 'meses', metaMeses: 3, monto: 0, fijos: 0 }, HOY);
+    expect(meses.mesesSub).toBe('de gastos fijos');
+    expect(texto(meses.lineas)).toBe('Cuando anotes tus gastos fijos, Finko calcula cuánto es.');
+    const lista = vivaFondo({ fase: 'lista', metaMeses: 3, monto: 500_000, fijos: 0 }, HOY);
+    expect(lista.k).toBe('Tu fondo de emergencia');
+    expect(div(lista.cubre).querySelector('.tviva__big').textContent).toBe('3 meses');
+    expect(div(lista.cubre).querySelector('.tviva__sub').textContent).toBe('de gastos fijos · tienes $500.000');
+    expect(texto(lista.lineas)).toBe('Cuando anotes tus gastos fijos, Finko calcula cuánto te cubre.');
+    expect(div(lista.bloques).querySelector('.tviva-bloques').getAttribute('aria-label')).toBe('Tu meta: 3 meses de gastos fijos');
+  });
+
+  it('con el ojo cerrado no dice lo que ya existe; la cifra que se escribe, sí', () => {
+    S.config = { ocultarSaldo: true };
+    const lista = vivaFondo({ fase: 'lista', metaMeses: 3, monto: 1_800_000, aportes: 900_000, fijos: FIJOS, editando: true }, HOY);
+    for (const parte of [lista.cubre, lista.chips, lista.lineas]) {
+      expect(parte).not.toContain('1.800.000');
+      expect(parte).not.toContain('900.000');
+      expect(parte).not.toContain('5.550.600');
+    }
+    expect(vivaFondo({ fase: 'meses', metaMeses: 3, monto: 0, fijos: FIJOS }, HOY).mesesSub).not.toContain('5.550.600');
+    expect(vivaFondo({ fase: 'cifra', metaMeses: 3, monto: 1_800_000, fijos: FIJOS }, HOY).cifra).toContain('$1.800.000');
+  });
+
+  it('el formulario de activar: doce meses con el 3 puesto, los puntos en el 3 y el 6, y "Nada todavía"', () => {
+    S.cuentas = [{ id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'Ahorros', saldo: 0, activa: true }];
+    const d = div(renderFormFondo({ editando: false, metaMeses: 3, montoActual: 0, gastosFijosMensuales: FIJOS, papel: true }));
+    const form = d.querySelector('#form-fondo');
+    expect(form.dataset.papelViva).toBe('fondo');
+    expect(form.dataset.preguntas).toBe('Activar tu fondo');
+    expect(form.dataset.preguntasInicio).toBe('');
+    const b = [...form.querySelectorAll('[data-fondo-meses]')];
+    expect(b.map(x => x.textContent)).toEqual(['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']);
+    expect(b.filter(x => x.getAttribute('aria-pressed') === 'true').map(x => x.dataset.fondoMeses)).toEqual(['3']);
+    expect(b.filter(x => x.querySelector('.fondo-meses__punto')).map(x => x.dataset.fondoMeses)).toEqual(['3', '6']);
+    expect(form.querySelector('.fondo-meses__por').textContent).toBe('3 si tus ingresos son estables · 6 si varían');
+    const monto = form.querySelector('[data-pregunta-id="monto"]');
+    expect(JSON.parse(monto.dataset.atajos)).toEqual([{ t: 'Nada todavía', v: 0, cero: true }]);
+    expect(form.querySelector('#fondo-monto-actual').value).toBe('');
+    expect(form.querySelector('#fondo-monto-resumen').textContent).toBe('');
+    expect(form.querySelector('button[type="submit"]').textContent).toBe('Activar fondo');
+    expect(form.querySelector('[data-papel-mas="Dónde lo guardas"]')).not.toBeNull();
+    expect(form.querySelector('.fondo-viva__quitar')).toBeNull();
+  });
+
+  it('el de ajustar abre completo, con lo que tenías y "Desactivar fondo" debajo del botón', () => {
+    const d = div(renderFormFondo({ editando: true, metaMeses: 6, montoActual: 1_800_000, gastosFijosMensuales: FIJOS, papel: true }));
+    const form = d.querySelector('#form-fondo');
+    expect(form.dataset.preguntas).toBe('Ajustar tu fondo');
+    expect(form.dataset.preguntasInicio).toBe('resumen');
+    expect(form.querySelector('[aria-pressed="true"][data-fondo-meses]').dataset.fondoMeses).toBe('6');
+    expect(form.querySelector('#fondo-meses-resumen').textContent).toBe('6 meses');
+    expect(form.querySelector('#fondo-monto-actual').value).toBe('1.800.000');
+    expect(form.querySelector('#fondo-monto-resumen').textContent).toBe('$1.800.000');
+    expect(form.querySelector('button[type="submit"]').textContent).toBe('Guardar cambios');
+    const quitar = form.querySelector('.fondo-viva__quitar');
+    expect(quitar.hasAttribute('data-tras-pie')).toBe(true);
+    expect(quitar.querySelector('[data-action="ahorro-desactivar"]').textContent).toBe('Desactivar fondo');
+    expect(quitar.querySelector('.fondo-viva__quitar-s').textContent).toBe('Tus datos se guardan por si lo activas otra vez.');
   });
 });

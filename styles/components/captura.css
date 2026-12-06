@@ -3752,7 +3752,7 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
 /* ORI.1d (ADR 215 D3): la dirección del dinero ("Tú le debes a esta persona")
    se ve en todas las preguntas y "¿Es al revés?" decide en identidad.css
    cuándo se ve; el motor no los esconde. */
-.form-preguntas .papel-teclado > :not([data-pregunta-on]):not(:has([data-pregunta-on])):not(.preguntas__cab):not(.papel-sigues):not(.deuda-direccion):not(.deuda-puente):not(.tviva-pista):not(.tviva-agrega) { display: none; }
+.form-preguntas .papel-teclado > :not([data-pregunta-on]):not(:has([data-pregunta-on])):not(.preguntas__cab):not(.papel-sigues):not(.deuda-direccion):not(.deuda-puente):not(.tviva-pista):not(.tviva-agrega):not(.fondo-viva__quitar) { display: none; }
 .papel-teclado .preguntas__cab { gap: 4px; }
 .papel-teclado :is(.preg__n, .preguntas__ctx, .preg__opcional) { display: none; }
 .papel-teclado .preg__fila { display: flex; align-items: flex-start; }
@@ -5647,3 +5647,77 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
 /* La ✕ sobre la tarjeta: al desplazar la hoja, la tarjeta (que aísla su
    pintura) pasaba por encima y la tapaba. */
 .detalle-fila:has(.meta-ficha) .mas-sheet__close { z-index: 2; }
+
+/* AHO.4d (ADR 216 D6): activar y ajustar el fondo. El fondo se mide en
+   tiempo: la tarjeta dibuja los meses que quieres cubrir y los llena con lo
+   que tienes. Dice lo de ahora con data-viva-fase del formulario: "meses"
+   (cuántos y lo que suman tus gastos fijos), "cifra" (lo que ya tienes) y
+   "lista" (te cubre, con sus dos datos). */
+.fondo-viva__meses, .fondo-viva__cubre { cursor: default; }
+.form-papel[data-papel-viva="fondo"]:not([data-viva-fase="meses"]) :is(#fondo-viva-meses, #fondo-viva-meses-sub) { display: none; }
+.form-papel[data-papel-viva="fondo"]:not([data-viva-fase="cifra"]) #fondo-viva-cifra { display: none; }
+.form-papel[data-papel-viva="fondo"]:not([data-viva-fase="lista"]) #fondo-viva-cubre { display: none; }
+.fondo-viva__meses-sub { margin: 0; }
+.fondo-viva__bloques:empty { display: none; }
+.fondo-viva__lineas { display: flex; flex-direction: column; gap: 6px; }
+
+/* Los meses: doce botones, tocar elige y sigue. Los puntos del 3 y el 6
+   son la recomendación, y la línea de abajo dice por qué. */
+.fondo-meses { display: flex; flex-direction: column; gap: 12px; }
+.fondo-meses__rejilla { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.fondo-meses__b {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: var(--fk-tecla-bg);
+  color: var(--fk-text-primary);
+  font-family: var(--fk-font-display);
+  font-size: 1.125rem;
+  font-weight: var(--fk-font-bold);
+  cursor: pointer;
+}
+.fondo-meses__b[aria-pressed="true"] { background: var(--fk-btn-primary-bg); color: var(--fk-btn-primary-text); }
+.fondo-meses__b:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }
+.fondo-meses__punto { display: block; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--fk-dom-ahorro-text); }
+.fondo-meses__b .fondo-meses__punto { position: absolute; bottom: 6px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; }
+.fondo-meses__b[aria-pressed="true"] .fondo-meses__punto { display: none; }
+.fondo-meses__por { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 0.875rem; line-height: 1.35; color: var(--fk-text-secondary); }
+/* En 320 px, seis por fila no llegan a 44 px: van cuatro (D14). */
+@media (max-width: 359.98px) {
+  .fondo-meses__rejilla { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Lo que tienes: la cifra se escribe en la tarjeta, con el teclado de Finko. */
+.papel-teclado .fondo-monto > :is(label[for="fondo-monto-actual"], #fondo-monto-actual) { display: none; }
+.papel-teclado .fondo-monto[data-pregunta-on]:has(.kp-oculto) > #fondo-monto-actual { display: block; }
+
+/* "Desactivar fondo": debajo del botón de guardar, separado y con lo que pasa. */
+.form-papel[data-papel-viva]:not(.form-papel--listo) .fondo-viva__quitar { display: none; }
+.fondo-viva__quitar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--fk-border-default);
+}
+.fondo-viva__quitar-b {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--fk-radius-full);
+  background: none;
+  color: var(--fk-danger-text);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: var(--fk-font-bold);
+  cursor: pointer;
+}
+.fondo-viva__quitar-b:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }
+.fondo-viva__quitar-s { margin: 0; font-size: 0.8125rem; line-height: 1.35; text-align: center; color: var(--fk-text-secondary); }

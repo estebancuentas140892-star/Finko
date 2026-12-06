@@ -22,6 +22,7 @@ import { gastosFijosMensuales }     from '../../infra/bolsas.js';
 import { announce }                 from '../../infra/a11y.js';
 import { mostrarErroresForm }       from '../../infra/form-errors.js';
 import { confirmar }                from '../../ui/confirm.js';
+import { mostrarToast }             from '../../ui/toast.js';
 import { f, hoy }                   from '../../infra/utils.js';
 import { genId }                    from '../../infra/crud.js';
 import { frecuenciaPrincipalIngresos } from '../../infra/vencimientos.js';
@@ -33,12 +34,13 @@ import {
   calcularTasaAhorro,
   gastoDelMesQueSaleDelIngreso,
   calcularObjetivoFondo, calcularProgresoFondo, calcularMontoTotalFondo,
-  calcularAporteSugerido,
+  calcularAporteSugerido, calcularTotalAportes,
 } from './logic.js';
 import {
   renderAhorro, renderFormFondo,
   renderFormAporte, renderFormCompromisoMensual,
   renderCajaSugerencia, fondoEnTelefono, papelAporteFondo,
+  vivaFondo, faseVivaFondo, textoCoberturaFondo,
 } from './view.js';
 import { renderBannerProposito } from '../../ui/proposito.js';
 
@@ -246,8 +248,14 @@ function _abrirFormFondo(editando) {
   if (!overlay) return;
 
   const fondo = S.ahorro?.fondoEmergencia ?? { metaMeses: 3, montoActual: 0 };
+  // AHO.4d (ADR 216 D6): en el teléfono, con la tarjeta viva.
+  const papel = fondoEnTelefono();
   const titulo = overlay.querySelector('.modal__title');
-  if (titulo) titulo.textContent = editando ? 'Editar fondo de emergencia' : 'Activar fondo de emergencia';
+  if (titulo) {
+    titulo.textContent = papel
+      ? (editando ? 'Ajustar tu fondo' : 'Activar tu fondo')
+      : (editando ? 'Editar fondo de emergencia' : 'Activar fondo de emergencia');
+  }
 
   _setBody(renderFormFondo({
     editando,
@@ -255,9 +263,92 @@ function _abrirFormFondo(editando) {
     montoActual:         fondo.montoActual ?? 0,
     gastosFijosMensuales: _gastosFijosMensuales(),
     guardadoEn:          fondo.guardadoEn ?? null,
+    papel,
   }));
   _wireForm();
+  if (papel) _wireFondoPapel(editando);
   abrirModal(overlay);
+}
+
+/**
+ * AHO.4d (ADR 216 D6): la tarjeta viva del fondo se arma con lo que se
+ * responde. Tocar un mes lo elige y sigue; "Nada todavía", o "Listo" sin
+ * cifra, deja lo que tienes en $0 (y la pregunta, respondida). Cada
+ * pregunta dice qué se ve de la tarjeta (`data-viva-fase`).
+ * @param {boolean} editando
+ */
+function _wireFondoPapel(editando) {
+  const form = document.getElementById('form-fondo');
+  if (!form?.querySelector('[data-papel-hoja]')) return;
+  const meses = form.querySelector('#fondo-meta-meses');
+  const monto = form.querySelector('#fondo-monto-actual');
+  const dichoMeses = form.querySelector('#fondo-meses-resumen');
+  const dichoMonto = form.querySelector('#fondo-monto-resumen');
+  const aportes = calcularTotalAportes(S.ahorro?.aportes);
+  let respondido = Boolean(dichoMonto?.textContent.trim());
+  form.dataset.vivaFase = editando ? 'lista' : 'meses';
+
+  const pintar = () => {
+    const n = desdeMiles(monto?.value ?? '') ?? 0;
+    if (dichoMonto) dichoMonto.textContent = n > 0 || respondido ? f(n) : '';
+    _pintarVivaFondo(form, { metaMeses: Number(meses?.value) || 3, monto: n, aportes, editando });
+  };
+  form.addEventListener('preguntas:ir', (e) => {
+    form.dataset.vivaFase = faseVivaFondo(e.detail?.id);
+    pintar();
+  });
+  form.querySelector('.fondo-meses__rejilla')?.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-fondo-meses]');
+    if (!b || !meses) return;
+    meses.value = b.dataset.fondoMeses;
+    for (const x of form.querySelectorAll('[data-fondo-meses]')) x.setAttribute('aria-pressed', String(x === b));
+    if (dichoMeses) dichoMeses.textContent = b.getAttribute('aria-label') ?? '';
+    meses.dispatchEvent(new Event('input', { bubbles: true }));
+    b.dispatchEvent(new CustomEvent('preguntas:elegido', { bubbles: true }));
+  });
+  // "Nada todavía" es una respuesta: $0 (la ficha escribe la cifra después).
+  form.addEventListener('click', (e) => {
+    if (e.target.closest('[data-atajo-monto="0"]')) respondido = true;
+  });
+  form.addEventListener('preguntas:seguir', (e) => {
+    if (e.detail?.id !== 'monto') return;
+    respondido = true;
+    pintar();
+  });
+  form.addEventListener('input', pintar);
+  pintar();
+}
+
+/**
+ * AHO.4d: pinta la tarjeta viva del fondo con lo respondido.
+ * @param {HTMLFormElement} form
+ * @param {{ metaMeses: number, monto: number, aportes: number, editando: boolean }} d
+ */
+function _pintarVivaFondo(form, { metaMeses, monto, aportes, editando }) {
+  const viva = vivaFondo({
+    fase: form.dataset.vivaFase || 'meses',
+    metaMeses,
+    monto,
+    aportes,
+    fijos: _gastosFijosMensuales(),
+    editando,
+  });
+  const poner = (sel, html) => {
+    const el = form.querySelector(sel);
+    if (el && el.innerHTML !== html) el.innerHTML = html;
+  };
+  const k = form.querySelector('#fondo-viva-k');
+  if (k && k.textContent !== viva.k) k.textContent = viva.k;
+  const sub = form.querySelector('#fondo-viva-meses-sub');
+  if (sub && sub.textContent !== viva.mesesSub) sub.textContent = viva.mesesSub;
+  poner('#fondo-viva-meses', viva.meses);
+  poner('#fondo-viva-cifra', viva.cifra);
+  poner('#fondo-viva-cubre', viva.cubre);
+  poner('#fondo-viva-bloques', viva.bloques);
+  poner('#fondo-viva-lineas', viva.lineas);
+  poner('#fondo-viva-chips', viva.chips);
+  const quien = editando || aportes > 0 ? 'Al empezar tenías' : 'Tienes';
+  form.querySelector('#fondo-viva-cifra')?.setAttribute('aria-label', `${quien} ${f(monto)}. Cambiar`);
 }
 
 // ── HANDLERS DE ACCIÓN ───────────────────────────────────────────
@@ -295,6 +386,17 @@ function _guardarFondo(form) {
   if (overlay) cerrarModal(overlay);
 
   _renderAhorroBound();
+  // AHO.4d (ADR 216 D6): en el teléfono, el aviso dice cuánto te cubre.
+  if (form.matches('[data-papel-viva]')) {
+    const fijos = _gastosFijosMensuales();
+    const total = calcularMontoTotalFondo(montoActual, S.ahorro?.aportes);
+    mostrarToast({
+      titulo: yaActivo ? 'Guardaste los cambios del fondo' : 'Activaste tu fondo de emergencia',
+      detalle: fijos > 0 ? textoCoberturaFondo(total / fijos, metaMeses) : `Tu meta: ${metaMeses} ${metaMeses === 1 ? 'mes' : 'meses'} de gastos fijos`,
+      tono: 'ok',
+    });
+    return;
+  }
   announce(yaActivo
     ? 'Fondo de emergencia actualizado.'
     : '¡Fondo de emergencia activado!'

@@ -12,6 +12,19 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(ahorro): AHO.4d, activar y ajustar el fondo con la tarjeta viva · 2026-12-05
+
+[ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md) D6, D7, D13 y D14. Fichas: [`contexto/ahorro.md`](contexto/ahorro.md). SW v914. Bajo 1024px, activar y ajustar el fondo dejan el formulario de siempre: el fondo se mide en tiempo y la tarjeta dibuja los meses que quieres cubrir.
+
+- **Los meses**: doce botones, del 1 al 12, con el 3 puesto; tocar elige y sigue. Los puntos del 3 y el 6 son la recomendación y la línea de abajo dice por qué. La tarjeta dice "3 meses", su objetivo con tus gastos fijos y lo que suman al mes.
+- **Lo que tienes**: con el teclado de Finko y la ficha "Nada todavía"; la tarjeta llena los meses mientras escribes ("Te cubre 1 mes y 9 días de 3") y dice hasta qué día cubres tus gastos fijos. "Listo" sin cifra también vale $0.
+- **La tarjeta completa es el resumen**: "Te cubre", con sus dos datos que se tocan, "Dónde lo guardas" en "Agrega si quieres" y "Activar fondo". El aviso dice cuánto te cubre.
+- **Ajustar** abre completo: el monto es "Al empezar", tus aportes se cuentan aparte ("Más tus aportes: ... Se cuentan aparte y no cambian aquí.") y "Desactivar fondo" queda debajo del botón, separado y con lo que pasa.
+- **Sin gastos fijos**, los meses se dibujan sin pesos y la tarjeta lo dice.
+- **El motor** (`ui/preguntas.js`): una ficha con `"cero": true` vale $0 y `data-tras-pie` va debajo del botón de guardar.
+- **El CHANGELOG rota**: las entradas del 1 de diciembre pasaron a `changelog/2026-12.md`.
+- **Pruebas**: `ahorro-fondo-activar.test.js` nueva; el fondo a 320 px con la letra al 130 % (los meses en cuatro por fila) y en axe con zonas de 44 px en los dos temas. El escritorio no cambia.
+
 ### feat(ahorro): AHO.4c, la ficha de la meta y cambiar solo la fecha · 2026-12-05
 
 [ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md) D2, D4, D9, D13 y D14. Fichas: [`contexto/metas.md`](contexto/metas.md). SW v913. Bajo 1024px, la ficha de una meta deja la libreta y es su tarjeta viva en grande.
@@ -342,81 +355,4 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 - `pnpm capturas` saca Mis cuentas, sus fichas y sus formularios, y Me deben; `FK_COMPLETA=1` saca la página entera.
 - Pruebas: unitarias nuevas en `mis-cuentas-papel.test.js`; E2E nuevo `mis-cuentas-papel.test.js` (la vista, sus dos salidas, el vacío y 320 px al 130 %); `tesoreria.test.js`, `detalle-fila.test.js`, `a11y.test.js` y `movil-mv2.test.js` al lienzo. Las E2E que tocaban "Transferir entre cuentas" o "Retirar efectivo" en el teléfono (`retiro`, `retiro-tarjeta`, `movil-mv2`) pasan por la fila; la de GAS.4a mira Metas; la del 4x1000 de `smoke.test.js`, el texto nuevo. Unitarias 6633/6633 (2 saltadas por la fecha), E2E 689/689 (3 saltadas) con `--workers=2`.
 
-### feat(gastos): GAS.20g, las fichas del gasto y de la deuda son su papel · 2026-12-01
-
-[ADR 209](DECISIONS/209-un-papel-para-cada-operacion.md) D13; cierra GAS.20. Fichas: [`contexto/papel.md`](contexto/papel.md), [`contexto/gastos-registro.md`](contexto/gastos-registro.md) y [`contexto/deudas.md`](contexto/deudas.md). SW v880.
-
-- **La ficha de un gasto** es su papel "Comprobante": la cifra, la categoría con su detalle y la pastilla, "Sale de" y "Fecha", la nota. Cada renglón se toca y vuelve su control con el valor puesto; al volver, el cambio se guarda solo con "Deshacer". Abajo, "Toca un renglón para cambiarlo.", "Repetir este gasto" y la salida a Movimientos; la papelera, junto a la ✕. Sale la factura del teléfono.
-- **La ficha de una deuda** es su papel "Deuda": quién, "Te falta", la cuota del mes con su vencimiento (en ámbar si venció), "Se paga", la tasa y, en una tarjeta, el cupo; lo que falta, en "Agrega si quieres". Cada renglón abre "Editar deuda" en su pregunta. Abajo, "Abonar $410.000" y "Ver sus pagos"; la papelera, junto a la ✕.
-- **A 320 x 568 el papel completo ya no empieza cortado** al volver de la tira (también en el gasto nuevo).
-- `pnpm capturas` saca "Ficha de un gasto" y "Ficha de una deuda".
-- Pruebas: unitarias de las dos fichas (`gastos-telefono.test.js`, `compromisos.test.js`, `tarjeta-en-mis-cuentas.test.js`); E2E nuevo `fichas-papel.test.js` (las dos fichas a 393 y a 320) y en `a11y-gastos.test.js` (axe y zonas de 44 en los dos temas); `movil-mv2.test.js` y `formularios-telefono.test.js` al papel. Unitarias 6617/6617 (2 saltadas por la fecha), E2E 683/683 (5 saltadas; el puntaje de Análisis de `smoke.test.js` pasó al reintentar) con `--workers=2`.
-
-### feat(gastos): GAS.20e, el nuevo gasto en papel y teclado · 2026-12-01
-
-[ADR 209](DECISIONS/209-un-papel-para-cada-operacion.md) D6. Fichas: [`contexto/papel.md`](contexto/papel.md) y [`contexto/gastos-registro.md`](contexto/gastos-registro.md). SW v879.
-
-- **El papel "Comprobante"**, en coral, crece con lo respondido: "Gastaste" con su lectura, "Falta la categoría", la categoría con su teja y lo que fue con la pastilla de necesidad o deseo, y al final "Sale de" y "Fecha" con "Agrega si quieres: Nota". Sin barra de pasos ni "Volver": cada renglón se toca para volver a su pregunta.
-- **Abajo, la pregunta de ahora**: "¿Cuánto gastaste?" con los gastos de siempre como fichas y "Listo"; "¿En qué fue?" con todas las categorías en dos columnas (la que no cabe toma la fila); "¿Qué fue?" en pastillas y "¿Fue una necesidad o un deseo?" debajo; al final, "Guardar gasto".
-- **Si no cabe, la tira** con la cifra y lo que falta; tocarla abre el papel con "Sigues en".
-- **Si la cuenta no alcanza**, "Sale de" va en ámbar y la bandeja pregunta "¿Con qué completas los $15.000?" con las cuentas que lo cubren; el gasto se guarda repartido entre las dos y "Deshacer" quita las dos partes.
-- **"Sale de" y "Fecha" se apilan** si un nombre no cabe en su mitad (`apilarParPapel`), también en el abono, donde a 320 "Bancolombia" se montaba sobre "Fecha".
-- Los renglones del papel tienen el freno del toque (ADR 199 D15). La ficha de un gasto guardado sigue con su factura (GAS.20g).
-- Pruebas: unitarias del gasto reescritas en papel (`gastos-telefono.test.js`: el recorrido, completar con otra cuenta, la cuenta, la fecha, la nota, el 4x1000, el detalle; las de la factura pasan a la ficha) y de `apilarParPapel`; E2E en `gastos-registro.test.js` (de principio a fin y a 320 x 568), `movil-mv2.test.js` y `telefonos.test.js` (D11 se mide en el tope de la hoja). Unitarias 6616/6616 (2 saltadas por la fecha), E2E 678/678 (5 saltadas) con `--workers=2`.
-
-### feat(gastos): GAS.20f, pagar un fijo y pagar varios en papel · 2026-12-01
-
-[ADR 209](DECISIONS/209-un-papel-para-cada-operacion.md) D12. Fichas: [`contexto/papel.md`](contexto/papel.md) y [`contexto/deudas.md`](contexto/deudas.md). SW v878.
-
-- **Pagar un fijo** ("Marcar pagado" en el teléfono, con dos o más cuentas): la hoja es el papel del pago ("Pagar Arriendo"), con el fijo y su mes, "Pagas" y "Sale de" con lo que le queda a la cuenta; abajo, "¿Desde qué cuenta pagas?" con cómo queda cada una ("No alcanza: tiene $342.500" en ámbar). Marcar otra cuenta la dice en el papel.
-- **`cuenta-helper.js` no importa la interfaz**: recibe `papel: { titulo, pintar(cuenta) }` y el dominio arma el papel con `htmlPapelPago` y `saleDePapel` (`ui/papel.js`); el abono usa la misma "Sale de".
-- **Pagar varios**: las filas del lote van en el papel, con "Pagas en total" y "Sale de" (la habitual si todos la comparten; si no, la de mayor saldo). "Pagar 3 pagos" paga sin otra hoja si esa cuenta alcanza; tocar "Sale de", o una que no alcanza, abre la hoja de la cuenta con "Volver" y "Completa el pago". El título sigue diciendo el estado ("Pagos vencidos").
-- **Si no cabe**: el pago de un fijo se desliza entero con el botón abajo; en el lote, a 360 px o menos, la cifra de cada pago baja bajo su nombre.
-- `pnpm capturas` saca "Pagar un fijo" y "Pagar varios".
-- Pruebas: unitarias de `saleDePapel`, `htmlPapelPago`, la hoja de la cuenta en papel (también el toque en el texto del botón) y el lote en papel; E2E nueva `pagar-papel.test.js` (390 y 320 px), la hoja en papel en `a11y-gastos.test.js` y las de Inicio que abrían la hoja con el botón del lote, que ahora la abren con "Sale de". Unitarias 6614/6614 (2 saltadas por la fecha), E2E 677/677 con `--workers=2`, 5 saltadas por la fecha.
-
-### feat(limites): GAS.20d, el nuevo límite y los gastos hormiga en papel · 2026-12-01
-
-[ADR 209](DECISIONS/209-un-papel-para-cada-operacion.md) D10 y D11. Fichas: [`contexto/papel.md`](contexto/papel.md) y [`contexto/limites.md`](contexto/limites.md). Va en el mismo commit que GAS.20c (SW v877).
-
-- **El límite arma su papel a mano** (`renderFormLimiteTelefono`): su hoja ya se repintaba en cada paso, así que no pasa por el motor. Sin "Atrás": tocar la categoría en el papel vuelve a elegirla y tocar lo que abarca pregunta "¿Todo Restaurantes o solo una parte?".
-- **Las categorías** en una rejilla con la teja ancha, sin áreas, con "Llevas $107.000" o "Sin gastos"; la que ya tiene límite, apagada.
-- **El máximo viene propuesto** por el motor (LIM.1c) con su medidor ("Llevas", "Quedan" o "Te pasas por", `htmlMedidorLimite`); "El mes pasado gastaste" es la ficha y salen los tres montos sugeridos. "Listo" sin cifra no sigue.
-- **Gastos hormiga** por el motor: el tope en el papel y "Este mes, con ese tope: 6 compras por $41.000"; el máximo al mes en "Agrega si quieres".
-- Pruebas: unitarias del papel del límite (la tira, las categorías, lo que abarca, el medidor) y E2E reescritas en `gastos-pestanas.test.js` (solo una parte, la primera vez, gastos hormiga) y `a11y-gastos.test.js`.
-
-### feat(deudas): GAS.20c, abonar a una deuda en papel · 2026-12-01
-
-[ADR 209](DECISIONS/209-un-papel-para-cada-operacion.md) D9. Fichas: [`contexto/papel.md`](contexto/papel.md) y [`contexto/deudas.md`](contexto/deudas.md). SW v877.
-
-- **El papel del abono** (`_htmlPapelAbono`, lo pinta `_pintarPapelAbono`): la deuda con su teja, "Abonas" y "Después te faltan" (o "Saldas la deuda"); "Sale de" y "Fecha" vienen puestos y salen en el papel completo. El remate dice la cifra: "Abonar $410.000".
-- **Las fichas sobre el teclado** (`data-atajos` en `ui/preguntas.js`): "La cuota" y "Toda la deuda" escriben su cifra sin seguir.
-- **La cuenta que no alcanza** lo dice en ámbar en su renglón; tocar "Sale de" abre las cuentas desplegadas (`plegable: false` en `cuenta-helper.js`).
-- **`ui/papel.js`**: el renglón y la cifra del papel salen de `views/formularios.js` (que los reexporta) junto a una fila nueva con ícono, para que el límite los use sin importar otro dominio.
-- De paso, la unitaria de GAS.12d esperaba los opcionales del fijo sin "Primer pago" (cambio de GAS.20b).
-- Pruebas: unitarias del motor (fichas, lo que va al final), de `ui/papel.js` y del papel del abono; E2E del abono en `formularios-deuda.test.js` y `registrar-destinos.test.js`. Unitarias 6608/6608 (2 saltadas por la fecha), E2E 673/673 con `--workers=2`, 5 saltadas por la fecha.
-
-### feat(fijos): GAS.20b, el gasto fijo en papel y teclado · 2026-12-01
-
-[ADR 209](DECISIONS/209-un-papel-para-cada-operacion.md) D4 y D7. Ficha nueva: [`contexto/papel.md`](contexto/papel.md). SW v876.
-
-- **El papel del fijo** (`_htmlPapelFijo`, lo pinta `_pintarPapelFijo`): "Pagas $85.000 cada mes", qué es (la empresa con su categoría debajo, o la categoría) con su teja, y "Se paga / El 15 de cada mes / El próximo, el 15 de diciembre". Sin pasos ni Revisar: el papel completo es el resumen, con débito automático, número de contrato y nota al final.
-- **¿Qué pagas?**: las cuatro familias aplanadas en dos columnas (escritorio no cambia); el nombre baja a dos renglones equilibrados antes que cortarse.
-- **La teja ancha** (`ui/tejas.js`, `[data-tejas-ancha]`): la teja cuya palabra más larga no cabe a media fila toma la fila entera.
-- **La empresa** solo si es un servicio, con "¿Qué empresa es?", logos de 44 en cuatro columnas y "No está aquí" como una teja más.
-- **¿Cada cuánto y qué día?** en una pregunta: el riel (Mensual, Quincenal, Anual, Otra) y los días; tocar el día sigue. El primer pago es parte de la pregunta solo con "Una sola vez" o "Todos los días"; para lo demás va en "Agrega si quieres" (ADR 187 D4 sigue en pie). Sin el aviso del calendario.
-- **El motor** pregunta lo que no tiene respuesta (no solo lo que tiene un `required` vacío) y avisa al dominio al cambiar de pregunta (`preguntas:ir`); lo opcional del papel dice su título ("Número de contrato").
-- Pruebas: unitarias del papel del fijo (`htmlSePagaPapel`, la cifra con "cada mes", el formulario sin pasos); E2E del fijo en papel reescritas en `movil-mv2.test.js` (cuánto, qué pagas, la empresa, cada cuánto; Streaming sin empresa; crear categoría), `a11y-gastos.test.js`, `opciones-una-linea.test.js`, `smoke.test.js` y GAS.12d en `gastos-pestanas.test.js`. Unitarias 6600/6600 (2 saltadas por la fecha), E2E 671/671 con `--workers=2`, 5 saltadas por la fecha.
-
-### feat(gastos): GAS.20a, el papel crece y se recoge · 2026-12-01
-
-[ADR 209](DECISIONS/209-un-papel-para-cada-operacion.md) D2, D3 y D8, página "Propuesta 3: toda la sección Gastos" del lienzo "Finko · Formularios de deuda"; cambia el D4 del [ADR 208](DECISIONS/208-papel-y-teclado.md). Fichas: [`contexto/captura.md`](contexto/captura.md) y [`contexto/deudas.md`](contexto/deudas.md). SW v875.
-
-- **El papel crece con lo que respondes** (`ui/preguntas.js`, modo `data-papel`): un renglón se ve si es el de ahora o si ya tiene respuesta; lo que falta va en una sola línea al final ("Falta cuánto le debes y cómo le pagas"), sin renglones punteados. Las partes sin renglones a la vista se esconden y los cortes solo van entre partes que se ven.
-- **Si no cabe, se recoge**: con el control alto o la pantalla baja, el papel pasa a una tira con la teja, la cifra (o quién es) y lo que falta; tocarla abre el papel entero con "Sigues en ¿Cuánto le debes?" abajo, que la vuelve a recoger. Con la tira se desliza el teclado, con un desvanecido. A 393 x 873 la deuda no la necesita; a 320 x 568, sí.
-- **Cada operación, su color** (`data-papel-color`, `--fk-papel-ahora`): tokens coral, índigo y girasol para las rebanadas que siguen; sin el atributo, frambuesa.
-- **Deudas**: sus renglones dicen qué falta (`data-papel-falta`); "¿Quién es para ti?" en tres columnas (dos bajo 360 px).
-- `pnpm capturas <carpeta> a,b` saca solo esas pantallas y `FK_VIEWPORT=320x568` las saca en otro tamaño.
-- **El CHANGELOG rota**: noviembre cerró; sus últimas entradas entraron a `changelog/2026-11.md` y las que estaban ahí pasaron a `2026-11-c.md`.
-- De paso, cuatro unitarias y ocho E2E dependían del día y fallaban el 1 de diciembre, también en `main`: la tendencia de Análisis con gastos del día 2 (pasan al 1), "cruza el año" con trece meses (pasa a doce), el compromiso cumplido que en diciembre nombra el año, los chips de vencimiento con un día pasado que no existe el 1 y el 2 (se saltan), la semilla de Movimientos sin el pago del 24 antes del 24 (se adelanta a hoy), un fijo creado en enero que el 1 salía vencido (se crea hoy), el límite de Transporte con el gasto de ayer en otro mes (hoy, el 1) y dos de desplazamiento con los 24 gastos del mes plegados en un día (se saltan hasta el 8).
-- Pruebas: unitarias del motor (`faltaEnPalabras`, lo que se ve, los cortes, la tira y "Sigues en") y E2E de la tira a 320 x 568 en `formularios-deuda.test.js`. Unitarias 6598/6598 (2 saltadas por la fecha), E2E 671/676 con `--workers=2`, 5 saltadas por la fecha.
+> Las entradas del 1 de diciembre viven en [`changelog/2026-12.md`](changelog/2026-12.md) (rotación forzada, AHO.4d).

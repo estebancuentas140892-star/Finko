@@ -30,6 +30,7 @@ import {
   tramosCobertura,
   inicioPeriodoSiguiente,
   tituloCompromiso,
+  normalizarMetaMeses,
 } from './logic.js';
 import { montosOcultos } from '../../infra/privacidad.js';
 import { htmlCampoGuardadoEn, lugarGuardado } from '../../infra/guardado-en.js';
@@ -38,6 +39,7 @@ import { frecuenciaPrincipalIngresos } from '../../infra/vencimientos.js';
 import { htmlFacturaSello } from '../../ui/factura.js';
 import { htmlVacioCorto, htmlPuente } from '../../ui/orientacion.js';
 import { htmlCifraPapel, htmlFilaPapel, fechaPapel } from '../../ui/papel.js';
+import { htmlBloquesViva, htmlLineaViva, htmlFichaViva, htmlCifraViva } from '../../ui/tarjeta-viva.js';
 
 /** Bajo 1024px el Fondo se pinta con la anatomía del tablero (ADR 133 D2). */
 export function fondoEnTelefono() {
@@ -848,7 +850,8 @@ function _renderNudgeTasa(tasaAhorro) {
  * @param {number}  opts.gastosFijosMensuales
  * @returns {string}
  */
-export function renderFormFondo({ editando, metaMeses, montoActual, gastosFijosMensuales, guardadoEn = null }) {
+export function renderFormFondo({ editando, metaMeses, montoActual, gastosFijosMensuales, guardadoEn = null, papel = false }) {
+  if (papel) return _formFondoPapel({ editando, metaMeses, montoActual, guardadoEn });
   const objetivoPreview = calcularObjetivoFondo(gastosFijosMensuales, metaMeses);
   const previewHtml = objetivoPreview > 0
     ? `<p class="form-hint">Con esa meta tu objetivo sería <strong>${f(objetivoPreview)}</strong>: ${metaMeses} ${metaMeses === 1 ? 'mes' : 'meses'} × ${f(gastosFijosMensuales)}, que es lo que suman al mes tus gastos fijos de Por pagar (arriendo, servicios, cuotas...).</p>`
@@ -894,6 +897,191 @@ export function renderFormFondo({ editando, metaMeses, montoActual, gastosFijosM
 
       ${editando ? desactivarHtml : ''}
     </form>`;
+}
+
+// ── ACTIVAR Y AJUSTAR EL FONDO CON LA TARJETA VIVA (AHO.4d) ─────
+
+/** AHO.4d: qué dice la tarjeta del fondo en cada pregunta; lo demás es la tarjeta completa. */
+const _FASES_FONDO = { meses: 'meses', monto: 'cifra' };
+
+/**
+ * AHO.4d (ADR 216 D6): la fase de la tarjeta del fondo según la pregunta
+ * (`data-viva-fase` del formulario).
+ * @param {string} [id]
+ * @returns {'meses'|'cifra'|'lista'}
+ */
+export function faseVivaFondo(id) {
+  return _FASES_FONDO[id] ?? 'lista';
+}
+
+/**
+ * "Te cubre 1 mes y 9 días de 3 meses": lo que el fondo cubre, para el aviso
+ * y para quien no ve los bloques.
+ * @param {number} cubiertos meses cubiertos (con decimales).
+ * @param {number} metaMeses
+ * @returns {string}
+ */
+export function textoCoberturaFondo(cubiertos, metaMeses) {
+  const n = Math.round(Number(metaMeses) || 0);
+  return `Te cubre ${_mesesYDias(cubiertos)} de ${n} ${n === 1 ? 'mes' : 'meses'}`;
+}
+
+/**
+ * La tarjeta viva del fondo que se activa o se ajusta (AHO.4d, ADR 216 D6).
+ * El fondo se mide en tiempo: los bloques son los meses que quieres cubrir y
+ * se llenan con lo que tienes. Con cada pregunta dice lo de ahora: "Tu fondo
+ * de emergencia" con los meses y lo que suman tus gastos fijos; "Ya tienes"
+ * con la cifra que se escribe y hasta qué día te cubre; completa, "Te
+ * cubre" con sus dos datos, que se tocan. Al ajustar (o con aportes ya
+ * hechos), lo que se cambia es lo que tenías al empezar: los aportes se
+ * cuentan aparte y lo dice. Sin gastos fijos no hay objetivo en pesos: lo
+ * dice también. Con el ojo cerrado, lo que ya existe no se dice (R20); la
+ * cifra que se escribe, sí (D13).
+ *
+ * @param {{ fase: string, metaMeses: number, monto: number, aportes?: number, fijos: number, editando?: boolean }} d
+ *   `monto`: lo que tenías al empezar (el campo); `aportes`: lo que suman tus
+ *   aportes.
+ * @param {string} [hoyISO]
+ * @returns {{ k: string, meses: string, mesesSub: string, cifra: string, cubre: string, bloques: string, lineas: string, chips: string }}
+ *   HTML de cada parte (`k` y `mesesSub` en texto).
+ */
+export function vivaFondo({ fase, metaMeses, monto, aportes = 0, fijos, editando = false }, hoyISO = hoy()) {
+  const m = (n) => (montosOcultos('fondo') ? SALDO_MASCARA_CUENTA : f(n));
+  const meses = Math.min(META_MESES_MAX, Math.max(META_MESES_MIN, Math.round(Number(metaMeses) || 3)));
+  const base = Math.max(0, Number(monto) || 0);
+  const suma = Math.max(0, Number(aportes) || 0);
+  const tiene = base + suma;
+  const fij = Math.max(0, Number(fijos) || 0);
+  const cov = fij > 0 ? tiene / fij : 0;
+  const deMeses = `${meses} ${meses === 1 ? 'mes' : 'meses'}`;
+  const alEmpezar = editando || suma > 0;
+  const grande = (texto) => `<span class="tviva__big" style="--tv-largo:${texto.length}">${_esc(texto)}</span>`;
+  const sinFijos = htmlLineaViva({ texto: 'Cuando anotes tus gastos fijos, Finko calcula cuánto te cubre.', icono: 'i-info' });
+  const conAportes = alEmpezar && suma > 0
+    ? htmlLineaViva({ texto: `Más tus aportes: ${m(suma)}. Se cuentan aparte y no cambian aquí.` })
+    : '';
+
+  let k = 'Tu fondo de emergencia';
+  let lineas = '';
+  if (fase === 'meses') {
+    lineas = fij > 0
+      ? htmlLineaViva({ texto: `Tus gastos fijos suman ${m(fij)} al mes.` })
+      : htmlLineaViva({ texto: 'Cuando anotes tus gastos fijos, Finko calcula cuánto es.', icono: 'i-info' });
+  } else if (fase === 'cifra') {
+    k = alEmpezar ? 'Al empezar tenías' : 'Ya tienes';
+    if (fij <= 0) lineas = sinFijos;
+    else if (tiene > 0) {
+      const hasta = fechaCobertura(cov, hoyISO);
+      lineas = htmlLineaViva({ negrita: `Te cubre ${_mesesYDias(cov)} de ${meses}`, texto: '', tono: 'claro' })
+        + (hasta ? htmlLineaViva({ texto: `Cubres tus gastos fijos hasta el ${_diaYMes(hasta, hoyISO)}.` }) : '');
+    } else lineas = htmlLineaViva({ texto: `Empiezas en cero: tu meta es cubrir ${deMeses}.` });
+    lineas += conAportes;
+  } else {
+    if (fij > 0) k = 'Te cubre';
+    lineas = (fij > 0 ? '' : sinFijos) + conAportes;
+  }
+
+  const cubre = fij > 0
+    ? `${grande(_mesesYDias(cov))}<span class="tviva__sub">${_esc(`de ${deMeses} · tienes ${m(tiene)} de ${m(meses * fij)}`)}</span>`
+    : `${grande(deMeses)}<span class="tviva__sub">${_esc(`de gastos fijos · tienes ${m(tiene)}`)}</span>`;
+  const dichoMonto = alEmpezar ? `Al empezar ${m(base)}` : `Tienes ${m(tiene)}`;
+  return {
+    k,
+    meses: grande(deMeses),
+    mesesSub: fij > 0 ? `de gastos fijos · ${m(meses * fij)}` : 'de gastos fijos',
+    cifra: htmlCifraViva(base, { caret: 'monto', vacio: 'Si aún no tienes nada, deja $0' }),
+    cubre,
+    bloques: htmlBloquesViva({
+      meses,
+      antes: cov,
+      despues: cov,
+      etiqueta: fij > 0 ? textoCoberturaFondo(cov, meses) : `Tu meta: ${deMeses} de gastos fijos`,
+    }),
+    lineas,
+    chips: htmlFichaViva({ texto: deMeses, pregunta: 'meses', etiqueta: `Quieres cubrir ${deMeses}. Cambiar` })
+      + htmlFichaViva({ texto: dichoMonto, pregunta: 'monto', etiqueta: `${alEmpezar ? `Al empezar tenías ${m(base)}` : dichoMonto}. Cambiar` }),
+  };
+}
+
+/**
+ * Activar y ajustar el fondo en el teléfono (AHO.4d, ADR 216 D6; antes el
+ * formulario de siempre): la tarjeta viva arriba (la pinta `ahorro/index.js`
+ * con `vivaFondo`) y abajo una pregunta a la vez. "¿Cuántos meses quieres
+ * cubrir?" con doce botones (tocar elige y sigue; puntos en el 3 y el 6 y
+ * por qué); "¿Cuánto tienes apartado hoy?" con el teclado de Finko y la
+ * ficha "Nada todavía". Completa, la tarjeta es el resumen y abajo esperan
+ * "Dónde lo guardas" y "Activar fondo". Ajustar abre completo; "Desactivar
+ * fondo" queda debajo, separado y con lo que pasa. Los campos son los de
+ * siempre (`metaMeses`, `montoActual` y dónde lo guardas).
+ *
+ * @param {{ editando: boolean, metaMeses: number, montoActual: number, guardadoEn?: object|null }} d
+ * @returns {string}
+ */
+function _formFondoPapel({ editando, metaMeses, montoActual, guardadoEn = null }) {
+  const meses = normalizarMetaMeses(metaMeses);
+  const monto = Math.max(0, Number(montoActual) || 0);
+  // Ajustar abre completo; al activar de nuevo, lo que ya tenías cuenta.
+  const conMonto = editando || monto > 0;
+  const decir = (n) => `${n} ${n === 1 ? 'mes' : 'meses'}`;
+  const botones = Array.from({ length: META_MESES_MAX - META_MESES_MIN + 1 }, (_, i) => META_MESES_MIN + i).map(n => `
+          <button type="button" class="fondo-meses__b" data-fondo-meses="${n}" aria-pressed="${n === meses}" aria-label="${decir(n)}">${n}${n === 3 || n === 6 ? '<span class="fondo-meses__punto" aria-hidden="true"></span>' : ''}</button>`).join('');
+  return `
+    <form id="form-fondo" novalidate data-preguntas="${editando ? 'Ajustar tu fondo' : 'Activar tu fondo'}"
+          data-resumen-titulo="Así queda tu fondo" data-preguntas-inicio="${editando ? 'resumen' : ''}"
+          data-papel data-papel-viva="fondo" data-papel-vacio="Tu fondo de emergencia" data-resumen-opcionales="Dónde lo guardas">
+      ${_htmlVivaFondo()}
+      <div class="fondo-meses" data-pregunta="¿Cuántos meses quieres cubrir?" data-pregunta-id="meses" data-elige data-resumen="Quieres cubrir">
+        <span hidden data-resumen-valor id="fondo-meses-resumen">${decir(meses)}</span>
+        <input type="hidden" id="fondo-meta-meses" name="metaMeses" value="${meses}" />
+        <div class="fondo-meses__rejilla" role="group" aria-label="Meses que quieres cubrir">${botones}
+        </div>
+        <p class="fondo-meses__por"><span class="fondo-meses__punto" aria-hidden="true"></span>3 si tus ingresos son estables · 6 si varían</p>
+      </div>
+      <div class="form-group fondo-monto" data-pregunta="¿Cuánto tienes apartado hoy?" data-pregunta-id="monto" data-resumen="Tienes"
+           data-atajos="${_esc(JSON.stringify([{ t: 'Nada todavía', v: 0, cero: true }]))}">
+        <span hidden data-resumen-valor id="fondo-monto-resumen">${conMonto ? _esc(f(monto)) : ''}</span>
+        <label for="fondo-monto-actual" class="label">Lo que tienes apartado hoy</label>
+        <input id="fondo-monto-actual" name="montoActual" class="input" type="text" value="${conMonto ? miles(monto) : ''}"
+               placeholder="0" inputmode="numeric" data-miles autocomplete="off" />
+      </div>
+      ${htmlCampoGuardadoEn({ guardadoEn, cuentas: S.cuentas, prefijo: 'fondo' }).replace('data-opcional="Dónde lo guardas"', 'data-opcional="Dónde lo guardas" data-papel-mas="Dónde lo guardas" data-papel-mas-sub="La cuenta y el bolsillo"')}
+      <p class="tviva-pista">Toca un dato para cambiarlo.</p>
+      <div class="tviva-agrega" data-papel-extra></div>
+      <div class="modal__footer modal__footer--principal">
+        <button type="button" class="btn btn-ghost" data-action="modal-close">Cancelar</button>
+        <button type="submit" class="btn btn-primary">${icon('check-circle')}${editando ? 'Guardar cambios' : 'Activar fondo'}</button>
+      </div>${editando ? `
+      <div class="fondo-viva__quitar" data-tras-pie>
+        <button type="button" class="fondo-viva__quitar-b" data-action="ahorro-desactivar">Desactivar fondo</button>
+        <p class="fondo-viva__quitar-s">Tus datos se guardan por si lo activas otra vez.</p>
+      </div>` : ''}
+    </form>`;
+}
+
+/**
+ * AHO.4d: la tarjeta viva del fondo (oculta: en el teléfono la arma
+ * `ui/preguntas.js`). Lo que dice arriba, los meses con su objetivo, la
+ * cifra que se escribe, "Te cubre", los bloques, sus líneas y sus datos los
+ * pinta `ahorro/index.js` con `vivaFondo`; qué se ve en cada pregunta lo
+ * decide el CSS con `data-viva-fase` del formulario.
+ * @returns {string}
+ */
+function _htmlVivaFondo() {
+  return `
+      <div class="tviva tviva--fondo" data-papel-hoja hidden>
+        <div class="papel__hoja tviva__tarjeta" id="fondo-viva">
+          <div class="tviva__cab-txt">
+            <p class="tviva__eyebrow" id="fondo-viva-k" data-papel-tira-k>Tu fondo de emergencia</p>
+            <p class="tviva__cifra fondo-viva__meses" id="fondo-viva-meses" data-papel-de="meses" data-papel-tira-t></p>
+            <p class="tviva__sub fondo-viva__meses-sub" id="fondo-viva-meses-sub"></p>
+            <button type="button" class="papel__l tviva__cifra" id="fondo-viva-cifra" data-preguntas-ir="monto" data-papel-de="monto" data-papel-falta="cuánto tienes hoy" data-papel-cifra></button>
+            <p class="tviva__cifra fondo-viva__cubre" id="fondo-viva-cubre"></p>
+          </div>
+          <div class="fondo-viva__bloques" id="fondo-viva-bloques"></div>
+          <div class="tviva__consecs fondo-viva__lineas" id="fondo-viva-lineas"></div>
+          <div class="tviva__chips" id="fondo-viva-chips"></div>
+        </div>
+      </div>`;
 }
 
 // ── FORMULARIO MODAL - APORTE (J.1b) ─────────────────────────────
