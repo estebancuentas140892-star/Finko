@@ -324,7 +324,9 @@ test.describe('hojas, teclas, ficha, búsqueda y tinta (TEL.1c, ADR 199 D11, D12
     expect(await tope()).toBe(67);
   });
 
-  test('a 932 de alto las teclas de "Nuevo límite" miden 56 (D12)', async ({ page }) => {
+  // ENT.1 (ADR 218 D1): el Límite usa la escala de la bandeja única; a 932
+  // de alto sus teclas miden 52, como las del papel (antes 56, D12).
+  test('a 932 de alto las teclas de "Nuevo límite" miden 52 (D12, ADR 218 D1)', async ({ page }) => {
     await page.setViewportSize({ width: 430, height: 932 });
     await sembrar(page, ESTADO);
     await page.goto('/#presupuesto');
@@ -332,7 +334,7 @@ test.describe('hojas, teclas, ficha, búsqueda y tinta (TEL.1c, ADR 199 D11, D12
     await page.locator('#form-presupuesto [data-categoria="Restaurantes"]').click();
     const tecla = page.locator('#form-presupuesto .limite-monto__teclado .kp__k').first();
     await expect(tecla).toBeVisible();
-    expect(Math.round((await tecla.boundingBox()).height)).toBe(56);
+    expect(Math.round((await tecla.boundingBox()).height)).toBe(52);
   });
 
   test('en la ficha del gasto, 8 entre la papelera y la ✕; el subtítulo baja de línea (D14)', async ({ page }) => {

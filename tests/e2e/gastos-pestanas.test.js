@@ -289,7 +289,9 @@ test.describe('Nuevo límite en papel (GAS.20d, ADR 209 D10)', () => {
     });
     await expect(form).toHaveAttribute('data-paso', '2');
     await expect(form.locator('.papel__l--n')).toHaveText('Mercado');
-    await expect(form.locator('[data-kp-sistema]')).toHaveCount(0);
+    // ENT.1 (ADR 218 D2): el ícono del teclado del teléfono y "Ocultar".
+    await expect(form.locator('.kp__sistema--icono')).toHaveAttribute('aria-label', 'Usar el teclado del teléfono');
+    await expect(form.locator('[data-kp-ocultar]')).toHaveCount(1);
     // Sin cifra, "Listo" no sigue.
     await vaciarMonto();
     await form.locator('[data-action="limite-paso"][data-paso="listo"]').click();

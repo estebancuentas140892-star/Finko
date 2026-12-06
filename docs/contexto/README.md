@@ -1,6 +1,6 @@
 # Contexto técnico por funcionalidad - Finko Claude
 
-> Revisado: 2026-12-04.
+> Revisado: 2026-12-06.
 
 > Registro técnico permanente. Una ficha por sección de la app; dentro de cada ficha, un bloque por funcionalidad.
 > Objetivo: cada funcionalidad se analiza a fondo **una sola vez**, el resultado queda escrito aquí y las sesiones futuras lo reutilizan en vez de volver a recorrer el proyecto.
@@ -120,6 +120,7 @@ Una ficha por sección de la app (mismo agrupamiento que [`BOARD.md`](../BOARD.m
 | En todos los teléfonos (cómo se adaptan Inicio, Gastos y Movimientos al ancho, al alto y a la letra del sistema) | [`telefonos.md`](telefonos.md) | activa (ADR 199, 2026-11-25) |
 | La orientación del teléfono (el (?) y la hoja "¿Para qué sirve?", los puentes, la primera visita, los vacíos cortos) | [`orientacion.md`](orientacion.md) | activa (ORI.1, ADR 215, 2026-12-04) |
 | Captura (lenguaje de formularios v2, selector compacto de ícono) | [`captura.md`](captura.md) | activa (partida de `transversal.md` el 2026-07-24) |
+| Un teclado para cada dato (la bandeja única del teclado de Finko, los juegos de teclas, el teclado del teléfono por propósito) | [`entrada.md`](entrada.md) | activa (ENT, ADR 218, 2026-12-06) |
 | Categorías (taxonomía global CAT.1, categorías personalizadas del usuario) | [`categorias.md`](categorias.md) | activa (partida de `transversal.md` el 2026-08-14) |
 | Logros (catálogo, evaluación, toast, "Tu progreso") | [`logros.md`](logros.md) | activa (partida de `transversal.md` el 2026-08-14) |
 | Aprende (ruta de unidades y lección a pantalla completa, iniciativa APR) | [`aprende.md`](aprende.md) | activa (APR.1a, 2026-10-24) |

@@ -5,11 +5,14 @@
  * - `montoEnPalabras`: la lectura del monto como se dice en Colombia.
  * - `montarTecladoFinko`: escribe en el mismo campo `data-miles`, despacha
  *   `input`, rehace la lectura y deja elegir el teclado del teléfono.
+ * - ENT.1 (ADR 218): la cabecera de la bandeja, la barra recogida y mantener
+ *   "borrar".
  */
 
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import {
   aplicarTecla, montoEnPalabras, htmlTecladoFinko, montarTecladoFinko, DIGITOS_MAX,
+  escritoEnBarra, recogerBandeja, BORRAR_TODO_MS,
 } from '../../modules/ui/teclado-finko.js';
 import { S } from '../../modules/core/state.js';
 
@@ -191,5 +194,119 @@ describe('AHO.4h - los teclados de número (tasa y meses)', () => {
     document.body.innerHTML = htmlTecladoFinko();
     expect(document.querySelector('[data-tecla="000"]')).not.toBeNull();
     expect(document.querySelector('.kp').getAttribute('aria-label')).toBe('Teclado para escribir el monto');
+  });
+});
+
+describe('ENT.1 (ADR 218) - una sola bandeja', () => {
+  const matchMediaReal = window.matchMedia;
+  let bandeja;
+  let raiz;
+  let campo;
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    window.matchMedia = () => ({ matches: true, addEventListener() {} }); // teléfono
+    S.config.tecladoTelefono = undefined;
+    document.body.innerHTML = `<form>
+      <div class="papel-teclado">
+        <h3 data-preguntas-t>¿Cuánto pagas cada mes?</h3>
+        <input name="monto" data-miles />
+        <div id="raiz" class="kp-zona">${htmlTecladoFinko({ icono: true })}</div>
+      </div>
+    </form>`;
+    bandeja = document.querySelector('.papel-teclado');
+    raiz = document.getElementById('raiz');
+    campo = document.querySelector('[name="monto"]');
+    montarTecladoFinko(raiz, campo, null);
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    window.matchMedia = matchMediaReal;
+    delete S.config.tecladoTelefono;
+  });
+  const tocar = (t) => raiz.querySelector(`[data-tecla="${t}"]`).click();
+
+  it('D2: con el ícono, la cabecera trae el teclado del teléfono y "Ocultar", de 44 px', () => {
+    const cab = raiz.querySelector('.kp__cab');
+    expect(cab.querySelector('.kp__sistema--icono').getAttribute('aria-label')).toBe('Usar el teclado del teléfono');
+    expect(cab.querySelector('[data-kp-ocultar]').getAttribute('aria-label')).toBe('Ocultar el teclado');
+    expect(cab.querySelector('[data-kp-ocultar] use').getAttribute('href')).toBe('#i-chevron-down');
+  });
+
+  it('D2: sin salida al teléfono (Nuevo gasto) no hay cabecera ni "Ocultar"', () => {
+    document.body.innerHTML = htmlTecladoFinko({ sistema: false });
+    expect(document.querySelector('.kp__cab')).toBeNull();
+    expect(document.querySelector('[data-kp-ocultar]')).toBeNull();
+    expect(document.querySelector('[data-kp-sistema]')).toBeNull();
+  });
+
+  it('escritoEnBarra dice lo escrito como en el papel', () => {
+    expect(escritoEnBarra('320.000')).toBe('$320.000');
+    expect(escritoEnBarra('')).toBe('Sin escribir');
+    expect(escritoEnBarra('28,5', 'decimal')).toBe('28,5');
+    expect(escritoEnBarra('28.5', 'decimal')).toBe('28,5');
+    expect(escritoEnBarra('24', 'entero')).toBe('24');
+  });
+
+  it('D3: "Ocultar" recoge la bandeja en una barra con la pregunta y lo escrito, sin tocar el campo', () => {
+    let cambios = 0;
+    bandeja.addEventListener('bandeja:cambio', () => { cambios += 1; });
+    for (const t of ['3', '2', '0', '000']) tocar(t);
+    raiz.querySelector('[data-kp-ocultar]').click();
+    expect('recogida' in bandeja.dataset).toBe(true);
+    const barra = bandeja.querySelector('.bandeja-barra');
+    expect(barra.querySelector('.bandeja-barra__q').textContent).toBe('¿Cuánto pagas cada mes?');
+    expect(barra.querySelector('.bandeja-barra__v').textContent).toBe('$320.000');
+    expect(barra.textContent).toContain('Seguir');
+    expect(barra.getAttribute('aria-label')).toBe('¿Cuánto pagas cada mes? $320.000. Seguir escribiendo');
+    expect(document.activeElement).toBe(barra);
+    expect(campo.value).toBe('320.000');
+    expect(cambios).toBe(1);
+  });
+
+  it('D3: tocar la barra abre la bandeja con lo escrito intacto', () => {
+    tocar('5');
+    raiz.querySelector('[data-kp-ocultar]').click();
+    bandeja.querySelector('.bandeja-barra__v').click();
+    expect('recogida' in bandeja.dataset).toBe(false);
+    expect(campo.value).toBe('5');
+    expect(document.activeElement).toBe(raiz.querySelector('[data-kp-ocultar]'));
+    tocar('0');
+    expect(campo.value).toBe('50');
+  });
+
+  it('D3: recogerBandeja sin cambio de estado no avisa', () => {
+    let cambios = 0;
+    bandeja.addEventListener('bandeja:cambio', () => { cambios += 1; });
+    recogerBandeja(bandeja, false);
+    recogerBandeja(null, true);
+    expect(cambios).toBe(0);
+  });
+
+  it('D4: mantener "borrar" vacía la cifra y el toque que sigue no borra de nuevo', () => {
+    for (const t of ['1', '5', '000', '000']) tocar(t);
+    const borrar = raiz.querySelector('[data-tecla="borrar"]');
+    borrar.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+    vi.advanceTimersByTime(BORRAR_TODO_MS - 1);
+    expect(campo.value).toBe('15.000.000');
+    vi.advanceTimersByTime(1);
+    expect(campo.value).toBe('');
+    borrar.dispatchEvent(new Event('pointerup', { bubbles: true }));
+    borrar.click();
+    expect(campo.value).toBe('');
+    tocar('7');
+    tocar('borrar');
+    expect(campo.value).toBe('');
+  });
+
+  it('D4: un toque corto de "borrar" quita solo el último dígito', () => {
+    for (const t of ['1', '2', '3']) tocar(t);
+    const borrar = raiz.querySelector('[data-tecla="borrar"]');
+    borrar.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+    vi.advanceTimersByTime(120);
+    borrar.dispatchEvent(new Event('pointerup', { bubbles: true }));
+    borrar.click();
+    vi.advanceTimersByTime(BORRAR_TODO_MS);
+    expect(campo.value).toBe('12');
   });
 });

@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-06. Última tarea cerrada: GUA.1, ¿Dónde lo guardas? por entidad (ADR 217).
+> Revisado: 2026-12-06. Última tarea cerrada: ENT.1, una sola bandeja para el teclado de Finko (ADR 218).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 6890/6890 (2026-12-06, GUA.1) |
-| Tests E2E | 856/856 (2 saltadas) (2026-12-06, GUA.1, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 6898/6898 (2026-12-06, ENT.1) |
+| Tests E2E | 864/864 (2 saltadas) (2026-12-06, ENT.1, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**ENT.1 - una sola bandeja para el teclado de Finko, 2026-12-06**
+Papel, Monto · Revisar, sin papel y Límite con teclas de 52, el ícono del teléfono y "Ocultar"; la barra recogida y mantener "borrar" ([ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md)). SW v920.
 
 **GUA.1 - ¿Dónde lo guardas? por entidad, 2026-12-06**
 Cuenta, saldo o separado, el espacio de su entidad (Bolsillo, Cajita) y su nombre, de a uno; "Nequi · Bolsillo «Viaje»" ([ADR 217](DECISIONS/217-donde-lo-guardas-por-entidad.md)). SW v919.
@@ -36,9 +39,6 @@ La barra con la rayita de hoy, "Te pones al día", "Te toca"; "Ya la usé" en ti
 
 **AHO.4f - reserva nueva con la tarjeta viva, 2026-12-06**
 Las plantillas en tejas con íconos de Finko, "14 más" y "Escribir otro", el camino de aportes y "Cada mes" que se toca ([ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md)). SW v916.
-
-**AHO.4e - aportar al fondo y tu compromiso con la tarjeta viva, 2026-12-05**
-"Sigue en tus cuentas", "Cubres hasta el ... · N días más", la fecha y la nota en una fila; el compromiso con su camino ([ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md)). SW v915.
 
 ---
 

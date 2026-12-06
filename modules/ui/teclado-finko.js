@@ -25,6 +25,7 @@
 import { S } from '../core/state.js';
 import { save } from '../core/storage.js';
 import { miles, desdeMiles } from '../infra/miles.js';
+import { f } from '../infra/utils.js';
 import { marcarCambios } from './hojas.js';
 
 const MQ_MOVIL = '(max-width: 1023.98px)';
@@ -138,18 +139,36 @@ const _esMovil = () => window.matchMedia?.(MQ_MOVIL).matches === true;
 
 const _TECLAS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '000', '0', 'borrar'];
 
+/** ENT.1 (ADR 218 D4): lo que hay que mantener "borrar" para vaciar la cifra. */
+export const BORRAR_TODO_MS = 550;
+
+/** ENT.1 (ADR 218 D3): lo que hay que deslizar la bandeja para recogerla. */
+export const RECOGER_PX = 56;
+
+/** La bandeja que contiene un teclado: la del papel o la suelta. */
+const _bandejaDe = (el) => el?.closest?.('.papel-teclado, .bandeja') ?? null;
+
+/** La pregunta de ahora de una bandeja, para la barra recogida. */
+function _preguntaDe(bandeja) {
+  const q = bandeja.querySelector('[data-bandeja-q], [data-preguntas-t]')
+    ?? bandeja.closest('form')?.querySelector('[data-preguntas-t]');
+  return q?.textContent.trim() ?? '';
+}
+
 /**
  * El teclado de 12 botones. `data-sin-arrastre`: tocarlo no arrastra la hoja.
  *
- * @param {{ etiqueta?: string, sistema?: boolean, icono?: boolean, modo?: ''|'decimal'|'entero' }} [opciones]
+ * @param {{ etiqueta?: string, sistema?: boolean, icono?: boolean, modo?: ''|'decimal'|'entero', ocultar?: boolean }} [opciones]
  *   `sistema`: ofrece "Usar el teclado del teléfono" (por defecto, sí).
  *   `icono` (DEU.2, ADR 208): esa salida es el ícono del teclado, junto a la
- *   pregunta, y su nombre lo dice.
+ *   pregunta, y su nombre lo dice. ENT.1 (ADR 218 D2): con la bandeja, los
+ *   dos botones de su cabecera (`.kp__cab`): ese ícono y "Ocultar el
+ *   teclado" (`ocultar`, que por defecto va con `icono`).
  *   `modo` (AHO.4h, ADR 216 D15): lo que no es dinero. `'decimal'` (una
  *   tasa) cambia "000" por la coma; `'entero'` (meses) lo deja vacío.
  * @returns {string}
  */
-export function htmlTecladoFinko({ etiqueta = '', sistema = true, icono = false, modo = '' } = {}) {
+export function htmlTecladoFinko({ etiqueta = '', sistema = true, icono = false, modo = '', ocultar = icono } = {}) {
   const nombre = etiqueta || (modo ? 'Teclado para escribir el número' : 'Teclado para escribir el monto');
   const tecla = (t) => {
     if (t === 'borrar') {
@@ -160,12 +179,116 @@ export function htmlTecladoFinko({ etiqueta = '', sistema = true, icono = false,
     if (t === '000') return '<button type="button" class="kp__k kp__k--suave" data-tecla="000" aria-label="000, tres ceros">000</button>';
     return `<button type="button" class="kp__k" data-tecla="${t}">${t}</button>`;
   };
+  const salida = !sistema ? '' : icono
+    ? '<button type="button" class="kp__sistema kp__sistema--icono" data-kp-sistema aria-label="Usar el teclado del teléfono"><svg class="icon" aria-hidden="true"><use href="#i-teclado"/></svg></button>'
+    : '<button type="button" class="kp__sistema" data-kp-sistema>Usar el teclado del teléfono</button>';
+  const boton = ocultar
+    ? '<button type="button" class="kp__ocultar" data-kp-ocultar aria-label="Ocultar el teclado"><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>'
+    : '';
+  const cab = icono || ocultar ? `
+    <div class="kp__cab">${icono ? salida : ''}${boton}</div>${icono ? '' : salida}` : salida;
   return `
     <div class="kp" role="group" aria-label="${nombre}" data-sin-arrastre>
       ${_TECLAS.map(tecla).join('')}
-    </div>${!sistema ? '' : icono ? `
-    <button type="button" class="kp__sistema kp__sistema--icono" data-kp-sistema aria-label="Usar el teclado del teléfono"><svg class="icon" aria-hidden="true"><use href="#i-teclado"/></svg></button>` : `
-    <button type="button" class="kp__sistema" data-kp-sistema>Usar el teclado del teléfono</button>`}`;
+    </div>${cab ? `
+    ${cab.trim()}` : ''}`;
+}
+
+/**
+ * Lo que dice la barra recogida de lo escrito: "$320.000", "28,5", "24" o
+ * "Sin escribir". Pura salvo `f`.
+ * @param {string} valor El valor del campo.
+ * @param {''|'decimal'|'entero'|string} [modo]
+ * @returns {string}
+ */
+export function escritoEnBarra(valor, modo = '') {
+  const v = String(valor ?? '').trim();
+  if (!modo) {
+    const n = desdeMiles(v) ?? 0;
+    return n > 0 ? f(n) : 'Sin escribir';
+  }
+  return v ? v.replace('.', ',') : 'Sin escribir';
+}
+
+/**
+ * ENT.1 (ADR 218 D3): recoge la bandeja en una barra (la pregunta, lo escrito
+ * y "Seguir") o la vuelve a abrir. Recoger no borra, no valida y no avanza:
+ * solo deja ver el papel completo. La barra es un solo botón; tocarla en
+ * cualquier parte abre la bandeja con lo escrito intacto. Avisa con el
+ * evento `bandeja:cambio` (el papel vuelve a medir si cabe).
+ *
+ * @param {HTMLElement|null} bandeja `.papel-teclado` o `.bandeja`.
+ * @param {boolean} recoger
+ * @param {{ pregunta?: string, valor?: string, foco?: boolean }} [opciones]
+ */
+export function recogerBandeja(bandeja, recoger, { pregunta = '', valor = '', foco = true } = {}) {
+  if (!bandeja) return;
+  const antes = 'recogida' in bandeja.dataset;
+  const suBarra = () => [...bandeja.children].find(el => el.classList.contains('bandeja-barra'));
+  let barra = suBarra();
+  if (recoger) {
+    if (!barra) {
+      bandeja.insertAdjacentHTML('beforeend', `
+      <button type="button" class="bandeja-barra" data-bandeja-abrir aria-expanded="false">
+        <span class="bandeja-barra__txt"><span class="bandeja-barra__q"></span><span class="bandeja-barra__v"></span></span>
+        <span class="bandeja-barra__b" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-chevron-up"/></svg>Seguir</span>
+      </button>`);
+      barra = suBarra();
+    }
+    barra.querySelector('.bandeja-barra__q').textContent = pregunta;
+    barra.querySelector('.bandeja-barra__v').textContent = valor;
+    barra.setAttribute('aria-label', `${pregunta ? `${pregunta} ` : ''}${valor}. Seguir escribiendo`);
+    bandeja.dataset.recogida = '';
+    if (foco) barra.focus({ preventScroll: true });
+  } else {
+    delete bandeja.dataset.recogida;
+    if (foco && antes) bandeja.querySelector('[data-pregunta-on] [data-kp-ocultar], .kp-zona:not([hidden]) [data-kp-ocultar]')?.focus({ preventScroll: true });
+  }
+  if (antes !== recoger) bandeja.dispatchEvent(new CustomEvent('bandeja:cambio', { bubbles: true, detail: { recogida: recoger } }));
+}
+
+/** Las bandejas que ya escuchan la barra y el gesto de recoger. */
+const _bandejasVivas = new WeakSet();
+
+/**
+ * La barra recogida se abre con un toque; deslizar hacia abajo la bandeja
+ * con el teclado a la vista la recoge como su "Ocultar" (ADR 218 D3).
+ * @param {HTMLElement} bandeja
+ */
+function _vigilarBandeja(bandeja) {
+  if (_bandejasVivas.has(bandeja)) return;
+  _bandejasVivas.add(bandeja);
+  bandeja.addEventListener('click', (e) => {
+    if (e.target.closest('[data-bandeja-abrir]')) recogerBandeja(bandeja, false);
+  });
+  bandeja.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1 || 'recogida' in bandeja.dataset || !tecladoALaVista(bandeja)) return;
+    if (bandeja.scrollTop > 0 || e.target.closest('input, textarea, select')) return;
+    const x0 = e.touches[0].clientX;
+    const y0 = e.touches[0].clientY;
+    const fin = (ev) => {
+      bandeja.removeEventListener('touchend', fin);
+      bandeja.removeEventListener('touchcancel', fin);
+      if (ev.type !== 'touchend') return;
+      const t = ev.changedTouches[0];
+      const dy = t.clientY - y0;
+      if (dy < RECOGER_PX || dy <= Math.abs(t.clientX - x0) * 1.5) return;
+      [...bandeja.querySelectorAll('[data-kp-ocultar]')].find(b => b.getClientRects().length > 0)?.click();
+    };
+    bandeja.addEventListener('touchend', fin);
+    bandeja.addEventListener('touchcancel', fin);
+  }, { passive: true });
+}
+
+/**
+ * ¿La bandeja muestra ahora un teclado de Finko? (Con él, deslizar hacia
+ * abajo recoge la bandeja en vez de cerrar la hoja: `ui/hojas.js`.)
+ * @param {HTMLElement|null} bandeja
+ * @returns {boolean}
+ */
+export function tecladoALaVista(bandeja) {
+  if (!bandeja || 'recogida' in bandeja.dataset) return false;
+  return [...bandeja.querySelectorAll('.kp')].some(k => k.getClientRects().length > 0);
 }
 
 /**
@@ -178,6 +301,9 @@ export function htmlTecladoFinko({ etiqueta = '', sistema = true, icono = false,
  * @param {HTMLElement} raiz Contiene `.kp` y `[data-kp-sistema]`.
  * @param {HTMLInputElement} campo El `<input data-miles>` del monto.
  * @param {HTMLElement | null} [lectura] Donde va el monto en palabras.
+ * ENT.1 (ADR 218): "Ocultar el teclado" recoge la bandeja (con el del
+ * teléfono, además lo baja) y mantener "borrar" vacía la cifra.
+ *
  * @param {{ vacio?: string, sistema?: boolean, modo?: ''|'decimal'|'entero', max?: number }} [opciones] `vacio`: lo que
  *   dice la lectura mientras no hay monto ("Márcalo con el teclado de abajo").
  *   `sistema: false`: el teclado de Finko siempre, sin mirar la preferencia
@@ -204,9 +330,35 @@ export function montarTecladoFinko(raiz, campo, lectura = null, { vacio = '', si
     lectura.classList.toggle('pmonto__lee--vacia', !palabras);
   };
 
+  const escribir = (valor, e) => {
+    campo.value = valor;
+    campo.dispatchEvent(new Event('input', { bubbles: true }));
+    if (e?.isTrusted) marcarCambios(campo);
+  };
+  // Mantener "borrar" vacía la cifra; el toque que sigue no borra de nuevo.
+  let reloj = 0;
+  let vaciado = false;
+  const soltar = () => { clearTimeout(reloj); reloj = 0; };
+  raiz.addEventListener('pointerdown', (e) => {
+    if (!e.target.closest('[data-tecla="borrar"]') || e.button > 0) return;
+    vaciado = false;
+    soltar();
+    reloj = setTimeout(() => {
+      reloj = 0;
+      if (!campo.value) return;
+      vaciado = true;
+      escribir('', e);
+      navigator.vibrate?.(12);
+    }, BORRAR_TODO_MS);
+  });
+  for (const tipo of ['pointerup', 'pointercancel', 'pointerleave']) raiz.addEventListener(tipo, soltar);
+  raiz.addEventListener('contextmenu', (e) => { if (e.target.closest('.kp')) e.preventDefault(); });
+
   raiz.addEventListener('click', (e) => {
     const boton = e.target.closest('[data-tecla]');
     if (boton) {
+      if (vaciado && boton.dataset.tecla === 'borrar') { vaciado = false; return; }
+      vaciado = false;
       if (modo) {
         campo.value = aplicarTecla(campo.value.replace(/[^\d,]/g, ''), boton.dataset.tecla, { decimales: modo === 'decimal' ? 2 : 0, max });
       } else {
@@ -218,6 +370,11 @@ export function montarTecladoFinko(raiz, campo, lectura = null, { vacio = '', si
       if (e.isTrusted) marcarCambios(campo);
       return;
     }
+    if (e.target.closest('[data-kp-ocultar]')) {
+      if (document.activeElement === campo) campo.blur();
+      recogerBandeja(_bandejaDe(raiz), true, { pregunta: _preguntaDe(_bandejaDe(raiz) ?? raiz), valor: escritoEnBarra(campo.value, modo) });
+      return;
+    }
     if (e.target.closest('[data-kp-sistema]')) {
       S.config.tecladoTelefono = S.config.tecladoTelefono !== true;
       save();
@@ -226,6 +383,8 @@ export function montarTecladoFinko(raiz, campo, lectura = null, { vacio = '', si
     }
   });
   campo.addEventListener('input', leer);
+  const bandeja = _bandejaDe(raiz);
+  if (bandeja) _vigilarBandeja(bandeja);
   aplicarModo();
   leer();
 }

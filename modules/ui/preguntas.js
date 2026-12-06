@@ -185,7 +185,7 @@ import { esc as _esc, f } from '../infra/utils.js';
 import { desdeMiles, miles } from '../infra/miles.js';
 import { mostrarErroresForm } from '../infra/form-errors.js';
 import { marcarCambios } from './hojas.js';
-import { htmlTecladoFinko, montarTecladoFinko } from './teclado-finko.js';
+import { htmlTecladoFinko, montarTecladoFinko, recogerBandeja } from './teclado-finko.js';
 import { vigilarToques } from './toque.js';
 import { vigilarTejas, medirTejas } from './tejas.js';
 import { ajustarCifra } from '../infra/cifra-que-cabe.js';
@@ -429,7 +429,11 @@ export function montarPreguntas(form, overlay, { reabierta }) {
         const fichas = papel ? '<div class="riel-chips papel-fichas" role="group" aria-label="Cifras que ya conoces" data-atajos-de hidden></div>' : '';
         // AHO.4h: una tasa o unos meses, con su teclado.
         const modo = dinero.dataset.teclado ?? '';
-        bloque.insertAdjacentHTML('beforeend', `${fichas}<div class="kp-zona" data-kp-zona>${htmlTecladoFinko({ icono: Boolean(papel), modo })}</div>`);
+        // ENT.1 (ADR 218 D1 y D2): la salida al teclado del teléfono es
+        // siempre el ícono, con "Ocultar" al lado; sin papel, el teclado va
+        // en su propia bandeja.
+        const kp = `<div class="kp-zona" data-kp-zona>${htmlTecladoFinko({ icono: true, modo })}</div>`;
+        bloque.insertAdjacentHTML('beforeend', papel ? `${fichas}${kp}` : `<div class="bandeja bandeja--suelta">${kp}</div>`);
         montarTecladoFinko(bloque.querySelector('[data-kp-zona]'), dinero, null, { modo, max: Number(dinero.dataset.tecladoMax) || 3 });
       }
     }
@@ -857,6 +861,8 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     // AHO.4f (ADR 216 D3): el dominio que agranda la pregunta ("14 más")
     // pide medir otra vez si la tarjeta cabe.
     form.addEventListener('preguntas:medir', ajustarTira);
+    // ENT.1 (ADR 218 D3): recogida, la bandeja deja al papel todo el alto.
+    form.addEventListener('bandeja:cambio', ajustarTira);
   }
 
   // TEL.1c (ADR 199 D15): los frenos del toque; cada pantalla nueva vuelve
@@ -877,6 +883,8 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     }
     actual = id;
     form.dataset.preguntaActual = id;
+    // ENT.1 (ADR 218 D3): cada pregunta abre con su bandeja abierta.
+    for (const b of form.querySelectorAll('[data-recogida]')) recogerBandeja(b, false, { foco: false });
     // GAS.20b: el dominio que pinta su papel según la pregunta ("cada mes"
     // en cuanto se pregunta cuándo) lo hace antes que el armazón.
     if (papel) form.dispatchEvent(new CustomEvent('preguntas:ir', { detail: { id } }));

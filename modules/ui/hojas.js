@@ -202,6 +202,19 @@ function _contenidoDesplazado(desde, panel) {
   return false;
 }
 
+/**
+ * ENT.1 (ADR 218 D3): sobre una bandeja con el teclado de Finko a la vista,
+ * deslizar hacia abajo recoge la bandeja (ui/teclado-finko.js), no cierra la
+ * hoja. Recogida, la hoja se arrastra como siempre.
+ * @param {Element} el
+ * @returns {boolean}
+ */
+function _bandejaConTeclado(el) {
+  const bandeja = el.closest?.('.papel-teclado, .bandeja');
+  if (!bandeja || 'recogida' in bandeja.dataset) return false;
+  return [...bandeja.querySelectorAll('.kp')].some(k => k.getClientRects().length > 0);
+}
+
 function _alTocar(e) {
   if (e.touches.length !== 1 || !_esMovil()) return;
   const panel = e.target.closest?.('.modal-overlay[data-open] > .modal');
@@ -209,6 +222,7 @@ function _alTocar(e) {
   const overlay = panel.parentElement;
   if (_bloqueante(overlay) || overlay.classList.contains('leccion-overlay')) return;
   if (e.target.closest('input, textarea, select, [contenteditable="true"], [data-sin-arrastre]')) return;
+  if (_bandejaConTeclado(e.target)) return;
   if (!_pegadaAbajo(overlay) || _contenidoDesplazado(e.target, panel)) return;
 
   const x0 = e.touches[0].clientX;

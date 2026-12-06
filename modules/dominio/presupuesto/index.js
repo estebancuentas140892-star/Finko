@@ -192,7 +192,8 @@ function _pintarHojaNueva() {
   // pasado lo escribe como si se hubiera tecleado. El papel lo dice al momento.
   const campo = form.querySelector('#presupuesto-monto');
   if (!campo) return;
-  montarTecladoFinko(form.querySelector('.limite-monto__teclado'), campo, null, { sistema: false });
+  // ENT.1 (ADR 218 D2): con el ícono del teclado del teléfono y "Ocultar".
+  montarTecladoFinko(form.querySelector('.limite-monto__teclado'), campo, null);
   const pintar = () => {
     const n = desdeMiles(campo.value) ?? 0;
     _hojaNueva.monto = n;

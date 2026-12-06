@@ -26,7 +26,7 @@ import { esc as _esc, f, hoy } from '../infra/utils.js';
 import { desdeMiles, miles } from '../infra/miles.js';
 import { registrarAlAbrir } from './modales.js';
 import { marcarCambios } from './hojas.js';
-import { htmlTecladoFinko, montarTecladoFinko, montoEnPalabras } from './teclado-finko.js';
+import { htmlTecladoFinko, montarTecladoFinko, montoEnPalabras, recogerBandeja } from './teclado-finko.js';
 import { htmlMiniHoja, abrirMiniHoja, cerrarMiniHoja, miniHojaAbierta } from './mini-hoja.js';
 import { htmlCalendario, montarCalendario } from './calendario-finko.js';
 import { montarPreguntas, valorDeBloque } from './preguntas.js';
@@ -342,20 +342,22 @@ export function montarEtapasMonto(form) {
       </ol>
       <section class="etapa-gasto etapa-gasto--monto" data-etapa="monto" aria-labelledby="${id}-q">
         <div class="pmonto form-group">
-          <label class="pmonto__q" id="${id}-q" for="${id}" tabindex="-1" data-etapa-foco>${_esc(pregunta)}</label>
           <span class="pmonto__v">
             <span class="pmonto__signo" aria-hidden="true">$</span>
             <span class="pmonto__caja" data-valor="0"></span>
           </span>
           <p class="pmonto__lee" id="${id}-lee" aria-live="polite"></p>
         </div>
-        ${atajos.length === 0 ? '' : `
-        <div class="riel-chips" role="group" aria-label="Atajos">
-          ${atajos.map(a => `<button type="button" class="atajo-monto" data-atajo-monto="${Number(a.v) || 0}"><span class="atajo-monto__k">${_esc(a.t)}</span><span class="atajo-monto__v">${f(Number(a.v) || 0)}</span></button>`).join('')}
-        </div>`}
-        <div class="kp-zona" data-kp-zona>${htmlTecladoFinko()}</div>
-        <div class="modal__footer modal__footer--principal">
-          <button type="button" class="btn btn-primary" data-etapa-seguir>Continuar<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+        <div class="bandeja bandeja--etapa" role="group" aria-labelledby="${id}-q">
+          <label class="bandeja__q pmonto__q" id="${id}-q" for="${id}" tabindex="-1" data-etapa-foco data-bandeja-q>${_esc(pregunta)}</label>
+          ${atajos.length === 0 ? '' : `
+          <div class="riel-chips" role="group" aria-label="Atajos">
+            ${atajos.map(a => `<button type="button" class="atajo-monto" data-atajo-monto="${Number(a.v) || 0}"><span class="atajo-monto__k">${_esc(a.t)}</span><span class="atajo-monto__v">${f(Number(a.v) || 0)}</span></button>`).join('')}
+          </div>`}
+          <div class="kp-zona" data-kp-zona>${htmlTecladoFinko({ icono: true })}</div>
+          <div class="modal__footer modal__footer--principal">
+            <button type="button" class="btn btn-primary" data-etapa-seguir>Continuar<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+          </div>
         </div>
       </section>`);
   form.querySelector('[data-etapa="monto"]').insertAdjacentElement('afterend', revisar);
@@ -402,6 +404,8 @@ export function montarEtapasMonto(form) {
   let actual = 'monto';
   const irA = (etapa, { foco = true } = {}) => {
     actual = etapa;
+    // ENT.1 (ADR 218 D3): volver al monto abre la bandeja.
+    recogerBandeja(form.querySelector('.bandeja--etapa'), false, { foco: false });
     form.dataset.etapaActual = etapa;
     for (const s of form.children) if (s.dataset.etapa) s.hidden = s.dataset.etapa !== etapa;
     for (const li of form.querySelectorAll('.etapa')) {

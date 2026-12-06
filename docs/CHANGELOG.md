@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(captura): ENT.1, una sola bandeja para el teclado de Finko, con "Ocultar" y la barra recogida · 2026-12-06
+
+[ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md) D1 a D4. Fichas: [`contexto/entrada.md`](contexto/entrada.md). SW v920. Pedido directo con el lienzo "Finko · Un teclado para cada dato"; primera de sus cinco rebanadas. El teclado de Finko se veía de cuatro maneras y no había cómo esconderlo para mirar el papel.
+
+- **La misma bandeja en todas partes**: el papel, Monto · Revisar (la pregunta baja a la bandeja con las fichas y "Continuar"; arriba quedan la cifra y su lectura), las preguntas sin papel y el Límite. Teclas de 52, 48 bajo 380 de ancho, 46 bajo 760 de alto y 44 bajo 600; el número crece como mucho 15 % con la letra del sistema. El Límite pierde sus 52 a 56 propios.
+- **El ícono del teclado del teléfono, siempre**, con "Ocultar" al lado, los dos de 44 px junto a la pregunta. Se va el enlace de texto; el Límite gana la salida. Nuevo gasto sigue sin ella (ADR 156 D4).
+- **Recoger sin confirmar**: "Ocultar" o deslizar la bandeja hacia abajo deja una barra con la pregunta, lo escrito y "Seguir"; tocarla abre con lo escrito intacto. No borra, no valida ni avanza; el papel vuelve a medir y deja la tira. Sobre la bandeja con teclado, el gesto ya no cierra la hoja. Cada pregunta abre con la bandeja abierta.
+- **Mantener "borrar"** 550 ms vacía la cifra; el toque que sigue no borra de nuevo.
+- **Pruebas**: `teclado-finko.test.js` (8 nuevas) y `bandeja-unica.test.js` (8 E2E: escala a 393 y 360, axe y zonas de 44 abierta y recogida, el gesto, el borrar mantenido, Monto · Revisar e Ingreso fijo); `gastos-pestanas.test.js` busca el ícono en el Límite y `telefonos.test.js` mide sus teclas en 52 a 932 de alto. Falta el teléfono real.
+
 ### feat(ahorro): GUA.1, ¿Dónde lo guardas? con saldo o separado y el espacio de cada entidad · 2026-12-06
 
 [ADR 217](DECISIONS/217-donde-lo-guardas-por-entidad.md), enmienda el [ADR 174](DECISIONS/174-donde-lo-guardas.md) D2 y D3. Fichas: [`contexto/ahorro.md`](contexto/ahorro.md). SW v919. Pedido directo con el lienzo "Finko · ¿Dónde lo guardas?: espacios de ahorro por entidad". "Bolsillo" era palabra de Nequi: ahora cada entidad habla con sus nombres y Finko sabe si el dinero está en el saldo o aparte.

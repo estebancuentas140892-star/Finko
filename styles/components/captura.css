@@ -3278,16 +3278,8 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
 #form-gasto-fijo.form-preguntas .factura .recibo__fila--dos .recibo__txt > .recibo__k { flex-basis: 100%; }
 #form-gasto-fijo.form-preguntas .factura .recibo__fila--dos.recibo__fila--vacia .recibo__v { font-weight: var(--fk-font-regular); color: var(--fk-factura-tinta-2); }
 #form-gasto-fijo.form-preguntas .factura .recibo__fila--dos :is(.recibo__agregar, .recibo__interruptor, .recibo__chev) { grid-column: 4; grid-row: 1 / 3; align-self: center; }
-/* GAS.15k (ADR 196 D4): en "Nuevo límite" las teclas bajan a 52 px, como el
-   lienzo, para que "Crear límite" quepa sin desplazar. */
-@media (max-width: 1023px) {
-  .limite-monto__teclado .kp__k { min-height: 52px; height: 52px; }
-  /* TEL.1c (ADR 199 D12): con 844 o más de alto sobra espacio: la tecla
-     crece a 56 (con temblor, una tecla grande es menos error). */
-  @media (min-height: 844px) {
-    .limite-monto__teclado .kp__k { min-height: 56px; height: 56px; }
-  }
-}
+/* GAS.15k (ADR 196 D4) y TEL.1c (ADR 199 D12) daban al Límite teclas
+   propias de 52 a 56: ENT.1 (ADR 218 D1) le da la escala de la bandeja. */
 
 /* ════════════════════════════════════════════════════════════
    GAS.16 (ADR 197): las opciones con teja y nombre, en una sola línea y
@@ -3752,7 +3744,7 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
 /* ORI.1d (ADR 215 D3): la dirección del dinero ("Tú le debes a esta persona")
    se ve en todas las preguntas y "¿Es al revés?" decide en identidad.css
    cuándo se ve; el motor no los esconde. */
-.form-preguntas .papel-teclado > :not([data-pregunta-on]):not(:has([data-pregunta-on])):not(.preguntas__cab):not(.papel-sigues):not(.deuda-direccion):not(.deuda-puente):not(.tviva-pista):not(.tviva-agrega):not(.fondo-viva__quitar) { display: none; }
+.form-preguntas .papel-teclado > :not([data-pregunta-on]):not(:has([data-pregunta-on])):not(.preguntas__cab):not(.papel-sigues):not(.deuda-direccion):not(.deuda-puente):not(.tviva-pista):not(.tviva-agrega):not(.fondo-viva__quitar):not(.bandeja-barra) { display: none; }
 .papel-teclado .preguntas__cab { gap: 4px; }
 .papel-teclado :is(.preg__n, .preguntas__ctx, .preg__opcional) { display: none; }
 .papel-teclado .preg__fila { display: flex; align-items: flex-start; }
@@ -3772,25 +3764,11 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
    solo queda ese teclado. */
 html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { display: none; }
 
-/* El dinero: el teclado de Finko, y el ícono que lo cambia por el del
-   teléfono junto a la pregunta. La cifra se escribe en el papel. */
-.papel-teclado .kp-zona { gap: 0; }
-.papel-teclado .kp { gap: 8px; }
-.papel-teclado .kp__k { min-height: 52px; border-radius: 14px; background: var(--fk-tecla-bg); font-size: 1.5rem; }
-.papel-teclado .kp__k--suave { background: transparent; font-size: var(--fk-text-lg); }
-.papel-teclado .kp__sistema--icono {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  color: var(--fk-text-secondary);
-}
-.papel-teclado .kp__sistema--icono .icon { width: 22px; height: 22px; }
-.papel-teclado:has(> [data-pregunta-on] .kp__sistema--icono) .preg__fila { padding-inline-end: 40px; }
+/* El dinero: el teclado de Finko, y junto a la pregunta "Ocultar" y el ícono
+   que lo cambia por el del teléfono (ENT.1, ADR 218: más abajo, la bandeja
+   única). La cifra se escribe en el papel. */
+.papel-teclado:has(> [data-pregunta-on] .kp__cab) .preg__fila,
+.papel-teclado:has(> .limite-monto__teclado .kp__cab) .preg__fila { padding-inline-end: 84px; }
 .papel-teclado :is(.monto-hero__label, .monto-hero__box, .deuda-monto) { display: none; }
 .papel-teclado [data-pregunta-on]:has(.kp-oculto) :is(.monto-hero__box, .deuda-monto) { display: flex; }
 
@@ -3859,17 +3837,136 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
   .papel-zona { padding-inline: 24px; }
   .papel__hoja { padding: 18px 14px 12px; }
   .papel-teclado { gap: 12px; padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px)); }
-  .papel-teclado .kp__k { min-height: 48px; }
   .papel-teclado .deuda-entidad__teja { width: 42px; height: 42px; }
   .papel-teclado .deuda-entidad__n { font-size: 0.6875rem; }
   .papel-teclado .deuda-tejas .chip-cat { min-height: 70px; }
 }
 @media (max-height: 760px) {
   .papel__corte { margin-block: 8px; }
-  .papel-teclado .kp__k { min-height: 46px; }
   .papel-teclado .deuda-tejas .chip-cat { min-height: 66px; }
   .papel-teclado .calf__dia { height: 36px; }
 }
+
+/* ════════════════════════════════════════════════════════════
+   ENT.1 (ADR 218): una sola bandeja para el teclado de Finko. La del papel,
+   la de Monto · Revisar, la de las preguntas sin papel y la del Límite son
+   la misma pieza: teclas de 52 (48 bajo 380 de ancho, 46 bajo 760 de alto,
+   44 bajo 600), "Ocultar" y el ícono del teclado del teléfono en 44 x 44, y
+   la barra recogida para mirar el papel sin confirmar nada.
+   ════════════════════════════════════════════════════════════ */
+:is(.papel-teclado, .bandeja) .kp-zona { gap: 0; }
+:is(.papel-teclado, .bandeja) .kp { gap: 8px; }
+/* D1: el número crece como mucho 15 % con la letra del sistema (27,6 px). */
+:is(.papel-teclado, .bandeja) .kp__k { min-height: 52px; border-radius: 14px; background: var(--fk-tecla-bg); font-size: min(1.5rem, 27.6px); }
+:is(.papel-teclado, .bandeja) .kp__k--suave { background: transparent; font-size: min(var(--fk-text-lg), 20.7px); }
+@media (max-width: 379.98px) {
+  :is(.papel-teclado, .bandeja) .kp__k { min-height: 48px; }
+}
+@media (max-height: 760px) {
+  :is(.papel-teclado, .bandeja) .kp__k { min-height: 46px; }
+}
+@media (max-height: 599.98px) {
+  :is(.papel-teclado, .bandeja) .kp__k { min-height: 44px; }
+}
+
+/* La bandeja fuera del papel: Monto · Revisar, preguntas sin papel. */
+.bandeja {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px 20px;
+  border-radius: 28px;
+  background: var(--fk-bg-elevated);
+  box-shadow: 0 0 0 1px var(--fk-border-subtle);
+}
+.bandeja .bandeja__q {
+  display: block;
+  margin: 0;
+  padding-inline-end: 84px;
+  font-family: var(--fk-font-display);
+  font-size: 1.25rem;
+  font-weight: var(--fk-font-extrabold);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-align: start;
+  color: var(--fk-text-primary);
+}
+.bandeja .riel-chips { margin-inline: -20px; padding-inline: 20px; }
+.bandeja .modal__footer--principal { position: static; margin: 0; padding: 14px 0 0; border-top: 1px solid var(--fk-border-default); background: none; box-shadow: none; }
+.bandeja .modal__footer--principal .btn-primary { width: 100%; min-height: 48px; border-radius: var(--fk-radius-full); }
+/* Sin papel la bandeja no repite la pregunta: sus dos botones van arriba. */
+.bandeja--suelta { padding-top: 8px; gap: 0; }
+.bandeja--suelta .kp-zona { gap: 6px; }
+.bandeja.bandeja--suelta .kp__cab { position: static; order: -1; align-self: flex-end; margin-inline-end: -10px; }
+
+/* D2: la cabecera de la bandeja, junto a la pregunta: el ícono del teclado
+   del teléfono (en números) y "Ocultar". Dos botones de 44 px. */
+.kp__cab { display: flex; }
+:is(.papel-teclado, .bandeja) .kp__cab { position: absolute; top: 7px; right: 10px; z-index: 1; }
+.kp__cab :is(.kp__sistema--icono, .kp__ocultar) {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--fk-text-secondary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.kp__cab .icon { width: 22px; height: 22px; }
+.kp__cab button:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: -2px; }
+/* Con el teclado del teléfono, su ícono queda marcado. */
+.kp-oculto .kp__cab .kp__sistema--icono { background: var(--fk-bg-active); color: var(--fk-text-primary); }
+
+/* D3: recogida, la bandeja es una barra con la pregunta, lo escrito y
+   "Seguir"; el papel toma todo el alto. Recoger no borra ni valida. */
+:is(.papel-teclado, .bandeja):not([data-recogida]) > .bandeja-barra { display: none; }
+/* Por encima de las reglas de cada formulario, que muestran sus partes. */
+:is(.papel-teclado, .bandeja)[data-recogida] > :not(.bandeja-barra) { display: none !important; }
+:is(.papel-teclado, .bandeja)[data-recogida] { gap: 0; padding: 0; }
+.bandeja-barra {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 76px;
+  padding: 14px 14px 18px 20px;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  font: inherit;
+  text-align: start;
+  color: var(--fk-text-primary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.papel-teclado .bandeja-barra { padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+.bandeja-barra:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: -4px; }
+.bandeja-barra__txt { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+.bandeja-barra__q { font-size: 0.8125rem; line-height: 1.3; color: var(--fk-text-secondary); }
+.bandeja-barra__v { font-family: var(--fk-font-display); font-size: 1.125rem; font-weight: var(--fk-font-extrabold); line-height: 1.2; color: var(--fk-text-primary); overflow-wrap: anywhere; }
+.bandeja-barra__b {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--fk-radius-full);
+  background: var(--fk-btn-primary-bg);
+  color: var(--fk-btn-primary-text);
+  font-family: var(--fk-font-display);
+  font-size: 0.9375rem;
+  font-weight: var(--fk-font-bold);
+  white-space: nowrap;
+}
+.bandeja-barra__b .icon { width: 18px; height: 18px; }
 
 /* En escritorio no hay papel (ADR 208 D9): cada pregunta es un grupo del
    formulario de siempre, con su rótulo a la vista. */

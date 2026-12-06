@@ -1550,7 +1550,7 @@ export function renderFormLimiteTelefono({ categoria = '', modo = 'categoria', s
 
   const pregunta = (t, sub2 = '') => `
       <div class="preguntas__cab">
-        <div class="preg__fila"><h3 class="preg__t" tabindex="-1" id="limite-pregunta">${t}</h3></div>${sub2 ? `
+        <div class="preg__fila"><h3 class="preg__t" tabindex="-1" id="limite-pregunta" data-bandeja-q>${t}</h3></div>${sub2 ? `
         <p class="preg__s">${sub2}</p>` : ''}
       </div>`;
 
@@ -1640,7 +1640,7 @@ export function renderFormLimiteTelefono({ categoria = '', modo = 'categoria', s
           <input id="presupuesto-monto" name="${_esc(campoMonto)}" class="limite-monto__campo" type="text" required aria-required="true"
                  value="${n > 0 ? miles(n) : ''}" placeholder="0" autocomplete="off" inputmode="numeric" data-miles />
         </div>${ficha}
-        <div class="limite-monto__teclado">${htmlTecladoFinko({ etiqueta: 'Teclado para escribir el máximo', sistema: false })}</div>
+        <div class="limite-monto__teclado">${htmlTecladoFinko({ etiqueta: 'Teclado para escribir el máximo', icono: true })}</div>
         <div class="modal__footer modal__footer--principal">
           <button type="button" class="btn btn-primary" data-action="limite-paso" data-paso="listo">${icon('check-circle')}Listo</button>
         </div>
