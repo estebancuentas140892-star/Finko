@@ -1,6 +1,6 @@
 # ADR 216 - Los formularios de Ahorro con la tarjeta viva
 
-**Estado:** Aceptada el 2026-12-05. En aplicación por rebanadas: AHO.4a (aportar a una meta), AHO.4b (nueva meta y editar), AHO.4c (la ficha y cambiar solo la fecha), AHO.4d (activar y ajustar el fondo) y AHO.4e (aportar al fondo y tu compromiso) el 2026-12-05; AHO.4f (reserva nueva) y AHO.4g (aportar y usar una reserva) el 2026-12-06.
+**Estado:** Aceptada el 2026-12-05. Aplicada entera por rebanadas: AHO.4a (aportar a una meta), AHO.4b (nueva meta y editar), AHO.4c (la ficha y cambiar solo la fecha), AHO.4d (activar y ajustar el fondo) y AHO.4e (aportar al fondo y tu compromiso) el 2026-12-05; AHO.4f (reserva nueva), AHO.4g (aportar y usar una reserva) y AHO.4h (registrar una inversión) el 2026-12-06.
 **Fecha:** 2026-12-05
 **Autores:** el pedido de Esteban ("apliquemos todos los cambios sugeridos en este enlace"), con el lienzo de Claude Design "Finko · Formularios de Ahorro" (`https://claude.ai/artifact/VF3Y9e9MS8AzhTRAPsizCJ`, fuera del repo; diagnóstico, lenguaje, Metas, Fondo, Reservas, Inversión, campos y estados, oscuro, pruebas de ancho y letra, antes y después); Claude Opus 5.5 (implementación).
 **Relación:** **Revisa**, solo bajo 1024px, el [ADR 212](212-ahorro-del-lienzo.md) D5 (la libreta de una meta), D7 (nueva meta en papel), D8 (aportar a una meta en papel) y D9 (aportar al fondo en papel): el papel deja Ahorro y en su lugar va la tarjeta viva. **Revisa** el [ADR 062](062-toast-de-consecuencia-en-abono-y-aporte.md) para los aportes de Ahorro: el aviso dice la cifra y cómo quedó, y trae "Deshacer". **Extiende** el motor de preguntas y papel de los [ADR 208](208-papel-y-teclado.md) y [209](209-un-papel-para-cada-operacion.md) con una piel nueva. **Aplica** el [ADR 023](023-lenguaje-de-iconografia-propio.md) a las plantillas de reserva. Respeta el [ADR 009](009-consolidado-de-ahorro.md) (aportar al fondo no descuenta saldo) y la identidad del [ADR 127](127-identidad-bosque-y-sol.md). Escritorio no cambia.
@@ -84,6 +84,10 @@ Con el ojo cerrado se esconden los pesos que ya existen (lo reunido, lo que falt
 
 A 320 px con la letra al 130 %, nada se sale ni se parte: lo que no cabe baja de renglón, toma la fila o se recoge en la tira. Lo prueba `ahorro-tarjeta-viva.test.js`, con axe y zonas de 44 px en los dos temas.
 
+### D15. La inversión: lo tuyo y lo del tiempo
+
+Registrar una inversión empieza por las cinco clases en tejas, con una línea que las distingue; se va el desplegable. Elegir avanza al nombre (se escribe en la tarjeta) y a cuánto (teclado de Finko). "¿De dónde salió el dinero?" muestra tus cuentas con lo que les quedaría; las que no alcanzan lo dicen en ámbar. "Ya la tenía" es una opción más: no mueve tus cuentas. La tasa llega desde "Agrega si quieres" con un teclado de coma decimal, y la barra suma lo que pone el tiempo mientras escribes: lo tuyo lleno, lo del tiempo rayado. Sin tasa ni plazo no hay proyección, y la tarjeta lo dice en vez de mostrar ceros. Lista, "Al vencer" va en grande y la tasa, el plazo y el origen son fichas. Al editar, el origen no se vuelve a preguntar.
+
 ### Para decidir (resuelto con la opción del lienzo)
 
 - **Las plantillas de reserva con íconos de Finko:** sí. Se guarda el nombre del ícono de Finko; los emoji ya guardados se siguen leyendo (AHO.4f).
@@ -102,7 +106,7 @@ A 320 px con la letra al 130 %, nada se sale ni se parte: lo que no cabe baja de
 | AHO.4e | Fondo: aportar y el compromiso (D8, D14). |
 | AHO.4f | Reserva nueva con íconos de Finko (D10). |
 | AHO.4g | Reserva: aportar y "Ya la usé" (D11). |
-| AHO.4h | Inversión. |
+| AHO.4h | Inversión: registrar y editar (D15). |
 
 ## Consecuencias
 
@@ -186,3 +190,17 @@ A 320 px con la letra al 130 %, nada se sale ni se parte: lo que no cabe baja de
 - **Lo reunido de más se queda** para el ciclo que empieza (`reiniciarCiclo`): la barra lo muestra y la leyenda dice "Queda en $X".
 - **Con 873 px de alto la tarjeta del aporte se recoge en su tira** desde el comienzo: la barra suma 64 px y, compacta, sobran 33 px sobre el teclado (D3). Se abre con la flecha; en pantallas más altas se ve entera.
 - **La hoja de "Ya la usé" usa los bordes de la zona del papel** (16 px) y no lleva teja junto al título, como las hojas de la tarjeta viva: así "−$2.400.000.000" cabe a 320 px con la letra al 130 %.
+
+**AHO.4h (registrar una inversión):**
+
+- **La pregunta de la clase se llama `clase`, no `tipo`**: la regla de Deudas que esconde el papel en la pregunta `tipo` ("¿Con quién es?") la escondía también aquí. El campo sigue siendo `tipo`.
+- **Una cuenta que no alcanza no se elige** ([ADR 163](163-ninguna-cuenta-por-debajo-de-cero.md)): dice "No alcanza · tiene $X" en ámbar y queda apagada. Si la cifra cambia y la cuenta elegida deja de alcanzar, se suelta y la pregunta vuelve a pedir el origen.
+- **"Viene sugerida por la fecha de inicio" es el orden**: "Ya la tenía" va primero cuando la fecha tiene más de 30 días (`origenSugerido`). Nada viene marcado: elegir avanza, y una cuenta marcada sola descontaría sin que la toques.
+- **El plazo también se agrega desde "Agrega si quieres"**, con un teclado de meses sin coma ni "000": el lienzo dibuja la tasa, y sin plazo no hay proyección.
+- **La proyección es la de la lista** (`proyectarInversion`, el CDT neto de la retención): el "+$474.300" de la tarjeta es el mismo número que "Pusiste a crecer" muestra después.
+- **La tasa se escribe con coma** y se guarda con punto: `validarTasaEAInversion` y `normalizarTasaEAInversion` aceptan "10,2".
+- **El aviso al guardar trae "Deshacer"** (D9): "Guardaste CDT Bancolombia" y "Bancolombia queda con $2.460.000"; sin cuenta que cambie, lo que tendrás al vencer o "No movió tus cuentas". Deshacer borra la nueva y devuelve el dinero a su cuenta; la editada vuelve a como estaba, con su saldo.
+- **Al editar, el origen es una ficha que no se toca** ("Salió de Bancolombia", sin lápiz), como pide el lienzo y el [ADR 053](053-invariante-de-patrimonio.md).
+- **"Wenia" en "¿Dónde la tienes?" marca Cripto** en las tejas, como antes elegía el tipo en el desplegable (MK.3b).
+- **El motor**: `data-teclado="decimal"` o `"entero"` (con `data-teclado-max`) monta el teclado de Finko con coma, o sin "000", en un campo de texto; `data-papel-en-tarjeta` deja un opcional lleno en la tarjeta en vez de repetirlo como fila de "Agrega si quieres".
+- **El escritorio no cambia**: "Registrar inversión" con su formulario.

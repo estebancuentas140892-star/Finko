@@ -13,7 +13,10 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { S } from '../../modules/core/state.js';
 import { renderFormInversion, renderInversion } from '../../modules/dominio/inversiones/view.js';
-import { datoInversion, htmlDetalleInversion } from '../../modules/dominio/inversiones/detalle.js';
+import {
+  datoInversion, htmlDetalleInversion,
+  TEJAS_INVERSION, nombreCuentaInversion, htmlOrigenesInversion, vivaNuevaInversion, avisoInversion,
+} from '../../modules/dominio/inversiones/detalle.js';
 import {
   TIPOS_INVERSION, TASA_EA_MAX, PLAZO_MESES_MAX,
   calcularTotalInvertido, calcularPorTipo, ordenarInversionesPorMonto,
@@ -1185,5 +1188,203 @@ describe('datoInversion() y htmlDetalleInversion() (ADR 133 D6)', () => {
     expect(div.querySelector('.detalle-inv__rotulo').textContent).toBe('Lo que pusiste');
     expect(div.textContent).toContain('Salió de Nequi');
     expect(div.textContent).toContain('no tiene una ganancia fija');
+  });
+});
+
+// ── AHO.4h (ADR 216 D15): la inversión con la tarjeta viva ─────────
+
+describe('AHO.4h - las tejas y el nombre de la cuenta', () => {
+  it('cinco clases, cada una con su línea, su ícono de Finko y su ejemplo', () => {
+    expect(TEJAS_INVERSION.map(t => t.tipo)).toEqual(['CDT', 'Fondo', 'Acciones', 'Cripto', 'Otro']);
+    for (const t of TEJAS_INVERSION) {
+      expect(t.sub).toBeTruthy();
+      expect(t.icono).toMatch(/^(i|c)-/);
+      expect(t.ej).toMatch(/^Ej\. /);
+    }
+  });
+
+  it('el nombre de la cuenta sin el tipo, que ya va debajo', () => {
+    expect(nombreCuentaInversion({ nombre: 'Bancolombia Ahorros', tipo: 'Ahorros' })).toBe('Bancolombia');
+    expect(nombreCuentaInversion({ nombre: 'Nequi', tipo: 'Nequi' })).toBe('Nequi');
+    expect(nombreCuentaInversion(null)).toBe('una cuenta');
+  });
+});
+
+describe('AHO.4h - htmlOrigenesInversion()', () => {
+  const CUENTAS = [
+    { id: 'c1', nombre: 'Bancolombia', banco: 'Bancolombia', tipo: 'Ahorros', saldo: 7_460_000, activa: true },
+    { id: 'c3', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 1_230_000, activa: true },
+  ];
+  const filas = (html) => {
+    document.body.innerHTML = `<fieldset>${html}</fieldset>`;
+    return [...document.querySelectorAll('.inv-origen-op')];
+  };
+
+  it('dice lo que le quedaría a la que alcanza; la que no, en ámbar y sin elegirse', () => {
+    const [banco, nequi, ya] = filas(htmlOrigenesInversion(CUENTAS, 5_000_000));
+    expect(banco.querySelector('.inv-origen-op__der').textContent).toBe('Te quedan $2.460.000');
+    expect(banco.querySelector('input').disabled).toBe(false);
+    expect(nequi.classList.contains('inv-origen-op--no')).toBe(true);
+    expect(nequi.querySelector('.inv-origen-op__der').textContent).toBe('No alcanza · tiene $1.230.000');
+    expect(nequi.querySelector('input').disabled).toBe(true);
+    expect(ya.classList.contains('inv-origen-op--ya')).toBe(true);
+    expect(ya.querySelector('input').value).toBe('');
+    expect(ya.textContent).toContain('No mueve tus cuentas');
+  });
+
+  it('la elegida viene marcada, salvo si ya no alcanza; "Ya la tenía" también se marca', () => {
+    expect(filas(htmlOrigenesInversion(CUENTAS, 5_000_000, 'c1'))[0].querySelector('input').checked).toBe(true);
+    expect(filas(htmlOrigenesInversion(CUENTAS, 5_000_000, 'c3')).some(f => f.querySelector('input').checked)).toBe(false);
+    expect(filas(htmlOrigenesInversion(CUENTAS, 5_000_000, '')).at(-1).querySelector('input').checked).toBe(true);
+  });
+
+  it('lo que sugiere la fecha va primero', () => {
+    expect(filas(htmlOrigenesInversion(CUENTAS, 0, null, { yaPrimero: true }))[0].classList.contains('inv-origen-op--ya')).toBe(true);
+  });
+
+  it('con el ojo cerrado no dice los saldos', () => {
+    const html = htmlOrigenesInversion(CUENTAS, 5_000_000, null, { oculto: true });
+    expect(html).toContain('Te quedan ••••');
+    expect(html).toContain('No alcanza · tiene ••••');
+    expect(html).not.toMatch(/\$\d/);
+  });
+});
+
+describe('AHO.4h - vivaNuevaInversion()', () => {
+  const HOY = '2026-12-06';
+  const BASE = { tipo: 'CDT', nombre: 'CDT Bancolombia', monto: 5_000_000, fechaInicio: HOY };
+
+  it('mientras eliges en qué y la nombras: "Tu inversión", sin barra', () => {
+    const v = vivaNuevaInversion({ monto: 0 }, 'que', HOY);
+    expect(v.k).toBe('Tu inversión');
+    expect(v.teja).toBe('');
+    expect(v.barra).toBe('');
+    expect(vivaNuevaInversion(BASE, 'escribe', HOY).teja).toContain('#i-lock');
+  });
+
+  it('con la cifra, "Invertiste"; en el origen dice que con tasa y plazo se proyecta', () => {
+    const v = vivaNuevaInversion(BASE, 'origen', HOY);
+    expect(v.k).toBe('Invertiste');
+    expect(v.cifra).toContain('$5.000.000');
+    expect(v.barra).toBe('');
+    expect(v.linea).toContain('Con la tasa y el plazo, Finko te dice cuánto pone el tiempo.');
+  });
+
+  it('la tasa con coma, sin plazo: la tarjeta dice que no se proyecta en vez de mostrar ceros', () => {
+    const v = vivaNuevaInversion({ ...BASE, tasa: '10,2' }, 'tasa', HOY);
+    expect(v.k).toBe('Te dan');
+    expect(v.cifra).toContain('10,2 % EA');
+    expect(v.cifra).toContain('data-papel-caret-de="tasa"');
+    expect(v.barra).toContain('Tú $5.000.000');
+    expect(v.barra).toContain('Sin plazo, no se proyecta');
+    expect(v.barra).toContain('tviva-barra--tiempo');
+    expect(v.consec).toBe('');
+    expect(v.linea).toContain('Con el plazo, Finko te dice');
+    expect(v.proyecta).toBe(false);
+  });
+
+  it('el plazo sin tasa, "1 mes" en singular', () => {
+    const v = vivaNuevaInversion({ ...BASE, plazo: '1' }, 'plazo', HOY);
+    expect(v.k).toBe('La dejas');
+    expect(v.cifra).toContain('1 mes<');
+    expect(v.barra).toContain('Sin tasa, no se proyecta');
+    expect(v.linea).toContain('Con la tasa, Finko te dice');
+  });
+
+  it('con tasa y plazo la barra suma lo del tiempo y la consecuencia dice lo que tendrás', () => {
+    const v = vivaNuevaInversion({ ...BASE, tasa: '10,2', plazo: '12' }, 'plazo', HOY);
+    expect(v.extra).toBe('10,2 % EA');
+    expect(v.barra).toContain('El tiempo +$474.300');
+    expect(v.consec).toContain('+$474.300');
+    expect(v.consec).toContain('Al vencer tendrás $5.474.300');
+    expect(v.consec).toContain('tviva__pill--tiempo');
+    expect(v.proyecta).toBe(true);
+  });
+
+  it('lista: "Al vencer" con la fecha, lo que tendrás en grande y los datos en fichas', () => {
+    const v = vivaNuevaInversion({ ...BASE, tasa: '10,2', plazo: '12', origen: { cuenta: { nombre: 'Bancolombia', tipo: 'Ahorros' } } }, 'lista', HOY);
+    expect(v.k).toMatch(/^Al vencer, el 6 de dic/);
+    expect(v.cifra).toContain('$5.474.300');
+    expect(v.linea).toContain('Es un cálculo con tu tasa, no una promesa.');
+    expect(v.chips).toContain('data-preguntas-ir="tasa"');
+    expect(v.chips).toContain('data-preguntas-ir="plazo"');
+    expect(v.chips).toContain('data-preguntas-ir="origen"');
+    expect(v.chips).toContain('Salió de Bancolombia');
+  });
+
+  it('lista sin proyección: "Invertiste" y la cifra que pusiste', () => {
+    const v = vivaNuevaInversion({ ...BASE, origen: { ya: true } }, 'lista', HOY);
+    expect(v.k).toBe('Invertiste');
+    expect(v.cifra).toContain('$5.000.000');
+    expect(v.linea).toBe('');
+    expect(v.chips).toContain('Ya la tenías');
+  });
+
+  it('al editar, el origen se lee pero no abre su pregunta', () => {
+    const v = vivaNuevaInversion({ ...BASE, origen: { cuenta: { nombre: 'Nequi', tipo: 'Nequi' }, fijo: true } }, 'lista', HOY);
+    expect(v.chips).toContain('tviva__chip--fijo');
+    expect(v.chips).toContain('Salió de Nequi');
+    expect(v.chips).not.toContain('data-preguntas-ir="origen"');
+  });
+});
+
+describe('AHO.4h - avisoInversion()', () => {
+  afterEach(() => { S.config.ocultarSaldo = false; });
+
+  it('con cuenta, cómo queda la cuenta', () => {
+    expect(avisoInversion({ nombre: 'CDT Bancolombia' }, { cuenta: { nombre: 'Bancolombia Ahorros', tipo: 'Ahorros', saldo: 2_460_000 } }))
+      .toEqual({ titulo: 'Guardaste CDT Bancolombia', detalle: 'Bancolombia queda con $2.460.000' });
+  });
+
+  it('sin cuenta que cambie, lo que tendrás al vencer o que no movió tus cuentas', () => {
+    expect(avisoInversion({ nombre: 'CDT', tipo: 'CDT', monto: 5_000_000, tasaEA: 10.2, plazoMeses: 12 }).detalle).toBe('Al vencer tendrás $5.474.300');
+    expect(avisoInversion({ nombre: 'Bitcoin', tipo: 'Cripto', monto: 500_000 }).detalle).toBe('No movió tus cuentas');
+    expect(avisoInversion({ nombre: 'Bitcoin', tipo: 'Cripto', monto: 500_000 }, { editada: true }).detalle).toBe('Tus cambios quedaron guardados');
+    expect(avisoInversion({ nombre: ' ' }).titulo).toBe('Guardaste tu inversión');
+  });
+
+  it('con el ojo cerrado no dice el saldo', () => {
+    S.config.ocultarSaldo = true;
+    expect(avisoInversion({ nombre: 'CDT' }, { cuenta: { nombre: 'Nequi', saldo: 100 } }).detalle).not.toContain('$100');
+  });
+});
+
+describe('AHO.4h - la tasa con coma (teclado de Finko)', () => {
+  it('se valida y se normaliza igual que con punto', () => {
+    expect(validarTasaEAInversion('10,2')).toEqual([]);
+    expect(normalizarTasaEAInversion('10,2')).toBe(10.2);
+    expect(validarTasaEAInversion('abc')).toHaveLength(1);
+  });
+});
+
+describe('AHO.4h - renderFormInversion({ papel: true })', () => {
+  beforeEach(() => {
+    S.cuentas = [{ id: 'c1', nombre: 'Bancolombia', banco: 'Bancolombia', tipo: 'Ahorros', saldo: 3_000_000, activa: true }];
+  });
+
+  it('la tarjeta viva con las tejas, el origen, y la tasa y el plazo en la tarjeta', () => {
+    document.body.innerHTML = renderFormInversion({ fechaInicio: '2026-12-06', papel: true });
+    const form = document.getElementById('form-inversion');
+    expect(form.dataset.papelViva).toBe('inversion');
+    expect(form.dataset.vivaFase).toBe('que');
+    // "tipo" como pregunta escondería la tarjeta (regla de Deudas): es "clase".
+    expect(form.querySelector('[data-pregunta-id="tipo"]')).toBeNull();
+    expect(form.querySelectorAll('.inv-teja input[name="tipo"]')).toHaveLength(5);
+    expect(form.querySelectorAll('#inv-origenes input[name="cuentaId"]')).toHaveLength(2);
+    expect(form.querySelector('#inv-tasa').dataset.teclado).toBe('decimal');
+    expect(form.querySelector('#inv-plazo').dataset.teclado).toBe('entero');
+    expect(form.querySelector('#inv-viva-chips').dataset.papelDe).toBe('origen');
+  });
+
+  it('al editar no pregunta el origen y viene lista', () => {
+    document.body.innerHTML = renderFormInversion({
+      fechaInicio: '2026-12-06', papel: true,
+      inversion: { id: 'v1', tipo: 'CDT', nombre: 'CDT', monto: 1_000_000, tasaEA: 10.2, plazoMeses: 12, fechaInicio: '2026-12-01', cuentaId: 'c1' },
+    });
+    const form = document.getElementById('form-inversion');
+    expect(form.dataset.vivaFase).toBe('lista');
+    expect(form.querySelector('#inv-origenes')).toBeNull();
+    expect(form.querySelector('#inv-viva-chips').dataset.papelDe).toBeUndefined();
+    expect(form.querySelector('#inv-tasa').value).toBe('10,2');
   });
 });

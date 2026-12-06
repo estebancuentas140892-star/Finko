@@ -104,7 +104,8 @@ function cortados() {
     + '.meta-ficha__aporte-m b, .meta-ficha__aporte-m small, .meta-ficha__plan-l, .meta-ficha__q, .meta-ficha__botones .btn, .meta-ficha__pie .btn, '
     + '.fondo-meses__b, .fondo-meses__por, .fondo-viva__quitar-b, .fondo-viva__quitar-s, '
     + '.fondo-aporta__fecha-t, .fondo-aporta__nota, .tviva__pill--cuentas, .compromiso-afinar, '
-    + '.reserva-teja .teja-op__t, .reserva-teja__s, .tviva-barra__ley > span';
+    + '.reserva-teja .teja-op__t, .reserva-teja__s, .tviva-barra__ley > span, '
+    + '.inv-teja .teja-op__t, .inv-teja__s, .inv-origen-op__n, .inv-origen-op__s, .inv-origen-op__der, #inv-viva-nombre, #inv-viva-k';
   const rango = document.createRange();
   return [...raiz.querySelectorAll(sel)].filter(e => e.getClientRects().length).filter(e => {
     const r = e.getBoundingClientRect();
@@ -297,6 +298,42 @@ test.describe('AHO.4 (ADR 216 D14): a 320 px con la letra al 130 % nada se corta
     const comp = page.locator('#form-compromiso');
     await expect(comp).toHaveAttribute('data-pregunta-actual', 'monto');
     await expect(comp.locator('#compromiso-viva-cifra .tviva__big')).toHaveText('$150.000.000');
+    expect(await page.evaluate(cortados)).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  });
+
+  test('registrar una inversión: las tejas, el origen, la tasa, el plazo y la tarjeta completa con diez dígitos (AHO.4h)', async ({ page }) => {
+    const cuentas = [{ ...CUENTAS[0], saldo: 9_999_000_000 }, CUENTAS[1]];
+    await sembrar(page, estadoBase({ cuentas, ingresos: INGRESOS, inversiones: [] }));
+    await page.addInitScript(() => {
+      document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '20.8px'; });
+    });
+    await page.goto('/#inversion');
+    await page.waitForSelector('#sec-inversion.active', { timeout: 10_000 });
+    await page.locator('.nav-item--registrar').click();
+    const form = page.locator('#form-inversion');
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'clase');
+    expect(await page.evaluate(cortados)).toEqual([]);
+    await form.locator('.inv-teja', { hasText: 'CDT' }).click();
+    await form.locator('#inv-nombre').fill('CDT Bancolombia a 360 días con renovación automática');
+    await form.locator('[data-preguntas-seguir]').click();
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'monto');
+    for (const t of ['2', '4', '0', '0', '000', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
+    expect(await page.evaluate(cortados)).toEqual([]);
+    await form.locator('[data-preguntas-seguir]').click();
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'origen');
+    expect(await page.evaluate(cortados)).toEqual([]);
+    await form.locator('.inv-origen-op', { hasText: 'Bancolombia' }).click();
+    await form.locator('.papel__mas', { hasText: 'Tasa' }).click();
+    for (const t of ['1', '0', ',', '2', '5']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
+    expect(await page.evaluate(cortados)).toEqual([]);
+    await form.locator('[data-preguntas-seguir]').click();
+    await form.locator('.papel__mas', { hasText: 'Plazo' }).click();
+    for (const t of ['1', '2', '0']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
+    expect(await page.evaluate(cortados)).toEqual([]);
+    await form.locator('[data-preguntas-seguir]').click();
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+    await expect(form.locator('#inv-viva-chips .tviva__chip')).toHaveCount(3);
     expect(await page.evaluate(cortados)).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   });
@@ -525,6 +562,46 @@ for (const tema of ['dark', 'light']) {
       await comp.locator('.compromiso-afinar').click();
       await expect(comp).toHaveAttribute('data-pregunta-actual', 'ingreso');
       await revisar('afinar con tu ingreso');
+      expect(malos).toEqual([]);
+    });
+
+    test('registrar una inversión (AHO.4h)', async ({ page }) => {
+      await sembrar(page, estadoBase({ cuentas: CUENTAS, ingresos: INGRESOS, inversiones: [] }));
+      await page.addInitScript((t) => { localStorage.setItem('fk_theme', t); }, tema);
+      await page.goto('/#inversion');
+      await page.waitForSelector('#sec-inversion.active', { timeout: 10_000 });
+      await page.locator('.nav-item--registrar').click();
+      const form = page.locator('#form-inversion');
+      const malos = [];
+      const revisar = async (pantalla) => {
+        await page.waitForTimeout(250);
+        for (const v of await violaciones(page)) malos.push(`${pantalla} axe ${v}`);
+        for (const z of await page.evaluate(zonasChicas)) malos.push(`${pantalla} toque ${z}`);
+      };
+      await expect(form).toHaveAttribute('data-pregunta-actual', 'clase');
+      await revisar('las tejas');
+      await form.locator('.inv-teja', { hasText: 'CDT' }).click();
+      await form.locator('#inv-nombre').fill('CDT Bancolombia');
+      await revisar('el nombre');
+      await form.locator('[data-preguntas-seguir]').click();
+      for (const t of ['1', '000', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
+      await revisar('la cifra');
+      await form.locator('[data-preguntas-seguir]').click();
+      await expect(form).toHaveAttribute('data-pregunta-actual', 'origen');
+      await revisar('de dónde salió, una no alcanza');
+      await form.locator('.inv-origen-op', { hasText: 'Bancolombia' }).click();
+      await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+      await revisar('sin tasa ni plazo');
+      await form.locator('.papel__mas', { hasText: 'Tasa' }).click();
+      for (const t of ['1', '0', ',', '2']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
+      await revisar('la tasa con coma');
+      await form.locator('[data-preguntas-seguir]').click();
+      await form.locator('.papel__mas', { hasText: 'Plazo' }).click();
+      for (const t of ['1', '2']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
+      await revisar('el plazo');
+      await form.locator('[data-preguntas-seguir]').click();
+      await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+      await revisar('la tarjeta completa');
       expect(malos).toEqual([]);
     });
   });

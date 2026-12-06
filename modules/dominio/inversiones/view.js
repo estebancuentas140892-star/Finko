@@ -6,7 +6,7 @@
 import { miles } from '../../infra/miles.js';
 import { S } from '../../core/state.js';
 import { f, fechaLegible, formateadorFecha, hoy, esc as _esc } from '../../infra/utils.js';
-import { emptyArt } from '../../infra/icons.js';
+import { emptyArt, icon, iconoCategoria } from '../../infra/icons.js';
 import { SALDO_MASCARA_CUENTA } from '../../infra/render.js';
 import { ipcObservadoVigente } from '../../core/constants.js';
 import { calcularRegla72 } from '../../infra/financiero.js';
@@ -24,7 +24,7 @@ import {
   TIPOS_INVERSION,
   entidadesInversion,
 } from './logic.js';
-import { htmlInversionTelefono } from './detalle.js';
+import { htmlInversionTelefono, TEJAS_INVERSION, htmlOrigenesInversion, fmtTasa } from './detalle.js';
 import { montosOcultos } from '../../infra/privacidad.js';
 import { htmlVacioCorto } from '../../ui/orientacion.js';
 
@@ -474,11 +474,15 @@ function _renderItem(inv) {
  * inversión tiene cuenta de origen, cambiar el monto sí ajusta su saldo
  * (`_guardarInversion` en index.js).
  *
- * @param {{ fechaInicio: string, inversion?: import('../../core/state.js').Inversion|null }} opts
+ * AHO.4h (ADR 216 D15): en el teléfono (`papel`), la tarjeta viva
+ * (`_formInversionPapel`).
+ *
+ * @param {{ fechaInicio: string, inversion?: import('../../core/state.js').Inversion|null, papel?: boolean }} opts
  *   `fechaInicio` en YYYY-MM-DD (default: hoy al crear, la propia al editar).
  * @returns {string}
  */
-export function renderFormInversion({ fechaInicio, inversion = null }) {
+export function renderFormInversion({ fechaInicio, inversion = null, papel = false }) {
+  if (papel) return _formInversionPapel(fechaInicio, inversion);
   const opciones = TIPOS_INVERSION
     .map(t => `<option value="${_esc(t)}"${inversion?.tipo === t ? ' selected' : ''}>${_esc(t)}</option>`)
     .join('');
@@ -548,6 +552,125 @@ export function renderFormInversion({ fechaInicio, inversion = null }) {
         <button type="submit" class="btn btn-primary">${botonTexto}</button>
       </div>
     </form>`;
+}
+
+/**
+ * Registrar una inversión con la tarjeta viva (AHO.4h, ADR 216 D15). Arriba
+ * la tarjeta turquesa: lo que pusiste y lo que pone el tiempo en la misma
+ * barra (la pinta `inversiones/index.js`). Abajo, una pregunta a la vez:
+ * "¿En qué inviertes?" con las cinco clases en tejas (se va el
+ * desplegable); el nombre, que se escribe en la tarjeta; "¿Cuánto
+ * invertiste?" con el teclado de Finko; "¿De dónde salió el dinero?" con
+ * tus cuentas y lo que les quedaría, y "Ya la tenía". Completa, la tarjeta
+ * es el resumen y en "Agrega si quieres" esperan la tasa (teclado con coma),
+ * el plazo, la fecha de inicio (ya en hoy) y dónde la tienes. Al editar, el
+ * origen no se vuelve a preguntar. Los campos son los de siempre: el
+ * `FormData` no cambia.
+ *
+ * @param {string} fechaInicio
+ * @param {import('../../core/state.js').Inversion|null} inversion
+ * @returns {string}
+ */
+function _formInversionPapel(fechaInicio, inversion) {
+  const activas = inversion ? [] : (S.cuentas ?? []).filter(c => c.activa !== false);
+  const tasa = inversion && Number(inversion.tasaEA) > 0 ? fmtTasa(inversion.tasaEA) : '';
+  const plazo = inversion && Number(inversion.plazoMeses) > 0 ? String(inversion.plazoMeses) : '';
+  const tejas = TEJAS_INVERSION.map(t => `
+          <label class="teja-op inv-teja">
+            <input type="radio" name="tipo" value="${_esc(t.tipo)}" data-ej="${_esc(t.ej)}" required${inversion?.tipo === t.tipo ? ' checked' : ''} />
+            <span class="teja-op__teja" aria-hidden="true">${iconoCategoria(t.icono)}</span>
+            <span class="inv-teja__txt"><span class="teja-op__t">${_esc(t.tipo)}</span><span class="inv-teja__s">${_esc(t.sub)}</span></span>
+          </label>`).join('');
+  const origen = activas.length === 0 ? '' : `
+      <div class="inv-origen" data-pregunta="¿De dónde salió el dinero?" data-pregunta-id="origen" data-resumen=""
+           data-ayuda="Si salió de una cuenta, Finko se la descuenta." data-falta="Elige de dónde salió el dinero.">
+        <input type="hidden" name="origen" id="inv-origen" value="cuenta" />
+        <fieldset class="inv-origenes" id="inv-origenes">
+          <legend class="sr-only">De dónde salió el dinero</legend>${htmlOrigenesInversion(activas, 0, null, { oculto: montosOcultos('inversion'), yaPrimero: origenSugerido(fechaInicio, hoy()) === 'preexistente' })}
+        </fieldset>
+      </div>`;
+  return `
+    <form id="form-inversion" novalidate data-preguntas="${inversion ? 'Tu inversión' : 'Nueva inversión'}"
+          data-resumen-titulo="Así queda tu inversión" data-preguntas-inicio="${inversion ? 'resumen' : ''}"
+          data-papel data-papel-viva="inversion" data-papel-vacio="Nueva inversión" data-viva-fase="${inversion ? 'lista' : 'que'}"
+          data-resumen-opcionales="Tasa|Plazo|Fecha de inicio|Dónde la tienes">
+      ${_htmlVivaInversion(Boolean(origen))}
+      <div class="inv-que" data-pregunta="¿En qué inviertes?" data-pregunta-id="clase" data-resumen="Es"
+           data-falta="Elige en qué inviertes.">
+        <div class="tejas inv-tejas" role="radiogroup" aria-label="En qué inviertes" data-tejas-ancha=".teja-op">${tejas}
+        </div>
+      </div>
+      <div class="form-group" data-pregunta="¿Cómo la llamas?" data-pregunta-id="nombre" data-papel-escribe
+           data-ayuda="Como la reconoces: el banco o la plataforma y lo que es." data-falta="Ponle un nombre para reconocerla.">
+        <label for="inv-nombre" class="label deuda-escribe__k">¿Cómo la llamas?</label>
+        <textarea id="inv-nombre" name="nombre" class="input deuda-escribe__in" rows="1" data-enter-sigue
+               placeholder="${_esc(TEJAS_INVERSION.find(t => t.tipo === inversion?.tipo)?.ej ?? TEJAS_INVERSION[0].ej)}" required aria-required="true" autocomplete="off"
+               autocapitalize="sentences" enterkeyhint="next" maxlength="60">${_esc(inversion?.nombre ?? '')}</textarea>
+      </div>
+      <div class="form-group inv-monto" data-pregunta="¿Cuánto invertiste?" data-pregunta-id="monto" data-resumen="Invertiste"
+           data-falta="Escribe cuánto invertiste. Por ejemplo: 1.000.000">
+        <label for="inv-monto" class="label">Monto invertido</label>
+        <input id="inv-monto" name="monto" class="input" type="text" inputmode="numeric" data-miles autocomplete="off" placeholder="0"
+               required aria-required="true" value="${miles(inversion ? Number(inversion.monto) || '' : '')}" />
+      </div>${origen}
+      <div class="form-group inv-tasa" data-opcional="Tasa" data-pregunta-id="tasa" data-titulo-opcional="¿Qué tasa te dan?"
+           data-ayuda="La efectiva anual (EA) que dice tu CDT." data-papel-mas-sub="Lo que te dan al año" data-papel-en-tarjeta data-resumen-sufijo=" % EA">
+        <label for="inv-tasa" class="label">Tasa efectiva anual</label>
+        <input id="inv-tasa" name="tasaEA" class="input" type="text" inputmode="decimal" data-teclado="decimal" data-teclado-max="3"
+               autocomplete="off" placeholder="0" value="${_esc(tasa)}" />
+      </div>
+      <div class="form-group inv-plazo" data-opcional="Plazo" data-pregunta-id="plazo" data-titulo-opcional="¿A cuántos meses?"
+           data-ayuda="Hasta cuándo queda quieta. Sin plazo no se proyecta." data-papel-mas-sub="Cuándo vence" data-papel-en-tarjeta data-resumen-sufijo=" meses">
+        <label for="inv-plazo" class="label">Plazo en meses</label>
+        <input id="inv-plazo" name="plazoMeses" class="input" type="text" inputmode="numeric" data-teclado="entero" data-teclado-max="3"
+               autocomplete="off" placeholder="0" value="${_esc(plazo)}" />
+      </div>
+      <div class="form-group" data-opcional="Fecha de inicio" data-pregunta-id="fecha" data-titulo-opcional="¿Cuándo empezó?">
+        <label for="inv-fecha" class="label">Fecha de inicio</label>
+        <input id="inv-fecha" name="fechaInicio" class="input" type="date"
+               value="${_esc(fechaInicio)}" required aria-required="true" />
+      </div>
+      ${_campoEntidad(inversion?.entidad ?? '').replace('data-opcional="Dónde la tienes"', 'data-opcional="Dónde la tienes" data-pregunta-id="donde" data-titulo-opcional="¿Dónde la tienes?" data-papel-mas-sub="El banco o la plataforma"')}
+      <p class="tviva-pista">Toca un dato de tu inversión para cambiarlo.</p>
+      <div class="tviva-agrega" data-papel-extra></div>
+      <div class="modal__footer modal__footer--principal">
+        <button type="button" class="btn btn-ghost" data-action="modal-close">Cancelar</button>
+        <button type="submit" class="btn btn-primary">${icon('check-circle')}${inversion ? 'Guardar cambios' : 'Guardar inversión'}</button>
+      </div>
+    </form>`;
+}
+
+/**
+ * AHO.4h (ADR 216 D15): la tarjeta viva de la inversión (oculta: en el
+ * teléfono la arma `ui/preguntas.js`). La teja de la clase (se toca para
+ * elegir otra), lo que dice arriba, el nombre (se escribe aquí), la cifra,
+ * la barra, la consecuencia, la línea y las fichas los pinta
+ * `inversiones/index.js` con `vivaNuevaInversion` (`detalle.js`). Las fichas
+ * dicen de dónde salió el dinero: sin esa pregunta (sin cuentas, o al
+ * editar) no la esperan.
+ * @param {boolean} conOrigen
+ * @returns {string}
+ */
+function _htmlVivaInversion(conOrigen) {
+  return `
+      <div class="tviva tviva--inversion" data-papel-hoja hidden>
+        <div class="papel__hoja tviva__tarjeta" id="inv-viva">
+          <div class="tviva__cab">
+            <button type="button" class="tviva__teja" id="inv-viva-teja" data-preguntas-ir="clase" data-papel-de="clase" data-papel-tira-teja aria-label="Elegir en qué inviertes"></button>
+            <div class="tviva__cab-txt">
+              <p class="tviva__eyebrow" id="inv-viva-k" data-papel-tira-k>Tu inversión</p>
+              <p class="tviva__titulo inv-viva__lema" id="inv-viva-lema">Dinero que pones a crecer</p>
+              <button type="button" class="papel__l tviva__titulo meta-viva__nombre" id="inv-viva-nombre" data-preguntas-ir="nombre" data-papel-de="nombre" data-papel-cede="nombre" data-papel-falta="en qué" data-papel-tira-t></button>
+              <div class="tviva__ranura" data-papel-ranura="nombre"></div>
+              <button type="button" class="papel__l tviva__cifra" id="inv-viva-cifra" data-preguntas-ir="monto" data-papel-de="monto" data-papel-falta="cuánto" data-papel-cifra></button>
+            </div>
+          </div>
+          <div class="inv-viva__barra" id="inv-viva-barra"></div>
+          <div class="tviva__consecs" id="inv-viva-consec"></div>
+          <div class="inv-viva__linea" id="inv-viva-linea"></div>
+          <div class="tviva__chips" id="inv-viva-chips"${conOrigen ? ' data-papel-de="origen" data-papel-falta="de dónde salió"' : ''}></div>
+        </div>
+      </div>`;
 }
 
 /**

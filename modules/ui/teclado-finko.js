@@ -141,22 +141,27 @@ const _TECLAS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '000', '0', 'borra
 /**
  * El teclado de 12 botones. `data-sin-arrastre`: tocarlo no arrastra la hoja.
  *
- * @param {{ etiqueta?: string, sistema?: boolean, icono?: boolean }} [opciones]
+ * @param {{ etiqueta?: string, sistema?: boolean, icono?: boolean, modo?: ''|'decimal'|'entero' }} [opciones]
  *   `sistema`: ofrece "Usar el teclado del teléfono" (por defecto, sí).
  *   `icono` (DEU.2, ADR 208): esa salida es el ícono del teclado, junto a la
  *   pregunta, y su nombre lo dice.
+ *   `modo` (AHO.4h, ADR 216 D15): lo que no es dinero. `'decimal'` (una
+ *   tasa) cambia "000" por la coma; `'entero'` (meses) lo deja vacío.
  * @returns {string}
  */
-export function htmlTecladoFinko({ etiqueta = 'Teclado para escribir el monto', sistema = true, icono = false } = {}) {
+export function htmlTecladoFinko({ etiqueta = '', sistema = true, icono = false, modo = '' } = {}) {
+  const nombre = etiqueta || (modo ? 'Teclado para escribir el número' : 'Teclado para escribir el monto');
   const tecla = (t) => {
     if (t === 'borrar') {
       return `<button type="button" class="kp__k kp__k--suave" data-tecla="borrar" aria-label="Borrar"><svg class="icon" aria-hidden="true"><use href="#i-borrar"/></svg></button>`;
     }
+    if (t === '000' && modo === 'decimal') return '<button type="button" class="kp__k kp__k--suave" data-tecla="," aria-label="Coma">,</button>';
+    if (t === '000' && modo === 'entero') return '<span class="kp__k kp__k--nada" aria-hidden="true"></span>';
     if (t === '000') return '<button type="button" class="kp__k kp__k--suave" data-tecla="000" aria-label="000, tres ceros">000</button>';
     return `<button type="button" class="kp__k" data-tecla="${t}">${t}</button>`;
   };
   return `
-    <div class="kp" role="group" aria-label="${etiqueta}" data-sin-arrastre>
+    <div class="kp" role="group" aria-label="${nombre}" data-sin-arrastre>
       ${_TECLAS.map(tecla).join('')}
     </div>${!sistema ? '' : icono ? `
     <button type="button" class="kp__sistema kp__sistema--icono" data-kp-sistema aria-label="Usar el teclado del teléfono"><svg class="icon" aria-hidden="true"><use href="#i-teclado"/></svg></button>` : `
@@ -173,18 +178,20 @@ export function htmlTecladoFinko({ etiqueta = 'Teclado para escribir el monto', 
  * @param {HTMLElement} raiz Contiene `.kp` y `[data-kp-sistema]`.
  * @param {HTMLInputElement} campo El `<input data-miles>` del monto.
  * @param {HTMLElement | null} [lectura] Donde va el monto en palabras.
- * @param {{ vacio?: string, sistema?: boolean }} [opciones] `vacio`: lo que
+ * @param {{ vacio?: string, sistema?: boolean, modo?: ''|'decimal'|'entero', max?: number }} [opciones] `vacio`: lo que
  *   dice la lectura mientras no hay monto ("Márcalo con el teclado de abajo").
  *   `sistema: false`: el teclado de Finko siempre, sin mirar la preferencia
  *   guardada (va con `htmlTecladoFinko({ sistema: false })`).
+ *   `modo` (AHO.4h, ADR 216 D15): el campo no es dinero y lo escrito queda
+ *   tal cual ("10,2", "12"), con hasta `max` cifras enteras (3).
  */
-export function montarTecladoFinko(raiz, campo, lectura = null, { vacio = '', sistema = true } = {}) {
+export function montarTecladoFinko(raiz, campo, lectura = null, { vacio = '', sistema = true, modo = '', max = 3 } = {}) {
   if (!raiz || !campo) return;
   const usarSistema = () => !_esMovil() || (sistema && S.config?.tecladoTelefono === true);
   const boton = raiz.querySelector('[data-kp-sistema]');
   const aplicarModo = () => {
     const sistema = usarSistema();
-    campo.inputMode = sistema ? 'numeric' : 'none';
+    campo.inputMode = sistema ? (modo === 'decimal' ? 'decimal' : 'numeric') : 'none';
     raiz.classList.toggle('kp-oculto', sistema);
     const dice = sistema ? 'Usar el teclado de Finko' : 'Usar el teclado del teléfono';
     if (boton?.classList.contains('kp__sistema--icono')) boton.setAttribute('aria-label', dice);
@@ -200,9 +207,13 @@ export function montarTecladoFinko(raiz, campo, lectura = null, { vacio = '', si
   raiz.addEventListener('click', (e) => {
     const boton = e.target.closest('[data-tecla]');
     if (boton) {
-      const digitos = String(desdeMiles(campo.value) ?? '');
-      const nuevo = aplicarTecla(digitos, boton.dataset.tecla);
-      campo.value = nuevo ? miles(Number(nuevo)) : '';
+      if (modo) {
+        campo.value = aplicarTecla(campo.value.replace(/[^\d,]/g, ''), boton.dataset.tecla, { decimales: modo === 'decimal' ? 2 : 0, max });
+      } else {
+        const digitos = String(desdeMiles(campo.value) ?? '');
+        const nuevo = aplicarTecla(digitos, boton.dataset.tecla);
+        campo.value = nuevo ? miles(Number(nuevo)) : '';
+      }
       campo.dispatchEvent(new Event('input', { bubbles: true }));
       if (e.isTrusted) marcarCambios(campo);
       return;

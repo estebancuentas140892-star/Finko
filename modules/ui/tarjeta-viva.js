@@ -136,18 +136,19 @@ export function htmlBloquesViva({ meses, antes, despues, etiqueta }) {
 /**
  * La barra de una reserva o de una inversión (D10 a D12): lleno lo que ya
  * tienes, rayado lo que suma; la rayita de hoy marca dónde deberías ir. Al
- * usar la reserva, la barra va vacía y punteada (`salida`).
+ * usar la reserva, la barra va vacía y punteada (`salida`). En la inversión
+ * (AHO.4h, `tiempo`), lo que pone el tiempo va rayado en blanco.
  *
- * @param {{ antes: number, suma?: number, hoy?: number|null, izq?: string, der?: string, salida?: boolean, etiqueta: string }} d
+ * @param {{ antes: number, suma?: number, hoy?: number|null, izq?: string, der?: string, salida?: boolean, tiempo?: boolean, etiqueta: string }} d
  *   Porcentajes de 0 a 100; `hoy`: dónde va la rayita (o null).
  * @returns {string}
  */
-export function htmlBarraViva({ antes, suma = 0, hoy = null, izq = '', der = '', salida = false, etiqueta }) {
+export function htmlBarraViva({ antes, suma = 0, hoy = null, izq = '', der = '', salida = false, tiempo = false, etiqueta }) {
   const a = _clamp(antes);
   const s = Math.max(0, _clamp(a + suma) - a);
   const rayita = hoy === null || hoy === undefined ? ''
     : `<span class="tviva-barra__hoy" style="left:${_n(_clamp(hoy))}%" aria-hidden="true"><span>hoy</span></span>`;
-  return `<div class="tviva-barra${salida ? ' tviva-barra--salida' : ''}${rayita ? ' tviva-barra--con-hoy' : ''}">`
+  return `<div class="tviva-barra${salida ? ' tviva-barra--salida' : ''}${tiempo ? ' tviva-barra--tiempo' : ''}${rayita ? ' tviva-barra--con-hoy' : ''}">`
     + rayita
     + `<span class="tviva-barra__pista" role="img" aria-label="${_esc(etiqueta)}"><span class="tviva-barra__a" style="width:${_n(a)}%"></span><span class="tviva-barra__s" style="left:${_n(a)}%;width:${_n(s)}%"></span></span>`
     + (izq || der ? `<span class="tviva-barra__ley"><span>${_esc(izq)}</span><span>${_esc(der)}</span></span>` : '')

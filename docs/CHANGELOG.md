@@ -12,6 +12,17 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(inversiones): AHO.4h, registrar una inversión con la tarjeta viva · 2026-12-06
+
+[ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md) D15. Fichas: [`contexto/inversion.md`](contexto/inversion.md). SW v918. Bajo 1024px, registrar y editar una inversión dejan las preguntas sin vista previa: lo que pusiste y lo que pone el tiempo, en la misma barra. Con AHO.4h, AHO.4 queda aplicada entera.
+
+- **Las cinco clases en tejas** (CDT, Fondo, Acciones, Cripto, Otro) con su ícono de Finko y una línea que las distingue; elegir avanza al nombre, que se escribe en la tarjeta, y a la cifra, con el teclado de Finko.
+- **"¿De dónde salió el dinero?"**: cada cuenta con lo que le quedaría ("Te quedan $2.460.000"); la que no alcanza, en ámbar y sin elegirse ("No alcanza · tiene $1.230.000"); "Ya la tenía", punteada, no mueve tus cuentas y va primero si la fecha de inicio es de hace más de 30 días.
+- **La tasa y el plazo desde "Agrega si quieres"**: la tasa con un teclado de coma decimal ("10,2 % EA"), el plazo con uno de meses; la barra suma lo del tiempo rayado y la línea dice "+$474.300 · Al vencer tendrás $5.474.300". Sin tasa o sin plazo, la tarjeta dice "Sin tasa, no se proyecta".
+- **Lista**: "Al vencer, el 6 de dic de 2027" con lo que tendrás en grande, "Es un cálculo con tu tasa, no una promesa." y la tasa, el plazo y el origen en fichas. Al editar, el origen se lee y no se toca.
+- **El aviso** dice "Guardaste CDT Bancolombia" y cómo queda la cuenta, con "Deshacer". El ojo tapa los saldos de las cuentas, no la cifra que escribes.
+- **Pruebas**: `ahorro-inversion-nueva.test.js` (nueva); a 320 px con la letra al 130 % y en axe con zonas de 44 px en los dos temas; unitarias de la tarjeta, el origen, el aviso, la tasa con coma y los teclados de número. El escritorio sigue con su formulario.
+
 ### feat(apartados): AHO.4g, aportar a una reserva y "Ya la usé" con la tarjeta viva · 2026-12-06
 
 [ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md) D11. Fichas: [`contexto/apartados.md`](contexto/apartados.md). SW v917. Bajo 1024px, aportar a una reserva deja la hoja de ADR 133 D4 y "Ya la usé" deja la confirmación: entrar y salir se ven distintos.

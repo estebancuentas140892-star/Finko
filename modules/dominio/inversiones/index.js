@@ -23,10 +23,13 @@ import { announce }                  from '../../infra/a11y.js';
 import { mostrarErroresForm }        from '../../infra/form-errors.js';
 import { confirmar }                 from '../../ui/confirm.js';
 import { mensajeSinSaldo }           from '../../infra/cuenta-helper.js';
-import { f, hoy }                    from '../../infra/utils.js';
+import { f, hoy, esc as _esc }       from '../../infra/utils.js';
+import { desdeMiles }                from '../../infra/miles.js';
+import { mostrarToast }              from '../../ui/toast.js';
+import { montosOcultos }             from '../../infra/privacidad.js';
 import { validarInversion, normalizarInversion, origenSugerido, tipoSugeridoPorEntidad } from './logic.js';
-import { renderInversion, renderFormInversion }  from './view.js';
-import { htmlDetalleInversion }        from './detalle.js';
+import { renderInversion, renderFormInversion, inversionEnTelefono } from './view.js';
+import { htmlDetalleInversion, vivaNuevaInversion, htmlOrigenesInversion, avisoInversion } from './detalle.js';
 import { renderBannerProposito } from '../../ui/proposito.js';
 
 // ── HELPERS DE MODAL ─────────────────────────────────────────────
@@ -99,18 +102,133 @@ function _wireOrigen(form) {
 
 /**
  * MK.3b (ADR 172 D5): elegir Wenia sugiere el tipo Cripto, que se puede
- * cambiar después.
+ * cambiar después. En el teléfono (AHO.4h) el tipo es una teja.
  * @param {HTMLFormElement} form
  */
 function _wireEntidad(form) {
   form.addEventListener('change', (e) => {
     if (e.target.name !== 'entidad') return;
     const sugerido = tipoSugeridoPorEntidad(e.target.value);
+    if (!sugerido) return;
+    const teja = form.querySelector(`input[name="tipo"][type="radio"][value="${CSS.escape(sugerido)}"]`);
+    if (teja) {
+      if (teja.checked) return;
+      teja.checked = true;
+      teja.dispatchEvent(new Event('input', { bubbles: true }));
+      return;
+    }
     const tipo = form.querySelector('[name="tipo"]');
-    if (!sugerido || !tipo || tipo.value === sugerido) return;
+    if (!tipo || tipo.value === sugerido) return;
     tipo.value = sugerido;
     tipo.dispatchEvent(new Event('change', { bubbles: true }));
   });
+}
+
+/** AHO.4h: qué dice la tarjeta en cada pregunta; lo demás es la tarjeta completa. */
+const _FASE_INV = { clase: 'que', nombre: 'escribe', monto: 'cifra', origen: 'origen', tasa: 'tasa', plazo: 'plazo' };
+
+/**
+ * AHO.4h (ADR 216 D15): cablea la inversión con la tarjeta viva. Cada
+ * pregunta dice qué muestra la tarjeta (`data-viva-fase`) antes de que el
+ * motor la pinte (así la tira dice lo mismo); la tasa ajusta su ayuda a la
+ * clase y el nombre, su ejemplo. Elegir una cuenta o "Ya la tenía" dice el
+ * origen.
+ * @param {HTMLFormElement} form
+ * @param {import('../../core/state.js').Inversion|null} inversion
+ */
+function _wireInversionPapel(form, inversion) {
+  const pintar = () => _pintarVivaInversion(form, inversion);
+  form.addEventListener('preguntas:ir', (e) => {
+    form.dataset.vivaFase = _FASE_INV[e.detail?.id] ?? 'lista';
+    pintar();
+  });
+  const origen = form.querySelector('#inv-origen');
+  form.querySelector('#inv-origenes')?.addEventListener('change', (e) => {
+    const r = e.target.closest('input[name="cuentaId"]');
+    if (r && origen) origen.value = r.value ? 'cuenta' : 'preexistente';
+  });
+  form.querySelector('.inv-tejas')?.addEventListener('change', (e) => {
+    const r = e.target.closest('input[name="tipo"]');
+    if (!r) return;
+    const nombre = form.querySelector('#inv-nombre');
+    if (nombre && r.dataset.ej) nombre.placeholder = r.dataset.ej;
+    const tasa = form.querySelector('.inv-tasa');
+    if (tasa) tasa.dataset.ayuda = r.value === 'CDT' ? 'La efectiva anual (EA) que dice tu CDT.' : 'La efectiva anual (EA) que te dan o esperas.';
+  });
+  form.addEventListener('input', pintar);
+  form.addEventListener('change', pintar);
+  _wireEntidad(form);
+  pintar();
+}
+
+/**
+ * AHO.4h (ADR 216 D15): pinta la tarjeta viva con lo respondido y, si
+ * cambió la cifra o la fecha, las cuentas de "¿De dónde salió el dinero?"
+ * con lo que les quedaría. La elegida que ya no alcanza se desmarca: la
+ * pregunta vuelve a faltar. Sin tarjeta (escritorio) no hace nada.
+ * @param {HTMLFormElement} form
+ * @param {import('../../core/state.js').Inversion|null} inversion
+ */
+function _pintarVivaInversion(form, inversion) {
+  if (!form.querySelector('[data-papel-hoja]')) return;
+  const valor = (sel) => form.querySelector(sel)?.value ?? '';
+  const fase = form.dataset.vivaFase || 'lista';
+  const nombre = valor('#inv-nombre').trim();
+  const monto = desdeMiles(valor('#inv-monto')) ?? 0;
+  const fechaInicio = valor('#inv-fecha') || hoy();
+
+  const caja = form.querySelector('#inv-origenes');
+  if (caja) {
+    const oculto = montosOcultos('inversion');
+    const yaPrimero = origenSugerido(fechaInicio, hoy()) === 'preexistente';
+    const clave = `${monto}|${yaPrimero}|${oculto}`;
+    if (caja.dataset.clave !== clave) {
+      caja.dataset.clave = clave;
+      const antes = caja.querySelector('input[name="cuentaId"]:checked')?.value ?? null;
+      const activas = (S.cuentas ?? []).filter(c => c.activa !== false);
+      caja.innerHTML = `<legend class="sr-only">De dónde salió el dinero</legend>${htmlOrigenesInversion(activas, monto, antes, { oculto, yaPrimero })}`;
+    }
+  }
+  const marcado = form.querySelector('input[name="cuentaId"]:checked');
+  let origen = null;
+  if (inversion) {
+    const cuenta = inversion.cuentaId ? (S.cuentas ?? []).find(c => c.id === inversion.cuentaId) ?? null : null;
+    origen = inversion.cuentaId ? { cuenta, fijo: true } : { ya: true, fijo: true };
+  } else if (marcado) {
+    origen = marcado.value ? { cuenta: (S.cuentas ?? []).find(c => c.id === marcado.value) ?? null } : { ya: true };
+  }
+
+  const viva = vivaNuevaInversion({
+    tipo: form.querySelector('input[name="tipo"]:checked')?.value ?? '',
+    nombre,
+    monto,
+    tasa: valor('#inv-tasa'),
+    plazo: valor('#inv-plazo'),
+    fechaInicio,
+    origen,
+  }, fase);
+  const poner = (sel, html) => {
+    const el = form.querySelector(sel);
+    if (el && el.innerHTML !== html) el.innerHTML = html;
+  };
+  poner('#inv-viva-teja', viva.teja);
+  poner('#inv-viva-k', _esc(viva.k));
+  poner('#inv-viva-nombre', `${_esc(nombre)}${viva.extra ? `<span class="inv-viva__extra"> · ${_esc(viva.extra)}</span>` : ''}`);
+  poner('#inv-viva-cifra', viva.cifra);
+  poner('#inv-viva-barra', viva.barra);
+  poner('#inv-viva-consec', viva.consec);
+  poner('#inv-viva-linea', viva.linea);
+  poner('#inv-viva-chips', viva.chips);
+  const lema = form.querySelector('#inv-viva-lema');
+  if (lema) lema.hidden = Boolean(nombre);
+  const tipo = form.querySelector('input[name="tipo"]:checked')?.value ?? '';
+  form.querySelector('#inv-viva-teja')?.setAttribute('aria-label', tipo ? `${tipo}. Elegir otra clase` : 'Elegir en qué inviertes');
+  form.querySelector('#inv-viva-nombre')?.setAttribute('aria-label', `${nombre}. Cambiar el nombre`);
+  const cifra = form.querySelector('#inv-viva-cifra');
+  if (cifra) {
+    cifra.dataset.preguntasIr = fase === 'tasa' || fase === 'plazo' ? fase : 'monto';
+    cifra.setAttribute('aria-label', monto > 0 ? `Invertiste ${f(monto)}. Cambiar` : 'Cuánto invertiste');
+  }
 }
 
 // ── HANDLERS DE ACCIÓN ───────────────────────────────────────────
@@ -119,14 +237,16 @@ function _nuevaInversion() {
   const overlay = _getOverlay();
   if (!overlay) return;
 
+  // AHO.4h (ADR 216 D15): en el teléfono, la tarjeta viva.
+  const papel = inversionEnTelefono();
   const titulo = overlay.querySelector('.modal__title');
-  if (titulo) titulo.textContent = 'Registrar inversión';
+  if (titulo) titulo.textContent = papel ? 'Nueva inversión' : 'Registrar inversión';
 
   // INV.1: el form ahora depende de `S.cuentas` (pregunta el origen del dinero),
   // así que re-inyectarlo en cada apertura es obligatorio y no una comodidad:
   // crear una cuenta después dejaría la pregunta invisible hasta recargar la app.
   // Mismo motivo que en `_nuevoPersonal()` y `_nuevoApartado()`.
-  _setBody(renderFormInversion({ fechaInicio: hoy() }));
+  _setBody(renderFormInversion({ fechaInicio: hoy(), papel }));
 
   const form = document.getElementById('form-inversion');
   if (form) {
@@ -134,8 +254,12 @@ function _nuevaInversion() {
       e.preventDefault();
       _guardarInversion(form);
     });
-    _wireOrigen(form);
-    _wireEntidad(form);
+    if (papel) {
+      _wireInversionPapel(form, null);
+    } else {
+      _wireOrigen(form);
+      _wireEntidad(form);
+    }
   }
   abrirModal(overlay);
 }
@@ -159,7 +283,8 @@ function _editarInversion(el) {
   const titulo = overlay.querySelector('.modal__title');
   if (titulo) titulo.textContent = 'Editar inversión';
 
-  _setBody(renderFormInversion({ fechaInicio: inversion.fechaInicio, inversion }));
+  const papel = inversionEnTelefono();
+  _setBody(renderFormInversion({ fechaInicio: inversion.fechaInicio, inversion, papel }));
 
   const form = document.getElementById('form-inversion');
   if (form) {
@@ -168,7 +293,8 @@ function _editarInversion(el) {
       e.preventDefault();
       _guardarInversion(form);
     });
-    _wireEntidad(form);
+    if (papel) _wireInversionPapel(form, inversion);
+    else _wireEntidad(form);
   }
   abrirModal(overlay);
 }
@@ -184,10 +310,13 @@ async function _guardarInversion(form) {
   }
 
   const idEdit = form.dataset.id || null;
+  // AHO.4h (ADR 216 D9 y D15): con la tarjeta viva, el aviso trae "Deshacer".
+  const viva = form.matches('[data-papel-viva]');
 
   if (idEdit) {
     const existente = (S.inversiones ?? []).find(x => x.id === idEdit);
     if (!existente) return;
+    const antes = JSON.parse(JSON.stringify(existente));
 
     const inversion = normalizarInversion(datos, existente);
 
@@ -224,6 +353,26 @@ async function _guardarInversion(form) {
     const overlay = _getOverlay();
     if (overlay) cerrarModal(overlay);
 
+    if (viva) {
+      const cuenta = delta !== 0 ? (S.cuentas ?? []).find(c => c.id === inversion.cuentaId) ?? null : null;
+      mostrarToast({
+        ...avisoInversion(inversion, { cuenta, editada: true }),
+        tono: 'ok',
+        accion: {
+          texto: 'Deshacer',
+          alTocar: () => {
+            // Lo que la edición agregó (dónde la tienes) también se va.
+            const ahora = (S.inversiones ?? []).find(x => x.id === idEdit) ?? {};
+            editar('inversiones', idEdit, { ...Object.fromEntries(Object.keys(ahora).map(k => [k, undefined])), ...antes });
+            if (delta !== 0) {
+              _ajustarSaldoCuenta(inversion.cuentaId, -delta);
+              updSaldo();
+            }
+          },
+        },
+      });
+      return;
+    }
     announce(`Inversión "${inversion.nombre}" actualizada.`);
     return;
   }
@@ -252,7 +401,7 @@ async function _guardarInversion(form) {
     }
   }
 
-  guardar('inversiones', inversion);
+  const nuevaId = guardar('inversiones', inversion)?.id ?? null;
 
   if (inversion.cuentaId) {
     _ajustarSaldoCuenta(inversion.cuentaId, -inversion.monto);
@@ -261,6 +410,25 @@ async function _guardarInversion(form) {
 
   const overlay = _getOverlay();
   if (overlay) cerrarModal(overlay);
+
+  if (viva && nuevaId) {
+    const cuenta = inversion.cuentaId ? (S.cuentas ?? []).find(c => c.id === inversion.cuentaId) ?? null : null;
+    mostrarToast({
+      ...avisoInversion(inversion, { cuenta }),
+      tono: 'ok',
+      accion: {
+        texto: 'Deshacer',
+        alTocar: () => {
+          eliminar('inversiones', nuevaId);
+          if (inversion.cuentaId) {
+            _ajustarSaldoCuenta(inversion.cuentaId, inversion.monto);
+            updSaldo();
+          }
+        },
+      },
+    });
+    return;
+  }
 
   announce(inversion.cuentaId
     ? `Inversión "${inversion.nombre}" registrada. Se descontaron ${f(inversion.monto)} de tu cuenta.`

@@ -144,6 +144,12 @@
  *   todavía"); sin esa marca, las fichas en cero no se ponen. Lo que lleva
  *   `data-tras-pie` (hijo del formulario) va debajo del botón de guardar
  *   ("Desactivar fondo").
+ * - AHO.4h (ADR 216 D15): `input[data-teclado="decimal"]` (una tasa) o
+ *   `"entero"` (meses) también lleva el teclado de Finko, con la coma o sin
+ *   "000"; `data-teclado-max` dice cuántas cifras enteras caben. Lo escrito
+ *   queda tal cual ("10,2"). `data-papel-en-tarjeta` en un opcional: con
+ *   valor lo dice la tarjeta (sus fichas) y no va en las filas; sin valor,
+ *   sigue en "Agrega si quieres".
  * - Si el papel no cabe sobre el control (un control alto, una pantalla
  *   baja), se recoge en una tira: la teja (`[data-papel-tira-teja]`), la
  *   cifra (`[data-papel-cifra]`, con `.papel__monto`) o lo primero respondido
@@ -406,15 +412,17 @@ export function montarPreguntas(form, overlay, { reabierta }) {
 
   // Controles propios: el teclado de Finko en el dinero y el selector de día.
   for (const bloque of todos()) {
-    const dinero = bloque.querySelector('input[data-miles]');
+    const dinero = bloque.querySelector('input[data-miles], input[data-teclado]');
     if (dinero && !bloque.querySelector('[data-kp-zona]') && !('sinTeclado' in bloque.dataset)) {
       if ('cifra' in bloque.dataset) {
         _montarCifra(bloque, dinero);
       } else {
         // GAS.20c: en el papel, las fichas de cifras que ya conoces van encima.
         const fichas = papel ? '<div class="riel-chips papel-fichas" role="group" aria-label="Cifras que ya conoces" data-atajos-de hidden></div>' : '';
-        bloque.insertAdjacentHTML('beforeend', `${fichas}<div class="kp-zona" data-kp-zona>${htmlTecladoFinko({ icono: Boolean(papel) })}</div>`);
-        montarTecladoFinko(bloque.querySelector('[data-kp-zona]'), dinero);
+        // AHO.4h: una tasa o unos meses, con su teclado.
+        const modo = dinero.dataset.teclado ?? '';
+        bloque.insertAdjacentHTML('beforeend', `${fichas}<div class="kp-zona" data-kp-zona>${htmlTecladoFinko({ icono: Boolean(papel), modo })}</div>`);
+        montarTecladoFinko(bloque.querySelector('[data-kp-zona]'), dinero, null, { modo, max: Number(dinero.dataset.tecladoMax) || 3 });
       }
     }
     // El día puede ser el bloque o ir dentro de él (GF.2: con la frecuencia).
@@ -756,6 +764,8 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     for (const b of todos()) {
       if (!('opcional' in b.dataset) || b.hidden || b.dataset.resumen === '') continue;
       const valor = valorDeBloque(b);
+      // AHO.4h: con valor, lo dice la tarjeta.
+      if (valor && 'papelEnTarjeta' in b.dataset) continue;
       (valor ? con : sin).push({ b, valor });
     }
     // "Te prestó el" (`data-resumen-fila`) va primero, con las filas.

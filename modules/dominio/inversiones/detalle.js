@@ -18,12 +18,13 @@
  */
 
 import { S } from '../../core/state.js';
-import { f, fechaLegible, formateadorFecha, esc as _esc } from '../../infra/utils.js';
+import { f, fechaLegible, formateadorFecha, hoy, esc as _esc } from '../../infra/utils.js';
 import { iconoCategoria } from '../../infra/icons.js';
 import { bancoAvatar } from '../../infra/bancos.js';
 import { marcaPorId, tejaMarca } from '../../infra/marcas.js';
 import { BANCOS_CO } from '../../core/constants.js';
-import { SALDO_MASCARA_CUENTA } from '../../infra/render.js';
+import { SALDO_MASCARA_CUENTA, tipoDeCuenta } from '../../infra/render.js';
+import { htmlBarraViva, htmlConsecuenciaViva, htmlLineaViva, htmlFichaViva, htmlCifraViva } from '../../ui/tarjeta-viva.js';
 import {
   calcularTotalInvertido,
   ordenarInversionesPorMonto,
@@ -269,4 +270,185 @@ export function htmlDetalleInversion(inv) {
     <div class="detalle-fila__peligro">${boton('inversion-eliminar', `${_icono('i-trash')}Eliminar esta inversión`, 'btn btn-ghost detalle-fila__accion--peligro')}
       <p class="detalle-gasto__al-borrar">Te pediremos confirmar.</p>
     </div>`;
+}
+
+// ── AHO.4h (ADR 216 D15): registrar una inversión con la tarjeta viva ──
+
+/**
+ * Las cinco clases de inversión en tejas (AHO.4h, ADR 216 D15), en el orden
+ * de `TIPOS_INVERSION`: cada una con la línea que la distingue, su ícono de
+ * Finko y el ejemplo de nombre que sigue.
+ */
+export const TEJAS_INVERSION = [
+  { tipo: 'CDT', sub: 'Plazo y tasa fijos', icono: 'i-lock', ej: 'Ej. CDT Bancolombia' },
+  { tipo: 'Fondo', sub: 'Entra y sale', icono: 'i-inversion', ej: 'Ej. Fondo de renta fija' },
+  { tipo: 'Acciones', sub: 'Rentabilidad variable', icono: 'i-trending-up', ej: 'Ej. Acciones de Ecopetrol' },
+  { tipo: 'Cripto', sub: 'Rentabilidad variable', icono: 'i-saldo', ej: 'Ej. Bitcoin' },
+  { tipo: 'Otro', sub: 'Lo nombras tú', icono: 'c-etiqueta', ej: 'Ej. Un lote' },
+];
+
+/** "Bancolombia Ahorros" → "Bancolombia": la línea de abajo ya dice el tipo. */
+function _nombreSinTipo(c, tipo) {
+  const nombre = String(c?.nombre ?? '').trim() || 'Cuenta';
+  return tipo && nombre.toLowerCase().endsWith(` ${tipo.toLowerCase()}`) ? nombre.slice(0, -(tipo.length + 1)) : nombre;
+}
+
+/**
+ * El nombre corto de la cuenta de la que salió una inversión (AHO.4h).
+ * @param {{ nombre?: string }|null} cuenta
+ * @returns {string}
+ */
+export function nombreCuentaInversion(cuenta) {
+  return cuenta ? _nombreSinTipo(cuenta, tipoDeCuenta(cuenta)) : 'una cuenta';
+}
+
+/**
+ * "¿De dónde salió el dinero?" (AHO.4h, ADR 216 D15): tus cuentas con lo que
+ * les quedaría ("Te quedan $2.460.000") y, si no alcanzan, en ámbar con lo
+ * que tienen ("No alcanza · tiene $1.230.000"); esas no se eligen (SAL.1,
+ * ADR 163). "Ya la tenía", punteada, es una opción más: no mueve tus
+ * cuentas. Lo que sugiere la fecha de inicio (`origenSugerido`) va primero.
+ * Con el ojo cerrado no dice los saldos (D13). Pura.
+ *
+ * @param {Array} cuentas Las activas.
+ * @param {number} monto
+ * @param {string|null} [elegida] El id de la cuenta, '' ("Ya la tenía") o null.
+ * @param {{ oculto?: boolean, yaPrimero?: boolean }} [opciones]
+ * @returns {string}
+ */
+export function htmlOrigenesInversion(cuentas, monto, elegida = null, { oculto = false, yaPrimero = false } = {}) {
+  const m = Math.max(0, Number(monto) || 0);
+  const $ = (n) => (oculto ? SALDO_MASCARA_CUENTA : f(n));
+  const filas = (cuentas ?? []).map((c) => {
+    const tiene = Number(c.saldo) || 0;
+    const alcanza = tiene >= m;
+    const tipo = tipoDeCuenta(c);
+    const der = alcanza ? `Te quedan ${$(tiene - m)}` : `No alcanza · tiene ${$(tiene)}`;
+    return `
+          <label class="inv-origen-op${alcanza ? '' : ' inv-origen-op--no'}">
+            <input type="radio" name="cuentaId" class="inv-origen-op__radio" value="${_esc(c.id)}" required${alcanza && elegida === c.id ? ' checked' : ''}${alcanza ? '' : ' disabled'} />
+            <span class="inv-origen-op__logo" aria-hidden="true">${bancoAvatar(c.banco, c.icono ?? null)}</span>
+            <span class="inv-origen-op__txt"><span class="inv-origen-op__n">${_esc(_nombreSinTipo(c, tipo))}</span>${tipo ? `<span class="inv-origen-op__s">${_esc(tipo)}</span>` : ''}</span>
+            <span class="inv-origen-op__der">${_esc(der)}</span>
+          </label>`;
+  }).join('');
+  const ya = `
+          <label class="inv-origen-op inv-origen-op--ya">
+            <input type="radio" name="cuentaId" class="inv-origen-op__radio" value="" required${elegida === '' ? ' checked' : ''} />
+            <span class="inv-origen-op__logo" aria-hidden="true">${_icono('i-inversion')}</span>
+            <span class="inv-origen-op__txt"><span class="inv-origen-op__n">Ya la tenía</span><span class="inv-origen-op__s">No mueve tus cuentas</span></span>
+          </label>`;
+  return yaPrimero ? ya + filas : filas + ya;
+}
+
+/** Lo que dice la tarjeta arriba en cada pregunta; completa, depende de si proyecta. */
+const _K_FASE = { que: 'Tu inversión', escribe: 'Tu inversión', cifra: 'Invertiste', origen: 'Invertiste', tasa: 'Te dan', plazo: 'La dejas' };
+
+/** "12 meses", "1 mes". */
+const _meses = (n) => `${n} ${n === 1 ? 'mes' : 'meses'}`;
+
+/**
+ * La tarjeta viva de la inversión que se registra o se edita (AHO.4h, ADR
+ * 216 D15): lo que pusiste y lo que pone el tiempo, en la misma barra. Cada
+ * pregunta dice lo suyo (`fase`): "Tu inversión" mientras eliges en qué y la
+ * nombras, "Invertiste" con la cifra, "Te dan" con la tasa y "La dejas" con
+ * el plazo; completa, "Al vencer, el 5 de diciembre de 2027" con lo que
+ * tendrás y sus datos en fichas. La proyección es la de la lista
+ * (`proyectarInversion`: el CDT, neto de retención) y solo aparece con tasa
+ * y plazo; sin ellos, la tarjeta lo dice en vez de mostrar ceros. Pura salvo
+ * el reloj.
+ *
+ * @param {{ tipo?: string, nombre?: string, monto?: number, tasa?: string, plazo?: string, fechaInicio?: string,
+ *   origen?: { ya?: boolean, cuenta?: object|null, fijo?: boolean }|null }} d
+ *   `tasa` y `plazo`: lo escrito ("10,2", "12"). `origen.fijo`: al editar,
+ *   el origen no se cambia.
+ * @param {'que'|'escribe'|'cifra'|'origen'|'tasa'|'plazo'|'lista'} [fase]
+ * @param {string} [hoyISO]
+ * @returns {{ teja: string, k: string, extra: string, cifra: string, barra: string, consec: string, linea: string, chips: string, proyecta: boolean }}
+ */
+export function vivaNuevaInversion(d, fase = 'lista', hoyISO = hoy()) {
+  const teja = TEJAS_INVERSION.find(t => t.tipo === d.tipo) ?? null;
+  const monto = Math.max(0, Number(d.monto) || 0);
+  const tasaCruda = String(d.tasa ?? '').trim();
+  const plazoCrudo = String(d.plazo ?? '').trim();
+  const tasa = Math.max(0, Number(tasaCruda.replace(',', '.')) || 0);
+  const plazo = Math.max(0, Math.floor(Number(plazoCrudo) || 0));
+  const proy = proyectarInversion({ tipo: d.tipo, monto, tasaEA: tasa, plazoMeses: plazo });
+  const vence = proy ? fechaVencimientoInversion({ fechaInicio: d.fechaInicio || hoyISO, plazoMeses: plazo }) : null;
+  const tasaTxt = tasa > 0 ? `${fmtTasa(tasa)} % EA` : '';
+  const plazoTxt = plazo > 0 ? _meses(plazo) : '';
+  const fin = proy ? Math.round(proy.valorFuturo) : monto;
+  const tiempo = Math.max(0, fin - monto);
+
+  const k = _K_FASE[fase] ?? (vence ? `Al vencer, el ${fechaLegible(vence)}` : 'Invertiste');
+  const extra = fase === 'tasa' ? plazoTxt : fase === 'plazo' ? tasaTxt : '';
+
+  // La cifra manda: lo que escribes; completa, lo que tendrás al vencer.
+  let cifra;
+  if (fase === 'tasa' || fase === 'plazo') {
+    const crudo = fase === 'tasa' ? tasaCruda : plazoCrudo;
+    const texto = fase === 'tasa' ? `${crudo || '0'} % EA` : `${crudo || '0'} ${crudo === '1' ? 'mes' : 'meses'}`;
+    const cero = !((fase === 'tasa' ? tasa : plazo) > 0);
+    cifra = `<span class="papel__monto tviva__big${cero ? ' tviva__big--cero' : ''}" data-papel-caret-de="${fase}" style="--tv-largo:${texto.length}">${_esc(texto)}</span>`;
+  } else {
+    cifra = htmlCifraViva(fase === 'lista' ? fin : monto, { caret: 'monto', vacio: 'Escribe la cifra' });
+  }
+
+  // Lo tuyo lleno y lo del tiempo rayado en la misma barra.
+  let barra = '';
+  if (monto > 0 && (fase === 'tasa' || fase === 'plazo' || fase === 'lista')) {
+    const tu = fin > 0 ? (monto / fin) * 100 : 100;
+    const sin = tasa > 0 ? 'Sin plazo, no se proyecta' : 'Sin tasa, no se proyecta';
+    barra = htmlBarraViva({
+      antes: tu,
+      suma: 100 - tu,
+      tiempo: true,
+      izq: `Tú ${f(monto)}`,
+      der: proy ? `El tiempo +${f(tiempo)}` : sin,
+      etiqueta: proy ? `Lo tuyo, ${f(monto)}, y lo del tiempo, ${f(tiempo)}: al vencer tendrás ${f(fin)}` : `Lo tuyo, ${f(monto)}. ${sin}`,
+    });
+  }
+  const consec = proy && (fase === 'tasa' || fase === 'plazo')
+    ? htmlConsecuenciaViva({ pill: `+${f(tiempo)}`, texto: `Al vencer tendrás ${f(fin)}`, tono: 'tiempo' })
+    : '';
+
+  let linea = '';
+  if (fase === 'origen') linea = htmlLineaViva({ texto: 'Con la tasa y el plazo, Finko te dice cuánto pone el tiempo.', icono: 'i-trending-up' });
+  else if (fase === 'tasa' && tasa > 0 && !plazo) linea = htmlLineaViva({ texto: 'Con el plazo, Finko te dice cuánto pone el tiempo.', icono: 'i-trending-up' });
+  else if (fase === 'plazo' && plazo > 0 && !tasa) linea = htmlLineaViva({ texto: 'Con la tasa, Finko te dice cuánto pone el tiempo.', icono: 'i-trending-up' });
+  else if (fase === 'lista' && proy) linea = htmlLineaViva({ texto: 'Es un cálculo con tu tasa, no una promesa.' });
+
+  // Completa, cada dato es una ficha que abre su pregunta (D2); al editar,
+  // de dónde salió el dinero se lee pero no se cambia.
+  const o = d.origen ?? null;
+  const origenTxt = !o ? '' : o.ya ? 'Ya la tenías' : `Salió de ${nombreCuentaInversion(o.cuenta)}`;
+  const chipOrigen = !o ? ''
+    : o.fijo ? `<span class="tviva__chip tviva__chip--fijo">${_esc(origenTxt)}</span>`
+      : htmlFichaViva({ texto: origenTxt, pregunta: 'origen', etiqueta: `${origenTxt}${o.ya ? ': no mueve tus cuentas' : ''}. Cambiar` });
+  const chips = [
+    tasaTxt ? htmlFichaViva({ texto: tasaTxt, pregunta: 'tasa', etiqueta: `Te dan ${tasaTxt}. Cambiar la tasa` }) : '',
+    plazoTxt ? htmlFichaViva({ texto: plazoTxt, pregunta: 'plazo', etiqueta: `A ${plazoTxt}. Cambiar el plazo` }) : '',
+    chipOrigen,
+  ].join('');
+
+  return { teja: teja ? _icono(teja.icono) : '', k, extra, cifra, barra, consec, linea, chips, proyecta: Boolean(proy) };
+}
+
+/**
+ * El aviso de una inversión guardada (AHO.4h, ADR 216 D9 y D15): "Guardaste
+ * CDT Bancolombia" y cómo quedó la cuenta de la que salió ("Bancolombia
+ * queda con $2.460.000"); sin cuenta que cambie, lo que tendrás al vencer o
+ * que no movió tus cuentas. Con el ojo cerrado no dice el saldo (D13).
+ *
+ * @param {{ nombre?: string, tipo?: string, monto?: number, tasaEA?: number, plazoMeses?: number }} inv
+ * @param {{ cuenta?: { nombre?: string, saldo?: number }|null, editada?: boolean }} [opciones]
+ *   `cuenta`: la que cambió, con su saldo de ahora.
+ * @returns {{ titulo: string, detalle: string }}
+ */
+export function avisoInversion(inv, { cuenta = null, editada = false } = {}) {
+  const titulo = `Guardaste ${String(inv?.nombre ?? '').trim() || 'tu inversión'}`;
+  if (cuenta) return { titulo, detalle: `${nombreCuentaInversion(cuenta)} queda con ${_m(cuenta.saldo ?? 0)}` };
+  const p = proyectarInversion(inv);
+  if (p) return { titulo, detalle: `Al vencer tendrás ${f(Math.round(p.valorFuturo))}` };
+  return { titulo, detalle: editada ? 'Tus cambios quedaron guardados' : 'No movió tus cuentas' };
 }

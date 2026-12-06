@@ -154,3 +154,42 @@ describe('montarTecladoFinko()', () => {
     expect(raiz.classList.contains('kp-oculto')).toBe(true);
   });
 });
+
+describe('AHO.4h - los teclados de número (tasa y meses)', () => {
+  const matchMediaReal = window.matchMedia;
+  afterEach(() => { window.matchMedia = matchMediaReal; });
+
+  const montar = (modo, max) => {
+    window.matchMedia = () => ({ matches: true, addEventListener() {} });
+    document.body.innerHTML = `<input id="c" type="text" /><div id="raiz">${htmlTecladoFinko({ modo })}</div>`;
+    const raiz = document.getElementById('raiz');
+    const campo = document.getElementById('c');
+    montarTecladoFinko(raiz, campo, null, { modo, max });
+    return { raiz, campo, tocar: (t) => raiz.querySelector(`[data-tecla="${t}"]`).click() };
+  };
+
+  it('el decimal cambia "000" por la coma y escribe hasta dos decimales, sin miles', () => {
+    const { raiz, campo, tocar } = montar('decimal', 3);
+    expect(raiz.querySelector('[data-tecla="000"]')).toBeNull();
+    expect(raiz.querySelector('[data-tecla=","]').getAttribute('aria-label')).toBe('Coma');
+    expect(raiz.querySelector('.kp').getAttribute('aria-label')).toBe('Teclado para escribir el número');
+    expect(campo.inputMode).toBe('none');
+    for (const t of ['1', '0', ',', '2', '5', '9']) tocar(t);
+    expect(campo.value).toBe('10,25');
+  });
+
+  it('el entero no tiene coma ni "000" y respeta el máximo de dígitos', () => {
+    const { raiz, campo, tocar } = montar('entero', 3);
+    expect(raiz.querySelector('[data-tecla="000"]')).toBeNull();
+    expect(raiz.querySelector('[data-tecla=","]')).toBeNull();
+    expect(raiz.querySelector('.kp__k--nada').getAttribute('aria-hidden')).toBe('true');
+    for (const t of ['1', '2', '0', '5']) tocar(t);
+    expect(campo.value).toBe('120');
+  });
+
+  it('sin modo sigue siendo el de pesos, con "000" y el nombre del monto', () => {
+    document.body.innerHTML = htmlTecladoFinko();
+    expect(document.querySelector('[data-tecla="000"]')).not.toBeNull();
+    expect(document.querySelector('.kp').getAttribute('aria-label')).toBe('Teclado para escribir el monto');
+  });
+});

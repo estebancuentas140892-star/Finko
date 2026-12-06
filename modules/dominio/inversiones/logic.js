@@ -165,14 +165,25 @@ export function validarMontoInversion(raw) {
 }
 
 /**
+ * Una tasa escrita con coma o con punto ("10,2" o "10.2"). AHO.4h (ADR 216
+ * D15): el teclado de Finko escribe la coma, como se lee en Colombia.
+ * @param {string|number} raw
+ * @returns {number}
+ */
+function _numTasa(raw) {
+  return Number(String(raw).trim().replace(',', '.'));
+}
+
+/**
  * Valida la tasa EA estimada (%). Es opcional: 0 es válido (rentabilidad
- * variable, como acciones o cripto). Rango 0 a TASA_EA_MAX.
+ * variable, como acciones o cripto). Rango 0 a TASA_EA_MAX. Acepta la coma
+ * decimal (AHO.4h).
  * @param {string|number} raw
  * @returns {string[]}
  */
 export function validarTasaEAInversion(raw) {
   if (raw === '' || raw == null) return []; // opcional: vacío = 0
-  const n = Number(raw);
+  const n = _numTasa(raw);
   if (!Number.isFinite(n))       return ['Escribe la tasa con números. Por ejemplo: 9,5'];
   if (n < 0)                     return ['Escribe una tasa de 0 o más.'];
   if (n > TASA_EA_MAX)           return [`Escribe una tasa de 0 a ${TASA_EA_MAX} %.`];
@@ -308,10 +319,10 @@ export function normalizarMontoInversion(raw) {
   return Math.round(n);
 }
 
-/** Tasa EA con 2 decimales, acotada a [0, TASA_EA_MAX]; 0 si vacío o inválido. */
+/** Tasa EA con 2 decimales, acotada a [0, TASA_EA_MAX]; 0 si vacío o inválido. Acepta la coma (AHO.4h). */
 export function normalizarTasaEAInversion(raw) {
   if (raw === '' || raw == null) return 0;
-  const n = Number(raw);
+  const n = _numTasa(raw);
   if (!Number.isFinite(n) || n < 0) return 0;
   return Math.round(Math.min(n, TASA_EA_MAX) * 100) / 100;
 }
