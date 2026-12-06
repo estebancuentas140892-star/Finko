@@ -3968,6 +3968,22 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
 }
 .bandeja-barra__b .icon { width: 18px; height: 18px; }
 
+/* ENT.2 (ADR 218 D5 y D6): la tasa con su "%" y su unidad, que aparecen con
+   la primera tecla; su lectura; las teclas apagadas; el aviso de la tasa
+   baja con sus dos salidas. */
+.kp-cifra { display: flex; align-items: center; gap: 10px; }
+.kp-cifra > .input { flex: 1 1 auto; min-width: 0; }
+.kp-cifra__u { flex: none; font-family: var(--fk-font-display); font-size: 1rem; font-weight: var(--fk-font-bold); white-space: nowrap; color: var(--fk-text-secondary); }
+.kp-cifra:has(> .input:placeholder-shown) .kp-cifra__u { visibility: hidden; }
+.kp-cifra__lee, .kp-cifra__equivale { margin: 0; font-size: 0.8125rem; line-height: 1.35; color: var(--fk-text-secondary); }
+.kp-cifra__lee:empty, .kp-cifra__equivale[hidden] { display: none; }
+.kp__k--off { opacity: 0.36; }
+.form-group--ambar > .kp-cifra > .input { border-color: var(--fk-warning); }
+.aviso-tasa-baja { flex-direction: column; align-items: stretch; }
+.aviso-tasa-baja__t { margin: 0; font-size: 0.875rem; line-height: 1.4; color: var(--fk-text-primary); }
+.aviso-tasa-baja__b { display: flex; flex-wrap: wrap; gap: 8px; }
+.aviso-tasa-baja__b .btn { flex: 1 1 auto; min-height: 44px; }
+
 /* En escritorio no hay papel (ADR 208 D9): cada pregunta es un grupo del
    formulario de siempre, con su rótulo a la vista. */
 .deuda-escribe__k { font-size: 0.8125rem; font-weight: var(--fk-font-bold); color: var(--fk-text-secondary); }

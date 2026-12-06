@@ -8,7 +8,7 @@ import {
   urgencia,
   compromisosProximos,
   nivelAlertaMora,
-  validarCompromiso, datosDeFormaPago, avisoTasaAlta,
+  validarCompromiso, datosDeFormaPago, avisoTasaAlta, avisoTasaBaja,
   normalizarCompromiso,
   normalizarDatosPago,
   erroresDatosPago,
@@ -987,6 +987,22 @@ describe('validarCompromiso() - reglas de deuda (v6)', () => {
     expect(errores.some(e => /tasa|al año/i.test(e))).toBe(false);
     expect(avisoTasaAlta({ tipo: 'deuda-entidad', tasa: '250' })).toMatch(/al año es muy alto/);
     expect(avisoTasaAlta({ tipo: 'deuda-entidad', tasa: '28,5' })).toBeNull();
+  });
+
+  // ENT.2 (ADR 218 D6): 0,28 % E.A. casi siempre es 28 % escrito al revés.
+  it('una tasa EA de entidad bajo 1 % propone multiplicar por 100, sin aplicarlo', () => {
+    expect(avisoTasaBaja({ tipo: 'deuda-entidad', tasa: '0.28' })).toEqual({
+      texto: '0,28 % E.A. es muy bajo para un crédito. ¿Es 28 %?',
+      escrita: '0,28',
+      propuesta: '28',
+      valor: '28',
+    });
+    expect(avisoTasaBaja({ tipo: 'deuda-entidad', tasa: '0,255' })?.propuesta).toBe('25,5');
+    expect(avisoTasaBaja({ tipo: 'deuda-entidad', tasa: '1' })).toBeNull();
+    expect(avisoTasaBaja({ tipo: 'deuda-entidad', tasa: '0' })).toBeNull();
+    expect(avisoTasaBaja({ tipo: 'deuda-entidad', tasa: '' })).toBeNull();
+    expect(avisoTasaBaja({ tipo: 'deuda-personal', tasa: '0.5' })).toBeNull();
+    expect(validarCompromiso({ ...datosEntidad, tasa: '0.28' }).some(e => /tasa/i.test(e))).toBe(false);
   });
 
   it('una tasa EA imposible no se deja guardar', () => {

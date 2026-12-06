@@ -39,6 +39,7 @@ export {
   validarCompromiso,
   datosDeFormaPago,
   avisoTasaAlta,
+  avisoTasaBaja,
   TASA_MUY_ALTA,
   TASA_IMPOSIBLE,
   detectarDeudaCreciente,

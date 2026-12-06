@@ -336,6 +336,28 @@ export function avisoTasaAlta({ tipo, tasa } = {}) {
 }
 
 /**
+ * ENT.2 (ADR 218 D6): una tasa E.A. de una entidad por debajo de 1 % casi
+ * siempre es 28 % escrito como 0,28. Pura: dice el aviso y la corrección; la
+ * pantalla la ofrece y nunca la aplica sola (ADR 142 D9).
+ *
+ * @param {{ tipo?: string, tasa?: string|number }} datos
+ * @returns {{ texto: string, escrita: string, propuesta: string, valor: string }|null}
+ */
+export function avisoTasaBaja({ tipo, tasa } = {}) {
+  if (tipo !== 'deuda-entidad' || tasa === '' || tasa === undefined || tasa === null) return null;
+  const n = Number(String(tasa).replace(',', '.'));
+  if (!Number.isFinite(n) || n <= 0 || n >= 1) return null;
+  const propuesta = Math.round(n * 10_000) / 100;
+  const coma = (x) => String(x).replace('.', ',');
+  return {
+    texto: `${coma(n)} % E.A. es muy bajo para un crédito. ¿Es ${coma(propuesta)} %?`,
+    escrita: coma(n),
+    propuesta: coma(propuesta),
+    valor: String(propuesta),
+  };
+}
+
+/**
  * Valida los datos del formulario de compromiso.
  *
  * Reglas v6:

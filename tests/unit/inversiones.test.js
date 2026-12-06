@@ -1371,7 +1371,9 @@ describe('AHO.4h - renderFormInversion({ papel: true })', () => {
     expect(form.querySelector('[data-pregunta-id="tipo"]')).toBeNull();
     expect(form.querySelectorAll('.inv-teja input[name="tipo"]')).toHaveLength(5);
     expect(form.querySelectorAll('#inv-origenes input[name="cuentaId"]')).toHaveLength(2);
-    expect(form.querySelector('#inv-tasa').dataset.teclado).toBe('decimal');
+    // ENT.2 (ADR 218 D5): la tasa con el teclado de porcentaje, en E.A.
+    expect(form.querySelector('#inv-tasa').dataset.teclado).toBe('porcentaje');
+    expect(form.querySelector('#inv-tasa').dataset.tecladoUnidad).toBe('EA');
     expect(form.querySelector('#inv-plazo').dataset.teclado).toBe('entero');
     expect(form.querySelector('#inv-viva-chips').dataset.papelDe).toBe('origen');
   });

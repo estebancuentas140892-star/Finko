@@ -185,7 +185,7 @@ import { esc as _esc, f } from '../infra/utils.js';
 import { desdeMiles, miles } from '../infra/miles.js';
 import { mostrarErroresForm } from '../infra/form-errors.js';
 import { marcarCambios } from './hojas.js';
-import { htmlTecladoFinko, montarTecladoFinko, recogerBandeja } from './teclado-finko.js';
+import { htmlTecladoFinko, montarTecladoFinko, recogerBandeja, UNIDADES_TASA } from './teclado-finko.js';
 import { vigilarToques } from './toque.js';
 import { vigilarTejas, medirTejas } from './tejas.js';
 import { ajustarCifra } from '../infra/cifra-que-cabe.js';
@@ -289,6 +289,9 @@ export function valorDeBloque(bloque) {
   const radio = bloque.querySelector('input[type="radio"]:checked');
   if (radio) return _rotulo(radio.closest('label')?.querySelector('.chip-cat__label, .opt__t') ?? radio.closest('label'));
   const sufijo = bloque.dataset.resumenSufijo ?? '';
+  // ENT.2: una tasa se dice con coma ("28,5 % E.A."), aunque el campo tenga punto.
+  const tasa = bloque.querySelector('input[data-teclado="porcentaje"]');
+  if (tasa) return tasa.value.trim() ? `${tasa.value.trim().replace('.', ',')}${sufijo}` : '';
   const dinero = bloque.querySelector('input[data-miles]');
   if (dinero) {
     const n = desdeMiles(dinero.value) ?? 0;
@@ -433,8 +436,15 @@ export function montarPreguntas(form, overlay, { reabierta }) {
         // siempre el ícono, con "Ocultar" al lado; sin papel, el teclado va
         // en su propia bandeja.
         const kp = `<div class="kp-zona" data-kp-zona>${htmlTecladoFinko({ icono: true, modo })}</div>`;
-        bloque.insertAdjacentHTML('beforeend', papel ? `${fichas}${kp}` : `<div class="bandeja bandeja--suelta">${kp}</div>`);
-        montarTecladoFinko(bloque.querySelector('[data-kp-zona]'), dinero, null, { modo, max: Number(dinero.dataset.tecladoMax) || 3 });
+        // ENT.2 (ADR 218 D5): la tasa lleva su "%", su unidad y su lectura, y
+        // su teclado va con su grupo (el interés de una persona se esconde
+        // con su interruptor). En la tarjeta viva la cifra ya se ve arriba.
+        const tasa = modo === 'porcentaje';
+        const lee = tasa && !('papelEnTarjeta' in bloque.dataset) ? _vestirPorcentaje(dinero) : null;
+        const grupo = tasa ? dinero.closest('.form-group') : null;
+        const destino = grupo && grupo !== bloque && bloque.contains(grupo) ? grupo : bloque;
+        destino.insertAdjacentHTML('beforeend', papel ? `${fichas}${kp}` : `<div class="bandeja bandeja--suelta">${kp}</div>`);
+        montarTecladoFinko(destino.querySelector('[data-kp-zona]'), dinero, lee, { modo, max: Number(dinero.dataset.tecladoMax) || 3 });
       }
     }
     // El día puede ser el bloque o ir dentro de él (GF.2: con la frecuencia).
@@ -1121,9 +1131,11 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     // GAS.20c: una ficha escribe su cifra en el campo de su pregunta.
     const ficha = e.target.closest('[data-atajo-monto]');
     if (ficha && papel) {
-      const campo = ficha.closest('[data-pregunta], [data-opcional]')?.querySelector('input[data-miles]');
+      const campo = ficha.closest('[data-pregunta], [data-opcional]')?.querySelector('input[data-miles], input[data-teclado]');
       if (campo) {
-        campo.value = miles(Number(ficha.dataset.atajoMonto) || 0);
+        // ENT.2 y ENT.3: en un número que no es dinero, la ficha escribe la cifra tal cual.
+        const n = Number(ficha.dataset.atajoMonto) || 0;
+        campo.value = 'teclado' in campo.dataset ? String(n) : miles(n);
         campo.dispatchEvent(new Event('input', { bubbles: true }));
         if (e.isTrusted) marcarCambios(campo);
       }
@@ -1345,6 +1357,8 @@ export function faltaEnPalabras(lista) {
  * GAS.20c (ADR 209 D5): las fichas de un bloque de dinero, desde su
  * `data-atajos` (JSON `[{ t, v }]`): "La cuota $410.000". Sin fichas, el
  * riel no se ve. AHO.4d: `cero: true` deja una ficha de $0 ("Nada todavía").
+ * ENT.2 y ENT.3 (ADR 218): en un número que no es dinero (`data-teclado`) la
+ * ficha dice su cifra con su unidad (`u`: "0 %", "12 meses") y el cero vale.
  * @param {HTMLElement} bloque
  */
 function _pintarAtajos(bloque) {
@@ -1352,9 +1366,29 @@ function _pintarAtajos(bloque) {
   if (!riel) return;
   let atajos = [];
   try { atajos = JSON.parse(bloque.dataset.atajos || '[]'); } catch { atajos = []; }
-  const validos = atajos.filter(a => a && a.t && (Number(a.v) > 0 || (a.cero === true && Number(a.v) === 0)));
-  riel.innerHTML = validos.map(a => `<button type="button" class="atajo-monto" data-atajo-monto="${Number(a.v)}"><span class="atajo-monto__k">${_esc(a.t)}</span><span class="atajo-monto__v">${_esc(f(Number(a.v)))}</span></button>`).join('');
+  const numero = Boolean(bloque.querySelector('input[data-teclado]'));
+  const validos = atajos.filter(a => a && a.t && (Number(a.v) > 0 || ((a.cero === true || numero) && Number(a.v) === 0)));
+  const dice = (a) => numero ? `${String(Number(a.v)).replace('.', ',')}${a.u ?? ''}` : f(Number(a.v));
+  riel.innerHTML = validos.map(a => `<button type="button" class="atajo-monto" data-atajo-monto="${Number(a.v)}"><span class="atajo-monto__k">${_esc(a.t)}</span><span class="atajo-monto__v">${_esc(dice(a))}</span></button>`).join('');
   riel.hidden = validos.length === 0;
+}
+
+/**
+ * ENT.2 (ADR 218 D5): la tasa con su "%" y su unidad pegados a la cifra
+ * ("28,5 % E.A.", que aparecen con la primera tecla) y su lectura debajo. El
+ * campo es el mismo: lo que se ve y lo que se guarda quedan separados.
+ * @param {HTMLInputElement} input
+ * @returns {HTMLElement} donde va la lectura.
+ */
+function _vestirPorcentaje(input) {
+  const caja = document.createElement('span');
+  caja.className = 'kp-cifra';
+  input.before(caja);
+  caja.append(input);
+  caja.insertAdjacentHTML('beforeend', `<span class="kp-cifra__u" aria-hidden="true">${_esc(UNIDADES_TASA[input.dataset.tecladoUnidad]?.corta ?? '%')}</span>`);
+  caja.insertAdjacentHTML('afterend', `<p class="kp-cifra__lee" id="${_esc(input.id || 'tasa')}-lee" aria-live="polite"></p>`);
+  input.setAttribute('aria-describedby', [input.getAttribute('aria-describedby'), `${input.id || 'tasa'}-lee`].filter(Boolean).join(' '));
+  return caja.nextElementSibling;
 }
 
 /** ¿La pregunta se responde eligiendo (y avanza al tocar)? */

@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(captura): ENT.2, el teclado de porcentaje para las tasas, con su unidad y el aviso de la tasa baja · 2026-12-06
+
+[ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md) D5 y D6. Fichas: [`contexto/entrada.md`](contexto/entrada.md). SW v921. Segunda rebanada del lienzo "Finko · Un teclado para cada dato": las tasas abrían el teclado decimal del teléfono.
+
+- **La coma en el lugar de "000"** en la tasa de una deuda con entidad, "Te cobra interés" de una persona, el interés de Me deben y la tasa de la inversión. El "%" y la unidad ("% E.A.", "% al mes") aparecen con la primera tecla y la lectura dice "por ciento efectivo anual"; el interés mensual de una deuda suma su equivalencia anual.
+- **Se ve con coma, se guarda con punto**: el formulario entrega "28.5" en el evento `formdata`; validar y normalizar no cambian. La coma se apaga al escribirla y los números con los decimales llenos (2 en deudas, 1 en Me deben).
+- **0,28 % E.A. en una entidad** pone el renglón en ámbar con "Usar 28 %" o "Dejar 0,28 %"; nunca corrige solo.
+- La inversión queda en E.A. con 2 decimales (su tarjeta ya decía "10,2 % EA") y su ficha "Es variable · 0 %".
+- **Pruebas**: unitarias de la lectura, los decimales, las teclas apagadas, `FormData` y `avisoTasaBaja`; `teclado-porcentaje.test.js` (3 E2E: guardada como 0.285, el aviso con sus dos botones, Me deben con un decimal, axe). `inversiones.test.js` espera el modo nuevo.
+
 ### feat(captura): ENT.1, una sola bandeja para el teclado de Finko, con "Ocultar" y la barra recogida · 2026-12-06
 
 [ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md) D1 a D4. Fichas: [`contexto/entrada.md`](contexto/entrada.md). SW v920. Pedido directo con el lienzo "Finko · Un teclado para cada dato"; primera de sus cinco rebanadas. El teclado de Finko se veía de cuatro maneras y no había cómo esconderlo para mirar el papel.
@@ -327,96 +337,4 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 - **Sin nada con fecha**, Tino con su calendario y "Agregar un pago fijo"; un mes sin nada, "está despejado". Sale `htmlListasMes()` y su CSS.
 - Pruebas: `agenda-telefono.test.js` (18), `agenda` y `gastos-cifras-vencimientos` al calendario nuevo; E2E `movil-mv2` con el bloque CYA.1. Unitarias 6657/6657, E2E 712/712 (2 saltadas) con `--workers=2`.
 
-### feat(personales): MCD.1i, "Me pagó" en el talón · 2026-12-02
-
-[ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D12; cierra la iniciativa MCD.1. Ficha: [`contexto/me-deben.md`](contexto/me-deben.md). SW v889.
-
-- **"Me pagó" es el vale "Devolución"**: quién y cuánto le prestaste, "Ya te pagó $200.000 en 2 pagos" y, en el talón, "Te paga hoy" con el teclado de Finko y la ficha "Todo lo que falta"; la barra crece y una línea dice qué queda ("Después te debe", "Con esto te pagó todo" en verde, "Solo te debe" si se escribe de más).
-- **Completo**: "Entra a Bancolombia · Tendrás $2.600.000", los pagos de antes, "Te habrá devuelto el 80%" y "Registrar $200.000".
-- Pruebas: E2E de punta a punta con el saldo y lo pagado (`mis-cuentas-papel.test.js`); `movil-mv2` al título "Me pagó". Unitarias 6639/6639 (2 saltadas por la fecha), E2E 708/708 (3 saltadas) con `--workers=2`.
-
-### feat(personales): MCD.1h, registrar un préstamo en el vale · 2026-12-02
-
-[ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D11. Ficha: [`contexto/me-deben.md`](contexto/me-deben.md). SW v888.
-
-- **El formulario del préstamo es papel**: a quién se escribe en el vale (las personas a las que ya le prestaste, como fichas), cuánto con el teclado de Finko y el talón que repite "Te debe", y de dónde salió con su saldo o "No salió de una cuenta".
-- **Completo**: "Salió de · Te quedan $1.900.000", la fecha y "Agrega si quieres" con cuándo te lo devuelve, para qué fue y si le cobras interés; "Guardar préstamo".
-- **En todo papel que pregunta la cuenta**, el saldo baja a su renglón antes que pisar el nombre (320 px al 130 %).
-- Pruebas: E2E del préstamo con cuenta (por ficha) y sin cuenta (`mis-cuentas-papel.test.js`); `smoke` (PE.7) con la opción nueva. Unitarias 6639/6639 (2 saltadas por la fecha), E2E 707/707 (3 saltadas) con `--workers=2`.
-
-### feat(personales): MCD.1g, el vale del préstamo · 2026-12-02
-
-[ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D10. Ficha: [`contexto/me-deben.md`](contexto/me-deben.md). SW v887.
-
-- **La hoja del préstamo es un vale**: el cuerpo con quién y para qué fue, "Le prestaste", de dónde salió y lo pactado (en rojo si pasó); la perforación y el talón rosa con "Te debe", "Te devolvió el 40%" y cada pago. Abajo, "Me pagó"; la papelera, junto a la ✕.
-- **Pagado**: el talón en verde con el sello "Pagado" y cuánto tardó ("antes del 30 de nov que acordaron").
-- **Cada renglón abre "Editar préstamo" en su pregunta** (`abrirEnPaso`).
-- **Borrar dice qué vuelve a cada cuenta** ("Vuelven a Bancolombia +$300.000") y lo prestado y devuelto a ella.
-- Pruebas: E2E del vale, el pagado y borrar (`mis-cuentas-papel.test.js`); `personales-telefono`, `registro-saldo` y `movil-mv2` al vale. Unitarias 6639/6639 (2 saltadas por la fecha), E2E 705/705 (3 saltadas) con `--workers=2`.
-
-### feat(personales): MCD.1f, la vista de Me deben del lienzo · 2026-12-02
-
-[ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D8 y D9. Ficha: [`contexto/me-deben.md`](contexto/me-deben.md). SW v886.
-
-- **La cabecera con su frase y el "+"**; el total en el bosque con lo devuelto y las iniciales de quienes te deben ("3 personas te deben").
-- **Cada préstamo con sus iniciales**, lo devuelto en verde, la fecha pactada en rojo o ámbar, "Solo seguimiento" como etiqueta y "Me pagó" bajo el círculo; sale la nota "Toca el círculo".
-- **"+ Registrar un préstamo" cierra la lista** y el puente "¿Tú le debes a alguien? Eso va en Gastos › Deudas" lleva a Deudas.
-- **Nadie te debe**: bajo el banner, el vale vacío dibujado, "Nadie te debe dinero", un solo botón y el puente.
-- Pruebas: E2E de la vista, el vacío y 320 px al 130 % (`mis-cuentas-papel.test.js`); `personales-telefono` y `movil-mv2` a la vista nueva (la del ojo de toda pantalla exime a Me deben vacío, que no tiene montos). Unitarias 6639/6639 (2 saltadas por la fecha), E2E 701/701 (3 saltadas; "dos dispositivos abiertos" de `nube` pasó al reintento; la del ojo de `movil-mv2` se ajustó al vacío y su archivo pasó entero) con `--workers=2`.
-
-### feat(cuentas): MCD.1e, la tarjeta de crédito en su papel · 2026-12-02
-
-[ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D7. Fichas: [`contexto/mis-cuentas.md`](contexto/mis-cuentas.md), [`contexto/deudas.md`](contexto/deudas.md). SW v885.
-
-- **La ficha de la tarjeta** (en Mis cuentas y en Deudas): sello "Tarjeta de crédito", la tarjeta dibujada con su banco y su cupo, "Te queda disponible" con el medidor "Usaste $1.250.000 de tu cupo", "Pagar $350.000" y en par "Sacar un avance" y "Ver en Deudas".
-- **Agregarla pregunta el cupo, lo que debes, la cuota y su día**: el papel dibuja la tarjeta y, bajo "Debes hoy", lo disponible o "Pasaste el cupo por" en rojo; "Guardar tarjeta" con la nota de que queda en Deudas.
-- `ui/papel.js` gana `htmlTarjetaPapel` y `htmlMedidorPapel`; la cabecera de la ficha de toda deuda baja el nombre bajo la papelera a 320 px.
-- Pruebas: E2E del alta de punta a punta y de la ficha (`mis-cuentas-papel.test.js`); `tarjeta-en-mis-cuentas` y `formularios-telefono` al papel de la tarjeta. Unitarias 6639/6639 (2 saltadas por la fecha), E2E 699/699 (3 saltadas; "dos dispositivos abiertos" de `nube` pasó al reintento) con `--workers=2`.
-
-### feat(cuentas): MCD.1d, la cuota de manejo y los datos para recibir en el papel · 2026-12-02
-
-[ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D3. Ficha: [`contexto/mis-cuentas.md`](contexto/mis-cuentas.md). SW v884.
-
-- **"Cuota de manejo" pregunta cuánto y qué día** (teclado de Finko y la rejilla de días) y queda en su renglón: "$18.000 el día 5". "Quitar la cuota" la saca.
-- **"Datos para que te consignen" pregunta la llave por tipo** en pastillas, con "+ Otra llave" y "+ N.° de cuenta"; el renglón dice "Tu llave de correo" o, con varios, cada uno.
-- **El motor gana dos atributos**: `data-opcional-abre` (la ficha de un opcional prende su interruptor y recorre sus preguntas) y `data-saltar-quita` (saltar apaga ese interruptor). Desde la ficha, el renglón de la cuota y "Número de cuenta" abren su pregunta (`abrirEnPaso`).
-- Escritorio no cambia: el interruptor y los campos de siempre (`smoke`, `llaves`).
-- Pruebas: E2E de la cuota y la llave de punta a punta (con el gasto fijo de la cuota), "Quitar la cuota" y la ficha (`mis-cuentas-papel.test.js`); unitaria de las preguntas ocultas y sus renglones. Unitarias 6639/6639 (2 saltadas por la fecha), E2E 697/697 (3 saltadas) con `--workers=2`.
-
-### feat(cuentas): MCD.1c, agregar una cuenta en papel · 2026-12-02
-
-[ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D3 a D5. Ficha: [`contexto/mis-cuentas.md`](contexto/mis-cuentas.md). SW v883.
-
-- **Retoma un borrador sin commitear** que la otra máquina dejó preparado en el `main` de OneDrive (11 h quieto): se llevó a un worktree, se revisó contra el lienzo y se completó.
-- **"Agregar" sin pasos** y el formulario de la cuenta en papel azul: el sello dice qué es, quién con su logo, "Tienes hoy" y el 4x1000 con sus dos opciones explicadas.
-- **El efectivo es una pregunta y su botón guarda**: `data-seguir-guarda` en `ui/preguntas.js` sirve a cualquier papel de una sola pregunta.
-- **"Guardaste Banco de Bogotá"** con "Tu dinero en cuentas sube a" y "Ver" (abre la ficha); la fila nueva va arriba con "Nueva" hasta salir de la sección.
-- **Todo aviso con acción** baja la acción y la ✕ a su renglón cuando no caben (320 px al 130 %): antes partía palabras.
-- "Nueva" va en el `::after` del saldo: un `<span>` oculto entraba en el texto de la cifra en escritorio. Se poda `.guardado-aqui` (sin uso desde MCD.1b).
-- Pruebas: unitarias del papel y de "Nueva" (`mis-cuentas-papel.test.js`); E2E de ahorros y efectivo de punta a punta (`mis-cuentas-papel.test.js`); `formularios-telefono`, `registrar-sheet` y `movil-mv2` al título "Agregar", sin pasos, y al papel. Unitarias 6638/6638 (2 saltadas por la fecha), E2E 694/694 (3 saltadas) con `--workers=2`.
-
-### feat(cuentas): MCD.1b, la ficha de la cuenta es su papel · 2026-12-02
-
-[ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D6. Ficha: [`contexto/mis-cuentas.md`](contexto/mis-cuentas.md). SW v882.
-
-- **La hoja de la cuenta es el papel "Cuenta"** (o "Efectivo"), en azul: quién, "Tienes", el 4x1000, la cuota de manejo, "Para recibir" con "Copiar" y "Guardado aquí"; lo que falta, en "Agrega si quieres". Abajo, "Ver sus movimientos"; la papelera, junto a la ✕.
-- **Cada renglón abre "Editar cuenta" en su pregunta** con el valor puesto: `abrirEnPaso` pasa a `ui/preguntas.js` y lo usan Mis cuentas y Deudas.
-- **Eliminar dice qué cambia**: "Tu dinero en cuentas −$2.400.000" y, con cuota de manejo, que deja tus fijos.
-- **"Guardado aquí" dice si está dentro del saldo o si ya salió**, con su bolsillo. El dato enmascarado de "Para recibir" se sigue viendo al tocarlo; la zona táctil del renglón no tapa "Copiar".
-- Pruebas: unitarias de la ficha y de los efectos (`tesoreria.test.js`, `mis-cuentas-papel.test.js`); E2E de la ficha, el paso del saldo, eliminar y 320 px al 130 % (`mis-cuentas-papel.test.js`); `guardado-en`, `llaves` y `movil-mv2` al papel. `miles.test.js` toca "Tienes" (la ficha tiene varios renglones de editar). Unitarias 6636/6636 (2 saltadas por la fecha), E2E 692/692 (3 saltadas) con `--workers=2`.
-
-### feat(cuentas): MCD.1a, la vista de Mis cuentas del lienzo · 2026-12-02
-
-[ADR 210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md) D1, D2 y D13; abre la iniciativa MCD.1 (pedido directo con el lienzo "Finko · Mis cuentas y Me deben"). Ficha: [`contexto/mis-cuentas.md`](contexto/mis-cuentas.md), podada bajo su techo. SW v881.
-
-- **La cabecera vuelve a tener la frase y el "+"** en esta sección (revisa el ADR 157 D2 solo aquí); sin cuentas, ni el ojo ni el "+".
-- **El orden es del CSS**: la sección es una columna flexible y "Tus tarjetas" sube con `order` bajo "Transferir o retirar"; el marcado y escritorio no cambian. "Solo informativo" se ve por fin bajo 1440 px (`.tesoreria-lb` lo ocultaba desde el ADR 080).
-- **"Transferir o retirar" abre la hoja de registrar en "¿A dónde fue el dinero?"** (acción `registrar-transferir`); escritorio sigue con sus dos botones.
-- **La fila del ingreso dice cuándo llega y a qué cuenta**; la hoja de la fila sigue con cuántos días faltan (la parte corta es `data-solo-fila`).
-- **"Reparte tus $X" es la tarjeta de siempre compactada**, con su botón cubriéndola: una fila aparte duplicaba la acción y los E2E de escritorio tocaban la oculta.
-- **El 4x1000 nombra la cuenta** ("desde Davivienda") y pierde la frase de la nómina y la AFC: es el único texto que cambia también en escritorio.
-- **Un nombre igual al banco no se repite ni se corta**; a 320 px con la letra al 130 % la cifra baja a su renglón.
-- `pnpm capturas` saca Mis cuentas, sus fichas y sus formularios, y Me deben; `FK_COMPLETA=1` saca la página entera.
-- Pruebas: unitarias nuevas en `mis-cuentas-papel.test.js`; E2E nuevo `mis-cuentas-papel.test.js` (la vista, sus dos salidas, el vacío y 320 px al 130 %); `tesoreria.test.js`, `detalle-fila.test.js`, `a11y.test.js` y `movil-mv2.test.js` al lienzo. Las E2E que tocaban "Transferir entre cuentas" o "Retirar efectivo" en el teléfono (`retiro`, `retiro-tarjeta`, `movil-mv2`) pasan por la fila; la de GAS.4a mira Metas; la del 4x1000 de `smoke.test.js`, el texto nuevo. Unitarias 6633/6633 (2 saltadas por la fecha), E2E 689/689 (3 saltadas) con `--workers=2`.
-
-> Las entradas del 1 de diciembre viven en [`changelog/2026-12.md`](changelog/2026-12.md) (rotación forzada, AHO.4d).
+> Las entradas del 1 y el 2 de diciembre viven en [`changelog/2026-12.md`](changelog/2026-12.md) (rotaciones forzadas, AHO.4d y ENT.2).

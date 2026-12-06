@@ -35,11 +35,12 @@ import { resolverMarca, marcaEnCategoriaAgenda, marcaPorId, tejaMarca } from '..
 import { htmlFilaPapel, fechaPapel, saleDePapel, apilarParPapel, htmlTarjetaPapel, htmlMedidorPapel } from '../../ui/papel.js';
 import { renderBannerProposito } from '../../ui/proposito.js';
 import { abrirEnPaso } from '../../ui/preguntas.js';
+import { marcarCambios } from '../../ui/hojas.js';
 import { prefijoMesBloque } from '../../infra/mes-bloque.js';
 import { esCategoriaAgenda, datoPagoDeFijo, DATO_PAGO_FIJO_OTROS } from '../../core/constants.js';
 import { validarCategoriaPersonalizada } from '../gastos/logic.js';
 import { pagosPendientesDelMes, resumenObligaciones, tituloObligaciones } from '../../infra/estado-obligacion.js';
-import { validarCompromiso, datosDeFormaPago, avisoTasaAlta, normalizarCompromiso, validarAbono, ajustarMontoAbono, consecuenciaDeAbono, detectarDeudaCreciente, filtrarDeudasPagables, compararEstrategias, simularRenegociacion, simularConsolidacion, repartirExtraEnCuotas, tasaMensualToEA, tasaMensualDecimal, reversionAvancesAlBorrar, validarAvance, normalizarAvance, aplicarAvance, costoDeAvance, textoCostoDeAvance, leerTasaEscrita, erroresTasaEscrita, esTarjetaOperable, cuentaEfectivoNueva, EFECTIVO_NUEVO, tasaEADe, deudasSimulables, deudasUnibles, efectoAbonoUnico } from './logic.js';
+import { validarCompromiso, datosDeFormaPago, avisoTasaAlta, avisoTasaBaja, normalizarCompromiso, validarAbono, ajustarMontoAbono, consecuenciaDeAbono, detectarDeudaCreciente, filtrarDeudasPagables, compararEstrategias, simularRenegociacion, simularConsolidacion, repartirExtraEnCuotas, tasaMensualToEA, tasaMensualDecimal, reversionAvancesAlBorrar, validarAvance, normalizarAvance, aplicarAvance, costoDeAvance, textoCostoDeAvance, leerTasaEscrita, erroresTasaEscrita, esTarjetaOperable, cuentaEfectivoNueva, EFECTIVO_NUEVO, tasaEADe, deudasSimulables, deudasUnibles, efectoAbonoUnico } from './logic.js';
 import {
   renderHeroCompromisos,
   renderListaCompromisos,
@@ -740,6 +741,51 @@ function _wireCondicionesColapsable(body) {
       aviso.textContent = texto ?? '';
       aviso.hidden = !texto;
     });
+  }
+  // ENT.2 (ADR 218 D6): 0,28 % E.A. es casi siempre 28 %: la bandeja ofrece
+  // la corrección y deja seguir con lo escrito.
+  const baja = body.querySelector('#comp-tasa-baja');
+  if (tasa && baja) {
+    let dejada = null;
+    const usar = baja.querySelector('[data-tasa-baja="usar"]');
+    const dejar = baja.querySelector('[data-tasa-baja="dejar"]');
+    const pintar = () => {
+      const a = avisoTasaBaja({ tipo, tasa: tasa.value });
+      const ver = Boolean(a) && tasa.value !== dejada;
+      baja.hidden = !ver;
+      tasa.closest('.form-group')?.classList.toggle('form-group--ambar', ver);
+      if (!ver) return;
+      baja.querySelector('#comp-tasa-baja-t').textContent = a.texto;
+      usar.textContent = `Usar ${a.propuesta} %`;
+      usar.dataset.valor = a.valor;
+      dejar.textContent = `Dejar ${a.escrita} %`;
+    };
+    tasa.addEventListener('input', pintar);
+    baja.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-tasa-baja]');
+      if (!b) return;
+      if (b.dataset.tasaBaja === 'usar') {
+        // En el teléfono la tasa se ve con coma; en escritorio es un número.
+        tasa.value = tasa.type === 'text' ? usar.dataset.valor.replace('.', ',') : usar.dataset.valor;
+        tasa.dispatchEvent(new Event('input', { bubbles: true }));
+        if (e.isTrusted) marcarCambios(tasa);
+      } else {
+        dejada = tasa.value;
+        pintar();
+      }
+    });
+  }
+  // ENT.2 (ADR 218 D5): el interés mensual dice cuánto es al año.
+  const equivale = body.querySelector('#comp-tasa-equivale');
+  if (tasa && equivale) {
+    const pintar = () => {
+      const n = Number(String(tasa.value).replace(',', '.'));
+      const ver = Number.isFinite(n) && n > 0;
+      equivale.hidden = !ver;
+      if (ver) equivale.textContent = `Equivale a ${(Math.round(tasaMensualToEA(n / 100) * 1000) / 10).toLocaleString('es-CO', { maximumFractionDigits: 1 })} % efectivo anual`;
+    };
+    tasa.addEventListener('input', pintar);
+    pintar();
   }
   const trigger = body.querySelector('.form-disclosure__trigger');
   const panel   = body.querySelector('.form-disclosure__panel');

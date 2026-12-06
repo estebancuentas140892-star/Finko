@@ -507,6 +507,7 @@ export function renderFormPersonal({ prestamo = null } = {}) {
         <label for="pers-tasa" class="label">Interés mensual (%) <span class="form-optional">Opcional</span></label>
         <input id="pers-tasa" name="tasa" class="input" type="number"
                min="0" max="100" step="0.1" placeholder="Ej. 2"
+               data-teclado="porcentaje" data-teclado-unidad="mensual" data-teclado-max="3"
                inputmode="decimal"
                value="${prestamo && tieneInteres(prestamo) ? prestamo.tasa : ''}" />
         <p class="form-hint">Se calcula sobre el capital pendiente; cada pago cubre primero el interés.</p>

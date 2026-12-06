@@ -614,9 +614,10 @@ function _formInversionPapel(fechaInicio, inversion) {
                required aria-required="true" value="${miles(inversion ? Number(inversion.monto) || '' : '')}" />
       </div>${origen}
       <div class="form-group inv-tasa" data-opcional="Tasa" data-pregunta-id="tasa" data-titulo-opcional="¿Qué tasa te dan?"
-           data-ayuda="La efectiva anual (EA) que dice tu CDT." data-papel-mas-sub="Lo que te dan al año" data-papel-en-tarjeta data-resumen-sufijo=" % EA">
+           data-ayuda="La efectiva anual (EA) que dice tu CDT." data-papel-mas-sub="Lo que te dan al año" data-papel-en-tarjeta data-resumen-sufijo=" % EA"
+           data-atajos='[{"t":"Es variable","v":0,"u":" %"}]'>
         <label for="inv-tasa" class="label">Tasa efectiva anual</label>
-        <input id="inv-tasa" name="tasaEA" class="input" type="text" inputmode="decimal" data-teclado="decimal" data-teclado-max="3"
+        <input id="inv-tasa" name="tasaEA" class="input" type="text" inputmode="decimal" data-teclado="porcentaje" data-teclado-unidad="EA" data-teclado-decimales="2" data-teclado-max="3"
                autocomplete="off" placeholder="0" value="${_esc(tasa)}" />
       </div>
       <div class="form-group inv-plazo" data-opcional="Plazo" data-pregunta-id="plazo" data-titulo-opcional="¿A cuántos meses?"

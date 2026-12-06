@@ -1,6 +1,6 @@
 # ADR 218 - Un teclado para cada dato: una sola bandeja y el control según el dato
 
-**Estado:** Aceptada. En curso: ENT.1 aplicada el 2026-12-06; faltan ENT.2 a ENT.5.
+**Estado:** Aceptada. En curso: ENT.1 y ENT.2 aplicadas el 2026-12-06; faltan ENT.3 a ENT.5.
 **Fecha:** 2026-12-06
 **Autores:** el pedido de Esteban ("Realiza los cambios sugeridos en este enlace"), con el lienzo de Claude Design "Finko · Un teclado para cada dato" (`https://claude.ai/artifact/2D2WxWGhr8jfw8vJ1fJgFw`, fuera del repo; la arquitectura, los cuatro teclados, el texto nativo, las fechas, los estados, las transiciones, la adaptación al espacio, el mismo sistema en cada módulo y las pruebas de ancho); Claude Opus 5.5 (implementación).
 **Relación:** **Extiende** el teclado de Finko del [ADR 142](142-formularios-por-tarea.md) D3, la bandeja del papel del [ADR 208](208-papel-y-teclado.md) (el ícono de DEU.2) y del [ADR 209](209-un-papel-para-cada-operacion.md) D3 (la tira), y los modos de número del [ADR 216](216-formularios-de-ahorro-con-la-tarjeta-viva.md) D15. **Deja sin efecto** la escala propia del Límite ([ADR 196](196-los-limites-del-lienzo.md) D4 y [ADR 199](199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md) D12: teclas de 52 a 56). **Respeta** el [ADR 156](156-registrar-gasto-en-el-telefono-tablero-integral.md) D4 (Nuevo gasto sin salida al teclado del teléfono) y el contrato de siempre: cada campo guarda lo mismo, con el mismo formato, sin migración.
@@ -53,14 +53,33 @@ Nuevo gasto sigue sin salida y sin "Ocultar" (ADR 156 D4): su monto es una etapa
 
 Borrar quita el último dígito; **mantenerlo 550 ms** vacía la cifra (y vibra 12 ms si el teléfono puede). El toque que sigue a esa pulsación no borra de nuevo, y las teclas no abren el menú de mantener presionado.
 
+### D5. El teclado de porcentaje (ENT.2)
+
+Las tasas que se escriben (la de una deuda con entidad, "Te cobra interés" de una deuda con una persona, el interés de Me deben y la tasa de una inversión) abren el teclado de Finko en modo `porcentaje`: el del decimal, con la coma en el lugar de "000".
+
+- **El "%" y la unidad van pegados a la cifra** y aparecen con la primera tecla ("28,5 % E.A.", "2 % al mes"). La unidad la pone el formulario (`data-teclado-unidad`: `EA`, `mensual` o `anual`), nunca el teclado, y no entra al campo.
+- **La lectura dice la unidad completa**: "Veintiocho coma cinco por ciento efectivo anual" (`porcentajeEnPalabras`). El interés mensual de una deuda suma "Equivale a X % efectivo anual" (`tasaMensualToEA`, que el dominio ya tenía). Me deben no la suma: su dominio no calcula la equivalencia.
+- **Se ve con coma y se guarda con punto.** El campo muestra "28,5"; el formulario entrega "28.5" con el evento `formdata`, que dispara `new FormData(form)` (`entregarConPunto`). Todo guardado y toda validación de estos formularios leen `FormData`, así que `validar*`, `normalizar*` y el motor de deudas leen lo mismo de siempre. Nadie divide entre 100. Lo que el campo traía al editar ("28.5") se muestra con coma.
+- **Hasta 3 enteros y los decimales del campo** (`data-teclado-decimales` o su `step`): 2 en deudas, 1 en Me deben. La coma se apaga después de escribirla y los números se apagan con los decimales llenos (`kp__k--off`, `aria-disabled`).
+- **La inversión** usa E.A. y 2 decimales, aunque el lienzo dice "al año" y 1: su tarjeta viva ya dice "10,2 % EA" y los CDT traen dos decimales, que `normalizarInversion` conserva. Su ficha "Es variable · 0 %" sale de la ayuda que ya existía.
+- En la tarjeta viva (`data-papel-en-tarjeta`) la cifra ya se ve arriba: allí no se repiten la unidad ni la lectura.
+
+**Alternativas descartadas:** escribir punto en el campo (lo que dejaba `mejorarNumero`: la pantalla diría "28.5", que en Colombia es otra cosa); una cifra pintada encima del campo (el cursor y el teclado del teléfono quedan desalineados); convertir en cada dominio al guardar (cinco lugares para el mismo cambio).
+
+### D6. Un aviso para la tasa demasiado baja (ENT.2)
+
+Escribir 0,28 pensando en 28 % es el error más común. **Solo en la tasa E.A. de una entidad, por debajo de 1 %**, el renglón va en ámbar y el aviso dice "0,28 % E.A. es muy bajo para un crédito. ¿Es 28 %?", con dos botones: **"Usar 28 %"** (escribe la corrección) y **"Dejar 0,28 %"** (respeta lo escrito y el aviso se va). Nunca corrige solo (ADR 142 D9), no bloquea y no cambia `validarCompromiso`. La regla es pura: `avisoTasaBaja({ tipo, tasa })`. La tasa del avance de una tarjeta llega con ENT.4, en su mini-hoja.
+
 ## Consecuencias
 
 - `htmlTecladoFinko({ icono, ocultar })` arma la cabecera; `montarTecladoFinko` escucha "Ocultar" y el borrar mantenido, y vigila la bandeja que lo contiene. `recogerBandeja(bandeja, recoger, { pregunta, valor })`, `escritoEnBarra(valor, modo)` y `tecladoALaVista(bandeja)` son públicas.
 - La pregunta de la barra sale de `[data-bandeja-q]` o del título del motor (`[data-preguntas-t]`).
 - Las pruebas E2E que buscaban el enlace "Usar el teclado del teléfono" en Monto · Revisar o la falta de salida en el Límite cambian por el ícono.
+- ENT.2: `UNIDADES_TASA`, `porcentajeEnPalabras`, `decimalesDe` y `entregarConPunto` son públicas en `ui/teclado-finko.js`; `escritoEnBarra` recibe la unidad. En el motor de preguntas, `_vestirPorcentaje` pone la cifra con su unidad y su lectura, y el teclado de una tasa anidada va dentro de su grupo (el interés de una persona se esconde con su interruptor). `mejorarNumero` deja el modo del teclado de Finko y, en una tasa, cambia el punto por coma.
 
 ## Pruebas
 
 - Unitarias (`teclado-finko.test.js`): la cabecera con sus dos nombres, sin cabecera cuando no hay salida, `escritoEnBarra`, recoger y abrir con lo escrito intacto, el aviso `bandeja:cambio`, el borrar mantenido y el toque corto.
 - E2E (`bandeja-unica.test.js`, 393 x 852 y 360 x 740): las teclas de 52 y 46, los dos botones sin tapar la pregunta, axe y zonas de 44 en la bandeja abierta y recogida, "Ocultar" y la barra, el gesto que recoge sin cerrar la hoja (y el corto que no), la pregunta siguiente con la bandeja abierta, el borrar mantenido, Monto · Revisar con el ícono que va y vuelve, y la bandeja suelta del Ingreso fijo. `gastos-pestanas.test.js`: el Límite con el ícono y "Ocultar".
+- ENT.2, unitarias: `porcentajeEnPalabras` con sus tres unidades, `decimalesDe`, la coma y los números apagados, un decimal en Me deben, lo que el campo traía y `FormData` con punto (`teclado-finko.test.js`); `avisoTasaBaja` (`compromisos.test.js`); la tasa de la inversión en modo porcentaje (`inversiones.test.js`). E2E (`teclado-porcentaje.test.js`): la tasa E.A. con su unidad, su lectura y sus teclas apagadas, guardada como 0.285; el aviso de 0,28 con "Usar 28 %" y "Dejar"; el interés de Me deben con un decimal; axe en cada uno.
 - Falta el teléfono real (Redmi con la letra al 115 % y un iPhone), como pide el ADR 142.

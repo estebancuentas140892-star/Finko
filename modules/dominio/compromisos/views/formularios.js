@@ -1437,14 +1437,22 @@ ${tarjeta ? '' : cupoHtml}
 
       ${frecuencia}
 
-      <div class="form-group" id="grupo-comp-tasa" data-opcional="Tasa de interés" data-papel-sugerida data-resumen-sufijo=" % efectivo anual">
+      <div class="form-group" id="grupo-comp-tasa" data-opcional="Tasa de interés" data-papel-sugerida data-resumen-sufijo=" % E.A.">
         <label for="comp-tasa" class="label">Tasa de interés anual (% E.A.) <span class="form-optional">Opcional</span></label>
         <input id="comp-tasa" name="tasa" class="input" type="number" min="0" max="200" step="0.01" placeholder="28.5"
+               data-teclado="porcentaje" data-teclado-unidad="EA" data-teclado-max="3"
                aria-describedby="comp-tasa-hint" autocomplete="off" value="${vTasa}" />
         <input type="hidden" name="tasaUnidad" value="EA" />
         <p id="comp-tasa-hint" class="form-hint">Está en tu extracto o en la app del banco.
           <button type="button" class="ayuda-tino__btn" data-mini-ayuda="comp-tasa-ayuda" aria-label="¿Dónde encuentro la tasa?"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></button></p>
         <p class="aviso-ambar" id="comp-tasa-aviso" role="status" hidden></p>
+        <div class="aviso-ambar aviso-tasa-baja" id="comp-tasa-baja" role="group" aria-labelledby="comp-tasa-baja-t" hidden>
+          <p class="aviso-tasa-baja__t" id="comp-tasa-baja-t" role="status"></p>
+          <div class="aviso-tasa-baja__b">
+            <button type="button" class="btn btn-secondary" data-tasa-baja="usar"></button>
+            <button type="button" class="btn btn-ghost" data-tasa-baja="dejar"></button>
+          </div>
+        </div>
       </div>
 
       <div class="form-group" data-opcional="Cuotas que faltan" data-resumen-sufijo=" cuotas"${tarjeta ? ' hidden' : ''}>
@@ -1569,8 +1577,10 @@ ${tarjeta ? '' : cupoHtml}
         <div class="form-group" id="grupo-comp-tasa-valor"${cobra ? '' : ' hidden'}>
           <label for="comp-tasa" class="label">Tasa de interés mensual (%)</label>
           <input id="comp-tasa" name="tasa" class="input" type="number" min="0" max="100" step="0.01" placeholder="10"
+                 data-teclado="porcentaje" data-teclado-unidad="mensual" data-teclado-max="3"
                  autocomplete="off" value="${cobra ? vTasa : ''}" />
           <input type="hidden" name="tasaUnidad" value="mensual" />
+          <p class="kp-cifra__equivale" id="comp-tasa-equivale" hidden></p>
           <p class="aviso-ambar" id="comp-tasa-aviso" role="status" hidden></p>
         </div>
       </div>

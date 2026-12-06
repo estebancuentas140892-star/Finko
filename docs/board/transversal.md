@@ -28,10 +28,10 @@
 
 #### ENT - Un teclado para cada dato (ADR 218)
 - Prioridad  : alta
-- Estado     : pendiente (ENT.1 cerrada)
+- Estado     : pendiente (ENT.1 y ENT.2 cerradas)
 - Área       : ambos
 - Objetivo   : que cada número del teléfono abra el teclado de Finko con su juego de teclas, y cada texto el del teléfono que le sirve.
-- Rebanadas  : ENT.2 porcentaje (las tasas de deuda, Me deben y avance: coma, unidad, lectura y avisos ámbar); ENT.3 cantidad (cuotas que faltan, plazo, meses del fondo, con unidad, mínimos y fichas); ENT.4 montos sueltos en una mini-hoja con la bandeja (comisiones de retiro y avance); ENT.5 texto por propósito y saltar a mes y año en el calendario.
+- Rebanadas  : ENT.3 cantidad (cuotas que faltan, plazo, meses del fondo, con unidad, mínimos y fichas); ENT.4 montos sueltos en una mini-hoja con la bandeja (comisiones de retiro y avance); ENT.5 texto por propósito y saltar a mes y año en el calendario.
 - Secciones  : Deudas, Me deben, Mis cuentas, Inversión, Ahorro, Calendario de Finko
 - Archivos   : `modules/ui/teclado-finko.js`, `modules/ui/captura-telefono.js`, `modules/ui/preguntas.js`, `modules/ui/calendario-finko.js`, los formularios de cada dominio
 - Depende de : nada

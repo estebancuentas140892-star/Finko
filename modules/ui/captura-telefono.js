@@ -287,7 +287,8 @@ export function mejorarFecha(input, form) {
 /**
  * Un `type="number"` (una tasa) pasa a texto con el teclado numérico del
  * teléfono, sin las flechas del sistema. La coma se escribe como punto, que
- * es lo que leen `validar*` y `normalizar*`.
+ * es lo que leen `validar*` y `normalizar*`. ENT.2 (ADR 218 D5): una tasa con
+ * el teclado de porcentaje se ve con coma y entrega punto (`entregarConPunto`).
  *
  * @param {HTMLInputElement} input
  */
@@ -296,10 +297,13 @@ export function mejorarNumero(input) {
   input.dataset.finko = '';
   const decimal = String(input.step || '').includes('.') || input.step === 'any';
   input.type = 'text';
-  input.inputMode = decimal ? 'decimal' : 'numeric';
+  // ENT.2 (ADR 218): con el teclado de Finko montado, su modo manda.
+  if (!('teclado' in input.dataset)) input.inputMode = decimal ? 'decimal' : 'numeric';
   input.autocomplete = 'off';
+  const coma = input.dataset.teclado === 'porcentaje';
   input.addEventListener('input', () => {
-    if (input.value.includes(',')) input.value = input.value.replace(/,/g, '.');
+    if (coma) { if (input.value.includes('.')) input.value = input.value.replace(/\./g, ','); }
+    else if (input.value.includes(',')) input.value = input.value.replace(/,/g, '.');
   });
 }
 

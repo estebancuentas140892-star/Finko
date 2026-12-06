@@ -18,7 +18,13 @@
  *
  * Solo bajo 1024 px: en escritorio el campo es el de siempre.
  *
- * - Puras: `aplicarTecla` (qué produce cada tecla) y `montoEnPalabras`.
+ * ENT.2 (ADR 218 D5): el modo `porcentaje` es el decimal con el "%" y la
+ * unidad a la vista ("28,5 % E.A."). El campo se ve con coma y el formulario
+ * entrega punto ("28.5", evento `formdata`), como el que dejaba
+ * `mejorarNumero`; la lectura dice la unidad completa.
+ *
+ * - Puras: `aplicarTecla` (qué produce cada tecla), `montoEnPalabras` y
+ *   `porcentajeEnPalabras`.
  * - DOM: `htmlTecladoFinko` y `montarTecladoFinko`.
  */
 
@@ -133,6 +139,50 @@ export function montoEnPalabras(monto) {
   return texto.charAt(0).toUpperCase() + texto.slice(1);
 }
 
+/**
+ * ENT.2 (ADR 218 D5): la unidad de una tasa la pone el formulario
+ * (`data-teclado-unidad`), no el teclado: lo corto va junto a la cifra y lo
+ * largo en la lectura.
+ */
+export const UNIDADES_TASA = Object.freeze({
+  EA:      { corta: '% E.A.',   palabras: 'por ciento efectivo anual' },
+  mensual: { corta: '% al mes', palabras: 'por ciento al mes' },
+  anual:   { corta: '% al año', palabras: 'por ciento al año' },
+});
+
+/** De 0 a 999 sin apocopar: "uno", "veintiuno", "ciento uno". */
+function _enteroEnPalabras(n) {
+  if (n === 0) return 'cero';
+  return _hasta999(n).replace(/veintiún$/, 'veintiuno').replace(/(^|\s)un$/, '$1uno');
+}
+
+/**
+ * Una tasa en palabras: "Veintiocho coma cinco por ciento efectivo anual",
+ * "Diez por ciento al mes", "Cero coma cero cinco por ciento al año". Pura.
+ * Acepta coma o punto; lo que no es una tasa de hasta 999 devuelve ''.
+ *
+ * @param {string|number} valor
+ * @param {'EA'|'mensual'|'anual'|string} [unidad]
+ * @returns {string}
+ */
+export function porcentajeEnPalabras(valor, unidad = 'EA') {
+  const s = String(valor ?? '').trim().replace('.', ',');
+  if (!/^\d{1,3}(,\d*)?$/.test(s)) return '';
+  const [e, d = ''] = s.split(',');
+  let texto = _enteroEnPalabras(Number(e));
+  if (d) {
+    const ceros = d.match(/^0*/)[0].length;
+    const partes = Array(ceros).fill('cero');
+    if (d.length > ceros) partes.push(_enteroEnPalabras(Number(d.slice(ceros))));
+    texto += ` coma ${partes.join(' ')}`;
+  }
+  texto += ` ${UNIDADES_TASA[unidad]?.palabras ?? 'por ciento'}`;
+  return texto.charAt(0).toUpperCase() + texto.slice(1);
+}
+
+/** ¿El modo escribe una coma? */
+const _conComa = (modo) => modo === 'decimal' || modo === 'porcentaje';
+
 // ── DOM ──────────────────────────────────────────────────────────
 
 const _esMovil = () => window.matchMedia?.(MQ_MOVIL).matches === true;
@@ -166,15 +216,16 @@ function _preguntaDe(bandeja) {
  *   teclado" (`ocultar`, que por defecto va con `icono`).
  *   `modo` (AHO.4h, ADR 216 D15): lo que no es dinero. `'decimal'` (una
  *   tasa) cambia "000" por la coma; `'entero'` (meses) lo deja vacío.
+ *   ENT.2: `'porcentaje'` tiene las teclas del decimal.
  * @returns {string}
  */
 export function htmlTecladoFinko({ etiqueta = '', sistema = true, icono = false, modo = '', ocultar = icono } = {}) {
-  const nombre = etiqueta || (modo ? 'Teclado para escribir el número' : 'Teclado para escribir el monto');
+  const nombre = etiqueta || (modo === 'porcentaje' ? 'Teclado para escribir la tasa' : modo ? 'Teclado para escribir el número' : 'Teclado para escribir el monto');
   const tecla = (t) => {
     if (t === 'borrar') {
       return `<button type="button" class="kp__k kp__k--suave" data-tecla="borrar" aria-label="Borrar"><svg class="icon" aria-hidden="true"><use href="#i-borrar"/></svg></button>`;
     }
-    if (t === '000' && modo === 'decimal') return '<button type="button" class="kp__k kp__k--suave" data-tecla="," aria-label="Coma">,</button>';
+    if (t === '000' && _conComa(modo)) return '<button type="button" class="kp__k kp__k--suave" data-tecla="," aria-label="Coma">,</button>';
     if (t === '000' && modo === 'entero') return '<span class="kp__k kp__k--nada" aria-hidden="true"></span>';
     if (t === '000') return '<button type="button" class="kp__k kp__k--suave" data-tecla="000" aria-label="000, tres ceros">000</button>';
     return `<button type="button" class="kp__k" data-tecla="${t}">${t}</button>`;
@@ -195,19 +246,59 @@ export function htmlTecladoFinko({ etiqueta = '', sistema = true, icono = false,
 }
 
 /**
- * Lo que dice la barra recogida de lo escrito: "$320.000", "28,5", "24" o
- * "Sin escribir". Pura salvo `f`.
+ * Lo que dice la barra recogida de lo escrito: "$320.000", "28,5 % E.A.",
+ * "24" o "Sin escribir". Pura salvo `f`.
  * @param {string} valor El valor del campo.
- * @param {''|'decimal'|'entero'|string} [modo]
+ * @param {''|'decimal'|'entero'|'porcentaje'|string} [modo]
+ * @param {string} [unidad] La de una tasa (`UNIDADES_TASA`).
  * @returns {string}
  */
-export function escritoEnBarra(valor, modo = '') {
+export function escritoEnBarra(valor, modo = '', unidad = '') {
   const v = String(valor ?? '').trim();
   if (!modo) {
     const n = desdeMiles(v) ?? 0;
     return n > 0 ? f(n) : 'Sin escribir';
   }
-  return v ? v.replace('.', ',') : 'Sin escribir';
+  if (!v) return 'Sin escribir';
+  const u = modo === 'porcentaje' ? ` ${UNIDADES_TASA[unidad]?.corta ?? '%'}` : '';
+  return `${v.replace('.', ',')}${u}`;
+}
+
+/** Los campos que ya entregan su cifra con punto. */
+const _conPunto = new WeakSet();
+
+/**
+ * ENT.2 (ADR 218 D5): una tasa se ve con coma ("28,5") y el formulario la
+ * entrega con punto ("28.5"), que es lo que leen `validar*` y `normalizar*`.
+ * `new FormData(form)` dispara `formdata` en el formulario: ahí se cambia la
+ * coma, sin tocar lo que se ve. Lo que el campo ya traía se pasa a coma.
+ * @param {HTMLInputElement} campo
+ */
+export function entregarConPunto(campo) {
+  if (_conPunto.has(campo)) return;
+  _conPunto.add(campo);
+  if (campo.type === 'text') campo.value = campo.value.replace('.', ',');
+  const form = campo.form;
+  if (!form || !campo.name) return;
+  form.addEventListener('formdata', (e) => {
+    const valores = e.formData.getAll(campo.name);
+    if (!valores.some(v => typeof v === 'string' && v.includes(','))) return;
+    e.formData.delete(campo.name);
+    for (const v of valores) e.formData.append(campo.name, typeof v === 'string' ? v.replace(',', '.') : v);
+  });
+}
+
+/**
+ * Cuántos decimales pide un campo: `data-teclado-decimales`, o los de su
+ * `step` (0.01, dos; 0.1, uno). Sin nada, dos.
+ * @param {HTMLInputElement} campo
+ * @returns {number}
+ */
+export function decimalesDe(campo) {
+  const propio = Number(campo.dataset.tecladoDecimales);
+  if (Number.isInteger(propio) && propio >= 0) return propio;
+  const paso = String(campo.getAttribute('step') ?? '');
+  return /^\d*\.\d+$/.test(paso) ? paso.split('.')[1].length : 2;
 }
 
 /**
@@ -315,17 +406,35 @@ export function montarTecladoFinko(raiz, campo, lectura = null, { vacio = '', si
   if (!raiz || !campo) return;
   const usarSistema = () => !_esMovil() || (sistema && S.config?.tecladoTelefono === true);
   const boton = raiz.querySelector('[data-kp-sistema]');
+  // ENT.2: el porcentaje escribe con coma y deja punto en el campo.
+  const unidad = campo.dataset.tecladoUnidad ?? '';
+  const decimales = modo === 'porcentaje' ? decimalesDe(campo) : modo === 'decimal' ? 2 : 0;
+  const escrito = () => (modo === 'porcentaje' ? campo.value.replace('.', ',') : campo.value).replace(/[^\d,]/g, '');
+  if (modo === 'porcentaje') entregarConPunto(campo);
+  // La coma va una sola vez; con los decimales llenos, los números se apagan.
+  const apagar = () => {
+    if (!_conComa(modo)) return;
+    const v = escrito();
+    const llenos = v.includes(',') && v.split(',')[1].length >= decimales;
+    for (const k of raiz.querySelectorAll('.kp [data-tecla]')) {
+      const t = k.dataset.tecla;
+      const off = t === ',' ? v.includes(',') || decimales === 0 : /^\d$/.test(t) && llenos;
+      k.classList.toggle('kp__k--off', off);
+      if (off) k.setAttribute('aria-disabled', 'true'); else k.removeAttribute('aria-disabled');
+    }
+  };
   const aplicarModo = () => {
     const sistema = usarSistema();
-    campo.inputMode = sistema ? (modo === 'decimal' ? 'decimal' : 'numeric') : 'none';
+    campo.inputMode = sistema ? (_conComa(modo) ? 'decimal' : 'numeric') : 'none';
     raiz.classList.toggle('kp-oculto', sistema);
     const dice = sistema ? 'Usar el teclado de Finko' : 'Usar el teclado del teléfono';
     if (boton?.classList.contains('kp__sistema--icono')) boton.setAttribute('aria-label', dice);
     else if (boton) boton.textContent = dice;
   };
   const leer = () => {
+    apagar();
     if (!lectura) return;
-    const palabras = montoEnPalabras(desdeMiles(campo.value) ?? 0);
+    const palabras = modo === 'porcentaje' ? porcentajeEnPalabras(campo.value, unidad) : montoEnPalabras(desdeMiles(campo.value) ?? 0);
     lectura.textContent = palabras || vacio;
     lectura.classList.toggle('pmonto__lee--vacia', !palabras);
   };
@@ -360,7 +469,8 @@ export function montarTecladoFinko(raiz, campo, lectura = null, { vacio = '', si
       if (vaciado && boton.dataset.tecla === 'borrar') { vaciado = false; return; }
       vaciado = false;
       if (modo) {
-        campo.value = aplicarTecla(campo.value.replace(/[^\d,]/g, ''), boton.dataset.tecla, { decimales: modo === 'decimal' ? 2 : 0, max });
+        const nuevo = aplicarTecla(escrito(), boton.dataset.tecla, { decimales, max });
+        campo.value = nuevo;
       } else {
         const digitos = String(desdeMiles(campo.value) ?? '');
         const nuevo = aplicarTecla(digitos, boton.dataset.tecla);
@@ -372,7 +482,7 @@ export function montarTecladoFinko(raiz, campo, lectura = null, { vacio = '', si
     }
     if (e.target.closest('[data-kp-ocultar]')) {
       if (document.activeElement === campo) campo.blur();
-      recogerBandeja(_bandejaDe(raiz), true, { pregunta: _preguntaDe(_bandejaDe(raiz) ?? raiz), valor: escritoEnBarra(campo.value, modo) });
+      recogerBandeja(_bandejaDe(raiz), true, { pregunta: _preguntaDe(_bandejaDe(raiz) ?? raiz), valor: escritoEnBarra(campo.value, modo, unidad) });
       return;
     }
     if (e.target.closest('[data-kp-sistema]')) {

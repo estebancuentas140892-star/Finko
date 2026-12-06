@@ -7,12 +7,14 @@
  *   `input`, rehace la lectura y deja elegir el teclado del teléfono.
  * - ENT.1 (ADR 218): la cabecera de la bandeja, la barra recogida y mantener
  *   "borrar".
+ * - ENT.2 (ADR 218 D5): el teclado de porcentaje, su lectura y sus teclas
+ *   apagadas.
  */
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import {
   aplicarTecla, montoEnPalabras, htmlTecladoFinko, montarTecladoFinko, DIGITOS_MAX,
-  escritoEnBarra, recogerBandeja, BORRAR_TODO_MS,
+  escritoEnBarra, recogerBandeja, BORRAR_TODO_MS, porcentajeEnPalabras, decimalesDe,
 } from '../../modules/ui/teclado-finko.js';
 import { S } from '../../modules/core/state.js';
 
@@ -308,5 +310,98 @@ describe('ENT.1 (ADR 218) - una sola bandeja', () => {
     borrar.click();
     vi.advanceTimersByTime(BORRAR_TODO_MS);
     expect(campo.value).toBe('12');
+  });
+});
+
+describe('ENT.2 (ADR 218 D5) - el teclado de porcentaje', () => {
+  const matchMediaReal = window.matchMedia;
+  afterEach(() => { window.matchMedia = matchMediaReal; });
+
+  const montar = (atributos = 'data-teclado-unidad="EA" step="0.01"') => {
+    window.matchMedia = () => ({ matches: true, addEventListener() {} });
+    document.body.innerHTML = `<input id="c" type="text" ${atributos} /><p id="lee"></p><div id="raiz">${htmlTecladoFinko({ modo: 'porcentaje' })}</div>`;
+    const raiz = document.getElementById('raiz');
+    const campo = document.getElementById('c');
+    const lectura = document.getElementById('lee');
+    montarTecladoFinko(raiz, campo, lectura, { modo: 'porcentaje', max: 3 });
+    return { raiz, campo, lectura, tocar: (t) => raiz.querySelector(`[data-tecla="${t}"]`).click() };
+  };
+
+  it('porcentajeEnPalabras dice la unidad completa y acepta coma o punto', () => {
+    expect(porcentajeEnPalabras('28,5', 'EA')).toBe('Veintiocho coma cinco por ciento efectivo anual');
+    expect(porcentajeEnPalabras('10', 'mensual')).toBe('Diez por ciento al mes');
+    expect(porcentajeEnPalabras('12.4', 'anual')).toBe('Doce coma cuatro por ciento al año');
+    expect(porcentajeEnPalabras('0,05', 'EA')).toBe('Cero coma cero cinco por ciento efectivo anual');
+    expect(porcentajeEnPalabras('21', 'EA')).toBe('Veintiuno por ciento efectivo anual');
+    expect(porcentajeEnPalabras('1', 'mensual')).toBe('Uno por ciento al mes');
+    expect(porcentajeEnPalabras('101,25', 'EA')).toBe('Ciento uno coma veinticinco por ciento efectivo anual');
+    expect(porcentajeEnPalabras('28,', 'EA')).toBe('Veintiocho por ciento efectivo anual');
+    expect(porcentajeEnPalabras('', 'EA')).toBe('');
+    expect(porcentajeEnPalabras('1234', 'EA')).toBe('');
+  });
+
+  it('decimalesDe lee data-teclado-decimales o el step del campo', () => {
+    const campo = document.createElement('input');
+    expect(decimalesDe(campo)).toBe(2);
+    campo.setAttribute('step', '0.1');
+    expect(decimalesDe(campo)).toBe(1);
+    campo.dataset.tecladoDecimales = '2';
+    expect(decimalesDe(campo)).toBe(2);
+  });
+
+  it('escribe con coma, el formulario entrega punto y lee la tasa en palabras', () => {
+    const { raiz, campo, lectura, tocar } = montar();
+    expect(raiz.querySelector('[data-tecla=","]')).not.toBeNull();
+    expect(raiz.querySelector('.kp').getAttribute('aria-label')).toBe('Teclado para escribir la tasa');
+    for (const t of ['2', '8', ',', '5']) tocar(t);
+    expect(campo.value).toBe('28,5');
+    expect(lectura.textContent).toBe('Veintiocho coma cinco por ciento efectivo anual');
+    expect(campo.inputMode).toBe('none');
+  });
+
+  it('la coma se apaga después de escribirla y los números con los decimales llenos', () => {
+    const { raiz, campo, tocar } = montar();
+    const coma = raiz.querySelector('[data-tecla=","]');
+    const cinco = raiz.querySelector('[data-tecla="5"]');
+    expect(coma.classList.contains('kp__k--off')).toBe(false);
+    tocar('2'); tocar(',');
+    expect(coma.getAttribute('aria-disabled')).toBe('true');
+    tocar('5'); tocar('5');
+    expect(campo.value).toBe('2,55');
+    expect(cinco.classList.contains('kp__k--off')).toBe(true);
+    tocar('7');
+    expect(campo.value).toBe('2,55');
+    tocar('borrar');
+    expect(cinco.classList.contains('kp__k--off')).toBe(false);
+  });
+
+  it('con un decimal en el step (Me deben) solo cabe uno; la coma sobre vacío empieza en cero', () => {
+    const { campo, tocar } = montar('data-teclado-unidad="mensual" step="0.1"');
+    tocar(','); tocar('5'); tocar('5');
+    expect(campo.value).toBe('0,5');
+  });
+
+  it('el formulario entrega la tasa con punto, aunque se vea con coma', () => {
+    window.matchMedia = () => ({ matches: true, addEventListener() {} });
+    document.body.innerHTML = `<form id="f"><input id="c" name="tasa" type="text" value="25.5" data-teclado-unidad="EA" /><input name="otro" value="1,5" /></form><div id="raiz">${htmlTecladoFinko({ modo: 'porcentaje' })}</div>`;
+    const campo = document.getElementById('c');
+    montarTecladoFinko(document.getElementById('raiz'), campo, null, { modo: 'porcentaje' });
+    expect(campo.value).toBe('25,5');
+    const datos = new FormData(document.getElementById('f'));
+    expect(datos.get('tasa')).toBe('25.5');
+    expect(datos.get('otro')).toBe('1,5');
+  });
+
+  it('lee lo que ya traía el campo con punto y la barra recogida dice la unidad', () => {
+    window.matchMedia = () => ({ matches: true, addEventListener() {} });
+    document.body.innerHTML = `<input id="c" type="text" value="12.4" data-teclado-unidad="EA" /><p id="lee"></p><div id="raiz">${htmlTecladoFinko({ modo: 'porcentaje' })}</div>`;
+    const campo = document.getElementById('c');
+    montarTecladoFinko(document.getElementById('raiz'), campo, document.getElementById('lee'), { modo: 'porcentaje' });
+    expect(document.getElementById('lee').textContent).toBe('Doce coma cuatro por ciento efectivo anual');
+    expect(campo.value).toBe('12,4');
+    document.querySelector('[data-tecla="5"]').click();
+    expect(campo.value).toBe('12,45');
+    expect(escritoEnBarra('28.5', 'porcentaje', 'EA')).toBe('28,5 % E.A.');
+    expect(escritoEnBarra('10', 'porcentaje', 'mensual')).toBe('10 % al mes');
   });
 });
