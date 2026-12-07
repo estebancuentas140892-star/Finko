@@ -14,6 +14,7 @@ import { renderIconoPicker } from '../../infra/icon-picker.js';
 import { htmlComparador, pieComparador } from '../../ui/comparador.js';
 import { estadoDeBolsa } from '../../infra/bolsas.js';
 import { ICONOS_CATEGORIA_PERSONALIZADA } from '../../core/constants.js';
+import { atributoSugerencias, NOTA_LISTA } from '../../infra/sugerencias-nombres.js';
 import { htmlFilaReserva } from './detalle.js';
 import {
   agruparApartadosPorUrgencia,
@@ -804,7 +805,7 @@ function _formApartadoPapel(frecuencia) {
           ${_tejasReserva()}
         </div>
       </div>
-      <div class="form-group" data-pregunta="¿Cómo se llama ese pago?" data-pregunta-id="nombre" data-papel-escribe
+      <div class="form-group" data-pregunta="¿Cómo se llama ese pago?" data-pregunta-id="nombre" data-papel-escribe data-letras${_sugierePlantillas()}
            data-ayuda="La matrícula, el seguro de la moto, la revisión." data-falta="Ponle un nombre a la reserva.">
         <label for="apartado-nombre" class="label deuda-escribe__k">¿Cómo se llama ese pago?</label>
         <textarea data-texto="entidad" id="apartado-nombre" name="nombre" class="input deuda-escribe__in" rows="1" data-enter-sigue
@@ -878,6 +879,17 @@ function _htmlVivaReserva() {
  * final, "Escribir otro" (su nombre se escribe en la tarjeta).
  * @returns {string}
  */
+/**
+ * GUI.5 (ADR 219 D6 y D7): en "Escribir otro", las plantillas como
+ * sugerencias: tocar una la elige, como su teja (pone el nombre y el ícono).
+ * @returns {string}
+ */
+function _sugierePlantillas() {
+  return atributoSugerencias(PLANTILLAS_APARTADO.map(p => ({
+    n: p.nombre, nota: NOTA_LISTA, icono: p.icono, elige: `plantilla=${p.nombre}`,
+  })));
+}
+
 function _tejasReserva() {
   const teja = (p, extra) => `
           <label class="teja-op reserva-teja${extra ? ' reserva-teja--extra' : ''}"${extra ? ' hidden' : ''}>

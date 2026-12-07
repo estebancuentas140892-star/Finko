@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-06. Última tarea cerrada: GUI.4, las sugerencias de Finko sobre las letras (ADR 219).
+> Revisado: 2026-12-06. Última tarea cerrada: GUI.5a, las letras en Metas, Reservas e Inversiones (ADR 219).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 6966/6966 (2026-12-06, GUI.4) |
-| Tests E2E | 886/888 (2 saltadas) (2026-12-06, GUI.4, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 6966/6966 (2026-12-06, GUI.5a) |
+| Tests E2E | 888/890 (2 saltadas) (2026-12-06, GUI.5a, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -25,8 +25,11 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**GUI.5a - las letras en Metas, Reservas e Inversiones, 2026-12-06**
+Nombres de meta, reserva (la plantilla se elige desde la sugerencia) e inversión con las letras; bajo 760 de alto, las teclas de función en 44 ([ADR 219](DECISIONS/219-captura-guiada.md) D5 y D7). SW v928.
+
 **GUI.4 - las sugerencias de Finko sobre las letras, 2026-12-06**
-Hasta tres chips sobre el teclado: personas de Deudas y Me deben, entidades de la lista (la que tiene teja se elige y sigue) y la última palabra ([ADR 219](DECISIONS/219-captura-guiada.md) D6). SW v927.
+Hasta tres chips sobre las letras: personas y entidades de la lista (la que tiene teja se elige) ([ADR 219](DECISIONS/219-captura-guiada.md) D6). SW v927.
 
 **GUI.3 - el teclado de letras de Finko en los nombres, 2026-12-06**
 Los nombres que el flujo abre solo (Deudas, Me deben) usan un QWERTY de Finko con "Siguiente" en su cuarta fila ([ADR 219](DECISIONS/219-captura-guiada.md) D4 y D5). SW v926.
@@ -35,16 +38,13 @@ Los nombres que el flujo abre solo (Deudas, Me deben) usan un QWERTY de Finko co
 En el papel, "Anterior", "N de M" y "Todo listo"; "Siguiente" es la cuarta columna del teclado de números y el pie se va ([ADR 219](DECISIONS/219-captura-guiada.md) D1 a D3). SW v925.
 
 **ENT.5 - el texto por propósito y saltar a mes y año, 2026-12-06**
-Cada texto con el teclado del teléfono de su propósito; el calendario salta a mes y año y apaga lo pasado en una fecha por venir ([ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md) D9 y D10). SW v924.
-
-**ENT.4 - los montos sueltos en una mini-hoja, 2026-12-06**
-Comisiones y tasa del avance: "Revisar" abre una mini-hoja con la bandeja ([ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md) D8). SW v923.
+Cada texto con el teclado de su propósito; el calendario salta a mes y año ([ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md) D9 y D10). SW v924.
 
 ---
 
 ## 3. Qué sigue
 
-- **Captura guiada** ([ADR 219](DECISIONS/219-captura-guiada.md)): GUI.1 a GUI.4 cerradas; siguen GUI.5 a GUI.7 en esta misma tanda; GUI.0 y GUI.8 esperan un iPhone y el Redmi reales ([`board/transversal.md`](board/transversal.md)).
+- **Captura guiada** ([ADR 219](DECISIONS/219-captura-guiada.md)): GUI.1 a GUI.5a cerradas; siguen el resto de GUI.5, GUI.6 y GUI.7 en esta misma tanda; GUI.0 y GUI.8 esperan un iPhone y el Redmi reales ([`board/transversal.md`](board/transversal.md)).
 - **Un teclado para cada dato, formularios de Ahorro y dónde lo guardas** ([ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md), [216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md), [217](DECISIONS/217-donde-lo-guardas-por-entidad.md)): aplicados enteros; falta un iPhone y el Redmi al 115 %.
 - **Orientación del teléfono** ([ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md)): ORI.1 entera; de ORI.2 llegaron seis dibujos de Tino y faltan cinco ([`board/transversal.md`](board/transversal.md)); falta el Redmi al 115 %.
 - **Ahorro, Calendario y Análisis, Mis cuentas y Me deben** ([ADR 212](DECISIONS/212-ahorro-del-lienzo.md) a [214](DECISIONS/214-compromiso-del-fondo-en-inicio.md), [211](DECISIONS/211-calendario-y-analisis-en-el-telefono.md), [210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md)): aplicados; falta el Redmi al 115 %.

@@ -88,6 +88,9 @@ function zonasChicas() {
     let dn = 0; while (dn < 30 && es(cx, cy + dn + 1)) dn++;
     let lf = 0; while (lf < 30 && es(cx - lf - 1, cy)) lf++;
     let rt = 0; while (rt < 30 && es(cx + rt + 1, cy)) rt++;
+    // Las letras, la tilde y el punto del teclado de letras son la excepción
+    // a la zona de 44 (ADR 219 D5); sus demás teclas, no.
+    if (c.matches('.kl__k:not(.kl__k--ancha):not(.kl__k--espacio)')) continue;
     if (lf + rt + 1 < 44 || up + dn + 1 < 44) out.push(`${lf + rt + 1}x${up + dn + 1}: ${nombre}`);
   }
   return out;

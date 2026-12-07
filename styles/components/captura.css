@@ -6309,6 +6309,7 @@ span.tviva__teja { font-size: 1.5rem; line-height: 1; cursor: default; }
 .kl__k:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 1px; }
 /* La acción: 2,5 letras al final de la cuarta fila. */
 .kl > .btn.kp__accion {
+  position: relative;
   grid-column: span 5;
   min-width: 0;
   min-height: 0;
@@ -6319,7 +6320,9 @@ span.tviva__teja { font-size: 1.5rem; line-height: 1; cursor: default; }
   border: 0;
   border-radius: 10px;
   font-family: var(--fk-font-display);
-  font-size: 0.8125rem;
+  /* Crece con la letra del sistema hasta el 115 %, y a 320 px de ancho cede
+     para que "Siguiente" quepa en sus 2,5 letras. */
+  font-size: min(0.8125rem, 14.95px, 3.6vw);
   font-weight: var(--fk-font-bold);
   box-shadow: none;
   white-space: nowrap;
@@ -6381,6 +6384,11 @@ span.tviva__teja { font-size: 1.5rem; line-height: 1; cursor: default; }
 @keyframes kl-crece { from { opacity: 0; transform: translateX(-50%) scale(0.7); } }
 @media (max-height: 759.98px) {
   .kl { grid-auto-rows: 40px; }
+  /* D5: las letras bajan a 40 de alto, como el lienzo; mayúscula, borrar,
+     "123", espacio y la acción se siguen tocando en 44: 2 px más arriba y
+     abajo, dentro del espacio entre filas. */
+  .kl :is(.kl__k--ancha, .kl__k--espacio)::before,
+  .kl > .btn.kp__accion::before { content: ''; position: absolute; inset: -2px 0; }
 }
 /* Bajo 390 px de ancho, 2,5 letras no alcanzan para "Siguiente" y su flecha:
    queda la palabra (el lienzo mide la acción a 393, 90,8 px). */

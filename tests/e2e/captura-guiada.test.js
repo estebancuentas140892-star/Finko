@@ -18,6 +18,7 @@
  *   completa y espera "Siguiente"; una entidad de la lista con teja se elige
  *   y el formulario sigue; Me deben lee las personas de Deudas y la fila se
  *   va con el teclado del teléfono.
+ * - GUI.5a (D7): las letras en "¿Qué quieres lograr?" de una meta, en\n *   "Escribir otro" de una reserva (las plantillas se eligen desde la\n *   sugerencia) y en "¿Cómo la llamas?" de una inversión (los bancos de la\n *   lista completan por la última palabra).
  */
 
 import { test, expect } from '@playwright/test';
@@ -545,5 +546,68 @@ test.describe('GUI.4 (ADR 219 D6): las sugerencias de Finko', () => {
       await page.waitForTimeout(250);
       expect(await violaciones(page)).toEqual([]);
     });
+  });
+});
+
+
+test.describe('GUI.5 (ADR 219 D7): las letras en Metas, Reservas e Inversiones', () => {
+  test('nueva meta: "¿Qué quieres lograr?" con las letras en la tarjeta viva', async ({ page }) => {
+    await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999 } }));
+    await page.goto('/#metas');
+    await page.waitForSelector('#sec-metas.active', { timeout: 10_000 });
+    await abrir(page, 'nueva-meta');
+    const form = page.locator('.modal-overlay[data-open]').last().locator('form');
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Qué quieres lograr?');
+    const kl = form.locator('.kl');
+    await expect(kl).toBeVisible();
+    await expect(form.locator('#meta-nombre')).toHaveAttribute('inputmode', 'none');
+    await teclear(form, 'viaje');
+    await expect(form.locator('#meta-nombre')).toHaveValue('Viaje');
+    await foto(page, 'gui5-1-meta');
+    await page.waitForTimeout(250);
+    expect(await violaciones(page)).toEqual([]);
+    await kl.locator('> [data-preguntas-seguir]').click();
+    await expect(form.locator('[data-preguntas-t]')).not.toHaveText('¿Qué quieres lograr?');
+    await expect(kl).toBeHidden();
+  });
+
+  test('nueva reserva: "Escribir otro" abre las letras y una plantilla sugerida se elige', async ({ page }) => {
+    await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999 } }));
+    await page.goto('/#apartados');
+    await page.waitForSelector('#sec-apartados.active', { timeout: 10_000 });
+    await abrir(page, 'nuevo-apartado');
+    const form = page.locator('.modal-overlay[data-open]').last().locator('form');
+    await form.locator('.reserva-teja--otro').click();
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cómo se llama ese pago?');
+    await expect(form.locator('.kl')).toBeVisible();
+    await teclear(form, 'matr');
+    const chip = form.locator('[data-kl-sugiere] .kl__chip');
+    await expect(chip.first()).toHaveAccessibleName(/^Matrícula/);
+    await expect(chip.first().locator('.kl__chip-teja--icono use')).toHaveCount(1);
+    await foto(page, 'gui5-2-reserva');
+    await page.waitForTimeout(250);
+    expect(await violaciones(page)).toEqual([]);
+    await chip.first().click();
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cuánto necesitas reunir?');
+    await expect(form.locator('#apartado-nombre')).toHaveValue(/^Matrícula/);
+  });
+
+  test('nueva inversión: "CDT Banc" sugiere Bancolombia y deja "Cdt Bancolombia"', async ({ page }) => {
+    await sembrar(page, estadoBase({ cuentas: [CUENTA], inversiones: [], config: { ultimaVersionVista: 9999 } }));
+    await page.goto('/#inversion');
+    await page.waitForSelector('#sec-inversion.active', { timeout: 10_000 });
+    await abrir(page, 'inversion-nueva');
+    const form = page.locator('.modal-overlay[data-open]').last().locator('form');
+    await form.locator('.inv-teja', { hasText: 'CDT' }).click();
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cómo la llamas?');
+    await teclear(form, 'cdt banc');
+    const chips = form.locator('[data-kl-sugiere] .kl__chip');
+    await expect(chips.first()).toHaveAccessibleName('Bancolombia, en la lista');
+    await chips.first().click();
+    await expect(form.locator('#inv-nombre')).toHaveValue('Cdt Bancolombia');
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cómo la llamas?');
+    await foto(page, 'gui5-3-inversion');
+    await form.locator('.kl > [data-preguntas-seguir]').click();
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cuánto invertiste?');
   });
 });

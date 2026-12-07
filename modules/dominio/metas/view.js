@@ -699,7 +699,7 @@ function _formMetaPapel(meta) {
           data-resumen-titulo="Así queda tu meta" data-preguntas-inicio="${meta ? 'resumen' : ''}"
           data-papel data-papel-viva="metas" data-papel-vacio="Tu meta" data-resumen-opcionales="Dónde lo guardas|Sé más específico|Nota">
       ${_htmlVivaMeta()}
-      <div class="form-group" data-pregunta="¿Qué quieres lograr?" data-pregunta-id="nombre" data-papel-escribe
+      <div class="form-group" data-pregunta="¿Qué quieres lograr?" data-pregunta-id="nombre" data-papel-escribe data-letras
            data-ayuda="Un viaje, un computador, la cuota inicial de algo." data-falta="Ponle un nombre a tu meta.">
         <label for="meta-nombre" class="label deuda-escribe__k">¿Qué quieres lograr?</label>
         <textarea data-texto="entidad" id="meta-nombre" name="nombre" class="input deuda-escribe__in" rows="1" data-enter-sigue

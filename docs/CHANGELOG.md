@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(captura): GUI.5a, el teclado de letras en Metas, Reservas e Inversiones · 2026-12-06
+
+- "¿Qué quieres lograr?" de una meta nueva abre las letras de Finko en vez del teclado del teléfono.
+- "¿Cómo se llama ese pago?" de una reserva sugiere las plantillas con su ícono: tocar "Matrícula escolar" la elige como su teja y el formulario sigue a "¿Cuánto necesitas reunir?".
+- "¿Cómo la llamas?" de una inversión sugiere los bancos y las plataformas de la lista, las de Mis cuentas primero; por la última palabra, "CDT Banc" deja "CDT Bancolombia".
+- Bajo 760 px de alto, mayúscula, borrar, "123", espacio y "Siguiente" se tocan en 44 aunque la fila mida 40; a 320 px con la letra al 130 %, "Siguiente" ya no se corta.
+- [ADR 219](DECISIONS/219-captura-guiada.md) D5 y D7. Unitarias 6966/6966, E2E 888/890 (2 saltadas). SW v928.
+
 ### feat(captura): GUI.4, las sugerencias de Finko sobre el teclado de letras · 2026-12-06
 
 - Encima de las letras, hasta tres chips con lo que ya está en el dispositivo (`modules/infra/sugerencias-nombres.js`): las personas de Deudas y Me deben ("Juan Diego ya está en Finko") en "¿A quién le debes?" y "¿A quién le prestaste?", y las entidades de la lista, las de Mis cuentas primero, en "¿Cuál entidad?" ("Davivienda en la lista").

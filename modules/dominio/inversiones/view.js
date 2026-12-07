@@ -27,6 +27,7 @@ import {
 import { htmlInversionTelefono, TEJAS_INVERSION, htmlOrigenesInversion, fmtTasa } from './detalle.js';
 import { montosOcultos } from '../../infra/privacidad.js';
 import { htmlVacioCorto } from '../../ui/orientacion.js';
+import { atributoSugerencias, fuentesEntidades } from '../../infra/sugerencias-nombres.js';
 
 /** IPC observado más reciente (E.5): el descuento real de poder adquisitivo. */
 const IPC_VIGENTE = ipcObservadoVigente();
@@ -54,6 +55,16 @@ function _mesAnio(iso) {
  * Renderiza el panel de Inversión en `#panel-inversion`.
  * No-op si el contenedor no existe.
  */
+/**
+ * GUI.5 (ADR 219 D6 y D7): "¿Cómo la llamas?" sugiere los bancos y las
+ * plataformas de la lista (`entidadesInversion`), las de Mis cuentas primero.
+ * Solo completan: "CDT Banc" deja "CDT Bancolombia".
+ * @returns {string}
+ */
+function _sugiereEntidades() {
+  return atributoSugerencias(fuentesEntidades(entidadesInversion().map(e => ({ id: e.nombre })), { cuentas: S.cuentas }));
+}
+
 export function renderInversion() {
   const el = document.getElementById('panel-inversion');
   if (!el) return;
@@ -600,7 +611,7 @@ function _formInversionPapel(fechaInicio, inversion) {
         <div class="tejas inv-tejas" role="radiogroup" aria-label="En qué inviertes" data-tejas-ancha=".teja-op">${tejas}
         </div>
       </div>
-      <div class="form-group" data-pregunta="¿Cómo la llamas?" data-pregunta-id="nombre" data-papel-escribe
+      <div class="form-group" data-pregunta="¿Cómo la llamas?" data-pregunta-id="nombre" data-papel-escribe data-letras${_sugiereEntidades()}
            data-ayuda="Como la reconoces: el banco o la plataforma y lo que es." data-falta="Ponle un nombre para reconocerla.">
         <label for="inv-nombre" class="label deuda-escribe__k">¿Cómo la llamas?</label>
         <textarea data-texto="entidad" id="inv-nombre" name="nombre" class="input deuda-escribe__in" rows="1" data-enter-sigue
