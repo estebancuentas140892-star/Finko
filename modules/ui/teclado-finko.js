@@ -238,7 +238,7 @@ function _preguntaDe(bandeja) {
 /**
  * El teclado de 12 botones. `data-sin-arrastre`: tocarlo no arrastra la hoja.
  *
- * @param {{ etiqueta?: string, sistema?: boolean, icono?: boolean, modo?: ''|'decimal'|'entero', ocultar?: boolean }} [opciones]
+ * @param {{ etiqueta?: string, sistema?: boolean, icono?: boolean, modo?: ''|'decimal'|'entero', ocultar?: boolean, accion?: string }} [opciones]
  *   `sistema`: ofrece "Usar el teclado del teléfono" (por defecto, sí).
  *   `icono` (DEU.2, ADR 208): esa salida es el ícono del teclado, junto a la
  *   pregunta, y su nombre lo dice. ENT.1 (ADR 218 D2): con la bandeja, los
@@ -247,9 +247,12 @@ function _preguntaDe(bandeja) {
  *   `modo` (AHO.4h, ADR 216 D15): lo que no es dinero. `'decimal'` (una
  *   tasa) cambia "000" por la coma; `'entero'` (meses) lo deja vacío.
  *   ENT.2: `'porcentaje'` tiene las teclas del decimal.
+ *   `accion` (GUI.2, ADR 219 D3): el HTML del botón que avanza ("Siguiente",
+ *   "Listo"), que va como cuarta columna a todo el alto. Guardar no es una
+ *   tecla: va en su botón ancho, fuera del teclado.
  * @returns {string}
  */
-export function htmlTecladoFinko({ etiqueta = '', sistema = true, icono = false, modo = '', ocultar = icono } = {}) {
+export function htmlTecladoFinko({ etiqueta = '', sistema = true, icono = false, modo = '', ocultar = icono, accion = '' } = {}) {
   const nombre = etiqueta || (modo === 'porcentaje' ? 'Teclado para escribir la tasa' : modo ? 'Teclado para escribir el número' : 'Teclado para escribir el monto');
   const tecla = (t) => {
     if (t === 'borrar') {
@@ -269,10 +272,29 @@ export function htmlTecladoFinko({ etiqueta = '', sistema = true, icono = false,
   const cab = icono || ocultar ? `
     <div class="kp__cab">${icono ? salida : ''}${boton}</div>${icono ? '' : salida}` : salida;
   return `
-    <div class="kp" role="group" aria-label="${nombre}" data-sin-arrastre>
-      ${_TECLAS.map(tecla).join('')}
+    <div class="kp${accion ? ' kp--accion' : ''}" role="group" aria-label="${nombre}" data-sin-arrastre>
+      ${_TECLAS.map(tecla).join('')}${accion}
     </div>${cab ? `
     ${cab.trim()}` : ''}`;
+}
+
+/**
+ * GUI.2 (ADR 219 D3): pone el botón que avanza como cuarta columna del
+ * teclado `kp` (`.kp--accion`, `.kp__accion`) o, con `kp` null, lo devuelve
+ * al final de `pie`. Mueve el mismo botón: su rótulo, su estado y quien lo
+ * escucha no cambian.
+ * @param {HTMLElement|null} boton
+ * @param {HTMLElement|null} kp El `.kp` de la pregunta de ahora.
+ * @param {HTMLElement|null} pie
+ */
+export function ubicarAccion(boton, kp, pie) {
+  if (!boton) return;
+  const antes = boton.parentElement;
+  const destino = kp ?? pie;
+  if (destino && antes !== destino) destino.appendChild(boton);
+  if (antes !== kp && antes?.classList.contains('kp')) antes.classList.remove('kp--accion');
+  kp?.classList.add('kp--accion');
+  boton.classList.toggle('kp__accion', Boolean(kp));
 }
 
 /**
@@ -463,8 +485,12 @@ export function montarTecladoFinko(raiz, campo, lectura = null, { vacio = '', si
     if (boton?.classList.contains('kp__sistema--icono')) boton.setAttribute('aria-label', dice);
     else if (boton) boton.textContent = dice;
   };
+  // GUI.2 (ADR 219 D3): sin escribir, la acción del teclado se ve gris (y
+  // responde: tocarla dice qué falta).
+  const kp = raiz.querySelector('.kp');
   const leer = () => {
     apagar();
+    kp?.classList.toggle('kp--vacio', modo ? !campo.value.trim() : !((desdeMiles(campo.value) ?? 0) > 0));
     if (!lectura) return;
     const palabras = modo === 'porcentaje' ? porcentajeEnPalabras(campo.value, unidad)
       : modo === 'entero' ? cantidadEnPalabras(campo.value, unidad)

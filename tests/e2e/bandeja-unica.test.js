@@ -181,7 +181,7 @@ test.describe('ENT.1 - la bandeja del papel', () => {
 });
 
 test.describe('ENT.1 - la misma bandeja fuera del papel', () => {
-  test('Monto · Revisar: la pregunta, el ícono, "Ocultar", las teclas de 52 y "Continuar" en la bandeja', async ({ page }) => {
+  test('Monto · Revisar: la pregunta, el ícono, "Ocultar", las teclas de 52 y "Siguiente" en el teclado', async ({ page }) => {
     await inicio(page);
     await abrir(page, 'nuevo-ingreso-puntual');
     const hoja = page.locator('.modal-overlay[data-open]').last();
@@ -189,14 +189,17 @@ test.describe('ENT.1 - la misma bandeja fuera del papel', () => {
     await expect(bandeja.locator('.bandeja__q')).toHaveText('¿Cuánto te llegó?');
     await expect(bandeja.locator('.kp__sistema--icono')).toHaveAttribute('aria-label', 'Usar el teclado del teléfono');
     await expect(bandeja.locator('[data-kp-ocultar]')).toBeVisible();
-    await expect(bandeja.locator('[data-etapa-seguir]')).toBeVisible();
+    // GUI.2 (ADR 219 D3): "Siguiente" es la cuarta columna del teclado.
+    await expect(bandeja.locator('.kp > [data-etapa-seguir]')).toBeVisible();
     await expect(hoja.locator('.kp__sistema:not(.kp__sistema--icono)')).toHaveCount(0);
     expect(await altoTecla(bandeja.locator('[data-tecla="5"]'))).toBe(52);
     await revisar(page);
     // El ícono cambia al teclado del teléfono y vuelve, con la cifra intacta.
     for (const t of ['8', '000']) await bandeja.locator(`[data-tecla="${t}"]`).click();
     await bandeja.locator('.kp__sistema--icono').click();
-    await expect(bandeja.locator('.kp')).toBeHidden();
+    // Las teclas se van; "Siguiente" queda como botón ancho.
+    await expect(bandeja.locator('.kp__k').first()).toBeHidden();
+    await expect(bandeja.locator('[data-etapa-seguir]')).toBeVisible();
     await expect(bandeja.locator('.kp__sistema--icono')).toHaveAttribute('aria-label', 'Usar el teclado de Finko');
     await bandeja.locator('.kp__sistema--icono').click();
     await expect(bandeja.locator('.kp')).toBeVisible();

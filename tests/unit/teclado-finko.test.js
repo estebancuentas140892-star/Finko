@@ -10,12 +10,15 @@
  * - ENT.2 (ADR 218 D5): el teclado de porcentaje, su lectura y sus teclas
  *   apagadas.
  * - ENT.3 (ADR 218 D7): el teclado de cantidad y su lectura con la unidad.
+ * - GUI.2 (ADR 219 D3): la acción como cuarta columna, que se mueve entre el
+ *   teclado y el pie, y se ve gris sin escribir.
  */
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import {
   aplicarTecla, montoEnPalabras, htmlTecladoFinko, montarTecladoFinko, DIGITOS_MAX,
   escritoEnBarra, recogerBandeja, BORRAR_TODO_MS, porcentajeEnPalabras, decimalesDe, cantidadEnPalabras,
+  ubicarAccion,
 } from '../../modules/ui/teclado-finko.js';
 import { S } from '../../modules/core/state.js';
 
@@ -446,5 +449,90 @@ describe('ENT.3 (ADR 218 D7) - el teclado de cantidad', () => {
     for (const t of ['2', '4']) raiz.querySelector(`[data-tecla="${t}"]`).click();
     expect(campo.value).toBe('24');
     expect(document.getElementById('lee').textContent).toBe('Veinticuatro cuotas');
+  });
+});
+
+describe('GUI.2 (ADR 219 D3) - "Siguiente" dentro del teclado', () => {
+  const matchMediaReal = window.matchMedia;
+  const ACCION = '<button type="button" class="btn btn-primary kp__accion" data-accion>Siguiente</button>';
+
+  beforeEach(() => {
+    window.matchMedia = () => ({ matches: true, addEventListener() {} }); // teléfono
+    S.config.tecladoTelefono = undefined;
+  });
+  afterEach(() => {
+    window.matchMedia = matchMediaReal;
+    delete S.config.tecladoTelefono;
+  });
+
+  it('`accion` va como última pieza de la rejilla, que pasa a cuatro columnas', () => {
+    document.body.innerHTML = `<div id="raiz">${htmlTecladoFinko({ icono: true, accion: ACCION })}</div>`;
+    const kp = document.querySelector('.kp');
+    expect(kp.classList.contains('kp--accion')).toBe(true);
+    expect(kp.lastElementChild.matches('[data-accion]')).toBe(true);
+    expect(kp.querySelectorAll('.kp__k')).toHaveLength(12);
+    // Sin acción, la rejilla de siempre.
+    document.body.innerHTML = `<div id="raiz">${htmlTecladoFinko({ icono: true })}</div>`;
+    expect(document.querySelector('.kp').classList.contains('kp--accion')).toBe(false);
+  });
+
+  it('ubicarAccion() mueve el mismo botón al teclado y de vuelta al final del pie', () => {
+    document.body.innerHTML = `
+      <div id="a">${htmlTecladoFinko()}</div>
+      <div id="b">${htmlTecladoFinko()}</div>
+      <div id="pie"><button id="saltar">Omitir</button><button id="seguir" class="btn">Siguiente</button></div>`;
+    const [kpA, kpB] = document.querySelectorAll('.kp');
+    const pie = document.getElementById('pie');
+    const boton = document.getElementById('seguir');
+    ubicarAccion(boton, kpA, pie);
+    expect(boton.parentElement).toBe(kpA);
+    expect(boton.classList.contains('kp__accion')).toBe(true);
+    expect(kpA.classList.contains('kp--accion')).toBe(true);
+    // De un teclado a otro: el primero vuelve a tres columnas.
+    ubicarAccion(boton, kpB, pie);
+    expect(boton.parentElement).toBe(kpB);
+    expect(kpA.classList.contains('kp--accion')).toBe(false);
+    expect(kpB.classList.contains('kp--accion')).toBe(true);
+    // Sin teclado, al final del pie.
+    ubicarAccion(boton, null, pie);
+    expect(pie.lastElementChild).toBe(boton);
+    expect(boton.classList.contains('kp__accion')).toBe(false);
+    expect(kpB.classList.contains('kp--accion')).toBe(false);
+    expect(() => ubicarAccion(null, kpA, pie)).not.toThrow();
+  });
+
+  it('sin escribir, el teclado se marca vacío; con una cifra, no', () => {
+    document.body.innerHTML = `<form>
+      <input name="monto" data-miles />
+      <div id="raiz">${htmlTecladoFinko({ accion: ACCION })}</div>
+    </form>`;
+    const raiz = document.getElementById('raiz');
+    const campo = document.querySelector('[name="monto"]');
+    montarTecladoFinko(raiz, campo, null);
+    const kp = raiz.querySelector('.kp');
+    expect(kp.classList.contains('kp--vacio')).toBe(true);
+    raiz.querySelector('[data-tecla="5"]').click();
+    expect(kp.classList.contains('kp--vacio')).toBe(false);
+    raiz.querySelector('[data-tecla="borrar"]').click();
+    expect(kp.classList.contains('kp--vacio')).toBe(true);
+    // La acción no es una tecla: tocarla no escribe.
+    raiz.querySelector('[data-accion]').click();
+    expect(campo.value).toBe('');
+  });
+
+  it('en una cantidad, el 0 ya es una respuesta ("Sin plazo fijo · 0")', () => {
+    document.body.innerHTML = `<form>
+      <input name="plazo" data-teclado="entero" data-teclado-unidad="meses" />
+      <div id="raiz">${htmlTecladoFinko({ modo: 'entero', accion: ACCION })}</div>
+    </form>`;
+    const raiz = document.getElementById('raiz');
+    const campo = document.querySelector('[name="plazo"]');
+    montarTecladoFinko(raiz, campo, null, { modo: 'entero', max: 3 });
+    const kp = raiz.querySelector('.kp');
+    expect(kp.classList.contains('kp--vacio')).toBe(true);
+    // La ficha "Sin plazo fijo" escribe el 0 y despacha input.
+    campo.value = '0';
+    campo.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(kp.classList.contains('kp--vacio')).toBe(false);
   });
 });

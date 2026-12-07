@@ -6146,3 +6146,96 @@ span.tviva__teja { font-size: 1.5rem; line-height: 1; cursor: default; }
   color: var(--fk-text-secondary);
 }
 .inv-origen-op--ya .inv-origen-op__logo .icon { width: 20px; height: 20px; }
+
+/* ════════════════════════════════════════════════════════════
+   GUI.1 (ADR 219 D1 y D2): la bandeja dice dónde estás. En el papel y la
+   tarjeta viva, sobre la pregunta, "Anterior", "N de M" y sus segmentos; lo
+   opcional, una corrección y el papel completo dicen lo suyo. La pregunta
+   nueva entra desde la derecha (con "Anterior", desde la izquierda) y el
+   control, con un fundido corto. a11y.css lo apaga con movimiento reducido.
+   ════════════════════════════════════════════════════════════ */
+.preg__paso { display: flex; align-items: center; gap: 10px; min-height: 20px; margin-bottom: 2px; padding-inline-end: 92px; }
+.papel-teclado:not(:has(> [data-pregunta-on] .kp__cab)) .preg__paso { padding-inline-end: 0; }
+.preg__anterior {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -12px -6px -12px -14px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--fk-text-secondary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.preg__anterior[hidden] { display: none; }
+.preg__anterior .icon { width: 20px; height: 20px; transform: scaleX(-1); }
+.preg__anterior:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: -2px; }
+.preg__paso-t { margin: 0; font-size: 0.8125rem; font-weight: var(--fk-font-bold); line-height: 1.2; color: var(--fk-text-secondary); white-space: nowrap; }
+.preg__segs { display: flex; align-items: center; gap: 3px; min-width: 0; overflow: hidden; }
+.preg__segs[hidden] { display: none; }
+.preg__seg { flex: 0 1 14px; min-width: 6px; height: 5px; border-radius: 3px; background: color-mix(in srgb, var(--fk-text-primary) 13%, transparent); }
+.preg__seg--hecho { background: var(--fk-section-accent); }
+.preg__seg--on { flex-basis: 22px; background: var(--fk-text-primary); }
+@media (prefers-reduced-motion: no-preference) {
+  .form-papel .preguntas__entra { animation: preguntas-entra 180ms var(--fk-ease-out) both; }
+  .form-papel .preguntas__entra--atras { animation-name: preguntas-entra-atras; }
+  .form-papel .papel-teclado > :is([data-pregunta], [data-opcional])[data-pregunta-on] { animation: preguntas-control 140ms ease-in-out both; }
+}
+@keyframes preguntas-entra { from { opacity: 0; transform: translateX(12px); } }
+@keyframes preguntas-entra-atras { from { opacity: 0; transform: translateX(-12px); } }
+@keyframes preguntas-control { from { opacity: 0; } }
+
+/* ════════════════════════════════════════════════════════════
+   GUI.2 (ADR 219 D3): "Siguiente" vive dentro del teclado de números, como
+   cuarta columna a todo el alto (el Enter de un teclado numérico): la flecha
+   arriba y el verbo abajo. El pie aparte se va y el papel gana su alto.
+   Guardar no es una tecla: vuelve al pie, ancho. Sin escribir se ve gris y
+   responde (dice qué falta). Con el teclado del teléfono, las teclas se van
+   y la acción queda como el botón ancho de siempre.
+   ════════════════════════════════════════════════════════════ */
+.kp.kp--accion { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.kp > .btn.kp__accion {
+  grid-row: 1 / span 4;
+  grid-column: 4;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 14px;
+  font-family: var(--fk-font-display);
+  font-size: 0.8125rem;
+  font-weight: var(--fk-font-bold);
+  line-height: 1.1;
+  white-space: normal;
+  text-align: center;
+  overflow-wrap: anywhere;
+  box-shadow: none;
+}
+.kp > .kp__accion .icon { order: -1; flex: none; width: 24px; height: 24px; }
+/* El gris: 5,6:1 en oscuro y 8,5:1 en claro (WCAG 1.4.3). */
+.kp--vacio > .btn.kp__accion:not([data-vacio-sigue]) {
+  background: color-mix(in srgb, var(--fk-text-secondary) 22%, var(--fk-tecla-bg));
+  color: color-mix(in srgb, var(--fk-text-primary) 50%, var(--fk-text-secondary));
+}
+.kp-oculto .kp.kp--accion { display: grid; grid-template-columns: minmax(0, 1fr); }
+.kp-oculto .kp.kp--accion > :not(.kp__accion) { display: none; }
+.kp-oculto .kp > .btn.kp__accion {
+  grid-row: auto;
+  grid-column: auto;
+  flex-direction: row;
+  min-height: 48px;
+  padding: 0 var(--fk-space-4);
+  border-radius: var(--fk-radius-full);
+  font-size: var(--fk-text-sm);
+}
+.kp-oculto .kp > .kp__accion .icon { order: 0; width: 20px; height: 20px; }
+.preguntas__pie[data-pie-vacio] { display: none !important; }

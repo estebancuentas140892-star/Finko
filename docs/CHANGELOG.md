@@ -12,6 +12,20 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(captura): GUI.1 y GUI.2, la bandeja dice dónde estás y "Siguiente" vive dentro del teclado · 2026-12-06
+
+[ADR 219](DECISIONS/219-captura-guiada.md) D1 a D3. Ficha: [`contexto/entrada.md`](contexto/entrada.md). SW v925. Primeras dos rebanadas del lienzo "Finko · Captura guiada" (sus etapas CAP.0 a CAP.8 son aquí GUI.0 a GUI.8: "CAP.1" ya existía). Van juntas: la fila del paso solo cabe con el pie que GUI.2 quita (el abono dejaba de caber entero a 393 x 873).
+
+- **En el papel y la tarjeta viva**, sobre la pregunta: "Anterior", "N de M" y sus segmentos. Cuentan las preguntas obligatorias que aplican: con "Otra" entidad la deuda pasa de 5 a 6. La puerta "¿Con quién es?" no cuenta (`data-sin-paso`).
+- **Lo opcional** dice "Opcional · vuelve al resumen"; **una corrección**, "Corrigiendo · vuelve al resumen"; **el papel completo**, "Todo listo" con su título y "Toca un dato para cambiarlo." sobre el botón de guardar.
+- **"Siguiente" entre preguntas**; "Listo" solo al volver al papel completo. Antes el papel decía "Listo" en cada paso (revisa ADR 208 D1 y D7).
+- La pregunta nueva entra desde la derecha y, con "Anterior", desde la izquierda; el control, con un fundido.
+- **GUI.2: "Siguiente" es la cuarta columna del teclado de números**, a todo el alto (flecha arriba, verbo abajo, 13 px), y el pie aparte se va: el papel gana su alto. Las teclas siguen de 52 de alto; a 393 miden unos 82 de ancho. Sin escribir se ve gris y responde (dice qué falta). Con el teclado del teléfono, las teclas se van y la acción queda como botón ancho.
+- **Guardar no es una tecla**: con `data-seguir-guarda` ("Aportar $100.000") el teclado queda de tres columnas y el botón ancho sigue en el pie.
+- **Monto · Revisar** lleva "Siguiente" (antes "Continuar") en su teclado y **la mini-hoja de un monto suelto**, "Listo". Nuevo gasto no cambia (ADR 156).
+- `teclado-finko.js`: `htmlTecladoFinko({ accion })` y `ubicarAccion(boton, kp, pie)`, que mueve el mismo botón; `.kp--vacio` cuando no hay cifra.
+- **Pruebas**: `preguntas.test.js` (la fila, el segmento que entra y sale, "Un dato", "Todo listo", "Corrigiendo", los rótulos, la entrada, la cuarta columna y su vuelta al pie); `teclado-finko.test.js` (la acción en la rejilla, `ubicarAccion`, el teclado vacío); `captura-guiada.test.js` (E2E de la deuda con "Otra" de punta a punta; la columna a todo el alto, gris y ancha, en claro y oscuro; guardar en el pie; Monto · Revisar y la mini-hoja; axe y zonas de 44). `formularios-deuda.test.js` y `movil-mv2.test.js` buscan "Siguiente"; `bandeja-unica.test.js`, la acción en el teclado.
+
 ### feat(captura): ENT.5, el teclado del teléfono por propósito y saltar a mes y año en el calendario · 2026-12-06
 
 [ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md) D9 y D10, aplicada entera. Fichas: [`contexto/entrada.md`](contexto/entrada.md). SW v924. Última rebanada del lienzo "Finko · Un teclado para cada dato".

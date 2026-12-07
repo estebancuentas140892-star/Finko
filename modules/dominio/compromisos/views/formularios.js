@@ -1281,7 +1281,7 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
   const avatares = ['AM', 'L', 'R'].map(i => `<span class="deuda-con__avatar">${i}</span>`).join('');
   const conQuien = (modoEdit || conTipo) ? '' : `
       <div class="deuda-con" role="group" aria-label="Con quién es la deuda"
-           data-pregunta="¿Con quién es?" data-pregunta-id="tipo" data-resumen="">
+           data-pregunta="¿Con quién es?" data-pregunta-id="tipo" data-resumen="" data-sin-paso>
         <button type="button" class="deuda-con__op${esEntidad ? ' active' : ''}"
                 data-action="comp-elegir-tipo" data-tipo="deuda-entidad" data-pregunta-avanza aria-pressed="${esEntidad}">
           <span class="deuda-con__ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#c-edificio"/></svg></span>

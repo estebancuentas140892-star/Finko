@@ -1794,7 +1794,7 @@ test.describe('FORM.2f - Gasto fijo y cuenta por preguntas (ADR 142 D5)', () => 
     for (const t of ['8', '5', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
     await expect(form.locator('#gfijo-papel-monto .papel__monto')).toHaveText('$85.000');
     await expect(form.locator('#gfijo-papel-monto .papel__lee')).toHaveText('ochenta y cinco mil pesos');
-    await expect(seguir).toHaveText('Listo');
+    await expect(seguir).toHaveText('Siguiente');
     await seguir.click();
 
     // ¿Qué pagas?: las categorías en dos columnas, sin las familias; elegir sigue.
@@ -1871,14 +1871,14 @@ test.describe('FORM.2f - Gasto fijo y cuenta por preguntas (ADR 142 D5)', () => 
     await expect(seguir).toBeHidden();
     await form.locator('[data-plataforma-grupo]:not([hidden]) .chip-cat--sin').click();
     // La misma pantalla: la tarjeta del nombre, con la teja de la categoría y
-    // luego las iniciales de lo escrito; "Listo" sigue.
+    // luego las iniciales de lo escrito; "Siguiente" sigue (GUI.1).
     await expect(titulo).toHaveText('¿Cuál plataforma?');
     const tarjeta = form.locator('#gfijo-sin-empresa');
     await expect(tarjeta).toBeVisible();
     await expect(tarjeta.locator('label')).toHaveText('Nombre de la empresa o del servicio');
     await expect(form.locator('#gfijo-servicio-teja .familia-ico')).toHaveCount(1);
     await expect(form.locator('#gfijo-servicio')).toBeFocused();
-    await expect(seguir).toHaveText('Listo');
+    await expect(seguir).toHaveText('Siguiente');
     await expect(seguir).toBeVisible();
     await form.locator('#gfijo-servicio').fill('Cine de la casa');
     await expect(form.locator('#gfijo-servicio-teja .gfijo-servicio__iniciales')).toHaveText('CC');
@@ -1910,7 +1910,7 @@ test.describe('FORM.2f - Gasto fijo y cuenta por preguntas (ADR 142 D5)', () => 
     await form.locator('.chip-cat--crear').click();
     await expect(titulo).toHaveText('Crea tu categoría');
     // Lo que se escribe conserva su botón.
-    await expect(seguir).toHaveText('Listo');
+    await expect(seguir).toHaveText('Siguiente');
     // Sin nombre ni ícono no sigue.
     await seguir.click();
     await expect(titulo).toHaveText('Crea tu categoría');

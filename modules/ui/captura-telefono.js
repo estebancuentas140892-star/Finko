@@ -313,6 +313,15 @@ export function mejorarNumero(input) {
 const _etapas = new WeakMap();
 
 /**
+ * GUI.2 (ADR 219 D3): la acción de la bandeja es la cuarta columna del
+ * teclado. "Siguiente" pasa a "Revisar" (antes "Continuar", GUI.1 D2: un
+ * solo verbo); "Listo" cierra la mini-hoja de un monto suelto, que puede
+ * quedar vacío (`data-vacio-sigue`).
+ */
+const _ACCION_SIGUIENTE = '<button type="button" class="btn btn-primary kp__accion" data-etapa-seguir>Siguiente<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>';
+const _ACCION_LISTO = '<button type="button" class="btn btn-primary kp__accion" data-mini-cerrar data-vacio-sigue><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Listo</button>';
+
+/**
  * Monto · Revisar sobre un formulario de mover dinero que ya existe.
  * @param {HTMLFormElement} form `[data-etapas-monto]`
  */
@@ -359,10 +368,7 @@ export function montarEtapasMonto(form) {
           <div class="riel-chips" role="group" aria-label="Atajos">
             ${atajos.map(a => `<button type="button" class="atajo-monto" data-atajo-monto="${Number(a.v) || 0}"><span class="atajo-monto__k">${_esc(a.t)}</span><span class="atajo-monto__v">${f(Number(a.v) || 0)}</span></button>`).join('')}
           </div>`}
-          <div class="kp-zona" data-kp-zona>${htmlTecladoFinko({ icono: true })}</div>
-          <div class="modal__footer modal__footer--principal">
-            <button type="button" class="btn btn-primary" data-etapa-seguir>Continuar<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
-          </div>
+          <div class="kp-zona" data-kp-zona>${htmlTecladoFinko({ icono: true, accion: _ACCION_SIGUIENTE })}</div>
         </div>
       </section>`);
   form.querySelector('[data-etapa="monto"]').insertAdjacentElement('afterend', revisar);
@@ -534,10 +540,7 @@ function _montarSuelto(form, campo) {
   }
   cuerpo.insertAdjacentHTML('beforeend', `
       <div class="bandeja bandeja--mini">
-        <div class="kp-zona" data-kp-zona>${htmlTecladoFinko({ icono: true, ocultar: false, modo })}</div>
-        <div class="modal__footer modal__footer--principal">
-          <button type="button" class="btn btn-primary" data-mini-cerrar><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Listo</button>
-        </div>
+        <div class="kp-zona" data-kp-zona>${htmlTecladoFinko({ icono: true, ocultar: false, modo, accion: _ACCION_LISTO })}</div>
       </div>`);
   montarTecladoFinko(cuerpo.querySelector('[data-kp-zona]'), campo, lectura, { modo, max: Number(campo.dataset.tecladoMax) || 3 });
 

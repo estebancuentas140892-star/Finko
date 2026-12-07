@@ -7,7 +7,7 @@
  *   puerta que se ve, con su título; sin deudas se pregunta "¿Con quién es?".
  * - ADR 208, papel y teclado: el papel arriba dice lo respondido y lo que
  *   falta, el renglón de ahora en frambuesa; abajo, la pregunta y su control.
- *   Elegir avanza; el dinero se confirma con "Listo"; "Otra" y el nombre se
+ *   Elegir avanza; el dinero sigue con "Siguiente" (GUI.1); "Otra" y el nombre se
  *   escriben en el papel; con todo respondido el papel es el resumen, con lo
  *   opcional al final y un solo botón.
  * - ADR 209 (GAS.20a): lo que falta va en una línea y, si el papel no cabe
@@ -130,7 +130,7 @@ test.describe('ADR 208: deuda con una entidad', () => {
     await marcar(form, ['2', '000', '000']);
     await expect(form.locator('#comp-papel-saldo .papel__monto')).toHaveText('$2.000.000');
     await expect(form.locator('#comp-papel-saldo .papel__lee')).toHaveText('dos millones de pesos');
-    await expect(form.locator('[data-preguntas-seguir]')).toHaveText('Listo');
+    await expect(form.locator('[data-preguntas-seguir]')).toHaveText('Siguiente');
     await form.locator('[data-preguntas-seguir]').click();
 
     await expect(titulo).toHaveText('¿Cuánto pagas cada mes?');

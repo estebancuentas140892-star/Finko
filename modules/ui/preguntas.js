@@ -166,6 +166,18 @@
  *   pregunta y un botón que la vuelve a recoger. Con la tira, se desliza la
  *   bandeja (el teclado), con un desvanecido abajo.
  *
+ * GUI.1 (ADR 219 D1 y D2), la bandeja dice dónde estás: en el papel, sobre
+ * la pregunta, "Anterior", "N de M" y sus segmentos (cuentan las preguntas
+ * obligatorias que aplican); lo opcional dice "Opcional · vuelve al resumen",
+ * una corrección desde el papel completo "Corrigiendo · vuelve al resumen" y
+ * el papel completo "Todo listo", con su título. Lo que se escribe sigue con
+ * "Siguiente"; "Listo" queda para lo que vuelve al papel completo.
+ * `data-sin-paso` en un bloque (la puerta "¿Con quién es?"): no cuenta.
+ * GUI.2 (ADR 219 D3): con el teclado de números a la vista, el mismo botón
+ * de seguir pasa a ser su cuarta columna y el pie se va (`data-pie-vacio`);
+ * sin escribir se ve gris, salvo en lo opcional (`data-vacio-sigue`).
+ * Guardar (`data-seguir-guarda`) sigue siendo el botón ancho del pie.
+ *
  * Con pasos con nombre, elegir es seguir (GF.3, ADR 178): tocar una opción,
  * un día o una opción del desplegable de Finko lleva a la pantalla siguiente
  * cuando la pantalla queda respondida (en "¿Cuándo lo pagas?", cada cuánto
@@ -185,7 +197,7 @@ import { esc as _esc, f } from '../infra/utils.js';
 import { desdeMiles, miles } from '../infra/miles.js';
 import { mostrarErroresForm } from '../infra/form-errors.js';
 import { marcarCambios } from './hojas.js';
-import { htmlTecladoFinko, montarTecladoFinko, recogerBandeja, UNIDADES_TASA, UNIDADES_CANTIDAD } from './teclado-finko.js';
+import { htmlTecladoFinko, montarTecladoFinko, recogerBandeja, ubicarAccion, UNIDADES_TASA, UNIDADES_CANTIDAD } from './teclado-finko.js';
 import { vigilarToques } from './toque.js';
 import { vigilarTejas, medirTejas } from './tejas.js';
 import { ajustarCifra } from '../infra/cifra-que-cabe.js';
@@ -357,9 +369,17 @@ export function montarPreguntas(form, overlay, { reabierta }) {
   if (papel) form.classList.add('form-papel');
   // AHO.4a (ADR 216): la tarjeta viva de Ahorro es una piel del papel.
   const viva = Boolean(papel) && 'papelViva' in form.dataset;
+  // GUI.1 (ADR 219 D1): en el papel, la bandeja dice dónde estás: "Anterior",
+  // "N de M" y sus segmentos, sobre la pregunta.
+  const filaPaso = papel ? `
+        <div class="preg__paso" data-preguntas-paso-fila>
+          <button type="button" class="preg__anterior" data-preguntas-volver aria-label="Volver a la pregunta anterior" hidden><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+          <p class="preg__paso-t" data-preguntas-paso-t></p>
+          <span class="preg__segs" aria-hidden="true" data-preguntas-segs></span>
+        </div>` : '';
   form.insertAdjacentHTML('afterbegin', `
       <div class="preguntas__cab">
-        ${progreso}
+        ${progreso}${filaPaso}
         <p class="preg__n" data-preguntas-n></p>
         <div class="preguntas__ctx" data-preguntas-ctx hidden></div>
         <div class="preg__fila">
@@ -466,6 +486,7 @@ export function montarPreguntas(form, overlay, { reabierta }) {
   let desdeResumen = false;
   let espera = null;      // el paso pendiente tras elegir (GF.3)
   let grupoPapel = null;  // DEU.2: los ids del renglón tocado ("cuota dia")
+  let haciaAtras = false; // GUI.1: "Anterior" hace entrar la pregunta desde la izquierda
 
   const mostrar = (on) => {
     for (const el of [...todos(), resumen, pie, pieSeguir].filter(Boolean)) el.toggleAttribute('data-pregunta-on', on.includes(el));
@@ -549,6 +570,42 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     prog.innerHTML = Array.from({ length: total }, (_, j) => `<span class="prog__s${j <= i ? ' prog__s--on' : ''}"></span>`).join('');
     prog.setAttribute('aria-valuemax', String(total));
     prog.setAttribute('aria-valuenow', String(Math.min(i + 1, total)));
+  };
+
+  /**
+   * GUI.1 (ADR 219 D1): la fila de paso del papel. Cuentan las preguntas
+   * obligatorias que aplican (las que el dominio no esconde); lo opcional, una
+   * corrección desde el papel completo y el papel completo dicen lo suyo.
+   * @param {string} id La pregunta de ahora o 'resumen'.
+   * @param {HTMLElement[]} todas Las preguntas obligatorias a la vista.
+   */
+  const pintarPaso = (id, todas) => {
+    const fila = cabTxt.querySelector('[data-preguntas-paso-fila]');
+    if (!fila) return;
+    // La puerta que elige el formulario ("¿Con quién es?", `data-sin-paso`)
+    // no es un dato: no cuenta, y en ella la fila no dice nada.
+    const puerta = todas.some(b => idDe(b) === id && 'sinPaso' in b.dataset);
+    fila.hidden = puerta;
+    const lista = todas.filter(b => !('sinPaso' in b.dataset));
+    const total = lista.length;
+    const i = id === 'resumen' ? total : lista.findIndex(b => idDe(b) === id);
+    const opcional = id !== 'resumen' && i < 0;
+    const corrige = !opcional && id !== 'resumen' && desdeResumen;
+    const texto = id === 'resumen' ? 'Todo listo'
+      : opcional ? 'Opcional · vuelve al resumen'
+        : corrige ? 'Corrigiendo · vuelve al resumen'
+          : total === 1 ? 'Un dato' : `${i + 1} de ${total}`;
+    fila.querySelector('[data-preguntas-paso-t]').textContent = texto;
+    const segs = fila.querySelector('[data-preguntas-segs]');
+    const conSegs = total > 1 && !opcional && !corrige;
+    segs.hidden = !conSegs;
+    segs.innerHTML = conSegs
+      ? Array.from({ length: total }, (_, j) => `<span class="preg__seg${j < i ? ' preg__seg--hecho' : j === i ? ' preg__seg--on' : ''}"></span>`).join('')
+      : '';
+    // "Anterior" vuelve con la respuesta puesta: no en la primera pregunta ni
+    // en el papel completo (ahí se corrige tocando el renglón).
+    const previo = todos().some(b => !b.hidden && b.dataset.sigueA === id);
+    fila.querySelector('[data-preguntas-volver]').hidden = id === 'resumen' || (!opcional && !corrige && i <= 0 && !previo);
   };
 
   const pintarResumen = () => {
@@ -760,22 +817,36 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     // AHO.4a (ADR 216 D5): el botón que guarda dice lo que guarda mientras
     // se escribe ("Aportar $100.000").
     const ahora = actual && actual !== 'resumen' ? todos().find(b => idDe(b) === actual) : null;
-    if (ahora && ahora.dataset.seguirGuarda && destinoDe(ahora) === 'resumen') rotularSeguir(ahora);
+    if (ahora && ahora.dataset.seguirGuarda && destinoDe(ahora) === 'resumen') rotularSeguir(ahora, { guarda: true });
   };
 
   /**
    * MCD.1c (ADR 210 D3): la última pregunta con `data-seguir-guarda` dice en
    * su botón cómo se guarda. AHO.4a (ADR 216 D5): `data-seguir-icono` cambia
    * su ícono ("Elegir otra cuenta") y `data-seguir-apagado` lo deja apagado
-   * sin desactivarlo: tocarlo dice lo que falta.
+   * sin desactivarlo: tocarlo dice lo que falta. GUI.1 (ADR 219 D2): lo
+   * demás dice "Siguiente" entre preguntas y "Listo" solo al volver al papel
+   * completo (una corrección o un opcional).
    * @param {HTMLElement|null} bloque
+   * @param {{ guarda?: boolean, listo?: boolean }} [como]
    */
-  const rotularSeguir = (bloque) => {
-    const guarda = bloque?.dataset.seguirGuarda ?? '';
-    const ico = (guarda && bloque.dataset.seguirIcono) || 'i-check-circle';
-    const html = `<svg class="icon" aria-hidden="true"><use href="#${_esc(ico)}"/></svg>${guarda ? _esc(guarda) : 'Listo'}`;
+  const rotularSeguir = (bloque, { guarda: conGuarda = false, listo = true } = {}) => {
+    const guarda = conGuarda ? (bloque?.dataset.seguirGuarda ?? '') : '';
+    const ico = guarda ? (bloque.dataset.seguirIcono || 'i-check-circle') : listo ? 'i-check-circle' : 'i-arrow-right';
+    const svg = `<svg class="icon" aria-hidden="true"><use href="#${_esc(ico)}"/></svg>`;
+    const html = guarda ? `${svg}${_esc(guarda)}`
+      : listo ? `${svg}Listo`
+        : `Siguiente${svg}`;
     if (btnSeguir.innerHTML !== html) btnSeguir.innerHTML = html;
+    btnSeguir.dataset.seguirDice = guarda ? 'guarda' : listo ? 'listo' : 'siguiente';
     btnSeguir.classList.toggle('preguntas__seguir--apagado', Boolean(guarda) && 'seguirApagado' in bloque.dataset);
+    // GUI.2 (ADR 219 D3): con el teclado de números de la pregunta, la acción
+    // es su cuarta columna y el pie se va. Guardar no es una tecla: vuelve al
+    // pie, ancho. El teclado de una tasa anidada (en su grupo) no la lleva.
+    const zona = guarda || !bloque ? null : [...bloque.children].find(el => el.matches('[data-kp-zona]'));
+    const kp = zona ? [...zona.children].find(el => el.classList.contains('kp')) ?? null : null;
+    ubicarAccion(btnSeguir, kp, pieSeguir);
+    pieSeguir.toggleAttribute('data-pie-vacio', Boolean(kp) && btnSaltar.hidden);
   };
 
   /** Lo opcional al final del papel, con todo lo obligatorio respondido. */
@@ -892,6 +963,7 @@ export function montarPreguntas(form, overlay, { reabierta }) {
       id = inicio === 'resumen' ? 'resumen'
         : (inicio && lista.some(b => idDe(b) === inicio)) ? inicio : idDe(lista[0]);
     }
+    const antes = actual;
     actual = id;
     form.dataset.preguntaActual = id;
     // ENT.1 (ADR 218 D3): cada pregunta abre con su bandeja abierta.
@@ -920,7 +992,9 @@ export function montarPreguntas(form, overlay, { reabierta }) {
       enPapel = id === 'resumen' ? null : todos().find(b => idDe(b) === id && 'papelEscribe' in b.dataset) ?? null;
       escribeAhora = Boolean(enPapel);
       // AHO.4b (ADR 216): en la tarjeta viva la pregunta se queda abajo.
-      cabTxt.hidden = id === 'resumen' || (Boolean(enPapel) && !viva);
+      // GUI.1 (ADR 219 D1): el papel completo también dice dónde estás ("Todo
+      // listo", su título y "Toca un dato para cambiarlo.").
+      cabTxt.hidden = Boolean(enPapel) && !viva;
       form.classList.toggle('form-papel--escribe', Boolean(enPapel));
       form.classList.toggle('form-papel--listo', id === 'resumen');
       // GAS.20a: cada pantalla empieza con la tira recogida.
@@ -932,8 +1006,11 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     if (id === 'resumen') {
       desdeResumen = false;
       grupoPapel = null;
-      if (papel) mostrar([pie]);
-      else {
+      if (papel) {
+        mostrar([pie]);
+        ubicarAccion(btnSeguir, null, pieSeguir);
+        pieSeguir.removeAttribute('data-pie-vacio');
+      } else {
         pintarResumen();
         mostrar([resumen, pie]);
       }
@@ -978,8 +1055,11 @@ export function montarPreguntas(form, overlay, { reabierta }) {
       // MCD.1c (ADR 210 D3): la última pregunta con `data-seguir-guarda`
       // dice cómo se guarda ("Guardar efectivo") y guarda al confirmarla.
       const guarda = papel && !opcional && destino === 'resumen' ? bloque.dataset.seguirGuarda : '';
-      if (papel) rotularSeguir(guarda ? bloque : null);
-      else {
+      if (papel) {
+        rotularSeguir(bloque, { guarda: Boolean(guarda), listo });
+        // GUI.2: un opcional vuelve al papel aun sin escribir: no se ve gris.
+        btnSeguir.toggleAttribute('data-vacio-sigue', opcional);
+      } else {
         btnSeguir.classList.remove('preguntas__seguir--apagado');
         btnSeguir.innerHTML = _esc(listo ? 'Listo' : (bloque.dataset.seguir || (destino === 'resumen' ? 'Ver el resumen' : 'Siguiente')));
         if (!listo && (destino !== 'resumen' || pasos)) btnSeguir.insertAdjacentHTML('beforeend', '<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>');
@@ -1005,6 +1085,16 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     }
     if (cuerpo) cuerpo.scrollTop = 0;
     if (papel) {
+      pintarPaso(id, lista);
+      // GUI.1 (ADR 219 D1): la pregunta nueva entra desde la derecha y, con
+      // "Anterior", desde la izquierda. La fila de paso se queda quieta.
+      if (antes !== id) {
+        const entra = [...cabTxt.children].filter(el => !el.matches('[data-preguntas-paso-fila]'));
+        entra.forEach(el => el.classList.remove('preguntas__entra', 'preguntas__entra--atras'));
+        void cabTxt.offsetWidth;
+        entra.forEach(el => el.classList.add('preguntas__entra', ...(haciaAtras ? ['preguntas__entra--atras'] : [])));
+      }
+      haciaAtras = false;
       pintarPapel();
       ajustarTira();
       // El renglón de ahora, a la vista dentro del papel.
@@ -1118,16 +1208,24 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     ir(destinoDe(bloque));
   };
 
-  const volver = () => {
+  const volverA = () => {
     const lista = preguntas();
-    if (actual === 'resumen') { ir(idDe(lista.at(-1))); return; }
+    if (actual === 'resumen') return idDe(lista.at(-1));
     // GUA.1 (ADR 217 D2): a un opcional que vino de otro suyo, Atrás vuelve
     // a ese (del nombre al espacio, del espacio a saldo o separado).
     const previo = todos().find(b => !b.hidden && b.dataset.sigueA === actual);
-    if (previo) { ir(idDe(previo)); return; }
+    if (previo) return idDe(previo);
     const i = lista.findIndex(b => idDe(b) === actual);
-    if (desdeResumen) { ir(i > 0 && mismoPaso(lista[i], lista[i - 1]) ? idDe(lista[i - 1]) : 'resumen'); return; }
-    if (i > 0) ir(idDe(lista[i - 1]));
+    if (desdeResumen) return i > 0 && mismoPaso(lista[i], lista[i - 1]) ? idDe(lista[i - 1]) : 'resumen';
+    return i > 0 ? idDe(lista[i - 1]) : null;
+  };
+  const volver = () => {
+    const id = volverA();
+    if (!id) return;
+    // GUI.1 (ADR 219 D1): con "Anterior", la pregunta entra desde la izquierda.
+    haciaAtras = true;
+    ir(id);
+    haciaAtras = false;
   };
 
   form.addEventListener('click', (e) => {
