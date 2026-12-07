@@ -1,6 +1,6 @@
 # Ficha de contexto: Un teclado para cada dato
 
-> Revisado: 2026-12-06 (GUI.2).
+> Revisado: 2026-12-06 (GUI.3).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md). El teclado de Finko y el motor de preguntas viven en [`captura.md`](captura.md); el papel de cada operación, en [`papel.md`](papel.md). Esta ficha junta el sistema de entrada del [ADR 218](../DECISIONS/218-un-teclado-para-cada-dato.md): la bandeja única, los juegos de teclas y el teclado del teléfono por propósito. También la captura guiada del [ADR 219](../DECISIONS/219-captura-guiada.md): dónde estás, una sola manera de avanzar y el teclado de letras.
 
@@ -49,8 +49,8 @@
 ## Captura guiada (GUI, ADR 219)
 
 - **Objetivo**          : que en cada paso haya un control abierto y una sola manera de avanzar, y que la bandeja diga dónde estás (lienzo "Finko · Captura guiada"; sus CAP.0 a CAP.8 son aquí GUI.0 a GUI.8).
-- **Estado actual**     : GUI.1 cerrada (paso N de M, "Anterior", "Siguiente" entre preguntas y "Todo listo") y GUI.2 cerrada ("Siguiente" como cuarta columna del teclado; guardar sigue en el pie). Faltan GUI.3 a GUI.7; GUI.0 y GUI.8 esperan el teléfono real.
-- **Verificado contra** : GUI.2 (2026-12-06).
+- **Estado actual**     : GUI.1 cerrada (paso N de M, "Anterior", "Siguiente" entre preguntas y "Todo listo") , GUI.2 cerrada ("Siguiente" como cuarta columna del teclado; guardar sigue en el pie) y GUI.3 cerrada (el teclado de letras en los nombres de Deudas y Me deben). Faltan GUI.4 a GUI.7; GUI.0 y GUI.8 esperan el teléfono real.
+- **Verificado contra** : GUI.3 (2026-12-06).
 
 **Dónde vive**
 
@@ -63,7 +63,10 @@
 | La acción en el teclado | `modules/ui/teclado-finko.js` | `htmlTecladoFinko({ accion })`, `ubicarAccion(boton, kp, pie)`; en `montarTecladoFinko`, `.kp--vacio` | mueve el mismo botón; `.kp--accion` en la rejilla y `.kp__accion` en el botón |
 | Dónde va "Siguiente" | `modules/ui/preguntas.js` | `rotularSeguir()` busca el `.kp` hijo del `[data-kp-zona]` hijo del bloque; `data-pie-vacio` en el pie; `data-vacio-sigue` en lo opcional | con guarda, o sin teclado propio (una tasa anidada), al pie |
 | Monto · Revisar y la mini-hoja | `modules/ui/captura-telefono.js` | `_ACCION_SIGUIENTE` (`[data-etapa-seguir]`) y `_ACCION_LISTO` (`[data-mini-cerrar][data-vacio-sigue]`) | sin `.modal__footer` en la bandeja |
-| El CSS | `styles/components/captura.css` | bloques "GUI.1 (ADR 219)" y "GUI.2" al final | `.preg__anterior` con `z-index: 1` (el título tapaba su margen negativo); entradas en `prefers-reduced-motion: no-preference` |
+| El teclado de letras | `modules/ui/teclado-letras.js` | `CAPAS` (20 medias columnas), `aplicarTecla()` pura, `htmlTecladoLetras()`, `montarTecladoLetras(raiz)` → `{ conectar(campo), refrescar() }` | sin campo propio: el motor lo une al de la pregunta de ahora; `pointerdown` con `preventDefault` para no quitar el foco |
+| Quién usa letras | `modules/ui/preguntas.js` | `data-letras` en el bloque; `[data-kl-zona]` antes del pie; `usaLetras(b)`, `form-papel--letras` | hoy: `#grupo-comp-entidad-otra`, `#grupo-comp-nombre` (Deudas) y `.pers-persona` (Me deben) |
+| El propósito no pisa las letras | `modules/ui/texto-telefono.js` | `vestirTexto` salta `inputmode` con `data-teclado-letras` | el teclado de letras decide `none` o `text` |
+| El CSS | `styles/components/captura.css` | bloques "GUI.1 (ADR 219)", "GUI.2" y "GUI.3" al final | `.preg__anterior` con `z-index: 1` (el título tapaba su margen negativo); entradas en `prefers-reduced-motion: no-preference` |
 
 **Riesgos**
 
@@ -72,6 +75,8 @@
 - **Un bloque que se muestra u oculta** (Otra entidad) cambia M: la cuenta se rehace en cada `ir()`.
 - **El botón de seguir no siempre está en el pie**: una prueba lo busca como `[data-preguntas-seguir]` en el formulario, no dentro de `[data-preguntas-pie]` (salvo guardar).
 - **Con el teclado del teléfono, `.kp` sigue a la vista** si lleva la acción: lo que se esconde son sus teclas (`.kp__k`).
+- **Las teclas de letras se repiten en las tres capas** ("borrar", "mayúscula"): en una prueba, `:visible`. Las letras con tilde no tienen tecla: tilde y luego la vocal.
+- **La acción de las letras mide 2,5 letras**: bajo 390 px de ancho va sin flecha; un rótulo más largo que "Siguiente" no cabe.
 
 **Cambios realizados**
 
@@ -82,8 +87,9 @@
 - 2026-12-06 ENT.5 (ADR 218 D9 y D10): cada texto con el teclado del teléfono de su propósito (la llave según su tipo) y el calendario que salta a los doce meses y de año, con lo pasado apagado en las fechas por venir.
 - 2026-12-06 GUI.1 (ADR 219 D1 y D2): en el papel, paso N de M con segmentos, "Anterior", "Siguiente" entre preguntas y "Todo listo" en el resumen; la pregunta entra de lado.
 - 2026-12-06 GUI.2 (ADR 219 D3): "Siguiente" como cuarta columna del teclado de números (gris sin escribir, ancha con el teclado del teléfono), sin pie; guardar sigue en el pie; Monto · Revisar y la mini-hoja de un monto suelto.
+- 2026-12-06 GUI.3 (ADR 219 D4 y D5): el teclado de letras de Finko en "¿A quién le debes?", "¿Cuál entidad?" y "¿A quién le prestaste?", con la pregunta en la bandeja y "Siguiente" en su cuarta fila.
 
 **Cambios pendientes**
 
-- GUI.3 a GUI.7 (tarjeta GUI en [`board/transversal.md`](../board/transversal.md)).
+- GUI.4 a GUI.7 (tarjeta GUI en [`board/transversal.md`](../board/transversal.md)).
 - El teléfono real: el Redmi con la letra al 115 % y un iPhone.

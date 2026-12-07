@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(captura): GUI.3, el teclado de letras de Finko en los nombres de Deudas y Me deben · 2026-12-06
+
+- "¿A quién le debes?", "¿Cuál entidad?" (con "Otra") y "¿A quién le prestaste?" abren un QWERTY en español dentro de la bandeja (`modules/ui/teclado-letras.js`): cuatro filas en 20 medias columnas con la ñ en su lugar, mayúscula por palabra (doble toque la fija), tecla de tilde, capas "123" y "#+=", variantes al mantener una vocal, la letra que se agranda al tocar y "Siguiente" al final de la cuarta fila. Mide lo del lienzo: letras de 44 x 25 a 36 desde 760 de alto (40 debajo) y 232 con la fila de sugerencias, que GUI.4 llena.
+- El campo sigue en el papel con `inputmode="none"`: el foco no se pierde y un teclado físico escribe. El ícono del teclado del teléfono deja las letras y queda la barra con la pregunta y "Siguiente" ancho; "Ocultar" recoge la bandeja como el de números.
+- Bajo 390 px de ancho "Siguiente" va sin flecha para caber en sus 2,5 letras; la dirección del dinero en la bandeja gana contraste (4,5:1 justo en oscuro).
+- [ADR 219](DECISIONS/219-captura-guiada.md) D4 y D5. Unitarias 6948/6948, E2E 881/883 (2 saltadas). SW v926.
+
 ### feat(captura): GUI.1 y GUI.2, la bandeja dice dónde estás y "Siguiente" vive dentro del teclado · 2026-12-06
 
 [ADR 219](DECISIONS/219-captura-guiada.md) D1 a D3. Ficha: [`contexto/entrada.md`](contexto/entrada.md). SW v925. Primeras dos rebanadas del lienzo "Finko · Captura guiada" (sus etapas CAP.0 a CAP.8 son aquí GUI.0 a GUI.8: "CAP.1" ya existía). Van juntas: la fila del paso solo cabe con el pie que GUI.2 quita (el abono dejaba de caber entero a 393 x 873).

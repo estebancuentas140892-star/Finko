@@ -282,9 +282,10 @@ export function htmlTecladoFinko({ etiqueta = '', sistema = true, icono = false,
  * GUI.2 (ADR 219 D3): pone el botón que avanza como cuarta columna del
  * teclado `kp` (`.kp--accion`, `.kp__accion`) o, con `kp` null, lo devuelve
  * al final de `pie`. Mueve el mismo botón: su rótulo, su estado y quien lo
- * escucha no cambian.
+ * escucha no cambian. GUI.3: también al final de la cuarta fila del teclado
+ * de letras (`.kl`).
  * @param {HTMLElement|null} boton
- * @param {HTMLElement|null} kp El `.kp` de la pregunta de ahora.
+ * @param {HTMLElement|null} kp El `.kp` (o el `.kl`) de la pregunta de ahora.
  * @param {HTMLElement|null} pie
  */
 export function ubicarAccion(boton, kp, pie) {
@@ -292,7 +293,7 @@ export function ubicarAccion(boton, kp, pie) {
   const antes = boton.parentElement;
   const destino = kp ?? pie;
   if (destino && antes !== destino) destino.appendChild(boton);
-  if (antes !== kp && antes?.classList.contains('kp')) antes.classList.remove('kp--accion');
+  if (antes !== kp && antes?.classList.contains('kp--accion')) antes.classList.remove('kp--accion');
   kp?.classList.add('kp--accion');
   boton.classList.toggle('kp__accion', Boolean(kp));
 }
@@ -395,6 +396,9 @@ export function recogerBandeja(bandeja, recoger, { pregunta = '', valor = '', fo
 /** Las bandejas que ya escuchan la barra y el gesto de recoger. */
 const _bandejasVivas = new WeakSet();
 
+/** GUI.3 (ADR 219 D4): el teclado de letras vigila su bandeja igual. */
+export { _vigilarBandeja as vigilarBandeja };
+
 /**
  * La barra recogida se abre con un toque; deslizar hacia abajo la bandeja
  * con el teclado a la vista la recoge como su "Ocultar" (ADR 218 D3).
@@ -433,7 +437,8 @@ function _vigilarBandeja(bandeja) {
  */
 export function tecladoALaVista(bandeja) {
   if (!bandeja || 'recogida' in bandeja.dataset) return false;
-  return [...bandeja.querySelectorAll('.kp')].some(k => k.getClientRects().length > 0);
+  // GUI.3: el teclado de letras también.
+  return [...bandeja.querySelectorAll('.kp, .kl')].some(k => k.getClientRects().length > 0);
 }
 
 /**

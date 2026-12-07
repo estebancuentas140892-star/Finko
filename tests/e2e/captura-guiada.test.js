@@ -10,6 +10,10 @@
  *   alto, y el pie se va; gris sin escribir (y responde); con el teclado del
  *   teléfono, un botón ancho; guardar sigue en el pie; Monto · Revisar y la
  *   mini-hoja de un monto suelto; claro y oscuro.
+ * - GUI.3 (D4 y D5): el teclado de letras de Finko en "¿A quién le debes?",
+ *   "¿Cuál entidad?" y "¿A quién le prestaste?": medidas del lienzo, la
+ *   mayúscula por palabra, la tilde, "123", el teclado del teléfono como
+ *   barra con "Siguiente", 320 x 568 y axe.
  */
 
 import { test, expect } from '@playwright/test';
@@ -284,5 +288,152 @@ test.describe('GUI.2 (ADR 219 D3): guardar no es una tecla; Monto · Revisar y l
     await foto(page, 'gui2-6-mini');
     await listo.click();
     await expect(form.locator('.mini-hoja:not([hidden])')).toHaveCount(0);
+  });
+});
+
+
+/** Las letras, la tilde y el punto (la excepción a la zona de 44, ADR 219 D5) no cuentan. */
+const sinLetras = (zonas) => zonas.filter(z => !/^\d+x\d+: (?:\p{Ll}|Punto|Tilde: .*)$/u.test(z));
+
+/** Escribe con el teclado de letras de Finko. */
+async function teclear(form, texto) {
+  for (const ch of texto) {
+    const tecla = ch === ' ' ? 'espacio' : ch.toLowerCase();
+    await form.locator(`.kl [data-l="${tecla}"]:visible`).first().click();
+  }
+}
+
+test.describe('GUI.3 (ADR 219 D4 y D5): el teclado de letras de Finko', () => {
+  test('¿A quién le debes?: las letras en la bandeja, la mayúscula por palabra y "Siguiente" en la cuarta fila', async ({ page }) => {
+    await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999 } }));
+    await page.goto('/#dash');
+    await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
+    await abrir(page, 'nuevo-compromiso');
+    const form = page.locator('.modal-overlay[data-open]').last().locator('form');
+    await form.locator('.deuda-con__op', { hasText: 'persona' }).first().click();
+    const titulo = form.locator('[data-preguntas-t]');
+    await expect(titulo).toHaveText('¿A quién le debes?');
+    await expect(titulo).toBeVisible();
+    const nombre = form.locator('.papel #comp-descripcion');
+    await expect(nombre).toHaveAttribute('inputmode', 'none');
+    await expect(nombre).toBeFocused();
+    const kl = form.locator('.kl');
+    await expect(kl).toBeVisible();
+    await expect(kl).toHaveAttribute('aria-label', 'Teclado de letras de Finko');
+    // Medidas del lienzo a 393 x 873: letras de 44 de alto y de 25 a 36 de ancho; el bloque de 194 (sin sugerencias).
+    const q = await caja(kl.locator('[data-l="q"]'));
+    expect(q.h).toBe(44);
+    expect(q.w).toBeGreaterThanOrEqual(25);
+    expect(q.w).toBeLessThanOrEqual(36);
+    expect((await caja(kl)).h).toBe(194);
+    const accion = kl.locator('> [data-preguntas-seguir]');
+    await expect(accion).toHaveText('Siguiente');
+    await expect(form.locator('[data-preguntas-pie]')).toBeHidden();
+    await teclear(form, 'juan diego');
+    await expect(nombre).toHaveValue('Juan Diego');
+    await expect(nombre).toBeFocused();
+    await expect(form.locator('#comp-papel-teja')).toHaveText('JD');
+    await kl.locator('[data-l="borrar"]:visible').click();
+    await expect(nombre).toHaveValue('Juan Dieg');
+    await teclear(form, 'o');
+    await foto(page, 'gui3-1-persona');
+    await page.waitForTimeout(250);
+    expect(await violaciones(page)).toEqual([]);
+    expect(sinLetras(await page.evaluate(zonasChicasBandeja))).toEqual([]);
+    await accion.click();
+    await expect(titulo).toHaveText('¿Quién es para ti?');
+    await expect(form.locator('#comp-papel-nombre')).toHaveText('Juan Diego');
+    await expect(kl).toBeHidden();
+    // "Anterior" vuelve al nombre con las letras.
+    await form.locator('.preg__anterior').click();
+    await expect(titulo).toHaveText('¿A quién le debes?');
+    await expect(kl).toBeVisible();
+  });
+
+  test('¿Cuál entidad?: la tilde, "123" y el teclado del teléfono como barra con "Siguiente"', async ({ page }) => {
+    const form = await (async () => {
+      await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999 } }));
+      await page.goto('/#dash');
+      await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
+      await abrir(page, 'nuevo-compromiso');
+      const f = page.locator('.modal-overlay[data-open]').last().locator('form');
+      if (await f.locator('.deuda-con').count()) await f.locator('.deuda-con__op', { hasText: 'entidad' }).first().click();
+      await f.locator('.deuda-entidad__op--otra').click();
+      return f;
+    })();
+    const titulo = form.locator('[data-preguntas-t]');
+    await expect(titulo).toHaveText('¿Cuál entidad?');
+    const otra = form.locator('.papel #comp-entidad-otra');
+    await expect(otra).toHaveAttribute('inputmode', 'none');
+    const kl = form.locator('.kl');
+    await teclear(form, 'fondo de empleados ');
+    await kl.locator('[data-l="tilde"]').click();
+    await expect(kl.locator('[data-l="tilde"]')).toHaveAttribute('aria-pressed', 'true');
+    await teclear(form, 'a');
+    await kl.locator('[data-kl-cambia]').click();
+    await kl.locator('[data-capa="numeros"] [data-l="1"]').click();
+    await kl.locator('[data-kl-cambia]').click();
+    await expect(otra).toHaveValue('Fondo De Empleados Á1');
+    await foto(page, 'gui3-2-entidad');
+    // El teclado del teléfono: las letras se van y queda "Siguiente" ancho bajo la pregunta.
+    await form.locator('.kl-zona [data-kp-sistema]').click();
+    await expect(otra).toHaveAttribute('inputmode', 'text');
+    await expect(kl.locator('[data-l="q"]')).toBeHidden();
+    const accion = kl.locator('> [data-preguntas-seguir]');
+    await expect(accion).toBeVisible();
+    expect((await caja(accion)).w).toBeGreaterThan(300);
+    await expect(titulo).toBeVisible();
+    await form.locator('.kl-zona [data-kp-sistema]').click();
+    await expect(kl.locator('[data-l="q"]')).toBeVisible();
+    await accion.click();
+    await expect(titulo).toHaveText('¿Qué crédito es?');
+  });
+
+  test('a 320 x 568: letras de 40 de alto y nada fuera de la pantalla', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999 } }));
+    await page.goto('/#dash');
+    await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
+    await abrir(page, 'nuevo-personal');
+    const form = page.locator('.modal-overlay[data-open]').last().locator('form');
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿A quién le prestaste?');
+    const kl = form.locator('.kl');
+    await expect(kl).toBeVisible();
+    const q = await caja(kl.locator('[data-l="q"]'));
+    expect(q.h).toBe(40);
+    expect(q.w).toBeGreaterThanOrEqual(24);
+    // La hoja termina de subir antes de medir.
+    await page.waitForTimeout(300);
+    const accion = kl.locator('> [data-preguntas-seguir]');
+    const a = await caja(accion);
+    expect(a.x + a.w).toBeLessThanOrEqual(320);
+    expect(a.y + a.h).toBeLessThanOrEqual(568);
+    // "Siguiente" cabe en sus 2,5 letras: sin la flecha bajo 390 de ancho.
+    await expect(accion.locator('.icon')).toBeHidden();
+    expect(await accion.evaluate(b => b.scrollWidth <= b.clientWidth)).toBe(true);
+    await teclear(form, 'ana');
+    await expect(form.locator('.papel #pers-persona')).toHaveValue('Ana');
+    await foto(page, 'gui3-3-me-deben-320');
+    expect(await violaciones(page)).toEqual([]);
+  });
+  test.describe('tema claro', () => {
+    test.use({ colorScheme: 'light' });
+    test('¿A quién le prestaste?: las teclas en claro, con axe', async ({ page }) => {
+      await page.addInitScript(() => { localStorage.setItem('fk_theme', 'light'); });
+      await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999 } }));
+      await page.goto('/#dash');
+      await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
+      await abrir(page, 'nuevo-personal');
+      const form = page.locator('.modal-overlay[data-open]').last().locator('form');
+      await expect(form.locator('.kl')).toBeVisible();
+      await teclear(form, 'ana mar');
+      await form.locator('.kl [data-l="tilde"]').click();
+      await teclear(form, 'ia');
+      await expect(form.locator('.papel #pers-persona')).toHaveValue('Ana María');
+      await foto(page, 'gui3-4-claro');
+      await page.waitForTimeout(250);
+      expect(await violaciones(page)).toEqual([]);
+      expect(sinLetras(await page.evaluate(zonasChicasBandeja))).toEqual([]);
+    });
   });
 });

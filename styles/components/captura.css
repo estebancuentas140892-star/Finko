@@ -6239,3 +6239,174 @@ span.tviva__teja { font-size: 1.5rem; line-height: 1; cursor: default; }
 }
 .kp-oculto .kp > .kp__accion .icon { order: 0; width: 20px; height: 20px; }
 .preguntas__pie[data-pie-vacio] { display: none !important; }
+
+/* ════════════════════════════════════════════════════════════
+   GUI.3 (ADR 219 D4 y D5): el teclado de letras de Finko. Cuatro filas en
+   una rejilla de 20 medias columnas: una letra ocupa 2, mayúscula, borrar y
+   "123" 3, el espacio 8 y la acción 5 (2,5 letras). Casi todo el ancho de la
+   bandeja (6 px a los lados). Teclas de 44 de alto desde 760 px de alto (el
+   bloque mide 232, lo mismo que el de números) y 40 debajo; de 25 a 36 de
+   ancho: la excepción a la zona de 44 del ADR 199 (WCAG 2.2, 2.5.8, pide 24).
+   Al tocar, la letra se agranda sobre la tecla.
+   ════════════════════════════════════════════════════════════ */
+.kl-zona { display: flex; flex-direction: column; gap: 6px; margin-inline: -14px; }
+.kl__sugiere { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 6px; overflow-x: auto; scrollbar-width: none; }
+.kl__sugiere::-webkit-scrollbar { display: none; }
+.kl {
+  display: grid;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  grid-auto-rows: 44px;
+  gap: 6px;
+  padding: 0 6px;
+}
+.kl__capa { display: contents; }
+.kl__k {
+  position: relative;
+  grid-column: span 2;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: var(--fk-tecla-bg);
+  color: var(--fk-text-primary);
+  font-family: var(--fk-font-display);
+  font-size: min(1.25rem, 23px);
+  font-weight: var(--fk-font-medium);
+  line-height: 1;
+  box-shadow: var(--fk-shadow-filo);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.kl__k--ancha { grid-column: span 3; }
+.kl__k--fn {
+  background: color-mix(in srgb, var(--fk-text-primary) 7%, transparent);
+  box-shadow: none;
+  font-size: min(0.9375rem, 17.25px);
+  font-weight: var(--fk-font-bold);
+}
+.kl__k--fn .icon { width: 22px; height: 22px; }
+.kl__k[data-l="tilde"] { padding-top: 8px; font-size: min(1.5rem, 27.6px); }
+.kl__k--espacio { grid-column: span 8; font-family: inherit; font-size: 0.875rem; color: var(--fk-text-secondary); }
+.kl:not(.kp--accion) .kl__k--espacio { grid-column: span 13; }
+.kl[data-mayus="una"] .kl__k--letra,
+.kl[data-mayus="fija"] .kl__k--letra { text-transform: uppercase; }
+.kl__k[aria-pressed="true"] { background: var(--fk-text-primary); color: var(--fk-bg-elevated); }
+.kl[data-mayus="fija"] .kl__k[data-l="mayus"]::after {
+  content: '';
+  position: absolute;
+  inset-inline: 32%;
+  bottom: 7px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+}
+.kl__k:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 1px; }
+/* La acción: 2,5 letras al final de la cuarta fila. */
+.kl > .btn.kp__accion {
+  grid-column: span 5;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0 6px;
+  gap: 6px;
+  border: 0;
+  border-radius: 10px;
+  font-family: var(--fk-font-display);
+  font-size: 0.8125rem;
+  font-weight: var(--fk-font-bold);
+  box-shadow: none;
+  white-space: nowrap;
+}
+.kl > .kp__accion .icon { flex: none; width: 18px; height: 18px; }
+/* Al tocar, la letra se agranda sobre la tecla. */
+.kl__k[data-ver]:active::before {
+  content: attr(data-ver);
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 52px;
+  padding: 0 8px;
+  border-radius: 12px;
+  background: var(--fk-tecla-bg);
+  color: var(--fk-text-primary);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18), 0 0 0 1px var(--fk-border-subtle);
+  font-size: min(1.75rem, 32.2px);
+  font-weight: var(--fk-font-semibold);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+/* Mantener una vocal: sus variantes, sobre la tecla. */
+.kl__var {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--fk-bg-elevated);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2), 0 0 0 1px var(--fk-border-subtle);
+  transform: translateX(-50%);
+}
+.kl__var-k {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: var(--fk-tecla-bg);
+  color: var(--fk-text-primary);
+  font-family: var(--fk-font-display);
+  font-size: min(1.5rem, 27.6px);
+  font-weight: var(--fk-font-semibold);
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kl__k[data-ver]:active::before { animation: kl-crece 90ms ease-out both; }
+}
+@keyframes kl-crece { from { opacity: 0; transform: translateX(-50%) scale(0.7); } }
+@media (max-height: 759.98px) {
+  .kl { grid-auto-rows: 40px; }
+}
+/* Bajo 390 px de ancho, 2,5 letras no alcanzan para "Siguiente" y su flecha:
+   queda la palabra (el lienzo mide la acción a 393, 90,8 px). */
+@media (max-width: 389.98px) {
+  .kl > .kp__accion .icon { display: none; }
+  .kl > .btn.kp__accion { padding: 0 4px; }
+}
+/* Con el teclado del teléfono (o en escritorio), las teclas se van y la
+   acción queda como el botón ancho de siempre, con la pregunta encima. */
+.kl-oculto .kl__sugiere,
+.kl-oculto .kl:not(.kp--accion) { display: none; }
+.kl-oculto .kl.kp--accion { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
+.kl-oculto .kl > :not(.kp__accion) { display: none; }
+.kl-oculto .kl > .btn.kp__accion {
+  grid-column: auto;
+  min-height: 48px;
+  padding: 0 var(--fk-space-4);
+  border-radius: var(--fk-radius-full);
+  font-size: var(--fk-text-sm);
+}
+.kl-oculto { margin-inline: 0; }
+/* Con el teclado del teléfono abierto, la bandeja de un nombre queda como
+   una barra sobre él: la pregunta, la vuelta al de Finko y "Siguiente". */
+html[data-teclado] .form-papel--escribe.form-papel--letras .papel-teclado { display: flex; }
+/* La dirección del dinero en la bandeja (ORI.1d), ahora con la pregunta y
+   el teclado de letras: un poco hacia el texto, para no quedar en el 4,5:1
+   justo sobre el fondo oscuro (queda en 5,2:1). */
+.papel-teclado .deuda-direccion { color: color-mix(in srgb, var(--fk-dom-compromisos-text) 85%, var(--fk-text-primary)); }
+.papel-teclado .deuda-direccion--te-debe { color: color-mix(in srgb, var(--fk-dom-personales-text) 85%, var(--fk-text-primary)); }

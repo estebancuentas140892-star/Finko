@@ -80,7 +80,11 @@ export function vestirTexto(input, tipoLlave) {
   }
   const a = atributosTexto(proposito, tipo);
   if (!a) return;
-  for (const [k, v] of Object.entries(a)) input.setAttribute(k, v);
+  for (const [k, v] of Object.entries(a)) {
+    // GUI.3 (ADR 219 D4): el teclado de letras de Finko decide su inputmode.
+    if (k === 'inputmode' && 'tecladoLetras' in input.dataset) continue;
+    input.setAttribute(k, v);
+  }
 }
 
 /** Formularios que ya cambian el teclado de la llave con su tipo. */

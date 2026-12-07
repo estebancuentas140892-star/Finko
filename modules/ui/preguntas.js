@@ -177,6 +177,11 @@
  * de seguir pasa a ser su cuarta columna y el pie se va (`data-pie-vacio`);
  * sin escribir se ve gris, salvo en lo opcional (`data-vacio-sigue`).
  * Guardar (`data-seguir-guarda`) sigue siendo el botón ancho del pie.
+ * GUI.3 (ADR 219 D4): `data-letras` en un bloque de nombre que el flujo abre
+ * solo: el teclado de letras de Finko, uno por formulario en la bandeja
+ * (`[data-kl-zona]`, antes del pie), se une al campo de la pregunta de ahora;
+ * su pregunta se ve en la bandeja aunque se escriba en el papel y "Siguiente"
+ * va al final de su cuarta fila.
  *
  * Con pasos con nombre, elegir es seguir (GF.3, ADR 178): tocar una opción,
  * un día o una opción del desplegable de Finko lleva a la pantalla siguiente
@@ -198,6 +203,7 @@ import { desdeMiles, miles } from '../infra/miles.js';
 import { mostrarErroresForm } from '../infra/form-errors.js';
 import { marcarCambios } from './hojas.js';
 import { htmlTecladoFinko, montarTecladoFinko, recogerBandeja, ubicarAccion, UNIDADES_TASA, UNIDADES_CANTIDAD } from './teclado-finko.js';
+import { htmlTecladoLetras, montarTecladoLetras } from './teclado-letras.js';
 import { vigilarToques } from './toque.js';
 import { vigilarTejas, medirTejas } from './tejas.js';
 import { ajustarCifra } from '../infra/cifra-que-cabe.js';
@@ -475,6 +481,18 @@ export function montarPreguntas(form, overlay, { reabierta }) {
   }
   vigilarTejas(form);
 
+  // GUI.3 (ADR 219 D4): un solo teclado de letras para los nombres que el
+  // flujo abre solo; el campo lo dice (`data-teclado-letras`) para que su
+  // propósito no le devuelva el teclado del teléfono.
+  const conLetras = papel && teclado ? todos().filter(b => 'letras' in b.dataset) : [];
+  const campoTexto = (b) => b?.querySelector('input[type="text"], input:not([type]), textarea') ?? null;
+  for (const b of conLetras) campoTexto(b)?.setAttribute('data-teclado-letras', '');
+  if (conLetras.length) pieSeguir.insertAdjacentHTML('beforebegin', htmlTecladoLetras());
+  const zonaLetras = conLetras.length ? pieSeguir.previousElementSibling : null;
+  const letras = zonaLetras ? montarTecladoLetras(zonaLetras) : null;
+  /** ¿El bloque escribe con el teclado de letras? */
+  const usaLetras = (b) => Boolean(zonaLetras && b && 'letras' in b.dataset);
+
   // Atrás en la cabecera.
   let atras = cab?.querySelector('[data-preguntas-atras]');
   if (cab && !atras) {
@@ -489,7 +507,7 @@ export function montarPreguntas(form, overlay, { reabierta }) {
   let haciaAtras = false; // GUI.1: "Anterior" hace entrar la pregunta desde la izquierda
 
   const mostrar = (on) => {
-    for (const el of [...todos(), resumen, pie, pieSeguir].filter(Boolean)) el.toggleAttribute('data-pregunta-on', on.includes(el));
+    for (const el of [...todos(), resumen, pie, pieSeguir, zonaLetras].filter(Boolean)) el.toggleAttribute('data-pregunta-on', on.includes(el));
   };
 
   /** ¿Los dos bloques son del mismo paso con nombre? */
@@ -844,7 +862,9 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     // es su cuarta columna y el pie se va. Guardar no es una tecla: vuelve al
     // pie, ancho. El teclado de una tasa anidada (en su grupo) no la lleva.
     const zona = guarda || !bloque ? null : [...bloque.children].find(el => el.matches('[data-kp-zona]'));
-    const kp = zona ? [...zona.children].find(el => el.classList.contains('kp')) ?? null : null;
+    // GUI.3: en un nombre, al final de la cuarta fila del teclado de letras.
+    const kp = zona ? [...zona.children].find(el => el.classList.contains('kp')) ?? null
+      : (!guarda && usaLetras(bloque) ? zonaLetras.querySelector('.kl') : null);
     ubicarAccion(btnSeguir, kp, pieSeguir);
     pieSeguir.toggleAttribute('data-pie-vacio', Boolean(kp) && btnSaltar.hidden);
   };
@@ -991,10 +1011,14 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     if (papel) {
       enPapel = id === 'resumen' ? null : todos().find(b => idDe(b) === id && 'papelEscribe' in b.dataset) ?? null;
       escribeAhora = Boolean(enPapel);
+      // GUI.3 (ADR 219 D4): con el teclado de letras, la pregunta se ve en la
+      // bandeja aunque se escriba en el papel.
+      const letrasAhora = usaLetras(id === 'resumen' ? null : todos().find(b => idDe(b) === id));
+      form.classList.toggle('form-papel--letras', letrasAhora);
       // AHO.4b (ADR 216): en la tarjeta viva la pregunta se queda abajo.
       // GUI.1 (ADR 219 D1): el papel completo también dice dónde estás ("Todo
       // listo", su título y "Toca un dato para cambiarlo.").
-      cabTxt.hidden = Boolean(enPapel) && !viva;
+      cabTxt.hidden = Boolean(enPapel) && !viva && !form.classList.contains('form-papel--letras');
       form.classList.toggle('form-papel--escribe', Boolean(enPapel));
       form.classList.toggle('form-papel--listo', id === 'resumen');
       // GAS.20a: cada pantalla empieza con la tira recogida.
@@ -1008,6 +1032,7 @@ export function montarPreguntas(form, overlay, { reabierta }) {
       grupoPapel = null;
       if (papel) {
         mostrar([pie]);
+        letras?.conectar(null);
         ubicarAccion(btnSeguir, null, pieSeguir);
         pieSeguir.removeAttribute('data-pie-vacio');
       } else {
@@ -1031,7 +1056,8 @@ export function montarPreguntas(form, overlay, { reabierta }) {
         const plegado = bloque.closest('.form-disclosure__panel');
         if (plegado) plegado.hidden = false;
       }
-      mostrar([bloque, pieSeguir]);
+      mostrar(usaLetras(bloque) ? [bloque, pieSeguir, zonaLetras] : [bloque, pieSeguir]);
+      letras?.conectar(usaLetras(bloque) ? campoTexto(bloque) : null);
       if (papel) _pintarAtajos(bloque);
       medirTejas(bloque);
       pintarProgreso(opcional ? total : i, total, opcional ? null : bloque.dataset.paso);

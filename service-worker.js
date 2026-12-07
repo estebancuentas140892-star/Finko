@@ -10,7 +10,7 @@
  *     o los usuarios seguirán viendo la versión vieja.
  */
 
-const CACHE_NAME = 'finko-v925';
+const CACHE_NAME = 'finko-v926';
 
 // ── Assets críticos - si falla uno, el install falla (correcto) ───────────
 const CORE_ASSETS = [
@@ -134,6 +134,7 @@ const CORE_ASSETS = [
   './modules/ui/papel.js',
   './modules/ui/tarjeta-viva.js',
   './modules/ui/teclado-finko.js',
+  './modules/ui/teclado-letras.js',
   './modules/ui/mini-hoja.js',
   './modules/ui/calendario-finko.js',
   './modules/ui/texto-telefono.js',

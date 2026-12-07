@@ -212,7 +212,8 @@ function _contenidoDesplazado(desde, panel) {
 function _bandejaConTeclado(el) {
   const bandeja = el.closest?.('.papel-teclado, .bandeja');
   if (!bandeja || 'recogida' in bandeja.dataset) return false;
-  return [...bandeja.querySelectorAll('.kp')].some(k => k.getClientRects().length > 0);
+  // GUI.3: el teclado de letras también (`.kl`).
+  return [...bandeja.querySelectorAll('.kp, .kl')].some(k => k.getClientRects().length > 0);
 }
 
 function _alTocar(e) {

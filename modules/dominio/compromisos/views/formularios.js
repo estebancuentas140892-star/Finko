@@ -1406,7 +1406,7 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
         <p class="deuda-entidad__pista">En «Otra»: cooperativas, almacenes, apps y fondos.</p>
       </div>
 
-      <div class="deuda-otra" id="grupo-comp-entidad-otra" data-pregunta="¿Cuál entidad?" data-pregunta-id="otra" data-papel-escribe
+      <div class="deuda-otra" id="grupo-comp-entidad-otra" data-pregunta="¿Cuál entidad?" data-pregunta-id="otra" data-papel-escribe data-letras
            data-resumen="" data-falta="Escribe el nombre de la entidad."${otraGuardada ? '' : ' hidden'}>
         <label for="comp-entidad-otra" class="deuda-escribe__k">¿Cuál entidad?</label>
         <input data-texto="entidad" id="comp-entidad-otra" name="entidadOtra" class="input deuda-escribe__in" type="text" autocomplete="off" autocapitalize="words" enterkeyhint="next"
@@ -1512,7 +1512,7 @@ ${tarjeta ? '' : cupoHtml}
       <p class="deuda-direccion"><svg class="icon" aria-hidden="true"><use href="#i-sale"/></svg>Tú le debes a esta persona</p>
       ${conQuien}
 
-      <div class="deuda-quien" id="grupo-comp-nombre" data-pregunta="¿A quién le debes?" data-pregunta-id="nombre" data-papel-escribe
+      <div class="deuda-quien" id="grupo-comp-nombre" data-pregunta="¿A quién le debes?" data-pregunta-id="nombre" data-papel-escribe data-letras
            data-resumen="" data-falta="Escribe el nombre de quien te prestó.">
         <label for="comp-descripcion" class="deuda-escribe__k">¿A quién le debes?</label>
         <input data-texto="persona" id="comp-descripcion" name="descripcion" class="input deuda-escribe__in" type="text" placeholder="Ej. Mamá, Juan Pérez"

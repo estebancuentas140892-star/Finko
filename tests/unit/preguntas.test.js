@@ -1029,6 +1029,51 @@ describe('DEU.2 (ADR 208): papel y teclado', () => {
       expect(boton(form).hasAttribute('data-vacio-sigue')).toBe(true);
     });
   });
+
+
+  describe('GUI.3 (ADR 219 D4): el teclado de letras en un nombre que el flujo abre solo', () => {
+    const conLetras = () => {
+      document.body.innerHTML = FORM().replace('data-pregunta-id="nombre" data-papel-escribe', 'data-pregunta-id="nombre" data-papel-escribe data-letras')
+        .replace('<input id="n" name="descripcion" type="text"', '<input id="n" name="descripcion" type="text" data-texto="persona"');
+      const overlay = document.getElementById('hoja');
+      prepararHojaTelefono(overlay);
+      overlay.dataset.open = '';
+      return overlay.querySelector('form');
+    };
+    const zona = (form) => form.querySelector('[data-kl-zona]');
+
+    it('un solo teclado en la bandeja, antes del pie; la pregunta se ve y "Siguiente" va en su cuarta fila', () => {
+      const form = conLetras();
+      expect(form.querySelectorAll('[data-kl-zona]')).toHaveLength(1);
+      expect(zona(form).parentElement.classList.contains('papel-teclado')).toBe(true);
+      expect(zona(form).nextElementSibling.matches('[data-preguntas-pie]')).toBe(true);
+      expect(zona(form).hasAttribute('data-pregunta-on')).toBe(true);
+      expect(form.querySelector('.preguntas__cab').hidden).toBe(false);
+      expect(form.classList.contains('form-papel--letras')).toBe(true);
+      const campo = form.querySelector('#n');
+      expect(campo.hasAttribute('data-teclado-letras')).toBe(true);
+      expect(campo.inputMode).toBe('none');
+      expect(form.querySelector('[data-preguntas-seguir]').parentElement.classList.contains('kl')).toBe(true);
+      expect(form.querySelector('[data-preguntas-pie]').hasAttribute('data-pie-vacio')).toBe(true);
+    });
+
+    it('las teclas escriben en el campo del papel; al seguir, el teclado se va y el botón vuelve al pie', () => {
+      const form = conLetras();
+      for (const l of ['j', 'u', 'a', 'n']) zona(form).querySelector(`[data-capa="letras"] [data-l="${l}"]`).click();
+      expect(form.querySelector('#n').value).toBe('Juan');
+      seguir(form);
+      expect(titulo(form)).toBe('¿Quién es para ti?');
+      expect(zona(form).hasAttribute('data-pregunta-on')).toBe(false);
+      expect(form.classList.contains('form-papel--letras')).toBe(false);
+      expect(form.querySelector('[data-preguntas-seguir]').parentElement.matches('[data-preguntas-pie]')).toBe(true);
+    });
+
+    it('sin `data-letras`, el nombre sigue como antes: sin teclado de letras y la pregunta en su renglón', () => {
+      const form = abrir();
+      expect(form.querySelector('[data-kl-zona]')).toBeNull();
+      expect(form.querySelector('.preguntas__cab').hidden).toBe(true);
+    });
+  });
 });
 
 describe('GAS.20a (ADR 209): el papel crece con lo que respondes', () => {
