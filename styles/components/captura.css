@@ -6410,3 +6410,66 @@ html[data-teclado] .form-papel--escribe.form-papel--letras .papel-teclado { disp
    justo sobre el fondo oscuro (queda en 5,2:1). */
 .papel-teclado .deuda-direccion { color: color-mix(in srgb, var(--fk-dom-compromisos-text) 85%, var(--fk-text-primary)); }
 .papel-teclado .deuda-direccion--te-debe { color: color-mix(in srgb, var(--fk-dom-personales-text) 85%, var(--fk-text-primary)); }
+/* ════════════════════════════════════════════════════════════
+   GUI.4 (ADR 219 D6): las sugerencias de Finko sobre el teclado de letras.
+   Chips de 32 px en la fila que GUI.3 ya reservaba: la teja (el logo de la
+   entidad o las iniciales), el nombre y, en pequeño, de dónde sale. Como
+   las teclas, la excepción a la zona de 44 (WCAG 2.2, 2.5.8, pide 24).
+   ════════════════════════════════════════════════════════════ */
+.kl__chip {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px 0 6px;
+  border: 0;
+  border-radius: var(--fk-radius-full);
+  background: var(--fk-tecla-bg);
+  box-shadow: 0 0 0 1px var(--fk-border-subtle);
+  color: var(--fk-text-primary);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: var(--fk-font-bold);
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.kl__chip:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 1px; }
+.kl__chip-nota { font-size: 0.75rem; font-weight: var(--fk-font-medium); color: var(--fk-text-secondary); }
+.kl__chip-teja {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px var(--fk-border-subtle);
+}
+.kl__chip-teja .bank-avatar { width: 100%; height: 100%; border-radius: 0; font-size: 0.5rem; }
+.kl__chip-teja--icono { background: var(--fk-bg-elevated); color: var(--fk-text-secondary); box-shadow: none; }
+.kl__chip-teja--icono .icon { width: 16px; height: 16px; }
+.kl__chip-ini {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--fk-dom-personales-bg);
+  color: var(--fk-dom-personales-text);
+  font-family: var(--fk-font-display);
+  font-size: 0.625rem;
+  font-weight: var(--fk-font-extrabold);
+}
+/* Las iniciales de una persona (el chip y la ficha de "Ya le has prestado
+   a") en rosa puro no llegan a 4,5:1 ni sobre la tecla oscura ni sobre la
+   clara: un poco hacia el texto, como la dirección de la deuda. */
+:is(.kl__chip-ini, .pers-ficha__ini) { color: color-mix(in srgb, var(--fk-dom-personales-text) 60%, var(--fk-text-primary)); }
+.kl__chip-ini--entidad { border-radius: 6px; background: var(--fk-bg-elevated); color: var(--fk-text-secondary); }
+@media (prefers-reduced-motion: no-preference) {
+  .kl__chip { animation: kl-chip 140ms ease-out both; }
+}
+@keyframes kl-chip { from { opacity: 0; transform: translateY(4px); } }

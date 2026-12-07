@@ -21,6 +21,10 @@
  *   vuelve a las letras.
  * - Tocar una tecla no le quita el foco al campo: el lector lee lo escrito y
  *   un teclado físico sigue escribiendo.
+ * - GUI.4 (ADR 219 D6): encima, hasta tres sugerencias de Finko con lo que ya
+ *   está en el dispositivo (`infra/sugerencias-nombres.js`). Las fuentes las
+ *   deja el dominio en el contenedor del campo (`data-sugiere`). Tocar una
+ *   completa el texto; si es una opción de la lista, la elige y sigue.
  *
  * Funciones puras (probadas en `teclado-letras.test.js`): `aplicarTecla`,
  * `mayusculaSugerida`, `siguienteMayus`. El montaje: `htmlTecladoLetras` y
@@ -31,6 +35,9 @@ import { S } from '../core/state.js';
 import { save } from '../core/storage.js';
 import { marcarCambios } from './hojas.js';
 import { recogerBandeja, vigilarBandeja } from './teclado-finko.js';
+import { sugerirAlEscribir, leerSugerencias } from '../infra/sugerencias-nombres.js';
+import { resolverMarca, tejaMarca } from '../infra/marcas.js';
+import { esc } from '../infra/utils.js';
 
 const MQ_MOVIL = '(max-width: 1023.98px)';
 const _esMovil = () => window.matchMedia?.(MQ_MOVIL).matches === true;
@@ -163,6 +170,27 @@ function _tecla(t) {
   return `<button type="button" class="kl__k${_esLetra(t) ? ' kl__k--letra' : ''}" data-l="${esc}" data-ver="${esc}" aria-label="${nombre.replace(/"/g, '&quot;')}">${esc}</button>`;
 }
 
+const _iniciales = (n) => String(n ?? '').trim().split(/\s+/).filter(Boolean).slice(0, 2)
+  .map(p => p.charAt(0).toLocaleUpperCase('es')).join('');
+
+/**
+ * GUI.4: un chip de sugerencia: su teja (su ícono, el logo de la entidad o
+ * las iniciales), el nombre y de dónde sale ("en la lista", "ya está en Finko").
+ * @param {import('../infra/sugerencias-nombres.js').FuenteNombre} s
+ * @param {number} i
+ * @returns {string}
+ */
+function _chip(s, i) {
+  const marca = s.clase === 'entidad' && !s.icono ? resolverMarca(s.n) : null;
+  const teja = s.icono
+    ? `<span class="kl__chip-teja kl__chip-teja--icono" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#${esc(s.icono)}"/></svg></span>`
+    : marca
+    ? `<span class="kl__chip-teja" aria-hidden="true">${tejaMarca(marca)}</span>`
+    : `<span class="kl__chip-ini${s.clase === 'entidad' ? ' kl__chip-ini--entidad' : ''}" aria-hidden="true">${esc(_iniciales(s.n))}</span>`;
+  return `<button type="button" class="kl__chip" data-sugerencia="${i}" aria-label="${esc(`${s.n}, ${s.nota}`)}">`
+    + `${teja}<span class="kl__chip-n">${esc(s.n)}</span><span class="kl__chip-nota">${esc(s.nota)}</span></button>`;
+}
+
 /**
  * El teclado de letras, su fila de sugerencias (GUI.4) y la cabecera de la
  * bandeja (el ícono del teclado del teléfono y "Ocultar", ADR 218 D2).
@@ -204,7 +232,11 @@ export function montarTecladoLetras(raiz) {
   const cambia = kl.querySelector('[data-kl-cambia]');
   const tildeK = kl.querySelector('[data-l="tilde"]');
   const mayusK = kl.querySelector('[data-l="mayus"]');
+  const sug = raiz.querySelector('[data-kl-sugiere]');
   let campo = null;
+  let fuentes = [];
+  let sugeridas = [];
+  let desde = 0;
   let mayus = 'no';
   let tilde = false;
   let ultimoMayus = 0;
@@ -243,6 +275,37 @@ export function montarTecladoLetras(raiz) {
   };
   const cerrarVariantes = () => raiz.querySelector('.kl__var')?.remove();
 
+  // GUI.4 (ADR 219 D6): hasta tres nombres que Finko ya conoce, encima.
+  const pintarSugerencias = () => {
+    ({ sugeridas, desde } = campo ? sugerirAlEscribir(campo.value, fuentes) : { sugeridas: [], desde: 0 });
+    const html = sugeridas.map(_chip).join('');
+    if (sug.innerHTML !== html) sug.innerHTML = html;
+    sug.setAttribute('aria-hidden', String(sugeridas.length === 0));
+  };
+  const usarSugerencia = (s, e) => {
+    if (!campo || !s) return;
+    const igual = String(s.elige ?? '').indexOf('=');
+    const opcion = igual > 0
+      ? campo.form?.querySelector(`input[type="radio"][name="${CSS.escape(s.elige.slice(0, igual))}"][value="${CSS.escape(s.elige.slice(igual + 1))}"]`)
+      : null;
+    if (opcion) {
+      // Una opción de la lista es elegir: marca su teja y sigue, como tocarla.
+      campo.value = '';
+      campo.dispatchEvent(new Event('input', { bubbles: true }));
+      opcion.checked = true;
+      opcion.dispatchEvent(new Event('change', { bubbles: true }));
+      if (e?.isTrusted) marcarCambios(campo);
+      campo.dispatchEvent(new CustomEvent('preguntas:elegido', { bubbles: true }));
+      return;
+    }
+    // Lo demás solo completa el texto (o su última palabra) y espera "Siguiente".
+    campo.value = campo.value.slice(0, desde) + s.n;
+    campo.dispatchEvent(new Event('input', { bubbles: true }));
+    if (e?.isTrusted) marcarCambios(campo);
+    const fin = campo.value.length;
+    try { campo.setSelectionRange(fin, fin); } catch { /* un campo sin selección */ }
+  };
+
   const escribir = (tecla, e) => {
     if (!campo) return;
     const r = aplicarTecla({
@@ -264,7 +327,7 @@ export function montarTecladoLetras(raiz) {
 
   // Tocar una tecla no le quita el foco al campo.
   raiz.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('.kl button, .kl__var button')) e.preventDefault();
+    if (e.target.closest('.kl button, .kl__var button, .kl__sugiere button')) e.preventDefault();
     const k = e.target.closest('.kl__k--letra');
     clearTimeout(reloj);
     largo = false;
@@ -282,6 +345,11 @@ export function montarTecladoLetras(raiz) {
   raiz.addEventListener('contextmenu', (e) => { if (e.target.closest('.kl')) e.preventDefault(); });
 
   raiz.addEventListener('click', (e) => {
+    const chip = e.target.closest('[data-sugerencia]');
+    if (chip) {
+      usarSugerencia(sugeridas[Number(chip.dataset.sugerencia)], e);
+      return;
+    }
     const variante = e.target.closest('[data-variante]');
     if (variante) {
       e.stopPropagation();
@@ -325,7 +393,7 @@ export function montarTecladoLetras(raiz) {
     }
   });
 
-  const alEscribirFuera = () => { sugerirMayus(); pintar(); };
+  const alEscribirFuera = () => { sugerirMayus(); pintar(); pintarSugerencias(); };
   const bandeja = raiz.closest('.papel-teclado, .bandeja');
   if (bandeja) vigilarBandeja(bandeja);
 
@@ -334,6 +402,7 @@ export function montarTecladoLetras(raiz) {
       if (campo === nuevo) { aplicarModo(); return; }
       campo?.removeEventListener('input', alEscribirFuera);
       campo = nuevo;
+      fuentes = leerSugerencias(campo?.closest('[data-sugiere]'));
       tilde = false;
       mayus = 'no';
       capa('letras');
@@ -345,6 +414,7 @@ export function montarTecladoLetras(raiz) {
       sugerirMayus();
       aplicarModo();
       pintar();
+      pintarSugerencias();
     },
     refrescar() { aplicarModo(); sugerirMayus(); pintar(); },
   };

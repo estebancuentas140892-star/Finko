@@ -14,6 +14,10 @@
  *   "¿Cuál entidad?" y "¿A quién le prestaste?": medidas del lienzo, la
  *   mayúscula por palabra, la tilde, "123", el teclado del teléfono como
  *   barra con "Siguiente", 320 x 568 y axe.
+ * - GUI.4 (D6): las sugerencias sobre las letras: una persona de Finko
+ *   completa y espera "Siguiente"; una entidad de la lista con teja se elige
+ *   y el formulario sigue; Me deben lee las personas de Deudas y la fila se
+ *   va con el teclado del teléfono.
  */
 
 import { test, expect } from '@playwright/test';
@@ -434,6 +438,112 @@ test.describe('GUI.3 (ADR 219 D4 y D5): el teclado de letras de Finko', () => {
       await page.waitForTimeout(250);
       expect(await violaciones(page)).toEqual([]);
       expect(sinLetras(await page.evaluate(zonasChicasBandeja))).toEqual([]);
+    });
+  });
+});
+
+
+test.describe('GUI.4 (ADR 219 D6): las sugerencias de Finko', () => {
+  test('¿A quién le debes?: "Juan Diego ya está en Finko" completa el nombre y espera "Siguiente"', async ({ page }) => {
+    await sembrar(page, estadoBase({
+      cuentas: [CUENTA],
+      personales: [{ id: 'pe1', persona: 'Juan Diego', monto: 100_000, pagado: 0, fecha: '2026-11-01', fechaLimite: '2026-11-16', liquidado: false, fechaCreacion: '2026-11-01T00:00:00.000Z' }],
+      config: { ultimaVersionVista: 9999 },
+    }));
+    await page.goto('/#dash');
+    await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
+    await abrir(page, 'nuevo-compromiso');
+    const form = page.locator('.modal-overlay[data-open]').last().locator('form');
+    await form.locator('.deuda-con__op', { hasText: 'persona' }).first().click();
+    const fila = form.locator('[data-kl-sugiere]');
+    // La fila ya mide sus 32: el bloque, 232 como el de números.
+    expect((await caja(fila)).h).toBe(32);
+    expect((await caja(form.locator('.kl-zona .kl'))).h + 32 + 6).toBe(232);
+    await expect(fila.locator('.kl__chip')).toHaveCount(0);
+    await teclear(form, 'ju');
+    const chip = fila.locator('.kl__chip');
+    await expect(chip).toHaveCount(1);
+    await expect(chip).toHaveAccessibleName('Juan Diego, ya está en Finko');
+    await expect(chip.locator('.kl__chip-ini')).toHaveText('JD');
+    await foto(page, 'gui4-1-persona');
+    await page.waitForTimeout(250);
+    expect(await violaciones(page)).toEqual([]);
+    await chip.click();
+    const nombre = form.locator('.papel #comp-descripcion');
+    await expect(nombre).toHaveValue('Juan Diego');
+    await expect(nombre).toBeFocused();
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿A quién le debes?');
+    await expect(chip).toHaveCount(0);
+    await form.locator('.kl > [data-preguntas-seguir]').click();
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Quién es para ti?');
+  });
+
+  test('¿Cuál entidad?: "Davivienda en la lista" es elegir: marca su logo y sigue', async ({ page }) => {
+    await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999 } }));
+    await page.goto('/#dash');
+    await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
+    await abrir(page, 'nuevo-compromiso');
+    const form = page.locator('.modal-overlay[data-open]').last().locator('form');
+    if (await form.locator('.deuda-con').count()) await form.locator('.deuda-con__op', { hasText: 'entidad' }).first().click();
+    await form.locator('.deuda-entidad__op--otra').click();
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cuál entidad?');
+    await teclear(form, 'davi');
+    const chips = form.locator('[data-kl-sugiere] .kl__chip');
+    await expect(chips).toHaveCount(2);
+    await expect(chips.nth(0)).toHaveAccessibleName('Davivienda, en la lista');
+    await expect(chips.nth(1)).toHaveAccessibleName('Daviplata, en la lista');
+    await expect(chips.nth(0).locator('.bank-avatar')).toBeVisible();
+    await foto(page, 'gui4-2-entidad');
+    await page.waitForTimeout(250);
+    expect(await violaciones(page)).toEqual([]);
+    await chips.nth(0).click();
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Qué crédito es?');
+    await expect(form.locator('input[name="entidad"][value="Davivienda"]')).toBeChecked();
+    await expect(form.locator('#grupo-comp-entidad-otra')).toBeHidden();
+    await expect(form.locator('#comp-papel-entidad')).toContainText('Davivienda');
+    // "Anterior" vuelve a la entidad con Davivienda marcada, no a "Otra".
+    await form.locator('.preg__anterior').click();
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Con qué entidad es?');
+  });
+
+  test('Me deben: las personas de Deudas también; con el teclado del teléfono la fila se va', async ({ page }) => {
+    await sembrar(page, estadoBase({
+      cuentas: [CUENTA],
+      compromisos: [{ id: 'd1', tipo: 'deuda-personal', descripcion: 'Mamá', saldoTotal: 500_000, cuotaMensual: 0, diaPago: 10, frecuencia: 'Mensual', categoria: 'Familiar', activo: true, fechaCreacion: '2026-11-01T00:00:00.000Z' }],
+      config: { ultimaVersionVista: 9999 },
+    }));
+    await page.goto('/#dash');
+    await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
+    await abrir(page, 'nuevo-personal');
+    const form = page.locator('.modal-overlay[data-open]').last().locator('form');
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿A quién le prestaste?');
+    await form.locator('.kl [data-l="m"]:visible').click();
+    const chip = form.locator('[data-kl-sugiere] .kl__chip');
+    await expect(chip).toHaveAccessibleName('Mamá, ya está en Finko');
+    await form.locator('.kl-zona [data-kp-sistema]').click();
+    await expect(form.locator('[data-kl-sugiere]')).toBeHidden();
+    await form.locator('.kl-zona [data-kp-sistema]').click();
+    await expect(chip).toBeVisible();
+  });
+  test.describe('tema claro', () => {
+    test.use({ colorScheme: 'light' });
+    test('los chips en claro: la persona con sus iniciales y la nota, con axe', async ({ page }) => {
+      await page.addInitScript(() => { localStorage.setItem('fk_theme', 'light'); });
+      await sembrar(page, estadoBase({
+        cuentas: [CUENTA],
+        personales: [{ id: 'pe1', persona: 'Juan Diego', monto: 100_000, pagado: 0, fecha: '2026-11-01', fechaLimite: '2026-11-16', liquidado: false, fechaCreacion: '2026-11-01T00:00:00.000Z' }],
+        config: { ultimaVersionVista: 9999 },
+      }));
+      await page.goto('/#dash');
+      await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
+      await abrir(page, 'nuevo-personal');
+      const form = page.locator('.modal-overlay[data-open]').last().locator('form');
+      await expect(form.locator('.kl')).toBeVisible();
+      await teclear(form, 'ju');
+      await expect(form.locator('[data-kl-sugiere] .kl__chip')).toHaveAccessibleName('Juan Diego, ya está en Finko');
+      await foto(page, 'gui4-4-claro');
+      await page.waitForTimeout(250);
+      expect(await violaciones(page)).toEqual([]);
     });
   });
 });

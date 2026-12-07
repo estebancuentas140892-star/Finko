@@ -11,6 +11,8 @@
  * - `montarTecladoLetras`: escribe en el campo con `inputmode="none"`,
  *   despacha `input`, cambia de capa, la tilde, mantener una vocal, el
  *   teclado del teléfono y "Ocultar".
+ * - GUI.4 (ADR 219 D6): la fila de sugerencias con sus chips, completar y
+ *   elegir un radio.
  */
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
@@ -18,6 +20,7 @@ import {
   aplicarTecla, mayusculaSugerida, siguienteMayus, htmlTecladoLetras, montarTecladoLetras,
   CAPAS, MANTENER_MS,
 } from '../../modules/ui/teclado-letras.js';
+import { atributoSugerencias, NOTA_LISTA, NOTA_FINKO } from '../../modules/infra/sugerencias-nombres.js';
 import { S } from '../../modules/core/state.js';
 
 describe('mayusculaSugerida()', () => {
@@ -247,5 +250,98 @@ describe('montarTecladoLetras()', () => {
     teclado.refrescar();
     expect(raiz.classList.contains('kl-oculto')).toBe(true);
     expect(campo.inputMode).toBe('text');
+  });
+});
+
+
+describe('GUI.4 (ADR 219 D6): las sugerencias de Finko sobre el teclado', () => {
+  const matchMediaReal = window.matchMedia;
+  let campo;
+  let raiz;
+  let teclado;
+  let form;
+  let elegidos;
+  const chips = () => [...raiz.querySelectorAll('[data-sugerencia]')];
+  const fila = () => raiz.querySelector('[data-kl-sugiere]');
+  const escribir = (texto) => {
+    campo.value = texto;
+    campo.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+
+  beforeEach(() => {
+    window.matchMedia = () => ({ matches: true, addEventListener() {} }); // teléfono
+    S.config.tecladoTelefono = undefined;
+    const fuentes = [
+      { n: 'Juan Diego', nota: NOTA_FINKO, clase: 'persona' },
+      { n: 'Davivienda', nota: NOTA_LISTA, clase: 'entidad', elige: 'entidad=Davivienda' },
+      { n: 'Daviplata', nota: NOTA_LISTA, clase: 'entidad' },
+    ];
+    document.body.innerHTML = `<form>
+      <label><input type="radio" name="entidad" value="Davivienda" /> Davivienda</label>
+      <label><input type="radio" name="entidad" value="otra" checked /> Otra</label>
+      <div class="papel-teclado">
+        <div data-pregunta-on${atributoSugerencias(fuentes)}><input id="n" type="text" data-texto="entidad" /></div>
+        <div><input id="sin" type="text" data-texto="persona" /></div>
+        ${htmlTecladoLetras()}
+      </div></form>`;
+    form = document.querySelector('form');
+    campo = document.getElementById('n');
+    raiz = document.querySelector('[data-kl-zona]');
+    teclado = montarTecladoLetras(raiz);
+    teclado.conectar(campo);
+    elegidos = 0;
+    form.addEventListener('preguntas:elegido', () => { elegidos++; });
+  });
+  afterEach(() => {
+    window.matchMedia = matchMediaReal;
+    delete S.config.tecladoTelefono;
+  });
+
+  it('la fila está reservada y callada sin texto; con texto, hasta tres chips con su teja y su nota', () => {
+    expect(fila().hidden).toBe(false);
+    expect(fila().getAttribute('aria-hidden')).toBe('true');
+    expect(chips()).toHaveLength(0);
+    escribir('Davi');
+    expect(chips().map(c => c.getAttribute('aria-label'))).toEqual(['Davivienda, en la lista', 'Daviplata, en la lista']);
+    expect(fila().getAttribute('aria-hidden')).toBe('false');
+    expect(chips()[0].querySelector('.kl__chip-teja .bank-avatar')).not.toBeNull();
+    expect(chips()[0].querySelector('.kl__chip-n').textContent).toBe('Davivienda');
+    expect(chips()[0].querySelector('.kl__chip-nota').textContent).toBe('en la lista');
+  });
+
+  it('las teclas también sugieren; una persona lleva sus iniciales', () => {
+    raiz.querySelector('[data-capa="letras"] [data-l="j"]').click();
+    raiz.querySelector('[data-capa="letras"] [data-l="u"]').click();
+    expect(campo.value).toBe('Ju');
+    expect(chips().map(c => c.getAttribute('aria-label'))).toEqual(['Juan Diego, ya está en Finko']);
+    expect(chips()[0].querySelector('.kl__chip-ini').textContent).toBe('JD');
+  });
+
+  it('tocar una persona completa el texto y espera "Siguiente"', () => {
+    escribir('ju');
+    chips()[0].click();
+    expect(campo.value).toBe('Juan Diego');
+    expect(elegidos).toBe(0);
+    expect(chips()).toHaveLength(0);
+  });
+
+  it('tocar una opción de la lista la elige: marca su radio, borra lo escrito y avisa al motor', () => {
+    let cambios = 0;
+    form.addEventListener('change', (e) => { if (e.target.name === 'entidad') cambios++; });
+    escribir('davi');
+    chips()[0].click();
+    expect(form.querySelector('[value="Davivienda"]').checked).toBe(true);
+    expect(campo.value).toBe('');
+    expect(cambios).toBe(1);
+    expect(elegidos).toBe(1);
+  });
+
+  it('un campo sin fuentes no sugiere nada', () => {
+    escribir('davi');
+    teclado.conectar(document.getElementById('sin'));
+    expect(chips()).toHaveLength(0);
+    campo = document.getElementById('sin');
+    escribir('davi');
+    expect(chips()).toHaveLength(0);
   });
 });

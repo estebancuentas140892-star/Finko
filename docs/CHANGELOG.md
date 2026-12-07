@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(captura): GUI.4, las sugerencias de Finko sobre el teclado de letras · 2026-12-06
+
+- Encima de las letras, hasta tres chips con lo que ya está en el dispositivo (`modules/infra/sugerencias-nombres.js`): las personas de Deudas y Me deben ("Juan Diego ya está en Finko") en "¿A quién le debes?" y "¿A quién le prestaste?", y las entidades de la lista, las de Mis cuentas primero, en "¿Cuál entidad?" ("Davivienda en la lista").
+- Se comparan sin tildes ni mayúsculas; lo que empieza así va primero; si nada empieza así, la última palabra. Tocar uno completa el texto y espera "Siguiente"; una entidad que tiene teja se elige con ella y el formulario sigue. Nunca corrigen solas.
+- Cada dominio deja sus fuentes en el campo (`data-sugiere`); la fila de 32 px ya estaba reservada, así que el bloque sigue en 232.
+- Las iniciales de una persona (el chip y la ficha de "Ya le has prestado a") ganan contraste en claro y en oscuro.
+- [ADR 219](DECISIONS/219-captura-guiada.md) D6. Unitarias 6966/6966, E2E 886/888 (2 saltadas). SW v927.
+
 ### feat(captura): GUI.3, el teclado de letras de Finko en los nombres de Deudas y Me deben · 2026-12-06
 
 - "¿A quién le debes?", "¿Cuál entidad?" (con "Otra") y "¿A quién le prestaste?" abren un QWERTY en español dentro de la bandeja (`modules/ui/teclado-letras.js`): cuatro filas en 20 medias columnas con la ñ en su lugar, mayúscula por palabra (doble toque la fija), tecla de tilde, capas "123" y "#+=", variantes al mantener una vocal, la letra que se agranda al tocar y "Siguiente" al final de la cuarta fila. Mide lo del lienzo: letras de 44 x 25 a 36 desde 760 de alto (40 debajo) y 232 con la fila de sugerencias, que GUI.4 llena.

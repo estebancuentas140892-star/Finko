@@ -28,6 +28,7 @@ import {
   iconoDeCategoriaGasto,
 } from '../../../core/constants.js';
 import { marcasDeCategoriaAgenda, tejaMarca, resolverMarca } from '../../../infra/marcas.js';
+import { atributoSugerencias, fuentesEntidades, fuentesPersonas } from '../../../infra/sugerencias-nombres.js';
 import { renderSelectorCuenta, renderBloqueDebitoAutomatico, cuentaHabitualDe } from '../../../infra/cuenta-helper.js';
 import { renderIconoPicker } from '../../../infra/icon-picker.js';
 import { htmlTinoSol } from '../../../infra/ilustraciones.js';
@@ -978,6 +979,24 @@ export function formaPagoDeDeuda(deuda) {
   return (Number(deuda.cuotaMensual) || 0) > 0 ? 'cuota' : 'cuando';
 }
 
+/**
+ * GUI.4 (ADR 219 D6): las entidades que se sugieren en "¿Cuál entidad?": la
+ * lista de Finko, las de Mis cuentas primero. Las que el formulario tiene
+ * como teja se eligen con ella ("Davivienda": marca su logo y sigue).
+ * @returns {string}
+ */
+function _sugiereEntidades() {
+  const tejas = new Map(ENTIDADES_DEUDA);
+  return atributoSugerencias(fuentesEntidades(BANCOS_CO, {
+    cuentas: S.cuentas,
+    alias: Object.fromEntries(ENTIDADES_DEUDA),
+    elige: (id) => (tejas.has(id) ? `entidad=${id}` : undefined),
+  }));
+}
+
+/** GUI.4: las personas de Deudas y Me deben, para "¿A quién le debes?". */
+const _sugierePersonas = () => atributoSugerencias(fuentesPersonas(S.compromisos, S.personales));
+
 /** Las iniciales de un nombre ("Juan Diego" → "JD"). */
 export function inicialesNombre(nombre) {
   return String(nombre ?? '').trim().split(/\s+/).filter(Boolean).slice(0, 2)
@@ -1406,7 +1425,7 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
         <p class="deuda-entidad__pista">En «Otra»: cooperativas, almacenes, apps y fondos.</p>
       </div>
 
-      <div class="deuda-otra" id="grupo-comp-entidad-otra" data-pregunta="¿Cuál entidad?" data-pregunta-id="otra" data-papel-escribe data-letras
+      <div class="deuda-otra" id="grupo-comp-entidad-otra" data-pregunta="¿Cuál entidad?" data-pregunta-id="otra" data-papel-escribe data-letras${_sugiereEntidades()}
            data-resumen="" data-falta="Escribe el nombre de la entidad."${otraGuardada ? '' : ' hidden'}>
         <label for="comp-entidad-otra" class="deuda-escribe__k">¿Cuál entidad?</label>
         <input data-texto="entidad" id="comp-entidad-otra" name="entidadOtra" class="input deuda-escribe__in" type="text" autocomplete="off" autocapitalize="words" enterkeyhint="next"
@@ -1512,7 +1531,7 @@ ${tarjeta ? '' : cupoHtml}
       <p class="deuda-direccion"><svg class="icon" aria-hidden="true"><use href="#i-sale"/></svg>Tú le debes a esta persona</p>
       ${conQuien}
 
-      <div class="deuda-quien" id="grupo-comp-nombre" data-pregunta="¿A quién le debes?" data-pregunta-id="nombre" data-papel-escribe data-letras
+      <div class="deuda-quien" id="grupo-comp-nombre" data-pregunta="¿A quién le debes?" data-pregunta-id="nombre" data-papel-escribe data-letras${_sugierePersonas()}
            data-resumen="" data-falta="Escribe el nombre de quien te prestó.">
         <label for="comp-descripcion" class="deuda-escribe__k">¿A quién le debes?</label>
         <input data-texto="persona" id="comp-descripcion" name="descripcion" class="input deuda-escribe__in" type="text" placeholder="Ej. Mamá, Juan Pérez"

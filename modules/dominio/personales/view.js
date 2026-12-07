@@ -9,6 +9,7 @@ import { f, fechaLegible, esc as _esc, hoy as hoyISO } from '../../infra/utils.j
 import { icon, emptyArt } from '../../infra/icons.js';
 import { htmlTinoSol } from '../../infra/ilustraciones.js';
 import { renderSelectorCuenta } from '../../infra/cuenta-helper.js';
+import { atributoSugerencias, fuentesPersonas } from '../../infra/sugerencias-nombres.js';
 import { SALDO_MASCARA, SALDO_MASCARA_CUENTA } from '../../infra/render.js';
 import {
   calcularPendiente,
@@ -481,7 +482,7 @@ export function renderFormPersonal({ prestamo = null } = {}) {
           data-papel data-papel-color="frambuesa" data-papel-vacio="Tu préstamo" data-resumen-opcionales="Fecha del préstamo|Fecha pactada|Motivo|Interés">
       ${_htmlPapelPrestamo({ conCuenta: Boolean(cuentaHtml) && !prestamo, prestamo })}
       <p class="deuda-direccion deuda-direccion--te-debe">${icon('entra')}Esta persona te debe</p>
-      <div class="form-group pers-persona" data-pregunta="¿A quién le prestaste?" data-pregunta-id="persona" data-resumen="A quién" data-papel-escribe data-letras
+      <div class="form-group pers-persona" data-pregunta="¿A quién le prestaste?" data-pregunta-id="persona" data-resumen="A quién" data-papel-escribe data-letras${prestamo ? '' : atributoSugerencias(fuentesPersonas(S.compromisos, S.personales))}
            data-falta="Escribe a quién le prestaste.">
         <label for="pers-persona" class="label deuda-escribe__k">¿A quién le prestaste?</label>
         <input data-texto="persona" id="pers-persona" name="persona" class="input deuda-escribe__in" type="text"
