@@ -27,6 +27,7 @@ import {
 import { htmlInversionTelefono, TEJAS_INVERSION, htmlOrigenesInversion, fmtTasa } from './detalle.js';
 import { montosOcultos } from '../../infra/privacidad.js';
 import { htmlVacioCorto } from '../../ui/orientacion.js';
+import { htmlAyudaTino } from '../../ui/mini-hoja.js';
 import { atributoSugerencias, fuentesEntidades } from '../../infra/sugerencias-nombres.js';
 
 /** IPC observado más reciente (E.5): el descuento real de poder adquisitivo. */
@@ -606,6 +607,16 @@ function _formInversionPapel(fechaInicio, inversion) {
           data-papel data-papel-viva="inversion" data-papel-vacio="Nueva inversión" data-viva-fase="${inversion ? 'lista' : 'que'}"
           data-resumen-opcionales="Tasa|Plazo|Fecha de inicio|Dónde la tienes">
       ${_htmlVivaInversion(Boolean(origen))}
+      ${htmlAyudaTino({
+        id: 'inv-tasa-ayuda',
+        titulo: 'La tasa',
+        texto: 'La efectiva anual (EA) que dice tu CDT: lo que te dan al año. Déjala en 0 si la rentabilidad es variable, como en acciones o cripto.',
+      })}
+      ${htmlAyudaTino({
+        id: 'inv-plazo-ayuda',
+        titulo: 'El plazo',
+        texto: 'Hasta cuándo queda quieta tu inversión, en meses. Sin plazo no se proyecta: pon 0 si no tiene un plazo fijo.',
+      })}
       <div class="inv-que" data-pregunta="¿En qué inviertes?" data-pregunta-id="clase" data-resumen="Es"
            data-falta="Elige en qué inviertes.">
         <div class="tejas inv-tejas" role="radiogroup" aria-label="En qué inviertes" data-tejas-ancha=".teja-op">${tejas}
@@ -624,14 +635,14 @@ function _formInversionPapel(fechaInicio, inversion) {
         <input id="inv-monto" name="monto" class="input" type="text" inputmode="numeric" data-miles autocomplete="off" placeholder="0"
                required aria-required="true" value="${miles(inversion ? Number(inversion.monto) || '' : '')}" />
       </div>${origen}
-      <div class="form-group inv-tasa" data-opcional="Tasa" data-pregunta-id="tasa" data-titulo-opcional="¿Qué tasa te dan?"
+      <div class="form-group inv-tasa" data-opcional="Tasa" data-pregunta-id="tasa" data-titulo-opcional="¿Qué tasa te dan?" data-ayuda-tino="inv-tasa-ayuda"
            data-ayuda="La efectiva anual (EA) que dice tu CDT." data-papel-mas-sub="Lo que te dan al año" data-papel-en-tarjeta data-resumen-sufijo=" % EA"
            data-atajos='[{"t":"Es variable","v":0,"u":" %"}]'>
         <label for="inv-tasa" class="label">Tasa efectiva anual</label>
         <input id="inv-tasa" name="tasaEA" class="input" type="text" inputmode="decimal" data-teclado="porcentaje" data-teclado-unidad="EA" data-teclado-decimales="2" data-teclado-max="3"
                autocomplete="off" placeholder="0" value="${_esc(tasa)}" />
       </div>
-      <div class="form-group inv-plazo" data-opcional="Plazo" data-pregunta-id="plazo" data-titulo-opcional="¿A cuántos meses?"
+      <div class="form-group inv-plazo" data-opcional="Plazo" data-pregunta-id="plazo" data-titulo-opcional="¿A cuántos meses?" data-ayuda-tino="inv-plazo-ayuda"
            data-ayuda="Hasta cuándo queda quieta. Sin plazo no se proyecta." data-papel-mas-sub="Cuándo vence" data-papel-en-tarjeta data-resumen-sufijo=" meses"
            data-atajos='[{"t":"Sin plazo fijo","v":0}]'>
         <label for="inv-plazo" class="label">Plazo en meses</label>

@@ -11,6 +11,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { valorDeBloque, PAUSA_ELEGIR_MS, simboloDeFilaFactura, faltaEnPalabras } from '../../modules/ui/preguntas.js';
 import { prepararHojaTelefono } from '../../modules/ui/captura-telefono.js';
+import { htmlAyudaTino } from '../../modules/ui/mini-hoja.js';
 import { S } from '../../modules/core/state.js';
 import { htmlCampoGuardadoEn } from '../../modules/infra/guardado-en.js';
 
@@ -1073,6 +1074,47 @@ describe('DEU.2 (ADR 208): papel y teclado', () => {
       expect(form.querySelector('[data-kl-zona]')).toBeNull();
       expect(form.querySelector('.preguntas__cab').hidden).toBe(true);
     });
+  });
+
+  describe('GUI.7 (ADR 219 D9): "¿Qué significa?" junto a la pregunta', () => {
+    const conAyuda = (id = 'mini') => {
+      document.body.innerHTML = FORM().replace('data-pregunta-id="relacion"', `data-pregunta-id="relacion" data-ayuda-tino="${id}"`);
+      const overlay = document.getElementById('hoja');
+      prepararHojaTelefono(overlay);
+      overlay.dataset.open = '';
+      return overlay.querySelector('form');
+    };
+    const que = (form) => form.querySelector('[data-preguntas-t] .preg__que');
+
+    it('la pregunta con término lleva su ⓘ, que nombra su mini-hoja; las demás no', () => {
+      const form = conAyuda();
+      expect(que(form)).toBeNull();
+      form.querySelector('#n').value = 'Juan';
+      seguir(form);
+      expect(titulo(form).trim()).toBe('¿Quién es para ti?');
+      expect(que(form).dataset.miniAyuda).toBe('mini');
+      expect(que(form).getAttribute('aria-label')).toBe('¿Qué significa?');
+      expect(que(form).type).toBe('button');
+    });
+
+    it('sin su mini-hoja en el formulario, no hay ⓘ', () => {
+      const form = conAyuda('no-existe');
+      form.querySelector('#n').value = 'Juan';
+      seguir(form);
+      expect(titulo(form).trim()).toBe('¿Quién es para ti?');
+      expect(que(form)).toBeNull();
+    });
+  });
+});
+
+describe('GUI.7 (ADR 219 D9): la mini-hoja de Tino', () => {
+  it('Tino explicando, el texto tal cual (escapado) y "Entendido"', () => {
+    document.body.innerHTML = htmlAyudaTino({ id: 'x-ayuda', titulo: 'El 4x1000', texto: 'Es <b>$4</b> por cada $1.000' });
+    const hoja = document.getElementById('x-ayuda');
+    expect(hoja).not.toBeNull();
+    expect(hoja.querySelector('.tino-sol[data-pose="explica"]')).not.toBeNull();
+    expect(hoja.querySelector('.ayuda-tino__txt').textContent).toBe('Es <b>$4</b> por cada $1.000');
+    expect(hoja.querySelector('.mini-hoja__pie [data-mini-cerrar]').textContent).toBe('Entendido');
   });
 });
 

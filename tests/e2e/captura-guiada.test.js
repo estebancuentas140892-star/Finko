@@ -18,7 +18,14 @@
  *   completa y espera "Siguiente"; una entidad de la lista con teja se elige
  *   y el formulario sigue; Me deben lee las personas de Deudas y la fila se
  *   va con el teclado del teléfono.
- * - GUI.5a (D7): las letras en "¿Qué quieres lograr?" de una meta, en\n *   "Escribir otro" de una reserva (las plantillas se eligen desde la\n *   sugerencia) y en "¿Cómo la llamas?" de una inversión (los bancos de la\n *   lista completan por la última palabra).
+ * - GUI.5a (D7): las letras en "¿Qué quieres lograr?" de una meta, en
+ *   "Escribir otro" de una reserva (las plantillas se eligen desde la
+ *   sugerencia) y en "¿Cómo la llamas?" de una inversión (los bancos de la
+ *   lista completan por la última palabra).
+ * - GUI.7 (D9): "¿Qué significa?" con Tino: la ⓘ junto a la pregunta en
+ *   la tasa y las cuotas que faltan de una deuda, el 4x1000 y la cuota de
+ *   manejo de una cuenta, la tasa y el plazo de una inversión; abre la
+ *   mini-hoja y se vuelve sin perder lo escrito.
  */
 
 import { test, expect } from '@playwright/test';
@@ -609,5 +616,70 @@ test.describe('GUI.5 (ADR 219 D7): las letras en Metas, Reservas e Inversiones',
     await foto(page, 'gui5-3-inversion');
     await form.locator('.kl > [data-preguntas-seguir]').click();
     await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cuánto invertiste?');
+  });
+});
+
+
+test.describe('GUI.7 (ADR 219 D9): "¿Qué significa?" con Tino', () => {
+  test('la tasa de una deuda: la ⓘ junto a la pregunta abre a Tino y se vuelve sin perder lo escrito', async ({ page }) => {
+    await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999 } }));
+    await page.goto('/#dash');
+    await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
+    await abrir(page, 'nuevo-compromiso');
+    const form = page.locator('.modal-overlay[data-open]').last().locator('form');
+    if (await form.locator('.deuda-con').count()) await form.locator('.deuda-con__op', { hasText: 'entidad' }).first().click();
+    await form.locator('.deuda-entidad__op', { hasText: 'Bancolombia' }).click();
+    await form.locator('.papel-teclado .chip-cat', { hasText: 'Libre inversión' }).click();
+    const titulo = form.locator('[data-preguntas-t]');
+    await expect(titulo).toHaveText('¿Cuánto debes hoy?');
+    // Una pregunta sin término financiero no lleva la ⓘ.
+    await expect(titulo.locator('.preg__que')).toHaveCount(0);
+    for (const t of ['1', '000', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
+    await form.locator('[data-preguntas-seguir]').click();
+    for (const t of ['1', '0', '0', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
+    await form.locator('[data-preguntas-seguir]').click();
+    await form.locator('[data-pregunta-on] [data-dia="10"]').click();
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+    await form.locator('.papel__mas', { hasText: 'Tasa de interés' }).click();
+    await expect(titulo).toHaveText(/Tasa de interés/);
+    const que = titulo.locator('.preg__que');
+    await expect(que).toHaveAccessibleName('¿Qué significa?');
+    for (const t of ['2', '8']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
+    await que.click();
+    const mini = form.locator('#comp-tasa-ayuda');
+    await expect(mini).toBeVisible();
+    await expect(mini.locator('.tino-sol[data-pose="explica"]')).toBeVisible();
+    await foto(page, 'gui7-1-tasa');
+    await page.waitForTimeout(250);
+    expect(await violaciones(page)).toEqual([]);
+    await mini.locator('.mini-hoja__pie [data-mini-cerrar]').click();
+    await expect(mini).toBeHidden();
+    await expect(form.locator('#comp-tasa')).toHaveValue(/^28/);
+    await expect(titulo).toHaveText(/Tasa de interés/);
+    expect(await page.evaluate(zonasChicasBandeja)).toEqual([]);
+    // Las cuotas que faltan también.
+    await form.locator('[data-preguntas-seguir]').click();
+    await form.locator('.papel__mas', { hasText: 'Cuotas que faltan' }).click();
+    await titulo.locator('.preg__que').click();
+    await expect(form.locator('#comp-cuotas-ayuda')).toBeVisible();
+    await expect(form.locator('#comp-cuotas-ayuda .ayuda-tino__txt')).toContainText('extracto');
+  });
+
+  test('el 4x1000 y la cuota de manejo de una cuenta, la tasa y el plazo de una inversión llevan su ⓘ', async ({ page }) => {
+    await sembrar(page, estadoBase({ cuentas: [CUENTA], inversiones: [], config: { ultimaVersionVista: 9999 } }));
+    await page.goto('/#inversion');
+    await page.waitForSelector('#sec-inversion.active', { timeout: 10_000 });
+    await abrir(page, 'inversion-nueva');
+    const inv = page.locator('.modal-overlay[data-open]').last().locator('form');
+    await expect(inv.locator('.inv-tasa')).toHaveAttribute('data-ayuda-tino', 'inv-tasa-ayuda');
+    await expect(inv.locator('.inv-plazo')).toHaveAttribute('data-ayuda-tino', 'inv-plazo-ayuda');
+    await expect(inv.locator('#inv-tasa-ayuda .ayuda-tino__txt')).toContainText('efectiva anual');
+    await expect(inv.locator('#inv-plazo-ayuda .ayuda-tino__txt')).toContainText('Sin plazo no se proyecta');
+    await page.goto('/#tesoreria');
+    await abrir(page, 'nueva-cuenta');
+    const cuenta = page.locator('#form-cuenta');
+    await expect(cuenta.locator('#form-group-4x1000')).toHaveAttribute('data-ayuda-tino', 'cuenta-4x1000-ayuda');
+    await expect(cuenta.locator('#cuenta-4x1000-ayuda .ayuda-tino__txt')).toContainText('$4 por cada $1.000');
+    await expect(cuenta.locator('#cuenta-cuota-ayuda .ayuda-tino__txt')).toContainText('cada mes');
   });
 });

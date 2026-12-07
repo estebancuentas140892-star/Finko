@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(captura): GUI.7, "¿Qué significa?" con Tino junto a la pregunta · 2026-12-06
+
+- En el papel, los términos financieros llevan una ⓘ al final de la pregunta: la tasa y las cuotas que faltan de una deuda, el 4x1000 y la cuota de manejo de una cuenta, la tasa y el plazo de una inversión.
+- La ⓘ abre una mini-hoja con Tino y el texto de la ayuda que ya existía; "Entendido" la cierra y sigues donde ibas, con lo escrito.
+- La tasa de la deuda ya tenía su ⓘ en el texto de ayuda: en el papel queda solo la de la pregunta.
+- [ADR 219](DECISIONS/219-captura-guiada.md) D9. Unitarias 6969/6969, E2E 889/891 (2 saltadas); los 2 rojos (la ⓘ tapada por la ayuda que entra, en la tarjeta viva) se arreglaron y sus 13 archivos repitieron 169/169. SW v929.
+
 ### feat(captura): GUI.5a, el teclado de letras en Metas, Reservas e Inversiones · 2026-12-06
 
 - "¿Qué quieres lograr?" de una meta nueva abre las letras de Finko en vez del teclado del teléfono.

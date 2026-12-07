@@ -16,11 +16,12 @@
  * `hojas.js` pasa primero por la hoja (captura), así que cierra solo la
  * mini-hoja y se vuelve a armar el atrás para la hoja de abajo.
  *
- * - HTML: `htmlMiniHoja`.
+ * - HTML: `htmlMiniHoja`; `htmlAyudaTino` (GUI.7), la de "¿Qué significa?".
  * - DOM: `abrirMiniHoja`, `cerrarMiniHoja`, `miniHojaAbierta`.
  */
 
 import { esc as _esc } from '../infra/utils.js';
+import { htmlTinoSol } from '../infra/ilustraciones.js';
 import { vigilarHoja } from './hojas.js';
 
 /**
@@ -50,6 +51,22 @@ export function htmlMiniHoja({ id, titulo, sub = null, cuerpo, pie = '' }) {
         ${pie ? `<div class="mini-hoja__pie">${pie}</div>` : ''}
       </div>
     </div>`;
+}
+
+/**
+ * GUI.7 (ADR 219 D9, amplía el ADR 142 D10): la mini-hoja "¿Qué significa?"
+ * de un término financiero: Tino explica con el texto de la ayuda que ya
+ * existe. Se cierra con "Entendido" y se sigue donde se iba.
+ * @param {{ id: string, titulo: string, texto: string }} opciones
+ * @returns {string}
+ */
+export function htmlAyudaTino({ id, titulo, texto }) {
+  return htmlMiniHoja({
+    id,
+    titulo,
+    cuerpo: `<div class="ayuda-tino">${htmlTinoSol('explica', { tamano: 96 })}<p class="ayuda-tino__txt">${_esc(texto)}</p></div>`,
+    pie: '<button type="button" class="btn btn-primary" data-mini-cerrar>Entendido</button>',
+  });
 }
 
 /**

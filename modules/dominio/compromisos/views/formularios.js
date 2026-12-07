@@ -32,7 +32,7 @@ import { atributoSugerencias, fuentesEntidades, fuentesPersonas } from '../../..
 import { renderSelectorCuenta, renderBloqueDebitoAutomatico, cuentaHabitualDe } from '../../../infra/cuenta-helper.js';
 import { renderIconoPicker } from '../../../infra/icon-picker.js';
 import { htmlTinoSol } from '../../../infra/ilustraciones.js';
-import { htmlMiniHoja } from '../../../ui/mini-hoja.js';
+import { htmlMiniHoja, htmlAyudaTino } from '../../../ui/mini-hoja.js';
 import { htmlCalendario } from '../../../ui/calendario-finko.js';
 import { htmlFacturaSello } from '../../../ui/factura.js';
 import { htmlRenglonPapel, htmlCifraPapel } from '../../../ui/papel.js';
@@ -1464,7 +1464,7 @@ ${tarjeta ? '' : cupoHtml}
 
       ${frecuencia}
 
-      <div class="form-group" id="grupo-comp-tasa" data-opcional="Tasa de interés" data-papel-sugerida data-resumen-sufijo=" % E.A.">
+      <div class="form-group" id="grupo-comp-tasa" data-opcional="Tasa de interés" data-papel-sugerida data-resumen-sufijo=" % E.A." data-ayuda-tino="comp-tasa-ayuda">
         <label for="comp-tasa" class="label">Tasa de interés anual (% E.A.) <span class="form-optional">Opcional</span></label>
         <input id="comp-tasa" name="tasa" class="input" type="number" min="0" max="200" step="0.01" placeholder="28.5"
                data-teclado="porcentaje" data-teclado-unidad="EA" data-teclado-max="3"
@@ -1482,7 +1482,7 @@ ${tarjeta ? '' : cupoHtml}
         </div>
       </div>
 
-      <div class="form-group" data-opcional="Cuotas que faltan" data-resumen-sufijo=" cuotas"${tarjeta ? ' hidden' : ''}>
+      <div class="form-group" data-opcional="Cuotas que faltan" data-resumen-sufijo=" cuotas" data-ayuda-tino="comp-cuotas-ayuda"${tarjeta ? ' hidden' : ''}>
         <label for="comp-cuotas-restantes" class="label">¿Cuántas cuotas te faltan? <span class="form-optional">Opcional</span></label>
         <input id="comp-cuotas-restantes" name="cuotasRestantes" class="input" type="number" min="1" max="600" step="1" inputmode="numeric"
                data-teclado="entero" data-teclado-unidad="cuotas" data-teclado-max="3"
@@ -1499,6 +1499,11 @@ ${tarjeta ? '' : cupoHtml}
         titulo: '¿Dónde está la tasa?',
         cuerpo: `<div class="ayuda-tino">${htmlTinoSol('explica', { tamano: 96 })}<p class="ayuda-tino__txt">${_esc(tasaHint)}</p></div>`,
         pie: '<button type="button" class="btn btn-primary" data-mini-cerrar>Entendido</button>',
+      })}
+      ${htmlAyudaTino({
+        id: 'comp-cuotas-ayuda',
+        titulo: 'Cuotas que faltan',
+        texto: 'Las cuotas que te quedan por pagar de este crédito. Está en tu extracto o en la app del banco. Si no lo sabes, déjalo en blanco.',
       })}
     </form>`;
   }

@@ -20,6 +20,7 @@ import { htmlFacturaSello } from '../../../ui/factura.js';
 import { htmlVacioCorto } from '../../../ui/orientacion.js';
 import { BANCOS_CO, TIPOS_LLAVE, MAX_LLAVES_CUENTA, ICONOS_CATEGORIA_PERSONALIZADA } from '../../../core/constants.js';
 import { renderIconoPicker } from '../../../infra/icon-picker.js';
+import { htmlAyudaTino } from '../../../ui/mini-hoja.js';
 import {
   cuentasActivas,
   calcularTotalCuentas,
@@ -783,6 +784,16 @@ export function renderFormCuenta() {
     <form id="form-cuenta" novalidate data-preguntas="Nueva cuenta" data-resumen-titulo="Así queda tu cuenta"
           data-papel data-papel-color="azul" data-papel-vacio="Tu cuenta" data-resumen-opcionales="Cuota de manejo|Datos para que te consignen">
       ${_htmlPapelCuenta()}
+      ${htmlAyudaTino({
+        id: 'cuenta-4x1000-ayuda',
+        titulo: 'El 4x1000',
+        texto: `Es el impuesto de $4 por cada $1.000 que sacas o transfieres. Una sola cuenta puede ser la marcada, casi siempre la de nómina: no paga 4x1000 hasta ${f(TOPE_GMF_MARCADA)} al mes. Las demás pagan en cada retiro.`,
+      })}
+      ${htmlAyudaTino({
+        id: 'cuenta-cuota-ayuda',
+        titulo: 'La cuota de manejo',
+        texto: 'Lo que el banco te descuenta cada mes por tener la cuenta. Queda en tus gastos fijos y en el Calendario.',
+      })}
       <div data-pregunta="¿Dónde tienes este dinero?" data-pregunta-id="banco" data-resumen="Banco o billetera"
            data-ayuda="Tu banco, tu billetera o el efectivo." data-falta="Elige el banco o la billetera.">
       <div class="form-group">
@@ -837,7 +848,7 @@ export function renderFormCuenta() {
         <input id="cuenta-saldo" name="saldo" class="input" type="text" inputmode="numeric" data-miles autocomplete="off" placeholder="0" value="0" />
       </div>
 
-      <div class="form-group" id="form-group-4x1000" data-pregunta="¿Es tu cuenta marcada del 4x1000?" data-pregunta-id="gmf"
+      <div class="form-group" id="form-group-4x1000" data-pregunta="¿Es tu cuenta marcada del 4x1000?" data-pregunta-id="gmf" data-ayuda-tino="cuenta-4x1000-ayuda"
            data-resumen="4x1000" data-falta="Dinos si es tu cuenta marcada exenta del 4x1000."
            data-ayuda="Casi siempre es la de nómina. Solo puede haber una." hidden>
         <span class="label" id="cuenta-4x1000-label">¿Es tu cuenta marcada exenta del 4x1000?</span>
@@ -879,7 +890,7 @@ export function renderFormCuenta() {
       </div>
 
       <fieldset id="cuenta-cuota-fieldset" class="cuota-fieldset" hidden>
-        <div class="form-group" data-pregunta="¿Cuánto te cobran de cuota de manejo?" data-pregunta-id="cuota" data-resumen="Cuota de manejo"
+        <div class="form-group" data-pregunta="¿Cuánto te cobran de cuota de manejo?" data-pregunta-id="cuota" data-resumen="Cuota de manejo" data-ayuda-tino="cuenta-cuota-ayuda"
              data-ayuda="Lo que el banco te descuenta cada mes por tener la cuenta." data-falta="Escribe cuánto te cobran de cuota de manejo."
              data-saltar="Quitar la cuota" data-saltar-quita="#cuenta-cuota-toggle" hidden>
           <label for="cuenta-cuota-monto" class="label">

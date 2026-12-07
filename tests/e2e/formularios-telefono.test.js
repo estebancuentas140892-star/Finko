@@ -102,7 +102,8 @@ test.describe('FORM.2h: Ajustes, la tasa alta y el banco (ADR 142 D2, D7, D9 y D
     await form.locator('.papel__mas', { hasText: 'Tasa de interés' }).click();
     await form.locator('#comp-tasa').fill('280');
     await expect(form.locator('#comp-tasa-aviso')).toContainText('muy alto');
-    await form.locator('[data-mini-ayuda="comp-tasa-ayuda"]').click();
+    // GUI.7 (ADR 219 D9): en el papel, la ⓘ va junto a la pregunta.
+    await form.locator('[data-preguntas-t] .preg__que[data-mini-ayuda="comp-tasa-ayuda"]').click();
     await expect(form.locator('#comp-tasa-ayuda .tino-sol[data-pose="explica"]')).toBeVisible();
     await form.locator('#comp-tasa-ayuda .mini-hoja__pie [data-mini-cerrar]').click();
     await form.locator('[data-preguntas-seguir]').click();

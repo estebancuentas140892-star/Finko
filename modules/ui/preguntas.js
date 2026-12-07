@@ -177,6 +177,9 @@
  * de seguir pasa a ser su cuarta columna y el pie se va (`data-pie-vacio`);
  * sin escribir se ve gris, salvo en lo opcional (`data-vacio-sigue`).
  * Guardar (`data-seguir-guarda`) sigue siendo el botón ancho del pie.
+ * GUI.7 (ADR 219 D9): `data-ayuda-tino="id"` en un bloque pone, en el papel,
+ * una ⓘ junto a la pregunta que abre la mini-hoja `#id` de Tino
+ * (`data-mini-ayuda`).
  * GUI.3 (ADR 219 D4): `data-letras` en un bloque de nombre que el flujo abre
  * solo: el teclado de letras de Finko, uno por formulario en la bandeja
  * (`[data-kl-zona]`, antes del pie), se une al campo de la pregunta de ahora;
@@ -1067,6 +1070,11 @@ export function montarPreguntas(form, overlay, { reabierta }) {
       ctx.innerHTML = fuente ? _copia(fuente) : '';
       ctx.hidden = !ctx.innerHTML;
       t.textContent = bloque.dataset.pregunta || bloque.dataset.tituloOpcional || bloque.dataset.opcional || '';
+      // GUI.7 (ADR 219 D9): un término financiero lleva su ⓘ junto a la pregunta.
+      const ayuda = papel ? bloque.dataset.ayudaTino : '';
+      if (ayuda && form.querySelector(`#${CSS.escape(ayuda)}`)) {
+        t.insertAdjacentHTML('beforeend', ` <button type="button" class="preg__que" data-mini-ayuda="${_esc(ayuda)}" aria-label="¿Qué significa?"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></button>`);
+      }
       s.textContent = bloque.dataset.ayuda || '';
       s.hidden = !bloque.dataset.ayuda;
       // GUA.1 (ADR 217 D2): un opcional también puede saltarse ("Omitir"
