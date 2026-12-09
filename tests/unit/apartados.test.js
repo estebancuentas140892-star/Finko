@@ -1978,6 +1978,12 @@ describe('vivaNuevaReserva() (AHO.4f, ADR 216 D10)', () => {
     expect(v.aviso).toBe('Tu primer aporte: $130.000 el 4 de enero');
   });
 
+  it('al editar, lo ya apartado descuenta del camino, como en el detalle (GUI.6b)', () => {
+    const v = vivaNuevaReserva({ objetivo: 520_000, actual: 100_000, fecha: '2027-03-15', frecuencia: 'Mensual' }, HOY);
+    expect(armar(v.cuando).querySelector('.tviva-camino__plan b').textContent).toBe('4 aportes de $105.000');
+    expect(v.aviso).toBe('Tu primer aporte: $105.000 el 4 de enero');
+  });
+
   it('cada quincena: más aportes, más chicos', () => {
     const v = vivaNuevaReserva({ objetivo: 520_000, fecha: '2027-03-15', frecuencia: 'Quincenal' }, HOY);
     expect(armar(v.cuando).querySelector('.tviva-camino__plan b').textContent).toBe('7 aportes de $74.286');
@@ -2060,10 +2066,26 @@ describe('renderFormApartado({ papel }) - la reserva nueva con la tarjeta viva (
     expect(d.querySelector('[data-opcional="Nota"]').dataset.papelMasSub).toBe('Por ejemplo: la moto de Andrés');
   });
 
-  it('editar sigue con el formulario de siempre', () => {
-    const d = armar(renderFormApartado(apartadoBase(), 'Mensual', { papel: true }));
-    expect(d.querySelector('[data-papel-viva]')).toBeNull();
+  // GUI.6b (ADR 219 D8): editar también va en la tarjeta viva, con todo puesto.
+  it('editar va en la tarjeta viva con la reserva puesta y empieza en la tarjeta completa (GUI.6b)', () => {
+    const d = armar(renderFormApartado(apartadoBase({ nota: 'la moto' }), 'Mensual', { papel: true }));
+    const form = d.querySelector('#form-apartado');
+    expect(form.hasAttribute('data-papel-viva')).toBe(true);
+    expect(form.dataset.preguntas).toBe('Tu reserva');
+    expect(form.dataset.preguntasInicio).toBe('resumen');
     expect(d.querySelector('#apartado-nombre').value).toBe('SOAT');
+    expect(d.querySelector('input[name="plantilla"]:checked')?.value).toBe('SOAT');
+    expect(d.querySelector('#apartado-objetivo').value).toBe('360.000');
+    expect(d.querySelector('input[name="frecuenciaAporte"]:checked')?.value).toBe('Quincenal');
+    expect(d.querySelector('[data-reserva-sin-fecha]').getAttribute('aria-pressed')).toBe('true');
+    expect(d.querySelector('#apartado-nota').value).toBe('la moto');
+    expect(d.querySelector('button[type="submit"]').textContent).toContain('Actualizar reserva');
+  });
+
+  it('un nombre que no es plantilla queda en "Escribir otro", sin teja marcada (GUI.6b)', () => {
+    const d = armar(renderFormApartado(apartadoBase({ nombre: 'Revisión de la moto' }), 'Mensual', { papel: true }));
+    expect(d.querySelector('input[name="plantilla"]:checked')?.value ?? '').toBe('');
+    expect(d.querySelector('#apartado-nombre').value).toBe('Revisión de la moto');
   });
 });
 

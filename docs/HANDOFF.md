@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-06. Última tarea cerrada: GUI.7, "¿Qué significa?" con Tino junto a la pregunta (ADR 219).
+> Revisado: 2026-12-09. Última tarea cerrada: GUI.6b, editar una reserva con la tarjeta viva (ADR 219).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 6969/6969 (2026-12-06, GUI.7) |
-| Tests E2E | 889/891 (2 saltadas) (2026-12-06, GUI.7, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 6971/6971 (2026-12-09, GUI.6b) |
+| Tests E2E | 892/894 (2 saltadas) (2026-12-09, GUI.6b, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**GUI.6b - editar una reserva con la tarjeta viva, 2026-12-09**
+En el teléfono, editar una reserva abre la tarjeta viva con todo puesto y guarda con "Actualizar reserva" ([ADR 219](DECISIONS/219-captura-guiada.md) D8). SW v930.
 
 **GUI.7 - "¿Qué significa?" con Tino junto a la pregunta, 2026-12-06**
 La ⓘ de la pregunta (tasa, cuotas que faltan, 4x1000, cuota de manejo, plazo) abre a Tino con su explicación ([ADR 219](DECISIONS/219-captura-guiada.md) D9). SW v929.
@@ -37,14 +40,11 @@ Hasta tres chips sobre las letras: personas y entidades de la lista (la que tien
 **GUI.3 - el teclado de letras de Finko en los nombres, 2026-12-06**
 Los nombres que el flujo abre solo (Deudas, Me deben) usan un QWERTY de Finko con "Siguiente" en su cuarta fila ([ADR 219](DECISIONS/219-captura-guiada.md) D4 y D5). SW v926.
 
-**GUI.1 y GUI.2 - la bandeja dice dónde estás y "Siguiente" vive dentro del teclado, 2026-12-06**
-En el papel, "Anterior", "N de M" y "Todo listo"; "Siguiente" es la cuarta columna del teclado de números y el pie se va ([ADR 219](DECISIONS/219-captura-guiada.md) D1 a D3). SW v925.
-
 ---
 
 ## 3. Qué sigue
 
-- **Captura guiada** ([ADR 219](DECISIONS/219-captura-guiada.md)): GUI.1 a GUI.5a y GUI.7 cerradas; siguen GUI.6 y el resto de GUI.5 en esta misma tanda; GUI.0 y GUI.8 esperan un iPhone y el Redmi reales ([`board/transversal.md`](board/transversal.md)).
+- **Captura guiada** ([ADR 219](DECISIONS/219-captura-guiada.md)): GUI.1 a GUI.5a, GUI.6b y GUI.7 cerradas; siguen GUI.6a, GUI.6c y el resto de GUI.5; GUI.0 y GUI.8 esperan un iPhone y el Redmi reales ([`board/transversal.md`](board/transversal.md)).
 - **Un teclado para cada dato, formularios de Ahorro y dónde lo guardas** ([ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md), [216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md), [217](DECISIONS/217-donde-lo-guardas-por-entidad.md)): aplicados enteros; falta un iPhone y el Redmi al 115 %.
 - **Orientación del teléfono** ([ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md)): ORI.1 entera; de ORI.2 llegaron seis dibujos de Tino y faltan cinco ([`board/transversal.md`](board/transversal.md)); falta el Redmi al 115 %.
 - **Ahorro, Calendario y Análisis, Mis cuentas y Me deben** ([ADR 212](DECISIONS/212-ahorro-del-lienzo.md) a [214](DECISIONS/214-compromiso-del-fondo-en-inicio.md), [211](DECISIONS/211-calendario-y-analisis-en-el-telefono.md), [210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md)): aplicados; falta el Redmi al 115 %.

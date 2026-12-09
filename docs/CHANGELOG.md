@@ -1,6 +1,6 @@
 # Changelog - Finko Claude
 
-> Revisado: 2026-12-06.
+> Revisado: 2026-12-09.
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/).
 Versiones en [Semantic Versioning](https://semver.org/lang/es/).
@@ -11,6 +11,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 ---
 
 ## Mes corriente (2026-12)
+
+### feat(captura): GUI.6b, editar una reserva con la tarjeta viva · 2026-12-09
+
+- En el teléfono, "Editar la reserva" abre la tarjeta viva de la reserva nueva con todo puesto y empieza en la tarjeta completa: se toca un dato para cambiarlo y se guarda con "Actualizar reserva".
+- La plantilla queda marcada si el nombre es una (aunque sea de las otras catorce); si no, "Escribir otro". Lo apartado y la recurrencia no se tocan, y el camino de aportes lo descuenta.
+- En la tarjeta completa de las tarjetas vivas, "Toca un dato para cambiarlo" ya no sale dos veces.
+- [ADR 219](DECISIONS/219-captura-guiada.md) D8. Unitarias 6971/6971, E2E 892/894 (2 saltadas). SW v930.
 
 ### feat(captura): GUI.7, "¿Qué significa?" con Tino junto a la pregunta · 2026-12-06
 

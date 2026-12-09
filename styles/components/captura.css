@@ -5603,6 +5603,10 @@ button.calf__mes:focus-visible { outline: 2px solid var(--fk-border-focus); outl
 
 /* La bandeja de la tarjeta completa: la pista y "Agrega si quieres". */
 .form-papel[data-papel-viva]:not(.form-papel--listo) :is(.tviva-pista, .tviva-agrega) { display: none; }
+/* GUI.6b (ADR 219 D8): en la tarjeta completa, la pista de la tarjeta ("Toca
+   un dato de tu reserva...") ya dice lo que el motor pone bajo "Así queda":
+   queda la de la tarjeta. */
+.form-papel[data-papel-viva].form-papel--listo .preguntas__cab .preg__s { display: none; }
 .tviva-pista { margin: 0; font-size: 0.875rem; line-height: 1.35; color: var(--fk-text-secondary); }
 .tviva-agrega:empty { display: none; }
 .tviva-agrega { display: flex; flex-direction: column; gap: 8px; }

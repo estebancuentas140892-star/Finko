@@ -26,6 +26,9 @@
  *   la tasa y las cuotas que faltan de una deuda, el 4x1000 y la cuota de
  *   manejo de una cuenta, la tasa y el plazo de una inversión; abre la
  *   mini-hoja y se vuelve sin perder lo escrito.
+ * - GUI.6b (D8): editar una reserva en el teléfono abre la tarjeta viva
+ *   completa con su plantilla, la cifra y la nota; cambiar la cifra guarda
+ *   y deja lo apartado.
  */
 
 import { test, expect } from '@playwright/test';
@@ -681,5 +684,48 @@ test.describe('GUI.7 (ADR 219 D9): "¿Qué significa?" con Tino', () => {
     await expect(cuenta.locator('#form-group-4x1000')).toHaveAttribute('data-ayuda-tino', 'cuenta-4x1000-ayuda');
     await expect(cuenta.locator('#cuenta-4x1000-ayuda .ayuda-tino__txt')).toContainText('$4 por cada $1.000');
     await expect(cuenta.locator('#cuenta-cuota-ayuda .ayuda-tino__txt')).toContainText('cada mes');
+  });
+});
+
+
+test.describe('GUI.6 (ADR 219 D8): la vista previa donde faltaba', () => {
+  test('editar una reserva: la tarjeta viva completa primero, cambiar la cifra y "Actualizar reserva"', async ({ page }) => {
+    await sembrar(page, estadoBase({
+      cuentas: [CUENTA],
+      apartados: [{ id: 'a1', nombre: 'SOAT', montoObjetivo: 520_000, montoActual: 100_000, fechaObjetivo: '2027-03-15', frecuenciaAporte: 'Mensual', completado: false, nota: 'la moto', fechaCreacion: '2026-01-01T00:00:00.000Z' }],
+      config: { ultimaVersionVista: 9999 },
+    }));
+    await page.goto('/#apartados');
+    await page.waitForSelector('#sec-apartados.active', { timeout: 10_000 });
+    await page.locator('[data-action="reserva-detalle"][data-id="a1"]').first().click();
+    await page.locator('#modal-detalle-fila [data-target-action="editar-apartado"]').click();
+    const form = page.locator('.modal-overlay[data-open]').last().locator('#form-apartado');
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+    await expect(form.locator('#reserva-viva-nombre')).toHaveText('SOAT');
+    await expect(form.locator('#reserva-viva-objetivo')).toContainText('520.000');
+    await expect(form.locator('#apartado-nota')).toHaveValue('la moto');
+    // La plantilla de la reserva queda marcada aunque sea de las otras.
+    await expect(form.locator('input[name="plantilla"][value="SOAT"]')).toBeChecked();
+    await expect(form.locator('button[type="submit"]')).toContainText('Actualizar reserva');
+    await foto(page, 'gui6-2-reserva');
+    await page.waitForTimeout(250);
+    expect(await violaciones(page)).toEqual([]);
+    // La tarjeta completa es el resumen: la cifra se cambia desde su ficha.
+    await expect(form.locator('#reserva-viva-teja svg')).toHaveCount(1);
+    await expect(form.locator('.preguntas__cab .preg__s')).toBeHidden();
+    await form.locator('#reserva-viva-chips [data-preguntas-ir="objetivo"]').click();
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cuánto necesitas reunir?');
+    await expect(form.locator('#apartado-objetivo')).toHaveValue('520.000');
+    for (let i = 0; i < 6; i++) await form.locator('[data-pregunta-on] [data-tecla="borrar"]').click();
+    for (const t of ['6', '0', '0', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
+    await expect(form.locator('#apartado-objetivo')).toHaveValue('600.000');
+    await form.locator('[data-preguntas-seguir]:visible').click();
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+    await form.locator('button[type="submit"]').click();
+    await expect(page.locator('#modal-apartado[data-open]')).toHaveCount(0);
+    await expect.poll(async () => (await leerEstado(page)).apartados[0]?.montoObjetivo).toBe(600_000);
+    const estado = await leerEstado(page);
+    expect(estado.apartados).toHaveLength(1);
+    expect(estado.apartados[0]).toMatchObject({ id: 'a1', nombre: 'SOAT', montoObjetivo: 600_000, montoActual: 100_000, fechaObjetivo: '2027-03-15', frecuenciaAporte: 'Mensual', nota: 'la moto' });
   });
 });

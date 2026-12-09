@@ -290,16 +290,18 @@ export function fechaCortaReserva(iso, hoyISO = hoy()) {
  * mes") y las fichas de la tarjeta completa, que se tocan; "Cada mes" sale
  * de tu cobro y se toca para cambiarlo. También el aviso al crearla. Lo
  * pinta `apartados/index.js`; qué se ve en cada pregunta lo decide el CSS
- * (`data-viva-fase`).
+ * (`data-viva-fase`). GUI.6b (ADR 219 D8): al editar, `actual` (lo ya
+ * apartado) descuenta del camino, como en el detalle.
  *
  * @param {{ nombre?: string, icono?: string, objetivo: number, fecha: string,
- *   sinFecha?: boolean, frecuencia: string }} d
+ *   sinFecha?: boolean, frecuencia: string, actual?: number }} d
  * @param {string} [hoyISO=hoy()]
  * @returns {{ teja: string, cifra: string, cuando: string, chips: string, aviso: string }}
  *   HTML de cada pieza; `aviso`, la línea de debajo del aviso al crearla.
  */
 export function vivaNuevaReserva(d, hoyISO = hoy()) {
   const objetivo = Math.max(0, Number(d.objetivo) || 0);
+  const actual = Math.max(0, Number(d.actual) || 0);
   const frecuencia = _CADA[d.frecuencia] ? d.frecuencia : 'Mensual';
   const dias = d.fecha ? diasHastaFecha(d.fecha, hoyISO) : null;
 
@@ -309,7 +311,7 @@ export function vivaNuevaReserva(d, hoyISO = hoy()) {
   if (d.fecha && dias !== null && dias <= 0) {
     cuando = htmlLineaViva({ texto: 'Elige un día después de hoy: así caben tus aportes.', icono: 'i-alert', tono: 'alerta' });
   } else if (d.fecha && objetivo > 0) {
-    const sug = calcularAporteSugerido({ montoObjetivo: objetivo, montoActual: 0, fechaObjetivo: d.fecha, frecuenciaAporte: frecuencia }, hoyISO);
+    const sug = calcularAporteSugerido({ montoObjetivo: objetivo, montoActual: actual, fechaObjetivo: d.fecha, frecuenciaAporte: frecuencia }, hoyISO);
     if (sug) {
       const n = sug.numPeriodos;
       cuando = htmlCaminoViva({
@@ -319,7 +321,7 @@ export function vivaNuevaReserva(d, hoyISO = hoy()) {
         resto: n === 1 ? '' : ` · uno ${sug.etiquetaPeriodo}`,
         despues: dias > 1 ? ` · en ${dias} días` : '',
       });
-      const primero = fechasAportePlan({ faltante: objetivo, fechaObjetivoISO: d.fecha, frecuencia, hoyISO })[0];
+      const primero = fechasAportePlan({ faltante: Math.max(0, objetivo - actual), fechaObjetivoISO: d.fecha, frecuencia, hoyISO })[0];
       if (primero) aviso = `Tu primer aporte: ${f(sug.aportePorPeriodo)} el ${fechaCortaReserva(primero.fecha, hoyISO)}`;
     }
   } else if (d.sinFecha) {

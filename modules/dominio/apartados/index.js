@@ -624,7 +624,8 @@ function _inyectarFormApartado(apartado = null) {
   if (!body) return;
 
   const frecuenciaPreferida = frecuenciaPrincipalIngresos(S.ingresos);
-  const papel = !apartado && reservasEnTelefono();
+  // GUI.6 (ADR 219 D8): en el teléfono, crear y editar con la tarjeta viva.
+  const papel = reservasEnTelefono();
   body.innerHTML = renderFormApartado(apartado, frecuenciaPreferida, { papel });
 
   const form = body.querySelector('#form-apartado');
@@ -701,7 +702,7 @@ function _wireReservaPapel(form) {
   };
   // ENT.5 (ADR 218 D10): una fecha por venir; lo que ya pasó se apaga.
   const mostrarFecha = montarCalendario(calendario, {
-    valor: '',
+    valor: fecha?.value ?? '',
     futura: true,
     alElegir: (iso) => elegir(iso, calendario),
   });
@@ -741,11 +742,15 @@ function _pintarVivaReserva(form) {
   const objetivo = desdeMiles(valor('#apartado-objetivo')) ?? 0;
   const viva = vivaNuevaReserva({
     nombre,
-    icono: valor('#apartado-icono'),
+    // GUI.6b (ADR 219 D8): una reserva guardada sin ícono, si su nombre es
+    // una plantilla, muestra el de la plantilla (solo en la tarjeta).
+    icono: valor('#apartado-icono') || (form.querySelector('input[name="plantilla"]:checked')?.dataset.icono ?? ''),
     objetivo,
     fecha: valor('#apartado-fecha'),
     sinFecha: form.querySelector('[data-reserva-sin-fecha]')?.getAttribute('aria-pressed') === 'true',
     frecuencia: form.querySelector('input[name="frecuenciaAporte"]:checked')?.value ?? 'Mensual',
+    // GUI.6b: al editar, lo ya apartado descuenta del camino.
+    actual: form.dataset.id ? (S.apartados ?? []).find(a => a.id === form.dataset.id)?.montoActual ?? 0 : 0,
   });
   const poner = (sel, html) => {
     const el = form.querySelector(sel);
