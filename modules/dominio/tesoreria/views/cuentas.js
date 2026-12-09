@@ -835,6 +835,12 @@ export function renderFormCuenta() {
 
       </div>
 
+      <div class="form-group" id="cuenta-entidad-grupo" data-pregunta="¿Cómo se llama tu entidad?" data-pregunta-id="entidad" data-letras
+           data-resumen="Entidad" data-ayuda="Una cooperativa, un fondo o un banco que no está en la lista." data-falta="Escribe el nombre de tu entidad." hidden>
+        <label for="cuenta-entidad-nombre" class="label">Nombre de la entidad</label>
+        <input id="cuenta-entidad-nombre" name="nombre" data-agregar-nombre data-texto="entidad" class="input" type="text" autocomplete="off" placeholder="Ej. Cooperativa Confiar" required disabled />
+      </div>
+
       <div class="form-group" id="form-group-tipo" data-pregunta="¿Qué tipo de cuenta es?" data-pregunta-id="tipo"
            data-resumen="Tipo" data-falta="Elige el tipo de cuenta." hidden>
         <label for="cuenta-tipo" class="label">Tipo de cuenta</label>
@@ -1129,6 +1135,34 @@ function _htmlTiposAgregar({ subtitulos = false } = {}) {
       </section>`;
 }
 
+/**
+ * GUI.6c (ADR 219 D8): cuántos pasos tiene "Agregar cuenta" contando los de
+ * la hoja (qué agregas y dónde está) y los del formulario que siguen (cuánto
+ * tienes y el 4x1000). El efectivo descuenta la entidad y el 4x1000; "¿No
+ * está tu entidad?" suma su nombre (el formulario lo cuenta solo).
+ */
+const _PASOS_AGREGAR = 4;
+/** La tarjeta: qué y qué banco, y en su deuda el cupo, cuánto debes, la cuota y el día. */
+const _PASOS_TARJETA = 6;
+
+/**
+ * La fila de paso del motor de preguntas (GUI.1) en la hoja: "Anterior",
+ * "N de M" y sus segmentos, la misma que sigue en el formulario.
+ * @param {number} n
+ * @param {number} total
+ * @param {boolean} [atras]
+ * @returns {string}
+ */
+function _filaPasoAgregar(n, total, atras = false) {
+  const segs = Array.from({ length: total }, (_, j) => `<span class="preg__seg${j < n - 1 ? ' preg__seg--hecho' : j === n - 1 ? ' preg__seg--on' : ''}"></span>`).join('');
+  return `
+      <div class="preg__paso agregar-cuenta__paso">${atras ? `
+        <button type="button" class="preg__anterior" data-action="cuenta-agregar-atras" aria-label="Volver a la pregunta anterior">${icon('chevron-right')}</button>` : ''}
+        <p class="preg__paso-t">${n} de ${total}</p>
+        <span class="preg__segs" aria-hidden="true">${segs}</span>
+      </div>`;
+}
+
 /** Nombres cortos para la grilla de entidades. */
 const _NOMBRE_CORTO = { 'BBVA Colombia': 'BBVA', 'Banco AV Villas': 'AV Villas' };
 
@@ -1165,12 +1199,15 @@ function _entidadAgregar(b, elegido) {
  * qué se agrega en dos grupos (Dinero tuyo y Dinero prestado); el paso 2,
  * en qué banco o billetera (con buscador) o, en la tarjeta, qué banco la
  * dio, con la tarjeta dibujada. El paso 3 son los datos de siempre: el
- * formulario de la cuenta (o el de la deuda, en la tarjeta).
+ * formulario de la cuenta (o el de la deuda, en la tarjeta). GUI.6c (ADR
+ * 219 D8): los dos pasos llevan la fila de paso del formulario, que sigue
+ * contando desde ellos; "¿No está tu entidad?" abre en el formulario la
+ * pregunta de su nombre, con las letras de Finko.
  *
- * @param {{ tipo?: string, banco?: string, escribir?: boolean }} [estado]
+ * @param {{ tipo?: string, banco?: string }} [estado]
  * @returns {string}
  */
-export function htmlAgregarCuenta({ tipo = '', banco = '', escribir = false } = {}) {
+export function htmlAgregarCuenta({ tipo = '', banco = '' } = {}) {
   const t = _TIPOS_AGREGAR[tipo];
   // MCD.1c (ADR 210 D3): sin "Paso 1 de 3"; en el segundo paso queda la
   // pastilla de qué dinero es.
@@ -1182,7 +1219,7 @@ export function htmlAgregarCuenta({ tipo = '', banco = '', escribir = false } = 
     const tino = primera ? `
       <p class="agregar-cuenta__primera">${htmlTinoSol('saluda', { tamano: 48, clase: 'agregar-cuenta__tino' })}<span>¿Es tu primera cuenta? Empieza por la que usas más, como la de tu sueldo.</span></p>` : '';
     return `
-    <div class="agregar-cuenta" data-paso="1">
+    <div class="agregar-cuenta" data-paso="1">${_filaPasoAgregar(1, _PASOS_AGREGAR)}
       ${cabeza(1)}
       <h3 class="limite-pasos__pregunta">¿Qué quieres agregar?</h3>${_htmlTiposAgregar({ subtitulos: true })}${tino}
     </div>`;
@@ -1190,7 +1227,6 @@ export function htmlAgregarCuenta({ tipo = '', banco = '', escribir = false } = 
 
   const prestado = t.grupo === 'prestado';
   const pastilla = ` <span class="agregar-cuenta__pastilla agregar-cuenta__pastilla--${t.grupo}">${prestado ? 'Dinero prestado' : 'Dinero tuyo'}</span>`;
-  const atras = `<button type="button" class="agregar-cuenta__atras" data-action="cuenta-agregar-atras" aria-label="Volver a qué quieres agregar">${icon('chevron-right')}</button>`;
   const bancos = BANCOS_CO.filter(b => b.clase === 'banco');
   const billeteras = BANCOS_CO.filter(b => b.clase === 'billetera');
 
@@ -1198,8 +1234,8 @@ export function htmlAgregarCuenta({ tipo = '', banco = '', escribir = false } = 
     const opciones = [...bancos, ...billeteras.filter(b => b.id === 'Nubank')];
     const nombre = banco ? _esc(_NOMBRE_CORTO[banco] ?? banco) : '';
     return `
-    <div class="agregar-cuenta" data-paso="2" data-tipo="tarjeta">
-      <div class="agregar-cuenta__titulo-fila">${atras}<p class="agregar-cuenta__nombre">${t.titulo}</p></div>
+    <div class="agregar-cuenta" data-paso="2" data-tipo="tarjeta">${_filaPasoAgregar(2, _PASOS_TARJETA, true)}
+      <div class="agregar-cuenta__titulo-fila"><p class="agregar-cuenta__nombre">${t.titulo}</p></div>
       ${cabeza(2, pastilla)}
       ${_tarjetaDibujada(banco, { grande: true })}
       <h3 class="limite-pasos__pregunta">¿Qué banco te dio la tarjeta?</h3>
@@ -1210,20 +1246,15 @@ export function htmlAgregarCuenta({ tipo = '', banco = '', escribir = false } = 
   }
 
   const conBilleteras = tipo === 'ahorros';
-  const escribe = escribir ? `
-      <div class="agregar-cuenta__escribe">
-        <label class="label" for="agregar-cuenta-nombre">¿Cómo se llama tu entidad?</label>
-        <input data-texto="entidad" id="agregar-cuenta-nombre" class="input" type="text" autocomplete="off" placeholder="Ej. Cooperativa Confiar" />
-        <button type="button" class="btn btn-primary limite-pasos__principal" data-action="cuenta-agregar-continuar">Continuar${icon('arrow-right')}</button>
-      </div>` : `
+  const escribe = `
       <button type="button" class="agregar-cuenta__otra" data-action="cuenta-agregar-escribir">
         <span class="agregar-cuenta__otra-mas" aria-hidden="true">${icon('plus')}</span>
         <span class="agregar-cuenta__otra-texto">¿No está tu entidad? Escríbela</span>
         ${icon('chevron-right')}
       </button>`;
   return `
-    <div class="agregar-cuenta" data-paso="2" data-tipo="${_esc(tipo)}">
-      <div class="agregar-cuenta__titulo-fila">${atras}<p class="agregar-cuenta__nombre">${t.titulo}</p></div>
+    <div class="agregar-cuenta" data-paso="2" data-tipo="${_esc(tipo)}">${_filaPasoAgregar(2, _PASOS_AGREGAR, true)}
+      <div class="agregar-cuenta__titulo-fila"><p class="agregar-cuenta__nombre">${t.titulo}</p></div>
       ${cabeza(2, pastilla)}
       <h3 class="limite-pasos__pregunta">${conBilleteras ? '¿En qué banco o billetera está?' : '¿En qué banco está?'}</h3>
       <label class="agregar-cuenta__buscar">

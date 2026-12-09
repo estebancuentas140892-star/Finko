@@ -913,6 +913,61 @@ describe('DEU.2 (ADR 208): papel y teclado', () => {
       expect(dice(form)).toBe('Listo');
     });
 
+    describe('GUI.6c (ADR 219 D8): pasos respondidos en la hoja que abre el formulario', () => {
+      const abrirDesdeHoja = (inicio) => {
+        document.body.innerHTML = FORM(inicio).replace(`data-preguntas-inicio="${inicio}"`,
+          `data-preguntas-inicio="${inicio}" data-pasos-antes="2" data-pasos-fuera="nombre relacion"`);
+        const overlay = document.getElementById('hoja');
+        prepararHojaTelefono(overlay);
+        overlay.dataset.open = '';
+        return overlay.querySelector('form');
+      };
+
+      it('la fila cuenta los pasos de la hoja y no vuelve a contar lo que ella respondió', () => {
+        const form = abrirDesdeHoja('saldo');
+        expect(form.dataset.preguntaActual).toBe('saldo');
+        expect(paso(form)).toBe('3 de 5');
+        expect(segs(form)).toEqual(['hecho', 'hecho', 'on', '-', '-']);
+        // Sin "cómo le pagas", el papel sigue ahí (lo respondido se salta).
+        form.querySelector('input[name="formaPago"]').checked = false;
+        seguir(form);
+        expect(form.dataset.preguntaActual).toBe('como');
+        expect(paso(form)).toBe('4 de 5');
+        anterior(form).click();
+        expect(form.dataset.preguntaActual).toBe('saldo');
+      });
+
+      it('"Anterior" en la primera pregunta propia despacha "preguntas:antes" y no salta a lo de la hoja', () => {
+        const form = abrirDesdeHoja('saldo');
+        const antes = vi.fn();
+        form.addEventListener('preguntas:antes', antes);
+        expect(anterior(form).hidden).toBe(false);
+        anterior(form).click();
+        expect(antes).toHaveBeenCalledTimes(1);
+        expect(form.dataset.preguntaActual).toBe('saldo');
+      });
+
+      it('lo que respondió la hoja se corrige desde el papel completo, como "Corrigiendo"', () => {
+        const form = abrirDesdeHoja('resumen');
+        expect(paso(form)).toBe('Todo listo');
+        expect(segs(form)).toEqual(['hecho', 'hecho', 'hecho', 'hecho', 'hecho']);
+        form.querySelector('#l-nombre').click();
+        expect(form.dataset.preguntaActual).toBe('nombre');
+        expect(paso(form)).toBe('Corrigiendo · vuelve al resumen');
+        expect(form.querySelector('[data-preguntas-segs]').hidden).toBe(true);
+      });
+
+      it('sin pasos de la hoja, el formulario cuenta como siempre', () => {
+        const form = abrir('saldo');
+        expect(paso(form)).toBe('3 de 5');
+        const antes = vi.fn();
+        form.addEventListener('preguntas:antes', antes);
+        anterior(form).click();
+        expect(antes).not.toHaveBeenCalled();
+        expect(form.dataset.preguntaActual).toBe('relacion');
+      });
+    });
+
     it('con una sola pregunta, "Un dato" y sin segmentos', () => {
       document.body.innerHTML = `
         <div class="modal-overlay" id="hoja"><div class="modal">

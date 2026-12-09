@@ -804,3 +804,139 @@ test.describe('GUI.6a (ADR 219 D8): el ingreso fijo con su papel', () => {
     expect(estado.ingresos[0]).toMatchObject({ id: 'i1', descripcion: 'Arriendo apartamento', monto: 1_200_000, frecuencia: 'Mensual', categoria: 'Arriendo', diaPago: 5, cuentaId: 'c1' });
   });
 });
+
+test.describe('GUI.6c: Agregar cuenta entra al mismo progreso (ADR 219 D8)', () => {
+  const abrirAgregar = async (page) => {
+    await page.goto('/#tesoreria');
+    await page.waitForSelector('#sec-tesoreria.active', { timeout: 10_000 });
+    await page.evaluate(() => { const b = document.createElement('button'); b.dataset.action = 'nueva-cuenta'; document.body.appendChild(b); b.click(); b.remove(); });
+    return page.locator('#modal-agregar-cuenta[data-open]');
+  };
+  /** La hoja de Agregar no tiene bandeja: axe solo. */
+  const revisarHoja = async (page) => {
+    await page.waitForTimeout(250);
+    expect(await violaciones(page)).toEqual([]);
+  };
+
+  test('del tipo al 4x1000: la hoja y el formulario cuentan juntos; "Anterior" vuelve a la hoja con el banco marcado', async ({ page }) => {
+    await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
+    const hoja = await abrirAgregar(page);
+    const pasoHoja = hoja.locator('.agregar-cuenta__paso .preg__paso-t');
+    await expect(pasoHoja).toHaveText('1 de 4');
+    await expect(hoja.locator('.agregar-cuenta__paso .preg__anterior')).toHaveCount(0);
+    await revisarHoja(page);
+    await hoja.locator('[data-action="cuenta-agregar-tipo"][data-tipo="ahorros"]').click();
+    await expect(pasoHoja).toHaveText('2 de 4');
+    await expect(hoja.locator('.agregar-cuenta__paso .preg__seg--hecho')).toHaveCount(1);
+    await revisarHoja(page);
+    await foto(page, 'gui6c-hoja-banco');
+    await hoja.locator('[data-action="cuenta-agregar-entidad"][data-banco="Bancolombia"]').click();
+
+    const form = page.locator('#modal-cuenta[data-open] #form-cuenta');
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'saldo');
+    const paso = form.locator('[data-preguntas-paso-t]');
+    await expect(paso).toHaveText('3 de 4');
+    await expect(form.locator('.preg__seg')).toHaveCount(4);
+    await expect(form.locator('.preg__seg--hecho')).toHaveCount(2);
+    await foto(page, 'gui6c-form-saldo');
+
+    // "Anterior" en la primera pregunta propia vuelve a la hoja, con la entidad marcada.
+    await form.locator('[data-preguntas-volver]').click();
+    await expect(page.locator('#modal-cuenta[data-open]')).toHaveCount(0);
+    await expect(pasoHoja).toHaveText('2 de 4');
+    await expect(hoja.locator('[data-action="cuenta-agregar-entidad"][data-banco="Bancolombia"]')).toHaveAttribute('aria-pressed', 'true');
+    await hoja.locator('[data-action="cuenta-agregar-atras"]').click();
+    await expect(pasoHoja).toHaveText('1 de 4');
+    await hoja.locator('[data-action="cuenta-agregar-tipo"][data-tipo="ahorros"]').click();
+    await hoja.locator('[data-action="cuenta-agregar-entidad"][data-banco="Bancolombia"]').click();
+
+    await expect(paso).toHaveText('3 de 4');
+    for (const t of ['1', '5', '0', '0', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
+    await form.locator('[data-preguntas-seguir]:visible').click();
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'gmf');
+    await expect(paso).toHaveText('4 de 4');
+    await form.locator('#form-group-4x1000 label').filter({ has: page.locator('input[value="no"]') }).click();
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+    await expect(paso).toHaveText('Todo listo');
+    await form.locator('button[type="submit"]').click();
+    await expect.poll(async () => (await leerEstado(page)).cuentas.length).toBe(2);
+    const nueva = (await leerEstado(page)).cuentas.at(-1);
+    expect(nueva).toMatchObject({ banco: 'Bancolombia', tipo: 'Ahorros', saldo: 1_500_000 });
+  });
+
+  test('el efectivo descuenta lo que no tiene: 2 de 2, y "Anterior" vuelve a qué quieres agregar', async ({ page }) => {
+    await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
+    const hoja = await abrirAgregar(page);
+    await hoja.locator('[data-action="cuenta-agregar-tipo"][data-tipo="efectivo"]').click();
+    const form = page.locator('#modal-cuenta[data-open] #form-cuenta');
+    await expect(form.locator('[data-preguntas-paso-t]')).toHaveText('2 de 2');
+    await form.locator('[data-preguntas-volver]').click();
+    await expect(hoja.locator('.agregar-cuenta__paso .preg__paso-t')).toHaveText('1 de 4');
+    await expect(hoja.locator('.limite-pasos__pregunta')).toHaveText('¿Qué quieres agregar?');
+  });
+
+  test('la tarjeta: la hoja dice 2 de 6, su deuda sigue en 3 de 6 y "Anterior" vuelve al banco', async ({ page }) => {
+    await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
+    const hoja = await abrirAgregar(page);
+    await hoja.locator('[data-action="cuenta-agregar-tipo"][data-tipo="tarjeta"]').click();
+    await expect(hoja.locator('.agregar-cuenta__paso .preg__paso-t')).toHaveText('2 de 6');
+    await hoja.locator('[data-action="cuenta-agregar-entidad"][data-banco="Bancolombia"]').click();
+    await hoja.locator('[data-action="cuenta-agregar-continuar"]').click();
+    const form = page.locator('#modal-compromiso[data-open] #form-compromiso');
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'cupo');
+    await expect(form.locator('[data-preguntas-paso-t]')).toHaveText('3 de 6');
+    await form.locator('[data-preguntas-volver]').click();
+    await expect(page.locator('#modal-compromiso[data-open]')).toHaveCount(0);
+    await expect(hoja.locator('.agregar-cuenta__paso .preg__paso-t')).toHaveText('2 de 6');
+    await expect(hoja.locator('[data-action="cuenta-agregar-continuar"]')).toHaveText('Continuar con Bancolombia');
+  });
+
+  test('"¿No está tu entidad?" la escribe con las letras de Finko, en el mismo progreso', async ({ page }) => {
+    await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
+    const hoja = await abrirAgregar(page);
+    await hoja.locator('[data-action="cuenta-agregar-tipo"][data-tipo="corriente"]').click();
+    await hoja.locator('[data-action="cuenta-agregar-escribir"]').click();
+    const form = page.locator('#modal-cuenta[data-open] #form-cuenta');
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'entidad');
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cómo se llama tu entidad?');
+    // El nombre suma un paso: 3 de 5 (el tipo ya lo dijo la hoja).
+    await expect(form.locator('[data-preguntas-paso-t]')).toHaveText('3 de 5');
+    const kl = form.locator('.kl');
+    await expect(kl).toBeVisible();
+    for (const l of ['c', 'o', 'n', 'f', 'i', 'a', 'r']) await kl.locator(`[data-l="${l}"]`).click();
+    await expect(form.locator('#cuenta-entidad-nombre')).toHaveValue('Confiar');
+    await expect(form.locator('#cuenta-papel-banco')).toContainText('Confiar');
+    // Las letras, la tilde y el punto miden menos de 44 (ADR 219 D5).
+    await page.waitForTimeout(250);
+    expect(await violaciones(page)).toEqual([]);
+    expect(sinLetras(await page.evaluate(zonasChicasBandeja))).toEqual([]);
+    await foto(page, 'gui6c-entidad');
+    await form.locator('[data-preguntas-seguir]:visible').click();
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'saldo');
+    await expect(form.locator('[data-preguntas-paso-t]')).toHaveText('4 de 5');
+    // "Anterior" vuelve al nombre; desde el nombre, a la hoja.
+    await form.locator('[data-preguntas-volver]').click();
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'entidad');
+    await expect(form.locator('#cuenta-entidad-nombre')).toHaveValue('Confiar');
+    await form.locator('[data-preguntas-volver]').click();
+    await expect(page.locator('#modal-cuenta[data-open]')).toHaveCount(0);
+    await expect(hoja.locator('.agregar-cuenta__paso .preg__paso-t')).toHaveText('2 de 4');
+  });
+
+  test('editar una cuenta no arrastra los pasos de Agregar ni el nombre escrito', async ({ page }) => {
+    await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
+    const hoja = await abrirAgregar(page);
+    await hoja.locator('[data-action="cuenta-agregar-tipo"][data-tipo="corriente"]').click();
+    await hoja.locator('[data-action="cuenta-agregar-escribir"]').click();
+    const form = page.locator('#modal-cuenta[data-open] #form-cuenta');
+    await form.locator('.kl [data-l="x"]').click();
+    await page.locator('#modal-cuenta [data-action="modal-close"]').first().click();
+    // Con algo escrito, el teléfono pregunta antes de salir (ADR 142 D8).
+    await page.getByRole('button', { name: 'Salir sin guardar' }).click();
+    await expect(page.locator('#modal-cuenta[data-open]')).toHaveCount(0);
+    await page.evaluate(() => { const b = document.createElement('button'); b.dataset.action = 'editar-cuenta'; b.dataset.id = 'c1'; document.body.appendChild(b); b.click(); b.remove(); });
+    const editar = page.locator('#modal-cuenta[data-open] #form-cuenta');
+    await expect(editar).toHaveAttribute('data-pregunta-actual', 'resumen');
+    expect(await editar.evaluate(f => [f.dataset.pasosAntes ?? '', f.dataset.pasosFuera ?? '', new FormData(f).has('nombre')])).toEqual(['', '', false]);
+  });
+});

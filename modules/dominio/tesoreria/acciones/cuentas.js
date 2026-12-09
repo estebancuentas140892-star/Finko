@@ -73,6 +73,7 @@ function _abrirFormNuevaCuenta({ antesDeAbrir } = {}) {
     // ADR 142 D5: en el teléfono, de a una pregunta desde la primera.
     form.dataset.preguntas = 'Nueva cuenta';
     form.dataset.preguntasInicio = '';
+    _sinPasosPrevios(form);
     _pintarLlaves(form, []);
     form.querySelector('#cuenta-numero-grupo')?.classList.remove('cuenta-recibir__numero--on');
   }
@@ -90,14 +91,49 @@ function _abrirFormNuevaCuenta({ antesDeAbrir } = {}) {
 // ── AGREGAR CUENTA EN EL TELÉFONO (GAS.8h, ADR 182 D8) ────────────
 
 /** Lo elegido en la hoja "Agregar cuenta" mientras está abierta. */
-let _agregar = { tipo: '', banco: '', escribir: false };
+let _agregar = { tipo: '', banco: '' };
 
 function _abrirAgregarCuenta() {
   const overlay = document.getElementById('modal-agregar-cuenta');
   if (!overlay) return;
-  _agregar = { tipo: '', banco: '', escribir: false };
+  _agregar = { tipo: '', banco: '' };
   _pintarAgregar();
   abrirModal(overlay);
+}
+
+/**
+ * GUI.6c (ADR 219 D8): el formulario de la cuenta sin lo que deja "Agregar
+ * cuenta": sin pasos previos que contar y sin la pregunta del nombre de la
+ * entidad (deshabilitada, fuera del FormData).
+ * @param {HTMLFormElement} form
+ */
+function _sinPasosPrevios(form) {
+  delete form.dataset.pasosAntes;
+  delete form.dataset.pasosFuera;
+  _preguntaEntidad(form, false);
+}
+
+/** La pregunta "¿Cómo se llama tu entidad?": a la vista solo si `si`. */
+function _preguntaEntidad(form, si) {
+  const grupo = form.querySelector('#cuenta-entidad-grupo');
+  const campo = form.querySelector('#cuenta-entidad-nombre');
+  if (grupo) grupo.hidden = !si;
+  if (campo) { campo.disabled = !si; campo.value = ''; }
+}
+
+/**
+ * GUI.6c: "Anterior" en la primera pregunta propia del formulario (el de
+ * la cuenta o el de la deuda de la tarjeta) vuelve a la hoja, con lo elegido
+ * puesto: el efectivo a "¿Qué quieres agregar?"; lo demás, a su entidad.
+ * @param {string} modal El id de la hoja del formulario que se cierra.
+ */
+function _volverAAgregar(modal) {
+  const overlay = document.getElementById(modal);
+  if (overlay) cerrarModal(overlay);
+  const hoja = document.getElementById('modal-agregar-cuenta');
+  if (!hoja) return;
+  _pintarAgregar(_agregar.tipo ? '.agregar-cuenta__entidad--on' : undefined);
+  if (!hoja.hasAttribute('data-open')) abrirModal(hoja);
 }
 
 /** Repinta la hoja y engancha el buscador; el foco va a `foco` o a la pregunta. */
@@ -131,8 +167,13 @@ function _filtrarEntidades(body, texto) {
   if (sin) sin.hidden = vistas > 0;
 }
 
-/** Cierra la hoja y abre los datos de siempre con la entidad ya puesta. */
-function _seguirConCuenta({ banco, tipo, nombre = '' }) {
+/**
+ * Cierra la hoja y abre los datos de siempre con la entidad ya puesta.
+ * GUI.6c (ADR 219 D8): el formulario sigue la cuenta de la hoja (`antes`
+ * pasos) y no vuelve a contar lo que ella respondió; con `escribe`, abre en
+ * el nombre de la entidad.
+ */
+function _seguirConCuenta({ banco, tipo, antes = 0, escribe = false }) {
   const hoja = document.getElementById('modal-agregar-cuenta');
   if (hoja) cerrarModal(hoja);
   _abrirFormNuevaCuenta({
@@ -144,13 +185,13 @@ function _seguirConCuenta({ banco, tipo, nombre = '' }) {
       const sel = form.querySelector('[name="tipo"]');
       if (sel && tipo && [...sel.options].some(o => o.value === tipo)) sel.value = tipo;
       _sincronizarGMF();
-      form.querySelector('input[name="nombre"][data-agregar-nombre]')?.remove();
-      if (nombre) {
-        form.insertAdjacentHTML('afterbegin', `<input type="hidden" name="nombre" data-agregar-nombre value="${_esc(nombre)}" />`);
-      }
-      // La entidad ya está: se abre en lo que falta (el saldo; "Otro" pide
-      // su ícono y su tipo).
-      form.dataset.preguntasInicio = banco === 'Otro' ? 'banco' : 'saldo';
+      _preguntaEntidad(form, escribe);
+      // La entidad ya está: se abre en lo que falta (el saldo; la que no
+      // está en la lista, en su nombre). El tipo que la hoja ya fijó no se
+      // vuelve a preguntar ni a contar (lo que ya se sabe no se pregunta).
+      form.dataset.preguntasInicio = escribe ? 'entidad' : 'saldo';
+      form.dataset.pasosAntes = String(antes);
+      form.dataset.pasosFuera = tipo ? 'banco tipo' : 'banco';
       const titulo = overlay.querySelector('.modal__title');
       if (titulo) titulo.textContent = _queEsCuenta(banco, sel?.value || tipo || '');
       _pintarPapelCuenta();
@@ -191,7 +232,7 @@ function _agregarTarjeta() {
   }
   const hoja = document.getElementById('modal-agregar-cuenta');
   if (window.matchMedia?.('(max-width: 1023.98px)').matches === true && hoja) {
-    _agregar = { tipo: 'tarjeta', banco: '', escribir: false };
+    _agregar = { tipo: 'tarjeta', banco: '' };
     _pintarAgregar('.agregar-cuenta__entidad');
     abrirModal(hoja);
     return;
@@ -215,8 +256,8 @@ function _registrarAgregarCuenta() {
   registrarAccion('cuenta-agregar-tipo', (el) => {
     const tipo = el?.dataset?.tipo ?? '';
     // El efectivo no tiene entidad: va directo a sus datos.
-    if (tipo === 'efectivo') { _seguirConCuenta({ banco: 'Efectivo', tipo: '' }); return; }
-    _agregar = { tipo, banco: '', escribir: false };
+    if (tipo === 'efectivo') { _agregar = { tipo: '', banco: '' }; _seguirConCuenta({ banco: 'Efectivo', tipo: '', antes: 1 }); return; }
+    _agregar = { tipo, banco: '' };
     _pintarAgregar(tipo === 'tarjeta' ? '.agregar-cuenta__entidad' : '[data-agregar-buscar]');
     // MCD.1a (ADR 210 D2): desde el vacío de la sección la hoja aún no está
     // abierta; se abre ya en el tipo elegido.
@@ -224,12 +265,14 @@ function _registrarAgregarCuenta() {
     if (hoja && !hoja.hasAttribute('data-open')) abrirModal(hoja);
   });
   registrarAccion('cuenta-agregar-atras', () => {
-    _agregar = { tipo: '', banco: '', escribir: false };
+    _agregar = { tipo: '', banco: '' };
     _pintarAgregar();
   });
+  // GUI.6c (ADR 219 D8): la entidad que no está se escribe en el formulario,
+  // con las letras de Finko, como el siguiente paso.
   registrarAccion('cuenta-agregar-escribir', () => {
-    _agregar = { ..._agregar, escribir: true };
-    _pintarAgregar('#agregar-cuenta-nombre');
+    _agregar = { ..._agregar, banco: '' };
+    _seguirConCuenta({ banco: 'Otro', tipo: _tipoDeCuenta(_agregar.tipo, 'Otro'), antes: 2, escribe: true });
   });
   registrarAccion('cuenta-agregar-entidad', (el) => {
     const banco = el?.dataset?.banco ?? '';
@@ -238,7 +281,8 @@ function _registrarAgregarCuenta() {
       _pintarAgregar('.agregar-cuenta__entidad--on');
       return;
     }
-    _seguirConCuenta({ banco, tipo: _tipoDeCuenta(_agregar.tipo, banco) });
+    _agregar = { ..._agregar, banco };
+    _seguirConCuenta({ banco, tipo: _tipoDeCuenta(_agregar.tipo, banco), antes: 2 });
   });
   registrarAccion('cuenta-agregar-continuar', () => {
     if (_agregar.tipo === 'tarjeta') {
@@ -252,6 +296,12 @@ function _registrarAgregarCuenta() {
       // GAS.15b (ADR 191): el formulario se nombra con el tipo y la entidad;
       // la tarjeta llega con su banco elegido ("Tarjeta Bancolombia").
       const form = document.getElementById('form-compromiso');
+      // GUI.6c (ADR 219 D8): la deuda sigue contando desde la hoja (qué y
+      // qué banco); la entidad y el crédito ya están respondidos.
+      if (form) {
+        form.dataset.pasosAntes = '2';
+        form.dataset.pasosFuera = 'entidad otra credito';
+      }
       const entidad = form?.querySelector(`input[name="entidad"][value="${CSS.escape(banco)}"]`)
         ?? form?.querySelector('input[name="entidad"][value="otra"]');
       if (entidad) {
@@ -270,12 +320,12 @@ function _registrarAgregarCuenta() {
       }
       return;
     }
-    const nombre = document.getElementById('agregar-cuenta-nombre')?.value.trim() ?? '';
-    if (!nombre) {
-      document.getElementById('agregar-cuenta-nombre')?.focus();
-      return;
-    }
-    _seguirConCuenta({ banco: 'Otro', tipo: _tipoDeCuenta(_agregar.tipo, 'Otro'), nombre });
+  });
+  document.addEventListener('preguntas:antes', (e) => {
+    const form = e.target;
+    if (!form?.dataset?.pasosAntes) return;
+    if (form.id === 'form-cuenta') _volverAAgregar('modal-cuenta');
+    else if (form.id === 'form-compromiso' && _agregar.tipo === 'tarjeta') _volverAAgregar('modal-compromiso');
   });
 }
 
@@ -524,6 +574,7 @@ function _editarCuenta(el) {
 
   const form = document.getElementById('form-cuenta');
   if (!form) return;
+  _sinPasosPrevios(form);
   form.dataset.id = id; // marcador para que _guardarCuenta haga editar() en vez de guardar()
 
   // 1. Setear banco PRIMERO: _toggleCamposPorClase necesita el valor del banco

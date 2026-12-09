@@ -367,6 +367,10 @@ export function montarPreguntas(form, overlay, { reabierta }) {
   const todos = () => enOrden([...form.querySelectorAll('[data-pregunta], [data-opcional]')]);
   const preguntas = () => enOrden([...form.querySelectorAll('[data-pregunta]')]).filter(b => !b.hidden);
   const idDe = (b) => b.dataset.preguntaId || (b.dataset.preguntaId = `p${todos().indexOf(b)}`);
+  // GUI.6c (ADR 219 D8): pasos respondidos fuera, en la hoja que abre el
+  // formulario, y las preguntas de aquí que esa hoja ya respondió.
+  const pasosAntes = () => Math.max(0, Number(form.dataset.pasosAntes) || 0);
+  const pasosFuera = () => (form.dataset.pasosFuera || '').split(/\s+/).filter(Boolean);
   todos().forEach(idDe);
   if (papel) todos().forEach((b, i) => { b.dataset.preguntaOrden = String(i); });
 
@@ -607,11 +611,18 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     // no es un dato: no cuenta, y en ella la fila no dice nada.
     const puerta = todas.some(b => idDe(b) === id && 'sinPaso' in b.dataset);
     fila.hidden = puerta;
-    const lista = todas.filter(b => !('sinPaso' in b.dataset));
-    const total = lista.length;
-    const i = id === 'resumen' ? total : lista.findIndex(b => idDe(b) === id);
-    const opcional = id !== 'resumen' && i < 0;
-    const corrige = !opcional && id !== 'resumen' && desdeResumen;
+    // GUI.6c (ADR 219 D8): los pasos que respondió la hoja que abrió el
+    // formulario ("Agregar cuenta") cuentan antes; sus preguntas, ya
+    // respondidas allá, no cuentan otra vez (se corrigen desde el papel).
+    const antes = pasosAntes();
+    const fuera = pasosFuera();
+    const lista = todas.filter(b => !('sinPaso' in b.dataset) && !fuera.includes(idDe(b)));
+    const total = lista.length + antes;
+    const j = lista.findIndex(b => idDe(b) === id);
+    const deFuera = fuera.includes(id) && todas.some(b => idDe(b) === id);
+    const i = id === 'resumen' ? total : j < 0 ? -1 : j + antes;
+    const opcional = id !== 'resumen' && j < 0 && !deFuera;
+    const corrige = !opcional && id !== 'resumen' && (desdeResumen || deFuera);
     const texto = id === 'resumen' ? 'Todo listo'
       : opcional ? 'Opcional · vuelve al resumen'
         : corrige ? 'Corrigiendo · vuelve al resumen'
@@ -1244,6 +1255,7 @@ export function montarPreguntas(form, overlay, { reabierta }) {
 
   const volverA = () => {
     const lista = preguntas();
+    const fuera = pasosFuera();
     if (actual === 'resumen') return idDe(lista.at(-1));
     // GUA.1 (ADR 217 D2): a un opcional que vino de otro suyo, Atrás vuelve
     // a ese (del nombre al espacio, del espacio a saldo o separado).
@@ -1251,10 +1263,18 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     if (previo) return idDe(previo);
     const i = lista.findIndex(b => idDe(b) === actual);
     if (desdeResumen) return i > 0 && mismoPaso(lista[i], lista[i - 1]) ? idDe(lista[i - 1]) : 'resumen';
-    return i > 0 ? idDe(lista[i - 1]) : null;
+    // GUI.6c: lo que respondió la hoja que abrió el formulario se salta.
+    const previa = lista.slice(0, Math.max(i, 0)).reverse().find(b => !fuera.includes(idDe(b)));
+    return previa ? idDe(previa) : null;
   };
   const volver = () => {
     const id = volverA();
+    // GUI.6c: antes de la primera pregunta propia, "Anterior" vuelve a la
+    // hoja que abrió el formulario; ella sabe a qué paso.
+    if (!id && pasosAntes() > 0 && preguntas().some(b => idDe(b) === actual)) {
+      form.dispatchEvent(new CustomEvent('preguntas:antes', { bubbles: true }));
+      return;
+    }
     if (!id) return;
     // GUI.1 (ADR 219 D1): con "Anterior", la pregunta entra desde la izquierda.
     haciaAtras = true;

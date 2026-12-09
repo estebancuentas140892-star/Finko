@@ -6524,3 +6524,11 @@ html[data-teclado] .form-papel--escribe.form-papel--letras .papel-teclado { disp
    ════════════════════════════════════════════════════════════ */
 #form-ingreso .ingreso-tejas { gap: 8px; }
 #form-ingreso .ingreso-teja { min-height: 80px; padding: 8px 4px; }
+
+/* ════════════════════════════════════════════════════════════
+   GUI.6c (ADR 219 D8): "Agregar cuenta" entra al mismo progreso. Sus dos
+   pasos llevan la fila de paso del formulario ("Anterior", "N de M" y sus
+   segmentos), sin el espacio de las teclas de arriba.
+   ════════════════════════════════════════════════════════════ */
+.agregar-cuenta__paso { padding-inline-end: 0; margin-bottom: var(--fk-space-2); }
+.agregar-cuenta__paso .preg__anterior { margin-inline-start: -10px; }

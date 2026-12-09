@@ -8,7 +8,7 @@
  */
 
 import { test, expect } from '@playwright/test';
-import { sembrar, estadoBase } from './helpers/estado.js';
+import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -226,11 +226,22 @@ test.describe('Agregar cuenta por tipo y por entidad (GAS.8h, ADR 182 D8)', () =
     const hoja = await abrirAgregar(page);
     await hoja.locator('[data-action="cuenta-agregar-tipo"][data-tipo="corriente"]').click();
     await expect(hoja.locator('.agregar-cuenta__grupo-t')).toHaveText(['Bancos']);
+    // GUI.6c (ADR 219 D8): el nombre se escribe en el formulario, como su
+    // primera pregunta, con las letras de Finko.
     await hoja.locator('[data-action="cuenta-agregar-escribir"]').click();
-    await hoja.locator('#agregar-cuenta-nombre').fill('Cooperativa Confiar');
-    await hoja.locator('[data-action="cuenta-agregar-continuar"]').click();
-    const form = page.locator('#form-cuenta');
+    const form = page.locator('#modal-cuenta[data-open] #form-cuenta');
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'entidad');
     await expect(form.locator('[name="banco"]')).toHaveValue('Otro');
-    await expect(form.locator('input[name="nombre"]')).toHaveValue('Cooperativa Confiar');
+    await form.locator('#cuenta-entidad-nombre').fill('Cooperativa Confiar');
+    await form.locator('[data-preguntas-seguir]:visible').click();
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'saldo');
+    for (const t of ['5', '000', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
+    await form.locator('[data-preguntas-seguir]:visible').click();
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'gmf');
+    await form.locator('#form-group-4x1000 label').filter({ has: page.locator('input[value="no"]') }).click();
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+    await form.locator('button[type="submit"]').click();
+    await expect.poll(async () => (await leerEstado(page)).cuentas.length).toBe(CUENTAS.length + 1);
+    expect((await leerEstado(page)).cuentas.at(-1)).toMatchObject({ banco: 'Otro', nombre: 'Cooperativa Confiar' });
   });
 });

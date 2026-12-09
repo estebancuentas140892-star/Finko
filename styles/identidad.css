@@ -6743,22 +6743,9 @@ body:not(.light-theme) .cov__fill {
   .agregar-cuenta__tarjeta-banco { font-family: var(--fk-font-display); font-size: 0.9375rem; font-weight: var(--fk-font-extrabold); }
   .agregar-cuenta__tarjeta-cupo { font-size: 0.6875rem; color: rgba(255, 255, 255, 0.78); white-space: nowrap; }
 
-  /* El segundo paso: atrás, el nombre del tipo y su pastilla. */
+  /* El segundo paso: el nombre del tipo y su pastilla ("Anterior" va en la
+     fila de paso, GUI.6c). */
   .agregar-cuenta__titulo-fila { display: flex; align-items: center; gap: var(--fk-space-3); margin-block-start: -4px; }
-  .agregar-cuenta__atras {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border: 0;
-    border-radius: var(--fk-radius-full);
-    background: var(--fk-boton-redondo);
-    color: var(--fk-text-primary);
-    cursor: pointer;
-  }
-  .agregar-cuenta__atras .icon { --fk-icon-size: 20px; rotate: 180deg; }
   .agregar-cuenta__nombre {
     margin: 0;
     font-family: var(--fk-font-display);
@@ -6881,7 +6868,6 @@ body:not(.light-theme) .cov__fill {
   }
   .agregar-cuenta__otra-texto { flex: 1; min-width: 0; font-size: var(--fk-text-sm); }
   .agregar-cuenta__otra > .icon { --fk-icon-size: 18px; color: var(--fk-text-muted); }
-  .agregar-cuenta__escribe { display: flex; flex-direction: column; gap: var(--fk-space-2); }
 
   /* La nota de la tarjeta. */
   .agregar-cuenta__nota {
