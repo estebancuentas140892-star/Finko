@@ -29,6 +29,8 @@ import {
 } from '../logic/ingresos.js';
 import {
   renderFormIngreso,
+  ingresoEnTelefono,
+  pintarPapelIngreso,
   renderListaIngresos,
   renderListaIngresosPuntuales,
   renderFormIngresoPuntual,
@@ -36,6 +38,19 @@ import {
 import { montosOcultos } from '../../../infra/privacidad.js';
 
 // ── INGRESOS RECURRENTES ─────────────────────────────────────────
+
+/**
+ * GUI.6 (ADR 219 D8): el valor de un dato que en escritorio es un `<select>`
+ * y en el papel del teléfono, tejas o fichas (radios con el mismo nombre).
+ * @param {HTMLFormElement} form
+ * @param {string} nombre
+ * @returns {string}
+ */
+function _valorDe(form, nombre) {
+  const campo = form.querySelector(`[name="${nombre}"]`);
+  if (campo?.type === 'radio') return form.querySelector(`[name="${nombre}"]:checked`)?.value ?? '';
+  return campo?.value ?? '';
+}
 
 /**
  * Conecta el toggle de visibilidad del campo diaPago al select de frecuencia.
@@ -54,7 +69,7 @@ function _attachDiaPagoToggle(form) {
   const hintDia = grupoDia.querySelector('.form-hint');
 
   function _sync() {
-    const frec    = selFrec.value;
+    const frec    = _valorDe(form, 'frecuencia');
     const mostrar = FRECUENCIAS_CON_DIA.includes(frec);
     grupoDia.hidden = !mostrar;
     if (!mostrar) {
@@ -73,7 +88,7 @@ function _attachDiaPagoToggle(form) {
     }
   }
 
-  selFrec.addEventListener('change', _sync);
+  form.addEventListener('change', (e) => { if (e.target?.name === 'frecuencia') _sync(); });
   _sync();
 }
 
@@ -93,19 +108,18 @@ function _attachCategoriaToggle(form) {
   const selCat      = form.querySelector('[name="categoria"]');
   const grupoSubsid = form.querySelector('#form-group-salario-min');
   const cbSubsidio  = form.querySelector('#ingreso-subsidio');
-  const selFrec     = form.querySelector('[name="frecuencia"]');
   const inputMonto  = form.querySelector('[name="monto"]');
   const inputDesc   = form.querySelector('[name="descripcion"]');
   if (!selCat || !grupoSubsid || !cbSubsidio) return;
 
   function _prellenarMonto() {
     if (!inputMonto) return;
-    const frec = selFrec?.value || 'Mensual';
+    const frec = _valorDe(form, 'frecuencia') || 'Mensual';
     inputMonto.value = miles(montoSalarioMinimoPorPeriodo(cbSubsidio.checked, frec));
   }
 
   function _syncCategoria() {
-    const esSalMin = selCat.value === 'Salario mínimo';
+    const esSalMin = _valorDe(form, 'categoria') === 'Salario mínimo';
     grupoSubsid.hidden = !esSalMin;
     if (!esSalMin) {
       cbSubsidio.checked = false;
@@ -115,13 +129,30 @@ function _attachCategoriaToggle(form) {
     if (inputDesc && !inputDesc.value.trim()) inputDesc.value = 'Salario mínimo';
   }
 
-  selCat.addEventListener('change', _syncCategoria);
+  // GUI.6: escucha en el formulario, así sirve el select y los radios.
+  form.addEventListener('change', (e) => {
+    const n = e.target?.name;
+    if (n === 'categoria') _syncCategoria();
+    else if (n === 'frecuencia' && _valorDe(form, 'categoria') === 'Salario mínimo') _prellenarMonto();
+  });
   cbSubsidio.addEventListener('change', () => {
-    if (selCat.value === 'Salario mínimo') _prellenarMonto();
+    if (_valorDe(form, 'categoria') === 'Salario mínimo') _prellenarMonto();
   });
-  selFrec?.addEventListener('change', () => {
-    if (selCat.value === 'Salario mínimo') _prellenarMonto();
-  });
+}
+
+/**
+ * Cablea el formulario de ingreso fijo: el día de pago, la categoría y, en el
+ * teléfono, su papel (GUI.6, ADR 219 D8), que se escribe con lo que respondes.
+ * @param {HTMLFormElement} form
+ */
+function _conectarFormIngreso(form) {
+  _attachDiaPagoToggle(form);
+  _attachCategoriaToggle(form);
+  if (!form.matches('[data-papel]')) return;
+  const pintar = () => pintarPapelIngreso(form);
+  form.addEventListener('input', pintar);
+  form.addEventListener('change', pintar);
+  pintar();
 }
 
 /** Abre el modal de ingreso en modo creación. */
@@ -132,15 +163,14 @@ function _nuevoIngreso() {
   if (titulo) titulo.textContent = 'Nuevo ingreso';
   const body = document.getElementById('modal-ingreso-body');
   if (body) {
-    body.innerHTML = renderFormIngreso();
+    body.innerHTML = renderFormIngreso(null, { papel: ingresoEnTelefono() });
     const form = body.querySelector('#form-ingreso');
     form?.addEventListener('submit', (e) => {
       e.preventDefault();
       _guardarIngreso();
     });
     if (form) {
-      _attachDiaPagoToggle(form);
-      _attachCategoriaToggle(form);
+      _conectarFormIngreso(form);
     }
   }
   abrirModal(overlay);
@@ -186,7 +216,7 @@ function _editarIngreso(el) {
   if (titulo) titulo.textContent = 'Editar ingreso fijo';
   const body = document.getElementById('modal-ingreso-body');
   if (body) {
-    body.innerHTML = renderFormIngreso(ing);
+    body.innerHTML = renderFormIngreso(ing, { papel: ingresoEnTelefono() });
     const form = body.querySelector('#form-ingreso');
     if (form) {
       form.dataset.id = id;
@@ -194,8 +224,7 @@ function _editarIngreso(el) {
         e.preventDefault();
         _guardarIngreso();
       });
-      _attachDiaPagoToggle(form);
-      _attachCategoriaToggle(form);
+      _conectarFormIngreso(form);
     }
   }
   abrirModal(overlay);

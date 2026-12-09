@@ -24,9 +24,11 @@ import {
   htmlEfectosEliminarCuenta,
   renderFormCuenta,
   marcarCuentaNueva,
+  renderFormIngreso,
+  pintarPapelIngreso,
 } from '../../modules/dominio/tesoreria/view.js';
 import { cuentasConGastoGMF } from '../../modules/dominio/tesoreria/logic.js';
-import { lineaLlegaIngreso } from '../../modules/dominio/tesoreria/logic/ingresos.js';
+import { lineaLlegaIngreso, cadaIngreso } from '../../modules/dominio/tesoreria/logic/ingresos.js';
 
 const cuenta = (o = {}) => ({
   id: 'c1', nombre: 'Bancolombia Ahorros', banco: 'Bancolombia', tipo: 'Ahorros',
@@ -195,6 +197,67 @@ describe('MCD.1a: el 4x1000 nombra la cuenta (ADR 210 D1)', () => {
     ];
     renderGMFIndicador();
     expect(document.querySelector('.gmf-insight__desc').textContent).toBe('Por $680.000 en gastos desde Davivienda y Nequi.');
+  });
+});
+
+describe('GUI.6a: el ingreso fijo con su papel (ADR 219 D8)', () => {
+  const montar = (ingreso = null) => {
+    document.body.innerHTML = renderFormIngreso(ingreso, { papel: true });
+    return document.querySelector('#form-ingreso');
+  };
+
+  it('cadaIngreso: la frecuencia en minúscula para la cifra; "una sola vez"; vacía sin frecuencia', () => {
+    expect(cadaIngreso('Mensual')).toBe('cada mes');
+    expect(cadaIngreso('Quincenal')).toBe('cada quincena');
+    expect(cadaIngreso('Única vez')).toBe('una sola vez');
+    expect(cadaIngreso('')).toBe('');
+    expect(cadaIngreso(undefined)).toBe('');
+  });
+
+  it('el papel pide una pregunta a la vez con los mismos nombres de campo', () => {
+    const form = montar();
+    expect(form.hasAttribute('data-papel')).toBe(true);
+    const ids = [...form.querySelectorAll('[data-pregunta-id]')].map(e => e.dataset.preguntaId);
+    expect(ids).toEqual(['tipo', 'nombre', 'monto', 'frecuencia']);
+    expect(form.querySelector('[data-pregunta-id="nombre"]').hasAttribute('data-letras')).toBe(true);
+    expect(form.querySelectorAll('input[type="radio"][name="categoria"]').length).toBeGreaterThan(1);
+    expect(form.querySelectorAll('input[type="radio"][name="frecuencia"]').length).toBeGreaterThan(1);
+    for (const n of ['descripcion', 'monto', 'diaPago']) expect(form.querySelector(`[name="${n}"]`)).not.toBeNull();
+    expect(form.querySelector('[data-opcional="Día de pago"]')).not.toBeNull();
+    expect(form.querySelector('button[type="submit"]').textContent).toContain('Guardar ingreso fijo');
+  });
+
+  it('pintarPapelIngreso escribe el nombre, el tipo, "Recibes $X cada quincena" y cuándo llega', () => {
+    const form = montar();
+    form.querySelector('input[name="categoria"][value="Salario"]').checked = true;
+    form.querySelector('input[name="frecuencia"][value="Quincenal"]').checked = true;
+    form.querySelector('[name="descripcion"]').value = 'Salario empresa';
+    form.querySelector('[name="monto"]').value = '2.500.000';
+    form.querySelector('[name="diaPago"]').value = '15';
+    pintarPapelIngreso(form);
+    expect(form.querySelector('#ingreso-papel-nombre').textContent).toContain('Salario empresa');
+    expect(form.querySelector('#ingreso-papel-tipo').textContent).toContain('Salario');
+    const cifra = form.querySelector('#ingreso-papel-monto');
+    expect(cifra.textContent).toContain('Recibes');
+    expect(cifra.textContent).toContain('2.500.000');
+    expect(cifra.textContent).toContain('cada quincena');
+    expect(form.querySelector('#ingreso-papel-llega').textContent).toContain('Cada quincena, los días 15 y 30');
+  });
+
+  it('editar: arranca en el resumen con lo guardado marcado; el FormData es el de siempre', () => {
+    const form = montar({ id: 'i1', descripcion: 'Arriendo', monto: 1_200_000, frecuencia: 'Mensual', categoria: 'Arriendo', diaPago: 5 });
+    expect(form.dataset.preguntasInicio).toBe('resumen');
+    const datos = Object.fromEntries(new FormData(form));
+    expect(datos).toMatchObject({ categoria: 'Arriendo', frecuencia: 'Mensual', descripcion: 'Arriendo', monto: '1.200.000', diaPago: '5' });
+    expect(form.querySelector('button[type="submit"]').textContent).toContain('Actualizar ingreso fijo');
+  });
+
+  it('sin papel, pintar no hace nada (el formulario de escritorio)', () => {
+    document.body.innerHTML = renderFormIngreso(null);
+    const form = document.querySelector('#form-ingreso');
+    expect(form.hasAttribute('data-papel')).toBe(false);
+    expect(() => pintarPapelIngreso(form)).not.toThrow();
+    expect(form.querySelector('select[name="frecuencia"]')).not.toBeNull();
   });
 });
 

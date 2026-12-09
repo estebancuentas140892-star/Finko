@@ -1,6 +1,6 @@
 # Ficha de contexto: Un teclado para cada dato
 
-> Revisado: 2026-12-09 (GUI.6b).
+> Revisado: 2026-12-09 (GUI.6a).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md). El teclado de Finko y el motor de preguntas viven en [`captura.md`](captura.md); el papel de cada operación, en [`papel.md`](papel.md). Esta ficha junta el sistema de entrada del [ADR 218](../DECISIONS/218-un-teclado-para-cada-dato.md): la bandeja única, los juegos de teclas y el teclado del teléfono por propósito. También la captura guiada del [ADR 219](../DECISIONS/219-captura-guiada.md): dónde estás, una sola manera de avanzar y el teclado de letras.
 
@@ -49,8 +49,8 @@
 ## Captura guiada (GUI, ADR 219)
 
 - **Objetivo**          : que en cada paso haya un control abierto y una sola manera de avanzar, y que la bandeja diga dónde estás (lienzo "Finko · Captura guiada"; sus CAP.0 a CAP.8 son aquí GUI.0 a GUI.8).
-- **Estado actual**     : GUI.1 cerrada (paso N de M, "Anterior", "Siguiente" entre preguntas y "Todo listo"), GUI.2 cerrada ("Siguiente" como cuarta columna del teclado; guardar sigue en el pie), GUI.3 cerrada (el teclado de letras en los nombres de Deudas y Me deben), GUI.4 cerrada (las sugerencias de Finko), GUI.5a cerrada (las letras en Metas, Reservas e Inversiones), GUI.7 cerrada (la ⓘ de Tino junto a la pregunta) y GUI.6b cerrada (editar una reserva con la tarjeta viva). Faltan GUI.6a, GUI.6c y el resto de GUI.5; GUI.0 y GUI.8 esperan el teléfono real.
-- **Verificado contra** : GUI.6b (2026-12-09).
+- **Estado actual**     : GUI.1 cerrada (paso N de M, "Anterior", "Siguiente" entre preguntas y "Todo listo"), GUI.2 cerrada ("Siguiente" como cuarta columna del teclado; guardar sigue en el pie), GUI.3 cerrada (el teclado de letras en los nombres de Deudas y Me deben), GUI.4 cerrada (las sugerencias de Finko), GUI.5a cerrada (las letras en Metas, Reservas e Inversiones), GUI.7 cerrada (la ⓘ de Tino junto a la pregunta), GUI.6b cerrada (editar una reserva con la tarjeta viva) y GUI.6a cerrada (el ingreso fijo con su papel). Faltan GUI.6c y el resto de GUI.5; GUI.0 y GUI.8 esperan el teléfono real.
+- **Verificado contra** : GUI.6a (2026-12-09).
 
 **Dónde vive**
 
@@ -91,6 +91,7 @@
 - 2026-12-06 GUI.1 (ADR 219 D1 y D2): en el papel, paso N de M con segmentos, "Anterior", "Siguiente" entre preguntas y "Todo listo" en el resumen; la pregunta entra de lado.
 - 2026-12-06 GUI.2 (ADR 219 D3): "Siguiente" como cuarta columna del teclado de números (gris sin escribir, ancha con el teclado del teléfono), sin pie; guardar sigue en el pie; Monto · Revisar y la mini-hoja de un monto suelto.
 - 2026-12-06 GUI.3 (ADR 219 D4 y D5): el teclado de letras de Finko en "¿A quién le debes?", "¿Cuál entidad?" y "¿A quién le prestaste?", con la pregunta en la bandeja y "Siguiente" en su cuarta fila.
+- 2026-12-09 GUI.6a (ADR 219 D8): el ingreso fijo con su papel en el teléfono (`renderFormIngreso(ingreso, { papel })`, `pintarPapelIngreso`, `cadaIngreso`).
 - 2026-12-09 GUI.6b (ADR 219 D8): editar una reserva en el teléfono con la tarjeta viva (`_formApartadoPapel(frecuencia, apartado)`, `_tejasReserva(elegida)`).
 - 2026-12-06 GUI.7 (ADR 219 D9): la ⓘ de Tino junto a la pregunta en la tasa, las cuotas que faltan, el 4x1000, la cuota de manejo y el plazo.
 - 2026-12-06 GUI.5a (ADR 219 D7): las letras en Metas, Reservas (las plantillas se eligen desde la sugerencia, `_sugierePlantillas`) e Inversiones (`_sugiereEntidades`, solo completan).
@@ -98,5 +99,5 @@
 
 **Cambios pendientes**
 
-- GUI.6a (Ingreso fijo con su papel), GUI.6c (Agregar cuenta con el progreso) y el resto de GUI.5: Gastos fijos, la categoría nueva de un gasto, Agregar cuenta (tarjeta GUI en [`board/transversal.md`](../board/transversal.md)).
+- GUI.6c (Agregar cuenta con el progreso) y el resto de GUI.5: Gastos fijos, la categoría nueva de un gasto, Agregar cuenta (tarjeta GUI en [`board/transversal.md`](../board/transversal.md)).
 - El teléfono real: el Redmi con la letra al 115 % y un iPhone.

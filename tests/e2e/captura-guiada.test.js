@@ -729,3 +729,78 @@ test.describe('GUI.6 (ADR 219 D8): la vista previa donde faltaba', () => {
     expect(estado.apartados[0]).toMatchObject({ id: 'a1', nombre: 'SOAT', montoObjetivo: 600_000, montoActual: 100_000, fechaObjetivo: '2027-03-15', frecuenciaAporte: 'Mensual', nota: 'la moto' });
   });
 });
+
+test.describe('GUI.6a (ADR 219 D8): el ingreso fijo con su papel', () => {
+  test('nuevo: tejas, letras, cifra y fichas; "Recibes $X cada quincena" y "Llega"; el día desde "Agrega si quieres"', async ({ page }) => {
+    await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999 } }));
+    await page.goto('/#tesoreria');
+    await page.waitForSelector('#sec-tesoreria.active', { timeout: 10_000 });
+    await abrir(page, 'nuevo-ingreso');
+    const form = page.locator('.modal-overlay[data-open]').last().locator('#form-ingreso');
+    const titulo = form.locator('[data-preguntas-t]');
+    await expect(form).toHaveAttribute('data-papel', '');
+    await expect(titulo).toHaveText('¿Qué tipo de ingreso es?');
+    await expect(form.locator('.ingreso-teja')).toHaveCount(12);
+    await foto(page, 'gui6-1-ingreso-tipo');
+    await page.waitForTimeout(250);
+    expect(await violaciones(page)).toEqual([]);
+    await form.locator('.ingreso-teja', { hasText: /^\s*Salario\s*$/ }).click();
+    await expect(titulo).toHaveText('¿Cómo lo llamas?');
+    await expect(form.locator('.kl')).toBeVisible();
+    await teclear(form, 'salario empresa');
+    await expect(form.locator('#ingreso-desc')).toHaveValue('Salario empresa');
+    await form.locator('.kl > [data-preguntas-seguir]').click();
+    await expect(titulo).toHaveText('¿Cuánto recibes?');
+    for (const t of ['2', '5', '0', '0', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
+    await form.locator('[data-preguntas-seguir]:visible').click();
+    await expect(titulo).toHaveText('¿Cada cuánto?');
+    await form.locator('.chip-fecha', { hasText: 'Quincenal' }).click();
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+    const papel = form.locator('[data-papel-hoja]');
+    await expect(papel.locator('#ingreso-papel-nombre')).toContainText('Salario empresa');
+    await expect(papel.locator('#ingreso-papel-tipo')).toContainText('Salario');
+    await expect(papel.locator('#ingreso-papel-monto')).toContainText('Recibes');
+    await expect(papel.locator('#ingreso-papel-monto')).toContainText('$2.500.000');
+    await expect(papel.locator('#ingreso-papel-monto')).toContainText('cada quincena');
+    await expect(papel.locator('#ingreso-papel-llega')).toContainText('Cada quincena');
+    await foto(page, 'gui6-1-ingreso-papel');
+    await page.waitForTimeout(250);
+    expect(await violaciones(page)).toEqual([]);
+    await form.locator('.papel__mas', { hasText: 'Día de pago' }).click();
+    await form.locator('[data-pregunta-on] [data-dia="15"]').click();
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+    await expect(papel.locator('#ingreso-papel-llega')).toContainText('los días 15 y 30');
+    await form.locator('button[type="submit"]').click();
+    await expect(page.locator('#modal-ingreso[data-open]')).toHaveCount(0);
+    await expect.poll(async () => (await leerEstado(page)).ingresos?.length ?? 0).toBe(1);
+    const estado = await leerEstado(page);
+    expect(estado.ingresos.at(-1)).toMatchObject({ descripcion: 'Salario empresa', monto: 2_500_000, frecuencia: 'Quincenal', categoria: 'Salario', diaPago: 15 });
+  });
+
+  test('editar: el papel completo primero; "Actualizar" sin tocar nada guarda lo mismo', async ({ page }) => {
+    const ING = { id: 'i1', descripcion: 'Arriendo apartamento', monto: 1_200_000, frecuencia: 'Mensual', categoria: 'Arriendo', diaPago: 5, activo: true, creditoAutomatico: false, cuentaId: 'c1' };
+    await sembrar(page, estadoBase({ cuentas: [CUENTA], ingresos: [ING], config: { ultimaVersionVista: 9999 } }));
+    await page.goto('/#tesoreria');
+    await page.waitForSelector('#sec-tesoreria.active', { timeout: 10_000 });
+    await page.evaluate(() => {
+      const b = document.createElement('button');
+      b.dataset.action = 'editar-ingreso';
+      b.dataset.id = 'i1';
+      document.body.appendChild(b);
+      b.click();
+    });
+    const form = page.locator('.modal-overlay[data-open]').last().locator('#form-ingreso');
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+    await expect(form.locator('input[name="categoria"][value="Arriendo"]')).toBeChecked();
+    await expect(form.locator('input[name="frecuencia"][value="Mensual"]')).toBeChecked();
+    await expect(form.locator('#ingreso-papel-monto')).toContainText('cada mes');
+    await expect(form.locator('#ingreso-papel-llega')).toContainText('Cada mes, el día 5');
+    await expect(form.locator('button[type="submit"]')).toContainText('Actualizar ingreso fijo');
+    await foto(page, 'gui6-1-ingreso-editar');
+    await form.locator('button[type="submit"]').click();
+    await expect(page.locator('#modal-ingreso[data-open]')).toHaveCount(0);
+    const estado = await leerEstado(page);
+    expect(estado.ingresos).toHaveLength(1);
+    expect(estado.ingresos[0]).toMatchObject({ id: 'i1', descripcion: 'Arriendo apartamento', monto: 1_200_000, frecuencia: 'Mensual', categoria: 'Arriendo', diaPago: 5, cuentaId: 'c1' });
+  });
+});

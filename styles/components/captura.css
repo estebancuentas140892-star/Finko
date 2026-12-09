@@ -6517,3 +6517,10 @@ html[data-teclado] .form-papel--escribe.form-papel--letras .papel-teclado { disp
 /* La ⓘ de la pregunta reemplaza en el papel a la del texto de ayuda (la
    tasa ya tenía una): la misma mini-hoja no se abre desde dos lugares. */
 .papel-teclado [data-ayuda-tino] .ayuda-tino__btn { display: none; }
+/* ════════════════════════════════════════════════════════════
+   GUI.6a (ADR 219 D8): el ingreso fijo con su papel. Doce tipos en tres
+   columnas un poco más bajas; la teja del tipo va en el papel como la
+   categoría de un gasto (.papel__teja--cat).
+   ════════════════════════════════════════════════════════════ */
+#form-ingreso .ingreso-tejas { gap: 8px; }
+#form-ingreso .ingreso-teja { min-height: 80px; padding: 8px 4px; }

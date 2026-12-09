@@ -12,6 +12,12 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(captura): GUI.6a, el ingreso fijo con su papel · 2026-12-09
+
+- En el teléfono, el ingreso fijo se arma en su papel: qué es, "Recibes $X cada mes" y "Llega", con una pregunta a la vez abajo (el tipo en tejas, el nombre con las letras de Finko, cuánto y cada cuánto en fichas).
+- El día de pago y la cuenta donde llega quedan en "Agrega si quieres"; editar abre el papel completo. Los campos y el `FormData` son los mismos.
+- [ADR 219](DECISIONS/219-captura-guiada.md) D8. Unitarias 6976/6976, E2E 896/896. SW v931.
+
 ### feat(captura): GUI.6b, editar una reserva con la tarjeta viva · 2026-12-09
 
 - En el teléfono, "Editar la reserva" abre la tarjeta viva de la reserva nueva con todo puesto y empieza en la tarjeta completa: se toca un dato para cambiarlo y se guarda con "Actualizar reserva".

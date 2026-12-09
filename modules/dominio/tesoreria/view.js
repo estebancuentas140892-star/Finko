@@ -33,6 +33,8 @@ import {
 import {
   renderListaIngresos,
   renderFormIngreso,
+  ingresoEnTelefono,
+  pintarPapelIngreso,
   renderListaIngresosPuntuales,
   renderFormIngresoPuntual,
   renderNudgeProximoIngreso,
@@ -67,6 +69,8 @@ export {
   nombreDatoRecibir,
   renderListaIngresos,
   renderFormIngreso,
+  ingresoEnTelefono,
+  pintarPapelIngreso,
   renderListaIngresosPuntuales,
   renderFormIngresoPuntual,
   renderNudgeProximoIngreso,

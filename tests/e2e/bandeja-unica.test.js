@@ -212,18 +212,26 @@ test.describe('ENT.1 - la misma bandeja fuera del papel', () => {
     await expect(bandeja.locator('.kp')).toBeVisible();
   });
 
-  test('preguntas sin papel (Ingreso fijo): el teclado en su bandeja, con los dos botones arriba', async ({ page }) => {
-    await inicio(page);
-    await abrir(page, 'nuevo-ingreso');
-    const hoja = page.locator('.modal-overlay[data-open]').last();
-    await hoja.locator('.campo-finko').first().click();
-    await page.locator('.mini-hoja:not([hidden]) [data-valor]').nth(1).click();
-    for (let i = 0; i < 3; i++) {
-      if (await hoja.locator('[data-pregunta-on] [data-tecla="1"]').count()) break;
-      const campo = hoja.locator('[data-pregunta-on] input[type="text"]');
-      if (await campo.count()) await campo.first().fill('Sueldo');
-      await hoja.locator('[data-preguntas-seguir]').click();
-    }
+  // GUI.6a (ADR 219 D8): el Ingreso fijo ya tiene su papel y Nuevo límite
+  // también (GAS.20d); las preguntas sin papel siguen al editar un límite.
+  test('preguntas sin papel (editar un límite): el teclado en su bandeja, con los dos botones arriba', async ({ page }) => {
+    await sembrar(page, estadoBase({
+      cuentas: [CUENTA],
+      presupuestos: [{ id: 'p1', categoria: 'Mercado', montoMensual: 300_000, activo: true }],
+      config: { ultimaVersionVista: 9999 },
+    }));
+    await page.goto('/#dash');
+    await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
+    await page.evaluate(() => {
+      const b = document.createElement('button');
+      b.dataset.action = 'editar-presupuesto';
+      b.dataset.id = 'p1';
+      document.body.appendChild(b);
+      b.click();
+      b.remove();
+    });
+    const hoja = page.locator('#modal-presupuesto[data-open]');
+    await hoja.locator('[data-preguntas-ir="monto"]').first().click();
     const bandeja = hoja.locator('[data-pregunta-on] .bandeja--suelta');
     await expect(bandeja.locator('.kp')).toBeVisible();
     expect(await altoTecla(bandeja.locator('[data-tecla="5"]'))).toBe(52);
@@ -232,8 +240,9 @@ test.describe('ENT.1 - la misma bandeja fuera del papel', () => {
     await revisar(page);
     await bandeja.locator('[data-tecla="2"]').click();
     await bandeja.locator('[data-kp-ocultar]').click();
-    await expect(bandeja.locator('.bandeja-barra__q')).toHaveText('¿Cuánto recibes?');
-    await expect(bandeja.locator('.bandeja-barra__v')).toHaveText('$2');
+    await expect(bandeja.locator('.bandeja-barra__q')).toHaveText('¿Cuánto es lo máximo al mes?');
+    // El 2 se escribe tras los $300.000 que ya tenía el límite.
+    await expect(bandeja.locator('.bandeja-barra__v')).toHaveText('$3.000.002');
   });
 });
 

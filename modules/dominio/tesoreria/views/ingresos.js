@@ -9,14 +9,16 @@
  */
 
 import { htmlTinoSol } from '../../../infra/ilustraciones.js';
-import { miles } from '../../../infra/miles.js';
+import { miles, desdeMiles } from '../../../infra/miles.js';
 import { S } from '../../../core/state.js';
 import { f, esc as _esc, fechaLegible } from '../../../infra/utils.js';
-import { icon, tejaCategoria } from '../../../infra/icons.js';
+import { icon, tejaCategoria, iconoCategoria } from '../../../infra/icons.js';
+import { htmlFacturaSello } from '../../../ui/factura.js';
+import { htmlCifraPapel, htmlFilaPapel, htmlRenglonPapel } from '../../../ui/papel.js';
 import { renderSelectorCuenta } from '../../../infra/cuenta-helper.js';
 import { SALDO_MASCARA_CUENTA } from '../../../infra/render.js';
 import { FRECUENCIAS, CATEGORIAS_INGRESO, CATEGORIA_INGRESO_ICONO } from '../../../core/constants.js';
-import { FRECUENCIAS_CON_DIA, calcularSalarioMinimo, detectarNudgeProximoIngreso, cuandoLlegaIngreso, lineaLlegaIngreso } from '../logic/ingresos.js';
+import { FRECUENCIAS_CON_DIA, calcularSalarioMinimo, detectarNudgeProximoIngreso, cuandoLlegaIngreso, lineaLlegaIngreso, cadaIngreso } from '../logic/ingresos.js';
 import { nombreCortoCuenta } from '../logic/cuentas.js';
 import { montosOcultos } from '../../../infra/privacidad.js';
 
@@ -248,7 +250,8 @@ function _renderToggleCreditoAutomatico(ingreso) {
  * @param {import('../../../core/state.js').Ingreso|null} [ingreso]
  * @returns {string}
  */
-export function renderFormIngreso(ingreso = null) {
+export function renderFormIngreso(ingreso = null, { papel = false } = {}) {
+  if (papel) return _formIngresoPapel(ingreso);
   const frecOpts = FRECUENCIAS
     .map(fr => `<option value="${_esc(fr)}"${ingreso?.frecuencia === fr ? ' selected' : ''}>${_esc(fr)}</option>`)
     .join('');
@@ -321,6 +324,166 @@ export function renderFormIngreso(ingreso = null) {
         <button type="submit" class="btn btn-primary">${ingreso ? 'Actualizar ingreso fijo' : 'Guardar ingreso fijo'}</button>
       </div>
     </form>`;
+}
+
+/** GUI.6 (ADR 219 D8): bajo 1024 px el ingreso fijo se arma en su papel. */
+export function ingresoEnTelefono() {
+  return window.matchMedia?.('(max-width: 1023.98px)').matches === true;
+}
+
+/** Las frecuencias en fichas, las más comunes primero. */
+const _FRECUENCIAS_PAPEL = ['Mensual', 'Quincenal', 'Semanal', 'Diario', 'Bimestral', 'Trimestral', 'Semestral', 'Anual', 'Única vez']
+  .filter(fr => FRECUENCIAS.includes(fr));
+
+/**
+ * GUI.6 (ADR 219 D8, completa el ADR 209): el ingreso fijo en el teléfono,
+ * con su papel arriba (qué es, "Recibes $X cada mes", "Llega") y una
+ * pregunta a la vez abajo: el tipo en tejas, el nombre con las letras de
+ * Finko, cuánto con el teclado de números, cada cuánto en fichas; el día y la
+ * cuenta quedan en "Agrega si quieres". Los campos son los de siempre (la
+ * categoría y la frecuencia son radios con su mismo nombre): el `FormData`
+ * no cambia. Editar abre el papel completo.
+ * @param {object|null} ingreso
+ * @returns {string}
+ */
+function _formIngresoPapel(ingreso) {
+  const cat = ingreso?.categoria ?? '';
+  const frec = ingreso?.frecuencia ?? '';
+  const tejas = CATEGORIAS_INGRESO.map(c => `
+          <label class="teja-op ingreso-teja">
+            <input type="radio" name="categoria" value="${_esc(c)}"${cat === c ? ' checked' : ''} />
+            <span class="teja-op__teja" aria-hidden="true">${iconoCategoria(CATEGORIA_INGRESO_ICONO[c] ?? 'i-saldo')}</span>
+            <span class="teja-op__t">${_esc(c)}</span>
+          </label>`).join('');
+  const fichas = _FRECUENCIAS_PAPEL.map(fr => `
+          <label class="chip-fecha">
+            <input type="radio" name="frecuencia" class="chip-cat__radio" value="${_esc(fr)}" required${frec === fr ? ' checked' : ''} />
+            ${_esc(fr)}
+          </label>`).join('');
+  const { smmlv, auxilio } = calcularSalarioMinimo(true);
+  const cuenta = _renderGrupoCuentaIngreso(ingreso);
+  const quincenal = frec === 'Quincenal';
+  return `
+    <form id="form-ingreso" novalidate data-preguntas="${ingreso ? 'Tu ingreso fijo' : 'Ingreso fijo'}"
+          data-resumen-titulo="Así queda tu ingreso" data-preguntas-inicio="${ingreso ? 'resumen' : ''}"
+          data-papel data-papel-vacio="Tu ingreso fijo" data-resumen-opcionales="Día de pago|Llega a">
+      ${_htmlPapelIngreso()}
+      <div class="ingreso-que" data-pregunta="¿Qué tipo de ingreso es?" data-pregunta-id="tipo" data-resumen="Tipo">
+        <div class="tejas ingreso-tejas" role="radiogroup" aria-label="Qué tipo de ingreso es">${tejas}
+        </div>
+      </div>
+      <div class="form-group" data-pregunta="¿Cómo lo llamas?" data-pregunta-id="nombre" data-resumen="Nombre" data-papel-escribe data-letras
+           data-ayuda="Como lo reconoces: el salario de la empresa, el arriendo del apartamento." data-falta="Ponle un nombre para reconocerlo.">
+        <label for="ingreso-desc" class="label deuda-escribe__k">¿Cómo lo llamas?</label>
+        <textarea data-texto="nota" id="ingreso-desc" name="descripcion" class="input deuda-escribe__in" rows="1" data-enter-sigue
+               placeholder="Ej. Salario de la empresa" required aria-required="true" autocomplete="off"
+               autocapitalize="sentences" enterkeyhint="next">${_esc(ingreso?.descripcion ?? '')}</textarea>
+      </div>
+      <div id="form-group-salario-min" class="form-group form-group--checkbox"${cat === 'Salario mínimo' ? '' : ' hidden'}>
+        <label class="checkbox-row">
+          <input type="checkbox" id="ingreso-subsidio" name="conSubsidio" />
+          <span>Recibo subsidio de transporte</span>
+        </label>
+        <p class="form-hint form-hint--muted">
+          SMMLV ${f(smmlv)} + auxilio ${f(auxilio)} = ${f(smmlv + auxilio)}.
+          Si marcas esta opción, Finko ajusta el monto automáticamente.
+        </p>
+      </div>
+      <div class="form-group" data-pregunta="¿Cuánto recibes?" data-pregunta-id="monto" data-resumen="Monto"
+           data-falta="Escribe cuánto recibes. Por ejemplo: 2.500.000">
+        <label for="ingreso-monto" class="label">Monto</label>
+        <input id="ingreso-monto" name="monto" class="input" type="text" placeholder="0"
+               value="${miles(ingreso ? ingreso.monto : '')}"
+               required aria-required="true" inputmode="numeric" data-miles autocomplete="off" />
+      </div>
+      <div class="ingreso-frec" data-pregunta="¿Cada cuánto?" data-pregunta-id="frecuencia" data-resumen="Cada cuánto"
+           data-falta="Elige cada cuánto lo recibes.">
+        <div class="fecha-chips" role="radiogroup" aria-label="Cada cuánto lo recibes">${fichas}
+        </div>
+      </div>
+      <div class="form-group" id="form-group-dia-pago" data-opcional="Día de pago" data-control="dia" data-resumen="Día de pago"
+           data-papel-en-tarjeta data-papel-mas-sub="El día que te llega"${frec && FRECUENCIAS_CON_DIA.includes(frec) ? '' : ' hidden'}>
+        <label for="ingreso-dia-pago" class="label" id="label-dia-pago">${quincenal ? 'Día de la primera quincena' : 'Día de pago'} <span class="form-optional">Opcional</span></label>
+        <input id="ingreso-dia-pago" name="diaPago" class="input" type="number"
+               min="1" max="${quincenal ? '15' : '31'}" step="1"
+               placeholder="${quincenal ? 'Ej. 15' : 'Ej. 30'}"
+               value="${ingreso?.diaPago ?? ''}"
+               inputmode="numeric" />
+        <p class="form-hint form-hint--muted" id="hint-dia-pago">¿Qué día sueles recibir este pago? Del 1 al 31.</p>
+      </div>
+      ${cuenta ? `<div data-opcional="Llega a" data-papel-mas-sub="La cuenta donde lo recibes">${cuenta}</div>` : ''}
+      <div class="modal__footer modal__footer--principal">
+        <button type="button" class="btn btn-ghost" data-action="modal-close">Cancelar</button>
+        <button type="submit" class="btn btn-primary">${icon('check-circle')}${ingreso ? 'Actualizar ingreso fijo' : 'Guardar ingreso fijo'}</button>
+      </div>
+    </form>`;
+}
+
+/**
+ * GUI.6 (ADR 219 D8): el papel del ingreso fijo (oculto: en el teléfono lo
+ * arma `ui/preguntas.js`). Qué es (la teja, el nombre y el tipo debajo), la
+ * cifra ("Recibes $X cada mes") y "Llega". Lo escribe `pintarPapelIngreso`.
+ * @returns {string}
+ */
+function _htmlPapelIngreso() {
+  const corte = (c) => `<div class="papel__corte papel__corte--${c}" aria-hidden="true"></div>`;
+  return `
+      <div class="papel" data-papel-hoja hidden>
+        <div class="papel__hoja">
+        ${htmlFacturaSello('Ingreso fijo')}
+        ${corte('puntos')}
+        <div class="papel__quien">
+          <span class="papel__teja-caja" id="ingreso-papel-teja" aria-hidden="true" data-papel-tira-teja></span>
+          <div class="papel__quien-txt">
+            <button type="button" class="papel__l papel__l--n" id="ingreso-papel-nombre" data-preguntas-ir="nombre" data-papel-de="nombre" data-papel-cede="nombre" data-papel-falta="cómo lo llamas" data-papel-tira-t></button>
+            <div class="papel__ranura" data-papel-ranura="nombre"></div>
+            <button type="button" class="papel__l papel__l--s" id="ingreso-papel-tipo" data-preguntas-ir="tipo" data-papel-de="tipo" data-papel-falta="qué es"></button>
+          </div>
+        </div>
+        ${corte('guiones')}
+        <button type="button" class="papel__l papel__cifra" id="ingreso-papel-monto" data-preguntas-ir="monto" data-papel-de="monto" data-papel-falta="cuánto recibes" data-papel-cifra></button>
+        <button type="button" class="papel__l papel__fila" id="ingreso-papel-llega" data-preguntas-ir="frecuencia" data-papel-de="frecuencia" data-papel-falta="cada cuánto"></button>
+        <div class="papel__extra" data-papel-extra></div>
+        </div>
+      </div>`;
+}
+
+/**
+ * GUI.6 (ADR 219 D8): escribe el papel del ingreso fijo con lo respondido:
+ * la teja del tipo, el nombre, el tipo, "Recibes $X cada mes" y "Llega"
+ * (cada cuánto, el día y cuándo llega el próximo). Sin papel, nada.
+ * @param {HTMLFormElement|null} form
+ */
+export function pintarPapelIngreso(form) {
+  if (!form?.querySelector('[data-papel-hoja]')) return;
+  const renglon = (sel, html, nombre) => {
+    const el = form.querySelector(sel);
+    if (!el) return;
+    if (el.innerHTML !== html) el.innerHTML = html;
+    if (nombre) el.setAttribute('aria-label', nombre);
+  };
+  const dicho = (k, v) => (v ? `${k}: ${v}. Cambiar` : `${k}: sin responder`);
+  const elegido = (n) => form.querySelector(`input[name="${n}"]:checked`)?.value ?? '';
+  const cat = elegido('categoria');
+  const frec = elegido('frecuencia');
+  const nombre = form.querySelector('[name="descripcion"]')?.value.trim() ?? '';
+  const monto = desdeMiles(form.querySelector('[name="monto"]')?.value ?? '') ?? 0;
+  const dia = Number(form.querySelector('[name="diaPago"]')?.value) || 0;
+  renglon('#ingreso-papel-teja', cat
+    ? `<span class="papel__teja papel__teja--cat">${tejaCategoria(CATEGORIA_INGRESO_ICONO[cat] ?? 'i-saldo', 'ingresos')}</span>`
+    : '<span class="papel__teja papel__teja--otra papel__teja--vacia"></span>');
+  renglon('#ingreso-papel-nombre', htmlRenglonPapel('Cómo lo llamas', nombre), dicho('Nombre', nombre));
+  renglon('#ingreso-papel-tipo', htmlRenglonPapel('Qué es', cat), dicho('Tipo', cat));
+  const sufijo = cadaIngreso(frec);
+  renglon('#ingreso-papel-monto', htmlCifraPapel('Recibes', monto, { caret: 'monto', sufijo }),
+    dicho('Recibes', monto > 0 ? `${f(monto)} ${sufijo}`.trim() : ''));
+  const [cuando, proximo = ''] = frec ? cuandoLlegaIngreso({ frecuencia: frec, diaPago: dia }).split(' · ') : [''];
+  renglon('#ingreso-papel-llega', htmlFilaPapel({
+    icono: 'i-agenda',
+    rotulo: 'Llega',
+    valor: cuando,
+    sub: proximo ? proximo.charAt(0).toUpperCase() + proximo.slice(1) : '',
+  }), dicho('Llega', cuando));
 }
 
 // ── INGRESOS PUNTUALES (NAV.A1) ──────────────────────────────────

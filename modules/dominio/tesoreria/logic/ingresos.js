@@ -189,6 +189,19 @@ export function cuandoLlegaIngreso(ingreso, hoy = new Date()) {
 }
 
 /**
+ * GUI.6 (ADR 219 D8): la frecuencia como la dice la cifra del papel del
+ * ingreso fijo ("Recibes $2.500.000 cada mes"): "cada mes", "cada quincena",
+ * "una sola vez"; '' sin frecuencia. Pura.
+ * @param {string} [frecuencia]
+ * @returns {string}
+ */
+export function cadaIngreso(frecuencia) {
+  if (frecuencia === 'Única vez') return 'una sola vez';
+  const cada = _CADA_INGRESO[frecuencia];
+  return cada ? cada.charAt(0).toLowerCase() + cada.slice(1) : '';
+}
+
+/**
  * MCD.1a (ADR 210 D1): la línea corta de la fila de un ingreso en el teléfono:
  * cuándo llega y a qué cuenta ("Llega el 30 · a Bancolombia", "Llega el 15 y
  * el 30"); sin día, la frecuencia ("Cada semana"). La hoja de la fila sigue
