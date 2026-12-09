@@ -1,6 +1,6 @@
 # Ficha de contexto: Un teclado para cada dato
 
-> Revisado: 2026-12-09 (GUI.6c).
+> Revisado: 2026-12-09 (GUI.5b).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md). El teclado de Finko y el motor de preguntas viven en [`captura.md`](captura.md); el papel de cada operación, en [`papel.md`](papel.md). Esta ficha junta el sistema de entrada del [ADR 218](../DECISIONS/218-un-teclado-para-cada-dato.md): la bandeja única, los juegos de teclas y el teclado del teléfono por propósito. También la captura guiada del [ADR 219](../DECISIONS/219-captura-guiada.md): dónde estás, una sola manera de avanzar y el teclado de letras.
 
@@ -49,8 +49,8 @@
 ## Captura guiada (GUI, ADR 219)
 
 - **Objetivo**          : que en cada paso haya un control abierto y una sola manera de avanzar, y que la bandeja diga dónde estás (lienzo "Finko · Captura guiada"; sus CAP.0 a CAP.8 son aquí GUI.0 a GUI.8).
-- **Estado actual**     : GUI.1 cerrada (paso N de M, "Anterior", "Siguiente" entre preguntas y "Todo listo"), GUI.2 cerrada ("Siguiente" como cuarta columna del teclado; guardar sigue en el pie), GUI.3 cerrada (el teclado de letras en los nombres de Deudas y Me deben), GUI.4 cerrada (las sugerencias de Finko), GUI.5a cerrada (las letras en Metas, Reservas e Inversiones), GUI.7 cerrada (la ⓘ de Tino junto a la pregunta) y GUI.6 cerrada (el ingreso fijo con su papel, editar una reserva con la tarjeta viva y Agregar cuenta en el mismo progreso). Falta el resto de GUI.5; GUI.0 y GUI.8 esperan el teléfono real.
-- **Verificado contra** : GUI.6c (2026-12-09).
+- **Estado actual**     : GUI.1 cerrada (paso N de M, "Anterior", "Siguiente" entre preguntas y "Todo listo"), GUI.2 cerrada ("Siguiente" como cuarta columna del teclado; guardar sigue en el pie), GUI.3 cerrada (el teclado de letras en los nombres de Deudas y Me deben), GUI.4 cerrada (las sugerencias de Finko), GUI.5a cerrada (las letras en Metas, Reservas e Inversiones), GUI.7 cerrada (la ⓘ de Tino junto a la pregunta) y GUI.6 cerrada (el ingreso fijo con su papel, editar una reserva con la tarjeta viva y Agregar cuenta en el mismo progreso) y GUI.5b cerrada (las letras en Gastos fijos). Falta GUI.5c (la categoría nueva de un gasto); GUI.0 y GUI.8 esperan el teléfono real.
+- **Verificado contra** : GUI.5b (2026-12-09).
 
 **Dónde vive**
 
@@ -64,12 +64,12 @@
 | Dónde va "Siguiente" | `modules/ui/preguntas.js` | `rotularSeguir()` busca el `.kp` hijo del `[data-kp-zona]` hijo del bloque; `data-pie-vacio` en el pie; `data-vacio-sigue` en lo opcional | con guarda, o sin teclado propio (una tasa anidada), al pie |
 | Monto · Revisar y la mini-hoja | `modules/ui/captura-telefono.js` | `_ACCION_SIGUIENTE` (`[data-etapa-seguir]`) y `_ACCION_LISTO` (`[data-mini-cerrar][data-vacio-sigue]`) | sin `.modal__footer` en la bandeja |
 | El teclado de letras | `modules/ui/teclado-letras.js` | `CAPAS` (20 medias columnas), `aplicarTecla()` pura, `htmlTecladoLetras()`, `montarTecladoLetras(raiz)` → `{ conectar(campo), refrescar() }` | sin campo propio: el motor lo une al de la pregunta de ahora; `pointerdown` con `preventDefault` para no quitar el foco |
-| Quién usa letras | `modules/ui/preguntas.js` | `data-letras` en el bloque; `[data-kl-zona]` antes del pie; `usaLetras(b)`, `form-papel--letras` | hoy: `#grupo-comp-entidad-otra`, `#grupo-comp-nombre` (Deudas) y `.pers-persona` (Me deben) |
+| Quién usa letras | `modules/ui/preguntas.js` | `data-letras` en el bloque; `[data-kl-zona]` antes del pie; `usaLetras(b)`, `form-papel--letras`; `data-letras-parte` pide las letras solo si esa parte se ve y `preguntas:letras` repinta | Deudas, Me deben, Metas, Reservas, Inversiones, Ingreso fijo, Agregar cuenta y Gastos fijos (la empresa sin logo, `#gfijo-sin-empresa`, y la categoría nueva) |
 | La ⓘ de Tino | `modules/ui/preguntas.js`, `modules/ui/mini-hoja.js` | `.preg__que` al final del título; `htmlAyudaTino({ id, titulo, texto })` | el bloque dice `data-ayuda-tino="id"` y la mini-hoja `#id` va en el mismo `form`; sin ella no hay ⓘ |
 | Pasos fuera del formulario | `modules/ui/preguntas.js` | `data-pasos-antes="2"`, `data-pasos-fuera="banco tipo"`; evento `preguntas:antes` | la hoja que abre el formulario los pone y los limpia (Agregar cuenta, `_sinPasosPrevios`) |
 | Las sugerencias | `modules/infra/sugerencias-nombres.js` | `sugerirNombres`, `sugerirAlEscribir` (la última palabra), `fuentesPersonas`, `fuentesEntidades`, `atributoSugerencias`/`leerSugerencias` | el dominio pone `data-sugiere` en el bloque (`_sugiereEntidades`, `_sugierePersonas` en `formularios.js`; Me deben en `view.js`); el teclado las lee al `conectar` |
 | El propósito no pisa las letras | `modules/ui/texto-telefono.js` | `vestirTexto` salta `inputmode` con `data-teclado-letras` | el teclado de letras decide `none` o `text` |
-| El CSS | `styles/components/captura.css` | bloques "GUI.1 (ADR 219)", "GUI.2" y "GUI.3" al final | `.preg__anterior` con `z-index: 1` (el título tapaba su margen negativo); entradas en `prefers-reduced-motion: no-preference` |
+| El CSS | `styles/components/captura.css` | bloques "GUI.1 (ADR 219)", "GUI.2", "GUI.3" y "GUI.5b" (la pregunta que se desliza sobre las letras) al final | `.preg__anterior` con `z-index: 1` (el título tapaba su margen negativo); entradas en `prefers-reduced-motion: no-preference` |
 
 **Riesgos**
 
@@ -80,6 +80,7 @@
 - **Con el teclado del teléfono, `.kp` sigue a la vista** si lleva la acción: lo que se esconde son sus teclas (`.kp__k`).
 - **Las teclas de letras se repiten en las tres capas** ("borrar", "mayúscula"): en una prueba, `:visible`. Las letras con tilde no tienen tecla: tilde y luego la vocal.
 - **Una sugerencia que elige** necesita el radio en el mismo `form` (`name=valor` de `elige`); si no lo encuentra, solo completa.
+- **La zona de las letras también lleva `data-pregunta-on`**: una regla para la pregunta de ahora en la bandeja pide `[data-pregunta-id][data-pregunta-on]`.
 - **La acción de las letras mide 2,5 letras**: bajo 390 px de ancho va sin flecha; un rótulo más largo que "Siguiente" no cabe.
 
 **Cambios realizados**
@@ -92,6 +93,7 @@
 - 2026-12-06 GUI.1 (ADR 219 D1 y D2): en el papel, paso N de M con segmentos, "Anterior", "Siguiente" entre preguntas y "Todo listo" en el resumen; la pregunta entra de lado.
 - 2026-12-06 GUI.2 (ADR 219 D3): "Siguiente" como cuarta columna del teclado de números (gris sin escribir, ancha con el teclado del teléfono), sin pie; guardar sigue en el pie; Monto · Revisar y la mini-hoja de un monto suelto.
 - 2026-12-06 GUI.3 (ADR 219 D4 y D5): el teclado de letras de Finko en "¿A quién le debes?", "¿Cuál entidad?" y "¿A quién le prestaste?", con la pregunta en la bandeja y "Siguiente" en su cuarta fila.
+- 2026-12-09 GUI.5b (ADR 219 D7): las letras en Gastos fijos ("No está aquí" con `data-letras-parte` y `preguntas:letras`, "Crea tu categoría"); la pregunta alta se desliza sobre las letras.
 - 2026-12-09 GUI.6c (ADR 219 D8): Agregar cuenta en el mismo progreso; "¿Cómo se llama tu entidad?" con las letras en el formulario.
 - 2026-12-09 GUI.6a (ADR 219 D8): el ingreso fijo con su papel en el teléfono (`renderFormIngreso(ingreso, { papel })`, `pintarPapelIngreso`, `cadaIngreso`).
 - 2026-12-09 GUI.6b (ADR 219 D8): editar una reserva en el teléfono con la tarjeta viva (`_formApartadoPapel(frecuencia, apartado)`, `_tejasReserva(elegida)`).
@@ -101,5 +103,5 @@
 
 **Cambios pendientes**
 
-- El resto de GUI.5: Gastos fijos y la categoría nueva de un gasto (tarjeta GUI en [`board/transversal.md`](../board/transversal.md)).
+- GUI.5c: las letras en la categoría nueva de un gasto (tarjeta GUI en [`board/transversal.md`](../board/transversal.md)).
 - El teléfono real: el Redmi con la letra al 115 % y un iPhone.

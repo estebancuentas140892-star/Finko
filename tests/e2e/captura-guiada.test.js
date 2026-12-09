@@ -50,13 +50,26 @@ async function violaciones(page) {
   });
 }
 
-/** Los controles de la bandeja cuya zona de toque real queda bajo 44 px. */
+/**
+ * Los controles de la bandeja cuya zona de toque real queda bajo 44 px. Lo
+ * que una pregunta deslizable deja fuera de su vista (GUI.5b) se mide al
+ * deslizarla, no tapado.
+ */
 function zonasChicasBandeja() {
   const hoja = [...document.querySelectorAll('.modal-overlay[data-open]')].at(-1);
   const bandeja = [...hoja.querySelectorAll('.papel-teclado, .bandeja')].find(b => b.getClientRects().length > 0);
   const visible = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; };
+  const enVista = (e) => {
+    const r = e.getBoundingClientRect();
+    for (let a = e.parentElement; a && a !== bandeja; a = a.parentElement) {
+      if (!/auto|scroll/.test(getComputedStyle(a).overflowY)) continue;
+      const v = a.getBoundingClientRect();
+      if (r.top < v.top || r.bottom > v.bottom) return false;
+    }
+    return true;
+  };
   const out = [];
-  for (const c of [...bandeja.querySelectorAll('button:not(:disabled)')].filter(visible)) {
+  for (const c of [...bandeja.querySelectorAll('button:not(:disabled)')].filter(visible).filter(enVista)) {
     const r = c.getBoundingClientRect();
     const cx = r.left + r.width / 2;
     const cy = r.top + r.height / 2;
@@ -938,5 +951,90 @@ test.describe('GUI.6c: Agregar cuenta entra al mismo progreso (ADR 219 D8)', () 
     const editar = page.locator('#modal-cuenta[data-open] #form-cuenta');
     await expect(editar).toHaveAttribute('data-pregunta-actual', 'resumen');
     expect(await editar.evaluate(f => [f.dataset.pasosAntes ?? '', f.dataset.pasosFuera ?? '', new FormData(f).has('nombre')])).toEqual(['', '', false]);
+  });
+});
+
+test.describe('GUI.5b (ADR 219 D7): las letras en Gastos fijos', () => {
+  const hastaQuePagas = async (page) => {
+    await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999 } }));
+    await page.goto('/#fijos');
+    await page.waitForSelector('#sec-compromisos.active', { timeout: 10_000 });
+    await abrir(page, 'nuevo-gasto-fijo');
+    const form = page.locator('#form-gasto-fijo');
+    for (const t of ['8', '5', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
+    await form.locator('[data-preguntas-seguir]:visible').click();
+    return form;
+  };
+
+  test('"No está aquí" escribe la empresa con las letras; elegir un logo las quita', async ({ page }) => {
+    const form = await hastaQuePagas(page);
+    await form.locator('.chip-cat', { hasText: 'Servicios públicos' }).click();
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'empresa');
+    const kl = form.locator('.kl');
+    await expect(kl).toBeHidden();
+    await form.locator('[data-plataforma-grupo]:not([hidden]) .chip-cat--sin').click();
+    await expect(form.locator('#gfijo-sin-empresa')).toBeVisible();
+    await expect(kl).toBeVisible();
+    await expect(form.locator('.kl > [data-preguntas-seguir]')).toBeVisible();
+    await teclear(form, 'agua del conjunto');
+    await expect(form.locator('#gfijo-servicio')).toHaveValue('Agua Del Conjunto');
+    await expect(form.locator('#gfijo-papel-que')).toHaveText('Agua Del Conjunto');
+    await page.waitForTimeout(250);
+    expect(await violaciones(page)).toEqual([]);
+    expect(sinLetras(await page.evaluate(zonasChicasBandeja))).toEqual([]);
+    await foto(page, 'gui5b-1-sin-empresa');
+    // Elegir una empresa de la lista quita la tarjeta y las letras.
+    await form.locator('[data-plataforma-grupo]:not([hidden]) .chip-cat--marca').first().click();
+    await expect(form.locator('#gfijo-sin-empresa')).toBeHidden();
+    await expect(kl).toBeHidden();
+  });
+
+  test('"Crea tu categoría" escribe su nombre con las letras; sus íconos se deslizan sobre el teclado', async ({ page }) => {
+    const form = await hastaQuePagas(page);
+    await form.locator('.chip-cat', { hasText: 'Crear categoría' }).click();
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'nueva');
+    const kl = form.locator('.kl');
+    await expect(kl).toBeVisible();
+    await teclear(form, 'parqueadero');
+    await expect(form.locator('#gfijo-categoria-nueva-nombre')).toHaveValue('Parqueadero');
+    await expect(form.locator('.kl > [data-preguntas-seguir]')).toBeVisible();
+    await page.waitForTimeout(250);
+    expect(await violaciones(page)).toEqual([]);
+    expect(sinLetras(await page.evaluate(zonasChicasBandeja))).toEqual([]);
+    await foto(page, 'gui5b-2-categoria');
+    // Los íconos se deslizan entre la pregunta y el teclado: "Anterior" y
+    // el teclado siguen en su sitio, y cada ícono se toca entero.
+    const pregunta = form.locator('#gfijo-categoria-nueva-fields');
+    await pregunta.evaluate(e => { e.scrollTop = e.scrollHeight; });
+    await page.waitForTimeout(150);
+    await expect(form.locator('[data-preguntas-volver]:visible')).toBeInViewport({ ratio: 1 });
+    expect(sinLetras(await page.evaluate(zonasChicasBandeja))).toEqual([]);
+    const ultimo = form.locator('.icono-picker__btn').last();
+    await ultimo.click();
+    await expect(ultimo).toHaveAttribute('aria-pressed', 'true');
+    await foto(page, 'gui5b-3-iconos');
+    await form.locator('.kl > [data-preguntas-seguir]').click();
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'cuando');
+    await expect(form.locator('.kl')).toBeHidden();
+  });
+
+  test('con la letra al 115 %: a 360 x 640 todo en su sitio; a 320 x 568 la bandeja empieza abajo con el campo y el teclado enteros', async ({ page }) => {
+    await page.addInitScript(() => {
+      document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '18.4px'; });
+    });
+    for (const [w, h, cabe] of [[360, 640, true], [320, 568, false]]) {
+      await page.setViewportSize({ width: w, height: h });
+      const form = await hastaQuePagas(page);
+      await form.locator('.chip-cat', { hasText: 'Servicios públicos' }).click();
+      await form.locator('[data-plataforma-grupo]:not([hidden]) .chip-cat--sin').click();
+      await teclear(form, 'agua');
+      await page.waitForTimeout(200);
+      // El campo cabe justo en el alto mínimo de la pregunta: medio píxel de
+      // redondeo no cuenta.
+      await expect(form.locator('#gfijo-servicio')).toBeInViewport({ ratio: 0.98 });
+      await expect(form.locator('.kl > [data-preguntas-seguir]')).toBeInViewport({ ratio: 1 });
+      if (cabe) await expect(form.locator('[data-preguntas-volver]:visible')).toBeInViewport({ ratio: 1 });
+      await foto(page, `gui5b-4-${w}`);
+    }
   });
 });

@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(captura): GUI.5b, las letras en Gastos fijos · 2026-12-09
+
+- "No está aquí" en "¿Qué empresa es?" escribe el nombre de la empresa o del servicio con las letras de Finko; elegir un logo las quita.
+- "Crea tu categoría" escribe su nombre con las letras; sus íconos se deslizan encima del teclado.
+- Con las letras, una pregunta alta se desliza entre su cabecera y el teclado; en 320 x 568 con la letra grande, la bandeja empieza abajo con el campo y el teclado enteros.
+- El motor de preguntas aprende `data-letras-parte` y el evento `preguntas:letras`.
+- [ADR 219](DECISIONS/219-captura-guiada.md) D7. Unitarias 6981/6981, E2E 904/904 (3 pruebas corregidas y repetidas aparte). SW v933.
+
 ### feat(captura): GUI.6c, Agregar cuenta entra al mismo progreso · 2026-12-09
 
 - "¿Qué quieres agregar?" y "¿En qué banco está?" llevan la fila de paso del formulario; el formulario sigue contando desde ellos ("3 de 4") y "Anterior" en su primera pregunta vuelve a la hoja con la entidad marcada. Cierra GUI.6.

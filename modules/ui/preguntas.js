@@ -492,13 +492,16 @@ export function montarPreguntas(form, overlay, { reabierta }) {
   // flujo abre solo; el campo lo dice (`data-teclado-letras`) para que su
   // propósito no le devuelva el teclado del teléfono.
   const conLetras = papel && teclado ? todos().filter(b => 'letras' in b.dataset) : [];
-  const campoTexto = (b) => b?.querySelector('input[type="text"], input:not([type]), textarea') ?? null;
+  // GUI.5b (ADR 219 D7): si las letras son de una parte de la pregunta
+  // (`data-letras-parte`, "No está aquí"), su campo es el de esa parte.
+  const campoTexto = (b) => b?.querySelector('[data-letras-parte] :is(input[type="text"], textarea)')
+    ?? b?.querySelector('input[type="text"], input:not([type]), textarea') ?? null;
   for (const b of conLetras) campoTexto(b)?.setAttribute('data-teclado-letras', '');
   if (conLetras.length) pieSeguir.insertAdjacentHTML('beforebegin', htmlTecladoLetras());
   const zonaLetras = conLetras.length ? pieSeguir.previousElementSibling : null;
   const letras = zonaLetras ? montarTecladoLetras(zonaLetras) : null;
   /** ¿El bloque escribe con el teclado de letras? */
-  const usaLetras = (b) => Boolean(zonaLetras && b && 'letras' in b.dataset);
+  const usaLetras = (b) => Boolean(zonaLetras && b && 'letras' in b.dataset && !b.querySelector('[data-letras-parte][hidden]'));
 
   // Atrás en la cabecera.
   let atras = cab?.querySelector('[data-preguntas-atras]');
@@ -1142,6 +1145,12 @@ export function montarPreguntas(form, overlay, { reabierta }) {
       haciaAtras = false;
       pintarPapel();
       ajustarTira();
+      // GUI.5b (ADR 219 D7): con las letras, si la bandeja no cabe ni con la
+      // pregunta en su alto mínimo, empieza abajo: el teclado se ve entero.
+      if (teclado && form.classList.contains('form-papel--letras')) {
+        teclado.scrollTop = teclado.scrollHeight;
+        finTeclado();
+      }
       // El renglón de ahora, a la vista dentro del papel.
       const linea = papel.querySelector('.papel__l--on:not([hidden]), [data-pregunta-on]');
       linea?.scrollIntoView?.({ block: 'nearest' });
@@ -1365,6 +1374,11 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     });
     form.addEventListener('preguntas:elegido', (e) => {
       if (e.target.closest?.('[data-pregunta-on]')) seguirTrasElegir();
+    });
+    // GUI.5b (ADR 219 D7): la parte con letras de la pregunta apareció o se
+    // fue ("No está aquí"): la pregunta se repinta con o sin el teclado.
+    form.addEventListener('preguntas:letras', () => {
+      if (actual && actual !== 'resumen') ir(actual, { foco: false });
     });
   }
   form.addEventListener('keydown', (e) => {

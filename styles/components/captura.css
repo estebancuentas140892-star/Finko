@@ -6532,3 +6532,29 @@ html[data-teclado] .form-papel--escribe.form-papel--letras .papel-teclado { disp
    ════════════════════════════════════════════════════════════ */
 .agregar-cuenta__paso { padding-inline-end: 0; margin-bottom: var(--fk-space-2); }
 .agregar-cuenta__paso .preg__anterior { margin-inline-start: -10px; }
+
+/* ════════════════════════════════════════════════════════════
+   GUI.5b (ADR 219 D7): con las letras de Finko, una pregunta alta (los
+   logos con "No está aquí", los íconos de la categoría nueva) se desliza
+   sola entre su cabecera y el teclado: "Anterior", el paso y los botones
+   del teclado no se van por arriba. La pregunta es la que tiene
+   data-pregunta-id (la zona del teclado también lleva data-pregunta-on).
+   Guarda el alto de una etiqueta y su campo; si ni así cabe (320 x 568 con
+   la letra al 115 %), la bandeja entera se desliza y empieza abajo.
+   ════════════════════════════════════════════════════════════ */
+.form-papel--tira.form-papel--letras .papel-teclado > [data-pregunta-id][data-pregunta-on] {
+  min-height: 4.5rem;
+  margin-inline: -20px;
+  padding: 2px 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.form-papel--tira.form-papel--letras .papel-teclado > [data-pregunta-id][data-pregunta-on]::-webkit-scrollbar { display: none; }
+/* Solo se encoge la pregunta: el teclado, la cabecera y lo de adentro de la
+   pregunta guardan su alto. */
+.form-papel--tira.form-papel--letras .papel-teclado > :not([data-pregunta-id][data-pregunta-on]),
+.form-papel--tira.form-papel--letras .papel-teclado > [data-pregunta-id][data-pregunta-on] > * { flex-shrink: 0; }
+@media (max-width: 379.98px) {
+  .form-papel--tira.form-papel--letras .papel-teclado > [data-pregunta-id][data-pregunta-on] { margin-inline: -16px; padding-inline: 16px; }
+}

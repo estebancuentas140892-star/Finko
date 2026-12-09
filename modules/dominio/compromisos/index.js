@@ -1442,15 +1442,22 @@ function _syncSinEmpresaGastoFijo(form) {
   if (!bloque) return;
   const grupo = form.querySelector('[data-plataforma-grupo]:not([disabled])');
   const sinEmpresa = Boolean(grupo?.querySelector('[name="marcaId"][value=""]:checked'));
+  const cambia = bloque.hidden === sinEmpresa;
   bloque.hidden = !sinEmpresa;
+  // GUI.5b (ADR 219 D7): el nombre se escribe con las letras de Finko; el
+  // motor pone o quita el teclado cuando la tarjeta aparece o se va.
+  if (cambia) form.dispatchEvent(new CustomEvent('preguntas:letras'));
   const campo = bloque.querySelector('[name="nombreServicio"]');
   if (!sinEmpresa && campo) campo.value = '';
   _pintarTejaSinEmpresa(form);
   if (!sinEmpresa) return;
   // La tarjeta del nombre cae debajo de las tejas: se trae a la vista antes
   // del foco, que no desplaza (el teclado del teléfono ya lo haría a saltos).
+  // Si la tarjeta no cabe (GUI.5b, la pregunta se desliza sobre las letras),
+  // al menos el campo.
   setTimeout(() => {
     bloque.scrollIntoView?.({ block: 'nearest' });
+    campo?.scrollIntoView?.({ block: 'nearest' });
     if (campo && !campo.value) campo.focus({ preventScroll: true });
   }, 0);
 }

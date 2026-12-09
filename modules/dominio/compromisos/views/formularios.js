@@ -572,9 +572,9 @@ export function renderFormGastoFijo({ categoriaActual = '' } = {}) {
       </div>
 
       <div id="gfijo-empresa" data-pregunta="¿Con qué empresa?" data-pregunta-id="empresa" data-paso="Qué es" data-resumen=""
-           data-seguir="Continuar" hidden>
+           data-seguir="Continuar" data-letras hidden>
         ${_gruposPlataforma()}
-        <div class="gfijo-sin-empresa" id="gfijo-sin-empresa" hidden>
+        <div class="gfijo-sin-empresa" id="gfijo-sin-empresa" data-letras-parte hidden>
           <label class="gfijo-sin-empresa__k" for="gfijo-servicio">Nombre de la empresa o del servicio</label>
           <span class="gfijo-servicio">
             <span class="gfijo-servicio__teja" id="gfijo-servicio-teja" aria-hidden="true"></span>
@@ -585,7 +585,7 @@ export function renderFormGastoFijo({ categoriaActual = '' } = {}) {
         </div>
       </div>
 
-      <div class="form-group" id="gfijo-categoria-nueva-fields" data-pregunta="Crea tu categoría" data-pregunta-id="nueva"
+      <div class="form-group" id="gfijo-categoria-nueva-fields" data-pregunta="Crea tu categoría" data-pregunta-id="nueva" data-letras
            data-paso="Qué es" data-resumen="" data-seguir="Usar esta categoría"
            data-ayuda="Para lo que no está en la lista. Queda guardada para la próxima vez."
            data-falta="Escribe un nombre para tu categoría y elige su ícono." hidden>

@@ -1131,6 +1131,37 @@ describe('DEU.2 (ADR 208): papel y teclado', () => {
     });
   });
 
+  describe('GUI.5b (ADR 219 D7): las letras de una parte de la pregunta ("No está aquí")', () => {
+    const conParte = () => {
+      document.body.innerHTML = FORM()
+        .replace('data-pregunta-id="nombre" data-papel-escribe', 'data-pregunta-id="nombre" data-letras')
+        .replace('<input id="n" name="descripcion" type="text" value="" required />',
+          '<label class="chip-cat"><input type="radio" name="marcaId" value="" /><span>No está aquí</span></label><div id="parte" data-letras-parte hidden><input id="n" name="descripcion" type="text" value="" required /></div>');
+      const overlay = document.getElementById('hoja');
+      prepararHojaTelefono(overlay);
+      overlay.dataset.open = '';
+      return overlay.querySelector('form');
+    };
+
+    it('con la parte escondida no hay letras; al aparecer y avisar con `preguntas:letras`, el teclado escribe en su campo', () => {
+      const form = conParte();
+      expect(form.querySelectorAll('[data-kl-zona]')).toHaveLength(1);
+      expect(form.dataset.preguntaActual).toBe('nombre');
+      expect(form.classList.contains('form-papel--letras')).toBe(false);
+      const campo = form.querySelector('#n');
+      form.querySelector('#parte').hidden = false;
+      form.dispatchEvent(new CustomEvent('preguntas:letras'));
+      expect(form.dataset.preguntaActual).toBe('nombre');
+      expect(form.classList.contains('form-papel--letras')).toBe(true);
+      expect(campo.hasAttribute('data-teclado-letras')).toBe(true);
+      form.querySelector('[data-kl-zona] [data-capa="letras"] [data-l="a"]').click();
+      expect(campo.value).toBe('A');
+      form.querySelector('#parte').hidden = true;
+      form.dispatchEvent(new CustomEvent('preguntas:letras'));
+      expect(form.classList.contains('form-papel--letras')).toBe(false);
+    });
+  });
+
   describe('GUI.7 (ADR 219 D9): "¿Qué significa?" junto a la pregunta', () => {
     const conAyuda = (id = 'mini') => {
       document.body.innerHTML = FORM().replace('data-pregunta-id="relacion"', `data-pregunta-id="relacion" data-ayuda-tino="${id}"`);
