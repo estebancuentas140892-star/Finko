@@ -26,7 +26,7 @@
 | Entrar directo al perfil en el teléfono del niño | `modules/ui/quien-usa.js` / `nino.css` | `initPerfiles()`, `S.config.dispositivoNino`, `.kid-propio` |
 | SQL de la base y pruebas de seguridad | `supabase/` | `001-registros.sql`, `002-familia.sql`, `pruebas-seguridad.sql` |
 | La sesión que trae el enlace del correo | `modules/ui/bootstrap.js` | `capturarEnlaceDeAcceso()` antes del router |
-| Dominio permitido | `vercel.json`, `netlify.toml` | `connect-src` |
+| Dominio permitido | `vercel.json` | `connect-src` |
 | Proyecto | Supabase `finko-prueba` (`sa-east-1`) | tabla `public.registros`: una fila por (usuario, colección, id), hora del servidor por trigger, RLS por `auth.uid()`, sin permisos para `anon` |
 | Borrar la cuenta (servidor) | `supabase/003-borrar-cuenta.sql`, prueba en `supabase/pruebas-borrar-cuenta.sql` | `public.borrar_mi_cuenta()`: `security definer`, borra de `auth.users` solo a `auth.uid()`; lo demás cae en cascada |
 

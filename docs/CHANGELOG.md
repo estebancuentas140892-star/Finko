@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### chore(repo): ORD.1, orden del repositorio · 2026-12-16
+
+Sin tocar `modules/`, `styles/` ni `index.html`: la app no cambia y no hay bump del SW.
+- **Guías para encontrar información:** [`README.md`](README.md) de docs (dónde buscar cada cosa, para personas), [`DECISIONS/README.md`](DECISIONS/README.md) (los 222 ADR con su estado, generado desde la línea `Estado` de cada uno) y [`changelog/README.md`](changelog/README.md) (qué fechas guarda cada archivo, porque `2026-11`, `-a`, `-b` y `-c` no van en orden).
+- **Fuera por no usarse:** `netlify.toml` (la app se publica en Vercel y su CSP ya estaba atrasada), `scripts/sweep-em-dash.py` (la limpieza terminó; la compuerta 3 usa `grep`) y los `.gitkeep` de carpetas que ya tienen archivos.
+- `.claude/settings.local.json` sale del repositorio y entra a `.gitignore`: son permisos de una máquina, no del proyecto.
+- Quedan para decidir aparte cuatro módulos que la app no carga: `ui/bloque-inicio.js`, `accesos/index.js`, `logros/view.js` y `resumen/logic.js`.
+
 ### feat(fijos): MON.1, gastos fijos en cualquier moneda · 2026-12-16
 
 [ADR 222](DECISIONS/222-gastos-en-cualquier-moneda.md), ficha [gastos](contexto/gastos.md). Reemplaza la tasa escrita a mano de USD.2 (nunca llegó a producción).

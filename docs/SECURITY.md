@@ -64,7 +64,7 @@ pnpm update --interactive # actualizar selectivamente
 
 ## 5. Headers de seguridad en producción
 
-Ver `vercel.json` y `netlify.toml`. Headers actuales en producción:
+Ver `vercel.json` (la app se publica en Vercel). Headers actuales en producción:
 
 - `X-Frame-Options: DENY` - bloquea iframes externos
 - `X-Content-Type-Options: nosniff` - desactiva MIME sniffing
