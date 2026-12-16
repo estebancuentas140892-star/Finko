@@ -76,6 +76,7 @@ export {
 export {
   analizarDeudas,
   inventarioDeudas,
+  avanceDeDeuda,
   deudasSimulables,
   capacidadDePago,
   extraParaFrenar,

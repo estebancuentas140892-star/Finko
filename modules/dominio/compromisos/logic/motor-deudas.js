@@ -47,6 +47,47 @@ export function mesMas(hoyISO, meses) {
 }
 
 /**
+ * Cuánto se lleva pagado de una deuda y cuántas cuotas le faltan (pedido de
+ * Esteban, 2026-12-16): la deuda guarda lo que falta (`saldoTotal`) y la
+ * cuota; los pagos son los abonos (`Gasto` con `compromisoId`, ADR 002), sin
+ * las compras con la tarjeta (`consumoTC`). El total de la deuda es lo que
+ * falta más lo pagado, o lo acreditado al crearla si es mayor.
+ *
+ * Las cuotas que faltan: las que dio el usuario (`cuotasRestantes`); si no,
+ * se estiman con la cuota y la tasa (`estimadas: true`). Con entidad y sin
+ * tasa no se inventan (regla 1): quedan en null.
+ *
+ * @param {import('../../../core/state.js').Compromiso} c
+ * @param {import('../../../core/state.js').Gasto[]} gastos
+ * @returns {{ pagado: number, pagos: number, total: number, pct: number,
+ *   cuotas: number|null, estimadas: boolean }}
+ */
+export function avanceDeDeuda(c, gastos) {
+  const saldo = Math.max(0, Number(c?.saldoTotal) || 0);
+  let pagado = 0;
+  let pagos = 0;
+  for (const g of Array.isArray(gastos) ? gastos : []) {
+    if (!c?.id || g?.compromisoId !== c.id || g.consumoTC) continue;
+    pagado += Number(g.monto) || 0;
+    pagos += 1;
+  }
+  const total = Math.max(saldo + pagado, Number(c?.montoAcreditado) || 0);
+  const pct = total > 0 ? Math.round(((total - saldo) / total) * 100) : 0;
+
+  let cuotas = null;
+  let estimadas = false;
+  const dadas = Number(c?.cuotasRestantes);
+  const cuota = Number(c?.cuotaMensual) || 0;
+  const tasaDesconocida = c?.tipo === 'deuda-entidad' && (c.tasa === null || c.tasa === undefined || c.tasa === '');
+  if (saldo > 0 && Number.isInteger(dadas) && dadas > 0) cuotas = dadas;
+  else if (saldo > 0 && cuota > 0 && !tasaDesconocida) {
+    const r = simularPagoDeuda(saldo, tasaEADe(c), cuota);
+    if (r.completo) { cuotas = r.meses; estimadas = true; }
+  }
+  return { pagado, pagos, total, pct, cuotas, estimadas };
+}
+
+/**
  * Lo que se sabe de cada deuda activa con saldo (regla 1).
  *
  * @param {import('../../../core/state.js').Compromiso[]} compromisos

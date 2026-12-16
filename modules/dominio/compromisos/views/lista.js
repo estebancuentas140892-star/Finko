@@ -30,6 +30,7 @@ import {
   LABEL_TIPO,
   ICONO_TIPO,
   esTarjetaOperable,
+  avanceDeDeuda,
 } from '../logic.js';
 import {
   pagosPendientesDelMes, textoEstadoObligacion, resumenObligaciones, tituloObligaciones,
@@ -1243,12 +1244,8 @@ function _barraDeuda(c) {
     const pct = Math.min(100, Math.round((saldo / cupo) * 100));
     return { pct, texto: `${pct} % del cupo`, neutra: true };
   }
-  const abonado = (S.gastos ?? [])
-    .filter(g => g.compromisoId === c.id)
-    .reduce((acc, g) => acc + (Number(g.monto) || 0), 0);
-  const total = Math.max(saldo + abonado, Number(c.montoAcreditado) || 0);
+  const { total, pct } = avanceDeDeuda(c, S.gastos);
   if (total <= 0 || total - saldo <= 0) return null;
-  const pct = Math.round(((total - saldo) / total) * 100);
   return { pct, texto: `${pct} % pagado`, neutra: false };
 }
 

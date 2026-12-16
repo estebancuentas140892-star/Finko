@@ -16,7 +16,7 @@
 import { S } from '../../../core/state.js';
 import { f, esc as _esc, hoy, formateadorFecha, fechaLegible } from '../../../infra/utils.js';
 import { SALDO_MASCARA_CUENTA } from '../../../infra/render.js';
-import { tasaEADe, estadoPagoMes, vencidosSinPagar, esTarjetaOperable } from '../logic.js';
+import { tasaEADe, estadoPagoMes, vencidosSinPagar, esTarjetaOperable, avanceDeDeuda } from '../logic.js';
 import { situacionDelFijo } from '../../../infra/vencimientos.js';
 import { tejaCompromiso } from './lista.js';
 import { montosOcultos } from '../../../infra/privacidad.js';
@@ -265,7 +265,14 @@ export function htmlFichaDeuda(c, { prefijoMes, monto }) {
     : htmlCifraPapel('Te falta', saldo);
   // MCD.1e (ADR 210 D7): la tarjeta dice lo que te queda del cupo y, en el
   // medidor, lo que usaste.
-  const cifra = !tarjeta ? cifraDeuda
+  // Lo pagado (pedido de Esteban, 2026-12-16): con abonos, la barra dice
+  // cuánto llevas de toda la deuda y en cuántos pagos.
+  const progreso = avanceDeDeuda(c, S.gastos);
+  const medidorPagado = tarjeta || progreso.pagado <= 0 ? '' : htmlMedidorPapel({
+    pct: progreso.pct,
+    leyenda: `Llevas pagado <strong>${_esc(m(progreso.pagado))}</strong> de ${_esc(m(progreso.total))} en ${progreso.pagos} ${progreso.pagos === 1 ? 'pago' : 'pagos'}`,
+  });
+  const cifra = !tarjeta ? `${cifraDeuda}${medidorPagado}`
     : `${oculto ? `<span class="papel__k-cifra">Te queda disponible</span><span class="papel__monto">${_esc(m(0))}</span>` : htmlCifraPapel('Te queda disponible', Math.max(cupo - saldo, 0))}${htmlMedidorPapel({
       pct: cupo > 0 ? (saldo / cupo) * 100 : 0,
       leyenda: saldo > cupo ? `Pasaste el cupo por <strong>${_esc(m(saldo - cupo))}</strong>` : `Usaste <strong>${_esc(m(saldo))}</strong> de tu cupo`,
@@ -298,10 +305,14 @@ export function htmlFichaDeuda(c, { prefijoMes, monto }) {
     filas.push(_renglonDeuda(id, rotuloTasa, htmlFilaPapel({ icono: 'i-percent', rotulo: rotuloTasa, valor: tasa, chev: true }),
       { etiqueta: `${rotuloTasa}: ${tasa}. Cambiar` }));
   } else agrega.push(rotuloTasa);
-  const cuotas = Number(c.cuotasRestantes) || 0;
+  // Las cuotas que faltan: las que diste o, sin ellas, las que salen de tu
+  // cuota y tu tasa ("Unas 8 cuotas"). Tocarlas deja escribir las exactas.
+  const cuotas = saldada || tarjeta ? (Number(c.cuotasRestantes) || 0) : (progreso.cuotas ?? 0);
   if (!persona && cuotas > 0) {
-    filas.push(_renglonDeuda(id, 'Cuotas que faltan', htmlFilaPapel({ icono: 'i-recurring', rotulo: 'Cuotas que faltan', valor: `${cuotas} ${cuotas === 1 ? 'cuota' : 'cuotas'}`, chev: true }),
-      { etiqueta: `Cuotas que faltan: ${cuotas}. Cambiar` }));
+    const valorCuotas = !progreso.estimadas ? `${cuotas} ${cuotas === 1 ? 'cuota' : 'cuotas'}`
+      : cuotas === 1 ? 'Una cuota' : `Unas ${cuotas} cuotas`;
+    filas.push(_renglonDeuda(id, 'Cuotas que faltan', htmlFilaPapel({ icono: 'i-recurring', rotulo: 'Cuotas que faltan', valor: valorCuotas, sub: progreso.estimadas ? 'Con tu cuota y tu tasa' : '', chev: true }),
+      { etiqueta: `Cuotas que faltan: ${valorCuotas}. Cambiar` }));
   } else if (!persona && !tarjeta) agrega.push('Cuotas que faltan');
   const nota = String(c.nota ?? '').trim();
   if (nota) {

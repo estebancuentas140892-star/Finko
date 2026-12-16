@@ -1,6 +1,6 @@
 # Changelog - Finko Claude
 
-> Revisado: 2026-12-09.
+> Revisado: 2026-12-16.
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/).
 Versiones en [Semantic Versioning](https://semver.org/lang/es/).
@@ -11,6 +11,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 ---
 
 ## Mes corriente (2026-12)
+
+### feat(deudas): DEU.1, lo pagado de una deuda · 2026-12-16
+
+- La hoja de una deuda dice "Llevas pagado $X de $Y en N pagos" con su barra, bajo "Te falta". El total es lo que falta más los abonos (o lo acreditado al crearla, si es mayor); las compras con la tarjeta no cuentan.
+- "Cuotas que faltan" sale sola con la cuota y la tasa ("Unas 18 cuotas", "Con tu cuota y tu tasa") cuando no la escribiste; tocarla deja poner la exacta. Con entidad y sin tasa no se estima.
+- `avanceDeDeuda()` (`logic/motor-deudas.js`) es la única cuenta: la barra "% pagado" del inventario también la lee y deja de sumar las compras con la tarjeta.
+- Pedido de Esteban (2026-12-16). Ficha [`contexto/deudas.md`](contexto/deudas.md). SW v934.
 
 ### feat(captura): GUI.5b, las letras en Gastos fijos · 2026-12-09
 
