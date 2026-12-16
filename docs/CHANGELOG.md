@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(ingresos): ING.1, el salario mínimo pregunta por el auxilio de transporte · 2026-12-16
+
+- Con "Salario mínimo", la casilla "Recibo subsidio de transporte" pasa a ser la pregunta "¿Tu salario incluye el auxilio de transporte?" con "Sí, con auxilio" y "No, solo el salario"; la respuesta pone el monto por período (con el auxilio de 2026, $2.000.000 al mes).
+- En el teléfono es una pregunta más del formulario guiado; antes la casilla quedaba fuera de las preguntas y no se veía.
+- Al editar, la respuesta sale marcada si el monto guardado es el del salario con o sin auxilio (`conAuxilioDe`); antes la casilla abría siempre vacía. Sin cambio de schema.
+- Pedido de Esteban (2026-12-16). SW v935.
+
 ### feat(deudas): DEU.1, lo pagado de una deuda · 2026-12-16
 
 - La hoja de una deuda dice "Llevas pagado $X de $Y en N pagos" con su barra, bajo "Te falta". El total es lo que falta más los abonos (o lo acreditado al crearla, si es mayor); las compras con la tarjeta no cuentan.

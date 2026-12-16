@@ -10,6 +10,8 @@
  * MCD.1b (D6): la ficha de la cuenta es su papel; eliminar dice qué cambia.
  */
 
+import { conAuxilioDe } from '../../modules/dominio/tesoreria/views/ingresos.js';
+import { montoSalarioMinimoPorPeriodo } from '../../modules/dominio/tesoreria/logic/ingresos.js';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { S } from '../../modules/core/state.js';
 import {
@@ -218,7 +220,9 @@ describe('GUI.6a: el ingreso fijo con su papel (ADR 219 D8)', () => {
     const form = montar();
     expect(form.hasAttribute('data-papel')).toBe(true);
     const ids = [...form.querySelectorAll('[data-pregunta-id]')].map(e => e.dataset.preguntaId);
-    expect(ids).toEqual(['tipo', 'nombre', 'monto', 'frecuencia']);
+    expect(ids).toEqual(['tipo', 'nombre', 'auxilio', 'monto', 'frecuencia']);
+    // Lo del auxilio solo se pregunta con "Salario mínimo".
+    expect(form.querySelector('[data-pregunta-id="auxilio"]').hidden).toBe(true);
     expect(form.querySelector('[data-pregunta-id="nombre"]').hasAttribute('data-letras')).toBe(true);
     expect(form.querySelectorAll('input[type="radio"][name="categoria"]').length).toBeGreaterThan(1);
     expect(form.querySelectorAll('input[type="radio"][name="frecuencia"]').length).toBeGreaterThan(1);
@@ -250,6 +254,26 @@ describe('GUI.6a: el ingreso fijo con su papel (ADR 219 D8)', () => {
     const datos = Object.fromEntries(new FormData(form));
     expect(datos).toMatchObject({ categoria: 'Arriendo', frecuencia: 'Mensual', descripcion: 'Arriendo', monto: '1.200.000', diaPago: '5' });
     expect(form.querySelector('button[type="submit"]').textContent).toContain('Actualizar ingreso fijo');
+  });
+
+  // 2026-12-16: el salario mínimo pregunta si incluye el auxilio de transporte.
+  it('salario mínimo: "¿Tu salario incluye el auxilio de transporte?" con dos respuestas; al editar, marcada', () => {
+    const smConAux = montoSalarioMinimoPorPeriodo(true, 'Mensual');
+    const form = montar({ id: 'i1', descripcion: 'Salario mínimo', monto: smConAux, frecuencia: 'Mensual', categoria: 'Salario mínimo' });
+    const bloque = form.querySelector('[data-pregunta-id="auxilio"]');
+    expect(bloque.hidden).toBe(false);
+    expect(bloque.dataset.pregunta).toBe('¿Tu salario incluye el auxilio de transporte?');
+    expect([...bloque.querySelectorAll('label')].map(l => l.textContent.trim())).toEqual(['Sí, con auxilio', 'No, solo el salario']);
+    expect(bloque.querySelector('input:checked').value).toBe('si');
+  });
+
+  it('conAuxilioDe: con, sin, a mano o no es salario mínimo', () => {
+    const sm = (monto, frecuencia = 'Mensual') => ({ categoria: 'Salario mínimo', monto, frecuencia });
+    expect(conAuxilioDe(sm(montoSalarioMinimoPorPeriodo(true, 'Mensual')))).toBe(true);
+    expect(conAuxilioDe(sm(montoSalarioMinimoPorPeriodo(false, 'Quincenal'), 'Quincenal'))).toBe(false);
+    expect(conAuxilioDe(sm(1_234_567))).toBeNull();
+    expect(conAuxilioDe({ categoria: 'Salario', monto: 2_000_000 })).toBeNull();
+    expect(conAuxilioDe(null)).toBeNull();
   });
 
   it('sin papel, pintar no hace nada (el formulario de escritorio)', () => {

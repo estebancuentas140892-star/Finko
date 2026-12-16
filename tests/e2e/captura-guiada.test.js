@@ -790,6 +790,32 @@ test.describe('GUI.6a (ADR 219 D8): el ingreso fijo con su papel', () => {
     expect(estado.ingresos.at(-1)).toMatchObject({ descripcion: 'Salario empresa', monto: 2_500_000, frecuencia: 'Quincenal', categoria: 'Salario', diaPago: 15 });
   });
 
+  // 2026-12-16: el salario mínimo pregunta si incluye el auxilio de transporte.
+  test('salario mínimo: "¿Tu salario incluye el auxilio de transporte?" pone el monto con o sin él', async ({ page }) => {
+    await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999 } }));
+    await page.goto('/#tesoreria');
+    await page.waitForSelector('#sec-tesoreria.active', { timeout: 10_000 });
+    await abrir(page, 'nuevo-ingreso');
+    const form = page.locator('.modal-overlay[data-open]').last().locator('#form-ingreso');
+    const titulo = form.locator('[data-preguntas-t]');
+    await form.locator('.ingreso-teja', { hasText: 'Salario mínimo' }).click();
+    // El nombre ya va puesto ("Salario mínimo"): sigue directo a lo del auxilio.
+    await expect(titulo).toHaveText('¿Tu salario incluye el auxilio de transporte?');
+    await expect(form.locator('#ingreso-desc')).toHaveValue('Salario mínimo');
+    await page.waitForTimeout(250);
+    expect(await violaciones(page)).toEqual([]);
+    await form.locator('.chip-fecha', { hasText: 'Sí, con auxilio' }).click();
+    // El monto ya va puesto (salario + auxilio de 2026): sigue a cada cuánto.
+    await expect(titulo).toHaveText('¿Cada cuánto?');
+    await expect(form.locator('#ingreso-monto')).toHaveValue('2.000.000');
+    await form.locator('.chip-fecha', { hasText: 'Quincenal' }).click();
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+    await expect(form.locator('#ingreso-monto')).toHaveValue('1.000.000');
+    await form.locator('button[type="submit"]').click();
+    await expect.poll(async () => (await leerEstado(page)).ingresos?.length ?? 0).toBe(1);
+    expect((await leerEstado(page)).ingresos.at(-1)).toMatchObject({ categoria: 'Salario mínimo', monto: 1_000_000, frecuencia: 'Quincenal' });
+  });
+
   test('editar: el papel completo primero; "Actualizar" sin tocar nada guarda lo mismo', async ({ page }) => {
     const ING = { id: 'i1', descripcion: 'Arriendo apartamento', monto: 1_200_000, frecuencia: 'Mensual', categoria: 'Arriendo', diaPago: 5, activo: true, creditoAutomatico: false, cuentaId: 'c1' };
     await sembrar(page, estadoBase({ cuentas: [CUENTA], ingresos: [ING], config: { ultimaVersionVista: 9999 } }));

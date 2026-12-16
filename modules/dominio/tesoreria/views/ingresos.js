@@ -18,7 +18,7 @@ import { htmlCifraPapel, htmlFilaPapel, htmlRenglonPapel } from '../../../ui/pap
 import { renderSelectorCuenta } from '../../../infra/cuenta-helper.js';
 import { SALDO_MASCARA_CUENTA } from '../../../infra/render.js';
 import { FRECUENCIAS, CATEGORIAS_INGRESO, CATEGORIA_INGRESO_ICONO } from '../../../core/constants.js';
-import { FRECUENCIAS_CON_DIA, calcularSalarioMinimo, detectarNudgeProximoIngreso, cuandoLlegaIngreso, lineaLlegaIngreso, cadaIngreso } from '../logic/ingresos.js';
+import { FRECUENCIAS_CON_DIA, calcularSalarioMinimo, montoSalarioMinimoPorPeriodo, detectarNudgeProximoIngreso, cuandoLlegaIngreso, lineaLlegaIngreso, cadaIngreso } from '../logic/ingresos.js';
 import { nombreCortoCuenta } from '../logic/cuentas.js';
 import { montosOcultos } from '../../../infra/privacidad.js';
 
@@ -246,6 +246,55 @@ function _renderToggleCreditoAutomatico(ingreso) {
 }
 
 /**
+ * El salario mínimo con o sin auxilio de transporte (pedido de Esteban,
+ * 2026-12-16): una pregunta propia, no una casilla al margen, para que Finko
+ * sepa cuánto te llega en total. En el teléfono es una pregunta más del
+ * formulario guiado; solo aparece con "Salario mínimo". Al editar, se marca
+ * sola si el monto guardado es el del salario con o sin auxilio.
+ *
+ * @param {import('../../../core/state.js').Ingreso|null} ingreso
+ * @param {boolean} visible
+ * @returns {string}
+ */
+function _htmlPreguntaAuxilio(ingreso, visible) {
+  const { smmlv, auxilio, total } = calcularSalarioMinimo(true);
+  const con = conAuxilioDe(ingreso);
+  const op = (valor, texto, marcado) => `
+          <label class="chip-fecha">
+            <input type="radio" name="conSubsidio" class="chip-cat__radio" value="${valor}" required${marcado ? ' checked' : ''} />
+            ${texto}
+          </label>`;
+  return `<div id="form-group-salario-min" class="form-group ingreso-auxilio" data-pregunta="¿Tu salario incluye el auxilio de transporte?"
+           data-pregunta-id="auxilio" data-resumen="Auxilio de transporte"
+           data-ayuda="Con auxilio te llegan ${_esc(f(total))} al mes; sin él, ${_esc(f(smmlv))}."
+           data-falta="Elige si te pagan el auxilio de transporte."${visible ? '' : ' hidden'}>
+        <p class="label" id="ingreso-auxilio-k">¿Tu salario incluye el auxilio de transporte?</p>
+        <div class="fecha-chips" role="radiogroup" aria-labelledby="ingreso-auxilio-k">${op('si', 'Sí, con auxilio', con === true)}${op('no', 'No, solo el salario', con === false)}
+        </div>
+        <p class="form-hint form-hint--muted">
+          Salario ${_esc(f(smmlv))} + auxilio ${_esc(f(auxilio))} = ${_esc(f(total))} al mes. Finko pone el monto por ti.
+        </p>
+      </div>`;
+}
+
+/**
+ * Si un salario mínimo guardado trae el auxilio: `true` si su monto es el del
+ * salario con auxilio para su frecuencia, `false` si es el de sin auxilio y
+ * `null` si no es un salario mínimo o el monto es otro (lo escribió a mano).
+ *
+ * @param {import('../../../core/state.js').Ingreso|null} ingreso
+ * @returns {boolean|null}
+ */
+export function conAuxilioDe(ingreso) {
+  if (ingreso?.categoria !== 'Salario mínimo') return null;
+  const frec = ingreso.frecuencia || 'Mensual';
+  const monto = Number(ingreso.monto) || 0;
+  if (monto === montoSalarioMinimoPorPeriodo(true, frec)) return true;
+  if (monto === montoSalarioMinimoPorPeriodo(false, frec)) return false;
+  return null;
+}
+
+/**
  * Devuelve el HTML del formulario de nuevo/editar ingreso.
  * @param {import('../../../core/state.js').Ingreso|null} [ingreso]
  * @returns {string}
@@ -262,7 +311,6 @@ export function renderFormIngreso(ingreso = null, { papel = false } = {}) {
 
   const esSalarioMin = ingreso?.categoria === 'Salario mínimo';
   const cuentaIngreso = _renderGrupoCuentaIngreso(ingreso);
-  const { smmlv, auxilio } = calcularSalarioMinimo(true);
 
   return `
     <form id="form-ingreso" novalidate data-preguntas="${ingreso ? 'Tu ingreso fijo' : 'Ingreso fijo'}"
@@ -284,16 +332,7 @@ export function renderFormIngreso(ingreso = null, { papel = false } = {}) {
                placeholder="Ej. Salario empresa, Arriendo apartamento"
                required aria-required="true" autocomplete="off" />
       </div>
-      <div id="form-group-salario-min" class="form-group form-group--checkbox"${esSalarioMin ? '' : ' hidden'}>
-        <label class="checkbox-row">
-          <input type="checkbox" id="ingreso-subsidio" name="conSubsidio" />
-          <span>Recibo subsidio de transporte</span>
-        </label>
-        <p class="form-hint form-hint--muted">
-          SMMLV ${f(smmlv)} + auxilio ${f(auxilio)} = ${f(smmlv + auxilio)}.
-          Si marcas esta opción, Finko ajusta el monto automáticamente.
-        </p>
-      </div>
+      ${_htmlPreguntaAuxilio(ingreso, esSalarioMin)}
       <div class="form-group" data-pregunta="¿Cuánto recibes?" data-pregunta-id="monto" data-resumen="Monto"
            data-falta="Escribe cuánto recibes. Por ejemplo: 2.500.000">
         <label for="ingreso-monto" class="label">Monto</label>
@@ -360,7 +399,6 @@ function _formIngresoPapel(ingreso) {
             <input type="radio" name="frecuencia" class="chip-cat__radio" value="${_esc(fr)}" required${frec === fr ? ' checked' : ''} />
             ${_esc(fr)}
           </label>`).join('');
-  const { smmlv, auxilio } = calcularSalarioMinimo(true);
   const cuenta = _renderGrupoCuentaIngreso(ingreso);
   const quincenal = frec === 'Quincenal';
   return `
@@ -379,16 +417,7 @@ function _formIngresoPapel(ingreso) {
                placeholder="Ej. Salario de la empresa" required aria-required="true" autocomplete="off"
                autocapitalize="sentences" enterkeyhint="next">${_esc(ingreso?.descripcion ?? '')}</textarea>
       </div>
-      <div id="form-group-salario-min" class="form-group form-group--checkbox"${cat === 'Salario mínimo' ? '' : ' hidden'}>
-        <label class="checkbox-row">
-          <input type="checkbox" id="ingreso-subsidio" name="conSubsidio" />
-          <span>Recibo subsidio de transporte</span>
-        </label>
-        <p class="form-hint form-hint--muted">
-          SMMLV ${f(smmlv)} + auxilio ${f(auxilio)} = ${f(smmlv + auxilio)}.
-          Si marcas esta opción, Finko ajusta el monto automáticamente.
-        </p>
-      </div>
+      ${_htmlPreguntaAuxilio(ingreso, cat === 'Salario mínimo')}
       <div class="form-group" data-pregunta="¿Cuánto recibes?" data-pregunta-id="monto" data-resumen="Monto"
            data-falta="Escribe cuánto recibes. Por ejemplo: 2.500.000">
         <label for="ingreso-monto" class="label">Monto</label>
