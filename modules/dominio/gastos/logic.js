@@ -323,6 +323,92 @@ export function gastosFrecuentes(gastos, hoyISO, opciones = {}) {
     .slice(0, maxResultados);
 }
 
+/**
+ * REC.1: los gastos del día a día que se repiten con el mismo valor y cada
+ * tanto tiempo (cada quincena o cada mes), para sugerir pasarlos a los gastos
+ * fijos. Un grupo es la misma categoría (y subcategoría) con montos a un 5 %
+ * del más reciente. Hace falta que se repita 3 veces o más en los últimos
+ * `diasVentana` días, que cada espacio entre dos pagos sea de 12 a 18 días
+ * (quincenal) o de 26 a 35 (mensual), siempre el mismo, y que el último no
+ * se haya atrasado más de medio período (sigue vivo).
+ *
+ * No cuentan los pagos de un fijo o una deuda (`compromisoId`), las compras
+ * con la tarjeta ni las categorías internas. `descartados` son las claves
+ * que el usuario ya respondió ("No es fijo" o lo agregó).
+ *
+ * @param {import('../../core/state.js').Gasto[]} gastos
+ * @param {string} hoyISO 'YYYY-MM-DD'
+ * @param {{ descartados?: string[], diasVentana?: number }} [opciones]
+ * @returns {Array<{ clave: string, categoria: string, subcategoriaId: string|null,
+ *   monto: number, frecuencia: 'Quincenal'|'Mensual', veces: number,
+ *   ultimaFecha: string, diaPago: number }>} el más repetido primero.
+ */
+export function detectarGastosRecurrentes(gastos, hoyISO, { descartados = [], diasVentana = 120 } = {}) {
+  const hoyMs = _msFechaGasto(hoyISO);
+  if (!Array.isArray(gastos) || hoyMs === null) return [];
+  const fuera = new Set(Array.isArray(descartados) ? descartados : []);
+  const desdeMs = hoyMs - diasVentana * 86_400_000;
+  const DIA = 86_400_000;
+
+  /** @type {Map<string, {g: object, ms: number}[]>} */
+  const porCategoria = new Map();
+  for (const g of gastos) {
+    if (!g?.categoria || g.compromisoId || g.consumoTC || CATEGORIAS_INTERNAS_GASTO.has(g.categoria)) continue;
+    const monto = Number(g.monto);
+    const ms = _msFechaGasto(g.fecha);
+    if (!(monto > 0) || ms === null || ms < desdeMs || ms > hoyMs) continue;
+    const k = `${g.categoria}|${g.subcategoriaId ?? ''}`;
+    if (!porCategoria.has(k)) porCategoria.set(k, []);
+    porCategoria.get(k).push({ g, ms });
+  }
+
+  const resultado = [];
+  // Dentro de una categoría, un grupo por valor: el pago más reciente sin
+  // grupo abre uno con los que están a un 5 % de él.
+  const grupos = [];
+  for (const [k, lista] of porCategoria) {
+    if (lista.length < 3) continue;
+    lista.sort((a, b) => b.ms - a.ms);
+    const libres = new Set(lista);
+    for (const x of lista) {
+      if (!libres.has(x)) continue;
+      const ref = Number(x.g.monto);
+      const iguales = lista.filter(y => libres.has(y) && Math.abs(Number(y.g.monto) - ref) <= ref * 0.05);
+      for (const y of iguales) libres.delete(y);
+      grupos.push({ k, ref, iguales });
+    }
+  }
+
+  for (const { k, ref, iguales } of grupos) {
+    if (iguales.length < 3) continue;
+    // Un pago por día: dos el mismo día son otra cosa (o un error).
+    const fechas = [...new Set(iguales.map(x => x.ms))].sort((a, b) => a - b);
+    if (fechas.length < 3) continue;
+    const espacios = fechas.slice(1).map((ms, i) => Math.round((ms - fechas[i]) / DIA));
+    const todos = (min, max) => espacios.every(d => d >= min && d <= max);
+    const frecuencia = todos(12, 18) ? 'Quincenal' : todos(26, 35) ? 'Mensual' : null;
+    if (!frecuencia) continue;
+    const periodo = frecuencia === 'Quincenal' ? 15 : 30;
+    const ultimoMs = fechas[fechas.length - 1];
+    if ((hoyMs - ultimoMs) / DIA > periodo * 1.5) continue;
+    const montoRedondeado = Math.round(ref / 1000) * 1000;
+    const clave = `${k}|${montoRedondeado}|${frecuencia}`;
+    if (fuera.has(clave)) continue;
+    const ultimaFecha = iguales[0].g.fecha;
+    resultado.push({
+      clave,
+      categoria: iguales[0].g.categoria,
+      subcategoriaId: iguales[0].g.subcategoriaId ?? null,
+      monto: ref,
+      frecuencia,
+      veces: fechas.length,
+      ultimaFecha,
+      diaPago: Number(String(ultimaFecha).slice(8, 10)) || 1,
+    });
+  }
+  return resultado.sort((a, b) => b.veces - a.veces || b.ultimaFecha.localeCompare(a.ultimaFecha));
+}
+
 // ── VALIDACIÓN ───────────────────────────────────────────────────
 
 /**

@@ -94,9 +94,9 @@ function _attachDiaPagoToggle(form) {
 
 /**
  * Conecta la lógica condicional de la categoría al form de ingreso:
- * - Muestra/oculta el fieldset de subsidio de transporte al elegir "Salario mínimo".
+ * - Muestra/oculta la pregunta del auxilio de transporte al elegir "Salario mínimo".
  * - Pre-llena el monto por período (salario mínimo dividido por la frecuencia).
- * - Re-pre-llena al cambiar el subsidio o la frecuencia de pago.
+ * - Re-pre-llena al responder lo del auxilio o cambiar la frecuencia de pago.
  * - Al elegir "Salario mínimo", también pre-llena la descripción.
  *
  * El salario mínimo es un ancla mensual; el campo `monto` guarda el valor por
@@ -105,24 +105,26 @@ function _attachDiaPagoToggle(form) {
  * @param {HTMLFormElement} form
  */
 function _attachCategoriaToggle(form) {
-  const selCat      = form.querySelector('[name="categoria"]');
-  const grupoSubsid = form.querySelector('#form-group-salario-min');
-  const cbSubsidio  = form.querySelector('#ingreso-subsidio');
-  const inputMonto  = form.querySelector('[name="monto"]');
-  const inputDesc   = form.querySelector('[name="descripcion"]');
-  if (!selCat || !grupoSubsid || !cbSubsidio) return;
+  const grupoAux   = form.querySelector('#form-group-salario-min');
+  const inputMonto = form.querySelector('[name="monto"]');
+  const inputDesc  = form.querySelector('[name="descripcion"]');
+  if (!form.querySelector('[name="categoria"]') || !grupoAux) return;
+
+  // 2026-12-16: "¿Tu salario incluye el auxilio de transporte?" es una
+  // pregunta con dos respuestas; sin responder, el monto va sin auxilio.
+  const conAuxilio = () => _valorDe(form, 'conSubsidio') === 'si';
 
   function _prellenarMonto() {
     if (!inputMonto) return;
     const frec = _valorDe(form, 'frecuencia') || 'Mensual';
-    inputMonto.value = miles(montoSalarioMinimoPorPeriodo(cbSubsidio.checked, frec));
+    inputMonto.value = miles(montoSalarioMinimoPorPeriodo(conAuxilio(), frec));
   }
 
   function _syncCategoria() {
     const esSalMin = _valorDe(form, 'categoria') === 'Salario mínimo';
-    grupoSubsid.hidden = !esSalMin;
+    grupoAux.hidden = !esSalMin;
     if (!esSalMin) {
-      cbSubsidio.checked = false;
+      for (const r of grupoAux.querySelectorAll('input[name="conSubsidio"]')) r.checked = false;
       return;
     }
     _prellenarMonto();
@@ -133,10 +135,7 @@ function _attachCategoriaToggle(form) {
   form.addEventListener('change', (e) => {
     const n = e.target?.name;
     if (n === 'categoria') _syncCategoria();
-    else if (n === 'frecuencia' && _valorDe(form, 'categoria') === 'Salario mínimo') _prellenarMonto();
-  });
-  cbSubsidio.addEventListener('change', () => {
-    if (_valorDe(form, 'categoria') === 'Salario mínimo') _prellenarMonto();
+    else if ((n === 'frecuencia' || n === 'conSubsidio') && _valorDe(form, 'categoria') === 'Salario mínimo') _prellenarMonto();
   });
 }
 

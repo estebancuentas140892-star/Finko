@@ -126,6 +126,13 @@ function _hasta999999(n) {
  */
 export function montoEnPalabras(monto) {
   const n = Math.floor(Number(monto));
+  // CEN.1 (ADR 221): "cinco mil pesos con sesenta centavos".
+  const cent = Number.isFinite(n) && n >= 0 ? Math.round((Number(monto) - n) * 100) % 100 : 0;
+  if (cent > 0) {
+    const centavos = `${_hasta999(cent)} ${cent === 1 ? 'centavo' : 'centavos'}`;
+    const texto = n > 0 ? `${montoEnPalabras(n)} con ${centavos}` : centavos;
+    return texto.charAt(0).toUpperCase() + texto.slice(1);
+  }
   if (!Number.isFinite(n) || n <= 0) return '';
   if (n === 1) return 'Un peso';
   const millones = Math.floor(n / 1_000_000);
@@ -212,6 +219,9 @@ export function cantidadEnPalabras(valor, unidad) {
 /** ¿El modo escribe una coma? */
 const _conComa = (modo) => modo === 'decimal' || modo === 'porcentaje';
 
+/** CEN.1 (ADR 221): el dinero lleva coma si se eligió "Mostrar centavos". */
+const _dineroConCentavos = (modo) => !modo && S.config?.centavos === true;
+
 // ── DOM ──────────────────────────────────────────────────────────
 
 const _esMovil = () => window.matchMedia?.(MQ_MOVIL).matches === true;
@@ -258,7 +268,7 @@ export function htmlTecladoFinko({ etiqueta = '', sistema = true, icono = false,
     if (t === 'borrar') {
       return `<button type="button" class="kp__k kp__k--suave" data-tecla="borrar" aria-label="Borrar"><svg class="icon" aria-hidden="true"><use href="#i-borrar"/></svg></button>`;
     }
-    if (t === '000' && _conComa(modo)) return '<button type="button" class="kp__k kp__k--suave" data-tecla="," aria-label="Coma">,</button>';
+    if (t === '000' && (_conComa(modo) || _dineroConCentavos(modo))) return '<button type="button" class="kp__k kp__k--suave" data-tecla="," aria-label="Coma">,</button>';
     if (t === '000' && modo === 'entero') return '<span class="kp__k kp__k--nada" aria-hidden="true"></span>';
     if (t === '000') return '<button type="button" class="kp__k kp__k--suave" data-tecla="000" aria-label="000, tres ceros">000</button>';
     return `<button type="button" class="kp__k" data-tecla="${t}">${t}</button>`;
@@ -467,12 +477,15 @@ export function montarTecladoFinko(raiz, campo, lectura = null, { vacio = '', si
   const boton = raiz.querySelector('[data-kp-sistema]');
   // ENT.2: el porcentaje escribe con coma y deja punto en el campo.
   const unidad = campo.dataset.tecladoUnidad ?? '';
-  const decimales = modo === 'porcentaje' ? decimalesDe(campo) : modo === 'decimal' ? 2 : 0;
+  // CEN.1: con centavos, el dinero escribe la coma y hasta dos decimales.
+  const centavos = _dineroConCentavos(modo);
+  const coma = _conComa(modo) || centavos;
+  const decimales = modo === 'porcentaje' ? decimalesDe(campo) : modo === 'decimal' || centavos ? 2 : 0;
   const escrito = () => (modo === 'porcentaje' ? campo.value.replace('.', ',') : campo.value).replace(/[^\d,]/g, '');
   if (modo === 'porcentaje') entregarConPunto(campo);
   // La coma va una sola vez; con los decimales llenos, los números se apagan.
   const apagar = () => {
-    if (!_conComa(modo)) return;
+    if (!coma) return;
     const v = escrito();
     const llenos = v.includes(',') && v.split(',')[1].length >= decimales;
     for (const k of raiz.querySelectorAll('.kp [data-tecla]')) {
@@ -484,7 +497,7 @@ export function montarTecladoFinko(raiz, campo, lectura = null, { vacio = '', si
   };
   const aplicarModo = () => {
     const sistema = usarSistema();
-    campo.inputMode = sistema ? (_conComa(modo) ? 'decimal' : 'numeric') : 'none';
+    campo.inputMode = sistema ? (coma ? 'decimal' : 'numeric') : 'none';
     raiz.classList.toggle('kp-oculto', sistema);
     const dice = sistema ? 'Usar el teclado de Finko' : 'Usar el teclado del teléfono';
     if (boton?.classList.contains('kp__sistema--icono')) boton.setAttribute('aria-label', dice);
@@ -536,6 +549,9 @@ export function montarTecladoFinko(raiz, campo, lectura = null, { vacio = '', si
       if (modo) {
         const nuevo = aplicarTecla(escrito(), boton.dataset.tecla, { decimales, max });
         campo.value = nuevo;
+      } else if (centavos) {
+        const nuevo = aplicarTecla(escrito(), boton.dataset.tecla, { decimales });
+        campo.value = nuevo ? miles(nuevo) : '';
       } else {
         const digitos = String(desdeMiles(campo.value) ?? '');
         const nuevo = aplicarTecla(digitos, boton.dataset.tecla);

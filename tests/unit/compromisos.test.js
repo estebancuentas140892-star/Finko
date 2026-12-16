@@ -41,6 +41,7 @@ import {
   TIPOS_COMPROMISO,
   LABEL_TIPO,
   ICONO_TIPO,
+  avanceDeDeuda,
 } from '../../modules/dominio/compromisos/logic.js';
 import { renderFormAbono, renderFormDeuda, renderFormGastoFijo, textoBannerGastoFijo, textoSePagaFijo, htmlFacturaQuienFijo, textoFrecuenciaGastoFijo, htmlContextoGastoFijo, ENTIDADES_DEUDA, nombreDeudaEntidad, htmlFacturaQuienDeuda, formaPagoDeDeuda, etiquetaCategoriaDeuda, htmlConfirmaPagoDeuda, fechaLargaDeuda, htmlRenglonPapel, htmlTejaPapelDeuda, htmlCifraPapel, htmlPagoPapel, htmlSePagaPapel, quienPapelDeuda } from '../../modules/dominio/compromisos/views/formularios.js';
 import { renderLoteCard, renderFormPagoLote, ordenarLote } from '../../modules/dominio/compromisos/views/lote.js';
@@ -2973,16 +2974,37 @@ describe('htmlDetalleCompromiso() - la hoja de un pago (ADR 132 D7)', () => {
     expect(el.querySelector('.papel__cifra .papel__monto').textContent).toBe(f(4_850_000));
     const filas = Object.fromEntries([...el.querySelectorAll('.papel__fila')]
       .map(b => [b.querySelector('.papel__k-chico').textContent, b.querySelector('.papel__v-fila').textContent]));
-    expect(filas).toEqual({ 'Cuota de noviembre': f(385_000), 'Se paga': 'El 25 de cada mes', 'Tasa de interés': '2,1 % mensual' });
+    // Sin "Cuotas que faltan" escritas, salen de la cuota y la tasa (2026-12-16).
+    expect(filas).toEqual({ 'Cuota de noviembre': f(385_000), 'Se paga': 'El 25 de cada mes', 'Tasa de interés': '2,1 % mensual', 'Cuotas que faltan': 'Unas 15 cuotas' });
     expect(el.querySelector('[data-paso="cuota"] .papel__sub').textContent).toBe('Vence el miércoles 25');
+    expect(el.querySelector('[data-paso="Cuotas que faltan"] .papel__sub').textContent).toBe('Con tu cuota y tu tasa');
     const pasos = [...el.querySelectorAll('[data-target-action="editar-compromiso"]')].map(b => b.dataset.paso);
     expect(pasos).toEqual(['entidad', 'credito', 'saldo', 'cuota', 'dia', 'Tasa de interés', 'Cuotas que faltan', 'Nota']);
-    expect([...el.querySelectorAll('.papel__mas')].map(b => b.textContent.trim())).toEqual(['Cuotas que faltan', 'Nota']);
+    expect([...el.querySelectorAll('.papel__mas')].map(b => b.textContent.trim())).toEqual(['Nota']);
+    // Sin abonos no hay barra de lo pagado.
+    expect(el.querySelector('.papel__cifra .papel-medidor')).toBeNull();
     // Abajo, "Abonar" con la cifra; eliminar es la papelera junto a la ✕.
     expect(el.querySelector('.ficha-papel__acciones [data-target-action="abrir-abono"]').textContent.trim()).toBe(`Abonar ${f(385_000)}`);
     const papelera = el.querySelector('.ficha-fijo__papelera');
     expect([papelera.dataset.targetAction, papelera.getAttribute('aria-label')]).toEqual(['eliminar-compromiso', 'Eliminar esta deuda']);
     expect(el.querySelector('.detalle-fila__accion--peligro, .detalle-gasto__dato')).toBeNull();
+  });
+
+  // 2026-12-16: el total de la deuda, lo pagado y en cuántos pagos.
+  it('una deuda con abonos: "Llevas pagado $X de $Y en N pagos" con su barra', () => {
+    S.gastos = [
+      { id: 'g1', compromisoId: 'd1', monto: 1_000_000, fecha: '2026-09-25' },
+      { id: 'g2', compromisoId: 'd1', monto: 1_000_000, fecha: '2026-10-25' },
+      { id: 'g3', compromisoId: 'd1', monto: 99_000, fecha: '2026-10-26', consumoTC: true },
+    ];
+    const prestamo = { ...visa, descripcion: 'Préstamo', categoria: 'Libre inversión', saldoTotal: 6_000_000, cuotaMensual: 1_000_000, tasa: 0, cuotasRestantes: 6 };
+    const el = hoja(prestamo, 1_000_000);
+    const medidor = el.querySelector('.papel__cifra .papel-medidor');
+    expect(medidor.querySelector('.papel-medidor__ley').textContent).toBe(`Llevas pagado ${f(2_000_000)} de ${f(8_000_000)} en 2 pagos`);
+    expect(medidor.querySelector('.papel-medidor__usado').getAttribute('style')).toBe('width:25%');
+    // Las cuotas que diste mandan sobre la estimación.
+    expect(el.querySelector('[data-paso="Cuotas que faltan"] .papel__v-fila').textContent).toBe('6 cuotas');
+    expect(el.querySelector('[data-paso="Cuotas que faltan"] .papel__sub')).toBeNull();
   });
 
   it('GAS.20g (ADR 209 D14): la cuota vencida va en ámbar en su renglón; con pagos, "Ver sus pagos"', () => {
@@ -6095,7 +6117,7 @@ describe('renderFormGastoFijo() - lenguaje de formularios v2', () => {
     expect('papel' in form.dataset).toBe(true);
     expect(form.dataset.papelColor).toBe('indigo');
     expect(form.dataset.pasos).toBeUndefined();
-    expect([...form.querySelectorAll('[data-pregunta]')].map(b => b.dataset.preguntaId)).toEqual(['monto', 'que', 'empresa', 'nueva', 'cuando']);
+    expect([...form.querySelectorAll('[data-pregunta]')].map(b => b.dataset.preguntaId)).toEqual(['monto', 'moneda', 'que', 'empresa', 'nueva', 'cuando']);
     const papel = form.querySelector('[data-papel-hoja]');
     expect(papel.querySelector('.factura__tipo').textContent).toBe('Gasto fijo');
     expect([...papel.querySelectorAll('[data-papel-de]')].map(l => [l.id, l.dataset.papelDe, l.dataset.papelFalta])).toEqual([
@@ -7420,5 +7442,35 @@ describe('GAS.20f (ADR 209 D12): pagar varios en papel', () => {
     expect(pagar.querySelector('[data-role="lote-cta-texto"]')).not.toBeNull();
     // Sin el pie de escritorio.
     expect(document.querySelector('.lote-pie-caja')).toBeNull();
+  });
+});
+
+describe('avanceDeDeuda() - lo pagado de una deuda (2026-12-16)', () => {
+  const base = { id: 'd1', tipo: 'deuda-entidad', saldoTotal: 6_000_000, cuotaMensual: 1_000_000, tasa: 0, tasaUnidad: 'EA' };
+
+  it('suma los abonos sin las compras con la tarjeta; el total es lo que falta más lo pagado', () => {
+    const gastos = [
+      { compromisoId: 'd1', monto: 1_000_000 }, { compromisoId: 'd1', monto: 1_000_000 },
+      { compromisoId: 'd1', monto: 50_000, consumoTC: true }, { compromisoId: 'otro', monto: 9 },
+    ];
+    expect(avanceDeDeuda(base, gastos)).toEqual({ pagado: 2_000_000, pagos: 2, total: 8_000_000, pct: 25, cuotas: 6, estimadas: true });
+  });
+
+  it('lo acreditado al crearla manda si es mayor', () => {
+    expect(avanceDeDeuda({ ...base, montoAcreditado: 10_000_000 }, []).total).toBe(10_000_000);
+  });
+
+  it('con entidad y sin tasa no estima las cuotas; con una persona sin interés, sí', () => {
+    expect(avanceDeDeuda({ ...base, tasa: null }, []).cuotas).toBeNull();
+    expect(avanceDeDeuda({ ...base, tipo: 'deuda-personal', tasa: null }, []).cuotas).toBe(6);
+  });
+
+  it('las cuotas que dio el usuario mandan; saldada, no hay cuotas', () => {
+    expect(avanceDeDeuda({ ...base, cuotasRestantes: 9 }, [])).toMatchObject({ cuotas: 9, estimadas: false });
+    expect(avanceDeDeuda({ ...base, saldoTotal: 0 }, []).cuotas).toBeNull();
+  });
+
+  it('una cuota que no cubre el interés no da un número', () => {
+    expect(avanceDeDeuda({ ...base, tasa: 2, cuotaMensual: 10_000 }, []).cuotas).toBeNull();
   });
 });

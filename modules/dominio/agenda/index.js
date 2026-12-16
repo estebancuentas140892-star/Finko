@@ -22,6 +22,8 @@
  *   aparezca automáticamente en el calendario.
  */
 
+import { esFijoEnOtraMoneda } from '../../infra/monedas.js';
+import { pedirCobroDeFijos } from '../../ui/cobro-moneda.js';
 import { S, EventBus } from '../../core/state.js';
 import { save } from '../../core/storage.js';
 import { editar } from '../../infra/crud.js';
@@ -187,7 +189,15 @@ async function _marcarPagadoGastoFijo(el) {
     return;
   }
 
-  const monto = Number(comp.monto) || 0;
+  // MON.1 (ADR 222): un fijo en otra moneda abre "¿Cuánto te cobraron?"
+  // antes de elegir la cuenta: la tasa de referencia y lo estimado, que se
+  // corrige con lo que de verdad cobró el banco.
+  let cobro = null;
+  if (esFijoEnOtraMoneda(comp)) {
+    cobro = await pedirCobroDeFijos([{ comp }]);
+    if (!cobro) return;
+  }
+  const monto = cobro ? cobro.reales[comp.id] : (Number(comp.monto) || 0);
 
   // Elegir la cuenta preferida (si hay varias) y resolver el reparto-fallback.
   // HF.2a: el selector abre en la cuenta del último pago de este compromiso.
@@ -230,7 +240,7 @@ async function _marcarPagadoGastoFijo(el) {
     }
   }
 
-  aplicarPagosCompromisos([{ comp, fecha: fechaPago, partes: splits }]);
+  aplicarPagosCompromisos([{ comp, fecha: fechaPago, partes: splits, ...(cobro ? { cotizacion: cobro.cotizaciones[comp.moneda] } : {}) }]);
 
   renderAgenda();
   updSaldo();

@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-09. Última tarea cerrada: GUI.5b, las letras en Gastos fijos (ADR 219).
+> Revisado: 2026-12-16. Última tarea cerrada: MON.1, gastos fijos en cualquier moneda (ADR 222).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 6981/6981 (2026-12-09, GUI.5b) |
-| Tests E2E | 904/904 (2026-12-09, GUI.5b, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 7044/7044 (2026-12-16, MON.1) |
+| Tests E2E | 913/914 (2026-12-16, CEN.1); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -25,20 +25,20 @@
 
 ## 2. Últimas 5 tareas cerradas
 
-**GUI.5b - las letras en Gastos fijos, 2026-12-09**
-"No está aquí" y "Crea tu categoría" escriben con las letras de Finko; una pregunta alta se desliza sobre el teclado ([ADR 219](DECISIONS/219-captura-guiada.md) D7). SW v933.
+**MON.1 - gastos fijos en cualquier moneda, 2026-12-16**
+Reemplaza USD.1 y USD.2: cualquier moneda con la tasa del día (TRM para el dólar) y "¿Cuánto te cobraron?" al pagar, que guarda lo real aparte de lo estimado ([ADR 222](DECISIONS/222-gastos-en-cualquier-moneda.md)). SW v941.
 
-**GUI.6c - Agregar cuenta entra al mismo progreso, 2026-12-09**
-"Agregar cuenta" lleva la fila de paso del formulario y "Anterior"; "Escríbelo tú" es la pregunta "¿Cómo se llama tu entidad?" con las letras de Finko ([ADR 219](DECISIONS/219-captura-guiada.md) D8). SW v932.
+**CEN.1 - "Mostrar centavos", 2026-12-16**
+Configuración trae la opción: los valores con centavos los dicen ("$5.000,60") y el teclado de Finko escribe la coma ([ADR 221](DECISIONS/221-mostrar-centavos.md)). SW v940.
 
-**GUI.6a - el ingreso fijo con su papel, 2026-12-09**
-En el teléfono, el ingreso fijo se arma en su papel: el tipo en tejas, el nombre con las letras, cuánto y cada cuánto; "Recibes $X cada mes" ([ADR 219](DECISIONS/219-captura-guiada.md) D8). SW v931.
+**REC.1 - sugerir pasar a fijos lo que se repite, 2026-12-16**
+Día a día (teléfono) trae "¿Es un gasto fijo?" para el mismo valor cada quincena o cada mes. SW v937.
 
-**GUI.6b - editar una reserva con la tarjeta viva, 2026-12-09**
-En el teléfono, editar una reserva abre la tarjeta viva con todo puesto y guarda con "Actualizar reserva" ([ADR 219](DECISIONS/219-captura-guiada.md) D8). SW v930.
+**TIN.1 - Tino sin fondo, 2026-12-16**
+Tino deja su sol crema en toda la app ([ADR 220](DECISIONS/220-tino-sin-fondo.md)). SW v936.
 
-**GUI.7 - "¿Qué significa?" con Tino junto a la pregunta, 2026-12-06**
-La ⓘ de la pregunta (tasa, cuotas que faltan, 4x1000, cuota de manejo, plazo) abre a Tino con su explicación ([ADR 219](DECISIONS/219-captura-guiada.md) D9). SW v929.
+**DEU.1 e ING.1 - avance de la deuda y el auxilio de transporte, 2026-12-16**
+La ficha de la deuda dice cuánto llevas pagado y cuántas cuotas faltan; el salario mínimo pregunta si incluye el auxilio. SW v934 y v935.
 
 ---
 

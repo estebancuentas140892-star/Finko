@@ -1,6 +1,6 @@
 # Changelog - Finko Claude
 
-> Revisado: 2026-12-09.
+> Revisado: 2026-12-16.
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/).
 Versiones en [Semantic Versioning](https://semver.org/lang/es/).
@@ -11,6 +11,60 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 ---
 
 ## Mes corriente (2026-12)
+
+### feat(fijos): MON.1, gastos fijos en cualquier moneda · 2026-12-16
+
+[ADR 222](DECISIONS/222-gastos-en-cualquier-moneda.md), ficha [gastos](contexto/gastos.md). Reemplaza la tasa escrita a mano de USD.2 (nunca llegó a producción).
+- "¿Te lo cobran en otra moneda?" abre una lista con las 13 más usadas y todas las de Frankfurter (`infra/monedas.js`: nombre, símbolo y decimales salen de `Intl`). Al escribir el valor, la tasa del día llega sola: el dólar con la TRM del Banco de la República; el resto, la referencia de Frankfurter. Sin red, la última guardada o la que escribas.
+- Las tasas viven en `S.config.cotizaciones` (`infra/cotizaciones.js`): una consulta por moneda cada 12 horas como mucho, con su fecha, su fuente y el aviso de desactualizada (más de 4 días). El cruce por el dólar solo con fechas a 3 días o menos, y se dice. Nunca se guarda una tasa en cero.
+- Pagar abre "¿Cuánto te cobraron?" (`ui/cobro-moneda.js`): una tasa por moneda y lo estimado de cada fijo, que se corrige con lo que cobró el banco. El gasto guarda `monto` (lo real), `montoEstimado`, `moneda`, `montoOriginal`, `tasaCambio`, `tasaFecha`, `tasaIndirecta` y `periodo`; repartido entre cuentas, las partes suman exacto.
+- Los campos `montoUSD` y `tasaUSD` de USD.1 y USD.2 pasan a `montoOriginal` y `tasaCambio` (con `moneda`, `tasaFecha`, `tasaFuente`, `tasaIndirecta`). Sin migración: no hay datos en producción con los de antes. CSP con `connect-src https://api.frankfurter.dev`; Política de privacidad 4.4 (cambio menor). SW v941.
+
+### feat(config): CEN.1, "Mostrar centavos" · 2026-12-16
+
+- Configuración trae "Mostrar centavos" (`S.config.centavos`, apagado por defecto; en el teléfono, la fila "Centavos"). Apagado, todo sigue redondeado. Encendido, `f()` dice los centavos solo si los hay ("$5.000,60"; lo redondo, "$5.000") y la lectura en palabras dice "con sesenta centavos".
+- `miles()` y `desdeMiles()` (`infra/miles.js`) leen y escriben la coma con hasta dos decimales; el teclado de Finko cambia "000" por la coma. `miles()` de un número con decimales ya no junta sus dígitos ("5.001" en vez de "50.006").
+- La mesada de los niños sigue en pesos enteros. Sin migración. [ADR 221](DECISIONS/221-mostrar-centavos.md). SW v940.
+
+### feat(fijos): USD.2, la tasa del día en cada cobro en dólares · 2026-12-16
+
+- Crear: "¿Cuánto pagas?" trae "¿Te lo cobran en dólares?"; la pregunta "¿Cuánto te cobran en dólares?" pide el valor y "¿A cómo está el dólar hoy?" (los dos con decimales) y dice la cuenta: "USD 50 × $4.000 = $200.000". "Es en pesos" vuelve. El campo oculto `moneda` (COP o USD) decide qué se valida; en pesos todo sigue igual. Sale de "Más opciones".
+- Pagar un fijo en dólares abre "¿A cómo está el dólar hoy?" (`ui/tasa-dolar.js`) antes de la cuenta, con la última tasa puesta y los pesos a la vista. Pagar varios (el lote) pide una sola tasa para todos los fijos en dólares, que se puede cambiar. La tasa se pide solo al registrar un cobro, nunca al abrir la app, y sin internet.
+- Cada pago guarda su `montoUSD`, `tasaUSD`, los pesos (`monto`) y el `periodo` que salda (`dolaresDelPago`, `infra/pago-compromiso.js`): un cobro nuevo con otra tasa no recalcula los de antes. La tasa del cobro queda como la que se propone la próxima vez. Reemplaza el ajuste de USD.1 (lo pagado entre el valor en dólares).
+- `infra/dolares.js` reúne leer, convertir y escribir dólares y tasas. Sin migración: los fijos en pesos y los pagos de antes no cambian. SW v939.
+
+### feat(fijos): USD.1, gastos fijos que se cobran en dólares · 2026-12-16
+
+- "En dólares" en "Más opciones" del gasto fijo (en el teléfono, "Agrega si quieres", "¿Te lo cobran en dólares?"): el valor en dólares ("15,99") y a cuánto está el dólar. Con los dos, "¿Cuánto pagas?" dice los pesos.
+- Al pagarlo, lo que de verdad te cobraron ajusta la tasa (lo pagado entre el valor en dólares) y los pesos del mes siguiente (`tasaDeCobroEnDolares`, `infra/pago-compromiso.js`). Solo con un período pagado de una vez; deshacer el pago no devuelve la tasa anterior.
+- La ficha del fijo dice "En dólares: USD 15,99 a $4.000 el dólar". `montoUSD` y `tasaUSD` son opcionales en el fijo; `monto` sigue siendo los pesos y lo demás no cambia. Sin migración.
+- Opción "tasa que tú ajustas" de las tres propuestas (las otras: la TRM automática, que pide un servicio externo, y pesos con margen). SW v938.
+
+### feat(gastos): REC.1, Finko sugiere pasar a fijos lo que se repite · 2026-12-16
+
+- En Día a día (teléfono, mes en curso, sin filtro) sale "¿Es un gasto fijo?" con Tino cuando un gasto se repite 3 veces o más con el mismo valor (5 % arriba o abajo) cada quincena (12 a 18 días) o cada mes (26 a 35), y sigue vivo.
+- "Agregar a mis fijos" abre el gasto fijo con el valor, cada cuánto y el día del último pago (`porPagar:nuevo-fijo` por el bus); la equis ("No es un gasto fijo") la quita. Las dos guardan la clave en `S.config.recurrentesDescartados`, sin migración.
+- `detectarGastosRecurrentes()` (`gastos/logic.js`) deja fuera los pagos de fijos y deudas, las compras con la tarjeta y las categorías internas. En escritorio no sale: `.sugerencia` solo tiene estilo bajo 1024 px. SW v937.
+
+### style(identidad): TIN.1, Tino sin fondo en toda la app · 2026-12-16
+
+- Tino deja su sol crema en todas las secciones y va como en el primer día de Gastos: el dibujo a lo ancho de su caja, más grande con el mismo tamaño pedido. `.tino-sol--libre` deja de existir como variante y se va el encaje a lo ancho (`encajeTinoSol`).
+- Límites y Fijos pierden su caja de alto fijo; en Movimientos y Análisis a 320 px con la letra al 130 %, Tino baja a 44 px de ancho para que el botón siga sobre la barra.
+- [ADR 220](DECISIONS/220-tino-sin-fondo.md), que cambia el ADR 127 D6 ("Sobre su sol"). SW v936.
+
+### feat(ingresos): ING.1, el salario mínimo pregunta por el auxilio de transporte · 2026-12-16
+
+- Con "Salario mínimo", la casilla "Recibo subsidio de transporte" pasa a ser la pregunta "¿Tu salario incluye el auxilio de transporte?" con "Sí, con auxilio" y "No, solo el salario"; la respuesta pone el monto por período (con el auxilio de 2026, $2.000.000 al mes).
+- En el teléfono es una pregunta más del formulario guiado; antes la casilla quedaba fuera de las preguntas y no se veía.
+- Al editar, la respuesta sale marcada si el monto guardado es el del salario con o sin auxilio (`conAuxilioDe`); antes la casilla abría siempre vacía. Sin cambio de schema.
+- SW v935.
+
+### feat(deudas): DEU.1, lo pagado de una deuda · 2026-12-16
+
+- La hoja de una deuda dice "Llevas pagado $X de $Y en N pagos" con su barra, bajo "Te falta". El total es lo que falta más los abonos (o lo acreditado al crearla, si es mayor); las compras con la tarjeta no cuentan.
+- "Cuotas que faltan" sale sola con la cuota y la tasa ("Unas 18 cuotas", "Con tu cuota y tu tasa") cuando no la escribiste; tocarla deja poner la exacta. Con entidad y sin tasa no se estima.
+- `avanceDeDeuda()` (`logic/motor-deudas.js`) es la única cuenta: la barra "% pagado" del inventario también la lee y deja de sumar las compras con la tarjeta.
+- Ficha [`contexto/deudas.md`](contexto/deudas.md). SW v934.
 
 ### feat(captura): GUI.5b, las letras en Gastos fijos · 2026-12-09
 

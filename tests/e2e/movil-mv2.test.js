@@ -867,7 +867,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect(hoja.locator('.detalle-fila__titulo')).toHaveText('Tarjeta Visa Bancolombia');
     // GAS.20g (ADR 209 D13): su papel, con los renglones que se tocan.
     await expect(hoja.locator('.papel__cifra .papel__k-cifra')).toHaveText('Te falta');
-    await expect(hoja.locator('.papel__fila .papel__k-chico')).toHaveText([/^Cuota de /, 'Se paga', 'Tasa de interés']);
+    await expect(hoja.locator('.papel__fila .papel__k-chico')).toHaveText([/^Cuota de /, 'Se paga', 'Tasa de interés', 'Cuotas que faltan']);
     await expect(hoja.locator('.ficha-papel__acciones [data-target-action="abrir-abono"]')).toHaveText('Abonar $420.000');
     await expect(hoja.locator('.ficha-fijo__papelera')).toHaveAttribute('aria-label', 'Eliminar esta deuda');
   });

@@ -14,7 +14,8 @@
 import { S } from '../core/state.js';
 import { costoGMF, retirosGMFDelMes } from './gmf.js';
 import { guardar, editar, genId } from './crud.js';
-import { ocurrenciasEnMes, NOTA_PAGO_REPARTIDO } from './vencimientos.js';
+import { ocurrenciasEnMes, situacionDelFijo, NOTA_PAGO_REPARTIDO } from './vencimientos.js';
+import { esFijoEnOtraMoneda, pesosDe, redondearEnMoneda } from './monedas.js';
 import { hoy } from './utils.js';
 
 /** true si el compromiso es una deuda (cualquiera de sus dos tipos). */
@@ -37,7 +38,7 @@ export function esCompromisoDeuda(compromiso) {
  * @param {import('../core/state.js').Compromiso} compromiso
  * @param {{monto:number, fecha:string, cuentaId:string|null, nota?:string, operacionId?:string|null, periodos?:number}} datos
  */
-export function gastoDePagoCompromiso(compromiso, { monto, fecha, cuentaId, nota = '', operacionId = null, costoGMF: gmf = 0, periodos = 1 }) {
+export function gastoDePagoCompromiso(compromiso, { monto, fecha, cuentaId, nota = '', operacionId = null, costoGMF: gmf = 0, periodos = 1, cambio = null }) {
   const deuda = esCompromisoDeuda(compromiso);
   guardar('gastos', {
     descripcion:  `${deuda ? 'Abono' : 'Pago'}: ${compromiso.descripcion}`,
@@ -51,6 +52,10 @@ export function gastoDePagoCompromiso(compromiso, { monto, fecha, cuentaId, nota
     ...(!deuda && Number.isInteger(periodos) && periodos > 1 ? { periodos } : {}),
     // GMF.1b (ADR 165 D4): el 4x1000 que el pago le costó a la cuenta.
     ...(gmf > 0 ? { costoGMF: gmf } : {}),
+    // MON.1 (ADR 222): el cobro en otra moneda de ese período, con su tasa,
+    // su fecha y lo estimado; `monto` es lo que de verdad te cobraron. Nunca
+    // se recalcula aunque la tasa del fijo cambie después.
+    ...(cambio ?? {}),
   });
 }
 
@@ -69,6 +74,8 @@ export const NOTA_PAGADO_POR_FUERA = 'Pagado por fuera de Finko';
  * @returns {string} El id del gasto, para deshacerlo.
  */
 export function anotarPagadoPorFuera(compromiso, fechaISO) {
+  // MON.1: en otra moneda, con la última tasa del fijo (no se preguntó otra).
+  const cambio = cambioDelPago(compromiso, { pesos: Number(compromiso.monto) || 0, total: Number(compromiso.monto) || 0, periodo: fechaISO });
   return guardar('gastos', {
     descripcion:    `Pago: ${compromiso.descripcion}`,
     monto:          Number(compromiso.monto) || 0,
@@ -78,6 +85,7 @@ export function anotarPagadoPorFuera(compromiso, fechaISO) {
     nota:           NOTA_PAGADO_POR_FUERA,
     compromisoId:   compromiso.id,
     sinEfectoSaldo: true,
+    ...(cambio ?? {}),
   }).id;
 }
 
@@ -156,6 +164,38 @@ export function fechaPagoDelMes(comp, prefijoMes) {
 }
 
 /**
+ * MON.1 (ADR 222): lo que guarda cada parte del pago de un fijo en otra
+ * moneda: la moneda, su valor (la parte que le toca a esta cuenta), la tasa
+ * con su fecha, los pesos estimados con esa tasa y el período (el
+ * vencimiento que salda). `monto` (lo que se guarda aparte) es lo que de
+ * verdad te cobraron. `null` si el fijo es en pesos o no hay tasa.
+ *
+ * @param {import('../core/state.js').Compromiso} comp
+ * @param {{ pesos: number, total: number, periodos?: number, periodo?: string|null,
+ *   cotizacion?: { tasa: number, fecha?: string|null, fuente?: string|null, indirecta?: boolean }|null }} datos
+ *   `pesos`: los de esta parte; `total`: los de todo el cobro (reparte el
+ *   valor original y lo estimado); sin `cotizacion`, la última del fijo.
+ * @returns {object|null}
+ */
+export function cambioDelPago(comp, { pesos, total, periodos = 1, periodo = null, cotizacion = null }) {
+  if (!esFijoEnOtraMoneda(comp)) return null;
+  const c = cotizacion ?? { tasa: comp.tasaCambio, fecha: comp.tasaFecha, fuente: comp.tasaFuente, indirecta: comp.tasaIndirecta };
+  const tasa = Number(c?.tasa);
+  if (!(tasa > 0)) return null;
+  const parte = total > 0 ? Number(pesos) / total : 1;
+  const original = Number(comp.montoOriginal) * (Number(periodos) || 1);
+  return {
+    moneda:        comp.moneda,
+    montoOriginal: redondearEnMoneda(original * parte, comp.moneda),
+    tasaCambio:    tasa,
+    tasaFecha:     c.fecha ?? null,
+    tasaIndirecta: c.indirecta === true,
+    montoEstimado: Math.round(pesosDe(original, tasa) * parte * 100) / 100,
+    periodo:       periodo ?? null,
+  };
+}
+
+/**
  * Escribe uno o varios pagos de compromiso: un gasto vinculado por cada cuenta
  * usada + el descuento del saldo de esas cuentas + la baja de `saldoTotal` si
  * el compromiso es una deuda. Compartida por el pago individual ("Marcar
@@ -175,18 +215,40 @@ export function fechaPagoDelMes(comp, prefijoMes) {
  *   fecha: string,
  *   partes: Array<{cuentaId:string, monto:number}>,
  *   periodos?: number,
- * }>} pagos
+ *   cotizacion?: { tasa: number, fecha?: string, fuente?: string, indirecta?: boolean },
+ * }>} pagos MON.1: `cotizacion`, la tasa con que se pagó un fijo en otra moneda.
  */
 export function aplicarPagosCompromisos(pagos) {
   /** @type {Map<string, number>} Total a descontar por cuenta. */
   const porCuenta = new Map();
 
-  for (const { comp, fecha, partes, periodos = 1 } of pagos) {
+  for (const { comp, fecha, partes, periodos = 1, cotizacion = null } of pagos) {
     const repartido = partes.length > 1;
     const operacionId = repartido ? genId() : null;
     let totalCompromiso = 0;
+    // MON.1: el vencimiento que salda y lo que vale el cobro entero (para
+    // repartir el valor original entre las cuentas), antes de guardarlo.
+    const enOtra = esFijoEnOtraMoneda(comp);
+    const periodo = enOtra ? situacionDelFijo(comp, S.gastos ?? [], fecha).fecha : null;
+    const total = partes.reduce((a, p) => a + (Number(p.monto) || 0), 0);
 
-    for (const p of partes) {
+    // MON.1: la última parte se lleva lo que falte del valor original y de
+    // lo estimado, para que las partes sumen exacto (sin descuadre por redondeo).
+    const llevado = { montoOriginal: 0, montoEstimado: 0 };
+    for (const [i, p] of partes.entries()) {
+      let cambio = cambioDelPago(comp, { pesos: p.monto, total, periodos, periodo, cotizacion });
+      if (cambio && partes.length > 1) {
+        if (i === partes.length - 1) {
+          const entero = cambioDelPago(comp, { pesos: total, total, periodos, periodo, cotizacion });
+          cambio = {
+            ...cambio,
+            montoOriginal: redondearEnMoneda(entero.montoOriginal - llevado.montoOriginal, comp.moneda),
+            montoEstimado: Math.round((entero.montoEstimado - llevado.montoEstimado) * 100) / 100,
+          };
+        }
+        llevado.montoOriginal += cambio.montoOriginal;
+        llevado.montoEstimado += cambio.montoEstimado;
+      }
       // GMF.1b: el 4x1000 de cada parte, con lo que ya salió de esa cuenta en
       // el lote (todavía no está en su saldo).
       const yaSale = porCuenta.get(p.cuentaId) ?? 0;
@@ -200,6 +262,7 @@ export function aplicarPagosCompromisos(pagos) {
         operacionId,
         costoGMF: gmf,
         periodos,
+        cambio,
       });
       totalCompromiso += p.monto;
       if (p.cuentaId) {
@@ -209,6 +272,15 @@ export function aplicarPagosCompromisos(pagos) {
 
     if (totalCompromiso > 0 && esCompromisoDeuda(comp)) {
       bajarSaldoDeuda(comp, totalCompromiso);
+    }
+    // MON.1: la tasa de este cobro queda como la del fijo, y sus pesos
+    // estimados, con ella. Los pagos de antes no cambian.
+    const tasa = Number(cotizacion?.tasa);
+    if (enOtra && tasa > 0 && tasa !== Number(comp.tasaCambio)) {
+      editar('compromisos', comp.id, {
+        tasaCambio: tasa, tasaFecha: cotizacion.fecha ?? null, tasaFuente: cotizacion.fuente ?? null,
+        tasaIndirecta: cotizacion.indirecta === true, monto: pesosDe(comp.montoOriginal, tasa),
+      });
     }
   }
 

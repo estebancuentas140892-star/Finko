@@ -32,7 +32,7 @@ Finko fue construida para que la privacidad no dependa de promesas sino de arqui
 - No usa herramientas de analítica ni de medición de audiencia.
 - No usa cookies (ver el [Aviso de cookies y almacenamiento local](aviso-de-cookies.md)).
 - No muestra publicidad ni comparte información con anunciantes.
-- No incluye SDKs, scripts ni conexiones de terceros en su funcionamiento: la app no realiza peticiones a servicios externos mientras la usas.
+- No incluye SDKs ni scripts de terceros. La única consulta a un servicio externo mientras la usas es la de las tasas de cambio (sección 4.4), y solo si tienes gastos fijos en otra moneda.
 - No vende, alquila ni cede datos, porque no los tiene.
 
 ## 4. Lo único que viaja por internet: la descarga de la app
@@ -42,6 +42,8 @@ Finko fue construida para que la privacidad no dependa de promesas sino de arqui
 4.2. Como cualquier servidor web, el proveedor de hosting procesa datos técnicos de la conexión (por ejemplo, la dirección IP y el navegador usado) para entregar los archivos y proteger su infraestructura. Ese procesamiento es propio del hosting y ocurre bajo las políticas de Vercel; **no incluye ninguno de tus datos financieros**, que nunca se envían.
 
 4.3. Una vez instalada, la app funciona sin conexión: el service worker guarda una copia local de los archivos y solo vuelve a la red para buscar actualizaciones de la propia app.
+
+4.4. **Tasas de cambio.** Si registras un gasto fijo que te cobran en otra moneda (por ejemplo, dólares o euros), Finko consulta la tasa de referencia del día en Frankfurter (`api.frankfurter.dev`), un servicio público y gratuito que publica tasas de bancos centrales, incluida la TRM del Banco de la República. La consulta solo dice qué moneda quieres convertir a pesos: **no lleva ninguno de tus datos financieros**, ni el valor de tus gastos, ni quién eres. Como cualquier conexión, ese servicio ve datos técnicos (la dirección IP y el navegador). Sin conexión, Finko usa la última tasa guardada en tu dispositivo o la que escribas tú.
 
 ## 5. Tus controles
 

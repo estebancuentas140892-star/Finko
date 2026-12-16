@@ -1044,3 +1044,36 @@ body:has(#quien-usa[data-open]) .logro-toast { display: none; }
 .kprimera__nota { margin: 0; display: flex; align-items: flex-start; gap: 10px; padding: 14px; border-radius: 20px; border: 1px solid var(--fk-border-subtle); background: var(--fk-bg-surface); font-size: var(--fk-kid-text-sm); line-height: 1.375; color: var(--fk-text-secondary); }
 .kprimera__nota .icon { flex-shrink: 0; width: 22px; height: 22px; color: var(--fk-kid-ahorrar-text); }
 .kprimera__legal { margin: 0; text-align: center; font-size: var(--fk-kid-text-sm); line-height: 1.375; color: var(--fk-text-secondary); }
+
+/* MON.1 (ADR 222): "¿Cuánto te cobraron?" al pagar fijos en otra moneda. */
+.cobro-moneda__aviso { color: var(--fk-warning-text); }
+.cobro-moneda__cab {
+  display: flex;
+  justify-content: space-between;
+  margin: var(--fk-space-3) 0 var(--fk-space-1);
+  font-size: var(--fk-text-xs);
+  color: var(--fk-text-muted);
+}
+.cobro-moneda__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--fk-space-2);
+}
+.cobro-moneda__fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--fk-space-3);
+  font-size: var(--fk-text-sm);
+  color: var(--fk-text-primary);
+}
+.cobro-moneda__nombre { display: grid; min-width: 0; }
+.cobro-moneda__original {
+  color: var(--fk-text-secondary);
+  font-size: var(--fk-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+.cobro-moneda__real { flex: 0 0 auto; width: calc(var(--fk-space-16) * 2); }
+.cobro-moneda__real .input { text-align: right; font-variant-numeric: tabular-nums; }

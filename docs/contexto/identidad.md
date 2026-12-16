@@ -48,7 +48,7 @@
 
 - **Objetivo**          : que Tino acompañe donde suma (vacíos, bienvenida, explicación, celebración) con su dibujo original, nunca redibujado.
 - **Estado actual**     : estable. ORI.2a trajo seis poses de lugar; faltan cinco (ORI.2b).
-- **Verificado contra** : ORI.2a (2026-12-05), capturas de los seis vacíos a 393 px, a 360 px con la letra al 115 % y a 320 px al 130 %.
+- **Verificado contra** : TIN.1 (2026-12-16): `.tino-sol` en `styles/identidad.css` y `htmlTinoSol` (`infra/ilustraciones.js`). Antes: ORI.2a (2026-12-05), capturas de los seis vacíos a 393 px, a 360 px con la letra al 115 % y a 320 px al 130 %.
 
 **Dónde vive**
 
@@ -83,6 +83,7 @@
 
 **Cambios realizados**
 
+- 2026-12-16 TIN.1 ([ADR 220](../DECISIONS/220-tino-sin-fondo.md)): Tino sin su sol crema en toda la app, a lo ancho de su caja; se van `.tino-sol--libre` y `encajeTinoSol`.
 - 2026-11-05 ADR 127 D6 y D9: Tino en vacíos, bienvenida, distribución y celebraciones.
 - 2026-11-05 ADR 129: las ocho poses de la ronda 2, cada una en su vacío o aviso; los dibujos anchos caben en el sol con `encajeTinoSol()`.
 - 2026-11-05 ADR 130: Tino en el paso del nombre del onboarding y en las novedades; primera entrada del catálogo (672).

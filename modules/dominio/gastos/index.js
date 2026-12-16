@@ -12,7 +12,8 @@ import { miles, desdeMiles } from '../../infra/miles.js';
 import { gmfDeRetiro } from '../../infra/pago-compromiso.js';
 import { S, EventBus } from '../../core/state.js';
 import { save } from '../../core/storage.js';
-import { TARJETA_PREFIJO, iconoDeCategoriaGasto, tonoDeCategoria } from '../../core/constants.js';
+import { TARJETA_PREFIJO, SUBCATEGORIAS_GASTO, iconoDeCategoriaGasto, tonoDeCategoria } from '../../core/constants.js';
+import { hijoPorId } from '../../infra/taxonomia.js';
 import { guardar, editar, genId } from '../../infra/crud.js';
 import { planDeshacer, aplicarDeshacer } from '../../infra/deshacer.js';
 import { deshacerConConfirmacion } from '../../ui/deshacer-movimiento.js';
@@ -30,7 +31,7 @@ import {
   validarGasto, normalizarGasto,
   deltasPorEdicionDeGasto, deltasPorEdicionEnDeuda, deltasPorEdicionEnCuotaMensual,
   validarCategoriaPersonalizada, excesoDeCupo, consecuenciaDeGasto, RESPUESTAS_CARACTER, planSiNoAlcanza,
-  preguntaNecesidadODeseo,
+  preguntaNecesidadODeseo, detectarGastosRecurrentes,
 } from './logic.js';
 // ADR 060: lectura cross-domain de solo lectura, desde index.js (no desde
 // logic.js, que cerraría un ciclo: presupuesto/logic.js ya importa
@@ -1220,6 +1221,30 @@ export function initGastos() {
   // GAS.7c (ADR 179 D3): "N gastos más del sábado" abre el día entero.
   registrarAccion('gastos-dia-mas', (el) => {
     abrirDiaGastos(el?.dataset?.fecha);
+    renderSmart(renderListaGastos, 'gast');
+  });
+  // REC.1: la sugerencia de un gasto que se repite. Agregarlo abre el gasto
+  // fijo ya lleno (lo atiende compromisos por el bus, ADN 10); las dos
+  // respuestas dejan de sugerirlo.
+  const _respondeRecurrente = (clave) => {
+    if (!clave) return;
+    const lista = Array.isArray(S.config.recurrentesDescartados) ? S.config.recurrentesDescartados : [];
+    if (!lista.includes(clave)) S.config.recurrentesDescartados = [...lista, clave];
+    save();
+  };
+  registrarAccion('gastos-recurrente-agregar', (el) => {
+    const clave = el?.dataset?.clave ?? '';
+    const r = detectarGastosRecurrentes(S.gastos ?? [], hoy(), { descartados: S.config?.recurrentesDescartados ?? [] })
+      .find(x => x.clave === clave);
+    _respondeRecurrente(clave);
+    renderSmart(renderListaGastos, 'gast');
+    if (r) {
+      const nombre = hijoPorId(SUBCATEGORIAS_GASTO, r.subcategoriaId)?.nombre ?? r.categoria;
+      EventBus.emit('porPagar:nuevo-fijo', { monto: r.monto, frecuencia: r.frecuencia, diaPago: r.diaPago, nombre });
+    }
+  });
+  registrarAccion('gastos-recurrente-descartar', (el) => {
+    _respondeRecurrente(el?.dataset?.clave ?? '');
     renderSmart(renderListaGastos, 'gast');
   });
   // GAS.8c (ADR 182 D3): la equis de Gastos fantasma la descarta en ese mes.

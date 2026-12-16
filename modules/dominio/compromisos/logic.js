@@ -45,6 +45,9 @@ export {
   detectarDeudaCreciente,
   tasaMensualDecimal,
   normalizarCompromiso,
+  leerDecimal,
+  pesosDe,
+  textoEnMoneda,
   normalizarDatosPago,
   erroresDatosPago,
 } from './logic/modelo.js';
@@ -76,6 +79,7 @@ export {
 export {
   analizarDeudas,
   inventarioDeudas,
+  avanceDeDeuda,
   deudasSimulables,
   capacidadDePago,
   extraParaFrenar,

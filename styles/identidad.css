@@ -1400,10 +1400,11 @@ body:not(.light-theme) .cov__fill {
 
 
 /* ════════════════════════════════════════════════════════════
-   12. TINO (D6)
-   Siempre sobre su sol: un disco crema fijo en los dos temas, como la
-   teja del isotipo (ADR 103 D2). Así el dibujo original se ve con sus
-   colores de siempre, sin aclarar el pelo en el tema oscuro.
+   12. TINO (D6, ADR 220)
+   Sin fondo: el dibujo original a lo ancho de su caja, como en Gastos del
+   día a día. Se fue el sol crema del ADR 127 D6 (ADR 220 D1): Tino se ve
+   más grande y más claro. Su contorno oscuro y el blanco de la cara lo
+   separan también del fondo oscuro.
    ════════════════════════════════════════════════════════════ */
 
 .tino-sol {
@@ -1411,34 +1412,14 @@ body:not(.light-theme) .cov__fill {
   display: block;
   flex-shrink: 0;
   width: var(--tino-sol, 112px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 50% 38%, var(--fk-brand-crema) 0 56%, color-mix(in srgb, var(--fk-brand-girasol) 34%, var(--fk-brand-crema)) 100%);
-  box-shadow:
-    0 0 0 6px color-mix(in srgb, var(--fk-brand-girasol) 14%, transparent),
-    var(--fk-shadow-sol);
-  overflow: hidden;
 }
 .tino-sol__img {
-  position: absolute;
-  left: 50%;
-  bottom: 6%;
-  translate: -50% 0;
   display: block;
-  width: auto;
+  width: 100%;
   max-width: none;
-  height: 86%;
+  height: auto;
   user-select: none;
   -webkit-user-drag: none;
-}
-/* Un dibujo más ancho que alto (ADR 129 D2) se mide por su ancho: el
-   encaje lo calcula infra/ilustraciones.js (encajeTinoSol) para que no se
-   salga del disco. */
-.tino-sol--ancho .tino-sol__img {
-  width: var(--tino-ancho);
-  height: auto;
-  bottom: var(--tino-base);
 }
 
 /* La bienvenida de Inicio (guía del usuario nuevo, ADR 126 D5): Tino
@@ -1550,7 +1531,7 @@ body:not(.light-theme) .cov__fill {
   opacity: 1;
 }
 
-/* El aviso que celebra (ADR 127 D9): Tino sobre su sol y un filo de
+/* El aviso que celebra (ADR 127 D9): Tino sin fondo (ADR 220) y un filo de
    girasol. Entra con un salto corto; sin movimiento si se pidió menos. */
 .fk-toast--tino {
   align-items: center;
@@ -1572,9 +1553,9 @@ body:not(.light-theme) .cov__fill {
   }
 }
 @keyframes fk-tino-salta {
-  0%   { translate: -50% 40%; opacity: 0; }
-  60%  { translate: -50% -6%; opacity: 1; }
-  100% { translate: -50% 0; opacity: 1; }
+  0%   { translate: 0 40%; opacity: 0; }
+  60%  { translate: 0 -6%; opacity: 1; }
+  100% { translate: 0 0; opacity: 1; }
 }
 
 /* El vacío de una sección (ADR 107 D5, banner de propósito): una tarjeta
@@ -1607,7 +1588,6 @@ body:not(.light-theme) .cov__fill {
 .banner-proposito__tino {
   float: left;
   margin: 0 var(--fk-space-4) var(--fk-space-2) 0;
-  shape-outside: circle(50%);
 }
 .banner-proposito__titulo {
   font-size: 1.25rem; /* 20px: la pregunta pesa sin competir con el total de la sección */
@@ -7014,20 +6994,6 @@ body:not(.light-theme) .cov__fill {
     font-size: 1.1875rem;
   }
   .dia-nuevo__tarjeta--fila .dia-nuevo__texto { margin-block-start: 6px; }
-  .tino-sol--libre {
-    width: var(--tino-sol);
-    aspect-ratio: auto;
-    border-radius: 0;
-    background: none;
-    box-shadow: none;
-    overflow: visible;
-  }
-  .tino-sol--libre .tino-sol__img {
-    position: static;
-    translate: none;
-    width: 100%;
-    height: auto;
-  }
   #lista-gastos .dia-nuevo__pregunta { margin: 22px 0 10px; }
   #lista-gastos .dia-nuevo__teja {
     min-height: 0;
@@ -7083,7 +7049,7 @@ body:not(.light-theme) .cov__fill {
      Así la frase, las dos tarjetas y el puente a Me deben (ORI.1d: más alto
      que la calma, Tino cede 18 px más) quedan sobre la barra desde 360 x 640.
      La letra no cambia. `svh` donde existe; si no, `vh`. */
-  .deudas-vacio__cab .deudas-vacio__tino.tino-sol--libre {
+  .deudas-vacio__cab .deudas-vacio__tino.tino-sol {
     width: clamp(64px, calc(30vh - 136px), 104px);
     width: clamp(64px, calc(30svh - 136px), 104px);
   }
@@ -7951,7 +7917,7 @@ body:not(.light-theme) .cov__fill {
   .fijos-vacio__chip[data-familia] .cat-teja[data-dom] { --cat-dom: var(--fk-familia); --cat-dom-text: var(--fk-familia-text); }
 }
 @media (max-width: 374px) {
-  .fijos-vacio__tarjeta .fijos-vacio__tino { width: 88px; height: 88px; }
+  .fijos-vacio__tarjeta .fijos-vacio__tino { width: 88px; }
   .fijos-vacio .fijos-vacio__chip { font-size: 0.75rem; }
 }
 
@@ -8027,15 +7993,7 @@ body:not(.light-theme) .cov__fill {
     border-radius: 24px;
     background: var(--fk-bg-surface);
   }
-  .limites-vacio__tino.tino-sol {
-    width: 104px;
-    height: 124px;
-    aspect-ratio: auto;
-    border-radius: 20px;
-    background: var(--fk-brand-crema);
-    box-shadow: none;
-  }
-  .limites-vacio__tino .tino-sol__img { bottom: -4px; height: 120px; }
+  .limites-vacio__tino.tino-sol { width: 104px; }
   .limites-vacio__textos { display: flex; flex: 1; flex-direction: column; gap: 6px; min-width: 0; }
   .limites-vacio__titulo { margin: 0; font-family: var(--fk-font-display); font-size: 1.1875rem; font-weight: var(--fk-font-extrabold); line-height: 1.2; }
   .limites-vacio__texto { margin: 0; font-size: 0.875rem; color: var(--fk-text-secondary); }
@@ -8090,8 +8048,7 @@ body:not(.light-theme) .cov__fill {
   .limites-empieza:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }
 }
 @media (max-width: 374px) {
-  .limites-vacio__tino.tino-sol { width: 84px; height: 104px; }
-  .limites-vacio__tino .tino-sol__img { height: 100px; }
+  .limites-vacio__tino.tino-sol { width: 84px; }
 }
 
 /* GAS.15k (ADR 196 D3 y D4): "Nuevo límite", página 9 del lienzo. La
@@ -11867,8 +11824,7 @@ body:not(.light-theme) .cov__fill {
      y solo el título. */
   :is(.dia-nuevo, .estilo-limites--primera) > .ver-para-que { align-self: center; }
   .limites-vacio--chico { padding: 12px 16px; }
-  .limites-vacio--chico .limites-vacio__tino.tino-sol { width: 56px; height: 67px; border-radius: 14px; }
-  .limites-vacio--chico .limites-vacio__tino .tino-sol__img { bottom: -2px; height: 64px; }
+  .limites-vacio--chico .limites-vacio__tino.tino-sol { width: 56px; }
   .gfijo-puente { margin-block-start: var(--fk-space-3); }
   /* "¿Es al revés?" va con la pregunta del nombre, que se escribe en el
      papel: fuera de ella no se ve. */
@@ -11912,10 +11868,11 @@ body:not(.light-theme) .cov__fill {
   .ana-vacio--periodo .ana-vacio__texto { max-width: none; }
   .ana-vacio--periodo .ana-vacio__boton { grid-column: 1 / -1; justify-self: stretch; margin-top: var(--fk-space-3); }
   /* Con la letra grande en un teléfono angosto cede el dibujo, no la letra
-     (D6): Tino a 64 y menos aire arriba, para que el botón quede sobre la barra. */
+     (D6): Tino a 44 de ancho (sin sol es más alto que ancho, ADR 220) y menos
+     aire arriba, para que el botón quede sobre la barra. */
   :is(.mov-vacio--telefono, .ana-vacio--nunca) { container: consulta / inline-size; }
   @container consulta (max-width: 17em) {
-    :is(.mov-vacio--telefono, .ana-vacio--nunca) .tino-sol { width: 64px; }
+    :is(.mov-vacio--telefono, .ana-vacio--nunca) .tino-sol { width: 44px; }
     .ana-vacio--nunca { padding-top: var(--fk-space-2); }
     .ana-vacio--nunca .ana-vacio__titulo { margin-top: var(--fk-space-2); }
     .ana-vacio--nunca .ana-vacio__boton { margin-top: var(--fk-space-2); }
@@ -12033,10 +11990,10 @@ body:not(.light-theme) .cov__fill {
      64 con la letra al 115 % y 48 al 130 % (en em de la tarjeta). */
   .fijos-vacio__tarjeta { container: fijos / inline-size; }
   @container fijos (max-width: 19em) {
-    .fijos-vacio__tarjeta .fijos-vacio__tino { width: 64px; height: 64px; }
+    .fijos-vacio__tarjeta .fijos-vacio__tino { width: 64px; }
   }
   @container fijos (max-width: 15em) {
-    .fijos-vacio__tarjeta .fijos-vacio__tino { width: 48px; height: 48px; }
+    .fijos-vacio__tarjeta .fijos-vacio__tino { width: 48px; }
     /* A 320 px con la letra al 130 %: el título y los chips; la frase vive
        en la hoja del (?). */
     .fijos-vacio__textos .pestana-vacia__texto { display: none; }
@@ -12055,7 +12012,7 @@ body:not(.light-theme) .cov__fill {
       column-gap: 12px;
       text-align: start;
     }
-    .deudas-vacio__cab .deudas-vacio__tino.tino-sol--libre { width: 56px; margin: 0; }
+    .deudas-vacio__cab .deudas-vacio__tino.tino-sol { width: 56px; margin: 0; }
     .deudas-vacio__cab .dia-nuevo__texto { grid-column: 1 / -1; max-width: none; }
   }
   @container deudasv (max-width: 14.5em) {
