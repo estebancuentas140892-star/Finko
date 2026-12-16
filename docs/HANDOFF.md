@@ -14,7 +14,7 @@
 | Métrica | Valor |
 |---|---|
 | Tests unitarios + integración | 7023/7023 (2026-12-16, CEN.1) |
-| Tests E2E | 904/904 (2026-12-09, GUI.5b, `--workers=2`); "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
+| Tests E2E | 913/914 (2026-12-16, CEN.1); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
