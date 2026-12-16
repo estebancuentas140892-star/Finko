@@ -98,7 +98,7 @@
 
 - **Objetivo**          : el pedido "Correcciones de cálculos y vencimientos" ([ADR 187](../DECISIONS/187-cada-pestana-con-su-cifra-y-cada-vencimiento-con-su-pago.md)): el resumen de cada pestaña habla solo de ella y cada vencimiento de un fijo se paga por separado.
 - **Estado actual**     : completa. GAS.12a a 12d cerradas (D1 a D4).
-- **Verificado contra** : GAS.12c y 12d (2026-11-20). Antes: GAS.12b (2026-11-20).
+- **Verificado contra** : USD.2 (2026-12-16). Antes: GAS.12b a 12d (2026-11-20).
 
 **Dónde vive**
 
@@ -126,6 +126,7 @@
 
 **Cambios realizados**:
 
+- 2026-12-16 USD.1 y USD.2: fijos en dólares; cada cobro pide la tasa del día y guarda dólares, tasa, pesos y período.
 - 2026-11-20 GAS.12c y 12d (ADR 187 D3 y D4): "Ya lo había pagado" sin mover dinero y la fecha del primer pago. Cierra GAS.12.
 - 2026-11-20 GAS.12b (ADR 187 D2): cada pago de un fijo salda el vencimiento más antiguo; lo vencido dice cuántos pagos y su suma en Fijos, la hoja, el lote, el Calendario e Inicio; el lote los paga todos.
 - 2026-11-20 GAS.12a (ADR 187 D1): la hoja de meses de cada pestaña, Fijos en un mes con solo sus vencimientos, "Pagaste" con todos los pagos de fijos y Límites con lo de Día a día.
