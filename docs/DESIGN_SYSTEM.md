@@ -1,10 +1,30 @@
-# Design System - Finko Claude
+# Sistema de diseño
 
-> Revisado: 2026-11-26.
+> Revisado: 2026-12-16.
 
-> Documento vivo. Se actualiza al agregar nuevos tokens o componentes.
-> Última revisión: 2026-11-05, identidad v3 "Bosque y sol" ([ADR 127](DECISIONS/127-identidad-bosque-y-sol.md)): paleta del isotipo, Plus Jakarta Sans en títulos y cifras, radios un paso más redondos, tarjetas de identidad por sección, banda de marca en Inicio y Tino en el adulto. La capa `styles/identidad.css` es dueña del lenguaje visual; esta guía, de las reglas. La historia de cada regla R está en su "Origen" y en el CHANGELOG.
-> Fuente de verdad: los archivos CSS. Si este doc y `tokens.css` difieren, manda `tokens.css` (y hay que actualizar este doc).
+**Para qué sirve este archivo**
+
+- Reúne las reglas visuales de Finko: colores, letras, espacios, componentes y movimiento.
+- Los valores exactos mandan en `styles/tokens.css`. Si este documento y ese archivo no coinciden, gana `tokens.css` (y hay que corregir este documento).
+- El lenguaje visual lo pinta `styles/identidad.css`; aquí están las reglas.
+- Identidad vigente: v3 "Bosque y sol" ([ADR 127](DECISIONS/127-identidad-bosque-y-sol.md)), desde el 2026-11-05.
+
+**Contenido**
+
+1. [Principios de diseño](#principios-de-diseño)
+2. [Fuentes](#fuentes)
+3. [Paleta de colores](#paleta-de-colores)
+4. [Escala de espaciado (base 4px)](#escala-de-espaciado-base-4px)
+5. [Escala tipográfica](#escala-tipográfica)
+6. [Border radius](#border-radius)
+7. [Sombras y elevación](#sombras-y-elevación)
+8. [Riqueza visual: decoración y patrón (DV.2b, ADR 033 D3)](#riqueza-visual-decoración-y-patrón-dv2b-adr-033-d3)
+9. [Transiciones y movimiento](#transiciones-y-movimiento)
+10. [Iconografía](#iconografía)
+11. [Componentes](#componentes)
+12. [Bento Grid](#bento-grid)
+13. [Capas CSS (`@layer`)](#capas-css-layer)
+14. [Modo claro / oscuro](#modo-claro--oscuro)
 
 ---
 
