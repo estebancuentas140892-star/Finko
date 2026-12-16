@@ -1421,6 +1421,17 @@ export function montarPreguntas(form, overlay, { reabierta }) {
 const _controles = new WeakMap();
 
 /**
+ * USD.1: lleva un formulario de preguntas ya montado a otra pregunta, como
+ * el camino normal (no vuelve al resumen al seguir). Sin preguntas montadas
+ * (escritorio), no hace nada.
+ * @param {HTMLFormElement} form
+ * @param {string} id `data-pregunta-id`.
+ */
+export function irAPregunta(form, id) {
+  _controles.get(form)?.ir(id);
+}
+
+/**
  * GAS.20g (ADR 209 D13): lleva un formulario de preguntas ya montado a una
  * pregunta, como si se hubiera tocado su renglón en el resumen: al seguir,
  * vuelve al resumen. Para el dato que no tiene renglón propio en el papel

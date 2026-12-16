@@ -14,7 +14,8 @@
 import { S } from '../core/state.js';
 import { costoGMF, retirosGMFDelMes } from './gmf.js';
 import { guardar, editar, genId } from './crud.js';
-import { ocurrenciasEnMes, NOTA_PAGO_REPARTIDO } from './vencimientos.js';
+import { ocurrenciasEnMes, situacionDelFijo, NOTA_PAGO_REPARTIDO } from './vencimientos.js';
+import { esFijoEnDolares, pesosDeDolares } from './dolares.js';
 import { hoy } from './utils.js';
 
 /** true si el compromiso es una deuda (cualquiera de sus dos tipos). */
@@ -37,7 +38,7 @@ export function esCompromisoDeuda(compromiso) {
  * @param {import('../core/state.js').Compromiso} compromiso
  * @param {{monto:number, fecha:string, cuentaId:string|null, nota?:string, operacionId?:string|null, periodos?:number}} datos
  */
-export function gastoDePagoCompromiso(compromiso, { monto, fecha, cuentaId, nota = '', operacionId = null, costoGMF: gmf = 0, periodos = 1 }) {
+export function gastoDePagoCompromiso(compromiso, { monto, fecha, cuentaId, nota = '', operacionId = null, costoGMF: gmf = 0, periodos = 1, dolares = null }) {
   const deuda = esCompromisoDeuda(compromiso);
   guardar('gastos', {
     descripcion:  `${deuda ? 'Abono' : 'Pago'}: ${compromiso.descripcion}`,
@@ -51,6 +52,9 @@ export function gastoDePagoCompromiso(compromiso, { monto, fecha, cuentaId, nota
     ...(!deuda && Number.isInteger(periodos) && periodos > 1 ? { periodos } : {}),
     // GMF.1b (ADR 165 D4): el 4x1000 que el pago le costó a la cuenta.
     ...(gmf > 0 ? { costoGMF: gmf } : {}),
+    // USD.1: el cobro en dólares de ese período, con su tasa: nunca se
+    // recalcula aunque la tasa del fijo cambie después.
+    ...(dolares ? { montoUSD: dolares.montoUSD, tasaUSD: dolares.tasaUSD, periodo: dolares.periodo } : {}),
   });
 }
 
@@ -69,6 +73,8 @@ export const NOTA_PAGADO_POR_FUERA = 'Pagado por fuera de Finko';
  * @returns {string} El id del gasto, para deshacerlo.
  */
 export function anotarPagadoPorFuera(compromiso, fechaISO) {
+  // USD.1: en dólares, con la última tasa del fijo (no se preguntó otra).
+  const dolares = dolaresDelPago(compromiso, Number(compromiso.monto) || 0, Number(compromiso.tasaUSD) || 0, fechaISO);
   return guardar('gastos', {
     descripcion:    `Pago: ${compromiso.descripcion}`,
     monto:          Number(compromiso.monto) || 0,
@@ -78,6 +84,7 @@ export function anotarPagadoPorFuera(compromiso, fechaISO) {
     nota:           NOTA_PAGADO_POR_FUERA,
     compromisoId:   compromiso.id,
     sinEfectoSaldo: true,
+    ...(dolares ? { montoUSD: dolares.montoUSD, tasaUSD: dolares.tasaUSD, periodo: dolares.periodo } : {}),
   }).id;
 }
 
@@ -156,20 +163,19 @@ export function fechaPagoDelMes(comp, prefijoMes) {
 }
 
 /**
- * USD.1: la tasa (pesos por dólar) que deja el pago de un fijo en dólares:
- * lo pagado entre su valor en dólares. Solo con un período pagado de una
- * vez; `null` si no es un fijo en dólares o la tasa no cambia.
+ * USD.1: lo que guarda cada parte del pago de un fijo en dólares: su valor
+ * en dólares (la parte de los pesos a la tasa), la tasa y el período (el
+ * vencimiento que salda). `null` si el fijo no es en dólares.
  *
- * @param {{ tipo?: string, montoUSD?: number|null, tasaUSD?: number|null }} comp
- * @param {number} pagado pesos.
- * @param {number} [periodos]
- * @returns {number|null}
+ * @param {import('../core/state.js').Compromiso} comp
+ * @param {number} pesos los de esta parte.
+ * @param {number} tasa pesos por dólar.
+ * @param {string|null} periodo 'YYYY-MM-DD'.
+ * @returns {{ montoUSD: number, tasaUSD: number, periodo: string|null }|null}
  */
-export function tasaDeCobroEnDolares(comp, pagado, periodos = 1) {
-  const usd = Number(comp?.montoUSD) || 0;
-  if (comp?.tipo !== 'fijo' || usd <= 0 || periodos !== 1 || !(pagado > 0)) return null;
-  const tasa = Math.round(pagado / usd);
-  return tasa > 0 && tasa !== Number(comp.tasaUSD) ? tasa : null;
+export function dolaresDelPago(comp, pesos, tasa, periodo) {
+  if (!esFijoEnDolares(comp) || !(tasa > 0)) return null;
+  return { montoUSD: Math.round((Number(pesos) / tasa) * 100) / 100, tasaUSD: tasa, periodo: periodo ?? null };
 }
 
 /**
@@ -198,10 +204,15 @@ export function aplicarPagosCompromisos(pagos) {
   /** @type {Map<string, number>} Total a descontar por cuenta. */
   const porCuenta = new Map();
 
-  for (const { comp, fecha, partes, periodos = 1 } of pagos) {
+  for (const { comp, fecha, partes, periodos = 1, tasaUSD = null } of pagos) {
     const repartido = partes.length > 1;
     const operacionId = repartido ? genId() : null;
     let totalCompromiso = 0;
+    // USD.1: la tasa de este cobro (la que se escribió o, si no se preguntó,
+    // la última del fijo) y el vencimiento que salda, antes de guardarlo.
+    const enDolares = esFijoEnDolares(comp);
+    const tasa = enDolares ? (Number(tasaUSD) || Number(comp.tasaUSD) || 0) : 0;
+    const periodo = enDolares ? situacionDelFijo(comp, S.gastos ?? [], fecha).fecha : null;
 
     for (const p of partes) {
       // GMF.1b: el 4x1000 de cada parte, con lo que ya salió de esa cuenta en
@@ -217,6 +228,7 @@ export function aplicarPagosCompromisos(pagos) {
         operacionId,
         costoGMF: gmf,
         periodos,
+        dolares: dolaresDelPago(comp, p.monto, tasa, periodo),
       });
       totalCompromiso += p.monto;
       if (p.cuentaId) {
@@ -227,10 +239,11 @@ export function aplicarPagosCompromisos(pagos) {
     if (totalCompromiso > 0 && esCompromisoDeuda(comp)) {
       bajarSaldoDeuda(comp, totalCompromiso);
     }
-    // USD.1: un fijo que se cobra en dólares aprende la tasa de lo que de
-    // verdad te cobraron; el próximo pago ya trae esos pesos.
-    const tasaNueva = tasaDeCobroEnDolares(comp, totalCompromiso, periodos);
-    if (tasaNueva) editar('compromisos', comp.id, { tasaUSD: tasaNueva, monto: totalCompromiso });
+    // USD.1: la tasa de este cobro queda como la que se propone la próxima
+    // vez, y los pesos del fijo, con ella. Los pagos de antes no cambian.
+    if (enDolares && tasa > 0 && tasa !== Number(comp.tasaUSD)) {
+      editar('compromisos', comp.id, { tasaUSD: tasa, monto: pesosDeDolares(comp.montoUSD, tasa) });
+    }
   }
 
   for (const [cuentaId, total] of porCuenta) {

@@ -22,6 +22,8 @@
  *   aparezca automáticamente en el calendario.
  */
 
+import { esFijoEnDolares, pesosDeDolares } from '../../infra/dolares.js';
+import { pedirTasaDolar } from '../../ui/tasa-dolar.js';
 import { S, EventBus } from '../../core/state.js';
 import { save } from '../../core/storage.js';
 import { editar } from '../../infra/crud.js';
@@ -187,7 +189,14 @@ async function _marcarPagadoGastoFijo(el) {
     return;
   }
 
-  const monto = Number(comp.monto) || 0;
+  // USD.1: un fijo en dólares pregunta "¿A cómo está el dólar hoy?" antes de
+  // elegir la cuenta, con la última tasa puesta; los pesos salen de ahí.
+  let tasaUSD = null;
+  if (esFijoEnDolares(comp)) {
+    tasaUSD = await pedirTasaDolar({ fijos: [comp], tasa: comp.tasaUSD });
+    if (!tasaUSD) return;
+  }
+  const monto = tasaUSD ? pesosDeDolares(comp.montoUSD, tasaUSD) : (Number(comp.monto) || 0);
 
   // Elegir la cuenta preferida (si hay varias) y resolver el reparto-fallback.
   // HF.2a: el selector abre en la cuenta del último pago de este compromiso.
@@ -230,7 +239,7 @@ async function _marcarPagadoGastoFijo(el) {
     }
   }
 
-  aplicarPagosCompromisos([{ comp, fecha: fechaPago, partes: splits }]);
+  aplicarPagosCompromisos([{ comp, fecha: fechaPago, partes: splits, tasaUSD }]);
 
   renderAgenda();
   updSaldo();

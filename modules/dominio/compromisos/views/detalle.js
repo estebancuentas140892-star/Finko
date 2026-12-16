@@ -21,6 +21,7 @@ import { situacionDelFijo } from '../../../infra/vencimientos.js';
 import { tejaCompromiso } from './lista.js';
 import { montosOcultos } from '../../../infra/privacidad.js';
 import { datosDePago, nombreDatoPago, textoLlave } from '../../../infra/llaves.js';
+import { textoTasaDolar } from '../../../infra/dolares.js';
 import { datoPagoDeFijo, DATO_PAGO_FIJO_OTROS } from '../../../core/constants.js';
 import { htmlFacturaSello, htmlFacturaBarras } from '../../../ui/factura.js';
 import { bancoAvatar } from '../../../infra/bancos.js';
@@ -463,8 +464,8 @@ export function htmlDetalleFijo(c, { prefijoMes }) {
                 aria-label="Copiar ${_esc(nombreDatoPago(dato.dato, quien))}">Copiar</button>`).join('');
   // USD.1: un cobro en dólares dice su valor y la tasa con que Finko lo pasa a pesos.
   const enDolares = Number(c.montoUSD) > 0
-    ? _filaFijo({ id, paso: 'En dólares', icono: ico('i-saldo'), k: 'En dólares',
-      v: _esc(`${textoDolares(c.montoUSD)} a ${oculto ? SALDO_MASCARA_CUENTA : f(Number(c.tasaUSD) || 0)} el dólar`) })
+    ? _filaFijo({ id, paso: 'usd', icono: ico('i-saldo'), k: 'En dólares',
+      v: _esc(`${textoDolares(c.montoUSD)} a ${oculto ? SALDO_MASCARA_CUENTA : textoTasaDolar(c.tasaUSD)} el dólar`) })
     : '';
   const nota = String(c.nota ?? '').trim();
   const filaNota = _filaFijo({

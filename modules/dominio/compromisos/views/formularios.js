@@ -274,26 +274,30 @@ function _gruposPlataforma() {
 }
 
 /**
- * USD.1: "En dólares" del gasto fijo, en "Más opciones" (en el teléfono,
- * "Agrega si quieres"): el valor en dólares y a cuánto está el dólar. Con
- * los dos, el dominio pone los pesos en "¿Cuánto pagas?"
- * (`_syncDolaresGastoFijo`); al pagar, lo que te cobraron ajusta la tasa.
+ * USD.1: el gasto fijo que se cobra en dólares. "¿Te lo cobran en dólares?"
+ * bajo "¿Cuánto pagas?" cambia esa pregunta por esta (el campo oculto
+ * `moneda` dice cuál vale); "Es en pesos" vuelve. Pide el valor en dólares
+ * (con centavos) y "¿A cómo está el dólar hoy?", y dice los pesos
+ * (`_syncDolaresGastoFijo`). En pesos, el formulario es el de siempre.
  *
  * @returns {string}
  */
 export function htmlCamposDolares() {
   return `
-      <div class="form-group gfijo-usd" id="gfijo-usd" data-opcional="En dólares" data-titulo-opcional="¿Te lo cobran en dólares?" data-no-avanza>
+      <div class="form-group gfijo-usd" id="gfijo-usd" data-pregunta="¿Cuánto te cobran en dólares?" data-pregunta-id="usd" data-paso="Monto"
+           data-resumen="En dólares" data-resumen-orden="2" data-no-avanza
+           data-falta="Escribe el valor en dólares y a cuánto está el dólar hoy." hidden>
         <span hidden data-resumen-valor id="gfijo-usd-resumen"></span>
-        <p class="form-hint">Como una suscripción de USD 15. Finko lo pasa a pesos con la tasa que le digas; cuando lo pagues, lo que te cobraron ajusta la tasa del mes siguiente.</p>
         <div class="form-group">
           <label for="gfijo-usd-valor" class="label">Valor en dólares</label>
-          <input id="gfijo-usd-valor" name="montoUSD" class="input" type="text" inputmode="decimal" autocomplete="off" placeholder="Ej. 15,99" />
+          <input id="gfijo-usd-valor" name="montoUSD" class="input" type="text" inputmode="decimal" autocomplete="off" placeholder="Ej. 15,99" required />
         </div>
         <div class="form-group">
-          <label for="gfijo-usd-tasa" class="label">¿A cuánto está el dólar?</label>
-          <input id="gfijo-usd-tasa" name="tasaUSD" class="input" type="text" inputmode="numeric" autocomplete="off" placeholder="Ej. 4.000" data-miles />
+          <label for="gfijo-usd-tasa" class="label">¿A cómo está el dólar hoy?</label>
+          <input id="gfijo-usd-tasa" name="tasaUSD" class="input" type="text" inputmode="decimal" autocomplete="off" placeholder="Ej. 4.000" required />
         </div>
+        <p class="form-hint gfijo-usd__cuenta" id="gfijo-usd-cuenta" aria-live="polite">Cuando lo pagues, Finko te pregunta la tasa de ese día.</p>
+        <button type="button" class="gfijo-moneda" data-moneda="COP">Es en pesos</button>
       </div>`;
 }
 
@@ -552,6 +556,7 @@ export function renderFormGastoFijo({ categoriaActual = '' } = {}) {
           data-resumen-titulo="Así queda tu gasto fijo" data-resumen-agregar="También puedes hacerlo después."
           data-factura-titulo="Nuevo gasto fijo" data-resumen-opcionales="Débito automático|Para pagar|Nota|Primer pago" data-resumen-opcionales-dos>
       <input type="hidden" name="tipo" value="fijo" />
+      <input type="hidden" name="moneda" value="COP" />
       <div hidden data-factura-quien id="gfijo-factura-quien"></div>
       ${_htmlPapelFijo()}
 
@@ -566,7 +571,9 @@ export function renderFormGastoFijo({ categoriaActual = '' } = {}) {
           <input id="gfijo-monto" name="monto" class="input input--big-amount" type="text" placeholder="0" required aria-required="true"
                  autocomplete="off" inputmode="numeric" data-miles />
         </div>
+        <button type="button" class="gfijo-moneda" data-moneda="USD">¿Te lo cobran en dólares?</button>
       </div>
+      ${htmlCamposDolares()}
 
       <div data-pregunta="¿Qué pagas?" data-pregunta-id="que" data-paso="Qué es" data-resumen="" data-resumen-orden="1"
            data-falta="Elige qué es: toca una de las categorías.">
@@ -686,7 +693,6 @@ export function renderFormGastoFijo({ categoriaActual = '' } = {}) {
           <div id="gfijo-ranura-nota" data-opcional="Nota" hidden></div>
           <div id="gfijo-ranura-inicio" data-opcional="Primer pago" data-titulo-opcional="¿Desde cuándo lo pagas?" hidden></div>
           ${htmlCamposPago('gfijo')}
-          ${htmlCamposDolares()}
           ${debito ? `<div id="gfijo-ranura-debito" data-opcional="Débito automático">${debito}</div>` : ''}
         </div>
       </div>

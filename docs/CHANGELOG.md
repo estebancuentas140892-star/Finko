@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(fijos): USD.2, la tasa del día en cada cobro en dólares · 2026-12-16
+
+- Crear: "¿Cuánto pagas?" trae "¿Te lo cobran en dólares?"; la pregunta "¿Cuánto te cobran en dólares?" pide el valor y "¿A cómo está el dólar hoy?" (los dos con decimales) y dice la cuenta: "USD 50 × $4.000 = $200.000". "Es en pesos" vuelve. El campo oculto `moneda` (COP o USD) decide qué se valida; en pesos todo sigue igual. Sale de "Más opciones".
+- Pagar un fijo en dólares abre "¿A cómo está el dólar hoy?" (`ui/tasa-dolar.js`) antes de la cuenta, con la última tasa puesta y los pesos a la vista. Pagar varios (el lote) pide una sola tasa para todos los fijos en dólares, que se puede cambiar. La tasa se pide solo al registrar un cobro, nunca al abrir la app, y sin internet.
+- Cada pago guarda su `montoUSD`, `tasaUSD`, los pesos (`monto`) y el `periodo` que salda (`dolaresDelPago`, `infra/pago-compromiso.js`): un cobro nuevo con otra tasa no recalcula los de antes. La tasa del cobro queda como la que se propone la próxima vez. Reemplaza el ajuste de USD.1 (lo pagado entre el valor en dólares).
+- `infra/dolares.js` reúne leer, convertir y escribir dólares y tasas. Sin migración: los fijos en pesos y los pagos de antes no cambian. SW v939.
+
 ### feat(fijos): USD.1, gastos fijos que se cobran en dólares · 2026-12-16
 
 - "En dólares" en "Más opciones" del gasto fijo (en el teléfono, "Agrega si quieres", "¿Te lo cobran en dólares?"): el valor en dólares ("15,99") y a cuánto está el dólar. Con los dos, "¿Cuánto pagas?" dice los pesos.

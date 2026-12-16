@@ -6,6 +6,7 @@
  * - Sin DOM. Sin S directo. Testeable en Node/Vitest sin mocks de navegador.
  */
 
+import { leerDecimal as leerDolares, pesosDeDolares } from '../../../infra/dolares.js';
 import { FRECUENCIAS, CATEGORIAS_AGENDA_NO_ESENCIALES, CATEGORIAS_DEUDA, CATEGORIAS_DEUDA_PERSONAL, ICONOS_CATEGORIA_PERSONALIZADA, esCategoriaAgenda } from '../../../core/constants.js';
 import { ocurrenciasEnRango } from '../../../infra/vencimientos.js';
 import { marcaEnCategoriaAgenda, marcaPorId } from '../../../infra/marcas.js';
@@ -517,7 +518,9 @@ export function validarCompromiso(datos, personalizadasFijo = []) {
 
   if (datos.tipo === 'fijo') {
     const monto = Number(datos.monto);
-    if (isNaN(monto) || monto <= 0) {
+    // USD.1: en dólares, los pesos salen del valor y la tasa (sus errores, abajo).
+    const enDolares = datos.moneda === 'USD';
+    if (!enDolares && (isNaN(monto) || monto <= 0)) {
       errores.push('Escribe cuánto pagas. Por ejemplo: 85.000');
     }
     // GAS.12d (ADR 187 D4): la fecha del primer pago es opcional.
@@ -529,10 +532,10 @@ export function validarCompromiso(datos, personalizadasFijo = []) {
       errores.push('Elige una categoría de la lista.');
     }
     // USD.1: en dólares hacen falta el valor y a cuánto está el dólar.
-    const usd = String(datos.montoUSD ?? '').trim();
-    const tasaUSD = Number(datos.tasaUSD);
-    if (usd && leerDolares(usd) === null) errores.push('Escribe el valor en dólares. Por ejemplo: 15,99');
-    if (usd && !(tasaUSD > 0)) errores.push('Escribe a cuánto está el dólar. Por ejemplo: 4.000');
+    const usd = datos.moneda === 'COP' ? '' : String(datos.montoUSD ?? '').trim();
+    const tasaUSD = leerDolares(datos.tasaUSD) ?? 0;
+    if ((usd || enDolares) && leerDolares(usd) === null) errores.push('Escribe el valor en dólares. Por ejemplo: 15,99');
+    if ((usd || enDolares) && !(tasaUSD > 0)) errores.push('Escribe a cuánto está el dólar hoy. Por ejemplo: 4.000');
   } else if (esDeuda(datos.tipo)) {
     const saldo = Number(datos.saldoTotal);
     if (isNaN(saldo) || saldo <= 0) {
@@ -647,48 +650,9 @@ export function detectarDeudaCreciente(datos) {
 
 // ── TRANSFORMACIÓN ───────────────────────────────────────────────
 
-/**
- * USD.1: lee un valor en dólares como lo escribe una persona: "15,99",
- * "15.99" o "1.234,50". Con coma, la coma es el decimal y los puntos son
- * miles; sin coma, un solo punto con uno o dos dígitos detrás es decimal.
- * `null` si no hay un número positivo.
- *
- * @param {string|number|null|undefined} texto
- * @returns {number|null} redondeado a centavos.
- */
-export function leerDolares(texto) {
-  let t = String(texto ?? '').trim().replace(/[^\d.,]/g, '');
-  if (!t) return null;
-  if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
-  else if (!/^\d+\.\d{1,2}$/.test(t)) t = t.replace(/\./g, '');
-  const n = Number(t);
-  return Number.isFinite(n) && n > 0 ? Math.round(n * 100) / 100 : null;
-}
+// USD.1: los dólares viven en infra (los leen agenda y el registro del pago).
+export { leerDecimal as leerDolares, pesosDeDolares, textoDolares } from '../../../infra/dolares.js';
 
-/**
- * USD.1: los pesos de un cobro en dólares con la tasa que dio el usuario.
- *
- * @param {number} montoUSD
- * @param {number} tasaUSD pesos por dólar.
- * @returns {number} pesos redondeados; 0 si falta un dato.
- */
-export function pesosDeDolares(montoUSD, tasaUSD) {
-  const usd = Number(montoUSD);
-  const tasa = Number(tasaUSD);
-  return usd > 0 && tasa > 0 ? Math.round(usd * tasa) : 0;
-}
-
-/**
- * USD.1: "USD 15,99" con la coma decimal de Colombia (sin centavos si son
- * cero: "USD 50").
- *
- * @param {number} montoUSD
- * @returns {string}
- */
-export function textoDolares(montoUSD) {
-  const n = Number(montoUSD) || 0;
-  return `USD ${n.toLocaleString('es-CO', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}`;
-}
 
 /**
  * Convierte datos crudos del formulario al shape de S.compromisos.
@@ -758,8 +722,8 @@ export function normalizarCompromiso(datos, personalizadasFijo = []) {
     // USD.1: un cobro en dólares guarda el valor y la tasa; `monto` sigue
     // siendo los pesos (todo lo demás lo lee). Siempre explícitos: editar()
     // mezcla shallow y quitarlo debe escribir el null.
-    const montoUSD = leerDolares(datos.montoUSD);
-    const tasaUSD = Number(datos.tasaUSD);
+    const montoUSD = datos.moneda === 'COP' ? null : leerDolares(datos.montoUSD);
+    const tasaUSD = leerDolares(datos.tasaUSD) ?? 0;
     base.montoUSD = montoUSD && tasaUSD > 0 ? montoUSD : null;
     base.tasaUSD = base.montoUSD ? tasaUSD : null;
     if (base.montoUSD) base.monto = pesosDeDolares(base.montoUSD, base.tasaUSD);

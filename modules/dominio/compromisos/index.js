@@ -8,6 +8,8 @@
  * - Coordinar logic.js + view.js sin hacer cálculos ni generar HTML aquí.
  */
 
+import { esFijoEnDolares, decimalCO, textoTasaDolar } from '../../infra/dolares.js';
+import { pedirTasaDolar } from '../../ui/tasa-dolar.js';
 import { miles, desdeMiles } from '../../infra/miles.js';
 import { S, EventBus } from '../../core/state.js';
 import { save } from '../../core/storage.js';
@@ -34,7 +36,7 @@ import { wireIconoPicker } from '../../infra/icon-picker.js';
 import { resolverMarca, marcaEnCategoriaAgenda, marcaPorId, tejaMarca } from '../../infra/marcas.js';
 import { htmlFilaPapel, fechaPapel, saleDePapel, apilarParPapel, htmlTarjetaPapel, htmlMedidorPapel } from '../../ui/papel.js';
 import { renderBannerProposito } from '../../ui/proposito.js';
-import { abrirEnPaso } from '../../ui/preguntas.js';
+import { abrirEnPaso, irAPregunta } from '../../ui/preguntas.js';
 import { marcarCambios } from '../../ui/hojas.js';
 import { prefijoMesBloque } from '../../infra/mes-bloque.js';
 import { esCategoriaAgenda, datoPagoDeFijo, DATO_PAGO_FIJO_OTROS } from '../../core/constants.js';
@@ -1067,8 +1069,9 @@ function _inyectarFormGastoFijo(compromiso = null) {
     if (Number(compromiso.montoUSD) > 0) {
       const f_usd = form.querySelector('[name="montoUSD"]');
       const f_tasa = form.querySelector('[name="tasaUSD"]');
-      if (f_usd) f_usd.value = textoDolares(compromiso.montoUSD).replace('USD ', '');
-      if (f_tasa) f_tasa.value = miles(compromiso.tasaUSD);
+      if (f_usd) f_usd.value = decimalCO(compromiso.montoUSD);
+      if (f_tasa) f_tasa.value = decimalCO(compromiso.tasaUSD);
+      _ponerMonedaGastoFijo(form, 'USD', { ir: false });
     }
 
     // PA.1a: el débito automático y su cuenta, si el compromiso ya los tenía.
@@ -1100,7 +1103,7 @@ function _inyectarFormGastoFijo(compromiso = null) {
   // Al editar, "Más opciones" se abre si guarda algo: una nota escrita, el
   // débito automático o a dónde se paga. Lo que se guardó no se esconde.
   if (compromiso && (form.querySelector('#gfijo-ranura-nota [name="descripcion"]')?.value
-      || compromiso.debitoAutomatico === true || compromiso.datosPago || Number(compromiso.montoUSD) > 0)) {
+      || compromiso.debitoAutomatico === true || compromiso.datosPago)) {
     _abrirMasOpcionesGastoFijo(form, true);
   }
   _syncDolaresGastoFijo(form);
@@ -1181,6 +1184,11 @@ function _inyectarFormGastoFijo(compromiso = null) {
     onSeleccionar: () => { _rotularQueEsGastoFijo(form); _pintarContextoGastoFijo(form); _pintarPapelFijo(form); },
   });
   form.addEventListener('preguntas:ir', () => _pintarPapelFijo(form));
+  // USD.1: "¿Te lo cobran en dólares?" y "Es en pesos".
+  form.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-moneda]');
+    if (b) _ponerMonedaGastoFijo(form, b.dataset.moneda === 'USD' ? 'USD' : 'COP');
+  });
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -1189,16 +1197,44 @@ function _inyectarFormGastoFijo(compromiso = null) {
 }
 
 /**
+ * USD.1: pesos o dólares. Cambia el campo oculto `moneda`, muestra la
+ * pregunta que va ("¿Cuánto pagas?" o "¿Cuánto te cobran en dólares?") y,
+ * en el teléfono, lleva a ella.
+ * @param {HTMLFormElement} form
+ * @param {'COP'|'USD'} moneda
+ * @param {{ ir?: boolean }} [opciones]
+ */
+function _ponerMonedaGastoFijo(form, moneda, { ir = true } = {}) {
+  const campo = form.querySelector('[name="moneda"]');
+  if (campo) campo.value = moneda;
+  const usd = moneda === 'USD';
+  const bloqueMonto = form.querySelector('[data-pregunta-id="monto"]');
+  const bloqueUsd = form.querySelector('#gfijo-usd');
+  if (bloqueMonto) bloqueMonto.hidden = usd;
+  if (bloqueUsd) bloqueUsd.hidden = !usd;
+  _syncDolaresGastoFijo(form);
+  _pintarPapelFijo(form);
+  if (ir) irAPregunta(form, usd ? 'usd' : 'monto');
+}
+
+/**
  * USD.1: con el valor en dólares y la tasa, "¿Cuánto pagas?" dice los pesos
  * y el resumen, "USD 15,99 a $4.000". Sin los dos, no toca el monto.
  * @param {HTMLFormElement} form
  */
 function _syncDolaresGastoFijo(form) {
+  const enDolares = form.querySelector('[name="moneda"]')?.value === 'USD';
   const usd = leerDolares(form.querySelector('[name="montoUSD"]')?.value);
-  const tasa = desdeMiles(form.querySelector('[name="tasaUSD"]')?.value ?? '') ?? 0;
+  const tasa = leerDolares(form.querySelector('[name="tasaUSD"]')?.value) ?? 0;
+  const pesos = enDolares ? pesosDeDolares(usd, tasa) : 0;
   const resumen = form.querySelector('#gfijo-usd-resumen');
-  if (resumen) resumen.textContent = usd && tasa > 0 ? `${textoDolares(usd)} a ${f(tasa)}` : '';
-  const pesos = pesosDeDolares(usd, tasa);
+  if (resumen) resumen.textContent = pesos > 0 ? `${textoDolares(usd)} a ${textoTasaDolar(tasa)}` : '';
+  const cuenta = form.querySelector('#gfijo-usd-cuenta');
+  if (cuenta) {
+    cuenta.textContent = pesos > 0
+      ? `${textoDolares(usd)} × ${textoTasaDolar(tasa)} = ${f(pesos)}. Cuando lo pagues, Finko te pregunta la tasa de ese día.`
+      : 'Cuando lo pagues, Finko te pregunta la tasa de ese día.';
+  }
   const campo = form.querySelector('[name="monto"]');
   if (!campo || pesos <= 0) return;
   const valor = miles(pesos);
@@ -1355,7 +1391,11 @@ function _pintarPapelFijo(form) {
   const dia = Number(form.querySelector('[name="diaPago"]')?.value) || 0;
   const actual = form.dataset.preguntaActual ?? '';
   const sufijo = dia > 0 || actual === 'cuando' || actual === 'resumen' ? textoFrecuenciaGastoFijo(frec).toLowerCase() : '';
-  renglon('#gfijo-papel-monto', htmlCifraPapel('Pagas', monto, { caret: 'monto', sufijo }), dicho('Pagas', monto > 0 ? `${f(monto)} ${sufijo}`.trim() : ''));
+  // USD.1: en dólares, la cifra es la de "¿Cuánto te cobran en dólares?".
+  const deMonto = form.querySelector('[name="moneda"]')?.value === 'USD' ? 'usd' : 'monto';
+  const lineaMonto = form.querySelector('#gfijo-papel-monto');
+  if (lineaMonto) { lineaMonto.dataset.papelDe = deMonto; lineaMonto.dataset.preguntasIr = deMonto; }
+  renglon('#gfijo-papel-monto', htmlCifraPapel('Pagas', monto, { caret: deMonto, sufijo }), dicho('Pagas', monto > 0 ? `${f(monto)} ${sufijo}`.trim() : ''));
   const elegida = _categoriaElegidaGastoFijo(form);
   const conEmpresa = form.querySelector('#gfijo-empresa')?.hidden === false;
   const servicio = form.querySelector('#gfijo-sin-empresa:not([hidden]) [name="nombreServicio"]')?.value.trim() ?? '';
@@ -2742,6 +2782,22 @@ async function _confirmarLote(_el, { elegir = false } = {}) {
     return;
   }
 
+  // USD.1: los fijos en dólares del lote piden una sola tasa ("¿A cómo está
+  // el dólar hoy?"), con la más reciente de ellos puesta y que se puede
+  // cambiar; sus pesos salen de ella. `montoAntes` es lo que dijo el conjunto,
+  // para la defensa de INI.3 de abajo.
+  const montoAntes = new Map(pendientes.map(p => [p.id, p.monto]));
+  const enDolares = pendientes
+    .map(p => ({ p, comp: (S.compromisos ?? []).find(c => c.id === p.id) }))
+    .filter(x => esFijoEnDolares(x.comp));
+  let tasaUSD = null;
+  if (enDolares.length > 0) {
+    const ultima = enDolares.map(x => Number(x.comp.tasaUSD) || 0).find(t => t > 0) ?? null;
+    tasaUSD = await pedirTasaDolar({ fijos: enDolares.map(x => x.comp), tasa: ultima });
+    if (!tasaUSD) return;
+    for (const { p, comp } of enDolares) p.monto = pesosDeDolares(comp.montoUSD, tasaUSD) * (Number(p.periodos) || 1);
+  }
+
   const total = pendientes.reduce((acc, p) => acc + p.monto, 0);
   // HF.2a: si todos los del lote salen de la misma cuenta habitual, el
   // selector abre en ella; si no coinciden, no hay una que proponer.
@@ -2790,7 +2846,7 @@ async function _confirmarLote(_el, { elegir = false } = {}) {
   // vuelve a mirar S: si algún pago ya no está pendiente o cambió su monto,
   // no se registra nada y la lista se repinta. Así nada se paga dos veces.
   const vigentes = new Map(_pendientesDelMes(prefijo).map(p => [p.id, p.monto]));
-  if (pendientes.some(p => vigentes.get(p.id) !== p.monto)) {
+  if (pendientes.some(p => vigentes.get(p.id) !== montoAntes.get(p.id))) {
     announce('Algunos de estos pagos cambiaron mientras elegías la cuenta. Revisa la lista y vuelve a intentarlo.');
     _renderTodo();
     _renderDashboardPanels();
@@ -2807,7 +2863,7 @@ async function _confirmarLote(_el, { elegir = false } = {}) {
     // GAS.12b (ADR 187 D2): un fijo con varios vencimientos pendientes los
     // paga todos; el gasto dice cuántos cubre.
     const periodos = pendientes.find(p => p.id === asignado.id)?.periodos ?? 1;
-    pagos.push({ comp, fecha, partes: asignado.partes, periodos });
+    pagos.push({ comp, fecha, partes: asignado.partes, periodos, ...(esFijoEnDolares(comp) ? { tasaUSD } : {}) });
   }
   if (pagos.length === 0) return;
 
