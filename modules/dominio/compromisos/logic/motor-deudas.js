@@ -47,8 +47,8 @@ export function mesMas(hoyISO, meses) {
 }
 
 /**
- * Cuánto se lleva pagado de una deuda y cuántas cuotas le faltan (pedido de
- * Esteban, 2026-12-16): la deuda guarda lo que falta (`saldoTotal`) y la
+ * Cuánto se lleva pagado de una deuda y cuántas cuotas le faltan (DEU.1,
+ * 2026-12-16): la deuda guarda lo que falta (`saldoTotal`) y la
  * cuota; los pagos son los abonos (`Gasto` con `compromisoId`, ADR 002), sin
  * las compras con la tarjeta (`consumoTC`). El total de la deuda es lo que
  * falta más lo pagado, o lo acreditado al crearla si es mayor.

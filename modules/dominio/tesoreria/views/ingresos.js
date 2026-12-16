@@ -246,7 +246,7 @@ function _renderToggleCreditoAutomatico(ingreso) {
 }
 
 /**
- * El salario mínimo con o sin auxilio de transporte (pedido de Esteban,
+ * El salario mínimo con o sin auxilio de transporte (ING.1,
  * 2026-12-16): una pregunta propia, no una casilla al margen, para que Finko
  * sepa cuánto te llega en total. En el teléfono es una pregunta más del
  * formulario guiado; solo aparece con "Salario mínimo". Al editar, se marca

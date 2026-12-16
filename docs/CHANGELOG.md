@@ -12,19 +12,25 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(identidad): TIN.1, Tino sin fondo en toda la app · 2026-12-16
+
+- Tino deja su sol crema en todas las secciones y va como en el primer día de Gastos: el dibujo a lo ancho de su caja, más grande con el mismo tamaño pedido. `.tino-sol--libre` deja de existir como variante y se va el encaje a lo ancho (`encajeTinoSol`).
+- Límites y Fijos pierden su caja de alto fijo; en Movimientos y Análisis a 320 px con la letra al 130 %, Tino baja a 44 px de ancho para que el botón siga sobre la barra.
+- [ADR 220](DECISIONS/220-tino-sin-fondo.md), que cambia el ADR 127 D6 ("Sobre su sol"). SW v936.
+
 ### feat(ingresos): ING.1, el salario mínimo pregunta por el auxilio de transporte · 2026-12-16
 
 - Con "Salario mínimo", la casilla "Recibo subsidio de transporte" pasa a ser la pregunta "¿Tu salario incluye el auxilio de transporte?" con "Sí, con auxilio" y "No, solo el salario"; la respuesta pone el monto por período (con el auxilio de 2026, $2.000.000 al mes).
 - En el teléfono es una pregunta más del formulario guiado; antes la casilla quedaba fuera de las preguntas y no se veía.
 - Al editar, la respuesta sale marcada si el monto guardado es el del salario con o sin auxilio (`conAuxilioDe`); antes la casilla abría siempre vacía. Sin cambio de schema.
-- Pedido de Esteban (2026-12-16). SW v935.
+- SW v935.
 
 ### feat(deudas): DEU.1, lo pagado de una deuda · 2026-12-16
 
 - La hoja de una deuda dice "Llevas pagado $X de $Y en N pagos" con su barra, bajo "Te falta". El total es lo que falta más los abonos (o lo acreditado al crearla, si es mayor); las compras con la tarjeta no cuentan.
 - "Cuotas que faltan" sale sola con la cuota y la tasa ("Unas 18 cuotas", "Con tu cuota y tu tasa") cuando no la escribiste; tocarla deja poner la exacta. Con entidad y sin tasa no se estima.
 - `avanceDeDeuda()` (`logic/motor-deudas.js`) es la única cuenta: la barra "% pagado" del inventario también la lee y deja de sumar las compras con la tarjeta.
-- Pedido de Esteban (2026-12-16). Ficha [`contexto/deudas.md`](contexto/deudas.md). SW v934.
+- Ficha [`contexto/deudas.md`](contexto/deudas.md). SW v934.
 
 ### feat(captura): GUI.5b, las letras en Gastos fijos · 2026-12-09
 

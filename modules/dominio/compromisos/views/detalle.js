@@ -265,7 +265,7 @@ export function htmlFichaDeuda(c, { prefijoMes, monto }) {
     : htmlCifraPapel('Te falta', saldo);
   // MCD.1e (ADR 210 D7): la tarjeta dice lo que te queda del cupo y, en el
   // medidor, lo que usaste.
-  // Lo pagado (pedido de Esteban, 2026-12-16): con abonos, la barra dice
+  // Lo pagado (DEU.1): con abonos, la barra dice
   // cuánto llevas de toda la deuda y en cuántos pagos.
   const progreso = avanceDeDeuda(c, S.gastos);
   const medidorPagado = tarjeta || progreso.pagado <= 0 ? '' : htmlMedidorPapel({

@@ -149,13 +149,13 @@ export const POSE_TINO_INTERINA = Object.freeze({
 });
 
 /**
- * Tino del adulto (ADR 127 D6): el dibujo original sobre su sol, un disco
- * crema fijo en los dos temas (como la teja del isotipo, ADR 103 D2), así
- * el personaje conserva sus colores de siempre también en el tema oscuro.
- * Decorativo: lo que dice va en el texto de al lado.
+ * Tino del adulto (ADR 127 D6, ADR 220 D1): el dibujo original, sin fondo, a
+ * lo ancho de su caja. `tamano` es ese ancho; el alto sale del dibujo (de pie
+ * es más alto que ancho; acostado o con otro animal, más bajo). Decorativo:
+ * lo que dice va en el texto de al lado.
  *
  * @param {string} pose - clave de TINO_ORIGINAL; otra cae en `saluda`.
- * @param {{ tamano?: number, clase?: string }} [opciones] - diámetro del sol en px.
+ * @param {{ tamano?: number, clase?: string }} [opciones] - ancho en px.
  * @returns {string}
  */
 export function htmlTinoSol(pose, { tamano = 112, clase = '' } = {}) {
@@ -164,32 +164,8 @@ export function htmlTinoSol(pose, { tamano = 112, clase = '' } = {}) {
   const p = Object.hasOwn(TINO_ORIGINAL, pedida) ? pedida : 'saluda';
   const { ancho, alto } = TINO_ORIGINAL[p];
   const archivo = p === 'tino' ? 'tino' : `tino-${p}`;
-  const encaje = encajeTinoSol(ancho, alto);
-  const forma = encaje ? ' tino-sol--ancho' : '';
-  const medidas = encaje ? `;--tino-ancho:${encaje.ancho}%;--tino-base:${encaje.base}%` : '';
-  return `<span class="tino-sol${forma}${clase ? ` ${esc(clase)}` : ''}" style="--tino-sol:${Number(tamano) || 112}px${medidas}" data-pose="${p}" aria-hidden="true">`
+  return `<span class="tino-sol${clase ? ` ${esc(clase)}` : ''}" style="--tino-sol:${Number(tamano) || 112}px" data-pose="${p}" aria-hidden="true">`
     + `<img class="tino-sol__img" src="assets/tino/${archivo}.svg" alt="" width="${ancho}" height="${alto}" decoding="async" draggable="false"></span>`;
-}
-
-/**
- * Cómo cabe en el sol un dibujo más ancho que alto (ADR 129 D2): Tino
- * acostado, sembrando o con otro animal al lado. De pie, el dibujo va al 86 %
- * del alto y apoyado abajo (CSS); a lo ancho, eso lo sacaría del disco. Acá
- * la caja del dibujo se mide para que sus esquinas casi toquen el borde del
- * círculo (las esquinas de estos dibujos son vacías, por eso el 6 % de más) y
- * se centra un poco por debajo de la mitad, donde el sol es más ancho.
- *
- * @param {number} ancho - del lienzo original.
- * @param {number} alto
- * @returns {{ ancho: number, base: number } | null} en % del diámetro; `null`
- *   si el dibujo es de pie.
- */
-export function encajeTinoSol(ancho, alto) {
-  const r = Number(ancho) / Number(alto);
-  if (!(r > 1)) return null;
-  const w = Math.min(0.92, 1.06 / Math.sqrt(1 + 1 / (r * r)));
-  const base = (1 - w / r) / 2 - 0.02;
-  return { ancho: Math.round(w * 1000) / 10, base: Math.round(base * 1000) / 10 };
 }
 
 /** Altura útil del frasco en su retícula 88x104: del fondo (y 86) a la boca (y 24). */

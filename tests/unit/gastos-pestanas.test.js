@@ -320,7 +320,7 @@ describe('Día a día en el teléfono (GAS.7c, ADR 179 D3; GAS.8b, ADR 182 D2)',
     expect(vacio.querySelector('.dia-nuevo__titulo').textContent).toBe('Aquí verás en qué se va tu dinero');
     expect(vacio.querySelector('.dia-nuevo__texto').textContent).toBe('Cada gasto que registres aparece aquí, ordenado por día.');
     expect(vacio.querySelector('.dia-nuevo__cta')).toBeNull();
-    expect(vacio.querySelector('.tino-sol--libre')).not.toBeNull();
+    expect(vacio.querySelector('.dia-nuevo__tino.tino-sol')).not.toBeNull();
     const tejas = [...vacio.querySelectorAll('.dia-nuevo__teja')];
     expect(tejas.map(t => t.dataset.categoria)).toEqual(['Mercado', 'Restaurantes', 'Bus, taxi y apps', 'Café']);
     expect(tejas[0].querySelector('.cat-teja').dataset.cat).toBe('mercado');
