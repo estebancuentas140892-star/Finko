@@ -46,7 +46,6 @@
 | Tarjeta fusionada de obligaciones en escritorio (DSK.1d, ADR 070 D8/D9) | `modules/dominio/compromisos/views/dashboard.js` | `_renderObligaciones()`, `_filaObligacion()`, `_enEscritorio()`, `_restaurarCeldaVencidos()` | |
 | Estilos de la tarjeta fusionada: la celda es la tarjeta, y su pie (DSK.1d) | `styles/components/domain.css` | `.obligaciones-card`, `.obligaciones-card__pie`, `.obligaciones-card__resto` | |
 | Orquestador del dominio (suscripción a EventBus, re-render) | `modules/dominio/resumen/index.js` | `initResumen()` | ~16 |
-| Resumen semanal (datos + serie diaria, IN.8f) | `modules/dominio/resumen/logic.js` | `resumenSemanal(gastos, hoyISO)`, `serieDiaria()` | ~202 |
 | Resumen semanal (render visual: chip + barras + categoría top, IN.8f) | `modules/dominio/resumen/view.js` | `renderPanelResumen()` | ~51 |
 | Estilos del bloque visual de resumen (namespace propio, no toca `.resumen-card__grid/__stat` que reusa "Me deben") | `styles/components/domain.css` | `.resumen-semana__*` | ~1569 |
 | Hero de saldo (render + ojo/máscara) | `modules/infra/render.js` | `updSaldo()` | ~72 |
@@ -99,7 +98,7 @@
 | Banda de contexto: todo lo que la hace superficie (rejilla 2 columnas, fichas de cuenta, ojo pegado al rótulo, sin gradiente ni blob) | `styles/responsive.css` | bloque `@media (min-width: 1024px)` del final del archivo | fin |
 | Isotipo del saludo, oculto desde 1024px (DSK.1a, ADR 070 D10); el engranaje salió del DOM (MV2.15c) | `styles/responsive.css` | `.perfil-inicio > .perfil-inicio__marca` | |
 | Panel "Avisos" (CFG.3b): consume el motor, filtra lo que no tiene panel propio | `modules/dominio/resumen/view.js` | `renderPanelAvisos()`, `_TIPOS_SIN_PANEL_PROPIO` | ~155 |
-| "Atención hoy" de móvil: grupos, copy por clase, lista y hoja (MV2.15a, ADR 099) | `modules/ui/atencion-hoy.js` | `esDeHoy()`, `gruposAtencionHoy()`, `contarAvisosDeHoy()`, `contenidoGrupo()`, `renderAtencionHoy()`, acción `atencion-hoy-ver` | |
+| "Atención hoy" de móvil: grupos, copy por clase, lista y hoja (MV2.15a, ADR 099) | `modules/ui/atencion-hoy.js` | `esDeHoy()`, `gruposAtencionHoy()`, `contenidoGrupo()`, `renderAtencionHoy()`, acción `atencion-hoy-ver` | |
 | Celda de la lista y hoja "Avisos de hoy" | `index.html` | `#panel-atencion-hoy`, `#modal-avisos-hoy`, `#avisos-hoy-body` | |
 | Novedades: qué es novedad, grupos, filas y render en los dos anchos (INI.1, ADR 149 D2) | `modules/ui/atencion-hoy.js` | `TIPOS_NOVEDAD`, `esNovedad()`, `gruposNovedades()`, `htmlNovedades()`, `renderNovedades()`, `_contenidoMetas()` | |
 | Por completar: datos (gastos en Otros sin nombre, pregunta de gusto o necesidad) | `modules/infra/pendientes.js` | `gastosSinNombre()`, `pendientesPorCompletar()`, `DIAS_GASTO_SIN_NOMBRE` | |
@@ -109,8 +108,6 @@
 | Aviso `ingreso-por-distribuir` (compone `estadoDistribucion`, opcional) | `modules/infra/avisos.js` | `_deIngresoPorDistribuir()`, parámetro `distribucion` de `recolectarAvisos()` | |
 | Wiring del panel de avisos (registro + reactividad a 6 colecciones) | `modules/dominio/resumen/index.js` | `initResumen()`, `_SECCIONES_AVISOS` | |
 | Elemento del panel de avisos en el DOM | `index.html` | `#panel-avisos` | ~674 |
-| Tarjeta "Tu progreso" (LG.2d, ADR 032 D6): nivel + último logro + próximo objetivo, ajena a este dominio (la llena `logros/`, ADN 10) | `modules/dominio/logros/view.js` | `renderTarjetaProgresoInicio()`, `_proximoObjetivo()` | |
-| Elemento de la tarjeta de progreso en el DOM | `index.html` | `#panel-progreso-inicio` | |
 | Grupos "Atención hoy" / "Resumen de la semana" (IN.8a, ADR 034 D1) | `index.html` / `styles/layout.css` | `.bento__group`, `.bento__group-label`, `.bento__group-cells` | ~424 |
 | Celda plana de los paneles dinámicos (mata el doble contenedor) | `styles/utils.css` | `.bento__cell--flat` | final |
 | Aire móvil del dashboard (20px bloques / 12px intra-grupo) | `styles/responsive.css` | `.bento--dash`, `.bento__group-cells` en `@media (max-width: 767px)` | |
@@ -126,12 +123,7 @@
 | Salidas de "Pendientes del mes" hacia la lente "Por pagar" (ficha 02, ADR 069) | `modules/dominio/compromisos/views/dashboard.js` | `.vencidos-card__link` ("Ver todos"), `.vencidos-card__ver-mas` ("Ver los N"), ambas a `#compromisos` | ~140, ~160 |
 | Alcance declarado del resumen semanal (ficha 02, ADR 069) | `modules/dominio/resumen/view.js` / `styles/components/domain.css` | `.resumen-semana__label` ("Todo lo que salió esta semana"), `.resumen-semana__alcance` | |
 | Gastos deja de listar categorías internas (TX.8b) | `modules/dominio/gastos/view.js` | `_CATEGORIAS_INTERNAS`, `_sinInternas()` (usado en `renderListaGastos()` y `renderFiltrosGastos()`) | |
-| Dominio nuevo: accesos rápidos personalizables (IN.4a) | `modules/dominio/accesos/logic.js` | `accesosVisibles(ids, catalogo)`, `alternarAcceso(ids, id)` | |
-| Catálogo de secciones elegibles (7: Mis cuentas, Por pagar, Límites, Me deben, Análisis, Movimientos, Ajustes) | `modules/core/constants.js` | `ACCESOS_INICIO`, `ACCESOS_INICIO_DEFAULT` | ~951 |
 | Preferencia del usuario (bump v23) | `modules/core/state.js` / `modules/core/storage.js` | `S.config.accesosInicio` / migración v22→v23 | |
-| Fila de tiles bajo el hero (reusa `.menu-mas__item`, ya coloreado por dominio) | `modules/dominio/accesos/view.js` | `renderAccesosInicio()` | |
-| Modal "Personalizar" (lista completa, toggle instantáneo, sin drag & drop) | `modules/dominio/accesos/view.js` / `index.js` | `renderModalPersonalizarAccesos()` / acciones `accesos-personalizar`, `accesos-toggle` | |
-| Elemento de los tiles y el modal en el DOM | `index.html` | `#accesos-inicio-grid`, `#modal-personalizar-accesos` | ~437, ~824 |
 
 **Recursos**: sprite `i-saldo` para el hero; tokens `--fk-*` del bento grid (no auditados en detalle en este pase). El hero ocupa ancho completo (`bento__cell--full`) desde IN.5.
 
@@ -154,6 +146,7 @@
 
 **Cambios realizados** (una línea por hito; el detalle vive en el [CHANGELOG](../CHANGELOG.md)):
 
+- 2026-12-16 ORD.1: se retiran los módulos sin consumidor `accesos/`, `resumen/logic.js` y `ui/bloque-inicio.js` con sus estilos; `S.config.accesosInicio` sigue en el estado.
 - 2026-12-04 ORI.1f ([ADR 215](../DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D5): "0 de 3" en la guía, "Tus primeros pasos" (`ui/primeros-pasos.js`, `#panel-primeros-pasos`) hasta completar los tres, la hamaca solo con pagos y "Atención hoy" que explica sin fijos ni deudas.
 - 2026-12-04 AHO.3 ([ADR 214](../DECISIONS/214-compromiso-del-fondo-en-inicio.md)): aviso `fondo-compromiso`; el día del cierre, fila en Atención hoy con "Aportar"; antes, en Esta semana; en escritorio, entre lo próximo.
 - 2026-11-26 INI.8 ([ADR 201](../DECISIONS/201-inicio-el-desplegable-de-bancos-no-corre-la-banda.md)): las cuentas abiertas bajan de línea y la banda ya no se corre al abrir "Bancos" con la letra grande.

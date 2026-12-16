@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-16. Última tarea cerrada: MON.1, gastos fijos en cualquier moneda (ADR 222).
+> Revisado: 2026-12-16. Última tarea cerrada: ORD.1, orden del repositorio.
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7044/7044 (2026-12-16, MON.1) |
-| Tests E2E | 913/914 (2026-12-16, CEN.1); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 6944/6944 (2026-12-16, ORD.1: salen 100 del código retirado) |
+| Tests E2E | 914/915 (2026-12-16, ORD.1); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**ORD.1 - orden del repositorio, 2026-12-16**
+Guías para encontrar información ([`README.md`](README.md) de docs, índice de ADR y del historial por mes); fuera los archivos y el código que nada cargaba (accesos rápidos, franja de Inicio, vitrina de logros, resumen semanal). SW v942.
 
 **MON.1 - gastos fijos en cualquier moneda, 2026-12-16**
 Reemplaza USD.1 y USD.2: cualquier moneda con la tasa del día (TRM para el dólar) y "¿Cuánto te cobraron?" al pagar, que guarda lo real aparte de lo estimado ([ADR 222](DECISIONS/222-gastos-en-cualquier-moneda.md)). SW v941.
@@ -36,9 +39,6 @@ Día a día (teléfono) trae "¿Es un gasto fijo?" para el mismo valor cada quin
 
 **TIN.1 - Tino sin fondo, 2026-12-16**
 Tino deja su sol crema en toda la app ([ADR 220](DECISIONS/220-tino-sin-fondo.md)). SW v936.
-
-**DEU.1 e ING.1 - avance de la deuda y el auxilio de transporte, 2026-12-16**
-La ficha de la deuda dice cuánto llevas pagado y cuántas cuotas faltan; el salario mínimo pregunta si incluye el auxilio. SW v934 y v935.
 
 ---
 

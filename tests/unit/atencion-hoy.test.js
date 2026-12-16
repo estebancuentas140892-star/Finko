@@ -5,7 +5,6 @@
  * - esDeHoy(): lo que apunta a una fecha futura no es de hoy (D2).
  * - gruposAtencionHoy(): una fila por sección, en el orden del motor, y el
  *   "te llega hoy" que sobra si el ingreso por distribuir es de hoy (D3).
- * - contarAvisosDeHoy(): el número de la lente no cuenta lo de mañana (D3).
  * - contenidoGrupo(): la frase y la acción de cada clase (D1).
  * - htmlAtencionHoy() y htmlHojaAvisosHoy(): tope de tres filas, "Ver los N"
  *   solo si hay más, la línea verde sin avisos, y la hoja con el mismo número.
@@ -19,7 +18,6 @@ import {
   esDeHoy,
   gruposAtencionHoy,
   totalAvisosHoy,
-  contarAvisosDeHoy,
   contenidoGrupo,
   htmlAtencionHoy,
   htmlHojaAvisosHoy,
@@ -118,26 +116,6 @@ describe('gruposAtencionHoy()', () => {
   it('si el ingreso por distribuir es de hoy, el "te llega hoy" no se cuenta dos veces', () => {
     expect(totalAvisosHoy(gruposAtencionHoy([reparto(true), diaDePago()]))).toBe(1);
     expect(totalAvisosHoy(gruposAtencionHoy([reparto(false, '2026-08-05'), diaDePago()]))).toBe(2);
-  });
-});
-
-describe('contarAvisosDeHoy()', () => {
-  it('cuenta lo que hay detrás de las filas, no lo de mañana', () => {
-    const state = {
-      compromisos: [{ id: 'c1', descripcion: 'Arriendo', tipo: 'fijo', categoria: 'Vivienda', monto: 1_500_000,
-        frecuencia: 'Mensual', diaPago: 5, activo: true, fechaCreacion: '2025-01-01T00:00:00.000Z' }],
-      gastos: [], presupuestos: [], apartados: [], cuentas: [], metas: [], inversiones: [],
-      personales: [{ id: 'pe1', persona: 'Juan', monto: 300_000, pagado: 0, fecha: '2026-06-01',
-        fechaLimite: '2026-08-14', liquidado: false, fechaCreacion: '2026-06-01T00:00:00.000Z' }],
-      ingresos: [{ id: 'i1', descripcion: 'Salario', monto: 2_000_000, frecuencia: 'Mensual', categoria: 'Salario',
-        diaPago: 5, activo: true, fechaCreacion: '2025-01-01T00:00:00.000Z' }],
-      config: {},
-    };
-    // El motor devuelve tres: el arriendo vencido, el préstamo de mañana y el
-    // ingreso por distribuir. Hoy son dos.
-    const motor = recolectarAvisos({ ...state, distribucion: { ultimaPeriodo: null }, hoyISO: HOY });
-    expect(motor.map(a => a.tipo).sort()).toEqual(['compromiso-vencido', 'ingreso-por-distribuir', 'prestamo-proximo']);
-    expect(contarAvisosDeHoy(state, HOY)).toBe(2);
   });
 });
 

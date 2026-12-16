@@ -13,8 +13,8 @@
  *   más importante. Esta superficie no reordena.
  * - "Hoy es hoy" (D2): lo que apunta a una fecha futura no entra; vive en la
  *   lista de la semana.
- * - Un solo número (D3): la lente "Hoy", "Ver los N" y el título de la hoja
- *   cuentan lo mismo, `contarAvisosDeHoy()`.
+ * - Un solo número (D3): "Ver los N" y el título de la hoja cuentan lo
+ *   mismo, `totalAvisosHoy()`.
  *
  * No hay acción nueva de dominio: "Pagar" es el lote de Pendientes del mes
  * (`inicio-pagar-lote`), "Distribuir" es el del aviso de Inicio
@@ -235,17 +235,6 @@ function _agrupar(lista) {
  */
 export function totalAvisosHoy(grupos) {
   return grupos.reduce((n, g) => n + g.avisos.length, 0);
-}
-
-/**
- * El número que dicen la lente "Hoy", "Ver los N" y la hoja (D3).
- *
- * @param {typeof S} state
- * @param {string} hoyISO 'YYYY-MM-DD'
- * @returns {number}
- */
-export function contarAvisosDeHoy(state, hoyISO) {
-  return totalAvisosHoy(gruposAtencionHoy(avisosDeHoy(state, hoyISO)));
 }
 
 /**

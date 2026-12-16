@@ -55,7 +55,6 @@
 | Grupo colapsable de detalle (comparación, patrón semanal, hormigas) | `modules/dominio/analisis/view.js` | `_renderGrupoDetalle()` (cuerpo diferido al `toggle`; summary fila `.analisis-grupo--fila`) | ~147 |
 | Empty state único del panel (ADR 038 D7) | `modules/dominio/analisis/view.js` | `_renderEmptyAnalisis()`, condición `sinDatos` en `renderAnalisis()` | |
 | Badge de criterios de renta en alerta (ADR 038 D5) | `modules/dominio/analisis/view.js` | `criteriosAlerta` en `_renderEstadoRenta()` (`.analisis-grupo__badge`) | |
-| Bloque 6 "Tu progreso" (logros, LG.2d, ADR 046 D4): sibling propio, ajeno al import cross-dominio (ADN 10) | `index.html` / `modules/dominio/logros/view.js` | `#panel-analisis-progreso`, `renderProgresoAnalisis()` | |
 
 **Recursos**: estilos en `styles/components/analysis.css` (bento, métricas, salud, patrimonio, proyección, panel completo); constantes fiscales `UVT`, `TOPES_RENTA_UVT`, `UMBRAL_ALERTA_RENTA` en `core/constants.js`.
 

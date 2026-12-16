@@ -41,8 +41,7 @@
 | La sección ofrece su lección (D6): qué lección y con qué dato; los huecos los pone la sección | `modules/dominio/aprende/logic.js` / `view.js` / `index.js` | `OFERTAS_DE_SECCION`, `ofertaDeSeccion()`, `htmlOfertaLeccion()`, `_pintarOferta()` | |
 | "Tu siguiente paso" en Inicio (D5): una lección o la acción pendiente | `modules/dominio/aprende/logic.js` / `view.js` | `siguientePaso()`, `htmlSiguientePaso()` | |
 | Semana activa al registrar (D3) | `modules/dominio/aprende/index.js` | `_alRegistrar()`, `registrarSemana()` | |
-| Catálogo, unidades sabidas, semanas activas, posición en la ruta (lo lee también `logros`) | `modules/infra/ruta-aprende.js` | `UNIDADES`, `contarUnidadesSabidas()`, `contarSemanasActivas()`, `posicionEnRuta()` | |
-| Franja Hoy, Aprende y Tu progreso en móvil | `modules/ui/bloque-inicio.js` | `htmlBloqueInicio()`, `estadoLentesInicio()` | |
+| Catálogo de la ruta y semana ISO (lo leen también `nino` y `config`) | `modules/infra/ruta-aprende.js` | `UNIDADES`, `UNIDADES_NINO`, `unidadTerminada()`, `semanaISO()` | |
 | Gesto de deslizar y arrastre de "ordenar" por su asa (pointer events) | `modules/dominio/aprende/index.js` | `_alPresionar()`, `_alArrastrar()`, `_alSoltar()`; `_presionarOrden()`, `_arrastrarOrden()`, `_soltarOrden()` | |
 | Ruta de escritorio (APR.4a): lección elegida, su detalle y el contenido que llega con `import()` | `modules/dominio/aprende/index.js` / `view.js` | `_seleccion`, `_verLeccion()` (`data-action="leccion-ver"`), `_contenidoParaRuta()`, `_detalleLeccion()` | |
 | "Vas a aprender" y los tipos de ejercicio | `lecciones/uN.js` / `logic.js` | `aprendes`, `tiposDeEjercicio()` | |
@@ -69,6 +68,7 @@
 
 **Cambios realizados**:
 
+- 2026-12-16 (ORD.1): `infra/ruta-aprende.js` pierde `contarUnidadesSabidas`, `contarSemanasActivas` y `posicionEnRuta`, que solo leía la lente retirada "Tu progreso".
 - 2026-11-15 SUS.2b ([ADR 147](../DECISIONS/147-gusto-o-necesidad-hormiga-sin-adivinar.md) D6): hormiga deja de ser toda compra de hasta el tope: es lo pequeño que es un gusto, o que "depende" y se repite 3 veces en 30 días por concepto (`gastosHormiga()`, sobre todo el historial). Una necesidad (Salud, Hogar, lo que el usuario contestó) nunca cuenta.
 
 - 2026-10-29 (APR.7, ADR 101): Aprende sale de la app del adulto; el motor sigue para el niño.

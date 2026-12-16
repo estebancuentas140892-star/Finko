@@ -1,0 +1,232 @@
+# Índice de decisiones (ADR)
+
+> Generado desde la primera línea y el campo **Estado** de cada ADR. Revisado: 2026-12-16.
+> Para buscar por tema: `git grep -il "<tema>" docs/DECISIONS/`.
+
+Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron. No se reescribe: si una decisión cambia, se escribe uno nuevo que la supera y este índice cambia su estado.
+
+**Estado** resume la línea `Estado` del archivo: *Vigente* (aceptada, aunque un ADR posterior pueda ajustar parte), *Superada*, *Revertida* o *Propuesta o parcial* (propuesta con partes ya aplicadas). Ante la duda, manda lo que dice el archivo.
+
+| N.º | Decisión | Estado |
+|---|---|---|
+| 001 | [Sin build step en runtime](001-no-build-step.md) | Vigente |
+| 002 | [Abono de deudas con selector de cuenta](002-abono-deudas.md) | Vigente |
+| 003 | [Tono de voz neutral y profesional (refinamiento de la regla 11)](003-tono-neutral-profesional.md) | Vigente |
+| 004 | [Eliminar la tasa de usura (refinamiento de la regla 12)](004-eliminar-tasa-usura.md) | Vigente |
+| 005 | [No desglozar IVA ni propina en el registro de gastos](005-no-desglose-iva-servicio.md) | Vigente |
+| 006 | [Recomendación de estrategia de deudas basada en simulación](006-recomendacion-deudas-por-simulacion.md) | Vigente |
+| 007 | [Apartados: dominio nuevo para gastos previsibles](007-dominio-apartados.md) | Vigente |
+| 008 | [Mecánicas de hábito: resumen semanal sí, racha con castigo no](008-mecanicas-de-habito.md) | Vigente |
+| 009 | [Múltiples tipos de ahorro: vista consolidada, no schema nuevo](009-consolidado-de-ahorro.md) | Vigente |
+| 010 | [Simplificación de Análisis: jerarquía y colapsables](010-simplificacion-analisis.md) | Vigente |
+| 011 | [Unificación del simulador de deudas](011-unificacion-simulador-deudas.md) | Vigente |
+| 012 | [Auto-distribución de ingresos ("Distribuir mi ingreso")](012-auto-distribucion-ingresos.md) | Vigente |
+| 013 | [Distribución "Automático inteligente" (a la medida de los datos)](013-distribucion-automatica-inteligente.md) | Vigente |
+| 014 | [Taxonomía de categorías transversal (identidad por sección + categoría por contexto)](014-taxonomia-categorias-transversal.md) | Vigente |
+| 015 | [Categorías de deuda: dos dimensiones (quién y qué)](015-categorias-de-deuda-dos-dimensiones.md) | Vigente |
+| 016 | [Banner de propósito de sección (patrón "¿para qué sirve esto?")](016-banner-proposito-de-seccion.md) | Vigente |
+| 017 | [Límites de gasto como centro de control de los 3 grupos financieros](017-limites-centro-de-control.md) | Vigente |
+| 018 | ["Distribuir mi ingreso" como asistente guiado de 3 pasos](018-asistente-distribuir-ingreso.md) | Propuesta o parcial |
+| 019 | [Límites de gasto con tratamiento asimétrico por rol](019-limites-por-rol.md) | Vigente |
+| 020 | [El fondo de emergencia es un marcador de liquidez, no una caja con cuenta](020-fondo-marcador-de-liquidez.md) | Vigente |
+| 021 | [Recordatorios de aporte: un evento de "día de ingreso" que lleva al asistente](021-recordatorio-dia-de-ingreso.md) | Vigente |
+| 022 | [Vitrina de logros: card en Ajustes, no sección propia](022-vitrina-de-logros-en-ajustes.md) | Superada |
+| 023 | [Lenguaje de iconografía propio (duotono + punto de valor)](023-lenguaje-de-iconografia-propio.md) | Vigente |
+| 024 | [Reorganización de la navegación móvil: botón "Registrar" central y hub "Ahorros"](024-reorganizacion-navegacion-movil.md) | Superada |
+| 025 | [Logotipos oficiales de marca y tejas unificadas](025-logotipos-de-marca-y-tejas.md) | Vigente |
+| 026 | [Biblioteca oficial de recursos gráficos (assets/svg/ como fuente de verdad)](026-biblioteca-de-recursos-graficos.md) | Vigente |
+| 027 | [Logos de marca a color como excepción al monocromo (`data-fullcolor`)](027-logos-de-marca-a-color-excepcion-monocromo.md) | Vigente |
+| 028 | [Inicio como centro de control financiero (arquitectura de información)](028-inicio-centro-de-control.md) | Vigente |
+| 029 | [Catálogo de marcas por categoría (seleccionar en vez de escribir)](029-catalogo-de-marcas-por-categoria.md) | Vigente |
+| 030 | [Persistencia: diferir la reescritura, salvaguarda de cuota, IndexedDB como dirección futura](030-persistencia-diferir-rewrite-salvaguarda-cuota.md) | Vigente |
+| 031 | [Identidad de color por sección (dos capas: identidad + semántica)](031-identidad-de-color-por-seccion.md) | Vigente |
+| 032 | [Logros v2: niveles progresivos, niveles de usuario y regla anti-gaming](032-logros-v2-niveles-y-habitos.md) | Vigente |
+| 033 | [Dirección Visual premium (superficie, riqueza visual y movimiento)](033-direccion-visual-premium.md) | Propuesta o parcial |
+| 034 | [Inicio v2: revisión del ADR 028 (dashboard como pantalla de decisión)](034-inicio-v2.md) | Vigente |
+| 035 | [Mis cuentas v2 (rediseño de la pantalla de Tesorería)](035-mis-cuentas-v2.md) | Vigente |
+| 036 | [Deudas v2 (rediseño visual de la sección Deudas)](036-deudas-v2-visual.md) | Vigente |
+| 037 | [Calendario v2 (rediseño visual de la sección Calendario)](037-calendario-v2-visual.md) | Vigente |
+| 038 | [Análisis v2 (rediseño visual del panel de Análisis)](038-analisis-v2-visual.md) | Vigente |
+| 039 | [Gastos v2 (rediseño visual de la sección Gastos)](039-gastos-v2-visual.md) | Vigente |
+| 040 | [Navegación v2: menú "Más" agrupado como sheet, marca en el sidebar y pastilla "Registrar"](040-navegacion-v2-visual.md) | Vigente |
+| 041 | [Motor de vencimientos y aportes recomendados + Distribución v2](041-motor-vencimientos-y-distribucion-v2.md) | Vigente |
+| 042 | [Formularios v2 (lenguaje de captura compartido)](042-formularios-v2-visual.md) | Vigente |
+| 043 | [Sincronización multidispositivo y cuentas de usuario](043-sincronizacion-multidispositivo-y-cuentas.md) | Superada |
+| 044 | [Motor único de sugerencia por categoría](044-motor-unico-de-sugerencia-por-categoria.md) | Vigente |
+| 045 | [Base de cálculo del dinero disponible para límites](045-base-de-calculo-del-disponible-para-limites.md) | Vigente |
+| 046 | [Análisis interpreta: criterio de permanencia y lenguaje](046-analisis-interpreta-criterio-y-lenguaje.md) | Vigente |
+| 047 | [Me deben v2: intereses acumulados, historial de abonos y confianza](047-me-deben-v2-intereses-e-historial.md) | Vigente |
+| 048 | [Metas v2: subcategorías inteligentes y plan de aportes generado](048-metas-v2-subcategorias-y-plan-de-aportes.md) | Vigente |
+| 049 | [Fondo de emergencia v2: aporte por distribución y rediseño educativo](049-fondo-de-emergencia-v2.md) | Vigente |
+| 050 | [Perfil fiscal: ubicación bajo demanda y framing de la obligación de declarar](050-perfil-fiscal-ubicacion-y-framing.md) | Vigente |
+| 051 | [Tarjeta de crédito como producto integrado (cuentas y deudas)](051-tarjeta-de-credito-producto-integrado.md) | Vigente |
+| 052 | [Pagos y créditos automáticos (débito automático simulado)](052-pagos-automaticos.md) | Vigente |
+| 053 | [Invariante de patrimonio: cuándo un monto puede sumarse a activos](053-invariante-de-patrimonio.md) | Vigente |
+| 054 | [El acento de marca no mide magnitudes de gasto](054-el-acento-no-mide-gasto.md) | Vigente |
+| 055 | [El cuerpo de los colapsables de Análisis entra al lenguaje v2](055-cuerpo-de-los-colapsables-de-analisis.md) | Vigente |
+| 056 | [Ahorro es una pantalla, no un encabezado repetido](056-la-casa-de-ahorro.md) | Vigente |
+| 057 | [Inicio en escritorio: el reparto se decide por ancho, no por dispositivo](057-inicio-en-escritorio.md) | Vigente |
+| 058 | [Categorías personalizadas globales: la sección es un campo, no una colección](058-categorias-personalizadas-globales.md) | Vigente |
+| 059 | [Interfaz de escritorio: el chrome se decide para el escritorio](059-interfaz-de-escritorio.md) | Vigente |
+| 060 | [ADN 10 permite una lectura pura cross-domain; prohíbe importar el index.js de otro dominio](060-lectura-cross-domain-de-solo-lectura.md) | Vigente |
+| 061 | [La educación va delante de repartir, pero no cobra un paso](061-educacion-antes-de-repartir.md) | Vigente |
+| 062 | [El toast con consecuencia se generaliza a Abono y Aporte](062-toast-de-consecuencia-en-abono-y-aporte.md) | Vigente |
+| 063 | [El candado de acceso es una pantalla de privacidad, no cifrado](063-candado-de-acceso-local.md) | Vigente |
+| 064 | [La estructura de dos niveles se decide una sola vez](064-estructura-de-dos-niveles.md) | Vigente |
+| 065 | [Ahorro en la barra inferior, Calendario en "Más"](065-ahorro-en-la-barra-inferior.md) | Vigente |
+| 066 | [Motor único de avisos: sin push, sin fondo, un solo recolector](066-motor-unico-de-avisos.md) | Vigente |
+| 067 | [La biometria si es viable en PWA y aun asi no entra](067-biometria-descartada-como-desbloqueo.md) | Vigente |
+| 068 | [PERF.5 sale del tablero: la migración a IndexedDB se acota y sus disparadores se vuelven verificables](068-perf5-sale-del-tablero-disparadores-verificables.md) | Vigente |
+| 069 | [El bloque Gastos en la barra móvil](069-bloque-gastos-en-la-barra-movil.md) | Vigente |
+| 070 | [Inicio como centro de atención en escritorio](070-inicio-centro-de-atencion-en-escritorio.md) | Vigente |
+| 071 | [Calendario como mapa del mes en escritorio](071-calendario-como-mapa-del-mes-en-escritorio.md) | Vigente |
+| 072 | [Gastos en escritorio: cabecera de banda y fila que dice de dónde salió el dinero](072-gastos-cabecera-de-banda-y-fila-con-cuenta.md) | Vigente |
+| 073 | [Deudas en escritorio: el inventario manda y la herramienta se queda a la vista](073-deudas-inventario-con-su-herramienta-al-lado.md) | Vigente |
+| 074 | [Me deben adopta la anatomía que Finko ya escribió para Deudas](074-me-deben-adopta-la-anatomia-de-deudas.md) | Vigente |
+| 075 | [Mis cuentas: sus dos trabajos, uno en cada columna](075-mis-cuentas-dos-trabajos-a-la-vista.md) | Vigente |
+| 076 | [Movimientos: un libro mayor con sus filtros al lado](076-movimientos-libro-mayor-con-sus-filtros-al-lado.md) | Vigente |
+| 077 | [Límites de gasto: los tres grupos a la vista, sin romper la contención](077-limites-de-gasto-tres-grupos-a-la-vista.md) | Vigente |
+| 078 | [Análisis en dos filas de dos, y una sparkline que no se deforma](078-analisis-en-dos-filas-de-dos.md) | Vigente |
+| 079 | [El armazón de escritorio: una identidad, un primario, una navegación fija](079-armazon-de-escritorio-una-identidad-un-primario-una-navegacion.md) | Vigente |
+| 080 | [Mis cuentas: un primario, lo informativo al pie y la salida prefiltrada](080-mis-cuentas-un-primario-y-lo-informativo-al-pie.md) | Vigente |
+| 081 | [Calendario: la forma del mes, entradas incluidas](081-calendario-la-forma-del-mes-entradas-incluidas.md) | Vigente |
+| 082 | [Metas: cabeza, orden y un final que pesa poco](082-metas-cabeza-orden-y-un-final-que-pesa-poco.md) | Vigente |
+| 083 | [Reservas: el orden que el dominio ya tenía escrito](083-reservas-el-orden-que-el-dominio-ya-tenia-escrito.md) | Vigente |
+| 084 | [Fondo: el compromiso del período, en la primera pantalla](084-fondo-el-compromiso-del-periodo-en-la-primera-pantalla.md) | Vigente |
+| 085 | [Límites: la lente contiene límites](085-limites-la-lente-contiene-limites.md) | Vigente |
+| 086 | [Inversión: la etapa se nombra y el consejo es el botón](086-inversion-la-etapa-se-nombra-y-el-consejo-es-el-boton.md) | Vigente |
+| 087 | [Inicio en móvil también avisa, y no resume](087-inicio-en-movil-tambien-avisa-y-no-resume.md) | Vigente |
+| 088 | [Me deben: urgencia de cobro en la lista, dirección con forma en Inicio](088-me-deben-urgencia-de-cobro-y-direccion-con-forma.md) | Vigente |
+| 089 | [Movimientos: la quinta fuente, el rango plegado y dos puertas nuevas](089-movimientos-la-quinta-fuente-y-cuatro-puertas.md) | Vigente |
+| 090 | [Análisis: la salida prefiltrada, y los cinco veredictos de la ficha](090-analisis-cada-bloque-declara-su-alcance.md) | Vigente |
+| 091 | [Un hecho financiero se informa una sola vez: triaje de la iniciativa HF](091-un-hecho-financiero-se-informa-una-vez.md) | Propuesta o parcial |
+| 092 | [Aprende y aplícalo: la capa de aprendizaje del adulto](092-aprende-y-aplicalo-la-capa-de-aprendizaje.md) | Propuesta o parcial |
+| 093 | [Perfiles en el mismo dispositivo y el modo niño](093-perfiles-en-el-dispositivo-y-modo-nino.md) | Propuesta o parcial |
+| 094 | [Tino, el guatín: el personaje del perfil niño](094-tino-el-guatin.md) | Vigente |
+| 095 | [Tino en el sprite: peso, colores por rol y tema oscuro](095-tino-en-el-sprite.md) | Vigente |
+| 096 | [Finko en la nube con Supabase: cuentas, sincronización y familia](096-finko-en-la-nube-con-supabase.md) | Vigente |
+| 097 | [Una versión nueva se anuncia con un botón, no recarga sola](097-version-nueva-con-boton.md) | Vigente |
+| 098 | [Finko móvil 2, primera entrega: volver con memoria, filas de una línea y la primera pantalla para lo que importa](098-finko-movil-2-primera-entrega.md) | Vigente |
+| 099 | [Inicio móvil, segunda vuelta: lo de hoy en una lista que cuadra, lo de la semana debajo y el perfil en el avatar](099-inicio-movil-hoy-en-una-lista.md) | Vigente |
+| 100 | [El niño empieza solo: Finko pregunta quién lo va a usar](100-el-nino-empieza-solo.md) | Vigente |
+| 101 | [Finko del adulto ayuda a decidir; no enseña con lecciones](101-finko-del-adulto-decide-no-ensena.md) | Vigente |
+| 102 | [Las fechas dicen el año solo si no es el de hoy](102-fechas-con-el-ano-solo-si-no-es-el-de-hoy.md) | Vigente |
+| 103 | [El isotipo de Finko](103-el-isotipo-de-finko.md) | Vigente |
+| 104 | [Una sola barra para ir de lado](104-una-sola-barra-para-ir-de-lado.md) | Vigente |
+| 105 | [Movimientos: los filtros en una fila](105-movimientos-los-filtros-en-una-fila.md) | Vigente |
+| 106 | [Un encabezado, tres niveles](106-un-encabezado-tres-niveles.md) | Vigente |
+| 107 | [El peso de cada cosa: botones, avisos y vacíos](107-el-peso-de-cada-cosa.md) | Vigente |
+| 108 | ["Más" dice cómo está cada destino](108-mas-dice-como-esta-cada-destino.md) | Vigente |
+| 109 | [Mis cuentas en filas con hoja](109-mis-cuentas-en-filas-con-hoja.md) | Vigente |
+| 110 | [Distribuir sin salir de donde estás](110-distribuir-sin-salir-de-donde-estas.md) | Vigente |
+| 111 | [Calendario: el mes entero en el teléfono](111-calendario-el-mes-entero-en-el-telefono.md) | Vigente |
+| 112 | [Ajustes como índice en el teléfono](112-ajustes-como-indice-en-el-telefono.md) | Vigente |
+| 113 | [Las lentes quedan a la vista](113-las-lentes-quedan-a-la-vista.md) | Vigente |
+| 114 | [El isotipo flota donde se puede](114-el-isotipo-flota-donde-se-puede.md) | Vigente |
+| 115 | [El pie se apoya sobre el teclado](115-el-pie-se-apoya-sobre-el-teclado.md) | Vigente |
+| 116 | [Lo que faltaba del canvas, primera tanda](116-lo-que-faltaba-del-canvas-primera-tanda.md) | Vigente |
+| 117 | [Por pagar por urgencia y en filas](117-por-pagar-por-urgencia-y-en-filas.md) | Vigente |
+| 118 | [El día en hoja y las hojas se cierran de tres formas](118-el-dia-en-hoja-y-las-hojas-se-cierran-de-tres-formas.md) | Vigente |
+| 119 | [El plan de salida en hoja y el detalle del gasto](119-plan-de-salida-en-hoja-y-el-detalle-del-gasto.md) | Vigente |
+| 120 | [Separador de miles en todos los campos de dinero](120-separador-de-miles-en-todos-los-campos-de-dinero.md) | Vigente |
+| 121 | [Buscar, la nube en el avatar y las pruebas del canvas](121-buscar-la-nube-en-el-avatar-y-las-pruebas-del-canvas.md) | Vigente |
+| 122 | [Lo que faltaba del canvas, segunda pasada](122-lo-que-faltaba-del-canvas-segunda-pasada.md) | Vigente |
+| 123 | [La hoja de formulario completa](123-la-hoja-de-formulario-completa.md) | Vigente |
+| 124 | [El niño en el teléfono](124-el-nino-en-el-telefono.md) | Vigente |
+| 125 | [Ahorro abre en el fondo: se retira la casa](125-ahorro-abre-en-el-fondo.md) | Vigente |
+| 126 | [Inicio del adulto en el teléfono](126-inicio-del-adulto-en-el-telefono.md) | Vigente |
+| 127 | [Identidad v3 "Bosque y sol" y Tino en la app del adulto](127-identidad-bosque-y-sol.md) | Vigente |
+| 128 | [Los frascos se llenan con el café de Tino](128-los-frascos-se-llenan-de-cafe.md) | Vigente |
+| 129 | [Tino, las poses de la ronda 2 en la app del adulto](129-tino-ronda-2-en-el-adulto.md) | Vigente |
+| 130 | [Tino en la bienvenida del adulto y en las novedades](130-tino-en-la-bienvenida-y-las-novedades.md) | Vigente |
+| 131 | [Frascos sin líquido: Ahorrar se llena, Gastar y Compartir se vacían](131-frascos-sin-liquido.md) | Vigente |
+| 132 | [Gastos del adulto en el teléfono](132-gastos-del-adulto-en-el-telefono.md) | Vigente |
+| 133 | [Ahorro del adulto en el teléfono](133-ahorro-del-adulto-en-el-telefono.md) | Vigente |
+| 134 | [Consultar del adulto en el teléfono: la hoja Más, Calendario, Movimientos y Análisis](134-consultar-del-adulto-en-el-telefono.md) | Vigente |
+| 135 | [Mis cuentas, Distribuir y Me deben del adulto en el teléfono](135-mis-cuentas-y-me-deben-en-el-telefono.md) | Vigente |
+| 136 | [Ajustes del adulto en el teléfono](136-ajustes-del-adulto-en-el-telefono.md) | Vigente |
+| 137 | [Revisión del 13 de noviembre, tanda 1](137-revision-del-13-de-noviembre-tanda-1.md) | Vigente |
+| 138 | [La poda del tablero del 13 de noviembre](138-la-poda-del-tablero-del-13-de-noviembre.md) | Vigente |
+| 139 | [La naturaleza de un gasto: nada se cuenta dos veces](139-la-naturaleza-de-un-gasto.md) | Vigente |
+| 140 | [Por pagar dice cuánto te falta pagar este mes](140-por-pagar-dice-cuanto-te-falta-este-mes.md) | Vigente |
+| 141 | [El gasto fijo empieza por el monto, y el campo que escribes queda a la vista](141-el-gasto-fijo-empieza-por-el-monto.md) | Vigente |
+| 142 | [Formularios por tarea](142-formularios-por-tarea.md) | Vigente |
+| 143 | [Todo cambio de saldo deja registro](143-todo-cambio-de-saldo-deja-registro.md) | Vigente |
+| 144 | [Lo que Finko muestra fuera de la app](144-lo-que-finko-muestra-fuera-de-la-app.md) | Vigente |
+| 145 | [Los aportes a metas y reservas tienen fecha, y "Ya lo usé" deja su gasto](145-los-aportes-de-metas-y-reservas-tienen-fecha.md) | Vigente |
+| 146 | [Finko reconoce el tipo de gasto: hormiga, fantasma y vampiro sin preguntarlos](146-finko-reconoce-el-tipo-de-gasto.md) | Vigente |
+| 147 | [Gusto o necesidad: Finko reconoce lo hormiga sin adivinar por el monto](147-gusto-o-necesidad-hormiga-sin-adivinar.md) | Vigente |
+| 148 | [El botón central registra según la sección](148-el-boton-central-registra-segun-la-seccion.md) | Vigente |
+| 149 | [Inicio, centro de atención rápida: lo de hoy, lo de la semana, lo que falta completar y lo nuevo](149-inicio-centro-de-atencion-rapida.md) | Vigente |
+| 150 | [Estados de pago y logos en Inicio, y la hoja para elegir la cuenta del pago](150-estados-de-pago-y-logos-en-inicio.md) | Vigente |
+| 151 | [El estado de una obligación se decide una vez](151-el-estado-de-una-obligacion-se-decide-una-vez.md) | Vigente |
+| 152 | [Inicio, rediseño: el saldo al centro, "Atención hoy" resumida y el pago en hojas](152-inicio-rediseno-saldo-al-centro-y-pago-en-hojas.md) | Vigente |
+| 153 | [Inicio: el desplegable de cuentas se cierra solo y el pago queda en manos del usuario](153-inicio-control-del-pago-y-desplegable-de-cuentas.md) | Vigente |
+| 154 | [Deshacer un movimiento: quitarlo como si nunca se hubiera registrado](154-deshacer-un-movimiento.md) | Vigente |
+| 155 | [Inicio: Tino descansa en su hamaca cuando todo está al día](155-inicio-tino-descansa-en-la-hamaca.md) | Vigente |
+| 156 | [Registrar gasto en el teléfono: la hoja del tablero integral y lo que la hacía fallar](156-registrar-gasto-en-el-telefono-tablero-integral.md) | Vigente |
+| 157 | [Gastos: encabezados sin botón de registro y la lista del mes](157-gastos-encabezados-sin-registro-y-lista-del-mes.md) | Vigente |
+| 158 | [El recibo de "Registrar gasto" es un comprobante](158-el-recibo-de-gasto-es-un-comprobante.md) | Vigente |
+| 160 | [Inicio móvil: una portada con Tino y los bloques accionables](160-inicio-mobile-una-portada-con-tino.md) | Revertida |
+| 161 | [Día a día: Tino anota, el vacío deja la flecha y ningún gasto deja la cuenta bajo $0](161-dia-a-dia-tino-anota-sin-flecha.md) | Vigente |
+| 162 | ["¿En qué fue?" es un paso y cada gasto dice si fue necesidad o deseo](162-en-que-fue-y-necesidad-o-deseo-en-cada-gasto.md) | Vigente |
+| 163 | [Ninguna cuenta queda por debajo de $0](163-ninguna-cuenta-por-debajo-de-cero.md) | Vigente |
+| 164 | [El límite de una categoría puede ir por subcategoría](164-limite-por-subcategoria.md) | Vigente |
+| 165 | [El 4x1000 según la cuenta, como lo cobra el banco](165-el-4x1000-segun-la-cuenta.md) | Vigente |
+| 166 | [Un ojo por sección](166-un-ojo-por-seccion.md) | Vigente |
+| 167 | [Gastos fijos: el monto de Día a día, las categorías de Colombia y "Otros" sin adornos](167-gastos-fijos-categorias-de-colombia.md) | Vigente |
+| 168 | [Lo importante de cada sección sin desplazar](168-lo-importante-sin-desplazar.md) | Vigente |
+| 169 | [Un avance no es un gasto: la tarjeta presta y la cuenta recibe](169-un-avance-no-es-un-gasto.md) | Vigente |
+| 170 | [Tus llaves a un toque: copiar, los tipos de Bre-B y varias por cuenta](170-tus-llaves-a-un-toque.md) | Vigente |
+| 171 | [Transferir y retirar: lo que importa es a dónde fue el dinero](171-transferir-y-retirar-a-donde-fue-el-dinero.md) | Vigente |
+| 172 | [Las marcas que faltaban: operadores móviles, software, juegos, ViX y dónde se invierte](172-las-marcas-que-faltaban.md) | Vigente |
+| 173 | [Videojuegos en Entretenimiento; Celular sigue solo como gasto fijo](173-videojuegos-en-entretenimiento.md) | Vigente |
+| 174 | [¿Dónde lo guardas?: metas, reservas y fondo dicen en qué bolsillo están](174-donde-lo-guardas.md) | Vigente |
+| 175 | [¿A dónde se paga?: el dato para pagar vive en el pago](175-a-donde-se-paga.md) | Vigente |
+| 176 | [Análisis en dos lentes: tus gastos y tu situación](176-analisis-en-dos-lentes.md) | Vigente |
+| 177 | [El gasto fijo en cuatro pasos con nombre](177-el-gasto-fijo-en-cuatro-pasos-con-nombre.md) | Vigente |
+| 178 | [Elegir es seguir en el gasto fijo](178-elegir-es-seguir-en-el-gasto-fijo.md) | Vigente |
+| 179 | [Gastos en cuatro pestañas: Día a día, Fijos, Deudas y Límites](179-gastos-en-cuatro-pestanas.md) | Vigente |
+| 180 | [La pantalla final de registro es una factura](180-la-pantalla-final-de-registro-es-una-factura.md) | Vigente |
+| 181 | [Inicio en el teléfono: bancos y efectivo, la hamaca que cabe, la luna quieta y la junta sin raya](181-inicio-bancos-y-efectivo-y-la-hamaca-que-cabe.md) | Vigente |
+| 182 | [Gastos en el teléfono: cada cosa con su forma y su color](182-gastos-cada-cosa-con-su-forma-y-su-color.md) | Vigente |
+| 183 | [Gastos que cuadran: navegación, resúmenes, vencimientos, tarjetas y límites](183-gastos-que-cuadran.md) | Vigente |
+| 184 | [Inicio en el teléfono: dos fichas en la banda y "Atención hoy" en filas](184-inicio-dos-fichas-en-la-banda-y-atencion-hoy-en-filas.md) | Vigente |
+| 185 | [Gastos en el teléfono: cada lugar con una sola función](185-gastos-movil-cada-lugar-con-una-funcion.md) | Vigente |
+| 186 | [Movimientos encuentra, hormiga es lo que se repite y lo importante cabe en cualquier teléfono](186-movimientos-encuentra-y-hormiga-por-frecuencia.md) | Vigente |
+| 187 | [Cada pestaña con su cifra y cada vencimiento con su pago](187-cada-pestana-con-su-cifra-y-cada-vencimiento-con-su-pago.md) | Vigente |
+| 188 | [Gastos: la especificación integral](188-gastos-especificacion-integral.md) | Vigente |
+| 189 | [Revisión técnica de Gastos y el motor de deudas](189-revision-tecnica-de-gastos-y-motor-de-deudas.md) | Vigente |
+| 190 | [El plan de deudas del lienzo](190-el-plan-de-deudas-del-lienzo.md) | Vigente |
+| 191 | [Las deudas del lienzo](191-las-deudas-del-lienzo.md) | Vigente |
+| 192 | [Los resúmenes del lienzo](192-los-resumenes-del-lienzo.md) | Vigente |
+| 193 | [El gasto del lienzo](193-el-gasto-del-lienzo.md) | Vigente |
+| 194 | [El historial del lienzo](194-el-historial-del-lienzo.md) | Vigente |
+| 195 | [Los fijos del lienzo](195-los-fijos-del-lienzo.md) | Vigente |
+| 196 | [Los límites del lienzo](196-los-limites-del-lienzo.md) | Vigente |
+| 197 | [Las opciones en una línea](197-las-opciones-en-una-linea.md) | Vigente |
+| 198 | [Gastos accesible](198-gastos-accesibles.md) | Vigente |
+| 199 | [Inicio, Gastos y Movimientos en todos los teléfonos](199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md) | Vigente |
+| 200 | [Movimientos: buscar y filtrar sin perder la lista](200-movimientos-buscar-y-filtrar.md) | Vigente |
+| 201 | [Inicio: el desplegable de bancos no corre la banda](201-inicio-el-desplegable-de-bancos-no-corre-la-banda.md) | Vigente |
+| 202 | [Cada dato en su sitio (Inicio y Gastos en el teléfono)](202-cada-dato-en-su-sitio.md) | Vigente |
+| 203 | [Lo esencial en la fila, el resto en la factura (Inicio y Gastos en el teléfono)](203-lo-esencial-en-la-fila-el-resto-en-la-factura.md) | Vigente |
+| 204 | [Movimientos con la fila de Día a día (teléfono)](204-movimientos-con-la-fila-de-dia-a-dia.md) | Vigente |
+| 205 | [Día a día sin filtro y el ojo junto a la lupa (teléfono)](205-dia-a-dia-sin-filtro-y-el-ojo-junto-a-la-lupa.md) | Vigente |
+| 206 | [Lo de hoy en tarjetas (Día a día, teléfono)](206-lo-de-hoy-en-tarjetas.md) | Revertida |
+| 207 | [Los formularios de deuda](207-los-formularios-de-deuda.md) | Vigente |
+| 208 | [Papel y teclado: los formularios de deuda](208-papel-y-teclado.md) | Vigente |
+| 209 | [Un papel para cada operación de Gastos](209-un-papel-para-cada-operacion.md) | Vigente |
+| 210 | [Mis cuentas y Me deben en papel](210-mis-cuentas-y-me-deben-en-papel.md) | Vigente |
+| 211 | [Calendario y Análisis en el teléfono](211-calendario-y-analisis-en-el-telefono.md) | Vigente |
+| 212 | [Ahorro del lienzo: Todo, la libreta y aportar en papel](212-ahorro-del-lienzo.md) | Vigente |
+| 213 | [Ahorro sin Todo, con la cabecera de Gastos](213-ahorro-sin-todo-como-gastos.md) | Vigente |
+| 214 | [El compromiso del fondo avisa en Inicio](214-compromiso-del-fondo-en-inicio.md) | Vigente |
+| 215 | [Orientación, vacíos y Tino en el teléfono](215-orientacion-vacios-y-tino-en-el-telefono.md) | Vigente |
+| 216 | [Los formularios de Ahorro con la tarjeta viva](216-formularios-de-ahorro-con-la-tarjeta-viva.md) | Vigente |
+| 217 | [¿Dónde lo guardas?: saldo o separado, y el espacio de cada entidad](217-donde-lo-guardas-por-entidad.md) | Vigente |
+| 218 | [Un teclado para cada dato: una sola bandeja y el control según el dato](218-un-teclado-para-cada-dato.md) | Vigente |
+| 219 | [Captura guiada: siempre hay un control abierto y una sola manera de avanzar](219-captura-guiada.md) | Vigente |
+| 220 | [Tino sin fondo en toda la app](220-tino-sin-fondo.md) | Vigente |
+| 221 | [Mostrar centavos, una opción de Configuración](221-mostrar-centavos.md) | Vigente |
+| 222 | [Gastos fijos en cualquier moneda, con la tasa del día](222-gastos-en-cualquier-moneda.md) | Vigente |

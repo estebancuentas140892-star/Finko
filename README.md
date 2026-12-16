@@ -84,13 +84,14 @@ pnpm capturas                # → ../Capturas de la app; otra carpeta: pnpm cap
 | Documento | Propósito |
 |---|---|
 | [`CLAUDE.md`](CLAUDE.md) | **Punto de entrada para Claude Code/Cursor.** Workflow + reglas + estado actual. |
+| [`docs/README.md`](docs/README.md) | **Guía para personas:** dónde buscar cada cosa en la documentación. |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Capas, flujo de datos, reglas innegociables. |
 | [`docs/BOARD.md`](docs/BOARD.md) | Tablero Kanban: tarea en proceso + pendientes por sección de la app. |
 | [`docs/BUGS.md`](docs/BUGS.md) | Registro de errores conocidos. |
 | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | Memoria del proyecto - mes corriente + índice a `docs/changelog/`. |
 | [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) | Convenciones, commits, naming, patrones de código. |
 | [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) | Tokens, componentes, Bento Grid. |
-| [`docs/DECISIONS/`](docs/DECISIONS/) | ADRs (Architecture Decision Records). |
+| [`docs/DECISIONS/`](docs/DECISIONS/README.md) | ADRs (Architecture Decision Records), con índice. |
 
 Reglas ADN y arquitectura detallada: [`CLAUDE.md`](CLAUDE.md) §4 y [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 

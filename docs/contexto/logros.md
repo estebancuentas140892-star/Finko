@@ -10,7 +10,7 @@
 
 ## Sistema de logros (dominio `logros`)
 
-> **Desde el [ADR 101](../DECISIONS/101-finko-del-adulto-decide-no-ensena.md) (2026-10-29) los logros se calculan y se guardan en silencio**: sin "Tu progreso" (`#progreso` redirige a Inicio), sin aviso emergente ni confeti. `logros/index.js` quedó en `initLogros()` y `_evaluarYGuardar()`. La vitrina (`view.js`, `renderProgresoSeccion()`) y su lógica (`agruparVitrina`, `nivelUsuario`) quedan sin pantalla, con sus tests unitarios.
+> **Desde el [ADR 101](../DECISIONS/101-finko-del-adulto-decide-no-ensena.md) (2026-10-29) los logros se calculan y se guardan en silencio**: sin "Tu progreso" (`#progreso` redirige a Inicio), sin aviso emergente ni confeti. `logros/index.js` quedó en `initLogros()` y `_evaluarYGuardar()`. La vitrina y su lógica (`view.js`, `agruparVitrina`, `nivelUsuario`, `resumenProgreso`) se retiraron del código en ORD.1 (2026-12-16) por no tener pantalla.
 
 - **Objetivo**          : gamificación ligera de hábitos: catálogo de logros con evaluación automática, toast con confetti al desbloquear y la lente "Tu progreso" (`#progreso`, APR.1d).
 - **Estado actual**     : estable. **Logros v2 completa** ([ADR 032](../DECISIONS/032-logros-v2-niveles-y-habitos.md) Aceptada el 2026-07-09): LG.2b (2026-07-09), LG.2c (2026-07-12), LG.2e (2026-08-13, familia comportamiento con un solo logro, `hormiga-a-raya`) y **LG.2d cerrada el 2026-08-13** (mudanza a Análisis + tarjeta en Inicio; el [ADR 022](../DECISIONS/022-vitrina-de-logros-en-ajustes.md) pasa a Superada). Catálogo: 18 logros (antes 11), familias `registro` 6, `metas` 1, `deudas` 2, `comportamiento` 1. La vitrina **dibuja 12 elementos** (8 logros sueltos + 4 familias), y ese es el denominador de "X de Y" en las dos superficies desde MOV.20a.
@@ -29,19 +29,11 @@
 | Gasto hormiga por mes (LG.2e) | `modules/dominio/logros/logic.js` | `gastoHormigaMes()`, helper interno `_hormigaPorMes()` | ~195 |
 | Bajada de hormiga vs promedio de 3 meses (memoizada por gastos) | `modules/dominio/logros/logic.js` | `hormigaALaRaya()`, `_hormigaALaRayaMemo` | ~237, ~255 |
 | Evaluación (ids cumplidos ahora, try/catch por logro) | `modules/dominio/logros/logic.js` | `evaluarLogros()` | ~447 |
-| Estado render-ready de la vitrina (incluye familia/nivel) | `modules/dominio/logros/logic.js` | `estadoLogros()` | ~480 |
-| Agrupación por familia (una tarjeta por familia) | `modules/dominio/logros/logic.js` | `agruparVitrina()` | ~535 |
-| Conteo de la vitrina agrupada (denominador y numerador de "X de Y", R88) | `modules/dominio/logros/logic.js` | `conteoVitrina()` | ~573 |
-| "Te falta" y "Ya los tienes", con el mismo criterio que el conteo (ficha 17, G4) | `modules/dominio/logros/logic.js` | `partirVitrina()`, `_conseguido()` | |
-| Destino del encargo de cada pendiente (ficha 17, G3) y su enlace | `logic.js` / `view.js` | campo `ir` en `LOGROS`, `_hint()` | |
 | El aviso lleva a Tu progreso (H9) | `modules/dominio/logros/index.js` | `.logro-toast__ver`, `_enProgreso()` | |
-| Nivel de usuario derivado del conteo (nombres provisionales, tramo superior min 16) | `modules/dominio/logros/logic.js` | `nivelUsuario()`, `NIVELES_USUARIO` | ~625 |
 | Detección + persistencia + toast (cola de a uno) | `modules/dominio/logros/index.js` | `_checkYMostrar()`, `_encolarToast()` | ~59, ~97 |
 | Confetti (24 piezas, ajuste mobile por bottom-nav) | `modules/dominio/logros/index.js` | `_lanzarConfetti()` | ~193 |
-| Lente "Tu progreso" (nivel con escala, lo que sabes, lo que haces, semanas activas; APR.1d) | `modules/dominio/logros/view.js` | `renderProgresoSeccion()`, `_renderFamiliaItem()` | ~22 |
-| Nivel con unidades + logros (un paso por cada uno, ADR 092 D3) | `modules/dominio/logros/logic.js` | `resumenProgreso()` | final del archivo |
 
-**Recursos**: emojis por logro (se conservan por ADR 025 D6). CSS: `.logro-toast*`, `.confetti-piece` (nudges.css/base.css), `.logros-lista`, `.logro-item*` (config.css, origen histórico del ADR 022; reusadas tal cual en las dos superficies vigentes), `.logros-grupo` (config.css) y `.logro-toast__ver` (nudges.css). Estado: `S.logros` (`string[]` de ids, orden de inserción = orden de desbloqueo).
+**Recursos**: emojis por logro (se conservan por ADR 025 D6). CSS: `.logro-toast*`, `.confetti-piece` (nudges.css/base.css) y `.logro-toast__ver` (nudges.css). Los estilos de la vitrina (`.logros-lista`, `.logro-item*`, `.logros-grupo`) se retiraron en ORD.1. Estado: `S.logros` (`string[]` de ids, orden de inserción = orden de desbloqueo).
 
 **Dependencias y relaciones**: escucha `state:change` (re-evalúa y re-renderiza) y `onboarding:completado` (toast retrasado 4 s, NAV.C/ADR 024 D6). El shell expone `#panel-analisis-progreso` junto a `#panel-analisis` y `#panel-progreso-inicio` dentro del bento de Inicio, porque ni `analisis` ni `resumen` pueden importar `logros` (ADN 10, mismo mecanismo que el ADR 022 estableció para Ajustes). No emite eventos propios. Sin imports de otros dominios: los `eval` leen `S` directo; los evaluadores de la familia "registro" (LG.2c) importan `hoy()` de `infra/utils.js` (infra, no dominio, permitido) para obtener la fecha actual, y los de "deudas" comparan `c.tipo === 'deuda-entidad' || 'deuda-personal'` como literales en vez de importar `esDeuda()` de `compromisos/logic.js`.
 
@@ -58,6 +50,7 @@
 
 **Cambios realizados**:
 
+- 2026-12-16 (ORD.1): se retiran la vitrina y el nivel sin pantalla (`view.js`, `estadoLogros`, `agruparVitrina`, `conteoVitrina`, `partirVitrina`, `nivelUsuario`, `resumenProgreso`, `FAMILIAS`) y sus estilos.
 - 2026-11-15 SUS.2b ([ADR 147](../DECISIONS/147-gusto-o-necesidad-hormiga-sin-adivinar.md) D6): hormiga deja de ser toda compra de hasta el tope: es lo pequeño que es un gusto, o que "depende" y se repite 3 veces en 30 días por concepto (`gastosHormiga()`, sobre todo el historial). "Hormiga a raya" compara esa cifra. Una necesidad (Salud, Hogar, lo que el usuario contestó) nunca cuenta.
 
 - 2026-10-29 (APR.7, ADR 101): sin vitrina ni avisos; los logros se siguen guardando.

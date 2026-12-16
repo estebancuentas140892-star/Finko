@@ -1,29 +1,19 @@
 /**
- * tests/unit/logros.test.js - cobertura de evaluarLogros(), estadoLogros()
- * y "Tu progreso" (LG.2d, ADR 032 D6): apartado de Análisis + tarjeta de
- * Inicio. El ADR 022 (vitrina en Ajustes) quedó Superada.
- *
- * El toast y confetti (index.js) requieren DOM completo y se verifican
- * manualmente en la app; las dos superficies se prueban con happy-dom.
+ * tests/unit/logros.test.js - cobertura de evaluarLogros(), el catálogo
+ * LOGROS y sus derivaciones (constancia, hormiga). Desde el ADR 101 los
+ * logros se calculan y se guardan en silencio: la vitrina y "Tu progreso"
+ * se retiraron del código en ORD.1.
  */
 
 import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
 import {
-  evaluarLogros, estadoLogros, LOGROS,
-  FAMILIAS, agruparVitrina, conteoVitrina, partirVitrina, nivelUsuario, NIVELES_USUARIO,
+  evaluarLogros, LOGROS,
   mesCompleto, rachaMesesCompletos, deudasSaldadas,
   gastoHormigaMes, hormigaALaRaya,
-  UMBRAL_GASTO_HORMIGA, UMBRAL_HORMIGA_RELEVANTE, resumenProgreso,
+  UMBRAL_GASTO_HORMIGA, UMBRAL_HORMIGA_RELEVANTE,
 } from '../../modules/dominio/logros/logic.js';
-import { renderProgresoSeccion } from '../../modules/dominio/logros/view.js';
-import { S, createInitialState } from '../../modules/core/state.js';
+import { createInitialState } from '../../modules/core/state.js';
 import { SECTIONS } from '../../modules/infra/router.js';
-
-// Items visibles de la vitrina: los singles pasan tal cual y cada familia
-// colapsa a una tarjeta (LG.2b, ADR 032).
-const N_SINGLES  = LOGROS.filter(l => !l.familia).length;
-const N_FAMILIAS = new Set(LOGROS.filter(l => l.familia).map(l => l.familia)).size;
-const N_ITEMS_VITRINA = N_SINGLES + N_FAMILIAS;
 
 // ── Helpers ───────────────────────────────────────────────────────
 
@@ -294,11 +284,10 @@ describe('LOGROS - integridad de la tabla', () => {
     ]);
   });
 
-  test('toda familia declarada existe en FAMILIAS y sus niveles son 1..N sin huecos (ADR 032 D1)', () => {
+  test('los niveles de cada familia son 1..N sin huecos (ADR 032 D1)', () => {
     const porFamilia = new Map();
     for (const l of LOGROS) {
       if (!l.familia) continue;
-      expect(FAMILIAS[l.familia], `familia "${l.familia}" de ${l.id} sin metadata`).toBeDefined();
       expect(typeof l.nivel, `nivel de ${l.id}`).toBe('number');
       if (!porFamilia.has(l.familia)) porFamilia.set(l.familia, []);
       porFamilia.get(l.familia).push(l.nivel);
@@ -311,185 +300,9 @@ describe('LOGROS - integridad de la tabla', () => {
   });
 });
 
-// ── agruparVitrina() (LG.2b, ADR 032 D1) ──────────────────────────
+// ── Ficha 17 de MOV.1: los encargos llevan a su sección ──────────────
 
-describe('agruparVitrina()', () => {
-  test('colapsa cada familia a una entrada y deja los singles tal cual', () => {
-    const items = agruparVitrina(estadoLogros(estado(), []));
-    expect(items).toHaveLength(N_ITEMS_VITRINA);
-    expect(items.filter(i => i.tipo === 'familia')).toHaveLength(N_FAMILIAS);
-    expect(items.filter(i => i.tipo === 'logro')).toHaveLength(N_SINGLES);
-  });
-
-  test('la familia aparece en la posición de su primer nivel (orden de catálogo)', () => {
-    const items = agruparVitrina(estadoLogros(estado(), []));
-    // primer-gasto es el 2.º logro del catálogo: la familia registro va 2.ª.
-    expect(items[1].tipo).toBe('familia');
-    expect(items[1].familia).toBe('registro');
-  });
-
-  test('sin niveles desbloqueados: actual null y siguiente = nivel 1', () => {
-    const items = agruparVitrina(estadoLogros(estado(), []));
-    const reg = items.find(i => i.tipo === 'familia' && i.familia === 'registro');
-    expect(reg.actual).toBeNull();
-    expect(reg.siguiente.id).toBe('primer-gasto');
-    expect(reg.desbloqueados).toBe(0);
-    expect(reg.totalNiveles).toBe(6);
-  });
-
-  test('con nivel 1 ganado: actual = nivel 1 y siguiente = nivel 2 con su progreso', () => {
-    const s = estado({ gastos: Array.from({ length: 4 }, (_, i) => ({ id: String(i) })) });
-    const items = agruparVitrina(estadoLogros(s, []));
-    const reg = items.find(i => i.tipo === 'familia' && i.familia === 'registro');
-    expect(reg.actual.id).toBe('primer-gasto');
-    expect(reg.siguiente.id).toBe('diez-gastos');
-    expect(reg.siguiente.progreso).toEqual({ actual: 4, meta: 10 });
-    expect(reg.desbloqueados).toBe(1);
-  });
-
-  test('familia completa: siguiente es null', () => {
-    const idsRegistro = [
-      'primer-gasto', 'diez-gastos', 'mes-completo',
-      'tres-meses-seguidos', 'seis-meses-seguidos', 'doce-meses-seguidos',
-    ];
-    const items = agruparVitrina(estadoLogros(estado(), idsRegistro));
-    const reg = items.find(i => i.tipo === 'familia' && i.familia === 'registro');
-    expect(reg.actual.id).toBe('doce-meses-seguidos');
-    expect(reg.siguiente).toBeNull();
-    expect(reg.desbloqueados).toBe(6);
-  });
-
-  test('el nombre de la familia sale de FAMILIAS', () => {
-    const items = agruparVitrina(estadoLogros(estado(), []));
-    const reg = items.find(i => i.tipo === 'familia' && i.familia === 'registro');
-    expect(reg.nombre).toBe('Constancia de registro');
-  });
-
-  test('entrada inválida devuelve lista vacía', () => {
-    expect(agruparVitrina(null)).toEqual([]);
-  });
-});
-
-// ── conteoVitrina() (R88, bloque de Logros del handoff móvil) ─────
-
-describe('conteoVitrina()', () => {
-  test('el total es el de la vitrina agrupada, no el del catálogo', () => {
-    const { total } = conteoVitrina(agruparVitrina(estadoLogros(estado(), [])));
-    expect(total).toBe(N_ITEMS_VITRINA);
-    expect(total).toBeLessThan(LOGROS.length);
-  });
-
-  test('una familia con varios niveles ganados cuenta como un solo conseguido', () => {
-    const unNivel  = conteoVitrina(agruparVitrina(estadoLogros(estado(), ['primer-gasto'])));
-    const dosNiveles = conteoVitrina(agruparVitrina(estadoLogros(estado(), ['primer-gasto', 'diez-gastos'])));
-    expect(dosNiveles.conseguidos).toBe(unNivel.conseguidos);
-    expect(dosNiveles.total).toBe(unNivel.total);
-  });
-
-  test('un logro suelto desbloqueado suma uno', () => {
-    const sin = conteoVitrina(agruparVitrina(estadoLogros(estado(), [])));
-    const con = conteoVitrina(agruparVitrina(estadoLogros(estado(), ['soñador'])));
-    expect(con.conseguidos).toBe(sin.conseguidos + 1);
-  });
-
-  test('el conseguido nunca pasa del total', () => {
-    const todo = conteoVitrina(agruparVitrina(estadoLogros(estado(), LOGROS.map(l => l.id))));
-    expect(todo.conseguidos).toBe(todo.total);
-  });
-
-  test('tolera entradas invalidas', () => {
-    expect(conteoVitrina(null)).toEqual({ conseguidos: 0, total: 0 });
-    expect(conteoVitrina(undefined)).toEqual({ conseguidos: 0, total: 0 });
-  });
-});
-
-// ── nivelUsuario() (LG.2b, ADR 032 D5) ────────────────────────────
-
-describe('nivelUsuario()', () => {
-  test('0 logros: primer nivel del catálogo', () => {
-    expect(nivelUsuario(0).nombre).toBe(NIVELES_USUARIO[0].nombre);
-  });
-
-  test('los umbrales del ADR 032 D5 se respetan en los bordes', () => {
-    expect(nivelUsuario(2).min).toBe(0);
-    expect(nivelUsuario(3).min).toBe(3);
-    expect(nivelUsuario(5).min).toBe(3);
-    expect(nivelUsuario(6).min).toBe(6);
-    expect(nivelUsuario(10).min).toBe(10);
-    expect(nivelUsuario(14).min).toBe(14);
-    // Umbral superior recalibrado en LG.2e: el catálogo cerró en 18 logros.
-    expect(nivelUsuario(16).min).toBe(16);
-    expect(nivelUsuario(50).min).toBe(16);
-  });
-
-  test('entrada inválida cae al primer nivel', () => {
-    expect(nivelUsuario(NaN).min).toBe(0);
-    expect(nivelUsuario(-3).min).toBe(0);
-  });
-
-  test('NIVELES_USUARIO está ordenado por min ascendente', () => {
-    const mins = NIVELES_USUARIO.map(n => n.min);
-    expect(mins).toEqual([...mins].sort((a, b) => a - b));
-  });
-
-  test('el tramo superior es alcanzable sin el 100 % del catálogo (LG.2e)', () => {
-    expect(NIVELES_USUARIO[NIVELES_USUARIO.length - 1].min).toBeLessThan(LOGROS.length);
-  });
-});
-
-// ── estadoLogros() (LG.1b, ADR 022) ───────────────────────────────
-
-describe('estadoLogros()', () => {
-  test('devuelve todos los logros del catálogo con su estado', () => {
-    const res = estadoLogros(estado(), []);
-    expect(res).toHaveLength(LOGROS.length);
-    expect(res.every(l => l.desbloqueado === false)).toBe(true);
-  });
-
-  test('un logro persistido queda desbloqueado aunque el estado retroceda', () => {
-    // El usuario borró todos sus gastos: primer-gasto ya no se cumple en
-    // vivo, pero el logro ganado no se revoca.
-    const res = estadoLogros(estado(), ['primer-gasto']);
-    const pg = res.find(l => l.id === 'primer-gasto');
-    expect(pg.desbloqueado).toBe(true);
-  });
-
-  test('un logro cumplido en vivo cuenta como desbloqueado aunque no esté persistido', () => {
-    const s = estado({ onboarded: true });
-    const res = estadoLogros(s, []);
-    expect(res.find(l => l.id === 'primer-paso').desbloqueado).toBe(true);
-  });
-
-  test('los pendientes de conteo exponen progreso parcial', () => {
-    const s = estado({
-      gastos:  Array.from({ length: 7 }, (_, i) => ({ id: String(i) })),
-      cuentas: [{ id: '1', activa: true }, { id: '2', activa: true }],
-    });
-    const res = estadoLogros(s, []);
-    expect(res.find(l => l.id === 'diez-gastos').progreso).toEqual({ actual: 7, meta: 10 });
-    expect(res.find(l => l.id === 'diversificador').progreso).toEqual({ actual: 2, meta: 3 });
-  });
-
-  test('un logro desbloqueado no expone progreso (ya no aplica)', () => {
-    const s = estado({
-      gastos: Array.from({ length: 12 }, (_, i) => ({ id: String(i) })),
-    });
-    const res = estadoLogros(s, []);
-    const dg = res.find(l => l.id === 'diez-gastos');
-    expect(dg.desbloqueado).toBe(true);
-    expect(dg.progreso).toBeNull();
-  });
-
-  test('los binarios no exponen progreso', () => {
-    const res = estadoLogros(estado(), []);
-    expect(res.find(l => l.id === 'primer-gasto').progreso).toBeNull();
-    expect(res.find(l => l.id === 'fondo-emergencia').progreso).toBeNull();
-  });
-});
-
-// ── Ficha 17 de MOV.1: los encargos llevan y la vitrina se parte ──────
-
-describe('ficha 17 de MOV.1 (G3 y G4)', () => {
+describe('ficha 17 de MOV.1 (G3)', () => {
   test('cada destino de un hint es una sección que existe y su rótulo está en el hint', () => {
     const conDestino = LOGROS.filter(l => l.ir);
     expect(conDestino.length).toBeGreaterThanOrEqual(8);
@@ -505,151 +318,6 @@ describe('ficha 17 de MOV.1 (G3 y G4)', () => {
     }
   });
 
-  test('"Te falta" y "Ya los tienes" usan el criterio del conteo y el orden del catálogo', () => {
-    const vitrina = agruparVitrina(estadoLogros(estado(), ['primer-paso', 'primer-gasto', 'tesorero']));
-    const { faltan, tienes } = partirVitrina(vitrina);
-    expect(faltan.length + tienes.length).toBe(vitrina.length);
-    expect(tienes).toHaveLength(conteoVitrina(vitrina).conseguidos);
-    // La familia con un nivel ya está en "Ya los tienes", como en el conteo.
-    expect(tienes.some(it => it.tipo === 'familia' && it.familia === 'registro')).toBe(true);
-    const orden = (lista) => lista.map(it => vitrina.indexOf(it));
-    expect(orden(tienes)).toEqual([...orden(tienes)].sort((a, b) => a - b));
-    expect(orden(faltan)).toEqual([...orden(faltan)].sort((a, b) => a - b));
-  });
-
-  test('con todo conseguido no queda nada que falte', () => {
-    const { faltan } = partirVitrina(agruparVitrina(estadoLogros(estado(), LOGROS.map(l => l.id))));
-    expect(faltan).toEqual([]);
-    expect(partirVitrina(null)).toEqual({ faltan: [], tienes: [] });
-  });
-});
-
-// ── renderProgresoSeccion() (lente "Tu progreso", APR.1d, happy-dom) ────
-// Reemplaza al apartado de Análisis y a la tarjeta compacta de Inicio que se
-// retiraron (ADR 092 D4): sus pruebas se trasladan a la superficie nueva con
-// la misma intención. Las dos que no tienen sujeto (el <details> abierto entre
-// renders y la tarjeta oculta sin logros) se reemplazan por su equivalente.
-
-describe('renderProgresoSeccion()', () => {
-  beforeEach(() => {
-    document.body.innerHTML = '<div id="panel-progreso"></div>';
-    const base = createInitialState();
-    for (const k of Object.keys(base)) S[k] = base[k];
-  });
-
-  const panel = () => document.getElementById('panel-progreso');
-
-  test('pinta el nivel y la vitrina agrupada en "Lo que haces"', () => {
-    S.logros = ['primer-paso', 'primer-gasto'];
-    renderProgresoSeccion();
-    expect(panel().textContent).toContain('Tu nivel');
-    expect(panel().textContent).toContain(`${2} de ${N_ITEMS_VITRINA} logros`);
-    // LG.2b: cada familia colapsa a una tarjeta; singles pasan tal cual.
-    expect(panel().querySelectorAll('.logro-item')).toHaveLength(N_ITEMS_VITRINA);
-    expect(panel().querySelectorAll('.logro-item--on')).toHaveLength(2);
-  });
-
-  test('lo pendiente va bajo "Te falta" con su encargo enlazado; lo conseguido, bajo "Ya los tienes"', () => {
-    S.logros = ['primer-paso', 'tesorero'];
-    renderProgresoSeccion();
-    expect(panel().querySelector('#logros-faltan').textContent).toBe('Te falta');
-    expect(panel().querySelector('#logros-tienes').textContent).toBe('Ya los tienes');
-    expect(panel().querySelectorAll('[aria-labelledby="logros-tienes"] > .logro-item')).toHaveLength(2);
-    const enlace = panel().querySelector('[aria-labelledby="logros-faltan"] a[href="#presupuesto"]');
-    expect(enlace.textContent).toBe('Límites');
-    expect(panel().querySelector('a[href="#compromisos"]').closest('.logro-item').textContent).toContain('Deuda bajo control');
-  });
-
-  test('sin nada conseguido no se pinta "Ya los tienes"', () => {
-    S.logros = [];
-    S.onboarded = false;
-    renderProgresoSeccion();
-    expect(panel().querySelector('#logros-tienes')).toBeNull();
-    expect(panel().querySelector('#logros-faltan')).not.toBeNull();
-  });
-
-  test('los desbloqueados muestran desc y los pendientes muestran hint', () => {
-    S.logros = ['primer-gasto'];
-    renderProgresoSeccion();
-    expect(panel().textContent).toContain('Registraste tu primer gasto.');
-    expect(panel().textContent).toContain('Registra 10 gastos: el hábito es lo que cuenta.');
-  });
-
-  test('la familia con un nivel ganado muestra el chip de nivel y el siguiente objetivo', () => {
-    S.logros = ['primer-gasto'];
-    renderProgresoSeccion();
-    expect(panel().textContent).toContain('Constancia de registro');
-    expect(panel().textContent).toContain('Nivel 1 de 6');
-    expect(panel().textContent).toContain('Siguiente:');
-  });
-
-  test('los pendientes de conteo muestran barra y texto de progreso', () => {
-    S.gastos = Array.from({ length: 4 }, (_, i) => ({ id: String(i) }));
-    renderProgresoSeccion();
-    const barras = panel().querySelectorAll('.logro-item .progress[role="progressbar"]');
-    expect(barras.length).toBeGreaterThan(0);
-    expect(panel().textContent).toContain('4 de 10');
-  });
-
-  test('las unidades que ya sabes suman pasos al nivel, igual que un logro (ADR 092 D3)', () => {
-    S.logros = ['primer-paso', 'primer-gasto'];
-    S.aprende = { hechas: { 'u3-l1': 'x', 'u3-l2': 'x', 'u3-l3': 'x', 'u3-l4': 'x' }, sabidas: ['u1'], semanas: [], enCurso: null };
-    renderProgresoSeccion();
-    expect(panel().textContent).toContain('Sumas 4 pasos: 2 unidades que ya sabes y 2 logros');
-    expect(panel().textContent).toContain('2 de 9 unidades');
-    expect(resumenProgreso(S).nivel.nombre).toBe('Brote');
-  });
-
-  test('la cifra de "Lo que haces" cuadra con las tarjetas dibujadas (R88)', () => {
-    S.logros = ['primer-gasto', 'diez-gastos', 'soñador'];
-    renderProgresoSeccion();
-    const activas = panel().querySelectorAll('.logro-item--on').length;
-    const items   = panel().querySelectorAll('.logro-item').length;
-    expect(panel().textContent).toContain(`${activas} de ${items} logros`);
-    expect(items).toBe(N_ITEMS_VITRINA);
-  });
-
-  test('no-op si el contenedor no existe', () => {
-    document.body.innerHTML = '';
-    expect(() => renderProgresoSeccion()).not.toThrow();
-  });
-});
-
-describe('resumenProgreso() (APR.1d, ADR 092 D3)', () => {
-  beforeEach(() => {
-    const base = createInitialState();
-    for (const k of Object.keys(base)) S[k] = base[k];
-  });
-
-  test('sin nada hecho: Semilla, y faltan pasos para el siguiente nivel', () => {
-    const r = resumenProgreso(S);
-    expect(r).toMatchObject({ logros: 0, unidades: 0, pasos: 0, faltan: 3 });
-    expect(r.nivel.nombre).toBe('Semilla');
-    expect(r.siguiente.nombre).toBe('Brote');
-  });
-
-  test('con el catálogo completo y todas las unidades no queda nivel siguiente', () => {
-    S.logros = LOGROS.map(l => l.id);
-    S.aprende = { hechas: {}, sabidas: ['u1', 'u2', 'u3', 'u4', 'u5', 'u6', 'u7', 'u8', 'u9'], semanas: [], enCurso: null };
-    const r = resumenProgreso(S);
-    expect(r.siguiente).toBeNull();
-    expect(r.faltan).toBe(0);
-    // Sigue cumpliéndose sin el 100 % del catálogo: con las unidades sobra.
-    expect(r.pasos).toBeGreaterThan(NIVELES_USUARIO[NIVELES_USUARIO.length - 1].min);
-  });
-
-  test('repasar no suma: una lección hecha dos veces es una sola fecha', () => {
-    S.aprende = { hechas: { 'u3-l1': 'x', 'u3-l2': 'x', 'u3-l3': 'x', 'u3-l4': 'x' }, sabidas: [], semanas: [], enCurso: null };
-    expect(resumenProgreso(S).unidades).toBe(1);
-  });
-
-  test('las semanas activas unen lo guardado con las semanas de tus gastos y nunca vuelven a cero', () => {
-    S.aprende = { hechas: {}, sabidas: [], semanas: ['2026-W38'], enCurso: null };
-    S.gastos = [{ fecha: '2026-10-24' }, { fecha: '2026-10-23' }, { fecha: '2026-09-28' }];
-    expect(resumenProgreso(S).semanas).toBe(3);
-    S.gastos = [];
-    expect(resumenProgreso(S).semanas).toBe(1);
-  });
 });
 
 // ── mesCompleto() (LG.2c, ADR 032 D3) ─────────────────────────────
@@ -1043,13 +711,6 @@ describe('evaluarLogros() - familia comportamiento (LG.2e)', () => {
     expect(evaluarLogros(s)).not.toContain('hormiga-a-raya');
   });
 
-  test('la familia comportamiento colapsa a una tarjeta en la vitrina', () => {
-    const items = agruparVitrina(estadoLogros(estado(), []));
-    const fam = items.find(i => i.tipo === 'familia' && i.familia === 'comportamiento');
-    expect(fam.nombre).toBe(FAMILIAS.comportamiento.nombre);
-    expect(fam.totalNiveles).toBe(1);
-    expect(fam.siguiente.id).toBe('hormiga-a-raya');
-  });
 });
 
 // ── APR.1b: el tope de gasto pequeño es configurable (ADR 092, dudas) ─────────
