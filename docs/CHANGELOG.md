@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(fijos): MON.1, gastos fijos en cualquier moneda · 2026-12-16
+
+[ADR 222](DECISIONS/222-gastos-en-cualquier-moneda.md), ficha [gastos](contexto/gastos.md). Reemplaza la tasa escrita a mano de USD.2 (nunca llegó a producción).
+- "¿Te lo cobran en otra moneda?" abre una lista con las 13 más usadas y todas las de Frankfurter (`infra/monedas.js`: nombre, símbolo y decimales salen de `Intl`). Al escribir el valor, la tasa del día llega sola: el dólar con la TRM del Banco de la República; el resto, la referencia de Frankfurter. Sin red, la última guardada o la que escribas.
+- Las tasas viven en `S.config.cotizaciones` (`infra/cotizaciones.js`): una consulta por moneda cada 12 horas como mucho, con su fecha, su fuente y el aviso de desactualizada (más de 4 días). El cruce por el dólar solo con fechas a 3 días o menos, y se dice. Nunca se guarda una tasa en cero.
+- Pagar abre "¿Cuánto te cobraron?" (`ui/cobro-moneda.js`): una tasa por moneda y lo estimado de cada fijo, que se corrige con lo que cobró el banco. El gasto guarda `monto` (lo real), `montoEstimado`, `moneda`, `montoOriginal`, `tasaCambio`, `tasaFecha`, `tasaIndirecta` y `periodo`; repartido entre cuentas, las partes suman exacto.
+- Los campos `montoUSD` y `tasaUSD` de USD.1 y USD.2 pasan a `montoOriginal` y `tasaCambio` (con `moneda`, `tasaFecha`, `tasaFuente`, `tasaIndirecta`). Sin migración: no hay datos en producción con los de antes. CSP con `connect-src https://api.frankfurter.dev`; Política de privacidad 4.4 (cambio menor). SW v941.
+
 ### feat(config): CEN.1, "Mostrar centavos" · 2026-12-16
 
 - Configuración trae "Mostrar centavos" (`S.config.centavos`, apagado por defecto; en el teléfono, la fila "Centavos"). Apagado, todo sigue redondeado. Encendido, `f()` dice los centavos solo si los hay ("$5.000,60"; lo redondo, "$5.000") y la lectura en palabras dice "con sesenta centavos".

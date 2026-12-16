@@ -6,7 +6,7 @@
  * - Sin DOM. Sin S directo. Testeable en Node/Vitest sin mocks de navegador.
  */
 
-import { leerDecimal as leerDolares, pesosDeDolares } from '../../../infra/dolares.js';
+import { leerDecimal, pesosDe, esCodigoMoneda, infoMoneda, MONEDA_BASE } from '../../../infra/monedas.js';
 import { FRECUENCIAS, CATEGORIAS_AGENDA_NO_ESENCIALES, CATEGORIAS_DEUDA, CATEGORIAS_DEUDA_PERSONAL, ICONOS_CATEGORIA_PERSONALIZADA, esCategoriaAgenda } from '../../../core/constants.js';
 import { ocurrenciasEnRango } from '../../../infra/vencimientos.js';
 import { marcaEnCategoriaAgenda, marcaPorId } from '../../../infra/marcas.js';
@@ -518,9 +518,11 @@ export function validarCompromiso(datos, personalizadasFijo = []) {
 
   if (datos.tipo === 'fijo') {
     const monto = Number(datos.monto);
-    // USD.1: en dólares, los pesos salen del valor y la tasa (sus errores, abajo).
-    const enDolares = datos.moneda === 'USD';
-    if (!enDolares && (isNaN(monto) || monto <= 0)) {
+    // MON.1 (ADR 222): en otra moneda, los pesos salen del valor y la tasa
+    // (sus errores, abajo). Sin `moneda`, en pesos como siempre.
+    const moneda = String(datos.moneda || MONEDA_BASE).toUpperCase();
+    const enOtra = moneda !== MONEDA_BASE;
+    if (!enOtra && (isNaN(monto) || monto <= 0)) {
       errores.push('Escribe cuánto pagas. Por ejemplo: 85.000');
     }
     // GAS.12d (ADR 187 D4): la fecha del primer pago es opcional.
@@ -531,11 +533,12 @@ export function validarCompromiso(datos, personalizadasFijo = []) {
       && !personalizadasFijo.some(c => c.nombre === datos.categoria)) {
       errores.push('Elige una categoría de la lista.');
     }
-    // USD.1: en dólares hacen falta el valor y a cuánto está el dólar.
-    const usd = datos.moneda === 'COP' ? '' : String(datos.montoUSD ?? '').trim();
-    const tasaUSD = leerDolares(datos.tasaUSD) ?? 0;
-    if ((usd || enDolares) && leerDolares(usd) === null) errores.push('Escribe el valor en dólares. Por ejemplo: 15,99');
-    if ((usd || enDolares) && !(tasaUSD > 0)) errores.push('Escribe a cuánto está el dólar hoy. Por ejemplo: 4.000');
+    // MON.1: en otra moneda hacen falta la moneda, el valor y la tasa.
+    if (enOtra && !esCodigoMoneda(moneda)) errores.push('Elige la moneda de la lista.');
+    else if (enOtra) {
+      if (leerDecimal(datos.montoOriginal) === null) errores.push(`Escribe cuánto te cobran en ${moneda}. Por ejemplo: 15,99`);
+      if (!(leerDecimal(datos.tasaCambio) > 0)) errores.push(`Escribe a cuánto está el ${infoMoneda(moneda).nombre.toLowerCase()} en pesos. Por ejemplo: 4.000`);
+    }
   } else if (esDeuda(datos.tipo)) {
     const saldo = Number(datos.saldoTotal);
     if (isNaN(saldo) || saldo <= 0) {
@@ -650,8 +653,8 @@ export function detectarDeudaCreciente(datos) {
 
 // ── TRANSFORMACIÓN ───────────────────────────────────────────────
 
-// USD.1: los dólares viven en infra (los leen agenda y el registro del pago).
-export { leerDecimal as leerDolares, pesosDeDolares, textoDolares } from '../../../infra/dolares.js';
+// MON.1: las monedas viven en infra (las leen agenda y el registro del pago).
+export { leerDecimal, pesosDe, textoEnMoneda } from '../../../infra/monedas.js';
 
 
 /**
@@ -719,14 +722,21 @@ export function normalizarCompromiso(datos, personalizadasFijo = []) {
       : null;
 
     base.monto = Number(datos.monto);
-    // USD.1: un cobro en dólares guarda el valor y la tasa; `monto` sigue
-    // siendo los pesos (todo lo demás lo lee). Siempre explícitos: editar()
-    // mezcla shallow y quitarlo debe escribir el null.
-    const montoUSD = datos.moneda === 'COP' ? null : leerDolares(datos.montoUSD);
-    const tasaUSD = leerDolares(datos.tasaUSD) ?? 0;
-    base.montoUSD = montoUSD && tasaUSD > 0 ? montoUSD : null;
-    base.tasaUSD = base.montoUSD ? tasaUSD : null;
-    if (base.montoUSD) base.monto = pesosDeDolares(base.montoUSD, base.tasaUSD);
+    // MON.1 (ADR 222): un cobro en otra moneda guarda la moneda, el valor y
+    // la tasa con su fecha y su fuente; `monto` sigue siendo los pesos
+    // estimados (todo lo demás lo lee). Siempre explícitos: editar() mezcla
+    // shallow y volver a pesos debe escribir los null.
+    const moneda = String(datos.moneda || MONEDA_BASE).toUpperCase();
+    const original = moneda !== MONEDA_BASE && esCodigoMoneda(moneda) ? leerDecimal(datos.montoOriginal) : null;
+    const tasa = leerDecimal(datos.tasaCambio) ?? 0;
+    const enOtra = Boolean(original) && tasa > 0;
+    base.moneda = enOtra ? moneda : null;
+    base.montoOriginal = enOtra ? original : null;
+    base.tasaCambio = enOtra ? tasa : null;
+    base.tasaFecha = enOtra && /^\d{4}-\d{2}-\d{2}$/.test(String(datos.tasaFecha ?? '')) ? datos.tasaFecha : null;
+    base.tasaFuente = enOtra ? (String(datos.tasaFuente ?? '') || 'usuario') : null;
+    base.tasaIndirecta = enOtra ? String(datos.tasaIndirecta) === 'true' : null;
+    if (enOtra) base.monto = pesosDe(original, tasa);
     base.categoria = categoria;
     base.marcaId = marca ? marca.id : null;
     // GAS.12d (ADR 187 D4): la fecha del primer pago, si se dio; el día de

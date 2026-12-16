@@ -270,12 +270,14 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  *                                       cuenta desde el alta, como antes. Sin migración.
  *
  * @property {number} [monto]            COP. Cuota fija mensual. Solo para tipo='fijo'.
- * @property {number|null} [montoUSD]    USD.1, solo tipo='fijo': el valor en dólares de
- *                                       un cobro en dólares (con centavos). Con él,
- *                                       `monto` son sus pesos a `tasaUSD`. Ausente o
- *                                       null: se cobra en pesos. Sin migración.
- * @property {number|null} [tasaUSD]     USD.1: pesos por dólar. La da el usuario y la
- *                                       ajusta cada pago (lo pagado entre `montoUSD`).
+ * @property {string|null} [moneda]     MON.1 (ADR 222), solo tipo='fijo': ISO 4217 del
+ *                                       cobro ('USD', 'EUR'...). Ausente o null: en pesos.
+ * @property {number|null} [montoOriginal] MON.1: el valor en esa moneda. `monto` son sus
+ *                                       pesos estimados a `tasaCambio`. Sin migración.
+ * @property {number|null} [tasaCambio]  MON.1: pesos por unidad, la última usada.
+ * @property {string|null} [tasaFecha]   MON.1: 'YYYY-MM-DD' de esa tasa (la de la fuente).
+ * @property {string|null} [tasaFuente]  MON.1: 'BANREP' (TRM), 'frankfurter' o 'usuario'.
+ * @property {boolean|null} [tasaIndirecta] MON.1: la tasa cruzó por el dólar.
  * @property {string} [nota]             Texto libre opcional (MC.13e-2c). Se muestra junto
  *                                       a la fila en el asistente de distribución. Para
  *                                       tipo='fijo' con categoría predefinida es el campo

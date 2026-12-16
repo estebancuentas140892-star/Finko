@@ -22,8 +22,8 @@
  *   aparezca automáticamente en el calendario.
  */
 
-import { esFijoEnDolares, pesosDeDolares } from '../../infra/dolares.js';
-import { pedirTasaDolar } from '../../ui/tasa-dolar.js';
+import { esFijoEnOtraMoneda } from '../../infra/monedas.js';
+import { pedirCobroDeFijos } from '../../ui/cobro-moneda.js';
 import { S, EventBus } from '../../core/state.js';
 import { save } from '../../core/storage.js';
 import { editar } from '../../infra/crud.js';
@@ -189,14 +189,15 @@ async function _marcarPagadoGastoFijo(el) {
     return;
   }
 
-  // USD.1: un fijo en dólares pregunta "¿A cómo está el dólar hoy?" antes de
-  // elegir la cuenta, con la última tasa puesta; los pesos salen de ahí.
-  let tasaUSD = null;
-  if (esFijoEnDolares(comp)) {
-    tasaUSD = await pedirTasaDolar({ fijos: [comp], tasa: comp.tasaUSD });
-    if (!tasaUSD) return;
+  // MON.1 (ADR 222): un fijo en otra moneda abre "¿Cuánto te cobraron?"
+  // antes de elegir la cuenta: la tasa de referencia y lo estimado, que se
+  // corrige con lo que de verdad cobró el banco.
+  let cobro = null;
+  if (esFijoEnOtraMoneda(comp)) {
+    cobro = await pedirCobroDeFijos([{ comp }]);
+    if (!cobro) return;
   }
-  const monto = tasaUSD ? pesosDeDolares(comp.montoUSD, tasaUSD) : (Number(comp.monto) || 0);
+  const monto = cobro ? cobro.reales[comp.id] : (Number(comp.monto) || 0);
 
   // Elegir la cuenta preferida (si hay varias) y resolver el reparto-fallback.
   // HF.2a: el selector abre en la cuenta del último pago de este compromiso.
@@ -239,7 +240,7 @@ async function _marcarPagadoGastoFijo(el) {
     }
   }
 
-  aplicarPagosCompromisos([{ comp, fecha: fechaPago, partes: splits, tasaUSD }]);
+  aplicarPagosCompromisos([{ comp, fecha: fechaPago, partes: splits, ...(cobro ? { cotizacion: cobro.cotizaciones[comp.moneda] } : {}) }]);
 
   renderAgenda();
   updSaldo();

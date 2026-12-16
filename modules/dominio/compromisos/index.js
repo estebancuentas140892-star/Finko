@@ -8,8 +8,9 @@
  * - Coordinar logic.js + view.js sin hacer cálculos ni generar HTML aquí.
  */
 
-import { esFijoEnDolares, decimalCO, textoTasaDolar } from '../../infra/dolares.js';
-import { pedirTasaDolar } from '../../ui/tasa-dolar.js';
+import { esFijoEnOtraMoneda, decimalCO, textoTasa, textoEnMoneda, infoMoneda, leerDecimal, pesosDe, MONEDA_BASE } from '../../infra/monedas.js';
+import { cotizacionDe, debeConsultarse, actualizarCotizaciones, actualizarCatalogo, textoCotizacion, estadoCotizacion } from '../../infra/cotizaciones.js';
+import { pedirCobroDeFijos } from '../../ui/cobro-moneda.js';
 import { miles, desdeMiles } from '../../infra/miles.js';
 import { S, EventBus } from '../../core/state.js';
 import { save } from '../../core/storage.js';
@@ -42,7 +43,7 @@ import { prefijoMesBloque } from '../../infra/mes-bloque.js';
 import { esCategoriaAgenda, datoPagoDeFijo, DATO_PAGO_FIJO_OTROS } from '../../core/constants.js';
 import { validarCategoriaPersonalizada } from '../gastos/logic.js';
 import { pagosPendientesDelMes, resumenObligaciones, tituloObligaciones } from '../../infra/estado-obligacion.js';
-import { validarCompromiso, datosDeFormaPago, avisoTasaAlta, avisoTasaBaja, normalizarCompromiso, validarAbono, ajustarMontoAbono, consecuenciaDeAbono, detectarDeudaCreciente, filtrarDeudasPagables, compararEstrategias, simularRenegociacion, simularConsolidacion, repartirExtraEnCuotas, tasaMensualToEA, tasaMensualDecimal, reversionAvancesAlBorrar, validarAvance, normalizarAvance, aplicarAvance, costoDeAvance, textoCostoDeAvance, leerTasaEscrita, erroresTasaEscrita, esTarjetaOperable, cuentaEfectivoNueva, EFECTIVO_NUEVO, tasaEADe, deudasSimulables, deudasUnibles, efectoAbonoUnico, leerDolares, pesosDeDolares, textoDolares } from './logic.js';
+import { validarCompromiso, datosDeFormaPago, avisoTasaAlta, avisoTasaBaja, normalizarCompromiso, validarAbono, ajustarMontoAbono, consecuenciaDeAbono, detectarDeudaCreciente, filtrarDeudasPagables, compararEstrategias, simularRenegociacion, simularConsolidacion, repartirExtraEnCuotas, tasaMensualToEA, tasaMensualDecimal, reversionAvancesAlBorrar, validarAvance, normalizarAvance, aplicarAvance, costoDeAvance, textoCostoDeAvance, leerTasaEscrita, erroresTasaEscrita, esTarjetaOperable, cuentaEfectivoNueva, EFECTIVO_NUEVO, tasaEADe, deudasSimulables, deudasUnibles, efectoAbonoUnico } from './logic.js';
 import {
   renderHeroCompromisos,
   renderListaCompromisos,
@@ -1065,13 +1066,15 @@ function _inyectarFormGastoFijo(compromiso = null) {
     // ancla (el día de pago en el mes de su primer pago o de su alta).
     form.dataset.anclaSemana = compromiso.frecuencia === 'Semanal' ? _anclaSemanal(compromiso) : '';
     if (f_btn) f_btn.textContent = 'Actualizar gasto fijo';
-    // USD.1: el valor en dólares y la tasa, si los tiene.
-    if (Number(compromiso.montoUSD) > 0) {
-      const f_usd = form.querySelector('[name="montoUSD"]');
-      const f_tasa = form.querySelector('[name="tasaUSD"]');
-      if (f_usd) f_usd.value = decimalCO(compromiso.montoUSD);
-      if (f_tasa) f_tasa.value = decimalCO(compromiso.tasaUSD);
-      _ponerMonedaGastoFijo(form, 'USD', { ir: false });
+    // MON.1: la moneda, el valor y la tasa que tenía, si es en otra moneda.
+    if (esFijoEnOtraMoneda(compromiso)) {
+      form.querySelector('[name="montoOriginal"]').value = decimalCO(compromiso.montoOriginal, infoMoneda(compromiso.moneda).decimales);
+      form.querySelector('[name="tasaCambio"]').value = decimalCO(compromiso.tasaCambio, 4);
+      form.querySelector('[name="tasaFecha"]').value = compromiso.tasaFecha ?? '';
+      form.querySelector('[name="tasaFuente"]').value = compromiso.tasaFuente ?? '';
+      form.querySelector('[name="tasaIndirecta"]').value = String(compromiso.tasaIndirecta === true);
+      form.dataset.tasaEscrita = compromiso.moneda;
+      _ponerMonedaGastoFijo(form, compromiso.moneda, { ir: false });
     }
 
     // PA.1a: el débito automático y su cuenta, si el compromiso ya los tenía.
@@ -1106,7 +1109,7 @@ function _inyectarFormGastoFijo(compromiso = null) {
       || compromiso.debitoAutomatico === true || compromiso.datosPago)) {
     _abrirMasOpcionesGastoFijo(form, true);
   }
-  _syncDolaresGastoFijo(form);
+  _syncMonedaGastoFijo(form);
   _actualizarBannerGastoFijo(form);
   _pintarContextoGastoFijo(form);
   _pintarPapelFijo(form);
@@ -1173,7 +1176,14 @@ function _inyectarFormGastoFijo(compromiso = null) {
     }
   });
   form.addEventListener('input', (e) => {
-    if (e.target.name === 'montoUSD' || e.target.name === 'tasaUSD') _syncDolaresGastoFijo(form);
+    // MON.1: una tasa escrita es de la persona y de hoy.
+    if (e.target.name === 'tasaCambio') {
+      form.dataset.tasaEscrita = form.querySelector('[name="moneda"]')?.value ?? '';
+      form.querySelector('[name="tasaFecha"]').value = hoy();
+      form.querySelector('[name="tasaFuente"]').value = 'usuario';
+      form.querySelector('[name="tasaIndirecta"]').value = 'false';
+    }
+    if (e.target.name === 'montoOriginal' || e.target.name === 'tasaCambio') _syncMonedaGastoFijo(form);
     _actualizarBannerGastoFijo(form);
     if (e.target.name === 'categoriaNuevaNombre' || e.target.name === 'nombreServicio') _rotularQueEsGastoFijo(form);
     if (e.target.name === 'nombreServicio') _pintarTejaSinEmpresa(form);
@@ -1184,10 +1194,26 @@ function _inyectarFormGastoFijo(compromiso = null) {
     onSeleccionar: () => { _rotularQueEsGastoFijo(form); _pintarContextoGastoFijo(form); _pintarPapelFijo(form); },
   });
   form.addEventListener('preguntas:ir', () => _pintarPapelFijo(form));
-  // USD.1: "¿Te lo cobran en dólares?" y "Es en pesos".
+  // MON.1: "¿Te lo cobran en otra moneda?", "Es en pesos", "Cambiar la
+  // tasa" y elegir la moneda.
   form.addEventListener('click', (e) => {
     const b = e.target.closest('[data-moneda]');
-    if (b) _ponerMonedaGastoFijo(form, b.dataset.moneda === 'USD' ? 'USD' : 'COP');
+    if (b) {
+      const elegida = form.querySelector('[name="moneda"]')?.value;
+      _ponerMonedaGastoFijo(form, b.dataset.moneda === 'COP' ? MONEDA_BASE : (elegida && elegida !== MONEDA_BASE ? elegida : 'USD'));
+      return;
+    }
+    if (e.target.closest('[data-cambiar-tasa]')) {
+      const grupo = form.querySelector('#gfijo-tasa-grupo');
+      if (grupo) grupo.hidden = false;
+      form.querySelector('[name="tasaCambio"]')?.focus();
+    }
+  });
+  form.querySelector('[name="moneda"]')?.addEventListener('change', (e) => {
+    delete form.dataset.tasaEscrita;
+    const grupo = form.querySelector('#gfijo-tasa-grupo');
+    if (grupo) grupo.hidden = true;
+    _ponerMonedaGastoFijo(form, e.target.value, { ir: false });
   });
 
   form.addEventListener('submit', (e) => {
@@ -1197,43 +1223,103 @@ function _inyectarFormGastoFijo(compromiso = null) {
 }
 
 /**
- * USD.1: pesos o dólares. Cambia el campo oculto `moneda`, muestra la
- * pregunta que va ("¿Cuánto pagas?" o "¿Cuánto te cobran en dólares?") y,
- * en el teléfono, lleva a ella.
+ * MON.1 (ADR 222): pesos u otra moneda. "¿Te lo cobran en otra moneda?"
+ * muestra "¿Cuánto te cobran?" con el dólar elegido; "Es en pesos" vuelve.
+ * En el teléfono, lleva a la pregunta que va.
  * @param {HTMLFormElement} form
- * @param {'COP'|'USD'} moneda
+ * @param {string} moneda 'COP' o un código ISO.
  * @param {{ ir?: boolean }} [opciones]
  */
 function _ponerMonedaGastoFijo(form, moneda, { ir = true } = {}) {
-  const campo = form.querySelector('[name="moneda"]');
-  if (campo) campo.value = moneda;
-  const usd = moneda === 'USD';
+  const otra = moneda !== MONEDA_BASE;
+  const select = form.querySelector('[name="moneda"]');
+  if (select) {
+    if (otra && ![...select.options].some(o => o.value === moneda)) {
+      const o = document.createElement('option');
+      o.value = moneda;
+      o.textContent = moneda;
+      select.append(o);
+    }
+    select.value = moneda;
+  }
   const bloqueMonto = form.querySelector('[data-pregunta-id="monto"]');
-  const bloqueUsd = form.querySelector('#gfijo-usd');
-  if (bloqueMonto) bloqueMonto.hidden = usd;
-  if (bloqueUsd) bloqueUsd.hidden = !usd;
-  _syncDolaresGastoFijo(form);
+  const bloqueOtra = form.querySelector('#gfijo-otra');
+  if (bloqueMonto) bloqueMonto.hidden = otra;
+  if (bloqueOtra) bloqueOtra.hidden = !otra;
+  if (otra) _tasaParaGastoFijo(form, moneda);
+  _syncMonedaGastoFijo(form);
   _pintarPapelFijo(form);
-  if (ir) irAPregunta(form, usd ? 'usd' : 'monto');
+  if (ir) irAPregunta(form, otra ? 'moneda' : 'monto');
 }
 
 /**
- * USD.1: con el valor en dólares y la tasa, "¿Cuánto pagas?" dice los pesos
- * y el resumen, "USD 15,99 a $4.000". Sin los dos, no toca el monto.
+ * MON.1: pone la tasa guardada de la moneda elegida y, si toca, pide una al
+ * día (sin bloquear: con lo que llegue se repinta). Una tasa que la persona
+ * cambió a mano no se pisa.
+ * @param {HTMLFormElement} form
+ * @param {string} moneda
+ */
+function _tasaParaGastoFijo(form, moneda) {
+  const poner = () => {
+    if (form.querySelector('[name="moneda"]')?.value !== moneda || form.dataset.tasaEscrita === moneda) return;
+    const cot = cotizacionDe(moneda);
+    const campo = form.querySelector('[name="tasaCambio"]');
+    if (campo) campo.value = cot ? decimalCO(cot.tasa, 4) : '';
+    form.querySelector('[name="tasaFecha"]').value = cot?.fecha ?? '';
+    form.querySelector('[name="tasaFuente"]').value = cot?.fuente ?? '';
+    form.querySelector('[name="tasaIndirecta"]').value = cot ? String(cot.indirecta === true) : '';
+    _syncMonedaGastoFijo(form);
+    _pintarPapelFijo(form);
+  };
+  poner();
+  if (debeConsultarse(cotizacionDe(moneda))) {
+    form.dataset.buscandoTasa = moneda;
+    _syncMonedaGastoFijo(form);
+    actualizarCotizaciones([moneda]).then(() => {
+      if (form.dataset.buscandoTasa === moneda) delete form.dataset.buscandoTasa;
+      poner();
+      _syncMonedaGastoFijo(form);
+    });
+  }
+  // El catálogo completo llega para la próxima vez que se abra el formulario.
+  actualizarCatalogo();
+}
+
+/**
+ * MON.1: con el valor y la tasa, "¿Cuánto pagas?" dice los pesos, el
+ * resumen "USD 15,99 ≈ $56.048" y la cuenta, de dónde sale la tasa. Sin
+ * tasa, abre su campo para escribirla. Sin los dos, no toca el monto.
  * @param {HTMLFormElement} form
  */
-function _syncDolaresGastoFijo(form) {
-  const enDolares = form.querySelector('[name="moneda"]')?.value === 'USD';
-  const usd = leerDolares(form.querySelector('[name="montoUSD"]')?.value);
-  const tasa = leerDolares(form.querySelector('[name="tasaUSD"]')?.value) ?? 0;
-  const pesos = enDolares ? pesosDeDolares(usd, tasa) : 0;
-  const resumen = form.querySelector('#gfijo-usd-resumen');
-  if (resumen) resumen.textContent = pesos > 0 ? `${textoDolares(usd)} a ${textoTasaDolar(tasa)}` : '';
-  const cuenta = form.querySelector('#gfijo-usd-cuenta');
-  if (cuenta) {
-    cuenta.textContent = pesos > 0
-      ? `${textoDolares(usd)} × ${textoTasaDolar(tasa)} = ${f(pesos)}. Cuando lo pagues, Finko te pregunta la tasa de ese día.`
-      : 'Cuando lo pagues, Finko te pregunta la tasa de ese día.';
+function _syncMonedaGastoFijo(form) {
+  const moneda = form.querySelector('[name="moneda"]')?.value || MONEDA_BASE;
+  const otra = moneda !== MONEDA_BASE;
+  const original = leerDecimal(form.querySelector('[name="montoOriginal"]')?.value);
+  const tasa = leerDecimal(form.querySelector('[name="tasaCambio"]')?.value) ?? 0;
+  const pesos = otra ? pesosDe(original, tasa) : 0;
+  const info = infoMoneda(moneda);
+  const rotulo = form.querySelector('#gfijo-original-label');
+  if (rotulo && otra) rotulo.textContent = `Valor en ${info.nombre.toLowerCase()} (${moneda})`;
+  const rotuloTasa = form.querySelector('#gfijo-tasa-label');
+  if (rotuloTasa && otra) rotuloTasa.textContent = `Un ${info.nombre.toLowerCase()} en pesos`;
+  const resumen = form.querySelector('#gfijo-otra-resumen');
+  if (resumen) resumen.textContent = pesos > 0 ? `${textoEnMoneda(original, moneda)} ≈ ${f(pesos)}` : '';
+  // La tasa a la vista solo si hace falta (no hay) o si se pidió cambiarla.
+  const grupoTasa = form.querySelector('#gfijo-tasa-grupo');
+  if (grupoTasa && otra && !(tasa > 0)) grupoTasa.hidden = false;
+  const cot = {
+    tasa, fecha: form.querySelector('[name="tasaFecha"]')?.value,
+    fuente: form.querySelector('[name="tasaFuente"]')?.value, indirecta: form.querySelector('[name="tasaIndirecta"]')?.value === 'true',
+  };
+  const cuenta = form.querySelector('#gfijo-otra-cuenta');
+  if (cuenta && otra) {
+    const origen = cot.fuente && cot.fuente !== 'usuario' ? textoCotizacion(cot) : '';
+    const aviso = origen && estadoCotizacion(cot) === 'desactualizada' ? ' No se pudo actualizar: revísala.' : '';
+    cuenta.textContent = !(tasa > 0)
+      ? (form.dataset.buscandoTasa === moneda ? 'Buscando la tasa de hoy…' : 'Sin conexión y sin una tasa guardada: escribe a cuánto está.')
+      : pesos > 0
+        ? `${textoEnMoneda(original, moneda)} × ${textoTasa(tasa)} ≈ ${f(pesos)}.${origen ? ` ${origen}.` : ''}${aviso} Al pagarlo, escribes lo que de verdad te cobraron.`
+        : `${origen ? `${origen}: ` : ''}${textoTasa(tasa)} por ${moneda}.${aviso}`;
   }
   const campo = form.querySelector('[name="monto"]');
   if (!campo || pesos <= 0) return;
@@ -1392,7 +1478,7 @@ function _pintarPapelFijo(form) {
   const actual = form.dataset.preguntaActual ?? '';
   const sufijo = dia > 0 || actual === 'cuando' || actual === 'resumen' ? textoFrecuenciaGastoFijo(frec).toLowerCase() : '';
   // USD.1: en dólares, la cifra es la de "¿Cuánto te cobran en dólares?".
-  const deMonto = form.querySelector('[name="moneda"]')?.value === 'USD' ? 'usd' : 'monto';
+  const deMonto = (form.querySelector('[name="moneda"]')?.value || MONEDA_BASE) !== MONEDA_BASE ? 'moneda' : 'monto';
   const lineaMonto = form.querySelector('#gfijo-papel-monto');
   if (lineaMonto) { lineaMonto.dataset.papelDe = deMonto; lineaMonto.dataset.preguntasIr = deMonto; }
   renglon('#gfijo-papel-monto', htmlCifraPapel('Pagas', monto, { caret: deMonto, sufijo }), dicho('Pagas', monto > 0 ? `${f(monto)} ${sufijo}`.trim() : ''));
@@ -2782,20 +2868,19 @@ async function _confirmarLote(_el, { elegir = false } = {}) {
     return;
   }
 
-  // USD.1: los fijos en dólares del lote piden una sola tasa ("¿A cómo está
-  // el dólar hoy?"), con la más reciente de ellos puesta y que se puede
-  // cambiar; sus pesos salen de ella. `montoAntes` es lo que dijo el conjunto,
-  // para la defensa de INI.3 de abajo.
+  // MON.1 (ADR 222): los fijos en otra moneda del lote abren "¿Cuánto te
+  // cobraron?": una tasa por moneda (la de referencia, al día si hay red) y
+  // lo cobrado de cada uno, que trae lo estimado. `montoAntes` es lo que dijo
+  // el conjunto, para la defensa de INI.3 de abajo.
   const montoAntes = new Map(pendientes.map(p => [p.id, p.monto]));
-  const enDolares = pendientes
+  const enOtra = pendientes
     .map(p => ({ p, comp: (S.compromisos ?? []).find(c => c.id === p.id) }))
-    .filter(x => esFijoEnDolares(x.comp));
-  let tasaUSD = null;
-  if (enDolares.length > 0) {
-    const ultima = enDolares.map(x => Number(x.comp.tasaUSD) || 0).find(t => t > 0) ?? null;
-    tasaUSD = await pedirTasaDolar({ fijos: enDolares.map(x => x.comp), tasa: ultima });
-    if (!tasaUSD) return;
-    for (const { p, comp } of enDolares) p.monto = pesosDeDolares(comp.montoUSD, tasaUSD) * (Number(p.periodos) || 1);
+    .filter(x => esFijoEnOtraMoneda(x.comp));
+  let cobro = null;
+  if (enOtra.length > 0) {
+    cobro = await pedirCobroDeFijos(enOtra.map(x => ({ comp: x.comp, periodos: Number(x.p.periodos) || 1 })));
+    if (!cobro) return;
+    for (const { p, comp } of enOtra) p.monto = cobro.reales[comp.id];
   }
 
   const total = pendientes.reduce((acc, p) => acc + p.monto, 0);
@@ -2863,7 +2948,7 @@ async function _confirmarLote(_el, { elegir = false } = {}) {
     // GAS.12b (ADR 187 D2): un fijo con varios vencimientos pendientes los
     // paga todos; el gasto dice cuántos cubre.
     const periodos = pendientes.find(p => p.id === asignado.id)?.periodos ?? 1;
-    pagos.push({ comp, fecha, partes: asignado.partes, periodos, ...(esFijoEnDolares(comp) ? { tasaUSD } : {}) });
+    pagos.push({ comp, fecha, partes: asignado.partes, periodos, ...(cobro && esFijoEnOtraMoneda(comp) ? { cotizacion: cobro.cotizaciones[comp.moneda] } : {}) });
   }
   if (pagos.length === 0) return;
 
@@ -2879,7 +2964,30 @@ async function _confirmarLote(_el, { elegir = false } = {}) {
 
 // ── INICIALIZACIÓN ───────────────────────────────────────────────
 
+/**
+ * MON.1 (ADR 222): pone al día la tasa de los fijos en otra moneda (una
+ * consulta por moneda, a lo sumo cada 12 horas) y sus pesos estimados, que
+ * leen el calendario, los presupuestos y "Por pagar". Los pagos ya hechos no
+ * cambian. Sin red, todo queda como estaba.
+ */
+async function _refrescarFijosEnOtraMoneda() {
+  const fijos = (S.compromisos ?? []).filter(c => c.activo !== false && esFijoEnOtraMoneda(c));
+  if (fijos.length === 0) return;
+  await actualizarCotizaciones(fijos.map(c => c.moneda));
+  for (const c of fijos) {
+    const cot = cotizacionDe(c.moneda);
+    if (!cot || (cot.tasa === Number(c.tasaCambio) && cot.fecha === c.tasaFecha)) continue;
+    editar('compromisos', c.id, {
+      tasaCambio: cot.tasa, tasaFecha: cot.fecha, tasaFuente: cot.fuente, tasaIndirecta: cot.indirecta === true,
+      monto: pesosDe(c.montoOriginal, cot.tasa),
+    });
+  }
+}
+
 export function initCompromisos() {
+  // MON.1: al abrir y al volver la conexión, las tasas de los fijos en otra moneda.
+  setTimeout(_refrescarFijosEnOtraMoneda, 0);
+  window.addEventListener('online', () => { _refrescarFijosEnOtraMoneda(); });
   registrarAccion('nuevo-compromiso',        _nuevoCompromiso);
   registrarAccion('editar-compromiso',       _editarCompromiso);
   registrarAccion('eliminar-compromiso',     _eliminarCompromiso);

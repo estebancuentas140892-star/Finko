@@ -16,12 +16,13 @@
 import { S } from '../../../core/state.js';
 import { f, esc as _esc, hoy, formateadorFecha, fechaLegible } from '../../../infra/utils.js';
 import { SALDO_MASCARA_CUENTA } from '../../../infra/render.js';
-import { tasaEADe, estadoPagoMes, vencidosSinPagar, esTarjetaOperable, avanceDeDeuda, textoDolares } from '../logic.js';
+import { tasaEADe, estadoPagoMes, vencidosSinPagar, esTarjetaOperable, avanceDeDeuda } from '../logic.js';
 import { situacionDelFijo } from '../../../infra/vencimientos.js';
 import { tejaCompromiso } from './lista.js';
 import { montosOcultos } from '../../../infra/privacidad.js';
 import { datosDePago, nombreDatoPago, textoLlave } from '../../../infra/llaves.js';
-import { textoTasaDolar } from '../../../infra/dolares.js';
+import { esFijoEnOtraMoneda, textoEnMoneda, infoMoneda } from '../../../infra/monedas.js';
+import { textoCotizacion } from '../../../infra/cotizaciones.js';
 import { datoPagoDeFijo, DATO_PAGO_FIJO_OTROS } from '../../../core/constants.js';
 import { htmlFacturaSello, htmlFacturaBarras } from '../../../ui/factura.js';
 import { bancoAvatar } from '../../../infra/bancos.js';
@@ -463,9 +464,12 @@ export function htmlDetalleFijo(c, { prefijoMes }) {
         <button type="button" class="btn btn-ghost ficha-fijo__copiar" data-action="pago-copiar" data-id="${id}" data-dato="${dato.dato}"
                 aria-label="Copiar ${_esc(nombreDatoPago(dato.dato, quien))}">Copiar</button>`).join('');
   // USD.1: un cobro en dólares dice su valor y la tasa con que Finko lo pasa a pesos.
-  const enDolares = Number(c.montoUSD) > 0
-    ? _filaFijo({ id, paso: 'usd', icono: ico('i-saldo'), k: 'En dólares',
-      v: _esc(`${textoDolares(c.montoUSD)} a ${oculto ? SALDO_MASCARA_CUENTA : textoTasaDolar(c.tasaUSD)} el dólar`) })
+  // MON.1 (ADR 222): un cobro en otra moneda dice su valor, lo estimado en
+  // pesos y de dónde sale la tasa.
+  const cot = { tasa: c.tasaCambio, fecha: c.tasaFecha, fuente: c.tasaFuente, indirecta: c.tasaIndirecta };
+  const enDolares = esFijoEnOtraMoneda(c)
+    ? _filaFijo({ id, paso: 'moneda', icono: ico('i-saldo'), k: `En ${infoMoneda(c.moneda).nombre.toLowerCase()}`,
+      v: _esc([`${textoEnMoneda(c.montoOriginal, c.moneda)}${oculto ? '' : ` ≈ ${f(Number(c.monto) || 0)}`}`, textoCotizacion(cot)].filter(Boolean).join(' · ')) })
     : '';
   const nota = String(c.nota ?? '').trim();
   const filaNota = _filaFijo({

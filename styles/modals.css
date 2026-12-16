@@ -1045,26 +1045,35 @@ body:has(#quien-usa[data-open]) .logro-toast { display: none; }
 .kprimera__nota .icon { flex-shrink: 0; width: 22px; height: 22px; color: var(--fk-kid-ahorrar-text); }
 .kprimera__legal { margin: 0; text-align: center; font-size: var(--fk-kid-text-sm); line-height: 1.375; color: var(--fk-text-secondary); }
 
-/* USD.1: "¿A cómo está el dólar hoy?" al pagar un fijo en dólares. */
-.tasa-dolar__lista {
+/* MON.1 (ADR 222): "¿Cuánto te cobraron?" al pagar fijos en otra moneda. */
+.cobro-moneda__aviso { color: var(--fk-warning-text); }
+.cobro-moneda__cab {
+  display: flex;
+  justify-content: space-between;
+  margin: var(--fk-space-3) 0 var(--fk-space-1);
+  font-size: var(--fk-text-xs);
+  color: var(--fk-text-muted);
+}
+.cobro-moneda__lista {
   list-style: none;
-  margin: var(--fk-space-3) 0 0;
+  margin: 0;
   padding: 0;
   display: grid;
   gap: var(--fk-space-2);
 }
-.tasa-dolar__fila {
+.cobro-moneda__fila {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: var(--fk-space-3);
   font-size: var(--fk-text-sm);
   color: var(--fk-text-primary);
 }
-.tasa-dolar__nombre { display: grid; min-width: 0; }
-.tasa-dolar__usd { color: var(--fk-text-secondary); font-size: var(--fk-text-xs); }
-.tasa-dolar__pesos {
-  font-weight: var(--fk-font-semibold);
+.cobro-moneda__nombre { display: grid; min-width: 0; }
+.cobro-moneda__original {
+  color: var(--fk-text-secondary);
+  font-size: var(--fk-text-xs);
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
 }
+.cobro-moneda__real { flex: 0 0 auto; width: calc(var(--fk-space-16) * 2); }
+.cobro-moneda__real .input { text-align: right; font-variant-numeric: tabular-nums; }

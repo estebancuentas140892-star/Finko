@@ -6559,7 +6559,7 @@ html[data-teclado] .form-papel--escribe.form-papel--letras .papel-teclado { disp
   .form-papel--tira.form-papel--letras .papel-teclado > [data-pregunta-id][data-pregunta-on] { margin-inline: -16px; padding-inline: 16px; }
 }
 
-/* ── USD.1: el gasto fijo que se cobra en dólares ─────────────── */
+/* ── MON.1: el gasto fijo en otra moneda ──────────────────── */
 .gfijo-moneda {
   display: inline-flex;
   align-items: center;
@@ -6576,9 +6576,10 @@ html[data-teclado] .form-papel--escribe.form-papel--letras .papel-teclado { disp
   text-underline-offset: var(--fk-space-1);
   cursor: pointer;
 }
-.gfijo-usd__cuenta { font-variant-numeric: tabular-nums; }
+.gfijo-otra__cuenta { font-variant-numeric: tabular-nums; }
+.gfijo-otra__acciones { display: flex; flex-wrap: wrap; gap: var(--fk-space-4); }
 /* Dos campos en una pregunta: cada uno dice qué es. */
-#form-gasto-fijo.form-preguntas #gfijo-usd[data-pregunta-on] > .form-group > .label:first-child {
+#form-gasto-fijo.form-preguntas #gfijo-otra[data-pregunta-on] > .form-group > .label:first-child {
   position: static;
   width: auto;
   height: auto;

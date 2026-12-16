@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-16. Última tarea cerrada: CEN.1, "Mostrar centavos" (ADR 221).
+> Revisado: 2026-12-16. Última tarea cerrada: MON.1, gastos fijos en cualquier moneda (ADR 222).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,7 +13,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7023/7023 (2026-12-16, CEN.1) |
+| Tests unitarios + integración | 7044/7044 (2026-12-16, MON.1) |
 | Tests E2E | 913/914 (2026-12-16, CEN.1); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -25,11 +25,11 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**MON.1 - gastos fijos en cualquier moneda, 2026-12-16**
+Reemplaza USD.1 y USD.2: cualquier moneda con la tasa del día (TRM para el dólar) y "¿Cuánto te cobraron?" al pagar, que guarda lo real aparte de lo estimado ([ADR 222](DECISIONS/222-gastos-en-cualquier-moneda.md)). SW v941.
+
 **CEN.1 - "Mostrar centavos", 2026-12-16**
 Configuración trae la opción: los valores con centavos los dicen ("$5.000,60") y el teclado de Finko escribe la coma ([ADR 221](DECISIONS/221-mostrar-centavos.md)). SW v940.
-
-**USD.1 y USD.2 - gastos fijos en dólares, 2026-12-16**
-Pesos o dólares al crear; cada cobro pregunta "¿A cómo está el dólar hoy?" (una sola tasa para el lote) y el pago guarda dólares, tasa, pesos y período. SW v939.
 
 **REC.1 - sugerir pasar a fijos lo que se repite, 2026-12-16**
 Día a día (teléfono) trae "¿Es un gasto fijo?" para el mismo valor cada quincena o cada mes. SW v937.

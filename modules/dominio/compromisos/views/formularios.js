@@ -11,6 +11,8 @@
  */
 
 import { miles } from '../../../infra/miles.js';
+import { catalogoMonedas, MONEDA_BASE } from '../../../infra/monedas.js';
+import { codigosGuardados } from '../../../infra/cotizaciones.js';
 import { S } from '../../../core/state.js';
 import { f, esc as _esc, hoy } from '../../../infra/utils.js';
 import {
@@ -274,30 +276,49 @@ function _gruposPlataforma() {
 }
 
 /**
- * USD.1: el gasto fijo que se cobra en dólares. "¿Te lo cobran en dólares?"
- * bajo "¿Cuánto pagas?" cambia esa pregunta por esta (el campo oculto
- * `moneda` dice cuál vale); "Es en pesos" vuelve. Pide el valor en dólares
- * (con centavos) y "¿A cómo está el dólar hoy?", y dice los pesos
- * (`_syncDolaresGastoFijo`). En pesos, el formulario es el de siempre.
+ * MON.1 (ADR 222): el gasto fijo que se cobra en otra moneda. "¿Te lo cobran
+ * en otra moneda?" bajo "¿Cuánto pagas?" cambia esa pregunta por esta; "Es en
+ * pesos" vuelve. Se elige la moneda (las frecuentes primero, después todas
+ * las que tienen tasa), se escribe el valor y Finko dice los pesos con la
+ * tasa de referencia y su fecha (`_syncMonedaGastoFijo`). La tasa se puede
+ * cambiar y, sin una guardada ni red, se pide. En pesos, el formulario es el
+ * de siempre.
  *
+ * @param {string[]} [codigos] los del catálogo guardado.
  * @returns {string}
  */
-export function htmlCamposDolares() {
+export function htmlCamposMoneda(codigos = []) {
+  const { frecuentes, otras } = catalogoMonedas(codigos);
+  const opcion = (m) => `<option value="${_esc(m.codigo)}">${_esc(`${m.nombre} (${m.codigo})`)}</option>`;
   return `
-      <div class="form-group gfijo-usd" id="gfijo-usd" data-pregunta="¿Cuánto te cobran en dólares?" data-pregunta-id="usd" data-paso="Monto"
-           data-resumen="En dólares" data-resumen-orden="2" data-no-avanza
-           data-falta="Escribe el valor en dólares y a cuánto está el dólar hoy." hidden>
-        <span hidden data-resumen-valor id="gfijo-usd-resumen"></span>
+      <div class="form-group gfijo-otra" id="gfijo-otra" data-pregunta="¿Cuánto te cobran?" data-pregunta-id="moneda" data-paso="Monto"
+           data-resumen="Moneda" data-resumen-orden="2" data-no-avanza
+           data-falta="Elige la moneda y escribe cuánto te cobran." hidden>
+        <span hidden data-resumen-valor id="gfijo-otra-resumen"></span>
         <div class="form-group">
-          <label for="gfijo-usd-valor" class="label">Valor en dólares</label>
-          <input id="gfijo-usd-valor" name="montoUSD" class="input" type="text" inputmode="decimal" autocomplete="off" placeholder="Ej. 15,99" required />
+          <label for="gfijo-moneda" class="label">Moneda</label>
+          <select id="gfijo-moneda" name="moneda" class="input select">
+            <option value="${MONEDA_BASE}">Peso colombiano (${MONEDA_BASE})</option>
+            <optgroup label="Las más usadas">${frecuentes.map(opcion).join('')}</optgroup>
+            ${otras.length ? `<optgroup label="Todas">${otras.map(opcion).join('')}</optgroup>` : ''}
+          </select>
         </div>
         <div class="form-group">
-          <label for="gfijo-usd-tasa" class="label">¿A cómo está el dólar hoy?</label>
-          <input id="gfijo-usd-tasa" name="tasaUSD" class="input" type="text" inputmode="decimal" autocomplete="off" placeholder="Ej. 4.000" required />
+          <label for="gfijo-original" class="label" id="gfijo-original-label">Valor</label>
+          <input id="gfijo-original" name="montoOriginal" class="input" type="text" inputmode="decimal" autocomplete="off" placeholder="Ej. 15,99" required />
         </div>
-        <p class="form-hint gfijo-usd__cuenta" id="gfijo-usd-cuenta" aria-live="polite">Cuando lo pagues, Finko te pregunta la tasa de ese día.</p>
-        <button type="button" class="gfijo-moneda" data-moneda="COP">Es en pesos</button>
+        <p class="form-hint gfijo-otra__cuenta" id="gfijo-otra-cuenta" aria-live="polite"></p>
+        <div class="form-group" id="gfijo-tasa-grupo" hidden>
+          <label for="gfijo-tasa" class="label" id="gfijo-tasa-label">A cuánto está, en pesos</label>
+          <input id="gfijo-tasa" name="tasaCambio" class="input" type="text" inputmode="decimal" autocomplete="off" placeholder="Ej. 4.000" required />
+        </div>
+        <input type="hidden" name="tasaFecha" value="" />
+        <input type="hidden" name="tasaFuente" value="" />
+        <input type="hidden" name="tasaIndirecta" value="" />
+        <div class="gfijo-otra__acciones">
+          <button type="button" class="gfijo-moneda" data-cambiar-tasa>Cambiar la tasa</button>
+          <button type="button" class="gfijo-moneda" data-moneda="COP">Es en pesos</button>
+        </div>
       </div>`;
 }
 
@@ -556,7 +577,6 @@ export function renderFormGastoFijo({ categoriaActual = '' } = {}) {
           data-resumen-titulo="Así queda tu gasto fijo" data-resumen-agregar="También puedes hacerlo después."
           data-factura-titulo="Nuevo gasto fijo" data-resumen-opcionales="Débito automático|Para pagar|Nota|Primer pago" data-resumen-opcionales-dos>
       <input type="hidden" name="tipo" value="fijo" />
-      <input type="hidden" name="moneda" value="COP" />
       <div hidden data-factura-quien id="gfijo-factura-quien"></div>
       ${_htmlPapelFijo()}
 
@@ -571,9 +591,9 @@ export function renderFormGastoFijo({ categoriaActual = '' } = {}) {
           <input id="gfijo-monto" name="monto" class="input input--big-amount" type="text" placeholder="0" required aria-required="true"
                  autocomplete="off" inputmode="numeric" data-miles />
         </div>
-        <button type="button" class="gfijo-moneda" data-moneda="USD">¿Te lo cobran en dólares?</button>
+        <button type="button" class="gfijo-moneda" data-moneda="otra">¿Te lo cobran en otra moneda?</button>
       </div>
-      ${htmlCamposDolares()}
+      ${htmlCamposMoneda(codigosGuardados())}
 
       <div data-pregunta="¿Qué pagas?" data-pregunta-id="que" data-paso="Qué es" data-resumen="" data-resumen-orden="1"
            data-falta="Elige qué es: toca una de las categorías.">

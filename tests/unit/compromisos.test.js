@@ -6117,7 +6117,7 @@ describe('renderFormGastoFijo() - lenguaje de formularios v2', () => {
     expect('papel' in form.dataset).toBe(true);
     expect(form.dataset.papelColor).toBe('indigo');
     expect(form.dataset.pasos).toBeUndefined();
-    expect([...form.querySelectorAll('[data-pregunta]')].map(b => b.dataset.preguntaId)).toEqual(['monto', 'usd', 'que', 'empresa', 'nueva', 'cuando']);
+    expect([...form.querySelectorAll('[data-pregunta]')].map(b => b.dataset.preguntaId)).toEqual(['monto', 'moneda', 'que', 'empresa', 'nueva', 'cuando']);
     const papel = form.querySelector('[data-papel-hoja]');
     expect(papel.querySelector('.factura__tipo').textContent).toBe('Gasto fijo');
     expect([...papel.querySelectorAll('[data-papel-de]')].map(l => [l.id, l.dataset.papelDe, l.dataset.papelFalta])).toEqual([
