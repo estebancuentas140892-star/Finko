@@ -6165,7 +6165,7 @@ describe('renderFormGastoFijo() - lenguaje de formularios v2', () => {
     try {
       const div = formFijo();
       const panel = div.querySelector('#gfijo-mas-panel');
-      expect([...panel.querySelectorAll('[data-opcional]')].map(b => b.dataset.opcional)).toEqual(['Nota', 'Primer pago', 'Para pagar', 'Débito automático']);
+      expect([...panel.querySelectorAll('[data-opcional]')].map(b => b.dataset.opcional)).toEqual(['Nota', 'Primer pago', 'Para pagar', 'En dólares', 'Débito automático']);
       expect(div.querySelector('#gfijo-mas').hasAttribute('data-opcional')).toBe(false);
     } finally {
       S.cuentas = [];

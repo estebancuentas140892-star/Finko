@@ -867,7 +867,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect(hoja.locator('.detalle-fila__titulo')).toHaveText('Tarjeta Visa Bancolombia');
     // GAS.20g (ADR 209 D13): su papel, con los renglones que se tocan.
     await expect(hoja.locator('.papel__cifra .papel__k-cifra')).toHaveText('Te falta');
-    await expect(hoja.locator('.papel__fila .papel__k-chico')).toHaveText([/^Cuota de /, 'Se paga', 'Tasa de interés']);
+    await expect(hoja.locator('.papel__fila .papel__k-chico')).toHaveText([/^Cuota de /, 'Se paga', 'Tasa de interés', 'Cuotas que faltan']);
     await expect(hoja.locator('.ficha-papel__acciones [data-target-action="abrir-abono"]')).toHaveText('Abonar $420.000');
     await expect(hoja.locator('.ficha-fijo__papelera')).toHaveAttribute('aria-label', 'Eliminar esta deuda');
   });
@@ -1841,7 +1841,7 @@ test.describe('FORM.2f - Gasto fijo y cuenta por preguntas (ADR 142 D5)', () => 
     await expect(form.locator('#gfijo-papel-cuando .papel__v-fila')).toHaveText('El 15 de cada mes');
     await expect(form.locator('#gfijo-papel-cuando .papel__sub')).toHaveText(/^El próximo, el 15 de /);
     await expect(falta).toBeHidden();
-    await expect(form.locator('.papel__mas-t')).toHaveText(['Débito automático', 'Número de contrato', 'Nota', 'Primer pago']);
+    await expect(form.locator('.papel__mas-t')).toHaveText(['Débito automático', 'Número de contrato', 'Nota', 'Primer pago', 'En dólares']);
     await expect(form.locator('#gfijo-mas > .form-disclosure__trigger')).toBeHidden();
     await form.locator('button[type="submit"]').click();
     await expect(page.locator('#modal-gasto-fijo[data-open]')).toHaveCount(0);

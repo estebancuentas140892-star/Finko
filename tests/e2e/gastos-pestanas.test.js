@@ -623,7 +623,7 @@ test.describe('Cada vencimiento con su pago (GAS.12, ADR 187)', () => {
     await expect(form.locator('#gfijo-inicio')).toBeHidden();
     await form.locator('[data-pregunta-on] [data-dia="15"]').click();
     await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
-    await expect(form.locator('.papel__mas-t')).toHaveText(['Débito automático', 'Número de contrato', 'Nota', 'Primer pago']);
+    await expect(form.locator('.papel__mas-t')).toHaveText(['Débito automático', 'Número de contrato', 'Nota', 'Primer pago', 'En dólares']);
     await form.locator('.papel__mas', { hasText: 'Primer pago' }).click();
     await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Desde cuándo lo pagas?');
     await expect(form.locator('#gfijo-inicio .campo-finko')).toHaveText(/Primer pago\s*\S{3} \d+ /);
