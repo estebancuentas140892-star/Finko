@@ -16,7 +16,7 @@
 import { S } from '../../../core/state.js';
 import { f, esc as _esc, hoy, formateadorFecha, fechaLegible } from '../../../infra/utils.js';
 import { SALDO_MASCARA_CUENTA } from '../../../infra/render.js';
-import { tasaEADe, estadoPagoMes, vencidosSinPagar, esTarjetaOperable, avanceDeDeuda } from '../logic.js';
+import { tasaEADe, estadoPagoMes, vencidosSinPagar, esTarjetaOperable, avanceDeDeuda, textoDolares } from '../logic.js';
 import { situacionDelFijo } from '../../../infra/vencimientos.js';
 import { tejaCompromiso } from './lista.js';
 import { montosOcultos } from '../../../infra/privacidad.js';
@@ -461,6 +461,11 @@ export function htmlDetalleFijo(c, { prefijoMes }) {
   })}
         <button type="button" class="btn btn-ghost ficha-fijo__copiar" data-action="pago-copiar" data-id="${id}" data-dato="${dato.dato}"
                 aria-label="Copiar ${_esc(nombreDatoPago(dato.dato, quien))}">Copiar</button>`).join('');
+  // USD.1: un cobro en dólares dice su valor y la tasa con que Finko lo pasa a pesos.
+  const enDolares = Number(c.montoUSD) > 0
+    ? _filaFijo({ id, paso: 'En dólares', icono: ico('i-saldo'), k: 'En dólares',
+      v: _esc(`${textoDolares(c.montoUSD)} a ${oculto ? SALDO_MASCARA_CUENTA : f(Number(c.tasaUSD) || 0)} el dólar`) })
+    : '';
   const nota = String(c.nota ?? '').trim();
   const filaNota = _filaFijo({
     id, paso: 'Nota', icono: ico('i-nota'), k: 'Nota', v: nota ? _esc(nota) : 'Opcional', vacia: !nota,
@@ -528,7 +533,7 @@ export function htmlDetalleFijo(c, { prefijoMes }) {
           <span class="ficha-fijo__cifra"><span class="ficha-fijo__monto">${m(Number(c.monto) || 0)}</span><span class="ficha-fijo__cada fk-unidad">${cada}</span></span>${pendiente}
         </button>
         <div class="ficha-fijo__filas">
-          ${_filaFijo({ id, paso: 'cuando', icono: ico('i-agenda'), k: 'Se paga', v: _sePaga(c) })}${debito}${paraPagar}
+          ${_filaFijo({ id, paso: 'cuando', icono: ico('i-agenda'), k: 'Se paga', v: _sePaga(c) })}${enDolares}${debito}${paraPagar}
         </div>
         <div class="ficha-fijo__filas ficha-fijo__filas--nota">${filaNota}
         </div>

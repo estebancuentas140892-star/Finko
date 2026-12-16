@@ -156,6 +156,23 @@ export function fechaPagoDelMes(comp, prefijoMes) {
 }
 
 /**
+ * USD.1: la tasa (pesos por dólar) que deja el pago de un fijo en dólares:
+ * lo pagado entre su valor en dólares. Solo con un período pagado de una
+ * vez; `null` si no es un fijo en dólares o la tasa no cambia.
+ *
+ * @param {{ tipo?: string, montoUSD?: number|null, tasaUSD?: number|null }} comp
+ * @param {number} pagado pesos.
+ * @param {number} [periodos]
+ * @returns {number|null}
+ */
+export function tasaDeCobroEnDolares(comp, pagado, periodos = 1) {
+  const usd = Number(comp?.montoUSD) || 0;
+  if (comp?.tipo !== 'fijo' || usd <= 0 || periodos !== 1 || !(pagado > 0)) return null;
+  const tasa = Math.round(pagado / usd);
+  return tasa > 0 && tasa !== Number(comp.tasaUSD) ? tasa : null;
+}
+
+/**
  * Escribe uno o varios pagos de compromiso: un gasto vinculado por cada cuenta
  * usada + el descuento del saldo de esas cuentas + la baja de `saldoTotal` si
  * el compromiso es una deuda. Compartida por el pago individual ("Marcar
@@ -210,6 +227,10 @@ export function aplicarPagosCompromisos(pagos) {
     if (totalCompromiso > 0 && esCompromisoDeuda(comp)) {
       bajarSaldoDeuda(comp, totalCompromiso);
     }
+    // USD.1: un fijo que se cobra en dólares aprende la tasa de lo que de
+    // verdad te cobraron; el próximo pago ya trae esos pesos.
+    const tasaNueva = tasaDeCobroEnDolares(comp, totalCompromiso, periodos);
+    if (tasaNueva) editar('compromisos', comp.id, { tasaUSD: tasaNueva, monto: totalCompromiso });
   }
 
   for (const [cuentaId, total] of porCuenta) {

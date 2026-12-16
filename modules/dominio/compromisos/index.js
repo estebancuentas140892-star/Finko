@@ -40,7 +40,7 @@ import { prefijoMesBloque } from '../../infra/mes-bloque.js';
 import { esCategoriaAgenda, datoPagoDeFijo, DATO_PAGO_FIJO_OTROS } from '../../core/constants.js';
 import { validarCategoriaPersonalizada } from '../gastos/logic.js';
 import { pagosPendientesDelMes, resumenObligaciones, tituloObligaciones } from '../../infra/estado-obligacion.js';
-import { validarCompromiso, datosDeFormaPago, avisoTasaAlta, avisoTasaBaja, normalizarCompromiso, validarAbono, ajustarMontoAbono, consecuenciaDeAbono, detectarDeudaCreciente, filtrarDeudasPagables, compararEstrategias, simularRenegociacion, simularConsolidacion, repartirExtraEnCuotas, tasaMensualToEA, tasaMensualDecimal, reversionAvancesAlBorrar, validarAvance, normalizarAvance, aplicarAvance, costoDeAvance, textoCostoDeAvance, leerTasaEscrita, erroresTasaEscrita, esTarjetaOperable, cuentaEfectivoNueva, EFECTIVO_NUEVO, tasaEADe, deudasSimulables, deudasUnibles, efectoAbonoUnico } from './logic.js';
+import { validarCompromiso, datosDeFormaPago, avisoTasaAlta, avisoTasaBaja, normalizarCompromiso, validarAbono, ajustarMontoAbono, consecuenciaDeAbono, detectarDeudaCreciente, filtrarDeudasPagables, compararEstrategias, simularRenegociacion, simularConsolidacion, repartirExtraEnCuotas, tasaMensualToEA, tasaMensualDecimal, reversionAvancesAlBorrar, validarAvance, normalizarAvance, aplicarAvance, costoDeAvance, textoCostoDeAvance, leerTasaEscrita, erroresTasaEscrita, esTarjetaOperable, cuentaEfectivoNueva, EFECTIVO_NUEVO, tasaEADe, deudasSimulables, deudasUnibles, efectoAbonoUnico, leerDolares, pesosDeDolares, textoDolares } from './logic.js';
 import {
   renderHeroCompromisos,
   renderListaCompromisos,
@@ -962,7 +962,11 @@ function _nuevoGastoFijo({ categoria = '', nombre = '', monto = 0, frecuencia = 
   const campoFrec = form?.querySelector('[name="frecuencia"]');
   if (campoFrec && frecuencia) {
     campoFrec.value = frecuencia;
-    campoFrec.dispatchEvent(new Event('change', { bubbles: true }));
+    const chip = form.querySelector(`[name="frecuenciaOpcion"][value="${CSS.escape(frecuencia)}"]`);
+    if (chip) {
+      chip.checked = true;
+      chip.dispatchEvent(new Event('change', { bubbles: true }));
+    } else campoFrec.dispatchEvent(new Event('change', { bubbles: true }));
   }
   const campoDia = form?.querySelector('[name="diaPago"]');
   if (campoDia && Number(diaPago) > 0) campoDia.value = String(diaPago);
@@ -1059,6 +1063,13 @@ function _inyectarFormGastoFijo(compromiso = null) {
     // ancla (el día de pago en el mes de su primer pago o de su alta).
     form.dataset.anclaSemana = compromiso.frecuencia === 'Semanal' ? _anclaSemanal(compromiso) : '';
     if (f_btn) f_btn.textContent = 'Actualizar gasto fijo';
+    // USD.1: el valor en dólares y la tasa, si los tiene.
+    if (Number(compromiso.montoUSD) > 0) {
+      const f_usd = form.querySelector('[name="montoUSD"]');
+      const f_tasa = form.querySelector('[name="tasaUSD"]');
+      if (f_usd) f_usd.value = textoDolares(compromiso.montoUSD).replace('USD ', '');
+      if (f_tasa) f_tasa.value = miles(compromiso.tasaUSD);
+    }
 
     // PA.1a: el débito automático y su cuenta, si el compromiso ya los tenía.
     // El bloque no existe cuando no hay cuentas activas (ver
@@ -1089,9 +1100,10 @@ function _inyectarFormGastoFijo(compromiso = null) {
   // Al editar, "Más opciones" se abre si guarda algo: una nota escrita, el
   // débito automático o a dónde se paga. Lo que se guardó no se esconde.
   if (compromiso && (form.querySelector('#gfijo-ranura-nota [name="descripcion"]')?.value
-      || compromiso.debitoAutomatico === true || compromiso.datosPago)) {
+      || compromiso.debitoAutomatico === true || compromiso.datosPago || Number(compromiso.montoUSD) > 0)) {
     _abrirMasOpcionesGastoFijo(form, true);
   }
+  _syncDolaresGastoFijo(form);
   _actualizarBannerGastoFijo(form);
   _pintarContextoGastoFijo(form);
   _pintarPapelFijo(form);
@@ -1158,6 +1170,7 @@ function _inyectarFormGastoFijo(compromiso = null) {
     }
   });
   form.addEventListener('input', (e) => {
+    if (e.target.name === 'montoUSD' || e.target.name === 'tasaUSD') _syncDolaresGastoFijo(form);
     _actualizarBannerGastoFijo(form);
     if (e.target.name === 'categoriaNuevaNombre' || e.target.name === 'nombreServicio') _rotularQueEsGastoFijo(form);
     if (e.target.name === 'nombreServicio') _pintarTejaSinEmpresa(form);
@@ -1173,6 +1186,26 @@ function _inyectarFormGastoFijo(compromiso = null) {
     e.preventDefault();
     _guardarGastoFijo();
   });
+}
+
+/**
+ * USD.1: con el valor en dólares y la tasa, "¿Cuánto pagas?" dice los pesos
+ * y el resumen, "USD 15,99 a $4.000". Sin los dos, no toca el monto.
+ * @param {HTMLFormElement} form
+ */
+function _syncDolaresGastoFijo(form) {
+  const usd = leerDolares(form.querySelector('[name="montoUSD"]')?.value);
+  const tasa = desdeMiles(form.querySelector('[name="tasaUSD"]')?.value ?? '') ?? 0;
+  const resumen = form.querySelector('#gfijo-usd-resumen');
+  if (resumen) resumen.textContent = usd && tasa > 0 ? `${textoDolares(usd)} a ${f(tasa)}` : '';
+  const pesos = pesosDeDolares(usd, tasa);
+  const campo = form.querySelector('[name="monto"]');
+  if (!campo || pesos <= 0) return;
+  const valor = miles(pesos);
+  if (campo.value === valor) return;
+  campo.value = valor;
+  campo.dispatchEvent(new Event('input', { bubbles: true }));
+  refrescarCampoFinko(campo);
 }
 
 /**

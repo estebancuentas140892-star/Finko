@@ -45,6 +45,9 @@ export {
   detectarDeudaCreciente,
   tasaMensualDecimal,
   normalizarCompromiso,
+  leerDolares,
+  pesosDeDolares,
+  textoDolares,
   normalizarDatosPago,
   erroresDatosPago,
 } from './logic/modelo.js';

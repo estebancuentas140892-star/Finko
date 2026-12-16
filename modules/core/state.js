@@ -270,6 +270,12 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  *                                       cuenta desde el alta, como antes. Sin migración.
  *
  * @property {number} [monto]            COP. Cuota fija mensual. Solo para tipo='fijo'.
+ * @property {number|null} [montoUSD]    USD.1, solo tipo='fijo': el valor en dólares de
+ *                                       un cobro en dólares (con centavos). Con él,
+ *                                       `monto` son sus pesos a `tasaUSD`. Ausente o
+ *                                       null: se cobra en pesos. Sin migración.
+ * @property {number|null} [tasaUSD]     USD.1: pesos por dólar. La da el usuario y la
+ *                                       ajusta cada pago (lo pagado entre `montoUSD`).
  * @property {string} [nota]             Texto libre opcional (MC.13e-2c). Se muestra junto
  *                                       a la fila en el asistente de distribución. Para
  *                                       tipo='fijo' con categoría predefinida es el campo

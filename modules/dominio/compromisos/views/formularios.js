@@ -274,6 +274,30 @@ function _gruposPlataforma() {
 }
 
 /**
+ * USD.1: "En dólares" del gasto fijo, en "Más opciones" (en el teléfono,
+ * "Agrega si quieres"): el valor en dólares y a cuánto está el dólar. Con
+ * los dos, el dominio pone los pesos en "¿Cuánto pagas?"
+ * (`_syncDolaresGastoFijo`); al pagar, lo que te cobraron ajusta la tasa.
+ *
+ * @returns {string}
+ */
+export function htmlCamposDolares() {
+  return `
+      <div class="form-group gfijo-usd" id="gfijo-usd" data-opcional="En dólares" data-titulo-opcional="¿Te lo cobran en dólares?" data-no-avanza>
+        <span hidden data-resumen-valor id="gfijo-usd-resumen"></span>
+        <p class="form-hint">Como una suscripción de USD 15. Finko lo pasa a pesos con la tasa que le digas; cuando lo pagues, lo que te cobraron ajusta la tasa del mes siguiente.</p>
+        <div class="form-group">
+          <label for="gfijo-usd-valor" class="label">Valor en dólares</label>
+          <input id="gfijo-usd-valor" name="montoUSD" class="input" type="text" inputmode="decimal" autocomplete="off" placeholder="Ej. 15,99" />
+        </div>
+        <div class="form-group">
+          <label for="gfijo-usd-tasa" class="label">¿A cuánto está el dólar?</label>
+          <input id="gfijo-usd-tasa" name="tasaUSD" class="input" type="text" inputmode="numeric" autocomplete="off" placeholder="Ej. 4.000" data-miles />
+        </div>
+      </div>`;
+}
+
+/**
  * "Para pagar" (PAG.1, [ADR 175](../../../../docs/DECISIONS/175-a-donde-se-paga.md)
  * D1): a dónde se le paga a alguien, en el gasto fijo y en la deuda con una
  * persona. El titular, una llave de Bre-B (tipo en chips, como en Mis
@@ -662,6 +686,7 @@ export function renderFormGastoFijo({ categoriaActual = '' } = {}) {
           <div id="gfijo-ranura-nota" data-opcional="Nota" hidden></div>
           <div id="gfijo-ranura-inicio" data-opcional="Primer pago" data-titulo-opcional="¿Desde cuándo lo pagas?" hidden></div>
           ${htmlCamposPago('gfijo')}
+          ${htmlCamposDolares()}
           ${debito ? `<div id="gfijo-ranura-debito" data-opcional="Débito automático">${debito}</div>` : ''}
         </div>
       </div>

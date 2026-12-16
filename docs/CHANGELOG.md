@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(fijos): USD.1, gastos fijos que se cobran en dólares · 2026-12-16
+
+- "En dólares" en "Más opciones" del gasto fijo (en el teléfono, "Agrega si quieres", "¿Te lo cobran en dólares?"): el valor en dólares ("15,99") y a cuánto está el dólar. Con los dos, "¿Cuánto pagas?" dice los pesos.
+- Al pagarlo, lo que de verdad te cobraron ajusta la tasa (lo pagado entre el valor en dólares) y los pesos del mes siguiente (`tasaDeCobroEnDolares`, `infra/pago-compromiso.js`). Solo con un período pagado de una vez; deshacer el pago no devuelve la tasa anterior.
+- La ficha del fijo dice "En dólares: USD 15,99 a $4.000 el dólar". `montoUSD` y `tasaUSD` son opcionales en el fijo; `monto` sigue siendo los pesos y lo demás no cambia. Sin migración.
+- Opción "tasa que tú ajustas" de las tres propuestas (las otras: la TRM automática, que pide un servicio externo, y pesos con margen). SW v938.
+
 ### feat(gastos): REC.1, Finko sugiere pasar a fijos lo que se repite · 2026-12-16
 
 - En Día a día (teléfono, mes en curso, sin filtro) sale "¿Es un gasto fijo?" con Tino cuando un gasto se repite 3 veces o más con el mismo valor (5 % arriba o abajo) cada quincena (12 a 18 días) o cada mes (26 a 35), y sigue vivo.
