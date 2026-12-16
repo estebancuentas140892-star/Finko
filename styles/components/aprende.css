@@ -861,66 +861,6 @@
 .leccion-oferta--repasar .leccion-oferta__eyebrow { color: var(--fk-text-muted); }
 .leccion-oferta--repasar .leccion-oferta__titulo { font-weight: var(--fk-font-semibold); }
 
-/* ── TU PROGRESO (APR.1d, ADR 092 D4) ────────────────────────────
-   Un solo sistema: el nivel arriba, después lo que sabes, lo que haces y
-   las semanas activas. Sin rachas que se pierden ni confeti. */
-.progreso {
-  display: flex;
-  flex-direction: column;
-  gap: var(--fk-space-5);
-  max-width: 44rem;
-}
-.progreso-nivel,
-.progreso-bloque {
-  display: flex;
-  flex-direction: column;
-  gap: var(--fk-space-2);
-  padding: var(--fk-space-5);
-  border-radius: var(--fk-radius-xl);
-  border: 1px solid var(--fk-border-subtle);
-  background: var(--fk-bg-surface);
-}
-.progreso-nivel {
-  border-color: var(--fk-accent-border);
-  background:
-    linear-gradient(160deg, var(--fk-accent-subtle), transparent 60%),
-    var(--fk-bg-surface);
-}
-.progreso__eyebrow {
-  margin: 0;
-  font-size: var(--fk-text-xs);
-  font-weight: var(--fk-font-semibold);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--fk-text-accent);
-}
-.progreso-nivel__nombre {
-  margin: 0;
-  font-size: var(--fk-text-3xl);
-  font-weight: var(--fk-font-bold);
-  color: var(--fk-text-primary);
-}
-.progreso__linea { margin: 0; font-size: var(--fk-text-sm); color: var(--fk-text-secondary); line-height: 1.5; }
-.progreso-nivel__barra { margin-top: var(--fk-space-2); }
-.progreso-nivel__escala {
-  margin: 0;
-  display: flex;
-  justify-content: space-between;
-  gap: var(--fk-space-2);
-  font-size: var(--fk-text-xs);
-  color: var(--fk-text-muted);
-}
-.progreso-nivel__escala span:nth-child(2) { color: var(--fk-text-secondary); text-align: center; }
-.progreso-bloque__cabeza {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--fk-space-3);
-}
-.progreso-bloque__titulo { margin: 0; font-size: var(--fk-text-lg); font-weight: var(--fk-font-bold); color: var(--fk-text-primary); }
-.progreso-bloque__cuenta { flex-shrink: 0; font-size: var(--fk-text-sm); font-weight: var(--fk-font-semibold); color: var(--fk-text-muted); }
-.progreso-semanas__cifra { margin: 0; font-size: var(--fk-text-xl); font-weight: var(--fk-font-bold); color: var(--fk-text-primary); }
-
 /* ── ESCRITORIO (APR.4a, ADR 092 D2, diseños 32 y 33) ─────────────
    La ruta en dos columnas, 7 y 5: las unidades y el detalle de la lección
    elegida. "Después" y "Ya lo sabes" pasan a tarjetas en dos columnas.

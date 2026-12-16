@@ -1467,50 +1467,10 @@ export function clasificarSeccionEnGrupo(seccion) {
 }
 
 /**
- * Catálogo de secciones elegibles como acceso rápido personalizable en Inicio
- * (IN.4a, ADR 028 D2). Cubre lo que hoy vive detrás de "Más" (más Movimientos,
- * que tampoco tiene ícono propio en la barra, TX.8b): 1 toque desde Inicio en
- * vez de Inicio → Más → sección. `id` es independiente de `hash` a propósito
- * (si una ruta cambia de nombre algún día, `S.config.accesosInicio` no se
- * rompe: solo se actualiza el `hash` de esta entrada). `hash` también hace de
- * clave de color de dominio (`data-section`/`data-dom`, `--fk-dom-*`): cadena
- * vacía en las secciones sin color financiero propio (Ajustes; Movimientos
- * combina varias fuentes y no tiene uno solo, igual que su ícono en Actividad
- * reciente) cae al gris neutro por defecto, sin agregar una regla CSS nueva.
- * Sección nueva futura = 1 fila más acá, sin tocar el resto del sistema.
- *
- * @typedef {Object} AccesoInicio
- * @property {string} id
- * @property {string} hash
- * @property {string} nombre
- * @property {string} icono  Id completo del símbolo del sprite (`i-*`).
- */
-export const ACCESOS_INICIO = [
-  { id: 'tesoreria',   hash: 'tesoreria',   nombre: 'Mis cuentas',  icono: 'i-cuentas' },
-  { id: 'compromisos', hash: 'compromisos', nombre: 'Por pagar',    icono: 'i-deudas' },
-  { id: 'presupuesto', hash: 'presupuesto', nombre: 'Límites',      icono: 'i-presupuesto' },
-  { id: 'personales',  hash: 'personales',  nombre: 'Me deben',     icono: 'i-personales' },
-  { id: 'analisis',    hash: 'analisis',    nombre: 'Análisis',     icono: 'i-analisis' },
-  { id: 'movimientos', hash: 'movimientos', nombre: 'Movimientos',  icono: 'i-recurring' },
-  { id: 'config',      hash: 'config',      nombre: 'Ajustes',      icono: 'i-ajustes' },
-];
-
-/**
- * Accesos rápidos por defecto para un usuario nuevo: Mis cuentas, Por pagar y
- * Me deben.
- *
- * Criterio (ficha 02 de la auditoría móvil, [ADR 069]): **un atajo solo se
- * gana Inicio si ahorra al menos un toque**. Con la barra nueva, Ahorro está
- * a un toque y Límites se ve al entrar a Gastos, así que el defecto anterior
- * (`tesoreria`, `ahorro`, `presupuesto`) tenía dos tejas que no acortaban
- * nada. Ahorro sale también del catálogo por el mismo motivo: un atajo que no
- * ahorra pasos enseña que la sección de atajos no vale la pena mirarla.
- *
- * Los ids guardados que ya no existen en el catálogo se descartan solos
- * (`accesosVisibles`), así que quien tenía "Ahorro" configurado no necesita
- * migración: la teja desaparece y el resto de su selección se conserva.
- *
- * Ver análisis completo en `docs/contexto/inicio.md` (IN.4a).
+ * Valor por defecto de `S.config.accesosInicio` (IN.4a, ADR 028 D2): Mis
+ * cuentas, Por pagar y Me deben. Los accesos rápidos de Inicio ya no se
+ * pintan (su módulo se retiró en ORD.1), pero el campo sigue en el estado y
+ * en la migración v22 a v23 para que los datos guardados no cambien de forma.
  */
 export const ACCESOS_INICIO_DEFAULT = ['tesoreria', 'compromisos', 'personales'];
 

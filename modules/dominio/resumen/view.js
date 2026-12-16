@@ -4,8 +4,8 @@
  * Aquí vivía también la card de resumen semanal (F8). El ADR 087 la retiró de
  * Inicio en móvil, extendiendo el ADR 070 D2, que ya la había retirado de
  * escritorio: es tendencia, y la tendencia no tiene fecha límite. Su cálculo
- * sigue entero en `resumen/logic.js` sin consumidor, esperando la ficha 16
- * (Análisis), que es su casa según ese mismo ADR.
+ * (`resumen/logic.js`) se retiró en ORD.1 por no tener consumidor; si la
+ * ficha 16 (Análisis) lo necesita, vive en el historial de git.
  *
  * Puede leer S. No puede mutarlo. Sin lógica de negocio (toda en logic.js).
  */

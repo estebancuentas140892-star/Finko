@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7044/7044 (2026-12-16, MON.1) |
-| Tests E2E | 913/914 (2026-12-16, CEN.1); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 6944/6944 (2026-12-16, ORD.1: salen 100 del código retirado) |
+| Tests E2E | 914/915 (2026-12-16, ORD.1); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -26,7 +26,7 @@
 ## 2. Últimas 5 tareas cerradas
 
 **ORD.1 - orden del repositorio, 2026-12-16**
-Guías para encontrar información ([`README.md`](README.md) de docs, índice de ADR y del historial por mes) y fuera cuatro archivos sin uso. Sin tocar la app.
+Guías para encontrar información ([`README.md`](README.md) de docs, índice de ADR y del historial por mes); fuera los archivos y el código que nada cargaba (accesos rápidos, franja de Inicio, vitrina de logros, resumen semanal). SW v942.
 
 **MON.1 - gastos fijos en cualquier moneda, 2026-12-16**
 Reemplaza USD.1 y USD.2: cualquier moneda con la tasa del día (TRM para el dólar) y "¿Cuánto te cobraron?" al pagar, que guarda lo real aparte de lo estimado ([ADR 222](DECISIONS/222-gastos-en-cualquier-moneda.md)). SW v941.

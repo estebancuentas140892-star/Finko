@@ -3,8 +3,7 @@
  * deriva de él sin depender de un dominio (APR.1d, ADR 092 D3 y D8).
  *
  * Funciones puras, sin DOM. Lo leen `aprende` (la ruta y la lección) y
- * `logros` (cuántas unidades ya sabes, que cuentan para el nivel): como
- * ningún dominio importa a otro (ADN 10), el catálogo vive acá.
+ * `nino`: como ningún dominio importa a otro (ADN 10), el catálogo vive acá.
  */
 
 /**
@@ -218,20 +217,6 @@ export function unidadTerminada(unidad, hechas) {
 }
 
 /**
- * Cuántas unidades ya sabes (D3): terminadas, o marcadas "Ya lo sabes" por
- * la prueba de ubicación. Cada una suma un paso hacia el nivel, una sola
- * vez: `hechas` guarda la primera fecha y repasar no la cambia.
- *
- * @param {{ hechas?: Record<string, string>, sabidas?: string[] } | undefined} aprende - `S.aprende`.
- * @returns {number}
- */
-export function contarUnidadesSabidas(aprende) {
-  const hechas = aprende?.hechas && typeof aprende.hechas === 'object' ? aprende.hechas : {};
-  const sabidas = Array.isArray(aprende?.sabidas) ? aprende.sabidas : [];
-  return UNIDADES.filter(u => sabidas.includes(u.id) || unidadTerminada(u, hechas)).length;
-}
-
-/**
  * Semana ISO 8601 de una fecha `YYYY-MM-DD`, como `YYYY-Www`. El año es el
  * de la semana ISO, que en los bordes de enero y diciembre puede no
  * coincidir con el del calendario.
@@ -250,44 +235,3 @@ export function semanaISO(fechaISO) {
   const semana = Math.ceil(((fecha.getTime() - inicio) / 86_400_000 + 1) / 7);
   return `${anio}-W${String(semana).padStart(2, '0')}`;
 }
-
-/**
- * Semanas activas (D3): las que quedaron guardadas al hacer una lección o
- * registrar algo, unidas a las semanas en que tienes gastos. La unión deja
- * entrar el historial de antes de Aprende; lo guardado hace que borrar un
- * gasto no reste la semana en que lo registraste. Solo informa: nunca vuelve
- * a cero.
- *
- * @param {{ semanas?: string[] } | undefined} aprende - `S.aprende`.
- * @param {{ fecha?: string }[]} [gastos] - `S.gastos`.
- * @returns {number}
- */
-export function contarSemanasActivas(aprende, gastos = []) {
-  const semanas = new Set(Array.isArray(aprende?.semanas) ? aprende.semanas : []);
-  for (const g of gastos ?? []) {
-    const s = semanaISO(g?.fecha);
-    if (s) semanas.add(s);
-  }
-  return semanas.size;
-}
-
-/**
- * Dónde vas en la ruta: la unidad recomendada (la primera, en orden, que no
- * está terminada ni sabida y tiene lecciones escritas) y el número de su
- * siguiente lección. `null` si no queda ninguna lección escrita por hacer.
- * Es la misma regla de "vas aquí" que pinta la ruta (D8).
- *
- * @param {{ hechas?: Record<string, string>, sabidas?: string[] } | undefined} aprende
- * @returns {{ unidad: Unidad, leccion: number, total: number } | null}
- */
-export function posicionEnRuta(aprende) {
-  const hechas = aprende?.hechas && typeof aprende.hechas === 'object' ? aprende.hechas : {};
-  const sabidas = Array.isArray(aprende?.sabidas) ? aprende.sabidas : [];
-  for (const unidad of UNIDADES) {
-    if (sabidas.includes(unidad.id) || unidadTerminada(unidad, hechas)) continue;
-    const i = unidad.lecciones.findIndex(l => l.contenido !== false && !hechas[l.id]);
-    if (i >= 0) return { unidad, leccion: i + 1, total: unidad.lecciones.length };
-  }
-  return null;
-}
-

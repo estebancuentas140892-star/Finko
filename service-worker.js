@@ -10,7 +10,7 @@
  *     o los usuarios seguirán viendo la versión vieja.
  */
 
-const CACHE_NAME = 'finko-v941';
+const CACHE_NAME = 'finko-v942';
 
 // ── Assets críticos - si falla uno, el install falla (correcto) ───────────
 const CORE_ASSETS = [
@@ -130,7 +130,6 @@ const CORE_ASSETS = [
   './modules/ui/menu-mas.js',
   './modules/ui/bloque-gastos.js',
   './modules/ui/resumen-apartado.js',
-  './modules/ui/bloque-inicio.js',
   './modules/ui/bloque-ahorro.js',
   './modules/ui/volver.js',
   './modules/ui/teclado.js',
@@ -188,7 +187,6 @@ const CORE_ASSETS = [
   './modules/dominio/compromisos/views/hero.js',
   './modules/dominio/compromisos/views/lote.js',
   './modules/dominio/compromisos/index.js',
-  './modules/dominio/resumen/logic.js',
   './modules/dominio/resumen/view.js',
   './modules/dominio/resumen/index.js',
   './modules/dominio/movimientos/logic.js',
@@ -197,9 +195,6 @@ const CORE_ASSETS = [
   './modules/dominio/movimientos/filtros.js',
   './modules/dominio/movimientos/hoja.js',
   './modules/dominio/movimientos/busqueda.js',
-  './modules/dominio/accesos/logic.js',
-  './modules/dominio/accesos/view.js',
-  './modules/dominio/accesos/index.js',
   './modules/dominio/agenda/logic.js',
   './modules/dominio/agenda/view.js',
   './modules/dominio/agenda/listas.js',
@@ -266,7 +261,6 @@ const CORE_ASSETS = [
   './modules/dominio/presupuesto/detalle.js',
   './modules/dominio/presupuesto/index.js',
   './modules/dominio/logros/logic.js',
-  './modules/dominio/logros/view.js',
   './modules/dominio/logros/index.js',
   './modules/dominio/aprende/logic.js',
   './modules/dominio/aprende/view.js',

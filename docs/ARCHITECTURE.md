@@ -111,7 +111,6 @@ Bootstrap y orquestación de la interfaz.
 | `comparador.js` | Columnas comparables de varias bolsas contra la marca de su plan: `htmlComparador()` + `pieComparador()`. Puro, sin DOM. Lo usa la lista de Apartados |
 | `menu-mas.js` | Menú "Más" (secciones que no caben en la bottom nav móvil) |
 | `bloque-gastos.js` | Franja de lentes del bloque Gastos en móvil ([ADR 069](DECISIONS/069-bloque-gastos-en-la-barra-movil.md)): inyecta las pestañas "Lo que gastaste" / "Por pagar" / "Límites" en las tres secciones y pinta su estado. Navegación por hash, sin contenedor de estado nuevo |
-| `bloque-inicio.js` | Franja Hoy / Aprende / Tu progreso del bloque Inicio en móvil (APR.1c) |
 | `bloque-ahorro.js` | Barra de lentes de Ahorro en móvil (ADR 104): la de Gastos, en las cuatro secciones; sin casa es la única forma de recorrer el bloque (ADR 125). Orden: `MODALIDADES_AHORRO` |
 | `install-prompt.js` | Prompt de instalación de la PWA (`beforeinstallprompt`) |
 | `bloqueo-acceso.js` | Candado de acceso local: gate de PIN al abrir y `confirmarPin()` para acciones críticas ([ADR 063](DECISIONS/063-candado-de-acceso-local.md)) |
@@ -147,11 +146,10 @@ dominio/nombre/
 
 Los barrels mantienen la API estable: tests y consumidores siguen importando de `logic.js`/`view.js` sin enterarse del corte. Los archivos nuevos deben agregarse al precache de `service-worker.js`.
 
-19 carpetas bajo `dominio/` (algunas sin `logic.js` porque son de solo lectura o coordinación):
+18 carpetas bajo `dominio/` (algunas sin `logic.js` porque son de solo lectura o coordinación):
 
 | Dominio | Área funcional | Notas |
 |---|---|---|
-| `accesos/` | Accesos rápidos personalizables de Inicio (IN.4a, [ADR 028](DECISIONS/028-inicio-centro-de-control.md) D2) | sin colección propia en `S`: lee y escribe `S.config.accesosInicio` (array de ids) |
 | `agenda/` | Calendario de pagos: la vista de fechas sobre `compromisos` (sección visible "Calendario") | desde la ficha 05 (ADR 069) ya no crea ni edita gastos fijos; conserva "Marcar pagado" (depende del mes visible, BUG-015) y los pagos automáticos de PA.1 |
 | `ahorro/` | Fondo de emergencia + hábito de aportar, y `MODALIDADES_AHORRO` (orden y etiquetas de las cuatro lentes) | el fondo vive en `#fondo` desde DIS.18; `#ahorro` redirige ahí desde que se retiró la casa ([ADR 125](DECISIONS/125-ahorro-abre-en-el-fondo.md)) |
 | `aprende/` | Ruta de nueve unidades y lección a pantalla completa ([ADR 092](DECISIONS/092-aprende-y-aplicalo-la-capa-de-aprendizaje.md)) | contenido en `lecciones/*.js`, cargado con `import()` |
@@ -426,7 +424,7 @@ En la app, el nombre visible de una sección casi nunca coincide con el nombre d
 
 ### 13.2 "Inicio" no es un dominio
 
-El dashboard (`#dash`) no tiene carpeta propia en `modules/dominio/`: es una composición de widgets que sí pertenecen a otros dominios (`resumen/`, `movimientos/`, `accesos/`, `logros/`, alertas de `presupuesto/`, vencidos de `compromisos/` + `agenda/`, nudge de distribución de `tesoreria/`). Si algo se ve mal en Inicio, casi siempre hay que mirar el dominio dueño del dato, no un archivo "dash" que no existe.
+El dashboard (`#dash`) no tiene carpeta propia en `modules/dominio/`: es una composición de widgets que sí pertenecen a otros dominios (`resumen/`, `movimientos/`, alertas de `presupuesto/`, vencidos de `compromisos/` + `agenda/`, nudge de distribución de `tesoreria/`). Si algo se ve mal en Inicio, casi siempre hay que mirar el dominio dueño del dato, no un archivo "dash" que no existe.
 
 ### 13.3 Dónde tocar por sección: archivos, estilos y test
 
@@ -450,10 +448,9 @@ El dashboard (`#dash`) no tiene carpeta propia en `modules/dominio/`: es una com
 | *(sin sección propia)* | `export/` | `logic.js` (invocado desde `config`) | | `export.test.js` |
 | *(sin sección propia)* | `import/` | los 3 estándar | `charts.css` (bloque IMPORT CSV) | `import.test.js` |
 | Aprende (`#aprende` y `#modal-leccion`) | `aprende/` | los 3 estándar + `lecciones/` | `aprende.css`; overlay en `modals.css` | `aprende.test.js` |
-| Toast + lente "Tu progreso" | `logros/` | los 3 estándar | `nudges.css` (bloque LOGRO TOAST) | `logros.test.js` |
-| *(card en Inicio)* | `resumen/` | los 3 estándar | `domain.css` (bloque RESUMEN-CARD) | `resumen.test.js` |
+| Logros (se calculan y se guardan en silencio, ADR 101) | `logros/` | `index.js` + `logic.js` | `nudges.css` (bloque LOGRO TOAST) | `logros.test.js` |
+| Panel de avisos de Inicio | `resumen/` | `index.js` + `view.js` | `domain.css` | `render.test.js` |
 | Movimientos (card "Actividad reciente" en Inicio + ruta `#movimientos` sin ícono de nav) | `movimientos/` | los 3 estándar (TX.8a panel, TX.8b vista completa, [ADR 028](DECISIONS/028-inicio-centro-de-control.md)) | `domain.css` (ACTIVIDAD-RECIENTE, MOVIMIENTOS), `atoms.css` (`.list-item__amount--ingreso`) | `movimientos.test.js` |
-| Accesos rápidos (tiles bajo el hero de Inicio + modal "Personalizar") | `accesos/` | los 3 estándar (IN.4a, [ADR 028](DECISIONS/028-inicio-centro-de-control.md)) | `domain.css` (ACCESOS-INICIO), `atoms.css` (`.accesos-row*`) | `accesos.test.js` |
 
 ### 13.4 Índice de estilos por widget (`styles/components/`)
 
