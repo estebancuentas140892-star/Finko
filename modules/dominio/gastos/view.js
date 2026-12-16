@@ -16,7 +16,7 @@ import { htmlTinoSol } from '../../infra/ilustraciones.js';
 import { esPrimeraVisita, htmlVerParaQue } from '../../ui/orientacion.js';
 import { topeHormiga, aprendidosDe, preguntaHormiga, gastosHormiga, caracterDeGasto } from '../../infra/hormiga.js';
 import { mesBloque, navegarMesBloque, irAMesActualBloque, htmlMesDelRotulo, primerMesFinko } from '../../infra/mes-bloque.js';
-import { CATEGORIAS_INTERNAS_GASTO, esDelDiaADia, gastosMes, filtrarGastos, ordenarRecientesPrimero, agruparPorDia, totalGastos, variacionMensualGasto, detectarHormigas, iconoPorOrigen, gastosFrecuentes, tarjetasDeCredito, comparacionDelMes, repartoPorCategoria, semanasDelMes } from './logic.js';
+import { CATEGORIAS_INTERNAS_GASTO, esDelDiaADia, gastosMes, filtrarGastos, ordenarRecientesPrimero, agruparPorDia, totalGastos, variacionMensualGasto, detectarHormigas, iconoPorOrigen, gastosFrecuentes, tarjetasDeCredito, comparacionDelMes, repartoPorCategoria, semanasDelMes, detectarGastosRecurrentes } from './logic.js';
 import { montosOcultos } from '../../infra/privacidad.js';
 
 // ── CONSTANTES ───────────────────────────────────────────────────
@@ -576,7 +576,10 @@ export function renderListaGastos() {
   const cuerpo = plegar
     ? _renderPorSemanas(dias, oculto, _viewYear, _viewMonth, fantasma ? insight : '')
     : dias.map(grupo => _renderGrupoDia(grupo, oculto)).join('');
-  el.innerHTML = (fantasma ? '' : insight) + cuerpo + _renderSalidaHistorial();
+  // REC.1: en el teléfono, con el mes en curso y sin filtro, Finko sugiere
+  // pasar a fijos un gasto que se repite.
+  const recurrente = plegar && !_filtroCategoria ? _renderRecurrente(oculto) : '';
+  el.innerHTML = recurrente + (fantasma ? '' : insight) + cuerpo + _renderSalidaHistorial();
 }
 
 /**
@@ -698,6 +701,40 @@ function _renderInsightHormigas(delMes, oculto) {
         <p class="gastos-insight__title">Gastos hormiga: ${_esc(top.categoria)}</p>
         <p class="gastos-insight__desc">${top.cantidad} compras pequeñas suman <strong>${totalTxt}</strong> este mes. Pequeñas, pero se acumulan.</p>
       </div>
+    </div>`;
+}
+
+/**
+ * REC.1: "¿Es un gasto fijo?", la sugerencia girasol con Tino para un gasto
+ * que se repite con el mismo valor cada quincena o cada mes
+ * (`detectarGastosRecurrentes`). Solo en el mes en curso; una a la vez.
+ * "Agregar a mis fijos" abre el gasto fijo ya lleno y "No es fijo" no lo
+ * vuelve a sugerir (los dos guardan la clave en
+ * `S.config.recurrentesDescartados`).
+ *
+ * @param {boolean} oculto
+ * @returns {string}
+ */
+function _renderRecurrente(oculto) {
+  const { anio, mes } = _mesVisible();
+  const hoyDate = new Date();
+  if (anio !== hoyDate.getFullYear() || mes !== hoyDate.getMonth()) return '';
+  const [r] = detectarGastosRecurrentes(S.gastos ?? [], hoy(), { descartados: S.config?.recurrentesDescartados ?? [] });
+  if (!r) return '';
+  const nombre = hijoPorId(SUBCATEGORIAS_GASTO, r.subcategoriaId)?.nombre ?? r.categoria;
+  const cada = r.frecuencia === 'Quincenal' ? 'cada quincena' : 'cada mes';
+  const valor = oculto ? SALDO_MASCARA_CUENTA : f(r.monto);
+  const clave = _esc(r.clave);
+  return `
+    <div class="sugerencia gastos-recurrente" role="note" aria-labelledby="gastos-recurrente-t">
+      ${htmlTinoSol('pensando', { tamano: 58, clase: 'sugerencia__tino' })}
+      <div class="sugerencia__textos">
+        <p class="sugerencia__titulo" id="gastos-recurrente-t">¿Es un gasto fijo?</p>
+        <p class="sugerencia__texto">Pagas ${valor} en ${_esc(nombre)} ${cada}: ya van ${r.veces} veces. Si lo agregas a tus fijos, Finko te lo recuerda.</p>
+        <button type="button" class="sugerencia__enlace" data-action="gastos-recurrente-agregar" data-clave="${clave}">Agregar a mis fijos</button>
+      </div>
+      <button type="button" class="sugerencia__cerrar" data-action="gastos-recurrente-descartar" data-clave="${clave}"
+              aria-label="No es un gasto fijo">${icon('x')}</button>
     </div>`;
 }
 

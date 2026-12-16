@@ -12,6 +12,12 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(gastos): REC.1, Finko sugiere pasar a fijos lo que se repite · 2026-12-16
+
+- En Día a día (teléfono, mes en curso, sin filtro) sale "¿Es un gasto fijo?" con Tino cuando un gasto se repite 3 veces o más con el mismo valor (5 % arriba o abajo) cada quincena (12 a 18 días) o cada mes (26 a 35), y sigue vivo.
+- "Agregar a mis fijos" abre el gasto fijo con el valor, cada cuánto y el día del último pago (`porPagar:nuevo-fijo` por el bus); la equis ("No es un gasto fijo") la quita. Las dos guardan la clave en `S.config.recurrentesDescartados`, sin migración.
+- `detectarGastosRecurrentes()` (`gastos/logic.js`) deja fuera los pagos de fijos y deudas, las compras con la tarjeta y las categorías internas. En escritorio no sale: `.sugerencia` solo tiene estilo bajo 1024 px. SW v937.
+
 ### style(identidad): TIN.1, Tino sin fondo en toda la app · 2026-12-16
 
 - Tino deja su sol crema en todas las secciones y va como en el primer día de Gastos: el dibujo a lo ancho de su caja, más grande con el mismo tamaño pedido. `.tino-sol--libre` deja de existir como variante y se va el encaje a lo ancho (`encajeTinoSol`).

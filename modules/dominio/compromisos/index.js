@@ -934,7 +934,7 @@ function _elegirTipoNuevoIr(el) {
 
 // ── HANDLERS DEL MODAL "GASTO FIJO" (ficha 05: mudado desde Agenda) ──
 
-function _nuevoGastoFijo({ categoria = '', nombre = '' } = {}) {
+function _nuevoGastoFijo({ categoria = '', nombre = '', monto = 0, frecuencia = '', diaPago = 0 } = {}) {
   const overlay = document.getElementById('modal-gasto-fijo');
   if (!overlay) return;
 
@@ -955,6 +955,17 @@ function _nuevoGastoFijo({ categoria = '', nombre = '' } = {}) {
   }
   const desc = form?.querySelector('[name="descripcion"]');
   if (desc && nombre) desc.value = nombre;
+  // REC.1: un gasto que se repite llega con su valor, cada cuánto y el día
+  // del último pago; el formulario guiado salta lo que ya va puesto.
+  const campoMonto = form?.querySelector('[name="monto"]');
+  if (campoMonto && Number(monto) > 0) campoMonto.value = miles(Math.round(Number(monto)));
+  const campoFrec = form?.querySelector('[name="frecuencia"]');
+  if (campoFrec && frecuencia) {
+    campoFrec.value = frecuencia;
+    campoFrec.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  const campoDia = form?.querySelector('[name="diaPago"]');
+  if (campoDia && Number(diaPago) > 0) campoDia.value = String(diaPago);
   abrirModal(overlay);
 }
 
@@ -3027,6 +3038,8 @@ export function initCompromisos() {
   // operarlo manda su id, y esta lente pone el chip y lo trae a pantalla. El
   // emisor no puede filtrar acá porque ningún dominio importa a otro (ADN 10).
   EventBus.on('porPagar:ver-compromiso', _verCompromisoEnPorPagar);
+  // REC.1: Gastos sugiere pasar a fijos un gasto que se repite.
+  EventBus.on('porPagar:nuevo-fijo', (datos) => _nuevoGastoFijo(datos ?? {}));
 
   // "Distribuir mi ingreso" (ADR 012, MC.4b): aplica los abonos extra a deudas
   // del plan. Registra el gasto-abono (mismo shape que el abono individual y que
