@@ -44,7 +44,7 @@ export function renderPanelConfig() {
   if (!_enMovil()) {
     el.innerHTML = `
       ${_renderAvisoVigencia()}
-      ${_grupo('La app',      [_renderTema(), _renderAtajos(), _renderNotificaciones(), _renderInstalarApp(), _renderActualizar()])}
+      ${_grupo('La app',      [_renderTema(), _renderCentavos(), _renderAtajos(), _renderNotificaciones(), _renderInstalarApp(), _renderActualizar()])}
       ${_grupo('Tu cuenta',   [_renderPerfil(), _renderBloqueo()])}
       ${_grupo('Familia',     [htmlFamilia(ninos(), hoy())])}
       ${_grupo('Tus datos',   [htmlNube(estadoNube()), _renderDatos()])}
@@ -80,6 +80,7 @@ export function renderPanelConfig() {
     ])}
     ${_grupo('La app en este teléfono', [
       _filaTema(),
+      _fila('centavos', _renderCentavos(), S.config?.centavos === true ? 'Con centavos' : 'Redondeados', { icono: 'saldo' }),
       _fila('atajos', _renderAtajos(), S.config?.atajosTeclado !== false ? 'Activados' : 'Desactivados', { icono: 'key' }),
       _fila('recordatorios', _renderNotificaciones(), recordatorios, { icono: 'bell', aviso: recordatorios === 'Bloqueados en este dispositivo' }),
       _fila('instalar', _renderInstalarApp(), estaInstalada() || instaladaDesdeEsteNavegador() ? 'Ya está instalada' : 'Abre Finko como una app', { icono: 'download' }),
@@ -291,6 +292,37 @@ function _renderTema() {
         </span>
         <span class="config-toggle__label">${icono} ${label}</span>
       </label>
+    </section>`;
+}
+
+/**
+ * CEN.1 (ADR 221): "Mostrar centavos". Apagado (lo de siempre), el dinero va
+ * redondeado ("$5.001"); encendido, lo que trae centavos los dice
+ * ("$5.000,60") y el teclado de Finko cambia "000" por la coma.
+ */
+function _renderCentavos() {
+  const activo = S.config?.centavos === true;
+  return `
+    <section class="config-section config-section--centavos" aria-labelledby="config-centavos-title">
+      <h2 class="config-section__title" id="config-centavos-title">Centavos</h2>
+      <label class="config-toggle" for="toggle-centavos">
+        <span class="toggle">
+          <input
+            id="toggle-centavos"
+            type="checkbox"
+            role="switch"
+            data-action="toggle-centavos"
+            ${activo ? 'checked' : ''}
+          />
+          <span class="toggle__track" aria-hidden="true"></span>
+        </span>
+        <span class="config-toggle__label">Mostrar centavos</span>
+      </label>
+      <p class="form-hint">
+        ${activo
+          ? 'Ves y escribes valores como $5.000,60. En el teclado de Finko, la coma va donde estaba el 000.'
+          : 'Los valores van redondeados, como $5.001. Enciéndelo si pagas o recibes valores con centavos.'}
+      </p>
     </section>`;
 }
 

@@ -11,7 +11,7 @@ import { descargarCSV } from '../../infra/csv.js';
 import { S, EventBus } from '../../core/state.js';
 import { save, restaurarBlob, borrarTodo } from '../../core/storage.js';
 import { registrarAccion } from '../../ui/actions.js';
-import { renderSmart } from '../../infra/render.js';
+import { renderSmart, renderAll } from '../../infra/render.js';
 import { announce } from '../../infra/a11y.js';
 import { hoy, esc } from '../../infra/utils.js';
 import { icon } from '../../infra/icons.js';
@@ -342,6 +342,20 @@ function _toggleRespaldoCifrado(el) {
   announce(el.checked
     ? 'El respaldo se va a cifrar con la contraseña que elijas al guardarlo.'
     : 'El respaldo se va a guardar sin contraseña.');
+}
+
+/**
+ * CEN.1 (ADR 221): "Mostrar centavos". Todo el dinero de la app se repinta
+ * con o sin ellos; los formularios que se abran ya escriben la coma.
+ * @param {HTMLElement} el - el <input type="checkbox">
+ */
+function _toggleCentavos(el) {
+  if (!S.config) S.config = {};
+  S.config.centavos = el.checked;
+  save();
+  renderAll();
+  _repintarPanel();
+  announce(el.checked ? 'Ahora ves y escribes centavos.' : 'Ahora los valores van redondeados.');
 }
 
 /** @param {HTMLElement} el - el <input type="checkbox"> */
@@ -726,6 +740,7 @@ export function initConfig() {
   registrarAccion('activar-notificaciones', _activarNotificaciones);
   registrarAccion('toggle-notificaciones',  _toggleNotificaciones);
   registrarAccion('toggle-atajos',          _toggleAtajos);
+  registrarAccion('toggle-centavos',        _toggleCentavos);
   registrarAccion('toggle-aviso-seccion',   _toggleAvisoSeccion);
   registrarAccion('toggle-respaldo-cifrado', _toggleRespaldoCifrado);
   registrarAccion('abrir-legal', (el) => _mostrarDocumentoLegal(el.dataset.doc));

@@ -12,6 +12,12 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(config): CEN.1, "Mostrar centavos" · 2026-12-16
+
+- Configuración trae "Mostrar centavos" (`S.config.centavos`, apagado por defecto; en el teléfono, la fila "Centavos"). Apagado, todo sigue redondeado. Encendido, `f()` dice los centavos solo si los hay ("$5.000,60"; lo redondo, "$5.000") y la lectura en palabras dice "con sesenta centavos".
+- `miles()` y `desdeMiles()` (`infra/miles.js`) leen y escriben la coma con hasta dos decimales; el teclado de Finko cambia "000" por la coma. `miles()` de un número con decimales ya no junta sus dígitos ("5.001" en vez de "50.006").
+- La mesada de los niños sigue en pesos enteros. Sin migración. [ADR 221](DECISIONS/221-mostrar-centavos.md). SW v940.
+
 ### feat(fijos): USD.2, la tasa del día en cada cobro en dólares · 2026-12-16
 
 - Crear: "¿Cuánto pagas?" trae "¿Te lo cobran en dólares?"; la pregunta "¿Cuánto te cobran en dólares?" pide el valor y "¿A cómo está el dólar hoy?" (los dos con decimales) y dice la cuenta: "USD 50 × $4.000 = $200.000". "Es en pesos" vuelve. El campo oculto `moneda` (COP o USD) decide qué se valida; en pesos todo sigue igual. Sale de "Más opciones".

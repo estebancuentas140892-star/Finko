@@ -5,7 +5,15 @@
  * con el resto de los campos de dinero son muchos más lectores, así que sube
  * a infra (regla 3 del ADR 060). Los dos dominios lo reexportan con el mismo
  * nombre de siempre.
+ *
+ * CEN.1 (ADR 221): con "Mostrar centavos" (`S.config.centavos`), la coma es
+ * el decimal: "5.000,60" se lee 5000.6 y un número con centavos se escribe
+ * con ellos. Sin la opción, todo es entero como siempre.
  */
+
+import { S } from '../core/state.js';
+
+const _conCentavos = () => S.config?.centavos === true;
 
 /**
  * Agrupa miles con punto para mostrar dentro de un campo de texto.
@@ -17,11 +25,20 @@
  * @returns {string} - ej. `980.000`, `-120.000`
  */
 export function miles(valor) {
+  // Un número se escribe entero o, con centavos, con su coma.
+  if (typeof valor === 'number' && Number.isFinite(valor) && !Number.isInteger(valor)) {
+    const c = _conCentavos() ? Math.round(Math.abs(valor) * 100) % 100 : 0;
+    if (!c) return miles(Math.round(valor));
+    return miles(`${valor < 0 ? '-' : ''}${Math.trunc(Math.abs(valor))},${String(c).padStart(2, '0')}`);
+  }
   const texto = String(valor ?? '');
   const signo = /^\s*-/.test(texto) ? '-' : '';
-  const digitos = texto.replace(/\D/g, '').replace(/^0+(?=\d)/, '');
-  if (digitos === '') return signo;
-  return signo + digitos.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const coma = _conCentavos() ? texto.indexOf(',') : -1;
+  const entero = coma >= 0 ? texto.slice(0, coma) : texto;
+  const digitos = entero.replace(/\D/g, '').replace(/^0+(?=\d)/, '');
+  const fraccion = coma >= 0 ? `,${texto.slice(coma + 1).replace(/\D/g, '').slice(0, 2)}` : '';
+  if (digitos === '' && !fraccion) return signo;
+  return signo + (digitos || '0').replace(/\B(?=(\d{3})+(?!\d))/g, '.') + fraccion;
 }
 
 /**
@@ -33,9 +50,20 @@ export function miles(valor) {
  */
 export function desdeMiles(texto) {
   const crudo = String(texto ?? '');
+  const signo = /^\s*-/.test(crudo) ? -1 : 1;
+  if (_conCentavos()) {
+    // "5.000,60" (el campo) o "5000.6" (lo que entrega el formulario).
+    const m = /^([^,]*),(\d*)\D*$/.exec(crudo) ?? /^(\D*\d+)\.(\d{1,2})\D*$/.exec(crudo);
+    if (m) {
+      const entero = Number(m[1].replace(/\D/g, '') || 0);
+      const cent = Number((m[2] + '00').slice(0, 2));
+      if (m[1].replace(/\D/g, '') === '' && m[2] === '') return null;
+      return signo * (entero + cent / 100);
+    }
+  }
   const digitos = crudo.replace(/\D/g, '');
   if (digitos === '') return null;
-  return /^\s*-/.test(crudo) ? -Number(digitos) : Number(digitos);
+  return signo * Number(digitos);
 }
 
 /**

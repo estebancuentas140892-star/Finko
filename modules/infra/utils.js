@@ -4,7 +4,10 @@
  * Reglas:
  * - Sin DOM.
  * - Todas las funciones son puras o tienen efectos acotados y documentados.
+ * - CEN.1 (ADR 221): `f()` lee `S.config.centavos` (Configuración).
  */
+
+import { S } from '../core/state.js';
 
 // ── ESCAPE HTML ──────────────────────────────────────────────────
 
@@ -31,10 +34,29 @@ export function esc(str) {
  * @returns {string} - ej. `$1.423.500` o `-$500`
  */
 export function f(monto) {
-  const redondeado = Math.round(monto);
+  // CEN.1 (ADR 221): con "Mostrar centavos", lo que trae centavos los dice
+  // ("$5.000,60"); lo redondo se ve igual que siempre ("$5.000").
+  const cent = centavosDe(monto);
+  const redondeado = cent ? Math.trunc(monto) : Math.round(monto);
   const abs = Math.abs(redondeado);
   const miles = abs.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-  return (redondeado < 0 ? '-$' : '$') + miles;
+  const signo = redondeado < 0 || (cent && monto < 0) ? '-$' : '$';
+  return signo + miles + (cent ? `,${String(cent).padStart(2, '0')}` : '');
+}
+
+/**
+ * CEN.1 (ADR 221): los centavos de un monto (0 a 99) si la persona eligió
+ * "Mostrar centavos" en Configuración; 0 si no, o si el monto es redondo.
+ *
+ * @param {number} monto
+ * @returns {number}
+ */
+export function centavosDe(monto) {
+  if (S.config?.centavos !== true) return 0;
+  const n = Math.abs(Number(monto));
+  if (!Number.isFinite(n)) return 0;
+  // 5000,996 se redondea a 500100 centavos: $5.001, sin centavos que decir.
+  return Math.round(n * 100) % 100;
 }
 
 // ── FECHAS ───────────────────────────────────────────────────────
