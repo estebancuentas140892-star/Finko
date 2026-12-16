@@ -5,6 +5,20 @@
 > exportado bajo este estándar. Definida en el [ADR 026](../../docs/DECISIONS/026-biblioteca-de-recursos-graficos.md).
 > Última revisión: 2026-11-16 (BR.7).
 
+**Contenido**
+
+1. [Cómo se conecta con la app (leer primero)](#1-cómo-se-conecta-con-la-app-leer-primero)
+2. [Estructura de carpetas](#2-estructura-de-carpetas)
+3. [Nomenclatura (los nombres son API)](#3-nomenclatura-los-nombres-son-api)
+4. [Estándar técnico común (todo archivo de `iconos/` y `logos/`)](#4-estándar-técnico-común-todo-archivo-de-iconos-y-logos)
+5. [Iconos Finko (lenguaje v2 "trazo cálido con chispa", ADR 023)](#5-iconos-finko-lenguaje-v2-trazo-cálido-con-chispa-adr-023)
+6. [Logos de terceros](#6-logos-de-terceros)
+7. [Exportar desde Adobe Illustrator](#7-exportar-desde-adobe-illustrator)
+8. [Plantillas pendientes (`data-placeholder`)](#8-plantillas-pendientes-data-placeholder)
+9. [Flujo de trabajo del equipo de diseño](#9-flujo-de-trabajo-del-equipo-de-diseño)
+10. [Agregar un recurso nuevo (recetas)](#10-agregar-un-recurso-nuevo-recetas)
+11. [Por qué no hay un `catalog.json`](#11-por-qué-no-hay-un-catalogjson)
+
 ---
 
 ## 1. Cómo se conecta con la app (leer primero)

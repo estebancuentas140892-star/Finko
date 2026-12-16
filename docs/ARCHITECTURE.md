@@ -1,17 +1,19 @@
-# Arquitectura - Finko Claude
+# Arquitectura
 
-> Revisado: 2026-11-16.
+> Revisado: 2026-12-16.
 
-> Documento vivo: se actualiza cuando cambia una capa, entra un dominio o se introduce un patrón nuevo. Historial: `git log -- docs/ARCHITECTURE.md`.
->
-> **Dos mitades:** las secciones 1 a 12 responden **cómo está construido** el sistema. La 13 responde **dónde está cada cosa**: si vienes a arreglar algo y no sabes por dónde empezar, ve directo a la 13.
+**Para qué sirve este archivo**
+
+- **Secciones 1 a 12:** cómo está construida la app.
+- **Sección 13:** dónde está cada cosa. Si vienes a arreglar algo y no sabes por dónde empezar, ve directo a la 13.
+- Se actualiza cuando cambia una capa, entra un dominio o aparece un patrón nuevo. Historia: `git log -- docs/ARCHITECTURE.md`.
 
 ## Índice
 
 | Sección | Responde |
 |---|---|
 | [1. Visión general](#1-visión-general) | qué tipo de aplicación es y cómo se reparte en carpetas |
-| [2. Capas y responsabilidades](#2-capas-y-responsabilidades) | qué hace cada archivo de `core/`, `infra/` y `ui/`, y los 18 dominios |
+| [2. Capas y responsabilidades](#2-capas-y-responsabilidades) | qué hace cada archivo de `core/`, `infra/` y `ui/`, y los dominios |
 | [3. Flujo de datos](#3-flujo-de-datos) | la secuencia invariante desde el clic hasta el re-render |
 | [4. Estado - Singleton `S`](#4-estado---singleton-s) | cómo se lee y se muta el estado, y qué está prohibido |
 | [5. Persistencia](#5-persistencia---storagejs) | `localStorage`, el debounce de `save()` y el patrón de migración |
@@ -40,7 +42,7 @@ Navegador
        ├─ core/          → Estado + persistencia + constantes
        ├─ infra/         → Utilidades transversales
        ├─ ui/            → Navegación + eventos + shell
-       └─ dominio/       → Lógica financiera por área (18 dominios)
+       └─ dominio/       → Lógica financiera por área (19 dominios)
 ```
 
 ---
@@ -146,7 +148,7 @@ dominio/nombre/
 
 Los barrels mantienen la API estable: tests y consumidores siguen importando de `logic.js`/`view.js` sin enterarse del corte. Los archivos nuevos deben agregarse al precache de `service-worker.js`.
 
-18 carpetas bajo `dominio/` (algunas sin `logic.js` porque son de solo lectura o coordinación):
+19 carpetas bajo `dominio/` (algunas sin `logic.js` porque son de solo lectura o coordinación):
 
 | Dominio | Área funcional | Notas |
 |---|---|---|
@@ -164,6 +166,7 @@ Los barrels mantienen la API estable: tests y consumidores siguen importando de 
 | `logros/` | Sistema de logros y rachas (gamificación) | `view.js` llena la lente `#progreso` (APR.1d) |
 | `metas/` | Objetivos de ahorro con fecha límite | |
 | `movimientos/` | Ledger unificado: deriva la actividad de gastos, ingresos puntuales, aportes y transferencias | sin colección propia, es una vista derivada; las acciones de cada fila las delega al dominio dueño según `m.tipo` |
+| `nino/` | La app del niño: sus pantallas y su barra cuando Finko entra a su perfil ([ADR 093](DECISIONS/093-perfiles-en-el-dispositivo-y-modo-nino.md) D9) | el niño nunca ve nada del adulto; quién está activo lo dice `infra/perfiles.js` |
 | `personales/` | Préstamos que el usuario otorga a terceros ("Me deben") | |
 | `presupuesto/` | Límites de gasto (envelope budgeting) por categoría y por grupo financiero | |
 | `resumen/` | Card de resumen semanal en Inicio (agregación de solo lectura) | |

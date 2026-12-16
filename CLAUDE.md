@@ -2,7 +2,7 @@
 
 > Punto de entrada para Claude Code y cualquier asistente de IA al abrir esta carpeta.
 > Acá vive la **norma**. Los procedimientos viven en `.claude/skills/`; la referencia, en `docs/`.
-> Revisado: 2026-10-27.
+> Revisado: 2026-12-16.
 
 ---
 
@@ -20,6 +20,7 @@ Leer solo lo que la tarea pide. La columna de la derecha evita el error más car
 
 | Documento | Cuándo leerlo | Qué NO buscar ahí |
 |---|---|---|
+| [`docs/README.md`](docs/README.md) | guía para personas: dónde buscar cada cosa | reglas, estado |
 | [`docs/HANDOFF.md`](docs/HANDOFF.md) | siempre, al arrancar: dónde estamos hoy, métricas, últimas 5 tareas | historia, workflow, comandos, runbooks |
 | [`docs/BOARD.md`](docs/BOARD.md) | al elegir en qué trabajar | tareas cerradas: se borran al cerrar |
 | [`docs/contexto/`](docs/contexto/README.md) | **antes de tocar una sección**: qué piezas la componen, riesgos, pendientes | prioridades, cronología |
@@ -140,6 +141,16 @@ Aplica a **todo texto** del proyecto: respuestas en chat, commits, comentarios d
 **Excepción única:** los guiones largos que vengan en datos del usuario por copy/paste externo (ej. un CSV importado) se preservan tal cual. La regla aplica a lo que escribimos nosotros.
 
 **Estado:** limpieza terminada, cero U+2014 y U+2013 en archivos trackeados. La verificación es la compuerta 3 de la skill `cerrar-tarea`.
+
+**Formato de los documentos.** Que cualquier persona entienda un documento de un vistazo:
+
+1. Abrir con **"Para qué sirve este archivo"** en 2 a 4 viñetas.
+2. Pasos en orden: lista numerada. Elementos sueltos: viñetas. Datos con columnas: tabla.
+3. Párrafos de 3 líneas como máximo; lo que pase de ahí se parte en viñetas.
+4. Un documento con más de 5 secciones lleva una lista **"Contenido"** al principio.
+5. La historia (qué cambió y cuándo) va al CHANGELOG, nunca al encabezado del documento.
+
+Aplica a lo que se escriba o reescriba desde el 2026-12-16 (ORD.2). ADR, CHANGELOG y fichas de contexto conservan su plantilla.
 
 ---
 

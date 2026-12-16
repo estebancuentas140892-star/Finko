@@ -1,11 +1,15 @@
-# HANDOFF - Finko Claude
+# HANDOFF: dónde estamos hoy
 
-> Este archivo responde **una sola pregunta: dónde estamos hoy.**
-> NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
-> Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-16. Última tarea cerrada: ORD.1, orden del repositorio.
+> Revisado: 2026-12-16. Última tarea cerrada: ORD.2, documentos fáciles de leer.
 
-**Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
+**Para qué sirve este archivo**
+
+- Responde **una sola pregunta: dónde está el proyecto hoy**. Se actualiza al cerrar cada tarea. Techo: 6 KB.
+- No guarda historia ([CHANGELOG](CHANGELOG.md)), reglas ([CLAUDE.md](../CLAUDE.md)), comandos ([README](../README.md)), procedimientos ([OPERACION](OPERACION.md)) ni errores ([BUGS](BUGS.md)).
+
+- **App publicada:** https://finko-brown.vercel.app
+- **Repositorio:** https://github.com/estebancuentas140892-star/Finko
+- **Versión:** `v1.0.0`, rama `main`.
 
 ---
 
@@ -25,6 +29,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**ORD.2 - documentos fáciles de leer, 2026-12-16**
+Los documentos de entrada abren con "Para qué sirve", con pasos numerados, tablas y viñetas; la regla queda en `CLAUDE.md` sección 6.
+
 **ORD.1 - orden del repositorio, 2026-12-16**
 Guías para encontrar información ([`README.md`](README.md) de docs, índice de ADR y del historial por mes); fuera los archivos y el código que nada cargaba (accesos rápidos, franja de Inicio, vitrina de logros, resumen semanal). SW v942.
 
@@ -37,23 +44,35 @@ Configuración trae la opción: los valores con centavos los dicen ("$5.000,60")
 **REC.1 - sugerir pasar a fijos lo que se repite, 2026-12-16**
 Día a día (teléfono) trae "¿Es un gasto fijo?" para el mismo valor cada quincena o cada mes. SW v937.
 
-**TIN.1 - Tino sin fondo, 2026-12-16**
-Tino deja su sol crema en toda la app ([ADR 220](DECISIONS/220-tino-sin-fondo.md)). SW v936.
-
 ---
 
 ## 3. Qué sigue
 
-- **Captura guiada** ([ADR 219](DECISIONS/219-captura-guiada.md)): GUI.1 a GUI.5b, GUI.6 y GUI.7 cerradas; sigue GUI.5c (la categoría nueva de un gasto); GUI.0 y GUI.8 esperan un iPhone y el Redmi reales ([`board/transversal.md`](board/transversal.md)).
-- **Un teclado para cada dato, formularios de Ahorro y dónde lo guardas** ([ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md), [216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md), [217](DECISIONS/217-donde-lo-guardas-por-entidad.md)): aplicados enteros; falta un iPhone y el Redmi al 115 %.
-- **Orientación del teléfono** ([ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md)): ORI.1 entera; de ORI.2 llegaron seis dibujos de Tino y faltan cinco ([`board/transversal.md`](board/transversal.md)); falta el Redmi al 115 %.
-- **Ahorro, Calendario y Análisis, Mis cuentas y Me deben** ([ADR 212](DECISIONS/212-ahorro-del-lienzo.md) a [214](DECISIONS/214-compromiso-del-fondo-en-inicio.md), [211](DECISIONS/211-calendario-y-analisis-en-el-telefono.md), [210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md)): aplicados; falta el Redmi al 115 %.
-- **Movimientos, Gastos y teléfonos** ([ADR 200](DECISIONS/200-movimientos-buscar-y-filtrar.md), [199](DECISIONS/199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md), [198](DECISIONS/198-gastos-accesibles.md)): lienzos aplicados. Falta TalkBack, `text-scale` en el Redmi al 115 % y la isla de un iPhone instalado.
-- **Gastos en el teléfono** ([ADR 182](DECISIONS/182-gastos-cada-cosa-con-su-forma-y-su-color.md)): GAS.8 cerrada; faltan poses de Tino ([`board/gastos.md`](board/gastos.md)).
-- **El tablero quedó en orden de valor** ([`BOARD.md`](BOARD.md), índice). Arriba: REV.3b (la app instalada con tus datos, espera un iPhone real; ahí se verifican también REV.2b y HF.3e); lo demás es de prioridad baja o espera algo.
-- **Iniciativa HF** ([ADR 091](DECISIONS/091-un-hecho-financiero-se-informa-una-vez.md)): cerrada entera, sin tarjetas ([ADR 139](DECISIONS/139-la-naturaleza-de-un-gasto.md), [143](DECISIONS/143-todo-cambio-de-saldo-deja-registro.md), [144](DECISIONS/144-lo-que-finko-muestra-fuera-de-la-app.md)). Conectar el banco vive en NUBE.4, "no iniciar".
-- **Iniciativa SUS** ([ADR 146](DECISIONS/146-finko-reconoce-el-tipo-de-gasto.md), hormiga, fantasma y vampiro sin preguntarlos): SUS.1a a SUS.1c y SUS.2 (2a a 2d) cerradas ([ADR 147](DECISIONS/147-gusto-o-necesidad-hormiga-sin-adivinar.md): hormiga es lo pequeño que es un gusto); sigue SUS.1d (vampiro, espera su superficie).
-- **Iniciativa NUBE** ([ADR 096](DECISIONS/096-finko-en-la-nube-con-supabase.md), Aceptada): NUBE.0 a NUBE.3 cerradas en `finko-prueba`. Invitar probadores pide SMTP propio en Supabase.
-- **Iniciativa APR** ([ADR 092](DECISIONS/092-aprende-y-aplicalo-la-capa-de-aprendizaje.md) y [093](DECISIONS/093-perfiles-en-el-dispositivo-y-modo-nino.md), solo del niño desde el [ADR 101](DECISIONS/101-finko-del-adulto-decide-no-ensena.md)): APR.5b cerrada (Tino, ronda 2, [095](DECISIONS/095-tino-en-el-sprite.md)); la revisión pedagógica es trabajo externo.
-- **Fase actual:** post-v1.0, mantenimiento y mejoras por sección.
-- **Antes de tocar una sección:** su ficha en [`contexto/`](contexto/README.md). Antes de explorar el código: [`ARCHITECTURE.md`](ARCHITECTURE.md) sección 13.
+**Fase actual:** post-v1.0, mantenimiento y mejoras por sección.
+
+**Lo primero del [tablero](BOARD.md)**
+
+1. **REV.3b:** la app instalada con tus datos. Espera un iPhone real (ahí se verifican también REV.2b y HF.3e).
+2. **GUI.5c:** la categoría nueva de un gasto ([ADR 219](DECISIONS/219-captura-guiada.md), Captura guiada).
+3. **ORI.2:** faltan 5 de los 11 dibujos de Tino ([`board/transversal.md`](board/transversal.md)).
+
+**Esperan un teléfono real** (un iPhone y el Redmi al 115 %)
+
+- Captura guiada: GUI.0 y GUI.8.
+- Teclado, formularios de Ahorro y dónde lo guardas (ADR 216 a 218).
+- Orientación (ADR 215); Ahorro, Calendario, Análisis, Mis cuentas y Me deben (ADR 210 a 214).
+- Movimientos, Gastos y teléfonos (ADR 198 a 200), más TalkBack y la isla del iPhone.
+
+**Iniciativas abiertas**
+
+| Iniciativa | Qué falta |
+|---|---|
+| SUS ([ADR 146](DECISIONS/146-finko-reconoce-el-tipo-de-gasto.md)) | SUS.1d (vampiro): espera su superficie |
+| NUBE ([ADR 096](DECISIONS/096-finko-en-la-nube-con-supabase.md)) | Invitar probadores pide SMTP propio en Supabase; bancos en NUBE.4, "no iniciar" |
+| APR ([ADR 092](DECISIONS/092-aprende-y-aplicalo-la-capa-de-aprendizaje.md), solo el niño) | La revisión pedagógica, que es trabajo externo |
+| GAS.8 ([ADR 182](DECISIONS/182-gastos-cada-cosa-con-su-forma-y-su-color.md)) | Poses de Tino ([`board/gastos.md`](board/gastos.md)) |
+
+**Antes de tocar algo**
+
+- Una sección: su ficha en [`contexto/`](contexto/README.md).
+- El código: [`ARCHITECTURE.md`](ARCHITECTURE.md), sección 13.

@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### docs(repo): ORD.2, documentos fáciles de leer · 2026-12-16
+
+Solo documentación: la app no cambia y no hay bump del SW.
+- **Formato para personas** en README, HANDOFF, BOARD, BUGS, CONTRIBUTING, OPERACION, SECURITY, DESIGN_SYSTEM, ARCHITECTURE y `contexto/README.md`: cada uno abre con "Para qué sirve este archivo", los pasos van numerados, los datos en tablas y los párrafos largos en viñetas.
+- **Fuera la historia de los encabezados:** la línea "Última actualización" del tablero pesaba 19 KB (BOARD pasa de 33 KB a 13 KB) y la de BUGS repetía cierres que ya estaban en el CHANGELOG.
+- **Índices "Contenido"** en DESIGN_SYSTEM y en `assets/svg/README.md`. ARCHITECTURE suma `nino/` a su tabla de dominios.
+- **La regla queda escrita** en `CLAUDE.md` sección 6 ("Formato de los documentos"), para lo que se escriba de aquí en adelante.
+
 ### chore(repo): ORD.1, orden del repositorio · 2026-12-16
 
 La app no cambia para quien la usa: se va solo código que ninguna pantalla cargaba. SW v942.
