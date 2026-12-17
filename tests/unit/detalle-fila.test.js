@@ -170,7 +170,7 @@ describe('Mis cuentas trae la hoja (ADR 109)', () => {
       <div id="lista-ingresos"></div><div id="lista-ingresos-puntuales"></div>`;
   });
 
-  it('una cuenta: su nombre, su tipo, su saldo, sus chips como notas y tres acciones', () => {
+  it('una cuenta: su nombre, su tipo, su saldo, sus chips como notas y cuatro acciones', () => {
     renderListaCuentas();
     const fila = document.querySelector('.cuenta-card[data-id="c1"]');
     expect(fila.classList.contains('list-item--detalle')).toBe(true);
@@ -188,6 +188,8 @@ describe('Mis cuentas trae la hoja (ADR 109)', () => {
     expect(d.acciones.map(a => [a.accion, textoAccion(a.etiqueta)])).toEqual([
       ['cuenta-ver-movimientos', 'Ver sus movimientos'],
       ['editar-cuenta', 'Editar cuenta'],
+      // MEJ.2d (ADR 227 D6): archivar antes que eliminar.
+      ['archivar-cuenta', 'Archivar cuenta'],
       ['eliminar-cuenta', 'Eliminar cuenta'],
     ]);
     expect(d.acciones.every(a => a.id === 'c1')).toBe(true);

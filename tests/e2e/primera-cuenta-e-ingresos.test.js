@@ -12,6 +12,9 @@
  *   a Inicio (lo cubre smoke.test.js).
  * - D4: los tipos de ingreso en grupos, en el navegador de verdad.
  * - D5: el ingreso de una vez que parece el salario pregunta si es ese.
+ * - D6: archivar una cuenta desde su ficha, deshacerlo, verla en "Cuentas
+ *   archivadas" y reactivarla; la cuota de manejo se apaga y se prende con
+ *   ella, y la exención del 4x1000 no se duplica al volver.
  */
 
 import { test, expect } from '@playwright/test';
@@ -192,5 +195,67 @@ test.describe('ADR 227 D5: el ingreso de una vez que parece tu salario', () => {
     await hoja.getByRole('button', { name: 'No, es otro' }).click();
     await expect.poll(async () => (await leerEstado(page)).ingresosPuntuales?.length ?? 0).toBe(1);
     expect((await leerEstado(page)).ingresosPuntuales[0].ingresoId).toBeUndefined();
+  });
+});
+
+test.describe('ADR 227 D6: archivar una cuenta', () => {
+  test.use({ viewport: { width: 393, height: 873 }, hasTouch: true });
+
+  const C = (o) => ({ fechaCreacion: CREADA, activa: true, ...o });
+  const ESTADO = () => estadoBase({
+    cuentas: [
+      C({ id: 'c1', nombre: 'Bancolombia Ahorros', banco: 'Bancolombia', tipo: 'Ahorros', saldo: 2_400_000 }),
+      C({ id: 'c2', nombre: 'Davivienda Ahorros', banco: 'Davivienda', tipo: 'Ahorros', saldo: 80_000, exenta4x1000: true, cuotaManejo: { monto: 15_000, diaCobro: 5 } }),
+    ],
+    compromisos: [{ id: 'k1', tipo: 'fijo', descripcion: 'Cuota de manejo Davivienda Ahorros', monto: 15_000, frecuencia: 'Mensual', diaPago: 5, activo: true, cuentaId: 'c2', esCuotaManejo: true, fechaCreacion: CREADA }],
+  });
+
+  async function archivarDesdeLaFicha(page) {
+    await page.locator('#lista-tesoreria .cuenta-card[data-id="c2"] .list-item__detalle').click();
+    await page.locator('#modal-detalle-fila[data-open] [data-target-action="archivar-cuenta"]').click();
+    const hoja = page.locator('.modal-overlay[data-open]').filter({ has: page.locator('#confirm-title') });
+    await expect(hoja.locator('#confirm-title')).toHaveText('¿Archivar Davivienda?');
+    await expect(hoja.locator('.confirm__efecto-t')).toContainText(['Su cuota de manejo de $15.000 se apaga mientras esté archivada']);
+    await hoja.getByRole('button', { name: 'Archivar la cuenta' }).click();
+  }
+
+  test('se archiva, se deshace, se archiva otra vez y se reactiva desde la lista', async ({ page }) => {
+    await sembrar(page, ESTADO());
+    await page.goto('/#tesoreria');
+    await expect(page.locator('#sec-tesoreria.active')).toBeVisible({ timeout: 10_000 });
+
+    await archivarDesdeLaFicha(page);
+    await expect(page.locator('#lista-tesoreria .cuenta-card[data-id="c2"]')).toHaveCount(0);
+    await expect(page.locator('.cuentas-archivadas')).toHaveText('1 cuenta archivada');
+    await expect.poll(async () => (await leerEstado(page)).compromisos.find(c => c.id === 'k1').activo).toBe(false);
+
+    await page.locator('.fk-toast').getByRole('button', { name: 'Deshacer' }).click();
+    await expect(page.locator('#lista-tesoreria .cuenta-card[data-id="c2"]')).toHaveCount(1);
+    await expect(page.locator('.cuentas-archivadas')).toHaveCount(0);
+
+    await archivarDesdeLaFicha(page);
+    await page.locator('.cuentas-archivadas').click();
+    const hoja = page.locator('#modal-detalle-fila[data-open]');
+    await expect(hoja.locator('.archivadas__nombre')).toHaveText(['Davivienda']);
+    await hoja.getByRole('button', { name: 'Reactivar Davivienda' }).click();
+    await expect(page.locator('#modal-detalle-fila[data-open]')).toHaveCount(0);
+    await expect(page.locator('#lista-tesoreria .cuenta-card[data-id="c2"]')).toHaveCount(1);
+    await expect.poll(async () => (await leerEstado(page)).compromisos.find(c => c.id === 'k1').activo).toBe(true);
+    const st = await leerEstado(page);
+    expect(st.cuentas.find(c => c.id === 'c2')).toMatchObject({ activa: true, exenta4x1000: true });
+  });
+
+  test('al reactivarla, si otra ya es la exenta del 4x1000, esta deja de serlo', async ({ page }) => {
+    const e = ESTADO();
+    e.cuentas[1].activa = false;
+    e.cuentas[0].exenta4x1000 = true;
+    await sembrar(page, e);
+    await page.goto('/#tesoreria');
+    await page.locator('.cuentas-archivadas').click({ timeout: 10_000 });
+    await page.locator('#modal-detalle-fila[data-open]').getByRole('button', { name: 'Reactivar Davivienda' }).click();
+    await expect.poll(async () => (await leerEstado(page)).cuentas.find(c => c.id === 'c2').activa).toBe(true);
+    const st = await leerEstado(page);
+    expect(st.cuentas.find(c => c.id === 'c2')).toMatchObject({ exenta4x1000: false, aplica4x1000: true });
+    expect(st.cuentas.find(c => c.id === 'c1').exenta4x1000).toBe(true);
   });
 });

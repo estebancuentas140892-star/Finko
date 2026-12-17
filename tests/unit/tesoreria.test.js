@@ -5674,7 +5674,8 @@ describe('htmlDetalleCuenta() (MCD.1b, ADR 210 D6)', () => {
     expect([...document.querySelectorAll('.papel__mas-t')].map(e => e.textContent)).toEqual(['Datos para recibir']);
     const otras = [...document.querySelectorAll('[data-action="registrar-abrir"]:not([data-target-action="editar-cuenta"])')]
       .map(b => [b.dataset.targetAction, b.dataset.id]);
-    expect(otras).toEqual([['eliminar-cuenta', 'c1'], ['cuenta-ver-movimientos', 'c1']]);
+    // MEJ.2d (ADR 227 D6): "Archivar la cuenta" bajo "Ver sus movimientos".
+    expect(otras).toEqual([['eliminar-cuenta', 'c1'], ['cuenta-ver-movimientos', 'c1'], ['archivar-cuenta', 'c1']]);
   });
 
   it('la cuenta marcada dice hasta cuánto está exenta; con llave sin número, "Número de cuenta" va a la misma pregunta', () => {

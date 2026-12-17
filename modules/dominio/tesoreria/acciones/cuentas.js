@@ -39,8 +39,9 @@ import {
   textoLlave,
   nombreCortoCuenta,
   calcularTotalCuentas,
+  unidosACuenta,
 } from '../logic/cuentas.js';
-import { renderFormCuenta, renderTesoreria, htmlDetalleCuenta, htmlEfectosEliminarCuenta, marcarCuentaNueva, htmlFilaLlave, datosParaRecibir, nombreDatoRecibir, htmlAgregarCuenta } from '../view.js';
+import { renderFormCuenta, renderTesoreria, htmlDetalleCuenta, htmlEfectosEliminarCuenta, marcarCuentaNueva, htmlFilaLlave, datosParaRecibir, nombreDatoRecibir, htmlAgregarCuenta, htmlEfectosArchivarCuenta, htmlCuentasArchivadas } from '../view.js';
 import { alternarMontosOcultos } from '../../../infra/privacidad.js';
 import { vestirTexto } from '../../../ui/texto-telefono.js';
 
@@ -741,7 +742,8 @@ async function _eliminarCuenta(el) {
   const compromisoVinc = compromisoCuotaManejoDeCuenta(S.compromisos, id);
   const ok = await confirmar({
     titulo:         `¿Eliminar ${nombreCortoCuenta(cuenta)}?`,
-    mensaje:        'No se puede deshacer.',
+    // MEJ.2d (ADR 227 D6): archivar es la salida que se puede deshacer.
+    mensaje:        'No se puede deshacer. Si solo dejaste de usarla, mejor archívala: sus movimientos se conservan y puedes reactivarla.',
     confirmarTexto: 'Eliminar la cuenta',
     peligroso:      true,
     icono:          'trash',
@@ -757,6 +759,80 @@ async function _eliminarCuenta(el) {
   updSaldo();
   renderTesoreria();
   announce(`Cuenta "${cuenta.nombre}" eliminada.`);
+}
+
+/**
+ * MEJ.2d (ADR 227 D6): archivar una cuenta que ya no usas. Sale de tu dinero
+ * y de los formularios, su cuota de manejo se apaga y sus movimientos se
+ * conservan. El aviso trae "Deshacer"; después se reactiva desde "Cuentas
+ * archivadas", al pie de la lista.
+ * @param {HTMLElement} el
+ */
+async function _archivarCuenta(el) {
+  const cuenta = (S.cuentas ?? []).find(c => c.id === el?.dataset?.id);
+  if (!cuenta || cuenta.activa === false) return;
+  const vinc = compromisoCuotaManejoDeCuenta(S.compromisos, cuenta.id);
+  const ok = await confirmar({
+    titulo:         `¿Archivar ${nombreCortoCuenta(cuenta)}?`,
+    mensaje:        'Puedes reactivarla cuando quieras desde "Cuentas archivadas", al final de tus cuentas.',
+    confirmarTexto: 'Archivar la cuenta',
+    icono:          'archive',
+    apilado:        true,
+    tarjeta:        htmlEfectosArchivarCuenta(cuenta, {
+      cuota:  vinc ? (cuenta.cuotaManejo?.monto ?? vinc.monto) : 0,
+      unidos: unidosACuenta(cuenta.id, { ingresos: S.ingresos, compromisos: S.compromisos }),
+    }),
+  });
+  if (ok !== true) return;
+  _cambiarActiva(cuenta.id, false);
+  mostrarToast({
+    titulo:  `Archivaste ${nombreCortoCuenta(cuenta)}`,
+    detalle: 'Ya no suma a tu dinero en cuentas',
+    accion:  { texto: 'Deshacer', alTocar: () => _cambiarActiva(cuenta.id, true) },
+  });
+}
+
+/**
+ * Archiva o reactiva: la marca `activa`, su cuota de manejo con ella y, al
+ * volver, la exención del 4x1000 solo si ninguna otra la tiene (una sola,
+ * ADR 165).
+ * @param {string} id
+ * @param {boolean} activa
+ */
+function _cambiarActiva(id, activa) {
+  const cuenta = (S.cuentas ?? []).find(c => c.id === id);
+  if (!cuenta) return;
+  const cambios = { activa };
+  if (activa && cuenta.exenta4x1000 === true
+      && (S.cuentas ?? []).some(c => c.id !== id && c.activa !== false && c.exenta4x1000 === true)) {
+    cambios.exenta4x1000 = false;
+    cambios.aplica4x1000 = true;
+  }
+  const persistida = editar('cuentas', id, cambios);
+  if (persistida) _sincronizarCuotaManejo(persistida);
+  updSaldo();
+  renderTesoreria();
+}
+
+/** MEJ.2d: la hoja de las cuentas archivadas. */
+function _abrirArchivadas() {
+  const hoja   = document.getElementById('modal-detalle-fila');
+  const cuerpo = document.getElementById('detalle-fila-body');
+  if (!hoja || !cuerpo) return;
+  cuerpo.innerHTML = htmlCuentasArchivadas();
+  if (!hoja.hasAttribute('data-open')) abrirModal(hoja);
+}
+
+/** MEJ.2d: "Reactivar" vuelve a sumarla; la hoja sigue con las que queden. */
+function _reactivarCuenta(el) {
+  const cuenta = (S.cuentas ?? []).find(c => c.id === el?.dataset?.id);
+  if (!cuenta || cuenta.activa !== false) return;
+  _cambiarActiva(cuenta.id, true);
+  const quedan = (S.cuentas ?? []).some(c => c.activa === false);
+  const hoja = document.getElementById('modal-detalle-fila');
+  if (quedan) _abrirArchivadas();
+  else if (hoja) cerrarModal(hoja);
+  mostrarToast({ titulo: `Reactivaste ${nombreCortoCuenta(cuenta)}`, detalle: 'Vuelve a sumar a tu dinero en cuentas' });
 }
 
 /**
@@ -1306,6 +1382,9 @@ export function initAccionesCuentas() {
   });
   registrarAccion('editar-cuenta', _editarCuenta);
   registrarAccion('eliminar-cuenta', _eliminarCuenta);
+  registrarAccion('archivar-cuenta', _archivarCuenta);
+  registrarAccion('reactivar-cuenta', _reactivarCuenta);
+  registrarAccion('cuentas-archivadas', _abrirArchivadas);
 
   // MC.19 (ADR 170 D4 a D6): las llaves de la cuenta.
   registrarAccion('cuenta-llave-agregar', (el) => {

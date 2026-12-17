@@ -33,6 +33,7 @@ import {
   cuentasConGastoGMF,
   repartoBancosEfectivo,
   nombreCortoCuenta,
+  cuentasArchivadas,
 } from '../logic/cuentas.js';
 import { montosOcultos } from '../../../infra/privacidad.js';
 import { guardadoEnCuenta, espacioEnPalabras } from '../../../infra/guardado-en.js';
@@ -170,10 +171,56 @@ export function renderListaCuentas() {
   const oculto  = montosOcultos('tesoreria');
   // MCD.1a (ADR 210 D1): en el teléfono la lista cierra con "+ Agregar
   // cuenta"; en escritorio no se ve (el primario vive en la barra de arriba).
-  el.innerHTML = cuentas.length === 0
+  el.innerHTML = (cuentas.length === 0
     ? (window.matchMedia?.('(max-width: 1023.98px)').matches === true ? _vacioTelefono() : _renderEmptyState())
     : cuentas.map(c => _renderCuentaItem(c, oculto, c === nueva)).join('') + `
-    <button type="button" class="cuentas-mas" data-action="nueva-cuenta">${icon('plus')}Agregar cuenta</button>`;
+    <button type="button" class="cuentas-mas" data-action="nueva-cuenta">${icon('plus')}Agregar cuenta</button>`)
+    + _htmlEnlaceArchivadas();
+}
+
+/**
+ * MEJ.2d (ADR 227 D6): al pie de la lista, cuántas cuentas archivadas hay;
+ * abre la hoja que las reactiva. Sin archivadas, nada.
+ * @returns {string}
+ */
+function _htmlEnlaceArchivadas() {
+  const n = cuentasArchivadas(S.cuentas).length;
+  if (n === 0) return '';
+  return `
+    <button type="button" class="cuentas-archivadas" data-action="cuentas-archivadas">
+      ${icon('archive')}<span>${n === 1 ? '1 cuenta archivada' : `${n} cuentas archivadas`}</span>${icon('chevron-right')}
+    </button>`;
+}
+
+/**
+ * MEJ.2d (ADR 227 D6): la hoja de las cuentas archivadas, cada una con su
+ * saldo y "Reactivar". Va en `#modal-detalle-fila`.
+ * @returns {string}
+ */
+export function htmlCuentasArchivadas() {
+  const oculto = montosOcultos('tesoreria');
+  const filas = cuentasArchivadas(S.cuentas).map(c => {
+    const nombre = _esc(nombreCortoCuenta(c));
+    return `
+        <li class="archivadas__fila">
+          <span class="archivadas__logo" aria-hidden="true">${_bankAvatarHtml(c.banco, c.icono)}</span>
+          <span class="archivadas__textos">
+            <span class="archivadas__nombre">${nombre}</span>
+            <span class="archivadas__saldo">${oculto ? SALDO_MASCARA_CUENTA : f(Number(c.saldo) || 0)}</span>
+          </span>
+          <button type="button" class="btn btn-secondary btn-sm" data-action="reactivar-cuenta" data-id="${_esc(c.id)}"
+                  aria-label="Reactivar ${nombre}">Reactivar</button>
+        </li>`;
+  }).join('');
+  return `
+    <div class="ficha-fijo__cab">
+      <div class="ficha-fijo__cab-txt">
+        <h2 class="detalle-fila__titulo ficha-fijo__titulo" id="detalle-fila-titulo">Cuentas archivadas</h2>
+      </div>
+    </div>
+    <p class="archivadas__nota">No suman a tu dinero ni salen en los formularios. Sus movimientos siguen en tu historial.</p>
+    <ul class="archivadas">${filas}
+    </ul>`;
 }
 
 /**
@@ -299,6 +346,10 @@ function _renderCuentaItem(cuenta, oculto, nueva = false) {
                   data-action="editar-cuenta"
                   data-id="${_esc(cuenta.id)}"
                   aria-label="Editar cuenta: ${nombre}"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg></button>
+          <button class="btn btn-ghost btn-icon btn-sm"
+                  data-action="archivar-cuenta"
+                  data-id="${_esc(cuenta.id)}"
+                  aria-label="Archivar cuenta: ${nombre}"><svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg></button>
           <button class="btn btn-ghost btn-icon btn-sm cuenta-card__eliminar"
                   data-action="eliminar-cuenta"
                   data-id="${_esc(cuenta.id)}"
@@ -454,6 +505,7 @@ export function htmlDetalleCuenta(cuenta) {
       <div class="papel-teclado ficha-papel__bandeja">
         <div class="ficha-papel__acciones">
           <button type="button" class="btn btn-secondary" data-dom="tesoreria" ${puente('cuenta-ver-movimientos')}>${icon('doc')}Ver sus movimientos</button>
+          <button type="button" class="btn btn-ghost" data-dom="tesoreria" ${puente('archivar-cuenta')}>${icon('archive')}Archivar la cuenta</button>
         </div>
       </div>
     </div>`;
@@ -484,6 +536,39 @@ export function htmlEfectosEliminarCuenta(cuenta, { cuota = 0 } = {}) {
               <span class="confirm__efecto-ico confirm__efecto-ico--peligro" aria-hidden="true">${icon('agenda')}</span>
               <span class="confirm__efecto-t">Su cuota de manejo de ${m(cuota)} deja de estar en tus gastos fijos</span>
             </span>`);
+  }
+  return `<span class="confirm__efectos">${efectos.join('')}
+          </span>`;
+}
+
+/**
+ * MEJ.2d (ADR 227 D6): lo que cambia al archivar una cuenta, para la
+ * confirmación: su saldo sale de tu dinero, su cuota de manejo se apaga y lo
+ * que sigue llegando o saliendo de ella se nombra para cambiarlo después.
+ *
+ * @param {import('../../../core/state.js').Cuenta} cuenta
+ * @param {{ cuota?: number, unidos?: string[] }} [opciones]
+ * @returns {string} HTML ya escapado (la `tarjeta` de `confirmar`).
+ */
+export function htmlEfectosArchivarCuenta(cuenta, { cuota = 0, unidos = [] } = {}) {
+  const oculto = montosOcultos('tesoreria');
+  const m = (n) => (oculto ? SALDO_MASCARA_CUENTA : f(n));
+  const saldo = Number(cuenta.saldo) || 0;
+  const efecto = (ico, texto, valor = '') => `
+            <span class="confirm__efecto">
+              <span class="confirm__efecto-ico" aria-hidden="true">${ico}</span>
+              <span class="confirm__efecto-t">${texto}</span>${valor}
+            </span>`;
+  const efectos = [
+    efecto(_bankAvatarHtml(cuenta.banco, cuenta.icono), 'Sale de tu dinero en cuentas',
+      saldo !== 0 ? `
+              <span class="confirm__efecto-v confirm__efecto-v--menos">${saldo > 0 ? '\u2212' : ''}${m(saldo)}</span>` : ''),
+    efecto(icon('doc'), 'Sus movimientos se conservan'),
+  ];
+  if (cuota > 0) efectos.push(efecto(icon('agenda'), `Su cuota de manejo de ${m(cuota)} se apaga mientras esté archivada`));
+  if (unidos.length > 0) {
+    const nombres = unidos.map(_esc).join(', ');
+    efectos.push(efecto(icon('alert'), `${unidos.length === 1 ? 'Sigue unido a ella' : 'Siguen unidos a ella'}: ${nombres}. Cámbialos a otra cuenta cuando puedas`));
   }
   return `<span class="confirm__efectos">${efectos.join('')}
           </span>`;

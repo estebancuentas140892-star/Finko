@@ -9,11 +9,13 @@
  * cuenta de nómina en "Agregar".
  * MEJ.2c (D4, D5): los tipos de ingreso en tres grupos y el ingreso de una
  * vez que parece un fijo que aún no llegó.
+ * MEJ.2d (D6): archivar una cuenta y reactivarla.
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
 import { S } from '../../modules/core/state.js';
-import { htmlAgregarCuenta } from '../../modules/dominio/tesoreria/view.js';
+import { htmlAgregarCuenta, renderListaCuentas, htmlCuentasArchivadas, htmlEfectosArchivarCuenta, htmlDetalleCuenta } from '../../modules/dominio/tesoreria/view.js';
+import { cuentasArchivadas, unidosACuenta, calcularTotalCuentas } from '../../modules/dominio/tesoreria/logic.js';
 import { htmlPasoPrimeraCuenta } from '../../modules/ui/onboarding.js';
 import { renderFormIngreso, renderFormIngresoPuntual } from '../../modules/dominio/tesoreria/view.js';
 import { ingresoFijoParecido } from '../../modules/dominio/tesoreria/logic/ingresos.js';
@@ -25,9 +27,13 @@ const cuenta = (o = {}) => ({
 });
 
 beforeEach(() => {
+  S.config = { ...(S.config ?? {}), ocultarSaldo: false, ocultarPorSeccion: {} };
   S.cuentas = [];
   S.ingresos = [];
   S.ingresosPuntuales = [];
+  S.compromisos = [];
+  S.metas = []; S.apartados = []; S.inversiones = [];
+  S.ahorro = { fondoEmergencia: { activo: false } };
 });
 
 describe('MEJ.2a: el "+" de Mis cuentas también agrega ingresos (ADR 227 D1)', () => {
@@ -173,5 +179,90 @@ describe('MEJ.2c: el ingreso de una vez que parece un fijo (ADR 227 D5)', () => 
     expect(ingresoFijoParecido(puntual({ monto: 0 }), [salario], [])).toBeNull();
     expect(ingresoFijoParecido(puntual({ fecha: '' }), [salario], [])).toBeNull();
     expect(ingresoFijoParecido(puntual(), undefined, undefined)).toBeNull();
+  });
+});
+
+describe('MEJ.2d: archivar una cuenta (ADR 227 D6)', () => {
+  const archivada = () => cuenta({ id: 'c2', nombre: 'Davivienda Corriente', banco: 'Davivienda', tipo: 'Corriente', saldo: 80_000, activa: false });
+
+  it('las archivadas salen del total y se listan aparte', () => {
+    const lista = [cuenta(), archivada()];
+    expect(cuentasArchivadas(lista).map(c => c.id)).toEqual(['c2']);
+    expect(calcularTotalCuentas(lista)).toBe(2_400_000);
+    expect(cuentasArchivadas(undefined)).toEqual([]);
+  });
+
+  it('dice qué sigue unido a la cuenta: ingresos que llegan y débitos automáticos, no su cuota de manejo', () => {
+    const datos = {
+      ingresos: [
+        { id: 'i1', descripcion: 'Arriendo local', cuentaId: 'c2', activo: true },
+        { id: 'i2', descripcion: 'Viejo', cuentaId: 'c2', activo: false },
+        { id: 'i3', descripcion: 'Salario', cuentaId: 'c1' },
+      ],
+      compromisos: [
+        { id: 'k1', descripcion: 'Internet', debitoAutomatico: true, cuentaDebitoId: 'c2' },
+        { id: 'k2', descripcion: 'Cuota de manejo Davivienda', esCuotaManejo: true, cuentaId: 'c2' },
+        { id: 'k3', descripcion: 'Gimnasio', debitoAutomatico: false, cuentaDebitoId: 'c2' },
+      ],
+    };
+    expect(unidosACuenta('c2', datos)).toEqual(['Arriendo local', 'Internet']);
+    expect(unidosACuenta('c9', datos)).toEqual([]);
+    expect(unidosACuenta('c2')).toEqual([]);
+  });
+
+  it('la lista cierra con cuántas hay archivadas, solo si hay', () => {
+    document.body.innerHTML = '<div id="lista-tesoreria"></div>';
+    S.cuentas = [cuenta()];
+    renderListaCuentas();
+    expect(document.querySelector('.cuentas-archivadas')).toBeNull();
+    S.cuentas = [cuenta(), archivada()];
+    renderListaCuentas();
+    const enlace = document.querySelector('.cuentas-archivadas');
+    expect(enlace.dataset.action).toBe('cuentas-archivadas');
+    expect(enlace.textContent.trim()).toBe('1 cuenta archivada');
+    expect([...document.querySelectorAll('.cuenta-card')].map(c => c.dataset.id)).toEqual(['c1']);
+  });
+
+  it('con todas archivadas, el vacío sigue ofreciendo reactivarlas', () => {
+    document.body.innerHTML = '<div id="lista-tesoreria"></div>';
+    S.cuentas = [archivada(), archivada()];
+    S.cuentas[1] = { ...S.cuentas[1], id: 'c3' };
+    renderListaCuentas();
+    expect(document.querySelector('.cuentas-archivadas').textContent.trim()).toBe('2 cuentas archivadas');
+  });
+
+  it('la hoja de archivadas trae cada una con su saldo y "Reactivar"', () => {
+    S.cuentas = [cuenta(), archivada()];
+    document.body.innerHTML = htmlCuentasArchivadas();
+    expect(document.getElementById('detalle-fila-titulo').textContent).toBe('Cuentas archivadas');
+    const filas = [...document.querySelectorAll('.archivadas__fila')];
+    expect(filas).toHaveLength(1);
+    expect(filas[0].querySelector('.archivadas__saldo').textContent).toBe('$80.000');
+    const boton = filas[0].querySelector('[data-action="reactivar-cuenta"]');
+    expect(boton.dataset.id).toBe('c2');
+    expect(boton.getAttribute('aria-label')).toMatch(/^Reactivar /);
+  });
+
+  it('la confirmación dice qué cambia: el saldo, los movimientos, la cuota y lo que sigue unido', () => {
+    document.body.innerHTML = htmlEfectosArchivarCuenta(archivada(), { cuota: 15_000, unidos: ['Arriendo local'] });
+    const textos = [...document.querySelectorAll('.confirm__efecto-t')].map(t => t.textContent);
+    expect(textos).toEqual([
+      'Sale de tu dinero en cuentas',
+      'Sus movimientos se conservan',
+      'Su cuota de manejo de $15.000 se apaga mientras esté archivada',
+      'Sigue unido a ella: Arriendo local. Cámbialos a otra cuenta cuando puedas',
+    ]);
+    expect(document.querySelector('.confirm__efecto-v').textContent).toBe('\u2212$80.000');
+  });
+
+  it('archivar se ofrece en la ficha (teléfono) y en la fila (escritorio)', () => {
+    S.cuentas = [cuenta()];
+    document.body.innerHTML = htmlDetalleCuenta(cuenta());
+    const enFicha = document.querySelector('[data-target-action="archivar-cuenta"]');
+    expect(enFicha.textContent.trim()).toBe('Archivar la cuenta');
+    expect(enFicha.dataset.id).toBe('c1');
+    document.body.innerHTML = '<div id="lista-tesoreria"></div>';
+    renderListaCuentas();
+    expect(document.querySelector('.cuenta-card [data-action="archivar-cuenta"]').getAttribute('aria-label')).toMatch(/^Archivar cuenta: /);
   });
 });

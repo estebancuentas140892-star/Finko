@@ -2553,6 +2553,42 @@ button.chip:focus-visible {
   gap: var(--fk-space-3);
 }
 
+/* MEJ.2d (ADR 227 D6): al pie de la lista, las cuentas archivadas. Una fila
+   callada: no compite con las cuentas ni con "Agregar cuenta". */
+.cuentas-archivadas {
+  display: flex;
+  align-items: center;
+  gap: var(--fk-space-2);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--fk-space-2) var(--fk-space-1);
+  border: 0;
+  background: none;
+  color: var(--fk-text-secondary);
+  font: inherit;
+  font-size: var(--fk-text-sm);
+  text-align: start;
+  cursor: pointer;
+}
+.cuentas-archivadas > span { flex: 1; min-width: 0; }
+.cuentas-archivadas .icon { --fk-icon-size: 18px; flex: none; color: var(--fk-text-muted); }
+.archivadas__nota { margin: 0 0 var(--fk-space-3); font-size: var(--fk-text-sm); color: var(--fk-text-secondary); }
+.archivadas { display: flex; flex-direction: column; gap: var(--fk-space-2); margin: 0; padding: 0; list-style: none; }
+.archivadas__fila {
+  display: flex;
+  align-items: center;
+  gap: var(--fk-space-3);
+  padding: var(--fk-space-3);
+  border: 1px solid var(--fk-border-subtle);
+  border-radius: var(--fk-radius-lg);
+  background: var(--fk-bg-surface);
+}
+.archivadas__logo { flex: none; }
+.archivadas__textos { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.archivadas__nombre { overflow-wrap: anywhere; color: var(--fk-text-primary); font-weight: var(--fk-font-semibold); }
+.archivadas__saldo { color: var(--fk-text-secondary); font-size: var(--fk-text-sm); font-variant-numeric: tabular-nums; }
+.archivadas__fila .btn { flex: none; }
+
 .cuenta-card {
   border-radius: var(--fk-radius-lg);
   padding: var(--fk-space-4);
