@@ -17,7 +17,7 @@ import { htmlFacturaSello } from '../../../ui/factura.js';
 import { htmlCifraPapel, htmlFilaPapel, htmlRenglonPapel } from '../../../ui/papel.js';
 import { renderSelectorCuenta } from '../../../infra/cuenta-helper.js';
 import { SALDO_MASCARA_CUENTA } from '../../../infra/render.js';
-import { FRECUENCIAS, CATEGORIAS_INGRESO, CATEGORIA_INGRESO_ICONO } from '../../../core/constants.js';
+import { FRECUENCIAS, GRUPOS_INGRESO, CATEGORIA_INGRESO_ICONO } from '../../../core/constants.js';
 import { FRECUENCIAS_CON_DIA, calcularSalarioMinimo, montoSalarioMinimoPorPeriodo, detectarNudgeProximoIngreso, cuandoLlegaIngreso, lineaLlegaIngreso, cadaIngreso } from '../logic/ingresos.js';
 import { nombreCortoCuenta } from '../logic/cuentas.js';
 import { montosOcultos } from '../../../infra/privacidad.js';
@@ -305,9 +305,7 @@ export function renderFormIngreso(ingreso = null, { papel = false } = {}) {
     .map(fr => `<option value="${_esc(fr)}"${ingreso?.frecuencia === fr ? ' selected' : ''}>${_esc(fr)}</option>`)
     .join('');
 
-  const catOpts = CATEGORIAS_INGRESO
-    .map(c => `<option value="${_esc(c)}"${ingreso?.categoria === c ? ' selected' : ''}>${_esc(c)}</option>`)
-    .join('');
+  const catOpts = _opcionesCategoria(ingreso?.categoria);
 
   const esSalarioMin = ingreso?.categoria === 'Salario mínimo';
   const cuentaIngreso = _renderGrupoCuentaIngreso(ingreso);
@@ -385,15 +383,30 @@ const _FRECUENCIAS_PAPEL = ['Mensual', 'Quincenal', 'Semanal', 'Diario', 'Bimest
  * @param {object|null} ingreso
  * @returns {string}
  */
+/**
+ * Las opciones del selector de tipo en sus grupos (MEJ.2c, ADR 227 D4).
+ * @param {string|null} [elegida]
+ * @returns {string}
+ */
+function _opcionesCategoria(elegida = null) {
+  return GRUPOS_INGRESO.map(g => `
+          <optgroup label="${_esc(g.titulo)}">${g.categorias.map(c => `
+            <option value="${_esc(c)}"${elegida === c ? ' selected' : ''}>${_esc(c)}</option>`).join('')}
+          </optgroup>`).join('');
+}
+
 function _formIngresoPapel(ingreso) {
   const cat = ingreso?.categoria ?? '';
   const frec = ingreso?.frecuencia ?? '';
-  const tejas = CATEGORIAS_INGRESO.map(c => `
+  const teja = (c) => `
           <label class="teja-op ingreso-teja">
             <input type="radio" name="categoria" value="${_esc(c)}"${cat === c ? ' checked' : ''} />
             <span class="teja-op__teja" aria-hidden="true">${iconoCategoria(CATEGORIA_INGRESO_ICONO[c] ?? 'i-saldo')}</span>
             <span class="teja-op__t">${_esc(c)}</span>
-          </label>`).join('');
+          </label>`;
+  // MEJ.2c (ADR 227 D4): las tejas en sus tres grupos, cada uno con su frase.
+  const tejas = GRUPOS_INGRESO.map(g => `
+          <p class="ingreso-tejas__grupo" id="ingreso-grupo-${g.id}">${_esc(g.titulo)}<span class="ingreso-tejas__grupo-s">${_esc(g.sub)}</span></p>${g.categorias.map(teja).join('')}`).join('');
   const fichas = _FRECUENCIAS_PAPEL.map(fr => `
           <label class="chip-fecha">
             <input type="radio" name="frecuencia" class="chip-cat__radio" value="${_esc(fr)}" required${frec === fr ? ' checked' : ''} />
@@ -622,9 +635,7 @@ export function renderFormIngresoPuntual() {
       </div>`;
   }
 
-  const catOpts = CATEGORIAS_INGRESO
-    .map(c => `<option value="${_esc(c)}">${_esc(c)}</option>`)
-    .join('');
+  const catOpts = _opcionesCategoria();
 
   return `
     <form id="form-ingreso-puntual" novalidate data-etapas-monto="¿Cuánto te llegó?">

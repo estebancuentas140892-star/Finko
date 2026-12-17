@@ -9674,6 +9674,8 @@ body:not(.light-theme) .cov__fill {
     color: var(--fk-text-muted);
   }
   .agregar-cuenta__teja--efectivo { background: var(--fk-success-bg); color: var(--fk-success-text); }
+  /* MEJ.2a (ADR 227 D1): el dinero que entra lleva el verde de los ingresos. */
+  .agregar-cuenta__teja--ingreso { background: var(--fk-dom-ingresos-bg); color: var(--fk-dom-ingresos-text); }
 
   /* D1: "Transferir o retirar", una fila con su teja azul. */
   #tesoreria-transferir .transferir-entradas { display: none; }

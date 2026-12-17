@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7083/7083 (2026-12-17, LEC.2) |
-| Tests E2E | 936/938 (2026-12-17, LEC.2); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube.test.js` tiene intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 7070/7070 (2026-12-17, MEJ.2) |
+| Tests E2E | 938/939 (2026-12-17, MEJ.2); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube.test.js` tiene intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -25,8 +25,11 @@
 
 ## 2. Últimas 5 tareas cerradas
 
-**LEC.2 - el lector de recibos, motor y hoja, 2026-12-17**
+**LEC.2 - lector de recibos, motor y hoja, 2026-12-17**
 "Escanear un recibo" en Registrar: lee fotos y PDF en el teléfono, gratis y sin nube, y muestra el texto ([ADR 228](DECISIONS/228-lector-de-documentos-en-el-telefono.md)). SW v950.
+
+**MEJ.2 - primera cuenta e ingresos, 2026-12-17**
+El "+" de Mis cuentas también agrega ingresos, la primera cuenta al empezar (opcional), ingresos en tres grupos sin duplicar el fijo y archivar una cuenta ([ADR 227](DECISIONS/227-primera-cuenta-e-ingresos.md)). SW v949.
 
 **MEJ.1 - proteger tus datos y arrancar bien, 2026-12-17**
 Borrar todo con ELIMINAR, respaldo y PIN, el 4x1000 con "exenta", Inicio tras 30 minutos fuera y Comparte Finko ([ADR 226](DECISIONS/226-proteger-y-arrancar-bien.md)). SW v948.
@@ -37,14 +40,11 @@ Reabre el ADR 004 ([ADR 225](DECISIONS/225-inflacion-y-usura-al-dia.md)): la usu
 **IND.1 - valores al día, 2026-12-17**
 El dólar de hoy en Ajustes, "Valores al día", y el salario mínimo que sube solo en enero ([ADR 224](DECISIONS/224-valores-al-dia.md)). SW v944.
 
-**INT.1, INT.2 y REC.2 - integraciones, etapa 1, 2026-12-17**
-Una sola puerta a internet con interruptor, historial de tasas y recurrencias por concepto ([ADR 223](DECISIONS/223-integraciones-por-una-sola-puerta.md)). SW v943.
-
 ---
 
 ## 3. Qué sigue
 
-- **Fase actual:** post-v1.0. **Nueva etapa de mejoras** (tarjeta MEJ en [`board/transversal.md`](board/transversal.md)): sigue MEJ.2, primera cuenta e ingresos. **Lector de recibos** (tarjeta LEC): sigue LEC.3, leer total, fecha y lugar.
+- **Fase actual:** post-v1.0. **Nueva etapa de mejoras** (tarjeta MEJ en [`board/transversal.md`](board/transversal.md)): sigue MEJ.3, tamaño de letra y categorías. **Lector de recibos** (LEC): sigue LEC.3.
 - **Captura guiada** ([ADR 219](DECISIONS/219-captura-guiada.md)): GUI.1 a GUI.5b, GUI.6 y GUI.7 cerradas; sigue GUI.5c (la categoría nueva de un gasto); GUI.0 y GUI.8 esperan un iPhone y el Redmi reales ([`board/transversal.md`](board/transversal.md)).
 - **Un teclado para cada dato, formularios de Ahorro y dónde lo guardas** ([ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md), [216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md), [217](DECISIONS/217-donde-lo-guardas-por-entidad.md)): aplicados enteros; falta un iPhone y el Redmi al 115 %.
 - **Orientación del teléfono** ([ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md)): ORI.1 entera; de ORI.2 llegaron seis dibujos de Tino y faltan cinco ([`board/transversal.md`](board/transversal.md)); falta el Redmi al 115 %.

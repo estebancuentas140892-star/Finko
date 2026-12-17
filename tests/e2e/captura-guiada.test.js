@@ -753,7 +753,8 @@ test.describe('GUI.6a (ADR 219 D8): el ingreso fijo con su papel', () => {
     const titulo = form.locator('[data-preguntas-t]');
     await expect(form).toHaveAttribute('data-papel', '');
     await expect(titulo).toHaveText('¿Qué tipo de ingreso es?');
-    await expect(form.locator('.ingreso-teja')).toHaveCount(12);
+    // MEJ.2c (ADR 227 D4): 17 tipos en tres grupos.
+    await expect(form.locator('.ingreso-teja')).toHaveCount(17);
     await foto(page, 'gui6-1-ingreso-tipo');
     await page.waitForTimeout(250);
     expect(await violaciones(page)).toEqual([]);

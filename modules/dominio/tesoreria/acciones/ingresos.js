@@ -24,6 +24,7 @@ import {
   normalizarIngreso,
   validarIngresoPuntual,
   normalizarIngresoPuntual,
+  ingresoFijoParecido,
   montoSalarioMinimoPorPeriodo,
   salarioMinimoAlDia,
   cadaIngreso,
@@ -38,6 +39,7 @@ import {
   renderFormIngresoPuntual,
 } from '../view.js';
 import { montosOcultos } from '../../../infra/privacidad.js';
+import { nombreMes } from '../../../infra/mes-bloque.js';
 
 // ── INGRESOS RECURRENTES ─────────────────────────────────────────
 
@@ -156,8 +158,15 @@ function _conectarFormIngreso(form) {
   pintar();
 }
 
-/** Abre el modal de ingreso en modo creación. */
-function _nuevoIngreso() {
+/**
+ * Abre el modal de ingreso en modo creación. MEJ.2b (ADR 227 D3): quien lo
+ * abre puede traer el tipo y la cuenta (`data-categoria`, `data-cuenta-id`,
+ * como la cuenta de nómina recién guardada): el tipo también es su nombre y
+ * el formulario abre en cuánto, sin volver a preguntar lo que ya se sabe.
+ *
+ * @param {HTMLElement} [el]
+ */
+function _nuevoIngreso(el) {
   const overlay = document.getElementById('modal-ingreso');
   if (!overlay) return;
   const titulo = overlay.querySelector('.modal__title');
@@ -172,9 +181,39 @@ function _nuevoIngreso() {
     });
     if (form) {
       _conectarFormIngreso(form);
+      _ponerIngresoSabido(form, el?.dataset ?? {});
     }
   }
   abrirModal(overlay);
+}
+
+/** Pone en el formulario nuevo el tipo y la cuenta que ya se saben. */
+function _ponerIngresoSabido(form, { categoria = '', cuentaId = '' }) {
+  if (cuentaId) _ponerValor(form, 'cuentaId', cuentaId);
+  if (!categoria || !_ponerValor(form, 'categoria', categoria)) return;
+  const nombre = form.querySelector('[name="descripcion"]');
+  if (nombre && !nombre.value) {
+    nombre.value = categoria;
+    nombre.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  form.dataset.preguntasInicio = 'monto';
+  form.dataset.pasosFuera = 'tipo nombre';
+}
+
+/**
+ * Marca la opción `valor` del campo `nombre` (radio, select u oculto) y
+ * avisa el cambio. false si el campo no la tiene.
+ */
+function _ponerValor(form, nombre, valor) {
+  const radio = [...form.querySelectorAll(`input[type="radio"][name="${nombre}"]`)].find(r => r.value === valor);
+  const campo = radio ?? form.querySelector(`[name="${nombre}"]`);
+  if (!campo) return false;
+  if (radio) radio.checked = true;
+  else if (campo.tagName === 'SELECT' && ![...campo.options].some(o => o.value === valor)) return false;
+  else if (campo.type === 'hidden' && campo.value !== valor) return false;
+  else campo.value = valor;
+  campo.dispatchEvent(new Event('change', { bubbles: true }));
+  return true;
 }
 
 /** Lee el formulario, valida y guarda (o edita) el ingreso. */
@@ -302,7 +341,7 @@ function _nuevoIngresoPuntual() {
  * disponible, pero como acceso manual desde Mis cuentas (MC.18e), nunca
  * como oferta automática tras este formulario.
  */
-function _guardarIngresoPuntual() {
+async function _guardarIngresoPuntual() {
   const form = document.getElementById('form-ingreso-puntual');
   if (!form) return;
 
@@ -314,6 +353,21 @@ function _guardarIngresoPuntual() {
   }
 
   const ingreso = normalizarIngresoPuntual(datos);
+
+  // MEJ.2c (ADR 227 D5): si parece un ingreso fijo que aún no llegó este
+  // mes, se pregunta si es ese. Unido (`ingresoId`), Finko lo da por
+  // recibido y no lo vuelve a pedir ni a proponer.
+  const fijo = ingresoFijoParecido(ingreso, S.ingresos, S.ingresosPuntuales);
+  if (fijo) {
+    const mes = nombreMes(Number(ingreso.fecha.slice(5, 7)) - 1).toLowerCase();
+    const es = await confirmar({
+      titulo:         `¿Es tu ${fijo.descripcion} de ${mes}?`,
+      mensaje:        'Lo tienes como ingreso fijo. Si es ese, Finko lo da por recibido este mes y no te lo vuelve a pedir.',
+      confirmarTexto: 'Sí, es ese',
+      cancelarTexto:  'No, es otro',
+    });
+    if (es === true) ingreso.ingresoId = fijo.id;
+  }
 
   // Acreditar la cuenta destino (espejo de un gasto, que la descuenta).
   _ajustarSaldoCuenta(ingreso.cuentaId, +ingreso.monto);

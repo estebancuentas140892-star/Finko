@@ -421,6 +421,18 @@ describe('jerarquía de primarios en la barra superior (DSK.10a)', () => {
     expect(top().textContent).toBe('Nueva cuenta');
   });
 
+  // MEJ.2a (ADR 227 D2): el aria-label del encabezado es del teléfono; con
+  // data-barra, la barra se nombra con lo que muestra.
+  it('con data-barra, su texto es también el nombre accesible de la barra', () => {
+    const btn = document.querySelector('#sec-gast .btn-primary');
+    btn.dataset.barra = 'Nueva cuenta';
+    btn.setAttribute('aria-label', 'Agregar una cuenta o un ingreso');
+    activar('sec-gast');
+    markActiveNav('gast');
+    expect(top().textContent).toBe('Nueva cuenta');
+    expect(top().hasAttribute('aria-label')).toBe(false);
+  });
+
   it('sin data-barra, copia el texto visible como siempre', () => {
     activar('sec-gast');
     markActiveNav('gast');
