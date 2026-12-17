@@ -10,7 +10,17 @@
  *     o los usuarios seguirán viendo la versión vieja.
  */
 
-const CACHE_NAME = 'finko-v948';
+const CACHE_NAME = 'finko-v950';
+
+// ── El lector de documentos (ADR 228 D5) ──────────────────────────────────
+// Tesseract.js, su núcleo, el idioma, pdf.js y jsQR pesan unos 4 MB (más el
+// PDF): no se precachean, porque frenarían la instalación de quien nunca
+// escanea. Se guardan en un caché propio la primera vez que se piden, y ese
+// caché no se borra al cambiar de versión (no empieza por `finko-`): una
+// actualización de Finko no obliga a bajarlos otra vez. Se sube solo cuando
+// cambian los archivos de `vendor/` (ver vendor/README.md).
+const LECTOR_CACHE = 'fk-lector-1';
+const LECTOR_RUTA = new URL('./vendor/', self.registration.scope).pathname;
 
 // ── Assets críticos - si falla uno, el install falla (correcto) ───────────
 const CORE_ASSETS = [
@@ -171,6 +181,13 @@ const CORE_ASSETS = [
   './modules/dominio/gastos/detalle.js',
   './modules/dominio/gastos/telefono.js',
   './modules/dominio/gastos/index.js',
+  // ADR 228: la hoja del escáner y su motor (livianos). Las librerías de
+  // `vendor/` NO van acá: llegan al primer escaneo y viven en LECTOR_CACHE.
+  './modules/dominio/documentos/index.js',
+  './modules/dominio/documentos/view.js',
+  './modules/dominio/documentos/motor.js',
+  './modules/dominio/documentos/imagen.js',
+  './modules/dominio/documentos/qr-worker.js',
   './modules/dominio/compromisos/logic.js',
   './modules/dominio/compromisos/logic/modelo.js',
   './modules/dominio/compromisos/logic/alertas.js',
@@ -453,7 +470,7 @@ self.addEventListener('activate', (event) => {
 async function _traspasarYPurgar() {
   const nombres = await caches.keys();
   const viejos  = nombres.filter((n) => n !== CACHE_NAME && n.startsWith('finko-'));
-  if (viejos.length === 0) return;
+  if (viejos.length === 0) return _purgarLectoresViejos();
 
   const nuevo = await caches.open(CACHE_NAME);
 
@@ -475,6 +492,31 @@ async function _traspasarYPurgar() {
   }
 
   await Promise.all(viejos.map((n) => caches.delete(n)));
+  await _purgarLectoresViejos();
+}
+
+/** Borra las copias del lector de versiones anteriores de `vendor/` (ADR 228 D5). */
+async function _purgarLectoresViejos() {
+  const nombres = await caches.keys();
+  await Promise.all(nombres
+    .filter((n) => n.startsWith('fk-lector-') && n !== LECTOR_CACHE)
+    .map((n) => caches.delete(n)));
+}
+
+/**
+ * Un archivo del lector: primero su caché propio; si no está, la red, y se
+ * guarda. Sin red y sin copia, el error llega al motor, que le explica a la
+ * persona que la primera lectura necesita internet.
+ */
+async function _desdeLector(request) {
+  const cache = await caches.open(LECTOR_CACHE);
+  const guardada = await cache.match(request);
+  if (guardada) return guardada;
+  const respuesta = await fetch(request);
+  if (respuesta && respuesta.status === 200 && respuesta.type !== 'opaque') {
+    await cache.put(request, respuesta.clone());
+  }
+  return respuesta;
 }
 
 // ── NOTIFICATIONCLICK ──────────────────────────────────────────────────────
@@ -518,6 +560,12 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+
+  // ADR 228 D5: los archivos del lector viven en su caché propio.
+  if (url.pathname.startsWith(LECTOR_RUTA)) {
+    event.respondWith(_desdeLector(event.request));
+    return;
+  }
 
   // ADR 144 D4: un acceso directo del ícono abre `/?accion=...`. Es el mismo
   // shell que `/`: se sirve ese y no se guarda una copia aparte, que el

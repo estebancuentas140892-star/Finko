@@ -1,0 +1,9 @@
+eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680  ocr/core/tesseract-core-lstm.wasm.js
+861a536cf9ef8e63cb644d57bab39c388f37f7d6b6f60024b741c5f6b39a59b3  ocr/core/tesseract-core-relaxedsimd-lstm.wasm.js
+c58b46a4c796c0b8afccf77591d5b875b6896b45d402bbce8caa6f5362447b38  ocr/core/tesseract-core-simd-lstm.wasm.js
+40be52f97b5d4eb7460073dc1f94cd546b27150333c0bf854ed7e7132db6bceb  ocr/lang/spa.traineddata.gz
+64871d76c75609fd5413b88a8171e2ef40deedd77d5875ba23df104b2d05eb29  ocr/tesseract.esm.min.js
+576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d  ocr/worker.min.js
+3a88402882cfa3e7e72c2c9b5149f52f0f88baf1c5b62aa11a41abdbc2072440  pdf/pdf.min.mjs
+1e64c8240e54735ec5913b37acd5134747799cb8c6bb3777c70adbc01232d2aa  pdf/pdf.worker.min.mjs
+bc40c8a15196236b2314db0856f72ca0b49980cd5413b8c852a7349f5fee0859  qr/jsQR.js

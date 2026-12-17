@@ -4952,3 +4952,118 @@ button.chip--gastos.chip--active {
   font-size: var(--fk-text-sm);
   color: var(--fk-text-muted);
 }
+
+/* ════════════════════════════════════════════════════════════
+   ESCÁNER DE DOCUMENTOS (ADR 228 D6)
+   La hoja "Escanear un recibo": inicio con Tino, lectura con
+   vista previa y barra, resultado y error. Una columna, centrada,
+   que cabe en 320 px sin desplazamiento lateral.
+   ════════════════════════════════════════════════════════════ */
+
+.escaner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--fk-space-4);
+  text-align: center;
+  padding-block: var(--fk-space-2) var(--fk-space-4);
+}
+
+.escaner__tino .tino-sol { display: block; }
+
+.escaner__lead {
+  margin: 0;
+  max-width: 34ch;
+  font-size: var(--fk-text-base);
+  color: var(--fk-text-primary);
+}
+
+.escaner__nota {
+  margin: 0;
+  max-width: 38ch;
+  font-size: var(--fk-text-sm);
+  color: var(--fk-text-muted);
+}
+
+.escaner__acciones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fk-space-3);
+  width: 100%;
+  max-width: 360px;
+}
+
+.escaner__boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fk-space-2);
+  width: 100%;
+  min-height: 44px;
+}
+
+.escaner__vista {
+  display: block;
+  max-width: 100%;
+  max-height: 40vh;
+  border: 1px solid var(--fk-border-subtle);
+  border-radius: var(--fk-radius-md);
+  object-fit: contain;
+  background: var(--fk-bg-elevated);
+}
+
+.escaner__vista--mini { max-height: 22vh; }
+
+.escaner__barra { max-width: 360px; }
+
+.escaner__estado {
+  margin: 0;
+  font-size: var(--fk-text-sm);
+  color: var(--fk-text-secondary);
+}
+
+.escaner__pct { font-variant-numeric: tabular-nums; }
+
+.escaner__avisos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fk-space-2);
+  width: 100%;
+  margin: 0;
+  padding: var(--fk-space-3) var(--fk-space-4);
+  list-style: none;
+  text-align: start;
+  font-size: var(--fk-text-sm);
+  color: var(--fk-warning-text);
+  background: var(--fk-warning-bg);
+  border-radius: var(--fk-radius-md);
+}
+
+.escaner__texto {
+  width: 100%;
+  text-align: start;
+}
+
+.escaner__texto > summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: var(--fk-text-sm);
+  font-weight: var(--fk-font-semibold);
+  color: var(--fk-text-secondary);
+}
+
+.escaner__pre {
+  margin: 0;
+  max-height: 40vh;
+  overflow: auto;
+  padding: var(--fk-space-3);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--fk-font-mono);
+  font-size: var(--fk-text-xs);
+  color: var(--fk-text-primary);
+  background: var(--fk-bg-elevated);
+  border-radius: var(--fk-radius-md);
+}

@@ -7,8 +7,8 @@
 
 ## En pocas palabras
 
-- Finko funciona sin librerías externas: el código de la app es propio, escrito en JavaScript estándar.
-- Lo que sí viene de terceros son las **fuentes tipográficas** (Inter, Plus Jakarta Sans y DM Mono) y parte de los **trazados de logotipos** (Simple Icons). Todos son proyectos abiertos y sus licencias se respetan y se listan aquí.
+- El código de la app es propio, escrito en JavaScript estándar, sin frameworks.
+- Lo que sí viene de terceros son las **fuentes tipográficas** (Inter, Plus Jakarta Sans y DM Mono), parte de los **trazados de logotipos** (Simple Icons) y las **librerías del lector de recibos** (Tesseract.js, su modelo de español, pdf.js y jsQR), que solo se descargan la primera vez que escaneas. Todos son proyectos abiertos y sus licencias se respetan y se listan aquí.
 - Las herramientas que usamos para desarrollar y probar la app no se distribuyen contigo: no forman parte de lo que descargas.
 
 ---
@@ -47,9 +47,19 @@ La OFL permite usar, empaquetar y redistribuir las fuentes con el software, proh
 - **Uso en Finko:** una selección curada de trazados monocromos de logotipos, incorporada al sprite de iconos de la app.
 - **Nota:** CC0 libera el trazado como obra gráfica; **no** libera las marcas representadas, que siguen siendo de sus titulares (ver el [Aviso de marcas de terceros](marcas-de-terceros.md)).
 
+### 1.5. Librerías del lector de recibos
+
+El lector de recibos lee fotos y PDF **en tu dispositivo**. Sus librerías no se descargan al instalar Finko: llegan la primera vez que escaneas, desde el mismo sitio de la app, y quedan guardadas para funcionar sin conexión. Todas tienen licencia Apache 2.0, que permite usarlas y redistribuirlas conservando su aviso de licencia; cada archivo de licencia viaja junto a la librería, en la carpeta `vendor/` de la app.
+
+- **Tesseract.js y tesseract.js-core** (versión 7.0.0). Autores: Project Naptha y colaboradores, sobre el motor Tesseract OCR (Google y colaboradores). Uso: reconocer el texto de una foto.
+- **Modelo de español de Tesseract** (`spa`, tessdata_best 4.0.0 en su versión entera, publicado en npm como `@tesseract.js-data/spa`). Autores: Google y colaboradores del proyecto Tesseract OCR. Uso: los datos con los que el motor reconoce el español.
+- **PDF.js** (pdfjs-dist 6.5.438). Autor: Mozilla Foundation. Uso: leer el texto de una factura en PDF.
+- **jsQR** (versión 1.4.0). Autor: Cosmo Wolfe. Uso: leer el código QR de una factura electrónica.
+- **Texto de la licencia:** [apache.org/licenses/LICENSE-2.0](https://www.apache.org/licenses/LICENSE-2.0).
+
 ## 2. Lo que NO se distribuye
 
-2.1. Finko no usa frameworks, librerías de interfaz ni SDKs en ejecución: el JavaScript, el CSS y el HTML de la app son código propio que corre directamente en tu navegador.
+2.1. Finko no usa frameworks, librerías de interfaz ni SDKs en ejecución: el JavaScript, el CSS y el HTML de la app son código propio que corre directamente en tu navegador. La única excepción son las librerías del lector de recibos (sección 1.5), que solo corren mientras escaneas.
 
 2.2. Las herramientas de desarrollo y prueba (Vitest, Playwright, ESLint, Prettier, Lighthouse, happy-dom, axe-core y similares) se usan para construir y verificar la app, pero **no forman parte de los archivos que descargas** y por eso no imponen condiciones sobre tu uso de Finko. Cada una conserva su licencia en su propio proyecto.
 

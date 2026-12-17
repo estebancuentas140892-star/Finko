@@ -10,3 +10,8 @@
 *.svg text eol=lf
 *.woff binary
 *.woff2 binary
+
+# Archivos de terceros, copiados tal cual (vendor/): sin conversion de fin de linea ni diff
+vendor/ocr/** binary
+vendor/pdf/** binary
+vendor/qr/** binary
