@@ -2332,6 +2332,24 @@ describe('renderFormAbono() - formulario', () => {
     expect(posRefuerzo).toBeLessThan(posFooter);
   });
 
+  it('LEC.4b (ADR 228 D9): desde un recibo trae su monto, su fecha y su nota; una fecha futura no entra', () => {
+    S.cuentas = [cuenta('c1', 'Bancolombia', 1_000_000)];
+    const d = document.createElement('div');
+    d.innerHTML = renderFormAbono(deuda, { monto: 350_000, fecha: '2000-01-15', nota: 'Pago tarjeta' });
+    expect(d.querySelector('#abono-monto').value).toBe('350.000');
+    expect(d.querySelector('.abono-monto .form-hint').textContent).toContain('El valor del recibo');
+    expect(d.querySelector('#abono-fecha').value).toBe('2000-01-15');
+    expect(d.querySelector('#abono-nota').value).toBe('Pago tarjeta');
+    expect(d.querySelector('[data-abono-remate]').textContent).toBe('Abonar $350.000');
+
+    d.innerHTML = renderFormAbono(deuda, { monto: 350_000, fecha: '2999-01-01' });
+    expect(d.querySelector('#abono-fecha').value).not.toBe('2999-01-01');
+    // Sin recibo, como siempre: la cuota.
+    d.innerHTML = renderFormAbono(deuda);
+    expect(d.querySelector('#abono-monto').value).toBe('200.000');
+    expect(d.querySelector('#abono-nota').value).toBe('');
+  });
+
   // ── BUG-018: la fecha por defecto es la local, no la UTC ────────
   describe('fecha por defecto en hora Colombia (BUG-018)', () => {
     const tzOriginal = process.env.TZ;

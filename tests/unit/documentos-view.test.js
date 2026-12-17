@@ -17,9 +17,9 @@ import { describe, it, expect } from 'vitest';
 import {
   avisosDeLectura, textoDeProgreso, porcentajeDeProgreso, htmlInicioEscaner, htmlLeyendo,
   htmlResultado, htmlErrorEscaner, MENSAJES_ERROR, CONSEJOS_CALIDAD, CONFIANZA_DUDOSA,
-  horaLegible, nitLegible, filasDelDocumento,
+  horaLegible, nitLegible, filasDelDocumento, htmlElegirDeuda,
 } from '../../modules/dominio/documentos/view.js';
-import { interpretarDocumento } from '../../modules/dominio/documentos/logic.js';
+import { interpretarDocumento, propuestaDeGasto } from '../../modules/dominio/documentos/logic.js';
 
 const div = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
 /** El `<details>` del texto leído (el que trae el `<pre>`). */
@@ -195,5 +195,29 @@ describe('lo que Finko encontró (Etapa 3)', () => {
     const d = div(htmlResultado({ lectura, interpretacion: leer(lectura.texto) }));
     expect(d.querySelector('.escaner__hallado')).toBeNull();
     expect(detallesDelTexto(d).hasAttribute('open')).toBe(true);
+  });
+});
+
+describe('del resultado a registrar (LEC.4)', () => {
+  const LECTURA = { fuente: 'pdf-texto', texto: 'x', confianza: null, vista: '', calidad: null };
+  const interp = interpretarDocumento({ texto: 'TIENDA DE PRUEBA S.A.S\nFecha: 15/12/2026\nTOTAL $12.000', hoy: '2026-12-17', fuente: 'pdf-texto' });
+  const propuesta = propuestaDeGasto(interp, '2026-12-17');
+
+  it('"Es un abono a una deuda" solo con propuesta y alguna deuda con saldo', () => {
+    const con = div(htmlResultado({ lectura: LECTURA, interpretacion: interp, propuesta, deudas: 2 }));
+    expect(con.querySelector('[data-action="escanear-elegir-deuda"]').textContent).toContain('Es un abono a una deuda');
+    expect(div(htmlResultado({ lectura: LECTURA, interpretacion: interp, propuesta, deudas: 0 })).querySelector('[data-action="escanear-elegir-deuda"]')).toBeNull();
+    expect(div(htmlResultado({ lectura: LECTURA, interpretacion: interp, propuesta: null, deudas: 2 })).querySelector('[data-action="escanear-elegir-deuda"]')).toBeNull();
+  });
+
+  it('"¿A qué deuda abonas?": una fila por deuda que abre su abono con lo del recibo, y volver', () => {
+    const d = div(htmlElegirDeuda({ propuesta, deudas: [{ id: 'd1', label: 'Tarjeta <Visa>', monto: 900_000 }, { id: 'd2', label: 'Préstamo', monto: 50_000 }] }));
+    expect(d.querySelector('.escaner__lead').textContent).toBe('¿A qué deuda abonas $12.000?');
+    const filas = d.querySelectorAll('[data-target-action="abrir-abono"]');
+    expect(filas).toHaveLength(2);
+    expect(filas[0].dataset).toMatchObject({ action: 'registrar-abrir', id: 'd1', monto: '12000', fecha: '2026-12-15', nota: 'TIENDA DE PRUEBA S.A.S' });
+    expect(filas[0].querySelector('.registrar__destino-nombre').textContent).toBe('Tarjeta <Visa>');
+    expect(filas[0].querySelector('.registrar__destino-desc').textContent).toBe('Debes $900.000');
+    expect(d.querySelector('[data-action="escanear-volver"]')).not.toBeNull();
   });
 });

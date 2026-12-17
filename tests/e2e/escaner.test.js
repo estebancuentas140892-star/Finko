@@ -11,7 +11,8 @@
  *   muestra lo que Finko encontró: el total arriba, el lugar y la fecha.
  * - Un archivo que no es foto ni PDF se rechaza con un mensaje claro.
  * - "Registrar como gasto" abre el gasto con lo leído y solo guarda cuando la
- *   persona confirma (LEC.4).
+ *   persona confirma (LEC.4a); "Es un abono a una deuda" pregunta a cuál y
+ *   abre su abono con lo leído (LEC.4b).
  * - El service worker guarda el lector en su propio caché y lo entrega sin
  *   conexión.
  * - A 320, 360, 375, 393 y 430 px nada se sale de la hoja y los botones miden
@@ -151,6 +152,33 @@ test.describe('Escanear un recibo (ADR 228)', () => {
     await expect.poll(async () => (await leerEstado(page)).gastos?.length ?? 0).toBe(1);
     const [gasto] = (await leerEstado(page)).gastos;
     expect(gasto).toMatchObject({ monto: 33100, categoria: 'Mercado', fecha: '2026-12-15', nota: 'SUPERMERCADO DE PRUEBA S.A.S', cuentaId: 'c-lec' });
+  });
+
+  test('"Es un abono a una deuda": elige la deuda, vuelve si quiere y abre el abono con lo leído', async ({ page, browser }) => {
+    const { pdf } = await dibujarRecibo(browser);
+    await abrirEscaner(page, estadoBase({
+      cuentas: [{ id: 'c-lec', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 500000, activa: true }],
+      compromisos: [{ id: 'd-lec', descripcion: 'Tarjeta de prueba', tipo: 'deuda-entidad', saldoTotal: 900000, cuotaMensual: 100000, activo: true }],
+    }));
+    await page.setInputFiles('#escaner-input-archivo', { name: 'factura.pdf', mimeType: 'application/pdf', buffer: pdf });
+    const hoja = page.locator('#modal-escaner');
+    await expect(hoja.locator('[data-escaner-estado="resultado"]')).toBeVisible({ timeout: 30_000 });
+
+    await hoja.getByRole('button', { name: 'Es un abono a una deuda' }).click();
+    await expect(hoja.locator('.escaner__lead')).toHaveText('¿A qué deuda abonas $33.100?');
+    await hoja.getByRole('button', { name: 'Volver' }).click();
+    await expect(hoja.locator('[data-escaner-estado="resultado"] .escaner__total-valor')).toHaveText('$33.100');
+    await hoja.getByRole('button', { name: 'Es un abono a una deuda' }).click();
+    await hoja.getByRole('button', { name: /Tarjeta de prueba/ }).click();
+
+    await expect(page.locator('#modal-escaner[data-open]')).toHaveCount(0);
+    const abono = page.locator('#modal-abono[data-open]');
+    await expect(abono.locator('#abono-monto')).toHaveValue('33.100');
+    await expect(abono.locator('#abono-fecha')).toHaveValue('2026-12-15');
+    await expect(abono.locator('#abono-nota')).toHaveValue('SUPERMERCADO DE PRUEBA S.A.S');
+    const estado = await leerEstado(page);
+    expect(estado.gastos ?? []).toEqual([]);
+    expect(estado.compromisos[0].saldoTotal).toBe(900000);
   });
 
   test('un archivo que no es foto ni PDF se rechaza con un mensaje claro', async ({ page }) => {

@@ -6,14 +6,19 @@
  * primera vez: abrir Finko no carga nada del lector.
  *
  * No importa ningún dominio (regla 10 del ADN): lo que se haga con lo leído
- * (registrar un gasto, pagar un fijo) sale por acciones con `data-*`.
+ * (registrar un gasto, abonar a una deuda) sale por `registrar-abrir` con
+ * `data-*`, y el otro dominio pide confirmación antes de guardar.
  */
 
 import { registrarAccion } from '../../ui/actions.js';
 import { abrirModal } from '../../ui/modales.js';
 import { announce } from '../../infra/a11y.js';
 import { f, hoy } from '../../infra/utils.js';
-import { htmlInicioEscaner, htmlLeyendo, htmlResultado, htmlErrorEscaner, textoDeProgreso, porcentajeDeProgreso } from './view.js';
+import { S } from '../../core/state.js';
+import { destinosAbono } from '../../ui/registrar.js';
+import {
+  htmlInicioEscaner, htmlLeyendo, htmlResultado, htmlElegirDeuda, htmlErrorEscaner, textoDeProgreso, porcentajeDeProgreso,
+} from './view.js';
 
 /** @type {AbortController|null} */
 let _controlador = null;
@@ -23,6 +28,8 @@ let _turno = 0;
 let _motor = null;
 /** @type {Promise<typeof import('./logic.js')>|null} */
 let _logica = null;
+/** La última lectura con su interpretación y su propuesta (LEC.4b). */
+let _ultimo = null;
 
 const _overlay = () => document.getElementById('modal-escaner');
 const _cuerpo = () => document.getElementById('modal-escaner-body');
@@ -43,6 +50,20 @@ function _cancelar() {
   _turno++;
   _controlador?.abort();
   _controlador = null;
+  _ultimo = null;
+}
+
+/** El resultado a la vista, para volver a él desde "¿A qué deuda abonas?". */
+function _pintarResultado() {
+  if (!_ultimo) return;
+  _pintar(htmlResultado({ ..._ultimo, deudas: destinosAbono(S.compromisos).length }));
+}
+
+/** LEC.4b: las deudas con saldo, para abonarles lo que dice el recibo. */
+function _elegirDeuda() {
+  const deudas = destinosAbono(S.compromisos);
+  if (!_ultimo?.propuesta || !deudas.length) return;
+  _pintar(htmlElegirDeuda({ propuesta: _ultimo.propuesta, deudas }));
 }
 
 function _pintar(html, { foco = true } = {}) {
@@ -123,7 +144,8 @@ async function _leer(archivo) {
     if (turno !== _turno) return;
     const interpretacion = logica.interpretarDocumento({ texto: lectura.texto, qr: lectura.qr, fuente: lectura.fuente, hoy: hoy() });
     const propuesta = logica.propuestaDeGasto(interpretacion, hoy());
-    _pintar(htmlResultado({ lectura, interpretacion, propuesta }));
+    _ultimo = { lectura, interpretacion, propuesta };
+    _pintarResultado();
     announce(interpretacion.total
       ? `Listo. Finko encontró un total de ${f(interpretacion.total.valor)}.`
       : 'Listo: Finko terminó de leer el documento.');
@@ -149,6 +171,8 @@ export function initDocumentos() {
   registrarAccion('escanear-elegir', _elegir);
   registrarAccion('escanear-otra-vez', () => { _cancelar(); _pintarInicio(); });
   registrarAccion('escanear-cancelar', () => { _cancelar(); _pintarInicio(); });
+  registrarAccion('escanear-elegir-deuda', _elegirDeuda);
+  registrarAccion('escanear-volver', _pintarResultado);
 
   const overlay = _overlay();
   if (!overlay) return;

@@ -6,6 +6,7 @@
  * "Registrar como gasto"; tocarlo cierra el escáner y abre el gasto nuevo con
  * el total, la fecha, la nota y la categoría del documento. Nada se guarda
  * hasta que la persona confirma. En escritorio la fecha marca "Otra fecha".
+ * LEC.4b: "¿A qué deuda abonas?" abre el abono con lo que dice el recibo.
  *
  * Los recibos son sintéticos: los escribe la prueba.
  */
@@ -18,7 +19,8 @@ import { guardar } from '../../modules/infra/crud.js';
 import { initAcciones, dispatch } from '../../modules/ui/actions.js';
 import { abrirModal } from '../../modules/ui/modales.js';
 import { initGastos } from '../../modules/dominio/gastos/index.js';
-import { htmlResultado } from '../../modules/dominio/documentos/view.js';
+import { initCompromisos } from '../../modules/dominio/compromisos/index.js';
+import { htmlResultado, htmlElegirDeuda } from '../../modules/dominio/documentos/view.js';
 import { interpretarDocumento, propuestaDeGasto } from '../../modules/dominio/documentos/logic.js';
 
 const HTML = readFileSync(resolve(process.cwd(), 'index.html'), 'utf8');
@@ -56,10 +58,11 @@ describe('LEC.4: "Registrar como gasto" desde el escáner', () => {
     zonaOriginal = process.env.TZ;
     process.env.TZ = 'America/Bogota';
     vi.useFakeTimers({ toFake: ['Date'] });
-    montarModales(['modal-escaner', 'modal-gasto']);
+    montarModales(['modal-escaner', 'modal-gasto', 'modal-abono']);
     location.hash = '#lec-4';
     initAcciones();
     initGastos();
+    initCompromisos();
   });
 
   afterAll(() => {
@@ -114,5 +117,24 @@ describe('LEC.4: "Registrar como gasto" desde el escáner', () => {
     expect(form.dataset.etapaActual).toBe('revisar');
     expect(form.querySelector('#gasto-papel-monto .papel__monto').textContent).toBe('$11.300');
     expect(S.gastos).toHaveLength(0);
+  });
+
+  it('LEC.4b: "¿A qué deuda abonas?" abre el abono de esa deuda con monto, fecha y nota; no guarda nada', () => {
+    guardar('compromisos', { id: 'd1', descripcion: 'Tarjeta de prueba', tipo: 'deuda-entidad', saldoTotal: 900_000, cuotaMensual: 100_000, activo: true });
+    const interpretacion = interpretarDocumento({ texto: RECIBO, hoy: HOY, fuente: 'pdf-texto' });
+    const hoja = document.getElementById('modal-escaner');
+    hoja.querySelector('#modal-escaner-body').innerHTML = htmlElegirDeuda({
+      propuesta: propuestaDeGasto(interpretacion, HOY), deudas: [{ id: 'd1', label: 'Tarjeta de prueba', monto: 900_000 }],
+    });
+    abrirModal(hoja);
+    tocar(hoja.querySelector('[data-target-action="abrir-abono"]'));
+    expect(hoja.hasAttribute('data-open')).toBe(false);
+    const abono = document.getElementById('modal-abono');
+    expect(abono.hasAttribute('data-open')).toBe(true);
+    expect(abono.querySelector('#abono-monto').value).toBe('11.300');
+    expect(abono.querySelector('#abono-fecha').value).toBe('2026-12-15');
+    expect(abono.querySelector('#abono-nota').value).toBe('SUPERMERCADO DE PRUEBA S.A.S');
+    expect(S.gastos).toHaveLength(0);
+    expect(S.compromisos.find(c => c.id === 'd1').saldoTotal).toBe(900_000);
   });
 });

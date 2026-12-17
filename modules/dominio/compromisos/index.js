@@ -1969,7 +1969,9 @@ function _abrirAbono(el) {
 
   const body = overlay.querySelector('.modal__body');
   if (body) {
-    body.innerHTML = renderFormAbono(deuda);
+    // LEC.4b (ADR 228 D9): el lector de recibos manda monto, fecha y nota.
+    const { monto, fecha, nota } = el.dataset;
+    body.innerHTML = renderFormAbono(deuda, { monto: Number(monto) || 0, fecha, nota });
     const form = body.querySelector('#form-abono');
 
     form?.addEventListener('submit', (e) => {

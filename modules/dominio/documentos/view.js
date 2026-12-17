@@ -8,7 +8,8 @@
  * 2. **leyendo**: la vista previa, la barra de avance y qué está haciendo.
  * 3. **resultado**: lo que Finko encontró (total, lugar, fecha y lo demás
  *    que el documento trae, con "Revisa" donde duda), "Registrar como
- *    gasto" y el texto completo plegado.
+ *    gasto", "Es un abono a una deuda" y el texto completo plegado. De ahí,
+ *    "¿A qué deuda abonas?" (`htmlElegirDeuda`).
  * 4. **error**: qué pasó en palabras simples y cómo seguir.
  *
  * HTML puro: lo pinta y lo conecta `index.js`.
@@ -296,9 +297,7 @@ function _htmlHallado(interp) {
 function _htmlRegistrarGasto(p) {
   if (!p) return '';
   const datos = [
-    `data-monto="${esc(String(p.monto))}"`,
-    p.fecha ? `data-fecha="${esc(p.fecha)}"` : '',
-    p.nota ? `data-nota="${esc(p.nota)}"` : '',
+    _datosDelRecibo(p),
     p.categoria ? `data-categoria="${esc(p.categoria)}"` : '',
     p.revisarMonto ? 'data-revisar-monto' : '',
   ].filter(Boolean).join(' ');
@@ -309,6 +308,45 @@ function _htmlRegistrarGasto(p) {
         <p class="escaner__nota">Revisas los datos y nada se guarda hasta que confirmes.</p>`;
 }
 
+/** Los datos del recibo que viajan al formulario de destino. */
+function _datosDelRecibo(p) {
+  return [
+    `data-monto="${esc(String(p.monto))}"`,
+    p.fecha ? `data-fecha="${esc(p.fecha)}"` : '',
+    p.nota ? `data-nota="${esc(p.nota)}"` : '',
+  ].filter(Boolean).join(' ');
+}
+
+/**
+ * Estado "¿A qué deuda abonas?" (LEC.4b, ADR 228 D9): las deudas con saldo.
+ * Cada una pasa por `registrar-abrir` a `abrir-abono` con lo que el recibo
+ * dice; el abono se guarda solo cuando la persona lo confirma allá.
+ * @param {{ propuesta: NonNullable<ReturnType<typeof import('./logic.js').propuestaDeGasto>>, deudas: { id: string, label: string, monto: number }[] }} d
+ * @returns {string}
+ */
+export function htmlElegirDeuda({ propuesta, deudas }) {
+  const filas = deudas.map(d => `
+        <li>
+          <button class="registrar__destino-item registrar__destino-item--opcion" type="button" data-action="registrar-abrir" data-target-action="abrir-abono"
+                  data-id="${esc(d.id)}" ${_datosDelRecibo(propuesta)}>
+            <span class="registrar__destino-textos">
+              <span class="registrar__destino-nombre">${esc(d.label)}</span>
+              <span class="registrar__destino-desc">Debes ${esc(f(d.monto))}</span>
+            </span>
+            ${icon('chevron-right', 'icon registrar__fila-flecha')}
+          </button>
+        </li>`).join('');
+  return `
+    <div class="escaner escaner--elegir" data-escaner-estado="elegir-deuda">
+      <p class="escaner__lead"><strong>¿A qué deuda abonas ${esc(f(propuesta.monto))}?</strong></p>
+      <ul class="registrar__destino-lista escaner__destinos" role="list">${filas}
+      </ul>
+      <div class="escaner__acciones">
+        <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-volver">Volver</button>
+      </div>
+    </div>`;
+}
+
 /**
  * Estado resultado: lo que Finko encontró y el texto leído, plegado. Sin
  * interpretación (o si no encontró nada), el texto queda abierto. Con una
@@ -317,10 +355,11 @@ function _htmlRegistrarGasto(p) {
  *   lectura: import('./motor.js').Lectura,
  *   interpretacion?: import('./logic.js').Interpretacion|null,
  *   propuesta?: ReturnType<typeof import('./logic.js').propuestaDeGasto>,
- * }} d
+ *   deudas?: number,
+ * }} d `deudas`: cuántas tienen saldo; con alguna, "Es un abono a una deuda".
  * @returns {string}
  */
-export function htmlResultado({ lectura, interpretacion = null, propuesta = null }) {
+export function htmlResultado({ lectura, interpretacion = null, propuesta = null, deudas = 0 }) {
   const avisos = avisosDeLectura(lectura);
   const htmlAvisos = avisos.length
     ? `<ul class="escaner__avisos" role="list">${avisos.map(a => `<li>${esc(a)}</li>`).join('')}</ul>`
@@ -336,7 +375,10 @@ export function htmlResultado({ lectura, interpretacion = null, propuesta = null
         <summary>${esc(origen)}</summary>
         <pre class="escaner__pre" tabindex="0">${esc(texto || 'Sin texto')}</pre>
       </details>
-      <div class="escaner__acciones">${_htmlRegistrarGasto(propuesta)}
+      <div class="escaner__acciones">${_htmlRegistrarGasto(propuesta)}${propuesta && deudas > 0 ? `
+        <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-elegir-deuda">
+          ${icon('deudas')}<span>Es un abono a una deuda</span>
+        </button>` : ''}
         <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-otra-vez">
           ${icon('camara')}<span>Escanear otra vez</span>
         </button>
