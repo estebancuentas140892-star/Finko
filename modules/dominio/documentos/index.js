@@ -12,6 +12,7 @@
 import { registrarAccion } from '../../ui/actions.js';
 import { abrirModal } from '../../ui/modales.js';
 import { announce } from '../../infra/a11y.js';
+import { f, hoy } from '../../infra/utils.js';
 import { htmlInicioEscaner, htmlLeyendo, htmlResultado, htmlErrorEscaner, textoDeProgreso, porcentajeDeProgreso } from './view.js';
 
 /** @type {AbortController|null} */
@@ -20,6 +21,8 @@ let _controlador = null;
 let _turno = 0;
 /** @type {Promise<typeof import('./motor.js')>|null} */
 let _motor = null;
+/** @type {Promise<typeof import('./logic.js')>|null} */
+let _logica = null;
 
 const _overlay = () => document.getElementById('modal-escaner');
 const _cuerpo = () => document.getElementById('modal-escaner-body');
@@ -28,6 +31,12 @@ function _cargarMotor() {
   _motor ??= import('./motor.js');
   _motor.catch(() => { _motor = null; });
   return _motor;
+}
+
+function _cargarLogica() {
+  _logica ??= import('./logic.js');
+  _logica.catch(() => { _logica = null; });
+  return _logica;
 }
 
 function _cancelar() {
@@ -106,14 +115,17 @@ async function _leer(archivo) {
   const senal = _controlador.signal;
   _pintar(htmlLeyendo({}));
   try {
-    const motor = await _cargarMotor();
+    const [motor, logica] = await Promise.all([_cargarMotor(), _cargarLogica()]);
     const lectura = await motor.leerDocumento(archivo, {
       senal,
       alProgreso: p => { if (turno === _turno) _pintarProgreso(p); },
     });
     if (turno !== _turno) return;
-    _pintar(htmlResultado({ lectura }));
-    announce('Listo: Finko terminó de leer el documento.');
+    const interpretacion = logica.interpretarDocumento({ texto: lectura.texto, qr: lectura.qr, fuente: lectura.fuente, hoy: hoy() });
+    _pintar(htmlResultado({ lectura, interpretacion }));
+    announce(interpretacion.total
+      ? `Listo. Finko encontró un total de ${f(interpretacion.total.valor)}.`
+      : 'Listo: Finko terminó de leer el documento.');
   } catch (e) {
     if (turno !== _turno) return;
     const codigo = e?.codigo ?? 'motor';

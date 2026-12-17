@@ -7,7 +7,8 @@
  *   descarga.
  * - Una foto de un recibo de prueba se lee con la misma CSP de producción
  *   (vercel.json), que es la que exige 'wasm-unsafe-eval'.
- * - Un PDF con texto se lee sin descargar el lector de fotos.
+ * - Un PDF con texto se lee sin descargar el lector de fotos, y la hoja
+ *   muestra lo que Finko encontró: el total arriba, el lugar y la fecha.
  * - Un archivo que no es foto ni PDF se rechaza con un mensaje claro.
  * - El service worker guarda el lector en su propio caché y lo entrega sin
  *   conexión.
@@ -75,6 +76,16 @@ async function dibujarRecibo(browser) {
   return { png, pdf };
 }
 
+/** El valor de una fila de "lo que Finko encontró" (Lugar, Fecha, NIT...). */
+const campo = (resultado, rotulo) => resultado.locator('.escaner__campo', { has: resultado.page().locator('dt', { hasText: rotulo }) }).locator('dd');
+
+/**
+ * Espera a que la hoja termine de abrir (las animaciones infinitas no
+ * cuentan): medir a mitad de la animación da botones de 43,99 px.
+ */
+const quieta = page => page.waitForFunction(() => document.getAnimations()
+  .every(a => a.playState !== 'running' || a.effect?.getTiming().iterations === Infinity));
+
 async function abrirEscaner(page) {
   await sembrar(page, estadoBase());
   await page.goto('/#dash');
@@ -106,10 +117,14 @@ test.describe('Escanear un recibo (ADR 228)', () => {
     await page.setInputFiles('#escaner-input-archivo', { name: 'factura.pdf', mimeType: 'application/pdf', buffer: pdf });
     const resultado = page.locator('#modal-escaner [data-escaner-estado="resultado"]');
     await expect(resultado).toBeVisible({ timeout: 30_000 });
-    await expect(resultado.locator('summary')).toHaveText('Texto del PDF');
+    await expect(resultado.locator('details:has(pre) > summary')).toHaveText('Texto del PDF');
     const texto = await resultado.locator('.escaner__pre').textContent();
     expect(texto).toContain('TOTAL A PAGAR');
     expect(texto).toContain('$33.100');
+    await expect(resultado.locator('.escaner__total-valor')).toHaveText('$33.100');
+    await expect(campo(resultado, 'Lugar')).toHaveText('SUPERMERCADO DE PRUEBA S.A.S');
+    await expect(campo(resultado, 'Fecha')).toContainText('15 de dic');
+    await expect(resultado.locator('.escaner__productos li')).toHaveCount(4);
     expect(pedidosOcr).toEqual([]);
   });
 
@@ -137,6 +152,7 @@ test.describe('La hoja del escáner en cada ancho de teléfono', () => {
         });
         return { pagina: document.documentElement.scrollWidth - window.innerWidth, fuera: fuera.map(el => el.className || el.tagName) };
       });
+      await quieta(page);
       expect(await desbordes()).toEqual({ pagina: 0, fuera: [] });
       const botones = page.locator('#modal-escaner [data-action="escanear-elegir"]');
       for (const caja of await botones.evaluateAll(els => els.map(e => e.getBoundingClientRect().height))) {
@@ -145,6 +161,7 @@ test.describe('La hoja del escáner en cada ancho de teléfono', () => {
 
       await page.setInputFiles('#escaner-input-archivo', { name: 'factura.pdf', mimeType: 'application/pdf', buffer: pdf });
       await expect(page.locator('#modal-escaner [data-escaner-estado="resultado"]')).toBeVisible({ timeout: 30_000 });
+      await quieta(page);
       expect(await desbordes()).toEqual({ pagina: 0, fuera: [] });
     });
   }
@@ -154,7 +171,7 @@ test.describe('Escanear con la CSP de producción', () => {
   // Sin service worker: así cada pedido pasa por page.route y lleva la cabecera.
   test.use({ serviceWorkers: 'block' });
 
-  test('lee la foto de un recibo: total y fecha quedan en el texto', async ({ page, browser }) => {
+  test('lee la foto de un recibo: el total, el lugar y la fecha', async ({ page, browser }) => {
     test.setTimeout(TIEMPO_LECTURA + 30_000);
     const cabeceras = cabecerasDeProduccion();
     expect(cabeceras['content-security-policy']).toContain("'wasm-unsafe-eval'");
@@ -172,12 +189,15 @@ test.describe('Escanear con la CSP de producción', () => {
     await expect(page.locator('#modal-escaner [data-escaner-estado="leyendo"]')).toBeVisible();
     const resultado = page.locator('#modal-escaner [data-escaner-estado="resultado"]');
     await expect(resultado).toBeVisible({ timeout: TIEMPO_LECTURA });
-    await expect(resultado.locator('summary')).toHaveText('Texto leído');
+    await expect(resultado.locator('details:has(pre) > summary')).toHaveText('Texto leído');
     await expect(resultado.locator('.escaner__vista--mini')).toHaveAttribute('src', /^data:image\/jpeg/);
     const texto = await resultado.locator('.escaner__pre').textContent();
     expect(texto).toMatch(/TOTAL/);
     expect(texto).toMatch(/33[.,]100/);
     expect(texto).toMatch(/15\/12\/2026/);
+    await expect(resultado.locator('.escaner__total-valor')).toHaveText('$33.100');
+    await expect(campo(resultado, 'Lugar')).toContainText('SUPERMERCADO DE PRUEBA');
+    await expect(campo(resultado, 'Fecha')).toContainText('15 de dic');
     expect(erroresCsp).toEqual([]);
   });
 });

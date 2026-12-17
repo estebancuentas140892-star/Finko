@@ -1,0 +1,336 @@
+/**
+ * documentos-logic.test.js - qué entiende Finko de un documento leído
+ * (ADR 228 D9): tipo, total con su confianza, fecha, lugar, NIT, impuestos,
+ * medio de pago y, en una transferencia, para quién y entre qué cuentas.
+ *
+ * Los textos son lo que el lector de Finko (Tesseract en el navegador) leyó
+ * de recibos de prueba que dibujaron las pruebas: no son documentos reales y
+ * no miden la precisión con recibos reales, que sigue sin validar.
+ */
+
+import { describe, it, expect } from 'vitest';
+import { interpretarDocumento, leerQrDian } from '../../modules/dominio/documentos/logic.js';
+
+const HOY = '2026-12-17';
+const leer = (texto, extra = {}) => interpretarDocumento({ texto, hoy: HOY, fuente: 'ocr-imagen', ...extra });
+const valor = c => c?.valor ?? null;
+
+const SUPERMERCADO = [
+  'SUPERMERCADO DE PRUEBA S.A.S',
+  'NIT 900.123.456-7',
+  'Calle 10 4 20-30 Medellin',
+  '',
+  'Tel: 604 444 5566',
+  'FACTURA ELECTRONICA DE VENTA',
+  'No. FE-12345',
+  'Fecha: 15/12/2026 Hora: 18:42',
+  'ARROZ 1KG                         4.500',
+  'LECHE ENTERA 1L                  3.900',
+  'PAN TAJADO                       6.800',
+  'HUEVOS X30                       17.900',
+  'SUBTOTAL                         27.647',
+  'IVA 19%                           5.253',
+  'TOTAL A PAGAR                  $33.100',
+  'EFECTIVO                        $50.000',
+  'CAMBIO                          $16.900',
+  '',
+  'GRACIAS POR SU COMPRA',
+].join('\n');
+
+const RESTAURANTE = [
+  'RESTAURANTE EL FOGON DE PRUEBA',
+  'NIT: 901.234.567-1',
+  'Cra 43A * 1-50 Local 102',
+  'Cel 310 555 1234',
+  '',
+  'Factura de venta POS No. 4521',
+  '16-dic-2026 1:35 p. m.',
+  'Mesa 7 Mesero: Ana',
+  '2 BANDEJA PAISA                 64.000',
+  '2 LIMONADA                       12.000',
+  '1 POSTRE                          9.500',
+  'SUBTOTAL                         79.167',
+  'INC 8%                            6.333',
+  'TOTAL                            85.500',
+  'PROPINA VOLUNTARIA               8.550',
+  'TOTAL A PAGAR                   94.050',
+  'FORMA DE PAGO: TARJETA DEBITO',
+  'Aprob: 123456 ****4321',
+].join('\n');
+
+const DROGUERIA = [
+  'DROGUERIA SALUD DE PRUEBA LTDA',
+  '',
+  'NIT 800.555.111-2',
+  '',
+  'Tel (601) 555 4433',
+  'Fecha: 2026/12/14 Hora: 09:05:33',
+  'Factura: DSP-00987',
+  'ACETAMINOFEN 500MG X10        3,200.00',
+  'VITAMINA C X100              42,700.00',
+  'Subtotal                     45,900.00',
+  'IVA 0%                            0.00',
+  'TOTAL                        45,900.00',
+  'Efectivo                     50,000.00',
+  'Cambio                        4,100.00',
+].join('\n');
+
+const GASOLINA = [
+  'ESTACION DE SERVICIO LA PRUEBA',
+  'NIT 890.900.123-4',
+  'Autopista Sur Km 3',
+  'Fecha 12/12/26 08:15',
+  'Tiquete No. 778812',
+  'Placa: ABC123',
+  'Producto: CORRIENTE',
+  'Galones                          3,452',
+  'Precio galon                   $14.485',
+  'VALOR                          $50.000',
+  'Medio de pago: NEQUI',
+].join('\n');
+
+const ENERGIA = [
+  'EMPRESA DE ENERGIA DE PRUEBA S.A. E.S.P.',
+  '',
+  'NIT 890.904.996-1',
+  '',
+  'Fecha de expedicion: 10/12/2026',
+  '',
+  'Periodo facturado: 01/11/2026 al 30/11/2026',
+  'Contrato: 12345678',
+  '',
+  'Referencia de pago: 9876543210',
+  '',
+  'Consumo 145 kWh                      $ 120.350',
+  'Alumbrado publico                     $ 15.000',
+  'Aseo                                  $ 52.000',
+  'Total a pagar                        $ 187.350',
+  'Pague hasta: 28/12/2026',
+  '',
+  'Linea de atencion 01 8000 123 456',
+].join('\n');
+
+const TRANSFERENCIA_APP = [
+  'Envio exitoso',
+  'Para',
+  '',
+  'JUAN PEREZ PRUEBA',
+  'Cuanto?',
+  '',
+  '$ 120.000,00',
+  '',
+  'Numero celular',
+  '',
+  '300 123 4567',
+  '',
+  'Fecha',
+  '',
+  '15 de diciembre de 2026 a las 07:42 p.',
+  'm.',
+  '',
+  'Referencia',
+  '',
+  'M1234567',
+  '',
+  'Disponible',
+  '',
+  '$ 35.400,00',
+].join('\n');
+
+const TRANSFERENCIA_BANCO = [
+  'Transferencia exitosa',
+  'Comprobante No.',
+  '0012345678',
+  '',
+  'Fecha y hora',
+  '',
+  '15 Dic 2026, 10:22 a. m.',
+  'Producto origen',
+  '',
+  'Ahorros *1234',
+  '',
+  'Producto destino',
+  '',
+  'Ahorros *5678',
+  '',
+  'Banco destino',
+  '',
+  'Banco de Prueba',
+  '',
+  'Valor enviado',
+  '',
+  '$ 250.000,00',
+  '',
+  'Costo de la transaccion',
+  '',
+  '$ 0,00',
+  '',
+  'Descripcion',
+  '',
+  'Arriendo diciembre',
+].join('\n');
+
+describe('recibos de compra', () => {
+  it('supermercado: total que cuadra con los productos, subtotal como alternativa', () => {
+    const r = leer(SUPERMERCADO);
+    expect(r.tipo).toBe('recibo');
+    expect(r.total).toMatchObject({ valor: 33100, confianza: 'alta', alternativas: [27647] });
+    expect(valor(r.subtotal)).toBe(27647);
+    expect(r.impuestos).toEqual([{ nombre: 'IVA 19 %', valor: 5253 }]);
+    expect(r.fecha).toMatchObject({ valor: '2026-12-15', confianza: 'alta' });
+    expect(valor(r.hora)).toBe('18:42');
+    expect(r.establecimiento).toMatchObject({ valor: 'SUPERMERCADO DE PRUEBA S.A.S', confianza: 'alta' });
+    expect(valor(r.numero)).toBe('FE-12345');
+    expect(valor(r.medioPago)).toBe('efectivo');
+    expect(r.moneda).toBe('COP');
+    expect(r.productos.map(p => p.valor)).toEqual([4500, 3900, 6800, 17900]);
+  });
+
+  it('el NIT con el dígito que no cuadra queda marcado para revisar', () => {
+    expect(leer(SUPERMERCADO).nit).toEqual({ numero: '900123456', dv: '7', valido: false });
+  });
+
+  it('restaurante: TOTAL A PAGAR con propina gana sobre TOTAL, que queda de alternativa', () => {
+    const r = leer(RESTAURANTE);
+    expect(r.total).toMatchObject({ valor: 94050, confianza: 'alta', alternativas: [85500, 79167] });
+    expect(r.impuestos).toEqual([{ nombre: 'INC 8 %', valor: 6333 }]);
+    expect(valor(r.propina)).toBe(8550);
+    expect(r.fecha).toMatchObject({ valor: '2026-12-16', confianza: 'media' });
+    expect(valor(r.hora)).toBe('13:35');
+    expect(r.medioPago).toMatchObject({ valor: 'tarjeta-debito', confianza: 'alta' });
+    expect(valor(r.numero)).toBe('4521');
+  });
+
+  it('droguería con formato de coma de miles: subtotal más IVA da el total', () => {
+    const r = leer(DROGUERIA);
+    expect(r.total).toMatchObject({ valor: 45900, confianza: 'alta' });
+    expect(r.impuestos).toEqual([{ nombre: 'IVA 0 %', valor: 0 }]);
+    expect(valor(r.fecha)).toBe('2026-12-14');
+    expect(valor(r.hora)).toBe('09:05');
+    expect(valor(r.numero)).toBe('DSP-00987');
+    expect(r.moneda).toBeNull();
+  });
+
+  it('gasolina: VALOR es un rótulo débil, el precio por galón no es el total', () => {
+    const r = leer(GASOLINA);
+    expect(r.total).toMatchObject({ valor: 50000, confianza: 'media' });
+    expect(r.productos).toEqual([]);
+    expect(valor(r.medioPago)).toBe('nequi');
+    expect(r.establecimiento).toMatchObject({ valor: 'ESTACION DE SERVICIO LA PRUEBA', confianza: 'media' });
+  });
+
+  it('el mismo recibo como PDF con texto sube la confianza', () => {
+    const r = leer(GASOLINA, { fuente: 'pdf-texto' });
+    expect(r.total.confianza).toBe('alta');
+  });
+});
+
+describe('cuentas de servicios', () => {
+  it('energía: total, fecha de expedición, pague hasta y referencia de pago', () => {
+    const r = leer(ENERGIA);
+    expect(r.tipo).toBe('cuenta');
+    expect(r.total).toMatchObject({ valor: 187350, confianza: 'alta' });
+    expect(r.fecha).toMatchObject({ valor: '2026-12-10', confianza: 'alta' });
+    expect(valor(r.vencimiento)).toBe('2026-12-28');
+    expect(valor(r.referencia)).toBe('9876543210');
+    expect(r.nit).toEqual({ numero: '890904996', dv: '1', valido: true });
+    expect(r.medioPago).toBeNull();
+  });
+});
+
+describe('comprobantes de transferencia', () => {
+  it('app de celular: cuánto, para quién, a qué número y la referencia', () => {
+    const r = leer(TRANSFERENCIA_APP);
+    expect(r.tipo).toBe('comprobante');
+    expect(r.total).toMatchObject({ valor: 120000, confianza: 'media' });
+    expect(valor(r.destinatario)).toBe('JUAN PEREZ PRUEBA');
+    expect(valor(r.cuentaDestino)).toBe('300 123 4567');
+    expect(valor(r.referencia)).toBe('M1234567');
+    expect(r.fecha).toMatchObject({ valor: '2026-12-15' });
+    expect(valor(r.hora)).toBe('19:42');
+    expect(r.establecimiento).toBeNull();
+  });
+
+  it('banco: valor enviado y no el costo; cuentas, banco, concepto y comprobante', () => {
+    const r = leer(TRANSFERENCIA_BANCO);
+    expect(r.tipo).toBe('comprobante');
+    expect(valor(r.total)).toBe(250000);
+    expect(valor(r.cuentaOrigen)).toBe('Ahorros *1234');
+    expect(valor(r.cuentaDestino)).toBe('Ahorros *5678');
+    expect(valor(r.banco)).toBe('Banco de Prueba');
+    expect(valor(r.concepto)).toBe('Arriendo diciembre');
+    expect(valor(r.numero)).toBe('0012345678');
+    expect(valor(r.hora)).toBe('10:22');
+  });
+});
+
+describe('sin inventar', () => {
+  it('lee el total aunque el lector cambie ceros por letras', () => {
+    const r = leer('TIENDA X\nT0TAL A PAGAR $33.1OO\nFecha 15/12/2026');
+    expect(r.tipo).toBe('recibo');
+    expect(r.total).toMatchObject({ valor: 33100, confianza: 'media' });
+  });
+
+  it('sin la palabra TOTAL propone el monto mayor, con confianza baja', () => {
+    const r = leer('ALMACEN DE PRUEBA\nCAMISA $45.000\nPANTALON $80.000\n$125.000');
+    expect(r.total).toMatchObject({ valor: 125000, confianza: 'baja' });
+    expect(r.total.alternativas).toEqual([80000, 45000]);
+  });
+
+  it('lo que el texto no trae queda en null', () => {
+    const r = leer('ALMACEN DE PRUEBA\nTOTAL $20.000');
+    expect(r.fecha).toBeNull();
+    expect(r.hora).toBeNull();
+    expect(r.nit).toBeNull();
+    expect(r.numero).toBeNull();
+    expect(r.medioPago).toBeNull();
+  });
+
+  it('una fecha en el futuro queda para revisar', () => {
+    expect(leer('TIENDA\nTOTAL $20.000\nFecha 15/12/2029').fecha).toMatchObject({ valor: '2029-12-15', confianza: 'baja' });
+  });
+
+  it('un texto vacío no es nada', () => {
+    const r = leer('');
+    expect(r.tipo).toBe('desconocido');
+    expect(r.total).toBeNull();
+  });
+
+  it('un contrato o pagaré no se interpreta: ningún campo, ni el monto', () => {
+    const r = leer('PAGARE No 123\nEl suscrito deudor se obliga a pagar al acreedor la suma de $5.000.000\nClausula primera');
+    expect(r.tipo).toBe('contrato');
+    expect(r.total).toBeNull();
+    expect(r.fecha).toBeNull();
+    expect(r.productos).toEqual([]);
+  });
+});
+
+describe('QR de la factura electrónica', () => {
+  const CUFE = 'a'.repeat(96);
+
+  it('la dirección de la DIAN trae solo el CUFE', () => {
+    expect(leerQrDian(`https://catalogo-vpfe.dian.gov.co/document/searchqr?documentkey=${CUFE}`))
+      .toEqual({ cufe: CUFE, numero: null, fecha: null, hora: null, nit: null, total: null, iva: null });
+  });
+
+  it('con los campos, se leen número, fecha, NIT y total', () => {
+    const qr = `NumFac: FE12345\nFecFac: 2026-12-15\nHorFac: 18:42:10-05:00\nNitFac: 900123456\nValIva: 5253.00\nValTolFac: 33100.00\nCUFE: ${CUFE}`;
+    expect(leerQrDian(qr)).toEqual({ cufe: CUFE, numero: 'FE12345', fecha: '2026-12-15', hora: '18:42', nit: '900123456', total: 33100, iva: 5253 });
+  });
+
+  it('un QR que no es de factura no da nada', () => {
+    expect(leerQrDian('https://example.org')).toBeNull();
+    expect(leerQrDian(null)).toBeNull();
+  });
+
+  it('el total del QR manda; lo leído queda de alternativa', () => {
+    const r = leer('TIENDA\nTOTAL $33.700', { qr: 'ValTolFac: 33100.00' });
+    expect(r.total).toMatchObject({ valor: 33100, confianza: 'alta', alternativas: [33700] });
+  });
+
+  it('si el QR y lo leído coinciden, el total queda con confianza alta', () => {
+    const r = leer('TIENDA\nTOTAL $33.100', { qr: `ValTolFac: 33100.00\nCUFE: ${CUFE}` });
+    expect(r.total).toMatchObject({ valor: 33100, confianza: 'alta' });
+    expect(r.cufe).toBe(CUFE);
+  });
+});

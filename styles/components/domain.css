@@ -5090,6 +5090,110 @@ button.chip--gastos.chip--active {
   color: var(--fk-text-secondary);
 }
 
+/* Lo que Finko encontró (ADR 228 D9): el total arriba y cada dato en su fila. */
+.escaner__hallado {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fk-space-3);
+  width: 100%;
+  text-align: start;
+}
+
+.escaner__total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--fk-space-2) var(--fk-space-3);
+  margin: 0;
+  padding: var(--fk-space-3) var(--fk-space-4);
+  background: var(--fk-bg-elevated);
+  border-radius: var(--fk-radius-md);
+}
+
+.escaner__total-rotulo {
+  font-size: var(--fk-text-sm);
+  font-weight: var(--fk-font-semibold);
+  color: var(--fk-text-secondary);
+}
+
+.escaner__total-valor {
+  font-family: var(--fk-font-mono);
+  font-size: var(--fk-text-2xl);
+  font-weight: var(--fk-font-extrabold);
+  font-variant-numeric: tabular-nums;
+  color: var(--fk-text-primary);
+}
+
+.escaner__total-nada,
+.escaner__campo--vacio dd { color: var(--fk-text-muted); }
+
+.escaner__alternativas {
+  margin: 0;
+  font-size: var(--fk-text-sm);
+  color: var(--fk-text-muted);
+}
+
+.escaner__campos {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.escaner__campo {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--fk-space-3);
+  padding-block: var(--fk-space-2);
+  border-bottom: 1px solid var(--fk-border-subtle);
+  font-size: var(--fk-text-sm);
+}
+
+.escaner__campo dt {
+  flex: none;
+  color: var(--fk-text-secondary);
+}
+
+.escaner__campo dd {
+  min-width: 0;
+  margin: 0;
+  text-align: end;
+  overflow-wrap: anywhere;
+  color: var(--fk-text-primary);
+}
+
+.escaner__revisa {
+  display: inline-block;
+  padding: 0 var(--fk-space-2);
+  border-radius: var(--fk-radius-full);
+  font-size: var(--fk-text-xs);
+  font-weight: var(--fk-font-semibold);
+  white-space: nowrap;
+  color: var(--fk-warning-text);
+  background: var(--fk-warning-bg);
+}
+
+.escaner__productos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fk-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fk-text-sm);
+}
+
+.escaner__productos li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--fk-space-3);
+}
+
+.escaner__productos li > :last-child {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
 .escaner__pre {
   margin: 0;
   max-height: 40vh;

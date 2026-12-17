@@ -6,14 +6,15 @@
  * 1. **inicio**: Tino con la factura, "Tomar foto" y "Elegir imagen o PDF".
  *    La primera vez avisa que Finko descarga su lector (unos 4 MB).
  * 2. **leyendo**: la vista previa, la barra de avance y qué está haciendo.
- * 3. **resultado**: lo que leyó (en la Etapa 3, los campos reconocidos) y el
- *    texto completo plegado.
+ * 3. **resultado**: lo que Finko encontró (total, lugar, fecha y lo demás
+ *    que el documento trae, con "Revisa" donde duda) y el texto completo
+ *    plegado.
  * 4. **error**: qué pasó en palabras simples y cómo seguir.
  *
  * HTML puro: lo pinta y lo conecta `index.js`.
  */
 
-import { esc } from '../../infra/utils.js';
+import { esc, f, fechaLegible } from '../../infra/utils.js';
 import { icon } from '../../infra/icons.js';
 import { htmlTinoSol } from '../../infra/ilustraciones.js';
 
@@ -114,6 +115,102 @@ export function porcentajeDeProgreso(p) {
   return Math.round(Math.max(0, Math.min(1, Number(p.avance) || 0)) * 100);
 }
 
+/** Cómo se dice cada medio de pago que reconoce `logic.js`. */
+export const MEDIOS_PAGO = Object.freeze({
+  efectivo: 'Efectivo',
+  'tarjeta-debito': 'Tarjeta débito',
+  'tarjeta-credito': 'Tarjeta crédito',
+  tarjeta: 'Tarjeta',
+  nequi: 'Nequi',
+  daviplata: 'Daviplata',
+  pse: 'PSE',
+  'bre-b': 'Bre-B',
+  transferencia: 'Transferencia',
+});
+
+const _MONEDAS = Object.freeze({ USD: 'Dólares (USD)', EUR: 'Euros (EUR)' });
+
+/**
+ * Una hora de 24 horas como se dice en Colombia: "18:42" → "6:42 p. m.".
+ *
+ * @param {string} hhmm
+ * @returns {string} '' si no es una hora.
+ */
+export function horaLegible(hhmm) {
+  const m = /^(\d{2}):(\d{2})$/.exec(String(hhmm ?? ''));
+  if (!m) return '';
+  const h = Number(m[1]);
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  return `${h12}:${m[2]} ${h < 12 ? 'a. m.' : 'p. m.'}`;
+}
+
+/**
+ * Un NIT con sus puntos y el dígito de verificación: "900.123.456-7".
+ *
+ * @param {{ numero: string, dv: string|null }} nit
+ * @returns {string}
+ */
+export function nitLegible(nit) {
+  const numero = String(nit?.numero ?? '').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return nit?.dv != null ? `${numero}-${nit.dv}` : numero;
+}
+
+/** El rótulo del monto principal según el tipo de documento. */
+const _ROTULO_TOTAL = Object.freeze({ recibo: 'Total', cuenta: 'Total a pagar', comprobante: 'Valor', desconocido: 'Total' });
+
+const _fila = (rotulo, valor, { revisar = false } = {}) => ({ rotulo, valor, revisar, vacio: false });
+const _vacia = (rotulo, texto) => ({ rotulo, valor: texto, revisar: false, vacio: true });
+const _duda = c => c?.confianza === 'baja';
+
+function _fecha(interp) {
+  if (!interp.fecha) return null;
+  const hora = interp.hora ? horaLegible(interp.hora.valor) : '';
+  return _fila('Fecha', [fechaLegible(interp.fecha.valor), hora].filter(Boolean).join(', '), { revisar: _duda(interp.fecha) });
+}
+
+/**
+ * Las filas que la hoja muestra bajo el total, en orden. El lugar y la fecha
+ * salen siempre, y si no se encontraron lo dicen: ningún dato se completa.
+ *
+ * @param {import('./logic.js').Interpretacion} interp
+ * @returns {Array<{ rotulo: string, valor: string, revisar: boolean, vacio: boolean }>}
+ */
+export function filasDelDocumento(interp) {
+  if (!interp || interp.tipo === 'contrato') return [];
+  const filas = [];
+  const agregar = (fila) => { if (fila) filas.push(fila); };
+  const texto = (rotulo, c) => (c ? _fila(rotulo, c.valor, { revisar: _duda(c) }) : null);
+  const nit = interp.nit ? _fila('NIT', nitLegible(interp.nit), { revisar: interp.nit.valido === false }) : null;
+
+  if (interp.tipo === 'comprobante') {
+    agregar(texto('Para', interp.destinatario));
+    agregar(_fecha(interp) ?? _vacia('Fecha', 'No la encontré'));
+    agregar(texto('Desde', interp.cuentaOrigen));
+    agregar(texto('Hacia', interp.cuentaDestino));
+    agregar(texto('Banco', interp.banco));
+    agregar(texto('Concepto', interp.concepto));
+    agregar(texto('Comprobante', interp.numero));
+    agregar(texto('Referencia', interp.referencia));
+  } else if (interp.tipo === 'cuenta') {
+    agregar(texto('Empresa', interp.establecimiento) ?? _vacia('Empresa', 'No la encontré'));
+    agregar(interp.vencimiento ? _fila('Pague hasta', fechaLegible(interp.vencimiento.valor)) : _vacia('Pague hasta', 'No lo encontré'));
+    agregar(_fecha(interp));
+    agregar(texto('Referencia de pago', interp.referencia));
+    agregar(nit);
+  } else {
+    agregar(texto('Lugar', interp.establecimiento) ?? _vacia('Lugar', 'No lo encontré'));
+    agregar(_fecha(interp) ?? _vacia('Fecha', 'No la encontré'));
+    agregar(nit);
+    agregar(texto('Factura', interp.numero));
+    if (interp.subtotal) agregar(_fila('Subtotal', f(interp.subtotal.valor)));
+    for (const imp of interp.impuestos ?? []) agregar(_fila(imp.nombre, f(imp.valor)));
+    if (interp.propina) agregar(_fila('Propina', f(interp.propina.valor)));
+    if (interp.medioPago) agregar(_fila('Medio de pago', MEDIOS_PAGO[interp.medioPago.valor] ?? interp.medioPago.valor));
+  }
+  if (_MONEDAS[interp.moneda]) agregar(_fila('Moneda', _MONEDAS[interp.moneda], { revisar: true }));
+  return filas;
+}
+
 // ── HTML ─────────────────────────────────────────────────────────
 
 /**
@@ -159,23 +256,55 @@ export function htmlLeyendo({ vista = null } = {}) {
     </div>`;
 }
 
+function _htmlHallado(interp) {
+  if (interp.tipo === 'contrato') {
+    return `<p class="escaner__nota">Parece un contrato o un pagaré. Finko muestra su texto, pero no interpreta sus cláusulas.</p>`;
+  }
+  const total = interp.total;
+  const rotulo = _ROTULO_TOTAL[interp.tipo] ?? 'Total';
+  const revisa = '<span class="escaner__revisa">Revisa</span>';
+  const htmlTotal = total
+    ? `<p class="escaner__total"><span class="escaner__total-rotulo">${esc(rotulo)}${_duda(total) ? ` ${revisa}` : ''}</span><span class="escaner__total-valor">${esc(f(total.valor))}</span></p>`
+    : `<p class="escaner__total escaner__total--vacio"><span class="escaner__total-rotulo">${esc(rotulo)}</span><span class="escaner__total-nada">No lo encontré</span></p>`;
+  const otros = total?.alternativas?.length
+    ? `<p class="escaner__alternativas">Otros valores en el documento: ${total.alternativas.map(v => esc(f(v))).join(', ')}</p>`
+    : '';
+  const filas = filasDelDocumento(interp).map(fila => `
+        <div class="escaner__campo${fila.vacio ? ' escaner__campo--vacio' : ''}"><dt>${esc(fila.rotulo)}</dt><dd>${esc(fila.valor)}${fila.revisar ? ` ${revisa}` : ''}</dd></div>`).join('');
+  const productos = interp.productos?.length
+    ? `
+      <details class="escaner__texto">
+        <summary>${interp.tipo === 'cuenta' ? 'Conceptos' : 'Productos'} (${interp.productos.length})</summary>
+        <ul class="escaner__productos" role="list">${interp.productos.map(p => `<li><span>${esc(p.descripcion)}</span><span>${esc(f(p.valor))}</span></li>`).join('')}</ul>
+      </details>`
+    : '';
+  return `
+      <section class="escaner__hallado" aria-label="Lo que Finko encontró">
+        ${htmlTotal}${otros}
+        <dl class="escaner__campos">${filas}
+        </dl>${productos}
+      </section>`;
+}
+
 /**
- * Estado resultado (Etapa 2: el texto leído y los avisos).
- * @param {{ lectura: import('./motor.js').Lectura }} d
+ * Estado resultado: lo que Finko encontró y el texto leído, plegado. Sin
+ * interpretación (o si no encontró nada), el texto queda abierto.
+ * @param {{ lectura: import('./motor.js').Lectura, interpretacion?: import('./logic.js').Interpretacion|null }} d
  * @returns {string}
  */
-export function htmlResultado({ lectura }) {
+export function htmlResultado({ lectura, interpretacion = null }) {
   const avisos = avisosDeLectura(lectura);
   const htmlAvisos = avisos.length
     ? `<ul class="escaner__avisos" role="list">${avisos.map(a => `<li>${esc(a)}</li>`).join('')}</ul>`
     : '';
   const origen = lectura.fuente === 'pdf-texto' ? 'Texto del PDF' : 'Texto leído';
   const texto = String(lectura.texto ?? '').trim();
+  const hallado = interpretacion && (interpretacion.total || interpretacion.tipo !== 'desconocido');
   return `
-    <div class="escaner escaner--resultado" data-escaner-estado="resultado">
+    <div class="escaner escaner--resultado" data-escaner-estado="resultado" data-tipo="${esc(interpretacion?.tipo ?? '')}">
       <img class="escaner__vista escaner__vista--mini" src="${esc(lectura.vista)}" alt="Vista previa del documento">
-      ${htmlAvisos}
-      <details class="escaner__texto" ${avisos.length ? '' : 'open'}>
+      ${htmlAvisos}${hallado ? _htmlHallado(interpretacion) : ''}
+      <details class="escaner__texto" ${hallado || avisos.length ? '' : 'open'}>
         <summary>${esc(origen)}</summary>
         <pre class="escaner__pre" tabindex="0">${esc(texto || 'Sin texto')}</pre>
       </details>

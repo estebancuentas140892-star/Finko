@@ -9,15 +9,21 @@
  *   solo cuando falta el lector.
  * - htmlLeyendo(), htmlResultado() y htmlErrorEscaner(): estados, texto
  *   escapado y una frase para cada falla.
+ * - Lo que Finko encontró (Etapa 3): horaLegible(), nitLegible(),
+ *   filasDelDocumento() y el bloque del total con "Revisa" cuando duda.
  */
 
 import { describe, it, expect } from 'vitest';
 import {
   avisosDeLectura, textoDeProgreso, porcentajeDeProgreso, htmlInicioEscaner, htmlLeyendo,
   htmlResultado, htmlErrorEscaner, MENSAJES_ERROR, CONSEJOS_CALIDAD, CONFIANZA_DUDOSA,
+  horaLegible, nitLegible, filasDelDocumento,
 } from '../../modules/dominio/documentos/view.js';
+import { interpretarDocumento } from '../../modules/dominio/documentos/logic.js';
 
 const div = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
+/** El `<details>` del texto leído (el que trae el `<pre>`). */
+const detallesDelTexto = d => [...d.querySelectorAll('details')].find(x => x.querySelector('pre'));
 
 const BUENA = { texto: 'SUPERMERCADO\nTOTAL A PAGAR $33.100', confianza: 91, calidad: { problemas: ['oscura'] } };
 
@@ -102,5 +108,92 @@ describe('htmlLeyendo(), htmlResultado() y htmlErrorEscaner()', () => {
       expect(d.textContent).toContain(MENSAJES_ERROR[codigo].titulo);
     }
     expect(div(htmlErrorEscaner('raro')).textContent).toContain(MENSAJES_ERROR.motor.titulo);
+  });
+});
+
+describe('lo que Finko encontró (Etapa 3)', () => {
+  const LECTURA = { fuente: 'imagen', texto: 'x', confianza: 90, vista: 'data:image/jpeg;base64,AAAA', calidad: null };
+  const RECIBO = [
+    'SUPERMERCADO DE PRUEBA S.A.S', 'NIT 800.197.268-4', 'Fecha: 15/12/2026 Hora: 18:42', 'No. FE-12345',
+    'ARROZ 1KG 4.500', 'PAN TAJADO 6.800', 'SUBTOTAL 9.580', 'IVA 19% 1.720', 'TOTAL A PAGAR $11.300', 'EFECTIVO $20.000',
+  ].join('\n');
+  const leer = texto => interpretarDocumento({ texto, hoy: '2026-12-17' });
+
+  it('horaLegible() y nitLegible()', () => {
+    expect(horaLegible('18:42')).toBe('6:42 p. m.');
+    expect(horaLegible('00:05')).toBe('12:05 a. m.');
+    expect(horaLegible('12:30')).toBe('12:30 p. m.');
+    expect(horaLegible('x')).toBe('');
+    expect(nitLegible({ numero: '800197268', dv: '4' })).toBe('800.197.268-4');
+    expect(nitLegible({ numero: '900123456', dv: null })).toBe('900.123.456');
+  });
+
+  it('filas de un recibo: lugar, fecha con hora, NIT, factura, subtotal, IVA y medio de pago', () => {
+    const filas = filasDelDocumento(leer(RECIBO));
+    expect(filas.map(x => x.rotulo)).toEqual(['Lugar', 'Fecha', 'NIT', 'Factura', 'Subtotal', 'IVA 19 %', 'Medio de pago']);
+    expect(filas.find(x => x.rotulo === 'Fecha').valor).toMatch(/15 de dic.*6:42 p\. m\./);
+    expect(filas.find(x => x.rotulo === 'NIT')).toMatchObject({ valor: '800.197.268-4', revisar: false });
+    expect(filas.find(x => x.rotulo === 'Medio de pago').valor).toBe('Efectivo');
+  });
+
+  it('lugar y fecha salen siempre: si no están, lo dicen sin inventar', () => {
+    const filas = filasDelDocumento(leer('TOTAL $20.000'));
+    expect(filas).toEqual([
+      { rotulo: 'Lugar', valor: 'No lo encontré', revisar: false, vacio: true },
+      { rotulo: 'Fecha', valor: 'No la encontré', revisar: false, vacio: true },
+    ]);
+  });
+
+  it('un NIT cuyo dígito no cuadra y una moneda extranjera piden revisar', () => {
+    const filas = filasDelDocumento(leer('TIENDA S.A.S\nNIT 900.123.456-7\nTOTAL USD 20.00'));
+    expect(filas.find(x => x.rotulo === 'NIT').revisar).toBe(true);
+    expect(filas.find(x => x.rotulo === 'Moneda')).toMatchObject({ valor: 'Dólares (USD)', revisar: true });
+  });
+
+  it('una transferencia: para quién, desde, hacia y concepto', () => {
+    const filas = filasDelDocumento(leer('Transferencia exitosa\nPara\nANA PRUEBA\nValor enviado\n$ 50.000\nProducto origen\nAhorros *1234\nDescripcion\nArriendo'));
+    expect(filas.map(x => [x.rotulo, x.valor])).toEqual([
+      ['Para', 'ANA PRUEBA'], ['Fecha', 'No la encontré'], ['Desde', 'Ahorros *1234'], ['Concepto', 'Arriendo'],
+    ]);
+  });
+
+  it('un contrato no tiene filas', () => {
+    expect(filasDelDocumento(leer('PAGARE\nEl suscrito deudor\nacreedor'))).toEqual([]);
+  });
+
+  it('resultado: el total arriba, los demás valores y los datos; el texto queda plegado', () => {
+    const d = div(htmlResultado({ lectura: LECTURA, interpretacion: leer(RECIBO) }));
+    expect(d.querySelector('.escaner__total-valor').textContent).toBe('$11.300');
+    expect(d.querySelector('.escaner__alternativas').textContent).toContain('$9.580');
+    expect(d.querySelectorAll('.escaner__campo').length).toBe(7);
+    expect(detallesDelTexto(d).hasAttribute('open')).toBe(false);
+    expect(d.querySelector('.escaner__productos').children.length).toBe(2);
+    expect(d.querySelector('.escaner').dataset.tipo).toBe('recibo');
+  });
+
+  it('un total dudoso lleva "Revisa"; sin total, lo dice', () => {
+    const dudoso = div(htmlResultado({ lectura: LECTURA, interpretacion: leer('ALMACEN\nCAMISA $45.000\n$125.000') }));
+    expect(dudoso.querySelector('.escaner__total .escaner__revisa')).not.toBeNull();
+    const sinTotal = div(htmlResultado({ lectura: LECTURA, interpretacion: leer('Transferencia exitosa\nPara\nANA PRUEBA') }));
+    expect(sinTotal.querySelector('.escaner__total-nada').textContent).toBe('No lo encontré');
+  });
+
+  it('los datos del documento van escapados', () => {
+    const d = div(htmlResultado({ lectura: LECTURA, interpretacion: leer('PANADERIA LA <ESPIGA> S.A.S\nTOTAL $1.000') }));
+    expect(d.querySelector('.escaner__campo dd espiga')).toBeNull();
+    expect(d.querySelector('.escaner__campo dd').textContent).toBe('PANADERIA LA <ESPIGA> S.A.S');
+  });
+
+  it('un contrato muestra el aviso y no interpreta', () => {
+    const d = div(htmlResultado({ lectura: LECTURA, interpretacion: leer('PAGARE\nEl suscrito deudor\nacreedor') }));
+    expect(d.textContent).toContain('no interpreta sus cláusulas');
+    expect(d.querySelector('.escaner__total')).toBeNull();
+  });
+
+  it('si no encontró nada, el texto queda abierto', () => {
+    const lectura = { ...LECTURA, texto: 'hola, esta es una nota cualquiera' };
+    const d = div(htmlResultado({ lectura, interpretacion: leer(lectura.texto) }));
+    expect(d.querySelector('.escaner__hallado')).toBeNull();
+    expect(detallesDelTexto(d).hasAttribute('open')).toBe(true);
   });
 });
