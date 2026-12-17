@@ -32,7 +32,7 @@
 
 #### MEJ - Nueva etapa de mejoras (pedido de Esteban del 2026-12-17)
 - Prioridad  : alta
-- Estado     : MEJ.1 y MEJ.2 cerradas (2026-12-17, [ADR 226](../DECISIONS/226-proteger-y-arrancar-bien.md) y [227](../DECISIONS/227-primera-cuenta-e-ingresos.md)); siguen MEJ.3 a MEJ.8, una a la vez, cada una con su ADR
+- Estado     : MEJ.1 a MEJ.3 cerradas (2026-12-17, [ADR 226](../DECISIONS/226-proteger-y-arrancar-bien.md), [227](../DECISIONS/227-primera-cuenta-e-ingresos.md) y [229](../DECISIONS/229-tu-letra-y-tus-categorias.md)); siguen MEJ.4 a MEJ.8, una a la vez, cada una con su ADR
 - Área       : ambos
 - Objetivo   : las mejoras del pedido, en el orden del plan aprobado (documento "Finko: auditoría y plan de la nueva etapa de mejoras", cinco decisiones aprobadas en una tarjeta).
 - Secciones  : varias, según la etapa
@@ -40,12 +40,11 @@
 - Depende de : nada (MEJ.4 espera de 10 a 20 mensajes del banco de ejemplo, sin datos reales)
 - Modelo     : capacidad alta, esfuerzo medio
 - Qué falta  :
-  1. MEJ.3 Personalización: tamaño de letra (Pequeño, Normal, Grande, Muy grande) sobre el del sistema; administrar categorías en Ajustes (crear, renombrar, ícono, archivar y reasignar; las del sistema protegidas).
-  2. MEJ.4 Mensajes del banco: "Compartir con Finko" en Android y "Pegar mensaje del banco" en iPhone, con reglas y sin IA de pago (sale de NUBE.4); reusa el lector de montos y fechas del escáner de recibos.
-  3. MEJ.5 Informes: Excel y después PDF con generador propio, marcados como generados por Finko y no como extracto del banco.
-  4. MEJ.6 Recordatorios: archivo de calendario (.ics) con fecha, hora, concepto, repetición y aviso previo; MEJ.6b, Web Push por Supabase solo con cuenta en la nube (reabre el ADR 066 D1).
-  5. MEJ.7 Adjuntos: fotos y documentos en el teléfono (IndexedDB) para gastos, deudas y cuentas, sobre el almacén de documentos del escáner de recibos si ya está hecho (una sola base); la nube, con tope por persona, después (ADR nuevo).
-  6. MEJ.8 Pulido visual: íconos e indicadores con Tino al frente; el texto que no cabe se desplaza solo, con movimiento reducido.
+  1. MEJ.4 Mensajes del banco: "Compartir con Finko" en Android y "Pegar mensaje del banco" en iPhone, con reglas y sin IA de pago (sale de NUBE.4); reusa el lector de montos y fechas del escáner de recibos.
+  2. MEJ.5 Informes: Excel y después PDF con generador propio, marcados como generados por Finko y no como extracto del banco.
+  3. MEJ.6 Recordatorios: archivo de calendario (.ics) con fecha, hora, concepto, repetición y aviso previo; MEJ.6b, Web Push por Supabase solo con cuenta en la nube (reabre el ADR 066 D1).
+  4. MEJ.7 Adjuntos: fotos y documentos en el teléfono (IndexedDB) para gastos, deudas y cuentas, sobre el almacén de documentos del escáner de recibos si ya está hecho (una sola base); la nube, con tope por persona, después (ADR nuevo).
+  5. MEJ.8 Pulido visual: íconos e indicadores con Tino al frente; el texto que no cabe se desplaza solo, con movimiento reducido.
 
 #### ORI.2 - Los dibujos nuevos de Tino (ADR 215 D7)
 - Prioridad  : media

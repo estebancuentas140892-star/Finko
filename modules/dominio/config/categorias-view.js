@@ -80,7 +80,7 @@ function _campoNombre(valor = '') {
       <div class="form-group">
         <label for="cat-propia-nombre" class="label">Nombre</label>
         <input id="cat-propia-nombre" name="nombre" class="input" type="text" data-texto="entidad"
-               value="${_esc(valor)}" placeholder="Ej. Gimnasio" autocomplete="off" enterkeyhint="done" maxlength="40" />
+               value="${_esc(valor)}" placeholder="Ej. Regalos" autocomplete="off" enterkeyhint="done" maxlength="40" />
       </div>`;
 }
 

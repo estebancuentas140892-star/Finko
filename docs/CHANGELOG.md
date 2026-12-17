@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(config): MEJ.3, tu letra y tus categorías · 2026-12-17
+
+[ADR 229](DECISIONS/229-tu-letra-y-tus-categorias.md) (completa el ADR 058), fichas [configuracion](contexto/configuracion.md) y [categorias](contexto/categorias.md). Etapa 3 de la nueva etapa de mejoras (puntos 12 y 13 del pedido).
+- **Tamaño de la letra** (Ajustes, La app): Pequeño, Normal, Grande y Muy grande, con una muestra. Se guarda en `fk_letra` (como el tema, solo en este teléfono) y se aplica en `initShell()` antes de pintar. Multiplica la letra del sistema, pero crecer tiene tope de 20,8 px en la raíz: si el teléfono ya va al 130 %, Muy grande no la sube más y nada se sale.
+- **Campos a 16 px como mínimo** en el teléfono (`max(16px, var(--fk-text-base))`): con Pequeño, iOS no hace zoom al tocar un campo. Las iniciales de banco en las tarjetas pasan de 15px fijos a `--fk-text-sm`.
+- **Tus categorías** (Ajustes, Tus datos): lista de las tuyas con sus usos, "Nueva categoría" (nombre, sección e ícono) y una ficha para renombrar, cambiar el ícono, archivar o borrar. Renombrar lleva sus gastos, fijos y límite al nombre nuevo; la nube sube cada registro tocado sola.
+- **Archivar** deja de ofrecerla en los formularios (también en el teléfono) sin tocar los registros; si editas uno que ya la tiene, sigue ahí. **Borrar** con usos pide a cuál pasarlos (nativas de la sección y tus otras activas); si el destino ya tenía límite, se queda ese. Todo con Deshacer.
+- Las nativas no se renombran ni se esconden (alternativa rechazada en el ADR). El validador se muda a `infra/categorias-propias.js`, compartido por Gastos y Ajustes, con los mismos mensajes.
+- Tests: 25 unitarios y 12 E2E (`letra-y-categorias.test.js`); `movil-mv2` sube el alto máximo de Ajustes en el teléfono de 1.500 a 1.600 px por las dos filas nuevas. SW v950.
+
 ### feat(tesoreria): MEJ.2, primera cuenta e ingresos · 2026-12-17
 
 [ADR 227](DECISIONS/227-primera-cuenta-e-ingresos.md) (acota el ADR 080 D2), fichas [mis-cuentas](contexto/mis-cuentas.md) e [inicio](contexto/inicio.md). Etapa 2 de la nueva etapa de mejoras; Esteban aprobó que el "+" ofrezca ingresos.

@@ -736,7 +736,8 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect(page.locator('#sec-config .config-grupo__label').first()).toHaveText('Tú y tu familia');
     await expect(filas.first()).toContainText('Laura');
     const alto = await page.evaluate(() => document.querySelector('#sec-config').getBoundingClientRect().height);
-    expect(alto).toBeLessThan(1500);
+    // ADR 229 suma dos filas (letra y categorías): con ellas mide 1.517 px.
+    expect(alto).toBeLessThan(1600);
 
     // El candado se abre en su sitio, con su formulario.
     await expect(page.locator('#form-bloqueo-crear')).toBeHidden();
