@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-17. Última tarea cerrada: LEC.4a, registrar como gasto desde un recibo.
+> Revisado: 2026-12-17. Última tarea cerrada: LEC.4b, abonar a una deuda desde un recibo.
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7174/7174 (2026-12-17, LEC.4a) |
-| Tests E2E | 948/950 (2026-12-17, LEC.4a); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube.test.js` tiene intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 7178/7178 (2026-12-17, LEC.4b) |
+| Tests E2E | 950/951 (2026-12-17, LEC.4b); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube.test.js` tiene intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**LEC.4b - abonar a una deuda desde un recibo, 2026-12-17**
+"¿A qué deuda abonas?" y el abono con monto, fecha y nota del recibo; guarda solo al confirmar (ADR 228 D9). SW v954.
 
 **LEC.4a - registrar como gasto desde un recibo, 2026-12-17**
 El resultado del escáner abre el gasto con total, fecha, lugar y categoría; guarda solo al confirmar (ADR 228 D9). SW v953.
@@ -37,14 +40,11 @@ La hoja muestra total, lugar, fecha y demás datos, con "Revisa" donde duda; nad
 **MEJ.2 - primera cuenta e ingresos, 2026-12-17**
 El "+" de Mis cuentas también agrega ingresos, la primera cuenta al empezar (opcional), ingresos en tres grupos sin duplicar el fijo y archivar una cuenta ([ADR 227](DECISIONS/227-primera-cuenta-e-ingresos.md)). SW v949.
 
-**MEJ.1 - proteger tus datos y arrancar bien, 2026-12-17**
-Borrar todo con ELIMINAR, respaldo y PIN, el 4x1000 con "exenta", Inicio tras 30 minutos fuera y Comparte Finko ([ADR 226](DECISIONS/226-proteger-y-arrancar-bien.md)). SW v948.
-
 ---
 
 ## 3. Qué sigue
 
-- **Fase actual:** post-v1.0. **Nueva etapa de mejoras** (tarjeta MEJ en [`board/transversal.md`](board/transversal.md)): sigue MEJ.3, tamaño de letra y categorías. **Lector de recibos** (LEC): sigue LEC.4b, pago de un fijo y abono a una deuda.
+- **Fase actual:** post-v1.0. **Nueva etapa de mejoras** (tarjeta MEJ en [`board/transversal.md`](board/transversal.md)): sigue MEJ.3, tamaño de letra y categorías. **Lector de recibos** (LEC): sigue LEC.4c, pagar un fijo desde un recibo (espera la decisión de Esteban).
 - **Captura guiada** ([ADR 219](DECISIONS/219-captura-guiada.md)): GUI.1 a GUI.5b, GUI.6 y GUI.7 cerradas; sigue GUI.5c (la categoría nueva de un gasto); GUI.0 y GUI.8 esperan un iPhone y el Redmi reales ([`board/transversal.md`](board/transversal.md)).
 - **Un teclado para cada dato, formularios de Ahorro y dónde lo guardas** ([ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md), [216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md), [217](DECISIONS/217-donde-lo-guardas-por-entidad.md)): aplicados enteros; falta un iPhone y el Redmi al 115 %.
 - **Orientación del teléfono** ([ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md)): ORI.1 entera; de ORI.2 llegaron seis dibujos de Tino y faltan cinco ([`board/transversal.md`](board/transversal.md)); falta el Redmi al 115 %.

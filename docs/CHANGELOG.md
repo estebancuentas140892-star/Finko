@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(documentos): LEC.4b, abonar a una deuda desde un recibo · 2026-12-17
+
+[ADR 228](DECISIONS/228-lector-de-documentos-en-el-telefono.md) D9, ficha [documentos](contexto/documentos.md). Segunda parte de la Etapa 4.
+- **"Es un abono a una deuda"** en el resultado, si hay alguna con saldo: "¿A qué deuda abonas $X?" con las deudas de `destinosAbono()` (la lista de la hoja Registrar) y "Volver" al resultado.
+- **El abono** abre por `registrar-abrir` con el monto, la fecha y la nota del recibo (`renderFormAbono(deuda, recibo)`); el monto dice "El valor del recibo". Se guarda solo con "Abonar". Sin recibo, la cuota y hoy, como siempre.
+- **Pago de un gasto fijo:** queda para LEC.4c. Hoy pagar un fijo usa su valor guardado y, con una sola cuenta, no pide confirmación; Esteban decide si el recibo paga con su propio valor.
+- Tests: 4 unitarios nuevos (el abono con recibo, el selector de deudas y el camino entero) y un E2E. E2E 950/951. SW v954.
+
 ### feat(documentos): LEC.4a, registrar como gasto desde un recibo · 2026-12-17
 
 [ADR 228](DECISIONS/228-lector-de-documentos-en-el-telefono.md) D9, fichas [documentos](contexto/documentos.md) y [gastos-registro](contexto/gastos-registro.md). Primera parte de la Etapa 4.
