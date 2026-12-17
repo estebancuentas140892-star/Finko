@@ -10,6 +10,7 @@
 
 import { esFijoEnOtraMoneda, decimalCO, textoTasa, textoEnMoneda, infoMoneda, leerDecimal, pesosDe, MONEDA_BASE } from '../../infra/monedas.js';
 import { cotizacionDe, debeConsultarse, actualizarCotizaciones, actualizarCatalogo, textoCotizacion, estadoCotizacion } from '../../infra/cotizaciones.js';
+import { usuraHoy } from '../../infra/indicadores.js';
 import { pedirCobroDeFijos } from '../../ui/cobro-moneda.js';
 import { miles, desdeMiles } from '../../infra/miles.js';
 import { S, EventBus } from '../../core/state.js';
@@ -779,12 +780,17 @@ function _wireCondicionesColapsable(body) {
   const tasa  = body.querySelector('#comp-tasa');
   const aviso = body.querySelector('#comp-tasa-aviso');
   const tipo  = body.querySelector('[name="tipo"]')?.value;
+  // IND.2 (ADR 225 D4): también si pasa la tasa de usura vigente, solo con
+  // la cifra oficial que llegó de la fuente.
   if (tasa && aviso) {
-    tasa.addEventListener('input', () => {
-      const texto = avisoTasaAlta({ tipo, tasa: tasa.value });
+    const usura = usuraHoy()?.valor ?? null;
+    const pintar = () => {
+      const texto = avisoTasaAlta({ tipo, tasa: tasa.value, usura });
       aviso.textContent = texto ?? '';
       aviso.hidden = !texto;
-    });
+    };
+    tasa.addEventListener('input', pintar);
+    pintar();
   }
   // ENT.2 (ADR 218 D6): 0,28 % E.A. es casi siempre 28 %.
   const baja = body.querySelector('#comp-tasa-baja');

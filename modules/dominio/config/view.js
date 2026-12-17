@@ -19,7 +19,7 @@ import { candadoActivo, cryptoDisponible, PIN_LARGO_MIN, PIN_LARGO_MAX } from '.
 import { ninos, hayNinos } from '../../infra/perfiles.js';
 import { htmlFamilia } from './familia-view.js';
 import { htmlNube } from './nube-view.js';
-import { dolarHoy } from '../../infra/indicadores.js';
+import { dolarHoy, inflacionHoy, usuraHoy, textoInflacion, textoVigenciaUsura, textoPorcentaje } from '../../infra/indicadores.js';
 import { textoCotizacion } from '../../infra/cotizaciones.js';
 import { textoTasa } from '../../infra/monedas.js';
 import { estadoNube } from './nube.js';
@@ -331,15 +331,19 @@ function _renderCentavos() {
 }
 
 /**
- * IND.1 (ADR 224): "Valores al día". Lo que cambia con el tiempo y Finko
- * mantiene solo (el dólar de hoy, el salario mínimo del año), con su fecha y
- * su fuente, y el interruptor que apaga toda consulta a internet (INT.1,
- * ADR 223 D4). Apagado, Finko usa lo último guardado o lo que escribas.
+ * IND.1 e IND.2 (ADR 224 y 225): "Valores al día". Lo que cambia con el tiempo y
+ * Finko mantiene solo (el dólar de hoy, el salario mínimo del año, la
+ * inflación y la tasa de usura), con su fecha y su fuente, y el interruptor
+ * que apaga toda consulta a internet (INT.1, ADR 223 D4). Apagado, Finko usa
+ * lo último guardado o lo que escribas. La usura solo aparece con una cifra
+ * oficial vigente (ADR 225 D3): sin ella, no hay fila.
  */
 function _renderTasasEnInternet() {
   const activo = S.config?.serviciosExternos !== false;
   const dolar = dolarHoy();
   const vigente = legalVigente();
+  const inflacion = inflacionHoy();
+  const usura = usuraHoy();
   return `
     <section class="config-section config-section--tasas" aria-labelledby="config-tasas-title">
       <h2 class="config-section__title" id="config-tasas-title">Valores al día</h2>
@@ -348,6 +352,10 @@ function _renderTasasEnInternet() {
         <dd>${dolar ? `${_esc(textoTasa(dolar.tasa))} <span class="config-info__nota">${_esc(textoCotizacion(dolar))}</span>` : 'Todavía sin consultar'}</dd>
         <dt>Salario mínimo ${vigente.anio}</dt>
         <dd>${f(vigente.smmlv)} <span class="config-info__nota">Tus ingresos de salario mínimo se ponen al día solos</span></dd>
+        <dt>Inflación anual</dt>
+        <dd>${_esc(textoPorcentaje(inflacion.valor))} <span class="config-info__nota">${_esc(textoInflacion(inflacion))}</span></dd>
+        ${usura ? `<dt>Tasa de usura</dt>
+        <dd>${_esc(textoPorcentaje(usura.valor))} E.A. <span class="config-info__nota">${_esc(textoVigenciaUsura(usura))}, Superintendencia Financiera</span></dd>` : ''}
       </dl>
       <label class="config-toggle" for="toggle-servicios-externos">
         <span class="toggle">

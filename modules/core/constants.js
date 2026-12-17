@@ -11,8 +11,8 @@
  * `AUXILIO_TRANSPORTE`, `VIGENCIA`, `ANIO_VIGENTE`), que apuntan
  * automáticamente al año vigente según la fecha actual.
  *
- * Nota: la tasa de usura (certificación trimestral de la SFC) se eliminó
- * en 2026-06 por su alto costo de mantenimiento. Ver ADR 004.
+ * Nota: la tasa de usura no vive aquí. Llega sola de la fuente oficial por
+ * `infra/indicadores.js` y, sin ella, no se muestra (ADR 225, supera el 004).
  *
  * ── Cómo actualizar valores legales ──────────────────────────────
  *
@@ -220,6 +220,8 @@ export const INFLACION_OBJETIVO = 0.03;
  *  como decimal (0.051 = 5,1 %). Es el dato real de pérdida de poder
  *  adquisitivo, a diferencia de INFLACION_OBJETIVO (meta de BanRep).
  *  Fuente: DANE, boletín técnico IPC de diciembre de cada año.
+ *  Es el respaldo de la inflación que llega sola (`inflacionHoy()`,
+ *  `infra/indicadores.js`, ADR 225): la más reciente de las dos gana.
  *  Revisar: enero de cada año, cuando el DANE publica el cierre (E.5). */
 export const IPC_OBSERVADO_POR_ANIO = {
   2024: 0.0520,  // DANE, IPC dic-2024: 5,20 % anual

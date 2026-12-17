@@ -2,7 +2,7 @@
 
 > Runbooks: todo lo que se hace **fuera de escribir código**. Secuencias de pasos reproducibles, no decisiones.
 > Lo que NO va acá: decisiones (van a `DECISIONS/`), estado del proyecto (va a [`HANDOFF.md`](HANDOFF.md)) y el catálogo de comandos de desarrollo, que tiene una sola fuente: los scripts de `package.json`, listados para humanos en el [`README.md`](../README.md). Dentro de un runbook se nombra el comando que ese paso necesita y nada más.
-> Revisado: 2026-10-28.
+> Revisado: 2026-12-17.
 
 | Runbook | Cuándo se ejecuta |
 |---|---|
@@ -78,7 +78,7 @@ Documentación de referencia: [dominios en Vercel](https://vercel.com/docs/conce
 
 Las únicas constantes con vencimiento del proyecto son anuales: **SMMLV**, **auxilio de transporte** y **UVT** (regla 12 del ADN). Viven en la tabla histórica `LEGAL_POR_ANIO` de `modules/core/constants.js`.
 
-La tasa de usura quedó **fuera del producto a propósito** ([ADR 004](DECISIONS/004-eliminar-tasa-usura.md)): es trimestral y su costo de mantenimiento no se justifica. No volver a introducirla sin un ADR nuevo.
+La inflación mensual y la tasa de usura **no son constantes de esta tabla**: llegan solas de la fuente oficial por `infra/indicadores.js` ([ADR 225](DECISIONS/225-inflacion-y-usura-al-dia.md), que supera el 004). La usura no tiene respaldo a mano: si la fuente falla, no se muestra. Nunca volver a una tabla de usura.
 
 Desde la refactorización a tabla histórica **no se crean exports `_20XX` sueltos**: basta agregar una entrada. Toda la app (UI, cálculos, tests) y el aviso de vigencia dejan de marcar "desactualizado" en cuanto la entrada existe.
 

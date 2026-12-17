@@ -990,6 +990,18 @@ describe('validarCompromiso() - reglas de deuda (v6)', () => {
     expect(avisoTasaAlta({ tipo: 'deuda-entidad', tasa: '28,5' })).toBeNull();
   });
 
+  // IND.2 (ADR 225, supera el ADR 004): con la usura vigente, una deuda
+  // con entidad que la supera lo dice; sin usura, no hay aviso de usura.
+  it('una tasa EA sobre la usura vigente avisa; sin usura, no', () => {
+    expect(avisoTasaAlta({ tipo: 'deuda-entidad', tasa: '28,5', usura: 0.2502 }))
+      .toBe('28,5 % E.A. supera la tasa de usura vigente (25,02 %), el máximo que la ley permite cobrar. Revisa tu extracto: si es correcta, puedes reportarlo a la Superintendencia Financiera.');
+    expect(avisoTasaAlta({ tipo: 'deuda-entidad', tasa: '25,02', usura: 0.2502 })).toBeNull();
+    expect(avisoTasaAlta({ tipo: 'deuda-entidad', tasa: '24', usura: 0.2502 })).toBeNull();
+    expect(avisoTasaAlta({ tipo: 'deuda-entidad', tasa: '28,5', usura: null })).toBeNull();
+    expect(avisoTasaAlta({ tipo: 'deuda-entidad', tasa: '250', usura: 0.2502 })).toMatch(/al año es muy alto/);
+    expect(avisoTasaAlta({ tipo: 'deuda-personal', tasa: '30', usura: 0.2502 })).toBeNull();
+  });
+
   // ENT.2 (ADR 218 D6): 0,28 % E.A. casi siempre es 28 % escrito al revés.
   it('una tasa EA de entidad bajo 1 % propone multiplicar por 100, sin aplicarlo', () => {
     expect(avisoTasaBaja({ tipo: 'deuda-entidad', tasa: '0.28' })).toEqual({

@@ -1,6 +1,6 @@
 # ADR 224 - Valores al día: lo que cambia con el tiempo, sin escribirlo
 
-**Estado:** Aceptada. Aplicada en IND.1 (2026-12-17). D4 pendiente de verificar la fuente.
+**Estado:** Aceptada. Aplicada en IND.1 (2026-12-17). D4 lo decide el [ADR 225](225-inflacion-y-usura-al-dia.md) (base en IND.2a; la fuente verificada, en IND.2b).
 **Fecha:** 2026-12-17
 **Autores:** el pedido del usuario (2026-12-16: "si seguimos absteniéndonos tanto a implementar cosas que le faciliten al usuario no tener que estar modificando tantas cosas [...] la idea de integrar las APIs es a lo que se realiza cambios constantemente, como el precio del dólar"); Claude Opus 5.5 (implementación).
 **Relación:** **Extiende** el [ADR 223](223-integraciones-por-una-sola-puerta.md): toda consulta sigue por `infra/fuentes.js` y el mismo interruptor. **Extiende** el [ADR 222](222-gastos-en-cualquier-moneda.md): la TRM que usan los fijos en dólares es la misma que se muestra. **Propone reabrir** el [ADR 004](004-eliminar-tasa-usura.md) (ver D4). Respeta las reglas 2, 3, 9, 10 y 12 de `CLAUDE.md`. Sin migración.

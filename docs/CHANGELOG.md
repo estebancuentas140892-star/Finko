@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(indicadores): IND.2a, inflación y tasa de usura al día, la base sin la fuente · 2026-12-17
+
+[ADR 225](DECISIONS/225-inflacion-y-usura-al-dia.md) (decide el 224 D4 y supera el 004), fichas [configuracion](contexto/configuracion.md), [deudas](contexto/deudas.md) e [inversion](contexto/inversion.md). El usuario aprobó reabrir el ADR 004: la usura vuelve con la cifra oficial tomada sola de la fuente y, si la fuente falla, sin aviso.
+- **Por qué "a":** la sesión no tenía red hacia `www.datos.gov.co` ni el Banco de la República, así que no se pudo ver la respuesta real ni su CORS. Los adaptadores (`ADAPTADORES` en `infra/indicadores.js`) quedan en `null` y no sale ningún pedido nuevo. IND.2b los escribe (ADR 225 D6).
+- **Inflación:** `inflacionHoy()` da la más reciente entre la de la fuente (`S.config.indicadores.inflacion`) y el cierre de diciembre de `constants.js`; Inversiones la lee al pintar, no al cargar el módulo.
+- **Usura sin respaldo:** `usuraHoy()` solo devuelve una certificación vigente hoy; vencida o ausente, `null`. Sin ella no hay fila en Ajustes ni aviso.
+- **Deuda con entidad:** `avisoTasaAlta()` recibe `usura` y avisa si la tasa la supera; el aviso ámbar se pinta también al abrir una deuda guardada.
+- Regla 12 de `CLAUDE.md` y `OPERACION.md` sección 2: alta frecuencia solo con fuente que se consulte sola, nunca tabla a mano.
+- 23 tests unitarios nuevos (`indicadores.test.js`, `compromisos.test.js`, `config.test.js`) y 2 E2E (`integraciones.test.js`). Sin migración. SW v945.
+
 ### feat(indicadores): IND.1, valores al día (dólar y salario mínimo) · 2026-12-17
 
 [ADR 224](DECISIONS/224-valores-al-dia.md), fichas [configuracion](contexto/configuracion.md) y [mis-cuentas](contexto/mis-cuentas.md). El usuario pidió que lo que cambia con el tiempo se mantenga solo.
@@ -317,95 +327,4 @@ La app no cambia para quien la usa: se va solo código que ninguna pantalla carg
 - **Reservas es `frasco`, no `frascos`**: Esteban dibujó un frasco y así nombró el archivo; la clave de la pose sigue al archivo.
 - **Lo demás no cambia**: cada lugar ya pedía su pose por nombre; tamaños y textos quedan iguales. `ataja` y `separa` son más anchos que altos y caen en el encaje de dibujo ancho. Visto a 393 px, a 360 px con la letra al 115 % y a 320 px al 130 %: nada se corta ni se sale de su celda.
 
-### feat(orientacion): ORI.1g, el error de saldo, las poses y el riel · 2026-12-04
-
-[ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D5 a D7. Fichas: [`contexto/orientacion.md`](contexto/orientacion.md), [`contexto/telefonos.md`](contexto/telefonos.md), [`contexto/papel.md`](contexto/papel.md). SW v909. Con esta rebanada ORI.1 queda aplicada entera; los dibujos nuevos de Tino pasan a ORI.2.
-
-- **El error de saldo del gasto**: mientras la cuenta no alcance y nada complete lo que falta, el primario es "Elegir otra cuenta" (abre la hoja de "Sale de") y "Guardar gasto" queda al lado, apagado. Al elegir con qué completar, el primario vuelve a "Guardar gasto". A 320 px con la letra al 130 % los dos se apilan.
-- **Las poses**: Día a día pide `anota`, Deudas `separa` (la lupa vuelve a ser solo de buscar), Fijos `factura` y Límites `ataja` (el paraguas queda en el Fondo). Mientras llegan los SVG, `explica` y `con-calendario` hacen de interinas. Tino de Fijos pasa de 112 a 104 px y cede a 64 con la letra al 115 % y a 48 al 130 %.
-- **Las pestañas de Gastos y Ahorro son un riel de una fila** (antes, 2 x 2 si no cabían, TEL.1b): si no caben, se deslizan; `shell.js` (`ajustarRieles`) deja la activa a la vista al entrar, al cambiar de ancho y cuando llega la fuente o cambia la letra (un `ResizeObserver` por pestaña), y el borde derecho se desvanece mientras quede algo por ver (`data-sigue`).
-- **Deudas y Fijos vacíos con la letra grande**: en Deudas, Tino va al lado del título a 320 px al 115 % y a 360 px al 130 %; a 320 px al 130 % quedan el título y las dos tarjetas, sin la frase ni los ejemplos. En Fijos, a 320 px al 130 %, el título y los chips. "Agregar" y el primer chip quedan sobre la barra en todos los anchos de 320 a 430 px con la letra al 100, 115 y 130 % (pase de medidas de los trece vacíos).
-- Escritorio no cambia.
-- Pruebas: E2E de `orientacion` (+6: las poses, el riel a 320 y 360 con la letra grande, Deudas y Fijos en tres tamaños); se ajustan `gastos-registro` (los dos botones), `telefonos` (una fila; el riel no cuenta como texto fuera), `hub-ahorros` (el riel en Inversión) y las unitarias de `presupuesto` y `gastos-telefono`.
-
-### feat(orientacion): ORI.1f, Inicio no celebra antes de tiempo · 2026-12-04
-
-[ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D5. Ficha: [`contexto/inicio.md`](contexto/inicio.md). SW v908.
-
-- **La guía sin cuentas** dice "0 de 3" con su barra; Tino saluda a 56 px (antes 44). Los pasos se acortan: "Efectivo, bancos y billeteras.", "Con el botón + de abajo: cuánto y en qué." y el tercero pasa a "Anota lo que pagas cada mes" con "Fijos y deudas: Inicio te avisa antes de que venzan." Donde la guía mide menos de 16em (320 px con la letra al 130 %), los pasos 2 y 3 van en una línea cada uno.
-- **"Tus primeros pasos"** (`ui/primeros-pasos.js`, nuevo): con la primera cuenta la guía no se va. Dice "1 de 3" o "2 de 3", los pasos hechos en una línea ("Agregaste Nequi"), el siguiente abierto en su caja con Tino (anima) y lo que falta con su ruta ("Gastos › Fijos y Deudas"). El paso abierto registra el gasto o lleva a Fijos. Con los tres hechos se va; el cierre ("3 de 3", "Completaste tus primeros pasos", Tino con su grano de café y "Listo") sale una sola vez y solo a quien vio la guía abierta.
-- **La hamaca es un premio**: sale solo con un fijo o una deuda activa, todo al día y la guía completa; mientras sale el cierre, tampoco. Sin fijos ni deudas, "Atención hoy" dice en una línea "Aquí te avisaremos qué pagar hoy y esta semana, cuando anotes tus fijos y deudas.", sin Tino.
-- Escritorio no cambia: la tarjeta queda oculta desde 1024 px.
-- Pruebas: unitarias de `primeros-pasos` (+16); E2E de `orientacion` (+13: el hero en 0 de 3, la tarjeta en 1 y 2 de 3, el cierre una vez, la hamaca solo con pagos, escritorio, 360 y 320 con la letra grande, axe y 44 px en los dos temas); se ajustan las semillas de Inicio que esperaban la hamaca sin gastos.
-
-### feat(orientacion): ORI.1e, las pantallas de consulta en el teléfono · 2026-12-04
-
-[ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D1, D6 y D7. Ficha: [`contexto/orientacion.md`](contexto/orientacion.md). SW v907.
-
-- **La hoja Más sin datos**: cada destino dice para qué sirve ("Tus pagos e ingresos con fecha", "Todo lo que mueve tu dinero, por fecha", "Qué pasa con tu dinero y por qué", "Dónde está tu dinero y de dónde viene", "Dinero que prestaste y te van a devolver") y cada grupo su regla: Consultar "se llena solo", Tu dinero "aquí anotas". Con datos vuelve la línea de estado. La línea toma dos renglones antes que cortarse; la hoja mide 439 px a 360 (techo 444).
-- **Movimientos vacío** en el teléfono: "Aquí queda todo lo que registras", qué lo llena y "Registrar un movimiento" a todo el ancho; sin cuentas, el puente "Primero agrega dónde tienes tu dinero: Más › Mis cuentas". Escritorio sigue con "Todavía no hay movimientos"; la vista se repinta al cruzar 1024 px.
-- **Calendario sin nada con fecha**: "Se llena solo con tus fijos, cuotas, ingresos y el plan de tus metas." y la rejilla se pliega a la semana de hoy, sin flechas, con "El mes completo aparece cuando haya algo con fecha."
-- **Análisis**: sin gastos nunca, Tino lee una hoja de barras (pose `grafica`, interina `pensando`) y la línea dice "Se arma solo con tus gastos"; el día sin gastos cambia a Tino dormido por `pensando` de 56 px a la izquierda.
-- **Letra grande**: a 320 px con la letra al 130 %, Movimientos y Análisis dejan a Tino en 64 px (consulta de contenedor `consulta` en em) y la acción de las tres pantallas queda sobre la barra.
-- Pruebas: E2E de `orientacion` (+18: Más con y sin datos, Movimientos sin cuentas, con una y al cruzar 1024, la semana del Calendario, Análisis, la acción sobre la barra a 393, 360 y 320 con la letra al 115 y 130 %, axe y 44 px en los dos temas); se ajustan `menu-mas`, `agenda-telefono`, `analisis-lienzo`, `analisis-periodo`, `movil-mv2`, `movimientos-filtros` y `hub-ahorros`.
-
-### feat(orientacion): ORI.1d, los puentes de Gastos en el teléfono · 2026-12-04
-
-[ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D3 y D4. Ficha: [`contexto/orientacion.md`](contexto/orientacion.md). SW v906.
-
-- **Fijos y Deudas**: Fijos vacía lleva al pie "¿Es la cuota de un crédito? Va en Gastos › Deudas". En el formulario del fijo, al final de "¿Qué pagas?", "¿Es la cuota de un crédito?" cierra el fijo y abre la deuda con una entidad con lo que escribiste como cuota. Deudas vacía cambia la calma por "¿Alguien te debe a ti? Eso va en Más › Me deben"; en pantallas bajas Tino cede 18 px más y el puente queda sobre la barra desde 360 x 640.
-- **La deuda con una persona** dice arriba "Tú le debes a esta persona" y, en la pregunta del nombre, "¿Es al revés y te debe a ti?" abre el préstamo de Me deben con el nombre ya escrito; el préstamo dice "Esta persona te debe". El motor de preguntas en papel deja ver las dos piezas (`captura.css`).
-- **Límites**: sin gastos, el puente "Un límite se mide con lo que anotas en Gastos › Día a día"; con gastos y sin topes, Tino pequeño y solo el título, porque "La que más usas" ya dice por dónde empezar. Día a día y Límites llevan "Ver para qué sirve" la primera vez.
-- **"Por pagar" sale de lo que ve el teléfono**: los textos solo del teléfono nombran la ruta ("Gastos › Fijos", "Gastos › Deudas": la pista de Día a día, Calendario, Análisis, Movimientos y Registrar); los que comparten los dos anchos dicen "tus fijos" o "tus deudas" (Límites, Fondo, el plan del ingreso, los logros y Aprende). Escritorio sigue con "Por pagar", el nombre de su barra.
-- Pruebas: E2E de `orientacion` (+11: los cinco puentes, la dirección del dinero, Límites con y sin gastos, axe y 44 px en los dos temas, escritorio); se ajustan las de Deudas vacía, la pista de Día a día, Límites, Calendario, el plan del ingreso, los logros y Registrar.
-
-### feat(orientacion): ORI.1c, Mis cuentas y Me deben en el teléfono · 2026-12-04
-
-[ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D1, D4 y D6. Ficha: [`contexto/orientacion.md`](contexto/orientacion.md). SW v905.
-
-- **Mis cuentas vacía**: salen el banner y el total en $0. Tino al lado de "Empieza por dónde tienes tu dinero" y los cuatro tipos de "Agregar" suben a la primera pantalla en tejas de 2 x 2, cada una con su etiqueta "Tuyo" o "Prestado"; la tarjeta dice que también aparece en Deudas. Tocar una abre la hoja ya en ese tipo, como antes. A 320 px con la letra al 130 % cada teja queda en su dibujo y su nombre corto ("Ahorros", "Corriente") y la línea pasa a la hoja: los cuatro tipos terminan en 467 px, sobre la barra (580).
-- **El vacío corto sin botón**: `htmlVacioCorto()` acepta `primaria: null` (la acción va en el pie) y `suelto` (sin tarjeta). El suelto deja a Tino en 48 a 320 px con la letra al 130 %.
-- **Me deben vacía**: sale la pregunta del banner. El vale del ADR 210, más chico y al centro, con Tino pequeño (compartir) que lo entrega; el título y la línea al centro.
-- **Escritorio no cambia**: Mis cuentas elige su vacío al pintar y se repinta al cruzar 1024 px. Pose nueva con interina: cuenta (explica; saluda sale de Mis cuentas).
-- Pruebas: unitarias de `orientacion` y `mis-cuentas-papel` (+2); E2E de `orientacion` (+10: axe y 44 px en los dos temas, los cuatro tipos y el botón de Me deben sin desplazar a 393 y 360 con la letra al 115 % y a 320 con el 130 %, el cruce de 1024 px y escritorio); se ajustan las de Mis cuentas y Me deben vacías.
-
-### feat(orientacion): ORI.1b, los vacíos de Ahorro en el teléfono · 2026-12-04
-
-[ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D1, D4 y D6. Ficha: [`contexto/orientacion.md`](contexto/orientacion.md). SW v904.
-
-- **El vacío corto** (`htmlVacioCorto()`): Tino al lado del título, una línea con un ejemplo y la acción; puentes y "Ver para qué sirve" al pie. Con él en la sección, el banner del ADR 016 no se pinta en el teléfono: su texto está en la hoja.
-- **Primera visita y vuelta**: la primera vez trae la línea, Tino grande y "Ver para qué sirve", y anota el lugar en `seccionesVistas`; al volver queda el título, Tino pequeño y la acción más arriba.
-- **Fondo**: "Tu colchón para imprevistos", los niveles en una barra de tres tramos apagada, la nota de que no descuenta saldo y, sin fijos, el puente "Anótalos en Gastos › Fijos" (antes "Ir a Por pagar"). Al 115 % el botón termina en 424 px (antes, bajo la barra).
-- **Reservas, Metas e Inversión**: "Separa hoy lo que pagarás después" con el puente a Límites; "Ponle fecha a lo que quieres lograr" con el puente a Reservas en lugar del aviso de 13 px; "Haz crecer lo que no vas a necesitar pronto" con "Ir a mi fondo" y registrar como secundario, y la razón en la línea mientras el fondo no esté completo.
-- **Tino según el ancho en em** (consulta de contenedor): 104, 64, 48 o sale la primera vez; 56, 48 o sale al volver. Poses nuevas con interina: frascos (explica) y catalejo (anima).
-- Pruebas: `orientacion.test.js` unitaria (+4) y E2E (+8: axe y 44 px en los dos temas, la acción sin desplazar a 393 y 360 con la letra al 115 %); se ajustan las de Reservas, Metas e Inversión vacías.
-
-### feat(orientacion): ORI.1a, el (?) y la hoja "¿Para qué sirve?" en el teléfono · 2026-12-04
-
-[ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D2 a D4, lienzo "Finko · Orientación, vacíos y Tino (móvil)". Ficha nueva: [`contexto/orientacion.md`](contexto/orientacion.md). SW v903.
-
-- **El (?)**: en el encabezado de Gastos, Ahorro, Movimientos, Calendario, Me deben, Mis cuentas y Análisis, antes del ojo, solo bajo 1024px. En Gastos y Ahorro explica la pestaña activa. Queda con datos: Tino se va, la explicación no.
-- **La hoja**: el texto del ADR 016 tal cual (Fijos, Deudas y Movimientos estrenan uno), "Bueno saber", "Lo verás también en" y las filas que llevan al lugar correcto: en Ahorro los cuatro lugares con "estás aquí", en Gastos "No va aquí". Tocar una fila cierra la hoja y navega.
-- **Encabezados**: los de Más pasan a columnas explícitas (título, (?), ojo, +), con la línea de la sección a todo el ancho. Con la letra grande en un teléfono angosto cede la teja, que es decorativa: el nombre no se parte y el ojo sigue de 44 (consulta de contenedor en em).
-- **Piezas para las rebanadas que siguen**: `htmlPuente()` (la fila punteada con la ruta de la barra) y la primera visita en `config.seccionesVistas`, con lectura defensiva y sin subir el esquema.
-- Pruebas: `orientacion.test.js` unitaria (17) y E2E (7, axe y zonas de 44 px en los dos temas).
-
-### feat(ahorro): AHO.3, el compromiso del fondo avisa en Inicio · 2026-12-04
-
-[ADR 214](DECISIONS/214-compromiso-del-fondo-en-inicio.md) (cierra la consecuencia del 213). Fichas: [`contexto/ahorro.md`](contexto/ahorro.md) e [`inicio.md`](contexto/inicio.md). SW v902.
-
-- **Motor**: aviso `fondo-compromiso` (`avisoCompromisoFondo()`): fondo activo, compromiso y período sin cumplir, desde 7 días antes del cierre; trae lo que falta. Severidad media, sin interruptor propio.
-- **Teléfono**: el día del cierre, "Tu compromiso de esta quincena · Cierra hoy" en Atención hoy, y tocarla abre "Aportar al fondo"; antes, "Compromiso del fondo" en Esta semana, sin signo, como una reserva.
-- **Escritorio**: entre lo próximo de "Lo que tienes que pagar"; lo de hoy dice "hoy", no "en 0 días".
-- Pruebas: `fondo-compromiso-inicio.test.js` (14).
-
-### feat(ahorro): AHO.2, Ahorro sin Todo y con la cabecera de Gastos · 2026-12-04
-
-[ADR 213](DECISIONS/213-ahorro-sin-todo-como-gastos.md) (revisa el 212 D1 y D2). Ficha: [`contexto/ahorro.md`](contexto/ahorro.md). SW v901.
-
-- **Sin Todo**: Ahorro tiene cuatro lentes (Fondo, Reservas, Metas, Inversión). La entrada "Ahorro" abre el fondo y `#ahorro` redirige ahí, con la pestaña Fondo marcada. Sale `ui/ahorro-todo.js`. Lo que Todo avisaba de las reservas ya lo dice Inicio.
-- **La cabecera es la de Gastos**: el nombre arriba (teja, "Ahorro" y el ojo) y debajo las cuatro pestañas en dos pares que se envuelven en 2 x 2 si no caben; ya no se deslizan ni llevan la línea de para qué. Las reglas de estilo de Gastos se comparten (`:is(.bloque-gastos, .bloque-ahorro)`).
-- **Router**: con un hash redirigido, la navegación se marca con el destino, no con el hash viejo.
-- Pruebas: `bloque-ahorro.test.js`, `router.test.js`, `hub-ahorros` y `movil-mv2` al ADR 213; sale `ahorro-todo.test.js`.
-
-> Las entradas del 1 al 3 de diciembre viven en [`changelog/2026-12.md`](changelog/2026-12.md) (rotaciones forzadas, AHO.4d, ENT.2 y GUI.6c).
+> Las entradas del 1 al 4 de diciembre viven en [`changelog/2026-12.md`](changelog/2026-12.md) (rotaciones forzadas, AHO.4d, ENT.2, GUI.6c e IND.2a).
