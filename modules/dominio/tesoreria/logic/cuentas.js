@@ -35,6 +35,32 @@ export function cuentasActivas(cuentas) {
 }
 
 /**
+ * MEJ.2d (ADR 227 D6): las cuentas archivadas (`activa: false`). Salen de
+ * tu dinero y de los formularios; sus movimientos se conservan.
+ * @param {import('../../../core/state.js').Cuenta[]} cuentas
+ */
+export function cuentasArchivadas(cuentas) {
+  return (Array.isArray(cuentas) ? cuentas : []).filter(c => c?.activa === false);
+}
+
+/**
+ * MEJ.2d (ADR 227 D6): lo que sigue apuntando a una cuenta al archivarla:
+ * los ingresos fijos que llegan a ella y los pagos que el banco descuenta
+ * de ella. Su propia cuota de manejo no cuenta: se apaga con la cuenta.
+ * Puro.
+ *
+ * @param {string} cuentaId
+ * @param {{ ingresos?: Array<object>, compromisos?: Array<object> }} [datos]
+ * @returns {string[]} los nombres, para decirlos.
+ */
+export function unidosACuenta(cuentaId, { ingresos = [], compromisos = [] } = {}) {
+  return [
+    ...(ingresos ?? []).filter(i => i?.activo !== false && i.cuentaId === cuentaId),
+    ...(compromisos ?? []).filter(c => c?.activo !== false && c.debitoAutomatico === true && c.cuentaDebitoId === cuentaId),
+  ].map(x => x.descripcion || 'Sin nombre');
+}
+
+/**
  * Suma el saldo de todas las cuentas activas.
  *
  * @param {import('../../../core/state.js').Cuenta[]} cuentas

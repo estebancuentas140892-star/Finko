@@ -1084,6 +1084,10 @@ test.describe.serial('Onboarding', () => {
     await page.locator('#form-onboarding-legal input[name="acepto"]').check();
     await page.locator('#form-onboarding-legal button[type="submit"]').click();
 
+    // MEJ.2b (ADR 227 D3): sin cuentas, Tino ofrece la primera; es opcional.
+    await expect(page.locator('#onboarding-cuenta-titulo')).toHaveText('¡Listo, María Camila!');
+    await page.locator('#onboarding [data-action="onboarding-despues"]').click();
+
     // Ahora sí, el wizard debe cerrarse.
     await expect(page.locator(modalCerrado('onboarding'))).toBeAttached({
       timeout: 3_000,

@@ -456,6 +456,45 @@ export function validarIngresoPuntual(datos) {
   return errores;
 }
 
+/** MEJ.2c (ADR 227 D5): cuánto puede variar un ingreso fijo y seguir siendo él. */
+export const TOLERANCIA_INGRESO_PARECIDO = 0.15;
+
+/** Frecuencias que se cobran como mucho una vez al mes en la cuenta del mes. */
+const _FRECUENCIAS_DE_MES = ['Quincenal', 'Mensual', 'Bimestral', 'Trimestral', 'Semestral', 'Anual'];
+
+/**
+ * MEJ.2c (ADR 227 D5): el ingreso fijo que un ingreso de una vez parece
+ * repetir. Un fijo es "el mismo" si está activo, aún no se cobró en el mes
+ * del puntual (ningún puntual de ese mes lo lleva en `ingresoId`), su tipo
+ * no choca con el del puntual y su valor está a un 15 % o menos. De varios,
+ * el de valor más cercano. Puro.
+ *
+ * @param {{ monto?: number, fecha?: string, categoria?: string|null, ingresoId?: string }} puntual
+ * @param {Array<{ id?: string, monto?: number, categoria?: string|null, frecuencia?: string, activo?: boolean }>} [ingresos]
+ * @param {Array<{ ingresoId?: string, fecha?: string }>} [puntuales]
+ * @returns {object|null} el ingreso fijo, o null.
+ */
+export function ingresoFijoParecido(puntual, ingresos = [], puntuales = []) {
+  const monto = Number(puntual?.monto);
+  const mes = String(puntual?.fecha ?? '').slice(0, 7);
+  if (!(monto > 0) || !/^\d{4}-\d{2}$/.test(mes) || puntual?.ingresoId) return null;
+  const cobrados = new Set((puntuales ?? [])
+    .filter(p => p?.ingresoId && String(p.fecha ?? '').startsWith(mes))
+    .map(p => p.ingresoId));
+  let mejor = null;
+  let distancia = Infinity;
+  for (const ing of ingresos ?? []) {
+    if (!ing?.id || ing.activo === false || cobrados.has(ing.id)) continue;
+    if (!_FRECUENCIAS_DE_MES.includes(ing.frecuencia)) continue;
+    if (puntual.categoria && ing.categoria && puntual.categoria !== ing.categoria) continue;
+    const base = Number(ing.monto);
+    if (!(base > 0)) continue;
+    const d = Math.abs(monto - base) / base;
+    if (d <= TOLERANCIA_INGRESO_PARECIDO && d < distancia) { mejor = ing; distancia = d; }
+  }
+  return mejor;
+}
+
 /**
  * Convierte los datos crudos del formulario al shape de S.ingresosPuntuales[].
  * Asume que los datos ya pasaron `validarIngresoPuntual()`. Si la descripción

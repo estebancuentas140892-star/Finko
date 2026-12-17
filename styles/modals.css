@@ -746,6 +746,18 @@ body:has(#quien-usa[data-open]) .logro-toast { display: none; }
   color: var(--fk-text-secondary);
 }
 
+/* MEJ.2b (ADR 227 D3): la primera cuenta es opcional, así que "Lo hago
+   después" queda a la vista aunque las opciones no quepan (320 px, letra
+   grande): se pega al pie de la hoja mientras se desplaza. */
+.onboarding-cuenta__salida {
+  position: sticky;
+  bottom: calc(-1 * var(--fk-space-6));
+  margin-inline: calc(-1 * var(--fk-space-6));
+  margin-bottom: calc(-1 * var(--fk-space-6));
+  padding: var(--fk-space-2) var(--fk-space-6) var(--fk-space-4);
+  background: var(--fk-bg-surface);
+}
+
 /* "Volver" a la pantalla anterior del wizard: arriba a la izquierda, como el
    de "¿Quién usa Finko?". */
 .onboarding__volver {

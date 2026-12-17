@@ -13,9 +13,13 @@
  * - APR.6a (ADR 100 D1): antes del nombre, "¿Quién va a usar Finko?". El
  *   adulto sigue por aquí; el niño, por onboarding-nino.js, dentro del mismo
  *   overlay; el código de la familia (NUBE.3) sube a esa primera pantalla.
+ * - MEJ.2b (ADR 227 D3): aceptados los documentos, y sin cuentas, Tino
+ *   pregunta dónde manejas tu dinero. Es opcional: "Lo hago después" entra a
+ *   Inicio. El onboarding ya quedó guardado al aceptar.
  */
 
 import { S, EventBus } from '../core/state.js';
+import { navigate } from '../infra/router.js';
 import { save } from '../core/storage.js';
 import { abrirModal, cerrarModal } from './modales.js';
 import { renderAll } from '../infra/render.js';
@@ -42,6 +46,12 @@ export function initOnboarding() {
   registrarAccion('onboarding-volver', (el) => {
     if (!volverEnCaminoNino(el)) volverAlInicio();
   });
+  registrarAccion('onboarding-primera-cuenta', (el) => {
+    _entrar();
+    navigate('tesoreria');
+    EventBus.emit('cuenta:crear', { tipo: el?.dataset?.tipo ?? '', nomina: el?.dataset?.nomina === '1' });
+  });
+  registrarAccion('onboarding-despues', () => _entrar());
   _mostrarWizard();
 }
 
@@ -133,12 +143,22 @@ function _onSubmitPaso2(form) {
   S.config.primerUsoISO = hoy();
   save();
   EventBus.emit('onboarding:completado');
+  renderAll();
 
-  // Cerrar overlay y re-renderizar con los datos del usuario.
+  // MEJ.2b (ADR 227 D3): sin cuentas, la primera se ofrece antes de entrar.
+  const body = document.querySelector('#onboarding #onboarding-body');
+  if (body && !(S.cuentas ?? []).some(c => c.activa !== false)) {
+    body.innerHTML = htmlPasoPrimeraCuenta(_nombreTemp);
+    body.querySelector('h2')?.focus({ preventScroll: true });
+    return;
+  }
+  _entrar();
+}
+
+/** Cierra el onboarding y deja Inicio arriba, con la bienvenida. */
+function _entrar() {
   const overlay = document.getElementById('onboarding');
   if (overlay) cerrarModal(overlay);
-
-  renderAll();
   _arrancarArriba();
   announce(`¡Bienvenido a Finko, ${_nombreTemp}!`);
 }
@@ -242,6 +262,44 @@ export function volverAlInicio() {
   body.innerHTML = _renderQuien();
   _pielNino(true);
   body.querySelector('#onboarding-quien-titulo')?.focus({ preventScroll: true });
+}
+
+/** Las opciones de "¿Dónde manejas tu dinero?" (MEJ.2b, ADR 227 D3). */
+const _PRIMERA_CUENTA = [
+  { tipo: 'ahorros', nomina: true, titulo: 'Cuenta de nómina', sub: 'Donde te pagan el sueldo', icono: 'i-saldo' },
+  { tipo: 'ahorros', titulo: 'Cuenta de ahorros', sub: 'En un banco o en Nequi, Daviplata...', icono: 'i-ahorro' },
+  { tipo: 'corriente', titulo: 'Cuenta corriente', sub: 'Para pagos frecuentes', icono: 'i-cuentas' },
+  { tipo: 'efectivo', titulo: 'Efectivo', sub: 'Billetes y monedas que llevas contigo', icono: 'c-billete' },
+  { tipo: '', titulo: 'Otra', sub: 'Una tarjeta de crédito u otra cuenta', icono: 'i-plus' },
+];
+
+/**
+ * El paso opcional de la primera cuenta (MEJ.2b, ADR 227 D3): Tino pregunta
+ * dónde recibes o manejas tu dinero. Cada opción abre "Agregar" ya en ese
+ * tipo; la de nómina, además, ofrece anotar el salario al guardarla.
+ * @param {string} nombre
+ * @returns {string}
+ */
+export function htmlPasoPrimeraCuenta(nombre) {
+  const opcion = (x) => `
+        <button type="button" class="onboarding-quien__opcion" data-action="onboarding-primera-cuenta" data-tipo="${x.tipo}"${x.nomina ? ' data-nomina="1"' : ''}>
+          <span class="onboarding-quien__icono" aria-hidden="true"><svg class="icon"><use href="#${x.icono}"/></svg></span>
+          <span class="onboarding-quien__textos">
+            <span class="onboarding-quien__t">${x.titulo}</span>
+            <span class="onboarding-quien__s">${x.sub}</span>
+          </span>
+        </button>`;
+  return `
+    <div class="onboarding-cuenta">
+      ${htmlTinoSol('anima', { tamano: 88, clase: 'onboarding__tino' })}
+      <h2 class="onboarding__title" id="onboarding-cuenta-titulo" tabindex="-1">¡Listo, ${esc(nombre)}!</h2>
+      <p class="onboarding__desc" id="onboarding-cuenta-pregunta">Empecemos organizando tu dinero. ¿Dónde lo recibes o lo manejas principalmente?</p>
+      <div class="onboarding-quien__opciones" role="group" aria-labelledby="onboarding-cuenta-pregunta">${_PRIMERA_CUENTA.map(opcion).join('')}
+      </div>
+      <div class="onboarding__footer onboarding-cuenta__salida">
+        <button type="button" class="btn btn-ghost btn-lg" data-action="onboarding-despues">Lo hago después</button>
+      </div>
+    </div>`;
 }
 
 /**

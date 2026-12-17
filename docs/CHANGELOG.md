@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(tesoreria): MEJ.2, primera cuenta e ingresos · 2026-12-17
+
+[ADR 227](DECISIONS/227-primera-cuenta-e-ingresos.md) (acota el ADR 080 D2), fichas [mis-cuentas](contexto/mis-cuentas.md) e [inicio](contexto/inicio.md). Etapa 2 de la nueva etapa de mejoras; Esteban aprobó que el "+" ofrezca ingresos.
+- **El "+" de Mis cuentas** (teléfono) suma "Dinero que entra": "Un ingreso" y "Un ingreso que se repite" abren los formularios de siempre. Sin cuentas no aparece. El botón se llama "Agregar una cuenta o un ingreso"; la barra de escritorio se nombra con su texto (`data-barra`), no con ese `aria-label`.
+- **Primera cuenta al empezar:** tras los documentos, y sin cuentas, Tino pregunta dónde manejas tu dinero; "Lo hago después" queda pegado al pie. `cuenta:crear` acepta `{ tipo, nomina }`. Con "Cuenta de nómina", al guardarla se ofrece el salario y el ingreso fijo abre en "¿Cuánto recibes?" con tipo, nombre y cuenta puestos.
+- **Tipos de ingreso:** `GRUPOS_INGRESO` con fijos, variables y adicionales; los 12 nombres de antes sin cambios (sin migración) y 5 nuevos. happy-dom no lee `select.value` dentro de `<optgroup>`: los unitarios miran el atributo y el E2E el valor real.
+- **Ingreso repetido:** al guardar uno de una vez parecido (mismo tipo, a un 15 %) a un fijo que no ha llegado ese mes, pregunta "¿Es tu Salario de diciembre?"; con "Sí" lo une por `ingresoId` y Finko no lo vuelve a pedir.
+- **Archivar cuenta:** sale del total y de los formularios, sus movimientos quedan, su cuota de manejo se apaga con ella. Deshacer en el aviso; "Cuentas archivadas" al pie de la lista las reactiva sin duplicar la exención del 4x1000. La confirmación nombra los ingresos y débitos que siguen unidos; no se mueven solos.
+- Tests: 26 unitarios nuevos y 13 E2E (`primera-cuenta-e-ingresos.test.js`); se ajustan `smoke` (el paso nuevo del onboarding), `captura-guiada` (17 tejas), `detalle-fila` y `tesoreria` (la acción de archivar). SW v949.
+
 ### feat(config): MEJ.1, proteger tus datos y arrancar bien · 2026-12-17
 
 [ADR 226](DECISIONS/226-proteger-y-arrancar-bien.md), fichas [configuracion](contexto/configuracion.md), [mis-cuentas](contexto/mis-cuentas.md) e [inicio](contexto/inicio.md). Etapa 1 de la nueva etapa de mejoras que pidió Esteban (auditoría y plan por etapas aprobados en una tarjeta de decisión).

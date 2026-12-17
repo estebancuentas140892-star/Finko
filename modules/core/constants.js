@@ -955,24 +955,26 @@ export function tonoDeCategoria(categoria) {
 }
 
 /**
- * Categorías predefinidas para ingresos recurrentes.
- * El orden define el del selector en el formulario.
+ * Los tipos de ingreso en tres grupos (MEJ.2c, [ADR 227](../../docs/DECISIONS/227-primera-cuenta-e-ingresos.md)
+ * D4): fijos, variables y adicionales. Los doce de antes se conservan tal
+ * cual (cada ingreso guarda el nombre); se suman cinco de Colombia. Las
+ * cesantías casi siempre llegan al fondo, no a tu cuenta: el grupo lo dice.
+ */
+export const GRUPOS_INGRESO = Object.freeze([
+  { id: 'fijos', titulo: 'Fijos', sub: 'Llegan cada mes, casi iguales',
+    categorias: ['Salario', 'Salario mínimo', 'Pensión', 'Arriendo', 'Subsidio', 'Cuota'] },
+  { id: 'variables', titulo: 'Variables', sub: 'Cambian según lo que trabajes o vendas',
+    categorias: ['Trabajo independiente', 'Honorarios', 'Servicios prestados', 'Comisión', 'Venta', 'Rendimientos'] },
+  { id: 'adicionales', titulo: 'Adicionales', sub: 'Llegan de vez en cuando. Las cesantías, anótalas cuando las retires',
+    categorias: ['Prima de servicios', 'Bonificación', 'Horas extras', 'Cesantías', 'Otro'] },
+]);
+
+/**
+ * Categorías predefinidas para ingresos, en el orden de sus grupos: el del
+ * selector y el de las tejas del formulario.
  * 'Salario mínimo' dispara la automatización de subsidio de transporte.
  */
-export const CATEGORIAS_INGRESO = [
-  'Salario',
-  'Salario mínimo',
-  'Honorarios',
-  'Comisión',
-  'Arriendo',
-  'Pensión',
-  'Subsidio',
-  'Bonificación',
-  'Cuota',
-  'Venta',
-  'Rendimientos',
-  'Otro',
-];
+export const CATEGORIAS_INGRESO = GRUPOS_INGRESO.flatMap(g => g.categorias);
 
 /**
  * Situaciones laborales del perfil del usuario (CFG.1, schema v25). Sirven para
@@ -1003,6 +1005,12 @@ export const CATEGORIA_INGRESO_ICONO = {
   'Venta':           'c-bolsa',
   'Rendimientos':    'i-trending-up',
   'Otro':            'c-otros',
+  // MEJ.2c (ADR 227 D4)
+  'Trabajo independiente': 'c-computador',
+  'Servicios prestados':   'i-handshake',
+  'Prima de servicios':    'i-star',
+  'Horas extras':          'i-clock',
+  'Cesantías':             'c-escudo',
 };
 
 /**

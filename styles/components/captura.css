@@ -6527,6 +6527,24 @@ html[data-teclado] .form-papel--escribe.form-papel--letras .papel-teclado { disp
    ════════════════════════════════════════════════════════════ */
 #form-ingreso .ingreso-tejas { gap: 8px; }
 #form-ingreso .ingreso-teja { min-height: 80px; padding: 8px 4px; }
+/* MEJ.2c (ADR 227 D4): fijos, variables y adicionales, cada grupo con su
+   rótulo a todo el ancho de la grilla y la frase que lo explica. */
+.ingreso-tejas__grupo {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: var(--fk-space-2) 2px 0;
+  font-size: 0.8125rem;
+  font-weight: var(--fk-font-bold);
+  color: var(--fk-text-secondary);
+}
+.ingreso-tejas__grupo:first-child { margin-top: 0; }
+.ingreso-tejas__grupo-s {
+  font-size: 0.75rem;
+  font-weight: var(--fk-font-regular);
+  color: var(--fk-text-muted);
+}
 
 /* ════════════════════════════════════════════════════════════
    GUI.6c (ADR 219 D8): "Agregar cuenta" entra al mismo progreso. Sus dos
