@@ -368,10 +368,11 @@
   .hero-guia__escritorio { display: none; }
 
   /* ── INPUTS - 16px font-size evita zoom autom. en iOS ──────── */
+  /* MEJ.3a (ADR 229 D2): nunca bajo 16 px, y crecen con la letra. */
   .input,
   textarea.input,
   .select {
-    font-size: 16px;
+    font-size: max(16px, var(--fk-text-base));
     min-height: 44px;
   }
   /* El input gigante de monto (ingreso puntual, monto hero FORM.1a) no debe
