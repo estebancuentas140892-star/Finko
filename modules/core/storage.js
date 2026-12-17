@@ -27,6 +27,15 @@ const SCHEMA_VERSION = 60;
 let _saveTimer = null;
 
 /**
+ * true tras borrar todo o restaurar un respaldo: la página se recarga y, hasta
+ * entonces, ningún save() escribe (Etapa 1, ADR 226 D1). Cancelar el guardado
+ * pendiente no alcanzaba: una tarea en segundo plano (el dólar del día, la
+ * nube) llamaba a save() en los 800 ms previos a la recarga, el `pagehide` lo
+ * escribía y la recarga resucitaba los datos borrados. `loadData()` lo reabre.
+ */
+let _sellado = false;
+
+/**
  * Límite conservador de caracteres (UTF-16) que asumimos para localStorage
  * (ADR 030). El cupo real por origen varía por navegador (típico ~5 MB) y la
  * contabilidad exacta (bytes vs. code units) no está estandarizada, así que
@@ -960,6 +969,7 @@ function _migrate(raw) {
  * Nunca lanza excepción al caller.
  */
 export function loadData() {
+  _sellado = false;
   const stored = localStorage.getItem(STORAGE_KEY);
 
   if (stored == null) {
@@ -984,6 +994,7 @@ export function loadData() {
  * Llamadas sucesivas reinician el temporizador - sólo el último estado se escribe.
  */
 export function save() {
+  if (_sellado) return;
   if (_saveTimer != null) clearTimeout(_saveTimer);
   _saveTimer = setTimeout(_flush, DEBOUNCE_MS);
 }
@@ -1024,6 +1035,7 @@ export function estadoCuota() {
 /** Escribe S a localStorage inmediatamente. Sólo se invoca desde el timer. */
 function _flush() {
   _saveTimer = null;
+  if (_sellado) return;
   const serializado = JSON.stringify(S);
   try {
     localStorage.setItem(STORAGE_KEY, serializado);
@@ -1114,6 +1126,8 @@ export function restaurarBlob(texto) {
   }
 
   _falloUltimoGuardado = false;
+  // Quien llama recarga: hasta entonces, nada escribe S encima del respaldo.
+  _sellado = true;
   return 'ok';
 }
 
@@ -1125,10 +1139,13 @@ export function restaurarBlob(texto) {
  *
  * Cancelar el guardado pendiente es parte del contrato: sin eso, un save()
  * agendado antes del borrado reescribía `fk_v1` en los 200 ms siguientes y la
- * recarga resucitaba los datos que el usuario acababa de borrar.
+ * recarga resucitaba los datos que el usuario acababa de borrar. Y sellar
+ * también (ADR 226 D1): un save() posterior, de una tarea en segundo plano,
+ * hacía lo mismo.
  */
 export function borrarTodo() {
   _cancelarPendiente();
+  _sellado = true;
   localStorage.clear();
   _falloUltimoGuardado = false;
   _ultimoNivelCuota = 'ok';

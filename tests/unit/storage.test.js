@@ -353,6 +353,10 @@ describe('_flush() - guardado que falla (cupo lleno, ADR 030)', () => {
 });
 
 describe('restaurarBlob() - importar respaldo (PERF.10)', () => {
+  // Un restaurarBlob() 'ok' sella el guardado hasta la recarga (ADR 226 D1):
+  // cada test arranca como una página recién cargada.
+  beforeEach(() => { loadData(); });
+
   it('escribe el blob bajo fk_v1 y devuelve ok', () => {
     const blob = JSON.stringify({ ...createInitialState(), onboarded: true });
 
@@ -440,6 +444,32 @@ describe('la fachada cancela el save() debounced pendiente (PERF.10)', () => {
     vi.advanceTimersByTime(500);
 
     expect(localStorage.getItem(STORAGE_KEY)).toBeNull();
+  });
+
+  it('borrarTodo(): un save() posterior, antes de la recarga, tampoco escribe (ADR 226 D1)', () => {
+    loadData();
+    borrarTodo();
+    S.perfil.nombre = 'El dólar del día llegó tarde';
+    save();
+    vi.advanceTimersByTime(500);
+    _flushNow(); // el `pagehide` de la recarga
+    expect(localStorage.getItem(STORAGE_KEY)).toBeNull();
+  });
+
+  it('restaurarBlob(): un save() posterior no pisa el respaldo; loadData() reabre el guardado', () => {
+    loadData();
+    const blob = JSON.stringify({ ...createInitialState(), onboarded: true });
+    expect(restaurarBlob(blob)).toBe('ok');
+    save();
+    vi.advanceTimersByTime(500);
+    _flushNow();
+    expect(localStorage.getItem(STORAGE_KEY)).toBe(blob);
+
+    loadData();
+    S.perfil.nombre = 'Tras recargar';
+    save();
+    vi.advanceTimersByTime(500);
+    expect(JSON.parse(localStorage.getItem(STORAGE_KEY)).perfil.nombre).toBe('Tras recargar');
   });
 });
 

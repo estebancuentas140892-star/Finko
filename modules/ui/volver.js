@@ -23,6 +23,11 @@
  * 3. Si la sección ya trae un volver propio que apunta al mismo origen (las
  *    hijas de Ahorro), no se agrega otro: el propio pasa a volver atrás.
  *
+ * 4. Al volver a Finko tras 30 minutos o más en segundo plano, abre Inicio
+ *    arriba, como las apps de los bancos (Etapa 1, ADR 226 D2). Antes de eso
+ *    sigue donde estaba. Si hay una hoja abierta o un campo en edición, no
+ *    se mueve: perder lo que se estaba escribiendo es peor que no volver.
+ *
  * Solo móvil (< 1024px): en escritorio el scroll y los volver siguen como
  * estaban. El perfil niño no usa hashes, así que esto no lo toca.
  *
@@ -83,10 +88,17 @@ const _anclaPorEntrada = new Map();
 /** Momentos en que se reintenta la recuperación mientras la lista se pinta. */
 const REINTENTOS_MS = [120, 300, 700];
 
+/** Tiempo fuera de la app a partir del cual se vuelve a Inicio (ADR 226 D2). */
+export const UMBRAL_INICIO_MS = 30 * 60 * 1000;
+
+/** Campos que, con el foco puesto, indican que el usuario está escribiendo. */
+const CAMPO_EN_EDICION = 'input, textarea, select, [contenteditable="true"]';
+
 let _secuencia = 0;
 let _toque = null;          // { desde, t } del último toque en contenido
 let _rafScroll = 0;
 let _restauracion = 0;      // turno vigente; un toque del usuario lo cancela
+let _ocultaDesde = 0;       // Date.now() al pasar a segundo plano; 0 si visible
 
 // ── PURAS ────────────────────────────────────────────────────────
 
@@ -107,6 +119,18 @@ export function clasificarLlegada(estado, toque, hash, ahora) {
     ? toque.desde
     : null;
   return { tipo: 'nueva', origen };
+}
+
+/**
+ * Decide si, al volver del segundo plano, Finko abre Inicio arriba. Pura.
+ *
+ * @param {number} msFuera Tiempo que la app estuvo oculta.
+ * @param {boolean} hayHoja Hay un diálogo u hoja abierta.
+ * @param {boolean} editando Hay un campo de texto con el foco.
+ * @returns {boolean}
+ */
+export function debeVolverAInicio(msFuera, hayHoja, editando) {
+  return msFuera >= UMBRAL_INICIO_MS && !hayHoja && !editando;
 }
 
 /**
@@ -280,6 +304,30 @@ function _alTocar(e) {
   _toque = { desde: _hashActual(), t: performance.now() };
 }
 
+/**
+ * Al pasar a segundo plano anota la hora; al volver, si pasó el umbral, lleva
+ * a Inicio arriba. `location.replace` y no un hash nuevo: el gesto de volver
+ * no debe regresar a la pantalla que se dejó hace media hora.
+ */
+function _alCambiarVisibilidad() {
+  if (document.visibilityState === 'hidden') {
+    _ocultaDesde = Date.now();
+    return;
+  }
+  const desde = _ocultaDesde;
+  _ocultaDesde = 0;
+  if (!desde || !_esMovil() || document.body.classList.contains('kid')) return;
+  const hayHoja = document.querySelector('.modal-overlay[data-open]') !== null;
+  const editando = document.activeElement?.matches?.(CAMPO_EN_EDICION) === true;
+  if (!debeVolverAInicio(Date.now() - desde, hayHoja, editando)) return;
+  if (_hashActual() === 'dash') {
+    _restauracion += 1;
+    _saltar(0);
+  } else {
+    location.replace('#dash');
+  }
+}
+
 function _ajustarRestauracion() {
   if ('scrollRestoration' in history) {
     history.scrollRestoration = _esMovil() ? 'manual' : 'auto';
@@ -304,6 +352,7 @@ export function initVolver() {
   document.addEventListener('click', _alTocar, true);
   window.addEventListener('hashchange', _alLlegar);
   window.addEventListener('scroll', _alHacerScroll, { passive: true });
+  document.addEventListener('visibilitychange', _alCambiarVisibilidad);
   // Si el usuario ya está moviendo la pantalla, la recuperación se suelta.
   const soltar = () => { _restauracion += 1; };
   for (const tipo of ['touchstart', 'wheel', 'keydown']) {

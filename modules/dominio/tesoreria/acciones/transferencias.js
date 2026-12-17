@@ -118,7 +118,7 @@ function _actualizarHintGMF() {
   if (monto <= 0) hint.textContent = 'Escribe el monto para ver si paga 4x1000.';
   else if (mismoBanco) hint.textContent = `Entre tus cuentas de ${origen.banco} no se paga 4x1000.`;
   else if (costo > 0) hint.textContent = `Se descontarán ${f(costo)} de 4x1000, además de los ${f(monto)} que ${_esRetiro() ? 'sacas' : 'transfieres'}.`;
-  else if (regimen.tipo === 'sin-definir') hint.textContent = `No se descuenta 4x1000: dinos en Mis cuentas si ${origen.nombre} es tu cuenta marcada.`;
+  else if (regimen.tipo === 'sin-definir') hint.textContent = `No se descuenta 4x1000: dinos en Mis cuentas si ${origen.nombre} está exenta.`;
   else hint.textContent = `No paga 4x1000: ${origen.nombre} aún no llega al tope exento del mes.`;
 }
 

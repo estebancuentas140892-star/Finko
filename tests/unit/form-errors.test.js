@@ -161,6 +161,18 @@ describe('mostrarErroresForm() - cada formulario llama distinto a su campo (ADR 
     expect(form.querySelector('[name="nombre"]').hasAttribute('aria-invalid')).toBe(false);
   });
 
+  it('Etapa 1 (ADR 226 D3): "exenta del 4x1000" lleva el error a la pregunta del 4x1000', () => {
+    document.body.innerHTML = `
+      <form id="g">
+        <div class="form-group"><input name="nombre" /></div>
+        <div class="form-group"><input type="radio" name="exenta4x1000" value="si" /><input type="radio" name="exenta4x1000" value="no" /></div>
+      </form>`;
+    const form = document.getElementById('g');
+    mostrarErroresForm(form, ['Dinos si esta cuenta está exenta del 4x1000.']);
+    expect(form.querySelectorAll('.form-group')[1].querySelector('.form-error')?.textContent).toBe('Dinos si esta cuenta está exenta del 4x1000.');
+    expect(form.querySelector('[name="nombre"]').hasAttribute('aria-invalid')).toBe(false);
+  });
+
   it('un campo oculto dentro de su grupo pone el error en el grupo sin marcarse', () => {
     document.body.innerHTML = `
       <form id="c">

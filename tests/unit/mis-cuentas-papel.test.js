@@ -367,7 +367,17 @@ describe('MCD.1c: agregar en papel y la cuenta recién guardada (ADR 210 D3 a D5
       'cuenta-papel-banco', 'cuenta-papel-tipo', 'cuenta-papel-saldo', 'cuenta-papel-gmf',
       'cuenta-papel-cuota', 'cuenta-papel-llaves',
     ]);
-    expect(form.querySelector('[data-pregunta-id="gmf"]').dataset.pregunta).toBe('¿Es tu cuenta marcada del 4x1000?');
+    expect(form.querySelector('[data-pregunta-id="gmf"]').dataset.pregunta).toBe('¿Esta cuenta está exenta del 4x1000 (GMF)?');
+  });
+
+  it('Etapa 1 (ADR 226 D3): la pregunta del 4x1000 dice exenta, no marcada, y sus opciones también', () => {
+    document.body.innerHTML = renderFormCuenta();
+    const grupo = document.getElementById('form-group-4x1000');
+    expect(document.getElementById('cuenta-4x1000-label').textContent).toBe('¿Esta cuenta está exenta del 4x1000 (GMF)?');
+    const opciones = [...grupo.querySelectorAll('.chip-cat__label')].map(el => el.firstChild.textContent);
+    expect(opciones).toEqual(['Sí, está exenta', 'No está exenta']);
+    expect(grupo.dataset.falta).toBe('Dinos si esta cuenta está exenta del 4x1000.');
+    expect(grupo.textContent).not.toMatch(/marcada/i);
   });
 
   it('la cuenta marcada como nueva va primero, con "Nueva", hasta que se desmarca', () => {

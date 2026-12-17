@@ -24,6 +24,7 @@ import { textoCotizacion } from '../../infra/cotizaciones.js';
 import { textoTasa } from '../../infra/monedas.js';
 import { estadoNube } from './nube.js';
 import { textoFamilia } from '../../ui/hoja-perfil.js';
+import { htmlCompartirFinko, puedeCompartir, enlaceFinko } from '../../ui/compartir-finko.js';
 
 // ── FORMATO DE MONTOS EN CAPTURA (B4/R16) ────────────────────────
 //
@@ -52,7 +53,7 @@ export function renderPanelConfig() {
       ${_grupo('Familia',     [htmlFamilia(ninos(), hoy())])}
       ${_grupo('Tus datos',   [htmlNube(estadoNube()), _renderDatos(), _renderTasasEnInternet()])}
       ${_grupo('Impuestos',   [_renderImpuestos()])}
-      ${_grupo('Información', [_renderLegal(), _renderAcercaDe()])}
+      ${_grupo('Información', [_renderCompartir(), _renderLegal(), _renderAcercaDe()])}
     `;
     return;
   }
@@ -91,6 +92,7 @@ export function renderPanelConfig() {
       _fila('actualizar', _renderActualizar(), 'Busca si hay una versión nueva', { icono: 'refresh' }),
     ])}
     ${_grupo('Información', [
+      _fila('compartir', _renderCompartir(), 'Recomiéndala a alguien', { icono: 'compartir' }),
       _fila('legal', _renderLegal(), `${DOCUMENTOS_LEGALES.length} documentos`, { icono: 'doc' }),
       _fila('acerca', _renderAcercaDe(), `Versión ${APP_VERSION}`, { icono: 'info' }),
     ])}
@@ -1063,9 +1065,33 @@ function _renderDatos() {
         <button class="btn btn-danger" data-action="resetear-app">
           ${icon('trash')} Borrar todos mis datos
         </button>
-        <p class="config-danger__desc">Gastos, cuentas, metas y compromisos de ${aqui}. No se puede deshacer.</p>
+        <p class="config-danger__desc">Gastos, cuentas, metas y compromisos de ${aqui}. No se puede deshacer; antes de borrar, Finko te ofrece descargar un respaldo.</p>
       </div>
     </section>`;
+}
+
+/**
+ * Lo que se va al borrar todo, en la tarjeta de la hoja (ADR 226 D1): un
+ * renglón por colección con su ícono y su cuenta, con la forma de los efectos
+ * de "¿Eliminar la cuenta?" (`.confirm__efectos`, MCD.1b). Sin registros, una
+ * sola línea.
+ *
+ * @param {Array<{ id: string, icono: string, texto: string }>} resumen `resumenParaBorrar(S)`.
+ * @returns {string}
+ */
+export function htmlResumenBorrado(resumen) {
+  const filas = resumen.length > 0
+    ? resumen.map(r => `
+            <span class="confirm__efecto" data-borra="${_esc(r.id)}">
+              <span class="confirm__efecto-ico confirm__efecto-ico--peligro" aria-hidden="true">${icon(r.icono)}</span>
+              <span class="confirm__efecto-t">${_esc(r.texto)}</span>
+            </span>`).join('')
+    : `
+            <span class="confirm__efecto">
+              <span class="confirm__efecto-t">Todavía no tienes registros: se borran tu nombre y tus ajustes.</span>
+            </span>`;
+  return `<span class="confirm__efectos">${filas}
+          </span>`;
 }
 
 /**
@@ -1107,6 +1133,11 @@ function _renderLegal() {
         </ul>
       </details>
     </section>`;
+}
+
+/** "Comparte Finko" (Etapa 1, ADR 226 D4): el enlace de la app, sin datos tuyos. */
+function _renderCompartir() {
+  return htmlCompartirFinko({ puede: puedeCompartir(), url: enlaceFinko(location.origin) });
 }
 
 /**

@@ -29,7 +29,7 @@ import {
 import { pedirContrasenaRespaldo } from '../../ui/contrasena-respaldo.js';
 import { abrirModal } from '../../ui/modales.js';
 import { toggleTheme } from '../../ui/shell.js';
-import { renderPanelConfig, renderModalFiscal, desdeMiles, textoUltimoRespaldo, alternarFila } from './view.js';
+import { renderPanelConfig, renderModalFiscal, desdeMiles, textoUltimoRespaldo, alternarFila, htmlResumenBorrado } from './view.js';
 import { gastosACSV } from '../export/logic.js';
 import { documentoLegalPorId, cargarDocumentoLegal, VERSION_LEGAL } from './legal.js';
 import { validarPin, crearBloqueo, verificarPin, limpiarFallos } from './bloqueo.js';
@@ -39,6 +39,8 @@ import { mostrarToast } from '../../ui/toast.js';
 import { hayNinos } from '../../infra/perfiles.js';
 import { initFamilia } from './familia.js';
 import { initNube } from './nube.js';
+import { leerSesion } from '../../infra/nube.js';
+import { resumenParaBorrar, PALABRA_BORRAR_TODO } from './borrado.js';
 
 // ── CONFIRMACIÓN VISIBLE DE GUARDADO (R14/R15) ───────────────────
 //
@@ -69,8 +71,22 @@ function _confirmarGuardado(id) {
 // ── HANDLERS DE ACCIÓN ───────────────────────────────────────────
 
 async function _exportarDatos() {
-  const ok = await confirmarPin();
-  if (!ok) return;
+  await _descargarRespaldo();
+}
+
+/**
+ * Descarga el respaldo completo (`finko-backup-<fecha>.json`, o el cifrado si
+ * la persona lo activó, CFG.4c) y sella `ultimoRespaldoISO`.
+ *
+ * Etapa 1 ([ADR 226](../../../docs/DECISIONS/226-proteger-y-arrancar-bien.md) D1):
+ * "Borrar todos mis datos" lo llama antes de borrar, con el PIN ya pedido.
+ *
+ * @param {{ pedirPin?: boolean }} [opciones] `pedirPin: false` cuando quien
+ *   llama ya confirmó el PIN.
+ * @returns {Promise<boolean>} true si el archivo salió.
+ */
+async function _descargarRespaldo({ pedirPin = true } = {}) {
+  if (pedirPin && !(await confirmarPin())) return false;
 
   // Cifrado opcional (CFG.4c, ADR 043 D2.3). El PIN de arriba autoriza la
   // acción dentro de la app; esta contraseña abre el archivo. Son secretos
@@ -79,7 +95,7 @@ async function _exportarDatos() {
   let contrasena = null;
   if (cifrar) {
     contrasena = await pedirContrasenaRespaldo({ modo: 'crear' });
-    if (contrasena === null) return; // canceló: no se exporta nada.
+    if (contrasena === null) return false; // canceló: no se exporta nada.
   }
 
   try {
@@ -107,9 +123,11 @@ async function _exportarDatos() {
     if (sello) sello.textContent = textoUltimoRespaldo(fecha).replace(/\.$/, '');
 
     announce('Datos exportados correctamente.');
+    return true;
   } catch (err) {
     console.error('[config] exportarDatos falló:', err);
     announce('No se pudo exportar. Intenta de nuevo.', 'assertive');
+    return false;
   }
 }
 
@@ -510,25 +528,32 @@ function _wireLegalLinks() {
 }
 
 async function _resetearApp() {
-  // ADR 136 D3: qué se borra, en frase; sin respaldo, el aviso con su
-  // salida: "Guardar respaldo primero" cierra la hoja y guarda el respaldo.
-  const sinRespaldo = !S.config?.ultimoRespaldoISO;
+  // ADR 226 D1 (amplía el ADR 136 D3): lo que se va, contado; un respaldo
+  // que se descarga solo antes de borrar (la casilla viene marcada); la
+  // palabra ELIMINAR; y el PIN si hay candado. Con la nube activa, la hoja
+  // dice que la copia de allá no se borra.
   const aqui = window.matchMedia?.('(max-width: 1023.98px)').matches === true ? 'este teléfono' : 'este dispositivo';
+  const conNube = leerSesion() !== null;
+  const respaldo = { texto: 'Descargar un respaldo antes de borrar', marcada: true };
   const ok = await confirmar({
     titulo:         '¿Borrar todos tus datos?',
-    mensaje:        `Se borran tus gastos, cuentas, metas, reservas, compromisos y préstamos de ${aqui}. No se puede deshacer.`,
-    confirmarTexto: 'Sí, borrar todo',
+    mensaje:        `Se borra todo lo tuyo de ${aqui} y no se puede deshacer.${conNube
+      ? ' Tu copia en la nube no se borra: para eso usa «Borrar de la nube» en Copia en la nube.' : ''}`,
+    tarjeta:        htmlResumenBorrado(resumenParaBorrar(S)),
+    confirmarTexto: 'Borrar todo',
     peligroso:      true,
-    aviso:          sinRespaldo ? {
-      titulo: 'Nunca has guardado un respaldo',
-      texto:  'Si cambias de opinión después, no habrá cómo recuperarlos.',
-      accion: 'Guardar respaldo primero',
-    } : null,
+    icono:          'trash',
+    apilado:        true,
+    palabra:        PALABRA_BORRAR_TODO,
+    casilla:        respaldo,
   });
-  if (ok === 'aviso') { await _exportarDatos(); return; }
   if (ok !== true) return;
-  const okPin = await confirmarPin();
+  const okPin = await confirmarPin({ mensaje: 'Escribe tu PIN para borrar todos tus datos.' });
   if (!okPin) return;
+  if (respaldo.marcada && !(await _descargarRespaldo({ pedirPin: false }))) {
+    announce('No se borró nada: el respaldo no se pudo descargar.', 'assertive');
+    return;
+  }
   borrarTodo();
   announce('App reseteada. Recargando…');
   setTimeout(() => location.reload(), 800);

@@ -8,7 +8,7 @@
  */
 
 import { S } from '../../../core/state.js';
-import { regimenGMF, esBajoMonto, textoRegimenGMF, TOPE_GMF_MARCADA } from '../../../infra/gmf.js';
+import { regimenGMF, esBajoMonto, textoRegimenGMF, TOPE_GMF_MARCADA, AYUDA_GMF_EXENTA } from '../../../infra/gmf.js';
 import { f, hoy, esc as _esc } from '../../../infra/utils.js';
 import { icon, emptyArt } from '../../../infra/icons.js';
 import { htmlTinoSol } from '../../../infra/ilustraciones.js';
@@ -362,7 +362,7 @@ export function htmlDetalleCuenta(cuenta) {
   if (!efectivo) {
     const regimen = regimenGMF(cuenta);
     const marcada = regimen.tipo === 'exenta' && !esBajoMonto(cuenta);
-    const gmfRotulo = marcada ? '4x1000 · tu cuenta marcada' : '4x1000';
+    const gmfRotulo = marcada ? '4x1000 · tu cuenta exenta' : '4x1000';
     const gmfValor = marcada ? `Exenta hasta ${f(TOPE_GMF_MARCADA)} al mes` : (textoRegimenGMF(cuenta, f) || 'No aplica');
     filas.push(renglon('gmf', htmlFilaPapel({ icono: 'i-percent', rotulo: gmfRotulo, valor: gmfValor, chev: true }),
       { etiqueta: `${gmfRotulo}: ${gmfValor}. Cambiar` }));
@@ -755,7 +755,7 @@ function _htmlPapelCuenta() {
         ${corte('guiones')}
         <button type="button" class="papel__l papel__cifra" id="cuenta-papel-saldo" data-preguntas-ir="saldo" data-papel-de="saldo" data-papel-falta="cuánto tienes" data-papel-cifra></button>
         ${corte('guiones')}
-        <button type="button" class="papel__l papel__fila" id="cuenta-papel-gmf" data-preguntas-ir="gmf" data-papel-de="gmf" data-papel-falta="si es tu cuenta marcada del 4x1000"></button>
+        <button type="button" class="papel__l papel__fila" id="cuenta-papel-gmf" data-preguntas-ir="gmf" data-papel-de="gmf" data-papel-falta="si está exenta del 4x1000"></button>
         <button type="button" class="papel__l papel__fila" id="cuenta-papel-cuota" data-preguntas-ir="cuota" data-papel-de="cuota cuotaDia"></button>
         <button type="button" class="papel__l papel__fila" id="cuenta-papel-llaves" data-preguntas-ir="llaves" data-papel-de="llaves"></button>
         <div class="papel__extra" data-papel-extra></div>
@@ -787,7 +787,7 @@ export function renderFormCuenta() {
       ${htmlAyudaTino({
         id: 'cuenta-4x1000-ayuda',
         titulo: 'El 4x1000',
-        texto: `Es el impuesto de $4 por cada $1.000 que sacas o transfieres. Una sola cuenta puede ser la marcada, casi siempre la de nómina: no paga 4x1000 hasta ${f(TOPE_GMF_MARCADA)} al mes. Las demás pagan en cada retiro.`,
+        texto: `Es el impuesto de $4 por cada $1.000 que sacas o transfieres. Puedes inscribir en tu banco una sola cuenta como exenta, entre todos tus bancos; casi siempre es la de nómina. Esa no paga 4x1000 hasta ${f(TOPE_GMF_MARCADA)} al mes. Las demás pagan en cada retiro.`,
       })}
       ${htmlAyudaTino({
         id: 'cuenta-cuota-ayuda',
@@ -854,25 +854,25 @@ export function renderFormCuenta() {
         <input id="cuenta-saldo" name="saldo" class="input" type="text" inputmode="numeric" data-miles autocomplete="off" placeholder="0" value="0" />
       </div>
 
-      <div class="form-group" id="form-group-4x1000" data-pregunta="¿Es tu cuenta marcada del 4x1000?" data-pregunta-id="gmf" data-ayuda-tino="cuenta-4x1000-ayuda"
-           data-resumen="4x1000" data-falta="Dinos si es tu cuenta marcada exenta del 4x1000."
-           data-ayuda="Casi siempre es la de nómina. Solo puede haber una." hidden>
-        <span class="label" id="cuenta-4x1000-label">¿Es tu cuenta marcada exenta del 4x1000?</span>
+      <div class="form-group" id="form-group-4x1000" data-pregunta="¿Esta cuenta está exenta del 4x1000 (GMF)?" data-pregunta-id="gmf" data-ayuda-tino="cuenta-4x1000-ayuda"
+           data-resumen="4x1000" data-falta="Dinos si esta cuenta está exenta del 4x1000."
+           data-ayuda="Es la que inscribiste en tu banco, casi siempre la de nómina. Solo puede haber una." hidden>
+        <span class="label" id="cuenta-4x1000-label">¿Esta cuenta está exenta del 4x1000 (GMF)?</span>
         <div class="chips-cat chips-cat--2col" role="radiogroup" aria-labelledby="cuenta-4x1000-label">
           <label class="chip-cat cuenta-op">
             <input type="radio" name="exenta4x1000" value="si" class="chip-cat__radio" required />
             <span class="cuenta-op__ico" aria-hidden="true">${icon('check-circle')}</span>
-            <span class="chip-cat__label">Sí, es la marcada<span class="cuenta-op__sub">No paga 4x1000 hasta ${f(TOPE_GMF_MARCADA)} al mes</span></span>
+            <span class="chip-cat__label">Sí, está exenta<span class="cuenta-op__sub">No paga 4x1000 hasta ${f(TOPE_GMF_MARCADA)} al mes</span></span>
             <span class="cuenta-op__chev" aria-hidden="true">${icon('chevron-right')}</span>
           </label>
           <label class="chip-cat cuenta-op">
             <input type="radio" name="exenta4x1000" value="no" class="chip-cat__radio" />
             <span class="cuenta-op__ico cuenta-op__ico--gris" aria-hidden="true">${icon('percent')}</span>
-            <span class="chip-cat__label">No<span class="cuenta-op__sub">Paga 4x1000 en cada retiro</span></span>
+            <span class="chip-cat__label">No está exenta<span class="cuenta-op__sub">Paga 4x1000 en cada retiro</span></span>
             <span class="cuenta-op__chev" aria-hidden="true">${icon('chevron-right')}</span>
           </label>
         </div>
-        <p class="form-hint" id="cuenta-4x1000-hint">Casi siempre es la de nómina y solo puede haber una: no paga 4x1000 hasta ${f(TOPE_GMF_MARCADA)} al mes. Las demás pagan en cada retiro.</p>
+        <p class="form-hint" id="cuenta-4x1000-hint">${AYUDA_GMF_EXENTA}</p>
       </div>
 
       <!-- MCD.1d (ADR 210 D3): en el papel, "Agrega si quieres" abre la cuota
@@ -1025,8 +1025,8 @@ function _renderPreguntaMarcada() {
         <svg class="icon" aria-hidden="true"><use href="#i-percent"/></svg>
       </span>
       <div class="gmf-insight__body">
-        <p class="gmf-insight__title">¿Cuál es tu cuenta marcada exenta del 4x1000?</p>
-        <p class="gmf-insight__desc">Dínoslo para descontar el 4x1000 como tu banco: la marcada no lo paga hasta ${f(TOPE_GMF_MARCADA)} al mes.</p>
+        <p class="gmf-insight__title">¿Cuál de tus cuentas está exenta del 4x1000?</p>
+        <p class="gmf-insight__desc">Dínoslo para descontar el 4x1000 como tu banco: la exenta no lo paga hasta ${f(TOPE_GMF_MARCADA)} al mes.</p>
         <button type="button" class="btn btn-secondary btn-sm" data-action="editar-cuenta" data-id="${_esc(pendiente.id)}">Revisar ${_esc(pendiente.nombre)}</button>
       </div>
     </div>`;

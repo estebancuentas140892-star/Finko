@@ -8,6 +8,8 @@
  *
  * No hay pantalla nueva ni lógica nueva:
  * - Cada fila lleva a su bloque de Ajustes, que ya existe.
+ * - "Comparte Finko" (ADR 226 D4) abre la hoja de compartir del sistema o,
+ *   sin ella, lleva a su bloque de Ajustes.
  * - "Pasarle el teléfono a {nombre}" usa el cambio de perfil de siempre
  *   (`entrarComo`, ADR 093 D1): de adulto a niño es libre, y volver pide el
  *   PIN en "¿Quién usa Finko?". Nada del adulto entra a la app del niño.
@@ -24,12 +26,14 @@ import { ninos, entrarComo } from '../infra/perfiles.js';
 import { leerSesion, leerToken, estadoSync, haceCuanto } from '../infra/nube.js';
 import { registrarAccion } from './actions.js';
 import { abrirModal, cerrarModal } from './modales.js';
+import { compartirFinko, puedeCompartir } from './compartir-finko.js';
 
 /** El bloque de Ajustes al que lleva cada fila: su título es el ancla. */
 const TITULO_BLOQUE = {
-  perfil:  'config-perfil-title',
-  familia: 'config-familia-title',
-  nube:    'config-nube-title',
+  perfil:    'config-perfil-title',
+  familia:   'config-familia-title',
+  nube:      'config-nube-title',
+  compartir: 'config-compartir-title',
 };
 
 // ── PURAS ────────────────────────────────────────────────────────
@@ -124,6 +128,8 @@ export function htmlHojaPerfil(d) {
     _fila({ icono: iconoCategoria('c-escudo'), dom: 'ahorro', titulo: 'Copia en la nube',
       sub: textoNube(d),
       datos: 'data-action="perfil-ir" data-bloque="nube"' }),
+    _fila({ icono: icon('compartir'), dom: 'metas', titulo: 'Comparte Finko', sub: 'Recomiéndala a alguien',
+      datos: 'data-action="perfil-compartir"' }),
     _fila({ icono: icon('ajustes'), dom: 'analisis', titulo: 'Ajustes', sub: 'PIN, avisos, respaldo y la app',
       datos: 'data-action="perfil-ir" data-bloque=""' }),
   ].join('');
@@ -185,6 +191,18 @@ export function initHojaPerfil() {
     _cerrarHoja(el);
     const bloque = el.dataset.bloque ?? '';
     if (bloque) window.addEventListener('hashchange', () => _irABloque(bloque), { once: true });
+    navigate('config');
+  });
+
+  // ADR 226 D4: con la hoja del sistema, un toque; sin ella, a "Comparte
+  // Finko" de Ajustes, que deja los destinos a la vista.
+  registrarAccion('perfil-compartir', (el) => {
+    _cerrarHoja(el);
+    if (puedeCompartir()) {
+      compartirFinko();
+      return;
+    }
+    window.addEventListener('hashchange', () => _irABloque('compartir'), { once: true });
     navigate('config');
   });
 

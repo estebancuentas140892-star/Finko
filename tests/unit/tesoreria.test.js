@@ -5683,7 +5683,7 @@ describe('htmlDetalleCuenta() (MCD.1b, ADR 210 D6)', () => {
       datosTransferencia: { llaves: [{ tipo: 'Celular', valor: '3001234567' }] },
     }));
     const gmf = document.querySelector('[data-paso="gmf"]');
-    expect(gmf.querySelector('.papel__k-chico').textContent).toBe('4x1000 · tu cuenta marcada');
+    expect(gmf.querySelector('.papel__k-chico').textContent).toBe('4x1000 · tu cuenta exenta');
     expect(gmf.querySelector('.papel__v-fila').textContent).toBe('Exenta hasta $18.330.900 al mes');
     const mas = [...document.querySelectorAll('.papel__mas')].map(b => [b.textContent.trim(), b.dataset.paso]);
     expect(mas).toEqual([['Cuota de manejo', 'Cuota de manejo'], ['Número de cuenta', 'Datos para que te consignen']]);

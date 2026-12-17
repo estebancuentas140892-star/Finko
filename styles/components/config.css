@@ -174,6 +174,37 @@
   font-weight: var(--fk-font-regular);
 }
 
+/* Etapa 1 (ADR 226 D4): "Comparte Finko". Tino y la frase lado a lado; los
+   destinos en dos columnas para que quepan desde 320px. */
+.compartir-finko__tino {
+  display: flex;
+  align-items: center;
+  gap: var(--fk-space-3);
+}
+
+.compartir-finko__tino .tino-sol {
+  flex: none;
+}
+
+.compartir-finko__txt {
+  margin: 0;
+  font-size: var(--fk-text-sm);
+  line-height: var(--fk-leading-relaxed);
+  color: var(--fk-text-secondary);
+}
+
+.compartir-finko__destinos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--fk-space-2);
+  max-width: 480px; /* en escritorio, del ancho de dos botones y no de la tarjeta */
+}
+
+.compartir-finko__destino {
+  justify-content: center;
+  min-width: 0;
+}
+
 /* Form de perfil */
 .config-form {
   display: flex;

@@ -139,7 +139,22 @@ function _onSubmitPaso2(form) {
   if (overlay) cerrarModal(overlay);
 
   renderAll();
+  _arrancarArriba();
   announce(`¡Bienvenido a Finko, ${_nombreTemp}!`);
+}
+
+/**
+ * Inicio arranca arriba al terminar el onboarding (Etapa 1, ADR 226 D2). En
+ * el teléfono, el teclado del paso del nombre podía dejar la página corrida
+ * hacia arriba al cerrarse: se suelta el foco del campo y se salta a 0, otra
+ * vez en el cuadro siguiente por si el teclado termina de bajar después.
+ */
+function _arrancarArriba() {
+  const activo = document.activeElement;
+  if (activo?.matches?.('input, textarea, select')) activo.blur();
+  const saltar = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  saltar();
+  window.requestAnimationFrame?.(saltar);
 }
 
 // ── TEMPLATES ────────────────────────────────────────────────────
