@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(documentos): LEC.4a, registrar como gasto desde un recibo · 2026-12-17
+
+[ADR 228](DECISIONS/228-lector-de-documentos-en-el-telefono.md) D9, fichas [documentos](contexto/documentos.md) y [gastos-registro](contexto/gastos-registro.md). Primera parte de la Etapa 4.
+- **"Registrar como gasto"** en el resultado del escáner, con "nada se guarda hasta que confirmes". Viaja por `registrar-abrir` a `nuevo-gasto`: cierra el escáner y abre el gasto, sin que `documentos/` importe `gastos/`.
+- **Qué se llena (`propuestaDeGasto`):** el total, la fecha (no una futura ni una dudosa), el lugar como nota (en una transferencia, el concepto o "Para...") y la categoría solo si el nombre del lugar la dice (droguería, supermercado, estación de servicio, restaurante, empresa de servicios). Sin total, en un contrato o en otra moneda no hay botón.
+- **En el teléfono:** con el total confirmado y la categoría puesta, abre el papel listo para "Guardar gasto"; si el total pide revisar o falta la categoría, empieza por el monto ya escrito y sigue el camino de siempre.
+- **En escritorio:** la fecha leída marca "Otra fecha". `_marcarFechaGasto()` reemplaza las mismas líneas de `_editarGasto()`.
+- Tests: 14 unitarios nuevos (`propuestaDeGasto`, el gasto en el teléfono y `documentos-registrar-gasto.test.js` de punta a punta) y un E2E del PDF al gasto guardado. E2E 948/950. SW v953 (v952 es de MEJ.3).
+
 ### feat(documentos): LEC.3, el lector entiende el recibo · 2026-12-17
 
 [ADR 228](DECISIONS/228-lector-de-documentos-en-el-telefono.md) D9, ficha [documentos](contexto/documentos.md). Etapa 3 del pedido de Esteban.

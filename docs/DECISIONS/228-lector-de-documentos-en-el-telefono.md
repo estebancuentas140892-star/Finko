@@ -1,6 +1,6 @@
 # ADR 228 - Lector de documentos en el teléfono, gratuito y sin nube
 
-**Estado:** Aceptada. D1 a D8 aplicadas en la Etapa 2 (motor y hoja del escáner, 2026-12-17). La Etapa 3 (2026-12-17) aplica la parte de D9 que propone los campos; el formulario prellenado (Etapa 4) y D10 (Etapa 5) siguen pendientes.
+**Estado:** Aceptada. D1 a D8 aplicadas en la Etapa 2 (motor y hoja del escáner, 2026-12-17). La Etapa 3 (2026-12-17) aplica la parte de D9 que propone los campos; la Etapa 4 abre el gasto prellenado (LEC.4a); faltan el pago de un fijo y el abono (LEC.4b) y D10 (Etapa 5).
 **Fecha:** 2026-12-17
 **Autores:** Esteban (pedido y reglas: solo herramientas gratuitas, ningún servicio con cobro por consumo ni tarjeta, ningún documento enviado a terceros, nada registrado sin confirmación, ninguna precisión inventada); Claude Opus 5.5 (auditoría, prueba y implementación).
 **Relación:** Agrega una fila a la hoja Registrar ([ADR 024](024-reorganizacion-navegacion-movil.md) D2) sin tocar su lógica de destinos. El almacenamiento de D10 es la base de la tarjeta MEJ.7 (adjuntos). Cambia la CSP de `vercel.json` (D7) y suma dependencias distribuidas con la app (D2, [SECURITY.md](../SECURITY.md)). Sin migración de datos: no escribe en `fk_v1`.
