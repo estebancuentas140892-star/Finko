@@ -146,4 +146,4 @@ Se listan solo para que una idea nueva de estas secciones no vuelva a generar un
 - Depende de : que ocurra una reforma
 - Modelo     : Ligero
 
-_(Desde el [ADR 225](DECISIONS/225-inflacion-y-usura-al-dia.md) D5, `IPC_OBSERVADO_POR_ANIO` ya no se carga cada enero: la inflación solo se muestra si llega de una fuente que se consulte sola.)_
+_(Desde IND.2b ([ADR 225](DECISIONS/225-inflacion-y-usura-al-dia.md) D5) no hay tabla de IPC que cargar cada enero: se borró, y la inflación solo se muestra si llega de una fuente que se consulte sola.)_

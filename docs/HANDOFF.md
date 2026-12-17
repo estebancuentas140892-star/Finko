@@ -13,7 +13,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7011/7011 (2026-12-17, IND.2b) |
+| Tests unitarios + integración | 7007/7007 (2026-12-17, IND.2b) |
 | Tests E2E | 923/924 (2026-12-17, IND.2b); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube.test.js` tiene intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -26,7 +26,7 @@
 ## 2. Últimas 5 tareas cerradas
 
 **IND.2a y 2b - inflación y usura al día, 2026-12-17**
-Reabre el ADR 004 ([ADR 225](DECISIONS/225-inflacion-y-usura-al-dia.md)): la usura llega sola de datos.gov.co, en Ajustes y en la deuda; la inflación, sin API, no se muestra. Regla 12: dato anual sin API, a mano; más frecuente sin API, no va. SW v946.
+Reabre el ADR 004 ([ADR 225](DECISIONS/225-inflacion-y-usura-al-dia.md)): la usura llega sola de datos.gov.co, en Ajustes y en la deuda; la inflación, sin API, no se muestra. Regla 12: dato anual sin API, a mano; más frecuente sin API, no va. SW v947.
 
 **IND.1 - valores al día, 2026-12-17**
 El dólar de hoy en Ajustes, "Valores al día", y el salario mínimo que sube solo en enero ([ADR 224](DECISIONS/224-valores-al-dia.md)). SW v944.

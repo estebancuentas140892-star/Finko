@@ -31,7 +31,7 @@ Cada valor se valida antes de guardarse (inflación entre -20 % y 100 %; usura e
 
 Ninguno de los dos tiene una cifra de respaldo: una tabla a mano de un dato que cambia cada mes se olvida y muestra un valor viejo como real (regla de D5).
 
-- **Inflación:** `inflacionHoy()` devuelve la de la fuente solo si es de hace a lo sumo dos meses; si no, `null`. Sin ella no hay fila en Ajustes e Inversiones dice solo cuánto crece el dinero, sin la rentabilidad real. `IPC_OBSERVADO_POR_ANIO` (cierre de diciembre) ya no se usa en la app.
+- **Inflación:** `inflacionHoy()` devuelve la de la fuente solo si es de hace a lo sumo dos meses; si no, `null`. Sin ella no hay fila en Ajustes e Inversiones dice solo cuánto crece el dinero, sin la rentabilidad real. `IPC_OBSERVADO_POR_ANIO` (cierre de diciembre) e `INFLACION_OBJETIVO` se borraron de `constants.js`.
 - **Usura:** `usuraHoy()` devuelve la cifra oficial solo entre `desde` y `hasta`; fuera de eso, `null`. Sin usura no hay fila en Ajustes ni aviso en la deuda: es imposible mostrar una usura vieja como vigente, que era el riesgo del ADR 004.
 
 ### D4. Dónde se ve
