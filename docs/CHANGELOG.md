@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(niveles): NIV.1, niveles de experiencia y Análisis en Principiante · 2026-12-17
+
+[ADR 230](DECISIONS/230-niveles-de-experiencia.md) (acota el ADR 003 en Avanzado, reabre la nota 1 del D3 del ADR 024), ficha nueva [niveles](contexto/niveles.md). Pedido directo de Esteban; aprobó la propuesta "Finko: niveles de experiencia" con sus cinco recomendaciones en una tarjeta.
+- **Una tabla, un dato, un evento:** `infra/nivel.js` (`_PIEZAS` + `ve()`), `config.nivel` sin bump de schema (ausente = Intermedio, que es Finko de antes) y `nivel:cambio`. Una pieza fuera de la tabla se ve en todos los niveles.
+- **Elegir:** paso nuevo del onboarding entre los documentos y la primera cuenta ("¿Cómo quieres usar Finko?"); sin elegir queda Principiante. En Ajustes, "Cómo ves Finko" (teléfono: "Tú y tu familia"; escritorio: "Tu cuenta"), lejos del grupo que edita MEJ.3.
+- **Análisis en Principiante:** "tu mes en tres respuestas" (cuánto te entró, cuánto gastaste, en qué se fue), en pesos y sin porcentajes, igual en teléfono y escritorio. "Te quedan" solo con ingresos anotados. "Ver el análisis completo" abre el de siempre con una franja para volver; vale mientras sigas en Análisis.
+- **Quien ya usaba Finko** sigue en Intermedio y Novedades (953, "Finko a tu medida") le cuenta que puede elegir. Avanzado ve por ahora lo de Intermedio y Ajustes lo dice.
+- Tests: 25 unitarios (`niveles.test.js`) y 4 E2E (`niveles.test.js`); `smoke` y `primera-cuenta-e-ingresos` tocan el paso del nivel; `tino-bienvenida` suma la clave 953. SW v953.
+
 ### feat(tesoreria): MEJ.2, primera cuenta e ingresos · 2026-12-17
 
 [ADR 227](DECISIONS/227-primera-cuenta-e-ingresos.md) (acota el ADR 080 D2), fichas [mis-cuentas](contexto/mis-cuentas.md) e [inicio](contexto/inicio.md). Etapa 2 de la nueva etapa de mejoras; Esteban aprobó que el "+" ofrezca ingresos.
