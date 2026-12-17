@@ -178,8 +178,10 @@ function _htmlMonto({ sugerencias, papel = false }) {
 function _htmlCategoria({ categoriaFija, papel = false }) {
   if (categoriaFija) return '';
   const personalizadas = S.categoriasPersonalizadas ?? [];
+  // ADR 229 D4: la propia archivada se esconde salvo si el gasto ya la tiene.
+  const archivadas = new Set(personalizadas.filter(c => c.archivada).map(c => c.nombre));
   const teja = (valor, etiqueta, simbolo, { mas = false, tono = null } = {}) => `
-        <label class="teja-op${mas ? ' teja-op--mas' : ''}">
+        <label class="teja-op${mas ? ' teja-op--mas' : ''}"${archivadas.has(valor) ? ' data-archivada' : ''}>
           <input type="radio" name="categoria" value="${_esc(valor)}" />
           <span class="teja-op__teja" aria-hidden="true"${tono ? ` style="--teja-tono:var(--fk-cat-${tono})"` : ''}>${iconoCategoria(simbolo)}</span>
           <span class="teja-op__t" data-teja-nombre>${_esc(etiqueta)}</span>

@@ -94,6 +94,7 @@ const CORE_ASSETS = [
   './modules/infra/distribuir-pago.js',
   './modules/infra/animate.js',
   './modules/infra/cifra-que-cabe.js',
+  './modules/infra/categorias-propias.js',
   './modules/infra/notificaciones.js',
   './modules/infra/sw-register.js',
   './modules/infra/actualizacion.js',
@@ -243,6 +244,8 @@ const CORE_ASSETS = [
   './modules/dominio/config/bloqueo.js',
   './modules/dominio/config/familia.js',
   './modules/dominio/config/familia-view.js',
+  './modules/dominio/config/categorias.js',
+  './modules/dominio/config/categorias-view.js',
   './modules/dominio/config/nube.js',
   './modules/dominio/config/nube-view.js',
 

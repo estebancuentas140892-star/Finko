@@ -40,6 +40,7 @@ import { mostrarToast } from '../../ui/toast.js';
 import { hayNinos } from '../../infra/perfiles.js';
 import { initFamilia } from './familia.js';
 import { initNube } from './nube.js';
+import { initCategorias } from './categorias.js';
 import { leerSesion } from '../../infra/nube.js';
 import { resumenParaBorrar, PALABRA_BORRAR_TODO } from './borrado.js';
 
@@ -773,6 +774,7 @@ async function _quitarCandado(e) {
 export function initConfig() {
   initFamilia({ repintar: () => renderSmart(_inyectarPanel, 'config') });
   initNube({ repintar: () => renderSmart(_inyectarPanel, 'config') });
+  initCategorias({ repintar: () => renderSmart(_inyectarPanel, 'config') });
   registrarAccion('exportar-datos',         _exportarDatos);
   registrarAccion('importar-datos',         _abrirImportadorDatos);
   registrarAccion('exportar-gastos-csv',    _exportarGastosCSV);

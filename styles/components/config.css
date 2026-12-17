@@ -452,6 +452,85 @@
   color: var(--fk-text-primary);
 }
 
+/* Tus categorías (MEJ.3b y 3c, ADR 229 D3 a D5): una fila por categoría
+   propia, que abre su ficha; la archivada, más tenue. */
+.cats-propias {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fk-space-2);
+  margin: 0 0 var(--fk-space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.cats-propias__fila {
+  display: flex;
+  align-items: center;
+  gap: var(--fk-space-3);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--fk-space-3);
+  border: 1px solid var(--fk-border-subtle);
+  border-radius: var(--fk-radius-lg);
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.cats-propias__fila .cat-teja { flex: none; }
+.cats-propias__fila--archivada .cat-teja { opacity: 0.55; }
+
+.cats-propias__textos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cats-propias__nombre {
+  overflow-wrap: anywhere;
+  font-weight: var(--fk-font-semibold);
+  color: var(--fk-text-primary);
+}
+
+.cats-propias__sub,
+.cats-propias__vacio {
+  font-size: var(--fk-text-sm);
+  color: var(--fk-text-secondary);
+}
+
+.cats-propias__vacio { margin: 0 0 var(--fk-space-3); }
+.cats-propias__flecha { flex: none; color: var(--fk-text-muted); }
+.cats-propias__nueva { margin-bottom: var(--fk-space-2); }
+
+/* La ficha y la hoja nueva, dentro de #modal-detalle-fila. */
+.cats-ficha {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fk-space-3);
+}
+
+.cats-ficha__sub {
+  margin: 0;
+  font-size: var(--fk-text-sm);
+  color: var(--fk-text-secondary);
+}
+
+.cats-ficha__seccion { min-width: 0; margin: 0; padding: 0; border: 0; }
+.cats-ficha .cats-ficha__segmento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.cats-ficha__acciones,
+.cats-ficha__pie {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fk-space-2);
+}
+
+.cats-ficha__acciones .btn,
+.cats-ficha__pie .btn { width: 100%; }
+.cats-ficha__borrar { color: var(--fk-danger-text); }
+
 /* Interruptores por sección de aviso (CFG.3c): mismo `.config-toggle` de
    arriba, uno por fila; solo agrega el layout que un <fieldset> no trae. */
 .config-avisos-tipos {

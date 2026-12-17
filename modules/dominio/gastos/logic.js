@@ -3,7 +3,7 @@
  * Sin DOM. Sin S directo. Testeable en Node/Vitest sin mocks de navegador.
  */
 
-import { CATEGORIAS_AGENDA, CATEGORIAS_AGENDA_RETIRADAS, CATEGORIAS_GASTO, CATEGORIAS_GASTO_USUARIO, ICONOS_CATEGORIA_PERSONALIZADA, SUBCATEGORIAS_GASTO, TARJETA_PREFIJO, iconoDeCategoriaGasto } from '../../core/constants.js';
+import { CATEGORIAS_GASTO_USUARIO, SUBCATEGORIAS_GASTO, TARJETA_PREFIJO, iconoDeCategoriaGasto } from '../../core/constants.js';
 import { hijoPorId } from '../../infra/taxonomia.js';
 import { f } from '../../infra/utils.js';
 import { UMBRAL_GASTO_HORMIGA, gastosHormiga, caracterDeGasto } from '../../infra/hormiga.js';
@@ -510,42 +510,11 @@ export function validarGasto(datos) {
 }
 
 /**
- * Valida una categoría personalizada nueva, de Gastos o de Gastos fijos
- * (TX.9b, extendida en CAT.3a): nombre no vacío, sin duplicar (sin
- * distinguir mayúsculas/tildes de más o de menos) ninguna categoría nativa
- * de los dos catálogos (`CATEGORIAS_GASTO`, `CATEGORIAS_AGENDA`) ni una ya
- * creada por el usuario, e ícono elegido del catálogo curado. El nombre es
- * único en toda la app, no por sección (ADR 058 D4): la resolución de
- * ícono es global y dos personalizadas homónimas serían indistinguibles.
- *
- * @param {{ nombre: string, icono: string }} datos
- * @param {{ nombre: string, icono: string }[]} existentes personalizadas ya guardadas
- * @returns {string[]}
+ * El validador de una categoría propia vive en `infra/categorias-propias.js`
+ * desde MEJ.3b (ADR 229 D3): Ajustes también lo usa y no puede importar este
+ * dominio. Se reexporta para quien ya lo pedía aquí.
  */
-export function validarCategoriaPersonalizada(datos, existentes = []) {
-  const errores = [];
-  const nombre = datos.nombre?.trim() ?? '';
-
-  if (!nombre) {
-    errores.push('Escribe un nombre para tu categoría.');
-  } else {
-    const normalizar = (s) => s.toLocaleLowerCase('es').normalize('NFD').replace(/\p{Diacritic}/gu, '');
-    const normalizado = normalizar(nombre);
-    const nativas = [...CATEGORIAS_GASTO, ...CATEGORIAS_AGENDA, ...CATEGORIAS_AGENDA_RETIRADAS].map(normalizar);
-    const propias = existentes.map(c => normalizar(c.nombre));
-    if (nativas.includes(normalizado) || propias.includes(normalizado)) {
-      errores.push('Ya tienes una categoría con ese nombre: usa otro.');
-    }
-  }
-
-  // La lista entera: los fijos validan acá también (GAS.10b solo filtra el selector).
-  const iconosValidos = new Set(ICONOS_CATEGORIA_PERSONALIZADA.map(i => i.icono));
-  if (!datos.icono || !iconosValidos.has(datos.icono)) {
-    errores.push('Elige un ícono para tu categoría.');
-  }
-
-  return errores;
-}
+export { validarCategoriaPersonalizada } from '../../infra/categorias-propias.js';
 
 // ── EFECTO SOBRE CUENTAS ─────────────────────────────────────────
 

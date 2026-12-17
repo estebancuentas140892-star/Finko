@@ -26,6 +26,7 @@ import { estadoNube } from './nube.js';
 import { textoFamilia } from '../../ui/hoja-perfil.js';
 import { htmlCompartirFinko, puedeCompartir, enlaceFinko } from '../../ui/compartir-finko.js';
 import { TAMANOS_LETRA, letraGuardada, tamanoLetra } from '../../ui/letra.js';
+import { htmlCategorias, estadoCategorias } from './categorias-view.js';
 
 // ── FORMATO DE MONTOS EN CAPTURA (B4/R16) ────────────────────────
 //
@@ -52,7 +53,7 @@ export function renderPanelConfig() {
       ${_grupo('La app',      [_renderTema(), _renderLetra(), _renderCentavos(), _renderAtajos(), _renderNotificaciones(), _renderInstalarApp(), _renderActualizar()])}
       ${_grupo('Tu cuenta',   [_renderPerfil(), _renderBloqueo()])}
       ${_grupo('Familia',     [htmlFamilia(ninos(), hoy())])}
-      ${_grupo('Tus datos',   [htmlNube(estadoNube()), _renderDatos(), _renderTasasEnInternet()])}
+      ${_grupo('Tus datos',   [htmlNube(estadoNube()), _renderDatos(), htmlCategorias(), _renderTasasEnInternet()])}
       ${_grupo('Impuestos',   [_renderImpuestos()])}
       ${_grupo('Información', [_renderCompartir(), _renderLegal(), _renderAcercaDe()])}
     `;
@@ -81,6 +82,7 @@ export function renderPanelConfig() {
     ${_grupo('Tus datos', [
       _fila('nube', htmlNube(nube), _estadoNube(nube), { icono: 'cloud', aviso: nube.eleccion || nube.sesion?.porDecidir === true }),
       _fila('datos', _renderDatos(), respaldo, { icono: 'archive', aviso: _respaldoPideAtencion(S.config?.ultimoRespaldoISO) }),
+      _fila('categorias', htmlCategorias(), estadoCategorias(), { icono: 'gastos' }),
       _fila('impuestos', _renderImpuestos(), 'Opcional', { icono: 'percent' }),
       _fila('tasas', _renderTasasEnInternet(), _estadoValores(), { icono: 'transferencia' }),
     ])}
