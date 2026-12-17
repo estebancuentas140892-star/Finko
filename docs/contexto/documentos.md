@@ -1,0 +1,49 @@
+# Ficha de contexto: el lector de documentos (escanear recibos)
+
+> Revisado: 2026-12-17 (LEC.2).
+
+> Leer recibos, facturas y comprobantes en el teléfono para registrar movimientos sin escribirlos ([ADR 228](../DECISIONS/228-lector-de-documentos-en-el-telefono.md)). Reglas de uso en [`README.md`](README.md).
+>
+> **Qué NO buscar acá:** el formulario de gasto que se prellena (`gastos-registro.md`); la hoja Registrar y sus tejas de destino (`sistema-visual.md`, navegación).
+
+---
+
+## El motor y la hoja del escáner
+
+- **Objetivo**          : leer una foto o un PDF en el teléfono, sin nube, y mostrar el texto con avisos de calidad. Nada se registra solo.
+- **Estado actual**     : en evolución (LEC). Etapa 2 aplicada: motor y hoja. Faltan la interpretación de campos (Etapa 3), el registro con confirmación (Etapa 4) y guardar documentos (Etapa 5).
+- **Verificado contra** : commit `0005175` (2026-12-17).
+
+**Dónde vive**
+
+| Pieza | Archivo | Ancla |
+|---|---|---|
+| Entrada en Registrar | `index.html` | `.registrar__escanear`, `data-target-action="escanear-abrir"` |
+| Hoja y los dos `input` de archivo | `index.html` | `#modal-escaner`, `#escaner-input-camara`, `#escaner-input-archivo` |
+| Acciones y ciclo de una lectura | `modules/dominio/documentos/index.js` | `initDocumentos()`, `_leer()`, `_turno`, `_cancelar()` |
+| Estados de la hoja | `modules/dominio/documentos/view.js` | `htmlInicioEscaner()`, `htmlLeyendo()`, `htmlResultado()`, `htmlErrorEscaner()` |
+| Mensajes de error y de calidad | `modules/dominio/documentos/view.js` | `MENSAJES_ERROR`, `CONSEJOS_CALIDAD`, `avisosDeLectura()` |
+| Lector: foto, PDF, QR, límites | `modules/dominio/documentos/motor.js` | `leerDocumento()`, `RUTAS_LECTOR`, `ErrorLector`, `MAX_BYTES` |
+| Mejora de imagen y calidad (puro) | `modules/dominio/documentos/imagen.js` | `tamanoParaLeer()`, `estirarContraste()`, `evaluarCalidad()` |
+| QR en un worker | `modules/dominio/documentos/qr-worker.js` | `onmessage` |
+| Caché del lector | `service-worker.js` | `LECTOR_CACHE`, `_desdeLector()`, `_purgarLectoresViejos()` |
+| Librerías y su huella | `vendor/` | `vendor/README.md`, `vendor/SHA256SUMS` |
+| CSP | `vercel.json` | `'wasm-unsafe-eval'` |
+| Estilos | `styles/components/domain.css` | bloque "ESCÁNER DE DOCUMENTOS", `.escaner__*` |
+
+**Recursos**: `i-camara` (nuevo) e `i-doc` del sprite; Tino `factura`, `con-lupa` y `pensando` (`htmlTinoSol`); `progress-bar` del sistema.
+
+**Dependencias y relaciones**: ninguna con otros dominios. Usa `ui/actions.js` (`registrarAccion`), `ui/modales.js` (`abrirModal`) e `infra/a11y.js` (`announce`). `registrar-abrir` cierra la hoja Registrar y llama `escanear-abrir`. El motor se carga con `import()` al abrir la hoja; Tesseract y PDF.js, solo al leer.
+
+**Riesgos**:
+- `RUTAS_LECTOR` arma las rutas con `new URL(..., _AQUI)`: el literal `import.meta.url` dentro de `new URL()` lo reescribe Vite en las pruebas y pierde `vendor/`.
+- Cambiar un archivo de `vendor/` exige regenerar `SHA256SUMS` y subir `LECTOR_CACHE`, o los teléfonos siguen con la copia vieja.
+- Sin `'wasm-unsafe-eval'` en la CSP el lector no arranca: `tests/e2e/escaner.test.js` lo prueba con las cabeceras de `vercel.json`.
+- En localhost el service worker no se registra (`infra/sw-register.js`): la prueba sin conexión lo registra a mano.
+- La fila de Registrar cambia la lista de etiquetas que espera `tests/e2e/registrar-destinos.test.js`.
+
+**Cambios pendientes**: verificar en un iPhone que `capture` abra la cámara con `Permissions-Policy: camera=()`; corrección de perspectiva (ADR 228 D3) si los recibos reales la piden.
+
+**Cambios realizados**: 2026-12-17 LEC.2 (`0005175`): motor, hoja del escáner, caché del lector y CSP (detalle en CHANGELOG).
+
+**Observaciones**: la precisión no está validada con recibos reales (ADR 228 D9); no se publican porcentajes hasta medirlos.

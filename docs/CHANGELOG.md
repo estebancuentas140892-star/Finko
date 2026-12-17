@@ -12,6 +12,17 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(documentos): LEC.2, el lector de recibos en el teléfono, motor y hoja del escáner · 2026-12-17
+
+[ADR 228](DECISIONS/228-lector-de-documentos-en-el-telefono.md), ficha nueva [documentos](contexto/documentos.md). Pedido directo de Esteban: escanear recibos y facturas con herramientas gratuitas, sin nube y sin registrar nada sin confirmación. LEC.1 fue la auditoría (informe con la arquitectura, sin cambios de código).
+- **Entrada:** "Escanear un recibo" al final de la hoja Registrar, en su propia lista: la lógica de tejas de 0, 1 o varios destinos no cambia, pero la lista de etiquetas que ve la persona suma una fila (`registrar-destinos.test.js` actualizado).
+- **Lectura:** foto o PDF. Un PDF con texto se lee con PDF.js sin OCR (exacto y rápido); uno escaneado o una foto pasa por la mejora de imagen con canvas y Tesseract en un worker. El QR de la factura electrónica se busca aparte. Esta rebanada muestra el texto leído; los campos llegan en LEC.3.
+- **Sin frenar el arranque:** el motor se importa al abrir la hoja y las librerías (unos 3,6 MB la primera foto) al leer. No están en el precache: el service worker las guarda en `fk-lector-1`, que sobrevive a los cambios de versión.
+- **CSP:** `script-src` suma `'wasm-unsafe-eval'`; sin ella Chromium no compila el WebAssembly del lector. `eval()` sigue bloqueado.
+- **Trampa de las pruebas:** Vite reescribe `new URL('literal', import.meta.url)` y perdía la carpeta `vendor/`; `motor.js` pasa la base por una variable (`_AQUI`).
+- **Legal:** licencias de terceros 1.5 (las cuatro librerías, Apache 2.0) y política de privacidad 4.6 (el documento se lee en el dispositivo), cambios menores.
+- Tests: 39 unitarios nuevos en 4 archivos (imagen, motor, vista y huella de `vendor/`) y 10 E2E (`escaner.test.js`: abrir, PDF sin OCR, formato rechazado, foto con la CSP de producción, el lector sin conexión y la hoja a 320, 360, 375, 393 y 430 px). E2E 936/938: falla el deslizar de `movil-mv2.test.js`, igual que en `main`, y uno de `smoke.test.js` pasó al reintento. Precisión con recibos reales: sin validar. SW v950 (v949 queda para MEJ.2, en otra rama).
+
 ### feat(config): MEJ.1, proteger tus datos y arrancar bien · 2026-12-17
 
 [ADR 226](DECISIONS/226-proteger-y-arrancar-bien.md), fichas [configuracion](contexto/configuracion.md), [mis-cuentas](contexto/mis-cuentas.md) e [inicio](contexto/inicio.md). Etapa 1 de la nueva etapa de mejoras que pidió Esteban (auditoría y plan por etapas aprobados en una tarjeta de decisión).

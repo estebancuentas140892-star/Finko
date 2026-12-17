@@ -11,7 +11,7 @@
 | Sección | Responde |
 |---|---|
 | [1. Visión general](#1-visión-general) | qué tipo de aplicación es y cómo se reparte en carpetas |
-| [2. Capas y responsabilidades](#2-capas-y-responsabilidades) | qué hace cada archivo de `core/`, `infra/` y `ui/`, y los 18 dominios |
+| [2. Capas y responsabilidades](#2-capas-y-responsabilidades) | qué hace cada archivo de `core/`, `infra/` y `ui/`, y los 19 dominios |
 | [3. Flujo de datos](#3-flujo-de-datos) | la secuencia invariante desde el clic hasta el re-render |
 | [4. Estado - Singleton `S`](#4-estado---singleton-s) | cómo se lee y se muta el estado, y qué está prohibido |
 | [5. Persistencia](#5-persistencia---storagejs) | `localStorage`, el debounce de `save()` y el patrón de migración |
@@ -40,7 +40,7 @@ Navegador
        ├─ core/          → Estado + persistencia + constantes
        ├─ infra/         → Utilidades transversales
        ├─ ui/            → Navegación + eventos + shell
-       └─ dominio/       → Lógica financiera por área (18 dominios)
+       └─ dominio/       → Lógica financiera por área (19 dominios)
 ```
 
 ---
@@ -148,7 +148,7 @@ dominio/nombre/
 
 Los barrels mantienen la API estable: tests y consumidores siguen importando de `logic.js`/`view.js` sin enterarse del corte. Los archivos nuevos deben agregarse al precache de `service-worker.js`.
 
-18 carpetas bajo `dominio/` (algunas sin `logic.js` porque son de solo lectura o coordinación):
+19 carpetas bajo `dominio/` (algunas sin `logic.js` porque son de solo lectura o coordinación):
 
 | Dominio | Área funcional | Notas |
 |---|---|---|
@@ -158,6 +158,7 @@ Los barrels mantienen la API estable: tests y consumidores siguen importando de 
 | `analisis/` | Salud financiera, patrimonio neto, gráficos, comparaciones | |
 | `apartados/` | Sobres para gastos previsibles (SOAT, impuestos, etc.) | |
 | `compromisos/` | Gastos fijos + deudas (Avalancha/Bola de nieve) + pago en lote (sección visible "Por pagar") | `view.js` partido en `views/` (alertas, dashboard, estrategia, estrategia-impacto, formularios, lista, lote); `logic.js` partido en `logic/` (modelo, alertas, estrategia, abonos), ambos con barrel |
+| `documentos/` | Lector de recibos (ADR 228) | `imagen.js` puro; `motor.js` llega con `import()` |
 | `config/` | Ajustes, perfil, exportar/importar backup completo | sin `logic.js` propio; suma `bloqueo.js` (candado con PIN) y `legal.js` (aceptación versionada) |
 | `export/` | Serialización de gastos a CSV (`gastosACSV`) | solo `logic.js`, sin UI propia (se invoca desde `config`) |
 | `gastos/` | Gastos variables, categorías, detector de hormigas | |
@@ -170,8 +171,6 @@ Los barrels mantienen la API estable: tests y consumidores siguen importando de 
 | `presupuesto/` | Límites de gasto (envelope budgeting) por categoría y por grupo financiero | |
 | `resumen/` | Card de resumen semanal en Inicio (agregación de solo lectura) | |
 | `tesoreria/` | Cuentas bancarias, ingresos, "Distribuir mi ingreso" (sección visible "Mis cuentas") | dividido por subsistema: `logic/`, `views/` y `acciones/` con `cuentas.js`, `ingresos.js`, `distribucion.js` y `transferencias.js` cada una; `logic.js`/`view.js` son barrels |
-
-> Para ubicar rápido qué archivo tocar por sección visible, estilos y test, ver la **sección 13 (mapa operativo)** de este mismo documento.
 
 ---
 
@@ -346,10 +345,8 @@ Una sola fuente: **Inter Variable**, self-hosted (`assets/fonts/inter-variable.w
 
 ## 9. PWA y Service Worker
 
-- `service-worker.js` implementa **cache-first**.
-- Al instalar: precachea `index.html`, todos los CSS, todos los JS, íconos y manifest.
-- Al activar: limpia caches viejos.
-- **Regla crítica:** cada vez que cambien assets (JS, CSS, HTML), bumpear `CACHE_NAME`.
+- **Cache-first.** Precachea HTML, CSS, JS, íconos y manifest; `vendor/` va a `fk-lector-*` al pedirse (ADR 228 D5).
+- **Regla crítica:** cada cambio de JS, CSS o HTML sube `CACHE_NAME`.
 
 ---
 
@@ -447,6 +444,7 @@ El dashboard (`#dash`) no tiene carpeta propia en `modules/dominio/`: es una com
 | Inversiones | `inversiones/` | los 3 estándar | `analysis.css` (bloque J.2a/J.2b/J.2c) | `inversiones.test.js` |
 | Análisis | `analisis/` | los 3 estándar | `analysis.css` (panel completo: bento, métricas, salud, patrimonio, proyección) | `analisis.test.js` |
 | Configuración | `config/` | `index.js`, `view.js`, `bloqueo.js`, `legal.js` (sin `logic.js` propio) | `config.css` (bloques CONFIGURACION y AGENDA) | `config.test.js`, `bloqueo.test.js` |
+| Escanear (hoja Registrar) | `documentos/` | `index.js`, `view.js`, `motor.js`, `imagen.js` | `domain.css` (ESCÁNER) | `documentos-*.test.js` |
 | *(sin sección propia)* | `export/` | `logic.js` (invocado desde `config`) | | `export.test.js` |
 | *(sin sección propia)* | `import/` | los 3 estándar | `charts.css` (bloque IMPORT CSV) | `import.test.js` |
 | Aprende (`#aprende` y `#modal-leccion`) | `aprende/` | los 3 estándar + `lecciones/` | `aprende.css`; overlay en `modals.css` | `aprende.test.js` |
