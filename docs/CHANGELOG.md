@@ -12,6 +12,17 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(documentos): LEC.3, el lector entiende el recibo · 2026-12-17
+
+[ADR 228](DECISIONS/228-lector-de-documentos-en-el-telefono.md) D9, ficha [documentos](contexto/documentos.md). Etapa 3 del pedido de Esteban.
+- **Qué encuentra:** total con hasta tres alternativas, subtotal, IVA o impoconsumo, propina, productos, fecha, hora, vencimiento, lugar, NIT, número de factura, referencia, medio de pago, moneda y CUFE. En una transferencia: para quién, desde, hacia, banco y concepto. En un contrato o pagaré solo el texto: no se interpretan cláusulas.
+- **El total:** gana el rótulo más fuerte (TOTAL A PAGAR antes que TOTAL, y este antes que VALOR); subtotal, impuestos, cambio, efectivo, propina, saldo y precio por galón no compiten. Sube a confianza alta solo si cuadra con algo: subtotal más impuestos (y propina), la suma de los productos, el QR o el texto exacto de un PDF. Sin rótulo, propone el mayor monto con "Revisa".
+- **No confunde con dinero** teléfonos, NIT, códigos ni años. El NIT pide revisar si su dígito no cuadra con el cálculo de la DIAN.
+- **Nada se inventa:** lo que no aparece dice "No lo encontré"; una fecha futura o una moneda extranjera piden revisar. Nada se registra: eso es LEC.4.
+- **`infra/lector-pesos.js`:** montos en formato colombiano y gringo (con la O por 0 y la l por 1 del OCR), fechas en números o con el mes en letras, horas y NIT. Puro y compartido: lo reusa MEJ.4.
+- **Hoja:** el total arriba, los datos en filas, productos y texto plegados. `logic.js` llega con el motor, no al arrancar.
+- Tests: 51 unitarios nuevos (`lector-pesos`, `documentos-logic` y la vista) y `escaner.test.js` comprueba total, lugar, fecha y productos con el PDF y con la foto. Las reglas se ajustaron con 7 recibos sintéticos leídos por el motor real; la precisión con recibos reales sigue sin validar (LEC.6). SW v951.
+
 ### feat(documentos): LEC.2, el lector de recibos en el teléfono, motor y hoja del escáner · 2026-12-17
 
 [ADR 228](DECISIONS/228-lector-de-documentos-en-el-telefono.md), ficha nueva [documentos](contexto/documentos.md). Pedido directo de Esteban: escanear recibos y facturas con herramientas gratuitas, sin nube y sin registrar nada sin confirmación. LEC.1 fue la auditoría (informe con la arquitectura, sin cambios de código).
@@ -22,6 +33,7 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 - **Trampa de las pruebas:** Vite reescribe `new URL('literal', import.meta.url)` y perdía la carpeta `vendor/`; `motor.js` pasa la base por una variable (`_AQUI`).
 - **Legal:** licencias de terceros 1.5 (las cuatro librerías, Apache 2.0) y política de privacidad 4.6 (el documento se lee en el dispositivo), cambios menores.
 - Tests: 39 unitarios nuevos en 4 archivos (imagen, motor, vista y huella de `vendor/`) y 10 E2E (`escaner.test.js`: abrir, PDF sin OCR, formato rechazado, foto con la CSP de producción, el lector sin conexión y la hoja a 320, 360, 375, 393 y 430 px). E2E 936/938: falla el deslizar de `movil-mv2.test.js`, igual que en `main`, y uno de `smoke.test.js` pasó al reintento. Precisión con recibos reales: sin validar. SW v950 (v949 queda para MEJ.2, en otra rama).
+
 ### feat(tesoreria): MEJ.2, primera cuenta e ingresos · 2026-12-17
 
 [ADR 227](DECISIONS/227-primera-cuenta-e-ingresos.md) (acota el ADR 080 D2), fichas [mis-cuentas](contexto/mis-cuentas.md) e [inicio](contexto/inicio.md). Etapa 2 de la nueva etapa de mejoras; Esteban aprobó que el "+" ofrezca ingresos.

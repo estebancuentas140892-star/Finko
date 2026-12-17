@@ -49,18 +49,17 @@
 
 #### LEC - Lector de recibos y documentos (pedido de Esteban del 2026-12-17)
 - Prioridad  : alta
-- Estado     : LEC.1 (auditoría) y LEC.2 (motor y hoja del escáner) cerradas, [ADR 228](../DECISIONS/228-lector-de-documentos-en-el-telefono.md); siguen LEC.3 a LEC.6, una a la vez
+- Estado     : LEC.1 a LEC.3 cerradas, [ADR 228](../DECISIONS/228-lector-de-documentos-en-el-telefono.md); siguen LEC.4 a LEC.6, una a la vez
 - Área       : ambos
 - Objetivo   : escanear recibos, facturas y comprobantes en el teléfono, gratis y sin nube, y registrar el movimiento solo con la confirmación de la persona.
 - Secciones  : Registrar, Gastos, Gastos fijos, Deudas y Movimientos
-- Archivos   : `modules/dominio/documentos/`, `modules/infra/lector-pesos.js` (nuevo en LEC.3), `vendor/`
+- Archivos   : `modules/dominio/documentos/`, `modules/infra/lector-pesos.js`, `vendor/`
 - Depende de : nada (LEC.6 necesita de 10 a 20 recibos reales de Esteban para medir la precisión)
 - Modelo     : capacidad alta, esfuerzo medio
 - Qué falta  :
-  1. LEC.3 Interpretación: total, fecha, lugar, NIT, número de factura, subtotal, impuestos y medio de pago, con el valor más probable y alternativas. `infra/lector-pesos.js` lo reusa MEJ.4.
-  2. LEC.4 Registrar con confirmación: gasto, pago de un fijo y abono a una deuda, prellenados desde el resultado.
-  3. LEC.5 Guardar documentos: el almacén `fk_adjuntos` en IndexedDB (ADR 228 D10), base de MEJ.7.
-  4. LEC.6 Calidad: juego de pruebas sintético, tiempos y memoria en teléfono, 320 a 430 px, sin conexión e informe final.
+  1. LEC.4 Registrar con confirmación: gasto, pago de un fijo y abono a una deuda, prellenados desde el resultado.
+  2. LEC.5 Guardar documentos: el almacén `fk_adjuntos` en IndexedDB (ADR 228 D10), base de MEJ.7.
+  3. LEC.6 Calidad: juego de pruebas sintético, tiempos y memoria en teléfono, 320 a 430 px, sin conexión e informe final.
 
 #### ORI.2 - Los dibujos nuevos de Tino (ADR 215 D7)
 - Prioridad  : media

@@ -92,6 +92,7 @@ Utilidades transversales sin dependencias de dominio.
 | `sugerencias-categoria.js` | Motor único de sugerencia por categoría ([ADR 044](DECISIONS/044-motor-unico-de-sugerencia-por-categoria.md)) |
 | `memo.js` | Memoización de derivaciones puras, invalidada por `state:change` |
 | `marcas.js` | Resolución de identidad de marca desde texto libre ([ADR 025](DECISIONS/025-logotipos-de-marca-y-tejas.md) D4) |
+| `lector-pesos.js` | Montos, fechas, horas y NIT en un texto leído (puro, ADR 228) |
 | `icon-picker.js` | Selector compacto de ícono para categorías y entidades personalizadas (CAT.2) |
 | `markdown.js` | Conversor mínimo de Markdown a HTML, solo el subconjunto que usan los documentos legales |
 | `hormiga.js` | Criterio único de gasto hormiga (tope y resumen del mes) |
@@ -158,7 +159,7 @@ Los barrels mantienen la API estable: tests y consumidores siguen importando de 
 | `analisis/` | Salud financiera, patrimonio neto, gráficos, comparaciones | |
 | `apartados/` | Sobres para gastos previsibles (SOAT, impuestos, etc.) | |
 | `compromisos/` | Gastos fijos + deudas (Avalancha/Bola de nieve) + pago en lote (sección visible "Por pagar") | `view.js` partido en `views/` (alertas, dashboard, estrategia, estrategia-impacto, formularios, lista, lote); `logic.js` partido en `logic/` (modelo, alertas, estrategia, abonos), ambos con barrel |
-| `documentos/` | Lector de recibos (ADR 228) | `imagen.js` puro; `motor.js` llega con `import()` |
+| `documentos/` | Lector de recibos (ADR 228) | `imagen.js` y `logic.js` puros; `motor.js` llega con `import()` |
 | `config/` | Ajustes, perfil, exportar/importar backup completo | sin `logic.js` propio; suma `bloqueo.js` (candado con PIN) y `legal.js` (aceptación versionada) |
 | `export/` | Serialización de gastos a CSV (`gastosACSV`) | solo `logic.js`, sin UI propia (se invoca desde `config`) |
 | `gastos/` | Gastos variables, categorías, detector de hormigas | |
@@ -444,7 +445,7 @@ El dashboard (`#dash`) no tiene carpeta propia en `modules/dominio/`: es una com
 | Inversiones | `inversiones/` | los 3 estándar | `analysis.css` (bloque J.2a/J.2b/J.2c) | `inversiones.test.js` |
 | Análisis | `analisis/` | los 3 estándar | `analysis.css` (panel completo: bento, métricas, salud, patrimonio, proyección) | `analisis.test.js` |
 | Configuración | `config/` | `index.js`, `view.js`, `bloqueo.js`, `legal.js` (sin `logic.js` propio) | `config.css` (bloques CONFIGURACION y AGENDA) | `config.test.js`, `bloqueo.test.js` |
-| Escanear (hoja Registrar) | `documentos/` | `index.js`, `view.js`, `motor.js`, `imagen.js` | `domain.css` (ESCÁNER) | `documentos-*.test.js` |
+| Escanear (hoja Registrar) | `documentos/` | `index.js`, `view.js`, `logic.js`, `motor.js`, `imagen.js` | `domain.css` (ESCÁNER) | `documentos-*.test.js` |
 | *(sin sección propia)* | `export/` | `logic.js` (invocado desde `config`) | | `export.test.js` |
 | *(sin sección propia)* | `import/` | los 3 estándar | `charts.css` (bloque IMPORT CSV) | `import.test.js` |
 | Aprende (`#aprende` y `#modal-leccion`) | `aprende/` | los 3 estándar + `lecciones/` | `aprende.css`; overlay en `modals.css` | `aprende.test.js` |

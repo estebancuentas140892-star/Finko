@@ -1,6 +1,6 @@
 # Ficha de contexto: el lector de documentos (escanear recibos)
 
-> Revisado: 2026-12-17 (LEC.2).
+> Revisado: 2026-12-17 (LEC.3).
 
 > Leer recibos, facturas y comprobantes en el teléfono para registrar movimientos sin escribirlos ([ADR 228](../DECISIONS/228-lector-de-documentos-en-el-telefono.md)). Reglas de uso en [`README.md`](README.md).
 >
@@ -8,11 +8,11 @@
 
 ---
 
-## El motor y la hoja del escáner
+## El motor, la hoja y lo que Finko encontró
 
-- **Objetivo**          : leer una foto o un PDF en el teléfono, sin nube, y mostrar el texto con avisos de calidad. Nada se registra solo.
-- **Estado actual**     : en evolución (LEC). Etapa 2 aplicada: motor y hoja. Faltan la interpretación de campos (Etapa 3), el registro con confirmación (Etapa 4) y guardar documentos (Etapa 5).
-- **Verificado contra** : commit `0005175` (2026-12-17).
+- **Objetivo**          : leer una foto o un PDF en el teléfono, sin nube, y mostrar lo que encontró (total, lugar, fecha y demás) con "Revisa" donde duda. Nada se registra solo.
+- **Estado actual**     : en evolución (LEC). Etapas 2 y 3 aplicadas: motor, hoja e interpretación. Faltan el registro con confirmación (Etapa 4) y guardar documentos (Etapa 5).
+- **Verificado contra** : commit `2c2fb18` (2026-12-17).
 
 **Dónde vive**
 
@@ -23,6 +23,9 @@
 | Acciones y ciclo de una lectura | `modules/dominio/documentos/index.js` | `initDocumentos()`, `_leer()`, `_turno`, `_cancelar()` |
 | Estados de la hoja | `modules/dominio/documentos/view.js` | `htmlInicioEscaner()`, `htmlLeyendo()`, `htmlResultado()`, `htmlErrorEscaner()` |
 | Mensajes de error y de calidad | `modules/dominio/documentos/view.js` | `MENSAJES_ERROR`, `CONSEJOS_CALIDAD`, `avisosDeLectura()` |
+| Lo que Finko encontró (total y filas) | `modules/dominio/documentos/view.js` | `_htmlHallado()`, `filasDelDocumento()`, `MEDIOS_PAGO` |
+| Interpretación de campos (puro) | `modules/dominio/documentos/logic.js` | `interpretarDocumento()`, `leerQrDian()`, `_NO_TOTAL` |
+| Montos, fechas, horas y NIT de un texto (puro, compartido) | `modules/infra/lector-pesos.js` | `buscarMontos()`, `buscarFechas()`, `buscarHoras()`, `leerNit()` |
 | Lector: foto, PDF, QR, límites | `modules/dominio/documentos/motor.js` | `leerDocumento()`, `RUTAS_LECTOR`, `ErrorLector`, `MAX_BYTES` |
 | Mejora de imagen y calidad (puro) | `modules/dominio/documentos/imagen.js` | `tamanoParaLeer()`, `estirarContraste()`, `evaluarCalidad()` |
 | QR en un worker | `modules/dominio/documentos/qr-worker.js` | `onmessage` |
@@ -33,7 +36,7 @@
 
 **Recursos**: `i-camara` (nuevo) e `i-doc` del sprite; Tino `factura`, `con-lupa` y `pensando` (`htmlTinoSol`); `progress-bar` del sistema.
 
-**Dependencias y relaciones**: ninguna con otros dominios. Usa `ui/actions.js` (`registrarAccion`), `ui/modales.js` (`abrirModal`) e `infra/a11y.js` (`announce`). `registrar-abrir` cierra la hoja Registrar y llama `escanear-abrir`. El motor se carga con `import()` al abrir la hoja; Tesseract y PDF.js, solo al leer.
+**Dependencias y relaciones**: ninguna con otros dominios. Usa `ui/actions.js` (`registrarAccion`), `ui/modales.js` (`abrirModal`), `infra/a11y.js` (`announce`) e `infra/marcas.js` (`resolverMarca`, el lugar). MEJ.4 reusa `infra/lector-pesos.js`. `registrar-abrir` cierra la hoja Registrar y llama `escanear-abrir`. El motor y `logic.js` se cargan con `import()` al abrir la hoja; Tesseract y PDF.js, solo al leer.
 
 **Riesgos**:
 - `RUTAS_LECTOR` arma las rutas con `new URL(..., _AQUI)`: el literal `import.meta.url` dentro de `new URL()` lo reescribe Vite en las pruebas y pierde `vendor/`.
@@ -41,9 +44,12 @@
 - Sin `'wasm-unsafe-eval'` en la CSP el lector no arranca: `tests/e2e/escaner.test.js` lo prueba con las cabeceras de `vercel.json`.
 - En localhost el service worker no se registra (`infra/sw-register.js`): la prueba sin conexión lo registra a mano.
 - La fila de Registrar cambia la lista de etiquetas que espera `tests/e2e/registrar-destinos.test.js`.
+- `logic.js` se ajustó con 7 recibos sintéticos (los de `documentos-logic.test.js`): con recibos reales puede fallar. Las palancas son los rótulos del total y `_NO_TOTAL`.
+- El total del QR de la DIAN manda sobre el del texto. Sin rótulo, el mayor monto se propone con "Revisa".
+- Cambiar el contrato de `lector-pesos.js` rompe al lector y a MEJ.4.
 
 **Cambios pendientes**: verificar en un iPhone que `capture` abra la cámara con `Permissions-Policy: camera=()`; corrección de perspectiva (ADR 228 D3) si los recibos reales la piden.
 
-**Cambios realizados**: 2026-12-17 LEC.2 (`0005175`): motor, hoja del escáner, caché del lector y CSP (detalle en CHANGELOG).
+**Cambios realizados**: 2026-12-17 LEC.2 (`0005175`): motor, hoja del escáner, caché del lector y CSP. 2026-12-17 LEC.3 (`2c2fb18`): interpretación de campos y su vista (detalle en CHANGELOG).
 
 **Observaciones**: la precisión no está validada con recibos reales (ADR 228 D9); no se publican porcentajes hasta medirlos.
