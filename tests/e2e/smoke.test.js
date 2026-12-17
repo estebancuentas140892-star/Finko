@@ -1084,6 +1084,12 @@ test.describe.serial('Onboarding', () => {
     await page.locator('#form-onboarding-legal input[name="acepto"]').check();
     await page.locator('#form-onboarding-legal button[type="submit"]').click();
 
+    // NIV.1 (ADR 230 D4): cómo quiere ver Finko. "Lo elijo después" deja
+    // Principiante, el más sencillo.
+    await expect(page.locator('#onboarding-nivel-titulo')).toHaveText('¿Cómo quieres usar Finko?');
+    await expect(page.locator('#onboarding .onboarding-nivel [data-nivel] .onboarding-quien__t')).toHaveText(['Principiante', 'Intermedio', 'Avanzado']);
+    await page.locator('#onboarding .onboarding-nivel [data-action="onboarding-nivel"]:not([data-nivel])').click();
+
     // MEJ.2b (ADR 227 D3): sin cuentas, Tino ofrece la primera; es opcional.
     await expect(page.locator('#onboarding-cuenta-titulo')).toHaveText('¡Listo, María Camila!');
     await page.locator('#onboarding [data-action="onboarding-despues"]').click();

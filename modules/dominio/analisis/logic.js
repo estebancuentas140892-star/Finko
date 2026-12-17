@@ -1617,3 +1617,52 @@ export function datosCategoria(gastos, categoria, tipo, anclaISO, hoyISO, nombre
     mayores: [...propios].sort((a, b) => (Number(b.monto) || 0) - (Number(a.monto) || 0)).slice(0, 5),
   };
 }
+
+// ── TU MES EN TRES RESPUESTAS (NIV.1, ADR 230 D7) ────────────────
+
+/**
+ * Lo que el nivel Principiante ve en Análisis: cuánto te entró, cuánto
+ * gastaste y en qué se fue, del primer día del mes hasta hoy.
+ *
+ * - **Te entró** suma los ingresos anotados del mes (`S.ingresosPuntuales`,
+ *   que también guarda el crédito de un ingreso fijo). Reabre el ADR 024: el
+ *   ingreso se muestra como flujo, no solo por su efecto en el saldo.
+ * - **Gastaste** y **en qué** son el consumo del mes, el mismo de "En qué
+ *   gastas" (`datosPeriodo`, ADR 139 D2): el abono a una deuda no cuenta dos
+ *   veces.
+ * - Un ingreso con fecha futura no cuenta todavía.
+ *
+ * @param {Array<object>} gastos
+ * @param {Array<{ monto?: unknown, fecha?: unknown }>} ingresosPuntuales
+ * @param {string} hoyISO
+ * @returns {{
+ *   desde: string, hasta: string,
+ *   entro: number, cuantosIngresos: number,
+ *   gastaste: number, cuantosGastos: number,
+ *   categorias: Array<{ categoria: string, total: number, cuantos: number, pct: number }>,
+ *   quedan: number, primerGasto: string|null,
+ * }}
+ */
+export function tuMesEnTresRespuestas(gastos, ingresosPuntuales, hoyISO) {
+  const p = datosPeriodo(gastos, 'mes', hoyISO, hoyISO);
+  let entro = 0;
+  let cuantosIngresos = 0;
+  for (const i of ingresosPuntuales ?? []) {
+    const f = String(i?.fecha ?? '').slice(0, 10);
+    const monto = Number(i?.monto) || 0;
+    if (f < p.desde || f > p.corte || monto <= 0) continue;
+    entro += monto;
+    cuantosIngresos += 1;
+  }
+  return {
+    desde: p.desde,
+    hasta: p.corte,
+    entro,
+    cuantosIngresos,
+    gastaste: p.total,
+    cuantosGastos: p.cuantos,
+    categorias: p.categorias,
+    quedan: entro - p.total,
+    primerGasto: p.primerGasto,
+  };
+}

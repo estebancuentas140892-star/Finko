@@ -77,6 +77,8 @@ test.describe('ADR 227 D3: la primera cuenta al empezar', () => {
     await page.locator('#onboarding button[type="submit"]').click();
     await page.locator('#form-onboarding-legal input[name="acepto"]').check();
     await page.locator('#form-onboarding-legal button[type="submit"]').click();
+    // NIV.1 (ADR 230 D4): el nivel va antes de la primera cuenta.
+    await page.locator('#onboarding [data-action="onboarding-nivel"][data-nivel="intermedio"]').click();
 
     const paso = page.locator('#onboarding[data-open] .onboarding-cuenta');
     await expect(paso.locator('.onboarding__tino')).toBeVisible();
@@ -119,6 +121,7 @@ test.describe('ADR 227 D3: la primera cuenta al empezar', () => {
     await page.locator('#onboarding button[type="submit"]').click();
     await page.locator('#form-onboarding-legal input[name="acepto"]').check();
     await page.locator('#form-onboarding-legal button[type="submit"]').click();
+    await page.locator('#onboarding [data-action="onboarding-nivel"][data-nivel="principiante"]').click();
     await page.locator('#onboarding [data-action="onboarding-primera-cuenta"][data-tipo="efectivo"]').click();
 
     const form = page.locator('#modal-cuenta[data-open] #form-cuenta');
