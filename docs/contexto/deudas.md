@@ -1,6 +1,6 @@
 # Ficha de contexto: Por pagar (antes Deudas)
 
-> Revisado: 2026-12-04 (ORI.1d).
+> Revisado: 2026-12-17 (IND.2a).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md).
 
@@ -48,6 +48,7 @@
 
 **Cambios realizados**:
 
+- 2026-12-17 IND.2a ([ADR 225](../DECISIONS/225-inflacion-y-usura-al-dia.md) D4): una deuda con entidad cuya tasa supera la usura vigente lo dice en el aviso ámbar (`avisoTasaAlta(..., usura)`, `logic/modelo.js`; `usuraHoy()` en `compromisos/index.js`); sin usura vigente, no hay aviso.
 - 2026-12-16 USD.2 y MON.1: "Pagar varios" pide una tasa por moneda y lo que de verdad te cobraron por cada fijo en otra moneda.
 - 2026-12-16 DEU.1: la ficha de la deuda dice "Llevas pagado $X de $Y en N pagos" con su medidor y estima "Unas N cuotas" con la cuota y la tasa (`avanceDeDeuda`, `logic/motor-deudas.js`).
 - 2026-12-04 ORI.1d ([ADR 215](../DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D3): en el teléfono, Deudas vacía lleva el puente a Me deben en lugar de la calma; el fijo nuevo ofrece "¿Es la cuota de un crédito?" y la deuda con una persona dice la dirección y ofrece "¿Es al revés?".

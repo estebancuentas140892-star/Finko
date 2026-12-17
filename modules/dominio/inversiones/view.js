@@ -8,7 +8,6 @@ import { S } from '../../core/state.js';
 import { f, fechaLegible, formateadorFecha, hoy, esc as _esc } from '../../infra/utils.js';
 import { emptyArt, icon, iconoCategoria } from '../../infra/icons.js';
 import { SALDO_MASCARA_CUENTA } from '../../infra/render.js';
-import { ipcObservadoVigente } from '../../core/constants.js';
 import { calcularRegla72 } from '../../infra/financiero.js';
 import { renderSelectorCuenta } from '../../infra/cuenta-helper.js';
 import {
@@ -29,10 +28,7 @@ import { montosOcultos } from '../../infra/privacidad.js';
 import { htmlVacioCorto } from '../../ui/orientacion.js';
 import { htmlAyudaTino } from '../../ui/mini-hoja.js';
 import { atributoSugerencias, fuentesEntidades } from '../../infra/sugerencias-nombres.js';
-
-/** IPC observado más reciente (E.5): el descuento real de poder adquisitivo. */
-const IPC_VIGENTE = ipcObservadoVigente();
-const IPC_PCT     = IPC_VIGENTE.valor * 100;
+import { inflacionHoy } from '../../infra/indicadores.js';
 
 /** "marzo de 2027": la etiqueta de vencimiento, sin día, que es lo que importa. */
 /**
@@ -335,10 +331,16 @@ function _renderNotaMomento(inversiones, cols, momento) {
   }
 
   const partes = [];
-  const real   = calcularRentabilidadRealPortafolio(inversiones, IPC_PCT);
+  // IND.2 (ADR 225 D3): el descuento real (E.5) solo con la inflación que
+  // llegó de la fuente; sin ella, la nota dice solo cuánto crece.
+  const inflacion = inflacionHoy();
+  const ipcPct = inflacion ? inflacion.valor * 100 : 0;
+  const real   = calcularRentabilidadRealPortafolio(inversiones, ipcPct);
 
   if (real) {
-    partes.push(`Tu dinero crece ${_fmtTasa(real.tasaNominalPct)}% al año. Como los precios suben ${_fmtTasa(IPC_PCT)}%, lo que de verdad ganas es ${_fmtTasa(real.tasaRealPct)}%.`);
+    partes.push(inflacion
+      ? `Tu dinero crece ${_fmtTasa(real.tasaNominalPct)}% al año. Como los precios suben ${_fmtTasa(ipcPct)}%, lo que de verdad ganas es ${_fmtTasa(real.tasaRealPct)}%.`
+      : `Tu dinero crece ${_fmtTasa(real.tasaNominalPct)}% al año.`);
     // La regla del 72 solo en el momento 1: con una sola inversión duplicar es
     // una idea nueva; con varias, la nota ya dice bastante.
     if (momento.numero === 1) {

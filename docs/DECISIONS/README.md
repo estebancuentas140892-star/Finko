@@ -1,6 +1,6 @@
 # Índice de decisiones (ADR)
 
-> Generado desde la primera línea y el campo **Estado** de cada ADR. Revisado: 2026-12-16.
+> Generado desde la primera línea y el campo **Estado** de cada ADR. Revisado: 2026-12-17.
 > Para buscar por tema: `git grep -il "<tema>" docs/DECISIONS/`.
 
 Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron. No se reescribe: si una decisión cambia, se escribe uno nuevo que la supera y este índice cambia su estado.
@@ -12,7 +12,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 001 | [Sin build step en runtime](001-no-build-step.md) | Vigente |
 | 002 | [Abono de deudas con selector de cuenta](002-abono-deudas.md) | Vigente |
 | 003 | [Tono de voz neutral y profesional (refinamiento de la regla 11)](003-tono-neutral-profesional.md) | Vigente |
-| 004 | [Eliminar la tasa de usura (refinamiento de la regla 12)](004-eliminar-tasa-usura.md) | Vigente |
+| 004 | [Eliminar la tasa de usura (refinamiento de la regla 12)](004-eliminar-tasa-usura.md) | Superada |
 | 005 | [No desglozar IVA ni propina en el registro de gastos](005-no-desglose-iva-servicio.md) | Vigente |
 | 006 | [Recomendación de estrategia de deudas basada en simulación](006-recomendacion-deudas-por-simulacion.md) | Vigente |
 | 007 | [Apartados: dominio nuevo para gastos previsibles](007-dominio-apartados.md) | Vigente |
@@ -232,3 +232,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 222 | [Gastos fijos en cualquier moneda, con la tasa del día](222-gastos-en-cualquier-moneda.md) | Vigente |
 | 223 | [Integraciones gratuitas: una sola puerta a internet y lo demás dentro de Finko](223-integraciones-por-una-sola-puerta.md) | Vigente |
 | 224 | [Valores al día: lo que cambia con el tiempo, sin escribirlo](224-valores-al-dia.md) | Vigente |
+| 225 | [Inflación y tasa de usura al día (reabre el ADR 004)](225-inflacion-y-usura-al-dia.md) | Propuesta o parcial |

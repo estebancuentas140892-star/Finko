@@ -67,6 +67,42 @@ describe('renderPanelConfig() - perfil con situación laboral (CFG.1)', () => {
   });
 });
 
+// ── VALORES AL DÍA: inflación y usura (IND.2, ADR 225) ────────
+
+describe('renderPanelConfig() - inflación y usura en Valores al día (IND.2)', () => {
+  beforeEach(() => {
+    Object.assign(S, createInitialState());
+    document.body.innerHTML = '<div id="panel-config"></div>';
+  });
+  afterEach(() => { vi.useRealTimers(); });
+
+  const valores = () => document.querySelector('section[aria-labelledby="config-tasas-title"] .config-info').textContent.replace(/\s+/g, ' ');
+
+  it('sin dato de la fuente: ni inflación ni usura, nada escrito a mano', () => {
+    renderPanelConfig();
+    expect(valores()).not.toContain('Inflación');
+    expect(valores()).not.toContain('usura');
+  });
+
+  it('con la cifra oficial vigente: la inflación del mes y la usura con su vigencia', () => {
+    vi.useFakeTimers({ now: new Date(2026, 11, 17, 10, 0), toFake: ['Date'] });
+    S.config.indicadores = {
+      inflacion: { valor: 0.0531, periodo: '2026-11', fuente: 'DANE', consultada: '2026-12-17T12:00:00Z' },
+      usura: { valor: 0.2502, desde: '2026-12-01', hasta: '2026-12-31', fuente: 'SFC', consultada: '2026-12-01T12:00:00Z' },
+    };
+    renderPanelConfig();
+    expect(valores()).toContain('Inflación anual 5,31 % IPC a noviembre de 2026, DANE');
+    expect(valores()).toContain('Tasa de usura 25,02 % E.A. Vigente en diciembre de 2026, Superintendencia Financiera');
+  });
+
+  it('una usura vencida no se muestra', () => {
+    vi.useFakeTimers({ now: new Date(2027, 0, 3, 10, 0), toFake: ['Date'] });
+    S.config.indicadores = { usura: { valor: 0.2502, desde: '2026-12-01', hasta: '2026-12-31', fuente: 'SFC' } };
+    renderPanelConfig();
+    expect(valores()).not.toContain('usura');
+  });
+});
+
 // ── ESTRUCTURA DEL PANEL (B1, B2, B13) ───────────────────────────
 
 describe('renderPanelConfig() - grupos, jerarquía de botón y sprite (B1, B2, B13)', () => {

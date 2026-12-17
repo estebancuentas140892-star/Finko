@@ -321,15 +321,21 @@ export const TASA_MUY_ALTA = Object.freeze({ EA: 200, mensual: 100 });
  * El aviso ámbar de una tasa muy alta (ADR 142 D9): se puede guardar, pero
  * conviene revisarla. Pura.
  *
- * @param {{ tipo?: string, tasa?: string|number }} datos
+ * IND.2 (ADR 225, supera el ADR 004): con la tasa de usura vigente (E.A.,
+ * decimal), una deuda con entidad que la supera lo dice. Sin usura (la fuente
+ * no la dio o ya venció) no hay aviso de usura: nunca con una cifra vieja.
+ *
+ * @param {{ tipo?: string, tasa?: string|number, usura?: number|null }} datos
  * @returns {string|null} El aviso, o null si no hay nada que revisar.
  */
-export function avisoTasaAlta({ tipo, tasa } = {}) {
+export function avisoTasaAlta({ tipo, tasa, usura = null } = {}) {
   const n = Number(String(tasa ?? '').replace(',', '.'));
   if (tasa === '' || tasa === undefined || tasa === null || !Number.isFinite(n)) return null;
   const t = String(n).replace('.', ',');
   if (tipo === 'deuda-entidad') {
     if (n > TASA_MUY_ALTA.EA && n <= TASA_IMPOSIBLE.EA) return `${t} % al año es muy alto para una deuda con un banco. Revisa tu extracto: quizá esa es la tasa de otro periodo. Puedes guardarla igual.`;
+    const tope = Math.round(Number(usura) * 10_000) / 100;
+    if (tope > 0 && n > tope && n <= TASA_MUY_ALTA.EA) return `${t} % E.A. supera la tasa de usura vigente (${String(tope).replace('.', ',')} %), el máximo que la ley permite cobrar. Revisa tu extracto: si es correcta, puedes reportarlo a la Superintendencia Financiera.`;
     return null;
   }
   if (n > TASA_MUY_ALTA.mensual && n <= TASA_IMPOSIBLE.mensual) return `${t} % al mes es muy alto. Revisa tu extracto: quizá es la tasa de un año.`;

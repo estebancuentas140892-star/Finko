@@ -12,6 +12,7 @@ Cada vez que un documento legal cambia, aquí queda constancia de qué cambió, 
 
 | Fecha | Documento | Versión | Cambio |
 |---|---|---|---|
+| 2026-12-17 | Política de privacidad | 0.1 | Cambio menor: la sección 4.5 nueva describe la consulta mensual de la tasa de usura a datos.gov.co (Superintendencia Financiera) y las secciones 3 y 5 la nombran ([ADR 225](../DECISIONS/225-inflacion-y-usura-al-dia.md)). La consulta no lleva ningún dato de la persona y se apaga con el mismo interruptor. |
 | 2026-12-17 | Política de privacidad | 0.1 | Cambio menor: la sección 4.4 dice que Finko consulta el dólar del día una vez al día, aunque no tengas fijos en otra moneda, y que el interruptor está en "Valores al día" ([ADR 224](../DECISIONS/224-valores-al-dia.md)). Lo que viaja no cambia: solo el código de la moneda. |
 | 2026-12-17 | Política de privacidad | 0.1 | Cambio menor: las secciones 4.4 y 5 dicen que la consulta de tasas de cambio se puede apagar en Ajustes ([ADR 223](../DECISIONS/223-integraciones-por-una-sola-puerta.md)). Lo que viaja no cambia: solo el código de la moneda. |
 | 2026-12-16 | Política de privacidad | 0.1 | Cambio menor: se describe la consulta de tasas de cambio (sección 4.4) para los gastos fijos en otra moneda ([ADR 222](../DECISIONS/222-gastos-en-cualquier-moneda.md)). Solo viaja el código de la moneda, nunca datos financieros; el modelo local-only no cambia. |

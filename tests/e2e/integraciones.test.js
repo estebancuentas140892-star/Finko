@@ -8,6 +8,8 @@
  *   encendido, la tasa llega y el fijo se pone al día.
  * - Día a día nombra el gasto que se repite por su concepto y un gasto
  *   ocasional del mismo valor no lo esconde.
+ * - Inflación y usura (IND.2, ADR 225): Ajustes las muestra con su
+ *   fuente y una deuda con entidad sobre la usura vigente avisa en ámbar.
  */
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
@@ -131,5 +133,80 @@ test.describe('IND.1: el salario mínimo se pone al día solo', () => {
     await page.goto('/#tesoreria');
     await expect.poll(async () => (await leerEstado(page)).ingresos.map(i => i.monto)).toEqual([2_000_000, 1_462_000]);
     await expect(page.locator('.fk-toast').first()).toContainText('Tu salario mínimo ya tiene el valor de 2026');
+  });
+});
+
+test.describe('IND.2: inflación y tasa de usura', () => {
+  const INDICADORES = {
+    inflacion: { valor: 0.0531, periodo: '2026-10', fuente: 'DANE', consultada: '2026-11-18T08:00:00.000Z' },
+    usura: { valor: 0.2502, desde: '2026-11-01', hasta: '2026-11-30', fuente: 'SFC', consultada: '2026-11-18T08:00:00.000Z' },
+  };
+
+  test.beforeEach(async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-11-18T10:00:00'));
+  });
+
+  test('Ajustes: la inflación del mes y la usura vigente, con su fuente', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999, serviciosExternos: false, indicadores: INDICADORES } }));
+    await page.goto('/#config');
+    const valores = page.locator('.config-section--tasas .config-info--valores');
+    await expect(valores).toContainText('Inflación anual');
+    await expect(valores).toContainText('5,31 %');
+    await expect(valores).toContainText('IPC a octubre de 2026, DANE');
+    await expect(valores).toContainText('Tasa de usura');
+    await expect(valores).toContainText('25,02 % E.A.');
+    await expect(valores).toContainText('Vigente en noviembre de 2026');
+  });
+
+  test('IND.2b: la usura llega sola de datos.gov.co y Ajustes la muestra', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await simularTasas(page);
+    const pedidos = [];
+    await page.route('https://www.datos.gov.co/**', (route) => {
+      pedidos.push(route.request().url());
+      return route.fulfill({
+        json: [{ resolucion: '1707', fecha_resolucion: '2026-10-30T00:00:00.000', vigencia_desde: '2026-11-01T00:00:00.000', vigencia_hasta: '2026-11-30T00:00:00.000', interes_bancario_corriente: '18.89%', modalidad: 'CONSUMO Y ORDINARIO' }],
+        headers: { 'Access-Control-Allow-Origin': '*' },
+      });
+    });
+    await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999 } }));
+    await page.goto('/#config');
+    await expect.poll(async () => (await leerEstado(page)).config.indicadores?.usura?.valor).toBe(0.2834);
+    expect(pedidos).toHaveLength(1);
+    expect(pedidos[0]).toContain('/resource/pare-7x5i.json');
+    await page.goto('/#dash');
+    await page.goto('/#config');
+    const valores = page.locator('.config-section--tasas .config-info--valores');
+    await expect(valores).toContainText('28,34 % E.A.');
+    await expect(valores).toContainText('Vigente en noviembre de 2026, Superintendencia Financiera');
+  });
+
+  test('una deuda con entidad sobre la usura vigente avisa en ámbar y se guarda igual', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999, serviciosExternos: false, indicadores: INDICADORES } }));
+    await page.goto('/#compromisos');
+    await page.waitForSelector('#sec-compromisos.active', { timeout: 10_000 });
+    await page.evaluate(() => { const b = document.createElement('button'); b.dataset.action = 'nuevo-compromiso'; document.body.appendChild(b); b.click(); b.remove(); });
+    const form = page.locator('#form-compromiso');
+    await form.locator('[data-tipo="deuda-entidad"]').click();
+    await form.locator('.deuda-entidad__op', { hasText: 'Bancolombia' }).click();
+    await form.locator('.papel-teclado .chip-cat', { hasText: 'Libre inversión' }).click();
+    for (const t of ['1', '000', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
+    await form.locator('[data-preguntas-seguir]').click();
+    for (const t of ['1', '0', '0', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
+    await form.locator('[data-preguntas-seguir]').click();
+    await form.locator('[data-pregunta-on] [data-dia="10"]').click();
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+    await form.locator('.papel__mas', { hasText: 'Tasa de interés' }).click();
+    await form.locator('#comp-tasa').fill('24');
+    await expect(form.locator('#comp-tasa-aviso')).toBeHidden();
+    await form.locator('#comp-tasa').fill('30');
+    await expect(form.locator('#comp-tasa-aviso')).toContainText('supera la tasa de usura vigente (25,02 %)');
+    await form.locator('[data-preguntas-seguir]').click();
+    await form.locator('button[type="submit"]').click();
+    const dialogo = page.locator('body > .modal-overlay[data-open]:not([id])');
+    if (await dialogo.count()) await dialogo.locator('[data-role="confirmar"]').click();
+    await expect.poll(async () => (await leerEstado(page)).compromisos?.at(-1)?.tasa).toBe(0.3);
   });
 });

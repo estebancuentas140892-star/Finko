@@ -997,6 +997,33 @@ describe('renderFormInversion() - modo edición (EDIT.1)', () => {
 // consejo pasaba a ser el primario. En la misma tarjeta el boton y el tip
 // decian cosas opuestas.
 
+// IND.2 (ADR 225 D3): la inflación solo con la cifra que llegó de la fuente.
+describe('renderInversion() - la inflación de la nota (IND.2)', () => {
+  beforeEach(() => {
+    document.body.innerHTML = '<div id="panel-inversion"></div>';
+    S.cuentas = [];
+    S.ahorro = { fondoEmergencia: { activo: true, metaMeses: 3, montoActual: 0 }, aportes: [] };
+    S.inversiones = [{ id: 'i1', nombre: 'CDT', tipo: 'CDT', monto: 2_000_000, tasaEA: 10, plazoMeses: 12, fechaInicio: '2026-01-15' }];
+  });
+  afterEach(() => { delete S.config.indicadores; vi.useRealTimers(); });
+
+  const nota = () => document.querySelector('.inversion-momento__nota')?.textContent ?? '';
+
+  it('sin inflación de la fuente: dice cuánto crece, sin una inflación escrita a mano', () => {
+    delete S.config.indicadores;
+    renderInversion();
+    expect(nota()).toContain('Tu dinero crece 10% al año.');
+    expect(nota()).not.toContain('precios suben');
+  });
+
+  it('con la inflación de la fuente: lo que de verdad ganas', () => {
+    vi.useFakeTimers({ now: new Date(2026, 11, 17, 10, 0), toFake: ['Date'] });
+    S.config.indicadores = { inflacion: { valor: 0.0662, periodo: '2026-11', fuente: 'DANE', consultada: '2026-12-17T12:00:00Z' } };
+    renderInversion();
+    expect(nota()).toContain('Como los precios suben 6,62%');
+  });
+});
+
 describe('renderInversion() - el ojo enmascara los montos (ADR 106 D3)', () => {
   beforeEach(() => {
     document.body.innerHTML = '<div id="panel-inversion"></div>';
