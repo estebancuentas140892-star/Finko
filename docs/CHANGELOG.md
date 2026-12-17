@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(config): MEJ.1, proteger tus datos y arrancar bien · 2026-12-17
+
+[ADR 226](DECISIONS/226-proteger-y-arrancar-bien.md), fichas [configuracion](contexto/configuracion.md), [mis-cuentas](contexto/mis-cuentas.md) e [inicio](contexto/inicio.md). Etapa 1 de la nueva etapa de mejoras que pidió Esteban (auditoría y plan por etapas aprobados en una tarjeta de decisión).
+- **Error corregido al probar de punta a punta:** borrar todo podía no borrar. Una tarea en segundo plano (el dólar del día, `guardarCotizacion`) llamaba a `save()` en los 800 ms previos a la recarga, el `pagehide` lo escribía y Finko volvía con todo. `borrarTodo()` y `restaurarBlob()` ahora sellan el guardado hasta la recarga; `loadData()` lo reabre.
+- **Borrar todo:** la hoja cuenta lo que se va (`config/borrado.js`), el botón espera ELIMINAR, la casilla "Descargar un respaldo antes de borrar" viene marcada (si la descarga falla no se borra nada) y después el PIN. Con nube, dice que la copia de allá no se borra. `confirmar()` gana la opción `casilla`.
+- **4x1000:** "¿Esta cuenta está exenta del 4x1000 (GMF)?" con "Sí, está exenta" y "No está exenta"; "marcada" sale de todos los textos. Dato y cálculo iguales.
+- **Abrir en Inicio:** tras 30 minutos o más en segundo plano, Inicio arriba (solo teléfono, no con una hoja abierta ni escribiendo); tras el onboarding, sin foco y en 0. No se reprodujo un corrimiento al abrir en Chromium: si sigue en un teléfono real, hace falta modelo y pasos.
+- **Comparte Finko** (`ui/compartir-finko.js`): la hoja del sistema o, sin ella, WhatsApp, Telegram, correo y copiar enlace. Comparte el enlace del origen y una frase fija, nunca datos tuyos. Ícono `i-compartir` en la biblioteca.
+- "Archivar cuenta", previsto en esta etapa, pasa a MEJ.2 (necesita lista de archivadas y reactivar). Tests: 37 unitarios nuevos y 4 E2E (`proteger-y-compartir.test.js`). SW v948.
+
 ### feat(indicadores): IND.2b, la tasa de usura llega sola y la inflación sin API se descarta · 2026-12-17
 
 [ADR 225](DECISIONS/225-inflacion-y-usura-al-dia.md) D6, fichas [configuracion](contexto/configuracion.md) y [deudas](contexto/deudas.md). El usuario pidió que lo que cambia lo mantengan las fuentes, no una carga a mano.
