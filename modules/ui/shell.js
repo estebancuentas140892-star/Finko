@@ -413,6 +413,9 @@ function _syncBotonCentral(activo) {
  * un solo primario por pantalla) y copia texto + aria-label + data-action.
  * El texto sale de `data-barra` cuando el botón lo trae: en móvil ese botón
  * lleva el nombre corto ("+ Cuenta", ADR 106 D4) y acá va el completo.
+ * MEJ.2a (ADR 227 D2): con `data-barra`, ese texto es también su nombre
+ * accesible; el `aria-label` del encabezado es del teléfono, donde el botón
+ * puede abrir otra cosa (en Mis cuentas, la hoja con ingresos).
  * Sin ese botón (Análisis, Ahorro, Movimientos, Fondo, Inversión, Ajustes)
  * o con `hidden` propio del dominio (ej. Deudas sin deudas activas), el
  * botón de la barra se oculta.
@@ -432,7 +435,7 @@ function _syncPrimarioTopbar(activo) {
   }
 
   btnTop.textContent = origen.dataset.barra || origen.textContent.trim();
-  const aria = origen.getAttribute('aria-label');
+  const aria = origen.dataset.barra ? null : origen.getAttribute('aria-label');
   if (aria) btnTop.setAttribute('aria-label', aria);
   else btnTop.removeAttribute('aria-label');
   btnTop.dataset.action = origen.dataset.action;

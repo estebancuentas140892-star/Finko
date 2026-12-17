@@ -1095,16 +1095,26 @@ const _TIPOS_AGREGAR = {
 };
 
 /**
+ * MEJ.2a (ADR 227 D1): el dinero que entra, en la misma hoja. Cada fila
+ * cierra la hoja y abre el formulario de siempre (`registrar-abrir`): el
+ * ingreso de hoy es el de Registrar y el que se repite es la fuente fija.
+ */
+const _INGRESOS_AGREGAR = [
+  { accion: 'nuevo-ingreso-puntual', titulo: 'Un ingreso', sub: 'Dinero que te llegó: una venta, un pago, un regalo', icono: 'i-saldo' },
+  { accion: 'nuevo-ingreso', titulo: 'Un ingreso que se repite', sub: 'Como tu sueldo o un arriendo que te pagan', icono: 'i-recurring' },
+];
+
+/**
  * Los tipos de "¿Qué quieres agregar?" en sus dos grupos (ADR 182 D8). MCD.1a
  * (ADR 210 D3): cada uno con su nota ("Solo te preguntamos cuánto tienes",
  * "También aparece en Deudas"). Los usa la hoja "Agregar"; el vacío de la
  * sección los pone en tejas (ORI.1c). `subtitulos` pone la frase de cada
- * grupo.
+ * grupo. `conIngresos` suma el tercero, "Dinero que entra" (MEJ.2a).
  *
- * @param {{ subtitulos?: boolean }} [opciones]
+ * @param {{ subtitulos?: boolean, conIngresos?: boolean }} [opciones]
  * @returns {string}
  */
-function _htmlTiposAgregar({ subtitulos = false } = {}) {
+function _htmlTiposAgregar({ subtitulos = false, conIngresos = false } = {}) {
   const fila = (clave) => {
     const x = _TIPOS_AGREGAR[clave];
     const teja = clave === 'tarjeta' ? _tarjetaDibujada('')
@@ -1132,6 +1142,27 @@ function _htmlTiposAgregar({ subtitulos = false } = {}) {
         <p class="agregar-cuenta__grupo-t" id="agregar-prestado">Dinero prestado</p>${subtitulos ? `
         <p class="agregar-cuenta__grupo-s">El banco te presta y tú le pagas después.</p>` : ''}
         <ul class="agregar-cuenta__lista agregar-cuenta__lista--sola">${fila('tarjeta')}</ul>
+      </section>${conIngresos ? _htmlIngresosAgregar(subtitulos) : ''}`;
+}
+
+/** El grupo "Dinero que entra" de la hoja (MEJ.2a, ADR 227 D1). */
+function _htmlIngresosAgregar(subtitulos) {
+  const fila = (x) => `
+          <li>
+            <button type="button" class="agregar-cuenta__tipo" data-action="registrar-abrir" data-target-action="${x.accion}">
+              <span class="agregar-cuenta__teja agregar-cuenta__teja--ingreso" aria-hidden="true"><svg class="icon"><use href="#${x.icono}"/></svg></span>
+              <span class="agregar-cuenta__textos">
+                <span class="agregar-cuenta__titulo">${x.titulo}</span>
+                <span class="agregar-cuenta__sub">${x.sub}</span>
+              </span>
+              ${icon('chevron-right')}
+            </button>
+          </li>`;
+  return `
+      <section class="agregar-cuenta__grupo" aria-labelledby="agregar-entra">
+        <p class="agregar-cuenta__grupo-t" id="agregar-entra">Dinero que entra</p>${subtitulos ? `
+        <p class="agregar-cuenta__grupo-s">Lo que recibes y entra a tus cuentas.</p>` : ''}
+        <ul class="agregar-cuenta__lista">${_INGRESOS_AGREGAR.map(fila).join('')}</ul>
       </section>`;
 }
 
@@ -1221,7 +1252,7 @@ export function htmlAgregarCuenta({ tipo = '', banco = '' } = {}) {
     return `
     <div class="agregar-cuenta" data-paso="1">${_filaPasoAgregar(1, _PASOS_AGREGAR)}
       ${cabeza(1)}
-      <h3 class="limite-pasos__pregunta">¿Qué quieres agregar?</h3>${_htmlTiposAgregar({ subtitulos: true })}${tino}
+      <h3 class="limite-pasos__pregunta">¿Qué quieres agregar?</h3>${_htmlTiposAgregar({ subtitulos: true, conIngresos: !primera })}${tino}
     </div>`;
   }
 
