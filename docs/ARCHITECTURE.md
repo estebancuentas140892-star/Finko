@@ -1,6 +1,6 @@
 # Arquitectura - Finko Claude
 
-> Revisado: 2026-11-16.
+> Revisado: 2026-12-17.
 
 > Documento vivo: se actualiza cuando cambia una capa, entra un dominio o se introduce un patrón nuevo. Historial: `git log -- docs/ARCHITECTURE.md`.
 >
@@ -78,6 +78,7 @@ Utilidades transversales sin dependencias de dominio.
 | `taxonomia.js` | La estructura de dos niveles, una sola vez ([ADR 064](DECISIONS/064-estructura-de-dos-niveles.md)): `hijosDeCategoria`, `hijoPorId`, `categoriasConHijos`. Recibe el catálogo por parámetro |
 | `csv.js` | Parser/serializador CSV para importar/exportar gastos |
 | `notificaciones.js` | Web Notifications API para recordatorios |
+| `fuentes.js` | La única puerta a datos externos ([ADR 223](DECISIONS/223-integraciones-por-una-sola-puerta.md)): `pedirFuente()` con interruptor, tope, pausa y tiempo límite. Ninguna pantalla llama a `fetch` de un tercero |
 | `form-errors.js` | Mensajes de error en formularios |
 | `bancos.js` | Catálogo de bancos colombianos + resolución de ícono por banco |
 | `animate.js` | Animación (count-up, llenado) con `prefers-reduced-motion` |

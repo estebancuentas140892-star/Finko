@@ -1234,12 +1234,12 @@ export function initGastos() {
   };
   registrarAccion('gastos-recurrente-agregar', (el) => {
     const clave = el?.dataset?.clave ?? '';
-    const r = detectarGastosRecurrentes(S.gastos ?? [], hoy(), { descartados: S.config?.recurrentesDescartados ?? [] })
+    const r = detectarGastosRecurrentes(S.gastos ?? [], hoy(), { descartados: S.config?.recurrentesDescartados ?? [], fijos: S.compromisos ?? [] })
       .find(x => x.clave === clave);
     _respondeRecurrente(clave);
     renderSmart(renderListaGastos, 'gast');
     if (r) {
-      const nombre = hijoPorId(SUBCATEGORIAS_GASTO, r.subcategoriaId)?.nombre ?? r.categoria;
+      const nombre = r.concepto ?? hijoPorId(SUBCATEGORIAS_GASTO, r.subcategoriaId)?.nombre ?? r.categoria;
       EventBus.emit('porPagar:nuevo-fijo', { monto: r.monto, frecuencia: r.frecuencia, diaPago: r.diaPago, nombre });
     }
   });

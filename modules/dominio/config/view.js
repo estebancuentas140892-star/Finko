@@ -47,7 +47,7 @@ export function renderPanelConfig() {
       ${_grupo('La app',      [_renderTema(), _renderCentavos(), _renderAtajos(), _renderNotificaciones(), _renderInstalarApp(), _renderActualizar()])}
       ${_grupo('Tu cuenta',   [_renderPerfil(), _renderBloqueo()])}
       ${_grupo('Familia',     [htmlFamilia(ninos(), hoy())])}
-      ${_grupo('Tus datos',   [htmlNube(estadoNube()), _renderDatos()])}
+      ${_grupo('Tus datos',   [htmlNube(estadoNube()), _renderDatos(), _renderTasasEnInternet()])}
       ${_grupo('Impuestos',   [_renderImpuestos()])}
       ${_grupo('Información', [_renderLegal(), _renderAcercaDe()])}
     `;
@@ -77,6 +77,7 @@ export function renderPanelConfig() {
       _fila('nube', htmlNube(nube), _estadoNube(nube), { icono: 'cloud', aviso: nube.eleccion || nube.sesion?.porDecidir === true }),
       _fila('datos', _renderDatos(), respaldo, { icono: 'archive', aviso: _respaldoPideAtencion(S.config?.ultimoRespaldoISO) }),
       _fila('impuestos', _renderImpuestos(), 'Opcional', { icono: 'percent' }),
+      _fila('tasas', _renderTasasEnInternet(), S.config?.serviciosExternos === false ? 'Desactivadas' : 'Activadas', { icono: 'transferencia' }),
     ])}
     ${_grupo('La app en este teléfono', [
       _filaTema(),
@@ -322,6 +323,38 @@ function _renderCentavos() {
         ${activo
           ? 'Ves y escribes valores como $5.000,60. En el teclado de Finko, la coma va donde estaba el 000.'
           : 'Los valores van redondeados, como $5.001. Enciéndelo si pagas o recibes valores con centavos.'}
+      </p>
+    </section>`;
+}
+
+/**
+ * INT.1 (ADR 223): el interruptor de los servicios externos. Hoy el único es
+ * la tasa de cambio de los gastos fijos en otra moneda (Frankfurter).
+ * Apagado, Finko no se conecta a ninguna fuente de datos: usa la última tasa
+ * guardada o la que escribas.
+ */
+function _renderTasasEnInternet() {
+  const activo = S.config?.serviciosExternos !== false;
+  return `
+    <section class="config-section config-section--tasas" aria-labelledby="config-tasas-title">
+      <h2 class="config-section__title" id="config-tasas-title">Tasas de cambio</h2>
+      <label class="config-toggle" for="toggle-servicios-externos">
+        <span class="toggle">
+          <input
+            id="toggle-servicios-externos"
+            type="checkbox"
+            role="switch"
+            data-action="toggle-servicios-externos"
+            ${activo ? 'checked' : ''}
+          />
+          <span class="toggle__track" aria-hidden="true"></span>
+        </span>
+        <span class="config-toggle__label">Consultar la tasa del día en internet</span>
+      </label>
+      <p class="form-hint">
+        ${activo
+          ? 'Para tus gastos fijos en otra moneda, Finko pide la tasa del día a Frankfurter. Solo envía el código de la moneda, nunca tus valores.'
+          : 'Finko no se conecta a ningún servicio de tasas. Usa la última tasa guardada o la que escribas.'}
       </p>
     </section>`;
 }

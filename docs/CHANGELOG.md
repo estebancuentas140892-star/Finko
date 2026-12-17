@@ -1,6 +1,6 @@
 # Changelog - Finko Claude
 
-> Revisado: 2026-12-16.
+> Revisado: 2026-12-17.
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/).
 Versiones en [Semantic Versioning](https://semver.org/lang/es/).
@@ -11,6 +11,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 ---
 
 ## Mes corriente (2026-12)
+
+### feat(integraciones): INT.1, INT.2 y REC.2, una sola puerta a internet y recurrencias por concepto · 2026-12-17
+
+[ADR 223](DECISIONS/223-integraciones-por-una-sola-puerta.md), fichas [gastos](contexto/gastos.md), [gastos-registro](contexto/gastos-registro.md) y [configuracion](contexto/configuracion.md). Primera etapa del informe de integraciones gratuitas (todo categoría A, costo cero).
+- **INT.1:** `infra/fuentes.js` es la única puerta a datos externos. Registro `FUENTES` (hoy solo `tasas`, Frankfurter) con tiempo límite de 6 s, tope de 60 pedidos por sesión y pausa de 30 min tras 3 fallos seguidos; un 4xx no cuenta como fallo. Pedidos iguales en curso se comparten. Los contadores viven en memoria: no se guardan ni viajan con la nube. `infra/cotizaciones.js` deja su propio `fetch`.
+- **INT.1:** Ajustes, "Tus datos", trae "Tasas de cambio" con "Consultar la tasa del día en internet" (`S.config.serviciosExternos`, encendido por defecto). Apagado, nada sale a la red y se usa lo guardado o lo escrito. Política de privacidad 4.4 y 5 (cambio menor).
+- **INT.2:** `S.config.cotizaciones.historial` guarda las tasas de referencia que llegan, una por fecha y las últimas 90 por moneda (no las escritas a mano). `cotizacionEnFecha()` da la de un día pasado sin red; "Ya lo había pagado" de un fijo en otra moneda la usa para el vencimiento que salda. Una tasa de referencia que ya es la de hoy no se vuelve a pedir.
+- **REC.2:** `detectarGastosRecurrentes()` reconoce el concepto (descripción o nota, sin tildes, números ni signos): dos conceptos distintos del mismo valor son dos sugerencias, y con el mismo concepto cada mes el valor puede variar 20 % ("Pagas unos $88.300 en Energía EPM cada mes"). No sugiere lo que ya es un fijo activo (`opciones.fijos`). La sugerencia nombra el concepto si lo hay.
+- 28 tests unitarios nuevos (6944 a 6972) y 5 E2E (`integraciones.test.js`); `monedas.test.js` cambia dos expectativas por diseño (la regla de 12 horas con una tasa de ayer; el primer caso de REC.1 con `concepto` y `varia`). Sin migración. SW v943.
 
 ### chore(repo): ORD.1, orden del repositorio · 2026-12-16
 

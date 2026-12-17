@@ -230,3 +230,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 220 | [Tino sin fondo en toda la app](220-tino-sin-fondo.md) | Vigente |
 | 221 | [Mostrar centavos, una opción de Configuración](221-mostrar-centavos.md) | Vigente |
 | 222 | [Gastos fijos en cualquier moneda, con la tasa del día](222-gastos-en-cualquier-moneda.md) | Vigente |
+| 223 | [Integraciones gratuitas: una sola puerta a internet y lo demás dentro de Finko](223-integraciones-por-una-sola-puerta.md) | Vigente |

@@ -358,6 +358,21 @@ function _toggleCentavos(el) {
   announce(el.checked ? 'Ahora ves y escribes centavos.' : 'Ahora los valores van redondeados.');
 }
 
+/**
+ * INT.1 (ADR 223): consultar o no servicios externos. Apagado, ninguna
+ * fuente sale a la red (`infra/fuentes.js`) y lo guardado sigue sirviendo.
+ * @param {HTMLElement} el - el <input type="checkbox">
+ */
+function _toggleServiciosExternos(el) {
+  if (!S.config) S.config = {};
+  S.config.serviciosExternos = el.checked;
+  save();
+  _repintarPanel();
+  announce(el.checked
+    ? 'Finko consultará la tasa del día cuando la necesite.'
+    : 'Finko ya no consulta tasas en internet. Usará la última guardada o la que escribas.');
+}
+
 /** @param {HTMLElement} el - el <input type="checkbox"> */
 function _toggleAtajos(el) {
   if (!S.config) S.config = {};
@@ -741,6 +756,7 @@ export function initConfig() {
   registrarAccion('toggle-notificaciones',  _toggleNotificaciones);
   registrarAccion('toggle-atajos',          _toggleAtajos);
   registrarAccion('toggle-centavos',        _toggleCentavos);
+  registrarAccion('toggle-servicios-externos', _toggleServiciosExternos);
   registrarAccion('toggle-aviso-seccion',   _toggleAvisoSeccion);
   registrarAccion('toggle-respaldo-cifrado', _toggleRespaldoCifrado);
   registrarAccion('abrir-legal', (el) => _mostrarDocumentoLegal(el.dataset.doc));

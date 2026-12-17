@@ -43,7 +43,7 @@ Finko fue construida para que la privacidad no dependa de promesas sino de arqui
 
 4.3. Una vez instalada, la app funciona sin conexión: el service worker guarda una copia local de los archivos y solo vuelve a la red para buscar actualizaciones de la propia app.
 
-4.4. **Tasas de cambio.** Si registras un gasto fijo que te cobran en otra moneda (por ejemplo, dólares o euros), Finko consulta la tasa de referencia del día en Frankfurter (`api.frankfurter.dev`), un servicio público y gratuito que publica tasas de bancos centrales, incluida la TRM del Banco de la República. La consulta solo dice qué moneda quieres convertir a pesos: **no lleva ninguno de tus datos financieros**, ni el valor de tus gastos, ni quién eres. Como cualquier conexión, ese servicio ve datos técnicos (la dirección IP y el navegador). Sin conexión, Finko usa la última tasa guardada en tu dispositivo o la que escribas tú.
+4.4. **Tasas de cambio.** Si registras un gasto fijo que te cobran en otra moneda (por ejemplo, dólares o euros), Finko consulta la tasa de referencia del día en Frankfurter (`api.frankfurter.dev`), un servicio público y gratuito que publica tasas de bancos centrales, incluida la TRM del Banco de la República. La consulta solo dice qué moneda quieres convertir a pesos: **no lleva ninguno de tus datos financieros**, ni el valor de tus gastos, ni quién eres. Como cualquier conexión, ese servicio ve datos técnicos (la dirección IP y el navegador). Sin conexión, Finko usa la última tasa guardada en tu dispositivo o la que escribas tú. Puedes apagar esta consulta en Ajustes, en "Tasas de cambio": desde ese momento Finko no se conecta a ningún servicio de tasas.
 
 ## 5. Tus controles
 
@@ -52,6 +52,7 @@ Desde la sección Ajustes puedes, en cualquier momento:
 - **Exportar** un respaldo completo de tus datos (archivo JSON) o tus gastos (CSV).
 - **Importar** un respaldo para restaurar o mover tu información a otro dispositivo.
 - **Borrar todos los datos** de la app en el dispositivo.
+- **Apagar la consulta de tasas de cambio** en internet (sección 4.4).
 
 Borrar los datos de navegación del sitio desde el navegador tiene el mismo efecto que borrar desde Ajustes: la información se elimina de forma definitiva, sin copia en ninguna parte.
 
