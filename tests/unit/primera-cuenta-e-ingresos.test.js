@@ -7,12 +7,17 @@
  * ingreso necesita una cuenta donde entrar.
  * MEJ.2b (D3): el paso opcional de la primera cuenta en el onboarding y la
  * cuenta de nómina en "Agregar".
+ * MEJ.2c (D4, D5): los tipos de ingreso en tres grupos y el ingreso de una
+ * vez que parece un fijo que aún no llegó.
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
 import { S } from '../../modules/core/state.js';
 import { htmlAgregarCuenta } from '../../modules/dominio/tesoreria/view.js';
 import { htmlPasoPrimeraCuenta } from '../../modules/ui/onboarding.js';
+import { renderFormIngreso, renderFormIngresoPuntual } from '../../modules/dominio/tesoreria/view.js';
+import { ingresoFijoParecido } from '../../modules/dominio/tesoreria/logic/ingresos.js';
+import { GRUPOS_INGRESO, CATEGORIAS_INGRESO, CATEGORIA_INGRESO_ICONO } from '../../modules/core/constants.js';
 
 const cuenta = (o = {}) => ({
   id: 'c1', nombre: 'Bancolombia Ahorros', banco: 'Bancolombia', tipo: 'Ahorros',
@@ -84,5 +89,89 @@ describe('MEJ.2b: la primera cuenta al empezar (ADR 227 D3)', () => {
     expect(document.querySelector('.agregar-cuenta__nombre').textContent).toBe('Cuenta de nómina');
     document.body.innerHTML = htmlAgregarCuenta({ tipo: 'ahorros' });
     expect(document.querySelector('.agregar-cuenta__nombre').textContent).toBe('Cuenta de ahorros');
+  });
+});
+
+describe('MEJ.2c: los tipos de ingreso en tres grupos (ADR 227 D4)', () => {
+  const ANTES = ['Salario', 'Salario mínimo', 'Honorarios', 'Comisión', 'Arriendo', 'Pensión',
+    'Subsidio', 'Bonificación', 'Cuota', 'Venta', 'Rendimientos', 'Otro'];
+  const NUEVOS = ['Trabajo independiente', 'Servicios prestados', 'Prima de servicios', 'Horas extras', 'Cesantías'];
+
+  it('fijos, variables y adicionales, sin repetir y sin perder los de antes', () => {
+    expect(GRUPOS_INGRESO.map(g => g.titulo)).toEqual(['Fijos', 'Variables', 'Adicionales']);
+    expect(new Set(CATEGORIAS_INGRESO).size).toBe(CATEGORIAS_INGRESO.length);
+    for (const c of [...ANTES, ...NUEVOS]) expect(CATEGORIAS_INGRESO).toContain(c);
+    expect(CATEGORIAS_INGRESO).toEqual(GRUPOS_INGRESO.flatMap(g => g.categorias));
+  });
+
+  it('los nuevos tienen su ícono y el grupo de adicionales habla de las cesantías', () => {
+    for (const c of NUEVOS) expect(CATEGORIA_INGRESO_ICONO[c]).toBeTruthy();
+    expect(GRUPOS_INGRESO.find(g => g.id === 'adicionales').sub).toMatch(/cesantías, anótalas cuando las retires/);
+  });
+
+  it('el selector del ingreso fijo y el del ingreso de una vez van en grupos', () => {
+    S.cuentas = [cuenta()];
+    for (const html of [renderFormIngreso(null), renderFormIngresoPuntual()]) {
+      document.body.innerHTML = html;
+      const grupos = [...document.querySelectorAll('select[name="categoria"] optgroup')];
+      expect(grupos.map(g => g.label)).toEqual(['Fijos', 'Variables', 'Adicionales']);
+      expect(grupos[2].querySelector('option[value="Cesantías"]')).not.toBeNull();
+    }
+  });
+
+  it('en el teléfono, las tejas llevan el rótulo de cada grupo antes de las suyas', () => {
+    document.body.innerHTML = renderFormIngreso(null, { papel: true });
+    const tejas = document.querySelector('.ingreso-tejas');
+    const rotulos = [...tejas.querySelectorAll('.ingreso-tejas__grupo')];
+    expect(rotulos.map(p => p.firstChild.textContent)).toEqual(['Fijos', 'Variables', 'Adicionales']);
+    expect(rotulos[1].nextElementSibling.querySelector('input').value).toBe('Trabajo independiente');
+    expect(tejas.querySelectorAll('input[name="categoria"]')).toHaveLength(CATEGORIAS_INGRESO.length);
+  });
+
+  it('un ingreso guardado con un tipo de antes se sigue viendo elegido', () => {
+    document.body.innerHTML = renderFormIngreso({ id: 'i1', descripcion: 'Arriendo local', monto: 900_000, frecuencia: 'Mensual', categoria: 'Arriendo' });
+    // happy-dom no lee `select.value` dentro de <optgroup> (el navegador sí,
+    // lo cubre el E2E): se mira el atributo de la opción.
+    const elegidas = [...document.querySelectorAll('select[name="categoria"] option[selected]')];
+    expect(elegidas.map(o => o.value)).toEqual(['Arriendo']);
+  });
+});
+
+describe('MEJ.2c: el ingreso de una vez que parece un fijo (ADR 227 D5)', () => {
+  const salario = { id: 'i1', descripcion: 'Salario', monto: 3_000_000, categoria: 'Salario', frecuencia: 'Mensual', activo: true };
+  const puntual = (o = {}) => ({ monto: 3_000_000, fecha: '2026-12-20', categoria: 'Salario', ...o });
+
+  it('encuentra el fijo del mismo tipo con un valor parecido', () => {
+    expect(ingresoFijoParecido(puntual(), [salario], [])).toBe(salario);
+    expect(ingresoFijoParecido(puntual({ monto: 2_600_000 }), [salario], [])).toBe(salario);
+    expect(ingresoFijoParecido(puntual({ categoria: null }), [salario], [])).toBe(salario);
+  });
+
+  it('no lo propone si el valor se aleja más del 15 %', () => {
+    expect(ingresoFijoParecido(puntual({ monto: 2_500_000 }), [salario], [])).toBeNull();
+  });
+
+  it('no lo propone si el tipo es otro, si está inactivo o si ya llegó este mes', () => {
+    expect(ingresoFijoParecido(puntual({ categoria: 'Venta' }), [salario], [])).toBeNull();
+    expect(ingresoFijoParecido(puntual(), [{ ...salario, activo: false }], [])).toBeNull();
+    expect(ingresoFijoParecido(puntual(), [salario], [{ ingresoId: 'i1', fecha: '2026-12-01' }])).toBeNull();
+    // El de noviembre no cuenta para diciembre.
+    expect(ingresoFijoParecido(puntual(), [salario], [{ ingresoId: 'i1', fecha: '2026-11-30' }])).toBe(salario);
+  });
+
+  it('no lo propone para lo que llega cada día o cada semana, ni si ya viene unido', () => {
+    expect(ingresoFijoParecido(puntual(), [{ ...salario, frecuencia: 'Semanal' }], [])).toBeNull();
+    expect(ingresoFijoParecido(puntual({ ingresoId: 'i9' }), [salario], [])).toBeNull();
+  });
+
+  it('de varios parecidos, el de valor más cercano', () => {
+    const otro = { ...salario, id: 'i2', descripcion: 'Salario empresa 2', monto: 3_200_000 };
+    expect(ingresoFijoParecido(puntual({ monto: 3_150_000 }), [salario, otro], [])).toBe(otro);
+  });
+
+  it('sin datos útiles no propone nada', () => {
+    expect(ingresoFijoParecido(puntual({ monto: 0 }), [salario], [])).toBeNull();
+    expect(ingresoFijoParecido(puntual({ fecha: '' }), [salario], [])).toBeNull();
+    expect(ingresoFijoParecido(puntual(), undefined, undefined)).toBeNull();
   });
 });

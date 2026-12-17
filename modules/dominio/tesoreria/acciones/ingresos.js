@@ -24,6 +24,7 @@ import {
   normalizarIngreso,
   validarIngresoPuntual,
   normalizarIngresoPuntual,
+  ingresoFijoParecido,
   montoSalarioMinimoPorPeriodo,
   salarioMinimoAlDia,
   cadaIngreso,
@@ -38,6 +39,7 @@ import {
   renderFormIngresoPuntual,
 } from '../view.js';
 import { montosOcultos } from '../../../infra/privacidad.js';
+import { nombreMes } from '../../../infra/mes-bloque.js';
 
 // ── INGRESOS RECURRENTES ─────────────────────────────────────────
 
@@ -339,7 +341,7 @@ function _nuevoIngresoPuntual() {
  * disponible, pero como acceso manual desde Mis cuentas (MC.18e), nunca
  * como oferta automática tras este formulario.
  */
-function _guardarIngresoPuntual() {
+async function _guardarIngresoPuntual() {
   const form = document.getElementById('form-ingreso-puntual');
   if (!form) return;
 
@@ -351,6 +353,21 @@ function _guardarIngresoPuntual() {
   }
 
   const ingreso = normalizarIngresoPuntual(datos);
+
+  // MEJ.2c (ADR 227 D5): si parece un ingreso fijo que aún no llegó este
+  // mes, se pregunta si es ese. Unido (`ingresoId`), Finko lo da por
+  // recibido y no lo vuelve a pedir ni a proponer.
+  const fijo = ingresoFijoParecido(ingreso, S.ingresos, S.ingresosPuntuales);
+  if (fijo) {
+    const mes = nombreMes(Number(ingreso.fecha.slice(5, 7)) - 1).toLowerCase();
+    const es = await confirmar({
+      titulo:         `¿Es tu ${fijo.descripcion} de ${mes}?`,
+      mensaje:        'Lo tienes como ingreso fijo. Si es ese, Finko lo da por recibido este mes y no te lo vuelve a pedir.',
+      confirmarTexto: 'Sí, es ese',
+      cancelarTexto:  'No, es otro',
+    });
+    if (es === true) ingreso.ingresoId = fijo.id;
+  }
 
   // Acreditar la cuenta destino (espejo de un gasto, que la descuenta).
   _ajustarSaldoCuenta(ingreso.cuentaId, +ingreso.monto);

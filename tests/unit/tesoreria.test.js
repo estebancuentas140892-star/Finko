@@ -2301,8 +2301,8 @@ describe('montoSalarioMinimoPorPeriodo()', () => {
 // ── CATEGORIAS_INGRESO ──────────────────────────────────────────────
 
 describe('CATEGORIAS_INGRESO', () => {
-  it('contiene 12 categorías predefinidas', () => {
-    expect(CATEGORIAS_INGRESO).toHaveLength(12);
+  it('contiene 17 categorías predefinidas: las 12 de antes y 5 de MEJ.2c (ADR 227 D4)', () => {
+    expect(CATEGORIAS_INGRESO).toHaveLength(17);
   });
 
   it('incluye Salario mínimo (dispara automatización)', () => {

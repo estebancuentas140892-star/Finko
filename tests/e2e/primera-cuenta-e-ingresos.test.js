@@ -10,10 +10,12 @@
  *   nómina" abre "Agregar" ya en ese tipo y, guardada la cuenta, ofrece
  *   anotar el salario con lo que ya se sabe puesto. "Lo hago después" entra
  *   a Inicio (lo cubre smoke.test.js).
+ * - D4: los tipos de ingreso en grupos, en el navegador de verdad.
+ * - D5: el ingreso de una vez que parece el salario pregunta si es ese.
  */
 
 import { test, expect } from '@playwright/test';
-import { sembrar, estadoBase } from './helpers/estado.js';
+import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
 
 const CREADA = '2026-01-01T00:00:00.000Z';
 const CUENTA = { id: 'c1', nombre: 'Bancolombia Ahorros', banco: 'Bancolombia', tipo: 'Ahorros', saldo: 2_400_000, activa: true, fechaCreacion: CREADA };
@@ -124,5 +126,71 @@ test.describe('ADR 227 D3: la primera cuenta al empezar', () => {
     await expect(page.locator('.fk-toast')).toContainText('Guardaste Efectivo');
     await expect(page.locator('#confirm-title')).toHaveCount(0);
     await expect(page.locator('#modal-ingreso[data-open]')).toHaveCount(0);
+  });
+});
+
+test.describe('ADR 227 D4: los tipos de ingreso en tres grupos', () => {
+  test('en escritorio, el selector va en grupos y elige un tipo nuevo', async ({ page }) => {
+    await sembrar(page, estadoBase({
+      cuentas: [CUENTA],
+      ingresos: [{ id: 'i1', descripcion: 'Arriendo local', monto: 900_000, frecuencia: 'Mensual', diaPago: 5, categoria: 'Arriendo', cuentaId: 'c1', activo: true, fechaCreacion: '2026-01-01' }],
+    }));
+    await page.goto('/#tesoreria');
+    await page.locator('[data-action="nuevo-ingreso"]').first().click({ timeout: 10_000 });
+    const sel = page.locator('#modal-ingreso[data-open] select[name="categoria"]');
+    await expect(sel.locator('optgroup')).toHaveCount(3);
+    expect(await sel.locator('optgroup').evaluateAll(gs => gs.map(g => g.label))).toEqual(['Fijos', 'Variables', 'Adicionales']);
+    await sel.selectOption('Horas extras');
+    await expect(sel).toHaveValue('Horas extras');
+  });
+});
+
+test.describe('ADR 227 D4: las tejas en grupos caben a 320 px con la letra al 130 %', () => {
+  test.use({ viewport: { width: 320, height: 640 }, hasTouch: true });
+
+  test('sin desplazamiento de lado', async ({ page }) => {
+    await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
+    await page.addInitScript(() => {
+      document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '20.8px'; });
+    });
+    await page.goto('/#tesoreria');
+    await page.locator('#sec-tesoreria > .section__header > .btn-primary').click({ timeout: 10_000 });
+    await page.locator('#modal-agregar-cuenta[data-open] .agregar-cuenta__titulo').getByText('Un ingreso que se repite', { exact: true }).click();
+    const form = page.locator('#modal-ingreso[data-open] #form-ingreso');
+    await expect(form.locator('.ingreso-tejas__grupo')).toHaveCount(3);
+    const sobra = await form.evaluate(el => el.scrollWidth - el.clientWidth);
+    expect(sobra).toBeLessThanOrEqual(0);
+  });
+});
+
+test.describe('ADR 227 D5: el ingreso de una vez que parece tu salario', () => {
+  const SALARIO = { id: 'i1', descripcion: 'Salario', monto: 3_000_000, frecuencia: 'Mensual', diaPago: 30, categoria: 'Salario', cuentaId: 'c1', activo: true, fechaCreacion: '2026-01-01' };
+
+  async function anotar(page, monto) {
+    await sembrar(page, estadoBase({ cuentas: [CUENTA], ingresos: [SALARIO] }));
+    await page.goto('/#tesoreria');
+    await page.waitForSelector('#sec-tesoreria.active', { timeout: 10_000 });
+    await page.click('[data-action="nuevo-ingreso-puntual"]');
+    await page.waitForSelector('#modal-ingreso-puntual[data-open]');
+    await page.fill('#ingreso-p-monto', String(monto));
+    await page.locator('#ingreso-p-cat').selectOption('Salario');
+    await page.click('#form-ingreso-puntual button[type="submit"]');
+  }
+
+  test('"Sí, es ese" lo une al fijo', async ({ page }) => {
+    await anotar(page, 2_950_000);
+    const hoja = page.locator('.modal-overlay[data-open]').filter({ has: page.locator('#confirm-title') });
+    await expect(hoja.locator('#confirm-title')).toHaveText(/^¿Es tu Salario de [a-z]+\?$/);
+    await hoja.getByRole('button', { name: 'Sí, es ese' }).click();
+    await expect(page.locator('#modal-ingreso-puntual[data-open]')).toHaveCount(0);
+    await expect.poll(async () => (await leerEstado(page)).ingresosPuntuales?.[0]?.ingresoId ?? null).toBe('i1');
+  });
+
+  test('"No, es otro" lo guarda suelto', async ({ page }) => {
+    await anotar(page, 3_000_000);
+    const hoja = page.locator('.modal-overlay[data-open]').filter({ has: page.locator('#confirm-title') });
+    await hoja.getByRole('button', { name: 'No, es otro' }).click();
+    await expect.poll(async () => (await leerEstado(page)).ingresosPuntuales?.length ?? 0).toBe(1);
+    expect((await leerEstado(page)).ingresosPuntuales[0].ingresoId).toBeUndefined();
   });
 });
