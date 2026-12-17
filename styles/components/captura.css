@@ -2932,6 +2932,9 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
 .confirm__tarjeta-sub { color: var(--fk-text-secondary); font-size: 0.8125rem; }
 .confirm__tarjeta-monto { flex: none; color: var(--fk-text-primary); font-family: var(--fk-font-display); font-size: 1rem; font-weight: var(--fk-font-bold); font-variant-numeric: tabular-nums; }
 .modal--confirm-ficha .confirm__mensaje { margin: 0; color: var(--fk-text-secondary); font-size: 0.9375rem; line-height: 1.45; }
+/* ADR 226 D1: la casilla "Descargar un respaldo antes de borrar", con el texto pegado a la casilla. */
+.confirm__casilla .checkbox-row { justify-content: flex-start; gap: var(--fk-space-3); text-align: start; }
+.confirm__casilla .checkbox-row input[type="checkbox"] { flex: none; }
 .modal__footer--apilado { flex-direction: column; align-items: stretch; gap: 6px; border-top: 0; }
 .modal__footer--apilado .btn { width: 100%; min-height: 52px; justify-content: center; border-radius: var(--fk-radius-full); }
 .modal__footer--apilado .btn-danger { border-color: transparent; background: var(--fk-danger); color: #fff; font-size: 1rem; font-weight: var(--fk-font-bold); }

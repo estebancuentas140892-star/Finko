@@ -1,6 +1,6 @@
 # Tablero - Transversal
 
-> Revisado: 2026-12-06.
+> Revisado: 2026-12-17.
 
 > Satélite de [`BOARD.md`](../BOARD.md) (afecta varias secciones). Reglas de uso, plantilla de tarjeta y skill `triaje-tarea`: ver el índice.
 
@@ -29,6 +29,24 @@
 > **Iniciativa GUI: captura guiada, en curso** ([ADR 219](../DECISIONS/219-captura-guiada.md), pedido directo con el lienzo "Finko · Captura guiada"; sus CAP.0 a CAP.8 son aquí GUI.0 a GUI.8 porque "CAP.1" ya existía). GUI.1 y GUI.2 cerradas el 2026-12-06 (paso N de M, "Anterior", "Siguiente" entre preguntas y como cuarta columna del teclado); GUI.3, GUI.4, GUI.5a y GUI.7 cerradas el mismo día (teclado de letras de Finko en los nombres de Deudas y Me deben, sus sugerencias, las letras en Metas, Reservas e Inversiones, y la ayuda con Tino) y, el 2026-12-09, GUI.6 (el ingreso fijo con su papel, editar una reserva con la tarjeta viva y Agregar cuenta en el mismo progreso) y GUI.5b (las letras en Gastos fijos). Sigue GUI.5c (letras en la categoría nueva de un gasto). GUI.0 (medir en el teléfono) y GUI.8 (probar con personas) esperan el iPhone y el Redmi reales. Ficha: [`contexto/entrada.md`](../contexto/entrada.md).
 
 > **Iniciativa ORI.1: orientación, vacíos y Tino en el teléfono** ([ADR 215](../DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md), aceptada 2026-12-04, pedido directo con el lienzo "Finko · Orientación, vacíos y Tino (móvil)"). ORI.1a cerrada (D2 a D4: el (?), la hoja "¿Para qué sirve?", el puente y la primera visita como piezas); ORI.1b cerrada (D1, D4 y D6: los vacíos de Ahorro); ORI.1c cerrada (D1, D4 y D6: Mis cuentas y Me deben); ORI.1d cerrada (D3 y D4: los puentes de Gastos); ORI.1e cerrada (D1, D6 y D7: Más, Movimientos, Calendario y Análisis); ORI.1f cerrada (D5: la guía de Inicio, la hamaca y "Atención hoy"); ORI.1g cerrada (D5 a D7: el error de saldo, las poses y el riel). ORI.2a cerrada (seis dibujos); queda ORI.2b, cinco. Ficha: [`contexto/orientacion.md`](../contexto/orientacion.md).
+
+#### MEJ - Nueva etapa de mejoras (pedido de Esteban del 2026-12-17)
+- Prioridad  : alta
+- Estado     : MEJ.1 cerrada (2026-12-17, [ADR 226](../DECISIONS/226-proteger-y-arrancar-bien.md)); siguen MEJ.2 a MEJ.8, una a la vez, cada una con su ADR
+- Área       : ambos
+- Objetivo   : las mejoras del pedido, en el orden del plan aprobado (documento "Finko: auditoría y plan de la nueva etapa de mejoras", cinco decisiones aprobadas en una tarjeta).
+- Secciones  : varias, según la etapa
+- Archivos   : según la etapa
+- Depende de : nada (MEJ.4 espera de 10 a 20 mensajes del banco de ejemplo, sin datos reales)
+- Modelo     : capacidad alta, esfuerzo medio
+- Qué falta  :
+  1. MEJ.2 Primera cuenta e ingresos: cuenta opcional en el onboarding (nómina, ahorros, corriente, efectivo u otra; principal; saldo inicial; se puede saltar); el "+" de Mis cuentas con Ingreso, Cuenta e Ingreso que se repite (cambia el ADR 080 D2); ingresos fijos, variables y adicionales sin duplicar; archivar cuenta.
+  2. MEJ.3 Personalización: tamaño de letra (Pequeño, Normal, Grande, Muy grande) sobre el del sistema; administrar categorías en Ajustes (crear, renombrar, ícono, archivar y reasignar; las del sistema protegidas).
+  3. MEJ.4 Mensajes del banco: "Compartir con Finko" en Android y "Pegar mensaje del banco" en iPhone, con reglas y sin IA de pago (sale de NUBE.4).
+  4. MEJ.5 Informes: Excel y después PDF con generador propio, marcados como generados por Finko y no como extracto del banco.
+  5. MEJ.6 Recordatorios: archivo de calendario (.ics) con fecha, hora, concepto, repetición y aviso previo; MEJ.6b, Web Push por Supabase solo con cuenta en la nube (reabre el ADR 066 D1).
+  6. MEJ.7 Adjuntos: fotos y documentos en el teléfono (IndexedDB) para gastos, deudas y cuentas; la nube, con tope por persona, después (ADR nuevo).
+  7. MEJ.8 Pulido visual: íconos e indicadores con Tino al frente; el texto que no cabe se desplaza solo, con movimiento reducido.
 
 #### ORI.2 - Los dibujos nuevos de Tino (ADR 215 D7)
 - Prioridad  : media

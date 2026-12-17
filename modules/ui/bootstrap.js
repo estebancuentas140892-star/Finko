@@ -14,8 +14,9 @@
  *                          la primera pasada del router.
  * 4. initRouter()    - activa la sección del hash actual y escucha hashchange.
  * 4b. initVolver()   - en móvil, volver al origen real y recuperar el scroll
- *                      (ADR 098). Detrás del router: su hashchange corre con
- *                      la sección ya visible.
+ *                      (ADR 098), y a Inicio tras 30 minutos fuera (ADR 226
+ *                      D2). Detrás del router: su hashchange corre con la
+ *                      sección ya visible.
  * 5. initOnboarding()      - wizard si es primera vez, no-op si ya completó.
  * 5b. initPerfiles() o initBloqueoAcceso() - con niños, "¿Quién usa Finko?"
  *                            (APR.3a); si no, el candado de acceso (CFG.5a) si
@@ -76,6 +77,7 @@ import { initHamaca } from './hamaca.js';
 import { initPorCompletar } from './por-completar.js';
 import { initPrimerosPasos } from './primeros-pasos.js';
 import { initHojaPerfil } from './hoja-perfil.js';
+import { initCompartirFinko } from './compartir-finko.js';
 import { initOrientacion } from './orientacion.js';
 import { initTeclado } from './teclado.js';
 import { initHojas } from './hojas.js';
@@ -162,6 +164,8 @@ initPrimerosPasos();
 initHamaca();
 // ADR 099 D6: el avatar de Inicio en móvil abre la hoja de perfil.
 initHojaPerfil();
+// ADR 226 D4: "Comparte Finko", en Ajustes y en la hoja de perfil.
+initCompartirFinko();
 initOrientacion();
 // ADR 100 D5: "Este teléfono es de un adulto" desde la app del niño.
 initTelefonoAdulto();

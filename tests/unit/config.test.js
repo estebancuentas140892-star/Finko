@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { renderPanelConfig, renderModalFiscal, miles, desdeMiles, textoUltimoRespaldo, alternarFila } from '../../modules/dominio/config/view.js';
+import { renderPanelConfig, renderModalFiscal, miles, desdeMiles, textoUltimoRespaldo, alternarFila, htmlResumenBorrado } from '../../modules/dominio/config/view.js';
+import { resumenParaBorrar, PALABRA_BORRAR_TODO } from '../../modules/dominio/config/borrado.js';
 import { S, createInitialState } from '../../modules/core/state.js';
 import { DOCUMENTOS_LEGALES, documentoLegalPorId } from '../../modules/dominio/config/legal.js';
 import { confirmar } from '../../modules/ui/confirm.js';
@@ -637,8 +638,12 @@ describe('renderPanelConfig() - índice de filas bajo 1024px (ADR 112)', () => {
     expect(document.querySelector('.config-fila__boton[data-fila="bloqueo"] .config-fila__estado').textContent).toBe('Apagado');
     // ADR 136 D1: cada fila con la teja del tablero.
     const teja = (fila) => document.querySelector(`.config-fila__boton[data-fila="${fila}"] .config-fila__teja use`)?.getAttribute('href');
-    expect(['familia', 'nube', 'datos', 'recordatorios', 'instalar', 'actualizar', 'legal'].map(teja))
-      .toEqual(['#i-users', '#i-cloud', '#i-archive', '#i-bell', '#i-download', '#i-refresh', '#i-doc']);
+    expect(['familia', 'nube', 'datos', 'recordatorios', 'instalar', 'actualizar', 'compartir', 'legal'].map(teja))
+      .toEqual(['#i-users', '#i-cloud', '#i-archive', '#i-bell', '#i-download', '#i-refresh', '#i-compartir', '#i-doc']);
+    // ADR 226 D4: "Comparte Finko" abre el grupo Información.
+    const info = [...document.querySelectorAll('.config-grupo')].at(-1);
+    expect([...info.querySelectorAll('.config-fila__boton')].map(b => b.dataset.fila)).toEqual(['compartir', 'legal', 'acerca']);
+    expect(document.querySelector('.config-fila__boton[data-fila="compartir"] .config-fila__estado').textContent).toBe('Recomiéndala a alguien');
   });
 
   it('una fila abierta sigue abierta después de repintar el panel (D2)', () => {
@@ -702,5 +707,85 @@ describe('confirmar() con aviso (ADR 136 D3)', () => {
     expect(document.querySelector('.confirm__aviso')).toBeNull();
     document.querySelector('[data-role="cancelar"]').click();
     expect(await promesa).toBe(false);
+  });
+});
+
+// ── BORRAR TODO CON SEGURIDAD (ADR 226 D1) ───────────────────────
+
+describe('resumenParaBorrar(): lo que se va, contado (ADR 226 D1)', () => {
+  it('cuenta cada colección con su nombre en singular o plural y deja fuera lo vacío', () => {
+    const r = resumenParaBorrar({
+      gastos: Array.from({ length: 312 }, (_, i) => ({ id: `g${i}` })),
+      cuentas: [{ id: 'c1' }],
+      ingresos: [{ id: 'i1' }], ingresosPuntuales: [{ id: 'p1' }, { id: 'p2' }],
+      compromisos: [], metas: [{ id: 'm1' }, { id: 'm2' }],
+    });
+    expect(r.map(x => x.texto)).toEqual(['312 gastos', '1 cuenta', '3 ingresos', '2 metas']);
+  });
+
+  it('los miles van con punto y un estado vacío o raro no rompe', () => {
+    expect(resumenParaBorrar({ gastos: Array.from({ length: 1200 }, () => ({})) })[0].texto).toBe('1.200 gastos');
+    expect(resumenParaBorrar({})).toEqual([]);
+    expect(resumenParaBorrar(null)).toEqual([]);
+    expect(resumenParaBorrar({ gastos: 'no es lista' })).toEqual([]);
+  });
+
+  it('la palabra que se pide es ELIMINAR', () => {
+    expect(PALABRA_BORRAR_TODO).toBe('ELIMINAR');
+  });
+});
+
+describe('htmlResumenBorrado(): la tarjeta de la hoja (ADR 226 D1)', () => {
+  it('un renglón por colección, con su ícono', () => {
+    document.body.innerHTML = htmlResumenBorrado([{ id: 'gastos', icono: 'gastos', texto: '3 gastos' }, { id: 'cuentas', icono: 'cuentas', texto: '1 cuenta' }]);
+    const filas = [...document.querySelectorAll('.confirm__efecto')];
+    expect(filas.map(f => f.textContent.trim())).toEqual(['3 gastos', '1 cuenta']);
+    expect(filas[0].querySelector('use').getAttribute('href')).toBe('#i-gastos');
+  });
+
+  it('sin registros dice qué se borra igual', () => {
+    document.body.innerHTML = htmlResumenBorrado([]);
+    expect(document.querySelector('.confirm__efecto').textContent).toContain('Todavía no tienes registros');
+  });
+});
+
+describe('confirmar() con palabra y casilla (ADR 226 D1)', () => {
+  afterEach(() => { document.body.innerHTML = ''; });
+
+  it('el botón sigue apagado hasta escribir ELIMINAR, sin importar mayúsculas', async () => {
+    const promesa = confirmar({ mensaje: 'Se borra todo.', palabra: 'ELIMINAR', confirmarTexto: 'Borrar todo' });
+    const boton = document.querySelector('[data-role="confirmar"]');
+    const campo = document.getElementById('confirm-palabra');
+    expect(boton.disabled).toBe(true);
+    campo.value = 'elimina';
+    campo.dispatchEvent(new Event('input'));
+    expect(boton.disabled).toBe(true);
+    boton.click();
+    campo.value = 'eliminar';
+    campo.dispatchEvent(new Event('input'));
+    expect(boton.disabled).toBe(false);
+    boton.click();
+    expect(await promesa).toBe(true);
+  });
+
+  it('la casilla viene como la pide quien llama y, al confirmar, deja en el objeto lo que la persona eligió', async () => {
+    const casilla = { texto: 'Descargar un respaldo antes de borrar', marcada: true };
+    const promesa = confirmar({ mensaje: 'Se borra todo.', casilla });
+    const input = document.getElementById('confirm-casilla');
+    expect(input.checked).toBe(true);
+    expect(input.closest('label').textContent.trim()).toBe('Descargar un respaldo antes de borrar');
+    input.checked = false;
+    document.querySelector('[data-role="confirmar"]').click();
+    expect(await promesa).toBe(true);
+    expect(casilla.marcada).toBe(false);
+  });
+
+  it('cancelar no toca la casilla', async () => {
+    const casilla = { texto: 'Descargar un respaldo antes de borrar', marcada: true };
+    const promesa = confirmar({ mensaje: 'Se borra todo.', casilla });
+    document.getElementById('confirm-casilla').checked = false;
+    document.querySelector('[data-role="cancelar"]').click();
+    expect(await promesa).toBe(false);
+    expect(casilla.marcada).toBe(true);
   });
 });

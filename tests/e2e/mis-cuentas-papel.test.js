@@ -234,10 +234,10 @@ test.describe('MCD.1c - agregar una cuenta en papel (ADR 210 D3 a D5)', () => {
     await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cuánto tienes hoy en esta cuenta?');
     await teclear(form.locator('[data-pregunta-on]'), ['1', '5', '0', '0', '000']);
     await expect(form.locator('#cuenta-papel-saldo .papel__monto')).toHaveText('$1.500.000');
-    await expect(form.locator('[data-papel-falta-t]')).toHaveText('Falta si es tu cuenta marcada del 4x1000');
+    await expect(form.locator('[data-papel-falta-t]')).toHaveText('Falta si está exenta del 4x1000');
     await form.locator('[data-preguntas-seguir]:visible').click();
 
-    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Es tu cuenta marcada del 4x1000?');
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Esta cuenta está exenta del 4x1000 (GMF)?');
     await expect(form.locator('#form-group-4x1000 .cuenta-op__sub')).toHaveText(['No paga 4x1000 hasta $18.330.900 al mes', 'Paga 4x1000 en cada retiro']);
     await form.locator('#form-group-4x1000 .cuenta-op', { hasText: 'Paga 4x1000 en cada retiro' }).click();
     await expect(form.locator('#cuenta-papel-gmf .papel__v-fila')).toHaveText('Paga 4x1000 en cada retiro');

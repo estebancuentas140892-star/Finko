@@ -32,7 +32,7 @@ const _ICONO = '<svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg
  * reescrito debe conservar una de estas frases o sumar la suya acá.
  */
 const _CAMPOS = [
-  ['cuenta marcada',           ['exenta4x1000']],
+  ['exenta del 4x1000',        ['exenta4x1000']],
   // MC.19 (ADR 170 D3): las llaves de una cuenta; con varias, el mensaje
   // dice cuál ("Llave 2: ..."). La tarjeta en el número va a su campo.
   ['llave',                    ['llaveValor']],

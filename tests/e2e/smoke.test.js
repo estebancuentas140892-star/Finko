@@ -1089,6 +1089,11 @@ test.describe.serial('Onboarding', () => {
       timeout: 3_000,
     });
 
+    // ADR 226 D2: Inicio arranca arriba y sin el foco en el campo del nombre.
+    await expect(page.locator('#sec-dash.active')).toHaveCount(1);
+    expect(await page.evaluate(() => Math.round(window.scrollY))).toBe(0);
+    expect(await page.evaluate(() => document.activeElement?.name ?? '')).not.toBe('nombre');
+
     // Esperar que el debounce de save() (200ms) complete antes de recargar.
     await page.waitForTimeout(400);
 

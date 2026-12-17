@@ -20,6 +20,13 @@ export const TOPE_GMF_MARCADA = GMF_EXENTO_UVT * UVT;
 /** Tope exento al mes de un depósito de bajo monto (65 UVT). */
 export const TOPE_GMF_BAJO_MONTO = GMF_BAJO_MONTO_UVT * UVT;
 
+/**
+ * La ayuda de la pregunta "¿Esta cuenta está exenta del 4x1000 (GMF)?".
+ * "Marcada" se leía como "marcada para cobrar": la pregunta y su ayuda
+ * dicen "exenta" (Etapa 1 de la nueva etapa de mejoras, ADR 226).
+ */
+export const AYUDA_GMF_EXENTA = 'Es la que inscribiste en tu banco, casi siempre la de nómina. Solo puede haber una entre todos tus bancos.';
+
 const _clase = (banco) => BANCOS_CO.find(b => b.id === banco)?.clase ?? 'otro';
 
 /**
@@ -151,8 +158,8 @@ export function textoRegimenGMF(cuenta, f) {
   const { tipo, tope } = regimenGMF(cuenta);
   if (tipo === 'no-aplica') return '';
   if (tipo === 'sujeta') return 'Paga 4x1000 en cada retiro';
-  if (tipo === 'sin-definir') return 'Sin definir: dinos si es tu cuenta marcada';
+  if (tipo === 'sin-definir') return 'Sin definir: dinos si está exenta';
   return esBajoMonto(cuenta)
     ? `Bajo monto: no paga 4x1000 hasta ${f(tope)} al mes`
-    : `Cuenta marcada: no paga 4x1000 hasta ${f(tope)} al mes`;
+    : `Cuenta exenta: no paga 4x1000 hasta ${f(tope)} al mes`;
 }

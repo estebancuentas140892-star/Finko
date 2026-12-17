@@ -146,6 +146,7 @@
 
 **Cambios realizados** (una línea por hito; el detalle vive en el [CHANGELOG](../CHANGELOG.md)):
 
+- 2026-12-17 MEJ.1 ([ADR 226](../DECISIONS/226-proteger-y-arrancar-bien.md) D2 y D4): tras 30 minutos fuera, Finko abre Inicio arriba (`ui/volver.js`); tras el onboarding arranca en 0; la hoja de perfil suma "Comparte Finko".
 - 2026-12-16 ORD.1: se retiran los módulos sin consumidor `accesos/`, `resumen/logic.js` y `ui/bloque-inicio.js` con sus estilos; `S.config.accesosInicio` sigue en el estado.
 - 2026-12-04 ORI.1f ([ADR 215](../DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D5): "0 de 3" en la guía, "Tus primeros pasos" (`ui/primeros-pasos.js`, `#panel-primeros-pasos`) hasta completar los tres, la hamaca solo con pagos y "Atención hoy" que explica sin fijos ni deudas.
 - 2026-12-04 AHO.3 ([ADR 214](../DECISIONS/214-compromiso-del-fondo-en-inicio.md)): aviso `fondo-compromiso`; el día del cierre, fila en Atención hoy con "Aportar"; antes, en Esta semana; en escritorio, entre lo próximo.

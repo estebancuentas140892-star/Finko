@@ -20,7 +20,7 @@ import { save } from '../../../core/storage.js';
 import { announce } from '../../../infra/a11y.js';
 import { mostrarErroresForm } from '../../../infra/form-errors.js';
 import { esc as _esc, hoy, f } from '../../../infra/utils.js';
-import { puedeSerMarcada, esBajoMonto, TOPE_GMF_MARCADA } from '../../../infra/gmf.js';
+import { puedeSerMarcada, esBajoMonto, TOPE_GMF_MARCADA, AYUDA_GMF_EXENTA } from '../../../infra/gmf.js';
 import { BANCOS_CO, TIPOS_POR_CLASE, MAX_LLAVES_CUENTA } from '../../../core/constants.js';
 import { copiarTexto } from '../../../infra/portapapeles.js';
 import { mostrarToast } from '../../../ui/toast.js';
@@ -374,8 +374,8 @@ function _sincronizarGMF() {
   const otra = (S.cuentas ?? []).find(c => c.exenta4x1000 === true && c.activa !== false && c.id !== form.dataset.id);
   if (hint) {
     hint.textContent = otra
-      ? `Tu cuenta marcada hoy es ${otra.nombre}. Solo puede haber una: no paga 4x1000 hasta ${f(TOPE_GMF_MARCADA)} al mes.`
-      : `Casi siempre es la de nómina y solo puede haber una: no paga 4x1000 hasta ${f(TOPE_GMF_MARCADA)} al mes. Las demás pagan en cada retiro.`;
+      ? `Tu cuenta exenta hoy es ${otra.nombre}. Solo puede haber una entre todos tus bancos.`
+      : AYUDA_GMF_EXENTA;
   }
 }
 
@@ -435,7 +435,7 @@ function _validarConGMF(form, datos) {
   const errores = validarCuenta(datos, { cuentas: S.cuentas ?? [], idEdit: form.dataset.id || null });
   const grupo = document.getElementById('form-group-4x1000');
   if (grupo && !grupo.hidden && datos.exenta4x1000 !== 'si' && datos.exenta4x1000 !== 'no') {
-    errores.push('Dinos si es tu cuenta marcada exenta del 4x1000.');
+    errores.push('Dinos si esta cuenta está exenta del 4x1000.');
   }
   return errores;
 }
@@ -470,8 +470,8 @@ async function _guardarCuenta() {
     const otra = (S.cuentas ?? []).find(c => c.exenta4x1000 === true && c.activa !== false && c.id !== idEdit);
     if (otra) {
       const ok = await confirmar({
-        titulo:         'Cuenta marcada',
-        mensaje:        `${otra.nombre} es hoy tu cuenta marcada exenta del 4x1000. Solo puede haber una: ¿la cambiamos por esta?`,
+        titulo:         'Cuenta exenta del 4x1000',
+        mensaje:        `${otra.nombre} es hoy tu cuenta exenta del 4x1000. Solo puede haber una: ¿pasamos la exención a esta?`,
         confirmarTexto: 'Sí, esta',
         cancelarTexto:  'Dejar la de antes',
       });
@@ -866,16 +866,16 @@ function _pintarPapelCuenta() {
 
   const marcada = form.querySelector('input[name="exenta4x1000"]:checked')?.value ?? '';
   const gmf = marcada === 'si'
-    ? htmlFilaPapel({ icono: 'i-percent', rotulo: '4x1000 · tu cuenta marcada', valor: `Exenta hasta ${f(TOPE_GMF_MARCADA)} al mes`, chev: true })
+    ? htmlFilaPapel({ icono: 'i-percent', rotulo: '4x1000 · tu cuenta exenta', valor: `Exenta hasta ${f(TOPE_GMF_MARCADA)} al mes`, chev: true })
     : marcada === 'no'
       ? htmlFilaPapel({ icono: 'i-percent', rotulo: '4x1000', valor: 'Paga 4x1000 en cada retiro', chev: true })
       : '<span class="papel__ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-percent"/></svg></span><span class="papel__barra" aria-hidden="true"></span><span class="papel__txt"><span class="papel__k-fila">4x1000</span><span class="papel__puntos" aria-hidden="true"></span></span>';
-  renglon('#cuenta-papel-gmf', gmf, marcada ? `4x1000: ${marcada === 'si' ? 'tu cuenta marcada' : 'paga en cada retiro'}. Cambiar` : '4x1000: sin responder');
+  renglon('#cuenta-papel-gmf', gmf, marcada ? `4x1000: ${marcada === 'si' ? 'cuenta exenta' : 'no está exenta, paga en cada retiro'}. Cambiar` : '4x1000: sin responder');
   // Sin la pregunta (efectivo, cuenta corriente), el 4x1000 no falta.
   const gmfEl = form.querySelector('#cuenta-papel-gmf');
   if (gmfEl) {
     if (form.querySelector('#form-group-4x1000')?.hidden) delete gmfEl.dataset.papelFalta;
-    else gmfEl.dataset.papelFalta = 'si es tu cuenta marcada del 4x1000';
+    else gmfEl.dataset.papelFalta = 'si está exenta del 4x1000';
   }
 
   // MCD.1d (ADR 210 D3 y D4): la cuota y los datos para recibir, con la

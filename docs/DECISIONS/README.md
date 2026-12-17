@@ -233,3 +233,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 223 | [Integraciones gratuitas: una sola puerta a internet y lo demás dentro de Finko](223-integraciones-por-una-sola-puerta.md) | Vigente |
 | 224 | [Valores al día: lo que cambia con el tiempo, sin escribirlo](224-valores-al-dia.md) | Vigente |
 | 225 | [Inflación y tasa de usura al día (reabre el ADR 004)](225-inflacion-y-usura-al-dia.md) | Propuesta o parcial |
+| 226 | [Proteger tus datos y arrancar bien (Etapa 1 de la nueva etapa de mejoras)](226-proteger-y-arrancar-bien.md) | Vigente |
