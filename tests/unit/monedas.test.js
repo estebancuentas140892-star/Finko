@@ -13,8 +13,9 @@ import {
 import {
   cotizacionValida, estadoCotizacion, debeConsultarse, textoCotizacion, leerTasaDeRespuesta,
   codigosDeCatalogo, consultarTasa, cotizacionDe, guardarCotizacion, guardarTasaEscrita,
-  actualizarCotizaciones, actualizarCatalogo, codigosGuardados,
+  actualizarCotizaciones, actualizarCatalogo, codigosGuardados, historialDe, cotizacionEnFecha, HISTORIAL_MAX,
 } from '../../modules/infra/cotizaciones.js';
+import { reiniciarFuentes } from '../../modules/infra/fuentes.js';
 import { normalizarCompromiso, validarCompromiso } from '../../modules/dominio/compromisos/logic.js';
 import { aplicarPagosCompromisos, anotarPagadoPorFuera, cambioDelPago } from '../../modules/infra/pago-compromiso.js';
 import { pedirCobroEnMoneda } from '../../modules/ui/cobro-moneda.js';
@@ -22,6 +23,10 @@ import { htmlDetalleFijo } from '../../modules/dominio/compromisos/views/detalle
 import { renderFormGastoFijo } from '../../modules/dominio/compromisos/views/formularios.js';
 
 const AHORA = Date.parse('2026-12-16T15:00:00Z');
+
+// Los contadores de la capa de fuentes (tope, fallos) son de la sesión: cada
+// prueba empieza de cero.
+beforeEach(() => { reiniciarFuentes(); });
 
 /** Un fetch falso: responde según la ruta pedida, o falla. */
 function fetchFalso(tabla, pedidas = []) {
@@ -180,10 +185,18 @@ describe('las tasas: guardar y saber si están al día', () => {
   });
 
   it('no se pregunta más de una vez cada 12 horas', () => {
-    const c = { tasa: 4100, fecha: '2026-12-16', consultada: '2026-12-16T10:00:00Z' };
+    const c = { tasa: 4100, fecha: '2026-12-15', consultada: '2026-12-16T10:00:00Z' };
     expect(debeConsultarse(c, Date.parse('2026-12-16T20:00:00Z'))).toBe(false);
     expect(debeConsultarse(c, Date.parse('2026-12-16T23:00:00Z'))).toBe(true);
     expect(debeConsultarse(null)).toBe(true);
+  });
+
+  it('INT.2: la tasa de referencia de hoy (o de mañana) no se vuelve a pedir; la escrita sí', () => {
+    const ahora = new Date(2026, 11, 16, 23, 0).getTime();
+    const antes = new Date(2026, 11, 16, 6, 0).toISOString();
+    expect(debeConsultarse({ tasa: 4100, fecha: '2026-12-16', consultada: antes, fuente: 'frankfurter' }, ahora)).toBe(false);
+    expect(debeConsultarse({ tasa: 3505, fecha: '2026-12-17', consultada: antes, fuente: 'BANREP' }, ahora)).toBe(false);
+    expect(debeConsultarse({ tasa: 4100, fecha: '2026-12-16', consultada: antes, fuente: 'usuario' }, ahora)).toBe(true);
   });
 
   it('nunca guarda una tasa en cero ni sin fecha', () => {
@@ -233,6 +246,36 @@ describe('las tasas: guardar y saber si están al día', () => {
     expect(guardarTasaEscrita('MXN', 0)).toBe(false);
   });
 
+  it('INT.1: con los servicios externos apagados no sale ningún pedido y lo guardado queda', async () => {
+    guardarCotizacion('EUR', { tasa: 4000, fecha: '2026-12-10', consultada: '2026-12-10T12:00:00Z' });
+    S.config.serviciosExternos = false;
+    const pedidas = [];
+    expect(await actualizarCotizaciones(['EUR', 'USD'], { fetchFn: fetchFalso(TABLA, pedidas), ahora: AHORA }))
+      .toEqual({ actualizadas: [], fallidas: ['EUR', 'USD'] });
+    expect(await actualizarCatalogo({ fetchFn: fetchFalso(TABLA, pedidas), ahora: AHORA })).toBe(false);
+    expect(await consultarTasa('EUR', { fetchFn: fetchFalso(TABLA, pedidas), ahora: AHORA })).toBeNull();
+    expect(pedidas).toHaveLength(0);
+    expect(cotizacionDe('EUR')).toMatchObject({ tasa: 4000 });
+  });
+
+  it('INT.1: tres fallos seguidos de la fuente la ponen en pausa y no se insiste', async () => {
+    const pedidas = [];
+    const caida = fetchFalso({ '/rates?base=EUR&quotes=COP': new TypeError('red') }, pedidas);
+    await actualizarCotizaciones(['EUR'], { fetchFn: caida, ahora: AHORA });
+    await actualizarCotizaciones(['EUR'], { fetchFn: caida, ahora: AHORA });
+    await actualizarCotizaciones(['EUR'], { fetchFn: caida, ahora: AHORA });
+    // Cada intento pide la directa (falla la red) y el cruce por el dólar (un
+    // 422, que no cuenta como fallo); el tercer fallo corta el cruce.
+    expect(pedidas).toHaveLength(5);
+    const r = await actualizarCotizaciones(['EUR'], { fetchFn: fetchFalso(TABLA, pedidas), ahora: AHORA + 60_000 });
+    expect(r.fallidas).toEqual(['EUR']);
+    expect(pedidas).toHaveLength(5);
+    // Pasada la pausa, vuelve a intentar.
+    await actualizarCotizaciones(['EUR'], { fetchFn: fetchFalso(TABLA, pedidas), ahora: AHORA + 31 * 60_000 });
+    expect(pedidas).toHaveLength(6);
+    expect(cotizacionDe('EUR')).toMatchObject({ tasa: 4123.4567 });
+  });
+
   it('el catálogo se guarda y se refresca a lo sumo cada semana', async () => {
     const pedidas = [];
     const tabla = { '/currencies': [{ iso_code: 'EUR', type: 'currency' }, { iso_code: 'PYG', type: 'currency' }] };
@@ -240,6 +283,50 @@ describe('las tasas: guardar y saber si están al día', () => {
     expect(codigosGuardados()).toEqual(['EUR', 'PYG']);
     expect(await actualizarCatalogo({ fetchFn: fetchFalso(tabla, pedidas), ahora: AHORA + 86_400_000 })).toBe(false);
     expect(pedidas).toHaveLength(1);
+  });
+});
+
+describe('INT.2: el historial de tasas', () => {
+  beforeEach(() => { Object.assign(S, createInitialState()); });
+
+  it('guarda una tasa de referencia por fecha, en orden', () => {
+    guardarCotizacion('USD', { tasa: 3500, fecha: '2026-12-15', fuente: 'BANREP' });
+    guardarCotizacion('USD', { tasa: 3480, fecha: '2026-12-12', fuente: 'BANREP' });
+    guardarCotizacion('USD', { tasa: 3510, fecha: '2026-12-15', fuente: 'BANREP' });
+    expect(historialDe('USD')).toEqual([
+      { fecha: '2026-12-12', tasa: 3480, fuente: 'BANREP', indirecta: false },
+      { fecha: '2026-12-15', tasa: 3510, fuente: 'BANREP', indirecta: false },
+    ]);
+    expect(cotizacionDe('USD')).toMatchObject({ tasa: 3510, fecha: '2026-12-15' });
+  });
+
+  it('la tasa escrita a mano no entra al historial', () => {
+    guardarCotizacion('EUR', { tasa: 4100, fecha: '2026-12-15', fuente: 'frankfurter' });
+    guardarTasaEscrita('EUR', 4300);
+    expect(historialDe('EUR').map(c => c.tasa)).toEqual([4100]);
+    expect(cotizacionDe('EUR')).toMatchObject({ tasa: 4300, fuente: 'usuario' });
+  });
+
+  it('conserva las últimas HISTORIAL_MAX', () => {
+    for (let i = 0; i < HISTORIAL_MAX + 10; i++) {
+      const fecha = new Date(Date.UTC(2026, 0, 1) + i * 86_400_000).toISOString().slice(0, 10);
+      guardarCotizacion('MXN', { tasa: 190 + i, fecha, fuente: 'frankfurter' });
+    }
+    const h = historialDe('MXN');
+    expect(h).toHaveLength(HISTORIAL_MAX);
+    expect(h[0].tasa).toBe(200);
+  });
+
+  it('la tasa de un día pasado: la del último día publicado, sin red', () => {
+    guardarCotizacion('USD', { tasa: 3480, fecha: '2026-12-11', fuente: 'BANREP' });
+    guardarCotizacion('USD', { tasa: 3510, fecha: '2026-12-15', fuente: 'BANREP' });
+    expect(cotizacionEnFecha('USD', '2026-12-13')).toMatchObject({ tasa: 3480, fecha: '2026-12-11' });
+    expect(cotizacionEnFecha('USD', '2026-12-15')).toMatchObject({ tasa: 3510 });
+    // Más de 4 días sin tasa, antes de la primera o una fecha rara: no hay.
+    expect(cotizacionEnFecha('USD', '2026-12-25')).toBeNull();
+    expect(cotizacionEnFecha('USD', '2026-12-01')).toBeNull();
+    expect(cotizacionEnFecha('USD', 'ayer')).toBeNull();
+    expect(cotizacionEnFecha('EUR', '2026-12-15')).toBeNull();
   });
 });
 
@@ -359,6 +446,15 @@ describe('cada cobro: estimado, real y la tasa de ese día', () => {
   it('pagado por fuera: con la última tasa del fijo', () => {
     const id = anotarPagadoPorFuera(S.compromisos[0], '2026-11-16');
     expect(S.gastos.find(g => g.id === id)).toMatchObject({ monto: 43_960, moneda: 'EUR', montoOriginal: 10.99, tasaCambio: 4000, periodo: '2026-11-16' });
+  });
+
+  it('INT.2: "pagado por fuera" usa la tasa de ese día si el historial la tiene', () => {
+    guardarCotizacion('EUR', { tasa: 4050, fecha: '2026-11-13', fuente: 'frankfurter' });
+    guardarCotizacion('EUR', { tasa: 4120, fecha: '2026-12-16', fuente: 'frankfurter' });
+    const id = anotarPagadoPorFuera(S.compromisos[0], '2026-11-16');
+    expect(S.gastos.find(g => g.id === id)).toMatchObject({
+      monto: 44_509.5, montoEstimado: 44_509.5, moneda: 'EUR', montoOriginal: 10.99, tasaCambio: 4050, tasaFecha: '2026-11-13', periodo: '2026-11-16',
+    });
   });
 
   it('la ficha dice la moneda, lo estimado y de dónde salió la tasa', () => {

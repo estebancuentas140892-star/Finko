@@ -12,6 +12,8 @@ Cada vez que un documento legal cambia, aquí queda constancia de qué cambió, 
 
 | Fecha | Documento | Versión | Cambio |
 |---|---|---|---|
+| 2026-12-17 | Política de privacidad | 0.1 | Cambio menor: la sección 4.4 dice que Finko consulta el dólar del día una vez al día, aunque no tengas fijos en otra moneda, y que el interruptor está en "Valores al día" ([ADR 224](../DECISIONS/224-valores-al-dia.md)). Lo que viaja no cambia: solo el código de la moneda. |
+| 2026-12-17 | Política de privacidad | 0.1 | Cambio menor: las secciones 4.4 y 5 dicen que la consulta de tasas de cambio se puede apagar en Ajustes ([ADR 223](../DECISIONS/223-integraciones-por-una-sola-puerta.md)). Lo que viaja no cambia: solo el código de la moneda. |
 | 2026-12-16 | Política de privacidad | 0.1 | Cambio menor: se describe la consulta de tasas de cambio (sección 4.4) para los gastos fijos en otra moneda ([ADR 222](../DECISIONS/222-gastos-en-cualquier-moneda.md)). Solo viaja el código de la moneda, nunca datos financieros; el modelo local-only no cambia. |
 | 2026-11-05 | Licencias de terceros | 0.1 | Cambio menor: se suma la fuente tipográfica Plus Jakarta Sans (OFL-1.1), que la identidad visual de Finko usa en títulos y cifras ([ADR 127](../DECISIONS/127-identidad-bosque-y-sol.md)). |
 | 2026-08-15 | Términos y condiciones, Política de privacidad, Tratamiento de datos personales, Aviso de cookies, README | 0.1 | Cambio menor: la cláusula de cambio de modelo (CFG.4) deja de describir una decisión pendiente y confirma la que se tomó ([ADR 043](../DECISIONS/043-sincronizacion-multidispositivo-y-cuentas.md), Aceptado). Finko no incorpora cuentas ni sincronización. El fondo no cambia: el modelo local-only sigue siendo el mismo que describían los borradores desde el día uno. |

@@ -22,6 +22,10 @@ export default defineConfig({
     baseURL: 'http://localhost:8081',
     // Iniciar cada test con localStorage limpio.
     storageState: undefined,
+    // IND.1 (ADR 224): Finko pide el dólar del día al abrir. Ningún test sale
+    // a Frankfurter de verdad: el que lo necesita lo simula con page.route;
+    // el resto falla rápido y la app sigue con lo guardado.
+    launchOptions: { args: ['--host-resolver-rules=MAP api.frankfurter.dev 127.0.0.1'] },
   },
 
   projects: [

@@ -25,6 +25,8 @@ import {
   validarIngresoPuntual,
   normalizarIngresoPuntual,
   montoSalarioMinimoPorPeriodo,
+  salarioMinimoAlDia,
+  cadaIngreso,
   FRECUENCIAS_CON_DIA,
 } from '../logic/ingresos.js';
 import {
@@ -348,7 +350,27 @@ async function _eliminarIngresoPuntual(el) {
 // ── REGISTRO ─────────────────────────────────────────────────────
 
 /** Registra los data-action del subsistema de ingresos. */
+/**
+ * IND.1 (ADR 224 D3): al abrir, los ingresos "Salario mínimo" que siguen con
+ * el valor de un año anterior pasan al del año vigente, con o sin auxilio
+ * según lo tenían. Lo ya recibido no cambia. Un aviso por ingreso actualizado.
+ *
+ * @param {Date} [fecha]
+ */
+export function ponerSalarioMinimoAlDia(fecha = new Date()) {
+  for (const ing of S.ingresos ?? []) {
+    const nuevo = salarioMinimoAlDia(ing, fecha);
+    if (!nuevo) continue;
+    editar('ingresos', ing.id, { monto: nuevo.monto });
+    mostrarToast({
+      titulo: `Tu salario mínimo ya tiene el valor de ${nuevo.anio}`,
+      detalle: `${ing.descripcion}: ahora recibes ${f(nuevo.monto)} ${cadaIngreso(ing.frecuencia)}${nuevo.conAuxilio ? ', con el auxilio de transporte' : ''}.`,
+    });
+  }
+}
+
 export function initAccionesIngresos() {
+  setTimeout(() => ponerSalarioMinimoAlDia(), 0);
   registrarAccion('nuevo-ingreso',   _nuevoIngreso);
   registrarAccion('editar-ingreso',  _editarIngreso);
   registrarAccion('eliminar-ingreso', _eliminarIngreso);

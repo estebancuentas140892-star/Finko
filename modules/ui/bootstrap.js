@@ -51,6 +51,7 @@ import { initApartados } from '../dominio/apartados/index.js';
 import { initAhorro } from '../dominio/ahorro/index.js';
 import { initInversiones } from '../dominio/inversiones/index.js';
 import { initCompromisos } from '../dominio/compromisos/index.js';
+import { actualizarIndicadores } from '../infra/indicadores.js';
 import { initResumen } from '../dominio/resumen/index.js';
 import { initMovimientos } from '../dominio/movimientos/index.js';
 import { initAgenda, revisarDebitosAutomaticos } from '../dominio/agenda/index.js';
@@ -116,6 +117,10 @@ initConfig();
 initImport();
 initAprende();
 initNino();
+// IND.1 (ADR 224): el dólar y los demás valores que cambian, una vez al día y
+// sin frenar el arranque; al volver la conexión, otra vez (si toca).
+setTimeout(() => { actualizarIndicadores(); }, 0);
+window.addEventListener('online', () => { actualizarIndicadores(); });
 
 initShell();
 initSidebarCollapse();

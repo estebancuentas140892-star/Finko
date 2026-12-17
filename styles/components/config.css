@@ -162,6 +162,18 @@
   font-weight: var(--fk-font-semibold);
 }
 
+/* IND.1 (ADR 224): "Valores al día", cada cifra con su fecha y fuente debajo. */
+.config-info--valores {
+  margin-bottom: var(--fk-space-4);
+}
+
+.config-info__nota {
+  display: block;
+  font-size: var(--fk-text-xs);
+  color: var(--fk-text-muted);
+  font-weight: var(--fk-font-regular);
+}
+
 /* Form de perfil */
 .config-form {
   display: flex;

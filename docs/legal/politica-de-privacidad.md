@@ -32,7 +32,7 @@ Finko fue construida para que la privacidad no dependa de promesas sino de arqui
 - No usa herramientas de analítica ni de medición de audiencia.
 - No usa cookies (ver el [Aviso de cookies y almacenamiento local](aviso-de-cookies.md)).
 - No muestra publicidad ni comparte información con anunciantes.
-- No incluye SDKs ni scripts de terceros. La única consulta a un servicio externo mientras la usas es la de las tasas de cambio (sección 4.4), y solo si tienes gastos fijos en otra moneda.
+- No incluye SDKs ni scripts de terceros. La única consulta a un servicio externo mientras la usas es la de las tasas de cambio (sección 4.4): el dólar del día y, si tienes gastos fijos en otra moneda, su tasa.
 - No vende, alquila ni cede datos, porque no los tiene.
 
 ## 4. Lo único que viaja por internet: la descarga de la app
@@ -43,7 +43,7 @@ Finko fue construida para que la privacidad no dependa de promesas sino de arqui
 
 4.3. Una vez instalada, la app funciona sin conexión: el service worker guarda una copia local de los archivos y solo vuelve a la red para buscar actualizaciones de la propia app.
 
-4.4. **Tasas de cambio.** Si registras un gasto fijo que te cobran en otra moneda (por ejemplo, dólares o euros), Finko consulta la tasa de referencia del día en Frankfurter (`api.frankfurter.dev`), un servicio público y gratuito que publica tasas de bancos centrales, incluida la TRM del Banco de la República. La consulta solo dice qué moneda quieres convertir a pesos: **no lleva ninguno de tus datos financieros**, ni el valor de tus gastos, ni quién eres. Como cualquier conexión, ese servicio ve datos técnicos (la dirección IP y el navegador). Sin conexión, Finko usa la última tasa guardada en tu dispositivo o la que escribas tú.
+4.4. **Tasas de cambio.** Una vez al día, Finko consulta el dólar del día (la TRM) para mostrártelo en Ajustes, en "Valores al día". Y si registras un gasto fijo que te cobran en otra moneda (por ejemplo, euros), consulta también su tasa de referencia. Las dos consultas van a Frankfurter (`api.frankfurter.dev`), un servicio público y gratuito que publica tasas de bancos centrales, incluida la TRM del Banco de la República. La consulta solo dice qué moneda quieres convertir a pesos: **no lleva ninguno de tus datos financieros**, ni el valor de tus gastos, ni quién eres. Como cualquier conexión, ese servicio ve datos técnicos (la dirección IP y el navegador). Sin conexión, Finko usa la última tasa guardada en tu dispositivo o la que escribas tú. Puedes apagar estas consultas en Ajustes, en "Valores al día": desde ese momento Finko no se conecta a ningún servicio de tasas.
 
 ## 5. Tus controles
 
@@ -52,6 +52,7 @@ Desde la sección Ajustes puedes, en cualquier momento:
 - **Exportar** un respaldo completo de tus datos (archivo JSON) o tus gastos (CSV).
 - **Importar** un respaldo para restaurar o mover tu información a otro dispositivo.
 - **Borrar todos los datos** de la app en el dispositivo.
+- **Apagar la consulta de tasas de cambio** en internet (sección 4.4).
 
 Borrar los datos de navegación del sitio desde el navegador tiene el mismo efecto que borrar desde Ajustes: la información se elimina de forma definitiva, sin copia en ninguna parte.
 

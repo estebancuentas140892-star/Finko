@@ -9,24 +9,34 @@
  * de fechas compatibles, y queda marcado (`indirecta`).
  *
  * Qué se guarda: `S.config.cotizaciones` (viaja con `config`):
- *   tasas:    { USD: { tasa, fecha, consultada, fuente, indirecta } }
- *   catalogo: { codigos: string[], consultado }
+ *   tasas:     { USD: { tasa, fecha, consultada, fuente, indirecta } }
+ *   catalogo:  { codigos: string[], consultado }
+ *   historial: { USD: [[fecha, tasa, fuente, indirecta 0|1], ...] } (INT.2)
  * `tasa` son pesos por unidad, sin redondear. `fecha` es la de la tasa (la
- * que publicó la fuente); `consultada`, cuándo se pidió.
+ * que publicó la fuente); `consultada`, cuándo se pidió. El historial guarda
+ * las tasas de referencia que llegaron (no las escritas a mano), una por
+ * fecha y las últimas `HISTORIAL_MAX`, para usar la tasa de un día pasado sin
+ * volver a la red.
  *
  * Offline-first: nada se bloquea sin red. Se usa la última tasa válida con su
  * fecha; una consulta que falla no toca lo guardado y nunca se guarda una
  * tasa en cero. Una moneda se consulta a lo sumo cada `HORAS_ENTRE_CONSULTAS`
- * y solo las que usa algún fijo (o la que se acaba de elegir). A la fuente
- * solo le llegan códigos de moneda: ningún monto ni dato tuyo.
+ * (y no se consulta si ya se tiene la tasa de hoy), y solo las que usa algún
+ * fijo (o la que se acaba de elegir). A la fuente solo le llegan códigos de
+ * moneda: ningún monto ni dato tuyo.
+ *
+ * La red pasa por `infra/fuentes.js` (INT.1, ADR 223): el interruptor de la
+ * persona, el tope de pedidos, la pausa tras fallos y el tiempo límite viven
+ * allá. Este módulo solo sabe leer la respuesta de Frankfurter.
  */
 
 import { S } from '../core/state.js';
 import { save } from '../core/storage.js';
 import { MONEDA_BASE, esCodigoMoneda } from './monedas.js';
 import { fechaLegible, hoy } from './utils.js';
+import { FUENTES, pedirFuente, puedeConsultar } from './fuentes.js';
 
-export const URL_COTIZACIONES = 'https://api.frankfurter.dev/v2';
+export const URL_COTIZACIONES = FUENTES.tasas.url;
 
 /** Una moneda no se vuelve a pedir antes de esto. */
 export const HORAS_ENTRE_CONSULTAS = 12;
@@ -40,7 +50,9 @@ export const DIAS_CRUCE_COMPATIBLE = 3;
 /** El catálogo de monedas se refresca a lo sumo cada semana. */
 const DIAS_CATALOGO = 7;
 
-const ESPERA_MS = 6000;
+/** Tasas de referencia que se conservan por moneda (unos cuatro meses de días hábiles). */
+export const HISTORIAL_MAX = 90;
+
 const _RX_FECHA = /^\d{4}-\d{2}-\d{2}$/;
 
 // ── PURAS ────────────────────────────────────────────────────────
@@ -70,15 +82,24 @@ export function estadoCotizacion(c, hoyISO = hoy()) {
   return diasEntre(c.fecha, hoyISO) > DIAS_DESACTUALIZADA ? 'desactualizada' : 'reciente';
 }
 
+/** 'YYYY-MM-DD' del día local de un instante en ms. */
+function _diaLocal(ms) {
+  const d = new Date(ms);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
 /**
  * ¿Toca pedirla otra vez? Sin cotización, o pedida hace más de
  * `HORAS_ENTRE_CONSULTAS`. La escrita por la persona también se renueva.
+ * Una tasa de referencia que ya es la de hoy (o de mañana: la TRM se publica
+ * el día hábil anterior) no se vuelve a pedir: no hay una más nueva (INT.2).
  * @param {object|null} c
  * @param {number} [ahora] ms
  * @returns {boolean}
  */
 export function debeConsultarse(c, ahora = Date.now()) {
   if (!cotizacionValida(c)) return true;
+  if (c.fuente !== 'usuario' && c.fecha >= _diaLocal(ahora)) return false;
   const antes = Date.parse(c.consultada ?? '');
   return !Number.isFinite(antes) || ahora - antes > HORAS_ENTRE_CONSULTAS * 3_600_000;
 }
@@ -130,18 +151,12 @@ export function codigosDeCatalogo(respuesta, hoyISO) {
 
 // ── CON RED ──────────────────────────────────────────────────────
 
-async function _pedir(ruta, fetchFn) {
-  const control = typeof globalThis.AbortController === 'function' ? new globalThis.AbortController() : null;
-  const reloj = control ? setTimeout(() => control.abort(), ESPERA_MS) : 0;
-  try {
-    const r = await fetchFn(`${URL_COTIZACIONES}${ruta}`, control ? { signal: control.signal } : undefined);
-    if (!r?.ok) return null;
-    return await r.json();
-  } catch {
-    return null;
-  } finally {
-    if (reloj) clearTimeout(reloj);
-  }
+/** Lo que llega de Frankfurter sirve si es una lista (de tasas o de monedas). */
+const _esLista = (json) => Array.isArray(json);
+
+/** Un pedido a la fuente de tasas, con las protecciones de `infra/fuentes.js`. */
+function _pedir(ruta, fetchFn, ahora) {
+  return pedirFuente('tasas', ruta, { fetchFn, validar: _esLista, ahora });
 }
 
 /**
@@ -158,7 +173,7 @@ export async function consultarTasa(codigo, { fetchFn = globalThis.fetch, ahora 
   if (!esCodigoMoneda(c) || c === MONEDA_BASE || typeof fetchFn !== 'function') return null;
   const consultada = new Date(ahora).toISOString();
   const directa = async (base, proveedor = '') => leerTasaDeRespuesta(
-    await _pedir(`/rates?base=${base}&quotes=${MONEDA_BASE}${proveedor ? `&providers=${proveedor}` : ''}`, fetchFn), base);
+    await _pedir(`/rates?base=${base}&quotes=${MONEDA_BASE}${proveedor ? `&providers=${proveedor}` : ''}`, fetchFn, ahora), base);
 
   if (c === 'USD') {
     const trm = await directa('USD', 'BANREP');
@@ -169,7 +184,7 @@ export async function consultarTasa(codigo, { fetchFn = globalThis.fetch, ahora 
   if (c === 'USD') return null;
 
   // Sin tasa directa: por el dólar, si las dos fechas casan.
-  const aUsd = leerTasaDeRespuesta(await _pedir(`/rates?base=${c}&quotes=USD`, fetchFn), c, 'USD');
+  const aUsd = leerTasaDeRespuesta(await _pedir(`/rates?base=${c}&quotes=USD`, fetchFn, ahora), c, 'USD');
   if (!aUsd) return null;
   const usd = await consultarTasa('USD', { fetchFn, ahora });
   if (!usd || Math.abs(diasEntre(aUsd.fecha, usd.fecha)) > DIAS_CRUCE_COMPATIBLE) return null;
@@ -193,6 +208,23 @@ function _registro() {
 }
 
 /**
+ * INT.2: anota una tasa de referencia en el historial de su moneda. Una por
+ * fecha (la nueva reemplaza a la de la misma fecha), en orden y con las
+ * últimas `HISTORIAL_MAX`. Las escritas por la persona no entran: son lo que
+ * cobró su banco, no la referencia del día.
+ */
+function _anotarEnHistorial(codigo, c) {
+  if (c.fuente === 'usuario') return;
+  const reg = _registro();
+  if (!reg.historial || typeof reg.historial !== 'object') reg.historial = {};
+  const previa = Array.isArray(reg.historial[codigo]) ? reg.historial[codigo] : [];
+  const lista = previa.filter(e => Array.isArray(e) && e[0] !== c.fecha);
+  lista.push([c.fecha, Number(c.tasa), c.fuente ?? 'frankfurter', c.indirecta === true ? 1 : 0]);
+  lista.sort((a, b) => String(a[0]).localeCompare(String(b[0])));
+  reg.historial[codigo] = lista.slice(-HISTORIAL_MAX);
+}
+
+/**
  * La última cotización guardada de una moneda, o `null`.
  * @param {string} codigo
  * @returns {object|null}
@@ -211,12 +243,45 @@ export function cotizacionDe(codigo) {
  */
 export function guardarCotizacion(codigo, c) {
   if (!cotizacionValida(c)) return false;
-  _registro().tasas[String(codigo).toUpperCase()] = {
+  const m = String(codigo).toUpperCase();
+  const guardada = {
     tasa: Number(c.tasa), fecha: c.fecha, consultada: c.consultada ?? new Date().toISOString(),
     fuente: c.fuente ?? 'frankfurter', indirecta: c.indirecta === true,
   };
+  _registro().tasas[m] = guardada;
+  _anotarEnHistorial(m, guardada);
   save();
   return true;
+}
+
+/**
+ * INT.2: las tasas de referencia guardadas de una moneda, de la más vieja a
+ * la más nueva.
+ * @param {string} codigo
+ * @returns {{ tasa: number, fecha: string, fuente: string, indirecta: boolean }[]}
+ */
+export function historialDe(codigo) {
+  const lista = S.config?.cotizaciones?.historial?.[String(codigo).toUpperCase()];
+  if (!Array.isArray(lista)) return [];
+  return lista
+    .map(e => (Array.isArray(e) ? { fecha: String(e[0] ?? ''), tasa: Number(e[1]), fuente: String(e[2] ?? 'frankfurter'), indirecta: e[3] === 1 } : null))
+    .filter(cotizacionValida);
+}
+
+/**
+ * INT.2: la tasa de referencia de un día pasado, del historial y sin red: la
+ * del último día publicado hasta esa fecha, si no tiene más de
+ * `DIAS_DESACTUALIZADA` días (un fin de semana o un festivo caben). `null`
+ * si el historial no la tiene: quien la pide sigue con la tasa que tenía.
+ * @param {string} codigo
+ * @param {string} fechaISO 'YYYY-MM-DD'
+ * @returns {{ tasa: number, fecha: string, fuente: string, indirecta: boolean }|null}
+ */
+export function cotizacionEnFecha(codigo, fechaISO) {
+  if (!_RX_FECHA.test(String(fechaISO ?? ''))) return null;
+  const previas = historialDe(codigo).filter(c => c.fecha <= fechaISO);
+  const c = previas[previas.length - 1];
+  return c && diasEntre(c.fecha, fechaISO) <= DIAS_DESACTUALIZADA ? c : null;
 }
 
 /**
@@ -243,7 +308,8 @@ export async function actualizarCotizaciones(codigos, { fetchFn = globalThis.fet
     .filter(c => esCodigoMoneda(c) && c !== MONEDA_BASE && (forzar || debeConsultarse(cotizacionDe(c), ahora)));
   const resultado = { actualizadas: [], fallidas: [] };
   if (pedir.length === 0) return resultado;
-  if (globalThis.navigator?.onLine === false) return { actualizadas: [], fallidas: pedir };
+  // Sin red, apagado por la persona o la fuente en pausa: lo guardado queda.
+  if (!puedeConsultar('tasas', ahora)) return { actualizadas: [], fallidas: pedir };
   const tasas = await Promise.all(pedir.map(c => consultarTasa(c, { fetchFn, ahora })));
   pedir.forEach((c, i) => {
     if (tasas[i] && guardarCotizacion(c, tasas[i])) resultado.actualizadas.push(c);
@@ -271,8 +337,8 @@ export async function actualizarCatalogo({ fetchFn = globalThis.fetch, ahora = D
   const previo = S.config?.cotizaciones?.catalogo;
   const hoyISO = new Date(ahora).toISOString().slice(0, 10);
   if (previo?.consultado && diasEntre(previo.consultado.slice(0, 10), hoyISO) < DIAS_CATALOGO) return false;
-  if (globalThis.navigator?.onLine === false || typeof fetchFn !== 'function') return false;
-  const codigos = codigosDeCatalogo(await _pedir('/currencies', fetchFn), hoyISO);
+  if (!puedeConsultar('tasas', ahora) || typeof fetchFn !== 'function') return false;
+  const codigos = codigosDeCatalogo(await _pedir('/currencies', fetchFn, ahora), hoyISO);
   if (codigos.length === 0) return false;
   _registro().catalogo = { codigos, consultado: new Date(ahora).toISOString() };
   save();

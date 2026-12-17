@@ -19,6 +19,9 @@ import { candadoActivo, cryptoDisponible, PIN_LARGO_MIN, PIN_LARGO_MAX } from '.
 import { ninos, hayNinos } from '../../infra/perfiles.js';
 import { htmlFamilia } from './familia-view.js';
 import { htmlNube } from './nube-view.js';
+import { dolarHoy } from '../../infra/indicadores.js';
+import { textoCotizacion } from '../../infra/cotizaciones.js';
+import { textoTasa } from '../../infra/monedas.js';
 import { estadoNube } from './nube.js';
 import { textoFamilia } from '../../ui/hoja-perfil.js';
 
@@ -47,7 +50,7 @@ export function renderPanelConfig() {
       ${_grupo('La app',      [_renderTema(), _renderCentavos(), _renderAtajos(), _renderNotificaciones(), _renderInstalarApp(), _renderActualizar()])}
       ${_grupo('Tu cuenta',   [_renderPerfil(), _renderBloqueo()])}
       ${_grupo('Familia',     [htmlFamilia(ninos(), hoy())])}
-      ${_grupo('Tus datos',   [htmlNube(estadoNube()), _renderDatos()])}
+      ${_grupo('Tus datos',   [htmlNube(estadoNube()), _renderDatos(), _renderTasasEnInternet()])}
       ${_grupo('Impuestos',   [_renderImpuestos()])}
       ${_grupo('Información', [_renderLegal(), _renderAcercaDe()])}
     `;
@@ -77,6 +80,7 @@ export function renderPanelConfig() {
       _fila('nube', htmlNube(nube), _estadoNube(nube), { icono: 'cloud', aviso: nube.eleccion || nube.sesion?.porDecidir === true }),
       _fila('datos', _renderDatos(), respaldo, { icono: 'archive', aviso: _respaldoPideAtencion(S.config?.ultimoRespaldoISO) }),
       _fila('impuestos', _renderImpuestos(), 'Opcional', { icono: 'percent' }),
+      _fila('tasas', _renderTasasEnInternet(), _estadoValores(), { icono: 'transferencia' }),
     ])}
     ${_grupo('La app en este teléfono', [
       _filaTema(),
@@ -324,6 +328,57 @@ function _renderCentavos() {
           : 'Los valores van redondeados, como $5.001. Enciéndelo si pagas o recibes valores con centavos.'}
       </p>
     </section>`;
+}
+
+/**
+ * IND.1 (ADR 224): "Valores al día". Lo que cambia con el tiempo y Finko
+ * mantiene solo (el dólar de hoy, el salario mínimo del año), con su fecha y
+ * su fuente, y el interruptor que apaga toda consulta a internet (INT.1,
+ * ADR 223 D4). Apagado, Finko usa lo último guardado o lo que escribas.
+ */
+function _renderTasasEnInternet() {
+  const activo = S.config?.serviciosExternos !== false;
+  const dolar = dolarHoy();
+  const vigente = legalVigente();
+  return `
+    <section class="config-section config-section--tasas" aria-labelledby="config-tasas-title">
+      <h2 class="config-section__title" id="config-tasas-title">Valores al día</h2>
+      <dl class="config-info config-info--valores">
+        <dt>Dólar hoy</dt>
+        <dd>${dolar ? `${_esc(textoTasa(dolar.tasa))} <span class="config-info__nota">${_esc(textoCotizacion(dolar))}</span>` : 'Todavía sin consultar'}</dd>
+        <dt>Salario mínimo ${vigente.anio}</dt>
+        <dd>${f(vigente.smmlv)} <span class="config-info__nota">Tus ingresos de salario mínimo se ponen al día solos</span></dd>
+      </dl>
+      <label class="config-toggle" for="toggle-servicios-externos">
+        <span class="toggle">
+          <input
+            id="toggle-servicios-externos"
+            type="checkbox"
+            role="switch"
+            data-action="toggle-servicios-externos"
+            ${activo ? 'checked' : ''}
+          />
+          <span class="toggle__track" aria-hidden="true"></span>
+        </span>
+        <span class="config-toggle__label">Consultar estos valores en internet</span>
+      </label>
+      <p class="form-hint">
+        ${activo
+          ? 'Una vez al día, Finko pide el dólar al Banco de la República (por Frankfurter) y las tasas de tus gastos fijos en otra moneda. Solo envía qué dato necesita, nunca tus valores.'
+          : 'Finko no se conecta a ningún servicio. Usa los últimos valores guardados o los que escribas.'}
+      </p>
+    </section>`;
+}
+
+/**
+ * El estado de la fila "Valores al día" en el teléfono: el dólar de hoy si
+ * ya se consultó, o si las consultas están apagadas.
+ * @returns {string}
+ */
+function _estadoValores() {
+  if (S.config?.serviciosExternos === false) return 'Consultas apagadas';
+  const dolar = dolarHoy();
+  return dolar ? `Dólar ${textoTasa(dolar.tasa)}` : 'Activados';
 }
 
 /**

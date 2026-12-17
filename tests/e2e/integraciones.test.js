@@ -1,0 +1,135 @@
+/**
+ * INT.1 y REC.2 (ADR 223): la única puerta a internet y los gastos
+ * recurrentes por concepto. Frankfurter se simula con `page.route` y se
+ * cuentan sus pedidos: los tests no dependen de la red.
+ * - Ajustes, "Valores al día" (IND.1, ADR 224): el dólar de hoy con su
+ *   fecha y el interruptor que apaga toda consulta.
+ * - Apagado, abrir la app no pide ninguna tasa y el fijo queda como estaba;
+ *   encendido, la tasa llega y el fijo se pone al día.
+ * - Día a día nombra el gasto que se repite por su concepto y un gasto
+ *   ocasional del mismo valor no lo esconde.
+ */
+import { test, expect } from '@playwright/test';
+import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
+
+const CREADA = '2025-01-01T00:00:00.000Z';
+const CUENTA = { id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 3_000_000, activa: true, fechaCreacion: CREADA };
+const SPOTIFY = {
+  id: 'f1', tipo: 'fijo', descripcion: 'Spotify', categoria: 'Streaming', monto: 43_960,
+  moneda: 'EUR', montoOriginal: 10.99, tasaCambio: 4_000, tasaFecha: '2026-11-01', tasaFuente: 'frankfurter', tasaIndirecta: false,
+  frecuencia: 'Mensual', diaPago: 18, activo: true, fechaCreacion: '2026-11-01T12:00:00.000Z', debitoAutomatico: false, cuentaDebitoId: null,
+};
+
+/** Frankfurter simulado (EUR a 4.500) que cuenta los pedidos. */
+async function simularTasas(page) {
+  const pedidos = [];
+  await page.route('https://api.frankfurter.dev/**', (route) => {
+    pedidos.push(route.request().url());
+    const url = new URL(route.request().url());
+    if (url.searchParams.get('base') === 'USD' && url.searchParams.get('providers') === 'BANREP') {
+      return route.fulfill({ json: [{ date: '2026-11-18', base: 'USD', quote: 'COP', rate: 3_812.5 }] });
+    }
+    if (url.searchParams.get('base') === 'EUR' && url.searchParams.get('quotes') === 'COP') {
+      return route.fulfill({ json: [{ date: '2026-11-18', base: 'EUR', quote: 'COP', rate: 4_500 }] });
+    }
+    return route.fulfill({ status: 422, json: { status: 422 } });
+  });
+  return pedidos;
+}
+
+test.describe('INT.1: los servicios externos', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-11-18T10:00:00'));
+  });
+
+  test('Ajustes: "Valores al día" muestra el dólar de hoy y se apaga', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    const pedidos = await simularTasas(page);
+    await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999 } }));
+    await page.goto('/#config');
+    await expect.poll(async () => (await leerEstado(page)).config.cotizaciones?.tasas?.USD?.tasa).toBe(3_812.5);
+    expect(pedidos.filter(u => u.includes('providers=BANREP'))).toHaveLength(1);
+    await page.goto('/#dash');
+    await page.goto('/#config');
+    const valores = page.locator('.config-section--tasas .config-info--valores');
+    await expect(valores).toContainText('Dólar hoy');
+    await expect(valores).toContainText('$3.812,50');
+    await expect(valores).toContainText('TRM del');
+    const interruptor = page.locator('#toggle-servicios-externos');
+    await expect(interruptor).toBeChecked();
+    await expect(page.locator('.config-section--tasas .form-hint')).toContainText('nunca tus valores');
+    await page.locator('label[for="toggle-servicios-externos"]').click();
+    await expect.poll(async () => (await leerEstado(page)).config.serviciosExternos).toBe(false);
+    await expect(page.locator('.config-section--tasas .form-hint')).toContainText('no se conecta a ningún servicio');
+  });
+
+  test('teléfono: la fila "Valores al día" dice su estado y se abre con el interruptor', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999, serviciosExternos: false } }));
+    await page.goto('/#config');
+    const fila = page.locator('[data-action="config-fila"][data-fila="tasas"]');
+    await expect(fila.locator('.config-fila__estado')).toHaveText('Consultas apagadas');
+    await fila.click();
+    await expect(page.locator('#toggle-servicios-externos')).not.toBeChecked();
+    await page.locator('label[for="toggle-servicios-externos"]').click();
+    await expect.poll(async () => (await leerEstado(page)).config.serviciosExternos).toBe(true);
+    await expect(page.locator('[data-action="config-fila"][data-fila="tasas"] .config-fila__estado')).not.toHaveText('Consultas apagadas');
+  });
+
+  test('apagado: abrir la app no pide tasas y el fijo queda con la suya', async ({ page }) => {
+    const pedidos = await simularTasas(page);
+    await sembrar(page, estadoBase({ cuentas: [CUENTA], compromisos: [SPOTIFY], config: { ultimaVersionVista: 9999, serviciosExternos: false } }));
+    await page.goto('/#fijos');
+    await page.waitForSelector('#sec-compromisos.active', { timeout: 10_000 });
+    await page.waitForTimeout(800);
+    expect(pedidos).toEqual([]);
+    expect((await leerEstado(page)).compromisos[0]).toMatchObject({ tasaCambio: 4_000, monto: 43_960 });
+  });
+
+  test('encendido: la tasa llega una vez y el fijo se pone al día', async ({ page }) => {
+    const pedidos = await simularTasas(page);
+    await sembrar(page, estadoBase({ cuentas: [CUENTA], compromisos: [SPOTIFY], config: { ultimaVersionVista: 9999 } }));
+    await page.goto('/#fijos');
+    await page.waitForSelector('#sec-compromisos.active', { timeout: 10_000 });
+    await expect.poll(async () => (await leerEstado(page)).compromisos[0].tasaCambio).toBe(4_500);
+    expect(pedidos.filter(u => u.includes('base=EUR&quotes=COP'))).toHaveLength(1);
+    const estado = await leerEstado(page);
+    expect(estado.compromisos[0].monto).toBe(49_455);
+    expect(estado.config.cotizaciones.historial.EUR).toEqual([['2026-11-18', 4_500, 'frankfurter', 0]]);
+  });
+});
+
+test.describe('REC.2: el gasto que se repite, por su concepto', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+
+  test('nombra el concepto y un gasto ocasional del mismo valor no lo esconde', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-12-16T10:00:00'));
+    const g = (id, fecha, descripcion) => ({ id, categoria: 'Entretenimiento', monto: 45_000, fecha, cuentaId: 'c1', descripcion });
+    await sembrar(page, estadoBase({
+      cuentas: [CUENTA],
+      gastos: [g('g1', '2026-09-12', 'Netflix'), g('g2', '2026-10-12', 'Netflix'), g('g3', '2026-10-25', 'Cine'), g('g4', '2026-11-12', 'Netflix'), g('g5', '2026-12-12', 'Netflix')],
+      config: { ultimaVersionVista: 9999 },
+    }));
+    await page.goto('/#gast');
+    await expect(page.locator('#sec-gast.active')).toBeVisible({ timeout: 10_000 });
+    const sug = page.locator('.gastos-recurrente');
+    await expect(sug.locator('.sugerencia__texto')).toHaveText('Pagas $45.000 en Netflix cada mes: ya van 4 veces. Si lo agregas a tus fijos, Finko te lo recuerda.');
+    await sug.locator('[data-action="gastos-recurrente-agregar"]').click();
+    const form = page.locator('#modal-gasto-fijo[data-open] #form-gasto-fijo');
+    await expect(form).toBeVisible();
+    await expect(form.locator('[name="descripcion"]')).toHaveValue('Netflix');
+    await expect.poll(async () => (await leerEstado(page)).config.recurrentesDescartados).toEqual(['Entretenimiento||c:netflix|Mensual']);
+  });
+});
+
+test.describe('IND.1: el salario mínimo se pone al día solo', () => {
+  test('un salario mínimo con el valor de 2025 pasa al de 2026 y lo avisa', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-02-03T10:00:00'));
+    const salario = { id: 'i1', descripcion: 'Salario', categoria: 'Salario mínimo', monto: 1_462_000, frecuencia: 'Mensual', diaPago: 30, activo: true, creditoAutomatico: false, fechaCreacion: CREADA };
+    const otro = { ...salario, id: 'i2', descripcion: 'Arriendo que cobro', categoria: 'Arriendo', monto: 1_462_000 };
+    await sembrar(page, estadoBase({ cuentas: [CUENTA], ingresos: [salario, otro], config: { ultimaVersionVista: 9999, serviciosExternos: false } }));
+    await page.goto('/#tesoreria');
+    await expect.poll(async () => (await leerEstado(page)).ingresos.map(i => i.monto)).toEqual([2_000_000, 1_462_000]);
+    await expect(page.locator('.fk-toast').first()).toContainText('Tu salario mínimo ya tiene el valor de 2026');
+  });
+});

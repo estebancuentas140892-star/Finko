@@ -16,6 +16,7 @@ import { costoGMF, retirosGMFDelMes } from './gmf.js';
 import { guardar, editar, genId } from './crud.js';
 import { ocurrenciasEnMes, situacionDelFijo, NOTA_PAGO_REPARTIDO } from './vencimientos.js';
 import { esFijoEnOtraMoneda, pesosDe, redondearEnMoneda } from './monedas.js';
+import { cotizacionEnFecha } from './cotizaciones.js';
 import { hoy } from './utils.js';
 
 /** true si el compromiso es una deuda (cualquiera de sus dos tipos). */
@@ -74,11 +75,14 @@ export const NOTA_PAGADO_POR_FUERA = 'Pagado por fuera de Finko';
  * @returns {string} El id del gasto, para deshacerlo.
  */
 export function anotarPagadoPorFuera(compromiso, fechaISO) {
-  // MON.1: en otra moneda, con la última tasa del fijo (no se preguntó otra).
-  const cambio = cambioDelPago(compromiso, { pesos: Number(compromiso.monto) || 0, total: Number(compromiso.monto) || 0, periodo: fechaISO });
+  // MON.1: en otra moneda, con la tasa de ese día si el historial la tiene
+  // (INT.2, sin red); si no, con la última del fijo (no se preguntó otra).
+  const delDia = esFijoEnOtraMoneda(compromiso) ? cotizacionEnFecha(compromiso.moneda, fechaISO) : null;
+  const pesos = delDia ? pesosDe(compromiso.montoOriginal, delDia.tasa) : Number(compromiso.monto) || 0;
+  const cambio = cambioDelPago(compromiso, { pesos, total: pesos, periodo: fechaISO, cotizacion: delDia });
   return guardar('gastos', {
     descripcion:    `Pago: ${compromiso.descripcion}`,
-    monto:          Number(compromiso.monto) || 0,
+    monto:          pesos,
     categoria:      'Gastos fijos',
     fecha:          fechaISO,
     cuentaId:       null,

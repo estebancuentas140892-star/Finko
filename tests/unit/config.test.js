@@ -53,15 +53,16 @@ describe('renderPanelConfig() - perfil con situación laboral (CFG.1)', () => {
   });
 
   // B3: el `<dl class="config-info">` del perfil repetía los mismos dos datos
-  // que el formulario de abajo ya muestra rellenados. La única `.config-info`
-  // que queda en el panel es la de "Acerca de".
+  // que el formulario de abajo ya muestra rellenados. Las `.config-info`
+  // que quedan en el panel son "Valores al día" (IND.1) y "Acerca de".
   it('el perfil ya no repite nombre y situación en un resumen aparte', () => {
     S.perfil.nombre = 'Esteban';
     renderPanelConfig();
 
     const perfil = document.querySelector('section[aria-labelledby="config-perfil-title"]');
     expect(perfil.querySelector('.config-info')).toBeNull();
-    expect(document.querySelectorAll('#panel-config .config-info')).toHaveLength(1);
+    const infos = [...document.querySelectorAll('#panel-config .config-info')];
+    expect(infos.map(dl => dl.closest('section').getAttribute('aria-labelledby'))).toEqual(['config-tasas-title', 'config-about-title']);
     expect(document.querySelector('label[for="config-nombre"]').textContent.trim()).toBe('Tu nombre');
   });
 });

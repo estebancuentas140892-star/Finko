@@ -1,6 +1,6 @@
 # Changelog - Finko Claude
 
-> Revisado: 2026-12-16.
+> Revisado: 2026-12-17.
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/).
 Versiones en [Semantic Versioning](https://semver.org/lang/es/).
@@ -11,6 +11,24 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 ---
 
 ## Mes corriente (2026-12)
+
+### feat(indicadores): IND.1, valores al día (dólar y salario mínimo) · 2026-12-17
+
+[ADR 224](DECISIONS/224-valores-al-dia.md), fichas [configuracion](contexto/configuracion.md) y [mis-cuentas](contexto/mis-cuentas.md). El usuario pidió que lo que cambia con el tiempo se mantenga solo.
+- **Dólar de hoy:** `infra/indicadores.js` (`actualizarIndicadores()` al abrir y al volver la conexión) pide la TRM del Banco de la República una vez al día, aunque no haya fijos en dólares, por `cotizaciones.js` y la puerta única (`fuentes.js`). `dolarHoy()` la lee.
+- **Ajustes, "Valores al día"** (antes "Tasas de cambio"): el dólar de hoy con su fecha, el salario mínimo del año y el interruptor "Consultar estos valores en internet". En el teléfono, la fila dice el dólar o "Consultas apagadas". Política de privacidad 4.4, cambio menor.
+- **Salario mínimo al día:** al abrir, un ingreso "Salario mínimo" con el monto exacto de un año anterior pasa al del año vigente (con o sin auxilio, por frecuencia) y lo avisa; el escrito a mano no se toca (`salarioMinimoAlDia`).
+- Pendiente (ADR 224 D4): inflación y tasa de usura automáticas, que reabren el ADR 004; falta verificar la fuente.
+- 10 tests unitarios nuevos (`indicadores.test.js`, `salario-al-dia.test.js`) y 1 E2E; `config.test.js` y `integraciones.test.js` cambian por diseño (el panel tiene dos `.config-info`; la sección se llama "Valores al día"). Los E2E no salen a Frankfurter (`--host-resolver-rules`). Sin migración. SW v944.
+
+### feat(integraciones): INT.1, INT.2 y REC.2, una sola puerta a internet y recurrencias por concepto · 2026-12-17
+
+[ADR 223](DECISIONS/223-integraciones-por-una-sola-puerta.md), fichas [gastos](contexto/gastos.md), [gastos-registro](contexto/gastos-registro.md) y [configuracion](contexto/configuracion.md). Primera etapa del informe de integraciones gratuitas (todo categoría A, costo cero).
+- **INT.1:** `infra/fuentes.js` es la única puerta a datos externos. Registro `FUENTES` (hoy solo `tasas`, Frankfurter) con tiempo límite de 6 s, tope de 60 pedidos por sesión y pausa de 30 min tras 3 fallos seguidos; un 4xx no cuenta como fallo. Pedidos iguales en curso se comparten. Los contadores viven en memoria: no se guardan ni viajan con la nube. `infra/cotizaciones.js` deja su propio `fetch`.
+- **INT.1:** Ajustes, "Tus datos", trae "Tasas de cambio" con "Consultar la tasa del día en internet" (`S.config.serviciosExternos`, encendido por defecto). Apagado, nada sale a la red y se usa lo guardado o lo escrito. Política de privacidad 4.4 y 5 (cambio menor).
+- **INT.2:** `S.config.cotizaciones.historial` guarda las tasas de referencia que llegan, una por fecha y las últimas 90 por moneda (no las escritas a mano). `cotizacionEnFecha()` da la de un día pasado sin red; "Ya lo había pagado" de un fijo en otra moneda la usa para el vencimiento que salda. Una tasa de referencia que ya es la de hoy no se vuelve a pedir.
+- **REC.2:** `detectarGastosRecurrentes()` reconoce el concepto (descripción o nota, sin tildes, números ni signos): dos conceptos distintos del mismo valor son dos sugerencias, y con el mismo concepto cada mes el valor puede variar 20 % ("Pagas unos $88.300 en Energía EPM cada mes"). No sugiere lo que ya es un fijo activo (`opciones.fijos`). La sugerencia nombra el concepto si lo hay.
+- 28 tests unitarios nuevos (6944 a 6972) y 5 E2E (`integraciones.test.js`); `monedas.test.js` cambia dos expectativas por diseño (la regla de 12 horas con una tasa de ayer; el primer caso de REC.1 con `concepto` y `varia`). Sin migración. SW v943.
 
 ### chore(repo): ORD.1, orden del repositorio · 2026-12-16
 
