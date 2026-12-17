@@ -7,7 +7,7 @@
  * - Testeable en Node/Vitest sin ningun mock de navegador.
  */
 
-import { FRECUENCIAS, CATEGORIAS_INGRESO, SMMLV, AUXILIO_TRANSPORTE } from '../../../core/constants.js';
+import { FRECUENCIAS, CATEGORIAS_INGRESO, SMMLV, AUXILIO_TRANSPORTE, legalVigente, legalDelAnio, aniosPublicados } from '../../../core/constants.js';
 import { FACTOR_MENSUAL_INGRESO } from '../../../infra/financiero.js';
 import { FRECUENCIAS_DATABLES, ultimoVencimientoHasta } from '../../../infra/vencimientos.js';
 
@@ -367,6 +367,34 @@ export function normalizarIngreso(datos) {
     creditoAutomatico: esCreditoAutomatico(datos),
     ...(cuentaId ? { cuentaId } : {}),
   };
+}
+
+/**
+ * IND.1 (ADR 224 D3): el salario mínimo sube cada enero por decreto y nadie
+ * debería tener que corregirlo a mano. Si un ingreso "Salario mínimo" todavía
+ * tiene el monto que Finko le puso con los valores de un año anterior (con o
+ * sin auxilio, para su frecuencia), devuelve el de los valores vigentes en
+ * `fecha`. Un monto escrito a mano, uno inactivo o uno ya al día: null.
+ *
+ * @param {import('../../../core/state.js').Ingreso|null} ingreso
+ * @param {Date} [fecha]
+ * @returns {{ monto: number, anio: number, conAuxilio: boolean }|null}
+ */
+export function salarioMinimoAlDia(ingreso, fecha = new Date()) {
+  if (ingreso?.categoria !== 'Salario mínimo' || ingreso.activo === false) return null;
+  const vigente = legalVigente(fecha);
+  const factor = FACTOR_MENSUAL[ingreso.frecuencia || 'Mensual'] ?? 1;
+  const monto = Number(ingreso.monto) || 0;
+  const porPeriodo = (v, con) => Math.round((v.smmlv + (con ? v.auxilioTransporte : 0)) / factor);
+  for (const anio of aniosPublicados()) {
+    if (anio >= vigente.anio) continue;
+    const valores = legalDelAnio(anio);
+    for (const conAuxilio of [true, false]) {
+      if (monto !== porPeriodo(valores, conAuxilio)) continue;
+      return { monto: porPeriodo(vigente, conAuxilio), anio: vigente.anio, conAuxilio };
+    }
+  }
+  return null;
 }
 
 /**

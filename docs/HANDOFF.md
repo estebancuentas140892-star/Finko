@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-17. Última tarea cerrada: INT.1, INT.2 y REC.2, integraciones gratuitas (etapa 1).
+> Revisado: 2026-12-17. Última tarea cerrada: IND.1, valores al día (dólar y salario mínimo).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 6972/6972 (2026-12-17, INT.1, INT.2 y REC.2) |
-| Tests E2E | 919/920 (2026-12-17, INT.1); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; "dos dispositivos abiertos" de `nube.test.js` es intermitente. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 6982/6982 (2026-12-17, IND.1) |
+| Tests E2E | 920/921 (2026-12-17, IND.1); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube.test.js` tiene intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**IND.1 - valores al día, 2026-12-17**
+El dólar de hoy en Ajustes, "Valores al día", y el salario mínimo que sube solo en enero ([ADR 224](DECISIONS/224-valores-al-dia.md)). SW v944.
 
 **INT.1, INT.2 y REC.2 - integraciones gratuitas, etapa 1, 2026-12-17**
 Una sola puerta a internet con interruptor en Ajustes, historial de tasas y recurrencias por concepto ([ADR 223](DECISIONS/223-integraciones-por-una-sola-puerta.md)). SW v943.
@@ -37,9 +40,6 @@ Reemplaza USD.1 y USD.2: cualquier moneda con la tasa del día (TRM para el dól
 **CEN.1 - "Mostrar centavos", 2026-12-16**
 Configuración trae la opción: los valores con centavos los dicen ("$5.000,60") y el teclado de Finko escribe la coma ([ADR 221](DECISIONS/221-mostrar-centavos.md)). SW v940.
 
-**REC.1 - sugerir pasar a fijos lo que se repite, 2026-12-16**
-Día a día (teléfono) trae "¿Es un gasto fijo?" para el mismo valor cada quincena o cada mes. SW v937.
-
 ---
 
 ## 3. Qué sigue
@@ -52,7 +52,7 @@ Día a día (teléfono) trae "¿Es un gasto fijo?" para el mismo valor cada quin
 - **Gastos en el teléfono** ([ADR 182](DECISIONS/182-gastos-cada-cosa-con-su-forma-y-su-color.md)): GAS.8 cerrada; faltan poses de Tino ([`board/gastos.md`](board/gastos.md)).
 - **El tablero quedó en orden de valor** ([`BOARD.md`](BOARD.md), índice). Arriba: REV.3b (la app instalada con tus datos, espera un iPhone real; ahí se verifican también REV.2b y HF.3e); lo demás es de prioridad baja o espera algo.
 - **Iniciativa HF** ([ADR 091](DECISIONS/091-un-hecho-financiero-se-informa-una-vez.md)): cerrada entera. Conectar el banco vive en NUBE.4, "no iniciar".
-- **Integraciones gratuitas** ([ADR 223](DECISIONS/223-integraciones-por-una-sola-puerta.md)): etapa 1 cerrada; la 2 (recordatorios en el calendario, QR de la factura) espera la elección del usuario.
+- **Integraciones y valores al día** ([ADR 223](DECISIONS/223-integraciones-por-una-sola-puerta.md), [224](DECISIONS/224-valores-al-dia.md)): etapa 1 e IND.1 cerradas; sigue inflación y usura automáticas (224 D4, reabre el 004).
 - **Iniciativa SUS** ([ADR 146](DECISIONS/146-finko-reconoce-el-tipo-de-gasto.md), hormiga, fantasma y vampiro sin preguntarlos): SUS.1a a SUS.1c y SUS.2 cerradas ([ADR 147](DECISIONS/147-gusto-o-necesidad-hormiga-sin-adivinar.md)); sigue SUS.1d (vampiro, espera su superficie).
 - **Iniciativa NUBE** ([ADR 096](DECISIONS/096-finko-en-la-nube-con-supabase.md), Aceptada): NUBE.0 a NUBE.3 cerradas en `finko-prueba`. Invitar probadores pide SMTP propio en Supabase.
 - **Iniciativa APR** ([ADR 092](DECISIONS/092-aprende-y-aplicalo-la-capa-de-aprendizaje.md) y [093](DECISIONS/093-perfiles-en-el-dispositivo-y-modo-nino.md), solo del niño desde el [ADR 101](DECISIONS/101-finko-del-adulto-decide-no-ensena.md)): APR.5b cerrada (Tino, ronda 2, [095](DECISIONS/095-tino-en-el-sprite.md)); la revisión pedagógica es trabajo externo.

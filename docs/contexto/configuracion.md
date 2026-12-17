@@ -1,6 +1,6 @@
 # Ficha de contexto: Configuración (Ajustes)
 
-> Revisado: 2026-12-17 (INT.1).
+> Revisado: 2026-12-17 (IND.1).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md).
 
@@ -120,6 +120,7 @@
 
 **Cambios realizados**:
 
+- 2026-12-17 IND.1 ([ADR 224](../DECISIONS/224-valores-al-dia.md) D5): "Tasas de cambio" pasa a "Valores al día": el dólar de hoy (`dolarHoy()`, `infra/indicadores.js`) con su fecha y el salario mínimo del año; el interruptor dice "Consultar estos valores en internet" y la fila del teléfono, el dólar o "Consultas apagadas".
 - 2026-12-17 INT.1 ([ADR 223](../DECISIONS/223-integraciones-por-una-sola-puerta.md) D2): "Tasas de cambio" en "Tus datos", con el interruptor "Consultar la tasa del día en internet" (`S.config.serviciosExternos`); apagado, `infra/fuentes.js` no sale a la red.
 - 2026-12-16 CEN.1 ([ADR 221](../DECISIONS/221-mostrar-centavos.md)): "Mostrar centavos" (`S.config.centavos`); `f()`, `miles()`, `desdeMiles()` y el teclado de Finko leen y escriben la coma.
 - 2026-11-15 REV.3a: la fila pasa a "Exportar gastos en CSV · Para volver a importarlos"; el Excel del mes vive en Movimientos y su formato no se reimporta. Descarga compartida en `infra/csv.js` `descargarCSV()`.

@@ -54,6 +54,7 @@ export {
   normalizarIngreso,
   calcularSalarioMinimo,
   montoSalarioMinimoPorPeriodo,
+  salarioMinimoAlDia,
   validarIngresoPuntual,
   normalizarIngresoPuntual,
 } from './logic/ingresos.js';

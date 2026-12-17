@@ -79,6 +79,7 @@ Utilidades transversales sin dependencias de dominio.
 | `csv.js` | Parser/serializador CSV para importar/exportar gastos |
 | `notificaciones.js` | Web Notifications API para recordatorios |
 | `fuentes.js` | La única puerta a datos externos ([ADR 223](DECISIONS/223-integraciones-por-una-sola-puerta.md)): `pedirFuente()` con interruptor, tope, pausa y tiempo límite. Ninguna pantalla llama a `fetch` de un tercero |
+| `indicadores.js` | Los valores que cambian con el tiempo, al día ([ADR 224](DECISIONS/224-valores-al-dia.md)): `actualizarIndicadores()` al abrir (hoy, la TRM por `cotizaciones.js`) y `dolarHoy()` para leer. |
 | `form-errors.js` | Mensajes de error en formularios |
 | `bancos.js` | Catálogo de bancos colombianos + resolución de ícono por banco |
 | `animate.js` | Animación (count-up, llenado) con `prefers-reduced-motion` |

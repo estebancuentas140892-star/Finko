@@ -10,7 +10,7 @@
  *     o los usuarios seguirán viendo la versión vieja.
  */
 
-const CACHE_NAME = 'finko-v943';
+const CACHE_NAME = 'finko-v944';
 
 // ── Assets críticos - si falla uno, el install falla (correcto) ───────────
 const CORE_ASSETS = [
@@ -106,6 +106,7 @@ const CORE_ASSETS = [
   './modules/infra/monedas.js',
   './modules/infra/cotizaciones.js',
   './modules/infra/fuentes.js',
+  './modules/infra/indicadores.js',
   './modules/infra/markdown.js',
   './modules/infra/persistencia.js',
   './modules/infra/cripto-respaldo.js',

@@ -2,7 +2,8 @@
  * INT.1 y REC.2 (ADR 223): la única puerta a internet y los gastos
  * recurrentes por concepto. Frankfurter se simula con `page.route` y se
  * cuentan sus pedidos: los tests no dependen de la red.
- * - Ajustes, "Tasas de cambio": el interruptor apaga la consulta.
+ * - Ajustes, "Valores al día" (IND.1, ADR 224): el dólar de hoy con su
+ *   fecha y el interruptor que apaga toda consulta.
  * - Apagado, abrir la app no pide ninguna tasa y el fijo queda como estaba;
  *   encendido, la tasa llega y el fijo se pone al día.
  * - Día a día nombra el gasto que se repite por su concepto y un gasto
@@ -25,6 +26,9 @@ async function simularTasas(page) {
   await page.route('https://api.frankfurter.dev/**', (route) => {
     pedidos.push(route.request().url());
     const url = new URL(route.request().url());
+    if (url.searchParams.get('base') === 'USD' && url.searchParams.get('providers') === 'BANREP') {
+      return route.fulfill({ json: [{ date: '2026-11-18', base: 'USD', quote: 'COP', rate: 3_812.5 }] });
+    }
     if (url.searchParams.get('base') === 'EUR' && url.searchParams.get('quotes') === 'COP') {
       return route.fulfill({ json: [{ date: '2026-11-18', base: 'EUR', quote: 'COP', rate: 4_500 }] });
     }
@@ -38,29 +42,38 @@ test.describe('INT.1: los servicios externos', () => {
     await page.clock.setFixedTime(new Date('2026-11-18T10:00:00'));
   });
 
-  test('Ajustes: "Tasas de cambio" se apaga y lo dice', async ({ page }) => {
+  test('Ajustes: "Valores al día" muestra el dólar de hoy y se apaga', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
+    const pedidos = await simularTasas(page);
     await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999 } }));
     await page.goto('/#config');
+    await expect.poll(async () => (await leerEstado(page)).config.cotizaciones?.tasas?.USD?.tasa).toBe(3_812.5);
+    expect(pedidos.filter(u => u.includes('providers=BANREP'))).toHaveLength(1);
+    await page.goto('/#dash');
+    await page.goto('/#config');
+    const valores = page.locator('.config-section--tasas .config-info--valores');
+    await expect(valores).toContainText('Dólar hoy');
+    await expect(valores).toContainText('$3.812,50');
+    await expect(valores).toContainText('TRM del');
     const interruptor = page.locator('#toggle-servicios-externos');
     await expect(interruptor).toBeChecked();
     await expect(page.locator('.config-section--tasas .form-hint')).toContainText('nunca tus valores');
     await page.locator('label[for="toggle-servicios-externos"]').click();
     await expect.poll(async () => (await leerEstado(page)).config.serviciosExternos).toBe(false);
-    await expect(page.locator('.config-section--tasas .form-hint')).toContainText('no se conecta a ningún servicio de tasas');
+    await expect(page.locator('.config-section--tasas .form-hint')).toContainText('no se conecta a ningún servicio');
   });
 
-  test('teléfono: la fila "Tasas de cambio" dice su estado y se abre con el interruptor', async ({ page }) => {
+  test('teléfono: la fila "Valores al día" dice su estado y se abre con el interruptor', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999, serviciosExternos: false } }));
     await page.goto('/#config');
     const fila = page.locator('[data-action="config-fila"][data-fila="tasas"]');
-    await expect(fila.locator('.config-fila__estado')).toHaveText('Desactivadas');
+    await expect(fila.locator('.config-fila__estado')).toHaveText('Consultas apagadas');
     await fila.click();
     await expect(page.locator('#toggle-servicios-externos')).not.toBeChecked();
     await page.locator('label[for="toggle-servicios-externos"]').click();
     await expect.poll(async () => (await leerEstado(page)).config.serviciosExternos).toBe(true);
-    await expect(page.locator('[data-action="config-fila"][data-fila="tasas"] .config-fila__estado')).toHaveText('Activadas');
+    await expect(page.locator('[data-action="config-fila"][data-fila="tasas"] .config-fila__estado')).not.toHaveText('Consultas apagadas');
   });
 
   test('apagado: abrir la app no pide tasas y el fijo queda con la suya', async ({ page }) => {
@@ -106,5 +119,17 @@ test.describe('REC.2: el gasto que se repite, por su concepto', () => {
     await expect(form).toBeVisible();
     await expect(form.locator('[name="descripcion"]')).toHaveValue('Netflix');
     await expect.poll(async () => (await leerEstado(page)).config.recurrentesDescartados).toEqual(['Entretenimiento||c:netflix|Mensual']);
+  });
+});
+
+test.describe('IND.1: el salario mínimo se pone al día solo', () => {
+  test('un salario mínimo con el valor de 2025 pasa al de 2026 y lo avisa', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-02-03T10:00:00'));
+    const salario = { id: 'i1', descripcion: 'Salario', categoria: 'Salario mínimo', monto: 1_462_000, frecuencia: 'Mensual', diaPago: 30, activo: true, creditoAutomatico: false, fechaCreacion: CREADA };
+    const otro = { ...salario, id: 'i2', descripcion: 'Arriendo que cobro', categoria: 'Arriendo', monto: 1_462_000 };
+    await sembrar(page, estadoBase({ cuentas: [CUENTA], ingresos: [salario, otro], config: { ultimaVersionVista: 9999, serviciosExternos: false } }));
+    await page.goto('/#tesoreria');
+    await expect.poll(async () => (await leerEstado(page)).ingresos.map(i => i.monto)).toEqual([2_000_000, 1_462_000]);
+    await expect(page.locator('.fk-toast').first()).toContainText('Tu salario mínimo ya tiene el valor de 2026');
   });
 });
