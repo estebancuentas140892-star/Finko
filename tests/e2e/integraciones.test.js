@@ -159,6 +159,29 @@ test.describe('IND.2: inflación y tasa de usura', () => {
     await expect(valores).toContainText('Vigente en noviembre de 2026');
   });
 
+  test('IND.2b: la usura llega sola de datos.gov.co y Ajustes la muestra', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await simularTasas(page);
+    const pedidos = [];
+    await page.route('https://www.datos.gov.co/**', (route) => {
+      pedidos.push(route.request().url());
+      return route.fulfill({
+        json: [{ resolucion: '1707', fecha_resolucion: '2026-10-30T00:00:00.000', vigencia_desde: '2026-11-01T00:00:00.000', vigencia_hasta: '2026-11-30T00:00:00.000', interes_bancario_corriente: '18.89%', modalidad: 'CONSUMO Y ORDINARIO' }],
+        headers: { 'Access-Control-Allow-Origin': '*' },
+      });
+    });
+    await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999 } }));
+    await page.goto('/#config');
+    await expect.poll(async () => (await leerEstado(page)).config.indicadores?.usura?.valor).toBe(0.2834);
+    expect(pedidos).toHaveLength(1);
+    expect(pedidos[0]).toContain('/resource/pare-7x5i.json');
+    await page.goto('/#dash');
+    await page.goto('/#config');
+    const valores = page.locator('.config-section--tasas .config-info--valores');
+    await expect(valores).toContainText('28,34 % E.A.');
+    await expect(valores).toContainText('Vigente en noviembre de 2026, Superintendencia Financiera');
+  });
+
   test('una deuda con entidad sobre la usura vigente avisa en ámbar y se guarda igual', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999, serviciosExternos: false, indicadores: INDICADORES } }));

@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(indicadores): IND.2b, la tasa de usura llega sola y la inflación sin API se descarta · 2026-12-17
+
+[ADR 225](DECISIONS/225-inflacion-y-usura-al-dia.md) D6, fichas [configuracion](contexto/configuracion.md) y [deudas](contexto/deudas.md). El usuario pidió que lo que cambia lo mantengan las fuentes, no una carga a mano.
+- **Fuente verificada:** datos.gov.co, conjunto TIBC de la Superintendencia Financiera (`pare-7x5i`): JSON, sin clave, CORS abierto, mensual. `leerUsuraDeTibc()` toma la fila de consumo y ordinario y da 1,5 veces el IBC en centésimas de punto (19,51 % da 29,27 %, no 29,26 %).
+- **Fuente `datos`** en `fuentes.js` (8 s de espera, 10 pedidos por sesión), `connect-src` de `vercel.json` y el texto del interruptor de Ajustes. Política de privacidad 4.5 nueva (cambio menor).
+- **Regla nueva del usuario (regla 12 de `CLAUDE.md`, ADR 225 D5):** primero se busca una API; un dato anual sin API va a mano en `constants.js`, uno más frecuente sin API no se implementa.
+- **Inflación sin respaldo a mano:** datos.gov.co no tiene el IPC del país y los dos servicios del Banco de la República no se pudieron verificar (uno en mantenimiento, el otro sin certificado intermedio). `inflacionHoy()` devuelve solo la de la fuente (a lo sumo dos meses atrás) o `null`: sin ella no hay fila en Ajustes e Inversiones dice solo "Tu dinero crece X% al año.". `IPC_OBSERVADO_POR_ANIO` queda sin uso.
+- Tests unitarios nuevos con la respuesta real del 2026-12-17, la nota de Inversiones con y sin inflación, y 1 E2E; los E2E mapean `www.datos.gov.co` a 127.0.0.1. SW v946.
+
 ### feat(indicadores): IND.2a, inflación y tasa de usura al día, la base sin la fuente · 2026-12-17
 
 [ADR 225](DECISIONS/225-inflacion-y-usura-al-dia.md) (decide el 224 D4 y supera el 004), fichas [configuracion](contexto/configuracion.md), [deudas](contexto/deudas.md) e [inversion](contexto/inversion.md). El usuario aprobó reabrir el ADR 004: la usura vuelve con la cifra oficial tomada sola de la fuente y, si la fuente falla, sin aviso.

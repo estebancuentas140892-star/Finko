@@ -78,9 +78,9 @@ describe('renderPanelConfig() - inflación y usura en Valores al día (IND.2)', 
 
   const valores = () => document.querySelector('section[aria-labelledby="config-tasas-title"] .config-info').textContent.replace(/\s+/g, ' ');
 
-  it('sin dato de la fuente: la inflación del cierre de diciembre y ninguna fila de usura', () => {
+  it('sin dato de la fuente: ni inflación ni usura, nada escrito a mano', () => {
     renderPanelConfig();
-    expect(valores()).toMatch(/Inflación anual \d+,\d{2} % IPC a diciembre de \d{4}, DANE/);
+    expect(valores()).not.toContain('Inflación');
     expect(valores()).not.toContain('usura');
   });
 

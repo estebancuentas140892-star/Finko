@@ -42,6 +42,18 @@ export const FUENTES = Object.freeze({
     fallosParaPausar: 3,
     pausaMs: 30 * 60_000,
   }),
+  // IND.2b (ADR 225): datos abiertos del Estado (Socrata, sin clave, CORS
+  // abierto). Hoy, la certificación del interés bancario corriente de la
+  // Superfinanciera, de la que sale la tasa de usura.
+  datos: Object.freeze({
+    nombre: 'datos.gov.co',
+    url: 'https://www.datos.gov.co/resource',
+    activa: true,
+    esperaMs: 8000,
+    maxPorSesion: 10,
+    fallosParaPausar: 3,
+    pausaMs: 30 * 60_000,
+  }),
 });
 
 /** @typedef {{ pedidos: number, fallosSeguidos: number, pausadaHasta: number, ultimoOk: number, enCurso: Map<string, Promise<unknown>> }} EstadoFuente */

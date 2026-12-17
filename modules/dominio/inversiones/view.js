@@ -331,13 +331,16 @@ function _renderNotaMomento(inversiones, cols, momento) {
   }
 
   const partes = [];
-  // IND.2 (ADR 225 D3): la inflación del último mes publicado, o el cierre
-  // de diciembre si la fuente no la ha dado (E.5: el descuento real).
-  const ipcPct = inflacionHoy().valor * 100;
+  // IND.2 (ADR 225 D3): el descuento real (E.5) solo con la inflación que
+  // llegó de la fuente; sin ella, la nota dice solo cuánto crece.
+  const inflacion = inflacionHoy();
+  const ipcPct = inflacion ? inflacion.valor * 100 : 0;
   const real   = calcularRentabilidadRealPortafolio(inversiones, ipcPct);
 
   if (real) {
-    partes.push(`Tu dinero crece ${_fmtTasa(real.tasaNominalPct)}% al año. Como los precios suben ${_fmtTasa(ipcPct)}%, lo que de verdad ganas es ${_fmtTasa(real.tasaRealPct)}%.`);
+    partes.push(inflacion
+      ? `Tu dinero crece ${_fmtTasa(real.tasaNominalPct)}% al año. Como los precios suben ${_fmtTasa(ipcPct)}%, lo que de verdad ganas es ${_fmtTasa(real.tasaRealPct)}%.`
+      : `Tu dinero crece ${_fmtTasa(real.tasaNominalPct)}% al año.`);
     // La regla del 72 solo en el momento 1: con una sola inversión duplicar es
     // una idea nueva; con varias, la nota ya dice bastante.
     if (momento.numero === 1) {

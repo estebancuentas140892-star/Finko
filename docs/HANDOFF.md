@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-17. Última tarea cerrada: IND.2a, inflación y usura al día (la base, sin la fuente).
+> Revisado: 2026-12-17. Última tarea cerrada: IND.2b, usura automática e inflación sin respaldo.
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7005/7005 (2026-12-17, IND.2a) |
-| Tests E2E | 922/923 (2026-12-17, IND.2a); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube.test.js` tiene intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 7011/7011 (2026-12-17, IND.2b) |
+| Tests E2E | 923/924 (2026-12-17, IND.2b); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube.test.js` tiene intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -25,8 +25,8 @@
 
 ## 2. Últimas 5 tareas cerradas
 
-**IND.2a - inflación y usura al día, la base, 2026-12-17**
-Reabre el ADR 004 ([ADR 225](DECISIONS/225-inflacion-y-usura-al-dia.md)): inflación con respaldo; usura solo vigente, en Ajustes y en la deuda. Falta la fuente (IND.2b). SW v945.
+**IND.2a y 2b - inflación y usura al día, 2026-12-17**
+Reabre el ADR 004 ([ADR 225](DECISIONS/225-inflacion-y-usura-al-dia.md)): la usura llega sola de datos.gov.co, en Ajustes y en la deuda; la inflación, sin API, no se muestra. Regla 12: dato anual sin API, a mano; más frecuente sin API, no va. SW v946.
 
 **IND.1 - valores al día, 2026-12-17**
 El dólar de hoy en Ajustes, "Valores al día", y el salario mínimo que sube solo en enero ([ADR 224](DECISIONS/224-valores-al-dia.md)). SW v944.
@@ -52,7 +52,7 @@ Reemplaza USD.1 y USD.2: cualquier moneda con la tasa del día (TRM para el dól
 - **Gastos en el teléfono** ([ADR 182](DECISIONS/182-gastos-cada-cosa-con-su-forma-y-su-color.md)): GAS.8 cerrada; faltan poses de Tino ([`board/gastos.md`](board/gastos.md)).
 - **El tablero quedó en orden de valor** ([`BOARD.md`](BOARD.md), índice). Arriba: REV.3b (la app instalada con tus datos, espera un iPhone real; ahí se verifican también REV.2b y HF.3e); lo demás es de prioridad baja o espera algo.
 - **Iniciativa HF** ([ADR 091](DECISIONS/091-un-hecho-financiero-se-informa-una-vez.md)): cerrada entera. Conectar el banco vive en NUBE.4, "no iniciar".
-- **Integraciones y valores al día** ([ADR 223](DECISIONS/223-integraciones-por-una-sola-puerta.md), [224](DECISIONS/224-valores-al-dia.md), [225](DECISIONS/225-inflacion-y-usura-al-dia.md)): etapa 1, IND.1 e IND.2a cerradas; sigue **IND.2b**, la fuente oficial, desde un entorno con red a datos.gov.co y al Banco de la República (225 D6).
+- **Integraciones y valores al día** ([ADR 223](DECISIONS/223-integraciones-por-una-sola-puerta.md), [224](DECISIONS/224-valores-al-dia.md), [225](DECISIONS/225-inflacion-y-usura-al-dia.md)): etapa 1, IND.1 e IND.2 cerradas; la inflación vuelve solo si aparece una API (225 D6).
 - **Iniciativa SUS** ([ADR 146](DECISIONS/146-finko-reconoce-el-tipo-de-gasto.md), hormiga, fantasma y vampiro sin preguntarlos): SUS.1a a SUS.1c y SUS.2 cerradas ([ADR 147](DECISIONS/147-gusto-o-necesidad-hormiga-sin-adivinar.md)); sigue SUS.1d (vampiro, espera su superficie).
 - **Iniciativa NUBE** ([ADR 096](DECISIONS/096-finko-en-la-nube-con-supabase.md), Aceptada): NUBE.0 a NUBE.3 cerradas en `finko-prueba`. Invitar probadores pide SMTP propio en Supabase.
 - **Iniciativa APR** ([ADR 092](DECISIONS/092-aprende-y-aplicalo-la-capa-de-aprendizaje.md) y [093](DECISIONS/093-perfiles-en-el-dispositivo-y-modo-nino.md), solo del niño desde el [ADR 101](DECISIONS/101-finko-del-adulto-decide-no-ensena.md)): APR.5b cerrada (Tino, ronda 2, [095](DECISIONS/095-tino-en-el-sprite.md)); la revisión pedagógica es trabajo externo.

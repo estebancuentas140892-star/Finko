@@ -146,4 +146,4 @@ Se listan solo para que una idea nueva de estas secciones no vuelva a generar un
 - Depende de : que ocurra una reforma
 - Modelo     : Ligero
 
-_(Nota de mantenimiento anual: junto con E.2, cada enero agregar también la entrada del año en `IPC_OBSERVADO_POR_ANIO` con el cierre del DANE, ver E.5 en el CHANGELOG de 2026-07.)_
+_(Desde el [ADR 225](DECISIONS/225-inflacion-y-usura-al-dia.md) D5, `IPC_OBSERVADO_POR_ANIO` ya no se carga cada enero: la inflación solo se muestra si llega de una fuente que se consulte sola.)_

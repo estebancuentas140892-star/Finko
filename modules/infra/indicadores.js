@@ -12,12 +12,13 @@
  *   `cotizaciones.js` (la misma tasa que usan los gastos fijos en dólares).
  * - Salario mínimo y UVT: anuales, por decreto; viven en `constants.js` y los
  *   ingresos de salario mínimo se ponen al día solos (tesorería).
- * - Inflación (IND.2): la variación anual del IPC, mensual. Respaldo: el
- *   cierre de diciembre de `IPC_OBSERVADO_POR_ANIO`. Gana la más reciente.
- * - Tasa de usura (IND.2): la certificación de la Superfinanciera para el
- *   crédito de consumo y ordinario. **Sin respaldo a propósito** (decisión del
- *   usuario al reabrir el ADR 004, ADR 225): solo se usa la cifra oficial que llegó de
- *   la fuente y mientras esté vigente; si no hay, no hay aviso.
+ * - Inflación y tasa de usura (IND.2, ADR 225): cambian cada mes, así que
+ *   rige la regla del usuario (regla 12 de `CLAUDE.md`): **solo con API, sin
+ *   cifra escrita a mano**. Se usa la cifra que llegó de la fuente mientras
+ *   esté vigente; si no hay, no se muestra (ni la fila de Ajustes, ni la
+ *   inflación de Inversiones, ni el aviso de usura). La usura es la
+ *   certificación de la Superfinanciera para el crédito de consumo y
+ *   ordinario.
  *
  * Qué se guarda: `S.config.indicadores` (viaja con `config`):
  *   inflacion: { valor, periodo: 'YYYY-MM', fuente, consultada }
@@ -27,7 +28,6 @@
 
 import { S } from '../core/state.js';
 import { save } from '../core/storage.js';
-import { ipcObservadoVigente } from '../core/constants.js';
 import { actualizarCotizaciones, cotizacionDe, cotizacionValida } from './cotizaciones.js';
 import { pedirFuente } from './fuentes.js';
 import { fechaLegible, formateadorFecha } from './utils.js';
@@ -36,6 +36,31 @@ import { decimalCO } from './monedas.js';
 /** La inflación y la usura no se vuelven a pedir antes de esto. */
 export const HORAS_ENTRE_CONSULTAS = 12;
 
+/** El conjunto de la Superfinanciera en datos.gov.co: "Tasa de interés bancario corriente - TIBC". */
+export const CONJUNTO_TIBC = 'pare-7x5i';
+
+/** La modalidad de la que sale la usura de una deuda de persona: consumo y ordinario. */
+const MODALIDAD_CONSUMO = 'CONSUMO Y ORDINARIO';
+
+/**
+ * La tasa de usura de la última certificación del interés bancario corriente
+ * (IBC) de consumo y ordinario. Por ley (Código de Comercio, art. 884) la
+ * usura es 1,5 veces el IBC; se calcula en centésimas de punto para que
+ * 19,51 % dé 29,27 % y no 29,26 % por el redondeo binario. `null` si la
+ * respuesta no trae una fila de esa modalidad con su cifra y su vigencia.
+ *
+ * @param {unknown} respuesta lo que devuelve datos.gov.co (una lista de filas).
+ * @returns {{ valor: number, desde: string, hasta: string, fuente: 'SFC' }|null}
+ */
+export function leerUsuraDeTibc(respuesta) {
+  if (!Array.isArray(respuesta)) return null;
+  const fila = respuesta.find(r => String(r?.modalidad ?? '').trim().toUpperCase() === MODALIDAD_CONSUMO);
+  const ibc = Number(String(fila?.interes_bancario_corriente ?? '').replace('%', '').replace(',', '.').trim());
+  if (!fila || !Number.isFinite(ibc) || ibc <= 0) return null;
+  const usura = { valor: Math.round(Math.round(ibc * 100) * 1.5) / 10_000, desde: String(fila.vigencia_desde ?? '').slice(0, 10), hasta: String(fila.vigencia_hasta ?? '').slice(0, 10), fuente: 'SFC' };
+  return usuraValida(usura) ? usura : null;
+}
+
 /**
  * Cómo se pide y se lee cada indicador:
  * `{ fuente, ruta: string | (ahora: number) => string, leer: (json) => objeto | null }`.
@@ -43,13 +68,19 @@ export const HORAS_ENTRE_CONSULTAS = 12;
  * `{ valor, periodo, fuente }` (inflación) o `{ valor, desde, hasta, fuente }`
  * (usura), o `null` si la respuesta no sirve.
  *
- * Sin adaptador no sale ningún pedido y queda el respaldo. Los dos están en
- * `null` hasta verificar el formato y el CORS de la fuente oficial desde un
- * entorno con acceso a ella (IND.2b, ADR 225 D6).
+ * Sin adaptador no sale ningún pedido y queda el respaldo.
+ * - Usura (IND.2b): la última certificación de consumo y ordinario del
+ *   conjunto TIBC, verificada el 2026-12-17 (JSON, CORS abierto, mensual).
+ * - Inflación: `null` hasta verificar una API (ADR 225 D6); datos.gov.co no
+ *   publica el IPC del país. Sin API, Finko no muestra inflación.
  */
 export const ADAPTADORES = Object.freeze({
   inflacion: null,
-  usura: null,
+  usura: Object.freeze({
+    fuente: 'datos',
+    ruta: `/${CONJUNTO_TIBC}.json?modalidad=CONSUMO%20Y%20ORDINARIO&$order=vigencia_desde%20DESC&$limit=1`,
+    leer: leerUsuraDeTibc,
+  }),
 });
 
 const _RX_PERIODO = /^\d{4}-(0[1-9]|1[0-2])$/;
@@ -63,10 +94,10 @@ function _diaLocal(ms) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-/** 'YYYY-MM' del mes anterior al de un instante: el último IPC que puede estar publicado. */
-function _mesAnterior(ms) {
+/** 'YYYY-MM' del mes que queda `n` meses antes del de un instante. */
+function _mesesAtras(ms, n) {
   const d = new Date(ms);
-  const m = new Date(d.getFullYear(), d.getMonth() - 1, 1);
+  const m = new Date(d.getFullYear(), d.getMonth() - n, 1);
   return `${m.getFullYear()}-${String(m.getMonth() + 1).padStart(2, '0')}`;
 }
 
@@ -111,7 +142,7 @@ export function usuraValida(u) {
  */
 export function debeConsultarInflacion(g, ahora = Date.now()) {
   if (!inflacionValida(g)) return true;
-  if (g.periodo >= _mesAnterior(ahora)) return false;
+  if (g.periodo >= _mesesAtras(ahora, 1)) return false;
   return !_consultadaHacePoco(g, ahora);
 }
 
@@ -200,16 +231,15 @@ export function guardarIndicador(id, dato, ahora = Date.now()) {
 }
 
 /**
- * La inflación anual para los cálculos (rentabilidad real de Inversiones):
- * la última que llegó de la fuente o, si es más vieja o no hay, el cierre de
- * diciembre de `constants.js` (`respaldo: true`).
- * @returns {{ valor: number, periodo: string, fuente: string, respaldo?: boolean }}
+ * La inflación anual que llegó de la fuente, si sigue al día: su mes es a lo
+ * sumo dos antes del actual (el DANE publica un mes entre el 5 y el 10 del
+ * siguiente). Sin respaldo a mano (ADR 225 D3): `null` si no hay o envejeció.
+ * @param {number} [ahora] ms
+ * @returns {{ valor: number, periodo: string, fuente: string }|null}
  */
-export function inflacionHoy() {
+export function inflacionHoy(ahora = Date.now()) {
   const g = S.config?.indicadores?.inflacion;
-  const c = ipcObservadoVigente();
-  const respaldo = { valor: c.valor, periodo: `${c.anio}-12`, fuente: 'DANE', respaldo: true };
-  return inflacionValida(g) && g.periodo >= respaldo.periodo ? g : respaldo;
+  return inflacionValida(g) && g.periodo >= _mesesAtras(ahora, 2) ? g : null;
 }
 
 /**

@@ -78,7 +78,7 @@ Documentación de referencia: [dominios en Vercel](https://vercel.com/docs/conce
 
 Las únicas constantes con vencimiento del proyecto son anuales: **SMMLV**, **auxilio de transporte** y **UVT** (regla 12 del ADN). Viven en la tabla histórica `LEGAL_POR_ANIO` de `modules/core/constants.js`.
 
-La inflación mensual y la tasa de usura **no son constantes de esta tabla**: llegan solas de la fuente oficial por `infra/indicadores.js` ([ADR 225](DECISIONS/225-inflacion-y-usura-al-dia.md), que supera el 004). La usura no tiene respaldo a mano: si la fuente falla, no se muestra. Nunca volver a una tabla de usura.
+Regla del usuario ([ADR 225](DECISIONS/225-inflacion-y-usura-al-dia.md) D5): un dato anual va a mano aquí solo si no hay API; uno más frecuente (inflación, usura, dólar) llega solo por `infra/indicadores.js` o no se muestra. Nunca una tabla ni un respaldo a mano para esos.
 
 Desde la refactorización a tabla histórica **no se crean exports `_20XX` sueltos**: basta agregar una entrada. Toda la app (UI, cálculos, tests) y el aviso de vigencia dejan de marcar "desactualizado" en cuanto la entrada existe.
 

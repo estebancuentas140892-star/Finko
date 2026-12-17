@@ -1,6 +1,6 @@
 # Ficha de contexto: Inversión
 
-> Revisado: 2026-12-17 (IND.2a).
+> Revisado: 2026-12-17 (IND.2b).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md).
 
@@ -36,7 +36,7 @@
 | Fórmulas financieras compartidas | `modules/infra/financiero.js` | `calcularCDT()`, `calcularInteresCompuesto()`, `calcularRentabilidadReal()`, `calcularRegla72()` | |
 | Schema de la inversión | `modules/core/state.js` | `S.inversiones[]` (`tipo`, `nombre`, `monto`, `tasaEA`, `plazoMeses`, `fechaInicio`, `cuentaId?`) | |
 
-**Recursos**: la proyección y la geometría del gráfico viven en `infra/portafolio.js` (`calcularTotalInvertido`, `calcularPorTipo`, `esProyectable`, `proyectarInversion`, `proyectarPortafolio`, `columnasPortafolio`); `logic.js` las re-exporta con el nombre de siempre y conserva lo que es de la sección (tipos, validación, nudges, `momentoInversion`, rentabilidad real). Desde **ARQ.1c** el mismo archivo guarda `etapaDePortafolio()`, el corte que decide qué momento es; `logic.js` lo consume pero **no** lo re-exporta (ningún llamador de la sección lo pide por su nombre). Estilos en `styles/components/analysis.css` (`.inversion-momento`, `.inversion-lista`, `.inversion-item__*`) y una línea en `styles/responsive.css` (los 44px de `.inversion-momento__secundaria`, que compite con `.btn-sm` de ese mismo archivo). Token de dominio `--fk-dom-inversion` (turquesa, [ADR 031](../DECISIONS/031-identidad-de-color-por-seccion.md)); el gráfico usa cinco mezclas de ese token con `color-mix` vía `data-seg="0..4"`, y el segmento del tiempo es el único a tinta plena. La inflación de la nota sale de `inflacionHoy()` (`infra/indicadores.js`, [ADR 225](../DECISIONS/225-inflacion-y-usura-al-dia.md)): la última de la fuente o, si no hay, el cierre de diciembre de `ipcObservadoVigente()` (`modules/core/constants.js`).
+**Recursos**: la proyección y la geometría del gráfico viven en `infra/portafolio.js` (`calcularTotalInvertido`, `calcularPorTipo`, `esProyectable`, `proyectarInversion`, `proyectarPortafolio`, `columnasPortafolio`); `logic.js` las re-exporta con el nombre de siempre y conserva lo que es de la sección (tipos, validación, nudges, `momentoInversion`, rentabilidad real). Desde **ARQ.1c** el mismo archivo guarda `etapaDePortafolio()`, el corte que decide qué momento es; `logic.js` lo consume pero **no** lo re-exporta (ningún llamador de la sección lo pide por su nombre). Estilos en `styles/components/analysis.css` (`.inversion-momento`, `.inversion-lista`, `.inversion-item__*`) y una línea en `styles/responsive.css` (los 44px de `.inversion-momento__secundaria`, que compite con `.btn-sm` de ese mismo archivo). Token de dominio `--fk-dom-inversion` (turquesa, [ADR 031](../DECISIONS/031-identidad-de-color-por-seccion.md)); el gráfico usa cinco mezclas de ese token con `color-mix` vía `data-seg="0..4"`, y el segmento del tiempo es el único a tinta plena. La inflación de la nota sale de `inflacionHoy()` (`infra/indicadores.js`, [ADR 225](../DECISIONS/225-inflacion-y-usura-al-dia.md) D3): solo la de la fuente; sin ella, la nota dice cuánto crece el dinero y omite la rentabilidad real. `ipcObservadoVigente()` de `constants.js` ya no se usa.
 
 **Dependencias y relaciones**: `inversiones` no importa de otros dominios (ADN 10). La vista **lee** `S.ahorro.fondoEmergencia` (solo el slice de estado, sin importar el dominio Ahorro) para pasarle el contexto a `momentoInversion()`. Escucha `EventBus.on('distribucion:aplicar', ...)` para sumar al capital lo que el plan de distribución asignó. Desde **INV.1** también escribe en `S.cuentas` (vía `editar('cuentas', ...)` de `infra/crud.js`, nunca importando tesorería: mismo patrón que `personales`, `metas`, `apartados` y `compromisos`) para descontar o devolver el saldo de la cuenta de origen. `analisis` suma las inversiones al patrimonio vía `calcularActivos()`.
 
@@ -61,6 +61,7 @@
 
 **Cambios realizados**:
 
+- 2026-12-17 (**IND.2b**, [ADR 225](../DECISIONS/225-inflacion-y-usura-al-dia.md) D3): sin inflación de la fuente, la nota del momento dice solo "Tu dinero crece X% al año."; el cierre de diciembre deja de ser respaldo.
 - 2026-12-06 (**AHO.4h**, [ADR 216](../DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md) D15): registrar y editar una inversión con la tarjeta viva en el teléfono; la tasa acepta coma.
 - 2026-12-03 (**AHO.1g**, [ADR 212](../DECISIONS/212-ahorro-del-lienzo.md) D10): Inversión del lienzo en el teléfono: la etiqueta "al vencer", "Tu etapa" con lo tuyo y lo del tiempo, el aviso del fondo con cuánto lleva y las filas con la cifra a la derecha.
 - 2026-11-19 MK.3b ([ADR 172](../DECISIONS/172-las-marcas-que-faltaban.md) D5 y D6): "¿Dónde la tienes?" (`entidad`, `entidadesInversion`, `validarEntidadInversion`), la teja del banco o de la plataforma (`tejaInversion`), Wenia sugiere Cripto y la frase nueva de Cripto.

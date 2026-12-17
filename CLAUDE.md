@@ -105,7 +105,7 @@ Si no existe, el primer paso de la tarea es el análisis profundo y **escribir e
 9. **`logic.js` sin DOM** - funciones puras, testeables en happy-dom/Node.
 10. **Ningún dominio importa a otro** - comunicación por EventBus.
 11. **Lenguaje humano, neutral y profesional** - claro y sin jerga, pero serio y accesible para cualquier edad. Voz "tú" (tuteo, no voseo ni usted), "dinero" (no "plata"). Ej: "Tu dinero disponible hoy" antes que "Saldo disponible". Ver [ADR 003](docs/DECISIONS/003-tono-neutral-profesional.md).
-12. **Constantes legales con fecha de revisión** - SMMLV, UVT y auxilio de transporte (anuales) en `constants.js`. Los indicadores de alta frecuencia (inflación mensual, usura) solo entran con una fuente oficial que se consulte sola, nunca como tabla a mano (ver [ADR 225](docs/DECISIONS/225-inflacion-y-usura-al-dia.md), que supera el 004).
+12. **Datos externos según cada cuánto cambian** - primero se busca una API. **Anuales** (SMMLV, UVT, auxilio de transporte): si no hay API, a mano en `constants.js` con fecha de revisión. **Más frecuentes** (inflación, usura, dólar): si no hay API, no se implementan; nunca una tabla ni una cifra fija de respaldo (ver [ADR 225](docs/DECISIONS/225-inflacion-y-usura-al-dia.md) D5, que supera el 004).
 
 Tocar cualquiera de estas reglas requiere un ADR en `docs/DECISIONS/` y discusión explícita.
 

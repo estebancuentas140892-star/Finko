@@ -335,8 +335,9 @@ function _renderCentavos() {
  * Finko mantiene solo (el dólar de hoy, el salario mínimo del año, la
  * inflación y la tasa de usura), con su fecha y su fuente, y el interruptor
  * que apaga toda consulta a internet (INT.1, ADR 223 D4). Apagado, Finko usa
- * lo último guardado o lo que escribas. La usura solo aparece con una cifra
- * oficial vigente (ADR 225 D3): sin ella, no hay fila.
+ * lo último guardado o lo que escribas. La inflación y la usura solo aparecen
+ * con una cifra que llegó de la fuente y sigue vigente (ADR 225 D3): sin ella,
+ * no hay fila.
  */
 function _renderTasasEnInternet() {
   const activo = S.config?.serviciosExternos !== false;
@@ -352,8 +353,8 @@ function _renderTasasEnInternet() {
         <dd>${dolar ? `${_esc(textoTasa(dolar.tasa))} <span class="config-info__nota">${_esc(textoCotizacion(dolar))}</span>` : 'Todavía sin consultar'}</dd>
         <dt>Salario mínimo ${vigente.anio}</dt>
         <dd>${f(vigente.smmlv)} <span class="config-info__nota">Tus ingresos de salario mínimo se ponen al día solos</span></dd>
-        <dt>Inflación anual</dt>
-        <dd>${_esc(textoPorcentaje(inflacion.valor))} <span class="config-info__nota">${_esc(textoInflacion(inflacion))}</span></dd>
+        ${inflacion ? `<dt>Inflación anual</dt>
+        <dd>${_esc(textoPorcentaje(inflacion.valor))} <span class="config-info__nota">${_esc(textoInflacion(inflacion))}</span></dd>` : ''}
         ${usura ? `<dt>Tasa de usura</dt>
         <dd>${_esc(textoPorcentaje(usura.valor))} E.A. <span class="config-info__nota">${_esc(textoVigenciaUsura(usura))}, Superintendencia Financiera</span></dd>` : ''}
       </dl>
@@ -372,7 +373,7 @@ function _renderTasasEnInternet() {
       </label>
       <p class="form-hint">
         ${activo
-          ? 'Una vez al día, Finko pide el dólar al Banco de la República (por Frankfurter) y las tasas de tus gastos fijos en otra moneda. Solo envía qué dato necesita, nunca tus valores.'
+          ? 'Una vez al día, Finko pide el dólar al Banco de la República (por Frankfurter) y las tasas de tus gastos fijos en otra moneda; cada mes, la tasa de usura a la Superintendencia Financiera (por datos.gov.co). Solo envía qué dato necesita, nunca tus valores.'
           : 'Finko no se conecta a ningún servicio. Usa los últimos valores guardados o los que escribas.'}
       </p>
     </section>`;

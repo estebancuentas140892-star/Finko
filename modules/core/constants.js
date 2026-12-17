@@ -220,9 +220,10 @@ export const INFLACION_OBJETIVO = 0.03;
  *  como decimal (0.051 = 5,1 %). Es el dato real de pérdida de poder
  *  adquisitivo, a diferencia de INFLACION_OBJETIVO (meta de BanRep).
  *  Fuente: DANE, boletín técnico IPC de diciembre de cada año.
- *  Es el respaldo de la inflación que llega sola (`inflacionHoy()`,
- *  `infra/indicadores.js`, ADR 225): la más reciente de las dos gana.
- *  Revisar: enero de cada año, cuando el DANE publica el cierre (E.5). */
+ *  Sin uso en la app desde el ADR 225: la inflación cambia cada mes, así
+ *  que solo se muestra si llega de una fuente que se consulte sola
+ *  (`inflacionHoy()`, `infra/indicadores.js`), nunca de esta tabla.
+ *  Queda a la espera de que el usuario confirme si se borra. */
 export const IPC_OBSERVADO_POR_ANIO = {
   2024: 0.0520,  // DANE, IPC dic-2024: 5,20 % anual
   2025: 0.0510,  // DANE, IPC dic-2025: 5,10 % anual (boletín de 2026-01-08)
