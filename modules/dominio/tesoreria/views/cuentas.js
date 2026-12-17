@@ -1235,10 +1235,13 @@ function _entidadAgregar(b, elegido) {
  * contando desde ellos; "¿No está tu entidad?" abre en el formulario la
  * pregunta de su nombre, con las letras de Finko.
  *
- * @param {{ tipo?: string, banco?: string }} [estado]
+ * MEJ.2b (ADR 227 D3): `nomina` es la cuenta donde te pagan, elegida al
+ * empezar; el segundo paso la nombra así.
+ *
+ * @param {{ tipo?: string, banco?: string, nomina?: boolean }} [estado]
  * @returns {string}
  */
-export function htmlAgregarCuenta({ tipo = '', banco = '' } = {}) {
+export function htmlAgregarCuenta({ tipo = '', banco = '', nomina = false } = {}) {
   const t = _TIPOS_AGREGAR[tipo];
   // MCD.1c (ADR 210 D3): sin "Paso 1 de 3"; en el segundo paso queda la
   // pastilla de qué dinero es.
@@ -1285,7 +1288,7 @@ export function htmlAgregarCuenta({ tipo = '', banco = '' } = {}) {
       </button>`;
   return `
     <div class="agregar-cuenta" data-paso="2" data-tipo="${_esc(tipo)}">${_filaPasoAgregar(2, _PASOS_AGREGAR, true)}
-      <div class="agregar-cuenta__titulo-fila"><p class="agregar-cuenta__nombre">${t.titulo}</p></div>
+      <div class="agregar-cuenta__titulo-fila"><p class="agregar-cuenta__nombre">${nomina ? 'Cuenta de nómina' : t.titulo}</p></div>
       ${cabeza(2, pastilla)}
       <h3 class="limite-pasos__pregunta">${conBilleteras ? '¿En qué banco o billetera está?' : '¿En qué banco está?'}</h3>
       <label class="agregar-cuenta__buscar">

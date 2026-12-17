@@ -26,6 +26,7 @@ import { copiarTexto } from '../../../infra/portapapeles.js';
 import { mostrarToast } from '../../../ui/toast.js';
 import { wireIconoPicker, resetIconoPicker, setIconoPickerValor } from '../../../infra/icon-picker.js';
 import { icon, iconoCategoria } from '../../../infra/icons.js';
+import { htmlTinoSol } from '../../../infra/ilustraciones.js';
 import { bancoAvatar } from '../../../infra/bancos.js';
 import { desdeMiles } from '../../../infra/miles.js';
 import { htmlCifraPapel, htmlFilaPapel, htmlRenglonPapel } from '../../../ui/papel.js';
@@ -55,6 +56,35 @@ function _nuevaCuenta() {
   }
   _abrirFormNuevaCuenta();
 }
+
+/**
+ * MEJ.2b (ADR 227 D3): `cuenta:crear` puede traer lo que la persona ya
+ * eligió al empezar (el tipo, y si es la cuenta donde le pagan). En el
+ * teléfono la hoja abre en su entidad; el efectivo va directo a sus datos;
+ * en escritorio abre el formulario de siempre. Sin tipo, como siempre.
+ *
+ * @param {{ tipo?: string, nomina?: boolean }} [datos]
+ */
+function _crearCuenta({ tipo = '', nomina = false } = {}) {
+  if (tipo === 'efectivo') {
+    _agregar = { tipo: '', banco: '' };
+    _seguirConCuenta({ banco: 'Efectivo', tipo: '', antes: 1 });
+    return;
+  }
+  const hoja = document.getElementById('modal-agregar-cuenta');
+  const telefono = window.matchMedia?.('(max-width: 1023.98px)').matches === true;
+  if (!_TIPOS_CON_ENTIDAD.includes(tipo) || !telefono || !hoja) {
+    if (!nomina || telefono) { _nuevaCuenta(); return; }
+    _abrirFormNuevaCuenta({ antesDeAbrir: (form) => { form.dataset.nomina = '1'; } });
+    return;
+  }
+  _agregar = { tipo, banco: '', nomina };
+  _pintarAgregar('[data-agregar-buscar]');
+  if (!hoja.hasAttribute('data-open')) abrirModal(hoja);
+}
+
+/** Los tipos de la hoja que siguen con la entidad (la tarjeta no: es una deuda). */
+const _TIPOS_CON_ENTIDAD = ['ahorros', 'corriente'];
 
 /** El formulario de la cuenta nueva, vacío (escritorio, o el paso 3). */
 function _abrirFormNuevaCuenta({ antesDeAbrir } = {}) {
@@ -110,6 +140,7 @@ function _abrirAgregarCuenta() {
 function _sinPasosPrevios(form) {
   delete form.dataset.pasosAntes;
   delete form.dataset.pasosFuera;
+  delete form.dataset.nomina;
   _preguntaEntidad(form, false);
 }
 
@@ -173,7 +204,7 @@ function _filtrarEntidades(body, texto) {
  * pasos) y no vuelve a contar lo que ella respondió; con `escribe`, abre en
  * el nombre de la entidad.
  */
-function _seguirConCuenta({ banco, tipo, antes = 0, escribe = false }) {
+function _seguirConCuenta({ banco, tipo, antes = 0, escribe = false, nomina = false }) {
   const hoja = document.getElementById('modal-agregar-cuenta');
   if (hoja) cerrarModal(hoja);
   _abrirFormNuevaCuenta({
@@ -192,6 +223,8 @@ function _seguirConCuenta({ banco, tipo, antes = 0, escribe = false }) {
       form.dataset.preguntasInicio = escribe ? 'entidad' : 'saldo';
       form.dataset.pasosAntes = String(antes);
       form.dataset.pasosFuera = tipo ? 'banco tipo' : 'banco';
+      // MEJ.2b (ADR 227 D3): la cuenta donde le pagan ofrece el salario al guardarse.
+      if (nomina) form.dataset.nomina = '1';
       const titulo = overlay.querySelector('.modal__title');
       if (titulo) titulo.textContent = _queEsCuenta(banco, sel?.value || tipo || '');
       _pintarPapelCuenta();
@@ -272,7 +305,7 @@ function _registrarAgregarCuenta() {
   // con las letras de Finko, como el siguiente paso.
   registrarAccion('cuenta-agregar-escribir', () => {
     _agregar = { ..._agregar, banco: '' };
-    _seguirConCuenta({ banco: 'Otro', tipo: _tipoDeCuenta(_agregar.tipo, 'Otro'), antes: 2, escribe: true });
+    _seguirConCuenta({ banco: 'Otro', tipo: _tipoDeCuenta(_agregar.tipo, 'Otro'), antes: 2, escribe: true, nomina: _agregar.nomina });
   });
   registrarAccion('cuenta-agregar-entidad', (el) => {
     const banco = el?.dataset?.banco ?? '';
@@ -282,7 +315,7 @@ function _registrarAgregarCuenta() {
       return;
     }
     _agregar = { ..._agregar, banco };
-    _seguirConCuenta({ banco, tipo: _tipoDeCuenta(_agregar.tipo, banco), antes: 2 });
+    _seguirConCuenta({ banco, tipo: _tipoDeCuenta(_agregar.tipo, banco), antes: 2, nomina: _agregar.nomina });
   });
   registrarAccion('cuenta-agregar-continuar', () => {
     if (_agregar.tipo === 'tarjeta') {
@@ -455,6 +488,7 @@ async function _guardarCuenta() {
 
   const idEdit  = form.dataset.id || null;
   const cuenta  = normalizarCuenta(datos);
+  const nomina  = !idEdit && form.dataset.nomina === '1';
 
   // GMF.1: un Nequi o Daviplata que antes decía pagar 4x1000 lo sigue
   // diciendo al editarlo (el formulario ya no trae esa casilla).
@@ -510,7 +544,9 @@ async function _guardarCuenta() {
   if (!idEdit && persistida) marcarCuentaNueva(persistida.id);
   updSaldo();
   renderTesoreria();
-  if (!idEdit && persistida) {
+  if (nomina && persistida) {
+    _ofrecerSalario(persistida);
+  } else if (!idEdit && persistida) {
     const total = calcularTotalCuentas(S.cuentas);
     mostrarToast({
       titulo:  `Guardaste ${nombreCortoCuenta(persistida)}`,
@@ -520,6 +556,31 @@ async function _guardarCuenta() {
   } else {
     announce('Cuenta actualizada.');
   }
+}
+
+/**
+ * MEJ.2b (ADR 227 D3): guardada la cuenta donde te pagan, Tino ofrece anotar
+ * el salario. "Anotar mi salario" abre el ingreso fijo con el tipo, el
+ * nombre y la cuenta puestos: solo falta cuánto y cada cuánto.
+ * @param {{ id: string }} cuenta
+ */
+async function _ofrecerSalario(cuenta) {
+  const ok = await confirmar({
+    titulo:         '¿Anotamos tu salario?',
+    mensaje:        'Si anotas cuánto te pagan y cada cuánto, Finko te avisa cuándo llega y te ayuda a repartirlo.',
+    tarjeta:        `${htmlTinoSol('celebra', { tamano: 56 })}
+          <span class="confirm__tarjeta-info">
+            <span class="confirm__tarjeta-nombre">Guardaste ${_esc(nombreCortoCuenta(cuenta))}</span>
+            <span class="confirm__tarjeta-sub">Aquí te pagan el salario</span>
+          </span>`,
+    confirmarTexto: 'Anotar mi salario',
+    cancelarTexto:  'Ahora no',
+    apilado:        true,
+  });
+  if (ok !== true) return;
+  const b = document.createElement('button');
+  Object.assign(b.dataset, { action: 'nuevo-ingreso', categoria: 'Salario', cuentaId: cuenta.id });
+  dispatch(b, new Event('click'));
 }
 
 /**
@@ -1298,5 +1359,5 @@ export function initAccionesCuentas() {
   // emite 'cuenta:crear' para abrir directo el formulario de nueva cuenta, sin
   // que el shell ni infra importen este dominio. Ver `ir-a-crear-cuenta` en
   // ui/actions.js y `_mostrarGuiadoCero` en infra/cuenta-helper.js.
-  EventBus.on('cuenta:crear', _nuevaCuenta);
+  EventBus.on('cuenta:crear', _crearCuenta);
 }
