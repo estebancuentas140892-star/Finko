@@ -26,7 +26,7 @@
 ## 2. Últimas 5 tareas cerradas
 
 **MEJ.3 - tu letra y tus categorías, 2026-12-17**
-Tamaño de la letra en Ajustes, solo en este teléfono y con tope para que todo quepa, y "Tus categorías": crear, renombrar, archivar y borrar pasando sus registros ([ADR 229](DECISIONS/229-tu-letra-y-tus-categorias.md)). SW v950.
+Tamaño de la letra en Ajustes, solo en este teléfono y con tope para que todo quepa, y "Tus categorías": crear, renombrar, archivar y borrar pasando sus registros ([ADR 229](DECISIONS/229-tu-letra-y-tus-categorias.md)). SW v952.
 
 **MEJ.2 - primera cuenta e ingresos, 2026-12-17**
 El "+" de Mis cuentas también agrega ingresos, la primera cuenta al empezar (opcional), ingresos en tres grupos sin duplicar el fijo y archivar una cuenta ([ADR 227](DECISIONS/227-primera-cuenta-e-ingresos.md)). SW v949.

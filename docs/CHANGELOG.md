@@ -20,7 +20,7 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 - **Tus categorías** (Ajustes, Tus datos): lista de las tuyas con sus usos, "Nueva categoría" (nombre, sección e ícono) y una ficha para renombrar, cambiar el ícono, archivar o borrar. Renombrar lleva sus gastos, fijos y límite al nombre nuevo; la nube sube cada registro tocado sola.
 - **Archivar** deja de ofrecerla en los formularios (también en el teléfono) sin tocar los registros; si editas uno que ya la tiene, sigue ahí. **Borrar** con usos pide a cuál pasarlos (nativas de la sección y tus otras activas); si el destino ya tenía límite, se queda ese. Todo con Deshacer.
 - Las nativas no se renombran ni se esconden (alternativa rechazada en el ADR). El validador se muda a `infra/categorias-propias.js`, compartido por Gastos y Ajustes, con los mismos mensajes.
-- Tests: 25 unitarios y 12 E2E (`letra-y-categorias.test.js`); `movil-mv2` sube el alto máximo de Ajustes en el teléfono de 1.500 a 1.600 px por las dos filas nuevas. SW v950.
+- Tests: 25 unitarios y 12 E2E (`letra-y-categorias.test.js`); `movil-mv2` sube el alto máximo de Ajustes en el teléfono de 1.500 a 1.600 px por las dos filas nuevas. SW v952.
 
 ### feat(tesoreria): MEJ.2, primera cuenta e ingresos · 2026-12-17
 
