@@ -11,12 +11,15 @@
  * Lo que el texto no trae queda en null: nunca se completa con un supuesto.
  *
  * Los contratos y pagarés no se interpretan: solo se reconoce que lo son.
+ *
+ * `propuestaDeGasto()` arma lo que el formulario de gasto recibe (LEC.4): la
+ * persona lo revisa y lo guarda; desde acá nada se registra.
  */
 
 import {
   limpiarTexto, buscarMontos, buscarFechas, buscarHoras, leerNit, leerMonto, leerFecha, pareceTelefono,
 } from '../../infra/lector-pesos.js';
-import { resolverMarca } from '../../infra/marcas.js';
+import { resolverMarca, marcaPorId } from '../../infra/marcas.js';
 
 /**
  * @typedef {'alta'|'media'|'baja'} Confianza
@@ -505,5 +508,58 @@ export function interpretarDocumento({ texto, qr = null, fuente = '', hoy = '' }
     concepto: comprobante ? _textoDe(lineas, _ROTULOS_COMPROBANTE.concepto) : null,
     moneda: _moneda(todo),
     cufe: datosQr?.cufe ?? null,
+  };
+}
+
+// ── DEL DOCUMENTO AL GASTO (LEC.4) ───────────────────────────────
+
+/**
+ * La categoría de gasto que el propio documento dice, por el nombre del
+ * lugar ("DROGUERIA...", "ESTACION DE SERVICIO...") o por la empresa de
+ * servicios. Sin una de estas palabras, null: la persona la elige.
+ */
+const _CATEGORIA_POR_LUGAR = [
+  [/\b(?:DROGUERIAS?|FARMACIAS?)\b/, 'Salud'],
+  [/\b(?:SUPERMERCADOS?|HIPERMERCADO|MINIMERCADO|MERCADO|AUTOSERVICIO)\b/, 'Mercado'],
+  [/\b(?:EDS|ESTACION DE SERVICIO|GASOLINERA|COMBUSTIBLES?)\b/, 'Carro o moto'],
+  [/\b(?:RESTAURANTE|ASADERO|PIZZERIA)\b/, 'Restaurantes'],
+  [/\b(?:E\.?\s?S\.?\s?P|ENERGIA|ACUEDUCTO|ALCANTARILLADO|GAS NATURAL)\b/, 'Servicios públicos'],
+];
+
+function _categoriaDelLugar(interp) {
+  if (marcaPorId(interp.marcaId)?.categorias?.includes('servicios')) return 'Servicios públicos';
+  const lugar = interp.establecimiento;
+  if (!lugar || lugar.confianza === 'baja') return null;
+  const n = _rotulo(lugar.valor);
+  return _CATEGORIA_POR_LUGAR.find(([re]) => re.test(n))?.[1] ?? null;
+}
+
+/**
+ * Lo que el formulario de gasto recibe de un documento (LEC.4, ADR 228 D9).
+ * Solo lo que el documento dice: el total, la fecha (no una futura ni una
+ * dudosa), una nota con el lugar (o, en una transferencia, el concepto o para
+ * quién) y la categoría si el lugar la nombra. `revisarMonto` pide que el
+ * formulario empiece por el monto cuando el total no está confirmado.
+ *
+ * @param {Interpretacion|null} interp
+ * @param {string} [hoy] ISO.
+ * @returns {{ monto: number, fecha: string|null, nota: string, categoria: string|null, revisarMonto: boolean }|null}
+ *   null sin total, en un contrato o con otra moneda (Finko lleva pesos).
+ */
+export function propuestaDeGasto(interp, hoy = '') {
+  if (!interp?.total || interp.tipo === 'contrato') return null;
+  if (interp.moneda && interp.moneda !== 'COP') return null;
+  const f = interp.fecha;
+  const fecha = f && f.confianza !== 'baja' && (!hoy || f.valor <= hoy) ? f.valor : null;
+  const segura = c => (c && c.confianza !== 'baja' ? c.valor : '');
+  const nota = interp.tipo === 'comprobante'
+    ? (segura(interp.concepto) || (segura(interp.destinatario) && `Para ${segura(interp.destinatario)}`))
+    : segura(interp.establecimiento);
+  return {
+    monto: interp.total.valor,
+    fecha,
+    nota: String(nota ?? '').slice(0, 60).trim(),
+    categoria: interp.tipo === 'comprobante' ? null : _categoriaDelLugar(interp),
+    revisarMonto: interp.total.confianza !== 'alta',
   };
 }

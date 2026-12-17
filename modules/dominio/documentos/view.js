@@ -7,8 +7,8 @@
  *    La primera vez avisa que Finko descarga su lector (unos 4 MB).
  * 2. **leyendo**: la vista previa, la barra de avance y qué está haciendo.
  * 3. **resultado**: lo que Finko encontró (total, lugar, fecha y lo demás
- *    que el documento trae, con "Revisa" donde duda) y el texto completo
- *    plegado.
+ *    que el documento trae, con "Revisa" donde duda), "Registrar como
+ *    gasto" y el texto completo plegado.
  * 4. **error**: qué pasó en palabras simples y cómo seguir.
  *
  * HTML puro: lo pinta y lo conecta `index.js`.
@@ -287,12 +287,40 @@ function _htmlHallado(interp) {
 }
 
 /**
- * Estado resultado: lo que Finko encontró y el texto leído, plegado. Sin
- * interpretación (o si no encontró nada), el texto queda abierto.
- * @param {{ lectura: import('./motor.js').Lectura, interpretacion?: import('./logic.js').Interpretacion|null }} d
+ * "Registrar como gasto" (LEC.4, ADR 228 D9): pasa por `registrar-abrir`,
+ * que cierra el escáner y abre el gasto nuevo con lo que el documento dice.
+ * El gasto se guarda solo cuando la persona lo confirma allá.
+ * @param {ReturnType<typeof import('./logic.js').propuestaDeGasto>} p
  * @returns {string}
  */
-export function htmlResultado({ lectura, interpretacion = null }) {
+function _htmlRegistrarGasto(p) {
+  if (!p) return '';
+  const datos = [
+    `data-monto="${esc(String(p.monto))}"`,
+    p.fecha ? `data-fecha="${esc(p.fecha)}"` : '',
+    p.nota ? `data-nota="${esc(p.nota)}"` : '',
+    p.categoria ? `data-categoria="${esc(p.categoria)}"` : '',
+    p.revisarMonto ? 'data-revisar-monto' : '',
+  ].filter(Boolean).join(' ');
+  return `
+        <button class="btn btn-primary escaner__boton" type="button" data-action="registrar-abrir" data-target-action="nuevo-gasto" ${datos}>
+          ${icon('plus')}<span>Registrar como gasto</span>
+        </button>
+        <p class="escaner__nota">Revisas los datos y nada se guarda hasta que confirmes.</p>`;
+}
+
+/**
+ * Estado resultado: lo que Finko encontró y el texto leído, plegado. Sin
+ * interpretación (o si no encontró nada), el texto queda abierto. Con una
+ * propuesta de gasto, "Registrar como gasto" va primero.
+ * @param {{
+ *   lectura: import('./motor.js').Lectura,
+ *   interpretacion?: import('./logic.js').Interpretacion|null,
+ *   propuesta?: ReturnType<typeof import('./logic.js').propuestaDeGasto>,
+ * }} d
+ * @returns {string}
+ */
+export function htmlResultado({ lectura, interpretacion = null, propuesta = null }) {
   const avisos = avisosDeLectura(lectura);
   const htmlAvisos = avisos.length
     ? `<ul class="escaner__avisos" role="list">${avisos.map(a => `<li>${esc(a)}</li>`).join('')}</ul>`
@@ -308,7 +336,7 @@ export function htmlResultado({ lectura, interpretacion = null }) {
         <summary>${esc(origen)}</summary>
         <pre class="escaner__pre" tabindex="0">${esc(texto || 'Sin texto')}</pre>
       </details>
-      <div class="escaner__acciones">
+      <div class="escaner__acciones">${_htmlRegistrarGasto(propuesta)}
         <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-otra-vez">
           ${icon('camara')}<span>Escanear otra vez</span>
         </button>

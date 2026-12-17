@@ -9,7 +9,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { interpretarDocumento, leerQrDian } from '../../modules/dominio/documentos/logic.js';
+import { interpretarDocumento, leerQrDian, propuestaDeGasto } from '../../modules/dominio/documentos/logic.js';
 
 const HOY = '2026-12-17';
 const leer = (texto, extra = {}) => interpretarDocumento({ texto, hoy: HOY, fuente: 'ocr-imagen', ...extra });
@@ -332,5 +332,46 @@ describe('QR de la factura electrónica', () => {
     const r = leer('TIENDA\nTOTAL $33.100', { qr: `ValTolFac: 33100.00\nCUFE: ${CUFE}` });
     expect(r.total).toMatchObject({ valor: 33100, confianza: 'alta' });
     expect(r.cufe).toBe(CUFE);
+  });
+});
+
+describe('propuestaDeGasto(): lo que el formulario de gasto recibe (LEC.4)', () => {
+  const proponer = (texto, extra) => propuestaDeGasto(leer(texto, extra), HOY);
+
+  it('un recibo: total, fecha, el lugar como nota y la categoría que el lugar nombra', () => {
+    expect(proponer(SUPERMERCADO)).toEqual({
+      monto: 33100, fecha: '2026-12-15', nota: 'SUPERMERCADO DE PRUEBA S.A.S', categoria: 'Mercado', revisarMonto: false,
+    });
+    expect(proponer(DROGUERIA).categoria).toBe('Salud');
+    expect(proponer(RESTAURANTE).categoria).toBe('Restaurantes');
+    expect(proponer(ENERGIA).categoria).toBe('Servicios públicos');
+  });
+
+  it('un total sin confirmar pide empezar por el monto', () => {
+    expect(proponer(GASOLINA)).toMatchObject({ monto: 50000, categoria: 'Carro o moto', revisarMonto: true });
+  });
+
+  it('una transferencia: el concepto o para quién como nota, sin categoría', () => {
+    expect(proponer(TRANSFERENCIA_BANCO)).toMatchObject({ nota: 'Arriendo diciembre', categoria: null });
+    expect(proponer(TRANSFERENCIA_APP)).toMatchObject({ nota: 'Para JUAN PEREZ PRUEBA', categoria: null });
+  });
+
+  it('un lugar sin palabra conocida no inventa categoría', () => {
+    expect(proponer('TIENDA LA ESQUINA S.A.S\nTOTAL $12.000').categoria).toBeNull();
+  });
+
+  it('sin fecha segura no manda fecha: una futura se deja fuera', () => {
+    expect(proponer('TOTAL $12.000\nFecha: 20/12/2026').fecha).toBeNull();
+  });
+
+  it('sin total, en un contrato o en dólares no hay propuesta', () => {
+    expect(proponer('Transferencia exitosa\nPara\nANA PRUEBA')).toBeNull();
+    expect(proponer('PAGARE\nEl suscrito deudor\nacreedor\nVALOR $5.000.000')).toBeNull();
+    expect(proponer('TIENDA S.A.S\nTOTAL USD 20.00')).toBeNull();
+    expect(propuestaDeGasto(null)).toBeNull();
+  });
+
+  it('una nota larga se corta a 60 letras', () => {
+    expect(proponer(`${'SUPERMERCADO '.repeat(8)}S.A.S\nTOTAL $1.000`).nota.length).toBeLessThanOrEqual(60);
   });
 });

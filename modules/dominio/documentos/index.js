@@ -122,7 +122,8 @@ async function _leer(archivo) {
     });
     if (turno !== _turno) return;
     const interpretacion = logica.interpretarDocumento({ texto: lectura.texto, qr: lectura.qr, fuente: lectura.fuente, hoy: hoy() });
-    _pintar(htmlResultado({ lectura, interpretacion }));
+    const propuesta = logica.propuestaDeGasto(interpretacion, hoy());
+    _pintar(htmlResultado({ lectura, interpretacion, propuesta }));
     announce(interpretacion.total
       ? `Listo. Finko encontró un total de ${f(interpretacion.total.valor)}.`
       : 'Listo: Finko terminó de leer el documento.');

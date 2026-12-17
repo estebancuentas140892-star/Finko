@@ -10,6 +10,8 @@
  * - Un PDF con texto se lee sin descargar el lector de fotos, y la hoja
  *   muestra lo que Finko encontró: el total arriba, el lugar y la fecha.
  * - Un archivo que no es foto ni PDF se rechaza con un mensaje claro.
+ * - "Registrar como gasto" abre el gasto con lo leído y solo guarda cuando la
+ *   persona confirma (LEC.4).
  * - El service worker guarda el lector en su propio caché y lo entrega sin
  *   conexión.
  * - A 320, 360, 375, 393 y 430 px nada se sale de la hoja y los botones miden
@@ -22,7 +24,7 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { sembrar, estadoBase } from './helpers/estado.js';
+import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -86,8 +88,8 @@ const campo = (resultado, rotulo) => resultado.locator('.escaner__campo', { has:
 const quieta = page => page.waitForFunction(() => document.getAnimations()
   .every(a => a.playState !== 'running' || a.effect?.getTiming().iterations === Infinity));
 
-async function abrirEscaner(page) {
-  await sembrar(page, estadoBase());
+async function abrirEscaner(page, estado = estadoBase()) {
+  await sembrar(page, estado);
   await page.goto('/#dash');
   await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
   await page.click('.nav-item--registrar');
@@ -126,6 +128,29 @@ test.describe('Escanear un recibo (ADR 228)', () => {
     await expect(campo(resultado, 'Fecha')).toContainText('15 de dic');
     await expect(resultado.locator('.escaner__productos li')).toHaveCount(4);
     expect(pedidosOcr).toEqual([]);
+  });
+
+  test('"Registrar como gasto" abre el papel con lo leído y guarda solo al confirmar', async ({ page, browser }) => {
+    const { pdf } = await dibujarRecibo(browser);
+    await abrirEscaner(page, estadoBase({
+      cuentas: [{ id: 'c-lec', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 500000, activa: true }],
+    }));
+    await page.setInputFiles('#escaner-input-archivo', { name: 'factura.pdf', mimeType: 'application/pdf', buffer: pdf });
+    const resultado = page.locator('#modal-escaner [data-escaner-estado="resultado"]');
+    await expect(resultado).toBeVisible({ timeout: 30_000 });
+
+    await resultado.getByRole('button', { name: 'Registrar como gasto' }).click();
+    await expect(page.locator('#modal-escaner[data-open]')).toHaveCount(0);
+    const form = page.locator('#modal-gasto[data-open] #form-gasto');
+    await expect(form).toHaveAttribute('data-etapa-actual', 'revisar');
+    await expect(form.locator('#gasto-papel-monto .papel__monto')).toHaveText('$33.100');
+    await expect(form.locator('#gasto-papel-nota')).toContainText('SUPERMERCADO DE PRUEBA S.A.S');
+    expect((await leerEstado(page)).gastos ?? []).toEqual([]);
+
+    await form.locator('button[type="submit"]').click();
+    await expect.poll(async () => (await leerEstado(page)).gastos?.length ?? 0).toBe(1);
+    const [gasto] = (await leerEstado(page)).gastos;
+    expect(gasto).toMatchObject({ monto: 33100, categoria: 'Mercado', fecha: '2026-12-15', nota: 'SUPERMERCADO DE PRUEBA S.A.S', cuentaId: 'c-lec' });
   });
 
   test('un archivo que no es foto ni PDF se rechaza con un mensaje claro', async ({ page }) => {
