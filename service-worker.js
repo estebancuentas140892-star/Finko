@@ -193,6 +193,7 @@ const CORE_ASSETS = [
   './modules/dominio/documentos/motor.js',
   './modules/dominio/documentos/imagen.js',
   './modules/dominio/documentos/logic.js',
+  './modules/dominio/documentos/mensajes.js',
   './modules/dominio/documentos/qr-worker.js',
   './modules/dominio/compromisos/logic.js',
   './modules/dominio/compromisos/logic/modelo.js',

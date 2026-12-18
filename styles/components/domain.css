@@ -5200,6 +5200,24 @@ button.chip--gastos.chip--active {
 .escaner__casilla .checkbox-row { min-height: var(--fk-toque); gap: var(--fk-space-3); }
 .escaner__casilla .checkbox-row input[type="checkbox"] { flex: none; }
 
+/* ADR 231: el recuadro donde se pega el mensaje del banco. */
+.escaner__mensaje {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--fk-space-3);
+  width: 100%;
+  max-width: 360px;
+}
+
+.escaner__recuadro {
+  width: 100%;
+  min-height: calc(var(--fk-text-base) * 7);
+  resize: vertical;
+  text-align: start;
+  line-height: var(--fk-leading-snug);
+}
+
 /* LEC.4c: "¿Cuánto pagaste?" y la fecha del pago de un gasto fijo.
    LEC.5a: los datos de un documento guardado. */
 .escaner__monto,

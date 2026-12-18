@@ -1,0 +1,279 @@
+/**
+ * documentos/mensajes.js - entiende el mensaje que avisa el banco (ADR 231).
+ *
+ * La persona comparte (Android) o pega (iPhone) el SMS, el correo o la
+ * notificación del banco, y `interpretarMensaje()` lo lee con reglas: los
+ * mensajes de los bancos son plantillas fijas (verbo, monto con `$`, comercio
+ * o destinatario, fecha). Devuelve una `Interpretacion` con la misma forma que
+ * `interpretarDocumento()` (logic.js), así la hoja del lector la muestra y la
+ * registra igual que un recibo. Suma dos campos propios:
+ * - `sentido`: `'sale'` (una compra, un pago, una transferencia), `'entra'`
+ *   (te llegó dinero) o null si el mensaje no lo dice.
+ * - `aviso`: `'rechazado'` cuando el mensaje dice que el pago no se hizo.
+ *
+ * Funciones puras, sin DOM ni estado. Lo que no se reconoce queda en null:
+ * nunca se completa con un supuesto. El texto del mensaje no se guarda.
+ */
+
+import { limpiarTexto, normalizarRotulo, leerMonto, buscarFechas, buscarHoras } from '../../infra/lector-pesos.js';
+import { resolverMarca } from '../../infra/marcas.js';
+
+/** Dinero que te llegó. Va antes que `_SALE`: "pago de nómina" y "transferencia recibida" entran. */
+const _ENTRA = /\b(?:RECIBISTE|RECIBIO|HAS RECIBIDO|HA RECIBIDO|TE (?:ENVIARON|CONSIGNARON|TRANSFIRIERON|PAGARON|LLEGO|LLEGARON|ABONARON)|CONSIGNACION|CONSIGNARON|ABONO (?:A|EN) TU CUENTA|ABONAMOS|PAGO DE NOMINA|TRANSFERENCIA RECIBIDA|DEPOSITO RECIBIDO)\b/;
+
+/** Dinero que salió. */
+const _SALE = /\b(?:COMPRASTE|COMPRA|PAGASTE|PAGO|RETIRASTE|RETIRO|TRANSFERISTE|TRANSFERENCIA|ENVIASTE|ENVIO|DEBITO|DEBITAMOS|CARGO|AVANCE|RECARGASTE|RECARGA)\b/;
+
+/** El pago no se hizo: no hay nada que anotar. */
+const _RECHAZADO = /\b(?:RECHAZAD[AO]|DECLINAD[AO]|NO (?:FUE )?(?:EXITOS[AO]|APROBAD[AO]|PROCESAD[AO])|FALLID[AO]|FONDOS INSUFICIENTES|NO SE PUDO)\b/;
+
+/** Un monto con su signo o rótulo. El grupo 1 es la cifra. */
+const _RX_MONTO = /(?:\$|\bCOP\b|\bUSD\b|\bUS\$)\s?(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)/gi;
+
+/** Un monto sin signo, tras "por" o "valor": "Compra por 45.900". */
+const _RX_MONTO_ROTULADO = /\b(?:POR|VALOR(?: DE)?)\s+(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?)/gi;
+
+/** Lo que no es el pago: el saldo que queda o el cupo. */
+const _ANTES_SALDO = /(?:SALDO|DISPONIBLE|CUPO)[^$\d]{0,25}$/;
+
+/** Dónde termina un nombre de comercio o de persona. */
+const _FIN_NOMBRE = String.raw`(?=\s+(?:CON|EL|DESDE|POR|DE TU|DE SU|A LAS|TARJETA|T\.?\s?CRED|T\.?\s?DEB|CTA|CUENTA|REF|REFERENCIA|HORA|FECHA|SI|EN TU|EN SU|A TU|A SU)\b|\s*[,;]|\.\s|\.?$|\s\d{1,2}[:/]|\s\*|\s\d{2}[/.-]\d{2})`;
+
+/** Comercio tras "en": "Compraste $45.900 en EXITO COLOMBIA con...". */
+const _RX_EN = new RegExp(String.raw`\bEN\s+(?!(?:TU|SU|LA CUENTA|EFECTIVO|CAJERO)\b)([A-Z0-9&'.\- ]{2,40}?)${_FIN_NOMBRE}`);
+
+/** Destinatario tras "a": "Transferiste $50.000 a JUAN PEREZ desde...". */
+const _RX_A = new RegExp(String.raw`\bA\s+(?!(?:TU|SU|LAS?|LOS|EL|LA CUENTA|CUENTA|LLAVE)\b)([A-Z][A-Z0-9&'.\- ]{1,40}?)${_FIN_NOMBRE}`);
+
+/** Quién te mandó dinero: "Recibiste $50.000 de JUAN PEREZ". */
+const _RX_DE = new RegExp(String.raw`\bDE\s+(?!(?:TU|SU|LA CUENTA|CUENTA|NOMINA)\b)([A-Z][A-Z0-9&'.\- ]{1,40}?)${_FIN_NOMBRE}`);
+
+/** La cuenta de destino enmascarada: "a la cuenta *5678". */
+const _RX_CUENTA_DESTINO = /\bA LA CUENTA(?: DE AHORROS| CORRIENTE)?\s*(?:NO\.?\s*)?(\*+\d{3,4}|\d{3,4})\b/;
+
+/** Medio de pago, con las claves de `MEDIOS_PAGO` (view.js). */
+const _MEDIOS = [
+  ['tarjeta-credito', /\b(?:T\.?\s?CRED|TC|TARJETA DE CREDITO|TARJETA CREDITO)\b/],
+  ['tarjeta-debito', /\b(?:T\.?\s?DEB|TD|TARJETA DEBITO|TARJETA DE DEBITO)\b/],
+  ['pse', /\bPSE\b/],
+  ['bre-b', /\b(?:BRE-?B|LLAVE)\b/],
+];
+
+/**
+ * Categoría de gasto por el comercio (las de `CATEGORIAS_GASTO_USUARIO`). Solo
+ * nombres que no se prestan a duda; el resto, la persona lo elige.
+ */
+const _CATEGORIA_POR_COMERCIO = [
+  [/\b(?:EXITO|CARULLA|OLIMPICA|JUMBO|D1|TIENDAS? ARA|ARA|MAKRO|ISIMO|SURTIMAX|SUPER INTER|COLSUBSIDIO MERCADO)\b/, 'Mercado'],
+  [/\b(?:FARMATODO|CRUZ VERDE|LA REBAJA|DROGUERIA|DROGUERIAS|FARMACIA|PASTEUR|COPIDROGAS)\b/, 'Salud'],
+  [/\b(?:TERPEL|PRIMAX|BIOMAX|ESSO|MOBIL|TEXACO|PETROBRAS|ZEUSS|EDS)\b/, 'Carro o moto'],
+  [/\b(?:UBER|DIDI|CABIFY|INDRIVE|BEAT|PICAP|TRANSMILENIO|METRO DE MEDELLIN|CIVICA|MIO)\b/, 'Bus, taxi y apps'],
+  [/\b(?:JUAN VALDEZ|STARBUCKS|TOSTAO|OMA|DOLCE CAFE)\b/, 'Café'],
+  [/\b(?:EL CORRAL|MC ?DONALDS|FRISBY|KFC|CREPES|PRESTO|BURGER KING|SUBWAY|DOMINOS|PIZZA|RESTAURANTE|ASADERO)\b/, 'Restaurantes'],
+  [/\b(?:CINE COLOMBIA|CINEMARK|PROCINAL|ROYAL FILMS|NETFLIX|SPOTIFY|DISNEY|STEAM)\b/, 'Entretenimiento'],
+  [/\b(?:ZARA|KOAJ|ARTURO CALLE|STUDIO F|H ?& ?M|PAT PRIMO|GEF|TENNIS|VELEZ)\b/, 'Ropa'],
+  [/\b(?:HOMECENTER|EASY|PANAMERICANA)\b/, 'Hogar'],
+];
+
+const _campo = (valor, confianza, linea) => ({ valor, confianza, linea });
+
+/** "EXITO COLOMBIA" → "Exito Colombia"; un nombre con minúsculas queda igual. */
+function _nombreLegible(texto) {
+  const t = String(texto ?? '').replace(/[.\-\s]+$/, '').trim();
+  if (!t || /[a-zà-ÿ]/.test(t)) return t;
+  return t.toLowerCase().replace(/(^|[\s&'-])(\p{L})/gu, (_, sep, letra) => sep + letra.toUpperCase());
+}
+
+/**
+ * El monto del pago: el primero con `$` (o rotulado con "por") que no sea el
+ * saldo ni el cupo. Los otros quedan como alternativas. Recibe el texto
+ * normalizado (`normalizarRotulo`).
+ */
+function _monto(n) {
+  const hallados = [];
+  for (const rx of [_RX_MONTO, _RX_MONTO_ROTULADO]) {
+    rx.lastIndex = 0;
+    let m;
+    while ((m = rx.exec(n))) {
+      if (_ANTES_SALDO.test(n.slice(0, m.index))) continue;
+      const valor = leerMonto(m[1]);
+      if (valor === null || valor <= 0) continue;
+      hallados.push({ valor, inicio: m.index, fin: m.index + m[0].length, fuerte: rx === _RX_MONTO, texto: m[0] });
+    }
+  }
+  hallados.sort((a, b) => a.inicio - b.inicio);
+  const primero = hallados.find(h => h.fuerte) ?? hallados[0] ?? null;
+  if (!primero) return null;
+  const alternativas = [...new Set(hallados.filter(h => h !== primero).map(h => h.valor))].slice(0, 3);
+  return { ...primero, alternativas };
+}
+
+function _moneda(texto) {
+  if (/(?:\bUSD\b|US\$|DOLARES)/.test(texto)) return 'USD';
+  if (/\b(?:EUR|EUROS)\b/.test(texto)) return 'EUR';
+  return null;
+}
+
+/** El banco que manda el mensaje: su nombre al inicio, antes del verbo. */
+function _banco(linea) {
+  const inicio = linea.split(/:|\bLE INFORMA\b|\bTE INFORMA\b|\bINFORMA\b/i)[0].slice(0, 40);
+  const marca = resolverMarca(inicio) ?? resolverMarca(linea.slice(0, 60));
+  return marca && !marca.nombre ? _campo(marca.id, 'alta', inicio.trim()) : null;
+}
+
+function _medio(n, banco) {
+  const medio = _MEDIOS.find(([, rx]) => rx.test(n));
+  if (medio) return _campo(medio[0], 'alta', '');
+  if (banco?.valor === 'Nequi') return _campo('nequi', 'alta', '');
+  if (banco?.valor === 'Daviplata') return _campo('daviplata', 'alta', '');
+  return /\bTARJETA\b/.test(n) ? _campo('tarjeta', 'media', '') : null;
+}
+
+function _vacio(tipo) {
+  return {
+    tipo, total: null, subtotal: null, impuestos: [], propina: null, productos: [],
+    fecha: null, hora: null, vencimiento: null, establecimiento: null, marcaId: null,
+    nit: null, numero: null, referencia: null, medioPago: null,
+    destinatario: null, cuentaOrigen: null, cuentaDestino: null, banco: null, concepto: null,
+    moneda: null, cufe: null, sentido: null, aviso: null,
+  };
+}
+
+/**
+ * Lo que dice un mensaje del banco.
+ *
+ * @param {{ texto: string, hoy?: string }} d `hoy` (`YYYY-MM-DD`) sirve para
+ *   dudar de una fecha futura.
+ * @returns {ReturnType<typeof _vacio>} Una `Interpretacion` (logic.js) más
+ *   `sentido` y `aviso`.
+ */
+export function interpretarMensaje({ texto, hoy = '' }) {
+  const linea = limpiarTexto(texto).replace(/\n+/g, ' ').trim();
+  if (!linea) return _vacio('desconocido');
+  const n = normalizarRotulo(linea);
+
+  const banco = _banco(linea);
+  const sentido = _ENTRA.test(n) ? 'entra' : (_SALE.test(n) ? 'sale' : null);
+  if (_RECHAZADO.test(n)) return { ..._vacio('desconocido'), banco, sentido, aviso: 'rechazado' };
+
+  const monto = _monto(n);
+  const total = monto ? { ..._campo(monto.valor, monto.fuerte ? 'alta' : 'media', monto.texto), alternativas: monto.alternativas } : null;
+
+  // Después del monto viene el comercio o la persona; si no, se busca en todo.
+  const despues = monto ? n.slice(monto.fin) : n;
+  const buscar = (rx) => rx.exec(despues)?.[1] ?? rx.exec(n)?.[1] ?? null;
+  const retiro = /\bRETIR(?:ASTE|O)\b/.test(n);
+  const transferencia = /\b(?:TRANSFERISTE|TRANSFERENCIA|ENVIASTE|ENVIO)\b/.test(n);
+
+  const interp = _vacio('recibo');
+  interp.total = total;
+  interp.banco = banco;
+  interp.sentido = sentido;
+  interp.moneda = _moneda(n);
+  interp.medioPago = _medio(n, banco);
+
+  const fechas = buscarFechas(linea);
+  if (fechas.length) {
+    const iso = fechas[0].iso;
+    interp.fecha = _campo(iso, hoy && iso > hoy ? 'baja' : 'alta', fechas[0].texto);
+  }
+  // "15:32." cierra la frase: sin el punto, el lector de horas la reconoce.
+  const hora = buscarHoras(linea.replace(/(\d{1,2}:\d{2})\.(?=\s|$)/g, '$1 '))[0];
+  if (hora) interp.hora = _campo(hora, 'alta', hora);
+
+  if (!total) interp.tipo = 'desconocido';
+  if (sentido === 'entra') {
+    interp.tipo = total ? 'comprobante' : 'desconocido';
+    const de = buscar(_RX_DE);
+    if (de) interp.cuentaOrigen = _campo(_nombreLegible(de), 'media', de);
+    if (/\bNOMINA\b/.test(n)) interp.concepto = _campo('Pago de nómina', 'alta', '');
+    interp.medioPago = null;
+    return interp;
+  }
+  if (retiro) {
+    interp.tipo = total ? 'comprobante' : 'desconocido';
+    interp.concepto = _campo('Retiro de efectivo', 'alta', '');
+    interp.medioPago = null;
+    return interp;
+  }
+  const para = buscar(_RX_A);
+  if (transferencia) {
+    interp.tipo = total ? 'comprobante' : 'desconocido';
+    interp.medioPago = null;
+    if (para) interp.destinatario = _campo(_nombreLegible(para), 'media', para);
+    const destino = _RX_CUENTA_DESTINO.exec(n)?.[1];
+    if (destino) interp.cuentaDestino = _campo(`Cuenta ${destino.startsWith('*') ? destino : `*${destino}`}`, 'alta', destino);
+    return interp;
+  }
+  // Un pago "a EPM" es como una compra "en EPM": el nombre es el comercio.
+  const lugar = buscar(_RX_EN) ?? para ?? buscar(_RX_DE);
+  if (lugar) {
+    interp.establecimiento = _campo(_nombreLegible(lugar), 'media', lugar);
+    const marca = resolverMarca(lugar);
+    if (marca?.nombre) interp.marcaId = marca.id;
+  }
+  return interp;
+}
+
+/**
+ * La categoría de gasto por el comercio: la última que la persona le dio a un
+ * gasto con esa misma nota y, si nunca lo anotó, la de la lista de comercios
+ * conocidos. Sin ninguna de las dos, null: la persona la elige.
+ *
+ * @param {string} nota El comercio, como quedó en la propuesta.
+ * @param {Array<{ nota?: string, categoria?: string, fecha?: string }>} gastos
+ * @returns {string|null}
+ */
+export function categoriaDelComercio(nota, gastos = []) {
+  const clave = normalizarRotulo(nota);
+  if (!clave) return null;
+  const previos = (Array.isArray(gastos) ? gastos : [])
+    .filter(g => g?.categoria && normalizarRotulo(g.nota) === clave)
+    .sort((a, b) => String(b.fecha ?? '').localeCompare(String(a.fecha ?? '')));
+  if (previos.length) return previos[0].categoria;
+  return _CATEGORIA_POR_COMERCIO.find(([rx]) => rx.test(clave))?.[1] ?? null;
+}
+
+/**
+ * Lo que el formulario de ingreso recibe de un mensaje que dice que te llegó
+ * dinero: el monto, la fecha (no una futura) y de quién, si lo dice.
+ *
+ * @param {ReturnType<typeof interpretarMensaje>|null} interp
+ * @param {string} [hoy] ISO.
+ * @returns {{ monto: number, fecha: string|null, nota: string }|null}
+ */
+export function propuestaDeIngreso(interp, hoy = '') {
+  if (interp?.sentido !== 'entra' || !interp.total) return null;
+  if (interp.moneda && interp.moneda !== 'COP') return null;
+  const f = interp.fecha;
+  const fecha = f && f.confianza !== 'baja' && (!hoy || f.valor <= hoy) ? f.valor : null;
+  const de = interp.cuentaOrigen?.valor;
+  const nota = de ? `De ${de}` : (interp.concepto?.valor ?? '');
+  return { monto: interp.total.valor, fecha, nota: nota.slice(0, 60) };
+}
+
+/** Un día antes de una fecha ISO. */
+function _diaAntes(iso) {
+  const d = new Date(`${iso}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - 1);
+  return d.toISOString().slice(0, 10);
+}
+
+/**
+ * Un gasto ya anotado con el mismo monto ese día o el anterior (ADR 231 D5):
+ * puede ser el mismo pago. La hoja lo dice y deja seguir.
+ *
+ * @param {{ monto: number, fecha?: string|null }|null} propuesta
+ * @param {Array<{ monto?: number, fecha?: string }>} gastos
+ * @param {string} hoy ISO: la fecha cuando el mensaje no trae una.
+ * @returns {{ monto: number, fecha: string }|null}
+ */
+export function gastoYaAnotado(propuesta, gastos, hoy) {
+  if (!propuesta?.monto) return null;
+  const fecha = propuesta.fecha ?? hoy;
+  if (!fecha) return null;
+  const antes = _diaAntes(fecha);
+  const igual = (Array.isArray(gastos) ? gastos : [])
+    .find(g => Number(g?.monto) === propuesta.monto && (g.fecha === fecha || g.fecha === antes));
+  return igual ? { monto: Number(igual.monto), fecha: igual.fecha } : null;
+}

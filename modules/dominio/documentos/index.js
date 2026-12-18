@@ -15,6 +15,11 @@
  * el recibo (LEC.5b, ADR 232 D6), el botón lleva `data-adjunto-id` y el
  * documento se guarda mientras el formulario abre; cuando el gasto queda
  * guardado con ese id, el documento se une a él.
+ *
+ * Un mensaje del banco (ADR 231) entra por la misma hoja: "Pegar un mensaje
+ * del banco" (`mensaje-abrir` desde Registrar, `escanear-pegar` desde aquí) o
+ * compartido desde otra app (`abrirMensajeCompartido`). Lo lee
+ * `mensajes.js` y su resultado lleva a los mismos destinos, más el ingreso.
  */
 
 import { registrarAccion } from '../../ui/actions.js';
@@ -30,7 +35,7 @@ import { confirmar } from '../../ui/confirm.js';
 import { guardarAdjunto, listarAdjuntos, leerAdjunto, borrarAdjunto, vincularAdjunto, fichasSueltas } from '../../infra/adjuntos.js';
 import {
   htmlInicioEscaner, htmlLeyendo, htmlResultado, htmlElegirDeuda, htmlElegirFijo, htmlRevisarFijo, fechaDelPagoFijo,
-  htmlErrorEscaner, textoDeProgreso, porcentajeDeProgreso,
+  htmlErrorEscaner, textoDeProgreso, porcentajeDeProgreso, htmlPegarMensaje, htmlResultadoMensaje,
   htmlBotonDocumentos, htmlAvisoGuardar, htmlGuardado, htmlDocumentos, htmlDocumento, datosParaGuardar, nombreDelDocumento,
   htmlDocumentoAusente, MENSAJES_GUARDAR,
 } from './view.js';
@@ -43,6 +48,8 @@ let _turno = 0;
 let _motor = null;
 /** @type {Promise<typeof import('./logic.js')>|null} */
 let _logica = null;
+/** @type {Promise<typeof import('./mensajes.js')>|null} */
+let _mensajes = null;
 /** La última lectura con su interpretación, su propuesta y el archivo (LEC.4b, LEC.5a). */
 let _ultimo = null;
 /** Cuántos documentos hay guardados: lo último que dijo la base (LEC.5a). */
@@ -73,6 +80,12 @@ function _cargarLogica() {
   return _logica;
 }
 
+function _cargarMensajes() {
+  _mensajes ??= import('./mensajes.js');
+  _mensajes.catch(() => { _mensajes = null; });
+  return _mensajes;
+}
+
 function _cancelar() {
   _turno++;
   _paso++;
@@ -96,12 +109,12 @@ const _fijos = () => destinosPagoFijo(S.compromisos, S.gastos, _mes());
 /** El resultado a la vista, para volver a él desde "¿A qué deuda abonas?". */
 function _pintarResultado() {
   if (!_ultimo) return;
-  _pintar(htmlResultado({
-    ..._ultimo,
-    deudas: destinosAbono(S.compromisos).length,
-    fijos: _fijos().length,
-    guardarAlRegistrar: _ultimo.guardarAlRegistrar !== false,
-  }));
+  const cuantos = { deudas: destinosAbono(S.compromisos).length, fijos: _fijos().length };
+  if (_ultimo.lectura?.fuente === 'mensaje') {
+    _pintar(htmlResultadoMensaje({ ..._ultimo, texto: _ultimo.lectura.texto, ...cuantos }));
+    return;
+  }
+  _pintar(htmlResultado({ ..._ultimo, ...cuantos, guardarAlRegistrar: _ultimo.guardarAlRegistrar !== false }));
 }
 
 /** LEC.4c: los fijos por pagar, para pagar uno con lo que dice el recibo. */
@@ -193,12 +206,102 @@ async function _pintarInicio({ foco = true } = {}) {
   }
 }
 
+/** El título de la hoja: un recibo o un mensaje del banco. */
+function _titulo(texto) {
+  const titulo = document.getElementById('modal-escaner-title');
+  if (titulo) titulo.textContent = texto;
+}
+
 function _abrir() {
   const overlay = _overlay();
   if (!overlay) return;
   _cancelar();
+  _titulo('Escanear un recibo');
   _pintarInicio({ foco: false });
   abrirModal(overlay);
+}
+
+// ── MENSAJES DEL BANCO (ADR 231) ─────────────────────────────────
+
+const _puedeLeerCopiado = () => typeof navigator !== 'undefined' && typeof navigator.clipboard?.readText === 'function';
+
+/** Estado "pegar", con el recuadro listo para recibir el mensaje. */
+function _pintarPegar({ texto = '', aviso = '', foco = true } = {}) {
+  _cancelar();
+  _titulo('Un mensaje del banco');
+  _pintar(htmlPegarMensaje({ texto, aviso, portapapeles: _puedeLeerCopiado() }), { foco: false });
+  if (foco) _cuerpo()?.querySelector('#escaner-mensaje')?.focus();
+}
+
+/** "Pegar un mensaje del banco" desde Registrar: la hoja abre en "pegar". */
+function _abrirMensaje() {
+  const overlay = _overlay();
+  if (!overlay) return;
+  _pintarPegar({ foco: false });
+  abrirModal(overlay);
+}
+
+/** "Pegar lo que copiaste": el portapapeles al recuadro. El sistema puede pedir permiso. */
+async function _pegarCopiado() {
+  const recuadro = _cuerpo()?.querySelector('#escaner-mensaje');
+  if (!recuadro) return;
+  try {
+    const texto = await navigator.clipboard.readText();
+    if (!texto?.trim()) {
+      _pintarPegar({ aviso: 'No hay nada copiado. Copia el mensaje del banco y vuelve a intentarlo.' });
+      return;
+    }
+    await _leerTexto(texto);
+  } catch {
+    _pintarPegar({ texto: recuadro.value, aviso: 'Tu teléfono no dejó pegar desde aquí. Mantén presionado el recuadro y elige "Pegar".' });
+  }
+}
+
+/**
+ * Lee un mensaje del banco y pinta lo que dice. Nada se guarda aquí: cada
+ * destino se confirma en su formulario.
+ * @param {string} texto
+ */
+async function _leerTexto(texto) {
+  const limpio = String(texto ?? '').trim();
+  if (!limpio) {
+    _pintarPegar({ aviso: 'Pega el mensaje del banco en el recuadro.' });
+    return;
+  }
+  _cancelar();
+  const turno = _turno;
+  _titulo('Un mensaje del banco');
+  try {
+    const [logica, mensajes] = await Promise.all([_cargarLogica(), _cargarMensajes()]);
+    if (turno !== _turno) return;
+    const interpretacion = mensajes.interpretarMensaje({ texto: limpio, hoy: hoy() });
+    const entra = interpretacion.sentido === 'entra';
+    const propuesta = entra ? null : logica.propuestaDeGasto(interpretacion, hoy());
+    if (propuesta && !propuesta.categoria) propuesta.categoria = mensajes.categoriaDelComercio(propuesta.nota, S.gastos);
+    const ingreso = entra ? mensajes.propuestaDeIngreso(interpretacion, hoy()) : null;
+    const repetido = mensajes.gastoYaAnotado(propuesta, S.gastos, hoy());
+    _ultimo = { lectura: { fuente: 'mensaje', texto: limpio }, interpretacion, propuesta, ingreso, repetido };
+    _pintarResultado();
+    announce(interpretacion.total && interpretacion.aviso !== 'rechazado'
+      ? `Listo. Finko encontró ${f(interpretacion.total.valor)}.`
+      : 'Finko no encontró un pago en este mensaje.');
+  } catch {
+    if (turno !== _turno) return;
+    _pintar(htmlErrorEscaner('motor'));
+  }
+}
+
+/**
+ * Abre la hoja con un mensaje que llegó desde "Compartir" de otra app (ADR
+ * 231 D3), por la acción `mensaje-compartido` que dispara
+ * `ui/accion-arranque.js` cuando la app arranca con uno.
+ * @param {string} texto
+ */
+export function abrirMensajeCompartido(texto) {
+  const overlay = _overlay();
+  if (!overlay) return;
+  abrirModal(overlay);
+  _leerTexto(texto);
 }
 
 function _elegir(el) {
@@ -460,6 +563,11 @@ export function initDocumentos() {
   registrarAccion('escanear-documentos', _verDocumentos);
   registrarAccion('escanear-ver-documento', _verDocumento);
   registrarAccion('escanear-borrar-documento', _borrarDocumento);
+  registrarAccion('mensaje-abrir', _abrirMensaje);
+  // ADR 231 D3: "Compartir" de otra app; la dispara ui/accion-arranque.js.
+  registrarAccion('mensaje-compartido', el => abrirMensajeCompartido(el?.dataset?.texto ?? ''));
+  registrarAccion('escanear-pegar', () => _pintarPegar());
+  registrarAccion('escanear-pegar-copiado', _pegarCopiado);
 
   const overlay = _overlay();
   if (!overlay) return;
@@ -475,6 +583,12 @@ export function initDocumentos() {
   });
   EventBus.on('state:change', ({ section } = {}) => {
     if (section === 'gastos' && _pendientes.size) _vincularPendientes();
+  });
+  overlay.addEventListener('submit', (e) => {
+    const form = e.target;
+    if (!form?.matches?.('[data-escaner-form-mensaje]')) return;
+    e.preventDefault();
+    _leerTexto(form.querySelector('#escaner-mensaje')?.value ?? '');
   });
   overlay.addEventListener('input', (e) => {
     if (e.target?.matches?.('[data-escaner-monto-fijo]')) _alCorregirValor(e.target);

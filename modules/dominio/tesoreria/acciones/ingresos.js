@@ -309,7 +309,7 @@ function _ajustarSaldoCuenta(cuentaId, delta) {
 }
 
 /** Abre el modal de ingreso puntual en modo creación. */
-function _nuevoIngresoPuntual() {
+function _nuevoIngresoPuntual(el) {
   const overlay = document.getElementById('modal-ingreso-puntual');
   if (!overlay) return;
   const body = document.getElementById('modal-ingreso-puntual-body');
@@ -317,9 +317,15 @@ function _nuevoIngresoPuntual() {
     body.innerHTML = renderFormIngresoPuntual();
     const form = body.querySelector('#form-ingreso-puntual');
     if (form) {
-      // La fecha por defecto es hoy (se puede cambiar).
+      // La fecha por defecto es hoy (se puede cambiar). Un mensaje del banco
+      // (ADR 231 D2) manda el monto, la fecha (nunca futura) y de quién.
+      const { monto, fecha, nota } = el?.dataset ?? {};
       const inputFecha = form.querySelector('[name="fecha"]');
-      if (inputFecha) inputFecha.value = hoy();
+      if (inputFecha) inputFecha.value = /^\d{4}-\d{2}-\d{2}$/.test(fecha ?? '') && fecha <= hoy() ? fecha : hoy();
+      const inputMonto = form.querySelector('[name="monto"]');
+      if (inputMonto && Number(monto) > 0) inputMonto.value = miles(Number(monto));
+      const inputDesc = form.querySelector('[name="descripcion"]');
+      if (inputDesc && nota) inputDesc.value = nota;
       form.addEventListener('submit', (e) => {
         e.preventDefault();
         _guardarIngresoPuntual();
