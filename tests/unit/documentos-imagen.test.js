@@ -19,7 +19,7 @@ import { describe, it, expect } from 'vitest';
 import {
   factorDeEscala, tamanoParaLeer, aGrises, rangoDeLuz, estirarContraste, evaluarCalidad,
   LADO_OBJETIVO, LADO_AGRANDADO, AGRANDAR_MAXIMO,
-  umbralDeOtsu, zonaDelPapel, tintaLocal, trazosQueEstorban, aplanarLuz, estirarPorFranjas, limpiarParaLeer,
+  umbralDeOtsu, zonaDelPapel, tintaLocal, trazosQueEstorban, aplanarLuz, estirarPorFranjas, limpiarParaLeer, fondoEnLaOrilla,
   escalaPorLetra, modoDePagina, LETRA_IDEAL, AGRANDAR_LETRA_MAXIMO,
 } from '../../modules/dominio/documentos/imagen.js';
 
@@ -246,6 +246,34 @@ describe('aplanarLuz() y estirarPorFranjas()', () => {
     const r = limpiarParaLeer(g, 200, 240);
     expect(r.gris).toHaveLength(200 * 240);
     expect(r.letra).toBe(12);
+  });
+});
+
+describe('fondoEnLaOrilla()', () => {
+  // La mesa moteada que asomó a la izquierda del tiquete de la notaría.
+  const moteado = (x, y) => ((x * 7 + y * 13) % 5 < 3 ? 20 : 240);
+
+  it('borra la mesa moteada de la orilla y deja las letras', () => {
+    const g = gris(200, 240, (x, y) => (x < 30 ? moteado(x, y) : letra(x, y, 50, 6) && x < 180 ? 30 : 250));
+    const { mascara, columnas } = fondoEnLaOrilla(g, 200, 240, 12);
+    expect(columnas).toBeGreaterThan(0);
+    expect(mascara[100 * 200 + 5]).toBe(1);
+    expect(mascara[100 * 200 + 29]).toBe(1);
+    expect(mascara[(6 + 2) * 200 + 52]).toBe(0);
+  });
+
+  it('la primera letra de una línea pegada al borde no es fondo', () => {
+    // Letras de trazo (no bloques llenos), como las de un tiquete.
+    const hueca = (x, y) => letra(x, y) && ((x % 14) < 2 || (x % 14) > 5 || (y % 24) < 2 || (y % 24) > 9);
+    const g = gris(200, 240, (x, y) => (hueca(x, y) ? 30 : 250));
+    expect(fondoEnLaOrilla(g, 200, 240, 12).columnas).toBe(0);
+  });
+
+  it('limpiarParaLeer() saca la mesa de la orilla', () => {
+    const g = gris(200, 240, (x, y) => (x < 30 ? moteado(x, y) : letra(x, y, 50, 6) && x < 180 ? 90 : 230));
+    const r = limpiarParaLeer(g, 200, 240);
+    const oscurasEnLaOrilla = Array.from({ length: 240 }, (_, y) => r.gris[y * 200 + 10]).filter(v => v < 128).length;
+    expect(oscurasEnLaOrilla).toBe(0);
   });
 });
 
