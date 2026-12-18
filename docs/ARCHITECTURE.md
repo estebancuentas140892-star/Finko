@@ -1,6 +1,6 @@
 # Arquitectura - Finko Claude
 
-> Revisado: 2026-12-17.
+> Revisado: 2026-12-18.
 
 > Documento vivo: se actualiza cuando cambia una capa, entra un dominio o se introduce un patrón nuevo. Historial: `git log -- docs/ARCHITECTURE.md`.
 >
@@ -149,7 +149,7 @@ dominio/nombre/
 
 Los barrels mantienen la API estable: tests y consumidores siguen importando de `logic.js`/`view.js` sin enterarse del corte. Los archivos nuevos deben agregarse al precache de `service-worker.js`.
 
-19 carpetas bajo `dominio/` (algunas sin `logic.js` porque son de solo lectura o coordinación):
+21 carpetas bajo `dominio/` (algunas sin `logic.js` porque son de solo lectura o coordinación):
 
 | Dominio | Área funcional | Notas |
 |---|---|---|
@@ -164,6 +164,7 @@ Los barrels mantienen la API estable: tests y consumidores siguen importando de 
 | `export/` | Serialización de gastos a CSV (`gastosACSV`) | solo `logic.js`, sin UI propia (se invoca desde `config`) |
 | `gastos/` | Gastos variables, categorías, detector de hormigas | |
 | `import/` | Importación de gastos desde CSV con preview y detección de duplicados | |
+| `informes/` | "Tu informe": un periodo en PDF o Excel ([ADR 233](DECISIONS/233-informes-en-excel-y-pdf.md)) | `excel.js` y `pdf.js` puros, con `import()`; sobre `infra/zip.js`, `xlsx.js` y `pdf.js` |
 | `inversiones/` | Portafolio real (CDT, fondo, cripto, acciones) | |
 | `logros/` | Sistema de logros y rachas (gamificación) | `view.js` llena la lente `#progreso` (APR.1d) |
 | `metas/` | Objetivos de ahorro con fecha límite | |
@@ -408,7 +409,7 @@ dominio/*/index.js  ← logic.js, view.js, EventBus
 
 ## 13. Mapa operativo: dónde vive cada cosa
 
-Índice de navegación rápida. Mientras las secciones 1 a 12 explican **cómo está construido** el sistema, esta responde **dónde está** y **qué mirar primero**, sin depender de memoria. Absorbe el ex `docs/MAPA.md` (fusionado el 2026-07-24).
+Las secciones 1 a 12 explican **cómo está construido**; esta responde **dónde está** y **qué mirar primero**. Absorbe el ex `docs/MAPA.md` (2026-07-24).
 
 ### 13.1 Sección visible → carpeta real
 
@@ -425,11 +426,11 @@ En la app, el nombre visible de una sección casi nunca coincide con el nombre d
 
 ### 13.2 "Inicio" no es un dominio
 
-El dashboard (`#dash`) no tiene carpeta propia en `modules/dominio/`: es una composición de widgets que sí pertenecen a otros dominios (`resumen/`, `movimientos/`, alertas de `presupuesto/`, vencidos de `compromisos/` + `agenda/`, nudge de distribución de `tesoreria/`). Si algo se ve mal en Inicio, casi siempre hay que mirar el dominio dueño del dato, no un archivo "dash" que no existe.
+El dashboard (`#dash`) no tiene carpeta propia: compone widgets de otros dominios (`resumen/`, `movimientos/`, alertas de `presupuesto/`, vencidos de `compromisos/` + `agenda/`, nudge de distribución de `tesoreria/`). Si algo se ve mal en Inicio, mirar el dominio dueño del dato: no hay un archivo "dash".
 
 ### 13.3 Dónde tocar por sección: archivos, estilos y test
 
-**Convención de la columna "Archivos clave":** "los 3 estándar" significa `logic.js`, `view.js` e `index.js`, el patrón universal descrito en la sección 2.4. Solo se detalla cuando el dominio se aparta de ese patrón, y el detalle del corte (qué archivo hay dentro de cada carpeta) vive en la tabla de dominios de la 2.4, no acá: esta columna dice **qué abrir primero**, no cómo está partido.
+**"Archivos clave":** "los 3 estándar" son `logic.js`, `view.js` e `index.js` (sección 2.4). La columna dice **qué abrir primero**; cómo está partido cada dominio vive en la tabla de la 2.4.
 
 | Sección visible | Carpeta (`modules/dominio/`) | Archivos clave | Estilos (`styles/components/`) | Test unitario |
 |---|---|---|---|---|
@@ -447,6 +448,7 @@ El dashboard (`#dash`) no tiene carpeta propia en `modules/dominio/`: es una com
 | Análisis | `analisis/` | los 3 estándar | `analysis.css` (panel completo: bento, métricas, salud, patrimonio, proyección) | `analisis.test.js` |
 | Configuración | `config/` | `index.js`, `view.js`, `bloqueo.js`, `legal.js` (sin `logic.js` propio) | `config.css` (bloques CONFIGURACION y AGENDA) | `config.test.js`, `bloqueo.test.js` |
 | Escanear (hoja Registrar) | `documentos/` | `index.js`, `view.js`, `logic.js`, `motor.js`, `imagen.js` | `domain.css` (ESCÁNER) | `documentos-*.test.js` |
+| Tu informe (Análisis y Ajustes) | `informes/` | los 3 estándar + `excel.js`, `pdf.js` | `domain.css` (TU INFORME), `analysis.css` (`.informe-entrada`) | `informes.test.js` |
 | *(sin sección propia)* | `export/` | `logic.js` (invocado desde `config`) | | `export.test.js` |
 | *(sin sección propia)* | `import/` | los 3 estándar | `charts.css` (bloque IMPORT CSV) | `import.test.js` |
 | Aprende (`#aprende` y `#modal-leccion`) | `aprende/` | los 3 estándar + `lecciones/` | `aprende.css`; overlay en `modals.css` | `aprende.test.js` |
@@ -497,7 +499,7 @@ Capas base (sin agrupar por widget, aplican a toda la app): `reset.css`, `base.c
 
 1. Crear `modules/dominio/<nombre>/` con los 3 archivos del patrón estándar de la sección 2.4. Ver un dominio existente como referencia, ej. `gastos/`.
 2. Si la vista supera ~300 líneas, o si el dominio entero crece, aplicar el corte que describe la sección 2.4 (`views/` con barrel, o las tres capas por subsistema) y sumar los archivos nuevos al precache de `service-worker.js`.
-3. Agregar los estilos nuevos: si son exclusivos del dominio, en un bloque nuevo dentro del archivo de `styles/components/` que mejor encaje temáticamente (ver 13.4); si son un patrón reutilizable, considerar si ya existe algo similar antes de duplicar.
+3. Estilos: los del dominio, en un bloque nuevo del archivo de `styles/components/` que mejor encaje (13.4); antes de un patrón nuevo, buscar si ya existe.
 4. Registrar el dominio en `ui/bootstrap.js` y la navegación en `index.html`.
 5. Crear `tests/unit/<nombre>.test.js`.
 6. Actualizar la tabla de dominios de la sección 2.4 y las tablas 13.3 y 13.4 de este documento.

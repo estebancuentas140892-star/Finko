@@ -1,6 +1,6 @@
 # ADR 233 - Informes en Excel y PDF hechos por Finko (Etapa 5 de la nueva etapa de mejoras)
 
-**Estado:** Propuesta (2026-12-18); se aplica en MEJ.5: el Excel (5a) y después el PDF (5b).
+**Estado:** Aceptada y aplicada (2026-12-18, SW v961), en MEJ.5: el Excel (5a) y el PDF (5b).
 **Fecha:** 2026-12-18
 **Autores:** Esteban (pedido: informes en PDF y Excel, punto 11 del pedido del 2026-12-17; aprobó la decisión 3 del plan: "generador propio, sin librerías"); Claude Opus 5.5 (análisis e implementación).
 **Relación:** **Suma** a lo que Finko ya exporta: el respaldo JSON (todo, para restaurar), el CSV de gastos (para volver a importarlos) y el CSV de un mes en Movimientos (REV.3a). Ninguno de los tres cambia. **Usa** el historial unificado de `movimientos/logic.js` (`movimientosCompletos()`, `efectoEnCuenta()`, `descripcionMovimiento()`), que un dominio puede leer por el [ADR 060](060-lectura-cross-domain-de-solo-lectura.md). Respeta el ADN 1 y [`SECURITY.md`](../SECURITY.md): ninguna dependencia nueva.
@@ -43,6 +43,15 @@ Cada hoja del Excel y cada página del PDF llevan: "Informe generado por Finko c
 ### D6. Nada sale del teléfono
 
 El informe se arma en el teléfono y se descarga como archivo. Finko no lo sube a ningún lado ni lo guarda: la persona decide si lo comparte.
+
+### Al aplicarse (MEJ.5)
+
+- **El PDF va primero y elegido de entrada:** cualquier teléfono lo abre sin otra app; el Excel queda a un toque. El botón dice cuál baja ("Descargar en PDF" o "en Excel").
+- **La fila de Ajustes va primera en "Más opciones"**, antes de restaurar: es la salida de los datos que no reemplaza nada.
+- **La tarjeta de Análisis vive fuera del panel** (`#sec-analisis`, después de `#panel-analisis`): se ve en los tres niveles y en teléfono y escritorio sin que Análisis importe el dominio del informe.
+- **El logo del PDF es el isotipo de la app** (`assets/icons/icon-192.png`), pintado sobre blanco en un canvas y pasado a JPEG. Si no se puede, el PDF sale sin logo y la descarga sigue.
+- **Las barras de "Gastos por categoría"** miden contra la categoría que más pesa, no contra el 100 %: con siete categorías parecidas, todas se ven.
+- **El PDF no repite las tablas de gastos y de ingresos**: ya están en Movimientos y en el resumen. El Excel sí las trae, como dice D2, para filtrarlas.
 
 ## Alternativas descartadas
 

@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(informes): MEJ.5, tu informe en PDF y en Excel · 2026-12-18
+
+[ADR 233](DECISIONS/233-informes-en-excel-y-pdf.md), ficha [informes](contexto/informes.md) (nueva). Etapa 5 de la nueva etapa de mejoras, punto 11 del pedido. Esteban aprobó "generador propio, sin librerías"; jsPDF queda como plan B y no hizo falta.
+- **Dos puertas, una hoja:** la tarjeta "Tu informe" al final de Análisis (fuera de `#panel-analisis`, así se ve en los tres niveles) y "Descargar un informe", primera fila de "Más opciones" en Ajustes. La hoja pide periodo (cinco opciones, con "Elegir las fechas") y formato, y dice cuántos movimientos trae. No pide el PIN ni se abre en el perfil del niño.
+- **El PDF va elegido de entrada** porque cualquier teléfono lo abre: carta, Helvetica en WinAnsi (lo que no existe se cambia: una flecha por ">", un emoji se quita), el isotipo arriba si el canvas lo puede pintar, tablas que siguen en otra página con sus encabezados y el aviso con "Página X de Y" en cada página.
+- **El Excel** es un ZIP sin comprimir hecho a mano: seis hojas con encabezado fijo, filtros, fechas de Excel, pesos con formato y totales que son fórmulas con su valor ya calculado; el resumen lee los totales de las otras hojas.
+- **Los saldos al inicio y al final** salen del saldo de hoy menos lo que pasó después (ADR 143 D1) y dicen "aproximado" si el periodo empieza antes del 2026-11-15.
+- `filaParaExcel()` sale de `filasDelMesParaExcel()` para que el CSV del mes y el informe digan lo mismo; `descargarArchivo()` sale de `descargarCSV()`.
+- Tests: 30 unitarios (`informes.test.js`: ZIP, libro, PDF y su tabla de referencias, periodos, saldos, deudas, la hoja y las dos descargas) y 9 E2E (PDF con logo, Excel, fechas, Ajustes y anchos de 320 a 430 px con letra al 130 %). `config.test.js` suma la fila. SW v961.
+
 ### feat(documentos): MEJ.4, los pagos que avisa tu banco · 2026-12-18
 
 [ADR 231](DECISIONS/231-los-pagos-que-avisa-tu-banco.md) (saca "compartir texto" de NUBE.4, ADR 138 D2), ficha [documentos](contexto/documentos.md). Etapa 4 de la nueva etapa de mejoras: Esteban pidió "una IA gratuita" que viera los mensajes del banco, "de la forma que sea más fácil para el usuario". Una página web no puede leer SMS ni notificaciones, así que la persona pega o comparte el mensaje.
