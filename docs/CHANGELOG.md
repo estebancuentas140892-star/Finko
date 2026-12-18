@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(documentos): LEC.5b, el documento unido al movimiento · 2026-12-18
+
+[ADR 232](DECISIONS/232-guardar-documentos-en-el-telefono.md) D6 (Esteban eligió la casilla marcada por defecto), fichas [documentos](contexto/documentos.md), [gastos-registro](contexto/gastos-registro.md) y [calendario](contexto/calendario.md). Cierra la Etapa 5.
+- **"Guardar también el documento en tu teléfono"**, marcada, sobre los botones que registran (gasto, abono a una deuda y pago de un fijo). Desmarcada, todo sigue como en LEC.4.
+- **El id viaja en el botón:** al tocarlo, la hoja le pone `data-adjunto-id` antes de que `registrar-abrir` la cierre, y guarda el documento mientras el formulario abre. El gasto nuevo, cada parte del abono y cada gasto del pago del fijo guardan `adjuntoId` (sin migración: es opcional). Si no se pudo guardar, un aviso lo dice y el registro sigue (el gasto dirá que el documento no está).
+- **Unir** espera a que el gasto exista (`state:change` de `gastos`): sin confirmar el formulario no hay gasto y el documento queda guardado solo, en "Tus documentos". Unido, su ficha suma la fila "Registrado" ("Mercado, $33.100").
+- **"Ver el documento"** en la ficha del gasto del teléfono y en la hoja del detalle (también desde Movimientos) abre la hoja del escáner en ese documento. Si ya no está en este teléfono, lo dice.
+- **Borrar el gasto** deja el documento suelto: se borra la próxima vez que se abre la hoja, no en el acto, para que "Deshacer" no lo pierda. Borrar el documento avisa que el gasto se queda sin él.
+- Tests: 11 unitarios nuevos (el `adjuntoId` en el gasto, el abono y el fijo; "Ver el documento"; la casilla y "Registrado"; `fichasSueltas` y `vincularAdjunto`) y 2 E2E (registrar con la casilla, verlo desde Movimientos y deshacer; cancelar el gasto y registrar sin la casilla). E2E 969/971: la falla de `movil-mv2` es la de siempre; "sin crédito automático, Distribuir sigue acreditando el cobro" (`distribucion-credito-automatico`) falló con la suite entera y pasa 9 de 9 sola (lee el estado sin esperar el guardado de 200 ms). Con `main` (MEJ.4): unitarias 7306/7306 y E2E 978/979, solo falla `movil-mv2`. SW v960 (`main` iba en v959).
+
 ### feat(documentos): MEJ.4, los pagos que avisa tu banco · 2026-12-18
 
 [ADR 231](DECISIONS/231-los-pagos-que-avisa-tu-banco.md) (saca "compartir texto" de NUBE.4, ADR 138 D2), ficha [documentos](contexto/documentos.md). Etapa 4 de la nueva etapa de mejoras: Esteban pidió "una IA gratuita" que viera los mensajes del banco, "de la forma que sea más fácil para el usuario". Una página web no puede leer SMS ni notificaciones, así que la persona pega o comparte el mensaje.
@@ -20,6 +30,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 - **La hoja** dice qué leyó y ofrece lo de siempre (gasto, abono, pago del fijo); si entró dinero, "Anotar como ingreso", que abre "Ingreso puntual" con monto, fecha y "De X". La categoría sale del último gasto con ese comercio o de una lista corta. Si ya hay un gasto igual ese día o el anterior, lo avisa y deja seguir.
 - **"Compartir con Finko"** (Android, app instalada): `share_target` por GET con `fk_titulo`, `fk_texto` y `fk_url`. Se toma y se borra de la dirección como `?accion=` (ADR 144 D4) y espera los mismos gates.
 - Tests: 30 unitarios (`mensajes-banco.test.js`: plantillas de bancos, rechazos, ingreso, duplicado, vista, camino entero y el share target) y 8 E2E (pegar y guardar, compartir por la dirección, mensaje sin pago y anchos de 320 a 430 px con letra al 130 %). `registrar-destinos` suma la fila. E2E 975/976. SW v959.
+
+### feat(documentos): LEC.5a, guardar documentos en el teléfono · 2026-12-18
+
+[ADR 232](DECISIONS/232-guardar-documentos-en-el-telefono.md) (desarrolla el D10 del 228), ficha [documentos](contexto/documentos.md). Primera rebanada de la Etapa 5; la segunda une el documento al movimiento.
+- **"Guardar el documento"** en el resultado: principal cuando no hay nada que registrar (un contrato o pagaré, un documento sin total); "Solo guardar el documento" junto a registrar. Nunca toca `fk_v1`.
+- **El almacén** es `infra/adjuntos.js`: IndexedDB `fk_adjuntos`, fichas (lo que se lista) y archivos aparte, escritos en una sola transacción. La foto va en JPEG de hasta 1600 px (si no aligera, queda la original) y el PDF tal cual, hasta 5 MB. De lo leído quedan el tipo y, sin dudas, el título, la fecha y el total; de un contrato, solo el texto.
+- **"Tus documentos (N)"** en el inicio de la hoja: la lista y cada documento con su vista (`data:`, la CSP no cambia), sus datos, el texto, "Descargar" (enlace `blob:`) y "Borrar el documento" con confirmación.
+- **"Borrar todos mis datos"** (Ajustes y "Olvidé mi PIN") espera a borrar la base antes de recargar. Los documentos no van al respaldo ni a la nube (ADR 232 D5).
+- **ARCHITECTURE** vuelve bajo su techo (LEC.4 lo pasó por 96 bytes): el resumen repetido del ADN, ya desactualizado en la regla 12, cede al enlace a `CLAUDE.md`.
+- Tests: 27 unitarios nuevos (`adjuntos.test.js`, la vista y el motor) y un E2E (guardar, listar, ver, descargar igual al original y borrar); la foto con la CSP de producción se guarda en JPEG y se descarga; la prueba de anchos suma la lista y el documento; "Borrar todos mis datos" comprueba que la base desaparece. E2E 967/969 (la falla de `movil-mv2` es la de siempre; el intermitente de `ahorro-inversion` falla igual en `main`, 1 de 16). SW v960.
 
 ### feat(documentos): LEC.4c, pagar un gasto fijo desde un recibo · 2026-12-18
 

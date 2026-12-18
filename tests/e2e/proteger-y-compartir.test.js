@@ -5,7 +5,8 @@
  * Lo que los unitarios no cubren:
  * - D1: el flujo real de "Borrar todos mis datos": la hoja cuenta lo que se
  *   va, el botón espera la palabra ELIMINAR, el respaldo se descarga de
- *   verdad antes de borrar y, tras la recarga, Finko arranca de cero.
+ *   verdad antes de borrar y, tras la recarga, Finko arranca de cero, sin
+ *   los documentos guardados en el teléfono (ADR 228 D10).
  * - D1: sin la palabra no se borra nada.
  * - D4: "Comparte Finko" en Ajustes llama a la hoja del sistema con el enlace
  *   de la app y, sin ella, deja los destinos a la vista.
@@ -34,6 +35,13 @@ test.describe('ADR 226 D1: borrar todos tus datos', () => {
   test('cuenta lo que se va, pide ELIMINAR, descarga el respaldo y borra', async ({ page }) => {
     await sembrarUnaVez(page, estadoBase({ cuentas: [CUENTA], gastos: [GASTO('g1'), GASTO('g2')] }));
     await page.goto('/#config');
+    // Un documento guardado en el teléfono, con la base abierta como la deja el escáner.
+    const guardados = await page.evaluate(async () => {
+      const m = await import('/modules/infra/adjuntos.js');
+      await m.guardarAdjunto({ ficha: { titulo: 'Recibo de prueba' }, archivo: new Blob(['x'], { type: 'image/jpeg' }) });
+      return (await m.listarAdjuntos()).length;
+    });
+    expect(guardados).toBe(1);
     await page.locator('[data-action="resetear-app"]').click();
 
     const hoja = page.locator('.modal-overlay[data-open]').filter({ has: page.locator('#confirm-title') });
@@ -55,6 +63,8 @@ test.describe('ADR 226 D1: borrar todos tus datos', () => {
     const st = await leerEstado(page);
     expect(st.gastos ?? []).toHaveLength(0);
     expect(st.cuentas ?? []).toHaveLength(0);
+    const bases = await page.evaluate(async () => (await indexedDB.databases()).map(b => b.name));
+    expect(bases).not.toContain('fk_adjuntos');
   });
 
   test('sin la palabra no se borra nada', async ({ page }) => {

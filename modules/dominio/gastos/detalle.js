@@ -85,10 +85,31 @@ export function htmlCaracterGasto(gasto) {
 }
 
 /**
+ * LEC.5b ([ADR 232](../../../docs/DECISIONS/232-guardar-documentos-en-el-telefono.md)
+ * D6): el gasto que se registró desde un recibo escaneado lo abre. Pasa por
+ * `registrar-abrir` a la hoja del escáner, sin importar `documentos/`.
+ *
+ * @param {import('../../core/state.js').Gasto} gasto
+ * @returns {string} '' si el gasto no tiene documento.
+ */
+export function htmlDocumentoDelGasto(gasto) {
+  if (!gasto?.adjuntoId) return '';
+  return `
+    <button type="button" class="detalle-gasto__ver detalle-gasto__documento" data-action="registrar-abrir"
+            data-target-action="escanear-ver-documento" data-id="${_esc(gasto.adjuntoId)}">
+      <span class="detalle-gasto__ver-textos">
+        <span class="detalle-gasto__ver-titulo">Ver el documento</span>
+        <span class="detalle-gasto__ver-sub">El recibo con que lo registraste</span>
+      </span>
+      ${icon('chevron-right')}
+    </button>`;
+}
+
+/**
  * Lo que la ficha editable del teléfono conserva de la hoja (FORM.2d, ADR
  * 142 D6): cómo va el límite de su categoría ese mes. GAS.15f (ADR 194 D1):
  * lo de hormiga va en el papel y la salida a Movimientos al pie
- * (`htmlSalidaFichaGasto`).
+ * (`htmlSalidaFichaGasto`). LEC.5b: el documento del recibo, si lo tiene.
  *
  * @param {import('../../core/state.js').Gasto} gasto
  * @returns {string}
@@ -108,7 +129,7 @@ export function htmlExtrasDetalleGasto(gasto) {
         return `<p class="detalle-gasto__limite">${cat} lleva <strong>${m(gastado)}</strong> de su límite de ${m(asignado)} en ${mes}.</p>`;
       })()
     : '';
-  return limite;
+  return limite + htmlDocumentoDelGasto(gasto);
 }
 
 /**
@@ -217,7 +238,7 @@ export function htmlDetalleGasto(gasto, { desdeMovimientos = false } = {}) {
       <p class="detalle-fila__cuando">${_esc(cuandoGasto(gasto.fecha))}</p>
     </div>
     <dl class="detalle-gasto__datos">${datos}
-    </dl>${limite}${htmlCaracterGasto(gasto)}
+    </dl>${limite}${htmlCaracterGasto(gasto)}${htmlDocumentoDelGasto(gasto)}
     <div class="detalle-fila__acciones detalle-gasto__acciones">${boton('repetir-gasto', 'Repetir este gasto', 'i-recurring')}${boton('editar-gasto', 'Editar', 'i-edit')}
     </div>
     <button type="button" class="detalle-gasto__ver" data-action="gasto-ver-categoria"

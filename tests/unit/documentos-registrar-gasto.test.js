@@ -9,6 +9,8 @@
  * LEC.4b: "¿A qué deuda abonas?" abre el abono con lo que dice el recibo.
  * LEC.4c: "Pago de X" paga el gasto fijo con el valor del recibo, corregido
  * si hace falta; el fijo sigue con su valor.
+ * LEC.5b: el id del documento (`data-adjunto-id`) viaja con el gasto, el
+ * abono y el pago del fijo, y el gasto lo ofrece en su hoja y su ficha.
  *
  * Los recibos son sintéticos: los escribe la prueba.
  */
@@ -19,12 +21,14 @@ import { describe, it, expect, vi, beforeAll, beforeEach, afterAll } from 'vites
 import { S, createInitialState } from '../../modules/core/state.js';
 import { guardar } from '../../modules/infra/crud.js';
 import { initAcciones, dispatch } from '../../modules/ui/actions.js';
+import { initMiles } from '../../modules/ui/miles.js';
 import { abrirModal } from '../../modules/ui/modales.js';
 import { initGastos } from '../../modules/dominio/gastos/index.js';
 import { initCompromisos } from '../../modules/dominio/compromisos/index.js';
 import { initAgenda } from '../../modules/dominio/agenda/index.js';
 import { initDocumentos } from '../../modules/dominio/documentos/index.js';
 import { htmlResultado, htmlElegirDeuda, htmlRevisarFijo } from '../../modules/dominio/documentos/view.js';
+import { htmlDetalleGasto, htmlExtrasDetalleGasto } from '../../modules/dominio/gastos/detalle.js';
 import { interpretarDocumento, propuestaDeGasto } from '../../modules/dominio/documentos/logic.js';
 
 const HTML = readFileSync(resolve(process.cwd(), 'index.html'), 'utf8');
@@ -65,6 +69,7 @@ describe('LEC.4: "Registrar como gasto" desde el escáner', () => {
     montarModales(['modal-escaner', 'modal-gasto', 'modal-abono']);
     location.hash = '#lec-4';
     initAcciones();
+    initMiles();
     initGastos();
     initCompromisos();
     initAgenda();
@@ -183,5 +188,67 @@ describe('LEC.4: "Registrar como gasto" desde el escáner', () => {
       await vi.waitFor(() => expect(S.gastos).toHaveLength(1));
       expect(S.gastos[0]).toMatchObject({ compromisoId: 'f2', monto: 90_000, fecha: HOY });
     }
+  });
+
+  it('LEC.5b: el gasto registrado desde el recibo guarda el id de su documento', async () => {
+    const boton = escanear(RECIBO);
+    boton.dataset.adjuntoId = 'doc-gasto';
+    tocar(boton);
+    const form = document.getElementById('form-gasto');
+    expect(form.dataset.adjuntoId).toBe('doc-gasto');
+    form.querySelector('input[name="cuentaId"][value="neq"]')?.click();
+    form.dispatchEvent(new Event('submit', { cancelable: true }));
+    await vi.waitFor(() => expect(S.gastos).toHaveLength(1));
+    expect(S.gastos[0]).toMatchObject({ monto: 11_300, adjuntoId: 'doc-gasto' });
+  });
+
+  it('LEC.5b: sin documento, el gasto no lleva id', async () => {
+    tocar(escanear(RECIBO));
+    const form = document.getElementById('form-gasto');
+    form.querySelector('input[name="cuentaId"][value="neq"]')?.click();
+    form.dispatchEvent(new Event('submit', { cancelable: true }));
+    await vi.waitFor(() => expect(S.gastos).toHaveLength(1));
+    expect('adjuntoId' in S.gastos[0]).toBe(false);
+  });
+
+  it('LEC.5b: el abono y el pago del fijo también lo llevan', async () => {
+    guardar('compromisos', { id: 'd3', descripcion: 'Tarjeta', tipo: 'deuda-entidad', saldoTotal: 900_000, cuotaMensual: 100_000, activo: true });
+    guardar('compromisos', { id: 'f3', descripcion: 'Agua', tipo: 'fijo', monto: 60_000, frecuencia: 'Mensual', diaPago: 20, fechaCreacion: '2026-12-01', activo: true });
+    const interpretacion = interpretarDocumento({ texto: RECIBO, hoy: HOY, fuente: 'pdf-texto' });
+    const propuesta = propuestaDeGasto(interpretacion, HOY);
+    const hoja = document.getElementById('modal-escaner');
+
+    hoja.querySelector('#modal-escaner-body').innerHTML = htmlElegirDeuda({ propuesta, deudas: [{ id: 'd3', label: 'Tarjeta', monto: 900_000 }] });
+    abrirModal(hoja);
+    const deuda = hoja.querySelector('[data-target-action="abrir-abono"]');
+    deuda.dataset.adjuntoId = 'doc-abono';
+    tocar(deuda);
+    const abono = document.getElementById('form-abono');
+    abono.querySelector('input[name="cuentaId"][value="neq"]')?.click();
+    abono.dispatchEvent(new Event('submit', { cancelable: true }));
+    await vi.waitFor(() => expect(S.gastos).toHaveLength(1));
+    expect(S.gastos[0]).toMatchObject({ compromisoId: 'd3', monto: 11_300, adjuntoId: 'doc-abono' });
+
+    hoja.querySelector('#modal-escaner-body').innerHTML = htmlRevisarFijo({ propuesta, fijo: { id: 'f3', label: 'Agua', monto: 60_000 }, mes: '2026-12', fecha: '2026-12-15' });
+    abrirModal(hoja);
+    const pagar = hoja.querySelector('[data-escaner-pagar]');
+    pagar.dataset.adjuntoId = 'doc-fijo';
+    tocar(pagar);
+    await vi.waitFor(() => expect(S.gastos).toHaveLength(2));
+    expect(S.gastos[1]).toMatchObject({ compromisoId: 'f3', monto: 11_300, adjuntoId: 'doc-fijo' });
+  });
+
+  it('LEC.5b: la hoja y la ficha del gasto ofrecen "Ver el documento" solo si lo tiene', () => {
+    const conDoc = { id: 'g1', monto: 11_300, categoria: 'Mercado', fecha: '2026-12-15', cuentaId: 'neq', adjuntoId: 'doc-1' };
+    for (const html of [htmlDetalleGasto(conDoc), htmlExtrasDetalleGasto(conDoc)]) {
+      const d = document.createElement('div');
+      d.innerHTML = html;
+      const ver = d.querySelector('[data-target-action="escanear-ver-documento"]');
+      expect(ver.dataset).toMatchObject({ action: 'registrar-abrir', id: 'doc-1' });
+      expect(ver.textContent).toContain('Ver el documento');
+    }
+    const sinDoc = { ...conDoc, adjuntoId: undefined };
+    expect(htmlDetalleGasto(sinDoc)).not.toContain('escanear-ver-documento');
+    expect(htmlExtrasDetalleGasto(sinDoc)).not.toContain('escanear-ver-documento');
   });
 });

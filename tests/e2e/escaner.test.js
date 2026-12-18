@@ -13,6 +13,14 @@
  * - "Registrar como gasto" abre el gasto con lo leído y solo guarda cuando la
  *   persona confirma (LEC.4a); "Es un abono a una deuda" pregunta a cuál y
  *   abre su abono con lo leído (LEC.4b).
+ * - "Guardar el documento" (LEC.5a) lo deja en el teléfono sin registrar
+ *   nada: aparece en "Tus documentos", se ve, se descarga igual al original
+ *   y se borra con confirmación. Una foto se guarda comprimida en JPEG, con
+ *   la CSP de producción.
+ * - Al registrar desde el recibo (LEC.5b), "Guardar también el documento"
+ *   viene marcada: el gasto queda unido a su documento, que se abre desde
+ *   la hoja del gasto y se va cuando el gasto se deshace. Desmarcada, no se
+ *   guarda nada; si el gasto no se confirma, el documento queda guardado solo.
  * - El service worker guarda el lector en su propio caché y lo entrega sin
  *   conexión.
  * - A 320, 360, 375, 393 y 430 px nada se sale de la hoja y los botones miden
@@ -212,6 +220,133 @@ test.describe('Escanear un recibo (ADR 228)', () => {
     expect(estado.compromisos[0].monto).toBe(120000);
   });
 
+  test('"Guardar el documento": queda en Tus documentos sin registrar nada, se ve, se descarga y se borra', async ({ page, browser }) => {
+    const { pdf } = await dibujarRecibo(browser);
+    await abrirEscaner(page);
+    const hoja = page.locator('#modal-escaner');
+    await expect(hoja.locator('[data-escaner-guardados]')).toBeHidden();
+    await page.setInputFiles('#escaner-input-archivo', { name: 'factura.pdf', mimeType: 'application/pdf', buffer: pdf });
+    const resultado = hoja.locator('[data-escaner-estado="resultado"]');
+    await expect(resultado).toBeVisible({ timeout: 30_000 });
+
+    await resultado.getByRole('button', { name: 'Solo guardar el documento' }).click();
+    const guardado = hoja.locator('[data-escaner-estado="guardado"]');
+    await expect(guardado).toBeVisible();
+    await expect(guardado).toContainText('SUPERMERCADO DE PRUEBA S.A.S queda en Tus documentos');
+    const st = await leerEstado(page);
+    expect(st.gastos ?? []).toEqual([]);
+    expect(JSON.stringify(st)).not.toContain('SUPERMERCADO');
+
+    await guardado.getByRole('button', { name: 'Ver tus documentos' }).click();
+    const lista = hoja.locator('[data-escaner-estado="documentos"]');
+    const fila = lista.locator('[data-action="escanear-ver-documento"]');
+    await expect(fila).toHaveCount(1);
+    await expect(fila.locator('.registrar__destino-nombre')).toHaveText('SUPERMERCADO DE PRUEBA S.A.S');
+    await expect(fila.locator('.registrar__destino-desc')).toHaveText('15 de dic · $33.100');
+
+    await fila.click();
+    const documento = hoja.locator('[data-escaner-estado="documento"]');
+    await expect(documento.locator('.escaner__vista')).toHaveAttribute('src', /^data:image\/jpeg/);
+    await expect(campo(documento, 'Total')).toHaveText('$33.100');
+    await expect(campo(documento, 'Archivo')).toHaveText(/^PDF, \d+ KB$/);
+    const [descarga] = await Promise.all([page.waitForEvent('download'), documento.getByRole('link', { name: 'Descargar' }).click()]);
+    expect(descarga.suggestedFilename()).toBe('factura.pdf');
+    expect(readFileSync(await descarga.path()).equals(pdf)).toBe(true);
+
+    // Cerrar y volver a abrir: el inicio lo cuenta.
+    await hoja.locator('[data-action="modal-close"]').click();
+    await page.click('.nav-item--registrar');
+    await page.click('.registrar__tile[data-kind="escanear"]');
+    await expect(hoja.locator('[data-escaner-guardados] [data-action="escanear-documentos"]')).toHaveText('Tus documentos (1)');
+
+    await hoja.locator('[data-action="escanear-documentos"]').click();
+    await lista.locator('[data-action="escanear-ver-documento"]').click();
+    await documento.getByRole('button', { name: 'Borrar el documento' }).click();
+    const confirmar = page.locator('.modal--confirm');
+    await expect(confirmar).toContainText('no se puede recuperar');
+    await confirmar.locator('[data-role="confirmar"]').click();
+    await expect(lista).toContainText('Aún no tienes documentos guardados');
+    await lista.getByRole('button', { name: 'Volver' }).click();
+    await expect(hoja.locator('[data-escaner-guardados]')).toBeHidden();
+  });
+
+  test('"Guardar también el documento": el gasto queda unido a su documento, que se ve desde el gasto y se va con él', async ({ page, browser }) => {
+    const { pdf } = await dibujarRecibo(browser);
+    await abrirEscaner(page, estadoBase({
+      cuentas: [{ id: 'c-lec', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 500000, activa: true }],
+    }));
+    const hoja = page.locator('#modal-escaner');
+    await page.setInputFiles('#escaner-input-archivo', { name: 'factura.pdf', mimeType: 'application/pdf', buffer: pdf });
+    const resultado = hoja.locator('[data-escaner-estado="resultado"]');
+    await expect(resultado).toBeVisible({ timeout: 30_000 });
+    await expect(resultado.getByLabel('Guardar también el documento en tu teléfono')).toBeChecked();
+
+    await resultado.getByRole('button', { name: 'Registrar como gasto' }).click();
+    const form = page.locator('#modal-gasto[data-open] #form-gasto');
+    await form.locator('button[type="submit"]').click();
+    await expect.poll(async () => (await leerEstado(page)).gastos?.length ?? 0).toBe(1);
+    const [gasto] = (await leerEstado(page)).gastos;
+    expect(gasto.adjuntoId).toEqual(expect.any(String));
+
+    // La hoja del gasto (desde Movimientos) abre su documento.
+    await page.evaluate(() => { location.hash = '#movimientos'; });
+    await page.locator(`#lista-movimientos .list-item[data-id="${gasto.id}"] .list-item__detalle`).click();
+    const detalle = page.locator('#modal-detalle-fila');
+    await detalle.getByRole('button', { name: /Ver el documento/ }).click();
+    const documento = hoja.locator('[data-escaner-estado="documento"]');
+    await expect(documento).toBeVisible();
+    await expect(documento.locator('.escaner__lead')).toHaveText('SUPERMERCADO DE PRUEBA S.A.S');
+    await expect(campo(documento, 'Registrado')).toHaveText('Mercado, $33.100');
+    await hoja.locator('[data-action="modal-close"]').click();
+
+    // Deshacer el gasto: el documento se va la próxima vez que se abre la lista.
+    await page.locator(`#lista-movimientos .list-item[data-id="${gasto.id}"] .list-item__detalle`).click();
+    await detalle.locator('[data-target-action="deshacer-movimiento"]').click();
+    await page.locator('.modal--confirm [data-role="confirmar"]').click();
+    await expect.poll(async () => (await leerEstado(page)).gastos?.length ?? 0).toBe(0);
+    await page.click('.nav-item--registrar');
+    await page.click('.registrar__tile[data-kind="escanear"]');
+    await expect(hoja.locator('[data-escaner-estado="inicio"]')).toBeVisible();
+    await expect.poll(() => page.evaluate(async () => (await (await import('/modules/infra/adjuntos.js')).listarAdjuntos()).length)).toBe(0);
+    await expect(hoja.locator('[data-escaner-guardados]')).toBeHidden();
+  });
+
+  test('sin confirmar el gasto el documento queda guardado solo; desmarcada la casilla, no se guarda', async ({ page, browser }) => {
+    const { pdf } = await dibujarRecibo(browser);
+    await abrirEscaner(page, estadoBase({
+      cuentas: [{ id: 'c-lec', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 500000, activa: true }],
+    }));
+    const hoja = page.locator('#modal-escaner');
+    const resultado = hoja.locator('[data-escaner-estado="resultado"]');
+    await page.setInputFiles('#escaner-input-archivo', { name: 'factura.pdf', mimeType: 'application/pdf', buffer: pdf });
+    await expect(resultado).toBeVisible({ timeout: 30_000 });
+    await resultado.getByRole('button', { name: 'Registrar como gasto' }).click();
+    await page.locator('#modal-gasto[data-open] [data-action="modal-close"]').first().click();
+    const descartar = page.locator('.modal--confirm [data-role="confirmar"]');
+    if (await descartar.isVisible().catch(() => false)) await descartar.click();
+    await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(0);
+    expect((await leerEstado(page)).gastos ?? []).toEqual([]);
+
+    await page.click('.nav-item--registrar');
+    await page.click('.registrar__tile[data-kind="escanear"]');
+    await expect(hoja.locator('[data-action="escanear-documentos"]')).toHaveText('Tus documentos (1)');
+    await hoja.locator('[data-action="escanear-documentos"]').click();
+    await hoja.locator('[data-action="escanear-ver-documento"]').click();
+    await expect(hoja.locator('[data-escaner-estado="documento"]')).toBeVisible();
+    await expect(campo(hoja.locator('[data-escaner-estado="documento"]'), 'Registrado')).toHaveCount(0);
+    await hoja.locator('[data-escaner-estado="documento"]').getByRole('button', { name: 'Volver' }).click();
+    await hoja.locator('[data-escaner-estado="documentos"]').getByRole('button', { name: 'Volver' }).click();
+
+    await page.setInputFiles('#escaner-input-archivo', { name: 'factura.pdf', mimeType: 'application/pdf', buffer: pdf });
+    await expect(resultado).toBeVisible({ timeout: 30_000 });
+    await resultado.getByLabel('Guardar también el documento en tu teléfono').uncheck();
+    await resultado.getByRole('button', { name: 'Registrar como gasto' }).click();
+    await page.locator('#modal-gasto[data-open] #form-gasto button[type="submit"]').click();
+    await expect.poll(async () => (await leerEstado(page)).gastos?.length ?? 0).toBe(1);
+    expect('adjuntoId' in (await leerEstado(page)).gastos[0]).toBe(false);
+    expect(await page.evaluate(async () => (await (await import('/modules/infra/adjuntos.js')).listarAdjuntos()).length)).toBe(1);
+  });
+
   test('un archivo que no es foto ni PDF se rechaza con un mensaje claro', async ({ page }) => {
     await abrirEscaner(page);
     await page.setInputFiles('#escaner-input-archivo', { name: 'notas.txt', mimeType: 'text/plain', buffer: Buffer.from('hola') });
@@ -224,7 +359,7 @@ test.describe('Escanear un recibo (ADR 228)', () => {
 
 test.describe('La hoja del escáner en cada ancho de teléfono', () => {
   for (const ancho of [320, 360, 375, 393, 430]) {
-    test(`a ${ancho} px nada se sale de la hoja, ni al empezar, ni con el texto de un PDF, ni al pagar un fijo`, async ({ page, browser }) => {
+    test(`a ${ancho} px nada se sale de la hoja, ni al empezar, ni con el texto de un PDF, ni al pagar un fijo, ni en tus documentos`, async ({ page, browser }) => {
       const { pdf } = await dibujarRecibo(browser);
       await page.setViewportSize({ width: ancho, height: 740 });
       await abrirEscaner(page, estadoBase({ compromisos: [FIJO_LEC] }));
@@ -251,6 +386,23 @@ test.describe('La hoja del escáner en cada ancho de teléfono', () => {
       await page.locator('#modal-escaner [data-action="escanear-elegir-fijo"]').click();
       await page.locator('#modal-escaner [data-action="escanear-revisar-fijo"]').click();
       await expect(page.locator('#modal-escaner [data-escaner-estado="revisar-fijo"]')).toBeVisible();
+      await quieta(page);
+      expect(await desbordes()).toEqual({ pagina: 0, fuera: [] });
+      for (const caja of await page.locator('#modal-escaner .escaner__boton').evaluateAll(els => els.map(e => e.getBoundingClientRect().height))) {
+        expect(caja).toBeGreaterThanOrEqual(44);
+      }
+
+      // LEC.5a: guardar el documento, la lista y el documento guardado.
+      await page.locator('#modal-escaner [data-action="escanear-elegir-fijo"]').click();
+      await page.locator('#modal-escaner [data-action="escanear-volver"]').click();
+      await page.locator('#modal-escaner [data-action="escanear-guardar"]').click();
+      await expect(page.locator('#modal-escaner [data-escaner-estado="guardado"]')).toBeVisible();
+      await page.locator('#modal-escaner [data-action="escanear-documentos"]').click();
+      await expect(page.locator('#modal-escaner [data-escaner-estado="documentos"]')).toBeVisible();
+      await quieta(page);
+      expect(await desbordes()).toEqual({ pagina: 0, fuera: [] });
+      await page.locator('#modal-escaner [data-action="escanear-ver-documento"]').click();
+      await expect(page.locator('#modal-escaner [data-escaner-estado="documento"]')).toBeVisible();
       await quieta(page);
       expect(await desbordes()).toEqual({ pagina: 0, fuera: [] });
       for (const caja of await page.locator('#modal-escaner .escaner__boton').evaluateAll(els => els.map(e => e.getBoundingClientRect().height))) {
@@ -291,6 +443,18 @@ test.describe('Escanear con la CSP de producción', () => {
     await expect(resultado.locator('.escaner__total-valor')).toHaveText('$33.100');
     await expect(campo(resultado, 'Lugar')).toContainText('SUPERMERCADO DE PRUEBA');
     await expect(campo(resultado, 'Fecha')).toContainText('15 de dic');
+
+    // LEC.5a: la foto se guarda comprimida en JPEG y se ve y se descarga con la CSP.
+    await resultado.getByRole('button', { name: 'Solo guardar el documento' }).click();
+    await page.locator('#modal-escaner [data-action="escanear-documentos"]').click();
+    await page.locator('#modal-escaner [data-action="escanear-ver-documento"]').click();
+    const documento = page.locator('#modal-escaner [data-escaner-estado="documento"]');
+    await expect(documento.locator('.escaner__vista')).toHaveAttribute('src', /^data:image\/jpeg/);
+    await expect(campo(documento, 'Archivo')).toHaveText(/^Foto, /);
+    expect(await documento.locator('.escaner__vista').evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+    const [descarga] = await Promise.all([page.waitForEvent('download'), documento.getByRole('link', { name: 'Descargar' }).click()]);
+    expect(descarga.suggestedFilename()).toBe('recibo.jpg');
+    expect(readFileSync(await descarga.path()).subarray(0, 3).toString('hex')).toBe('ffd8ff');
     expect(erroresCsp).toEqual([]);
   });
 });

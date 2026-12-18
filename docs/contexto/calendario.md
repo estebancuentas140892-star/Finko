@@ -1,6 +1,6 @@
 # Ficha de contexto: Calendario
 
-> Revisado: 2026-12-18 (LEC.4c).
+> Revisado: 2026-12-18 (LEC.5b).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md).
 
@@ -58,7 +58,7 @@
 
 **Riesgos**:
 
-- **`_marcarPagadoGastoFijo()` también lo llama el lector de recibos** (LEC.4c, ADR 228 D9) por `registrar-abrir`, con `data-monto` y `data-fecha`: el pago lleva el valor del recibo y su fecha si es de ese mes y no futura; el fijo conserva su valor. Sin esos datos, todo como antes. Lo cubren `documentos-registrar-gasto.test.js` y `escaner.test.js`.
+- **`_marcarPagadoGastoFijo()` también lo llama el lector de recibos** (LEC.4c, ADR 228 D9) por `registrar-abrir`, con `data-monto` y `data-fecha`: el pago lleva el valor del recibo y su fecha si es de ese mes y no futura; el fijo conserva su valor. Con `data-adjunto-id` (LEC.5b, ADR 232 D6), cada gasto del pago guarda el documento del recibo. Sin esos datos, todo como antes. Lo cubren `documentos-registrar-gasto.test.js` y `escaner.test.js`.
 - **El Calendario es la referencia de la regla única de vencimiento (HF.0d)**: Inicio, "Por pagar" y el motor de avisos fechan con el mismo `ocurrenciasEnMes` y leen el pago con el mismo `estadoPagoMes` por mes. Tocar cualquiera de los dos cambia las cuatro superficies a la vez; `tests/unit/vencimiento-unico.test.js` las compara contra `eventosDelMes`. La regla completa vive en `contexto/transversal.md`, motor de avisos.
 - **La marca de vencido (DIS.11 C2) hereda el alcance de `pendientesDePagoDelMes()`**: desde CAL.5b ese set incluye deudas, así que un día con cuota vencida y sin abonar sí se marca (era el hallazgo (2) que DIS.11 dejó abierto, y cayó solo). Lo que hay que respetar es la fuente: `renderAgenda()` calcula `pendientes` una vez y `_renderGrid()` recibe el conteo por día ya hecho.
 - **`pendientesDePagoDelMes()` cuenta MÁS de lo que cuenta `vencidosSinPagar()`, y esa diferencia es real** (ficha 05): no aplica la regla de `detectarVencidosCompletos` que descarta un compromiso registrado este mes **después** de su día de pago. Acá no molesta (la grilla marca el día del vencimiento, exista o no la deuda), pero cualquier superficie que muestre un CONTEO al usuario tiene que filtrar por `vencidosSinPagar`, como hacen la tarjeta de lote de "Por pagar" y, desde DSK.2b, la banda de escritorio de esta sección (`vencidosBanda` en `renderAgenda()`): si no, dice un número distinto al de la pastilla de la pestaña y al de "Pendientes del mes" en Inicio.
@@ -80,6 +80,7 @@ Lo que **DIS.11 dejó abierto**, con su medición: (1) **el alto del formulario 
 
 **Cambios realizados** (una línea por hito; el detalle vive en el [CHANGELOG](../CHANGELOG.md)):
 
+- 2026-12-18 (**LEC.5b**, [ADR 232](../DECISIONS/232-guardar-documentos-en-el-telefono.md) D6): el pago de un fijo desde un recibo guarda el `adjuntoId` de su documento.
 - 2026-12-18 (**LEC.4c**, [ADR 228](../DECISIONS/228-lector-de-documentos-en-el-telefono.md) D9): "Marcar pagado" de un fijo acepta el valor y la fecha de un recibo escaneado.
 - 2026-12-03 (**CYA.1**, [ADR 211](../DECISIONS/211-calendario-y-analisis-en-el-telefono.md) D1 a D9): el Calendario del teléfono del lienzo "Calendario y Análisis" (`agenda/telefono.js`); sale `htmlListasMes()` y su CSS. Escritorio no cambia.
 - 2026-11-20 GAS.11c (ADR 186 D6): `ocurrenciasEnMes` cuenta el semanal 7 días desde el primer pago (`diaPago` en el mes de creación), cruzando meses; sin fecha de creación, como antes. Cambia a la vez Calendario, Por pagar, Atención hoy y los avisos.

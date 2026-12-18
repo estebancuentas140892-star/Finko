@@ -202,6 +202,11 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  *                                    el mismo compromisoId. Deducirlo de la ausencia de
  *                                    cuentaId sería frágil: un gasto sin cuenta ya es
  *                                    legal (efectivo no registrado).
+ * @property {string} [adjuntoId]     LEC.5b (ADR 232 D6): el documento (recibo escaneado)
+ *                                    con que se registró, guardado en IndexedDB
+ *                                    `fk_adjuntos` (`infra/adjuntos.js`). Solo el id: el
+ *                                    archivo no viaja en `fk_v1`, el respaldo ni la nube.
+ *                                    Sin migración: falta en los demás gastos.
  * @property {number} [cuotas]        MC.16d. Solo con `consumoTC`: a cuántas cuotas se
  *                                    difirió el consumo (1 = pago único). Sube
  *                                    `cuotaMensual` de la tarjeta en `monto / cuotas`; no

@@ -16,6 +16,7 @@
 
 import { S, EventBus } from '../core/state.js';
 import { borrarTodo } from '../core/storage.js';
+import { borrarBaseAdjuntos } from '../infra/adjuntos.js';
 import { abrirModal, cerrarModal } from './modales.js';
 import { announce, trapFocus, releaseFocus, despertarOverlay } from '../infra/a11y.js';
 import { esc as _esc } from '../infra/utils.js';
@@ -166,7 +167,8 @@ export async function olvideMiPin() {
 
   borrarTodo();
   announce('Datos borrados. Recargando…');
-  setTimeout(() => location.reload(), 800);
+  // Los documentos guardados viven en su propia base (ADR 228 D10): se van también.
+  borrarBaseAdjuntos().finally(() => setTimeout(() => location.reload(), 800));
   return true;
 }
 

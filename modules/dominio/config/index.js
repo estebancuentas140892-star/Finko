@@ -10,6 +10,7 @@
 import { descargarCSV } from '../../infra/csv.js';
 import { S, EventBus } from '../../core/state.js';
 import { save, restaurarBlob, borrarTodo } from '../../core/storage.js';
+import { borrarBaseAdjuntos } from '../../infra/adjuntos.js';
 import { registrarAccion } from '../../ui/actions.js';
 import { renderSmart, renderAll } from '../../infra/render.js';
 import { announce } from '../../infra/a11y.js';
@@ -573,7 +574,8 @@ async function _resetearApp() {
   }
   borrarTodo();
   announce('App reseteada. Recargando…');
-  setTimeout(() => location.reload(), 800);
+  // Los documentos guardados viven en su propia base (ADR 228 D10): se van también.
+  borrarBaseAdjuntos().finally(() => setTimeout(() => location.reload(), 800));
 }
 
 // ── INIT ─────────────────────────────────────────────────────────

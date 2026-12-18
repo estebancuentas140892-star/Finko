@@ -5194,6 +5194,12 @@ button.chip--gastos.chip--active {
   font-variant-numeric: tabular-nums;
 }
 
+/* LEC.5b: "Guardar también el documento", sobre los botones de registrar.
+   La fila entera se toca (--fk-toque) y el texto se alinea a la izquierda. */
+.escaner__casilla { text-align: start; }
+.escaner__casilla .checkbox-row { min-height: var(--fk-toque); gap: var(--fk-space-3); }
+.escaner__casilla .checkbox-row input[type="checkbox"] { flex: none; }
+
 /* ADR 231: el recuadro donde se pega el mensaje del banco. */
 .escaner__mensaje {
   display: flex;
@@ -5212,9 +5218,11 @@ button.chip--gastos.chip--active {
   line-height: var(--fk-leading-snug);
 }
 
-/* LEC.4c: "¿Cuánto pagaste?" y la fecha del pago de un gasto fijo. */
+/* LEC.4c: "¿Cuánto pagaste?" y la fecha del pago de un gasto fijo.
+   LEC.5a: los datos de un documento guardado. */
 .escaner__monto,
-.escaner__campos--pago {
+.escaner__campos--pago,
+.escaner__campos--ficha {
   width: 100%;
   max-width: 360px;
 }

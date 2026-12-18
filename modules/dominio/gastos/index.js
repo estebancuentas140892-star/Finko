@@ -69,6 +69,9 @@ function _nuevoGasto(el) {
   const titulo = overlay.querySelector('.modal__title');
   if (titulo) titulo.textContent = 'Nuevo gasto';
 
+  // LEC.5b (ADR 232 D6): el documento del recibo escaneado viaja con el gasto.
+  if (form && el?.dataset?.adjuntoId) form.dataset.adjuntoId = el.dataset.adjuntoId;
+
   // GAS.8c (ADR 182 D3): las tejas de "¿En qué gastaste hoy?" llegan con su
   // categoría marcada; el monto sigue siendo lo primero que se pide.
   const categoria = el?.dataset?.categoria;
@@ -319,6 +322,9 @@ async function _guardarGasto() {
     // varias se resuelve al confirmar, sin dejar ninguna en negativo. Un
     // registro por cuenta usada.
     const base = normalizarGasto(datos); // incluye la cuenta o la tarjeta elegida
+    // LEC.5b (ADR 232 D6): el documento del recibo con que se registró; si se
+    // reparte entre cuentas, cada parte lo lleva.
+    if (form.dataset.adjuntoId) base.adjuntoId = form.dataset.adjuntoId;
 
     if (base.consumoTC) {
       // MC.16b (ADR 051 D3): un consumo con tarjeta no sale de ninguna cuenta,
