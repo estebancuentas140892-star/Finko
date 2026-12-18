@@ -1,6 +1,6 @@
 # Ficha de contexto: Mis cuentas
 
-> Revisado: 2026-12-17 (MEJ.2).
+> Revisado: 2026-12-18 (LEC.7).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md).
 
@@ -54,8 +54,8 @@
 | Lógica pura de transferencias (MC.17a) | `modules/dominio/tesoreria/logic/transferencias.js` | `validarTransferencia()`, `saldoSuficiente()`, `normalizarTransferencia()`, `calcularTransferencia()` (apply atómico puro) | todo el archivo |
 | GMF del retiro, lógica pura (MC.17d) | `modules/dominio/tesoreria/logic/transferencias.js` | `costoGMFRetiro()` (monto × 4x1000, redondeado), `origenSujetoAGMF()`; `calcularTransferencia()` descuenta `monto + costoGMF` del origen; `normalizarTransferencia(datos, costoGMF)` guarda `costoGMF` si > 0 | todo el archivo |
 | Schema de transferencia (MC.17a/d) | `modules/core/state.js` | `@typedef Transferencia`, colección `S.transferencias`; campo opcional `costoGMF` (MC.17d, sin migración) | |
-| Botón de entrada + form + widget de par + sección GMF (MC.17b/d) | `modules/dominio/tesoreria/views/transferencias.js` | `renderBotonTransferir()`, `renderFormTransferencia()`, `renderParTransferencia()`, `renderSeccionGMF()` (checkbox del 4x1000 en `#transferencia-gmf-slot`), contenedor `#tesoreria-transferir` | todo el archivo |
-| Acción de transferir + GMF en vivo (MC.17b/d) | `modules/dominio/tesoreria/acciones/transferencias.js` | `_abrirTransferencia()`, `_invertirTransferencia()`, `_guardarTransferencia()`, `_origenActualId()`, `_refrescarSeccionGMF()`, `_actualizarHintGMF()`, modal `#modal-transferencia` en `index.html` | todo el archivo |
+| Botón de entrada + form + widget de par + sección GMF (MC.17b/d) | `modules/dominio/tesoreria/views/transferencias.js` | `renderBotonTransferir()`, `renderFormTransferencia({ origenId, intro })` (LEC.7: origen fijo y, con 3+, destino sin elegir), `renderParTransferencia()`, `renderSeccionGMF()` (checkbox del 4x1000 en `#transferencia-gmf-slot`), contenedor `#tesoreria-transferir` | todo el archivo |
+| Acción de transferir + GMF en vivo (MC.17b/d) | `modules/dominio/tesoreria/acciones/transferencias.js` | `_abrirTransferencia({ desde })` (LEC.7: lee `data-monto`, `data-origen-id`, `data-nota` y `data-intro` del botón; lo usa el cambio de un recibo), `_invertirTransferencia()`, `_guardarTransferencia()`, `_origenActualId()`, `_refrescarSeccionGMF()`, `_actualizarHintGMF()`, modal `#modal-transferencia` en `index.html` | todo el archivo |
 | Teja "Transferir" en la hoja Registrar (MC.17e) | `modules/ui/registrar.js` | `cuentasActivasParaTransferir()`, teja en `_construirTejasDinamicas()` (`data-target-action="abrir-transferencia"`) | ~90, ~147 |
 | Selector de cuenta reutilizable, extendido para 2 radiogroups (MC.17b) | `modules/infra/cuenta-helper.js` | `renderSelectorCuenta()`, parámetro `name` nuevo (opcional, default `'cuentaId'`) | ~37 |
 | Transferencia en el ledger (MC.17c/d) | `modules/dominio/movimientos/logic.js` | `movimientosDesdeTransferencias()`, typedef `Movimiento` (`direccion: 'neutro'`, `tipo: 'transferencia'`, `dominio: 'tesoreria'`, `cuentaOrigenId`/`cuentaDestinoId`, `costoGMF`) | ~113 |

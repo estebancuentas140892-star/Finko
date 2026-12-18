@@ -138,9 +138,9 @@ describe('lo que Finko encontró (Etapa 3)', () => {
     expect(nitLegible({ numero: '900123456', dv: null })).toBe('900.123.456');
   });
 
-  it('filas de un recibo: lugar, fecha con hora, NIT, factura, subtotal, IVA y medio de pago', () => {
+  it('filas de un recibo: lugar, fecha con hora, NIT, factura, subtotal, IVA, lo entregado, el cambio y medio de pago', () => {
     const filas = filasDelDocumento(leer(RECIBO));
-    expect(filas.map(x => x.rotulo)).toEqual(['Lugar', 'Fecha', 'NIT', 'Factura', 'Subtotal', 'IVA 19 %', 'Medio de pago']);
+    expect(filas.map(x => x.rotulo)).toEqual(['Lugar', 'Fecha', 'NIT', 'Factura', 'Subtotal', 'IVA 19 %', 'Entregaste', 'Cambio', 'Medio de pago']);
     expect(filas.find(x => x.rotulo === 'Fecha').valor).toMatch(/15 de dic.*6:42 p\. m\./);
     expect(filas.find(x => x.rotulo === 'NIT')).toMatchObject({ valor: '800.197.268-4', revisar: false });
     expect(filas.find(x => x.rotulo === 'Medio de pago').valor).toBe('Efectivo');
@@ -188,7 +188,7 @@ describe('lo que Finko encontró (Etapa 3)', () => {
     const d = div(htmlResultado({ lectura: LECTURA, interpretacion: leer(RECIBO) }));
     expect(d.querySelector('.escaner__total-valor').textContent).toBe('$11.300');
     expect(d.querySelector('.escaner__alternativas').textContent).toContain('$9.580');
-    expect(d.querySelectorAll('.escaner__campo').length).toBe(7);
+    expect(d.querySelectorAll('.escaner__campo').length).toBe(9);
     expect(detallesDelTexto(d).hasAttribute('open')).toBe(false);
     expect(d.querySelector('.escaner__productos').children.length).toBe(2);
     expect(d.querySelector('.escaner').dataset.tipo).toBe('recibo');

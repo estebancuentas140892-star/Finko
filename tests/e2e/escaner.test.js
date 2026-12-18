@@ -21,6 +21,9 @@
  *   viene marcada: el gasto queda unido a su documento, que se abre desde
  *   la hoja del gasto y se va cuando el gasto se deshace. Desmarcada, no se
  *   guarda nada; si el gasto no se confirma, el documento queda guardado solo.
+ * - Lo entregado y el cambio (LEC.7): con la casilla "El cambio quedó en
+ *   otra cuenta" marcada, al guardar el gasto se abre la transferencia del
+ *   cambio desde la cuenta del gasto; nada se mueve hasta confirmarla.
  * - El service worker guarda el lector en su propio caché y lo entrega sin
  *   conexión.
  * - A 320, 360, 375, 393 y 430 px nada se sale de la hoja y los botones miden
@@ -395,6 +398,46 @@ test.describe('Escanear un recibo (ADR 228)', () => {
     await expect(lista).toContainText('Aún no tienes documentos guardados');
     await lista.getByRole('button', { name: 'Volver' }).click();
     await expect(hoja.locator('[data-escaner-guardados]')).toBeHidden();
+  });
+
+  test('LEC.7: el cambio que quedó en otra cuenta se ofrece como transferencia al guardar el gasto', async ({ page, browser }) => {
+    const { pdf } = await dibujarRecibo(browser);
+    await abrirEscaner(page, estadoBase({
+      cuentas: [
+        { id: 'c-efe', nombre: 'Efectivo', banco: 'efectivo', tipo: 'Efectivo', saldo: 200000, activa: true },
+        { id: 'c-alc', nombre: 'Alcancía', banco: 'efectivo', tipo: 'Efectivo', saldo: 10000, activa: true },
+      ],
+    }));
+    const hoja = page.locator('#modal-escaner');
+    await page.setInputFiles('#escaner-input-archivo', { name: 'factura.pdf', mimeType: 'application/pdf', buffer: pdf });
+    const resultado = hoja.locator('[data-escaner-estado="resultado"]');
+    await expect(resultado).toBeVisible({ timeout: 30_000 });
+    await expect(campo(resultado, 'Entregaste')).toHaveText('$50.000');
+    await expect(campo(resultado, 'Cambio')).toHaveText('$16.900');
+    const casilla = resultado.getByLabel('El cambio ($16.900) quedó en otra cuenta');
+    await expect(casilla).not.toBeChecked();
+    await casilla.check();
+
+    await resultado.getByRole('button', { name: 'Registrar como gasto' }).click();
+    await page.locator('#modal-gasto[data-open] #form-gasto button[type="submit"]').click();
+    const transferencia = page.locator('#modal-transferencia[data-open]');
+    await expect(transferencia).toHaveCount(1);
+    await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(0);
+    const form = transferencia.locator('#form-transferencia');
+    await expect(form.locator('.modal__intro')).toHaveText('Pasa el cambio a la cuenta donde quedó.');
+    await expect(form.locator('[name="monto"]')).toHaveValue('16.900');
+    await expect(form.locator('[name="cuentaOrigenId"]')).toHaveValue('c-efe');
+    await expect(form.locator('[name="cuentaDestinoId"]')).toHaveValue('c-alc');
+    await expect.poll(async () => (await leerEstado(page)).gastos?.length ?? 0).toBe(1);
+    let estado = await leerEstado(page);
+    expect(estado.gastos[0]).toMatchObject({ monto: 33100, cuentaId: 'c-efe' });
+    expect(estado.transferencias ?? []).toHaveLength(0);
+
+    await form.evaluate(f => f.requestSubmit());
+    await expect.poll(async () => (await leerEstado(page)).transferencias?.length ?? 0).toBe(1);
+    estado = await leerEstado(page);
+    expect(estado.cuentas.find(c => c.id === 'c-efe').saldo).toBe(200000 - 33100 - 16900);
+    expect(estado.cuentas.find(c => c.id === 'c-alc').saldo).toBe(10000 + 16900);
   });
 
   test('"Guardar también el documento": el gasto queda unido a su documento, que se ve desde el gasto y se va con él', async ({ page, browser }) => {

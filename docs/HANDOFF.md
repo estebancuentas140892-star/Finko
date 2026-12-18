@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-18. Última tarea cerrada: la factura de la notaría en foto (arreglo del lector).
+> Revisado: 2026-12-18. Última tarea cerrada: LEC.7, lo entregado y el cambio.
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7383/7383 (2026-12-18) |
-| Tests E2E | 988/990 (2026-12-18); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 7394/7394 (2026-12-18) |
+| Tests E2E | 990/991 (2026-12-18); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**LEC.7 - lo entregado y el cambio, 2026-12-18**
+El recibo dice cuánto entregaste y el cambio; si quedó en otra cuenta, al guardar el gasto se ofrece pasarlo (ADR 228 D11). SW v968.
 
 **LEC, la factura de la notaría en foto - 2026-12-18**
 El total se cruza con lo entregado menos el cambio, el NIT del programa al pie ya no se toma y la mesa de la orilla se borra antes de leer. SW v967.
@@ -37,14 +40,11 @@ Un periodo en PDF o en Excel con fórmulas, desde Análisis o Ajustes ([ADR 233]
 **LEC.6a - leer documentos reales, 2026-12-18**
 Limpiar la foto antes de leer y entender cualquier cuenta por su código o sus rótulos ([ADR 234](DECISIONS/234-leer-documentos-reales.md)). SW v963.
 
-**LEC.5b - el documento unido al movimiento, 2026-12-18**
-Al registrar desde un recibo, el documento se guarda (casilla marcada) y el movimiento lo abre con "Ver el documento" (ADR 232 D6). SW v960.
-
 ---
 
 ## 3. Qué sigue
 
-- **Fase actual:** post-v1.0. **Nueva etapa de mejoras** (tarjeta MEJ en [`board/transversal.md`](board/transversal.md)): sigue MEJ.6, recordatorios; MEJ.4 se afina con mensajes reales. **Lector de recibos** (LEC): LEC.6a lee documentos reales; siguen LEC.7, lo entregado y el cambio, y LEC.6b, informe final.
+- **Fase actual:** post-v1.0. **Nueva etapa de mejoras** (tarjeta MEJ en [`board/transversal.md`](board/transversal.md)): sigue MEJ.6, recordatorios; MEJ.4 se afina con mensajes reales. **Lector de recibos** (LEC): LEC.7 lee lo entregado y el cambio; sigue LEC.6b, informe final.
 - **Niveles** (tarjeta NIV, [ADR 230](DECISIONS/230-niveles-de-experiencia.md)): siguen NIV.2 a NIV.5.
 - **Captura guiada** ([ADR 219](DECISIONS/219-captura-guiada.md)): GUI.1 a GUI.5b, GUI.6 y GUI.7 cerradas; sigue GUI.5c (la categoría nueva de un gasto); GUI.0 y GUI.8 esperan un iPhone y el Redmi reales ([`board/transversal.md`](board/transversal.md)).
 - **Un teclado para cada dato, formularios de Ahorro y dónde lo guardas** ([ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md), [216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md), [217](DECISIONS/217-donde-lo-guardas-por-entidad.md)): aplicados enteros; falta un iPhone y el Redmi al 115 %.

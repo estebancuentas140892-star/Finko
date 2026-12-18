@@ -10,7 +10,7 @@
  * - Coordina logic/ + views/ sin hacer calculos ni generar HTML aqui.
  */
 
-import { desdeMiles } from '../../../infra/miles.js';
+import { miles, desdeMiles } from '../../../infra/miles.js';
 import { S } from '../../../core/state.js';
 import { guardar, editar } from '../../../infra/crud.js';
 import { registrarAccion } from '../../../ui/actions.js';
@@ -147,17 +147,18 @@ function _abrirRetiro() {
 
 /**
  * Abre el modal de transferencia en modo creación; con `retiro`, el de
- * "Retirar efectivo" (MC.20a).
- * @param {{ retiro?: boolean }} [opciones]
+ * "Retirar efectivo" (MC.20a). LEC.7: el cambio de un recibo la abre con
+ * `desde` (los `data-*` del botón): `monto`, `origenId`, `nota` e `intro`.
+ * @param {{ retiro?: boolean, desde?: DOMStringMap|null }} [opciones]
  */
-function _abrirTransferencia({ retiro = false } = {}) {
+function _abrirTransferencia({ retiro = false, desde = null } = {}) {
   const overlay = document.getElementById('modal-transferencia');
   if (!overlay) return;
   const titulo = document.getElementById('modal-transferencia-title');
   if (titulo) titulo.textContent = retiro ? 'Retirar efectivo' : 'Transferir entre cuentas';
   const body = document.getElementById('modal-transferencia-body');
   if (body) {
-    body.innerHTML = retiro ? renderFormRetiro() : renderFormTransferencia();
+    body.innerHTML = retiro ? renderFormRetiro() : renderFormTransferencia({ origenId: desde?.origenId, intro: desde?.intro });
     const form = body.querySelector('#form-transferencia');
     if (form) {
       // La fecha por defecto es hoy (se puede cambiar), mismo patrón que el
@@ -185,6 +186,14 @@ function _abrirTransferencia({ retiro = false } = {}) {
         if (e.target.name === 'cuentaOrigenId') _refrescarSeccionGMF();
         else if (e.target.name === 'cuentaDestinoId') { _refrescarNotaTransferencia(); _actualizarHintGMF(); }
       });
+      const monto = Number(desde?.monto);
+      const montoEl = form.querySelector('[name="monto"]');
+      if (montoEl && monto > 0) {
+        montoEl.value = miles(monto);
+        montoEl.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      const notaEl = form.querySelector('[name="nota"]');
+      if (notaEl && desde?.nota) notaEl.value = desde.nota.slice(0, 60);
     }
   }
   abrirModal(overlay);
@@ -327,7 +336,7 @@ async function _eliminarTransferencia(el) {
 
 /** Registra los data-action del subsistema de transferencias. */
 export function initAccionesTransferencias() {
-  registrarAccion('abrir-transferencia',    () => _abrirTransferencia());
+  registrarAccion('abrir-transferencia',    el => _abrirTransferencia({ desde: el?.dataset }));
   registrarAccion('abrir-retiro',           _abrirRetiro);
   registrarAccion('invertir-transferencia', _invertirTransferencia);
   registrarAccion('eliminar-transferencia', _eliminarTransferencia);

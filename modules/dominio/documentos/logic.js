@@ -31,6 +31,7 @@ import { TAGS_CATEGORIA_AGENDA } from '../../core/constants.js';
  *   subtotal: Campo|null,
  *   impuestos: Array<{ nombre: string, valor: number }>,
  *   propina: Campo|null,
+ *   entregado: Campo|null, cambio: Campo|null,
  *   productos: Array<{ descripcion: string, valor: number }>,
  *   fecha: Campo|null, hora: Campo|null, vencimiento: Campo|null,
  *   establecimiento: Campo|null, marcaId: string|null,
@@ -204,6 +205,55 @@ function _propina(lineas) {
     if (h) return _campo(h.monto.valor, 'media', h.linea);
   }
   return null;
+}
+
+// ── LO ENTREGADO Y EL CAMBIO (LEC.7) ─────────────────────────────
+// Los rótulos son `_ROTULO_ENTREGADO` y `_ROTULO_CAMBIO`, los mismos con que
+// el efectivo confirma el total (`_pagadoEnEfectivo()`, más abajo).
+
+/** El monto que sigue a un rótulo (en su línea o, si va solo, en la siguiente). */
+function _montoRotulado(lineas, rx) {
+  for (let k = 0; k < lineas.length; k++) {
+    const l = lineas[k];
+    // "TOTAL EFECTIVO" es el total pagado en efectivo, no lo entregado.
+    if (/\bTOTAL\b/.test(l.n)) continue;
+    const m = rx.exec(l.n);
+    if (!m) continue;
+    const desde = l.n.length === l.t.length ? m.index + m[0].length : 0;
+    const h = _montoDeLinea(lineas, k, { desde });
+    if (h) return { valor: h.monto.valor, linea: h.linea };
+  }
+  return null;
+}
+
+/**
+ * Lo que la persona entregó en efectivo y el cambio que le devolvieron
+ * (LEC.7). Con los dos impresos y el total, se confirman entre sí: lo
+ * entregado menos el cambio da el total. Con uno solo, el otro se calcula
+ * con el total. Sin cambio (pagó justo, o con tarjeta) no hay nada que decir.
+ *
+ * @param {Array<{ t: string, n: string }>} lineas
+ * @param {(Campo & { alternativas: number[] })|null} total
+ * @returns {{ entregado: Campo|null, cambio: Campo|null }}
+ */
+function _entregadoYCambio(lineas, total) {
+  const nada = { entregado: null, cambio: null };
+  if (!total) return nada;
+  const e = _montoRotulado(lineas, _ROTULO_ENTREGADO);
+  const c = _montoRotulado(lineas, _ROTULO_CAMBIO);
+  const t = total.valor;
+  if (e && c) {
+    if (!(c.valor > 0) || c.valor >= e.valor) return nada;
+    const confianza = _cuadra(e.valor - c.valor, t) ? (total.confianza === 'baja' ? 'media' : 'alta') : 'baja';
+    return { entregado: _campo(e.valor, confianza, e.linea), cambio: _campo(c.valor, confianza, c.linea) };
+  }
+  if (e && e.valor > t && !_cuadra(e.valor, t)) {
+    return { entregado: _campo(e.valor, 'media', e.linea), cambio: _campo(e.valor - t, 'media', 'Lo entregado menos el total') };
+  }
+  if (c && c.valor > 0) {
+    return { entregado: _campo(t + c.valor, 'media', 'El total más el cambio'), cambio: _campo(c.valor, 'media', c.linea) };
+  }
+  return nada;
 }
 
 function _productos(lineas) {
@@ -628,7 +678,7 @@ export function leerCodigoDeRecaudo(texto) {
 // ── TODO JUNTO ───────────────────────────────────────────────────
 
 const _VACIO = Object.freeze({
-  total: null, subtotal: null, impuestos: [], propina: null, productos: [],
+  total: null, subtotal: null, impuestos: [], propina: null, entregado: null, cambio: null, productos: [],
   fecha: null, hora: null, vencimiento: null, establecimiento: null, marcaId: null,
   nit: null, numero: null, referencia: null, medioPago: null,
   destinatario: null, cuentaOrigen: null, cuentaDestino: null, banco: null, concepto: null,
@@ -673,6 +723,8 @@ export function interpretarDocumento({ texto, qr = null, fuente = '', hoy = '' }
   }
   // Un total sin más señales: lo más probable es una compra.
   if (tipo === 'desconocido' && total) tipo = 'recibo';
+  // LEC.7: el efectivo entregado y el cambio, solo en una compra.
+  const { entregado, cambio } = tipo === 'recibo' ? _entregadoYCambio(lineas, total) : { entregado: null, cambio: null };
 
   const { fecha: fechaHallada, vencimiento } = _fechas(lineas, hoy);
   let fecha = fechaHallada ? _campo(fechaHallada.valor, fechaHallada.confianza, fechaHallada.linea) : null;
@@ -692,6 +744,8 @@ export function interpretarDocumento({ texto, qr = null, fuente = '', hoy = '' }
     subtotal,
     impuestos,
     propina,
+    entregado,
+    cambio,
     productos,
     fecha,
     hora,
@@ -746,7 +800,7 @@ function _categoriaDelLugar(interp) {
  *
  * @param {Interpretacion|null} interp
  * @param {string} [hoy] ISO.
- * @returns {{ monto: number, fecha: string|null, nota: string, categoria: string|null, revisarMonto: boolean }|null}
+ * @returns {{ monto: number, fecha: string|null, nota: string, categoria: string|null, revisarMonto: boolean, cambio: number|null }|null}
  *   null sin total, en un contrato o con otra moneda (Finko lleva pesos).
  */
 export function propuestaDeGasto(interp, hoy = '') {
@@ -766,5 +820,7 @@ export function propuestaDeGasto(interp, hoy = '') {
     nota: String(nota ?? '').slice(0, 60).trim(),
     categoria: interp.tipo === 'comprobante' ? null : _categoriaDelLugar(interp),
     revisarMonto: interp.total.confianza !== 'alta',
+    // LEC.7: el cambio que se puede pasar a otra cuenta después del gasto.
+    cambio: interp.cambio?.valor > 0 ? interp.cambio.valor : null,
   };
 }

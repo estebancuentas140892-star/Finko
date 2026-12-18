@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(documentos): LEC.7, lo entregado y el cambio · 2026-12-18
+
+[ADR 228](DECISIONS/228-lector-de-documentos-en-el-telefono.md) D11, fichas [documentos](contexto/documentos.md) y [mis-cuentas](contexto/mis-cuentas.md). Esteban eligió "gasto y cambio a donde elijas".
+- **El lector** devuelve `entregado` y `cambio` como campos, solo en una compra, con los mismos rótulos que ya confirman el total con el efectivo (`_ROTULO_ENTREGADO`, `_ROTULO_CAMBIO`). Los dos impresos se confirman con el total; si no cuadran, "Revisa". Con uno solo, el otro sale del total.
+- **La hoja** muestra "Entregaste" y "Cambio" y, con cambio y otra cuenta, la casilla "El cambio quedó en otra cuenta", desmarcada.
+- **Marcada:** el gasto va por el total como siempre; al cerrar su hoja con un gasto nuevo, se abre "Transferir entre cuentas" con el cambio, la cuenta del gasto de origen, la nota "Cambio de <lugar>" y, con 3+ cuentas, el destino sin elegir. Si se cancela el gasto, no se ofrece nada.
+- `abrir-transferencia` lee `data-monto`, `data-origen-id`, `data-nota` y `data-intro`; sin ellos, la hoja abre como antes.
+- Tests: 11 unitarios en `documentos-cambio.test.js` y 1 E2E en `escaner.test.js`; el recibo de prueba de `documentos-logic` y `documentos-view` ya traía efectivo y cambio, y ahora los muestra. SW v968 (sobre el arreglo de la notaría, v967).
+
 ### fix(documentos): LEC, la factura de la notaría en foto · 2026-12-18
 
 Ficha [documentos](contexto/documentos.md). Con la foto real de un tiquete de notaría, Finko propuso $109.800 (eran $10.800), "* Factur L E" como lugar, sin fecha y el NIT de quien hizo el programa de facturación.
