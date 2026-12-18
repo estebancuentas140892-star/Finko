@@ -15,6 +15,9 @@
  *   nombreDelDocumento(), detalleDelDocumento(), el botón "Guardar el
  *   documento", "Tus documentos (N)", la lista y un documento con descargar
  *   y borrar.
+ * - LEC.5b: la casilla "Guardar también el documento" (marcada por defecto),
+ *   los tres botones que registran marcados con `data-escaner-registra`, el
+ *   gasto al que está unido y el documento que no está en el teléfono.
  */
 
 import { describe, it, expect } from 'vitest';
@@ -24,6 +27,7 @@ import {
   horaLegible, nitLegible, filasDelDocumento, htmlElegirDeuda, htmlElegirFijo, htmlRevisarFijo, fechaDelPagoFijo,
   TIPOS_DOCUMENTO, MENSAJES_GUARDAR, datosParaGuardar, nombreDelDocumento, detalleDelDocumento,
   htmlBotonDocumentos, htmlAvisoGuardar, htmlGuardado, htmlDocumentos, htmlDocumento,
+  htmlCasillaGuardar, htmlDocumentoAusente,
 } from '../../modules/dominio/documentos/view.js';
 import { interpretarDocumento, propuestaDeGasto } from '../../modules/dominio/documentos/logic.js';
 
@@ -391,5 +395,45 @@ describe('guardar en el teléfono (LEC.5a)', () => {
     expect(d.querySelector('img')).toBeNull();
     expect(d.querySelector('details')).toBeNull();
     expect([...d.querySelectorAll('dt')].map(x => x.textContent)).toEqual(['Tipo', 'Guardado', 'Archivo']);
+  });
+});
+
+describe('guardar al registrar (LEC.5b)', () => {
+  const LECTURA = { fuente: 'pdf-texto', texto: 'x', confianza: null, vista: 'data:,', calidad: null };
+  const interp = interpretarDocumento({ texto: 'SUPERMERCADO\nTOTAL A PAGAR $33.100', hoy: '2026-12-18' });
+  const propuesta = propuestaDeGasto(interp, '2026-12-18');
+
+  it('la casilla viene marcada y sale solo si hay algo que registrar', () => {
+    const casilla = div(htmlResultado({ lectura: LECTURA, interpretacion: interp, propuesta })).querySelector('[data-escaner-guardar-al-registrar]');
+    expect(casilla.checked).toBe(true);
+    expect(casilla.closest('label').textContent).toContain('Guardar también el documento en tu teléfono');
+    const desmarcada = div(htmlResultado({ lectura: LECTURA, interpretacion: interp, propuesta, guardarAlRegistrar: false }));
+    expect(desmarcada.querySelector('[data-escaner-guardar-al-registrar]').checked).toBe(false);
+    expect(div(htmlResultado({ lectura: LECTURA, interpretacion: { tipo: 'contrato' } })).querySelector('[data-escaner-guardar-al-registrar]')).toBeNull();
+    expect(div(htmlCasillaGuardar(false)).querySelector('input').checked).toBe(false);
+  });
+
+  it('registrar como gasto, cada deuda y "Pagar" llevan la marca que guarda el documento', () => {
+    expect(div(htmlResultado({ lectura: LECTURA, interpretacion: interp, propuesta })).querySelector('[data-target-action="nuevo-gasto"]').hasAttribute('data-escaner-registra')).toBe(true);
+    const deudas = div(htmlElegirDeuda({ propuesta, deudas: [{ id: 'd1', label: 'Tarjeta', monto: 900_000 }] }));
+    expect(deudas.querySelector('[data-target-action="abrir-abono"]').hasAttribute('data-escaner-registra')).toBe(true);
+    const fijo = div(htmlRevisarFijo({ propuesta, fijo: { id: 'f1', label: 'Agua', monto: 60_000 }, mes: '2026-12', fecha: '2026-12-15' }));
+    expect(fijo.querySelector('[data-escaner-pagar]').hasAttribute('data-escaner-registra')).toBe(true);
+    // Volver, elegir y guardar solo no registran nada.
+    expect(div(htmlResultado({ lectura: LECTURA, interpretacion: interp, propuesta, deudas: 1, fijos: 1 })).querySelectorAll('[data-escaner-registra]')).toHaveLength(1);
+  });
+
+  it('un documento unido a un gasto lo dice', () => {
+    const ficha = { id: 'a1', creado: '2026-12-18T15:30:00.000Z', nombre: 'r.jpg', mime: 'image/jpeg', bytes: 2048, tipo: 'recibo', titulo: 'Éxito', fecha: null, total: null, texto: '' };
+    const d = div(htmlDocumento({ ficha, imagen: null, descarga: 'blob:x', registrado: 'Mercado, $33.100' }));
+    const datos = [...d.querySelectorAll('.escaner__campo')].map(x => [x.querySelector('dt').textContent, x.querySelector('dd').textContent]);
+    expect(datos).toContainEqual(['Registrado', 'Mercado, $33.100']);
+  });
+
+  it('un documento que no está en el teléfono lo dice y lleva a Tus documentos', () => {
+    const d = div(htmlDocumentoAusente());
+    expect(d.querySelector('[data-escaner-estado="documento-ausente"]')).not.toBeNull();
+    expect(d.textContent).toContain('Este documento no está en este teléfono');
+    expect(d.querySelector('[data-action="escanear-documentos"]')).not.toBeNull();
   });
 });

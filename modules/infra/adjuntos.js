@@ -105,6 +105,22 @@ export function fichaNueva(datos = {}, { id = genId(), ahora = new Date() } = {}
 }
 
 /**
+ * Los documentos que quedaron sueltos (ADR 228 D10, ADR 232 D6): los unidos
+ * a un gasto que ya no existe (se borró o se deshizo, aquí o en otro
+ * teléfono). Un documento guardado solo, o cuyo gasto todavía no se
+ * confirmó, no está unido a nada y no cuenta.
+ * @param {FichaAdjunto[]} fichas
+ * @param {Array<{ adjuntoId?: string }>} gastos
+ * @returns {string[]} sus ids.
+ */
+export function fichasSueltas(fichas, gastos) {
+  const conDocumento = new Set((gastos ?? []).map(g => g?.adjuntoId).filter(Boolean));
+  return (fichas ?? [])
+    .filter(x => x?.movimiento?.coleccion === 'gastos' && !conDocumento.has(x.id))
+    .map(x => x.id);
+}
+
+/**
  * Las fichas de la más nueva a la más vieja.
  * @param {FichaAdjunto[]} fichas
  * @returns {FichaAdjunto[]}
@@ -181,12 +197,17 @@ async function _transaccion(almacenes, modo, trabajo) {
 
 /**
  * Guarda un documento. La ficha y el archivo van en la misma transacción:
- * o quedan los dos o ninguno.
+ * o quedan los dos o ninguno. `ficha.id` se respeta si viene: el gasto que
+ * se registra desde un recibo ya lleva ese id antes de que el archivo
+ * termine de guardarse (ADR 232 D6).
  * @param {{ ficha: Partial<FichaAdjunto>, archivo: Blob, vista?: string|null }} d
  * @returns {Promise<FichaAdjunto>} la ficha guardada, con su id.
  */
 export async function guardarAdjunto({ ficha, archivo, vista = null }) {
-  const lista = fichaNueva({ ...ficha, mime: ficha?.mime || archivo?.type, bytes: archivo?.size });
+  const lista = fichaNueva(
+    { ...ficha, mime: ficha?.mime || archivo?.type, bytes: archivo?.size },
+    ficha?.id ? { id: ficha.id } : {},
+  );
   const motivo = motivoParaNoGuardar(lista);
   if (motivo) throw new ErrorAdjunto(motivo);
   await _transaccion([_FICHAS, _ARCHIVOS], 'readwrite', (tx) => {
@@ -219,6 +240,26 @@ export async function leerAdjunto(id) {
   ]));
   if (!ficha || !guardado?.archivo) return null;
   return { ficha, archivo: guardado.archivo, vista: guardado.vista ?? null };
+}
+
+/**
+ * Une un documento al movimiento que se registró con él (ADR 232 D6).
+ * @param {string} id
+ * @param {{ coleccion: string, id: string }} movimiento
+ * @returns {Promise<boolean>} false si el documento ya no está.
+ */
+export async function vincularAdjunto(id, movimiento) {
+  if (!id || !movimiento?.coleccion || !movimiento?.id) return false;
+  // El put va dentro del mismo evento del get: la transacción sigue viva.
+  return _transaccion([_FICHAS], 'readwrite', tx => new Promise((resolver) => {
+    const almacen = tx.objectStore(_FICHAS);
+    const req = almacen.get(id);
+    req.onsuccess = () => {
+      if (!req.result) { resolver(false); return; }
+      almacen.put({ ...req.result, movimiento: { coleccion: String(movimiento.coleccion), id: String(movimiento.id) } });
+      resolver(true);
+    };
+  }));
 }
 
 /**

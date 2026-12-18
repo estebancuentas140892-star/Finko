@@ -17,6 +17,9 @@
  * Guardar en el teléfono (LEC.5a, ADR 232): "Guardar el documento" en el
  * resultado lleva a **guardado**; "Tus documentos" en el inicio, a la lista
  * (`htmlDocumentos`) y de ahí a uno (`htmlDocumento`), con descargar y borrar.
+ * LEC.5b: la casilla "Guardar también el documento" (`htmlCasillaGuardar`)
+ * sobre los botones que registran (`data-escaner-registra`), y
+ * `htmlDocumentoAusente` cuando un gasto pide un documento que no está.
  *
  * HTML puro: lo pinta y lo conecta `index.js`.
  */
@@ -394,7 +397,7 @@ function _htmlRegistrarGasto(p) {
     p.revisarMonto ? 'data-revisar-monto' : '',
   ].filter(Boolean).join(' ');
   return `
-        <button class="btn btn-primary escaner__boton" type="button" data-action="registrar-abrir" data-target-action="nuevo-gasto" ${datos}>
+        <button class="btn btn-primary escaner__boton" type="button" data-action="registrar-abrir" data-target-action="nuevo-gasto" data-escaner-registra ${datos}>
           ${icon('plus')}<span>Registrar como gasto</span>
         </button>
         <p class="escaner__nota">Revisas los datos y nada se guarda hasta que confirmes.</p>`;
@@ -420,7 +423,7 @@ export function htmlElegirDeuda({ propuesta, deudas }) {
   const filas = deudas.map(d => `
         <li>
           <button class="registrar__destino-item registrar__destino-item--opcion" type="button" data-action="registrar-abrir" data-target-action="abrir-abono"
-                  data-id="${esc(d.id)}" ${_datosDelRecibo(propuesta)}>
+                  data-id="${esc(d.id)}" data-escaner-registra ${_datosDelRecibo(propuesta)}>
             <span class="registrar__destino-textos">
               <span class="registrar__destino-nombre">${esc(d.label)}</span>
               <span class="registrar__destino-desc">Debes ${esc(f(d.monto))}</span>
@@ -512,7 +515,7 @@ export function htmlRevisarFijo({ propuesta, fijo, mes, fecha }) {
       </dl>
       <div class="escaner__acciones">
         <button class="btn btn-primary escaner__boton" type="button" data-action="registrar-abrir" data-target-action="agenda-marcar-pagado-fijo"
-                data-id="${esc(fijo.id)}" data-mes="${esc(mes)}" data-fecha="${esc(fecha)}" data-monto="${valor}" data-escaner-pagar>
+                data-id="${esc(fijo.id)}" data-mes="${esc(mes)}" data-fecha="${esc(fecha)}" data-monto="${valor}" data-escaner-pagar data-escaner-registra>
           ${icon('check-circle')}<span data-escaner-pagar-texto>Pagar ${esc(f(valor))}</span>
         </button>
         <p class="escaner__nota">Nada se registra hasta que toques Pagar.</p>
@@ -531,12 +534,14 @@ export function htmlRevisarFijo({ propuesta, fijo, mes, fecha }) {
  *   propuesta?: ReturnType<typeof import('./logic.js').propuestaDeGasto>,
  *   deudas?: number,
  *   fijos?: number,
+ *   guardarAlRegistrar?: boolean,
  * }} d `deudas`: cuántas tienen saldo; con alguna, "Es un abono a una
  *   deuda". `fijos`: cuántos tienen algo por pagar este mes; con alguno,
- *   "Es el pago de un gasto fijo".
+ *   "Es el pago de un gasto fijo". `guardarAlRegistrar` (LEC.5b, ADR 232
+ *   D6): la casilla "Guardar también el documento", marcada por defecto.
  * @returns {string}
  */
-export function htmlResultado({ lectura, interpretacion = null, propuesta = null, deudas = 0, fijos = 0 }) {
+export function htmlResultado({ lectura, interpretacion = null, propuesta = null, deudas = 0, fijos = 0, guardarAlRegistrar = true }) {
   const avisos = avisosDeLectura(lectura);
   const htmlAvisos = avisos.length
     ? `<ul class="escaner__avisos" role="list">${avisos.map(a => `<li>${esc(a)}</li>`).join('')}</ul>`
@@ -552,7 +557,7 @@ export function htmlResultado({ lectura, interpretacion = null, propuesta = null
         <summary>${esc(origen)}</summary>
         <pre class="escaner__pre" tabindex="0">${esc(texto || 'Sin texto')}</pre>
       </details>
-      <div class="escaner__acciones">${_htmlRegistrarGasto(propuesta)}${propuesta && fijos > 0 ? `
+      <div class="escaner__acciones">${propuesta ? htmlCasillaGuardar(guardarAlRegistrar) : ''}${_htmlRegistrarGasto(propuesta)}${propuesta && fijos > 0 ? `
         <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-elegir-fijo">
           ${icon('recurring')}<span>Es el pago de un gasto fijo</span>
         </button>` : ''}${propuesta && deudas > 0 ? `
@@ -567,6 +572,23 @@ export function htmlResultado({ lectura, interpretacion = null, propuesta = null
         </button>
       </div>
     </div>`;
+}
+
+/**
+ * La casilla de LEC.5b (ADR 232 D6): al registrar desde el recibo (gasto,
+ * abono o pago de un fijo), el documento se guarda en el teléfono y queda
+ * unido al movimiento. Viene marcada; la persona la desmarca si no lo quiere.
+ * @param {boolean} marcada
+ * @returns {string}
+ */
+export function htmlCasillaGuardar(marcada) {
+  return `
+        <div class="form-group form-group--checkbox escaner__casilla">
+          <label class="checkbox-row">
+            <input type="checkbox" data-escaner-guardar-al-registrar${marcada ? ' checked' : ''} />
+            <span>Guardar también el documento en tu teléfono</span>
+          </label>
+        </div>`;
 }
 
 /**
@@ -633,19 +655,41 @@ export function htmlDocumentos({ fichas }) {
 }
 
 /**
+ * Estado "documento ausente" (LEC.5b): un gasto dice que tiene documento y
+ * este teléfono no lo tiene (se borró, o el gasto se registró en otro
+ * teléfono: el archivo no viaja con la nube).
+ * @returns {string}
+ */
+export function htmlDocumentoAusente() {
+  return `
+    <div class="escaner escaner--ausente" data-escaner-estado="documento-ausente">
+      <div class="escaner__tino">${htmlTinoSol('pensando', { tamano: 80 })}</div>
+      <p class="escaner__lead"><strong>Este documento no está en este teléfono</strong></p>
+      <p class="escaner__nota">Pudo borrarse, o el movimiento se registró en otro teléfono: los documentos se guardan solo donde se escanean.</p>
+      <div class="escaner__acciones">
+        <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-documentos">
+          ${icon('archive')}<span>Ver tus documentos</span>
+        </button>
+      </div>
+    </div>`;
+}
+
+/**
  * Estado de un documento guardado (LEC.5a): cómo se ve, sus datos, el texto
  * leído plegado, descargarlo y borrarlo. `imagen` es un data: (la CSP no
  * deja mostrar un blob:); `descarga`, un blob: para el enlace de descarga.
- * @param {{ ficha: import('../../infra/adjuntos.js').FichaAdjunto, imagen: string|null, descarga: string }} d
+ * `registrado` (LEC.5b): cómo se dice el gasto al que está unido.
+ * @param {{ ficha: import('../../infra/adjuntos.js').FichaAdjunto, imagen: string|null, descarga: string, registrado?: string }} d
  * @returns {string}
  */
-export function htmlDocumento({ ficha, imagen, descarga }) {
+export function htmlDocumento({ ficha, imagen, descarga, registrado = '' }) {
   const pdf = ficha.mime === 'application/pdf';
   const guardado = fechaLocalISO(String(ficha.creado ?? ''));
   const filas = [
     ['Tipo', TIPOS_DOCUMENTO[ficha.tipo] ?? TIPOS_DOCUMENTO.desconocido],
     ficha.fecha ? ['Fecha', fechaLegible(ficha.fecha)] : null,
     ficha.total ? ['Total', f(ficha.total)] : null,
+    registrado ? ['Registrado', registrado] : null,
     guardado ? ['Guardado', fechaLegible(guardado)] : null,
     ['Archivo', `${pdf ? 'PDF' : 'Foto'}, ${pesoLegible(ficha.bytes)}`],
   ].filter(Boolean).map(([dt, dd]) => `

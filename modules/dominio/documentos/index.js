@@ -11,7 +11,10 @@
  * formulario; el pago del fijo, en "Pago de X" de esta hoja (LEC.4c).
  *
  * Guardar el documento y "Tus documentos" (LEC.5a) usan el almacén del
- * teléfono (`infra/adjuntos.js`): nada sale del teléfono.
+ * teléfono (`infra/adjuntos.js`): nada sale del teléfono. Al registrar desde
+ * el recibo (LEC.5b, ADR 232 D6), el botón lleva `data-adjunto-id` y el
+ * documento se guarda mientras el formulario abre; cuando el gasto queda
+ * guardado con ese id, el documento se une a él.
  */
 
 import { registrarAccion } from '../../ui/actions.js';
@@ -19,14 +22,17 @@ import { abrirModal } from '../../ui/modales.js';
 import { announce } from '../../infra/a11y.js';
 import { f, hoy } from '../../infra/utils.js';
 import { desdeMiles } from '../../infra/miles.js';
-import { S } from '../../core/state.js';
+import { S, EventBus } from '../../core/state.js';
+import { genId } from '../../infra/crud.js';
+import { mostrarToast } from '../../ui/toast.js';
 import { destinosAbono, destinosPagoFijo } from '../../ui/registrar.js';
 import { confirmar } from '../../ui/confirm.js';
-import { guardarAdjunto, listarAdjuntos, leerAdjunto, borrarAdjunto } from '../../infra/adjuntos.js';
+import { guardarAdjunto, listarAdjuntos, leerAdjunto, borrarAdjunto, vincularAdjunto, fichasSueltas } from '../../infra/adjuntos.js';
 import {
   htmlInicioEscaner, htmlLeyendo, htmlResultado, htmlElegirDeuda, htmlElegirFijo, htmlRevisarFijo, fechaDelPagoFijo,
   htmlErrorEscaner, textoDeProgreso, porcentajeDeProgreso,
   htmlBotonDocumentos, htmlAvisoGuardar, htmlGuardado, htmlDocumentos, htmlDocumento, datosParaGuardar, nombreDelDocumento,
+  htmlDocumentoAusente, MENSAJES_GUARDAR,
 } from './view.js';
 
 /** @type {AbortController|null} */
@@ -45,6 +51,12 @@ let _guardados = 0;
 let _paso = 0;
 /** El blob: del enlace "Descargar" a la vista; se suelta al salir de ahí. */
 let _descarga = null;
+/**
+ * LEC.5b: los documentos guardados al registrar que esperan su gasto. Cada
+ * uno con la promesa de su guardado (true si quedó en el teléfono).
+ * @type {Map<string, Promise<boolean>>}
+ */
+const _pendientes = new Map();
 
 const _overlay = () => document.getElementById('modal-escaner');
 const _cuerpo = () => document.getElementById('modal-escaner-body');
@@ -84,7 +96,12 @@ const _fijos = () => destinosPagoFijo(S.compromisos, S.gastos, _mes());
 /** El resultado a la vista, para volver a él desde "¿A qué deuda abonas?". */
 function _pintarResultado() {
   if (!_ultimo) return;
-  _pintar(htmlResultado({ ..._ultimo, deudas: destinosAbono(S.compromisos).length, fijos: _fijos().length }));
+  _pintar(htmlResultado({
+    ..._ultimo,
+    deudas: destinosAbono(S.compromisos).length,
+    fijos: _fijos().length,
+    guardarAlRegistrar: _ultimo.guardarAlRegistrar !== false,
+  }));
 }
 
 /** LEC.4c: los fijos por pagar, para pagar uno con lo que dice el recibo. */
@@ -127,10 +144,28 @@ function _pintar(html, { foco = true } = {}) {
   if (foco) cuerpo.querySelector('.btn, summary, [tabindex="0"]')?.focus();
 }
 
+/**
+ * Los documentos guardados, sin los que quedaron sueltos (LEC.5b): los de un
+ * gasto que ya no existe se borran aquí, con la base ya abierta, y no al
+ * abrir Finko. Así un gasto deshecho a tiempo no pierde su documento.
+ */
+async function _listar() {
+  const fichas = await listarAdjuntos();
+  const sueltas = new Set(fichasSueltas(fichas, S.gastos));
+  for (const id of sueltas) {
+    try {
+      await borrarAdjunto(id);
+    } catch {
+      // Se intenta de nuevo la próxima vez.
+    }
+  }
+  return fichas.filter(x => !sueltas.has(x.id));
+}
+
 /** "Tus documentos (N)" en el inicio, cuando la base responde. */
 async function _contarDocumentos() {
   try {
-    _guardados = (await listarAdjuntos()).length;
+    _guardados = (await _listar()).length;
   } catch {
     return;
   }
@@ -278,7 +313,7 @@ async function _verDocumentos() {
   const paso = ++_paso;
   let fichas = [];
   try {
-    fichas = await listarAdjuntos();
+    fichas = await _listar();
   } catch {
     // Sin almacén no hay nada guardado: la lista lo dice.
   }
@@ -287,8 +322,25 @@ async function _verDocumentos() {
   _pintar(htmlDocumentos({ fichas }));
 }
 
-/** Un documento guardado: cómo se ve, sus datos, descargarlo y borrarlo. */
+/** Cómo se dice el gasto al que está unido un documento, o ''. */
+function _registradoCon(adjuntoId) {
+  const partes = (S.gastos ?? []).filter(g => g.adjuntoId === adjuntoId);
+  if (!partes.length) return '';
+  const total = partes.reduce((a, g) => a + (Number(g.monto) || 0), 0);
+  return `${partes[0].descripcion?.trim() || partes[0].categoria || 'Gasto'}, ${f(total)}`;
+}
+
+/**
+ * Un documento guardado: cómo se ve, sus datos, descargarlo y borrarlo.
+ * Desde el gasto (LEC.5b) la hoja está cerrada: se abre aquí.
+ */
 async function _verDocumento(el) {
+  const overlay = _overlay();
+  if (overlay && !overlay.hasAttribute('data-open')) {
+    _cancelar();
+    _pintar('', { foco: false });
+    abrirModal(overlay);
+  }
   const paso = ++_paso;
   let doc = null;
   let imagen = null;
@@ -300,11 +352,11 @@ async function _verDocumento(el) {
   }
   if (paso !== _paso) return;
   if (!doc) {
-    _verDocumentos();
+    _pintar(htmlDocumentoAusente());
     return;
   }
   const descarga = URL.createObjectURL(doc.archivo);
-  _pintar(htmlDocumento({ ficha: doc.ficha, imagen, descarga }));
+  _pintar(htmlDocumento({ ficha: doc.ficha, imagen, descarga, registrado: _registradoCon(doc.ficha.id) }));
   _descarga = descarga;
 }
 
@@ -312,9 +364,10 @@ async function _verDocumento(el) {
 async function _borrarDocumento(el) {
   const id = el?.dataset?.id;
   if (!id) return;
+  const unido = (S.gastos ?? []).some(g => g.adjuntoId === id);
   const ok = await confirmar({
     titulo: 'Borrar el documento',
-    mensaje: 'Se borra de este teléfono y no se puede recuperar.',
+    mensaje: `Se borra de este teléfono y no se puede recuperar.${unido ? ' El gasto se queda, sin el documento.' : ''}`,
     confirmarTexto: 'Borrar',
     peligroso: true,
     icono: 'trash',
@@ -328,6 +381,67 @@ async function _borrarDocumento(el) {
   }
   announce('Documento borrado.');
   await _verDocumentos();
+}
+
+// ── GUARDAR AL REGISTRAR (LEC.5b, ADR 232 D6) ────────────────────
+
+/**
+ * Al tocar un botón que registra desde el recibo, con la casilla marcada: el
+ * botón lleva el id del documento a su formulario y el documento se guarda
+ * mientras tanto. Corre antes que `registrar-abrir`, que cierra la hoja.
+ * @param {HTMLElement} boton
+ */
+function _prepararDocumento(boton) {
+  const ultimo = _ultimo;
+  if (!ultimo?.archivo || ultimo.guardarAlRegistrar === false) {
+    delete boton.dataset.adjuntoId;
+    return;
+  }
+  ultimo.adjuntoId ??= genId();
+  boton.dataset.adjuntoId = ultimo.adjuntoId;
+  if (_pendientes.has(ultimo.adjuntoId)) return;
+  const guardado = _guardarParaRegistrar(ultimo);
+  _pendientes.set(ultimo.adjuntoId, guardado);
+  // Con una sola cuenta, el pago de un fijo queda registrado antes que el documento.
+  guardado.then(ok => { if (ok) _vincularPendientes(); });
+}
+
+async function _guardarParaRegistrar(ultimo) {
+  try {
+    const motor = await _cargarMotor();
+    const listo = await motor.archivoParaGuardar(ultimo.archivo);
+    await guardarAdjunto({
+      ficha: { ...datosParaGuardar(ultimo), id: ultimo.adjuntoId, nombre: listo.nombre, mime: listo.mime },
+      archivo: listo.archivo,
+      vista: listo.mime === 'application/pdf' ? ultimo.lectura?.vista : null,
+    });
+    _guardados++;
+    return true;
+  } catch (e) {
+    mostrarToast({
+      titulo: 'No se pudo guardar el documento',
+      detalle: MENSAJES_GUARDAR[e?.codigo] ?? MENSAJES_GUARDAR.falla,
+      tono: 'alerta',
+    });
+    return false;
+  }
+}
+
+/** Une cada documento que espera a su gasto, si el gasto ya quedó guardado. */
+async function _vincularPendientes() {
+  for (const [id, guardado] of [..._pendientes]) {
+    if (!(await guardado)) {
+      _pendientes.delete(id);
+      continue;
+    }
+    const gasto = (S.gastos ?? []).find(g => g.adjuntoId === id);
+    if (!gasto || !_pendientes.delete(id)) continue;
+    try {
+      await vincularAdjunto(id, { coleccion: 'gastos', id: gasto.id });
+    } catch {
+      // Sin unir queda como un documento guardado solo: se ve en Tus documentos.
+    }
+  }
 }
 
 /**
@@ -352,6 +466,15 @@ export function initDocumentos() {
   overlay.addEventListener('change', (e) => {
     const input = e.target;
     if (input?.matches?.('input[type="file"][data-escaner-input]')) _leer(input.files?.[0] ?? null);
+    if (input?.matches?.('[data-escaner-guardar-al-registrar]') && _ultimo) _ultimo.guardarAlRegistrar = input.checked;
+  });
+  // LEC.5b: antes de que `registrar-abrir` (en document) cierre la hoja.
+  overlay.addEventListener('click', (e) => {
+    const boton = e.target?.closest?.('[data-escaner-registra]');
+    if (boton && !boton.disabled) _prepararDocumento(boton);
+  });
+  EventBus.on('state:change', ({ section } = {}) => {
+    if (section === 'gastos' && _pendientes.size) _vincularPendientes();
   });
   overlay.addEventListener('input', (e) => {
     if (e.target?.matches?.('[data-escaner-monto-fijo]')) _alCorregirValor(e.target);

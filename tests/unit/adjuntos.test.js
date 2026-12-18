@@ -6,6 +6,7 @@
  * - pesoLegible(): KB y MB como se leen en Colombia.
  * - fichaNueva(): cada campo en su forma y nada completado.
  * - ordenarFichas(): de la más nueva a la más vieja.
+ * - fichasSueltas() (LEC.5b): las unidas a un gasto que ya no existe.
  * - Sin IndexedDB (happy-dom), listar da vacío y guardar falla con un
  *   código claro; borrar la base no se queda esperando.
  *
@@ -15,8 +16,8 @@
 
 import { describe, it, expect } from 'vitest';
 import {
-  motivoParaNoGuardar, pesoLegible, fichaNueva, ordenarFichas, MAX_BYTES_PDF,
-  hayAlmacen, listarAdjuntos, guardarAdjunto, borrarBaseAdjuntos, ErrorAdjunto,
+  motivoParaNoGuardar, pesoLegible, fichaNueva, ordenarFichas, fichasSueltas, MAX_BYTES_PDF,
+  hayAlmacen, listarAdjuntos, guardarAdjunto, borrarBaseAdjuntos, vincularAdjunto, ErrorAdjunto,
 } from '../../modules/infra/adjuntos.js';
 
 describe('motivoParaNoGuardar()', () => {
@@ -86,6 +87,24 @@ describe('ordenarFichas()', () => {
   });
 });
 
+describe('fichasSueltas() (LEC.5b)', () => {
+  const unida = (id, gastoId) => ({ id, movimiento: { coleccion: 'gastos', id: gastoId } });
+
+  it('una unida a un gasto que ya no existe está suelta', () => {
+    const fichas = [unida('a', 'g1'), unida('b', 'g2')];
+    expect(fichasSueltas(fichas, [{ id: 'g1', adjuntoId: 'a' }])).toEqual(['b']);
+  });
+
+  it('un gasto repartido en partes la sostiene mientras quede una', () => {
+    expect(fichasSueltas([unida('a', 'g1')], [{ id: 'g2', adjuntoId: 'a' }])).toEqual([]);
+  });
+
+  it('una guardada sola, o cuyo gasto aún no se confirma, nunca está suelta', () => {
+    expect(fichasSueltas([{ id: 'c', movimiento: null }, { id: 'd' }], [])).toEqual([]);
+    expect(fichasSueltas(null, null)).toEqual([]);
+  });
+});
+
 describe('sin IndexedDB', () => {
   it('no hay almacén: listar da vacío y guardar falla con "sin-almacen"', async () => {
     expect(hayAlmacen()).toBe(false);
@@ -100,7 +119,9 @@ describe('sin IndexedDB', () => {
     expect(error.codigo).toBe('formato');
   });
 
-  it('borrar la base responde enseguida', async () => {
+  it('borrar la base responde enseguida y unir no hace nada', async () => {
     expect(await borrarBaseAdjuntos()).toBe(false);
+    expect(await vincularAdjunto('', { coleccion: 'gastos', id: 'g1' })).toBe(false);
+    expect(await vincularAdjunto('a', null)).toBe(false);
   });
 });
