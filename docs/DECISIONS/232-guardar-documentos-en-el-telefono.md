@@ -1,6 +1,6 @@
 # ADR 232 - Guardar documentos en el teléfono
 
-**Estado:** Aceptada. D1 a D5 aplicadas en LEC.5a (2026-12-18, SW v960). D6 se aplica en LEC.5b.
+**Estado:** Aceptada. D1 a D5 aplicadas en LEC.5a y D6 en LEC.5b (2026-12-18, SW v960).
 **Fecha:** 2026-12-18
 **Autores:** Esteban (pedido: guardar documentos sin registrar movimientos, contratos y pagarés solo adjuntos, la información financiera bajo su control y ningún documento enviado a terceros; eligió en una tarjeta de decisión que la casilla de guardar venga marcada al registrar desde un recibo); Claude Opus 5.5 (diseño e implementación).
 **Relación:** **Desarrolla** el D10 del [ADR 228](228-lector-de-documentos-en-el-telefono.md) (un solo almacén de documentos, base de MEJ.7). Respeta la regla 3 del ADN: el teléfono sigue siendo la copia que manda y nada sale de él. No toca la CSP de `vercel.json` ni el schema de `fk_v1` (sigue en v60). Sin servicios nuevos ni costos.
@@ -45,9 +45,11 @@ En el resultado, "Guardar el documento" es la acción principal cuando no hay na
 
 Elegido por Esteban (2026-12-18). Al registrar un gasto, un abono o el pago de un fijo desde un recibo, la casilla "Guardar el documento" viene marcada. El movimiento guarda solo el id del documento; borrar el movimiento borra el documento (ADR 228 D10).
 
+Cómo se aplicó (LEC.5b): la casilla dice "Guardar también el documento en tu teléfono". El abono y el pago del fijo también son gastos (con `compromisoId`), así que los tres llevan `adjuntoId`. El documento se guarda al tocar el botón que registra; si la persona cancela el formulario, queda guardado solo, porque guardar nunca registra (D4). Cuando el gasto queda guardado con ese id, el documento se une a él y su ficha dice con qué se registró. Borrar o deshacer el gasto deja el documento suelto, y se borra la próxima vez que se abre la hoja del escáner: así un "Deshacer" a tiempo no lo pierde. El gasto muestra "Ver el documento"; si el documento ya no está en ese teléfono (se borró o el gasto llegó por la nube), lo dice.
+
 ## Consecuencias
 
 - Costo recurrente: $0. El arranque no cambia: la base se abre la primera vez que se usa la hoja.
-- `fk_v1` no cambia en LEC.5a.
+- `fk_v1` no cambia en LEC.5a. LEC.5b agrega al gasto el campo opcional `adjuntoId`, sin migración (el schema sigue en v60); la nube lo lleva como un dato más, el archivo no.
 - Un documento ocupa unos 100 a 400 KB (foto) o lo que pese el PDF; el navegador puede pedir espacio y, sin almacenamiento persistente, liberarlo bajo presión, igual que `localStorage`.
 - Pendiente de verificar en un teléfono: "Descargar" en un iPhone con Finko instalado.

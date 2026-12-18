@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(documentos): LEC.5b, el documento unido al movimiento · 2026-12-18
+
+[ADR 232](DECISIONS/232-guardar-documentos-en-el-telefono.md) D6 (Esteban eligió la casilla marcada por defecto), fichas [documentos](contexto/documentos.md), [gastos-registro](contexto/gastos-registro.md) y [calendario](contexto/calendario.md). Cierra la Etapa 5.
+- **"Guardar también el documento en tu teléfono"**, marcada, sobre los botones que registran (gasto, abono a una deuda y pago de un fijo). Desmarcada, todo sigue como en LEC.4.
+- **El id viaja en el botón:** al tocarlo, la hoja le pone `data-adjunto-id` antes de que `registrar-abrir` la cierre, y guarda el documento mientras el formulario abre. El gasto nuevo, cada parte del abono y cada gasto del pago del fijo guardan `adjuntoId` (sin migración: es opcional). Si no se pudo guardar, un aviso lo dice y el registro sigue (el gasto dirá que el documento no está).
+- **Unir** espera a que el gasto exista (`state:change` de `gastos`): sin confirmar el formulario no hay gasto y el documento queda guardado solo, en "Tus documentos". Unido, su ficha suma la fila "Registrado" ("Mercado, $33.100").
+- **"Ver el documento"** en la ficha del gasto del teléfono y en la hoja del detalle (también desde Movimientos) abre la hoja del escáner en ese documento. Si ya no está en este teléfono, lo dice.
+- **Borrar el gasto** deja el documento suelto: se borra la próxima vez que se abre la hoja, no en el acto, para que "Deshacer" no lo pierda. Borrar el documento avisa que el gasto se queda sin él.
+- Tests: 11 unitarios nuevos (el `adjuntoId` en el gasto, el abono y el fijo; "Ver el documento"; la casilla y "Registrado"; `fichasSueltas` y `vincularAdjunto`) y 2 E2E (registrar con la casilla, verlo desde Movimientos y deshacer; cancelar el gasto y registrar sin la casilla). E2E 969/971: la falla de `movil-mv2` es la de siempre; "sin crédito automático, Distribuir sigue acreditando el cobro" (`distribucion-credito-automatico`) falló con la suite entera y pasa 9 de 9 sola (lee el estado sin esperar el guardado de 200 ms). SW v960 (el de LEC.5a, aún sin unir a `main`).
+
 ### feat(documentos): LEC.5a, guardar documentos en el teléfono · 2026-12-18
 
 [ADR 232](DECISIONS/232-guardar-documentos-en-el-telefono.md) (desarrolla el D10 del 228), ficha [documentos](contexto/documentos.md). Primera rebanada de la Etapa 5; la segunda une el documento al movimiento.
