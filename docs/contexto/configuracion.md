@@ -1,6 +1,6 @@
 # Ficha de contexto: Configuración (Ajustes)
 
-> Revisado: 2026-12-17 (IND.2b).
+> Revisado: 2026-12-17 (NIV.1).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md).
 
@@ -26,6 +26,7 @@
 | Separador de miles de los campos de renta | `modules/dominio/config/view.js` | `miles()`, `desdeMiles()` | ~24, ~40 |
 | Botón de guardar + chip de confirmación | `modules/dominio/config/view.js` | `_botonGuardar()` | ~96 |
 | Perfil (nombre + situación laboral) | `modules/dominio/config/view.js` | `_renderPerfil()` | ~173 |
+| "Cómo ves Finko": el nivel de experiencia (NIV.1, ADR 230 D4) | `view.js` / `index.js` | `_renderNivel()`, acción `config-nivel` | ver [`niveles.md`](niveles.md) |
 | Botón de entrada al asistente fiscal (CFG.2c) | `modules/dominio/config/view.js` | `_renderImpuestos()` | ~280 |
 | Contenido del asistente fiscal (perfil + datos de renta), inyectado al abrir | `modules/dominio/config/view.js` | `renderModalFiscal()`, `_renderPerfilFiscal()`, `_renderDatosRenta()` | ~296 |
 | Modal del asistente fiscal | `index.html` | `#modal-fiscal`, `#modal-fiscal-body` | ~1508 |

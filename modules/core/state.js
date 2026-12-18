@@ -626,6 +626,13 @@ export function createInitialState() {
        */
       tecladoTelefono: false,
       /**
+       * Nivel de experiencia del adulto (NIV.1, ADR 230): 'principiante',
+       * 'intermedio' o 'avanzado'. Decide qué se muestra, nunca qué se
+       * guarda. Sin bump de schema: ausente se lee como 'intermedio', que es
+       * Finko tal como era (`infra/nivel.js`, `nivelActual()`).
+       */
+      nivel: 'intermedio',
+      /**
        * Los lugares del teléfono ya abiertos (ORI.1a, ADR 215 D4), para
        * separar la primera visita del vacío de siempre. Sin bump de schema:
        * ausente se lee como `[]` (`lugaresVistos`).

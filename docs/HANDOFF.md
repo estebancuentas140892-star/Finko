@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7188/7188 (2026-12-18, LEC.4c) |
-| Tests E2E | 950/952 (2026-12-18, LEC.4c); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube.test.js` y `distribucion-mes-siguiente.test.js` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 7213/7213 (2026-12-18, con main) |
+| Tests E2E | 954/956 (2026-12-18, con main); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `distribucion-mes-siguiente` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -28,6 +28,9 @@
 **LEC.4c - pagar un gasto fijo desde un recibo, 2026-12-18**
 "¿Qué gasto fijo pagaste?" y "Pago de X" con el valor del recibo, que se corrige; el fijo conserva su valor (ADR 228 D9). Cierra la Etapa 4. SW v956.
 
+**NIV.1 - niveles de experiencia, 2026-12-17**
+Tres niveles sobre los mismos datos (al empezar o en Ajustes); en Principiante, Análisis da el mes en tres respuestas ([ADR 230](DECISIONS/230-niveles-de-experiencia.md)). SW v953.
+
 **LEC.4b - abonar a una deuda desde un recibo, 2026-12-17**
 "¿A qué deuda abonas?" y el abono con monto, fecha y nota del recibo; guarda solo al confirmar (ADR 228 D9). SW v954.
 
@@ -37,14 +40,12 @@ El resultado del escáner abre el gasto con total, fecha, lugar y categoría; gu
 **LEC.3 - el lector entiende el recibo, 2026-12-17**
 La hoja muestra total, lugar, fecha y demás datos, con "Revisa" donde duda; nada se registra ([ADR 228](DECISIONS/228-lector-de-documentos-en-el-telefono.md) D9). SW v951.
 
-**LEC.2 - lector de recibos, motor y hoja, 2026-12-17**
-"Escanear un recibo" en Registrar: lee fotos y PDF en el teléfono, gratis y sin nube (ADR 228). SW v950.
-
 ---
 
 ## 3. Qué sigue
 
 - **Fase actual:** post-v1.0. **Nueva etapa de mejoras** (tarjeta MEJ en [`board/transversal.md`](board/transversal.md)): sigue MEJ.3, tamaño de letra y categorías. **Lector de recibos** (LEC): Etapa 4 completa; sigue LEC.5, guardar documentos.
+- **Niveles** (tarjeta NIV, [ADR 230](DECISIONS/230-niveles-de-experiencia.md)): siguen NIV.2 a NIV.5.
 - **Captura guiada** ([ADR 219](DECISIONS/219-captura-guiada.md)): GUI.1 a GUI.5b, GUI.6 y GUI.7 cerradas; sigue GUI.5c (la categoría nueva de un gasto); GUI.0 y GUI.8 esperan un iPhone y el Redmi reales ([`board/transversal.md`](board/transversal.md)).
 - **Un teclado para cada dato, formularios de Ahorro y dónde lo guardas** ([ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md), [216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md), [217](DECISIONS/217-donde-lo-guardas-por-entidad.md)): aplicados enteros; falta un iPhone y el Redmi al 115 %.
 - **Orientación del teléfono** ([ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md)): ORI.1 entera; de ORI.2 llegaron seis dibujos de Tino y faltan cinco ([`board/transversal.md`](board/transversal.md)); falta el Redmi al 115 %.

@@ -127,6 +127,7 @@ Una ficha por sección de la app (mismo agrupamiento que [`BOARD.md`](../BOARD.m
 | Perfil niño y Familia (perfiles en el dispositivo, "¿Quién usa Finko?", tutor) | [`nino.md`](nino.md) | activa (APR.3a, 2026-10-25) |
 | Nube (cuenta opcional y respaldo en Supabase, iniciativa NUBE) | [`nube.md`](nube.md) | activa (NUBE.1, 2026-10-27) |
 | Lector de documentos (escanear recibos y facturas, iniciativa LEC) | [`documentos.md`](documentos.md) | activa (LEC.4c, ADR 228, 2026-12-18) |
+| Niveles de experiencia (Principiante, Intermedio y Avanzado sobre los mismos datos, iniciativa NIV) | [`niveles.md`](niveles.md) | activa (NIV.1, ADR 230, 2026-12-17) |
 | Escritorio (shell de escritorio: sidebar, barra superior, atajos, iniciativa INT.1) | [`escritorio.md`](escritorio.md) | activa (partida de `transversal.md` el 2026-08-14) |
 
 Al crear una ficha: actualizar su fila a "activa" y ordenar los bloques dentro del archivo por importancia de la funcionalidad.

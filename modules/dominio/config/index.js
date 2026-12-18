@@ -37,6 +37,7 @@ import { confirmarPin } from '../../ui/bloqueo-acceso.js';
 import { mostrarErroresForm } from '../../infra/form-errors.js';
 import { mostrarToast } from '../../ui/toast.js';
 import { hayNinos } from '../../infra/perfiles.js';
+import { elegirNivel, datosNivel } from '../../infra/nivel.js';
 import { initFamilia } from './familia.js';
 import { initNube } from './nube.js';
 import { leerSesion } from '../../infra/nube.js';
@@ -374,6 +375,20 @@ function _toggleCentavos(el) {
   renderAll();
   _repintarPanel();
   announce(el.checked ? 'Ahora ves y escribes centavos.' : 'Ahora los valores van redondeados.');
+}
+
+/**
+ * NIV.1 (ADR 230 D4): "Cómo ves Finko". Toda la app se repinta con el nivel
+ * nuevo; el foco vuelve al radio elegido, que el repintado recrea.
+ * @param {HTMLInputElement} el - el radio del nivel
+ */
+function _elegirNivel(el) {
+  const nivel = el?.value ?? '';
+  if (!elegirNivel(nivel)) return;
+  renderAll();
+  _repintarPanel();
+  document.querySelector(`#panel-config .config-nivel__radio[value="${nivel}"]`)?.focus();
+  announce(`Ahora ves Finko en nivel ${datosNivel(nivel).nombre}.`);
 }
 
 /**
@@ -781,6 +796,7 @@ export function initConfig() {
   registrarAccion('toggle-notificaciones',  _toggleNotificaciones);
   registrarAccion('toggle-atajos',          _toggleAtajos);
   registrarAccion('toggle-centavos',        _toggleCentavos);
+  registrarAccion('config-nivel',           _elegirNivel);
   registrarAccion('toggle-servicios-externos', _toggleServiciosExternos);
   registrarAccion('toggle-aviso-seccion',   _toggleAvisoSeccion);
   registrarAccion('toggle-respaldo-cifrado', _toggleRespaldoCifrado);
