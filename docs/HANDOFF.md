@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-18. Última tarea cerrada: MEJ.4b, el comercio de cualquier banco (unida con LEC.6a).
+> Revisado: 2026-12-18. Última tarea cerrada: el PDF del informe con forma de extracto (ADR 240).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,7 +13,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7375/7375 (2026-12-18) |
+| Tests unitarios + integración | 7397/7397 (2026-12-18) |
 | Tests E2E | 988/990 (2026-12-18); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -25,6 +25,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**ADR 240 - el PDF del informe con forma de extracto, 2026-12-18**
+El PDF de "Tu informe" con forma de extracto, también por mes desde Movimientos ([ADR 240](DECISIONS/240-el-pdf-del-informe-con-forma-de-extracto.md)). SW v969.
+
 **MEJ.4b - el comercio de cualquier banco, 2026-12-18**
 Con el primer mensaje real: el comercio antes de "¿Dudas?", sin pasarela ni ciudad, y el gasto sale de la cuenta del banco que escribe (ADR 231). SW v964.
 
@@ -34,12 +37,8 @@ Un periodo en PDF o en Excel con fórmulas, desde Análisis o Ajustes ([ADR 233]
 **LEC.6a - leer documentos reales, 2026-12-18**
 Limpiar la foto antes de leer y entender cualquier cuenta por su código o sus rótulos ([ADR 234](DECISIONS/234-leer-documentos-reales.md)). SW v963.
 
-
 **LEC.5b - el documento unido al movimiento, 2026-12-18**
 Al registrar desde un recibo, el documento se guarda (casilla marcada) y el movimiento lo abre con "Ver el documento" (ADR 232 D6). SW v960.
-
-**MEJ.4 - los pagos que avisa tu banco, 2026-12-18**
-Pegar o compartir (Android) el mensaje del banco: Finko propone el gasto o el ingreso, sin IA ni nube ([ADR 231](DECISIONS/231-los-pagos-que-avisa-tu-banco.md)). SW v959.
 
 ---
 

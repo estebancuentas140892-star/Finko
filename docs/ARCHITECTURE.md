@@ -165,7 +165,7 @@ Los barrels mantienen la API estable: tests y consumidores siguen importando de 
 | `export/` | Serialización de gastos a CSV (`gastosACSV`) | solo `logic.js`, sin UI propia (se invoca desde `config`) |
 | `gastos/` | Gastos variables, categorías, detector de hormigas | |
 | `import/` | Importación de gastos desde CSV con preview y detección de duplicados | |
-| `informes/` | "Tu informe": un periodo en PDF o Excel ([ADR 233](DECISIONS/233-informes-en-excel-y-pdf.md)) | `excel.js` y `pdf.js` puros, con `import()`; sobre `infra/zip.js`, `xlsx.js` y `pdf.js` |
+| `informes/` | "Tu informe": un periodo en PDF o Excel ([ADR 233](DECISIONS/233-informes-en-excel-y-pdf.md)); PDF tipo extracto (ADR 240) | `extracto.js`, `excel.js` y `pdf.js` puros, con `import()`; sobre `infra/zip.js`, `xlsx.js` y `pdf.js` |
 | `inversiones/` | Portafolio real (CDT, fondo, cripto, acciones) | |
 | `logros/` | Sistema de logros y rachas (gamificación) | `view.js` llena la lente `#progreso` (APR.1d) |
 | `metas/` | Objetivos de ahorro con fecha límite | |
@@ -448,7 +448,7 @@ El dashboard (`#dash`) no tiene carpeta propia: compone widgets de otros dominio
 | Análisis | `analisis/` | los 3 estándar | `analysis.css` (panel completo: bento, métricas, salud, patrimonio, proyección) | `analisis.test.js` |
 | Configuración | `config/` | `index.js`, `view.js`, `bloqueo.js`, `legal.js` (sin `logic.js` propio) | `config.css` (bloques CONFIGURACION y AGENDA) | `config.test.js`, `bloqueo.test.js` |
 | Escanear (hoja Registrar) | `documentos/` | `index.js`, `view.js`, `logic.js`, `motor.js`, `imagen.js` | `domain.css` (ESCÁNER) | `documentos-*.test.js` |
-| Tu informe (Análisis y Ajustes) | `informes/` | los 3 estándar + `excel.js`, `pdf.js` | `domain.css` (TU INFORME), `analysis.css` (`.informe-entrada`) | `informes.test.js` |
+| Tu informe (Análisis y Ajustes) | `informes/` | los 3 estándar + `extracto.js`, `excel.js`, `pdf.js` | `domain.css` (TU INFORME), `analysis.css` (`.informe-entrada`) | `informes.test.js`, `informes-extracto.test.js` |
 | *(sin sección propia)* | `export/` | `logic.js` (invocado desde `config`) | | `export.test.js` |
 | *(sin sección propia)* | `import/` | los 3 estándar | `charts.css` (bloque IMPORT CSV) | `import.test.js` |
 | Aprende (`#aprende` y `#modal-leccion`) | `aprende/` | los 3 estándar + `lecciones/` | `aprende.css`; overlay en `modals.css` | `aprende.test.js` |

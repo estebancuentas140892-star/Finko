@@ -55,7 +55,7 @@ function _cargarLogo() {
         const lado = img.naturalWidth || 192;
         canvas.width = lado;
         canvas.height = lado;
-        ctx.fillStyle = '#ffffff'; // el papel del PDF
+        ctx.fillStyle = '#fbf6ec'; // la baldosa crema de la cabecera (ADR 240)
         ctx.fillRect(0, 0, lado, lado);
         ctx.drawImage(img, 0, 0, lado, lado);
         canvas.toBlob((blob) => {
@@ -151,7 +151,8 @@ async function _archivo(formato, datos, ahora) {
     return { bytes: excelDelInforme(datos, { fecha: ahora }), extension: 'xlsx', tipo: _TIPO_XLSX, nombre: 'Excel' };
   }
   const [{ pdfDelInforme }, logo] = await Promise.all([_cargarPdf(), _cargarLogo()]);
-  return { bytes: pdfDelInforme(datos, { fecha: ahora, logo }), extension: 'pdf', tipo: _TIPO_PDF, nombre: 'PDF' };
+  const nombre = String(S.perfil?.nombre ?? '').trim();
+  return { bytes: pdfDelInforme(datos, { fecha: ahora, logo, nombre }), extension: 'pdf', tipo: _TIPO_PDF, nombre: 'PDF' };
 }
 
 /** Arma el informe del periodo y lo descarga. */
@@ -168,7 +169,7 @@ async function _descargar(form) {
   if (boton) boton.disabled = true;
   try {
     const ahora = new Date();
-    const datos = datosDelInforme(_fuentes(), { ...rango, ahora });
+    const datos = datosDelInforme(_fuentes(), { ...rango, ahora, hoyISO });
     const archivo = await _archivo(estado.formato, datos, ahora);
     descargarArchivo(`finko-informe-${rango.desde}-al-${rango.hasta}.${archivo.extension}`, archivo.bytes, archivo.tipo);
     const overlay = _overlay();
@@ -182,8 +183,31 @@ async function _descargar(form) {
   }
 }
 
+/**
+ * El PDF de un mes, desde el botón del mes en Movimientos (ADR 240 D1): el
+ * mismo informe, con el mes entero y todas tus cuentas, sin pasar por la hoja.
+ */
+async function _pdfDelMes(el) {
+  const mes = el?.dataset?.mes;
+  if (esPerfilNino() || !/^\d{4}-\d{2}$/.test(mes ?? '')) return;
+  const [a, m] = mes.split('-').map(Number);
+  const desde = `${mes}-01`;
+  const hasta = `${mes}-${String(new Date(a, m, 0).getDate()).padStart(2, '0')}`;
+  try {
+    const ahora = new Date();
+    const datos = datosDelInforme(_fuentes(), { desde, hasta, ahora, hoyISO: hoy() });
+    const archivo = await _archivo('pdf', datos, ahora);
+    descargarArchivo(`finko-informe-${desde}-al-${hasta}.pdf`, archivo.bytes, archivo.tipo);
+    mostrarToast({ titulo: 'Descargaste tu informe', detalle: `${datos.periodo.etiqueta}, en PDF.`, icono: 'download' });
+  } catch (err) {
+    console.error('[informes] no se pudo armar el PDF del mes:', err);
+    announce('No se pudo armar el informe. Intenta de nuevo.', 'assertive');
+  }
+}
+
 export function initInformes() {
   registrarAccion('informe-abrir', _abrir);
+  registrarAccion('informe-pdf-mes', _pdfDelMes);
   document.addEventListener('change', (e) => {
     const form = e.target?.closest?.('[data-informe-form]');
     if (form) _alCambiar(form);

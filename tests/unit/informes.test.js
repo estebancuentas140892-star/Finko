@@ -317,12 +317,12 @@ describe('informes/pdf.js', () => {
     paginas.forEach((p, i) => expect(p).toContain(`P\xE1gina ${i + 1} de ${paginas.length}`));
     const p1 = paginas.flat();
     expect(p1).toEqual(expect.arrayContaining([
-      'Finko', 'Informe financiero personal', 'Informe N.\xBA FK-20261222-0905', 'Generado el 22 de diciembre de 2026, 9:05 a. m.',
-      '1 al 18 de diciembre de 2026', 'Tu periodo en cifras', 'Lo que entr\xF3', '$400.000', 'Lo que sali\xF3', '$595.000', '-$195.000',
-      'Tus cuentas', 'Gastos por categor\xEDa', 'Movimientos', 'Tus deudas', 'Tarjeta Visa', '$1.200.000',
+      'finko', 'Informe financiero personal', 'Extracto de tus finanzas', 'Informe N.\xBA FK-20261222-0905', '22 de diciembre de 2026, 9:05 a. m.',
+      '1 al 18 de diciembre de 2026', 'Tu dinero en el periodo', 'Te entr\xF3', 'Te sali\xF3', 'Saldo total',
+      'Tus cuentas', 'En qu\xE9 se fue tu dinero', 'Tus deudas', 'Tarjeta Visa', '$1.200.000', 'Este informe lo hizo Finko, no tu banco.',
     ]));
     expect(p1.join(' ')).toContain('No es un extracto bancario');
-    expect(p1).toContain('05/12/2026');
+    expect(p1).toContain('05/12/26');
     expect(p1).toContain('Mercado <grande> & m\xE1s');
   });
 
@@ -335,10 +335,9 @@ describe('informes/pdf.js', () => {
       expect(p).toContain(`P\xE1gina ${i + 1} de ${paginas.length}`);
       expect(p.join(' ')).toContain('No es un extracto bancario');
     });
-    paginas.slice(1).forEach(p => {
-      expect(p).toContain('Finko \xB7 Informe financiero personal');
-      expect(p).toContain('Descripci\xF3n');
-    });
+    paginas.slice(1).forEach(p => expect(p).toContain('Informe de 1 al 18 de diciembre de 2026'));
+    // Cada hoja con movimientos repite los encabezados de la tabla.
+    paginas.slice(1).filter(p => p.some(t => t.startsWith('Gasto '))).forEach(p => expect(p).toContain('Descripci\xF3n'));
     const todos = paginas.flat();
     gastos.forEach(g => expect(todos).toContain(g.descripcion));
     expect(todos).not.toContain('Tus deudas');
@@ -346,12 +345,12 @@ describe('informes/pdf.js', () => {
 
   it('sin nada registrado dice que no hay movimientos; con el saldo aproximado lo explica', () => {
     const vacio = textosPorPagina(pdfDelInforme(datosDelInforme({}, { desde: '2026-12-01', hasta: '2026-12-18', ahora: AHORA })))[0];
-    expect(vacio).toContain('No registraste movimientos en este periodo.');
-    expect(vacio).toContain('No registraste gastos en este periodo.');
+    expect(vacio).toContain('En el periodo no sali\xF3 dinero de tus cuentas.');
+    expect(textosPorPagina(pdfDelInforme(datosDelInforme({}, { desde: '2026-12-01', hasta: '2026-12-18', ahora: AHORA })))[1])
+      .toContain('No registraste movimientos que cambiaran tus cuentas en el periodo.');
     const aprox = datosDelInforme(FUENTES, { desde: '2026-11-01', hasta: '2026-11-30', ahora: AHORA });
     expect(aprox.resumen.aproximado).toBe(true);
     const textos = textosPorPagina(pdfDelInforme(aprox)).flat();
-    expect(textos).toContain('Tus cuentas (saldos aproximados)');
     expect(textos.join(' ')).toContain('Los saldos son aproximados');
   });
 

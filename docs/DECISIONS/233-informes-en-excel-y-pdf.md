@@ -34,6 +34,8 @@ Ajustes, "Respaldo y exportación", suma la fila "Descargar un informe" y Análi
 
 ### D4. El PDF, hecho por Finko
 
+> Superada por el [ADR 240](240-el-pdf-del-informe-con-forma-de-extracto.md): el PDF tiene forma de extracto.
+
 Tamaño carta, Helvetica (la trae todo lector de PDF), con el nombre de Finko arriba, "Informe financiero personal", número de informe, periodo y fecha de generación; el resumen, las cuentas, los gastos por categoría, los movimientos con totales y las deudas; número de página abajo. Lo arma `infra/pdf.js`, puro. Un carácter que Helvetica no tiene (una flecha, un emoji) se cambia por uno que sí.
 
 ### D5. Siempre dice qué es

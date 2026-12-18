@@ -71,7 +71,7 @@
   2. NIV.3 Avanzado: flujo de caja de seis meses, nivel de endeudamiento y variación por categoría, en un panel de Análisis con enlace desde Inicio (D9); el lenguaje técnico explicado (D8). Ajustes deja de decir "por ahora ves lo mismo que en Intermedio".
   3. NIV.4 Evolución del patrimonio: una foto mensual guardada desde que se publique (bump de schema); antes no hay datos que mostrar.
   4. NIV.5 Finko sugiere avanzar de nivel, sin cambiarlo solo.
-- No duplicar: el informe en PDF y Excel ya existe (MEJ.5, [ADR 233](../DECISIONS/233-informes-en-excel-y-pdf.md)); NIV.3 no arma otro.
+- No duplicar: el informe en PDF y Excel ya existe (MEJ.5, [ADR 233](../DECISIONS/233-informes-en-excel-y-pdf.md); el PDF con forma de extracto desde el [ADR 240](../DECISIONS/240-el-pdf-del-informe-con-forma-de-extracto.md)); NIV.3 no arma otro.
 
 #### ORI.2 - Los dibujos nuevos de Tino (ADR 215 D7)
 - Prioridad  : media

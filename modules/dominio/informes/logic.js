@@ -14,6 +14,7 @@ import {
   movimientosCompletos, efectoEnCuenta, filaParaExcel, rangoDePeriodo,
 } from '../movimientos/logic.js';
 import { esDeuda, LABEL_TIPO } from '../compromisos/logic/modelo.js';
+import { datosDelExtracto } from './extracto.js';
 
 /** El aviso de cada hoja y cada página (ADR 233 D5). */
 export const AVISO_INFORME = 'Informe generado por Finko con los datos que registraste. No es un extracto bancario ni tiene validez oficial.';
@@ -112,9 +113,10 @@ function _redondear(n) {
  *   compromisos?: unknown[], ajustesSaldo?: unknown[], metas?: unknown[], apartados?: unknown[],
  *   cuentas?: Array<{ id: string, nombre: string, tipo?: string, saldo?: number, activa?: boolean, fechaCreacion?: string }>,
  * }} fuentes Las colecciones de `S`.
- * @param {{ desde: string, hasta: string, ahora?: Date }} periodo
+ * @param {{ desde: string, hasta: string, ahora?: Date, hoyISO?: string }} periodo
+ *   `hoyISO`: con él, el extracto del PDF llega hasta hoy si el periodo pasa de hoy (ADR 240 D6).
  */
-export function datosDelInforme(fuentes, { desde, hasta, ahora = new Date() }) {
+export function datosDelInforme(fuentes, { desde, hasta, ahora = new Date(), hoyISO = '' }) {
   const cuentas = fuentes.cuentas ?? [];
   const todos = movimientosCompletos(fuentes);
   const enPeriodo = todos
@@ -200,5 +202,7 @@ export function datosDelInforme(fuentes, { desde, hasta, ahora = new Date() }) {
     ingresos,
     cuentas: filasCuentas,
     deudas,
+    // ADR 240: lo que el PDF cuenta con forma de extracto.
+    extracto: datosDelExtracto({ movimientos: todos, cuentas, compromisos: fuentes.compromisos ?? [], desde, hasta, hoyISO }),
   };
 }
