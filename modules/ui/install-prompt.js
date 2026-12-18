@@ -135,6 +135,14 @@ function _setEstado(estado, ts = Date.now()) {
   }
 }
 
+/**
+ * iPhone, iPad o iPod por el agente de usuario. La usa Ajustes para decir por
+ * qué no hay notificaciones en Safari del iPhone (MEJ.6, ADR 235 D5).
+ */
+export function esIOS() {
+  return _esIOS();
+}
+
 function _esIOS() {
   const ua = navigator.userAgent || '';
   return /iPad|iPhone|iPod/.test(ua) && !window.MSStream;

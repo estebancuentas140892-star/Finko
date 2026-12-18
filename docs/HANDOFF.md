@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-18. Última tarea cerrada: LEC.6a, leer documentos reales.
+> Revisado: 2026-12-18. Última tarea cerrada: MEJ.6, recordatorios en el calendario del teléfono.
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7331/7331 (2026-12-18) |
-| Tests E2E | 980/981 (2026-12-18); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 7348/7348 (2026-12-18) |
+| Tests E2E | 982/983 (2026-12-18); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -25,6 +25,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**MEJ.6 - recordatorios en el calendario del teléfono, 2026-12-18**
+"Llevar a mi calendario" (Ajustes): los pagos del año con alarma, aun con Finko cerrada ([ADR 235](DECISIONS/235-recordatorios-en-el-calendario-del-telefono.md)). SW v964.
+
 **LEC.6a - leer documentos reales, 2026-12-18**
 Limpiar la foto antes de leer y entender cualquier cuenta por su código o sus rótulos ([ADR 234](DECISIONS/234-leer-documentos-reales.md)). SW v963.
 
@@ -32,13 +35,10 @@ Limpiar la foto antes de leer y entender cualquier cuenta por su código o sus r
 Al registrar desde un recibo, el documento se guarda (casilla marcada) y el movimiento lo abre con "Ver el documento" (ADR 232 D6). SW v960.
 
 **MEJ.4 - los pagos que avisa tu banco, 2026-12-18**
-Pegar o compartir (Android) el mensaje del banco: Finko propone el gasto o el ingreso, sin IA ni nube ([ADR 231](DECISIONS/231-los-pagos-que-avisa-tu-banco.md)). SW v959.
+Pegar o compartir (Android) el mensaje del banco: Finko propone el movimiento, sin IA ni nube ([ADR 231](DECISIONS/231-los-pagos-que-avisa-tu-banco.md)). SW v959.
 
 **LEC.5a - guardar documentos en el teléfono, 2026-12-18**
-Guardar un documento sin registrar nada; "Tus documentos" para verlo, descargarlo o borrarlo ([ADR 232](DECISIONS/232-guardar-documentos-en-el-telefono.md)). SW v960.
-
-**LEC.4c - pagar un gasto fijo desde un recibo, 2026-12-18**
-"¿Qué gasto fijo pagaste?" y "Pago de X" con el valor del recibo, que se corrige; el fijo conserva su valor (ADR 228 D9). Cierra la Etapa 4. SW v958.
+Guardar un documento sin registrar nada; "Tus documentos" para verlo o borrarlo ([ADR 232](DECISIONS/232-guardar-documentos-en-el-telefono.md)). SW v960.
 
 ---
 

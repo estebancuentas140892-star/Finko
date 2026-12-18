@@ -241,3 +241,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 231 | [Los pagos que avisa tu banco (Etapa 4 de la nueva etapa de mejoras)](231-los-pagos-que-avisa-tu-banco.md) | Vigente |
 | 232 | [Guardar documentos en el teléfono](232-guardar-documentos-en-el-telefono.md) | Vigente |
 | 234 | [Leer documentos reales: limpiar la foto y entender cualquier cuenta](234-leer-documentos-reales.md) | Vigente |
+| 235 | [Recordatorios en el calendario del teléfono (MEJ.6)](235-recordatorios-en-el-calendario-del-telefono.md) | Vigente |

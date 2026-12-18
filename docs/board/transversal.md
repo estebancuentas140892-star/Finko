@@ -32,7 +32,7 @@
 
 #### MEJ - Nueva etapa de mejoras (pedido de Esteban del 2026-12-17)
 - Prioridad  : alta
-- Estado     : MEJ.1 a MEJ.4 cerradas (2026-12-17 y 18, [ADR 226](../DECISIONS/226-proteger-y-arrancar-bien.md), [227](../DECISIONS/227-primera-cuenta-e-ingresos.md), [229](../DECISIONS/229-tu-letra-y-tus-categorias.md) y [231](../DECISIONS/231-los-pagos-que-avisa-tu-banco.md)); siguen MEJ.5 a MEJ.8, una a la vez, cada una con su ADR
+- Estado     : MEJ.1 a MEJ.4 y MEJ.6 cerradas (2026-12-17 y 18, [ADR 226](../DECISIONS/226-proteger-y-arrancar-bien.md), [227](../DECISIONS/227-primera-cuenta-e-ingresos.md), [229](../DECISIONS/229-tu-letra-y-tus-categorias.md), [231](../DECISIONS/231-los-pagos-que-avisa-tu-banco.md) y [235](../DECISIONS/235-recordatorios-en-el-calendario-del-telefono.md)); siguen MEJ.5, MEJ.6b, MEJ.7 y MEJ.8, una a la vez, cada una con su ADR
 - Área       : ambos
 - Objetivo   : las mejoras del pedido, en el orden del plan aprobado (documento "Finko: auditoría y plan de la nueva etapa de mejoras", cinco decisiones aprobadas en una tarjeta).
 - Secciones  : varias, según la etapa
@@ -41,7 +41,7 @@
 - Modelo     : capacidad alta, esfuerzo medio
 - Qué falta  :
   1. MEJ.5 Informes: Excel y después PDF con generador propio, marcados como generados por Finko y no como extracto del banco.
-  2. MEJ.6 Recordatorios: archivo de calendario (.ics) con fecha, hora, concepto, repetición y aviso previo; MEJ.6b, Web Push por Supabase solo con cuenta en la nube (reabre el ADR 066 D1).
+  2. MEJ.6b Web Push por Supabase solo con cuenta en la nube (reabre el ADR 066 D1); en iPhone, además, con Finko en la pantalla de inicio.
   3. MEJ.7 Adjuntos: fotos y documentos en el teléfono (IndexedDB) para gastos, deudas y cuentas, sobre el almacén de documentos del escáner de recibos si ya está hecho (una sola base); la nube, con tope por persona, después (ADR nuevo).
   4. MEJ.8 Pulido visual: íconos e indicadores con Tino al frente; el texto que no cabe se desplaza solo, con movimiento reducido.
 
