@@ -22,6 +22,7 @@ import { primerGastoDe } from './logic.js';
 import { hoy } from '../../infra/utils.js';
 import { renderBannerProposito } from '../../ui/proposito.js';
 import { alternarMontosOcultos } from '../../infra/privacidad.js';
+import { verAnalisisCompleto } from './esencial.js';
 
 // Secciones cuyos cambios requieren re-analisis.
 // CFG.2a suma `ingresos` e `ingresosPuntuales`: el criterio "Ingresos brutos"
@@ -154,6 +155,25 @@ export function initAnalisis() {
     EventBus.emit('porPagar:ver-compromiso', { id: el?.dataset?.id });
   });
 
+  // NIV.1 (ADR 230 D7): en Principiante, "Ver el análisis completo" abre el
+  // de siempre y la franja de arriba vuelve a las tres respuestas. El foco va
+  // al control que lleva de vuelta, que el repintado recrea.
+  registrarAccion('analisis-ver-completo', () => {
+    verAnalisisCompleto(true);
+    renderSmart(renderAnalisis, 'analisis');
+    document.querySelector('#panel-analisis [data-action="analisis-ver-esencial"]')?.focus();
+  });
+  registrarAccion('analisis-ver-esencial', () => {
+    verAnalisisCompleto(false);
+    renderSmart(renderAnalisis, 'analisis');
+    document.querySelector('#panel-analisis [data-action="analisis-ver-completo"]')?.focus();
+  });
+  // Elegir otro nivel en Ajustes vuelve a la vista de ese nivel.
+  EventBus.on('nivel:cambio', () => {
+    verAnalisisCompleto(false);
+    renderSmart(renderAnalisis, 'analisis');
+  });
+
   registrarAccion('analisis-saldo-visibilidad', () => {
     alternarMontosOcultos('analisis');
     save();
@@ -171,6 +191,8 @@ export function initAnalisis() {
   // Re-render al navegar a #analisis (sin esto la sección aparece vacía
   // hasta que cambien datos relevantes).
   window.addEventListener('hashchange', () => {
+    // "Ver el análisis completo" vale mientras se esté en Análisis (NIV.1).
+    if ((location.hash.slice(1) || 'dash') !== 'analisis') verAnalisisCompleto(false);
     renderBannerProposito('analisis', S.gastos.length > 0);
     renderSmart(renderAnalisis, 'analisis');
   });

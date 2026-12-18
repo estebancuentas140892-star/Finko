@@ -282,6 +282,7 @@ Los eventos del sistema (verificados el 2026-10-24):
 | `familia:agregar` | `ui/quien-usa.js` ("Agregar un niño") | `config/familia.js` (abre el alta) |
 | `nino:vista` | `aprende/index.js` (cierre del niño) | `nino/index.js` (cambia de pantalla) |
 | `gasto:registrar` | `config/familia.js` (mesada, premio) | `gastos/index.js` (guarda y descuenta) |
+| `nivel:cambio` | `infra/nivel.js` (`elegirNivel()`, NIV.1) | `analisis/index.js` (vista del nivel) |
 
 `distribucion:aplicar` es el ejemplo canónico de orquestación cross-dominio sin acoplar dominios: `tesoreria` no importa `metas` ni `apartados`, solo emite un evento con la lista de `items`; cada dominio destino decide si le corresponde algo y lo aplica.
 

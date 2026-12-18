@@ -1,0 +1,42 @@
+# Ficha de contexto: Niveles de experiencia
+
+> Revisado: 2026-12-17 (NIV.1).
+
+> Cómo Finko se adapta a cuánto sabe la persona de finanzas: Principiante, Intermedio y Avanzado sobre los mismos datos. Iniciativa NIV, [ADR 230](../DECISIONS/230-niveles-de-experiencia.md). Reglas de uso y plantilla en [`README.md`](README.md).
+>
+> **Qué NO buscar acá:** el perfil del niño (otra app, sin nivel: [`nino.md`](nino.md)); las pantallas completas de Análisis y Ajustes (sus fichas: [`analisis.md`](analisis.md) y [`configuracion.md`](configuracion.md)).
+
+---
+
+## Niveles de experiencia (NIV, [ADR 230](../DECISIONS/230-niveles-de-experiencia.md))
+
+- **Objetivo**          : que cada persona vea Finko con la profundidad que le sirve, sin tres apps, sin datos distintos y sin bloquear funciones. El nivel decide qué se muestra primero, nunca qué se guarda.
+- **Estado actual**     : en evolución (tarjeta NIV). **NIV.1 cerrada (2026-12-17)**: el dato y la tabla, elegir al empezar y en Ajustes, Novedades para quien ya usaba Finko y Análisis en Principiante ("tu mes en tres respuestas"). Avanzado ve por ahora lo mismo que Intermedio y Ajustes lo dice.
+- **Verificado contra** : commit de NIV.1 (2026-12-17, SW v953).
+
+**Dónde vive**
+
+| Pieza | Archivo | Ancla | Nota |
+|---|---|---|---|
+| Los tres niveles, la tabla y el evento (D1, D3, D6) | `modules/infra/nivel.js` | `NIVELES`, `NIVEL_POR_DEFECTO`, `NIVEL_AL_EMPEZAR`, `_PIEZAS`, `ve()`, `nivelActual()`, `datosNivel()`, `elegirNivel()` | única fuente: una sección pregunta con `ve(pieza)` y no lee `S.config.nivel` directo |
+| El dato | `modules/core/state.js` | `config.nivel` en `createInitialState()` | `'intermedio'`; ausente o raro se lee igual (D5). Sin bump de schema |
+| Elegir al empezar (D4) | `modules/ui/onboarding.js` | `htmlPasoNivel()`, acción `onboarding-nivel`, `_despuesDelNivel()`; `_onSubmitPaso2` guarda `NIVEL_AL_EMPEZAR` | después de los documentos y antes de la primera cuenta (ADR 227 D3); "Lo elijo después" no lleva `data-nivel` |
+| "Cómo ves Finko" en Ajustes (D4) | `modules/dominio/config/view.js` / `index.js` | `_renderNivel()`, fila `nivel` en "Tú y tu familia" (teléfono), bloque en "Tu cuenta" (escritorio); acción `config-nivel` → `_elegirNivel()` | CSS `.config-nivel*` en `styles/components/config.css` |
+| Novedades para quien actualiza (D5) | `modules/core/constants.js` | `NOVEDADES_POR_VERSION[953]` "Finko a tu medida" | quien llega nuevo arranca al día y no la ve |
+| Análisis en Principiante (D7) | `modules/dominio/analisis/logic.js` / `esencial.js` / `view.js` / `index.js` | `tuMesEnTresRespuestas()`; `htmlTuMesEsencial()`, `fraseBalanceEsencial()`, `htmlVolverAEsencial()`, `verAnalisisCompleto()`; rama al inicio de `renderAnalisis()`; acciones `analisis-ver-completo` y `analisis-ver-esencial`, escucha `nivel:cambio` | CSS `.ana-esencial*` al final de `styles/components/analysis.css`, el mismo en teléfono y escritorio |
+
+**Recursos**: `S.config.nivel`; evento `nivel:cambio` (`{ nivel }`); íconos `i-ahorro`, `i-presupuesto`, `i-bar-chart`; Tino `explica`; tokens `--fk-cat-*-barra` para las barras de categoría (por la propiedad `--tramo`).
+
+**Dependencias y relaciones**: `infra/nivel.js` usa `save()` y `EventBus`. Lo leen Análisis, Ajustes y el onboarding. Ajustes repinta todo con `renderAll()`; Análisis además vuelve a la vista del nivel al oír `nivel:cambio`. `config.nivel` viaja a la nube con el resto de `config` (sin el PIN, ADR 096).
+
+**Riesgos**:
+- Una pieza que no está en `_PIEZAS` se ve en todos los niveles. Al sumar una pantalla por nivel, agregar su pieza ahí; si no, Principiante la ve igual que Intermedio.
+- "Ver el análisis completo" es estado del módulo (`_verCompleto`) y se apaga al salir de `#analisis` en el `hashchange`. Si Análisis gana otra forma de entrar sin cambiar el hash, revisar que no quede abierto.
+- Un e2e que recorra el onboarding tiene que tocar el paso del nivel (`smoke.test.js`, `primera-cuenta-e-ingresos.test.js`).
+- "¿Cuánto te entró?" suma `S.ingresosPuntuales`: un ingreso fijo cuenta cuando queda registrado como recibido, no cuando se espera.
+
+**Cambios pendientes**: ninguno conocido fuera de la tarjeta NIV (NIV.2 a NIV.5).
+
+**Cambios realizados**: 2026-12-17 NIV.1: la base, elegir el nivel y Análisis en Principiante (detalle en CHANGELOG).
+
+**Observaciones**: el ADR 230 acota el ADR 003 en Avanzado (desde NIV.3) y reabre la nota 1 del D3 del ADR 024 (el ingreso como flujo en Análisis; en NIV.1, solo en Principiante). Respeta el ADR 087: el panel de Avanzado irá en Análisis con un enlace desde Inicio.
