@@ -2,7 +2,7 @@
 
 **Estado:** Aceptada. D1 a D3 aplicadas en MES.1 (2026-12-18, SW v964).
 **Fecha:** 2026-12-18
-**Autores:** la usuaria (pedido: en diciembre seguían apareciendo sus ingresos de noviembre; quiere que al empezar cada mes se vea solo lo del mes, y lo anterior en Movimientos; delegó las decisiones de detalle); Claude Opus 5.5 (diseño e implementación).
+**Autores:** la persona que usa Finko (pedido: en diciembre seguían apareciendo sus ingresos de noviembre; quiere que al empezar cada mes se vea solo lo del mes, y lo anterior en Movimientos; delegó las decisiones de detalle); Claude Opus 5.5 (diseño e implementación).
 **Relación:** **Acota** el [ADR 098](098-finko-movil-2-primera-entrega.md) D7: la lista de ingresos de una vez de Mis cuentas ya no es "completa en escritorio", es la del mes. **Desarrolla** el [ADR 069](069-bloque-gastos-en-la-barra-movil.md) D8 (el reloj del bloque Gastos). Sin cambio de schema (`fk_v1` sigue en v60).
 
 ---
