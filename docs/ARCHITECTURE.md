@@ -452,7 +452,7 @@ El dashboard (`#dash`) no tiene carpeta propia en `modules/dominio/`: es una com
 | Aprende (`#aprende` y `#modal-leccion`) | `aprende/` | los 3 estándar + `lecciones/` | `aprende.css`; overlay en `modals.css` | `aprende.test.js` |
 | Logros (se calculan y se guardan en silencio, ADR 101) | `logros/` | `index.js` + `logic.js` | `nudges.css` (bloque LOGRO TOAST) | `logros.test.js` |
 | Panel de avisos de Inicio | `resumen/` | `index.js` + `view.js` | `domain.css` | `render.test.js` |
-| Movimientos (card "Actividad reciente" en Inicio + ruta `#movimientos` sin ícono de nav) | `movimientos/` | los 3 estándar (TX.8a panel, TX.8b vista completa, [ADR 028](DECISIONS/028-inicio-centro-de-control.md)) | `domain.css` (ACTIVIDAD-RECIENTE, MOVIMIENTOS), `atoms.css` (`.list-item__amount--ingreso`) | `movimientos.test.js` |
+| Movimientos (card "Actividad reciente" en Inicio + ruta `#movimientos` sin ícono de nav) | `movimientos/` | los 3 estándar (TX.8a panel, TX.8b vista completa, [ADR 028](DECISIONS/028-inicio-centro-de-control.md)), más `extracto*.js` | `domain.css` (ACTIVIDAD-RECIENTE, MOVIMIENTOS), `atoms.css` (`.list-item__amount--ingreso`) | `movimientos.test.js` |
 
 ### 13.4 Índice de estilos por widget (`styles/components/`)
 

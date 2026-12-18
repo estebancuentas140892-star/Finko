@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(movimientos): MEJ.5a, el extracto de Finko en PDF · 2026-12-18
+
+[ADR 235](DECISIONS/235-el-extracto-de-finko.md) (revierte en parte el ADR 138 D3), ficha [movimientos](contexto/movimientos.md). Esteban pidió un extracto propio con aspecto profesional, tomando su extracto del banco como ejemplo, y aprobó la propuesta "Extracto de Finko".
+- **Desde cada mes de Movimientos**, junto a "Descargar para Excel": el mes entero y todas las cuentas, sin mirar los filtros, porque un extracto filtrado no cuadra con el saldo.
+- **Cuadra sin guardar saldos de cierre:** el saldo al empezar es el de hoy menos lo que hicieron las filas posteriores (ADR 143). Empezaste + entró - salió = terminaste, y el saldo total corre fila por fila.
+- **Generador propio** (`infra/pdf-escritor.js`): PDF 1.4 con Helvetica (sin fuentes incrustadas, pocos KB), métricas AFM para alinear cifras y el isotipo leído del sprite. Se descartaron jsPDF, pdf-lib y `window.print()`.
+- **El 4x1000 aparte** en "En qué se fue tu dinero", para que las categorías sumen lo que salió; lo de metas y reservas cuenta como salida; un traslado entre cuentas propias no suma, solo su costo. El mes en curso llega hasta hoy ("Hoy tienes").
+- **Dice que lo hizo Finko** en cada pie y en un recuadro final: no es un documento bancario ni una certificación.
+- Tests: 25 unitarios y 3 E2E (escritorio, teléfono y con un filtro puesto). Falta probar la descarga en un iPhone con la app instalada. SW v964.
+
 ### feat(documentos): LEC.6a, leer documentos reales · 2026-12-18
 
 [ADR 234](DECISIONS/234-leer-documentos-reales.md), ficha [documentos](contexto/documentos.md). Los primeros documentos reales de Esteban: una foto de notaría ilegible y dos cuentas en PDF que salían como contrato.
@@ -363,36 +373,4 @@ La app no cambia para quien la usa: se va solo código que ninguna pantalla carg
 - **El dato** suma `lugar` y `espacio`; el de AH.9 se lee sin migrar (con nombre, separado). El motor de preguntas gana `data-sigue-a`, `data-opcional-elige`, `data-saltar` en un opcional y `[data-papel-sub]`.
 - **Pruebas**: `guardado-en.test.js` (unitaria y E2E reescritas: el flujo de Nequi, Nu, Davivienda, Efectivo, el cambio de entidad, "Quitar", escritorio, y axe con zonas de 44 px a 320 y 393 px en los dos temas, con la letra al 115 %); el motor en `preguntas.test.js`. El escritorio muestra los pasos juntos.
 
-### feat(inversiones): AHO.4h, registrar una inversión con la tarjeta viva · 2026-12-06
-
-[ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md) D15. Fichas: [`contexto/inversion.md`](contexto/inversion.md). SW v918. Bajo 1024px, registrar y editar una inversión dejan las preguntas sin vista previa: lo que pusiste y lo que pone el tiempo, en la misma barra. Con AHO.4h, AHO.4 queda aplicada entera.
-
-- **Las cinco clases en tejas** (CDT, Fondo, Acciones, Cripto, Otro) con su ícono de Finko y una línea que las distingue; elegir avanza al nombre, que se escribe en la tarjeta, y a la cifra, con el teclado de Finko.
-- **"¿De dónde salió el dinero?"**: cada cuenta con lo que le quedaría ("Te quedan $2.460.000"); la que no alcanza, en ámbar y sin elegirse ("No alcanza · tiene $1.230.000"); "Ya la tenía", punteada, no mueve tus cuentas y va primero si la fecha de inicio es de hace más de 30 días.
-- **La tasa y el plazo desde "Agrega si quieres"**: la tasa con un teclado de coma decimal ("10,2 % EA"), el plazo con uno de meses; la barra suma lo del tiempo rayado y la línea dice "+$474.300 · Al vencer tendrás $5.474.300". Sin tasa o sin plazo, la tarjeta dice "Sin tasa, no se proyecta".
-- **Lista**: "Al vencer, el 6 de dic de 2027" con lo que tendrás en grande, "Es un cálculo con tu tasa, no una promesa." y la tasa, el plazo y el origen en fichas. Al editar, el origen se lee y no se toca.
-- **El aviso** dice "Guardaste CDT Bancolombia" y cómo queda la cuenta, con "Deshacer". El ojo tapa los saldos de las cuentas, no la cifra que escribes.
-- **Pruebas**: `ahorro-inversion-nueva.test.js` (nueva); a 320 px con la letra al 130 % y en axe con zonas de 44 px en los dos temas; unitarias de la tarjeta, el origen, el aviso, la tasa con coma y los teclados de número. El escritorio sigue con su formulario.
-
-### feat(apartados): AHO.4g, aportar a una reserva y "Ya la usé" con la tarjeta viva · 2026-12-06
-
-[ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md) D11. Fichas: [`contexto/apartados.md`](contexto/apartados.md). SW v917. Bajo 1024px, aportar a una reserva deja la hoja de ADR 133 D4 y "Ya la usé" deja la confirmación: entrar y salir se ven distintos.
-
-- **Aportar es el patrón del aporte a una meta**: la tarjeta verde con la teja de la reserva, "Aportas", "SOAT · para el 15 de marzo" y la cifra; la barra con lo que llevas lleno, lo que suma el aporte rayado y la rayita de hoy; una línea: "Te pones al día · después te faltan $X", "Sigues un aporte atrás" o "Con esto la reúnes completa".
-- **Un toque**: "Te toca" (lo de este período) viene puesto, "Lo que falta" la completa y "Sale de" ya está elegido (donde la guardas); si no alcanza, "Elegir otra cuenta". El aviso dice cuánto llevas, con "Deshacer".
-- **"Ya la usé" es una hoja corta en tinta y coral**: "Sale de la reserva", "−$520.000", la barra vacía y punteada ("Tenías $520.000" · "Queda en $0"), "Empieza otra vez para el 15 de marzo de 2028: se repite cada año." y "Queda como gasto en Otros y no toca tus cuentas."; "Sí, ya la usé" y "Cancelar". El aviso trae "Deshacer" (borra el gasto y devuelve la reserva).
-- **El ojo** tapa los pesos que ya existen (lo que llevas, lo que sale), no la cifra que escribes.
-- **Pruebas**: `ahorro-reserva-aportar.test.js` (nueva); MV2.30 aporta con el teclado de Finko; a 320 px con la letra al 130 % y en axe con zonas de 44 px en los dos temas. El escritorio sigue con su formulario y su confirmación.
-
-### feat(apartados): AHO.4f, reserva nueva con la tarjeta viva y los íconos de Finko · 2026-12-06
-
-[ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md) D10. Fichas: [`contexto/apartados.md`](contexto/apartados.md). SW v916. Bajo 1024px, "Nueva reserva" deja el formulario de preguntas de ADR 133 D7 y es la tarjeta viva de reservas.
-
-- **Las plantillas en tejas con íconos de Finko**: seis a la vista (SOAT, Impuestos, Impuesto predial, Útiles y uniformes, Regalos, Navidad), "14 más" (abre las demás) y "Escribir otro" (el nombre se escribe en la tarjeta). Tocar una pone el nombre y el ícono y sigue. La teja de la tarjeta se toca para elegir otro pago.
-- **El dato del ícono cambia de forma**: `PLANTILLAS_APARTADO` guarda el nombre de un ícono de Finko (`c-carro`, `i-star`), no un emoji, también en escritorio; los emoji ya guardados se siguen leyendo. "Escribir otro" guarda `i-apartados`.
-- **La tarjeta**: "Un pago que ya sabes que llega" hasta que hay nombre; "Necesitas" con la cifra mientras se escribe cuánto (sin fichas); con el día, el camino: "4 aportes de $130.000 · uno al mes". "Cada mes" sale de tu cobro y se toca en la tarjeta para cambiarlo.
-- **Completa, la tarjeta es el resumen**: las fichas de la cifra, la fecha y "Cada mes"; "Agrega si quieres" con dónde lo guardas y la nota; "Crear reserva". El aviso: "Creaste la reserva SOAT" · "Tu primer aporte: $130.000 el 5 de enero", con "Deshacer".
-- **El motor**: el evento `preguntas:medir` vuelve a medir si la tarjeta cabe (lo usa "14 más"); la teja ancha de `ui/tejas.js` también en las plantillas ("Mantenimiento del vehículo" toma la fila).
-- **Pruebas**: `ahorro-reserva-nueva.test.js` (reemplaza MV2.30 de `movil-mv2.test.js`); a 320 px con la letra al 130 % y en axe con zonas de 44 px en los dos temas. Editar una reserva y el escritorio siguen con su formulario.
-
-> Las entradas del 1 al 5 de diciembre viven en [`changelog/2026-12.md`](changelog/2026-12.md) (rotaciones forzadas, AHO.4d, ENT.2, GUI.6c, IND.2a y LEC.4c).
+> Las entradas del 1 al 5 de diciembre y las primeras del 6 (AHO.4f a AHO.4h) viven en [`changelog/2026-12.md`](changelog/2026-12.md) (rotaciones forzadas, AHO.4d, ENT.2, GUI.6c, IND.2a, LEC.4c y MEJ.5a).

@@ -687,8 +687,14 @@ function _renderEntrada(entrada) {
     return `<div class="movimientos-dia" role="presentation"><span>${_esc(entrada.label)}</span>${entrada.total ? `<span class="movimientos-dia__total">${entrada.total}</span>` : ''}</div>`;
   }
   return entrada.tipo === 'divisor'
-    ? `<div class="movimientos-mes"><span class="movimientos-mes__nombre">${_esc(entrada.label)}</span>${entrada.total ? `<span class="movimientos-mes__total">${entrada.total}</span>` : ''}${_botonDescargarMes(entrada)}</div>`
+    ? `<div class="movimientos-mes"><span class="movimientos-mes__nombre">${_esc(entrada.label)}</span>${entrada.total ? `<span class="movimientos-mes__total">${entrada.total}</span>` : ''}${_botonExtractoMes(entrada)}${_botonDescargarMes(entrada)}</div>`
     : _renderMovimientoItem(entrada.mov);
+}
+
+/** MEJ.5 (ADR 235 D1): el extracto del mes en PDF, junto a "Descargar para Excel". */
+function _botonExtractoMes({ label, clave }) {
+  if (!clave) return '';
+  return `<button type="button" class="btn btn-ghost btn-icon btn-sm movimientos-mes__descargar" data-action="movimientos-extracto-mes" data-mes="${_esc(clave)}" aria-label="Extracto de ${_esc(label)} en PDF" title="Extracto en PDF"><svg class="icon" aria-hidden="true"><use href="#i-doc"></use></svg></button>`;
 }
 
 /** REV.3a: descargar el mes para Excel, junto a su total. */

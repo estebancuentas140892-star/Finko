@@ -677,7 +677,7 @@ export function movimientosCompletos(fuentes = {}) {
 export const COLUMNAS_EXCEL = ['Fecha', 'Descripción', 'Categoría', 'Cuenta', 'Entrada', 'Salida'];
 
 /** Qué es la fila cuando no es un gasto con categoría: la columna Categoría no queda vacía. */
-const _CATEGORIA_POR_TIPO = {
+export const CATEGORIA_POR_TIPO = Object.freeze({
   gasto:         'Gasto',
   ingreso:       'Ingreso',
   aporte:        'Ahorro',
@@ -687,7 +687,7 @@ const _CATEGORIA_POR_TIPO = {
   recibido:      'Préstamo recibido',
   ajuste:        'Ajuste de saldo',
   avance:        'Avance de tarjeta',
-};
+});
 
 /**
  * Las filas de un mes para Excel (REV.3a), de la más vieja a la más reciente,
@@ -716,7 +716,7 @@ export function filasDelMesParaExcel(movimientos, prefijoMes, cuentas = []) {
       return {
         Fecha:         m.fecha,
         'Descripción': m.direccion === 'neutro' ? `${desc}: ${f(monto)}` : desc,
-        'Categoría':   m.categoria || _CATEGORIA_POR_TIPO[m.tipo] || '',
+        'Categoría':   m.categoria || CATEGORIA_POR_TIPO[m.tipo] || '',
         Cuenta:        m.tipo === 'transferencia' ? '' : nombreCuenta(m.cuentaId),
         Entrada:       m.direccion === 'ingreso' ? monto : '',
         Salida:        m.direccion === 'egreso' ? monto : '',

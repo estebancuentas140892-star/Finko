@@ -3430,6 +3430,10 @@ button.chip:focus-visible {
   margin-block: calc(-1 * var(--fk-space-2));
   color: var(--fk-text-muted);
 }
+/* MEJ.5 (ADR 235 D1): el extracto en PDF va pegado a "Descargar para Excel". */
+.movimientos-mes .movimientos-mes__descargar + .movimientos-mes__descargar {
+  margin-inline-start: calc(-1 * var(--fk-space-3));
+}
 .movimientos-resumen {
   margin: 0 0 var(--fk-space-2);
   font-size: var(--fk-text-sm);
