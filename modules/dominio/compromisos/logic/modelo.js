@@ -8,7 +8,7 @@
 
 import { leerDecimal, pesosDe, esCodigoMoneda, infoMoneda, MONEDA_BASE } from '../../../infra/monedas.js';
 import { FRECUENCIAS, CATEGORIAS_AGENDA_NO_ESENCIALES, CATEGORIAS_DEUDA, CATEGORIAS_DEUDA_PERSONAL, ICONOS_CATEGORIA_PERSONALIZADA, esCategoriaAgenda } from '../../../core/constants.js';
-import { ocurrenciasEnRango } from '../../../infra/vencimientos.js';
+import { ocurrenciasEnRango, etapaDelFijo } from '../../../infra/vencimientos.js';
 import { marcaEnCategoriaAgenda, marcaPorId } from '../../../infra/marcas.js';
 import { pareceTarjeta, limpiarLlave, errorFormatoLlave, esTipoLlave } from '../../../infra/llaves.js';
 
@@ -133,12 +133,15 @@ export function compromisosActivos(compromisos) {
  * - Para deudas (entidad/personal): `cuotaMensual` ya es lo que se paga al mes.
  *
  * @param {import('../../../core/state.js').Compromiso} compromiso
+ * @param {string} [hoyISO] el día que se mira (inyectable).
  * @returns {number} COP / mes equivalente.
  */
-export function calcularCompromisoMensual(compromiso) {
+export function calcularCompromisoMensual(compromiso, hoyISO = _isoLocal(new Date())) {
   if (esDeuda(compromiso.tipo)) {
     return Number(compromiso.cuotaMensual) || 0;
   }
+  // ETP.1 (ADR 235 D7): un fijo en pausa o terminado hoy no cuesta este mes.
+  if (etapaDelFijo(compromiso, hoyISO).estado !== 'activo') return 0;
   const factor = FACTOR_MENSUAL[compromiso.frecuencia] ?? 0;
   return (compromiso.monto ?? 0) * factor;
 }

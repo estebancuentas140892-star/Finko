@@ -110,10 +110,65 @@ export function ocurrenciasEnMes(item, year, month) {
   // (el Calendario no pinta un pago que todavía no empieza). Sin ella, como
   // siempre: el ciclo no mira el alta.
   const fi = dias.length > 0 ? _parseFechaISO(fechaLocalISO(item.fechaInicio)) : null;
-  if (!fi) return dias;
-  const meses = (year - fi.year) * 12 + (month - fi.month);
-  if (meses < 0) return [];
-  return meses === 0 ? dias.filter(d => d >= fi.day) : dias;
+  let out = dias;
+  if (fi) {
+    const meses = (year - fi.year) * 12 + (month - fi.month);
+    if (meses < 0) return [];
+    if (meses === 0) out = dias.filter(d => d >= fi.day);
+  }
+  // ETP.1 (ADR 235 D1): nada cae después del último pago ni dentro de una
+  // pausa. Como el primer pago, se filtra acá y todo el motor lo hereda
+  // (Calendario, Por pagar, lo vencido, los avisos, la distribución).
+  if (out.length === 0) return out;
+  const fin = fechaLocalISO(item.fechaFin);
+  const pausas = pausasDelFijo(item);
+  if (!fin && pausas.length === 0) return out;
+  return out.filter(d => !_fueraDeEtapa(_iso(new Date(year, month, d)), fin, pausas));
+}
+
+// ── ETAPAS: PAUSAS Y ÚLTIMO PAGO (ETP.1, ADR 235) ────────────────
+
+/** true si la fecha cae después del último pago o dentro de una pausa. */
+function _fueraDeEtapa(iso, fin, pausas) {
+  if (fin && iso > fin) return true;
+  return pausas.some(p => iso >= p.desde && (!p.hasta || iso <= p.hasta));
+}
+
+/**
+ * Las pausas de un fijo, legibles y en orden (ETP.1, ADR 235 D1): cada una
+ * `{ desde, hasta }` en 'YYYY-MM-DD'; `hasta` null es "hasta que lo
+ * reactives". Lo que no se puede leer se ignora: nunca rompe el calendario.
+ *
+ * @param {{ pausas?: unknown }} item
+ * @returns {Array<{ desde: string, hasta: string|null }>}
+ */
+export function pausasDelFijo(item) {
+  if (!item || !Array.isArray(item.pausas)) return [];
+  return item.pausas
+    .map(p => ({ desde: fechaLocalISO(p?.desde), hasta: p?.hasta ? fechaLocalISO(p.hasta) : null }))
+    .filter(p => p.desde && (p.hasta === null || p.hasta >= p.desde))
+    .sort((a, b) => a.desde.localeCompare(b.desde));
+}
+
+/**
+ * En qué etapa está un fijo hoy (ETP.1, ADR 235 D2): `'terminado'` después
+ * de su último pago, `'pausado'` dentro de una pausa (con `hasta`, el último
+ * día de la pausa, o null si es hasta reactivarlo) y `'activo'` el resto.
+ * `proxima` es la pausa programada más cercana que todavía no empieza.
+ *
+ * @param {{ fechaFin?: string|null, pausas?: unknown }} item
+ * @param {string} hoyISO 'YYYY-MM-DD'
+ * @returns {{ estado: 'activo'|'pausado'|'terminado', hasta: string|null, fin: string|null, proxima: { desde: string, hasta: string|null }|null }}
+ */
+export function etapaDelFijo(item, hoyISO) {
+  const fin = item && typeof item === 'object' ? fechaLocalISO(item.fechaFin) : null;
+  const pausas = pausasDelFijo(item);
+  const hoyCorto = String(hoyISO ?? '').slice(0, 10);
+  const proxima = pausas.find(p => p.desde > hoyCorto && (!fin || p.desde <= fin)) ?? null;
+  if (fin && hoyCorto > fin) return { estado: 'terminado', hasta: null, fin, proxima: null };
+  const actual = pausas.find(p => p.desde <= hoyCorto && (!p.hasta || p.hasta >= hoyCorto));
+  if (actual) return { estado: 'pausado', hasta: actual.hasta, fin, proxima };
+  return { estado: 'activo', hasta: null, fin, proxima };
 }
 
 /** Los días del ciclo de un item en un mes, sin mirar su primer pago. */

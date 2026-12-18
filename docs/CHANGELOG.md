@@ -12,6 +12,19 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(gastos): ETP.1, gastos fijos por etapas · 2026-12-18
+
+[ADR 235](DECISIONS/235-gastos-fijos-por-etapas.md), ficha [gastos-fijos](contexto/gastos-fijos.md). Pedido de Linay: el transporte escolar de enero a junio, Netflix un mes sin pagar, pausar y reactivar sin borrar el fijo.
+- **Dos campos opcionales en el fijo, sin migración:** `fechaFin` y `pausas` (`hasta` null es "hasta que lo reactives"). El motor (`ocurrenciasEnMes`) los filtra junto al primer pago: el Calendario, lo vencido, los avisos y la distribución dejan de ver esos días sin cambios propios.
+- **"Pausar o terminar" en la ficha del fijo:**
+  - "Saltar el pago del X": una pausa de un día, el del próximo vencimiento.
+  - "Reactivar ahora": la pausa de hoy termina ayer.
+  - Plegado: pausar por fechas y "Último pago"; terminado, "Volver a pagarlo".
+  - Las pausas programadas se listan con "Quitar", y cada cambio trae "Deshacer".
+- **Por pagar:** el fijo en pausa o terminado va al grupo "En pausa", sin círculo, y no suma a lo que falta. Lo vencido antes de la pausa se sigue debiendo. `calcularCompromisoMensual` da 0 ese mes (suscripciones, Análisis, plan de deudas).
+- **La X de la hoja** queda encima del papel al desplazar la ficha (como en la ficha de la meta).
+- Tests: 23 unitarios (`etapas-fijo`, `etapas-fijo-vista`) y 2 E2E (`etapas-fijo`); `a11y-gastos` revisa la sección desplegada. SW v965 (v964 queda para PR 14).
+
 ### feat(documentos): LEC.6a, leer documentos reales · 2026-12-18
 
 [ADR 234](DECISIONS/234-leer-documentos-reales.md), ficha [documentos](contexto/documentos.md). Los primeros documentos reales de Esteban: una foto de notaría ilegible y dos cuentas en PDF que salían como contrato.
@@ -333,66 +346,4 @@ La app no cambia para quien la usa: se va solo código que ninguna pantalla carg
 - **"Sin plazo fijo · 0"** en el plazo de la inversión, desde su ayuda. Los meses del fondo ya eran fichas (AHO.4).
 - **Pruebas**: unitarias de `cantidadEnPalabras` y la barra; `teclado-cantidad.test.js` (3 E2E: unidad y lectura, el tope de 600, la ficha del plazo, axe).
 
-### feat(captura): ENT.2, el teclado de porcentaje para las tasas, con su unidad y el aviso de la tasa baja · 2026-12-06
-
-[ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md) D5 y D6. Fichas: [`contexto/entrada.md`](contexto/entrada.md). SW v921. Segunda rebanada del lienzo "Finko · Un teclado para cada dato": las tasas abrían el teclado decimal del teléfono.
-
-- **La coma en el lugar de "000"** en la tasa de una deuda con entidad, "Te cobra interés" de una persona, el interés de Me deben y la tasa de la inversión. El "%" y la unidad ("% E.A.", "% al mes") aparecen con la primera tecla y la lectura dice "por ciento efectivo anual"; el interés mensual de una deuda suma su equivalencia anual.
-- **Se ve con coma, se guarda con punto**: el formulario entrega "28.5" en el evento `formdata`; validar y normalizar no cambian. La coma se apaga al escribirla y los números con los decimales llenos (2 en deudas, 1 en Me deben).
-- **0,28 % E.A. en una entidad** pone el renglón en ámbar con "Usar 28 %" o "Dejar 0,28 %"; nunca corrige solo.
-- La inversión queda en E.A. con 2 decimales (su tarjeta ya decía "10,2 % EA") y su ficha "Es variable · 0 %".
-- **Pruebas**: unitarias de la lectura, los decimales, las teclas apagadas, `FormData` y `avisoTasaBaja`; `teclado-porcentaje.test.js` (3 E2E: guardada como 0.285, el aviso con sus dos botones, Me deben con un decimal, axe). `inversiones.test.js` espera el modo nuevo.
-
-### feat(captura): ENT.1, una sola bandeja para el teclado de Finko, con "Ocultar" y la barra recogida · 2026-12-06
-
-[ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md) D1 a D4. Fichas: [`contexto/entrada.md`](contexto/entrada.md). SW v920. Pedido directo con el lienzo "Finko · Un teclado para cada dato"; primera de sus cinco rebanadas. El teclado de Finko se veía de cuatro maneras y no había cómo esconderlo para mirar el papel.
-
-- **La misma bandeja en todas partes**: el papel, Monto · Revisar (la pregunta baja a la bandeja con las fichas y "Continuar"; arriba quedan la cifra y su lectura), las preguntas sin papel y el Límite. Teclas de 52, 48 bajo 380 de ancho, 46 bajo 760 de alto y 44 bajo 600; el número crece como mucho 15 % con la letra del sistema. El Límite pierde sus 52 a 56 propios.
-- **El ícono del teclado del teléfono, siempre**, con "Ocultar" al lado, los dos de 44 px junto a la pregunta. Se va el enlace de texto; el Límite gana la salida. Nuevo gasto sigue sin ella (ADR 156 D4).
-- **Recoger sin confirmar**: "Ocultar" o deslizar la bandeja hacia abajo deja una barra con la pregunta, lo escrito y "Seguir"; tocarla abre con lo escrito intacto. No borra, no valida ni avanza; el papel vuelve a medir y deja la tira. Sobre la bandeja con teclado, el gesto ya no cierra la hoja. Cada pregunta abre con la bandeja abierta.
-- **Mantener "borrar"** 550 ms vacía la cifra; el toque que sigue no borra de nuevo.
-- **Pruebas**: `teclado-finko.test.js` (8 nuevas) y `bandeja-unica.test.js` (8 E2E: escala a 393 y 360, axe y zonas de 44 abierta y recogida, el gesto, el borrar mantenido, Monto · Revisar e Ingreso fijo); `gastos-pestanas.test.js` busca el ícono en el Límite y `telefonos.test.js` mide sus teclas en 52 a 932 de alto. Falta el teléfono real.
-
-### feat(ahorro): GUA.1, ¿Dónde lo guardas? con saldo o separado y el espacio de cada entidad · 2026-12-06
-
-[ADR 217](DECISIONS/217-donde-lo-guardas-por-entidad.md), enmienda el [ADR 174](DECISIONS/174-donde-lo-guardas.md) D2 y D3. Fichas: [`contexto/ahorro.md`](contexto/ahorro.md). SW v919. Pedido directo con el lienzo "Finko · ¿Dónde lo guardas?: espacios de ahorro por entidad". "Bolsillo" era palabra de Nequi: ahora cada entidad habla con sus nombres y Finko sabe si el dinero está en el saldo o aparte.
-
-- **Una pregunta por pantalla** en el teléfono: la cuenta (ninguna elegida, "Ahora no"), "¿Dónde tienes ese dinero?" en dos tejas con su dibujo, "¿En qué espacio de Nequi?" con la lista de la entidad y "No lo veo aquí", y "¿Qué nombre le pusiste a tu Bolsillo?" con "Omitir". Arriba, la línea "Guardado en" crece paso a paso y lo de antes se toca para volver.
-- **El catálogo por entidad** (`ESPACIOS_AHORRO`): Nequi (Bolsillo, Bolsillo Interesante, Meta, Colchón), Bancolombia, Nu (Cajita), Daviplata, Popular, AV Villas y Scotiabank Colpatria. Nu no pregunta el espacio; sin catálogo confirmado se escribe; Efectivo no tiene pasos; nunca opciones de otra entidad.
-- **Se dice el tipo**: "Nequi · Bolsillo «Viaje a Cartagena»" y "En tu app lo verás aparte, en tu Bolsillo." en el resumen, la ficha y "Guardado aquí" de la cuenta. Cambiar a otra entidad quita solo su espacio y lo avisa.
-- **El dato** suma `lugar` y `espacio`; el de AH.9 se lee sin migrar (con nombre, separado). El motor de preguntas gana `data-sigue-a`, `data-opcional-elige`, `data-saltar` en un opcional y `[data-papel-sub]`.
-- **Pruebas**: `guardado-en.test.js` (unitaria y E2E reescritas: el flujo de Nequi, Nu, Davivienda, Efectivo, el cambio de entidad, "Quitar", escritorio, y axe con zonas de 44 px a 320 y 393 px en los dos temas, con la letra al 115 %); el motor en `preguntas.test.js`. El escritorio muestra los pasos juntos.
-
-### feat(inversiones): AHO.4h, registrar una inversión con la tarjeta viva · 2026-12-06
-
-[ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md) D15. Fichas: [`contexto/inversion.md`](contexto/inversion.md). SW v918. Bajo 1024px, registrar y editar una inversión dejan las preguntas sin vista previa: lo que pusiste y lo que pone el tiempo, en la misma barra. Con AHO.4h, AHO.4 queda aplicada entera.
-
-- **Las cinco clases en tejas** (CDT, Fondo, Acciones, Cripto, Otro) con su ícono de Finko y una línea que las distingue; elegir avanza al nombre, que se escribe en la tarjeta, y a la cifra, con el teclado de Finko.
-- **"¿De dónde salió el dinero?"**: cada cuenta con lo que le quedaría ("Te quedan $2.460.000"); la que no alcanza, en ámbar y sin elegirse ("No alcanza · tiene $1.230.000"); "Ya la tenía", punteada, no mueve tus cuentas y va primero si la fecha de inicio es de hace más de 30 días.
-- **La tasa y el plazo desde "Agrega si quieres"**: la tasa con un teclado de coma decimal ("10,2 % EA"), el plazo con uno de meses; la barra suma lo del tiempo rayado y la línea dice "+$474.300 · Al vencer tendrás $5.474.300". Sin tasa o sin plazo, la tarjeta dice "Sin tasa, no se proyecta".
-- **Lista**: "Al vencer, el 6 de dic de 2027" con lo que tendrás en grande, "Es un cálculo con tu tasa, no una promesa." y la tasa, el plazo y el origen en fichas. Al editar, el origen se lee y no se toca.
-- **El aviso** dice "Guardaste CDT Bancolombia" y cómo queda la cuenta, con "Deshacer". El ojo tapa los saldos de las cuentas, no la cifra que escribes.
-- **Pruebas**: `ahorro-inversion-nueva.test.js` (nueva); a 320 px con la letra al 130 % y en axe con zonas de 44 px en los dos temas; unitarias de la tarjeta, el origen, el aviso, la tasa con coma y los teclados de número. El escritorio sigue con su formulario.
-
-### feat(apartados): AHO.4g, aportar a una reserva y "Ya la usé" con la tarjeta viva · 2026-12-06
-
-[ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md) D11. Fichas: [`contexto/apartados.md`](contexto/apartados.md). SW v917. Bajo 1024px, aportar a una reserva deja la hoja de ADR 133 D4 y "Ya la usé" deja la confirmación: entrar y salir se ven distintos.
-
-- **Aportar es el patrón del aporte a una meta**: la tarjeta verde con la teja de la reserva, "Aportas", "SOAT · para el 15 de marzo" y la cifra; la barra con lo que llevas lleno, lo que suma el aporte rayado y la rayita de hoy; una línea: "Te pones al día · después te faltan $X", "Sigues un aporte atrás" o "Con esto la reúnes completa".
-- **Un toque**: "Te toca" (lo de este período) viene puesto, "Lo que falta" la completa y "Sale de" ya está elegido (donde la guardas); si no alcanza, "Elegir otra cuenta". El aviso dice cuánto llevas, con "Deshacer".
-- **"Ya la usé" es una hoja corta en tinta y coral**: "Sale de la reserva", "−$520.000", la barra vacía y punteada ("Tenías $520.000" · "Queda en $0"), "Empieza otra vez para el 15 de marzo de 2028: se repite cada año." y "Queda como gasto en Otros y no toca tus cuentas."; "Sí, ya la usé" y "Cancelar". El aviso trae "Deshacer" (borra el gasto y devuelve la reserva).
-- **El ojo** tapa los pesos que ya existen (lo que llevas, lo que sale), no la cifra que escribes.
-- **Pruebas**: `ahorro-reserva-aportar.test.js` (nueva); MV2.30 aporta con el teclado de Finko; a 320 px con la letra al 130 % y en axe con zonas de 44 px en los dos temas. El escritorio sigue con su formulario y su confirmación.
-
-### feat(apartados): AHO.4f, reserva nueva con la tarjeta viva y los íconos de Finko · 2026-12-06
-
-[ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md) D10. Fichas: [`contexto/apartados.md`](contexto/apartados.md). SW v916. Bajo 1024px, "Nueva reserva" deja el formulario de preguntas de ADR 133 D7 y es la tarjeta viva de reservas.
-
-- **Las plantillas en tejas con íconos de Finko**: seis a la vista (SOAT, Impuestos, Impuesto predial, Útiles y uniformes, Regalos, Navidad), "14 más" (abre las demás) y "Escribir otro" (el nombre se escribe en la tarjeta). Tocar una pone el nombre y el ícono y sigue. La teja de la tarjeta se toca para elegir otro pago.
-- **El dato del ícono cambia de forma**: `PLANTILLAS_APARTADO` guarda el nombre de un ícono de Finko (`c-carro`, `i-star`), no un emoji, también en escritorio; los emoji ya guardados se siguen leyendo. "Escribir otro" guarda `i-apartados`.
-- **La tarjeta**: "Un pago que ya sabes que llega" hasta que hay nombre; "Necesitas" con la cifra mientras se escribe cuánto (sin fichas); con el día, el camino: "4 aportes de $130.000 · uno al mes". "Cada mes" sale de tu cobro y se toca en la tarjeta para cambiarlo.
-- **Completa, la tarjeta es el resumen**: las fichas de la cifra, la fecha y "Cada mes"; "Agrega si quieres" con dónde lo guardas y la nota; "Crear reserva". El aviso: "Creaste la reserva SOAT" · "Tu primer aporte: $130.000 el 5 de enero", con "Deshacer".
-- **El motor**: el evento `preguntas:medir` vuelve a medir si la tarjeta cabe (lo usa "14 más"); la teja ancha de `ui/tejas.js` también en las plantillas ("Mantenimiento del vehículo" toma la fila).
-- **Pruebas**: `ahorro-reserva-nueva.test.js` (reemplaza MV2.30 de `movil-mv2.test.js`); a 320 px con la letra al 130 % y en axe con zonas de 44 px en los dos temas. Editar una reserva y el escritorio siguen con su formulario.
-
-> Las entradas del 1 al 5 de diciembre viven en [`changelog/2026-12.md`](changelog/2026-12.md) (rotaciones forzadas, AHO.4d, ENT.2, GUI.6c, IND.2a y LEC.4c).
+> Las entradas del 1 al 6 de diciembre viven en [`changelog/2026-12.md`](changelog/2026-12.md) (rotaciones forzadas, AHO.4d, ENT.2, GUI.6c, IND.2a, LEC.4c y ETP.1).

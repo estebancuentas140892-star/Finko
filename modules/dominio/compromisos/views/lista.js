@@ -39,7 +39,7 @@ import { getEstrategiaUI, htmlEntradaPlanSalida } from './estrategia.js';
 import { etiquetaCategoriaDeuda } from './formularios.js';
 import { prefijoMesBloque } from '../../../infra/mes-bloque.js';
 import { vigilarTejas } from '../../../ui/tejas.js';
-import { vencimientosSinPagarDelMes, ocurrenciasEnMes } from '../../../infra/vencimientos.js';
+import { vencimientosSinPagarDelMes, ocurrenciasEnMes, etapaDelFijo } from '../../../infra/vencimientos.js';
 import { CATEGORIA_DEUDA_ICONO, CATEGORIA_DEUDA_PERSONAL_ICONO, iconoDeCategoriaGasto } from '../../../core/constants.js';
 import { montosOcultos, ojoDePorPagar } from '../../../infra/privacidad.js';
 
@@ -484,8 +484,12 @@ function _renderFijoItem(compromiso, oculto, prefijoMes, atrasos) {
   const monto = Number(compromiso.monto) || 0;
   const montoTxt = oculto ? SALDO_MASCARA_CUENTA : f(monto);
 
-  const pagado = estadoPagoMes(S.gastos ?? [], compromiso, prefijoMes) === 'completo';
-  const { clase: chipClase, label: diasLabel } = _chipVencimiento(compromiso, prefijoMes, atrasos);
+  // ETP.1 (ADR 235 D2): en pausa o terminado, el chip lo dice y no se marca.
+  const enPausa = !Number.isInteger(atrasos.get(compromiso.id)) && etapaDelFijo(compromiso, hoy()).estado !== 'activo';
+  const pagado = enPausa || estadoPagoMes(S.gastos ?? [], compromiso, prefijoMes) === 'completo';
+  const { clase: chipClase, label: diasLabel } = enPausa
+    ? { clase: 'chip', label: _esc(textoEtapaFijo(compromiso)) }
+    : _chipVencimiento(compromiso, prefijoMes, atrasos);
 
   const catChipLabel = compromiso.categoria ? _esc(compromiso.categoria) : 'Gasto fijo';
   const catChipIcono = iconoCat
@@ -838,6 +842,10 @@ function _renderPorUrgencia(items, oculto, atrasos, prefijoMes) {
   const saldadas = g.saldadas.map(c =>
     fila(c, _subtituloSaldada(fechaUltimoAbono(S.gastos ?? [], c.id)), 'ok', 0, false));
 
+  // ETP.1 (ADR 235 D2): los fijos en pausa o terminados, al final y sin círculo.
+  const pausados = _grupoPorPagar('pausa', 'En pausa', g.pausados.map(c =>
+    _renderFila(c, { estado: textoEtapaFijo(c), tono: '', monto: 0, accion: false, oculto, prefijoMes, sinTipo: lente === 'fijo', pausa: true })));
+
   // GAS.7d (ADR 179 D4): en la pestaña Fijos los grupos van por semana y
   // sin la línea de orden; la fila no repite "gasto fijo". GAS.9b (ADR 183
   // D2): solo fijos, sin las cuotas que GAS.8d sumaba.
@@ -866,6 +874,7 @@ function _renderPorUrgencia(items, oculto, atrasos, prefijoMes) {
       _grupoPorPagar('adelante', 'Después', g.adelante.map(c => filaFijo(c, _cuandoVence(_diasAlProximo(c), false), ''))),
       _grupoPorPagar('pagado', esActual ? 'Pagado este mes' : `Pagado en ${mesNombre}`,
         g.pagado.map(c => filaFijo(c, _estadoPagado(c, prefijoMes), 'ok', calcularAbonosDelMes(S.gastos ?? [], c.id, prefijoMes), false))),
+      pausados,
     ].join('');
   }
 
@@ -891,7 +900,21 @@ function _renderPorUrgencia(items, oculto, atrasos, prefijoMes) {
     _grupoPorPagar('adelante', 'Más adelante', adelante, { orden: 'El más cercano primero' }),
     _grupoPorPagar('pagado', esActual ? 'Pagado este mes' : `Pagado en ${mes}`, pagado),
     _grupoPorPagar('saldadas', 'Saldadas', saldadas),
+    pausados,
   ].join('');
+}
+
+/**
+ * La etapa de un fijo en una frase (ETP.1, ADR 235 D2): la dicen la ficha y
+ * la fila de "En pausa". '' si está activo y sin último pago.
+ * @param {import('../../../core/state.js').Compromiso} c
+ * @returns {string}
+ */
+export function textoEtapaFijo(c) {
+  const e = etapaDelFijo(c, hoy());
+  if (e.estado === 'terminado') return `Terminó el ${fechaLegible(e.fin)}`;
+  if (e.estado === 'pausado') return e.hasta ? `En pausa hasta el ${fechaLegible(e.hasta)}` : 'En pausa hasta que lo reactives';
+  return e.fin ? `Su último pago es el ${fechaLegible(e.fin)}` : '';
 }
 
 /** "noviembre" a partir de 'YYYY-MM'. */
@@ -915,10 +938,14 @@ function _agruparPorUrgencia(items, atrasos, prefijoMes) {
   const restanMes = new Date(ahora.getFullYear(), ahora.getMonth() + 1, 0).getDate() - ahora.getDate();
   const montosVencidos = esActual ? _montosVencidos(prefijoMes) : new Map();
 
-  const g = { vencidos: [], mes: [], adelante: [], pagado: [], saldadas: [] };
+  const g = { vencidos: [], mes: [], adelante: [], pagado: [], saldadas: [], pausados: [] };
   for (const c of items) {
     if (esDeuda(c.tipo) && (Number(c.saldoTotal) || 0) <= 0) g.saldadas.push(c);
     else if (estadoPagoMes(S.gastos ?? [], c, prefijoMes) === 'completo') g.pagado.push(c);
+    // ETP.1 (ADR 235 D2): en el mes en curso, un fijo en pausa o terminado
+    // sin nada vencido va aparte: no falta, pero se ve para reactivarlo.
+    else if (esActual && c.tipo === 'fijo' && !Number.isInteger(atrasos.get(c.id))
+      && etapaDelFijo(c, hoy()).estado !== 'activo') g.pausados.push(c);
     else if (!esActual) {
       // GAS.12a (ADR 187 D1): en otro mes, un fijo sin vencimiento sin pago
       // ese mes (creado después, o un anual fuera de su mes) no quedó sin pagar.
@@ -1102,7 +1129,7 @@ export function tejaCompromiso(c) {
  * pagó). Tocar la fila abre su hoja (`compromiso-detalle`), que se arma con
  * los datos del compromiso y trae editar y eliminar.
  */
-function _renderFila(c, { estado, tono, monto, accion, oculto, prefijoMes, sinTipo = false }) {
+function _renderFila(c, { estado, tono, monto, accion, oculto, prefijoMes, sinTipo = false, pausa = false }) {
   const desc = _esc(c.descripcion);
   const id = _esc(c.id);
   const m = (n) => (oculto ? SALDO_MASCARA_CUENTA : f(n));
@@ -1122,7 +1149,7 @@ function _renderFila(c, { estado, tono, monto, accion, oculto, prefijoMes, sinTi
   const claseMarca = `porpagar-marca${tono ? ` porpagar-marca--${tono}` : ''}`;
   // GAS.13e (ADR 188 D5): lo vencido lleva la pastilla "Pagar", no un círculo.
   const vencido = accion && tono === 'danger';
-  const marcaHtml = vencido
+  const marcaHtml = pausa ? '' : vencido
     ? `<button type="button" class="porpagar-pagar" data-action="${esFijo ? 'agenda-marcar-pagado-fijo' : 'abrir-abono'}"
                data-id="${id}"${esFijo ? ` data-mes="${_esc(prefijoMes)}"` : ''}
                aria-label="Pagar ${desc}">Pagar</button>`
@@ -1136,7 +1163,7 @@ function _renderFila(c, { estado, tono, monto, accion, oculto, prefijoMes, sinTi
                  data-id="${id}" aria-label="Abonar a ${desc}">${icon('check')}</button>`;
 
   return `
-    <article class="deuda-card deuda-card--fila list-item--detalle${accion ? '' : ' deuda-card--hecha'}" data-id="${id}">
+    <article class="deuda-card deuda-card--fila list-item--detalle${accion ? '' : ' deuda-card--hecha'}${pausa ? ' deuda-card--pausa' : ''}" data-id="${id}">
       <button type="button" class="list-item__detalle" data-action="compromiso-detalle"
               data-id="${id}" data-mes="${_esc(prefijoMes)}" data-monto="${monto}"
               aria-label="Ver el detalle de ${desc}"></button>
