@@ -29,6 +29,7 @@ import {
 import { pedirContrasenaRespaldo } from '../../ui/contrasena-respaldo.js';
 import { abrirModal } from '../../ui/modales.js';
 import { toggleTheme } from '../../ui/shell.js';
+import { elegirLetra } from '../../ui/letra.js';
 import { renderPanelConfig, renderModalFiscal, desdeMiles, textoUltimoRespaldo, alternarFila, htmlResumenBorrado } from './view.js';
 import { gastosACSV } from '../export/logic.js';
 import { documentoLegalPorId, cargarDocumentoLegal, VERSION_LEGAL } from './legal.js';
@@ -40,6 +41,7 @@ import { hayNinos } from '../../infra/perfiles.js';
 import { elegirNivel, datosNivel } from '../../infra/nivel.js';
 import { initFamilia } from './familia.js';
 import { initNube } from './nube.js';
+import { initCategorias } from './categorias.js';
 import { leerSesion } from '../../infra/nube.js';
 import { resumenParaBorrar, PALABRA_BORRAR_TODO } from './borrado.js';
 
@@ -787,6 +789,7 @@ async function _quitarCandado(e) {
 export function initConfig() {
   initFamilia({ repintar: () => renderSmart(_inyectarPanel, 'config') });
   initNube({ repintar: () => renderSmart(_inyectarPanel, 'config') });
+  initCategorias({ repintar: () => renderSmart(_inyectarPanel, 'config') });
   registrarAccion('exportar-datos',         _exportarDatos);
   registrarAccion('importar-datos',         _abrirImportadorDatos);
   registrarAccion('exportar-gastos-csv',    _exportarGastosCSV);
@@ -851,6 +854,13 @@ export function initConfig() {
   // tema con su propio `change`; marcado es "tema oscuro encendido".
   document.addEventListener('change', (e) => {
     if (e.target?.matches?.('[data-tema-fila]')) toggleTheme();
+    // MEJ.3a (ADR 229 D1): la letra cambia en el acto; la fila dice cuál quedó.
+    if (e.target?.matches?.('[data-letra]')) {
+      const t = elegirLetra(e.target.value);
+      const estado = e.target.closest('.config-section')?.querySelector('[data-fila="letra"] .config-fila__estado');
+      if (estado) estado.textContent = t.nombre;
+      announce(`Letra ${t.nombre.toLowerCase()}.`);
+    }
   });
 
   EventBus.on('theme:change', ({ light }) => {

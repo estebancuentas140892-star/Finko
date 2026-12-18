@@ -1,6 +1,6 @@
 # ADR 058 - Categorías personalizadas globales: la sección es un campo, no una colección
 
-**Estado:** Aceptada el 2026-07-31. Esteban aprobó las cinco decisiones sobre el mapa verificado contra el código.
+**Estado:** Aceptada el 2026-07-31. Esteban aprobó las cinco decisiones sobre el mapa verificado contra el código. Completado por el [ADR 229](229-tu-letra-y-tus-categorias.md) (2026-12-17): renombrar, archivar y borrar.
 **Fecha:** 2026-07-31
 **Autores:** Esteban (decisión), Claude Opus 5 (mapeo del código, verificación y formalización).
 **Origen:** tarjeta **CAT.3** del tablero, iniciativa CAT (triaje 2026-07-08, briefs "Auditoría Gastos" y "Auditoría Calendario"). El alcance real se estableció mapeando el código el 2026-07-31, no desde el enunciado de la tarjeta.

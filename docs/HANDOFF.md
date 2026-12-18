@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7213/7213 (2026-12-18, con main) |
-| Tests E2E | 954/956 (2026-12-18, con main); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `distribucion-mes-siguiente` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 7238/7238 (2026-12-18, con main) |
+| Tests E2E | 966/968 (2026-12-18, con main); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `distribucion-mes-siguiente` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -26,7 +26,10 @@
 ## 2. Últimas 5 tareas cerradas
 
 **LEC.4c - pagar un gasto fijo desde un recibo, 2026-12-18**
-"¿Qué gasto fijo pagaste?" y "Pago de X" con el valor del recibo, que se corrige; el fijo conserva su valor (ADR 228 D9). Cierra la Etapa 4. SW v956.
+"¿Qué gasto fijo pagaste?" y "Pago de X" con el valor del recibo, que se corrige; el fijo conserva su valor (ADR 228 D9). Cierra la Etapa 4. SW v958.
+
+**MEJ.3 - tu letra y tus categorías, 2026-12-17**
+Tamaño de la letra en Ajustes (solo en este teléfono) y "Tus categorías": crear, renombrar, archivar y borrar pasando sus registros ([ADR 229](DECISIONS/229-tu-letra-y-tus-categorias.md)). SW v957.
 
 **NIV.1 - niveles de experiencia, 2026-12-17**
 Tres niveles sobre los mismos datos (al empezar o en Ajustes); en Principiante, Análisis da el mes en tres respuestas ([ADR 230](DECISIONS/230-niveles-de-experiencia.md)). SW v953.
@@ -37,14 +40,11 @@ Tres niveles sobre los mismos datos (al empezar o en Ajustes); en Principiante, 
 **LEC.4a - registrar como gasto desde un recibo, 2026-12-17**
 El resultado del escáner abre el gasto con total, fecha, lugar y categoría; guarda solo al confirmar (ADR 228 D9). SW v953.
 
-**LEC.3 - el lector entiende el recibo, 2026-12-17**
-La hoja muestra total, lugar, fecha y demás datos, con "Revisa" donde duda; nada se registra ([ADR 228](DECISIONS/228-lector-de-documentos-en-el-telefono.md) D9). SW v951.
-
 ---
 
 ## 3. Qué sigue
 
-- **Fase actual:** post-v1.0. **Nueva etapa de mejoras** (tarjeta MEJ en [`board/transversal.md`](board/transversal.md)): sigue MEJ.3, tamaño de letra y categorías. **Lector de recibos** (LEC): Etapa 4 completa; sigue LEC.5, guardar documentos.
+- **Fase actual:** post-v1.0. **Nueva etapa de mejoras** (tarjeta MEJ en [`board/transversal.md`](board/transversal.md)): sigue MEJ.4, los pagos que avisa tu banco (espera mensajes de ejemplo). **Lector de recibos** (LEC): Etapa 4 completa; sigue LEC.5, guardar documentos.
 - **Niveles** (tarjeta NIV, [ADR 230](DECISIONS/230-niveles-de-experiencia.md)): siguen NIV.2 a NIV.5.
 - **Captura guiada** ([ADR 219](DECISIONS/219-captura-guiada.md)): GUI.1 a GUI.5b, GUI.6 y GUI.7 cerradas; sigue GUI.5c (la categoría nueva de un gasto); GUI.0 y GUI.8 esperan un iPhone y el Redmi reales ([`board/transversal.md`](board/transversal.md)).
 - **Un teclado para cada dato, formularios de Ahorro y dónde lo guardas** ([ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md), [216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md), [217](DECISIONS/217-donde-lo-guardas-por-entidad.md)): aplicados enteros; falta un iPhone y el Redmi al 115 %.
@@ -52,7 +52,7 @@ La hoja muestra total, lugar, fecha y demás datos, con "Revisa" donde duda; nad
 - **Ahorro, Calendario y Análisis, Mis cuentas y Me deben** ([ADR 212](DECISIONS/212-ahorro-del-lienzo.md) a [214](DECISIONS/214-compromiso-del-fondo-en-inicio.md), [211](DECISIONS/211-calendario-y-analisis-en-el-telefono.md), [210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md)): aplicados; falta el Redmi al 115 %.
 - **Movimientos, Gastos y teléfonos** ([ADR 200](DECISIONS/200-movimientos-buscar-y-filtrar.md), [199](DECISIONS/199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md), [198](DECISIONS/198-gastos-accesibles.md)): lienzos aplicados. Falta TalkBack, `text-scale` en el Redmi al 115 % y la isla de un iPhone instalado.
 - **Gastos en el teléfono** ([ADR 182](DECISIONS/182-gastos-cada-cosa-con-su-forma-y-su-color.md)): GAS.8 cerrada; faltan poses de Tino ([`board/gastos.md`](board/gastos.md)).
-- **El tablero quedó en orden de valor** ([`BOARD.md`](BOARD.md), índice). Arriba: REV.3b (la app instalada con tus datos, espera un iPhone real; ahí se verifican también REV.2b y HF.3e); lo demás es de prioridad baja o espera algo.
+- **El tablero quedó en orden de valor** ([`BOARD.md`](BOARD.md), índice). Arriba: REV.3b (la app instalada con tus datos, espera un iPhone real; ahí se verifican REV.2b y HF.3e).
 - **Integraciones y valores al día** ([ADR 223](DECISIONS/223-integraciones-por-una-sola-puerta.md), [224](DECISIONS/224-valores-al-dia.md), [225](DECISIONS/225-inflacion-y-usura-al-dia.md)): etapa 1, IND.1 e IND.2 cerradas; la inflación vuelve solo si aparece una API (225 D6).
 - **Iniciativa SUS** ([ADR 146](DECISIONS/146-finko-reconoce-el-tipo-de-gasto.md), hormiga, fantasma y vampiro sin preguntarlos): SUS.1a a SUS.1c y SUS.2 cerradas ([ADR 147](DECISIONS/147-gusto-o-necesidad-hormiga-sin-adivinar.md)); sigue SUS.1d (vampiro, espera su superficie).
 - **Iniciativa NUBE** ([ADR 096](DECISIONS/096-finko-en-la-nube-con-supabase.md), Aceptada): NUBE.0 a NUBE.3 cerradas en `finko-prueba`. Invitar probadores pide SMTP propio en Supabase.

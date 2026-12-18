@@ -2341,7 +2341,7 @@ button.chip:focus-visible {
 .deuda-card__icon .bank-avatar {
   width: 2.75rem;
   height: 2.75rem;
-  font-size: 15px;
+  font-size: var(--fk-text-sm); /* ADR 229 D2: las iniciales crecen con su caja */
 }
 
 .deuda-card__info {
@@ -2606,7 +2606,7 @@ button.chip:focus-visible {
 .cuenta-card__icon .bank-avatar {
   width: 2.75rem;   /* 44px, mockup aprobado: paso por encima de --fk-teja-lg (36px) */
   height: 2.75rem;
-  font-size: 15px;
+  font-size: var(--fk-text-sm); /* ADR 229 D2: las iniciales crecen con su caja */
 }
 
 .cuenta-card__info {

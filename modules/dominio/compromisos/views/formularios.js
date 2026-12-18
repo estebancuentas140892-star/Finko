@@ -33,6 +33,7 @@ import { marcasDeCategoriaAgenda, tejaMarca, resolverMarca } from '../../../infr
 import { atributoSugerencias, fuentesEntidades, fuentesPersonas } from '../../../infra/sugerencias-nombres.js';
 import { renderSelectorCuenta, renderBloqueDebitoAutomatico, cuentaHabitualDe } from '../../../infra/cuenta-helper.js';
 import { renderIconoPicker } from '../../../infra/icon-picker.js';
+import { propiasParaElegir } from '../../../infra/categorias-propias.js';
 import { htmlTinoSol } from '../../../infra/ilustraciones.js';
 import { htmlMiniHoja, htmlAyudaTino } from '../../../ui/mini-hoja.js';
 import { htmlCalendario } from '../../../ui/calendario-finko.js';
@@ -542,7 +543,8 @@ export function renderFormGastoFijo({ categoriaActual = '' } = {}) {
   // contrato FormData y validarCompromiso() no cambian. CAT.3c: las
   // personalizadas de sección 'fijo' y "Crear categoría" (el sentinela).
   // GF.2 (ADR 177 D2): agrupadas en familias.
-  const personalizadasFijo = (S.categoriasPersonalizadas ?? []).filter(c => c.seccion === 'fijo');
+  // ADR 229 D4: sin las archivadas, salvo la que el fijo ya tiene.
+  const personalizadasFijo = propiasParaElegir((S.categoriasPersonalizadas ?? []).filter(c => c.seccion === 'fijo'), categoriaActual);
   const retirada = CATEGORIAS_AGENDA_RETIRADAS.includes(categoriaActual) ? [categoriaActual] : [];
   const familias = _familiasCategoria([...retirada, ...personalizadasFijo.map(c => c.nombre)]);
 

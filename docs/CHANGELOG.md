@@ -18,7 +18,17 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 - **"Es el pago de un gasto fijo"** en el resultado, si hay alguno por pagar este mes (`destinosPagoFijo()`: en pesos, con algo que vence en el mes y sin el mes completo). "¿Qué gasto fijo pagaste con $X?" lista cada uno con su valor de siempre.
 - **"Pago de X"** es la confirmación que el pago de un fijo no tenía: el valor del recibo en un campo que se corrige ("Revisa" si el total es dudoso), la fecha del pago y "Pagar $X". De ahí, `registrar-abrir` a "Marcar pagado": con varias cuentas, la hoja de la cuenta; con una, registra.
 - **El fijo no cambia:** el pago lleva el valor del recibo y su fecha si es de este mes y no futura (si no, hoy); el valor guardado del fijo sigue igual. Los fijos en otra moneda no se ofrecen.
-- Tests: 10 unitarios nuevos (la lista de fijos, los estados de la hoja y el camino entero con el valor corregido) y un E2E; la prueba de anchos (320 a 430 px) suma "Pago de X". E2E 950/952. SW v956 (v955 queda para MEJ).
+- Tests: 10 unitarios nuevos (la lista de fijos, los estados de la hoja y el camino entero con el valor corregido) y un E2E; la prueba de anchos (320 a 430 px) suma "Pago de X". E2E 950/952. SW v958 (main ya iba en v957 con MEJ.3).
+
+### feat(config): MEJ.3, tu letra y tus categorías · 2026-12-17
+
+[ADR 229](DECISIONS/229-tu-letra-y-tus-categorias.md) (completa el ADR 058), fichas [configuracion](contexto/configuracion.md) y [categorias](contexto/categorias.md). Etapa 3 de la nueva etapa de mejoras (puntos 12 y 13 del pedido).
+- **Tamaño de la letra** (Ajustes, La app): Pequeño, Normal, Grande y Muy grande, con una muestra. Se guarda en `fk_letra` (como el tema, solo en este teléfono) y se aplica en `initShell()` antes de pintar. Multiplica la letra del sistema, pero crecer tiene tope de 20,8 px en la raíz: si el teléfono ya va al 130 %, Muy grande no la sube más y nada se sale.
+- **Campos a 16 px como mínimo** en el teléfono (`max(16px, var(--fk-text-base))`): con Pequeño, iOS no hace zoom al tocar un campo. Las iniciales de banco en las tarjetas pasan de 15px fijos a `--fk-text-sm`.
+- **Tus categorías** (Ajustes, Tus datos): lista de las tuyas con sus usos, "Nueva categoría" (nombre, sección e ícono) y una ficha para renombrar, cambiar el ícono, archivar o borrar. Renombrar lleva sus gastos, fijos y límite al nombre nuevo; la nube sube cada registro tocado sola.
+- **Archivar** deja de ofrecerla en los formularios (también en el teléfono) sin tocar los registros; si editas uno que ya la tiene, sigue ahí. **Borrar** con usos pide a cuál pasarlos (nativas de la sección y tus otras activas); si el destino ya tenía límite, se queda ese. Todo con Deshacer.
+- Las nativas no se renombran ni se esconden (alternativa rechazada en el ADR). El validador se muda a `infra/categorias-propias.js`, compartido por Gastos y Ajustes, con los mismos mensajes.
+- Tests: 25 unitarios y 12 E2E (`letra-y-categorias.test.js`); `movil-mv2` sube el alto máximo de Ajustes en el teléfono de 1.500 a 1.600 px por las dos filas nuevas. SW v957.
 
 ### feat(niveles): NIV.1, niveles de experiencia y Análisis en Principiante · 2026-12-17
 

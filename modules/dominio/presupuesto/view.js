@@ -5,6 +5,7 @@
 
 import { miles } from '../../infra/miles.js';
 import { S }                  from '../../core/state.js';
+import { propiasParaElegir } from '../../infra/categorias-propias.js';
 import { f, esc as _esc, hoy } from '../../infra/utils.js';
 import { icon, iconoCategoria, tejaCategoria } from '../../infra/icons.js';
 import { htmlTinoSol } from '../../infra/ilustraciones.js';
@@ -1555,7 +1556,8 @@ export function renderFormLimiteTelefono({ categoria = '', modo = 'categoria', s
       </div>`;
 
   if (etapa === 1) {
-    const todas = [...CATEGORIAS_GASTO_USUARIO, ...personalizadas.map(c => c.nombre)];
+    // ADR 229 D4: un límite nuevo no se pone en una categoría archivada.
+    const todas = [...CATEGORIAS_GASTO_USUARIO, ...propiasParaElegir(personalizadas).map(c => c.nombre)];
     const enAreas = new Set(AREAS_GASTO.flatMap(a => a.categorias));
     const orden = [...AREAS_GASTO.flatMap(a => a.categorias.filter(c => todas.includes(c))), ...todas.filter(c => !enAreas.has(c))];
     const tile = (c) => {
@@ -1765,7 +1767,7 @@ function _renderChipsCategoria(precargada, personalizadas, hintDe, sugeridoDe) {
 function _categoriasDisponibles(personalizadas = S.categoriasPersonalizadas ?? []) {
   return [
     ...CATEGORIAS_GASTO_USUARIO,
-    ...personalizadas.map(c => c.nombre),
+    ...propiasParaElegir(personalizadas).map(c => c.nombre),
   ].filter(c => !tienePresupuesto(c, S.presupuestos));
 }
 
