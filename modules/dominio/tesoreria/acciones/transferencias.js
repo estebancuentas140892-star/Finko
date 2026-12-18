@@ -10,7 +10,7 @@
  * - Coordina logic/ + views/ sin hacer calculos ni generar HTML aqui.
  */
 
-import { desdeMiles } from '../../../infra/miles.js';
+import { desdeMiles, miles } from '../../../infra/miles.js';
 import { S } from '../../../core/state.js';
 import { guardar, editar } from '../../../infra/crud.js';
 import { registrarAccion } from '../../../ui/actions.js';
@@ -150,14 +150,14 @@ function _abrirRetiro() {
  * "Retirar efectivo" (MC.20a).
  * @param {{ retiro?: boolean }} [opciones]
  */
-function _abrirTransferencia({ retiro = false } = {}) {
+function _abrirTransferencia({ retiro = false, monto = 0, origenId = null } = {}) {
   const overlay = document.getElementById('modal-transferencia');
   if (!overlay) return;
   const titulo = document.getElementById('modal-transferencia-title');
   if (titulo) titulo.textContent = retiro ? 'Retirar efectivo' : 'Transferir entre cuentas';
   const body = document.getElementById('modal-transferencia-body');
   if (body) {
-    body.innerHTML = retiro ? renderFormRetiro() : renderFormTransferencia();
+    body.innerHTML = retiro ? renderFormRetiro() : renderFormTransferencia({ origenId });
     const form = body.querySelector('#form-transferencia');
     if (form) {
       // La fecha por defecto es hoy (se puede cambiar), mismo patrón que el
@@ -185,6 +185,13 @@ function _abrirTransferencia({ retiro = false } = {}) {
         if (e.target.name === 'cuentaOrigenId') _refrescarSeccionGMF();
         else if (e.target.name === 'cuentaDestinoId') { _refrescarNotaTransferencia(); _actualizarHintGMF(); }
       });
+      // LEC.7: llega con el monto escrito (el cambio de una compra), como el avance (MC.20c).
+      const campoMonto = form.querySelector('[name="monto"]');
+      if (monto > 0 && campoMonto) {
+        campoMonto.value = miles(monto);
+        _actualizarHintGMF();
+        _actualizarBotonTransferir();
+      }
     }
   }
   abrirModal(overlay);
@@ -327,7 +334,8 @@ async function _eliminarTransferencia(el) {
 
 /** Registra los data-action del subsistema de transferencias. */
 export function initAccionesTransferencias() {
-  registrarAccion('abrir-transferencia',    () => _abrirTransferencia());
+  // LEC.7 (ADR 239 D3): el cambio de una compra llega con el monto y la cuenta de donde salió.
+  registrarAccion('abrir-transferencia',    el => _abrirTransferencia({ monto: Number(el?.dataset?.monto) || 0, origenId: el?.dataset?.origen ?? null }));
   registrarAccion('abrir-retiro',           _abrirRetiro);
   registrarAccion('invertir-transferencia', _invertirTransferencia);
   registrarAccion('eliminar-transferencia', _eliminarTransferencia);

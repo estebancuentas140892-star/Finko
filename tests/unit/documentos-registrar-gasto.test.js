@@ -11,6 +11,8 @@
  * si hace falta; el fijo sigue con su valor.
  * LEC.5b: el id del documento (`data-adjunto-id`) viaja con el gasto, el
  * abono y el pago del fijo, y el gasto lo ofrece en su hoja y su ficha.
+ * LEC.7: con cambio, después de registrar el gasto un aviso ofrece pasarlo a
+ * otra cuenta: abre "Transferir" con el monto y la cuenta del gasto.
  *
  * Los recibos son sintéticos: los escribe la prueba.
  */
@@ -27,6 +29,7 @@ import { initGastos } from '../../modules/dominio/gastos/index.js';
 import { initCompromisos } from '../../modules/dominio/compromisos/index.js';
 import { initAgenda } from '../../modules/dominio/agenda/index.js';
 import { initDocumentos } from '../../modules/dominio/documentos/index.js';
+import { initAccionesTransferencias } from '../../modules/dominio/tesoreria/acciones/transferencias.js';
 import { htmlResultado, htmlElegirDeuda, htmlRevisarFijo } from '../../modules/dominio/documentos/view.js';
 import { htmlDetalleGasto, htmlExtrasDetalleGasto } from '../../modules/dominio/gastos/detalle.js';
 import { interpretarDocumento, propuestaDeGasto } from '../../modules/dominio/documentos/logic.js';
@@ -58,6 +61,23 @@ function escanear(texto) {
 
 const tocar = el => dispatch(el, new Event('click', { cancelable: true }));
 
+/**
+ * Los avisos van en fila: cierra los que se ven hasta el que diga `texto`
+ * (lo devuelve) o hasta que no quede ninguno (null).
+ */
+async function avisoQueDiga(texto) {
+  let quietos = 0;
+  for (let i = 0; i < 80 && quietos < 6; i++) {
+    const visibles = [...document.querySelectorAll('.fk-toast:not(.fade)')];
+    const buscado = visibles.find(t => t.textContent.includes(texto));
+    if (buscado) return buscado;
+    quietos = visibles.length ? 0 : quietos + 1;
+    visibles.forEach(t => t.querySelector('.fk-toast__cerrar')?.click());
+    await new Promise(r => setTimeout(r, 100));
+  }
+  return null;
+}
+
 describe('LEC.4: "Registrar como gasto" desde el escáner', () => {
   const matchMediaReal = window.matchMedia;
   let zonaOriginal;
@@ -66,7 +86,7 @@ describe('LEC.4: "Registrar como gasto" desde el escáner', () => {
     zonaOriginal = process.env.TZ;
     process.env.TZ = 'America/Bogota';
     vi.useFakeTimers({ toFake: ['Date'] });
-    montarModales(['modal-escaner', 'modal-gasto', 'modal-abono']);
+    montarModales(['modal-escaner', 'modal-gasto', 'modal-abono', 'modal-transferencia']);
     location.hash = '#lec-4';
     initAcciones();
     initMiles();
@@ -74,6 +94,7 @@ describe('LEC.4: "Registrar como gasto" desde el escáner', () => {
     initCompromisos();
     initAgenda();
     initDocumentos();
+    initAccionesTransferencias();
   });
 
   afterAll(() => {
@@ -200,6 +221,35 @@ describe('LEC.4: "Registrar como gasto" desde el escáner', () => {
     form.dispatchEvent(new Event('submit', { cancelable: true }));
     await vi.waitFor(() => expect(S.gastos).toHaveLength(1));
     expect(S.gastos[0]).toMatchObject({ monto: 11_300, adjuntoId: 'doc-gasto' });
+  });
+
+  it('LEC.7: con una sola cuenta no hay a dónde pasar el cambio: no hay aviso', async () => {
+    escanear('SUPERMERCADO DE PRUEBA S.A.S\nTOTAL $10.800\nEFECTIVO $12.000\nCAMBIO $1.200').click();
+    const form = document.getElementById('form-gasto');
+    form.querySelector('input[name="cuentaId"][value="neq"]')?.click();
+    form.dispatchEvent(new Event('submit', { cancelable: true }));
+    await vi.waitFor(() => expect(S.gastos).toHaveLength(1));
+    expect(await avisoQueDiga('de cambio')).toBeNull();
+  });
+
+  it('LEC.7: con cambio, registrado el gasto, "Pasar el cambio" abre Transferir con el monto y su cuenta; nada se mueve solo', async () => {
+    guardar('cuentas', { id: 'efe', nombre: 'Efectivo', banco: 'Efectivo', tipo: 'Efectivo', saldo: 80_000, activa: true });
+    const boton = escanear('SUPERMERCADO DE PRUEBA S.A.S\nTOTAL $10.800\nEFECTIVO $12.000\nCAMBIO $1.200');
+    expect(boton.dataset.cambio).toBe('1200');
+    boton.click();
+    const form = document.getElementById('form-gasto');
+    form.querySelector('input[name="cuentaId"][value="neq"]').click();
+    form.dispatchEvent(new Event('submit', { cancelable: true }));
+    await vi.waitFor(() => expect(S.gastos).toHaveLength(1));
+    expect(S.gastos[0]).toMatchObject({ monto: 10_800, cuentaId: 'neq' });
+    const aviso = await avisoQueDiga('Te devolvieron $1.200 de cambio');
+    expect(aviso).not.toBeNull();
+    aviso.querySelector('.fk-toast__accion').click();
+    expect(document.getElementById('modal-transferencia').hasAttribute('data-open')).toBe(true);
+    expect(document.getElementById('transferencia-monto').value).toBe('1.200');
+    expect(document.querySelector('#transferencia-par-wrap input[name="cuentaOrigenId"]').value).toBe('neq');
+    expect(document.querySelector('#transferencia-par-wrap input[name="cuentaDestinoId"]').value).toBe('efe');
+    expect(S.transferencias ?? []).toHaveLength(0);
   });
 
   it('LEC.5b: sin documento, el gasto no lleva id', async () => {

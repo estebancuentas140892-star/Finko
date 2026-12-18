@@ -148,9 +148,14 @@ export function renderSeccionGMF(origen) {
  *
  * Devuelve '' con menos de 2 cuentas activas (no hay nada que transferir).
  *
+ * LEC.7 (ADR 239 D3): `origenId` hace nacer el formulario saliendo de esa
+ * cuenta (el cambio de una compra sale de donde salió el pago); el destino,
+ * la de mayor saldo entre las otras.
+ *
+ * @param {{ origenId?: string|null }} [opciones]
  * @returns {string}
  */
-export function renderFormTransferencia() {
+export function renderFormTransferencia({ origenId = null } = {}) {
   const activas = cuentasActivas(S.cuentas ?? []);
   if (activas.length < 2) return '';
 
@@ -158,17 +163,20 @@ export function renderFormTransferencia() {
   // (par ordenado desc → origen = primera) como en los selectores 3+
   // (renderSelectorCuenta pre-selecciona la de mayor saldo). Con eso se decide
   // si la sección de GMF aparece de entrada.
-  const ordenadas     = [...activas].sort((a, b) => (b.saldo ?? 0) - (a.saldo ?? 0));
+  const porSaldo      = [...activas].sort((a, b) => (b.saldo ?? 0) - (a.saldo ?? 0));
+  const pedido        = activas.find(c => c.id === origenId);
+  const ordenadas     = pedido ? [pedido, ...porSaldo.filter(c => c !== pedido)] : porSaldo;
   const origenInicial = ordenadas[0];
   // REV.2c: la nota depende del destino. Con dos cuentas es la otra; con 3+,
-  // el selector "Entra a" también nace en la de mayor saldo.
-  const destinoInicial = activas.length === 2 ? ordenadas[1] : ordenadas[0];
+  // el selector "Entra a" también nace en la de mayor saldo (la de mayor
+  // saldo entre las otras si el origen vino pedido).
+  const destinoInicial = activas.length === 2 || pedido ? ordenadas[1] : ordenadas[0];
 
   const seccionCuentas = activas.length === 2
     ? renderParTransferencia(...ordenadas)
     : `
-      ${renderSelectorCuenta(activas, { label: 'Sale de', name: 'cuentaOrigenId' })}
-      ${renderSelectorCuenta(activas, { label: 'Entra a', name: 'cuentaDestinoId' })}`;
+      ${renderSelectorCuenta(activas, { label: 'Sale de', name: 'cuentaOrigenId', selectedId: origenInicial.id })}
+      ${renderSelectorCuenta(activas, { label: 'Entra a', name: 'cuentaDestinoId', selectedId: destinoInicial.id })}`;
 
   return `
     <form id="form-transferencia" novalidate data-etapas-monto="¿Cuánto vas a pasar?">
