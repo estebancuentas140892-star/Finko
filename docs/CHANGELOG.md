@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(documentos): MEJ.4b, el comercio de cualquier banco y la cuenta del banco que escribe · 2026-12-18
+
+[ADR 231](DECISIONS/231-los-pagos-que-avisa-tu-banco.md) (nota "Con el primer mensaje real"), ficha [documentos](contexto/documentos.md). El primer mensaje real de Esteban (Banco de Bogotá, "...en AMAZON COM BOGOTA ¿Dudas? Llama a la Servilinea") dejaba "Lugar: No lo encontré" y el gasto salía de la cuenta con más saldo. Esteban pidió que sirva para todos los bancos.
+- **Dónde termina el comercio:** `normalizarRotulo()` quita "¿?", así que el cierre se reconoce por sus palabras ("Dudas", "Inquietudes", "Info", "Llama", "fue aprobada", "ha sido"). Un candidato sin letras ("en 1234", la tarjeta) no cuenta y se busca en todo el mensaje ("compra en el comercio X por $...").
+- **`_comercio()`** quita la pasarela antes del asterisco (PAYU, dLocal, Mercado Pago, PayPal, Wompi...), la ciudad que el datáfono pega al final (solo si queda un nombre) y le devuelve el punto a ".COM".
+- **`cuentaDelMensaje()`:** la única cuenta activa del banco que escribe va en `data-cuenta-id` al gasto y al ingreso. Con dos cuentas de ese banco o con tarjeta de crédito, la elige la persona.
+- Tests: 14 unitarios nuevos en `mensajes-banco.test.js` (el mensaje real, ocho plantillas de otros bancos, la ciudad sola, la cuenta y los dos formularios). En happy-dom `:checked` lee el atributo: las pruebas miran la propiedad. SW v962.
+
 ### feat(informes): MEJ.5, tu informe en PDF y en Excel · 2026-12-18
 
 [ADR 233](DECISIONS/233-informes-en-excel-y-pdf.md), ficha [informes](contexto/informes.md) (nueva). Etapa 5 de la nueva etapa de mejoras, punto 11 del pedido. Esteban aprobó "generador propio, sin librerías"; jsPDF queda como plan B y no hizo falta.

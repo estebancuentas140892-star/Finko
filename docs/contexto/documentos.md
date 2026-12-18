@@ -84,8 +84,8 @@
 ## Los mensajes del banco: pegar o compartir
 
 - **Objetivo**          : anotar el pago que avisa el banco (SMS, correo o notificación) sin escribir el monto: la persona pega o comparte el mensaje y Finko propone el gasto, el ingreso, el abono o el pago del fijo ([ADR 231](../DECISIONS/231-los-pagos-que-avisa-tu-banco.md)). Nada se lee en segundo plano y el texto no se guarda.
-- **Estado actual**     : aplicado (MEJ.4). Pegar en todos los teléfonos; "Compartir con Finko" solo en Android con la app instalada (iPhone no tiene `share_target`).
-- **Verificado contra** : commit `bc15a43` (2026-12-18).
+- **Estado actual**     : aplicado (MEJ.4 y MEJ.4b). Pegar en todos los teléfonos; "Compartir con Finko" solo en Android con la app instalada (iPhone no tiene `share_target`).
+- **Verificado contra** : commit de MEJ.4b (2026-12-18).
 
 **Dónde vive**
 
@@ -93,20 +93,23 @@
 |---|---|---|
 | Entradas | `index.html`; `documentos/view.js` | `.registrar__mensaje` (`mensaje-abrir`); botón `escanear-pegar` en `htmlInicioEscaner()` |
 | Campo para pegar y portapapeles | `documentos/view.js`, `index.js` | `htmlPegarMensaje()`, `_pintarPegar()`, `_pegarCopiado()`, `[data-escaner-form-mensaje]` |
-| Leer el mensaje (puro) | `documentos/mensajes.js` | `interpretarMensaje()`: `_ENTRA`, `_SALE`, `_RECHAZADO`, `_RX_MONTO`, `_banco()`, `_medio()` |
+| Leer el mensaje (puro) | `documentos/mensajes.js` | `interpretarMensaje()`: `_ENTRA`, `_SALE`, `_RECHAZADO`, `_RX_MONTO`, `_banco()`, `_medio()`; el comercio: `_RX_EN`, `_FIN_NOMBRE` (dónde termina, con el cierre de los bancos), `_comercio()` (`_PASARELA`, `_CIUDAD_AL_FINAL`) |
+| La cuenta del banco que escribe (puro) | `documentos/mensajes.js`; `documentos/index.js` | `cuentaDelMensaje()`; `_leerTexto()` la pone en la propuesta y `_datosDelRecibo()` (view.js) la manda en `data-cuenta-id` al gasto y al ingreso |
 | Categoría, ingreso y "ya lo anotaste" (puro) | `documentos/mensajes.js` | `categoriaDelComercio()`, `_CATEGORIA_POR_COMERCIO`, `propuestaDeIngreso()`, `gastoYaAnotado()` |
 | La hoja con lo leído | `documentos/view.js`, `index.js` | `htmlResultadoMensaje()`, `_htmlAnotarIngreso()`, `_leerTexto()`; `_pintarResultado()` según `fuente: 'mensaje'` |
-| El ingreso que recibe los datos | `tesoreria/acciones/ingresos.js` | `_nuevoIngresoPuntual(el)` lee `data-monto`, `data-fecha` (no futura) y `data-nota` |
+| El gasto y el ingreso que reciben los datos | `gastos/index.js`; `tesoreria/acciones/ingresos.js` | el alta de gasto marca `data-cuenta-id` en los dos caminos; `_nuevoIngresoPuntual(el)` lee `data-monto`, `data-fecha` (no futura), `data-nota` y `data-cuenta-id` |
 | "Compartir con Finko" (Android) | `manifest.json`; `ui/accion-arranque.js` | `share_target` (GET, `fk_titulo`, `fk_texto`, `fk_url`); `mensajeCompartido()`, `ACCION_MENSAJE_COMPARTIDO`, `abrirMensajeCompartido()` |
 | Estilos | `styles/components/domain.css` | `.escaner__mensaje`, `.escaner__recuadro` |
 
 **Riesgos**:
 - Las reglas se ajustaron con mensajes sintéticos (`tests/unit/mensajes-banco.test.js`): un banco con otra plantilla puede quedar en "No encontré un pago". Se arregla con un caso de prueba y su regla, no con otra pieza.
 - `_ENTRA` se mira antes que `_SALE`: "Recibiste una transferencia" es ingreso. Cambiar el orden convierte ingresos en gastos.
+- Una palabra nueva en `_FIN_NOMBRE` corta cualquier comercio que la lleve dentro ("LINEA DIRECTA" quedaría "Linea" si se sumara "LINEA"): sumar solo palabras de cierre, nunca nombres.
+- `normalizarRotulo()` quita "¿?¡!": el cierre de un mensaje se reconoce por sus palabras, no por el signo.
 - La hora con punto al final ("15:32.") se limpia en `mensajes.js`; `buscarHoras()` de `lector-pesos.js` no la acepta y su contrato no cambió.
 - El texto compartido viaja en la dirección: `tomarAccionDeArranque()` lo borra con `?accion=` antes de cualquier render y espera los mismos gates (candado, legal, onboarding, perfil del niño).
 - El destino de "Compartir" aparece cuando Chrome actualiza el manifest de la app instalada: puede tardar horas.
 
-**Cambios pendientes**: afinar las reglas con 10 a 20 mensajes reales con los datos tapados; elegir la cuenta por el banco del mensaje; Atajos de iPhone, solo si Esteban los pide (ADR 231, alternativas).
+**Cambios pendientes**: afinar las reglas con más mensajes reales con los datos tapados; con dos cuentas del mismo banco, elegirla por los últimos dígitos (las cuentas no los guardan); el abono y el pago del fijo no reciben la cuenta; Atajos de iPhone, solo si Esteban los pide (ADR 231, alternativas).
 
-**Cambios realizados**: 2026-12-18 MEJ.4 (`bc15a43`): pegar y compartir el mensaje del banco (detalle en CHANGELOG).
+**Cambios realizados**: 2026-12-18 MEJ.4 (`bc15a43`): pegar y compartir el mensaje del banco. 2026-12-18 MEJ.4b: el comercio de cualquier banco y la cuenta del banco que escribe (detalle en CHANGELOG).

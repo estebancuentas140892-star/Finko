@@ -410,12 +410,13 @@ function _htmlRegistrarGasto(p) {
         <p class="escaner__nota">Revisas los datos y nada se guarda hasta que confirmes.</p>`;
 }
 
-/** Los datos del recibo que viajan al formulario de destino. */
+/** Los datos del recibo que viajan al formulario de destino; la cuenta, solo si un mensaje del banco la dijo. */
 function _datosDelRecibo(p) {
   return [
     `data-monto="${esc(String(p.monto))}"`,
     p.fecha ? `data-fecha="${esc(p.fecha)}"` : '',
     p.nota ? `data-nota="${esc(p.nota)}"` : '',
+    p.cuentaId ? `data-cuenta-id="${esc(p.cuentaId)}"` : '',
   ].filter(Boolean).join(' ');
 }
 
