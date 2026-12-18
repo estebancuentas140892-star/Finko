@@ -119,7 +119,19 @@ export function serializarCSV(filas, opts = {}) {
  * @param {string} texto  Contenido ya serializado.
  */
 export function descargarCSV(nombre, texto) {
-  const blob = new Blob([texto], { type: 'text/csv;charset=utf-8' });
+  descargarArchivo(nombre, texto, 'text/csv;charset=utf-8');
+}
+
+/**
+ * Lo mismo para cualquier texto con su tipo: el `.ics` de los pagos (MEJ.6,
+ * ADR 235) sale por aquí para no duplicar el enlace temporal.
+ *
+ * @param {string} nombre Nombre del archivo, con su extensión.
+ * @param {string} texto  Contenido ya serializado.
+ * @param {string} tipo   Tipo MIME del Blob.
+ */
+export function descargarArchivo(nombre, texto, tipo) {
+  const blob = new Blob([texto], { type: tipo });
   const url  = URL.createObjectURL(blob);
   const a    = document.createElement('a');
   a.href     = url;

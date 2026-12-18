@@ -7,7 +7,10 @@
  * - No usa EventBus (las mutaciones se manejan directamente aquí).
  */
 
-import { descargarCSV } from '../../infra/csv.js';
+import { descargarCSV, descargarArchivo } from '../../infra/csv.js';
+import { vencimientosParaCalendario, generarICS, nombreArchivoICS, HORA_AVISO } from '../../infra/calendario-ics.js';
+import { montosOcultos } from '../../infra/privacidad.js';
+import { esIOS } from '../../ui/install-prompt.js';
 import { S, EventBus } from '../../core/state.js';
 import { save, restaurarBlob, borrarTodo } from '../../core/storage.js';
 import { borrarBaseAdjuntos } from '../../infra/adjuntos.js';
@@ -34,7 +37,7 @@ import { elegirLetra } from '../../ui/letra.js';
 import { renderPanelConfig, renderModalFiscal, desdeMiles, textoUltimoRespaldo, alternarFila, htmlResumenBorrado } from './view.js';
 import { gastosACSV } from '../export/logic.js';
 import { documentoLegalPorId, cargarDocumentoLegal, VERSION_LEGAL } from './legal.js';
-import { validarPin, crearBloqueo, verificarPin, limpiarFallos } from './bloqueo.js';
+import { validarPin, crearBloqueo, verificarPin, limpiarFallos, candadoActivo } from './bloqueo.js';
 import { confirmarPin } from '../../ui/bloqueo-acceso.js';
 import { mostrarErroresForm } from '../../infra/form-errors.js';
 import { mostrarToast } from '../../ui/toast.js';
@@ -435,6 +438,46 @@ function _exportarGastosCSV() {
 }
 
 /**
+ * MEJ.6 (ADR 235): lleva los pagos al calendario del teléfono. Con el ojo o el
+ * candado puestos, los eventos no llevan el valor (D4). En iPhone el archivo
+ * sale por "Compartir", que ofrece Calendario y Guardar en Archivos; en el
+ * resto, se descarga como el respaldo (D5).
+ */
+async function _llevarAlCalendario() {
+  const vencimientos = vencimientosParaCalendario(S.compromisos ?? []);
+  if (vencimientos.length === 0) {
+    mostrarToast({ titulo: 'No hay pagos por recordar', detalle: 'Agrega un gasto fijo o una deuda y vuelve aquí.' });
+    announce('No tienes gastos fijos ni deudas con fecha de pago.', 'assertive');
+    return;
+  }
+  const avisoDias = Number(document.getElementById('config-calendario-aviso')?.value ?? 1);
+  const hora      = document.getElementById('config-calendario-hora')?.value || HORA_AVISO;
+  const conMonto  = !candadoActivo(S.config?.bloqueo) && !montosOcultos('dash');
+  const texto     = generarICS(vencimientos, { hora, avisoDias, conMonto });
+  const nombre    = nombreArchivoICS(hoy());
+
+  try {
+    const archivo = typeof globalThis.File === 'function' ? new globalThis.File([texto], nombre, { type: 'text/calendar' }) : null;
+    if (esIOS() && archivo && navigator.canShare?.({ files: [archivo] })) {
+      try {
+        await navigator.share({ files: [archivo], title: 'Pagos de Finko' });
+      } catch (err) {
+        if (err?.name === 'AbortError') return; // cerró la hoja: no pasó nada.
+        throw err;
+      }
+      mostrarToast({ titulo: 'Archivo listo', detalle: 'Si lo guardaste en Archivos, tócalo allí y elige Agregar todo.' });
+    } else {
+      descargarArchivo(nombre, texto, 'text/calendar;charset=utf-8');
+      mostrarToast({ titulo: 'Archivo descargado', detalle: 'Ábrelo y elige agregar los eventos a tu calendario.' });
+    }
+    announce(`${vencimientos.length} pagos listos para tu calendario.`);
+  } catch (err) {
+    console.error('[config] llevarAlCalendario falló:', err);
+    announce('No se pudo crear el archivo del calendario. Intenta de nuevo.', 'assertive');
+  }
+}
+
+/**
  * Abre el modal genérico "Centro Legal" con el documento pedido (LEG.1).
  * Muestra un estado de carga mientras `fetch` trae el `.md` (mismo origen;
  * el service worker lo sirve desde cache si el dispositivo está offline),
@@ -795,6 +838,7 @@ export function initConfig() {
   registrarAccion('exportar-datos',         _exportarDatos);
   registrarAccion('importar-datos',         _abrirImportadorDatos);
   registrarAccion('exportar-gastos-csv',    _exportarGastosCSV);
+  registrarAccion('calendario-pagos',       _llevarAlCalendario);
   registrarAccion('resetear-app',           _resetearApp);
   registrarAccion('proteger-datos',         _protegerDatos);
   registrarAccion('activar-notificaciones', _activarNotificaciones);
