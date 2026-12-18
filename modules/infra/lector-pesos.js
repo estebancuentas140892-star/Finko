@@ -144,8 +144,12 @@ const _FORMAS_FECHA = [
   { rx: /(?<!\d)(\d{1,2})[/.-](\d{1,2})[/.-](\d{4}|\d{2})(?!\d)/g, orden: ['d', 'm', 'a'] },
   // 2026/12/14, 2026-12-14
   { rx: /(?<!\d)(\d{4})[/.-](\d{1,2})[/.-](\d{1,2})(?!\d)/g, orden: ['a', 'm', 'd'] },
-  // 15 de diciembre de 2026, 16-dic-2026, 15 Dic 2026
-  { rx: new RegExp(`(?<!\\d)(\\d{1,2})(?:\\s+DE)?[\\s/.-]+${_RX_MES}(?:\\s+DE)?[\\s/.,-]+(\\d{4}|\\d{2})(?!\\d)`, 'g'), orden: ['d', 'M', 'a'] },
+  // Dic 15/26, Dic 01/2026 (las cuentas de servicios). Antes que la de
+  // abajo: en "Dic 01/26 - Dic 31/26" esa leería "26 - Dic 31".
+  { rx: new RegExp(`\\b${_RX_MES}\\s+(\\d{1,2})[/.-](\\d{4}|\\d{2})(?!\\d)`, 'g'), orden: ['M', 'd', 'a'] },
+  // 15 de diciembre de 2026, 16-dic-2026, 15 Dic 2026. Sin "/" antes del
+  // día: en "NOV/25 MAY/26" (meses de un histórico) no hay ningún día.
+  { rx: new RegExp(`(?<![\\d/])(\\d{1,2})(?:\\s+DE)?[\\s/.-]+${_RX_MES}(?:\\s+DE)?[\\s/.,-]+(\\d{4}|\\d{2})(?!\\d)`, 'g'), orden: ['d', 'M', 'a'] },
   // Diciembre 15 de 2026, Dic 15, 2026
   { rx: new RegExp(`\\b${_RX_MES}\\s+(\\d{1,2})(?:\\s+DE)?,?\\s+(\\d{4})(?!\\d)`, 'g'), orden: ['M', 'd', 'a'] },
 ];

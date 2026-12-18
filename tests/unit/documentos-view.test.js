@@ -171,6 +171,19 @@ describe('lo que Finko encontró (Etapa 3)', () => {
     expect(filasDelDocumento(leer('PAGARE\nEl suscrito deudor\nacreedor'))).toEqual([]);
   });
 
+  it('una cuenta por pagar: empresa, pague hasta, fecha y referencia; sin NIT ni productos (LEC.6a)', () => {
+    const cuenta = [
+      'COMCEL S.A.', 'NIT 800.153.993-7', 'FECHA DE FACTURA: Dic 01/26', 'REFERENCIA DE PAGO: 11112222',
+      'INTERNET 500 MB $ 69.900', 'TOTAL A PAGAR: $ 64.990', 'Mi Claro', 'www.claro.com.co',
+      '(415)7700000000024(8020)1000000001000011112222(3900)00064990(96)20261215',
+    ].join('\n');
+    const filas = filasDelDocumento(leer(cuenta));
+    expect(filas.map(x => [x.rotulo, x.valor])).toEqual([
+      ['Empresa', 'Claro'], ['Pague hasta', expect.stringMatching(/15 de dic/)], ['Fecha', expect.stringMatching(/1 de dic/)],
+      ['Referencia de pago', '11112222'],
+    ]);
+  });
+
   it('resultado: el total arriba, los demás valores y los datos; el texto queda plegado', () => {
     const d = div(htmlResultado({ lectura: LECTURA, interpretacion: leer(RECIBO) }));
     expect(d.querySelector('.escaner__total-valor').textContent).toBe('$11.300');

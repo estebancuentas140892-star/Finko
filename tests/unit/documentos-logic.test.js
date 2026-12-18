@@ -6,10 +6,14 @@
  * Los textos son lo que el lector de Finko (Tesseract en el navegador) leyó
  * de recibos de prueba que dibujaron las pruebas: no son documentos reales y
  * no miden la precisión con recibos reales, que sigue sin validar.
+ *
+ * LEC.6a: dos cuentas copian el desorden del texto de cuentas reales en PDF
+ * (columnas pegadas, rótulos al final de una línea y su valor en la
+ * siguiente). Nombres, direcciones, números y códigos son inventados.
  */
 
 import { describe, it, expect } from 'vitest';
-import { interpretarDocumento, leerQrDian, propuestaDeGasto } from '../../modules/dominio/documentos/logic.js';
+import { interpretarDocumento, leerQrDian, propuestaDeGasto, leerCodigoDeRecaudo } from '../../modules/dominio/documentos/logic.js';
 
 const HOY = '2026-12-17';
 const leer = (texto, extra = {}) => interpretarDocumento({ texto, hoy: HOY, fuente: 'ocr-imagen', ...extra });
@@ -87,6 +91,77 @@ const GASOLINA = [
   'Precio galon                   $14.485',
   'VALOR                          $50.000',
   'Medio de pago: NEQUI',
+].join('\n');
+
+/** Cuenta de varios servicios públicos, con el texto revuelto de su PDF. */
+const SERVICIOS_PDF = [
+  'Empresas Publicas de Medellin E.S.P. NIT 890.904.996-1',
+  'Periodo Facturado del 06 oct al 05 nov (31 días) Histórico de consumos (m ) y promedio Producto: 11111111',
+  'NOV/25 MAY/26 JUN/26 JUL/26 AGO/26 SEP/26 OCT/26 Actual PROM',
+  'Total Acueducto $ 61.250,40 vencimiento',
+  'Categoría: Residencial El no pago de esta factura da lugar a la suspensión del servicio,',
+  'Cargo fijo nov-26 $ 4.100,00 fecha de vencimiento. Si no realizas el pago de la factura y esta',
+  'NOV/25 MAY/26 JUN/26 JUL/26 AGO/26 SEP/26 OCT/26',
+  'Total Alcantarillado $ 48.300,10 vencimiento',
+  'Documento Equivalente Electrónico SPD Pagar hasta el',
+  'Total Aseo $27.500,00 fecha generará intereses de',
+  'Alumbrado Público $6.000,00 ACUERDO 093 DE 2023 - CCU Cláusula 36 Parágrafo 3 Pago periodo anterior:',
+  'Usuario: Persona De Prueba - Residencial - Estrato 3 - CL 1 CR 2 -3 - Medellín',
+  'Consumos Valor a pagar',
+  'Acueducto 13 m3 $ 61.250,40 Vigilado Superservicios',
+  'Energía 190 Kwh $ 185.400,50',
+  'Gas: Duración Interru: ,00 horas - Ind.Presión: 100,00 % - Ind.Respuesta: 100,00 % - Total a pagar',
+  'Contrato 9999999 $458.320',
+  'Plan: Residencial por incumplimiento del Contrato de Condiciones Uniformes',
+  'La presente factura presta mérito ejecutivo en virtud del artículo 130 de la Ley 142 de 1994.',
+  'Línea de atención EPM 604 000 0000',
+  'Fecha de generación 25/11/2026 07:24:30',
+  '(415)7700000000017(8020)123456789012(3900)00458320(96)20261215',
+].join('\n');
+
+/** Cuenta de internet y TV: su nombre comercial no es el de la razón social. */
+const TELEFONIA_PDF = [
+  'PERSONA DE PRUEBA',
+  'DIRECCIÓN: CL 1 2-3 CASA MEDELLIN AN',
+  'COMCEL S.A.',
+  'CIUDAD: MED ANTIOQUIA',
+  'ESTRATO: 3',
+  'Dic 15/26 11112222 $ 64.990',
+  'Descripción Valor',
+  'Total factura mes anterior $ 70.000',
+  'Pagos efectuados $ -70.000',
+  'Descripción Fecha Inicial Fecha Final Días Valor',
+  'INTERNET 500 MB 01-Dic-26 31-Dic-26 31 $ 69.900',
+  'DESCUENTO INTERNET 01-Dic-26 31-Dic-26 31 $ -7.767 $ 62.133',
+  'GESTION COBRO 1-30 DIAS.* $ 2.857',
+  'CLARO VIDEO Incluido sin costo adicional',
+  'Resolución DIAN No. 18764000000000 del 25 de noviembre de 2025 Prefijo R, AUTORIZA desde 1 al 9 Vigencia de 24 meses.',
+  'REFERENCIA DE PAGO: 11112222',
+  'FACTURA ELECTRÓNICA DE VENTA: R 1000000001',
+  'FECHA DE FACTURA: Dic 01/26',
+  '(415)7700000000024(8020)1000000001000011112222(3900)00064990(96)20261215 PERIODO DE FACTURACIÓN: Dic 01/26 - Dic 31/26',
+  '¿Tienes Dudas? PAGAR ANTES DE:',
+  'FORMA DE PAGO Efectivo Dic 15/26',
+  'T. Crédito TOTAL A PAGAR:',
+  '$ 64.990',
+  'Con app Mi Claro podrás pagar facturas. Solo debes $ 64.990',
+  'www.claro.com.co Nacional',
+  'Esta factura presta merito ejecutivo, si no es cancelada se procederá a cobro jurídico.',
+  'Licenciatario del servicio de televisión por suscripción en virtud del contrato de concesión 205 de 1.999.',
+].join('\n');
+
+const sinCodigo = texto => texto.split('\n').filter(l => !l.includes('(415)')).join('\n');
+
+/** Recibo con la resolución de facturación de la DIAN: sus fechas no son la de la compra. */
+const RECIBO_CON_RESOLUCION = [
+  'NOTARIA DE PRUEBA',
+  'NIT 900.123.456-7',
+  'Res. DIAN 18764000000001 de 2025/07/30',
+  'Vigencia: 2025/07/30 - 2027/07/30',
+  'Rango: NT1 al NT50000',
+  '2026/12/11 10:05:33',
+  'AUTENTICACION                    10.800',
+  'TOTAL : 10,800',
 ].join('\n');
 
 const ENERGIA = [
@@ -235,6 +310,85 @@ describe('cuentas de servicios', () => {
     expect(valor(r.referencia)).toBe('9876543210');
     expect(r.nit).toEqual({ numero: '890904996', dv: '1', valido: true });
     expect(r.medioPago).toBeNull();
+  });
+});
+
+describe('cualquier cuenta por pagar, por sus rótulos y su código de barras (LEC.6a)', () => {
+  it('el código de barras de pago trae empresa, referencia, valor y fecha límite', () => {
+    expect(leerCodigoDeRecaudo('xx (415)7700000000017 (8020)123 456 (3900)00458320 (96)20261215 yy')).toEqual({
+      empresa: '7700000000017', referencia: '123456', total: 458320, vencimiento: '2026-12-15',
+    });
+    expect(leerCodigoDeRecaudo('(415)7700000000017(8020)42(3900)1500')).toMatchObject({ total: 1500, vencimiento: null });
+    expect(leerCodigoDeRecaudo('(415)7700000000017(8020)42(3900)1500(96)20261340')?.vencimiento).toBeNull();
+    expect(leerCodigoDeRecaudo('TOTAL A PAGAR $ 1.500')).toBeNull();
+  });
+
+  it('servicios públicos en PDF: cuenta y no contrato, aunque cite su contrato y una cláusula', () => {
+    const r = leer(SERVICIOS_PDF, { fuente: 'pdf-texto' });
+    expect(r.tipo).toBe('cuenta');
+    expect(r.total).toMatchObject({ valor: 458320, confianza: 'alta' });
+    expect(r.vencimiento).toMatchObject({ valor: '2026-12-15', confianza: 'alta' });
+    expect(valor(r.referencia)).toBe('123456789012');
+    expect(r.establecimiento).toMatchObject({ valor: 'EPM', confianza: 'alta' });
+    expect(r.marcaId).toBe('epm');
+    expect(valor(r.fecha)).toBe('2026-11-25');
+    expect(r.productos).toEqual([]);
+  });
+
+  it('sin el código, el "Total a pagar" de todo y no el de un servicio; ninguna fecha límite inventada', () => {
+    const r = leer(sinCodigo(SERVICIOS_PDF), { fuente: 'pdf-texto' });
+    expect(r.tipo).toBe('cuenta');
+    expect(valor(r.total)).toBe(458320);
+    expect(r.total.alternativas).toContain(61250.4);
+    // "fecha de vencimiento." en medio de una frase no toma los meses del histórico de abajo.
+    expect(r.vencimiento).toBeNull();
+    expect(valor(r.referencia) ?? '').not.toMatch(/Condiciones/);
+  });
+
+  it('internet y TV: el nombre que conoces y la referencia corta que pide el banco', () => {
+    const r = leer(TELEFONIA_PDF, { fuente: 'pdf-texto' });
+    expect(r.tipo).toBe('cuenta');
+    expect(r.total).toMatchObject({ valor: 64990, confianza: 'alta' });
+    expect(r.establecimiento).toMatchObject({ valor: 'Claro', confianza: 'alta' });
+    expect(r.marcaId).toBe('claro');
+    expect(r.referencia).toMatchObject({ valor: '11112222', confianza: 'alta' });
+    expect(r.fecha).toMatchObject({ valor: '2026-12-01', confianza: 'alta' });
+    expect(valor(r.vencimiento)).toBe('2026-12-15');
+    expect(r.productos).toEqual([]);
+  });
+
+  it('internet y TV sin el código: los rótulos bastan, aunque diga FACTURA e IVA', () => {
+    const r = leer(sinCodigo(TELEFONIA_PDF), { fuente: 'pdf-texto' });
+    expect(r.tipo).toBe('cuenta');
+    expect(valor(r.total)).toBe(64990);
+    expect(valor(r.vencimiento)).toBe('2026-12-15');
+    expect(valor(r.referencia)).toBe('11112222');
+    expect(valor(r.fecha)).toBe('2026-12-01');
+  });
+
+  it('un nombre de empresa que sale una sola vez no se toma ("claro" también es una palabra)', () => {
+    const r = leer(['ACUEDUCTO VEREDAL DE PRUEBA', 'NIT 900.123.456-7', 'Pague hasta: 28/12/2026',
+      'Referencia de pago: 55554444', 'Total a pagar $ 23.000', 'Es claro que el agua es vida'].join('\n'));
+    expect(r.tipo).toBe('cuenta');
+    expect(r.marcaId).toBeNull();
+  });
+
+  it('un contrato que nombra el pago oportuno sigue siendo contrato', () => {
+    const r = leer(['CONTRATO DE ARRENDAMIENTO', 'El arrendador y el arrendatario acuerdan:',
+      'Cláusula primera: el pago oportuno del canon es de $1.200.000', 'Cláusula segunda: estrato 3'].join('\n'));
+    expect(r.tipo).toBe('contrato');
+    expect(r.total).toBeNull();
+  });
+
+  it('las fechas de la resolución de la DIAN no son la de la compra', () => {
+    const r = leer(RECIBO_CON_RESOLUCION);
+    expect(valor(r.fecha)).toBe('2026-12-11');
+    expect(valor(r.total)).toBe(10800);
+  });
+
+  it('a una cuenta no se le propone la fecha de su expedición: se paga el día que se paga', () => {
+    const p = propuestaDeGasto(leer(SERVICIOS_PDF, { fuente: 'pdf-texto' }), HOY);
+    expect(p).toMatchObject({ monto: 458320, fecha: null, nota: 'EPM', categoria: 'Servicios públicos', revisarMonto: false });
   });
 });
 

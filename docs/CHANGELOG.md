@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(documentos): LEC.6a, leer documentos reales · 2026-12-18
+
+[ADR 234](DECISIONS/234-leer-documentos-reales.md), ficha [documentos](contexto/documentos.md). Los primeros documentos reales de Esteban: una foto de notaría ilegible y dos cuentas en PDF que salían como contrato.
+- **La foto se limpia antes de leer** (`imagen.js`, puro): recorte al papel, tinta por umbral local, se borran trazos, manchas y el fondo del borde, se aplana la luz y se agranda la letra chica. Un tiquete angosto se lee como una columna (PSM 4).
+- **Cualquier cuenta, sin reglas por empresa:** el código de barras de pago (GS1-128) da total, fecha límite y referencia; sin él bastan dos clases de rótulos (pagar hasta, referencia, periodo, servicio). El total es el mayor "total a pagar" y un rótulo al final de su línea toma el valor de abajo.
+- **Se muestra** el nombre conocido ("COMCEL S.A." es Claro) y la referencia corta que pide el banco, sin NIT ni líneas de consumo. Ninguna fecha límite adivinada; no se propone la de expedición.
+- **Fechas** (`lector-pesos.js`, compartido con MEJ.4): se lee "Dic 15/26"; no cuentan las de la resolución DIAN, las de un periodo ni los meses de un histórico ("NOV/25 MAY/26").
+- Tests: 25 unitarios y 2 E2E (una foto difícil sintética, una cuenta en PDF). Medido con 3 documentos reales que no entran al repo; la precisión sigue sin validar. SW v963.
+
 ### feat(documentos): LEC.5b, el documento unido al movimiento · 2026-12-18
 
 [ADR 232](DECISIONS/232-guardar-documentos-en-el-telefono.md) D6 (Esteban eligió la casilla marcada por defecto), fichas [documentos](contexto/documentos.md), [gastos-registro](contexto/gastos-registro.md) y [calendario](contexto/calendario.md). Cierra la Etapa 5.
