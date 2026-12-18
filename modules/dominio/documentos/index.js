@@ -6,18 +6,21 @@
  * primera vez: abrir Finko no carga nada del lector.
  *
  * No importa ningún dominio (regla 10 del ADN): lo que se haga con lo leído
- * (registrar un gasto, abonar a una deuda) sale por `registrar-abrir` con
- * `data-*`, y el otro dominio pide confirmación antes de guardar.
+ * (registrar un gasto, abonar a una deuda, pagar un gasto fijo) sale por
+ * `registrar-abrir` con `data-*`. El gasto y el abono se confirman en su
+ * formulario; el pago del fijo, en "Pago de X" de esta hoja (LEC.4c).
  */
 
 import { registrarAccion } from '../../ui/actions.js';
 import { abrirModal } from '../../ui/modales.js';
 import { announce } from '../../infra/a11y.js';
 import { f, hoy } from '../../infra/utils.js';
+import { desdeMiles } from '../../infra/miles.js';
 import { S } from '../../core/state.js';
-import { destinosAbono } from '../../ui/registrar.js';
+import { destinosAbono, destinosPagoFijo } from '../../ui/registrar.js';
 import {
-  htmlInicioEscaner, htmlLeyendo, htmlResultado, htmlElegirDeuda, htmlErrorEscaner, textoDeProgreso, porcentajeDeProgreso,
+  htmlInicioEscaner, htmlLeyendo, htmlResultado, htmlElegirDeuda, htmlElegirFijo, htmlRevisarFijo, fechaDelPagoFijo,
+  htmlErrorEscaner, textoDeProgreso, porcentajeDeProgreso,
 } from './view.js';
 
 /** @type {AbortController|null} */
@@ -53,10 +56,41 @@ function _cancelar() {
   _ultimo = null;
 }
 
+/** El mes en curso, 'YYYY-MM': el del pago de un fijo desde un recibo. */
+const _mes = () => hoy().slice(0, 7);
+
+/** LEC.4c: los fijos con algo por pagar este mes. */
+const _fijos = () => destinosPagoFijo(S.compromisos, S.gastos, _mes());
+
 /** El resultado a la vista, para volver a él desde "¿A qué deuda abonas?". */
 function _pintarResultado() {
   if (!_ultimo) return;
-  _pintar(htmlResultado({ ..._ultimo, deudas: destinosAbono(S.compromisos).length }));
+  _pintar(htmlResultado({ ..._ultimo, deudas: destinosAbono(S.compromisos).length, fijos: _fijos().length }));
+}
+
+/** LEC.4c: los fijos por pagar, para pagar uno con lo que dice el recibo. */
+function _elegirFijo() {
+  const fijos = _fijos();
+  if (!_ultimo?.propuesta || !fijos.length) return;
+  _pintar(htmlElegirFijo({ propuesta: _ultimo.propuesta, fijos }));
+}
+
+/** LEC.4c: "Pago de X", con el valor del recibo para revisar antes de pagar. */
+function _revisarFijo(el) {
+  const fijo = _fijos().find(x => x.id === el?.dataset?.id);
+  if (!_ultimo?.propuesta || !fijo) return;
+  _pintar(htmlRevisarFijo({ propuesta: _ultimo.propuesta, fijo, mes: _mes(), fecha: fechaDelPagoFijo(_ultimo.propuesta, hoy()) }));
+}
+
+/** Corregir el valor del pago lleva la cifra al botón "Pagar". */
+function _alCorregirValor(campo) {
+  const boton = _cuerpo()?.querySelector('[data-escaner-pagar]');
+  if (!boton) return;
+  const valor = desdeMiles(campo.value) ?? 0;
+  boton.dataset.monto = String(valor);
+  boton.disabled = !(valor > 0);
+  const texto = boton.querySelector('[data-escaner-pagar-texto]');
+  if (texto) texto.textContent = valor > 0 ? `Pagar ${f(valor)}` : 'Escribe cuánto pagaste';
 }
 
 /** LEC.4b: las deudas con saldo, para abonarles lo que dice el recibo. */
@@ -173,12 +207,17 @@ export function initDocumentos() {
   registrarAccion('escanear-cancelar', () => { _cancelar(); _pintarInicio(); });
   registrarAccion('escanear-elegir-deuda', _elegirDeuda);
   registrarAccion('escanear-volver', _pintarResultado);
+  registrarAccion('escanear-elegir-fijo', _elegirFijo);
+  registrarAccion('escanear-revisar-fijo', _revisarFijo);
 
   const overlay = _overlay();
   if (!overlay) return;
   overlay.addEventListener('change', (e) => {
     const input = e.target;
     if (input?.matches?.('input[type="file"][data-escaner-input]')) _leer(input.files?.[0] ?? null);
+  });
+  overlay.addEventListener('input', (e) => {
+    if (e.target?.matches?.('[data-escaner-monto-fijo]')) _alCorregirValor(e.target);
   });
   // Cerrar la hoja (la ✕, deslizar, Escape o el atrás) suelta la lectura en
   // curso: no se sigue gastando batería en algo que ya nadie mira.

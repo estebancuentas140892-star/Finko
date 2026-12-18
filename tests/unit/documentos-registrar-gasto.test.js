@@ -7,6 +7,8 @@
  * el total, la fecha, la nota y la categoría del documento. Nada se guarda
  * hasta que la persona confirma. En escritorio la fecha marca "Otra fecha".
  * LEC.4b: "¿A qué deuda abonas?" abre el abono con lo que dice el recibo.
+ * LEC.4c: "Pago de X" paga el gasto fijo con el valor del recibo, corregido
+ * si hace falta; el fijo sigue con su valor.
  *
  * Los recibos son sintéticos: los escribe la prueba.
  */
@@ -20,7 +22,9 @@ import { initAcciones, dispatch } from '../../modules/ui/actions.js';
 import { abrirModal } from '../../modules/ui/modales.js';
 import { initGastos } from '../../modules/dominio/gastos/index.js';
 import { initCompromisos } from '../../modules/dominio/compromisos/index.js';
-import { htmlResultado, htmlElegirDeuda } from '../../modules/dominio/documentos/view.js';
+import { initAgenda } from '../../modules/dominio/agenda/index.js';
+import { initDocumentos } from '../../modules/dominio/documentos/index.js';
+import { htmlResultado, htmlElegirDeuda, htmlRevisarFijo } from '../../modules/dominio/documentos/view.js';
 import { interpretarDocumento, propuestaDeGasto } from '../../modules/dominio/documentos/logic.js';
 
 const HTML = readFileSync(resolve(process.cwd(), 'index.html'), 'utf8');
@@ -63,6 +67,8 @@ describe('LEC.4: "Registrar como gasto" desde el escáner', () => {
     initAcciones();
     initGastos();
     initCompromisos();
+    initAgenda();
+    initDocumentos();
   });
 
   afterAll(() => {
@@ -136,5 +142,46 @@ describe('LEC.4: "Registrar como gasto" desde el escáner', () => {
     expect(abono.querySelector('#abono-nota').value).toBe('SUPERMERCADO DE PRUEBA S.A.S');
     expect(S.gastos).toHaveLength(0);
     expect(S.compromisos.find(c => c.id === 'd1').saldoTotal).toBe(900_000);
+  });
+
+  it('LEC.4c: "Pago de X" paga el fijo con el valor corregido y la fecha del recibo; el fijo sigue igual', async () => {
+    guardar('compromisos', { id: 'f1', descripcion: 'Energía', tipo: 'fijo', monto: 120_000, frecuencia: 'Mensual', diaPago: 20, fechaCreacion: '2026-12-01', activo: true });
+    const interpretacion = interpretarDocumento({ texto: RECIBO, hoy: HOY, fuente: 'pdf-texto' });
+    const hoja = document.getElementById('modal-escaner');
+    hoja.querySelector('#modal-escaner-body').innerHTML = htmlRevisarFijo({
+      propuesta: propuestaDeGasto(interpretacion, HOY), fijo: { id: 'f1', label: 'Energía', monto: 120_000 }, mes: '2026-12', fecha: '2026-12-15',
+    });
+    abrirModal(hoja);
+    expect(S.gastos).toHaveLength(0);
+
+    const campo = hoja.querySelector('#escaner-fijo-monto');
+    const pagar = hoja.querySelector('[data-escaner-pagar]');
+    campo.value = '';
+    campo.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(pagar.disabled).toBe(true);
+    expect(pagar.textContent.trim()).toBe('Escribe cuánto pagaste');
+    campo.value = '11.500';
+    campo.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(pagar.disabled).toBe(false);
+    expect(pagar.dataset.monto).toBe('11500');
+    expect(pagar.textContent.trim()).toBe('Pagar $11.500');
+
+    tocar(pagar);
+    await vi.waitFor(() => expect(S.gastos).toHaveLength(1));
+    expect(hoja.hasAttribute('data-open')).toBe(false);
+    expect(S.gastos[0]).toMatchObject({ compromisoId: 'f1', monto: 11_500, fecha: '2026-12-15', categoria: 'Gastos fijos', cuentaId: 'neq' });
+    expect(S.compromisos.find(c => c.id === 'f1').monto).toBe(120_000);
+  });
+
+  it('LEC.4c: una fecha que no es de ese mes, o futura, no se usa: el pago va con hoy', async () => {
+    guardar('compromisos', { id: 'f2', descripcion: 'Internet', tipo: 'fijo', monto: 95_000, frecuencia: 'Mensual', diaPago: 20, fechaCreacion: '2026-12-01', activo: true });
+    for (const fecha of ['2026-11-28', '2026-12-24']) {
+      S.gastos = [];
+      const boton = document.createElement('button');
+      Object.assign(boton.dataset, { action: 'agenda-marcar-pagado-fijo', id: 'f2', mes: '2026-12', fecha, monto: '90000' });
+      tocar(boton);
+      await vi.waitFor(() => expect(S.gastos).toHaveLength(1));
+      expect(S.gastos[0]).toMatchObject({ compromisoId: 'f2', monto: 90_000, fecha: HOY });
+    }
   });
 });

@@ -17,7 +17,7 @@ import { describe, it, expect } from 'vitest';
 import {
   avisosDeLectura, textoDeProgreso, porcentajeDeProgreso, htmlInicioEscaner, htmlLeyendo,
   htmlResultado, htmlErrorEscaner, MENSAJES_ERROR, CONSEJOS_CALIDAD, CONFIANZA_DUDOSA,
-  horaLegible, nitLegible, filasDelDocumento, htmlElegirDeuda,
+  horaLegible, nitLegible, filasDelDocumento, htmlElegirDeuda, htmlElegirFijo, htmlRevisarFijo, fechaDelPagoFijo,
 } from '../../modules/dominio/documentos/view.js';
 import { interpretarDocumento, propuestaDeGasto } from '../../modules/dominio/documentos/logic.js';
 
@@ -219,5 +219,57 @@ describe('del resultado a registrar (LEC.4)', () => {
     expect(filas[0].querySelector('.registrar__destino-nombre').textContent).toBe('Tarjeta <Visa>');
     expect(filas[0].querySelector('.registrar__destino-desc').textContent).toBe('Debes $900.000');
     expect(d.querySelector('[data-action="escanear-volver"]')).not.toBeNull();
+  });
+
+  it('LEC.4c: "Es el pago de un gasto fijo" solo con propuesta y algún fijo por pagar, antes del abono', () => {
+    const con = div(htmlResultado({ lectura: LECTURA, interpretacion: interp, propuesta, deudas: 1, fijos: 2 }));
+    const fijo = con.querySelector('[data-action="escanear-elegir-fijo"]');
+    expect(fijo.textContent).toContain('Es el pago de un gasto fijo');
+    const acciones = [...con.querySelectorAll('.escaner__acciones [data-action]')].map(b => b.dataset.action);
+    expect(acciones.indexOf('escanear-elegir-fijo')).toBeLessThan(acciones.indexOf('escanear-elegir-deuda'));
+    expect(div(htmlResultado({ lectura: LECTURA, interpretacion: interp, propuesta, fijos: 0 })).querySelector('[data-action="escanear-elegir-fijo"]')).toBeNull();
+    expect(div(htmlResultado({ lectura: LECTURA, interpretacion: interp, propuesta: null, fijos: 2 })).querySelector('[data-action="escanear-elegir-fijo"]')).toBeNull();
+  });
+
+  it('LEC.4c: "¿Qué gasto fijo pagaste?": una fila por fijo con su valor de siempre, y volver', () => {
+    const d = div(htmlElegirFijo({ propuesta, fijos: [{ id: 'f1', label: 'Energía <EPM>', monto: 120_000 }, { id: 'f2', label: 'Internet', monto: 95_000 }] }));
+    expect(d.querySelector('[data-escaner-estado="elegir-fijo"]')).not.toBeNull();
+    expect(d.querySelector('.escaner__lead').textContent).toBe('¿Qué gasto fijo pagaste con $12.000?');
+    const filas = d.querySelectorAll('[data-action="escanear-revisar-fijo"]');
+    expect(filas).toHaveLength(2);
+    expect(filas[0].dataset.id).toBe('f1');
+    expect(filas[0].querySelector('.registrar__destino-nombre').textContent).toBe('Energía <EPM>');
+    expect(filas[0].querySelector('.registrar__destino-desc').textContent).toBe('Valor de siempre: $120.000');
+    expect(d.querySelector('[data-action="escanear-volver"]')).not.toBeNull();
+  });
+
+  it('LEC.4c: "Pago de X" trae el valor del recibo para corregir y "Pagar" con el fijo, el mes, la fecha y el valor', () => {
+    const d = div(htmlRevisarFijo({ propuesta, fijo: { id: 'f1', label: 'Energía', monto: 120_000 }, mes: '2026-12', fecha: '2026-12-15' }));
+    expect(d.querySelector('[data-escaner-estado="revisar-fijo"] .escaner__lead').textContent).toBe('Pago de Energía');
+    const campo = d.querySelector('#escaner-fijo-monto');
+    expect(campo.value).toBe('12.000');
+    expect(campo.hasAttribute('data-miles')).toBe(true);
+    expect(d.querySelector('label[for="escaner-fijo-monto"]').textContent).toBe('¿Cuánto pagaste?');
+    expect(d.querySelector('#escaner-fijo-pista').textContent).toBe('Es el valor del recibo. Tu gasto fijo sigue en $120.000.');
+    expect(d.querySelector('.escaner__campos--pago dd').textContent).toContain('15 de dic');
+    const pagar = d.querySelector('[data-escaner-pagar]');
+    expect(pagar.dataset).toMatchObject({
+      action: 'registrar-abrir', targetAction: 'agenda-marcar-pagado-fijo', id: 'f1', mes: '2026-12', fecha: '2026-12-15', monto: '12000',
+    });
+    expect(pagar.textContent.trim()).toBe('Pagar $12.000');
+    expect(d.querySelector('[data-action="escanear-elegir-fijo"]').textContent).toBe('Volver');
+  });
+
+  it('LEC.4c: un total dudoso pide revisar el valor', () => {
+    const d = div(htmlRevisarFijo({ propuesta: { ...propuesta, revisarMonto: true }, fijo: { id: 'f1', label: 'Energía', monto: 120_000 }, mes: '2026-12', fecha: '2026-12-17' }));
+    expect(d.querySelector('#escaner-fijo-pista').textContent).toContain('Revisa este valor');
+  });
+
+  it('LEC.4c: la fecha del pago es la del recibo si es de este mes y no futura; si no, hoy', () => {
+    expect(fechaDelPagoFijo({ fecha: '2026-12-15' }, '2026-12-17')).toBe('2026-12-15');
+    expect(fechaDelPagoFijo({ fecha: '2026-11-28' }, '2026-12-17')).toBe('2026-12-17');
+    expect(fechaDelPagoFijo({ fecha: '2026-12-20' }, '2026-12-17')).toBe('2026-12-17');
+    expect(fechaDelPagoFijo({}, '2026-12-17')).toBe('2026-12-17');
+    expect(fechaDelPagoFijo(null, '2026-12-17')).toBe('2026-12-17');
   });
 });

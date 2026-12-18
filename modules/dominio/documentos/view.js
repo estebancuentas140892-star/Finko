@@ -8,14 +8,17 @@
  * 2. **leyendo**: la vista previa, la barra de avance y qué está haciendo.
  * 3. **resultado**: lo que Finko encontró (total, lugar, fecha y lo demás
  *    que el documento trae, con "Revisa" donde duda), "Registrar como
- *    gasto", "Es un abono a una deuda" y el texto completo plegado. De ahí,
- *    "¿A qué deuda abonas?" (`htmlElegirDeuda`).
+ *    gasto", "Es el pago de un gasto fijo", "Es un abono a una deuda" y el
+ *    texto completo plegado. De ahí, "¿A qué deuda abonas?"
+ *    (`htmlElegirDeuda`) y "¿Qué gasto fijo pagaste?" (`htmlElegirFijo`),
+ *    que lleva a revisar el valor del pago (`htmlRevisarFijo`).
  * 4. **error**: qué pasó en palabras simples y cómo seguir.
  *
  * HTML puro: lo pinta y lo conecta `index.js`.
  */
 
 import { esc, f, fechaLegible } from '../../infra/utils.js';
+import { miles } from '../../infra/miles.js';
 import { icon } from '../../infra/icons.js';
 import { htmlTinoSol } from '../../infra/ilustraciones.js';
 
@@ -348,6 +351,88 @@ export function htmlElegirDeuda({ propuesta, deudas }) {
 }
 
 /**
+ * La fecha del pago de un gasto fijo desde un recibo (LEC.4c): la del
+ * recibo si es de este mes y no es futura; si no, hoy, como "Marcar pagado".
+ * @param {{ fecha?: string }|null} propuesta
+ * @param {string} hoyISO 'YYYY-MM-DD'
+ * @returns {string}
+ */
+export function fechaDelPagoFijo(propuesta, hoyISO) {
+  const fecha = String(propuesta?.fecha ?? '');
+  return /^\d{4}-\d{2}-\d{2}$/.test(fecha) && fecha.slice(0, 7) === hoyISO.slice(0, 7) && fecha <= hoyISO ? fecha : hoyISO;
+}
+
+/**
+ * Estado "¿Qué gasto fijo pagaste?" (LEC.4c, ADR 228 D9): los fijos con
+ * algo por pagar este mes. Tocar uno lleva a revisar el valor del pago.
+ * @param {{ propuesta: NonNullable<ReturnType<typeof import('./logic.js').propuestaDeGasto>>, fijos: { id: string, label: string, monto: number }[] }} d
+ * @returns {string}
+ */
+export function htmlElegirFijo({ propuesta, fijos }) {
+  const filas = fijos.map(x => `
+        <li>
+          <button class="registrar__destino-item registrar__destino-item--opcion" type="button" data-action="escanear-revisar-fijo" data-id="${esc(x.id)}">
+            <span class="registrar__destino-textos">
+              <span class="registrar__destino-nombre">${esc(x.label)}</span>
+              <span class="registrar__destino-desc">Valor de siempre: ${esc(f(x.monto))}</span>
+            </span>
+            ${icon('chevron-right', 'icon registrar__fila-flecha')}
+          </button>
+        </li>`).join('');
+  return `
+    <div class="escaner escaner--elegir" data-escaner-estado="elegir-fijo">
+      <p class="escaner__lead"><strong>¿Qué gasto fijo pagaste con ${esc(f(propuesta.monto))}?</strong></p>
+      <ul class="registrar__destino-lista escaner__destinos" role="list">${filas}
+      </ul>
+      <div class="escaner__acciones">
+        <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-volver">Volver</button>
+      </div>
+    </div>`;
+}
+
+/**
+ * Estado "Pago de X" (LEC.4c, ADR 228 D9): el valor del recibo en un campo
+ * que se corrige, la fecha del pago y "Pagar", que pasa por
+ * `registrar-abrir` a "Marcar pagado" del fijo con ese valor. Con varias
+ * cuentas, allá se elige de cuál sale. El valor del fijo no cambia.
+ * @param {{
+ *   propuesta: NonNullable<ReturnType<typeof import('./logic.js').propuestaDeGasto>>,
+ *   fijo: { id: string, label: string, monto: number },
+ *   mes: string,
+ *   fecha: string,
+ * }} d `mes` 'YYYY-MM' del pago; `fecha`, la de `fechaDelPagoFijo`.
+ * @returns {string}
+ */
+export function htmlRevisarFijo({ propuesta, fijo, mes, fecha }) {
+  const valor = Number(propuesta.monto) || 0;
+  const pista = propuesta.revisarMonto ? 'Revisa este valor: el recibo no lo dice claro.' : 'Es el valor del recibo.';
+  return `
+    <div class="escaner escaner--revisar" data-escaner-estado="revisar-fijo">
+      <p class="escaner__lead"><strong>Pago de ${esc(fijo.label)}</strong></p>
+      <div class="monto-hero escaner__monto">
+        <label class="monto-hero__label" for="escaner-fijo-monto">¿Cuánto pagaste?</label>
+        <div class="monto-hero__box">
+          <span class="monto-hero__prefijo" aria-hidden="true">$</span>
+          <input id="escaner-fijo-monto" class="input input--big-amount" type="text" inputmode="numeric" autocomplete="off"
+                 data-miles data-escaner-monto-fijo value="${esc(miles(valor))}" aria-describedby="escaner-fijo-pista" />
+        </div>
+        <span class="monto-hero__hint" id="escaner-fijo-pista">${esc(pista)} Tu gasto fijo sigue en ${esc(f(fijo.monto))}.</span>
+      </div>
+      <dl class="escaner__campos escaner__campos--pago">
+        <div class="escaner__campo"><dt>Fecha del pago</dt><dd>${esc(fechaLegible(fecha))}</dd></div>
+      </dl>
+      <div class="escaner__acciones">
+        <button class="btn btn-primary escaner__boton" type="button" data-action="registrar-abrir" data-target-action="agenda-marcar-pagado-fijo"
+                data-id="${esc(fijo.id)}" data-mes="${esc(mes)}" data-fecha="${esc(fecha)}" data-monto="${valor}" data-escaner-pagar>
+          ${icon('check-circle')}<span data-escaner-pagar-texto>Pagar ${esc(f(valor))}</span>
+        </button>
+        <p class="escaner__nota">Nada se registra hasta que toques Pagar.</p>
+        <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-elegir-fijo">Volver</button>
+      </div>
+    </div>`;
+}
+
+/**
  * Estado resultado: lo que Finko encontró y el texto leído, plegado. Sin
  * interpretación (o si no encontró nada), el texto queda abierto. Con una
  * propuesta de gasto, "Registrar como gasto" va primero.
@@ -356,10 +441,13 @@ export function htmlElegirDeuda({ propuesta, deudas }) {
  *   interpretacion?: import('./logic.js').Interpretacion|null,
  *   propuesta?: ReturnType<typeof import('./logic.js').propuestaDeGasto>,
  *   deudas?: number,
- * }} d `deudas`: cuántas tienen saldo; con alguna, "Es un abono a una deuda".
+ *   fijos?: number,
+ * }} d `deudas`: cuántas tienen saldo; con alguna, "Es un abono a una
+ *   deuda". `fijos`: cuántos tienen algo por pagar este mes; con alguno,
+ *   "Es el pago de un gasto fijo".
  * @returns {string}
  */
-export function htmlResultado({ lectura, interpretacion = null, propuesta = null, deudas = 0 }) {
+export function htmlResultado({ lectura, interpretacion = null, propuesta = null, deudas = 0, fijos = 0 }) {
   const avisos = avisosDeLectura(lectura);
   const htmlAvisos = avisos.length
     ? `<ul class="escaner__avisos" role="list">${avisos.map(a => `<li>${esc(a)}</li>`).join('')}</ul>`
@@ -375,7 +463,10 @@ export function htmlResultado({ lectura, interpretacion = null, propuesta = null
         <summary>${esc(origen)}</summary>
         <pre class="escaner__pre" tabindex="0">${esc(texto || 'Sin texto')}</pre>
       </details>
-      <div class="escaner__acciones">${_htmlRegistrarGasto(propuesta)}${propuesta && deudas > 0 ? `
+      <div class="escaner__acciones">${_htmlRegistrarGasto(propuesta)}${propuesta && fijos > 0 ? `
+        <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-elegir-fijo">
+          ${icon('recurring')}<span>Es el pago de un gasto fijo</span>
+        </button>` : ''}${propuesta && deudas > 0 ? `
         <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-elegir-deuda">
           ${icon('deudas')}<span>Es un abono a una deuda</span>
         </button>` : ''}

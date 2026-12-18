@@ -89,6 +89,9 @@ const campo = (resultado, rotulo) => resultado.locator('.escaner__campo', { has:
 const quieta = page => page.waitForFunction(() => document.getAnimations()
   .every(a => a.playState !== 'running' || a.effect?.getTiming().iterations === Infinity));
 
+/** Un gasto fijo por pagar este mes, para pagarlo con un recibo (LEC.4c). */
+const FIJO_LEC = { id: 'f-lec', descripcion: 'Energía de prueba', tipo: 'fijo', monto: 120000, frecuencia: 'Mensual', diaPago: 20, fechaCreacion: '2026-12-01', activo: true };
+
 async function abrirEscaner(page, estado = estadoBase()) {
   await sembrar(page, estado);
   await page.goto('/#dash');
@@ -181,6 +184,34 @@ test.describe('Escanear un recibo (ADR 228)', () => {
     expect(estado.compromisos[0].saldoTotal).toBe(900000);
   });
 
+  test('"Es el pago de un gasto fijo": elige el fijo, corrige el valor y paga sin cambiar el fijo', async ({ page, browser }) => {
+    const { pdf } = await dibujarRecibo(browser);
+    await abrirEscaner(page, estadoBase({
+      cuentas: [{ id: 'c-lec', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 500000, activa: true }],
+      compromisos: [FIJO_LEC],
+    }));
+    await page.setInputFiles('#escaner-input-archivo', { name: 'factura.pdf', mimeType: 'application/pdf', buffer: pdf });
+    const hoja = page.locator('#modal-escaner');
+    await expect(hoja.locator('[data-escaner-estado="resultado"]')).toBeVisible({ timeout: 30_000 });
+
+    await hoja.getByRole('button', { name: 'Es el pago de un gasto fijo' }).click();
+    await expect(hoja.locator('.escaner__lead')).toHaveText('¿Qué gasto fijo pagaste con $33.100?');
+    await hoja.getByRole('button', { name: /Energía de prueba/ }).click();
+    await expect(hoja.locator('.escaner__lead')).toHaveText('Pago de Energía de prueba');
+    const valor = hoja.getByLabel('¿Cuánto pagaste?');
+    await expect(valor).toHaveValue('33.100');
+    await valor.fill('33500');
+    await expect(valor).toHaveValue('33.500');
+    expect((await leerEstado(page)).gastos ?? []).toEqual([]);
+
+    await hoja.getByRole('button', { name: 'Pagar $33.500' }).click();
+    await expect(page.locator('#modal-escaner[data-open]')).toHaveCount(0);
+    await expect.poll(async () => (await leerEstado(page)).gastos?.length ?? 0).toBe(1);
+    const estado = await leerEstado(page);
+    expect(estado.gastos[0]).toMatchObject({ compromisoId: 'f-lec', monto: 33500, fecha: '2026-12-15', categoria: 'Gastos fijos', cuentaId: 'c-lec' });
+    expect(estado.compromisos[0].monto).toBe(120000);
+  });
+
   test('un archivo que no es foto ni PDF se rechaza con un mensaje claro', async ({ page }) => {
     await abrirEscaner(page);
     await page.setInputFiles('#escaner-input-archivo', { name: 'notas.txt', mimeType: 'text/plain', buffer: Buffer.from('hola') });
@@ -193,10 +224,10 @@ test.describe('Escanear un recibo (ADR 228)', () => {
 
 test.describe('La hoja del escáner en cada ancho de teléfono', () => {
   for (const ancho of [320, 360, 375, 393, 430]) {
-    test(`a ${ancho} px nada se sale de la hoja, ni al empezar ni con el texto de un PDF`, async ({ page, browser }) => {
+    test(`a ${ancho} px nada se sale de la hoja, ni al empezar, ni con el texto de un PDF, ni al pagar un fijo`, async ({ page, browser }) => {
       const { pdf } = await dibujarRecibo(browser);
       await page.setViewportSize({ width: ancho, height: 740 });
-      await abrirEscaner(page);
+      await abrirEscaner(page, estadoBase({ compromisos: [FIJO_LEC] }));
       const desbordes = () => page.evaluate(() => {
         const hoja = document.querySelector('#modal-escaner');
         const fuera = [...hoja.querySelectorAll('.escaner *')].filter((el) => {
@@ -216,6 +247,15 @@ test.describe('La hoja del escáner en cada ancho de teléfono', () => {
       await expect(page.locator('#modal-escaner [data-escaner-estado="resultado"]')).toBeVisible({ timeout: 30_000 });
       await quieta(page);
       expect(await desbordes()).toEqual({ pagina: 0, fuera: [] });
+
+      await page.locator('#modal-escaner [data-action="escanear-elegir-fijo"]').click();
+      await page.locator('#modal-escaner [data-action="escanear-revisar-fijo"]').click();
+      await expect(page.locator('#modal-escaner [data-escaner-estado="revisar-fijo"]')).toBeVisible();
+      await quieta(page);
+      expect(await desbordes()).toEqual({ pagina: 0, fuera: [] });
+      for (const caja of await page.locator('#modal-escaner .escaner__boton').evaluateAll(els => els.map(e => e.getBoundingClientRect().height))) {
+        expect(caja).toBeGreaterThanOrEqual(44);
+      }
     });
   }
 });
