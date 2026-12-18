@@ -160,6 +160,10 @@ function _mostrarDia(el) {
  * realidad del banco. No "corregir" esto descontando en la fecha del gasto: los
  * saldos no son históricos.
  *
+ * LEC.4c (ADR 228 D9): desde un recibo escaneado, el botón trae además
+ * `data-monto` y `data-fecha`: el pago lleva el valor del recibo (el fijo
+ * sigue con el suyo) y su fecha si es de ese mes y no es futura.
+ *
  * @param {HTMLElement} el - botón con data-id del compromiso y data-mes del mes visible.
  */
 const _MESES_LARGOS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -177,8 +181,12 @@ async function _marcarPagadoGastoFijo(el) {
   // mes visible no viraba y el botón seguía invitando a re-clickear.
   const prefijo = el.dataset.mes || _prefijoMesActual();
 
-  const fechaPago = fechaPagoDelMes(comp, prefijo);
-  if (!fechaPago) return; // mes futuro o prefijo inválido: no hay nada que pagar
+  const fechaDelMes = fechaPagoDelMes(comp, prefijo);
+  if (!fechaDelMes) return; // mes futuro o prefijo inválido: no hay nada que pagar
+  const fechaRecibo = String(el.dataset.fecha ?? '');
+  const fechaPago = /^\d{4}-\d{2}-\d{2}$/.test(fechaRecibo) && fechaRecibo.startsWith(`${prefijo}-`) && fechaRecibo <= hoy()
+    ? fechaRecibo
+    : fechaDelMes;
 
   // Verificar que no esté pagado ya ese mes (defensa ante doble clic).
   // GAS.12b (ADR 187 D2): pagado es que todos sus vencimientos del mes tengan
@@ -197,7 +205,9 @@ async function _marcarPagadoGastoFijo(el) {
     cobro = await pedirCobroDeFijos([{ comp }]);
     if (!cobro) return;
   }
-  const monto = cobro ? cobro.reales[comp.id] : (Number(comp.monto) || 0);
+  // Un fijo en otra moneda no toma el valor del recibo: lo dice "¿Cuánto te cobraron?".
+  const delRecibo = cobro ? 0 : Number(el.dataset.monto) || 0;
+  const monto = cobro ? cobro.reales[comp.id] : (delRecibo > 0 ? delRecibo : Number(comp.monto) || 0);
 
   // Elegir la cuenta preferida (si hay varias) y resolver el reparto-fallback.
   // HF.2a: el selector abre en la cuenta del último pago de este compromiso.

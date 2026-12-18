@@ -1,0 +1,565 @@
+/**
+ * documentos/logic.js - entiende el texto que leyó el escáner (ADR 228 D9):
+ * qué documento es y qué dice (total, fecha, lugar, NIT, impuestos, medio de
+ * pago; en una transferencia, para quién, desde y hacia qué cuenta).
+ *
+ * Funciones puras, sin DOM. Cada campo trae su `confianza`:
+ * - `alta`: el rótulo es claro y otro dato lo confirma (subtotal más impuestos
+ *   da el total, el dígito del NIT cuadra, el texto vino de un PDF).
+ * - `media`: el rótulo es claro, pero nada más lo confirma.
+ * - `baja`: Finko lo deduce sin rótulo claro; la hoja dice "Revisa".
+ * Lo que el texto no trae queda en null: nunca se completa con un supuesto.
+ *
+ * Los contratos y pagarés no se interpretan: solo se reconoce que lo son.
+ *
+ * `propuestaDeGasto()` arma lo que el formulario de gasto recibe (LEC.4): la
+ * persona lo revisa y lo guarda; desde acá nada se registra.
+ */
+
+import {
+  limpiarTexto, buscarMontos, buscarFechas, buscarHoras, leerNit, leerMonto, leerFecha, pareceTelefono,
+} from '../../infra/lector-pesos.js';
+import { resolverMarca, marcaPorId } from '../../infra/marcas.js';
+
+/**
+ * @typedef {'alta'|'media'|'baja'} Confianza
+ * @typedef {{ valor: any, confianza: Confianza, linea: string }} Campo
+ * @typedef {{
+ *   tipo: 'recibo'|'cuenta'|'comprobante'|'contrato'|'desconocido',
+ *   total: (Campo & { alternativas: number[] })|null,
+ *   subtotal: Campo|null,
+ *   impuestos: Array<{ nombre: string, valor: number }>,
+ *   propina: Campo|null,
+ *   productos: Array<{ descripcion: string, valor: number }>,
+ *   fecha: Campo|null, hora: Campo|null, vencimiento: Campo|null,
+ *   establecimiento: Campo|null, marcaId: string|null,
+ *   nit: { numero: string, dv: string|null, valido: boolean|null }|null,
+ *   numero: Campo|null, referencia: Campo|null, medioPago: Campo|null,
+ *   destinatario: Campo|null, cuentaOrigen: Campo|null, cuentaDestino: Campo|null,
+ *   banco: Campo|null, concepto: Campo|null,
+ *   moneda: string|null, cufe: string|null,
+ * }} Interpretacion
+ */
+
+// ── LÍNEAS Y RÓTULOS ─────────────────────────────────────────────
+
+/**
+ * Mayúsculas sin tildes y del mismo largo que el original, para que una
+ * posición hallada en el rótulo sirva para cortar el texto tal como se leyó.
+ */
+function _rotulo(t) {
+  return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[¿?¡!]/g, ' ')
+    // El lector a veces pone un cero entre letras: "T0TAL", "SUBT0TAL".
+    .replace(/(?<=[A-Z])0(?=[A-Z])/g, 'O');
+}
+
+function _lineas(texto) {
+  return limpiarTexto(texto).split('\n').filter(Boolean).map((t) => {
+    const n = _rotulo(t);
+    return { t, n: n.length === t.length ? n : _rotulo(t).slice(0, t.length) };
+  });
+}
+
+/** Lo que sigue al rótulo en la misma línea, sin signos sueltos al empezar. */
+function _resto(l, m) {
+  return l.t.slice(m.index + m[0].length).replace(/^[\s:.#*=-]+/, '').trim();
+}
+
+/**
+ * El valor de un rótulo: lo que lo sigue en su línea o, si la línea es solo el
+ * rótulo (como en las apps del banco), la línea siguiente.
+ *
+ * @returns {{ texto: string, linea: string, k: number }|null}
+ */
+function _valorDeRotulo(lineas, rx, { desde = 0 } = {}) {
+  for (let k = desde; k < lineas.length; k++) {
+    const m = rx.exec(lineas[k].n);
+    if (!m) continue;
+    const resto = _resto(lineas[k], m);
+    if (resto) return { texto: resto, linea: lineas[k].t, k };
+    const sig = lineas[k + 1];
+    if (sig && !_ES_ROTULO.test(sig.n)) return { texto: sig.t, linea: `${lineas[k].t} ${sig.t}`, k: k + 1 };
+    return null;
+  }
+  return null;
+}
+
+/** El último monto de una línea, o de la siguiente si la línea es solo el rótulo. */
+function _montoDeLinea(lineas, k, { siguiente = true } = {}) {
+  const propios = buscarMontos(lineas[k].t).filter(m => m.fuerte || m.valor >= 100);
+  if (propios.length) return { monto: propios.at(-1), linea: lineas[k].t };
+  const sig = lineas[k + 1];
+  if (!siguiente || !sig || /[A-Z]{3,}/.test(sig.n.replace(/\b(?:COP|USD)\b/g, ''))) return null;
+  const ajenos = buscarMontos(sig.t).filter(m => m.fuerte || m.valor >= 100);
+  return ajenos.length ? { monto: ajenos.at(-1), linea: `${lineas[k].t} ${sig.t}` } : null;
+}
+
+const _campo = (valor, confianza, linea) => ({ valor, confianza, linea });
+
+// ── TIPO DE DOCUMENTO ────────────────────────────────────────────
+
+const _SENALES = {
+  contrato: /\b(?:PAGARE|CONTRATO DE|CLAUSULA|ARRENDADOR|ARRENDATARIO|EL DEUDOR|LOS DEUDORES|ACREEDOR|CODEUDOR|OTROSI|EL SUSCRITO|FIADOR)\b/g,
+  comprobante: /\b(?:TRANSFERENCIA|TRANSFERISTE|ENVIO EXITOSO|ENVIASTE|PAGO EXITOSO|TRANSACCION EXITOSA|PRODUCTO ORIGEN|PRODUCTO DESTINO|CUENTA ORIGEN|CUENTA DESTINO|VALOR ENVIADO|COMPROBANTE)\b/g,
+  cuenta: /\b(?:PAGUE HASTA|FECHA LIMITE|PAGO OPORTUNO|REFERENCIA DE PAGO|PERIODO FACTURADO|E\.?S\.?P\.?|SUSPENSION|CUENTA DE COBRO|LECTURA ACTUAL)\b/g,
+  recibo: /\b(?:SUBTOTAL|SUB TOTAL|IVA|INC|FACTURA|POS|CAMBIO|EFECTIVO|PROPINA|TIQUETE|TICKET|RECIBO|FORMA DE PAGO|MEDIO DE PAGO|CANT)\b/g,
+};
+
+function _tipo(n) {
+  const cuenta = (rx) => (n.match(rx) ?? []).length;
+  const c = Object.fromEntries(Object.entries(_SENALES).map(([k, rx]) => [k, cuenta(rx)]));
+  if (c.contrato >= 2) return 'contrato';
+  if (c.comprobante >= 1 && c.comprobante > c.recibo) return 'comprobante';
+  if (c.cuenta >= 2 && c.cuenta >= c.recibo) return 'cuenta';
+  if (c.recibo >= 1 || c.cuenta >= 1) return c.cuenta > c.recibo ? 'cuenta' : 'recibo';
+  return 'desconocido';
+}
+
+// ── TOTAL, SUBTOTAL, IMPUESTOS, PROPINA, PRODUCTOS ───────────────
+
+const _ROTULOS_TOTAL = [
+  [/\b(?:TOTAL|VALOR|NETO)\s+A\s+(?:PAGAR|CANCELAR)\b/, 10],
+  [/\bTOTAL\s+(?:PAGADO|FACTURA|COMPRA|VENTA|GENERAL|COP)\b/, 10],
+  [/\bVALOR\s+(?:PAGADO|TOTAL|ENVIADO|TRANSFERIDO|DE\s+LA\s+TRANSFERENCIA|DEL\s+PAGO|DE\s+LA\s+COMPRA)\b/, 10],
+  [/\bIMPORTE\s+TOTAL\b/, 10],
+  [/\bCUANTO\b/, 9],
+  [/\bMONTO\b/, 8],
+  [/\bTOTAL\b/, 8],
+  [/\bIMPORTE\b/, 6],
+  [/\bVALOR\b/, 5],
+];
+const _NO_TOTAL = /\b(?:SUB\s?-?TOTAL|IVA|INC|IMPO\s?CONSUMO|IMPUESTOS?|BASE|DESCUENTOS?|DCTO|AHORRO|AHORRASTE|CAMBIO|EFECTIVO|RECIBIDO|VUELTO|VUELTAS|DEVUELTA|PROPINA|DISPONIBLE|SALDO|COSTO|COMISION|PRECIO|GALON(?:ES)?|ITEMS?|ARTICULOS|UNIDADES|CANTIDAD|CANT|PUNTOS|ANTERIOR|ABONO|INTERESES|MORA|CUOTA)\b/;
+const _ROTULO_SUBTOTAL = /\b(?:SUB\s?-?TOTAL|BASE(?:\s+GRAVABLE)?|VALOR\s+ANTES\s+DE\s+IVA)\b/;
+const _ROTULO_IMPUESTO = /\b(IVA|INC|IMPO\s?CONSUMO|IMPUESTO\s+AL\s+CONSUMO)\b(?:\s*\(?\s*(\d{1,2}(?:[.,]\d{1,2})?)\s?%)?/;
+const _ROTULO_PROPINA = /\bPROPINA\b/;
+const _RESUMEN = /\b(?:SUB\s?-?TOTAL|TOTAL|IVA|INC|BASE|PROPINA|VALOR\s+A\s+PAGAR)\b/;
+const _NO_PRODUCTO = /\b(?:NIT|TEL|TELEFONO|CEL|CELULAR|FECHA|HORA|FACTURA|RESOLUCION|NO|NRO|MESA|MESERO|CAJA|CAJERO|CLIENTE|C\.?C|DIRECCION|CALLE|CL|CRA|CARRERA|AV|AVENIDA|KM|PLACA|PRODUCTO|GALONES|PRECIO|CONTRATO|REFERENCIA|PERIODO|TIQUETE|APROB|EFECTIVO|CAMBIO|TARJETA|LINEA)\b/;
+
+const _cuadra = (a, b) => Math.abs(a - b) <= Math.max(2, Math.abs(b) * 0.002);
+
+function _subtotal(lineas) {
+  for (let k = 0; k < lineas.length; k++) {
+    if (!_ROTULO_SUBTOTAL.test(lineas[k].n)) continue;
+    const h = _montoDeLinea(lineas, k);
+    if (h) return _campo(h.monto.valor, 'media', h.linea);
+  }
+  return null;
+}
+
+function _impuestos(lineas) {
+  const vistos = new Set();
+  const impuestos = [];
+  for (let k = 0; k < lineas.length; k++) {
+    const l = lineas[k];
+    const m = _ROTULO_IMPUESTO.exec(l.n);
+    if (!m || _ROTULO_SUBTOTAL.test(l.n) || /\b(?:EXCLUIDO|EXENTO|NO\s+RESPONSABLE|REGIMEN|RESPONSABLE)\b/.test(l.n)) continue;
+    const h = _montoDeLinea(lineas, k, { siguiente: false });
+    if (!h) continue;
+    const base = m[1].replace(/\s+/g, '');
+    const nombre = m[2] ? `${base === 'IMPOCONSUMO' ? 'Impoconsumo' : base} ${m[2].replace('.', ',')} %` : (base === 'IMPOCONSUMO' ? 'Impoconsumo' : base);
+    const clave = `${nombre}|${h.monto.valor}`;
+    if (vistos.has(clave)) continue;
+    vistos.add(clave);
+    impuestos.push({ nombre, valor: h.monto.valor });
+  }
+  return impuestos;
+}
+
+function _propina(lineas) {
+  for (let k = 0; k < lineas.length; k++) {
+    if (!_ROTULO_PROPINA.test(lineas[k].n) || /\bTOTAL\b/.test(lineas[k].n)) continue;
+    const h = _montoDeLinea(lineas, k, { siguiente: false });
+    if (h) return _campo(h.monto.valor, 'media', h.linea);
+  }
+  return null;
+}
+
+function _productos(lineas) {
+  const fin = lineas.findIndex(l => _RESUMEN.test(l.n) || _ROTULOS_TOTAL.some(([rx]) => rx.test(l.n)));
+  const hasta = fin === -1 ? lineas.length : fin;
+  const productos = [];
+  for (let k = 0; k < hasta; k++) {
+    const l = lineas[k];
+    if (_NO_PRODUCTO.test(l.n) || pareceTelefono(l.t)) continue;
+    const montos = buscarMontos(l.t);
+    const ultimo = montos.at(-1);
+    if (!ultimo?.fuerte) continue;
+    const descripcion = l.t.replace(/\s*(?:\$|COP|S)?\s*[\dOolI|.,]+(?:\s\d{3})*\s*$/, '').trim();
+    if ((descripcion.match(/[A-Za-zÁÉÍÓÚÑáéíóúñ]/g) ?? []).length < 3) continue;
+    productos.push({ descripcion, valor: ultimo.valor });
+  }
+  return productos;
+}
+
+function _candidatosTotal(lineas) {
+  const candidatos = [];
+  lineas.forEach((l, k) => {
+    if (_NO_TOTAL.test(l.n)) return;
+    const regla = _ROTULOS_TOTAL.find(([rx]) => rx.test(l.n));
+    if (!regla) return;
+    const h = _montoDeLinea(lineas, k);
+    if (h) candidatos.push({ valor: h.monto.valor, puntos: regla[1], k, linea: h.linea, simbolo: h.monto.texto.startsWith('$') });
+  });
+  return candidatos;
+}
+
+function _total(lineas, { subtotal, impuestos, propina, productos, qr, fuente }) {
+  const candidatos = _candidatosTotal(lineas);
+  if (!candidatos.length) return _totalSinRotulo(lineas);
+  const mejor = candidatos.reduce((a, b) => (b.puntos > a.puntos || (b.puntos === a.puntos && b.k > a.k) ? b : a));
+  const valor = mejor.valor;
+  const sumaImpuestos = impuestos.reduce((s, i) => s + i.valor, 0);
+  const sumaProductos = productos.reduce((s, p) => s + p.valor, 0);
+  const otros = candidatos.filter(c => c !== mejor).map(c => c.valor);
+  const cuadra =
+    (subtotal && (_cuadra(subtotal.valor + sumaImpuestos, valor) || (propina && _cuadra(subtotal.valor + sumaImpuestos + propina.valor, valor))))
+    || (propina && otros.some(o => _cuadra(o + propina.valor, valor)))
+    || (productos.length > 1 && _cuadra(sumaProductos, valor))
+    || (qr?.total != null && _cuadra(qr.total, valor));
+
+  let confianza = mejor.puntos >= 8 ? 'media' : 'baja';
+  if (confianza === 'baja' && candidatos.length === 1 && mejor.simbolo) confianza = 'media';
+  if (cuadra || (fuente === 'pdf-texto' && confianza === 'media')) confianza = 'alta';
+
+  const alternativas = [...new Set([...otros, subtotal?.valor].filter(v => v != null && v !== valor))].slice(0, 3);
+  return { ..._campo(valor, confianza, mejor.linea), alternativas };
+}
+
+/** Sin la palabra TOTAL ni otra parecida: el monto mayor, con confianza baja. */
+function _totalSinRotulo(lineas) {
+  const montos = [];
+  lineas.forEach((l) => {
+    if (_NO_TOTAL.test(l.n) || pareceTelefono(l.t) || leerNit(l.t)) return;
+    for (const m of buscarMontos(l.t)) if (m.fuerte && m.valor >= 100) montos.push({ valor: m.valor, linea: l.t });
+  });
+  if (!montos.length) return null;
+  const ordenados = [...montos].sort((a, b) => b.valor - a.valor);
+  const alternativas = [...new Set(ordenados.slice(1).map(m => m.valor))].filter(v => v !== ordenados[0].valor).slice(0, 3);
+  return { ..._campo(ordenados[0].valor, 'baja', ordenados[0].linea), alternativas };
+}
+
+// ── FECHAS ───────────────────────────────────────────────────────
+
+const _ROTULO_FECHA = /\b(?:FECHA|EMITIDA|EXPEDIDA|EMISION|EXPEDICION)\b/;
+const _ROTULO_VENCE = /\b(?:PAGUE?\s+HASTA|PAGAR\s+(?:ANTES|HASTA)|FECHA\s+(?:LIMITE|DE\s+VENCIMIENTO|MAXIMA|DE\s+PAGO(?:\s+OPORTUNO)?)|PAGO\s+OPORTUNO|VENCE|VENCIMIENTO|LIMITE\s+DE\s+PAGO|SUSPENSION)\b/;
+const _ROTULO_PERIODO = /\b(?:PERIODO|DESDE|CORTE|LECTURA|NACIMIENTO|EXPEDICION\s+DEL\s+DOCUMENTO)\b/;
+
+function _sumarDias(iso, dias) {
+  const d = new Date(`${iso}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + dias);
+  return d.toISOString().slice(0, 10);
+}
+
+function _fechas(lineas, hoyISO) {
+  const fechas = [];
+  const vencimientos = [];
+  lineas.forEach((l, k) => {
+    let halladas = buscarFechas(l.t);
+    let linea = l.t;
+    if (!halladas.length && (_ROTULO_FECHA.test(l.n) || _ROTULO_VENCE.test(l.n)) && lineas[k + 1]) {
+      halladas = buscarFechas(lineas[k + 1].t);
+      linea = `${l.t} ${lineas[k + 1].t}`;
+    }
+    if (!halladas.length) return;
+    if (_ROTULO_VENCE.test(l.n)) { vencimientos.push({ iso: halladas[0].iso, linea, k }); return; }
+    if (_ROTULO_PERIODO.test(l.n) && !/\bFECHA\b/.test(l.n)) return;
+    for (const f of halladas) fechas.push({ iso: f.iso, linea, k, rotulo: _ROTULO_FECHA.test(l.n) });
+  });
+
+  const manana = hoyISO ? _sumarDias(hoyISO, 1) : null;
+  const haceDosAnios = hoyISO ? _sumarDias(hoyISO, -730) : null;
+  const puntos = (f) => (f.rotulo ? 3 : 1) - (manana && f.iso > manana ? 2 : 0) - (haceDosAnios && f.iso < haceDosAnios ? 1 : 0);
+  let fecha = null;
+  if (fechas.length) {
+    const mejor = fechas.reduce((a, b) => (puntos(b) > puntos(a) ? b : a));
+    const unica = new Set(fechas.map(f => f.iso)).size === 1;
+    const futura = manana && mejor.iso > manana;
+    const confianza = futura ? 'baja' : (puntos(mejor) >= 3 ? 'alta' : (unica && puntos(mejor) >= 1 ? 'media' : 'baja'));
+    fecha = { ..._campo(mejor.iso, confianza, mejor.linea), k: mejor.k };
+  }
+  const vencimiento = vencimientos.length ? _campo(vencimientos[0].iso, 'media', vencimientos[0].linea) : null;
+  return { fecha, vencimiento };
+}
+
+function _hora(lineas, fecha) {
+  if (fecha) {
+    for (const k of [fecha.k, fecha.k + 1]) {
+      const h = lineas[k] && buscarHoras(lineas[k].t)[0];
+      if (h) return _campo(h, 'media', lineas[k].t);
+    }
+  }
+  for (const l of lineas) {
+    if (!/\bHORA\b/.test(l.n)) continue;
+    const h = buscarHoras(l.t)[0];
+    if (h) return _campo(h, 'media', l.t);
+  }
+  return null;
+}
+
+// ── QUIÉN Y CÓMO ─────────────────────────────────────────────────
+
+const _SUFIJO_EMPRESA = /(?:\bS\.?\s?A\.?\s?S\b\.?|\bS\.\s?A\b\.?|\bSA\b|\bLTDA\b\.?|\bE\.?\s?U\b\.?|\bE\.?\s?S\.?\s?P\b\.?|&\s*CIA\b|\bY\s+CIA\b)/;
+const _NO_NOMBRE = /\b(?:NIT|TEL|TELEFONO|CEL|CELULAR|WHATSAPP|DIRECCION|DIR|CALLE|CL|CRA|CARRERA|KR|AV|AVENIDA|DIAGONAL|TRANSVERSAL|KM|LOCAL|BARRIO|FACTURA|FECHA|HORA|NRO|RESOLUCION|REGIMEN|RESPONSABLE|CAJA|CAJERO|CLIENTE|SUCURSAL|PBX|WWW|HTTP|EMAIL|CORREO|GRACIAS|BIENVENIDO|BIENVENIDOS|TIQUETE|TICKET|DOCUMENTO|EQUIVALENTE|ELECTRONICA|ORIGINAL|COPIA)\b|@|\d{3,}/;
+
+function _establecimiento(lineas) {
+  const kNit = lineas.findIndex(l => leerNit(l.t));
+  const limite = Math.min(lineas.length, kNit >= 0 ? kNit + 1 : 6, 8);
+  const candidatos = [];
+  for (let k = 0; k < limite; k++) {
+    const l = lineas[k];
+    const letras = (l.t.match(/[A-Za-zÁÉÍÓÚÑáéíóúñ]/g) ?? []).length;
+    const visibles = l.t.replace(/\s/g, '').length;
+    if (letras < 4 || letras / visibles < 0.7 || _NO_NOMBRE.test(l.n)) continue;
+    candidatos.push({ l, k });
+  }
+  if (!candidatos.length) return { establecimiento: null, marcaId: null };
+  for (const { l } of candidatos) {
+    const marca = resolverMarca(l.t);
+    if (marca) return { establecimiento: _campo(marca.nombre ?? marca.id, 'alta', l.t), marcaId: marca.id ?? null };
+  }
+  const conSufijo = candidatos.find(({ l }) => _SUFIJO_EMPRESA.test(l.n));
+  if (conSufijo) return { establecimiento: _campo(conSufijo.l.t, 'alta', conSufijo.l.t), marcaId: null };
+  const antesDelNit = candidatos.find(({ k }) => k === kNit - 1);
+  if (antesDelNit) return { establecimiento: _campo(antesDelNit.l.t, 'media', antesDelNit.l.t), marcaId: null };
+  return { establecimiento: _campo(candidatos[0].l.t, 'baja', candidatos[0].l.t), marcaId: null };
+}
+
+const _RX_NUMERO = /\b(?:FACTURA|FACT|TIQUETE|TICKET|RECIBO|DOCUMENTO|REMISION|ORDEN|PEDIDO|TRANSACCION)\b[^:\n]*?(?:\bNO\b|\bNRO\b|\bNUMERO\b|N°|Nº|#|:)\.?\s*:?\s*([A-Z]{0,6}-?\d[\d-]{2,})/;
+const _RX_NUMERO_SOLO = /^(?:NO|NRO|N°|Nº|NUMERO)\.?\s*:?\s*([A-Z]{0,6}-?\d[\d-]{2,})\b/;
+
+function _numero(lineas) {
+  for (const l of lineas) {
+    const m = _RX_NUMERO.exec(l.n) ?? _RX_NUMERO_SOLO.exec(l.n);
+    if (m) return _campo(m[1], 'media', l.t);
+  }
+  return null;
+}
+
+const _MEDIOS = [
+  ['tarjeta-debito', /\b(?:TARJETA\s+(?:DE\s+)?DEBITO|T\.?\s?DEBITO|DEBITO|VISA\s+ELECTRON|MAESTRO)\b/],
+  ['tarjeta-credito', /\b(?:TARJETA\s+(?:DE\s+)?CREDITO|T\.?\s?CREDITO)\b/],
+  ['nequi', /\bNEQUI\b/],
+  ['daviplata', /\bDAVIPLATA\b/],
+  ['pse', /\bPSE\b/],
+  ['bre-b', /\bBRE\s?-?\s?B\b/],
+  ['transferencia', /\bTRANSFERENCIA\b/],
+  ['tarjeta', /\b(?:TARJETA|DATAFONO|REDEBAN|CREDIBANCO|VISA|MASTERCARD|MASTER\s+CARD|AMEX|DINERS)\b/],
+  ['efectivo', /\bEFECTIVO\b/],
+];
+const _ROTULO_MEDIO = /\b(?:FORMA|MEDIO|METODO|TIPO)\s+DE\s+PAGO\b|\bPAGO\s+CON\b|\bPAGADO\s+CON\b/;
+
+function _medioPago(lineas) {
+  for (let k = 0; k < lineas.length; k++) {
+    if (!_ROTULO_MEDIO.test(lineas[k].n)) continue;
+    const zona = `${lineas[k].n} ${lineas[k + 1]?.n ?? ''}`;
+    const medio = _MEDIOS.find(([, rx]) => rx.test(zona));
+    if (medio) return _campo(medio[0], 'alta', lineas[k].t);
+  }
+  for (const [clave, rx] of _MEDIOS) {
+    const l = lineas.find(x => rx.test(x.n));
+    if (l) return _campo(clave, 'media', l.t);
+  }
+  return null;
+}
+
+function _moneda(n) {
+  if (/\b(?:USD|US\$|U\$S|DOLARES)\b|US\$/.test(n)) return 'USD';
+  if (/€|\bEUR\b|\bEUROS\b/.test(n)) return 'EUR';
+  if (/\$|\bCOP\b|\bPESOS\b/.test(n)) return 'COP';
+  return null;
+}
+
+// ── COMPROBANTES DE TRANSFERENCIA ────────────────────────────────
+
+const _ROTULOS_COMPROBANTE = {
+  destinatario: /^(?:PARA|DESTINATARIO|BENEFICIARIO|A NOMBRE DE|ENVIASTE A|NOMBRE DEL DESTINATARIO)\b/,
+  cuentaOrigen: /\b(?:PRODUCTO|CUENTA)\s+(?:DE\s+)?ORIGEN\b|^DESDE\b/,
+  cuentaDestino: /\b(?:PRODUCTO|CUENTA)\s+(?:DE\s+)?DESTINO\b|\bNUMERO\s+(?:CELULAR|NEQUI|DE\s+CELULAR)\b|^LLAVE\b|^HACIA\b/,
+  banco: /\bBANCO\s+(?:DE\s+)?(?:DESTINO|RECEPTOR)\b|^ENTIDAD(?:\s+DESTINO)?\b/,
+  concepto: /^(?:DESCRIPCION|CONCEPTO|MOTIVO|MENSAJE|DETALLE|NOTA)\b/,
+  referencia: /\b(?:REFERENCIA(?:\s+DE\s+PAGO)?|REF|CUS|NUMERO\s+DE\s+APROBACION|CODIGO\s+DE\s+APROBACION)\b/,
+  contrato: /\b(?:CUENTA\s+)?CONTRATO\b|\bNIC\b/,
+  numero: /\bCOMPROBANTE(?:\s+(?:NO|NRO|NUMERO|N°))?\b\.?/,
+};
+const _ES_ROTULO = new RegExp(
+  `^(?:${[..._ROTULOS_TOTAL.map(([rx]) => rx.source), ...Object.values(_ROTULOS_COMPROBANTE).map(rx => rx.source.replace(/^\^/, '')), 'FECHA', 'HORA', 'DISPONIBLE', 'COSTO', 'SALDO'].join('|')})\\s*\\.?\\s*$`,
+);
+
+function _textoDe(lineas, rx, confianza = 'media') {
+  const v = _valorDeRotulo(lineas, rx);
+  return v ? _campo(v.texto, confianza, v.linea) : null;
+}
+
+/** En una cuenta de servicios manda la referencia de pago; el contrato, solo si no hay otra. */
+function _referencia(lineas) {
+  return _textoDe(lineas, /\bREFERENCIA\s+DE\s+PAGO\b/)
+    ?? _textoDe(lineas, _ROTULOS_COMPROBANTE.referencia)
+    ?? _textoDe(lineas, _ROTULOS_COMPROBANTE.contrato);
+}
+
+function _banco(lineas) {
+  const rotulado = _textoDe(lineas, _ROTULOS_COMPROBANTE.banco);
+  if (rotulado) return rotulado;
+  for (const l of lineas.slice(0, 3)) {
+    const marca = resolverMarca(l.t);
+    if (marca && !marca.nombre) return _campo(marca.id, 'media', l.t);
+  }
+  return null;
+}
+
+// ── QR DE LA FACTURA ELECTRÓNICA ─────────────────────────────────
+
+/**
+ * Lee el QR de una factura electrónica. La Resolución DIAN 165 de 2023 solo
+ * asegura la dirección de consulta con el CUFE; los campos NumFac, FecFac,
+ * HorFac, NitFac, ValIva y ValTolFac se toman si vienen (ADR 228 D4).
+ *
+ * @param {string|null} texto
+ * @returns {{ cufe: string|null, numero: string|null, fecha: string|null, hora: string|null,
+ *             nit: string|null, total: number|null, iva: number|null }|null}
+ */
+export function leerQrDian(texto) {
+  const s = String(texto ?? '');
+  if (!s.trim()) return null;
+  const dato = (clave) => new RegExp(`(?:^|[\\s;,])${clave}\\s*[:=]\\s*([^\\s;,]+)`, 'i').exec(s)?.[1] ?? null;
+  const cufe = dato('CUFE') ?? dato('CUDE') ?? /documentkey=([0-9a-f]{40,})/i.exec(s)?.[1] ?? null;
+  const total = dato('ValTolFac') ?? dato('ValTotFac');
+  const iva = dato('ValIva');
+  const qr = {
+    cufe: cufe ? cufe.toLowerCase() : null,
+    numero: dato('NumFac'),
+    fecha: dato('FecFac') ? leerFecha(dato('FecFac')) : null,
+    hora: dato('HorFac')?.slice(0, 5) ?? null,
+    nit: dato('NitFac'),
+    total: total ? leerMonto(total) : null,
+    iva: iva ? leerMonto(iva) : null,
+  };
+  return Object.values(qr).some(v => v != null) ? qr : null;
+}
+
+// ── TODO JUNTO ───────────────────────────────────────────────────
+
+const _VACIO = Object.freeze({
+  total: null, subtotal: null, impuestos: [], propina: null, productos: [],
+  fecha: null, hora: null, vencimiento: null, establecimiento: null, marcaId: null,
+  nit: null, numero: null, referencia: null, medioPago: null,
+  destinatario: null, cuentaOrigen: null, cuentaDestino: null, banco: null, concepto: null,
+  moneda: null, cufe: null,
+});
+
+/**
+ * Lo que dice un documento leído.
+ *
+ * @param {{ texto: string, qr?: string|null, fuente?: string, hoy?: string }} d
+ *   `fuente` es la de la lectura (`pdf-texto` sube la confianza: no hay errores
+ *   de lectura); `hoy` (`YYYY-MM-DD`) sirve para dudar de una fecha futura.
+ * @returns {Interpretacion}
+ */
+export function interpretarDocumento({ texto, qr = null, fuente = '', hoy = '' }) {
+  const lineas = _lineas(texto);
+  const todo = lineas.map(l => l.n).join('\n');
+  let tipo = lineas.length ? _tipo(todo) : 'desconocido';
+  const datosQr = leerQrDian(qr);
+  if (tipo === 'contrato' || !lineas.length) return { tipo, ..._VACIO, impuestos: [], productos: [] };
+
+  const subtotal = _subtotal(lineas);
+  const impuestos = _impuestos(lineas);
+  const propina = _propina(lineas);
+  const productos = tipo === 'comprobante' ? [] : _productos(lineas);
+  let total = _total(lineas, { subtotal, impuestos, propina, productos, qr: datosQr, fuente });
+  if (datosQr?.total != null && (!total || !_cuadra(datosQr.total, total.valor))) {
+    const alternativas = total ? [total.valor, ...total.alternativas].slice(0, 3) : [];
+    total = { ..._campo(datosQr.total, 'alta', 'Código QR de la factura'), alternativas };
+  }
+  // Un total sin más señales: lo más probable es una compra.
+  if (tipo === 'desconocido' && total) tipo = 'recibo';
+
+  const { fecha: fechaHallada, vencimiento } = _fechas(lineas, hoy);
+  let fecha = fechaHallada ? _campo(fechaHallada.valor, fechaHallada.confianza, fechaHallada.linea) : null;
+  if (datosQr?.fecha && (!fecha || fecha.valor !== datosQr.fecha)) fecha = _campo(datosQr.fecha, 'alta', 'Código QR de la factura');
+  const hora = _hora(lineas, fechaHallada) ?? (datosQr?.hora ? _campo(datosQr.hora, 'alta', 'Código QR de la factura') : null);
+
+  const nitLinea = lineas.find(l => leerNit(l.t));
+  const nit = nitLinea ? leerNit(nitLinea.t) : null;
+  const comprobante = tipo === 'comprobante';
+  const { establecimiento, marcaId } = comprobante ? { establecimiento: null, marcaId: null } : _establecimiento(lineas);
+  const numero = comprobante ? _textoDe(lineas, _ROTULOS_COMPROBANTE.numero) : (_numero(lineas) ?? (datosQr?.numero ? _campo(datosQr.numero, 'alta', 'Código QR de la factura') : null));
+
+  return {
+    tipo,
+    total,
+    subtotal,
+    impuestos,
+    propina,
+    productos,
+    fecha,
+    hora,
+    vencimiento: tipo === 'cuenta' ? vencimiento : null,
+    establecimiento,
+    marcaId,
+    nit,
+    numero,
+    referencia: tipo === 'recibo' ? null : _referencia(lineas),
+    medioPago: comprobante || tipo === 'cuenta' ? null : _medioPago(lineas),
+    destinatario: comprobante ? _textoDe(lineas, _ROTULOS_COMPROBANTE.destinatario) : null,
+    cuentaOrigen: comprobante ? _textoDe(lineas, _ROTULOS_COMPROBANTE.cuentaOrigen) : null,
+    cuentaDestino: comprobante ? _textoDe(lineas, _ROTULOS_COMPROBANTE.cuentaDestino) : null,
+    banco: comprobante ? _banco(lineas) : null,
+    concepto: comprobante ? _textoDe(lineas, _ROTULOS_COMPROBANTE.concepto) : null,
+    moneda: _moneda(todo),
+    cufe: datosQr?.cufe ?? null,
+  };
+}
+
+// ── DEL DOCUMENTO AL GASTO (LEC.4) ───────────────────────────────
+
+/**
+ * La categoría de gasto que el propio documento dice, por el nombre del
+ * lugar ("DROGUERIA...", "ESTACION DE SERVICIO...") o por la empresa de
+ * servicios. Sin una de estas palabras, null: la persona la elige.
+ */
+const _CATEGORIA_POR_LUGAR = [
+  [/\b(?:DROGUERIAS?|FARMACIAS?)\b/, 'Salud'],
+  [/\b(?:SUPERMERCADOS?|HIPERMERCADO|MINIMERCADO|MERCADO|AUTOSERVICIO)\b/, 'Mercado'],
+  [/\b(?:EDS|ESTACION DE SERVICIO|GASOLINERA|COMBUSTIBLES?)\b/, 'Carro o moto'],
+  [/\b(?:RESTAURANTE|ASADERO|PIZZERIA)\b/, 'Restaurantes'],
+  [/\b(?:E\.?\s?S\.?\s?P|ENERGIA|ACUEDUCTO|ALCANTARILLADO|GAS NATURAL)\b/, 'Servicios públicos'],
+];
+
+function _categoriaDelLugar(interp) {
+  if (marcaPorId(interp.marcaId)?.categorias?.includes('servicios')) return 'Servicios públicos';
+  const lugar = interp.establecimiento;
+  if (!lugar || lugar.confianza === 'baja') return null;
+  const n = _rotulo(lugar.valor);
+  return _CATEGORIA_POR_LUGAR.find(([re]) => re.test(n))?.[1] ?? null;
+}
+
+/**
+ * Lo que el formulario de gasto recibe de un documento (LEC.4, ADR 228 D9).
+ * Solo lo que el documento dice: el total, la fecha (no una futura ni una
+ * dudosa), una nota con el lugar (o, en una transferencia, el concepto o para
+ * quién) y la categoría si el lugar la nombra. `revisarMonto` pide que el
+ * formulario empiece por el monto cuando el total no está confirmado.
+ *
+ * @param {Interpretacion|null} interp
+ * @param {string} [hoy] ISO.
+ * @returns {{ monto: number, fecha: string|null, nota: string, categoria: string|null, revisarMonto: boolean }|null}
+ *   null sin total, en un contrato o con otra moneda (Finko lleva pesos).
+ */
+export function propuestaDeGasto(interp, hoy = '') {
+  if (!interp?.total || interp.tipo === 'contrato') return null;
+  if (interp.moneda && interp.moneda !== 'COP') return null;
+  const f = interp.fecha;
+  const fecha = f && f.confianza !== 'baja' && (!hoy || f.valor <= hoy) ? f.valor : null;
+  const segura = c => (c && c.confianza !== 'baja' ? c.valor : '');
+  const nota = interp.tipo === 'comprobante'
+    ? (segura(interp.concepto) || (segura(interp.destinatario) && `Para ${segura(interp.destinatario)}`))
+    : segura(interp.establecimiento);
+  return {
+    monto: interp.total.valor,
+    fecha,
+    nota: String(nota ?? '').slice(0, 60).trim(),
+    categoria: interp.tipo === 'comprobante' ? null : _categoriaDelLugar(interp),
+    revisarMonto: interp.total.confianza !== 'alta',
+  };
+}

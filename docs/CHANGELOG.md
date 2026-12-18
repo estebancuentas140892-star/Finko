@@ -1,6 +1,6 @@
 # Changelog - Finko Claude
 
-> Revisado: 2026-12-17.
+> Revisado: 2026-12-18.
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/).
 Versiones en [Semantic Versioning](https://semver.org/lang/es/).
@@ -11,6 +11,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 ---
 
 ## Mes corriente (2026-12)
+
+### feat(documentos): LEC.4c, pagar un gasto fijo desde un recibo · 2026-12-18
+
+[ADR 228](DECISIONS/228-lector-de-documentos-en-el-telefono.md) D9, fichas [documentos](contexto/documentos.md) y [calendario](contexto/calendario.md). Cierra la Etapa 4. Esteban eligió pagar con el valor del recibo (la otra opción era el valor guardado del fijo).
+- **"Es el pago de un gasto fijo"** en el resultado, si hay alguno por pagar este mes (`destinosPagoFijo()`: en pesos, con algo que vence en el mes y sin el mes completo). "¿Qué gasto fijo pagaste con $X?" lista cada uno con su valor de siempre.
+- **"Pago de X"** es la confirmación que el pago de un fijo no tenía: el valor del recibo en un campo que se corrige ("Revisa" si el total es dudoso), la fecha del pago y "Pagar $X". De ahí, `registrar-abrir` a "Marcar pagado": con varias cuentas, la hoja de la cuenta; con una, registra.
+- **El fijo no cambia:** el pago lleva el valor del recibo y su fecha si es de este mes y no futura (si no, hoy); el valor guardado del fijo sigue igual. Los fijos en otra moneda no se ofrecen.
+- Tests: 10 unitarios nuevos (la lista de fijos, los estados de la hoja y el camino entero con el valor corregido) y un E2E; la prueba de anchos (320 a 430 px) suma "Pago de X". E2E 950/952. SW v958 (main ya iba en v957 con MEJ.3).
 
 ### feat(config): MEJ.3, tu letra y tus categorías · 2026-12-17
 
@@ -30,6 +38,45 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 - **Análisis en Principiante:** "tu mes en tres respuestas" (cuánto te entró, cuánto gastaste, en qué se fue), en pesos y sin porcentajes, igual en teléfono y escritorio. "Te quedan" solo con ingresos anotados. "Ver el análisis completo" abre el de siempre con una franja para volver; vale mientras sigas en Análisis.
 - **Quien ya usaba Finko** sigue en Intermedio y Novedades (953, "Finko a tu medida") le cuenta que puede elegir. Avanzado ve por ahora lo de Intermedio y Ajustes lo dice.
 - Tests: 25 unitarios (`niveles.test.js`) y 4 E2E (`niveles.test.js`); `smoke` y `primera-cuenta-e-ingresos` tocan el paso del nivel; `tino-bienvenida` suma la clave 953. SW v953.
+
+### feat(documentos): LEC.4b, abonar a una deuda desde un recibo · 2026-12-17
+
+[ADR 228](DECISIONS/228-lector-de-documentos-en-el-telefono.md) D9, ficha [documentos](contexto/documentos.md). Segunda parte de la Etapa 4.
+- **"Es un abono a una deuda"** en el resultado, si hay alguna con saldo: "¿A qué deuda abonas $X?" con las deudas de `destinosAbono()` (la lista de la hoja Registrar) y "Volver" al resultado.
+- **El abono** abre por `registrar-abrir` con el monto, la fecha y la nota del recibo (`renderFormAbono(deuda, recibo)`); el monto dice "El valor del recibo". Se guarda solo con "Abonar". Sin recibo, la cuota y hoy, como siempre.
+- **Pago de un gasto fijo:** queda para LEC.4c. Hoy pagar un fijo usa su valor guardado y, con una sola cuenta, no pide confirmación; Esteban decide si el recibo paga con su propio valor.
+- Tests: 4 unitarios nuevos (el abono con recibo, el selector de deudas y el camino entero) y un E2E. E2E 950/951. SW v954.
+
+### feat(documentos): LEC.4a, registrar como gasto desde un recibo · 2026-12-17
+
+[ADR 228](DECISIONS/228-lector-de-documentos-en-el-telefono.md) D9, fichas [documentos](contexto/documentos.md) y [gastos-registro](contexto/gastos-registro.md). Primera parte de la Etapa 4.
+- **"Registrar como gasto"** en el resultado del escáner, con "nada se guarda hasta que confirmes". Viaja por `registrar-abrir` a `nuevo-gasto`: cierra el escáner y abre el gasto, sin que `documentos/` importe `gastos/`.
+- **Qué se llena (`propuestaDeGasto`):** el total, la fecha (no una futura ni una dudosa), el lugar como nota (en una transferencia, el concepto o "Para...") y la categoría solo si el nombre del lugar la dice (droguería, supermercado, estación de servicio, restaurante, empresa de servicios). Sin total, en un contrato o en otra moneda no hay botón.
+- **En el teléfono:** con el total confirmado y la categoría puesta, abre el papel listo para "Guardar gasto"; si el total pide revisar o falta la categoría, empieza por el monto ya escrito y sigue el camino de siempre.
+- **En escritorio:** la fecha leída marca "Otra fecha". `_marcarFechaGasto()` reemplaza las mismas líneas de `_editarGasto()`.
+- Tests: 14 unitarios nuevos (`propuestaDeGasto`, el gasto en el teléfono y `documentos-registrar-gasto.test.js` de punta a punta) y un E2E del PDF al gasto guardado. E2E 948/950. SW v953 (v952 es de MEJ.3).
+
+### feat(documentos): LEC.3, el lector entiende el recibo · 2026-12-17
+
+[ADR 228](DECISIONS/228-lector-de-documentos-en-el-telefono.md) D9, ficha [documentos](contexto/documentos.md). Etapa 3 del pedido de Esteban.
+- **Qué encuentra:** total con hasta tres alternativas, subtotal, IVA o impoconsumo, propina, productos, fecha, hora, vencimiento, lugar, NIT, número de factura, referencia, medio de pago, moneda y CUFE. En una transferencia: para quién, desde, hacia, banco y concepto. En un contrato o pagaré solo el texto: no se interpretan cláusulas.
+- **El total:** gana el rótulo más fuerte (TOTAL A PAGAR antes que TOTAL, y este antes que VALOR); subtotal, impuestos, cambio, efectivo, propina, saldo y precio por galón no compiten. Sube a confianza alta solo si cuadra con algo: subtotal más impuestos (y propina), la suma de los productos, el QR o el texto exacto de un PDF. Sin rótulo, propone el mayor monto con "Revisa".
+- **No confunde con dinero** teléfonos, NIT, códigos ni años. El NIT pide revisar si su dígito no cuadra con el cálculo de la DIAN.
+- **Nada se inventa:** lo que no aparece dice "No lo encontré"; una fecha futura o una moneda extranjera piden revisar. Nada se registra: eso es LEC.4.
+- **`infra/lector-pesos.js`:** montos en formato colombiano y gringo (con la O por 0 y la l por 1 del OCR), fechas en números o con el mes en letras, horas y NIT. Puro y compartido: lo reusa MEJ.4.
+- **Hoja:** el total arriba, los datos en filas, productos y texto plegados. `logic.js` llega con el motor, no al arrancar.
+- Tests: 51 unitarios nuevos (`lector-pesos`, `documentos-logic` y la vista) y `escaner.test.js` comprueba total, lugar, fecha y productos con el PDF y con la foto. Las reglas se ajustaron con 7 recibos sintéticos leídos por el motor real; la precisión con recibos reales sigue sin validar (LEC.6). SW v951.
+
+### feat(documentos): LEC.2, el lector de recibos en el teléfono, motor y hoja del escáner · 2026-12-17
+
+[ADR 228](DECISIONS/228-lector-de-documentos-en-el-telefono.md), ficha nueva [documentos](contexto/documentos.md). Pedido directo de Esteban: escanear recibos y facturas con herramientas gratuitas, sin nube y sin registrar nada sin confirmación. LEC.1 fue la auditoría (informe con la arquitectura, sin cambios de código).
+- **Entrada:** "Escanear un recibo" al final de la hoja Registrar, en su propia lista: la lógica de tejas de 0, 1 o varios destinos no cambia, pero la lista de etiquetas que ve la persona suma una fila (`registrar-destinos.test.js` actualizado).
+- **Lectura:** foto o PDF. Un PDF con texto se lee con PDF.js sin OCR (exacto y rápido); uno escaneado o una foto pasa por la mejora de imagen con canvas y Tesseract en un worker. El QR de la factura electrónica se busca aparte. Esta rebanada muestra el texto leído; los campos llegan en LEC.3.
+- **Sin frenar el arranque:** el motor se importa al abrir la hoja y las librerías (unos 3,6 MB la primera foto) al leer. No están en el precache: el service worker las guarda en `fk-lector-1`, que sobrevive a los cambios de versión.
+- **CSP:** `script-src` suma `'wasm-unsafe-eval'`; sin ella Chromium no compila el WebAssembly del lector. `eval()` sigue bloqueado.
+- **Trampa de las pruebas:** Vite reescribe `new URL('literal', import.meta.url)` y perdía la carpeta `vendor/`; `motor.js` pasa la base por una variable (`_AQUI`).
+- **Legal:** licencias de terceros 1.5 (las cuatro librerías, Apache 2.0) y política de privacidad 4.6 (el documento se lee en el dispositivo), cambios menores.
+- Tests: 39 unitarios nuevos en 4 archivos (imagen, motor, vista y huella de `vendor/`) y 10 E2E (`escaner.test.js`: abrir, PDF sin OCR, formato rechazado, foto con la CSP de producción, el lector sin conexión y la hoja a 320, 360, 375, 393 y 430 px). E2E 936/938: falla el deslizar de `movil-mv2.test.js`, igual que en `main`, y uno de `smoke.test.js` pasó al reintento. Precisión con recibos reales: sin validar. SW v950 (v949 queda para MEJ.2, en otra rama).
 
 ### feat(tesoreria): MEJ.2, primera cuenta e ingresos · 2026-12-17
 
@@ -310,69 +357,4 @@ La app no cambia para quien la usa: se va solo código que ninguna pantalla carg
 - **El motor**: el evento `preguntas:medir` vuelve a medir si la tarjeta cabe (lo usa "14 más"); la teja ancha de `ui/tejas.js` también en las plantillas ("Mantenimiento del vehículo" toma la fila).
 - **Pruebas**: `ahorro-reserva-nueva.test.js` (reemplaza MV2.30 de `movil-mv2.test.js`); a 320 px con la letra al 130 % y en axe con zonas de 44 px en los dos temas. Editar una reserva y el escritorio siguen con su formulario.
 
-### feat(ahorro): AHO.4e, aportar al fondo y tu compromiso con la tarjeta viva · 2026-12-05
-
-[ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md) D8 y D14. Fichas: [`contexto/ahorro.md`](contexto/ahorro.md). SW v915. Bajo 1024px, aportar al fondo deja la libreta verde de AHO.1f y tu compromiso deja el formulario de siempre: los dos son la tarjeta viva del fondo.
-
-- **Aportar al fondo**: "Apartas" con la pastilla "Sigue en tus cuentas" (reemplaza "No sale de tus cuentas" y sus dos frases), los meses de tu meta con lo que tenías lleno y lo que entra rayado, y lo que ganas en una línea: "Cubres hasta el 16 de enero · 5 días más". Con compromiso, otra línea: lo cumples, le falta o ya lo habías cumplido.
-- **Un toque aporta**: viene con lo que falta del compromiso (o el sugerido) y el botón dice la cifra ("Aportar $300.000"); sin cifra queda apagado. El aviso: "Apartaste $300.000 para el fondo" · "Cubres hasta el 16 de enero · sigue en tus cuentas".
-- **La fecha y la nota en una fila**: "Hoy, sábado 5 de diciembre" se toca para el calendario (con "Hoy"); "+ Nota" abre la nota. Bajo 340 px, "Hoy, 5 de diciembre" y la nota sin su palabra. Las dos quedan como renglones en la tarjeta completa.
-- **Tu compromiso**: una pregunta, cuánto apartas cada quincena (tu frecuencia de cobro), con "Sugerido" y "Sin compromiso"; la tarjeta dice "Cada quincena apartas", lo que llevas y el camino: "Llegas a tus 3 meses hacia finales de mayo de 2027 · en 11 quincenas". En $0, "Quitar compromiso" y "Sin compromiso: Finko no te recuerda apartar.". Sin ingresos, "Afinar con tu ingreso" pregunta cuánto recibes (no se guarda).
-- **El botón con la cifra baja de renglón** en la tarjeta viva: a 320 px con la letra grande, "Aportar $2.400.000.000" no se corta.
-- **Sale la libreta de AHO.1f**: `papelAporteFondo()`, su CSS y el color "verde" del papel.
-- **Pruebas**: `ahorro-aportar-fondo.test.js` reescrita (aportar, la fecha, la nota y el compromiso); a 320 px con la letra al 130 % y en axe con zonas de 44 px en los dos temas. El escritorio no cambia.
-
-### feat(ahorro): AHO.4d, activar y ajustar el fondo con la tarjeta viva · 2026-12-05
-
-[ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md) D6, D7, D13 y D14. Fichas: [`contexto/ahorro.md`](contexto/ahorro.md). SW v914. Bajo 1024px, activar y ajustar el fondo dejan el formulario de siempre: el fondo se mide en tiempo y la tarjeta dibuja los meses que quieres cubrir.
-
-- **Los meses**: doce botones, del 1 al 12, con el 3 puesto; tocar elige y sigue. Los puntos del 3 y el 6 son la recomendación y la línea de abajo dice por qué. La tarjeta dice "3 meses", su objetivo con tus gastos fijos y lo que suman al mes.
-- **Lo que tienes**: con el teclado de Finko y la ficha "Nada todavía"; la tarjeta llena los meses mientras escribes ("Te cubre 1 mes y 9 días de 3") y dice hasta qué día cubres tus gastos fijos. "Listo" sin cifra también vale $0.
-- **La tarjeta completa es el resumen**: "Te cubre", con sus dos datos que se tocan, "Dónde lo guardas" en "Agrega si quieres" y "Activar fondo". El aviso dice cuánto te cubre.
-- **Ajustar** abre completo: el monto es "Al empezar", tus aportes se cuentan aparte ("Más tus aportes: ... Se cuentan aparte y no cambian aquí.") y "Desactivar fondo" queda debajo del botón, separado y con lo que pasa.
-- **Sin gastos fijos**, los meses se dibujan sin pesos y la tarjeta lo dice.
-- **El motor** (`ui/preguntas.js`): una ficha con `"cero": true` vale $0 y `data-tras-pie` va debajo del botón de guardar.
-- **El CHANGELOG rota**: las entradas del 1 de diciembre pasaron a `changelog/2026-12.md`.
-- **Pruebas**: `ahorro-fondo-activar.test.js` nueva; el fondo a 320 px con la letra al 130 % (los meses en cuatro por fila) y en axe con zonas de 44 px en los dos temas. El escritorio no cambia.
-
-### feat(ahorro): AHO.4c, la ficha de la meta y cambiar solo la fecha · 2026-12-05
-
-[ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md) D2, D4, D9, D13 y D14. Fichas: [`contexto/metas.md`](contexto/metas.md). SW v913. Bajo 1024px, la ficha de una meta deja la libreta y es su tarjeta viva en grande.
-
-- **La tarjeta**: la figura con lo reunido, "Reuniste" con la cifra, "80 % de $2.500.000" y el plan en una línea ("Te faltan $500.000 · 5 aportes de $100.000, uno por quincena").
-- **Los datos son renglones que se tocan**: Necesitas, Para el, Es para, Guardado en y la nota abren el editar en su pregunta; lo que falta va con "+". "Tus aportes" dice el día, de dónde salió y cómo quedó la meta, y "Aportar $X" queda fijo abajo.
-- **Cambiar solo la fecha**: "Para el" abre en la misma hoja solo el calendario. La tarjeta compara "Antes" (tachado) y "Ahora", el botón dice "Cambiar al 30 de enero" y un día que ya pasó no vale. Al volver, el aviso trae "Deshacer".
-- **La lograda**: Tino, la tarjeta en verde y "La lograste el ...", sin "Aportar".
-- **Pruebas**: `ahorro-ficha-meta.test.js` nueva; la ficha y el calendario a 320 px con la letra al 130 % y en axe con zonas de 44 px en los dos temas. El escritorio no cambia.
-
-### feat(ahorro): AHO.4b, nueva meta y editar con la tarjeta viva · 2026-12-05
-
-[ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md) D1 a D4, D9, D12 a D14. Fichas: [`contexto/metas.md`](contexto/metas.md), [`contexto/captura.md`](contexto/captura.md). SW v912. Bajo 1024px, crear y editar una meta deja la libreta y se arma en la tarjeta viva.
-
-- **El nombre se escribe en la tarjeta**, grande, y baja de renglón si es largo. "¿Qué es?" con las siluetas en tejas le da su forma a la figura (antes, un cuadro punteado); "Otra" pide su ícono y "Prefiero no elegir" deja "Sin categoría".
-- **"Necesitas"**: la cifra grande con su lectura en palabras mientras escribes cuánto, y con la fecha, el camino: un punto por aporte hasta la bandera y "6 aportes de $533.334 · uno por quincena · en 85 días". Sin fecha, la meta queda abierta; con la fecha pasada, la línea va en rojo y no hay plan.
-- **La tarjeta completa** dice qué es, cuánto y cuándo en fichas que abren su pregunta; abajo, "Toca un dato de tu meta para cambiarlo", "Agrega si quieres" y "Empezar mi meta" (al editar, "Guardar cambios"). Desde la libreta, cada renglón abre la tarjeta en su pregunta.
-- **El aviso** dice "Guardaste «Computador para estudiar»" con tu primer aporte y trae "Deshacer", que borra la meta nueva o devuelve la editada como estaba.
-- **El motor de preguntas**: `textarea[data-enter-sigue]` (una línea que baja y Enter sigue); en la tarjeta viva la pregunta se queda abajo y "Agrega si quieres" puede ir en la bandeja. Los días del calendario miden 44 px aunque la pantalla sea baja.
-- **Pruebas**: `ahorro-nueva-meta.test.js` reescrita (crear con Enter, "Otra", editar desde la libreta y deshacer), la meta nueva a 320 px con la letra al 130 % y en axe con zonas de 44 px en los dos temas. El escritorio no cambia.
-
-### feat(ahorro): AHO.4a, aportar a una meta con la tarjeta viva · 2026-12-05
-
-[ADR 216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md) D1 a D5, D9, D12 a D14. Fichas: [`contexto/metas.md`](contexto/metas.md), [`contexto/captura.md`](contexto/captura.md). SW v911. Primera rebanada del lienzo "Finko · Formularios de Ahorro": bajo 1024px el papel deja Ahorro y la vista previa es una tarjeta viva.
-
-- **La tarjeta viva** (`ui/tarjeta-viva.js`): el tono profundo de la lente, igual en claro y en oscuro; la figura de la meta con lo que llevas lleno y lo que suma rayado; "Aportas" con la cifra grande, que se achica por su largo y nunca se parte; una línea de consecuencia ("80 % → 90 %" y "Después te faltan $245.000"). Si no cabe, se compacta y después se recoge en su tira.
-- **Un toque para aportar**: la cuota viene puesta y "Sale de" (en la bandeja, con lo que le queda a la cuenta) ya elegida, así que el botón dice "Aportar $X" y aporta. Sin cifra se ve apagado y, tocado, dice lo que falta en ámbar sobre el teclado. Si la cuenta no alcanza, "Sale de" pasa a ámbar y el botón dice "Elegir otra cuenta".
-- **El aviso trae "Deshacer"**: "Aportaste $245.000 a Viaje" y "Llevas el 90 % · te faltan $245.000"; "Deshacer" devuelve la meta, la cuenta y el registro del aporte. Si el aporte logra la meta, la hoja se vuelve la celebración con Tino, "Listo" y "Ver la meta", y el aviso de celebraciones no la repite.
-- **El motor de preguntas** gana el botón que se rotula solo, el evento cancelable `preguntas:seguir` y la copia de la teja con ids propios para la tira. Con el ojo cerrado se esconden los pesos que ya existen, no el avance ni la cifra que escribes.
-- **Pruebas**: `ahorro-tarjeta-viva.test.js` (320 x 640 con la letra al 130 % y una cifra de diez dígitos; axe y zonas de 44 px en los dos temas) y `ahorro-aportar-meta.test.js` reescrita. El escritorio no cambia.
-
-### feat(orientacion): ORI.2a, seis dibujos de Tino en su lugar · 2026-12-05
-
-[ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D7. Ficha: [`contexto/identidad.md`](contexto/identidad.md). SW v910. Llegan seis de los once SVG que dibuja Esteban; los otros cinco quedan en ORI.2b.
-
-- **Las poses**: Día a día `anota` (en el teléfono y en el vacío de escritorio, el que pedía el [ADR 161](DECISIONS/161-dia-a-dia-tino-anota-sin-flecha.md) D1), Deudas `separa`, Fijos `factura`, Límites `ataja`, Reservas `frasco` y Mis cuentas `cuenta`. Salen de `POSE_TINO_INTERINA`; siguen como interinas `fantasma`, `sorpresa`, `sorpresa-cabeza`, `catalejo` y `grafica`.
-- **Los archivos entran como los quince originales**, sin cambiar un trazo: solo sale el envoltorio de Illustrator (`<metadata>`, `id` y `data-name` de la capa). `tino-factura.svg` traía la mesa de trabajo más grande que el dibujo (el dibujo ocupaba el 21 %): su `viewBox` se ajustó a la caja del dibujo para que no salga diminuto en el sol.
-- **Reservas es `frasco`, no `frascos`**: Esteban dibujó un frasco y así nombró el archivo; la clave de la pose sigue al archivo.
-- **Lo demás no cambia**: cada lugar ya pedía su pose por nombre; tamaños y textos quedan iguales. `ataja` y `separa` son más anchos que altos y caen en el encaje de dibujo ancho. Visto a 393 px, a 360 px con la letra al 115 % y a 320 px al 130 %: nada se corta ni se sale de su celda.
-
-> Las entradas del 1 al 4 de diciembre viven en [`changelog/2026-12.md`](changelog/2026-12.md) (rotaciones forzadas, AHO.4d, ENT.2, GUI.6c e IND.2a).
+> Las entradas del 1 al 5 de diciembre viven en [`changelog/2026-12.md`](changelog/2026-12.md) (rotaciones forzadas, AHO.4d, ENT.2, GUI.6c, IND.2a y LEC.4c).

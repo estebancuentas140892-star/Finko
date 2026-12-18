@@ -1,6 +1,6 @@
 # Tablero - Transversal
 
-> Revisado: 2026-12-17.
+> Revisado: 2026-12-18.
 
 > Satélite de [`BOARD.md`](../BOARD.md) (afecta varias secciones). Reglas de uso, plantilla de tarjeta y skill `triaje-tarea`: ver el índice.
 
@@ -45,6 +45,19 @@
   3. MEJ.6 Recordatorios: archivo de calendario (.ics) con fecha, hora, concepto, repetición y aviso previo; MEJ.6b, Web Push por Supabase solo con cuenta en la nube (reabre el ADR 066 D1).
   4. MEJ.7 Adjuntos: fotos y documentos en el teléfono (IndexedDB) para gastos, deudas y cuentas, sobre el almacén de documentos del escáner de recibos si ya está hecho (una sola base); la nube, con tope por persona, después (ADR nuevo).
   5. MEJ.8 Pulido visual: íconos e indicadores con Tino al frente; el texto que no cabe se desplaza solo, con movimiento reducido.
+
+#### LEC - Lector de recibos y documentos (pedido de Esteban del 2026-12-17)
+- Prioridad  : alta
+- Estado     : LEC.1 a LEC.4 cerradas (gasto, abono a deuda y pago de un fijo desde un recibo), [ADR 228](../DECISIONS/228-lector-de-documentos-en-el-telefono.md); siguen LEC.5 y LEC.6, una a la vez
+- Área       : ambos
+- Objetivo   : escanear recibos, facturas y comprobantes en el teléfono, gratis y sin nube, y registrar el movimiento solo con la confirmación de la persona.
+- Secciones  : Registrar, Gastos, Gastos fijos, Deudas y Movimientos
+- Archivos   : `modules/dominio/documentos/`, `modules/infra/lector-pesos.js`, `vendor/`
+- Depende de : nada (LEC.6 necesita de 10 a 20 recibos reales de Esteban para medir la precisión)
+- Modelo     : capacidad alta, esfuerzo medio
+- Qué falta  :
+  1. LEC.5 Guardar documentos: el almacén `fk_adjuntos` en IndexedDB (ADR 228 D10), base de MEJ.7.
+  2. LEC.6 Calidad: juego de pruebas sintético, tiempos y memoria en teléfono, 320 a 430 px, sin conexión e informe final.
 
 #### NIV - Niveles de experiencia (pedido de Esteban del 2026-12-17, ADR 230)
 - Prioridad  : alta

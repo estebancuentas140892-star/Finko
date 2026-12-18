@@ -60,10 +60,11 @@ function _nuevoGasto(el) {
   _montarFormGasto({ titulo: 'Nuevo gasto' });
 
   // Pre-rellenar la fecha con hoy para mejor UX. Quien abre el alta desde un
-  // día pasado (Análisis, ADR 176 D7) la manda en `data-fecha`; nunca futura.
-  const fechaInput = overlay.querySelector('#gasto-fecha');
+  // día pasado (Análisis, ADR 176 D7; un recibo escaneado, LEC.4) la manda en
+  // `data-fecha`; nunca futura.
+  const form = overlay.querySelector('#form-gasto');
   const pedida = el?.dataset?.fecha;
-  if (fechaInput) fechaInput.value = /^\d{4}-\d{2}-\d{2}$/.test(pedida ?? '') && pedida <= hoy() ? pedida : hoy();
+  if (form) _marcarFechaGasto(form, /^\d{4}-\d{2}-\d{2}$/.test(pedida ?? '') && pedida <= hoy() ? pedida : hoy());
 
   const titulo = overlay.querySelector('.modal__title');
   if (titulo) titulo.textContent = 'Nuevo gasto';
@@ -71,12 +72,45 @@ function _nuevoGasto(el) {
   // GAS.8c (ADR 182 D3): las tejas de "¿En qué gastaste hoy?" llegan con su
   // categoría marcada; el monto sigue siendo lo primero que se pide.
   const categoria = el?.dataset?.categoria;
-  if (categoria) {
-    const radio = [...overlay.querySelectorAll('[name="categoria"]')].find(r => r.value === categoria);
-    if (radio) radio.checked = true;
+  const radio = categoria ? [...overlay.querySelectorAll('[name="categoria"]')].find(r => r.value === categoria) : null;
+  if (radio) radio.checked = true;
+
+  // LEC.4 (ADR 228 D9): el lector de recibos manda el total y una nota con el
+  // lugar. Con el total confirmado y la categoría puesta, el teléfono salta
+  // al recibo para revisar y guardar; si no, empieza por el monto.
+  const monto = Number(el?.dataset?.monto);
+  if (form && monto > 0) {
+    const nota = el.dataset.nota ?? '';
+    if (radio && !('revisarMonto' in el.dataset)) {
+      _prellenarCamposGasto(form, { monto, categoria, nota });
+    } else {
+      const montoEl = form.querySelector('[name="monto"]');
+      if (montoEl) montoEl.value = miles(monto);
+      const notaEl = form.querySelector('[name="nota"]');
+      if (notaEl && nota) notaEl.value = nota;
+      if (radio) radio.dispatchEvent(new Event('change', { bubbles: true }));
+      montoEl?.dispatchEvent(new Event('input', { bubbles: true }));
+    }
   }
 
   abrirModal(overlay);
+}
+
+/**
+ * Pone la fecha de un gasto y marca su atajo: hoy o ayer como atajo,
+ * cualquier otra como "Otra fecha" con el campo a la vista. En el teléfono no
+ * hay atajos: basta el campo.
+ * @param {HTMLFormElement} form
+ * @param {string} fecha ISO.
+ */
+function _marcarFechaGasto(form, fecha) {
+  const fechaInput = form.querySelector('#gasto-fecha');
+  if (fechaInput) fechaInput.value = fecha;
+  const opcion = fecha === hoy() ? 'hoy' : (fecha === ayerIso() ? 'ayer' : 'otra');
+  const radioFecha = form.querySelector(`input[name="fechaOpcion"][value="${opcion}"]`);
+  if (radioFecha) radioFecha.checked = true;
+  const fechaOtra = form.querySelector('#gasto-fecha-otra');
+  if (fechaOtra) fechaOtra.hidden = opcion !== 'otra';
 }
 
 /**
@@ -518,13 +552,7 @@ function _editarGasto(el) {
 
   // Chips de fecha: hoy/ayer se marcan como atajo; cualquier otra fecha
   // marca "Otra fecha" y revela el input date con el valor del gasto.
-  const fecha = gasto.fecha ?? hoy();
-  form.querySelector('[name="fecha"]').value = fecha;
-  const opcion = fecha === hoy() ? 'hoy' : (fecha === ayerIso() ? 'ayer' : 'otra');
-  const radioFecha = form.querySelector(`input[name="fechaOpcion"][value="${opcion}"]`);
-  if (radioFecha) radioFecha.checked = true;
-  const fechaOtra = form.querySelector('#gasto-fecha-otra');
-  if (fechaOtra) fechaOtra.hidden = opcion !== 'otra';
+  _marcarFechaGasto(form, gasto.fecha ?? hoy());
 
   const notaEl = form.querySelector('[name="nota"]');
   if (notaEl) notaEl.value = gasto.nota ?? '';

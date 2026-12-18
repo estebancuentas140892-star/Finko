@@ -850,6 +850,44 @@ describe('FORM.2b - Registrar gasto por etapas en el teléfono', () => {
     expect(form.querySelector('#gasto-papel-detalle .papel__pastilla').textContent).toBe('Deseo');
   });
 
+  // LEC.4 (ADR 228 D9): "Registrar como gasto" del lector de recibos.
+  it('LEC.4: un recibo con total confirmado y categoría abre el papel con monto, fecha y nota, sin guardar nada', () => {
+    const antes = S.gastos.length;
+    accion('nuevo-gasto', { monto: '33100', fecha: '2026-11-12', nota: 'SUPERMERCADO DE PRUEBA S.A.S', categoria: 'Mercado' });
+    const form = document.getElementById('form-gasto');
+    expect(form.dataset.etapaActual).toBe('revisar');
+    expect(form.querySelector('#gasto-papel-monto .papel__monto').textContent).toBe('$33.100');
+    expect(form.querySelector('input[name="categoria"]:checked').value).toBe('Mercado');
+    expect(form.querySelector('#gasto-fecha').value).toBe('2026-11-12');
+    expect(form.querySelector('[name="nota"]').value).toBe('SUPERMERCADO DE PRUEBA S.A.S');
+    expect(form.querySelector('#gasto-papel-nota').getAttribute('aria-label')).toContain('SUPERMERCADO DE PRUEBA S.A.S');
+    expect(S.gastos).toHaveLength(antes);
+  });
+
+  it('LEC.4: con el total por revisar, o sin categoría, empieza por el monto ya escrito', () => {
+    accion('nuevo-gasto', { monto: '50000', categoria: 'Carro o moto', revisarMonto: '' });
+    let form = document.getElementById('form-gasto');
+    expect(form.dataset.etapaActual).toBe('monto');
+    expect(form.querySelector('#gasto-monto-lee').textContent).toBe('Cincuenta mil pesos');
+    expect(form.querySelector('input[name="categoria"]:checked').value).toBe('Carro o moto');
+
+    accion('nuevo-gasto', { monto: '250000', nota: 'Arriendo diciembre' });
+    form = document.getElementById('form-gasto');
+    expect(form.dataset.etapaActual).toBe('monto');
+    expect(form.querySelector('[name="nota"]').value).toBe('Arriendo diciembre');
+    expect(form.querySelector('input[name="categoria"]:checked')).toBeNull();
+    // Sigue el camino de siempre: la categoría la elige la persona.
+    form.querySelector('[data-gasto-seguir="monto"]').click();
+    expect(form.dataset.etapaActual).toBe('categoria');
+  });
+
+  it('LEC.4: una fecha futura o mal escrita no entra; queda hoy', () => {
+    accion('nuevo-gasto', { monto: '1000', fecha: '2026-12-31' });
+    expect(document.getElementById('gasto-fecha').value).toBe(hoy());
+    accion('nuevo-gasto', { monto: '1000', fecha: '12/11/2026' });
+    expect(document.getElementById('gasto-fecha').value).toBe(hoy());
+  });
+
   it('SUS.2a: en una categoría propia sin respuesta, la pregunta se guarda en la categoría y no vuelve', async () => {
     guardar('categoriasPersonalizadas', { nombre: 'Videojuegos', icono: 'c-computador', seccion: 'gasto' });
     const form = hastaElRecibo('Videojuegos', { caracter: 'gusto' });
