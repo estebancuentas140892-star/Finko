@@ -1,6 +1,6 @@
 # Arquitectura - Finko Claude
 
-> Revisado: 2026-12-17.
+> Revisado: 2026-12-18.
 
 > Documento vivo: se actualiza cuando cambia una capa, entra un dominio o se introduce un patrón nuevo. Historial: `git log -- docs/ARCHITECTURE.md`.
 >
@@ -93,6 +93,7 @@ Utilidades transversales sin dependencias de dominio.
 | `memo.js` | Memoización de derivaciones puras, invalidada por `state:change` |
 | `marcas.js` | Resolución de identidad de marca desde texto libre ([ADR 025](DECISIONS/025-logotipos-de-marca-y-tejas.md) D4) |
 | `lector-pesos.js` | Montos, fechas, horas y NIT en un texto leído (puro, ADR 228) |
+| `adjuntos.js` | El único almacén de archivos: IndexedDB `fk_adjuntos` (ADR 228 D10, [ADR 232](DECISIONS/232-guardar-documentos-en-el-telefono.md)) |
 | `icon-picker.js` | Selector compacto de ícono para categorías y entidades personalizadas (CAT.2) |
 | `markdown.js` | Conversor mínimo de Markdown a HTML, solo el subconjunto que usan los documentos legales |
 | `hormiga.js` | Criterio único de gasto hormiga (tope y resumen del mes) |
@@ -232,6 +233,7 @@ export const EventBus = {
 ## 5. Persistencia - `storage.js`
 
 - Clave en localStorage: **`fk_v1`** (`STORAGE_KEY`).
+- Los documentos guardados (fotos y PDF) no van en `fk_v1`: viven en IndexedDB `fk_adjuntos` (`infra/adjuntos.js`, [ADR 228](DECISIONS/228-lector-de-documentos-en-el-telefono.md) D10); `fk_v1` guarda a lo sumo su id.
 - `loadData()` aplica todas las migraciones en orden al cargar, hasta `SCHEMA_VERSION` (bump con cada migración; ver el archivo para el valor actual).
 - `save()` está debounced 200ms para no saturar escrituras.
 - `initFlushOnHide()` (registrado en `bootstrap.js`) fuerza un flush inmediato en `visibilitychange` (hidden) y `pagehide`, para no perder el último cambio si la pestaña se cierra antes de que corra el debounce.
@@ -354,9 +356,7 @@ Una sola fuente: **Inter Variable**, self-hosted (`assets/fonts/inter-variable.w
 
 ## 10. Reglas innegociables (ADN del proyecto)
 
-Ver [`/CLAUDE.md`](../CLAUDE.md) sección 4, fuente única de las reglas ADN. Resumen:
-
-1. Vanilla JS sin build step. 2. Offline-first. 3. Sin servidor propio; nube opcional (`localStorage`, clave `fk_v1`). 4. Singleton `S` mutable. 5. `save()` debounced. 6. Migraciones idempotentes. 7. Cero `onclick=""`. 8. Cero `window.X`. 9. `logic.js` sin DOM. 10. Ningún dominio importa a otro. 11. Lenguaje humano, neutral y profesional. 12. Constantes legales con fecha de revisión.
+Ver [`/CLAUDE.md`](../CLAUDE.md) sección 4, fuente única de las reglas ADN (aquí no se repiten: la copia se desactualizaba).
 
 Cambiar cualquiera de estas reglas requiere crear un ADR en `docs/DECISIONS/`.
 
@@ -464,7 +464,7 @@ Estos archivos **no están organizados por dominio**, sino por tipo de widget o 
 | `buttons.css` | Botones y cards genéricas |
 | `charts.css` | Sparkline + donut, modal de importar CSV, chooser entidad/personal, estrategia de pago de deudas |
 | `config.css` | Configuración (perfil, notificaciones, datos, acerca de), install PWA, Agenda/Calendario |
-| `domain.css` | Grupo grande y heterogéneo: calculadoras (posible código muerto, ver nota abajo), herramienta-inline, ingresos-card, mes-nav, filtros-bar/chip, distribución de ingreso, gastos-resumen, apartados, abono a deudas, cuenta-picker/multi/sel (compartido por Gastos/Deudas/Apartados/Metas), widgets de Inicio (hero-saldo, vencidos-card, prioridades-card, actividad-reciente, resumen-card, balance-tira), personales-resumen, form de apartados, casa de Ahorro, banner-propósito (compartido por las 11 secciones con propósito declarado) |
+| `domain.css` | Grupo grande y heterogéneo: calculadoras (posible código muerto, ver nota abajo), herramienta-inline, ingresos-card, mes-nav, filtros-bar/chip, distribución de ingreso, gastos-resumen, apartados, abono a deudas, cuenta-picker/multi/sel, widgets de Inicio, personales-resumen, form de apartados, casa de Ahorro, banner-propósito, escáner de documentos (ADR 228) |
 | `forms.css` | Sistema de íconos SVG de línea, inputs/formularios |
 | `nudges.css` | Sistema de nudges (5 niveles), logro toast, bank avatar/picker, badges de dominio |
 | `analysis.css` | Todo el panel de Análisis: bento, métricas, salud financiera, presupuesto, ahorro, inversión, gastos, patrimonio |

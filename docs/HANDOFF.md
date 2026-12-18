@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-18. Última tarea cerrada: LEC.4c, pagar un gasto fijo desde un recibo.
+> Revisado: 2026-12-18. Última tarea cerrada: LEC.5a, guardar documentos en el teléfono.
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7238/7238 (2026-12-18, con main) |
-| Tests E2E | 966/968 (2026-12-18, con main); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `distribucion-mes-siguiente` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 7265/7265 (2026-12-18) |
+| Tests E2E | 967/969 (2026-12-18); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-mes-siguiente` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -25,11 +25,14 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**LEC.5a - guardar documentos en el teléfono, 2026-12-18**
+Guardar un documento sin registrar nada; "Tus documentos" para verlo, descargarlo o borrarlo ([ADR 232](DECISIONS/232-guardar-documentos-en-el-telefono.md)). SW v960.
+
 **LEC.4c - pagar un gasto fijo desde un recibo, 2026-12-18**
 "¿Qué gasto fijo pagaste?" y "Pago de X" con el valor del recibo, que se corrige; el fijo conserva su valor (ADR 228 D9). Cierra la Etapa 4. SW v958.
 
 **MEJ.3 - tu letra y tus categorías, 2026-12-17**
-Tamaño de la letra en Ajustes (solo en este teléfono) y "Tus categorías": crear, renombrar, archivar y borrar pasando sus registros ([ADR 229](DECISIONS/229-tu-letra-y-tus-categorias.md)). SW v957.
+Tamaño de la letra y "Tus categorías": crear, renombrar, archivar y borrar pasando sus registros ([ADR 229](DECISIONS/229-tu-letra-y-tus-categorias.md)). SW v957.
 
 **NIV.1 - niveles de experiencia, 2026-12-17**
 Tres niveles sobre los mismos datos (al empezar o en Ajustes); en Principiante, Análisis da el mes en tres respuestas ([ADR 230](DECISIONS/230-niveles-de-experiencia.md)). SW v953.
@@ -37,14 +40,11 @@ Tres niveles sobre los mismos datos (al empezar o en Ajustes); en Principiante, 
 **LEC.4b - abonar a una deuda desde un recibo, 2026-12-17**
 "¿A qué deuda abonas?" y el abono con monto, fecha y nota del recibo; guarda solo al confirmar (ADR 228 D9). SW v954.
 
-**LEC.4a - registrar como gasto desde un recibo, 2026-12-17**
-El resultado del escáner abre el gasto con total, fecha, lugar y categoría; guarda solo al confirmar (ADR 228 D9). SW v953.
-
 ---
 
 ## 3. Qué sigue
 
-- **Fase actual:** post-v1.0. **Nueva etapa de mejoras** (tarjeta MEJ en [`board/transversal.md`](board/transversal.md)): sigue MEJ.4, los pagos que avisa tu banco (espera mensajes de ejemplo). **Lector de recibos** (LEC): Etapa 4 completa; sigue LEC.5, guardar documentos.
+- **Fase actual:** post-v1.0. **Nueva etapa de mejoras** (tarjeta MEJ en [`board/transversal.md`](board/transversal.md)): sigue MEJ.4, los pagos que avisa tu banco (espera mensajes de ejemplo). **Lector de recibos** (LEC): sigue LEC.5b, unir el documento al movimiento.
 - **Niveles** (tarjeta NIV, [ADR 230](DECISIONS/230-niveles-de-experiencia.md)): siguen NIV.2 a NIV.5.
 - **Captura guiada** ([ADR 219](DECISIONS/219-captura-guiada.md)): GUI.1 a GUI.5b, GUI.6 y GUI.7 cerradas; sigue GUI.5c (la categoría nueva de un gasto); GUI.0 y GUI.8 esperan un iPhone y el Redmi reales ([`board/transversal.md`](board/transversal.md)).
 - **Un teclado para cada dato, formularios de Ahorro y dónde lo guardas** ([ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md), [216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md), [217](DECISIONS/217-donde-lo-guardas-por-entidad.md)): aplicados enteros; falta un iPhone y el Redmi al 115 %.
