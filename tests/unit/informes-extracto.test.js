@@ -1,11 +1,12 @@
 import { describe, it, expect } from 'vitest';
-import { datosDelExtracto, pagosDelMes, nombreDelMes, CATEGORIA_CARGOS } from '../../modules/dominio/movimientos/extracto.js';
-import { pdfDelExtracto } from '../../modules/dominio/movimientos/extracto-pdf.js';
-import {
-  nuevoPDF, anchoTexto, recortar, textoWinAnsi, rutaSVGaPDF,
-} from '../../modules/infra/pdf-escritor.js';
+import { datosDelExtracto, pagosDelMes, CATEGORIA_CARGOS } from '../../modules/dominio/informes/extracto.js';
+import { datosDelInforme } from '../../modules/dominio/informes/logic.js';
+import { pdfDelInforme } from '../../modules/dominio/informes/pdf.js';
+import { crearPdf } from '../../modules/infra/pdf.js';
 
-// MEJ.5 (ADR 235): el extracto del mes y el generador de PDF propio.
+// ADR 240: el PDF del informe con forma de extracto. Sus cuentas y lo que dibuja.
+
+const latin1 = (bytes) => Array.from(bytes, b => String.fromCharCode(b)).join('');
 
 const CUENTAS = [
   { id: 'b', nombre: 'Bancolombia', saldo: 1_000_000, activa: true },
@@ -22,12 +23,12 @@ const traslado = (id, fecha, monto, extra = {}) => ({
   id, fecha, tipo: 'transferencia', descripcion: '', monto, direccion: 'neutro', cuentaOrigenId: 'b', cuentaDestinoId: 'e', costoGMF: 0, comision: 0, ...extra,
 });
 
-const datos = (movimientos, extra = {}) => datosDelExtracto({ movimientos, cuentas: CUENTAS, prefijoMes: '2026-11', ...extra });
+const datos = (movimientos, extra = {}) => datosDelExtracto({ movimientos, cuentas: CUENTAS, desde: '2026-11-01', hasta: '2026-11-30', ...extra });
 
 describe('datosDelExtracto()', () => {
-  it('un mes inválido devuelve null', () => {
-    expect(datos([], { prefijoMes: '2026-13' })).toBeNull();
-    expect(datos([], { prefijoMes: 'noviembre' })).toBeNull();
+  it('unas fechas que no sirven devuelven null', () => {
+    expect(datos([], { desde: 'noviembre' })).toBeNull();
+    expect(datos([], { desde: '2026-12-01' })).toBeNull();
   });
 
   it('el saldo al empezar es el de hoy menos lo que pasó desde el primer día', () => {
@@ -101,7 +102,7 @@ describe('datosDelExtracto()', () => {
 
   it('el punto más bajo es el día de menor saldo total', () => {
     const d = datos([gasto('g1', '2026-11-04', 900_000), ingreso('i1', '2026-11-15', 1_000_000)]);
-    expect(d.bajo.dia).toBe(4);
+    expect(d.bajo.fecha).toBe('2026-11-04');
     expect(d.bajo.saldo).toBe(d.inicial - 900_000);
     expect(d.serie).toHaveLength(30);
   });
@@ -129,80 +130,62 @@ describe('pagosDelMes()', () => {
   });
 
   it('el extracto trae lo del mes siguiente', () => {
-    const d = datos([], { compromisos: [fijo], prefijoMes: '2026-12' });
+    const d = datos([], { compromisos: [fijo], desde: '2026-12-01', hasta: '2026-12-31' });
     expect(d.vienen[0].fecha).toBe('2027-01-05');
   });
 });
 
-describe('nombreDelMes()', () => {
-  it('escribe el mes en español', () => {
-    expect(nombreDelMes('2026-11')).toBe('noviembre de 2026');
-    expect(nombreDelMes('x')).toBe('');
+describe('infra/pdf.js: lo que dibuja el extracto', () => {
+  const flujo = (fn) => {
+    const pdf = crearPdf();
+    pdf.pagina();
+    fn(pdf);
+    return latin1(pdf.bytes({ fecha: new Date(2026, 11, 18) }));
+  };
+
+  it('un rectángulo con radio lleva curvas; sin radio, no', () => {
+    expect(flujo(p => p.rect(10, 10, 50, 20, { relleno: '#184e40', radio: 4 }))).toMatch(/ c\n?/);
+    expect(flujo(p => p.rect(10, 10, 50, 20, { relleno: '#184e40' }))).not.toMatch(/\d c /);
+  });
+
+  it('la línea punteada pone y quita el trazo', () => {
+    expect(flujo(p => p.linea(0, 10, 100, 10, { punteada: true }))).toContain('[2 2] 0 d');
+  });
+
+  it('la polilínea con base cierra el área de abajo; el círculo son cuatro curvas', () => {
+    const area = flujo(p => p.polilinea([[0, 10], [50, 20], [100, 5]], { relleno: '#e9efec', base: 40 }));
+    expect(area).toMatch(/ f\b/);
+    const circulo = flujo(p => p.circulo(50, 50, 3));
+    expect((circulo.match(/ c\b/g) ?? []).length).toBeGreaterThanOrEqual(4);
   });
 });
 
-describe('infra/pdf-escritor.js', () => {
-  it('pasa el texto a WinAnsi y escapa los paréntesis', () => {
-    expect(textoWinAnsi('Año (ñ) \\')).toBe('A\xF1o \\(\xF1\\) \\\\');
-    expect(textoWinAnsi('€ y 😀')).toBe('\x80 y ?');
-  });
-
-  it('mide el texto con las métricas de Helvetica', () => {
-    expect(anchoTexto('0', 10)).toBeCloseTo(5.56);
-    expect(anchoTexto('W', 10, true)).toBeCloseTo(9.44);
-  });
-
-  it('recorta con puntos suspensivos lo que no cabe', () => {
-    expect(recortar('corto', 100, 9)).toBe('corto');
-    const r = recortar('Un texto muy largo que no cabe en el espacio', 60, 9);
-    expect(r.endsWith('...')).toBe(true);
-    expect(anchoTexto(r, 9)).toBeLessThanOrEqual(60);
-  });
-
-  it('convierte una ruta SVG relativa y absoluta a operadores de PDF', () => {
-    const ops = rutaSVGaPDF('M10,10l10,0V20H10Z', { x: 0, y: 0, escala: 1, alto: 100 });
-    expect(ops.split('\n')).toEqual(['10 90 m', '20 90 l', '20 80 l', '10 80 l', 'h']);
-    const curva = rutaSVGaPDF('M0,0c1,1,2,2,3,3s4,4,5,5', { x: 0, y: 0, escala: 1, alto: 0 });
-    expect(curva).toContain('1 -1 2 -2 3 -3 c');
-    expect(curva).toContain('4 -4 7 -7 8 -8 c');
-  });
-
-  it('el archivo tiene cabecera, una tabla de referencias que apunta bien y su final', () => {
-    const pdf = nuevoPDF({ titulo: 'Prueba' });
-    pdf.pagina().texto(36, 50, 'Hola').rect(10, 10, 50, 20, { relleno: '#184e40', radio: 4 });
-    const bytes = pdf.bytes();
-    const s = String.fromCharCode(...bytes);
-    expect(s.startsWith('%PDF-1.4')).toBe(true);
-    expect(s.trimEnd().endsWith('%%EOF')).toBe(true);
-    const xref = Number(/startxref\n(\d+)/.exec(s)[1]);
-    expect(s.slice(xref, xref + 4)).toBe('xref');
-    const primero = Number(/xref\n0 \d+\n0000000000 65535 f \n(\d{10})/.exec(s)[1]);
-    expect(s.slice(primero, primero + 7)).toBe('1 0 obj');
-  });
-});
-
-describe('pdfDelExtracto()', () => {
-  it('arma un PDF de varias hojas cuando los movimientos no caben en una', () => {
-    const movs = Array.from({ length: 60 }, (_, i) => gasto(`g${i}`, `2026-11-${String(1 + (i % 28)).padStart(2, '0')}`, 1000));
-    const d = datos(movs);
-    const s = String.fromCharCode(...pdfDelExtracto(d, { nombre: 'Ana', generado: '1 dic. 2026, 8:00 a. m.' }));
+describe('el PDF del informe con forma de extracto', () => {
+  it('los movimientos siguen de hoja en hoja con "Pasa a" y "Viene de"', () => {
+    const gastos = Array.from({ length: 70 }, (_, i) => ({ id: `g${i}`, descripcion: `Gasto ${i}`, monto: 1000, categoria: 'Mercado', fecha: `2026-11-${String(1 + (i % 28)).padStart(2, '0')}`, cuentaId: 'b' }));
+    const d = datosDelInforme({ cuentas: CUENTAS, gastos }, { desde: '2026-11-01', hasta: '2026-11-30', ahora: new Date(2026, 11, 1, 8, 0), hoyISO: '2026-12-01' });
+    const s = latin1(pdfDelInforme(d, { nombre: 'Ana' }));
     const paginas = Number(/\/Count (\d+)/.exec(s)[1]);
     expect(paginas).toBeGreaterThanOrEqual(3);
-    expect(s).toContain(`(P\xE1gina 1 de ${paginas})`);
-    expect(s).toContain('(Este extracto lo hizo Finko, no tu banco.)');
+    expect(s).toContain('(Pasa a la p\xE1gina 3)');
+    expect(s).toContain('(Viene de la p\xE1gina 2)');
+    expect(s).toContain('(Totales del periodo)');
+    expect(s).toContain('(Ana)');
   });
 
-  it('un mes sin movimientos también sale, con su aviso', () => {
-    const s = String.fromCharCode(...pdfDelExtracto(datos([])));
-    expect(s).toContain('No registraste movimientos');
+  it('el mes en curso dice "Hoy tienes" en vez de "Terminaste con"', () => {
+    const d = datosDelInforme({ cuentas: CUENTAS }, { desde: '2026-12-01', hasta: '2026-12-31', ahora: new Date(2026, 11, 18), hoyISO: '2026-12-18' });
+    const s = latin1(pdfDelInforme(d));
+    expect(s).toContain('(Hoy tienes)');
+    expect(s).not.toContain('(Terminaste con)');
   });
 });
 
-describe('el mes en curso (ADR 235 D6)', () => {
+describe('el periodo en curso (ADR 240 D6)', () => {
   it('llega hasta hoy: lo anotado para después queda fuera', () => {
     const d = datos([gasto('g1', '2026-11-10', 100_000), gasto('g2', '2026-11-25', 30_000)], { hoyISO: '2026-11-20' });
     expect(d.enCurso).toBe(true);
-    expect(d.corte).toBe(20);
+    expect(d.corte).toBe('2026-11-20');
     expect(d.serie).toHaveLength(20);
     expect(d.filas.map(f => f.fecha)).toEqual(['2026-11-10']);
     expect(d.inicial + d.entro - d.salio).toBe(d.final);
@@ -212,6 +195,6 @@ describe('el mes en curso (ADR 235 D6)', () => {
   it('un mes pasado va entero', () => {
     const d = datos([], { hoyISO: '2026-12-05' });
     expect(d.enCurso).toBe(false);
-    expect(d.corte).toBe(30);
+    expect(d.corte).toBe('2026-11-30');
   });
 });

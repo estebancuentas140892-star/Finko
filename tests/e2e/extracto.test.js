@@ -1,12 +1,12 @@
 /**
- * extracto.test.js - el extracto del mes en PDF (MEJ.5, ADR 235).
+ * extracto.test.js - el informe del mes en PDF, con forma de extracto (ADR 240).
  *
  * Cubre en el navegador:
- * - D1: cada mes de Movimientos ofrece "Extracto en PDF" junto a "Descargar
+ * - D1: cada mes de Movimientos ofrece "Informe en PDF" junto a "Descargar
  *   para Excel", en el escritorio y en el teléfono.
- * - D2 y D3: el botón baja un PDF de Finko, con la ecuación del mes y el
- *   aviso de que no es un documento bancario.
- * - D1: los filtros puestos no cambian el extracto: cuenta el mes entero.
+ * - D2 y D3: el botón baja el PDF de "Tu informe" del mes, con la ecuación
+ *   y el aviso de que no es un documento bancario.
+ * - D1: los filtros puestos no cambian el PDF: cuenta el mes entero.
  */
 
 import { test, expect } from '@playwright/test';
@@ -38,17 +38,17 @@ async function abrir(page) {
 
 /** Toca el botón del mes y devuelve el texto del PDF descargado. */
 async function bajarExtracto(page) {
-  const boton = page.locator('#lista-movimientos [data-action="movimientos-extracto-mes"][data-mes="2026-11"]');
+  const boton = page.locator('#lista-movimientos [data-action="informe-pdf-mes"][data-mes="2026-11"]');
   await expect(boton).toBeVisible();
-  await expect(boton).toHaveAttribute('aria-label', /Extracto de .*noviembre.* en PDF/i);
+  await expect(boton).toHaveAttribute('aria-label', /Informe de .*noviembre.* en PDF/i);
   const [descarga] = await Promise.all([page.waitForEvent('download'), boton.click()]);
-  expect(descarga.suggestedFilename()).toBe('finko-extracto-2026-11.pdf');
+  expect(descarga.suggestedFilename()).toBe('finko-informe-2026-11-01-al-2026-11-30.pdf');
   const bytes = await readFile(await descarga.path());
   return bytes.toString('latin1');
 }
 
 for (const [nombre, viewport] of [['escritorio', { width: 1280, height: 900 }], ['teléfono', { width: 390, height: 844 }]]) {
-  test.describe(`MEJ.5 - extracto en PDF, ${nombre} (ADR 235)`, () => {
+  test.describe(`MEJ.5 - informe del mes en PDF, ${nombre} (ADR 240)`, () => {
     test.use({ viewport });
 
     test('el mes baja su extracto con la ecuación y el aviso', async ({ page }) => {
@@ -61,12 +61,12 @@ for (const [nombre, viewport] of [['escritorio', { width: 1280, height: 900 }], 
       expect(pdf).toContain('($150.000)');
       expect(pdf).toContain('($1.250.000)');
       expect(pdf).toContain('(Ana)');
-      expect(pdf).toContain('(Este extracto lo hizo Finko, no tu banco.)');
+      expect(pdf).toContain('(Este informe lo hizo Finko, no tu banco.)');
     });
   });
 }
 
-test.describe('MEJ.5 - el extracto no mira los filtros (ADR 235 D1)', () => {
+test.describe('MEJ.5 - el PDF del mes no mira los filtros (ADR 240 D1)', () => {
   test.use({ viewport: { width: 1280, height: 900 } });
 
   test('con un filtro puesto, el extracto trae el mes entero', async ({ page }) => {

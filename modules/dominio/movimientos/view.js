@@ -691,10 +691,10 @@ function _renderEntrada(entrada) {
     : _renderMovimientoItem(entrada.mov);
 }
 
-/** MEJ.5 (ADR 235 D1): el extracto del mes en PDF, junto a "Descargar para Excel". */
+/** ADR 240 D1: el informe del mes en PDF (lo arma informes), junto a "Descargar para Excel". */
 function _botonExtractoMes({ label, clave }) {
   if (!clave) return '';
-  return `<button type="button" class="btn btn-ghost btn-icon btn-sm movimientos-mes__descargar" data-action="movimientos-extracto-mes" data-mes="${_esc(clave)}" aria-label="Extracto de ${_esc(label)} en PDF" title="Extracto en PDF"><svg class="icon" aria-hidden="true"><use href="#i-doc"></use></svg></button>`;
+  return `<button type="button" class="btn btn-ghost btn-icon btn-sm movimientos-mes__descargar" data-action="informe-pdf-mes" data-mes="${_esc(clave)}" aria-label="Informe de ${_esc(label)} en PDF" title="Informe en PDF"><svg class="icon" aria-hidden="true"><use href="#i-doc"></use></svg></button>`;
 }
 
 /** REV.3a: descargar el mes para Excel, junto a su total. */

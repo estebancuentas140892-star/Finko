@@ -705,23 +705,33 @@ export const CATEGORIA_POR_TIPO = Object.freeze({
  * @returns {Array<Record<string, string|number>>}
  */
 export function filasDelMesParaExcel(movimientos, prefijoMes, cuentas = []) {
-  const nombreCuenta = (id) => (cuentas ?? []).find(c => c.id === id)?.nombre ?? '';
   return (movimientos ?? [])
     .filter(m => typeof m?.fecha === 'string' && m.fecha.startsWith(`${prefijoMes}-`))
     .reverse()
     .sort((a, b) => a.fecha.localeCompare(b.fecha))
-    .map(m => {
-      const monto = Number(m.monto) || 0;
-      const desc  = descripcionMovimiento(m, cuentas);
-      return {
-        Fecha:         m.fecha,
-        'Descripción': m.direccion === 'neutro' ? `${desc}: ${f(monto)}` : desc,
-        'Categoría':   m.categoria || CATEGORIA_POR_TIPO[m.tipo] || '',
-        Cuenta:        m.tipo === 'transferencia' ? '' : nombreCuenta(m.cuentaId),
-        Entrada:       m.direccion === 'ingreso' ? monto : '',
-        Salida:        m.direccion === 'egreso' ? monto : '',
-      };
-    });
+    .map(m => filaParaExcel(m, cuentas));
+}
+
+/**
+ * Un movimiento como fila de Excel, con las columnas de `COLUMNAS_EXCEL`.
+ * La comparten el mes de Movimientos (REV.3a) y el informe (ADR 233). Pura.
+ *
+ * @param {Movimiento} m
+ * @param {Array<{id:string, nombre:string}>} [cuentas]
+ * @returns {Record<string, string|number>}
+ */
+export function filaParaExcel(m, cuentas = []) {
+  const nombreCuenta = (id) => (cuentas ?? []).find(c => c.id === id)?.nombre ?? '';
+  const monto = Number(m.monto) || 0;
+  const desc  = descripcionMovimiento(m, cuentas);
+  return {
+    Fecha:         m.fecha,
+    'Descripción': m.direccion === 'neutro' ? `${desc}: ${f(monto)}` : desc,
+    'Categoría':   m.categoria || CATEGORIA_POR_TIPO[m.tipo] || '',
+    Cuenta:        m.tipo === 'transferencia' ? '' : nombreCuenta(m.cuentaId),
+    Entrada:       m.direccion === 'ingreso' ? monto : '',
+    Salida:        m.direccion === 'egreso' ? monto : '',
+  };
 }
 
 /**

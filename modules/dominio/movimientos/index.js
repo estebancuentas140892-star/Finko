@@ -16,7 +16,7 @@ import { registrarAccion } from '../../ui/actions.js';
 import { renderSmart, registrarRender, programarRender } from '../../infra/render.js';
 import {
   renderMovimientosCompletos, cargarMasMovimientos, renderFiltrosMovimientos,
-  historialGrande, pintarFilasDeEspera, movimientosVisibles, movimientosPreparados, filtrosMovimientos, ponerFiltrosMovimientos,
+  historialGrande, pintarFilasDeEspera, movimientosVisibles, filtrosMovimientos, ponerFiltrosMovimientos,
   contextoFiltros, anuncioDeResultados, reacomodarChipsMovimientos,
 } from './view.js';
 import { filasDelMesParaExcel, csvDelMesParaExcel } from './logic.js';
@@ -25,9 +25,6 @@ import { abrirHojaFiltros, initHojaFiltros, alCambiarFiltrosHoja, alLimpiarHoja,
 import { initBusqueda, enModoBusqueda, salirDeBusqueda } from './busqueda.js';
 import { hoy } from '../../infra/utils.js';
 import { descargarCSV } from '../../infra/csv.js';
-import { descargarPDF } from '../../infra/pdf-escritor.js';
-import { datosDelExtracto } from './extracto.js';
-import { pdfDelExtracto } from './extracto-pdf.js';
 import { announce } from '../../infra/a11y.js';
 import { mostrarToast } from '../../ui/toast.js';
 import { deshacerConConfirmacion } from '../../ui/deshacer-movimiento.js';
@@ -181,53 +178,6 @@ function _descargarMes(el) {
   }
 }
 
-const _MES_CORTO = ['ene.', 'feb.', 'mar.', 'abr.', 'may.', 'jun.', 'jul.', 'ago.', 'sep.', 'oct.', 'nov.', 'dic.'];
-
-/** "18 dic. 2026, 3:20 p. m.", en la hora del teléfono. */
-function _ahoraLegible(d = new Date()) {
-  const h = d.getHours();
-  const min = String(d.getMinutes()).padStart(2, '0');
-  return `${d.getDate()} ${_MES_CORTO[d.getMonth()]} ${d.getFullYear()}, ${h % 12 || 12}:${min} ${h < 12 ? 'a. m.' : 'p. m.'}`;
-}
-
-/** Las rutas del isotipo, leídas del sprite (la única fuente de la marca). */
-function _rutasIsotipo() {
-  const simbolo = document.getElementById('id-isotipo');
-  if (!simbolo) return [];
-  return [...simbolo.querySelectorAll('path')]
-    .map(p => ({ d: p.getAttribute('d') ?? '', relleno: p.getAttribute('fill') ?? '#184e40' }))
-    .filter(r => r.d);
-}
-
-/**
- * MEJ.5 (ADR 235): el extracto del mes en PDF. Cuenta el mes entero, con
- * todas tus cuentas: no mira los filtros puestos (D1).
- */
-function _extractoMes(el) {
-  const mes = el?.dataset?.mes;
-  if (!/^\d{4}-\d{2}$/.test(mes ?? '')) return;
-  const datos = datosDelExtracto({
-    movimientos: movimientosPreparados(),
-    cuentas:     S.cuentas ?? [],
-    compromisos: S.compromisos ?? [],
-    prefijoMes:  mes,
-    hoyISO:      hoy(),
-  });
-  if (!datos) return;
-  try {
-    const bytes = pdfDelExtracto(datos, {
-      nombre:   String(S.perfil?.nombre ?? '').trim(),
-      generado: _ahoraLegible(),
-      isotipo:  _rutasIsotipo(),
-    });
-    descargarPDF(`finko-extracto-${mes}.pdf`, bytes);
-    announce(`Extracto de ${datos.nombreMes} descargado.`);
-  } catch (err) {
-    console.error('[movimientos] el extracto falló:', err);
-    announce('No se pudo crear el extracto. Intenta de nuevo.', 'assertive');
-  }
-}
-
 /**
  * El borde de abajo de la barra pegada aparece al despegarse del encabezado
  * (S3): un centinela antes de la barra dice cuándo dejó la pantalla.
@@ -249,7 +199,6 @@ export function initMovimientos() {
   registrarAccion('deshacer-movimiento', (el) => deshacerConConfirmacion(el?.dataset?.id));
   registrarAccion('movimientos-cargar-mas', cargarMasMovimientos);
   registrarAccion('movimientos-descargar-mes', _descargarMes);
-  registrarAccion('movimientos-extracto-mes', _extractoMes);
 
   // MOV.4 (ADR 200): Filtros, los chips, quitar y limpiar.
   registrarAccion('movimientos-abrir-filtros', () => abrirHojaFiltros(null));

@@ -1568,6 +1568,19 @@
         <div id="panel-analisis">
           <!-- Fase 10: analisis/view.js renderiza aquí -->
         </div>
+        <!-- ADR 233 D1: el informe del periodo, fuera del panel para que lo
+             tengan todos los niveles y los dos anchos. Abre su hoja
+             (informes/index.js). -->
+        <div class="informe-entrada">
+          <span class="cat-teja informe-entrada__teja" data-dom="analisis" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg></span>
+          <div class="informe-entrada__textos">
+            <h2 class="informe-entrada__titulo">Tu informe</h2>
+            <p class="informe-entrada__desc">Lo que registraste en un mes o un año, en un archivo.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm informe-entrada__boton" type="button" data-action="informe-abrir">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Descargar
+          </button>
+        </div>
 
       </section>
 
@@ -2302,6 +2315,22 @@
       <input type="file" id="escaner-input-camara" data-escaner-input accept="image/*" capture="environment" hidden>
       <input type="file" id="escaner-input-archivo" data-escaner-input accept="image/*,application/pdf" hidden>
       <div class="modal__body" id="modal-escaner-body"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Tu informe (ADR 233 D1). La abren la fila de Ajustes y la
+       tarjeta de Análisis; informes/index.js pinta el formulario. -->
+  <div class="modal-overlay" id="modal-informe" data-dom="analisis"
+       role="dialog" aria-modal="true"
+       aria-labelledby="modal-informe-title" aria-hidden="true">
+    <div class="modal modal--mas">
+      <header class="modal__header">
+        <span class="modal__teja" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg></span>
+        <h2 class="modal__title" id="modal-informe-title">Tu informe</h2>
+        <button class="modal__close btn btn-icon btn-ghost"
+                data-action="modal-close" aria-label="Cerrar"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </header>
+      <div class="modal__body" id="modal-informe-body"></div>
     </div>
   </div>
 

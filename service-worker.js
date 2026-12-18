@@ -10,7 +10,7 @@
  *     o los usuarios seguirán viendo la versión vieja.
  */
 
-const CACHE_NAME = 'finko-v964';
+const CACHE_NAME = 'finko-v969';
 
 // ── El lector de documentos (ADR 228 D5) ──────────────────────────────────
 // Tesseract.js, su núcleo, el idioma, pdf.js y jsQR pesan unos 4 MB (más el
@@ -94,8 +94,9 @@ const CORE_ASSETS = [
   './modules/infra/router.js',
   './modules/infra/a11y.js',
   './modules/infra/csv.js',
-  './modules/infra/pdf-escritor.js',
-  './modules/infra/pdf-metricas.js',
+  './modules/infra/zip.js',
+  './modules/infra/xlsx.js',
+  './modules/infra/pdf.js',
   './modules/infra/svg.js',
   './modules/infra/icons.js',
   './modules/infra/icon-picker.js',
@@ -190,6 +191,12 @@ const CORE_ASSETS = [
   './modules/dominio/gastos/index.js',
   // ADR 228: la hoja del escáner y su motor (livianos). Las librerías de
   // `vendor/` NO van acá: llegan al primer escaneo y viven en LECTOR_CACHE.
+  './modules/dominio/informes/index.js',
+  './modules/dominio/informes/view.js',
+  './modules/dominio/informes/logic.js',
+  './modules/dominio/informes/extracto.js',
+  './modules/dominio/informes/excel.js',
+  './modules/dominio/informes/pdf.js',
   './modules/dominio/documentos/index.js',
   './modules/dominio/documentos/view.js',
   './modules/dominio/documentos/motor.js',
@@ -224,8 +231,6 @@ const CORE_ASSETS = [
   './modules/dominio/movimientos/filtros.js',
   './modules/dominio/movimientos/hoja.js',
   './modules/dominio/movimientos/busqueda.js',
-  './modules/dominio/movimientos/extracto.js',
-  './modules/dominio/movimientos/extracto-pdf.js',
   './modules/dominio/agenda/logic.js',
   './modules/dominio/agenda/view.js',
   './modules/dominio/agenda/listas.js',

@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-18. Última tarea cerrada: MEJ.5a, el extracto de Finko en PDF.
+> Revisado: 2026-12-18. Última tarea cerrada: el PDF del informe con forma de extracto (ADR 240).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7356/7356 (2026-12-18) |
-| Tests E2E | 983/984 (2026-12-18); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 7397/7397 (2026-12-18) |
+| Tests E2E | 988/990 (2026-12-18); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -25,8 +25,14 @@
 
 ## 2. Últimas 5 tareas cerradas
 
-**MEJ.5a - el extracto de Finko en PDF, 2026-12-18**
-Cada mes de Movimientos baja su extracto en PDF, con generador propio ([ADR 235](DECISIONS/235-el-extracto-de-finko.md)). SW v964.
+**ADR 240 - el PDF del informe con forma de extracto, 2026-12-18**
+El PDF de "Tu informe" con forma de extracto, también por mes desde Movimientos ([ADR 240](DECISIONS/240-el-pdf-del-informe-con-forma-de-extracto.md)). SW v969.
+
+**MEJ.4b - el comercio de cualquier banco, 2026-12-18**
+Con el primer mensaje real: el comercio antes de "¿Dudas?", sin pasarela ni ciudad, y el gasto sale de la cuenta del banco que escribe (ADR 231). SW v964.
+
+**MEJ.5 - tu informe en PDF y en Excel, 2026-12-18**
+Un periodo en PDF o en Excel con fórmulas, desde Análisis o Ajustes ([ADR 233](DECISIONS/233-informes-en-excel-y-pdf.md)). SW v961.
 
 **LEC.6a - leer documentos reales, 2026-12-18**
 Limpiar la foto antes de leer y entender cualquier cuenta por su código o sus rótulos ([ADR 234](DECISIONS/234-leer-documentos-reales.md)). SW v963.
@@ -34,17 +40,11 @@ Limpiar la foto antes de leer y entender cualquier cuenta por su código o sus r
 **LEC.5b - el documento unido al movimiento, 2026-12-18**
 Al registrar desde un recibo, el documento se guarda (casilla marcada) y el movimiento lo abre con "Ver el documento" (ADR 232 D6). SW v960.
 
-**MEJ.4 - los pagos que avisa tu banco, 2026-12-18**
-Pegar o compartir (Android) el mensaje del banco: Finko propone el gasto o el ingreso, sin IA ni nube ([ADR 231](DECISIONS/231-los-pagos-que-avisa-tu-banco.md)). SW v959.
-
-**LEC.5a - guardar documentos en el teléfono, 2026-12-18**
-Guardar un documento sin registrar nada; "Tus documentos" para verlo, descargarlo o borrarlo ([ADR 232](DECISIONS/232-guardar-documentos-en-el-telefono.md)). SW v960.
-
 ---
 
 ## 3. Qué sigue
 
-- **Fase actual:** post-v1.0. **Nueva etapa de mejoras** (tarjeta MEJ en [`board/transversal.md`](board/transversal.md)): sigue MEJ.5b, Excel con formato; MEJ.4 se afina con mensajes reales. **Lector de recibos** (LEC): LEC.6a lee documentos reales; siguen LEC.7, lo entregado y el cambio, y LEC.6b, informe final.
+- **Fase actual:** post-v1.0. **Nueva etapa de mejoras** (tarjeta MEJ en [`board/transversal.md`](board/transversal.md)): sigue MEJ.6, recordatorios; MEJ.4 se afina con mensajes reales. **Lector de recibos** (LEC): LEC.6a lee documentos reales; siguen LEC.7, lo entregado y el cambio, y LEC.6b, informe final.
 - **Niveles** (tarjeta NIV, [ADR 230](DECISIONS/230-niveles-de-experiencia.md)): siguen NIV.2 a NIV.5.
 - **Captura guiada** ([ADR 219](DECISIONS/219-captura-guiada.md)): GUI.1 a GUI.5b, GUI.6 y GUI.7 cerradas; sigue GUI.5c (la categoría nueva de un gasto); GUI.0 y GUI.8 esperan un iPhone y el Redmi reales ([`board/transversal.md`](board/transversal.md)).
 - **Un teclado para cada dato, formularios de Ahorro y dónde lo guardas** ([ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md), [216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md), [217](DECISIONS/217-donde-lo-guardas-por-entidad.md)): aplicados enteros; falta un iPhone y el Redmi al 115 %.

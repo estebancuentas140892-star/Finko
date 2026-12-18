@@ -1,44 +1,31 @@
 /**
- * movimientos/extracto.js - los datos del extracto de un mes (MEJ.5, ADR 235).
+ * informes/extracto.js - lo que el PDF del informe cuenta con forma de
+ * extracto (ADR 240 D2): la cuenta del periodo, el saldo total día por día,
+ * en qué se fue el dinero, cada cuenta y lo que viene.
  *
- * El extracto cuenta un mes con la misma regla de los saldos (ADR 143): cada
- * cambio de saldo deja una fila, así que el saldo de una cuenta en cualquier
- * fecha es su saldo de hoy menos lo que las filas posteriores le hicieron.
- * Con eso salen el saldo al empezar y al terminar el mes, sin guardar nada
- * nuevo, y la ecuación cuadra siempre: empezaste + entró - salió = terminaste.
+ * Usa la regla del ADR 143: cada cambio de saldo deja una fila, así que el
+ * saldo de una cuenta en cualquier fecha es su saldo de hoy menos lo que las
+ * filas posteriores le hicieron. Con eso la ecuación cuadra siempre:
+ * empezaste + entró - salió = terminaste.
  *
- * Puro: no lee `S` ni el DOM. Devuelve datos y cifras, no texto con formato
- * de pesos: el formato es de quien dibuja (`extracto-pdf.js`).
+ * Puro: no lee `S` ni el DOM. Lee el historial de `movimientos/logic.js` (ADR 060).
  */
 
 import { ocurrenciasEnMes } from '../../infra/vencimientos.js';
-import { efectoEnCuenta, esRetiro, CATEGORIA_POR_TIPO } from './logic.js';
+import { efectoEnCuenta, esRetiro, CATEGORIA_POR_TIPO } from '../movimientos/logic.js';
 
 /** Cuántas categorías se nombran antes de juntar el resto en "Otras". */
 export const CATEGORIAS_VISIBLES = 7;
 
-/** La categoría del 4x1000 y las comisiones (ADR 235 D5). */
+/** La categoría del 4x1000 y las comisiones (ADR 240 D5). */
 export const CATEGORIA_CARGOS = '4x1000 y comisiones';
 
-const _MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const _ISO = /^\d{4}-\d{2}-\d{2}$/;
+const _DIA = 86_400_000;
 
-/** Días del mes de 'YYYY-MM'. */
-function _diasDelMes(prefijoMes) {
-  const [a, m] = prefijoMes.split('-').map(Number);
-  return new Date(Date.UTC(a, m, 0)).getUTCDate();
-}
-
-/** "noviembre de 2026" de 'YYYY-MM'. */
-export function nombreDelMes(prefijoMes) {
-  const m = /^(\d{4})-(\d{2})$/.exec(prefijoMes ?? '');
-  if (!m) return '';
-  return `${_MESES[Number(m[2]) - 1]} de ${m[1]}`;
-}
-
-/** El mes siguiente de 'YYYY-MM'. */
-function _mesSiguiente(prefijoMes) {
-  const [a, m] = prefijoMes.split('-').map(Number);
-  return m === 12 ? `${a + 1}-01` : `${a}-${String(m + 1).padStart(2, '0')}`;
+/** Días entre dos fechas 'YYYY-MM-DD' (b - a). */
+function _dias(a, b) {
+  return Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / _DIA);
 }
 
 /** Cuánto le hizo un movimiento a cada cuenta: Map cuentaId → pesos. */
@@ -59,45 +46,47 @@ function _categoria(m) {
   return CATEGORIA_POR_TIPO[m.tipo] || 'Otros';
 }
 
+/** El mes siguiente al de 'YYYY-MM-DD', como 'YYYY-MM'. */
+function _mesSiguiente(iso) {
+  const [a, m] = iso.split('-').map(Number);
+  return m === 12 ? `${a + 1}-01` : `${a}-${String(m + 1).padStart(2, '0')}`;
+}
+
 /**
- * Los datos del extracto de un mes.
+ * Los datos con forma de extracto de un periodo.
  *
  * @param {{
- *   movimientos: import('./logic.js').Movimiento[],  El historial completo, sin filtros.
+ *   movimientos: import('../movimientos/logic.js').Movimiento[],  El historial completo.
  *   cuentas: import('../../core/state.js').Cuenta[],
  *   compromisos?: import('../../core/state.js').Compromiso[],
- *   prefijoMes: string,  'YYYY-MM'.
- *   hoyISO?: string,     'YYYY-MM-DD'. En el mes en curso, el extracto llega hasta hoy (D6).
+ *   desde: string, hasta: string,  'YYYY-MM-DD', inclusive.
+ *   hoyISO?: string,  Si el periodo pasa de hoy, el extracto llega hasta hoy (D6).
  * }} entrada
  * @returns {null | {
- *   mes: string, nombreMes: string, desde: string, hasta: string, dias: number, corte: number, enCurso: boolean,
+ *   desde: string, hasta: string, corte: string, enCurso: boolean, dias: number,
  *   inicial: number, entro: number, salio: number, final: number,
  *   cuentas: Array<{ id: string, nombre: string, inicial: number, final: number }>,
  *   filas: Array<{ fecha: string, descripcion: string, categoria: string, cuenta: string,
  *     entro: number, salio: number, saldo: number, entreCuentas: boolean, gmf: number }>,
  *   categorias: Array<{ nombre: string, monto: number }>,
- *   serie: number[], bajo: { dia: number, saldo: number },
+ *   serie: number[], bajo: { fecha: string, saldo: number },
  *   aMetas: number, aDeudas: number, gmf: number, entreCuentas: number, sinCuenta: number,
  *   vienen: Array<{ fecha: string, descripcion: string, tipo: string, monto: number }>,
- * }}  null si el mes no es válido.
+ * }}  null si las fechas no sirven.
  */
-export function datosDelExtracto({ movimientos = [], cuentas = [], compromisos = [], prefijoMes, hoyISO = '' }) {
-  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(prefijoMes ?? '')) return null;
-  const dias = _diasDelMes(prefijoMes);
-  const desde = `${prefijoMes}-01`;
-  // D6: el mes en curso llega hasta hoy; lo anotado con fecha futura queda después.
-  const enCurso = /^\d{4}-\d{2}-\d{2}$/.test(hoyISO) && hoyISO.startsWith(`${prefijoMes}-`);
-  const corte = enCurso ? Number(hoyISO.slice(8, 10)) : dias;
-  const hasta = `${prefijoMes}-${String(corte).padStart(2, '0')}`;
+export function datosDelExtracto({ movimientos = [], cuentas = [], compromisos = [], desde, hasta, hoyISO = '' }) {
+  if (!_ISO.test(desde ?? '') || !_ISO.test(hasta ?? '') || hasta < desde) return null;
+  // D6: si el periodo pasa de hoy, llega hasta hoy; lo anotado para después queda fuera.
+  const enCurso = _ISO.test(hoyISO) && hoyISO >= desde && hoyISO < hasta;
+  const corte = enCurso ? hoyISO : hasta;
+  const dias = _dias(desde, corte) + 1;
   const lista = (cuentas ?? []).filter(c => c && c.id);
   const ids = lista.map(c => c.id);
   const nombre = (id) => lista.find(c => c.id === id)?.nombre ?? 'Cuenta eliminada';
 
-  // El saldo de cada cuenta al empezar y al terminar: el de hoy menos lo que
-  // hicieron las filas de después (ADR 143).
   const ini = new Map(lista.map(c => [c.id, Number(c.saldo) || 0]));
   const fin = new Map(ini);
-  const delMes = [];
+  const enPeriodo = [];
   for (const m of movimientos ?? []) {
     if (typeof m?.fecha !== 'string') continue;
     const f = m.fecha.slice(0, 10);
@@ -105,24 +94,24 @@ export function datosDelExtracto({ movimientos = [], cuentas = [], compromisos =
     const ef = _efectos(m, ids);
     for (const [id, e] of ef) {
       ini.set(id, ini.get(id) - e);
-      if (f > hasta) fin.set(id, fin.get(id) - e);
+      if (f > corte) fin.set(id, fin.get(id) - e);
     }
-    if (f <= hasta) delMes.push({ m, ef });
+    if (f <= corte) enPeriodo.push({ m, ef });
   }
 
   const suma = (mapa) => [...mapa.values()].reduce((a, b) => a + b, 0);
   const inicial = suma(ini);
-  delMes.reverse().sort((a, b) => a.m.fecha.localeCompare(b.m.fecha));
+  enPeriodo.reverse().sort((a, b) => a.m.fecha.localeCompare(b.m.fecha));
 
   let saldo = inicial;
   let entro = 0; let salio = 0; let gmf = 0; let aMetas = 0; let aDeudas = 0;
   let entreCuentas = 0; let sinCuenta = 0;
   const porCat = new Map();
   const sumar = (cat, v) => { if (v > 0) porCat.set(cat, (porCat.get(cat) ?? 0) + v); };
-  const porDia = new Array(dias + 1).fill(null);
+  const porDia = new Array(dias).fill(null);
   const filas = [];
 
-  for (const { m, ef } of delMes) {
+  for (const { m, ef } of enPeriodo) {
     const efecto = [...ef.values()].reduce((a, b) => a + b, 0);
     const esTraslado = m.tipo === 'transferencia';
     if (!esTraslado && efecto === 0) {
@@ -150,47 +139,40 @@ export function datosDelExtracto({ movimientos = [], cuentas = [], compromisos =
     }
     if (efecto > 0) entro += efecto; else salio += -efecto;
     gmf += Number(m.costoGMF) || 0;
-    filas.push({
-      ...fila,
-      fecha: m.fecha.slice(0, 10),
-      entro: efecto > 0 ? efecto : 0,
-      salio: efecto < 0 ? -efecto : 0,
-      saldo,
-      gmf: Number(m.costoGMF) || 0,
-    });
-    porDia[Number(m.fecha.slice(8, 10))] = saldo;
+    const fecha = m.fecha.slice(0, 10);
+    filas.push({ ...fila, fecha, entro: efecto > 0 ? efecto : 0, salio: efecto < 0 ? -efecto : 0, saldo, gmf: Number(m.costoGMF) || 0 });
+    porDia[_dias(desde, fecha)] = saldo;
   }
 
   // El saldo total al cerrar cada día (para la curva).
   const serie = [];
   let ultimo = inicial;
-  for (let d = 1; d <= corte; d++) {
+  for (let d = 0; d < dias; d++) {
     if (porDia[d] !== null) ultimo = porDia[d];
     serie.push(ultimo);
   }
-  const minimo = Math.min(inicial, ...serie);
-  const bajo = { dia: serie.indexOf(minimo) + 1 || 1, saldo: minimo };
+  const minimo = Math.min(...serie);
+  const iMin = Math.max(0, serie.indexOf(minimo));
+  const bajo = { fecha: new Date(Date.parse(`${desde}T00:00:00Z`) + iMin * _DIA).toISOString().slice(0, 10), saldo: minimo };
 
   const ordenadas = [...porCat.entries()].map(([n, v]) => ({ nombre: n, monto: v })).sort((a, b) => b.monto - a.monto || a.nombre.localeCompare(b.nombre));
   const categorias = ordenadas.slice(0, CATEGORIAS_VISIBLES);
   const resto = ordenadas.slice(CATEGORIAS_VISIBLES);
   if (resto.length > 0) categorias.push({ nombre: 'Otras', monto: resto.reduce((a, c) => a + c.monto, 0) });
 
-  // Una cuenta entra si estaba activa, tuvo saldo o se movió en el mes.
-  const movidas = new Set(delMes.flatMap(({ ef }) => [...ef.keys()]));
+  // Una cuenta entra si estaba activa, tuvo saldo o se movió en el periodo.
+  const movidas = new Set(enPeriodo.flatMap(({ ef }) => [...ef.keys()]));
   const cuentasExt = lista
     .filter(c => c.activa !== false || ini.get(c.id) !== 0 || fin.get(c.id) !== 0 || movidas.has(c.id))
     .map(c => ({ id: c.id, nombre: c.nombre, inicial: ini.get(c.id), final: fin.get(c.id) }));
 
   return {
-    mes: prefijoMes,
-    nombreMes: nombreDelMes(prefijoMes),
-    desde, hasta, dias, corte, enCurso,
+    desde, hasta, corte, enCurso, dias,
     inicial, entro, salio, final: suma(fin),
     cuentas: cuentasExt,
     filas, categorias, serie, bajo,
     aMetas, aDeudas, gmf, entreCuentas, sinCuenta,
-    vienen: pagosDelMes(compromisos, _mesSiguiente(prefijoMes)),
+    vienen: pagosDelMes(compromisos, _mesSiguiente(corte)),
   };
 }
 
@@ -211,7 +193,7 @@ export function pagosDelMes(compromisos, prefijoMes) {
     const esFijo = c.tipo === 'fijo';
     const monto = Number(esFijo ? c.monto : c.cuotaMensual) || 0;
     if (monto <= 0) continue;
-    if (!esFijo && (Number(c.saldoTotal) || 0) <= 0 && c.saldoTotal !== undefined) continue;
+    if (!esFijo && c.saldoTotal !== undefined && (Number(c.saldoTotal) || 0) <= 0) continue;
     for (const d of ocurrenciasEnMes(c, Number(m[1]), Number(m[2]) - 1)) {
       out.push({
         fecha: `${prefijoMes}-${String(d).padStart(2, '0')}`,
