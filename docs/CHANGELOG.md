@@ -1,6 +1,6 @@
 # Changelog - Finko Claude
 
-> Revisado: 2026-12-17.
+> Revisado: 2026-12-18.
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/).
 Versiones en [Semantic Versioning](https://semver.org/lang/es/).
@@ -11,6 +11,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 ---
 
 ## Mes corriente (2026-12)
+
+### feat(documentos): LEC.4c, pagar un gasto fijo desde un recibo · 2026-12-18
+
+[ADR 228](DECISIONS/228-lector-de-documentos-en-el-telefono.md) D9, fichas [documentos](contexto/documentos.md) y [calendario](contexto/calendario.md). Cierra la Etapa 4. Esteban eligió pagar con el valor del recibo (la otra opción era el valor guardado del fijo).
+- **"Es el pago de un gasto fijo"** en el resultado, si hay alguno por pagar este mes (`destinosPagoFijo()`: en pesos, con algo que vence en el mes y sin el mes completo). "¿Qué gasto fijo pagaste con $X?" lista cada uno con su valor de siempre.
+- **"Pago de X"** es la confirmación que el pago de un fijo no tenía: el valor del recibo en un campo que se corrige ("Revisa" si el total es dudoso), la fecha del pago y "Pagar $X". De ahí, `registrar-abrir` a "Marcar pagado": con varias cuentas, la hoja de la cuenta; con una, registra.
+- **El fijo no cambia:** el pago lleva el valor del recibo y su fecha si es de este mes y no futura (si no, hoy); el valor guardado del fijo sigue igual. Los fijos en otra moneda no se ofrecen.
+- Tests: 10 unitarios nuevos (la lista de fijos, los estados de la hoja y el camino entero con el valor corregido) y un E2E; la prueba de anchos (320 a 430 px) suma "Pago de X". E2E 950/952. SW v956 (v955 queda para MEJ).
 
 ### feat(documentos): LEC.4b, abonar a una deuda desde un recibo · 2026-12-17
 

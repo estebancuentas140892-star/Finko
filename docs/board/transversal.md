@@ -1,6 +1,6 @@
 # Tablero - Transversal
 
-> Revisado: 2026-12-17.
+> Revisado: 2026-12-18.
 
 > Satélite de [`BOARD.md`](../BOARD.md) (afecta varias secciones). Reglas de uso, plantilla de tarjeta y skill `triaje-tarea`: ver el índice.
 
@@ -49,7 +49,7 @@
 
 #### LEC - Lector de recibos y documentos (pedido de Esteban del 2026-12-17)
 - Prioridad  : alta
-- Estado     : LEC.1 a LEC.3, LEC.4a (gasto) y LEC.4b (abono a deuda) cerradas, [ADR 228](../DECISIONS/228-lector-de-documentos-en-el-telefono.md); siguen LEC.4c a LEC.6, una a la vez
+- Estado     : LEC.1 a LEC.4 cerradas (gasto, abono a deuda y pago de un fijo desde un recibo), [ADR 228](../DECISIONS/228-lector-de-documentos-en-el-telefono.md); siguen LEC.5 y LEC.6, una a la vez
 - Área       : ambos
 - Objetivo   : escanear recibos, facturas y comprobantes en el teléfono, gratis y sin nube, y registrar el movimiento solo con la confirmación de la persona.
 - Secciones  : Registrar, Gastos, Gastos fijos, Deudas y Movimientos
@@ -57,9 +57,8 @@
 - Depende de : nada (LEC.6 necesita de 10 a 20 recibos reales de Esteban para medir la precisión)
 - Modelo     : capacidad alta, esfuerzo medio
 - Qué falta  :
-  1. LEC.4c Pagar un gasto fijo desde un recibo, con confirmación. Espera a Esteban: ¿con el valor del recibo o con el del fijo? Hoy el pago de un fijo usa su valor guardado y, con una sola cuenta, no pide confirmación.
-  2. LEC.5 Guardar documentos: el almacén `fk_adjuntos` en IndexedDB (ADR 228 D10), base de MEJ.7.
-  3. LEC.6 Calidad: juego de pruebas sintético, tiempos y memoria en teléfono, 320 a 430 px, sin conexión e informe final.
+  1. LEC.5 Guardar documentos: el almacén `fk_adjuntos` en IndexedDB (ADR 228 D10), base de MEJ.7.
+  2. LEC.6 Calidad: juego de pruebas sintético, tiempos y memoria en teléfono, 320 a 430 px, sin conexión e informe final.
 
 #### ORI.2 - Los dibujos nuevos de Tino (ADR 215 D7)
 - Prioridad  : media
