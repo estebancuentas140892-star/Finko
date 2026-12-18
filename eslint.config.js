@@ -74,6 +74,8 @@ export default [
         createImageBitmap: 'readonly',
         Image:             'readonly',
         AbortController:   'readonly',
+        // Los documentos guardados en el teléfono (ADR 228 D10): infra/adjuntos.js
+        indexedDB:         'readonly',
         // Node.js - el recibo de prueba de tests/e2e/escaner.test.js
         Buffer:            'readonly',
       },

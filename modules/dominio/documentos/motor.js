@@ -55,6 +55,10 @@ export const TIEMPO_MAXIMO_MS = 90_000;
 export const CIERRE_POR_INACTIVIDAD_MS = 120_000;
 /** Lado largo de la vista previa. */
 const LADO_VISTA = 720;
+/** Lado largo de una foto guardada en el teléfono (ADR 228 D10). */
+export const LADO_GUARDADO = 1600;
+/** Calidad JPEG de una foto guardada: el texto se sigue leyendo bien. */
+const CALIDAD_GUARDADO = 0.8;
 /** Mínimo de letras y dígitos para dar por bueno el texto de un PDF. */
 const MIN_CARACTERES_PDF = 20;
 
@@ -85,6 +89,19 @@ export function claseDeArchivo(archivo) {
   if (tipo === 'application/pdf' || (!tipo && nombre.endsWith('.pdf'))) return 'pdf';
   if (tipo.startsWith('image/') || (!tipo && /\.(jpe?g|png|webp|gif|bmp|heic|heif)$/.test(nombre))) return 'imagen';
   return null;
+}
+
+/**
+ * El nombre con que se descarga un documento guardado: el del archivo, con la
+ * extensión de lo que de verdad se guardó.
+ *
+ * @param {string} nombre
+ * @param {'jpg'|'pdf'|string} extension
+ * @returns {string}
+ */
+export function nombreParaGuardar(nombre, extension) {
+  const base = String(nombre ?? '').split(/[\\/]/).pop().replace(/\.[^.]*$/, '').trim();
+  return `${base || 'documento'}.${extension}`;
 }
 
 /**
@@ -445,6 +462,40 @@ async function _leerPdf(archivo, alProgreso, senal) {
 }
 
 // ── API ──────────────────────────────────────────────────────────
+
+/**
+ * El archivo como se guarda en el teléfono (ADR 228 D10): un PDF tal cual;
+ * una foto, en JPEG de 1600 px de lado largo como mucho. Si comprimirla no la
+ * aligera (una captura pequeña), queda la original.
+ *
+ * @param {File|Blob & { name?: string }} archivo
+ * @returns {Promise<{ archivo: Blob, mime: string, nombre: string }>}
+ */
+export async function archivoParaGuardar(archivo) {
+  const clase = claseDeArchivo(archivo);
+  if (!clase) throw new ErrorLector('formato');
+  if (clase === 'pdf') return { archivo, mime: 'application/pdf', nombre: nombreParaGuardar(archivo.name, 'pdf') };
+  const fuente = await _abrirImagen(archivo);
+  const { ancho, alto } = _dimensiones(fuente);
+  if (!(ancho > 0 && alto > 0)) throw new ErrorLector('formato');
+  const f = Math.min(1, LADO_GUARDADO / Math.max(ancho, alto));
+  const c = _canvas(Math.max(1, Math.round(ancho * f)), Math.max(1, Math.round(alto * f)));
+  try {
+    const ctx = c.getContext('2d');
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(fuente, 0, 0, c.width, c.height);
+    fuente.close?.();
+    const jpeg = await new Promise(resolver => c.toBlob(resolver, 'image/jpeg', CALIDAD_GUARDADO));
+    if (!jpeg) throw new ErrorLector('formato');
+    const tipo = String(archivo.type ?? '').toLowerCase();
+    const quedaOriginal = f === 1 && /^image\/(jpeg|png|webp)$/.test(tipo) && (archivo.size ?? Infinity) <= jpeg.size;
+    return quedaOriginal
+      ? { archivo, mime: tipo, nombre: nombreParaGuardar(archivo.name, tipo === 'image/jpeg' ? 'jpg' : tipo.slice(6)) }
+      : { archivo: jpeg, mime: 'image/jpeg', nombre: nombreParaGuardar(archivo.name, 'jpg') };
+  } finally {
+    _soltar(c);
+  }
+}
 
 /**
  * @typedef {Object} Lectura

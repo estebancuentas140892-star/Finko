@@ -250,7 +250,9 @@ async function _marcarPagadoGastoFijo(el) {
     }
   }
 
-  aplicarPagosCompromisos([{ comp, fecha: fechaPago, partes: splits, ...(cobro ? { cotizacion: cobro.cotizaciones[comp.moneda] } : {}) }]);
+  // LEC.5b (ADR 232 D6): el documento del recibo con que se pagó.
+  const adjuntoId = el.dataset.adjuntoId || null;
+  aplicarPagosCompromisos([{ comp, fecha: fechaPago, partes: splits, adjuntoId, ...(cobro ? { cotizacion: cobro.cotizaciones[comp.moneda] } : {}) }]);
 
   renderAgenda();
   updSaldo();

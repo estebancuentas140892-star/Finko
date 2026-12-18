@@ -69,6 +69,7 @@ const CORE_ASSETS = [
   './modules/infra/lector-pesos.js',
   './modules/infra/utils.js',
   './modules/infra/crud.js',
+  './modules/infra/adjuntos.js',
   './modules/infra/taxonomia.js',
   './modules/infra/cuenta-helper.js',
   './modules/infra/pago-compromiso.js',

@@ -9,6 +9,8 @@
  * - caracteresUtiles() y progresoDeTesseract().
  * - leerDocumento(): rechaza el formato y el tamaño antes de cargar nada.
  * - RUTAS_LECTOR: cada ruta apunta a un archivo que existe en `vendor/`.
+ * - nombreParaGuardar() y archivoParaGuardar() (LEC.5a): el nombre con la
+ *   extensión de lo guardado; un PDF va tal cual y otro archivo, no.
  *
  * La lectura de verdad (Tesseract, pdf.js, jsQR) corre en el navegador:
  * tests/e2e/escaner.test.js.
@@ -20,7 +22,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   claseDeArchivo, lineasDeTextoPdf, caracteresUtiles, progresoDeTesseract,
-  leerDocumento, ErrorLector, RUTAS_LECTOR, MAX_BYTES,
+  leerDocumento, ErrorLector, RUTAS_LECTOR, MAX_BYTES, nombreParaGuardar, archivoParaGuardar,
 } from '../../modules/dominio/documentos/motor.js';
 
 /** La ruta en disco de una URL del lector: `file:` en Node, o un origen http de mentira. */
@@ -111,5 +113,27 @@ describe('RUTAS_LECTOR', () => {
   it('core y lang van sin barra final: Tesseract.js la agrega', () => {
     expect(RUTAS_LECTOR.core.endsWith('/')).toBe(false);
     expect(RUTAS_LECTOR.lang.endsWith('/')).toBe(false);
+  });
+});
+
+describe('guardar en el teléfono (LEC.5a)', () => {
+  it('nombreParaGuardar(): el nombre del archivo con la extensión de lo guardado', () => {
+    expect(nombreParaGuardar('IMG_2041.HEIC', 'jpg')).toBe('IMG_2041.jpg');
+    expect(nombreParaGuardar('factura luz.pdf', 'pdf')).toBe('factura luz.pdf');
+    expect(nombreParaGuardar('C:\\fotos\\recibo.png', 'jpg')).toBe('recibo.jpg');
+    expect(nombreParaGuardar('', 'jpg')).toBe('documento.jpg');
+    expect(nombreParaGuardar(undefined, 'pdf')).toBe('documento.pdf');
+  });
+
+  it('archivoParaGuardar(): un PDF va tal cual, con su nombre', async () => {
+    const pdf = Object.assign(new Blob(['%PDF-1.4'], { type: 'application/pdf' }), { name: 'contrato.PDF' });
+    const listo = await archivoParaGuardar(pdf);
+    expect(listo).toEqual({ archivo: pdf, mime: 'application/pdf', nombre: 'contrato.pdf' });
+  });
+
+  it('archivoParaGuardar(): lo que no es foto ni PDF se rechaza', async () => {
+    const error = await archivoParaGuardar(Object.assign(new Blob(['hola'], { type: 'text/plain' }), { name: 'notas.txt' })).catch(e => e);
+    expect(error).toBeInstanceOf(ErrorLector);
+    expect(error.codigo).toBe('formato');
   });
 });

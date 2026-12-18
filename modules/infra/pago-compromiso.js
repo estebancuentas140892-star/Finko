@@ -36,10 +36,13 @@ export function esCompromisoDeuda(compromiso) {
  * GAS.12b (ADR 187 D2): `periodos` dice cuántos vencimientos de un fijo cubre
  * el pago (el lote paga todos los pendientes de una vez); con uno no se guarda.
  *
+ * LEC.5b (ADR 232 D6): `adjuntoId`, el documento con que se registró el
+ * pago (un recibo escaneado); el archivo vive en `infra/adjuntos.js`.
+ *
  * @param {import('../core/state.js').Compromiso} compromiso
- * @param {{monto:number, fecha:string, cuentaId:string|null, nota?:string, operacionId?:string|null, periodos?:number}} datos
+ * @param {{monto:number, fecha:string, cuentaId:string|null, nota?:string, operacionId?:string|null, periodos?:number, adjuntoId?:string|null}} datos
  */
-export function gastoDePagoCompromiso(compromiso, { monto, fecha, cuentaId, nota = '', operacionId = null, costoGMF: gmf = 0, periodos = 1, cambio = null }) {
+export function gastoDePagoCompromiso(compromiso, { monto, fecha, cuentaId, nota = '', operacionId = null, costoGMF: gmf = 0, periodos = 1, cambio = null, adjuntoId = null }) {
   const deuda = esCompromisoDeuda(compromiso);
   guardar('gastos', {
     descripcion:  `${deuda ? 'Abono' : 'Pago'}: ${compromiso.descripcion}`,
@@ -57,6 +60,7 @@ export function gastoDePagoCompromiso(compromiso, { monto, fecha, cuentaId, nota
     // su fecha y lo estimado; `monto` es lo que de verdad te cobraron. Nunca
     // se recalcula aunque la tasa del fijo cambie después.
     ...(cambio ?? {}),
+    ...(adjuntoId ? { adjuntoId } : {}),
   });
 }
 
@@ -220,13 +224,15 @@ export function cambioDelPago(comp, { pesos, total, periodos = 1, periodo = null
  *   partes: Array<{cuentaId:string, monto:number}>,
  *   periodos?: number,
  *   cotizacion?: { tasa: number, fecha?: string, fuente?: string, indirecta?: boolean },
+ *   adjuntoId?: string|null,
  * }>} pagos MON.1: `cotizacion`, la tasa con que se pagó un fijo en otra moneda.
+ *   LEC.5b: `adjuntoId`, el documento del pago, en cada gasto que deja.
  */
 export function aplicarPagosCompromisos(pagos) {
   /** @type {Map<string, number>} Total a descontar por cuenta. */
   const porCuenta = new Map();
 
-  for (const { comp, fecha, partes, periodos = 1, cotizacion = null } of pagos) {
+  for (const { comp, fecha, partes, periodos = 1, cotizacion = null, adjuntoId = null } of pagos) {
     const repartido = partes.length > 1;
     const operacionId = repartido ? genId() : null;
     let totalCompromiso = 0;
@@ -267,6 +273,7 @@ export function aplicarPagosCompromisos(pagos) {
         costoGMF: gmf,
         periodos,
         cambio,
+        adjuntoId,
       });
       totalCompromiso += p.monto;
       if (p.cuentaId) {

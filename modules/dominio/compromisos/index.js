@@ -1973,6 +1973,8 @@ function _abrirAbono(el) {
     const { monto, fecha, nota } = el.dataset;
     body.innerHTML = renderFormAbono(deuda, { monto: Number(monto) || 0, fecha, nota });
     const form = body.querySelector('#form-abono');
+    // LEC.5b (ADR 232 D6): el documento del recibo viaja con el abono.
+    if (form && el.dataset.adjuntoId) form.dataset.adjuntoId = el.dataset.adjuntoId;
 
     form?.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -2083,6 +2085,7 @@ async function _guardarAbono() {
   // Aplicar cada split: un gasto-abono vinculado + descuento de su cuenta.
   const repartido = splits.length > 1;
   const notaBase  = datos.nota?.trim() || '';
+  const adjuntoId = form.dataset.adjuntoId || null;
   // MOV.3 (ADR 154 D3): las partes del abono se deshacen juntas.
   const operacionId = repartido ? genId() : null;
   for (const s of splits) {
@@ -2095,6 +2098,7 @@ async function _guardarAbono() {
       nota:     repartido ? [notaBase, 'Abono repartido entre varias cuentas'].filter(Boolean).join(' · ') : notaBase,
       operacionId,
       costoGMF: gmf,
+      adjuntoId,
     });
     const cuenta = S.cuentas.find(x => x.id === s.cuentaId);
     if (cuenta) {
