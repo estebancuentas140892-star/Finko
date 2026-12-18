@@ -46,6 +46,22 @@
   4. MEJ.7 Adjuntos: fotos y documentos en el teléfono (IndexedDB) para gastos, deudas y cuentas, sobre el almacén de documentos del escáner de recibos si ya está hecho (una sola base); la nube, con tope por persona, después (ADR nuevo).
   5. MEJ.8 Pulido visual: íconos e indicadores con Tino al frente; el texto que no cabe se desplaza solo, con movimiento reducido.
 
+#### NIV - Niveles de experiencia (pedido de Esteban del 2026-12-17, ADR 230)
+- Prioridad  : alta
+- Estado     : NIV.1 cerrada (2026-12-17, [ADR 230](../DECISIONS/230-niveles-de-experiencia.md)); siguen NIV.2 a NIV.5, una a la vez
+- Área       : ambos
+- Objetivo   : que cada nivel (Principiante, Intermedio, Avanzado) vea Finko con la profundidad que le sirve, sobre los mismos datos y sin bloquear nada.
+- Secciones  : Inicio, Gastos, Deudas y Análisis
+- Archivos   : `modules/infra/nivel.js` (la tabla `_PIEZAS`: cada rebanada suma sus piezas ahí y pregunta con `ve()`), más los de cada sección
+- Depende de : nada (NIV.4 lleva bump de schema)
+- Modelo     : capacidad alta, esfuerzo medio
+- Qué falta  :
+  1. NIV.2 Principiante completo: "cuánto puedes gastar" en Inicio, Gastos en pesos y sin porcentajes, Deudas con lo esencial (cuánto debes, cuánto pagas al mes y cuándo terminas).
+  2. NIV.3 Avanzado: flujo de caja de seis meses, nivel de endeudamiento y variación por categoría, en un panel de Análisis con enlace desde Inicio (D9); el lenguaje técnico explicado (D8). Ajustes deja de decir "por ahora ves lo mismo que en Intermedio".
+  3. NIV.4 Evolución del patrimonio: una foto mensual guardada desde que se publique (bump de schema); antes no hay datos que mostrar.
+  4. NIV.5 Finko sugiere avanzar de nivel, sin cambiarlo solo.
+- No duplicar: los informes avanzados son MEJ.5.
+
 #### ORI.2 - Los dibujos nuevos de Tino (ADR 215 D7)
 - Prioridad  : media
 - Estado     : ORI.2a cerrada (2026-12-05: `anota`, `ataja`, `separa`, `factura`, `frasco` y `cuenta`); ORI.2b espera cinco SVG de Esteban

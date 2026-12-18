@@ -1516,6 +1516,17 @@ export const NOVEDADES_POR_VERSION = {
       'Cada deuda muestra cuánto te falta, y Límites te dice cuánto te queda.',
     ],
   },
+  // NIV.1 (ADR 230 D5): quien ya usaba Finko sigue en Intermedio y se entera
+  // aquí de que puede elegir. Quien llega nuevo lo elige al empezar.
+  953: {
+    titulo: 'Finko a tu medida',
+    items: [
+      'Elige cómo ver Finko: Principiante, Intermedio o Avanzado. Está en Ajustes, en "Cómo ves Finko".',
+      'Intermedio es lo que ya conoces: si te gusta así, no tienes que hacer nada.',
+      'En Principiante, Análisis te cuenta tu mes en tres respuestas: cuánto te entró, cuánto gastaste y en qué se fue.',
+      'Tus datos son los mismos en los tres y puedes cambiar cuando quieras.',
+    ],
+  },
 };
 
 /**

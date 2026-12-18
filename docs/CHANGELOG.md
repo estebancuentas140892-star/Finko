@@ -20,7 +20,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 - **Tus categorías** (Ajustes, Tus datos): lista de las tuyas con sus usos, "Nueva categoría" (nombre, sección e ícono) y una ficha para renombrar, cambiar el ícono, archivar o borrar. Renombrar lleva sus gastos, fijos y límite al nombre nuevo; la nube sube cada registro tocado sola.
 - **Archivar** deja de ofrecerla en los formularios (también en el teléfono) sin tocar los registros; si editas uno que ya la tiene, sigue ahí. **Borrar** con usos pide a cuál pasarlos (nativas de la sección y tus otras activas); si el destino ya tenía límite, se queda ese. Todo con Deshacer.
 - Las nativas no se renombran ni se esconden (alternativa rechazada en el ADR). El validador se muda a `infra/categorias-propias.js`, compartido por Gastos y Ajustes, con los mismos mensajes.
-- Tests: 25 unitarios y 12 E2E (`letra-y-categorias.test.js`); `movil-mv2` sube el alto máximo de Ajustes en el teléfono de 1.500 a 1.600 px por las dos filas nuevas. SW v952.
+- Tests: 25 unitarios y 12 E2E (`letra-y-categorias.test.js`); `movil-mv2` sube el alto máximo de Ajustes en el teléfono de 1.500 a 1.600 px por las dos filas nuevas. SW v957.
+
+### feat(niveles): NIV.1, niveles de experiencia y Análisis en Principiante · 2026-12-17
+
+[ADR 230](DECISIONS/230-niveles-de-experiencia.md) (acota el ADR 003 en Avanzado, reabre la nota 1 del D3 del ADR 024), ficha nueva [niveles](contexto/niveles.md). Pedido directo de Esteban; aprobó la propuesta "Finko: niveles de experiencia" con sus cinco recomendaciones en una tarjeta.
+- **Una tabla, un dato, un evento:** `infra/nivel.js` (`_PIEZAS` + `ve()`), `config.nivel` sin bump de schema (ausente = Intermedio, que es Finko de antes) y `nivel:cambio`. Una pieza fuera de la tabla se ve en todos los niveles.
+- **Elegir:** paso nuevo del onboarding entre los documentos y la primera cuenta ("¿Cómo quieres usar Finko?"); sin elegir queda Principiante. En Ajustes, "Cómo ves Finko" (teléfono: "Tú y tu familia"; escritorio: "Tu cuenta"), lejos del grupo que edita MEJ.3.
+- **Análisis en Principiante:** "tu mes en tres respuestas" (cuánto te entró, cuánto gastaste, en qué se fue), en pesos y sin porcentajes, igual en teléfono y escritorio. "Te quedan" solo con ingresos anotados. "Ver el análisis completo" abre el de siempre con una franja para volver; vale mientras sigas en Análisis.
+- **Quien ya usaba Finko** sigue en Intermedio y Novedades (953, "Finko a tu medida") le cuenta que puede elegir. Avanzado ve por ahora lo de Intermedio y Ajustes lo dice.
+- Tests: 25 unitarios (`niveles.test.js`) y 4 E2E (`niveles.test.js`); `smoke` y `primera-cuenta-e-ingresos` tocan el paso del nivel; `tino-bienvenida` suma la clave 953. SW v953.
 
 ### feat(tesoreria): MEJ.2, primera cuenta e ingresos · 2026-12-17
 

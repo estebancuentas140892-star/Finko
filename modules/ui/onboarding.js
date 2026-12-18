@@ -16,6 +16,9 @@
  * - MEJ.2b (ADR 227 D3): aceptados los documentos, y sin cuentas, Tino
  *   pregunta dónde manejas tu dinero. Es opcional: "Lo hago después" entra a
  *   Inicio. El onboarding ya quedó guardado al aceptar.
+ * - NIV.1 (ADR 230 D4): antes de esa pregunta, "¿Cómo quieres usar Finko?",
+ *   con los tres niveles. Un toque; sin elegir, queda Principiante, que se
+ *   guarda al aceptar los documentos por si cierran aquí.
  */
 
 import { S, EventBus } from '../core/state.js';
@@ -31,6 +34,7 @@ import { htmlTino, htmlTinoSol } from '../infra/ilustraciones.js';
 import { registrarAccion } from './actions.js';
 import { renderBloqueAceptacion, registrarAceptacion } from './aceptacion-legal.js';
 import { empezarCaminoNino, manejarFormNino, volverEnCaminoNino } from './onboarding-nino.js';
+import { NIVELES, NIVEL_AL_EMPEZAR, elegirNivel } from '../infra/nivel.js';
 
 /** Nombre capturado en el paso 1, en memoria hasta que el paso 2 lo persiste. */
 let _nombreTemp = '';
@@ -52,6 +56,12 @@ export function initOnboarding() {
     EventBus.emit('cuenta:crear', { tipo: el?.dataset?.tipo ?? '', nomina: el?.dataset?.nomina === '1' });
   });
   registrarAccion('onboarding-despues', () => _entrar());
+  // NIV.1 (ADR 230 D4): elegir un nivel, o "Lo elijo después" sin
+  // `data-nivel`, sigue a la primera cuenta.
+  registrarAccion('onboarding-nivel', (el) => {
+    elegirNivel(el?.dataset?.nivel ?? '');
+    _despuesDelNivel();
+  });
   _mostrarWizard();
 }
 
@@ -141,11 +151,27 @@ function _onSubmitPaso2(form) {
   // (CFG.4b, ADR 043 D2.2): el reloj arranca acá, no antes.
   if (!S.config || typeof S.config !== 'object') S.config = {};
   S.config.primerUsoISO = hoy();
+  // NIV.1 (ADR 230 D4): quien empieza y no elige, o cierra en el paso del
+  // nivel, queda en el más sencillo. Elegir otro lo cambia enseguida.
+  S.config.nivel = NIVEL_AL_EMPEZAR;
   save();
   EventBus.emit('onboarding:completado');
   renderAll();
 
-  // MEJ.2b (ADR 227 D3): sin cuentas, la primera se ofrece antes de entrar.
+  const body = document.querySelector('#onboarding #onboarding-body');
+  if (!body) {
+    _entrar();
+    return;
+  }
+  body.innerHTML = htmlPasoNivel();
+  body.querySelector('h2')?.focus({ preventScroll: true });
+}
+
+/**
+ * Lo que sigue al nivel. MEJ.2b (ADR 227 D3): sin cuentas, la primera se
+ * ofrece antes de entrar.
+ */
+function _despuesDelNivel() {
   const body = document.querySelector('#onboarding #onboarding-body');
   if (body && !(S.cuentas ?? []).some(c => c.activa !== false)) {
     body.innerHTML = htmlPasoPrimeraCuenta(_nombreTemp);
@@ -262,6 +288,35 @@ export function volverAlInicio() {
   body.innerHTML = _renderQuien();
   _pielNino(true);
   body.querySelector('#onboarding-quien-titulo')?.focus({ preventScroll: true });
+}
+
+/**
+ * "¿Cómo quieres usar Finko?" (NIV.1, ADR 230 D4): los tres niveles con la
+ * frase de cada uno y "Lo elijo después" pegado al pie, como la primera
+ * cuenta. Tino explica; la nota dice que se cambia cuando quieras.
+ * @returns {string}
+ */
+export function htmlPasoNivel() {
+  const opcion = (n) => `
+        <button type="button" class="onboarding-quien__opcion" data-action="onboarding-nivel" data-nivel="${n.id}">
+          <span class="onboarding-quien__icono" aria-hidden="true"><svg class="icon"><use href="#${n.icono}"/></svg></span>
+          <span class="onboarding-quien__textos">
+            <span class="onboarding-quien__t">${n.nombre}</span>
+            <span class="onboarding-quien__s">${n.frase}</span>
+          </span>
+        </button>`;
+  return `
+    <div class="onboarding-nivel">
+      ${htmlTinoSol('explica', { tamano: 88, clase: 'onboarding__tino' })}
+      <h2 class="onboarding__title" id="onboarding-nivel-titulo" tabindex="-1">¿Cómo quieres usar Finko?</h2>
+      <p class="onboarding__desc" id="onboarding-nivel-pregunta">Elige cuánta información quieres ver. Tus datos son los mismos en los tres.</p>
+      <div class="onboarding-quien__opciones" role="group" aria-labelledby="onboarding-nivel-pregunta">${NIVELES.map(opcion).join('')}
+      </div>
+      <p class="onboarding__note">Puedes cambiarlo cuando quieras en Ajustes.</p>
+      <div class="onboarding__footer onboarding-cuenta__salida">
+        <button type="button" class="btn btn-ghost btn-lg" data-action="onboarding-nivel">Lo elijo después</button>
+      </div>
+    </div>`;
 }
 
 /** Las opciones de "¿Dónde manejas tu dinero?" (MEJ.2b, ADR 227 D3). */

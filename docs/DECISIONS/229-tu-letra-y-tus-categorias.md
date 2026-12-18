@@ -1,6 +1,6 @@
 # ADR 229 - Tu letra y tus categorías (Etapa 3 de la nueva etapa de mejoras)
 
-**Estado:** Aceptada y aplicada (2026-12-17, SW v952).
+**Estado:** Aceptada y aplicada (2026-12-17, SW v957).
 **Fecha:** 2026-12-17
 **Autores:** Esteban (pedido: un tamaño de letra propio en Ajustes y administrar las categorías, puntos 12 y 13 del pedido del 2026-12-17); Claude Opus 5.5 (implementación).
 **Relación:** **Completa** el [ADR 058](058-categorias-personalizadas-globales.md), que dejó "renombrar y eliminar una categoría personalizada" fuera de su alcance. **Usa** la escala de letra del sistema del [ADR 199](199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md) (la letra al 100, 115 y 130 % que ya miden las pruebas) y la regla de retiro seguro de CAT.1c (el selector conserva la categoría retirada cuando el registro ya la tenía). Guarda la letra igual que el tema (`fk_theme`, [ADR 136](136-ajustes-del-adulto-en-el-telefono.md) D1): en este teléfono.

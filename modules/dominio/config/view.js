@@ -17,6 +17,7 @@ import { estaInstalada, instaladaDesdeEsteNavegador } from '../../ui/install-pro
 import { DOCUMENTOS_LEGALES } from './legal.js';
 import { candadoActivo, cryptoDisponible, PIN_LARGO_MIN, PIN_LARGO_MAX } from './bloqueo.js';
 import { ninos, hayNinos } from '../../infra/perfiles.js';
+import { NIVELES, nivelActual, datosNivel } from '../../infra/nivel.js';
 import { htmlFamilia } from './familia-view.js';
 import { htmlNube } from './nube-view.js';
 import { dolarHoy, inflacionHoy, usuraHoy, textoInflacion, textoVigenciaUsura, textoPorcentaje } from '../../infra/indicadores.js';
@@ -51,7 +52,7 @@ export function renderPanelConfig() {
     el.innerHTML = `
       ${_renderAvisoVigencia()}
       ${_grupo('La app',      [_renderTema(), _renderLetra(), _renderCentavos(), _renderAtajos(), _renderNotificaciones(), _renderInstalarApp(), _renderActualizar()])}
-      ${_grupo('Tu cuenta',   [_renderPerfil(), _renderBloqueo()])}
+      ${_grupo('Tu cuenta',   [_renderPerfil(), _renderNivel(), _renderBloqueo()])}
       ${_grupo('Familia',     [htmlFamilia(ninos(), hoy())])}
       ${_grupo('Tus datos',   [htmlNube(estadoNube()), _renderDatos(), htmlCategorias(), _renderTasasEnInternet()])}
       ${_grupo('Impuestos',   [_renderImpuestos()])}
@@ -76,6 +77,7 @@ export function renderPanelConfig() {
     ${_renderAvisoVigencia()}
     ${_grupo('Tú y tu familia', [
       _fila('perfil', _renderPerfil(), S.perfil.nombre || 'Sin nombre', { inicial: (S.perfil.nombre || '?').trim().charAt(0).toUpperCase() || '?' }),
+      _fila('nivel', _renderNivel(), datosNivel().nombre, { icono: 'bar-chart' }),
       _fila('bloqueo', _renderBloqueo(), !cryptoDisponible() ? 'No disponible' : candadoActivo(S.config?.bloqueo) ? 'Activo' : 'Apagado', { icono: 'lock' }),
       _fila('familia', htmlFamilia(ninos(), hoy()), textoFamilia(ninos()), { icono: 'users' }),
     ])}
@@ -302,6 +304,33 @@ function _renderTema() {
         </span>
         <span class="config-toggle__label">${icono} ${label}</span>
       </label>
+    </section>`;
+}
+
+/**
+ * NIV.1 (ADR 230 D4): "Cómo ves Finko", los tres niveles con lo que cambia
+ * en cada uno. Un radio por nivel; elegir otro repinta toda la app
+ * (`config/index.js`, `_elegirNivel`). La frase de cada nivel es la de
+ * `infra/nivel.js`, la misma fuente que el paso del onboarding.
+ */
+function _renderNivel() {
+  const actual = nivelActual();
+  return `
+    <section class="config-section config-section--nivel" aria-labelledby="config-nivel-title">
+      <h2 class="config-section__title" id="config-nivel-title">Cómo ves Finko</h2>
+      <fieldset class="config-nivel">
+        <legend class="form-hint config-nivel__ayuda">Elige cuánta información quieres ver. Tus datos son los mismos en los tres niveles.</legend>
+        ${NIVELES.map(n => `
+        <label class="config-nivel__opcion">
+          <input type="radio" name="nivel" value="${n.id}" class="config-nivel__radio"
+                 data-action="config-nivel"${n.id === actual ? ' checked' : ''} />
+          <span class="config-nivel__teja" aria-hidden="true"><svg class="icon"><use href="#${n.icono}"/></svg></span>
+          <span class="config-nivel__textos">
+            <span class="config-nivel__nombre">${_esc(n.nombre)}</span>
+            <span class="config-nivel__frase">${_esc(n.queCambia)}</span>
+          </span>
+        </label>`).join('')}
+      </fieldset>
     </section>`;
 }
 

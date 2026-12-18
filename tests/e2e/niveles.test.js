@@ -1,0 +1,92 @@
+/**
+ * NIV.1 (ADR 230): niveles de experiencia. En Principiante, Análisis cuenta
+ * el mes en tres respuestas y "Ver el análisis completo" muestra lo de
+ * siempre; el nivel se cambia en Ajustes y se guarda en `config.nivel`.
+ */
+import { test, expect } from '@playwright/test';
+import { sembrar, sembrarSiVacio, estadoBase, leerEstado } from './helpers/estado.js';
+
+const CUENTA = { id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 1_500_000, activa: true, fechaCreacion: '2026-01-01T00:00:00.000Z' };
+
+const hoyISO = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+
+const conDatos = (config = {}) => {
+  const hoy = hoyISO();
+  return estadoBase({
+    cuentas: [CUENTA],
+    gastos: [
+      { id: 'g1', fecha: hoy, monto: 180_000, categoria: 'Mercado', cuentaId: 'c1', descripcion: 'Mercado' },
+      { id: 'g2', fecha: hoy, monto: 42_000, categoria: 'Restaurantes', cuentaId: 'c1', descripcion: 'Almuerzo' },
+    ],
+    ingresosPuntuales: [{ id: 'i1', fecha: `${hoy.slice(0, 8)}01`, monto: 2_000_000, descripcion: 'Salario', categoria: 'Salario', cuentaId: 'c1' }],
+    config: { ultimaVersionVista: 9999, ...config },
+  });
+};
+
+test.describe('teléfono', () => {
+  test.use({ viewport: { width: 393, height: 873 }, hasTouch: true });
+
+  test('Principiante: tu mes en tres respuestas, el completo a un toque y de vuelta', async ({ page }) => {
+    await sembrar(page, conDatos({ nivel: 'principiante' }));
+    await page.goto('/#analisis');
+    const esencial = page.locator('#panel-analisis .ana-esencial');
+    await expect(esencial.locator('.ana-esencial__pregunta')).toHaveText(['¿Cuánto te entró?', '¿Cuánto gastaste?', '¿En qué se fue?']);
+    await expect(esencial.locator('.ana-esencial__cifra')).toHaveText(['$2.000.000', '$222.000']);
+    await expect(esencial.locator('.ana-esencial__cat-nombre')).toHaveText(['Mercado', 'Restaurantes']);
+    await expect(esencial.locator('.ana-esencial__balance')).toContainText('Te quedan $1.778.000');
+    await expect(esencial.locator('.ana-esencial__tino')).toBeVisible();
+    // Sin desbordes a lo ancho.
+    expect(await page.locator('#panel-analisis').evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
+
+    await esencial.locator('[data-action="analisis-ver-completo"]').click();
+    await expect(page.locator('#panel-analisis .ana-esencial')).toHaveCount(0);
+    await expect(page.locator('#panel-analisis .ana-lentes')).toBeVisible();
+    const volver = page.locator('#panel-analisis [data-action="analisis-ver-esencial"]');
+    await expect(volver).toBeFocused();
+    await volver.click();
+    await expect(page.locator('#panel-analisis .ana-esencial')).toBeVisible();
+  });
+
+  test('Ajustes: elegir Principiante cambia Análisis y se guarda', async ({ page }) => {
+    await sembrarSiVacio(page, conDatos());
+    await page.goto('/#config');
+    const fila = page.locator('.config-fila__boton[data-fila="nivel"]');
+    await expect(fila.locator('.config-fila__estado')).toHaveText('Intermedio');
+    await fila.click();
+    await page.locator('.config-nivel__opcion', { hasText: 'Principiante' }).click();
+    await expect.poll(async () => (await leerEstado(page)).config.nivel).toBe('principiante');
+    await expect(page.locator('.config-nivel__radio[value="principiante"]')).toBeChecked();
+    await expect(fila.locator('.config-fila__estado')).toHaveText('Principiante');
+
+    await page.goto('/#analisis');
+    await expect(page.locator('#panel-analisis .ana-esencial')).toBeVisible();
+  });
+});
+
+test('escritorio: Principiante ve las tres respuestas a lo ancho del panel', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await sembrar(page, conDatos({ nivel: 'principiante' }));
+  await page.goto('/#analisis');
+  const esencial = page.locator('#panel-analisis .ana-esencial');
+  await expect(esencial).toBeVisible();
+  await expect(esencial.locator('.ana-esencial__respuesta')).toHaveCount(3);
+  // Las dos primeras respuestas, lado a lado; la tercera, debajo.
+  const cajas = await esencial.locator('.ana-esencial__respuesta').evaluateAll(els => els.map(e => e.getBoundingClientRect().top));
+  expect(Math.abs(cajas[0] - cajas[1])).toBeLessThan(2);
+  expect(cajas[2]).toBeGreaterThan(cajas[0]);
+
+  await esencial.locator('[data-action="analisis-ver-completo"]').click();
+  await expect(page.locator('#panel-analisis > .ana-esencial__volver')).toBeVisible();
+  await expect(page.locator('#panel-analisis .score-hero')).toBeVisible();
+});
+
+test('Intermedio (quien ya usaba Finko) ve Análisis como siempre', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await sembrar(page, conDatos());
+  await page.goto('/#analisis');
+  await expect(page.locator('#panel-analisis .score-hero')).toBeVisible();
+  await expect(page.locator('#panel-analisis .ana-esencial, #panel-analisis .ana-esencial__volver')).toHaveCount(0);
+});

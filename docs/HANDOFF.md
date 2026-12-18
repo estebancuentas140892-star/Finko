@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7095/7095 (2026-12-17, MEJ.3) |
-| Tests E2E | 950/951 (2026-12-17, MEJ.3); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube.test.js` tiene intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 7120/7120 (2026-12-17, MEJ.3) |
+| Tests E2E | 954/955 (2026-12-17, MEJ.3); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube.test.js` tiene intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -26,7 +26,10 @@
 ## 2. Últimas 5 tareas cerradas
 
 **MEJ.3 - tu letra y tus categorías, 2026-12-17**
-Tamaño de la letra en Ajustes, solo en este teléfono y con tope para que todo quepa, y "Tus categorías": crear, renombrar, archivar y borrar pasando sus registros ([ADR 229](DECISIONS/229-tu-letra-y-tus-categorias.md)). SW v952.
+Tamaño de la letra en Ajustes (solo en este teléfono) y "Tus categorías": crear, renombrar, archivar y borrar pasando sus registros ([ADR 229](DECISIONS/229-tu-letra-y-tus-categorias.md)). SW v957.
+
+**NIV.1 - niveles de experiencia, 2026-12-17**
+Tres niveles sobre los mismos datos (al empezar o en Ajustes); en Principiante, Análisis da el mes en tres respuestas ([ADR 230](DECISIONS/230-niveles-de-experiencia.md)). SW v953.
 
 **MEJ.2 - primera cuenta e ingresos, 2026-12-17**
 El "+" de Mis cuentas también agrega ingresos, la primera cuenta al empezar (opcional), ingresos en tres grupos sin duplicar el fijo y archivar una cuenta ([ADR 227](DECISIONS/227-primera-cuenta-e-ingresos.md)). SW v949.
@@ -35,23 +38,21 @@ El "+" de Mis cuentas también agrega ingresos, la primera cuenta al empezar (op
 Borrar todo con ELIMINAR, respaldo y PIN, el 4x1000 con "exenta", Inicio tras 30 minutos fuera y Comparte Finko ([ADR 226](DECISIONS/226-proteger-y-arrancar-bien.md)). SW v948.
 
 **IND.2a y 2b - inflación y usura al día, 2026-12-17**
-Reabre el ADR 004 ([ADR 225](DECISIONS/225-inflacion-y-usura-al-dia.md)): la usura llega sola de datos.gov.co, en Ajustes y en la deuda; la inflación, sin API, no se muestra. SW v947.
-
-**IND.1 - valores al día, 2026-12-17**
-El dólar de hoy en Ajustes, "Valores al día", y el salario mínimo que sube solo en enero ([ADR 224](DECISIONS/224-valores-al-dia.md)). SW v944.
+La usura llega sola de datos.gov.co; la inflación, sin API, no se muestra ([ADR 225](DECISIONS/225-inflacion-y-usura-al-dia.md)). SW v947.
 
 ---
 
 ## 3. Qué sigue
 
-- **Fase actual:** post-v1.0. **Nueva etapa de mejoras** (tarjeta MEJ en [`board/transversal.md`](board/transversal.md)): sigue MEJ.4, los pagos que avisa tu banco (espera de 10 a 20 mensajes de ejemplo de Esteban).
+- **Fase actual:** post-v1.0. **Nueva etapa de mejoras** (tarjeta MEJ en [`board/transversal.md`](board/transversal.md)): sigue MEJ.4, los pagos que avisa tu banco (espera mensajes de ejemplo).
+- **Niveles** (tarjeta NIV, [ADR 230](DECISIONS/230-niveles-de-experiencia.md)): siguen NIV.2 a NIV.5.
 - **Captura guiada** ([ADR 219](DECISIONS/219-captura-guiada.md)): GUI.1 a GUI.5b, GUI.6 y GUI.7 cerradas; sigue GUI.5c (la categoría nueva de un gasto); GUI.0 y GUI.8 esperan un iPhone y el Redmi reales ([`board/transversal.md`](board/transversal.md)).
 - **Un teclado para cada dato, formularios de Ahorro y dónde lo guardas** ([ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md), [216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md), [217](DECISIONS/217-donde-lo-guardas-por-entidad.md)): aplicados enteros; falta un iPhone y el Redmi al 115 %.
 - **Orientación del teléfono** ([ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md)): ORI.1 entera; de ORI.2 llegaron seis dibujos de Tino y faltan cinco ([`board/transversal.md`](board/transversal.md)); falta el Redmi al 115 %.
 - **Ahorro, Calendario y Análisis, Mis cuentas y Me deben** ([ADR 212](DECISIONS/212-ahorro-del-lienzo.md) a [214](DECISIONS/214-compromiso-del-fondo-en-inicio.md), [211](DECISIONS/211-calendario-y-analisis-en-el-telefono.md), [210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md)): aplicados; falta el Redmi al 115 %.
 - **Movimientos, Gastos y teléfonos** ([ADR 200](DECISIONS/200-movimientos-buscar-y-filtrar.md), [199](DECISIONS/199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md), [198](DECISIONS/198-gastos-accesibles.md)): lienzos aplicados. Falta TalkBack, `text-scale` en el Redmi al 115 % y la isla de un iPhone instalado.
 - **Gastos en el teléfono** ([ADR 182](DECISIONS/182-gastos-cada-cosa-con-su-forma-y-su-color.md)): GAS.8 cerrada; faltan poses de Tino ([`board/gastos.md`](board/gastos.md)).
-- **El tablero quedó en orden de valor** ([`BOARD.md`](BOARD.md), índice). Arriba: REV.3b (la app instalada con tus datos, espera un iPhone real; ahí se verifican también REV.2b y HF.3e); lo demás es de prioridad baja o espera algo.
+- **El tablero quedó en orden de valor** ([`BOARD.md`](BOARD.md), índice). Arriba: REV.3b (la app instalada con tus datos, espera un iPhone real; ahí se verifican REV.2b y HF.3e).
 - **Integraciones y valores al día** ([ADR 223](DECISIONS/223-integraciones-por-una-sola-puerta.md), [224](DECISIONS/224-valores-al-dia.md), [225](DECISIONS/225-inflacion-y-usura-al-dia.md)): etapa 1, IND.1 e IND.2 cerradas; la inflación vuelve solo si aparece una API (225 D6).
 - **Iniciativa SUS** ([ADR 146](DECISIONS/146-finko-reconoce-el-tipo-de-gasto.md), hormiga, fantasma y vampiro sin preguntarlos): SUS.1a a SUS.1c y SUS.2 cerradas ([ADR 147](DECISIONS/147-gusto-o-necesidad-hormiga-sin-adivinar.md)); sigue SUS.1d (vampiro, espera su superficie).
 - **Iniciativa NUBE** ([ADR 096](DECISIONS/096-finko-en-la-nube-con-supabase.md), Aceptada): NUBE.0 a NUBE.3 cerradas en `finko-prueba`. Invitar probadores pide SMTP propio en Supabase.
