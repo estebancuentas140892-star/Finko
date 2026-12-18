@@ -2249,7 +2249,8 @@
           </div>
           <ul class="registrar__lista" id="registrar-lista" role="list" hidden></ul>
           <!-- ADR 228 D6: el escáner de documentos, siempre al final. Abre su
-               hoja (documentos/index.js); el lector se descarga al primer uso. -->
+               hoja (documentos/index.js); el lector se descarga al primer uso.
+               ADR 231: el mensaje del banco va junto a él. -->
           <ul class="registrar__lista" role="list">
             <li>
               <button class="registrar__tile registrar__fila registrar__escanear" type="button"
@@ -2259,6 +2260,20 @@
                 <span class="registrar__fila-textos">
                   <span class="menu-mas__label">Escanear un recibo</span>
                   <span class="registrar__tile-desc">Desde una foto o un PDF</span>
+                </span>
+                <svg class="icon registrar__fila-flecha" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+              </button>
+            </li>
+            <!-- ADR 231 D3: el mensaje del banco, pegado. Abre la misma hoja
+                 del escáner en "pegar" (documentos/index.js). -->
+            <li>
+              <button class="registrar__tile registrar__fila registrar__mensaje" type="button"
+                      data-action="registrar-abrir" data-target-action="mensaje-abrir"
+                      data-kind="mensaje">
+                <span class="cat-teja registrar__fila-teja" data-dom="gastos" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-nota"/></svg></span>
+                <span class="registrar__fila-textos">
+                  <span class="menu-mas__label">Un mensaje del banco</span>
+                  <span class="registrar__tile-desc">Pega el SMS o el correo que te llegó</span>
                 </span>
                 <svg class="icon registrar__fila-flecha" aria-hidden="true"><use href="#i-chevron-right"/></svg>
               </button>
