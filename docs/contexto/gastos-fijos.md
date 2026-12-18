@@ -8,7 +8,7 @@
 
 ## Gastos fijos por etapas: pausar, reactivar y un último pago (ETP.1, ADR 235)
 
-- **Objetivo**          : el pedido de Linay ([ADR 235](../DECISIONS/235-gastos-fijos-por-etapas.md)): pausar, saltar un pago, reactivar y ponerle un último pago a un fijo sin borrarlo.
+- **Objetivo**          : el pedido directo ([ADR 235](../DECISIONS/235-gastos-fijos-por-etapas.md)): pausar, saltar un pago, reactivar y ponerle un último pago a un fijo sin borrarlo.
 - **Estado actual**     : ETP.1 cerrada (D1 a D7). Sigue ETP.2 ([`board/gastos.md`](../board/gastos.md)).
 - **Verificado contra** : ETP.1 (2026-12-18).
 
