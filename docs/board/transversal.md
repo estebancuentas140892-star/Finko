@@ -46,7 +46,7 @@
 
 #### LEC - Lector de recibos y documentos (pedido de Esteban del 2026-12-17)
 - Prioridad  : alta
-- Estado     : LEC.1 a LEC.5b y LEC.6a cerradas (gasto, abono a deuda y pago de un fijo desde un recibo; guardar documentos y unirlos al movimiento; leer fotos difíciles y cualquier cuenta), [ADR 228](../DECISIONS/228-lector-de-documentos-en-el-telefono.md), [232](../DECISIONS/232-guardar-documentos-en-el-telefono.md) y [234](../DECISIONS/234-leer-documentos-reales.md); siguen LEC.7 y LEC.6b
+- Estado     : LEC.1 a LEC.5b, LEC.6a y LEC.7 cerradas (gasto, abono a deuda y pago de un fijo desde un recibo; guardar documentos y unirlos al movimiento; leer fotos difíciles y cualquier cuenta; lo entregado y el cambio), [ADR 228](../DECISIONS/228-lector-de-documentos-en-el-telefono.md), [232](../DECISIONS/232-guardar-documentos-en-el-telefono.md), [234](../DECISIONS/234-leer-documentos-reales.md) y [239](../DECISIONS/239-lo-entregado-y-el-cambio.md); sigue LEC.6b
 - Área       : ambos
 - Objetivo   : escanear recibos, facturas y comprobantes en el teléfono, gratis y sin nube, y registrar el movimiento solo con la confirmación de la persona.
 - Secciones  : Registrar, Gastos, Gastos fijos, Deudas y Movimientos
@@ -54,8 +54,7 @@
 - Depende de : nada (LEC.6b necesita de 10 a 20 recibos reales de Esteban para medir la precisión)
 - Modelo     : capacidad alta, esfuerzo medio
 - Qué falta  :
-  1. LEC.7 Lo entregado y el cambio (pedido del 2026-12-18; Esteban eligió "gasto y cambio a donde elijas"): leer el efectivo entregado y el cambio del recibo; registrar el gasto por el total desde la cuenta de origen y, si el cambio quedó en otra cuenta, ofrecer la transferencia del cambio. Todo con confirmación.
-  2. LEC.6b Calidad: tiempos y memoria en teléfono, 320 a 430 px, sin conexión, precisión con 10 a 20 recibos reales e informe final.
+  1. LEC.6b Calidad: tiempos y memoria en teléfono, 320 a 430 px, sin conexión, precisión con 10 a 20 recibos reales e informe final.
 
 #### NIV - Niveles de experiencia (pedido de Esteban del 2026-12-17, ADR 230)
 - Prioridad  : alta

@@ -1,6 +1,6 @@
 # Ficha de contexto: el lector de documentos (escanear recibos)
 
-> Revisado: 2026-12-18 (LEC.6a y MEJ.4).
+> Revisado: 2026-12-18 (LEC.7).
 
 > Leer recibos, facturas y comprobantes en el teléfono para registrar movimientos sin escribirlos ([ADR 228](../DECISIONS/228-lector-de-documentos-en-el-telefono.md)). Reglas de uso en [`README.md`](README.md).
 >
@@ -11,8 +11,8 @@
 ## El motor, la hoja, lo que Finko encontró, qué registrar y qué guardar
 
 - **Objetivo**          : leer una foto o un PDF en el teléfono, sin nube, y mostrar lo que encontró (total, lugar, fecha y demás) con "Revisa" donde duda, y abrir el gasto, el abono a una deuda o el pago de un gasto fijo con esos datos. Nada se registra sin que la persona confirme. El documento se puede guardar en el teléfono sin registrar nada, o quedar unido al gasto que se registra con él ([ADR 232](../DECISIONS/232-guardar-documentos-en-el-telefono.md)).
-- **Estado actual**     : en evolución (LEC). Etapas 2 y 3 aplicadas; la 4 completa: "Registrar como gasto" (LEC.4a), el abono a una deuda (LEC.4b) y el pago de un gasto fijo (LEC.4c). Etapa 5 completa: LEC.5a guarda, lista, descarga y borra documentos; LEC.5b los une al gasto, el abono o el pago del fijo que se registra desde el recibo. LEC.6a lee fotos difíciles (las limpia antes de leer) y cualquier cuenta por su código de barras de pago o sus rótulos ([ADR 234](../DECISIONS/234-leer-documentos-reales.md)). Siguen LEC.7 (lo entregado y el cambio) y LEC.6b (calidad e informe).
-- **Verificado contra** : commit `a125600` (2026-12-18).
+- **Estado actual**     : en evolución (LEC). Etapas 2 y 3 aplicadas; la 4 completa: "Registrar como gasto" (LEC.4a), el abono a una deuda (LEC.4b) y el pago de un gasto fijo (LEC.4c). Etapa 5 completa: LEC.5a guarda, lista, descarga y borra documentos; LEC.5b los une al gasto, el abono o el pago del fijo que se registra desde el recibo. LEC.6a lee fotos difíciles (las limpia antes de leer) y cualquier cuenta por su código de barras de pago o sus rótulos ([ADR 234](../DECISIONS/234-leer-documentos-reales.md)). LEC.7 lee lo entregado y el cambio de un recibo y, con el gasto guardado, ofrece pasar el cambio a otra cuenta ([ADR 239](../DECISIONS/239-lo-entregado-y-el-cambio.md)). Sigue LEC.6b (calidad e informe).
+- **Verificado contra** : commit `c1d55aa` (2026-12-18).
 
 **Dónde vive**
 
@@ -26,6 +26,8 @@
 | Lo que Finko encontró (total y filas) | `modules/dominio/documentos/view.js` | `_htmlHallado()`, `filasDelDocumento()`, `MEDIOS_PAGO` |
 | Interpretación de campos (puro) | `modules/dominio/documentos/logic.js` | `interpretarDocumento()`, `leerQrDian()`, `_NO_TOTAL` |
 | Una cuenta: código de barras, rótulos, empresa y referencia (puro) | `modules/dominio/documentos/logic.js` | `leerCodigoDeRecaudo()`, `_CLASES_CUENTA`, `_montoDeLinea()`, `_alFinal()`, `_empresaQueCobra()`, `_referenciaConCodigo()` |
+| Lo entregado y el cambio (puro) y sus filas | `logic.js`, `view.js` | `_entregadoYCambio()`, `_ROTULO_ENTREGADO`, `_ROTULO_CAMBIO`, `_NO_CAMBIO`; filas "Entregaste" y "Cambio", `_notaDelCambio()`, `data-cambio` |
+| "Pasar el cambio" después del gasto | `documentos/index.js`; `tesoreria/acciones/transferencias.js`, `views/transferencias.js` | `_anotarCambio()`, `_ofrecerCambio()`, `_abrirTransferenciaDelCambio()`, `ESPERA_CAMBIO_MS`; `abrir-transferencia` lee `data-monto` y `data-origen`; `renderFormTransferencia({ origenId })` |
 | "Registrar como gasto" | `modules/dominio/documentos/view.js`, `logic.js` | `_htmlRegistrarGasto()`, `propuestaDeGasto()`, `_CATEGORIA_POR_LUGAR` |
 | El gasto que recibe los datos | `modules/dominio/gastos/index.js` | `_nuevoGasto()` lee `data-monto`, `data-nota` y `data-revisar-monto`; `_marcarFechaGasto()` |
 | "¿A qué deuda abonas?" | `modules/dominio/documentos/view.js`, `index.js` | `htmlElegirDeuda()`, `_elegirDeuda()`, `_ultimo` (la última lectura, para "Volver") |
@@ -52,7 +54,7 @@
 
 **Recursos**: `i-camara` (nuevo), `i-doc`, `i-archive`, `i-download` e `i-trash` del sprite; Tino `factura`, `con-lupa`, `pensando` y `reserva` (`htmlTinoSol`); `progress-bar` del sistema.
 
-**Dependencias y relaciones**: ninguna con otros dominios. Usa `ui/actions.js` (`registrarAccion`), `ui/modales.js` (`abrirModal`), `ui/confirm.js` (`confirmar`, al borrar un documento), `ui/toast.js` (si no se pudo guardar al registrar), `infra/adjuntos.js` (el almacén), `infra/crud.js` (`genId`, el id del documento antes de guardarlo), `state:change` de `gastos` (para unir el documento), `infra/a11y.js` (`announce`) e `infra/marcas.js` (`resolverMarca`, el lugar). MEJ.4 reusa `infra/lector-pesos.js`. `registrar-abrir` cierra la hoja Registrar y llama `escanear-abrir`; el mismo camino lleva del resultado a `nuevo-gasto`, `abrir-abono` y `agenda-marcar-pagado-fijo` sin importar `gastos/`, `compromisos/` ni `agenda/`; y de vuelta, "Ver el documento" de `gastos/detalle.js` abre la hoja sin importar `documentos/`. Las deudas con saldo salen de `destinosAbono()` y los fijos por pagar, de `destinosPagoFijo()` (`ui/registrar.js`). El motor y `logic.js` se cargan con `import()` al abrir la hoja; Tesseract y PDF.js, solo al leer.
+**Dependencias y relaciones**: ninguna con otros dominios. Usa `ui/actions.js` (`registrarAccion` y `dispatch`, que abre Transferir con el cambio), `ui/modales.js` (`abrirModal`), `ui/confirm.js` (`confirmar`, al borrar un documento), `ui/toast.js` (si no se pudo guardar al registrar), `infra/adjuntos.js` (el almacén), `infra/crud.js` (`genId`, el id del documento antes de guardarlo), `state:change` de `gastos` (para unir el documento), `infra/a11y.js` (`announce`) e `infra/marcas.js` (`resolverMarca`, el lugar). MEJ.4 reusa `infra/lector-pesos.js`. `registrar-abrir` cierra la hoja Registrar y llama `escanear-abrir`; el mismo camino lleva del resultado a `nuevo-gasto`, `abrir-abono` y `agenda-marcar-pagado-fijo` sin importar `gastos/`, `compromisos/` ni `agenda/`; y de vuelta, "Ver el documento" de `gastos/detalle.js` abre la hoja sin importar `documentos/`. Las deudas con saldo salen de `destinosAbono()` y los fijos por pagar, de `destinosPagoFijo()` (`ui/registrar.js`). El motor y `logic.js` se cargan con `import()` al abrir la hoja; Tesseract y PDF.js, solo al leer.
 
 **Riesgos**:
 - `RUTAS_LECTOR` arma las rutas con `new URL(..., _AQUI)`: el literal `import.meta.url` dentro de `new URL()` lo reescribe Vite en las pruebas y pierde `vendor/`.
@@ -76,10 +78,13 @@
 - `_prepararDocumento()` escucha clics en la hoja y corre antes que `registrar-abrir`, que escucha en `document` y cierra la hoja: mover esa delegación a la fase de captura rompe el paso del id (lo cubre `escaner.test.js`).
 - Borrar o deshacer el gasto no borra su documento en el acto: queda suelto y `_listar()` lo borra la próxima vez que se abre la hoja. Borrar el documento, o que no se haya podido guardar al registrar (sale un aviso), deja el `adjuntoId` en el gasto: "Ver el documento" dice que no está en este teléfono (`htmlDocumentoAusente()`), igual que con un gasto que llegó por la nube.
 - Un abono o un pago repartido entre varias cuentas deja un gasto por cuenta, todos con el mismo `adjuntoId`: "Registrado" suma sus montos.
+- "Pasar el cambio" busca el gasto por su `adjuntoId` o, sin documento guardado, el primero que no existía al tocar "Registrar" y llegó en los 15 minutos siguientes (`ESPERA_CAMBIO_MS`). Un gasto anotado por otro lado en esa espera podría tomarse por el del recibo; el monto y el origen igual se confirman en Transferir.
+- `abrir-transferencia` recibe el monto y el origen por `data-monto` y `data-origen` (los lee `tesoreria/acciones/transferencias.js`): renombrarlos rompe "Pasar el cambio" (lo cubren `documentos-registrar-gasto.test.js` y `escaner.test.js`).
+- El cambio solo se lee impreso y el cuadre es exacto (un peso de holgura): la foto real de la notaría leyó "$1.207" y quedó en "Revisa". Nada se corrige solo.
 
-**Cambios pendientes**: LEC.7 (lo entregado y el cambio); LEC.6b (calidad, tiempos en teléfono, precisión con 10 a 20 recibos reales e informe final); verificar en un iPhone que `capture` abra la cámara con `Permissions-Policy: camera=()` y que "Descargar" funcione con Finko instalado; corrección de perspectiva (ADR 228 D3) si los recibos reales la piden.
+**Cambios pendientes**: LEC.6b (calidad, tiempos en teléfono, precisión con 10 a 20 recibos reales e informe final); verificar en un iPhone que `capture` abra la cámara con `Permissions-Policy: camera=()` y que "Descargar" funcione con Finko instalado; corrección de perspectiva (ADR 228 D3) si los recibos reales la piden.
 
-**Cambios realizados**: 2026-12-17 LEC.2 (`0005175`): motor, hoja del escáner, caché del lector y CSP. 2026-12-17 LEC.3 (`2c2fb18`): interpretación de campos y su vista. 2026-12-17 LEC.4a (`2b0dda7`): "Registrar como gasto". 2026-12-17 LEC.4b (`3a2d0ed`): abono a una deuda. 2026-12-18 LEC.4c (`28d592f`): pago de un gasto fijo. 2026-12-18 LEC.5a (`d91a9a7`): guardar documentos, "Tus documentos", descargar y borrar. 2026-12-18 LEC.5b (`faece8b`): el documento unido al gasto, al abono o al pago del fijo, y "Ver el documento" desde el gasto. 2026-12-18 LEC.6a (`a125600`): limpiar la foto antes de leer y entender cualquier cuenta (detalle en CHANGELOG).
+**Cambios realizados**: 2026-12-17 LEC.2 (`0005175`): motor, hoja del escáner, caché del lector y CSP. 2026-12-17 LEC.3 (`2c2fb18`): interpretación de campos y su vista. 2026-12-17 LEC.4a (`2b0dda7`): "Registrar como gasto". 2026-12-17 LEC.4b (`3a2d0ed`): abono a una deuda. 2026-12-18 LEC.4c (`28d592f`): pago de un gasto fijo. 2026-12-18 LEC.5a (`d91a9a7`): guardar documentos, "Tus documentos", descargar y borrar. 2026-12-18 LEC.5b (`faece8b`): el documento unido al gasto, al abono o al pago del fijo, y "Ver el documento" desde el gasto. 2026-12-18 LEC.6a (`a125600`): limpiar la foto antes de leer y entender cualquier cuenta (detalle en CHANGELOG). 2026-12-18 LEC.7 (`c1d55aa`): lo entregado, el cambio y "Pasar el cambio".
 
 **Observaciones**: la precisión no está validada con recibos reales (ADR 228 D9); no se publican porcentajes hasta medirlos.
 

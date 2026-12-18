@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(documentos): LEC.7, lo entregado y el cambio · 2026-12-18
+
+[ADR 239](DECISIONS/239-lo-entregado-y-el-cambio.md) (Esteban eligió "Gasto y cambio a donde elijas"), fichas [documentos](contexto/documentos.md) y [mis-cuentas](contexto/mis-cuentas.md).
+- **Se lee, no se calcula:** "EFECTIVO", "PAGA CON" o "RECIBIDO" y "CAMBIO", "VUELTO" o "DEVUELTA" toman el valor de su línea. Si lo entregado menos el cambio da el total (un peso de holgura), los tres quedan seguros; si no, el cambio sale con "Revisa" y nada se corrige solo. "Tasa de cambio" y "política de cambios" no cuentan.
+- **El gasto es el total**, no lo entregado: la hoja suma "Entregaste" y "Cambio" y avisa que después ofrece pasar el cambio.
+- **El cambio es una transferencia:** con el gasto guardado y dos o más cuentas activas, el aviso "Te devolvieron $1.200 de cambio" trae "Pasar el cambio", que abre Transferir con el monto y la cuenta del gasto de origen. Nada se mueve sin "Transferir". No sale con una sola cuenta ni con tarjeta de crédito.
+- **Transferir recibe monto y origen** por `data-monto` y `data-origen` en `abrir-transferencia`: documentos no importa tesorería.
+- Tests: 10 unitarios y 1 E2E. La foto real de la notaría leyó el cambio como $1.207: por eso el cuadre es exacto. SW v966.
+
 ### fix(documentos): MEJ.4b, el comercio de cualquier banco y la cuenta del banco que escribe · 2026-12-18
 
 [ADR 231](DECISIONS/231-los-pagos-que-avisa-tu-banco.md) (nota "Con el primer mensaje real"), ficha [documentos](contexto/documentos.md). El primer mensaje real de Esteban (Banco de Bogotá, "...en AMAZON COM BOGOTA ¿Dudas? Llama a la Servilinea") dejaba "Lugar: No lo encontré" y el gasto salía de la cuenta con más saldo. Esteban pidió que sirva para todos los bancos.
