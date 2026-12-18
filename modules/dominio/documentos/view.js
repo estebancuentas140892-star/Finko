@@ -212,7 +212,8 @@ export function filasDelDocumento(interp) {
     agregar(interp.vencimiento ? _fila('Pague hasta', fechaLegible(interp.vencimiento.valor)) : _vacia('Pague hasta', 'No lo encontré'));
     agregar(_fecha(interp));
     agregar(texto('Referencia de pago', interp.referencia));
-    agregar(nit);
+    // LEC.6a: el NIT de una cuenta suele ser el de quien hizo el programa de
+    // facturación, no el de la empresa: no ayuda a pagar y confunde.
   } else {
     agregar(texto('Lugar', interp.establecimiento) ?? _vacia('Lugar', 'No lo encontré'));
     agregar(_fecha(interp) ?? _vacia('Fecha', 'No la encontré'));

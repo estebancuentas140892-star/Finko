@@ -8,12 +8,19 @@
  *   blancos y negros de verdad.
  * - evaluarCalidad(): oscura, sin contraste, movida y pequeña; una imagen
  *   nítida y clara no tiene problemas.
+ * - LEC.6a, limpiar antes de leer: zonaDelPapel() encuentra el papel sobre un
+ *   fondo oscuro y no recorta si el papel llena la foto; tintaLocal() ve la
+ *   tinta desteñida; trazosQueEstorban() borra el trazo que cruza las líneas
+ *   y deja las letras; aplanarLuz() quita la sombra; estirarPorFranjas()
+ *   oscurece la zona desteñida; escalaPorLetra() y modoDePagina().
  */
 
 import { describe, it, expect } from 'vitest';
 import {
   factorDeEscala, tamanoParaLeer, aGrises, rangoDeLuz, estirarContraste, evaluarCalidad,
   LADO_OBJETIVO, LADO_AGRANDADO, AGRANDAR_MAXIMO,
+  umbralDeOtsu, zonaDelPapel, tintaLocal, trazosQueEstorban, aplanarLuz, estirarPorFranjas, limpiarParaLeer,
+  escalaPorLetra, modoDePagina, LETRA_IDEAL, AGRANDAR_LETRA_MAXIMO,
 } from '../../modules/dominio/documentos/imagen.js';
 
 /** Una imagen RGBA de `ancho` x `alto` pintada por `color(x, y)` (un gris). */
@@ -113,5 +120,148 @@ describe('evaluarCalidad()', () => {
 
   it('sin píxeles, la imagen es pequeña', () => {
     expect(evaluarCalidad({ gris: new Uint8Array(0), ancho: 0, alto: 0 }).problemas).toEqual(['pequena']);
+  });
+});
+
+// ── LEC.6a: limpiar antes de leer ───────────────────────────────
+
+/** Un gris de `ancho` x `alto` pintado por `color(x, y)`. */
+function gris(ancho, alto, color) {
+  const g = new Uint8Array(ancho * alto);
+  for (let y = 0; y < alto; y++) for (let x = 0; x < ancho; x++) g[y * ancho + x] = color(x, y);
+  return g;
+}
+
+/** "Letras": bloques de 8x12 px cada 14 px, en filas cada 24 px, dentro de una caja. */
+const letra = (x, y, x0 = 0, y0 = 0) => ((x - x0) % 14 < 8) && ((y - y0) % 24 < 12);
+
+describe('zonaDelPapel()', () => {
+  it('encuentra el papel claro sobre un fondo oscuro, aunque traiga letras', () => {
+    const papel = (x, y) => x >= 60 && x < 160 && y >= 20 && y < 280;
+    const g = gris(240, 300, (x, y) => (!papel(x, y) ? 40 : letra(x, y, 70, 30) && x < 150 ? 90 : 235));
+    const z = zonaDelPapel(g, 240, 300);
+    expect(z).not.toBeNull();
+    expect(z.x).toBeGreaterThanOrEqual(57);
+    expect(z.x).toBeLessThanOrEqual(63);
+    expect(z.x + z.ancho).toBeGreaterThanOrEqual(157);
+    expect(z.x + z.ancho).toBeLessThanOrEqual(163);
+    expect(z.y).toBeLessThanOrEqual(23);
+    expect(z.y + z.alto).toBeGreaterThanOrEqual(277);
+  });
+
+  it('no recorta cuando el papel llena la foto', () => {
+    const g = gris(200, 300, (x, y) => (letra(x, y, 10, 10) ? 30 : 240));
+    expect(zonaDelPapel(g, 200, 300)).toBeNull();
+  });
+
+  it('no recorta un brillo pequeño en una foto oscura', () => {
+    const g = gris(200, 200, (x, y) => (x > 90 && x < 110 && y > 90 && y < 110 ? 240 : 30));
+    expect(zonaDelPapel(g, 200, 200)).toBeNull();
+  });
+
+  it('Otsu separa dos grises', () => {
+    const g = gris(100, 10, x => (x < 30 ? 40 : 220));
+    const u = umbralDeOtsu(g);
+    expect(u).toBeGreaterThanOrEqual(40);
+    expect(u).toBeLessThan(220);
+  });
+});
+
+describe('tintaLocal()', () => {
+  it('ve la tinta desteñida (apenas más oscura que su papel) y no el papel', () => {
+    const g = gris(400, 400, (x, y) => (letra(x, y, 4, 4) ? 180 : 230));
+    const t = tintaLocal(g, 400, 400);
+    expect(t[202 * 400 + 148]).toBe(1);
+    expect(t[214 * 400 + 148]).toBe(0);
+  });
+});
+
+describe('trazosQueEstorban()', () => {
+  it('borra el trazo que cruza varias líneas y deja las letras', () => {
+    const ancho = 200;
+    const alto = 240;
+    const t = new Uint8Array(ancho * alto);
+    for (let y = 0; y < alto; y++) {
+      for (let x = 0; x < ancho; x++) {
+        if (x >= 10 && x < 90 && letra(x, y, 10, 10) && y >= 10 && y < 230) t[y * ancho + x] = 1;
+        // Un rayón de esfero en diagonal, de arriba abajo.
+        const eje = 130 + ((y - 5) * 60) / 230;
+        if (y >= 5 && y < 235 && x >= eje && x < eje + 3) t[y * ancho + x] = 1;
+      }
+    }
+    const { mascara, letra: alto_, borradas } = trazosQueEstorban(t, ancho, alto);
+    expect(alto_).toBe(12);
+    expect(borradas).toBe(1);
+    expect(mascara[100 * ancho + 156]).toBe(1);
+    expect(mascara[(10 + 2) * ancho + 12]).toBe(0);
+  });
+
+  it('borra una mancha grande y llena (un QR) y el fondo que asoma en el borde', () => {
+    const ancho = 200;
+    const alto = 200;
+    const t = new Uint8Array(ancho * alto);
+    for (let y = 0; y < alto; y++) {
+      for (let x = 0; x < ancho; x++) {
+        if (letra(x, y, 20, 20) && x >= 20 && x < 80 && y >= 20 && y < 80) t[y * ancho + x] = 1;
+        if (x >= 100 && x < 180 && y >= 100 && y < 180 && (x + y) % 3) t[y * ancho + x] = 1;
+        if (x < 4) t[y * ancho + x] = 1;
+      }
+    }
+    const { mascara, borradas } = trazosQueEstorban(t, ancho, alto);
+    expect(borradas).toBe(2);
+    expect(mascara[140 * ancho + 141]).toBe(1);
+    expect(mascara[100 * ancho + 1]).toBe(1);
+    expect(mascara[22 * ancho + 22]).toBe(0);
+  });
+});
+
+describe('aplanarLuz() y estirarPorFranjas()', () => {
+  it('quita la sombra: el papel queda parejo y la letra sigue oscura', () => {
+    const g = gris(160, 160, (x, y) => {
+      const papel = 240 - x;
+      return letra(x, y, 4, 4) ? Math.round(papel * 0.4) : papel;
+    });
+    const plano = aplanarLuz(g, 160, 160, tintaLocal(g, 160, 160));
+    expect(plano[(4 + 18) * 160 + 10]).toBeGreaterThan(240);
+    expect(plano[(4 + 18) * 160 + 150]).toBeGreaterThan(240);
+    expect(plano[(4 + 5) * 160 + 145]).toBeLessThan(140);
+  });
+
+  it('la zona desteñida queda tan oscura como la nítida', () => {
+    const g = gris(100, 400, (x, y) => (letra(x, y, 2, 2) ? (y < 200 ? 30 : 170) : 240));
+    const e = estirarPorFranjas(g, 100, 400, { franja: 100 });
+    expect(e[(2 + 4) * 100 + 4]).toBeLessThan(20);
+    expect(e[(338 + 4) * 100 + 4]).toBeLessThan(40);
+    expect(e[(338 + 16) * 100 + 4]).toBeGreaterThan(230);
+  });
+
+  it('una franja sin tinta no se estira más de la cuenta', () => {
+    const g = gris(50, 100, (x, y) => (y % 2 ? 236 : 232));
+    const e = estirarPorFranjas(g, 50, 100, { franja: 100 });
+    expect(Math.max(...e) - Math.min(...e)).toBeLessThan(40);
+  });
+
+  it('limpiarParaLeer() encadena todo y dice la altura de la letra', () => {
+    const g = gris(200, 240, (x, y) => (letra(x, y, 10, 10) && x < 190 && y < 230 ? 120 : 220));
+    const r = limpiarParaLeer(g, 200, 240);
+    expect(r.gris).toHaveLength(200 * 240);
+    expect(r.letra).toBe(12);
+  });
+});
+
+describe('escalaPorLetra() y modoDePagina()', () => {
+  it('agranda la letra chica hasta la ideal, con tope', () => {
+    expect(escalaPorLetra(14, 1579)).toBe(1.5);
+    expect(escalaPorLetra(6, 1000)).toBe(AGRANDAR_LETRA_MAXIMO);
+    expect(escalaPorLetra(LETRA_IDEAL, 1000)).toBe(1);
+    expect(escalaPorLetra(10, 1500)).toBe(1.6);
+    // Si casi no cabe más grande, no vale la pena volver a dibujarla.
+    expect(escalaPorLetra(10, 2300)).toBe(1);
+    expect(escalaPorLetra(0, 1000)).toBe(1);
+  });
+
+  it('un tiquete angosto se lee como una columna; lo demás, automático', () => {
+    expect(modoDePagina(656, 1579)).toBe('4');
+    expect(modoDePagina(1200, 1600)).toBe('3');
   });
 });

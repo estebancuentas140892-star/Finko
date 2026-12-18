@@ -26,8 +26,15 @@
  * - A 320, 360, 375, 393 y 430 px nada se sale de la hoja y los botones miden
  *   al menos 44 px de alto.
  *
- * El recibo es sintético: lo dibuja la prueba, no es un documento real. La
- * precisión con recibos reales se mide aparte (Etapa 6).
+ * - Una foto difícil (LEC.6a): el mismo recibo en tinta morada desteñida,
+ *   sobre un fondo oscuro con textura, torcido y cruzado por un esfero, da
+ *   su total, su lugar y su fecha.
+ * - Una cuenta por pagar en PDF (LEC.6a) que cita su contrato y una cláusula
+ *   se lee como cuenta: empresa, pague hasta, fecha y referencia, con el
+ *   texto plegado; no como contrato.
+ *
+ * El recibo y la cuenta son sintéticos: los dibuja la prueba, no son
+ * documentos reales. La precisión con recibos reales se mide aparte.
  */
 
 import { test, expect } from '@playwright/test';
@@ -87,6 +94,91 @@ async function dibujarRecibo(browser) {
   return { png, pdf };
 }
 
+/**
+ * LEC.6a: el recibo de prueba como una foto difícil: tinta morada que se
+ * destiñe hacia abajo, fondo oscuro con textura, torcido 1,5 grados, una
+ * sombra y un trazo de esfero que lo cruza. Determinista (sin azar real).
+ */
+async function fotoDificil(browser, png) {
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  const b64 = await page.evaluate(async (pngB64) => {
+    const img = await createImageBitmap(await (await fetch(`data:image/png;base64,${pngB64}`)).blob());
+    const W = 1200;
+    const H = 1600;
+    const lienzo = (ancho, alto) => Object.assign(document.createElement('canvas'), { width: ancho, height: alto });
+    const c = lienzo(W, H);
+    const x = c.getContext('2d');
+    let semilla = 7;
+    const azar = () => ((semilla = (semilla * 16807) % 2147483647) / 2147483647);
+    x.fillStyle = '#2a2622';
+    x.fillRect(0, 0, W, H);
+    for (let i = 0; i < 6000; i++) {
+      const g = 20 + azar() * 50;
+      x.fillStyle = `rgb(${g},${g * 0.95},${g * 0.9})`;
+      x.fillRect(azar() * W, azar() * H, 2 + azar() * 6, 2 + azar() * 6);
+    }
+    const rw = 640;
+    const rh = Math.round(img.height * rw / img.width);
+    const r = lienzo(rw, rh);
+    const rx = r.getContext('2d');
+    rx.drawImage(img, 0, 0, rw, rh);
+    rx.globalCompositeOperation = 'lighten';
+    const tinta = rx.createLinearGradient(0, 0, 0, rh);
+    tinta.addColorStop(0, 'rgb(110,90,190)');
+    tinta.addColorStop(1, 'rgb(175,160,225)');
+    rx.fillStyle = tinta;
+    rx.fillRect(0, 0, rw, rh);
+    x.save();
+    x.translate(W / 2, H / 2);
+    x.rotate(1.5 * Math.PI / 180);
+    x.fillStyle = '#f1efe9';
+    x.fillRect(-rw / 2 - 20, -rh / 2 - 30, rw + 40, rh + 60);
+    x.globalCompositeOperation = 'multiply';
+    x.drawImage(r, -rw / 2, -rh / 2);
+    x.restore();
+    const sombra = x.createLinearGradient(0, 0, W, H);
+    sombra.addColorStop(0, 'rgba(0,0,0,0)');
+    sombra.addColorStop(0.6, 'rgba(0,0,0,0.18)');
+    sombra.addColorStop(1, 'rgba(0,0,0,0.05)');
+    x.fillStyle = sombra;
+    x.fillRect(0, 0, W, H);
+    x.strokeStyle = '#141414';
+    x.lineWidth = 5;
+    x.lineCap = 'round';
+    x.beginPath();
+    x.moveTo(560, 300);
+    x.bezierCurveTo(640, 320, 520, 900, 560, 1250);
+    x.lineTo(700, 1200);
+    x.stroke();
+    return c.toDataURL('image/jpeg', 0.85).split(',')[1];
+  }, png.toString('base64'));
+  await ctx.close();
+  return Buffer.from(b64, 'base64');
+}
+
+/**
+ * LEC.6a: una cuenta de internet en PDF, con datos inventados. Cita su
+ * contrato y una cláusula, como las reales, y trae el código de barras de
+ * pago con su línea de números.
+ */
+const CUENTA_HTML = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;font:12px/1.5 sans-serif;color:#111}.p{padding:24px}
+</style></head><body><div class="p">
+<div>COMCEL S.A.</div>
+<div>ESTRATO: 3</div>
+<div>FECHA DE FACTURA: Dic 01/26</div>
+<div>REFERENCIA DE PAGO: 11112222</div>
+<div>INTERNET 500 MB $ 69.900</div>
+<div>DESCUENTO INTERNET $ -7.767</div>
+<div>CLARO VIDEO Incluido sin costo adicional</div>
+<div>PAGAR ANTES DE: Dic 15/26</div>
+<div>TOTAL A PAGAR: $ 64.990</div>
+<div>Con app Mi Claro puedes pagar tu factura.</div>
+<div>Contrato de Condiciones Uniformes, cláusula 12: el no pago da lugar a la suspensión.</div>
+<div>(415)7700000000024(8020)1000000001000011112222(3900)00064990(96)20261215</div>
+</div></body></html>`;
+
 /** El valor de una fila de "lo que Finko encontró" (Lugar, Fecha, NIT...). */
 const campo = (resultado, rotulo) => resultado.locator('.escaner__campo', { has: resultado.page().locator('dt', { hasText: rotulo }) }).locator('dd');
 
@@ -140,6 +232,41 @@ test.describe('Escanear un recibo (ADR 228)', () => {
     await expect(campo(resultado, 'Fecha')).toContainText('15 de dic');
     await expect(resultado.locator('.escaner__productos li')).toHaveCount(4);
     expect(pedidosOcr).toEqual([]);
+  });
+
+  test('una foto difícil (fondo oscuro, tinta desteñida, torcida, con un esfero encima) da su total, lugar y fecha', async ({ page, browser }) => {
+    test.setTimeout(TIEMPO_LECTURA + 30_000);
+    const { png } = await dibujarRecibo(browser);
+    const foto = await fotoDificil(browser, png);
+    await abrirEscaner(page);
+    await page.setInputFiles('#escaner-input-archivo', { name: 'foto.jpg', mimeType: 'image/jpeg', buffer: foto });
+
+    const resultado = page.locator('#modal-escaner [data-escaner-estado="resultado"]');
+    await expect(resultado).toBeVisible({ timeout: TIEMPO_LECTURA });
+    await expect(resultado.locator('.escaner__total-valor')).toHaveText('$33.100');
+    await expect(campo(resultado, 'Lugar')).toContainText('SUPERMERCADO DE PRUEBA');
+    await expect(campo(resultado, 'Fecha')).toContainText('15 de dic');
+  });
+
+  test('una cuenta por pagar en PDF se lee como cuenta y no como contrato, con el texto plegado', async ({ page, browser }) => {
+    const ctx = await browser.newContext();
+    const hoja = await ctx.newPage();
+    await hoja.setContent(CUENTA_HTML);
+    const pdf = await hoja.pdf({ width: '150mm', height: '120mm' });
+    await ctx.close();
+    await abrirEscaner(page);
+
+    await page.setInputFiles('#escaner-input-archivo', { name: 'cuenta.pdf', mimeType: 'application/pdf', buffer: pdf });
+    const resultado = page.locator('#modal-escaner [data-escaner-estado="resultado"]');
+    await expect(resultado).toBeVisible({ timeout: 30_000 });
+    await expect(resultado).not.toContainText('Parece un contrato');
+    await expect(resultado.locator('.escaner__total-valor')).toHaveText('$64.990');
+    await expect(campo(resultado, 'Empresa')).toHaveText('Claro');
+    await expect(campo(resultado, 'Pague hasta')).toContainText('15 de dic');
+    await expect(campo(resultado, 'Referencia de pago')).toHaveText('11112222');
+    await expect(resultado.locator('.escaner__campo dt', { hasText: 'NIT' })).toHaveCount(0);
+    await expect(resultado.locator('.escaner__productos li')).toHaveCount(0);
+    await expect(resultado.locator('details:has(pre)')).not.toHaveAttribute('open', /.*/);
   });
 
   test('"Registrar como gasto" abre el papel con lo leído y guarda solo al confirmar', async ({ page, browser }) => {

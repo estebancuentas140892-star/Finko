@@ -1,6 +1,6 @@
 # Ficha de contexto: el lector de documentos (escanear recibos)
 
-> Revisado: 2026-12-18 (LEC.5b y MEJ.4).
+> Revisado: 2026-12-18 (LEC.6a y MEJ.4).
 
 > Leer recibos, facturas y comprobantes en el teléfono para registrar movimientos sin escribirlos ([ADR 228](../DECISIONS/228-lector-de-documentos-en-el-telefono.md)). Reglas de uso en [`README.md`](README.md).
 >
@@ -11,8 +11,8 @@
 ## El motor, la hoja, lo que Finko encontró, qué registrar y qué guardar
 
 - **Objetivo**          : leer una foto o un PDF en el teléfono, sin nube, y mostrar lo que encontró (total, lugar, fecha y demás) con "Revisa" donde duda, y abrir el gasto, el abono a una deuda o el pago de un gasto fijo con esos datos. Nada se registra sin que la persona confirme. El documento se puede guardar en el teléfono sin registrar nada, o quedar unido al gasto que se registra con él ([ADR 232](../DECISIONS/232-guardar-documentos-en-el-telefono.md)).
-- **Estado actual**     : en evolución (LEC). Etapas 2 y 3 aplicadas; la 4 completa: "Registrar como gasto" (LEC.4a), el abono a una deuda (LEC.4b) y el pago de un gasto fijo (LEC.4c). Etapa 5 completa: LEC.5a guarda, lista, descarga y borra documentos; LEC.5b los une al gasto, el abono o el pago del fijo que se registra desde el recibo. Sigue LEC.6 (calidad e informe).
-- **Verificado contra** : commit `faece8b` (2026-12-18).
+- **Estado actual**     : en evolución (LEC). Etapas 2 y 3 aplicadas; la 4 completa: "Registrar como gasto" (LEC.4a), el abono a una deuda (LEC.4b) y el pago de un gasto fijo (LEC.4c). Etapa 5 completa: LEC.5a guarda, lista, descarga y borra documentos; LEC.5b los une al gasto, el abono o el pago del fijo que se registra desde el recibo. LEC.6a lee fotos difíciles (las limpia antes de leer) y cualquier cuenta por su código de barras de pago o sus rótulos ([ADR 234](../DECISIONS/234-leer-documentos-reales.md)). Siguen LEC.7 (lo entregado y el cambio) y LEC.6b (calidad e informe).
+- **Verificado contra** : commit `a125600` (2026-12-18).
 
 **Dónde vive**
 
@@ -25,6 +25,7 @@
 | Mensajes de error y de calidad | `modules/dominio/documentos/view.js` | `MENSAJES_ERROR`, `CONSEJOS_CALIDAD`, `avisosDeLectura()` |
 | Lo que Finko encontró (total y filas) | `modules/dominio/documentos/view.js` | `_htmlHallado()`, `filasDelDocumento()`, `MEDIOS_PAGO` |
 | Interpretación de campos (puro) | `modules/dominio/documentos/logic.js` | `interpretarDocumento()`, `leerQrDian()`, `_NO_TOTAL` |
+| Una cuenta: código de barras, rótulos, empresa y referencia (puro) | `modules/dominio/documentos/logic.js` | `leerCodigoDeRecaudo()`, `_CLASES_CUENTA`, `_montoDeLinea()`, `_alFinal()`, `_empresaQueCobra()`, `_referenciaConCodigo()` |
 | "Registrar como gasto" | `modules/dominio/documentos/view.js`, `logic.js` | `_htmlRegistrarGasto()`, `propuestaDeGasto()`, `_CATEGORIA_POR_LUGAR` |
 | El gasto que recibe los datos | `modules/dominio/gastos/index.js` | `_nuevoGasto()` lee `data-monto`, `data-nota` y `data-revisar-monto`; `_marcarFechaGasto()` |
 | "¿A qué deuda abonas?" | `modules/dominio/documentos/view.js`, `index.js` | `htmlElegirDeuda()`, `_elegirDeuda()`, `_ultimo` (la última lectura, para "Volver") |
@@ -34,6 +35,7 @@
 | Montos, fechas, horas y NIT de un texto (puro, compartido) | `modules/infra/lector-pesos.js` | `buscarMontos()`, `buscarFechas()`, `buscarHoras()`, `leerNit()` |
 | Lector: foto, PDF, QR, límites | `modules/dominio/documentos/motor.js` | `leerDocumento()`, `RUTAS_LECTOR`, `ErrorLector`, `MAX_BYTES` |
 | Mejora de imagen y calidad (puro) | `modules/dominio/documentos/imagen.js` | `tamanoParaLeer()`, `estirarContraste()`, `evaluarCalidad()` |
+| Limpiar la foto antes de leer (puro; el motor la dibuja) | `imagen.js`, `motor.js` | `zonaDelPapel()`, `limpiarParaLeer()` (`tintaLocal()`, `trazosQueEstorban()`, `aplanarLuz()`, `estirarPorFranjas()`), `escalaPorLetra()`, `modoDePagina()`; `_limpiarParaOcr()` |
 | QR en un worker | `modules/dominio/documentos/qr-worker.js` | `onmessage` |
 | "Guardar el documento" y "Tus documentos" | `modules/dominio/documentos/index.js`, `view.js` | `_guardar()`, `_verDocumentos()`, `_verDocumento()`, `_borrarDocumento()`; `htmlGuardado()`, `htmlDocumentos()`, `htmlDocumento()`, `datosParaGuardar()` |
 | Almacén de documentos (IndexedDB `fk_adjuntos`) | `modules/infra/adjuntos.js` | `guardarAdjunto()`, `listarAdjuntos()`, `leerAdjunto()`, `borrarAdjunto()`, `borrarBaseAdjuntos()` |
@@ -58,7 +60,9 @@
 - Sin `'wasm-unsafe-eval'` en la CSP el lector no arranca: `tests/e2e/escaner.test.js` lo prueba con las cabeceras de `vercel.json`.
 - En localhost el service worker no se registra (`infra/sw-register.js`): la prueba sin conexión lo registra a mano.
 - La fila de Registrar cambia la lista de etiquetas que espera `tests/e2e/registrar-destinos.test.js`.
-- `logic.js` se ajustó con 7 recibos sintéticos (los de `documentos-logic.test.js`): con recibos reales puede fallar. Las palancas son los rótulos del total y `_NO_TOTAL`.
+- `logic.js` e `imagen.js` se ajustaron con 3 documentos reales (una foto de notaría, dos cuentas en PDF, que no están en el repo) y los sintéticos de las pruebas: con otros documentos pueden fallar. Las palancas: los rótulos del total, `_NO_TOTAL`, `_CLASES_CUENTA` y los topes de `trazosQueEstorban()`.
+- Limpiar la foto suma de 0,3 a 2 s en escritorio; en teléfono no está medido (LEC.6b). El QR se busca en la imagen sin limpiar: uno cruzado por un trazo no se lee.
+- En una cuenta, un rótulo fuerte al final de su línea toma el monto con `$` de la línea de abajo y gana el mayor "total a pagar": un PDF con otro orden de columnas puede dar otro valor, que queda de alternativa. Con el código de barras de pago no hay duda.
 - El total del QR de la DIAN manda sobre el del texto. Sin rótulo, el mayor monto se propone con "Revisa".
 - Cambiar el contrato de `lector-pesos.js` rompe al lector y a MEJ.4.
 - `_nuevoGasto()`, `_abrirAbono()` y `_marcarPagadoGastoFijo()` reciben los `data-*` del botón: renombrarlos en `gastos/`, `compromisos/` o `agenda/` rompe el registro desde un recibo (lo cubren `documentos-registrar-gasto.test.js` y `escaner.test.js`).
@@ -73,9 +77,9 @@
 - Borrar o deshacer el gasto no borra su documento en el acto: queda suelto y `_listar()` lo borra la próxima vez que se abre la hoja. Borrar el documento, o que no se haya podido guardar al registrar (sale un aviso), deja el `adjuntoId` en el gasto: "Ver el documento" dice que no está en este teléfono (`htmlDocumentoAusente()`), igual que con un gasto que llegó por la nube.
 - Un abono o un pago repartido entre varias cuentas deja un gasto por cuenta, todos con el mismo `adjuntoId`: "Registrado" suma sus montos.
 
-**Cambios pendientes**: LEC.6 (calidad, tiempos e informe final); verificar en un iPhone que `capture` abra la cámara con `Permissions-Policy: camera=()` y que "Descargar" funcione con Finko instalado; corrección de perspectiva (ADR 228 D3) si los recibos reales la piden.
+**Cambios pendientes**: LEC.7 (lo entregado y el cambio); LEC.6b (calidad, tiempos en teléfono, precisión con 10 a 20 recibos reales e informe final); verificar en un iPhone que `capture` abra la cámara con `Permissions-Policy: camera=()` y que "Descargar" funcione con Finko instalado; corrección de perspectiva (ADR 228 D3) si los recibos reales la piden.
 
-**Cambios realizados**: 2026-12-17 LEC.2 (`0005175`): motor, hoja del escáner, caché del lector y CSP. 2026-12-17 LEC.3 (`2c2fb18`): interpretación de campos y su vista. 2026-12-17 LEC.4a (`2b0dda7`): "Registrar como gasto". 2026-12-17 LEC.4b (`3a2d0ed`): abono a una deuda. 2026-12-18 LEC.4c (`28d592f`): pago de un gasto fijo. 2026-12-18 LEC.5a (`d91a9a7`): guardar documentos, "Tus documentos", descargar y borrar. 2026-12-18 LEC.5b (`faece8b`): el documento unido al gasto, al abono o al pago del fijo, y "Ver el documento" desde el gasto (detalle en CHANGELOG).
+**Cambios realizados**: 2026-12-17 LEC.2 (`0005175`): motor, hoja del escáner, caché del lector y CSP. 2026-12-17 LEC.3 (`2c2fb18`): interpretación de campos y su vista. 2026-12-17 LEC.4a (`2b0dda7`): "Registrar como gasto". 2026-12-17 LEC.4b (`3a2d0ed`): abono a una deuda. 2026-12-18 LEC.4c (`28d592f`): pago de un gasto fijo. 2026-12-18 LEC.5a (`d91a9a7`): guardar documentos, "Tus documentos", descargar y borrar. 2026-12-18 LEC.5b (`faece8b`): el documento unido al gasto, al abono o al pago del fijo, y "Ver el documento" desde el gasto. 2026-12-18 LEC.6a (`a125600`): limpiar la foto antes de leer y entender cualquier cuenta (detalle en CHANGELOG).
 
 **Observaciones**: la precisión no está validada con recibos reales (ADR 228 D9); no se publican porcentajes hasta medirlos.
 

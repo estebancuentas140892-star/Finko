@@ -18,7 +18,7 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 - **Dónde termina el comercio:** `normalizarRotulo()` quita "¿?", así que el cierre se reconoce por sus palabras ("Dudas", "Inquietudes", "Info", "Llama", "fue aprobada", "ha sido"). Un candidato sin letras ("en 1234", la tarjeta) no cuenta y se busca en todo el mensaje ("compra en el comercio X por $...").
 - **`_comercio()`** quita la pasarela antes del asterisco (PAYU, dLocal, Mercado Pago, PayPal, Wompi...), la ciudad que el datáfono pega al final (solo si queda un nombre) y le devuelve el punto a ".COM".
 - **`cuentaDelMensaje()`:** la única cuenta activa del banco que escribe va en `data-cuenta-id` al gasto y al ingreso. Con dos cuentas de ese banco o con tarjeta de crédito, la elige la persona.
-- Tests: 14 unitarios nuevos en `mensajes-banco.test.js` (el mensaje real, ocho plantillas de otros bancos, la ciudad sola, la cuenta y los dos formularios). En happy-dom `:checked` lee el atributo: las pruebas miran la propiedad. SW v962.
+- Tests: 14 unitarios nuevos en `mensajes-banco.test.js` (el mensaje real, ocho plantillas de otros bancos, la ciudad sola, la cuenta y los dos formularios). En happy-dom `:checked` lee el atributo: las pruebas miran la propiedad. SW v964 (v962 en la rama; LEC.6a ya usaba v963).
 
 ### feat(informes): MEJ.5, tu informe en PDF y en Excel · 2026-12-18
 
@@ -29,6 +29,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 - **Los saldos al inicio y al final** salen del saldo de hoy menos lo que pasó después (ADR 143 D1) y dicen "aproximado" si el periodo empieza antes del 2026-11-15.
 - `filaParaExcel()` sale de `filasDelMesParaExcel()` para que el CSV del mes y el informe digan lo mismo; `descargarArchivo()` sale de `descargarCSV()`.
 - Tests: 30 unitarios (`informes.test.js`: ZIP, libro, PDF y su tabla de referencias, periodos, saldos, deudas, la hoja y las dos descargas) y 9 E2E (PDF con logo, Excel, fechas, Ajustes y anchos de 320 a 430 px con letra al 130 %). `config.test.js` suma la fila. SW v961.
+
+### feat(documentos): LEC.6a, leer documentos reales · 2026-12-18
+
+[ADR 234](DECISIONS/234-leer-documentos-reales.md), ficha [documentos](contexto/documentos.md). Los primeros documentos reales de Esteban: una foto de notaría ilegible y dos cuentas en PDF que salían como contrato.
+- **La foto se limpia antes de leer** (`imagen.js`, puro): recorte al papel, tinta por umbral local, se borran trazos, manchas y el fondo del borde, se aplana la luz y se agranda la letra chica. Un tiquete angosto se lee como una columna (PSM 4).
+- **Cualquier cuenta, sin reglas por empresa:** el código de barras de pago (GS1-128) da total, fecha límite y referencia; sin él bastan dos clases de rótulos (pagar hasta, referencia, periodo, servicio). El total es el mayor "total a pagar" y un rótulo al final de su línea toma el valor de abajo.
+- **Se muestra** el nombre conocido ("COMCEL S.A." es Claro) y la referencia corta que pide el banco, sin NIT ni líneas de consumo. Ninguna fecha límite adivinada; no se propone la de expedición.
+- **Fechas** (`lector-pesos.js`, compartido con MEJ.4): se lee "Dic 15/26"; no cuentan las de la resolución DIAN, las de un periodo ni los meses de un histórico ("NOV/25 MAY/26").
+- Tests: 25 unitarios y 2 E2E (una foto difícil sintética, una cuenta en PDF). Medido con 3 documentos reales que no entran al repo; la precisión sigue sin validar. SW v963.
 
 ### feat(documentos): LEC.5b, el documento unido al movimiento · 2026-12-18
 
