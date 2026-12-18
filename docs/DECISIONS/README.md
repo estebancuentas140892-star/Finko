@@ -238,3 +238,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 228 | [Lector de documentos en el teléfono, gratuito y sin nube](228-lector-de-documentos-en-el-telefono.md) | Propuesta o parcial |
 | 229 | [Tu letra y tus categorías (Etapa 3 de la nueva etapa de mejoras)](229-tu-letra-y-tus-categorias.md) | Vigente |
 | 230 | [Niveles de experiencia: Principiante, Intermedio y Avanzado](230-niveles-de-experiencia.md) | Propuesta o parcial |
+| 231 | [Los pagos que avisa tu banco (Etapa 4 de la nueva etapa de mejoras)](231-los-pagos-que-avisa-tu-banco.md) | Vigente |

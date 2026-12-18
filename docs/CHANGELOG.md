@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(documentos): MEJ.4, los pagos que avisa tu banco · 2026-12-18
+
+[ADR 231](DECISIONS/231-los-pagos-que-avisa-tu-banco.md) (saca "compartir texto" de NUBE.4, ADR 138 D2), ficha [documentos](contexto/documentos.md). Etapa 4 de la nueva etapa de mejoras: Esteban pidió "una IA gratuita" que viera los mensajes del banco, "de la forma que sea más fácil para el usuario". Una página web no puede leer SMS ni notificaciones, así que la persona pega o comparte el mensaje.
+- **"Un mensaje del banco"** en Registrar y "Pegar un mensaje del banco" en la hoja del lector abren un campo para pegar; "Pegar lo que copiaste" aparece solo si el navegador deja leer el portapapeles. El texto no se guarda.
+- **Reglas, no IA** (`documentos/mensajes.js`, puro): el verbo dice si el dinero salió o entró ("Recibiste" se mira primero), el monto con `$`, COP o USD, el comercio tras "en" o "a", fecha y hora, el medio (tarjeta, PSE, Bre-B, Nequi, Daviplata) y "rechazada" o "no aprobada", que no ofrece registrar.
+- **La hoja** dice qué leyó y ofrece lo de siempre (gasto, abono, pago del fijo); si entró dinero, "Anotar como ingreso", que abre "Ingreso puntual" con monto, fecha y "De X". La categoría sale del último gasto con ese comercio o de una lista corta. Si ya hay un gasto igual ese día o el anterior, lo avisa y deja seguir.
+- **"Compartir con Finko"** (Android, app instalada): `share_target` por GET con `fk_titulo`, `fk_texto` y `fk_url`. Se toma y se borra de la dirección como `?accion=` (ADR 144 D4) y espera los mismos gates.
+- Tests: 30 unitarios (`mensajes-banco.test.js`: plantillas de bancos, rechazos, ingreso, duplicado, vista, camino entero y el share target) y 8 E2E (pegar y guardar, compartir por la dirección, mensaje sin pago y anchos de 320 a 430 px con letra al 130 %). `registrar-destinos` suma la fila. E2E 975/976. SW v959.
+
 ### feat(documentos): LEC.4c, pagar un gasto fijo desde un recibo · 2026-12-18
 
 [ADR 228](DECISIONS/228-lector-de-documentos-en-el-telefono.md) D9, fichas [documentos](contexto/documentos.md) y [calendario](contexto/calendario.md). Cierra la Etapa 4. Esteban eligió pagar con el valor del recibo (la otra opción era el valor guardado del fijo).

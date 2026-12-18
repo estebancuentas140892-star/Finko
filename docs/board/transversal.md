@@ -32,19 +32,18 @@
 
 #### MEJ - Nueva etapa de mejoras (pedido de Esteban del 2026-12-17)
 - Prioridad  : alta
-- Estado     : MEJ.1 a MEJ.3 cerradas (2026-12-17, [ADR 226](../DECISIONS/226-proteger-y-arrancar-bien.md), [227](../DECISIONS/227-primera-cuenta-e-ingresos.md) y [229](../DECISIONS/229-tu-letra-y-tus-categorias.md)); siguen MEJ.4 a MEJ.8, una a la vez, cada una con su ADR
+- Estado     : MEJ.1 a MEJ.4 cerradas (2026-12-17 y 18, [ADR 226](../DECISIONS/226-proteger-y-arrancar-bien.md), [227](../DECISIONS/227-primera-cuenta-e-ingresos.md), [229](../DECISIONS/229-tu-letra-y-tus-categorias.md) y [231](../DECISIONS/231-los-pagos-que-avisa-tu-banco.md)); siguen MEJ.5 a MEJ.8, una a la vez, cada una con su ADR
 - Área       : ambos
 - Objetivo   : las mejoras del pedido, en el orden del plan aprobado (documento "Finko: auditoría y plan de la nueva etapa de mejoras", cinco decisiones aprobadas en una tarjeta).
 - Secciones  : varias, según la etapa
 - Archivos   : según la etapa
-- Depende de : nada (MEJ.4 espera de 10 a 20 mensajes del banco de ejemplo, sin datos reales)
+- Depende de : nada
 - Modelo     : capacidad alta, esfuerzo medio
 - Qué falta  :
-  1. MEJ.4 Mensajes del banco: "Compartir con Finko" en Android y "Pegar mensaje del banco" en iPhone, con reglas y sin IA de pago (sale de NUBE.4); reusa el lector de montos y fechas del escáner de recibos.
-  2. MEJ.5 Informes: Excel y después PDF con generador propio, marcados como generados por Finko y no como extracto del banco.
-  3. MEJ.6 Recordatorios: archivo de calendario (.ics) con fecha, hora, concepto, repetición y aviso previo; MEJ.6b, Web Push por Supabase solo con cuenta en la nube (reabre el ADR 066 D1).
-  4. MEJ.7 Adjuntos: fotos y documentos en el teléfono (IndexedDB) para gastos, deudas y cuentas, sobre el almacén de documentos del escáner de recibos si ya está hecho (una sola base); la nube, con tope por persona, después (ADR nuevo).
-  5. MEJ.8 Pulido visual: íconos e indicadores con Tino al frente; el texto que no cabe se desplaza solo, con movimiento reducido.
+  1. MEJ.5 Informes: Excel y después PDF con generador propio, marcados como generados por Finko y no como extracto del banco.
+  2. MEJ.6 Recordatorios: archivo de calendario (.ics) con fecha, hora, concepto, repetición y aviso previo; MEJ.6b, Web Push por Supabase solo con cuenta en la nube (reabre el ADR 066 D1).
+  3. MEJ.7 Adjuntos: fotos y documentos en el teléfono (IndexedDB) para gastos, deudas y cuentas, sobre el almacén de documentos del escáner de recibos si ya está hecho (una sola base); la nube, con tope por persona, después (ADR nuevo).
+  4. MEJ.8 Pulido visual: íconos e indicadores con Tino al frente; el texto que no cabe se desplaza solo, con movimiento reducido.
 
 #### LEC - Lector de recibos y documentos (pedido de Esteban del 2026-12-17)
 - Prioridad  : alta
@@ -138,5 +137,5 @@
 > Decisión, las cuatro razones del ADR 043 revisadas, seguridad y Ley 1581: **[ADR 096](../DECISIONS/096-finko-en-la-nube-con-supabase.md)**, fuente única, con su resolución en implementación. Cuenta opcional, copia local que manda (offline-first intacto). **NUBE.0 a NUBE.2 cerradas el 2026-10-27; NUBE.2b y NUBE.3 el 2026-10-28** (MOV.1 en pausa por decisión en chat): proyecto `finko-prueba` en São Paulo, cuenta por correo solo para invitados, sincronización por registro entre dispositivos, borrar la cuenta completa y el teléfono del niño vinculado con un código del padre; detalle en [`contexto/nube.md`](../contexto/nube.md). **Pendiente del dueño de la cuenta**: SMTP propio en Supabase para que el correo de acceso llegue a los probadores. Plan gratis mientras Finko es de prueba; plan pago antes de abrir cuentas a personas fuera del grupo de prueba.
 
 #### NUBE.4 - Bancos (absorbe HF.4a a HF.4f y HF.5a)
-- Estado : no iniciar; pide su propio ADR (finanzas abiertas en Colombia). **Absorbe** la Fase 4 del ADR 091 (movimiento externo, conciliación, bandeja, aprender la categoría por descripción, compartir texto) y la Fase 5 (Finko Conectado, que exige derogar el ADN 3, el ADR 043 D1 y D4 y el ADR 066 D1): las tres son traer movimientos del banco (ADR 138 D2). Si se retoma, empieza por importar el extracto CSV del banco (antes HF.4d), que no toca el ADN; el diseño de cada pieza sigue escrito en el 091.
+- Estado : no iniciar; pide su propio ADR (finanzas abiertas en Colombia). **Absorbe** la Fase 4 del ADR 091 (movimiento externo, conciliación, bandeja, aprender la categoría por descripción; compartir texto salió a MEJ.4, [ADR 231](../DECISIONS/231-los-pagos-que-avisa-tu-banco.md)) y la Fase 5 (Finko Conectado, que exige derogar el ADN 3, el ADR 043 D1 y D4 y el ADR 066 D1): las tres son traer movimientos del banco (ADR 138 D2). Si se retoma, empieza por importar el extracto CSV del banco (antes HF.4d), que no toca el ADN; el diseño de cada pieza sigue escrito en el 091.
 

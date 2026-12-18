@@ -1,6 +1,6 @@
 # Ficha de contexto: el lector de documentos (escanear recibos)
 
-> Revisado: 2026-12-18 (LEC.4c).
+> Revisado: 2026-12-18 (MEJ.4, los mensajes del banco).
 
 > Leer recibos, facturas y comprobantes en el teléfono para registrar movimientos sin escribirlos ([ADR 228](../DECISIONS/228-lector-de-documentos-en-el-telefono.md)). Reglas de uso en [`README.md`](README.md).
 >
@@ -62,3 +62,35 @@
 **Cambios realizados**: 2026-12-17 LEC.2 (`0005175`): motor, hoja del escáner, caché del lector y CSP. 2026-12-17 LEC.3 (`2c2fb18`): interpretación de campos y su vista. 2026-12-17 LEC.4a (`2b0dda7`): "Registrar como gasto". 2026-12-17 LEC.4b (`3a2d0ed`): abono a una deuda. 2026-12-18 LEC.4c (`28d592f`): pago de un gasto fijo (detalle en CHANGELOG).
 
 **Observaciones**: la precisión no está validada con recibos reales (ADR 228 D9); no se publican porcentajes hasta medirlos.
+
+---
+
+## Los mensajes del banco: pegar o compartir
+
+- **Objetivo**          : anotar el pago que avisa el banco (SMS, correo o notificación) sin escribir el monto: la persona pega o comparte el mensaje y Finko propone el gasto, el ingreso, el abono o el pago del fijo ([ADR 231](../DECISIONS/231-los-pagos-que-avisa-tu-banco.md)). Nada se lee en segundo plano y el texto no se guarda.
+- **Estado actual**     : aplicado (MEJ.4). Pegar en todos los teléfonos; "Compartir con Finko" solo en Android con la app instalada (iPhone no tiene `share_target`).
+- **Verificado contra** : commit `bc15a43` (2026-12-18).
+
+**Dónde vive**
+
+| Pieza | Archivo | Ancla |
+|---|---|---|
+| Entradas | `index.html`; `documentos/view.js` | `.registrar__mensaje` (`mensaje-abrir`); botón `escanear-pegar` en `htmlInicioEscaner()` |
+| Campo para pegar y portapapeles | `documentos/view.js`, `index.js` | `htmlPegarMensaje()`, `_pintarPegar()`, `_pegarCopiado()`, `[data-escaner-form-mensaje]` |
+| Leer el mensaje (puro) | `documentos/mensajes.js` | `interpretarMensaje()`: `_ENTRA`, `_SALE`, `_RECHAZADO`, `_RX_MONTO`, `_banco()`, `_medio()` |
+| Categoría, ingreso y "ya lo anotaste" (puro) | `documentos/mensajes.js` | `categoriaDelComercio()`, `_CATEGORIA_POR_COMERCIO`, `propuestaDeIngreso()`, `gastoYaAnotado()` |
+| La hoja con lo leído | `documentos/view.js`, `index.js` | `htmlResultadoMensaje()`, `_htmlAnotarIngreso()`, `_leerTexto()`; `_pintarResultado()` según `fuente: 'mensaje'` |
+| El ingreso que recibe los datos | `tesoreria/acciones/ingresos.js` | `_nuevoIngresoPuntual(el)` lee `data-monto`, `data-fecha` (no futura) y `data-nota` |
+| "Compartir con Finko" (Android) | `manifest.json`; `ui/accion-arranque.js` | `share_target` (GET, `fk_titulo`, `fk_texto`, `fk_url`); `mensajeCompartido()`, `ACCION_MENSAJE_COMPARTIDO`, `abrirMensajeCompartido()` |
+| Estilos | `styles/components/domain.css` | `.escaner__mensaje`, `.escaner__recuadro` |
+
+**Riesgos**:
+- Las reglas se ajustaron con mensajes sintéticos (`tests/unit/mensajes-banco.test.js`): un banco con otra plantilla puede quedar en "No encontré un pago". Se arregla con un caso de prueba y su regla, no con otra pieza.
+- `_ENTRA` se mira antes que `_SALE`: "Recibiste una transferencia" es ingreso. Cambiar el orden convierte ingresos en gastos.
+- La hora con punto al final ("15:32.") se limpia en `mensajes.js`; `buscarHoras()` de `lector-pesos.js` no la acepta y su contrato no cambió.
+- El texto compartido viaja en la dirección: `tomarAccionDeArranque()` lo borra con `?accion=` antes de cualquier render y espera los mismos gates (candado, legal, onboarding, perfil del niño).
+- El destino de "Compartir" aparece cuando Chrome actualiza el manifest de la app instalada: puede tardar horas.
+
+**Cambios pendientes**: afinar las reglas con 10 a 20 mensajes reales con los datos tapados; elegir la cuenta por el banco del mensaje; Atajos de iPhone, solo si Esteban los pide (ADR 231, alternativas).
+
+**Cambios realizados**: 2026-12-18 MEJ.4 (`bc15a43`): pegar y compartir el mensaje del banco (detalle en CHANGELOG).

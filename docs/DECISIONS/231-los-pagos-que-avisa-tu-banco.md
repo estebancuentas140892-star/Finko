@@ -1,6 +1,6 @@
 # ADR 231 - Los pagos que avisa tu banco (Etapa 4 de la nueva etapa de mejoras)
 
-**Estado:** Propuesta (2026-12-17); se aplica por rebanadas en MEJ.4, sobre el lector de documentos del [ADR 228](228-lector-de-documentos-en-el-telefono.md) cuando esté en `main`.
+**Estado:** Aceptada y aplicada (2026-12-18, SW v959), sobre el lector de documentos del [ADR 228](228-lector-de-documentos-en-el-telefono.md).
 **Fecha:** 2026-12-17
 **Autores:** Esteban (pedido: "una IA gratuita que esté pendiente de los mensajes de texto, el correo o las notificaciones y pregunte: veo que realizaste un pago, ¿deseas que se agregue?", "de la forma que sea más fácil para el usuario"; aprobó el plan por etapas con la decisión 2: los mensajes del banco son su propia iniciativa); Claude Opus 5.5 (análisis e implementación).
 **Relación:** **Saca** de NUBE.4 la pieza "compartir texto" (HF.4f del [ADR 091](091-un-hecho-financiero-se-informa-una-vez.md)), que el [ADR 138](138-la-poda-del-tablero-del-13-de-noviembre.md) D2 había dejado en "no iniciar" junto con traer movimientos del banco: compartir un mensaje no trae nada solo ni toca el ADN 3, y Esteban lo pidió. El resto de NUBE.4 (extracto, conciliación, Finko Conectado) sigue igual. **Usa** el lector del ADR 228 (`infra/lector-pesos.js` para montos y fechas, la hoja de resultado con sus tres destinos) y la acción de arranque del [ADR 144](144-lo-que-finko-muestra-fuera-de-la-app.md) D4 (lista cerrada, se borra de la dirección al leerla).
@@ -52,3 +52,4 @@ Si ya hay un gasto con el mismo monto en la misma fecha o el día anterior, la h
 - El caso más común (compra con tarjeta o pago desde la cuenta) se anota en tres toques en Android y cuatro en iPhone, sin escribir el monto.
 - Las reglas se afinan con mensajes reales: Esteban aporta de 10 a 20 con los datos tapados. Cada formato nuevo es una prueba más, no código nuevo.
 - `manifest.json` cambia: el navegador puede tardar en ver el destino de "Compartir" hasta que actualice la app instalada.
+- **Al aplicarse (MEJ.4):** la hoja abre con el campo para pegar y ofrece "Pegar lo que copiaste" solo si el navegador deja leer el portapapeles: leerlo al entrar pedía un permiso antes de que la persona viera para qué. Registrar suma la fila "Un mensaje del banco", que abre ese mismo campo. La categoría sale del último gasto con ese comercio y, si no hay, de una lista corta de comercios conocidos; si no, queda vacía. El ingreso abre "Ingreso puntual" con monto, fecha y "De X".
