@@ -5194,6 +5194,24 @@ button.chip--gastos.chip--active {
   font-variant-numeric: tabular-nums;
 }
 
+/* ADR 231: el recuadro donde se pega el mensaje del banco. */
+.escaner__mensaje {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--fk-space-3);
+  width: 100%;
+  max-width: 360px;
+}
+
+.escaner__recuadro {
+  width: 100%;
+  min-height: calc(var(--fk-text-base) * 7);
+  resize: vertical;
+  text-align: start;
+  line-height: var(--fk-leading-snug);
+}
+
 /* LEC.4c: "¿Cuánto pagaste?" y la fecha del pago de un gasto fijo. */
 .escaner__monto,
 .escaner__campos--pago {

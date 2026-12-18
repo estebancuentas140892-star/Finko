@@ -14,6 +14,10 @@
  *    que lleva a revisar el valor del pago (`htmlRevisarFijo`).
  * 4. **error**: qué pasó en palabras simples y cómo seguir.
  *
+ * Un mensaje del banco (ADR 231) entra por **pegar** (`htmlPegarMensaje`) y
+ * llega a su propio resultado (`htmlResultadoMensaje`), con los mismos
+ * destinos y "Anotar como ingreso" cuando el dinero entró.
+ *
  * HTML puro: lo pinta y lo conecta `index.js`.
  */
 
@@ -235,6 +239,9 @@ export function htmlInicioEscaner({ descargado }) {
         </button>
         <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-elegir" data-fuente="archivo">
           ${icon('doc')}<span>Elegir imagen o PDF</span>
+        </button>
+        <button class="btn btn-ghost escaner__boton" type="button" data-action="escanear-pegar">
+          ${icon('nota')}<span>Pegar un mensaje del banco</span>
         </button>
       </div>${primeraVez}
     </div>`;
@@ -491,6 +498,113 @@ export function htmlErrorEscaner(codigo) {
       <p class="escaner__nota">${esc(m.texto)}</p>
       <div class="escaner__acciones">
         <button class="btn btn-primary escaner__boton" type="button" data-action="escanear-otra-vez">Intentar otra vez</button>
+      </div>
+    </div>`;
+}
+
+// ── MENSAJES DEL BANCO (ADR 231) ─────────────────────────────────
+
+/**
+ * Estado "pegar": el recuadro para el mensaje del banco (ADR 231 D3). En el
+ * iPhone y el computador es la forma de traerlo; "Pegar lo que copiaste"
+ * solo aparece si el navegador deja leer el portapapeles.
+ * @param {{ texto?: string, aviso?: string, portapapeles?: boolean }} d
+ * @returns {string}
+ */
+export function htmlPegarMensaje({ texto = '', aviso = '', portapapeles = false } = {}) {
+  return `
+    <div class="escaner escaner--pegar" data-escaner-estado="pegar">
+      <p class="escaner__lead">Copia el mensaje que te mandó el banco (el SMS, el correo o la notificación) y pégalo aquí. Finko lo lee en tu teléfono.</p>
+      <form class="escaner__mensaje" data-escaner-form-mensaje novalidate>
+        <label class="sr-only" for="escaner-mensaje">Mensaje del banco</label>
+        <textarea id="escaner-mensaje" name="mensaje" class="input escaner__recuadro" rows="5" maxlength="2000"
+                  placeholder="Ej. Compraste $45.900 en Éxito con tu tarjeta *1234">${esc(texto)}</textarea>
+        ${aviso ? `<p class="escaner__nota" data-escaner-aviso-pegar role="status">${esc(aviso)}</p>` : ''}
+        <div class="escaner__acciones">
+          <button class="btn btn-primary escaner__boton" type="submit">Leer el mensaje</button>${portapapeles ? `
+          <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-pegar-copiado">
+            ${icon('nota')}<span>Pegar lo que copiaste</span>
+          </button>` : ''}
+        </div>
+      </form>
+    </div>`;
+}
+
+/**
+ * "Anotar como ingreso": abre el ingreso nuevo con lo que dice el mensaje.
+ * Se guarda solo cuando la persona lo confirma allá.
+ * @param {ReturnType<typeof import('./mensajes.js').propuestaDeIngreso>} p
+ * @returns {string}
+ */
+function _htmlAnotarIngreso(p) {
+  if (!p) return '';
+  return `
+        <button class="btn btn-primary escaner__boton" type="button" data-action="registrar-abrir" data-target-action="nuevo-ingreso-puntual" ${_datosDelRecibo(p)}>
+          ${icon('entra')}<span>Anotar como ingreso</span>
+        </button>
+        <p class="escaner__nota">Revisas los datos y nada se guarda hasta que confirmes.</p>`;
+}
+
+/**
+ * Estado resultado de un mensaje del banco (ADR 231 D2). Lo que se encontró
+ * se pinta como en un recibo; si el dinero entró, el destino es el ingreso;
+ * si salió, los del recibo (gasto, pago de un fijo, abono a una deuda).
+ * `repetido` avisa de un gasto igual ya anotado (D5) y deja seguir.
+ *
+ * @param {{
+ *   texto: string,
+ *   interpretacion: ReturnType<typeof import('./mensajes.js').interpretarMensaje>,
+ *   propuesta?: ReturnType<typeof import('./logic.js').propuestaDeGasto>,
+ *   ingreso?: ReturnType<typeof import('./mensajes.js').propuestaDeIngreso>,
+ *   repetido?: { monto: number, fecha: string }|null,
+ *   deudas?: number, fijos?: number,
+ * }} d
+ * @returns {string}
+ */
+export function htmlResultadoMensaje({ texto, interpretacion, propuesta = null, ingreso = null, repetido = null, deudas = 0, fijos = 0 }) {
+  const interp = interpretacion;
+  const rechazado = interp?.aviso === 'rechazado';
+  const hallado = !rechazado && interp?.total;
+  let cabeza;
+  if (rechazado) {
+    cabeza = `
+      <div class="escaner__tino">${htmlTinoSol('pensando', { tamano: 80 })}</div>
+      <p class="escaner__lead"><strong>Este mensaje dice que el pago no se hizo</strong></p>
+      <p class="escaner__nota">No hay nada que anotar.</p>`;
+  } else if (!hallado) {
+    cabeza = `
+      <div class="escaner__tino">${htmlTinoSol('pensando', { tamano: 80 })}</div>
+      <p class="escaner__lead"><strong>No encontré un pago en este mensaje</strong></p>
+      <p class="escaner__nota">Revisa que sea el mensaje del banco que trae el valor, o anótalo a mano.</p>`;
+  } else {
+    const otraMoneda = interp.moneda && interp.moneda !== 'COP';
+    cabeza = `${interp.sentido === 'entra' ? `
+      <p class="escaner__lead"><strong>Te llegó dinero</strong></p>` : ''}${_htmlHallado(interp)}${otraMoneda ? `
+      <p class="escaner__nota">Finko lleva tus cuentas en pesos: anótalo a mano con lo que te cobraron en pesos.</p>` : ''}`;
+  }
+  const aviso = hallado && repetido
+    ? `<ul class="escaner__avisos" role="list"><li>Ya anotaste un gasto de ${esc(f(repetido.monto))} el ${esc(fechaLegible(repetido.fecha))}. Si es el mismo pago, no lo anotes otra vez.</li></ul>`
+    : '';
+  const destinos = !hallado ? '' : interp.sentido === 'entra'
+    ? _htmlAnotarIngreso(ingreso)
+    : `${_htmlRegistrarGasto(propuesta)}${propuesta && fijos > 0 ? `
+        <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-elegir-fijo">
+          ${icon('recurring')}<span>Es el pago de un gasto fijo</span>
+        </button>` : ''}${propuesta && deudas > 0 ? `
+        <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-elegir-deuda">
+          ${icon('deudas')}<span>Es un abono a una deuda</span>
+        </button>` : ''}`;
+  return `
+    <div class="escaner escaner--resultado escaner--mensaje" data-escaner-estado="resultado" data-fuente="mensaje" data-tipo="${esc(interp?.tipo ?? '')}" data-sentido="${esc(interp?.sentido ?? '')}">
+      ${cabeza}${aviso}
+      <details class="escaner__texto"${hallado ? '' : ' open'}>
+        <summary>Mensaje del banco</summary>
+        <pre class="escaner__pre" tabindex="0">${esc(String(texto ?? '').trim() || 'Sin texto')}</pre>
+      </details>
+      <div class="escaner__acciones">${destinos}
+        <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-pegar">
+          ${icon('nota')}<span>Pegar otro mensaje</span>
+        </button>
       </div>
     </div>`;
 }
