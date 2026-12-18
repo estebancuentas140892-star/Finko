@@ -18,7 +18,7 @@ import { htmlCifraPapel, htmlFilaPapel, htmlRenglonPapel } from '../../../ui/pap
 import { renderSelectorCuenta } from '../../../infra/cuenta-helper.js';
 import { SALDO_MASCARA_CUENTA } from '../../../infra/render.js';
 import { FRECUENCIAS, GRUPOS_INGRESO, CATEGORIA_INGRESO_ICONO } from '../../../core/constants.js';
-import { FRECUENCIAS_CON_DIA, calcularSalarioMinimo, montoSalarioMinimoPorPeriodo, detectarNudgeProximoIngreso, cuandoLlegaIngreso, lineaLlegaIngreso, cadaIngreso } from '../logic/ingresos.js';
+import { FRECUENCIAS_CON_DIA, calcularSalarioMinimo, montoSalarioMinimoPorPeriodo, detectarNudgeProximoIngreso, cuandoLlegaIngreso, lineaLlegaIngreso, cadaIngreso, puntualesDelMes } from '../logic/ingresos.js';
 import { nombreCortoCuenta } from '../logic/cuentas.js';
 import { montosOcultos } from '../../../infra/privacidad.js';
 
@@ -532,7 +532,8 @@ export function pintarPapelIngreso(form) {
 
 /**
  * Renderiza la lista de ingresos puntuales en `#lista-ingresos-puntuales`,
- * más recientes primero. No-op si el contenedor no existe.
+ * solo los del mes en curso (MES.1), más recientes primero. No-op si el
+ * contenedor no existe.
  *
  * MC.18d (ADR 035 D5): mismo enmascarado que `renderListaIngresos()`.
  */
@@ -540,22 +541,29 @@ export function renderListaIngresosPuntuales() {
   const el = document.getElementById('lista-ingresos-puntuales');
   if (!el) return;
 
-  const lista = [..._ingresosPuntuales()];
+  // MES.1 (ADR 235 D1): solo los del mes en curso. Al empezar el mes la
+  // lista arranca limpia; los anteriores viven en Movimientos.
+  const { delMes: lista, anteriores } = puntualesDelMes(_ingresosPuntuales());
   lista.sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
   const oculto = montosOcultos('tesoreria');
 
   // ADR 098 D7 (hallazgo N8): con 200 ingresos, Mis cuentas medía 29
   // pantallas en móvil. Ahí se ven los 5 más recientes (el resto lleva
   // `--extra` y lo oculta responsive.css) y una salida al historial, donde
-  // está el buscador. En escritorio la lista sigue completa.
+  // está el buscador. En escritorio la lista del mes sigue completa.
+  // Con meses anteriores, la salida se ve en los dos anchos (MES.1, ADR 235
+  // D1) y en móvil cubre también a los que pasan de 5: Movimientos los tiene.
   const visiblesMovil = 5;
-  const salida = lista.length > visiblesMovil
-    ? `<button type="button" class="btn btn-ghost lista-ingresos__ver-todos"
+  const salida = anteriores > 0
+    ? `<button type="button" class="btn btn-ghost lista-ingresos__anteriores"
+               data-action="ingresos-ver-historial">Ver meses anteriores en Movimientos</button>`
+    : lista.length > visiblesMovil
+      ? `<button type="button" class="btn btn-ghost lista-ingresos__ver-todos"
                data-action="ingresos-ver-historial">Ver los ${lista.length} en Movimientos</button>`
-    : '';
+      : '';
 
   el.innerHTML = lista.length === 0
-    ? _renderEmptyStateIngresosPuntuales()
+    ? _renderEmptyStateIngresosPuntuales() + salida
     : lista.map((i, n) => _renderIngresoPuntualItem(i, oculto, n >= visiblesMovil)).join('') + salida;
 }
 

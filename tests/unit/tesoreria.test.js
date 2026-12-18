@@ -64,6 +64,7 @@ import {
   origenSujetoAGMF,
   normalizarTransferencia,
   calcularTransferencia,
+  puntualesDelMes,
 } from '../../modules/dominio/tesoreria/logic.js';
 import { aportePorPeriodo } from '../../modules/infra/vencimientos.js';
 import { save, loadData, _flushNow, STORAGE_KEY, SCHEMA_VERSION } from '../../modules/core/storage.js';
@@ -2424,10 +2425,15 @@ describe('renderListaIngresos() - ADR 135 D2: la línea dice cuándo llega', () 
 
 describe('renderListaIngresosPuntuales() - los 5 recientes y el resto en el historial (ADR 098 D7)', () => {
   beforeEach(() => {
+    // MES.1: la lista muestra solo el mes en curso; el reloj va en julio.
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 6, 20));
     document.body.innerHTML = '<div id="lista-ingresos"></div><div id="lista-ingresos-puntuales"></div>';
     S.ingresos = [];
     S.config = { ...(S.config ?? {}), ocultarSaldo: false, ocultarPorSeccion: {} };
   });
+
+  afterEach(() => vi.useRealTimers());
 
   const puntual = (n) => ({
     id: `p${n}`, descripcion: `Venta ${n}`, monto: 10_000 * n,
@@ -2454,6 +2460,78 @@ describe('renderListaIngresosPuntuales() - los 5 recientes y el resto en el hist
   });
 });
 
+// ── renderListaIngresosPuntuales() - solo el mes en curso (MES.1, ADR 235 D1) ──
+
+describe('renderListaIngresosPuntuales() - solo el mes en curso (MES.1, ADR 235 D1)', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 11, 3)); // 3 dic 2026
+    document.body.innerHTML = '<div id="lista-ingresos"></div><div id="lista-ingresos-puntuales"></div>';
+    S.ingresos = [{ id: 'i1', descripcion: 'Salario', monto: 2_000_000, frecuencia: 'Mensual', activo: true }];
+    S.config = { ...(S.config ?? {}), ocultarSaldo: false, ocultarPorSeccion: {} };
+  });
+
+  afterEach(() => vi.useRealTimers());
+
+  const p = (id, fecha) => ({ id, descripcion: `Venta ${id}`, monto: 100_000, fecha, categoria: null, cuentaId: null });
+  const ids = () => [...document.querySelectorAll('#lista-ingresos-puntuales .list-item')].map(f => f.dataset.id);
+
+  it('al empezar el mes, los de noviembre salen y queda la salida a Movimientos', () => {
+    S.ingresosPuntuales = [p('nov1', '2026-11-05'), p('nov2', '2026-11-28')];
+    renderListaIngresosPuntuales();
+    expect(ids()).toEqual([]);
+    const salida = document.querySelector('.lista-ingresos__anteriores');
+    expect(salida.dataset.action).toBe('ingresos-ver-historial');
+    expect(salida.textContent.trim()).toBe('Ver meses anteriores en Movimientos');
+  });
+
+  it('muestra solo los de diciembre, y los anteriores por la salida', () => {
+    S.ingresosPuntuales = [p('nov', '2026-11-30'), p('dic1', '2026-12-01'), p('dic2', '2026-12-02')];
+    renderListaIngresosPuntuales();
+    expect(ids()).toEqual(['dic2', 'dic1']);
+    expect(document.querySelector('.lista-ingresos__anteriores')).not.toBeNull();
+  });
+
+  it('sin meses anteriores no hay salida', () => {
+    S.ingresosPuntuales = [p('dic1', '2026-12-01')];
+    renderListaIngresosPuntuales();
+    expect(ids()).toEqual(['dic1']);
+    expect(document.querySelector('.lista-ingresos__anteriores')).toBeNull();
+    expect(document.querySelector('.lista-ingresos__ver-todos')).toBeNull();
+  });
+
+  it('con solo meses anteriores y sin fijos, "Tu ingreso" no dice que no hay ingresos', () => {
+    S.ingresos = [];
+    S.ingresosPuntuales = [p('nov', '2026-11-30')];
+    renderListaIngresos();
+    renderListaIngresosPuntuales();
+    expect(document.querySelector('.ingresos-vacio__titulo')).toBeNull();
+    expect(document.querySelector('.lista-ingresos__anteriores')).not.toBeNull();
+  });
+});
+
+describe('puntualesDelMes() - MES.1 (ADR 235 D1)', () => {
+  const hoy = new Date(2026, 11, 3);
+
+  it('separa los del mes en curso de los anteriores, sin reordenar', () => {
+    const r = puntualesDelMes([
+      { id: 'a', fecha: '2026-12-02' }, { id: 'b', fecha: '2026-11-30' },
+      { id: 'c', fecha: '2025-12-15' }, { id: 'd', fecha: '2026-12-01' },
+    ], hoy);
+    expect(r.delMes.map(x => x.id)).toEqual(['a', 'd']);
+    expect(r.anteriores).toBe(2);
+  });
+
+  it('lo fechado en un mes futuro cuenta como del mes', () => {
+    expect(puntualesDelMes([{ id: 'f', fecha: '2027-01-10' }], hoy).delMes).toHaveLength(1);
+  });
+
+  it('tolera entradas vacías', () => {
+    expect(puntualesDelMes(undefined, hoy)).toEqual({ delMes: [], anteriores: 0 });
+    expect(puntualesDelMes(null, hoy)).toEqual({ delMes: [], anteriores: 0 });
+  });
+});
+
 // ── renderListaIngresos()/renderListaIngresosPuntuales() - MC.18d: ──
 // ── máscara de privacidad compartida (ADR 035 D5) ────────────────
 
@@ -2469,9 +2547,12 @@ describe('renderListaIngresos() / renderListaIngresosPuntuales() - máscara del 
       fecha: '2026-07-05', categoria: null, cuentaId: null,
     }];
     S.config = { ...(S.config ?? {}), ocultarSaldo: false, ocultarPorSeccion: {} };
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 6, 20)); // MES.1: el puntual es del mes
   });
 
   afterEach(() => {
+    vi.useRealTimers();
     S.config.ocultarSaldo = false;
     S.config.ocultarPorSeccion = {};
   });
@@ -2493,17 +2574,17 @@ describe('renderListaIngresos() / renderListaIngresosPuntuales() - máscara del 
     expect(document.getElementById('lista-ingresos-puntuales').innerHTML).not.toContain('450.000');
   });
 
-  it('un ingreso puntual de otro año dice el año; uno de este año, no (ADR 102)', () => {
-    const ano = new Date().getFullYear();
+  // MES.1 (ADR 235 D1): el de otro año ya no se lista acá (vive en
+  // Movimientos); el del mes, del año en curso, va sin año (ADR 102).
+  it('un ingreso puntual del mes no dice el año; uno de otro año sale de la lista', () => {
     S.ingresosPuntuales = [
-      { id: 'p1', descripcion: 'Prima', monto: 450_000, fecha: `${ano - 2}-06-30`, categoria: null, cuentaId: null },
-      { id: 'p2', descripcion: 'Prima', monto: 450_000, fecha: `${ano}-06-30`, categoria: null, cuentaId: null },
+      { id: 'p1', descripcion: 'Prima', monto: 450_000, fecha: '2024-06-30', categoria: null, cuentaId: null },
+      { id: 'p2', descripcion: 'Prima', monto: 450_000, fecha: '2026-07-10', categoria: null, cuentaId: null },
     ];
     renderListaIngresosPuntuales();
     const subtitulos = [...document.querySelectorAll('#lista-ingresos-puntuales .list-item__subtitle')]
       .map(p => p.textContent);
-    expect(subtitulos).toContain(`30 de jun de ${ano - 2}`);
-    expect(subtitulos).toContain('30 de jun');
+    expect(subtitulos).toEqual(['10 de jul']);
   });
 });
 
