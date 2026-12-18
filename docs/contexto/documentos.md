@@ -12,7 +12,7 @@
 
 - **Objetivo**          : leer una foto o un PDF en el teléfono, sin nube, y mostrar lo que encontró (total, lugar, fecha y demás) con "Revisa" donde duda, y abrir el gasto, el abono a una deuda o el pago de un gasto fijo con esos datos. Nada se registra sin que la persona confirme. El documento se puede guardar en el teléfono sin registrar nada, o quedar unido al gasto que se registra con él ([ADR 232](../DECISIONS/232-guardar-documentos-en-el-telefono.md)).
 - **Estado actual**     : en evolución (LEC). Etapas 2 y 3 aplicadas; la 4 completa: "Registrar como gasto" (LEC.4a), el abono a una deuda (LEC.4b) y el pago de un gasto fijo (LEC.4c). Etapa 5 completa: LEC.5a guarda, lista, descarga y borra documentos; LEC.5b los une al gasto, el abono o el pago del fijo que se registra desde el recibo. LEC.6a lee fotos difíciles (las limpia antes de leer) y cualquier cuenta por su código de barras de pago o sus rótulos ([ADR 234](../DECISIONS/234-leer-documentos-reales.md)). Siguen LEC.7 (lo entregado y el cambio) y LEC.6b (calidad e informe).
-- **Verificado contra** : commit `a125600` (2026-12-18).
+- **Verificado contra** : commit `b3ba968` (2026-12-18).
 
 **Dónde vive**
 
@@ -81,7 +81,7 @@
 
 **Cambios pendientes**: LEC.7 (lo entregado y el cambio); LEC.6b (calidad, tiempos en teléfono, precisión con 10 a 20 recibos reales e informe final); verificar en un iPhone que `capture` abra la cámara con `Permissions-Policy: camera=()` y que "Descargar" funcione con Finko instalado; corrección de perspectiva (ADR 228 D3) si los recibos reales la piden.
 
-**Cambios realizados**: 2026-12-17 LEC.2 (`0005175`): motor, hoja del escáner, caché del lector y CSP. 2026-12-17 LEC.3 (`2c2fb18`): interpretación de campos y su vista. 2026-12-17 LEC.4a (`2b0dda7`): "Registrar como gasto". 2026-12-17 LEC.4b (`3a2d0ed`): abono a una deuda. 2026-12-18 LEC.4c (`28d592f`): pago de un gasto fijo. 2026-12-18 LEC.5a (`d91a9a7`): guardar documentos, "Tus documentos", descargar y borrar. 2026-12-18 LEC.5b (`faece8b`): el documento unido al gasto, al abono o al pago del fijo, y "Ver el documento" desde el gasto. 2026-12-18 LEC.6a (`a125600`): limpiar la foto antes de leer y entender cualquier cuenta (detalle en CHANGELOG).
+**Cambios realizados**: 2026-12-17 LEC.2 (`0005175`): motor, hoja del escáner, caché del lector y CSP. 2026-12-17 LEC.3 (`2c2fb18`): interpretación de campos y su vista. 2026-12-17 LEC.4a (`2b0dda7`): "Registrar como gasto". 2026-12-17 LEC.4b (`3a2d0ed`): abono a una deuda. 2026-12-18 LEC.4c (`28d592f`): pago de un gasto fijo. 2026-12-18 LEC.5a (`d91a9a7`): guardar documentos, "Tus documentos", descargar y borrar. 2026-12-18 LEC.5b (`faece8b`): el documento unido al gasto, al abono o al pago del fijo, y "Ver el documento" desde el gasto. 2026-12-18 LEC.6a (`a125600`): limpiar la foto antes de leer y entender cualquier cuenta (detalle en CHANGELOG). 2026-12-18 (`b3ba968`): la factura de la notaría en foto, el efectivo cruza el total y el NIT del pie no cuenta (detalle en CHANGELOG).
 
 **Observaciones**: la precisión no está validada con recibos reales (ADR 228 D9); no se publican porcentajes hasta medirlos.
 
