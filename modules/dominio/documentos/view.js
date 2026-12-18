@@ -222,6 +222,9 @@ export function filasDelDocumento(interp) {
     if (interp.subtotal) agregar(_fila('Subtotal', f(interp.subtotal.valor)));
     for (const imp of interp.impuestos ?? []) agregar(_fila(imp.nombre, f(imp.valor)));
     if (interp.propina) agregar(_fila('Propina', f(interp.propina.valor)));
+    // LEC.7: lo que la persona entregó en efectivo y lo que le devolvieron.
+    if (interp.entregado) agregar(_fila('Entregaste', f(interp.entregado.valor), { revisar: _duda(interp.entregado) }));
+    if (interp.cambio) agregar(_fila('Cambio', f(interp.cambio.valor), { revisar: _duda(interp.cambio) }));
     if (interp.medioPago) agregar(_fila('Medio de pago', MEDIOS_PAGO[interp.medioPago.valor] ?? interp.medioPago.valor));
   }
   if (_MONEDAS[interp.moneda]) agregar(_fila('Moneda', _MONEDAS[interp.moneda], { revisar: true }));
@@ -394,17 +397,23 @@ function _htmlHallado(interp) {
  * "Registrar como gasto" (LEC.4, ADR 228 D9): pasa por `registrar-abrir`,
  * que cierra el escáner y abre el gasto nuevo con lo que el documento dice.
  * El gasto se guarda solo cuando la persona lo confirma allá.
+ * LEC.7: con cambio y más de una cuenta, la casilla "El cambio quedó en otra
+ * cuenta" va encima y el botón lleva `data-cambio`.
  * @param {ReturnType<typeof import('./logic.js').propuestaDeGasto>} p
+ * @param {{ cuentas?: number, cambioAOtraCuenta?: boolean }} [opciones]
  * @returns {string}
  */
-function _htmlRegistrarGasto(p) {
+function _htmlRegistrarGasto(p, { cuentas = 0, cambioAOtraCuenta = false } = {}) {
   if (!p) return '';
+  // LEC.7: el cambio solo se puede pasar si hay otra cuenta adonde llevarlo.
+  const cambio = p.cambio > 0 && cuentas > 1;
   const datos = [
     _datosDelRecibo(p),
     p.categoria ? `data-categoria="${esc(p.categoria)}"` : '',
     p.revisarMonto ? 'data-revisar-monto' : '',
+    cambio ? `data-cambio="${esc(String(p.cambio))}"` : '',
   ].filter(Boolean).join(' ');
-  return `
+  return `${cambio ? htmlCasillaCambio(p.cambio, cambioAOtraCuenta) : ''}
         <button class="btn btn-primary escaner__boton" type="button" data-action="registrar-abrir" data-target-action="nuevo-gasto" data-escaner-registra ${datos}>
           ${icon('plus')}<span>Registrar como gasto</span>
         </button>
@@ -550,7 +559,7 @@ export function htmlRevisarFijo({ propuesta, fijo, mes, fecha }) {
  *   D6): la casilla "Guardar también el documento", marcada por defecto.
  * @returns {string}
  */
-export function htmlResultado({ lectura, interpretacion = null, propuesta = null, deudas = 0, fijos = 0, guardarAlRegistrar = true }) {
+export function htmlResultado({ lectura, interpretacion = null, propuesta = null, deudas = 0, fijos = 0, cuentas = 0, guardarAlRegistrar = true, cambioAOtraCuenta = false }) {
   const avisos = avisosDeLectura(lectura);
   const htmlAvisos = avisos.length
     ? `<ul class="escaner__avisos" role="list">${avisos.map(a => `<li>${esc(a)}</li>`).join('')}</ul>`
@@ -566,7 +575,7 @@ export function htmlResultado({ lectura, interpretacion = null, propuesta = null
         <summary>${esc(origen)}</summary>
         <pre class="escaner__pre" tabindex="0">${esc(texto || 'Sin texto')}</pre>
       </details>
-      <div class="escaner__acciones">${propuesta ? htmlCasillaGuardar(guardarAlRegistrar) : ''}${_htmlRegistrarGasto(propuesta)}${propuesta && fijos > 0 ? `
+      <div class="escaner__acciones">${propuesta ? htmlCasillaGuardar(guardarAlRegistrar) : ''}${_htmlRegistrarGasto(propuesta, { cuentas, cambioAOtraCuenta })}${propuesta && fijos > 0 ? `
         <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-elegir-fijo">
           ${icon('recurring')}<span>Es el pago de un gasto fijo</span>
         </button>` : ''}${propuesta && deudas > 0 ? `
@@ -596,6 +605,26 @@ export function htmlCasillaGuardar(marcada) {
           <label class="checkbox-row">
             <input type="checkbox" data-escaner-guardar-al-registrar${marcada ? ' checked' : ''} />
             <span>Guardar también el documento en tu teléfono</span>
+          </label>
+        </div>`;
+}
+
+/**
+ * La casilla de LEC.7: el recibo trae cambio y la persona dice si quedó en
+ * otra cuenta (una alcancía, el efectivo de la casa). Viene desmarcada: lo
+ * común es que el cambio vuelva a la misma billetera. Marcada, al guardar el
+ * gasto Finko abre "Transferir entre cuentas" con el cambio y la cuenta del
+ * gasto como origen; la persona elige adónde y confirma.
+ * @param {number} cambio
+ * @param {boolean} marcada
+ * @returns {string}
+ */
+export function htmlCasillaCambio(cambio, marcada) {
+  return `
+        <div class="form-group form-group--checkbox escaner__casilla">
+          <label class="checkbox-row">
+            <input type="checkbox" data-escaner-cambio-otra-cuenta${marcada ? ' checked' : ''} />
+            <span>El cambio (${esc(f(cambio))}) quedó en otra cuenta</span>
           </label>
         </div>`;
 }

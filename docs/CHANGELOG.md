@@ -12,6 +12,23 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(documentos): LEC.7, lo entregado y el cambio · 2026-12-18
+
+[ADR 228](DECISIONS/228-lector-de-documentos-en-el-telefono.md) D11, fichas [documentos](contexto/documentos.md) y [mis-cuentas](contexto/mis-cuentas.md). Esteban eligió "gasto y cambio a donde elijas".
+- **El lector** devuelve `entregado` y `cambio` como campos, solo en una compra, con los mismos rótulos que ya confirman el total con el efectivo (`_ROTULO_ENTREGADO`, `_ROTULO_CAMBIO`). Los dos impresos se confirman con el total; si no cuadran, "Revisa". Con uno solo, el otro sale del total.
+- **La hoja** muestra "Entregaste" y "Cambio" y, con cambio y otra cuenta, la casilla "El cambio quedó en otra cuenta", desmarcada.
+- **Marcada:** el gasto va por el total como siempre; al cerrar su hoja con un gasto nuevo, se abre "Transferir entre cuentas" con el cambio, la cuenta del gasto de origen, la nota "Cambio de <lugar>" y, con 3+ cuentas, el destino sin elegir. Si se cancela el gasto, no se ofrece nada.
+- `abrir-transferencia` lee `data-monto`, `data-origen-id`, `data-nota` y `data-intro`; sin ellos, la hoja abre como antes.
+- Tests: 11 unitarios en `documentos-cambio.test.js` y 1 E2E en `escaner.test.js`; el recibo de prueba de `documentos-logic` y `documentos-view` ya traía efectivo y cambio, y ahora los muestra. SW v968 (sobre el arreglo de la notaría, v967).
+
+### fix(documentos): LEC, la factura de la notaría en foto · 2026-12-18
+
+Ficha [documentos](contexto/documentos.md). Con la foto real de un tiquete de notaría, Finko propuso $109.800 (eran $10.800), "* Factur L E" como lugar, sin fecha y el NIT de quien hizo el programa de facturación.
+- **El fondo moteado de la orilla** (la mesa que el recorte dejó) no se borraba: sus manchas son chicas para `trazosQueEstorban()`, fijaban el negro de cada franja y la tinta desteñida del encabezado quedaba gris. `fondoEnLaOrilla()` lo blanquea por franjas de dos letras de alto y vuelve a estirar.
+- **El efectivo confirma o corrige el total:** lo entregado menos el cambio; si otra línea del recibo trae ese valor y el total leído no cuadra, manda esa cuenta con "Revisa" y lo leído queda de alternativa.
+- **NIT:** no cuenta el del pie del programa ("Facturación por computador ..."). **Lugar:** no se toma una línea de "Factura" ni una de letras sueltas. **Fecha:** la que va con su hora gana sobre otras sin rótulo.
+- Tests: 8 unitarios (la notaría como la leyó el lector en escritorio y en el teléfono, con nombres cambiados). Medido con esa foto; la del teléfono a resolución completa no se pudo repetir acá. SW v967.
+
 ### fix(documentos): MEJ.4b, el comercio de cualquier banco y la cuenta del banco que escribe · 2026-12-18
 
 [ADR 231](DECISIONS/231-los-pagos-que-avisa-tu-banco.md) (nota "Con el primer mensaje real"), ficha [documentos](contexto/documentos.md). El primer mensaje real de Esteban (Banco de Bogotá, "...en AMAZON COM BOGOTA ¿Dudas? Llama a la Servilinea") dejaba "Lugar: No lo encontré" y el gasto salía de la cuenta con más saldo. Esteban pidió que sirva para todos los bancos.

@@ -16,6 +16,12 @@
  * documento se guarda mientras el formulario abre; cuando el gasto queda
  * guardado con ese id, el documento se une a él.
  *
+ * LEC.7: si el recibo trae cambio y la persona marca que quedó en otra
+ * cuenta, al guardar el gasto se abre "Transferir entre cuentas" con el
+ * cambio y la cuenta del gasto como origen (`abrir-transferencia` por
+ * `registrar-abrir`, sin importar `tesoreria/`). La persona elige adónde y
+ * confirma; si cancela el gasto, no se ofrece nada.
+ *
  * Un mensaje del banco (ADR 231) entra por la misma hoja: "Pegar un mensaje
  * del banco" (`mensaje-abrir` desde Registrar, `escanear-pegar` desde aquí) o
  * compartido desde otra app (`abrirMensajeCompartido`). Lo lee
@@ -64,6 +70,12 @@ let _descarga = null;
  * @type {Map<string, Promise<boolean>>}
  */
 const _pendientes = new Map();
+/**
+ * LEC.7: el cambio que espera su gasto. `antes` son los gastos que ya había al
+ * tocar "Registrar como gasto": el nuevo es el que no está ahí.
+ * @type {{ monto: number, nota: string, antes: Set<string> }|null}
+ */
+let _cambio = null;
 
 const _overlay = () => document.getElementById('modal-escaner');
 const _cuerpo = () => document.getElementById('modal-escaner-body');
@@ -103,6 +115,9 @@ function _soltarDescarga() {
 /** El mes en curso, 'YYYY-MM': el del pago de un fijo desde un recibo. */
 const _mes = () => hoy().slice(0, 7);
 
+/** LEC.7: cuántas cuentas activas hay (con una sola, el cambio no tiene adónde ir). */
+const _cuentasActivas = () => (S.cuentas ?? []).filter(c => c.activa !== false).length;
+
 /** LEC.4c: los fijos con algo por pagar este mes. */
 const _fijos = () => destinosPagoFijo(S.compromisos, S.gastos, _mes());
 
@@ -114,7 +129,10 @@ function _pintarResultado() {
     _pintar(htmlResultadoMensaje({ ..._ultimo, texto: _ultimo.lectura.texto, ...cuantos }));
     return;
   }
-  _pintar(htmlResultado({ ..._ultimo, ...cuantos, guardarAlRegistrar: _ultimo.guardarAlRegistrar !== false }));
+  _pintar(htmlResultado({
+    ..._ultimo, ...cuantos, cuentas: _cuentasActivas(),
+    guardarAlRegistrar: _ultimo.guardarAlRegistrar !== false, cambioAOtraCuenta: _ultimo.cambioAOtraCuenta === true,
+  }));
 }
 
 /** LEC.4c: los fijos por pagar, para pagar uno con lo que dice el recibo. */
@@ -551,6 +569,47 @@ async function _vincularPendientes() {
 }
 
 /**
+ * LEC.7: al tocar "Registrar como gasto" con la casilla del cambio marcada,
+ * se anota el cambio para ofrecerlo cuando el gasto quede guardado.
+ * @param {HTMLElement} boton
+ */
+function _prepararCambio(boton) {
+  const monto = Number(boton.dataset.cambio);
+  const marcada = _overlay()?.querySelector('[data-escaner-cambio-otra-cuenta]')?.checked === true;
+  _cambio = boton.dataset.targetAction === 'nuevo-gasto' && marcada && monto > 0
+    ? { monto, nota: boton.dataset.nota ?? '', antes: new Set((S.gastos ?? []).map(g => g.id)) }
+    : null;
+}
+
+/**
+ * LEC.7: la hoja del gasto se cerró. Si quedó guardado un gasto nuevo desde
+ * una cuenta, se abre la transferencia del cambio con esa cuenta de origen;
+ * si la persona canceló, el cambio se olvida. Un cuadro después: el gasto
+ * termina de cerrar su hoja y soltar el foco antes de abrir la otra.
+ */
+function _ofrecerCambio() {
+  const cambio = _cambio;
+  _cambio = null;
+  const gasto = (S.gastos ?? []).find(g => !cambio.antes.has(g.id));
+  const origen = (S.cuentas ?? []).find(c => c.id === gasto?.cuentaId && c.activa !== false);
+  if (!origen || _cuentasActivas() < 2) return;
+  setTimeout(() => {
+    const puente = document.createElement('button');
+    puente.type = 'button';
+    puente.hidden = true;
+    Object.assign(puente.dataset, {
+      action: 'registrar-abrir', targetAction: 'abrir-transferencia',
+      monto: String(cambio.monto), origenId: origen.id,
+      nota: ['Cambio', cambio.nota].filter(Boolean).join(' de ').slice(0, 60),
+      intro: 'Pasa el cambio a la cuenta donde quedó.',
+    });
+    document.body.appendChild(puente);
+    puente.click();
+    puente.remove();
+  }, 0);
+}
+
+/**
  * Conecta la hoja. La llama `ui/bootstrap.js` una vez.
  */
 export function initDocumentos() {
@@ -578,11 +637,14 @@ export function initDocumentos() {
     const input = e.target;
     if (input?.matches?.('input[type="file"][data-escaner-input]')) _leer(input.files?.[0] ?? null);
     if (input?.matches?.('[data-escaner-guardar-al-registrar]') && _ultimo) _ultimo.guardarAlRegistrar = input.checked;
+    if (input?.matches?.('[data-escaner-cambio-otra-cuenta]') && _ultimo) _ultimo.cambioAOtraCuenta = input.checked;
   });
   // LEC.5b: antes de que `registrar-abrir` (en document) cierre la hoja.
   overlay.addEventListener('click', (e) => {
     const boton = e.target?.closest?.('[data-escaner-registra]');
-    if (boton && !boton.disabled) _prepararDocumento(boton);
+    if (!boton || boton.disabled) return;
+    _prepararDocumento(boton);
+    _prepararCambio(boton);
   });
   EventBus.on('state:change', ({ section } = {}) => {
     if (section === 'gastos' && _pendientes.size) _vincularPendientes();
@@ -601,4 +663,11 @@ export function initDocumentos() {
   new MutationObserver(() => {
     if (overlay.getAttribute('aria-hidden') === 'true') _cancelar();
   }).observe(overlay, { attributes: true, attributeFilter: ['aria-hidden'] });
+  // LEC.7: el cambio espera a que se cierre la hoja del gasto (guardado o no).
+  const hojaGasto = document.getElementById('modal-gasto');
+  if (hojaGasto) {
+    new MutationObserver(() => {
+      if (_cambio && hojaGasto.getAttribute('aria-hidden') === 'true') _ofrecerCambio();
+    }).observe(hojaGasto, { attributes: true, attributeFilter: ['aria-hidden'] });
+  }
 }

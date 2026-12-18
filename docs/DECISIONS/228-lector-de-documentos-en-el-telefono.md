@@ -1,6 +1,6 @@
 # ADR 228 - Lector de documentos en el teléfono, gratuito y sin nube
 
-**Estado:** Aceptada. D1 a D8 aplicadas en la Etapa 2 (motor y hoja del escáner, 2026-12-17). La Etapa 3 (2026-12-17) aplica la parte de D9 que propone los campos; la Etapa 4 abre el gasto (LEC.4a), el abono a una deuda (LEC.4b) y el pago de un gasto fijo (LEC.4c) con lo leído; la Etapa 5 aplica D10 con el [ADR 232](232-guardar-documentos-en-el-telefono.md) (LEC.5a guarda, lista y borra; LEC.5b adjunta al movimiento).
+**Estado:** Aceptada. D1 a D8 aplicadas en la Etapa 2 (motor y hoja del escáner, 2026-12-17). La Etapa 3 (2026-12-17) aplica la parte de D9 que propone los campos; la Etapa 4 abre el gasto (LEC.4a), el abono a una deuda (LEC.4b) y el pago de un gasto fijo (LEC.4c) con lo leído; la Etapa 5 aplica D10 con el [ADR 232](232-guardar-documentos-en-el-telefono.md) (LEC.5a guarda, lista y borra; LEC.5b adjunta al movimiento). D11 (lo entregado y el cambio) aplicada en LEC.7 (2026-12-18).
 **Fecha:** 2026-12-17
 **Autores:** Esteban (pedido y reglas: solo herramientas gratuitas, ningún servicio con cobro por consumo ni tarjeta, ningún documento enviado a terceros, nada registrado sin confirmación, ninguna precisión inventada); Claude Opus 5.5 (auditoría, prueba y implementación).
 **Relación:** Agrega una fila a la hoja Registrar ([ADR 024](024-reorganizacion-navegacion-movil.md) D2) sin tocar su lógica de destinos. El almacenamiento de D10 es la base de la tarjeta MEJ.7 (adjuntos). Cambia la CSP de `vercel.json` (D7) y suma dependencias distribuidas con la app (D2, [SECURITY.md](../SECURITY.md)). Sin migración de datos: no escribe en `fk_v1`.
@@ -104,6 +104,14 @@ En la app, la primera foto tardó 1,9 s (con la descarga y el arranque del motor
 ### D10. Un solo almacén de documentos (Etapa 5)
 
 Los documentos guardados van en una base IndexedDB propia, `fk_adjuntos`: imagen comprimida a unos 1600 px, PDF de hasta 5 MB, texto leído, tipo y el id del movimiento al que pertenecen. En `fk_v1` queda a lo sumo el id del adjunto. Es el mismo almacén que usará MEJ.7 para adjuntar archivos a cualquier movimiento: no se crea un segundo sistema. Se borra junto con el movimiento.
+
+### D11. Lo entregado y el cambio (LEC.7)
+
+Un recibo pagado en efectivo suele imprimir lo entregado ("EFECTIVO", "RECIBIDO", "PAGA CON") y el cambio ("CAMBIO", "VUELTAS", "DEVUELTA"). El lector los toma como campos propios, solo en una compra, y nunca como total. Con los dos impresos se confirman con el total (lo entregado menos el cambio da el total); si no cuadran, los dos dicen "Revisa". Con uno solo, el otro se calcula con el total. Pagar justo, con tarjeta o con cambio en cero no deja nada.
+
+El gasto se registra por el total desde la cuenta que la persona elige, como siempre. Esteban eligió "gasto y cambio a donde elijas": si el cambio quedó en otra cuenta (una alcancía, el efectivo de la casa), la hoja ofrece la casilla "El cambio quedó en otra cuenta", desmarcada porque lo común es que vuelva a la misma billetera. Marcada, al guardar el gasto se abre "Transferir entre cuentas" con el cambio, la cuenta del gasto como origen y, con tres cuentas o más, el destino sin elegir. Nada se mueve hasta que la persona confirma; si cancela el gasto, no se ofrece nada. Con una sola cuenta la casilla no aparece.
+
+Alternativas rechazadas: registrar el gasto por lo entregado y el cambio como ingreso (infla gastos e ingresos con dinero que nunca salió); mover el cambio sin preguntar (D9: nada se registra solo); preguntar siempre adónde fue el cambio (lo común es que no haya nada que mover).
 
 ## Consecuencias
 

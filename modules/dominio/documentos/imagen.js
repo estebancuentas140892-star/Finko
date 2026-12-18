@@ -522,6 +522,59 @@ export function estirarPorFranjas(gris, ancho, alto, { franja = 120 } = {}) {
   return salida;
 }
 
+/** Parte de cada lado donde se busca el fondo que asoma junto al papel. */
+const ORILLA_MAXIMA = 0.2;
+/** Una orilla es fondo si al menos esta parte de ella es oscura. */
+const ORILLA_OSCURA = 0.35;
+
+/**
+ * El fondo que asoma a los lados del papel: la mesa o la tela que el recorte
+ * dejó, oscura y moteada. Moteada, sus manchas son chicas y
+ * `trazosQueEstorban()` no la ve; pero confunde al lector, que toma la
+ * orilla por letras y pierde las líneas que la tocan. Por franjas de dos
+ * letras de alto, desde cada borde: el tramo más ancho cuya parte oscura
+ * pasa de `ORILLA_OSCURA`, hasta la primera columna limpia. Una letra cerca
+ * del borde no llega a esa parte (la franja es más alta que ella) y una
+ * más angosta que una letra tampoco se toca.
+ * 1 = fondo.
+ * @param {Uint8Array} gris - ya estirado (la tinta, bajo 128).
+ * @param {number} ancho
+ * @param {number} alto
+ * @param {number} letra
+ * @returns {{ mascara: Uint8Array, columnas: number }}
+ */
+export function fondoEnLaOrilla(gris, ancho, alto, letra) {
+  const mascara = new Uint8Array(ancho * alto);
+  const franja = Math.max(8, Math.round(letra * 2));
+  const tope = Math.floor(ancho * ORILLA_MAXIMA);
+  let columnas = 0;
+  for (let y0 = 0; y0 < alto; y0 += franja) {
+    const y1 = Math.min(alto, y0 + franja);
+    for (const lado of [0, 1]) {
+      const xDe = j => (lado === 0 ? j : ancho - 1 - j);
+      const oscuras = [];
+      for (let j = 0; j < tope; j++) {
+        let c = 0;
+        for (let y = y0; y < y1; y++) if (gris[y * ancho + xDe(j)] < 128) c++;
+        oscuras.push(c / (y1 - y0));
+      }
+      let suma = 0;
+      let hasta = -1;
+      oscuras.forEach((v, j) => {
+        suma += v;
+        if (v > 0 && suma / (j + 1) >= ORILLA_OSCURA) hasta = j;
+      });
+      if (hasta < 0) continue;
+      while (hasta < tope && oscuras[hasta] > 0) hasta++;
+      // Más angosto que una letra: es la primera letra de la línea, no fondo.
+      if (hasta < letra) continue;
+      columnas += hasta;
+      for (let y = y0; y < y1; y++) for (let j = 0; j < hasta; j++) mascara[y * ancho + xDe(j)] = 1;
+    }
+  }
+  return { mascara, columnas };
+}
+
 /**
  * Los pasos 6 a 9 en orden, sobre el gris del papel ya recortado.
  * @param {Uint8Array} gris
@@ -534,7 +587,14 @@ export function limpiarParaLeer(gris, ancho, alto) {
   const { mascara, letra, borradas } = trazosQueEstorban(tinta, ancho, alto);
   const plano = aplanarLuz(gris, ancho, alto, tinta);
   if (borradas) for (let i = 0; i < plano.length; i++) if (mascara[i]) plano[i] = 255;
-  return { gris: estirarPorFranjas(plano, ancho, alto, { franja: Math.max(60, letra * 6) }), letra, borradas };
+  const franja = Math.max(60, letra * 6);
+  const salida = estirarPorFranjas(plano, ancho, alto, { franja });
+  // El fondo de la orilla también fija el negro de su franja: sin él, la
+  // tinta desteñida de esa franja sale más oscura.
+  const orilla = fondoEnLaOrilla(salida, ancho, alto, letra);
+  if (!orilla.columnas) return { gris: salida, letra, borradas };
+  for (let i = 0; i < plano.length; i++) if (orilla.mascara[i]) plano[i] = 255;
+  return { gris: estirarPorFranjas(plano, ancho, alto, { franja }), letra, borradas: borradas + 1 };
 }
 
 /**
