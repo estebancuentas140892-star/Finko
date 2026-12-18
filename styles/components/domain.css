@@ -5194,9 +5194,11 @@ button.chip--gastos.chip--active {
   font-variant-numeric: tabular-nums;
 }
 
-/* LEC.4c: "¿Cuánto pagaste?" y la fecha del pago de un gasto fijo. */
+/* LEC.4c: "¿Cuánto pagaste?" y la fecha del pago de un gasto fijo.
+   LEC.5a: los datos de un documento guardado. */
 .escaner__monto,
-.escaner__campos--pago {
+.escaner__campos--pago,
+.escaner__campos--ficha {
   width: 100%;
   max-width: 360px;
 }

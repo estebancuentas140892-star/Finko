@@ -11,6 +11,10 @@
  *   escapado y una frase para cada falla.
  * - Lo que Finko encontró (Etapa 3): horaLegible(), nitLegible(),
  *   filasDelDocumento() y el bloque del total con "Revisa" cuando duda.
+ * - Guardar en el teléfono (LEC.5a): datosParaGuardar() sin completar nada,
+ *   nombreDelDocumento(), detalleDelDocumento(), el botón "Guardar el
+ *   documento", "Tus documentos (N)", la lista y un documento con descargar
+ *   y borrar.
  */
 
 import { describe, it, expect } from 'vitest';
@@ -18,6 +22,8 @@ import {
   avisosDeLectura, textoDeProgreso, porcentajeDeProgreso, htmlInicioEscaner, htmlLeyendo,
   htmlResultado, htmlErrorEscaner, MENSAJES_ERROR, CONSEJOS_CALIDAD, CONFIANZA_DUDOSA,
   horaLegible, nitLegible, filasDelDocumento, htmlElegirDeuda, htmlElegirFijo, htmlRevisarFijo, fechaDelPagoFijo,
+  TIPOS_DOCUMENTO, MENSAJES_GUARDAR, datosParaGuardar, nombreDelDocumento, detalleDelDocumento,
+  htmlBotonDocumentos, htmlAvisoGuardar, htmlGuardado, htmlDocumentos, htmlDocumento,
 } from '../../modules/dominio/documentos/view.js';
 import { interpretarDocumento, propuestaDeGasto } from '../../modules/dominio/documentos/logic.js';
 
@@ -271,5 +277,119 @@ describe('del resultado a registrar (LEC.4)', () => {
     expect(fechaDelPagoFijo({ fecha: '2026-12-20' }, '2026-12-17')).toBe('2026-12-17');
     expect(fechaDelPagoFijo({}, '2026-12-17')).toBe('2026-12-17');
     expect(fechaDelPagoFijo(null, '2026-12-17')).toBe('2026-12-17');
+  });
+});
+
+describe('guardar en el teléfono (LEC.5a)', () => {
+  const LECTURA = { fuente: 'pdf-texto', texto: 'x', confianza: null, vista: 'data:,', calidad: null };
+  const FICHA = {
+    id: 'a1', creado: '2026-12-18T15:30:00.000Z', nombre: 'factura.pdf', mime: 'application/pdf', bytes: 350 * 1024,
+    tipo: 'recibo', titulo: 'Éxito <b>', fecha: '2026-12-15', total: 33100, texto: 'TOTAL 33.100', movimiento: null,
+  };
+
+  it('datosParaGuardar(): el tipo, el lugar, la fecha y el total leídos sin dudas', () => {
+    const interpretacion = interpretarDocumento({ texto: 'SUPERMERCADO EXITO\nFecha: 15/12/2026\nTOTAL A PAGAR $33.100', hoy: '2026-12-18' });
+    const datos = datosParaGuardar({ interpretacion, lectura: { texto: ' TOTAL ' } });
+    expect(datos.tipo).toBe(interpretacion.tipo);
+    expect(datos.total).toBe(33100);
+    expect(datos.fecha).toBe('2026-12-15');
+    expect(datos.texto).toBe('TOTAL');
+  });
+
+  it('datosParaGuardar(): lo dudoso queda vacío y un contrato no se interpreta', () => {
+    const dudoso = {
+      tipo: 'recibo', moneda: null,
+      establecimiento: { valor: 'Lugar raro', confianza: 'baja' },
+      fecha: { valor: '2026-12-15', confianza: 'baja' },
+      total: { valor: 9000, confianza: 'baja' },
+    };
+    expect(datosParaGuardar({ interpretacion: dudoso })).toEqual({ tipo: 'recibo', titulo: '', fecha: null, total: null, texto: '' });
+    const contrato = { tipo: 'contrato', total: { valor: 5000000, confianza: 'alta' }, fecha: { valor: '2026-01-02', confianza: 'alta' } };
+    expect(datosParaGuardar({ interpretacion: contrato })).toMatchObject({ tipo: 'contrato', titulo: '', fecha: null, total: null });
+    expect(datosParaGuardar({}).tipo).toBe('desconocido');
+  });
+
+  it('datosParaGuardar(): un comprobante se nombra por a quién se pagó; otra moneda no lleva total', () => {
+    const comprobante = { tipo: 'comprobante', destinatario: { valor: 'Ana Pérez', confianza: 'alta' }, total: { valor: 50000, confianza: 'alta' } };
+    expect(datosParaGuardar({ interpretacion: comprobante }).titulo).toBe('Pago a Ana Pérez');
+    const dolares = { tipo: 'recibo', moneda: 'USD', total: { valor: 20, confianza: 'alta' } };
+    expect(datosParaGuardar({ interpretacion: dolares }).total).toBeNull();
+  });
+
+  it('nombreDelDocumento() y detalleDelDocumento(): título o tipo; fecha o cuándo se guardó, y el total', () => {
+    expect(nombreDelDocumento({ titulo: 'Éxito', tipo: 'recibo' })).toBe('Éxito');
+    expect(nombreDelDocumento({ titulo: '', tipo: 'contrato' })).toBe(TIPOS_DOCUMENTO.contrato);
+    expect(nombreDelDocumento({})).toBe(TIPOS_DOCUMENTO.desconocido);
+    expect(detalleDelDocumento({ fecha: '2026-12-15', total: 33100 })).toBe('15 de dic · $33.100');
+    expect(detalleDelDocumento({ fecha: null, creado: '2026-12-18T15:30:00.000Z', total: null })).toMatch(/^Guardado el 18 de dic$/);
+  });
+
+  it('resultado: "Solo guardar el documento" junto a registrar; sin propuesta, "Guardar el documento" va primero', () => {
+    const interp = interpretarDocumento({ texto: 'SUPERMERCADO\nTOTAL A PAGAR $33.100', hoy: '2026-12-18' });
+    const conPropuesta = div(htmlResultado({ lectura: LECTURA, interpretacion: interp, propuesta: propuestaDeGasto(interp, '2026-12-18') }));
+    const guardar = conPropuesta.querySelector('[data-action="escanear-guardar"]');
+    expect(guardar.textContent.trim()).toBe('Solo guardar el documento');
+    expect(guardar.classList.contains('btn-secondary')).toBe(true);
+    const sinPropuesta = div(htmlResultado({ lectura: LECTURA, interpretacion: { tipo: 'contrato' } }));
+    const primero = sinPropuesta.querySelector('.escaner__acciones .btn');
+    expect(primero.dataset.action).toBe('escanear-guardar');
+    expect(primero.textContent.trim()).toBe('Guardar el documento');
+    expect(primero.classList.contains('btn-primary')).toBe(true);
+  });
+
+  it('inicio: "Tus documentos (N)" solo cuando hay alguno', () => {
+    const sin = div(htmlInicioEscaner({ descargado: true })).querySelector('[data-escaner-guardados]');
+    expect(sin.hidden).toBe(true);
+    expect(sin.querySelector('button')).toBeNull();
+    const con = div(htmlInicioEscaner({ descargado: true, guardados: 3 })).querySelector('[data-escaner-guardados]');
+    expect(con.hidden).toBe(false);
+    expect(con.querySelector('[data-action="escanear-documentos"]').textContent.trim()).toBe('Tus documentos (3)');
+    expect(div(htmlBotonDocumentos(2)).textContent.trim()).toBe('Tus documentos (2)');
+  });
+
+  it('el aviso de no guardar: una frase para cada código; uno desconocido cae en el genérico', () => {
+    for (const codigo of Object.keys(MENSAJES_GUARDAR)) {
+      expect(div(htmlAvisoGuardar(codigo)).textContent).toBe(MENSAJES_GUARDAR[codigo]);
+    }
+    expect(div(htmlAvisoGuardar('raro')).textContent).toBe(MENSAJES_GUARDAR.falla);
+    expect(div(htmlAvisoGuardar('lleno')).querySelector('[role="alert"]')).not.toBeNull();
+  });
+
+  it('guardado: lo dice con su nombre escapado y lleva a Tus documentos', () => {
+    const d = div(htmlGuardado({ ficha: FICHA }));
+    expect(d.querySelector('[data-escaner-estado="guardado"]')).not.toBeNull();
+    expect(d.textContent).toContain('Éxito <b> queda en Tus documentos');
+    expect(d.querySelector('.escaner__nota b')).toBeNull();
+    expect(d.querySelector('[data-action="escanear-documentos"]')).not.toBeNull();
+  });
+
+  it('la lista: una fila por documento; vacía, lo dice', () => {
+    const d = div(htmlDocumentos({ fichas: [FICHA, { ...FICHA, id: 'a2', titulo: '', tipo: 'contrato', fecha: null, total: null }] }));
+    const filas = [...d.querySelectorAll('[data-action="escanear-ver-documento"]')];
+    expect(filas.map(b => b.dataset.id)).toEqual(['a1', 'a2']);
+    expect(filas[0].querySelector('.registrar__destino-desc').textContent).toBe('15 de dic · $33.100');
+    expect(filas[1].querySelector('.registrar__destino-nombre').textContent).toBe('Contrato o pagaré');
+    const vacia = div(htmlDocumentos({ fichas: [] }));
+    expect(vacia.querySelector('[data-action="escanear-ver-documento"]')).toBeNull();
+    expect(vacia.textContent).toMatch(/Aún no tienes documentos guardados/);
+  });
+
+  it('un documento: la primera página de un PDF, sus datos, descargar con su nombre y borrar', () => {
+    const d = div(htmlDocumento({ ficha: FICHA, imagen: 'data:image/jpeg;base64,AAAA', descarga: 'blob:http://x/1' }));
+    expect(d.querySelector('img').getAttribute('alt')).toBe('Primera página del documento');
+    const datos = [...d.querySelectorAll('.escaner__campo')].map(x => [x.querySelector('dt').textContent, x.querySelector('dd').textContent]);
+    expect(datos).toEqual([['Tipo', 'Recibo o factura'], ['Fecha', '15 de dic'], ['Total', '$33.100'], ['Guardado', '18 de dic'], ['Archivo', 'PDF, 350 KB']]);
+    const descargar = d.querySelector('a[download]');
+    expect(descargar.getAttribute('href')).toBe('blob:http://x/1');
+    expect(descargar.getAttribute('download')).toBe('factura.pdf');
+    expect(d.querySelector('[data-action="escanear-borrar-documento"]').dataset.id).toBe('a1');
+    expect(d.querySelector('pre').textContent).toBe('TOTAL 33.100');
+  });
+
+  it('un documento sin imagen ni texto no muestra huecos', () => {
+    const d = div(htmlDocumento({ ficha: { ...FICHA, mime: 'image/jpeg', texto: '', fecha: null, total: null }, imagen: null, descarga: 'blob:x' }));
+    expect(d.querySelector('img')).toBeNull();
+    expect(d.querySelector('details')).toBeNull();
+    expect([...d.querySelectorAll('dt')].map(x => x.textContent)).toEqual(['Tipo', 'Guardado', 'Archivo']);
   });
 });
