@@ -235,4 +235,5 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 225 | [Inflación y tasa de usura al día (reabre el ADR 004)](225-inflacion-y-usura-al-dia.md) | Propuesta o parcial |
 | 226 | [Proteger tus datos y arrancar bien (Etapa 1 de la nueva etapa de mejoras)](226-proteger-y-arrancar-bien.md) | Vigente |
 | 227 | [Primera cuenta e ingresos (Etapa 2 de la nueva etapa de mejoras)](227-primera-cuenta-e-ingresos.md) | Vigente |
+| 229 | [Tu letra y tus categorías (Etapa 3 de la nueva etapa de mejoras)](229-tu-letra-y-tus-categorias.md) | Vigente |
 | 230 | [Niveles de experiencia: Principiante, Intermedio y Avanzado](230-niveles-de-experiencia.md) | Propuesta o parcial |

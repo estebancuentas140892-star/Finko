@@ -143,3 +143,10 @@
   .fk-unidad  { white-space: nowrap; }
   .fk-balance { text-wrap: balance; }
 }
+
+/* ADR 229 D4: una categoría propia archivada no se ofrece; si el registro
+   que se edita ya la tiene, se ve elegida (regla de CAT.1c). En
+   utils porque las capas de captura e identidad pintan estas piezas después. */
+:is(.chip-cat, .teja-op)[data-archivada]:not(:has(input:checked)) {
+  display: none;
+}

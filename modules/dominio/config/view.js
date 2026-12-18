@@ -26,6 +26,8 @@ import { textoTasa } from '../../infra/monedas.js';
 import { estadoNube } from './nube.js';
 import { textoFamilia } from '../../ui/hoja-perfil.js';
 import { htmlCompartirFinko, puedeCompartir, enlaceFinko } from '../../ui/compartir-finko.js';
+import { TAMANOS_LETRA, letraGuardada, tamanoLetra } from '../../ui/letra.js';
+import { htmlCategorias, estadoCategorias } from './categorias-view.js';
 
 // ── FORMATO DE MONTOS EN CAPTURA (B4/R16) ────────────────────────
 //
@@ -49,10 +51,10 @@ export function renderPanelConfig() {
   if (!_enMovil()) {
     el.innerHTML = `
       ${_renderAvisoVigencia()}
-      ${_grupo('La app',      [_renderTema(), _renderCentavos(), _renderAtajos(), _renderNotificaciones(), _renderInstalarApp(), _renderActualizar()])}
+      ${_grupo('La app',      [_renderTema(), _renderLetra(), _renderCentavos(), _renderAtajos(), _renderNotificaciones(), _renderInstalarApp(), _renderActualizar()])}
       ${_grupo('Tu cuenta',   [_renderPerfil(), _renderNivel(), _renderBloqueo()])}
       ${_grupo('Familia',     [htmlFamilia(ninos(), hoy())])}
-      ${_grupo('Tus datos',   [htmlNube(estadoNube()), _renderDatos(), _renderTasasEnInternet()])}
+      ${_grupo('Tus datos',   [htmlNube(estadoNube()), _renderDatos(), htmlCategorias(), _renderTasasEnInternet()])}
       ${_grupo('Impuestos',   [_renderImpuestos()])}
       ${_grupo('Información', [_renderCompartir(), _renderLegal(), _renderAcercaDe()])}
     `;
@@ -82,11 +84,13 @@ export function renderPanelConfig() {
     ${_grupo('Tus datos', [
       _fila('nube', htmlNube(nube), _estadoNube(nube), { icono: 'cloud', aviso: nube.eleccion || nube.sesion?.porDecidir === true }),
       _fila('datos', _renderDatos(), respaldo, { icono: 'archive', aviso: _respaldoPideAtencion(S.config?.ultimoRespaldoISO) }),
+      _fila('categorias', htmlCategorias(), estadoCategorias(), { icono: 'gastos' }),
       _fila('impuestos', _renderImpuestos(), 'Opcional', { icono: 'percent' }),
       _fila('tasas', _renderTasasEnInternet(), _estadoValores(), { icono: 'transferencia' }),
     ])}
     ${_grupo('La app en este teléfono', [
       _filaTema(),
+      _fila('letra', _renderLetra(), tamanoLetra(letraGuardada()).nombre, { icono: 'letra' }),
       _fila('centavos', _renderCentavos(), S.config?.centavos === true ? 'Con centavos' : 'Redondeados', { icono: 'saldo' }),
       _fila('atajos', _renderAtajos(), S.config?.atajosTeclado !== false ? 'Activados' : 'Desactivados', { icono: 'key' }),
       _fila('recordatorios', _renderNotificaciones(), recordatorios, { icono: 'bell', aviso: recordatorios === 'Bloqueados en este dispositivo' }),
@@ -358,6 +362,31 @@ function _renderCentavos() {
           ? 'Ves y escribes valores como $5.000,60. En el teclado de Finko, la coma va donde estaba el 000.'
           : 'Los valores van redondeados, como $5.001. Enciéndelo si pagas o recibes valores con centavos.'}
       </p>
+    </section>`;
+}
+
+/**
+ * MEJ.3a (ADR 229 D1): "Tamaño de la letra", en este teléfono. Cuatro
+ * tamaños en botones y una muestra con una frase y una cifra de Finko; el
+ * cambio se ve en el acto en toda la app (ui/letra.js).
+ */
+function _renderLetra() {
+  const actual = letraGuardada();
+  const opciones = TAMANOS_LETRA.map(t => `
+          <label class="familia-segmento__op"><input class="sr-only" type="radio" name="letra" value="${t.id}" data-letra${t.id === actual ? ' checked' : ''} /><span>${_esc(t.nombre)}</span></label>`).join('');
+  return `
+    <section class="config-section config-section--letra" aria-labelledby="config-letra-title">
+      <h2 class="config-section__title" id="config-letra-title">Tamaño de la letra</h2>
+      <fieldset class="config-letra">
+        <legend class="sr-only">Tamaño de la letra</legend>
+        <div class="familia-segmento config-letra__opciones">${opciones}
+        </div>
+      </fieldset>
+      <div class="config-letra__muestra" aria-hidden="true">
+        <span class="config-letra__muestra-t">Tu dinero disponible hoy</span>
+        <span class="config-letra__muestra-cifra">$ 1.250.000</span>
+      </div>
+      <p class="form-hint">Vale solo en este teléfono. Si la letra del teléfono ya es grande, Finko no la agranda más para que todo quepa.</p>
     </section>`;
 }
 

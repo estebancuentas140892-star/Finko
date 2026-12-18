@@ -1336,8 +1336,10 @@ export function renderFormGasto({ sugerencias = true, categoriaFija = null } = {
   // visible (nativas + personalizadas TX.9b) y "Otra categoría" al final
   // revela los campos de categoría nueva, igual que antes.
   const personalizadas = S.categoriasPersonalizadas ?? [];
-  const chipCat = (valor, etiqueta, simbolo, checked = false) => `
-        <label class="chip-cat">
+  // ADR 229 D4: una propia archivada va con `data-archivada`: el CSS la
+  // esconde salvo que el gasto que se edita ya la tenga elegida.
+  const chipCat = (valor, etiqueta, simbolo, checked = false, archivada = false) => `
+        <label class="chip-cat"${archivada ? ' data-archivada' : ''}>
           <input type="radio" name="categoria" class="chip-cat__radio" value="${_esc(valor)}"${checked ? ' checked' : ''} />
           <svg class="icon" aria-hidden="true"><use href="#${_esc(simbolo)}"/></svg>
           <span class="chip-cat__label">${_esc(etiqueta)}</span>
@@ -1346,7 +1348,7 @@ export function renderFormGasto({ sugerencias = true, categoriaFija = null } = {
     ? chipCat(categoriaFija, categoriaFija, iconoDeCategoriaGasto(categoriaFija, personalizadas), true)
     : [
       ...CATEGORIAS_GASTO_USUARIO.map(c => chipCat(c, c, iconoDeCategoriaGasto(c, personalizadas))),
-      ...personalizadas.map(c => chipCat(c.nombre, c.nombre, iconoDeCategoriaGasto(c.nombre, personalizadas))),
+      ...personalizadas.map(c => chipCat(c.nombre, c.nombre, iconoDeCategoriaGasto(c.nombre, personalizadas), false, c.archivada === true)),
       chipCat(CATEGORIA_NUEVA_VALUE, 'Otra categoría', 'i-plus'),
     ].join('');
   const hintCategoriaFija = categoriaFija

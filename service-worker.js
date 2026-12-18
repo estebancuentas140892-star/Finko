@@ -10,7 +10,7 @@
  *     o los usuarios seguirán viendo la versión vieja.
  */
 
-const CACHE_NAME = 'finko-v953';
+const CACHE_NAME = 'finko-v957';
 
 // ── Assets críticos - si falla uno, el install falla (correcto) ───────────
 const CORE_ASSETS = [
@@ -95,6 +95,7 @@ const CORE_ASSETS = [
   './modules/infra/distribuir-pago.js',
   './modules/infra/animate.js',
   './modules/infra/cifra-que-cabe.js',
+  './modules/infra/categorias-propias.js',
   './modules/infra/notificaciones.js',
   './modules/infra/sw-register.js',
   './modules/infra/actualizacion.js',
@@ -158,6 +159,7 @@ const CORE_ASSETS = [
   './modules/ui/primeros-pasos.js',
   './modules/ui/hoja-perfil.js',
   './modules/ui/compartir-finko.js',
+  './modules/ui/letra.js',
   './modules/ui/orientacion.js',
   './modules/ui/registrar.js',
   './modules/ui/install-prompt.js',
@@ -244,6 +246,8 @@ const CORE_ASSETS = [
   './modules/dominio/config/bloqueo.js',
   './modules/dominio/config/familia.js',
   './modules/dominio/config/familia-view.js',
+  './modules/dominio/config/categorias.js',
+  './modules/dominio/config/categorias-view.js',
   './modules/dominio/config/nube.js',
   './modules/dominio/config/nube-view.js',
 

@@ -5,6 +5,7 @@
 import { EventBus } from '../core/state.js';
 import { updSaldo } from '../infra/render.js';
 import { seccionDelHash } from '../infra/router.js';
+import { initLetra } from './letra.js';
 
 const THEME_KEY    = 'fk_theme';
 const LIGHT_CLASS  = 'light-theme';
@@ -569,6 +570,8 @@ export function initShell() {
   // de oscuro a claro en cada apertura) y, con la página oculta o el hilo
   // ocupado, la transición se abortaba con error en consola (PERF.11).
   _ponerTema(saved === 'light', { alArrancar: true });
+  // MEJ.3a (ADR 229 D1): la letra de este teléfono, antes del primer pintado.
+  initLetra();
 
   // El primario de la barra (INT.1e) puede quedar desactualizado sin
   // navegar: Deudas oculta "+ Nueva deuda" al saldar la última, Límites
