@@ -273,6 +273,11 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  *                                       `fechaCreacion` para desde cuándo hay vencimientos y
  *                                       para el ciclo; `diaPago` sale de ella. null o ausente:
  *                                       cuenta desde el alta, como antes. Sin migración.
+ * @property {string|null} [fechaFin]    ETP.1 (ADR 235): solo tipo='fijo'. 'YYYY-MM-DD' del
+ *                                       último pago: después no hay vencimientos. Ausente: sin fin.
+ * @property {Array<{desde:string, hasta:string|null}>} [pausas] ETP.1 (ADR 235): solo
+ *                                       tipo='fijo'. Días sin vencimientos; `hasta` null es
+ *                                       "hasta que lo reactives". Ausente: ninguna. Sin migración.
  *
  * @property {number} [monto]            COP. Cuota fija mensual. Solo para tipo='fijo'.
  * @property {string|null} [moneda]     MON.1 (ADR 222), solo tipo='fijo': ISO 4217 del

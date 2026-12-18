@@ -1,10 +1,12 @@
 # Ficha de contexto: Gastos
 
-> Revisado: 2026-12-17 (INT.1 e INT.2).
+> Revisado: 2026-12-18 (ETP.1).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md).
 
 > El registro de un gasto (el formulario, la confirmación tras guardar y "Repetir") vive en [`gastos-registro.md`](gastos-registro.md), partida el 2026-11-19 (GAS.9a) por el techo de 40 KB.
+
+> Pausar, reactivar y el último pago de un gasto fijo (ETP.1) viven en [`gastos-fijos.md`](gastos-fijos.md), nueva el 2026-12-18 porque esta ficha ya pasaba el techo.
 
 ---
 

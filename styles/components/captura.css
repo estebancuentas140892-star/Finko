@@ -3076,6 +3076,15 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
 .ficha-fijo__pago-sub { overflow: hidden; color: var(--fk-text-secondary); font-size: 0.8125rem; text-overflow: ellipsis; white-space: nowrap; }
 .ficha-fijo__pago-monto { flex: none; color: var(--fk-text-primary); font-family: var(--fk-font-display); font-size: 0.9375rem; font-weight: var(--fk-font-bold); font-variant-numeric: tabular-nums; }
 .ficha-fijo__acciones { display: flex; flex-direction: column; gap: 8px; }
+/* ETP.1 (ADR 235): pausar o terminar el fijo, bajo sus acciones. */
+.ficha-fijo__etapas { display: flex; flex-direction: column; gap: var(--fk-space-2); margin-top: var(--fk-space-4); padding: var(--fk-space-4); border: 1px solid var(--fk-border-subtle); border-radius: var(--fk-radius-lg); }
+.ficha-fijo__etapas-t { margin: 0; font-size: var(--fk-text-base); font-weight: var(--fk-font-bold); color: var(--fk-text-primary); }
+.ficha-fijo__etapas-estado, .ficha-fijo__etapas-sub { margin: 0; color: var(--fk-text-secondary); font-size: var(--fk-text-sm); }
+.ficha-fijo__etapa-btn { width: 100%; }
+.ficha-fijo__pausas { margin: 0; padding: 0; list-style: none; }
+.ficha-fijo__pausa { display: flex; align-items: center; justify-content: space-between; gap: var(--fk-space-2); color: var(--fk-text-primary); font-size: var(--fk-text-sm); }
+.ficha-fijo__etapas-abrir { min-height: 44px; padding: 0; border: 0; background: none; text-align: left; color: var(--fk-text-accent); font: inherit; font-weight: var(--fk-font-semibold); cursor: pointer; }
+.ficha-fijo__etapas-mas:not([hidden]) { display: flex; flex-direction: column; gap: var(--fk-space-2); }
 /* Con meses sin pagar, cuántos y desde cuándo (GAS.12b), sobre los pagos. */
 .ficha-fijo__vencido { margin: 0; padding: 10px 14px; border-radius: 14px; background: var(--fk-danger-bg); color: var(--fk-danger-text); font-size: 0.875rem; font-weight: var(--fk-font-semibold); }
 .ficha-fijo__registrar { width: 100%; min-height: 52px; border-radius: var(--fk-radius-full); font-size: 1rem; font-weight: var(--fk-font-bold); }
@@ -5776,6 +5785,8 @@ button.calf__mes:focus-visible { outline: 2px solid var(--fk-border-focus); outl
 /* La ✕ sobre la tarjeta: al desplazar la hoja, la tarjeta (que aísla su
    pintura) pasaba por encima y la tapaba. */
 .detalle-fila:has(.meta-ficha) .mas-sheet__close { z-index: 2; }
+/* ETP.1 (ADR 235): la ficha del fijo con "Pausar o terminar" abierto se desplaza; su papel no tapa la X. */
+.detalle-fila:has(.ficha-fijo__etapas) .mas-sheet__close { z-index: 2; }
 
 /* AHO.4d (ADR 216 D6): activar y ajustar el fondo. El fondo se mide en
    tiempo: la tarjeta dibuja los meses que quieres cubrir y los llena con lo

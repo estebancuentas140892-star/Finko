@@ -17,8 +17,9 @@ import { S } from '../../../core/state.js';
 import { f, esc as _esc, hoy, formateadorFecha, fechaLegible } from '../../../infra/utils.js';
 import { SALDO_MASCARA_CUENTA } from '../../../infra/render.js';
 import { tasaEADe, estadoPagoMes, vencidosSinPagar, esTarjetaOperable, avanceDeDeuda } from '../logic.js';
-import { situacionDelFijo } from '../../../infra/vencimientos.js';
-import { tejaCompromiso } from './lista.js';
+import { situacionDelFijo, etapaDelFijo, pausasDelFijo } from '../../../infra/vencimientos.js';
+import { proximoPagoParaSaltar } from '../logic.js';
+import { tejaCompromiso, textoEtapaFijo } from './lista.js';
 import { montosOcultos } from '../../../infra/privacidad.js';
 import { datosDePago, nombreDatoPago, textoLlave } from '../../../infra/llaves.js';
 import { esFijoEnOtraMoneda, textoEnMoneda, infoMoneda } from '../../../infra/monedas.js';
@@ -195,6 +196,60 @@ function _fechasDelFijo(c) {
     sit.inicio && ['Desde', _esc(fechaLegible(sit.inicio))],
     ['Último pago', sit.ultimoPago ? _esc(fechaLegible(sit.ultimoPago)) : 'Todavía ninguno'],
   ].filter(Boolean);
+}
+
+/**
+ * "Pausar o terminar" en la ficha del fijo (ETP.1, ADR 235 D3 a D6): la
+ * etapa de hoy y su acción a la mano (reactivar, saltar el próximo pago),
+ * las pausas que vienen con "Quitar" y, plegado, pausar por fechas y el
+ * último pago. Los campos se leen al tocar el botón, desde su sección.
+ * @param {import('../../../core/state.js').Compromiso} c
+ * @returns {string}
+ */
+function _htmlEtapas(c) {
+  const id = _esc(c.id);
+  const hoyIso = hoy();
+  const e = etapaDelFijo(c, hoyIso);
+  const btn = (accion, texto, clase = 'btn btn-secondary', extra = '') => `
+        <button type="button" class="${clase} ficha-fijo__etapa-btn" data-dom="compromisos" data-action="${accion}" data-id="${id}"${extra}>${texto}</button>`;
+  const saltar = e.estado === 'activo' ? proximoPagoParaSaltar(c, hoyIso) : null;
+  const principal = e.estado === 'pausado' ? btn('fijo-reactivar', 'Reactivar ahora', 'btn btn-primary')
+    : e.estado === 'terminado' ? btn('fijo-quitar-fin', 'Volver a pagarlo', 'btn btn-primary')
+    : saltar ? btn('fijo-saltar', `Saltar el pago del ${_esc(fechaLegible(saltar))}`, 'btn btn-secondary', ` data-fecha="${_esc(saltar)}"`)
+    : '';
+  const programadas = pausasDelFijo(c).filter(p => p.desde > hoyIso).map(p => `
+        <li class="ficha-fijo__pausa">
+          <span>${p.hasta === p.desde ? `El ${_esc(fechaLegible(p.desde))}` : p.hasta ? `Del ${_esc(fechaLegible(p.desde))} al ${_esc(fechaLegible(p.hasta))}` : `Desde el ${_esc(fechaLegible(p.desde))}, sin fecha final`}</span>
+          <button type="button" class="btn btn-ghost" data-dom="compromisos" data-action="fijo-quitar-pausa" data-id="${id}" data-desde="${_esc(p.desde)}"
+                  aria-label="Quitar la pausa que empieza el ${_esc(fechaLegible(p.desde))}">Quitar</button>
+        </li>`).join('');
+  const estado = textoEtapaFijo(c) || 'Se paga sin pausas';
+  return `
+    <section class="ficha-fijo__etapas" aria-labelledby="ficha-fijo-etapas-t">
+      <h3 class="ficha-fijo__etapas-t" id="ficha-fijo-etapas-t">Pausar o terminar</h3>
+      <p class="ficha-fijo__etapas-estado">${_esc(estado)}.</p>${principal}${programadas ? `
+      <p class="ficha-fijo__etapas-sub">Pausas programadas</p>
+      <ul class="ficha-fijo__pausas">${programadas}
+      </ul>` : ''}
+      <button type="button" class="ficha-fijo__etapas-abrir" data-dom="compromisos" data-action="fijo-etapas-mas"
+              aria-expanded="false" aria-controls="ficha-fijo-etapas-mas">Pausar por fechas o ponerle un último pago</button>
+      <div class="ficha-fijo__etapas-mas" id="ficha-fijo-etapas-mas" hidden>
+        <div class="form-group">
+          <label for="fijo-pausa-desde" class="label">Pausar desde</label>
+          <input id="fijo-pausa-desde" class="input" type="date" value="${_esc(hoyIso)}" />
+        </div>
+        <div class="form-group">
+          <label for="fijo-pausa-hasta" class="label">Hasta <span class="form-optional">Opcional</span></label>
+          <input id="fijo-pausa-hasta" class="input" type="date" aria-describedby="fijo-pausa-ayuda" />
+          <p class="form-hint" id="fijo-pausa-ayuda">Sin fecha final, queda en pausa hasta que lo reactives. En la pausa no vence ni te avisa.</p>
+        </div>${btn('fijo-pausar', 'Pausar')}
+        <div class="form-group">
+          <label for="fijo-fecha-fin" class="label">Último pago</label>
+          <input id="fijo-fecha-fin" class="input" type="date" value="${_esc(e.fin ?? '')}" aria-describedby="fijo-fin-ayuda" />
+          <p class="form-hint" id="fijo-fin-ayuda">Después de esta fecha deja de vencer. Su historia se queda en Movimientos.</p>
+        </div>${btn('fijo-fin', 'Guardar el último pago')}${e.fin && e.estado !== 'terminado' ? btn('fijo-quitar-fin', 'Quitar el último pago', 'btn btn-ghost') : ''}
+      </div>
+    </section>`;
 }
 
 /**
@@ -498,7 +553,8 @@ export function htmlDetalleFijo(c, { prefijoMes }) {
     }).join('')}
     </ul>`;
 
-  const registrar = pagado ? '' : `
+  // ETP.1 (ADR 235 D2): en pausa o terminado no hay pago que registrar.
+  const registrar = pagado || etapaDelFijo(c, hoy()).estado !== 'activo' ? '' : `
     <button type="button" class="btn btn-primary ficha-fijo__registrar detalle-fila__accion" data-dom="compromisos"
             data-action="registrar-abrir" data-target-action="agenda-marcar-pagado-fijo" data-id="${id}" data-mes="${_esc(prefijoMes)}">Registrar el pago de ${_esc(mes)}</button>`;
   const vencido = prefijoMes === hoy().slice(0, 7)
@@ -548,5 +604,5 @@ export function htmlDetalleFijo(c, { prefijoMes }) {
     <p class="ficha__pista ficha-fijo__pista" aria-hidden="true">Toca un dato para cambiarlo.</p>${vencido ? `
     <p class="detalle-fila__cuando ficha-fijo__vencido">${_esc(nPend > 1 ? cuandoCompromiso(c, prefijoMes).split(' · ')[0] : cuandoCompromiso(c, prefijoMes))}</p>` : ''}${listaPagos}
     <div class="detalle-fila__acciones ficha-fijo__acciones">${registrar}${porFuera}${verPagos}
-    </div>`;
+    </div>${_htmlEtapas(c)}`;
 }
