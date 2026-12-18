@@ -14,7 +14,7 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### fix(tesoreria): OJO.2, el ojo de Mis cuentas tapa en el teléfono · 2026-12-18
 
-[ADR 166](DECISIONS/166-un-ojo-por-seccion.md), ficha [mis-cuentas](contexto/mis-cuentas.md). Reporte de Linay desde un iPhone: el ojo se encendía y los saldos seguían a la vista.
+[ADR 166](DECISIONS/166-un-ojo-por-seccion.md), ficha [mis-cuentas](contexto/mis-cuentas.md). Reportado desde un iPhone: el ojo se encendía y los saldos seguían a la vista.
 - **Causa:** bajo 1024 px el ojo es el del encabezado (`bloque-saldo-visibilidad`), que guarda y llama a `renderAll()`. Mis cuentas no estaba en los renders registrados, así que la sección no se repintaba. Pasaba en cualquier teléfono, no solo iPhone; en escritorio el ojo del hero tiene su propia acción y funcionaba.
 - **También tapa** "Reparte tus $X", el monto de cada grupo y la tarjeta del 4x1000 (lo que costó y los gastos que lo causan), que quedaban sin máscara aun con la sección repintada.
 - Revisadas las demás secciones con ojo en el teléfono: repintan bien.
