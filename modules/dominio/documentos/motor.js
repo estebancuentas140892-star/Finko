@@ -5,7 +5,9 @@
  *
  * - **Foto**: se abre respetando la orientación de la cámara, se lleva al
  *   tamaño que dice `imagen.js`, se pasa a gris con el contraste estirado y
- *   Tesseract.js la lee en su propio Web Worker (la pantalla no se congela).
+ *   ahí se busca el QR. Para el OCR (LEC.6a) se recorta el papel y se limpia
+ *   (`limpiarParaLeer`: sombras, tinta desteñida, trazos); Tesseract.js la
+ *   lee en su propio Web Worker (la pantalla no se congela).
  * - **PDF**: pdf.js saca el texto que el PDF trae adentro (una factura
  *   electrónica lo trae: no hace falta OCR y no hay errores de lectura). Si no
  *   trae texto (un PDF escaneado), sus primeras páginas se dibujan y van al OCR.
@@ -22,7 +24,10 @@
  * `cancelado`, `motor`).
  */
 
-import { tamanoParaLeer, aGrises, rangoDeLuz, estirarContraste, evaluarCalidad } from './imagen.js';
+import {
+  tamanoParaLeer, aGrises, rangoDeLuz, estirarContraste, evaluarCalidad, zonaDelPapel, limpiarParaLeer, modoDePagina,
+  escalaPorLetra,
+} from './imagen.js';
 
 // ── RUTAS ────────────────────────────────────────────────────────
 
@@ -230,11 +235,13 @@ function _conTiempo(promesa, ms, alVencer) {
   return Promise.race([promesa, vence]).finally(() => clearTimeout(t));
 }
 
-async function _ocrDeCanvas(canvas, alProgreso, senal) {
+async function _ocrDeCanvas(canvas, alProgreso, senal, { modo = '3' } = {}) {
   if (senal?.aborted) throw new ErrorLector('cancelado');
   const w = await _obtenerOcr();
   _alProgreso = alProgreso;
   try {
+    // LEC.6a: un tiquete se lee como una sola columna (`modoDePagina`).
+    await w.setParameters({ tessedit_pageseg_mode: modo });
     const lectura = _conTiempo(w.recognize(canvas, { rotateAuto: true }), TIEMPO_MAXIMO_MS, () => { cerrarLector(); });
     const cancelar = new Promise((_, rechazar) => {
       senal?.addEventListener('abort', () => { cerrarLector(); rechazar(new ErrorLector('cancelado')); }, { once: true });
@@ -351,7 +358,50 @@ function _prepararParaLeer(fuente) {
   const calidad = evaluarCalidad({ gris, ancho, alto, ladoOriginal: Math.max(original.ancho, original.alto) });
   estirarContraste(img.data, gris, rangoDeLuz(gris));
   ctx.putImageData(img, 0, 0);
-  return { canvas: c, calidad };
+  return { canvas: c, calidad, gris, ancho, alto };
+}
+
+/**
+ * LEC.6a: el papel recortado (si la foto trae fondo) y limpio, en un canvas
+ * propio para el OCR. Se dibuja otra vez desde la foto original: recortar
+ * el canvas ya achicado perdería detalle.
+ * @returns {{ canvas: HTMLCanvasElement, modo: '3'|'4' }}
+ */
+function _limpiarParaOcr(fuente, { gris, ancho, alto }) {
+  const original = _dimensiones(fuente);
+  const zona = zonaDelPapel(gris, ancho, alto);
+  const f = original.ancho / ancho;
+  const sx = zona ? Math.round(zona.x * f) : 0;
+  const sy = zona ? Math.round(zona.y * f) : 0;
+  const sw = zona ? Math.min(original.ancho - sx, Math.round(zona.ancho * f)) : original.ancho;
+  const sh = zona ? Math.min(original.alto - sy, Math.round(zona.alto * f)) : original.alto;
+  const dibujar = (ancho2, alto2) => {
+    const c = _canvas(ancho2, alto2);
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(fuente, sx, sy, sw, sh, 0, 0, ancho2, alto2);
+    const img = ctx.getImageData(0, 0, ancho2, alto2);
+    return { c, ctx, img, limpio: limpiarParaLeer(aGrises(img.data), ancho2, alto2) };
+  };
+  let medida = tamanoParaLeer(sw, sh);
+  let hecho = dibujar(medida.ancho, medida.alto);
+  // Letra chica (un tiquete angosto): se agranda y se limpia otra vez.
+  const e = escalaPorLetra(hecho.limpio.letra, Math.max(medida.ancho, medida.alto));
+  if (e > 1) {
+    _soltar(hecho.c);
+    medida = { ancho: Math.round(medida.ancho * e), alto: Math.round(medida.alto * e) };
+    hecho = dibujar(medida.ancho, medida.alto);
+  }
+  const { c, ctx, img } = hecho;
+  const limpio = hecho.limpio.gris;
+  for (let i = 0, j = 0; j < limpio.length; i += 4, j++) {
+    img.data[i] = limpio[j];
+    img.data[i + 1] = limpio[j];
+    img.data[i + 2] = limpio[j];
+    img.data[i + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  return { canvas: c, modo: modoDePagina(medida.ancho, medida.alto) };
 }
 
 function _soltar(canvas) {
@@ -367,14 +417,21 @@ async function _leerImagen(archivo, alProgreso, senal) {
   if (!(ancho > 0 && alto > 0)) throw new ErrorLector('formato');
   const vista = _vistaPrevia(fuente);
   alProgreso?.({ etapa: 'preparando', avance: 0, vista });
-  const { canvas, calidad } = _prepararParaLeer(fuente);
-  fuente.close?.();
+  // Un respiro para que "Preparando" se pinte antes del trabajo pesado.
+  await new Promise(r => setTimeout(r, 0));
+  const preparado = _prepararParaLeer(fuente);
+  let limpio = null;
   try {
-    const qr = await _buscarQr(canvas);
-    const { texto, confianza } = await _ocrDeCanvas(canvas, alProgreso, senal);
-    return { fuente: 'imagen', texto, confianza, qr, vista, calidad, paginas: 1 };
+    limpio = _limpiarParaOcr(fuente, preparado);
+    fuente.close?.();
+    const qr = await _buscarQr(preparado.canvas);
+    _soltar(preparado.canvas);
+    const { texto, confianza } = await _ocrDeCanvas(limpio.canvas, alProgreso, senal, { modo: limpio.modo });
+    return { fuente: 'imagen', texto, confianza, qr, vista, calidad: preparado.calidad, paginas: 1 };
   } finally {
-    _soltar(canvas);
+    fuente.close?.();
+    _soltar(preparado.canvas);
+    _soltar(limpio?.canvas);
   }
 }
 

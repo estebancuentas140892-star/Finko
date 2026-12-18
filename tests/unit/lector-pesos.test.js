@@ -97,6 +97,16 @@ describe('buscarFechas() y leerFecha()', () => {
   it('todas las fechas de un periodo, en orden', () => {
     expect(buscarFechas('Periodo facturado: 01/11/2026 al 30/11/2026').map(f => f.iso)).toEqual(['2026-11-01', '2026-11-30']);
   });
+
+  it('el mes en letras y luego día/año, como en las cuentas de servicios (LEC.6a)', () => {
+    expect(leerFecha('FECHA DE FACTURA: Dic 01/26')).toBe('2026-12-01');
+    expect(leerFecha('FORMA DE PAGO Efectivo Dic 15/2026')).toBe('2026-12-15');
+    expect(buscarFechas('PERIODO DE FACTURACIÓN: Dic 01/26 - Dic 31/26').map(f => f.iso)).toEqual(['2026-12-01', '2026-12-31']);
+  });
+
+  it('los meses de un histórico (mes/año) no son fechas (LEC.6a)', () => {
+    expect(buscarFechas('NOV/25 MAY/26 JUN/26 JUL/26 AGO/26')).toEqual([]);
+  });
 });
 
 describe('buscarHoras()', () => {

@@ -20,6 +20,7 @@ import {
   limpiarTexto, buscarMontos, buscarFechas, buscarHoras, leerNit, leerMonto, leerFecha, pareceTelefono,
 } from '../../infra/lector-pesos.js';
 import { resolverMarca, marcaPorId } from '../../infra/marcas.js';
+import { TAGS_CATEGORIA_AGENDA } from '../../core/constants.js';
 
 /**
  * @typedef {'alta'|'media'|'baja'} Confianza
@@ -85,13 +86,26 @@ function _valorDeRotulo(lineas, rx, { desde = 0 } = {}) {
 }
 
 /** El último monto de una línea, o de la siguiente si la línea es solo el rótulo. */
-function _montoDeLinea(lineas, k, { siguiente = true } = {}) {
-  const propios = buscarMontos(lineas[k].t).filter(m => m.fuerte || m.valor >= 100);
-  if (propios.length) return { monto: propios.at(-1), linea: lineas[k].t };
+function _montoDeLinea(lineas, k, { siguiente = true, desde = 0, fuerte = false } = {}) {
+  const util = m => m.fuerte || m.valor >= 100;
+  const linea = lineas[k].t;
+  // LEC.6a: el monto del rótulo va después de él; lo de antes es de otra
+  // columna que el PDF pegó en la misma línea.
+  const despues = buscarMontos(linea.slice(desde)).filter(util);
+  if (despues.length) return { monto: despues.at(-1), linea };
   const sig = lineas[k + 1];
-  if (!siguiente || !sig || /[A-Z]{3,}/.test(sig.n.replace(/\b(?:COP|USD)\b/g, ''))) return null;
-  const ajenos = buscarMontos(sig.t).filter(m => m.fuerte || m.valor >= 100);
-  return ajenos.length ? { monto: ajenos.at(-1), linea: `${lineas[k].t} ${sig.t}` } : null;
+  if (siguiente && sig) {
+    const ajenos = buscarMontos(sig.t).filter(util);
+    const conLetras = /[A-Z]{3,}/.test(sig.n.replace(/\b(?:COP|USD)\b/g, ''));
+    // Con letras, la línea de abajo suele ser de otro rótulo. Un rótulo
+    // fuerte ("Total a pagar") que quedó solo al final de su línea sí toma
+    // el monto con signo de pesos de abajo, si no es de otra cosa.
+    const deAbajo = !conLetras ? ajenos
+      : fuerte && !_NO_TOTAL.test(sig.n) ? ajenos.filter(m => m.texto.startsWith('$')) : [];
+    if (deAbajo.length) return { monto: deAbajo.at(-1), linea: `${linea} ${sig.t}` };
+  }
+  const antes = desde ? buscarMontos(linea.slice(0, desde)).filter(util) : [];
+  return antes.length ? { monto: antes.at(-1), linea } : null;
 }
 
 const _campo = (valor, confianza, linea) => ({ valor, confianza, linea });
@@ -101,15 +115,33 @@ const _campo = (valor, confianza, linea) => ({ valor, confianza, linea });
 const _SENALES = {
   contrato: /\b(?:PAGARE|CONTRATO DE|CLAUSULA|ARRENDADOR|ARRENDATARIO|EL DEUDOR|LOS DEUDORES|ACREEDOR|CODEUDOR|OTROSI|EL SUSCRITO|FIADOR)\b/g,
   comprobante: /\b(?:TRANSFERENCIA|TRANSFERISTE|ENVIO EXITOSO|ENVIASTE|PAGO EXITOSO|TRANSACCION EXITOSA|PRODUCTO ORIGEN|PRODUCTO DESTINO|CUENTA ORIGEN|CUENTA DESTINO|VALOR ENVIADO|COMPROBANTE)\b/g,
-  cuenta: /\b(?:PAGUE HASTA|FECHA LIMITE|PAGO OPORTUNO|REFERENCIA DE PAGO|PERIODO FACTURADO|E\.?S\.?P\.?|SUSPENSION|CUENTA DE COBRO|LECTURA ACTUAL)\b/g,
+  cuenta: /\b(?:PAGUE HASTA|PAGAR ANTES DE|FECHA LIMITE|PAGO OPORTUNO|REFERENCIA DE PAGO|PERIODO FACTURADO|PERIODO DE FACTURACION|E\.?S\.?P\.?|SUSPENSION|CUENTA DE COBRO|LECTURA ACTUAL)\b/g,
   recibo: /\b(?:SUBTOTAL|SUB TOTAL|IVA|INC|FACTURA|POS|CAMBIO|EFECTIVO|PROPINA|TIQUETE|TICKET|RECIBO|FORMA DE PAGO|MEDIO DE PAGO|CANT)\b/g,
 };
+
+/**
+ * LEC.6a: lo que solo trae una cuenta por pagar, por clases: hasta cuándo
+ * pagar, con qué referencia, qué periodo cobra y de qué servicio. Con dos
+ * clases distintas es cuenta, aunque diga FACTURA e IVA muchas veces, como
+ * toda factura electrónica. Ninguna empresa en particular: son los rótulos
+ * de cualquier cuenta del país.
+ */
+const _CLASES_CUENTA = [
+  /\b(?:PAGUE?\s+HASTA|PAGAR\s+(?:ANTES|HASTA)|FECHA\s+LIMITE|PAGO\s+OPORTUNO)\b/,
+  /\bREFERENCIA\s+(?:DE\s+)?PAGO\b/,
+  /\b(?:PERIODO\s+(?:FACTURADO|DE\s+FACTURACION|DE\s+CONSUMO)|LECTURA\s+ACTUAL|DIAS\s+FACTURADOS)\b/,
+  /\b(?:E\.?S\.?P\b|ESTRATO\b|SUSPENSION\b|RECONEXION\b)/,
+];
 
 function _tipo(n) {
   const cuenta = (rx) => (n.match(rx) ?? []).length;
   const c = Object.fromEntries(Object.entries(_SENALES).map(([k, rx]) => [k, cuenta(rx)]));
-  if (c.contrato >= 2) return 'contrato';
+  // LEC.6a: una factura de servicios cita su "Contrato de Condiciones
+  // Uniformes" y alguna cláusula; es contrato solo si eso pesa más que todo
+  // lo de cuenta y de recibo junto.
+  if (c.contrato >= 2 && c.contrato > c.cuenta + c.recibo) return 'contrato';
   if (c.comprobante >= 1 && c.comprobante > c.recibo) return 'comprobante';
+  if (_CLASES_CUENTA.filter(rx => rx.test(n)).length >= 2) return 'cuenta';
   if (c.cuenta >= 2 && c.cuenta >= c.recibo) return 'cuenta';
   if (c.recibo >= 1 || c.cuenta >= 1) return c.cuenta > c.recibo ? 'cuenta' : 'recibo';
   return 'desconocido';
@@ -197,16 +229,22 @@ function _candidatosTotal(lineas) {
     if (_NO_TOTAL.test(l.n)) return;
     const regla = _ROTULOS_TOTAL.find(([rx]) => rx.test(l.n));
     if (!regla) return;
-    const h = _montoDeLinea(lineas, k);
+    const m = regla[0].exec(l.n);
+    // `n` y `t` miden lo mismo salvo con letras ya descompuestas: ahí, toda la línea.
+    const desde = l.n.length === l.t.length ? m.index + m[0].length : 0;
+    const h = _montoDeLinea(lineas, k, { desde, fuerte: regla[1] >= 10 });
     if (h) candidatos.push({ valor: h.monto.valor, puntos: regla[1], k, linea: h.linea, simbolo: h.monto.texto.startsWith('$') });
   });
   return candidatos;
 }
 
-function _total(lineas, { subtotal, impuestos, propina, productos, qr, fuente }) {
+function _total(lineas, { subtotal, impuestos, propina, productos, qr, fuente, tipo }) {
   const candidatos = _candidatosTotal(lineas);
   if (!candidatos.length) return _totalSinRotulo(lineas);
-  const mejor = candidatos.reduce((a, b) => (b.puntos > a.puntos || (b.puntos === a.puntos && b.k > a.k) ? b : a));
+  // LEC.6a: una cuenta trae un "total a pagar" por servicio y uno de todo;
+  // el de todo es el mayor. En un recibo manda el último.
+  const desempate = tipo === 'cuenta' ? (a, b) => b.valor > a.valor : (a, b) => b.k > a.k;
+  const mejor = candidatos.reduce((a, b) => (b.puntos > a.puntos || (b.puntos === a.puntos && desempate(a, b)) ? b : a));
   const valor = mejor.valor;
   const sumaImpuestos = impuestos.reduce((s, i) => s + i.valor, 0);
   const sumaProductos = productos.reduce((s, p) => s + p.valor, 0);
@@ -243,6 +281,25 @@ function _totalSinRotulo(lineas) {
 const _ROTULO_FECHA = /\b(?:FECHA|EMITIDA|EXPEDIDA|EMISION|EXPEDICION)\b/;
 const _ROTULO_VENCE = /\b(?:PAGUE?\s+HASTA|PAGAR\s+(?:ANTES|HASTA)|FECHA\s+(?:LIMITE|DE\s+VENCIMIENTO|MAXIMA|DE\s+PAGO(?:\s+OPORTUNO)?)|PAGO\s+OPORTUNO|VENCE|VENCIMIENTO|LIMITE\s+DE\s+PAGO|SUSPENSION)\b/;
 const _ROTULO_PERIODO = /\b(?:PERIODO|DESDE|CORTE|LECTURA|NACIMIENTO|EXPEDICION\s+DEL\s+DOCUMENTO)\b/;
+/** LEC.6a: "Fecha inicial", "Fecha final", "Fecha de corte": bordes de un periodo, no la fecha del documento. */
+const _FECHA_DE_PERIODO = /\bFECHA\s+(?:INICIAL|FINAL|DE\s+INICIO|DE\s+CORTE|DE\s+LECTURA|DE\s+SUSPENSION)\b/;
+/**
+ * LEC.6a: la resolución de facturación de la DIAN ("Res. 1876... de
+ * 2025/07/30", "Vigencia: 2025/07/30-2027/07/30", "Rango: ...") trae fechas
+ * que no son la de la compra.
+ */
+const _ROTULO_RESOLUCION = /\b(?:RES|RESOL|RESOLUCION|VIGENCIA|VIGENTE|RANGO|AUTORIZACION|AUTORIZADA|HABILITACION|HABILITA)\b/;
+
+/**
+ * LEC.6a: el rótulo cierra su línea ("Pagar antes de:", "Fecha"), así que la
+ * fecha viene abajo. En medio de una frase ("...la fecha de vencimiento. Si
+ * no realizas el pago...") no espera ninguna.
+ */
+function _alFinal(n, rx) {
+  let fin = -1;
+  for (const m of n.matchAll(new RegExp(rx.source, 'g'))) fin = m.index + m[0].length;
+  return fin >= 0 && n.slice(fin).trim().length <= 12;
+}
 
 function _sumarDias(iso, dias) {
   const d = new Date(`${iso}T12:00:00Z`);
@@ -254,15 +311,17 @@ function _fechas(lineas, hoyISO) {
   const fechas = [];
   const vencimientos = [];
   lineas.forEach((l, k) => {
+    if (_FECHA_DE_PERIODO.test(l.n)) return;
     let halladas = buscarFechas(l.t);
     let linea = l.t;
-    if (!halladas.length && (_ROTULO_FECHA.test(l.n) || _ROTULO_VENCE.test(l.n)) && lineas[k + 1]) {
+    if (!halladas.length && (_alFinal(l.n, _ROTULO_FECHA) || _alFinal(l.n, _ROTULO_VENCE)) && lineas[k + 1]) {
       halladas = buscarFechas(lineas[k + 1].t);
       linea = `${l.t} ${lineas[k + 1].t}`;
     }
     if (!halladas.length) return;
     if (_ROTULO_VENCE.test(l.n)) { vencimientos.push({ iso: halladas[0].iso, linea, k }); return; }
     if (_ROTULO_PERIODO.test(l.n) && !/\bFECHA\b/.test(l.n)) return;
+    if (_ROTULO_RESOLUCION.test(l.n)) return;
     for (const f of halladas) fechas.push({ iso: f.iso, linea, k, rotulo: _ROTULO_FECHA.test(l.n) });
   });
 
@@ -322,6 +381,29 @@ function _establecimiento(lineas) {
   const antesDelNit = candidatos.find(({ k }) => k === kNit - 1);
   if (antesDelNit) return { establecimiento: _campo(antesDelNit.l.t, 'media', antesDelNit.l.t), marcaId: null };
   return { establecimiento: _campo(candidatos[0].l.t, 'baja', candidatos[0].l.t), marcaId: null };
+}
+
+/** Las clases de empresa que mandan una cuenta cada mes: las de los gastos fijos de Agenda. */
+const _CLASES_QUE_COBRAN = new Set(Object.values(TAGS_CATEGORIA_AGENDA).flat());
+
+/**
+ * LEC.6a: en una cuenta el nombre de la empresa no siempre va arriba (el
+ * texto de un PDF sale en el orden de sus columnas) y la razón social no es
+ * el nombre que la gente conoce ("COMCEL S.A." es Claro). Se busca en todo
+ * el documento la empresa conocida que manda cuentas y que más se nombra.
+ */
+function _empresaQueCobra(lineas) {
+  const cuenta = new Map();
+  for (const l of lineas) {
+    const marca = resolverMarca(l.t);
+    if (!marca?.categorias?.some(c => _CLASES_QUE_COBRAN.has(c))) continue;
+    const previo = cuenta.get(marca.id);
+    cuenta.set(marca.id, { marca, n: (previo?.n ?? 0) + 1, l0: previo?.l0 ?? l });
+  }
+  // Su nombre sale varias veces (encabezado, canales, pie); una mención
+  // suelta puede ser otra cosa ("claro" también es una palabra).
+  const mejor = [...cuenta.values()].filter(c => c.n >= 2).sort((a, b) => b.n - a.n)[0];
+  return mejor ? { establecimiento: _campo(mejor.marca.nombre ?? mejor.marca.id, 'alta', mejor.l0.t), marcaId: mejor.marca.id } : null;
 }
 
 const _RX_NUMERO = /\b(?:FACTURA|FACT|TIQUETE|TICKET|RECIBO|DOCUMENTO|REMISION|ORDEN|PEDIDO|TRANSACCION)\b[^:\n]*?(?:\bNO\b|\bNRO\b|\bNUMERO\b|N°|Nº|#|:)\.?\s*:?\s*([A-Z]{0,6}-?\d[\d-]{2,})/;
@@ -392,9 +474,22 @@ function _textoDe(lineas, rx, confianza = 'media') {
 
 /** En una cuenta de servicios manda la referencia de pago; el contrato, solo si no hay otra. */
 function _referencia(lineas) {
-  return _textoDe(lineas, /\bREFERENCIA\s+DE\s+PAGO\b/)
-    ?? _textoDe(lineas, _ROTULOS_COMPROBANTE.referencia)
-    ?? _textoDe(lineas, _ROTULOS_COMPROBANTE.contrato);
+  // LEC.6a: una referencia trae números; "de Condiciones Uniformes" no es una.
+  const conNumero = c => (c && /\d{4,}/.test(c.valor.replace(/[\s.-]/g, '')) ? c : null);
+  return conNumero(_textoDe(lineas, /\bREFERENCIA\s+DE\s+PAGO\b/))
+    ?? conNumero(_textoDe(lineas, _ROTULOS_COMPROBANTE.referencia))
+    ?? conNumero(_textoDe(lineas, _ROTULOS_COMPROBANTE.contrato));
+}
+
+/**
+ * LEC.6a: con código de barras, la referencia impresa si el código la
+ * confirma (es la corta que pide el banco); si no, la del código.
+ */
+function _referenciaConCodigo(lineas, recaudo) {
+  const impresa = _referencia(lineas);
+  const digitos = impresa?.valor.replace(/\D/g, '') ?? '';
+  if (digitos.length >= 4 && recaudo.referencia.includes(digitos)) return _campo(impresa.valor, 'alta', impresa.linea);
+  return _campo(recaudo.referencia, 'alta', 'Código de barras de pago');
 }
 
 function _banco(lineas) {
@@ -437,6 +532,32 @@ export function leerQrDian(texto) {
   return Object.values(qr).some(v => v != null) ? qr : null;
 }
 
+// ── CÓDIGO DE BARRAS DE RECAUDO (LEC.6a) ─────────────────────────
+
+/**
+ * La línea legible del código de barras con que se paga una cuenta de
+ * servicios en Colombia (GS1-128 de recaudo): "(415)" la empresa, "(8020)"
+ * la referencia de pago, "(3900)" el valor en pesos sin decimales y "(96)"
+ * la fecha límite (AAAAMMDD). Es lo que lee el cajero: si está, manda sobre
+ * el texto. null si no está entero.
+ * @param {string} texto
+ * @returns {{ empresa: string, referencia: string, total: number, vencimiento: string|null }|null}
+ */
+export function leerCodigoDeRecaudo(texto) {
+  const s = String(texto ?? '').replace(/\s+/g, '');
+  const m = /\(415\)(\d{13})\(8020\)(\d{1,24})\(3900\)(\d{1,14})(?:\(96\)(\d{8}))?/.exec(s);
+  if (!m) return null;
+  const total = Number(m[3]);
+  if (!(total > 0)) return null;
+  let vencimiento = null;
+  if (m[4]) {
+    const iso = `${m[4].slice(0, 4)}-${m[4].slice(4, 6)}-${m[4].slice(6, 8)}`;
+    const d = new Date(`${iso}T12:00:00Z`);
+    if (!Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === iso) vencimiento = iso;
+  }
+  return { empresa: m[1], referencia: m[2], total, vencimiento };
+}
+
 // ── TODO JUNTO ───────────────────────────────────────────────────
 
 const _VACIO = Object.freeze({
@@ -460,13 +581,24 @@ export function interpretarDocumento({ texto, qr = null, fuente = '', hoy = '' }
   const todo = lineas.map(l => l.n).join('\n');
   let tipo = lineas.length ? _tipo(todo) : 'desconocido';
   const datosQr = leerQrDian(qr);
+  // Un código de recaudo es una cuenta por pagar, diga lo que diga el resto.
+  const recaudo = leerCodigoDeRecaudo(texto);
+  if (recaudo) tipo = 'cuenta';
   if (tipo === 'contrato' || !lineas.length) return { tipo, ..._VACIO, impuestos: [], productos: [] };
 
   const subtotal = _subtotal(lineas);
   const impuestos = _impuestos(lineas);
   const propina = _propina(lineas);
-  const productos = tipo === 'comprobante' ? [] : _productos(lineas);
-  let total = _total(lineas, { subtotal, impuestos, propina, productos, qr: datosQr, fuente });
+  // Las líneas de una cuenta de servicios (consumos, cargos fijos, subsidios,
+  // intereses) ayudan a confirmar el total, pero no se muestran como
+  // productos: la cuenta se paga entera (LEC.6a).
+  const lineasConValor = tipo === 'comprobante' ? [] : _productos(lineas);
+  const productos = tipo === 'cuenta' ? [] : lineasConValor;
+  let total = _total(lineas, { subtotal, impuestos, propina, productos: lineasConValor, qr: datosQr, fuente, tipo });
+  if (recaudo && (!total || total.valor !== recaudo.total)) {
+    const alternativas = total ? [total.valor, ...total.alternativas].slice(0, 3) : [];
+    total = { ..._campo(recaudo.total, 'alta', 'Código de barras de pago'), alternativas };
+  }
   if (datosQr?.total != null && (!total || !_cuadra(datosQr.total, total.valor))) {
     const alternativas = total ? [total.valor, ...total.alternativas].slice(0, 3) : [];
     total = { ..._campo(datosQr.total, 'alta', 'Código QR de la factura'), alternativas };
@@ -482,7 +614,8 @@ export function interpretarDocumento({ texto, qr = null, fuente = '', hoy = '' }
   const nitLinea = lineas.find(l => leerNit(l.t));
   const nit = nitLinea ? leerNit(nitLinea.t) : null;
   const comprobante = tipo === 'comprobante';
-  const { establecimiento, marcaId } = comprobante ? { establecimiento: null, marcaId: null } : _establecimiento(lineas);
+  let { establecimiento, marcaId } = comprobante ? { establecimiento: null, marcaId: null } : _establecimiento(lineas);
+  if (tipo === 'cuenta' && !marcaId) ({ establecimiento, marcaId } = _empresaQueCobra(lineas) ?? { establecimiento, marcaId });
   const numero = comprobante ? _textoDe(lineas, _ROTULOS_COMPROBANTE.numero) : (_numero(lineas) ?? (datosQr?.numero ? _campo(datosQr.numero, 'alta', 'Código QR de la factura') : null));
 
   return {
@@ -494,12 +627,14 @@ export function interpretarDocumento({ texto, qr = null, fuente = '', hoy = '' }
     productos,
     fecha,
     hora,
-    vencimiento: tipo === 'cuenta' ? vencimiento : null,
+    vencimiento: tipo !== 'cuenta' ? null
+      : (recaudo?.vencimiento ? _campo(recaudo.vencimiento, 'alta', 'Código de barras de pago') : vencimiento),
     establecimiento,
     marcaId,
     nit,
     numero,
-    referencia: tipo === 'recibo' ? null : _referencia(lineas),
+    referencia: tipo === 'recibo' ? null
+      : (recaudo ? _referenciaConCodigo(lineas, recaudo) : _referencia(lineas)),
     medioPago: comprobante || tipo === 'cuenta' ? null : _medioPago(lineas),
     destinatario: comprobante ? _textoDe(lineas, _ROTULOS_COMPROBANTE.destinatario) : null,
     cuentaOrigen: comprobante ? _textoDe(lineas, _ROTULOS_COMPROBANTE.cuentaOrigen) : null,
@@ -550,7 +685,9 @@ export function propuestaDeGasto(interp, hoy = '') {
   if (!interp?.total || interp.tipo === 'contrato') return null;
   if (interp.moneda && interp.moneda !== 'COP') return null;
   const f = interp.fecha;
-  const fecha = f && f.confianza !== 'baja' && (!hoy || f.valor <= hoy) ? f.valor : null;
+  // LEC.6a: la fecha de una cuenta de servicios es la de su expedición; el
+  // pago es el día que se paga (hoy, en el formulario).
+  const fecha = interp.tipo !== 'cuenta' && f && f.confianza !== 'baja' && (!hoy || f.valor <= hoy) ? f.valor : null;
   const segura = c => (c && c.confianza !== 'baja' ? c.valor : '');
   const nota = interp.tipo === 'comprobante'
     ? (segura(interp.concepto) || (segura(interp.destinatario) && `Para ${segura(interp.destinatario)}`))
