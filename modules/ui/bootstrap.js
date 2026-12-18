@@ -47,6 +47,7 @@ import { precalentarAnalisis } from '../dominio/analisis/view.js';
 import { precalentarMovimientos } from '../dominio/movimientos/view.js';
 import { initTesoreria } from '../dominio/tesoreria/index.js';
 import { initGastos } from '../dominio/gastos/index.js';
+import { initDocumentos } from '../dominio/documentos/index.js';
 import { initMetas } from '../dominio/metas/index.js';
 import { initApartados } from '../dominio/apartados/index.js';
 import { initAhorro } from '../dominio/ahorro/index.js';
@@ -104,6 +105,7 @@ initAcciones();
 // Dominios: registran sus acciones antes de que el usuario pueda interactuar.
 initTesoreria();
 initGastos();
+initDocumentos();
 initMetas();
 initApartados();
 initAhorro();

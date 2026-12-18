@@ -1,0 +1,496 @@
+/**
+ * documentos/view.js - la hoja "Escanear un recibo" (ADR 228 D6).
+ *
+ * Cuatro estados, uno a la vez dentro de `#modal-escaner .modal__body`:
+ *
+ * 1. **inicio**: Tino con la factura, "Tomar foto" y "Elegir imagen o PDF".
+ *    La primera vez avisa que Finko descarga su lector (unos 4 MB).
+ * 2. **leyendo**: la vista previa, la barra de avance y qué está haciendo.
+ * 3. **resultado**: lo que Finko encontró (total, lugar, fecha y lo demás
+ *    que el documento trae, con "Revisa" donde duda), "Registrar como
+ *    gasto", "Es el pago de un gasto fijo", "Es un abono a una deuda" y el
+ *    texto completo plegado. De ahí, "¿A qué deuda abonas?"
+ *    (`htmlElegirDeuda`) y "¿Qué gasto fijo pagaste?" (`htmlElegirFijo`),
+ *    que lleva a revisar el valor del pago (`htmlRevisarFijo`).
+ * 4. **error**: qué pasó en palabras simples y cómo seguir.
+ *
+ * HTML puro: lo pinta y lo conecta `index.js`.
+ */
+
+import { esc, f, fechaLegible } from '../../infra/utils.js';
+import { miles } from '../../infra/miles.js';
+import { icon } from '../../infra/icons.js';
+import { htmlTinoSol } from '../../infra/ilustraciones.js';
+
+/** Lo que pesa el lector la primera vez, redondeado para decirlo. */
+export const PESO_LECTOR_MB = 4;
+
+// ── PURAS ────────────────────────────────────────────────────────
+
+/** Qué decir para cada falla del lector. */
+export const MENSAJES_ERROR = Object.freeze({
+  formato: {
+    titulo: 'No pude abrir ese archivo',
+    texto: 'Prueba con una foto (JPG o PNG) o con un PDF.',
+  },
+  grande: {
+    titulo: 'El archivo es muy pesado',
+    texto: 'Elige uno de menos de 15 MB. Una foto del recibo suele pesar menos de 5 MB.',
+  },
+  'pdf-clave': {
+    titulo: 'Ese PDF tiene clave',
+    texto: 'Finko no puede abrir un PDF protegido. Ábrelo en tu teléfono y toma una captura de pantalla.',
+  },
+  'sin-red': {
+    titulo: 'Necesito internet una vez',
+    texto: `Para leer tu primer documento Finko descarga su lector (unos ${PESO_LECTOR_MB} MB). Conéctate e inténtalo otra vez; después funciona sin internet.`,
+  },
+  tiempo: {
+    titulo: 'La lectura tardó demasiado',
+    texto: 'Prueba con una foto más cercana del recibo, o cierra otras apps y vuelve a intentarlo.',
+  },
+  motor: {
+    titulo: 'Algo falló al leer',
+    texto: 'Vuelve a intentarlo. Si sigue fallando, registra el gasto a mano.',
+  },
+});
+
+/** Consejo para cada problema de calidad de la foto (`imagen.js`). */
+export const CONSEJOS_CALIDAD = Object.freeze({
+  pequena: 'La imagen es muy pequeña: acércate para que el recibo llene la foto.',
+  oscura: 'La foto quedó oscura: busca más luz o enciende el flash.',
+  'sin-contraste': 'Casi no se distingue el texto del fondo: pon el recibo sobre una superficie oscura y con buena luz.',
+  borrosa: 'La foto quedó movida: apoya los codos y vuelve a tomarla.',
+});
+
+/** Bajo esta confianza del OCR la lectura se marca como dudosa. */
+export const CONFIANZA_DUDOSA = 60;
+
+/**
+ * Los avisos de una lectura: por qué pudo salir mal y qué hacer. Vacío si
+ * todo se ve bien. Los problemas de la foto solo se dicen cuando la lectura
+ * de verdad salió floja, para no regañar por una foto que sí se leyó.
+ *
+ * @param {{ texto?: string, confianza?: number|null, calidad?: { problemas?: string[] }|null }} lectura
+ * @returns {string[]}
+ */
+export function avisosDeLectura(lectura) {
+  const texto = String(lectura?.texto ?? '').trim();
+  const confianza = lectura?.confianza;
+  const sinTexto = (texto.match(/[\p{L}\p{N}]/gu) ?? []).length < 8;
+  const dudosa = typeof confianza === 'number' && confianza < CONFIANZA_DUDOSA;
+  if (!sinTexto && !dudosa) return [];
+  const avisos = [sinTexto
+    ? 'No encontré texto en la imagen. Revisa que el recibo se vea completo y derecho.'
+    : 'Leí con dudas. Revisa bien cada dato antes de usarlo.'];
+  for (const p of lectura?.calidad?.problemas ?? []) {
+    if (CONSEJOS_CALIDAD[p]) avisos.push(CONSEJOS_CALIDAD[p]);
+  }
+  return avisos;
+}
+
+/**
+ * La frase de avance: qué hace el lector. El porcentaje va aparte
+ * (`porcentajeDeProgreso`), fuera de la región viva, para que un lector de
+ * pantalla diga la etapa una vez y no cada punto.
+ *
+ * @param {{ etapa?: string, pagina?: number, paginas?: number }} p
+ * @returns {string}
+ */
+export function textoDeProgreso(p) {
+  const pagina = p?.paginas > 1 ? ` (página ${p.pagina} de ${p.paginas})` : '';
+  switch (p?.etapa) {
+    case 'abriendo': return 'Abriendo el archivo';
+    case 'preparando': return 'Preparando el lector';
+    case 'leyendo': return `Leyendo el documento${pagina}`;
+    default: return 'Un momento';
+  }
+}
+
+/**
+ * Cuánto lleva la lectura, de 0 a 100. Solo avanza mientras lee: preparar
+ * el lector no tiene un avance que valga la pena mostrar.
+ *
+ * @param {{ etapa?: string, avance?: number }} p
+ * @returns {number}
+ */
+export function porcentajeDeProgreso(p) {
+  if (p?.etapa !== 'leyendo') return 0;
+  return Math.round(Math.max(0, Math.min(1, Number(p.avance) || 0)) * 100);
+}
+
+/** Cómo se dice cada medio de pago que reconoce `logic.js`. */
+export const MEDIOS_PAGO = Object.freeze({
+  efectivo: 'Efectivo',
+  'tarjeta-debito': 'Tarjeta débito',
+  'tarjeta-credito': 'Tarjeta crédito',
+  tarjeta: 'Tarjeta',
+  nequi: 'Nequi',
+  daviplata: 'Daviplata',
+  pse: 'PSE',
+  'bre-b': 'Bre-B',
+  transferencia: 'Transferencia',
+});
+
+const _MONEDAS = Object.freeze({ USD: 'Dólares (USD)', EUR: 'Euros (EUR)' });
+
+/**
+ * Una hora de 24 horas como se dice en Colombia: "18:42" → "6:42 p. m.".
+ *
+ * @param {string} hhmm
+ * @returns {string} '' si no es una hora.
+ */
+export function horaLegible(hhmm) {
+  const m = /^(\d{2}):(\d{2})$/.exec(String(hhmm ?? ''));
+  if (!m) return '';
+  const h = Number(m[1]);
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  return `${h12}:${m[2]} ${h < 12 ? 'a. m.' : 'p. m.'}`;
+}
+
+/**
+ * Un NIT con sus puntos y el dígito de verificación: "900.123.456-7".
+ *
+ * @param {{ numero: string, dv: string|null }} nit
+ * @returns {string}
+ */
+export function nitLegible(nit) {
+  const numero = String(nit?.numero ?? '').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return nit?.dv != null ? `${numero}-${nit.dv}` : numero;
+}
+
+/** El rótulo del monto principal según el tipo de documento. */
+const _ROTULO_TOTAL = Object.freeze({ recibo: 'Total', cuenta: 'Total a pagar', comprobante: 'Valor', desconocido: 'Total' });
+
+const _fila = (rotulo, valor, { revisar = false } = {}) => ({ rotulo, valor, revisar, vacio: false });
+const _vacia = (rotulo, texto) => ({ rotulo, valor: texto, revisar: false, vacio: true });
+const _duda = c => c?.confianza === 'baja';
+
+function _fecha(interp) {
+  if (!interp.fecha) return null;
+  const hora = interp.hora ? horaLegible(interp.hora.valor) : '';
+  return _fila('Fecha', [fechaLegible(interp.fecha.valor), hora].filter(Boolean).join(', '), { revisar: _duda(interp.fecha) });
+}
+
+/**
+ * Las filas que la hoja muestra bajo el total, en orden. El lugar y la fecha
+ * salen siempre, y si no se encontraron lo dicen: ningún dato se completa.
+ *
+ * @param {import('./logic.js').Interpretacion} interp
+ * @returns {Array<{ rotulo: string, valor: string, revisar: boolean, vacio: boolean }>}
+ */
+export function filasDelDocumento(interp) {
+  if (!interp || interp.tipo === 'contrato') return [];
+  const filas = [];
+  const agregar = (fila) => { if (fila) filas.push(fila); };
+  const texto = (rotulo, c) => (c ? _fila(rotulo, c.valor, { revisar: _duda(c) }) : null);
+  const nit = interp.nit ? _fila('NIT', nitLegible(interp.nit), { revisar: interp.nit.valido === false }) : null;
+
+  if (interp.tipo === 'comprobante') {
+    agregar(texto('Para', interp.destinatario));
+    agregar(_fecha(interp) ?? _vacia('Fecha', 'No la encontré'));
+    agregar(texto('Desde', interp.cuentaOrigen));
+    agregar(texto('Hacia', interp.cuentaDestino));
+    agregar(texto('Banco', interp.banco));
+    agregar(texto('Concepto', interp.concepto));
+    agregar(texto('Comprobante', interp.numero));
+    agregar(texto('Referencia', interp.referencia));
+  } else if (interp.tipo === 'cuenta') {
+    agregar(texto('Empresa', interp.establecimiento) ?? _vacia('Empresa', 'No la encontré'));
+    agregar(interp.vencimiento ? _fila('Pague hasta', fechaLegible(interp.vencimiento.valor)) : _vacia('Pague hasta', 'No lo encontré'));
+    agregar(_fecha(interp));
+    agregar(texto('Referencia de pago', interp.referencia));
+    agregar(nit);
+  } else {
+    agregar(texto('Lugar', interp.establecimiento) ?? _vacia('Lugar', 'No lo encontré'));
+    agregar(_fecha(interp) ?? _vacia('Fecha', 'No la encontré'));
+    agregar(nit);
+    agregar(texto('Factura', interp.numero));
+    if (interp.subtotal) agregar(_fila('Subtotal', f(interp.subtotal.valor)));
+    for (const imp of interp.impuestos ?? []) agregar(_fila(imp.nombre, f(imp.valor)));
+    if (interp.propina) agregar(_fila('Propina', f(interp.propina.valor)));
+    if (interp.medioPago) agregar(_fila('Medio de pago', MEDIOS_PAGO[interp.medioPago.valor] ?? interp.medioPago.valor));
+  }
+  if (_MONEDAS[interp.moneda]) agregar(_fila('Moneda', _MONEDAS[interp.moneda], { revisar: true }));
+  return filas;
+}
+
+// ── HTML ─────────────────────────────────────────────────────────
+
+/**
+ * Estado inicio.
+ * @param {{ descargado: boolean }} d
+ * @returns {string}
+ */
+export function htmlInicioEscaner({ descargado }) {
+  const primeraVez = descargado ? '' : `
+      <p class="escaner__nota" data-escaner-primera-vez>La primera vez Finko descarga su lector (unos ${PESO_LECTOR_MB} MB). Después funciona sin internet.</p>`;
+  return `
+    <div class="escaner escaner--inicio" data-escaner-estado="inicio">
+      <div class="escaner__tino">${htmlTinoSol('factura', { tamano: 88 })}</div>
+      <p class="escaner__lead">Toma una foto del recibo o elige un archivo. Finko lo lee aquí, en tu teléfono: no sale a ninguna parte.</p>
+      <div class="escaner__acciones">
+        <button class="btn btn-primary escaner__boton" type="button" data-action="escanear-elegir" data-fuente="camara">
+          ${icon('camara')}<span>Tomar foto</span>
+        </button>
+        <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-elegir" data-fuente="archivo">
+          ${icon('doc')}<span>Elegir imagen o PDF</span>
+        </button>
+      </div>${primeraVez}
+    </div>`;
+}
+
+/**
+ * Estado leyendo. La barra y su frase se actualizan con `pintarProgreso()`.
+ * @param {{ vista?: string|null }} d
+ * @returns {string}
+ */
+export function htmlLeyendo({ vista = null } = {}) {
+  const img = vista
+    ? `<img class="escaner__vista" src="${esc(vista)}" alt="Vista previa del documento">`
+    : `<div class="escaner__tino">${htmlTinoSol('con-lupa', { tamano: 88 })}</div>`;
+  return `
+    <div class="escaner escaner--leyendo" data-escaner-estado="leyendo">
+      ${img}
+      <div class="progress escaner__barra" role="progressbar" aria-label="Avance de la lectura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progress-bar" data-escaner-barra style="width:0%"></div>
+      </div>
+      <p class="escaner__estado"><span data-escaner-frase aria-live="polite">${esc(textoDeProgreso({ etapa: 'abriendo' }))}</span> <span class="escaner__pct" data-escaner-pct></span></p>
+      <button class="btn btn-ghost escaner__cancelar" type="button" data-action="escanear-cancelar">Cancelar</button>
+    </div>`;
+}
+
+function _htmlHallado(interp) {
+  if (interp.tipo === 'contrato') {
+    return `<p class="escaner__nota">Parece un contrato o un pagaré. Finko muestra su texto, pero no interpreta sus cláusulas.</p>`;
+  }
+  const total = interp.total;
+  const rotulo = _ROTULO_TOTAL[interp.tipo] ?? 'Total';
+  const revisa = '<span class="escaner__revisa">Revisa</span>';
+  const htmlTotal = total
+    ? `<p class="escaner__total"><span class="escaner__total-rotulo">${esc(rotulo)}${_duda(total) ? ` ${revisa}` : ''}</span><span class="escaner__total-valor">${esc(f(total.valor))}</span></p>`
+    : `<p class="escaner__total escaner__total--vacio"><span class="escaner__total-rotulo">${esc(rotulo)}</span><span class="escaner__total-nada">No lo encontré</span></p>`;
+  const otros = total?.alternativas?.length
+    ? `<p class="escaner__alternativas">Otros valores en el documento: ${total.alternativas.map(v => esc(f(v))).join(', ')}</p>`
+    : '';
+  const filas = filasDelDocumento(interp).map(fila => `
+        <div class="escaner__campo${fila.vacio ? ' escaner__campo--vacio' : ''}"><dt>${esc(fila.rotulo)}</dt><dd>${esc(fila.valor)}${fila.revisar ? ` ${revisa}` : ''}</dd></div>`).join('');
+  const productos = interp.productos?.length
+    ? `
+      <details class="escaner__texto">
+        <summary>${interp.tipo === 'cuenta' ? 'Conceptos' : 'Productos'} (${interp.productos.length})</summary>
+        <ul class="escaner__productos" role="list">${interp.productos.map(p => `<li><span>${esc(p.descripcion)}</span><span>${esc(f(p.valor))}</span></li>`).join('')}</ul>
+      </details>`
+    : '';
+  return `
+      <section class="escaner__hallado" aria-label="Lo que Finko encontró">
+        ${htmlTotal}${otros}
+        <dl class="escaner__campos">${filas}
+        </dl>${productos}
+      </section>`;
+}
+
+/**
+ * "Registrar como gasto" (LEC.4, ADR 228 D9): pasa por `registrar-abrir`,
+ * que cierra el escáner y abre el gasto nuevo con lo que el documento dice.
+ * El gasto se guarda solo cuando la persona lo confirma allá.
+ * @param {ReturnType<typeof import('./logic.js').propuestaDeGasto>} p
+ * @returns {string}
+ */
+function _htmlRegistrarGasto(p) {
+  if (!p) return '';
+  const datos = [
+    _datosDelRecibo(p),
+    p.categoria ? `data-categoria="${esc(p.categoria)}"` : '',
+    p.revisarMonto ? 'data-revisar-monto' : '',
+  ].filter(Boolean).join(' ');
+  return `
+        <button class="btn btn-primary escaner__boton" type="button" data-action="registrar-abrir" data-target-action="nuevo-gasto" ${datos}>
+          ${icon('plus')}<span>Registrar como gasto</span>
+        </button>
+        <p class="escaner__nota">Revisas los datos y nada se guarda hasta que confirmes.</p>`;
+}
+
+/** Los datos del recibo que viajan al formulario de destino. */
+function _datosDelRecibo(p) {
+  return [
+    `data-monto="${esc(String(p.monto))}"`,
+    p.fecha ? `data-fecha="${esc(p.fecha)}"` : '',
+    p.nota ? `data-nota="${esc(p.nota)}"` : '',
+  ].filter(Boolean).join(' ');
+}
+
+/**
+ * Estado "¿A qué deuda abonas?" (LEC.4b, ADR 228 D9): las deudas con saldo.
+ * Cada una pasa por `registrar-abrir` a `abrir-abono` con lo que el recibo
+ * dice; el abono se guarda solo cuando la persona lo confirma allá.
+ * @param {{ propuesta: NonNullable<ReturnType<typeof import('./logic.js').propuestaDeGasto>>, deudas: { id: string, label: string, monto: number }[] }} d
+ * @returns {string}
+ */
+export function htmlElegirDeuda({ propuesta, deudas }) {
+  const filas = deudas.map(d => `
+        <li>
+          <button class="registrar__destino-item registrar__destino-item--opcion" type="button" data-action="registrar-abrir" data-target-action="abrir-abono"
+                  data-id="${esc(d.id)}" ${_datosDelRecibo(propuesta)}>
+            <span class="registrar__destino-textos">
+              <span class="registrar__destino-nombre">${esc(d.label)}</span>
+              <span class="registrar__destino-desc">Debes ${esc(f(d.monto))}</span>
+            </span>
+            ${icon('chevron-right', 'icon registrar__fila-flecha')}
+          </button>
+        </li>`).join('');
+  return `
+    <div class="escaner escaner--elegir" data-escaner-estado="elegir-deuda">
+      <p class="escaner__lead"><strong>¿A qué deuda abonas ${esc(f(propuesta.monto))}?</strong></p>
+      <ul class="registrar__destino-lista escaner__destinos" role="list">${filas}
+      </ul>
+      <div class="escaner__acciones">
+        <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-volver">Volver</button>
+      </div>
+    </div>`;
+}
+
+/**
+ * La fecha del pago de un gasto fijo desde un recibo (LEC.4c): la del
+ * recibo si es de este mes y no es futura; si no, hoy, como "Marcar pagado".
+ * @param {{ fecha?: string }|null} propuesta
+ * @param {string} hoyISO 'YYYY-MM-DD'
+ * @returns {string}
+ */
+export function fechaDelPagoFijo(propuesta, hoyISO) {
+  const fecha = String(propuesta?.fecha ?? '');
+  return /^\d{4}-\d{2}-\d{2}$/.test(fecha) && fecha.slice(0, 7) === hoyISO.slice(0, 7) && fecha <= hoyISO ? fecha : hoyISO;
+}
+
+/**
+ * Estado "¿Qué gasto fijo pagaste?" (LEC.4c, ADR 228 D9): los fijos con
+ * algo por pagar este mes. Tocar uno lleva a revisar el valor del pago.
+ * @param {{ propuesta: NonNullable<ReturnType<typeof import('./logic.js').propuestaDeGasto>>, fijos: { id: string, label: string, monto: number }[] }} d
+ * @returns {string}
+ */
+export function htmlElegirFijo({ propuesta, fijos }) {
+  const filas = fijos.map(x => `
+        <li>
+          <button class="registrar__destino-item registrar__destino-item--opcion" type="button" data-action="escanear-revisar-fijo" data-id="${esc(x.id)}">
+            <span class="registrar__destino-textos">
+              <span class="registrar__destino-nombre">${esc(x.label)}</span>
+              <span class="registrar__destino-desc">Valor de siempre: ${esc(f(x.monto))}</span>
+            </span>
+            ${icon('chevron-right', 'icon registrar__fila-flecha')}
+          </button>
+        </li>`).join('');
+  return `
+    <div class="escaner escaner--elegir" data-escaner-estado="elegir-fijo">
+      <p class="escaner__lead"><strong>¿Qué gasto fijo pagaste con ${esc(f(propuesta.monto))}?</strong></p>
+      <ul class="registrar__destino-lista escaner__destinos" role="list">${filas}
+      </ul>
+      <div class="escaner__acciones">
+        <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-volver">Volver</button>
+      </div>
+    </div>`;
+}
+
+/**
+ * Estado "Pago de X" (LEC.4c, ADR 228 D9): el valor del recibo en un campo
+ * que se corrige, la fecha del pago y "Pagar", que pasa por
+ * `registrar-abrir` a "Marcar pagado" del fijo con ese valor. Con varias
+ * cuentas, allá se elige de cuál sale. El valor del fijo no cambia.
+ * @param {{
+ *   propuesta: NonNullable<ReturnType<typeof import('./logic.js').propuestaDeGasto>>,
+ *   fijo: { id: string, label: string, monto: number },
+ *   mes: string,
+ *   fecha: string,
+ * }} d `mes` 'YYYY-MM' del pago; `fecha`, la de `fechaDelPagoFijo`.
+ * @returns {string}
+ */
+export function htmlRevisarFijo({ propuesta, fijo, mes, fecha }) {
+  const valor = Number(propuesta.monto) || 0;
+  const pista = propuesta.revisarMonto ? 'Revisa este valor: el recibo no lo dice claro.' : 'Es el valor del recibo.';
+  return `
+    <div class="escaner escaner--revisar" data-escaner-estado="revisar-fijo">
+      <p class="escaner__lead"><strong>Pago de ${esc(fijo.label)}</strong></p>
+      <div class="monto-hero escaner__monto">
+        <label class="monto-hero__label" for="escaner-fijo-monto">¿Cuánto pagaste?</label>
+        <div class="monto-hero__box">
+          <span class="monto-hero__prefijo" aria-hidden="true">$</span>
+          <input id="escaner-fijo-monto" class="input input--big-amount" type="text" inputmode="numeric" autocomplete="off"
+                 data-miles data-escaner-monto-fijo value="${esc(miles(valor))}" aria-describedby="escaner-fijo-pista" />
+        </div>
+        <span class="monto-hero__hint" id="escaner-fijo-pista">${esc(pista)} Tu gasto fijo sigue en ${esc(f(fijo.monto))}.</span>
+      </div>
+      <dl class="escaner__campos escaner__campos--pago">
+        <div class="escaner__campo"><dt>Fecha del pago</dt><dd>${esc(fechaLegible(fecha))}</dd></div>
+      </dl>
+      <div class="escaner__acciones">
+        <button class="btn btn-primary escaner__boton" type="button" data-action="registrar-abrir" data-target-action="agenda-marcar-pagado-fijo"
+                data-id="${esc(fijo.id)}" data-mes="${esc(mes)}" data-fecha="${esc(fecha)}" data-monto="${valor}" data-escaner-pagar>
+          ${icon('check-circle')}<span data-escaner-pagar-texto>Pagar ${esc(f(valor))}</span>
+        </button>
+        <p class="escaner__nota">Nada se registra hasta que toques Pagar.</p>
+        <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-elegir-fijo">Volver</button>
+      </div>
+    </div>`;
+}
+
+/**
+ * Estado resultado: lo que Finko encontró y el texto leído, plegado. Sin
+ * interpretación (o si no encontró nada), el texto queda abierto. Con una
+ * propuesta de gasto, "Registrar como gasto" va primero.
+ * @param {{
+ *   lectura: import('./motor.js').Lectura,
+ *   interpretacion?: import('./logic.js').Interpretacion|null,
+ *   propuesta?: ReturnType<typeof import('./logic.js').propuestaDeGasto>,
+ *   deudas?: number,
+ *   fijos?: number,
+ * }} d `deudas`: cuántas tienen saldo; con alguna, "Es un abono a una
+ *   deuda". `fijos`: cuántos tienen algo por pagar este mes; con alguno,
+ *   "Es el pago de un gasto fijo".
+ * @returns {string}
+ */
+export function htmlResultado({ lectura, interpretacion = null, propuesta = null, deudas = 0, fijos = 0 }) {
+  const avisos = avisosDeLectura(lectura);
+  const htmlAvisos = avisos.length
+    ? `<ul class="escaner__avisos" role="list">${avisos.map(a => `<li>${esc(a)}</li>`).join('')}</ul>`
+    : '';
+  const origen = lectura.fuente === 'pdf-texto' ? 'Texto del PDF' : 'Texto leído';
+  const texto = String(lectura.texto ?? '').trim();
+  const hallado = interpretacion && (interpretacion.total || interpretacion.tipo !== 'desconocido');
+  return `
+    <div class="escaner escaner--resultado" data-escaner-estado="resultado" data-tipo="${esc(interpretacion?.tipo ?? '')}">
+      <img class="escaner__vista escaner__vista--mini" src="${esc(lectura.vista)}" alt="Vista previa del documento">
+      ${htmlAvisos}${hallado ? _htmlHallado(interpretacion) : ''}
+      <details class="escaner__texto" ${hallado || avisos.length ? '' : 'open'}>
+        <summary>${esc(origen)}</summary>
+        <pre class="escaner__pre" tabindex="0">${esc(texto || 'Sin texto')}</pre>
+      </details>
+      <div class="escaner__acciones">${_htmlRegistrarGasto(propuesta)}${propuesta && fijos > 0 ? `
+        <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-elegir-fijo">
+          ${icon('recurring')}<span>Es el pago de un gasto fijo</span>
+        </button>` : ''}${propuesta && deudas > 0 ? `
+        <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-elegir-deuda">
+          ${icon('deudas')}<span>Es un abono a una deuda</span>
+        </button>` : ''}
+        <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-otra-vez">
+          ${icon('camara')}<span>Escanear otra vez</span>
+        </button>
+      </div>
+    </div>`;
+}
+
+/**
+ * Estado error.
+ * @param {string} codigo - de `ErrorLector`.
+ * @returns {string}
+ */
+export function htmlErrorEscaner(codigo) {
+  const m = MENSAJES_ERROR[codigo] ?? MENSAJES_ERROR.motor;
+  return `
+    <div class="escaner escaner--error" data-escaner-estado="error" data-codigo="${esc(codigo)}">
+      <div class="escaner__tino">${htmlTinoSol('pensando', { tamano: 80 })}</div>
+      <p class="escaner__lead"><strong>${esc(m.titulo)}</strong></p>
+      <p class="escaner__nota">${esc(m.texto)}</p>
+      <div class="escaner__acciones">
+        <button class="btn btn-primary escaner__boton" type="button" data-action="escanear-otra-vez">Intentar otra vez</button>
+      </div>
+    </div>`;
+}

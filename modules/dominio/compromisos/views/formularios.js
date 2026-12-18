@@ -737,10 +737,15 @@ export function renderFormGastoFijo({ categoriaActual = '' } = {}) {
  * dejar ninguna en negativo. Si no hay ninguna cuenta activa, muestra un
  * estado vacío con instrucción.
  *
+ * LEC.4b (ADR 228 D9): desde un recibo escaneado llegan el monto, la fecha y
+ * una nota; el abono se guarda solo cuando la persona lo confirma.
+ *
  * @param {import('../../../core/state.js').Compromiso} deuda
+ * @param {{ monto?: number, fecha?: string, nota?: string }} [recibo] lo que
+ *   trae un recibo escaneado; sin él, la cuota y hoy, como siempre.
  * @returns {string}
  */
-export function renderFormAbono(deuda) {
+export function renderFormAbono(deuda, recibo = {}) {
   const cuentas = (S.cuentas ?? []).filter(c => c.activa !== false);
   if (cuentas.length === 0) {
     return `
@@ -759,12 +764,14 @@ export function renderFormAbono(deuda) {
   // UTC ya es mañana, así que el abono quedaba guardado un día adelante
   // (BUG-018). El helper usa los getters locales de Date.
   const fechaHoy = hoy();
+  const fechaRecibo = /^\d{4}-\d{2}-\d{2}$/.test(recibo.fecha ?? '') && recibo.fecha <= fechaHoy ? recibo.fecha : '';
+  const montoRecibo = Number(recibo.monto) > 0 ? Number(recibo.monto) : 0;
 
   const atajos = _esc(JSON.stringify([
     ...(cuota > 0 && cuota < saldo ? [{ t: 'La cuota', v: cuota }] : []),
     ...(saldo > 0 ? [{ t: 'Toda la deuda', v: saldo }] : []),
   ]));
-  const montoInicial = cuota > 0 ? Math.min(cuota, saldo) : 0;
+  const montoInicial = montoRecibo || (cuota > 0 ? Math.min(cuota, saldo) : 0);
 
   return `
     <form id="form-abono" novalidate
@@ -789,7 +796,7 @@ export function renderFormAbono(deuda) {
                value="${montoInicial > 0 ? miles(montoInicial) : ''}"
                required aria-required="true"
                autocomplete="off" inputmode="numeric" data-miles />
-        <p class="form-hint form-hint--muted">${cuota > 0 ? `Pre-llenado con tu cuota mensual. ` : ''}Máximo ${f(saldo)}.</p>
+        <p class="form-hint form-hint--muted">${montoRecibo ? 'El valor del recibo. ' : (cuota > 0 ? `Pre-llenado con tu cuota mensual. ` : '')}Máximo ${f(saldo)}.</p>
         <p id="abono-tip-proyeccion" class="form-hint form-hint--muted" aria-live="polite"></p>
       </div>
 
@@ -806,13 +813,13 @@ export function renderFormAbono(deuda) {
       <div class="form-group" data-pregunta="¿Cuándo abonaste?" data-pregunta-id="fecha" data-resumen="" data-falta="Elige la fecha del abono.">
         <label for="abono-fecha" class="label">Fecha del abono</label>
         <input id="abono-fecha" name="fecha" class="input" type="date"
-               value="${_esc(fechaHoy)}" required aria-required="true" />
+               value="${_esc(fechaRecibo || fechaHoy)}" required aria-required="true" />
       </div>
 
       <div class="form-group" data-opcional="Nota">
         <label for="abono-nota" class="label">Nota <span class="form-optional">Opcional</span></label>
         <input data-texto="nota" id="abono-nota" name="nota" class="input" type="text"
-               placeholder="Ej. Cuota extra de mayo" autocomplete="off" />
+               placeholder="Ej. Cuota extra de mayo" autocomplete="off" value="${_esc(recibo.nota ?? '')}" />
       </div>
 
       <p class="form-hint form-hint--info">

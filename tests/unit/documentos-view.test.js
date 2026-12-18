@@ -1,0 +1,275 @@
+/**
+ * documentos-view.test.js - la hoja "Escanear un recibo" (ADR 228 D6).
+ *
+ * Cubre:
+ * - avisosDeLectura(): nada si la lectura salió bien; sin texto o con dudas,
+ *   el aviso y los consejos de la foto (y solo entonces).
+ * - textoDeProgreso() y porcentajeDeProgreso().
+ * - htmlInicioEscaner(): los dos botones; el aviso de la primera descarga
+ *   solo cuando falta el lector.
+ * - htmlLeyendo(), htmlResultado() y htmlErrorEscaner(): estados, texto
+ *   escapado y una frase para cada falla.
+ * - Lo que Finko encontró (Etapa 3): horaLegible(), nitLegible(),
+ *   filasDelDocumento() y el bloque del total con "Revisa" cuando duda.
+ */
+
+import { describe, it, expect } from 'vitest';
+import {
+  avisosDeLectura, textoDeProgreso, porcentajeDeProgreso, htmlInicioEscaner, htmlLeyendo,
+  htmlResultado, htmlErrorEscaner, MENSAJES_ERROR, CONSEJOS_CALIDAD, CONFIANZA_DUDOSA,
+  horaLegible, nitLegible, filasDelDocumento, htmlElegirDeuda, htmlElegirFijo, htmlRevisarFijo, fechaDelPagoFijo,
+} from '../../modules/dominio/documentos/view.js';
+import { interpretarDocumento, propuestaDeGasto } from '../../modules/dominio/documentos/logic.js';
+
+const div = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
+/** El `<details>` del texto leído (el que trae el `<pre>`). */
+const detallesDelTexto = d => [...d.querySelectorAll('details')].find(x => x.querySelector('pre'));
+
+const BUENA = { texto: 'SUPERMERCADO\nTOTAL A PAGAR $33.100', confianza: 91, calidad: { problemas: ['oscura'] } };
+
+describe('avisosDeLectura()', () => {
+  it('una lectura buena no regaña, aunque la foto tenga algún problema', () => {
+    expect(avisosDeLectura(BUENA)).toEqual([]);
+  });
+
+  it('sin texto: lo dice y agrega el consejo de cada problema de la foto', () => {
+    const avisos = avisosDeLectura({ texto: ' ', confianza: 10, calidad: { problemas: ['oscura', 'borrosa'] } });
+    expect(avisos[0]).toMatch(/No encontré texto/);
+    expect(avisos).toContain(CONSEJOS_CALIDAD.oscura);
+    expect(avisos).toContain(CONSEJOS_CALIDAD.borrosa);
+  });
+
+  it('con dudas (confianza baja): pide revisar', () => {
+    const avisos = avisosDeLectura({ ...BUENA, confianza: CONFIANZA_DUDOSA - 1, calidad: null });
+    expect(avisos).toEqual(['Leí con dudas. Revisa bien cada dato antes de usarlo.']);
+  });
+
+  it('el texto de un PDF (confianza null) no se marca dudoso', () => {
+    expect(avisosDeLectura({ texto: 'TOTAL A PAGAR $33.100', confianza: null, calidad: null })).toEqual([]);
+  });
+});
+
+describe('textoDeProgreso() y porcentajeDeProgreso()', () => {
+  it('una frase por etapa, con la página si hay varias', () => {
+    expect(textoDeProgreso({ etapa: 'abriendo' })).toBe('Abriendo el archivo');
+    expect(textoDeProgreso({ etapa: 'preparando' })).toBe('Preparando el lector');
+    expect(textoDeProgreso({ etapa: 'leyendo' })).toBe('Leyendo el documento');
+    expect(textoDeProgreso({ etapa: 'leyendo', pagina: 2, paginas: 3 })).toBe('Leyendo el documento (página 2 de 3)');
+    expect(textoDeProgreso({})).toBe('Un momento');
+  });
+
+  it('el porcentaje solo avanza mientras lee', () => {
+    expect(porcentajeDeProgreso({ etapa: 'leyendo', avance: 0.426 })).toBe(43);
+    expect(porcentajeDeProgreso({ etapa: 'preparando', avance: 0.9 })).toBe(0);
+    expect(porcentajeDeProgreso({ etapa: 'leyendo', avance: 3 })).toBe(100);
+  });
+});
+
+describe('htmlInicioEscaner()', () => {
+  it('trae "Tomar foto" y "Elegir imagen o PDF"', () => {
+    const d = div(htmlInicioEscaner({ descargado: true }));
+    const fuentes = [...d.querySelectorAll('[data-action="escanear-elegir"]')].map(b => b.dataset.fuente);
+    expect(fuentes).toEqual(['camara', 'archivo']);
+    expect(d.textContent).toMatch(/no sale a ninguna parte/);
+  });
+
+  it('avisa de la primera descarga solo si falta el lector', () => {
+    expect(div(htmlInicioEscaner({ descargado: true })).querySelector('[data-escaner-primera-vez]')).toBeNull();
+    expect(div(htmlInicioEscaner({ descargado: false })).querySelector('[data-escaner-primera-vez]').textContent)
+      .toMatch(/unos 4 MB/);
+  });
+});
+
+describe('htmlLeyendo(), htmlResultado() y htmlErrorEscaner()', () => {
+  it('leyendo: barra accesible en 0 y botón para cancelar', () => {
+    const d = div(htmlLeyendo({}));
+    const barra = d.querySelector('[role="progressbar"]');
+    expect(barra.getAttribute('aria-valuenow')).toBe('0');
+    expect(d.querySelector('[data-action="escanear-cancelar"]')).not.toBeNull();
+    expect(d.querySelector('[data-escaner-frase]').getAttribute('aria-live')).toBe('polite');
+  });
+
+  it('resultado: muestra el texto leído escapado y deja escanear otra vez', () => {
+    const d = div(htmlResultado({ lectura: { fuente: 'imagen', texto: 'TOTAL <b>$1</b>', confianza: 90, vista: 'data:image/jpeg;base64,AAAA', calidad: null } }));
+    expect(d.querySelector('pre').textContent).toBe('TOTAL <b>$1</b>');
+    expect(d.querySelector('pre b')).toBeNull();
+    expect(d.querySelector('summary').textContent).toBe('Texto leído');
+    expect(d.querySelector('[data-action="escanear-otra-vez"]')).not.toBeNull();
+  });
+
+  it('resultado de un PDF con texto: lo dice', () => {
+    const d = div(htmlResultado({ lectura: { fuente: 'pdf-texto', texto: 'x', confianza: null, vista: 'data:,', calidad: null } }));
+    expect(d.querySelector('summary').textContent).toBe('Texto del PDF');
+  });
+
+  it('error: una frase para cada código; uno desconocido cae en el genérico', () => {
+    for (const codigo of Object.keys(MENSAJES_ERROR)) {
+      const d = div(htmlErrorEscaner(codigo));
+      expect(d.textContent).toContain(MENSAJES_ERROR[codigo].titulo);
+    }
+    expect(div(htmlErrorEscaner('raro')).textContent).toContain(MENSAJES_ERROR.motor.titulo);
+  });
+});
+
+describe('lo que Finko encontró (Etapa 3)', () => {
+  const LECTURA = { fuente: 'imagen', texto: 'x', confianza: 90, vista: 'data:image/jpeg;base64,AAAA', calidad: null };
+  const RECIBO = [
+    'SUPERMERCADO DE PRUEBA S.A.S', 'NIT 800.197.268-4', 'Fecha: 15/12/2026 Hora: 18:42', 'No. FE-12345',
+    'ARROZ 1KG 4.500', 'PAN TAJADO 6.800', 'SUBTOTAL 9.580', 'IVA 19% 1.720', 'TOTAL A PAGAR $11.300', 'EFECTIVO $20.000',
+  ].join('\n');
+  const leer = texto => interpretarDocumento({ texto, hoy: '2026-12-17' });
+
+  it('horaLegible() y nitLegible()', () => {
+    expect(horaLegible('18:42')).toBe('6:42 p. m.');
+    expect(horaLegible('00:05')).toBe('12:05 a. m.');
+    expect(horaLegible('12:30')).toBe('12:30 p. m.');
+    expect(horaLegible('x')).toBe('');
+    expect(nitLegible({ numero: '800197268', dv: '4' })).toBe('800.197.268-4');
+    expect(nitLegible({ numero: '900123456', dv: null })).toBe('900.123.456');
+  });
+
+  it('filas de un recibo: lugar, fecha con hora, NIT, factura, subtotal, IVA y medio de pago', () => {
+    const filas = filasDelDocumento(leer(RECIBO));
+    expect(filas.map(x => x.rotulo)).toEqual(['Lugar', 'Fecha', 'NIT', 'Factura', 'Subtotal', 'IVA 19 %', 'Medio de pago']);
+    expect(filas.find(x => x.rotulo === 'Fecha').valor).toMatch(/15 de dic.*6:42 p\. m\./);
+    expect(filas.find(x => x.rotulo === 'NIT')).toMatchObject({ valor: '800.197.268-4', revisar: false });
+    expect(filas.find(x => x.rotulo === 'Medio de pago').valor).toBe('Efectivo');
+  });
+
+  it('lugar y fecha salen siempre: si no están, lo dicen sin inventar', () => {
+    const filas = filasDelDocumento(leer('TOTAL $20.000'));
+    expect(filas).toEqual([
+      { rotulo: 'Lugar', valor: 'No lo encontré', revisar: false, vacio: true },
+      { rotulo: 'Fecha', valor: 'No la encontré', revisar: false, vacio: true },
+    ]);
+  });
+
+  it('un NIT cuyo dígito no cuadra y una moneda extranjera piden revisar', () => {
+    const filas = filasDelDocumento(leer('TIENDA S.A.S\nNIT 900.123.456-7\nTOTAL USD 20.00'));
+    expect(filas.find(x => x.rotulo === 'NIT').revisar).toBe(true);
+    expect(filas.find(x => x.rotulo === 'Moneda')).toMatchObject({ valor: 'Dólares (USD)', revisar: true });
+  });
+
+  it('una transferencia: para quién, desde, hacia y concepto', () => {
+    const filas = filasDelDocumento(leer('Transferencia exitosa\nPara\nANA PRUEBA\nValor enviado\n$ 50.000\nProducto origen\nAhorros *1234\nDescripcion\nArriendo'));
+    expect(filas.map(x => [x.rotulo, x.valor])).toEqual([
+      ['Para', 'ANA PRUEBA'], ['Fecha', 'No la encontré'], ['Desde', 'Ahorros *1234'], ['Concepto', 'Arriendo'],
+    ]);
+  });
+
+  it('un contrato no tiene filas', () => {
+    expect(filasDelDocumento(leer('PAGARE\nEl suscrito deudor\nacreedor'))).toEqual([]);
+  });
+
+  it('resultado: el total arriba, los demás valores y los datos; el texto queda plegado', () => {
+    const d = div(htmlResultado({ lectura: LECTURA, interpretacion: leer(RECIBO) }));
+    expect(d.querySelector('.escaner__total-valor').textContent).toBe('$11.300');
+    expect(d.querySelector('.escaner__alternativas').textContent).toContain('$9.580');
+    expect(d.querySelectorAll('.escaner__campo').length).toBe(7);
+    expect(detallesDelTexto(d).hasAttribute('open')).toBe(false);
+    expect(d.querySelector('.escaner__productos').children.length).toBe(2);
+    expect(d.querySelector('.escaner').dataset.tipo).toBe('recibo');
+  });
+
+  it('un total dudoso lleva "Revisa"; sin total, lo dice', () => {
+    const dudoso = div(htmlResultado({ lectura: LECTURA, interpretacion: leer('ALMACEN\nCAMISA $45.000\n$125.000') }));
+    expect(dudoso.querySelector('.escaner__total .escaner__revisa')).not.toBeNull();
+    const sinTotal = div(htmlResultado({ lectura: LECTURA, interpretacion: leer('Transferencia exitosa\nPara\nANA PRUEBA') }));
+    expect(sinTotal.querySelector('.escaner__total-nada').textContent).toBe('No lo encontré');
+  });
+
+  it('los datos del documento van escapados', () => {
+    const d = div(htmlResultado({ lectura: LECTURA, interpretacion: leer('PANADERIA LA <ESPIGA> S.A.S\nTOTAL $1.000') }));
+    expect(d.querySelector('.escaner__campo dd espiga')).toBeNull();
+    expect(d.querySelector('.escaner__campo dd').textContent).toBe('PANADERIA LA <ESPIGA> S.A.S');
+  });
+
+  it('un contrato muestra el aviso y no interpreta', () => {
+    const d = div(htmlResultado({ lectura: LECTURA, interpretacion: leer('PAGARE\nEl suscrito deudor\nacreedor') }));
+    expect(d.textContent).toContain('no interpreta sus cláusulas');
+    expect(d.querySelector('.escaner__total')).toBeNull();
+  });
+
+  it('si no encontró nada, el texto queda abierto', () => {
+    const lectura = { ...LECTURA, texto: 'hola, esta es una nota cualquiera' };
+    const d = div(htmlResultado({ lectura, interpretacion: leer(lectura.texto) }));
+    expect(d.querySelector('.escaner__hallado')).toBeNull();
+    expect(detallesDelTexto(d).hasAttribute('open')).toBe(true);
+  });
+});
+
+describe('del resultado a registrar (LEC.4)', () => {
+  const LECTURA = { fuente: 'pdf-texto', texto: 'x', confianza: null, vista: '', calidad: null };
+  const interp = interpretarDocumento({ texto: 'TIENDA DE PRUEBA S.A.S\nFecha: 15/12/2026\nTOTAL $12.000', hoy: '2026-12-17', fuente: 'pdf-texto' });
+  const propuesta = propuestaDeGasto(interp, '2026-12-17');
+
+  it('"Es un abono a una deuda" solo con propuesta y alguna deuda con saldo', () => {
+    const con = div(htmlResultado({ lectura: LECTURA, interpretacion: interp, propuesta, deudas: 2 }));
+    expect(con.querySelector('[data-action="escanear-elegir-deuda"]').textContent).toContain('Es un abono a una deuda');
+    expect(div(htmlResultado({ lectura: LECTURA, interpretacion: interp, propuesta, deudas: 0 })).querySelector('[data-action="escanear-elegir-deuda"]')).toBeNull();
+    expect(div(htmlResultado({ lectura: LECTURA, interpretacion: interp, propuesta: null, deudas: 2 })).querySelector('[data-action="escanear-elegir-deuda"]')).toBeNull();
+  });
+
+  it('"¿A qué deuda abonas?": una fila por deuda que abre su abono con lo del recibo, y volver', () => {
+    const d = div(htmlElegirDeuda({ propuesta, deudas: [{ id: 'd1', label: 'Tarjeta <Visa>', monto: 900_000 }, { id: 'd2', label: 'Préstamo', monto: 50_000 }] }));
+    expect(d.querySelector('.escaner__lead').textContent).toBe('¿A qué deuda abonas $12.000?');
+    const filas = d.querySelectorAll('[data-target-action="abrir-abono"]');
+    expect(filas).toHaveLength(2);
+    expect(filas[0].dataset).toMatchObject({ action: 'registrar-abrir', id: 'd1', monto: '12000', fecha: '2026-12-15', nota: 'TIENDA DE PRUEBA S.A.S' });
+    expect(filas[0].querySelector('.registrar__destino-nombre').textContent).toBe('Tarjeta <Visa>');
+    expect(filas[0].querySelector('.registrar__destino-desc').textContent).toBe('Debes $900.000');
+    expect(d.querySelector('[data-action="escanear-volver"]')).not.toBeNull();
+  });
+
+  it('LEC.4c: "Es el pago de un gasto fijo" solo con propuesta y algún fijo por pagar, antes del abono', () => {
+    const con = div(htmlResultado({ lectura: LECTURA, interpretacion: interp, propuesta, deudas: 1, fijos: 2 }));
+    const fijo = con.querySelector('[data-action="escanear-elegir-fijo"]');
+    expect(fijo.textContent).toContain('Es el pago de un gasto fijo');
+    const acciones = [...con.querySelectorAll('.escaner__acciones [data-action]')].map(b => b.dataset.action);
+    expect(acciones.indexOf('escanear-elegir-fijo')).toBeLessThan(acciones.indexOf('escanear-elegir-deuda'));
+    expect(div(htmlResultado({ lectura: LECTURA, interpretacion: interp, propuesta, fijos: 0 })).querySelector('[data-action="escanear-elegir-fijo"]')).toBeNull();
+    expect(div(htmlResultado({ lectura: LECTURA, interpretacion: interp, propuesta: null, fijos: 2 })).querySelector('[data-action="escanear-elegir-fijo"]')).toBeNull();
+  });
+
+  it('LEC.4c: "¿Qué gasto fijo pagaste?": una fila por fijo con su valor de siempre, y volver', () => {
+    const d = div(htmlElegirFijo({ propuesta, fijos: [{ id: 'f1', label: 'Energía <EPM>', monto: 120_000 }, { id: 'f2', label: 'Internet', monto: 95_000 }] }));
+    expect(d.querySelector('[data-escaner-estado="elegir-fijo"]')).not.toBeNull();
+    expect(d.querySelector('.escaner__lead').textContent).toBe('¿Qué gasto fijo pagaste con $12.000?');
+    const filas = d.querySelectorAll('[data-action="escanear-revisar-fijo"]');
+    expect(filas).toHaveLength(2);
+    expect(filas[0].dataset.id).toBe('f1');
+    expect(filas[0].querySelector('.registrar__destino-nombre').textContent).toBe('Energía <EPM>');
+    expect(filas[0].querySelector('.registrar__destino-desc').textContent).toBe('Valor de siempre: $120.000');
+    expect(d.querySelector('[data-action="escanear-volver"]')).not.toBeNull();
+  });
+
+  it('LEC.4c: "Pago de X" trae el valor del recibo para corregir y "Pagar" con el fijo, el mes, la fecha y el valor', () => {
+    const d = div(htmlRevisarFijo({ propuesta, fijo: { id: 'f1', label: 'Energía', monto: 120_000 }, mes: '2026-12', fecha: '2026-12-15' }));
+    expect(d.querySelector('[data-escaner-estado="revisar-fijo"] .escaner__lead').textContent).toBe('Pago de Energía');
+    const campo = d.querySelector('#escaner-fijo-monto');
+    expect(campo.value).toBe('12.000');
+    expect(campo.hasAttribute('data-miles')).toBe(true);
+    expect(d.querySelector('label[for="escaner-fijo-monto"]').textContent).toBe('¿Cuánto pagaste?');
+    expect(d.querySelector('#escaner-fijo-pista').textContent).toBe('Es el valor del recibo. Tu gasto fijo sigue en $120.000.');
+    expect(d.querySelector('.escaner__campos--pago dd').textContent).toContain('15 de dic');
+    const pagar = d.querySelector('[data-escaner-pagar]');
+    expect(pagar.dataset).toMatchObject({
+      action: 'registrar-abrir', targetAction: 'agenda-marcar-pagado-fijo', id: 'f1', mes: '2026-12', fecha: '2026-12-15', monto: '12000',
+    });
+    expect(pagar.textContent.trim()).toBe('Pagar $12.000');
+    expect(d.querySelector('[data-action="escanear-elegir-fijo"]').textContent).toBe('Volver');
+  });
+
+  it('LEC.4c: un total dudoso pide revisar el valor', () => {
+    const d = div(htmlRevisarFijo({ propuesta: { ...propuesta, revisarMonto: true }, fijo: { id: 'f1', label: 'Energía', monto: 120_000 }, mes: '2026-12', fecha: '2026-12-17' }));
+    expect(d.querySelector('#escaner-fijo-pista').textContent).toContain('Revisa este valor');
+  });
+
+  it('LEC.4c: la fecha del pago es la del recibo si es de este mes y no futura; si no, hoy', () => {
+    expect(fechaDelPagoFijo({ fecha: '2026-12-15' }, '2026-12-17')).toBe('2026-12-15');
+    expect(fechaDelPagoFijo({ fecha: '2026-11-28' }, '2026-12-17')).toBe('2026-12-17');
+    expect(fechaDelPagoFijo({ fecha: '2026-12-20' }, '2026-12-17')).toBe('2026-12-17');
+    expect(fechaDelPagoFijo({}, '2026-12-17')).toBe('2026-12-17');
+    expect(fechaDelPagoFijo(null, '2026-12-17')).toBe('2026-12-17');
+  });
+});

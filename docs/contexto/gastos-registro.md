@@ -1,6 +1,6 @@
 # Ficha de contexto: Gastos, el registro
 
-> Revisado: 2026-12-17 (REC.2).
+> Revisado: 2026-12-17 (LEC.4a).
 
 > Cómo se registra un gasto: el formulario, la confirmación tras guardar y "Repetir". Partida de [`gastos.md`](gastos.md) el 2026-11-19 (GAS.9a) por el techo de 40 KB; los bloques se movieron sin cambios. Reglas de uso en [`README.md`](README.md).
 
@@ -74,6 +74,7 @@
 
 **Cambios realizados**:
 
+- 2026-12-17 LEC.4a ([ADR 228](../DECISIONS/228-lector-de-documentos-en-el-telefono.md) D9, `2b0dda7`): `_nuevoGasto()` recibe del lector de recibos `data-monto`, `data-nota` y `data-revisar-monto`; con el total confirmado y la categoría puesta, el teléfono salta al papel (`_prellenarCamposGasto`). `_marcarFechaGasto()` marca el atajo de fecha en escritorio, también al editar (detalle en [`documentos.md`](documentos.md)).
 - 2026-12-01 GAS.20e ([ADR 209](../DECISIONS/209-un-papel-para-cada-operacion.md) D6): en el teléfono, el gasto nuevo es papel y teclado, sin barra de pasos; si la cuenta no alcanza, se completa con otra (detalle en [`papel.md`](papel.md)).
 - 2026-11-17 GAS.5c ([ADR 162](../DECISIONS/162-en-que-fue-y-necesidad-o-deseo-en-cada-gasto.md)): "¿En qué fue?" es una etapa del teléfono (subcategoría con "Otra cosa"); "¿Fue una necesidad o un deseo?" obligatoria al registrar cuando lo elegido depende del día, y vale solo para ese gasto (`preguntaNecesidadODeseo`).
 - 2026-11-17 GAS.5b ([ADR 161](../DECISIONS/161-dia-a-dia-tino-anota-sin-flecha.md) D2): ningún gasto deja la cuenta bajo $0, en los dos anchos y al editar (`_gastoSinSaldo`, `planSiNoAlcanza` con el gasto anterior); sale "¿Registrar de todas formas?".
