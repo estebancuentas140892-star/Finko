@@ -5222,6 +5222,22 @@ describe('renderFormTransferencia()', () => {
     expect((html.match(/role="radiogroup"/g) ?? []).length).toBe(2);
   });
 
+  it('LEC.7 (ADR 239 D3): con un origen pedido, sale de esa cuenta y entra a la de mayor saldo entre las otras', () => {
+    S.cuentas = [
+      cuentaBase({ id: 'c1', saldo: 300_000 }),
+      cuentaBase({ id: 'c2', nombre: 'Bancolombia', banco: 'Bancolombia', saldo: 900_000 }),
+    ];
+    const par = renderFormTransferencia({ origenId: 'c1' });
+    expect(par).toContain('name="cuentaOrigenId" value="c1"');
+    expect(par).toContain('name="cuentaDestinoId" value="c2"');
+    S.cuentas.push(cuentaBase({ id: 'c3', nombre: 'Efectivo', banco: 'Efectivo', tipo: 'Efectivo', saldo: 50_000 }));
+    document.body.innerHTML = renderFormTransferencia({ origenId: 'c3' });
+    expect(document.querySelector('input[name="cuentaOrigenId"]:checked').value).toBe('c3');
+    expect(document.querySelector('input[name="cuentaDestinoId"]:checked').value).toBe('c2');
+    // Un origen que no existe deja el de siempre.
+    expect(renderFormTransferencia({ origenId: 'x' })).toContain('value="c2" checked');
+  });
+
   it('incluye monto, fecha y nota opcional', () => {
     S.cuentas = [cuentaBase({ id: 'c1' }), cuentaBase({ id: 'c2', nombre: 'Bancolombia', banco: 'Bancolombia' })];
     const html = renderFormTransferencia();
@@ -5359,6 +5375,18 @@ describe('acciones de transferencias (MC.17b)', () => {
     expect(overlay.dataset.open).toBe('');
     expect(document.getElementById('form-transferencia')).not.toBeNull();
     expect(document.getElementById('transferencia-fecha').value).not.toBe('');
+  });
+
+  it('LEC.7: abrir-transferencia con data-monto y data-origen nace con el monto escrito y saliendo de esa cuenta', () => {
+    const boton = document.createElement('button');
+    boton.dataset.action = 'abrir-transferencia';
+    boton.dataset.monto = '1200';
+    boton.dataset.origen = 'c1';
+    dispatch(boton, new Event('click'));
+    expect(document.getElementById('transferencia-monto').value).toBe('1.200');
+    expect(document.querySelector('#transferencia-par-wrap input[name="cuentaOrigenId"]').value).toBe('c1');
+    expect(document.querySelector('#transferencia-enviar [data-transferir-texto]').textContent).toBe('Transferir $1.200');
+    expect(S.transferencias).toHaveLength(0);
   });
 
   it('invertir-transferencia intercambia origen y destino (2 cuentas)', () => {

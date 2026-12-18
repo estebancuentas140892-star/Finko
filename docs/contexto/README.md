@@ -126,7 +126,7 @@ Una ficha por sección de la app (mismo agrupamiento que [`BOARD.md`](../BOARD.m
 | Aprende (ruta de unidades y lección a pantalla completa, iniciativa APR) | [`aprende.md`](aprende.md) | activa (APR.1a, 2026-10-24) |
 | Perfil niño y Familia (perfiles en el dispositivo, "¿Quién usa Finko?", tutor) | [`nino.md`](nino.md) | activa (APR.3a, 2026-10-25) |
 | Nube (cuenta opcional y respaldo en Supabase, iniciativa NUBE) | [`nube.md`](nube.md) | activa (NUBE.1, 2026-10-27) |
-| Lector de documentos (escanear recibos y facturas, iniciativa LEC; los mensajes del banco, MEJ.4) | [`documentos.md`](documentos.md) | activa (LEC.6a y MEJ.4, ADR 228, 231, 232 y 234, 2026-12-18) |
+| Lector de documentos (escanear recibos y facturas, iniciativa LEC; los mensajes del banco, MEJ.4) | [`documentos.md`](documentos.md) | activa (LEC.7 y MEJ.4b, ADR 228, 231, 232, 234 y 239, 2026-12-18) |
 | Niveles de experiencia (Principiante, Intermedio y Avanzado sobre los mismos datos, iniciativa NIV) | [`niveles.md`](niveles.md) | activa (NIV.1, ADR 230, 2026-12-17) |
 | Tu informe (el informe de un periodo en PDF y en Excel, Etapa 5 de la nueva etapa de mejoras) | [`informes.md`](informes.md) | activa (MEJ.5, ADR 233, 2026-12-18) |
 | Escritorio (shell de escritorio: sidebar, barra superior, atajos, iniciativa INT.1) | [`escritorio.md`](escritorio.md) | activa (partida de `transversal.md` el 2026-08-14) |

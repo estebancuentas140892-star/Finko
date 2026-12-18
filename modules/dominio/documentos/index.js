@@ -22,7 +22,7 @@
  * `mensajes.js` y su resultado lleva a los mismos destinos, más el ingreso.
  */
 
-import { registrarAccion } from '../../ui/actions.js';
+import { registrarAccion, dispatch } from '../../ui/actions.js';
 import { abrirModal } from '../../ui/modales.js';
 import { announce } from '../../infra/a11y.js';
 import { f, hoy } from '../../infra/utils.js';
@@ -64,6 +64,15 @@ let _descarga = null;
  * @type {Map<string, Promise<boolean>>}
  */
 const _pendientes = new Map();
+/**
+ * LEC.7 (ADR 239 D3): el cambio de un recibo que espera su gasto: el monto,
+ * el documento (si va con el gasto), los gastos que ya había y cuándo.
+ * `revisar`: el recibo no lo dice claro (no cuadra con el total).
+ * @type {{ monto: number, revisar: boolean, adjuntoId: string|null, antes: Set<string>, desde: number }|null}
+ */
+let _cambio = null;
+/** Pasado este rato sin gasto nuevo, la persona no lo registró: el cambio se olvida. */
+const ESPERA_CAMBIO_MS = 15 * 60_000;
 
 const _overlay = () => document.getElementById('modal-escaner');
 const _cuerpo = () => document.getElementById('modal-escaner-body');
@@ -550,6 +559,52 @@ async function _vincularPendientes() {
   }
 }
 
+// ── EL CAMBIO A OTRA CUENTA (LEC.7, ADR 239 D3) ──────────────────
+
+/** Al tocar un botón que registra un recibo con cambio: queda esperando su gasto. */
+function _anotarCambio(boton) {
+  const monto = Number(boton.dataset.cambio) || 0;
+  _cambio = monto > 0
+    ? { monto, revisar: 'revisarCambio' in boton.dataset, adjuntoId: boton.dataset.adjuntoId ?? null, antes: new Set((S.gastos ?? []).map(g => g.id)), desde: Date.now() }
+    : null;
+}
+
+/**
+ * Con el gasto ya registrado, un aviso ofrece pasar el cambio a otra cuenta:
+ * abre "Transferir" saliendo de la cuenta del gasto y con el monto escrito.
+ * Nada se mueve hasta que la persona confirma allá. Con una sola cuenta, o
+ * pagado con tarjeta de crédito, no hay a dónde pasarlo.
+ */
+function _ofrecerCambio() {
+  const espera = _cambio;
+  if (!espera) return;
+  if (Date.now() - espera.desde > ESPERA_CAMBIO_MS) {
+    _cambio = null;
+    return;
+  }
+  const gasto = (S.gastos ?? []).find(g => (espera.adjuntoId ? g.adjuntoId === espera.adjuntoId : !espera.antes.has(g.id)));
+  if (!gasto) return;
+  _cambio = null;
+  const activas = (S.cuentas ?? []).filter(c => c.activa !== false);
+  if (gasto.consumoTC || !activas.some(c => c.id === gasto.cuentaId) || activas.length < 2) return;
+  mostrarToast({
+    titulo: `Te devolvieron ${f(espera.monto)} de cambio`,
+    detalle: espera.revisar
+      ? '¿Quedó en otra cuenta? El recibo no lo dice claro: revisa el valor al pasarlo.'
+      : '¿Quedó en otra cuenta? Pásalo y tus saldos cuadran.',
+    accion: { texto: 'Pasar el cambio', alTocar: () => _abrirTransferenciaDelCambio(espera.monto, gasto.cuentaId) },
+  });
+}
+
+/** "Transferir" con el cambio: la acción es de Mis cuentas; se pide por su nombre (ADN 10). */
+function _abrirTransferenciaDelCambio(monto, origen) {
+  const boton = document.createElement('button');
+  boton.dataset.action = 'abrir-transferencia';
+  boton.dataset.monto = String(monto);
+  boton.dataset.origen = origen;
+  dispatch(boton, new Event('click', { cancelable: true }));
+}
+
 /**
  * Conecta la hoja. La llama `ui/bootstrap.js` una vez.
  */
@@ -582,10 +637,14 @@ export function initDocumentos() {
   // LEC.5b: antes de que `registrar-abrir` (en document) cierre la hoja.
   overlay.addEventListener('click', (e) => {
     const boton = e.target?.closest?.('[data-escaner-registra]');
-    if (boton && !boton.disabled) _prepararDocumento(boton);
+    if (!boton || boton.disabled) return;
+    _prepararDocumento(boton);
+    _anotarCambio(boton);
   });
   EventBus.on('state:change', ({ section } = {}) => {
-    if (section === 'gastos' && _pendientes.size) _vincularPendientes();
+    if (section !== 'gastos') return;
+    if (_pendientes.size) _vincularPendientes();
+    _ofrecerCambio();
   });
   overlay.addEventListener('submit', (e) => {
     const form = e.target;

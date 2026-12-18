@@ -171,6 +171,23 @@ describe('lo que Finko encontró (Etapa 3)', () => {
     expect(filasDelDocumento(leer('PAGARE\nEl suscrito deudor\nacreedor'))).toEqual([]);
   });
 
+  it('lo entregado y el cambio (LEC.7): sus filas, la nota y el cambio en el botón', () => {
+    const interp = leer('TIENDA DE PRUEBA S.A.S\nTOTAL $10.800\nEFECTIVO $12.000\nCAMBIO $1.200');
+    const filas = filasDelDocumento(interp);
+    expect(filas.slice(-2).map(x => [x.rotulo, x.valor, x.revisar])).toEqual([['Entregaste', '$12.000', false], ['Cambio', '$1.200', false]]);
+    const d = div(htmlResultado({ lectura: LECTURA, interpretacion: interp, propuesta: propuestaDeGasto(interp, '2026-12-17') }));
+    expect(d.querySelector('[data-target-action="nuevo-gasto"]').dataset.cambio).toBe('1200');
+    expect(d.querySelector('.escaner__nota').textContent).toContain('Si el cambio de $1.200 quedó en otra cuenta, después te ofrezco pasarlo.');
+    const sinCambio = leer(RECIBO);
+    const d2 = div(htmlResultado({ lectura: LECTURA, interpretacion: sinCambio, propuesta: propuestaDeGasto(sinCambio, '2026-12-17') }));
+    expect('cambio' in d2.querySelector('[data-target-action="nuevo-gasto"]').dataset).toBe(false);
+    expect(d2.querySelector('.escaner__nota').textContent).not.toContain('cambio');
+    const dudoso = leer('TIENDA DE PRUEBA S.A.S\nTOTAL $10.800\nEFECTIVO $12.000\nCAMBIO $1.207');
+    const d3 = div(htmlResultado({ lectura: LECTURA, interpretacion: dudoso, propuesta: propuestaDeGasto(dudoso, '2026-12-17') }));
+    expect(d3.querySelector('[data-target-action="nuevo-gasto"]').dataset).toMatchObject({ cambio: '1207', revisarCambio: '' });
+    expect(filasDelDocumento(dudoso).find(x => x.rotulo === 'Cambio').revisar).toBe(true);
+  });
+
   it('una cuenta por pagar: empresa, pague hasta, fecha y referencia; sin NIT ni productos (LEC.6a)', () => {
     const cuenta = [
       'COMCEL S.A.', 'NIT 800.153.993-7', 'FECHA DE FACTURA: Dic 01/26', 'REFERENCIA DE PAGO: 11112222',

@@ -223,6 +223,9 @@ export function filasDelDocumento(interp) {
     for (const imp of interp.impuestos ?? []) agregar(_fila(imp.nombre, f(imp.valor)));
     if (interp.propina) agregar(_fila('Propina', f(interp.propina.valor)));
     if (interp.medioPago) agregar(_fila('Medio de pago', MEDIOS_PAGO[interp.medioPago.valor] ?? interp.medioPago.valor));
+    // LEC.7 (ADR 239 D1): con lo que se pagó en efectivo y lo que devolvieron.
+    if (interp.entregado) agregar(_fila('Entregaste', f(interp.entregado.valor), { revisar: _duda(interp.entregado) }));
+    if (interp.cambio) agregar(_fila('Cambio', f(interp.cambio.valor), { revisar: _duda(interp.cambio) }));
   }
   if (_MONEDAS[interp.moneda]) agregar(_fila('Moneda', _MONEDAS[interp.moneda], { revisar: true }));
   return filas;
@@ -408,16 +411,28 @@ function _htmlRegistrarGasto(p) {
         <button class="btn btn-primary escaner__boton" type="button" data-action="registrar-abrir" data-target-action="nuevo-gasto" data-escaner-registra ${datos}>
           ${icon('plus')}<span>Registrar como gasto</span>
         </button>
-        <p class="escaner__nota">Revisas los datos y nada se guarda hasta que confirmes.</p>`;
+        <p class="escaner__nota">Revisas los datos y nada se guarda hasta que confirmes.${_notaDelCambio(p)}</p>`;
 }
 
-/** Los datos del recibo que viajan al formulario de destino; la cuenta, solo si un mensaje del banco la dijo. */
+/**
+ * LEC.7 (ADR 239 D2): el gasto es el total; el cambio solo cambia de cuenta
+ * si quedó en otra, y eso se ofrece después de registrar.
+ * @param {{ cambio?: number|null }} p
+ * @returns {string}
+ */
+function _notaDelCambio(p) {
+  return p.cambio ? ` Si el cambio de ${esc(f(p.cambio))} quedó en otra cuenta, después te ofrezco pasarlo.` : '';
+}
+
+/** Los datos del recibo que viajan al formulario de destino; la cuenta, solo si un mensaje del banco la dijo; el cambio, si el recibo lo trae (LEC.7). */
 function _datosDelRecibo(p) {
   return [
     `data-monto="${esc(String(p.monto))}"`,
     p.fecha ? `data-fecha="${esc(p.fecha)}"` : '',
     p.nota ? `data-nota="${esc(p.nota)}"` : '',
     p.cuentaId ? `data-cuenta-id="${esc(p.cuentaId)}"` : '',
+    p.cambio ? `data-cambio="${esc(String(p.cambio))}"` : '',
+    p.cambio && p.revisarCambio ? 'data-revisar-cambio' : '',
   ].filter(Boolean).join(' ');
 }
 

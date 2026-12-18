@@ -32,6 +32,10 @@
  * - Una cuenta por pagar en PDF (LEC.6a) que cita su contrato y una cláusula
  *   se lee como cuenta: empresa, pague hasta, fecha y referencia, con el
  *   texto plegado; no como contrato.
+ * - Lo entregado y el cambio (LEC.7): el recibo pagado en efectivo muestra
+ *   cuánto se entregó y el cambio; registrado el gasto por el total, un aviso
+ *   ofrece pasar el cambio a otra cuenta y "Transferir" abre con el monto y
+ *   la cuenta del gasto; solo se mueve al confirmar.
  *
  * El recibo y la cuenta son sintéticos: los dibuja la prueba, no son
  * documentos reales. La precisión con recibos reales se mide aparte.
@@ -290,6 +294,48 @@ test.describe('Escanear un recibo (ADR 228)', () => {
     await expect.poll(async () => (await leerEstado(page)).gastos?.length ?? 0).toBe(1);
     const [gasto] = (await leerEstado(page)).gastos;
     expect(gasto).toMatchObject({ monto: 33100, categoria: 'Mercado', fecha: '2026-12-15', nota: 'SUPERMERCADO DE PRUEBA S.A.S', cuentaId: 'c-lec' });
+  });
+
+  test('lo entregado y el cambio: registrado el gasto, "Pasar el cambio" lleva el cambio a otra cuenta al confirmar', async ({ page, browser }) => {
+    const { pdf } = await dibujarRecibo(browser);
+    await abrirEscaner(page, estadoBase({
+      cuentas: [
+        { id: 'c-lec', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 500000, activa: true },
+        { id: 'c-efe', nombre: 'Efectivo', banco: 'Efectivo', tipo: 'Efectivo', saldo: 20000, activa: true },
+      ],
+    }));
+    await page.setInputFiles('#escaner-input-archivo', { name: 'factura.pdf', mimeType: 'application/pdf', buffer: pdf });
+    const resultado = page.locator('#modal-escaner [data-escaner-estado="resultado"]');
+    await expect(resultado).toBeVisible({ timeout: 30_000 });
+    await expect(campo(resultado, 'Entregaste')).toHaveText('$50.000');
+    await expect(campo(resultado, 'Cambio')).toHaveText('$16.900');
+    await expect(resultado.locator('.escaner__nota').first()).toContainText('Si el cambio de $16.900 quedó en otra cuenta');
+
+    await resultado.getByRole('button', { name: 'Registrar como gasto' }).click();
+    const form = page.locator('#modal-gasto[data-open] #form-gasto');
+    await expect(form.locator('#gasto-papel-monto .papel__monto')).toHaveText('$33.100');
+    await form.locator('button[type="submit"]').click();
+    await expect.poll(async () => (await leerEstado(page)).gastos?.length ?? 0).toBe(1);
+    expect((await leerEstado(page)).gastos[0]).toMatchObject({ monto: 33100, cuentaId: 'c-lec' });
+
+    const aviso = page.locator('.fk-toast', { hasText: 'Te devolvieron $16.900 de cambio' });
+    await expect(aviso).toBeVisible({ timeout: 15_000 });
+    expect((await leerEstado(page)).transferencias ?? []).toEqual([]);
+    await aviso.getByRole('button', { name: 'Pasar el cambio' }).click();
+
+    const transferir = page.locator('#modal-transferencia[data-open] #form-transferencia');
+    await expect(transferir.locator('#transferencia-monto')).toHaveValue('16.900');
+    await expect(transferir.locator('input[name="cuentaOrigenId"]')).toHaveValue('c-lec');
+    await expect(transferir.locator('input[name="cuentaDestinoId"]')).toHaveValue('c-efe');
+    // En el teléfono, primero el monto ya escrito y "Siguiente"; después, la revisión y "Transferir".
+    await transferir.locator('.bandeja--etapa .kp > [data-etapa-seguir]').click();
+    await expect(transferir.locator('[data-etapa="revisar"]')).toBeVisible();
+    await expect(transferir.locator('#transferencia-enviar')).toContainText('Transferir $16.900');
+    await transferir.locator('#transferencia-enviar').click();
+    await expect.poll(async () => (await leerEstado(page)).transferencias?.length ?? 0).toBe(1);
+    const estado = await leerEstado(page);
+    expect(estado.transferencias[0]).toMatchObject({ monto: 16900, cuentaOrigenId: 'c-lec', cuentaDestinoId: 'c-efe' });
+    expect(estado.cuentas.find(c => c.id === 'c-efe').saldo).toBe(36900);
   });
 
   test('"Es un abono a una deuda": elige la deuda, vuelve si quiere y abre el abono con lo leído', async ({ page, browser }) => {

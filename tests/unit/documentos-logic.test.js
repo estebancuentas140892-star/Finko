@@ -392,6 +392,48 @@ describe('cualquier cuenta por pagar, por sus rótulos y su código de barras (L
   });
 });
 
+describe('lo entregado y el cambio (LEC.7, ADR 239)', () => {
+  /** Un tiquete de notaría como lo lee el lector de fotos: comas de miles y letras sueltas. */
+  const TIQUETE = [
+    'NOTARIA UNICA DE PRUEBA', 'NIT 900.123.456-7', 'AUTENTICACION 1 10,800',
+    'TOTAL : 10,800', 'Efectivo 12,000', 'ENTREGADO 12,000 E', 'CAMBIO 1,200',
+  ].join('\n');
+
+  it('lee lo entregado y el cambio; si cuadran con el total, los tres quedan confirmados', () => {
+    const r = leer(TIQUETE);
+    expect(r.entregado).toMatchObject({ valor: 12000, confianza: 'alta' });
+    expect(r.cambio).toMatchObject({ valor: 1200, confianza: 'alta' });
+    expect(r.total).toMatchObject({ valor: 10800, confianza: 'alta' });
+    expect(propuestaDeGasto(r, HOY)).toMatchObject({ monto: 10800, cambio: 1200, revisarCambio: false, revisarMonto: false });
+  });
+
+  it('si no cuadran al peso (un 0 leído como 7), se piden revisar: el cambio se ofrece para corregirlo', () => {
+    const r = leer(TIQUETE.replace('CAMBIO 1,200', 'CAMBIO 1,207 1'));
+    expect(r.cambio).toMatchObject({ valor: 1207, confianza: 'baja' });
+    expect(r.entregado.confianza).toBe('baja');
+    expect(r.total.confianza).not.toBe('alta');
+    expect(propuestaDeGasto(r, HOY)).toMatchObject({ cambio: 1207, revisarCambio: true, revisarMonto: true });
+  });
+
+  it('solo el cambio, sin lo entregado: se lee con confianza media y no se calcula lo que falta', () => {
+    const r = leer('TIENDA DE PRUEBA\nTOTAL $8.500\nSU CAMBIO $1.500');
+    expect(r.cambio).toMatchObject({ valor: 1500, confianza: 'media' });
+    expect(r.entregado).toBeNull();
+    expect(propuestaDeGasto(r, HOY).cambio).toBe(1500);
+  });
+
+  it('un cambio en cero, la tasa de cambio o la política de cambios no son cambio', () => {
+    expect(leer('TIENDA DE PRUEBA\nTOTAL $8.500\nEFECTIVO $8.500\nCAMBIO $0').cambio).toBeNull();
+    expect(leer('TIENDA DE PRUEBA\nTOTAL USD 20.00\nTASA DE CAMBIO 4.000').cambio).toBeNull();
+    expect(leer('TIENDA DE PRUEBA\nTOTAL $8.500\nPOLITICA DE CAMBIOS 30 DIAS').cambio).toBeNull();
+  });
+
+  it('una cuenta por pagar o una transferencia no tienen cambio', () => {
+    expect(leer(ENERGIA).cambio).toBeNull();
+    expect(leer(ENERGIA).entregado).toBeNull();
+  });
+});
+
 describe('comprobantes de transferencia', () => {
   it('app de celular: cuánto, para quién, a qué número y la referencia', () => {
     const r = leer(TRANSFERENCIA_APP);
@@ -495,6 +537,7 @@ describe('propuestaDeGasto(): lo que el formulario de gasto recibe (LEC.4)', () 
   it('un recibo: total, fecha, el lugar como nota y la categoría que el lugar nombra', () => {
     expect(proponer(SUPERMERCADO)).toEqual({
       monto: 33100, fecha: '2026-12-15', nota: 'SUPERMERCADO DE PRUEBA S.A.S', categoria: 'Mercado', revisarMonto: false,
+      cambio: 16900, revisarCambio: false,
     });
     expect(proponer(DROGUERIA).categoria).toBe('Salud');
     expect(proponer(RESTAURANTE).categoria).toBe('Restaurantes');

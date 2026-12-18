@@ -36,6 +36,7 @@ import { TAGS_CATEGORIA_AGENDA } from '../../core/constants.js';
  *   establecimiento: Campo|null, marcaId: string|null,
  *   nit: { numero: string, dv: string|null, valido: boolean|null }|null,
  *   numero: Campo|null, referencia: Campo|null, medioPago: Campo|null,
+ *   entregado: Campo|null, cambio: Campo|null,
  *   destinatario: Campo|null, cuentaOrigen: Campo|null, cuentaDestino: Campo|null,
  *   banco: Campo|null, concepto: Campo|null,
  *   moneda: string|null, cufe: string|null,
@@ -444,6 +445,45 @@ function _medioPago(lineas) {
   return null;
 }
 
+// ── LO ENTREGADO Y EL CAMBIO (LEC.7) ─────────────────────────────
+
+const _ROTULO_ENTREGADO = /\b(?:EFECTIVO|ENTREGADO|RECIBIDO|PAGA\s+CON|PAGO\s+CON|SU\s+PAGO)\b/;
+const _ROTULO_CAMBIO = /\b(?:CAMBIO|VUELTO|VUELTAS|DEVUELTA|DEVUELTAS)\b/;
+/** "Tasa de cambio" o "TRM" no son el cambio que te devolvieron. */
+const _NO_CAMBIO = /\b(?:TASA|TRM|POLITICA|CAMBIOS)\b/;
+
+/** El último monto de las líneas con el rótulo. */
+function _montoRotulado(lineas, rx, fuera) {
+  let hallado = null;
+  lineas.forEach((l, k) => {
+    if (!rx.test(l.n) || fuera.test(l.n)) return;
+    const h = _montoDeLinea(lineas, k);
+    if (h) hallado = { valor: h.monto.valor, linea: h.linea };
+  });
+  return hallado;
+}
+
+/**
+ * LEC.7 (ADR 239 D1): cuánto entregó la persona en efectivo y cuánto le
+ * devolvieron, si el recibo lo dice. Con el total, lo entregado y el cambio,
+ * la resta exacta (al peso: un 0 leído como 7 no se perdona) confirma los
+ * tres (alta); si no cuadra, se piden revisar (baja). Un cambio en cero no
+ * es cambio. Nada se calcula: solo lo que está escrito.
+ * @returns {{ entregado: Campo|null, cambio: Campo|null, cuadra: boolean }}
+ */
+function _entregadoYCambio(lineas, total) {
+  const e = _montoRotulado(lineas, _ROTULO_ENTREGADO, _NO_CAMBIO);
+  const c = _montoRotulado(lineas, _ROTULO_CAMBIO, _NO_CAMBIO);
+  if (!c || c.valor <= 0) return { entregado: null, cambio: null, cuadra: false };
+  const cuadra = Boolean(e && total && Math.abs(e.valor - c.valor - total.valor) <= 1);
+  const confianza = !e || !total ? 'media' : (cuadra ? 'alta' : 'baja');
+  return {
+    entregado: e ? _campo(e.valor, confianza, e.linea) : null,
+    cambio: _campo(c.valor, confianza, c.linea),
+    cuadra,
+  };
+}
+
 function _moneda(n) {
   if (/\b(?:USD|US\$|U\$S|DOLARES)\b|US\$/.test(n)) return 'USD';
   if (/€|\bEUR\b|\bEUROS\b/.test(n)) return 'EUR';
@@ -563,7 +603,7 @@ export function leerCodigoDeRecaudo(texto) {
 const _VACIO = Object.freeze({
   total: null, subtotal: null, impuestos: [], propina: null, productos: [],
   fecha: null, hora: null, vencimiento: null, establecimiento: null, marcaId: null,
-  nit: null, numero: null, referencia: null, medioPago: null,
+  nit: null, numero: null, referencia: null, medioPago: null, entregado: null, cambio: null,
   destinatario: null, cuentaOrigen: null, cuentaDestino: null, banco: null, concepto: null,
   moneda: null, cufe: null,
 });
@@ -617,6 +657,9 @@ export function interpretarDocumento({ texto, qr = null, fuente = '', hoy = '' }
   let { establecimiento, marcaId } = comprobante ? { establecimiento: null, marcaId: null } : _establecimiento(lineas);
   if (tipo === 'cuenta' && !marcaId) ({ establecimiento, marcaId } = _empresaQueCobra(lineas) ?? { establecimiento, marcaId });
   const numero = comprobante ? _textoDe(lineas, _ROTULOS_COMPROBANTE.numero) : (_numero(lineas) ?? (datosQr?.numero ? _campo(datosQr.numero, 'alta', 'Código QR de la factura') : null));
+  const { entregado, cambio, cuadra } = tipo === 'recibo' ? _entregadoYCambio(lineas, total) : { entregado: null, cambio: null, cuadra: false };
+  // Lo entregado menos el cambio es otra lectura del total: si cuadran, el total queda confirmado.
+  if (cuadra && total.confianza !== 'alta') total = { ...total, confianza: 'alta' };
 
   return {
     tipo,
@@ -636,6 +679,8 @@ export function interpretarDocumento({ texto, qr = null, fuente = '', hoy = '' }
     referencia: tipo === 'recibo' ? null
       : (recaudo ? _referenciaConCodigo(lineas, recaudo) : _referencia(lineas)),
     medioPago: comprobante || tipo === 'cuenta' ? null : _medioPago(lineas),
+    entregado,
+    cambio,
     destinatario: comprobante ? _textoDe(lineas, _ROTULOS_COMPROBANTE.destinatario) : null,
     cuentaOrigen: comprobante ? _textoDe(lineas, _ROTULOS_COMPROBANTE.cuentaOrigen) : null,
     cuentaDestino: comprobante ? _textoDe(lineas, _ROTULOS_COMPROBANTE.cuentaDestino) : null,
@@ -678,7 +723,10 @@ function _categoriaDelLugar(interp) {
  *
  * @param {Interpretacion|null} interp
  * @param {string} [hoy] ISO.
- * @returns {{ monto: number, fecha: string|null, nota: string, categoria: string|null, revisarMonto: boolean }|null}
+ * `cambio` (LEC.7, ADR 239 D2): lo que le devolvieron en efectivo, si el
+ * recibo lo dice; el gasto sigue siendo el total. `revisarCambio`, si no
+ * cuadra con el total y lo entregado.
+ * @returns {{ monto: number, fecha: string|null, nota: string, categoria: string|null, revisarMonto: boolean, cambio: number|null, revisarCambio: boolean }|null}
  *   null sin total, en un contrato o con otra moneda (Finko lleva pesos).
  */
 export function propuestaDeGasto(interp, hoy = '') {
@@ -698,5 +746,7 @@ export function propuestaDeGasto(interp, hoy = '') {
     nota: String(nota ?? '').slice(0, 60).trim(),
     categoria: interp.tipo === 'comprobante' ? null : _categoriaDelLugar(interp),
     revisarMonto: interp.total.confianza !== 'alta',
+    cambio: interp.cambio?.valor ?? null,
+    revisarCambio: interp.cambio?.confianza === 'baja',
   };
 }
