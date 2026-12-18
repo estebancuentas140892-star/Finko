@@ -2538,3 +2538,33 @@
   font-size: var(--fk-text-sm);
   color: var(--fk-text-primary);
 }
+
+/* ── Tu informe (ADR 233 D1) ─────────────────────────────────
+   La tarjeta que abre la hoja del informe, al final de Análisis en todos
+   los niveles. Fuera de #panel-analisis: no la repinta su render. */
+.informe-entrada {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--fk-space-3);
+  margin-top: var(--fk-space-6);
+  padding: var(--fk-space-4);
+  background: var(--fk-bg-surface);
+  border: 1px solid var(--fk-border-subtle);
+  border-radius: var(--fk-radius-lg);
+  box-shadow: var(--fk-shadow-sm);
+}
+.informe-entrada__teja { flex: none; }
+.informe-entrada__textos { flex: 1 1 12rem; min-width: 0; }
+.informe-entrada__titulo {
+  margin: 0;
+  font-size: var(--fk-text-sm);
+  font-weight: var(--fk-font-semibold);
+  color: var(--fk-text-primary);
+}
+.informe-entrada__desc {
+  margin: var(--fk-space-1) 0 0;
+  font-size: var(--fk-text-sm);
+  color: var(--fk-text-secondary);
+}
+.informe-entrada__boton { flex: none; min-height: 44px; }

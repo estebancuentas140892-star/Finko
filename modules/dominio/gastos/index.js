@@ -81,16 +81,23 @@ function _nuevoGasto(el) {
   // LEC.4 (ADR 228 D9): el lector de recibos manda el total y una nota con el
   // lugar. Con el total confirmado y la categoría puesta, el teléfono salta
   // al recibo para revisar y guardar; si no, empieza por el monto.
+  // Un mensaje del banco (ADR 231) manda también la cuenta de la que salió.
   const monto = Number(el?.dataset?.monto);
   if (form && monto > 0) {
     const nota = el.dataset.nota ?? '';
+    const cuentaId = el.dataset.cuentaId ?? '';
     if (radio && !('revisarMonto' in el.dataset)) {
-      _prellenarCamposGasto(form, { monto, categoria, nota });
+      _prellenarCamposGasto(form, { monto, categoria, nota, cuentaId });
     } else {
       const montoEl = form.querySelector('[name="monto"]');
       if (montoEl) montoEl.value = miles(monto);
       const notaEl = form.querySelector('[name="nota"]');
       if (notaEl && nota) notaEl.value = nota;
+      const radioCuenta = cuentaId ? form.querySelector(`input[name="cuentaId"][value="${CSS.escape(cuentaId)}"]`) : null;
+      if (radioCuenta) {
+        radioCuenta.checked = true;
+        radioCuenta.dispatchEvent(new Event('change', { bubbles: true }));
+      }
       if (radio) radio.dispatchEvent(new Event('change', { bubbles: true }));
       montoEl?.dispatchEvent(new Event('input', { bubbles: true }));
     }
