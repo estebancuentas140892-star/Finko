@@ -34,6 +34,12 @@ Registrar suma "Cuéntale a Finko", primera fila de la lista del escáner. Abre 
 
 La hoja muestra la colilla (valor, fecha, categoría y nota) y los mismos destinos del ADR 231. **Nada se guarda sin confirmar en el formulario.** Lo dicho no se guarda.
 
+### D4. La voz es la puerta del gasto nuevo (2026-12-19, DIC.1b)
+
+Con D1, en el teléfono el botón central de Gastos seguía abriendo el formulario a mano y "Cuéntale a Finko" quedaba escondido al final de Registrar. Ahora "Registrar gasto" de Gastos (y con él el botón central), y la teja "Gasto" de Registrar, abren la hoja en "dictar". Debajo del recuadro van "Escanear un recibo" y el enlace "Escribir a mano", que abre el formulario de siempre. Registrar ya no lleva la fila "Cuéntale a Finko": la teja "Gasto" es esa puerta.
+
+El formulario a mano no se quita: sirve donde hablar no es práctico (oficina, bus), cuando el micrófono del iPhone instalado falla y sin internet. Los accesos que ya traen un dato (la teja de una categoría en Día a día, "Registrar un gasto del 5" en Análisis, lo leído por el escáner) siguen abriendo el formulario directo.
+
 ## Alternativas descartadas
 
 - **Una IA en la nube** (la Edge Function del ADR 241 con un modelo de texto): entiende frases más raras, pero manda los gastos a un tercero, falla sin red, gasta el cupo gratuito que usa el lector de recibos y pide desplegar otra función. Las reglas cubren la forma en que la gente cuenta un gasto; si los casos reales muestran frases que no entienden, se reabre con un ADR.
@@ -42,7 +48,7 @@ La hoja muestra la colilla (valor, fecha, categoría y nota) y los mismos destin
 
 ## Consecuencias
 
-- El gasto contado se anota en tres toques: "Cuéntale a Finko", "Hablar" (o el micrófono del teclado) y "Registrar como gasto" (con la categoría puesta, el formulario salta a revisar).
+- El gasto contado se anota en tres toques: "Registrar gasto" (o el botón central), "Hablar" (o el micrófono del teclado) y "Registrar como gasto" (con la categoría puesta, el formulario salta a revisar). A mano cuesta un toque más que antes ("Escribir a mano").
 - Varios gastos en una frase ("50 mil en mercado y 20 mil en taxi") quedan en uno: el mayor, con el otro a la vista para revisar.
 - Las reglas se afinan con frases reales: cada una que no se entienda es una prueba más en `tests/unit/dictado.test.js`.
 - Falta verlo en un iPhone y un Android reales: si el iPhone instalado responde a "Hablar" o solo al teclado.

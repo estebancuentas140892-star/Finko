@@ -51,6 +51,7 @@ test.describe('GAS.3: Registrar gasto (ADR 156)', () => {
     await sembrar(page, estadoBase({ cuentas: CUENTAS }));
     await page.goto('/#gast');
     await page.locator('.nav-item--registrar').click();
+    await page.click('[data-escaner-a-mano]');
     const form = page.locator('#form-gasto');
 
     // 1. Monto: el teclado de Finko y nada más; la cifra se escribe en el papel.
@@ -163,6 +164,7 @@ test.describe('GAS.3: Registrar gasto (ADR 156)', () => {
     await sembrar(page, estadoBase({ cuentas: CUENTAS }));
     await page.goto('/#gast');
     await page.locator('.nav-item--registrar').click();
+    await page.click('[data-escaner-a-mano]');
     const form = page.locator('#form-gasto');
     await expect(form.locator('.kp__k')).toHaveCount(12, { timeout: 10_000 });
     for (const t of ['4', '5', '000']) await form.locator(`[data-tecla="${t}"]`).click();

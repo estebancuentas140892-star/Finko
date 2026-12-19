@@ -23,6 +23,7 @@ test.describe('Separador de miles en los montos (ADR 120)', () => {
     await page.waitForSelector('#sec-gast.active', { timeout: 10_000 });
     // GAS.3 (ADR 156 D2): el vacío ya no trae botón; registra el central.
     await page.click('.nav-item--registrar');
+    await page.click('[data-escaner-a-mano]');
     const form = page.locator('#form-gasto');
     const monto = form.locator('#gasto-monto');
 

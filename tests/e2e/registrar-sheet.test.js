@@ -50,6 +50,7 @@ test.describe('NAV.A2a - hoja Registrar', () => {
   test('la teja Gasto abre el modal de nuevo gasto', async ({ page }) => {
     await page.click('.nav-item--registrar');
     await page.click('.registrar__tile[data-kind="gasto"]');
+    await page.click('[data-escaner-a-mano]');
     await expect(page.locator('#modal-registrar[data-open]')).toHaveCount(0);
     await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(1);
     await expect(page.locator('#form-gasto')).toHaveCount(1);
@@ -91,6 +92,7 @@ test.describe('NAV.A2a - registro sin cuentas guía a crear la cuenta', () => {
   test('Nuevo gasto sin cuentas: mismo CTA "Crear una cuenta"', async ({ page }) => {
     await page.click('.nav-item--registrar');
     await page.click('.registrar__tile[data-kind="gasto"]');
+    await page.click('[data-escaner-a-mano]');
 
     await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(1);
     await expect(page.locator('#form-gasto')).toHaveCount(0);
