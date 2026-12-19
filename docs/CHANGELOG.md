@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(documentos): el NIT del lugar y no el del programa · 2026-12-19
+
+Ficha [documentos](contexto/documentos.md). Una factura trae el NIT del lugar arriba y el de quien hizo el programa al pie ("Facturación por computador ... Fulano, NIT ...").
+- **El pie empieza** en la línea del programa (también "SISTEMA X v. 11" y "computad..." mal leído) o en la resolución de la DIAN después del total. Su NIT no se toma.
+- **El rótulo dañado arriba** ("N1T.", "MIT."): antes del total se lee igual. Sin NIT legible arriba, no hay NIT.
+- Tests: 1 unitario. SW v981.
+
 ### fix(documentos): el nombre propio del lugar · 2026-12-19
 
 Ficha [documentos](contexto/documentos.md). Si la línea con palabra de tipo solo dice qué es el lugar ("Restaurante - Pescadería", `_soloTipoDeLugar()`) y justo encima hay un nombre corto sin palabra de tipo ("Cañaflecha"), gana el nombre. "NOTARÍA DÉCIMA" sigue ganando al nombre del dueño: DÉCIMA no es una palabra de tipo.

@@ -528,6 +528,15 @@ describe('cualquier cuenta por pagar, por sus rótulos y su código de barras (L
     expect(leer('AÑA Pizzería y Comidas Rápidas\nRestaurante - Pescadería\nNit. 9.149.895-9\nTOTAL $ 1.000').establecimiento.valor).toBe('Restaurante - Pescadería');
   });
 
+  it('el NIT es el del encabezado, aunque el lector dañe su rótulo o el pie del programa', () => {
+    const base = 'NOTARIA DECIMA\nANA PRUEBA\nNIT. 13894355-2\nTOTAL: 10,800\nRes. 18764096305567 de 2025/07/30\nFacturacion por computador\nSISTEMA NOTARIAL v. 11.00.04\nPedro Prueba, NIT 19376915-7';
+    expect(leer(base).nit).toMatchObject({ numero: '13894355', dv: '2' });
+    expect(leer(base.replace('NIT. 1389', 'N1T. 1389')).nit).toMatchObject({ numero: '13894355' });
+    expect(leer(base.replace('Facturacion por computador', 'Factracion pr computadr').replace('SISTEMA NOTARIAL v. 11.00.04\n', '')).nit).toMatchObject({ numero: '13894355' });
+    // Sin NIT legible arriba, el del pie no se toma.
+    expect(leer(base.replace('NIT. 13894355-2', 'N 13894355')).nit).toBeNull();
+  });
+
   it('talonario: la fecha a mano en las casillas "DIA MES AÑO", abajo o al lado', () => {
     expect(leer('FACTURA DE VENTA\nDIA MES AÑO\n02 08 23\nTOTAL $ 92.000', { hoy: '2026-12-19' }).fecha).toMatchObject({ valor: '2023-08-02' });
     expect(leer('DIA MES AÑO 15/11/2026\nTOTAL $ 9.000', { hoy: '2026-12-19' }).fecha).toMatchObject({ valor: '2026-11-15', confianza: 'alta' });
