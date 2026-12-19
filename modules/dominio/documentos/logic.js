@@ -571,13 +571,26 @@ const _NO_NOMBRE = /\b(?:NIT|TEL|TELEFONO|CEL|CELULAR|WHATSAPP|DIRECCION|DIR|CAL
  * SISTEMA X, Fulano, NIT ..."): su NIT es el de quien hizo el programa, no
  * el del lugar.
  */
-const _PIE_DEL_PROGRAMA = /\b(?:POR\s+COMPUTADOR|SOFTWARE|PROVEEDOR\s+TECNOLOGICO|ELABORADO\s+POR|IMPRESO\s+POR|DESARROLLADO\s+POR|GENERADO\s+POR)\b/;
+const _PIE_DEL_PROGRAMA = /\b(?:POR\s+COMPUTAD\w*|SOFTWARE|PROVEEDOR\s+TECNOLOGICO|ELABORADO\s+POR|IMPRESO\s+POR|DESARROLLADO\s+POR|GENERADO\s+POR)\b|\bSISTEMA\s+\w+\s+V[.,]?\s?\d/;
 
-/** La línea con el NIT del lugar: el primero, sin contar el pie del programa. -1 si no hay. */
+/** El NIT aunque el lector cambie una letra del rótulo ("N1T.", "MIT."). */
+function _nitFlojo(t) {
+  return leerNit(t) ?? leerNit(t.replace(/\b[NM][I1lL|!]\s?T\b/, 'NIT'));
+}
+
+/**
+ * La línea con el NIT del lugar: el del encabezado. El pie (el programa que
+ * imprimió la factura, o la resolución de la DIAN después del total) trae
+ * el NIT de otro. -1 si no hay.
+ */
 function _lineaDelNit(lineas) {
-  const pie = lineas.findIndex(l => _PIE_DEL_PROGRAMA.test(l.n));
+  const kTotal = lineas.findIndex(l => _ROTULOS_TOTAL.some(([rx]) => rx.test(l.n)));
+  const pie = lineas.findIndex((l, k) => _PIE_DEL_PROGRAMA.test(l.n) || (kTotal >= 0 && k > kTotal && _ROTULO_RESOLUCION.test(l.n)));
   const hasta = pie >= 0 ? pie : lineas.length;
   for (let k = 0; k < hasta; k++) if (leerNit(lineas[k].t)) return k;
+  // El rótulo dañado en el encabezado, antes del total.
+  const encabezado = Math.min(hasta, kTotal >= 0 ? kTotal : 8);
+  for (let k = 0; k < encabezado; k++) if (_nitFlojo(lineas[k].t)) return k;
   return -1;
 }
 
@@ -904,7 +917,7 @@ export function interpretarDocumento({ texto, qr = null, fuente = '', hoy = '' }
   const hora = _hora(lineas, fechaHallada) ?? (datosQr?.hora ? _campo(datosQr.hora, 'alta', 'Código QR de la factura') : null);
 
   const kNit = _lineaDelNit(lineas);
-  const nit = kNit >= 0 ? leerNit(lineas[kNit].t) : null;
+  const nit = kNit >= 0 ? _nitFlojo(lineas[kNit].t) : null;
   const comprobante = tipo === 'comprobante';
   let { establecimiento, marcaId } = comprobante ? { establecimiento: null, marcaId: null } : _establecimiento(lineas, kNit);
   if (tipo === 'cuenta' && !marcaId) ({ establecimiento, marcaId } = _empresaQueCobra(lineas) ?? { establecimiento, marcaId });
