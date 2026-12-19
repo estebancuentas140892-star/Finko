@@ -502,6 +502,25 @@ describe('cualquier cuenta por pagar, por sus rótulos y su código de barras (L
     expect(r.moneda).toBeNull();
   });
 
+  it('talonario escrito a mano: lo impreso sí se lee (lugar, NIT y número), el total queda sin leer', () => {
+    const r = leer([
+      'a  -           le   de          Exquisita Comida de Mar',
+      'AÑA                                          ;             Pizzería y Comidas Rápidas',
+      'Restaurante - Pescadería                            ,',
+      'Nit. 9.149.895-9 - Régimen Simplificado                         Adm. Ana Prueba',
+      'Carrera 1A No. 3-88      FACTURA DE VENTA',
+      'El Laguito - Cartagena                     "',
+      '07 23        Cels: 3157555650 No. 0359',
+      'Luc il 4                   sOO',
+      'SUBTOTAL',
+      'TOTAL $',
+    ].join('\n'));
+    expect(r.establecimiento).toMatchObject({ valor: 'Restaurante - Pescadería', confianza: 'media' });
+    expect(r.nit).toMatchObject({ numero: '9149895', valido: true });
+    expect(r.numero).toMatchObject({ valor: '0359', confianza: 'baja' });
+    expect(r.total).toBeNull();
+  });
+
   it('la fecha del tiquete con el año dañado por la letra grande: el año de hoy, para revisar', () => {
     expect(leer('TIENDA DE PRUEBA\nZOZ26/ 12/71. 11:55\nTOTAL 10.800', { hoy: '2026-12-19' }).fecha)
       .toMatchObject({ valor: '2026-12-11', confianza: 'baja' });
