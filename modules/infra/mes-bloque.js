@@ -24,13 +24,30 @@ import { S } from '../core/state.js';
 let _anio = null;
 /** @type {number|null} */
 let _mes = null;
+/**
+ * El mes del calendario (`YYYY-MM`) en el que se fijó el reloj. Si el
+ * calendario ya pasó a otro, el reloj vuelve solo al mes corriente
+ * (MES.1, ADR 235 D2): una app que quedó abierta en el teléfono del 30 de
+ * noviembre al 1 de diciembre seguía mostrando noviembre.
+ * @type {string|null}
+ */
+let _mesCalendario = null;
 
-/** Arranca en el mes corriente la primera vez que alguien pregunta. */
+/** `YYYY-MM` del mes del calendario. */
+function _claveMes(fecha) {
+  return `${fecha.getFullYear()}-${String(fecha.getMonth() + 1).padStart(2, '0')}`;
+}
+
+/**
+ * Arranca en el mes corriente la primera vez que alguien pregunta, y vuelve a
+ * él cuando el calendario cambia de mes.
+ */
 function _asegurar() {
-  if (_anio === null || _mes === null) {
-    const hoyDate = new Date();
+  const hoyDate = new Date();
+  if (_anio === null || _mes === null || _mesCalendario !== _claveMes(hoyDate)) {
     _anio = hoyDate.getFullYear();
     _mes  = hoyDate.getMonth();
+    _mesCalendario = _claveMes(hoyDate);
   }
 }
 
@@ -65,6 +82,29 @@ export function irAMesActualBloque() {
   const hoyDate = new Date();
   _anio = hoyDate.getFullYear();
   _mes  = hoyDate.getMonth();
+  _mesCalendario = _claveMes(hoyDate);
+}
+
+/**
+ * Llama a `alCambiar` cuando la app vuelve a la vista en otro mes del que
+ * tenía al arrancar o en su última vuelta (MES.1, ADR 235 D3). En el teléfono
+ * la app instalada se queda abierta días enteros; sin esto, lo pintado el 30
+ * seguía en pantalla el 1 hasta que la persona tocara algo.
+ *
+ * @param {() => void} alCambiar - normalmente `renderAll`.
+ * @param {Document} [doc=document]
+ */
+export function vigilarCambioDeMes(alCambiar, doc = document) {
+  let visto = _claveMes(new Date());
+  const revisar = () => {
+    if (doc.visibilityState === 'hidden') return;
+    const ahora = _claveMes(new Date());
+    if (ahora === visto) return;
+    visto = ahora;
+    alCambiar();
+  };
+  doc.addEventListener('visibilitychange', revisar);
+  doc.defaultView?.addEventListener('pageshow', revisar);
 }
 
 /**

@@ -32,7 +32,7 @@
 
 #### MEJ - Nueva etapa de mejoras (pedido de Esteban del 2026-12-17)
 - Prioridad  : alta
-- Estado     : MEJ.1 a MEJ.5 cerradas (2026-12-17 y 18, [ADR 226](../DECISIONS/226-proteger-y-arrancar-bien.md), [227](../DECISIONS/227-primera-cuenta-e-ingresos.md), [229](../DECISIONS/229-tu-letra-y-tus-categorias.md), [231](../DECISIONS/231-los-pagos-que-avisa-tu-banco.md) y [233](../DECISIONS/233-informes-en-excel-y-pdf.md)); siguen MEJ.6 a MEJ.8, una a la vez, cada una con su ADR
+- Estado     : MEJ.1 a MEJ.6 cerradas (2026-12-17 y 18, [ADR 226](../DECISIONS/226-proteger-y-arrancar-bien.md), [227](../DECISIONS/227-primera-cuenta-e-ingresos.md), [229](../DECISIONS/229-tu-letra-y-tus-categorias.md), [231](../DECISIONS/231-los-pagos-que-avisa-tu-banco.md), [233](../DECISIONS/233-informes-en-excel-y-pdf.md) y [237](../DECISIONS/237-recordatorios-en-el-calendario-del-telefono.md)); siguen MEJ.6b, MEJ.7 y MEJ.8, una a la vez, cada una con su ADR
 - Área       : ambos
 - Objetivo   : las mejoras del pedido, en el orden del plan aprobado (documento "Finko: auditoría y plan de la nueva etapa de mejoras", cinco decisiones aprobadas en una tarjeta).
 - Secciones  : varias, según la etapa
@@ -40,13 +40,13 @@
 - Depende de : nada
 - Modelo     : capacidad alta, esfuerzo medio
 - Qué falta  :
-  1. MEJ.6 Recordatorios: archivo de calendario (.ics) con fecha, hora, concepto, repetición y aviso previo; MEJ.6b, Web Push por Supabase solo con cuenta en la nube (reabre el ADR 066 D1).
+  1. MEJ.6b Web Push por Supabase solo con cuenta en la nube (reabre el ADR 066 D1); en iPhone, además, con Finko en la pantalla de inicio.
   2. MEJ.7 Adjuntos: fotos y documentos en el teléfono (IndexedDB) para gastos, deudas y cuentas, sobre el almacén de documentos del escáner de recibos si ya está hecho (una sola base); la nube, con tope por persona, después (ADR nuevo).
   3. MEJ.8 Pulido visual: íconos e indicadores con Tino al frente; el texto que no cabe se desplaza solo, con movimiento reducido.
 
 #### LEC - Lector de recibos y documentos (pedido de Esteban del 2026-12-17)
 - Prioridad  : alta
-- Estado     : LEC.1 a LEC.5b y LEC.6a cerradas (gasto, abono a deuda y pago de un fijo desde un recibo; guardar documentos y unirlos al movimiento; leer fotos difíciles y cualquier cuenta), [ADR 228](../DECISIONS/228-lector-de-documentos-en-el-telefono.md), [232](../DECISIONS/232-guardar-documentos-en-el-telefono.md) y [234](../DECISIONS/234-leer-documentos-reales.md); siguen LEC.7 y LEC.6b
+- Estado     : LEC.1 a LEC.5b, LEC.6a y LEC.7 cerradas, [ADR 228](../DECISIONS/228-lector-de-documentos-en-el-telefono.md), [232](../DECISIONS/232-guardar-documentos-en-el-telefono.md) y [234](../DECISIONS/234-leer-documentos-reales.md); sigue LEC.6b
 - Área       : ambos
 - Objetivo   : escanear recibos, facturas y comprobantes en el teléfono, gratis y sin nube, y registrar el movimiento solo con la confirmación de la persona.
 - Secciones  : Registrar, Gastos, Gastos fijos, Deudas y Movimientos
@@ -54,8 +54,7 @@
 - Depende de : nada (LEC.6b necesita de 10 a 20 recibos reales de Esteban para medir la precisión)
 - Modelo     : capacidad alta, esfuerzo medio
 - Qué falta  :
-  1. LEC.7 Lo entregado y el cambio (pedido del 2026-12-18; Esteban eligió "gasto y cambio a donde elijas"): leer el efectivo entregado y el cambio del recibo; registrar el gasto por el total desde la cuenta de origen y, si el cambio quedó en otra cuenta, ofrecer la transferencia del cambio. Todo con confirmación.
-  2. LEC.6b Calidad: tiempos y memoria en teléfono, 320 a 430 px, sin conexión, precisión con 10 a 20 recibos reales e informe final.
+  1. LEC.6b Calidad: tiempos y memoria en teléfono, 320 a 430 px, sin conexión, precisión con 10 a 20 recibos reales e informe final.
 
 #### NIV - Niveles de experiencia (pedido de Esteban del 2026-12-17, ADR 230)
 - Prioridad  : alta

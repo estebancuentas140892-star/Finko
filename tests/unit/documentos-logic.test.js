@@ -164,6 +164,59 @@ const RECIBO_CON_RESOLUCION = [
   'TOTAL : 10,800',
 ].join('\n');
 
+/**
+ * Un tiquete de notaría fotografiado con un esfero cruzado (2026-12-18): lo
+ * que el lector sacó de la foto real, con los nombres, números y códigos
+ * cambiados. El total salió partido ("10, 800" da 800), el encabezado
+ * borroso y al pie va el NIT de quien hizo el programa de facturación.
+ */
+const NOTARIA_FOTO = [
+  'SOTAR £A  DECIMA',
+  'ELIFD   MEDEL £N',
+  'NSO CARDONA SANTANA',
+  'IT, 1:      de',
+  'Tesponsable de 108',
+  '_ SNES- 1259153',
+  'Sec: 60902523 -- Cía: ERICACOR',
+  '2026/12/11. 11:53',
+  'CUP :',
+  'Factirado a:',
+  'CONSUNIDOR FINAL',
+  'CALLE 52 N 4.7) LOCAL 109',
+  '3220013',
+  '1 REGNAC          10,000 +',
+  'sxento iva: 10,800 N',
+  'TOTAL:    10, 800',
+  'Efectivo:      2,000 +',
+  'ENTREGADO:      12,000 E',
+  'CAMBIO:           1,200 €',
+  ', 18764096305567 de2075/07/39',
+  'escencia: 2025/07/30-2027/07/30',
+  'Rango: SNES 1 200000-SNES?299999',
+  'tyración por computador',
+  'SISTEMA NOTARIAL. yv,100',
+  'Fulano de Tal. NIT 19376915-7',
+].join('\n');
+
+/** La misma notaría, como la leyó el teléfono: el total con un dígito de más y el encabezado en ruido. */
+const NOTARIA_TELEFONO = [
+  '* Factur L E',
+  'NIT 1389 E',
+  'Factura electronica de venta:',
+  '2026/1 /1  11:53',
+  '1 REGNAC          10,800 +',
+  'exento iva:       10,800 N',
+  'TOTAL:           109,800',
+  'Efectivo:         12,000 +',
+  'ENTREGADO:        12,000 E',
+  'CAMBIO:            1,200 C',
+  'Res. 18764096305567 de 2025/07/30',
+  'Vigencia: 2025/07/30-2027/07/30',
+  'Facturacion por computador',
+  'SISTEMA NOTARIAL v. 11.00.04',
+  'Fulano de Tal, NIT 19376913-7',
+].join('\n');
+
 const ENERGIA = [
   'EMPRESA DE ENERGIA DE PRUEBA S.A. E.S.P.',
   '',
@@ -386,6 +439,39 @@ describe('cualquier cuenta por pagar, por sus rótulos y su código de barras (L
     expect(valor(r.total)).toBe(10800);
   });
 
+  it('notaría en foto: el efectivo corrige el total partido; la fecha con hora; ni el NIT ni el nombre del programa', () => {
+    const r = leer(NOTARIA_FOTO, { hoy: '2026-12-18' });
+    expect(r.total).toMatchObject({ valor: 10800, confianza: 'media', alternativas: [800] });
+    expect(r.fecha).toMatchObject({ valor: '2026-12-11', confianza: 'media' });
+    expect(valor(r.hora)).toBe('11:53');
+    expect(r.nit).toBeNull();
+    expect(valor(r.medioPago)).toBe('efectivo');
+  });
+
+  it('notaría como la leyó el teléfono: no toma 109.800, ni el ruido como lugar, ni el NIT del pie', () => {
+    const r = leer(NOTARIA_TELEFONO, { hoy: '2026-12-18' });
+    expect(r.total).toMatchObject({ valor: 10800, confianza: 'media' });
+    expect(r.total.alternativas).toContain(109800);
+    expect(r.establecimiento).toBeNull();
+    expect(r.nit).toBeNull();
+    expect(propuestaDeGasto(r, '2026-12-18')).toMatchObject({ monto: 10800, revisarMonto: true });
+  });
+
+  it('lo entregado menos el cambio confirma el total leído', () => {
+    const r = leer(['TIENDA DE PRUEBA', 'TOTAL   10.800', 'ENTREGADO  20.000', 'CAMBIO  9.200'].join('\n'));
+    expect(r.total).toMatchObject({ valor: 10800, confianza: 'alta' });
+  });
+
+  it('sin otra línea que lo respalde, la cuenta del efectivo no cambia el total', () => {
+    const r = leer(['TIENDA DE PRUEBA', 'TOTAL   10.800', 'ENTREGADO  20.000', 'CAMBIO  9.000'].join('\n'));
+    expect(r.total).toMatchObject({ valor: 10800, confianza: 'media' });
+  });
+
+  it('el NIT del lugar es el de arriba, no el del programa que imprimió la factura', () => {
+    const r = leer([...RECIBO_CON_RESOLUCION.split('\n'), 'Facturacion por computador', 'Programa SA, NIT 800.111.222-3'].join('\n'));
+    expect(r.nit).toMatchObject({ numero: '900123456' });
+  });
+
   it('a una cuenta no se le propone la fecha de su expedición: se paga el día que se paga', () => {
     const p = propuestaDeGasto(leer(SERVICIOS_PDF, { fuente: 'pdf-texto' }), HOY);
     expect(p).toMatchObject({ monto: 458320, fecha: null, nota: 'EPM', categoria: 'Servicios públicos', revisarMonto: false });
@@ -495,6 +581,8 @@ describe('propuestaDeGasto(): lo que el formulario de gasto recibe (LEC.4)', () 
   it('un recibo: total, fecha, el lugar como nota y la categoría que el lugar nombra', () => {
     expect(proponer(SUPERMERCADO)).toEqual({
       monto: 33100, fecha: '2026-12-15', nota: 'SUPERMERCADO DE PRUEBA S.A.S', categoria: 'Mercado', revisarMonto: false,
+      // LEC.7: entregó $50.000 en efectivo.
+      cambio: 16900,
     });
     expect(proponer(DROGUERIA).categoria).toBe('Salud');
     expect(proponer(RESTAURANTE).categoria).toBe('Restaurantes');

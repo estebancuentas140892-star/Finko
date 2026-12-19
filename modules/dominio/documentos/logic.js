@@ -31,6 +31,7 @@ import { TAGS_CATEGORIA_AGENDA } from '../../core/constants.js';
  *   subtotal: Campo|null,
  *   impuestos: Array<{ nombre: string, valor: number }>,
  *   propina: Campo|null,
+ *   entregado: Campo|null, cambio: Campo|null,
  *   productos: Array<{ descripcion: string, valor: number }>,
  *   fecha: Campo|null, hora: Campo|null, vencimiento: Campo|null,
  *   establecimiento: Campo|null, marcaId: string|null,
@@ -206,6 +207,55 @@ function _propina(lineas) {
   return null;
 }
 
+// ── LO ENTREGADO Y EL CAMBIO (LEC.7) ─────────────────────────────
+// Los rótulos son `_ROTULO_ENTREGADO` y `_ROTULO_CAMBIO`, los mismos con que
+// el efectivo confirma el total (`_pagadoEnEfectivo()`, más abajo).
+
+/** El monto que sigue a un rótulo (en su línea o, si va solo, en la siguiente). */
+function _montoRotulado(lineas, rx) {
+  for (let k = 0; k < lineas.length; k++) {
+    const l = lineas[k];
+    // "TOTAL EFECTIVO" es el total pagado en efectivo, no lo entregado.
+    if (/\bTOTAL\b/.test(l.n)) continue;
+    const m = rx.exec(l.n);
+    if (!m) continue;
+    const desde = l.n.length === l.t.length ? m.index + m[0].length : 0;
+    const h = _montoDeLinea(lineas, k, { desde });
+    if (h) return { valor: h.monto.valor, linea: h.linea };
+  }
+  return null;
+}
+
+/**
+ * Lo que la persona entregó en efectivo y el cambio que le devolvieron
+ * (LEC.7). Con los dos impresos y el total, se confirman entre sí: lo
+ * entregado menos el cambio da el total. Con uno solo, el otro se calcula
+ * con el total. Sin cambio (pagó justo, o con tarjeta) no hay nada que decir.
+ *
+ * @param {Array<{ t: string, n: string }>} lineas
+ * @param {(Campo & { alternativas: number[] })|null} total
+ * @returns {{ entregado: Campo|null, cambio: Campo|null }}
+ */
+function _entregadoYCambio(lineas, total) {
+  const nada = { entregado: null, cambio: null };
+  if (!total) return nada;
+  const e = _montoRotulado(lineas, _ROTULO_ENTREGADO);
+  const c = _montoRotulado(lineas, _ROTULO_CAMBIO);
+  const t = total.valor;
+  if (e && c) {
+    if (!(c.valor > 0) || c.valor >= e.valor) return nada;
+    const confianza = _cuadra(e.valor - c.valor, t) ? (total.confianza === 'baja' ? 'media' : 'alta') : 'baja';
+    return { entregado: _campo(e.valor, confianza, e.linea), cambio: _campo(c.valor, confianza, c.linea) };
+  }
+  if (e && e.valor > t && !_cuadra(e.valor, t)) {
+    return { entregado: _campo(e.valor, 'media', e.linea), cambio: _campo(e.valor - t, 'media', 'Lo entregado menos el total') };
+  }
+  if (c && c.valor > 0) {
+    return { entregado: _campo(t + c.valor, 'media', 'El total más el cambio'), cambio: _campo(c.valor, 'media', c.linea) };
+  }
+  return nada;
+}
+
 function _productos(lineas) {
   const fin = lineas.findIndex(l => _RESUMEN.test(l.n) || _ROTULOS_TOTAL.some(([rx]) => rx.test(l.n)));
   const hasta = fin === -1 ? lineas.length : fin;
@@ -261,6 +311,50 @@ function _total(lineas, { subtotal, impuestos, propina, productos, qr, fuente, t
 
   const alternativas = [...new Set([...otros, subtotal?.valor].filter(v => v != null && v !== valor))].slice(0, 3);
   return { ..._campo(valor, confianza, mejor.linea), alternativas };
+}
+
+const _ROTULO_ENTREGADO = /\b(?:ENTREGADO|RECIBIDO|EFECTIVO|PAGA\s+CON|PAGO\s+CON|SU\s+PAGO)\b/;
+const _ROTULO_CAMBIO = /\b(?:CAMBIO|VUELTO|VUELTAS|DEVUELTA)\b/;
+
+/**
+ * Lo que costó según el efectivo: lo entregado (el mayor, porque el lector
+ * a veces pierde un dígito) menos cada cambio leído. Vacío si falta uno.
+ */
+function _pagadoEnEfectivo(lineas) {
+  const entregados = [];
+  const cambios = [];
+  lineas.forEach((l, k) => {
+    const lista = _ROTULO_CAMBIO.test(l.n) ? cambios : _ROTULO_ENTREGADO.test(l.n) ? entregados : null;
+    const h = lista && _montoDeLinea(lineas, k, { siguiente: false });
+    if (h) lista.push(h.monto.valor);
+  });
+  if (!entregados.length) return [];
+  const entregado = Math.max(...entregados);
+  return [...new Set(cambios.filter(c => c < entregado).map(c => entregado - c))];
+}
+
+/**
+ * Un recibo pagado en efectivo trae la cuenta hecha: lo entregado menos el
+ * cambio es el total. Si coincide con el total leído, lo confirma. Si no, y
+ * otra línea del recibo (un producto, la base) trae ese mismo valor, el
+ * lector se equivocó en el total ("10,800" leído como "109,800" o "10, 800"):
+ * manda la cuenta del efectivo y lo leído queda de alternativa. Un total que
+ * otra cosa ya confirmó no se toca.
+ */
+function _totalConEfectivo(total, lineas) {
+  if (total?.confianza === 'alta') return total;
+  const pagos = _pagadoEnEfectivo(lineas);
+  if (!pagos.length) return total;
+  if (total && pagos.some(p => _cuadra(p, total.valor))) return { ...total, confianza: 'alta' };
+  const testigos = [];
+  for (const l of lineas) {
+    if (_ROTULO_ENTREGADO.test(l.n) || _ROTULO_CAMBIO.test(l.n) || leerNit(l.t)) continue;
+    for (const m of buscarMontos(l.t)) if (m.valor >= 100) testigos.push(m.valor);
+  }
+  const pago = pagos.find(p => testigos.some(t => _cuadra(t, p)));
+  if (pago == null) return total;
+  const alternativas = total ? [total.valor, ...total.alternativas].filter(v => v !== pago).slice(0, 3) : [];
+  return { ..._campo(pago, 'media', 'Lo entregado menos el cambio'), alternativas };
 }
 
 /** Sin la palabra TOTAL ni otra parecida: el monto mayor, con confianza baja. */
@@ -322,18 +416,20 @@ function _fechas(lineas, hoyISO) {
     if (_ROTULO_VENCE.test(l.n)) { vencimientos.push({ iso: halladas[0].iso, linea, k }); return; }
     if (_ROTULO_PERIODO.test(l.n) && !/\bFECHA\b/.test(l.n)) return;
     if (_ROTULO_RESOLUCION.test(l.n)) return;
-    for (const f of halladas) fechas.push({ iso: f.iso, linea, k, rotulo: _ROTULO_FECHA.test(l.n) });
+    // La de la compra se imprime con su hora ("2026/12/11 11:53").
+    const conHora = buscarHoras(linea).length > 0;
+    for (const f of halladas) fechas.push({ iso: f.iso, linea, k, rotulo: _ROTULO_FECHA.test(l.n), conHora });
   });
 
   const manana = hoyISO ? _sumarDias(hoyISO, 1) : null;
   const haceDosAnios = hoyISO ? _sumarDias(hoyISO, -730) : null;
-  const puntos = (f) => (f.rotulo ? 3 : 1) - (manana && f.iso > manana ? 2 : 0) - (haceDosAnios && f.iso < haceDosAnios ? 1 : 0);
+  const puntos = (f) => (f.rotulo ? 3 : 1) + (f.conHora && !f.rotulo ? 1 : 0) - (manana && f.iso > manana ? 2 : 0) - (haceDosAnios && f.iso < haceDosAnios ? 1 : 0);
   let fecha = null;
   if (fechas.length) {
     const mejor = fechas.reduce((a, b) => (puntos(b) > puntos(a) ? b : a));
     const unica = new Set(fechas.map(f => f.iso)).size === 1;
     const futura = manana && mejor.iso > manana;
-    const confianza = futura ? 'baja' : (puntos(mejor) >= 3 ? 'alta' : (unica && puntos(mejor) >= 1 ? 'media' : 'baja'));
+    const confianza = futura ? 'baja' : (puntos(mejor) >= 3 ? 'alta' : ((unica || mejor.conHora) && puntos(mejor) >= 1 ? 'media' : 'baja'));
     fecha = { ..._campo(mejor.iso, confianza, mejor.linea), k: mejor.k };
   }
   const vencimiento = vencimientos.length ? _campo(vencimientos[0].iso, 'media', vencimientos[0].linea) : null;
@@ -360,15 +456,36 @@ function _hora(lineas, fecha) {
 const _SUFIJO_EMPRESA = /(?:\bS\.?\s?A\.?\s?S\b\.?|\bS\.\s?A\b\.?|\bSA\b|\bLTDA\b\.?|\bE\.?\s?U\b\.?|\bE\.?\s?S\.?\s?P\b\.?|&\s*CIA\b|\bY\s+CIA\b)/;
 const _NO_NOMBRE = /\b(?:NIT|TEL|TELEFONO|CEL|CELULAR|WHATSAPP|DIRECCION|DIR|CALLE|CL|CRA|CARRERA|KR|AV|AVENIDA|DIAGONAL|TRANSVERSAL|KM|LOCAL|BARRIO|FACTURA|FECHA|HORA|NRO|RESOLUCION|REGIMEN|RESPONSABLE|CAJA|CAJERO|CLIENTE|SUCURSAL|PBX|WWW|HTTP|EMAIL|CORREO|GRACIAS|BIENVENIDO|BIENVENIDOS|TIQUETE|TICKET|DOCUMENTO|EQUIVALENTE|ELECTRONICA|ORIGINAL|COPIA)\b|@|\d{3,}/;
 
-function _establecimiento(lineas) {
-  const kNit = lineas.findIndex(l => leerNit(l.t));
+/**
+ * El pie del programa que imprimió la factura ("Facturación por computador,
+ * SISTEMA X, Fulano, NIT ..."): su NIT es el de quien hizo el programa, no
+ * el del lugar.
+ */
+const _PIE_DEL_PROGRAMA = /\b(?:POR\s+COMPUTADOR|SOFTWARE|PROVEEDOR\s+TECNOLOGICO|ELABORADO\s+POR|IMPRESO\s+POR|DESARROLLADO\s+POR|GENERADO\s+POR)\b/;
+
+/** La línea con el NIT del lugar: el primero, sin contar el pie del programa. -1 si no hay. */
+function _lineaDelNit(lineas) {
+  const pie = lineas.findIndex(l => _PIE_DEL_PROGRAMA.test(l.n));
+  const hasta = pie >= 0 ? pie : lineas.length;
+  for (let k = 0; k < hasta; k++) if (leerNit(lineas[k].t)) return k;
+  return -1;
+}
+
+/** Más letras sueltas que palabras: lo que el lector sacó de una mancha ("* Factur L E"). */
+function _pareceRuido(n) {
+  const palabras = n.replace(new RegExp(_SUFIJO_EMPRESA.source, 'g'), ' ').match(/[A-Z]+/g) ?? [];
+  const sueltas = palabras.filter(p => p.length === 1).length;
+  return sueltas > palabras.filter(p => p.length >= 3).length;
+}
+
+function _establecimiento(lineas, kNit = lineas.findIndex(l => leerNit(l.t))) {
   const limite = Math.min(lineas.length, kNit >= 0 ? kNit + 1 : 6, 8);
   const candidatos = [];
   for (let k = 0; k < limite; k++) {
     const l = lineas[k];
     const letras = (l.t.match(/[A-Za-zÁÉÍÓÚÑáéíóúñ]/g) ?? []).length;
     const visibles = l.t.replace(/\s/g, '').length;
-    if (letras < 4 || letras / visibles < 0.7 || _NO_NOMBRE.test(l.n)) continue;
+    if (letras < 4 || letras / visibles < 0.7 || _NO_NOMBRE.test(l.n) || /\bFACTUR/.test(l.n) || _pareceRuido(l.n)) continue;
     candidatos.push({ l, k });
   }
   if (!candidatos.length) return { establecimiento: null, marcaId: null };
@@ -561,7 +678,7 @@ export function leerCodigoDeRecaudo(texto) {
 // ── TODO JUNTO ───────────────────────────────────────────────────
 
 const _VACIO = Object.freeze({
-  total: null, subtotal: null, impuestos: [], propina: null, productos: [],
+  total: null, subtotal: null, impuestos: [], propina: null, entregado: null, cambio: null, productos: [],
   fecha: null, hora: null, vencimiento: null, establecimiento: null, marcaId: null,
   nit: null, numero: null, referencia: null, medioPago: null,
   destinatario: null, cuentaOrigen: null, cuentaDestino: null, banco: null, concepto: null,
@@ -595,6 +712,7 @@ export function interpretarDocumento({ texto, qr = null, fuente = '', hoy = '' }
   const lineasConValor = tipo === 'comprobante' ? [] : _productos(lineas);
   const productos = tipo === 'cuenta' ? [] : lineasConValor;
   let total = _total(lineas, { subtotal, impuestos, propina, productos: lineasConValor, qr: datosQr, fuente, tipo });
+  if (tipo === 'recibo' || tipo === 'desconocido') total = _totalConEfectivo(total, lineas);
   if (recaudo && (!total || total.valor !== recaudo.total)) {
     const alternativas = total ? [total.valor, ...total.alternativas].slice(0, 3) : [];
     total = { ..._campo(recaudo.total, 'alta', 'Código de barras de pago'), alternativas };
@@ -605,16 +723,18 @@ export function interpretarDocumento({ texto, qr = null, fuente = '', hoy = '' }
   }
   // Un total sin más señales: lo más probable es una compra.
   if (tipo === 'desconocido' && total) tipo = 'recibo';
+  // LEC.7: el efectivo entregado y el cambio, solo en una compra.
+  const { entregado, cambio } = tipo === 'recibo' ? _entregadoYCambio(lineas, total) : { entregado: null, cambio: null };
 
   const { fecha: fechaHallada, vencimiento } = _fechas(lineas, hoy);
   let fecha = fechaHallada ? _campo(fechaHallada.valor, fechaHallada.confianza, fechaHallada.linea) : null;
   if (datosQr?.fecha && (!fecha || fecha.valor !== datosQr.fecha)) fecha = _campo(datosQr.fecha, 'alta', 'Código QR de la factura');
   const hora = _hora(lineas, fechaHallada) ?? (datosQr?.hora ? _campo(datosQr.hora, 'alta', 'Código QR de la factura') : null);
 
-  const nitLinea = lineas.find(l => leerNit(l.t));
-  const nit = nitLinea ? leerNit(nitLinea.t) : null;
+  const kNit = _lineaDelNit(lineas);
+  const nit = kNit >= 0 ? leerNit(lineas[kNit].t) : null;
   const comprobante = tipo === 'comprobante';
-  let { establecimiento, marcaId } = comprobante ? { establecimiento: null, marcaId: null } : _establecimiento(lineas);
+  let { establecimiento, marcaId } = comprobante ? { establecimiento: null, marcaId: null } : _establecimiento(lineas, kNit);
   if (tipo === 'cuenta' && !marcaId) ({ establecimiento, marcaId } = _empresaQueCobra(lineas) ?? { establecimiento, marcaId });
   const numero = comprobante ? _textoDe(lineas, _ROTULOS_COMPROBANTE.numero) : (_numero(lineas) ?? (datosQr?.numero ? _campo(datosQr.numero, 'alta', 'Código QR de la factura') : null));
 
@@ -624,6 +744,8 @@ export function interpretarDocumento({ texto, qr = null, fuente = '', hoy = '' }
     subtotal,
     impuestos,
     propina,
+    entregado,
+    cambio,
     productos,
     fecha,
     hora,
@@ -678,7 +800,7 @@ function _categoriaDelLugar(interp) {
  *
  * @param {Interpretacion|null} interp
  * @param {string} [hoy] ISO.
- * @returns {{ monto: number, fecha: string|null, nota: string, categoria: string|null, revisarMonto: boolean }|null}
+ * @returns {{ monto: number, fecha: string|null, nota: string, categoria: string|null, revisarMonto: boolean, cambio: number|null }|null}
  *   null sin total, en un contrato o con otra moneda (Finko lleva pesos).
  */
 export function propuestaDeGasto(interp, hoy = '') {
@@ -698,5 +820,7 @@ export function propuestaDeGasto(interp, hoy = '') {
     nota: String(nota ?? '').slice(0, 60).trim(),
     categoria: interp.tipo === 'comprobante' ? null : _categoriaDelLugar(interp),
     revisarMonto: interp.total.confianza !== 'alta',
+    // LEC.7: el cambio que se puede pasar a otra cuenta después del gasto.
+    cambio: interp.cambio?.valor > 0 ? interp.cambio.valor : null,
   };
 }

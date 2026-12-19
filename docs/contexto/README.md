@@ -102,6 +102,7 @@ Una ficha por sección de la app (mismo agrupamiento que [`BOARD.md`](../BOARD.m
 | Gastos | [`gastos.md`](gastos.md) | activa (la pantalla, sus cuatro pestañas y sus resúmenes) |
 | Papel y teclado en Gastos | [`papel.md`](papel.md) | activa (GAS.20, ADR 209: un papel para cada operación; nace el 2026-12-01) |
 | Gastos, el registro | [`gastos-registro.md`](gastos-registro.md) | activa (formulario de gasto, confirmación tras guardar y "Repetir"; partida de `gastos.md` el 2026-11-19) |
+| Gastos fijos, sus etapas | [`gastos-fijos.md`](gastos-fijos.md) | activa (pausar, reactivar y el último pago de un fijo; aparte de `gastos.md` desde el 2026-12-18) |
 | Calendario | [`calendario.md`](calendario.md) | activa (calendario mensual, CAL.2 leyenda dinámica) |
 | Deudas | [`deudas.md`](deudas.md) | activa (registro de deudas, D.14 acreditar cuenta de origen) |
 | Mis cuentas | [`mis-cuentas.md`](mis-cuentas.md) | activa (cuentas, MC.14 datos de transferencia) |
