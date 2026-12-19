@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(documentos): la notaría en el PC y en el celular · 2026-12-19
+
+Ficha [documentos](contexto/documentos.md). La misma factura daba otra cosa en el PC: ahí se escaneó la foto comprimida que llega por WhatsApp, no la original de la cámara, y el lector saca otro texto.
+- **IVA:** "sxento iva" ya cuenta como exento, y un impuesto que iguala el total se descarta.
+- **Moneda:** un "€" suelto (una C mal leída) no vuelve euros el recibo; hacen falta dos o la palabra.
+- **Lo entregado:** con dos líneas (Efectivo y ENTREGADO) vale la que menos el cambio da el total. "CAMBID" es CAMBIO y "10, 800" es 10.800.
+- **Lugar:** la palabra del tipo de lugar a la que le falta o le sobra una letra se devuelve ("OTARÍA" es NOTARÍA), con una lista de 26 palabras.
+- **Fecha:** "2026/12/71 11:53" (el esfero vuelve 7 el 1) se lee como el 11, con "Revisa".
+- Tests: 7 unitarios con el texto que leyeron el celular y el PC. SW v972.
+
 ### feat(informes): el PDF del informe con forma de extracto · 2026-12-18
 
 [ADR 240](DECISIONS/240-el-pdf-del-informe-con-forma-de-extracto.md) (supera el D4 del 233), fichas [informes](contexto/informes.md) y [movimientos](contexto/movimientos.md). Pedido de Esteban: "que Finko tenga su propia versión de extractos" y "que se vea como un extracto hecho por un profesional"; aprobó la propuesta "Extracto de Finko".

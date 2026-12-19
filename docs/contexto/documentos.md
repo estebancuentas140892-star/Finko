@@ -62,6 +62,7 @@
 - Sin `'wasm-unsafe-eval'` en la CSP el lector no arranca: `tests/e2e/escaner.test.js` lo prueba con las cabeceras de `vercel.json`.
 - En localhost el service worker no se registra (`infra/sw-register.js`): la prueba sin conexión lo registra a mano.
 - La fila de Registrar cambia la lista de etiquetas que espera `tests/e2e/registrar-destinos.test.js`.
+- Una foto reenviada por WhatsApp llega comprimida y el lector saca otro texto que con la original de la cámara (2026-12-19): probar las dos. `_PALABRAS_DE_LUGAR` repara a una letra solo esas 26 palabras; `_fechaConUnSieteDeMas()` solo con la hora al lado.
 - `logic.js` e `imagen.js` se ajustaron con 3 documentos reales (una foto de notaría, dos cuentas en PDF, que no están en el repo) y los sintéticos de las pruebas: con otros documentos pueden fallar. Las palancas: los rótulos del total, `_NO_TOTAL`, `_CLASES_CUENTA` y los topes de `trazosQueEstorban()`.
 - Limpiar la foto suma de 0,3 a 2 s en escritorio; en teléfono no está medido (LEC.6b). El QR se busca en la imagen sin limpiar: uno cruzado por un trazo no se lee.
 - En una cuenta, un rótulo fuerte al final de su línea toma el monto con `$` de la línea de abajo y gana el mayor "total a pagar": un PDF con otro orden de columnas puede dar otro valor, que queda de alternativa. Con el código de barras de pago no hay duda.
