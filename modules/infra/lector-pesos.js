@@ -263,7 +263,7 @@ export function digitoDeVerificacion(numero) {
  */
 export function leerNit(linea) {
   const s = normalizarRotulo(linea);
-  const m = /\bN\.?\s?I\.?\s?T\.?\s*(?:NO\.?|N°|#)?\s*[:.]?\s*(\d{1,3}(?:[.\s]?\d{3}){1,3})(?:\s*-\s*|\s+)?(\d)?(?!\d)/.exec(s);
+  const m = /\bN\.?\s?I\.?\s?T[.,]?\s*(?:NO\.?|N°|#)?\s*[:.]?\s*(\d{1,3}(?:[.\s]?\d{3}){1,3})(?:\s*-\s*|\s+)?(\d)?(?!\d)/.exec(s);
   if (!m) return null;
   const numero = m[1].replace(/\D/g, '');
   if (numero.length < 6 || numero.length > 10) return null;

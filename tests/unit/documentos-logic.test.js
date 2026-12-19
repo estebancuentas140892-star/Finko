@@ -502,8 +502,40 @@ describe('cualquier cuenta por pagar, por sus rótulos y su código de barras (L
     expect(r.moneda).toBeNull();
   });
 
+  it('la fecha del tiquete con el año dañado por la letra grande: el año de hoy, para revisar', () => {
+    expect(leer('TIENDA DE PRUEBA\nZOZ26/ 12/71. 11:55\nTOTAL 10.800', { hoy: '2026-12-19' }).fecha)
+      .toMatchObject({ valor: '2026-12-11', confianza: 'baja' });
+    expect(leer('TIENDA DE PRUEBA\nZOZ6 7/12/71. 11:55\nTOTAL 10.800', { hoy: '2026-12-19' }).fecha)
+      .toMatchObject({ valor: '2026-12-11' });
+    // En enero, un tiquete del 28 de diciembre es del año anterior.
+    expect(leer('TIENDA DE PRUEBA\nZOZ7/12/28 09:10\nTOTAL 10.800', { hoy: '2027-01-03' }).fecha)
+      .toMatchObject({ valor: '2026-12-28' });
+  });
+
   it('un día imposible sin hora al lado no se corrige', () => {
     expect(leer('TIENDA DE PRUEBA\n2026/12/71\nTOTAL 10.800').fecha).toBeNull();
+  });
+
+  it('notaría leída por trozos (2026-12-19): NOTARÍA y no el dueño; ni IVA de "Responsable de IVA", ni 172.000 entregados', () => {
+    const r = leer([
+      'NOTARÍA DECIMA',
+      'MEDELLÍN',
+      'FULANO PEREZ GOMEZ',
+      'NIT, 13894355-7',
+      'Resnonsable de IVA - :ct.Ec. 6710',
+      '2026/12/71. 11:55',
+      '1 REGNAC              10,800 +',
+      'sxento ivar           10, 800 N',
+      'TOTAL:            10, 800',
+      'ENTREGADO:             172,000 E',
+      'CAMBIO:                 1,200 £',
+      'ZO 26/12/71 . 11',
+    ].join('\n'), { hoy: '2026-12-19' });
+    expect(r.establecimiento).toMatchObject({ valor: 'NOTARÍA DECIMA', confianza: 'media' });
+    expect(r.nit).toMatchObject({ numero: '13894355' });
+    expect(r.impuestos).toEqual([]);
+    expect(r.entregado).toMatchObject({ valor: 12000 });
+    expect(r.fecha).toMatchObject({ valor: '2026-12-11' });
   });
 
   it('la palabra del lugar a la que el lector le quitó una letra se devuelve', () => {

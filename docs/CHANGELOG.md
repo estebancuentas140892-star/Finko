@@ -14,7 +14,19 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(documentos): LEC.8, el aviso del lector propio · 2026-12-19
 
-[ADR 241](DECISIONS/241-leer-recibos-con-ia-abierta.md) D1. Todo lo que lee Tesseract (foto o PDF escaneado) avisa que lo leyó el lector propio, aún en prueba, también sin sesión; con el motivo delante si no hubo internet o la IA no respondió. SW v975 (v974 queda para el PR del lector por trozos).
+[ADR 241](DECISIONS/241-leer-recibos-con-ia-abierta.md) D1. Todo lo que lee Tesseract (foto o PDF escaneado) avisa que lo leyó el lector propio, aún en prueba, también sin sesión; con el motivo delante si no hubo internet o la IA no respondió. SW v975.
+
+### feat(documentos): leer la foto por trozos y enderezada · 2026-12-19
+
+Ficha [documentos](contexto/documentos.md). Medido con la foto de la notaría y 5 variantes (más chica, más grande, girada 2 grados a cada lado, recortada), contra el texto real del tiquete.
+- **Por trozos** (`trozosParaLeer()`, `_ocrPorTrozos()`): un tiquete largo se lee en pedazos de unas 28 letras de alto, cortados en la fila más limpia. Leído entero, el QR, el CUFE y el esfero le desordenaban las líneas al lector y perdía el encabezado desteñido. Letras correctas: de 70 % a 83 % en promedio; el total bien en 5 de 6 (antes 2) y el lugar en 5 de 6 (antes 0). Mismo tiempo.
+- **Sin mejora clara, no se aplicaron:** el canal verde en vez del gris, agrandar más la letra, umbral fijo, enderezar por perfil de filas y los modos de página 3 y 6. Sus diferencias caben en el ruido de una sola foto.
+- **Lo que el texto nuevo destapó** (`logic.js`, `lector-pesos.js`): "NIT," con coma; el lugar con palabra de tipo ("NOTARÍA") gana al nombre del dueño antes del NIT; "Resnonsable de IVA - Act.Ec. 6710" no es un IVA; una fecha sin rótulo a más de un año es un año mal leído; lo entregado a un dígito del total más el cambio se corrige.
+- **Cada trozo se endereza** (`inclinacion()`, `_enderezado()`): su inclinación se mide por proyección de filas en el centro del trozo, porque un papel doblado no tiene una sola. Con la foto girada 2 grados el lugar sale bien (antes no); en las 6 versiones, NOTARÍA DÉCIMA.
+- **La fecha del tiquete** aunque la letra grande y el esfero la dañen ("ZOZ26/ 12/71. 11:55"): junto a su hora, el año es el de hoy si no sale limpio y un día imposible con 7 se prueba con 1. Siempre con "Revisa". 5 de 6 versiones con fecha (antes 3).
+- **Lo entregado:** sin una resta que cuadre, "ENTREGADO" manda sobre "Efectivo".
+- **Consejo antes de la foto** (`CONSEJO_FOTO`): derecho, con luz, llenando la foto, y mejor la original que la reenviada por WhatsApp.
+- Tests: 7 unitarios. SW v974.
 
 ### feat(documentos): LEC.8, leer recibos con IA abierta cuando hay internet · 2026-12-19
 
