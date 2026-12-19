@@ -56,7 +56,9 @@ function _rotulo(t) {
 }
 
 function _lineas(texto) {
-  return limpiarTexto(texto).split('\n').filter(Boolean).map((t) => {
+  return limpiarTexto(texto).split('\n').filter(Boolean).map((t0) => {
+    // El lector a veces separa los miles con un espacio de más: "10, 800".
+    const t = t0.replace(/\b(\d{1,3})([.,]) (\d{3})(?!\d)/g, '$1$2$3');
     const n = _rotulo(t);
     return { t, n: n.length === t.length ? n : _rotulo(t).slice(0, t.length) };
   });
@@ -185,7 +187,7 @@ function _impuestos(lineas) {
   for (let k = 0; k < lineas.length; k++) {
     const l = lineas[k];
     const m = _ROTULO_IMPUESTO.exec(l.n);
-    if (!m || _ROTULO_SUBTOTAL.test(l.n) || /\b(?:EXCLUIDO|EXENTO|NO\s+RESPONSABLE|REGIMEN|RESPONSABLE)\b/.test(l.n)) continue;
+    if (!m || _ROTULO_SUBTOTAL.test(l.n) || /\b(?:EXCLUIDO|NO\s+RESPONSABLE|REGIMEN|RESPONSABLE)\b|XENT[O0]\b|EXENT/.test(l.n)) continue;
     const h = _montoDeLinea(lineas, k, { siguiente: false });
     if (!h) continue;
     const base = m[1].replace(/\s+/g, '');
@@ -213,6 +215,12 @@ function _propina(lineas) {
 
 /** El monto que sigue a un rótulo (en su línea o, si va solo, en la siguiente). */
 function _montoRotulado(lineas, rx) {
+  return _montosRotulados(lineas, rx)[0] ?? null;
+}
+
+/** Todos los montos con ese rótulo, en orden ("Efectivo: 12,000" y "ENTREGADO: 12,000"). */
+function _montosRotulados(lineas, rx) {
+  const hallados = [];
   for (let k = 0; k < lineas.length; k++) {
     const l = lineas[k];
     // "TOTAL EFECTIVO" es el total pagado en efectivo, no lo entregado.
@@ -221,9 +229,9 @@ function _montoRotulado(lineas, rx) {
     if (!m) continue;
     const desde = l.n.length === l.t.length ? m.index + m[0].length : 0;
     const h = _montoDeLinea(lineas, k, { desde });
-    if (h) return { valor: h.monto.valor, linea: h.linea };
+    if (h) hallados.push({ valor: h.monto.valor, linea: h.linea });
   }
-  return null;
+  return hallados;
 }
 
 /**
@@ -239,9 +247,12 @@ function _montoRotulado(lineas, rx) {
 function _entregadoYCambio(lineas, total) {
   const nada = { entregado: null, cambio: null };
   if (!total) return nada;
-  const e = _montoRotulado(lineas, _ROTULO_ENTREGADO);
   const c = _montoRotulado(lineas, _ROTULO_CAMBIO);
   const t = total.valor;
+  // Si el recibo dice lo entregado dos veces y el lector dañó una
+  // ("Efectivo: 2,000" y "ENTREGADO: 12,000"), vale la que cuadra.
+  const entregados = _montosRotulados(lineas, _ROTULO_ENTREGADO);
+  const e = (c && entregados.find(x => _cuadra(x.valor - c.valor, t))) ?? entregados[0] ?? null;
   if (e && c) {
     if (!(c.valor > 0) || c.valor >= e.valor) return nada;
     const confianza = _cuadra(e.valor - c.valor, t) ? (total.confianza === 'baja' ? 'media' : 'alta') : 'baja';
@@ -314,7 +325,7 @@ function _total(lineas, { subtotal, impuestos, propina, productos, qr, fuente, t
 }
 
 const _ROTULO_ENTREGADO = /\b(?:ENTREGADO|RECIBIDO|EFECTIVO|PAGA\s+CON|PAGO\s+CON|SU\s+PAGO)\b/;
-const _ROTULO_CAMBIO = /\b(?:CAMBIO|VUELTO|VUELTAS|DEVUELTA)\b/;
+const _ROTULO_CAMBIO = /\b(?:CAMBI[OD]|VUELTO|VUELTAS|DEVUELTA)\b/;
 
 /**
  * Lo que costó según el efectivo: lo entregado (el mayor, porque el lector
@@ -401,6 +412,18 @@ function _sumarDias(iso, dias) {
   return d.toISOString().slice(0, 10);
 }
 
+/**
+ * Una fecha año/mes/día con un día imposible junto a su hora: "2026/12/71
+ * 11:53". Un trazo de esfero sobre el 1 lo vuelve 7; se prueba con 1 y, si
+ * da una fecha válida, se toma (para revisar).
+ */
+function _fechaConUnSieteDeMas(t) {
+  if (!buscarHoras(t).length) return [];
+  const m = /\b(20\d\d)\s*([/.-])\s*(\d{1,2})\s*\2\s*(\d{2})(?!\d)/.exec(t);
+  if (!m || Number(m[4]) <= 31 || !m[4].includes('7')) return [];
+  return buscarFechas(`${m[1]}/${m[3]}/${m[4].replace(/7/g, '1')}`);
+}
+
 function _fechas(lineas, hoyISO) {
   const fechas = [];
   const vencimientos = [];
@@ -412,13 +435,18 @@ function _fechas(lineas, hoyISO) {
       halladas = buscarFechas(lineas[k + 1].t);
       linea = `${l.t} ${lineas[k + 1].t}`;
     }
+    let corregida = false;
+    if (!halladas.length) {
+      halladas = _fechaConUnSieteDeMas(l.t);
+      corregida = halladas.length > 0;
+    }
     if (!halladas.length) return;
     if (_ROTULO_VENCE.test(l.n)) { vencimientos.push({ iso: halladas[0].iso, linea, k }); return; }
     if (_ROTULO_PERIODO.test(l.n) && !/\bFECHA\b/.test(l.n)) return;
     if (_ROTULO_RESOLUCION.test(l.n)) return;
     // La de la compra se imprime con su hora ("2026/12/11 11:53").
     const conHora = buscarHoras(linea).length > 0;
-    for (const f of halladas) fechas.push({ iso: f.iso, linea, k, rotulo: _ROTULO_FECHA.test(l.n), conHora });
+    for (const f of halladas) fechas.push({ iso: f.iso, linea, k, rotulo: _ROTULO_FECHA.test(l.n), conHora, corregida });
   });
 
   const manana = hoyISO ? _sumarDias(hoyISO, 1) : null;
@@ -429,7 +457,7 @@ function _fechas(lineas, hoyISO) {
     const mejor = fechas.reduce((a, b) => (puntos(b) > puntos(a) ? b : a));
     const unica = new Set(fechas.map(f => f.iso)).size === 1;
     const futura = manana && mejor.iso > manana;
-    const confianza = futura ? 'baja' : (puntos(mejor) >= 3 ? 'alta' : ((unica || mejor.conHora) && puntos(mejor) >= 1 ? 'media' : 'baja'));
+    const confianza = futura || mejor.corregida ? 'baja' : (puntos(mejor) >= 3 ? 'alta' : ((unica || mejor.conHora) && puntos(mejor) >= 1 ? 'media' : 'baja'));
     fecha = { ..._campo(mejor.iso, confianza, mejor.linea), k: mejor.k };
   }
   const vencimiento = vencimientos.length ? _campo(vencimientos[0].iso, 'media', vencimientos[0].linea) : null;
@@ -478,6 +506,34 @@ function _pareceRuido(n) {
   return sueltas > palabras.filter(p => p.length >= 3).length;
 }
 
+/**
+ * Las palabras con que empieza el nombre de muchos lugares. Si el lector
+ * perdió o cambió una letra ("OTARÍA DÉCIMA"), se devuelve la palabra.
+ */
+const _PALABRAS_DE_LUGAR = [
+  'NOTARÍA', 'DROGUERÍA', 'FARMACIA', 'SUPERMERCADO', 'MINIMERCADO', 'AUTOSERVICIO', 'PANADERÍA', 'FERRETERÍA',
+  'PAPELERÍA', 'CARNICERÍA', 'RESTAURANTE', 'CAFETERÍA', 'PELUQUERÍA', 'MISCELÁNEA', 'DISTRIBUIDORA', 'COMERCIALIZADORA',
+  'ALMACÉN', 'LAVANDERÍA', 'ÓPTICA', 'LIBRERÍA', 'PIZZERÍA', 'HELADERÍA', 'FRUTERÍA', 'LICORERA', 'ESTACIÓN', 'PARQUEADERO',
+];
+const _sinTilde = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
+
+/** ¿Se pasa de `a` a `b` con un cambio, una letra de más o una de menos? */
+function _aUnaLetra(a, b) {
+  if (a === b || Math.abs(a.length - b.length) > 1) return a === b;
+  let i = 0;
+  while (i < a.length && i < b.length && a[i] === b[i]) i++;
+  if (a.length === b.length) return a.slice(i + 1) === b.slice(i + 1);
+  return a.length > b.length ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
+}
+
+function _repararNombre(t) {
+  return t.replace(/[A-Za-zÁÉÍÓÚÑáéíóúñ]{5,}/g, (p) => {
+    const sin = _sinTilde(p);
+    const buena = _PALABRAS_DE_LUGAR.find(w => _aUnaLetra(sin, _sinTilde(w)));
+    return buena && _sinTilde(buena) !== sin ? buena : p;
+  });
+}
+
 function _establecimiento(lineas, kNit = lineas.findIndex(l => leerNit(l.t))) {
   const limite = Math.min(lineas.length, kNit >= 0 ? kNit + 1 : 6, 8);
   const candidatos = [];
@@ -494,10 +550,10 @@ function _establecimiento(lineas, kNit = lineas.findIndex(l => leerNit(l.t))) {
     if (marca) return { establecimiento: _campo(marca.nombre ?? marca.id, 'alta', l.t), marcaId: marca.id ?? null };
   }
   const conSufijo = candidatos.find(({ l }) => _SUFIJO_EMPRESA.test(l.n));
-  if (conSufijo) return { establecimiento: _campo(conSufijo.l.t, 'alta', conSufijo.l.t), marcaId: null };
+  if (conSufijo) return { establecimiento: _campo(_repararNombre(conSufijo.l.t), 'alta', conSufijo.l.t), marcaId: null };
   const antesDelNit = candidatos.find(({ k }) => k === kNit - 1);
-  if (antesDelNit) return { establecimiento: _campo(antesDelNit.l.t, 'media', antesDelNit.l.t), marcaId: null };
-  return { establecimiento: _campo(candidatos[0].l.t, 'baja', candidatos[0].l.t), marcaId: null };
+  if (antesDelNit) return { establecimiento: _campo(_repararNombre(antesDelNit.l.t), 'media', antesDelNit.l.t), marcaId: null };
+  return { establecimiento: _campo(_repararNombre(candidatos[0].l.t), 'baja', candidatos[0].l.t), marcaId: null };
 }
 
 /** Las clases de empresa que mandan una cuenta cada mes: las de los gastos fijos de Agenda. */
@@ -563,7 +619,8 @@ function _medioPago(lineas) {
 
 function _moneda(n) {
   if (/\b(?:USD|US\$|U\$S|DOLARES)\b|US\$/.test(n)) return 'USD';
-  if (/€|\bEUR\b|\bEUROS\b/.test(n)) return 'EUR';
+  // Un "€" suelto suele ser una C o una E mal leída ("1,200 C"): hacen falta dos.
+  if (/\bEUR\b|\bEUROS\b/.test(n) || (n.match(/€/g) ?? []).length >= 2) return 'EUR';
   if (/\$|\bCOP\b|\bPESOS\b/.test(n)) return 'COP';
   return null;
 }
@@ -742,7 +799,8 @@ export function interpretarDocumento({ texto, qr = null, fuente = '', hoy = '' }
     tipo,
     total,
     subtotal,
-    impuestos,
+    // Un impuesto no llega al total: si lo iguala, era otra línea mal leída.
+    impuestos: total ? impuestos.filter(i => i.valor < total.valor) : impuestos,
     propina,
     entregado,
     cambio,

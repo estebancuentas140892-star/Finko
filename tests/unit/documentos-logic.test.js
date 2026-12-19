@@ -217,6 +217,36 @@ const NOTARIA_TELEFONO = [
   'Fulano de Tal, NIT 19376913-7',
 ].join('\n');
 
+/** La misma notaría leída en el celular con la foto original (2026-12-19), con nombres cambiados. */
+const NOTARIA_CELULAR = [
+  'a                                    ¿',
+  'OTARÍA DÉCIMA',
+  'ELIFDN  MEDEL £N',
+  'NSO PEREZ. GOMEZ',
+  'CALLE 52 N 5-90 Li 6AL 199777',
+  '13     PBX: 372001,',
+  'Factura electránic de venta:',
+  ': SNES--1259153',
+  'Sec: 60942523 - C jar ERICACOR',
+  '2026/12/71. 11:53',
+  '           CUFF:',
+  'Factirado a:',
+  'CONSUNIDOR FINAL',
+  'CALLE 52 1. 470 LOCAL 109',
+  '40,800 +',
+  '1 REGNAC',
+  'exento iva:            10,800 N',
+  'TOTAL:    10,800',
+  'Efectivo:              12,000 +',
+  'ENTREGADO:             12,000 E',
+  'CAMBIO: a1200',
+  'E von 30 2027/00',
+  'Rango: SNES1200000-SNES2299999',
+  'Facturación pOr computador',
+  'SISTEMA NOTARIAL. Y. 11,00,04"',
+  'Fulano de Tal. NIT 1937691537',
+].join('\n');
+
 const ENERGIA = [
   'EMPRESA DE ENERGIA DE PRUEBA S.A. E.S.P.',
   '',
@@ -439,9 +469,14 @@ describe('cualquier cuenta por pagar, por sus rótulos y su código de barras (L
     expect(valor(r.total)).toBe(10800);
   });
 
-  it('notaría en foto: el efectivo corrige el total partido; la fecha con hora; ni el NIT ni el nombre del programa', () => {
+  it('notaría en foto: "10, 800" es 10.800 y el efectivo lo confirma; la fecha con hora; ni el NIT ni el nombre del programa', () => {
     const r = leer(NOTARIA_FOTO, { hoy: '2026-12-18' });
-    expect(r.total).toMatchObject({ valor: 10800, confianza: 'media', alternativas: [800] });
+    expect(r.total).toMatchObject({ valor: 10800, confianza: 'alta' });
+    // Lo que salía en el PC (2026-12-19): IVA por "sxento iva", euros por "1,200 €" y lo entregado de "Efectivo: 2,000".
+    expect(r.impuestos).toEqual([]);
+    expect(r.moneda).toBeNull();
+    expect(r.entregado).toMatchObject({ valor: 12000 });
+    expect(r.cambio).toMatchObject({ valor: 1200 });
     expect(r.fecha).toMatchObject({ valor: '2026-12-11', confianza: 'media' });
     expect(valor(r.hora)).toBe('11:53');
     expect(r.nit).toBeNull();
@@ -455,6 +490,35 @@ describe('cualquier cuenta por pagar, por sus rótulos y su código de barras (L
     expect(r.establecimiento).toBeNull();
     expect(r.nit).toBeNull();
     expect(propuestaDeGasto(r, '2026-12-18')).toMatchObject({ monto: 10800, revisarMonto: true });
+  });
+
+  it('notaría en el celular: el 11 que el esfero volvió 71, NOTARÍA con su N, y sin IVA ni NIT', () => {
+    const r = leer(NOTARIA_CELULAR, { hoy: '2026-12-19' });
+    expect(r.fecha).toMatchObject({ valor: '2026-12-11', confianza: 'baja' });
+    expect(r.establecimiento).toMatchObject({ valor: 'NOTARÍA DÉCIMA' });
+    expect(r.total).toMatchObject({ valor: 10800 });
+    expect(r.impuestos).toEqual([]);
+    expect(r.nit).toBeNull();
+    expect(r.moneda).toBeNull();
+  });
+
+  it('un día imposible sin hora al lado no se corrige', () => {
+    expect(leer('TIENDA DE PRUEBA\n2026/12/71\nTOTAL 10.800').fecha).toBeNull();
+  });
+
+  it('la palabra del lugar a la que el lector le quitó una letra se devuelve', () => {
+    expect(valor(leer('OTARÍA DÉCIMA\nTOTAL 10.800').establecimiento)).toBe('NOTARÍA DÉCIMA');
+    expect(valor(leer('DROGUERA SAN JUAN\nTOTAL 10.800').establecimiento)).toBe('DROGUERÍA SAN JUAN');
+    expect(valor(leer('PANADERIA LA ESPIGA\nTOTAL 10.800').establecimiento)).toBe('PANADERIA LA ESPIGA');
+  });
+
+  it('un impuesto que iguala el total no es impuesto', () => {
+    expect(leer('TIENDA DE PRUEBA\nIVA 10.800\nTOTAL 10.800').impuestos).toEqual([]);
+  });
+
+  it('un solo € suelto no hace euros; con la palabra, sí', () => {
+    expect(leer('TIENDA DE PRUEBA\nTOTAL 10.800\nCAMBIO 1.200 €').moneda).toBeNull();
+    expect(leer('TIENDA DE PRUEBA\nTOTAL 10,80 EUR').moneda).toBe('EUR');
   });
 
   it('lo entregado menos el cambio confirma el total leído', () => {
