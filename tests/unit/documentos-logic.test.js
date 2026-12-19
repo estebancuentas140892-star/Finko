@@ -521,6 +521,13 @@ describe('cualquier cuenta por pagar, por sus rótulos y su código de barras (L
     expect(leer('exento iva: 10,800\nTOTAL: 25,000').total.valor).toBe(25000);
   });
 
+  it('el nombre propio encima de la línea que solo dice el tipo de lugar gana ("Cañaflecha" sobre "Restaurante - Pescadería")', () => {
+    expect(leer('Cañaflecha\nRestaurante - Pescadería\nNit. 9.149.895-9\nTOTAL $ 92.000').establecimiento).toMatchObject({ valor: 'Cañaflecha' });
+    // Con un nombre en la línea del tipo, o con basura encima, manda el tipo.
+    expect(leer('ANA PRUEBA\nNOTARIA DECIMA\nNIT 13894355-2\nTOTAL 10.800').establecimiento.valor).toBe('NOTARIA DECIMA');
+    expect(leer('AÑA Pizzería y Comidas Rápidas\nRestaurante - Pescadería\nNit. 9.149.895-9\nTOTAL $ 1.000').establecimiento.valor).toBe('Restaurante - Pescadería');
+  });
+
   it('talonario: la fecha a mano en las casillas "DIA MES AÑO", abajo o al lado', () => {
     expect(leer('FACTURA DE VENTA\nDIA MES AÑO\n02 08 23\nTOTAL $ 92.000', { hoy: '2026-12-19' }).fecha).toMatchObject({ valor: '2023-08-02' });
     expect(leer('DIA MES AÑO 15/11/2026\nTOTAL $ 9.000', { hoy: '2026-12-19' }).fecha).toMatchObject({ valor: '2026-11-15', confianza: 'alta' });
