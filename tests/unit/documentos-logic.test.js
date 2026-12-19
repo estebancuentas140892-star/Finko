@@ -521,6 +521,13 @@ describe('cualquier cuenta por pagar, por sus rótulos y su código de barras (L
     expect(leer('exento iva: 10,800\nTOTAL: 25,000').total.valor).toBe(25000);
   });
 
+  it('talonario: la fecha a mano en las casillas "DIA MES AÑO", abajo o al lado', () => {
+    expect(leer('FACTURA DE VENTA\nDIA MES AÑO\n02 08 23\nTOTAL $ 92.000', { hoy: '2026-12-19' }).fecha).toMatchObject({ valor: '2023-08-02' });
+    expect(leer('DIA MES AÑO 15/11/2026\nTOTAL $ 9.000', { hoy: '2026-12-19' }).fecha).toMatchObject({ valor: '2026-11-15', confianza: 'alta' });
+    expect(leer('AÑO MES DIA\n2026 12 05\nTOTAL $ 9.000', { hoy: '2026-12-19' }).fecha).toMatchObject({ valor: '2026-12-05' });
+    expect(leer('DIA MES AÑO\n31 02 23\nTOTAL $ 9.000', { hoy: '2026-12-19' }).fecha).toBeNull();
+  });
+
   it('talonario escrito a mano: lo impreso sí se lee (lugar, NIT y número), el total queda sin leer', () => {
     const r = leer([
       'a  -           le   de          Exquisita Comida de Mar',

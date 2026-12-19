@@ -476,11 +476,34 @@ function _fechaDeTiquete(t, hoyISO) {
   return d.getUTCDate() === dia ? [{ iso: iso(anio) }] : [];
 }
 
+// Talonario: "DIA MES AÑO" impreso y la fecha a mano en sus casillas,
+// en la misma línea o en la de abajo ("02 08 23").
+const _CASILLAS_FECHA = /\b(?:DIA\s+MES\s+A[NÑ]O|A[NÑ]O\s+MES\s+DIA)\b/;
+
+function _fechaEnCasillas(lineas, k) {
+  const m = _CASILLAS_FECHA.exec(lineas[k].n);
+  if (!m) return null;
+  const alReves = m[0].startsWith('A');
+  for (const t of [lineas[k].t.slice(m.index + m[0].length), lineas[k + 1]?.t ?? '']) {
+    const p = /^\D{0,3}(\d{1,4})[\s/.-]+(\d{1,2})[\s/.-]+(\d{1,4})\b/.exec(t.trim());
+    if (!p) continue;
+    const [d, mes, a] = alReves ? [p[3], p[2], p[1]] : [p[1], p[2], p[3]];
+    const anio = a.length === 2 ? 2000 + Number(a) : a.length === 4 ? Number(a) : NaN;
+    const dia = Number(d);
+    const nm = Number(mes);
+    if (!(anio > 1999) || nm < 1 || nm > 12 || dia < 1 || dia > new Date(Date.UTC(anio, nm, 0)).getUTCDate()) continue;
+    return { iso: `${anio}-${String(nm).padStart(2, '0')}-${String(dia).padStart(2, '0')}`, linea: `${lineas[k].t} ${t.trim()}`.trim() };
+  }
+  return null;
+}
+
 function _fechas(lineas, hoyISO) {
   const fechas = [];
   const vencimientos = [];
   lineas.forEach((l, k) => {
     if (_FECHA_DE_PERIODO.test(l.n)) return;
+    const casillas = _fechaEnCasillas(lineas, k);
+    if (casillas) { fechas.push({ iso: casillas.iso, linea: casillas.linea, k, rotulo: true, conHora: false, corregida: false }); return; }
     let halladas = buscarFechas(l.t);
     let linea = l.t;
     if (!halladas.length && (_alFinal(l.n, _ROTULO_FECHA) || _alFinal(l.n, _ROTULO_VENCE)) && lineas[k + 1]) {
