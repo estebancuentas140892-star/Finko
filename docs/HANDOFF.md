@@ -31,6 +31,18 @@ El recibo dice cuánto entregaste y el cambio; si quedó en otra cuenta, al guar
 **LEC, la factura de la notaría en foto - 2026-12-18**
 El total se cruza con lo entregado menos el cambio, el NIT del programa al pie ya no se toma y la mesa de la orilla se borra antes de leer. SW v967.
 
+**MEJ.6 - recordatorios en el calendario del teléfono, 2026-12-18**
+"Llevar a mi calendario" (Ajustes): los pagos del año con alarma, aun con Finko cerrada ([ADR 237](DECISIONS/237-recordatorios-en-el-calendario-del-telefono.md)). SW v964.
+
+**ETP.1 - gastos fijos por etapas, 2026-12-18**
+Pausar, reactivar y un último pago en la ficha del fijo ([ADR 236](DECISIONS/236-gastos-fijos-por-etapas.md)). Sigue ETP.2. SW v965.
+
+**MES.1 - cada mes empieza limpio, 2026-12-18**
+"Tu ingreso" muestra solo lo del mes; Gastos y la pantalla pasan solos al mes nuevo ([ADR 235](DECISIONS/235-cada-mes-empieza-limpio.md)). SW v964.
+
+**OJO.2 - el ojo de Mis cuentas tapa en el teléfono, 2026-12-18**
+El ojo del encabezado no repintaba la sección; ahora tapa saldos, ingreso a repartir y 4x1000 (ADR 166). SW v964.
+
 **MEJ.4b - el comercio de cualquier banco, 2026-12-18**
 Con el primer mensaje real: el comercio antes de "¿Dudas?", sin pasarela ni ciudad, y el gasto sale de la cuenta del banco que escribe (ADR 231). SW v964.
 

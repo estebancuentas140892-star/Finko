@@ -41,6 +41,7 @@ import { initAceptacionLegal, faltaAceptarLegal } from './aceptacion-legal.js';
 import { initBloqueoAcceso, faltaDesbloquear } from './bloqueo-acceso.js';
 import { initPerfiles } from './quien-usa.js';
 import { renderAll } from '../infra/render.js';
+import { vigilarCambioDeMes } from '../infra/mes-bloque.js';
 import { verificarYNotificar, initInsignia } from '../infra/notificaciones.js';
 import { tomarAccionDeArranque, ejecutarAccionDeArranque } from './accion-arranque.js';
 import { precalentarAnalisis } from '../dominio/analisis/view.js';
@@ -181,6 +182,9 @@ initMenuMas();
 initRegistrar();
 initInstallPrompt();
 renderAll();
+// MES.1 (ADR 235 D3): la app que vuelve a la vista en otro mes se repinta
+// sola, sin esperar a que la persona toque algo.
+vigilarCambioDeMes(renderAll);
 // ADR 127 D9: la foto de los logros se toma antes de que initLogros evalúe,
 // para que el logro que se gana al abrir la app también se celebre.
 initCelebraciones();

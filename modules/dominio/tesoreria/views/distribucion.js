@@ -15,6 +15,8 @@ import { icon, iconoCategoria } from '../../../infra/icons.js';
 import { resolverMarca, tejaMarca } from '../../../infra/marcas.js';
 import { bancoAvatar } from '../../../infra/bancos.js';
 import { htmlTinoSol } from '../../../infra/ilustraciones.js';
+import { montosOcultos } from '../../../infra/privacidad.js';
+import { SALDO_MASCARA, SALDO_MASCARA_CUENTA } from '../../../infra/render.js';
 import {
   CATEGORIA_DEUDA_ICONO, CATEGORIA_DEUDA_PERSONAL_ICONO, iconoDeCategoriaGasto,
 } from '../../../core/constants.js';
@@ -989,11 +991,14 @@ function _renderTarjetaDistribuir({ dist, estado, hayDestinos, distribuir }) {
   // ADR 135 D3: cada grupo en una fila con su monto, su parte frente a lo
   // recomendado (la referencia de los expertos, la misma del asistente) y una
   // barra con una rayita en lo recomendado.
+  // El ojo de Mis cuentas tapa también el ingreso que se reparte: sin esto
+  // "Reparte tus $X" y los montos por grupo seguían a la vista.
+  const oculto = montosOcultos('tesoreria');
   const filaGrupo = (s, recomendado) => `
       <li class="distribuir-card__item">
         <span class="distribuir-card__linea">
           <span class="distribuir-card__label">${_esc(s.label)}</span>
-          <span class="distribuir-card__monto">${f(Math.round(montoCobro * s.pct / 100))}</span>
+          <span class="distribuir-card__monto">${oculto ? SALDO_MASCARA_CUENTA : f(Math.round(montoCobro * s.pct / 100))}</span>
         </span>
         <span class="distribuir-card__pct">Hoy ${s.pct}% · lo recomendado es ${recomendado}%</span>
         <span class="distribuir-card__barra" aria-hidden="true"><span class="distribuir-card__relleno" data-pct="${Math.min(100, Math.max(0, s.pct))}"></span><span class="distribuir-card__rayita" data-pct="${recomendado}"></span></span>
@@ -1015,7 +1020,7 @@ function _renderTarjetaDistribuir({ dist, estado, hayDestinos, distribuir }) {
         <span class="distribuir-card__ico" aria-hidden="true">${icon('check-circle')}</span>
         ${htmlTinoSol('pensando', { tamano: 60, clase: 'distribuir-card__tino' })}
         <div class="distribuir-card__body">
-          <h2 class="distribuir-card__title">Reparte tus ${f(montoCobro)}</h2>
+          <h2 class="distribuir-card__title">Reparte tus ${oculto ? SALDO_MASCARA : f(montoCobro)}</h2>
           <p class="distribuir-card__sub${avisoTxt ? ' distribuir-aviso' : ''}">${avisoTxt || 'Entre necesidades, estilo de vida y ahorro.'}</p>
           <p class="distribuir-card__que">${que}</p>
         </div>

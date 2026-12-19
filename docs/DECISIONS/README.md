@@ -242,3 +242,8 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 232 | [Guardar documentos en el teléfono](232-guardar-documentos-en-el-telefono.md) | Vigente |
 | 233 | [Informes en Excel y PDF hechos por Finko (Etapa 5 de la nueva etapa de mejoras)](233-informes-en-excel-y-pdf.md) | Vigente |
 | 234 | [Leer documentos reales: limpiar la foto y entender cualquier cuenta](234-leer-documentos-reales.md) | Vigente |
+| 235 | [Cada mes empieza limpio: los ingresos de una vez y el reloj del mes](235-cada-mes-empieza-limpio.md) | Vigente |
+
+| 236 | [Gastos fijos por etapas: pausar, reactivar y un último pago](236-gastos-fijos-por-etapas.md) | Vigente |
+
+| 237 | [Recordatorios en el calendario del teléfono (MEJ.6)](237-recordatorios-en-el-calendario-del-telefono.md) | Vigente |
