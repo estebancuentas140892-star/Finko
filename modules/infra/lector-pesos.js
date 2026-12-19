@@ -75,6 +75,9 @@ export function leerMonto(texto) {
   s = s.replace(/[Oo]/g, '0').replace(/[lI|]/g, '1');
   // Espacio como separador de miles: "33 100" o "120 000,50".
   s = s.replace(/ (?=\d{3}(?:\D|$))/g, '');
+  // A mano, el millón se marca con un apóstrofo: "1'000.000" o "2'350,000".
+  // El apóstrofo pasa a ser el mismo separador de miles que trae el resto.
+  s = s.replace(/^(\d{1,3})'(\d{3})([.,])(?=\d{3}(?:[.,]\d{1,2})?$)/, '$1$3$2$3');
   if (/[^\d.,]/.test(s)) return null;
 
   let normal = null;
@@ -90,7 +93,14 @@ export function leerMonto(texto) {
 }
 
 /** Un trozo que puede ser monto: dígitos con puntos y comas, y las letras que el lector confunde. */
-const _TROZO_MONTO = /^[\dOolI|]{1,3}(?:[.,][\dOolI|]{3})*(?:[.,][\dOolI|]{1,2})?$|^[\dOolI|]+(?:[.,][\dOolI|]{1,2})?$/;
+const _TROZO_MONTO = /^[\dOolI|]{1,3}'?(?:[.,]?[\dOolI|]{3})*(?:[.,][\dOolI|]{1,2})?$|^[\dOolI|]+(?:[.,][\dOolI|]{1,2})?$/;
+
+/**
+ * Un trozo sin lo que lo cierra: dos puntos o paréntesis y, tras un número,
+ * las rayas o signos con que se tapa la casilla a mano ("$500.000-----",
+ * "80.060=", "1'000.000#").
+ */
+const _sinCierre = t => t.replace(/(?<=\d)[-=_#~*]+$/, '').replace(/[:;)]+$/, '');
 
 /**
  * Los montos de una línea, de izquierda a derecha. Deja afuera lo que no es
@@ -107,11 +117,12 @@ export function buscarMontos(linea) {
   const trozos = String(linea ?? '').split(/\s+/).filter(Boolean);
   const montos = [];
   for (let i = 0; i < trozos.length; i++) {
-    let t = trozos[i].replace(/[:;)]+$/, '');
+    // Al final, lo que cierra la casilla a mano: "$500.000-----", "80.060=", "1'000.000#".
+    let t = _sinCierre(trozos[i]);
     let simbolo = false;
     if (/^(?:\$|COP|S)$/i.test(t) && i + 1 < trozos.length && /^\d/.test(trozos[i + 1])) {
       simbolo = true;
-      t = trozos[++i].replace(/[:;)]+$/, '');
+      t = _sinCierre(trozos[++i]);
     } else if (/^\$/.test(t) || (/^S\d/.test(t) && /^S\d{1,3}(?:[.,]\d{3})+/.test(t))) {
       simbolo = true;
       t = t.slice(1);

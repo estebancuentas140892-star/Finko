@@ -51,10 +51,10 @@
 - Objetivo   : escanear recibos, facturas y comprobantes en el teléfono, gratis y sin nube, y registrar el movimiento solo con la confirmación de la persona.
 - Secciones  : Registrar, Gastos, Gastos fijos, Deudas y Movimientos
 - Archivos   : `modules/dominio/documentos/`, `modules/infra/lector-pesos.js`, `vendor/`
-- Depende de : nada (LEC.6b necesita de 10 a 20 recibos reales de Esteban para medir la precisión)
+- Depende de : nada (corpus de precisión: `tests/unit/datos/lector-corpus.json`)
 - Modelo     : capacidad alta, esfuerzo medio
 - Qué falta  :
-  1. LEC.6b Calidad: tiempos y memoria en teléfono, 320 a 430 px, sin conexión, precisión con 10 a 20 recibos reales e informe final.
+  1. LEC.6b Calidad: tiempos y memoria en teléfono, 320 a 430 px, sin conexión e informe final; en Tesseract, la línea grande y suelta del total y las columnas de un tiquete angosto.
 
 #### NIV - Niveles de experiencia (pedido de Esteban del 2026-12-17, ADR 230)
 - Prioridad  : alta

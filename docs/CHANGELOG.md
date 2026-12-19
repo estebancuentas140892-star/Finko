@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### test(documentos): LEC.6b, el corpus de facturas reales y lo que destapó · 2026-12-19
+
+Ficha [documentos](contexto/documentos.md). 16 papeles reales (4 de la carpeta de pruebas y 12 de la web: tiquetes POS de D1, Éxito y Moto Atlantic, talonarios y recibos de caja a mano, una cuenta de cobro, facturas POS y electrónicas impresas) más 8 versiones malas (comprimida como por WhatsApp y girada), leídos con los dos lectores.
+- **Resultado:** con IA, 21 de 21 totales y 16 de 17 fechas tras los arreglos (antes 18 de 20); la que falla está tapada por el esfero. Con Tesseract, 7 de 24 totales: pierde la línea grande y suelta del total ("$ 78.000" bajo "TOTAL A PAGAR:") y las columnas de un tiquete angosto.
+- **Montos a mano** (`lector-pesos.js`): el apóstrofo de los millones ("1'000.000") y las rayas o signos que cierran la casilla ("$500.000-----", "80.060=").
+- **Reglas** (`logic.js`): la fecha en casillas con "Día Mes Año" debajo; la "Fecha:" que sigue a la resolución de la DIAN pierde contra la de la compra; "Total imp." no es el total.
+- **IA** (`leer-recibo.js`, falta desplegar): sin rayas de relleno ni casillas vacías (en un recibo de caja menor copiaba la raya hasta el tope de tokens), el rótulo en la línea de su casilla, cada número carácter por carácter sin tomar dígitos de otro (el NIT de la notaría) y el apóstrofo de los millones; la función quita las líneas de solo rayas y la tercera copia seguida.
+- **Corpus:** `tests/unit/datos/lector-corpus.json` (28 textos, datos de personas cambiados por datos de prueba) y `documentos-corpus.test.js`. Un caso de Tesseract entra solo si hoy acierta: es un piso.
+- Tests: 34 unitarios. SW v986.
+
 ### fix(documentos): el NIT de arriba que copia el del pie · 2026-12-19
 
 Ficha [documentos](contexto/documentos.md). La IA transcribió "NIT: 19376915-2" arriba con los dígitos del NIT del programa al pie ("Fulano, NIT 19376915-7"); en el papel dice 13894355-2. `_nitDelLugar()`: si el NIT del lugar repite el número de un NIT más abajo, sale con "Revisa" aunque su dígito cuadre, para corregirlo en la colilla.
@@ -395,58 +405,4 @@ La app no cambia para quien la usa: se va solo código que ninguna pantalla carg
 - La ficha del fijo dice "En dólares: USD 15,99 a $4.000 el dólar". `montoUSD` y `tasaUSD` son opcionales en el fijo; `monto` sigue siendo los pesos y lo demás no cambia. Sin migración.
 - Opción "tasa que tú ajustas" de las tres propuestas (las otras: la TRM automática, que pide un servicio externo, y pesos con margen). SW v938.
 
-### feat(gastos): REC.1, Finko sugiere pasar a fijos lo que se repite · 2026-12-16
-
-- En Día a día (teléfono, mes en curso, sin filtro) sale "¿Es un gasto fijo?" con Tino cuando un gasto se repite 3 veces o más con el mismo valor (5 % arriba o abajo) cada quincena (12 a 18 días) o cada mes (26 a 35), y sigue vivo.
-- "Agregar a mis fijos" abre el gasto fijo con el valor, cada cuánto y el día del último pago (`porPagar:nuevo-fijo` por el bus); la equis ("No es un gasto fijo") la quita. Las dos guardan la clave en `S.config.recurrentesDescartados`, sin migración.
-- `detectarGastosRecurrentes()` (`gastos/logic.js`) deja fuera los pagos de fijos y deudas, las compras con la tarjeta y las categorías internas. En escritorio no sale: `.sugerencia` solo tiene estilo bajo 1024 px. SW v937.
-
-### style(identidad): TIN.1, Tino sin fondo en toda la app · 2026-12-16
-
-- Tino deja su sol crema en todas las secciones y va como en el primer día de Gastos: el dibujo a lo ancho de su caja, más grande con el mismo tamaño pedido. `.tino-sol--libre` deja de existir como variante y se va el encaje a lo ancho (`encajeTinoSol`).
-- Límites y Fijos pierden su caja de alto fijo; en Movimientos y Análisis a 320 px con la letra al 130 %, Tino baja a 44 px de ancho para que el botón siga sobre la barra.
-- [ADR 220](DECISIONS/220-tino-sin-fondo.md), que cambia el ADR 127 D6 ("Sobre su sol"). SW v936.
-
-### feat(ingresos): ING.1, el salario mínimo pregunta por el auxilio de transporte · 2026-12-16
-
-- Con "Salario mínimo", la casilla "Recibo subsidio de transporte" pasa a ser la pregunta "¿Tu salario incluye el auxilio de transporte?" con "Sí, con auxilio" y "No, solo el salario"; la respuesta pone el monto por período (con el auxilio de 2026, $2.000.000 al mes).
-- En el teléfono es una pregunta más del formulario guiado; antes la casilla quedaba fuera de las preguntas y no se veía.
-- Al editar, la respuesta sale marcada si el monto guardado es el del salario con o sin auxilio (`conAuxilioDe`); antes la casilla abría siempre vacía. Sin cambio de schema.
-- SW v935.
-
-### feat(deudas): DEU.1, lo pagado de una deuda · 2026-12-16
-
-- La hoja de una deuda dice "Llevas pagado $X de $Y en N pagos" con su barra, bajo "Te falta". El total es lo que falta más los abonos (o lo acreditado al crearla, si es mayor); las compras con la tarjeta no cuentan.
-- "Cuotas que faltan" sale sola con la cuota y la tasa ("Unas 18 cuotas", "Con tu cuota y tu tasa") cuando no la escribiste; tocarla deja poner la exacta. Con entidad y sin tasa no se estima.
-- `avanceDeDeuda()` (`logic/motor-deudas.js`) es la única cuenta: la barra "% pagado" del inventario también la lee y deja de sumar las compras con la tarjeta.
-- Ficha [`contexto/deudas.md`](contexto/deudas.md). SW v934.
-
-### feat(captura): GUI.5b, las letras en Gastos fijos · 2026-12-09
-
-- "No está aquí" en "¿Qué empresa es?" escribe el nombre de la empresa o del servicio con las letras de Finko; elegir un logo las quita.
-- "Crea tu categoría" escribe su nombre con las letras; sus íconos se deslizan encima del teclado.
-- Con las letras, una pregunta alta se desliza entre su cabecera y el teclado; en 320 x 568 con la letra grande, la bandeja empieza abajo con el campo y el teclado enteros.
-- El motor de preguntas aprende `data-letras-parte` y el evento `preguntas:letras`.
-- [ADR 219](DECISIONS/219-captura-guiada.md) D7. Unitarias 6981/6981, E2E 904/904 (3 pruebas corregidas y repetidas aparte). SW v933.
-
-### feat(captura): GUI.6c, Agregar cuenta entra al mismo progreso · 2026-12-09
-
-- "¿Qué quieres agregar?" y "¿En qué banco está?" llevan la fila de paso del formulario; el formulario sigue contando desde ellos ("3 de 4") y "Anterior" en su primera pregunta vuelve a la hoja con la entidad marcada. Cierra GUI.6.
-- "¿No está tu entidad?" abre en el formulario "¿Cómo se llama tu entidad?" con las letras de Finko.
-- El motor de preguntas aprende `data-pasos-antes`, `data-pasos-fuera` y el evento `preguntas:antes`.
-- [ADR 219](DECISIONS/219-captura-guiada.md) D8. Unitarias 6980/6980, E2E 901/901. SW v932.
-
-### feat(captura): GUI.6a, el ingreso fijo con su papel · 2026-12-09
-
-- En el teléfono, el ingreso fijo se arma en su papel: qué es, "Recibes $X cada mes" y "Llega", con una pregunta a la vez abajo (el tipo en tejas, el nombre con las letras de Finko, cuánto y cada cuánto en fichas).
-- El día de pago y la cuenta donde llega quedan en "Agrega si quieres"; editar abre el papel completo. Los campos y el `FormData` son los mismos.
-- [ADR 219](DECISIONS/219-captura-guiada.md) D8. Unitarias 6976/6976, E2E 896/896. SW v931.
-
-### feat(captura): GUI.6b, editar una reserva con la tarjeta viva · 2026-12-09
-
-- En el teléfono, "Editar la reserva" abre la tarjeta viva de la reserva nueva con todo puesto y empieza en la tarjeta completa: se toca un dato para cambiarlo y se guarda con "Actualizar reserva".
-- La plantilla queda marcada si el nombre es una (aunque sea de las otras catorce); si no, "Escribir otro". Lo apartado y la recurrencia no se tocan, y el camino de aportes lo descuenta.
-- En la tarjeta completa de las tarjetas vivas, "Toca un dato para cambiarlo" ya no sale dos veces.
-- [ADR 219](DECISIONS/219-captura-guiada.md) D8. Unitarias 6971/6971, E2E 892/894 (2 saltadas). SW v930.
-
-> Las entradas del 1 al 6 de diciembre viven en [`changelog/2026-12.md`](changelog/2026-12.md) (rotaciones forzadas, AHO.4d, ENT.2, GUI.6c, IND.2a, LEC.4c, MEJ.5 y OJO.2).
+> Las entradas del 1 al 9 de diciembre, y cuatro del 16, viven en [`changelog/2026-12.md`](changelog/2026-12.md) (rotaciones forzadas, AHO.4d, ENT.2, GUI.6c, IND.2a, LEC.4c, MEJ.5, OJO.2 y el corpus del lector).
