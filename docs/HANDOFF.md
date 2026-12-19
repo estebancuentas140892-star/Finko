@@ -13,7 +13,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7476/7476 (2026-12-19) |
+| Tests unitarios + integración | 7478/7478 (2026-12-19) |
 | Tests E2E | 998/999 (2026-12-19); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -25,8 +25,8 @@
 
 ## 2. Últimas 5 tareas cerradas
 
-**LEC, leer la foto por trozos - 2026-12-19**
-Un tiquete largo se lee en pedazos: de 69 % a 84 % de letras correctas con la foto de la notaría. SW v973.
+**LEC, leer la foto por trozos y enderezada - 2026-12-19**
+Un tiquete largo se lee en pedazos enderezados: de 70 % a 83 % de letras correctas y el lugar bien en 6 de 6 versiones de la foto de la notaría. SW v973.
 
 **LEC, la notaría en el PC y en el celular - 2026-12-19**
 IVA exento, sin euros falsos, lo entregado que cuadra, NOTARÍA con su N y la fecha que el esfero tapó. SW v972.

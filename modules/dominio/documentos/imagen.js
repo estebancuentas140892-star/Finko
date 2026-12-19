@@ -641,6 +641,51 @@ export function trozosParaLeer(gris, ancho, alto, letra) {
   return trozos;
 }
 
+/** Hasta cuántos grados se endereza un trozo, y desde cuántos vale la pena. */
+export const INCLINACION_MAXIMA = 8;
+export const INCLINACION_MINIMA = 0.75;
+
+/**
+ * Cuántos grados está inclinado el texto de un trozo: el ángulo en que sus
+ * líneas, proyectadas de lado, quedan más apretadas (suma de cuadrados de
+ * la tinta por fila). Solo cuenta el centro (60 % del ancho): las orillas
+ * traen fondo. Positivo: las líneas bajan hacia la derecha. Se mide por
+ * trozo porque un papel doblado no tiene una sola inclinación.
+ * @param {Uint8Array} gris - ya limpio (la tinta, bajo 128).
+ * @param {number} ancho
+ * @param {number} alto
+ * @returns {number} grados, en pasos de 0,25.
+ */
+export function inclinacion(gris, ancho, alto) {
+  const x0 = Math.floor(ancho * 0.2);
+  const x1 = Math.ceil(ancho * 0.8);
+  const xs = [];
+  const ys = [];
+  for (let y = 0; y < alto; y++) {
+    for (let x = x0; x < x1; x += 2) if (gris[y * ancho + x] < 128) { xs.push(x - x0); ys.push(y); }
+  }
+  if (xs.length < 50) return 0;
+  const largo = alto + (x1 - x0) + 2;
+  const filas = new Float64Array(largo * 2);
+  const medir = (grados) => {
+    const r = (grados * Math.PI) / 180;
+    const co = Math.cos(r);
+    const si = Math.sin(r);
+    filas.fill(0);
+    for (let i = 0; i < xs.length; i++) filas[Math.round(ys[i] * co - xs[i] * si) + largo]++;
+    let v = 0;
+    for (let i = 0; i < filas.length; i++) v += filas[i] * filas[i];
+    return v;
+  };
+  let mejor = 0;
+  let mejorV = medir(0);
+  for (let g = -INCLINACION_MAXIMA; g <= INCLINACION_MAXIMA; g += 0.25) {
+    const v = medir(g);
+    if (v > mejorV * 1.0001) { mejorV = v; mejor = g; }
+  }
+  return mejor;
+}
+
 /**
  * Cómo le pide el motor a Tesseract que ordene la página: un tiquete
  * (angosto y largo) es una sola columna (modo 4); lo demás, automático (3).

@@ -252,7 +252,9 @@ function _entregadoYCambio(lineas, total) {
   // Si el recibo dice lo entregado dos veces y el lector dañó una
   // ("Efectivo: 2,000" y "ENTREGADO: 12,000"), vale la que cuadra.
   const entregados = _montosRotulados(lineas, _ROTULO_ENTREGADO);
-  const e = (c && entregados.find(x => _cuadra(x.valor - c.valor, t))) ?? entregados[0] ?? null;
+  // Sin una que cuadre, "ENTREGADO" o "RECIBIDO" dicen más que "Efectivo", que a veces es el medio de pago.
+  const rotulada = entregados.find(x => /\b(?:ENTREGADO|RECIBIDO)\b/.test(_rotulo(x.linea)));
+  const e = (c && entregados.find(x => _cuadra(x.valor - c.valor, t))) ?? rotulada ?? entregados[0] ?? null;
   if (e && c) {
     if (!(c.valor > 0)) return nada;
     // Lo entregado con un dígito de más o cambiado ("172,000" por "12,000"):
@@ -334,8 +336,8 @@ const _ROTULO_ENTREGADO = /\b(?:ENTREGADO|RECIBIDO|EFECTIVO|PAGA\s+CON|PAGO\s+CO
 const _ROTULO_CAMBIO = /\b(?:CAMBI[OD]|VUELTO|VUELTAS|DEVUELTA)\b/;
 
 /**
- * Lo que costó según el efectivo: lo entregado (el mayor, porque el lector
- * a veces pierde un dígito) menos cada cambio leído. Vacío si falta uno.
+ * Lo que costó según el efectivo: cada entregado leído menos cada cambio.
+ * Vacío si falta uno.
  */
 function _pagadoEnEfectivo(lineas) {
   const entregados = [];
@@ -345,9 +347,8 @@ function _pagadoEnEfectivo(lineas) {
     const h = lista && _montoDeLinea(lineas, k, { siguiente: false });
     if (h) lista.push(h.monto.valor);
   });
-  if (!entregados.length) return [];
-  const entregado = Math.max(...entregados);
-  return [...new Set(cambios.filter(c => c < entregado).map(c => entregado - c))];
+  // Todas las restas: si el lector dañó uno de los dos "entregado", la otra cuadra.
+  return [...new Set(entregados.flatMap(e => cambios.filter(c => c < e).map(c => e - c)))];
 }
 
 /**
@@ -419,15 +420,29 @@ function _sumarDias(iso, dias) {
 }
 
 /**
- * Una fecha año/mes/día con un día imposible junto a su hora: "2026/12/71
- * 11:53". Un trazo de esfero sobre el 1 lo vuelve 7; se prueba con 1 y, si
- * da una fecha válida, se toma (para revisar).
+ * La fecha de un tiquete junto a su hora, cuando el lector la dañó: la letra
+ * grande y el esfero encima dan "ZOZ26/ 12/71. 11:55" o "2026/12/71". El año
+ * se lee si sale limpio; si no, es el de hoy (o el anterior, si la fecha
+ * quedaría en el futuro): un tiquete se escanea poco después de la compra.
+ * Un día imposible con un 7 se prueba con 1 (el esfero sobre el 1). Siempre
+ * queda para revisar.
  */
-function _fechaConUnSieteDeMas(t) {
+function _fechaDeTiquete(t, hoyISO) {
   if (!buscarHoras(t).length) return [];
-  const m = /\b(20\d\d)\s*([/.-])\s*(\d{1,2})\s*\2\s*(\d{2})(?!\d)/.exec(t);
-  if (!m || Number(m[4]) <= 31 || !m[4].includes('7')) return [];
-  return buscarFechas(`${m[1]}/${m[3]}/${m[4].replace(/7/g, '1')}`);
+  const m = /(?:^|[^\dA-Z])([Z2][Z2O0\d ]{1,6}?) ?\/ ?(\d{1,2}) ?\/ ?(\d{1,2})(?!\d)/.exec(t.toUpperCase());
+  if (!m) return [];
+  const mes = Number(m[2]);
+  let dia = Number(m[3]);
+  if (dia > 31 && m[3].includes('7')) dia = Number(m[3].replace(/7/g, '1'));
+  if (!(mes >= 1 && mes <= 12 && dia >= 1 && dia <= 31)) return [];
+  const leido = Number(m[1].replace(/ /g, '').replace(/Z/g, '2').replace(/O/g, '0'));
+  const hoy = hoyISO || new Date().toISOString().slice(0, 10);
+  const anioHoy = Number(hoy.slice(0, 4));
+  const iso = a => `${a}-${String(mes).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
+  let anio = leido >= anioHoy - 1 && leido <= anioHoy ? leido : anioHoy;
+  if (iso(anio) > hoy) anio -= 1;
+  const d = new Date(`${iso(anio)}T12:00:00Z`);
+  return d.getUTCDate() === dia ? [{ iso: iso(anio) }] : [];
 }
 
 function _fechas(lineas, hoyISO) {
@@ -442,8 +457,10 @@ function _fechas(lineas, hoyISO) {
       linea = `${l.t} ${lineas[k + 1].t}`;
     }
     let corregida = false;
+    // "7/12/71" en un tiquete es el final de "2026/12/71", no el 7 de diciembre de 2071.
+    if (hoyISO && halladas.length && halladas.every(f => f.iso > _sumarDias(hoyISO, 366)) && buscarHoras(l.t).length) halladas = [];
     if (!halladas.length) {
-      halladas = _fechaConUnSieteDeMas(l.t);
+      halladas = _fechaDeTiquete(l.t, hoyISO);
       corregida = halladas.length > 0;
     }
     if (!halladas.length) return;

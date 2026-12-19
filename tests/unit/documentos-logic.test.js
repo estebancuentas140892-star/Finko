@@ -502,6 +502,16 @@ describe('cualquier cuenta por pagar, por sus rótulos y su código de barras (L
     expect(r.moneda).toBeNull();
   });
 
+  it('la fecha del tiquete con el año dañado por la letra grande: el año de hoy, para revisar', () => {
+    expect(leer('TIENDA DE PRUEBA\nZOZ26/ 12/71. 11:55\nTOTAL 10.800', { hoy: '2026-12-19' }).fecha)
+      .toMatchObject({ valor: '2026-12-11', confianza: 'baja' });
+    expect(leer('TIENDA DE PRUEBA\nZOZ6 7/12/71. 11:55\nTOTAL 10.800', { hoy: '2026-12-19' }).fecha)
+      .toMatchObject({ valor: '2026-12-11' });
+    // En enero, un tiquete del 28 de diciembre es del año anterior.
+    expect(leer('TIENDA DE PRUEBA\nZOZ7/12/28 09:10\nTOTAL 10.800', { hoy: '2027-01-03' }).fecha)
+      .toMatchObject({ valor: '2026-12-28' });
+  });
+
   it('un día imposible sin hora al lado no se corrige', () => {
     expect(leer('TIENDA DE PRUEBA\n2026/12/71\nTOTAL 10.800').fecha).toBeNull();
   });

@@ -26,7 +26,7 @@
 
 import {
   tamanoParaLeer, aGrises, rangoDeLuz, estirarContraste, evaluarCalidad, zonaDelPapel, limpiarParaLeer, modoDePagina,
-  escalaPorLetra, trozosParaLeer,
+  escalaPorLetra, trozosParaLeer, inclinacion, INCLINACION_MINIMA,
 } from './imagen.js';
 
 // ── RUTAS ────────────────────────────────────────────────────────
@@ -409,6 +409,29 @@ function _limpiarParaOcr(fuente, { gris, ancho, alto }) {
 }
 
 /**
+ * Un trozo de la página en su propio canvas, enderezado si su texto viene
+ * inclinado (`inclinacion`): el lector pierde letras en líneas torcidas.
+ */
+function _enderezado(canvas, y0, y1) {
+  const ancho = canvas.width;
+  const alto = y1 - y0;
+  const trozo = _canvas(ancho, alto);
+  const ctx = trozo.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(canvas, 0, y0, ancho, alto, 0, 0, ancho, alto);
+  const grados = inclinacion(aGrises(ctx.getImageData(0, 0, ancho, alto).data), ancho, alto);
+  if (Math.abs(grados) < INCLINACION_MINIMA) return trozo;
+  const derecho = _canvas(ancho, alto);
+  const c2 = derecho.getContext('2d');
+  c2.fillStyle = '#fff';
+  c2.fillRect(0, 0, ancho, alto);
+  c2.translate(ancho / 2, alto / 2);
+  c2.rotate((-grados * Math.PI) / 180);
+  c2.drawImage(trozo, -ancho / 2, -alto / 2);
+  _soltar(trozo);
+  return derecho;
+}
+
+/**
  * Lee la página trozo por trozo (`trozosParaLeer`) y une el texto. La
  * confianza es la de cada trozo, pesada por su alto; el avance sigue de
  * corrido de un trozo al siguiente.
@@ -419,8 +442,7 @@ async function _ocrPorTrozos({ canvas, modo, trozos }, alProgreso, senal) {
   let peso = 0;
   for (let n = 0; n < trozos.length; n++) {
     const [y0, y1] = trozos[n];
-    const trozo = _canvas(canvas.width, y1 - y0);
-    trozo.getContext('2d').drawImage(canvas, 0, y0, canvas.width, y1 - y0, 0, 0, canvas.width, y1 - y0);
+    const trozo = _enderezado(canvas, y0, y1);
     try {
       const avance = p => alProgreso?.({ ...p, avance: p.etapa === 'leyendo' ? (n + p.avance) / trozos.length : p.avance });
       const r = await _ocrDeCanvas(trozo, avance, senal, { modo });
