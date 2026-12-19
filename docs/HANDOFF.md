@@ -25,6 +25,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**LEC, el consejo de cada opción del escáner - 2026-12-19**
+Inicio corto; al tocar "Tomar foto" o "Elegir imagen o PDF" sale su propio consejo antes de abrir la cámara o los archivos. Fuera "no sale a ninguna parte". SW v988.
+
 **DIC, Cuéntale a Finko - 2026-12-19**
 Decir el gasto (voz o teclado) y Finko arma la colilla con valor, fecha, categoría y nota, con reglas en el teléfono ([ADR 242](DECISIONS/242-cuentale-a-finko.md)). SW v987.
 
@@ -36,9 +39,6 @@ Si el NIT del lugar repite el número del NIT del programa, sale con "Revisa" pa
 
 **LEC, lo leído como colilla y cada dato se cambia - 2026-12-19**
 El resultado del escáner es una colilla como la del gasto; un toque abre la casilla de cada dato y "Listo" lo cambia (lo escrito manda). SW v984.
-
-**LEC, el talonario de papelería sin lugar - 2026-12-19**
-"FORMA MULTIUSOS", "CUENTA DE COBRO", "REMISIÓN" no son el lugar: queda vacío para escribirlo. SW v983.
 
 
 ---

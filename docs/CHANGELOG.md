@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(documentos): el consejo de cada opción del escáner · 2026-12-19
+
+Ficha [documentos](contexto/documentos.md).
+- **Inicio corto:** "¿Qué quieres que Finko lea?" y las tres opciones. Sale la frase "Finko lo lee aquí, en tu teléfono: no sale a ninguna parte", que dejó de ser cierta con la IA (LEC.8), y el consejo largo de la foto.
+- **Un consejo por opción** (`CONSEJOS_ANTES`, `htmlAntesDeElegir()`): al tocar "Tomar foto" sale "Toma la foto lo más legible posible" con su botón "Abrir la cámara"; al tocar "Elegir imagen o PDF", que el PDF original se lee exacto y una foto de WhatsApp llega con menos calidad. "Pegar un mensaje del banco" pide el mensaje completo. Cada uno distinto.
+- La cámara y los archivos se abren con el toque del botón del consejo (`escanear-abrir-entrada`), como exige el iPhone.
+- Tests: 1 unitario más, 1 E2E ampliado. SW v988.
+
 ### feat(documentos): DIC.1, Cuéntale a Finko · 2026-12-19
 
 [ADR 242](DECISIONS/242-cuentale-a-finko.md), ficha [documentos](contexto/documentos.md). "Cuéntale a Finko" en Registrar: la persona dice el gasto (con "Hablar" o el micrófono del teclado) y Finko arma la colilla para revisar.

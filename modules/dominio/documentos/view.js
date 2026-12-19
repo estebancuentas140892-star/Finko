@@ -72,7 +72,24 @@ export const MENSAJES_ERROR = Object.freeze({
 /** Copia el texto leído: para pegarlo en un mensaje cuando algo salió mal. */
 export const BOTON_COPIAR_TEXTO = '<button class="btn btn-ghost btn-sm escaner__copiar" type="button" data-action="escanear-copiar-texto">Copiar el texto</button>';
 
-export const CONSEJO_FOTO = 'Para que Finko lea bien, la foto debe verse lo más legible posible: el recibo derecho y estirado, con buena luz y sin sombras, llenando la foto y nítido. Mejor la foto original que una reenviada por WhatsApp, que llega con menos calidad.';
+/**
+ * El consejo de cada forma de leer, al tocarla y antes de abrir la cámara o
+ * los archivos: uno distinto para cada una, corto, para leerlo de un vistazo.
+ */
+export const CONSEJOS_ANTES = Object.freeze({
+  camara: {
+    titulo: 'Toma la foto lo más legible posible',
+    texto: 'El recibo derecho y estirado, con buena luz, sin sombras y llenando la pantalla. Así Finko evita errores.',
+    boton: 'Abrir la cámara',
+    icono: 'camara',
+  },
+  archivo: {
+    titulo: 'Elige el archivo original',
+    texto: 'Si la factura llegó en PDF, elige el PDF: se lee exacto. Una foto reenviada por WhatsApp llega con menos calidad que la original.',
+    boton: 'Elegir imagen o PDF',
+    icono: 'doc',
+  },
+});
 
 export const CONSEJOS_CALIDAD = Object.freeze({
   pequena: 'La imagen es muy pequeña: acércate para que el recibo llene la foto.',
@@ -372,8 +389,7 @@ export function htmlInicioEscaner({ descargado, guardados = 0 }) {
   return `
     <div class="escaner escaner--inicio" data-escaner-estado="inicio">
       <div class="escaner__tino">${htmlTinoSol('factura', { tamano: 88 })}</div>
-      <p class="escaner__lead">Toma una foto del recibo o elige un archivo. Finko lo lee aquí, en tu teléfono: no sale a ninguna parte.</p>
-      <p class="escaner__nota" data-escaner-consejo>${CONSEJO_FOTO}</p>
+      <p class="escaner__lead">¿Qué quieres que Finko lea?</p>
       <div class="escaner__acciones">
         <button class="btn btn-primary escaner__boton" type="button" data-action="escanear-elegir" data-fuente="camara">
           ${icon('camara')}<span>Tomar foto</span>
@@ -386,6 +402,30 @@ export function htmlInicioEscaner({ descargado, guardados = 0 }) {
         </button>
       </div>
       <div class="escaner__acciones" data-escaner-guardados${guardados > 0 ? `>${htmlBotonDocumentos(guardados)}` : ' hidden>'}</div>${primeraVez}
+    </div>`;
+}
+
+/**
+ * El consejo de la forma elegida, con el botón que abre la cámara o los
+ * archivos (el toque de la persona, que el iPhone exige para abrirlos).
+ *
+ * @param {'camara'|'archivo'} fuente
+ * @returns {string}
+ */
+export function htmlAntesDeElegir(fuente) {
+  const c = CONSEJOS_ANTES[fuente] ?? CONSEJOS_ANTES.archivo;
+  const f = fuente === 'camara' ? 'camara' : 'archivo';
+  return `
+    <div class="escaner escaner--antes" data-escaner-estado="antes" data-fuente="${f}">
+      <div class="escaner__tino">${htmlTinoSol('factura', { tamano: 72 })}</div>
+      <p class="escaner__lead"><strong>${esc(c.titulo)}</strong></p>
+      <p class="escaner__nota" data-escaner-consejo>${esc(c.texto)}</p>
+      <div class="escaner__acciones">
+        <button class="btn btn-primary escaner__boton" type="button" data-action="escanear-abrir-entrada" data-fuente="${f}">
+          ${icon(c.icono)}<span>${esc(c.boton)}</span>
+        </button>
+        <button class="btn btn-ghost escaner__boton" type="button" data-action="escanear-otra-vez">Volver</button>
+      </div>
     </div>`;
 }
 
@@ -858,7 +898,7 @@ export function htmlErrorEscaner(codigo) {
 export function htmlPegarMensaje({ texto = '', aviso = '', portapapeles = false } = {}) {
   return `
     <div class="escaner escaner--pegar" data-escaner-estado="pegar">
-      <p class="escaner__lead">Copia el mensaje que te mandó el banco (el SMS, el correo o la notificación) y pégalo aquí. Finko lo lee en tu teléfono.</p>
+      <p class="escaner__lead">Copia el mensaje que te mandó el banco (el SMS, el correo o la notificación) y pégalo aquí. Un mensaje completo, sin recortar, se lee mejor.</p>
       <form class="escaner__mensaje" data-escaner-form-mensaje novalidate>
         <label class="sr-only" for="escaner-mensaje">Mensaje del banco</label>
         <textarea id="escaner-mensaje" name="mensaje" class="input escaner__recuadro" rows="5" maxlength="2000"
