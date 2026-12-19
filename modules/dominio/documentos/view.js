@@ -82,14 +82,31 @@ export const CONSEJOS_CALIDAD = Object.freeze({
 export const CONFIANZA_DUDOSA = 60;
 
 /**
+ * LEC.8: por qué esta foto la leyó el lector del teléfono y no la IA. Se
+ * dice siempre, aunque la lectura salga bien: puede tener más errores. Sin
+ * sesión no se dice: las cuentas son solo por invitación (ADR 096) y el
+ * aviso regañaría a quien no puede crear una.
+ */
+export const AVISOS_SIN_IA = Object.freeze({
+  'sin-red': 'Sin internet, leyó el lector del teléfono y puede tener más errores. Revisa cada dato.',
+  fallo: 'La lectura con IA no respondió, así que leyó el lector del teléfono y puede tener más errores. Revisa cada dato.',
+});
+
+/**
  * Los avisos de una lectura: por qué pudo salir mal y qué hacer. Vacío si
  * todo se ve bien. Los problemas de la foto solo se dicen cuando la lectura
  * de verdad salió floja, para no regañar por una foto que sí se leyó.
  *
- * @param {{ texto?: string, confianza?: number|null, calidad?: { problemas?: string[] }|null }} lectura
+ * @param {{ texto?: string, confianza?: number|null, sinIa?: string|null, calidad?: { problemas?: string[] }|null }} lectura
  * @returns {string[]}
  */
 export function avisosDeLectura(lectura) {
+  const sinIa = AVISOS_SIN_IA[lectura?.sinIa];
+  const resto = _avisosDelTexto(lectura);
+  return sinIa ? [sinIa, ...resto] : resto;
+}
+
+function _avisosDelTexto(lectura) {
   const texto = String(lectura?.texto ?? '').trim();
   const confianza = lectura?.confianza;
   const sinTexto = (texto.match(/[\p{L}\p{N}]/gu) ?? []).length < 8;
@@ -118,6 +135,7 @@ export function textoDeProgreso(p) {
     case 'abriendo': return 'Abriendo el archivo';
     case 'preparando': return 'Preparando el lector';
     case 'leyendo': return `Leyendo el documento${pagina}`;
+    case 'leyendo-ia': return 'Leyendo con IA';
     default: return 'Un momento';
   }
 }
@@ -568,7 +586,8 @@ export function htmlResultado({ lectura, interpretacion = null, propuesta = null
   const htmlAvisos = avisos.length
     ? `<ul class="escaner__avisos" role="list">${avisos.map(a => `<li>${esc(a)}</li>`).join('')}</ul>`
     : '';
-  const origen = lectura.fuente === 'pdf-texto' ? 'Texto del PDF' : 'Texto leído';
+  const origen = lectura.fuente === 'pdf-texto' ? 'Texto del PDF'
+    : lectura.lector === 'ia' ? 'Texto leído con IA' : 'Texto leído';
   const texto = String(lectura.texto ?? '').trim();
   const hallado = interpretacion && (interpretacion.total || interpretacion.tipo !== 'desconocido');
   return `

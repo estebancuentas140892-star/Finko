@@ -22,7 +22,16 @@ Ficha [documentos](contexto/documentos.md). Medido con la foto de la notaría y 
 - **La fecha del tiquete** aunque la letra grande y el esfero la dañen ("ZOZ26/ 12/71. 11:55"): junto a su hora, el año es el de hoy si no sale limpio y un día imposible con 7 se prueba con 1. Siempre con "Revisa". 5 de 6 versiones con fecha (antes 3).
 - **Lo entregado:** sin una resta que cuadre, "ENTREGADO" manda sobre "Efectivo".
 - **Consejo antes de la foto** (`CONSEJO_FOTO`): derecho, con luz, llenando la foto, y mejor la original que la reenviada por WhatsApp.
-- Tests: 7 unitarios. SW v973.
+- Tests: 7 unitarios. SW v974.
+
+### feat(documentos): LEC.8, leer recibos con IA abierta cuando hay internet · 2026-12-19
+
+[ADR 241](DECISIONS/241-leer-recibos-con-ia-abierta.md) (supera el D1 del 228 para fotos), ficha [documentos](contexto/documentos.md).
+- **Cuándo:** solo foto, con internet y sesión de Finko. Sin eso, si falla o si tarda más de 25 s, lee Tesseract. Un PDF no sale del teléfono.
+- **Aviso:** sin internet o si la IA falla, la hoja dice que leyó el lector del teléfono y que puede tener más errores. Sin sesión no se avisa (cuentas por invitación).
+- **Modelo:** Qwen3.8-27B (abierto) en el plan gratuito de Groq, sin tarjeta: unos 60 recibos al día. Al pasar el cupo lee Tesseract. Devuelve texto, no campos: `logic.js` sigue siendo el único que interpreta.
+- **Clave:** secreto de la Edge Function `leer-recibo` (`supabase/funciones/`). La función exige un token de sesión válido para que nadie más gaste el cupo.
+- **Inactiva hasta publicar la función:** sin ella la llamada falla y lee Tesseract, como antes. SW v973.
 
 ### fix(documentos): la notaría en el PC y en el celular · 2026-12-19
 

@@ -22,7 +22,7 @@
 
 import { describe, it, expect } from 'vitest';
 import {
-  avisosDeLectura, textoDeProgreso, porcentajeDeProgreso, htmlInicioEscaner, htmlLeyendo,
+  avisosDeLectura, AVISOS_SIN_IA, textoDeProgreso, porcentajeDeProgreso, htmlInicioEscaner, htmlLeyendo,
   htmlResultado, htmlErrorEscaner, MENSAJES_ERROR, CONSEJOS_CALIDAD, CONFIANZA_DUDOSA,
   horaLegible, nitLegible, filasDelDocumento, htmlElegirDeuda, htmlElegirFijo, htmlRevisarFijo, fechaDelPagoFijo,
   TIPOS_DOCUMENTO, MENSAJES_GUARDAR, datosParaGuardar, nombreDelDocumento, detalleDelDocumento,
@@ -40,6 +40,15 @@ const BUENA = { texto: 'SUPERMERCADO\nTOTAL A PAGAR $33.100', confianza: 91, cal
 describe('avisosDeLectura()', () => {
   it('una lectura buena no regaña, aunque la foto tenga algún problema', () => {
     expect(avisosDeLectura(BUENA)).toEqual([]);
+  });
+
+  it('LEC.8: sin internet o si la IA falló, lo dice primero aunque la lectura salga bien', () => {
+    expect(avisosDeLectura({ ...BUENA, sinIa: 'sin-red' })).toEqual([AVISOS_SIN_IA['sin-red']]);
+    expect(avisosDeLectura({ ...BUENA, sinIa: 'sin-sesion' })).toEqual([]);
+    expect(avisosDeLectura({ ...BUENA, sinIa: 'fallo' })[0]).toMatch(/no respondió/);
+    const floja = avisosDeLectura({ texto: ' ', confianza: 10, sinIa: 'sin-red' });
+    expect(floja[0]).toBe(AVISOS_SIN_IA['sin-red']);
+    expect(floja[1]).toMatch(/No encontré texto/);
   });
 
   it('sin texto: lo dice y agrega el consejo de cada problema de la foto', () => {
@@ -65,6 +74,7 @@ describe('textoDeProgreso() y porcentajeDeProgreso()', () => {
     expect(textoDeProgreso({ etapa: 'preparando' })).toBe('Preparando el lector');
     expect(textoDeProgreso({ etapa: 'leyendo' })).toBe('Leyendo el documento');
     expect(textoDeProgreso({ etapa: 'leyendo', pagina: 2, paginas: 3 })).toBe('Leyendo el documento (página 2 de 3)');
+    expect(textoDeProgreso({ etapa: 'leyendo-ia' })).toBe('Leyendo con IA');
     expect(textoDeProgreso({})).toBe('Un momento');
   });
 
