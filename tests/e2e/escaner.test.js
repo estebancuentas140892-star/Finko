@@ -215,6 +215,14 @@ test.describe('Escanear un recibo (ADR 228)', () => {
     await expect(hoja.locator('[data-escaner-primera-vez]')).toBeVisible();
     await expect(hoja.locator('#escaner-input-camara')).toHaveAttribute('capture', 'environment');
     await expect(hoja.locator('#escaner-input-archivo')).toHaveAttribute('accept', /application\/pdf/);
+
+    // Cada opción da su consejo antes de abrir la cámara o los archivos.
+    await hoja.locator('[data-action="escanear-elegir"][data-fuente="camara"]').click();
+    await expect(hoja.locator('[data-escaner-estado="antes"] [data-escaner-consejo]')).toContainText('luz');
+    await expect(hoja.getByRole('button', { name: 'Abrir la cámara' })).toBeVisible();
+    await hoja.getByRole('button', { name: 'Volver' }).click();
+    await hoja.locator('[data-action="escanear-elegir"][data-fuente="archivo"]').click();
+    await expect(hoja.locator('[data-escaner-estado="antes"] [data-escaner-consejo]')).toContainText('PDF');
   });
 
   test('un PDF con texto se lee sin descargar el lector de fotos', async ({ page, browser }) => {

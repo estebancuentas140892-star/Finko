@@ -41,7 +41,7 @@ import { destinosAbono, destinosPagoFijo } from '../../ui/registrar.js';
 import { confirmar } from '../../ui/confirm.js';
 import { guardarAdjunto, listarAdjuntos, leerAdjunto, borrarAdjunto, vincularAdjunto, fichasSueltas } from '../../infra/adjuntos.js';
 import {
-  htmlInicioEscaner, htmlLeyendo, htmlResultado, htmlElegirDeuda, htmlElegirFijo, htmlRevisarFijo, fechaDelPagoFijo,
+  htmlInicioEscaner, htmlAntesDeElegir, htmlLeyendo, htmlResultado, htmlElegirDeuda, htmlElegirFijo, htmlRevisarFijo, fechaDelPagoFijo,
   htmlErrorEscaner, textoDeProgreso, porcentajeDeProgreso, htmlPegarMensaje, htmlResultadoMensaje,
   htmlDictar, htmlResultadoDictado,
   htmlBotonDocumentos, htmlAvisoGuardar, htmlGuardado, htmlDocumentos, htmlDocumento, datosParaGuardar, nombreDelDocumento,
@@ -397,6 +397,11 @@ export function abrirMensajeCompartido(texto) {
   if (!overlay) return;
   abrirModal(overlay);
   _leerTexto(texto);
+}
+
+/** Tocar "Tomar foto" o "Elegir imagen o PDF": primero su consejo. */
+function _antesDeElegir(el) {
+  _pintar(htmlAntesDeElegir(el?.dataset?.fuente === 'camara' ? 'camara' : 'archivo'));
 }
 
 function _elegir(el) {
@@ -832,7 +837,8 @@ async function _copiarTextoLeido(el) {
  */
 export function initDocumentos() {
   registrarAccion('escanear-abrir', _abrir);
-  registrarAccion('escanear-elegir', _elegir);
+  registrarAccion('escanear-elegir', _antesDeElegir);
+  registrarAccion('escanear-abrir-entrada', _elegir);
   registrarAccion('escanear-otra-vez', () => { _cancelar(); _pintarInicio(); });
   registrarAccion('escanear-cancelar', () => { _cancelar(); _pintarInicio(); });
   registrarAccion('escanear-elegir-deuda', _elegirDeuda);

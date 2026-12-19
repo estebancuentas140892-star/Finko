@@ -22,7 +22,7 @@
 
 import { describe, it, expect } from 'vitest';
 import {
-  avisosDeLectura, AVISO_LECTOR_PROPIO, textoDeProgreso, porcentajeDeProgreso, htmlInicioEscaner, htmlLeyendo,
+  avisosDeLectura, AVISO_LECTOR_PROPIO, textoDeProgreso, porcentajeDeProgreso, htmlInicioEscaner, htmlAntesDeElegir, htmlLeyendo,
   htmlResultado, htmlErrorEscaner, MENSAJES_ERROR, CONSEJOS_CALIDAD, CONFIANZA_DUDOSA,
   horaLegible, nitLegible, filasDelDocumento, htmlElegirDeuda, htmlElegirFijo, htmlRevisarFijo, fechaDelPagoFijo,
   TIPOS_DOCUMENTO, MENSAJES_GUARDAR, datosParaGuardar, nombreDelDocumento, detalleDelDocumento,
@@ -87,17 +87,24 @@ describe('textoDeProgreso() y porcentajeDeProgreso()', () => {
 });
 
 describe('htmlInicioEscaner()', () => {
-  it('trae "Tomar foto" y "Elegir imagen o PDF"', () => {
+  it('trae "Tomar foto" y "Elegir imagen o PDF", sin textos largos ni promesas de que no sale del teléfono', () => {
     const d = div(htmlInicioEscaner({ descargado: true }));
     const fuentes = [...d.querySelectorAll('[data-action="escanear-elegir"]')].map(b => b.dataset.fuente);
     expect(fuentes).toEqual(['camara', 'archivo']);
-    expect(d.textContent).toMatch(/no sale a ninguna parte/);
+    expect(d.textContent).not.toMatch(/no sale a ninguna parte/);
+    expect(d.querySelector('[data-escaner-consejo]')).toBeNull();
   });
 
-  it('antes de la foto dice cómo tomarla para que se lea bien', () => {
-    const consejo = div(htmlInicioEscaner({ descargado: true })).querySelector('[data-escaner-consejo]').textContent;
-    expect(consejo).toMatch(/lo más legible posible/);
-    expect(consejo).toMatch(/WhatsApp/);
+  it('al tocar cada opción sale su propio consejo, distinto, con el botón que abre la cámara o los archivos', () => {
+    const camara = div(htmlAntesDeElegir('camara'));
+    const archivo = div(htmlAntesDeElegir('archivo'));
+    expect(camara.querySelector('[data-escaner-consejo]').textContent).toMatch(/luz/);
+    expect(camara.textContent).toMatch(/lo más legible posible/);
+    expect(archivo.querySelector('[data-escaner-consejo]').textContent).toMatch(/PDF/);
+    expect(camara.querySelector('[data-escaner-consejo]').textContent).not.toBe(archivo.querySelector('[data-escaner-consejo]').textContent);
+    expect(camara.querySelector('[data-action="escanear-abrir-entrada"]').dataset.fuente).toBe('camara');
+    expect(archivo.querySelector('[data-action="escanear-abrir-entrada"]').dataset.fuente).toBe('archivo');
+    expect(camara.querySelector('[data-action="escanear-otra-vez"]')).not.toBeNull();
   });
 
   it('avisa de la primera descarga solo si falta el lector', () => {
