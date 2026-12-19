@@ -5,6 +5,9 @@
  * - interpretarMensaje(): las plantillas comunes de los bancos (compra,
  *   pago, transferencia, retiro, dinero que entra), el saldo que no es el
  *   pago, el pago rechazado, otra moneda y un mensaje sin monto.
+ * - Dónde termina el comercio en cualquier banco: el cierre ("¿Dudas?
+ *   Llama"), la pasarela antes del asterisco y la ciudad al final.
+ * - cuentaDelMensaje(): la única cuenta del banco que escribe.
  * - categoriaDelComercio(): la que la persona ya usó gana a la lista.
  * - propuestaDeIngreso() y gastoYaAnotado() (D5).
  * - htmlPegarMensaje() y htmlResultadoMensaje(): destinos según el sentido.
@@ -21,7 +24,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, it, expect, vi, beforeAll, beforeEach, afterAll } from 'vitest';
 import {
-  interpretarMensaje, categoriaDelComercio, propuestaDeIngreso, gastoYaAnotado,
+  interpretarMensaje, categoriaDelComercio, propuestaDeIngreso, gastoYaAnotado, cuentaDelMensaje,
 } from '../../modules/dominio/documentos/mensajes.js';
 import { propuestaDeGasto } from '../../modules/dominio/documentos/logic.js';
 import { htmlPegarMensaje, htmlResultadoMensaje, htmlInicioEscaner } from '../../modules/dominio/documentos/view.js';
@@ -225,6 +228,55 @@ describe('la hoja: pegar y el resultado del mensaje', () => {
   });
 });
 
+describe('el comercio en el mensaje de cualquier banco', () => {
+  it('Banco de Bogotá: el comercio va al final, antes de "¿Dudas? Llama a la Servilinea"', () => {
+    const i = leer('Banco de Bogota: Tu compra por 81,125 fue aprobada con Tarjeta Débito 9294 el 01/12/26 08:55:07 en AMAZON COM BOGOTA ¿Dudas? Llama a la Servilinea ...');
+    expect(i).toMatchObject({ tipo: 'recibo', sentido: 'sale' });
+    expect(i.total.valor).toBe(81125);
+    expect(i.establecimiento.valor).toBe('Amazon.com');
+    expect(i.fecha.valor).toBe('2026-12-01');
+    expect(i.hora.valor).toBe('08:55');
+    expect(i.medioPago.valor).toBe('tarjeta-debito');
+    expect(i.banco.valor).toBe('Banco de Bogotá');
+  });
+
+  it.each([
+    ['Davivienda: Compra aprobada por $32.000 en PAYU*NETFLIX el 10/12/2026 con tarjeta *4455.', 'Netflix'],
+    ['BBVA: Realizaste una compra en el comercio RAPPI*RESTAURANTES MEDELLIN por $54.300 con tu tarjeta terminada en 1234.', 'Rappi Restaurantes'],
+    ['Banco de Occidente: Compra por $81.125 en MERCADOPAGO*TIENDAXYZ BOGOTA D.C. el 02/12/2026. Mas info en la app', 'Tiendaxyz'],
+    ['AV Villas: compra aprobada en DLO*DIDI por $9.800 el 03/12/2026 11:20', 'Didi'],
+    ['Scotiabank Colpatria: Compra en CINE COLOMBIA CALI por $28.000. Si no la reconoces llama al 018000', 'Cine Colombia'],
+    ['Banco Popular: Compra por $15.000 en OXXO ha sido aprobada.', 'Oxxo'],
+    ['Banco de Bogota: Tu compra por 120,000 fue aprobada con Tarjeta Credito 1111 el 05/12/26 19:01:00 en FALABELLA ¿Dudas? Llama a la Servilinea', 'Falabella'],
+    ['Lulo Bank: Compraste $40.000 en BOGOTA BEER COMPANY. Info en la app', 'Bogota Beer Company'],
+  ])('%s', (texto, comercio) => {
+    expect(leer(texto).establecimiento?.valor).toBe(comercio);
+  });
+
+  it('una ciudad sola no se quita: es el nombre', () => {
+    expect(leer('Nequi: Pagaste $8.000 en MEDELLIN.').establecimiento.valor).toBe('Medellin');
+  });
+});
+
+describe('cuentaDelMensaje(): de qué cuenta salió el dinero', () => {
+  const BOGOTA = { id: 'bb', banco: 'Banco de Bogotá', activa: true };
+  const BC = { id: 'bc', banco: 'Bancolombia', activa: true };
+  const compra = leer('Banco de Bogota: Tu compra por 81,125 fue aprobada con Tarjeta Débito 9294 el 01/12/26 08:55:07 en AMAZON COM BOGOTA');
+
+  it('la única cuenta activa del banco que escribe', () => {
+    expect(cuentaDelMensaje(compra, [BC, BOGOTA])).toBe('bb');
+    expect(cuentaDelMensaje(compra, [BC, BOGOTA, { id: 'vieja', banco: 'Banco de Bogotá', activa: false }])).toBe('bb');
+  });
+
+  it('con dos cuentas de ese banco, sin cuenta de ese banco o con tarjeta de crédito, la elige la persona', () => {
+    expect(cuentaDelMensaje(compra, [BOGOTA, { id: 'bb2', banco: 'Banco de Bogotá', activa: true }])).toBeNull();
+    expect(cuentaDelMensaje(compra, [BC])).toBeNull();
+    expect(cuentaDelMensaje(leer('Bancolombia le informa Compra por $45.900 en EXITO T.Cred *1234.'), [BC])).toBeNull();
+    expect(cuentaDelMensaje(leer('Compraste $45.900 en EXITO'), [BC])).toBeNull();
+    expect(cuentaDelMensaje(null, [BC])).toBeNull();
+  });
+});
+
 describe('el camino entero: del mensaje al formulario, sin guardar nada', () => {
   const HTML = readFileSync(resolve(process.cwd(), 'index.html'), 'utf8');
   const tocar = el => dispatch(el, new Event('click', { cancelable: true }));
@@ -281,6 +333,21 @@ describe('el camino entero: del mensaje al formulario, sin guardar nada', () => 
     expect(S.gastos).toHaveLength(0);
   });
 
+  it('el gasto sale de la cuenta del banco que escribe, aunque otra tenga más saldo', async () => {
+    guardar('cuentas', { id: 'bb', nombre: 'Nómina', banco: 'Banco de Bogotá', tipo: 'Ahorros', saldo: 200_000, activa: true });
+    abrirMensajeCompartido('Banco de Bogota: Tu compra por 81,125 fue aprobada con Tarjeta Débito 9294 el 01/12/26 08:55:07 en AMAZON COM BOGOTA ¿Dudas? Llama a la Servilinea');
+    const hoja = document.getElementById('modal-escaner');
+    // La hoja puede traer aún el resultado de la prueba anterior: se espera el de este mensaje.
+    await vi.waitFor(() => expect(hoja.querySelector('[data-target-action="nuevo-gasto"]')?.dataset.nota).toBe('Amazon.com'));
+    expect(hoja.querySelector('[data-target-action="nuevo-gasto"]').dataset.cuentaId).toBe('bb');
+    tocar(hoja.querySelector('[data-target-action="nuevo-gasto"]'));
+    const form = document.getElementById('form-gasto');
+    expect(form.querySelector('[name="nota"]').value).toBe('Amazon.com');
+    // happy-dom lee `:checked` del atributo; la propiedad es la que vale.
+    expect([...form.querySelectorAll('input[name="cuentaId"]')].filter(r => r.checked).map(r => r.value)).toEqual(['bb']);
+    expect(S.gastos).toHaveLength(0);
+  });
+
   it('un mensaje compartido que dice que te llegó dinero abre el ingreso con monto, fecha y de quién', async () => {
     abrirMensajeCompartido('Nequi: Recibiste $50.000 de MARIA LOPEZ el 16/12/2026');
     const hoja = document.getElementById('modal-escaner');
@@ -291,6 +358,16 @@ describe('el camino entero: del mensaje al formulario, sin guardar nada', () => 
     expect(form.querySelector('[name="descripcion"]').value).toBe('De Maria Lopez');
     expect(form.querySelector('[name="fecha"]').value).toBe('2026-12-16');
     expect(S.ingresosPuntuales ?? []).toHaveLength(0);
+  });
+
+  it('el ingreso entra a la cuenta del banco que escribe', async () => {
+    guardar('cuentas', { id: 'nq', nombre: 'Nequi', banco: 'Nequi', tipo: 'Ahorros', saldo: 10_000, activa: true });
+    abrirMensajeCompartido('Nequi: Recibiste $50.000 de MARIA LOPEZ el 16/12/2026');
+    const hoja = document.getElementById('modal-escaner');
+    await vi.waitFor(() => expect(hoja.querySelector('[data-target-action="nuevo-ingreso-puntual"]')?.dataset.cuentaId).toBe('nq'));
+    tocar(hoja.querySelector('[data-target-action="nuevo-ingreso-puntual"]'));
+    const form = document.getElementById('form-ingreso-puntual');
+    expect([...form.querySelectorAll('input[name="cuentaId"]')].filter(r => r.checked).map(r => r.value)).toEqual(['nq']);
   });
 
   it('pegar vacío pide el mensaje; un gasto igual ya anotado se avisa', async () => {

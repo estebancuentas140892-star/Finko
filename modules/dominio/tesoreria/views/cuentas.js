@@ -1142,14 +1142,16 @@ function _renderGMFInsight(nudge) {
   const desde = nombres.length === 1 ? nombres[0]
     : nombres.length === 2 ? `${nombres[0]} y ${nombres[1]}`
     : `${nudge.cantidadCuentasGMF} cuentas`;
+  // El ojo de la sección tapa también lo que dice de tus gastos.
+  const m = (n) => (montosOcultos('tesoreria') ? SALDO_MASCARA_CUENTA : f(n));
   return `
     <div class="gmf-insight">
       <span class="gmf-insight__icon" aria-hidden="true">
         <svg class="icon" aria-hidden="true"><use href="#i-percent"/></svg>
       </span>
       <div class="gmf-insight__body">
-        <p class="gmf-insight__title">4x1000 estimado este mes: ${f(nudge.costoGMF)}</p>
-        <p class="gmf-insight__desc">Por ${f(nudge.gastosGravados)} en gastos desde ${_esc(desde)}.</p>
+        <p class="gmf-insight__title">4x1000 estimado este mes: ${m(nudge.costoGMF)}</p>
+        <p class="gmf-insight__desc">Por ${m(nudge.gastosGravados)} en gastos desde ${_esc(desde)}.</p>
       </div>
     </div>`;
 }

@@ -279,6 +279,9 @@ async function _leerTexto(texto) {
     const propuesta = entra ? null : logica.propuestaDeGasto(interpretacion, hoy());
     if (propuesta && !propuesta.categoria) propuesta.categoria = mensajes.categoriaDelComercio(propuesta.nota, S.gastos);
     const ingreso = entra ? mensajes.propuestaDeIngreso(interpretacion, hoy()) : null;
+    // El banco que escribe dice de qué cuenta salió (o a cuál entró) el dinero.
+    const cuentaId = mensajes.cuentaDelMensaje(interpretacion, S.cuentas);
+    if (cuentaId) for (const p of [propuesta, ingreso]) if (p) p.cuentaId = cuentaId;
     const repetido = mensajes.gastoYaAnotado(propuesta, S.gastos, hoy());
     _ultimo = { lectura: { fuente: 'mensaje', texto: limpio }, interpretacion, propuesta, ingreso, repetido };
     _pintarResultado();

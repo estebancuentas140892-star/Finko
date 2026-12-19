@@ -178,15 +178,15 @@ describe('renderPanelConfig() - gestión de datos (B5, B6)', () => {
     expect(input.classList.contains('sr-only')).toBe(false);
   });
 
-  it('guardar va primero; restaurar, exportar e importar en "Más opciones", y borrar aparte (ADR 136 D3)', () => {
+  it('guardar va primero; el informe, restaurar, exportar e importar en "Más opciones", y borrar aparte (ADR 136 D3, ADR 233 D1)', () => {
     const datos = document.querySelector('section[aria-labelledby="config-datos-title"]');
     expect(datos.querySelector('.respaldo-guardar').dataset.action).toBe('exportar-datos');
     expect(datos.querySelector('.respaldo-guardar').textContent.trim()).toBe('Guardar respaldo ahora');
     const filas = [...datos.querySelectorAll('.respaldo-mas .respaldo-fila')];
-    expect(filas.map(f => f.dataset.action)).toEqual(['importar-datos', 'exportar-gastos-csv', 'abrir-import']);
+    expect(filas.map(f => f.dataset.action)).toEqual(['informe-abrir', 'importar-datos', 'exportar-gastos-csv', 'abrir-import']);
     expect(filas.map(f => f.querySelector('.respaldo-fila__sub').textContent))
       // En escritorio (el ancho de este entorno) se dice "dispositivo".
-      .toEqual(['Reemplaza lo de este dispositivo', 'Para volver a importarlos', 'Desde tu banco u otra app']);
+      .toEqual(['En PDF o Excel, con tus totales', 'Reemplaza lo de este dispositivo', 'Para volver a importarlos', 'Desde tu banco u otra app']);
     expect(datos.querySelector('.config-danger [data-action="resetear-app"]')).not.toBeNull();
   });
 });

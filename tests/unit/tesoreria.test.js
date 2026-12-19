@@ -1893,6 +1893,8 @@ describe('detectarNudgeGMF()', () => {
 describe('renderGMFIndicador() - tarjeta insight del 4x1000', () => {
   beforeEach(() => {
     document.body.innerHTML = '<div id="tesoreria-gmf"></div>';
+    // El ojo de la sección tapa los montos de esta tarjeta: arranca abierto.
+    S.config = { ...(S.config ?? {}), ocultarSaldo: false, ocultarPorSeccion: {} };
   });
 
   it('sin costo GMF este mes, el contenedor queda vacío', () => {

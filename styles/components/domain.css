@@ -5240,3 +5240,33 @@ button.chip--gastos.chip--active {
   background: var(--fk-bg-elevated);
   border-radius: var(--fk-radius-md);
 }
+
+/* ════════════════════════════════════════════════════════════
+   TU INFORME (ADR 233 D1): la hoja con el periodo y la descarga.
+   ════════════════════════════════════════════════════════════ */
+.informe__lead {
+  margin: 0 0 var(--fk-space-4);
+  color: var(--fk-text-secondary);
+}
+.informe__fechas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0 var(--fk-space-3);
+}
+.informe__fechas[hidden] { display: none; }
+.informe__fechas > .form-group { margin: var(--fk-space-5) 0 0; }
+.informe__formato { min-width: 0; margin: var(--fk-space-5) 0 0; padding: 0; border: 0; }
+/* Le gana a las tres columnas de `.familia-segmento` (nino.css). */
+.informe .informe__formatos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.informe__cuenta {
+  margin: var(--fk-space-4) 0 var(--fk-space-3);
+  font-weight: var(--fk-font-semibold);
+  color: var(--fk-text-primary);
+}
+.informe__trae {
+  margin: 0 0 var(--fk-space-3);
+  padding-left: var(--fk-space-5);
+  color: var(--fk-text-secondary);
+  font-size: var(--fk-text-sm);
+}
+.informe__trae li + li { margin-top: var(--fk-space-1); }
