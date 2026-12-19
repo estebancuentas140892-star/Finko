@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-18. Última tarea cerrada: OJO.2, el ojo de Mis cuentas tapa en el teléfono.
+> Revisado: 2026-12-18. Última tarea cerrada: MES.1, cada mes empieza limpio.
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**MES.1 - cada mes empieza limpio, 2026-12-18**
+"Tu ingreso" muestra solo lo del mes; Gastos y la pantalla pasan solos al mes nuevo ([ADR 235](DECISIONS/235-cada-mes-empieza-limpio.md)). SW v964.
 
 **OJO.2 - el ojo de Mis cuentas tapa en el teléfono, 2026-12-18**
 El ojo del encabezado no repintaba la sección; ahora tapa saldos, ingreso a repartir y 4x1000 (ADR 166). SW v964.

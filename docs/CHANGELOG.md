@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(tesoreria): MES.1, cada mes empieza limpio · 2026-12-18
+
+[ADR 235](DECISIONS/235-cada-mes-empieza-limpio.md), ficha [mis-cuentas](contexto/mis-cuentas.md). En diciembre seguían a la vista los ingresos de noviembre.
+- **"Tu ingreso" va por mes:** los ingresos de una vez de meses anteriores salen de Mis cuentas y quedan a un toque, "Ver meses anteriores en Movimientos", en los dos anchos. Lo fechado en un mes futuro se queda. Acota el ADR 098 D7.
+- **El reloj del bloque Gastos ya no se queda en el mes viejo** (`infra/mes-bloque.js`): con la app abierta de un mes a otro, vuelve solo al mes corriente.
+- **Al volver a la app en otro mes, se repinta todo** (`vigilarCambioDeMes`, sobre `visibilitychange` y `pageshow`), sin temporizador.
+- Tests: 10 unitarios nuevos; se ajustaron 4 que daban por hecho una lista con todos los meses. SW v964.
+
 ### fix(tesoreria): OJO.2, el ojo de Mis cuentas tapa en el teléfono · 2026-12-18
 
 [ADR 166](DECISIONS/166-un-ojo-por-seccion.md), ficha [mis-cuentas](contexto/mis-cuentas.md). Reportado desde un iPhone: el ojo se encendía y los saldos seguían a la vista.
