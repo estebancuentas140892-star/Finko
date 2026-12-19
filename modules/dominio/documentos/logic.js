@@ -993,6 +993,47 @@ function _categoriaDelLugar(interp) {
   return _CATEGORIA_POR_LUGAR.find(([re]) => re.test(n))?.[1] ?? null;
 }
 
+const _DATOS_MONTO = new Set(['total', 'subtotal', 'propina', 'entregado', 'cambio']);
+const _DATOS_FECHA = new Set(['fecha', 'vencimiento']);
+const _DATOS_TEXTO = new Set(['establecimiento', 'numero', 'referencia', 'destinatario', 'cuentaOrigen', 'cuentaDestino', 'banco', 'concepto']);
+
+/**
+ * La persona cambió un dato en la colilla: lo que escribió manda, con
+ * confianza alta. Vacío borra el dato. Un monto o una fecha que no se
+ * entienden dejan el dato como estaba (devuelve null).
+ *
+ * @param {Interpretacion} interp
+ * @param {string} campo
+ * @param {string} texto Lo escrito en la casilla.
+ * @returns {Interpretacion|null} Una copia con el dato cambiado, o null si no se entendió.
+ */
+export function cambiarDato(interp, campo, texto) {
+  if (!interp) return null;
+  const t = String(texto ?? '').trim();
+  const tuyo = v => ({ valor: v, confianza: 'alta', linea: 'Lo escribiste tú' });
+  if (campo === 'nit') {
+    if (!t) return { ...interp, nit: null };
+    const nit = leerNit(`NIT ${t}`);
+    return nit ? { ...interp, nit } : null;
+  }
+  if (_DATOS_MONTO.has(campo)) {
+    if (!t) return { ...interp, [campo]: null };
+    const v = leerMonto(t);
+    if (!(v > 0)) return null;
+    return { ...interp, [campo]: campo === 'total' ? { ...tuyo(v), alternativas: [] } : tuyo(v) };
+  }
+  if (_DATOS_FECHA.has(campo)) {
+    if (!t) return { ...interp, [campo]: null, ...(campo === 'fecha' ? { hora: null } : {}) };
+    return /^\d{4}-\d{2}-\d{2}$/.test(t) ? { ...interp, [campo]: tuyo(t) } : null;
+  }
+  if (_DATOS_TEXTO.has(campo)) {
+    const cambio = { ...interp, [campo]: t ? tuyo(t.slice(0, 120)) : null };
+    // El lugar escrito ya no es la marca que Finko reconoció.
+    return campo === 'establecimiento' ? { ...cambio, marcaId: null } : cambio;
+  }
+  return null;
+}
+
 /**
  * Lo que el formulario de gasto recibe de un documento (LEC.4, ADR 228 D9).
  * Solo lo que el documento dice: el total, la fecha (no una futura ni una

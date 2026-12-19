@@ -295,6 +295,41 @@ test.describe('Escanear un recibo (ADR 228)', () => {
     expect(gasto).toMatchObject({ monto: 33100, categoria: 'Mercado', fecha: '2026-12-15', nota: 'SUPERMERCADO DE PRUEBA S.A.S', cuentaId: 'c-lec' });
   });
 
+  test('la colilla: tocar un dato lo abre, "Listo" lo cambia y el gasto sale con lo escrito', async ({ page, browser }) => {
+    const { pdf } = await dibujarRecibo(browser);
+    await abrirEscaner(page, estadoBase({
+      cuentas: [{ id: 'c-lec', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 500000, activa: true }],
+    }));
+    await page.setInputFiles('#escaner-input-archivo', { name: 'factura.pdf', mimeType: 'application/pdf', buffer: pdf });
+    const resultado = page.locator('#modal-escaner [data-escaner-estado="resultado"]');
+    await expect(resultado).toBeVisible({ timeout: 30_000 });
+
+    await resultado.getByRole('button', { name: 'Cambiar lugar' }).click();
+    const casilla = resultado.locator('#fk-escaner-editar');
+    await expect(casilla).toBeFocused();
+    await expect(casilla).toHaveValue('SUPERMERCADO DE PRUEBA S.A.S');
+    await casilla.fill('Mi tienda');
+    await resultado.getByRole('button', { name: 'Listo' }).click();
+    await expect(campo(resultado, 'Lugar')).toHaveText('Mi tienda');
+    await expect(resultado.getByRole('button', { name: 'Cambiar lugar' })).toBeFocused();
+
+    await resultado.getByRole('button', { name: 'Cambiar total' }).click();
+    await resultado.locator('#fk-escaner-editar').fill('30.000');
+    await resultado.locator('#fk-escaner-editar').press('Enter');
+    await expect(resultado.locator('.escaner__total-valor')).toHaveText('$30.000');
+
+    // Escape cierra la casilla sin cambiar nada y sin cerrar la hoja.
+    await resultado.getByRole('button', { name: 'Cambiar fecha' }).click();
+    await resultado.locator('#fk-escaner-editar').press('Escape');
+    await expect(page.locator('#modal-escaner[data-open]')).toHaveCount(1);
+    await expect(campo(resultado, 'Fecha')).toContainText('15 de dic');
+
+    await resultado.getByRole('button', { name: 'Registrar como gasto' }).click();
+    const form = page.locator('#modal-gasto[data-open] #form-gasto');
+    await expect(form.locator('#gasto-papel-monto .papel__monto')).toHaveText('$30.000');
+    await expect(form.locator('#gasto-papel-nota')).toContainText('Mi tienda');
+  });
+
   test('"Es un abono a una deuda": elige la deuda, vuelve si quiere y abre el abono con lo leído', async ({ page, browser }) => {
     const { pdf } = await dibujarRecibo(browser);
     await abrirEscaner(page, estadoBase({
