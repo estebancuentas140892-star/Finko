@@ -43,3 +43,14 @@ La clave de Groq es un secreto de la Edge Function (`GROQ_API_KEY`), nunca en el
 - Groq marca el modelo como vista previa: puede cambiar o retirarse. La app no se rompe, lee con Tesseract.
 - iPhone: igual que en Android; necesita internet y la sesión iniciada.
 - Pendiente: medir la precisión con el tiquete de la notaría y los recibos de LEC.6b cuando la función esté publicada.
+
+---
+
+## Resolución en implementación (2026-12-19, sin cuenta)
+
+- **D1 y D3, sin pedir cuenta:** "con sesión" dejaba la IA para nadie, porque la nube solo tenía invitados. Ahora, sin cuenta, Finko crea sola una **sesión anónima** de Supabase (`sesionParaLeer()` en `infra/nube.js`, clave `fk_nube_lector`, aparte de la cuenta) y la renueva. Con cuenta, usa la de la cuenta. La función `leer-recibo` no cambia: sigue exigiendo un token válido del proyecto, y Supabase limita las sesiones anónimas nuevas por IP (30 por hora por defecto).
+- **La sesión anónima no guarda nada:** [`supabase/004-lector-sin-cuenta.sql`](../../supabase/004-lector-sin-cuenta.sql) suma una regla restrictiva que le niega la tabla `registros`; sin registros tampoco puede pedir el código de un niño. Su prueba está en `pruebas-seguridad.sql`.
+- **El aviso:** desaparece el motivo `sin-sesion`; con internet siempre se intenta la IA y, si falla, el aviso dice "La lectura con IA no respondió."
+- **Requisito en el panel:** "Allow anonymous sign-ins" encendido (Authentication > Sign In / Providers). Si está apagado, la IA no lee y lee Tesseract, como antes.
+- **Descartadas:** abrir la función a la clave pública (cualquiera que lea el código de la app gastaría el cupo sin el límite por IP) y exigir cuenta con correo (la persona tendría que registrarse para leer un recibo).
+- **Privacidad:** la sección 4.6 de la política dice ahora que la foto sale con internet. La re-aceptación queda para la revisión jurídica (LEG).

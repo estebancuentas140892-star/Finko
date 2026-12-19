@@ -51,7 +51,10 @@ function supabaseFalso() {
   const tabla = new Map();
   const codigos = new Map();
   const vinculos = [];
-  const nube = { tabla, vinculos, subidas: 0, cuentaBorrada: false, borradaCon: '', fila: (col, id) => tabla.get(`${col}/${id}`) };
+  const nube = {
+    tabla, vinculos, subidas: 0, cuentaBorrada: false, borradaCon: '', registroAbierto: true,
+    fila: (col, id) => tabla.get(`${col}/${id}`),
+  };
   let reloj = Date.parse('2026-10-27T10:00:00Z');
   const guardar = (f) => {
     reloj += 1000;
@@ -70,7 +73,9 @@ function supabaseFalso() {
     });
     if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: CORS });
     if (url.pathname === '/auth/v1/otp') {
-      return req.postDataJSON().email === CORREO && !nube.cuentaBorrada
+      // Registro abierto: create_user crea la cuenta del correo que sea.
+      const { email, create_user } = req.postDataJSON();
+      return (create_user && nube.registroAbierto) || (email === CORREO && !nube.cuentaBorrada)
         ? responder(200, {})
         : responder(422, { code: 422, error_code: 'otp_disabled', msg: 'Signups not allowed for otp' });
     }
@@ -275,15 +280,16 @@ test.describe('NUBE - cuenta y sincronización entre dispositivos', () => {
     expect(await nombresDeCuentas(page)).toEqual(['Bancolombia']);
     expect(await page.evaluate(() => [localStorage.getItem('fk_nube'), localStorage.getItem('fk_nube_sync')])).toEqual([null, null]);
 
-    // El correo ya no está invitado: no vuelve a entrar.
+    // Con el registro abierto, el mismo correo puede crear una cuenta nueva.
     await page.fill('#nube-correo', CORREO);
     await page.check('#nube-autoriza');
     await page.click('#form-nube-correo [type="submit"]');
-    await expect(page.locator('#config-nube [role="alert"]')).toContainText('no está invitado a la prueba');
+    await expect(page.locator('#nube-codigo')).toBeVisible();
   });
 
-  test('un correo no invitado o sin autorización no pide nada', async ({ page }) => {
-    const { instalar } = supabaseFalso();
+  test('sin autorización no pide nada; con el registro apagado lo dice', async ({ page }) => {
+    const { nube, instalar } = supabaseFalso();
+    nube.registroAbierto = false;
     await instalar(page);
     await sembrar(page, estadoBase());
     await page.goto('/#config');
@@ -295,7 +301,7 @@ test.describe('NUBE - cuenta y sincronización entre dispositivos', () => {
     await page.fill('#nube-correo', 'otra@correo.co');
     await page.check('#nube-autoriza');
     await page.click('#form-nube-correo [type="submit"]');
-    await expect(page.locator('#config-nube [role="alert"]')).toContainText('no está invitado a la prueba');
+    await expect(page.locator('#config-nube [role="alert"]')).toContainText('no se pueden crear cuentas nuevas');
     // El panel se repintó con el aviso: la autorización sigue marcada.
     await expect(page.locator('#nube-autoriza')).toBeChecked();
   });

@@ -138,10 +138,9 @@ describe('guardar en el teléfono (LEC.5a)', () => {
     expect(error.codigo).toBe('formato');
   });
 
-  it('motivoSinIa(): la foto va a la IA solo con internet y con sesión (LEC.8)', () => {
-    expect(motivoSinIa({ enLinea: true, haySesion: true })).toBeNull();
-    expect(motivoSinIa({ enLinea: false, haySesion: true })).toBe('sin-red');
-    expect(motivoSinIa({ enLinea: true, haySesion: false })).toBe('sin-sesion');
+  it('motivoSinIa(): con internet la foto va a la IA, con cuenta o sin ella (LEC.8)', () => {
+    expect(motivoSinIa({ enLinea: true })).toBeNull();
+    expect(motivoSinIa({ enLinea: false })).toBe('sin-red');
     expect(motivoSinIa({})).toBe('sin-red');
   });
 });

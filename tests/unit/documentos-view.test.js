@@ -43,7 +43,7 @@ describe('avisosDeLectura()', () => {
   });
 
   it('LEC.8: lo que leyó el lector propio lo avisa siempre, con el motivo si lo hay', () => {
-    expect(avisosDeLectura({ ...BUENA, lector: 'telefono', sinIa: 'sin-sesion' })).toEqual([AVISO_LECTOR_PROPIO]);
+    expect(avisosDeLectura({ ...BUENA, lector: 'telefono', sinIa: null })).toEqual([AVISO_LECTOR_PROPIO]);
     expect(avisosDeLectura({ ...BUENA, lector: 'telefono', sinIa: 'sin-red' })).toEqual([`No hay internet. ${AVISO_LECTOR_PROPIO}`]);
     expect(avisosDeLectura({ ...BUENA, lector: 'telefono', sinIa: 'fallo' })[0]).toMatch(/^La lectura con IA no respondió\. Esta factura/);
     expect(avisosDeLectura({ ...BUENA, lector: 'ia' })).toEqual([]);
