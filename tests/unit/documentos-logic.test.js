@@ -581,6 +581,8 @@ describe('propuestaDeGasto(): lo que el formulario de gasto recibe (LEC.4)', () 
   it('un recibo: total, fecha, el lugar como nota y la categoría que el lugar nombra', () => {
     expect(proponer(SUPERMERCADO)).toEqual({
       monto: 33100, fecha: '2026-12-15', nota: 'SUPERMERCADO DE PRUEBA S.A.S', categoria: 'Mercado', revisarMonto: false,
+      // LEC.7: entregó $50.000 en efectivo.
+      cambio: 16900,
     });
     expect(proponer(DROGUERIA).categoria).toBe('Salud');
     expect(proponer(RESTAURANTE).categoria).toBe('Restaurantes');
