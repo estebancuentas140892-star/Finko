@@ -12,6 +12,11 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(documentos): el NIT de arriba que copia el del pie · 2026-12-19
+
+Ficha [documentos](contexto/documentos.md). La IA transcribió "NIT: 19376915-2" arriba con los dígitos del NIT del programa al pie ("Fulano, NIT 19376915-7"); en el papel dice 13894355-2. `_nitDelLugar()`: si el NIT del lugar repite el número de un NIT más abajo, sale con "Revisa" aunque su dígito cuadre, para corregirlo en la colilla.
+- Tests: 1 unitario. SW v985.
+
 ### feat(documentos): lo leído como colilla y cada dato se cambia · 2026-12-19
 
 Ficha [documentos](contexto/documentos.md).

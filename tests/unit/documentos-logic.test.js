@@ -555,6 +555,13 @@ describe('cualquier cuenta por pagar, por sus rótulos y su código de barras (L
     expect(leer('CUENTA DE COBRO\nTIENDA LA ESQUINA\nTOTAL $ 9.000').establecimiento.valor).toBe('TIENDA LA ESQUINA');
   });
 
+  it('el NIT de arriba con los dígitos del NIT del pie es dudoso, aunque su dígito cuadre', () => {
+    const texto = (arriba) => `NOTARIA DECIMA\n${arriba}\nTOTAL: 10,800\nFacturacion por computador\nPedro Prueba, NIT 19376915-7`;
+    expect(leer(texto('NIT: 19376915-2')).nit).toMatchObject({ numero: '19376915', valido: false });
+    expect(leer(texto('NIT: 19376915-7')).nit).toMatchObject({ numero: '19376915', valido: false });
+    expect(leer(texto('NIT: 13894355-2')).nit).toMatchObject({ numero: '13894355', valido: true });
+  });
+
   it('talonario: la fecha a mano en las casillas "DIA MES AÑO", abajo o al lado', () => {
     expect(leer('FACTURA DE VENTA\nDIA MES AÑO\n02 08 23\nTOTAL $ 92.000', { hoy: '2026-12-19' }).fecha).toMatchObject({ valor: '2023-08-02' });
     expect(leer('DIA MES AÑO 15/11/2026\nTOTAL $ 9.000', { hoy: '2026-12-19' }).fecha).toMatchObject({ valor: '2026-11-15', confianza: 'alta' });
