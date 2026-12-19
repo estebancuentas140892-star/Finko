@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-18. Última tarea cerrada: LEC.7, lo entregado y el cambio.
+> Revisado: 2026-12-19. Última tarea cerrada: LEC.7, lo entregado y el cambio.
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7394/7394 (2026-12-18) |
-| Tests E2E | 990/991 (2026-12-18); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 7446/7446 (2026-12-19) |
+| Tests E2E | 995/996 (2026-12-19); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -26,19 +26,19 @@
 ## 2. Últimas 5 tareas cerradas
 
 **LEC.7 - lo entregado y el cambio, 2026-12-18**
-El recibo dice cuánto entregaste y el cambio; si quedó en otra cuenta, al guardar el gasto se ofrece pasarlo (ADR 228 D11). SW v968.
+El recibo dice cuánto entregaste y el cambio; si quedó en otra cuenta, al guardar el gasto se ofrece pasarlo (ADR 228 D11). SW v970.
 
 **LEC, la factura de la notaría en foto - 2026-12-18**
 El total se cruza con lo entregado menos el cambio, el NIT del programa al pie ya no se toma y la mesa de la orilla se borra antes de leer. SW v967.
 
-**MEJ.4b - el comercio de cualquier banco, 2026-12-18**
-Con el primer mensaje real: el comercio antes de "¿Dudas?", sin pasarela ni ciudad, y el gasto sale de la cuenta del banco que escribe (ADR 231). SW v964.
+**MEJ.6 - recordatorios en el calendario del teléfono, 2026-12-18**
+"Llevar a mi calendario" (Ajustes): los pagos del año con alarma, aun con Finko cerrada ([ADR 237](DECISIONS/237-recordatorios-en-el-calendario-del-telefono.md)). SW v964.
 
-**MEJ.5 - tu informe en PDF y en Excel, 2026-12-18**
-Un periodo en PDF o en Excel con fórmulas, desde Análisis o Ajustes ([ADR 233](DECISIONS/233-informes-en-excel-y-pdf.md)). SW v961.
+**ETP.1 - gastos fijos por etapas, 2026-12-18**
+Pausar, reactivar y un último pago en la ficha del fijo ([ADR 236](DECISIONS/236-gastos-fijos-por-etapas.md)). Sigue ETP.2. SW v965.
 
-**LEC.6a - leer documentos reales, 2026-12-18**
-Limpiar la foto antes de leer y entender cualquier cuenta por su código o sus rótulos ([ADR 234](DECISIONS/234-leer-documentos-reales.md)). SW v963.
+**MES.1 - cada mes empieza limpio, 2026-12-18**
+"Tu ingreso" muestra solo lo del mes; Gastos y la pantalla pasan solos al mes nuevo ([ADR 235](DECISIONS/235-cada-mes-empieza-limpio.md)). SW v964.
 
 ---
 

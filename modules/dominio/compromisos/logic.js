@@ -12,6 +12,7 @@
  *   - logic/estrategia.js -> simulaciones de pago, recomendacion, reparto del extra
  *   - logic/abonos.js     -> aritmetica de abonos y estado de pago del mes
  *   - logic/avances.js    -> el avance con tarjeta: costo, validacion y efectos (ADR 169)
+ *   - logic/etapas.js     -> pausar, reactivar y terminar un gasto fijo (ADR 236)
  *
  * Regla: los sub-modulos siguen siendo puros (sin DOM, sin S directo),
  * testeables en Node/Vitest sin mocks de navegador.
@@ -34,6 +35,7 @@ export {
   MINIMO_SUSCRIPCIONES_AVISO,
   resumenDeudas,
   proximoVencimiento,
+  vencimientosDesde,
   urgencia,
   nivelAlertaMora,
   validarCompromiso,
@@ -51,6 +53,14 @@ export {
   normalizarDatosPago,
   erroresDatosPago,
 } from './logic/modelo.js';
+
+export {
+  pausasConNueva,
+  proximoPagoParaSaltar,
+  pausasAlReactivar,
+  pausasSinLa,
+  validarFechaFin,
+} from './logic/etapas.js';
 
 export {
   detectarFijosSinPagarEsteMes,

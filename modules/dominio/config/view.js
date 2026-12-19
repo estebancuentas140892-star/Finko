@@ -13,7 +13,8 @@ import { estadoCuota } from '../../core/storage.js';
 import { diasHastaFecha } from '../../infra/bolsas.js';
 import { cifradoDisponible } from '../../infra/cripto-respaldo.js';
 import { legalVigente, estadoVigenciaLegal, APP_VERSION, SITUACIONES_LABORALES } from '../../core/constants.js';
-import { estaInstalada, instaladaDesdeEsteNavegador } from '../../ui/install-prompt.js';
+import { estaInstalada, instaladaDesdeEsteNavegador, esIOS } from '../../ui/install-prompt.js';
+import { AVISOS_PREVIOS, HORA_AVISO } from '../../infra/calendario-ics.js';
 import { DOCUMENTOS_LEGALES } from './legal.js';
 import { candadoActivo, cryptoDisponible, PIN_LARGO_MIN, PIN_LARGO_MAX } from './bloqueo.js';
 import { ninos, hayNinos } from '../../infra/perfiles.js';
@@ -225,7 +226,7 @@ function _estadoNube(e) {
 /** La línea de Recordatorios: las mismas cuatro ramas de su bloque. */
 function _estadoRecordatorios() {
   const permiso = estadoPermiso();
-  if (permiso === 'unsupported') return 'No disponibles en este navegador';
+  if (permiso === 'unsupported') return 'Con el calendario del teléfono';
   if (permiso === 'denied') return 'Bloqueados en este dispositivo';
   return permiso === 'granted' && S.config?.notificaciones === true ? 'Activos' : 'Apagados';
 }
@@ -712,9 +713,11 @@ function _renderNotificaciones() {
       <section class="config-section" aria-labelledby="config-notif-title">
         <h2 class="config-section__title" id="config-notif-title">Recordatorios</h2>
         <p class="config-section__desc">
-          Tu navegador no soporta notificaciones push. Puedes ver los compromisos
-          próximos directamente en la sección <a href="#compromisos" class="link">Compromisos</a>.
+          ${esIOS() && !estaInstalada()
+            ? 'En iPhone, Finko puede avisarte al abrirla solo si la agregas a tu pantalla de inicio (iOS 16.4 o más reciente). Para que el aviso llegue aunque no la abras, usa tu calendario.'
+            : 'Este navegador no muestra notificaciones. Para que el aviso llegue aunque no abras Finko, usa tu calendario.'}
         </p>
+        ${_renderCalendarioPagos()}
       </section>`;
   }
 
@@ -740,6 +743,7 @@ function _renderNotificaciones() {
           Mientras tanto, lo que vence pronto sigue en Inicio y en
           <a href="#agenda" class="link">Calendario</a>.
         </p>
+        ${_renderCalendarioPagos()}
       </section>`;
   }
 
@@ -756,6 +760,7 @@ function _renderNotificaciones() {
                 aria-label="Activar recordatorios de compromisos">
           Activar recordatorios
         </button>
+        ${_renderCalendarioPagos()}
       </section>`;
   }
 
@@ -783,7 +788,44 @@ function _renderNotificaciones() {
         avisó ya hoy.
       </p>
       ${habilitado ? _renderPreferenciasAvisos() : ''}
+      ${_renderCalendarioPagos()}
     </section>`;
+}
+
+/**
+ * MEJ.6 (ADR 237 D1): los pagos en el calendario del teléfono, el único aviso
+ * que llega con Finko cerrada. Va en los cuatro estados del permiso: no
+ * depende de él, y es justo lo que le sirve a quien no puede activarlo (Safari
+ * del iPhone sin instalar, permiso bloqueado). La hora y la anticipación no
+ * se guardan: se eligen cada vez que se lleva el archivo.
+ */
+function _renderCalendarioPagos() {
+  const avisos = AVISOS_PREVIOS
+    .map(a => `<option value="${a.dias}">${_esc(a.label)}</option>`)
+    .join('');
+  return `
+    <div class="config-bloque" id="config-calendario">
+      <h3 class="config-bloque__title">En el calendario de tu teléfono</h3>
+      <p class="config-section__desc">
+        Tu calendario te avisa a la hora que elijas, aunque Finko esté cerrada.
+        Lleva tus gastos fijos y tus deudas de los próximos 12 meses.
+      </p>
+      <div class="form-group">
+        <label for="config-calendario-aviso" class="label">Avisarme</label>
+        <select id="config-calendario-aviso" class="input">${avisos}</select>
+      </div>
+      <div class="form-group">
+        <label for="config-calendario-hora" class="label">A esta hora</label>
+        <input id="config-calendario-hora" class="input" type="time" value="${HORA_AVISO}" />
+      </div>
+      <button class="btn btn-secondary" type="button" data-action="calendario-pagos">
+        ${icon('agenda')} Llevar a mi calendario
+      </button>
+      <p class="form-hint">
+        Si cambias un pago o agregas uno nuevo, vuelve a llevarlo. El archivo se
+        queda en tu teléfono: Finko no lo envía a ningún lado.
+      </p>
+    </div>`;
 }
 
 /**

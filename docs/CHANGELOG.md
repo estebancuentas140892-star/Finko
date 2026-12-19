@@ -19,7 +19,7 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 - **La hoja** muestra "Entregaste" y "Cambio" y, con cambio y otra cuenta, la casilla "El cambio quedó en otra cuenta", desmarcada.
 - **Marcada:** el gasto va por el total como siempre; al cerrar su hoja con un gasto nuevo, se abre "Transferir entre cuentas" con el cambio, la cuenta del gasto de origen, la nota "Cambio de <lugar>" y, con 3+ cuentas, el destino sin elegir. Si se cancela el gasto, no se ofrece nada.
 - `abrir-transferencia` lee `data-monto`, `data-origen-id`, `data-nota` y `data-intro`; sin ellos, la hoja abre como antes.
-- Tests: 11 unitarios en `documentos-cambio.test.js` y 1 E2E en `escaner.test.js`; el recibo de prueba de `documentos-logic` y `documentos-view` ya traía efectivo y cambio, y ahora los muestra. SW v968 (sobre el arreglo de la notaría, v967).
+- Tests: 11 unitarios en `documentos-cambio.test.js` y 1 E2E en `escaner.test.js`; el recibo de prueba de `documentos-logic` y `documentos-view` ya traía efectivo y cambio, y ahora los muestra. SW v970.
 
 ### fix(documentos): LEC, la factura de la notaría en foto · 2026-12-18
 
@@ -28,6 +28,44 @@ Ficha [documentos](contexto/documentos.md). Con la foto real de un tiquete de no
 - **El efectivo confirma o corrige el total:** lo entregado menos el cambio; si otra línea del recibo trae ese valor y el total leído no cuadra, manda esa cuenta con "Revisa" y lo leído queda de alternativa.
 - **NIT:** no cuenta el del pie del programa ("Facturación por computador ..."). **Lugar:** no se toma una línea de "Factura" ni una de letras sueltas. **Fecha:** la que va con su hora gana sobre otras sin rótulo.
 - Tests: 8 unitarios (la notaría como la leyó el lector en escritorio y en el teléfono, con nombres cambiados). Medido con esa foto; la del teléfono a resolución completa no se pudo repetir acá. SW v967.
+
+### feat(config): MEJ.6, recordatorios en el calendario del teléfono · 2026-12-18
+
+[ADR 237](DECISIONS/237-recordatorios-en-el-calendario-del-telefono.md), ficha [configuracion](contexto/configuracion.md). Pedido de Linay: recordatorios de pagos en el celular, también en iPhone.
+- **"Llevar a mi calendario"** en Ajustes, Recordatorios, con o sin permiso de notificaciones: un `.ics` con un evento por vencimiento de los fijos y deudas del próximo año, hora y alarma elegidas (un día antes por defecto). Es el único aviso que suena con Finko cerrada.
+- **Las fechas son las del Calendario** (`vencimientosDesde()`), sin `RRULE`. Fuera: deudas saldadas y fijos diarios.
+- **Sin valor con el ojo o el candado** (como la notificación, ADR 144 D1).
+- **iPhone:** el archivo sale por Compartir (Calendario o Archivos); en el resto se descarga. Sin notificaciones, Ajustes deja de decir "push" y en iPhone explica que hace falta agregarla a la pantalla de inicio.
+- Tests: 17 unitarios y 2 E2E. Sin verificar en un iPhone ni un Android reales. SW v964.
+
+### feat(gastos): ETP.1, gastos fijos por etapas · 2026-12-18
+
+[ADR 236](DECISIONS/236-gastos-fijos-por-etapas.md), ficha [gastos-fijos](contexto/gastos-fijos.md). Pedido directo: el transporte escolar de enero a junio, Netflix un mes sin pagar, pausar y reactivar sin borrar el fijo.
+- **Dos campos opcionales en el fijo, sin migración:** `fechaFin` y `pausas` (`hasta` null es "hasta que lo reactives"). El motor (`ocurrenciasEnMes`) los filtra junto al primer pago: el Calendario, lo vencido, los avisos y la distribución dejan de ver esos días sin cambios propios.
+- **"Pausar o terminar" en la ficha del fijo:**
+  - "Saltar el pago del X": una pausa de un día, el del próximo vencimiento.
+  - "Reactivar ahora": la pausa de hoy termina ayer.
+  - Plegado: pausar por fechas y "Último pago"; terminado, "Volver a pagarlo".
+  - Las pausas programadas se listan con "Quitar", y cada cambio trae "Deshacer".
+- **Por pagar:** el fijo en pausa o terminado va al grupo "En pausa", sin círculo, y no suma a lo que falta. Lo vencido antes de la pausa se sigue debiendo. `calcularCompromisoMensual` da 0 ese mes (suscripciones, Análisis, plan de deudas).
+- **La X de la hoja** queda encima del papel al desplazar la ficha (como en la ficha de la meta).
+- Tests: 23 unitarios (`etapas-fijo`, `etapas-fijo-vista`) y 2 E2E (`etapas-fijo`); `a11y-gastos` revisa la sección desplegada. SW v965 (v964 queda para PR 14).
+
+### fix(tesoreria): MES.1, cada mes empieza limpio · 2026-12-18
+
+[ADR 235](DECISIONS/235-cada-mes-empieza-limpio.md), ficha [mis-cuentas](contexto/mis-cuentas.md). En diciembre seguían a la vista los ingresos de noviembre.
+- **"Tu ingreso" va por mes:** los ingresos de una vez de meses anteriores salen de Mis cuentas y quedan a un toque, "Ver meses anteriores en Movimientos", en los dos anchos. Lo fechado en un mes futuro se queda. Acota el ADR 098 D7.
+- **El reloj del bloque Gastos ya no se queda en el mes viejo** (`infra/mes-bloque.js`): con la app abierta de un mes a otro, vuelve solo al mes corriente.
+- **Al volver a la app en otro mes, se repinta todo** (`vigilarCambioDeMes`, sobre `visibilitychange` y `pageshow`), sin temporizador.
+- Tests: 10 unitarios nuevos; se ajustaron 4 que daban por hecho una lista con todos los meses. SW v964.
+
+### fix(tesoreria): OJO.2, el ojo de Mis cuentas tapa en el teléfono · 2026-12-18
+
+[ADR 166](DECISIONS/166-un-ojo-por-seccion.md), ficha [mis-cuentas](contexto/mis-cuentas.md). Reportado desde un iPhone: el ojo se encendía y los saldos seguían a la vista.
+- **Causa:** bajo 1024 px el ojo es el del encabezado (`bloque-saldo-visibilidad`), que guarda y llama a `renderAll()`. Mis cuentas no estaba en los renders registrados, así que la sección no se repintaba. Pasaba en cualquier teléfono, no solo iPhone; en escritorio el ojo del hero tiene su propia acción y funcionaba.
+- **También tapa** "Reparte tus $X", el monto de cada grupo y la tarjeta del 4x1000 (lo que costó y los gastos que lo causan), que quedaban sin máscara aun con la sección repintada.
+- Revisadas las demás secciones con ojo en el teléfono: repintan bien.
+- Tests: 2 unitarios y 1 E2E a 393 px que falla sin el arreglo. SW v964.
 
 ### fix(documentos): MEJ.4b, el comercio de cualquier banco y la cuenta del banco que escribe · 2026-12-18
 
@@ -297,4 +335,4 @@ La app no cambia para quien la usa: se va solo código que ninguna pantalla carg
 - En la tarjeta completa de las tarjetas vivas, "Toca un dato para cambiarlo" ya no sale dos veces.
 - [ADR 219](DECISIONS/219-captura-guiada.md) D8. Unitarias 6971/6971, E2E 892/894 (2 saltadas). SW v930.
 
-> Las entradas del 1 al 6 de diciembre viven en [`changelog/2026-12.md`](changelog/2026-12.md) (rotaciones forzadas, AHO.4d, ENT.2, GUI.6c, IND.2a, LEC.4c y MEJ.5).
+> Las entradas del 1 al 6 de diciembre viven en [`changelog/2026-12.md`](changelog/2026-12.md) (rotaciones forzadas, AHO.4d, ENT.2, GUI.6c, IND.2a, LEC.4c, MEJ.5 y OJO.2).
