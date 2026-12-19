@@ -5227,6 +5227,20 @@ button.chip--gastos.chip--active {
   line-height: var(--fk-leading-snug);
 }
 
+/* ADR 242: "Terminar" mientras Finko escucha; el borde late para que se
+   note que el micrófono está abierto. a11y.css quita el latido con
+   prefers-reduced-motion. */
+.escaner__boton--escuchando {
+  border-color: var(--fk-danger);
+  color: var(--fk-danger-text);
+  animation: escaner-escucha 1.4s var(--fk-ease-out) infinite;
+}
+
+@keyframes escaner-escucha {
+  0%, 100% { box-shadow: 0 0 0 0 var(--fk-danger-bg); }
+  50% { box-shadow: 0 0 0 var(--fk-space-2) var(--fk-danger-bg); }
+}
+
 /* LEC.4c: "¿Cuánto pagaste?" y la fecha del pago de un gasto fijo.
    LEC.5a: los datos de un documento guardado. */
 .escaner__monto,

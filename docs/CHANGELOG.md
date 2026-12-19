@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(documentos): DIC.1, Cuéntale a Finko · 2026-12-19
+
+[ADR 242](DECISIONS/242-cuentale-a-finko.md), ficha [documentos](contexto/documentos.md). "Cuéntale a Finko" en Registrar: la persona dice el gasto (con "Hablar" o el micrófono del teclado) y Finko arma la colilla para revisar.
+- **Reglas, no IA:** `documentos/dictado.js` entiende montos dichos con palabras ("ciento veinte mil", "80 lucas", "un millón y medio"), fechas relativas ("anoche", "el lunes", nunca futuras), el lugar tras "en" y la categoría por palabras ("supermercado" es Mercado).
+- **iPhone:** "Hablar" usa la API del navegador si responde; si no, la hoja manda al micrófono del teclado, que siempre funciona.
+- Tests: 59 unitarios, 5 E2E. SW v984.
+
 ### fix(documentos): el talonario de papelería no tiene lugar · 2026-12-19
 
 Ficha [documentos](contexto/documentos.md). Una línea hecha solo de palabras de talonario genérico ("FORMA", "MULTIUSOS", "CUENTA DE COBRO", "REMISIÓN", "PEDIDO", `_deTalonarioGenerico()`) no es el nombre del lugar. Si no hay otro, el lugar queda vacío para escribirlo.
@@ -407,32 +414,4 @@ La app no cambia para quien la usa: se va solo código que ninguna pantalla carg
 - `avanceDeDeuda()` (`logic/motor-deudas.js`) es la única cuenta: la barra "% pagado" del inventario también la lee y deja de sumar las compras con la tarjeta.
 - Ficha [`contexto/deudas.md`](contexto/deudas.md). SW v934.
 
-### feat(captura): GUI.5b, las letras en Gastos fijos · 2026-12-09
-
-- "No está aquí" en "¿Qué empresa es?" escribe el nombre de la empresa o del servicio con las letras de Finko; elegir un logo las quita.
-- "Crea tu categoría" escribe su nombre con las letras; sus íconos se deslizan encima del teclado.
-- Con las letras, una pregunta alta se desliza entre su cabecera y el teclado; en 320 x 568 con la letra grande, la bandeja empieza abajo con el campo y el teclado enteros.
-- El motor de preguntas aprende `data-letras-parte` y el evento `preguntas:letras`.
-- [ADR 219](DECISIONS/219-captura-guiada.md) D7. Unitarias 6981/6981, E2E 904/904 (3 pruebas corregidas y repetidas aparte). SW v933.
-
-### feat(captura): GUI.6c, Agregar cuenta entra al mismo progreso · 2026-12-09
-
-- "¿Qué quieres agregar?" y "¿En qué banco está?" llevan la fila de paso del formulario; el formulario sigue contando desde ellos ("3 de 4") y "Anterior" en su primera pregunta vuelve a la hoja con la entidad marcada. Cierra GUI.6.
-- "¿No está tu entidad?" abre en el formulario "¿Cómo se llama tu entidad?" con las letras de Finko.
-- El motor de preguntas aprende `data-pasos-antes`, `data-pasos-fuera` y el evento `preguntas:antes`.
-- [ADR 219](DECISIONS/219-captura-guiada.md) D8. Unitarias 6980/6980, E2E 901/901. SW v932.
-
-### feat(captura): GUI.6a, el ingreso fijo con su papel · 2026-12-09
-
-- En el teléfono, el ingreso fijo se arma en su papel: qué es, "Recibes $X cada mes" y "Llega", con una pregunta a la vez abajo (el tipo en tejas, el nombre con las letras de Finko, cuánto y cada cuánto en fichas).
-- El día de pago y la cuenta donde llega quedan en "Agrega si quieres"; editar abre el papel completo. Los campos y el `FormData` son los mismos.
-- [ADR 219](DECISIONS/219-captura-guiada.md) D8. Unitarias 6976/6976, E2E 896/896. SW v931.
-
-### feat(captura): GUI.6b, editar una reserva con la tarjeta viva · 2026-12-09
-
-- En el teléfono, "Editar la reserva" abre la tarjeta viva de la reserva nueva con todo puesto y empieza en la tarjeta completa: se toca un dato para cambiarlo y se guarda con "Actualizar reserva".
-- La plantilla queda marcada si el nombre es una (aunque sea de las otras catorce); si no, "Escribir otro". Lo apartado y la recurrencia no se tocan, y el camino de aportes lo descuenta.
-- En la tarjeta completa de las tarjetas vivas, "Toca un dato para cambiarlo" ya no sale dos veces.
-- [ADR 219](DECISIONS/219-captura-guiada.md) D8. Unitarias 6971/6971, E2E 892/894 (2 saltadas). SW v930.
-
-> Las entradas del 1 al 6 de diciembre viven en [`changelog/2026-12.md`](changelog/2026-12.md) (rotaciones forzadas, AHO.4d, ENT.2, GUI.6c, IND.2a, LEC.4c, MEJ.5 y OJO.2).
+> Las entradas del 1 al 9 de diciembre viven en [`changelog/2026-12.md`](changelog/2026-12.md) (rotaciones forzadas, AHO.4d, ENT.2, GUI.6c, IND.2a, LEC.4c, MEJ.5, OJO.2 y DIC.1).

@@ -1,0 +1,427 @@
+/**
+ * documentos/dictado.js - entiende un gasto contado con palabras (ADR 242).
+ *
+ * La persona le dice a Finko (con el micrófono o con el del teclado) algo
+ * como "ayer salí con mi mamá a comprar en el supermercado y gasté un total
+ * de 120000 pesos", y `interpretarDictado()` saca el monto, la fecha, el
+ * lugar y la categoría con reglas, en el teléfono y sin internet. Devuelve
+ * una `Interpretacion` con la misma forma que la de un mensaje del banco
+ * (mensajes.js), así la hoja del lector la muestra y la registra igual.
+ * Suma `categoria` y `nota`, lo que el gasto lleva.
+ *
+ * Funciones puras, sin DOM ni estado. Lo que no se reconoce queda en null:
+ * nunca se completa con un supuesto. Lo dicho no se guarda.
+ */
+
+import { resolverMarca } from '../../infra/marcas.js';
+
+/** Lo más largo que se lee: una frase o dos, no un dictado entero. */
+export const MAX_DICTADO = 500;
+
+// ── TEXTO ───────────────────────────────────────────────────────
+
+/** Minúsculas y sin tildes, para comparar; la ñ también pierde su tilde. */
+function _normal(palabra) {
+  return String(palabra ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+/**
+ * Las palabras de la frase, cada una con su forma para mostrar (`orig`) y su
+ * forma para comparar (`n`). "$120.000" queda en "$" y "120.000"; la coma o
+ * el punto que cierran una palabra se van.
+ */
+function _palabras(texto) {
+  return String(texto ?? '')
+    .slice(0, MAX_DICTADO)
+    .replace(/\$/g, ' $ ')
+    .split(/\s+/)
+    .map(p => p.replace(/^[¿¡"'(]+|[?!"'),;:]+$/g, '').replace(/[.,]+$/g, ''))
+    .filter(Boolean)
+    .map(orig => ({ orig, n: _normal(orig) }));
+}
+
+// ── NÚMEROS DICHOS ──────────────────────────────────────────────
+
+const _UNIDADES = {
+  cero: 0, un: 1, uno: 1, una: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9,
+  diez: 10, once: 11, doce: 12, trece: 13, catorce: 14, quince: 15, dieciseis: 16, diecisiete: 17,
+  dieciocho: 18, diecinueve: 19, veinte: 20, veintiun: 21, veintiuno: 21, veintiuna: 21, veintidos: 22,
+  veintitres: 23, veinticuatro: 24, veinticinco: 25, veintiseis: 26, veintisiete: 27, veintiocho: 28,
+  veintinueve: 29, treinta: 30, cuarenta: 40, cincuenta: 50, sesenta: 60, setenta: 70, ochenta: 80,
+  noventa: 90, cien: 100, ciento: 100, doscientos: 200, doscientas: 200, trescientos: 300, trescientas: 300,
+  cuatrocientos: 400, cuatrocientas: 400, quinientos: 500, quinientas: 500, seiscientos: 600,
+  seiscientas: 600, setecientos: 700, setecientas: 700, ochocientos: 800, ochocientas: 800,
+  novecientos: 900, novecientas: 900,
+};
+
+/** Las palabras que multiplican: "mil", "millones" y cómo se dicen en Colombia ("lucas", "palos"). */
+const _MULTIPLOS = {
+  mil: 1_000, luca: 1_000, lucas: 1_000, barra: 1_000, barras: 1_000,
+  millon: 1_000_000, millones: 1_000_000, palo: 1_000_000, palos: 1_000_000,
+};
+
+/** "120.000", "1,5", "120k" o "45" como número; null si no es una cifra. */
+function _cifra(n) {
+  const k = /^(\d+(?:[.,]\d+)?)k$/.exec(n);
+  if (k) return Number(k[1].replace(',', '.')) * 1000;
+  if (/^\d{1,3}(?:[.,]\d{3})+$/.test(n)) return Number(n.replace(/[.,]/g, ''));
+  if (/^\d+[.,]\d{1,2}$/.test(n)) return Number(n.replace(',', '.'));
+  if (/^\d+$/.test(n)) return Number(n);
+  return null;
+}
+
+const _esNumero = n => _cifra(n) !== null || n in _UNIDADES || n in _MULTIPLOS;
+
+const _DECENAS = new Set(['treinta', 'cuarenta', 'cincuenta', 'sesenta', 'setenta', 'ochenta', 'noventa']);
+
+/**
+ * La "y" une dos partes de un mismo número solo en "treinta y cinco" o "un
+ * millón y medio". "50 mil y 20 mil" son dos valores, no 70.000.
+ */
+function _sigueElNumero(antes, despues, multiplicado) {
+  if (despues === 'medio') return multiplicado;
+  return _DECENAS.has(antes) && _UNIDADES[despues] >= 1 && _UNIDADES[despues] <= 9;
+}
+
+/**
+ * Los números dichos en la frase, con dónde empiezan y terminan. "ciento
+ * veinte mil", "120 mil", "2 millones 300 mil", "un millón y medio" y
+ * "20 lucas" son un solo número cada uno.
+ * @returns {{ valor: number, inicio: number, fin: number, multiplicado: boolean }[]}
+ */
+function _numeros(palabras) {
+  const hallados = [];
+  let i = 0;
+  while (i < palabras.length) {
+    if (!_esNumero(palabras[i].n) || palabras[i].n in _MULTIPLOS && palabras[i].n !== 'mil') { i++; continue; }
+    const inicio = i;
+    let total = 0;
+    let actual = 0;
+    let ultimo = 1;
+    let multiplicado = false;
+    let fin = i;
+    while (i < palabras.length) {
+      const n = palabras[i].n;
+      const cifra = _cifra(n);
+      if (cifra !== null) {
+        actual += cifra;
+      } else if (n in _UNIDADES) {
+        actual += _UNIDADES[n];
+      } else if (n in _MULTIPLOS) {
+        const m = _MULTIPLOS[n];
+        if (m >= 1_000_000) {
+          total += (actual || 1) * m;
+          actual = 0;
+        } else {
+          actual = (actual || 1) * m;
+        }
+        ultimo = m;
+        multiplicado = true;
+      } else if (n === 'y' && _sigueElNumero(palabras[i - 1]?.n, palabras[i + 1]?.n, multiplicado)) {
+        i++;
+        continue;
+      } else if (n === 'medio' && multiplicado) {
+        actual += ultimo / 2;
+      } else {
+        break;
+      }
+      fin = i;
+      i++;
+    }
+    hallados.push({ valor: Math.round(total + actual), inicio, fin, multiplicado });
+    i = fin + 1;
+  }
+  return hallados;
+}
+
+// ── EL MONTO ────────────────────────────────────────────────────
+
+/** Lo que dice que el número que sigue es lo que se pagó. */
+const _ANTES_DEL_MONTO = new Set(['gaste', 'gastamos', 'gastaste', 'pague', 'pagamos', 'pagaste', 'costo', 'costaron', 'valio', 'valieron', 'cobraron', 'salio', 'salieron', 'total', 'por', 'de', 'fueron', 'era', 'eran']);
+
+/** Lo que dice que el dinero entró. */
+const _ENTRA = /\b(?:me pagaron|me pago|me llego|me llegaron|recibi|me consignaron|me transfirieron|me giraron|me abonaron|me devolvieron|cobre|vendi|me gane|gane)\b/;
+
+/** Lo que dice que el dinero salió: si aparece, manda sobre `_ENTRA`. */
+const _SALE = /\b(?:gaste|gastamos|pague|pagamos|compre|compramos|me cobraron|me costo|invite|tanquee|abone)\b/;
+
+/**
+ * El valor de lo que se cuenta. Un número es un monto si lleva "pesos", "$",
+ * "mil" o "millones", o si pasa de 100. Entre varios, gana el que sigue a
+ * "total"; si no, el que sigue a "gasté" o "pagué"; si no, el mayor. Los
+ * demás quedan como alternativas.
+ * @returns {{ valor: number, confianza: 'alta'|'media', alternativas: number[], fin: number }|null}
+ */
+function _monto(palabras) {
+  const candidatos = _numeros(palabras).filter(c => {
+    const antes = palabras[c.inicio - 1]?.n;
+    const despues = palabras[c.fin + 1]?.n;
+    const conSigno = antes === '$' || despues === 'pesos' || despues === 'cop';
+    // "el 15 de diciembre de 2026" y "a las 3" no son montos.
+    const previa = palabras[c.inicio - 2]?.n;
+    const esAnio = c.valor >= 1990 && c.valor <= 2100 && !c.multiplicado && !conSigno
+      && (_MESES.includes(antes) || (['de', 'del'].includes(antes) && _MESES.includes(previa)));
+    return !esAnio && (conSigno || c.multiplicado || c.valor >= 100);
+  });
+  if (!candidatos.length) return null;
+  const tras = (set) => candidatos.filter(c => {
+    const previas = [palabras[c.inicio - 1]?.n, palabras[c.inicio - 2]?.n, palabras[c.inicio - 3]?.n];
+    return previas.some(p => set.has(p));
+  });
+  const elegido = tras(new Set(['total'])).at(-1)
+    ?? (candidatos.length === 1 ? candidatos[0] : null)
+    ?? tras(_ANTES_DEL_MONTO).at(-1)
+    ?? candidatos.reduce((a, b) => (b.valor > a.valor ? b : a));
+  const alternativas = [...new Set(candidatos.filter(c => c !== elegido && c.valor !== elegido.valor).map(c => c.valor))];
+  return { valor: elegido.valor, confianza: alternativas.length ? 'media' : 'alta', alternativas, fin: elegido.fin };
+}
+
+// ── LA FECHA ────────────────────────────────────────────────────
+
+const _DIAS_SEMANA = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
+const _MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+function _iso(d) {
+  return d.toISOString().slice(0, 10);
+}
+
+function _sumarDias(hoyISO, dias) {
+  const d = new Date(`${hoyISO}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + dias);
+  return _iso(d);
+}
+
+/** Un día del mes que exista; null si no ("31 de febrero"). */
+function _diaDelMes(anio, mes, dia) {
+  const d = new Date(Date.UTC(anio, mes - 1, dia, 12));
+  return d.getUTCMonth() === mes - 1 && d.getUTCDate() === dia ? _iso(d) : null;
+}
+
+/** El número de una palabra suelta ("15", "quince"), o null. */
+function _numeroSuelto(n) {
+  return _cifra(n) ?? _UNIDADES[n] ?? null;
+}
+
+/**
+ * La fecha que se dice: "hoy", "ayer", "anoche", "antier", "hace 3 días",
+ * "el lunes", "el 15 de diciembre" o "el 15". Nunca una del futuro: "el
+ * lunes" es el último que pasó y "el 20 de diciembre", dicho el 19, es del
+ * año anterior.
+ * @param {string} frase Normalizada.
+ * @param {string} hoyISO
+ * @returns {{ valor: string, texto: string }|null}
+ */
+function _fecha(frase, hoyISO) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(hoyISO)) return null;
+  const hoyD = new Date(`${hoyISO}T12:00:00Z`);
+  let m = /\b(?:antier|anteayer|antes de ayer|antenoche)\b/.exec(frase);
+  if (m) return { valor: _sumarDias(hoyISO, -2), texto: m[0] };
+  m = /\b(?:ayer|anoche)\b/.exec(frase);
+  if (m) return { valor: _sumarDias(hoyISO, -1), texto: m[0] };
+  m = /\bhace (\S+) (dias?|semanas?)\b/.exec(frase);
+  if (m) {
+    const n = _numeroSuelto(m[1]);
+    if (n !== null && n > 0 && n < 400) return { valor: _sumarDias(hoyISO, -n * (m[2].startsWith('semana') ? 7 : 1)), texto: m[0] };
+  }
+  m = /\bla semana pasada\b/.exec(frase);
+  if (m) return { valor: _sumarDias(hoyISO, -7), texto: m[0] };
+  m = new RegExp(`\\b(\\S+) de (${_MESES.join('|')})(?: (?:de|del) (\\d{4}))?\\b`).exec(frase);
+  if (m) {
+    const dia = _numeroSuelto(m[1]);
+    const mes = _MESES.indexOf(m[2]) + 1;
+    if (dia !== null && Number.isInteger(dia)) {
+      let anio = m[3] ? Number(m[3]) : hoyD.getUTCFullYear();
+      let valor = _diaDelMes(anio, mes, dia);
+      if (valor && !m[3] && valor > hoyISO) valor = _diaDelMes(--anio, mes, dia);
+      if (valor) return { valor, texto: m[0] };
+    }
+  }
+  m = new RegExp(`\\b(?:el|este|el pasado) (${_DIAS_SEMANA.join('|')})\\b`).exec(frase);
+  if (m) {
+    const atras = ((hoyD.getUTCDay() - _DIAS_SEMANA.indexOf(m[1])) + 7) % 7 || 7;
+    return { valor: _sumarDias(hoyISO, -atras), texto: m[0] };
+  }
+  m = /\bel (?:dia )?(\d{1,2})\b(?! (?:mil|lucas|pesos|millones))/.exec(frase);
+  if (m) {
+    const dia = Number(m[1]);
+    let anio = hoyD.getUTCFullYear();
+    let mes = hoyD.getUTCMonth() + 1;
+    let valor = _diaDelMes(anio, mes, dia);
+    if (valor && valor > hoyISO) {
+      if (--mes === 0) { mes = 12; anio--; }
+      valor = _diaDelMes(anio, mes, dia);
+    }
+    if (valor) return { valor, texto: m[0] };
+  }
+  m = /\b(?:hoy|esta manana|esta tarde|esta noche|ahorita|ahora)\b/.exec(frase);
+  if (m) return { valor: hoyISO, texto: m[0] };
+  return null;
+}
+
+// ── EL LUGAR Y LA CATEGORÍA ─────────────────────────────────────
+
+/**
+ * Lo que se dice y la categoría que le toca, con el nombre que lleva la nota
+ * cuando no se dice un lugar ("compré gasolina" deja "Gasolina"). Gana la
+ * palabra que aparece primero en la frase.
+ */
+const _CATEGORIA_POR_PALABRA = [
+  [/\b(?:supermercados?|mercado|mercar|mercamos|merque|viveres|plaza de mercado|tienda de barrio|la tienda|minimercado|fruver|carniceria|panaderia|verduras|frutas)\b/, 'Mercado', 'Mercado'],
+  [/\b(?:restaurantes?|almuerzos?|almorzar|almorzamos|almorce|cena|cenar|cenamos|cene|comida rapida|corrientazo|hamburguesas?|pizzas?|pollo|asadero|sushi|domicilio|desayuno|desayunar|desayunamos)\b/, 'Restaurantes', 'Comida'],
+  [/\b(?:cafe|tinto|cafeteria|capuchino)\b/, 'Café', 'Café'],
+  [/\b(?:helados?|dulces?|mecato|paquetes?|galletas?|chocolatinas?|empanadas?|antojos?|onces|postres?|gaseosas?)\b/, 'Antojos', 'Antojo'],
+  [/\b(?:taxis?|uber|didi|indrive|cabify|picap|bus|buses|buseta|metro|metrocable|transmilenio|pasajes?|mototaxi|colectivo)\b/, 'Bus, taxi y apps', 'Transporte'],
+  [/\b(?:gasolina|tanquear|tanquee|parqueadero|peajes?|taller|lavada del carro|aceite del carro|soat|tecnomecanica|llantas?)\b/, 'Carro o moto', 'Carro o moto'],
+  [/\b(?:drogueria|farmacia|medicamentos?|medicinas?|remedios?|pastillas|medico|cita medica|consulta|odontologo|dentista|examenes|laboratorio|eps|optica|gafas)\b/, 'Salud', 'Salud'],
+  [/\b(?:colegio|universidad|matricula|pension del colegio|curso|clases?|libros?|cuadernos|utiles|uniformes?)\b/, 'Educación', 'Educación'],
+  [/\b(?:cine|pelicula|concierto|teatro|fiesta|rumba|discoteca|bar|cervezas?|tragos|entradas?|boletas?|partido|paseo|juegos?|netflix|spotify)\b/, 'Entretenimiento', 'Salida'],
+  [/\b(?:ropa|zapatos|tenis|camisas?|camisetas?|pantalon(?:es)?|jean|vestido|chaqueta|medias|blusas?)\b/, 'Ropa', 'Ropa'],
+  [/\b(?:ferreteria|muebles?|electrodomesticos?|ollas|sabanas|cortinas|bombillos?|productos de aseo|detergente|jabon de loza|implementos de aseo|arreglo de la casa)\b/, 'Hogar', 'Hogar'],
+  [/\b(?:perros?|gatos?|mascotas?|veterinari[oa]|concentrado|cuido|purina)\b/, 'Mascotas', 'Mascota'],
+  [/\b(?:peluqueria|barberia|corte de pelo|cortarme el pelo|unas|manicure|pedicure|maquillaje|spa|cremas?|shampoo|perfume)\b/, 'Cuidado personal', 'Cuidado personal'],
+];
+
+/** Lo que no es el nombre del lugar: dónde termina "en el supermercado ...". */
+const _FIN_DEL_LUGAR = new Set([
+  'y', 'con', 'por', 'a', 'al', 'de', 'del', 'para', 'que', 'pero', 'porque', 'como', 'donde', 'cuando',
+  'gaste', 'pague', 'compre', 'hoy', 'ayer', 'anoche', 'antier', 'el', 'la', 'los', 'las', 'un', 'una',
+  'me', 'mi', 'mis', 'total', 'pesos', '$', 'fue', 'fueron', 'esta', 'este', 'hace', 'eso',
+]);
+
+/** Lo que tampoco es un lugar, aunque vaya tras "en": "en total", "en efectivo". */
+const _NO_ES_LUGAR = /^(?:total|efectivo|tarjeta|nequi|daviplata|transferencia|la manana|la tarde|la noche|la casa|casa|mi casa|cuotas?|\d.*)$/;
+
+/** "Éxito" o "supermercado" tras "en (el|la)": las palabras dichas, hasta 3. */
+function _lugar(palabras) {
+  for (let i = 0; i < palabras.length - 1; i++) {
+    if (palabras[i].n !== 'en') continue;
+    let j = i + 1;
+    if (['el', 'la', 'los', 'las', 'un', 'una'].includes(palabras[j]?.n)) j++;
+    const tomadas = [];
+    while (j < palabras.length && tomadas.length < 3 && !_FIN_DEL_LUGAR.has(palabras[j].n) && !_esNumero(palabras[j].n)) {
+      tomadas.push(palabras[j]);
+      j++;
+    }
+    if (!tomadas.length) continue;
+    const n = tomadas.map(p => p.n).join(' ');
+    if (_NO_ES_LUGAR.test(n)) continue;
+    return { orig: tomadas.map(p => p.orig).join(' '), n };
+  }
+  return null;
+}
+
+/** Con quién: "con mi mamá", "con mis hijos". Va al final de la nota. */
+function _compania(palabras) {
+  for (let i = 0; i < palabras.length - 2; i++) {
+    if (palabras[i].n !== 'con' || !['mi', 'mis', 'el', 'la', 'los', 'las'].includes(palabras[i + 1].n)) continue;
+    const quien = palabras[i + 2];
+    if (_FIN_DEL_LUGAR.has(quien.n) || _esNumero(quien.n) || /^(?:tarjeta|efectivo|plata|dinero|nequi|daviplata)$/.test(quien.n)) continue;
+    return `con ${palabras[i + 1].orig.toLowerCase()} ${quien.orig.toLowerCase()}`;
+  }
+  return null;
+}
+
+/** Primera letra en mayúscula; lo demás como se dijo. */
+function _mayuscula(texto) {
+  const t = String(texto ?? '').trim();
+  return t ? t[0].toUpperCase() + t.slice(1) : '';
+}
+
+/**
+ * La categoría por lo que se dijo: primero lo que la persona ya le puso a un
+ * gasto con ese lugar (`categoriaDelLugar`), después la palabra que aparece
+ * primero en la frase.
+ */
+function _categoria(frase, lugar, categoriaDelLugar) {
+  const previa = lugar ? categoriaDelLugar?.(lugar) : null;
+  if (previa) return { categoria: previa, nombre: null };
+  let mejor = null;
+  for (const [rx, categoria, nombre] of _CATEGORIA_POR_PALABRA) {
+    const m = rx.exec(frase);
+    if (m && (!mejor || m.index < mejor.index)) mejor = { index: m.index, categoria, nombre };
+  }
+  return mejor ? { categoria: mejor.categoria, nombre: mejor.nombre } : { categoria: null, nombre: null };
+}
+
+const _campo = (valor, confianza, linea) => ({ valor, confianza, linea });
+
+function _vacio(tipo) {
+  return {
+    tipo, total: null, subtotal: null, impuestos: [], propina: null, productos: [],
+    fecha: null, hora: null, vencimiento: null, establecimiento: null, marcaId: null,
+    nit: null, numero: null, referencia: null, medioPago: null,
+    destinatario: null, cuentaOrigen: null, cuentaDestino: null, banco: null, concepto: null,
+    moneda: null, cufe: null, sentido: null, aviso: null, categoria: null, nota: '',
+  };
+}
+
+/**
+ * Lo que dice un gasto contado con palabras.
+ *
+ * @param {{ texto: string, hoy?: string, categoriaDelLugar?: (lugar: string) => string|null }} d
+ *   `hoy` (`YYYY-MM-DD`) para "ayer" o "el lunes". `categoriaDelLugar` da la
+ *   categoría que la persona ya le puso a ese lugar (o la de un comercio
+ *   conocido); sin ella, solo cuentan las palabras.
+ * @returns {ReturnType<typeof _vacio>} Una `Interpretacion` (logic.js) más
+ *   `sentido`, `categoria` y `nota`.
+ */
+export function interpretarDictado({ texto, hoy = '', categoriaDelLugar = null }) {
+  const palabras = _palabras(texto);
+  if (!palabras.length) return _vacio('desconocido');
+  const frase = palabras.map(p => p.n).join(' ');
+  const interp = _vacio('recibo');
+
+  const monto = _monto(palabras);
+  if (monto) interp.total = { ..._campo(monto.valor, monto.confianza, ''), alternativas: monto.alternativas };
+  else interp.tipo = 'desconocido';
+
+  interp.sentido = _SALE.test(frase) || !_ENTRA.test(frase) ? 'sale' : 'entra';
+  interp.moneda = /\b(?:dolares|usd|euros)\b/.test(frase) ? (/\beuros\b/.test(frase) ? 'EUR' : 'USD') : null;
+
+  const fecha = _fecha(frase, hoy);
+  if (fecha) interp.fecha = _campo(fecha.valor, 'alta', fecha.texto);
+
+  const lugar = _lugar(palabras);
+  const marca = lugar ? resolverMarca(lugar.orig) : null;
+  const nombreLugar = marca?.nombre ?? (lugar ? _mayuscula(lugar.orig) : '');
+  if (nombreLugar) interp.establecimiento = _campo(nombreLugar, 'media', lugar.orig);
+  if (marca?.nombre) interp.marcaId = marca.id;
+
+  if (interp.sentido === 'entra') {
+    if (/\b(?:sueldo|salario|nomina|quincena)\b/.test(frase)) interp.concepto = _campo('Sueldo', 'alta', '');
+    else if (nombreLugar) interp.concepto = _campo(nombreLugar, 'media', '');
+    interp.establecimiento = null;
+    interp.nota = (interp.concepto?.valor ?? '').slice(0, 60);
+    return interp;
+  }
+
+  const { categoria, nombre } = _categoria(frase, nombreLugar, categoriaDelLugar);
+  interp.categoria = categoria;
+  const compania = _compania(palabras);
+  interp.nota = [nombreLugar || nombre || '', compania ?? ''].filter(Boolean).join(' ').slice(0, 60).trim();
+  interp.nota = _mayuscula(interp.nota);
+  return interp;
+}
+
+/**
+ * Lo que el formulario de gasto recibe de lo dicho: el monto, la fecha (no
+ * una futura), la nota y la categoría. Lo dicho en otra moneda no se anota
+ * (Finko lleva todo en pesos).
+ *
+ * @param {ReturnType<typeof interpretarDictado>|null} interp
+ * @param {string} [hoy] ISO.
+ * @returns {{ monto: number, fecha: string|null, nota: string, categoria: string|null, revisarMonto: boolean, cambio: null }|null}
+ */
+export function propuestaDelDictado(interp, hoy = '') {
+  if (!interp?.total || interp.sentido === 'entra') return null;
+  if (interp.moneda && interp.moneda !== 'COP') return null;
+  const f = interp.fecha?.valor ?? null;
+  return {
+    monto: interp.total.valor,
+    fecha: f && (!hoy || f <= hoy) ? f : null,
+    nota: interp.nota ?? '',
+    categoria: interp.categoria ?? null,
+    revisarMonto: interp.total.confianza !== 'alta',
+    cambio: null,
+  };
+}

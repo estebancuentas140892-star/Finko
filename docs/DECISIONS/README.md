@@ -1,6 +1,6 @@
 # Índice de decisiones (ADR)
 
-> Generado desde la primera línea y el campo **Estado** de cada ADR. Revisado: 2026-12-18.
+> Generado desde la primera línea y el campo **Estado** de cada ADR. Revisado: 2026-12-19.
 > Para buscar por tema: `git grep -il "<tema>" docs/DECISIONS/`.
 
 Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron. No se reescribe: si una decisión cambia, se escribe uno nuevo que la supera y este índice cambia su estado.
@@ -246,3 +246,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 236 | [Gastos fijos por etapas: pausar, reactivar y un último pago](236-gastos-fijos-por-etapas.md) | Vigente |
 | 237 | [Recordatorios en el calendario del teléfono (MEJ.6)](237-recordatorios-en-el-calendario-del-telefono.md) | Vigente |
 | 240 | [El PDF del informe con forma de extracto](240-el-pdf-del-informe-con-forma-de-extracto.md) | Vigente |
+| 242 | [Cuéntale a Finko: anotar un gasto diciéndolo](242-cuentale-a-finko.md) | Vigente |

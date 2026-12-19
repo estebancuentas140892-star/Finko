@@ -43,6 +43,7 @@ import { guardarAdjunto, listarAdjuntos, leerAdjunto, borrarAdjunto, vincularAdj
 import {
   htmlInicioEscaner, htmlLeyendo, htmlResultado, htmlElegirDeuda, htmlElegirFijo, htmlRevisarFijo, fechaDelPagoFijo,
   htmlErrorEscaner, textoDeProgreso, porcentajeDeProgreso, htmlPegarMensaje, htmlResultadoMensaje,
+  htmlDictar, htmlResultadoDictado,
   htmlBotonDocumentos, htmlAvisoGuardar, htmlGuardado, htmlDocumentos, htmlDocumento, datosParaGuardar, nombreDelDocumento,
   htmlDocumentoAusente, MENSAJES_GUARDAR,
 } from './view.js';
@@ -93,6 +94,15 @@ function _cargarLogica() {
   return _logica;
 }
 
+/** @type {Promise<typeof import('./dictado.js')>|null} */
+let _dictado = null;
+
+function _cargarDictado() {
+  _dictado ??= import('./dictado.js');
+  _dictado.catch(() => { _dictado = null; });
+  return _dictado;
+}
+
 function _cargarMensajes() {
   _mensajes ??= import('./mensajes.js');
   _mensajes.catch(() => { _mensajes = null; });
@@ -100,6 +110,7 @@ function _cargarMensajes() {
 }
 
 function _cancelar() {
+  _soltarMicrofono();
   _turno++;
   _paso++;
   _controlador?.abort();
@@ -126,6 +137,10 @@ const _fijos = () => destinosPagoFijo(S.compromisos, S.gastos, _mes());
 function _pintarResultado() {
   if (!_ultimo) return;
   const cuantos = { deudas: destinosAbono(S.compromisos).length, fijos: _fijos().length };
+  if (_ultimo.lectura?.fuente === 'dictado') {
+    _pintar(htmlResultadoDictado({ ..._ultimo, texto: _ultimo.lectura.texto, ...cuantos }));
+    return;
+  }
   if (_ultimo.lectura?.fuente === 'mensaje') {
     _pintar(htmlResultadoMensaje({ ..._ultimo, texto: _ultimo.lectura.texto, ...cuantos }));
     return;
@@ -610,6 +625,143 @@ function _ofrecerCambio() {
   }, 0);
 }
 
+// ── CUÉNTALE A FINKO (ADR 242) ───────────────────────────────────
+
+/** El reconocimiento de voz del navegador, si lo hay (Chrome, Safari). */
+const _Reconocedor = () => globalThis.SpeechRecognition ?? globalThis.webkitSpeechRecognition ?? null;
+
+/** @type {any} El reconocimiento en curso, o null. */
+let _escucha = null;
+
+/** Suelta el micrófono sin leer lo que alcanzó a oír. */
+function _soltarMicrofono() {
+  const escucha = _escucha;
+  _escucha = null;
+  if (!escucha) return;
+  escucha.onresult = null;
+  escucha.onerror = null;
+  escucha.onend = null;
+  try { escucha.abort(); } catch { /* ya había parado */ }
+}
+
+/** Estado "dictar", con el recuadro y "Hablar" si el navegador sabe escuchar. */
+function _pintarDictar({ texto = '', aviso = '', foco = true, escuchando = false } = {}) {
+  if (!escuchando) _cancelar();
+  _titulo('Cuéntale a Finko');
+  _pintar(htmlDictar({ texto, aviso, microfono: Boolean(_Reconocedor()), escuchando }), { foco: false });
+  if (foco && !escuchando) _cuerpo()?.querySelector('#escaner-dictado')?.focus();
+}
+
+/** "Cuéntale a Finko" desde Registrar: la hoja abre en "dictar". */
+function _abrirDictado() {
+  const overlay = _overlay();
+  if (!overlay) return;
+  _pintarDictar({ foco: false });
+  abrirModal(overlay);
+}
+
+/** "Decirlo otra vez": vuelve al recuadro con lo que se dijo, para corregirlo. */
+function _volverADictar() {
+  const texto = _ultimo?.lectura?.fuente === 'dictado' ? _ultimo.lectura.texto : '';
+  _pintarDictar({ texto });
+}
+
+/** Qué decir cuando el micrófono del navegador falla. */
+const _AVISO_VOZ = {
+  'not-allowed': 'Tu teléfono no dejó usar el micrófono aquí. Toca el recuadro y usa el micrófono del teclado.',
+  'service-not-allowed': 'Tu teléfono no dejó usar el micrófono aquí. Toca el recuadro y usa el micrófono del teclado.',
+  'no-speech': 'No te escuché. Toca "Hablar" y cuéntalo otra vez.',
+  'audio-capture': 'No encontré un micrófono. Escríbelo en el recuadro.',
+  network: 'Para escucharte, tu teléfono necesita internet. Escríbelo o usa el micrófono del teclado.',
+};
+
+/**
+ * "Hablar" y "Terminar". Lo que se oye va al recuadro mientras se habla; al
+ * terminar, Finko lo lee. El navegador decide dónde se convierte la voz en
+ * texto (en Chrome y Safari, en los servidores de Google o de Apple).
+ */
+function _alternarEscucha() {
+  if (_escucha) {
+    try { _escucha.stop(); } catch { _soltarMicrofono(); }
+    return;
+  }
+  const Reconocedor = _Reconocedor();
+  if (!Reconocedor) return;
+  const previo = _cuerpo()?.querySelector('#escaner-dictado')?.value?.trim() ?? '';
+  let oido = '';
+  let fallo = '';
+  const escucha = new Reconocedor();
+  escucha.lang = 'es-CO';
+  escucha.interimResults = true;
+  escucha.continuous = false;
+  escucha.maxAlternatives = 1;
+  escucha.onresult = (e) => {
+    oido = Array.from(e.results).map(r => r[0]?.transcript ?? '').join(' ').trim();
+    const recuadro = _cuerpo()?.querySelector('#escaner-dictado');
+    if (recuadro) recuadro.value = [previo, oido].filter(Boolean).join(' ');
+  };
+  escucha.onerror = (e) => { fallo = e?.error ?? 'otro'; };
+  escucha.onend = () => {
+    if (_escucha !== escucha) return;
+    _escucha = null;
+    const texto = [previo, oido].filter(Boolean).join(' ');
+    if (oido) {
+      _leerDictado(texto);
+      return;
+    }
+    const aviso = fallo === 'aborted' ? '' : (_AVISO_VOZ[fallo] ?? _AVISO_VOZ['no-speech']);
+    _pintarDictar({ texto, aviso, foco: false });
+    if (aviso) announce(aviso);
+  };
+  _escucha = escucha;
+  try {
+    escucha.start();
+  } catch {
+    _escucha = null;
+    _pintarDictar({ texto: previo, aviso: _AVISO_VOZ['not-allowed'], foco: false });
+    return;
+  }
+  _pintarDictar({ texto: previo, escuchando: true, foco: false });
+  _cuerpo()?.querySelector('[data-action="dictar-escuchar"]')?.focus();
+}
+
+/**
+ * Lee lo dicho y pinta la colilla del gasto. Nada se guarda aquí: cada
+ * destino se confirma en su formulario.
+ * @param {string} texto
+ */
+async function _leerDictado(texto) {
+  const limpio = String(texto ?? '').trim();
+  if (!limpio) {
+    _pintarDictar({ aviso: 'Cuéntale a Finko qué gastaste en el recuadro.' });
+    return;
+  }
+  _cancelar();
+  const turno = _turno;
+  _titulo('Cuéntale a Finko');
+  try {
+    const [dictado, mensajes] = await Promise.all([_cargarDictado(), _cargarMensajes()]);
+    if (turno !== _turno) return;
+    const interpretacion = dictado.interpretarDictado({
+      texto: limpio,
+      hoy: hoy(),
+      categoriaDelLugar: lugar => mensajes.categoriaDelComercio(lugar, S.gastos),
+    });
+    const entra = interpretacion.sentido === 'entra';
+    const propuesta = entra ? null : dictado.propuestaDelDictado(interpretacion, hoy());
+    const ingreso = entra ? mensajes.propuestaDeIngreso(interpretacion, hoy()) : null;
+    const repetido = mensajes.gastoYaAnotado(propuesta, S.gastos, hoy());
+    _ultimo = { lectura: { fuente: 'dictado', texto: limpio }, interpretacion, propuesta, ingreso, repetido };
+    _pintarResultado();
+    announce(interpretacion.total
+      ? `Listo. Finko entendió ${f(interpretacion.total.valor)}.`
+      : 'Finko no entendió cuánto fue.');
+  } catch {
+    if (turno !== _turno) return;
+    _pintar(htmlErrorEscaner('motor'));
+  }
+}
+
 /** "Copiar el texto": el texto leído de la misma sección, para pegarlo donde se quiera. */
 async function _copiarTextoLeido(el) {
   const texto = el?.closest?.('details')?.querySelector('pre')?.textContent ?? '';
@@ -639,6 +791,10 @@ export function initDocumentos() {
   registrarAccion('escanear-pegar', () => _pintarPegar());
   registrarAccion('escanear-pegar-copiado', _pegarCopiado);
   registrarAccion('escanear-copiar-texto', _copiarTextoLeido);
+  // ADR 242: contarle a Finko el gasto, con la voz o con el teclado.
+  registrarAccion('dictar-abrir', _abrirDictado);
+  registrarAccion('escanear-dictar', _volverADictar);
+  registrarAccion('dictar-escuchar', _alternarEscucha);
 
   const overlay = _overlay();
   if (!overlay) return;
@@ -660,6 +816,13 @@ export function initDocumentos() {
   });
   overlay.addEventListener('submit', (e) => {
     const form = e.target;
+    if (form?.matches?.('[data-escaner-form-dictado]')) {
+      e.preventDefault();
+      const texto = form.querySelector('#escaner-dictado')?.value ?? '';
+      _soltarMicrofono();
+      _leerDictado(texto);
+      return;
+    }
     if (!form?.matches?.('[data-escaner-form-mensaje]')) return;
     e.preventDefault();
     _leerTexto(form.querySelector('#escaner-mensaje')?.value ?? '');
