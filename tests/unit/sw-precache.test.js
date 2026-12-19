@@ -137,6 +137,14 @@ describe('service-worker.js - ciclo de actualización', () => {
   it('solo purga caches de Finko, no los de otros orígenes de la misma máquina', () => {
     expect(SW).toContain("n.startsWith('finko-')");
   });
+
+  // PERF.17: el precache revalida contra el origen (nunca sirve una copia
+  // vieja) pero deja que lo que no cambió vuelva como 304, sin cuerpo. Con
+  // `reload` cada versión nueva bajaba los ~330 archivos enteros.
+  it('el precache revalida en vez de bajar todo de nuevo', () => {
+    expect(SW).not.toContain("cache: 'reload'");
+    expect(SW.match(/new Request\(url, \{ cache: 'no-cache' \}\)/g)).toHaveLength(2);
+  });
 });
 
 // `sw-register.js` es un <script> clásico que no se puede importar y su rama

@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### perf(sw): PERF.17, una versión nueva baja solo lo que cambió · 2026-12-19
+
+Ficha [transversal](contexto/transversal.md) (aviso de actualización), cifras en [`BASELINE.md`](../scripts/perf/BASELINE.md).
+- **Antes:** cada versión nueva bajaba los 333 archivos del precache (8,5 MB) con `cache: 'reload'`, aunque cambiaran dos. Con varias versiones al día, el teléfono los bajaba varias veces.
+- **Ahora:** `cache: 'no-cache'` pregunta igual al origen (nunca sirve una copia vieja), con la copia que ya tiene: medido al subir `CACHE_NAME` sin cambiar nada, 332 de 333 vuelven como 304 sin cuerpo; el archivo tocado vuelve 200.
+- **Medido y descartado:** abrir el caché de la versión una vez en `fetch` (sin diferencia fuera del ruido) y sacar el sprite de íconos del HTML (2/3 del archivo, ~8 % del arranque a 4x, pero `<use>` externo tiene fallos conocidos en Safari con degradados).
+- Tests: 1 unitario (`sw-precache.test.js`). SW v989.
+
 ### feat(documentos): el consejo de cada opción del escáner · 2026-12-19
 
 Ficha [documentos](contexto/documentos.md).
@@ -385,39 +393,4 @@ Ficha [documentos](contexto/documentos.md). Con la foto real de un tiquete de no
 - **REC.2:** `detectarGastosRecurrentes()` reconoce el concepto (descripción o nota, sin tildes, números ni signos): dos conceptos distintos del mismo valor son dos sugerencias, y con el mismo concepto cada mes el valor puede variar 20 % ("Pagas unos $88.300 en Energía EPM cada mes"). No sugiere lo que ya es un fijo activo (`opciones.fijos`). La sugerencia nombra el concepto si lo hay.
 - 28 tests unitarios nuevos (6944 a 6972) y 5 E2E (`integraciones.test.js`); `monedas.test.js` cambia dos expectativas por diseño (la regla de 12 horas con una tasa de ayer; el primer caso de REC.1 con `concepto` y `varia`). Sin migración. SW v943.
 
-### chore(repo): ORD.1, orden del repositorio · 2026-12-16
-
-La app no cambia para quien la usa: se va solo código que ninguna pantalla cargaba. SW v942.
-- **Guías para encontrar información:** [`README.md`](README.md) de docs (dónde buscar cada cosa, para personas), [`DECISIONS/README.md`](DECISIONS/README.md) (los 222 ADR con su estado, generado desde la línea `Estado` de cada uno) y [`changelog/README.md`](changelog/README.md) (qué fechas guarda cada archivo, porque `2026-11`, `-a`, `-b` y `-c` no van en orden).
-- **Fuera por no usarse:** `netlify.toml` (la app se publica en Vercel y su CSP ya estaba atrasada), `scripts/sweep-em-dash.py` (la limpieza terminó; la compuerta 3 usa `grep`) y los `.gitkeep` de carpetas que ya tienen archivos.
-- **Código sin consumidor, fuera:** `dominio/accesos/` (accesos rápidos de Inicio), `ui/bloque-inicio.js` (franja Hoy, Aprende, Tu progreso), `logros/view.js` y la vitrina y el nivel de `logros/logic.js`, `resumen/logic.js` (resumen semanal), más `contarUnidadesSabidas`, `contarSemanasActivas`, `posicionEnRuta`, `contarAvisosDeHoy` y `ACCESOS_INICIO`, que solo usaban ellos. Sus estilos salen de `aprende.css`, `atoms.css`, `config.css`, `domain.css` y `layout.css`, y sus 100 tests con ellos (7044 a 6944). Lo confirma un recorrido de imports desde `ui/bootstrap.js`. `S.config.accesosInicio` y `S.aprende.semanas` siguen en el estado: quitarlos pediría migración.
-
-### feat(fijos): MON.1, gastos fijos en cualquier moneda · 2026-12-16
-
-[ADR 222](DECISIONS/222-gastos-en-cualquier-moneda.md), ficha [gastos](contexto/gastos.md). Reemplaza la tasa escrita a mano de USD.2 (nunca llegó a producción).
-- "¿Te lo cobran en otra moneda?" abre una lista con las 13 más usadas y todas las de Frankfurter (`infra/monedas.js`: nombre, símbolo y decimales salen de `Intl`). Al escribir el valor, la tasa del día llega sola: el dólar con la TRM del Banco de la República; el resto, la referencia de Frankfurter. Sin red, la última guardada o la que escribas.
-- Las tasas viven en `S.config.cotizaciones` (`infra/cotizaciones.js`): una consulta por moneda cada 12 horas como mucho, con su fecha, su fuente y el aviso de desactualizada (más de 4 días). El cruce por el dólar solo con fechas a 3 días o menos, y se dice. Nunca se guarda una tasa en cero.
-- Pagar abre "¿Cuánto te cobraron?" (`ui/cobro-moneda.js`): una tasa por moneda y lo estimado de cada fijo, que se corrige con lo que cobró el banco. El gasto guarda `monto` (lo real), `montoEstimado`, `moneda`, `montoOriginal`, `tasaCambio`, `tasaFecha`, `tasaIndirecta` y `periodo`; repartido entre cuentas, las partes suman exacto.
-- Los campos `montoUSD` y `tasaUSD` de USD.1 y USD.2 pasan a `montoOriginal` y `tasaCambio` (con `moneda`, `tasaFecha`, `tasaFuente`, `tasaIndirecta`). Sin migración: no hay datos en producción con los de antes. CSP con `connect-src https://api.frankfurter.dev`; Política de privacidad 4.4 (cambio menor). SW v941.
-
-### feat(config): CEN.1, "Mostrar centavos" · 2026-12-16
-
-- Configuración trae "Mostrar centavos" (`S.config.centavos`, apagado por defecto; en el teléfono, la fila "Centavos"). Apagado, todo sigue redondeado. Encendido, `f()` dice los centavos solo si los hay ("$5.000,60"; lo redondo, "$5.000") y la lectura en palabras dice "con sesenta centavos".
-- `miles()` y `desdeMiles()` (`infra/miles.js`) leen y escriben la coma con hasta dos decimales; el teclado de Finko cambia "000" por la coma. `miles()` de un número con decimales ya no junta sus dígitos ("5.001" en vez de "50.006").
-- La mesada de los niños sigue en pesos enteros. Sin migración. [ADR 221](DECISIONS/221-mostrar-centavos.md). SW v940.
-
-### feat(fijos): USD.2, la tasa del día en cada cobro en dólares · 2026-12-16
-
-- Crear: "¿Cuánto pagas?" trae "¿Te lo cobran en dólares?"; la pregunta "¿Cuánto te cobran en dólares?" pide el valor y "¿A cómo está el dólar hoy?" (los dos con decimales) y dice la cuenta: "USD 50 × $4.000 = $200.000". "Es en pesos" vuelve. El campo oculto `moneda` (COP o USD) decide qué se valida; en pesos todo sigue igual. Sale de "Más opciones".
-- Pagar un fijo en dólares abre "¿A cómo está el dólar hoy?" (`ui/tasa-dolar.js`) antes de la cuenta, con la última tasa puesta y los pesos a la vista. Pagar varios (el lote) pide una sola tasa para todos los fijos en dólares, que se puede cambiar. La tasa se pide solo al registrar un cobro, nunca al abrir la app, y sin internet.
-- Cada pago guarda su `montoUSD`, `tasaUSD`, los pesos (`monto`) y el `periodo` que salda (`dolaresDelPago`, `infra/pago-compromiso.js`): un cobro nuevo con otra tasa no recalcula los de antes. La tasa del cobro queda como la que se propone la próxima vez. Reemplaza el ajuste de USD.1 (lo pagado entre el valor en dólares).
-- `infra/dolares.js` reúne leer, convertir y escribir dólares y tasas. Sin migración: los fijos en pesos y los pagos de antes no cambian. SW v939.
-
-### feat(fijos): USD.1, gastos fijos que se cobran en dólares · 2026-12-16
-
-- "En dólares" en "Más opciones" del gasto fijo (en el teléfono, "Agrega si quieres", "¿Te lo cobran en dólares?"): el valor en dólares ("15,99") y a cuánto está el dólar. Con los dos, "¿Cuánto pagas?" dice los pesos.
-- Al pagarlo, lo que de verdad te cobraron ajusta la tasa (lo pagado entre el valor en dólares) y los pesos del mes siguiente (`tasaDeCobroEnDolares`, `infra/pago-compromiso.js`). Solo con un período pagado de una vez; deshacer el pago no devuelve la tasa anterior.
-- La ficha del fijo dice "En dólares: USD 15,99 a $4.000 el dólar". `montoUSD` y `tasaUSD` son opcionales en el fijo; `monto` sigue siendo los pesos y lo demás no cambia. Sin migración.
-- Opción "tasa que tú ajustas" de las tres propuestas (las otras: la TRM automática, que pide un servicio externo, y pesos con margen). SW v938.
-
-> Las entradas del 1 al 9 de diciembre, y cuatro del 16, viven en [`changelog/2026-12.md`](changelog/2026-12.md) (rotaciones forzadas, AHO.4d, ENT.2, GUI.6c, IND.2a, LEC.4c, MEJ.5, OJO.2 y el corpus del lector).
+> Las entradas del 1 al 9 de diciembre, y las del 16, viven en [`changelog/2026-12.md`](changelog/2026-12.md) (rotaciones forzadas, AHO.4d, ENT.2, GUI.6c, IND.2a, LEC.4c, MEJ.5, OJO.2, el corpus del lector y PERF.17).

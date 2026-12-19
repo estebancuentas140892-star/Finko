@@ -224,7 +224,7 @@
 
 - **Objetivo**          : que una versión nueva llegue sin desinstalar la app ni borrar la caché, y sin perder datos. UPD.1 sumó el aviso con botón (solo cuando la recarga automática no era segura) y el resumen de novedades. UPD.3 ([ADR 097](../DECISIONS/097-version-nueva-con-boton.md)) quita la recarga silenciosa: el aviso sale siempre, y Ajustes busca a pedido y repara.
 - **Estado actual**     : **cerrada (2026-10-28, UPD.3)**. `sw-register.js` nunca recarga; avisa. "Acerca de" muestra el número instalado de `CACHE_NAME`.
-- **Verificado contra** : commit de UPD.3 (2026-10-28).
+- **Verificado contra** : commit de PERF.17 (2026-12-19). Antes: UPD.3 (2026-10-28).
 
 **Dónde vive**
 
@@ -256,6 +256,7 @@
 - 2026-08-02 UPD.1: aviso con botón para el caso bloqueado, resumen de novedades una sola vez, `config.ultimaVersionVista` (schema v32).
 - 2026-10-28 UPD.3: aviso siempre, sin recarga silenciosa; "Actualizar app" en Ajustes (buscar y reparar) y número de versión en "Acerca de" (ADR 097).
 - 2026-11-16 UPD.4: `.js` y `.css` con `max-age=0` en `vercel.json`.
+- 2026-12-19 PERF.17: el precache de `install` revalida (`cache: 'no-cache'`) en vez de bajar todo (`reload`): lo que no cambió vuelve como 304.
 
 ---
 

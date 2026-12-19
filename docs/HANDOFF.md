@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-19. Última tarea cerrada: DIC.1, Cuéntale a Finko.
+> Revisado: 2026-12-19. Última tarea cerrada: PERF.17, una versión nueva baja solo lo que cambió.
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,7 +13,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7593/7593 (2026-12-19) |
+| Tests unitarios + integración | 7594/7594 (2026-12-19) |
 | Tests E2E | 998/999 (2026-12-19); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**PERF.17, una versión nueva baja solo lo que cambió - 2026-12-19**
+El precache revalida en vez de bajar todo: de 333 archivos (8,5 MB) por versión a solo los que cambiaron. SW v989.
 
 **LEC, el consejo de cada opción del escáner - 2026-12-19**
 Inicio corto; al tocar "Tomar foto" o "Elegir imagen o PDF" sale su propio consejo antes de abrir la cámara o los archivos. Fuera "no sale a ninguna parte". SW v988.
@@ -36,9 +39,6 @@ Decir el gasto (voz o teclado) y Finko arma la colilla con valor, fecha, categor
 
 **LEC, el NIT de arriba que copia el del pie - 2026-12-19**
 Si el NIT del lugar repite el número del NIT del programa, sale con "Revisa" para corregirlo en la colilla. SW v985.
-
-**LEC, lo leído como colilla y cada dato se cambia - 2026-12-19**
-El resultado del escáner es una colilla como la del gasto; un toque abre la casilla de cada dato y "Listo" lo cambia (lo escrito manda). SW v984.
 
 
 ---

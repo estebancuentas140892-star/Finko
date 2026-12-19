@@ -403,3 +403,26 @@ Los 40 overlays cerrados, con sus formularios, eran ~310 ms: `visibility: hidden
 5. La primera apertura de una hoja que no sea Registrar, "Más" o gasto paga su estilo una vez: entre 4 y 44 ms a 4x, salvo la de reservas (120).
 
 **Validación:** `pnpm test` (`modales.test.js`: despertar antes de preparar y de abrir, idempotente, las tres hojas en idle), lint, E2E en Chromium real (476). La animación de entrada y de salida se muestreó cuadro a cuadro en teléfono y escritorio: igual que antes.
+
+---
+
+## PERF.17 (2026-12-19): la actualización y el arranque, medidos de nuevo
+
+**Por qué.** Pedido general: que la app cargue y corra más rápido sin cambiar funciones. Se midió antes de tocar nada.
+
+**Arranque** (Chromium, Pixel 5, CPU 4x, 3.000 gastos, medianas de 5 a 7 rondas; `pnpm perf:fluidez` ya no corre: el selector de Registrar en el sidebar no aparece, queda para quien lo retome):
+
+| Medida | sin SW | con SW, segunda carga |
+|---|---|---|
+| DOMContentLoaded (ms) | 1.069 a 1.192 | 849 a 967 |
+| bloqueo LoAF (ms) | 422 a 469 | 317 a 352 |
+| recursos pedidos | 250 | 250 |
+
+Del hilo principal (traza, sin SW): estilo y layout ~380 ms, módulos (`v8.evaluateModule`) ~340, HTML ~70, CSS ~36. Compilar JS: 24 ms. El JS propio del arranque suma ~200 ms (`renderAll` 81, avisos 32, rieles 34 por un `clientWidth`). Pesar menos JS (4,8 MB con comentarios) no movería el arranque: compilar es perezoso y barato.
+
+**Lo que se aplicó:** el precache de `install` con `cache: 'no-cache'` en vez de `reload`. Simulado con `python -m http.server` y `CACHE_NAME` subido sin cambiar archivos: antes 333 respuestas 200 (8,5 MB); después 1 de 200 (el SW) y 332 de 304. Tocando `core/state.js`, ese vuelve 200.
+
+**Medido y descartado:**
+
+1. Abrir el caché de la versión una vez en `fetch` en vez de `caches.match()`: DCL 849 y 948 contra 876 y 867. Ruido.
+2. Sacar el sprite de íconos del HTML (267 KB de 407): DCL 1.064 y 1.088 contra 1.153 y 1.189 (~8 %), bloqueo -15 a -40 ms. No se aplicó: `<use>` a un archivo externo tiene fallos conocidos en Safari con degradados y máscaras, y quien usa la app usa iPhone.
