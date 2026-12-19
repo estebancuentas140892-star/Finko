@@ -10,7 +10,7 @@
  *     o los usuarios seguirán viendo la versión vieja.
  */
 
-const CACHE_NAME = 'finko-v988';
+const CACHE_NAME = 'finko-v989';
 
 // ── El lector de documentos (ADR 228 D5) ──────────────────────────────────
 // Tesseract.js, su núcleo, el idioma, pdf.js y jsQR pesan unos 4 MB (más el
@@ -397,16 +397,18 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
       // Core: fallo aquí = install falla = SW no se activa (comportamiento correcto).
-      // `cache: 'reload'` evita servir versiones obsoletas del HTTP cache del browser
-      // o CDN intermedio - fuerza un fetch fresco contra origen al instalar.
+      // `cache: 'no-cache'` (PERF.17) pregunta siempre al origen, así que nunca
+      // sirve una versión vieja del HTTP cache, pero con la copia que ya tiene:
+      // el archivo que no cambió vuelve como 304, sin cuerpo. Con `reload` cada
+      // versión nueva bajaba los ~330 archivos (8,5 MB) aunque cambiaran dos.
       await cache.addAll(
-        CORE_ASSETS.map((url) => new Request(url, { cache: 'reload' })),
+        CORE_ASSETS.map((url) => new Request(url, { cache: 'no-cache' })),
       );
 
       // Opcionales: ignorar individualmente para no bloquear el install.
       await Promise.allSettled(
         OPTIONAL_ASSETS.map((url) =>
-          cache.add(new Request(url, { cache: 'reload' })).catch(() => {
+          cache.add(new Request(url, { cache: 'no-cache' })).catch(() => {
             // Íconos pueden no existir aún; no es crítico para funcionar offline.
           })
         )
