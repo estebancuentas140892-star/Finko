@@ -537,6 +537,16 @@ describe('cualquier cuenta por pagar, por sus rótulos y su código de barras (L
     expect(leer(base.replace('NIT. 13894355-2', 'N 13894355')).nit).toBeNull();
   });
 
+  it('talonario con el número solo en la línea de abajo y la marca del logo en la primera línea', () => {
+    const texto = 'QUIRUEQUIPOS_BD\nAna Prueba\nNit. 41.591.987-8\nFABRICA DE MUEBLES\nFECHA: 28 Septiembre 2012\nFACTURA DE VENTA\n3777\nTOTAL $ 56400\nIMPRESO POR: PEDRO PRUEBA NIT. 35 331 502-3';
+    const r = leer(texto);
+    expect(r.numero).toMatchObject({ valor: '3777', confianza: 'baja' });
+    expect(r.establecimiento).toMatchObject({ valor: 'QUIRUEQUIPOS BD' });
+    expect(r.nit).toMatchObject({ numero: '41591987' });
+    // Sin el NIT del encabezado, el del impresor no se toma.
+    expect(leer(texto.replace('Nit. 41.591.987-8\n', '')).nit).toBeNull();
+  });
+
   it('talonario: la fecha a mano en las casillas "DIA MES AÑO", abajo o al lado', () => {
     expect(leer('FACTURA DE VENTA\nDIA MES AÑO\n02 08 23\nTOTAL $ 92.000', { hoy: '2026-12-19' }).fecha).toMatchObject({ valor: '2023-08-02' });
     expect(leer('DIA MES AÑO 15/11/2026\nTOTAL $ 9.000', { hoy: '2026-12-19' }).fecha).toMatchObject({ valor: '2026-11-15', confianza: 'alta' });
