@@ -36,11 +36,20 @@ const _RX_MONTO_ROTULADO = /\b(?:POR|VALOR(?: DE)?)\s+(\d{1,3}(?:[.,]\d{3})+(?:[
 /** Lo que no es el pago: el saldo que queda o el cupo. */
 const _ANTES_SALDO = /(?:SALDO|DISPONIBLE|CUPO)[^$\d]{0,25}$/;
 
-/** Dónde termina un nombre de comercio o de persona. */
-const _FIN_NOMBRE = String.raw`(?=\s+(?:CON|EL|DESDE|POR|DE TU|DE SU|A LAS|TARJETA|T\.?\s?CRED|T\.?\s?DEB|CTA|CUENTA|REF|REFERENCIA|HORA|FECHA|SI|EN TU|EN SU|A TU|A SU)\b|\s*[,;]|\.\s|\.?$|\s\d{1,2}[:/]|\s\*|\s\d{2}[/.-]\d{2})`;
+/**
+ * Dónde termina un nombre de comercio o de persona: la palabra que sigue en
+ * la frase ("con", "el", "por"), la puntuación, la hora, la fecha, la tarjeta
+ * enmascarada ("*1234") o el cierre que los bancos ponen al final ("¿Dudas?
+ * Llama", "Inquietudes al", "Info en"): `normalizarRotulo` quita los signos
+ * de pregunta, así que el cierre se reconoce por sus palabras.
+ */
+const _FIN_NOMBRE = String.raw`(?=\s+(?:CON|EL|DESDE|POR|DE TU|DE SU|A LAS|TARJETA|T\.?\s?CRED|T\.?\s?DEB|CTA|CUENTA|REF|REFERENCIA|HORA|FECHA|SI|EN TU|EN SU|A TU|A SU|FUE|HA SIDO|APROBAD[AO]|EXITOS[AO]|DUDAS|INQUIETUDES|PREGUNTAS|INFO|INFORMACION|MAS INFO|LLAMA|LLAMANOS|COMUNICATE|CONSULTA|CONSULTAS|SERVILINEA|LINEA DE ATENCION|RECUERDA|GRACIAS|NO RECONOCES)\b|\s*[,;]|\.\s|\.?$|\s\d{1,2}[:/]|\s\*+\d|\s\d{2}[/.-]\d{2})`;
 
-/** Comercio tras "en": "Compraste $45.900 en EXITO COLOMBIA con...". */
-const _RX_EN = new RegExp(String.raw`\bEN\s+(?!(?:TU|SU|LA CUENTA|EFECTIVO|CAJERO)\b)([A-Z0-9&'.\- ]{2,40}?)${_FIN_NOMBRE}`);
+/**
+ * Comercio tras "en": "Compraste $45.900 en EXITO COLOMBIA con...". Admite
+ * "en el comercio X" y el asterisco de las pasarelas ("PAYU*NETFLIX").
+ */
+const _RX_EN = new RegExp(String.raw`\bEN\s+(?:(?:EL\s+)?(?:COMERCIO|ESTABLECIMIENTO)\s+)?(?!(?:TU|SU|LA CUENTA|EFECTIVO|CAJERO)\b)([A-Z0-9&'.*\- ]{2,40}?)${_FIN_NOMBRE}`);
 
 /** Destinatario tras "a": "Transferiste $50.000 a JUAN PEREZ desde...". */
 const _RX_A = new RegExp(String.raw`\bA\s+(?!(?:TU|SU|LAS?|LOS|EL|LA CUENTA|CUENTA|LLAVE)\b)([A-Z][A-Z0-9&'.\- ]{1,40}?)${_FIN_NOMBRE}`);
@@ -76,6 +85,30 @@ const _CATEGORIA_POR_COMERCIO = [
 ];
 
 const _campo = (valor, confianza, linea) => ({ valor, confianza, linea });
+
+/**
+ * Las ciudades que el datáfono le pega al nombre del comercio ("AMAZON COM
+ * BOGOTA", "RAPPI MEDELLIN"). Solo se quitan al final y si queda un nombre.
+ */
+const _CIUDAD_AL_FINAL = /\s+(?:BOGOTA(?:\s+D\.?\s?C\.?)?|BOG|MEDELLIN|MED|CALI|BARRANQUILLA|BQUILLA|CARTAGENA|BUCARAMANGA|PEREIRA|MANIZALES|CUCUTA|IBAGUE|SANTA MARTA|VILLAVICENCIO|PASTO|MONTERIA|NEIVA|ARMENIA|POPAYAN|TUNJA|VALLEDUPAR|SINCELEJO|ENVIGADO|ITAGUI|BELLO|SOACHA|CHIA|RIONEGRO|FLORIDABLANCA|PALMIRA)$/;
+
+/** Las pasarelas que van antes del asterisco: "PAYU*NETFLIX" es Netflix. */
+const _PASARELA = /^(?:PAYU|DLO|DLOCAL|EBANX|MERCADOPAGO|MERCADO PAGO|MP|PAYPAL|EPAYCO|WOMPI|PLACETOPAY|PTP|SQ|GOOGLE|APPLE\.COM\/BILL)\s*\*\s*/;
+
+/**
+ * El comercio como lo escribió el datáfono, sin lo que no es el nombre: la
+ * pasarela antes del asterisco, la ciudad al final y el ".COM" sin punto
+ * ("AMAZON COM" es "AMAZON.COM").
+ *
+ * @param {string} texto Ya normalizado (`normalizarRotulo`).
+ * @returns {string}
+ */
+function _comercio(texto) {
+  let t = String(texto ?? '').trim().replace(_PASARELA, '');
+  const sinCiudad = t.replace(_CIUDAD_AL_FINAL, '');
+  if (sinCiudad.replace(/[^A-Z0-9]/g, '').length >= 2) t = sinCiudad;
+  return t.replace(/\s*\*\s*/g, ' ').replace(/\s(COM|CO)$/, '.$1').trim();
+}
 
 /** "EXITO COLOMBIA" → "Exito Colombia"; un nombre con minúsculas queda igual. */
 function _nombreLegible(texto) {
@@ -161,7 +194,8 @@ export function interpretarMensaje({ texto, hoy = '' }) {
 
   // Después del monto viene el comercio o la persona; si no, se busca en todo.
   const despues = monto ? n.slice(monto.fin) : n;
-  const buscar = (rx) => rx.exec(despues)?.[1] ?? rx.exec(n)?.[1] ?? null;
+  // Un candidato sin letras ("en 1234", la tarjeta) no es un nombre: se sigue buscando.
+  const buscar = (rx) => [rx.exec(despues)?.[1], rx.exec(n)?.[1]].find(v => v && /[A-Z]/.test(v)) ?? null;
   const retiro = /\bRETIR(?:ASTE|O)\b/.test(n);
   const transferencia = /\b(?:TRANSFERISTE|TRANSFERENCIA|ENVIASTE|ENVIO)\b/.test(n);
 
@@ -206,7 +240,8 @@ export function interpretarMensaje({ texto, hoy = '' }) {
     return interp;
   }
   // Un pago "a EPM" es como una compra "en EPM": el nombre es el comercio.
-  const lugar = buscar(_RX_EN) ?? para ?? buscar(_RX_DE);
+  const en = buscar(_RX_EN);
+  const lugar = (en && _comercio(en)) || para || buscar(_RX_DE);
   if (lugar) {
     interp.establecimiento = _campo(_nombreLegible(lugar), 'media', lugar);
     const marca = resolverMarca(lugar);
@@ -232,6 +267,24 @@ export function categoriaDelComercio(nota, gastos = []) {
     .sort((a, b) => String(b.fecha ?? '').localeCompare(String(a.fecha ?? '')));
   if (previos.length) return previos[0].categoria;
   return _CATEGORIA_POR_COMERCIO.find(([rx]) => rx.test(clave))?.[1] ?? null;
+}
+
+/**
+ * La cuenta de la que salió (o a la que entró) el dinero, si el mensaje la
+ * deja clara: la única cuenta activa del banco que escribe ("Banco de Bogota:
+ * Tu compra..." con una sola cuenta del Banco de Bogotá). Con dos cuentas del
+ * mismo banco, o con tarjeta de crédito (sale del cupo, no de una cuenta),
+ * null: la persona la elige en el formulario.
+ *
+ * @param {ReturnType<typeof interpretarMensaje>|null} interp
+ * @param {Array<{ id: string, banco?: string, activa?: boolean }>} cuentas
+ * @returns {string|null} El id de la cuenta.
+ */
+export function cuentaDelMensaje(interp, cuentas = []) {
+  const banco = interp?.banco?.valor;
+  if (!banco || interp.medioPago?.valor === 'tarjeta-credito') return null;
+  const delBanco = (Array.isArray(cuentas) ? cuentas : []).filter(c => c?.activa !== false && c.banco === banco);
+  return delBanco.length === 1 ? delBanco[0].id : null;
 }
 
 /**

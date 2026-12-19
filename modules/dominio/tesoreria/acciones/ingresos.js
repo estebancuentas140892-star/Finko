@@ -318,8 +318,14 @@ function _nuevoIngresoPuntual(el) {
     const form = body.querySelector('#form-ingreso-puntual');
     if (form) {
       // La fecha por defecto es hoy (se puede cambiar). Un mensaje del banco
-      // (ADR 231 D2) manda el monto, la fecha (nunca futura) y de quién.
-      const { monto, fecha, nota } = el?.dataset ?? {};
+      // (ADR 231 D2) manda el monto, la fecha (nunca futura), de quién y, si
+      // el banco que escribe tiene una sola cuenta tuya, esa cuenta.
+      const { monto, fecha, nota, cuentaId } = el?.dataset ?? {};
+      const radioCuenta = cuentaId ? form.querySelector(`input[name="cuentaId"][value="${CSS.escape(cuentaId)}"]`) : null;
+      if (radioCuenta) {
+        radioCuenta.checked = true;
+        radioCuenta.dispatchEvent(new Event('change', { bubbles: true }));
+      }
       const inputFecha = form.querySelector('[name="fecha"]');
       if (inputFecha) inputFecha.value = /^\d{4}-\d{2}-\d{2}$/.test(fecha ?? '') && fecha <= hoy() ? fecha : hoy();
       const inputMonto = form.querySelector('[name="monto"]');

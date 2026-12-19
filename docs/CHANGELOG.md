@@ -20,6 +20,24 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 - Revisadas las demás secciones con ojo en el teléfono: repintan bien.
 - Tests: 2 unitarios y 1 E2E a 393 px que falla sin el arreglo. SW v964.
 
+### fix(documentos): MEJ.4b, el comercio de cualquier banco y la cuenta del banco que escribe · 2026-12-18
+
+[ADR 231](DECISIONS/231-los-pagos-que-avisa-tu-banco.md) (nota "Con el primer mensaje real"), ficha [documentos](contexto/documentos.md). El primer mensaje real de Esteban (Banco de Bogotá, "...en AMAZON COM BOGOTA ¿Dudas? Llama a la Servilinea") dejaba "Lugar: No lo encontré" y el gasto salía de la cuenta con más saldo. Esteban pidió que sirva para todos los bancos.
+- **Dónde termina el comercio:** `normalizarRotulo()` quita "¿?", así que el cierre se reconoce por sus palabras ("Dudas", "Inquietudes", "Info", "Llama", "fue aprobada", "ha sido"). Un candidato sin letras ("en 1234", la tarjeta) no cuenta y se busca en todo el mensaje ("compra en el comercio X por $...").
+- **`_comercio()`** quita la pasarela antes del asterisco (PAYU, dLocal, Mercado Pago, PayPal, Wompi...), la ciudad que el datáfono pega al final (solo si queda un nombre) y le devuelve el punto a ".COM".
+- **`cuentaDelMensaje()`:** la única cuenta activa del banco que escribe va en `data-cuenta-id` al gasto y al ingreso. Con dos cuentas de ese banco o con tarjeta de crédito, la elige la persona.
+- Tests: 14 unitarios nuevos en `mensajes-banco.test.js` (el mensaje real, ocho plantillas de otros bancos, la ciudad sola, la cuenta y los dos formularios). En happy-dom `:checked` lee el atributo: las pruebas miran la propiedad. SW v964 (v962 en la rama; LEC.6a ya usaba v963).
+
+### feat(informes): MEJ.5, tu informe en PDF y en Excel · 2026-12-18
+
+[ADR 233](DECISIONS/233-informes-en-excel-y-pdf.md), ficha [informes](contexto/informes.md) (nueva). Etapa 5 de la nueva etapa de mejoras, punto 11 del pedido. Esteban aprobó "generador propio, sin librerías"; jsPDF queda como plan B y no hizo falta.
+- **Dos puertas, una hoja:** la tarjeta "Tu informe" al final de Análisis (fuera de `#panel-analisis`, así se ve en los tres niveles) y "Descargar un informe", primera fila de "Más opciones" en Ajustes. La hoja pide periodo (cinco opciones, con "Elegir las fechas") y formato, y dice cuántos movimientos trae. No pide el PIN ni se abre en el perfil del niño.
+- **El PDF va elegido de entrada** porque cualquier teléfono lo abre: carta, Helvetica en WinAnsi (lo que no existe se cambia: una flecha por ">", un emoji se quita), el isotipo arriba si el canvas lo puede pintar, tablas que siguen en otra página con sus encabezados y el aviso con "Página X de Y" en cada página.
+- **El Excel** es un ZIP sin comprimir hecho a mano: seis hojas con encabezado fijo, filtros, fechas de Excel, pesos con formato y totales que son fórmulas con su valor ya calculado; el resumen lee los totales de las otras hojas.
+- **Los saldos al inicio y al final** salen del saldo de hoy menos lo que pasó después (ADR 143 D1) y dicen "aproximado" si el periodo empieza antes del 2026-11-15.
+- `filaParaExcel()` sale de `filasDelMesParaExcel()` para que el CSV del mes y el informe digan lo mismo; `descargarArchivo()` sale de `descargarCSV()`.
+- Tests: 30 unitarios (`informes.test.js`: ZIP, libro, PDF y su tabla de referencias, periodos, saldos, deudas, la hoja y las dos descargas) y 9 E2E (PDF con logo, Excel, fechas, Ajustes y anchos de 320 a 430 px con letra al 130 %). `config.test.js` suma la fila. SW v961.
+
 ### feat(documentos): LEC.6a, leer documentos reales · 2026-12-18
 
 [ADR 234](DECISIONS/234-leer-documentos-reales.md), ficha [documentos](contexto/documentos.md). Los primeros documentos reales de Esteban: una foto de notaría ilegible y dos cuentas en PDF que salían como contrato.
@@ -270,4 +288,4 @@ La app no cambia para quien la usa: se va solo código que ninguna pantalla carg
 - En la tarjeta completa de las tarjetas vivas, "Toca un dato para cambiarlo" ya no sale dos veces.
 - [ADR 219](DECISIONS/219-captura-guiada.md) D8. Unitarias 6971/6971, E2E 892/894 (2 saltadas). SW v930.
 
-> Las entradas del 1 al 6 de diciembre viven en [`changelog/2026-12.md`](changelog/2026-12.md) (rotaciones forzadas, AHO.4d, ENT.2, GUI.6c, IND.2a, LEC.4c y OJO.2).
+> Las entradas del 1 al 6 de diciembre viven en [`changelog/2026-12.md`](changelog/2026-12.md) (rotaciones forzadas, AHO.4d, ENT.2, GUI.6c, IND.2a, LEC.4c, MEJ.5 y OJO.2).
