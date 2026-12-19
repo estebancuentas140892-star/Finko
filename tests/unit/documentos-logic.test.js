@@ -547,6 +547,14 @@ describe('cualquier cuenta por pagar, por sus rótulos y su código de barras (L
     expect(leer(texto.replace('Nit. 41.591.987-8\n', '')).nit).toBeNull();
   });
 
+  it('talonario de papelería ("FORMA MULTIUSOS", "COBRO", "REMISIÓN"): el lugar queda vacío', () => {
+    const r = leer('FORMA\nMULTIUSOS\nREGIMEN SIMPLIFICADO\nCOBRO\nREMISIÓN\nPEDIDO\nDIA MES AÑO\n5 Sancocho 45.000 225.000\nTOTAL 6.502.000');
+    expect(r.establecimiento).toBeNull();
+    expect(r.total).toMatchObject({ valor: 6502000 });
+    expect(r.fecha).toBeNull();
+    expect(leer('CUENTA DE COBRO\nTIENDA LA ESQUINA\nTOTAL $ 9.000').establecimiento.valor).toBe('TIENDA LA ESQUINA');
+  });
+
   it('talonario: la fecha a mano en las casillas "DIA MES AÑO", abajo o al lado', () => {
     expect(leer('FACTURA DE VENTA\nDIA MES AÑO\n02 08 23\nTOTAL $ 92.000', { hoy: '2026-12-19' }).fecha).toMatchObject({ valor: '2023-08-02' });
     expect(leer('DIA MES AÑO 15/11/2026\nTOTAL $ 9.000', { hoy: '2026-12-19' }).fecha).toMatchObject({ valor: '2026-11-15', confianza: 'alta' });

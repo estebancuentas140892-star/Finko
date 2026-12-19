@@ -12,6 +12,11 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(documentos): el talonario de papelería no tiene lugar · 2026-12-19
+
+Ficha [documentos](contexto/documentos.md). Una línea hecha solo de palabras de talonario genérico ("FORMA", "MULTIUSOS", "CUENTA DE COBRO", "REMISIÓN", "PEDIDO", `_deTalonarioGenerico()`) no es el nombre del lugar. Si no hay otro, el lugar queda vacío para escribirlo.
+- Tests: 1 unitario. SW v983.
+
 ### fix(documentos): el talonario con el número abajo y la marca del logo · 2026-12-19
 
 Ficha [documentos](contexto/documentos.md).
