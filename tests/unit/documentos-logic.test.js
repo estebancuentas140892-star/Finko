@@ -506,6 +506,28 @@ describe('cualquier cuenta por pagar, por sus rótulos y su código de barras (L
     expect(leer('TIENDA DE PRUEBA\n2026/12/71\nTOTAL 10.800').fecha).toBeNull();
   });
 
+  it('notaría leída por trozos (2026-12-19): NOTARÍA y no el dueño; ni IVA de "Responsable de IVA", ni 172.000 entregados', () => {
+    const r = leer([
+      'NOTARÍA DECIMA',
+      'MEDELLÍN',
+      'FULANO PEREZ GOMEZ',
+      'NIT, 13894355-7',
+      'Resnonsable de IVA - :ct.Ec. 6710',
+      '2026/12/71. 11:55',
+      '1 REGNAC              10,800 +',
+      'sxento ivar           10, 800 N',
+      'TOTAL:            10, 800',
+      'ENTREGADO:             172,000 E',
+      'CAMBIO:                 1,200 £',
+      'ZO 26/12/71 . 11',
+    ].join('\n'), { hoy: '2026-12-19' });
+    expect(r.establecimiento).toMatchObject({ valor: 'NOTARÍA DECIMA', confianza: 'media' });
+    expect(r.nit).toMatchObject({ numero: '13894355' });
+    expect(r.impuestos).toEqual([]);
+    expect(r.entregado).toMatchObject({ valor: 12000 });
+    expect(r.fecha).toMatchObject({ valor: '2026-12-11' });
+  });
+
   it('la palabra del lugar a la que el lector le quitó una letra se devuelve', () => {
     expect(valor(leer('OTARÍA DÉCIMA\nTOTAL 10.800').establecimiento)).toBe('NOTARÍA DÉCIMA');
     expect(valor(leer('DROGUERA SAN JUAN\nTOTAL 10.800').establecimiento)).toBe('DROGUERÍA SAN JUAN');

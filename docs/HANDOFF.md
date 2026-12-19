@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-19. Última tarea cerrada: la notaría en el PC y en el celular (arreglo del lector).
+> Revisado: 2026-12-19. Última tarea cerrada: leer la foto por trozos (lector de recibos).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7473/7473 (2026-12-19) |
-| Tests E2E | 990/991 (2026-12-18); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 7476/7476 (2026-12-19) |
+| Tests E2E | 998/999 (2026-12-19); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**LEC, leer la foto por trozos - 2026-12-19**
+Un tiquete largo se lee en pedazos: de 69 % a 84 % de letras correctas con la foto de la notaría. SW v973.
 
 **LEC, la notaría en el PC y en el celular - 2026-12-19**
 IVA exento, sin euros falsos, lo entregado que cuadra, NOTARÍA con su N y la fecha que el esfero tapó. SW v972.
@@ -36,9 +39,6 @@ El recibo dice cuánto entregaste y el cambio; si quedó en otra cuenta, al guar
 
 **LEC, la factura de la notaría en foto - 2026-12-18**
 El total se cruza con lo entregado menos el cambio, el NIT del programa al pie ya no se toma y la mesa de la orilla se borra antes de leer. SW v967.
-
-**MEJ.6 - recordatorios en el calendario del teléfono, 2026-12-18**
-"Llevar a mi calendario" (Ajustes): los pagos del año con alarma, aun con Finko cerrada ([ADR 237](DECISIONS/237-recordatorios-en-el-calendario-del-telefono.md)). SW v964.
 
 ---
 

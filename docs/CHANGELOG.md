@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(documentos): leer la foto por trozos · 2026-12-19
+
+Ficha [documentos](contexto/documentos.md). Medido con la foto de la notaría y 5 variantes (más chica, más grande, girada 2 grados a cada lado, recortada), contra el texto real del tiquete.
+- **Por trozos** (`trozosParaLeer()`, `_ocrPorTrozos()`): un tiquete largo se lee en pedazos de unas 28 letras de alto, cortados en la fila más limpia. Leído entero, el QR, el CUFE y el esfero le desordenaban las líneas al lector y perdía el encabezado desteñido. Letras correctas: de 69 % a 84 % en promedio; el total bien en 5 de 6 (antes 2) y el lugar en 5 de 6 (antes 0). Mismo tiempo.
+- **Sin mejora clara, no se aplicaron:** el canal verde en vez del gris, agrandar más la letra, umbral fijo, enderezar por perfil de filas y los modos de página 3 y 6. Sus diferencias caben en el ruido de una sola foto.
+- **Lo que el texto nuevo destapó** (`logic.js`, `lector-pesos.js`): "NIT," con coma; el lugar con palabra de tipo ("NOTARÍA") gana al nombre del dueño antes del NIT; "Resnonsable de IVA - Act.Ec. 6710" no es un IVA; una fecha sin rótulo a más de un año es un año mal leído; lo entregado a un dígito del total más el cambio se corrige.
+- Tests: 4 unitarios. SW v973.
+
 ### fix(documentos): la notaría en el PC y en el celular · 2026-12-19
 
 Ficha [documentos](contexto/documentos.md). La misma factura daba otra cosa en el PC: ahí se escaneó la foto comprimida que llega por WhatsApp, no la original de la cámara, y el lector saca otro texto.

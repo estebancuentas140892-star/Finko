@@ -132,6 +132,7 @@ describe('NIT', () => {
   it('lee el NIT y dice si el dígito cuadra', () => {
     expect(leerNit('NIT 800.197.268-4')).toEqual({ numero: '800197268', dv: '4', valido: true });
     expect(leerNit('N.I.T. 860 034 313 7')).toEqual({ numero: '860034313', dv: '7', valido: true });
+    expect(leerNit('NIT, 13894355-2')).toMatchObject({ numero: '13894355', dv: '2' });
     expect(leerNit('NIT: 901.234.567-1')).toEqual({ numero: '901234567', dv: '1', valido: false });
     expect(leerNit('NIT 900123456')).toEqual({ numero: '900123456', dv: null, valido: null });
     expect(leerNit('Tel: 604 444 5566')).toBeNull();

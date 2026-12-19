@@ -597,6 +597,50 @@ export function limpiarParaLeer(gris, ancho, alto) {
   return { gris: estirarPorFranjas(plano, ancho, alto, { franja }), letra, borradas: borradas + 1 };
 }
 
+/** Alto de un trozo, en letras: unas diez líneas de un tiquete. */
+export const TROZO_EN_LETRAS = 28;
+
+/**
+ * Dónde cortar una página larga en trozos para leerlos uno por uno. Leído
+ * entero, un tiquete largo confunde al lector: el QR, el CUFE y un trazo
+ * de esfero le desordenan las líneas y pierde el encabezado desteñido, que
+ * leído solo sale limpio. Se corta en la fila más limpia (menos tinta, sin
+ * contar las orillas) cerca de cada `TROZO_EN_LETRAS` letras de alto, para
+ * no partir una línea. Una página corta queda en un solo trozo.
+ * @param {Uint8Array} gris - ya limpio (la tinta, bajo 128).
+ * @param {number} ancho
+ * @param {number} alto
+ * @param {number} letra
+ * @returns {Array<[number, number]>} pares [desde, hasta) de filas.
+ */
+export function trozosParaLeer(gris, ancho, alto, letra) {
+  const largo = Math.max(1, Math.round(letra * TROZO_EN_LETRAS));
+  if (alto < largo * 1.5) return [[0, alto]];
+  const x0 = Math.floor(ancho * 0.08);
+  const x1 = Math.ceil(ancho * 0.92);
+  const tinta = new Uint32Array(alto);
+  for (let y = 0; y < alto; y++) {
+    let c = 0;
+    for (let x = x0; x < x1; x++) if (gris[y * ancho + x] < 128) c++;
+    tinta[y] = c;
+  }
+  const trozos = [];
+  let desde = 0;
+  while (alto - desde > largo * 1.5) {
+    const centro = desde + largo;
+    const margen = Math.round(largo / 3);
+    let corte = centro;
+    for (let d = 0; d <= margen; d++) {
+      for (const y of [centro - d, centro + d]) if (y > desde && y < alto && tinta[y] < tinta[corte]) corte = y;
+      if (tinta[corte] === 0) break;
+    }
+    trozos.push([desde, corte]);
+    desde = corte;
+  }
+  trozos.push([desde, alto]);
+  return trozos;
+}
+
 /**
  * Cómo le pide el motor a Tesseract que ordene la página: un tiquete
  * (angosto y largo) es una sola columna (modo 4); lo demás, automático (3).

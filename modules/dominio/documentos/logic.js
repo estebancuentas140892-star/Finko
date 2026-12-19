@@ -187,7 +187,7 @@ function _impuestos(lineas) {
   for (let k = 0; k < lineas.length; k++) {
     const l = lineas[k];
     const m = _ROTULO_IMPUESTO.exec(l.n);
-    if (!m || _ROTULO_SUBTOTAL.test(l.n) || /\b(?:EXCLUIDO|NO\s+RESPONSABLE|REGIMEN|RESPONSABLE)\b|XENT[O0]\b|EXENT/.test(l.n)) continue;
+    if (!m || _ROTULO_SUBTOTAL.test(l.n) || /\b(?:EXCLUIDO|NO\s+RESPONSABLE|REGIMEN|RESPONSABLE)\b|XENT[O0]\b|EXENT|ONSABLE|\bA?CT\.?\s?EC\b/.test(l.n)) continue;
     const h = _montoDeLinea(lineas, k, { siguiente: false });
     if (!h) continue;
     const base = m[1].replace(/\s+/g, '');
@@ -254,7 +254,13 @@ function _entregadoYCambio(lineas, total) {
   const entregados = _montosRotulados(lineas, _ROTULO_ENTREGADO);
   const e = (c && entregados.find(x => _cuadra(x.valor - c.valor, t))) ?? entregados[0] ?? null;
   if (e && c) {
-    if (!(c.valor > 0) || c.valor >= e.valor) return nada;
+    if (!(c.valor > 0)) return nada;
+    // Lo entregado con un dígito de más o cambiado ("172,000" por "12,000"):
+    // el total más el cambio a un dígito de lo leído es lo entregado.
+    if (!_cuadra(e.valor - c.valor, t) && _aUnaLetra(String(e.valor), String(t + c.valor))) {
+      return { entregado: _campo(t + c.valor, 'media', e.linea), cambio: _campo(c.valor, 'media', c.linea) };
+    }
+    if (c.valor >= e.valor) return nada;
     const confianza = _cuadra(e.valor - c.valor, t) ? (total.confianza === 'baja' ? 'media' : 'alta') : 'baja';
     return { entregado: _campo(e.valor, confianza, e.linea), cambio: _campo(c.valor, confianza, c.linea) };
   }
@@ -450,6 +456,11 @@ function _fechas(lineas, hoyISO) {
   });
 
   const manana = hoyISO ? _sumarDias(hoyISO, 1) : null;
+  // Sin rótulo y a más de un año no es la fecha de una compra: es un año mal leído ("26/12/71").
+  if (hoyISO) {
+    const lejos = _sumarDias(hoyISO, 366);
+    for (let i = fechas.length - 1; i >= 0; i--) if (!fechas[i].rotulo && fechas[i].iso > lejos) fechas.splice(i, 1);
+  }
   const haceDosAnios = hoyISO ? _sumarDias(hoyISO, -730) : null;
   const puntos = (f) => (f.rotulo ? 3 : 1) + (f.conHora && !f.rotulo ? 1 : 0) - (manana && f.iso > manana ? 2 : 0) - (haceDosAnios && f.iso < haceDosAnios ? 1 : 0);
   let fecha = null;
@@ -551,6 +562,10 @@ function _establecimiento(lineas, kNit = lineas.findIndex(l => leerNit(l.t))) {
   }
   const conSufijo = candidatos.find(({ l }) => _SUFIJO_EMPRESA.test(l.n));
   if (conSufijo) return { establecimiento: _campo(_repararNombre(conSufijo.l.t), 'alta', conSufijo.l.t), marcaId: null };
+  // "NOTARÍA DÉCIMA" arriba y el nombre del dueño antes del NIT: manda el
+  // nombre que dice qué es el lugar.
+  const conTipo = candidatos.find(({ l }) => _PALABRAS_DE_LUGAR.some(w => _sinTilde(_repararNombre(l.t)).includes(_sinTilde(w))));
+  if (conTipo) return { establecimiento: _campo(_repararNombre(conTipo.l.t), 'media', conTipo.l.t), marcaId: null };
   const antesDelNit = candidatos.find(({ k }) => k === kNit - 1);
   if (antesDelNit) return { establecimiento: _campo(_repararNombre(antesDelNit.l.t), 'media', antesDelNit.l.t), marcaId: null };
   return { establecimiento: _campo(_repararNombre(candidatos[0].l.t), 'baja', candidatos[0].l.t), marcaId: null };
