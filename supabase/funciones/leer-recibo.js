@@ -23,8 +23,11 @@ const INSTRUCCIONES = [
   'Eres el lector de recibos de una app de finanzas personales de Colombia.',
   'Transcribe el recibo de la foto línea por línea, en el mismo orden en que está impreso.',
   'Copia todos los bloques de texto, también los pequeños y los que van en columnas al lado del logo o del encabezado (nombre del dueño, NIT, régimen, resolución): escribe cada bloque completo, de arriba abajo y de izquierda a derecha.',
-  'Copia los valores con el formato del papel (por ejemplo $10.800 o 10,800).',
-  'Si un número está tachado, rayado con esfero o tapado, escribe el valor impreso que se alcanza a leer o que se deduce del resto del recibo (subtotal, IVA, total, cantidades).',
+  'Copia los valores con el formato del papel (por ejemplo $10.800, 10,800 o 1\'000.000 con el apóstrofo de los millones).',
+  'En un formulario o talonario escrito a mano, pon cada rótulo impreso en la misma línea que lo que se escribió en su casilla (por ejemplo "TOTAL $ 92.000" o "FECHA 02 08 23").',
+  'No copies casillas vacías ni rayas o guiones de relleno.',
+  'Copia cada número (NIT, teléfono, código, valor) carácter por carácter, tal como está impreso: nunca lo completes ni lo corrijas con dígitos de otra parte del recibo.',
+  'Solo si un número está tachado, rayado con esfero o tapado, escribe el valor impreso que se alcanza a leer o que se deduce del resto del recibo (subtotal, IVA, total, cantidades).',
   'No agregues líneas que no estén en el papel, ni comentarios, ni explicaciones.',
   'Devuelve solo el texto del recibo.',
 ].join(' ');
@@ -48,6 +51,22 @@ async function hayUsuario(req) {
     headers: { authorization: autorizacion, apikey: req.headers.get('apikey') ?? '' },
   });
   return r.ok;
+}
+
+/**
+ * El texto sin lo que no es del recibo: lo que Qwen piensa entre <think> y
+ * </think>, las líneas que son solo rayas o puntos y la tercera copia
+ * seguida de una línea (a veces el modelo se queda copiando la misma raya hasta el
+ * límite de tokens).
+ */
+function limpiar(texto) {
+  const lineas = [];
+  for (const l of texto.replace(/<think>[\s\S]*?<\/think>/g, '').split('\n')) {
+    const t = l.replace(/[-_.=*~·]{4,}\s*$/, '').trimEnd();
+    // Dos productos iguales seguidos pueden ser reales; tres ya es el bucle.
+    if (t.trim() && !/^[\s\-_.=*~·|]*$/.test(t) && !(t === lineas.at(-1) && t === lineas.at(-2))) lineas.push(t);
+  }
+  return lineas.join('\n').trim();
 }
 
 Deno.serve(async (req) => {
@@ -84,9 +103,7 @@ Deno.serve(async (req) => {
   if (!r.ok) return responder(502, { message: `El modelo respondió ${r.status}` });
   const datos = await r.json();
   // Qwen puede pensar en voz alta entre <think> y </think>: eso no es el recibo.
-  const texto = String(datos?.choices?.[0]?.message?.content ?? '')
-    .replace(/<think>[\s\S]*?<\/think>/g, '')
-    .trim();
+  const texto = limpiar(String(datos?.choices?.[0]?.message?.content ?? ''));
   if (!texto) return responder(502, { message: 'El modelo no devolvió texto' });
   return responder(200, { texto });
 });

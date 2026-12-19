@@ -43,7 +43,7 @@ Las tarjetas del tablero, **en orden de valor** desde la poda del 2026-11-13 ([A
 | ID | Título | Sección | Prioridad | Depende de |
 |---|---|---|---|---|
 | MEJ | Nueva etapa de mejoras: MEJ.6 a MEJ.8 (pedido del 2026-12-17) | Transversal | alta | nada |
-| LEC | Lector de recibos y documentos: LEC.6b (pedido del 2026-12-17) | Transversal | alta | LEC.6b: 10 a 20 recibos reales de Esteban |
+| LEC | Lector de recibos y documentos: LEC.6b (pedido del 2026-12-17) | Transversal | alta | LEC.6b: tiempos en teléfono e informe final |
 | NIV | Niveles de experiencia: NIV.2 a NIV.5 (Principiante completo, Avanzado, evolución del patrimonio, sugerir avanzar) | Transversal | alta | nada |
 | ORI.2 | Los dibujos nuevos de Tino (faltan cinco SVG de once; mientras, interinas) | Transversal | media | SVG de Esteban |
 | REV.3b | La app instalada tiene tus datos y la versión publicada (absorbe REV.5) | Transversal | alta | una prueba en un iPhone real y los datos del teléfono de Esteban |
