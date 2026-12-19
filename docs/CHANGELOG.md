@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(documentos): lo impreso de un talonario escrito a mano · 2026-12-19
+
+Ficha [documentos](contexto/documentos.md). Con una factura de restaurante con los montos a mano:
+- **El número** del talonario ("FACTURA DE VENTA" y en la línea de abajo "No. 0309") se toma, con "Revisa".
+- **El lugar:** entre varias líneas que dicen qué es el lugar, gana la que empieza con esa palabra ("Restaurante - Pescadería" y no "AÑA ; Pizzería", que trae un pedazo del logo). Sin comas ni comillas sueltas al final.
+- **Lo escrito a mano** sigue sin leerse sin internet: se probó PaddleOCR y tampoco leyó el total; con internet lo lee la IA (LEC.8).
+- Tests: 1 unitario. SW v975.
+
 ### feat(documentos): leer la foto por trozos y enderezada · 2026-12-19
 
 Ficha [documentos](contexto/documentos.md). Medido con la foto de la notaría y 5 variantes (más chica, más grande, girada 2 grados a cada lado, recortada), contra el texto real del tiquete.

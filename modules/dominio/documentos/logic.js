@@ -555,7 +555,7 @@ function _aUnaLetra(a, b) {
 }
 
 function _repararNombre(t) {
-  return t.replace(/[A-Za-zÁÉÍÓÚÑáéíóúñ]{5,}/g, (p) => {
+  return t.replace(/[\s,;:"'-]+$/, '').replace(/[A-Za-zÁÉÍÓÚÑáéíóúñ]{5,}/g, (p) => {
     const sin = _sinTilde(p);
     const buena = _PALABRAS_DE_LUGAR.find(w => _aUnaLetra(sin, _sinTilde(w)));
     return buena && _sinTilde(buena) !== sin ? buena : p;
@@ -581,7 +581,10 @@ function _establecimiento(lineas, kNit = lineas.findIndex(l => leerNit(l.t))) {
   if (conSufijo) return { establecimiento: _campo(_repararNombre(conSufijo.l.t), 'alta', conSufijo.l.t), marcaId: null };
   // "NOTARÍA DÉCIMA" arriba y el nombre del dueño antes del NIT: manda el
   // nombre que dice qué es el lugar.
-  const conTipo = candidatos.find(({ l }) => _PALABRAS_DE_LUGAR.some(w => _sinTilde(_repararNombre(l.t)).includes(_sinTilde(w))));
+  // Si varias líneas dicen qué es el lugar, la que empieza con esa palabra:
+  // las otras suelen traer pegado un pedazo del logo ("AÑA ; Pizzería").
+  const tipoEn = (t) => { const s = _sinTilde(_repararNombre(t)); return Math.min(..._PALABRAS_DE_LUGAR.map(w => s.indexOf(_sinTilde(w))).filter(i => i >= 0)); };
+  const conTipo = candidatos.filter(({ l }) => tipoEn(l.t) < Infinity).sort((a, b) => (tipoEn(a.l.t) > 0) - (tipoEn(b.l.t) > 0))[0];
   if (conTipo) return { establecimiento: _campo(_repararNombre(conTipo.l.t), 'media', conTipo.l.t), marcaId: null };
   const antesDelNit = candidatos.find(({ k }) => k === kNit - 1);
   if (antesDelNit) return { establecimiento: _campo(_repararNombre(antesDelNit.l.t), 'media', antesDelNit.l.t), marcaId: null };
@@ -614,10 +617,20 @@ function _empresaQueCobra(lineas) {
 const _RX_NUMERO = /\b(?:FACTURA|FACT|TIQUETE|TICKET|RECIBO|DOCUMENTO|REMISION|ORDEN|PEDIDO|TRANSACCION)\b[^:\n]*?(?:\bNO\b|\bNRO\b|\bNUMERO\b|N°|Nº|#|:)\.?\s*:?\s*([A-Z]{0,6}-?\d[\d-]{2,})/;
 const _RX_NUMERO_SOLO = /^(?:NO|NRO|N°|Nº|NUMERO)\.?\s*:?\s*([A-Z]{0,6}-?\d[\d-]{2,})\b/;
 
+// Talonario impreso: "FACTURA DE VENTA" en una línea y "No. 0309" en la
+// de abajo, al lado de los teléfonos.
+const _RX_FACTURA_SOLA = /\bFACTURA\s+DE\s+VENTA\b/;
+const _RX_NUMERO_SUELTO = /(?:^|\s)(?:NO|NRO|N°|Nº)\.?\s*:?\s*(\d{3,8})\b/;
+
 function _numero(lineas) {
   for (const l of lineas) {
     const m = _RX_NUMERO.exec(l.n) ?? _RX_NUMERO_SOLO.exec(l.n);
     if (m) return _campo(m[1], 'media', l.t);
+  }
+  const k = lineas.findIndex(l => _RX_FACTURA_SOLA.test(l.n));
+  for (const l of k >= 0 ? lineas.slice(k + 1, k + 3) : []) {
+    const m = _RX_NUMERO_SUELTO.exec(l.n);
+    if (m) return _campo(m[1], 'baja', l.t);
   }
   return null;
 }
