@@ -54,3 +54,21 @@ La clave de Groq es un secreto de la Edge Function (`GROQ_API_KEY`), nunca en el
 - **Requisito en el panel:** "Allow anonymous sign-ins" encendido (Authentication > Sign In / Providers). Si está apagado, la IA no lee y lee Tesseract, como antes.
 - **Descartadas:** abrir la función a la clave pública (cualquiera que lea el código de la app gastaría el cupo sin el límite por IP) y exigir cuenta con correo (la persona tendría que registrarse para leer un recibo).
 - **Privacidad:** la sección 4.6 de la política dice ahora que la foto sale con internet. La re-aceptación queda para la revisión jurídica (LEG).
+
+---
+
+## Sin internet: un modelo de visión en el teléfono, probado y descartado (2026-12-19)
+
+Pedido: sumar una IA abierta y pequeña que lea en el teléfono sin internet, "siempre y cuando no afecte la experiencia de usuario y la app no se vuelva lenta". Se midió con transformers.js (la misma librería que correría en el navegador) sobre cuatro fotos reales (notaría impresa con esfero, Cañaflecha, Quiruequipos y la forma multiusos, las tres a mano) y dos versiones malas de la notaría (comprimida como WhatsApp y girada).
+
+| Modelo (q4/q8) | Descarga | Totales bien | Nota |
+|---|---|---|---|
+| Florence-2 base | ~180 MB | 0 de 4 | notaría "10.000", lo demás ilegible |
+| SmolVLM 256M y 500M | 250-490 MB | 0 de 4 | se acercan ("9200", "6.502") sin acertar |
+| Granite Docling 258M | ~310 MB | 0 de 2 | entra en bucle |
+| LFM2.5-VL 450M | ~350 MB | 0 de 3 | notaría "10.000 €" |
+| Qwen3.5 0,8B | ~700 MB | 1 de 4 | lee la notaría completa (2 de 3 versiones); la de WhatsApp entra en bucle; a mano falla |
+
+Tiempo de Qwen3.5 0,8B por recibo en un servidor de 4 núcleos: 55 s; con un solo hilo, 98 s. En Safari la app no tiene aislamiento de origen (COOP/COEP), así que el motor corre en un hilo y en WASM, más lento que eso: varios minutos por recibo en un iPhone, y 700 MB en la memoria de una pestaña que iOS cierra antes.
+
+**Decisión:** no se suma. Los modelos que caben en el teléfono no leen mejor que Tesseract, y el único que sí lee lo impreso no cumple la condición (700 MB y minutos por foto). Sin internet sigue Tesseract con su aviso (D1). Se revisa si aparece un modelo de menos de 300 MB que lea la notaría completa, o si Safari corre estos modelos con WebGPU a velocidad útil.

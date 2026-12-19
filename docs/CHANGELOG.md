@@ -20,6 +20,10 @@ Ficha [transversal](contexto/transversal.md) (aviso de actualización), cifras e
 - **Medido y descartado:** abrir el caché de la versión una vez en `fetch` (sin diferencia fuera del ruido) y sacar el sprite de íconos del HTML (2/3 del archivo, ~8 % del arranque a 4x, pero `<use>` externo tiene fallos conocidos en Safari con degradados).
 - Tests: 1 unitario (`sw-precache.test.js`). SW v989.
 
+### docs(documentos): IA pequeña sin internet, probada y descartada · 2026-12-19
+
+[ADR 241](DECISIONS/241-leer-recibos-con-ia-abierta.md), sección nueva. Seis modelos abiertos que corren en el navegador (Florence-2, SmolVLM 256M y 500M, Granite Docling, LFM2.5-VL 450M, Qwen3.5 0,8B) sobre cuatro fotos reales: los que caben en el teléfono no aciertan ningún total; Qwen3.5 0,8B lee lo impreso pero pesa 700 MB y tarda minutos por foto en un iPhone. No se suma: sin internet sigue Tesseract. Sin cambios de código.
+
 ### feat(documentos): el consejo de cada opción del escáner · 2026-12-19
 
 Ficha [documentos](contexto/documentos.md).
