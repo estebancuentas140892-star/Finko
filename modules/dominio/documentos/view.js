@@ -68,6 +68,9 @@ export const MENSAJES_ERROR = Object.freeze({
 });
 
 /** Consejo para cada problema de calidad de la foto (`imagen.js`). */
+/** Antes de tomar la foto: de qué depende que Finko lea bien. */
+export const CONSEJO_FOTO = 'Para que Finko lea bien, la foto debe verse lo más legible posible: el recibo derecho y estirado, con buena luz y sin sombras, llenando la foto y nítido. Mejor la foto original que una reenviada por WhatsApp, que llega con menos calidad.';
+
 export const CONSEJOS_CALIDAD = Object.freeze({
   pequena: 'La imagen es muy pequeña: acércate para que el recibo llene la foto.',
   oscura: 'La foto quedó oscura: busca más luz o enciende el flash.',
@@ -333,6 +336,7 @@ export function htmlInicioEscaner({ descargado, guardados = 0 }) {
     <div class="escaner escaner--inicio" data-escaner-estado="inicio">
       <div class="escaner__tino">${htmlTinoSol('factura', { tamano: 88 })}</div>
       <p class="escaner__lead">Toma una foto del recibo o elige un archivo. Finko lo lee aquí, en tu teléfono: no sale a ninguna parte.</p>
+      <p class="escaner__nota" data-escaner-consejo>${CONSEJO_FOTO}</p>
       <div class="escaner__acciones">
         <button class="btn btn-primary escaner__boton" type="button" data-action="escanear-elegir" data-fuente="camara">
           ${icon('camara')}<span>Tomar foto</span>

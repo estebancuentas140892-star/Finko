@@ -93,6 +93,12 @@ describe('htmlInicioEscaner()', () => {
     expect(d.textContent).toMatch(/no sale a ninguna parte/);
   });
 
+  it('antes de la foto dice cómo tomarla para que se lea bien', () => {
+    const consejo = div(htmlInicioEscaner({ descargado: true })).querySelector('[data-escaner-consejo]').textContent;
+    expect(consejo).toMatch(/lo más legible posible/);
+    expect(consejo).toMatch(/WhatsApp/);
+  });
+
   it('avisa de la primera descarga solo si falta el lector', () => {
     expect(div(htmlInicioEscaner({ descargado: true })).querySelector('[data-escaner-primera-vez]')).toBeNull();
     expect(div(htmlInicioEscaner({ descargado: false })).querySelector('[data-escaner-primera-vez]').textContent)

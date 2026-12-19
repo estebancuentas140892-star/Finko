@@ -31,7 +31,7 @@
 
 import {
   tamanoParaLeer, aGrises, rangoDeLuz, estirarContraste, evaluarCalidad, zonaDelPapel, limpiarParaLeer, modoDePagina,
-  escalaPorLetra,
+  escalaPorLetra, trozosParaLeer, inclinacion, INCLINACION_MINIMA,
 } from './imagen.js';
 import { leerSesion, leerReciboEnLaNube } from '../../infra/nube.js';
 
@@ -373,7 +373,7 @@ function _prepararParaLeer(fuente) {
  * LEC.6a: el papel recortado (si la foto trae fondo) y limpio, en un canvas
  * propio para el OCR. Se dibuja otra vez desde la foto original: recortar
  * el canvas ya achicado perdería detalle.
- * @returns {{ canvas: HTMLCanvasElement, modo: '3'|'4' }}
+ * @returns {{ canvas: HTMLCanvasElement, modo: '3'|'4', trozos: Array<[number, number]> }}
  */
 function _limpiarParaOcr(fuente, { gris, ancho, alto }) {
   const original = _dimensiones(fuente);
@@ -409,7 +409,58 @@ function _limpiarParaOcr(fuente, { gris, ancho, alto }) {
     img.data[i + 3] = 255;
   }
   ctx.putImageData(img, 0, 0);
-  return { canvas: c, modo: modoDePagina(medida.ancho, medida.alto) };
+  return {
+    canvas: c,
+    modo: modoDePagina(medida.ancho, medida.alto),
+    trozos: trozosParaLeer(limpio, medida.ancho, medida.alto, hecho.limpio.letra),
+  };
+}
+
+/**
+ * Un trozo de la página en su propio canvas, enderezado si su texto viene
+ * inclinado (`inclinacion`): el lector pierde letras en líneas torcidas.
+ */
+function _enderezado(canvas, y0, y1) {
+  const ancho = canvas.width;
+  const alto = y1 - y0;
+  const trozo = _canvas(ancho, alto);
+  const ctx = trozo.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(canvas, 0, y0, ancho, alto, 0, 0, ancho, alto);
+  const grados = inclinacion(aGrises(ctx.getImageData(0, 0, ancho, alto).data), ancho, alto);
+  if (Math.abs(grados) < INCLINACION_MINIMA) return trozo;
+  const derecho = _canvas(ancho, alto);
+  const c2 = derecho.getContext('2d');
+  c2.fillStyle = '#fff';
+  c2.fillRect(0, 0, ancho, alto);
+  c2.translate(ancho / 2, alto / 2);
+  c2.rotate((-grados * Math.PI) / 180);
+  c2.drawImage(trozo, -ancho / 2, -alto / 2);
+  _soltar(trozo);
+  return derecho;
+}
+
+/**
+ * Lee la página trozo por trozo (`trozosParaLeer`) y une el texto. La
+ * confianza es la de cada trozo, pesada por su alto; el avance sigue de
+ * corrido de un trozo al siguiente.
+ */
+async function _ocrPorTrozos({ canvas, modo, trozos }, alProgreso, senal) {
+  if (trozos.length <= 1) return _ocrDeCanvas(canvas, alProgreso, senal, { modo });
+  const textos = [];
+  let peso = 0;
+  for (let n = 0; n < trozos.length; n++) {
+    const [y0, y1] = trozos[n];
+    const trozo = _enderezado(canvas, y0, y1);
+    try {
+      const avance = p => alProgreso?.({ ...p, avance: p.etapa === 'leyendo' ? (n + p.avance) / trozos.length : p.avance });
+      const r = await _ocrDeCanvas(trozo, avance, senal, { modo });
+      textos.push(r.texto.replace(/\n+$/, ''));
+      peso += r.confianza * (y1 - y0);
+    } finally {
+      _soltar(trozo);
+    }
+  }
+  return { texto: `${textos.join('\n')}\n`, confianza: Math.round(peso / Math.max(1, canvas.height)) };
 }
 
 function _soltar(canvas) {
@@ -478,7 +529,7 @@ async function _leerImagen(archivo, alProgreso, senal) {
     limpio = _limpiarParaOcr(fuente, preparado);
     fuente.close?.();
     _soltar(preparado.canvas);
-    const { texto, confianza } = await _ocrDeCanvas(limpio.canvas, alProgreso, senal, { modo: limpio.modo });
+    const { texto, confianza } = await _ocrPorTrozos(limpio, alProgreso, senal);
     return { fuente: 'imagen', lector: 'telefono', sinIa, texto, confianza, qr, vista, calidad: preparado.calidad, paginas: 1 };
   } finally {
     fuente.close?.();

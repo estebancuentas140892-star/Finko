@@ -597,6 +597,95 @@ export function limpiarParaLeer(gris, ancho, alto) {
   return { gris: estirarPorFranjas(plano, ancho, alto, { franja }), letra, borradas: borradas + 1 };
 }
 
+/** Alto de un trozo, en letras: unas diez líneas de un tiquete. */
+export const TROZO_EN_LETRAS = 28;
+
+/**
+ * Dónde cortar una página larga en trozos para leerlos uno por uno. Leído
+ * entero, un tiquete largo confunde al lector: el QR, el CUFE y un trazo
+ * de esfero le desordenan las líneas y pierde el encabezado desteñido, que
+ * leído solo sale limpio. Se corta en la fila más limpia (menos tinta, sin
+ * contar las orillas) cerca de cada `TROZO_EN_LETRAS` letras de alto, para
+ * no partir una línea. Una página corta queda en un solo trozo.
+ * @param {Uint8Array} gris - ya limpio (la tinta, bajo 128).
+ * @param {number} ancho
+ * @param {number} alto
+ * @param {number} letra
+ * @returns {Array<[number, number]>} pares [desde, hasta) de filas.
+ */
+export function trozosParaLeer(gris, ancho, alto, letra) {
+  const largo = Math.max(1, Math.round(letra * TROZO_EN_LETRAS));
+  if (alto < largo * 1.5) return [[0, alto]];
+  const x0 = Math.floor(ancho * 0.08);
+  const x1 = Math.ceil(ancho * 0.92);
+  const tinta = new Uint32Array(alto);
+  for (let y = 0; y < alto; y++) {
+    let c = 0;
+    for (let x = x0; x < x1; x++) if (gris[y * ancho + x] < 128) c++;
+    tinta[y] = c;
+  }
+  const trozos = [];
+  let desde = 0;
+  while (alto - desde > largo * 1.5) {
+    const centro = desde + largo;
+    const margen = Math.round(largo / 3);
+    let corte = centro;
+    for (let d = 0; d <= margen; d++) {
+      for (const y of [centro - d, centro + d]) if (y > desde && y < alto && tinta[y] < tinta[corte]) corte = y;
+      if (tinta[corte] === 0) break;
+    }
+    trozos.push([desde, corte]);
+    desde = corte;
+  }
+  trozos.push([desde, alto]);
+  return trozos;
+}
+
+/** Hasta cuántos grados se endereza un trozo, y desde cuántos vale la pena. */
+export const INCLINACION_MAXIMA = 8;
+export const INCLINACION_MINIMA = 0.75;
+
+/**
+ * Cuántos grados está inclinado el texto de un trozo: el ángulo en que sus
+ * líneas, proyectadas de lado, quedan más apretadas (suma de cuadrados de
+ * la tinta por fila). Solo cuenta el centro (60 % del ancho): las orillas
+ * traen fondo. Positivo: las líneas bajan hacia la derecha. Se mide por
+ * trozo porque un papel doblado no tiene una sola inclinación.
+ * @param {Uint8Array} gris - ya limpio (la tinta, bajo 128).
+ * @param {number} ancho
+ * @param {number} alto
+ * @returns {number} grados, en pasos de 0,25.
+ */
+export function inclinacion(gris, ancho, alto) {
+  const x0 = Math.floor(ancho * 0.2);
+  const x1 = Math.ceil(ancho * 0.8);
+  const xs = [];
+  const ys = [];
+  for (let y = 0; y < alto; y++) {
+    for (let x = x0; x < x1; x += 2) if (gris[y * ancho + x] < 128) { xs.push(x - x0); ys.push(y); }
+  }
+  if (xs.length < 50) return 0;
+  const largo = alto + (x1 - x0) + 2;
+  const filas = new Float64Array(largo * 2);
+  const medir = (grados) => {
+    const r = (grados * Math.PI) / 180;
+    const co = Math.cos(r);
+    const si = Math.sin(r);
+    filas.fill(0);
+    for (let i = 0; i < xs.length; i++) filas[Math.round(ys[i] * co - xs[i] * si) + largo]++;
+    let v = 0;
+    for (let i = 0; i < filas.length; i++) v += filas[i] * filas[i];
+    return v;
+  };
+  let mejor = 0;
+  let mejorV = medir(0);
+  for (let g = -INCLINACION_MAXIMA; g <= INCLINACION_MAXIMA; g += 0.25) {
+    const v = medir(g);
+    if (v > mejorV * 1.0001) { mejorV = v; mejor = g; }
+  }
+  return mejor;
+}
+
 /**
  * Cómo le pide el motor a Tesseract que ordene la página: un tiquete
  * (angosto y largo) es una sola columna (modo 4); lo demás, automático (3).

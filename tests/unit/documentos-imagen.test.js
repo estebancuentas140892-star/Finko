@@ -19,7 +19,7 @@ import { describe, it, expect } from 'vitest';
 import {
   factorDeEscala, tamanoParaLeer, aGrises, rangoDeLuz, estirarContraste, evaluarCalidad,
   LADO_OBJETIVO, LADO_AGRANDADO, AGRANDAR_MAXIMO,
-  umbralDeOtsu, zonaDelPapel, tintaLocal, trazosQueEstorban, aplanarLuz, estirarPorFranjas, limpiarParaLeer, fondoEnLaOrilla,
+  umbralDeOtsu, zonaDelPapel, tintaLocal, trazosQueEstorban, aplanarLuz, estirarPorFranjas, limpiarParaLeer, fondoEnLaOrilla, trozosParaLeer, TROZO_EN_LETRAS,
   escalaPorLetra, modoDePagina, LETRA_IDEAL, AGRANDAR_LETRA_MAXIMO,
 } from '../../modules/dominio/documentos/imagen.js';
 
@@ -274,6 +274,27 @@ describe('fondoEnLaOrilla()', () => {
     const r = limpiarParaLeer(g, 200, 240);
     const oscurasEnLaOrilla = Array.from({ length: 240 }, (_, y) => r.gris[y * 200 + 10]).filter(v => v < 128).length;
     expect(oscurasEnLaOrilla).toBe(0);
+  });
+});
+
+describe('trozosParaLeer()', () => {
+  it('una página corta se lee entera', () => {
+    const g = gris(200, 300, (x, y) => (letra(x, y, 20, 0) ? 30 : 250));
+    expect(trozosParaLeer(g, 200, 300, 12)).toEqual([[0, 300]]);
+  });
+
+  it('un tiquete largo se corta en filas sin tinta, sin partir una línea', () => {
+    const alto = 12 * TROZO_EN_LETRAS * 4;
+    // Líneas de 12 px cada 24 px: las filas 12 a 23 de cada 24 están limpias.
+    const g = gris(200, alto, (x, y) => (letra(x, y, 20, 0) && x < 180 ? 30 : 250));
+    const trozos = trozosParaLeer(g, 200, alto, 12);
+    expect(trozos.length).toBeGreaterThan(2);
+    expect(trozos[0][0]).toBe(0);
+    expect(trozos.at(-1)[1]).toBe(alto);
+    for (let i = 1; i < trozos.length; i++) {
+      expect(trozos[i][0]).toBe(trozos[i - 1][1]);
+      expect(trozos[i][0] % 24).toBeGreaterThanOrEqual(12);
+    }
   });
 });
 

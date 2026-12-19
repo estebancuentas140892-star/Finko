@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-19. Última tarea cerrada: LEC.8, leer recibos con IA abierta cuando hay internet.
+> Revisado: 2026-12-19. Última tarea cerrada: leer la foto por trozos (lector de recibos).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7477/7477 (2026-12-19) |
-| Tests E2E | 990/991 (2026-12-18); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 7483/7483 (2026-12-19) |
+| Tests E2E | 998/999 (2026-12-19); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**LEC, leer la foto por trozos y enderezada - 2026-12-19**
+Un tiquete largo se lee en pedazos enderezados: de 70 % a 83 % de letras correctas y el lugar bien en 6 de 6 versiones de la foto de la notaría. SW v974.
 
 **LEC.8, leer recibos con IA abierta - 2026-12-19**
 Con internet y sesión, la foto la lee Qwen3.8-27B (gratis en Groq) desde Supabase; sin conexión, Tesseract. Falta publicar la función con su clave. [ADR 241](DECISIONS/241-leer-recibos-con-ia-abierta.md), SW v973.
@@ -37,8 +40,6 @@ El PDF de "Tu informe" con forma de extracto, también por mes desde Movimientos
 **LEC.7 - lo entregado y el cambio, 2026-12-18**
 El recibo dice cuánto entregaste y el cambio; si quedó en otra cuenta, al guardar el gasto se ofrece pasarlo (ADR 228 D11). SW v968.
 
-**LEC, la factura de la notaría en foto - 2026-12-18**
-El total se cruza con lo entregado menos el cambio, el NIT del programa al pie ya no se toma y la mesa de la orilla se borra antes de leer. SW v967.
 
 ---
 
