@@ -639,6 +639,16 @@ function _repararNombre(t) {
   });
 }
 
+// Lo impreso en un talonario de papelería ("FORMA MULTIUSOS", "CUENTA DE
+// COBRO", "REMISIÓN", "PEDIDO"): no dice de qué lugar es.
+const _PALABRAS_DE_TALONARIO = new Set(['FORMA', 'FORMATO', 'MULTIUSOS', 'MULTIUSO', 'CUENTA', 'DE', 'COBRO', 'REMISION', 'PEDIDO',
+  'COTIZACION', 'ORDEN', 'COMPRA', 'RECIBO', 'CAJA', 'COMPROBANTE', 'EGRESO', 'INGRESO', 'VALE', 'NOTA', 'CONTADO', 'CREDITO', 'Y']);
+
+function _deTalonarioGenerico(n) {
+  const palabras = _sinTilde(n).match(/[A-Z]+/g) ?? [];
+  return palabras.length > 0 && palabras.every(p => _PALABRAS_DE_TALONARIO.has(p));
+}
+
 function _establecimiento(lineas, kNit = lineas.findIndex(l => leerNit(l.t))) {
   const limite = Math.min(lineas.length, kNit >= 0 ? kNit + 1 : 6, 8);
   const candidatos = [];
@@ -646,7 +656,7 @@ function _establecimiento(lineas, kNit = lineas.findIndex(l => leerNit(l.t))) {
     const l = lineas[k];
     const letras = (l.t.match(/[A-Za-zÁÉÍÓÚÑáéíóúñ]/g) ?? []).length;
     const visibles = l.t.replace(/\s/g, '').length;
-    if (letras < 4 || letras / visibles < 0.7 || _NO_NOMBRE.test(l.n) || /\bFACTUR/.test(l.n) || _pareceRuido(l.n)) continue;
+    if (letras < 4 || letras / visibles < 0.7 || _NO_NOMBRE.test(l.n) || /\bFACTUR/.test(l.n) || _pareceRuido(l.n) || _deTalonarioGenerico(l.n)) continue;
     candidatos.push({ l, k });
   }
   if (!candidatos.length) return { establecimiento: null, marcaId: null };
