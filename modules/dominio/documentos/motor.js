@@ -561,7 +561,7 @@ async function _leerPdf(archivo, alProgreso, senal) {
         }
       }
       const confianza = Math.round(lecturas.reduce((s, l) => s + l.confianza, 0) / Math.max(1, lecturas.length));
-      return { fuente: 'pdf-imagen', texto: lecturas.map(l => l.texto).join('\n\n'), confianza, qr, vista, calidad, paginas };
+      return { fuente: 'pdf-imagen', lector: 'telefono', texto: lecturas.map(l => l.texto).join('\n\n'), confianza, qr, vista, calidad, paginas };
     } finally {
       _soltar(primera);
     }

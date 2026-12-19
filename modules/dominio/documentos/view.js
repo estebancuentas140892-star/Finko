@@ -79,14 +79,15 @@ export const CONSEJOS_CALIDAD = Object.freeze({
 export const CONFIANZA_DUDOSA = 60;
 
 /**
- * LEC.8: por qué esta foto la leyó el lector del teléfono y no la IA. Se
- * dice siempre, aunque la lectura salga bien: puede tener más errores. Sin
- * sesión no se dice: las cuentas son solo por invitación (ADR 096) y el
- * aviso regañaría a quien no puede crear una.
+ * LEC.8: lo que leyó el lector propio (Tesseract) lo dice siempre, aunque
+ * la lectura salga bien: aún está en prueba y se equivoca más que la IA.
  */
-export const AVISOS_SIN_IA = Object.freeze({
-  'sin-red': 'Sin internet, leyó el lector del teléfono y puede tener más errores. Revisa cada dato.',
-  fallo: 'La lectura con IA no respondió, así que leyó el lector del teléfono y puede tener más errores. Revisa cada dato.',
+export const AVISO_LECTOR_PROPIO = 'Esta factura o recibo lo leyó el lector propio de Finko, que aún está en prueba. Revisa bien los datos.';
+
+/** LEC.8: por qué no leyó la IA, cuando vale la pena decirlo. */
+export const MOTIVOS_SIN_IA = Object.freeze({
+  'sin-red': 'No hay internet.',
+  fallo: 'La lectura con IA no respondió.',
 });
 
 /**
@@ -94,13 +95,14 @@ export const AVISOS_SIN_IA = Object.freeze({
  * todo se ve bien. Los problemas de la foto solo se dicen cuando la lectura
  * de verdad salió floja, para no regañar por una foto que sí se leyó.
  *
- * @param {{ texto?: string, confianza?: number|null, sinIa?: string|null, calidad?: { problemas?: string[] }|null }} lectura
+ * @param {{ texto?: string, confianza?: number|null, lector?: string, sinIa?: string|null, calidad?: { problemas?: string[] }|null }} lectura
  * @returns {string[]}
  */
 export function avisosDeLectura(lectura) {
-  const sinIa = AVISOS_SIN_IA[lectura?.sinIa];
   const resto = _avisosDelTexto(lectura);
-  return sinIa ? [sinIa, ...resto] : resto;
+  if (lectura?.lector !== 'telefono') return resto;
+  const propio = [MOTIVOS_SIN_IA[lectura.sinIa], AVISO_LECTOR_PROPIO].filter(Boolean).join(' ');
+  return [propio, ...resto];
 }
 
 function _avisosDelTexto(lectura) {

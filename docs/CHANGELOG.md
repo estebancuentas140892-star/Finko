@@ -12,6 +12,10 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(documentos): LEC.8, el aviso del lector propio · 2026-12-19
+
+[ADR 241](DECISIONS/241-leer-recibos-con-ia-abierta.md) D1. Todo lo que lee Tesseract (foto o PDF escaneado) avisa que lo leyó el lector propio, aún en prueba, también sin sesión; con el motivo delante si no hubo internet o la IA no respondió. SW v975 (v974 queda para el PR del lector por trozos).
+
 ### feat(documentos): LEC.8, leer recibos con IA abierta cuando hay internet · 2026-12-19
 
 [ADR 241](DECISIONS/241-leer-recibos-con-ia-abierta.md) (supera el D1 del 228 para fotos), ficha [documentos](contexto/documentos.md).

@@ -22,7 +22,7 @@
 
 import { describe, it, expect } from 'vitest';
 import {
-  avisosDeLectura, AVISOS_SIN_IA, textoDeProgreso, porcentajeDeProgreso, htmlInicioEscaner, htmlLeyendo,
+  avisosDeLectura, AVISO_LECTOR_PROPIO, textoDeProgreso, porcentajeDeProgreso, htmlInicioEscaner, htmlLeyendo,
   htmlResultado, htmlErrorEscaner, MENSAJES_ERROR, CONSEJOS_CALIDAD, CONFIANZA_DUDOSA,
   horaLegible, nitLegible, filasDelDocumento, htmlElegirDeuda, htmlElegirFijo, htmlRevisarFijo, fechaDelPagoFijo,
   TIPOS_DOCUMENTO, MENSAJES_GUARDAR, datosParaGuardar, nombreDelDocumento, detalleDelDocumento,
@@ -42,12 +42,13 @@ describe('avisosDeLectura()', () => {
     expect(avisosDeLectura(BUENA)).toEqual([]);
   });
 
-  it('LEC.8: sin internet o si la IA falló, lo dice primero aunque la lectura salga bien', () => {
-    expect(avisosDeLectura({ ...BUENA, sinIa: 'sin-red' })).toEqual([AVISOS_SIN_IA['sin-red']]);
-    expect(avisosDeLectura({ ...BUENA, sinIa: 'sin-sesion' })).toEqual([]);
-    expect(avisosDeLectura({ ...BUENA, sinIa: 'fallo' })[0]).toMatch(/no respondió/);
-    const floja = avisosDeLectura({ texto: ' ', confianza: 10, sinIa: 'sin-red' });
-    expect(floja[0]).toBe(AVISOS_SIN_IA['sin-red']);
+  it('LEC.8: lo que leyó el lector propio lo avisa siempre, con el motivo si lo hay', () => {
+    expect(avisosDeLectura({ ...BUENA, lector: 'telefono', sinIa: 'sin-sesion' })).toEqual([AVISO_LECTOR_PROPIO]);
+    expect(avisosDeLectura({ ...BUENA, lector: 'telefono', sinIa: 'sin-red' })).toEqual([`No hay internet. ${AVISO_LECTOR_PROPIO}`]);
+    expect(avisosDeLectura({ ...BUENA, lector: 'telefono', sinIa: 'fallo' })[0]).toMatch(/^La lectura con IA no respondió\. Esta factura/);
+    expect(avisosDeLectura({ ...BUENA, lector: 'ia' })).toEqual([]);
+    const floja = avisosDeLectura({ texto: ' ', confianza: 10, lector: 'telefono' });
+    expect(floja[0]).toBe(AVISO_LECTOR_PROPIO);
     expect(floja[1]).toMatch(/No encontré texto/);
   });
 
