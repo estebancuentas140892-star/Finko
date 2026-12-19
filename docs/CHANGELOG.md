@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(tesoreria): OJO.2, el ojo de Mis cuentas tapa en el teléfono · 2026-12-18
+
+[ADR 166](DECISIONS/166-un-ojo-por-seccion.md), ficha [mis-cuentas](contexto/mis-cuentas.md). Reportado desde un iPhone: el ojo se encendía y los saldos seguían a la vista.
+- **Causa:** bajo 1024 px el ojo es el del encabezado (`bloque-saldo-visibilidad`), que guarda y llama a `renderAll()`. Mis cuentas no estaba en los renders registrados, así que la sección no se repintaba. Pasaba en cualquier teléfono, no solo iPhone; en escritorio el ojo del hero tiene su propia acción y funcionaba.
+- **También tapa** "Reparte tus $X", el monto de cada grupo y la tarjeta del 4x1000 (lo que costó y los gastos que lo causan), que quedaban sin máscara aun con la sección repintada.
+- Revisadas las demás secciones con ojo en el teléfono: repintan bien.
+- Tests: 2 unitarios y 1 E2E a 393 px que falla sin el arreglo. SW v964.
+
 ### fix(documentos): MEJ.4b, el comercio de cualquier banco y la cuenta del banco que escribe · 2026-12-18
 
 [ADR 231](DECISIONS/231-los-pagos-que-avisa-tu-banco.md) (nota "Con el primer mensaje real"), ficha [documentos](contexto/documentos.md). El primer mensaje real de Esteban (Banco de Bogotá, "...en AMAZON COM BOGOTA ¿Dudas? Llama a la Servilinea") dejaba "Lugar: No lo encontré" y el gasto salía de la cuenta con más saldo. Esteban pidió que sirva para todos los bancos.
@@ -280,4 +288,4 @@ La app no cambia para quien la usa: se va solo código que ninguna pantalla carg
 - En la tarjeta completa de las tarjetas vivas, "Toca un dato para cambiarlo" ya no sale dos veces.
 - [ADR 219](DECISIONS/219-captura-guiada.md) D8. Unitarias 6971/6971, E2E 892/894 (2 saltadas). SW v930.
 
-> Las entradas del 1 al 6 de diciembre viven en [`changelog/2026-12.md`](changelog/2026-12.md) (rotaciones forzadas, AHO.4d, ENT.2, GUI.6c, IND.2a, LEC.4c y MEJ.5).
+> Las entradas del 1 al 6 de diciembre viven en [`changelog/2026-12.md`](changelog/2026-12.md) (rotaciones forzadas, AHO.4d, ENT.2, GUI.6c, IND.2a, LEC.4c, MEJ.5 y OJO.2).

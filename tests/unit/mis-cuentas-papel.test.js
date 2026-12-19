@@ -329,6 +329,35 @@ describe('MCD.1a: "Reparte tus $X" en una fila (ADR 210 D1)', () => {
   });
 });
 
+describe('El ojo de Mis cuentas tapa el ingreso y el 4x1000 (ADR 166)', () => {
+  const hoyIso = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  };
+
+  it('"Reparte tus $X" y los montos por grupo no muestran la cifra real', () => {
+    document.body.innerHTML = '<div id="ingresos-distribucion"></div>';
+    S.config.ocultarPorSeccion = { tesoreria: true };
+    S.cuentas = [cuenta(), efectivo()];
+    S.ingresos = [{ id: 'i1', descripcion: 'Salario', monto: 3_000_000, frecuencia: 'Mensual', activo: true }];
+    renderDistribucionIngreso();
+    const card = document.querySelector('#ingresos-distribucion .distribuir-card');
+    expect(card.querySelector('.distribuir-card__title').textContent).toBe('Reparte tus $••••••');
+    card.querySelectorAll('.distribuir-card__monto').forEach(m => expect(m.textContent).toBe('••••'));
+    expect(card.textContent).not.toMatch(/\$\s?\d/);
+  });
+
+  it('el 4x1000 estimado y los gastos que lo causan van tapados', () => {
+    document.body.innerHTML = '<div id="tesoreria-gmf"></div>';
+    S.config.ocultarPorSeccion = { tesoreria: true };
+    S.cuentas = [cuenta({ id: 'a', nombre: 'Davivienda Corriente', banco: 'Davivienda', tipo: 'Corriente', aplica4x1000: true })];
+    S.gastos = [{ id: 'g1', cuentaId: 'a', monto: 500_000, fecha: hoyIso() }];
+    renderGMFIndicador();
+    expect(document.querySelector('.gmf-insight__title').textContent).toBe('4x1000 estimado este mes: ••••');
+    expect(document.querySelector('.gmf-insight__desc').textContent).toBe('Por •••• en gastos desde Davivienda.');
+  });
+});
+
 describe('MCD.1b: la ficha de la cuenta es su papel (ADR 210 D6)', () => {
   it('"Guardado aquí": el fondo está dentro del saldo; la meta ya salió, con su espacio (GUA.1)', () => {
     S.metas = [{ id: 'm1', nombre: 'Viaje a la playa', montoActual: 300_000, guardadoEn: { cuentaId: 'c1', lugar: 'separado', espacio: 'bancolombia-bolsillo', bolsillo: 'Viaje' } }];
