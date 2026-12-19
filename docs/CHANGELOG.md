@@ -12,6 +12,11 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(documentos): la fecha en las casillas DIA MES AÑO · 2026-12-19
+
+Ficha [documentos](contexto/documentos.md). En un talonario la fecha va a mano en casillas bajo "DIA MES AÑO" ("02 08 23"): `_fechaEnCasillas()` la lee en la misma línea o en la de abajo, con año de 2 o 4 cifras, y también en orden AÑO MES DIA. Cuenta como fecha con rótulo. Una fecha imposible (31 de febrero) se descarta.
+- Tests: 1 unitario. SW v979.
+
 ### fix(documentos): la notaría en el celular y copiar el texto leído · 2026-12-19
 
 Ficha [documentos](contexto/documentos.md). El celular leyó "TOTAL 13,800" y "ENTREGADO 17,000" en un tiquete de 10.800 pagado con 12.000.
