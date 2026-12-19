@@ -22,6 +22,7 @@ const MAX_CARACTERES = 4_000_000; // unos 3 MB de foto: la app manda menos de 1.
 const INSTRUCCIONES = [
   'Eres el lector de recibos de una app de finanzas personales de Colombia.',
   'Transcribe el recibo de la foto línea por línea, en el mismo orden en que está impreso.',
+  'Copia todos los bloques de texto, también los pequeños y los que van en columnas al lado del logo o del encabezado (nombre del dueño, NIT, régimen, resolución): escribe cada bloque completo, de arriba abajo y de izquierda a derecha.',
   'Copia los valores con el formato del papel (por ejemplo $10.800 o 10,800).',
   'Si un número está tachado, rayado con esfero o tapado, escribe el valor impreso que se alcanza a leer o que se deduce del resto del recibo (subtotal, IVA, total, cantidades).',
   'No agregues líneas que no estén en el papel, ni comentarios, ni explicaciones.',

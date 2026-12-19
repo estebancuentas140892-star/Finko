@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(documentos): el talonario con el número abajo y la marca del logo · 2026-12-19
+
+Ficha [documentos](contexto/documentos.md).
+- **El número** solo en la línea de abajo de "FACTURA DE VENTA" ("3777") se toma, con "Revisa".
+- **La marca del logo:** una sola palabra en la primera línea ("QUIRUEQUIPOS_BD") manda sobre el nombre del dueño junto al NIT. El guion bajo pasa a espacio.
+- **La IA** (`supabase/funciones/leer-recibo.js`): copia todos los bloques, también los pequeños y las columnas al lado del logo (dueño, NIT, régimen). Rige al desplegar la función.
+- Tests: 1 unitario. SW v982.
+
 ### fix(documentos): el NIT del lugar y no el del programa · 2026-12-19
 
 Ficha [documentos](contexto/documentos.md). Una factura trae el NIT del lugar arriba y el de quien hizo el programa al pie ("Facturación por computador ... Fulano, NIT ...").

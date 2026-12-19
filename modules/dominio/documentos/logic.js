@@ -631,7 +631,8 @@ function _soloTipoDeLugar(t) {
 }
 
 function _repararNombre(t) {
-  return t.replace(/[\s,;:"'-]+$/, '').replace(/[A-Za-zÁÉÍÓÚÑáéíóúñ]{5,}/g, (p) => {
+  // "QUIRUEQUIPOS_BD": el guion bajo del logo es un espacio.
+  return t.replace(/_+/g, ' ').replace(/[\s,;:"'-]+$/, '').replace(/[A-Za-zÁÉÍÓÚÑáéíóúñ]{5,}/g, (p) => {
     const sin = _sinTilde(p);
     const buena = _PALABRAS_DE_LUGAR.find(w => _aUnaLetra(sin, _sinTilde(w)));
     return buena && _sinTilde(buena) !== sin ? buena : p;
@@ -669,6 +670,10 @@ function _establecimiento(lineas, kNit = lineas.findIndex(l => leerNit(l.t))) {
     const elegido = nombre || conTipo;
     return { establecimiento: _campo(_repararNombre(elegido.l.t), 'media', elegido.l.t), marcaId: null };
   }
+  // Una sola palabra en la primera línea es la marca del logo ("QUIRUEQUIPOS_BD"):
+  // manda sobre el nombre del dueño que va junto al NIT.
+  const marca = candidatos.find(({ k, l }) => k === 0 && l.t.trim().split(/\s+/).length === 1);
+  if (marca && kNit > 1) return { establecimiento: _campo(_repararNombre(marca.l.t), 'media', marca.l.t), marcaId: null };
   const antesDelNit = candidatos.find(({ k }) => k === kNit - 1);
   if (antesDelNit) return { establecimiento: _campo(_repararNombre(antesDelNit.l.t), 'media', antesDelNit.l.t), marcaId: null };
   return { establecimiento: _campo(_repararNombre(candidatos[0].l.t), 'baja', candidatos[0].l.t), marcaId: null };
@@ -712,7 +717,8 @@ function _numero(lineas) {
   }
   const k = lineas.findIndex(l => _RX_FACTURA_SOLA.test(l.n));
   for (const l of k >= 0 ? lineas.slice(k + 1, k + 3) : []) {
-    const m = _RX_NUMERO_SUELTO.exec(l.n);
+    // "No. 0309" al lado de otros datos, o el número solo en su línea ("3777").
+    const m = _RX_NUMERO_SUELTO.exec(l.n) ?? /^\s*(\d{3,8})\s*$/.exec(l.n);
     if (m) return _campo(m[1], 'baja', l.t);
   }
   return null;
