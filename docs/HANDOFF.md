@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7354/7354 (2026-12-18) |
-| Tests E2E | 982/983 (2026-12-18); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 7375/7375 (2026-12-18) |
+| Tests E2E | 988/990 (2026-12-18); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -26,10 +26,23 @@
 ## 2. Últimas 5 tareas cerradas
 
 **ETP.1 - gastos fijos por etapas, 2026-12-18**
-Pausar, reactivar y un último pago en la ficha del fijo ([ADR 235](DECISIONS/235-gastos-fijos-por-etapas.md)). Sigue ETP.2. SW v965.
+Pausar, reactivar y un último pago en la ficha del fijo ([ADR 236](DECISIONS/236-gastos-fijos-por-etapas.md)). Sigue ETP.2. SW v965.
+
+**MES.1 - cada mes empieza limpio, 2026-12-18**
+"Tu ingreso" muestra solo lo del mes; Gastos y la pantalla pasan solos al mes nuevo ([ADR 235](DECISIONS/235-cada-mes-empieza-limpio.md)). SW v964.
+
+**OJO.2 - el ojo de Mis cuentas tapa en el teléfono, 2026-12-18**
+El ojo del encabezado no repintaba la sección; ahora tapa saldos, ingreso a repartir y 4x1000 (ADR 166). SW v964.
+
+**MEJ.4b - el comercio de cualquier banco, 2026-12-18**
+Con el primer mensaje real: el comercio antes de "¿Dudas?", sin pasarela ni ciudad, y el gasto sale de la cuenta del banco que escribe (ADR 231). SW v964.
+
+**MEJ.5 - tu informe en PDF y en Excel, 2026-12-18**
+Un periodo en PDF o en Excel con fórmulas, desde Análisis o Ajustes ([ADR 233](DECISIONS/233-informes-en-excel-y-pdf.md)). SW v961.
 
 **LEC.6a - leer documentos reales, 2026-12-18**
 Limpiar la foto antes de leer y entender cualquier cuenta por su código o sus rótulos ([ADR 234](DECISIONS/234-leer-documentos-reales.md)). SW v963.
+
 
 **LEC.5b - el documento unido al movimiento, 2026-12-18**
 Al registrar desde un recibo, el documento se guarda (casilla marcada) y el movimiento lo abre con "Ver el documento" (ADR 232 D6). SW v960.
@@ -37,14 +50,11 @@ Al registrar desde un recibo, el documento se guarda (casilla marcada) y el movi
 **MEJ.4 - los pagos que avisa tu banco, 2026-12-18**
 Pegar o compartir (Android) el mensaje del banco: Finko propone el gasto o el ingreso, sin IA ni nube ([ADR 231](DECISIONS/231-los-pagos-que-avisa-tu-banco.md)). SW v959.
 
-**LEC.5a - guardar documentos en el teléfono, 2026-12-18**
-Guardar un documento sin registrar nada; "Tus documentos" para verlo, descargarlo o borrarlo ([ADR 232](DECISIONS/232-guardar-documentos-en-el-telefono.md)). SW v960.
-
 ---
 
 ## 3. Qué sigue
 
-- **Fase actual:** post-v1.0. **Nueva etapa de mejoras** (tarjeta MEJ en [`board/transversal.md`](board/transversal.md)): sigue MEJ.5, informes; MEJ.4 se afina con mensajes reales. **Lector de recibos** (LEC): LEC.6a lee documentos reales; siguen LEC.7, lo entregado y el cambio, y LEC.6b, informe final.
+- **Fase actual:** post-v1.0. **Nueva etapa de mejoras** (tarjeta MEJ en [`board/transversal.md`](board/transversal.md)): sigue MEJ.6, recordatorios; MEJ.4 se afina con mensajes reales. **Lector de recibos** (LEC): LEC.6a lee documentos reales; siguen LEC.7, lo entregado y el cambio, y LEC.6b, informe final.
 - **Niveles** (tarjeta NIV, [ADR 230](DECISIONS/230-niveles-de-experiencia.md)): siguen NIV.2 a NIV.5.
 - **Captura guiada** ([ADR 219](DECISIONS/219-captura-guiada.md)): GUI.1 a GUI.5b, GUI.6 y GUI.7 cerradas; sigue GUI.5c (la categoría nueva de un gasto); GUI.0 y GUI.8 esperan un iPhone y el Redmi reales ([`board/transversal.md`](board/transversal.md)).
 - **Un teclado para cada dato, formularios de Ahorro y dónde lo guardas** ([ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md), [216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md), [217](DECISIONS/217-donde-lo-guardas-por-entidad.md)): aplicados enteros; falta un iPhone y el Redmi al 115 %.

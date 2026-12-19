@@ -32,7 +32,7 @@
 
 #### MEJ - Nueva etapa de mejoras (pedido de Esteban del 2026-12-17)
 - Prioridad  : alta
-- Estado     : MEJ.1 a MEJ.4 cerradas (2026-12-17 y 18, [ADR 226](../DECISIONS/226-proteger-y-arrancar-bien.md), [227](../DECISIONS/227-primera-cuenta-e-ingresos.md), [229](../DECISIONS/229-tu-letra-y-tus-categorias.md) y [231](../DECISIONS/231-los-pagos-que-avisa-tu-banco.md)); siguen MEJ.5 a MEJ.8, una a la vez, cada una con su ADR
+- Estado     : MEJ.1 a MEJ.5 cerradas (2026-12-17 y 18, [ADR 226](../DECISIONS/226-proteger-y-arrancar-bien.md), [227](../DECISIONS/227-primera-cuenta-e-ingresos.md), [229](../DECISIONS/229-tu-letra-y-tus-categorias.md), [231](../DECISIONS/231-los-pagos-que-avisa-tu-banco.md) y [233](../DECISIONS/233-informes-en-excel-y-pdf.md)); siguen MEJ.6 a MEJ.8, una a la vez, cada una con su ADR
 - Área       : ambos
 - Objetivo   : las mejoras del pedido, en el orden del plan aprobado (documento "Finko: auditoría y plan de la nueva etapa de mejoras", cinco decisiones aprobadas en una tarjeta).
 - Secciones  : varias, según la etapa
@@ -40,10 +40,9 @@
 - Depende de : nada
 - Modelo     : capacidad alta, esfuerzo medio
 - Qué falta  :
-  1. MEJ.5 Informes: Excel y después PDF con generador propio, marcados como generados por Finko y no como extracto del banco.
-  2. MEJ.6 Recordatorios: archivo de calendario (.ics) con fecha, hora, concepto, repetición y aviso previo; MEJ.6b, Web Push por Supabase solo con cuenta en la nube (reabre el ADR 066 D1).
-  3. MEJ.7 Adjuntos: fotos y documentos en el teléfono (IndexedDB) para gastos, deudas y cuentas, sobre el almacén de documentos del escáner de recibos si ya está hecho (una sola base); la nube, con tope por persona, después (ADR nuevo).
-  4. MEJ.8 Pulido visual: íconos e indicadores con Tino al frente; el texto que no cabe se desplaza solo, con movimiento reducido.
+  1. MEJ.6 Recordatorios: archivo de calendario (.ics) con fecha, hora, concepto, repetición y aviso previo; MEJ.6b, Web Push por Supabase solo con cuenta en la nube (reabre el ADR 066 D1).
+  2. MEJ.7 Adjuntos: fotos y documentos en el teléfono (IndexedDB) para gastos, deudas y cuentas, sobre el almacén de documentos del escáner de recibos si ya está hecho (una sola base); la nube, con tope por persona, después (ADR nuevo).
+  3. MEJ.8 Pulido visual: íconos e indicadores con Tino al frente; el texto que no cabe se desplaza solo, con movimiento reducido.
 
 #### LEC - Lector de recibos y documentos (pedido de Esteban del 2026-12-17)
 - Prioridad  : alta
@@ -72,7 +71,7 @@
   2. NIV.3 Avanzado: flujo de caja de seis meses, nivel de endeudamiento y variación por categoría, en un panel de Análisis con enlace desde Inicio (D9); el lenguaje técnico explicado (D8). Ajustes deja de decir "por ahora ves lo mismo que en Intermedio".
   3. NIV.4 Evolución del patrimonio: una foto mensual guardada desde que se publique (bump de schema); antes no hay datos que mostrar.
   4. NIV.5 Finko sugiere avanzar de nivel, sin cambiarlo solo.
-- No duplicar: los informes avanzados son MEJ.5.
+- No duplicar: el informe en PDF y Excel ya existe (MEJ.5, [ADR 233](../DECISIONS/233-informes-en-excel-y-pdf.md)); NIV.3 no arma otro.
 
 #### ORI.2 - Los dibujos nuevos de Tino (ADR 215 D7)
 - Prioridad  : media

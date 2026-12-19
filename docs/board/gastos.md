@@ -20,7 +20,7 @@ El detalle completo de las tres rebanadas (plan por pasos, tabla de prioridad de
 - Prioridad  : media
 - Estado     : pendiente
 - Área       : ambos
-- Objetivo   : una pausa que se repite cada año (las vacaciones de julio del transporte escolar) y el último pago en el formulario de alta del fijo ([ADR 235](../DECISIONS/235-gastos-fijos-por-etapas.md), Consecuencias).
+- Objetivo   : una pausa que se repite cada año (las vacaciones de julio del transporte escolar) y el último pago en el formulario de alta del fijo ([ADR 236](../DECISIONS/236-gastos-fijos-por-etapas.md), Consecuencias).
 - Secciones  : Gastos (Fijos), ficha del gasto fijo
 - Depende de : nada
 - Modelo     : capacidad media, esfuerzo medio

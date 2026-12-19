@@ -1,5 +1,5 @@
 /**
- * etapas-fijo.test.js - ETP.1 (ADR 235): pausar, saltar un pago, reactivar y
+ * etapas-fijo.test.js - ETP.1 (ADR 236): pausar, saltar un pago, reactivar y
  * el último pago de un gasto fijo, desde su ficha en el teléfono.
  */
 
@@ -13,7 +13,7 @@ const fijo = { id: 'f1', tipo: 'fijo', descripcion: 'Transporte escolar', catego
 
 const fijoGuardado = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('fk_v1')).compromisos.find(c => c.id === 'f1'));
 
-test.describe('Gastos fijos por etapas (ETP.1, ADR 235)', () => {
+test.describe('Gastos fijos por etapas (ETP.1, ADR 236)', () => {
   test.use({ viewport: { width: 393, height: 740 } });
 
   test('pausar hasta reactivarlo lo pasa a "En pausa"; reactivar lo devuelve', async ({ page }) => {

@@ -199,7 +199,7 @@ function _fechasDelFijo(c) {
 }
 
 /**
- * "Pausar o terminar" en la ficha del fijo (ETP.1, ADR 235 D3 a D6): la
+ * "Pausar o terminar" en la ficha del fijo (ETP.1, ADR 236 D3 a D6): la
  * etapa de hoy y su acción a la mano (reactivar, saltar el próximo pago),
  * las pausas que vienen con "Quitar" y, plegado, pausar por fechas y el
  * último pago. Los campos se leen al tocar el botón, desde su sección.
@@ -553,7 +553,7 @@ export function htmlDetalleFijo(c, { prefijoMes }) {
     }).join('')}
     </ul>`;
 
-  // ETP.1 (ADR 235 D2): en pausa o terminado no hay pago que registrar.
+  // ETP.1 (ADR 236 D2): en pausa o terminado no hay pago que registrar.
   const registrar = pagado || etapaDelFijo(c, hoy()).estado !== 'activo' ? '' : `
     <button type="button" class="btn btn-primary ficha-fijo__registrar detalle-fila__accion" data-dom="compromisos"
             data-action="registrar-abrir" data-target-action="agenda-marcar-pagado-fijo" data-id="${id}" data-mes="${_esc(prefijoMes)}">Registrar el pago de ${_esc(mes)}</button>`;

@@ -484,7 +484,7 @@ function _renderFijoItem(compromiso, oculto, prefijoMes, atrasos) {
   const monto = Number(compromiso.monto) || 0;
   const montoTxt = oculto ? SALDO_MASCARA_CUENTA : f(monto);
 
-  // ETP.1 (ADR 235 D2): en pausa o terminado, el chip lo dice y no se marca.
+  // ETP.1 (ADR 236 D2): en pausa o terminado, el chip lo dice y no se marca.
   const enPausa = !Number.isInteger(atrasos.get(compromiso.id)) && etapaDelFijo(compromiso, hoy()).estado !== 'activo';
   const pagado = enPausa || estadoPagoMes(S.gastos ?? [], compromiso, prefijoMes) === 'completo';
   const { clase: chipClase, label: diasLabel } = enPausa
@@ -842,7 +842,7 @@ function _renderPorUrgencia(items, oculto, atrasos, prefijoMes) {
   const saldadas = g.saldadas.map(c =>
     fila(c, _subtituloSaldada(fechaUltimoAbono(S.gastos ?? [], c.id)), 'ok', 0, false));
 
-  // ETP.1 (ADR 235 D2): los fijos en pausa o terminados, al final y sin círculo.
+  // ETP.1 (ADR 236 D2): los fijos en pausa o terminados, al final y sin círculo.
   const pausados = _grupoPorPagar('pausa', 'En pausa', g.pausados.map(c =>
     _renderFila(c, { estado: textoEtapaFijo(c), tono: '', monto: 0, accion: false, oculto, prefijoMes, sinTipo: lente === 'fijo', pausa: true })));
 
@@ -905,7 +905,7 @@ function _renderPorUrgencia(items, oculto, atrasos, prefijoMes) {
 }
 
 /**
- * La etapa de un fijo en una frase (ETP.1, ADR 235 D2): la dicen la ficha y
+ * La etapa de un fijo en una frase (ETP.1, ADR 236 D2): la dicen la ficha y
  * la fila de "En pausa". '' si está activo y sin último pago.
  * @param {import('../../../core/state.js').Compromiso} c
  * @returns {string}
@@ -942,7 +942,7 @@ function _agruparPorUrgencia(items, atrasos, prefijoMes) {
   for (const c of items) {
     if (esDeuda(c.tipo) && (Number(c.saldoTotal) || 0) <= 0) g.saldadas.push(c);
     else if (estadoPagoMes(S.gastos ?? [], c, prefijoMes) === 'completo') g.pagado.push(c);
-    // ETP.1 (ADR 235 D2): en el mes en curso, un fijo en pausa o terminado
+    // ETP.1 (ADR 236 D2): en el mes en curso, un fijo en pausa o terminado
     // sin nada vencido va aparte: no falta, pero se ve para reactivarlo.
     else if (esActual && c.tipo === 'fijo' && !Number.isInteger(atrasos.get(c.id))
       && etapaDelFijo(c, hoy()).estado !== 'activo') g.pausados.push(c);

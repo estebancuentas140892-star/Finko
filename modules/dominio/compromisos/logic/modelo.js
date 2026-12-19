@@ -140,7 +140,7 @@ export function calcularCompromisoMensual(compromiso, hoyISO = _isoLocal(new Dat
   if (esDeuda(compromiso.tipo)) {
     return Number(compromiso.cuotaMensual) || 0;
   }
-  // ETP.1 (ADR 235 D7): un fijo en pausa o terminado hoy no cuesta este mes.
+  // ETP.1 (ADR 236 D7): un fijo en pausa o terminado hoy no cuesta este mes.
   if (etapaDelFijo(compromiso, hoyISO).estado !== 'activo') return 0;
   const factor = FACTOR_MENSUAL[compromiso.frecuencia] ?? 0;
   return (compromiso.monto ?? 0) * factor;

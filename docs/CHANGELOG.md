@@ -14,7 +14,7 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(gastos): ETP.1, gastos fijos por etapas · 2026-12-18
 
-[ADR 235](DECISIONS/235-gastos-fijos-por-etapas.md), ficha [gastos-fijos](contexto/gastos-fijos.md). Pedido directo: el transporte escolar de enero a junio, Netflix un mes sin pagar, pausar y reactivar sin borrar el fijo.
+[ADR 236](DECISIONS/236-gastos-fijos-por-etapas.md), ficha [gastos-fijos](contexto/gastos-fijos.md). Pedido directo: el transporte escolar de enero a junio, Netflix un mes sin pagar, pausar y reactivar sin borrar el fijo.
 - **Dos campos opcionales en el fijo, sin migración:** `fechaFin` y `pausas` (`hasta` null es "hasta que lo reactives"). El motor (`ocurrenciasEnMes`) los filtra junto al primer pago: el Calendario, lo vencido, los avisos y la distribución dejan de ver esos días sin cambios propios.
 - **"Pausar o terminar" en la ficha del fijo:**
   - "Saltar el pago del X": una pausa de un día, el del próximo vencimiento.
@@ -24,6 +24,40 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 - **Por pagar:** el fijo en pausa o terminado va al grupo "En pausa", sin círculo, y no suma a lo que falta. Lo vencido antes de la pausa se sigue debiendo. `calcularCompromisoMensual` da 0 ese mes (suscripciones, Análisis, plan de deudas).
 - **La X de la hoja** queda encima del papel al desplazar la ficha (como en la ficha de la meta).
 - Tests: 23 unitarios (`etapas-fijo`, `etapas-fijo-vista`) y 2 E2E (`etapas-fijo`); `a11y-gastos` revisa la sección desplegada. SW v965 (v964 queda para PR 14).
+
+### fix(tesoreria): MES.1, cada mes empieza limpio · 2026-12-18
+
+[ADR 235](DECISIONS/235-cada-mes-empieza-limpio.md), ficha [mis-cuentas](contexto/mis-cuentas.md). En diciembre seguían a la vista los ingresos de noviembre.
+- **"Tu ingreso" va por mes:** los ingresos de una vez de meses anteriores salen de Mis cuentas y quedan a un toque, "Ver meses anteriores en Movimientos", en los dos anchos. Lo fechado en un mes futuro se queda. Acota el ADR 098 D7.
+- **El reloj del bloque Gastos ya no se queda en el mes viejo** (`infra/mes-bloque.js`): con la app abierta de un mes a otro, vuelve solo al mes corriente.
+- **Al volver a la app en otro mes, se repinta todo** (`vigilarCambioDeMes`, sobre `visibilitychange` y `pageshow`), sin temporizador.
+- Tests: 10 unitarios nuevos; se ajustaron 4 que daban por hecho una lista con todos los meses. SW v964.
+
+### fix(tesoreria): OJO.2, el ojo de Mis cuentas tapa en el teléfono · 2026-12-18
+
+[ADR 166](DECISIONS/166-un-ojo-por-seccion.md), ficha [mis-cuentas](contexto/mis-cuentas.md). Reportado desde un iPhone: el ojo se encendía y los saldos seguían a la vista.
+- **Causa:** bajo 1024 px el ojo es el del encabezado (`bloque-saldo-visibilidad`), que guarda y llama a `renderAll()`. Mis cuentas no estaba en los renders registrados, así que la sección no se repintaba. Pasaba en cualquier teléfono, no solo iPhone; en escritorio el ojo del hero tiene su propia acción y funcionaba.
+- **También tapa** "Reparte tus $X", el monto de cada grupo y la tarjeta del 4x1000 (lo que costó y los gastos que lo causan), que quedaban sin máscara aun con la sección repintada.
+- Revisadas las demás secciones con ojo en el teléfono: repintan bien.
+- Tests: 2 unitarios y 1 E2E a 393 px que falla sin el arreglo. SW v964.
+
+### fix(documentos): MEJ.4b, el comercio de cualquier banco y la cuenta del banco que escribe · 2026-12-18
+
+[ADR 231](DECISIONS/231-los-pagos-que-avisa-tu-banco.md) (nota "Con el primer mensaje real"), ficha [documentos](contexto/documentos.md). El primer mensaje real de Esteban (Banco de Bogotá, "...en AMAZON COM BOGOTA ¿Dudas? Llama a la Servilinea") dejaba "Lugar: No lo encontré" y el gasto salía de la cuenta con más saldo. Esteban pidió que sirva para todos los bancos.
+- **Dónde termina el comercio:** `normalizarRotulo()` quita "¿?", así que el cierre se reconoce por sus palabras ("Dudas", "Inquietudes", "Info", "Llama", "fue aprobada", "ha sido"). Un candidato sin letras ("en 1234", la tarjeta) no cuenta y se busca en todo el mensaje ("compra en el comercio X por $...").
+- **`_comercio()`** quita la pasarela antes del asterisco (PAYU, dLocal, Mercado Pago, PayPal, Wompi...), la ciudad que el datáfono pega al final (solo si queda un nombre) y le devuelve el punto a ".COM".
+- **`cuentaDelMensaje()`:** la única cuenta activa del banco que escribe va en `data-cuenta-id` al gasto y al ingreso. Con dos cuentas de ese banco o con tarjeta de crédito, la elige la persona.
+- Tests: 14 unitarios nuevos en `mensajes-banco.test.js` (el mensaje real, ocho plantillas de otros bancos, la ciudad sola, la cuenta y los dos formularios). En happy-dom `:checked` lee el atributo: las pruebas miran la propiedad. SW v964 (v962 en la rama; LEC.6a ya usaba v963).
+
+### feat(informes): MEJ.5, tu informe en PDF y en Excel · 2026-12-18
+
+[ADR 233](DECISIONS/233-informes-en-excel-y-pdf.md), ficha [informes](contexto/informes.md) (nueva). Etapa 5 de la nueva etapa de mejoras, punto 11 del pedido. Esteban aprobó "generador propio, sin librerías"; jsPDF queda como plan B y no hizo falta.
+- **Dos puertas, una hoja:** la tarjeta "Tu informe" al final de Análisis (fuera de `#panel-analisis`, así se ve en los tres niveles) y "Descargar un informe", primera fila de "Más opciones" en Ajustes. La hoja pide periodo (cinco opciones, con "Elegir las fechas") y formato, y dice cuántos movimientos trae. No pide el PIN ni se abre en el perfil del niño.
+- **El PDF va elegido de entrada** porque cualquier teléfono lo abre: carta, Helvetica en WinAnsi (lo que no existe se cambia: una flecha por ">", un emoji se quita), el isotipo arriba si el canvas lo puede pintar, tablas que siguen en otra página con sus encabezados y el aviso con "Página X de Y" en cada página.
+- **El Excel** es un ZIP sin comprimir hecho a mano: seis hojas con encabezado fijo, filtros, fechas de Excel, pesos con formato y totales que son fórmulas con su valor ya calculado; el resumen lee los totales de las otras hojas.
+- **Los saldos al inicio y al final** salen del saldo de hoy menos lo que pasó después (ADR 143 D1) y dicen "aproximado" si el periodo empieza antes del 2026-11-15.
+- `filaParaExcel()` sale de `filasDelMesParaExcel()` para que el CSV del mes y el informe digan lo mismo; `descargarArchivo()` sale de `descargarCSV()`.
+- Tests: 30 unitarios (`informes.test.js`: ZIP, libro, PDF y su tabla de referencias, periodos, saldos, deudas, la hoja y las dos descargas) y 9 E2E (PDF con logo, Excel, fechas, Ajustes y anchos de 320 a 430 px con letra al 130 %). `config.test.js` suma la fila. SW v961.
 
 ### feat(documentos): LEC.6a, leer documentos reales · 2026-12-18
 
@@ -275,75 +309,4 @@ La app no cambia para quien la usa: se va solo código que ninguna pantalla carg
 - En la tarjeta completa de las tarjetas vivas, "Toca un dato para cambiarlo" ya no sale dos veces.
 - [ADR 219](DECISIONS/219-captura-guiada.md) D8. Unitarias 6971/6971, E2E 892/894 (2 saltadas). SW v930.
 
-### feat(captura): GUI.7, "¿Qué significa?" con Tino junto a la pregunta · 2026-12-06
-
-- En el papel, los términos financieros llevan una ⓘ al final de la pregunta: la tasa y las cuotas que faltan de una deuda, el 4x1000 y la cuota de manejo de una cuenta, la tasa y el plazo de una inversión.
-- La ⓘ abre una mini-hoja con Tino y el texto de la ayuda que ya existía; "Entendido" la cierra y sigues donde ibas, con lo escrito.
-- La tasa de la deuda ya tenía su ⓘ en el texto de ayuda: en el papel queda solo la de la pregunta.
-- [ADR 219](DECISIONS/219-captura-guiada.md) D9. Unitarias 6969/6969, E2E 889/891 (2 saltadas); los 2 rojos (la ⓘ tapada por la ayuda que entra, en la tarjeta viva) se arreglaron y sus 13 archivos repitieron 169/169. SW v929.
-
-### feat(captura): GUI.5a, el teclado de letras en Metas, Reservas e Inversiones · 2026-12-06
-
-- "¿Qué quieres lograr?" de una meta nueva abre las letras de Finko en vez del teclado del teléfono.
-- "¿Cómo se llama ese pago?" de una reserva sugiere las plantillas con su ícono: tocar "Matrícula escolar" la elige como su teja y el formulario sigue a "¿Cuánto necesitas reunir?".
-- "¿Cómo la llamas?" de una inversión sugiere los bancos y las plataformas de la lista, las de Mis cuentas primero; por la última palabra, "CDT Banc" deja "CDT Bancolombia".
-- Bajo 760 px de alto, mayúscula, borrar, "123", espacio y "Siguiente" se tocan en 44 aunque la fila mida 40; a 320 px con la letra al 130 %, "Siguiente" ya no se corta.
-- [ADR 219](DECISIONS/219-captura-guiada.md) D5 y D7. Unitarias 6966/6966, E2E 888/890 (2 saltadas). SW v928.
-
-### feat(captura): GUI.4, las sugerencias de Finko sobre el teclado de letras · 2026-12-06
-
-- Encima de las letras, hasta tres chips con lo que ya está en el dispositivo (`modules/infra/sugerencias-nombres.js`): las personas de Deudas y Me deben ("Juan Diego ya está en Finko") en "¿A quién le debes?" y "¿A quién le prestaste?", y las entidades de la lista, las de Mis cuentas primero, en "¿Cuál entidad?" ("Davivienda en la lista").
-- Se comparan sin tildes ni mayúsculas; lo que empieza así va primero; si nada empieza así, la última palabra. Tocar uno completa el texto y espera "Siguiente"; una entidad que tiene teja se elige con ella y el formulario sigue. Nunca corrigen solas.
-- Cada dominio deja sus fuentes en el campo (`data-sugiere`); la fila de 32 px ya estaba reservada, así que el bloque sigue en 232.
-- Las iniciales de una persona (el chip y la ficha de "Ya le has prestado a") ganan contraste en claro y en oscuro.
-- [ADR 219](DECISIONS/219-captura-guiada.md) D6. Unitarias 6966/6966, E2E 886/888 (2 saltadas). SW v927.
-
-### feat(captura): GUI.3, el teclado de letras de Finko en los nombres de Deudas y Me deben · 2026-12-06
-
-- "¿A quién le debes?", "¿Cuál entidad?" (con "Otra") y "¿A quién le prestaste?" abren un QWERTY en español dentro de la bandeja (`modules/ui/teclado-letras.js`): cuatro filas en 20 medias columnas con la ñ en su lugar, mayúscula por palabra (doble toque la fija), tecla de tilde, capas "123" y "#+=", variantes al mantener una vocal, la letra que se agranda al tocar y "Siguiente" al final de la cuarta fila. Mide lo del lienzo: letras de 44 x 25 a 36 desde 760 de alto (40 debajo) y 232 con la fila de sugerencias, que GUI.4 llena.
-- El campo sigue en el papel con `inputmode="none"`: el foco no se pierde y un teclado físico escribe. El ícono del teclado del teléfono deja las letras y queda la barra con la pregunta y "Siguiente" ancho; "Ocultar" recoge la bandeja como el de números.
-- Bajo 390 px de ancho "Siguiente" va sin flecha para caber en sus 2,5 letras; la dirección del dinero en la bandeja gana contraste (4,5:1 justo en oscuro).
-- [ADR 219](DECISIONS/219-captura-guiada.md) D4 y D5. Unitarias 6948/6948, E2E 881/883 (2 saltadas). SW v926.
-
-### feat(captura): GUI.1 y GUI.2, la bandeja dice dónde estás y "Siguiente" vive dentro del teclado · 2026-12-06
-
-[ADR 219](DECISIONS/219-captura-guiada.md) D1 a D3. Ficha: [`contexto/entrada.md`](contexto/entrada.md). SW v925. Primeras dos rebanadas del lienzo "Finko · Captura guiada" (sus etapas CAP.0 a CAP.8 son aquí GUI.0 a GUI.8: "CAP.1" ya existía). Van juntas: la fila del paso solo cabe con el pie que GUI.2 quita (el abono dejaba de caber entero a 393 x 873).
-
-- **En el papel y la tarjeta viva**, sobre la pregunta: "Anterior", "N de M" y sus segmentos. Cuentan las preguntas obligatorias que aplican: con "Otra" entidad la deuda pasa de 5 a 6. La puerta "¿Con quién es?" no cuenta (`data-sin-paso`).
-- **Lo opcional** dice "Opcional · vuelve al resumen"; **una corrección**, "Corrigiendo · vuelve al resumen"; **el papel completo**, "Todo listo" con su título y "Toca un dato para cambiarlo." sobre el botón de guardar.
-- **"Siguiente" entre preguntas**; "Listo" solo al volver al papel completo. Antes el papel decía "Listo" en cada paso (revisa ADR 208 D1 y D7).
-- La pregunta nueva entra desde la derecha y, con "Anterior", desde la izquierda; el control, con un fundido.
-- **GUI.2: "Siguiente" es la cuarta columna del teclado de números**, a todo el alto (flecha arriba, verbo abajo, 13 px), y el pie aparte se va: el papel gana su alto. Las teclas siguen de 52 de alto; a 393 miden unos 82 de ancho. Sin escribir se ve gris y responde (dice qué falta). Con el teclado del teléfono, las teclas se van y la acción queda como botón ancho.
-- **Guardar no es una tecla**: con `data-seguir-guarda` ("Aportar $100.000") el teclado queda de tres columnas y el botón ancho sigue en el pie.
-- **Monto · Revisar** lleva "Siguiente" (antes "Continuar") en su teclado y **la mini-hoja de un monto suelto**, "Listo". Nuevo gasto no cambia (ADR 156).
-- `teclado-finko.js`: `htmlTecladoFinko({ accion })` y `ubicarAccion(boton, kp, pie)`, que mueve el mismo botón; `.kp--vacio` cuando no hay cifra.
-- **Pruebas**: `preguntas.test.js` (la fila, el segmento que entra y sale, "Un dato", "Todo listo", "Corrigiendo", los rótulos, la entrada, la cuarta columna y su vuelta al pie); `teclado-finko.test.js` (la acción en la rejilla, `ubicarAccion`, el teclado vacío); `captura-guiada.test.js` (E2E de la deuda con "Otra" de punta a punta; la columna a todo el alto, gris y ancha, en claro y oscuro; guardar en el pie; Monto · Revisar y la mini-hoja; axe y zonas de 44). `formularios-deuda.test.js` y `movil-mv2.test.js` buscan "Siguiente"; `bandeja-unica.test.js`, la acción en el teclado.
-
-### feat(captura): ENT.5, el teclado del teléfono por propósito y saltar a mes y año en el calendario · 2026-12-06
-
-[ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md) D9 y D10, aplicada entera. Fichas: [`contexto/entrada.md`](contexto/entrada.md). SW v924. Última rebanada del lienzo "Finko · Un teclado para cada dato".
-
-- **Cada texto con su teclado**: nombres de personas y de cosas con mayúscula en cada palabra y "siguiente"; notas con mayúscula al empezar y "listo"; el buscador de bancos con "buscar"; el número de cuenta con el teclado numérico; la llave de Bre-B con el teclado de su tipo (celular, el de marcar). La referencia de un pago queda en texto: hay contratos con letras.
-- **Saltar a mes y año**: tocar el nombre del mes muestra los doce; las flechas cambian de año y elegir un mes vuelve a sus días, con el mismo alto. Vale en todos los calendarios de Finko.
-- **Lo que ya pasó se apaga** en la fecha de una meta nueva, una reserva nueva y el pago único de una deuda.
-- **Pruebas**: `texto-y-calendario.test.js` (unitarias de los propósitos, la llave y el calendario); `texto-y-fechas.test.js` (E2E de la meta: sus textos, ayer apagado, los doce meses en el mismo alto y una fecha a un año, axe).
-
-### feat(captura): ENT.4, las comisiones y la tasa del avance en una mini-hoja con el teclado de Finko · 2026-12-06
-
-[ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md) D8. Fichas: [`contexto/entrada.md`](contexto/entrada.md). SW v923. Cuarta rebanada del lienzo "Finko · Un teclado para cada dato": los montos sueltos de "Revisar" abrían el teclado del teléfono.
-
-- **Una fila con su valor** en "Revisar": "Comisión $8.900" en el retiro y el avance, "Tasa 25,5 % E.A." en el avance. Tocarla abre una mini-hoja con la pregunta, el campo, la misma bandeja y "Listo"; Enter también vuelve al recibo.
-- **La tasa del avance** con el teclado de porcentaje y el aviso de 0,28 % E.A.
-- El fondo, el compromiso y el ingreso aproximado ya usaban el teclado de Finko (AHO.4).
-- **Pruebas**: `montos-sueltos.test.js` (2 E2E: el retiro y el avance, guardados como siempre, axe); `avance.test.js` y `retiro.test.js` con el camino nuevo.
-
-### feat(captura): ENT.3, el teclado de cantidad para las cuotas y el plazo, con su unidad y su rango · 2026-12-06
-
-[ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md) D7. Fichas: [`contexto/entrada.md`](contexto/entrada.md). SW v922. Tercera rebanada del lienzo "Finko · Un teclado para cada dato": las cuotas y el plazo abrían el teclado numérico del teléfono.
-
-- **Sin coma y sin "000"** en "¿Cuántas cuotas te faltan?" y el plazo de la inversión, con la unidad pegada a la cifra ("1 cuota", "12 cuotas", "6 meses") y la lectura ("Doce cuotas", "Veintiuna cuotas"). El campo guarda el número de siempre.
-- **El rango sale del campo**: 700 cuotas no sigue; el renglón va en ámbar con "600 cuotas es lo máximo." y lo escrito se queda. Escribir otra vez quita el aviso.
-- **"Sin plazo fijo · 0"** en el plazo de la inversión, desde su ayuda. Los meses del fondo ya eran fichas (AHO.4).
-- **Pruebas**: unitarias de `cantidadEnPalabras` y la barra; `teclado-cantidad.test.js` (3 E2E: unidad y lectura, el tope de 600, la ficha del plazo, axe).
-
-> Las entradas del 1 al 6 de diciembre viven en [`changelog/2026-12.md`](changelog/2026-12.md) (rotaciones forzadas, AHO.4d, ENT.2, GUI.6c, IND.2a, LEC.4c y ETP.1).
+> Las entradas del 1 al 6 de diciembre viven en [`changelog/2026-12.md`](changelog/2026-12.md) (rotaciones forzadas, AHO.4d, ENT.2, GUI.6c, IND.2a, LEC.4c, MEJ.5 y OJO.2).

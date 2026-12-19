@@ -119,7 +119,20 @@ export function serializarCSV(filas, opts = {}) {
  * @param {string} texto  Contenido ya serializado.
  */
 export function descargarCSV(nombre, texto) {
-  const blob = new Blob([texto], { type: 'text/csv;charset=utf-8' });
+  descargarArchivo(nombre, texto, 'text/csv;charset=utf-8');
+}
+
+/**
+ * Entrega cualquier archivo como descarga, igual que `descargarCSV()`: el
+ * informe en Excel o PDF (ADR 233) lo usa con sus bytes. Lanza si el
+ * navegador no deja crear el archivo: el caller avisa.
+ *
+ * @param {string} nombre Nombre del archivo, con su extensión.
+ * @param {string|Uint8Array} contenido
+ * @param {string} tipo   Tipo MIME.
+ */
+export function descargarArchivo(nombre, contenido, tipo) {
+  const blob = new Blob([contenido], { type: tipo });
   const url  = URL.createObjectURL(blob);
   const a    = document.createElement('a');
   a.href     = url;

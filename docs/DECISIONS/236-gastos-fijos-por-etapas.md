@@ -1,4 +1,4 @@
-# ADR 235 - Gastos fijos por etapas: pausar, reactivar y un último pago
+# ADR 236 - Gastos fijos por etapas: pausar, reactivar y un último pago
 
 **Estado:** Aceptada. D1 a D7 aplicadas en ETP.1 (2026-12-18, SW v965).
 **Fecha:** 2026-12-18

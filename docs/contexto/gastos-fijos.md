@@ -6,9 +6,9 @@
 
 ---
 
-## Gastos fijos por etapas: pausar, reactivar y un último pago (ETP.1, ADR 235)
+## Gastos fijos por etapas: pausar, reactivar y un último pago (ETP.1, ADR 236)
 
-- **Objetivo**          : el pedido directo ([ADR 235](../DECISIONS/235-gastos-fijos-por-etapas.md)): pausar, saltar un pago, reactivar y ponerle un último pago a un fijo sin borrarlo.
+- **Objetivo**          : el pedido directo ([ADR 236](../DECISIONS/236-gastos-fijos-por-etapas.md)): pausar, saltar un pago, reactivar y ponerle un último pago a un fijo sin borrarlo.
 - **Estado actual**     : ETP.1 cerrada (D1 a D7). Sigue ETP.2 ([`board/gastos.md`](../board/gastos.md)).
 - **Verificado contra** : ETP.1 (2026-12-18).
 
@@ -27,4 +27,4 @@
 
 **Cambios realizados**:
 
-- 2026-12-18 ETP.1 (ADR 235 D1 a D7): pausas y último pago en el motor, la sección "Pausar o terminar" en la ficha y el grupo "En pausa".
+- 2026-12-18 ETP.1 (ADR 236 D1 a D7): pausas y último pago en el motor, la sección "Pausar o terminar" en la ficha y el grupo "En pausa".

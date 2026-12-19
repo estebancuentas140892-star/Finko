@@ -1,5 +1,5 @@
 /**
- * ETP.1 (ADR 235): gastos fijos por etapas. Las pausas y el último pago
+ * ETP.1 (ADR 236): gastos fijos por etapas. Las pausas y el último pago
  * quitan vencimientos en el motor, y los cálculos de la ficha.
  */
 import { describe, it, expect } from 'vitest';

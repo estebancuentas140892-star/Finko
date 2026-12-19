@@ -1,6 +1,6 @@
 /**
  * compromisos/logic/etapas.js - pausar, reactivar y terminar un gasto fijo
- * (ETP.1, [ADR 235](../../../../docs/DECISIONS/235-gastos-fijos-por-etapas.md)).
+ * (ETP.1, [ADR 236](../../../../docs/DECISIONS/236-gastos-fijos-por-etapas.md)).
  *
  * Un fijo guarda `pausas` (`[{ desde, hasta }]`, `hasta` null es "hasta que
  * lo reactives") y `fechaFin` (su último pago). El motor de vencimientos los

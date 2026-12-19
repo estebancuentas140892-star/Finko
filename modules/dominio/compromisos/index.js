@@ -3121,7 +3121,7 @@ export function initCompromisos() {
     const id = el?.dataset?.id;
     if (id) EventBus.emit('movimientos:ver', { compromisoId: id });
   });
-  // ETP.1 (ADR 235 D3 a D6): pausar, saltar un pago, reactivar y el último
+  // ETP.1 (ADR 236 D3 a D6): pausar, saltar un pago, reactivar y el último
   // pago, desde la ficha del fijo. Cada cambio repinta la ficha abierta y
   // trae "Deshacer", que devuelve las pausas y el último pago de antes.
   const _cambiarEtapa = (el, calcular) => {

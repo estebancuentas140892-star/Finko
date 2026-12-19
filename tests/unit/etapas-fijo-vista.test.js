@@ -1,5 +1,5 @@
 /**
- * ETP.1 (ADR 235): la ficha del fijo ("Pausar o terminar") y el grupo
+ * ETP.1 (ADR 236): la ficha del fijo ("Pausar o terminar") y el grupo
  * "En pausa" de Por pagar.
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';

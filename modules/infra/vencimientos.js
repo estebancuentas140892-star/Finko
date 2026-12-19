@@ -116,7 +116,7 @@ export function ocurrenciasEnMes(item, year, month) {
     if (meses < 0) return [];
     if (meses === 0) out = dias.filter(d => d >= fi.day);
   }
-  // ETP.1 (ADR 235 D1): nada cae después del último pago ni dentro de una
+  // ETP.1 (ADR 236 D1): nada cae después del último pago ni dentro de una
   // pausa. Como el primer pago, se filtra acá y todo el motor lo hereda
   // (Calendario, Por pagar, lo vencido, los avisos, la distribución).
   if (out.length === 0) return out;
@@ -126,7 +126,7 @@ export function ocurrenciasEnMes(item, year, month) {
   return out.filter(d => !_fueraDeEtapa(_iso(new Date(year, month, d)), fin, pausas));
 }
 
-// ── ETAPAS: PAUSAS Y ÚLTIMO PAGO (ETP.1, ADR 235) ────────────────
+// ── ETAPAS: PAUSAS Y ÚLTIMO PAGO (ETP.1, ADR 236) ────────────────
 
 /** true si la fecha cae después del último pago o dentro de una pausa. */
 function _fueraDeEtapa(iso, fin, pausas) {
@@ -135,7 +135,7 @@ function _fueraDeEtapa(iso, fin, pausas) {
 }
 
 /**
- * Las pausas de un fijo, legibles y en orden (ETP.1, ADR 235 D1): cada una
+ * Las pausas de un fijo, legibles y en orden (ETP.1, ADR 236 D1): cada una
  * `{ desde, hasta }` en 'YYYY-MM-DD'; `hasta` null es "hasta que lo
  * reactives". Lo que no se puede leer se ignora: nunca rompe el calendario.
  *
@@ -151,7 +151,7 @@ export function pausasDelFijo(item) {
 }
 
 /**
- * En qué etapa está un fijo hoy (ETP.1, ADR 235 D2): `'terminado'` después
+ * En qué etapa está un fijo hoy (ETP.1, ADR 236 D2): `'terminado'` después
  * de su último pago, `'pausado'` dentro de una pausa (con `hasta`, el último
  * día de la pausa, o null si es hasta reactivarlo) y `'activo'` el resto.
  * `proxima` es la pausa programada más cercana que todavía no empieza.
