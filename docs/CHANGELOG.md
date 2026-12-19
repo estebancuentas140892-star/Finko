@@ -16,6 +16,7 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 [ADR 241](DECISIONS/241-leer-recibos-con-ia-abierta.md) (supera el D1 del 228 para fotos), ficha [documentos](contexto/documentos.md).
 - **Cuándo:** solo foto, con internet y sesión de Finko. Sin eso, si falla o si tarda más de 25 s, lee Tesseract. Un PDF no sale del teléfono.
+- **Aviso:** sin internet o si la IA falla, la hoja dice que leyó el lector del teléfono y que puede tener más errores. Sin sesión no se avisa (cuentas por invitación).
 - **Modelo:** Qwen3.8-27B (abierto) en el plan gratuito de Groq, sin tarjeta: unos 60 recibos al día. Al pasar el cupo lee Tesseract. Devuelve texto, no campos: `logic.js` sigue siendo el único que interpreta.
 - **Clave:** secreto de la Edge Function `leer-recibo` (`supabase/funciones/`). La función exige un token de sesión válido para que nadie más gaste el cupo.
 - **Inactiva hasta publicar la función:** sin ella la llamada falla y lee Tesseract, como antes. SW v973.

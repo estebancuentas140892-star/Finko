@@ -418,14 +418,6 @@ function _soltar(canvas) {
   canvas.height = 0;
 }
 
-/**
- * LEC.8: la foto va a la IA solo con internet y con sesión iniciada.
- * @param {{ enLinea: boolean, haySesion: boolean }} estado
- */
-export function leerConIa({ enLinea, haySesion }) {
-  return enLinea === true && haySesion === true;
-}
-
 /** La foto en color, al tamaño en que se guarda: basta para leerla y pesa poco. */
 function _fotoParaLaNube(fuente) {
   const { ancho, alto } = _dimensiones(fuente);
@@ -437,15 +429,32 @@ function _fotoParaLaNube(fuente) {
   return url;
 }
 
-/** El texto que leyó la IA, o null si no se pudo (y entonces lee Tesseract). */
+/**
+ * LEC.8: por qué la IA no leyó, para avisarlo en la hoja.
+ * @param {{ enLinea: boolean, haySesion: boolean }} estado
+ * @returns {'sin-red'|'sin-sesion'|null}
+ */
+export function motivoSinIa({ enLinea, haySesion }) {
+  if (enLinea !== true) return 'sin-red';
+  if (haySesion !== true) return 'sin-sesion';
+  return null;
+}
+
+/**
+ * El texto que leyó la IA, o el motivo por el que no se pudo (y entonces
+ * lee Tesseract): 'sin-red', 'sin-sesion' o 'fallo'.
+ * @returns {Promise<{ texto: string|null, sinIa: string|null }>}
+ */
 async function _textoDeLaNube(fuente, alProgreso, senal) {
-  if (!leerConIa({ enLinea: navigator.onLine, haySesion: !!leerSesion() })) return null;
+  const motivo = motivoSinIa({ enLinea: navigator.onLine, haySesion: !!leerSesion() });
+  if (motivo) return { texto: null, sinIa: motivo };
   alProgreso?.({ etapa: 'leyendo-ia', avance: 0 });
   try {
-    return await _conTiempo(leerReciboEnLaNube(_fotoParaLaNube(fuente), { senal }), TIEMPO_IA_MS);
+    const texto = await _conTiempo(leerReciboEnLaNube(_fotoParaLaNube(fuente), { senal }), TIEMPO_IA_MS);
+    return { texto, sinIa: null };
   } catch {
     if (senal?.aborted) throw new ErrorLector('cancelado');
-    return null;
+    return { texto: null, sinIa: navigator.onLine ? 'fallo' : 'sin-red' };
   }
 }
 
@@ -462,7 +471,7 @@ async function _leerImagen(archivo, alProgreso, senal) {
   let limpio = null;
   try {
     const qr = await _buscarQr(preparado.canvas);
-    const deLaNube = await _textoDeLaNube(fuente, alProgreso, senal);
+    const { texto: deLaNube, sinIa } = await _textoDeLaNube(fuente, alProgreso, senal);
     if (deLaNube) {
       return { fuente: 'imagen', lector: 'ia', texto: deLaNube, confianza: null, qr, vista, calidad: preparado.calidad, paginas: 1 };
     }
@@ -470,7 +479,7 @@ async function _leerImagen(archivo, alProgreso, senal) {
     fuente.close?.();
     _soltar(preparado.canvas);
     const { texto, confianza } = await _ocrDeCanvas(limpio.canvas, alProgreso, senal, { modo: limpio.modo });
-    return { fuente: 'imagen', texto, confianza, qr, vista, calidad: preparado.calidad, paginas: 1 };
+    return { fuente: 'imagen', lector: 'telefono', sinIa, texto, confianza, qr, vista, calidad: preparado.calidad, paginas: 1 };
   } finally {
     fuente.close?.();
     _soltar(preparado.canvas);

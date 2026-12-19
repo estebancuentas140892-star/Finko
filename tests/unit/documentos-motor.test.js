@@ -23,7 +23,7 @@ import { fileURLToPath } from 'node:url';
 import {
   claseDeArchivo, lineasDeTextoPdf, caracteresUtiles, progresoDeTesseract,
   leerDocumento, ErrorLector, RUTAS_LECTOR, MAX_BYTES, nombreParaGuardar, archivoParaGuardar,
-  leerConIa,
+  motivoSinIa,
 } from '../../modules/dominio/documentos/motor.js';
 
 /** La ruta en disco de una URL del lector: `file:` en Node, o un origen http de mentira. */
@@ -138,10 +138,10 @@ describe('guardar en el teléfono (LEC.5a)', () => {
     expect(error.codigo).toBe('formato');
   });
 
-  it('leerConIa(): la foto va a la IA solo con internet y con sesión (LEC.8)', () => {
-    expect(leerConIa({ enLinea: true, haySesion: true })).toBe(true);
-    expect(leerConIa({ enLinea: false, haySesion: true })).toBe(false);
-    expect(leerConIa({ enLinea: true, haySesion: false })).toBe(false);
-    expect(leerConIa({})).toBe(false);
+  it('motivoSinIa(): la foto va a la IA solo con internet y con sesión (LEC.8)', () => {
+    expect(motivoSinIa({ enLinea: true, haySesion: true })).toBeNull();
+    expect(motivoSinIa({ enLinea: false, haySesion: true })).toBe('sin-red');
+    expect(motivoSinIa({ enLinea: true, haySesion: false })).toBe('sin-sesion');
+    expect(motivoSinIa({})).toBe('sin-red');
   });
 });
