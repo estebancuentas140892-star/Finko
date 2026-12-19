@@ -19,8 +19,8 @@
  * worker las guarda en su caché propio (`fk-lector-*`). Después funciona sin
  * internet.
  *
- * **Con IA (LEC.8, ADR 241)**: si hay internet y la persona inició sesión en
- * su cuenta de Finko, la foto se manda a la función `leer-recibo` de
+ * **Con IA (LEC.8, ADR 241)**: si hay internet, con cuenta o sin ella, la
+ * foto se manda a la función `leer-recibo` de
  * Supabase, que la lee con un modelo de visión abierto. Si eso falla por
  * cualquier motivo, se lee aquí con Tesseract. Un PDF nunca sale del teléfono.
  *
@@ -33,7 +33,7 @@ import {
   tamanoParaLeer, aGrises, rangoDeLuz, estirarContraste, evaluarCalidad, zonaDelPapel, limpiarParaLeer, modoDePagina,
   escalaPorLetra, trozosParaLeer, inclinacion, INCLINACION_MINIMA,
 } from './imagen.js';
-import { leerSesion, leerReciboEnLaNube } from '../../infra/nube.js';
+import { leerReciboEnLaNube } from '../../infra/nube.js';
 
 // ── RUTAS ────────────────────────────────────────────────────────
 
@@ -481,23 +481,23 @@ function _fotoParaLaNube(fuente) {
 }
 
 /**
- * LEC.8: por qué la IA no leyó, para avisarlo en la hoja.
- * @param {{ enLinea: boolean, haySesion: boolean }} estado
- * @returns {'sin-red'|'sin-sesion'|null}
+ * LEC.8: por qué la IA no leyó, para avisarlo en la hoja. Desde el
+ * 2026-12-19 no hace falta cuenta: Finko pide su propia sesión anónima
+ * (`sesionParaLeer()`), así que solo falta internet.
+ * @param {{ enLinea: boolean }} estado
+ * @returns {'sin-red'|null}
  */
-export function motivoSinIa({ enLinea, haySesion }) {
-  if (enLinea !== true) return 'sin-red';
-  if (haySesion !== true) return 'sin-sesion';
-  return null;
+export function motivoSinIa({ enLinea }) {
+  return enLinea === true ? null : 'sin-red';
 }
 
 /**
  * El texto que leyó la IA, o el motivo por el que no se pudo (y entonces
- * lee Tesseract): 'sin-red', 'sin-sesion' o 'fallo'.
+ * lee Tesseract): 'sin-red' o 'fallo'.
  * @returns {Promise<{ texto: string|null, sinIa: string|null }>}
  */
 async function _textoDeLaNube(fuente, alProgreso, senal) {
-  const motivo = motivoSinIa({ enLinea: navigator.onLine, haySesion: !!leerSesion() });
+  const motivo = motivoSinIa({ enLinea: navigator.onLine });
   if (motivo) return { texto: null, sinIa: motivo };
   alProgreso?.({ etapa: 'leyendo-ia', avance: 0 });
   try {
@@ -670,8 +670,8 @@ export async function archivoParaGuardar(archivo) {
  */
 
 /**
- * Lee una foto o un PDF. Nunca guarda nada. Solo una foto, con internet y
- * sesión, sale a la función `leer-recibo` (LEC.8); un PDF no sale nunca.
+ * Lee una foto o un PDF. Nunca guarda nada. Solo una foto, con internet,
+ * sale a la función `leer-recibo` (LEC.8); un PDF no sale nunca.
  *
  * @param {File|Blob} archivo
  * @param {{ alProgreso?: (p: { etapa: string, avance: number, pagina?: number, paginas?: number }) => void, senal?: AbortSignal }} [opciones]

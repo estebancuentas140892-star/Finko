@@ -25,7 +25,7 @@ import { icon, isotipo } from '../../infra/icons.js';
 
 /** Mensaje humano de cada error. */
 export const MENSAJES_NUBE = {
-  'no-invitado':         'Ese correo no está invitado a la prueba. Pídele acceso a quien te compartió Finko.',
+  'no-invitado':         'Por ahora no se pueden crear cuentas nuevas. Inténtalo más tarde.',
   'codigo-invalido':     'El código no es válido o ya venció. Pide uno nuevo.',
   'demasiados-intentos': 'Muchos intentos seguidos. Espera unos minutos y vuelve a intentar.',
   'sin-red':             'Sin conexión. Revisa tu internet y vuelve a intentar.',
@@ -64,7 +64,7 @@ function _accesoCorreo(e) {
           <label for="nube-correo" class="label">Tu correo</label>
           <input id="nube-correo" name="correo" class="input" type="email" inputmode="email"
                  autocomplete="email" placeholder="tucorreo@ejemplo.com" value="${esc(e.correo)}" required />
-          <p class="form-hint">Por ahora solo entran los correos invitados a la prueba.</p>
+          <p class="form-hint">Si aún no tienes cuenta, se crea sola con este correo.</p>
         </div>
         <div class="form-group form-group--checkbox">
           <label class="checkbox-row">
@@ -151,8 +151,8 @@ function _conectado(e) {
       </div>
       <div class="config-danger">
         <h3 class="config-danger__title">${icon('alert')} Borrar mi cuenta</h3>
-        <p class="config-danger__desc">Borra tu cuenta y todo lo que hay en la nube, también lo de tus niños. Para volver
-          a usarla necesitas una invitación nueva. Lo de este dispositivo se queda.</p>
+        <p class="config-danger__desc">Borra tu cuenta y todo lo que hay en la nube, también lo de tus niños. Puedes crear
+          otra cuando quieras. Lo de este dispositivo se queda.</p>
         <button type="button" class="btn btn-danger" data-action="nube-borrar-cuenta">Borrar mi cuenta</button>
       </div>`;
 }

@@ -25,8 +25,12 @@ export default defineConfig({
     // IND.1 e IND.2b (ADR 224 y 225): Finko pide el dólar del día y la usura
     // al abrir. Ningún test sale a Frankfurter ni a datos.gov.co de verdad: el
     // que lo necesita lo simula con page.route; el resto falla rápido y la app
-    // sigue con lo guardado.
-    launchOptions: { args: ['--host-resolver-rules=MAP api.frankfurter.dev 127.0.0.1, MAP www.datos.gov.co 127.0.0.1'] },
+    // sigue con lo guardado. Lo mismo con Supabase: el lector con IA pide su
+    // sesión sola (ADR 241), y ningún test crea usuarios ni lee con IA de
+    // verdad; los de la nube lo simulan con page.route.
+    launchOptions: {
+      args: ['--host-resolver-rules=MAP api.frankfurter.dev 127.0.0.1, MAP www.datos.gov.co 127.0.0.1, MAP dqfpryvnerbluxmboick.supabase.co 127.0.0.1'],
+    },
   },
 
   projects: [

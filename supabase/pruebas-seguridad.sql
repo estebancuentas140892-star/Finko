@@ -150,4 +150,23 @@ begin
   end;
 end $$;
 
+-- ── Una sesión anónima del lector (004) ───────────────────────────
+reset role;
+insert into auth.users (id, aud, role, is_anonymous) values
+  ('00000000-0000-4000-8000-0000000000c3', 'authenticated', 'authenticated', true);
+set local role authenticated;
+select set_config('request.jwt.claims',
+  '{"sub":"00000000-0000-4000-8000-0000000000c3","role":"authenticated","is_anonymous":true}', true);
+
+do $$
+begin
+  assert (select count(*) from public.registros) = 0, 'una sesion anonima no ve registros';
+  begin
+    insert into public.registros (coleccion, id, datos, cambiado, version_schema)
+      values ('cuentas', 'c-anon', '{}', 1, 48);
+    raise exception 'debía fallar';
+  exception when insufficient_privilege then null;
+  end;
+end $$;
+
 rollback;

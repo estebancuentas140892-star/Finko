@@ -14,7 +14,7 @@ import {
   hayRegistros, ultimoCambioNube, bajarRegistros, subirRegistros, borrarRegistros, borrarCuenta,
   leerLibro, guardarLibro, olvidarLibro, LIBRO_KEY, hayDatosLocales, decidirAlEntrar, nombreDispositivo,
   leerVinculo, guardarVinculo, olvidarVinculo, crearCodigoNino, canjearCodigoNino, ninoBajar, ninoSubir,
-  vinculosNino, desvincularNino, leerReciboEnLaNube,
+  vinculosNino, desvincularNino, leerReciboEnLaNube, sesionParaLeer, LECTOR_KEY,
 } from '../../modules/infra/nube.js';
 import {
   htmlNube, haceCuanto, MENSAJES_NUBE, htmlVincularNino, htmlCodigoNino, codigoLegible,
@@ -55,7 +55,7 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe('pedir el acceso y entrar (096 D1)', () => {
-  it('pide el correo solo para invitados: create_user en falso y la clave pública, sin token', async () => {
+  it('pide el correo con registro abierto: create_user en verdadero y la clave pública, sin token', async () => {
     fetchMock.mockResolvedValue(resp(200, {}));
     await pedirAcceso('  sofi@correo.co ', 'https://finko-brown.vercel.app/');
     const p = pedido(fetchMock);
@@ -63,7 +63,7 @@ describe('pedir el acceso y entrar (096 D1)', () => {
     expect(p.metodo).toBe('POST');
     expect(p.h.apikey).toBe(NUBE_CLAVE_PUBLICA);
     expect(p.h.Authorization).toBeUndefined();
-    expect(p.cuerpo).toEqual({ email: 'sofi@correo.co', create_user: false });
+    expect(p.cuerpo).toEqual({ email: 'sofi@correo.co', create_user: true });
   });
 
   it('traduce cada respuesta de error a un código que la vista sabe decir', async () => {
@@ -291,7 +291,7 @@ describe('el bloque "Copia en la nube" de Ajustes', () => {
     expect(html).toContain('id="form-nube-correo"');
     expect(html).toContain('id="nube-autoriza"');
     expect(html).toContain('padre, madre o representante legal');
-    expect(html).toContain('invitados a la prueba');
+    expect(html).toContain('se crea sola con este correo');
     expect(html).not.toContain('data-action="nube-cerrar"');
     // Tras un error el panel se repinta: la autorización marcada no se pierde.
     expect(htmlNube({ ...base, autoriza: true, error: 'no-invitado' })).toMatch(/id="nube-autoriza" checked/);
@@ -428,9 +428,54 @@ describe('leer un recibo con IA (LEC.8)', () => {
     expect(p.cuerpo).toEqual({ imagen: 'data:image/jpeg;base64,AAA' });
   });
 
-  it('sin sesión no sale nada', async () => {
-    await expect(leerReciboEnLaNube('data:image/jpeg;base64,AAA')).rejects.toMatchObject({ codigo: 'sin-sesion' });
+  it('sin cuenta, Finko crea su sesión anónima y con ella lee', async () => {
+    const anonima = { access_token: jwt({ sub: 'anon-1', is_anonymous: true }), refresh_token: 'ra-1', expires_in: 3600 };
+    fetchMock
+      .mockResolvedValueOnce(resp(200, anonima))
+      .mockResolvedValueOnce(resp(200, { texto: 'TOTAL $10.800' }));
+    expect(await leerReciboEnLaNube('data:image/jpeg;base64,AAA')).toBe('TOTAL $10.800');
+    const alta = pedido(fetchMock, 0);
+    expect(alta.url).toBe(`${NUBE_URL}/auth/v1/signup`);
+    expect(alta.metodo).toBe('POST');
+    expect(alta.cuerpo).toEqual({});
+    expect(pedido(fetchMock, 1).h.Authorization).toBe(`Bearer ${anonima.access_token}`);
+    // No es una cuenta: no aparece como sesión de la nube.
+    expect(leerSesion()).toBeNull();
+    expect(JSON.parse(localStorage.getItem(LECTOR_KEY)).access_token).toBe(anonima.access_token);
+  });
+
+  it('la sesión anónima se reutiliza mientras esté vigente y se renueva al vencer', async () => {
+    const vigente = { access_token: 'a-1', refresh_token: 'ra-1', expires_at: ahora() + 3600 };
+    localStorage.setItem(LECTOR_KEY, JSON.stringify(vigente));
+    expect((await sesionParaLeer()).access_token).toBe('a-1');
     expect(fetchMock).not.toHaveBeenCalled();
+
+    localStorage.setItem(LECTOR_KEY, JSON.stringify({ ...vigente, expires_at: ahora() - 10 }));
+    fetchMock.mockResolvedValueOnce(resp(200, { access_token: 'a-2', refresh_token: 'ra-2', expires_in: 3600 }));
+    expect((await sesionParaLeer()).access_token).toBe('a-2');
+    expect(pedido(fetchMock, 0).url).toBe(`${NUBE_URL}/auth/v1/token?grant_type=refresh_token`);
+    expect(pedido(fetchMock, 0).cuerpo).toEqual({ refresh_token: 'ra-1' });
+  });
+
+  it('si la renovación anónima ya no sirve, crea otra; sin red, no la olvida', async () => {
+    const vencida = { access_token: 'a-1', refresh_token: 'ra-1', expires_at: ahora() - 10 };
+    localStorage.setItem(LECTOR_KEY, JSON.stringify(vencida));
+    fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    await expect(sesionParaLeer()).rejects.toMatchObject({ codigo: 'sin-red' });
+    expect(localStorage.getItem(LECTOR_KEY)).not.toBeNull();
+
+    fetchMock
+      .mockResolvedValueOnce(resp(400, { error_code: 'refresh_token_not_found', msg: 'Invalid Refresh Token' }))
+      .mockResolvedValueOnce(resp(200, { access_token: 'a-3', refresh_token: 'ra-3', expires_in: 3600 }));
+    expect((await sesionParaLeer()).access_token).toBe('a-3');
+    expect(pedido(fetchMock, 2).url).toBe(`${NUBE_URL}/auth/v1/signup`);
+  });
+
+  it('con cuenta, lee con el token de la cuenta y no crea una anónima', async () => {
+    guardarSesion(sesion());
+    expect((await sesionParaLeer()).access_token).toBe(sesion().access_token);
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(localStorage.getItem(LECTOR_KEY)).toBeNull();
   });
 
   it('una respuesta sin texto es un error, para que lea Tesseract', async () => {

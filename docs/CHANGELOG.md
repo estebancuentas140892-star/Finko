@@ -1,6 +1,6 @@
 # Changelog - Finko Claude
 
-> Revisado: 2026-12-18.
+> Revisado: 2026-12-19.
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/).
 Versiones en [Semantic Versioning](https://semver.org/lang/es/).
@@ -11,6 +11,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 ---
 
 ## Mes corriente (2026-12)
+
+### feat(nube): la IA lee sin cuenta y cualquiera crea su cuenta · 2026-12-19
+
+[ADR 241](DECISIONS/241-leer-recibos-con-ia-abierta.md) y [ADR 096](DECISIONS/096-finko-en-la-nube-con-supabase.md), resoluciones del día. Fichas [nube](contexto/nube.md) y [documentos](contexto/documentos.md).
+- **La IA sin registrarse:** sin cuenta, Finko crea y renueva sola una sesión anónima de Supabase solo para el lector (`fk_nube_lector`); no aparece en Ajustes ni sincroniza. `supabase/004` le niega la tabla `registros`.
+- **Registro abierto:** el correo crea la cuenta si no existe; los textos de "solo invitados" cambian.
+- **E2E:** Playwright resuelve el host de Supabase a 127.0.0.1, como Frankfurter: ningún test crea usuarios ni lee con IA de verdad.
+- **Política de privacidad 4.6:** la foto sale con internet; re-aceptación pendiente de LEG.
+- Falta en el panel: sesiones anónimas, registro, `004` y SMTP con Brevo. Tests: 4 unitarios nuevos, 2 E2E ajustados. SW v977.
 
 ### fix(documentos): lo impreso de un talonario escrito a mano · 2026-12-19
 
