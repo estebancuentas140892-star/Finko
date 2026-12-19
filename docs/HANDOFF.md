@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-18. Última tarea cerrada: LEC.7, lo entregado y el cambio.
+> Revisado: 2026-12-18. Última tarea cerrada: el PDF del informe con forma de extracto (ADR 240).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**ADR 240 - el PDF del informe con forma de extracto, 2026-12-18**
+El PDF de "Tu informe" con forma de extracto, también por mes desde Movimientos ([ADR 240](DECISIONS/240-el-pdf-del-informe-con-forma-de-extracto.md)). SW v969.
 
 **LEC.7 - lo entregado y el cambio, 2026-12-18**
 El recibo dice cuánto entregaste y el cambio; si quedó en otra cuenta, al guardar el gasto se ofrece pasarlo (ADR 228 D11). SW v968.

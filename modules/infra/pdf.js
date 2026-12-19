@@ -134,6 +134,9 @@ export function partirEnRenglones(texto, ancho, tam, negrita = false) {
   return renglones.map(r => recortarTexto(r, ancho, tam, negrita));
 }
 
+/** La constante de Bézier que aproxima un cuarto de círculo. */
+const _K = 0.5523;
+
 /** Un número corto para el PDF: sin ceros de más. */
 function _n(v) {
   return String(Math.round(v * 100) / 100);
@@ -196,18 +199,59 @@ export function crearPdf({ titulo = 'Informe de Finko', autor = 'Finko' } = {}) 
       const x0 = alinear === 'der' ? x - ancho : alinear === 'centro' ? x - ancho / 2 : x;
       actual().push(`BT /${negrita ? 'F2' : 'F1'} ${_n(tam)} Tf ${_color(color)} rg ${_n(x0)} ${_n(y(arriba))} Td ${_cadena(t)} Tj ET`);
     },
-    /** Un rectángulo relleno y, si se pide, con borde. */
-    rect(x, arriba, ancho, alto, { relleno = null, borde = null, grosor = 0.5 } = {}) {
+    /**
+     * Un rectángulo relleno y, si se pide, con borde. `radio` redondea las
+     * cuatro esquinas (ADR 240 D3).
+     */
+    rect(x, arriba, ancho, alto, { relleno = null, borde = null, grosor = 0.5, radio = 0 } = {}) {
       if (!relleno && !borde) return;
       const ops = [];
       if (relleno) ops.push(`${_color(relleno)} rg`);
       if (borde) ops.push(`${_color(borde)} RG ${_n(grosor)} w`);
-      ops.push(`${_n(x)} ${_n(y(arriba + alto))} ${_n(ancho)} ${_n(alto)} re ${relleno && borde ? 'B' : relleno ? 'f' : 'S'}`);
+      const r = Math.max(0, Math.min(radio, ancho / 2, alto / 2));
+      const X = x; const Y = y(arriba + alto);
+      if (r === 0) {
+        ops.push(`${_n(X)} ${_n(Y)} ${_n(ancho)} ${_n(alto)} re`);
+      } else {
+        const k = r * _K;
+        const W = ancho; const H = alto;
+        ops.push(
+          `${_n(X + r)} ${_n(Y)} m ${_n(X + W - r)} ${_n(Y)} l`,
+          `${_n(X + W - r + k)} ${_n(Y)} ${_n(X + W)} ${_n(Y + r - k)} ${_n(X + W)} ${_n(Y + r)} c`,
+          `${_n(X + W)} ${_n(Y + H - r)} l`,
+          `${_n(X + W)} ${_n(Y + H - r + k)} ${_n(X + W - r + k)} ${_n(Y + H)} ${_n(X + W - r)} ${_n(Y + H)} c`,
+          `${_n(X + r)} ${_n(Y + H)} l`,
+          `${_n(X + r - k)} ${_n(Y + H)} ${_n(X)} ${_n(Y + H - r + k)} ${_n(X)} ${_n(Y + H - r)} c`,
+          `${_n(X)} ${_n(Y + r)} l`,
+          `${_n(X)} ${_n(Y + r - k)} ${_n(X + r - k)} ${_n(Y)} ${_n(X + r)} ${_n(Y)} c h`,
+        );
+      }
+      ops.push(relleno && borde ? 'B' : relleno ? 'f' : 'S');
       actual().push(ops.join(' '));
     },
-    /** Una línea recta. */
-    linea(x1, arriba1, x2, arriba2, { color = '#d9dedb', grosor = 0.5 } = {}) {
-      actual().push(`${_color(color)} RG ${_n(grosor)} w ${_n(x1)} ${_n(y(arriba1))} m ${_n(x2)} ${_n(y(arriba2))} l S`);
+    /** Una línea recta; `punteada` la dibuja en trazos cortos. */
+    linea(x1, arriba1, x2, arriba2, { color = '#d9dedb', grosor = 0.5, punteada = false } = {}) {
+      actual().push(`${_color(color)} RG ${_n(grosor)} w ${punteada ? '[2 2] 0 d ' : ''}${_n(x1)} ${_n(y(arriba1))} m ${_n(x2)} ${_n(y(arriba2))} l S${punteada ? ' [] 0 d' : ''}`);
+    },
+    /**
+     * Una línea de varios tramos (la curva del saldo, ADR 240 D2). Con
+     * `relleno`, el área hasta `base` se pinta antes.
+     *
+     * @param {Array<[number, number]>} puntos [x, arriba]
+     */
+    polilinea(puntos, { color = '#184e40', grosor = 1, relleno = null, base = null } = {}) {
+      if (!Array.isArray(puntos) || puntos.length < 2) return;
+      const tramo = puntos.map(([px, py], i) => `${_n(px)} ${_n(y(py))} ${i === 0 ? 'm' : 'l'}`).join(' ');
+      if (relleno && base !== null) {
+        const ult = puntos[puntos.length - 1];
+        actual().push(`${_color(relleno)} rg ${tramo} ${_n(ult[0])} ${_n(y(base))} l ${_n(puntos[0][0])} ${_n(y(base))} l h f`);
+      }
+      actual().push(`${_color(color)} RG ${_n(grosor)} w 1 j ${tramo} S`);
+    },
+    /** Un círculo relleno: el centro y el radio. */
+    circulo(cx, arriba, r, { relleno = '#1c2421' } = {}) {
+      const k = r * _K; const X = cx; const Y = y(arriba);
+      actual().push(`${_color(relleno)} rg ${_n(X + r)} ${_n(Y)} m ${_n(X + r)} ${_n(Y + k)} ${_n(X + k)} ${_n(Y + r)} ${_n(X)} ${_n(Y + r)} c ${_n(X - k)} ${_n(Y + r)} ${_n(X - r)} ${_n(Y + k)} ${_n(X - r)} ${_n(Y)} c ${_n(X - r)} ${_n(Y - k)} ${_n(X - k)} ${_n(Y - r)} ${_n(X)} ${_n(Y - r)} c ${_n(X + k)} ${_n(Y - r)} ${_n(X + r)} ${_n(Y - k)} ${_n(X + r)} ${_n(Y)} c f`);
     },
     /**
      * Una imagen JPEG (una sola por documento, por ejemplo el logo), en el

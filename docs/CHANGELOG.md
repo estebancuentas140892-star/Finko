@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(informes): el PDF del informe con forma de extracto · 2026-12-18
+
+[ADR 240](DECISIONS/240-el-pdf-del-informe-con-forma-de-extracto.md) (supera el D4 del 233), fichas [informes](contexto/informes.md) y [movimientos](contexto/movimientos.md). Pedido de Esteban: "que Finko tenga su propia versión de extractos" y "que se vea como un extracto hecho por un profesional"; aprobó la propuesta "Extracto de Finko".
+- **Un solo PDF:** el de "Tu informe" se rediseña como extracto. Hoja 1: titular, "Empezaste con + Te entró - Te salió = Terminaste con" ("Hoy tienes" si el periodo pasa de hoy), curva del saldo total con su punto más bajo, cuatro indicadores, en qué se fue tu dinero (el 4x1000 aparte), tus cuentas y lo que viene. Después, los movimientos con Entró, Salió y Saldo total corrido, "Pasa a / Viene de la página N", tus deudas, "Cómo leer este informe" y el aviso.
+- **Datos:** `informes/extracto.js` (puro, regla del ADR 143); `datosDelInforme` los entrega en `extracto`.
+- **Generador:** `infra/pdf.js` gana rectángulos redondeados, línea punteada, polilínea con área y círculos. El logo va sobre la baldosa crema.
+- **Movimientos:** cada divisor de mes suma "Informe en PDF" (`informe-pdf-mes`): el mes entero y todas las cuentas, sin mirar los filtros.
+- Tests: `informes-extracto.test.js` (22), `informes.test.js` ajustado al diseño nuevo, `e2e/extracto.test.js` (3). SW v969.
+- Falta probar la descarga en un iPhone real con la app instalada.
+
 ### feat(documentos): LEC.7, lo entregado y el cambio · 2026-12-18
 
 [ADR 228](DECISIONS/228-lector-de-documentos-en-el-telefono.md) D11, fichas [documentos](contexto/documentos.md) y [mis-cuentas](contexto/mis-cuentas.md). Esteban eligió "gasto y cambio a donde elijas".

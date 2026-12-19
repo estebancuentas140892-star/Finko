@@ -687,8 +687,14 @@ function _renderEntrada(entrada) {
     return `<div class="movimientos-dia" role="presentation"><span>${_esc(entrada.label)}</span>${entrada.total ? `<span class="movimientos-dia__total">${entrada.total}</span>` : ''}</div>`;
   }
   return entrada.tipo === 'divisor'
-    ? `<div class="movimientos-mes"><span class="movimientos-mes__nombre">${_esc(entrada.label)}</span>${entrada.total ? `<span class="movimientos-mes__total">${entrada.total}</span>` : ''}${_botonDescargarMes(entrada)}</div>`
+    ? `<div class="movimientos-mes"><span class="movimientos-mes__nombre">${_esc(entrada.label)}</span>${entrada.total ? `<span class="movimientos-mes__total">${entrada.total}</span>` : ''}${_botonExtractoMes(entrada)}${_botonDescargarMes(entrada)}</div>`
     : _renderMovimientoItem(entrada.mov);
+}
+
+/** ADR 240 D1: el informe del mes en PDF (lo arma informes), junto a "Descargar para Excel". */
+function _botonExtractoMes({ label, clave }) {
+  if (!clave) return '';
+  return `<button type="button" class="btn btn-ghost btn-icon btn-sm movimientos-mes__descargar" data-action="informe-pdf-mes" data-mes="${_esc(clave)}" aria-label="Informe de ${_esc(label)} en PDF" title="Informe en PDF"><svg class="icon" aria-hidden="true"><use href="#i-doc"></use></svg></button>`;
 }
 
 /** REV.3a: descargar el mes para Excel, junto a su total. */
