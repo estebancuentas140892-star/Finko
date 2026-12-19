@@ -2492,7 +2492,8 @@
      Se ven los cinco ingresos puntuales más recientes; el resto vive en el
      historial, con buscador. */
   #lista-ingresos-puntuales .list-item--extra { display: none; }
-  #lista-ingresos-puntuales .lista-ingresos__ver-todos {
+  #lista-ingresos-puntuales .lista-ingresos__ver-todos,
+  #lista-ingresos-puntuales .lista-ingresos__anteriores {
     display: inline-flex;
     width: 100%;
     justify-content: center;

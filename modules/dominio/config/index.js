@@ -438,7 +438,7 @@ function _exportarGastosCSV() {
 }
 
 /**
- * MEJ.6 (ADR 235): lleva los pagos al calendario del teléfono. Con el ojo o el
+ * MEJ.6 (ADR 237): lleva los pagos al calendario del teléfono. Con el ojo o el
  * candado puestos, los eventos no llevan el valor (D4). En iPhone el archivo
  * sale por "Compartir", que ofrece Calendario y Guardar en Archivos; en el
  * resto, se descarga como el respaldo (D5).

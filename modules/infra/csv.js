@@ -123,15 +123,17 @@ export function descargarCSV(nombre, texto) {
 }
 
 /**
- * Lo mismo para cualquier texto con su tipo: el `.ics` de los pagos (MEJ.6,
- * ADR 235) sale por aquí para no duplicar el enlace temporal.
+ * Entrega cualquier archivo como descarga, igual que `descargarCSV()`: el
+ * informe en Excel o PDF (ADR 233) lo usa con sus bytes y el `.ics` de los
+ * pagos (MEJ.6, ADR 237) con su texto. Lanza si el
+ * navegador no deja crear el archivo: el caller avisa.
  *
  * @param {string} nombre Nombre del archivo, con su extensión.
- * @param {string} texto  Contenido ya serializado.
- * @param {string} tipo   Tipo MIME del Blob.
+ * @param {string|Uint8Array} contenido
+ * @param {string} tipo   Tipo MIME.
  */
-export function descargarArchivo(nombre, texto, tipo) {
-  const blob = new Blob([texto], { type: tipo });
+export function descargarArchivo(nombre, contenido, tipo) {
+  const blob = new Blob([contenido], { type: tipo });
   const url  = URL.createObjectURL(blob);
   const a    = document.createElement('a');
   a.href     = url;

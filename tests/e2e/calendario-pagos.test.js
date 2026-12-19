@@ -1,5 +1,5 @@
 /**
- * MEJ.6 (ADR 235): "Llevar a mi calendario" en Ajustes, Recordatorios. El
+ * MEJ.6 (ADR 237): "Llevar a mi calendario" en Ajustes, Recordatorios. El
  * archivo que se descarga es un calendario con los pagos, su hora y su alarma.
  */
 import { test, expect } from '@playwright/test';

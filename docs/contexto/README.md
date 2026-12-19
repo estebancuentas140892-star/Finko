@@ -102,6 +102,7 @@ Una ficha por sección de la app (mismo agrupamiento que [`BOARD.md`](../BOARD.m
 | Gastos | [`gastos.md`](gastos.md) | activa (la pantalla, sus cuatro pestañas y sus resúmenes) |
 | Papel y teclado en Gastos | [`papel.md`](papel.md) | activa (GAS.20, ADR 209: un papel para cada operación; nace el 2026-12-01) |
 | Gastos, el registro | [`gastos-registro.md`](gastos-registro.md) | activa (formulario de gasto, confirmación tras guardar y "Repetir"; partida de `gastos.md` el 2026-11-19) |
+| Gastos fijos, sus etapas | [`gastos-fijos.md`](gastos-fijos.md) | activa (pausar, reactivar y el último pago de un fijo; aparte de `gastos.md` desde el 2026-12-18) |
 | Calendario | [`calendario.md`](calendario.md) | activa (calendario mensual, CAL.2 leyenda dinámica) |
 | Deudas | [`deudas.md`](deudas.md) | activa (registro de deudas, D.14 acreditar cuenta de origen) |
 | Mis cuentas | [`mis-cuentas.md`](mis-cuentas.md) | activa (cuentas, MC.14 datos de transferencia) |
@@ -128,6 +129,7 @@ Una ficha por sección de la app (mismo agrupamiento que [`BOARD.md`](../BOARD.m
 | Nube (cuenta opcional y respaldo en Supabase, iniciativa NUBE) | [`nube.md`](nube.md) | activa (NUBE.1, 2026-10-27) |
 | Lector de documentos (escanear recibos y facturas, iniciativa LEC; los mensajes del banco, MEJ.4) | [`documentos.md`](documentos.md) | activa (LEC.6a y MEJ.4, ADR 228, 231, 232 y 234, 2026-12-18) |
 | Niveles de experiencia (Principiante, Intermedio y Avanzado sobre los mismos datos, iniciativa NIV) | [`niveles.md`](niveles.md) | activa (NIV.1, ADR 230, 2026-12-17) |
+| Tu informe (el informe de un periodo en PDF y en Excel, Etapa 5 de la nueva etapa de mejoras) | [`informes.md`](informes.md) | activa (MEJ.5, ADR 233, 2026-12-18) |
 | Escritorio (shell de escritorio: sidebar, barra superior, atajos, iniciativa INT.1) | [`escritorio.md`](escritorio.md) | activa (partida de `transversal.md` el 2026-08-14) |
 
 Al crear una ficha: actualizar su fila a "activa" y ordenar los bloques dentro del archivo por importancia de la funcionalidad.

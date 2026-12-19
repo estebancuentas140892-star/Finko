@@ -5,7 +5,7 @@ import {
 import { renderPanelConfig } from '../../modules/dominio/config/view.js';
 import { S, createInitialState } from '../../modules/core/state.js';
 
-// MEJ.6 (ADR 235): los pagos en el calendario del teléfono.
+// MEJ.6 (ADR 237): los pagos en el calendario del teléfono.
 
 const HOY = new Date(2027, 0, 10); // 10 de enero de 2027
 

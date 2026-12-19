@@ -793,7 +793,7 @@ function _renderNotificaciones() {
 }
 
 /**
- * MEJ.6 (ADR 235 D1): los pagos en el calendario del teléfono, el único aviso
+ * MEJ.6 (ADR 237 D1): los pagos en el calendario del teléfono, el único aviso
  * que llega con Finko cerrada. Va en los cuatro estados del permiso: no
  * depende de él, y es justo lo que le sirve a quien no puede activarlo (Safari
  * del iPhone sin instalar, permiso bloqueado). La hora y la anticipación no
@@ -1154,6 +1154,7 @@ function _renderDatos() {
       <div class="respaldo-mas">
         <p class="respaldo-mas__resumen">Más opciones</p>
         <div class="respaldo-mas__filas">
+          ${fila('informe-abrir', 'Descargar un informe', 'En PDF o Excel, con tus totales', ' aria-label="Descargar un informe de un periodo en PDF o Excel"')}
           ${fila('importar-datos', 'Restaurar desde un respaldo', `Reemplaza lo de ${aqui}`, ' aria-label="Restaurar todos tus datos desde un archivo de respaldo JSON"')}
           ${fila('exportar-gastos-csv', 'Exportar gastos en CSV', 'Para volver a importarlos', ' aria-label="Exportar todos los gastos a archivo CSV para volver a importarlos"')}
           ${fila('abrir-import', 'Importar gastos desde un CSV', 'Desde tu banco u otra app', ' aria-label="Importar gastos desde archivo CSV"')}

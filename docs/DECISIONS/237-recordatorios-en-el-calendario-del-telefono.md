@@ -1,4 +1,4 @@
-# ADR 235 - Recordatorios en el calendario del teléfono (MEJ.6)
+# ADR 237 - Recordatorios en el calendario del teléfono (MEJ.6)
 
 **Estado:** Aceptada y aplicada (2026-12-18, SW v964).
 **Fecha:** 2026-12-18

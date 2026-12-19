@@ -517,3 +517,26 @@ export function normalizarIngresoPuntual(datos) {
     fecha:     datos.fecha,
   };
 }
+
+/**
+ * Parte los ingresos puntuales en los del mes en curso y los de meses
+ * anteriores (MES.1, ADR 235 D1). "Tu ingreso" en Mis cuentas muestra solo
+ * los del mes; los anteriores se consultan en Movimientos. Lo fechado en un
+ * mes futuro cuenta como del mes: no es historia y no debe esconderse.
+ *
+ * Pura: no lee `S` ni el DOM. No reordena.
+ *
+ * @param {Array<{fecha?: string}>} puntuales
+ * @param {Date} [hoy=new Date()]
+ * @returns {{ delMes: Array, anteriores: number }}
+ */
+export function puntualesDelMes(puntuales = [], hoy = new Date()) {
+  const mes = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}`;
+  const delMes = [];
+  let anteriores = 0;
+  for (const p of Array.isArray(puntuales) ? puntuales : []) {
+    if (String(p?.fecha ?? '').slice(0, 7) < mes) anteriores += 1;
+    else delMes.push(p);
+  }
+  return { delMes, anteriores };
+}

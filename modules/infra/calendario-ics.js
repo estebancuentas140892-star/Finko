@@ -1,6 +1,6 @@
 /**
  * infra/calendario-ics.js - los pagos de Finko en el calendario del teléfono
- * (MEJ.6, [ADR 235](../../docs/DECISIONS/235-recordatorios-en-el-calendario-del-telefono.md)).
+ * (MEJ.6, [ADR 237](../../docs/DECISIONS/237-recordatorios-en-el-calendario-del-telefono.md)).
  *
  * Finko no tiene servidor y un service worker no puede leer `localStorage`
  * (ADR 066 D1): con la app cerrada no tiene cómo avisar. El calendario del

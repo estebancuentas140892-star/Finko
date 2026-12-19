@@ -79,6 +79,10 @@ export function initTesoreria() {
 
   // Para que renderAll() (bootstrap) también pinte el nudge de Inicio.
   registrarRender(() => renderSmart(renderNudgeDistribucionInicio, 'dash'));
+  // El ojo del encabezado en el teléfono (`bloque-saldo-visibilidad`, ADR 166)
+  // tapa la sección y repinta con renderAll(): sin esto el ojo se encendía y
+  // los saldos de Mis cuentas seguían a la vista. Igual que en Límites.
+  registrarRender(() => renderSmart(renderTesoreria, 'tesoreria'));
 
   // ADR 021 (recordatorio de día de ingreso) y el nudge de Inicio (CAL.1) piden
   // abrir el asistente. Puede llegar desde otra sección: se navega primero y el
