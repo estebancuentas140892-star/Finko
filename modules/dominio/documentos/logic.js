@@ -608,6 +608,15 @@ function _aUnaLetra(a, b) {
   return a.length > b.length ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
 }
 
+// Palabras que acompañan al tipo sin nombrar el lugar ("Pizzería y Comidas Rápidas").
+const _TIPO_GENERICO = new Set(['PESCADERIA', 'ASADERO', 'COMIDAS', 'COMIDA', 'RAPIDAS', 'RAPIDA', 'BAR', 'Y', 'DE', 'LA', 'EL']);
+
+/** ¿La línea solo dice qué tipo de lugar es ("Restaurante - Pescadería"), sin un nombre? */
+function _soloTipoDeLugar(t) {
+  const palabras = _sinTilde(_repararNombre(t)).match(/[A-Z]+/g) ?? [];
+  return palabras.length > 0 && palabras.every(p => _TIPO_GENERICO.has(p) || _PALABRAS_DE_LUGAR.some(w => _sinTilde(w) === p));
+}
+
 function _repararNombre(t) {
   return t.replace(/[\s,;:"'-]+$/, '').replace(/[A-Za-zÁÉÍÓÚÑáéíóúñ]{5,}/g, (p) => {
     const sin = _sinTilde(p);
@@ -639,7 +648,14 @@ function _establecimiento(lineas, kNit = lineas.findIndex(l => leerNit(l.t))) {
   // las otras suelen traer pegado un pedazo del logo ("AÑA ; Pizzería").
   const tipoEn = (t) => { const s = _sinTilde(_repararNombre(t)); return Math.min(..._PALABRAS_DE_LUGAR.map(w => s.indexOf(_sinTilde(w))).filter(i => i >= 0)); };
   const conTipo = candidatos.filter(({ l }) => tipoEn(l.t) < Infinity).sort((a, b) => (tipoEn(a.l.t) > 0) - (tipoEn(b.l.t) > 0))[0];
-  if (conTipo) return { establecimiento: _campo(_repararNombre(conTipo.l.t), 'media', conTipo.l.t), marcaId: null };
+  if (conTipo) {
+    // "Cañaflecha" y abajo "Restaurante - Pescadería": la línea del tipo
+    // solo dice qué es; el nombre propio va justo encima.
+    const nombre = _soloTipoDeLugar(conTipo.l.t) && candidatos.find(({ l, k }) => k === conTipo.k - 1
+      && !_PALABRAS_DE_LUGAR.some(w => _sinTilde(l.t).includes(_sinTilde(w))) && l.t.trim().split(/\s+/).length <= 3);
+    const elegido = nombre || conTipo;
+    return { establecimiento: _campo(_repararNombre(elegido.l.t), 'media', elegido.l.t), marcaId: null };
+  }
   const antesDelNit = candidatos.find(({ k }) => k === kNit - 1);
   if (antesDelNit) return { establecimiento: _campo(_repararNombre(antesDelNit.l.t), 'media', antesDelNit.l.t), marcaId: null };
   return { establecimiento: _campo(_repararNombre(candidatos[0].l.t), 'baja', candidatos[0].l.t), marcaId: null };

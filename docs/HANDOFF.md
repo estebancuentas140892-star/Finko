@@ -13,7 +13,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7491/7491 (2026-12-19) |
+| Tests unitarios + integración | 7492/7492 (2026-12-19) |
 | Tests E2E | 998/999 (2026-12-19); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**LEC, el nombre propio del lugar - 2026-12-19**
+"Cañaflecha" encima de "Restaurante - Pescadería": gana el nombre; la línea que solo dice el tipo de lugar queda atrás. SW v980.
 
 **LEC, la fecha en las casillas DIA MES AÑO - 2026-12-19**
 La fecha a mano de un talonario ("02 08 23" bajo "DIA MES AÑO") se lee; también AÑO MES DIA. SW v979.
@@ -36,9 +39,6 @@ La IA lee sin cuenta (sesión anónima propia); cualquier correo crea su cuenta.
 
 **LEC, lo impreso de un talonario escrito a mano - 2026-12-19**
 Del talonario se toman el número y el lugar; los montos a mano quedan para la IA con internet (PaddleOCR sin internet tampoco los leyó). SW v976.
-
-**LEC, leer la foto por trozos y enderezada - 2026-12-19**
-Un tiquete largo se lee en pedazos enderezados: de 70 % a 83 % de letras correctas y el lugar bien en 6 de 6 versiones de la foto de la notaría. SW v974.
 
 
 ---
