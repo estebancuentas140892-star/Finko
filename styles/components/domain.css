@@ -5182,6 +5182,98 @@ button.chip--gastos.chip--active {
   background: var(--fk-warning-bg);
 }
 
+/* La colilla: lo leído como el recibo del formulario de gasto (captura.css,
+   `.recibo`), y cada dato se cambia con un toque. El lápiz cubre la fila. */
+.escaner__colilla {
+  gap: 0;
+  border-radius: var(--fk-radius-xl);
+  background: var(--fk-bg-elevated);
+  overflow: hidden;
+}
+.escaner__colilla .escaner__total {
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fk-space-1);
+  padding: var(--fk-space-5) var(--fk-space-5) var(--fk-space-4);
+  border-radius: 0;
+  border-bottom: 1.5px dashed var(--fk-border-default);
+  background: none;
+  text-align: center;
+}
+.escaner__colilla .escaner__total-valor {
+  font-family: var(--fk-font-display);
+  font-size: 2.25rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.escaner__colilla .escaner__alternativas {
+  padding: var(--fk-space-2) var(--fk-space-4) 0;
+  text-align: center;
+}
+.escaner__colilla .escaner__campos { padding: 0 var(--fk-space-4); }
+.escaner__colilla .escaner__campo {
+  position: relative;
+  align-items: center;
+  min-height: 52px;
+  padding-block: var(--fk-space-2);
+}
+.escaner__colilla .escaner__campo:last-child { border-bottom: 0; }
+.escaner__campo--cambia dd { padding-inline-end: var(--fk-space-6); }
+.escaner__editar {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fk-text-muted);
+  cursor: pointer;
+  pointer-events: auto;
+}
+.escaner__total .escaner__editar { padding-inline-end: var(--fk-space-4); align-items: flex-start; padding-block-start: var(--fk-space-4); }
+.escaner__editar .icon { width: var(--fk-icon-sm); height: var(--fk-icon-sm); }
+.escaner__editar:hover { background: var(--fk-bg-hover); }
+.escaner__editar:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: -2px; }
+.escaner__colilla .escaner__total-rotulo,
+.escaner__colilla .escaner__total-valor,
+.escaner__colilla .escaner__total-nada,
+.escaner__colilla .escaner__campo dt,
+.escaner__colilla .escaner__campo dd { pointer-events: none; }
+.escaner__campo--editando,
+.escaner__total--editando { display: block; }
+.escaner__editar-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fk-space-2);
+  width: 100%;
+  text-align: start;
+}
+.escaner__editar-rotulo {
+  font-size: var(--fk-text-sm);
+  font-weight: var(--fk-font-semibold);
+  color: var(--fk-text-secondary);
+}
+.escaner__editar-input { min-height: 44px; }
+.escaner__editar-botones {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--fk-space-2);
+}
+.escaner__editar-botones .btn { min-height: 44px; }
+.escaner__colilla-ayuda {
+  margin: 0;
+  padding: var(--fk-space-2) var(--fk-space-4) var(--fk-space-3);
+  text-align: center;
+  font-size: var(--fk-text-xs);
+  color: var(--fk-text-muted);
+}
+.escaner__colilla > .escaner__texto { padding: 0 var(--fk-space-4) var(--fk-space-3); }
+
 .escaner__productos {
   display: flex;
   flex-direction: column;

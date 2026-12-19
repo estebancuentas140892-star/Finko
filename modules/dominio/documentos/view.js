@@ -200,14 +200,14 @@ export function nitLegible(nit) {
 /** El rótulo del monto principal según el tipo de documento. */
 const _ROTULO_TOTAL = Object.freeze({ recibo: 'Total', cuenta: 'Total a pagar', comprobante: 'Valor', desconocido: 'Total' });
 
-const _fila = (rotulo, valor, { revisar = false } = {}) => ({ rotulo, valor, revisar, vacio: false });
-const _vacia = (rotulo, texto) => ({ rotulo, valor: texto, revisar: false, vacio: true });
+const _fila = (rotulo, valor, { revisar = false, campo = null } = {}) => ({ rotulo, valor, revisar, vacio: false, campo });
+const _vacia = (rotulo, texto, campo = null) => ({ rotulo, valor: texto, revisar: false, vacio: true, campo });
 const _duda = c => c?.confianza === 'baja';
 
 function _fecha(interp) {
   if (!interp.fecha) return null;
   const hora = interp.hora ? horaLegible(interp.hora.valor) : '';
-  return _fila('Fecha', [fechaLegible(interp.fecha.valor), hora].filter(Boolean).join(', '), { revisar: _duda(interp.fecha) });
+  return _fila('Fecha', [fechaLegible(interp.fecha.valor), hora].filter(Boolean).join(', '), { revisar: _duda(interp.fecha), campo: 'fecha' });
 }
 
 /**
@@ -221,41 +221,73 @@ export function filasDelDocumento(interp) {
   if (!interp || interp.tipo === 'contrato') return [];
   const filas = [];
   const agregar = (fila) => { if (fila) filas.push(fila); };
-  const texto = (rotulo, c) => (c ? _fila(rotulo, c.valor, { revisar: _duda(c) }) : null);
-  const nit = interp.nit ? _fila('NIT', nitLegible(interp.nit), { revisar: interp.nit.valido === false }) : null;
+  const texto = (rotulo, campo) => (interp[campo] ? _fila(rotulo, interp[campo].valor, { revisar: _duda(interp[campo]), campo }) : null);
+  const monto = (rotulo, campo) => (interp[campo] ? _fila(rotulo, f(interp[campo].valor), { revisar: _duda(interp[campo]), campo }) : null);
+  const nit = interp.nit ? _fila('NIT', nitLegible(interp.nit), { revisar: interp.nit.valido === false, campo: 'nit' }) : null;
 
   if (interp.tipo === 'comprobante') {
-    agregar(texto('Para', interp.destinatario));
-    agregar(_fecha(interp) ?? _vacia('Fecha', 'No la encontré'));
-    agregar(texto('Desde', interp.cuentaOrigen));
-    agregar(texto('Hacia', interp.cuentaDestino));
-    agregar(texto('Banco', interp.banco));
-    agregar(texto('Concepto', interp.concepto));
-    agregar(texto('Comprobante', interp.numero));
-    agregar(texto('Referencia', interp.referencia));
+    agregar(texto('Para', 'destinatario'));
+    agregar(_fecha(interp) ?? _vacia('Fecha', 'No la encontré', 'fecha'));
+    agregar(texto('Desde', 'cuentaOrigen'));
+    agregar(texto('Hacia', 'cuentaDestino'));
+    agregar(texto('Banco', 'banco'));
+    agregar(texto('Concepto', 'concepto'));
+    agregar(texto('Comprobante', 'numero'));
+    agregar(texto('Referencia', 'referencia'));
   } else if (interp.tipo === 'cuenta') {
-    agregar(texto('Empresa', interp.establecimiento) ?? _vacia('Empresa', 'No la encontré'));
-    agregar(interp.vencimiento ? _fila('Pague hasta', fechaLegible(interp.vencimiento.valor)) : _vacia('Pague hasta', 'No lo encontré'));
+    agregar(texto('Empresa', 'establecimiento') ?? _vacia('Empresa', 'No la encontré', 'establecimiento'));
+    agregar(interp.vencimiento ? _fila('Pague hasta', fechaLegible(interp.vencimiento.valor), { campo: 'vencimiento' }) : _vacia('Pague hasta', 'No lo encontré', 'vencimiento'));
     agregar(_fecha(interp));
-    agregar(texto('Referencia de pago', interp.referencia));
+    agregar(texto('Referencia de pago', 'referencia'));
     // LEC.6a: el NIT de una cuenta suele ser el de quien hizo el programa de
     // facturación, no el de la empresa: no ayuda a pagar y confunde.
   } else {
-    agregar(texto('Lugar', interp.establecimiento) ?? _vacia('Lugar', 'No lo encontré'));
-    agregar(_fecha(interp) ?? _vacia('Fecha', 'No la encontré'));
+    agregar(texto('Lugar', 'establecimiento') ?? _vacia('Lugar', 'No lo encontré', 'establecimiento'));
+    agregar(_fecha(interp) ?? _vacia('Fecha', 'No la encontré', 'fecha'));
     agregar(nit);
-    agregar(texto('Factura', interp.numero));
-    if (interp.subtotal) agregar(_fila('Subtotal', f(interp.subtotal.valor)));
+    agregar(texto('Factura', 'numero'));
+    agregar(monto('Subtotal', 'subtotal'));
     for (const imp of interp.impuestos ?? []) agregar(_fila(imp.nombre, f(imp.valor)));
-    if (interp.propina) agregar(_fila('Propina', f(interp.propina.valor)));
+    agregar(monto('Propina', 'propina'));
     // LEC.7: lo que la persona entregó en efectivo y lo que le devolvieron.
-    if (interp.entregado) agregar(_fila('Entregaste', f(interp.entregado.valor), { revisar: _duda(interp.entregado) }));
-    if (interp.cambio) agregar(_fila('Cambio', f(interp.cambio.valor), { revisar: _duda(interp.cambio) }));
+    agregar(monto('Entregaste', 'entregado'));
+    agregar(monto('Cambio', 'cambio'));
     if (interp.medioPago) agregar(_fila('Medio de pago', MEDIOS_PAGO[interp.medioPago.valor] ?? interp.medioPago.valor));
   }
   if (_MONEDAS[interp.moneda]) agregar(_fila('Moneda', _MONEDAS[interp.moneda], { revisar: true }));
   return filas;
 }
+
+/** Cómo se escribe cada dato que la colilla deja cambiar. */
+const _CAMPOS_MONTO = new Set(['total', 'subtotal', 'propina', 'entregado', 'cambio']);
+const _CAMPOS_FECHA = new Set(['fecha', 'vencimiento']);
+
+/** El valor con que empieza la casilla al cambiar un dato: tal como se escribe. */
+export function valorParaEditar(interp, campo) {
+  if (campo === 'nit') return interp?.nit ? nitLegible(interp.nit) : '';
+  const v = interp?.[campo]?.valor;
+  if (v == null) return '';
+  return _CAMPOS_MONTO.has(campo) ? miles(v) : String(v);
+}
+
+/** La casilla abierta para cambiar un dato de la colilla. */
+function _htmlEditar(rotulo, campo, interp) {
+  const tipo = _CAMPOS_FECHA.has(campo) ? 'date' : 'text';
+  const teclado = _CAMPOS_MONTO.has(campo) ? ' inputmode="decimal"' : campo === 'nit' ? ' inputmode="numeric"' : '';
+  return `
+          <form class="escaner__editar-form" data-escaner-editar="${esc(campo)}">
+            <label class="escaner__editar-rotulo" for="fk-escaner-editar">${esc(rotulo)}</label>
+            <input class="form-input escaner__editar-input" id="fk-escaner-editar" name="valor" type="${tipo}"${teclado} value="${esc(valorParaEditar(interp, campo))}" enterkeyhint="done" autocomplete="off">
+            <div class="escaner__editar-botones">
+              <button class="btn btn-ghost btn-sm" type="button" data-action="escanear-editar-cancelar">Cancelar</button>
+              <button class="btn btn-primary btn-sm" type="submit">Listo</button>
+            </div>
+          </form>`;
+}
+
+/** El lápiz que abre un dato para cambiarlo: cubre toda la fila (ver `.escaner__editar`). */
+const _botonEditar = (rotulo, campo) =>
+  `<button class="escaner__editar" type="button" data-action="escanear-editar" data-campo="${esc(campo)}" aria-label="Cambiar ${esc(rotulo.toLowerCase())}">${icon('edit')}</button>`;
 
 /** Cómo se dice cada tipo de documento guardado. */
 export const TIPOS_DOCUMENTO = Object.freeze({
@@ -390,21 +422,31 @@ export function htmlLeyendo({ vista = null } = {}) {
     </div>`;
 }
 
-function _htmlHallado(interp) {
+function _htmlHallado(interp, editando = null) {
   if (interp.tipo === 'contrato') {
     return `<p class="escaner__nota">Parece un contrato o un pagaré. Finko muestra su texto, pero no interpreta sus cláusulas.</p>`;
   }
   const total = interp.total;
   const rotulo = _ROTULO_TOTAL[interp.tipo] ?? 'Total';
   const revisa = '<span class="escaner__revisa">Revisa</span>';
-  const htmlTotal = total
-    ? `<p class="escaner__total"><span class="escaner__total-rotulo">${esc(rotulo)}${_duda(total) ? ` ${revisa}` : ''}</span><span class="escaner__total-valor">${esc(f(total.valor))}</span></p>`
-    : `<p class="escaner__total escaner__total--vacio"><span class="escaner__total-rotulo">${esc(rotulo)}</span><span class="escaner__total-nada">No lo encontré</span></p>`;
+  const htmlTotal = editando === 'total'
+    ? `<div class="escaner__total escaner__total--editando">${_htmlEditar(rotulo, 'total', interp)}</div>`
+    : total
+      ? `<p class="escaner__total"><span class="escaner__total-rotulo">${esc(rotulo)}${_duda(total) ? ` ${revisa}` : ''}</span><span class="escaner__total-valor">${esc(f(total.valor))}</span>${_botonEditar(rotulo, 'total')}</p>`
+      : `<p class="escaner__total escaner__total--vacio"><span class="escaner__total-rotulo">${esc(rotulo)}</span><span class="escaner__total-nada">No lo encontré</span>${_botonEditar(rotulo, 'total')}</p>`;
   const otros = total?.alternativas?.length
     ? `<p class="escaner__alternativas">Otros valores en el documento: ${total.alternativas.map(v => esc(f(v))).join(', ')}</p>`
     : '';
-  const filas = filasDelDocumento(interp).map(fila => `
-        <div class="escaner__campo${fila.vacio ? ' escaner__campo--vacio' : ''}"><dt>${esc(fila.rotulo)}</dt><dd>${esc(fila.valor)}${fila.revisar ? ` ${revisa}` : ''}</dd></div>`).join('');
+  const filas = filasDelDocumento(interp).map((fila) => {
+    if (fila.campo && fila.campo === editando) {
+      return `
+        <div class="escaner__campo escaner__campo--editando">${_htmlEditar(fila.rotulo, fila.campo, interp)}
+        </div>`;
+    }
+    const clases = `escaner__campo${fila.vacio ? ' escaner__campo--vacio' : ''}${fila.campo ? ' escaner__campo--cambia' : ''}`;
+    return `
+        <div class="${clases}"><dt>${esc(fila.rotulo)}</dt><dd>${esc(fila.valor)}${fila.revisar ? ` ${revisa}` : ''}${fila.campo ? _botonEditar(fila.rotulo, fila.campo) : ''}</dd></div>`;
+  }).join('');
   const productos = interp.productos?.length
     ? `
       <details class="escaner__texto">
@@ -413,10 +455,11 @@ function _htmlHallado(interp) {
       </details>`
     : '';
   return `
-      <section class="escaner__hallado" aria-label="Lo que Finko encontró">
+      <section class="escaner__hallado escaner__colilla" aria-label="Lo que Finko encontró">
         ${htmlTotal}${otros}
         <dl class="escaner__campos">${filas}
-        </dl>${productos}
+        </dl>
+        <p class="escaner__colilla-ayuda">Toca un dato para cambiarlo.</p>${productos}
       </section>`;
 }
 
@@ -586,7 +629,7 @@ export function htmlRevisarFijo({ propuesta, fijo, mes, fecha }) {
  *   D6): la casilla "Guardar también el documento", marcada por defecto.
  * @returns {string}
  */
-export function htmlResultado({ lectura, interpretacion = null, propuesta = null, deudas = 0, fijos = 0, cuentas = 0, guardarAlRegistrar = true, cambioAOtraCuenta = false }) {
+export function htmlResultado({ lectura, interpretacion = null, propuesta = null, deudas = 0, fijos = 0, cuentas = 0, guardarAlRegistrar = true, cambioAOtraCuenta = false, editando = null }) {
   const avisos = avisosDeLectura(lectura);
   const htmlAvisos = avisos.length
     ? `<ul class="escaner__avisos" role="list">${avisos.map(a => `<li>${esc(a)}</li>`).join('')}</ul>`
@@ -598,7 +641,7 @@ export function htmlResultado({ lectura, interpretacion = null, propuesta = null
   return `
     <div class="escaner escaner--resultado" data-escaner-estado="resultado" data-tipo="${esc(interpretacion?.tipo ?? '')}">
       <img class="escaner__vista escaner__vista--mini" src="${esc(lectura.vista)}" alt="Vista previa del documento">
-      ${htmlAvisos}${hallado ? _htmlHallado(interpretacion) : ''}
+      ${htmlAvisos}${hallado ? _htmlHallado(interpretacion, editando) : ''}
       <details class="escaner__texto" ${hallado || avisos.length ? '' : 'open'}>
         <summary>${esc(origen)}</summary>
         <pre class="escaner__pre" tabindex="0">${esc(texto || 'Sin texto')}</pre>${texto ? `
@@ -862,7 +905,7 @@ function _htmlAnotarIngreso(p) {
  * }} d
  * @returns {string}
  */
-export function htmlResultadoMensaje({ texto, interpretacion, propuesta = null, ingreso = null, repetido = null, deudas = 0, fijos = 0 }) {
+export function htmlResultadoMensaje({ texto, interpretacion, propuesta = null, ingreso = null, repetido = null, deudas = 0, fijos = 0, editando = null }) {
   const interp = interpretacion;
   const rechazado = interp?.aviso === 'rechazado';
   const hallado = !rechazado && interp?.total;
@@ -880,7 +923,7 @@ export function htmlResultadoMensaje({ texto, interpretacion, propuesta = null, 
   } else {
     const otraMoneda = interp.moneda && interp.moneda !== 'COP';
     cabeza = `${interp.sentido === 'entra' ? `
-      <p class="escaner__lead"><strong>Te llegó dinero</strong></p>` : ''}${_htmlHallado(interp)}${otraMoneda ? `
+      <p class="escaner__lead"><strong>Te llegó dinero</strong></p>` : ''}${_htmlHallado(interp, editando)}${otraMoneda ? `
       <p class="escaner__nota">Finko lleva tus cuentas en pesos: anótalo a mano con lo que te cobraron en pesos.</p>` : ''}`;
   }
   const aviso = hallado && repetido

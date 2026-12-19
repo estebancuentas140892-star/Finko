@@ -13,7 +13,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7495/7495 (2026-12-19) |
+| Tests unitarios + integración | 7499/7499 (2026-12-19) |
 | Tests E2E | 998/999 (2026-12-19); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**LEC, lo leído como colilla y cada dato se cambia - 2026-12-19**
+El resultado del escáner es una colilla como la del gasto; un toque abre la casilla de cada dato y "Listo" lo cambia (lo escrito manda). SW v984.
 
 **LEC, el talonario de papelería sin lugar - 2026-12-19**
 "FORMA MULTIUSOS", "CUENTA DE COBRO", "REMISIÓN" no son el lugar: queda vacío para escribirlo. SW v983.
@@ -36,9 +39,6 @@ El NIT es el del encabezado, aunque el rótulo salga "N1T"; el del pie (programa
 
 **LEC, el nombre propio del lugar - 2026-12-19**
 "Cañaflecha" encima de "Restaurante - Pescadería": gana el nombre; la línea que solo dice el tipo de lugar queda atrás. SW v980.
-
-**LEC, la fecha en las casillas DIA MES AÑO - 2026-12-19**
-La fecha a mano de un talonario ("02 08 23" bajo "DIA MES AÑO") se lee; también AÑO MES DIA. SW v979.
 
 
 ---

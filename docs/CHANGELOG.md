@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(documentos): lo leído como colilla y cada dato se cambia · 2026-12-19
+
+Ficha [documentos](contexto/documentos.md).
+- **La colilla** (`.escaner__colilla`): el total arriba, grande, con la línea punteada, y debajo cada dato en su fila, como el recibo del formulario de gasto.
+- **Cambiar un dato:** el lápiz cubre la fila; un toque abre su casilla con lo leído (monto con teclado numérico, fecha con calendario). "Listo" o Enter lo guarda, "Cancelar" o Escape lo deja. Vacío borra el dato; un monto o una fecha que no se entienden piden revisar.
+- **Lo escrito manda** (`cambiarDato()` en `logic.js`): confianza alta, sin "Revisa", y la propuesta del gasto se vuelve a armar; en un mensaje del banco cambian el monto, la fecha y la nota. Cerrar la hoja después no pregunta "¿Salir sin guardar?".
+- Se cambian: total, lugar o empresa, fecha, NIT, factura, subtotal, propina, entregado, cambio, pague hasta, referencia y los datos de un comprobante. El IVA, el medio de pago y la moneda no.
+- Tests: 6 unitarios, 1 E2E. SW v984.
+
 ### fix(documentos): el talonario de papelería no tiene lugar · 2026-12-19
 
 Ficha [documentos](contexto/documentos.md). Una línea hecha solo de palabras de talonario genérico ("FORMA", "MULTIUSOS", "CUENTA DE COBRO", "REMISIÓN", "PEDIDO", `_deTalonarioGenerico()`) no es el nombre del lugar. Si no hay otro, el lugar queda vacío para escribirlo.

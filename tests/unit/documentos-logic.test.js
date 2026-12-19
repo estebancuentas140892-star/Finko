@@ -13,7 +13,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { interpretarDocumento, leerQrDian, propuestaDeGasto, leerCodigoDeRecaudo } from '../../modules/dominio/documentos/logic.js';
+import { interpretarDocumento, leerQrDian, propuestaDeGasto, leerCodigoDeRecaudo, cambiarDato } from '../../modules/dominio/documentos/logic.js';
 
 const HOY = '2026-12-17';
 const leer = (texto, extra = {}) => interpretarDocumento({ texto, hoy: HOY, fuente: 'ocr-imagen', ...extra });
@@ -747,6 +747,33 @@ describe('QR de la factura electrónica', () => {
     const r = leer('TIENDA\nTOTAL $33.100', { qr: `ValTolFac: 33100.00\nCUFE: ${CUFE}` });
     expect(r.total).toMatchObject({ valor: 33100, confianza: 'alta' });
     expect(r.cufe).toBe(CUFE);
+  });
+});
+
+describe('cambiarDato(): lo que la persona escribe en la colilla manda', () => {
+  const base = () => leer('TIENDA LA ESQUINA\nNIT 900.123.456-7\nFecha: 15/12/2026\nTOTAL $13.800');
+
+  it('un monto escrito con puntos o sin ellos, con confianza alta y sin alternativas', () => {
+    const r = cambiarDato(base(), 'total', '10.800');
+    expect(r.total).toMatchObject({ valor: 10800, confianza: 'alta', alternativas: [] });
+    expect(propuestaDeGasto(r, '2026-12-19')).toMatchObject({ monto: 10800, revisarMonto: false });
+    expect(cambiarDato(base(), 'entregado', '12000').entregado.valor).toBe(12000);
+  });
+
+  it('el lugar, la fecha y el NIT', () => {
+    const r = cambiarDato(base(), 'establecimiento', '  Cañaflecha ');
+    expect(r.establecimiento).toMatchObject({ valor: 'Cañaflecha', confianza: 'alta' });
+    expect(propuestaDeGasto(r, '2026-12-19').nota).toBe('Cañaflecha');
+    expect(cambiarDato(base(), 'fecha', '2026-12-11').fecha.valor).toBe('2026-12-11');
+    expect(cambiarDato(base(), 'nit', '13.894.355-2').nit).toMatchObject({ numero: '13894355', dv: '2', valido: true });
+  });
+
+  it('vacío borra el dato; lo que no se entiende no cambia nada', () => {
+    expect(cambiarDato(base(), 'establecimiento', '').establecimiento).toBeNull();
+    expect(cambiarDato(base(), 'total', 'abc')).toBeNull();
+    expect(cambiarDato(base(), 'fecha', '15 dic')).toBeNull();
+    expect(cambiarDato(base(), 'impuestos', 'x')).toBeNull();
+    expect(cambiarDato(null, 'total', '1')).toBeNull();
   });
 });
 
