@@ -1,0 +1,91 @@
+// leer-recibo: la Edge Function que lee la foto de un recibo con IA
+// (LEC.8, ADR 241).
+//
+// Recibe { imagen: "data:image/jpeg;base64,..." } de una persona con sesión
+// iniciada, se la manda a Qwen3.8-27B (modelo abierto de Qwen que lee
+// imágenes) en el plan gratuito de Groq y devuelve { texto }. Finko interpreta ese texto con
+// las mismas reglas de siempre (documentos/logic.js).
+//
+// Se crea en el panel de Supabase: Edge Functions > Deploy a new function >
+// Via Editor, con el nombre `leer-recibo`, pegando este archivo completo.
+// Necesita el secreto GROQ_API_KEY (Edge Functions > Secrets). El plan
+// gratuito de Groq no pide tarjeta; al pasar su límite diario responde 429 y
+// la app lee con Tesseract. La clave
+// vive solo ahí: nunca en el repo ni en el teléfono.
+//
+// Es JavaScript simple a propósito: el editor de Supabase lo acepta tal cual.
+
+const MODELO = 'qwen/qwen3.8-27b';
+const API = 'https://api.groq.com/openai/v1/chat/completions';
+const MAX_CARACTERES = 4_000_000; // unos 3 MB de foto: la app manda menos de 1.
+
+const INSTRUCCIONES = [
+  'Eres el lector de recibos de una app de finanzas personales de Colombia.',
+  'Transcribe el recibo de la foto línea por línea, en el mismo orden en que está impreso.',
+  'Copia los valores con el formato del papel (por ejemplo $10.800 o 10,800).',
+  'Si un número está tachado, rayado con esfero o tapado, escribe el valor impreso que se alcanza a leer o que se deduce del resto del recibo (subtotal, IVA, total, cantidades).',
+  'No agregues líneas que no estén en el papel, ni comentarios, ni explicaciones.',
+  'Devuelve solo el texto del recibo.',
+].join(' ');
+
+const CORS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, apikey, content-type',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+};
+
+const responder = (estado, cuerpo) => new Response(JSON.stringify(cuerpo), {
+  status: estado,
+  headers: { ...CORS, 'Content-Type': 'application/json' },
+});
+
+/** Solo una persona con sesión de Finko puede gastar la clave. */
+async function hayUsuario(req) {
+  const autorizacion = req.headers.get('authorization') ?? '';
+  if (!autorizacion.startsWith('Bearer ')) return false;
+  const r = await fetch(`${Deno.env.get('SUPABASE_URL')}/auth/v1/user`, {
+    headers: { authorization: autorizacion, apikey: req.headers.get('apikey') ?? '' },
+  });
+  return r.ok;
+}
+
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
+  if (req.method !== 'POST') return responder(405, { message: 'Solo POST' });
+  if (!(await hayUsuario(req))) return responder(401, { message: 'Inicia sesión para leer con IA' });
+
+  let imagen = '';
+  try {
+    ({ imagen } = await req.json());
+  } catch {
+    return responder(400, { message: 'Cuerpo inválido' });
+  }
+  if (typeof imagen !== 'string' || !imagen.startsWith('data:image/') || imagen.length > MAX_CARACTERES) {
+    return responder(400, { message: 'Imagen inválida' });
+  }
+
+  const clave = Deno.env.get('GROQ_API_KEY');
+  if (!clave) return responder(500, { message: 'Falta GROQ_API_KEY' });
+
+  const r = await fetch(API, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${clave}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: MODELO,
+      temperature: 0,
+      max_tokens: 2000,
+      messages: [
+        { role: 'system', content: INSTRUCCIONES },
+        { role: 'user', content: [{ type: 'image_url', image_url: { url: imagen } }] },
+      ],
+    }),
+  });
+  if (!r.ok) return responder(502, { message: `El modelo respondió ${r.status}` });
+  const datos = await r.json();
+  // Qwen puede pensar en voz alta entre <think> y </think>: eso no es el recibo.
+  const texto = String(datos?.choices?.[0]?.message?.content ?? '')
+    .replace(/<think>[\s\S]*?<\/think>/g, '')
+    .trim();
+  if (!texto) return responder(502, { message: 'El modelo no devolvió texto' });
+  return responder(200, { texto });
+});

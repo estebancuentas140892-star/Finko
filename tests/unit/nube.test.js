@@ -14,7 +14,7 @@ import {
   hayRegistros, ultimoCambioNube, bajarRegistros, subirRegistros, borrarRegistros, borrarCuenta,
   leerLibro, guardarLibro, olvidarLibro, LIBRO_KEY, hayDatosLocales, decidirAlEntrar, nombreDispositivo,
   leerVinculo, guardarVinculo, olvidarVinculo, crearCodigoNino, canjearCodigoNino, ninoBajar, ninoSubir,
-  vinculosNino, desvincularNino,
+  vinculosNino, desvincularNino, leerReciboEnLaNube,
 } from '../../modules/infra/nube.js';
 import {
   htmlNube, haceCuanto, MENSAJES_NUBE, htmlVincularNino, htmlCodigoNino, codigoLegible,
@@ -415,3 +415,27 @@ describe('el teléfono del niño (NUBE.3)', () => {
   });
 });
 
+describe('leer un recibo con IA (LEC.8)', () => {
+  it('manda la foto a la función leer-recibo con el token de la sesión', async () => {
+    guardarSesion(sesion());
+    fetchMock.mockResolvedValue(resp(200, { texto: '  NOTARIA\nTOTAL $10.800 ' }));
+    const texto = await leerReciboEnLaNube('data:image/jpeg;base64,AAA');
+    expect(texto).toBe('NOTARIA\nTOTAL $10.800');
+    const p = pedido(fetchMock);
+    expect(p.url).toBe(`${NUBE_URL}/functions/v1/leer-recibo`);
+    expect(p.metodo).toBe('POST');
+    expect(p.h.Authorization).toBe(`Bearer ${sesion().access_token}`);
+    expect(p.cuerpo).toEqual({ imagen: 'data:image/jpeg;base64,AAA' });
+  });
+
+  it('sin sesión no sale nada', async () => {
+    await expect(leerReciboEnLaNube('data:image/jpeg;base64,AAA')).rejects.toMatchObject({ codigo: 'sin-sesion' });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('una respuesta sin texto es un error, para que lea Tesseract', async () => {
+    guardarSesion(sesion());
+    fetchMock.mockResolvedValue(resp(200, { texto: '   ' }));
+    await expect(leerReciboEnLaNube('data:image/jpeg;base64,AAA')).rejects.toMatchObject({ codigo: 'servidor' });
+  });
+});
