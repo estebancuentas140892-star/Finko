@@ -583,6 +583,18 @@ function _nitFlojo(t) {
  * imprimió la factura, o la resolución de la DIAN después del total) trae
  * el NIT de otro. -1 si no hay.
  */
+/**
+ * El NIT del lugar, dudoso si repite el número del NIT del pie: el lector
+ * (sobre todo la IA) a veces copia arriba los dígitos del programa
+ * ("NIT: 19376915-2" arriba y "Fulano, NIT 19376915-7" abajo).
+ */
+function _nitDelLugar(lineas, kNit) {
+  const nit = kNit >= 0 ? _nitFlojo(lineas[kNit].t) : null;
+  if (!nit) return null;
+  const delPie = lineas.slice(kNit + 1).map(l => leerNit(l.t)).filter(Boolean);
+  return delPie.some(x => x.numero === nit.numero) ? { ...nit, valido: false } : nit;
+}
+
 function _lineaDelNit(lineas) {
   const kTotal = lineas.findIndex(l => _ROTULOS_TOTAL.some(([rx]) => rx.test(l.n)));
   const pie = lineas.findIndex((l, k) => _PIE_DEL_PROGRAMA.test(l.n) || (kTotal >= 0 && k > kTotal && _ROTULO_RESOLUCION.test(l.n)));
@@ -933,7 +945,7 @@ export function interpretarDocumento({ texto, qr = null, fuente = '', hoy = '' }
   const hora = _hora(lineas, fechaHallada) ?? (datosQr?.hora ? _campo(datosQr.hora, 'alta', 'Código QR de la factura') : null);
 
   const kNit = _lineaDelNit(lineas);
-  const nit = kNit >= 0 ? _nitFlojo(lineas[kNit].t) : null;
+  const nit = _nitDelLugar(lineas, kNit);
   const comprobante = tipo === 'comprobante';
   let { establecimiento, marcaId } = comprobante ? { establecimiento: null, marcaId: null } : _establecimiento(lineas, kNit);
   if (tipo === 'cuenta' && !marcaId) ({ establecimiento, marcaId } = _empresaQueCobra(lineas) ?? { establecimiento, marcaId });
