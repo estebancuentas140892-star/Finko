@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(config): MEJ.6, recordatorios en el calendario del teléfono · 2026-12-18
+
+[ADR 237](DECISIONS/237-recordatorios-en-el-calendario-del-telefono.md), ficha [configuracion](contexto/configuracion.md). Pedido de Linay: recordatorios de pagos en el celular, también en iPhone.
+- **"Llevar a mi calendario"** en Ajustes, Recordatorios, con o sin permiso de notificaciones: un `.ics` con un evento por vencimiento de los fijos y deudas del próximo año, hora y alarma elegidas (un día antes por defecto). Es el único aviso que suena con Finko cerrada.
+- **Las fechas son las del Calendario** (`vencimientosDesde()`), sin `RRULE`. Fuera: deudas saldadas y fijos diarios.
+- **Sin valor con el ojo o el candado** (como la notificación, ADR 144 D1).
+- **iPhone:** el archivo sale por Compartir (Calendario o Archivos); en el resto se descarga. Sin notificaciones, Ajustes deja de decir "push" y en iPhone explica que hace falta agregarla a la pantalla de inicio.
+- Tests: 17 unitarios y 2 E2E. Sin verificar en un iPhone ni un Android reales. SW v964.
+
 ### feat(gastos): ETP.1, gastos fijos por etapas · 2026-12-18
 
 [ADR 236](DECISIONS/236-gastos-fijos-por-etapas.md), ficha [gastos-fijos](contexto/gastos-fijos.md). Pedido directo: el transporte escolar de enero a junio, Netflix un mes sin pagar, pausar y reactivar sin borrar el fijo.

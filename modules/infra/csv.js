@@ -124,7 +124,8 @@ export function descargarCSV(nombre, texto) {
 
 /**
  * Entrega cualquier archivo como descarga, igual que `descargarCSV()`: el
- * informe en Excel o PDF (ADR 233) lo usa con sus bytes. Lanza si el
+ * informe en Excel o PDF (ADR 233) lo usa con sus bytes y el `.ics` de los
+ * pagos (MEJ.6, ADR 237) con su texto. Lanza si el
  * navegador no deja crear el archivo: el caller avisa.
  *
  * @param {string} nombre Nombre del archivo, con su extensión.

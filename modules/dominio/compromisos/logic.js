@@ -35,6 +35,7 @@ export {
   MINIMO_SUSCRIPCIONES_AVISO,
   resumenDeudas,
   proximoVencimiento,
+  vencimientosDesde,
   urgencia,
   nivelAlertaMora,
   validarCompromiso,

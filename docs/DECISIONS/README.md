@@ -245,3 +245,5 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 235 | [Cada mes empieza limpio: los ingresos de una vez y el reloj del mes](235-cada-mes-empieza-limpio.md) | Vigente |
 
 | 236 | [Gastos fijos por etapas: pausar, reactivar y un último pago](236-gastos-fijos-por-etapas.md) | Vigente |
+
+| 237 | [Recordatorios en el calendario del teléfono (MEJ.6)](237-recordatorios-en-el-calendario-del-telefono.md) | Vigente |
