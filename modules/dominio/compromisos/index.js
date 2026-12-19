@@ -44,6 +44,7 @@ import { prefijoMesBloque } from '../../infra/mes-bloque.js';
 import { esCategoriaAgenda, datoPagoDeFijo, DATO_PAGO_FIJO_OTROS } from '../../core/constants.js';
 import { validarCategoriaPersonalizada } from '../gastos/logic.js';
 import { pagosPendientesDelMes, resumenObligaciones, tituloObligaciones } from '../../infra/estado-obligacion.js';
+import { pausasConNueva, pausasAlReactivar, pausasSinLa, validarFechaFin } from './logic.js';
 import { validarCompromiso, datosDeFormaPago, avisoTasaAlta, avisoTasaBaja, normalizarCompromiso, validarAbono, ajustarMontoAbono, consecuenciaDeAbono, detectarDeudaCreciente, filtrarDeudasPagables, compararEstrategias, simularRenegociacion, simularConsolidacion, repartirExtraEnCuotas, tasaMensualToEA, tasaMensualDecimal, reversionAvancesAlBorrar, validarAvance, normalizarAvance, aplicarAvance, costoDeAvance, textoCostoDeAvance, leerTasaEscrita, erroresTasaEscrita, esTarjetaOperable, cuentaEfectivoNueva, EFECTIVO_NUEVO, tasaEADe, deudasSimulables, deudasUnibles, efectoAbonoUnico } from './logic.js';
 import {
   renderHeroCompromisos,
@@ -3120,6 +3121,69 @@ export function initCompromisos() {
     const id = el?.dataset?.id;
     if (id) EventBus.emit('movimientos:ver', { compromisoId: id });
   });
+  // ETP.1 (ADR 236 D3 a D6): pausar, saltar un pago, reactivar y el último
+  // pago, desde la ficha del fijo. Cada cambio repinta la ficha abierta y
+  // trae "Deshacer", que devuelve las pausas y el último pago de antes.
+  const _cambiarEtapa = (el, calcular) => {
+    const c = S.compromisos.find(x => x.id === el.dataset.id && x.tipo === 'fijo');
+    if (!c) return;
+    const r = calcular(c, el.closest('.ficha-fijo__etapas'));
+    if (!r) return;
+    if (r.error) {
+      announce(r.error);
+      mostrarToast({ titulo: r.error, tono: 'alerta' });
+      return;
+    }
+    const antes = { pausas: c.pausas ?? [], fechaFin: c.fechaFin ?? null };
+    editar('compromisos', c.id, r.cambios);
+    const repintar = () => {
+      _renderTodo();
+      _renderDashboardPanels();
+      const hoja = document.getElementById('modal-detalle-fila');
+      const cuerpo = document.getElementById('detalle-fila-body');
+      if (hoja?.hasAttribute('data-open') && cuerpo?.querySelector('.ficha-fijo__etapas')) {
+        const prefijoMes = prefijoMesBloque();
+        cuerpo.innerHTML = htmlDetalleCompromiso(c, { prefijoMes, monto: montoDeLaHoja(c, prefijoMes) });
+      }
+    };
+    repintar();
+    announce(`${r.texto}: ${c.descripcion}.`);
+    mostrarToast({
+      titulo: r.texto,
+      detalle: c.descripcion,
+      accion: { texto: 'Deshacer', alTocar: () => { editar('compromisos', c.id, antes); repintar(); } },
+    });
+  };
+  // Lo plegado de "Pausar o terminar": un botón con su panel, sin <details>.
+  registrarAccion('fijo-etapas-mas', (el) => {
+    const panel = document.getElementById(el.getAttribute('aria-controls'));
+    if (!panel) return;
+    const abrir = panel.hidden;
+    panel.hidden = !abrir;
+    el.setAttribute('aria-expanded', String(abrir));
+  });
+  registrarAccion('fijo-saltar', (el) => _cambiarEtapa(el, (c) => {
+    const r = pausasConNueva(c, el.dataset.fecha, el.dataset.fecha);
+    return r.error ? r : { cambios: { pausas: r.pausas }, texto: `Saltaste el pago del ${fechaLegible(el.dataset.fecha)}` };
+  }));
+  registrarAccion('fijo-pausar', (el) => _cambiarEtapa(el, (c, caja) => {
+    const desde = caja?.querySelector('#fijo-pausa-desde')?.value ?? '';
+    const hasta = caja?.querySelector('#fijo-pausa-hasta')?.value ?? '';
+    const r = pausasConNueva(c, desde, hasta);
+    if (r.error) return r;
+    return { cambios: { pausas: r.pausas }, texto: hasta ? `En pausa del ${fechaLegible(desde)} al ${fechaLegible(hasta)}` : `En pausa desde el ${fechaLegible(desde)}` };
+  }));
+  registrarAccion('fijo-reactivar', (el) => _cambiarEtapa(el, (c) =>
+    ({ cambios: { pausas: pausasAlReactivar(c, hoy()) }, texto: 'Gasto fijo reactivado' })));
+  registrarAccion('fijo-quitar-pausa', (el) => _cambiarEtapa(el, (c) =>
+    ({ cambios: { pausas: pausasSinLa(c, el.dataset.desde) }, texto: 'Pausa quitada' })));
+  registrarAccion('fijo-fin', (el) => _cambiarEtapa(el, (c, caja) => {
+    const r = validarFechaFin(c, caja?.querySelector('#fijo-fecha-fin')?.value ?? '');
+    return r.error ? r : { cambios: { fechaFin: r.fechaFin }, texto: `Último pago el ${fechaLegible(r.fechaFin)}` };
+  }));
+  registrarAccion('fijo-quitar-fin', (el) => _cambiarEtapa(el, () =>
+    ({ cambios: { fechaFin: null }, texto: 'Sin último pago' })));
+
   registrarAccion('fijo-ya-pagado', (el) => {
     const c = S.compromisos.find(x => x.id === el.dataset.id && x.tipo === 'fijo');
     if (!c) return;

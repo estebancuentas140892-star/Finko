@@ -12,6 +12,19 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(gastos): ETP.1, gastos fijos por etapas · 2026-12-18
+
+[ADR 236](DECISIONS/236-gastos-fijos-por-etapas.md), ficha [gastos-fijos](contexto/gastos-fijos.md). Pedido directo: el transporte escolar de enero a junio, Netflix un mes sin pagar, pausar y reactivar sin borrar el fijo.
+- **Dos campos opcionales en el fijo, sin migración:** `fechaFin` y `pausas` (`hasta` null es "hasta que lo reactives"). El motor (`ocurrenciasEnMes`) los filtra junto al primer pago: el Calendario, lo vencido, los avisos y la distribución dejan de ver esos días sin cambios propios.
+- **"Pausar o terminar" en la ficha del fijo:**
+  - "Saltar el pago del X": una pausa de un día, el del próximo vencimiento.
+  - "Reactivar ahora": la pausa de hoy termina ayer.
+  - Plegado: pausar por fechas y "Último pago"; terminado, "Volver a pagarlo".
+  - Las pausas programadas se listan con "Quitar", y cada cambio trae "Deshacer".
+- **Por pagar:** el fijo en pausa o terminado va al grupo "En pausa", sin círculo, y no suma a lo que falta. Lo vencido antes de la pausa se sigue debiendo. `calcularCompromisoMensual` da 0 ese mes (suscripciones, Análisis, plan de deudas).
+- **La X de la hoja** queda encima del papel al desplazar la ficha (como en la ficha de la meta).
+- Tests: 23 unitarios (`etapas-fijo`, `etapas-fijo-vista`) y 2 E2E (`etapas-fijo`); `a11y-gastos` revisa la sección desplegada. SW v965 (v964 queda para PR 14).
+
 ### fix(tesoreria): MES.1, cada mes empieza limpio · 2026-12-18
 
 [ADR 235](DECISIONS/235-cada-mes-empieza-limpio.md), ficha [mis-cuentas](contexto/mis-cuentas.md). En diciembre seguían a la vista los ingresos de noviembre.

@@ -158,6 +158,9 @@ for (const tema of ['dark', 'light']) {
       await page.goto('/#fijos');
       await page.locator('.deuda-card--fila [data-action="compromiso-detalle"]').first().click({ timeout: 10_000 });
       await revisar(page, 'ficha del fijo', malos);
+      // ETP.1 (ADR 236): "Pausar o terminar" desplegado.
+      await page.locator('[data-action="fijo-etapas-mas"]').click();
+      await revisar(page, 'ficha del fijo, pausar por fechas', malos);
       await page.goto('about:blank');
       await page.goto('/#deudas');
       await page.waitForTimeout(700);
