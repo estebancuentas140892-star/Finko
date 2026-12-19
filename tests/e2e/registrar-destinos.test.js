@@ -51,8 +51,9 @@ test.describe('NAV.A2b - destinos de la hoja Registrar', () => {
       els => els.map(e => e.textContent.trim()));
     // MC.20b (ADR 171 D2): con una cuenta ya está "Transferir o retirar".
     // ADR 228 D6: "Escanear un recibo" va siempre al final, en su propia lista;
-    // ADR 231: "Un mensaje del banco" va junto a él.
-    expect(labels).toEqual(['Gasto', 'Ingreso', 'Transferir o retirar', 'Escanear un recibo', 'Un mensaje del banco']);
+    // ADR 231: "Un mensaje del banco" va junto a él; ADR 242: "Cuéntale a
+    // Finko" encabeza esa lista.
+    expect(labels).toEqual(['Gasto', 'Ingreso', 'Transferir o retirar', 'Cuéntale a Finko', 'Escanear un recibo', 'Un mensaje del banco']);
   });
 
   test('con 2 deudas y 3 destinos de ahorro aparecen las 4 tejas como selector', async ({ page }) => {
@@ -61,7 +62,7 @@ test.describe('NAV.A2b - destinos de la hoja Registrar', () => {
 
     const labels = await page.$$eval('#registrar-vista-raiz .registrar__tile .menu-mas__label',
       els => els.map(e => e.textContent.trim()));
-    expect(labels).toEqual(['Gasto', 'Ingreso', 'Abono a deuda', 'Transferir o retirar', 'Aporte a ahorro', 'Escanear un recibo', 'Un mensaje del banco']);
+    expect(labels).toEqual(['Gasto', 'Ingreso', 'Abono a deuda', 'Transferir o retirar', 'Aporte a ahorro', 'Cuéntale a Finko', 'Escanear un recibo', 'Un mensaje del banco']);
 
     // 2+ destinos → la teja es un selector, no enruta directo.
     const abono = page.locator('.registrar__tile[data-kind="abono"]');

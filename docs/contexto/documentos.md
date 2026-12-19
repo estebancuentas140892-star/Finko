@@ -1,6 +1,6 @@
 # Ficha de contexto: el lector de documentos (escanear recibos)
 
-> Revisado: 2026-12-19 (la IA sin cuenta).
+> Revisado: 2026-12-19 (Cuéntale a Finko).
 
 > Leer recibos, facturas y comprobantes en el teléfono para registrar movimientos sin escribirlos ([ADR 228](../DECISIONS/228-lector-de-documentos-en-el-telefono.md)). Reglas de uso en [`README.md`](README.md).
 >
@@ -128,3 +128,31 @@
 **Cambios pendientes**: afinar las reglas con más mensajes reales con los datos tapados; con dos cuentas del mismo banco, elegirla por los últimos dígitos (las cuentas no los guardan); el abono y el pago del fijo no reciben la cuenta; Atajos de iPhone, solo si Esteban los pide (ADR 231, alternativas).
 
 **Cambios realizados**: 2026-12-18 MEJ.4 (`bc15a43`): pegar y compartir el mensaje del banco. 2026-12-18 MEJ.4b: el comercio de cualquier banco y la cuenta del banco que escribe (detalle en CHANGELOG).
+
+---
+
+## Cuéntale a Finko: el gasto dicho
+
+- **Objetivo**          : anotar un gasto diciéndolo ("ayer gasté 120.000 pesos en el supermercado con mi mamá"): Finko saca el valor, la fecha, la categoría y la nota, y propone el gasto o el ingreso ([ADR 242](../DECISIONS/242-cuentale-a-finko.md)). Reglas en el teléfono, sin IA; lo dicho no se guarda.
+- **Estado actual**     : aplicado (DIC.1). "Hablar" con la API de voz del navegador donde exista; el micrófono del teclado siempre.
+- **Verificado contra** : commit de DIC.1 (2026-12-19).
+
+**Dónde vive**
+
+| Pieza | Archivo | Ancla |
+|---|---|---|
+| Entrada | `index.html` | `.registrar__dictar` (`dictar-abrir`), primera fila de la lista del escáner |
+| Recuadro y "Hablar" | `documentos/view.js`, `index.js` | `htmlDictar()`, `_pintarDictar()`, `_alternarEscucha()` (`_Reconocedor()`, `_AVISO_VOZ`, `_soltarMicrofono()`), `[data-escaner-form-dictado]` |
+| Entender lo dicho (puro) | `documentos/dictado.js` | `interpretarDictado()`: `_numeros()` (palabras y cifras, `_MULTIPLOS`, `_sigueElNumero()`), `_monto()`, `_fecha()`, `_lugar()`, `_compania()`, `_CATEGORIA_POR_PALABRA`; `propuestaDelDictado()` |
+| La colilla | `documentos/view.js`, `index.js` | `htmlResultadoDictado()`, `_leerDictado()`; `_pintarResultado()` según `fuente: 'dictado'` |
+| Estilos | `styles/components/domain.css` | `.escaner__boton--escuchando` (borde que late; quieto con movimiento reducido) |
+
+**Riesgos**:
+- `_FIN_DEL_LUGAR` corta el lugar en palabras comunes ("donde", "de", "con"): "en Donde Juan" no saca lugar. Sumar ahí solo conectores, nunca nombres.
+- La "y" une números solo en "treinta y cinco" o "y medio" (`_sigueElNumero()`): si se afloja, "50 mil y 20 mil" vuelve a dar 70.000.
+- Chrome trae `SpeechRecognition` sin prefijo y se prefiere a `webkitSpeechRecognition`: una prueba que simule la voz debe cambiar los dos.
+- En el iPhone instalado, la API puede responder `service-not-allowed`: la hoja manda al teclado, no reintenta.
+
+**Cambios pendientes**: verlo en un iPhone y un Android reales; varios gastos en una frase; afinar las palabras de categoría con frases reales.
+
+**Cambios realizados**: 2026-12-19 DIC.1: Cuéntale a Finko (detalle en CHANGELOG).

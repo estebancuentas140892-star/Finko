@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(documentos): DIC.1, Cuéntale a Finko · 2026-12-19
+
+[ADR 242](DECISIONS/242-cuentale-a-finko.md), ficha [documentos](contexto/documentos.md). "Cuéntale a Finko" en Registrar: la persona dice el gasto (con "Hablar" o el micrófono del teclado) y Finko arma la colilla para revisar.
+- **Reglas, no IA:** `documentos/dictado.js` entiende montos dichos con palabras ("ciento veinte mil", "80 lucas", "un millón y medio"), fechas relativas ("anoche", "el lunes", nunca futuras), el lugar tras "en" y la categoría por palabras ("supermercado" es Mercado).
+- **iPhone:** "Hablar" usa la API del navegador si responde; si no, la hoja manda al micrófono del teclado, que siempre funciona.
+- Tests: 59 unitarios, 5 E2E. SW v987.
+
 ### test(documentos): LEC.6b, el corpus de facturas reales y lo que destapó · 2026-12-19
 
 Ficha [documentos](contexto/documentos.md). 16 papeles reales (4 de la carpeta de pruebas y 12 de la web: tiquetes POS de D1, Éxito y Moto Atlantic, talonarios y recibos de caja a mano, una cuenta de cobro, facturas POS y electrónicas impresas) más 8 versiones malas (comprimida como por WhatsApp y girada), leídos con los dos lectores.

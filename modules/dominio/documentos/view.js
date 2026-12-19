@@ -952,3 +952,114 @@ export function htmlResultadoMensaje({ texto, interpretacion, propuesta = null, 
       </div>
     </div>`;
 }
+
+// ── CUÉNTALE A FINKO (ADR 242) ───────────────────────────────────
+
+/**
+ * Estado "dictar": el recuadro donde queda lo que la persona dice. Con
+ * `microfono`, el botón "Hablar" usa el reconocimiento de voz del navegador;
+ * sin él (o si el teléfono no lo deja), el micrófono del teclado escribe en
+ * el mismo recuadro. `escuchando` cambia el botón a "Terminar".
+ * @param {{ texto?: string, aviso?: string, microfono?: boolean, escuchando?: boolean }} d
+ * @returns {string}
+ */
+export function htmlDictar({ texto = '', aviso = '', microfono = false, escuchando = false } = {}) {
+  const hablar = microfono ? `
+          <button class="btn ${escuchando ? 'btn-secondary escaner__boton--escuchando' : 'btn-primary'} escaner__boton" type="button" data-action="dictar-escuchar" aria-pressed="${escuchando}">
+            ${icon('micro')}<span>${escuchando ? 'Terminar' : 'Hablar'}</span>
+          </button>` : '';
+  return `
+    <div class="escaner escaner--dictar" data-escaner-estado="dictar">
+      <p class="escaner__lead">Cuéntale a Finko qué gastaste: cuánto, en qué y cuándo. Finko lo entiende en tu teléfono y arma el gasto para que lo revises.</p>
+      <form class="escaner__mensaje" data-escaner-form-dictado novalidate>
+        <label class="sr-only" for="escaner-dictado">Lo que gastaste</label>
+        <textarea id="escaner-dictado" name="dictado" class="input escaner__recuadro" rows="4" maxlength="500"
+                  placeholder="Ej. Ayer gasté 120.000 pesos en el supermercado con mi mamá">${esc(texto)}</textarea>
+        <p class="escaner__nota" data-escaner-estado-voz role="status">${esc(aviso || (escuchando ? 'Te escucho…' : ''))}</p>
+        <p class="escaner__nota">${microfono ? 'También puedes' : 'Toca el recuadro y usa'} el micrófono de tu teclado para dictarlo.</p>
+        <div class="escaner__acciones">${hablar}
+          <button class="btn ${microfono ? 'btn-secondary' : 'btn-primary'} escaner__boton" type="submit">Revisar el gasto</button>
+        </div>
+      </form>
+    </div>`;
+}
+
+/**
+ * Estado resultado de lo dicho (ADR 242 D3): la colilla del gasto (valor,
+ * fecha, categoría y nota) y los mismos destinos que un mensaje del banco.
+ * Si lo dicho es dinero que entró, el destino es el ingreso.
+ *
+ * @param {{
+ *   texto: string,
+ *   interpretacion: ReturnType<typeof import('./dictado.js').interpretarDictado>,
+ *   propuesta?: ReturnType<typeof import('./dictado.js').propuestaDelDictado>,
+ *   ingreso?: ReturnType<typeof import('./mensajes.js').propuestaDeIngreso>,
+ *   repetido?: { monto: number, fecha: string }|null,
+ *   deudas?: number, fijos?: number,
+ * }} d
+ * @returns {string}
+ */
+export function htmlResultadoDictado({ texto, interpretacion, propuesta = null, ingreso = null, repetido = null, deudas = 0, fijos = 0 }) {
+  const interp = interpretacion;
+  const entra = interp?.sentido === 'entra';
+  const hallado = Boolean(interp?.total) && (entra ? ingreso : propuesta);
+  const otraMoneda = interp?.moneda && interp.moneda !== 'COP';
+  let cabeza;
+  if (!interp?.total) {
+    cabeza = `
+      <div class="escaner__tino">${htmlTinoSol('pensando', { tamano: 80 })}</div>
+      <p class="escaner__lead"><strong>No entendí cuánto fue</strong></p>
+      <p class="escaner__nota">Dilo con el valor, por ejemplo "gasté 25.000 pesos en el almuerzo".</p>`;
+  } else if (otraMoneda) {
+    cabeza = `
+      <p class="escaner__lead"><strong>Finko lleva tus cuentas en pesos</strong></p>
+      <p class="escaner__nota">Dilo con lo que te cobraron en pesos.</p>`;
+  } else {
+    const revisa = '<span class="escaner__revisa">Revisa</span>';
+    const total = interp.total;
+    const otros = total.alternativas?.length
+      ? `<p class="escaner__alternativas">Otros valores que dijiste: ${total.alternativas.map(v => esc(f(v))).join(', ')}</p>`
+      : '';
+    const fila = (rotulo, valor, vacio = '') => valor
+      ? `<div class="escaner__campo"><dt>${esc(rotulo)}</dt><dd>${esc(valor)}</dd></div>`
+      : `<div class="escaner__campo escaner__campo--vacio"><dt>${esc(rotulo)}</dt><dd>${esc(vacio)}</dd></div>`;
+    const datos = entra ? ingreso : propuesta;
+    const filas = [
+      fila('Fecha', datos?.fecha ? fechaLegible(datos.fecha) : '', 'Hoy'),
+      entra ? '' : fila('Categoría', propuesta?.categoria ?? '', 'La eliges tú'),
+      fila(entra ? 'De' : 'Nota', datos?.nota ?? '', 'Sin nota'),
+    ].filter(Boolean).join('');
+    cabeza = `${entra ? `
+      <p class="escaner__lead"><strong>Te llegó dinero</strong></p>` : ''}
+      <section class="escaner__hallado" aria-label="Lo que Finko entendió">
+        <p class="escaner__total"><span class="escaner__total-rotulo">${entra ? 'Valor' : 'Gasto'}${total.confianza !== 'alta' ? ` ${revisa}` : ''}</span><span class="escaner__total-valor">${esc(f(total.valor))}</span></p>${otros}
+        <dl class="escaner__campos">${filas}
+        </dl>
+      </section>`;
+  }
+  const aviso = hallado && !entra && repetido
+    ? `<ul class="escaner__avisos" role="list"><li>Ya anotaste un gasto de ${esc(f(repetido.monto))} el ${esc(fechaLegible(repetido.fecha))}. Si es el mismo, no lo anotes otra vez.</li></ul>`
+    : '';
+  const destinos = !hallado ? '' : entra
+    ? _htmlAnotarIngreso(ingreso)
+    : `${_htmlRegistrarGasto(propuesta)}${fijos > 0 ? `
+        <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-elegir-fijo">
+          ${icon('recurring')}<span>Es el pago de un gasto fijo</span>
+        </button>` : ''}${deudas > 0 ? `
+        <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-elegir-deuda">
+          ${icon('deudas')}<span>Es un abono a una deuda</span>
+        </button>` : ''}`;
+  return `
+    <div class="escaner escaner--resultado escaner--dictado" data-escaner-estado="resultado" data-fuente="dictado" data-sentido="${esc(interp?.sentido ?? '')}">
+      ${cabeza}${aviso}
+      <details class="escaner__texto"${hallado ? '' : ' open'}>
+        <summary>Lo que dijiste</summary>
+        <pre class="escaner__pre" tabindex="0">${esc(String(texto ?? '').trim() || 'Sin texto')}</pre>
+      </details>
+      <div class="escaner__acciones">${destinos}
+        <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-dictar">
+          ${icon('micro')}<span>Decirlo otra vez</span>
+        </button>
+      </div>
+    </div>`;
+}
