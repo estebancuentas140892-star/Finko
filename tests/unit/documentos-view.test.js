@@ -65,6 +65,7 @@ describe('textoDeProgreso() y porcentajeDeProgreso()', () => {
     expect(textoDeProgreso({ etapa: 'preparando' })).toBe('Preparando el lector');
     expect(textoDeProgreso({ etapa: 'leyendo' })).toBe('Leyendo el documento');
     expect(textoDeProgreso({ etapa: 'leyendo', pagina: 2, paginas: 3 })).toBe('Leyendo el documento (página 2 de 3)');
+    expect(textoDeProgreso({ etapa: 'leyendo-ia' })).toBe('Leyendo con IA');
     expect(textoDeProgreso({})).toBe('Un momento');
   });
 

@@ -115,6 +115,7 @@ export function textoDeProgreso(p) {
     case 'abriendo': return 'Abriendo el archivo';
     case 'preparando': return 'Preparando el lector';
     case 'leyendo': return `Leyendo el documento${pagina}`;
+    case 'leyendo-ia': return 'Leyendo con IA';
     default: return 'Un momento';
   }
 }
@@ -564,7 +565,8 @@ export function htmlResultado({ lectura, interpretacion = null, propuesta = null
   const htmlAvisos = avisos.length
     ? `<ul class="escaner__avisos" role="list">${avisos.map(a => `<li>${esc(a)}</li>`).join('')}</ul>`
     : '';
-  const origen = lectura.fuente === 'pdf-texto' ? 'Texto del PDF' : 'Texto leído';
+  const origen = lectura.fuente === 'pdf-texto' ? 'Texto del PDF'
+    : lectura.lector === 'ia' ? 'Texto leído con IA' : 'Texto leído';
   const texto = String(lectura.texto ?? '').trim();
   const hallado = interpretacion && (interpretacion.total || interpretacion.tipo !== 'desconocido');
   return `

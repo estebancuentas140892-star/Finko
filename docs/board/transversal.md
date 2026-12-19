@@ -46,7 +46,7 @@
 
 #### LEC - Lector de recibos y documentos (pedido de Esteban del 2026-12-17)
 - Prioridad  : alta
-- Estado     : LEC.1 a LEC.5b, LEC.6a y LEC.7 cerradas, [ADR 228](../DECISIONS/228-lector-de-documentos-en-el-telefono.md), [232](../DECISIONS/232-guardar-documentos-en-el-telefono.md) y [234](../DECISIONS/234-leer-documentos-reales.md); sigue LEC.6b
+- Estado     : LEC.1 a LEC.5b, LEC.6a y LEC.7 cerradas, [ADR 228](../DECISIONS/228-lector-de-documentos-en-el-telefono.md), [232](../DECISIONS/232-guardar-documentos-en-el-telefono.md) y [234](../DECISIONS/234-leer-documentos-reales.md); LEC.8 (IA con internet, [ADR 241](../DECISIONS/241-leer-recibos-con-ia-abierta.md)) en código, falta publicar la función; sigue LEC.6b
 - Área       : ambos
 - Objetivo   : escanear recibos, facturas y comprobantes en el teléfono, gratis y sin nube, y registrar el movimiento solo con la confirmación de la persona.
 - Secciones  : Registrar, Gastos, Gastos fijos, Deudas y Movimientos

@@ -400,6 +400,31 @@ export async function borrarCuenta() {
   olvidarSesion();
 }
 
+// ── LEER UN RECIBO CON IA (LEC.8, ADR 241) ────────────────────────
+
+/**
+ * Manda la foto de un recibo a la función `leer-recibo`
+ * (supabase/funciones/leer-recibo.js), que la lee con un modelo de visión
+ * abierto (Qwen en Groq) y devuelve el texto. Pide la sesión: sin ella nadie gasta la
+ * clave del modelo, que vive solo en Supabase.
+ *
+ * @param {string} imagen - data URL JPEG.
+ * @param {{ senal?: AbortSignal }} [opciones]
+ * @returns {Promise<string>} el texto del recibo, línea por línea.
+ */
+export async function leerReciboEnLaNube(imagen, { senal } = {}) {
+  const s = await sesionVigente();
+  const r = await _pedir('/functions/v1/leer-recibo', {
+    method: 'POST',
+    token: s.access_token,
+    body: JSON.stringify({ imagen }),
+    signal: senal,
+  });
+  const texto = typeof r?.texto === 'string' ? r.texto.trim() : '';
+  if (!texto) throw new ErrorNube('servidor', 'la función no devolvió texto');
+  return texto;
+}
+
 // ── FAMILIA (NUBE.3) ─────────────────────────────────────────────
 
 /** Clave de localStorage del vínculo del teléfono de un niño. */

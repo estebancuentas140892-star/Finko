@@ -17,7 +17,12 @@
  * Nada se carga al abrir Finko: las librerías de `vendor/` llegan con
  * `import()` o como worker la primera vez que alguien escanea, y el service
  * worker las guarda en su caché propio (`fk-lector-*`). Después funciona sin
- * internet. Ningún archivo sale del teléfono.
+ * internet.
+ *
+ * **Con IA (LEC.8, ADR 241)**: si hay internet y la persona inició sesión en
+ * su cuenta de Finko, la foto se manda a la función `leer-recibo` de
+ * Supabase, que la lee con un modelo de visión abierto. Si eso falla por
+ * cualquier motivo, se lee aquí con Tesseract. Un PDF nunca sale del teléfono.
  *
  * Errores: toda falla sale como `ErrorLector` con un `codigo` que la vista
  * traduce a una frase (`formato`, `grande`, `pdf-clave`, `sin-red`, `tiempo`,
@@ -28,6 +33,7 @@ import {
   tamanoParaLeer, aGrises, rangoDeLuz, estirarContraste, evaluarCalidad, zonaDelPapel, limpiarParaLeer, modoDePagina,
   escalaPorLetra,
 } from './imagen.js';
+import { leerSesion, leerReciboEnLaNube } from '../../infra/nube.js';
 
 // ── RUTAS ────────────────────────────────────────────────────────
 
@@ -56,6 +62,8 @@ export const MAX_BYTES = 15 * 1024 * 1024;
 export const MAX_PAGINAS_PDF = 3;
 /** Tiempo máximo de lectura de una página antes de rendirse. */
 export const TIEMPO_MAXIMO_MS = 90_000;
+/** LEC.8: si la IA no contesta en este tiempo, lee Tesseract. */
+export const TIEMPO_IA_MS = 25_000;
 /** El worker del OCR se cierra tras este tiempo sin uso, para liberar memoria. */
 export const CIERRE_POR_INACTIVIDAD_MS = 120_000;
 /** Lado largo de la vista previa. */
@@ -410,6 +418,37 @@ function _soltar(canvas) {
   canvas.height = 0;
 }
 
+/**
+ * LEC.8: la foto va a la IA solo con internet y con sesión iniciada.
+ * @param {{ enLinea: boolean, haySesion: boolean }} estado
+ */
+export function leerConIa({ enLinea, haySesion }) {
+  return enLinea === true && haySesion === true;
+}
+
+/** La foto en color, al tamaño en que se guarda: basta para leerla y pesa poco. */
+function _fotoParaLaNube(fuente) {
+  const { ancho, alto } = _dimensiones(fuente);
+  const f = Math.min(1, LADO_GUARDADO / Math.max(ancho, alto, 1));
+  const c = _canvas(Math.max(1, Math.round(ancho * f)), Math.max(1, Math.round(alto * f)));
+  c.getContext('2d').drawImage(fuente, 0, 0, c.width, c.height);
+  const url = c.toDataURL('image/jpeg', 0.85);
+  _soltar(c);
+  return url;
+}
+
+/** El texto que leyó la IA, o null si no se pudo (y entonces lee Tesseract). */
+async function _textoDeLaNube(fuente, alProgreso, senal) {
+  if (!leerConIa({ enLinea: navigator.onLine, haySesion: !!leerSesion() })) return null;
+  alProgreso?.({ etapa: 'leyendo-ia', avance: 0 });
+  try {
+    return await _conTiempo(leerReciboEnLaNube(_fotoParaLaNube(fuente), { senal }), TIEMPO_IA_MS);
+  } catch {
+    if (senal?.aborted) throw new ErrorLector('cancelado');
+    return null;
+  }
+}
+
 async function _leerImagen(archivo, alProgreso, senal) {
   alProgreso?.({ etapa: 'abriendo', avance: 0 });
   const fuente = await _abrirImagen(archivo);
@@ -422,9 +461,13 @@ async function _leerImagen(archivo, alProgreso, senal) {
   const preparado = _prepararParaLeer(fuente);
   let limpio = null;
   try {
+    const qr = await _buscarQr(preparado.canvas);
+    const deLaNube = await _textoDeLaNube(fuente, alProgreso, senal);
+    if (deLaNube) {
+      return { fuente: 'imagen', lector: 'ia', texto: deLaNube, confianza: null, qr, vista, calidad: preparado.calidad, paginas: 1 };
+    }
     limpio = _limpiarParaOcr(fuente, preparado);
     fuente.close?.();
-    const qr = await _buscarQr(preparado.canvas);
     _soltar(preparado.canvas);
     const { texto, confianza } = await _ocrDeCanvas(limpio.canvas, alProgreso, senal, { modo: limpio.modo });
     return { fuente: 'imagen', texto, confianza, qr, vista, calidad: preparado.calidad, paginas: 1 };
@@ -567,7 +610,8 @@ export async function archivoParaGuardar(archivo) {
  */
 
 /**
- * Lee una foto o un PDF. Nunca guarda nada ni lo envía a ninguna parte.
+ * Lee una foto o un PDF. Nunca guarda nada. Solo una foto, con internet y
+ * sesión, sale a la función `leer-recibo` (LEC.8); un PDF no sale nunca.
  *
  * @param {File|Blob} archivo
  * @param {{ alProgreso?: (p: { etapa: string, avance: number, pagina?: number, paginas?: number }) => void, senal?: AbortSignal }} [opciones]

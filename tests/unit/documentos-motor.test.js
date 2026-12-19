@@ -23,6 +23,7 @@ import { fileURLToPath } from 'node:url';
 import {
   claseDeArchivo, lineasDeTextoPdf, caracteresUtiles, progresoDeTesseract,
   leerDocumento, ErrorLector, RUTAS_LECTOR, MAX_BYTES, nombreParaGuardar, archivoParaGuardar,
+  leerConIa,
 } from '../../modules/dominio/documentos/motor.js';
 
 /** La ruta en disco de una URL del lector: `file:` en Node, o un origen http de mentira. */
@@ -135,5 +136,12 @@ describe('guardar en el teléfono (LEC.5a)', () => {
     const error = await archivoParaGuardar(Object.assign(new Blob(['hola'], { type: 'text/plain' }), { name: 'notas.txt' })).catch(e => e);
     expect(error).toBeInstanceOf(ErrorLector);
     expect(error.codigo).toBe('formato');
+  });
+
+  it('leerConIa(): la foto va a la IA solo con internet y con sesión (LEC.8)', () => {
+    expect(leerConIa({ enLinea: true, haySesion: true })).toBe(true);
+    expect(leerConIa({ enLinea: false, haySesion: true })).toBe(false);
+    expect(leerConIa({ enLinea: true, haySesion: false })).toBe(false);
+    expect(leerConIa({})).toBe(false);
   });
 });
