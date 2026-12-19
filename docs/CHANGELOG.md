@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(documentos): LEC, la factura de la notaría en foto · 2026-12-18
+
+Ficha [documentos](contexto/documentos.md). Con la foto real de un tiquete de notaría, Finko propuso $109.800 (eran $10.800), "* Factur L E" como lugar, sin fecha y el NIT de quien hizo el programa de facturación.
+- **El fondo moteado de la orilla** (la mesa que el recorte dejó) no se borraba: sus manchas son chicas para `trazosQueEstorban()`, fijaban el negro de cada franja y la tinta desteñida del encabezado quedaba gris. `fondoEnLaOrilla()` lo blanquea por franjas de dos letras de alto y vuelve a estirar.
+- **El efectivo confirma o corrige el total:** lo entregado menos el cambio; si otra línea del recibo trae ese valor y el total leído no cuadra, manda esa cuenta con "Revisa" y lo leído queda de alternativa.
+- **NIT:** no cuenta el del pie del programa ("Facturación por computador ..."). **Lugar:** no se toma una línea de "Factura" ni una de letras sueltas. **Fecha:** la que va con su hora gana sobre otras sin rótulo.
+- Tests: 8 unitarios (la notaría como la leyó el lector en escritorio y en el teléfono, con nombres cambiados). Medido con esa foto; la del teléfono a resolución completa no se pudo repetir acá. SW v967.
+
 ### feat(config): MEJ.6, recordatorios en el calendario del teléfono · 2026-12-18
 
 [ADR 237](DECISIONS/237-recordatorios-en-el-calendario-del-telefono.md), ficha [configuracion](contexto/configuracion.md). Pedido de Linay: recordatorios de pagos en el celular, también en iPhone.
