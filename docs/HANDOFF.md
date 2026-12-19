@@ -13,7 +13,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7487/7487 (2026-12-19) |
+| Tests unitarios + integración | 7490/7490 (2026-12-19) |
 | Tests E2E | 998/999 (2026-12-19); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**LEC, la notaría en el celular y copiar el texto leído - 2026-12-19**
+Un total a un dígito de la base exenta toma la base; dos entregados distintos, el menor que alcanza. "Copiar el texto" bajo el texto leído. SW v978.
 
 **NUBE, la IA sin cuenta y registro abierto - 2026-12-19**
 La IA lee sin cuenta (sesión anónima propia); cualquier correo crea su cuenta. Falta el panel de Supabase (`supabase/README.md`). SW v977.
@@ -37,8 +40,6 @@ Un tiquete largo se lee en pedazos enderezados: de 70 % a 83 % de letras correct
 **LEC.8, leer recibos con IA abierta - 2026-12-19**
 Con internet y sesión, la foto la lee Qwen3.8-27B (gratis en Groq) desde Supabase; sin conexión, Tesseract. Falta publicar la función con su clave. [ADR 241](DECISIONS/241-leer-recibos-con-ia-abierta.md), SW v973.
 
-**LEC, la notaría en el PC y en el celular - 2026-12-19**
-IVA exento, sin euros falsos, lo entregado que cuadra, NOTARÍA con su N y la fecha que el esfero tapó. SW v972.
 
 ---
 

@@ -69,6 +69,9 @@ export const MENSAJES_ERROR = Object.freeze({
 
 /** Consejo para cada problema de calidad de la foto (`imagen.js`). */
 /** Antes de tomar la foto: de qué depende que Finko lea bien. */
+/** Copia el texto leído: para pegarlo en un mensaje cuando algo salió mal. */
+export const BOTON_COPIAR_TEXTO = '<button class="btn btn-ghost btn-sm escaner__copiar" type="button" data-action="escanear-copiar-texto">Copiar el texto</button>';
+
 export const CONSEJO_FOTO = 'Para que Finko lea bien, la foto debe verse lo más legible posible: el recibo derecho y estirado, con buena luz y sin sombras, llenando la foto y nítido. Mejor la foto original que una reenviada por WhatsApp, que llega con menos calidad.';
 
 export const CONSEJOS_CALIDAD = Object.freeze({
@@ -598,7 +601,8 @@ export function htmlResultado({ lectura, interpretacion = null, propuesta = null
       ${htmlAvisos}${hallado ? _htmlHallado(interpretacion) : ''}
       <details class="escaner__texto" ${hallado || avisos.length ? '' : 'open'}>
         <summary>${esc(origen)}</summary>
-        <pre class="escaner__pre" tabindex="0">${esc(texto || 'Sin texto')}</pre>
+        <pre class="escaner__pre" tabindex="0">${esc(texto || 'Sin texto')}</pre>${texto ? `
+        ${BOTON_COPIAR_TEXTO}` : ''}
       </details>
       <div class="escaner__acciones">${propuesta ? htmlCasillaGuardar(guardarAlRegistrar) : ''}${_htmlRegistrarGasto(propuesta, { cuentas, cambioAOtraCuenta })}${propuesta && fijos > 0 ? `
         <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-elegir-fijo">
@@ -767,6 +771,7 @@ export function htmlDocumento({ ficha, imagen, descarga, registrado = '' }) {
       <details class="escaner__texto">
         <summary>Texto leído</summary>
         <pre class="escaner__pre" tabindex="0">${esc(texto)}</pre>
+        ${BOTON_COPIAR_TEXTO}
       </details>` : ''}
       <div class="escaner__acciones">
         <a class="btn btn-primary escaner__boton" href="${esc(descarga)}" download="${esc(ficha.nombre)}">
