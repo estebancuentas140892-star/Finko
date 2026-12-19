@@ -141,7 +141,7 @@
 
 | Pieza | Archivo | Ancla |
 |---|---|---|
-| Entrada | `index.html` | `.registrar__dictar` (`dictar-abrir`), primera fila de la lista del escáner |
+| Entrada (D4) | `index.html`; `documentos/view.js` | `gasto-elegir-forma`: "Registrar gasto" de `#sec-gast` (y el botón central) y la teja `data-kind="gasto"` de Registrar; debajo de `htmlDictar()`, `dictar-escanear` y `[data-escaner-a-mano]` (al formulario) |
 | Recuadro y "Hablar" | `documentos/view.js`, `index.js` | `htmlDictar()`, `_pintarDictar()`, `_alternarEscucha()` (`_Reconocedor()`, `_AVISO_VOZ`, `_soltarMicrofono()`), `[data-escaner-form-dictado]` |
 | Entender lo dicho (puro) | `documentos/dictado.js` | `interpretarDictado()`: `_numeros()` (palabras y cifras, `_MULTIPLOS`, `_sigueElNumero()`), `_monto()`, `_fecha()`, `_lugar()`, `_compania()`, `_CATEGORIA_POR_PALABRA`; `propuestaDelDictado()` |
 | La colilla | `documentos/view.js`, `index.js` | `htmlResultadoDictado()`, `_leerDictado()`; `_pintarResultado()` según `fuente: 'dictado'` |
@@ -152,7 +152,8 @@
 - La "y" une números solo en "treinta y cinco" o "y medio" (`_sigueElNumero()`): si se afloja, "50 mil y 20 mil" vuelve a dar 70.000.
 - Chrome trae `SpeechRecognition` sin prefijo y se prefiere a `webkitSpeechRecognition`: una prueba que simule la voz debe cambiar los dos.
 - En el iPhone instalado, la API puede responder `service-not-allowed`: la hoja manda al teclado, no reintenta.
+- Mientras la hoja está en "dictar", "Escribir a mano" también lleva `data-target-action="nuevo-gasto"`: para el botón del resultado usar `[data-escaner-registra]`.
 
 **Cambios pendientes**: verlo en un iPhone y un Android reales; varios gastos en una frase; afinar las palabras de categoría con frases reales.
 
-**Cambios realizados**: 2026-12-19 DIC.1: Cuéntale a Finko (detalle en CHANGELOG).
+**Cambios realizados**: 2026-12-19 DIC.1: Cuéntale a Finko. 2026-12-19 DIC.1b: la voz es la puerta del gasto nuevo (detalle en CHANGELOG).

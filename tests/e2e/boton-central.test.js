@@ -30,7 +30,8 @@ async function centralAbre(page, modalId) {
 
 test.describe('ADR 148 - el botón central abre el alta de la sección', () => {
   const MAPA = [
-    ['gast',        'modal-gasto'],
+    // ADR 242 D4: en Gastos, primero la voz; "Escribir a mano" abre el gasto.
+    ['gast',        'modal-escaner'],
     ['presupuesto', 'modal-presupuesto'],
     // GAS.8h (ADR 182 D8): en el teléfono, primero qué y en qué entidad.
     ['tesoreria',  'modal-agregar-cuenta'],

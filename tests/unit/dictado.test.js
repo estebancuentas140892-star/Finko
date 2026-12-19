@@ -206,6 +206,11 @@ describe('htmlDictar() y htmlResultadoDictado()', () => {
     const oyendo = div(htmlDictar({ microfono: true, escuchando: true }));
     expect(oyendo.querySelector('[data-action="dictar-escuchar"]').getAttribute('aria-pressed')).toBe('true');
     expect(oyendo.querySelector('[data-escaner-estado-voz]').textContent).toBe('Te escucho…');
+    // D4: la puerta del gasto nuevo: el escáner y "Escribir a mano" debajo.
+    expect(con.querySelector('[data-action="dictar-escanear"]')).not.toBeNull();
+    const aMano = con.querySelector('[data-escaner-a-mano]');
+    expect(aMano.dataset.targetAction).toBe('nuevo-gasto');
+    expect(aMano.textContent).toBe('Escribir a mano');
   });
 
   it('el texto y el aviso se escapan', () => {
@@ -222,7 +227,7 @@ describe('htmlDictar() y htmlResultadoDictado()', () => {
     expect(d.querySelector('.escaner__total-valor').textContent).toContain('120.000');
     expect(d.querySelector('.escaner__campos').textContent).toContain('Mercado');
     expect(d.querySelector('.escaner__campos').textContent).toContain('Supermercado con mi mamá');
-    const registrar = d.querySelector('[data-target-action="nuevo-gasto"]');
+    const registrar = d.querySelector('[data-escaner-registra][data-target-action="nuevo-gasto"]');
     expect(registrar.dataset.categoria).toBe('Mercado');
     expect(registrar.dataset.fecha).toBe('2026-12-18');
     expect(d.querySelector('[data-action="escanear-elegir-fijo"]')).not.toBeNull();
@@ -240,7 +245,7 @@ describe('htmlDictar() y htmlResultadoDictado()', () => {
     const entra = div(htmlResultadoDictado({ texto: 'x', interpretacion: interp, ingreso }));
     expect(entra.textContent).toContain('Te llegó dinero');
     expect(entra.querySelector('[data-target-action="nuevo-ingreso-puntual"]')).not.toBeNull();
-    expect(entra.querySelector('[data-target-action="nuevo-gasto"]')).toBeNull();
+    expect(entra.querySelector('[data-escaner-registra][data-target-action="nuevo-gasto"]')).toBeNull();
   });
 });
 
@@ -259,7 +264,7 @@ describe('el camino entero: de lo dicho al formulario, sin guardar nada', () => 
 
   function abrirDictado() {
     const boton = document.createElement('button');
-    boton.dataset.action = 'dictar-abrir';
+    boton.dataset.action = 'gasto-elegir-forma';
     tocar(boton);
     return document.getElementById('modal-escaner');
   }
@@ -291,20 +296,35 @@ describe('el camino entero: de lo dicho al formulario, sin guardar nada', () => 
     delete globalThis.webkitSpeechRecognition;
   });
 
-  it('Registrar ofrece "Cuéntale a Finko"', () => {
-    const fila = div(HTML).querySelector('.registrar__tile[data-kind="dictar"]');
-    expect(fila.dataset.targetAction).toBe('dictar-abrir');
-    expect(fila.textContent).toContain('Cuéntale a Finko');
+  it('"Registrar gasto" en Gastos y la teja "Gasto" de Registrar abren "dictar" (D4)', () => {
+    const html = div(HTML);
+    expect(html.querySelector('.registrar__tile[data-kind="gasto"]').dataset.targetAction).toBe('gasto-elegir-forma');
+    expect(html.querySelector('#sec-gast .section__header > .btn-primary').dataset.action).toBe('gasto-elegir-forma');
+    expect(html.querySelector('.registrar__tile[data-kind="dictar"]')).toBeNull();
+  });
+
+  it('"Escribir a mano" abre el formulario de siempre, vacío; "Escanear un recibo" abre el escáner', () => {
+    const hoja = abrirDictado();
+    expect(hoja.querySelector('[data-action="dictar-escanear"]')).not.toBeNull();
+    tocar(hoja.querySelector('[data-escaner-a-mano]'));
+    expect(hoja.hasAttribute('data-open')).toBe(false);
+    const form = document.getElementById('form-gasto');
+    expect(document.getElementById('modal-gasto').hasAttribute('data-open')).toBe(true);
+    expect(form.querySelector('[name="monto"]').value).toBe('');
+    const otra = abrirDictado();
+    tocar(otra.querySelector('[data-action="dictar-escanear"]'));
+    expect(document.getElementById('modal-escaner-title').textContent).toBe('Escanear un recibo');
+    expect(otra.querySelector('[data-escaner-estado="inicio"]')).not.toBeNull();
   });
 
   it('dictar abre el gasto con monto, fecha, categoría y nota, sin guardarlo', async () => {
     const hoja = abrirDictado();
     expect(hoja.hasAttribute('data-open')).toBe(true);
-    expect(document.getElementById('modal-escaner-title').textContent).toBe('Cuéntale a Finko');
+    expect(document.getElementById('modal-escaner-title').textContent).toBe('Registrar un gasto');
     hoja.querySelector('#escaner-dictado').value = 'ayer salí con mi mamá a comprar en el supermercado y gasté un total de 120000 pesos';
     enviar(hoja.querySelector('[data-escaner-form-dictado]'));
-    await vi.waitFor(() => expect(hoja.querySelector('[data-target-action="nuevo-gasto"]')).not.toBeNull());
-    tocar(hoja.querySelector('[data-target-action="nuevo-gasto"]'));
+    await vi.waitFor(() => expect(hoja.querySelector('[data-escaner-registra][data-target-action="nuevo-gasto"]')).not.toBeNull());
+    tocar(hoja.querySelector('[data-escaner-registra][data-target-action="nuevo-gasto"]'));
     const form = document.getElementById('form-gasto');
     expect(form.querySelector('[name="monto"]').value).toBe('120.000');
     expect(form.querySelector('[name="nota"]').value).toBe('Supermercado con mi mamá');
@@ -352,8 +372,8 @@ describe('el camino entero: de lo dicho al formulario, sin guardar nada', () => 
     instancia.onresult({ results: [[{ transcript: 'gasté 25 mil en el almuerzo' }]] });
     expect(hoja.querySelector('#escaner-dictado').value).toBe('gasté 25 mil en el almuerzo');
     tocar(hoja.querySelector('[data-action="dictar-escuchar"]'));
-    await vi.waitFor(() => expect(hoja.querySelector('[data-target-action="nuevo-gasto"]')?.dataset.monto).toBe('25000'));
-    expect(hoja.querySelector('[data-target-action="nuevo-gasto"]').dataset.categoria).toBe('Restaurantes');
+    await vi.waitFor(() => expect(hoja.querySelector('[data-escaner-registra][data-target-action="nuevo-gasto"]')?.dataset.monto).toBe('25000'));
+    expect(hoja.querySelector('[data-escaner-registra][data-target-action="nuevo-gasto"]').dataset.categoria).toBe('Restaurantes');
   });
 
   it('si el teléfono no deja usar el micrófono, lo dice y deja el teclado', () => {

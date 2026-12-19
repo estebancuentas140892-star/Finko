@@ -996,7 +996,9 @@ export function htmlResultadoMensaje({ texto, interpretacion, propuesta = null, 
 // ── CUÉNTALE A FINKO (ADR 242) ───────────────────────────────────
 
 /**
- * Estado "dictar": el recuadro donde queda lo que la persona dice. Con
+ * Estado "dictar": el recuadro donde queda lo que la persona dice. Es la
+ * puerta del gasto nuevo (ADR 242 D4): debajo, "Escanear un recibo" y el
+ * enlace "Escribir a mano", que abre el formulario de siempre. Con
  * `microfono`, el botón "Hablar" usa el reconocimiento de voz del navegador;
  * sin él (o si el teléfono no lo deja), el micrófono del teclado escribe en
  * el mismo recuadro. `escuchando` cambia el botón a "Terminar".
@@ -1021,6 +1023,12 @@ export function htmlDictar({ texto = '', aviso = '', microfono = false, escuchan
           <button class="btn ${microfono ? 'btn-secondary' : 'btn-primary'} escaner__boton" type="submit">Revisar el gasto</button>
         </div>
       </form>
+      <div class="escaner__acciones escaner__otras">
+        <button class="btn btn-secondary escaner__boton" type="button" data-action="dictar-escanear">
+          ${icon('camara')}<span>Escanear un recibo</span>
+        </button>
+        <button class="btn btn-ghost escaner__enlace" type="button" data-action="registrar-abrir" data-target-action="nuevo-gasto" data-escaner-a-mano>Escribir a mano</button>
+      </div>
     </div>`;
 }
 

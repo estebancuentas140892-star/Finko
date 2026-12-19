@@ -1074,7 +1074,9 @@
           <!-- DIS.4/G5: un solo verbo para la acción, el mismo que dice el
                botón central de la barra (ADR 024) y el CTA del estado vacío.
                Sin aria-label: el texto visible ya es el nombre accesible. -->
-          <button class="btn btn-primary" data-action="nuevo-gasto">
+          <!-- ADR 242 D4: abre "Cuéntale a Finko", con el escáner y
+               "Escribir a mano" debajo. -->
+          <button class="btn btn-primary" data-action="gasto-elegir-forma">
             Registrar gasto
           </button>
         </header>
@@ -2247,7 +2249,7 @@
         <div id="registrar-vista-raiz">
           <div class="registrar__grid" id="registrar-grid">
             <button class="registrar__tile registrar__tile--grande" type="button"
-                    data-action="registrar-abrir" data-target-action="nuevo-gasto"
+                    data-action="registrar-abrir" data-target-action="gasto-elegir-forma"
                     data-kind="gasto">
               <span class="registrar__teja" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-gastos"/></svg></span>
               <span class="menu-mas__label">Gasto</span>
@@ -2266,20 +2268,6 @@
                hoja (documentos/index.js); el lector se descarga al primer uso.
                ADR 231: el mensaje del banco va junto a él. -->
           <ul class="registrar__lista" role="list">
-            <!-- ADR 242: contarle el gasto a Finko, con la voz o el teclado.
-                 Abre la hoja del escáner en "dictar" (documentos/index.js). -->
-            <li>
-              <button class="registrar__tile registrar__fila registrar__dictar" type="button"
-                      data-action="registrar-abrir" data-target-action="dictar-abrir"
-                      data-kind="dictar">
-                <span class="cat-teja registrar__fila-teja" data-dom="gastos" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-micro"/></svg></span>
-                <span class="registrar__fila-textos">
-                  <span class="menu-mas__label">Cuéntale a Finko</span>
-                  <span class="registrar__tile-desc">Dilo con tu voz y Finko arma el gasto</span>
-                </span>
-                <svg class="icon registrar__fila-flecha" aria-hidden="true"><use href="#i-chevron-right"/></svg>
-              </button>
-            </li>
             <li>
               <button class="registrar__tile registrar__fila registrar__escanear" type="button"
                       data-action="registrar-abrir" data-target-action="escanear-abrir"

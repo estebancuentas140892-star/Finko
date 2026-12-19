@@ -26,6 +26,7 @@ const DOS = [1, 2].map(i => ({
 
 async function registrarRestaurante(page, monto = ['3', '0', '000']) {
   await page.click('.nav-item--registrar');
+  await page.click('[data-escaner-a-mano]');
   const form = page.locator('#modal-gasto[data-open] #form-gasto');
   for (const t of monto) await form.locator(`[data-tecla="${t}"]`).click();
   await form.locator('[data-gasto-seguir="monto"]').click();

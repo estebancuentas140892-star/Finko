@@ -1190,7 +1190,9 @@ test.describe('Gastos - CRUD', () => {
     await page.goto('/#gast');
     await page.waitForSelector('#sec-gast.active', { timeout: 10_000 });
 
-    await page.click('[data-action="nuevo-gasto"]');
+    await page.click('[data-action="gasto-elegir-forma"]');
+
+    await page.click('[data-escaner-a-mano]');
     await page.waitForSelector('#modal-gasto[data-open]');
 
     const form = page.locator('#modal-gasto-body form');
@@ -1220,7 +1222,8 @@ test.describe('Gastos - CRUD', () => {
 
     await page.goto('/#gast');
     await page.waitForSelector('#sec-gast.active', { timeout: 10_000 });
-    await page.click('[data-action="nuevo-gasto"]');
+    await page.click('[data-action="gasto-elegir-forma"]');
+    await page.click('[data-escaner-a-mano]');
     await page.waitForSelector('#modal-gasto[data-open]');
     const form = page.locator('#modal-gasto-body form');
     await elegirCategoriaGasto(form);
@@ -1250,7 +1253,8 @@ test.describe('Gastos - CRUD', () => {
     await page.waitForSelector('#sec-gast.active', { timeout: 10_000 });
 
     // Registrar un gasto de $150.000 (categoría = primer chip, fecha = Hoy).
-    await page.click('[data-action="nuevo-gasto"]');
+    await page.click('[data-action="gasto-elegir-forma"]');
+    await page.click('[data-escaner-a-mano]');
     await page.waitForSelector('#modal-gasto[data-open]');
     const form = page.locator('#modal-gasto-body form');
     await elegirCategoriaGasto(form);
@@ -1287,7 +1291,8 @@ test.describe('Gastos - CRUD', () => {
 
     // Dos gastos de hoy → un solo grupo "Hoy" con el total del día.
     for (const monto of ['85000', '32000']) {
-      await page.click('[data-action="nuevo-gasto"]');
+      await page.click('[data-action="gasto-elegir-forma"]');
+      await page.click('[data-escaner-a-mano]');
       await page.waitForSelector('#modal-gasto[data-open]');
       const form = page.locator('#modal-gasto-body form');
       await elegirCategoriaGasto(form);
@@ -1358,7 +1363,8 @@ test.describe('Gastos - CRUD', () => {
 
     await page.goto('/#gast');
     await page.waitForSelector('#sec-gast.active', { timeout: 10_000 });
-    await page.click('[data-action="nuevo-gasto"]');
+    await page.click('[data-action="gasto-elegir-forma"]');
+    await page.click('[data-escaner-a-mano]');
     await page.waitForSelector('#modal-gasto[data-open]');
 
     const form = page.locator('#modal-gasto-body form');
@@ -1386,7 +1392,8 @@ test.describe('Gastos - CRUD', () => {
 
     // Registrar un segundo gasto: "Suplementos" ya aparece como chip normal
     // (se comporta igual que una categoría nativa, sin duplicar el flujo).
-    await page.click('[data-action="nuevo-gasto"]');
+    await page.click('[data-action="gasto-elegir-forma"]');
+    await page.click('[data-escaner-a-mano]');
     await page.waitForSelector('#modal-gasto[data-open]');
     const form2 = page.locator('#modal-gasto-body form');
     await expect(form2.locator('input[name="categoria"][value="Suplementos"]')).toHaveCount(1);
@@ -1519,7 +1526,8 @@ test.describe('Tesorería - cuenta y saldo', () => {
     // Un gasto este mes desde esa cuenta genera el costo del gravamen.
     await page.goto('/#gast');
     await page.waitForSelector('#sec-gast.active', { timeout: 10_000 });
-    await page.click('[data-action="nuevo-gasto"]');
+    await page.click('[data-action="gasto-elegir-forma"]');
+    await page.click('[data-escaner-a-mano]');
     await page.waitForSelector('#modal-gasto[data-open]');
     const formGasto = page.locator('#modal-gasto-body form');
     await elegirCategoriaGasto(formGasto);
@@ -1688,7 +1696,9 @@ test.describe('Gastos-Cuenta (integrado)', () => {
     await page.goto('/#gast');
     await page.waitForSelector('#sec-gast.active', { timeout: 10_000 });
 
-    await page.click('[data-action="nuevo-gasto"]');
+    await page.click('[data-action="gasto-elegir-forma"]');
+
+    await page.click('[data-escaner-a-mano]');
     await page.waitForSelector('#modal-gasto[data-open]');
 
     const formGasto = page.locator('#modal-gasto-body form');
@@ -1734,7 +1744,8 @@ test.describe('Gastos-Cuenta (integrado)', () => {
     // Crear gasto
     await page.goto('/#gast');
     await page.waitForSelector('#sec-gast.active', { timeout: 10_000 });
-    await page.click('[data-action="nuevo-gasto"]');
+    await page.click('[data-action="gasto-elegir-forma"]');
+    await page.click('[data-escaner-a-mano]');
     await page.waitForSelector('#modal-gasto[data-open]');
     const formGasto = page.locator('#modal-gasto-body form');
     await elegirCategoriaGasto(formGasto);
@@ -1795,7 +1806,8 @@ test.describe('Gastos-Cuenta (integrado)', () => {
     // Crear gasto de 200000
     await page.goto('/#gast');
     await page.waitForSelector('#sec-gast.active', { timeout: 10_000 });
-    await page.click('[data-action="nuevo-gasto"]');
+    await page.click('[data-action="gasto-elegir-forma"]');
+    await page.click('[data-escaner-a-mano]');
     await page.waitForSelector('#modal-gasto[data-open]');
     const formGasto = page.locator('#modal-gasto-body form');
     await elegirCategoriaGasto(formGasto);
@@ -5175,7 +5187,8 @@ test.describe('Análisis v2 - score hero + chip de mes (ANL.2a)', () => {
     // tiene plegables, el detalle se abre en su hoja (ADR 134 D7).
     await page.click('.topbar__registrar');
     await page.waitForSelector('#modal-registrar[data-open]');
-    await page.click('[data-action="registrar-abrir"][data-target-action="nuevo-gasto"]');
+    await page.click('[data-action="registrar-abrir"][data-target-action="gasto-elegir-forma"]');
+    await page.click('[data-escaner-a-mano]');
     await page.waitForSelector('#modal-gasto[data-open]');
 
     const form = page.locator('#modal-gasto-body form');
@@ -5599,7 +5612,9 @@ test.describe('Gastos - gastos frecuentes y Repetir (TX.12)', () => {
     await page.goto('/#gast');
     await page.waitForSelector('#sec-gast.active', { timeout: 10_000 });
 
-    await page.click('[data-action="nuevo-gasto"]');
+    await page.click('[data-action="gasto-elegir-forma"]');
+
+    await page.click('[data-escaner-a-mano]');
     await page.waitForSelector('#modal-gasto[data-open]');
     const form = page.locator('#modal-gasto-body form');
 

@@ -5319,6 +5319,20 @@ button.chip--gastos.chip--active {
   line-height: var(--fk-leading-snug);
 }
 
+/* ADR 242 D4: debajo de "dictar", el escáner y "Escribir a mano" como un
+   enlace: pequeño, pero con la zona de toque entera. */
+.escaner__otras {
+  padding-top: var(--fk-space-3);
+  border-top: 1px solid var(--fk-border-subtle);
+}
+
+.escaner__enlace {
+  min-height: var(--fk-toque);
+  font-size: var(--fk-text-sm);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ADR 242: "Terminar" mientras Finko escucha; el borde late para que se
    note que el micrófono está abierto. a11y.css quita el latido con
    prefers-reduced-motion. */

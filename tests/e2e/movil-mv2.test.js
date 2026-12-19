@@ -277,6 +277,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     // GAS.4a (ADR 157 D1): el bloque ya no trae "+ Gasto"; registra el central.
     await expect(page.locator('#sec-gast .bloque-gastos__primario')).toHaveCount(0);
     await page.click('.nav-item--registrar');
+    await page.click('[data-escaner-a-mano]');
     await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(1);
 
     // Monto con el teclado de Finko: "Continuar" y el teclado a la vista.
@@ -310,6 +311,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await page.goto('/#gast');
     await page.waitForSelector('#sec-gast.active', { timeout: 10_000 });
     await page.click('.nav-item--registrar');
+    await page.click('[data-escaner-a-mano]');
     await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(1);
 
     // El monto no abre el teclado del sistema: la nota sí, en su mini-hoja.
@@ -918,6 +920,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     }));
     await page.goto('/#gast');
     await page.locator('.nav-item--registrar').click();
+    await page.click('[data-escaner-a-mano]');
     const form = page.locator('#form-gasto');
     await expect(form.locator('.pmonto__q')).toHaveText('¿Cuánto gastaste?', { timeout: 10_000 });
     expect(await form.locator('.pmonto__q').evaluate(el => getComputedStyle(el).textTransform)).toBe('none');

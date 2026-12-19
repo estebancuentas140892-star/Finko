@@ -311,6 +311,7 @@ test.describe('hojas, teclas, ficha, búsqueda y tinta (TEL.1c, ADR 199 D11, D12
     await page.goto('/#gast');
     await page.waitForSelector('#sec-gast.active', { timeout: 15_000 });
     await page.locator('.nav-item--registrar').click();
+    await page.click('[data-escaner-a-mano]');
     const hoja = page.locator('#modal-gasto[data-open] > .modal');
     await expect(hoja).toBeVisible();
     await page.waitForTimeout(500);
@@ -385,6 +386,7 @@ test.describe('avanzar al tocar, con frenos (TEL.1c, ADR 199 D15)', () => {
     await page.goto('/#gast');
     await page.waitForSelector('#sec-gast.active', { timeout: 15_000 });
     await page.locator('.nav-item--registrar').click();
+    await page.click('[data-escaner-a-mano]');
     const g = page.locator('#form-gasto');
     for (const t of ['4', '5', '0', '0']) await g.locator(`[data-tecla="${t}"]`).first().click();
     await g.locator('[data-gasto-seguir="monto"]').click();

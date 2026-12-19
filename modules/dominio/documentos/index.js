@@ -710,17 +710,28 @@ function _soltarMicrofono() {
 /** Estado "dictar", con el recuadro y "Hablar" si el navegador sabe escuchar. */
 function _pintarDictar({ texto = '', aviso = '', foco = true, escuchando = false } = {}) {
   if (!escuchando) _cancelar();
-  _titulo('Cuéntale a Finko');
+  _titulo('Registrar un gasto');
   _pintar(htmlDictar({ texto, aviso, microfono: Boolean(_Reconocedor()), escuchando }), { foco: false });
   if (foco && !escuchando) _cuerpo()?.querySelector('#escaner-dictado')?.focus();
 }
 
-/** "Cuéntale a Finko" desde Registrar: la hoja abre en "dictar". */
+/**
+ * La puerta del gasto nuevo (ADR 242 D4): "Registrar gasto" en Gastos, el
+ * botón central del teléfono en Gastos y la teja "Gasto" de Registrar abren
+ * la hoja en "dictar", con el escáner y "Escribir a mano" debajo.
+ */
 function _abrirDictado() {
   const overlay = _overlay();
   if (!overlay) return;
   _pintarDictar({ foco: false });
   abrirModal(overlay);
+}
+
+/** "Escanear un recibo" desde "dictar": el inicio del escáner con su título. */
+function _dictarEscanear() {
+  _cancelar();
+  _titulo('Escanear un recibo');
+  _pintarInicio();
 }
 
 /** "Decirlo otra vez": vuelve al recuadro con lo que se dijo, para corregirlo. */
@@ -801,7 +812,7 @@ async function _leerDictado(texto) {
   }
   _cancelar();
   const turno = _turno;
-  _titulo('Cuéntale a Finko');
+  _titulo('Registrar un gasto');
   try {
     const [dictado, mensajes] = await Promise.all([_cargarDictado(), _cargarMensajes()]);
     if (turno !== _turno) return;
@@ -858,9 +869,10 @@ export function initDocumentos() {
   registrarAccion('escanear-editar', _editarDato);
   registrarAccion('escanear-editar-cancelar', () => _cerrarEdicion(_ultimo?.editando));
   // ADR 242: contarle a Finko el gasto, con la voz o con el teclado.
-  registrarAccion('dictar-abrir', _abrirDictado);
   registrarAccion('escanear-dictar', _volverADictar);
   registrarAccion('dictar-escuchar', _alternarEscucha);
+  registrarAccion('gasto-elegir-forma', _abrirDictado);
+  registrarAccion('dictar-escanear', _dictarEscanear);
 
   const overlay = _overlay();
   if (!overlay) return;

@@ -27,9 +27,9 @@ async function abrirDictado(page) {
   await page.goto('/#dash');
   await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
   await page.click('.nav-item--registrar');
-  await page.click('.registrar__tile[data-kind="dictar"]');
+  await page.click('.registrar__tile[data-kind="gasto"]');
   await expect(page.locator('#modal-escaner[data-open]')).toHaveCount(1);
-  await expect(page.locator('#modal-escaner-title')).toHaveText('Cuéntale a Finko');
+  await expect(page.locator('#modal-escaner-title')).toHaveText('Registrar un gasto');
   await expect(page.locator('#modal-escaner [data-escaner-estado="dictar"]')).toBeVisible();
 }
 
@@ -44,7 +44,7 @@ test.describe('Cuéntale a Finko (ADR 242)', () => {
     await expect(resultado.locator('.escaner__campo', { hasText: 'Categoría' })).toContainText('Mercado');
     await expect(resultado.locator('.escaner__campo', { hasText: 'Nota' })).toContainText('Supermercado con mi mamá');
 
-    await resultado.locator('[data-target-action="nuevo-gasto"]').click();
+    await resultado.locator('[data-escaner-registra][data-target-action="nuevo-gasto"]').click();
     await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(1);
     expect((await leerEstado(page)).gastos).toHaveLength(0);
     await expect(page.locator('#form-gasto')).toHaveAttribute('data-etapa-actual', 'revisar');
@@ -69,7 +69,7 @@ test.describe('Cuéntale a Finko (ADR 242)', () => {
     await page.evaluate(() => window.__escucha.onresult({ results: [[{ transcript: 'gasté 25 mil en el almuerzo' }]] }));
     await expect(page.locator('#escaner-dictado')).toHaveValue('gasté 25 mil en el almuerzo');
     await page.click('#modal-escaner [data-action="dictar-escuchar"]');
-    const registrar = page.locator('#modal-escaner [data-target-action="nuevo-gasto"]');
+    const registrar = page.locator('#modal-escaner [data-escaner-registra][data-target-action="nuevo-gasto"]');
     await expect(registrar).toHaveAttribute('data-monto', '25000');
     await expect(registrar).toHaveAttribute('data-categoria', 'Restaurantes');
   });
