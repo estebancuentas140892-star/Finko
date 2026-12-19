@@ -116,6 +116,13 @@ describe('htmlLeyendo(), htmlResultado() y htmlErrorEscaner()', () => {
     expect(d.querySelector('[data-escaner-frase]').getAttribute('aria-live')).toBe('polite');
   });
 
+  it('resultado: el texto leído trae su botón para copiarlo; sin texto, no', () => {
+    const d = div(htmlResultado({ lectura: { fuente: 'imagen', texto: 'TOTAL $1', confianza: 90, vista: 'data:,', calidad: null } }));
+    expect(detallesDelTexto(d).querySelector('[data-action="escanear-copiar-texto"]').textContent).toBe('Copiar el texto');
+    const vacio = div(htmlResultado({ lectura: { fuente: 'imagen', texto: ' ', confianza: 10, vista: 'data:,', calidad: null } }));
+    expect(vacio.querySelector('[data-action="escanear-copiar-texto"]')).toBeNull();
+  });
+
   it('resultado: muestra el texto leído escapado y deja escanear otra vez', () => {
     const d = div(htmlResultado({ lectura: { fuente: 'imagen', texto: 'TOTAL <b>$1</b>', confianza: 90, vista: 'data:image/jpeg;base64,AAAA', calidad: null } }));
     expect(d.querySelector('pre').textContent).toBe('TOTAL <b>$1</b>');

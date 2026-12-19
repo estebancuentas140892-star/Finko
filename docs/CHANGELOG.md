@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(documentos): la notaría en el celular y copiar el texto leído · 2026-12-19
+
+Ficha [documentos](contexto/documentos.md). El celular leyó "TOTAL 13,800" y "ENTREGADO 17,000" en un tiquete de 10.800 pagado con 12.000.
+- **La base exenta** (`_totalConLaBaseExenta()`): sin IVA, la base exenta es el total. Si el total leído está a un dígito de ella, manda la base con "Revisa" y lo leído queda de alternativa.
+- **Dos entregados distintos sin cambio impreso** ("Efectivo: 12,000" y "ENTREGADO: 17,000"): el menor que alcanza para el total, con "Revisa"; el cambio sale de la resta.
+- **"Copiar el texto"** bajo el texto leído, en el resultado y en el documento guardado (`BOTON_COPIAR_TEXTO`, `infra/portapapeles.js`).
+- Tests: 3 unitarios. SW v978.
+
 ### feat(nube): la IA lee sin cuenta y cualquiera crea su cuenta · 2026-12-19
 
 [ADR 241](DECISIONS/241-leer-recibos-con-ia-abierta.md) y [ADR 096](DECISIONS/096-finko-en-la-nube-con-supabase.md), resoluciones del día. Fichas [nube](contexto/nube.md) y [documentos](contexto/documentos.md).

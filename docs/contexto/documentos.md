@@ -70,6 +70,7 @@
 - El total del QR de la DIAN manda sobre el del texto. Sin rótulo, el mayor monto se propone con "Revisa".
 - En un recibo en efectivo, lo entregado (el mayor leído) menos el cambio corrige un total que no cuadra solo si otra línea trae ese mismo valor; sin ese testigo, no toca nada. Un total ya confirmado (subtotal, productos, QR) no se cruza.
 - Lo escrito a mano (montos de un talonario) Tesseract no lo lee: sin internet, el total queda para escribirlo. Se probó PaddleOCR (PP-OCRv4, unos 16 MB más el motor) con una factura real: leyó lo impreso pero no el total a mano; no se adoptó (2026-12-19). Con internet lo lee la IA (LEC.8).
+- Sin IVA, un total a un dígito de la base exenta se cambia por la base (`_totalConLaBaseExenta()`); con dos entregados distintos y sin cambio impreso gana el menor que alcanza. Las dos cosas salen con "Revisa" (2026-12-19).
 - `fondoEnLaOrilla()` borra una orilla de más de una letra de ancho con un 35 % oscuro por franja: un texto en bloque pegado al borde podría caer ahí. Se midió con una sola foto real.
 - Cambiar el contrato de `lector-pesos.js` rompe al lector y a MEJ.4.
 - LEC.7: el cambio espera a que `#modal-gasto` se cierre (aria-hidden) y toma el gasto nuevo que no estaba al tocar "Registrar como gasto". Cambiar el id de esa hoja, o abrir otra hoja encima antes de cerrarla, deja el cambio sin ofrecer. La transferencia se abre un `setTimeout` después: abrirla mientras la hoja del gasto suelta el foco rompe la trampa de foco.

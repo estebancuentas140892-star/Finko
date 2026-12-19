@@ -266,6 +266,14 @@ function _entregadoYCambio(lineas, total) {
     const confianza = _cuadra(e.valor - c.valor, t) ? (total.confianza === 'baja' ? 'media' : 'alta') : 'baja';
     return { entregado: _campo(e.valor, confianza, e.linea), cambio: _campo(c.valor, confianza, c.linea) };
   }
+  // Sin cambio impreso y dos entregados que no coinciden ("Efectivo: 12,000"
+  // y "ENTREGADO: 17,000"): el menor que alcanza para el total, para revisar.
+  const alcanzan = [...new Set(entregados.map(x => x.valor))].filter(v => v > t && !_cuadra(v, t));
+  if (!c && alcanzan.length > 1) {
+    const menor = Math.min(...alcanzan);
+    const linea = entregados.find(x => x.valor === menor).linea;
+    return { entregado: _campo(menor, 'baja', linea), cambio: _campo(menor - t, 'baja', 'Lo entregado menos el total') };
+  }
   if (e && e.valor > t && !_cuadra(e.valor, t)) {
     return { entregado: _campo(e.valor, 'media', e.linea), cambio: _campo(e.valor - t, 'media', 'Lo entregado menos el total') };
   }
@@ -373,6 +381,29 @@ function _totalConEfectivo(total, lineas) {
   if (pago == null) return total;
   const alternativas = total ? [total.valor, ...total.alternativas].filter(v => v !== pago).slice(0, 3) : [];
   return { ..._campo(pago, 'media', 'Lo entregado menos el cambio'), alternativas };
+}
+
+// "exento iva: 10,800" o "EXCLUIDO 10,800": lo que no paga IVA.
+const _ROTULO_EXENTO = /\b(?:EXENTO|EXCLUIDO|EXCLUIDOS|EXENTOS)\b|XENT[O0]\b/;
+
+/**
+ * Un recibo sin IVA trae la base exenta, que es el mismo total. Si el total
+ * leído está a un dígito de ella ("13,800" con "exento iva: 10,800"), el
+ * lector dañó el total: manda la base, para revisar, y lo leído queda de
+ * alternativa. Un total ya confirmado no se toca.
+ */
+function _totalConLaBaseExenta(total, lineas, impuestos) {
+  if (!total || total.confianza === 'alta' || impuestos.some(i => i.valor > 0)) return total;
+  for (let k = 0; k < lineas.length; k++) {
+    if (!_ROTULO_EXENTO.test(lineas[k].n)) continue;
+    const h = _montoDeLinea(lineas, k, { siguiente: false });
+    const base = h?.monto.valor;
+    if (base == null || base < 100 || _cuadra(base, total.valor)) continue;
+    if (!_aUnaLetra(String(base), String(total.valor))) continue;
+    const alternativas = [total.valor, ...total.alternativas].filter(v => v !== base).slice(0, 3);
+    return { ..._campo(base, 'media', h.linea), alternativas };
+  }
+  return total;
 }
 
 /** Sin la palabra TOTAL ni otra parecida: el monto mayor, con confianza baja. */
@@ -814,7 +845,7 @@ export function interpretarDocumento({ texto, qr = null, fuente = '', hoy = '' }
   const lineasConValor = tipo === 'comprobante' ? [] : _productos(lineas);
   const productos = tipo === 'cuenta' ? [] : lineasConValor;
   let total = _total(lineas, { subtotal, impuestos, propina, productos: lineasConValor, qr: datosQr, fuente, tipo });
-  if (tipo === 'recibo' || tipo === 'desconocido') total = _totalConEfectivo(total, lineas);
+  if (tipo === 'recibo' || tipo === 'desconocido') total = _totalConLaBaseExenta(_totalConEfectivo(total, lineas), lineas, impuestos);
   if (recaudo && (!total || total.valor !== recaudo.total)) {
     const alternativas = total ? [total.valor, ...total.alternativas].slice(0, 3) : [];
     total = { ..._campo(recaudo.total, 'alta', 'Código de barras de pago'), alternativas };

@@ -502,6 +502,25 @@ describe('cualquier cuenta por pagar, por sus rótulos y su código de barras (L
     expect(r.moneda).toBeNull();
   });
 
+  it('notaría en el celular con el total y lo entregado dañados: manda la base exenta y el menor entregado que alcanza', () => {
+    const r = leer([
+      'NOTARIA DECIMA',
+      '1 REGNAC              19,800 +',
+      'E    exento iva:           10,800 N',
+      'TOTAL :           13,800 3',
+      '|     Efectivo:             12,000 +    :',
+      '|     ENTREGADO:             17,000 E   ú',
+    ].join('\n'));
+    expect(r.total).toMatchObject({ valor: 10800, confianza: 'media', alternativas: [13800] });
+    expect(r.entregado).toMatchObject({ valor: 12000, confianza: 'baja' });
+    expect(r.cambio).toMatchObject({ valor: 1200, confianza: 'baja' });
+  });
+
+  it('la base exenta no toca un total con IVA ni uno lejano', () => {
+    expect(leer('Base exenta: 10,800\nIVA 19%: 2,052\nTOTAL: 13,800').total.valor).toBe(13800);
+    expect(leer('exento iva: 10,800\nTOTAL: 25,000').total.valor).toBe(25000);
+  });
+
   it('talonario escrito a mano: lo impreso sí se lee (lugar, NIT y número), el total queda sin leer', () => {
     const r = leer([
       'a  -           le   de          Exquisita Comida de Mar',

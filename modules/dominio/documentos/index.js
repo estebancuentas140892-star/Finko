@@ -36,6 +36,7 @@ import { desdeMiles } from '../../infra/miles.js';
 import { S, EventBus } from '../../core/state.js';
 import { genId } from '../../infra/crud.js';
 import { mostrarToast } from '../../ui/toast.js';
+import { copiarTexto } from '../../infra/portapapeles.js';
 import { destinosAbono, destinosPagoFijo } from '../../ui/registrar.js';
 import { confirmar } from '../../ui/confirm.js';
 import { guardarAdjunto, listarAdjuntos, leerAdjunto, borrarAdjunto, vincularAdjunto, fichasSueltas } from '../../infra/adjuntos.js';
@@ -609,6 +610,13 @@ function _ofrecerCambio() {
   }, 0);
 }
 
+/** "Copiar el texto": el texto leído de la misma sección, para pegarlo donde se quiera. */
+async function _copiarTextoLeido(el) {
+  const texto = el?.closest?.('details')?.querySelector('pre')?.textContent ?? '';
+  if (await copiarTexto(texto)) mostrarToast({ titulo: 'Copiaste el texto leído' });
+  else mostrarToast({ titulo: 'No se pudo copiar', detalle: 'Mantén el dedo sobre el texto para seleccionarlo y copiarlo.', tono: 'alerta' });
+}
+
 /**
  * Conecta la hoja. La llama `ui/bootstrap.js` una vez.
  */
@@ -630,6 +638,7 @@ export function initDocumentos() {
   registrarAccion('mensaje-compartido', el => abrirMensajeCompartido(el?.dataset?.texto ?? ''));
   registrarAccion('escanear-pegar', () => _pintarPegar());
   registrarAccion('escanear-pegar-copiado', _pegarCopiado);
+  registrarAccion('escanear-copiar-texto', _copiarTextoLeido);
 
   const overlay = _overlay();
   if (!overlay) return;

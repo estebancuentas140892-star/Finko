@@ -5094,6 +5094,11 @@ button.chip--gastos.chip--active {
   color: var(--fk-text-secondary);
 }
 
+.escaner__copiar {
+  margin-block-start: var(--fk-space-2);
+  min-height: 44px;
+}
+
 /* Lo que Finko encontró (ADR 228 D9): el total arriba y cada dato en su fila. */
 .escaner__hallado {
   display: flex;
