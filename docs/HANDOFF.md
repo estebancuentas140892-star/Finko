@@ -26,7 +26,7 @@
 ## 2. Últimas 5 tareas cerradas
 
 **LEC, lo impreso de un talonario escrito a mano - 2026-12-19**
-Del talonario se toman el número y el lugar; los montos a mano quedan para la IA con internet (PaddleOCR sin internet tampoco los leyó). SW v975.
+Del talonario se toman el número y el lugar; los montos a mano quedan para la IA con internet (PaddleOCR sin internet tampoco los leyó). SW v976.
 
 **LEC, leer la foto por trozos y enderezada - 2026-12-19**
 Un tiquete largo se lee en pedazos enderezados: de 70 % a 83 % de letras correctas y el lugar bien en 6 de 6 versiones de la foto de la notaría. SW v974.

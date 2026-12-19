@@ -18,7 +18,11 @@ Ficha [documentos](contexto/documentos.md). Con una factura de restaurante con l
 - **El número** del talonario ("FACTURA DE VENTA" y en la línea de abajo "No. 0309") se toma, con "Revisa".
 - **El lugar:** entre varias líneas que dicen qué es el lugar, gana la que empieza con esa palabra ("Restaurante - Pescadería" y no "AÑA ; Pizzería", que trae un pedazo del logo). Sin comas ni comillas sueltas al final.
 - **Lo escrito a mano** sigue sin leerse sin internet: se probó PaddleOCR y tampoco leyó el total; con internet lo lee la IA (LEC.8).
-- Tests: 1 unitario. SW v975.
+- Tests: 1 unitario. SW v976.
+
+### feat(documentos): LEC.8, el aviso del lector propio · 2026-12-19
+
+[ADR 241](DECISIONS/241-leer-recibos-con-ia-abierta.md) D1. Todo lo que lee Tesseract (foto o PDF escaneado) avisa que lo leyó el lector propio, aún en prueba, también sin sesión; con el motivo delante si no hubo internet o la IA no respondió. SW v975.
 
 ### feat(documentos): leer la foto por trozos y enderezada · 2026-12-19
 

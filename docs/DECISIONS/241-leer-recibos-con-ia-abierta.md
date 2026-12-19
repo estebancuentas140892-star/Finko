@@ -17,7 +17,7 @@ El lector del 228 (Tesseract en el teléfono) lee letra por letra. Con un esfero
 
 Si hay internet y la persona inició sesión en su cuenta de Finko, la foto (en color, 1600 px de lado, JPEG) va a la función `leer-recibo` de Supabase. Devuelve el texto del recibo línea por línea, y Finko lo interpreta con las mismas reglas de `logic.js`. La hoja dice "Leyendo con IA" y el texto sale como "Texto leído con IA".
 
-Sin internet, sin sesión, si la función falla o tarda más de 25 s, lee Tesseract como antes, y la hoja lo avisa aunque la lectura salga bien: "Sin internet, leyó el lector del teléfono y puede tener más errores" (o que la IA no respondió). Sin sesión no se avisa: las cuentas son por invitación y el aviso regañaría a quien no puede crear una. Un PDF nunca sale del teléfono: si trae texto no hace falta, y si es escaneado sigue con Tesseract.
+Sin internet, sin sesión, si la función falla o tarda más de 25 s, lee Tesseract como antes, y la hoja lo avisa siempre, aunque la lectura salga bien: "Esta factura o recibo lo leyó el lector propio de Finko, que aún está en prueba. Revisa bien los datos.", precedido de "No hay internet." o "La lectura con IA no respondió." cuando ese es el motivo (ajuste del mismo día, a pedido; antes no se avisaba sin sesión). Un PDF nunca sale del teléfono: si trae texto no hace falta, y si es escaneado sigue con Tesseract.
 
 ### D2. El modelo: Qwen3.8-27B en el plan gratuito de Groq
 
