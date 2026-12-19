@@ -163,7 +163,7 @@ const _ROTULOS_TOTAL = [
   [/\bIMPORTE\b/, 6],
   [/\bVALOR\b/, 5],
 ];
-const _NO_TOTAL = /\b(?:SUB\s?-?TOTAL|IVA|INC|IMPO\s?CONSUMO|IMPUESTOS?|BASE|DESCUENTOS?|DCTO|AHORRO|AHORRASTE|CAMBIO|EFECTIVO|RECIBIDO|VUELTO|VUELTAS|DEVUELTA|PROPINA|DISPONIBLE|SALDO|COSTO|COMISION|PRECIO|GALON(?:ES)?|ITEMS?|ARTICULOS|UNIDADES|CANTIDAD|CANT|PUNTOS|ANTERIOR|ABONO|INTERESES|MORA|CUOTA)\b/;
+const _NO_TOTAL = /\b(?:SUB\s?-?TOTAL|IVA|INC|IMP|IMPO\s?CONSUMO|IMPUESTOS?|BASE|DESCUENTOS?|DCTO|AHORRO|AHORRASTE|CAMBIO|EFECTIVO|RECIBIDO|VUELTO|VUELTAS|DEVUELTA|PROPINA|DISPONIBLE|SALDO|COSTO|COMISION|PRECIO|GALON(?:ES)?|ITEMS?|ARTICULOS|UNIDADES|CANTIDAD|CANT|PUNTOS|ANTERIOR|ABONO|INTERESES|MORA|CUOTA)\b/;
 const _ROTULO_SUBTOTAL = /\b(?:SUB\s?-?TOTAL|BASE(?:\s+GRAVABLE)?|VALOR\s+ANTES\s+DE\s+IVA)\b/;
 const _ROTULO_IMPUESTO = /\b(IVA|INC|IMPO\s?CONSUMO|IMPUESTO\s+AL\s+CONSUMO)\b(?:\s*\(?\s*(\d{1,2}(?:[.,]\d{1,2})?)\s?%)?/;
 const _ROTULO_PROPINA = /\bPROPINA\b/;
@@ -477,14 +477,18 @@ function _fechaDeTiquete(t, hoyISO) {
 }
 
 // Talonario: "DIA MES AÑO" impreso y la fecha a mano en sus casillas,
-// en la misma línea o en la de abajo ("02 08 23").
+// en la misma línea o en la de abajo ("02 08 23"). Si el rótulo va debajo
+// de las casillas (recibo de caja menor), la fecha es lo último de la línea
+// de arriba que tenga esa forma ("Ciudad Cartago 15 10 2011 No. 001").
 const _CASILLAS_FECHA = /\b(?:DIA\s+MES\s+A[NÑ]O|A[NÑ]O\s+MES\s+DIA)\b/;
 
 function _fechaEnCasillas(lineas, k) {
   const m = _CASILLAS_FECHA.exec(lineas[k].n);
   if (!m) return null;
   const alReves = m[0].startsWith('A');
-  for (const t of [lineas[k].t.slice(m.index + m[0].length), lineas[k + 1]?.t ?? '']) {
+  const arriba = k > 0 && !lineas[k].t.slice(0, m.index).trim()
+    ? [...lineas[k - 1].t.matchAll(/(?:^|\s)(\d{1,4}[\s/.-]+\d{1,2}[\s/.-]+\d{1,4})(?![\d.,])/g)].map(x => x[1]) : [];
+  for (const t of [lineas[k].t.slice(m.index + m[0].length), lineas[k + 1]?.t ?? '', ...arriba.reverse()]) {
     const p = /^\D{0,3}(\d{1,4})[\s/.-]+(\d{1,2})[\s/.-]+(\d{1,4})\b/.exec(t.trim());
     if (!p) continue;
     const [d, mes, a] = alReves ? [p[3], p[2], p[1]] : [p[1], p[2], p[3]];
@@ -523,7 +527,9 @@ function _fechas(lineas, hoyISO) {
     if (_ROTULO_RESOLUCION.test(l.n)) return;
     // La de la compra se imprime con su hora ("2026/12/11 11:53").
     const conHora = buscarHoras(linea).length > 0;
-    for (const f of halladas) fechas.push({ iso: f.iso, linea, k, rotulo: _ROTULO_FECHA.test(l.n), conHora, corregida });
+    // "Resolución Dian No. ..." y debajo "Fecha: 2017/11/04": la de la resolución.
+    const deResolucion = k > 0 && _ROTULO_RESOLUCION.test(lineas[k - 1].n) && !conHora;
+    for (const f of halladas) fechas.push({ iso: f.iso, linea, k, rotulo: _ROTULO_FECHA.test(l.n), conHora, corregida, deResolucion });
   });
 
   const manana = hoyISO ? _sumarDias(hoyISO, 1) : null;
@@ -533,7 +539,8 @@ function _fechas(lineas, hoyISO) {
     for (let i = fechas.length - 1; i >= 0; i--) if (!fechas[i].rotulo && fechas[i].iso > lejos) fechas.splice(i, 1);
   }
   const haceDosAnios = hoyISO ? _sumarDias(hoyISO, -730) : null;
-  const puntos = (f) => (f.rotulo ? 3 : 1) + (f.conHora && !f.rotulo ? 1 : 0) - (manana && f.iso > manana ? 2 : 0) - (haceDosAnios && f.iso < haceDosAnios ? 1 : 0);
+  const puntos = (f) => (f.rotulo ? 3 : 1) + (f.conHora && !f.rotulo ? 1 : 0) - (manana && f.iso > manana ? 2 : 0) - (haceDosAnios && f.iso < haceDosAnios ? 1 : 0)
+    - (f.deResolucion ? 1 : 0);
   let fecha = null;
   if (fechas.length) {
     const mejor = fechas.reduce((a, b) => (puntos(b) > puntos(a) ? b : a));
@@ -583,6 +590,18 @@ function _nitFlojo(t) {
  * imprimió la factura, o la resolución de la DIAN después del total) trae
  * el NIT de otro. -1 si no hay.
  */
+/**
+ * El NIT del lugar, dudoso si repite el número del NIT del pie: el lector
+ * (sobre todo la IA) a veces copia arriba los dígitos del programa
+ * ("NIT: 19376915-2" arriba y "Fulano, NIT 19376915-7" abajo).
+ */
+function _nitDelLugar(lineas, kNit) {
+  const nit = kNit >= 0 ? _nitFlojo(lineas[kNit].t) : null;
+  if (!nit) return null;
+  const delPie = lineas.slice(kNit + 1).map(l => leerNit(l.t)).filter(Boolean);
+  return delPie.some(x => x.numero === nit.numero) ? { ...nit, valido: false } : nit;
+}
+
 function _lineaDelNit(lineas) {
   const kTotal = lineas.findIndex(l => _ROTULOS_TOTAL.some(([rx]) => rx.test(l.n)));
   const pie = lineas.findIndex((l, k) => _PIE_DEL_PROGRAMA.test(l.n) || (kTotal >= 0 && k > kTotal && _ROTULO_RESOLUCION.test(l.n)));
@@ -933,7 +952,7 @@ export function interpretarDocumento({ texto, qr = null, fuente = '', hoy = '' }
   const hora = _hora(lineas, fechaHallada) ?? (datosQr?.hora ? _campo(datosQr.hora, 'alta', 'Código QR de la factura') : null);
 
   const kNit = _lineaDelNit(lineas);
-  const nit = kNit >= 0 ? _nitFlojo(lineas[kNit].t) : null;
+  const nit = _nitDelLugar(lineas, kNit);
   const comprobante = tipo === 'comprobante';
   let { establecimiento, marcaId } = comprobante ? { establecimiento: null, marcaId: null } : _establecimiento(lineas, kNit);
   if (tipo === 'cuenta' && !marcaId) ({ establecimiento, marcaId } = _empresaQueCobra(lineas) ?? { establecimiento, marcaId });
@@ -991,6 +1010,47 @@ function _categoriaDelLugar(interp) {
   if (!lugar || lugar.confianza === 'baja') return null;
   const n = _rotulo(lugar.valor);
   return _CATEGORIA_POR_LUGAR.find(([re]) => re.test(n))?.[1] ?? null;
+}
+
+const _DATOS_MONTO = new Set(['total', 'subtotal', 'propina', 'entregado', 'cambio']);
+const _DATOS_FECHA = new Set(['fecha', 'vencimiento']);
+const _DATOS_TEXTO = new Set(['establecimiento', 'numero', 'referencia', 'destinatario', 'cuentaOrigen', 'cuentaDestino', 'banco', 'concepto']);
+
+/**
+ * La persona cambió un dato en la colilla: lo que escribió manda, con
+ * confianza alta. Vacío borra el dato. Un monto o una fecha que no se
+ * entienden dejan el dato como estaba (devuelve null).
+ *
+ * @param {Interpretacion} interp
+ * @param {string} campo
+ * @param {string} texto Lo escrito en la casilla.
+ * @returns {Interpretacion|null} Una copia con el dato cambiado, o null si no se entendió.
+ */
+export function cambiarDato(interp, campo, texto) {
+  if (!interp) return null;
+  const t = String(texto ?? '').trim();
+  const tuyo = v => ({ valor: v, confianza: 'alta', linea: 'Lo escribiste tú' });
+  if (campo === 'nit') {
+    if (!t) return { ...interp, nit: null };
+    const nit = leerNit(`NIT ${t}`);
+    return nit ? { ...interp, nit } : null;
+  }
+  if (_DATOS_MONTO.has(campo)) {
+    if (!t) return { ...interp, [campo]: null };
+    const v = leerMonto(t);
+    if (!(v > 0)) return null;
+    return { ...interp, [campo]: campo === 'total' ? { ...tuyo(v), alternativas: [] } : tuyo(v) };
+  }
+  if (_DATOS_FECHA.has(campo)) {
+    if (!t) return { ...interp, [campo]: null, ...(campo === 'fecha' ? { hora: null } : {}) };
+    return /^\d{4}-\d{2}-\d{2}$/.test(t) ? { ...interp, [campo]: tuyo(t) } : null;
+  }
+  if (_DATOS_TEXTO.has(campo)) {
+    const cambio = { ...interp, [campo]: t ? tuyo(t.slice(0, 120)) : null };
+    // El lugar escrito ya no es la marca que Finko reconoció.
+    return campo === 'establecimiento' ? { ...cambio, marcaId: null } : cambio;
+  }
+  return null;
 }
 
 /**

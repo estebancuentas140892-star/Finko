@@ -27,7 +27,7 @@ import {
   horaLegible, nitLegible, filasDelDocumento, htmlElegirDeuda, htmlElegirFijo, htmlRevisarFijo, fechaDelPagoFijo,
   TIPOS_DOCUMENTO, MENSAJES_GUARDAR, datosParaGuardar, nombreDelDocumento, detalleDelDocumento,
   htmlBotonDocumentos, htmlAvisoGuardar, htmlGuardado, htmlDocumentos, htmlDocumento,
-  htmlCasillaGuardar, htmlDocumentoAusente,
+  htmlCasillaGuardar, htmlDocumentoAusente, valorParaEditar,
 } from '../../modules/dominio/documentos/view.js';
 import { interpretarDocumento, propuestaDeGasto } from '../../modules/dominio/documentos/logic.js';
 
@@ -173,9 +173,26 @@ describe('lo que Finko encontró (Etapa 3)', () => {
   it('lugar y fecha salen siempre: si no están, lo dicen sin inventar', () => {
     const filas = filasDelDocumento(leer('TOTAL $20.000'));
     expect(filas).toEqual([
-      { rotulo: 'Lugar', valor: 'No lo encontré', revisar: false, vacio: true },
-      { rotulo: 'Fecha', valor: 'No la encontré', revisar: false, vacio: true },
+      { rotulo: 'Lugar', valor: 'No lo encontré', revisar: false, vacio: true, campo: 'establecimiento' },
+      { rotulo: 'Fecha', valor: 'No la encontré', revisar: false, vacio: true, campo: 'fecha' },
     ]);
+  });
+
+  it('la colilla: cada dato que se puede cambiar trae su lápiz; al tocarlo, su casilla con lo leído', () => {
+    const interp = leer('TIENDA S.A.S\nNIT 900.123.456-7\nFecha: 15/12/2026\nTOTAL $20.000');
+    const d = div(htmlResultado({ lectura: LECTURA, interpretacion: interp }));
+    const campos = [...d.querySelectorAll('[data-action="escanear-editar"]')].map(b => b.dataset.campo);
+    expect(campos).toEqual(expect.arrayContaining(['total', 'establecimiento', 'fecha', 'nit']));
+    expect(d.querySelector('.escaner__colilla-ayuda').textContent).toMatch(/Toca un dato/);
+    // El lápiz no suma texto al dato.
+    expect(d.querySelector('.escaner__total-valor').textContent).toBe('$20.000');
+    const abierta = div(htmlResultado({ lectura: LECTURA, interpretacion: interp, editando: 'total' }));
+    const input = abierta.querySelector('form[data-escaner-editar="total"] input[name="valor"]');
+    expect(input.value).toBe(valorParaEditar(interp, 'total'));
+    expect(input.getAttribute('inputmode')).toBe('decimal');
+    const fecha = div(htmlResultado({ lectura: LECTURA, interpretacion: interp, editando: 'fecha' }));
+    expect(fecha.querySelector('input[name="valor"]')).toMatchObject({ type: 'date', value: '2026-12-15' });
+    expect(fecha.querySelector('[data-action="escanear-editar-cancelar"]')).not.toBeNull();
   });
 
   it('un NIT cuyo dígito no cuadra y una moneda extranjera piden revisar', () => {

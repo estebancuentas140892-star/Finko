@@ -134,21 +134,79 @@ const _cuentasActivas = () => (S.cuentas ?? []).filter(c => c.activa !== false).
 const _fijos = () => destinosPagoFijo(S.compromisos, S.gastos, _mes());
 
 /** El resultado a la vista, para volver a él desde "¿A qué deuda abonas?". */
-function _pintarResultado() {
+function _pintarResultado({ foco = true } = {}) {
   if (!_ultimo) return;
   const cuantos = { deudas: destinosAbono(S.compromisos).length, fijos: _fijos().length };
   if (_ultimo.lectura?.fuente === 'dictado') {
-    _pintar(htmlResultadoDictado({ ..._ultimo, texto: _ultimo.lectura.texto, ...cuantos }));
+    _pintar(htmlResultadoDictado({ ..._ultimo, texto: _ultimo.lectura.texto, ...cuantos }), { foco });
     return;
   }
   if (_ultimo.lectura?.fuente === 'mensaje') {
-    _pintar(htmlResultadoMensaje({ ..._ultimo, texto: _ultimo.lectura.texto, ...cuantos }));
+    _pintar(htmlResultadoMensaje({ ..._ultimo, texto: _ultimo.lectura.texto, ...cuantos }), { foco });
     return;
   }
   _pintar(htmlResultado({
     ..._ultimo, ...cuantos, cuentas: _cuentasActivas(),
     guardarAlRegistrar: _ultimo.guardarAlRegistrar !== false, cambioAOtraCuenta: _ultimo.cambioAOtraCuenta === true,
-  }));
+  }), { foco });
+}
+
+// ── La colilla: tocar un dato para cambiarlo ────────────────────
+
+/** Abre la casilla de un dato de la colilla. */
+function _editarDato(el) {
+  const campo = el?.dataset?.campo;
+  if (!_ultimo?.interpretacion || !campo) return;
+  _ultimo.editando = campo;
+  _pintarResultado({ foco: false });
+  const input = _cuerpo()?.querySelector('#fk-escaner-editar');
+  input?.focus();
+  if (input?.type === 'text') input.select?.();
+}
+
+/** Cierra la casilla y deja el foco en el lápiz del mismo dato. */
+function _cerrarEdicion(campo) {
+  if (!_ultimo) return;
+  _ultimo.editando = null;
+  // Lo escrito ya quedó en la colilla (o se descartó): cerrar la hoja no
+  // pregunta "¿Salir sin guardar?" (ADR 142 D8) por esa casilla.
+  const overlay = _overlay();
+  if (overlay) delete overlay.dataset.cambios;
+  _pintarResultado({ foco: false });
+  _cuerpo()?.querySelector(`.escaner__editar[data-campo="${campo}"]`)?.focus();
+}
+
+/**
+ * "Listo": lo escrito manda. La propuesta del gasto se vuelve a armar con
+ * el dato nuevo; en un mensaje del banco se cambian el monto, la fecha y la
+ * nota de lo que ya se propuso.
+ */
+async function _guardarDato(form) {
+  const campo = form?.dataset?.escanerEditar;
+  if (!_ultimo?.interpretacion || !campo) return;
+  const logica = await _cargarLogica();
+  const texto = form.querySelector('[name="valor"]')?.value ?? '';
+  const nuevo = logica.cambiarDato(_ultimo.interpretacion, campo, texto);
+  if (!nuevo) {
+    const input = form.querySelector('[name="valor"]');
+    input?.setAttribute('aria-invalid', 'true');
+    input?.focus();
+    announce('No entendí ese dato. Revísalo.');
+    return;
+  }
+  _ultimo.interpretacion = nuevo;
+  if (_ultimo.lectura?.fuente === 'mensaje') {
+    for (const p of [_ultimo.propuesta, _ultimo.ingreso]) {
+      if (!p) continue;
+      if (campo === 'total' && nuevo.total) { p.monto = nuevo.total.valor; p.revisarMonto = false; }
+      if (campo === 'fecha') p.fecha = nuevo.fecha?.valor ?? null;
+      if (campo === 'establecimiento') p.nota = String(nuevo.establecimiento?.valor ?? '').slice(0, 60);
+    }
+  } else {
+    _ultimo.propuesta = logica.propuestaDeGasto(nuevo, hoy());
+  }
+  announce('Listo, cambiaste el dato.');
+  _cerrarEdicion(campo);
 }
 
 /** LEC.4c: los fijos por pagar, para pagar uno con lo que dice el recibo. */
@@ -791,6 +849,8 @@ export function initDocumentos() {
   registrarAccion('escanear-pegar', () => _pintarPegar());
   registrarAccion('escanear-pegar-copiado', _pegarCopiado);
   registrarAccion('escanear-copiar-texto', _copiarTextoLeido);
+  registrarAccion('escanear-editar', _editarDato);
+  registrarAccion('escanear-editar-cancelar', () => _cerrarEdicion(_ultimo?.editando));
   // ADR 242: contarle a Finko el gasto, con la voz o con el teclado.
   registrarAccion('dictar-abrir', _abrirDictado);
   registrarAccion('escanear-dictar', _volverADictar);
@@ -804,6 +864,25 @@ export function initDocumentos() {
     if (input?.matches?.('[data-escaner-guardar-al-registrar]') && _ultimo) _ultimo.guardarAlRegistrar = input.checked;
     if (input?.matches?.('[data-escaner-cambio-otra-cuenta]') && _ultimo) _ultimo.cambioAOtraCuenta = input.checked;
   });
+  overlay.addEventListener('submit', (e) => {
+    const form = e.target?.closest?.('form[data-escaner-editar]');
+    if (!form) return;
+    e.preventDefault();
+    _guardarDato(form);
+  });
+  overlay.addEventListener('keydown', (e) => {
+    const form = e.target?.closest?.('form[data-escaner-editar]');
+    if (!form || e.isComposing) return;
+    // Una sola casilla: Enter es "Listo" (en las hojas, `ui/teclado.js` no envía).
+    if (e.key === 'Enter') { e.preventDefault(); _guardarDato(form); return; }
+    if (e.key !== 'Escape') return;
+    // Escape cierra la casilla, no la hoja: en captura, antes que los
+    // manejadores de la hoja (que preguntan si cerrar con cambios).
+    // Sin preventDefault, Chrome además lo toma como el atrás (CloseWatcher).
+    e.preventDefault();
+    e.stopPropagation();
+    _cerrarEdicion(_ultimo?.editando);
+  }, { capture: true });
   // LEC.5b: antes de que `registrar-abrir` (en document) cierre la hoja.
   overlay.addEventListener('click', (e) => {
     const boton = e.target?.closest?.('[data-escaner-registra]');

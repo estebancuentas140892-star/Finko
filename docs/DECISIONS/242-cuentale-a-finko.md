@@ -1,6 +1,6 @@
 # ADR 242 - Cuéntale a Finko: anotar un gasto diciéndolo
 
-**Estado:** Aceptada y aplicada (2026-12-19, SW v984), sobre la hoja del lector ([ADR 228](228-lector-de-documentos-en-el-telefono.md)) y la misma puerta que los mensajes del banco ([ADR 231](231-los-pagos-que-avisa-tu-banco.md)).
+**Estado:** Aceptada y aplicada (2026-12-19, SW v987), sobre la hoja del lector ([ADR 228](228-lector-de-documentos-en-el-telefono.md)) y la misma puerta que los mensajes del banco ([ADR 231](231-los-pagos-que-avisa-tu-banco.md)).
 **Fecha:** 2026-12-19
 **Autores:** pedido de la persona dueña del proyecto ("activar el micrófono, decirle algo como: ayer salí con mi mamá a comprar en el supermercado y gasté un total de 120000 pesos, y que Finko categorice y realice una colilla sin necesidad de copiar todo manualmente"; quiere solo servicios gratuitos); Claude Opus 5.5 (análisis e implementación).
 **Relación:** **Usa** la hoja de resultado y sus destinos (gasto, pago de un fijo, abono a una deuda, ingreso), `categoriaDelComercio()`, `propuestaDeIngreso()` y `gastoYaAnotado()` del ADR 231. No toca el ADN.
