@@ -68,6 +68,29 @@ test.describe('MCD.1a - la vista de Mis cuentas (ADR 210 D1)', () => {
     await expect(page.locator('#lista-ingresos .ingreso-fijo__corto')).toHaveText('Llega el 28 · a Bancolombia');
   });
 
+  test('el ojo del encabezado tapa los saldos de Mis cuentas al tocarlo (ADR 166)', async ({ page }) => {
+    // Bug: el ojo del teléfono se encendía y la sección no se repintaba, así
+    // que el total, las cuentas y el ingreso seguían a la vista.
+    await sembrar(page, ESTADO());
+    await page.goto('/#tesoreria');
+    await expect(page.locator('#sec-tesoreria.active')).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('.hero-tesoreria__valor')).toHaveText('$3.175.000');
+
+    const ojo = page.locator('#sec-tesoreria > .section__header [data-action="bloque-saldo-visibilidad"]');
+    await ojo.tap();
+    await expect(ojo).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.hero-tesoreria__valor')).toHaveText('$••••••');
+    await expect(page.locator('.hero-tesoreria__parte-v')).toHaveText(['••••', '••••']);
+    await expect(page.locator('#lista-tesoreria')).not.toContainText('$2.400.000');
+    await expect(page.locator('#sec-tesoreria')).not.toContainText('$3.200.000');
+    await expect(page.locator('#sec-tesoreria')).not.toContainText('$680.000');
+
+    // Tocarlo de nuevo los vuelve a mostrar.
+    await ojo.tap();
+    await expect(ojo).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('.hero-tesoreria__valor')).toHaveText('$3.175.000');
+  });
+
   test('"Transferir o retirar" abre "¿A dónde fue el dinero?" y "+ Agregar cuenta", la hoja de agregar', async ({ page }) => {
     await sembrar(page, ESTADO());
     await page.goto('/#tesoreria');

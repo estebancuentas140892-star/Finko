@@ -14,7 +14,7 @@
  *   lupa y el ojo; sin frase ni primario espejo (crear es el botón central).
  */
 
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import {
   LENTES_BLOQUE_GASTOS,
   htmlBloqueGastos,
@@ -39,6 +39,7 @@ import { EventBus, S } from '../../modules/core/state.js';
 import {
   mesBloque, navegarMesBloque, irAMesActualBloque,
   prefijoMesBloque, rangoMesBloque, etiquetaMesBloque, etiquetaCortaMesBloque, esMesActualBloque,
+  vigilarCambioDeMes,
 } from '../../modules/infra/mes-bloque.js';
 
 const HOY = '2026-08-15';
@@ -114,6 +115,54 @@ describe('mes-bloque', () => {
     const { anio, mes } = mesBloque();
     navegarMesBloque((2028 - anio) * 12 + (1 - mes));
     expect(rangoMesBloque().hasta).toBe('2028-02-29');
+  });
+});
+
+describe('mes-bloque: el mes nuevo llega solo (MES.1, ADR 235 D2 y D3)', () => {
+  afterEach(() => { vi.useRealTimers(); irAMesActualBloque(); });
+
+  it('con la app abierta del 30 de noviembre al 1 de diciembre, el reloj pasa a diciembre', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 10, 30, 22, 0));
+    irAMesActualBloque();
+    expect(prefijoMesBloque()).toBe('2026-11');
+    vi.setSystemTime(new Date(2026, 11, 1, 7, 0));
+    expect(prefijoMesBloque()).toBe('2026-12');
+    expect(esMesActualBloque()).toBe(true);
+  });
+
+  it('un mes elegido a mano se respeta mientras el calendario siga en el mismo mes', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 10, 10));
+    irAMesActualBloque();
+    navegarMesBloque(-2);
+    vi.setSystemTime(new Date(2026, 10, 20));
+    expect(prefijoMesBloque()).toBe('2026-09');
+    vi.setSystemTime(new Date(2026, 11, 2));
+    expect(prefijoMesBloque()).toBe('2026-12');
+  });
+
+  it('vigilarCambioDeMes() repinta al volver a la vista en otro mes, y solo entonces', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 10, 30, 22, 0));
+    const repintar = vi.fn();
+    const doc = new globalThis.EventTarget();
+    doc.visibilityState = 'visible';
+    doc.defaultView = null;
+    vigilarCambioDeMes(repintar, doc);
+
+    doc.dispatchEvent(new Event('visibilitychange'));
+    expect(repintar).not.toHaveBeenCalled();
+
+    vi.setSystemTime(new Date(2026, 11, 1, 7, 0));
+    doc.visibilityState = 'hidden';
+    doc.dispatchEvent(new Event('visibilitychange'));
+    expect(repintar).not.toHaveBeenCalled();
+
+    doc.visibilityState = 'visible';
+    doc.dispatchEvent(new Event('visibilitychange'));
+    doc.dispatchEvent(new Event('visibilitychange'));
+    expect(repintar).toHaveBeenCalledTimes(1);
   });
 });
 

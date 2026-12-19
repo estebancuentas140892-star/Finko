@@ -59,6 +59,7 @@ export {
   salarioMinimoAlDia,
   validarIngresoPuntual,
   normalizarIngresoPuntual,
+  puntualesDelMes,
 } from './logic/ingresos.js';
 
 export {
