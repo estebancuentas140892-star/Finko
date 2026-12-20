@@ -30,6 +30,8 @@ Lo comprado a cuotas con la tarjeta sigue siendo un gasto que va con la tarjeta 
 
 ### D2. La colilla del apartado y su factura
 
+> 2026-12-20: superada en parte por el [ADR 248](248-de-lo-dicho-a-la-factura-en-un-paso.md): el botón de la colilla se toca solo y la factura sale de una vez.
+
 La hoja dice "Finko lo anota como *Gasto fijo nuevo*" y muestra la colilla de ese apartado (lo que pide su formulario; lo que no se dijo dice "Finko te lo pregunta"). Su botón ("Crear el gasto fijo", "Crear la deuda", "Crear el ingreso fijo", "Pagar Arriendo", "Abonar a Davivienda") abre el formulario de siempre con lo entendido puesto. En el teléfono abre en la **primera pregunta sin respuesta** o, con todo respondido, **en la factura**, donde cada casilla se toca para cambiarla (`data-preguntas-inicio="pendiente"`, `ui/preguntas.js`). Nada se guarda sin confirmar.
 
 Debajo, **"¿Va en otro lado?"** lista los demás apartados (el pago de un fijo y el abono, solo si hay a cuál) y "Escribir a mano". Elegir otro cambia la colilla y el botón sin volver a dictar.

@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-20. Última tarea cerrada: en Android, "Hablar" pide el permiso del micrófono.
+> Revisado: 2026-12-20. Última tarea cerrada: DIC.5, de lo dicho a la factura en un paso.
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,7 +13,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7722/7722 (2026-12-20) |
+| Tests unitarios + integración | 7728/7728 (2026-12-20) |
 | Tests E2E | 998/999 (2026-12-19); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -25,8 +25,11 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**DIC.5, de lo dicho a la factura en un paso - 2026-12-20**
+Lo dicho abre de una vez la factura del apartado ([ADR 248](DECISIONS/248-de-lo-dicho-a-la-factura-en-un-paso.md)). SW v1004.
+
 **PRU.1, lo que salió al probar en el iPhone - 2026-12-20**
-El aviso de instalar ya no tapa las hojas, la factura de EPM dicha ofrece el fijo, el último pago no va antes del primero y el dólar se repinta en Ajustes. SW v1002.
+Aviso de instalar, factura de EPM dicha, último pago y dólar en Ajustes. SW v1002.
 
 **"Hablar" ya usa el micrófono - 2026-12-20**
 `Permissions-Policy` ahora deja el micrófono a Finko (`microphone=(self)`), y si la voz responde `not-allowed` Finko pide el permiso con `getUserMedia` ([ADR 242](DECISIONS/242-cuentale-a-finko.md)). SW v1003.
@@ -36,9 +39,6 @@ El aviso de instalar ya no tapa las hojas, la factura de EPM dicha ofrece el fij
 
 **CUO.2, la cuota baja cuando terminas una compra - 2026-12-20**
 Al pagar la última cuota, Finko baja la cuota de la tarjeta y lo avisa en Novedades ([ADR 247](DECISIONS/247-la-cuota-baja-cuando-terminas-una-compra.md)). SW v999.
-
-**NIV.2b, cada nivel con lo suyo - 2026-12-20**
-Principiante sin estrategia de deudas y en pesos; Avanzado sin consejos ([ADR 230](DECISIONS/230-niveles-de-experiencia.md) D13 y D14). SW v998.
 
 ---
 

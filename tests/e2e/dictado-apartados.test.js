@@ -4,8 +4,8 @@
  *
  * Cubre:
  * - Fijos: el botón central abre la voz con la pista de la pestaña; lo
- *   dicho arma la colilla del gasto fijo y "Crear el gasto fijo" abre su
- *   formulario lleno. Nada se guarda sin confirmar.
+ *   dicho abre de una vez la factura del gasto fijo (ADR 248 D1). Nada se
+ *   guarda sin confirmar; cerrarla devuelve la colilla (ADR 248 D2).
  * - Ingresos: "Cuéntaselo a Finko" lleva el sueldo dicho a la factura del
  *   ingreso fijo, con todo respondido: se guarda desde ahí.
  * - Una deuda con una persona abre en lo primero que falta.
@@ -24,7 +24,12 @@ async function decir(page, texto) {
   await expect(hoja.locator('[data-escaner-estado="dictar"]')).toBeVisible();
   await hoja.locator('#escaner-dictado').fill(texto);
   await hoja.locator('[data-escaner-form-dictado] [type="submit"]').click();
-  const resultado = hoja.locator('[data-escaner-estado="resultado"]');
+}
+
+/** ADR 248 D2: cerrar la factura sin guardar devuelve la colilla. */
+async function volverALaColilla(page, factura) {
+  await page.locator(`${factura} .modal__close`).click();
+  const resultado = page.locator('#modal-escaner[data-open] [data-escaner-estado="resultado"]');
   await expect(resultado).toBeVisible();
   return resultado;
 }
@@ -36,7 +41,10 @@ test.describe('Cuéntale a Finko en cada apartado (ADR 243)', () => {
     await page.waitForSelector('#sec-compromisos.active', { timeout: 10_000 });
     await page.click('.nav-item--registrar');
     await expect(page.locator('#modal-escaner-title')).toHaveText('Nuevo gasto fijo');
-    const resultado = await decir(page, 'Pago el arriendo, 1.200.000 pesos el 5 de cada mes');
+    await decir(page, 'Pago el arriendo, 1.200.000 pesos el 5 de cada mes');
+    // ADR 248 D1: la factura del gasto fijo sale sin pasar por la colilla.
+    await expect(page.locator('#modal-gasto-fijo[data-open]')).toHaveCount(1);
+    const resultado = await volverALaColilla(page, '#modal-gasto-fijo');
     await expect(resultado).toHaveAttribute('data-apartado', 'nuevo-fijo');
     await expect(resultado.locator('.escaner__apartado')).toContainText('Gasto fijo nuevo');
     await expect(resultado.locator('.escaner__total-valor')).toHaveText('$1.200.000');
@@ -63,9 +71,7 @@ test.describe('Cuéntale a Finko en cada apartado (ADR 243)', () => {
     await page.waitForSelector('#sec-tesoreria.active', { timeout: 10_000 });
     await page.locator('[data-action="dictar-abrir"][data-contexto="ingreso"]').first().click();
     await expect(page.locator('#modal-escaner-title')).toHaveText('Nuevo ingreso');
-    const resultado = await decir(page, 'me pagan el sueldo de 3 millones cada mes el 30');
-    await expect(resultado).toHaveAttribute('data-apartado', 'ingreso-fijo');
-    await resultado.locator('[data-escaner-registra][data-target-action="nuevo-ingreso"]').click();
+    await decir(page, 'me pagan el sueldo de 3 millones cada mes el 30');
     const form = page.locator('#modal-ingreso[data-open] #form-ingreso');
     await expect(form).toBeVisible();
     await expect(form.locator('[name="monto"]')).toHaveValue('3.000.000');
@@ -79,16 +85,19 @@ test.describe('Cuéntale a Finko en cada apartado (ADR 243)', () => {
     await page.goto('/#gast');
     await page.waitForSelector('#sec-gast.active', { timeout: 10_000 });
     await page.click('.nav-item--registrar');
-    const resultado = await decir(page, 'le debo a mi mamá 500 mil');
+    await decir(page, 'le debo a mi mamá 500 mil');
+    await expect(page.locator('#modal-compromiso[data-open]')).toHaveCount(1);
+    const resultado = await volverALaColilla(page, '#modal-compromiso');
     await expect(resultado).toHaveAttribute('data-apartado', 'nueva-deuda');
     await expect(resultado.locator('.escaner__campo', { hasText: 'Con' }).first()).toContainText('Mamá');
 
+    // Elegir otro apartado abre su factura (ADR 248 D1); cerrarla, la colilla de ese apartado.
     await resultado.locator('[data-action="dictar-apartado"][data-apartado="gasto"]').click();
-    await expect(resultado).toHaveAttribute('data-apartado', 'gasto');
-    await expect(resultado.locator('[data-escaner-registra][data-target-action="nuevo-gasto"]')).toBeVisible();
-    await resultado.locator('[data-action="dictar-apartado"][data-apartado="nueva-deuda"]').click();
+    await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(1);
+    const deGasto = await volverALaColilla(page, '#modal-gasto');
+    await expect(deGasto).toHaveAttribute('data-apartado', 'gasto');
+    await deGasto.locator('[data-action="dictar-apartado"][data-apartado="nueva-deuda"]').click();
 
-    await resultado.locator('[data-target-action="comp-nueva-deuda-con-datos"]').click();
     const form = page.locator('#modal-compromiso[data-open] #form-compromiso');
     await expect(form).toBeVisible();
     await expect(form.locator('[name="descripcion"]')).toHaveValue('Mamá');

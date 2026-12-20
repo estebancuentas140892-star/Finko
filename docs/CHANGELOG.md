@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(documentos): DIC.5, de lo dicho a la factura en un paso · 2026-12-20
+
+[ADR 248](DECISIONS/248-de-lo-dicho-a-la-factura-en-un-paso.md), ficha [documentos](contexto/documentos.md). Al probarlo, la colilla y la factura del formulario se sentían como dos formularios con los mismos datos.
+- Lo dicho abre de una vez la factura del apartado (o "Pago de X"); ahí se cambia lo que haga falta y se guarda. Elegir otro apartado también abre su factura.
+- La colilla se queda si hay un aviso (ya lo anotaste, cuotas sin tarjeta) y vuelve si la factura se cierra sin guardar, con "Decirlo otra vez" y "¿Va en otro lado?".
+- La pregunta de necesidad o deseo del gasto sigue (ADR 162 D2): es un toque dentro de la factura.
+- Tests: 2 unitarios ajustados en `apartado.test.js`; E2E nuevos y ajustados en `dictado.test.js` y `dictado-apartados.test.js`. SW v1004.
+
 ### fix(documentos): en Android, "Hablar" pide el permiso del micrófono · 2026-12-20
 
 [ADR 242](DECISIONS/242-cuentale-a-finko.md), ficha [documentos](contexto/documentos.md). En Android el aviso seguía saliendo con `microphone=(self)` ya publicado.

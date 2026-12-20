@@ -32,7 +32,7 @@ Registrar suma "Cuéntale a Finko", primera fila de la lista del escáner. Abre 
 - **Nota:** el lugar ("Supermercado", "Éxito") o lo que se compró ("Transporte", "Comida"), con la compañía ("con mi mamá"), hasta 60 caracteres.
 - **Dinero que entra** ("me pagaron", "recibí", "me consignaron"), si no se dice "gasté" o "pagué": el destino es el ingreso.
 
-La hoja muestra la colilla (valor, fecha, categoría y nota) y los mismos destinos del ADR 231. **Nada se guarda sin confirmar en el formulario.** Lo dicho no se guarda.
+La hoja muestra la colilla (valor, fecha, categoría y nota) y los mismos destinos del ADR 231. (2026-12-20: la colilla ya no es un paso antes del formulario, ver [ADR 248](248-de-lo-dicho-a-la-factura-en-un-paso.md).) **Nada se guarda sin confirmar en el formulario.** Lo dicho no se guarda.
 
 ### D4. La voz es la puerta del gasto nuevo (2026-12-19, DIC.1b)
 
