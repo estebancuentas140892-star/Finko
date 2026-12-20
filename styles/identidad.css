@@ -7293,6 +7293,13 @@ body:not(.light-theme) .cov__fill {
     grid-template-columns: 1fr 1fr;
     gap: 2px;
   }
+  /* ADR 230 D12: un par con una pestaña que el nivel oculta (Inversión en
+     Principiante) queda de una columna y crece la mitad: las pestañas que
+     quedan llenan el riel a partes iguales, sin hueco. */
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__par:has(> .bloque-tabs__tab[hidden]) {
+    flex-grow: 0.5;
+    grid-template-columns: 1fr;
+  }
   :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__tab {
     flex-wrap: nowrap;
     min-width: max-content;
@@ -12041,6 +12048,7 @@ body:not(.light-theme) .cov__fill {
   }
   :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs::-webkit-scrollbar { display: none; }
   :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__par { flex: 1 0 auto; }
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__par:has(> .bloque-tabs__tab[hidden]) { flex-grow: 0.5; }
   :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs[data-sigue] {
     -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
     mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);

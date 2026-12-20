@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-20. Última tarea cerrada: DIC.5b, la factura del gasto dicho abre completa.
+> Revisado: 2026-12-20. Última tarea cerrada: fix de NIV.2a, sin hueco en Ahorro.
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -25,6 +25,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**Fix NIV.2a, sin hueco en Ahorro - 2026-12-20**
+En Principiante, Fondo, Reservas y Metas llenan el riel donde estaba Inversión ([ADR 230](DECISIONS/230-niveles-de-experiencia.md) D12). SW v1007.
+
 **DIC.5 y DIC.5b, de lo dicho a la factura completa - 2026-12-20**
 Lo dicho abre la factura del apartado; la del gasto, sin preguntas ([ADR 248](DECISIONS/248-de-lo-dicho-a-la-factura-en-un-paso.md)). SW v1006.
 
@@ -36,9 +39,6 @@ Aviso de instalar, EPM dicha, último pago y dólar. SW v1002.
 
 **"Hablar" ya usa el micrófono - 2026-12-20**
 `Permissions-Policy` ahora deja el micrófono a Finko (`microphone=(self)`), y si la voz responde `not-allowed` Finko pide el permiso con `getUserMedia` ([ADR 242](DECISIONS/242-cuentale-a-finko.md)). SW v1003.
-
-**ETP.2, la pausa de cada año y el último pago al crear el fijo - 2026-12-20**
-"Repetir cada año en estas fechas" en la ficha del fijo y "Último pago" en su alta ([ADR 236](DECISIONS/236-gastos-fijos-por-etapas.md) D8 y D9). SW v1000.
 
 ---
 
