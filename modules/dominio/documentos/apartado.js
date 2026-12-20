@@ -360,11 +360,14 @@ function _cuotas(frase) {
  *   deudas?: { id: string, label: string }[],
  *   contexto?: string,
  *   tarjetas?: number,
+ *   tipoDeuda?: string,
  * }} d `fijos`: los que tienen algo por pagar este mes (`destinosPagoFijo`).
  *   `deudas`: las que tienen saldo (`destinosAbono`). `contexto`: la sección
  *   que abrió la hoja ('fijo', 'deuda', 'porpagar', 'ingreso'), la pista si la frase no
  *   dice más. `tarjetas`: cuántas tarjetas de crédito tiene (ADR 244: lo
  *   comprado a cuotas sin decir con qué va a la tarjeta si la hay).
+ *   `tipoDeuda` ('deuda-entidad' o 'deuda-personal', ADR 245 D2): lo que la
+ *   persona eligió en Deudas antes de hablar; manda sobre lo que se adivine.
  * @returns {{
  *   apartado: string,
  *   fijoId: string|null,
@@ -374,7 +377,7 @@ function _cuotas(frase) {
  *   ingresoFijo: { nombre: string, categoria: string|null, monto: number|null, frecuencia: string|null, diaPago: number|null },
  * }}
  */
-export function apartadoDelDictado({ texto, interp, fijos = [], deudas = [], contexto = '', tarjetas = 0 }) {
+export function apartadoDelDictado({ texto, interp, fijos = [], deudas = [], contexto = '', tarjetas = 0, tipoDeuda = '' }) {
   const frase = _normal(texto);
   const monto = interp?.total?.valor ?? null;
   const frecuencia = frecuenciaDicha(frase);
@@ -397,7 +400,10 @@ export function apartadoDelDictado({ texto, interp, fijos = [], deudas = [], con
   const entidad = _ENTIDADES.find(([rx]) => rx.test(frase))?.[1] ?? null;
   const otra = entidad ? null : _OTRAS_ENTIDADES.exec(frase)?.[1] ?? null;
   const relacion = _RELACION.find(([rx]) => rx.test(frase))?.[1] ?? null;
-  const conEntidad = Boolean(entidad || otra) || (!relacion && /\b(?:banco|credito|prestamo|hipoteca|leasing|a cuotas|en cuotas|\S+ cuotas)\b/.test(frase));
+  // ADR 245 D2: en Deudas la persona ya dijo si es con una entidad o con una persona.
+  const conEntidad = tipoDeuda === 'deuda-entidad' || tipoDeuda === 'deuda-personal'
+    ? tipoDeuda === 'deuda-entidad'
+    : Boolean(entidad || otra) || (!relacion && /\b(?:banco|credito|prestamo|hipoteca|leasing|a cuotas|en cuotas|\S+ cuotas)\b/.test(frase));
   const cuota = _cuota(frase);
   const cuotas = _cuotas(frase);
   const montos = interp?.total ? [interp.total.valor, ...(interp.total.alternativas ?? [])] : [];

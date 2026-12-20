@@ -93,7 +93,7 @@ test.describe('La hoja de dictar en cada ancho de teléfono', () => {
         return { pagina: document.documentElement.scrollWidth - window.innerWidth, fuera: fuera.map(el => el.className || el.tagName) };
       });
       const botones = async () => {
-        for (const alto of await page.locator('#modal-escaner .escaner__boton').evaluateAll(els => els.map(e => e.getBoundingClientRect().height))) {
+        for (const alto of await page.locator('#modal-escaner .escaner__boton:not([hidden])').evaluateAll(els => els.map(e => e.getBoundingClientRect().height))) {
           expect(alto).toBeGreaterThanOrEqual(44);
         }
       };

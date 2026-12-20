@@ -5363,6 +5363,11 @@ button.chip--gastos.chip--active {
   color: var(--fk-text-secondary);
 }
 
+/* ADR 245 D2: "¿Con quién es la deuda?" antes de hablar; cada fila lleva
+   su ícono a la izquierda y el texto ocupa el resto. */
+.escaner--elegir .registrar__destino-item > .icon:first-child { flex: none; color: var(--fk-accent); }
+.escaner--elegir .registrar__destino-textos { flex: 1; }
+
 /* ADR 242: "Terminar" mientras Finko escucha; el borde late para que se
    note que el micrófono está abierto. a11y.css quita el latido con
    prefers-reduced-motion. */

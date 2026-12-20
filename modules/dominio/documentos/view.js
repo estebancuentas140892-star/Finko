@@ -513,7 +513,7 @@ function _htmlHallado(interp, editando = null) {
  * @param {{ cuentas?: number, cambioAOtraCuenta?: boolean }} [opciones]
  * @returns {string}
  */
-function _htmlRegistrarGasto(p, { cuentas = 0, cambioAOtraCuenta = false } = {}) {
+function _htmlRegistrarGasto(p, { cuentas = 0, cambioAOtraCuenta = false, primario = true } = {}) {
   if (!p) return '';
   // LEC.7: el cambio solo se puede pasar si hay otra cuenta adonde llevarlo.
   const cambio = p.cambio > 0 && cuentas > 1;
@@ -524,10 +524,10 @@ function _htmlRegistrarGasto(p, { cuentas = 0, cambioAOtraCuenta = false } = {})
     cambio ? `data-cambio="${esc(String(p.cambio))}"` : '',
   ].filter(Boolean).join(' ');
   return `${cambio ? htmlCasillaCambio(p.cambio, cambioAOtraCuenta) : ''}
-        <button class="btn btn-primary escaner__boton" type="button" data-action="registrar-abrir" data-target-action="nuevo-gasto" data-escaner-registra ${datos}>
+        <button class="btn ${primario ? 'btn-primary' : 'btn-secondary'} escaner__boton" type="button" data-action="registrar-abrir" data-target-action="nuevo-gasto" data-escaner-registra ${datos}>
           ${icon('plus')}<span>Registrar como gasto</span>
-        </button>
-        <p class="escaner__nota">Revisas los datos y nada se guarda hasta que confirmes.</p>`;
+        </button>${primario ? `
+        <p class="escaner__nota">Revisas los datos y nada se guarda hasta que confirmes.</p>` : ''}`;
 }
 
 /** Los datos del recibo que viajan al formulario de destino; la cuenta, solo si un mensaje del banco la dijo. */
@@ -654,9 +654,65 @@ export function htmlRevisarFijo({ propuesta, fijo, mes, fecha }) {
 }
 
 /**
+ * Si lo leído es una cuenta que se paga cada mes (ADR 245 D3): una cuenta
+ * de servicios ("pague hasta", "referencia de pago") o una empresa del
+ * catálogo con categoría de gasto fijo (EPM, Claro, Netflix).
+ * @param {import('./logic.js').Interpretacion|null} interp
+ * @param {{ marca?: string|null }|null} nuevoFijo
+ * @returns {boolean}
+ */
+export function pareceFijo(interp, nuevoFijo) {
+  return interp?.tipo === 'cuenta' || Boolean(nuevoFijo?.marca);
+}
+
+/**
+ * Los botones de un recibo leído, en el orden de la sección (ADR 245 D3).
+ * Cada sección pone primero lo suyo:
+ * - Fijos (o una cuenta que se paga cada mes, desde cualquier sección que no
+ *   sea Deudas): el pago del fijo de esa empresa o "Crear el gasto fijo";
+ *   "Registrar como gasto" queda de segundo.
+ * - Deudas: "Es un abono a una deuda", si hay a cuál.
+ * - Lo demás (Gastos): "Registrar como gasto".
+ * El primero es el único `btn-primary`.
+ */
+function _accionesDelRecibo({ propuesta, contexto = '', interpretacion, nuevoFijo, fijoDeLaCuenta, fijos = 0, deudas = 0, cuentas = 0, cambioAOtraCuenta = false }) {
+  if (!propuesta) return '';
+  const enDeudas = String(contexto).startsWith('deuda');
+  const boton = (primero, html) => html.replace('class="btn btn-secondary', `class="btn ${primero ? 'btn-primary' : 'btn-secondary'}`);
+  const pagoFijo = fijoDeLaCuenta ? `
+        <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-revisar-fijo" data-id="${esc(fijoDeLaCuenta.id)}">
+          ${icon('recurring')}<span>Es el pago de ${esc(fijoDeLaCuenta.label)}${fijoDeLaCuenta.empresa && !_mismoNombre(fijoDeLaCuenta.empresa, fijoDeLaCuenta.label) ? ` (${esc(fijoDeLaCuenta.empresa)})` : ''}</span>
+        </button>` : fijos > 0 ? `
+        <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-elegir-fijo">
+          ${icon('recurring')}<span>Es el pago de un gasto fijo</span>
+        </button>` : '';
+  const crearFijo = nuevoFijo && !fijoDeLaCuenta ? `
+        <button class="btn btn-secondary escaner__boton" type="button" data-action="registrar-abrir" data-target-action="comp-nuevo-fijo-con-datos" ${_datos(nuevoFijo)}>
+          ${icon('recurring')}<span>${nuevoFijo.marca ? `Crear el gasto fijo de ${esc(nuevoFijo.nombre)}` : 'Crear un gasto fijo con esto'}</span>
+        </button>` : '';
+  const abono = deudas > 0 ? `
+        <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-elegir-deuda">
+          ${icon('deudas')}<span>Es un abono a una deuda</span>
+        </button>` : '';
+  const fijoPrimero = !enDeudas && (contexto === 'fijo' || pareceFijo(interpretacion, nuevoFijo)) && Boolean(pagoFijo || crearFijo);
+  if (fijoPrimero) {
+    // El pago del fijo de la empresa manda; si no, crear el fijo va antes que elegir uno.
+    const [primero, segundo] = fijoDeLaCuenta ? [pagoFijo, ''] : crearFijo ? [crearFijo, pagoFijo] : [pagoFijo, ''];
+    return `${boton(true, primero)}
+        <p class="escaner__nota">Revisas los datos y nada se guarda hasta que confirmes.</p>${segundo}${_htmlRegistrarGasto(propuesta, { cuentas, cambioAOtraCuenta, primario: false })}${abono}`;
+  }
+  if (enDeudas && abono) {
+    return `${boton(true, abono)}
+        <p class="escaner__nota">Revisas los datos y nada se guarda hasta que confirmes.</p>${_htmlRegistrarGasto(propuesta, { cuentas, cambioAOtraCuenta, primario: false })}${pagoFijo}${crearFijo}`;
+  }
+  return `${_htmlRegistrarGasto(propuesta, { cuentas, cambioAOtraCuenta })}${pagoFijo}${abono}${crearFijo}`;
+}
+
+/**
  * Estado resultado: lo que Finko encontró y el texto leído, plegado. Sin
- * interpretación (o si no encontró nada), el texto queda abierto. Con una
- * propuesta de gasto, "Registrar como gasto" va primero.
+ * interpretación (o si no encontró nada), el texto queda abierto. El orden
+ * de los botones depende de dónde se abrió y de lo leído (ADR 245 D3, ver
+ * `_accionesDelRecibo`).
  * @param {{
  *   lectura: import('./motor.js').Lectura,
  *   interpretacion?: import('./logic.js').Interpretacion|null,
@@ -672,10 +728,11 @@ export function htmlRevisarFijo({ propuesta, fijo, mes, fecha }) {
  *   D6): la casilla "Guardar también el documento", marcada por defecto.
  *   `nuevoFijo` (DIC.3): "Crear un gasto fijo con esto". `fijoDeLaCuenta`:
  *   el fijo de la empresa que cobra (la cuenta de Claro y su fijo); su pago
- *   va directo y no se ofrece crear otro.
+ *   va directo y no se ofrece crear otro. `contexto`: la sección que abrió
+ *   la hoja ('', 'fijo', 'deuda-entidad', ...).
  * @returns {string}
  */
-export function htmlResultado({ lectura, interpretacion = null, propuesta = null, deudas = 0, fijos = 0, cuentas = 0, guardarAlRegistrar = true, cambioAOtraCuenta = false, editando = null, nuevoFijo = null, fijoDeLaCuenta = null }) {
+export function htmlResultado({ lectura, interpretacion = null, propuesta = null, deudas = 0, fijos = 0, cuentas = 0, guardarAlRegistrar = true, cambioAOtraCuenta = false, editando = null, nuevoFijo = null, fijoDeLaCuenta = null, contexto = '' }) {
   const avisos = avisosDeLectura(lectura);
   const htmlAvisos = avisos.length
     ? `<ul class="escaner__avisos" role="list">${avisos.map(a => `<li>${esc(a)}</li>`).join('')}</ul>`
@@ -693,19 +750,7 @@ export function htmlResultado({ lectura, interpretacion = null, propuesta = null
         <pre class="escaner__pre" tabindex="0">${esc(texto || 'Sin texto')}</pre>${texto ? `
         ${BOTON_COPIAR_TEXTO}` : ''}
       </details>
-      <div class="escaner__acciones">${propuesta ? htmlCasillaGuardar(guardarAlRegistrar) : ''}${_htmlRegistrarGasto(propuesta, { cuentas, cambioAOtraCuenta })}${propuesta && fijoDeLaCuenta ? `
-        <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-revisar-fijo" data-id="${esc(fijoDeLaCuenta.id)}">
-          ${icon('recurring')}<span>Es el pago de ${esc(fijoDeLaCuenta.label)}${fijoDeLaCuenta.empresa && !_mismoNombre(fijoDeLaCuenta.empresa, fijoDeLaCuenta.label) ? ` (${esc(fijoDeLaCuenta.empresa)})` : ''}</span>
-        </button>` : propuesta && fijos > 0 ? `
-        <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-elegir-fijo">
-          ${icon('recurring')}<span>Es el pago de un gasto fijo</span>
-        </button>` : ''}${propuesta && deudas > 0 ? `
-        <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-elegir-deuda">
-          ${icon('deudas')}<span>Es un abono a una deuda</span>
-        </button>` : ''}${propuesta && nuevoFijo && !fijoDeLaCuenta ? `
-        <button class="btn btn-secondary escaner__boton" type="button" data-action="registrar-abrir" data-target-action="comp-nuevo-fijo-con-datos" ${_datos(nuevoFijo)}>
-          ${icon('recurring')}<span>${nuevoFijo.marca ? `Crear el gasto fijo de ${esc(nuevoFijo.nombre)}` : 'Crear un gasto fijo con esto'}</span>
-        </button>` : ''}
+      <div class="escaner__acciones">${propuesta ? htmlCasillaGuardar(guardarAlRegistrar) : ''}${_accionesDelRecibo({ propuesta, contexto, interpretacion, nuevoFijo, fijoDeLaCuenta, fijos, deudas, cuentas, cambioAOtraCuenta })}
         <button class="btn ${propuesta ? 'btn-secondary' : 'btn-primary'} escaner__boton" type="button" data-action="escanear-guardar">
           ${icon('archive')}<span data-escaner-guardar-texto>${propuesta ? 'Solo guardar el documento' : 'Guardar el documento'}</span>
         </button>
@@ -1015,50 +1060,112 @@ export function htmlResultadoMensaje({ texto, interpretacion, propuesta = null, 
 export const DICTAR_SEGUN = Object.freeze({
   '': {
     titulo: 'Registrar un gasto',
-    lead: 'Cuéntale a Finko qué pasó con tu dinero: cuánto, en qué y cuándo. Finko lo entiende en tu teléfono, lo pone en su lugar (un gasto, un gasto fijo, una deuda o un ingreso) y arma la colilla para que la revises.',
-    ejemplo: 'Ej. Ayer gasté 120.000 pesos en el supermercado con mi mamá',
+    lead: 'Cuéntale a Finko qué pasó con tu dinero: cuánto, en qué y cuándo. Finko lo pone en su lugar y arma la colilla para que la revises.',
+    ejemplo: 'Toca "Hablar" y di, por ejemplo:\n"Ayer gasté 120.000 pesos en el supermercado"',
     rotulo: 'Lo que gastaste',
   },
   fijo: {
     titulo: 'Nuevo gasto fijo',
     lead: 'Cuéntale a Finko qué pagas, cuánto y cada cuánto. Finko arma el gasto fijo para que lo revises.',
-    ejemplo: 'Ej. Pago Netflix 45.000 pesos cada mes, el 15',
+    ejemplo: 'Toca "Hablar" y di, por ejemplo:\n"Pago Netflix 45.000 pesos cada mes, el 15"',
     rotulo: 'Tu gasto fijo',
   },
   porpagar: {
     titulo: 'Agregar a Por pagar',
     lead: 'Cuéntale a Finko qué pagas cada mes o qué debes: cuánto, a quién y cuándo. Finko lo pone en su lugar y lo arma para que lo revises.',
-    ejemplo: 'Ej. Pago 1.200.000 de arriendo el 5 de cada mes',
+    ejemplo: 'Toca "Hablar" y di, por ejemplo:\n"Pago 1.200.000 de arriendo el 5 de cada mes"',
     rotulo: 'Lo que pagas o debes',
   },
   deuda: {
     titulo: 'Nueva deuda',
     lead: 'Cuéntale a Finko con quién es, cuánto debes y cuánto pagas. Finko arma la deuda para que la revises.',
-    ejemplo: 'Ej. Le debo 2 millones a Bancolombia y pago 200.000 el 5 de cada mes',
+    ejemplo: 'Toca "Hablar" y di, por ejemplo:\n"Le debo 2 millones a Bancolombia y pago 200.000 el 5 de cada mes"',
+    rotulo: 'Tu deuda',
+  },
+  'deuda-entidad': {
+    titulo: 'Deuda con una entidad',
+    lead: 'Cuéntale a Finko con qué entidad es, cuánto debes y cuánto pagas. Finko arma la deuda para que la revises.',
+    ejemplo: 'Toca "Hablar" y di, por ejemplo:\n"Le debo 2 millones a Bancolombia y pago 200.000 el 5 de cada mes"',
+    rotulo: 'Tu deuda',
+  },
+  'deuda-personal': {
+    titulo: 'Deuda con una persona',
+    lead: 'Cuéntale a Finko a quién le debes, cuánto y cómo le vas a pagar. Finko arma la deuda para que la revises.',
+    ejemplo: 'Toca "Hablar" y di, por ejemplo:\n"Le debo 500.000 a mi mamá y le pago 100.000 cada mes"',
     rotulo: 'Tu deuda',
   },
   ingreso: {
     titulo: 'Nuevo ingreso',
     lead: 'Cuéntale a Finko qué te pagan, cuánto y cuándo. Finko arma el ingreso para que lo revises.',
-    ejemplo: 'Ej. Me pagan el sueldo de 3 millones cada 30',
+    ejemplo: 'Toca "Hablar" y di, por ejemplo:\n"Me pagan el sueldo de 3 millones cada 30"',
     rotulo: 'Tu ingreso',
   },
 });
 
 /**
- * Estado "dictar": el recuadro donde queda lo que la persona dice. Es la
- * puerta del gasto nuevo (ADR 242 D4) y, desde DIC.3 (ADR 243), la de
- * Fijos, Deudas e Ingresos: debajo, "Escanear un recibo" y el enlace
- * "Escribir a mano", que abre el formulario de siempre de esa sección
- * (`aMano`). Con `microfono`, el botón "Hablar" usa el reconocimiento de voz
- * del navegador; sin él (o si el teléfono no lo deja), el micrófono del
- * teclado escribe en el mismo recuadro. `escuchando` cambia el botón a
- * "Terminar".
- * @param {{ texto?: string, aviso?: string, microfono?: boolean, escuchando?: boolean, contexto?: string, aMano?: string }} d
+ * Lo que se pregunta antes de hablar en las secciones que reúnen cosas
+ * distintas (ADR 245 D2): en Deudas, si es con una entidad o con una
+ * persona; en Por pagar, también si es un gasto fijo. La respuesta da la
+ * pista de la hoja, su ejemplo y el formulario de "Escribir a mano".
+ */
+export const PREGUNTA_ANTES = Object.freeze({
+  deuda: {
+    pregunta: '¿Con quién es la deuda?',
+    opciones: ['deuda-entidad', 'deuda-personal'],
+  },
+  porpagar: {
+    pregunta: '¿Qué vas a agregar?',
+    opciones: ['fijo', 'deuda-entidad', 'deuda-personal'],
+  },
+});
+
+const _OPCION_ANTES = Object.freeze({
+  'fijo': { nombre: 'Un gasto fijo', desc: 'Lo pagas cada mes o cada cierto tiempo', icono: 'recurring' },
+  'deuda-entidad': { nombre: 'Con una entidad', desc: 'Un banco, una tarjeta, Sistecrédito, una cooperativa', icono: 'deudas' },
+  'deuda-personal': { nombre: 'Con una persona', desc: 'Un familiar, un amigo, la tienda del barrio', icono: 'personales' },
+});
+
+/**
+ * Estado "antes de dictar" (ADR 245 D2): la pregunta de la sección, con una
+ * fila por respuesta. Tocar una lleva a "dictar" con esa pista.
+ * @param {{ contexto: string }} d
  * @returns {string}
  */
-export function htmlDictar({ texto = '', aviso = '', microfono = false, escuchando = false, contexto = '', aMano = 'nuevo-gasto' } = {}) {
+export function htmlAntesDeDictar({ contexto }) {
+  const p = PREGUNTA_ANTES[contexto] ?? PREGUNTA_ANTES.deuda;
+  return `
+    <div class="escaner escaner--elegir" data-escaner-estado="antes-de-dictar" data-contexto="${esc(contexto)}">
+      <p class="escaner__lead"><strong>${esc(p.pregunta)}</strong></p>
+      <ul class="registrar__destino-lista escaner__destinos" role="list">${p.opciones.map(o => `
+        <li>
+          <button class="registrar__destino-item registrar__destino-item--opcion" type="button" data-action="dictar-elegir-tipo" data-tipo="${esc(o)}">
+            ${icon(_OPCION_ANTES[o].icono)}
+            <span class="registrar__destino-textos">
+              <span class="registrar__destino-nombre">${esc(_OPCION_ANTES[o].nombre)}</span>
+              <span class="registrar__destino-desc">${esc(_OPCION_ANTES[o].desc)}</span>
+            </span>
+            ${icon('chevron-right', 'icon registrar__fila-flecha')}
+          </button>
+        </li>`).join('')}
+      </ul>
+    </div>`;
+}
+
+/**
+ * Estado "dictar": el recuadro donde queda lo que la persona dice. Es la
+ * puerta del gasto nuevo (ADR 242 D4) y, desde DIC.3 (ADR 243), la de
+ * Fijos, Deudas e Ingresos. ADR 245 D1: las tres formas de contarlo son los
+ * botones grandes, "Hablar", "Escanear un recibo" y "Pegar un mensaje";
+ * "Escribir a mano" (`aMano`, con `aManoTipo` si la sección ya dijo cuál) es
+ * el enlace de abajo. Al terminar de hablar Finko lee solo; "Listo" aparece
+ * únicamente cuando hay texto escrito con el teclado (o con su micrófono,
+ * donde el del navegador no está). `escuchando` cambia "Hablar" a "Terminar".
+ * @param {{ texto?: string, aviso?: string, microfono?: boolean, escuchando?: boolean, contexto?: string, aMano?: string, aManoTipo?: string }} d
+ * @returns {string}
+ */
+export function htmlDictar({ texto = '', aviso = '', microfono = false, escuchando = false, contexto = '', aMano = 'nuevo-gasto', aManoTipo = '' } = {}) {
   const dice = DICTAR_SEGUN[contexto] ?? DICTAR_SEGUN[''];
+  const ejemplo = microfono ? dice.ejemplo : dice.ejemplo.replace('Toca "Hablar" y di', 'Escribe o dicta con el teclado');
   const hablar = microfono ? `
           <button class="btn ${escuchando ? 'btn-secondary escaner__boton--escuchando' : 'btn-primary'} escaner__boton" type="button" data-action="dictar-escuchar" aria-pressed="${escuchando}">
             ${icon('micro')}<span>${escuchando ? 'Terminar' : 'Hablar'}</span>
@@ -1069,20 +1176,28 @@ export function htmlDictar({ texto = '', aviso = '', microfono = false, escuchan
       <form class="escaner__mensaje" data-escaner-form-dictado novalidate>
         <label class="sr-only" for="escaner-dictado">${esc(dice.rotulo)}</label>
         <textarea id="escaner-dictado" name="dictado" class="input escaner__recuadro" rows="4" maxlength="500"
-                  placeholder="${esc(dice.ejemplo)}">${esc(texto)}</textarea>
+                  placeholder="${esc(ejemplo)}">${esc(texto)}</textarea>
         <p class="escaner__nota" data-escaner-estado-voz role="status">${esc(aviso || (escuchando ? 'Te escucho…' : ''))}</p>
-        <p class="escaner__nota">${microfono ? 'También puedes' : 'Toca el recuadro y usa'} el micrófono de tu teclado para dictarlo.</p>
-        <div class="escaner__acciones">${hablar}
-          <button class="btn ${microfono ? 'btn-secondary' : 'btn-primary'} escaner__boton" type="submit">${contexto ? 'Revisar' : 'Revisar el gasto'}</button>
-        </div>
+        <button class="btn btn-primary escaner__boton" type="submit" data-escaner-listo${texto.trim() ? '' : ' hidden'}>${icon('check')}<span>Listo</span></button>${microfono ? '' : `
+        <p class="escaner__nota">Toca el recuadro y usa el micrófono de tu teclado para dictarlo.</p>`}
       </form>
-      <div class="escaner__acciones escaner__otras">
-        <button class="btn btn-secondary escaner__boton" type="button" data-action="dictar-escanear">
+      <div class="escaner__acciones">${hablar}
+        <button class="btn ${microfono ? 'btn-secondary' : 'btn-primary'} escaner__boton" type="button" data-action="dictar-escanear">
           ${icon('camara')}<span>Escanear un recibo</span>
         </button>
-        <button class="btn btn-ghost escaner__enlace" type="button" data-action="registrar-abrir" data-target-action="${esc(aMano)}" data-escaner-a-mano>Escribir a mano</button>
+        <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-pegar">
+          ${icon('nota')}<span>Pegar un mensaje</span>
+        </button>
+      </div>
+      <div class="escaner__acciones escaner__otras">
+        ${_aMano(aMano, aManoTipo)}
       </div>
     </div>`;
+}
+
+/** "Escribir a mano": el formulario de siempre de la sección (y su tipo, si ya se eligió). */
+function _aMano(aMano, aManoTipo = '') {
+  return `<button class="btn btn-ghost escaner__enlace" type="button" data-action="registrar-abrir" data-target-action="${esc(aMano)}"${aManoTipo ? ` data-tipo="${esc(aManoTipo)}"` : ''} data-escaner-a-mano>Escribir a mano</button>`;
 }
 
 /** Cómo se llama cada apartado (DIC.3, ADR 243; los decide `apartado.js`). */
@@ -1261,11 +1376,12 @@ function _colillaDelApartado({ apartado, analisis, propuesta, ingreso, fijo, deu
  *   deuda?: { id: string, label: string }|null,
  *   otros?: string[],
  *   aMano?: string,
+ *   aManoTipo?: string,
  * }} d `apartado`: el que está a la vista (el que eligió Finko o la persona).
  *   `fijo` y `deuda`: los nombrados en la frase. `otros`: los demás apartados.
  * @returns {string}
  */
-export function htmlResultadoDictado({ texto, interpretacion, propuesta = null, ingreso = null, repetido = null, deudas = 0, fijos = 0, analisis = null, apartado = '', fijo = null, deuda = null, otros = [], aMano = 'nuevo-gasto' }) {
+export function htmlResultadoDictado({ texto, interpretacion, propuesta = null, ingreso = null, repetido = null, deudas = 0, fijos = 0, analisis = null, apartado = '', fijo = null, deuda = null, otros = [], aMano = 'nuevo-gasto', aManoTipo = '' }) {
   const interp = interpretacion;
   const elegido = apartado || (interp?.sentido === 'entra' ? 'ingreso' : 'gasto');
   const entra = elegido === 'ingreso' || elegido === 'ingreso-fijo';
@@ -1342,7 +1458,7 @@ export function htmlResultadoDictado({ texto, interpretacion, propuesta = null, 
         <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-dictar">
           ${icon('micro')}<span>Decirlo otra vez</span>
         </button>
-        <button class="btn btn-ghost escaner__enlace" type="button" data-action="registrar-abrir" data-target-action="${esc(aMano)}" data-escaner-a-mano>Escribir a mano</button>
+        ${_aMano(aMano, aManoTipo)}
       </div>${otrasOpciones}
     </div>`;
 }

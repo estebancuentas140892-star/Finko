@@ -213,6 +213,18 @@ describe('htmlDictar() y htmlResultadoDictado()', () => {
     expect(aMano.textContent).toBe('Escribir a mano');
   });
 
+  it('ADR 245 D1: hablar, escanear y pegar un mensaje son los botones; "Listo" solo con texto', () => {
+    const con = div(htmlDictar({ microfono: true }));
+    const botones = [...con.querySelectorAll('.escaner__acciones:not(.escaner__otras) .escaner__boton')].map(b => b.dataset.action);
+    expect(botones).toEqual(['dictar-escuchar', 'dictar-escanear', 'escanear-pegar']);
+    expect(con.textContent).not.toContain('Revisar');
+    expect(con.querySelector('[data-escaner-listo]').hidden).toBe(true);
+    expect(con.querySelector('#escaner-dictado').placeholder).toContain('Toca "Hablar" y di, por ejemplo:');
+    expect(div(htmlDictar({ microfono: true, texto: 'gasté 5 mil' })).querySelector('[data-escaner-listo]').hidden).toBe(false);
+    // Sin el micrófono del navegador, el ejemplo invita a escribir o dictar con el teclado.
+    expect(div(htmlDictar({ microfono: false })).querySelector('#escaner-dictado').placeholder).toContain('Escribe o dicta con el teclado');
+  });
+
   it('el texto y el aviso se escapan', () => {
     const d = div(htmlDictar({ texto: '<b>x</b>', aviso: '<i>y</i>' }));
     expect(d.querySelector('textarea').value).toBe('<b>x</b>');
