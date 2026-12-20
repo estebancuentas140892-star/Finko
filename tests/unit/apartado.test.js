@@ -324,6 +324,36 @@ describe('el escáner y la cuenta de una empresa con su gasto fijo', () => {
     expect(crear.dataset.marca).toBe('claro');
     expect(d.querySelector('[data-action="escanear-elegir-fijo"]')).not.toBeNull();
   });
+
+  // ADR 245 D3: cada sección pone primero lo suyo.
+  const primero = d => d.querySelector('.escaner__acciones .btn-primary');
+
+  it('una cuenta de servicios leída desde Gastos pone primero el gasto fijo', () => {
+    const d = div(htmlResultado(base));
+    expect(primero(d).dataset.targetAction).toBe('comp-nuevo-fijo-con-datos');
+    expect(d.querySelector('[data-target-action="nuevo-gasto"]').classList.contains('btn-secondary')).toBe(true);
+    expect(d.querySelectorAll('.escaner__acciones .btn-primary')).toHaveLength(1);
+  });
+
+  it('con su fijo guardado, su pago va primero', () => {
+    const d = div(htmlResultado({ ...base, fijoDeLaCuenta: { id: 'f2', label: 'Internet', empresa: 'Claro' } }));
+    expect(primero(d).dataset.action).toBe('escanear-revisar-fijo');
+  });
+
+  it('un recibo del supermercado desde Gastos sigue con "Registrar como gasto" primero', () => {
+    const d = div(htmlResultado({ ...base, interpretacion: { tipo: 'factura', total: { valor: 95_000, confianza: 'alta' } }, nuevoFijo: { ...base.nuevoFijo, marca: null, categoria: null, nombre: 'Éxito' } }));
+    expect(primero(d).dataset.targetAction).toBe('nuevo-gasto');
+  });
+
+  it('desde Fijos, "Crear un gasto fijo con esto" va primero aunque no sea una cuenta', () => {
+    const d = div(htmlResultado({ ...base, contexto: 'fijo', interpretacion: { tipo: 'factura', total: { valor: 95_000, confianza: 'alta' } }, nuevoFijo: { ...base.nuevoFijo, marca: null } }));
+    expect(primero(d).dataset.targetAction).toBe('comp-nuevo-fijo-con-datos');
+  });
+
+  it('desde Deudas, el abono va primero', () => {
+    const d = div(htmlResultado({ ...base, contexto: 'deuda-entidad', deudas: 1 }));
+    expect(primero(d).dataset.action).toBe('escanear-elegir-deuda');
+  });
 });
 
 describe('el camino entero: de lo dicho a cada formulario, sin guardar nada', () => {
@@ -453,15 +483,47 @@ describe('el camino entero: de lo dicho a cada formulario, sin guardar nada', ()
     expect(hoja.querySelector('[data-target-action="nuevo-gasto"]')).not.toBeNull();
   });
 
-  it('"Agregar" de Por pagar abre la hoja; "Escribir a mano" el formulario de siempre', () => {
+  it('"Agregar" de Por pagar pregunta qué es; "Escribir a mano" abre el formulario de esa respuesta', () => {
     const boton = document.createElement('button');
     boton.dataset.action = 'comp-elegir-tipo-nuevo';
     tocar(boton);
     const hoja = document.getElementById('modal-escaner');
     expect(hoja.hasAttribute('data-open')).toBe(true);
-    expect(hoja.querySelector('[data-escaner-estado="dictar"]').dataset.contexto).toBe('porpagar');
+    const antes = hoja.querySelector('[data-escaner-estado="antes-de-dictar"]');
+    expect(antes.dataset.contexto).toBe('porpagar');
+    expect([...antes.querySelectorAll('[data-action="dictar-elegir-tipo"]')].map(b => b.dataset.tipo))
+      .toEqual(['fijo', 'deuda-entidad', 'deuda-personal']);
+    tocar(antes.querySelector('[data-tipo="deuda-personal"]'));
+    expect(hoja.querySelector('[data-escaner-estado="dictar"]').dataset.contexto).toBe('deuda-personal');
+    expect(document.getElementById('modal-escaner-title').textContent).toBe('Deuda con una persona');
     tocar(hoja.querySelector('[data-escaner-a-mano]'));
     expect(hoja.hasAttribute('data-open')).toBe(false);
-    expect(document.getElementById('modal-compromiso-tipo').hasAttribute('data-open')).toBe(true);
+    const deuda = document.getElementById('modal-compromiso');
+    expect(deuda.hasAttribute('data-open')).toBe(true);
+    expect(deuda.querySelector('#form-compromiso [name="tipo"]').value).toBe('deuda-personal');
+    expect(S.compromisos).toHaveLength(0);
+  });
+
+  it('Deudas pregunta primero con quién es; lo dicho después ya es de ese tipo (ADR 245 D2)', async () => {
+    EventBus.emit('dictado:abrir', { contexto: 'deuda', aMano: 'comp-elegir-tipo-nuevo-mano' });
+    const hoja = document.getElementById('modal-escaner');
+    const antes = hoja.querySelector('[data-escaner-estado="antes-de-dictar"]');
+    expect(antes.textContent).toContain('¿Con quién es la deuda?');
+    expect([...antes.querySelectorAll('[data-action="dictar-elegir-tipo"]')].map(b => b.dataset.tipo))
+      .toEqual(['deuda-entidad', 'deuda-personal']);
+    // Sin la respuesta todavía no hay voz ni escáner.
+    expect(hoja.querySelector('[data-action="dictar-escanear"]')).toBeNull();
+    tocar(antes.querySelector('[data-tipo="deuda-entidad"]'));
+    expect(hoja.querySelector('[data-action="dictar-escanear"]')).not.toBeNull();
+    expect(hoja.querySelector('#escaner-dictado').placeholder).toContain('Bancolombia');
+    expect(hoja.querySelector('[data-escaner-listo]').hidden).toBe(true);
+    hoja.querySelector('#escaner-dictado').value = 'debo 2 millones y pago 200 mil el 5';
+    hoja.querySelector('#escaner-dictado').dispatchEvent(new Event('input', { bubbles: true }));
+    expect(hoja.querySelector('[data-escaner-listo]').hidden).toBe(false);
+    enviar(hoja.querySelector('[data-escaner-form-dictado]'));
+    await vi.waitFor(() => expect(hoja.querySelector('[data-escaner-estado="resultado"]')).not.toBeNull());
+    expect(hoja.querySelector('[data-escaner-estado="resultado"]').dataset.apartado).toBe('nueva-deuda');
+    expect(hoja.querySelector('[data-target-action="comp-nueva-deuda-con-datos"]').dataset.tipo).toBe('deuda-entidad');
+    expect(hoja.querySelector('[data-escaner-a-mano]').dataset.tipo).toBe('deuda-entidad');
   });
 });

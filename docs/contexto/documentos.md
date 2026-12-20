@@ -133,9 +133,9 @@
 
 ## Cuéntale a Finko: lo dicho, en su apartado
 
-- **Objetivo**          : anotar un gasto diciéndolo ("ayer gasté 120.000 pesos en el supermercado con mi mamá"): Finko saca el valor, la fecha, la categoría y la nota, y lo pone en su apartado (gasto, pago de un fijo, abono, gasto fijo nuevo, deuda nueva, ingreso o ingreso fijo), que abre su formulario lleno, en la factura ([ADR 242](../DECISIONS/242-cuentale-a-finko.md), [ADR 243](../DECISIONS/243-cuentale-a-finko-en-cada-apartado.md)). Reglas en el teléfono, sin IA; lo dicho no se guarda.
-- **Estado actual**     : aplicado (DIC.1, DIC.1b, DIC.3). "Hablar" con la API de voz del navegador donde exista; el micrófono del teclado siempre. Puerta de Gastos, Por pagar (Fijos y Deudas) e Ingresos. Reconoce la empresa que cobra (Claro, EPM, Tigo) y la lleva a su fijo.
-- **Verificado contra** : commit de DIC.3 (2026-12-20).
+- **Objetivo**          : anotar un gasto diciéndolo ("ayer gasté 120.000 pesos en el supermercado con mi mamá"): Finko saca el valor, la fecha, la categoría y la nota, y lo pone en su apartado (gasto, pago de un fijo, abono, gasto fijo nuevo, deuda nueva, ingreso o ingreso fijo), que abre su formulario lleno, en la factura ([ADR 242](../DECISIONS/242-cuentale-a-finko.md), [ADR 243](../DECISIONS/243-cuentale-a-finko-en-cada-apartado.md), [ADR 245](../DECISIONS/245-cada-apartado-con-su-forma.md)). Reglas en el teléfono, sin IA; lo dicho no se guarda.
+- **Estado actual**     : aplicado (DIC.1, DIC.1b, DIC.3, DIC.4). Tres botones: "Hablar" (API de voz del navegador donde exista), "Escanear un recibo" y "Pegar un mensaje"; "Listo" solo con texto escrito; "Escribir a mano" al final. Deudas y Por pagar preguntan antes qué es (entidad, persona o fijo). Puerta de Gastos, Por pagar (Fijos y Deudas) e Ingresos. Reconoce la empresa que cobra (Claro, EPM, Tigo) y la lleva a su fijo.
+- **Verificado contra** : commit de DIC.4 (2026-12-20).
 
 **Dónde vive**
 
@@ -143,6 +143,8 @@
 |---|---|---|
 | Entrada (D4) | `index.html`; `documentos/view.js` | `gasto-elegir-forma`: "Registrar gasto" de `#sec-gast` (y el botón central) y la teja `data-kind="gasto"` de Registrar; debajo de `htmlDictar()`, `dictar-escanear` y `[data-escaner-a-mano]` (al formulario) |
 | Entrada de Por pagar e Ingresos (ADR 243 D3) | `compromisos/index.js`; `tesoreria/views/ingresos.js`; `documentos/index.js` | `_elegirTipoNuevo()` emite `dictado:abrir` (`contexto` y `aMano: 'comp-elegir-tipo-nuevo-mano'`); `dictar-abrir` con `data-contexto="ingreso"` en `renderAltasIngreso()` y el vacío; `_puerta`, `DICTAR_SEGUN` (view.js) |
+| La pregunta antes de hablar (ADR 245 D2) | `documentos/view.js`, `index.js`, `apartado.js` | `PREGUNTA_ANTES`, `htmlAntesDeDictar()`, `dictar-elegir-tipo` (`_elegirTipoDictado()`); `_puerta.aManoTipo` a `comp-elegir-tipo-nuevo-ir`; `apartadoDelDictado({ tipoDeuda })` |
+| El orden del escáner por sección (ADR 245 D3) | `documentos/view.js` | `_accionesDelRecibo()`, `pareceFijo()`; `htmlResultado({ contexto })` con `_puerta.contexto` |
 | Recuadro y "Hablar" | `documentos/view.js`, `index.js` | `htmlDictar()`, `_pintarDictar()`, `_alternarEscucha()` (`_Reconocedor()`, `_AVISO_VOZ`, `_soltarMicrofono()`), `[data-escaner-form-dictado]` |
 | Entender lo dicho (puro) | `documentos/dictado.js` | `interpretarDictado()`: `_numeros()` (palabras y cifras, `_MULTIPLOS`, `_sigueElNumero()`), `_monto()`, `_fecha()`, `_lugar()`, `_compania()`, `_CATEGORIA_POR_PALABRA`; `propuestaDelDictado()` |
 | El apartado (puro) | `documentos/apartado.js` | `apartadoDelDictado()` (el orden de D1), `otrosApartados()`, `frecuenciaDicha()`, `diaDicho()`, `fijoDicho()` (`_FIJO_POR_PALABRA`), `nombradoEnLaFrase()`, `_DEBE`, `_ENTIDADES`, `_RELACION`, `_persona()`, `_cuota()`; `fijoDelDocumento()` (D4); `valoresDichos()` en `dictado.js` |
@@ -158,7 +160,8 @@
 - En el iPhone instalado, la API puede responder `service-not-allowed`: la hoja manda al teclado, no reintenta.
 - "Escribir a mano" (en "dictar" y en el resultado) lleva el mismo `data-target-action` que el botón de crear: para el botón del resultado usar `[data-escaner-registra]`.
 - `_nuevaDeudaConDatos()` llena el formulario antes de `abrirModal()`: el armazón de preguntas se monta al abrir y calcula "pendiente" con lo puesto. Llenarlo después lo abre en la primera pregunta.
-- La pista de la pestaña sale de `filtroDeLente()`: en Deudas, la voz no sabe qué puerta (entidad o persona) se ve; la decide lo dicho, y "Escribir a mano" sí respeta la puerta.
+- La pista de la pestaña sale de `filtroDeLente()`. En Deudas y Por pagar la hoja pregunta el tipo antes de hablar (ADR 245 D2): `_puerta.contexto` queda en `deuda-entidad`, `deuda-personal` o `fijo`; a `apartadoDelDictado()` llega como `contexto: 'deuda'` más `tipoDeuda`.
+- "Listo" se muestra con el evento `input` del recuadro: lo que escribe "Hablar" no lo dispara (la voz lee sola al terminar).
 - Las entidades de `_ENTIDADES` duplican `ENTIDADES_DEUDA` (compromisos) para no importar el dominio: una entidad nueva va en los dos.
 - La persona de una deuda se reconoce con "mi" o con mayúscula: dicho en minúscula ("le debo a juan") queda sin nombre y el formulario lo pregunta.
 - "Claro" dicho cuenta como la empresa solo con `_CLARO_EMPRESA` ("la de Claro", "pagué Claro"); sin eso, la palabra se quita antes de buscar el fijo por nombre. Una empresa nueva con nombre de palabra común necesita la misma regla.
@@ -166,4 +169,4 @@
 
 **Cambios pendientes**: verlo en un iPhone y un Android reales; varios gastos en una frase; afinar las palabras de categoría y de apartado con frases reales; unir el documento escaneado al gasto fijo creado con él.
 
-**Cambios realizados**: 2026-12-19 DIC.1: Cuéntale a Finko. 2026-12-19 DIC.1b: la voz es la puerta del gasto nuevo. 2026-12-20 DIC.3: cada apartado y su factura, y la empresa que cobra (detalle en CHANGELOG).
+**Cambios realizados**: 2026-12-19 DIC.1: Cuéntale a Finko. 2026-12-19 DIC.1b: la voz es la puerta del gasto nuevo. 2026-12-20 DIC.3: cada apartado y su factura, y la empresa que cobra. 2026-12-20 DIC.4: cada apartado con su forma (detalle en CHANGELOG).

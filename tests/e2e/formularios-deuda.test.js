@@ -56,7 +56,8 @@ test.describe('ADR 207 D1 y D2: desde la pestaña, directo al formulario', () =>
     const registrar = page.locator('.nav-item--registrar');
     await expect(registrar).toHaveAttribute('aria-label', 'Agregar deuda con una entidad');
     await registrar.click();
-    // DIC.3 (ADR 243 D3): primero "Cuéntale a Finko"; a mano, la puerta que se ve.
+    // ADR 245 D2: primero "¿Con quién es la deuda?"; luego "Cuéntale a Finko" y, a mano, ese formulario.
+    await page.click('#modal-escaner[data-open] [data-action="dictar-elegir-tipo"][data-tipo="deuda-entidad"]');
     await page.click('#modal-escaner[data-open] [data-escaner-a-mano]');
     const hoja = page.locator('#modal-compromiso[data-open]');
     await expect(hoja.locator('.modal__title')).toHaveText('Deuda con una entidad');
@@ -71,6 +72,7 @@ test.describe('ADR 207 D1 y D2: desde la pestaña, directo al formulario', () =>
     await page.locator('.deudas-puerta').nth(1).click();
     await expect(registrar).toHaveAttribute('aria-label', 'Agregar deuda con una persona');
     await registrar.click();
+    await page.click('#modal-escaner[data-open] [data-action="dictar-elegir-tipo"][data-tipo="deuda-personal"]');
     await page.click('#modal-escaner[data-open] [data-escaner-a-mano]');
     await expect(hoja.locator('.modal__title')).toHaveText('Deuda con una persona');
     await expect(hoja.locator('.papel .factura__tipo')).toHaveText('Deuda personal');
@@ -79,18 +81,18 @@ test.describe('ADR 207 D1 y D2: desde la pestaña, directo al formulario', () =>
     await expect(hoja.locator('.papel .deuda-escribe__k')).toHaveText('¿A quién le debes?');
   });
 
-  test('sin deudas no hay puerta: Registrar pregunta "¿Con quién es?" y sigue por el nombre', async ({ page }) => {
+  test('sin deudas no hay puerta: Registrar pregunta "¿Con quién es la deuda?" y sigue por el nombre', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
     await page.goto('/#deudas');
     await expect(page.locator('#sec-compromisos .deudas-vacio')).toBeVisible({ timeout: 10_000 });
     await page.locator('.nav-item--registrar').click();
+    // ADR 245 D2: la hoja de Finko pregunta antes de la voz y del escáner.
+    const antes = page.locator('#modal-escaner[data-open] [data-escaner-estado="antes-de-dictar"]');
+    await expect(antes).toContainText('¿Con quién es la deuda?');
+    await antes.locator('[data-tipo="deuda-personal"]').click();
+    await expect(page.locator('#modal-escaner-title')).toHaveText('Deuda con una persona');
     await page.click('#modal-escaner[data-open] [data-escaner-a-mano]');
     const hoja = page.locator('#modal-compromiso[data-open]');
-    await expect(hoja.locator('[data-preguntas-t]')).toHaveText('¿Con quién es?');
-    await expect(hoja.locator('.modal__title')).toHaveText('Nueva deuda');
-    // El papel llega con el tipo elegido.
-    await expect(hoja.locator('.papel-zona')).toBeHidden();
-    await hoja.locator('[data-tipo="deuda-personal"]').click();
     await expect(hoja.locator('.modal__title')).toHaveText('Deuda con una persona');
     await expect(hoja.locator('#form-compromiso')).toHaveAttribute('data-pregunta-actual', 'nombre');
     await expect(hoja.locator('.papel-zona')).toBeVisible();

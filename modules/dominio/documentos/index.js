@@ -45,7 +45,7 @@ import { guardarAdjunto, listarAdjuntos, leerAdjunto, borrarAdjunto, vincularAdj
 import {
   htmlInicioEscaner, htmlAntesDeElegir, htmlLeyendo, htmlResultado, htmlElegirDeuda, htmlElegirFijo, htmlRevisarFijo, fechaDelPagoFijo,
   htmlErrorEscaner, textoDeProgreso, porcentajeDeProgreso, htmlPegarMensaje, htmlResultadoMensaje,
-  htmlDictar, htmlResultadoDictado, DICTAR_SEGUN,
+  htmlDictar, htmlResultadoDictado, DICTAR_SEGUN, htmlAntesDeDictar, PREGUNTA_ANTES,
   htmlBotonDocumentos, htmlAvisoGuardar, htmlGuardado, htmlDocumentos, htmlDocumento, datosParaGuardar, nombreDelDocumento,
   htmlDocumentoAusente, MENSAJES_GUARDAR,
 } from './view.js';
@@ -173,7 +173,7 @@ function _pintarResultado({ foco = true } = {}) {
     const deuda = a?.deudaId ? destinosAbono(S.compromisos).find(x => x.id === a.deudaId) ?? null : null;
     const otros = _apartadoListo?.otrosApartados(_ultimo.apartado, cuantos) ?? [];
     _pintar(htmlResultadoDictado({
-      ..._ultimo, texto: _ultimo.lectura.texto, ...cuantos, fijo, deuda, otros, aMano: _puerta.aMano,
+      ..._ultimo, texto: _ultimo.lectura.texto, ...cuantos, fijo, deuda, otros, aMano: _puerta.aMano, aManoTipo: _puerta.aManoTipo,
     }), { foco });
     return;
   }
@@ -183,6 +183,7 @@ function _pintarResultado({ foco = true } = {}) {
   }
   _pintar(htmlResultado({
     ..._ultimo, ...cuantos, cuentas: _cuentasActivas(), nuevoFijo: _ultimo.nuevoFijo ?? null, fijoDeLaCuenta: _ultimo.fijoDeLaCuenta ?? null,
+    contexto: _puerta.contexto,
     guardarAlRegistrar: _ultimo.guardarAlRegistrar !== false, cambioAOtraCuenta: _ultimo.cambioAOtraCuenta === true,
   }), { foco });
 }
@@ -343,7 +344,7 @@ function _titulo(texto) {
 function _abrir() {
   const overlay = _overlay();
   if (!overlay) return;
-  _puerta = { contexto: '', aMano: 'nuevo-gasto' };
+  _puerta = { contexto: '', aMano: 'nuevo-gasto', aManoTipo: '' };
   _cancelar();
   _titulo('Escanear un recibo');
   _pintarInicio({ foco: false });
@@ -756,7 +757,7 @@ function _soltarMicrofono() {
  * La sección que abrió la hoja de dictar (DIC.3, ADR 243 D3): su pista y el
  * formulario de "Escribir a mano". Sin sección, la del gasto nuevo.
  */
-let _puerta = { contexto: '', aMano: 'nuevo-gasto' };
+let _puerta = { contexto: '', aMano: 'nuevo-gasto', aManoTipo: '' };
 
 /** Estado "dictar", con el recuadro y "Hablar" si el navegador sabe escuchar. */
 function _pintarDictar({ texto = '', aviso = '', foco = true, escuchando = false } = {}) {
@@ -778,11 +779,31 @@ function _abrirDictado(el) {
   _puerta = {
     contexto: contexto in DICTAR_SEGUN ? contexto : '',
     aMano: el?.dataset?.aMano || 'nuevo-gasto',
+    aManoTipo: '',
   };
-  _pintarDictar({ foco: false });
+  // ADR 245 D2: Deudas y Por pagar preguntan primero qué es; luego, la voz.
+  if (_puerta.contexto in PREGUNTA_ANTES) {
+    _cancelar();
+    _titulo(DICTAR_SEGUN[_puerta.contexto].titulo);
+    _pintar(htmlAntesDeDictar({ contexto: _puerta.contexto }), { foco: false });
+  } else {
+    _pintarDictar({ foco: false });
+  }
   // DIC.3: el escáner y la vuelta a dictar se cargan con la hoja.
   _cargarApartado().catch(() => {});
   abrirModal(overlay);
+}
+
+/**
+ * La respuesta a "¿Con quién es la deuda?" (o "¿Qué vas a agregar?"): la
+ * hoja pasa a "dictar" con esa pista, y "Escribir a mano" abre el formulario
+ * de ese tipo (ADR 245 D2).
+ */
+function _elegirTipoDictado(el) {
+  const tipo = el?.dataset?.tipo ?? '';
+  if (!(tipo in DICTAR_SEGUN) || tipo in PREGUNTA_ANTES) return;
+  _puerta = { contexto: tipo, aMano: 'comp-elegir-tipo-nuevo-ir', aManoTipo: tipo };
+  _pintarDictar({ foco: false });
 }
 
 /** "Escanear un recibo" desde "dictar": el inicio del escáner con su título. */
@@ -909,7 +930,8 @@ async function _leerDictado(texto) {
       interp: tarjeta ? { ...interpretacion, conTarjeta: true } : interpretacion,
       fijos: _fijos(),
       deudas: destinosAbono(S.compromisos),
-      contexto: _puerta.contexto,
+      contexto: _puerta.contexto.startsWith('deuda') ? 'deuda' : _puerta.contexto,
+      tipoDeuda: _puerta.contexto.startsWith('deuda-') ? _puerta.contexto : '',
       tarjetas: _tarjetas().length,
     });
     // La empresa dicha ("la de Claro") queda en la nota del gasto si no hay otra.
@@ -967,6 +989,7 @@ export function initDocumentos() {
   // `data-a-mano`), como "Cuéntaselo a Finko" en los ingresos.
   registrarAccion('dictar-abrir', _abrirDictado);
   registrarAccion('dictar-escanear', _dictarEscanear);
+  registrarAccion('dictar-elegir-tipo', _elegirTipoDictado);
   // DIC.3 (ADR 243): "¿Va en otro lado?" cambia el apartado de lo dicho, y
   // Fijos, Deudas e Ingresos abren la hoja con su pista (ningún dominio
   // importa a otro: llegan por el bus).
@@ -1029,6 +1052,11 @@ export function initDocumentos() {
   });
   overlay.addEventListener('input', (e) => {
     if (e.target?.matches?.('[data-escaner-monto-fijo]')) _alCorregirValor(e.target);
+    // ADR 245 D1: "Listo" solo cuando hay algo escrito en el recuadro.
+    if (e.target?.matches?.('#escaner-dictado')) {
+      const listo = _cuerpo()?.querySelector('[data-escaner-listo]');
+      if (listo) listo.hidden = !e.target.value.trim();
+    }
   });
   // Cerrar la hoja (la ✕, deslizar, Escape o el atrás) suelta la lectura en
   // curso: no se sigue gastando batería en algo que ya nadie mira.
