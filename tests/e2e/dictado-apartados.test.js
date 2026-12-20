@@ -8,7 +8,8 @@
  *   guarda sin confirmar; cerrarla devuelve la colilla (ADR 248 D2).
  * - Ingresos: "Cuéntaselo a Finko" lleva el sueldo dicho a la factura del
  *   ingreso fijo, con todo respondido: se guarda desde ahí.
- * - Una deuda con una persona abre en lo primero que falta.
+ * - Una deuda con una persona abre en su factura, con "Cuando pueda"
+ *   puesto (ADR 253 D2), y se guarda desde ahí.
  * - "¿Va en otro lado?" cambia el apartado.
  */
 
@@ -80,7 +81,7 @@ test.describe('Cuéntale a Finko en cada apartado (ADR 243)', () => {
     expect((await leerEstado(page)).ingresos ?? []).toHaveLength(0);
   });
 
-  test('una deuda con una persona abre en lo primero que falta; "¿Va en otro lado?" cambia el apartado', async ({ page }) => {
+  test('una deuda con una persona abre en su factura, lista; "¿Va en otro lado?" cambia el apartado', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
     await page.goto('/#gast');
     await page.waitForSelector('#sec-gast.active', { timeout: 10_000 });
@@ -102,8 +103,27 @@ test.describe('Cuéntale a Finko en cada apartado (ADR 243)', () => {
     await expect(form).toBeVisible();
     await expect(form.locator('[name="descripcion"]')).toHaveValue('Mamá');
     await expect(form.locator('[name="saldoTotal"]')).toHaveValue('500.000');
-    // Falta cómo le vas a pagar: el formulario abre ahí, no desde el principio.
-    await expect(form).toHaveAttribute('data-pregunta-actual', 'como');
+    // ADR 253 D2: sin cuota ni día, "Cuando pueda": nada que preguntar, abre en la factura.
+    await expect(form.locator('[name="formaPago"]:checked')).toHaveValue('cuando');
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
     expect((await leerEstado(page)).compromisos).toHaveLength(0);
+    await form.locator('[type="submit"]').click();
+    await expect.poll(async () => (await leerEstado(page)).compromisos.length).toBe(1);
+    expect((await leerEstado(page)).compromisos[0]).toMatchObject({ tipo: 'deuda-personal', descripcion: 'Mamá', categoria: 'Familiar' });
+  });
+
+  test('ADR 253: el sueldo de cada quincena abre la factura con el 15 y el 30, sin preguntar', async ({ page }) => {
+    await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
+    await page.goto('/#tesoreria');
+    await page.waitForSelector('#sec-tesoreria.active', { timeout: 10_000 });
+    await page.locator('[data-action="dictar-abrir"][data-contexto="ingreso"]').first().click();
+    await decir(page, 'me pagan el sueldo cada quincena 1.500.000');
+    const form = page.locator('#modal-ingreso[data-open] #form-ingreso');
+    await expect(form).toBeVisible();
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+    await expect(form.locator('[name="diaPago"]')).toHaveValue('15');
+    await form.locator('[type="submit"]').click();
+    await expect.poll(async () => ((await leerEstado(page)).ingresos ?? []).length).toBe(1);
+    expect((await leerEstado(page)).ingresos[0]).toMatchObject({ categoria: 'Salario', frecuencia: 'Quincenal', monto: 1_500_000, diaPago: 15 });
   });
 });

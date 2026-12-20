@@ -72,6 +72,23 @@ export function diaDicho(frase) {
   return null;
 }
 
+/**
+ * El día de pago cuando no se dijo (ADR 253 D1): la persona no llena, solo
+ * corrige. Cada quincena es el 15 (y el 30); el sueldo y la pensión de cada
+ * mes llegan el 30 (`finDeMes`); lo demás, el día de hoy, el día en que se
+ * cuenta. Sin `hoyISO`, null.
+ * @param {string|null} frecuencia
+ * @param {string} hoyISO 'YYYY-MM-DD'.
+ * @param {{ finDeMes?: boolean }} [opciones]
+ * @returns {number|null}
+ */
+export function diaSinDecir(frecuencia, hoyISO, { finDeMes = false } = {}) {
+  if (frecuencia === 'Quincenal') return 15;
+  if (finDeMes && (!frecuencia || frecuencia === 'Mensual')) return 30;
+  const dia = /^\d{4}-\d{2}-(\d{2})$/.exec(String(hoyISO ?? ''))?.[1];
+  return dia ? Number(dia) : null;
+}
+
 // ── LO QUE SE PAGA CADA MES: EL GASTO FIJO ──────────────────────
 
 /** Las palabras de un gasto fijo, con su categoría (CATEGORIAS_AGENDA) y el nombre que lleva. */
@@ -361,6 +378,7 @@ function _cuotas(frase) {
  *   contexto?: string,
  *   tarjetas?: number,
  *   tipoDeuda?: string,
+ *   hoy?: string,
  * }} d `fijos`: los que tienen algo por pagar este mes (`destinosPagoFijo`).
  *   `deudas`: las que tienen saldo (`destinosAbono`). `contexto`: la sección
  *   que abrió la hoja ('fijo', 'deuda', 'porpagar', 'ingreso'), la pista si la frase no
@@ -368,16 +386,18 @@ function _cuotas(frase) {
  *   comprado a cuotas sin decir con qué va a la tarjeta si la hay).
  *   `tipoDeuda` ('deuda-entidad' o 'deuda-personal', ADR 245 D2): lo que la
  *   persona eligió en Deudas antes de hablar; manda sobre lo que se adivine.
+ *   `hoy` ('YYYY-MM-DD', ADR 253): lo que no se dijo sale lleno con valores
+ *   sensatos (el día, el tipo, la cuota), para corregir y no para llenar.
  * @returns {{
  *   apartado: string,
  *   fijoId: string|null,
  *   deudaId: string|null,
  *   fijo: { nombre: string, categoria: string|null, marca: string|null, monto: number|null, frecuencia: string|null, diaPago: number|null },
- *   deuda: { tipo: 'deuda-entidad'|'deuda-personal', nombre: string, entidad: string|null, entidadOtra: string, categoria: string|null, saldo: number|null, cuota: number|null, cuotas: number|null, diaPago: number|null },
+ *   deuda: { tipo: 'deuda-entidad'|'deuda-personal', nombre: string, entidad: string|null, entidadOtra: string, categoria: string|null, saldo: number|null, cuota: number|null, cuotas: number|null, diaPago: number|null, forma: 'cuota'|'cuando'|null },
  *   ingresoFijo: { nombre: string, categoria: string|null, monto: number|null, frecuencia: string|null, diaPago: number|null },
  * }}
  */
-export function apartadoDelDictado({ texto, interp, fijos = [], deudas = [], contexto = '', tarjetas = 0, tipoDeuda = '' }) {
+export function apartadoDelDictado({ texto, interp, fijos = [], deudas = [], contexto = '', tarjetas = 0, tipoDeuda = '', hoy = '' }) {
   const frase = _normal(texto);
   const monto = interp?.total?.valor ?? null;
   const frecuencia = frecuenciaDicha(frase);
@@ -404,33 +424,44 @@ export function apartadoDelDictado({ texto, interp, fijos = [], deudas = [], con
   const conEntidad = tipoDeuda === 'deuda-entidad' || tipoDeuda === 'deuda-personal'
     ? tipoDeuda === 'deuda-entidad'
     : Boolean(entidad || otra) || (!relacion && /\b(?:banco|credito|prestamo|hipoteca|leasing|a cuotas|en cuotas|\S+ cuotas)\b/.test(frase));
-  const cuota = _cuota(frase);
-  const cuotas = _cuotas(frase);
+  const cuotaDicha = _cuota(frase);
+  const cuotasDichas = _cuotas(frase);
   const montos = interp?.total ? [interp.total.valor, ...(interp.total.alternativas ?? [])] : [];
-  const sinCuota = montos.filter(v => v !== cuota);
-  const saldo = sinCuota.length ? Math.max(...sinCuota) : (cuota && cuotas ? cuota * cuotas : null);
+  const sinCuota = montos.filter(v => v !== cuotaDicha);
+  const saldo = sinCuota.length ? Math.max(...sinCuota) : (cuotaDicha && cuotasDichas ? cuotaDicha * cuotasDichas : null);
+  // ADR 253 D2: con una entidad, lo que no se dijo sale lleno para corregir:
+  // la cuota es lo que se debe entre las cuotas (12 si no se dijeron) y se
+  // paga el día de hoy. Con una persona, sin cuota ni día, "Cuando pueda".
+  const cuotas = cuotasDichas ?? (conEntidad && saldo && !cuotaDicha ? 12 : null);
+  const cuota = cuotaDicha ?? (conEntidad && saldo && cuotas ? Math.ceil(saldo / cuotas / 1000) * 1000 : null);
+  const conCuota = conEntidad || Boolean(cuotaDicha || dia);
   const deuda = {
     tipo: conEntidad ? 'deuda-entidad' : 'deuda-personal',
     nombre: conEntidad ? '' : (_persona(texto) ?? ''),
     entidad: conEntidad ? (entidad ?? (otra ? 'otra' : null)) : null,
     entidadOtra: conEntidad && otra ? _titulo(otra) : '',
     categoria: conEntidad
-      ? (_CREDITO_POR_PALABRA.find(([rx]) => rx.test(frase))?.[1] ?? null)
-      : relacion,
+      ? (_CREDITO_POR_PALABRA.find(([rx]) => rx.test(frase))?.[1] ?? 'Libre inversión')
+      : (relacion ?? 'Otro'),
     saldo,
     cuota,
     cuotas,
-    diaPago: dia,
+    diaPago: dia ?? (conCuota ? diaSinDecir('Mensual', hoy) : null),
+    forma: conEntidad ? null : (conCuota ? 'cuota' : 'cuando'),
   };
 
   // El ingreso fijo.
-  const queIngreso = _ingresoDicho(frase);
+  // ADR 253 D1: sin tipo, el sueldo (el ingreso fijo más común); sin cada
+  // cuánto, cada mes; sin día, el 15 y el 30 en la quincena y el 30 en el
+  // sueldo o la pensión de cada mes.
+  const queIngreso = _ingresoDicho(frase) ?? { categoria: 'Salario', nombre: interp?.concepto?.valor || 'Sueldo' };
+  const frecuenciaIngreso = frecuencia ?? 'Mensual';
   const ingresoFijo = {
-    nombre: queIngreso?.nombre ?? interp?.concepto?.valor ?? '',
-    categoria: queIngreso?.categoria ?? null,
+    nombre: queIngreso.nombre ?? interp?.concepto?.valor ?? '',
+    categoria: queIngreso.categoria,
     monto,
-    frecuencia,
-    diaPago: dia,
+    frecuencia: frecuenciaIngreso,
+    diaPago: dia ?? diaSinDecir(frecuenciaIngreso, hoy, { finDeMes: ['Salario', 'Pensión'].includes(queIngreso.categoria) }),
   };
 
   // La empresa nombrada ("la de Claro") da el fijo que la tiene; "claro que

@@ -254,3 +254,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 248 | [De lo dicho a la factura en un paso](248-de-lo-dicho-a-la-factura-en-un-paso.md) | Vigente (D3 cambia el 162 D2 en lo dicho) |
 | 249 | [La pantalla no se agranda con los dedos](249-la-pantalla-no-se-agranda-con-los-dedos.md) | Vigente |
 | 251 | [El teclado de Finko en cada monto: la bandeja flotante](251-el-teclado-de-finko-en-cada-monto.md) | Vigente |
+| 253 | [Finko llena y la persona corrige: lo que no se dijo sale con un valor sensato](253-finko-llena-y-la-persona-corrige.md) | Vigente (supera el 243 D2 en el ingreso fijo y la deuda dichos) |

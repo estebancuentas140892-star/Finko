@@ -1258,7 +1258,8 @@ const _mismoNombre = (a, b) => String(a ?? '').trim().toLowerCase() === String(b
 function _colillaDelApartado({ apartado, analisis, propuesta, ingreso, fijo, deuda }) {
   const fecha = d => (d?.fecha ? fechaLegible(d.fecha) : 'Hoy');
   const dia = (n, frecuencia) => (!n ? _PREGUNTA
-    : !frecuencia || frecuencia === 'Mensual' ? `El ${n} de cada mes` : `El día ${n}`);
+    : frecuencia === 'Quincenal' ? `El ${n <= 15 ? n : n - 15} y el ${n <= 15 ? n + 15 : n} de cada mes`
+      : !frecuencia || frecuencia === 'Mensual' ? `El ${n} de cada mes` : `El día ${n}`);
   const nota = '<p class="escaner__nota">Revisas los datos y nada se guarda hasta que confirmes.</p>';
   const boton = (accion, datos, icono, texto) => `
         <button class="btn btn-primary escaner__boton" type="button" data-action="registrar-abrir" data-target-action="${accion}" data-escaner-registra ${datos}>
@@ -1321,13 +1322,16 @@ function _colillaDelApartado({ apartado, analisis, propuesta, ingreso, fijo, deu
       filas: [
         ['Con', (x.tipo === 'deuda-entidad' ? entidad : x.nombre) || _PREGUNTA],
         [x.tipo === 'deuda-entidad' ? 'Qué crédito es' : 'Quién es para ti', x.categoria ?? _PREGUNTA],
-        ['Cuota', x.cuota ? f(x.cuota) : _PREGUNTA],
-        ['Día de pago', x.diaPago ? `El ${x.diaPago} de cada mes` : _PREGUNTA],
+        // ADR 253 D2: a una persona, sin cuota ni día, se le paga cuando se pueda.
+        ...(x.forma === 'cuando' ? [['Cómo le pagas', 'Cuando pueda']] : [
+          ['Cuota', x.cuota ? f(x.cuota) : _PREGUNTA],
+          ['Día de pago', x.diaPago ? `El ${x.diaPago} de cada mes` : _PREGUNTA],
+        ]),
         ...(x.cuotas ? [['Cuotas que faltan', String(x.cuotas)]] : []),
       ],
       boton: boton('comp-nueva-deuda-con-datos', _datos({
         tipo: x.tipo, nombre: x.nombre, entidad: x.entidad, 'entidad-otra': x.entidadOtra, categoria: x.categoria,
-        saldo: x.saldo, cuota: x.cuota, cuotas: x.cuotas, 'dia-pago': x.diaPago,
+        saldo: x.saldo, cuota: x.cuota, cuotas: x.cuotas, 'dia-pago': x.diaPago, forma: x.forma,
       }), 'deudas', 'Crear la deuda'),
     };
   }

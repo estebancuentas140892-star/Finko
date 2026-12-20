@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-20. Última tarea cerrada: el teclado de Finko en cada monto (ADR 251).
+> Revisado: 2026-12-20. Última tarea cerrada: Finko llena y la persona corrige (ADR 253).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,7 +13,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7736/7736 (2026-12-20) |
+| Tests unitarios + integración | 7749/7749 (2026-12-20) |
 | Tests E2E | 998/999 (2026-12-19); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Finko llena y la persona corrige - 2026-12-20**
+El ingreso fijo y la deuda dichos salen completos (quincena = 15 y 30, sueldo el 30, cuota calculada, "Cuando pueda") y abren la factura lista ([ADR 253](DECISIONS/253-finko-llena-y-la-persona-corrige.md)). SW v1011.
 
 **El teclado de Finko en cada monto - 2026-12-20**
 Los montos que todavía abrían el teclado del celular (perfil fiscal, fijo en otra moneda, reparto, filtros, estrategia) abren el de Finko en una bandeja abajo, con la hoja encima ([ADR 251](DECISIONS/251-el-teclado-de-finko-en-cada-monto.md)). SW v1009.
@@ -36,9 +39,6 @@ En Principiante, Fondo, Reservas y Metas llenan el riel donde estaba Inversión 
 
 **DIC.5 y DIC.5b, de lo dicho a la factura completa - 2026-12-20**
 Lo dicho abre la factura del apartado; la del gasto, sin preguntas ([ADR 248](DECISIONS/248-de-lo-dicho-a-la-factura-en-un-paso.md)). SW v1006.
-
-**La pantalla no se agranda con los dedos - 2026-12-20**
-Sin pellizco ni doble toque para ampliar; la lupa del sistema y "Tu letra" siguen ([ADR 249](DECISIONS/249-la-pantalla-no-se-agranda-con-los-dedos.md)). SW v1005.
 
 ---
 
