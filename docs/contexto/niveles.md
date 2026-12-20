@@ -11,8 +11,8 @@
 ## Niveles de experiencia (NIV, [ADR 230](../DECISIONS/230-niveles-de-experiencia.md))
 
 - **Objetivo**          : que cada persona vea Finko con la profundidad que le sirve, sin tres apps, sin datos distintos y sin bloquear funciones. El nivel decide qué se muestra primero, nunca qué se guarda.
-- **Estado actual**     : en evolución (tarjeta NIV). **NIV.1 cerrada (2026-12-17)**: el dato y la tabla, elegir al empezar y en Ajustes, Novedades para quien ya usaba Finko y Análisis en Principiante ("tu mes en tres respuestas"). Avanzado ve por ahora lo mismo que Intermedio y Ajustes lo dice. **NIV.2a (2026-12-20)**: Principiante no ve Inversión en la navegación salvo que ya tenga una (D12).
-- **Verificado contra** : commit de NIV.2a (2026-12-20, SW v996).
+- **Estado actual**     : en evolución (tarjeta NIV). **NIV.1 cerrada (2026-12-17)**: el dato y la tabla, elegir al empezar y en Ajustes, Novedades para quien ya usaba Finko y Análisis en Principiante ("tu mes en tres respuestas"). Avanzado ve por ahora lo mismo que Intermedio y Ajustes lo dice. **NIV.2a (2026-12-20)**: Principiante no ve Inversión en la navegación salvo que ya tenga una (D12). **NIV.2b (2026-12-20)**: Principiante sin estrategia de deudas y en pesos (D13); Avanzado sin consejos (D14).
+- **Verificado contra** : commit de NIV.2b (2026-12-20, SW v998).
 
 **Dónde vive**
 
@@ -25,6 +25,7 @@
 | Novedades para quien actualiza (D5) | `modules/core/constants.js` | `NOVEDADES_POR_VERSION[953]` "Finko a tu medida" | quien llega nuevo arranca al día y no la ve |
 | Análisis en Principiante (D7) | `modules/dominio/analisis/logic.js` / `esencial.js` / `view.js` / `index.js` | `tuMesEnTresRespuestas()`; `htmlTuMesEsencial()`, `fraseBalanceEsencial()`, `htmlVolverAEsencial()`, `verAnalisisCompleto()`; rama al inicio de `renderAnalisis()`; acciones `analisis-ver-completo` y `analisis-ver-esencial`, escucha `nivel:cambio` | CSS `.ana-esencial*` al final de `styles/components/analysis.css`, el mismo en teléfono y escritorio |
 | Lo que la navegación ofrece según el nivel (D12) | `modules/infra/nivel.js` / `modules/ui/piezas.js` | `seMuestra()`, `seOfreceLugar()`, `_CON_DATOS`, `_PIEZA_DE_LUGAR`; `sincronizarPiezas()` pone `hidden` en cada `[data-pieza]` | marcados: el enlace del sidebar (`index.html`) y la pestaña de Ahorro (`bloque-ahorro.js`); además filtran la hoja de ayuda de Ahorro (`orientacion.js`) y los accesos del asistente de distribución |
+| Lo que ve cada nivel dentro de las secciones (D13, D14) | varios | `ve('deudas-estrategia')` en `compromisos/views/estrategia.js` y el acceso de `tesoreria/views/distribucion.js`; `ve('porcentajes')` en `gastos/view.js` (leyenda y comparativo) y `compromisos/views/lista.js` (`_barraDeuda`); `ve('consejos')` en `presupuesto/view.js`, `ahorro/view.js` (`_renderNudgeTasa`), `gastos/index.js` (aviso del avance), `infra/avisos.js` (`_AVISOS_DE_CONSEJO` en `avisosDeHoy`) y la nota de la tarjeta de reparto | un consejo nuevo pregunta `ve('consejos')`; un hecho, no |
 
 **Recursos**: `S.config.nivel`; evento `nivel:cambio` (`{ nivel }`); íconos `i-ahorro`, `i-presupuesto`, `i-bar-chart`; Tino `explica`; tokens `--fk-cat-*-barra` para las barras de categoría (por la propiedad `--tramo`).
 
@@ -37,9 +38,10 @@
 - Un e2e que recorra el onboarding tiene que tocar el paso del nivel (`smoke.test.js`, `primera-cuenta-e-ingresos.test.js`).
 - "¿Cuánto te entró?" suma `S.ingresosPuntuales`: un ingreso fijo cuenta cuando queda registrado como recibido, no cuando se espera.
 
-**Cambios pendientes**: ninguno conocido fuera de la tarjeta NIV (NIV.2b a NIV.5).
+**Cambios pendientes**: ninguno conocido fuera de la tarjeta NIV (NIV.2c a NIV.5).
 
 **Cambios realizados**: 2026-12-17 NIV.1: la base, elegir el nivel y Análisis en Principiante (detalle en CHANGELOG).
 2026-12-20 NIV.2a: Inversión fuera de la navegación de Principiante.
+2026-12-20 NIV.2b: Principiante sin estrategia de deudas y en pesos; Avanzado sin consejos.
 
 **Observaciones**: el ADR 230 acota el ADR 003 en Avanzado (desde NIV.3) y reabre la nota 1 del D3 del ADR 024 (el ingreso como flujo en Análisis; en NIV.1, solo en Principiante). Respeta el ADR 087: el panel de Avanzado irá en Análisis con un enlace desde Inicio.

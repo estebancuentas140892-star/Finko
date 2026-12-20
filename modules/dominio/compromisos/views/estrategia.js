@@ -20,6 +20,7 @@ import { S } from '../../../core/state.js';
 import { esc as _esc, f } from '../../../infra/utils.js';
 import { icon } from '../../../infra/icons.js';
 import { htmlTinoSol } from '../../../infra/ilustraciones.js';
+import { ve } from '../../../infra/nivel.js';
 import { estimarSalarioMensual } from '../../../infra/financiero.js';
 import {
   filtrarDeudasPagables,
@@ -142,7 +143,8 @@ export function renderEntradaPlanSalida() {
 export function htmlEntradaPlanSalida({ sugerencia = false } = {}) {
   const pagables = filtrarDeudasPagables(S.compromisos);
   const n = pagables.length;
-  if (n < 2) return '';
+  // ADR 230 D13: el plan de salida es la estrategia; Principiante no la ve.
+  if (n < 2 || !ve('deudas-estrategia')) return '';
   if (sugerencia) {
     // GAS.13h (ADR 188 D7): una tarjeta, "Finko revisó tus deudas", que
     // lleva al plan (tu plan, comparar, cómo funciona, aplicar).
@@ -211,6 +213,11 @@ function _htmlEntradaClasica(pagables) {
 export function renderEstrategiaPago() {
   const el = document.getElementById('estrategia-pago');
   if (!el) return;
+  // ADR 230 D13: Principiante ve sus deudas, no el simulador de estrategias.
+  if (!ve('deudas-estrategia')) {
+    el.innerHTML = '';
+    return;
+  }
 
   let deudas = filtrarDeudasPagables(S.compromisos);
   if (deudas.length === 0) {
