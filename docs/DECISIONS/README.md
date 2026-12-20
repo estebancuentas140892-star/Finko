@@ -229,7 +229,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 219 | [Captura guiada: siempre hay un control abierto y una sola manera de avanzar](219-captura-guiada.md) | Vigente |
 | 220 | [Tino sin fondo en toda la app](220-tino-sin-fondo.md) | Vigente |
 | 221 | [Mostrar centavos, una opción de Configuración](221-mostrar-centavos.md) | Vigente |
-| 222 | [Gastos fijos en cualquier moneda, con la tasa del día](222-gastos-en-cualquier-moneda.md) | Vigente |
+| 222 | [Gastos fijos en cualquier moneda, con la tasa del día](222-gastos-en-cualquier-moneda.md) | Vigente (fuente del dólar cambiada por el 246) |
 | 223 | [Integraciones gratuitas: una sola puerta a internet y lo demás dentro de Finko](223-integraciones-por-una-sola-puerta.md) | Vigente |
 | 224 | [Valores al día: lo que cambia con el tiempo, sin escribirlo](224-valores-al-dia.md) | Vigente |
 | 225 | [Inflación y tasa de usura al día (reabre el ADR 004)](225-inflacion-y-usura-al-dia.md) | Propuesta o parcial |
@@ -250,3 +250,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 243 | [Cuéntale a Finko en cada apartado](243-cuentale-a-finko-en-cada-apartado.md) | Vigente |
 | 244 | [Compras a cuotas: dichas a Finko y a la vista en la tarjeta](244-compras-a-cuotas-dichas-y-a-la-vista.md) | Vigente |
 | 245 | [Cada apartado con su forma de contarle a Finko](245-cada-apartado-con-su-forma.md) | Vigente |
+| 246 | [El dólar de hoy es la TRM vigente de la Superfinanciera](246-trm-vigente-de-la-superfinanciera.md) | Vigente |

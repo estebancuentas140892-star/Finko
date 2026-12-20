@@ -2,18 +2,23 @@
  * cotizaciones.js - las tasas de cambio a pesos, en un solo lugar (MON.1,
  * ADR 222).
  *
- * Fuente: Frankfurter (api.frankfurter.dev, sin clave ni cuota). El dólar
- * sale de la TRM del Banco de la República (proveedor BANREP); las demás
+ * Fuente: el dólar sale de la TRM oficial que certifica la Superintendencia
+ * Financiera, en datos.gov.co (conjunto `32sa-8pi3`, con su vigencia: la del
+ * viernes rige sábado, domingo y lunes). Si no llega, de Frankfurter
+ * (api.frankfurter.dev, sin clave ni cuota): la TRM del Banco de la
+ * República (proveedor BANREP), que no trae la de fin de semana, o su
+ * referencia. Las demás
  * monedas, de la tasa de referencia que Frankfurter da hacia COP. Si una
  * moneda no tiene tasa directa, se pasa por el dólar cuando las dos tasas son
  * de fechas compatibles, y queda marcado (`indirecta`).
  *
  * Qué se guarda: `S.config.cotizaciones` (viaja con `config`):
- *   tasas:     { USD: { tasa, fecha, consultada, fuente, indirecta } }
+ *   tasas:     { USD: { tasa, fecha, hasta?, consultada, fuente, indirecta } }
  *   catalogo:  { codigos: string[], consultado }
  *   historial: { USD: [[fecha, tasa, fuente, indirecta 0|1], ...] } (INT.2)
  * `tasa` son pesos por unidad, sin redondear. `fecha` es la de la tasa (la
- * que publicó la fuente); `consultada`, cuándo se pidió. El historial guarda
+ * que publicó la fuente, o desde cuándo rige); `hasta`, solo en la TRM de
+ * datos.gov.co, hasta cuándo rige; `consultada`, cuándo se pidió. El historial guarda
  * las tasas de referencia que llegaron (no las escritas a mano), una por
  * fecha y las últimas `HISTORIAL_MAX`, para usar la tasa de un día pasado sin
  * volver a la red.
@@ -37,6 +42,9 @@ import { fechaLegible, hoy } from './utils.js';
 import { FUENTES, pedirFuente, puedeConsultar } from './fuentes.js';
 
 export const URL_COTIZACIONES = FUENTES.tasas.url;
+
+/** El conjunto de la Superfinanciera en datos.gov.co: "Tasa de Cambio Representativa del Mercado (TRM)". */
+const CONJUNTO_TRM = '32sa-8pi3';
 
 /** Una moneda no se vuelve a pedir antes de esto. */
 export const HORAS_ENTRE_CONSULTAS = 12;
@@ -92,20 +100,23 @@ function _diaLocal(ms) {
  * ¿Toca pedirla otra vez? Sin cotización, o pedida hace más de
  * `HORAS_ENTRE_CONSULTAS`. La escrita por la persona también se renueva.
  * Una tasa de referencia que ya es la de hoy (o de mañana: la TRM se publica
- * el día hábil anterior) no se vuelve a pedir: no hay una más nueva (INT.2).
+ * el día hábil anterior), o cuya vigencia cubre hoy, no se vuelve a pedir:
+ * no hay una más nueva (INT.2).
  * @param {object|null} c
  * @param {number} [ahora] ms
  * @returns {boolean}
  */
 export function debeConsultarse(c, ahora = Date.now()) {
   if (!cotizacionValida(c)) return true;
-  if (c.fuente !== 'usuario' && c.fecha >= _diaLocal(ahora)) return false;
+  const dia = _diaLocal(ahora);
+  if (c.fuente !== 'usuario' && (c.fecha >= dia || (_RX_FECHA.test(String(c.hasta ?? '')) && c.hasta >= dia))) return false;
   const antes = Date.parse(c.consultada ?? '');
   return !Number.isFinite(antes) || ahora - antes > HORAS_ENTRE_CONSULTAS * 3_600_000;
 }
 
 /**
- * De dónde viene, en palabras: "TRM del 16 de dic", "Tasa del 12 de dic",
+ * De dónde viene, en palabras: "TRM del 16 de dic", "TRM del 19 de dic al
+ * 21 de dic" (la del fin de semana), "Tasa del 12 de dic",
  * "Tasa del 12 de dic, por el dólar" o "Tasa que escribiste el 12 de dic".
  * @param {object|null} c
  * @returns {string}
@@ -114,7 +125,8 @@ export function textoCotizacion(c) {
   if (!cotizacionValida(c)) return '';
   const fecha = fechaLegible(c.fecha);
   if (c.fuente === 'usuario') return `Tasa que escribiste el ${fecha}`;
-  const base = c.fuente === 'BANREP' ? `TRM del ${fecha}` : `Tasa del ${fecha}`;
+  const hasta = _RX_FECHA.test(String(c.hasta ?? '')) && c.hasta > c.fecha ? ` al ${fechaLegible(c.hasta)}` : '';
+  const base = c.fuente === 'BANREP' ? `TRM del ${fecha}${hasta}` : `Tasa del ${fecha}`;
   return c.indirecta ? `${base}, por el dólar` : base;
 }
 
@@ -149,6 +161,20 @@ export function codigosDeCatalogo(respuesta, hoyISO) {
     .sort();
 }
 
+/**
+ * La TRM vigente de una respuesta de datos.gov.co (conjunto `32sa-8pi3`):
+ * la primera fila, con su vigencia. `null` si no sirve.
+ * @param {unknown} respuesta
+ * @returns {{ tasa: number, fecha: string, hasta: string }|null}
+ */
+export function leerTrmDeDatos(respuesta) {
+  const fila = Array.isArray(respuesta) ? respuesta[0] : null;
+  if (!fila || (fila.unidad && fila.unidad !== MONEDA_BASE)) return null;
+  const c = { tasa: Number(fila.valor), fecha: String(fila.vigenciadesde ?? '').slice(0, 10), hasta: String(fila.vigenciahasta ?? '').slice(0, 10) };
+  if (!_RX_FECHA.test(c.hasta) || c.hasta < c.fecha) c.hasta = c.fecha;
+  return cotizacionValida(c) ? c : null;
+}
+
 // ── CON RED ──────────────────────────────────────────────────────
 
 /** Lo que llega de Frankfurter sirve si es una lista (de tasas o de monedas). */
@@ -159,9 +185,16 @@ function _pedir(ruta, fetchFn, ahora) {
   return pedirFuente('tasas', ruta, { fetchFn, validar: _esLista, ahora });
 }
 
+/** La TRM que rige hoy (la de mañana ya puede estar publicada: no se toma). */
+function _rutaTrm(ahora) {
+  const limite = encodeURIComponent(`vigenciadesde <= '${_diaLocal(ahora)}T00:00:00'`);
+  return `/${CONJUNTO_TRM}.json?$where=${limite}&$order=vigenciadesde%20DESC&$limit=1`;
+}
+
 /**
- * Pide la tasa de una moneda a pesos. El dólar, de la TRM (BANREP) y, si no
- * llega, de la referencia de Frankfurter. Sin tasa directa, cruza por el
+ * Pide la tasa de una moneda a pesos. El dólar, de la TRM vigente hoy en
+ * datos.gov.co; si no llega, de la TRM (BANREP) o la referencia de
+ * Frankfurter. Sin tasa directa, cruza por el
  * dólar con fechas compatibles. `null` si no hay una tasa confiable.
  *
  * @param {string} codigo
@@ -176,6 +209,8 @@ export async function consultarTasa(codigo, { fetchFn = globalThis.fetch, ahora 
     await _pedir(`/rates?base=${base}&quotes=${MONEDA_BASE}${proveedor ? `&providers=${proveedor}` : ''}`, fetchFn, ahora), base);
 
   if (c === 'USD') {
+    const vigente = leerTrmDeDatos(await pedirFuente('datos', _rutaTrm(ahora), { fetchFn, validar: _esLista, ahora }));
+    if (vigente) return { ...vigente, consultada, fuente: 'BANREP', indirecta: false };
     const trm = await directa('USD', 'BANREP');
     if (trm) return { ...trm, consultada, fuente: 'BANREP', indirecta: false };
   }
@@ -248,6 +283,7 @@ export function guardarCotizacion(codigo, c) {
     tasa: Number(c.tasa), fecha: c.fecha, consultada: c.consultada ?? new Date().toISOString(),
     fuente: c.fuente ?? 'frankfurter', indirecta: c.indirecta === true,
   };
+  if (_RX_FECHA.test(String(c.hasta ?? '')) && c.hasta > c.fecha) guardada.hasta = c.hasta;
   _registro().tasas[m] = guardada;
   _anotarEnHistorial(m, guardada);
   save();

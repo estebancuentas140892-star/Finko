@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(integraciones): TRM.1, el dólar de hoy es la TRM vigente · 2026-12-20
+
+[ADR 246](DECISIONS/246-trm-vigente-de-la-superfinanciera.md), ficha [configuracion](contexto/configuracion.md). El domingo mostraba $3.459,43 (TRM del viernes 18) y la vigente era $3.445,69 (19 al 21 de dic): Frankfurter no trae la TRM del fin de semana.
+- El dólar sale primero de datos.gov.co (`32sa-8pi3`, Superfinanciera), la fila con vigencia hasta hoy; Frankfurter queda de respaldo.
+- La cotización guarda `hasta`: con vigencia que cubre hoy no se pide otra vez, y se lee "TRM del 19 de dic al 21 de dic".
+- Tests: 7 unitarios (`trm-vigente.test.js`). SW v997.
+
 ### feat(niveles): NIV.2a, Principiante no ve Inversión · 2026-12-20
 
 [ADR 230](DECISIONS/230-niveles-de-experiencia.md) D12, ficha [niveles](contexto/niveles.md). Pedido directo: quien elige Principiante seguía viendo Inversión.

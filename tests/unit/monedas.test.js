@@ -120,11 +120,12 @@ describe('precisión decimal', () => {
 });
 
 describe('las tasas: consultar', () => {
-  it('USD: la TRM del Banco de la República primero', async () => {
+  it('USD sin la TRM de datos.gov.co: la del Banco de la República en Frankfurter', async () => {
     const pedidas = [];
     const c = await consultarTasa('USD', { fetchFn: fetchFalso(TABLA, pedidas), ahora: AHORA });
     expect(c).toMatchObject({ tasa: 3505.18, fecha: '2026-12-16', fuente: 'BANREP', indirecta: false });
-    expect(pedidas).toHaveLength(1);
+    expect(pedidas).toHaveLength(2);
+    expect(pedidas[0]).toContain('https://www.datos.gov.co/resource/32sa-8pi3.json');
   });
 
   it('USD sin TRM: la referencia de Frankfurter', async () => {

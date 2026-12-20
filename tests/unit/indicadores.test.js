@@ -25,7 +25,7 @@ describe('indicadores', () => {
     expect(dolarHoy()).toBeNull();
   });
 
-  it('pide la TRM del Banco de la República una sola vez al día', async () => {
+  it('pide la TRM una sola vez al día (Frankfurter si datos.gov.co no la trae)', async () => {
     const urls = [];
     const fetchFn = async (url) => { urls.push(String(url)); return trm(); };
     await actualizarIndicadores({ fetchFn, ahora: AHORA });
@@ -225,7 +225,7 @@ describe('indicadores: consultar inflación y usura (IND.2)', () => {
       return u.startsWith('https://www.datos.gov.co/') ? responder(TIBC_DICIEMBRE) : trm();
     };
     await actualizarIndicadores({ fetchFn, ahora: AHORA });
-    const datos = urls.filter(u => u.startsWith('https://www.datos.gov.co/'));
+    const datos = urls.filter(u => u.startsWith('https://www.datos.gov.co/') && !u.includes('/32sa-8pi3.json'));
     expect(datos).toEqual(['https://www.datos.gov.co/resource/pare-7x5i.json?modalidad=CONSUMO%20Y%20ORDINARIO&$order=vigencia_desde%20DESC&$limit=1']);
     expect(usuraHoy(AHORA)).toMatchObject({ valor: 0.2927, desde: '2026-12-01', hasta: '2026-12-31', fuente: 'SFC' });
     expect(inflacionHoy(AHORA)).toBeNull();

@@ -434,7 +434,7 @@ function _renderTasasEnInternet() {
       </label>
       <p class="form-hint">
         ${activo
-          ? 'Una vez al día, Finko pide el dólar al Banco de la República (por Frankfurter) y las tasas de tus gastos fijos en otra moneda; cada mes, la tasa de usura a la Superintendencia Financiera (por datos.gov.co). Solo envía qué dato necesita, nunca tus valores.'
+          ? 'Finko pide a la Superintendencia Financiera (por datos.gov.co) la TRM oficial del dólar una vez al día y la tasa de usura cada mes; a Frankfurter, las tasas de tus gastos fijos en otra moneda. Solo envía qué dato necesita, nunca tus valores.'
           : 'Finko no se conecta a ningún servicio. Usa los últimos valores guardados o los que escribas.'}
       </p>
     </section>`;
