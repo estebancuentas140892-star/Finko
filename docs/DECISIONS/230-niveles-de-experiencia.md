@@ -1,6 +1,6 @@
 # ADR 230 - Niveles de experiencia: Principiante, Intermedio y Avanzado
 
-**Estado:** Aceptada. NIV.1 aplicada (2026-12-17, SW v953); NIV.2 a NIV.5 pendientes en el tablero.
+**Estado:** Aceptada. NIV.1 aplicada (2026-12-17, SW v953); NIV.2a aplicada (2026-12-20, SW v995, D12); NIV.2b a NIV.5 pendientes en el tablero.
 **Fecha:** 2026-12-17
 **Autores:** Esteban (pedido: tres niveles de conocimiento financiero sobre los mismos datos, que cambien la experiencia completa y no bloqueen funciones; aprobó en una tarjeta de decisión la propuesta "Finko: niveles de experiencia, auditoría y propuesta" con sus cinco recomendaciones); Claude Opus 5.5 (auditoría e implementación).
 **Relación:** **Acota** el [ADR 003](003-tono-neutral-profesional.md) (en Avanzado se permiten términos técnicos, cada uno con su línea que lo explica; rige desde NIV.3). **Reabre** la nota 1 del D3 del [ADR 024](024-reorganizacion-navegacion-movil.md) (Análisis vuelve a mostrar el ingreso como flujo: en NIV.1 solo en Principiante). **Respeta** el [ADR 087](087-inicio-en-movil-tambien-avisa-y-no-resume.md) (Inicio avisa, no resume: el panel de Avanzado vive en Análisis), el [ADR 101](101-finko-del-adulto-decide-no-ensena.md) (el adulto decide, no recibe lecciones) y el [ADR 219](219-captura-guiada.md) (los formularios guiados no cambian). **No toca** el perfil del niño ([ADR 093](093-perfiles-en-el-dispositivo-y-modo-nino.md), [ADR 100](100-el-nino-empieza-solo.md)). No toca el ADN ni el schema (sigue en v60). Sin servicios nuevos ni costos.
@@ -91,12 +91,22 @@ Inicio avisa y no resume (ADR 087): el panel con los análisis detallados va en 
 
 Su app es otra (ADR 093) y no lee `config.nivel`. Edad no es lo mismo que conocimiento: un adulto puede ser Principiante, y la experiencia del niño se queda como está.
 
+### D12. Inversión no se ofrece a Principiante (NIV.2a)
+
+Pedido directo (2026-12-20): quien elige Principiante seguía viendo Inversión, que es para alguien con más experiencia. Lo que se ofrece debe ir con el nivel.
+
+- **Pieza `ahorro-inversion`**, de Intermedio y Avanzado. En Principiante se oculta el enlace del sidebar, la pestaña de Ahorro, la fila de Inversión en la hoja "¿Para qué sirve?" de Ahorro (el título dice "tres lugares") y los accesos "Explorar inversiones" y "Aportar a tus inversiones" del asistente de distribución.
+- **Lo anotado manda:** con una inversión registrada, Principiante la sigue viendo (`seMuestra()`). El nivel ordena lo que se ofrece, nunca esconde datos (D2).
+- **No se bloquea:** `#inversion` sigue abriendo, la lección de invertir de Aprende sigue llevando ahí, y Análisis completo sigue mostrando su total. Cambiar a Intermedio la devuelve.
+- **Una sola puerta:** `seOfreceLugar(hash)` en `infra/nivel.js` y el atributo `data-pieza`, que `ui/piezas.js` sincroniza en cada render y al cambiar de nivel.
+
 ### D11. Las rebanadas
 
 | Rebanada | Qué entra |
 |---|---|
 | **NIV.1** (esta) | La base (D3, D6), elegir al empezar y en Ajustes (D4), Novedades (D5) y Análisis en Principiante (D7) |
-| NIV.2 | Principiante completo: "cuánto puedes gastar" en Inicio, Gastos en pesos y Deudas con lo esencial |
+| NIV.2a | Inversión fuera de la navegación de Principiante (D12) |
+| NIV.2b | Principiante completo: "cuánto puedes gastar" en Inicio, Gastos en pesos y Deudas con lo esencial |
 | NIV.3 | Avanzado: flujo de caja de seis meses, nivel de endeudamiento, variación por categoría y el lenguaje técnico explicado (D8, D9) |
 | NIV.4 | Evolución del patrimonio, con una foto mensual guardada desde que se publique (bump de schema) |
 | NIV.5 | Finko sugiere avanzar, sin cambiar el nivel solo |

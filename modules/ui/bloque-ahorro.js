@@ -51,6 +51,9 @@ const HIJAS = MODALIDADES_BLOQUE_AHORRO.map(m => m.hash);
 /** La única modalidad que avisa desde la barra (ADR 104 D3). */
 const HASH_RESERVAS = 'apartados';
 
+/** La pestaña que depende del nivel (ADR 230 D12): `piezas.js` la oculta. */
+const PIEZA_DE_PESTANA = { inversion: 'ahorro-inversion' };
+
 // ── RENDER ───────────────────────────────────────────────────────
 
 /**
@@ -72,8 +75,9 @@ export function htmlBarraBloqueAhorro() {
     const punto = hash === HASH_RESERVAS
       ? '<span class="badge bloque-tabs__badge bloque-tabs__badge--punto" aria-hidden="true" hidden></span>'
       : '';
+    const pieza = PIEZA_DE_PESTANA[hash] ? ` data-pieza="${PIEZA_DE_PESTANA[hash]}"` : '';
     return `
-          <a class="bloque-tabs__tab" href="#${hash}" data-section="${hash}" aria-label="${etiqueta}">
+          <a class="bloque-tabs__tab" href="#${hash}" data-section="${hash}"${pieza} aria-label="${etiqueta}">
             <span class="bloque-tabs__label">${corto}</span>${punto}
           </a>`;
   };
