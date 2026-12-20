@@ -3081,6 +3081,8 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
 .ficha-fijo__etapas-t { margin: 0; font-size: var(--fk-text-base); font-weight: var(--fk-font-bold); color: var(--fk-text-primary); }
 .ficha-fijo__etapas-estado, .ficha-fijo__etapas-sub { margin: 0; color: var(--fk-text-secondary); font-size: var(--fk-text-sm); }
 .ficha-fijo__etapa-btn { width: 100%; }
+.ficha-fijo__etapas-dos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--fk-space-2); }
+.ficha-fijo__etapas-saltar { text-align: center; }
 .ficha-fijo__pausas { margin: 0; padding: 0; list-style: none; }
 .ficha-fijo__pausa { display: flex; align-items: center; justify-content: space-between; gap: var(--fk-space-2); color: var(--fk-text-primary); font-size: var(--fk-text-sm); }
 .ficha-fijo__etapas-abrir { min-height: 44px; padding: 0; border: 0; background: none; text-align: left; color: var(--fk-text-accent); font: inherit; font-weight: var(--fk-font-semibold); cursor: pointer; }

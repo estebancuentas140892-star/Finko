@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(compromisos): PAU.1, pausar un gasto fijo sin fechas · 2026-12-20
+
+[ADR 252](DECISIONS/252-pausar-un-fijo-sin-fechas.md) (supera el D9 del 236); ficha [`contexto/gastos-fijos.md`](contexto/gastos-fijos.md). SW v1010. Una suscripción no tiene fechas: el alta las pedía y pausar estaba plegado tras dos campos de fecha.
+
+- El alta ya no ofrece "Primer pago" ni "Último pago". Editar no borra un `fechaFin` guardado (el formulario no trae el campo).
+- La ficha: "Pausar" (desde hoy, sin fin) y "Ya no lo pago" (último pago ayer) en un toque; en pausa, "Reanudar" con el próximo pago. Las fechas, en "Programar con fechas".
+- "Reanudar" también en la fila del grupo "En pausa"; la fila se apaga sin apagar el botón.
+- Lo dicho sin día: "cada quincena" es el 15 y lo demás el día de hoy (`diaSinDecir`), así la factura abre sin preguntar.
+- Tests: unitarios en `etapas-fijo-vista` y `apartado`; E2E en `etapas-fijo` y `dictado-apartados`. Salen los dos E2E del último pago en el alta.
+
 ### feat(entrada): el teclado de Finko en cada monto · 2026-12-20
 
 [ADR 251](DECISIONS/251-el-teclado-de-finko-en-cada-monto.md); ficha [`contexto/entrada.md`](contexto/entrada.md). SW v1009. La revisión en el teléfono encontró montos fuera del motor de preguntas que abrían el teclado del celular y tapaban la casilla.

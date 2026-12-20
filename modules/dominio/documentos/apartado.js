@@ -72,6 +72,21 @@ export function diaDicho(frase) {
   return null;
 }
 
+/**
+ * El día de pago de un gasto fijo dicho sin día (PAU.1, ADR 252 D5): la
+ * quincena es el 15 (y el 30); lo demás, el día de hoy, como una suscripción
+ * que se cobra el mismo día en que se tomó. Finko no lo vuelve a preguntar:
+ * si no es así, se cambia en la factura.
+ * @param {string|null} frecuencia
+ * @param {string} [hoyISO] 'YYYY-MM-DD'
+ * @returns {number|null}
+ */
+export function diaSinDecir(frecuencia, hoyISO = '') {
+  if (frecuencia === 'Quincenal') return 15;
+  const dia = Number(String(hoyISO).slice(8, 10));
+  return Number.isInteger(dia) && dia >= 1 && dia <= 31 ? dia : null;
+}
+
 // ── LO QUE SE PAGA CADA MES: EL GASTO FIJO ──────────────────────
 
 /** Las palabras de un gasto fijo, con su categoría (CATEGORIAS_AGENDA) y el nombre que lleva. */
@@ -377,7 +392,7 @@ function _cuotas(frase) {
  *   ingresoFijo: { nombre: string, categoria: string|null, monto: number|null, frecuencia: string|null, diaPago: number|null },
  * }}
  */
-export function apartadoDelDictado({ texto, interp, fijos = [], deudas = [], contexto = '', tarjetas = 0, tipoDeuda = '' }) {
+export function apartadoDelDictado({ texto, interp, fijos = [], deudas = [], contexto = '', tarjetas = 0, tipoDeuda = '', hoy = '' }) {
   const frase = _normal(texto);
   const monto = interp?.total?.valor ?? null;
   const frecuencia = frecuenciaDicha(frase);
@@ -393,7 +408,7 @@ export function apartadoDelDictado({ texto, interp, fijos = [], deudas = [], con
     marca: queFijo?.marca ?? null,
     monto,
     frecuencia,
-    diaPago: dia,
+    diaPago: dia ?? diaSinDecir(frecuencia, hoy),
   };
 
   // La deuda nueva.

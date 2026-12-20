@@ -1,6 +1,7 @@
 /**
- * etapas-fijo.test.js - ETP.1 (ADR 236): pausar, saltar un pago, reactivar y
- * el último pago de un gasto fijo, desde su ficha en el teléfono.
+ * etapas-fijo.test.js - ETP.1 (ADR 236) y PAU.1 (ADR 252): pausar en un
+ * toque, reanudar, "Ya no lo pago", saltar un pago y las fechas plegadas de
+ * un gasto fijo, desde su ficha en el teléfono.
  */
 
 import { test, expect } from '@playwright/test';
@@ -16,26 +17,39 @@ const fijoGuardado = (page) => page.evaluate(() => JSON.parse(localStorage.getIt
 test.describe('Gastos fijos por etapas (ETP.1, ADR 236)', () => {
   test.use({ viewport: { width: 393, height: 740 } });
 
-  test('pausar hasta reactivarlo lo pasa a "En pausa"; reactivar lo devuelve', async ({ page }) => {
+  test('PAU.1: Pausar en un toque lo pasa a "En pausa"; Reanudar desde la fila lo devuelve', async ({ page }) => {
     await sembrar(page, estadoBase({ compromisos: [fijo] }));
     await page.goto('/#fijos');
     await page.locator('.deuda-card--fila [data-action="compromiso-detalle"]').first().click({ timeout: 10_000 });
     const ficha = page.locator('.ficha-fijo__etapas');
-    await expect(ficha.locator('.ficha-fijo__etapas-estado')).toHaveText('Se paga sin pausas.');
-    await ficha.locator('[data-action="fijo-etapas-mas"]').click();
-    await expect(ficha.locator('#fijo-pausa-desde')).toHaveValue(HOY);
-    await ficha.locator('[data-action="fijo-pausar"]').click();
-    await expect(ficha.locator('.ficha-fijo__etapas-estado')).toHaveText('En pausa hasta que lo reactives.');
+    await expect(ficha.locator('.ficha-fijo__etapas-t')).toHaveText('¿Lo dejas de pagar un tiempo?');
+    // Sin fechas a la vista: están plegadas.
+    await expect(ficha.locator('#fijo-pausa-desde')).toBeHidden();
+    await ficha.locator('[data-action="fijo-pausar-ya"]').click();
+    await expect(ficha.locator('.ficha-fijo__etapas-estado')).toHaveText('En pausa hasta que lo reanudes. No vence, no te avisa y no suma en tus gastos del mes.');
+    await expect(ficha.locator('[data-action="fijo-reactivar"]')).toHaveText('Reanudar');
     await expect(page.locator('.ficha-fijo__registrar')).toHaveCount(0);
     await expect.poll(async () => (await fijoGuardado(page)).pausas).toEqual([{ desde: HOY, hasta: null }]);
 
     await page.keyboard.press('Escape');
     await expect(page.locator('#porpagar-pausa')).toHaveText('En pausa');
-
-    await page.locator('.deuda-card--fila [data-action="compromiso-detalle"]').first().click();
-    await page.locator('[data-action="fijo-reactivar"]').click();
-    await expect(page.locator('.ficha-fijo__etapas-estado')).toHaveText('Se paga sin pausas.');
+    await page.locator('.deuda-card--pausa [data-action="fijo-reactivar"]').click();
     await expect.poll(async () => (await fijoGuardado(page)).pausas).toEqual([]);
+    await expect(page.locator('#porpagar-pausa')).toHaveCount(0);
+  });
+
+  test('PAU.1: "Ya no lo pago" lo termina ayer y "Volver a pagarlo" lo devuelve', async ({ page }) => {
+    // Con un primer pago de hace meses, para que haya un ayer válido.
+    await sembrar(page, estadoBase({ compromisos: [{ ...fijo, fechaInicio: null, fechaCreacion: '2026-01-01' }] }));
+    await page.goto('/#fijos');
+    await page.locator('.deuda-card--fila [data-action="compromiso-detalle"]').first().click({ timeout: 10_000 });
+    await page.locator('[data-action="fijo-terminar"]').click();
+    const ayer = iso(new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() - 1));
+    await expect.poll(async () => (await fijoGuardado(page)).fechaFin).toBe(ayer);
+    const ficha = page.locator('.ficha-fijo__etapas');
+    await expect(ficha.locator('.ficha-fijo__etapas-t')).toHaveText('Ya no lo pagas');
+    await ficha.locator('[data-action="fijo-quitar-fin"]').first().click();
+    await expect.poll(async () => (await fijoGuardado(page)).fechaFin).toBeNull();
   });
 
   test('saltar el próximo pago y deshacerlo', async ({ page }) => {
@@ -55,6 +69,7 @@ test.describe('Gastos fijos por etapas (ETP.1, ADR 236)', () => {
     await page.goto('/#fijos');
     await page.locator('.deuda-card--fila [data-action="compromiso-detalle"]').first().click({ timeout: 10_000 });
     const ficha = page.locator('.ficha-fijo__etapas');
+    await expect(ficha.locator('[data-action="fijo-etapas-mas"]')).toHaveText('Programar con fechas');
     await ficha.locator('[data-action="fijo-etapas-mas"]').click();
     const anio = hoy.getFullYear() + 1;
     await ficha.locator('#fijo-pausa-desde').fill(`${anio}-07-01`);
@@ -63,57 +78,5 @@ test.describe('Gastos fijos por etapas (ETP.1, ADR 236)', () => {
     await ficha.locator('[data-action="fijo-pausar"]').click();
     await expect.poll(async () => (await fijoGuardado(page)).pausas).toEqual([{ desde: `${anio}-07-01`, hasta: `${anio}-07-31`, cadaAnio: true }]);
     await expect(page.locator('.ficha-fijo__pausa')).toContainText('Cada año, del 1 de jul al 31 de jul');
-  });
-
-  test('ETP.2: el último pago se pone al crear el fijo, desde "Agrega si quieres"', async ({ page }) => {
-    await sembrar(page, estadoBase());
-    await page.goto('/#compromisos');
-    await page.waitForSelector('#sec-compromisos.active', { timeout: 10_000 });
-    await page.evaluate(() => document.querySelector('#sec-compromisos [data-action="comp-elegir-tipo-nuevo"]')?.click());
-    await page.click('#modal-escaner[data-open] [data-escaner-a-mano]');
-    const form = page.locator('#form-gasto-fijo');
-    for (const t of ['3', '0', '0', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
-    await form.locator('[data-preguntas-seguir]').click();
-    await form.locator('.chip-cat', { hasText: 'Servicios públicos' }).click();
-    await form.locator('[data-pregunta-on] .chip-cat--marca:has(input[value="epm"])').click();
-    // El día de pago es hoy: el primer pago es hoy y el último puede ser hoy.
-    await form.locator(`[data-pregunta-on] [data-dia="${hoy.getDate()}"]`).click();
-    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
-    await form.locator('.papel__mas', { hasText: 'Último pago' }).click();
-    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Hasta cuándo lo pagas?');
-    // La hoja del calendario de Finko: tocar el día de hoy lo escribe.
-    await form.locator('#gfijo-fin .campo-finko').click();
-    await page.locator(`#gfijo-fecha-fin-mini [data-calf-dia="${HOY}"]`).click();
-    await expect(form.locator('#gfijo-fin .campo-finko')).toHaveText(/^Último pago\s*\S{3} \d+ /);
-    await form.getByRole('button', { name: 'Listo', exact: true }).click();
-    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
-    await expect(form.locator('.papel__filas')).toContainText('Último pago');
-    await form.locator('button[type="submit"]').click();
-    await expect(page.locator('#modal-gasto-fijo[data-open]')).toHaveCount(0);
-    await expect.poll(async () => (await page.evaluate(() => JSON.parse(localStorage.getItem('fk_v1')))).compromisos?.at(-1)?.fechaFin).toBe(HOY);
-  });
-
-  test('ETP.2: sin primer pago, un último pago antes del próximo vencimiento no se guarda', async ({ page }) => {
-    await sembrar(page, estadoBase());
-    await page.goto('/#compromisos');
-    await page.waitForSelector('#sec-compromisos.active', { timeout: 10_000 });
-    await page.evaluate(() => document.querySelector('#sec-compromisos [data-action="comp-elegir-tipo-nuevo"]')?.click());
-    await page.click('#modal-escaner[data-open] [data-escaner-a-mano]');
-    const form = page.locator('#form-gasto-fijo');
-    for (const t of ['3', '0', '0', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
-    await form.locator('[data-preguntas-seguir]').click();
-    await form.locator('.chip-cat', { hasText: 'Servicios públicos' }).click();
-    await form.locator('[data-pregunta-on] .chip-cat--marca:has(input[value="epm"])').click();
-    // El día de pago es ayer: el primer pago cae el mes que viene.
-    const ayer = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() - 1);
-    test.skip(ayer.getMonth() !== hoy.getMonth(), 'el día 1 no hay un ayer en el mes');
-    await form.locator(`[data-pregunta-on] [data-dia="${ayer.getDate()}"]`).click();
-    await form.locator('.papel__mas', { hasText: 'Último pago' }).click();
-    await form.locator('#gfijo-fin .campo-finko').click();
-    await page.locator(`#gfijo-fecha-fin-mini [data-calf-dia="${HOY}"]`).click();
-    await form.getByRole('button', { name: 'Listo', exact: true }).click();
-    await form.locator('button[type="submit"]').click();
-    await expect(page.locator('#modal-gasto-fijo')).toContainText('El último pago no puede ser antes del primero');
-    expect((await page.evaluate(() => JSON.parse(localStorage.getItem('fk_v1')))).compromisos ?? []).toHaveLength(0);
   });
 });

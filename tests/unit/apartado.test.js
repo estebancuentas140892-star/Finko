@@ -30,7 +30,7 @@ import { initCompromisos } from '../../modules/dominio/compromisos/index.js';
 import { initAccionesIngresos } from '../../modules/dominio/tesoreria/acciones/ingresos.js';
 import { initDocumentos } from '../../modules/dominio/documentos/index.js';
 import { interpretarDictado, propuestaDelDictado } from '../../modules/dominio/documentos/dictado.js';
-import { apartadoDelDictado, otrosApartados, frecuenciaDicha, diaDicho, fijoDicho, nombradoEnLaFrase, fijoDelDocumento, empresaDicha } from '../../modules/dominio/documentos/apartado.js';
+import { apartadoDelDictado, diaSinDecir, otrosApartados, frecuenciaDicha, diaDicho, fijoDicho, nombradoEnLaFrase, fijoDelDocumento, empresaDicha } from '../../modules/dominio/documentos/apartado.js';
 import { htmlResultadoDictado, htmlDictar, htmlResultado } from '../../modules/dominio/documentos/view.js';
 
 const HOY = '2026-12-19';
@@ -62,6 +62,17 @@ describe('cada cuánto, qué día', () => {
     ['el 15 de diciembre', null], ['cada 15 dias', null], ['el 20 mil', null], ['cada mes', null],
   ])('"%s" es el día %s', (frase, esperado) => {
     expect(diaDicho(frase)).toBe(esperado);
+  });
+
+  it('PAU.1 (ADR 252 D5): sin día dicho, la quincena es el 15 y lo demás, hoy; no se vuelve a preguntar', () => {
+    expect(diaSinDecir('Quincenal', HOY)).toBe(15);
+    expect(diaSinDecir('Mensual', HOY)).toBe(19);
+    expect(diaSinDecir(null, HOY)).toBe(19);
+    expect(diaSinDecir('Mensual')).toBeNull();
+    expect(analizar('pago netflix cada quincena 22 mil', { hoy: HOY }).fijo).toMatchObject({ frecuencia: 'Quincenal', diaPago: 15 });
+    expect(analizar('pago netflix 44.900 cada mes', { hoy: HOY }).fijo).toMatchObject({ frecuencia: 'Mensual', diaPago: 19 });
+    // Lo dicho manda.
+    expect(analizar('pago netflix 44.900 el 28 de cada mes', { hoy: HOY }).fijo.diaPago).toBe(28);
   });
 
   it('la categoría y el nombre del gasto fijo', () => {
