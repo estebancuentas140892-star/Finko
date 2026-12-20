@@ -44,7 +44,7 @@ Las tarjetas del tablero, **en orden de valor** desde la poda del 2026-11-13 ([A
 |---|---|---|---|---|
 | MEJ | Nueva etapa de mejoras: MEJ.6 a MEJ.8 (pedido del 2026-12-17) | Transversal | alta | nada |
 | LEC | Lector de recibos y documentos: LEC.6b (pedido del 2026-12-17) | Transversal | alta | LEC.6b: tiempos en teléfono e informe final |
-| NIV | Niveles de experiencia: NIV.2b a NIV.5 (Principiante completo, Avanzado, evolución del patrimonio, sugerir avanzar) | Transversal | alta | nada |
+| NIV | Niveles de experiencia: NIV.2c a NIV.5 (Principiante completo, Avanzado, evolución del patrimonio, sugerir avanzar) | Transversal | alta | nada |
 | ORI.2 | Los dibujos nuevos de Tino (faltan cinco SVG de once; mientras, interinas) | Transversal | media | SVG de Esteban |
 | REV.3b | La app instalada tiene tus datos y la versión publicada (absorbe REV.5) | Transversal | alta | una prueba en un iPhone real y los datos del teléfono de Esteban |
 | GAS.15 | Las pantallas del lienzo "Gastos · Rediseño integral" (páginas 3 a 7 y 9) | Gastos y Deudas | alta | nada |

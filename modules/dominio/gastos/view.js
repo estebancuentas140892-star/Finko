@@ -5,6 +5,7 @@
 
 import { S } from '../../core/state.js';
 import { f, hoy, formateadorFecha, esc as _esc } from '../../infra/utils.js';
+import { ve } from '../../infra/nivel.js';
 import { icon, tejaCategoria } from '../../infra/icons.js';
 import { SALDO_MASCARA, SALDO_MASCARA_CUENTA } from '../../infra/render.js';
 import { CATEGORIAS_GASTO_USUARIO, ICONOS_CATEGORIA_GASTO_PROPIA, SUBCATEGORIAS_GASTO, iconoDeCategoriaGasto, tonoDeCategoria, CUOTAS_COMPRA } from '../../core/constants.js';
@@ -459,7 +460,7 @@ function _repartoTelefono(delMes) {
   const tramos = reparto.map(r =>
     `<span class="hero-gastos__tramo" style="flex-grow:${r.total};--tramo:var(--fk-cat-${tonoDeCategoria(r.categoria)}-barra)"></span>`).join('');
   const leyenda = reparto.slice(0, 2).map(r => `
-        <span class="hero-gastos__ley"><span class="hero-gastos__punto" style="--tramo:var(--fk-cat-${tonoDeCategoria(r.categoria)}-barra)"></span>${_esc(r.categoria)} ${r.pct} %</span>`).join('');
+        <span class="hero-gastos__ley"><span class="hero-gastos__punto" style="--tramo:var(--fk-cat-${tonoDeCategoria(r.categoria)}-barra)"></span>${_esc(r.categoria)} ${ve('porcentajes') ? `${r.pct} %` : f(r.total)}</span>`).join('');
   return `
       <div class="hero-gastos__reparto" aria-hidden="true">${tramos}</div>
       <div class="hero-gastos__leyenda">${leyenda}
@@ -512,8 +513,13 @@ function _renderComparativo(delMes, corto = false) {
   const prevYear  = _viewMonth === 0 ? _viewYear - 1 : _viewYear;
   const totalPrev = totalGastos(_sinInternas(gastosMes(S.gastos, prevYear, prevMonth + 1)));
 
-  const v = variacionMensualGasto(totalGastos(delMes), totalPrev);
+  const totalMes = totalGastos(delMes);
+  const v = variacionMensualGasto(totalMes, totalPrev);
   if (v === null) return '';
+  // ADR 230 D13: Principiante lee la diferencia en pesos; con el ojo puesto, nada.
+  const enPesos = !ve('porcentajes');
+  if (enPesos && montosOcultos('gast')) return '';
+  const cuanto = enPesos ? f(Math.abs(totalMes - totalPrev)) : `${v.pct}%`;
 
   const mesPrev = MONTHS[prevMonth].toLowerCase();
   const baja    = v.direccion === 'menos';
@@ -523,7 +529,7 @@ function _renderComparativo(delMes, corto = false) {
   // GAS.7c (ADR 179 D3): en el teléfono la flecha ya dice si sube o baja.
   const texto   = v.direccion === 'igual'
     ? `Igual que ${mesPrev}`
-    : corto ? `${v.pct}% vs. ${mesPrev}` : `${v.pct}% ${baja ? 'menos' : 'más'} que ${mesPrev}`;
+    : corto ? `${cuanto} vs. ${mesPrev}` : `${cuanto} ${baja ? 'menos' : 'más'} que ${mesPrev}`;
 
   return `
     <p class="hero-gastos__comp">

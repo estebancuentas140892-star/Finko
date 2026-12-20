@@ -6,6 +6,7 @@
 import { miles } from '../../infra/miles.js';
 import { S } from '../../core/state.js';
 import { f, fechaLegible, formateadorFecha, hoy, esc as _esc } from '../../infra/utils.js';
+import { ve } from '../../infra/nivel.js';
 import { icon, emptyArt, tejaCategoria } from '../../infra/icons.js';
 import { SALDO_MASCARA_CUENTA } from '../../infra/render.js';
 import { siluetaMeta } from '../../infra/svg.js';
@@ -832,8 +833,8 @@ function _renderNudgeTasa(tasaAhorro) {
     <div class="nudge ${nivel}" role="${rol}">
       <span class="nudge__icon" aria-hidden="true">${icono}</span>
       <div class="nudge__body">
-        <p class="nudge__title">${titulo}</p>
-        <p class="nudge__desc">${desc}</p>
+        <p class="nudge__title">${titulo}</p>${ve('consejos') ? `
+        <p class="nudge__desc">${desc}</p>` : ''}
       </div>
     </div>`;
 }
