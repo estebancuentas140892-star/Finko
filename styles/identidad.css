@@ -1863,6 +1863,10 @@ body:not(.light-theme) .cov__fill {
 .detalle-compromiso__avance dd { margin: 0; font-weight: var(--fk-font-semibold); font-variant-numeric: tabular-nums; }
 .detalle-compromiso__deshacer { flex: none; min-height: 44px; padding-inline: var(--fk-space-3); }
 
+/* ADR 244: las compras a cuotas de la tarjeta, debajo de sus avances. */
+.detalle-compromiso__compra-sub { display: block; font-size: var(--fk-text-xs); color: var(--fk-text-muted); }
+.detalle-compromiso__compras-nota { margin: 0; font-size: var(--fk-text-xs); color: var(--fk-text-muted); }
+
 /* D8 (tanda 3): Límites. La tarjeta del plan dice dónde se mide cada grupo
    y lleva sus avisos dentro; vale en los dos anchos porque es contenido. */
 .plan-franja__fila { grid-template-columns: minmax(0, 1fr) auto; }

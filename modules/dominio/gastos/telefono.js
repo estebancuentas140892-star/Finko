@@ -45,7 +45,7 @@
 
 import { S } from '../../core/state.js';
 import {
-  AREAS_GASTO, ICONOS_CATEGORIA_GASTO_PROPIA, TARJETA_PREFIJO, iconoDeCategoriaGasto, tonoDeCategoria,
+  AREAS_GASTO, ICONOS_CATEGORIA_GASTO_PROPIA, TARJETA_PREFIJO, iconoDeCategoriaGasto, tonoDeCategoria, CUOTAS_COMPRA,
 } from '../../core/constants.js';
 import { f, hoy, esc as _esc } from '../../infra/utils.js';
 import { miles, desdeMiles } from '../../infra/miles.js';
@@ -78,7 +78,6 @@ const MQ_MOVIL = '(max-width: 1023.98px)';
 /** ¿Registrar gasto va por etapas? Solo en el teléfono y la tableta. */
 export const gastoPorEtapas = () => window.matchMedia?.(MQ_MOVIL).matches === true;
 
-const _CUOTAS = [1, 2, 3, 6, 9, 12, 18, 24];
 const _DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
 const _MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 
@@ -381,7 +380,7 @@ function _htmlMiniCuotas() {
     titulo: '¿A cuántas cuotas?',
     cuerpo: `
         <div class="fecha-chips" role="radiogroup" aria-labelledby="gasto-mini-cuotas-t">
-          ${_CUOTAS.map(n => `
+          ${CUOTAS_COMPRA.map(n => `
           <label class="chip-fecha">
             <input type="radio" name="cuotas" class="chip-cat__radio" value="${n}"${n === 1 ? ' checked' : ''} />
             ${n === 1 ? '1 cuota' : `${n} cuotas`}

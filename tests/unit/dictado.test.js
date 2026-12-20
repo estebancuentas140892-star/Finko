@@ -187,7 +187,7 @@ describe('interpretarDictado(): lo que entra y otra moneda', () => {
 describe('propuestaDelDictado()', () => {
   it('monto, fecha, nota y categoría; revisar el monto si dudó', () => {
     expect(propuestaDelDictado(leer('ayer gasté 120 mil en el supermercado con mi mamá'), HOY)).toEqual({
-      monto: 120_000, fecha: '2026-12-18', nota: 'Supermercado con mi mamá', categoria: 'Mercado', revisarMonto: false, cambio: null,
+      monto: 120_000, fecha: '2026-12-18', nota: 'Supermercado con mi mamá', categoria: 'Mercado', revisarMonto: false, cambio: null, cuotas: null,
     });
     expect(propuestaDelDictado(leer('gasté 50 mil en mercado y 20 mil en taxi'), HOY).revisarMonto).toBe(true);
     expect(propuestaDelDictado(leer('fui al cine'), HOY)).toBeNull();

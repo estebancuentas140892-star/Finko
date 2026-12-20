@@ -34,6 +34,7 @@ import { announce } from '../../infra/a11y.js';
 import { f, hoy } from '../../infra/utils.js';
 import { desdeMiles } from '../../infra/miles.js';
 import { S, EventBus } from '../../core/state.js';
+import { TARJETA_PREFIJO } from '../../core/constants.js';
 import { genId } from '../../infra/crud.js';
 import { mostrarToast } from '../../ui/toast.js';
 import { copiarTexto } from '../../infra/portapapeles.js';
@@ -132,6 +133,14 @@ const _cuentasActivas = () => (S.cuentas ?? []).filter(c => c.activa !== false).
 
 /** LEC.4c: los fijos con algo por pagar este mes. */
 const _fijos = () => destinosPagoFijo(S.compromisos, S.gastos, _mes());
+
+/**
+ * Las tarjetas de crédito que reciben compras (ADR 051 D1): con cupo y
+ * activas. Mismo criterio que el selector del gasto; se lee S, no se importa
+ * el dominio que las pinta (ADN 10).
+ */
+const _tarjetas = () => (S.compromisos ?? []).filter(c => c.tipo === 'deuda-entidad'
+  && c.categoria === 'Tarjeta de crédito' && (Number(c.cupoTotal) || 0) > 0 && c.activo !== false);
 
 /** El resultado a la vista, para volver a él desde "¿A qué deuda abonas?". */
 function _pintarResultado({ foco = true } = {}) {
@@ -823,6 +832,10 @@ async function _leerDictado(texto) {
     });
     const entra = interpretacion.sentido === 'entra';
     const propuesta = entra ? null : dictado.propuestaDelDictado(interpretacion, hoy());
+    // ADR 244: "a 12 cuotas con la Visa" llega al gasto pagado con esa tarjeta.
+    const tarjeta = propuesta ? dictado.tarjetaDelDictado(interpretacion, limpio, _tarjetas()) : null;
+    if (tarjeta) Object.assign(propuesta, { cuentaId: TARJETA_PREFIJO + tarjeta.id, tarjeta: tarjeta.descripcion ?? '' });
+    if (propuesta) propuesta.tarjetas = _tarjetas().length;
     const ingreso = entra ? mensajes.propuestaDeIngreso(interpretacion, hoy()) : null;
     const repetido = mensajes.gastoYaAnotado(propuesta, S.gastos, hoy());
     _ultimo = { lectura: { fuente: 'dictado', texto: limpio }, interpretacion, propuesta, ingreso, repetido };

@@ -7,7 +7,7 @@ import { S } from '../../core/state.js';
 import { f, hoy, formateadorFecha, esc as _esc } from '../../infra/utils.js';
 import { icon, tejaCategoria } from '../../infra/icons.js';
 import { SALDO_MASCARA, SALDO_MASCARA_CUENTA } from '../../infra/render.js';
-import { CATEGORIAS_GASTO_USUARIO, ICONOS_CATEGORIA_GASTO_PROPIA, SUBCATEGORIAS_GASTO, iconoDeCategoriaGasto, tonoDeCategoria } from '../../core/constants.js';
+import { CATEGORIAS_GASTO_USUARIO, ICONOS_CATEGORIA_GASTO_PROPIA, SUBCATEGORIAS_GASTO, iconoDeCategoriaGasto, tonoDeCategoria, CUOTAS_COMPRA } from '../../core/constants.js';
 import { categoriasConHijos, hijosDeCategoria, hijoPorId } from '../../infra/taxonomia.js';
 import { renderSelectorCuenta, htmlRenglonCuenta } from '../../infra/cuenta-helper.js';
 import { presupuestosActivos } from '../presupuesto/logic.js';
@@ -1393,7 +1393,7 @@ export function renderFormGasto({ sugerencias = true, categoriaFija = null } = {
       <div class="form-group" id="grupo-gasto-cuotas" hidden>
         <span class="label" id="gasto-cuotas-label">¿A cuántas cuotas?</span>
         <div class="fecha-chips" role="radiogroup" aria-labelledby="gasto-cuotas-label">
-          ${[1, 2, 3, 6, 9, 12, 18, 24].map(n => `
+          ${CUOTAS_COMPRA.map(n => `
           <label class="chip-fecha">
             <input type="radio" name="cuotas" class="chip-cat__radio" value="${n}"${n === 1 ? ' checked' : ''} />
             ${n === 1 ? '1 cuota' : `${n} cuotas`}
