@@ -55,7 +55,7 @@
 - Modelo     : capacidad alta, esfuerzo medio
 - Qué falta  :
   1. LEC.6b Calidad: tiempos y memoria en teléfono, 320 a 430 px, sin conexión e informe final; en Tesseract, la línea grande y suelta del total y las columnas de un tiquete angosto.
-  2. DIC.2 Cuéntale a Finko ([ADR 242](../DECISIONS/242-cuentale-a-finko.md)) en un iPhone instalado y un Android reales (¿"Hablar" responde o solo el teclado?); varios gastos en una frase, si las frases reales lo piden.
+  2. DIC.2 Cuéntale a Finko ([ADR 242](../DECISIONS/242-cuentale-a-finko.md) y [243](../DECISIONS/243-cuentale-a-finko-en-cada-apartado.md)) en un iPhone instalado y un Android reales (¿"Hablar" responde o solo el teclado?); afinar las reglas del apartado con frases reales; varios gastos en una frase, si las frases reales lo piden.
 
 #### NIV - Niveles de experiencia (pedido de Esteban del 2026-12-17, ADR 230)
 - Prioridad  : alta

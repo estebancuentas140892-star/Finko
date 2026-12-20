@@ -1,6 +1,6 @@
 # Ficha de contexto: el lector de documentos (escanear recibos)
 
-> Revisado: 2026-12-19 (Cuéntale a Finko).
+> Revisado: 2026-12-20 (Cuéntale a Finko en cada apartado).
 
 > Leer recibos, facturas y comprobantes en el teléfono para registrar movimientos sin escribirlos ([ADR 228](../DECISIONS/228-lector-de-documentos-en-el-telefono.md)). Reglas de uso en [`README.md`](README.md).
 >
@@ -131,29 +131,39 @@
 
 ---
 
-## Cuéntale a Finko: el gasto dicho
+## Cuéntale a Finko: lo dicho, en su apartado
 
-- **Objetivo**          : anotar un gasto diciéndolo ("ayer gasté 120.000 pesos en el supermercado con mi mamá"): Finko saca el valor, la fecha, la categoría y la nota, y propone el gasto o el ingreso ([ADR 242](../DECISIONS/242-cuentale-a-finko.md)). Reglas en el teléfono, sin IA; lo dicho no se guarda.
-- **Estado actual**     : aplicado (DIC.1). "Hablar" con la API de voz del navegador donde exista; el micrófono del teclado siempre.
-- **Verificado contra** : commit de DIC.1 (2026-12-19).
+- **Objetivo**          : anotar un gasto diciéndolo ("ayer gasté 120.000 pesos en el supermercado con mi mamá"): Finko saca el valor, la fecha, la categoría y la nota, y lo pone en su apartado (gasto, pago de un fijo, abono, gasto fijo nuevo, deuda nueva, ingreso o ingreso fijo), que abre su formulario lleno, en la factura ([ADR 242](../DECISIONS/242-cuentale-a-finko.md), [ADR 243](../DECISIONS/243-cuentale-a-finko-en-cada-apartado.md)). Reglas en el teléfono, sin IA; lo dicho no se guarda.
+- **Estado actual**     : aplicado (DIC.1, DIC.1b, DIC.3). "Hablar" con la API de voz del navegador donde exista; el micrófono del teclado siempre. Puerta de Gastos, Por pagar (Fijos y Deudas) e Ingresos. Reconoce la empresa que cobra (Claro, EPM, Tigo) y la lleva a su fijo.
+- **Verificado contra** : commit de DIC.3 (2026-12-20).
 
 **Dónde vive**
 
 | Pieza | Archivo | Ancla |
 |---|---|---|
 | Entrada (D4) | `index.html`; `documentos/view.js` | `gasto-elegir-forma`: "Registrar gasto" de `#sec-gast` (y el botón central) y la teja `data-kind="gasto"` de Registrar; debajo de `htmlDictar()`, `dictar-escanear` y `[data-escaner-a-mano]` (al formulario) |
+| Entrada de Por pagar e Ingresos (ADR 243 D3) | `compromisos/index.js`; `tesoreria/views/ingresos.js`; `documentos/index.js` | `_elegirTipoNuevo()` emite `dictado:abrir` (`contexto` y `aMano: 'comp-elegir-tipo-nuevo-mano'`); `dictar-abrir` con `data-contexto="ingreso"` en `renderAltasIngreso()` y el vacío; `_puerta`, `DICTAR_SEGUN` (view.js) |
 | Recuadro y "Hablar" | `documentos/view.js`, `index.js` | `htmlDictar()`, `_pintarDictar()`, `_alternarEscucha()` (`_Reconocedor()`, `_AVISO_VOZ`, `_soltarMicrofono()`), `[data-escaner-form-dictado]` |
 | Entender lo dicho (puro) | `documentos/dictado.js` | `interpretarDictado()`: `_numeros()` (palabras y cifras, `_MULTIPLOS`, `_sigueElNumero()`), `_monto()`, `_fecha()`, `_lugar()`, `_compania()`, `_CATEGORIA_POR_PALABRA`; `propuestaDelDictado()` |
-| La colilla | `documentos/view.js`, `index.js` | `htmlResultadoDictado()`, `_leerDictado()`; `_pintarResultado()` según `fuente: 'dictado'` |
-| Estilos | `styles/components/domain.css` | `.escaner__boton--escuchando` (borde que late; quieto con movimiento reducido) |
+| El apartado (puro) | `documentos/apartado.js` | `apartadoDelDictado()` (el orden de D1), `otrosApartados()`, `frecuenciaDicha()`, `diaDicho()`, `fijoDicho()` (`_FIJO_POR_PALABRA`), `nombradoEnLaFrase()`, `_DEBE`, `_ENTIDADES`, `_RELACION`, `_persona()`, `_cuota()`; `fijoDelDocumento()` (D4); `valoresDichos()` en `dictado.js` |
+| La empresa que cobra (D5) | `documentos/apartado.js`, `index.js`, `view.js` | `empresaDicha()` (`MARCAS`, `_RAZON_SOCIAL`, `_CLARO_EMPRESA`, `_DEL_CELULAR`); `_fijos()` suma `marca` y `empresa`; `fijoDeLaCuenta` en `htmlResultado()`; fila "Empresa" de `_colillaDelApartado()`; `data-marca` a `_nuevoGastoFijo({ marcaId })` |
+| La colilla y "¿Va en otro lado?" | `documentos/view.js`, `index.js` | `htmlResultadoDictado()`, `_colillaDelApartado()`, `NOMBRE_APARTADO`; `_leerDictado()`, `dictar-apartado`; `_pintarResultado()` según `fuente: 'dictado'` |
+| Los formularios que reciben los datos | `compromisos/index.js`; `tesoreria/acciones/ingresos.js`; `ui/preguntas.js` | `comp-nuevo-fijo-con-datos` (`_nuevoGastoFijoConDatos()`), `comp-nueva-deuda-con-datos` (`_nuevaDeudaConDatos()`); `_ponerIngresoSabido()`; `data-preguntas-inicio="pendiente"` |
+| Estilos | `styles/components/domain.css`; `styles/identidad.css` | `.escaner__boton--escuchando` (borde que late; quieto con movimiento reducido), `.escaner__apartado`, `.escaner__otro-lado`; `.ingresos-vacio__voz` |
 
 **Riesgos**:
 - `_FIN_DEL_LUGAR` corta el lugar en palabras comunes ("donde", "de", "con"): "en Donde Juan" no saca lugar. Sumar ahí solo conectores, nunca nombres.
 - La "y" une números solo en "treinta y cinco" o "y medio" (`_sigueElNumero()`): si se afloja, "50 mil y 20 mil" vuelve a dar 70.000.
 - Chrome trae `SpeechRecognition` sin prefijo y se prefiere a `webkitSpeechRecognition`: una prueba que simule la voz debe cambiar los dos.
 - En el iPhone instalado, la API puede responder `service-not-allowed`: la hoja manda al teclado, no reintenta.
-- Mientras la hoja está en "dictar", "Escribir a mano" también lleva `data-target-action="nuevo-gasto"`: para el botón del resultado usar `[data-escaner-registra]`.
+- "Escribir a mano" (en "dictar" y en el resultado) lleva el mismo `data-target-action` que el botón de crear: para el botón del resultado usar `[data-escaner-registra]`.
+- `_nuevaDeudaConDatos()` llena el formulario antes de `abrirModal()`: el armazón de preguntas se monta al abrir y calcula "pendiente" con lo puesto. Llenarlo después lo abre en la primera pregunta.
+- La pista de la pestaña sale de `filtroDeLente()`: en Deudas, la voz no sabe qué puerta (entidad o persona) se ve; la decide lo dicho, y "Escribir a mano" sí respeta la puerta.
+- Las entidades de `_ENTIDADES` duplican `ENTIDADES_DEUDA` (compromisos) para no importar el dominio: una entidad nueva va en los dos.
+- La persona de una deuda se reconoce con "mi" o con mayúscula: dicho en minúscula ("le debo a juan") queda sin nombre y el formulario lo pregunta.
+- "Claro" dicho cuenta como la empresa solo con `_CLARO_EMPRESA` ("la de Claro", "pagué Claro"); sin eso, la palabra se quita antes de buscar el fijo por nombre. Una empresa nueva con nombre de palabra común necesita la misma regla.
+- Un fijo con la empresa en su nombre o en "¿Cuál plataforma?" gana sobre el nombrado: con dos fijos de Claro (internet y celular), decide el nombre.
 
-**Cambios pendientes**: verlo en un iPhone y un Android reales; varios gastos en una frase; afinar las palabras de categoría con frases reales.
+**Cambios pendientes**: verlo en un iPhone y un Android reales; varios gastos en una frase; afinar las palabras de categoría y de apartado con frases reales; unir el documento escaneado al gasto fijo creado con él.
 
-**Cambios realizados**: 2026-12-19 DIC.1: Cuéntale a Finko. 2026-12-19 DIC.1b: la voz es la puerta del gasto nuevo (detalle en CHANGELOG).
+**Cambios realizados**: 2026-12-19 DIC.1: Cuéntale a Finko. 2026-12-19 DIC.1b: la voz es la puerta del gasto nuevo. 2026-12-20 DIC.3: cada apartado y su factura, y la empresa que cobra (detalle en CHANGELOG).

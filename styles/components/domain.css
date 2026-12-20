@@ -5333,6 +5333,36 @@ button.chip--gastos.chip--active {
   text-underline-offset: 3px;
 }
 
+/* DIC.3 (ADR 243): dónde lo anota Finko, sobre la colilla, y "¿Va en
+   otro lado?" con los demás apartados, debajo de las acciones. */
+.escaner__apartado {
+  display: flex;
+  align-items: center;
+  gap: var(--fk-space-2);
+  align-self: stretch;
+  margin: 0;
+  padding: var(--fk-space-2) var(--fk-space-3);
+  border-radius: var(--fk-radius-md);
+  background: var(--fk-accent-subtle);
+  color: var(--fk-text-primary);
+  font-size: var(--fk-text-sm);
+  text-align: start;
+}
+.escaner__apartado .icon { flex: none; color: var(--fk-accent); }
+
+.escaner__otro-lado {
+  align-self: stretch;
+  padding-top: var(--fk-space-3);
+  border-top: 1px solid var(--fk-border-subtle);
+  text-align: start;
+}
+.escaner__otro-lado-t {
+  margin: 0 0 var(--fk-space-2);
+  font-size: var(--fk-text-sm);
+  font-weight: var(--fk-font-semibold);
+  color: var(--fk-text-secondary);
+}
+
 /* ADR 242: "Terminar" mientras Finko escucha; el borde late para que se
    note que el micrófono está abierto. a11y.css quita el latido con
    prefers-reduced-motion. */

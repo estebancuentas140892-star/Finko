@@ -7,7 +7,8 @@
  *
  * - `form[data-preguntas="Nueva deuda"]`: el nombre que dice el progreso.
  *   `data-resumen-titulo="Así queda tu deuda"`; `data-preguntas-inicio=
- *   "resumen"` abre en el resumen (editar).
+ *   "resumen"` abre en el resumen (editar); `"pendiente"` (DIC.3, ADR 243),
+ *   en la primera pregunta sin respuesta o, si no falta ninguna, en el resumen.
  * - `[data-pregunta="¿Cuánto debes hoy?"]` sobre cada bloque obligatorio, en
  *   el orden del DOM, con `data-ayuda` (una línea), `data-falta` (qué decir
  *   si se sigue sin responder) y `data-resumen` (su rótulo en el resumen).
@@ -997,8 +998,12 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     // ya elegida abre en el saldo).
     if (!id) {
       const inicio = form.dataset.preguntasInicio;
+      // DIC.3 (ADR 243 D2): lo dicho o leído ya llenó parte; se abre en lo
+      // primero que falta o, con todo, en el resumen (la factura).
+      const falta = inicio === 'pendiente' ? lista.find(b => !respondido(b)) : null;
       id = inicio === 'resumen' ? 'resumen'
-        : (inicio && lista.some(b => idDe(b) === inicio)) ? inicio : idDe(lista[0]);
+        : inicio === 'pendiente' ? (falta ? idDe(falta) : 'resumen')
+          : (inicio && lista.some(b => idDe(b) === inicio)) ? inicio : idDe(lista[0]);
     }
     const antes = actual;
     actual = id;

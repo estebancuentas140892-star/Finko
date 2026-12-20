@@ -896,7 +896,19 @@ function _elegirTipoDeuda(el) {
  * una vez el gasto fijo; con "Deudas", el formulario de deuda, que ya pregunta
  * entidad o personal. Con "Todo" o "Pagado" no hay pista: la hoja de siempre.
  */
+/**
+ * "Agregar" de Por pagar (y el botón central en Fijos y Deudas): DIC.3 (ADR
+ * 243 D3) abre "Cuéntale a Finko" con la pista de la pestaña; "Escribir a
+ * mano" vuelve aquí, a `_elegirTipoNuevoAMano`. Ningún dominio importa a
+ * otro: la hoja llega por el bus.
+ */
 function _elegirTipoNuevo() {
+  const filtro = filtroDeLente() ?? getFiltroPorPagar();
+  const contexto = filtro === 'fijo' ? 'fijo' : filtro === 'deuda' ? 'deuda' : 'porpagar';
+  EventBus.emit('dictado:abrir', { contexto, aMano: 'comp-elegir-tipo-nuevo-mano' });
+}
+
+function _elegirTipoNuevoAMano() {
   // ADR 179 D1: la pestaña (Fijos o Deudas) también es pista, como el chip.
   const filtro = filtroDeLente() ?? getFiltroPorPagar();
   if (filtro === 'fijo')  { _nuevoGastoFijo(); return; }
@@ -944,7 +956,7 @@ function _elegirTipoNuevoIr(el) {
 
 // ── HANDLERS DEL MODAL "GASTO FIJO" (ficha 05: mudado desde Agenda) ──
 
-function _nuevoGastoFijo({ categoria = '', nombre = '', monto = 0, frecuencia = '', diaPago = 0 } = {}) {
+function _nuevoGastoFijo({ categoria = '', nombre = '', monto = 0, frecuencia = '', diaPago = 0, pendiente = false, marcaId = '' } = {}) {
   const overlay = document.getElementById('modal-gasto-fijo');
   if (!overlay) return;
 
@@ -980,6 +992,78 @@ function _nuevoGastoFijo({ categoria = '', nombre = '', monto = 0, frecuencia = 
   }
   const campoDia = form?.querySelector('[name="diaPago"]');
   if (campoDia && Number(diaPago) > 0) campoDia.value = String(diaPago);
+  // DIC.3 (ADR 243 D2): lo dicho o leído abre en lo que falta o, con todo,
+  // en la factura para revisarla casilla por casilla.
+  if (form && pendiente) {
+    form.dataset.preguntasInicio = 'pendiente';
+    // La empresa dicha o leída ("Netflix", "EPM", "COMCEL" es Claro) queda
+    // elegida en "¿Cuál plataforma?".
+    const marca = marcaPorId(marcaId) ?? (nombre ? resolverMarca(nombre) : null);
+    const radioMarca = marca ? form.querySelector(`fieldset:not([disabled]) [name="marcaId"][value="${CSS.escape(marca.id)}"]`) : null;
+    if (radioMarca) {
+      radioMarca.checked = true;
+      radioMarca.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    // Con categoría, el campo es la nota: no repite la empresa ni la categoría.
+    if (desc && (radioMarca || nombre.trim().toLowerCase() === String(categoria).toLowerCase())) desc.value = '';
+  }
+  abrirModal(overlay);
+}
+
+/**
+ * DIC.3 (ADR 243 D2): el gasto fijo que se le contó a Finko o que salió de
+ * una cuenta escaneada, con lo entendido puesto (`data-*` del botón).
+ * @param {HTMLElement} el
+ */
+function _nuevoGastoFijoConDatos(el) {
+  const d = el?.dataset ?? {};
+  _nuevoGastoFijo({
+    categoria: d.categoria ?? '', nombre: d.nombre ?? '', monto: Number(d.monto) || 0,
+    frecuencia: d.frecuencia ?? '', diaPago: Number(d.diaPago) || 0, pendiente: true, marcaId: d.marca ?? '',
+  });
+}
+
+/**
+ * DIC.3 (ADR 243 D2): la deuda que se le contó a Finko, con lo entendido
+ * puesto: la entidad o la persona, el tipo, cuánto se debe, la cuota, su día
+ * y las cuotas que faltan. Lo que no se dijo lo pregunta el formulario.
+ * @param {HTMLElement} el
+ */
+function _nuevaDeudaConDatos(el) {
+  const d = el?.dataset ?? {};
+  const tipo = d.tipo === 'deuda-personal' ? 'deuda-personal' : 'deuda-entidad';
+  const overlay = document.getElementById('modal-compromiso');
+  if (!overlay) return;
+  delete overlay.dataset.desde;
+  _rotularHojaDeuda(overlay, tipo, null);
+  _mostrarFormDeuda(overlay, tipo, null, { conTipo: true });
+  const form = overlay.querySelector('#form-compromiso');
+  if (form) {
+    const poner = (nombre, valor) => {
+      if (valor === undefined || valor === null || valor === '') return;
+      const radio = [...form.querySelectorAll(`input[type="radio"][name="${nombre}"]`)].find(r => r.value === String(valor));
+      const campo = radio ?? form.querySelector(`[name="${nombre}"]:not([type="radio"])`);
+      if (!campo) return;
+      if (radio) radio.checked = true;
+      else campo.value = String(valor);
+      campo.dispatchEvent(new Event('input', { bubbles: true }));
+      campo.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+    const pesos = v => (Number(v) > 0 ? miles(Math.round(Number(v))) : '');
+    if (tipo === 'deuda-entidad') {
+      poner('entidad', d.entidad);
+      poner('entidadOtra', d.entidadOtra);
+    } else {
+      poner('descripcion', d.nombre);
+      if (Number(d.cuota) > 0 || Number(d.diaPago) > 0) poner('formaPago', 'cuota');
+    }
+    poner('categoria', d.categoria);
+    poner('saldoTotal', pesos(d.saldo));
+    poner('cuotaMensual', pesos(d.cuota));
+    poner('diaPago', Number(d.diaPago) > 0 ? String(d.diaPago) : '');
+    poner('cuotasRestantes', Number(d.cuotas) > 0 ? String(d.cuotas) : '');
+    form.dataset.preguntasInicio = 'pendiente';
+  }
   abrirModal(overlay);
 }
 
@@ -3036,6 +3120,11 @@ export function initCompromisos() {
   // elección; cada chip lleva a su modal (deuda reusa el ya existente; fijo
   // el suyo, mudado de Agenda).
   registrarAccion('comp-elegir-tipo-nuevo',    _elegirTipoNuevo);
+  registrarAccion('comp-elegir-tipo-nuevo-mano', _elegirTipoNuevoAMano);
+  // DIC.3 (ADR 243): lo que se le cuenta a Finko (o una cuenta escaneada)
+  // llega con sus datos por `registrar-abrir`.
+  registrarAccion('comp-nuevo-fijo-con-datos', _nuevoGastoFijoConDatos);
+  registrarAccion('comp-nueva-deuda-con-datos', _nuevaDeudaConDatos);
   registrarAccion('comp-elegir-tipo-nuevo-ir', _elegirTipoNuevoIr);
   // ORI.1d (ADR 215 D3): "¿Es la cuota de un crédito?" desde el fijo abre la
   // deuda con una entidad con lo que pagas ya puesto como cuota.
