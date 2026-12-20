@@ -1845,7 +1845,7 @@ test.describe('FORM.2f - Gasto fijo y cuenta por preguntas (ADR 142 D5)', () => 
     await expect(form.locator('#gfijo-papel-cuando .papel__v-fila')).toHaveText('El 15 de cada mes');
     await expect(form.locator('#gfijo-papel-cuando .papel__sub')).toHaveText(/^El próximo, el 15 de /);
     await expect(falta).toBeHidden();
-    await expect(form.locator('.papel__mas-t')).toHaveText(['Débito automático', 'Número de contrato', 'Nota', 'Primer pago']);
+    await expect(form.locator('.papel__mas-t')).toHaveText(['Débito automático', 'Número de contrato', 'Nota', 'Primer pago', 'Último pago']);
     await expect(form.locator('#gfijo-mas > .form-disclosure__trigger')).toBeHidden();
     await form.locator('button[type="submit"]').click();
     await expect(page.locator('#modal-gasto-fijo[data-open]')).toHaveCount(0);

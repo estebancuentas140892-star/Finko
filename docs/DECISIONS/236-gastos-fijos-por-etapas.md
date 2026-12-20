@@ -1,6 +1,6 @@
 # ADR 236 - Gastos fijos por etapas: pausar, reactivar y un último pago
 
-**Estado:** Aceptada. D1 a D7 aplicadas en ETP.1 (2026-12-18, SW v965).
+**Estado:** Aceptada. D1 a D7 aplicadas en ETP.1 (2026-12-18, SW v965); D8 y D9 en ETP.2 (2026-12-20, SW v998).
 **Fecha:** 2026-12-18
 **Autores:** pedido directo ( "el transporte de los niños se paga de enero a junio, en julio salen a vacaciones"; "una suscripción a Netflix que decido no pagar durante un mes, pero quiero reactivar al siguiente"; pausar, reactivar o poner fechas de inicio y fin sin eliminar y volver a registrar); Claude Opus 5.5 (diseño e implementación).
 **Relación:** **Amplía** el D4 del [ADR 187](187-cada-pestana-con-su-cifra-y-cada-vencimiento-con-su-pago.md) (la fecha del primer pago) con su par, el último pago, y con pausas. No cambia el schema de `fk_v1` (sigue en v60): los dos campos son opcionales y sin migración.
@@ -66,10 +66,27 @@ Cada cambio de D3 a D6 trae "Deshacer" en el aviso.
 - el total de compromisos de Análisis;
 - los fijos que resta el plan de deudas.
 
+### D8. Una pausa que se repite cada año (ETP.2)
+
+Bajo "Hasta", la casilla "Repetir cada año en estas fechas". La pausa guarda `cadaAnio: true` y vale cada año en las mismas fechas, desde la primera:
+
+- **Pide fecha final y dura menos de un año.** Puede cruzar el año (del 15 de dic al 15 de ene). El 29 de febrero cae el 28 en los años que no lo tienen. Lo que no cumple se lee como una pausa de una sola vez.
+- **No se junta con las de una sola vez.** Saltar un pago en agosto no se come la serie de julio.
+- **"Reactivar ahora" corta solo este año:** las veces pasadas quedan como pausas de una sola vez, la de hoy termina ayer y la serie sigue el año que viene. Nada de antes vuelve a vencer.
+- **"Quitar" deja de repetirla:** las veces que ya empezaron se quedan, como pausas de una sola vez.
+- La ficha la lista siempre como "Cada año, del 1 de jul al 31 de jul". `etapaDelFijo` da la vez de hoy y la próxima.
+
+Rechazadas:
+
+- **Guardar meses (`[7]`):** no sirve para vacaciones del 15 de dic al 15 de ene ni para una semana.
+- **Un campo `repiteHasta` o una lista de años saltados:** otro vocabulario para lo mismo; las pausas de una sola vez ya dicen "este año no".
+
+### D9. El último pago desde el alta (ETP.2)
+
+El formulario del gasto fijo suma "Último pago" a lo opcional: en el teléfono, en "Agrega si quieres", con la pregunta "¿Hasta cuándo lo pagas?" y la misma fila de fecha que "Primer pago"; en escritorio, en "Más opciones". Las reglas son las de D6: una fecha real, no antes del primer pago. Al editar se ve con su fecha, y borrarla guarda `null`. Un pago de "Una sola vez" no lo guarda.
+
 ## Consecuencias
 
 - **Sin migración ni schema nuevo.** Un fijo sin los campos funciona como antes. La nube los sincroniza con el resto del registro.
-- **Pendiente (tarjeta ETP.2):**
-  - una pausa que se repite cada año (las vacaciones de julio);
-  - el último pago en el formulario de alta. Hoy se agrega desde la ficha después de crear el fijo.
+- **ETP.2 cerró lo pendiente** (D8 y D9).
 - **Las deudas no se pausan:** su cuota sigue la regla del ADR 183 D3. Pausar una deuda es otra decisión, porque los intereses siguen corriendo.

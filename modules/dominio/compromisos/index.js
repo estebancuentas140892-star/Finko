@@ -27,7 +27,7 @@ import { seccionDelHash } from '../../infra/router.js';
 import { announce } from '../../infra/a11y.js';
 import { resaltarFilaNueva } from '../../infra/animate.js';
 import { mostrarErroresForm } from '../../infra/form-errors.js';
-import { f, hoy, esc as _esc, fechaLegible } from '../../infra/utils.js';
+import { f, hoy, esc as _esc, fechaLegible, fechaDiaMes } from '../../infra/utils.js';
 import { confirmar } from '../../ui/confirm.js';
 import { mostrarToast } from '../../ui/toast.js';
 import { resolverPagoConPreferida, resolverPagoConSelector, wireToggleDebitoAutomatico, cuentaHabitualDe, cuentaPropuesta, nombreCortoCuenta, VOLVER, mensajeSinSaldo } from '../../infra/cuenta-helper.js';
@@ -1153,6 +1153,9 @@ function _inyectarFormGastoFijo(compromiso = null) {
     // GAS.12d (ADR 187 D4): la fecha del primer pago, si la tiene.
     const f_inicio = form.querySelector('[name="fechaInicio"]');
     if (f_inicio) f_inicio.value = compromiso.fechaInicio ?? '';
+    // ETP.2 (ADR 236 D9): el último pago, si lo tiene.
+    const f_fin = form.querySelector('[name="fechaFin"]');
+    if (f_fin) f_fin.value = compromiso.fechaFin ?? '';
     // GAS.15i (ADR 195 D5): el día de la semana de un semanal es el de su
     // ancla (el día de pago en el mes de su primer pago o de su alta).
     form.dataset.anclaSemana = compromiso.frecuencia === 'Semanal' ? _anclaSemanal(compromiso) : '';
@@ -1197,7 +1200,7 @@ function _inyectarFormGastoFijo(compromiso = null) {
   // Al editar, "Más opciones" se abre si guarda algo: una nota escrita, el
   // débito automático o a dónde se paga. Lo que se guardó no se esconde.
   if (compromiso && (form.querySelector('#gfijo-ranura-nota [name="descripcion"]')?.value
-      || compromiso.debitoAutomatico === true || compromiso.datosPago)) {
+      || compromiso.debitoAutomatico === true || compromiso.datosPago || compromiso.fechaFin)) {
     _abrirMasOpcionesGastoFijo(form, true);
   }
   _syncMonedaGastoFijo(form);
@@ -3258,14 +3261,17 @@ export function initCompromisos() {
   registrarAccion('fijo-pausar', (el) => _cambiarEtapa(el, (c, caja) => {
     const desde = caja?.querySelector('#fijo-pausa-desde')?.value ?? '';
     const hasta = caja?.querySelector('#fijo-pausa-hasta')?.value ?? '';
-    const r = pausasConNueva(c, desde, hasta);
+    // ETP.2 (ADR 236 D8): "Repetir cada año en estas fechas".
+    const cadaAnio = Boolean(caja?.querySelector('#fijo-pausa-cada-anio')?.checked);
+    const r = pausasConNueva(c, desde, hasta, { cadaAnio });
     if (r.error) return r;
+    if (cadaAnio) return { cambios: { pausas: r.pausas }, texto: `En pausa cada año del ${fechaDiaMes(desde)} al ${fechaDiaMes(hasta)}` };
     return { cambios: { pausas: r.pausas }, texto: hasta ? `En pausa del ${fechaLegible(desde)} al ${fechaLegible(hasta)}` : `En pausa desde el ${fechaLegible(desde)}` };
   }));
   registrarAccion('fijo-reactivar', (el) => _cambiarEtapa(el, (c) =>
     ({ cambios: { pausas: pausasAlReactivar(c, hoy()) }, texto: 'Gasto fijo reactivado' })));
   registrarAccion('fijo-quitar-pausa', (el) => _cambiarEtapa(el, (c) =>
-    ({ cambios: { pausas: pausasSinLa(c, el.dataset.desde) }, texto: 'Pausa quitada' })));
+    ({ cambios: { pausas: pausasSinLa(c, el.dataset.desde, hoy()) }, texto: 'Pausa quitada' })));
   registrarAccion('fijo-fin', (el) => _cambiarEtapa(el, (c, caja) => {
     const r = validarFechaFin(c, caja?.querySelector('#fijo-fecha-fin')?.value ?? '');
     return r.error ? r : { cambios: { fechaFin: r.fechaFin }, texto: `Último pago el ${fechaLegible(r.fechaFin)}` };

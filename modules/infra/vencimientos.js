@@ -131,13 +131,77 @@ export function ocurrenciasEnMes(item, year, month) {
 /** true si la fecha cae después del último pago o dentro de una pausa. */
 function _fueraDeEtapa(iso, fin, pausas) {
   if (fin && iso > fin) return true;
-  return pausas.some(p => iso >= p.desde && (!p.hasta || iso <= p.hasta));
+  return pausas.some(p => pausaQueCubre(p, iso) !== null);
+}
+
+/** La misma fecha `k` años después; el 29 de febrero cae el 28 si no hay. */
+function _correrAnios(iso, k) {
+  const y = Number(iso.slice(0, 4)) + k;
+  const resto = iso.slice(4);
+  const bisiesto = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+  return `${String(y).padStart(4, '0')}${resto === '-02-29' && !bisiesto ? '-02-28' : resto}`;
+}
+
+/**
+ * La vez `k` de una pausa (ETP.2, ADR 236 D8): la de cada año corre sus dos
+ * fechas `k` años; la de una sola vez solo tiene la vez 0.
+ * @param {{ desde: string, hasta: string|null, cadaAnio?: boolean }} p
+ * @param {number} k
+ * @returns {{ desde: string, hasta: string|null }}
+ */
+export function vezDePausa(p, k) {
+  if (!p.cadaAnio || k === 0) return { desde: p.desde, hasta: p.hasta };
+  return { desde: _correrAnios(p.desde, k), hasta: _correrAnios(p.hasta, k) };
+}
+
+/**
+ * La vez de la pausa que cubre `iso`, con su número `k` (ETP.2, ADR 236 D8).
+ * Una pausa de cada año dura menos de un año: la cubren la vez de ese año o
+ * la del anterior (del 15 de dic al 15 de ene). null si ninguna lo cubre.
+ * @param {{ desde: string, hasta: string|null, cadaAnio?: boolean }} p
+ * @param {string} iso 'YYYY-MM-DD'
+ * @returns {{ desde: string, hasta: string|null, k: number }|null}
+ */
+export function pausaQueCubre(p, iso) {
+  const cubre = v => iso >= v.desde && (!v.hasta || iso <= v.hasta);
+  if (!p.cadaAnio) return cubre(p) ? { desde: p.desde, hasta: p.hasta, k: 0 } : null;
+  const k0 = Number(iso.slice(0, 4)) - Number(p.desde.slice(0, 4));
+  for (const k of [k0, k0 - 1]) {
+    if (k < 0) continue;
+    const v = vezDePausa(p, k);
+    if (cubre(v)) return { ...v, k };
+  }
+  return null;
+}
+
+/**
+ * La próxima vez de la pausa que empieza después de `iso` (ETP.2): la de una
+ * sola vez, si todavía no empieza; la de cada año, la de este año o la del
+ * siguiente.
+ * @param {{ desde: string, hasta: string|null, cadaAnio?: boolean }} p
+ * @param {string} iso
+ * @returns {{ desde: string, hasta: string|null }|null}
+ */
+export function proximaVezDePausa(p, iso) {
+  if (!p.cadaAnio) return p.desde > iso ? { desde: p.desde, hasta: p.hasta } : null;
+  const k0 = Math.max(0, Number(iso.slice(0, 4)) - Number(p.desde.slice(0, 4)));
+  for (const k of [k0, k0 + 1]) {
+    const v = vezDePausa(p, k);
+    if (v.desde > iso) return v;
+  }
+  return null;
+}
+
+/** true si una pausa de cada año dura menos de un año (si no, no se repite). */
+function _cabeEnUnAnio(desde, hasta) {
+  return Boolean(hasta) && hasta < _correrAnios(desde, 1);
 }
 
 /**
  * Las pausas de un fijo, legibles y en orden (ETP.1, ADR 236 D1): cada una
  * `{ desde, hasta }` en 'YYYY-MM-DD'; `hasta` null es "hasta que lo
- * reactives". Lo que no se puede leer se ignora: nunca rompe el calendario.
+ * reactives". Con `cadaAnio: true` (ETP.2, D8) se repite cada año en las
+ * mismas fechas, desde la primera. Lo que no se puede leer se ignora: nunca rompe el calendario.
  *
  * @param {{ pausas?: unknown }} item
  * @returns {Array<{ desde: string, hasta: string|null }>}
@@ -145,7 +209,13 @@ function _fueraDeEtapa(iso, fin, pausas) {
 export function pausasDelFijo(item) {
   if (!item || !Array.isArray(item.pausas)) return [];
   return item.pausas
-    .map(p => ({ desde: fechaLocalISO(p?.desde), hasta: p?.hasta ? fechaLocalISO(p.hasta) : null }))
+    .map((p) => {
+      const out = { desde: fechaLocalISO(p?.desde), hasta: p?.hasta ? fechaLocalISO(p.hasta) : null };
+      // ETP.2 (ADR 236 D8): se repite cada año solo si tiene fin y dura
+      // menos de un año; si no, cuenta como una pausa de una sola vez.
+      if (p?.cadaAnio === true && out.desde && _cabeEnUnAnio(out.desde, out.hasta)) out.cadaAnio = true;
+      return out;
+    })
     .filter(p => p.desde && (p.hasta === null || p.hasta >= p.desde))
     .sort((a, b) => a.desde.localeCompare(b.desde));
 }
@@ -164,9 +234,12 @@ export function etapaDelFijo(item, hoyISO) {
   const fin = item && typeof item === 'object' ? fechaLocalISO(item.fechaFin) : null;
   const pausas = pausasDelFijo(item);
   const hoyCorto = String(hoyISO ?? '').slice(0, 10);
-  const proxima = pausas.find(p => p.desde > hoyCorto && (!fin || p.desde <= fin)) ?? null;
+  // ETP.2 (ADR 236 D8): de una pausa de cada año cuenta la vez de hoy o la próxima.
+  const proxima = pausas.map(p => proximaVezDePausa(p, hoyCorto))
+    .filter(v => v && (!fin || v.desde <= fin))
+    .sort((a, b) => a.desde.localeCompare(b.desde))[0] ?? null;
   if (fin && hoyCorto > fin) return { estado: 'terminado', hasta: null, fin, proxima: null };
-  const actual = pausas.find(p => p.desde <= hoyCorto && (!p.hasta || p.hasta >= hoyCorto));
+  const actual = pausas.map(p => pausaQueCubre(p, hoyCorto)).find(Boolean);
   if (actual) return { estado: 'pausado', hasta: actual.hasta, fin, proxima };
   return { estado: 'activo', hasta: null, fin, proxima };
 }

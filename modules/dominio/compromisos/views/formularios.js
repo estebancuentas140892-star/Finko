@@ -577,7 +577,7 @@ export function renderFormGastoFijo({ categoriaActual = '' } = {}) {
   return `
     <form id="form-gasto-fijo" novalidate data-preguntas="Nuevo gasto fijo" data-papel data-papel-color="indigo"
           data-resumen-titulo="Así queda tu gasto fijo" data-resumen-agregar="También puedes hacerlo después."
-          data-factura-titulo="Nuevo gasto fijo" data-resumen-opcionales="Débito automático|Para pagar|Nota|Primer pago" data-resumen-opcionales-dos>
+          data-factura-titulo="Nuevo gasto fijo" data-resumen-opcionales="Débito automático|Para pagar|Nota|Primer pago|Último pago" data-resumen-opcionales-dos>
       <input type="hidden" name="tipo" value="fijo" />
       <div hidden data-factura-quien id="gfijo-factura-quien"></div>
       ${_htmlPapelFijo()}
@@ -714,6 +714,13 @@ export function renderFormGastoFijo({ categoriaActual = '' } = {}) {
         <div class="form-disclosure__panel" id="gfijo-mas-panel" hidden>
           <div id="gfijo-ranura-nota" data-opcional="Nota" hidden></div>
           <div id="gfijo-ranura-inicio" data-opcional="Primer pago" data-titulo-opcional="¿Desde cuándo lo pagas?" hidden></div>
+          <div class="form-group" id="gfijo-fin" data-opcional="Último pago" data-resumen="Último pago" data-titulo-opcional="¿Hasta cuándo lo pagas?"
+               data-ayuda="Después de esa fecha deja de vencer. Puedes cambiarlo en su ficha.">
+            <label for="gfijo-fecha-fin" class="label">Último pago <span class="form-optional">Opcional</span></label>
+            <input id="gfijo-fecha-fin" name="fechaFin" class="input" type="date" aria-describedby="gfijo-fin-ayuda"
+                   data-vacio="Elegir fecha" data-fila="Último pago" />
+            <p class="form-hint" id="gfijo-fin-ayuda">Si sabes cuándo dejas de pagarlo, como el transporte escolar en junio. Después de esa fecha deja de vencer.</p>
+          </div>
           ${htmlCamposPago('gfijo')}
           ${debito ? `<div id="gfijo-ranura-debito" data-opcional="Débito automático">${debito}</div>` : ''}
         </div>

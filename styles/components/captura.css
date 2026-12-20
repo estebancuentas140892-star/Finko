@@ -3085,6 +3085,9 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
 .ficha-fijo__pausa { display: flex; align-items: center; justify-content: space-between; gap: var(--fk-space-2); color: var(--fk-text-primary); font-size: var(--fk-text-sm); }
 .ficha-fijo__etapas-abrir { min-height: 44px; padding: 0; border: 0; background: none; text-align: left; color: var(--fk-text-accent); font: inherit; font-weight: var(--fk-font-semibold); cursor: pointer; }
 .ficha-fijo__etapas-mas:not([hidden]) { display: flex; flex-direction: column; gap: var(--fk-space-2); }
+/* ETP.2 (ADR 236 D8): "Repetir cada año en estas fechas", a 44 px de alto. */
+.ficha-fijo__cada-anio { display: flex; align-items: center; gap: var(--fk-space-2); min-height: 44px; color: var(--fk-text-primary); font-size: var(--fk-text-sm); cursor: pointer; }
+.ficha-fijo__cada-anio > input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--fk-section-accent); }
 /* Con meses sin pagar, cuántos y desde cuándo (GAS.12b), sobre los pagos. */
 .ficha-fijo__vencido { margin: 0; padding: 10px 14px; border-radius: 14px; background: var(--fk-danger-bg); color: var(--fk-danger-text); font-size: 0.875rem; font-weight: var(--fk-font-semibold); }
 .ficha-fijo__registrar { width: 100%; min-height: 52px; border-radius: var(--fk-radius-full); font-size: 1rem; font-weight: var(--fk-font-bold); }
@@ -3254,7 +3257,9 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
 #form-gasto-fijo .gfijo-semana__dia:has(:checked) { background: var(--fk-section-accent); color: var(--fk-bg-surface); }
 /* La fila "Primer pago": el ícono, el rótulo, la fecha y la flecha. */
 #form-gasto-fijo.form-preguntas #gfijo-inicio > .label,
-#form-gasto-fijo.form-preguntas #gfijo-inicio-ayuda { display: none; }
+#form-gasto-fijo.form-preguntas #gfijo-inicio-ayuda,
+#form-gasto-fijo.form-preguntas #gfijo-fin > .label,
+#form-gasto-fijo.form-preguntas #gfijo-fin-ayuda { display: none; }
 .campo-finko--fila { gap: 12px; min-height: 52px; padding: 0 14px; border: 0; border-radius: 16px; }
 .campo-finko--fila .campo-finko__ico { flex: none; width: 20px; height: 20px; color: var(--fk-text-secondary); }
 .campo-finko--fila .campo-finko__k { flex: 1; min-width: 0; color: var(--fk-text-secondary); }

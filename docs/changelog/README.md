@@ -1,13 +1,13 @@
 # Historial de cambios por mes
 
-> Revisado: 2026-12-18. Lo más reciente vive en [`../CHANGELOG.md`](../CHANGELOG.md); aquí, lo anterior.
+> Revisado: 2026-12-20. Lo más reciente vive en [`../CHANGELOG.md`](../CHANGELOG.md); aquí, lo anterior.
 
 Cuando un mes pasa su techo de tamaño, se parte en varios archivos. Los nombres no siguen el orden de las fechas: usa esta tabla para saber dónde buscar.
 
 | Fechas | Archivo |
 |---|---|
-| 2026-12-07 en adelante | [`../CHANGELOG.md`](../CHANGELOG.md) (mes corriente) |
-| 2026-12-01 a 2026-12-06 | [`2026-12.md`](2026-12.md) |
+| 2026-12-18 en adelante | [`../CHANGELOG.md`](../CHANGELOG.md) (mes corriente) |
+| 2026-12-01 a 2026-12-17 | [`2026-12.md`](2026-12.md) |
 | 2026-11-21 a 2026-11-30 | [`2026-11.md`](2026-11.md) |
 | 2026-11-15 a 2026-11-21 | [`2026-11-c.md`](2026-11-c.md) |
 | 2026-11-13 a 2026-11-14 | [`2026-11-b.md`](2026-11-b.md) |
