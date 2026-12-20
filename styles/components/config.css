@@ -115,6 +115,21 @@
   margin: 0;
 }
 
+/* ADR 250: un bloque unido a otro (`_unir()` en config/view.js) deja de ser
+   tarjeta: va dentro de la del primero, separado por un filete, con su
+   subtítulo un punto más chico. */
+.config-section.config-section--parte {
+  background: none;
+  border: 0;
+  border-block-start: 1px solid var(--fk-border-subtle);
+  border-radius: 0;
+  box-shadow: none;
+  padding: var(--fk-space-4) 0 0;
+}
+.config-section__title--parte {
+  font-size: var(--fk-text-base);
+}
+
 .config-section__desc {
   font-size: var(--fk-text-sm);
   color: var(--fk-text-secondary);

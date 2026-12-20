@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(config): Ajustes más simple, 13 bloques en vez de 19 · 2026-12-20
+
+[ADR 250](DECISIONS/250-ajustes-mas-simple.md); ficha [`contexto/configuracion.md`](contexto/configuracion.md). SW v1008.
+
+- Perfil y nivel, tema, letra y centavos, actualizar, instalar y atajos, y "Acerca de" con los valores al día van juntos: `_unir()` los cose sin tocar sus ids ni su cableado.
+- El escritorio usa los mismos cuatro grupos que el teléfono (antes "La app" iba primero).
+- "Acerca de" dejaba de ser cierto con la nube ("solo en este dispositivo", "no necesitas una cuenta") y repetía el salario mínimo: queda la versión y una frase cierta.
+- El interruptor del tema dice "Tema claro": antes decía "Tema oscuro activo" estando apagado.
+
 ### fix(niveles): sin hueco donde estaba Inversión · 2026-12-20
 
 [ADR 230](DECISIONS/230-niveles-de-experiencia.md) D12, ficha [niveles](contexto/niveles.md). En Principiante, las pestañas de Ahorro dejaban vacío el sitio de Inversión.

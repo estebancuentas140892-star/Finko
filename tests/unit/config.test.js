@@ -55,7 +55,8 @@ describe('renderPanelConfig() - perfil con situación laboral (CFG.1)', () => {
 
   // B3: el `<dl class="config-info">` del perfil repetía los mismos dos datos
   // que el formulario de abajo ya muestra rellenados. Las `.config-info`
-  // que quedan en el panel son "Valores al día" (IND.1) y "Acerca de".
+  // que queda en el panel es la de "Valores al día" (IND.1), dentro de
+  // "Acerca de" (ADR 250).
   it('el perfil ya no repite nombre y situación en un resumen aparte', () => {
     S.perfil.nombre = 'Esteban';
     renderPanelConfig();
@@ -63,7 +64,7 @@ describe('renderPanelConfig() - perfil con situación laboral (CFG.1)', () => {
     const perfil = document.querySelector('section[aria-labelledby="config-perfil-title"]');
     expect(perfil.querySelector('.config-info')).toBeNull();
     const infos = [...document.querySelectorAll('#panel-config .config-info')];
-    expect(infos.map(dl => dl.closest('section').getAttribute('aria-labelledby'))).toEqual(['config-tasas-title', 'config-about-title']);
+    expect(infos.map(dl => dl.closest('section').getAttribute('aria-labelledby'))).toEqual(['config-tasas-title']);
     expect(document.querySelector('label[for="config-nombre"]').textContent.trim()).toBe('Tu nombre');
   });
 });
@@ -113,16 +114,17 @@ describe('renderPanelConfig() - grupos, jerarquía de botón y sprite (B1, B2, B
     renderPanelConfig();
   });
 
-  it('agrupa el panel en seis bloques rotulados, con "La app" primero', () => {
-    // Familia (APR.3a, ADR 093 D2) va después de Tu cuenta: el tutor
-    // administra ahí los perfiles de los niños.
+  it('agrupa el panel en los mismos cuatro grupos del teléfono (ADR 250)', () => {
     const rotulos = [...document.querySelectorAll('.config-grupo__label')].map(e => e.textContent.trim());
-    expect(rotulos).toEqual(['La app', 'Tu cuenta', 'Familia', 'Tus datos', 'Impuestos', 'Información']);
+    expect(rotulos).toEqual(['Tú y tu familia', 'Tus datos', 'La app', 'Información']);
   });
 
-  it('el interruptor de tema vive en el primer grupo, no a dos pantallas de scroll', () => {
-    const primerGrupo = document.querySelector('.config-grupo');
-    expect(primerGrupo.querySelector('#toggle-tema')).not.toBeNull();
+  it('tema, letra y centavos son un solo bloque, "Apariencia" (ADR 250)', () => {
+    const apariencia = document.querySelector('section[aria-labelledby="config-tema-title"]');
+    expect(apariencia.querySelector('#toggle-tema')).not.toBeNull();
+    expect(apariencia.querySelector('#config-letra-title').tagName).toBe('H3');
+    expect(apariencia.querySelector('#toggle-centavos')).not.toBeNull();
+    expect(document.querySelector('label[for="toggle-tema"]').textContent.trim()).toBe('Tema claro');
   });
 
   it('deja un solo botón primario en reposo: el de guardar perfil', () => {
@@ -591,10 +593,10 @@ describe('renderPanelConfig() - candado de acceso (CFG.5a)', () => {
     expect(campo.type).toBe('password');
   });
 
-  it('el bloque vive en el grupo "Tu cuenta", junto al perfil', () => {
+  it('el bloque vive en el grupo "Tú y tu familia", junto al perfil', () => {
     renderPanelConfig();
     const grupo = document.getElementById('form-bloqueo-crear').closest('.config-grupo');
-    expect(grupo.querySelector('.config-grupo__label').textContent.trim()).toBe('Tu cuenta');
+    expect(grupo.querySelector('.config-grupo__label').textContent.trim()).toBe('Tú y tu familia');
   });
 });
 
@@ -627,19 +629,21 @@ describe('renderPanelConfig() - índice de filas bajo 1024px (ADR 112)', () => {
     const rotulos = [...document.querySelectorAll('.config-grupo__label')].map(e => e.textContent.trim());
     // ADR 136 D1: cuatro grupos en frase.
     expect(rotulos).toEqual(['Tú y tu familia', 'Tus datos', 'La app en este teléfono', 'Información']);
+    // ADR 250: 13 filas; perfil y nivel van juntos.
+    expect(document.querySelectorAll('.config-fila__boton')).toHaveLength(13);
     const perfil = document.querySelector('.config-fila__boton[data-fila="perfil"]');
     expect(perfil.querySelector('.config-fila__teja--inicial').textContent).toBe('L');
     expect(perfil.closest('h2').id).toBe('config-perfil-title');
     expect(perfil.getAttribute('aria-expanded')).toBe('false');
-    expect(perfil.querySelector('.config-fila__estado').textContent).toBe('Laura');
+    expect(perfil.querySelector('.config-fila__estado').textContent).toBe('Laura, nivel intermedio');
     expect(document.getElementById('config-fila-perfil').hidden).toBe(true);
     // El formulario sigue dentro del panel, con su id: config/index.js lo cablea igual.
     expect(document.querySelector('#panel-config #form-perfil')).not.toBeNull();
     expect(document.querySelector('.config-fila__boton[data-fila="bloqueo"] .config-fila__estado').textContent).toBe('Apagado');
     // ADR 136 D1: cada fila con la teja del tablero.
     const teja = (fila) => document.querySelector(`.config-fila__boton[data-fila="${fila}"] .config-fila__teja use`)?.getAttribute('href');
-    expect(['familia', 'nube', 'datos', 'recordatorios', 'instalar', 'actualizar', 'compartir', 'legal'].map(teja))
-      .toEqual(['#i-users', '#i-cloud', '#i-archive', '#i-bell', '#i-download', '#i-refresh', '#i-compartir', '#i-doc']);
+    expect(['familia', 'nube', 'datos', 'recordatorios', 'app', 'compartir', 'legal'].map(teja))
+      .toEqual(['#i-users', '#i-cloud', '#i-archive', '#i-bell', '#i-refresh', '#i-compartir', '#i-doc']);
     // ADR 226 D4: "Comparte Finko" abre el grupo Información.
     const info = [...document.querySelectorAll('.config-grupo')].at(-1);
     expect([...info.querySelectorAll('.config-fila__boton')].map(b => b.dataset.fila)).toEqual(['compartir', 'legal', 'acerca']);
@@ -656,25 +660,25 @@ describe('renderPanelConfig() - índice de filas bajo 1024px (ADR 112)', () => {
     expect(document.getElementById('config-fila-impuestos').hidden).toBe(false);
   });
 
-  it('el tema es un interruptor en la fila; lo que pide atención lleva su aviso (ADR 136 D1)', () => {
+  it('el tema va en la fila "Apariencia"; lo que pide atención lleva su aviso (ADR 250, ADR 136 D1)', () => {
     anchoTelefono(true);
     renderPanelConfig();
-    const tema = document.querySelector('.config-tema-fila #toggle-tema');
-    expect(tema.getAttribute('role')).toBe('switch');
-    expect(tema.hasAttribute('data-tema-fila')).toBe(true);
-    expect(tema.checked).toBe(true);
-    expect(document.querySelector('.config-fila__boton[data-fila="tema"]')).toBeNull();
+    const apariencia = document.querySelector('.config-fila__boton[data-fila="apariencia"]');
+    expect(apariencia.querySelector('.config-fila__estado').textContent).toBe('Tema oscuro, letra normal');
+    expect(document.querySelector('#config-fila-apariencia #toggle-tema')).not.toBeNull();
+    expect(document.querySelector('#config-fila-apariencia #config-letra-title')).not.toBeNull();
+    expect(document.querySelector('#config-fila-acerca #config-tasas-title')).not.toBeNull();
     const respaldo = document.querySelector('.config-fila__boton[data-fila="datos"]');
     expect(respaldo.querySelector('.config-fila__nombre').textContent).toBe('Respaldo y exportación');
     expect(respaldo.querySelector('.config-fila__estado--aviso').textContent).toBe('Nunca has guardado un respaldo');
     expect(document.querySelector('.config-fila__boton[data-fila="nube"] .config-fila__nombre').textContent).toContain('Copia en la nube');
   });
 
-  it('desde 1024px el panel es el de siempre: sin filas y con "La app" primero (D6)', () => {
+  it('desde 1024px el panel se pinta abierto, sin filas (D6)', () => {
     anchoTelefono(false);
     renderPanelConfig();
     expect(document.querySelector('.config-fila__boton')).toBeNull();
-    expect(document.querySelector('.config-grupo__label').textContent.trim()).toBe('La app');
+    expect(document.querySelector('.config-grupo__label').textContent.trim()).toBe('Tú y tu familia');
   });
 
   it('el bloque de atajos lleva la clase que lo esconde sin puntero fino (D4)', () => {

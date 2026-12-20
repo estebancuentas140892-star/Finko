@@ -4274,7 +4274,6 @@ body:not(.light-theme) .cov__fill {
   .config-fila__estado { font-size: var(--fk-text-sm); }
   .config-fila__estado--aviso { display: flex; align-items: center; gap: var(--fk-space-1); color: var(--fk-warning-text); }
   .config-fila__estado--aviso .icon { flex: none; width: 14px; height: 14px; } /* del alto del texto */
-  .config-tema-fila .toggle { flex: none; }
 }
 
 /* D3: Respaldo y exportación, en los dos anchos. */
