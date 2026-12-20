@@ -26,7 +26,7 @@
 ## 2. Últimas 5 tareas cerradas
 
 **"Hablar" ya usa el micrófono - 2026-12-20**
-`Permissions-Policy` de `vercel.json` bloqueaba el micrófono (`microphone=()`); ahora `microphone=(self)` ([ADR 242](DECISIONS/242-cuentale-a-finko.md)).
+`Permissions-Policy` de `vercel.json` bloqueaba el micrófono (`microphone=()`); ahora `microphone=(self)` ([ADR 242](DECISIONS/242-cuentale-a-finko.md)). SW v1001.
 
 **ETP.2, la pausa de cada año y el último pago al crear el fijo - 2026-12-20**
 "Repetir cada año en estas fechas" en la ficha del fijo y "Último pago" en su alta ([ADR 236](DECISIONS/236-gastos-fijos-por-etapas.md) D8 y D9). SW v1000.
