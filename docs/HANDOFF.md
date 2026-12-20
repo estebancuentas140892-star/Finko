@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-20. Última tarea cerrada: TRM.1, el dólar de hoy es la TRM vigente.
+> Revisado: 2026-12-20. Última tarea cerrada: CUO.2, la cuota baja cuando terminas una compra.
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,7 +13,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7692/7692 (2026-12-20) |
+| Tests unitarios + integración | 7706/7706 (2026-12-20) |
 | Tests E2E | 998/999 (2026-12-19); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**CUO.2, la cuota baja cuando terminas una compra - 2026-12-20**
+Al pagar la última cuota, Finko baja la cuota de la tarjeta y lo avisa en Novedades ([ADR 247](DECISIONS/247-la-cuota-baja-cuando-terminas-una-compra.md)). SW v998.
 
 **TRM.1, el dólar de hoy es la TRM vigente - 2026-12-20**
 Sale de datos.gov.co (Superfinanciera) con su vigencia; el fin de semana ya no se queda con la del viernes ([ADR 246](DECISIONS/246-trm-vigente-de-la-superfinanciera.md)). SW v997.
@@ -36,9 +39,6 @@ Hablar, escanear y pegar un mensaje son los botones; Deudas pregunta entidad o p
 
 **DIC.3, Cuéntale a Finko en cada apartado - 2026-12-20**
 Lo dicho va a su apartado y abre su factura llena; voz en Por pagar e Ingresos; reconoce Claro, EPM, Tigo ([ADR 243](DECISIONS/243-cuentale-a-finko-en-cada-apartado.md)). SW v994.
-
-**CUO.1, compras a cuotas dichas a Finko y a la vista en la tarjeta - 2026-12-20**
-"A 12 cuotas con la Visa" llega al gasto; la tarjeta dice en qué cuota va cada compra ([ADR 244](DECISIONS/244-compras-a-cuotas-dichas-y-a-la-vista.md)). SW v992.
 
 ---
 

@@ -60,6 +60,7 @@ const _EMOJI = {
   'debito-sin-saldo':   '⏰',
   'suscripciones-varias': '🔁',
   'avances-seguidos':   '💳',
+  'cuota-terminada':    '💳',
 };
 
 // ── API PÚBLICA ──────────────────────────────────────────────────
