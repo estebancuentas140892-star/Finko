@@ -12,6 +12,12 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(niveles): sin hueco donde estaba Inversión · 2026-12-20
+
+[ADR 230](DECISIONS/230-niveles-de-experiencia.md) D12, ficha [niveles](contexto/niveles.md). En Principiante, las pestañas de Ahorro dejaban vacío el sitio de Inversión.
+- El par que pierde una pestaña queda de una columna y crece la mitad (`:has(> .bloque-tabs__tab[hidden])`): Fondo, Reservas y Metas llenan el riel.
+- Tests: 1 E2E nuevo (`niveles.test.js`, falla sin el arreglo). SW v1007.
+
 ### feat(documentos): DIC.5b, la factura del gasto dicho abre completa · 2026-12-20
 
 [ADR 248](DECISIONS/248-de-lo-dicho-a-la-factura-en-un-paso.md) D3 (cambia el ADR 162 D2 solo en lo dicho), ficha [documentos](contexto/documentos.md). Al probar DIC.5, la factura abría en el precio o preguntando "¿Qué fue?" y necesidad o deseo.

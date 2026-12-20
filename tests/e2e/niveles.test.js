@@ -29,6 +29,22 @@ const conDatos = (config = {}) => {
 test.describe('teléfono', () => {
   test.use({ viewport: { width: 393, height: 873 }, hasTouch: true });
 
+  test('Principiante: Ahorro sin Inversión y sin hueco en las pestañas (ADR 230 D12)', async ({ page }) => {
+    await sembrar(page, conDatos({ nivel: 'principiante' }));
+    await page.goto('/#metas');
+    const riel = page.locator('#sec-metas .bloque-tabs');
+    await expect(riel.locator('[data-section="inversion"]')).toBeHidden();
+    const tabs = riel.locator('.bloque-tabs__tab:visible');
+    await expect(tabs).toHaveCount(3);
+    // Las tres llenan el riel: el borde derecho de Metas llega al del riel.
+    const finRiel = await riel.evaluate(el => {
+      const r = el.getBoundingClientRect();
+      return r.right - parseFloat(getComputedStyle(el).paddingRight);
+    });
+    const finMetas = await riel.locator('[data-section="metas"]').evaluate(el => el.getBoundingClientRect().right);
+    expect(Math.abs(finRiel - finMetas)).toBeLessThan(3);
+  });
+
   test('Principiante: tu mes en tres respuestas, el completo a un toque y de vuelta', async ({ page }) => {
     await sembrar(page, conDatos({ nivel: 'principiante' }));
     await page.goto('/#analisis');

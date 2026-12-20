@@ -12,7 +12,7 @@
 
 - **Objetivo**          : que cada persona vea Finko con la profundidad que le sirve, sin tres apps, sin datos distintos y sin bloquear funciones. El nivel decide qué se muestra primero, nunca qué se guarda.
 - **Estado actual**     : en evolución (tarjeta NIV). **NIV.1 cerrada (2026-12-17)**: el dato y la tabla, elegir al empezar y en Ajustes, Novedades para quien ya usaba Finko y Análisis en Principiante ("tu mes en tres respuestas"). Avanzado ve por ahora lo mismo que Intermedio y Ajustes lo dice. **NIV.2a (2026-12-20)**: Principiante no ve Inversión en la navegación salvo que ya tenga una (D12). **NIV.2b (2026-12-20)**: Principiante sin estrategia de deudas y en pesos (D13); Avanzado sin consejos (D14).
-- **Verificado contra** : commit de NIV.2b (2026-12-20, SW v998).
+- **Verificado contra** : commit del fix de NIV.2a (2026-12-20, SW v1007).
 
 **Dónde vive**
 
@@ -34,6 +34,7 @@
 **Riesgos**:
 - Una pieza que no está en `_PIEZAS` se ve en todos los niveles. Al sumar una pantalla por nivel, agregar su pieza ahí; si no, Principiante la ve igual que Intermedio.
 - "Ver el análisis completo" es estado del módulo (`_verCompleto`) y se apaga al salir de `#analisis` en el `hashchange`. Si Análisis gana otra forma de entrar sin cambiar el hash, revisar que no quede abierto.
+- Ocultar una pestaña de un par (`.bloque-tabs__par`) lo deja de una columna con `:has(> [hidden])` en `identidad.css`; una pestaña nueva con pieza en otro riel necesita la misma regla o deja hueco.
 - Un enlace nuevo a un lugar con pieza (hoy solo `#inversion`) debe llevar `data-pieza` o preguntar `seOfreceLugar()`; si no, Principiante lo ve.
 - Un e2e que recorra el onboarding tiene que tocar el paso del nivel (`smoke.test.js`, `primera-cuenta-e-ingresos.test.js`).
 - "¿Cuánto te entró?" suma `S.ingresosPuntuales`: un ingreso fijo cuenta cuando queda registrado como recibido, no cuando se espera.
@@ -43,5 +44,6 @@
 **Cambios realizados**: 2026-12-17 NIV.1: la base, elegir el nivel y Análisis en Principiante (detalle en CHANGELOG).
 2026-12-20 NIV.2a: Inversión fuera de la navegación de Principiante.
 2026-12-20 NIV.2b: Principiante sin estrategia de deudas y en pesos; Avanzado sin consejos.
+2026-12-20 NIV.2a fix: sin hueco en las pestañas de Ahorro.
 
 **Observaciones**: el ADR 230 acota el ADR 003 en Avanzado (desde NIV.3) y reabre la nota 1 del D3 del ADR 024 (el ingreso como flujo en Análisis; en NIV.1, solo en Principiante). Respeta el ADR 087: el panel de Avanzado irá en Análisis con un enlace desde Inicio.

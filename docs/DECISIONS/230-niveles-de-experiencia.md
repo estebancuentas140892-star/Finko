@@ -98,6 +98,7 @@ Pedido directo (2026-12-20): quien elige Principiante seguía viendo Inversión,
 - **Pieza `ahorro-inversion`**, de Intermedio y Avanzado. En Principiante se oculta el enlace del sidebar, la pestaña de Ahorro, la fila de Inversión en la hoja "¿Para qué sirve?" de Ahorro (el título dice "tres lugares") y los accesos "Explorar inversiones" y "Aportar a tus inversiones" del asistente de distribución.
 - **Lo anotado manda:** con una inversión registrada, Principiante la sigue viendo (`seMuestra()`). El nivel ordena lo que se ofrece, nunca esconde datos (D2).
 - **No se bloquea:** `#inversion` sigue abriendo, la lección de invertir de Aprende sigue llevando ahí, y Análisis completo sigue mostrando su total. Cambiar a Intermedio la devuelve.
+- **Sin hueco:** en el teléfono, el par de pestañas de Ahorro que pierde a Inversión queda de una columna y crece la mitad, así Fondo, Reservas y Metas llenan el riel (corregido el 2026-12-20, SW v1007).
 - **Una sola puerta:** `seOfreceLugar(hash)` en `infra/nivel.js` y el atributo `data-pieza`, que `ui/piezas.js` sincroniza en cada render y al cambiar de nivel.
 
 ### D13. Principiante: lo esencial y en pesos (NIV.2b)
