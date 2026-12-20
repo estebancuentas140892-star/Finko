@@ -25,6 +25,7 @@ import { announce } from '../../infra/a11y.js';
 import { mostrarErroresForm } from '../../infra/form-errors.js';
 import { hoy, f } from '../../infra/utils.js';
 import { vigilarCambioDeMes } from '../../infra/mes-bloque.js';
+import { ve } from '../../infra/nivel.js';
 import { mostrarToast } from '../../ui/toast.js';
 import { resolverPagoConPreferida } from '../../infra/cuenta-helper.js';
 import { wireIconoPicker } from '../../infra/icon-picker.js';
@@ -609,7 +610,7 @@ function _editarGasto(el) {
   const avanceCheck = form.querySelector('[name="avanceTC"]');
   if (avanceCheck) avanceCheck.checked = gasto.avanceTC === true;
   const avanceNudge = form.querySelector('#gasto-avance-nudge');
-  if (avanceNudge) avanceNudge.hidden = gasto.avanceTC !== true;
+  if (avanceNudge) avanceNudge.hidden = gasto.avanceTC !== true || !ve('consejos');
   _actualizarNudgeSobrecupo();
 
   const titulo = overlay.querySelector('.modal__title');
@@ -1034,7 +1035,7 @@ function _montarFormGasto(opciones = {}) {
       }
     }
     if (t.name === 'avanceTC' && avanceNudge) {
-      avanceNudge.hidden = !t.checked;
+      avanceNudge.hidden = !t.checked || !ve('consejos');
     }
     if (t.name === 'cuentaId') _actualizarNudgeSobrecupo();
   });

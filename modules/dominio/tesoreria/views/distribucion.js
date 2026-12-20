@@ -16,7 +16,7 @@ import { resolverMarca, tejaMarca } from '../../../infra/marcas.js';
 import { bancoAvatar } from '../../../infra/bancos.js';
 import { htmlTinoSol } from '../../../infra/ilustraciones.js';
 import { montosOcultos } from '../../../infra/privacidad.js';
-import { seOfreceLugar } from '../../../infra/nivel.js';
+import { seOfreceLugar, ve } from '../../../infra/nivel.js';
 import { SALDO_MASCARA, SALDO_MASCARA_CUENTA } from '../../../infra/render.js';
 import {
   CATEGORIA_DEUDA_ICONO, CATEGORIA_DEUDA_PERSONAL_ICONO, iconoDeCategoriaGasto,
@@ -664,7 +664,7 @@ function _ctasDelPaso(ctas, paso) {
             ${propios.map(c => `
             <a href="#${_esc(c.seccion)}" class="btn btn-ghost btn-sm distribuir__cta"
                data-action="ir-a-seccion">
-              ${_esc(c.label)} ${icon('chevron-right', 'icon icon--sm')}
+              ${_esc(c.seccion === 'compromisos' && !ve('deudas-estrategia') ? 'Ver tus deudas' : c.label)} ${icon('chevron-right', 'icon icon--sm')}
             </a>`).join('')}
           </div>`;
 }
@@ -1006,7 +1006,7 @@ function _renderTarjetaDistribuir({ dist, estado, hayDestinos, distribuir }) {
         <span class="distribuir-card__barra" aria-hidden="true"><span class="distribuir-card__relleno" data-pct="${Math.min(100, Math.max(0, s.pct))}"></span><span class="distribuir-card__rayita" data-pct="${recomendado}"></span></span>
       </li>`;
   const recomendado = Object.fromEntries(_REFERENCIA_EXPERTOS.map(r => [r.clave, r.pct]));
-  const notaHtml = `<p class="distribuir-card__nota">La rayita marca lo recomendado.${alertas[0] ? ` ${_esc(alertas[0])}` : ''}</p>`;
+  const notaHtml = `<p class="distribuir-card__nota">La rayita marca lo recomendado.${alertas[0] && ve('consejos') ? ` ${_esc(alertas[0])}` : ''}</p>`;
 
   // MCD.1a (ADR 210 D1): en el teléfono la tarjeta se compacta en una fila
   // ("Reparte tus $X" / "Lo que toca pagar y apartar con él") y su botón la

@@ -7,6 +7,7 @@ import { miles } from '../../infra/miles.js';
 import { S }                  from '../../core/state.js';
 import { propiasParaElegir } from '../../infra/categorias-propias.js';
 import { f, esc as _esc, hoy } from '../../infra/utils.js';
+import { ve } from '../../infra/nivel.js';
 import { icon, iconoCategoria, tejaCategoria } from '../../infra/icons.js';
 import { htmlTinoSol } from '../../infra/ilustraciones.js';
 import { esPrimeraVisita, htmlPuente, htmlVerParaQue } from '../../ui/orientacion.js';
@@ -236,7 +237,9 @@ function _renderResumenGrupos(anio, mes) {
   // ya no se apila arriba: baja al sobre que describe (ADR 019 D3, el copy no
   // cambia, cambia de sitio).
   const alertasCategoria = alertasLimites(S.presupuestos ?? [], S.gastos ?? [], anio, mes);
-  const mensajes = generarMensajesLimites({ alertasCategoria, resumen, itemsNecesidades });
+  // ADR 230 D14: Avanzado no recibe felicitaciones ni sugerencias, solo las alertas.
+  const mensajes = generarMensajesLimites({ alertasCategoria, resumen, itemsNecesidades })
+    .filter(m => ve('consejos') || m.tipo === 'alerta');
   const notasCategoria = new Map(
     mensajes.filter(_esMensajeDeCategoria)
       .map(m => [m.id.slice(_PREFIJO_MENSAJE_CATEGORIA.length), m.mensaje]),

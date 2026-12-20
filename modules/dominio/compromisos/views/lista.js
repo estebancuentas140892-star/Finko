@@ -42,6 +42,7 @@ import { vigilarTejas } from '../../../ui/tejas.js';
 import { vencimientosSinPagarDelMes, ocurrenciasEnMes, etapaDelFijo } from '../../../infra/vencimientos.js';
 import { CATEGORIA_DEUDA_ICONO, CATEGORIA_DEUDA_PERSONAL_ICONO, iconoDeCategoriaGasto } from '../../../core/constants.js';
 import { montosOcultos, ojoDePorPagar } from '../../../infra/privacidad.js';
+import { ve } from '../../../infra/nivel.js';
 
 // Lookup unificado: producto (entidad) + relación (personal). Sin colisiones:
 // el único label compartido ('Otro'/'Otra') difiere y ambos usan c-otros.
@@ -1263,7 +1264,7 @@ function _proximaCuota(dias) {
  *
  * @returns {{ pct: number, texto: string, neutra: boolean } | null}
  */
-function _barraDeuda(c) {
+function _barraDeuda(c, m = f) {
   const saldo = Math.max(0, Number(c.saldoTotal) || 0);
   if (saldo <= 0) return null;
   const cupo = Number(c.cupoTotal) || 0;
@@ -1273,7 +1274,8 @@ function _barraDeuda(c) {
   }
   const { total, pct } = avanceDeDeuda(c, S.gastos);
   if (total <= 0 || total - saldo <= 0) return null;
-  return { pct, texto: `${pct} % pagado`, neutra: false };
+  // ADR 230 D13: Principiante lo lee en pesos.
+  return { pct, texto: ve('porcentajes') ? `${pct} % pagado` : `${m(total - saldo)} pagado`, neutra: false };
 }
 
 /**
@@ -1305,7 +1307,7 @@ function _renderFilaInventario(c, { oculto, atraso }) {
   const m = (n) => (oculto ? SALDO_MASCARA_CUENTA : f(n));
   const saldo = Math.max(0, Number(c.saldoTotal) || 0);
   const saldada = saldo <= 0;
-  const barra = _barraDeuda(c);
+  const barra = _barraDeuda(c, m);
   // GAS.15c (ADR 191 D8): con una entidad, la barra va siempre con la cuota
   // ("Cuota $400.000") o el cupo ("Cupo $3.000.000") a su lado; con una
   // persona, como el lienzo, sin barra.

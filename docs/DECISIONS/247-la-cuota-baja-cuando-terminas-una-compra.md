@@ -1,6 +1,6 @@
 # ADR 247 - La cuota de la tarjeta baja sola cuando terminas de pagar una compra
 
-**Estado:** Aceptada y aplicada (2026-12-20, SW v998).
+**Estado:** Aceptada y aplicada (2026-12-20, SW v999).
 **Fecha:** 2026-12-20
 **Autores:** pedido de la persona dueña del proyecto ("que Finko te avise y baje la cuota cuando termines de pagar una compra"); Claude Opus 5.5 (análisis e implementación).
 **Relación:** **Cierra** el primer punto de "Fuera de alcance" del [ADR 244](244-compras-a-cuotas-dichas-y-a-la-vista.md). **Respeta** el [ADR 051](051-tarjeta-de-credito-producto-integrado.md) D2: la tarjeta sigue siendo una sola deuda. Suma un tipo al motor de avisos del [ADR 066](066-motor-unico-de-avisos.md) y lo manda a Novedades ([ADR 149](149-inicio-centro-de-atencion-rapida.md) D2). No toca el ADN.

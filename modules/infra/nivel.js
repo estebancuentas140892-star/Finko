@@ -29,7 +29,7 @@ export const NIVELES = Object.freeze([
     id: 'principiante',
     nombre: 'Principiante',
     frase: 'Quiero aprender a organizar mi dinero desde cero.',
-    queCambia: 'Ves lo esencial y Tino te acompaña. Lo demás sigue a un toque.',
+    queCambia: 'Ves lo esencial, en pesos, y Tino te acompaña con consejos. Lo demás sigue a un toque.',
     icono: 'i-ahorro',
   }),
   Object.freeze({
@@ -43,7 +43,7 @@ export const NIVELES = Object.freeze([
     id: 'avanzado',
     nombre: 'Avanzado',
     frase: 'Quiero herramientas detalladas para analizar mis finanzas.',
-    queCambia: 'Por ahora ves lo mismo que en Intermedio. Los análisis detallados llegan en las próximas versiones.',
+    queCambia: 'Finko completo, sin los consejos que ya conoces. Los análisis detallados llegan en las próximas versiones.',
     icono: 'i-bar-chart',
   }),
 ]);
@@ -66,6 +66,14 @@ const _IDS = new Set(NIVELES.map(n => n.id));
  * - `ahorro-inversion`: el lugar Inversión de Ahorro (NIV.2a, D12). Es para
  *   quien ya tiene su fondo y sus metas en orden: Principiante no lo ve en la
  *   navegación, salvo que ya tenga una inversión anotada (`seMuestra`).
+ * - `deudas-estrategia`: el simulador Avalancha o Bola de nieve de Deudas
+ *   (NIV.2b, D13). Principiante ve sus deudas, su cuota y cuándo terminan.
+ * - `porcentajes`: las cifras en porcentaje de Gastos y Deudas (D13).
+ *   Principiante las ve en pesos.
+ * - `consejos`: los consejos de cómo manejar el dinero (D14): felicitaciones
+ *   y sugerencias de Límites, la recomendación del 20 % en Ahorro, el costo
+ *   de un avance y el aviso de avances seguidos. Avanzado ya los conoce y no
+ *   los ve; los hechos (cuánto, cuándo, qué venció) se ven en todos.
  *
  * @type {Readonly<Record<string, readonly string[]>>}
  */
@@ -73,6 +81,9 @@ const _PIEZAS = Object.freeze({
   'analisis-esencial': Object.freeze(['principiante']),
   'analisis-completo': Object.freeze(['intermedio', 'avanzado']),
   'ahorro-inversion': Object.freeze(['intermedio', 'avanzado']),
+  'deudas-estrategia': Object.freeze(['intermedio', 'avanzado']),
+  'porcentajes': Object.freeze(['intermedio', 'avanzado']),
+  'consejos': Object.freeze(['principiante', 'intermedio']),
 });
 
 /**

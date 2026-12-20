@@ -1,6 +1,6 @@
 # ADR 230 - Niveles de experiencia: Principiante, Intermedio y Avanzado
 
-**Estado:** Aceptada. NIV.1 aplicada (2026-12-17, SW v953); NIV.2a aplicada (2026-12-20, SW v996, D12); NIV.2b a NIV.5 pendientes en el tablero.
+**Estado:** Aceptada. NIV.1 aplicada (2026-12-17, SW v953); NIV.2a aplicada (2026-12-20, SW v996, D12); NIV.2b aplicada (2026-12-20, SW v998, D13 y D14); NIV.2c a NIV.5 pendientes en el tablero.
 **Fecha:** 2026-12-17
 **Autores:** Esteban (pedido: tres niveles de conocimiento financiero sobre los mismos datos, que cambien la experiencia completa y no bloqueen funciones; aprobó en una tarjeta de decisión la propuesta "Finko: niveles de experiencia, auditoría y propuesta" con sus cinco recomendaciones); Claude Opus 5.5 (auditoría e implementación).
 **Relación:** **Acota** el [ADR 003](003-tono-neutral-profesional.md) (en Avanzado se permiten términos técnicos, cada uno con su línea que lo explica; rige desde NIV.3). **Reabre** la nota 1 del D3 del [ADR 024](024-reorganizacion-navegacion-movil.md) (Análisis vuelve a mostrar el ingreso como flujo: en NIV.1 solo en Principiante). **Respeta** el [ADR 087](087-inicio-en-movil-tambien-avisa-y-no-resume.md) (Inicio avisa, no resume: el panel de Avanzado vive en Análisis), el [ADR 101](101-finko-del-adulto-decide-no-ensena.md) (el adulto decide, no recibe lecciones) y el [ADR 219](219-captura-guiada.md) (los formularios guiados no cambian). **No toca** el perfil del niño ([ADR 093](093-perfiles-en-el-dispositivo-y-modo-nino.md), [ADR 100](100-el-nino-empieza-solo.md)). No toca el ADN ni el schema (sigue en v60). Sin servicios nuevos ni costos.
@@ -100,13 +100,30 @@ Pedido directo (2026-12-20): quien elige Principiante seguía viendo Inversión,
 - **No se bloquea:** `#inversion` sigue abriendo, la lección de invertir de Aprende sigue llevando ahí, y Análisis completo sigue mostrando su total. Cambiar a Intermedio la devuelve.
 - **Una sola puerta:** `seOfreceLugar(hash)` en `infra/nivel.js` y el atributo `data-pieza`, que `ui/piezas.js` sincroniza en cada render y al cambiar de nivel.
 
+### D13. Principiante: lo esencial y en pesos (NIV.2b)
+
+Pedido directo (2026-12-20): "que mires qué le puede servir a cada uno y qué no". Para quien empieza, un porcentaje o una estrategia de pago son una capa más que leer.
+
+- **Pieza `deudas-estrategia`** (Intermedio y Avanzado): Principiante no ve el simulador Avalancha o Bola de nieve ni la entrada "Finko revisó tus deudas" que lleva a él. Sigue viendo cada deuda, su cuota, su fecha y cuánto debe. El acceso del asistente de distribución dice "Ver tus deudas".
+- **Pieza `porcentajes`** (Intermedio y Avanzado): en Principiante, la leyenda de la barra de Gastos dice el monto de cada categoría, la comparación con el mes anterior va en pesos ("$48.000 menos que noviembre") y una deuda sin cupo ni cuota dice "$X pagado". Con el ojo puesto, la comparación no sale.
+
+### D14. Avanzado: sin los consejos que ya conoce (NIV.2b)
+
+Para quien ya sabe, que Finko le repita cómo ahorrar molesta. Se separa **el hecho** (cuánto, cuándo, qué venció, qué se pasó del límite), que ven todos, del **consejo** (qué debería hacer), que deja de ver Avanzado.
+
+- **Pieza `consejos`** (Principiante e Intermedio). Avanzado no ve: en Límites, las felicitaciones y las sugerencias (tipos `refuerzo` e `info`; las alertas de exceso siguen); en Ahorro, la línea de "lo recomendado es guardar al menos el 20 %" bajo la tasa del mes; en el gasto con tarjeta, el aviso de que un avance cobra intereses; en Inicio, el aviso "Tus avances" (`avances-seguidos`); en la tarjeta de reparto, la razón pegada al pie (las razones siguen plegadas en "Por qué esta propuesta").
+- **Intermedio no cambia:** sigue siendo Finko como era (D5).
+- **No se tocan** los avisos de pagos, límites excedidos, respaldo ni metas alcanzadas: son hechos. Tampoco las hojas de ayuda (?), que se abren a pedido.
+- Ajustes dice el cambio: Principiante "Ves lo esencial, en pesos, y Tino te acompaña con consejos"; Avanzado "Finko completo, sin los consejos que ya conoces".
+
 ### D11. Las rebanadas
 
 | Rebanada | Qué entra |
 |---|---|
 | **NIV.1** (esta) | La base (D3, D6), elegir al empezar y en Ajustes (D4), Novedades (D5) y Análisis en Principiante (D7) |
 | NIV.2a | Inversión fuera de la navegación de Principiante (D12) |
-| NIV.2b | Principiante completo: "cuánto puedes gastar" en Inicio, Gastos en pesos y Deudas con lo esencial |
+| NIV.2b | Estrategia de deudas y porcentajes fuera de Principiante (D13); consejos fuera de Avanzado (D14) |
+| NIV.2c | Lo que falta de Principiante: "cuánto puedes gastar" en Inicio, Gastos en pesos y Deudas con lo esencial |
 | NIV.3 | Avanzado: flujo de caja de seis meses, nivel de endeudamiento, variación por categoría y el lenguaje técnico explicado (D8, D9) |
 | NIV.4 | Evolución del patrimonio, con una foto mensual guardada desde que se publique (bump de schema) |
 | NIV.5 | Finko sugiere avanzar, sin cambiar el nivel solo |

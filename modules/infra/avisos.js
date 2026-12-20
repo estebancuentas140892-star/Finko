@@ -37,6 +37,7 @@ import { estadosDebitosAutomaticos } from '../dominio/agenda/logic.js';
 import { fechaMetaAlcanzada } from '../dominio/metas/logic.js';
 import { progresoCompromiso, aportadoEnPeriodo } from '../dominio/ahorro/logic.js';
 import { diasHastaFecha } from './bolsas.js';
+import { ve, nivelActual } from './nivel.js';
 import { ocurrenciasEnMes, frecuenciaPrincipalIngresos } from './vencimientos.js';
 import { pagosPendientesDelMes } from './estado-obligacion.js';
 import { leerSesion } from './nube.js';
@@ -855,5 +856,12 @@ export function avisosDeHoy(state, hoyISO) {
       hoyISO,
     }),
     state.config?.avisosPorSeccion,
-  );
+  ).filter(a => !_AVISOS_DE_CONSEJO.has(a.tipo) || ve('consejos', nivelActual(state.config)));
 }
+
+/**
+ * Avisos que son un consejo y no un hecho (ADR 230 D14): Avanzado no los ve.
+ * "Tus avances" cuenta un patrón para enseñar que cuesta; quien ya lo sabe no
+ * necesita que se lo repitan.
+ */
+const _AVISOS_DE_CONSEJO = new Set(['avances-seguidos']);
