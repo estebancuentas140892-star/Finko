@@ -13,7 +13,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7731/7731 (2026-12-20) |
+| Tests unitarios + integración | 7736/7736 (2026-12-20) |
 | Tests E2E | 998/999 (2026-12-19); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -26,7 +26,10 @@
 ## 2. Últimas 5 tareas cerradas
 
 **DIC.5 y DIC.5b, de lo dicho a la factura completa - 2026-12-20**
-Lo dicho abre la factura del apartado; la del gasto, sin preguntas ([ADR 248](DECISIONS/248-de-lo-dicho-a-la-factura-en-un-paso.md)). SW v1005.
+Lo dicho abre la factura del apartado; la del gasto, sin preguntas ([ADR 248](DECISIONS/248-de-lo-dicho-a-la-factura-en-un-paso.md)). SW v1006.
+
+**La pantalla no se agranda con los dedos - 2026-12-20**
+Sin pellizco ni doble toque para ampliar; la lupa del sistema y "Tu letra" siguen ([ADR 249](DECISIONS/249-la-pantalla-no-se-agranda-con-los-dedos.md)). SW v1005.
 
 **PRU.1, lo que salió al probar en el iPhone - 2026-12-20**
 Aviso de instalar, EPM dicha, último pago y dólar. SW v1002.
@@ -36,9 +39,6 @@ Aviso de instalar, EPM dicha, último pago y dólar. SW v1002.
 
 **ETP.2, la pausa de cada año y el último pago al crear el fijo - 2026-12-20**
 "Repetir cada año en estas fechas" en la ficha del fijo y "Último pago" en su alta ([ADR 236](DECISIONS/236-gastos-fijos-por-etapas.md) D8 y D9). SW v1000.
-
-**CUO.2, la cuota baja cuando terminas una compra - 2026-12-20**
-Al pagar la última cuota, Finko baja la cuota de la tarjeta y lo avisa en Novedades ([ADR 247](DECISIONS/247-la-cuota-baja-cuando-terminas-una-compra.md)). SW v999.
 
 ---
 

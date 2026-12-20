@@ -27,6 +27,10 @@ html {
      forma de los botones redondos; la respuesta al toque la da cada botón
      (`:active` en buttons.css), con su propia forma. */
   -webkit-tap-highlight-color: transparent;
+  /* ADR 249: la pantalla no se agranda con los dedos. Se desplaza en las dos
+     direcciones, pero sin pellizco ni doble toque (el pellizco de Safari lo
+     cancela modules/ui/sin-zoom.js). */
+  touch-action: pan-x pan-y;
 }
 
 body {

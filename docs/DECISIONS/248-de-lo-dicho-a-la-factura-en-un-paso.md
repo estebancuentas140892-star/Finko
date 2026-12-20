@@ -1,6 +1,6 @@
 # ADR 248 - De lo dicho a la factura en un paso
 
-**Estado:** Aceptada y aplicada (2026-12-20, SW v1004; D3 en SW v1005).
+**Estado:** Aceptada y aplicada (2026-12-20, SW v1004; D3 en SW v1006).
 **Fecha:** 2026-12-20
 **Autores:** pedido de la persona dueña del proyecto ("que se cree inmediatamente la factura con el diseño que creamos y que allí pueda realizar las modificaciones, no que sean como dos formularios"); Claude Opus 5.5 (análisis e implementación).
 **Relación:** **Supera en parte** el [ADR 242](242-cuentale-a-finko.md) D3 y el [ADR 243](243-cuentale-a-finko-en-cada-apartado.md) D2: la colilla ya no es un paso antes de la factura. **Respeta** "nada se guarda sin confirmar" (242 D3). **Cambia** el [ADR 162](162-en-que-fue-y-necesidad-o-deseo-en-cada-gasto.md) D2 solo para lo dicho (D3): Finko pone la respuesta y la factura la deja cambiar; a mano y en el escáner se sigue preguntando. No toca el escáner ni los mensajes del banco. No toca el ADN.

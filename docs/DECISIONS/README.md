@@ -252,3 +252,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 245 | [Cada apartado con su forma de contarle a Finko](245-cada-apartado-con-su-forma.md) | Vigente |
 | 246 | [El dólar de hoy es la TRM vigente de la Superfinanciera](246-trm-vigente-de-la-superfinanciera.md) | Vigente |
 | 248 | [De lo dicho a la factura en un paso](248-de-lo-dicho-a-la-factura-en-un-paso.md) | Vigente (D3 cambia el 162 D2 en lo dicho) |
+| 249 | [La pantalla no se agranda con los dedos](249-la-pantalla-no-se-agranda-con-los-dedos.md) | Vigente |

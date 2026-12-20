@@ -17,7 +17,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 [ADR 248](DECISIONS/248-de-lo-dicho-a-la-factura-en-un-paso.md) D3 (cambia el ADR 162 D2 solo en lo dicho), ficha [documentos](contexto/documentos.md). Al probar DIC.5, la factura abría en el precio o preguntando "¿Qué fue?" y necesidad o deseo.
 - Finko saca de lo dicho la subcategoría y si fue necesidad o deseo; sin categoría, Otros. La factura abre en "revisar" aunque dudara del valor.
 - Si "depende" y no se dijo, Finko supone: restaurante, domicilio, café de cafetería, maquillaje y regalos son deseo; lo demás, necesidad. Se ve en la pastilla del papel y se cambia con un toque.
-- Tests: 4 unitarios en `dictado.test.js`, 2 E2E en `dictado.test.js`. SW v1005.
+- Tests: 4 unitarios en `dictado.test.js`, 2 E2E en `dictado.test.js`. SW v1006.
+
+### a11y(transversal): la pantalla no se agranda con los dedos · 2026-12-20
+
+[ADR 249](DECISIONS/249-la-pantalla-no-se-agranda-con-los-dedos.md), ficha [telefonos](contexto/telefonos.md). Personas mayores ampliaban la página sin querer y quedaba cortada.
+- `touch-action: pan-x pan-y` en `<html>` quita pellizco y doble toque (Chrome Android, doble toque en iOS); `ui/sin-zoom.js` cancela los gestos de pellizco de Safari.
+- El viewport conserva `maximum-scale=5`: iOS lo ignora y bajarlo falla en axe. La lupa del sistema y "Tu letra" siguen.
+- Tests: 5 unitarios en `sin-zoom.test.js`. SW v1005.
 
 ### feat(documentos): DIC.5, de lo dicho a la factura en un paso · 2026-12-20
 
