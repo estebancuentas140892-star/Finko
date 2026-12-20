@@ -538,6 +538,14 @@ export function validarCompromiso(datos, personalizadasFijo = []) {
     if (String(datos.fechaInicio ?? '').trim() && !fechaInicioValida(datos.fechaInicio)) {
       errores.push('Elige la fecha del primer pago con el calendario.');
     }
+    // ETP.2 (ADR 236 D9): el último pago, opcional desde el alta; no antes
+    // del primero (la misma regla que la ficha, D6).
+    const fin = String(datos.fechaFin ?? '').trim();
+    if (fin && !fechaInicioValida(fin)) {
+      errores.push('Elige la fecha del último pago con el calendario.');
+    } else if (fin && fechaInicioValida(datos.fechaInicio) && fin < datos.fechaInicio.trim()) {
+      errores.push('El último pago no puede ser antes del primero.');
+    }
     if (datos.categoria && !esCategoriaAgenda(datos.categoria)
       && !personalizadasFijo.some(c => c.nombre === datos.categoria)) {
       errores.push('Elige una categoría de la lista.');
@@ -753,6 +761,9 @@ export function normalizarCompromiso(datos, personalizadasFijo = []) {
     // editar escribe el `null`.
     base.fechaInicio = fechaInicioValida(datos.fechaInicio);
     if (base.fechaInicio) base.diaPago = Number(base.fechaInicio.slice(8, 10));
+    // ETP.2 (ADR 236 D9): el último pago, si el formulario lo trae. Explícito
+    // como el primer pago: borrarlo al editar escribe el `null`.
+    if ('fechaFin' in datos) base.fechaFin = datos.frecuencia === 'Única vez' ? null : fechaInicioValida(datos.fechaFin);
     // GAS.10e (ADR 185 D6): sin empresa, el nombre del servicio si se escribió.
     const servicio = String(datos.nombreServicio ?? '').trim();
     base.descripcion = marca ? marca.nombre : (nombreAuto ? (servicio || categoria) : datos.descripcion.trim());

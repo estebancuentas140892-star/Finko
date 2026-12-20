@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(gastos): ETP.2, la pausa de cada año y el último pago al crear el fijo · 2026-12-20
+
+[ADR 236](DECISIONS/236-gastos-fijos-por-etapas.md) D8 y D9, ficha [gastos-fijos](contexto/gastos-fijos.md). Lo que ETP.1 dejó pendiente.
+- "Repetir cada año en estas fechas" en la ficha: la pausa guarda `cadaAnio` y el motor la lee cada año; puede cruzar el año.
+- Reactivar o quitar una pausa de cada año deja sus veces pasadas como pausas de una sola vez, para que nada de años anteriores vuelva a vencer.
+- "Último pago" en el alta del fijo ("¿Hasta cuándo lo pagas?"), con la regla de la ficha: no antes del primer pago.
+- Tests: 13 unitarios (`etapas-fijo-anual.test.js`) y 2 E2E en `etapas-fijo.test.js`. SW v1000.
+
 ### feat(deudas): CUO.2, la cuota baja cuando terminas una compra · 2026-12-20
 
 [ADR 247](DECISIONS/247-la-cuota-baja-cuando-terminas-una-compra.md), ficha [deudas](contexto/deudas.md). Cierra el pendiente del ADR 244: la cuota de la tarjeta subía con cada compra a cuotas y nunca bajaba.
@@ -352,120 +360,3 @@ Ficha [documentos](contexto/documentos.md). Con la foto real de un tiquete de no
 - **"Pago de X"** es la confirmación que el pago de un fijo no tenía: el valor del recibo en un campo que se corrige ("Revisa" si el total es dudoso), la fecha del pago y "Pagar $X". De ahí, `registrar-abrir` a "Marcar pagado": con varias cuentas, la hoja de la cuenta; con una, registra.
 - **El fijo no cambia:** el pago lleva el valor del recibo y su fecha si es de este mes y no futura (si no, hoy); el valor guardado del fijo sigue igual. Los fijos en otra moneda no se ofrecen.
 - Tests: 10 unitarios nuevos (la lista de fijos, los estados de la hoja y el camino entero con el valor corregido) y un E2E; la prueba de anchos (320 a 430 px) suma "Pago de X". E2E 950/952. SW v958 (main ya iba en v957 con MEJ.3).
-
-### feat(config): MEJ.3, tu letra y tus categorías · 2026-12-17
-
-[ADR 229](DECISIONS/229-tu-letra-y-tus-categorias.md) (completa el ADR 058), fichas [configuracion](contexto/configuracion.md) y [categorias](contexto/categorias.md). Etapa 3 de la nueva etapa de mejoras (puntos 12 y 13 del pedido).
-- **Tamaño de la letra** (Ajustes, La app): Pequeño, Normal, Grande y Muy grande, con una muestra. Se guarda en `fk_letra` (como el tema, solo en este teléfono) y se aplica en `initShell()` antes de pintar. Multiplica la letra del sistema, pero crecer tiene tope de 20,8 px en la raíz: si el teléfono ya va al 130 %, Muy grande no la sube más y nada se sale.
-- **Campos a 16 px como mínimo** en el teléfono (`max(16px, var(--fk-text-base))`): con Pequeño, iOS no hace zoom al tocar un campo. Las iniciales de banco en las tarjetas pasan de 15px fijos a `--fk-text-sm`.
-- **Tus categorías** (Ajustes, Tus datos): lista de las tuyas con sus usos, "Nueva categoría" (nombre, sección e ícono) y una ficha para renombrar, cambiar el ícono, archivar o borrar. Renombrar lleva sus gastos, fijos y límite al nombre nuevo; la nube sube cada registro tocado sola.
-- **Archivar** deja de ofrecerla en los formularios (también en el teléfono) sin tocar los registros; si editas uno que ya la tiene, sigue ahí. **Borrar** con usos pide a cuál pasarlos (nativas de la sección y tus otras activas); si el destino ya tenía límite, se queda ese. Todo con Deshacer.
-- Las nativas no se renombran ni se esconden (alternativa rechazada en el ADR). El validador se muda a `infra/categorias-propias.js`, compartido por Gastos y Ajustes, con los mismos mensajes.
-- Tests: 25 unitarios y 12 E2E (`letra-y-categorias.test.js`); `movil-mv2` sube el alto máximo de Ajustes en el teléfono de 1.500 a 1.600 px por las dos filas nuevas. SW v957.
-
-### feat(niveles): NIV.1, niveles de experiencia y Análisis en Principiante · 2026-12-17
-
-[ADR 230](DECISIONS/230-niveles-de-experiencia.md) (acota el ADR 003 en Avanzado, reabre la nota 1 del D3 del ADR 024), ficha nueva [niveles](contexto/niveles.md). Pedido directo de Esteban; aprobó la propuesta "Finko: niveles de experiencia" con sus cinco recomendaciones en una tarjeta.
-- **Una tabla, un dato, un evento:** `infra/nivel.js` (`_PIEZAS` + `ve()`), `config.nivel` sin bump de schema (ausente = Intermedio, que es Finko de antes) y `nivel:cambio`. Una pieza fuera de la tabla se ve en todos los niveles.
-- **Elegir:** paso nuevo del onboarding entre los documentos y la primera cuenta ("¿Cómo quieres usar Finko?"); sin elegir queda Principiante. En Ajustes, "Cómo ves Finko" (teléfono: "Tú y tu familia"; escritorio: "Tu cuenta"), lejos del grupo que edita MEJ.3.
-- **Análisis en Principiante:** "tu mes en tres respuestas" (cuánto te entró, cuánto gastaste, en qué se fue), en pesos y sin porcentajes, igual en teléfono y escritorio. "Te quedan" solo con ingresos anotados. "Ver el análisis completo" abre el de siempre con una franja para volver; vale mientras sigas en Análisis.
-- **Quien ya usaba Finko** sigue en Intermedio y Novedades (953, "Finko a tu medida") le cuenta que puede elegir. Avanzado ve por ahora lo de Intermedio y Ajustes lo dice.
-- Tests: 25 unitarios (`niveles.test.js`) y 4 E2E (`niveles.test.js`); `smoke` y `primera-cuenta-e-ingresos` tocan el paso del nivel; `tino-bienvenida` suma la clave 953. SW v953.
-
-### feat(documentos): LEC.4b, abonar a una deuda desde un recibo · 2026-12-17
-
-[ADR 228](DECISIONS/228-lector-de-documentos-en-el-telefono.md) D9, ficha [documentos](contexto/documentos.md). Segunda parte de la Etapa 4.
-- **"Es un abono a una deuda"** en el resultado, si hay alguna con saldo: "¿A qué deuda abonas $X?" con las deudas de `destinosAbono()` (la lista de la hoja Registrar) y "Volver" al resultado.
-- **El abono** abre por `registrar-abrir` con el monto, la fecha y la nota del recibo (`renderFormAbono(deuda, recibo)`); el monto dice "El valor del recibo". Se guarda solo con "Abonar". Sin recibo, la cuota y hoy, como siempre.
-- **Pago de un gasto fijo:** queda para LEC.4c. Hoy pagar un fijo usa su valor guardado y, con una sola cuenta, no pide confirmación; Esteban decide si el recibo paga con su propio valor.
-- Tests: 4 unitarios nuevos (el abono con recibo, el selector de deudas y el camino entero) y un E2E. E2E 950/951. SW v954.
-
-### feat(documentos): LEC.4a, registrar como gasto desde un recibo · 2026-12-17
-
-[ADR 228](DECISIONS/228-lector-de-documentos-en-el-telefono.md) D9, fichas [documentos](contexto/documentos.md) y [gastos-registro](contexto/gastos-registro.md). Primera parte de la Etapa 4.
-- **"Registrar como gasto"** en el resultado del escáner, con "nada se guarda hasta que confirmes". Viaja por `registrar-abrir` a `nuevo-gasto`: cierra el escáner y abre el gasto, sin que `documentos/` importe `gastos/`.
-- **Qué se llena (`propuestaDeGasto`):** el total, la fecha (no una futura ni una dudosa), el lugar como nota (en una transferencia, el concepto o "Para...") y la categoría solo si el nombre del lugar la dice (droguería, supermercado, estación de servicio, restaurante, empresa de servicios). Sin total, en un contrato o en otra moneda no hay botón.
-- **En el teléfono:** con el total confirmado y la categoría puesta, abre el papel listo para "Guardar gasto"; si el total pide revisar o falta la categoría, empieza por el monto ya escrito y sigue el camino de siempre.
-- **En escritorio:** la fecha leída marca "Otra fecha". `_marcarFechaGasto()` reemplaza las mismas líneas de `_editarGasto()`.
-- Tests: 14 unitarios nuevos (`propuestaDeGasto`, el gasto en el teléfono y `documentos-registrar-gasto.test.js` de punta a punta) y un E2E del PDF al gasto guardado. E2E 948/950. SW v953 (v952 es de MEJ.3).
-
-### feat(documentos): LEC.3, el lector entiende el recibo · 2026-12-17
-
-[ADR 228](DECISIONS/228-lector-de-documentos-en-el-telefono.md) D9, ficha [documentos](contexto/documentos.md). Etapa 3 del pedido de Esteban.
-- **Qué encuentra:** total con hasta tres alternativas, subtotal, IVA o impoconsumo, propina, productos, fecha, hora, vencimiento, lugar, NIT, número de factura, referencia, medio de pago, moneda y CUFE. En una transferencia: para quién, desde, hacia, banco y concepto. En un contrato o pagaré solo el texto: no se interpretan cláusulas.
-- **El total:** gana el rótulo más fuerte (TOTAL A PAGAR antes que TOTAL, y este antes que VALOR); subtotal, impuestos, cambio, efectivo, propina, saldo y precio por galón no compiten. Sube a confianza alta solo si cuadra con algo: subtotal más impuestos (y propina), la suma de los productos, el QR o el texto exacto de un PDF. Sin rótulo, propone el mayor monto con "Revisa".
-- **No confunde con dinero** teléfonos, NIT, códigos ni años. El NIT pide revisar si su dígito no cuadra con el cálculo de la DIAN.
-- **Nada se inventa:** lo que no aparece dice "No lo encontré"; una fecha futura o una moneda extranjera piden revisar. Nada se registra: eso es LEC.4.
-- **`infra/lector-pesos.js`:** montos en formato colombiano y gringo (con la O por 0 y la l por 1 del OCR), fechas en números o con el mes en letras, horas y NIT. Puro y compartido: lo reusa MEJ.4.
-- **Hoja:** el total arriba, los datos en filas, productos y texto plegados. `logic.js` llega con el motor, no al arrancar.
-- Tests: 51 unitarios nuevos (`lector-pesos`, `documentos-logic` y la vista) y `escaner.test.js` comprueba total, lugar, fecha y productos con el PDF y con la foto. Las reglas se ajustaron con 7 recibos sintéticos leídos por el motor real; la precisión con recibos reales sigue sin validar (LEC.6). SW v951.
-
-### feat(documentos): LEC.2, el lector de recibos en el teléfono, motor y hoja del escáner · 2026-12-17
-
-[ADR 228](DECISIONS/228-lector-de-documentos-en-el-telefono.md), ficha nueva [documentos](contexto/documentos.md). Pedido directo de Esteban: escanear recibos y facturas con herramientas gratuitas, sin nube y sin registrar nada sin confirmación. LEC.1 fue la auditoría (informe con la arquitectura, sin cambios de código).
-- **Entrada:** "Escanear un recibo" al final de la hoja Registrar, en su propia lista: la lógica de tejas de 0, 1 o varios destinos no cambia, pero la lista de etiquetas que ve la persona suma una fila (`registrar-destinos.test.js` actualizado).
-- **Lectura:** foto o PDF. Un PDF con texto se lee con PDF.js sin OCR (exacto y rápido); uno escaneado o una foto pasa por la mejora de imagen con canvas y Tesseract en un worker. El QR de la factura electrónica se busca aparte. Esta rebanada muestra el texto leído; los campos llegan en LEC.3.
-- **Sin frenar el arranque:** el motor se importa al abrir la hoja y las librerías (unos 3,6 MB la primera foto) al leer. No están en el precache: el service worker las guarda en `fk-lector-1`, que sobrevive a los cambios de versión.
-- **CSP:** `script-src` suma `'wasm-unsafe-eval'`; sin ella Chromium no compila el WebAssembly del lector. `eval()` sigue bloqueado.
-- **Trampa de las pruebas:** Vite reescribe `new URL('literal', import.meta.url)` y perdía la carpeta `vendor/`; `motor.js` pasa la base por una variable (`_AQUI`).
-- **Legal:** licencias de terceros 1.5 (las cuatro librerías, Apache 2.0) y política de privacidad 4.6 (el documento se lee en el dispositivo), cambios menores.
-- Tests: 39 unitarios nuevos en 4 archivos (imagen, motor, vista y huella de `vendor/`) y 10 E2E (`escaner.test.js`: abrir, PDF sin OCR, formato rechazado, foto con la CSP de producción, el lector sin conexión y la hoja a 320, 360, 375, 393 y 430 px). E2E 936/938: falla el deslizar de `movil-mv2.test.js`, igual que en `main`, y uno de `smoke.test.js` pasó al reintento. Precisión con recibos reales: sin validar. SW v950 (v949 queda para MEJ.2, en otra rama).
-
-### feat(tesoreria): MEJ.2, primera cuenta e ingresos · 2026-12-17
-
-[ADR 227](DECISIONS/227-primera-cuenta-e-ingresos.md) (acota el ADR 080 D2), fichas [mis-cuentas](contexto/mis-cuentas.md) e [inicio](contexto/inicio.md). Etapa 2 de la nueva etapa de mejoras; Esteban aprobó que el "+" ofrezca ingresos.
-- **El "+" de Mis cuentas** (teléfono) suma "Dinero que entra": "Un ingreso" y "Un ingreso que se repite" abren los formularios de siempre. Sin cuentas no aparece. El botón se llama "Agregar una cuenta o un ingreso"; la barra de escritorio se nombra con su texto (`data-barra`), no con ese `aria-label`.
-- **Primera cuenta al empezar:** tras los documentos, y sin cuentas, Tino pregunta dónde manejas tu dinero; "Lo hago después" queda pegado al pie. `cuenta:crear` acepta `{ tipo, nomina }`. Con "Cuenta de nómina", al guardarla se ofrece el salario y el ingreso fijo abre en "¿Cuánto recibes?" con tipo, nombre y cuenta puestos.
-- **Tipos de ingreso:** `GRUPOS_INGRESO` con fijos, variables y adicionales; los 12 nombres de antes sin cambios (sin migración) y 5 nuevos. happy-dom no lee `select.value` dentro de `<optgroup>`: los unitarios miran el atributo y el E2E el valor real.
-- **Ingreso repetido:** al guardar uno de una vez parecido (mismo tipo, a un 15 %) a un fijo que no ha llegado ese mes, pregunta "¿Es tu Salario de diciembre?"; con "Sí" lo une por `ingresoId` y Finko no lo vuelve a pedir.
-- **Archivar cuenta:** sale del total y de los formularios, sus movimientos quedan, su cuota de manejo se apaga con ella. Deshacer en el aviso; "Cuentas archivadas" al pie de la lista las reactiva sin duplicar la exención del 4x1000. La confirmación nombra los ingresos y débitos que siguen unidos; no se mueven solos.
-- Tests: 26 unitarios nuevos y 13 E2E (`primera-cuenta-e-ingresos.test.js`); se ajustan `smoke` (el paso nuevo del onboarding), `captura-guiada` (17 tejas), `detalle-fila` y `tesoreria` (la acción de archivar). SW v949.
-
-### feat(config): MEJ.1, proteger tus datos y arrancar bien · 2026-12-17
-
-[ADR 226](DECISIONS/226-proteger-y-arrancar-bien.md), fichas [configuracion](contexto/configuracion.md), [mis-cuentas](contexto/mis-cuentas.md) e [inicio](contexto/inicio.md). Etapa 1 de la nueva etapa de mejoras que pidió Esteban (auditoría y plan por etapas aprobados en una tarjeta de decisión).
-- **Error corregido al probar de punta a punta:** borrar todo podía no borrar. Una tarea en segundo plano (el dólar del día, `guardarCotizacion`) llamaba a `save()` en los 800 ms previos a la recarga, el `pagehide` lo escribía y Finko volvía con todo. `borrarTodo()` y `restaurarBlob()` ahora sellan el guardado hasta la recarga; `loadData()` lo reabre.
-- **Borrar todo:** la hoja cuenta lo que se va (`config/borrado.js`), el botón espera ELIMINAR, la casilla "Descargar un respaldo antes de borrar" viene marcada (si la descarga falla no se borra nada) y después el PIN. Con nube, dice que la copia de allá no se borra. `confirmar()` gana la opción `casilla`.
-- **4x1000:** "¿Esta cuenta está exenta del 4x1000 (GMF)?" con "Sí, está exenta" y "No está exenta"; "marcada" sale de todos los textos. Dato y cálculo iguales.
-- **Abrir en Inicio:** tras 30 minutos o más en segundo plano, Inicio arriba (solo teléfono, no con una hoja abierta ni escribiendo); tras el onboarding, sin foco y en 0. No se reprodujo un corrimiento al abrir en Chromium: si sigue en un teléfono real, hace falta modelo y pasos.
-- **Comparte Finko** (`ui/compartir-finko.js`): la hoja del sistema o, sin ella, WhatsApp, Telegram, correo y copiar enlace. Comparte el enlace del origen y una frase fija, nunca datos tuyos. Ícono `i-compartir` en la biblioteca.
-- "Archivar cuenta", previsto en esta etapa, pasa a MEJ.2 (necesita lista de archivadas y reactivar). Tests: 37 unitarios nuevos y 4 E2E (`proteger-y-compartir.test.js`). SW v948.
-
-### feat(indicadores): IND.2b, la tasa de usura llega sola y la inflación sin API se descarta · 2026-12-17
-
-[ADR 225](DECISIONS/225-inflacion-y-usura-al-dia.md) D6, fichas [configuracion](contexto/configuracion.md) y [deudas](contexto/deudas.md). El usuario pidió que lo que cambia lo mantengan las fuentes, no una carga a mano.
-- **Fuente verificada:** datos.gov.co, conjunto TIBC de la Superintendencia Financiera (`pare-7x5i`): JSON, sin clave, CORS abierto, mensual. `leerUsuraDeTibc()` toma la fila de consumo y ordinario y da 1,5 veces el IBC en centésimas de punto (19,51 % da 29,27 %, no 29,26 %).
-- **Fuente `datos`** en `fuentes.js` (8 s de espera, 10 pedidos por sesión), `connect-src` de `vercel.json` y el texto del interruptor de Ajustes. Política de privacidad 4.5 nueva (cambio menor).
-- **Regla nueva del usuario (regla 12 de `CLAUDE.md`, ADR 225 D5):** primero se busca una API; un dato anual sin API va a mano en `constants.js`, uno más frecuente sin API no se implementa.
-- **Inflación sin respaldo a mano:** datos.gov.co no tiene el IPC del país y los dos servicios del Banco de la República no se pudieron verificar (uno en mantenimiento, el otro sin certificado intermedio). `inflacionHoy()` devuelve solo la de la fuente (a lo sumo dos meses atrás) o `null`: sin ella no hay fila en Ajustes e Inversiones dice solo "Tu dinero crece X% al año.". `IPC_OBSERVADO_POR_ANIO`, `ipcObservadoVigente()` e `INFLACION_OBJETIVO` se borran de `constants.js` con sus 4 tests (confirmado por el usuario).
-- Tests unitarios nuevos con la respuesta real del 2026-12-17, la nota de Inversiones con y sin inflación, y 1 E2E; los E2E mapean `www.datos.gov.co` a 127.0.0.1. SW v947.
-
-### feat(indicadores): IND.2a, inflación y tasa de usura al día, la base sin la fuente · 2026-12-17
-
-[ADR 225](DECISIONS/225-inflacion-y-usura-al-dia.md) (decide el 224 D4 y supera el 004), fichas [configuracion](contexto/configuracion.md), [deudas](contexto/deudas.md) e [inversion](contexto/inversion.md). El usuario aprobó reabrir el ADR 004: la usura vuelve con la cifra oficial tomada sola de la fuente y, si la fuente falla, sin aviso.
-- **Por qué "a":** la sesión no tenía red hacia `www.datos.gov.co` ni el Banco de la República, así que no se pudo ver la respuesta real ni su CORS. Los adaptadores (`ADAPTADORES` en `infra/indicadores.js`) quedan en `null` y no sale ningún pedido nuevo. IND.2b los escribe (ADR 225 D6).
-- **Inflación:** `inflacionHoy()` da la más reciente entre la de la fuente (`S.config.indicadores.inflacion`) y el cierre de diciembre de `constants.js`; Inversiones la lee al pintar, no al cargar el módulo.
-- **Usura sin respaldo:** `usuraHoy()` solo devuelve una certificación vigente hoy; vencida o ausente, `null`. Sin ella no hay fila en Ajustes ni aviso.
-- **Deuda con entidad:** `avisoTasaAlta()` recibe `usura` y avisa si la tasa la supera; el aviso ámbar se pinta también al abrir una deuda guardada.
-- Regla 12 de `CLAUDE.md` y `OPERACION.md` sección 2: alta frecuencia solo con fuente que se consulte sola, nunca tabla a mano.
-- 23 tests unitarios nuevos (`indicadores.test.js`, `compromisos.test.js`, `config.test.js`) y 2 E2E (`integraciones.test.js`). Sin migración. SW v945.
-
-### feat(indicadores): IND.1, valores al día (dólar y salario mínimo) · 2026-12-17
-
-[ADR 224](DECISIONS/224-valores-al-dia.md), fichas [configuracion](contexto/configuracion.md) y [mis-cuentas](contexto/mis-cuentas.md). El usuario pidió que lo que cambia con el tiempo se mantenga solo.
-- **Dólar de hoy:** `infra/indicadores.js` (`actualizarIndicadores()` al abrir y al volver la conexión) pide la TRM del Banco de la República una vez al día, aunque no haya fijos en dólares, por `cotizaciones.js` y la puerta única (`fuentes.js`). `dolarHoy()` la lee.
-- **Ajustes, "Valores al día"** (antes "Tasas de cambio"): el dólar de hoy con su fecha, el salario mínimo del año y el interruptor "Consultar estos valores en internet". En el teléfono, la fila dice el dólar o "Consultas apagadas". Política de privacidad 4.4, cambio menor.
-- **Salario mínimo al día:** al abrir, un ingreso "Salario mínimo" con el monto exacto de un año anterior pasa al del año vigente (con o sin auxilio, por frecuencia) y lo avisa; el escrito a mano no se toca (`salarioMinimoAlDia`).
-- Pendiente (ADR 224 D4): inflación y tasa de usura automáticas, que reabren el ADR 004; falta verificar la fuente.
-- 10 tests unitarios nuevos (`indicadores.test.js`, `salario-al-dia.test.js`) y 1 E2E; `config.test.js` y `integraciones.test.js` cambian por diseño (el panel tiene dos `.config-info`; la sección se llama "Valores al día"). Los E2E no salen a Frankfurter (`--host-resolver-rules`). Sin migración. SW v944.
-
-### feat(integraciones): INT.1, INT.2 y REC.2, una sola puerta a internet y recurrencias por concepto · 2026-12-17
-
-[ADR 223](DECISIONS/223-integraciones-por-una-sola-puerta.md), fichas [gastos](contexto/gastos.md), [gastos-registro](contexto/gastos-registro.md) y [configuracion](contexto/configuracion.md). Primera etapa del informe de integraciones gratuitas (todo categoría A, costo cero).
-- **INT.1:** `infra/fuentes.js` es la única puerta a datos externos. Registro `FUENTES` (hoy solo `tasas`, Frankfurter) con tiempo límite de 6 s, tope de 60 pedidos por sesión y pausa de 30 min tras 3 fallos seguidos; un 4xx no cuenta como fallo. Pedidos iguales en curso se comparten. Los contadores viven en memoria: no se guardan ni viajan con la nube. `infra/cotizaciones.js` deja su propio `fetch`.
-- **INT.1:** Ajustes, "Tus datos", trae "Tasas de cambio" con "Consultar la tasa del día en internet" (`S.config.serviciosExternos`, encendido por defecto). Apagado, nada sale a la red y se usa lo guardado o lo escrito. Política de privacidad 4.4 y 5 (cambio menor).
-- **INT.2:** `S.config.cotizaciones.historial` guarda las tasas de referencia que llegan, una por fecha y las últimas 90 por moneda (no las escritas a mano). `cotizacionEnFecha()` da la de un día pasado sin red; "Ya lo había pagado" de un fijo en otra moneda la usa para el vencimiento que salda. Una tasa de referencia que ya es la de hoy no se vuelve a pedir.
-- **REC.2:** `detectarGastosRecurrentes()` reconoce el concepto (descripción o nota, sin tildes, números ni signos): dos conceptos distintos del mismo valor son dos sugerencias, y con el mismo concepto cada mes el valor puede variar 20 % ("Pagas unos $88.300 en Energía EPM cada mes"). No sugiere lo que ya es un fijo activo (`opciones.fijos`). La sugerencia nombra el concepto si lo hay.
-- 28 tests unitarios nuevos (6944 a 6972) y 5 E2E (`integraciones.test.js`); `monedas.test.js` cambia dos expectativas por diseño (la regla de 12 horas con una tasa de ayer; el primer caso de REC.1 con `concepto` y `varia`). Sin migración. SW v943.
-
-> Las entradas del 1 al 9 de diciembre, y las del 16, viven en [`changelog/2026-12.md`](changelog/2026-12.md) (rotaciones forzadas, AHO.4d, ENT.2, GUI.6c, IND.2a, LEC.4c, MEJ.5, OJO.2, el corpus del lector y PERF.17).

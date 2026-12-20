@@ -548,7 +548,7 @@ describe('GAS.12d: la fecha del primer pago manda sobre el alta', () => {
     // Sin fila nueva en la factura: va como detalle de "Se paga" (GAS.15i:
     // "próximo 24 nov"). GAS.20b (ADR 209): en el papel se pide al final,
     // entre los opcionales, como "Primer pago".
-    expect(form.dataset.resumenOpcionales).toBe('Débito automático|Para pagar|Nota|Primer pago');
+    expect(form.dataset.resumenOpcionales).toBe('Débito automático|Para pagar|Nota|Primer pago|Último pago');
     expect(form.querySelector('[data-resumen-parte="Se paga"] [data-resumen-sub]#gfijo-resumen-inicio')).not.toBeNull();
   });
 

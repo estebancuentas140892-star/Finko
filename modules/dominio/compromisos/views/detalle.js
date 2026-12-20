@@ -14,7 +14,7 @@
  */
 
 import { S } from '../../../core/state.js';
-import { f, esc as _esc, hoy, formateadorFecha, fechaLegible } from '../../../infra/utils.js';
+import { f, esc as _esc, hoy, formateadorFecha, fechaLegible, fechaDiaMes } from '../../../infra/utils.js';
 import { SALDO_MASCARA_CUENTA } from '../../../infra/render.js';
 import { tasaEADe, estadoPagoMes, vencidosSinPagar, esTarjetaOperable, avanceDeDeuda, comprasACuotas } from '../logic.js';
 import { situacionDelFijo, etapaDelFijo, pausasDelFijo } from '../../../infra/vencimientos.js';
@@ -247,11 +247,13 @@ function _htmlEtapas(c) {
     : e.estado === 'terminado' ? btn('fijo-quitar-fin', 'Volver a pagarlo', 'btn btn-primary')
     : saltar ? btn('fijo-saltar', `Saltar el pago del ${_esc(fechaLegible(saltar))}`, 'btn btn-secondary', ` data-fecha="${_esc(saltar)}"`)
     : '';
-  const programadas = pausasDelFijo(c).filter(p => p.desde > hoyIso).map(p => `
+  // ETP.2 (ADR 236 D8): la de cada año se lista siempre, con sus días sin año.
+  const programadas = pausasDelFijo(c).filter(p => p.cadaAnio || p.desde > hoyIso).map(p => `
         <li class="ficha-fijo__pausa">
-          <span>${p.hasta === p.desde ? `El ${_esc(fechaLegible(p.desde))}` : p.hasta ? `Del ${_esc(fechaLegible(p.desde))} al ${_esc(fechaLegible(p.hasta))}` : `Desde el ${_esc(fechaLegible(p.desde))}, sin fecha final`}</span>
+          <span>${p.cadaAnio ? `Cada año, del ${_esc(fechaDiaMes(p.desde))} al ${_esc(fechaDiaMes(p.hasta))}`
+            : p.hasta === p.desde ? `El ${_esc(fechaLegible(p.desde))}` : p.hasta ? `Del ${_esc(fechaLegible(p.desde))} al ${_esc(fechaLegible(p.hasta))}` : `Desde el ${_esc(fechaLegible(p.desde))}, sin fecha final`}</span>
           <button type="button" class="btn btn-ghost" data-dom="compromisos" data-action="fijo-quitar-pausa" data-id="${id}" data-desde="${_esc(p.desde)}"
-                  aria-label="Quitar la pausa que empieza el ${_esc(fechaLegible(p.desde))}">Quitar</button>
+                  aria-label="${p.cadaAnio ? `Dejar de repetir la pausa del ${_esc(fechaDiaMes(p.desde))}` : `Quitar la pausa que empieza el ${_esc(fechaLegible(p.desde))}`}">Quitar</button>
         </li>`).join('');
   const estado = textoEtapaFijo(c) || 'Se paga sin pausas';
   return `
@@ -272,7 +274,11 @@ function _htmlEtapas(c) {
           <label for="fijo-pausa-hasta" class="label">Hasta <span class="form-optional">Opcional</span></label>
           <input id="fijo-pausa-hasta" class="input" type="date" aria-describedby="fijo-pausa-ayuda" />
           <p class="form-hint" id="fijo-pausa-ayuda">Sin fecha final, queda en pausa hasta que lo reactives. En la pausa no vence ni te avisa.</p>
-        </div>${btn('fijo-pausar', 'Pausar')}
+        </div>
+        <label class="ficha-fijo__cada-anio">
+          <input id="fijo-pausa-cada-anio" type="checkbox" />
+          <span>Repetir cada año en estas fechas</span>
+        </label>${btn('fijo-pausar', 'Pausar')}
         <div class="form-group">
           <label for="fijo-fecha-fin" class="label">Último pago</label>
           <input id="fijo-fecha-fin" class="input" type="date" value="${_esc(e.fin ?? '')}" aria-describedby="fijo-fin-ayuda" />

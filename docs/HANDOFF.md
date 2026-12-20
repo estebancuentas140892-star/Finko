@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-20. Última tarea cerrada: CUO.2, la cuota baja cuando terminas una compra.
+> Revisado: 2026-12-20. Última tarea cerrada: ETP.2, la pausa de cada año y el último pago al crear el fijo.
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,7 +13,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7709/7709 (2026-12-20) |
+| Tests unitarios + integración | 7722/7722 (2026-12-20) |
 | Tests E2E | 998/999 (2026-12-19); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**ETP.2, la pausa de cada año y el último pago al crear el fijo - 2026-12-20**
+"Repetir cada año en estas fechas" en la ficha del fijo y "Último pago" en su alta ([ADR 236](DECISIONS/236-gastos-fijos-por-etapas.md) D8 y D9). SW v1000.
 
 **CUO.2, la cuota baja cuando terminas una compra - 2026-12-20**
 Al pagar la última cuota, Finko baja la cuota de la tarjeta y lo avisa en Novedades ([ADR 247](DECISIONS/247-la-cuota-baja-cuando-terminas-una-compra.md)). SW v999.
@@ -36,9 +39,6 @@ Sale de datos.gov.co (Superfinanciera) con su vigencia; el fin de semana ya no s
 
 **NIV.2a, Principiante no ve Inversión - 2026-12-20**
 Sale del sidebar, la pestaña de Ahorro, su hoja de ayuda y el asistente de distribución, salvo que ya tenga una ([ADR 230](DECISIONS/230-niveles-de-experiencia.md) D12). SW v996.
-
-**DIC.4, cada apartado con su forma - 2026-12-20**
-Hablar, escanear y pegar un mensaje son los botones; Deudas pregunta entidad o persona antes; el escáner pone el gasto fijo primero en Fijos y con una cuenta de EPM o Claro ([ADR 245](DECISIONS/245-cada-apartado-con-su-forma.md)). SW v995.
 
 ---
 

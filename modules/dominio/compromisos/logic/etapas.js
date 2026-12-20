@@ -8,7 +8,7 @@
  * mutar nada. Sub-módulo puro de compromisos/logic.js: sin DOM y sin S.
  */
 
-import { pausasDelFijo, ocurrenciasEnRango } from '../../../infra/vencimientos.js';
+import { pausasDelFijo, ocurrenciasEnRango, pausaQueCubre, vezDePausa } from '../../../infra/vencimientos.js';
 import { fechaInicioValida } from './modelo.js';
 
 /** 'YYYY-MM-DD' del día anterior. */
@@ -18,23 +18,39 @@ function _diaAnterior(iso) {
   return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
 }
 
+/** 'YYYY-MM-DD' un año después (el 29 de febrero cae el 28 si no hay). */
+function _unAnioDespues(iso) {
+  return vezDePausa({ desde: iso, hasta: iso, cadaAnio: true }, 1).desde;
+}
+
 /**
  * Las pausas con una nueva (D3). Las que se tocan o se pisan se juntan en
- * una: dos pausas sobre el mismo día no se cuentan dos veces.
+ * una: dos pausas sobre el mismo día no se cuentan dos veces. Con
+ * `cadaAnio` (ETP.2, D8) la nueva se repite cada año: pide fecha final, dura
+ * menos de un año y no se junta con las de una sola vez.
  *
  * @param {object} c el fijo
  * @param {unknown} desde 'YYYY-MM-DD'
  * @param {unknown} [hasta] 'YYYY-MM-DD' o vacío (hasta que lo reactives)
- * @returns {{ pausas: Array<{desde:string, hasta:string|null}> } | { error: string }}
+ * @param {{ cadaAnio?: boolean }} [opciones]
+ * @returns {{ pausas: Array<{desde:string, hasta:string|null, cadaAnio?:true}> } | { error: string }}
  */
-export function pausasConNueva(c, desde, hasta = null) {
+export function pausasConNueva(c, desde, hasta = null, { cadaAnio = false } = {}) {
   const d = fechaInicioValida(desde);
   if (!d) return { error: 'Elige desde qué día lo pausas.' };
   const vacio = hasta === null || hasta === undefined || String(hasta).trim() === '';
   const h = vacio ? null : fechaInicioValida(hasta);
   if (!vacio && !h) return { error: 'La fecha final no es válida.' };
   if (h && h < d) return { error: 'La pausa no puede terminar antes de empezar.' };
-  const todas = [...pausasDelFijo(c), { desde: d, hasta: h }].sort((a, b) => a.desde.localeCompare(b.desde));
+  const actuales = pausasDelFijo(c);
+  const anuales = actuales.filter(p => p.cadaAnio);
+  if (cadaAnio) {
+    if (!h) return { error: 'Para repetirla cada año, elige hasta qué día.' };
+    if (h >= _unAnioDespues(d)) return { error: 'Una pausa que se repite cada año dura menos de un año.' };
+    if (!anuales.some(p => p.desde === d && p.hasta === h)) anuales.push({ desde: d, hasta: h, cadaAnio: true });
+  }
+  const todas = [...actuales.filter(p => !p.cadaAnio), ...(cadaAnio ? [] : [{ desde: d, hasta: h }])]
+    .sort((a, b) => a.desde.localeCompare(b.desde));
   const out = [];
   for (const p of todas) {
     const ultima = out.at(-1);
@@ -45,7 +61,18 @@ export function pausasConNueva(c, desde, hasta = null) {
       out.push({ ...p });
     }
   }
-  return { pausas: out };
+  return { pausas: [...out, ...anuales].sort((a, b) => a.desde.localeCompare(b.desde)) };
+}
+
+/**
+ * Las veces de una pausa de cada año antes de la vez `k`, como pausas de una
+ * sola vez (ETP.2, D8): al cortar la serie, lo pasado sigue en pausa y nada
+ * de antes vuelve a vencer.
+ * @param {{ desde: string, hasta: string, cadaAnio: true }} p
+ * @param {number} k
+ */
+function _vecesAntes(p, k) {
+  return Array.from({ length: Math.max(0, k) }, (_, i) => vezDePausa(p, i));
 }
 
 /**
@@ -65,29 +92,43 @@ export function proximoPagoParaSaltar(c, hoyISO) {
 
 /**
  * Reactivar (D5): la pausa que corre hoy termina ayer; si empezaba hoy, se
- * quita. Las pausas programadas para después se quedan.
+ * quita. Las pausas programadas para después se quedan. La de cada año
+ * (ETP.2, D8) se corta solo este año: sus veces pasadas quedan como pausas de
+ * una sola vez y la serie sigue desde el año que viene.
  *
  * @param {object} c el fijo
  * @param {string} hoyISO
- * @returns {Array<{desde:string, hasta:string|null}>}
+ * @returns {Array<{desde:string, hasta:string|null, cadaAnio?:true}>}
  */
 export function pausasAlReactivar(c, hoyISO) {
   const hoyCorto = hoyISO.slice(0, 10);
   const ayer = _diaAnterior(hoyCorto);
   return pausasDelFijo(c).flatMap((p) => {
-    const corre = p.desde <= hoyCorto && (p.hasta === null || p.hasta >= hoyCorto);
-    if (!corre) return [p];
-    return p.desde < hoyCorto ? [{ desde: p.desde, hasta: ayer }] : [];
+    const vez = pausaQueCubre(p, hoyCorto);
+    if (!vez) return [p];
+    const corta = vez.desde < hoyCorto ? [{ desde: vez.desde, hasta: ayer }] : [];
+    if (!p.cadaAnio) return corta;
+    return [..._vecesAntes(p, vez.k), ...corta, { ...vezDePausa(p, vez.k + 1), cadaAnio: true }];
   });
 }
 
 /**
- * Las pausas sin la que empieza en `desde` (quitar una programada).
+ * Las pausas sin la que empieza en `desde` (quitar una programada). Quitar
+ * una de cada año (ETP.2, D8) deja de repetirla: las veces que ya empezaron
+ * se quedan como pausas de una sola vez.
  * @param {object} c
  * @param {string} desde
+ * @param {string} [hoyISO]
  */
-export function pausasSinLa(c, desde) {
-  return pausasDelFijo(c).filter(p => p.desde !== desde);
+export function pausasSinLa(c, desde, hoyISO = '') {
+  const hoyCorto = String(hoyISO).slice(0, 10);
+  return pausasDelFijo(c).flatMap((p) => {
+    if (p.desde !== desde) return [p];
+    if (!p.cadaAnio || !hoyCorto) return [];
+    const veces = [];
+    for (let k = 0; vezDePausa(p, k).desde <= hoyCorto; k++) veces.push(vezDePausa(p, k));
+    return veces;
+  });
 }
 
 /**
