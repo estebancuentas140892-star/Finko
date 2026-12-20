@@ -1,6 +1,6 @@
 # Changelog - Finko Claude
 
-> Revisado: 2026-12-19.
+> Revisado: 2026-12-20.
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/).
 Versiones en [Semantic Versioning](https://semver.org/lang/es/).
@@ -11,6 +11,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 ---
 
 ## Mes corriente (2026-12)
+
+### feat(compromisos): CUO.1, compras a cuotas dichas a Finko y a la vista en la tarjeta · 2026-12-20
+
+[ADR 244](DECISIONS/244-compras-a-cuotas-dichas-y-a-la-vista.md), fichas [deudas](contexto/deudas.md) y [documentos](contexto/documentos.md). Pagar a cuotas con la tarjeta ya existía (MC.16d); faltaban la voz y el "cuánto me falta".
+- "Compré un televisor de 2 millones a 12 cuotas con la Visa": la colilla dice "Con" y "Cuotas", y el gasto abre con la tarjeta y las 12 cuotas marcadas. La tarjeta se elige solo si se nombró o si es la única; nunca por el lugar.
+- La hoja de la tarjeta lista sus compras a cuotas: en qué cuota va, cuánto falta (sin intereses) y en qué mes termina. Solo lectura: la tarjeta sigue siendo una deuda (ADR 051 D2).
+- `CUOTAS_COMPRA` suma 36 cuotas. `CSS.escape` de un número no lo encuentra happy-dom: el radio de las cuotas se busca por `value`.
+- Tests: 17 unitarios (`compras-a-cuotas.test.js`). SW v992.
 
 ### feat(documentos): DIC.1b, la voz es la puerta del gasto nuevo · 2026-12-19
 

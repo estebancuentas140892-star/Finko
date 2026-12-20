@@ -16,7 +16,7 @@
 import { S } from '../../../core/state.js';
 import { f, esc as _esc, hoy, formateadorFecha, fechaLegible } from '../../../infra/utils.js';
 import { SALDO_MASCARA_CUENTA } from '../../../infra/render.js';
-import { tasaEADe, estadoPagoMes, vencidosSinPagar, esTarjetaOperable, avanceDeDeuda } from '../logic.js';
+import { tasaEADe, estadoPagoMes, vencidosSinPagar, esTarjetaOperable, avanceDeDeuda, comprasACuotas } from '../logic.js';
 import { situacionDelFijo, etapaDelFijo, pausasDelFijo } from '../../../infra/vencimientos.js';
 import { proximoPagoParaSaltar } from '../logic.js';
 import { tejaCompromiso, textoEtapaFijo } from './lista.js';
@@ -182,6 +182,36 @@ function _htmlAvances(c, m) {
     <p class="detalle-compromiso__rotulo detalle-compromiso__rotulo--avances">${avances.length === 1 ? 'Tu avance' : 'Tus avances'}</p>
     <dl class="detalle-gasto__datos detalle-compromiso__avances">${filas}
     </dl>`;
+}
+
+/** "diciembre de 2027" de 'YYYY-MM'. */
+const _mesLargo = (mes) => `${_MESES[Number(mes.slice(5, 7)) - 1] ?? ''} de ${mes.slice(0, 4)}`;
+
+/**
+ * Las compras a cuotas de una tarjeta en su hoja (ADR 244): en qué cuota va
+ * cada una, cuánto le falta y cuándo termina. Solo lectura: la tarjeta sigue
+ * siendo una deuda (ADR 051 D2) y cada compra se edita en Gastos.
+ *
+ * @param {import('../../../core/state.js').Compromiso} c
+ * @param {(n: number) => string} m el monto, o su máscara con el ojo cerrado
+ * @returns {string} '' si la tarjeta no tiene compras con cuotas por pagar.
+ */
+function _htmlComprasACuotas(c, m) {
+  const compras = comprasACuotas(c, S.gastos, hoy());
+  if (compras.length === 0) return '';
+  const filas = compras.map(x => {
+    const va = x.vas === 0 ? `Empieza en ${_mesLargo(x.empieza)}` : `Cuota ${x.vas} de ${x.cuotas}`;
+    return `
+      <div class="detalle-gasto__dato detalle-compromiso__avance detalle-compromiso__compra">
+        <dt>${_esc(x.nombre)} · ${_esc(va)}<span class="detalle-compromiso__compra-sub">Terminas en ${_esc(_mesLargo(x.termina))}</span></dt>
+        <dd>${m(x.falta)}</dd>
+      </div>`;
+  }).join('');
+  return `
+    <p class="detalle-compromiso__rotulo detalle-compromiso__rotulo--avances">${compras.length === 1 ? 'Tu compra a cuotas' : 'Tus compras a cuotas'}</p>
+    <dl class="detalle-gasto__datos detalle-compromiso__avances detalle-compromiso__compras">${filas}
+    </dl>
+    <p class="detalle-compromiso__compras-nota">Lo que falta de cada una, sin intereses: el banco los suma con la tasa de tu tarjeta.</p>`;
 }
 
 /**
@@ -403,7 +433,7 @@ export function htmlFichaDeuda(c, { prefijoMes, monto }) {
         <button type="button" class="btn btn-ghost" data-action="${enCuentas ? 'tc-ver-deuda' : 'tc-ver-en-cuentas'}"
                 data-id="${id}">${enCuentas ? 'Ver en Deudas' : 'Ver en Mis cuentas'}</button>`;
   const paraPagar = _htmlParaPagar(c, oculto);
-  const avances = _htmlAvances(c, m);
+  const avances = _htmlAvances(c, m) + (tarjeta ? _htmlComprasACuotas(c, m) : '');
   const papelera = saldada ? '' : `
       <button type="button" class="btn btn-icon btn-ghost ficha-fijo__papelera" data-dom="compromisos"
               data-action="registrar-abrir" data-target-action="eliminar-compromiso" data-id="${id}" aria-label="Eliminar esta deuda">${ico('i-trash')}</button>`;

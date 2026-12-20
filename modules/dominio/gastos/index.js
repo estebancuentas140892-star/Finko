@@ -83,6 +83,11 @@ function _nuevoGasto(el) {
   // al recibo para revisar y guardar; si no, empieza por el monto.
   // Un mensaje del banco (ADR 231) manda también la cuenta de la que salió.
   const monto = Number(el?.dataset?.monto);
+  // ADR 244: lo dicho a Finko trae a cuántas cuotas; el chip queda marcado y
+  // se ve al elegir (o venir elegida) la tarjeta.
+  const cuotasDichas = el?.dataset?.cuotas;
+  const radioCuotas = cuotasDichas ? [...(form?.querySelectorAll('input[name="cuotas"]') ?? [])].find(r => r.value === cuotasDichas) : null;
+  if (radioCuotas) radioCuotas.checked = true;
   if (form && monto > 0) {
     const nota = el.dataset.nota ?? '';
     const cuentaId = el.dataset.cuentaId ?? '';

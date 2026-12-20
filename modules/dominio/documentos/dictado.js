@@ -14,6 +14,7 @@
  */
 
 import { resolverMarca } from '../../infra/marcas.js';
+import { CUOTAS_COMPRA } from '../../core/constants.js';
 
 /** Lo más largo que se lee: una frase o dos, no un dictado entero. */
 export const MAX_DICTADO = 500;
@@ -315,7 +316,7 @@ function _compania(palabras) {
   for (let i = 0; i < palabras.length - 2; i++) {
     if (palabras[i].n !== 'con' || !['mi', 'mis', 'el', 'la', 'los', 'las'].includes(palabras[i + 1].n)) continue;
     const quien = palabras[i + 2];
-    if (_FIN_DEL_LUGAR.has(quien.n) || _esNumero(quien.n) || /^(?:tarjeta|efectivo|plata|dinero|nequi|daviplata)$/.test(quien.n)) continue;
+    if (_FIN_DEL_LUGAR.has(quien.n) || _esNumero(quien.n) || /^(?:tarjeta|efectivo|plata|dinero|nequi|daviplata)$/.test(quien.n) || _RED.test(quien.n)) continue;
     return `con ${palabras[i + 1].orig.toLowerCase()} ${quien.orig.toLowerCase()}`;
   }
   return null;
@@ -352,6 +353,7 @@ function _vacio(tipo) {
     nit: null, numero: null, referencia: null, medioPago: null,
     destinatario: null, cuentaOrigen: null, cuentaDestino: null, banco: null, concepto: null,
     moneda: null, cufe: null, sentido: null, aviso: null, categoria: null, nota: '',
+    cuotas: null, conTarjeta: false,
   };
 }
 
@@ -395,6 +397,9 @@ export function interpretarDictado({ texto, hoy = '', categoriaDelLugar = null }
     return interp;
   }
 
+  // ADR 244: "a 12 cuotas con la Visa".
+  interp.cuotas = _cuotas(palabras, frase);
+  interp.conTarjeta = _RED.test(frase) || _CON_TARJETA.test(frase);
   const { categoria, nombre } = _categoria(frase, nombreLugar, categoriaDelLugar);
   interp.categoria = categoria;
   const compania = _compania(palabras);
@@ -423,5 +428,61 @@ export function propuestaDelDictado(interp, hoy = '') {
     categoria: interp.categoria ?? null,
     revisarMonto: interp.total.confianza !== 'alta',
     cambio: null,
+    cuotas: interp.cuotas ?? null,
   };
+}
+
+// ── CUOTAS Y TARJETA (ADR 244) ──────────────────────────────────
+
+/** Las redes de las tarjetas: decirlas es decir que se pagó con una. */
+const _RED = /\b(?:visa|master ?card|master|amex|american express|diners)\b/;
+
+/** Lo que dice que se pagó con la tarjeta de crédito, sin nombrarla. */
+const _CON_TARJETA = /\b(?:tarjeta de credito|con (?:la |mi )?tarjeta|con (?:la |mi )?credito|con la de)\b/;
+
+/** Las palabras del nombre de una tarjeta que no la distinguen de otra. */
+const _NO_DISTINGUE = new Set(['tarjeta', 'credito', 'banco', 'del', 'las', 'los', 'con', 'mia', 'clasica', 'gold', 'oro', 'platinum']);
+
+/**
+ * A cuántas cuotas: el número que va antes de "cuotas" ("a 12 cuotas", "a
+ * doce cuotas", "a una cuota") o antes de "meses" si se dijo "diferido".
+ * Solo cuenta si es una de las que se pueden elegir (`CUOTAS_COMPRA`).
+ * @returns {number|null}
+ */
+function _cuotas(palabras, frase) {
+  const diferido = /\bdiferi/.test(frase);
+  for (const c of _numeros(palabras)) {
+    const despues = palabras[c.fin + 1]?.n ?? '';
+    const esCuota = despues === 'cuota' || despues === 'cuotas' || (diferido && /^mes(?:es)?$/.test(despues));
+    if (esCuota && !c.multiplicado && CUOTAS_COMPRA.includes(c.valor)) return c.valor;
+  }
+  return null;
+}
+
+/**
+ * La tarjeta con la que se pagó lo dicho (ADR 244). Se elige una sola vez y
+ * nunca por descarte entre varias: la que se nombró ("con la Visa", "la de
+ * Bancolombia") o, si se dijo tarjeta o cuotas y hay una sola, esa. Sin que
+ * se diga tarjeta ni cuotas no se elige ninguna, aunque el lugar coincida
+ * con el nombre de una ("en el Éxito" no es "con la tarjeta Éxito").
+ *
+ * @param {ReturnType<typeof interpretarDictado>|null} interp
+ * @param {string} texto Lo dicho.
+ * @param {{ id: string, descripcion?: string, nota?: string }[]} tarjetas Las operables.
+ * @returns {{ id: string, descripcion?: string }|null}
+ */
+export function tarjetaDelDictado(interp, texto, tarjetas) {
+  const lista = Array.isArray(tarjetas) ? tarjetas : [];
+  if (!interp || !lista.length) return null;
+  const frase = ` ${_palabras(texto).map(p => p.n).join(' ')} `;
+  const nombrada = lista.filter(t => _normal(`${t.descripcion ?? ''} ${t.nota ?? ''}`)
+    .split(/[^a-z0-9]+/)
+    .filter(p => p.length >= 3 && !_NO_DISTINGUE.has(p))
+    .some(p => frase.includes(` ${p} `) && (interp.conTarjeta || interp.cuotas || new RegExp(`\\b(?:con|la de) (?:la |el |mi )?${p}\\b`).test(frase))));
+  if (nombrada.length === 1) return nombrada[0];
+  if (nombrada.length > 1) return null;
+  // "con la de Davivienda" y la única tarjeta es de otro banco: no es esa.
+  const banco = /\bla de ([a-z]{3,})\b/.exec(frase)?.[1];
+  if (banco && !_NO_DISTINGUE.has(banco)) return null;
+  return (interp.conTarjeta || interp.cuotas) && lista.length === 1 ? lista[0] : null;
 }

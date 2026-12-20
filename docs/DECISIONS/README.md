@@ -247,3 +247,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 237 | [Recordatorios en el calendario del teléfono (MEJ.6)](237-recordatorios-en-el-calendario-del-telefono.md) | Vigente |
 | 240 | [El PDF del informe con forma de extracto](240-el-pdf-del-informe-con-forma-de-extracto.md) | Vigente |
 | 242 | [Cuéntale a Finko: anotar un gasto diciéndolo](242-cuentale-a-finko.md) | Vigente |
+| 244 | [Compras a cuotas: dichas a Finko y a la vista en la tarjeta](244-compras-a-cuotas-dichas-y-a-la-vista.md) | Vigente |

@@ -537,6 +537,7 @@ function _datosDelRecibo(p) {
     p.fecha ? `data-fecha="${esc(p.fecha)}"` : '',
     p.nota ? `data-nota="${esc(p.nota)}"` : '',
     p.cuentaId ? `data-cuenta-id="${esc(p.cuentaId)}"` : '',
+    p.cuotas > 1 ? `data-cuotas="${esc(String(p.cuotas))}"` : '',
   ].filter(Boolean).join(' ');
 }
 
@@ -1076,6 +1077,9 @@ export function htmlResultadoDictado({ texto, interpretacion, propuesta = null, 
       fila('Fecha', datos?.fecha ? fechaLegible(datos.fecha) : '', 'Hoy'),
       entra ? '' : fila('Categoría', propuesta?.categoria ?? '', 'La eliges tú'),
       fila(entra ? 'De' : 'Nota', datos?.nota ?? '', 'Sin nota'),
+      // ADR 244: con qué tarjeta y a cuántas cuotas, si se dijo.
+      !entra && propuesta?.tarjeta ? fila('Con', propuesta.tarjeta) : '',
+      !entra && propuesta?.cuotas > 1 ? fila('Cuotas', `${propuesta.cuotas} de ${f(Math.round(total.valor / propuesta.cuotas))}`) : '',
     ].filter(Boolean).join('');
     cabeza = `${entra ? `
       <p class="escaner__lead"><strong>Te llegó dinero</strong></p>` : ''}
@@ -1085,9 +1089,16 @@ export function htmlResultadoDictado({ texto, interpretacion, propuesta = null, 
         </dl>
       </section>`;
   }
-  const aviso = hallado && !entra && repetido
-    ? `<ul class="escaner__avisos" role="list"><li>Ya anotaste un gasto de ${esc(f(repetido.monto))} el ${esc(fechaLegible(repetido.fecha))}. Si es el mismo, no lo anotes otra vez.</li></ul>`
-    : '';
+  const avisos = !hallado || entra ? [] : [
+    repetido ? `Ya anotaste un gasto de ${esc(f(repetido.monto))} el ${esc(fechaLegible(repetido.fecha))}. Si es el mismo, no lo anotes otra vez.` : '',
+    // ADR 244: cuotas dichas sin una tarjeta que las lleve.
+    propuesta?.cuotas > 1 && !propuesta.tarjeta
+      ? (propuesta.tarjetas > 0
+        ? 'Elige con qué tarjeta pagaste y Finko pone las cuotas.'
+        : 'Para llevar las cuotas, registra tu tarjeta de crédito en Deudas con su cupo.')
+      : '',
+  ].filter(Boolean);
+  const aviso = avisos.length ? `<ul class="escaner__avisos" role="list">${avisos.map(a => `<li>${a}</li>`).join('')}</ul>` : '';
   const destinos = !hallado ? '' : entra
     ? _htmlAnotarIngreso(ingreso)
     : `${_htmlRegistrarGasto(propuesta)}${fijos > 0 ? `

@@ -1191,6 +1191,13 @@ export const CATEGORIAS_DEUDA = [
  */
 export const TARJETA_PREFIJO = 'tc:';
 
+/**
+ * A cuántas cuotas se difiere una compra con la tarjeta (MC.16d). Los chips
+ * del gasto (columna y teléfono) y lo dicho a Finko (ADR 244) leen la misma
+ * lista: lo que no está aquí no se puede elegir, y tampoco se entiende.
+ */
+export const CUOTAS_COMPRA = Object.freeze([1, 2, 3, 6, 9, 12, 18, 24, 36]);
+
 /** Ícono del sprite por tipo de deuda. Solo UI; nunca en el valor almacenado. */
 export const CATEGORIA_DEUDA_ICONO = {
   'Tarjeta de crédito': 'i-deudas',

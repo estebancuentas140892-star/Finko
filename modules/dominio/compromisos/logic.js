@@ -12,6 +12,7 @@
  *   - logic/estrategia.js -> simulaciones de pago, recomendacion, reparto del extra
  *   - logic/abonos.js     -> aritmetica de abonos y estado de pago del mes
  *   - logic/avances.js    -> el avance con tarjeta: costo, validacion y efectos (ADR 169)
+ *   - logic/compras.js    -> las compras a cuotas de una tarjeta, solo lectura (ADR 244)
  *   - logic/etapas.js     -> pausar, reactivar y terminar un gasto fijo (ADR 236)
  *
  * Regla: los sub-modulos siguen siendo puros (sin DOM, sin S directo),
@@ -131,3 +132,5 @@ export {
   DIAS_AVANCES_RECIENTES,
   MINIMO_AVANCES_AVISO,
 } from './logic/avances.js';
+
+export { comprasACuotas } from './logic/compras.js';
