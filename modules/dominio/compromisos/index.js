@@ -1155,9 +1155,6 @@ function _inyectarFormGastoFijo(compromiso = null) {
     // GAS.12d (ADR 187 D4): la fecha del primer pago, si la tiene.
     const f_inicio = form.querySelector('[name="fechaInicio"]');
     if (f_inicio) f_inicio.value = compromiso.fechaInicio ?? '';
-    // ETP.2 (ADR 236 D9): el último pago, si lo tiene.
-    const f_fin = form.querySelector('[name="fechaFin"]');
-    if (f_fin) f_fin.value = compromiso.fechaFin ?? '';
     // GAS.15i (ADR 195 D5): el día de la semana de un semanal es el de su
     // ancla (el día de pago en el mes de su primer pago o de su alta).
     form.dataset.anclaSemana = compromiso.frecuencia === 'Semanal' ? _anclaSemanal(compromiso) : '';
@@ -1202,7 +1199,7 @@ function _inyectarFormGastoFijo(compromiso = null) {
   // Al editar, "Más opciones" se abre si guarda algo: una nota escrita, el
   // débito automático o a dónde se paga. Lo que se guardó no se esconde.
   if (compromiso && (form.querySelector('#gfijo-ranura-nota [name="descripcion"]')?.value
-      || compromiso.debitoAutomatico === true || compromiso.datosPago || compromiso.fechaFin)) {
+      || compromiso.debitoAutomatico === true || compromiso.datosPago)) {
     _abrirMasOpcionesGastoFijo(form, true);
   }
   _syncMonedaGastoFijo(form);
@@ -1533,20 +1530,13 @@ function _syncCuandoGastoFijo(form) {
   }
   const rotulo = document.getElementById('gfijo-fecha-inicio-finko')?.querySelector('.campo-finko__k');
   if (rotulo) rotulo.textContent = frecuencia === 'Única vez' ? 'Fecha del pago' : 'Primer pago';
-  // GAS.20b (ADR 209 D7): en el papel, "Cada cuánto y qué día" solo pide la
-  // fecha de lo que se paga una vez o todos los días; para lo demás, el
-  // primer pago (ADR 187 D4) pasa a "Agrega si quieres". Se muda el mismo
-  // nodo: la fecha elegida no se pierde.
+  // GAS.20b (ADR 209 D7) y PAU.1 (ADR 252 D1): en el papel, "Cada cuánto y
+  // qué día" solo pide la fecha de lo que se paga una vez o todos los días.
+  // Lo demás empieza en su próximo día de pago, sin preguntar fechas: el
+  // primer pago ya no es un opcional de "Agrega si quieres".
   const bloqueInicio = form.querySelector('#gfijo-inicio');
-  const ranura = form.querySelector('#gfijo-ranura-inicio');
-  if (bloqueInicio && ranura && 'papel' in form.dataset && (window.matchMedia?.('(max-width: 1023px)').matches ?? false)) {
-    const enLaPregunta = frecuencia === 'Única vez' || frecuencia === 'Diario';
-    const destino = enLaPregunta ? form.querySelector('#gfijo-cuando') : ranura;
-    if (bloqueInicio.parentElement !== destino) {
-      if (enLaPregunta) destino.querySelector('.aviso-cal')?.before(bloqueInicio);
-      else destino.appendChild(bloqueInicio);
-    }
-    ranura.hidden = enLaPregunta;
+  if (bloqueInicio && 'papel' in form.dataset && (window.matchMedia?.('(max-width: 1023px)').matches ?? false)) {
+    bloqueInicio.hidden = frecuencia !== 'Única vez' && frecuencia !== 'Diario';
   }
 }
 
@@ -3278,8 +3268,23 @@ export function initCompromisos() {
     if (cadaAnio) return { cambios: { pausas: r.pausas }, texto: `En pausa cada año del ${fechaDiaMes(desde)} al ${fechaDiaMes(hasta)}` };
     return { cambios: { pausas: r.pausas }, texto: hasta ? `En pausa del ${fechaLegible(desde)} al ${fechaLegible(hasta)}` : `En pausa desde el ${fechaLegible(desde)}` };
   }));
+  // PAU.1 (ADR 252 D2): pausar en un toque, desde hoy y hasta reanudarlo.
+  registrarAccion('fijo-pausar-ya', (el) => _cambiarEtapa(el, (c) => {
+    const r = pausasConNueva(c, hoy(), null);
+    return r.error ? r : { cambios: { pausas: r.pausas }, texto: 'En pausa hasta que lo reanudes' };
+  }));
+  // PAU.1 (ADR 252 D3): "Ya no lo pago" pone el último pago ayer: lo de hoy
+  // en adelante no vence y lo que ya se debía se sigue debiendo.
+  registrarAccion('fijo-terminar', (el) => _cambiarEtapa(el, (c) => {
+    const [a, m, d] = hoy().split('-').map(Number);
+    const x = new Date(a, m - 1, d - 1);
+    const ayer = `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
+    const r = validarFechaFin(c, ayer);
+    if (r.error) return { error: 'Todavía no empieza. Si ya no lo vas a pagar, elimínalo con la papelera.' };
+    return { cambios: { fechaFin: r.fechaFin }, texto: 'Ya no lo pagas: no vuelve a vencer' };
+  }));
   registrarAccion('fijo-reactivar', (el) => _cambiarEtapa(el, (c) =>
-    ({ cambios: { pausas: pausasAlReactivar(c, hoy()) }, texto: 'Gasto fijo reactivado' })));
+    ({ cambios: { pausas: pausasAlReactivar(c, hoy()) }, texto: 'Gasto fijo reanudado' })));
   registrarAccion('fijo-quitar-pausa', (el) => _cambiarEtapa(el, (c) =>
     ({ cambios: { pausas: pausasSinLa(c, el.dataset.desde, hoy()) }, texto: 'Pausa quitada' })));
   registrarAccion('fijo-fin', (el) => _cambiarEtapa(el, (c, caja) => {

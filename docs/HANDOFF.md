@@ -13,7 +13,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7749/7749 (2026-12-20) |
+| Tests unitarios + integración | 7750/7750 (2026-12-20) |
 | Tests E2E | 998/999 (2026-12-19); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -28,6 +28,9 @@
 **Finko llena y la persona corrige - 2026-12-20**
 El ingreso fijo y la deuda dichos salen completos (quincena = 15 y 30, sueldo el 30, cuota calculada, "Cuando pueda") y abren la factura lista ([ADR 253](DECISIONS/253-finko-llena-y-la-persona-corrige.md)). SW v1011.
 
+**Pausar un gasto fijo sin fechas - 2026-12-20**
+El fijo nuevo no pide fechas; "Pausar", "Ya no lo pago" y "Reanudar" van en un toque, y "cada quincena" dicho es el 15 sin preguntar ([ADR 252](DECISIONS/252-pausar-un-fijo-sin-fechas.md)). SW v1010.
+
 **El teclado de Finko en cada monto - 2026-12-20**
 Los montos que todavía abrían el teclado del celular (perfil fiscal, fijo en otra moneda, reparto, filtros, estrategia) abren el de Finko en una bandeja abajo, con la hoja encima ([ADR 251](DECISIONS/251-el-teclado-de-finko-en-cada-monto.md)). SW v1009.
 
@@ -36,9 +39,6 @@ De 19 filas a 13: lo que se usa junto va en un bloque, y "Acerca de" ya no dice 
 
 **Fix NIV.2a, sin hueco en Ahorro - 2026-12-20**
 En Principiante, Fondo, Reservas y Metas llenan el riel donde estaba Inversión ([ADR 230](DECISIONS/230-niveles-de-experiencia.md) D12). SW v1007.
-
-**DIC.5 y DIC.5b, de lo dicho a la factura completa - 2026-12-20**
-Lo dicho abre la factura del apartado; la del gasto, sin preguntas ([ADR 248](DECISIONS/248-de-lo-dicho-a-la-factura-en-un-paso.md)). SW v1006.
 
 ---
 

@@ -18,7 +18,7 @@ import { f, esc as _esc, hoy, formateadorFecha, fechaLegible, fechaDiaMes } from
 import { SALDO_MASCARA_CUENTA } from '../../../infra/render.js';
 import { tasaEADe, estadoPagoMes, vencidosSinPagar, esTarjetaOperable, avanceDeDeuda, comprasACuotas } from '../logic.js';
 import { situacionDelFijo, etapaDelFijo, pausasDelFijo } from '../../../infra/vencimientos.js';
-import { proximoPagoParaSaltar } from '../logic.js';
+import { proximoPagoParaSaltar, pausasAlReactivar } from '../logic.js';
 import { tejaCompromiso, textoEtapaFijo } from './lista.js';
 import { montosOcultos } from '../../../infra/privacidad.js';
 import { datosDePago, nombreDatoPago, textoLlave } from '../../../infra/llaves.js';
@@ -229,10 +229,12 @@ function _fechasDelFijo(c) {
 }
 
 /**
- * "Pausar o terminar" en la ficha del fijo (ETP.1, ADR 236 D3 a D6): la
- * etapa de hoy y su acción a la mano (reactivar, saltar el próximo pago),
- * las pausas que vienen con "Quitar" y, plegado, pausar por fechas y el
- * último pago. Los campos se leen al tocar el botón, desde su sección.
+ * "Pausar o terminar" en la ficha del fijo (ETP.1, ADR 236 D3 a D6; PAU.1,
+ * ADR 252 D2 a D4): sin fechas. Activo: "Pausar" y "Ya no lo pago" a la
+ * vista, y saltar solo el próximo pago. En pausa: "Reanudar". Terminado:
+ * "Volver a pagarlo". Las pausas que vienen se listan con "Quitar" y las
+ * fechas (pausa por fechas, cada año, último pago) quedan plegadas en
+ * "Programar con fechas". Los campos se leen al tocar el botón.
  * @param {import('../../../core/state.js').Compromiso} c
  * @returns {string}
  */
@@ -242,11 +244,28 @@ function _htmlEtapas(c) {
   const e = etapaDelFijo(c, hoyIso);
   const btn = (accion, texto, clase = 'btn btn-secondary', extra = '') => `
         <button type="button" class="${clase} ficha-fijo__etapa-btn" data-dom="compromisos" data-action="${accion}" data-id="${id}"${extra}>${texto}</button>`;
-  const saltar = e.estado === 'activo' ? proximoPagoParaSaltar(c, hoyIso) : null;
-  const principal = e.estado === 'pausado' ? btn('fijo-reactivar', 'Reactivar ahora', 'btn btn-primary')
-    : e.estado === 'terminado' ? btn('fijo-quitar-fin', 'Volver a pagarlo', 'btn btn-primary')
-    : saltar ? btn('fijo-saltar', `Saltar el pago del ${_esc(fechaLegible(saltar))}`, 'btn btn-secondary', ` data-fecha="${_esc(saltar)}"`)
-    : '';
+  let cabeza;
+  if (e.estado === 'pausado') {
+    const vuelve = proximoPagoParaSaltar({ ...c, pausas: pausasAlReactivar(c, hoyIso) }, hoyIso);
+    cabeza = `
+      <h3 class="ficha-fijo__etapas-t" id="ficha-fijo-etapas-t">En pausa</h3>
+      <p class="ficha-fijo__etapas-estado">${_esc(textoEtapaFijo(c))}. No vence, no te avisa y no suma en tus gastos del mes.</p>${btn('fijo-reactivar', 'Reanudar', 'btn btn-primary')}${vuelve ? `
+      <p class="ficha-fijo__etapas-sub">Si lo reanudas hoy, el próximo pago es el ${_esc(fechaLegible(vuelve))}.</p>` : ''}`;
+  } else if (e.estado === 'terminado') {
+    cabeza = `
+      <h3 class="ficha-fijo__etapas-t" id="ficha-fijo-etapas-t">Ya no lo pagas</h3>
+      <p class="ficha-fijo__etapas-estado">${_esc(textoEtapaFijo(c))}. Su historia se queda en Movimientos.</p>${btn('fijo-quitar-fin', 'Volver a pagarlo', 'btn btn-primary')}`;
+  } else {
+    const saltar = proximoPagoParaSaltar(c, hoyIso);
+    const fin = textoEtapaFijo(c);
+    cabeza = `
+      <h3 class="ficha-fijo__etapas-t" id="ficha-fijo-etapas-t">¿Lo dejas de pagar un tiempo?</h3>
+      <p class="ficha-fijo__etapas-estado">${fin ? `${_esc(fin)}. ` : ''}Al pausarlo no vence, no te avisa y no suma en tus gastos del mes.</p>
+      <div class="ficha-fijo__etapas-dos">${btn('fijo-pausar-ya', 'Pausar')}${btn('fijo-terminar', 'Ya no lo pago')}
+      </div>${saltar ? `
+      <button type="button" class="ficha-fijo__etapas-abrir ficha-fijo__etapas-saltar" data-dom="compromisos" data-action="fijo-saltar" data-id="${id}"
+              data-fecha="${_esc(saltar)}">Solo saltar el pago del ${_esc(fechaLegible(saltar))}</button>` : ''}`;
+  }
   // ETP.2 (ADR 236 D8): la de cada año se lista siempre, con sus días sin año.
   const programadas = pausasDelFijo(c).filter(p => p.cadaAnio || p.desde > hoyIso).map(p => `
         <li class="ficha-fijo__pausa">
@@ -255,17 +274,15 @@ function _htmlEtapas(c) {
           <button type="button" class="btn btn-ghost" data-dom="compromisos" data-action="fijo-quitar-pausa" data-id="${id}" data-desde="${_esc(p.desde)}"
                   aria-label="${p.cadaAnio ? `Dejar de repetir la pausa del ${_esc(fechaDiaMes(p.desde))}` : `Quitar la pausa que empieza el ${_esc(fechaLegible(p.desde))}`}">Quitar</button>
         </li>`).join('');
-  const estado = textoEtapaFijo(c) || 'Se paga sin pausas';
   return `
-    <section class="ficha-fijo__etapas" aria-labelledby="ficha-fijo-etapas-t">
-      <h3 class="ficha-fijo__etapas-t" id="ficha-fijo-etapas-t">Pausar o terminar</h3>
-      <p class="ficha-fijo__etapas-estado">${_esc(estado)}.</p>${principal}${programadas ? `
+    <section class="ficha-fijo__etapas" aria-labelledby="ficha-fijo-etapas-t">${cabeza}${programadas ? `
       <p class="ficha-fijo__etapas-sub">Pausas programadas</p>
       <ul class="ficha-fijo__pausas">${programadas}
       </ul>` : ''}
       <button type="button" class="ficha-fijo__etapas-abrir" data-dom="compromisos" data-action="fijo-etapas-mas"
-              aria-expanded="false" aria-controls="ficha-fijo-etapas-mas">Pausar por fechas o ponerle un último pago</button>
+              aria-expanded="false" aria-controls="ficha-fijo-etapas-mas">Programar con fechas</button>
       <div class="ficha-fijo__etapas-mas" id="ficha-fijo-etapas-mas" hidden>
+        <p class="ficha-fijo__etapas-sub">Para lo que ya sabes cuándo pasa, como las vacaciones del transporte escolar.</p>
         <div class="form-group">
           <label for="fijo-pausa-desde" class="label">Pausar desde</label>
           <input id="fijo-pausa-desde" class="input" type="date" value="${_esc(hoyIso)}" />
@@ -273,12 +290,12 @@ function _htmlEtapas(c) {
         <div class="form-group">
           <label for="fijo-pausa-hasta" class="label">Hasta <span class="form-optional">Opcional</span></label>
           <input id="fijo-pausa-hasta" class="input" type="date" aria-describedby="fijo-pausa-ayuda" />
-          <p class="form-hint" id="fijo-pausa-ayuda">Sin fecha final, queda en pausa hasta que lo reactives. En la pausa no vence ni te avisa.</p>
+          <p class="form-hint" id="fijo-pausa-ayuda">Sin fecha final, queda en pausa hasta que lo reanudes. En la pausa no vence ni te avisa.</p>
         </div>
         <label class="ficha-fijo__cada-anio">
           <input id="fijo-pausa-cada-anio" type="checkbox" />
           <span>Repetir cada año en estas fechas</span>
-        </label>${btn('fijo-pausar', 'Pausar')}
+        </label>${btn('fijo-pausar', 'Pausar en esas fechas')}
         <div class="form-group">
           <label for="fijo-fecha-fin" class="label">Último pago</label>
           <input id="fijo-fecha-fin" class="input" type="date" value="${_esc(e.fin ?? '')}" aria-describedby="fijo-fin-ayuda" />

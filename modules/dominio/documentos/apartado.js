@@ -73,7 +73,8 @@ export function diaDicho(frase) {
 }
 
 /**
- * El día de pago cuando no se dijo (ADR 253 D1): la persona no llena, solo
+ * El día de pago cuando no se dijo (ADR 252 D5 en el gasto fijo, ADR 253 D1
+ * en el ingreso fijo y la deuda): la persona no llena, solo
  * corrige. Cada quincena es el 15 (y el 30); el sueldo y la pensión de cada
  * mes llegan el 30 (`finDeMes`); lo demás, el día de hoy, el día en que se
  * cuenta. Sin `hoyISO`, null.
@@ -413,7 +414,7 @@ export function apartadoDelDictado({ texto, interp, fijos = [], deudas = [], con
     marca: queFijo?.marca ?? null,
     monto,
     frecuencia,
-    diaPago: dia,
+    diaPago: dia ?? diaSinDecir(frecuencia, hoy),
   };
 
   // La deuda nueva.

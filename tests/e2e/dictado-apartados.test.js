@@ -66,6 +66,22 @@ test.describe('Cuéntale a Finko en cada apartado (ADR 243)', () => {
     expect((await leerEstado(page)).compromisos[0]).toMatchObject({ tipo: 'fijo', categoria: 'Arriendo', monto: 1_200_000, diaPago: 5 });
   });
 
+  test('PAU.1 (ADR 252 D5): "Netflix cada quincena" sabe que es el 15 y el 30 y abre la factura sin preguntar', async ({ page }) => {
+    await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
+    await page.goto('/#fijos');
+    await page.waitForSelector('#sec-compromisos.active', { timeout: 10_000 });
+    await page.click('.nav-item--registrar');
+    await decir(page, 'Pago Netflix 22 mil cada quincena');
+    const form = page.locator('#modal-gasto-fijo[data-open] #form-gasto-fijo');
+    await expect(form).toBeVisible();
+    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
+    await expect(form.locator('[name="frecuencia"]')).toHaveValue('Quincenal');
+    await expect(form.locator('[name="diaPago"]')).toHaveValue('15');
+    await form.locator('[type="submit"]').click();
+    await expect.poll(async () => (await leerEstado(page)).compromisos.length).toBe(1);
+    expect((await leerEstado(page)).compromisos[0]).toMatchObject({ frecuencia: 'Quincenal', diaPago: 15, monto: 22_000 });
+  });
+
   test('Ingresos: el sueldo dicho llega a la factura del ingreso fijo', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
     await page.goto('/#tesoreria');
