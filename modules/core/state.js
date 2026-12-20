@@ -212,6 +212,10 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  *                                    `cuotaMensual` de la tarjeta en `monto / cuotas`; no
  *                                    crea un plan de pagos por compra (ADR 051 D2), el
  *                                    saldo sigue siendo revolvente.
+ * @property {string|null} [cuotaTerminada] CUO.2 (ADR 247 D1). Solo con `cuotas` > 1: el
+ *                                    día ('YYYY-MM-DD') en que Finko bajó la cuota de la
+ *                                    tarjeta porque la compra ya se pagó. Desde ahí el
+ *                                    gasto no suma a `cuotaMensual`. Sin migración.
  * @property {boolean} [avanceTC]     MC.16e (ADR 051 D7). Solo con `consumoTC`: el
  *                                    consumo fue un avance en efectivo, no una compra.
  *                                    Solo dispara el aviso de costo en el formulario:
@@ -672,6 +676,13 @@ export function createInitialState() {
        * aviso (SUS.1c, schema v54, ADR 146 D6): el aviso calla ese mes. null = nunca.
        */
       suscripcionesRevisadas: null,
+      /**
+       * Mes ('YYYY-MM') desde el que Finko baja sola la cuota de la tarjeta
+       * cuando termina una compra a cuotas (CUO.2, ADR 247 D2). Se fija la
+       * primera vez; lo que terminó antes del mes anterior no se toca. Sin
+       * migración: ausente = primera vez.
+       */
+      cuotasAlDiaDesde: null,
       /** Último respaldo (JSON) exportado (CFG.4b, schema v42). null = nunca. */
       ultimoRespaldoISO: null,
       /** Fin del onboarding (CFG.4b, schema v42): referencia si nunca respaldó. */

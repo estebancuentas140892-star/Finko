@@ -67,6 +67,7 @@ export const TIPOS_AVISO = Object.freeze([
   'meta-alcanzada',
   'avances-seguidos',
   'fondo-compromiso',
+  'cuota-terminada',
 ]);
 
 /** Severidades de mayor a menor. El orden del array ES el ranking. */
@@ -103,6 +104,12 @@ export const DIAS_APARTADO_PROXIMO = 7;
  * va sola, sin pedir que nadie la descarte.
  */
 export const DIAS_META_ALCANZADA = 7;
+
+/**
+ * Días que una compra a cuotas recién pagada sigue siendo novedad (CUO.2,
+ * ADR 247 D3): la misma semana de la meta alcanzada, y por la misma razón.
+ */
+export const DIAS_CUOTA_TERMINADA = 7;
 
 /**
  * Días antes del cierre del período en que el compromiso del fondo que falta
@@ -361,6 +368,35 @@ function _deMetas(metas, hoyISO) {
       dias,
       sentido:   'atraso',
       seccion:   'metas',
+    }));
+  }
+  return out;
+}
+
+/**
+ * Compras a cuotas que terminaste de pagar en la última semana (CUO.2,
+ * ADR 247 D3). La fecha es el día en que Finko bajó la cuota de la tarjeta
+ * (`cuotaTerminada`, la pone `gastos/index.js`); `monto` es lo que bajó.
+ * Severidad baja: es para enterarse, nunca despierta el teléfono.
+ */
+function _deCuotasTerminadas(compromisos, gastos, hoyISO) {
+  const out = [];
+  for (const g of Array.isArray(gastos) ? gastos : []) {
+    if (!g?.consumoTC || !g.cuotaTerminada || !(Number(g.cuotas) > 1)) continue;
+    const tarjeta = (compromisos ?? []).find(c => c?.id === g.compromisoId);
+    if (!tarjeta) continue;
+    const dias = _diasTranscurridos(g.cuotaTerminada, hoyISO);
+    if (dias === null || dias > DIAS_CUOTA_TERMINADA || g.cuotaTerminada > hoyISO) continue;
+    out.push(_aviso({
+      tipo:      'cuota-terminada',
+      severidad: 'baja',
+      id:        g.id,
+      nombre:    String(g.nota ?? '').trim() || g.categoria || 'Tu compra',
+      monto:     Math.round((Number(g.monto) || 0) / Number(g.cuotas)),
+      dias,
+      sentido:   'atraso',
+      seccion:   'compromisos',
+      extra:     { tarjeta: tarjeta.descripcion ?? '', cuotas: Number(g.cuotas), cuotaNueva: Number(tarjeta.cuotaMensual) || 0 },
     }));
   }
   return out;
@@ -729,6 +765,7 @@ export function recolectarAvisos({
     ..._deNube(nubePorDecidir),
     ..._deSuscripciones(compromisos, hoyISO.slice(0, 7), suscripcionesRevisadas),
     ..._deAvances(compromisos, gastos, hoyISO),
+    ..._deCuotasTerminadas(compromisos, gastos, hoyISO),
   ];
 
   return avisos.sort((a, b) => {

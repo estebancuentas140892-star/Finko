@@ -619,9 +619,59 @@ export function efectoEnDeuda(gasto) {
  */
 export function efectoEnCuotaMensual(gasto) {
   if (!gasto?.compromisoId || !gasto.consumoTC) return 0;
+  // CUO.2 (ADR 247 D1): la compra ya se pagó y su parte ya salió de la cuota.
+  if (gasto.cuotaTerminada) return 0;
   const monto  = Number(gasto.monto) || 0;
   const cuotas = Number(gasto.cuotas) || 1;
   return Math.round(monto / cuotas);
+}
+
+/** Meses entre dos 'YYYY-MM' (b menos a). */
+function _mesesEntre(a, b) {
+  const [ya, ma] = a.split('-').map(Number);
+  const [yb, mb] = b.split('-').map(Number);
+  return (yb - ya) * 12 + (mb - ma);
+}
+
+/**
+ * CUO.2 (ADR 247 D1): si ya se pagó la última cuota de una compra a cuotas
+ * con tarjeta. La primera cuota es el mes siguiente a la compra y la última,
+ * `cuotas` meses después (mismo supuesto de `comprasACuotas`, ADR 244 D3):
+ * la compra está pagada desde el mes que sigue a la última.
+ *
+ * @param {import('../../core/state.js').Gasto|null|undefined} gasto
+ * @param {string} hoyISO 'YYYY-MM-DD'.
+ * @returns {boolean}
+ */
+export function compraTerminada(gasto, hoyISO) {
+  const cuotas = Number(gasto?.cuotas) || 1;
+  const fecha = String(gasto?.fecha ?? '');
+  const mesHoy = String(hoyISO ?? '').slice(0, 7);
+  if (!gasto?.consumoTC || !gasto.compromisoId || cuotas < 2) return false;
+  if (!/^\d{4}-\d{2}/.test(fecha) || !/^\d{4}-\d{2}$/.test(mesHoy)) return false;
+  return _mesesEntre(fecha.slice(0, 7), mesHoy) > cuotas;
+}
+
+/**
+ * CUO.2 (ADR 247 D1 y D2): las compras a cuotas que ya se pagaron y siguen
+ * sumando a la cuota de su tarjeta. `desdeMes` ('YYYY-MM') es el mes en que
+ * Finko empezó a bajarlas: lo que terminó antes del mes anterior a ese no
+ * entra, porque la persona pudo haber bajado la cuota a mano (ADR 244, fuera
+ * de alcance) y bajarla otra vez la dejaría corta.
+ *
+ * @param {import('../../core/state.js').Gasto[]} gastos
+ * @param {string} hoyISO 'YYYY-MM-DD'.
+ * @param {string} desdeMes 'YYYY-MM'.
+ * @returns {Array<{ gasto: import('../../core/state.js').Gasto, compromisoId: string, valorCuota: number }>}
+ */
+export function cuotasPorBajar(gastos, hoyISO, desdeMes) {
+  if (!/^\d{4}-\d{2}$/.test(String(desdeMes ?? ''))) return [];
+  return (gastos ?? [])
+    .filter(g => !g?.cuotaTerminada && compraTerminada(g, hoyISO)
+      // La última cuota fue el mes anterior a `desdeMes` o después.
+      && _mesesEntre(desdeMes, g.fecha.slice(0, 7)) + Number(g.cuotas) >= -1)
+    .map(g => ({ gasto: g, compromisoId: g.compromisoId, valorCuota: efectoEnCuotaMensual(g) }))
+    .filter(x => x.valorCuota > 0);
 }
 
 /**

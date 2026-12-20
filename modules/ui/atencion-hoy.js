@@ -121,6 +121,8 @@ const _DOM_POR_SECCION = {
   avances:     'compromisos',
   // AHO.3: el compromiso del fondo (ADR 214 D2).
   fondo:       'ahorro',
+  // CUO.2: la compra a cuotas que terminaste de pagar es de la tarjeta.
+  cuotas:      'compromisos',
 };
 
 /**
@@ -136,6 +138,8 @@ export const TIPOS_NOVEDAD = Object.freeze([
   'suscripciones-varias',
   // AVC.1c (ADR 169 D8): un patrón para enterarse, no un pago para hoy.
   'avances-seguidos',
+  // CUO.2 (ADR 247 D3): la cuota ya bajó; no hay nada que hacer hoy.
+  'cuota-terminada',
 ]);
 
 /**
@@ -184,6 +188,8 @@ function _fila(aviso) {
   if (aviso.tipo === 'suscripciones-varias') return 'suscripciones';
   // AVC.1c: tampoco es un pago: no entra al lote de "Pagar".
   if (aviso.tipo === 'avances-seguidos') return 'avances';
+  // CUO.2: tampoco es un pago: la cuota de la tarjeta ya bajó.
+  if (aviso.tipo === 'cuota-terminada') return 'cuotas';
   return aviso.seccion;
 }
 
@@ -513,6 +519,28 @@ function _contenidoAvances(avisos) {
   };
 }
 
+/**
+ * CUO.2 (ADR 247 D3): la compra a cuotas que terminaste de pagar y lo que
+ * bajó la cuota de la tarjeta. Lleva a Deudas, donde está la tarjeta.
+ */
+function _contenidoCuotas(avisos) {
+  const a = avisos[0];
+  const n = avisos.length;
+  const tarjeta = (x) => x.extra?.tarjeta || 'tu tarjeta';
+  const bajo = avisos.reduce((s, x) => s + (Number(x.monto) || 0), 0);
+  const unaTarjeta = avisos.every(x => tarjeta(x) === tarjeta(a));
+  return {
+    icono: 'deudas',
+    titulo: n === 1 ? `Terminaste de pagar ${a.nombre}` : `Terminaste de pagar ${n} compras a cuotas`,
+    detalle: unaTarjeta
+      ? `La cuota de ${tarjeta(a)} bajó ${_m(bajo)}: ahora es de ${_m(Number(a.extra?.cuotaNueva) || 0)}`
+      : `Tus cuotas bajaron ${_m(bajo)} en total`,
+    cta: { texto: 'Ver', largo: unaTarjeta ? `Ver ${tarjeta(a)}` : 'Ver tus tarjetas', href: '#deudas' },
+    grupo: { titulo: 'Compras que terminaste de pagar', cta: 'Ver tus deudas' },
+    item: (x) => ({ t: x.nombre, s: `Pagaste sus ${Number(x.extra?.cuotas) || 0} cuotas con ${tarjeta(x)}`, tono: '', v: `-${_m(Number(x.monto) || 0)}` }),
+  };
+}
+
 /** INI.1 (ADR 149 D4): la meta que se completó en la última semana. */
 function _contenidoMetas(avisos) {
   const a = avisos[0];
@@ -571,6 +599,7 @@ const _CONTENIDO_POR_SECCION = {
   suscripciones: _contenidoSuscripciones,
   metas:       _contenidoMetas,
   avances:     _contenidoAvances,
+  cuotas:      _contenidoCuotas,
   fondo:       _contenidoFondo,
 };
 

@@ -24,6 +24,7 @@ import { tejaCategoria } from '../../infra/icons.js';
 import { announce } from '../../infra/a11y.js';
 import { mostrarErroresForm } from '../../infra/form-errors.js';
 import { hoy, f } from '../../infra/utils.js';
+import { vigilarCambioDeMes } from '../../infra/mes-bloque.js';
 import { ve } from '../../infra/nivel.js';
 import { mostrarToast } from '../../ui/toast.js';
 import { resolverPagoConPreferida } from '../../infra/cuenta-helper.js';
@@ -31,6 +32,7 @@ import { wireIconoPicker } from '../../infra/icon-picker.js';
 import {
   validarGasto, normalizarGasto,
   deltasPorEdicionDeGasto, deltasPorEdicionEnDeuda, deltasPorEdicionEnCuotaMensual,
+  compraTerminada, cuotasPorBajar,
   validarCategoriaPersonalizada, excesoDeCupo, consecuenciaDeGasto, RESPUESTAS_CARACTER, planSiNoAlcanza,
   preguntaNecesidadODeseo, detectarGastosRecurrentes,
 } from './logic.js';
@@ -326,6 +328,11 @@ async function _guardarGasto() {
       // Sincronizar saldoTotal si el gasto tocaba una deuda (abono o consumo).
       // GAS.14a: lo importado (sin efecto en el saldo) tampoco toca una deuda.
       _aplicarDeltasADeudas(deltasPorEdicionEnDeuda(anterior, { ...gasto, sinEfectoSaldo: anterior.sinEfectoSaldo }, S.compromisos));
+      // CUO.2 (ADR 247 D1): una compra que queda pagada no suma a la cuota;
+      // si deja de estarlo (más cuotas, otra fecha), vuelve a sumar. El null
+      // es explícito para que editar() no deje la marca de antes.
+      if (compraTerminada(gasto, hoy())) gasto.cuotaTerminada = anterior.cuotaTerminada || gasto.fecha;
+      else if (anterior.cuotaTerminada) gasto.cuotaTerminada = null;
       // MC.16d: sincronizar cuotaMensual si el consumo cambió de monto o de cuotas.
       _aplicarDeltasACuotaMensual(deltasPorEdicionEnCuotaMensual(anterior, gasto));
     }
@@ -344,6 +351,9 @@ async function _guardarGasto() {
       // así que no pasa por el reparto ni por el aviso de sobregiro. Sube el
       // saldo de la tarjeta y nada más; lo demás (categoría, límites, análisis)
       // lo recibe como cualquier gasto.
+      // CUO.2 (ADR 247 D1): una compra de hace meses con sus cuotas ya
+      // pagadas entra sin subir la cuota. La marca es su fecha: no avisa.
+      if (compraTerminada(base, hoy())) base.cuotaTerminada = base.fecha;
       guardados.push(guardar('gastos', base).id);
       _aplicarDeltasADeudas(deltasPorEdicionEnDeuda(null, base, S.compromisos));
       // MC.16d: el consumo sube cuotaMensual en monto/cuotas (1 = pago único).
@@ -920,6 +930,32 @@ function _aplicarDeltasACuotaMensual(deltas) {
   }
 }
 
+/**
+ * CUO.2 (ADR 247 D1 y D2): cuando se paga la última cuota de una compra con
+ * tarjeta, su parte sale de la `cuotaMensual` de la tarjeta y el gasto queda
+ * marcado con el día (`cuotaTerminada`), que es lo que Inicio avisa en
+ * Novedades. Corre al abrir la app y cuando cambia el mes con la app
+ * abierta. La primera vez fija `config.cuotasAlDiaDesde`: lo que terminó
+ * antes del mes anterior no se toca.
+ */
+function _bajarCuotasTerminadas() {
+  const hoyIso = hoy();
+  if (!S.config) return;
+  if (!/^\d{4}-\d{2}$/.test(String(S.config.cuotasAlDiaDesde ?? ''))) {
+    S.config.cuotasAlDiaDesde = hoyIso.slice(0, 7);
+    save();
+  }
+  const porBajar = cuotasPorBajar(S.gastos ?? [], hoyIso, S.config.cuotasAlDiaDesde)
+    .filter(x => (S.compromisos ?? []).some(c => c.id === x.compromisoId));
+  if (porBajar.length === 0) return;
+  const deltas = {};
+  for (const { gasto, compromisoId, valorCuota } of porBajar) {
+    deltas[compromisoId] = (deltas[compromisoId] ?? 0) - valorCuota;
+    editar('gastos', gasto.id, { cuotaTerminada: hoyIso });
+  }
+  _aplicarDeltasACuotaMensual(deltas);
+}
+
 // ── INICIALIZACIÓN ───────────────────────────────────────────────
 
 /**
@@ -1196,6 +1232,8 @@ function _registrarGastoExterno({ gasto } = {}) {
 }
 
 export function initGastos() {
+  _bajarCuotasTerminadas();
+  vigilarCambioDeMes(_bajarCuotasTerminadas);
   EventBus.on('gasto:registrar', _registrarGastoExterno);
   registrarAccion('nuevo-gasto', _nuevoGasto);
   registrarAccion('editar-gasto', _editarGasto);
