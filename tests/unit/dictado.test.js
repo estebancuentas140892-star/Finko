@@ -376,6 +376,42 @@ describe('el camino entero: de lo dicho al formulario, sin guardar nada', () => 
     expect(hoja.querySelector('[data-escaner-registra][data-target-action="nuevo-gasto"]').dataset.categoria).toBe('Restaurantes');
   });
 
+  it('"Terminar" suelta el micrófono y lee lo oído aunque el teléfono no avise que paró', async () => {
+    let instancia;
+    // Como en algunos teléfonos: stop() no corta ni avisa onend.
+    globalThis.webkitSpeechRecognition = class {
+      constructor() { instancia = this; }
+      start() {}
+      stop() {}
+      abort() { this.abortado = true; }
+    };
+    const hoja = abrirDictado();
+    tocar(hoja.querySelector('[data-action="dictar-escuchar"]'));
+    instancia.onresult({ results: [[{ transcript: 'gasté 18 mil en un taxi' }]] });
+    tocar(hoja.querySelector('[data-action="dictar-escuchar"]'));
+    expect(instancia.abortado).toBe(true);
+    await vi.waitFor(() => expect(hoja.querySelector('[data-escaner-registra][data-target-action="nuevo-gasto"]')?.dataset.monto).toBe('18000'));
+    // Un onend tardío del navegador ya no pinta nada encima.
+    expect(instancia.onend).toBeNull();
+  });
+
+  it('"Terminar" sin haber dicho nada vuelve al recuadro con "Hablar"', () => {
+    let instancia;
+    globalThis.webkitSpeechRecognition = class {
+      constructor() { instancia = this; }
+      start() {}
+      stop() {}
+      abort() { this.abortado = true; }
+    };
+    const hoja = abrirDictado();
+    tocar(hoja.querySelector('[data-action="dictar-escuchar"]'));
+    tocar(hoja.querySelector('[data-action="dictar-escuchar"]'));
+    expect(instancia.abortado).toBe(true);
+    const boton = hoja.querySelector('[data-action="dictar-escuchar"]');
+    expect(boton.getAttribute('aria-pressed')).toBe('false');
+    expect(boton.textContent).toContain('Hablar');
+  });
+
   it('si el teléfono no deja usar el micrófono, lo dice y deja el teclado', () => {
     let instancia;
     globalThis.webkitSpeechRecognition = class {
