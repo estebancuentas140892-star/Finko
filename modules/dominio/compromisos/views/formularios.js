@@ -306,12 +306,12 @@ export function htmlCamposMoneda(codigos = []) {
         </div>
         <div class="form-group">
           <label for="gfijo-original" class="label" id="gfijo-original-label">Valor</label>
-          <input id="gfijo-original" name="montoOriginal" class="input" type="text" inputmode="decimal" autocomplete="off" placeholder="Ej. 15,99" required />
+          <input id="gfijo-original" name="montoOriginal" class="input" type="text" inputmode="decimal" data-teclado-flotante="decimal" autocomplete="off" placeholder="Ej. 15,99" required />
         </div>
         <p class="form-hint gfijo-otra__cuenta" id="gfijo-otra-cuenta" aria-live="polite"></p>
         <div class="form-group" id="gfijo-tasa-grupo" hidden>
           <label for="gfijo-tasa" class="label" id="gfijo-tasa-label">A cuánto está, en pesos</label>
-          <input id="gfijo-tasa" name="tasaCambio" class="input" type="text" inputmode="decimal" autocomplete="off" placeholder="Ej. 4.000" required />
+          <input id="gfijo-tasa" name="tasaCambio" class="input" type="text" inputmode="decimal" data-teclado-flotante="decimal" data-teclado-decimales="4" autocomplete="off" placeholder="Ej. 4.000" required />
         </div>
         <input type="hidden" name="tasaFecha" value="" />
         <input type="hidden" name="tasaFuente" value="" />
