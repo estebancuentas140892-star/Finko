@@ -123,10 +123,9 @@ async function elegirCategoriaGasto(form, value) {
  */
 async function abrirFormGastoFijo(page) {
   await page.click('[data-action="comp-elegir-tipo-nuevo"]');
-  // DIC.3 (ADR 243 D3): "Agregar" abre "Cuéntale a Finko"; a mano, el de siempre.
+  // ADR 245 D2: "Agregar" pregunta qué es; luego "Cuéntale a Finko" y, a mano, ese formulario.
+  await page.click('#modal-escaner[data-open] [data-action="dictar-elegir-tipo"][data-tipo="fijo"]');
   await page.click('#modal-escaner[data-open] [data-escaner-a-mano]');
-  await page.waitForSelector('#modal-compromiso-tipo[data-open]', { timeout: 3_000 });
-  await page.click('#modal-compromiso-tipo [data-action="comp-elegir-tipo-nuevo-ir"][data-tipo="fijo"]');
   await expect(page.locator('#form-gasto-fijo')).toBeVisible({ timeout: 3_000 });
 }
 
@@ -3586,8 +3585,10 @@ test.describe('Por pagar - chips de la lente', () => {
     await expect(page.locator('#lista-compromisos .porpagar-vacio-filtro [data-tipo]')).toHaveCount(2);
     await expect(chips).toHaveCount(4);
     await page.locator('[data-action="comp-elegir-tipo-nuevo"]:visible').first().click();
-    // DIC.3 (ADR 243 D3): primero "Cuéntale a Finko", con la pista de Deudas.
-    await expect(page.locator('#modal-escaner[data-open] [data-escaner-estado="dictar"]')).toHaveAttribute('data-contexto', 'deuda');
+    // ADR 245 D2: con la pista de Deudas, primero "¿Con quién es la deuda?"; luego la voz.
+    await expect(page.locator('#modal-escaner[data-open] [data-escaner-estado="antes-de-dictar"]')).toHaveAttribute('data-contexto', 'deuda');
+    await page.click('#modal-escaner[data-open] [data-action="dictar-elegir-tipo"][data-tipo="deuda-entidad"]');
+    await expect(page.locator('#modal-escaner[data-open] [data-escaner-estado="dictar"]')).toHaveAttribute('data-contexto', 'deuda-entidad');
     await page.click('#modal-escaner[data-open] [data-escaner-a-mano]');
     await expect(page.locator('#modal-compromiso[data-open] #form-compromiso')).toBeVisible();
     await expect(page.locator('#modal-compromiso-tipo[data-open]')).toHaveCount(0);

@@ -13,7 +13,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7678/7678 (2026-12-20) |
+| Tests unitarios + integración | 7685/7685 (2026-12-20) |
 | Tests E2E | 998/999 (2026-12-19); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -26,7 +26,10 @@
 ## 2. Últimas 5 tareas cerradas
 
 **NIV.2a, Principiante no ve Inversión - 2026-12-20**
-Sale del sidebar, la pestaña de Ahorro, su hoja de ayuda y el asistente de distribución, salvo que ya tenga una ([ADR 230](DECISIONS/230-niveles-de-experiencia.md) D12). SW v995.
+Sale del sidebar, la pestaña de Ahorro, su hoja de ayuda y el asistente de distribución, salvo que ya tenga una ([ADR 230](DECISIONS/230-niveles-de-experiencia.md) D12). SW v996.
+
+**DIC.4, cada apartado con su forma - 2026-12-20**
+Hablar, escanear y pegar un mensaje son los botones; Deudas pregunta entidad o persona antes; el escáner pone el gasto fijo primero en Fijos y con una cuenta de EPM o Claro ([ADR 245](DECISIONS/245-cada-apartado-con-su-forma.md)). SW v995.
 
 **DIC.3, Cuéntale a Finko en cada apartado - 2026-12-20**
 Lo dicho va a su apartado y abre su factura llena; voz en Por pagar e Ingresos; reconoce Claro, EPM, Tigo ([ADR 243](DECISIONS/243-cuentale-a-finko-en-cada-apartado.md)). SW v994.
@@ -36,9 +39,6 @@ Lo dicho va a su apartado y abre su factura llena; voz en Por pagar e Ingresos; 
 
 **DIC.1b, la voz es la puerta del gasto nuevo - 2026-12-19**
 Registrar un gasto abre la voz; debajo, el escáner y "Escribir a mano" ([ADR 242](DECISIONS/242-cuentale-a-finko.md) D4). SW v990.
-
-**PERF.17, una versión nueva baja solo lo que cambió - 2026-12-19**
-El precache revalida en vez de bajar todo: de 333 archivos (8,5 MB) por versión a solo los que cambiaron. SW v989.
 
 ---
 

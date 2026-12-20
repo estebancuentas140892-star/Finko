@@ -66,6 +66,8 @@ test.describe('ADR 148 - el botón central abre el alta de la sección', () => {
     await expect(page).toHaveURL(/#deudas$/);
     await centralAbre(page, 'modal-escaner');
     await expect(page.locator('#modal-escaner-title')).toHaveText('Nueva deuda');
+    // ADR 245 D2: primero, con quién es la deuda.
+    await page.click('#modal-escaner [data-action="dictar-elegir-tipo"][data-tipo="deuda-entidad"]');
     await page.click('#modal-escaner [data-escaner-a-mano]');
     await expect(page.locator('#modal-compromiso[data-open]')).toHaveCount(1);
   });

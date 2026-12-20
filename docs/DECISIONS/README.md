@@ -249,3 +249,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 242 | [Cuéntale a Finko: anotar un gasto diciéndolo](242-cuentale-a-finko.md) | Vigente |
 | 243 | [Cuéntale a Finko en cada apartado](243-cuentale-a-finko-en-cada-apartado.md) | Vigente |
 | 244 | [Compras a cuotas: dichas a Finko y a la vista en la tarjeta](244-compras-a-cuotas-dichas-y-a-la-vista.md) | Vigente |
+| 245 | [Cada apartado con su forma de contarle a Finko](245-cada-apartado-con-su-forma.md) | Vigente |
