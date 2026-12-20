@@ -520,7 +520,11 @@ function _htmlRegistrarGasto(p, { cuentas = 0, cambioAOtraCuenta = false, primar
   const datos = [
     _datosDelRecibo(p),
     p.categoria ? `data-categoria="${esc(p.categoria)}"` : '',
-    p.revisarMonto ? 'data-revisar-monto' : '',
+    // ADR 248 D3: lo dicho llega con en qué fue y si fue necesidad o deseo,
+    // y el gasto abre en su factura completa aunque el valor diga "Revisa".
+    p.subcategoriaId ? `data-subcategoria-id="${esc(p.subcategoriaId)}"` : '',
+    p.caracter ? `data-caracter="${esc(p.caracter)}"` : '',
+    p.aLaFactura ? 'data-a-la-factura' : (p.revisarMonto ? 'data-revisar-monto' : ''),
     cambio ? `data-cambio="${esc(String(p.cambio))}"` : '',
   ].filter(Boolean).join(' ');
   return `${cambio ? htmlCasillaCambio(p.cambio, cambioAOtraCuenta) : ''}
@@ -1353,7 +1357,7 @@ function _colillaDelApartado({ apartado, analisis, propuesta, ingreso, fijo, deu
       ...(propuesta?.tarjeta ? [['Con', propuesta.tarjeta]] : []),
       ...(propuesta?.cuotas > 1 && propuesta.monto ? [['Cuotas', `${propuesta.cuotas} de ${f(Math.round(propuesta.monto / propuesta.cuotas))}`]] : []),
     ],
-    boton: _htmlRegistrarGasto(propuesta),
+    boton: _htmlRegistrarGasto(propuesta && { ...propuesta, aLaFactura: true }),
   };
 }
 
