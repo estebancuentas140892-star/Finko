@@ -12,6 +12,12 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(documentos): "Terminar" suelta el micrófono · 2026-12-20
+
+[ADR 242](DECISIONS/242-cuentale-a-finko.md) D2, ficha [documentos](contexto/documentos.md). En el teléfono, "Terminar" llamaba `stop()` y esperaba `onend`; algunos navegadores no lo mandan y la escucha seguía con el botón en "Terminar".
+- "Terminar" ya no espera al navegador: suelta el micrófono con `abort()` y lee lo que está en el recuadro. Un `onend` tardío no pinta nada encima.
+- Tests: 2 unitarios (`dictado.test.js`). SW v993.
+
 ### feat(compromisos): CUO.1, compras a cuotas dichas a Finko y a la vista en la tarjeta · 2026-12-20
 
 [ADR 244](DECISIONS/244-compras-a-cuotas-dichas-y-a-la-vista.md), fichas [deudas](contexto/deudas.md) y [documentos](contexto/documentos.md). Pagar a cuotas con la tarjeta ya existía (MC.16d); faltaban la voz y el "cuánto me falta".

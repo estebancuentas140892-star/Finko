@@ -704,11 +704,14 @@ const _Reconocedor = () => globalThis.SpeechRecognition ?? globalThis.webkitSpee
 
 /** @type {any} El reconocimiento en curso, o null. */
 let _escucha = null;
+/** @type {(() => void)|null} "Terminar" de la escucha en curso. */
+let _terminarEscucha = null;
 
 /** Suelta el micrófono sin leer lo que alcanzó a oír. */
 function _soltarMicrofono() {
   const escucha = _escucha;
   _escucha = null;
+  _terminarEscucha = null;
   if (!escucha) return;
   escucha.onresult = null;
   escucha.onerror = null;
@@ -762,10 +765,15 @@ const _AVISO_VOZ = {
  * "Hablar" y "Terminar". Lo que se oye va al recuadro mientras se habla; al
  * terminar, Finko lo lee. El navegador decide dónde se convierte la voz en
  * texto (en Chrome y Safari, en los servidores de Google o de Apple).
+ *
+ * "Terminar" no espera al navegador (2026-12-20): en algunos teléfonos
+ * `stop()` no corta la escucha ni avisa `onend`, y el botón quedaba en
+ * "Terminar" con el micrófono abierto. Al tocarlo, Finko suelta el micrófono
+ * con `abort()` y lee lo que ya está en el recuadro.
  */
 function _alternarEscucha() {
   if (_escucha) {
-    try { _escucha.stop(); } catch { _soltarMicrofono(); }
+    _terminarEscucha?.();
     return;
   }
   const Reconocedor = _Reconocedor();
@@ -778,15 +786,17 @@ function _alternarEscucha() {
   escucha.interimResults = true;
   escucha.continuous = false;
   escucha.maxAlternatives = 1;
-  escucha.onresult = (e) => {
-    oido = Array.from(e.results).map(r => r[0]?.transcript ?? '').join(' ').trim();
-    const recuadro = _cuerpo()?.querySelector('#escaner-dictado');
-    if (recuadro) recuadro.value = [previo, oido].filter(Boolean).join(' ');
-  };
-  escucha.onerror = (e) => { fallo = e?.error ?? 'otro'; };
-  escucha.onend = () => {
+  /** Cierra la escucha una sola vez: al terminar sola o al tocar "Terminar". */
+  const cerrar = (tocado) => {
     if (_escucha !== escucha) return;
     _escucha = null;
+    _terminarEscucha = null;
+    escucha.onresult = null;
+    escucha.onerror = null;
+    escucha.onend = null;
+    if (tocado) {
+      try { escucha.abort(); } catch { try { escucha.stop(); } catch { /* ya había parado */ } }
+    }
     const texto = [previo, oido].filter(Boolean).join(' ');
     if (oido) {
       _leerDictado(texto);
@@ -796,11 +806,20 @@ function _alternarEscucha() {
     _pintarDictar({ texto, aviso, foco: false });
     if (aviso) announce(aviso);
   };
+  escucha.onresult = (e) => {
+    oido = Array.from(e.results).map(r => r[0]?.transcript ?? '').join(' ').trim();
+    const recuadro = _cuerpo()?.querySelector('#escaner-dictado');
+    if (recuadro) recuadro.value = [previo, oido].filter(Boolean).join(' ');
+  };
+  escucha.onerror = (e) => { fallo = e?.error ?? 'otro'; };
+  escucha.onend = () => cerrar(false);
   _escucha = escucha;
+  _terminarEscucha = () => cerrar(true);
   try {
     escucha.start();
   } catch {
     _escucha = null;
+    _terminarEscucha = null;
     _pintarDictar({ texto: previo, aviso: _AVISO_VOZ['not-allowed'], foco: false });
     return;
   }
