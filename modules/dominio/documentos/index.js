@@ -821,12 +821,36 @@ function _volverADictar() {
 
 /** Qué decir cuando el micrófono del navegador falla. */
 const _AVISO_VOZ = {
-  'not-allowed': 'Tu teléfono no dejó usar el micrófono aquí. Toca el recuadro y usa el micrófono del teclado.',
+  'not-allowed': 'Finko no tiene permiso para usar el micrófono. Actívalo en los permisos del sitio (el candado junto a la dirección) o, si instalaste Finko, en los permisos de la app. Mientras, usa el micrófono del teclado.',
   'service-not-allowed': 'Tu teléfono no dejó usar el micrófono aquí. Toca el recuadro y usa el micrófono del teclado.',
   'no-speech': 'No te escuché. Toca "Hablar" y cuéntalo otra vez.',
   'audio-capture': 'No encontré un micrófono. Escríbelo en el recuadro.',
   network: 'Para escucharte, tu teléfono necesita internet. Escríbelo o usa el micrófono del teclado.',
+  'no-arranca': 'No pude abrir el micrófono. Toca "Hablar" otra vez o usa el micrófono del teclado.',
+  'voz-negada': 'El micrófono tiene permiso, pero el teléfono no dejó escuchar aquí. Cierra Finko, ábrelo otra vez y prueba. Mientras, usa el micrófono del teclado.',
 };
+
+/**
+ * Pide el micrófono con `getUserMedia` cuando la voz respondió `not-allowed`
+ * (2026-12-20): en Android, Chrome puede negar la voz sin mostrar la
+ * pregunta del permiso; `getUserMedia` sí la muestra. Suelta el micrófono
+ * enseguida y dice si quedó permitido.
+ * @returns {Promise<'si'|'no'|'sin-microfono'>}
+ */
+async function _pedirMicrofono() {
+  try {
+    const flujo = await globalThis.navigator.mediaDevices.getUserMedia({ audio: true });
+    flujo.getTracks().forEach(pista => pista.stop());
+    return 'si';
+  } catch (e) {
+    return e?.name === 'NotFoundError' ? 'sin-microfono' : 'no';
+  }
+}
+
+/** Ya se pidió el permiso tras este toque de "Hablar": no se pregunta dos veces. */
+let _yaPidioPermiso = false;
+/** El permiso pedido quedó concedido y la voz igual dijo `not-allowed`. */
+let _permisoConcedido = false;
 
 /**
  * "Hablar" y "Terminar". Lo que se oye va al recuadro mientras se habla; al
@@ -838,11 +862,13 @@ const _AVISO_VOZ = {
  * "Terminar" con el micrófono abierto. Al tocarlo, Finko suelta el micrófono
  * con `abort()` y lee lo que ya está en el recuadro.
  */
-function _alternarEscucha() {
+function _alternarEscucha(_el, { reintento = false } = {}) {
   if (_escucha) {
     _terminarEscucha?.();
     return;
   }
+  // Cada toque de "Hablar" empieza limpio; solo la vuelta tras el permiso los conserva.
+  if (!reintento) { _yaPidioPermiso = false; _permisoConcedido = false; }
   const Reconocedor = _Reconocedor();
   if (!Reconocedor) return;
   const previo = _cuerpo()?.querySelector('#escaner-dictado')?.value?.trim() ?? '';
@@ -869,7 +895,20 @@ function _alternarEscucha() {
       _leerDictado(texto);
       return;
     }
-    const aviso = fallo === 'aborted' ? '' : (_AVISO_VOZ[fallo] ?? _AVISO_VOZ['no-speech']);
+    if (fallo === 'not-allowed' && !tocado && !_yaPidioPermiso && globalThis.navigator?.mediaDevices?.getUserMedia) {
+      _yaPidioPermiso = true;
+      _pintarDictar({ texto, foco: false });
+      _pedirMicrofono().then((permiso) => {
+        if (!_cuerpo()?.querySelector('#escaner-dictado')) return;
+        if (permiso === 'si') { _permisoConcedido = true; _alternarEscucha(null, { reintento: true }); return; }
+        const otro = permiso === 'sin-microfono' ? _AVISO_VOZ['audio-capture'] : _AVISO_VOZ['not-allowed'];
+        _pintarDictar({ texto, aviso: otro, foco: false });
+        announce(otro);
+      });
+      return;
+    }
+    const clave = fallo === 'not-allowed' && _permisoConcedido ? 'voz-negada' : fallo;
+    const aviso = fallo === 'aborted' ? '' : (_AVISO_VOZ[clave] ?? _AVISO_VOZ['no-speech']);
     _pintarDictar({ texto, aviso, foco: false });
     if (aviso) announce(aviso);
   };
@@ -887,7 +926,7 @@ function _alternarEscucha() {
   } catch {
     _escucha = null;
     _terminarEscucha = null;
-    _pintarDictar({ texto: previo, aviso: _AVISO_VOZ['not-allowed'], foco: false });
+    _pintarDictar({ texto: previo, aviso: _AVISO_VOZ['no-arranca'], foco: false });
     return;
   }
   _pintarDictar({ texto: previo, escuchando: true, foco: false });

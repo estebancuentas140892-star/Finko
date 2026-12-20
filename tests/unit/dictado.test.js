@@ -18,7 +18,7 @@
 
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { describe, it, expect, vi, beforeAll, beforeEach, afterAll } from 'vitest';
+import { describe, it, expect, vi, beforeAll, beforeEach, afterAll, afterEach } from 'vitest';
 import { interpretarDictado, propuestaDelDictado } from '../../modules/dominio/documentos/dictado.js';
 import { categoriaDelComercio } from '../../modules/dominio/documentos/mensajes.js';
 import { htmlDictar, htmlResultadoDictado } from '../../modules/dominio/documentos/view.js';
@@ -448,5 +448,62 @@ describe('el camino entero: de lo dicho al formulario, sin guardar nada', () => 
     instancia.onend();
     expect(hoja.querySelector('[data-escaner-estado-voz]').textContent).toContain('micrófono del teclado');
     expect(hoja.querySelector('[data-action="dictar-escuchar"]').getAttribute('aria-pressed')).toBe('false');
+  });
+  describe('not-allowed: Finko pide el permiso con getUserMedia (Android)', () => {
+    let instancias;
+    const original = globalThis.navigator.mediaDevices;
+    const conMicrofono = (getUserMedia) => {
+      Object.defineProperty(globalThis.navigator, 'mediaDevices', { value: { getUserMedia }, configurable: true });
+    };
+    beforeEach(() => {
+      instancias = [];
+      globalThis.webkitSpeechRecognition = class {
+        constructor() { instancias.push(this); }
+        start() {}
+        stop() {}
+        abort() {}
+      };
+    });
+    afterEach(() => {
+      Object.defineProperty(globalThis.navigator, 'mediaDevices', { value: original, configurable: true });
+    });
+    const negar = (i) => { instancias[i].onerror({ error: 'not-allowed' }); instancias[i].onend(); };
+    const espera = () => new Promise(r => setTimeout(r, 0));
+
+    it('si el permiso queda concedido, vuelve a escuchar solo y suelta el micrófono', async () => {
+      const parar = vi.fn();
+      conMicrofono(vi.fn(async () => ({ getTracks: () => [{ stop: parar }] })));
+      const hoja = abrirDictado();
+      tocar(hoja.querySelector('[data-action="dictar-escuchar"]'));
+      negar(0);
+      await espera();
+      expect(parar).toHaveBeenCalled();
+      expect(instancias).toHaveLength(2);
+      expect(hoja.querySelector('[data-action="dictar-escuchar"]').getAttribute('aria-pressed')).toBe('true');
+    });
+
+    it('si lo niegan, dice dónde activarlo y deja el teclado', async () => {
+      conMicrofono(vi.fn(async () => { throw Object.assign(new Error('no'), { name: 'NotAllowedError' }); }));
+      const hoja = abrirDictado();
+      tocar(hoja.querySelector('[data-action="dictar-escuchar"]'));
+      negar(0);
+      await espera();
+      const aviso = hoja.querySelector('[data-escaner-estado-voz]').textContent;
+      expect(aviso).toContain('permisos');
+      expect(aviso).toContain('micrófono del teclado');
+      expect(instancias).toHaveLength(1);
+    });
+
+    it('con permiso y la voz negada otra vez, no pregunta de nuevo y lo dice', async () => {
+      conMicrofono(vi.fn(async () => ({ getTracks: () => [] })));
+      const hoja = abrirDictado();
+      tocar(hoja.querySelector('[data-action="dictar-escuchar"]'));
+      negar(0);
+      await espera();
+      negar(1);
+      await espera();
+      expect(instancias).toHaveLength(2);
+      expect(hoja.querySelector('[data-escaner-estado-voz]').textContent).toContain('El micrófono tiene permiso');
+    });
   });
 });
