@@ -158,7 +158,7 @@
 - La "y" une números solo en "treinta y cinco" o "y medio" (`_sigueElNumero()`): si se afloja, "50 mil y 20 mil" vuelve a dar 70.000.
 - Chrome trae `SpeechRecognition` sin prefijo y se prefiere a `webkitSpeechRecognition`: una prueba que simule la voz debe cambiar los dos.
 - En el iPhone instalado, la API puede responder `service-not-allowed`: la hoja manda al teclado, no reintenta.
-- `vercel.json` debe dejar `microphone=(self)` en `Permissions-Policy`: con `microphone=()` "Hablar" falla siempre con `not-allowed` (pasó hasta 2026-12-20). Lo cuida `dictado.test.js`.
+- `vercel.json` debe dejar `microphone=(self)` en `Permissions-Policy`: con `microphone=()` "Hablar" falla siempre con `not-allowed` (pasó hasta 2026-12-20). Lo cuida `dictado.test.js`. Cambiar una cabecera pide bump del SW: la página guardada conserva las viejas.
 - "Escribir a mano" (en "dictar" y en el resultado) lleva el mismo `data-target-action` que el botón de crear: para el botón del resultado usar `[data-escaner-registra]`.
 - `_nuevaDeudaConDatos()` llena el formulario antes de `abrirModal()`: el armazón de preguntas se monta al abrir y calcula "pendiente" con lo puesto. Llenarlo después lo abre en la primera pregunta.
 - La pista de la pestaña sale de `filtroDeLente()`. En Deudas y Por pagar la hoja pregunta el tipo antes de hablar (ADR 245 D2): `_puerta.contexto` queda en `deuda-entidad`, `deuda-personal` o `fijo`; a `apartadoDelDictado()` llega como `contexto: 'deuda'` más `tipoDeuda`.
