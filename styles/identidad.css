@@ -7752,6 +7752,13 @@ body:not(.light-theme) .cov__fill {
   .porpagar-marca::before { inset: 5px; }
   .porpagar-marca--warning { color: var(--fk-text-muted); }
   .deuda-card--fila.deuda-card--hecha { opacity: 0.62; }
+  /* PAU.1 (ADR 252 D4): en "En pausa" se apaga lo de la fila, no "Reanudar". */
+  .deuda-card--fila.deuda-card--hecha.deuda-card--pausa { opacity: 1; }
+  .deuda-card--pausa :is(.deuda-card__icon, .deuda-card__nombre, .deuda-card__urgencia) { opacity: 0.62; }
+  .porpagar-pagar--reanudar {
+    background: var(--fk-accent-subtle);
+    color: var(--fk-text-accent);
+  }
 }
 
 /* GAS.13f (ADR 188 D6): el paso a paso dice lo elegido y se toca para volver;

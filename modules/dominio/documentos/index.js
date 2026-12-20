@@ -972,6 +972,7 @@ async function _leerDictado(texto) {
       contexto: _puerta.contexto.startsWith('deuda') ? 'deuda' : _puerta.contexto,
       tipoDeuda: _puerta.contexto.startsWith('deuda-') ? _puerta.contexto : '',
       tarjetas: _tarjetas().length,
+      hoy: hoy(),
     });
     // La empresa dicha ("la de Claro") queda en la nota del gasto si no hay otra.
     if (propuesta && !propuesta.nota && analisis.fijo.marca) propuesta.nota = analisis.fijo.nombre;

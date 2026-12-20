@@ -6195,7 +6195,7 @@ describe('renderFormGastoFijo() - lenguaje de formularios v2', () => {
     try {
       const div = formFijo();
       const panel = div.querySelector('#gfijo-mas-panel');
-      expect([...panel.querySelectorAll('[data-opcional]')].map(b => b.dataset.opcional)).toEqual(['Nota', 'Primer pago', 'Último pago', 'Para pagar', 'Débito automático']);
+      expect([...panel.querySelectorAll('[data-opcional]')].map(b => b.dataset.opcional)).toEqual(['Nota', 'Para pagar', 'Débito automático']);
       expect(div.querySelector('#gfijo-mas').hasAttribute('data-opcional')).toBe(false);
     } finally {
       S.cuentas = [];
@@ -6250,7 +6250,7 @@ describe('renderFormGastoFijo() - lenguaje de formularios v2', () => {
     const div = formFijo();
     const form = div.querySelector('#form-gasto-fijo');
     expect(form.dataset.facturaTitulo).toBe('Nuevo gasto fijo');
-    expect(form.dataset.resumenOpcionales).toBe('Débito automático|Para pagar|Nota|Primer pago|Último pago');
+    expect(form.dataset.resumenOpcionales).toBe('Débito automático|Para pagar|Nota');
     // GAS.15i (ADR 195 D6): lo opcional en dos líneas; "Qué es" ya no es una
     // fila: la factura lo dice arriba, con la teja; bajo la cifra, "cada mes".
     expect('resumenOpcionalesDos' in form.dataset).toBe(true);

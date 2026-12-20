@@ -1,6 +1,6 @@
 # ADR 236 - Gastos fijos por etapas: pausar, reactivar y un último pago
 
-**Estado:** Aceptada. D1 a D7 aplicadas en ETP.1 (2026-12-18, SW v965); D8 y D9 en ETP.2 (2026-12-20, SW v1000).
+**Estado:** Aceptada. D1 a D7 aplicadas en ETP.1 (2026-12-18, SW v965); D8 y D9 en ETP.2 (2026-12-20, SW v1000). D9 superada por el [ADR 252](252-pausar-un-fijo-sin-fechas.md) (el alta no pide fechas).
 **Fecha:** 2026-12-18
 **Autores:** pedido directo ( "el transporte de los niños se paga de enero a junio, en julio salen a vacaciones"; "una suscripción a Netflix que decido no pagar durante un mes, pero quiero reactivar al siguiente"; pausar, reactivar o poner fechas de inicio y fin sin eliminar y volver a registrar); Claude Opus 5.5 (diseño e implementación).
 **Relación:** **Amplía** el D4 del [ADR 187](187-cada-pestana-con-su-cifra-y-cada-vencimiento-con-su-pago.md) (la fecha del primer pago) con su par, el último pago, y con pausas. No cambia el schema de `fk_v1` (sigue en v60): los dos campos son opcionales y sin migración.

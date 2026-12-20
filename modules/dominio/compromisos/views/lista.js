@@ -914,7 +914,7 @@ function _renderPorUrgencia(items, oculto, atrasos, prefijoMes) {
 export function textoEtapaFijo(c) {
   const e = etapaDelFijo(c, hoy());
   if (e.estado === 'terminado') return `Terminó el ${fechaLegible(e.fin)}`;
-  if (e.estado === 'pausado') return e.hasta ? `En pausa hasta el ${fechaLegible(e.hasta)}` : 'En pausa hasta que lo reactives';
+  if (e.estado === 'pausado') return e.hasta ? `En pausa hasta el ${fechaLegible(e.hasta)}` : 'En pausa hasta que lo reanudes';
   return e.fin ? `Su último pago es el ${fechaLegible(e.fin)}` : '';
 }
 
@@ -1150,7 +1150,13 @@ function _renderFila(c, { estado, tono, monto, accion, oculto, prefijoMes, sinTi
   const claseMarca = `porpagar-marca${tono ? ` porpagar-marca--${tono}` : ''}`;
   // GAS.13e (ADR 188 D5): lo vencido lleva la pastilla "Pagar", no un círculo.
   const vencido = accion && tono === 'danger';
-  const marcaHtml = pausa ? '' : vencido
+  // PAU.1 (ADR 252 D4): en "En pausa", lo pausado se reanuda desde la fila.
+  const marcaHtml = pausa
+    ? (etapaDelFijo(c, hoy()).estado === 'pausado'
+      ? `<button type="button" class="porpagar-pagar porpagar-pagar--reanudar" data-dom="compromisos" data-action="fijo-reactivar"
+               data-id="${id}" aria-label="Reanudar ${desc}">Reanudar</button>`
+      : '')
+    : vencido
     ? `<button type="button" class="porpagar-pagar" data-action="${esFijo ? 'agenda-marcar-pagado-fijo' : 'abrir-abono'}"
                data-id="${id}"${esFijo ? ` data-mes="${_esc(prefijoMes)}"` : ''}
                aria-label="Pagar ${desc}">Pagar</button>`
