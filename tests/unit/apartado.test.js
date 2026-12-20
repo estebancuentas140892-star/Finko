@@ -23,6 +23,7 @@ import { describe, it, expect, vi, beforeAll, beforeEach, afterAll } from 'vites
 import { S, createInitialState, EventBus } from '../../modules/core/state.js';
 import { guardar } from '../../modules/infra/crud.js';
 import { initAcciones, dispatch } from '../../modules/ui/actions.js';
+import { cerrarModal } from '../../modules/ui/modales.js';
 import { initMiles } from '../../modules/ui/miles.js';
 import { initGastos } from '../../modules/dominio/gastos/index.js';
 import { initCompromisos } from '../../modules/dominio/compromisos/index.js';
@@ -383,7 +384,8 @@ describe('el camino entero: de lo dicho a cada formulario, sin guardar nada', ()
     const hoja = document.getElementById('modal-escaner');
     hoja.querySelector('#escaner-dictado').value = texto;
     enviar(hoja.querySelector('[data-escaner-form-dictado]'));
-    await vi.waitFor(() => expect(hoja.querySelector('[data-escaner-estado="resultado"]')).not.toBeNull());
+    // ADR 248 D1: la colilla queda pintada debajo aunque su botón ya se tocó solo.
+    await vi.waitFor(() => expect(hoja.querySelector('[data-escaner-estado]:not([data-escaner-estado="dictar"])')).not.toBeNull());
     return hoja;
   }
 
@@ -442,9 +444,12 @@ describe('el camino entero: de lo dicho a cada formulario, sin guardar nada', ()
   it('"pagué la de Claro" con su fijo guardado va a su pago', async () => {
     guardar('compromisos', { id: 'fc', tipo: 'fijo', descripcion: 'Internet', categoria: 'Internet y TV', marcaId: 'claro', monto: 95_000, diaPago: 28, frecuencia: 'Mensual', activo: true });
     const hoja = await decir('pagué la de Claro 95 mil');
-    expect(hoja.querySelector('[data-escaner-estado="resultado"]').dataset.apartado).toBe('pago-fijo');
-    expect(hoja.querySelector('[data-action="escanear-revisar-fijo"]').dataset.id).toBe('fc');
-    expect(hoja.textContent).toContain('Claro');
+    // ADR 248 D1: sin la colilla en medio, "Pago de Internet" para confirmar.
+    expect(hoja.querySelector('[data-escaner-estado="revisar-fijo"]')).not.toBeNull();
+    expect(hoja.querySelector('[data-escaner-pagar]').dataset.id).toBe('fc');
+    expect(hoja.querySelector('[data-escaner-pagar]').dataset.monto).toBe('95000');
+    tocar(hoja.querySelector('[data-action="escanear-volver"], [data-action="escanear-elegir-fijo"]'));
+    expect(S.gastos ?? []).toHaveLength(0);
   });
 
   it('una deuda con una entidad abre su formulario con la entidad, cuánto, la cuota y el día', async () => {
@@ -485,11 +490,18 @@ describe('el camino entero: de lo dicho a cada formulario, sin guardar nada', ()
   it('"¿Va en otro lado?" cambia el apartado y su botón', async () => {
     const hoja = await decir('ayer gasté 85 mil en la luz');
     expect(hoja.querySelector('[data-escaner-estado="resultado"]').dataset.apartado).toBe('gasto');
+    // ADR 248 D2: la factura del gasto se cierra sin guardar y vuelve la colilla.
+    const gasto = document.getElementById('modal-gasto');
+    expect(gasto.hasAttribute('data-open')).toBe(true);
+    cerrarModal(gasto);
+    await vi.waitFor(() => expect(hoja.hasAttribute('data-open')).toBe(true));
+    expect(hoja.querySelector('[data-escaner-estado="resultado"]').dataset.apartado).toBe('gasto');
     tocar(hoja.querySelector('[data-action="dictar-apartado"][data-apartado="nuevo-fijo"]'));
-    expect(hoja.querySelector('[data-escaner-estado="resultado"]').dataset.apartado).toBe('nuevo-fijo');
-    expect(hoja.querySelector('[data-target-action="comp-nuevo-fijo-con-datos"]').dataset.categoria).toBe('Servicios públicos');
-    tocar(hoja.querySelector('[data-action="dictar-apartado"][data-apartado="gasto"]'));
-    expect(hoja.querySelector('[data-target-action="nuevo-gasto"]')).not.toBeNull();
+    // ADR 248 D1: elegir otro apartado abre su factura de una vez.
+    expect(hoja.hasAttribute('data-open')).toBe(false);
+    expect(document.getElementById('modal-gasto-fijo').hasAttribute('data-open')).toBe(true);
+    expect(document.getElementById('form-gasto-fijo').querySelector('[name="monto"]').value).toBe('85.000');
+    expect(S.compromisos).toHaveLength(0);
   });
 
   it('"Agregar" de Por pagar pregunta qué es; "Escribir a mano" abre el formulario de esa respuesta', () => {

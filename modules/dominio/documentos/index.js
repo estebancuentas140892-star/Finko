@@ -982,10 +982,66 @@ async function _leerDictado(texto) {
     announce(interpretacion.total
       ? `Listo. Finko entendió ${f(interpretacion.total.valor)}.`
       : 'Finko no entendió cuánto fue.');
+    if (interpretacion.total) _irALaFactura();
   } catch {
     if (turno !== _turno) return;
     _pintar(htmlErrorEscaner('motor'));
   }
+}
+
+// ── DIC.5 (ADR 248): de lo dicho, directo a la factura ──────────
+
+/** Lo dicho y su puerta mientras su factura está abierta: para volver a la colilla. */
+let _vuelta = null;
+
+/**
+ * ADR 248 D1: Finko entendió cuánto fue y no tiene nada que avisar, así que
+ * él mismo toca el botón de la colilla. La factura del apartado (o "Pago de
+ * X", o la lista para elegir la deuda o el fijo) sale de una vez: ahí se
+ * cambia lo que haga falta y se registra. Con un aviso (ya lo anotaste, las
+ * cuotas sin tarjeta) la colilla se queda a la vista.
+ */
+function _irALaFactura() {
+  const res = _cuerpo()?.querySelector('[data-escaner-estado="resultado"][data-fuente="dictado"]');
+  const boton = res?.querySelector('.escaner__acciones .btn-primary');
+  if (!boton || boton.disabled || res.querySelector('.escaner__avisos')) return;
+  if (boton.dataset.action !== 'registrar-abrir') { boton.click(); return; }
+  const abiertas = () => [...document.querySelectorAll('.modal-overlay[data-open]:not(#modal-escaner)')];
+  const vuelta = { ultimo: _ultimo, puerta: { ..._puerta }, registro: false, antes: new Set(abiertas()), abiertas };
+  _vuelta = vuelta;
+  boton.click();
+  _vigilarFactura(vuelta);
+}
+
+/**
+ * ADR 248 D2: si la factura se cierra sin registrar nada, vuelve la colilla
+ * con "Decirlo otra vez" y "¿Va en otro lado?". La hoja del destino puede
+ * tardar un cuadro en abrir (un formulario que se carga al pedirlo).
+ * @param {{ ultimo: object, puerta: object, registro: boolean, antes: Set<Element>, abiertas: () => Element[] }} vuelta
+ */
+function _vigilarFactura(vuelta, intentos = 30) {
+  const hoja = vuelta.abiertas().find(o => !vuelta.antes.has(o));
+  if (!hoja) {
+    if (intentos > 0 && _vuelta === vuelta) requestAnimationFrame(() => _vigilarFactura(vuelta, intentos - 1));
+    else if (_vuelta === vuelta) _vuelta = null;
+    return;
+  }
+  const vigia = new MutationObserver(() => {
+    if (hoja.getAttribute('aria-hidden') !== 'true') return;
+    vigia.disconnect();
+    // Un cuadro después: lo guardado ya avisó y otra hoja encima ya abrió.
+    setTimeout(() => {
+      if (_vuelta !== vuelta) return;
+      _vuelta = null;
+      if (vuelta.registro || vuelta.abiertas().some(o => !vuelta.antes.has(o))) return;
+      _ultimo = vuelta.ultimo;
+      _puerta = vuelta.puerta;
+      _titulo(DICTAR_SEGUN[_puerta.contexto]?.titulo ?? DICTAR_SEGUN[''].titulo);
+      _pintarResultado({ foco: false });
+      abrirModal(_overlay());
+    }, 0);
+  });
+  vigia.observe(hoja, { attributes: true, attributeFilter: ['aria-hidden'] });
 }
 
 /** "Copiar el texto": el texto leído de la misma sección, para pegarlo donde se quiera. */
@@ -1036,6 +1092,8 @@ export function initDocumentos() {
     if (!_ultimo?.analisis || !el?.dataset?.apartado) return;
     _ultimo.apartado = el.dataset.apartado;
     _pintarResultado();
+    // ADR 248 D1: elegir otro apartado también lleva a su factura.
+    _irALaFactura();
   });
   EventBus.on('dictado:abrir', ({ contexto = '', aMano = '' } = {}) => _abrirDictado({ dataset: { contexto, aMano } }));
 
@@ -1074,6 +1132,8 @@ export function initDocumentos() {
     _prepararCambio(boton);
   });
   EventBus.on('state:change', ({ section } = {}) => {
+    // ADR 248 D2: algo quedó registrado desde la factura: no se vuelve a la colilla.
+    if (_vuelta) _vuelta.registro = true;
     if (section === 'gastos' && _pendientes.size) _vincularPendientes();
   });
   overlay.addEventListener('submit', (e) => {
