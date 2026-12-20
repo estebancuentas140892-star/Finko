@@ -53,13 +53,21 @@ test.describe('ADR 148 - el botón central abre el alta de la sección', () => {
     await page.goto('/#fijos');
     await page.waitForSelector('#sec-compromisos.active', { timeout: 10_000 });
 
-    await centralAbre(page, 'modal-gasto-fijo');
+    // DIC.3 (ADR 243 D3): primero "Cuéntale a Finko" con la pista de la
+    // pestaña; "Escribir a mano" abre lo de siempre.
+    await centralAbre(page, 'modal-escaner');
+    await expect(page.locator('#modal-escaner-title')).toHaveText('Nuevo gasto fijo');
+    await page.click('#modal-escaner [data-escaner-a-mano]');
+    await expect(page.locator('#modal-gasto-fijo[data-open]')).toHaveCount(1);
     await page.keyboard.press('Escape');
     await expect(page.locator('.modal-overlay[data-open]')).toHaveCount(0);
 
     await page.click('#sec-compromisos .bloque-tabs__tab[data-section="deudas"]');
     await expect(page).toHaveURL(/#deudas$/);
-    await centralAbre(page, 'modal-compromiso');
+    await centralAbre(page, 'modal-escaner');
+    await expect(page.locator('#modal-escaner-title')).toHaveText('Nueva deuda');
+    await page.click('#modal-escaner [data-escaner-a-mano]');
+    await expect(page.locator('#modal-compromiso[data-open]')).toHaveCount(1);
   });
 
   test('en el Fondo sin empezar abre "Empezar mi fondo"', async ({ page }) => {

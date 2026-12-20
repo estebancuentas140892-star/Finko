@@ -75,6 +75,10 @@ export function renderAltasIngreso() {
             aria-label="Registrar un ingreso de una vez">
       ${icon('plus')} De una vez
     </button>
+    <button class="btn btn-sm btn-secondary ingresos-altas__fuente" data-action="dictar-abrir" data-contexto="ingreso" data-a-mano="nuevo-ingreso"
+            aria-label="Contarle a Finko un ingreso con tu voz">
+      ${icon('micro')} Cuéntaselo a Finko
+    </button>
     <p class="ingresos-altas__nota">Fijo: tu salario o un arriendo que recibes. De una vez: una venta, un trabajo suelto o un regalo.</p>`;
 }
 
@@ -116,6 +120,9 @@ function _renderEmptyStateIngresos() {
       <p class="ingresos-vacio__desc">Con tu ingreso, Finko te dice cuánto te queda en el mes y te ayuda a repartirlo.</p>
       <button type="button" class="btn btn-primary ingresos-vacio__fijo" data-action="nuevo-ingreso">
         ${icon('plus')} Agregar mi ingreso fijo
+      </button>
+      <button type="button" class="btn btn-secondary ingresos-vacio__voz" data-action="dictar-abrir" data-contexto="ingreso" data-a-mano="nuevo-ingreso">
+        ${icon('micro')} Cuéntaselo a Finko
       </button>
       <button type="button" class="btn btn-ghost ingresos-vacio__puntual" data-action="nuevo-ingreso-puntual">¿Te entró dinero una sola vez? Regístralo</button>
     </div>`;

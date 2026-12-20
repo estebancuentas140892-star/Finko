@@ -3957,6 +3957,8 @@ body:not(.light-theme) .cov__fill {
 .ingresos-vacio__desc { margin: 0; font-size: var(--fk-text-sm); line-height: var(--fk-leading-snug); color: var(--fk-text-secondary); }
 .ingresos-vacio__fijo { width: 100%; min-height: 52px; margin-top: var(--fk-space-3); justify-content: center; }
 .ingresos-vacio__puntual { width: 100%; min-height: 44px; justify-content: center; color: var(--fk-text-accent); }
+/* DIC.3 (ADR 243 D3): contarle a Finko el ingreso, entre el fijo y el de una vez. */
+.ingresos-vacio__voz { width: 100%; min-height: 48px; margin-top: var(--fk-space-2); justify-content: center; }
 
 @media (max-width: 1023px) {
   /* D1: dentro de la tarjeta de identidad, la pastilla en vez de la barra. */
@@ -3994,6 +3996,7 @@ body:not(.light-theme) .cov__fill {
     gap: var(--fk-space-2);
   }
   #ingresos-altas .ingresos-altas__fuente { min-height: 48px; }
+  #ingresos-altas [data-action="dictar-abrir"] { grid-column: 1 / -1; }
   .ingresos-altas__nota { grid-column: 1 / -1; }
 
   /* D3: la tarjeta de reparto, con el aire de las demás. */

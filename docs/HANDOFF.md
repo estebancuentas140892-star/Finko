@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-20. Última tarea cerrada: CUO.1, compras a cuotas dichas a Finko y a la vista en la tarjeta.
+> Revisado: 2026-12-20. Última tarea cerrada: DIC.3, Cuéntale a Finko en cada apartado.
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,7 +13,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7612/7612 (2026-12-20) |
+| Tests unitarios + integración | 7671/7671 (2026-12-20) |
 | Tests E2E | 998/999 (2026-12-19); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**DIC.3, Cuéntale a Finko en cada apartado - 2026-12-20**
+Lo dicho va a su apartado y abre su factura llena; voz en Por pagar e Ingresos; reconoce Claro, EPM, Tigo ([ADR 243](DECISIONS/243-cuentale-a-finko-en-cada-apartado.md)). SW v994.
 
 **CUO.1, compras a cuotas dichas a Finko y a la vista en la tarjeta - 2026-12-20**
 "A 12 cuotas con la Visa" llega al gasto; la tarjeta dice en qué cuota va cada compra ([ADR 244](DECISIONS/244-compras-a-cuotas-dichas-y-a-la-vista.md)). SW v992.
@@ -36,10 +39,6 @@ El precache revalida en vez de bajar todo: de 333 archivos (8,5 MB) por versión
 
 **LEC, el consejo de cada opción del escáner - 2026-12-19**
 Al tocar "Tomar foto" o "Elegir imagen o PDF" sale su propio consejo antes de abrir la cámara o los archivos. SW v988.
-
-**DIC, Cuéntale a Finko - 2026-12-19**
-Decir el gasto (voz o teclado) y Finko arma la colilla con valor, fecha, categoría y nota, con reglas en el teléfono ([ADR 242](DECISIONS/242-cuentale-a-finko.md)). SW v987.
-
 
 ---
 

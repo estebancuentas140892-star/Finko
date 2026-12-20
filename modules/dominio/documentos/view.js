@@ -664,13 +664,18 @@ export function htmlRevisarFijo({ propuesta, fijo, mes, fecha }) {
  *   deudas?: number,
  *   fijos?: number,
  *   guardarAlRegistrar?: boolean,
+ *   nuevoFijo?: ReturnType<typeof import('./apartado.js').fijoDelDocumento>,
+ *   fijoDeLaCuenta?: { id: string, label: string, empresa?: string }|null,
  * }} d `deudas`: cuántas tienen saldo; con alguna, "Es un abono a una
  *   deuda". `fijos`: cuántos tienen algo por pagar este mes; con alguno,
  *   "Es el pago de un gasto fijo". `guardarAlRegistrar` (LEC.5b, ADR 232
  *   D6): la casilla "Guardar también el documento", marcada por defecto.
+ *   `nuevoFijo` (DIC.3): "Crear un gasto fijo con esto". `fijoDeLaCuenta`:
+ *   el fijo de la empresa que cobra (la cuenta de Claro y su fijo); su pago
+ *   va directo y no se ofrece crear otro.
  * @returns {string}
  */
-export function htmlResultado({ lectura, interpretacion = null, propuesta = null, deudas = 0, fijos = 0, cuentas = 0, guardarAlRegistrar = true, cambioAOtraCuenta = false, editando = null }) {
+export function htmlResultado({ lectura, interpretacion = null, propuesta = null, deudas = 0, fijos = 0, cuentas = 0, guardarAlRegistrar = true, cambioAOtraCuenta = false, editando = null, nuevoFijo = null, fijoDeLaCuenta = null }) {
   const avisos = avisosDeLectura(lectura);
   const htmlAvisos = avisos.length
     ? `<ul class="escaner__avisos" role="list">${avisos.map(a => `<li>${esc(a)}</li>`).join('')}</ul>`
@@ -688,12 +693,18 @@ export function htmlResultado({ lectura, interpretacion = null, propuesta = null
         <pre class="escaner__pre" tabindex="0">${esc(texto || 'Sin texto')}</pre>${texto ? `
         ${BOTON_COPIAR_TEXTO}` : ''}
       </details>
-      <div class="escaner__acciones">${propuesta ? htmlCasillaGuardar(guardarAlRegistrar) : ''}${_htmlRegistrarGasto(propuesta, { cuentas, cambioAOtraCuenta })}${propuesta && fijos > 0 ? `
+      <div class="escaner__acciones">${propuesta ? htmlCasillaGuardar(guardarAlRegistrar) : ''}${_htmlRegistrarGasto(propuesta, { cuentas, cambioAOtraCuenta })}${propuesta && fijoDeLaCuenta ? `
+        <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-revisar-fijo" data-id="${esc(fijoDeLaCuenta.id)}">
+          ${icon('recurring')}<span>Es el pago de ${esc(fijoDeLaCuenta.label)}${fijoDeLaCuenta.empresa && !_mismoNombre(fijoDeLaCuenta.empresa, fijoDeLaCuenta.label) ? ` (${esc(fijoDeLaCuenta.empresa)})` : ''}</span>
+        </button>` : propuesta && fijos > 0 ? `
         <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-elegir-fijo">
           ${icon('recurring')}<span>Es el pago de un gasto fijo</span>
         </button>` : ''}${propuesta && deudas > 0 ? `
         <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-elegir-deuda">
           ${icon('deudas')}<span>Es un abono a una deuda</span>
+        </button>` : ''}${propuesta && nuevoFijo && !fijoDeLaCuenta ? `
+        <button class="btn btn-secondary escaner__boton" type="button" data-action="registrar-abrir" data-target-action="comp-nuevo-fijo-con-datos" ${_datos(nuevoFijo)}>
+          ${icon('recurring')}<span>${nuevoFijo.marca ? `Crear el gasto fijo de ${esc(nuevoFijo.nombre)}` : 'Crear un gasto fijo con esto'}</span>
         </button>` : ''}
         <button class="btn ${propuesta ? 'btn-secondary' : 'btn-primary'} escaner__boton" type="button" data-action="escanear-guardar">
           ${icon('archive')}<span data-escaner-guardar-texto>${propuesta ? 'Solo guardar el documento' : 'Guardar el documento'}</span>
@@ -997,46 +1008,245 @@ export function htmlResultadoMensaje({ texto, interpretacion, propuesta = null, 
 // ── CUÉNTALE A FINKO (ADR 242) ───────────────────────────────────
 
 /**
+ * Lo que la hoja de dictar dice según la sección que la abrió (DIC.3, ADR
+ * 243 D3): el título, la invitación y el ejemplo. Sin sección, es la puerta
+ * del gasto nuevo (ADR 242 D4), que también entiende lo demás.
+ */
+export const DICTAR_SEGUN = Object.freeze({
+  '': {
+    titulo: 'Registrar un gasto',
+    lead: 'Cuéntale a Finko qué pasó con tu dinero: cuánto, en qué y cuándo. Finko lo entiende en tu teléfono, lo pone en su lugar (un gasto, un gasto fijo, una deuda o un ingreso) y arma la colilla para que la revises.',
+    ejemplo: 'Ej. Ayer gasté 120.000 pesos en el supermercado con mi mamá',
+    rotulo: 'Lo que gastaste',
+  },
+  fijo: {
+    titulo: 'Nuevo gasto fijo',
+    lead: 'Cuéntale a Finko qué pagas, cuánto y cada cuánto. Finko arma el gasto fijo para que lo revises.',
+    ejemplo: 'Ej. Pago Netflix 45.000 pesos cada mes, el 15',
+    rotulo: 'Tu gasto fijo',
+  },
+  porpagar: {
+    titulo: 'Agregar a Por pagar',
+    lead: 'Cuéntale a Finko qué pagas cada mes o qué debes: cuánto, a quién y cuándo. Finko lo pone en su lugar y lo arma para que lo revises.',
+    ejemplo: 'Ej. Pago 1.200.000 de arriendo el 5 de cada mes',
+    rotulo: 'Lo que pagas o debes',
+  },
+  deuda: {
+    titulo: 'Nueva deuda',
+    lead: 'Cuéntale a Finko con quién es, cuánto debes y cuánto pagas. Finko arma la deuda para que la revises.',
+    ejemplo: 'Ej. Le debo 2 millones a Bancolombia y pago 200.000 el 5 de cada mes',
+    rotulo: 'Tu deuda',
+  },
+  ingreso: {
+    titulo: 'Nuevo ingreso',
+    lead: 'Cuéntale a Finko qué te pagan, cuánto y cuándo. Finko arma el ingreso para que lo revises.',
+    ejemplo: 'Ej. Me pagan el sueldo de 3 millones cada 30',
+    rotulo: 'Tu ingreso',
+  },
+});
+
+/**
  * Estado "dictar": el recuadro donde queda lo que la persona dice. Es la
- * puerta del gasto nuevo (ADR 242 D4): debajo, "Escanear un recibo" y el
- * enlace "Escribir a mano", que abre el formulario de siempre. Con
- * `microfono`, el botón "Hablar" usa el reconocimiento de voz del navegador;
- * sin él (o si el teléfono no lo deja), el micrófono del teclado escribe en
- * el mismo recuadro. `escuchando` cambia el botón a "Terminar".
- * @param {{ texto?: string, aviso?: string, microfono?: boolean, escuchando?: boolean }} d
+ * puerta del gasto nuevo (ADR 242 D4) y, desde DIC.3 (ADR 243), la de
+ * Fijos, Deudas e Ingresos: debajo, "Escanear un recibo" y el enlace
+ * "Escribir a mano", que abre el formulario de siempre de esa sección
+ * (`aMano`). Con `microfono`, el botón "Hablar" usa el reconocimiento de voz
+ * del navegador; sin él (o si el teléfono no lo deja), el micrófono del
+ * teclado escribe en el mismo recuadro. `escuchando` cambia el botón a
+ * "Terminar".
+ * @param {{ texto?: string, aviso?: string, microfono?: boolean, escuchando?: boolean, contexto?: string, aMano?: string }} d
  * @returns {string}
  */
-export function htmlDictar({ texto = '', aviso = '', microfono = false, escuchando = false } = {}) {
+export function htmlDictar({ texto = '', aviso = '', microfono = false, escuchando = false, contexto = '', aMano = 'nuevo-gasto' } = {}) {
+  const dice = DICTAR_SEGUN[contexto] ?? DICTAR_SEGUN[''];
   const hablar = microfono ? `
           <button class="btn ${escuchando ? 'btn-secondary escaner__boton--escuchando' : 'btn-primary'} escaner__boton" type="button" data-action="dictar-escuchar" aria-pressed="${escuchando}">
             ${icon('micro')}<span>${escuchando ? 'Terminar' : 'Hablar'}</span>
           </button>` : '';
   return `
-    <div class="escaner escaner--dictar" data-escaner-estado="dictar">
-      <p class="escaner__lead">Cuéntale a Finko qué gastaste: cuánto, en qué y cuándo. Finko lo entiende en tu teléfono y arma el gasto para que lo revises.</p>
+    <div class="escaner escaner--dictar" data-escaner-estado="dictar" data-contexto="${esc(contexto)}">
+      <p class="escaner__lead">${esc(dice.lead)}</p>
       <form class="escaner__mensaje" data-escaner-form-dictado novalidate>
-        <label class="sr-only" for="escaner-dictado">Lo que gastaste</label>
+        <label class="sr-only" for="escaner-dictado">${esc(dice.rotulo)}</label>
         <textarea id="escaner-dictado" name="dictado" class="input escaner__recuadro" rows="4" maxlength="500"
-                  placeholder="Ej. Ayer gasté 120.000 pesos en el supermercado con mi mamá">${esc(texto)}</textarea>
+                  placeholder="${esc(dice.ejemplo)}">${esc(texto)}</textarea>
         <p class="escaner__nota" data-escaner-estado-voz role="status">${esc(aviso || (escuchando ? 'Te escucho…' : ''))}</p>
         <p class="escaner__nota">${microfono ? 'También puedes' : 'Toca el recuadro y usa'} el micrófono de tu teclado para dictarlo.</p>
         <div class="escaner__acciones">${hablar}
-          <button class="btn ${microfono ? 'btn-secondary' : 'btn-primary'} escaner__boton" type="submit">Revisar el gasto</button>
+          <button class="btn ${microfono ? 'btn-secondary' : 'btn-primary'} escaner__boton" type="submit">${contexto ? 'Revisar' : 'Revisar el gasto'}</button>
         </div>
       </form>
       <div class="escaner__acciones escaner__otras">
         <button class="btn btn-secondary escaner__boton" type="button" data-action="dictar-escanear">
           ${icon('camara')}<span>Escanear un recibo</span>
         </button>
-        <button class="btn btn-ghost escaner__enlace" type="button" data-action="registrar-abrir" data-target-action="nuevo-gasto" data-escaner-a-mano>Escribir a mano</button>
+        <button class="btn btn-ghost escaner__enlace" type="button" data-action="registrar-abrir" data-target-action="${esc(aMano)}" data-escaner-a-mano>Escribir a mano</button>
       </div>
     </div>`;
 }
 
+/** Cómo se llama cada apartado (DIC.3, ADR 243; los decide `apartado.js`). */
+export const NOMBRE_APARTADO = Object.freeze({
+  'gasto': 'Gasto',
+  'pago-fijo': 'Pago de un gasto fijo',
+  'abono': 'Abono a una deuda',
+  'nuevo-fijo': 'Gasto fijo nuevo',
+  'nueva-deuda': 'Deuda nueva',
+  'ingreso': 'Ingreso',
+  'ingreso-fijo': 'Ingreso fijo nuevo',
+});
+const _NOMBRE_APARTADO = NOMBRE_APARTADO;
+
+/** El ícono de cada apartado en la lista de "¿Va en otro lado?". */
+const _ICONO_APARTADO = Object.freeze({
+  'gasto': 'gastos', 'pago-fijo': 'recurring', 'abono': 'deudas', 'nuevo-fijo': 'recurring',
+  'nueva-deuda': 'deudas', 'ingreso': 'entra', 'ingreso-fijo': 'entra',
+});
+
+/** Lo que dice cada apartado bajo su nombre en esa lista. */
+const _DESC_APARTADO = Object.freeze({
+  'gasto': 'Lo gastaste una vez',
+  'pago-fijo': 'Pagaste uno que ya tienes',
+  'abono': 'A una deuda que ya tienes',
+  'nuevo-fijo': 'Lo pagas cada mes o cada cierto tiempo',
+  'nueva-deuda': 'Te prestaron, te fiaron o compraste a cuotas',
+  'ingreso': 'Te llegó una vez',
+  'ingreso-fijo': 'Te llega cada mes o cada quincena',
+});
+
+/** "Cada mes", "Cada quincena": cómo se lee una frecuencia en la colilla. */
+const _CADA = Object.freeze({
+  Diario: 'Cada día', Semanal: 'Cada semana', Quincenal: 'Cada quincena', Mensual: 'Cada mes',
+  Bimestral: 'Cada dos meses', Trimestral: 'Cada tres meses', Semestral: 'Cada seis meses', Anual: 'Cada año',
+});
+
+const _PREGUNTA = 'Finko te lo pregunta';
+
+/** Los `data-*` de un botón, sin los vacíos. */
+const _datos = obj => Object.entries(obj)
+  .filter(([, v]) => v !== null && v !== undefined && v !== '')
+  .map(([k, v]) => `data-${k}="${esc(String(v))}"`).join(' ');
+
 /**
- * Estado resultado de lo dicho (ADR 242 D3): la colilla del gasto (valor,
- * fecha, categoría y nota) y los mismos destinos que un mensaje del banco.
- * Si lo dicho es dinero que entró, el destino es el ingreso.
+ * La colilla y el botón de un apartado (DIC.3, ADR 243 D2). Cada uno lleva a
+ * su formulario con lo entendido puesto; el formulario abre en lo que falta
+ * o, con todo, en su factura para revisar casilla por casilla.
+ * @returns {{ total: { rotulo: string, valor: number|null }, filas: [string, string][], boton: string }}
+ */
+/** "Claro" y "claro" son el mismo nombre. */
+const _mismoNombre = (a, b) => String(a ?? '').trim().toLowerCase() === String(b ?? '').trim().toLowerCase();
+
+function _colillaDelApartado({ apartado, analisis, propuesta, ingreso, fijo, deuda }) {
+  const fecha = d => (d?.fecha ? fechaLegible(d.fecha) : 'Hoy');
+  const dia = (n, frecuencia) => (!n ? _PREGUNTA
+    : !frecuencia || frecuencia === 'Mensual' ? `El ${n} de cada mes` : `El día ${n}`);
+  const nota = '<p class="escaner__nota">Revisas los datos y nada se guarda hasta que confirmes.</p>';
+  const boton = (accion, datos, icono, texto) => `
+        <button class="btn btn-primary escaner__boton" type="button" data-action="registrar-abrir" data-target-action="${accion}" data-escaner-registra ${datos}>
+          ${icon(icono)}<span>${esc(texto)}</span>
+        </button>
+        ${nota}`;
+  if (apartado === 'pago-fijo') {
+    return {
+      total: { rotulo: 'Pagaste', valor: propuesta?.monto ?? null },
+      filas: [
+        ['Gasto fijo', fijo?.label ?? 'Lo eliges tú'],
+        // La empresa que cobra ("la de Claro"), si no es ya su nombre.
+        ...(fijo?.empresa && !_mismoNombre(fijo.empresa, fijo.label) ? [['Empresa', fijo.empresa]] : []),
+        ['Fecha', fecha(propuesta)],
+      ],
+      boton: fijo
+        ? `
+        <button class="btn btn-primary escaner__boton" type="button" data-action="escanear-revisar-fijo" data-id="${esc(fijo.id)}">
+          ${icon('check-circle')}<span>Pagar ${esc(fijo.label)}</span>
+        </button>`
+        : `
+        <button class="btn btn-primary escaner__boton" type="button" data-action="escanear-elegir-fijo">
+          ${icon('recurring')}<span>Elegir el gasto fijo</span>
+        </button>`,
+    };
+  }
+  if (apartado === 'abono') {
+    return {
+      total: { rotulo: 'Abonas', valor: propuesta?.monto ?? null },
+      filas: [['Deuda', deuda?.label ?? 'La eliges tú'], ['Fecha', fecha(propuesta)]],
+      boton: deuda && propuesta
+        ? boton('abrir-abono', `data-id="${esc(deuda.id)}" ${_datosDelRecibo(propuesta)}`, 'deudas', `Abonar a ${deuda.label}`)
+        : `
+        <button class="btn btn-primary escaner__boton" type="button" data-action="escanear-elegir-deuda">
+          ${icon('deudas')}<span>Elegir la deuda</span>
+        </button>`,
+    };
+  }
+  if (apartado === 'nuevo-fijo') {
+    const x = analisis.fijo;
+    return {
+      total: { rotulo: 'Pagas', valor: x.monto },
+      filas: [
+        ['Qué es', x.categoria ?? _PREGUNTA],
+        // Con empresa del catálogo, ella va en "¿Cuál plataforma?" del formulario.
+        [x.marca ? 'Empresa' : 'Nombre', x.nombre || _PREGUNTA],
+        ['Cada cuánto', _CADA[x.frecuencia ?? 'Mensual']],
+        ['Día de pago', dia(x.diaPago, x.frecuencia)],
+      ],
+      boton: boton('comp-nuevo-fijo-con-datos', _datos({
+        nombre: x.nombre, categoria: x.categoria, marca: x.marca, monto: x.monto, frecuencia: x.frecuencia, 'dia-pago': x.diaPago,
+      }), 'recurring', 'Crear el gasto fijo'),
+    };
+  }
+  if (apartado === 'nueva-deuda') {
+    const x = analisis.deuda;
+    const entidad = x.entidad === 'otra' ? x.entidadOtra : x.entidad;
+    return {
+      total: { rotulo: 'Debes', valor: x.saldo },
+      filas: [
+        ['Con', (x.tipo === 'deuda-entidad' ? entidad : x.nombre) || _PREGUNTA],
+        [x.tipo === 'deuda-entidad' ? 'Qué crédito es' : 'Quién es para ti', x.categoria ?? _PREGUNTA],
+        ['Cuota', x.cuota ? f(x.cuota) : _PREGUNTA],
+        ['Día de pago', x.diaPago ? `El ${x.diaPago} de cada mes` : _PREGUNTA],
+        ...(x.cuotas ? [['Cuotas que faltan', String(x.cuotas)]] : []),
+      ],
+      boton: boton('comp-nueva-deuda-con-datos', _datos({
+        tipo: x.tipo, nombre: x.nombre, entidad: x.entidad, 'entidad-otra': x.entidadOtra, categoria: x.categoria,
+        saldo: x.saldo, cuota: x.cuota, cuotas: x.cuotas, 'dia-pago': x.diaPago,
+      }), 'deudas', 'Crear la deuda'),
+    };
+  }
+  if (apartado === 'ingreso-fijo') {
+    const x = analisis.ingresoFijo;
+    return {
+      total: { rotulo: 'Te pagan', valor: x.monto },
+      filas: [['Qué es', x.categoria ?? _PREGUNTA], ['Cada cuánto', _CADA[x.frecuencia ?? 'Mensual']], ['Día de pago', dia(x.diaPago, x.frecuencia)]],
+      boton: boton('nuevo-ingreso', _datos({
+        categoria: x.categoria, nombre: x.nombre, monto: x.monto, frecuencia: x.frecuencia, 'dia-pago': x.diaPago,
+      }), 'entra', 'Crear el ingreso fijo'),
+    };
+  }
+  if (apartado === 'ingreso') {
+    return {
+      total: { rotulo: 'Valor', valor: ingreso?.monto ?? null },
+      filas: [['Fecha', fecha(ingreso)], ['De', ingreso?.nota || 'Sin nota']],
+      boton: _htmlAnotarIngreso(ingreso),
+    };
+  }
+  return {
+    total: { rotulo: 'Gasto', valor: propuesta?.monto ?? null },
+    filas: [
+      ['Fecha', fecha(propuesta)], ['Categoría', propuesta?.categoria ?? 'La eliges tú'], ['Nota', propuesta?.nota || 'Sin nota'],
+      ...(analisis?.fijo?.marca && !_mismoNombre(analisis.fijo.nombre, propuesta?.nota) ? [['Empresa', analisis.fijo.nombre]] : []),
+      // ADR 244: con qué tarjeta y a cuántas cuotas, si se dijo.
+      ...(propuesta?.tarjeta ? [['Con', propuesta.tarjeta]] : []),
+      ...(propuesta?.cuotas > 1 && propuesta.monto ? [['Cuotas', `${propuesta.cuotas} de ${f(Math.round(propuesta.monto / propuesta.cuotas))}`]] : []),
+    ],
+    boton: _htmlRegistrarGasto(propuesta),
+  };
+}
+
+/**
+ * Estado resultado de lo dicho (ADR 242 D3, ADR 243): en qué apartado lo
+ * pone Finko, su colilla (valor, fecha, categoría, nota; o lo que pide un
+ * gasto fijo, una deuda o un ingreso fijo) y el botón que abre ese
+ * formulario. Debajo, "¿Va en otro lado?" con los demás apartados.
  *
  * @param {{
  *   texto: string,
@@ -1045,15 +1255,24 @@ export function htmlDictar({ texto = '', aviso = '', microfono = false, escuchan
  *   ingreso?: ReturnType<typeof import('./mensajes.js').propuestaDeIngreso>,
  *   repetido?: { monto: number, fecha: string }|null,
  *   deudas?: number, fijos?: number,
- * }} d
+ *   analisis?: ReturnType<typeof import('./apartado.js').apartadoDelDictado>|null,
+ *   apartado?: string,
+ *   fijo?: { id: string, label: string }|null,
+ *   deuda?: { id: string, label: string }|null,
+ *   otros?: string[],
+ *   aMano?: string,
+ * }} d `apartado`: el que está a la vista (el que eligió Finko o la persona).
+ *   `fijo` y `deuda`: los nombrados en la frase. `otros`: los demás apartados.
  * @returns {string}
  */
-export function htmlResultadoDictado({ texto, interpretacion, propuesta = null, ingreso = null, repetido = null, deudas = 0, fijos = 0 }) {
+export function htmlResultadoDictado({ texto, interpretacion, propuesta = null, ingreso = null, repetido = null, deudas = 0, fijos = 0, analisis = null, apartado = '', fijo = null, deuda = null, otros = [], aMano = 'nuevo-gasto' }) {
   const interp = interpretacion;
-  const entra = interp?.sentido === 'entra';
-  const hallado = Boolean(interp?.total) && (entra ? ingreso : propuesta);
+  const elegido = apartado || (interp?.sentido === 'entra' ? 'ingreso' : 'gasto');
+  const entra = elegido === 'ingreso' || elegido === 'ingreso-fijo';
   const otraMoneda = interp?.moneda && interp.moneda !== 'COP';
+  const hallado = Boolean(interp?.total) && !otraMoneda;
   let cabeza;
+  let destinos = '';
   if (!interp?.total) {
     cabeza = `
       <div class="escaner__tino">${htmlTinoSol('pensando', { tamano: 80 })}</div>
@@ -1066,30 +1285,27 @@ export function htmlResultadoDictado({ texto, interpretacion, propuesta = null, 
   } else {
     const revisa = '<span class="escaner__revisa">Revisa</span>';
     const total = interp.total;
-    const otros = total.alternativas?.length
+    const otrosValores = total.alternativas?.length
       ? `<p class="escaner__alternativas">Otros valores que dijiste: ${total.alternativas.map(v => esc(f(v))).join(', ')}</p>`
       : '';
-    const fila = (rotulo, valor, vacio = '') => valor
-      ? `<div class="escaner__campo"><dt>${esc(rotulo)}</dt><dd>${esc(valor)}</dd></div>`
-      : `<div class="escaner__campo escaner__campo--vacio"><dt>${esc(rotulo)}</dt><dd>${esc(vacio)}</dd></div>`;
-    const datos = entra ? ingreso : propuesta;
-    const filas = [
-      fila('Fecha', datos?.fecha ? fechaLegible(datos.fecha) : '', 'Hoy'),
-      entra ? '' : fila('Categoría', propuesta?.categoria ?? '', 'La eliges tú'),
-      fila(entra ? 'De' : 'Nota', datos?.nota ?? '', 'Sin nota'),
-      // ADR 244: con qué tarjeta y a cuántas cuotas, si se dijo.
-      !entra && propuesta?.tarjeta ? fila('Con', propuesta.tarjeta) : '',
-      !entra && propuesta?.cuotas > 1 ? fila('Cuotas', `${propuesta.cuotas} de ${f(Math.round(total.valor / propuesta.cuotas))}`) : '',
-    ].filter(Boolean).join('');
-    cabeza = `${entra ? `
+    const colilla = analisis || elegido === 'gasto' || elegido === 'ingreso'
+      ? _colillaDelApartado({ apartado: elegido, analisis, propuesta, ingreso, fijo, deuda })
+      : null;
+    const filas = (colilla?.filas ?? []).map(([rotulo, valor]) => valor === _PREGUNTA || valor === 'Sin nota' || valor === 'La eliges tú' || valor === 'Lo eliges tú'
+      ? `<div class="escaner__campo escaner__campo--vacio"><dt>${esc(rotulo)}</dt><dd>${esc(valor)}</dd></div>`
+      : `<div class="escaner__campo"><dt>${esc(rotulo)}</dt><dd>${esc(valor)}</dd></div>`).join('');
+    const valor = colilla?.total.valor ?? total.valor;
+    cabeza = `${elegido === 'ingreso' ? `
       <p class="escaner__lead"><strong>Te llegó dinero</strong></p>` : ''}
+      <p class="escaner__apartado" data-apartado="${esc(elegido)}">${icon(_ICONO_APARTADO[elegido] ?? 'gastos')}<span>Finko lo anota como <strong>${esc(_NOMBRE_APARTADO[elegido] ?? 'Gasto')}</strong></span></p>
       <section class="escaner__hallado" aria-label="Lo que Finko entendió">
-        <p class="escaner__total"><span class="escaner__total-rotulo">${entra ? 'Valor' : 'Gasto'}${total.confianza !== 'alta' ? ` ${revisa}` : ''}</span><span class="escaner__total-valor">${esc(f(total.valor))}</span></p>${otros}
+        <p class="escaner__total"><span class="escaner__total-rotulo">${esc(colilla?.total.rotulo ?? (entra ? 'Valor' : 'Gasto'))}${total.confianza !== 'alta' ? ` ${revisa}` : ''}</span><span class="escaner__total-valor">${esc(valor ? f(valor) : _PREGUNTA)}</span></p>${otrosValores}
         <dl class="escaner__campos">${filas}
         </dl>
       </section>`;
+    destinos = colilla?.boton ?? '';
   }
-  const avisos = !hallado || entra ? [] : [
+  const avisos = !hallado || elegido !== 'gasto' ? [] : [
     repetido ? `Ya anotaste un gasto de ${esc(f(repetido.monto))} el ${esc(fechaLegible(repetido.fecha))}. Si es el mismo, no lo anotes otra vez.` : '',
     // ADR 244: cuotas dichas sin una tarjeta que las lleve.
     propuesta?.cuotas > 1 && !propuesta.tarjeta
@@ -1099,17 +1315,24 @@ export function htmlResultadoDictado({ texto, interpretacion, propuesta = null, 
       : '',
   ].filter(Boolean);
   const aviso = avisos.length ? `<ul class="escaner__avisos" role="list">${avisos.map(a => `<li>${a}</li>`).join('')}</ul>` : '';
-  const destinos = !hallado ? '' : entra
-    ? _htmlAnotarIngreso(ingreso)
-    : `${_htmlRegistrarGasto(propuesta)}${fijos > 0 ? `
-        <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-elegir-fijo">
-          ${icon('recurring')}<span>Es el pago de un gasto fijo</span>
-        </button>` : ''}${deudas > 0 ? `
-        <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-elegir-deuda">
-          ${icon('deudas')}<span>Es un abono a una deuda</span>
-        </button>` : ''}`;
+  const lista = hallado ? (otros.length ? otros : _otrosSinAnalisis(elegido, { fijos, deudas })) : [];
+  const otrasOpciones = lista.length ? `
+      <section class="escaner__otro-lado" aria-labelledby="escaner-otro-lado-t">
+        <h3 class="escaner__otro-lado-t" id="escaner-otro-lado-t">¿Va en otro lado?</h3>
+        <ul class="registrar__destino-lista escaner__destinos" role="list">${lista.map(a => `
+          <li>
+            <button class="registrar__destino-item registrar__destino-item--opcion" type="button" data-action="dictar-apartado" data-apartado="${esc(a)}">
+              <span class="registrar__destino-textos">
+                <span class="registrar__destino-nombre">${esc(_NOMBRE_APARTADO[a])}</span>
+                <span class="registrar__destino-desc">${esc(_DESC_APARTADO[a])}</span>
+              </span>
+              ${icon('chevron-right', 'icon registrar__fila-flecha')}
+            </button>
+          </li>`).join('')}
+        </ul>
+      </section>` : '';
   return `
-    <div class="escaner escaner--resultado escaner--dictado" data-escaner-estado="resultado" data-fuente="dictado" data-sentido="${esc(interp?.sentido ?? '')}">
+    <div class="escaner escaner--resultado escaner--dictado" data-escaner-estado="resultado" data-fuente="dictado" data-sentido="${esc(entra ? 'entra' : (interp?.sentido ?? ''))}" data-apartado="${esc(elegido)}">
       ${cabeza}${aviso}
       <details class="escaner__texto"${hallado ? '' : ' open'}>
         <summary>Lo que dijiste</summary>
@@ -1119,6 +1342,13 @@ export function htmlResultadoDictado({ texto, interpretacion, propuesta = null, 
         <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-dictar">
           ${icon('micro')}<span>Decirlo otra vez</span>
         </button>
-      </div>
+        <button class="btn btn-ghost escaner__enlace" type="button" data-action="registrar-abrir" data-target-action="${esc(aMano)}" data-escaner-a-mano>Escribir a mano</button>
+      </div>${otrasOpciones}
     </div>`;
+}
+
+/** Sin el análisis (una prueba vieja), los apartados de siempre: gasto, fijo y deuda, o el ingreso. */
+function _otrosSinAnalisis(elegido, { fijos = 0, deudas = 0 }) {
+  return ['gasto', 'pago-fijo', 'abono', 'ingreso'].filter(a => a !== elegido
+    && (a !== 'pago-fijo' || fijos > 0) && (a !== 'abono' || deudas > 0));
 }

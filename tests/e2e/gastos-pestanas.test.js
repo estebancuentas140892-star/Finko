@@ -611,7 +611,8 @@ test.describe('Cada vencimiento con su pago (GAS.12, ADR 187)', () => {
     await page.goto('/#compromisos');
     await page.waitForSelector('#sec-compromisos.active', { timeout: 10_000 });
     await page.evaluate(() => document.querySelector('#sec-compromisos [data-action="comp-elegir-tipo-nuevo"]')?.click());
-    await page.evaluate(() => document.querySelector('[data-action="nuevo-gasto-fijo"]')?.click());
+    // DIC.3 (ADR 243 D3): "Agregar" abre la voz; "Escribir a mano" el gasto fijo.
+    await page.click('#modal-escaner[data-open] [data-escaner-a-mano]');
     const form = page.locator('#form-gasto-fijo');
     for (const t of ['8', '5', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
     await form.locator('[data-preguntas-seguir]').click();

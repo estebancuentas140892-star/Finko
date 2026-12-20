@@ -187,15 +187,33 @@ function _nuevoIngreso(el) {
   abrirModal(overlay);
 }
 
-/** Pone en el formulario nuevo el tipo y la cuenta que ya se saben. */
-function _ponerIngresoSabido(form, { categoria = '', cuentaId = '' }) {
+/**
+ * Pone en el formulario nuevo el tipo y la cuenta que ya se saben. DIC.3
+ * (ADR 243 D2): lo que se le contó a Finko trae también el nombre, cuánto,
+ * cada cuánto y el día; el formulario abre en lo que falta o, con todo, en
+ * su factura.
+ */
+function _ponerIngresoSabido(form, { categoria = '', cuentaId = '', nombre = '', monto = '', frecuencia = '', diaPago = '' }) {
   if (cuentaId) _ponerValor(form, 'cuentaId', cuentaId);
-  if (!categoria || !_ponerValor(form, 'categoria', categoria)) return;
-  const nombre = form.querySelector('[name="descripcion"]');
-  if (nombre && !nombre.value) {
-    nombre.value = categoria;
-    nombre.dispatchEvent(new Event('input', { bubbles: true }));
+  const conTipo = Boolean(categoria) && _ponerValor(form, 'categoria', categoria);
+  const campoNombre = form.querySelector('[name="descripcion"]');
+  const nombreFinal = nombre || (conTipo ? categoria : '');
+  if (campoNombre && !campoNombre.value && nombreFinal) {
+    campoNombre.value = nombreFinal;
+    campoNombre.dispatchEvent(new Event('input', { bubbles: true }));
   }
+  if (Number(monto) > 0) {
+    const campoMonto = form.querySelector('[name="monto"]');
+    if (campoMonto) {
+      campoMonto.value = miles(Math.round(Number(monto)));
+      campoMonto.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    if (frecuencia) _ponerValor(form, 'frecuencia', frecuencia);
+    if (Number(diaPago) > 0) _ponerValor(form, 'diaPago', String(diaPago));
+    form.dataset.preguntasInicio = 'pendiente';
+    return;
+  }
+  if (!conTipo) return;
   form.dataset.preguntasInicio = 'monto';
   form.dataset.pasosFuera = 'tipo nombre';
 }

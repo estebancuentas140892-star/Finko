@@ -230,15 +230,17 @@ describe('htmlDictar() y htmlResultadoDictado()', () => {
     const registrar = d.querySelector('[data-escaner-registra][data-target-action="nuevo-gasto"]');
     expect(registrar.dataset.categoria).toBe('Mercado');
     expect(registrar.dataset.fecha).toBe('2026-12-18');
-    expect(d.querySelector('[data-action="escanear-elegir-fijo"]')).not.toBeNull();
-    expect(d.querySelector('[data-action="escanear-elegir-deuda"]')).not.toBeNull();
+    // DIC.3 (ADR 243): el pago de un fijo y el abono van en "¿Va en otro lado?".
+    expect(d.querySelector('[data-action="dictar-apartado"][data-apartado="pago-fijo"]')).not.toBeNull();
+    expect(d.querySelector('[data-action="dictar-apartado"][data-apartado="abono"]')).not.toBeNull();
     expect(d.querySelector('[data-action="escanear-dictar"]')).not.toBeNull();
   });
 
   it('sin monto lo dice y deja corregir; con dinero que entra, el ingreso', () => {
     const nada = div(htmlResultadoDictado({ texto: 'fui al cine', interpretacion: leer('fui al cine') }));
     expect(nada.textContent).toContain('No entendí cuánto fue');
-    expect(nada.querySelector('[data-target-action]')).toBeNull();
+    expect(nada.querySelector('[data-target-action]:not([data-escaner-a-mano])')).toBeNull();
+    expect(nada.querySelector('[data-action="dictar-apartado"]')).toBeNull();
     expect(nada.querySelector('details').hasAttribute('open')).toBe(true);
     const interp = leer('me pagaron el sueldo de 2 millones');
     const ingreso = { monto: 2_000_000, fecha: null, nota: 'Sueldo' };

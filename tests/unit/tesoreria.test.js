@@ -2601,10 +2601,12 @@ describe('renderAltasIngreso()', () => {
     S.ingresosPuntuales = [];
   });
 
-  it('emite dos altas y ninguna es primaria: el único primario es "Nueva cuenta"', () => {
+  it('emite dos altas y "Cuéntaselo a Finko", y ninguna es primaria: el único primario es "Nueva cuenta"', () => {
     renderAltasIngreso();
     const botones = document.querySelectorAll('#ingresos-altas button');
-    expect(botones).toHaveLength(2);
+    expect(botones).toHaveLength(3);
+    // DIC.3 (ADR 243 D3): la voz, con el formulario del ingreso fijo para escribir a mano.
+    expect(botones[2].dataset).toMatchObject({ action: 'dictar-abrir', contexto: 'ingreso', aMano: 'nuevo-ingreso' });
     expect(document.querySelectorAll('#ingresos-altas .btn-primary')).toHaveLength(0);
   });
 

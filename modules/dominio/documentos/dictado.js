@@ -135,6 +135,17 @@ function _numeros(palabras) {
   return hallados;
 }
 
+/**
+ * Los valores dichos en un trozo de texto, en orden ("cuota de 200 mil" da
+ * [200000]). Para quien encasilla lo dicho (apartado.js): la cuota de una
+ * deuda o el día de un pago salen de un trozo de la frase.
+ * @param {string} texto
+ * @returns {number[]}
+ */
+export function valoresDichos(texto) {
+  return _numeros(_palabras(texto)).map(c => c.valor);
+}
+
 // ── EL MONTO ────────────────────────────────────────────────────
 
 /** Lo que dice que el número que sigue es lo que se pagó. */

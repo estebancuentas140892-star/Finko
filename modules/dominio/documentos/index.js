@@ -35,6 +35,7 @@ import { f, hoy } from '../../infra/utils.js';
 import { desdeMiles } from '../../infra/miles.js';
 import { S, EventBus } from '../../core/state.js';
 import { TARJETA_PREFIJO } from '../../core/constants.js';
+import { marcaPorId, resolverMarca } from '../../infra/marcas.js';
 import { genId } from '../../infra/crud.js';
 import { mostrarToast } from '../../ui/toast.js';
 import { copiarTexto } from '../../infra/portapapeles.js';
@@ -44,7 +45,7 @@ import { guardarAdjunto, listarAdjuntos, leerAdjunto, borrarAdjunto, vincularAdj
 import {
   htmlInicioEscaner, htmlAntesDeElegir, htmlLeyendo, htmlResultado, htmlElegirDeuda, htmlElegirFijo, htmlRevisarFijo, fechaDelPagoFijo,
   htmlErrorEscaner, textoDeProgreso, porcentajeDeProgreso, htmlPegarMensaje, htmlResultadoMensaje,
-  htmlDictar, htmlResultadoDictado,
+  htmlDictar, htmlResultadoDictado, DICTAR_SEGUN,
   htmlBotonDocumentos, htmlAvisoGuardar, htmlGuardado, htmlDocumentos, htmlDocumento, datosParaGuardar, nombreDelDocumento,
   htmlDocumentoAusente, MENSAJES_GUARDAR,
 } from './view.js';
@@ -104,6 +105,17 @@ function _cargarDictado() {
   return _dictado;
 }
 
+/** @type {Promise<typeof import('./apartado.js')>|null} */
+let _apartado = null;
+/** El módulo de apartados ya cargado: lo usa la hoja al cambiar de apartado. */
+let _apartadoListo = null;
+
+function _cargarApartado() {
+  _apartado ??= import('./apartado.js').then((m) => { _apartadoListo = m; return m; });
+  _apartado.catch(() => { _apartado = null; });
+  return _apartado;
+}
+
 function _cargarMensajes() {
   _mensajes ??= import('./mensajes.js');
   _mensajes.catch(() => { _mensajes = null; });
@@ -131,8 +143,16 @@ const _mes = () => hoy().slice(0, 7);
 /** LEC.7: cuántas cuentas activas hay (con una sola, el cambio no tiene adónde ir). */
 const _cuentasActivas = () => (S.cuentas ?? []).filter(c => c.activa !== false).length;
 
-/** LEC.4c: los fijos con algo por pagar este mes. */
-const _fijos = () => destinosPagoFijo(S.compromisos, S.gastos, _mes());
+/**
+ * LEC.4c: los fijos con algo por pagar este mes. DIC.3: con la empresa que
+ * cobra (la elegida en "¿Cuál plataforma?" o la de su nombre), para
+ * reconocerlo cuando se dice "la de Claro" o se escanea su cuenta.
+ */
+const _fijos = () => destinosPagoFijo(S.compromisos, S.gastos, _mes()).map((x) => {
+  const c = (S.compromisos ?? []).find(k => k.id === x.id);
+  const marca = marcaPorId(c?.marcaId) ?? resolverMarca(`${c?.descripcion ?? ''} ${c?.nota ?? ''}`);
+  return { ...x, marca: marca?.id ?? null, empresa: marca?.nombre ?? '' };
+});
 
 /**
  * Las tarjetas de crédito que reciben compras (ADR 051 D1): con cupo y
@@ -147,7 +167,14 @@ function _pintarResultado({ foco = true } = {}) {
   if (!_ultimo) return;
   const cuantos = { deudas: destinosAbono(S.compromisos).length, fijos: _fijos().length };
   if (_ultimo.lectura?.fuente === 'dictado') {
-    _pintar(htmlResultadoDictado({ ..._ultimo, texto: _ultimo.lectura.texto, ...cuantos }), { foco });
+    // DIC.3 (ADR 243): el apartado a la vista, lo que la frase nombra y los demás.
+    const a = _ultimo.analisis;
+    const fijo = a?.fijoId ? _fijos().find(x => x.id === a.fijoId) ?? null : null;
+    const deuda = a?.deudaId ? destinosAbono(S.compromisos).find(x => x.id === a.deudaId) ?? null : null;
+    const otros = _apartadoListo?.otrosApartados(_ultimo.apartado, cuantos) ?? [];
+    _pintar(htmlResultadoDictado({
+      ..._ultimo, texto: _ultimo.lectura.texto, ...cuantos, fijo, deuda, otros, aMano: _puerta.aMano,
+    }), { foco });
     return;
   }
   if (_ultimo.lectura?.fuente === 'mensaje') {
@@ -155,7 +182,7 @@ function _pintarResultado({ foco = true } = {}) {
     return;
   }
   _pintar(htmlResultado({
-    ..._ultimo, ...cuantos, cuentas: _cuentasActivas(),
+    ..._ultimo, ...cuantos, cuentas: _cuentasActivas(), nuevoFijo: _ultimo.nuevoFijo ?? null, fijoDeLaCuenta: _ultimo.fijoDeLaCuenta ?? null,
     guardarAlRegistrar: _ultimo.guardarAlRegistrar !== false, cambioAOtraCuenta: _ultimo.cambioAOtraCuenta === true,
   }), { foco });
 }
@@ -316,6 +343,7 @@ function _titulo(texto) {
 function _abrir() {
   const overlay = _overlay();
   if (!overlay) return;
+  _puerta = { contexto: '', aMano: 'nuevo-gasto' };
   _cancelar();
   _titulo('Escanear un recibo');
   _pintarInicio({ foco: false });
@@ -451,7 +479,7 @@ async function _leer(archivo) {
   const senal = _controlador.signal;
   _pintar(htmlLeyendo({}));
   try {
-    const [motor, logica] = await Promise.all([_cargarMotor(), _cargarLogica()]);
+    const [motor, logica, apartado] = await Promise.all([_cargarMotor(), _cargarLogica(), _cargarApartado()]);
     const lectura = await motor.leerDocumento(archivo, {
       senal,
       alProgreso: p => { if (turno === _turno) _pintarProgreso(p); },
@@ -459,7 +487,12 @@ async function _leer(archivo) {
     if (turno !== _turno) return;
     const interpretacion = logica.interpretarDocumento({ texto: lectura.texto, qr: lectura.qr, fuente: lectura.fuente, hoy: hoy() });
     const propuesta = logica.propuestaDeGasto(interpretacion, hoy());
-    _ultimo = { lectura, interpretacion, propuesta, archivo };
+    // DIC.3 (ADR 243 D4): lo leído también puede ser un gasto fijo nuevo.
+    const nuevoFijo = apartado.fijoDelDocumento(interpretacion, propuesta, lectura.texto);
+    // La cuenta de una empresa que ya tiene su gasto fijo ("la de Claro"): es su pago.
+    const deLaEmpresa = nuevoFijo?.marca ? _fijos().filter(x => x.marca === nuevoFijo.marca) : [];
+    const fijoDeLaCuenta = deLaEmpresa.length === 1 ? deLaEmpresa[0] : null;
+    _ultimo = { lectura, interpretacion, propuesta, archivo, nuevoFijo, fijoDeLaCuenta };
     _pintarResultado();
     announce(interpretacion.total
       ? `Listo. Finko encontró un total de ${f(interpretacion.total.valor)}.`
@@ -719,11 +752,17 @@ function _soltarMicrofono() {
   try { escucha.abort(); } catch { /* ya había parado */ }
 }
 
+/**
+ * La sección que abrió la hoja de dictar (DIC.3, ADR 243 D3): su pista y el
+ * formulario de "Escribir a mano". Sin sección, la del gasto nuevo.
+ */
+let _puerta = { contexto: '', aMano: 'nuevo-gasto' };
+
 /** Estado "dictar", con el recuadro y "Hablar" si el navegador sabe escuchar. */
 function _pintarDictar({ texto = '', aviso = '', foco = true, escuchando = false } = {}) {
   if (!escuchando) _cancelar();
-  _titulo('Registrar un gasto');
-  _pintar(htmlDictar({ texto, aviso, microfono: Boolean(_Reconocedor()), escuchando }), { foco: false });
+  _titulo(DICTAR_SEGUN[_puerta.contexto]?.titulo ?? DICTAR_SEGUN[''].titulo);
+  _pintar(htmlDictar({ texto, aviso, microfono: Boolean(_Reconocedor()), escuchando, ..._puerta }), { foco: false });
   if (foco && !escuchando) _cuerpo()?.querySelector('#escaner-dictado')?.focus();
 }
 
@@ -732,10 +771,17 @@ function _pintarDictar({ texto = '', aviso = '', foco = true, escuchando = false
  * botón central del teléfono en Gastos y la teja "Gasto" de Registrar abren
  * la hoja en "dictar", con el escáner y "Escribir a mano" debajo.
  */
-function _abrirDictado() {
+function _abrirDictado(el) {
   const overlay = _overlay();
   if (!overlay) return;
+  const contexto = el?.dataset?.contexto ?? '';
+  _puerta = {
+    contexto: contexto in DICTAR_SEGUN ? contexto : '',
+    aMano: el?.dataset?.aMano || 'nuevo-gasto',
+  };
   _pintarDictar({ foco: false });
+  // DIC.3: el escáner y la vuelta a dictar se cargan con la hoja.
+  _cargarApartado().catch(() => {});
   abrirModal(overlay);
 }
 
@@ -835,29 +881,42 @@ function _alternarEscucha() {
 async function _leerDictado(texto) {
   const limpio = String(texto ?? '').trim();
   if (!limpio) {
-    _pintarDictar({ aviso: 'Cuéntale a Finko qué gastaste en el recuadro.' });
+    _pintarDictar({ aviso: 'Cuéntale a Finko en el recuadro qué pasó con tu dinero.' });
     return;
   }
   _cancelar();
   const turno = _turno;
-  _titulo('Registrar un gasto');
+  _titulo(DICTAR_SEGUN[_puerta.contexto]?.titulo ?? DICTAR_SEGUN[''].titulo);
   try {
-    const [dictado, mensajes] = await Promise.all([_cargarDictado(), _cargarMensajes()]);
+    const [dictado, mensajes, apartado] = await Promise.all([_cargarDictado(), _cargarMensajes(), _cargarApartado()]);
     if (turno !== _turno) return;
     const interpretacion = dictado.interpretarDictado({
       texto: limpio,
       hoy: hoy(),
       categoriaDelLugar: lugar => mensajes.categoriaDelComercio(lugar, S.gastos),
     });
-    const entra = interpretacion.sentido === 'entra';
-    const propuesta = entra ? null : dictado.propuestaDelDictado(interpretacion, hoy());
+    // DIC.3 (ADR 243): Finko decide el apartado; la persona puede elegir
+    // otro, así que el gasto y el ingreso quedan listos los dos.
+    const propuesta = dictado.propuestaDelDictado({ ...interpretacion, sentido: 'sale' }, hoy());
     // ADR 244: "a 12 cuotas con la Visa" llega al gasto pagado con esa tarjeta.
     const tarjeta = propuesta ? dictado.tarjetaDelDictado(interpretacion, limpio, _tarjetas()) : null;
     if (tarjeta) Object.assign(propuesta, { cuentaId: TARJETA_PREFIJO + tarjeta.id, tarjeta: tarjeta.descripcion ?? '' });
     if (propuesta) propuesta.tarjetas = _tarjetas().length;
-    const ingreso = entra ? mensajes.propuestaDeIngreso(interpretacion, hoy()) : null;
+    const ingreso = mensajes.propuestaDeIngreso({ ...interpretacion, sentido: 'entra' }, hoy());
     const repetido = mensajes.gastoYaAnotado(propuesta, S.gastos, hoy());
-    _ultimo = { lectura: { fuente: 'dictado', texto: limpio }, interpretacion, propuesta, ingreso, repetido };
+    const analisis = apartado.apartadoDelDictado({
+      texto: limpio,
+      interp: tarjeta ? { ...interpretacion, conTarjeta: true } : interpretacion,
+      fijos: _fijos(),
+      deudas: destinosAbono(S.compromisos),
+      contexto: _puerta.contexto,
+      tarjetas: _tarjetas().length,
+    });
+    // La empresa dicha ("la de Claro") queda en la nota del gasto si no hay otra.
+    if (propuesta && !propuesta.nota && analisis.fijo.marca) propuesta.nota = analisis.fijo.nombre;
+    _ultimo = {
+      lectura: { fuente: 'dictado', texto: limpio }, interpretacion, propuesta, ingreso, repetido, analisis, apartado: analisis.apartado,
+    };
     _pintarResultado();
     announce(interpretacion.total
       ? `Listo. Finko entendió ${f(interpretacion.total.valor)}.`
@@ -904,7 +963,19 @@ export function initDocumentos() {
   registrarAccion('escanear-dictar', _volverADictar);
   registrarAccion('dictar-escuchar', _alternarEscucha);
   registrarAccion('gasto-elegir-forma', _abrirDictado);
+  // DIC.3 (ADR 243 D3): la misma hoja desde otra sección (`data-contexto`,
+  // `data-a-mano`), como "Cuéntaselo a Finko" en los ingresos.
+  registrarAccion('dictar-abrir', _abrirDictado);
   registrarAccion('dictar-escanear', _dictarEscanear);
+  // DIC.3 (ADR 243): "¿Va en otro lado?" cambia el apartado de lo dicho, y
+  // Fijos, Deudas e Ingresos abren la hoja con su pista (ningún dominio
+  // importa a otro: llegan por el bus).
+  registrarAccion('dictar-apartado', (el) => {
+    if (!_ultimo?.analisis || !el?.dataset?.apartado) return;
+    _ultimo.apartado = el.dataset.apartado;
+    _pintarResultado();
+  });
+  EventBus.on('dictado:abrir', ({ contexto = '', aMano = '' } = {}) => _abrirDictado({ dataset: { contexto, aMano } }));
 
   const overlay = _overlay();
   if (!overlay) return;
