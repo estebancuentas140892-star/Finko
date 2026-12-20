@@ -164,6 +164,8 @@ test.describe('IND.2: inflación y tasa de usura', () => {
     await simularTasas(page);
     const pedidos = [];
     await page.route('https://www.datos.gov.co/**', (route) => {
+      // TRM.1: la TRM también sale de datos.gov.co; acá solo cuenta la usura.
+      if (route.request().url().includes('/32sa-8pi3.json')) return route.fulfill({ json: [], headers: { 'Access-Control-Allow-Origin': '*' } });
       pedidos.push(route.request().url());
       return route.fulfill({
         json: [{ resolucion: '1707', fecha_resolucion: '2026-10-30T00:00:00.000', vigencia_desde: '2026-11-01T00:00:00.000', vigencia_hasta: '2026-11-30T00:00:00.000', interes_bancario_corriente: '18.89%', modalidad: 'CONSUMO Y ORDINARIO' }],
@@ -180,6 +182,29 @@ test.describe('IND.2: inflación y tasa de usura', () => {
     const valores = page.locator('.config-section--tasas .config-info--valores');
     await expect(valores).toContainText('28,34 % E.A.');
     await expect(valores).toContainText('Vigente en noviembre de 2026, Superintendencia Financiera');
+  });
+
+  test('TRM.1: el dólar de hoy es la TRM vigente de datos.gov.co, con su vigencia', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await simularTasas(page);
+    const hoy = await page.evaluate(() => new Date().toLocaleDateString('en-CA'));
+    const trm = [];
+    await page.route('https://www.datos.gov.co/**', (route) => {
+      const url = decodeURIComponent(route.request().url());
+      if (!url.includes('/32sa-8pi3.json')) return route.fulfill({ json: [], headers: { 'Access-Control-Allow-Origin': '*' } });
+      trm.push(url);
+      return route.fulfill({
+        json: [{ valor: '3445.69', unidad: 'COP', vigenciadesde: `${hoy}T00:00:00.000`, vigenciahasta: `${hoy}T00:00:00.000` }],
+        headers: { 'Access-Control-Allow-Origin': '*' },
+      });
+    });
+    await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999 } }));
+    await page.goto('/#config');
+    await expect.poll(async () => (await leerEstado(page)).config.cotizaciones?.tasas?.USD?.tasa).toBe(3445.69);
+    expect(trm[0]).toContain(`vigenciadesde <= '${hoy}T00:00:00'`);
+    await page.goto('/#dash');
+    await page.goto('/#config');
+    await expect(page.locator('.config-section--tasas .config-info--valores')).toContainText('$3.445,69');
   });
 
   test('una deuda con entidad sobre la usura vigente avisa en ámbar y se guarda igual', async ({ page }) => {
