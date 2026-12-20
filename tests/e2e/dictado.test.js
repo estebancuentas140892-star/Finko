@@ -53,6 +53,29 @@ test.describe('Cuéntale a Finko (ADR 242)', () => {
     await expect(page.locator('.modal-overlay[data-open]')).toHaveCount(0);
   });
 
+  test('la factura abre completa, sin preguntas: en qué fue, necesidad o deseo y el valor aunque dudara (ADR 248 D3)', async ({ page }) => {
+    await abrirDictado(page);
+    await page.fill('#escaner-dictado', 'gasté 30 mil en una pizza y 5 mil en el bus');
+    await page.click('#modal-escaner [data-escaner-form-dictado] [type="submit"]');
+    const form = page.locator('#modal-gasto[data-open] #form-gasto');
+    await expect(form).toHaveAttribute('data-etapa-actual', 'revisar');
+    await expect(form.locator('[name="subcategoriaId"]:checked')).toHaveValue('rest-rapida');
+    // Tocar el valor en el papel lo deja cambiar.
+    await form.locator('[data-gasto-ir="monto"]').first().click();
+    await expect(form).toHaveAttribute('data-etapa-actual', 'monto');
+  });
+
+  test('un gasto que "depende" se guarda sin preguntar si fue necesidad o deseo', async ({ page }) => {
+    await abrirDictado(page);
+    await page.fill('#escaner-dictado', 'me di un gusto, gasté 60 mil en una cena');
+    await page.click('#modal-escaner [data-escaner-form-dictado] [type="submit"]');
+    const form = page.locator('#modal-gasto[data-open] #form-gasto');
+    await expect(form).toHaveAttribute('data-etapa-actual', 'revisar');
+    await form.locator('[type="submit"]').click();
+    await expect.poll(async () => (await leerEstado(page)).gastos.length).toBe(1);
+    expect((await leerEstado(page)).gastos[0]).toMatchObject({ monto: 60000, categoria: 'Restaurantes', subcategoriaId: 'rest-salida', caracter: 'gusto' });
+  });
+
   test('cerrar la factura sin guardar devuelve la colilla, y su botón la abre otra vez', async ({ page }) => {
     await abrirDictado(page);
     await page.fill('#escaner-dictado', DICHO);

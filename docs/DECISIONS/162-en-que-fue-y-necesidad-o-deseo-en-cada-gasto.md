@@ -23,6 +23,8 @@ En escritorio no hay etapas: los mismos grupos van debajo de las categorías ("�
 
 ### D2. La pregunta va en cada gasto que la necesita, y es obligatoria al registrar
 
+> 2026-12-20: en un gasto dicho a Finko la respuesta la pone Finko y se cambia en la factura ([ADR 248](248-de-lo-dicho-a-la-factura-en-un-paso.md) D3).
+
 - **Cuándo** (`preguntaNecesidadODeseo`): cuando lo elegido deja el carácter en "depende". Preguntan Taxi, App de transporte, Domicilio, Restaurante, Ropa, Cine, Otros, Decoración, Regalos... No preguntan Medicamentos, Mercado, Transporte público, Mecato o Café, ni el pago de un fijo o una deuda.
 - **Obligatoria al registrar**, en los dos anchos ("Elige si fue una necesidad o un deseo."). Al editar no: un gasto viejo sin respuesta se sigue pudiendo corregir.
 - **Vale solo para ese gasto.** Finko deja de aprender por concepto: el próximo taxi se pregunta otra vez. "Repetir" copia la subcategoría pero no la respuesta. Lo que el usuario ya había contestado por concepto antes de esta decisión sigue valiendo para sus gastos viejos sin respuesta.

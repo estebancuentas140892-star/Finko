@@ -94,7 +94,13 @@ function _nuevoGasto(el) {
   if (form && monto > 0) {
     const nota = el.dataset.nota ?? '';
     const cuentaId = el.dataset.cuentaId ?? '';
-    if (radio && !('revisarMonto' in el.dataset)) {
+    // ADR 248 D3: lo dicho a Finko trae en qué fue y si fue necesidad o
+    // deseo: abre en la factura completa, y cada renglón se toca para cambiarlo.
+    if (radio && 'aLaFactura' in el.dataset) {
+      _prellenarCamposGasto(form, {
+        monto, categoria, nota, cuentaId, subcategoriaId: el.dataset.subcategoriaId ?? null, caracter: el.dataset.caracter ?? null,
+      });
+    } else if (radio && !('revisarMonto' in el.dataset)) {
       _prellenarCamposGasto(form, { monto, categoria, nota, cuentaId });
     } else {
       const montoEl = form.querySelector('[name="monto"]');

@@ -14,7 +14,7 @@
  */
 
 import { resolverMarca } from '../../infra/marcas.js';
-import { CUOTAS_COMPRA } from '../../core/constants.js';
+import { CUOTAS_COMPRA, CARACTER_CATEGORIA_GASTO, SUBCATEGORIAS_GASTO } from '../../core/constants.js';
 
 /** Lo más largo que se lee: una frase o dos, no un dictado entero. */
 export const MAX_DICTADO = 500;
@@ -413,6 +413,8 @@ export function interpretarDictado({ texto, hoy = '', categoriaDelLugar = null }
   interp.conTarjeta = _RED.test(frase) || _CON_TARJETA.test(frase);
   const { categoria, nombre } = _categoria(frase, nombreLugar, categoriaDelLugar);
   interp.categoria = categoria;
+  // ADR 248 D3: en qué fue y si fue necesidad o deseo, para la factura sin preguntas.
+  Object.assign(interp, detalleDelDictado(frase, categoria));
   const compania = _compania(palabras);
   interp.nota = [nombreLugar || nombre || '', compania ?? ''].filter(Boolean).join(' ').slice(0, 60).trim();
   interp.nota = _mayuscula(interp.nota);
@@ -426,7 +428,7 @@ export function interpretarDictado({ texto, hoy = '', categoriaDelLugar = null }
  *
  * @param {ReturnType<typeof interpretarDictado>|null} interp
  * @param {string} [hoy] ISO.
- * @returns {{ monto: number, fecha: string|null, nota: string, categoria: string|null, revisarMonto: boolean, cambio: null }|null}
+ * @returns {{ monto: number, fecha: string|null, nota: string, categoria: string, subcategoriaId: string|null, caracter: 'necesidad'|'gusto', revisarMonto: boolean, cambio: null }|null}
  */
 export function propuestaDelDictado(interp, hoy = '') {
   if (!interp?.total || interp.sentido === 'entra') return null;
@@ -436,11 +438,134 @@ export function propuestaDelDictado(interp, hoy = '') {
     monto: interp.total.valor,
     fecha: f && (!hoy || f <= hoy) ? f : null,
     nota: interp.nota ?? '',
-    categoria: interp.categoria ?? null,
+    // ADR 248 D3: sin categoría dicha, Otros; la factura la deja cambiar.
+    categoria: interp.categoria ?? 'Otros',
+    subcategoriaId: interp.subcategoriaId ?? null,
+    caracter: interp.caracter ?? detalleDelDictado('', interp.categoria ?? 'Otros').caracter,
     revisarMonto: interp.total.confianza !== 'alta',
     cambio: null,
     cuotas: interp.cuotas ?? null,
   };
+}
+
+// ── EN QUÉ FUE Y NECESIDAD O DESEO (ADR 248 D3) ────────────────
+
+/** "¿Qué fue?" por lo dicho, dentro de cada categoría: el primero que aparezca. */
+const _SUB_POR_PALABRA = Object.freeze({
+  'Antojos': [
+    [/\b(?:dulces?|chocolat\w*|chicles?|bombones?)\b/, 'mecato-dulces'],
+    [/\b(?:paquetes?|papas|galletas?|snacks?|mani)\b/, 'mecato-paquetes'],
+    [/\b(?:helados?|paletas?)\b/, 'mecato-helado'],
+    [/\b(?:gaseosas?|jugos?|refrescos?)\b/, 'mecato-bebidas'],
+    [/\b(?:empanadas?|pan|panaderia|bunuelos?|pandebonos?|arepas?|fritos?)\b/, 'mecato-panaderia'],
+  ],
+  'Café': [
+    [/\b(?:tintos?)\b/, 'cafe-tinto'],
+    [/\b(?:frappe\w*|granizados?|malteadas?|bebidas? frias?)\b/, 'cafe-frias'],
+    [/\b(?:cafe|cafeteria|capuchinos?|latte)\b/, 'cafe-cafeteria'],
+  ],
+  'Restaurantes': [
+    [/\b(?:domicilios?|rappi|ifood)\b/, 'rest-domicilio'],
+    [/\b(?:almuerzos?|almorzar|almorce|almorzamos|corrientazo)\b/, 'rest-almuerzo'],
+    [/\b(?:comida rapida|hamburguesas?|pizzas?|perros? calientes?|salchipapas?)\b/, 'rest-rapida'],
+    [/\b(?:restaurantes?|cena|cenar|cenamos|cene|desayuno|desayunar|desayunamos|sushi|asadero)\b/, 'rest-salida'],
+  ],
+  'Mercado': [
+    [/\b(?:carne|pollo|carniceria|pescado)\b/, 'mercado-carne'],
+    [/\b(?:frutas|verduras|fruver|plaza de mercado|plaza)\b/, 'mercado-plaza'],
+    [/\b(?:tienda|tienda de barrio|minimercado)\b/, 'mercado-tienda'],
+    [/\b(?:supermercados?|exito|carulla|olimpica|jumbo|d1|ara|mercado)\b/, 'mercado-super'],
+  ],
+  'Bus, taxi y apps': [
+    [/\b(?:taxis?)\b/, 'transp-taxi'],
+    [/\b(?:uber|didi|indrive|cabify|picap)\b/, 'transp-app'],
+    [/\b(?:bus|buses|buseta|metro|metrocable|transmilenio|pasajes?|colectivo|mio|sitp)\b/, 'transp-bus'],
+  ],
+  'Carro o moto': [
+    [/\b(?:gasolina|tanquear|tanquee|acpm)\b/, 'transp-gasolina'],
+    [/\b(?:parqueaderos?)\b/, 'transp-parqueadero'],
+    [/\b(?:peajes?)\b/, 'transp-peajes'],
+    [/\b(?:lavada|lavado|lavadero)\b/, 'carro-lavado'],
+    [/\b(?:taller|aceite|llantas?|repuestos?|mecanico)\b/, 'carro-taller'],
+  ],
+  'Salud': [
+    [/\b(?:odontolog\w*|dentista)\b/, 'salud-odontologia'],
+    [/\b(?:optica|gafas|lentes)\b/, 'salud-optica'],
+    [/\b(?:examenes|examen|laboratorio)\b/, 'salud-examenes'],
+    [/\b(?:cita|consulta|medico|copago|eps)\b/, 'salud-cita'],
+    [/\b(?:drogueria|farmacia|medicamentos?|medicinas?|remedios?|pastillas)\b/, 'salud-medicamentos'],
+  ],
+  'Educación': [
+    [/\b(?:matricula|pension del colegio|semestre)\b/, 'edu-matricula'],
+    [/\b(?:libros?)\b/, 'edu-libros'],
+    [/\b(?:curso|clases?|taller)\b/, 'edu-curso'],
+    [/\b(?:utiles|cuadernos?|fotocopias?|colores|lapices)\b/, 'edu-utiles'],
+  ],
+  'Hogar': [
+    [/\b(?:muebles?|electrodomesticos?|nevera|lavadora|televisor|estufa)\b/, 'hogar-muebles'],
+    [/\b(?:decoracion|cortinas|cuadros?|cojines)\b/, 'hogar-decoracion'],
+    [/\b(?:ferreteria|arreglos?|bombillos?|herramientas?)\b/, 'hogar-herramientas'],
+    [/\b(?:aseo|detergente|jabon de loza|limpieza|productos de aseo)\b/, 'hogar-aseo'],
+  ],
+  'Mascotas': [
+    [/\b(?:veterinari[oa])\b/, 'masc-veterinario'],
+    [/\b(?:bano|peluqueria)\b/, 'masc-bano'],
+    [/\b(?:juguetes?|collar|cama)\b/, 'masc-juguetes'],
+    [/\b(?:concentrado|cuido|purina|comida)\b/, 'masc-comida'],
+  ],
+  'Cuidado personal': [
+    [/\b(?:unas|manicure|pedicure|spa)\b/, 'cuidado-unas'],
+    [/\b(?:peluqueria|barberia|corte de pelo|cortarme el pelo)\b/, 'cuidado-peluqueria'],
+    [/\b(?:maquillaje|perfume|belleza)\b/, 'cuidado-maquillaje'],
+    [/\b(?:shampoo|jabon|cremas?|desodorante|crema dental)\b/, 'cuidado-aseo'],
+  ],
+  'Ropa': [
+    [/\b(?:zapatos|tenis|calzado|sandalias|botas)\b/, 'ropa-calzado'],
+    [/\b(?:accesorios|gorras?|reloj|bolsos?|correa)\b/, 'ropa-accesorios'],
+    [/\b(?:ropa|camisas?|camisetas?|pantalon(?:es)?|jean|vestido|chaqueta|medias|blusas?)\b/, 'ropa-ropa'],
+  ],
+  'Entretenimiento': [
+    [/\b(?:cine|pelicula)\b/, 'entret-cine'],
+    [/\b(?:concierto|teatro|partido|boletas?|entradas?)\b/, 'entret-eventos'],
+    [/\b(?:videojuegos?|juegos?|diamantes|robux)\b/, 'entret-videojuegos'],
+    [/\b(?:rumba|discoteca|bar|cervezas?|tragos|licor)\b/, 'entret-rumba'],
+    [/\b(?:chance|loteria|apuestas?)\b/, 'entret-apuestas'],
+    [/\b(?:paseo|viaje)\b/, 'entret-paseos'],
+  ],
+});
+
+/** Lo que dice que fue una necesidad o un deseo, dicho por la persona. */
+const _DICHO_NECESIDAD = /\b(?:necesitaba|necesito|necesitabamos|me toco|toco|tocaba|para el trabajo|del trabajo|urgencia|urgente|obligatorio|para la casa|para los ninos|para el colegio)\b/;
+const _DICHO_DESEO = /\b(?:gusto|gustico|antojo|antoje|antojaron|capricho|darme|me di|celebrar|celebramos|por placer|me provoco|de salida|salimos)\b/;
+
+/** Sin decirlo, lo que suele ser un deseo; el resto, necesidad. Se cambia en la factura con un toque. */
+const _DESEO_SI_NO_SE_DICE = new Set(['rest-salida', 'rest-domicilio', 'cafe-cafeteria', 'cuidado-maquillaje', 'masc-juguetes', 'familia-regalos', 'Restaurantes', 'Café']);
+
+/**
+ * En qué fue (la subcategoría) y si fue una necesidad o un deseo, por lo
+ * dicho (ADR 248 D3). El carácter sale, en orden, de la subcategoría o la
+ * categoría (ADR 147 D3); si "depende", de lo que la persona dijo
+ * ("necesitaba", "me di un gusto") y, si no dijo nada, de lo que ese gasto
+ * suele ser. Así la factura abre completa; un toque lo cambia.
+ *
+ * @param {string} frase Lo dicho, en minúsculas y sin tildes.
+ * @param {string|null} categoria
+ * @returns {{ subcategoriaId: string|null, caracter: 'necesidad'|'gusto' }}
+ */
+export function detalleDelDictado(frase, categoria) {
+  let subcategoriaId = null;
+  let donde = Infinity;
+  for (const [rx, id] of _SUB_POR_PALABRA[categoria] ?? []) {
+    const m = rx.exec(frase);
+    if (m && m.index < donde) { donde = m.index; subcategoriaId = id; }
+  }
+  const sub = SUBCATEGORIAS_GASTO.find(x => x.id === subcategoriaId);
+  const deCatalogo = sub?.caracter ?? CARACTER_CATEGORIA_GASTO[categoria] ?? 'depende';
+  if (deCatalogo !== 'depende') return { subcategoriaId, caracter: deCatalogo };
+  if (_DICHO_DESEO.test(frase)) return { subcategoriaId, caracter: 'gusto' };
+  if (_DICHO_NECESIDAD.test(frase)) return { subcategoriaId, caracter: 'necesidad' };
+  const deseo = _DESEO_SI_NO_SE_DICE.has(subcategoriaId) || (!subcategoriaId && _DESEO_SI_NO_SE_DICE.has(categoria));
+  return { subcategoriaId, caracter: deseo ? 'gusto' : 'necesidad' };
 }
 
 // ── CUOTAS Y TARJETA (ADR 244) ──────────────────────────────────

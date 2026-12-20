@@ -19,7 +19,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, it, expect, vi, beforeAll, beforeEach, afterAll, afterEach } from 'vitest';
-import { interpretarDictado, propuestaDelDictado } from '../../modules/dominio/documentos/dictado.js';
+import { interpretarDictado, propuestaDelDictado, detalleDelDictado } from '../../modules/dominio/documentos/dictado.js';
 import { categoriaDelComercio } from '../../modules/dominio/documentos/mensajes.js';
 import { htmlDictar, htmlResultadoDictado } from '../../modules/dominio/documentos/view.js';
 import { S, createInitialState } from '../../modules/core/state.js';
@@ -187,11 +187,35 @@ describe('interpretarDictado(): lo que entra y otra moneda', () => {
 describe('propuestaDelDictado()', () => {
   it('monto, fecha, nota y categoría; revisar el monto si dudó', () => {
     expect(propuestaDelDictado(leer('ayer gasté 120 mil en el supermercado con mi mamá'), HOY)).toEqual({
-      monto: 120_000, fecha: '2026-12-18', nota: 'Supermercado con mi mamá', categoria: 'Mercado', revisarMonto: false, cambio: null, cuotas: null,
+      monto: 120_000, fecha: '2026-12-18', nota: 'Supermercado con mi mamá', categoria: 'Mercado',
+      subcategoriaId: 'mercado-super', caracter: 'necesidad', revisarMonto: false, cambio: null, cuotas: null,
     });
     expect(propuestaDelDictado(leer('gasté 50 mil en mercado y 20 mil en taxi'), HOY).revisarMonto).toBe(true);
     expect(propuestaDelDictado(leer('fui al cine'), HOY)).toBeNull();
     expect(propuestaDelDictado(null)).toBeNull();
+  });
+});
+
+describe('detalleDelDictado(): en qué fue y si fue necesidad o deseo (ADR 248 D3)', () => {
+  const propuesta = texto => propuestaDelDictado(leer(texto), HOY);
+
+  it('la subcategoría sale de lo dicho, dentro de su categoría', () => {
+    expect(propuesta('gasté 25.000 pesos en el almuerzo')).toMatchObject({ categoria: 'Restaurantes', subcategoriaId: 'rest-almuerzo', caracter: 'necesidad' });
+    expect(propuesta('gasté 30 mil en una pizza')).toMatchObject({ subcategoriaId: 'rest-rapida', caracter: 'gusto' });
+    expect(propuesta('pagué 15 mil de taxi')).toMatchObject({ categoria: 'Bus, taxi y apps', subcategoriaId: 'transp-taxi' });
+    expect(propuesta('me compré unos zapatos de 200 mil')).toMatchObject({ categoria: 'Ropa', subcategoriaId: 'ropa-calzado' });
+  });
+
+  it('lo que "depende" lo decide lo dicho; sin decirlo, lo que ese gasto suele ser', () => {
+    expect(propuesta('me di un gusto, gasté 40 mil en una cena').caracter).toBe('gusto');
+    expect(propuesta('pagué 15 mil de taxi porque me tocaba llegar temprano').caracter).toBe('necesidad');
+    expect(propuesta('pagué 15 mil de taxi').caracter).toBe('necesidad');
+    expect(propuesta('gasté 60 mil en una cena').caracter).toBe('gusto');
+  });
+
+  it('sin categoría dicha, Otros con necesidad: la factura abre completa', () => {
+    expect(propuesta('gasté 50 mil')).toMatchObject({ categoria: 'Otros', subcategoriaId: null, caracter: 'necesidad' });
+    expect(detalleDelDictado('', 'Mercado')).toEqual({ subcategoriaId: null, caracter: 'necesidad' });
   });
 });
 
