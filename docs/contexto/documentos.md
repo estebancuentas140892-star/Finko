@@ -135,7 +135,7 @@
 
 - **Objetivo**          : anotar un gasto diciéndolo ("ayer gasté 120.000 pesos en el supermercado con mi mamá"): Finko saca el valor, la fecha, la categoría y la nota, y lo pone en su apartado (gasto, pago de un fijo, abono, gasto fijo nuevo, deuda nueva, ingreso o ingreso fijo), que abre su formulario lleno, en la factura ([ADR 242](../DECISIONS/242-cuentale-a-finko.md), [ADR 243](../DECISIONS/243-cuentale-a-finko-en-cada-apartado.md), [ADR 245](../DECISIONS/245-cada-apartado-con-su-forma.md)). Reglas en el teléfono, sin IA; lo dicho no se guarda.
 - **Estado actual**     : aplicado (DIC.1, DIC.1b, DIC.3, DIC.4). Tres botones: "Hablar" (API de voz del navegador donde exista), "Escanear un recibo" y "Pegar un mensaje"; "Listo" solo con texto escrito; "Escribir a mano" al final. Deudas y Por pagar preguntan antes qué es (entidad, persona o fijo). Puerta de Gastos, Por pagar (Fijos y Deudas) e Ingresos. Reconoce la empresa que cobra (Claro, EPM, Tigo) y la lleva a su fijo.
-- **Verificado contra** : commit de PRU.1 (2026-12-20). Antes: DIC.4.
+- **Verificado contra** : commit de PRU.1 (2026-12-20). Antes: el arreglo del micrófono y DIC.4.
 
 **Dónde vive**
 
@@ -158,6 +158,7 @@
 - La "y" une números solo en "treinta y cinco" o "y medio" (`_sigueElNumero()`): si se afloja, "50 mil y 20 mil" vuelve a dar 70.000.
 - Chrome trae `SpeechRecognition` sin prefijo y se prefiere a `webkitSpeechRecognition`: una prueba que simule la voz debe cambiar los dos.
 - En el iPhone instalado, la API puede responder `service-not-allowed`: la hoja manda al teclado, no reintenta.
+- `vercel.json` debe dejar `microphone=(self)` en `Permissions-Policy`: con `microphone=()` "Hablar" falla siempre con `not-allowed` (pasó hasta 2026-12-20). Lo cuida `dictado.test.js`. Cambiar una cabecera pide bump del SW: la página guardada conserva las viejas.
 - "Escribir a mano" (en "dictar" y en el resultado) lleva el mismo `data-target-action` que el botón de crear: para el botón del resultado usar `[data-escaner-registra]`.
 - `_nuevaDeudaConDatos()` llena el formulario antes de `abrirModal()`: el armazón de preguntas se monta al abrir y calcula "pendiente" con lo puesto. Llenarlo después lo abre en la primera pregunta.
 - La pista de la pestaña sale de `filtroDeLente()`. En Deudas y Por pagar la hoja pregunta el tipo antes de hablar (ADR 245 D2): `_puerta.contexto` queda en `deuda-entidad`, `deuda-personal` o `fijo`; a `apartadoDelDictado()` llega como `contexto: 'deuda'` más `tipoDeuda`.
@@ -169,4 +170,4 @@
 
 **Cambios pendientes**: verlo en un iPhone y un Android reales; varios gastos en una frase; afinar las palabras de categoría y de apartado con frases reales; unir el documento escaneado al gasto fijo creado con él.
 
-**Cambios realizados**: 2026-12-19 DIC.1: Cuéntale a Finko. 2026-12-19 DIC.1b: la voz es la puerta del gasto nuevo. 2026-12-20 DIC.3: cada apartado y su factura, y la empresa que cobra. 2026-12-20 DIC.4: cada apartado con su forma (detalle en CHANGELOG). 2026-12-20 PRU.1: la factura de EPM o Claro dicha en Gastos va al gasto fijo nuevo, como en el escáner.
+**Cambios realizados**: 2026-12-19 DIC.1: Cuéntale a Finko. 2026-12-19 DIC.1b: la voz es la puerta del gasto nuevo. 2026-12-20 DIC.3: cada apartado y su factura, y la empresa que cobra. 2026-12-20 DIC.4: cada apartado con su forma (detalle en CHANGELOG). 2026-12-20: "Hablar" ya usa el micrófono (`Permissions-Policy` lo bloqueaba). 2026-12-20 PRU.1: la factura de EPM o Claro dicha en Gastos va al gasto fijo nuevo, como en el escáner.

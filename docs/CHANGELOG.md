@@ -21,6 +21,13 @@ Prueba en un iPhone emulado de DIC.4, NIV.2, TRM.1, CUO.2 y ETP.2. Fichas [docum
 - Ajustes abierto mientras llega el dólar del día seguía mostrando el de ayer hasta volver a entrar: evento `indicadores:actualizados`.
 - Tests: 2 unitarios y 3 E2E (`aviso-instalar-hoja.test.js`, `etapas-fijo.test.js`, `integraciones.test.js`). SW v1002.
 
+### fix(documentos): "Hablar" ya usa el micrófono · 2026-12-20
+
+[ADR 242](DECISIONS/242-cuentale-a-finko.md), ficha [documentos](contexto/documentos.md). "Hablar" respondía siempre "Tu teléfono no dejó usar el micrófono aquí".
+- Causa: `Permissions-Policy` de `vercel.json` traía `microphone=()` desde la auditoría de mayo, cuando Finko no usaba el micrófono; el navegador negaba la API de voz con `not-allowed` sin preguntar.
+- Ahora `microphone=(self)`: solo Finko puede pedirlo, ningún sitio incrustado. `SECURITY.md` lo dice.
+- Tests: 1 unitario en `dictado.test.js` que lee `vercel.json`. SW v1001: el SW sirve la página guardada con sus cabeceras viejas, y solo al renovarse la pide otra vez con el permiso nuevo.
+
 ### feat(gastos): ETP.2, la pausa de cada año y el último pago al crear el fijo · 2026-12-20
 
 [ADR 236](DECISIONS/236-gastos-fijos-por-etapas.md) D8 y D9, ficha [gastos-fijos](contexto/gastos-fijos.md). Lo que ETP.1 dejó pendiente.

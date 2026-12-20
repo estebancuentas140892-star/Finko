@@ -73,7 +73,7 @@ Ver `vercel.json` (la app se publica en Vercel). Headers actuales en producción
 - `X-Frame-Options: DENY` - bloquea iframes externos
 - `X-Content-Type-Options: nosniff` - desactiva MIME sniffing
 - `Referrer-Policy: strict-origin-when-cross-origin` - limita info en referer
-- `Permissions-Policy: notifications=(self), camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=()` - bloquea APIs no usadas
+- `Permissions-Policy: notifications=(self), camera=(), microphone=(self), geolocation=(), payment=(), usb=(), serial=()` - bloquea APIs no usadas. El micrófono queda solo para Finko: "Hablar" lo necesita ([ADR 242](DECISIONS/242-cuentale-a-finko.md)); con `microphone=()` el navegador respondía `not-allowed` y la hoja mandaba al teclado (2026-12-20)
 - `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload` - HSTS explícito
 - `Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-ancestors 'none'` - XSS hardening. `style-src` admite `'unsafe-inline'` por los `style=""` que generan los módulos; `script-src` no: solo suma `'wasm-unsafe-eval'` (WebAssembly del lector, ADR 228 D7; `eval()` sigue bloqueado). Con cuenta, `connect-src` suma el dominio del proyecto de Supabase (sección 8)
 
