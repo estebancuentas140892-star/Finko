@@ -464,7 +464,10 @@ export function apartadoDelDictado({ texto, interp, fijos = [], deudas = [], con
   if (fijoId) return resultado('pago-fijo');
   // 5. Un gasto que se repite.
   const presente = /\b(?:pago|pagamos|me cobran|nos cobran|cuesta|vale)\b/.test(frase) && !sale;
-  if (frecuencia || /\b(?:suscripcion|me cobran cada)\b/.test(frase) || (queFijo && presente)) return resultado('nuevo-fijo');
+  // ADR 245 D3, también en la voz: la factura de una empresa que se paga cada
+  // mes (EPM, Claro) desde Gastos pone primero el gasto fijo, como el escáner.
+  const facturaDeEmpresa = Boolean(queFijo?.marca) && /\b(?:factura|recibo)\b/.test(frase) && !contexto;
+  if (frecuencia || /\b(?:suscripcion|me cobran cada)\b/.test(frase) || (queFijo && presente) || facturaDeEmpresa) return resultado('nuevo-fijo');
   // 6. La sección de donde se abrió.
   if (contexto === 'fijo' || contexto === 'porpagar') return resultado('nuevo-fijo');
   if (contexto === 'deuda') return resultado(deudaId ? 'abono' : 'nueva-deuda');

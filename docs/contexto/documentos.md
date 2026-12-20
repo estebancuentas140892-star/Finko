@@ -135,7 +135,7 @@
 
 - **Objetivo**          : anotar un gasto diciéndolo ("ayer gasté 120.000 pesos en el supermercado con mi mamá"): Finko saca el valor, la fecha, la categoría y la nota, y lo pone en su apartado (gasto, pago de un fijo, abono, gasto fijo nuevo, deuda nueva, ingreso o ingreso fijo), que abre su formulario lleno, en la factura ([ADR 242](../DECISIONS/242-cuentale-a-finko.md), [ADR 243](../DECISIONS/243-cuentale-a-finko-en-cada-apartado.md), [ADR 245](../DECISIONS/245-cada-apartado-con-su-forma.md)). Reglas en el teléfono, sin IA; lo dicho no se guarda.
 - **Estado actual**     : aplicado (DIC.1, DIC.1b, DIC.3, DIC.4). Tres botones: "Hablar" (API de voz del navegador donde exista), "Escanear un recibo" y "Pegar un mensaje"; "Listo" solo con texto escrito; "Escribir a mano" al final. Deudas y Por pagar preguntan antes qué es (entidad, persona o fijo). Puerta de Gastos, Por pagar (Fijos y Deudas) e Ingresos. Reconoce la empresa que cobra (Claro, EPM, Tigo) y la lleva a su fijo.
-- **Verificado contra** : commit del arreglo del micrófono (2026-12-20). Antes: DIC.4.
+- **Verificado contra** : commit de PRU.1 (2026-12-20). Antes: el arreglo del micrófono y DIC.4.
 
 **Dónde vive**
 
@@ -170,4 +170,4 @@
 
 **Cambios pendientes**: verlo en un iPhone y un Android reales; varios gastos en una frase; afinar las palabras de categoría y de apartado con frases reales; unir el documento escaneado al gasto fijo creado con él.
 
-**Cambios realizados**: 2026-12-19 DIC.1: Cuéntale a Finko. 2026-12-19 DIC.1b: la voz es la puerta del gasto nuevo. 2026-12-20 DIC.3: cada apartado y su factura, y la empresa que cobra. 2026-12-20 DIC.4: cada apartado con su forma (detalle en CHANGELOG). 2026-12-20: "Hablar" ya usa el micrófono (`Permissions-Policy` lo bloqueaba).
+**Cambios realizados**: 2026-12-19 DIC.1: Cuéntale a Finko. 2026-12-19 DIC.1b: la voz es la puerta del gasto nuevo. 2026-12-20 DIC.3: cada apartado y su factura, y la empresa que cobra. 2026-12-20 DIC.4: cada apartado con su forma (detalle en CHANGELOG). 2026-12-20: "Hablar" ya usa el micrófono (`Permissions-Policy` lo bloqueaba). 2026-12-20 PRU.1: la factura de EPM o Claro dicha en Gastos va al gasto fijo nuevo, como en el escáner.

@@ -25,6 +25,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**PRU.1, lo que salió al probar en el iPhone - 2026-12-20**
+El aviso de instalar ya no tapa las hojas, la factura de EPM dicha ofrece el fijo, el último pago no va antes del primero y el dólar se repinta en Ajustes. SW v1002.
+
 **"Hablar" ya usa el micrófono - 2026-12-20**
 `Permissions-Policy` de `vercel.json` bloqueaba el micrófono (`microphone=()`); ahora `microphone=(self)` ([ADR 242](DECISIONS/242-cuentale-a-finko.md)). SW v1001.
 
@@ -36,9 +39,6 @@ Al pagar la última cuota, Finko baja la cuota de la tarjeta y lo avisa en Noved
 
 **NIV.2b, cada nivel con lo suyo - 2026-12-20**
 Principiante sin estrategia de deudas y en pesos; Avanzado sin consejos ([ADR 230](DECISIONS/230-niveles-de-experiencia.md) D13 y D14). SW v998.
-
-**TRM.1, el dólar de hoy es la TRM vigente - 2026-12-20**
-Sale de datos.gov.co (Superfinanciera) con su vigencia; el fin de semana ya no se queda con la del viernes ([ADR 246](DECISIONS/246-trm-vigente-de-la-superfinanciera.md)). SW v997.
 
 ---
 

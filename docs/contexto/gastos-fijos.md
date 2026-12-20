@@ -10,7 +10,7 @@
 
 - **Objetivo**          : el pedido directo ([ADR 236](../DECISIONS/236-gastos-fijos-por-etapas.md)): pausar, saltar un pago, reactivar y ponerle un último pago a un fijo sin borrarlo.
 - **Estado actual**     : ETP.1 (D1 a D7) y ETP.2 (D8 pausa de cada año, D9 último pago en el alta) cerradas. Sin pendientes.
-- **Verificado contra** : ETP.2 (2026-12-20).
+- **Verificado contra** : PRU.1 (2026-12-20). Antes: ETP.2.
 
 **Dónde vive**
 
@@ -30,3 +30,4 @@
 
 - 2026-12-18 ETP.1 (ADR 236 D1 a D7): pausas y último pago en el motor, la sección "Pausar o terminar" en la ficha y el grupo "En pausa".
 - 2026-12-20 ETP.2 (ADR 236 D8 y D9): la pausa que se repite cada año y el último pago desde el alta.
+- 2026-12-20 PRU.1: en el alta sin fecha de primer pago, el último no puede caer antes del próximo vencimiento (`primerPagoTrasElFin`).

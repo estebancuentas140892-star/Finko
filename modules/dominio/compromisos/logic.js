@@ -61,6 +61,7 @@ export {
   pausasAlReactivar,
   pausasSinLa,
   validarFechaFin,
+  primerPagoTrasElFin,
 } from './logic/etapas.js';
 
 export {

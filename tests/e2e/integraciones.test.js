@@ -207,6 +207,23 @@ test.describe('IND.2: inflación y tasa de usura', () => {
     await expect(page.locator('.config-section--tasas .config-info--valores')).toContainText('$3.445,69');
   });
 
+  test('TRM.1: con Ajustes abierto, el dólar nuevo se pinta sin recargar', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await simularTasas(page);
+    const hoy = await page.evaluate(() => new Date().toLocaleDateString('en-CA'));
+    await page.route('https://www.datos.gov.co/**', (route) => {
+      const url = decodeURIComponent(route.request().url());
+      const json = url.includes('/32sa-8pi3.json') ? [{ valor: '3445.69', unidad: 'COP', vigenciadesde: `${hoy}T00:00:00.000`, vigenciahasta: `${hoy}T00:00:00.000` }] : [];
+      return route.fulfill({ json, headers: { 'Access-Control-Allow-Origin': '*' } });
+    });
+    // La de antes de ayer, pedida hace dos días: toca pedir la de hoy.
+    const viejo = { tasa: 3459.43, fecha: '2026-01-02', hasta: '2026-01-02', fuente: 'BANREP', indirecta: false, consultada: '2026-01-02T12:00:00.000Z' };
+    await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999, cotizaciones: { tasas: { USD: viejo } } } }));
+    await page.goto('/#config');
+    const fila = page.locator('.config-fila__boton[data-fila="tasas"] .config-fila__estado');
+    await expect(fila).toHaveText('Dólar $3.445,69');
+  });
+
   test('una deuda con entidad sobre la usura vigente avisa en ámbar y se guarda igual', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999, serviciosExternos: false, indicadores: INDICADORES } }));

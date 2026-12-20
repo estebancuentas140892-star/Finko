@@ -87,7 +87,7 @@ export function renderPanelConfig() {
       _fila('datos', _renderDatos(), respaldo, { icono: 'archive', aviso: _respaldoPideAtencion(S.config?.ultimoRespaldoISO) }),
       _fila('categorias', htmlCategorias(), estadoCategorias(), { icono: 'gastos' }),
       _fila('impuestos', _renderImpuestos(), 'Opcional', { icono: 'percent' }),
-      _fila('tasas', _renderTasasEnInternet(), _estadoValores(), { icono: 'transferencia' }),
+      _fila('tasas', _renderTasasEnInternet(), estadoValores(), { icono: 'transferencia' }),
     ])}
     ${_grupo('La app en este teléfono', [
       _filaTema(),
@@ -402,22 +402,10 @@ function _renderLetra() {
  */
 function _renderTasasEnInternet() {
   const activo = S.config?.serviciosExternos !== false;
-  const dolar = dolarHoy();
-  const vigente = legalVigente();
-  const inflacion = inflacionHoy();
-  const usura = usuraHoy();
   return `
     <section class="config-section config-section--tasas" aria-labelledby="config-tasas-title">
       <h2 class="config-section__title" id="config-tasas-title">Valores al día</h2>
-      <dl class="config-info config-info--valores">
-        <dt>Dólar hoy</dt>
-        <dd>${dolar ? `${_esc(textoTasa(dolar.tasa))} <span class="config-info__nota">${_esc(textoCotizacion(dolar))}</span>` : 'Todavía sin consultar'}</dd>
-        <dt>Salario mínimo ${vigente.anio}</dt>
-        <dd>${f(vigente.smmlv)} <span class="config-info__nota">Tus ingresos de salario mínimo se ponen al día solos</span></dd>
-        ${inflacion ? `<dt>Inflación anual</dt>
-        <dd>${_esc(textoPorcentaje(inflacion.valor))} <span class="config-info__nota">${_esc(textoInflacion(inflacion))}</span></dd>` : ''}
-        ${usura ? `<dt>Tasa de usura</dt>
-        <dd>${_esc(textoPorcentaje(usura.valor))} E.A. <span class="config-info__nota">${_esc(textoVigenciaUsura(usura))}, Superintendencia Financiera</span></dd>` : ''}
+      <dl class="config-info config-info--valores">${htmlValoresAlDia()}
       </dl>
       <label class="config-toggle" for="toggle-servicios-externos">
         <span class="toggle">
@@ -441,11 +429,33 @@ function _renderTasasEnInternet() {
 }
 
 /**
+ * Las filas de "Valores al día" (el dólar, el salario mínimo, la inflación y
+ * la usura). Aparte para repintarlas solas cuando llegan (PRU.1), sin
+ * rehacer Ajustes con algo a medio escribir.
+ * @returns {string}
+ */
+export function htmlValoresAlDia() {
+  const dolar = dolarHoy();
+  const vigente = legalVigente();
+  const inflacion = inflacionHoy();
+  const usura = usuraHoy();
+  return `
+        <dt>Dólar hoy</dt>
+        <dd>${dolar ? `${_esc(textoTasa(dolar.tasa))} <span class="config-info__nota">${_esc(textoCotizacion(dolar))}</span>` : 'Todavía sin consultar'}</dd>
+        <dt>Salario mínimo ${vigente.anio}</dt>
+        <dd>${f(vigente.smmlv)} <span class="config-info__nota">Tus ingresos de salario mínimo se ponen al día solos</span></dd>
+        ${inflacion ? `<dt>Inflación anual</dt>
+        <dd>${_esc(textoPorcentaje(inflacion.valor))} <span class="config-info__nota">${_esc(textoInflacion(inflacion))}</span></dd>` : ''}
+        ${usura ? `<dt>Tasa de usura</dt>
+        <dd>${_esc(textoPorcentaje(usura.valor))} E.A. <span class="config-info__nota">${_esc(textoVigenciaUsura(usura))}, Superintendencia Financiera</span></dd>` : ''}`;
+}
+
+/**
  * El estado de la fila "Valores al día" en el teléfono: el dólar de hoy si
  * ya se consultó, o si las consultas están apagadas.
  * @returns {string}
  */
-function _estadoValores() {
+export function estadoValores() {
   if (S.config?.serviciosExternos === false) return 'Consultas apagadas';
   const dolar = dolarHoy();
   return dolar ? `Dólar ${textoTasa(dolar.tasa)}` : 'Activados';

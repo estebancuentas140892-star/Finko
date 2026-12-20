@@ -44,7 +44,7 @@ import { prefijoMesBloque } from '../../infra/mes-bloque.js';
 import { esCategoriaAgenda, datoPagoDeFijo, DATO_PAGO_FIJO_OTROS } from '../../core/constants.js';
 import { validarCategoriaPersonalizada } from '../gastos/logic.js';
 import { pagosPendientesDelMes, resumenObligaciones, tituloObligaciones } from '../../infra/estado-obligacion.js';
-import { pausasConNueva, pausasAlReactivar, pausasSinLa, validarFechaFin } from './logic.js';
+import { pausasConNueva, pausasAlReactivar, pausasSinLa, validarFechaFin, primerPagoTrasElFin } from './logic.js';
 import { validarCompromiso, datosDeFormaPago, avisoTasaAlta, avisoTasaBaja, normalizarCompromiso, validarAbono, ajustarMontoAbono, consecuenciaDeAbono, detectarDeudaCreciente, filtrarDeudasPagables, compararEstrategias, simularRenegociacion, simularConsolidacion, repartirExtraEnCuotas, tasaMensualToEA, tasaMensualDecimal, reversionAvancesAlBorrar, validarAvance, normalizarAvance, aplicarAvance, costoDeAvance, textoCostoDeAvance, leerTasaEscrita, erroresTasaEscrita, esTarjetaOperable, cuentaEfectivoNueva, EFECTIVO_NUEVO, tasaEADe, deudasSimulables, deudasUnibles, efectoAbonoUnico } from './logic.js';
 import {
   renderHeroCompromisos,
@@ -2007,6 +2007,14 @@ function _guardarGastoFijo() {
 
   const idEdit = form.dataset.id || null;
   const normalizado = normalizarCompromiso(datos, personalizadasFijo);
+
+  // ADR 236 D9: un fijo nuevo sin fecha de primer pago empieza en su próximo
+  // vencimiento; un último pago anterior lo dejaría sin pagos.
+  const primero = idEdit ? null : primerPagoTrasElFin(normalizado, hoy());
+  if (primero) {
+    mostrarErroresForm(form, [`El último pago no puede ser antes del primero, el ${fechaLegible(primero)}.`]);
+    return;
+  }
 
   // GAS.14b (ADR 189 D2): cambiar cada cuánto se paga un fijo con pagos. Con
   // vencimientos pendientes no se deja (repartiría los pagos de antes en el

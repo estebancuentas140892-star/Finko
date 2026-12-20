@@ -127,8 +127,10 @@ initAprende();
 initNino();
 // IND.1 (ADR 224): el dólar y los demás valores que cambian, una vez al día y
 // sin frenar el arranque; al volver la conexión, otra vez (si toca).
-setTimeout(() => { actualizarIndicadores(); }, 0);
-window.addEventListener('online', () => { actualizarIndicadores(); });
+// Lo que llegó se avisa: Ajustes ya pintado con lo de ayer se repinta.
+const _indicadoresAlDia = () => actualizarIndicadores().then(() => EventBus.emit('indicadores:actualizados'));
+setTimeout(_indicadoresAlDia, 0);
+window.addEventListener('online', _indicadoresAlDia);
 
 initShell();
 initSidebarCollapse();

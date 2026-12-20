@@ -34,7 +34,7 @@ import { pedirContrasenaRespaldo } from '../../ui/contrasena-respaldo.js';
 import { abrirModal } from '../../ui/modales.js';
 import { toggleTheme } from '../../ui/shell.js';
 import { elegirLetra } from '../../ui/letra.js';
-import { renderPanelConfig, renderModalFiscal, desdeMiles, textoUltimoRespaldo, alternarFila, htmlResumenBorrado } from './view.js';
+import { renderPanelConfig, renderModalFiscal, desdeMiles, textoUltimoRespaldo, alternarFila, htmlResumenBorrado, htmlValoresAlDia, estadoValores } from './view.js';
 import { gastosACSV } from '../export/logic.js';
 import { documentoLegalPorId, cargarDocumentoLegal, VERSION_LEGAL } from './legal.js';
 import { validarPin, crearBloqueo, verificarPin, limpiarFallos, candadoActivo } from './bloqueo.js';
@@ -882,6 +882,15 @@ export function initConfig() {
   EventBus.on('storage:error', () => {
     announce('No se pudo guardar: el almacenamiento del dispositivo está lleno. Exporta un respaldo desde Ajustes.', 'assertive');
     renderSmart(_inyectarPanel, 'config');
+  });
+  // TRM.1: Ajustes abierto mientras llega el dólar del día lo muestra sin
+  // recargar (antes seguía con el de ayer hasta volver a entrar).
+  // Solo esas filas: rehacer Ajustes borraría lo que se esté escribiendo.
+  EventBus.on('indicadores:actualizados', () => {
+    const valores = document.querySelector('.config-section--tasas .config-info--valores');
+    if (valores) valores.innerHTML = htmlValoresAlDia();
+    const estado = document.querySelector('[data-fila="tasas"] .config-fila__estado');
+    if (estado) estado.textContent = estadoValores();
   });
   EventBus.on('storage:cuota', ({ nivel }) => {
     if (nivel === 'critico') {
