@@ -883,6 +883,9 @@ export function initConfig() {
     announce('No se pudo guardar: el almacenamiento del dispositivo está lleno. Exporta un respaldo desde Ajustes.', 'assertive');
     renderSmart(_inyectarPanel, 'config');
   });
+  // TRM.1: Ajustes abierto mientras llega el dólar del día lo muestra sin
+  // recargar (antes seguía con el de ayer hasta volver a entrar).
+  EventBus.on('indicadores:actualizados', () => renderSmart(_inyectarPanel, 'config'));
   EventBus.on('storage:cuota', ({ nivel }) => {
     if (nivel === 'critico') {
       announce('Tu almacenamiento local está casi lleno. Exporta un respaldo desde Ajustes.', 'assertive');

@@ -4,7 +4,7 @@
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { vencimientosDelMes, etapaDelFijo, pausasDelFijo, pausaQueCubre } from '../../modules/infra/vencimientos.js';
-import { pausasConNueva, pausasAlReactivar, pausasSinLa } from '../../modules/dominio/compromisos/logic/etapas.js';
+import { pausasConNueva, pausasAlReactivar, pausasSinLa, primerPagoTrasElFin } from '../../modules/dominio/compromisos/logic/etapas.js';
 import { validarCompromiso, normalizarCompromiso, calcularCompromisoMensual } from '../../modules/dominio/compromisos/logic/modelo.js';
 import { S, createInitialState } from '../../modules/core/state.js';
 import { htmlDetalleCompromiso } from '../../modules/dominio/compromisos/views/detalle.js';
@@ -105,6 +105,14 @@ describe('el último pago desde el alta', () => {
     expect(validarCompromiso(datos({ fechaInicio: '2027-02-05', fechaFin: '2027-01-30' }))).toContain('El último pago no puede ser antes del primero.');
     expect(validarCompromiso(datos({ fechaFin: '2027-02-30' }))).toContain('Elige la fecha del último pago con el calendario.');
     expect(validarCompromiso(datos({ fechaInicio: '2027-02-05', fechaFin: '2027-06-30' }))).toEqual([]);
+  });
+
+  it('sin primer pago, el último no puede caer antes del próximo vencimiento', () => {
+    const fijo = (fechaFin) => normalizarCompromiso(datos({ fechaFin }));
+    expect(primerPagoTrasElFin(fijo('2026-12-31'), '2026-12-20')).toBe('2027-01-05');
+    expect(primerPagoTrasElFin(fijo('2027-01-05'), '2026-12-20')).toBeNull();
+    expect(primerPagoTrasElFin(normalizarCompromiso(datos({ fechaInicio: '2027-03-05', fechaFin: '2027-06-30' })), '2026-12-20')).toBeNull();
+    expect(primerPagoTrasElFin(normalizarCompromiso(datos()), '2026-12-20')).toBeNull();
   });
 });
 

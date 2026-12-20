@@ -25,6 +25,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**PRU.1, lo que salió al probar en el iPhone - 2026-12-20**
+El aviso de instalar ya no tapa las hojas, la factura de EPM dicha ofrece el fijo, el último pago no va antes del primero y el dólar se repinta en Ajustes. SW v1002.
+
 **ETP.2, la pausa de cada año y el último pago al crear el fijo - 2026-12-20**
 "Repetir cada año en estas fechas" en la ficha del fijo y "Último pago" en su alta ([ADR 236](DECISIONS/236-gastos-fijos-por-etapas.md) D8 y D9). SW v1000.
 
@@ -33,9 +36,6 @@ Al pagar la última cuota, Finko baja la cuota de la tarjeta y lo avisa en Noved
 
 **NIV.2b, cada nivel con lo suyo - 2026-12-20**
 Principiante sin estrategia de deudas y en pesos; Avanzado sin consejos ([ADR 230](DECISIONS/230-niveles-de-experiencia.md) D13 y D14). SW v998.
-
-**TRM.1, el dólar de hoy es la TRM vigente - 2026-12-20**
-Sale de datos.gov.co (Superfinanciera) con su vigencia; el fin de semana ya no se queda con la del viernes ([ADR 246](DECISIONS/246-trm-vigente-de-la-superfinanciera.md)). SW v997.
 
 **NIV.2a, Principiante no ve Inversión - 2026-12-20**
 Sale del sidebar, la pestaña de Ahorro, su hoja de ayuda y el asistente de distribución, salvo que ya tenga una ([ADR 230](DECISIONS/230-niveles-de-experiencia.md) D12). SW v996.

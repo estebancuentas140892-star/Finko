@@ -76,7 +76,8 @@ test.describe('Gastos fijos por etapas (ETP.1, ADR 236)', () => {
     await form.locator('[data-preguntas-seguir]').click();
     await form.locator('.chip-cat', { hasText: 'Servicios públicos' }).click();
     await form.locator('[data-pregunta-on] .chip-cat--marca:has(input[value="epm"])').click();
-    await form.locator('[data-pregunta-on] [data-dia="5"]').click();
+    // El día de pago es hoy: el primer pago es hoy y el último puede ser hoy.
+    await form.locator(`[data-pregunta-on] [data-dia="${hoy.getDate()}"]`).click();
     await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
     await form.locator('.papel__mas', { hasText: 'Último pago' }).click();
     await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Hasta cuándo lo pagas?');
@@ -90,5 +91,29 @@ test.describe('Gastos fijos por etapas (ETP.1, ADR 236)', () => {
     await form.locator('button[type="submit"]').click();
     await expect(page.locator('#modal-gasto-fijo[data-open]')).toHaveCount(0);
     await expect.poll(async () => (await page.evaluate(() => JSON.parse(localStorage.getItem('fk_v1')))).compromisos?.at(-1)?.fechaFin).toBe(HOY);
+  });
+
+  test('ETP.2: sin primer pago, un último pago antes del próximo vencimiento no se guarda', async ({ page }) => {
+    await sembrar(page, estadoBase());
+    await page.goto('/#compromisos');
+    await page.waitForSelector('#sec-compromisos.active', { timeout: 10_000 });
+    await page.evaluate(() => document.querySelector('#sec-compromisos [data-action="comp-elegir-tipo-nuevo"]')?.click());
+    await page.click('#modal-escaner[data-open] [data-escaner-a-mano]');
+    const form = page.locator('#form-gasto-fijo');
+    for (const t of ['3', '0', '0', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
+    await form.locator('[data-preguntas-seguir]').click();
+    await form.locator('.chip-cat', { hasText: 'Servicios públicos' }).click();
+    await form.locator('[data-pregunta-on] .chip-cat--marca:has(input[value="epm"])').click();
+    // El día de pago es ayer: el primer pago cae el mes que viene.
+    const ayer = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() - 1);
+    test.skip(ayer.getMonth() !== hoy.getMonth(), 'el día 1 no hay un ayer en el mes');
+    await form.locator(`[data-pregunta-on] [data-dia="${ayer.getDate()}"]`).click();
+    await form.locator('.papel__mas', { hasText: 'Último pago' }).click();
+    await form.locator('#gfijo-fin .campo-finko').click();
+    await page.locator(`#gfijo-fecha-fin-mini [data-calf-dia="${HOY}"]`).click();
+    await form.getByRole('button', { name: 'Listo', exact: true }).click();
+    await form.locator('button[type="submit"]').click();
+    await expect(page.locator('#modal-gasto-fijo')).toContainText('El último pago no puede ser antes del primero');
+    expect((await page.evaluate(() => JSON.parse(localStorage.getItem('fk_v1')))).compromisos ?? []).toHaveLength(0);
   });
 });

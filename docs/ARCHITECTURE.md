@@ -275,6 +275,7 @@ Los eventos del sistema (verificados el 2026-10-24):
 | `distribucion:aplicar` | `tesoreria/index.js` al confirmar "Distribuir mi ingreso" | `ahorro/`, `metas/`, `apartados/`, `inversiones/`, `compromisos/` (cada uno aplica su porción de `items`) |
 | `distribuir:abrir` | `agenda/index.js` y `tesoreria/acciones/distribucion.js` | `tesoreria/index.js` (abre el asistente de distribución desde otra sección sin importarla) |
 | `cuenta:crear` | `infra/cuenta-helper.js` y `ui/actions.js` cuando una acción necesita una cuenta y no hay ninguna | `tesoreria/acciones/cuentas.js` (abre el formulario de cuenta nueva) |
+| `indicadores:actualizados` | `ui/bootstrap.js` cuando terminan de llegar el dólar, la inflación y la usura | `config/index.js` (repinta Valores al día si Ajustes está abierto) |
 | `storage:cuota` | `core/storage.js` cuando el uso de `localStorage` deja el nivel `ok` | `config/index.js` (aviso de cuota en Ajustes) |
 | `storage:error` | `core/storage.js` cuando un guardado falla | `config/index.js` (aviso de error de persistencia) |
 | `bloqueo:abierto` | `ui/bloqueo-acceso.js` o `ui/quien-usa.js` cuando el PIN libera la app | `bootstrap.js` (encadena el gate legal detrás del candado) |

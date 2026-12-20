@@ -188,6 +188,15 @@ describe('la empresa que cobra: Claro, EPM, Tigo', () => {
     expect(conEmpresa('claro que sí, pagué el arriendo 1.200.000')).toMatchObject({ apartado: 'pago-fijo', fijoId: 'f1' });
   });
 
+  it('la factura de EPM dicha en Gastos, sin su fijo, es un gasto fijo nuevo (ADR 245 D3)', () => {
+    const sinFijo = analizar('pagué la factura de EPM 182.000', { fijos: [], deudas: [] });
+    expect(sinFijo).toMatchObject({ apartado: 'nuevo-fijo' });
+    expect(sinFijo.fijo).toMatchObject({ nombre: 'EPM', categoria: 'Servicios públicos', marca: 'epm', monto: 182_000 });
+    expect(conEmpresa('pagué la factura de EPM 182.000')).toMatchObject({ apartado: 'pago-fijo', fijoId: 'f3' });
+    expect(analizar('pagué la factura del mercado 80.000', { fijos: [], deudas: [] }).apartado).toBe('gasto');
+    expect(analizar('pagué la factura de EPM 182.000', { fijos: [], deudas: [], contexto: 'deuda' }).apartado).not.toBe('nuevo-fijo');
+  });
+
   it('el internet con Tigo no es el internet de Claro: es un fijo nuevo con Tigo', () => {
     const a = conEmpresa('pago 120 mil de internet con Tigo cada mes el 5');
     expect(a).toMatchObject({ apartado: 'nuevo-fijo', fijoId: null });

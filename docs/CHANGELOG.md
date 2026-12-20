@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(varios): PRU.1, lo que salió al probar en el iPhone lo publicado hoy · 2026-12-20
+
+Prueba en un iPhone emulado de DIC.4, NIV.2, TRM.1, CUO.2 y ETP.2. Fichas [documentos](contexto/documentos.md), [gastos-fijos](contexto/gastos-fijos.md) y [configuracion](contexto/configuracion.md).
+- El aviso "Instala Finko en tu celular" (Safari del iPhone, sin instalar) quedaba encima de las hojas y tapaba "Con una entidad" o "Seguir": con una hoja abierta se esconde.
+- La factura de EPM o Claro dicha en Gastos ("pagué la factura de EPM") va al gasto fijo nuevo, como el escáner (ADR 245 D3); con ese fijo ya creado sigue siendo su pago.
+- El alta de un fijo sin fecha de primer pago aceptaba un último pago antes del primer vencimiento y el fijo nunca vencía: ahora lo dice con la fecha del primero.
+- Ajustes abierto mientras llega el dólar del día seguía mostrando el de ayer hasta volver a entrar: evento `indicadores:actualizados`.
+- Tests: 2 unitarios y 3 E2E (`aviso-instalar-hoja.test.js`, `etapas-fijo.test.js`, `integraciones.test.js`). SW v1002.
+
 ### feat(gastos): ETP.2, la pausa de cada año y el último pago al crear el fijo · 2026-12-20
 
 [ADR 236](DECISIONS/236-gastos-fijos-por-etapas.md) D8 y D9, ficha [gastos-fijos](contexto/gastos-fijos.md). Lo que ETP.1 dejó pendiente.

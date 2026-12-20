@@ -145,3 +145,21 @@ export function validarFechaFin(c, valor) {
   if (inicio && fin < inicio) return { error: 'El último pago no puede ser antes del primero.' };
   return { fechaFin: fin };
 }
+
+/**
+ * El primer pago de un fijo nuevo sin fecha de primer pago, si su último pago
+ * cae antes (ADR 236 D9): sin `fechaInicio`, el primero es el próximo
+ * vencimiento desde hoy, y un último pago anterior dejaría un fijo que nunca
+ * vence. Con `fechaInicio`, la regla ya la cubre `validarCompromiso`.
+ *
+ * @param {object} c el fijo normalizado, con `fechaFin`
+ * @param {string} hoyIso 'YYYY-MM-DD'
+ * @returns {string|null} la fecha del primer pago, o null si no hay choque
+ */
+export function primerPagoTrasElFin(c, hoyIso) {
+  const fin = fechaInicioValida(c?.fechaFin);
+  if (!fin || fechaInicioValida(c?.fechaInicio)) return null;
+  const enUnAnio = `${Number(hoyIso.slice(0, 4)) + 1}${hoyIso.slice(4)}`;
+  const [primero] = ocurrenciasEnRango({ ...c, fechaFin: null, pausas: [] }, hoyIso, enUnAnio);
+  return primero && fin < primero ? primero : null;
+}
