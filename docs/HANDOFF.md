@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-20. Última tarea cerrada: fix de NIV.2a, sin hueco en Ahorro.
+> Revisado: 2026-12-20. Última tarea cerrada: Ajustes más simple (ADR 250).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -25,6 +25,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**Ajustes más simple - 2026-12-20**
+De 19 filas a 13: lo que se usa junto va en un bloque, y "Acerca de" ya no dice cosas viejas ([ADR 250](DECISIONS/250-ajustes-mas-simple.md)). SW v1008.
+
 **Fix NIV.2a, sin hueco en Ahorro - 2026-12-20**
 En Principiante, Fondo, Reservas y Metas llenan el riel donde estaba Inversión ([ADR 230](DECISIONS/230-niveles-de-experiencia.md) D12). SW v1007.
 
@@ -36,9 +39,6 @@ Sin pellizco ni doble toque para ampliar; la lupa del sistema y "Tu letra" sigue
 
 **PRU.1, lo que salió al probar en el iPhone - 2026-12-20**
 Aviso de instalar, EPM dicha, último pago y dólar. SW v1002.
-
-**"Hablar" ya usa el micrófono - 2026-12-20**
-`Permissions-Policy` ahora deja el micrófono a Finko (`microphone=(self)`), y si la voz responde `not-allowed` Finko pide el permiso con `getUserMedia` ([ADR 242](DECISIONS/242-cuentale-a-finko.md)). SW v1003.
 
 ---
 

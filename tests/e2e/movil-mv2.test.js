@@ -738,18 +738,19 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect(page.locator('#sec-config .config-grupo__label').first()).toHaveText('Tú y tu familia');
     await expect(filas.first()).toContainText('Laura');
     const alto = await page.evaluate(() => document.querySelector('#sec-config').getBoundingClientRect().height);
-    // ADR 229 suma dos filas (letra y categorías): con ellas mide 1.517 px.
-    expect(alto).toBeLessThan(1600);
+    // ADR 250: de 19 filas a 13; a 390 px el índice mide unos 1.100 px.
+    expect(alto).toBeLessThan(1250);
 
     // El candado se abre en su sitio, con su formulario.
     await expect(page.locator('#form-bloqueo-crear')).toBeHidden();
     await page.locator('[data-fila="bloqueo"]').click();
     await expect(page.locator('#form-bloqueo-crear')).toBeVisible();
 
-    // Cambiar el tema, con el interruptor de su fila (ADR 136 D1), repinta el
-    // panel: lo abierto sigue abierto.
+    // Cambiar el tema, dentro de "Apariencia" (ADR 250), cambia la línea de
+    // su fila: lo abierto sigue abierto.
+    await page.locator('[data-fila="apariencia"]').click();
     await page.locator('label[for="toggle-tema"]').click();
-    await expect(page.locator('.config-tema-fila .config-fila__estado')).toHaveText('Apagado');
+    await expect(page.locator('[data-fila="apariencia"] .config-fila__estado')).toHaveText('Tema claro, letra normal');
     await expect(page.locator('#form-bloqueo-crear')).toBeVisible();
   });
   test('al bajar, la barra de lentes queda arriba y sigue llevando a su lente (ADR 113)', async ({ page }) => {
@@ -1242,12 +1243,13 @@ test.describe('MV2 - escritorio sin cambios', () => {
     await expect(page.locator('.cal-card__sub-mes')).toBeVisible();
   });
 
-  test('Ajustes conserva sus bloques abiertos y su orden (ADR 112)', async ({ page }) => {
+  test('Ajustes conserva sus bloques abiertos (ADR 112)', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: CUENTAS }));
     await page.goto('/#config');
     await expect(page.locator('#form-perfil')).toBeVisible({ timeout: 10_000 });
     await expect(page.locator('#sec-config .config-fila__boton')).toHaveCount(0);
-    await expect(page.locator('#sec-config .config-grupo__label').first()).toHaveText('La app');
+    // ADR 250: el mismo orden del teléfono.
+    await expect(page.locator('#sec-config .config-grupo__label').first()).toHaveText('Tú y tu familia');
     await expect(page.locator('#toggle-atajos')).toBeAttached();
   });
 

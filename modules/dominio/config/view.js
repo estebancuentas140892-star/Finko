@@ -49,61 +49,82 @@ export function renderPanelConfig() {
   const el = document.getElementById('panel-config');
   if (!el) return;
 
-  if (!_enMovil()) {
-    el.innerHTML = `
-      ${_renderAvisoVigencia()}
-      ${_grupo('La app',      [_renderTema(), _renderLetra(), _renderCentavos(), _renderAtajos(), _renderNotificaciones(), _renderInstalarApp(), _renderActualizar()])}
-      ${_grupo('Tu cuenta',   [_renderPerfil(), _renderNivel(), _renderBloqueo()])}
-      ${_grupo('Familia',     [htmlFamilia(ninos(), hoy())])}
-      ${_grupo('Tus datos',   [htmlNube(estadoNube()), _renderDatos(), htmlCategorias(), _renderTasasEnInternet()])}
-      ${_grupo('Impuestos',   [_renderImpuestos()])}
-      ${_grupo('Información', [_renderCompartir(), _renderLegal(), _renderAcercaDe()])}
-    `;
-    return;
-  }
-
-  // ADR 112 (CFG.6): bajo 1024px los 15 bloques medían 5.376px y lo tuyo
-  // empezaba en la segunda pantalla. Cada bloque pasa a ser una fila con su
-  // estado, lo tuyo va primero (D3) y se abre sola la nube que pide algo (D5).
+  const movil = _enMovil();
+  // ADR 112 (CFG.6): en el teléfono se abre sola la nube que pide algo (D5).
   const nube = estadoNube();
-  if (nube.eleccion || nube.sesion?.porDecidir || nube.paso === 'codigo' || nube.error) {
+  if (movil && (nube.eleccion || nube.sesion?.porDecidir || nube.paso === 'codigo' || nube.error)) {
     _filasAbiertas.add('nube');
   }
-  // ADR 136 D1: cuatro grupos en frase, cada fila con su teja y su estado;
-  // lo que pide atención lleva el ícono de aviso y el tema es un interruptor
-  // en la fila misma.
+
+  // ADR 250: 13 bloques en cuatro grupos, los mismos en los dos anchos. Lo
+  // que decía lo mismo o se usa junto va en un solo bloque (`_unir()`):
+  // perfil y nivel, tema, letra y centavos, actualizar, instalar y atajos,
+  // y "Acerca de" con los valores al día.
   const respaldo = textoUltimoRespaldo(S.config?.ultimoRespaldoISO).replace(/\.$/, '');
   const recordatorios = _estadoRecordatorios();
+  const instalada = estaInstalada() || instaladaDesdeEsteNavegador();
+  const grupos = [
+    ['Tú y tu familia', [
+      ['perfil', _unir([_renderPerfil(), _renderNivel()]), `${S.perfil.nombre || 'Sin nombre'}, nivel ${datosNivel().nombre.toLowerCase()}`, { inicial: (S.perfil.nombre || '?').trim().charAt(0).toUpperCase() || '?' }],
+      ['familia', htmlFamilia(ninos(), hoy()), textoFamilia(ninos()), { icono: 'users' }],
+      ['bloqueo', _renderBloqueo(), !cryptoDisponible() ? 'No disponible' : candadoActivo(S.config?.bloqueo) ? 'Activo' : 'Apagado', { icono: 'lock' }],
+    ]],
+    ['Tus datos', [
+      ['nube', htmlNube(nube), _estadoNube(nube), { icono: 'cloud', aviso: nube.eleccion || nube.sesion?.porDecidir === true }],
+      ['datos', _renderDatos(), respaldo, { icono: 'archive', aviso: _respaldoPideAtencion(S.config?.ultimoRespaldoISO) }],
+      ['categorias', htmlCategorias(), estadoCategorias(), { icono: 'gastos' }],
+      ['impuestos', _renderImpuestos(), 'Opcional', { icono: 'percent' }],
+    ]],
+    [movil ? 'La app en este teléfono' : 'La app', [
+      ['apariencia', _unir([_renderTema(), _renderLetra(), _renderCentavos()]), estadoApariencia(), { icono: 'letra' }],
+      ['recordatorios', _renderNotificaciones(), recordatorios, { icono: 'bell', aviso: recordatorios === 'Bloqueados en este dispositivo' }],
+      ['app', _unir([_renderActualizar(), _renderInstalarApp(), _renderAtajos()], 'Actualizar e instalar'), instalada ? 'Instalada' : 'Instálala en tu pantalla de inicio', { icono: 'refresh' }],
+    ]],
+    ['Información', [
+      ['compartir', _renderCompartir(), 'Recomiéndala a alguien', { icono: 'compartir' }],
+      ['legal', _renderLegal(), `${DOCUMENTOS_LEGALES.length} documentos`, { icono: 'doc' }],
+      ['acerca', _unir([_renderAcercaDe(), _renderTasasEnInternet()]), `Versión ${APP_VERSION}`, { icono: 'info' }],
+    ]],
+  ];
+
+  // ADR 136 D1: en el teléfono cada bloque es una fila con su teja y su
+  // estado; desde 1024px se pinta abierto, como siempre.
   el.innerHTML = `
     ${_renderAvisoVigencia()}
-    ${_grupo('Tú y tu familia', [
-      _fila('perfil', _renderPerfil(), S.perfil.nombre || 'Sin nombre', { inicial: (S.perfil.nombre || '?').trim().charAt(0).toUpperCase() || '?' }),
-      _fila('nivel', _renderNivel(), datosNivel().nombre, { icono: 'bar-chart' }),
-      _fila('bloqueo', _renderBloqueo(), !cryptoDisponible() ? 'No disponible' : candadoActivo(S.config?.bloqueo) ? 'Activo' : 'Apagado', { icono: 'lock' }),
-      _fila('familia', htmlFamilia(ninos(), hoy()), textoFamilia(ninos()), { icono: 'users' }),
-    ])}
-    ${_grupo('Tus datos', [
-      _fila('nube', htmlNube(nube), _estadoNube(nube), { icono: 'cloud', aviso: nube.eleccion || nube.sesion?.porDecidir === true }),
-      _fila('datos', _renderDatos(), respaldo, { icono: 'archive', aviso: _respaldoPideAtencion(S.config?.ultimoRespaldoISO) }),
-      _fila('categorias', htmlCategorias(), estadoCategorias(), { icono: 'gastos' }),
-      _fila('impuestos', _renderImpuestos(), 'Opcional', { icono: 'percent' }),
-      _fila('tasas', _renderTasasEnInternet(), estadoValores(), { icono: 'transferencia' }),
-    ])}
-    ${_grupo('La app en este teléfono', [
-      _filaTema(),
-      _fila('letra', _renderLetra(), tamanoLetra(letraGuardada()).nombre, { icono: 'letra' }),
-      _fila('centavos', _renderCentavos(), S.config?.centavos === true ? 'Con centavos' : 'Redondeados', { icono: 'saldo' }),
-      _fila('atajos', _renderAtajos(), S.config?.atajosTeclado !== false ? 'Activados' : 'Desactivados', { icono: 'key' }),
-      _fila('recordatorios', _renderNotificaciones(), recordatorios, { icono: 'bell', aviso: recordatorios === 'Bloqueados en este dispositivo' }),
-      _fila('instalar', _renderInstalarApp(), estaInstalada() || instaladaDesdeEsteNavegador() ? 'Ya está instalada' : 'Abre Finko como una app', { icono: 'download' }),
-      _fila('actualizar', _renderActualizar(), 'Busca si hay una versión nueva', { icono: 'refresh' }),
-    ])}
-    ${_grupo('Información', [
-      _fila('compartir', _renderCompartir(), 'Recomiéndala a alguien', { icono: 'compartir' }),
-      _fila('legal', _renderLegal(), `${DOCUMENTOS_LEGALES.length} documentos`, { icono: 'doc' }),
-      _fila('acerca', _renderAcercaDe(), `Versión ${APP_VERSION}`, { icono: 'info' }),
-    ])}
+    ${grupos.map(([rotulo, bloques]) => _grupo(rotulo, bloques.map(([id, html, estado, opciones]) =>
+      movil ? _fila(id, html, estado, opciones) : html))).join('')}
   `;
+}
+
+/**
+ * Une varios bloques en uno (ADR 250). El primero pone la tarjeta y el
+ * título (o `titulo`, si se da); los demás entran como partes con su
+ * subtítulo, y conservan sus ids, así que `config/index.js` los cablea igual.
+ *
+ * @param {string[]} bloques - HTML de cada `.config-section`
+ * @param {string} [titulo] - nombre del bloque unido
+ * @returns {string}
+ */
+function _unir([primero, ...resto], titulo) {
+  let base = primero;
+  if (titulo) base = base.replace(/(<h2 class="config-section__title"[^>]*>)[\s\S]*?<\/h2>/, `$1${_esc(titulo)}</h2>`);
+  const partes = resto.filter(Boolean).map(html => html
+    .replace('class="config-section', 'class="config-section config-section--parte')
+    .replace('<h2 class="config-section__title"', '<h3 class="config-section__title config-section__title--parte"')
+    .replace('</h2>', '</h3>'));
+  const fin = base.lastIndexOf('</section>');
+  return `${base.slice(0, fin)}${partes.join('')}
+    ${base.slice(fin)}`;
+}
+
+/**
+ * La línea de la fila "Apariencia": el tema y la letra. La usa también
+ * `config/index.js` cuando cambian sin repintar el panel.
+ * @returns {string}
+ */
+export function estadoApariencia() {
+  const claro = document.body.classList.contains('light-theme');
+  return `Tema ${claro ? 'claro' : 'oscuro'}, letra ${tamanoLetra(letraGuardada()).nombre.toLowerCase()}`;
 }
 
 /**
@@ -176,30 +197,6 @@ export function alternarFila(boton) {
   cuerpo.hidden = !abrir;
   if (abrir) _filasAbiertas.add(id);
   else _filasAbiertas.delete(id);
-}
-
-/**
- * ADR 136 D1: el tema es un interruptor en la fila, sin abrir nada. Marcado
- * quiere decir "tema oscuro encendido", que es lo que dice la fila, así que no
- * lleva `data-action="theme-toggle"` (ese control entiende "marcado = claro" y
- * se resincroniza así): su `change` lo atiende `config/index.js`.
- */
-function _filaTema() {
-  const oscuro = !document.body.classList.contains('light-theme');
-  return `
-    <section class="config-section config-section--fila config-tema-fila" aria-labelledby="config-tema-title">
-      <label class="config-fila__boton config-tema-fila__label" for="toggle-tema">
-        <span class="config-fila__teja" aria-hidden="true">${icon(oscuro ? 'moon' : 'sun')}</span>
-        <span class="config-fila__textos">
-          <span class="config-fila__nombre" id="config-tema-title">Tema oscuro</span>
-          <span class="config-fila__estado">${oscuro ? 'Encendido' : 'Apagado'}</span>
-        </span>
-        <span class="toggle">
-          <input id="toggle-tema" type="checkbox" role="switch" data-tema-fila${oscuro ? ' checked' : ''} />
-          <span class="toggle__track" aria-hidden="true"></span>
-        </span>
-      </label>
-    </section>`;
 }
 
 /**
@@ -287,8 +284,8 @@ function _renderAvisoVigencia() {
 
 function _renderTema() {
   const light = document.body.classList.contains('light-theme');
-  const icono = light ? icon('sun') : icon('moon');
-  const label = light ? 'Tema claro activo' : 'Tema oscuro activo';
+  // ADR 250: el interruptor dice lo que hace encendido ("Tema claro"); antes
+  // decía "Tema oscuro activo" con el interruptor apagado.
   return `
     <section class="config-section" aria-labelledby="config-tema-title">
       <h2 class="config-section__title" id="config-tema-title">Apariencia</h2>
@@ -303,7 +300,7 @@ function _renderTema() {
           />
           <span class="toggle__track" aria-hidden="true"></span>
         </span>
-        <span class="config-toggle__label">${icono} ${label}</span>
+        <span class="config-toggle__label">${icon('sun')} Tema claro</span>
       </label>
     </section>`;
 }
@@ -422,7 +419,7 @@ function _renderTasasEnInternet() {
       </label>
       <p class="form-hint">
         ${activo
-          ? 'Finko pide a la Superintendencia Financiera (por datos.gov.co) la TRM oficial del dólar una vez al día y la tasa de usura cada mes; a Frankfurter, las tasas de tus gastos fijos en otra moneda. Solo envía qué dato necesita, nunca tus valores.'
+          ? 'Finko trae la TRM del dólar y la usura de la Superintendencia Financiera, y las tasas de otras monedas de Frankfurter. Solo envía qué dato necesita, nunca tus valores.'
           : 'Finko no se conecta a ningún servicio. Usa los últimos valores guardados o los que escribas.'}
       </p>
     </section>`;
@@ -448,17 +445,6 @@ export function htmlValoresAlDia() {
         <dd>${_esc(textoPorcentaje(inflacion.valor))} <span class="config-info__nota">${_esc(textoInflacion(inflacion))}</span></dd>` : ''}
         ${usura ? `<dt>Tasa de usura</dt>
         <dd>${_esc(textoPorcentaje(usura.valor))} E.A. <span class="config-info__nota">${_esc(textoVigenciaUsura(usura))}, Superintendencia Financiera</span></dd>` : ''}`;
-}
-
-/**
- * El estado de la fila "Valores al día" en el teléfono: el dólar de hoy si
- * ya se consultó, o si las consultas están apagadas.
- * @returns {string}
- */
-export function estadoValores() {
-  if (S.config?.serviciosExternos === false) return 'Consultas apagadas';
-  const dolar = dolarHoy();
-  return dolar ? `Dólar ${textoTasa(dolar.tasa)}` : 'Activados';
 }
 
 /**
@@ -1258,20 +1244,14 @@ function _renderCompartir() {
  * la primera fila, con su consecuencia práctica escrita al lado.
  */
 function _renderAcercaDe() {
-  const vigente = legalVigente();
-  const fuenteSmmlv = _esc(vigente.fuentes.smmlv);
+  // ADR 250: "Tus datos: solo en este dispositivo" y "No necesitas una
+  // cuenta" dejaron de ser ciertos con la copia en la nube, y el salario
+  // mínimo ya está en "Valores al día", que va en este mismo bloque.
   return `
     <section class="config-section" aria-labelledby="config-about-title">
       <h2 class="config-section__title" id="config-about-title">Acerca de Finko</h2>
-      <dl class="config-info">
-        <dt>Tus datos</dt>              <dd>Solo en este dispositivo</dd>
-        <dt>Cuenta</dt>                 <dd>No necesitas una</dd>
-        <dt>Salario mínimo ${vigente.anio}</dt> <dd>${f(vigente.smmlv)} (${fuenteSmmlv})</dd>
-        <dt>Versión</dt>                <dd>${APP_VERSION}<span id="config-version-instalada"></span></dd>
-      </dl>
-      <p class="form-hint">
-        Finko no tiene servidor: nada de lo que escribes sale de tu teléfono.
-        Por eso el respaldo depende de ti.
+      <p class="config-section__desc">
+        Versión ${APP_VERSION}<span id="config-version-instalada"></span>. Tus datos viven en este teléfono; si activas la copia en la nube, también en tu cuenta.
       </p>
     </section>`;
 }

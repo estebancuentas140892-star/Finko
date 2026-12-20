@@ -18,7 +18,6 @@ import { registrarAccion } from '../../ui/actions.js';
 import { renderSmart, renderAll } from '../../infra/render.js';
 import { announce } from '../../infra/a11y.js';
 import { hoy, esc } from '../../infra/utils.js';
-import { icon } from '../../infra/icons.js';
 import { mdToHtml } from '../../infra/markdown.js';
 import { SITUACIONES_LABORALES } from '../../core/constants.js';
 import { confirmar } from '../../ui/confirm.js';
@@ -32,9 +31,8 @@ import {
 } from '../../infra/cripto-respaldo.js';
 import { pedirContrasenaRespaldo } from '../../ui/contrasena-respaldo.js';
 import { abrirModal } from '../../ui/modales.js';
-import { toggleTheme } from '../../ui/shell.js';
 import { elegirLetra } from '../../ui/letra.js';
-import { renderPanelConfig, renderModalFiscal, desdeMiles, textoUltimoRespaldo, alternarFila, htmlResumenBorrado, htmlValoresAlDia, estadoValores } from './view.js';
+import { renderPanelConfig, renderModalFiscal, desdeMiles, textoUltimoRespaldo, alternarFila, htmlResumenBorrado, htmlValoresAlDia, estadoApariencia } from './view.js';
 import { gastosACSV } from '../export/logic.js';
 import { documentoLegalPorId, cargarDocumentoLegal, VERSION_LEGAL } from './legal.js';
 import { validarPin, crearBloqueo, verificarPin, limpiarFallos, candadoActivo } from './bloqueo.js';
@@ -798,6 +796,12 @@ async function _crearCandado(e) {
   });
 }
 
+/** La línea de la fila "Apariencia" al cambiar el tema o la letra sin repintar (ADR 250). */
+function _pintarEstadoApariencia() {
+  const estado = document.querySelector('[data-fila="apariencia"] .config-fila__estado');
+  if (estado) estado.textContent = estadoApariencia();
+}
+
 /**
  * Quita el candado. Pide el PIN actual: sin eso, cualquiera que llegue al panel
  * con la app ya abierta lo desactiva.
@@ -889,8 +893,6 @@ export function initConfig() {
   EventBus.on('indicadores:actualizados', () => {
     const valores = document.querySelector('.config-section--tasas .config-info--valores');
     if (valores) valores.innerHTML = htmlValoresAlDia();
-    const estado = document.querySelector('[data-fila="tasas"] .config-fila__estado');
-    if (estado) estado.textContent = estadoValores();
   });
   EventBus.on('storage:cuota', ({ nivel }) => {
     if (nivel === 'critico') {
@@ -899,53 +901,27 @@ export function initConfig() {
     renderSmart(_inyectarPanel, 'config');
   });
 
+  document.addEventListener('change', (e) => {
+    // MEJ.3a (ADR 229 D1): la letra cambia en el acto; la fila dice cuál quedó.
+    if (e.target?.matches?.('[data-letra]')) {
+      const t = elegirLetra(e.target.value);
+      _pintarEstadoApariencia();
+      announce(`Letra ${t.nombre.toLowerCase()}.`);
+    }
+  });
+
   // Resyncar el toggle de tema cuando el usuario lo cambia (desde aqui,
   // desde el sidebar o desde el modal Mas). El handler global `theme-toggle`
   // ya hace el trabajo de aplicar el tema; aqui solo refrescamos el checkbox
   // y el texto del label dentro del panel de config.
   // setTimeout(0): el browser revierte `checked` asíncronamente después de
   // e.preventDefault() en el click del checkbox; hay que esperar ese tick.
-  // ADR 136 D1: el interruptor de la fila del tema (teléfono) alterna el
-  // tema con su propio `change`; marcado es "tema oscuro encendido".
-  document.addEventListener('change', (e) => {
-    if (e.target?.matches?.('[data-tema-fila]')) toggleTheme();
-    // MEJ.3a (ADR 229 D1): la letra cambia en el acto; la fila dice cuál quedó.
-    if (e.target?.matches?.('[data-letra]')) {
-      const t = elegirLetra(e.target.value);
-      const estado = e.target.closest('.config-section')?.querySelector('[data-fila="letra"] .config-fila__estado');
-      if (estado) estado.textContent = t.nombre;
-      announce(`Letra ${t.nombre.toLowerCase()}.`);
-    }
-  });
-
   EventBus.on('theme:change', ({ light }) => {
     setTimeout(() => {
       const toggle = document.getElementById('toggle-tema');
       if (!toggle) return;
-      // ADR 136 D1: en la fila del teléfono, marcado es "tema oscuro
-      // encendido", que es lo que dice la fila; la línea y la teja siguen.
-      const fila = toggle.closest('.config-tema-fila');
-      if (fila) {
-        toggle.checked = !light;
-        const estado = fila.querySelector('.config-fila__estado');
-        if (estado) estado.textContent = light ? 'Apagado' : 'Encendido';
-        const teja = fila.querySelector('.config-fila__teja use');
-        if (teja) teja.setAttribute('href', light ? '#i-sun' : '#i-moon');
-        return;
-      }
+      _pintarEstadoApariencia();
       toggle.checked = light;
-      // TX.11: el input vive dentro de un `.toggle` anidado (atoms.css), un
-      // nivel más profundo que antes; `closest('.config-toggle')` sube hasta
-      // la etiqueta contenedora sin importar cuántos envoltorios haya.
-      const labelEl = toggle.closest('.config-toggle')?.querySelector('.config-toggle__label');
-      if (labelEl) {
-        // B13: el mismo glifo del sprite que pinta `_renderTema()`. Antes se
-        // reescribía con emoji, que era la única iconografía de la app que no
-        // hereda currentColor ni responde al tema.
-        labelEl.innerHTML = light
-          ? `${icon('sun')} Tema claro activo`
-          : `${icon('moon')} Tema oscuro activo`;
-      }
     }, 0);
   });
 }

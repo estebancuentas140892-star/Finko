@@ -24,19 +24,20 @@ test.describe('MEJ.3a: el tamaño de la letra (ADR 229 D1)', () => {
     await page.setViewportSize({ width: 393, height: 852 });
     await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999 } }));
     await page.goto('/#config');
-    const fila = page.locator('[data-action="config-fila"][data-fila="letra"]');
-    await expect(fila.locator('.config-fila__estado')).toHaveText('Normal');
+    // ADR 250: la letra va en la fila "Apariencia", que la dice.
+    const fila = page.locator('[data-action="config-fila"][data-fila="apariencia"]');
+    await expect(fila.locator('.config-fila__estado')).toHaveText('Tema oscuro, letra normal');
     await fila.click();
     await expect(page.locator('input[name="letra"][value="normal"]')).toBeChecked();
     await page.locator('label:has(input[name="letra"][value="muy-grande"])').click();
     await expect.poll(() => letraRaiz(page)).toBe('20.8px');
-    await expect(fila.locator('.config-fila__estado')).toHaveText('Muy grande');
+    await expect(fila.locator('.config-fila__estado')).toHaveText('Tema oscuro, letra muy grande');
     expect(await page.evaluate(() => localStorage.getItem('fk_letra'))).toBe('muy-grande');
 
     await page.reload();
     await expect.poll(() => letraRaiz(page)).toBe('20.8px');
     await page.goto('/#config');
-    await page.locator('[data-action="config-fila"][data-fila="letra"]').click();
+    await page.locator('[data-action="config-fila"][data-fila="apariencia"]').click();
     await page.locator('label:has(input[name="letra"][value="normal"])').click();
     await expect.poll(() => letraRaiz(page)).toBe('16px');
     expect(await page.evaluate(() => localStorage.getItem('fk_letra'))).toBeNull();
@@ -52,7 +53,7 @@ test.describe('MEJ.3a: el tamaño de la letra (ADR 229 D1)', () => {
     await page.goto('/#tesoreria');
     expect(await sinDesborde(page)).toBe(true);
     await page.goto('/#config');
-    await page.locator('[data-action="config-fila"][data-fila="letra"]').click();
+    await page.locator('[data-action="config-fila"][data-fila="apariencia"]').click();
     const opciones = page.locator('.config-letra__opciones label');
     await expect(opciones).toHaveCount(4);
     for (const op of await opciones.all()) {

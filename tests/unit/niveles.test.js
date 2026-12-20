@@ -319,11 +319,12 @@ describe('"Cómo ves Finko" en Ajustes (D4)', () => {
     expect(radios.every(r => r.dataset.action === 'config-nivel')).toBe(true);
   });
 
-  it('en el teléfono, una fila en "Tú y tu familia" con el nivel actual', () => {
+  it('en el teléfono, dentro de la fila "Tu perfil", que dice el nivel actual (ADR 250)', () => {
     anchoTelefono(true);
     renderPanelConfig();
-    const fila = document.querySelector('.config-fila__boton[data-fila="nivel"]');
-    expect(fila.querySelector('.config-fila__estado').textContent).toBe('Intermedio');
+    const fila = document.querySelector('.config-fila__boton[data-fila="perfil"]');
+    expect(fila.querySelector('.config-fila__estado').textContent).toContain('nivel intermedio');
+    expect(document.querySelector('#config-fila-perfil #config-nivel-title')).not.toBeNull();
     expect(fila.closest('.config-grupo').querySelector('.config-grupo__label').textContent.trim()).toBe('Tú y tu familia');
   });
 });
