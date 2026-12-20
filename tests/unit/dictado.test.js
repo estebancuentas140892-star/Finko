@@ -195,6 +195,14 @@ describe('propuestaDelDictado()', () => {
   });
 });
 
+describe('el permiso del micrófono en producción', () => {
+  it('vercel.json deja usar el micrófono a Finko (sin él, "Hablar" da not-allowed)', () => {
+    const config = JSON.parse(readFileSync(resolve(process.cwd(), 'vercel.json'), 'utf8'));
+    const politica = config.headers.flatMap(h => h.headers).find(h => h.key === 'Permissions-Policy').value;
+    expect(politica).toMatch(/(^|,\s*)microphone=\(self\)/);
+  });
+});
+
 describe('htmlDictar() y htmlResultadoDictado()', () => {
   it('con micrófono ofrece "Hablar"; sin él, el micrófono del teclado', () => {
     const con = div(htmlDictar({ microfono: true }));
