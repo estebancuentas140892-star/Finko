@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-20. Última tarea cerrada: "Hablar" ya usa el micrófono.
+> Revisado: 2026-12-20. Última tarea cerrada: en Android, "Hablar" pide el permiso del micrófono.
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -29,7 +29,7 @@
 El aviso de instalar ya no tapa las hojas, la factura de EPM dicha ofrece el fijo, el último pago no va antes del primero y el dólar se repinta en Ajustes. SW v1002.
 
 **"Hablar" ya usa el micrófono - 2026-12-20**
-`Permissions-Policy` de `vercel.json` bloqueaba el micrófono (`microphone=()`); ahora `microphone=(self)` ([ADR 242](DECISIONS/242-cuentale-a-finko.md)). SW v1001.
+`Permissions-Policy` ahora deja el micrófono a Finko (`microphone=(self)`), y si la voz responde `not-allowed` Finko pide el permiso con `getUserMedia` ([ADR 242](DECISIONS/242-cuentale-a-finko.md)). SW v1003.
 
 **ETP.2, la pausa de cada año y el último pago al crear el fijo - 2026-12-20**
 "Repetir cada año en estas fechas" en la ficha del fijo y "Último pago" en su alta ([ADR 236](DECISIONS/236-gastos-fijos-por-etapas.md) D8 y D9). SW v1000.

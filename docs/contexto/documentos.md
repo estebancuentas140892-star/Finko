@@ -159,6 +159,7 @@
 - Chrome trae `SpeechRecognition` sin prefijo y se prefiere a `webkitSpeechRecognition`: una prueba que simule la voz debe cambiar los dos.
 - En el iPhone instalado, la API puede responder `service-not-allowed`: la hoja manda al teclado, no reintenta.
 - `vercel.json` debe dejar `microphone=(self)` en `Permissions-Policy`: con `microphone=()` "Hablar" falla siempre con `not-allowed` (pasó hasta 2026-12-20). Lo cuida `dictado.test.js`. Cambiar una cabecera pide bump del SW: la página guardada conserva las viejas.
+- Con `not-allowed`, `_pedirMicrofono()` pregunta el permiso una vez por toque (`_yaPidioPermiso`) y reintenta con `reintento: true`; si la voz se niega con permiso dado, el aviso es `voz-negada`. Sin verificar aún en un Android real.
 - "Escribir a mano" (en "dictar" y en el resultado) lleva el mismo `data-target-action` que el botón de crear: para el botón del resultado usar `[data-escaner-registra]`.
 - `_nuevaDeudaConDatos()` llena el formulario antes de `abrirModal()`: el armazón de preguntas se monta al abrir y calcula "pendiente" con lo puesto. Llenarlo después lo abre en la primera pregunta.
 - La pista de la pestaña sale de `filtroDeLente()`. En Deudas y Por pagar la hoja pregunta el tipo antes de hablar (ADR 245 D2): `_puerta.contexto` queda en `deuda-entidad`, `deuda-personal` o `fijo`; a `apartadoDelDictado()` llega como `contexto: 'deuda'` más `tipoDeuda`.
@@ -170,4 +171,4 @@
 
 **Cambios pendientes**: verlo en un iPhone y un Android reales; varios gastos en una frase; afinar las palabras de categoría y de apartado con frases reales; unir el documento escaneado al gasto fijo creado con él.
 
-**Cambios realizados**: 2026-12-19 DIC.1: Cuéntale a Finko. 2026-12-19 DIC.1b: la voz es la puerta del gasto nuevo. 2026-12-20 DIC.3: cada apartado y su factura, y la empresa que cobra. 2026-12-20 DIC.4: cada apartado con su forma (detalle en CHANGELOG). 2026-12-20: "Hablar" ya usa el micrófono (`Permissions-Policy` lo bloqueaba). 2026-12-20 PRU.1: la factura de EPM o Claro dicha en Gastos va al gasto fijo nuevo, como en el escáner.
+**Cambios realizados**: 2026-12-19 DIC.1: Cuéntale a Finko. 2026-12-19 DIC.1b: la voz es la puerta del gasto nuevo. 2026-12-20 DIC.3: cada apartado y su factura, y la empresa que cobra. 2026-12-20 DIC.4: cada apartado con su forma (detalle en CHANGELOG). 2026-12-20: "Hablar" ya usa el micrófono (`Permissions-Policy` lo bloqueaba) y, con `not-allowed`, pide el permiso con `getUserMedia`. 2026-12-20 PRU.1: la factura de EPM o Claro dicha en Gastos va al gasto fijo nuevo, como en el escáner.

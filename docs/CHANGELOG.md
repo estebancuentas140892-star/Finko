@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(documentos): en Android, "Hablar" pide el permiso del micrófono · 2026-12-20
+
+[ADR 242](DECISIONS/242-cuentale-a-finko.md), ficha [documentos](contexto/documentos.md). En Android el aviso seguía saliendo con `microphone=(self)` ya publicado.
+- Si la voz responde `not-allowed`, Finko pide el micrófono con `getUserMedia` (Chrome sí muestra esa pregunta), lo suelta y vuelve a escuchar solo, una vez por toque.
+- Cada causa con su aviso: permiso negado (dónde activarlo), permiso dado y voz negada igual (cerrar y abrir Finko), sin micrófono, y `start()` que falla ("Toca Hablar otra vez").
+- Tests: 3 unitarios en `dictado.test.js`. SW v1003.
+
 ### fix(varios): PRU.1, lo que salió al probar en el iPhone lo publicado hoy · 2026-12-20
 
 Prueba en un iPhone emulado de DIC.4, NIV.2, TRM.1, CUO.2 y ETP.2. Fichas [documentos](contexto/documentos.md), [gastos-fijos](contexto/gastos-fijos.md) y [configuracion](contexto/configuracion.md).
