@@ -1,6 +1,6 @@
 # Ficha de contexto: Inicio, Gastos y Movimientos en todos los teléfonos
 
-> Revisado: 2026-12-04 (ORI.1g).
+> Revisado: 2026-12-20 (ADR 249).
 
 > Cómo se adaptan las pantallas del teléfono al ancho, al alto y a la letra del sistema (iniciativa TEL.1, [ADR 199](../DECISIONS/199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md)). Transversal a Inicio, Gastos y Movimientos: cada sección sigue en su ficha ([`inicio.md`](inicio.md), [`gastos.md`](gastos.md), [`movimientos.md`](movimientos.md)); acá van las reglas comunes y dónde viven. Reglas de uso en [`README.md`](README.md).
 >
@@ -12,7 +12,7 @@
 
 - **Objetivo**          : que nada se corte, se parta ni se salga en ningún teléfono de 320 a 440 px, con la letra del sistema al 100, 115 y 130 %.
 - **Estado actual**     : TEL.1 aplicada entera (TEL.1a a 1c, el lienzo "en todos los teléfonos").
-- **Verificado contra** : TEL.1c (2026-11-25).
+- **Verificado contra** : ADR 249 (2026-12-20).
 
 **Reglas** (ADR 199): el contenido decide (CSS intrínseco); un texto baja de línea antes que achicarse; solo las cifras grandes se achican, de a 1 px y hasta su mínimo; ninguna palabra se parte (`overflow-wrap: normal`) y no hay puntos salvo en la barra de pasos; la letra de 22 px o más crece como mucho 15 %; zona de toque de 44 y 8 px entre controles con efectos distintos.
 
@@ -46,9 +46,11 @@
 - Un `min-width: 0` heredado en la columna de textos vuelve a dejar que la palabra se parta (pasó en Fijos: `.deuda-card__info` de `domain.css`). La columna de textos va con `min-width: auto`.
 - Un texto con `white-space: nowrap` dentro de una celda del bento ensancha la portada entera (el mínimo de la columna es el de su contenido).
 - El riel se ajusta al entrar a la sección, al cambiar el ancho y cuando una pestaña cambia de ancho (`ResizeObserver`): la fuente que llega tarde o la letra del sistema que cambia no disparan `resize`.
+- `reset.css` deja `touch-action: pan-x pan-y` en `<html>` y `ui/sin-zoom.js` cancela el pellizco de Safari: la página no se amplía con los dedos (ADR 249).
 - `reset.css` deja `overflow-wrap: break-word` en párrafos: solo parte una palabra si su caja es más angosta que ella, así que basta con que la caja no baje de su palabra más larga.
 
 **Cambios realizados**
+- 2026-12-20 ADR 249: sin pellizco ni doble toque para ampliar ([ADR 249](../DECISIONS/249-la-pantalla-no-se-agranda-con-los-dedos.md)).
 - 2026-11-25 TEL.1a: filas, leyenda, barra de abajo y saludo sin puntos ni palabras partidas ([ADR 199](../DECISIONS/199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md) D2 a D4).
 - 2026-11-25 TEL.1b: `text-scale`, pestañas en pares, tejas por la palabra más larga, días de 44 y cifras que caben ([ADR 199](../DECISIONS/199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md) D1, D5 a D10).
 - 2026-12-04 ORI.1g: las pestañas pasan del 2 x 2 a un riel de una fila con la activa a la vista ([ADR 215](../DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D6); `problemas()` de la E2E no cuenta como fuera lo que queda a la derecha del riel.

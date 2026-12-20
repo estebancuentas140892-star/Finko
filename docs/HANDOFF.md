@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-20. Última tarea cerrada: DIC.5, de lo dicho a la factura en un paso.
+> Revisado: 2026-12-20. Última tarea cerrada: la pantalla no se agranda con los dedos.
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -25,6 +25,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**La pantalla no se agranda con los dedos - 2026-12-20**
+Sin pellizco ni doble toque para ampliar; la lupa del sistema y "Tu letra" siguen ([ADR 249](DECISIONS/249-la-pantalla-no-se-agranda-con-los-dedos.md)). SW v1005.
+
 **DIC.5, de lo dicho a la factura en un paso - 2026-12-20**
 Lo dicho abre de una vez la factura del apartado ([ADR 248](DECISIONS/248-de-lo-dicho-a-la-factura-en-un-paso.md)). SW v1004.
 
@@ -36,9 +39,6 @@ Aviso de instalar, factura de EPM dicha, último pago y dólar en Ajustes. SW v1
 
 **ETP.2, la pausa de cada año y el último pago al crear el fijo - 2026-12-20**
 "Repetir cada año en estas fechas" en la ficha del fijo y "Último pago" en su alta ([ADR 236](DECISIONS/236-gastos-fijos-por-etapas.md) D8 y D9). SW v1000.
-
-**CUO.2, la cuota baja cuando terminas una compra - 2026-12-20**
-Al pagar la última cuota, Finko baja la cuota de la tarjeta y lo avisa en Novedades ([ADR 247](DECISIONS/247-la-cuota-baja-cuando-terminas-una-compra.md)). SW v999.
 
 ---
 

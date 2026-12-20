@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### a11y(transversal): la pantalla no se agranda con los dedos · 2026-12-20
+
+[ADR 249](DECISIONS/249-la-pantalla-no-se-agranda-con-los-dedos.md), ficha [telefonos](contexto/telefonos.md). Personas mayores ampliaban la página sin querer y quedaba cortada.
+- `touch-action: pan-x pan-y` en `<html>` quita pellizco y doble toque (Chrome Android, doble toque en iOS); `ui/sin-zoom.js` cancela los gestos de pellizco de Safari.
+- El viewport conserva `maximum-scale=5`: iOS lo ignora y bajarlo falla en axe. La lupa del sistema y "Tu letra" siguen.
+- Tests: 5 unitarios en `sin-zoom.test.js`. SW v1005.
+
 ### feat(documentos): DIC.5, de lo dicho a la factura en un paso · 2026-12-20
 
 [ADR 248](DECISIONS/248-de-lo-dicho-a-la-factura-en-un-paso.md), ficha [documentos](contexto/documentos.md). Al probarlo, la colilla y la factura del formulario se sentían como dos formularios con los mismos datos.
