@@ -84,6 +84,7 @@ import { initHojaPerfil } from './hoja-perfil.js';
 import { initCompartirFinko } from './compartir-finko.js';
 import { initOrientacion } from './orientacion.js';
 import { initTeclado } from './teclado.js';
+import { initTecladoFlotante } from './teclado-flotante.js';
 import { initSinZoom } from './sin-zoom.js';
 import { initHojas } from './hojas.js';
 import { initCapturaTelefono } from './captura-telefono.js';
@@ -153,6 +154,7 @@ vigilarEnvios();
 // ADR 115 (MV2.5): con el teclado abierto, la hoja se apoya encima y su pie
 // con "Guardar" queda a la vista.
 initTeclado();
+initTecladoFlotante();
 // ADR 249: la pantalla no se agranda con los dedos (pellizco de Safari).
 initSinZoom();
 // ADR 118 (RN8): toda hoja se cierra también deslizándola y con el atrás del

@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(entrada): el teclado de Finko en cada monto · 2026-12-20
+
+[ADR 251](DECISIONS/251-el-teclado-de-finko-en-cada-monto.md); ficha [`contexto/entrada.md`](contexto/entrada.md). SW v1009. La revisión en el teléfono encontró montos fuera del motor de preguntas que abrían el teclado del celular y tapaban la casilla.
+
+- `ui/teclado-flotante.js`: todo `input[data-miles]` sin teclado propio y todo `input[data-teclado-flotante]` abre una bandeja abajo con el mismo teclado, "Ocultar" y "Listo". La hoja se pega encima con la marca del ADR 115 (`data-teclado="finko"`).
+- El valor y la tasa de un fijo en otra moneda escriben con coma (`data-teclado-flotante="decimal"`, la tasa con 4 decimales). El modo `decimal` lee los decimales del campo.
+- Al cerrar con otro valor, el campo avisa `change`. Notas y referencias siguen con el teclado del teléfono (ADR 219 D4).
+- Tests: 9 unitarios (`teclado-flotante.test.js`), 3 E2E (`teclado-flotante.test.js`).
+
 ### feat(config): Ajustes más simple, 13 bloques en vez de 19 · 2026-12-20
 
 [ADR 250](DECISIONS/250-ajustes-mas-simple.md); ficha [`contexto/configuracion.md`](contexto/configuracion.md). SW v1008.

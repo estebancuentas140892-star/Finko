@@ -1,6 +1,6 @@
 # Ficha de contexto: Un teclado para cada dato
 
-> Revisado: 2026-12-09 (GUI.5b).
+> Revisado: 2026-12-20 (ADR 251).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md). El teclado de Finko y el motor de preguntas viven en [`captura.md`](captura.md); el papel de cada operación, en [`papel.md`](papel.md). Esta ficha junta el sistema de entrada del [ADR 218](../DECISIONS/218-un-teclado-para-cada-dato.md): la bandeja única, los juegos de teclas y el teclado del teléfono por propósito. También la captura guiada del [ADR 219](../DECISIONS/219-captura-guiada.md): dónde estás, una sola manera de avanzar y el teclado de letras.
 
@@ -29,6 +29,7 @@
 | El modo `entero` con unidad | `modules/ui/teclado-finko.js` + `modules/ui/preguntas.js` | `UNIDADES_CANTIDAD`, `cantidadEnPalabras(valor, unidad)`; `_fueraDeRango(bloque)` en `seguir()` | el campo dice `data-teclado="entero" data-teclado-unidad="cuotas\|meses"` y su `min`/`max`; el aviso es `p.kp-cifra__rango[data-rango-aviso]` |
 | Los montos sueltos | `modules/ui/captura-telefono.js` | `_montarSuelto(form, campo)` al final de `montarEtapasMonto`, para `input[data-miles]` y `input[data-teclado="porcentaje"]` de "Revisar" que no son el monto | la fila es `.recibo--sueltos > .recibo__fila.campo-finko`; `data-fila` en el grupo le da el nombre; la mini-hoja tiene `.bandeja--mini` y `[data-mini-cerrar]` |
 | El texto por propósito | `modules/ui/texto-telefono.js` | `vestirTextos(form)` en `_prepararForm` (y en Nuevo gasto); `vestirTexto(input, tipo?)` | el campo dice `data-texto="persona\|entidad\|nota\|busqueda\|identificador\|referencia\|llave"`; una llave busca su tipo en `data-texto-tipo` o en su `[data-llave-fila]` |
+| La bandeja flotante (ADR 251) | `modules/ui/teclado-flotante.js` | `CAMPO_FLOTANTE`, `pideFlotante`, `abrirTecladoFlotante`, `cerrarTecladoFlotante`, `initTecladoFlotante` (bootstrap) | toma todo `input[data-miles]` sin `data-kp-montado` (lo pone `montarTecladoFinko`) y todo `input[data-teclado-flotante]`; deja `html[data-teclado="finko"]` y `--fk-vv-alto` para que la hoja se pegue encima (ADR 115); `.bandeja--flotante` en `captura.css` |
 | Saltar a mes y año | `modules/ui/calendario-finko.js` | `montarCalendario(raiz, { valor, futura, alElegir })`, `_htmlMeses`, `mesPasado` | `futura` solo en la meta nueva, la reserva nueva y el pago único de una deuda |
 | El aviso de la tasa baja | `compromisos/logic/modelo.js` + `compromisos/index.js` | `avisoTasaBaja({ tipo, tasa })`; `#comp-tasa-baja` con `[data-tasa-baja="usar\|dejar"]` en `_wireCondicionesColapsable` | también `#comp-tasa-equivale` (interés mensual → E.A. con `tasaMensualToEA`) |
 | El CSS | `styles/components/captura.css` | bloque "ENT.1 (ADR 218)" antes de "En escritorio no hay papel" | escala de teclas `:is(.papel-teclado, .bandeja) .kp__k` con sus `@media` después de la base; `.kp__cab` absoluta (en la suelta, en el flujo con `order: -1`); `[data-recogida] > :not(.bandeja-barra)` con `!important` para ganarles a las reglas de cada formulario |
@@ -42,6 +43,8 @@
 - **El pie del motor también lleva `[data-pregunta-on]`**: en una prueba, la pregunta de ahora es `[data-pregunta-on][data-pregunta-id]`.
 - **En el papel del teléfono, un nombre es un `textarea`** de un renglón: `data-texto` va en el `input` de escritorio y en el `textarea` del teléfono.
 - **happy-dom no desmarca los otros radios** de un grupo al marcar uno: en una unitaria, se desmarcan a mano.
+- **La bandeja flotante puede aparecer bajo el dedo** que tocó el campo: el `click` cae en un ancestro. Por eso se cierra solo si el toque empezó fuera (`inicio` en `initTecladoFlotante`), y la bandeja cancela `pointerdown` y `mousedown` para no quitarle el foco al campo.
+- **`ui/teclado.js` solo quita su marca `abierto`**: si vuelve a quitar cualquier `data-teclado`, la hoja deja de pegarse encima de la bandeja flotante.
 - **Playwright no toca una tecla con `aria-disabled`**: para probar que no escribe, `click({ force: true })`.
 
 ---

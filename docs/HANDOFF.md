@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-20. Última tarea cerrada: Ajustes más simple (ADR 250).
+> Revisado: 2026-12-20. Última tarea cerrada: el teclado de Finko en cada monto (ADR 251).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -25,6 +25,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**El teclado de Finko en cada monto - 2026-12-20**
+Los montos que todavía abrían el teclado del celular (perfil fiscal, fijo en otra moneda, reparto, filtros, estrategia) abren el de Finko en una bandeja abajo, con la hoja encima ([ADR 251](DECISIONS/251-el-teclado-de-finko-en-cada-monto.md)). SW v1009.
+
 **Ajustes más simple - 2026-12-20**
 De 19 filas a 13: lo que se usa junto va en un bloque, y "Acerca de" ya no dice cosas viejas ([ADR 250](DECISIONS/250-ajustes-mas-simple.md)). SW v1008.
 
@@ -36,9 +39,6 @@ Lo dicho abre la factura del apartado; la del gasto, sin preguntas ([ADR 248](DE
 
 **La pantalla no se agranda con los dedos - 2026-12-20**
 Sin pellizco ni doble toque para ampliar; la lupa del sistema y "Tu letra" siguen ([ADR 249](DECISIONS/249-la-pantalla-no-se-agranda-con-los-dedos.md)). SW v1005.
-
-**PRU.1, lo que salió al probar en el iPhone - 2026-12-20**
-Aviso de instalar, EPM dicha, último pago y dólar. SW v1002.
 
 ---
 

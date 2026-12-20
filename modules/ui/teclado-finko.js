@@ -473,6 +473,8 @@ export function tecladoALaVista(bandeja) {
  */
 export function montarTecladoFinko(raiz, campo, lectura = null, { vacio = '', sistema = true, modo = '', max = 3 } = {}) {
   if (!raiz || !campo) return;
+  // ADR 251: este campo ya tiene su teclado; la bandeja flotante no lo toma.
+  if (!raiz.closest('[data-kp-flotante]')) campo.dataset.kpMontado = '';
   const usarSistema = () => !_esMovil() || (sistema && S.config?.tecladoTelefono === true);
   const boton = raiz.querySelector('[data-kp-sistema]');
   // ENT.2: el porcentaje escribe con coma y deja punto en el campo.
@@ -480,7 +482,7 @@ export function montarTecladoFinko(raiz, campo, lectura = null, { vacio = '', si
   // CEN.1: con centavos, el dinero escribe la coma y hasta dos decimales.
   const centavos = _dineroConCentavos(modo);
   const coma = _conComa(modo) || centavos;
-  const decimales = modo === 'porcentaje' ? decimalesDe(campo) : modo === 'decimal' || centavos ? 2 : 0;
+  const decimales = modo === 'porcentaje' || modo === 'decimal' ? decimalesDe(campo) : centavos ? 2 : 0;
   const escrito = () => (modo === 'porcentaje' ? campo.value.replace('.', ',') : campo.value).replace(/[^\d,]/g, '');
   if (modo === 'porcentaje') entregarConPunto(campo);
   // La coma va una sola vez; con los decimales llenos, los números se apagan.
