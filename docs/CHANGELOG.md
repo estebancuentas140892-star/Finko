@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(documentos): Finko llena y la persona corrige · 2026-12-20
+
+[ADR 253](DECISIONS/253-finko-llena-y-la-persona-corrige.md); ficha [`contexto/documentos.md`](contexto/documentos.md). SW v1011. Lo dicho de un ingreso fijo o una deuda nueva ya no deja casillas para llenar: sale con valores sensatos y la factura abre lista para corregir.
+
+- `diaSinDecir()` (`documentos/apartado.js`): cada quincena es el 15 (y el 30); el sueldo y la pensión de cada mes, el 30; lo demás, hoy. Es la misma función que usa el gasto fijo dicho.
+- Ingreso fijo sin tipo: Salario ("Sueldo"); sin cada cuánto: cada mes.
+- Deuda con entidad: Libre inversión, cuota = lo que se debe entre las cuotas (12 si no se dijeron), día de hoy. Con persona: "Otro" y "Cuando pueda" si no se dijo cuota ni día.
+- Tests: 4 unitarios nuevos y 1 cambiado (`apartado.test.js`), 1 E2E nuevo y 1 cambiado (`dictado-apartados.test.js`).
 ### feat(compromisos): PAU.1, pausar un gasto fijo sin fechas · 2026-12-20
 
 [ADR 252](DECISIONS/252-pausar-un-fijo-sin-fechas.md) (supera el D9 del 236); ficha [`contexto/gastos-fijos.md`](contexto/gastos-fijos.md). SW v1010. Una suscripción no tiene fechas: el alta las pedía y pausar estaba plegado tras dos campos de fecha.

@@ -30,7 +30,7 @@ import { initCompromisos } from '../../modules/dominio/compromisos/index.js';
 import { initAccionesIngresos } from '../../modules/dominio/tesoreria/acciones/ingresos.js';
 import { initDocumentos } from '../../modules/dominio/documentos/index.js';
 import { interpretarDictado, propuestaDelDictado } from '../../modules/dominio/documentos/dictado.js';
-import { apartadoDelDictado, diaSinDecir, otrosApartados, frecuenciaDicha, diaDicho, fijoDicho, nombradoEnLaFrase, fijoDelDocumento, empresaDicha } from '../../modules/dominio/documentos/apartado.js';
+import { apartadoDelDictado, otrosApartados, frecuenciaDicha, diaDicho, diaSinDecir, fijoDicho, nombradoEnLaFrase, fijoDelDocumento, empresaDicha } from '../../modules/dominio/documentos/apartado.js';
 import { htmlResultadoDictado, htmlDictar, htmlResultado } from '../../modules/dominio/documentos/view.js';
 
 const HOY = '2026-12-19';
@@ -166,6 +166,40 @@ describe('apartadoDelDictado(): adónde va lo dicho', () => {
   });
 });
 
+describe('lo que no se dijo sale lleno para corregir (ADR 253)', () => {
+  const conHoy = texto => analizar(texto, { hoy: HOY });
+
+  it('diaSinDecir(): la quincena el 15, el sueldo el 30, lo demás hoy', () => {
+    expect(diaSinDecir('Quincenal', HOY)).toBe(15);
+    expect(diaSinDecir('Mensual', HOY, { finDeMes: true })).toBe(30);
+    expect(diaSinDecir('Mensual', HOY)).toBe(19);
+    expect(diaSinDecir('Mensual', '')).toBeNull();
+  });
+
+  it('el ingreso fijo: cada quincena es el 15 y el 30; sin tipo es el sueldo, cada mes, el 30', () => {
+    expect(conHoy('me pagan el sueldo cada quincena 1.500.000').ingresoFijo).toMatchObject({ categoria: 'Salario', frecuencia: 'Quincenal', diaPago: 15 });
+    expect(conHoy('me pagan 2 millones al mes').ingresoFijo).toMatchObject({ categoria: 'Salario', nombre: 'Sueldo', frecuencia: 'Mensual', diaPago: 30 });
+    expect(conHoy('me llega la pensión 1.300.000').ingresoFijo).toMatchObject({ categoria: 'Pensión', frecuencia: 'Mensual', diaPago: 30 });
+    expect(conHoy('me pagan el arriendo del local 800 mil').ingresoFijo).toMatchObject({ categoria: 'Arriendo', diaPago: 19 });
+    // Lo dicho manda.
+    expect(conHoy('me pagan el sueldo de 3 millones el 5 de cada mes').ingresoFijo.diaPago).toBe(5);
+  });
+
+  it('la deuda con una entidad: crédito de libre inversión, cuota = lo que debes entre las cuotas, hoy', () => {
+    expect(conHoy('saqué un préstamo en Bancolombia de 5 millones a 24 cuotas').deuda)
+      .toMatchObject({ categoria: 'Libre inversión', cuota: 209_000, cuotas: 24, diaPago: 19, forma: null });
+    expect(conHoy('me prestaron 2 millones en la cooperativa').deuda)
+      .toMatchObject({ entidad: 'otra', categoria: 'Libre inversión', cuota: 167_000, cuotas: 12, diaPago: 19 });
+    // La cuota dicha no se toca ni inventa cuotas.
+    expect(conHoy('saqué un crédito con Davivienda de 10 millones, cuotas de 450 mil').deuda).toMatchObject({ cuota: 450_000, cuotas: null });
+  });
+
+  it('la deuda con una persona: sin cuota ni día, "Cuando pueda"; con cuota, el día de hoy', () => {
+    expect(conHoy('le debo 300 mil a Juan').deuda).toMatchObject({ categoria: 'Otro', forma: 'cuando', diaPago: null });
+    expect(conHoy('le debo a mi mamá 600 mil, le pago 100 mil al mes').deuda).toMatchObject({ forma: 'cuota', cuota: 100_000, diaPago: 19 });
+  });
+});
+
 describe('la empresa que cobra: Claro, EPM, Tigo', () => {
   const CON_EMPRESA = [
     { id: 'f1', label: 'Arriendo', marca: null },
@@ -271,12 +305,13 @@ describe('la hoja: dictar desde cada sección y la colilla de cada apartado', ()
     expect([...d.querySelectorAll('[data-action="dictar-apartado"]')].map(b => b.dataset.apartado)).toEqual(['gasto', 'pago-fijo', 'abono', 'nueva-deuda', 'ingreso', 'ingreso-fijo']);
   });
 
-  it('la deuda nueva: lo que falta lo pregunta el formulario', () => {
+  it('la deuda nueva con una persona, sin cuota ni día: "Cuando pueda" (ADR 253 D2)', () => {
     const d = pintar('le debo a mi mamá 500 mil');
     expect(d.querySelector('.escaner__campos').textContent).toContain('Mamá');
-    expect(d.querySelector('.escaner__campos').textContent).toContain('Finko te lo pregunta');
+    expect(d.querySelector('.escaner__campos').textContent).toContain('Cuando pueda');
+    expect(d.querySelector('.escaner__campos').textContent).not.toContain('Finko te lo pregunta');
     const boton = d.querySelector('[data-target-action="comp-nueva-deuda-con-datos"]');
-    expect({ ...boton.dataset }).toMatchObject({ tipo: 'deuda-personal', nombre: 'Mamá', categoria: 'Familiar', saldo: '500000' });
+    expect({ ...boton.dataset }).toMatchObject({ tipo: 'deuda-personal', nombre: 'Mamá', categoria: 'Familiar', saldo: '500000', forma: 'cuando' });
     expect(boton.dataset.cuota).toBeUndefined();
   });
 

@@ -1055,7 +1055,9 @@ function _nuevaDeudaConDatos(el) {
       poner('entidadOtra', d.entidadOtra);
     } else {
       poner('descripcion', d.nombre);
-      if (Number(d.cuota) > 0 || Number(d.diaPago) > 0) poner('formaPago', 'cuota');
+      // ADR 253 D2: lo dicho trae la forma ("Cuando pueda" sin cuota ni día).
+      poner('formaPago', d.forma === 'cuando' || d.forma === 'cuota' ? d.forma
+        : (Number(d.cuota) > 0 || Number(d.diaPago) > 0 ? 'cuota' : ''));
     }
     poner('categoria', d.categoria);
     poner('saldoTotal', pesos(d.saldo));
