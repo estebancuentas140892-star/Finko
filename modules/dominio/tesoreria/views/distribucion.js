@@ -16,6 +16,7 @@ import { resolverMarca, tejaMarca } from '../../../infra/marcas.js';
 import { bancoAvatar } from '../../../infra/bancos.js';
 import { htmlTinoSol } from '../../../infra/ilustraciones.js';
 import { montosOcultos } from '../../../infra/privacidad.js';
+import { seOfreceLugar } from '../../../infra/nivel.js';
 import { SALDO_MASCARA, SALDO_MASCARA_CUENTA } from '../../../infra/render.js';
 import {
   CATEGORIA_DEUDA_ICONO, CATEGORIA_DEUDA_PERSONAL_ICONO, iconoDeCategoriaGasto,
@@ -654,7 +655,8 @@ const _PASO_DE_CTA = {
  * @returns {string}
  */
 function _ctasDelPaso(ctas, paso) {
-  const propios = (ctas ?? []).filter(c => _PASO_DE_CTA[c.seccion] === paso);
+  // ADR 230 D12: un acceso a un lugar que el nivel no ofrece no se muestra.
+  const propios = (ctas ?? []).filter(c => _PASO_DE_CTA[c.seccion] === paso && seOfreceLugar(c.seccion));
   if (propios.length === 0) return '';
 
   return `

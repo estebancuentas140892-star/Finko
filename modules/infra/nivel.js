@@ -63,12 +63,31 @@ const _IDS = new Set(NIVELES.map(n => n.id));
  * - `analisis-esencial`: "Tu mes en tres respuestas" (NIV.1).
  * - `analisis-completo`: el Análisis de siempre, con su salud, lo que tienes
  *   y lo que debes, y la renta.
+ * - `ahorro-inversion`: el lugar Inversión de Ahorro (NIV.2a, D12). Es para
+ *   quien ya tiene su fondo y sus metas en orden: Principiante no lo ve en la
+ *   navegación, salvo que ya tenga una inversión anotada (`seMuestra`).
  *
  * @type {Readonly<Record<string, readonly string[]>>}
  */
 const _PIEZAS = Object.freeze({
   'analisis-esencial': Object.freeze(['principiante']),
   'analisis-completo': Object.freeze(['intermedio', 'avanzado']),
+  'ahorro-inversion': Object.freeze(['intermedio', 'avanzado']),
+});
+
+/**
+ * Piezas que siguen a la vista, en cualquier nivel, cuando la persona ya tiene
+ * datos ahí (D2 y D12): el nivel ordena lo que se ofrece, nunca esconde lo que
+ * la persona ya anotó.
+ * @type {Readonly<Record<string, (state: typeof S) => boolean>>}
+ */
+const _CON_DATOS = Object.freeze({
+  'ahorro-inversion': state => (state?.inversiones ?? []).length > 0,
+});
+
+/** La pieza que gobierna un lugar de la navegación (su hash), si la hay. */
+const _PIEZA_DE_LUGAR = Object.freeze({
+  inversion: 'ahorro-inversion',
 });
 
 /**
@@ -109,6 +128,30 @@ export function datosNivel(id = nivelActual()) {
 export function ve(pieza, nivel = nivelActual()) {
   const niveles = _PIEZAS[pieza];
   return niveles ? niveles.includes(esNivel(nivel) ? nivel : NIVEL_POR_DEFECTO) : true;
+}
+
+/**
+ * ¿Se muestra esta pieza a esta persona? Lo que diga la tabla para su nivel,
+ * o que ya tenga datos ahí (D12). Es la pregunta de la navegación y de los
+ * accesos que ofrecen ir a un lugar.
+ * @param {string} pieza
+ * @param {typeof S} [state]
+ * @returns {boolean}
+ */
+export function seMuestra(pieza, state = S) {
+  return ve(pieza, nivelActual(state?.config)) || _CON_DATOS[pieza]?.(state) === true;
+}
+
+/**
+ * ¿Se ofrece ir a este lugar (un hash de la navegación)? Un lugar sin pieza
+ * se ofrece siempre.
+ * @param {string} lugar
+ * @param {typeof S} [state]
+ * @returns {boolean}
+ */
+export function seOfreceLugar(lugar, state = S) {
+  const pieza = _PIEZA_DE_LUGAR[lugar];
+  return pieza ? seMuestra(pieza, state) : true;
 }
 
 /**

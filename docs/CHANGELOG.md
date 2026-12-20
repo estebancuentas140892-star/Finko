@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(niveles): NIV.2a, Principiante no ve Inversión · 2026-12-20
+
+[ADR 230](DECISIONS/230-niveles-de-experiencia.md) D12, ficha [niveles](contexto/niveles.md). Pedido directo: quien elige Principiante seguía viendo Inversión.
+- Pieza `ahorro-inversion` (Intermedio y Avanzado): fuera del sidebar, la pestaña de Ahorro, la hoja "¿Para qué sirve?" de Ahorro ("tres lugares") y los accesos a Inversión del asistente de distribución.
+- Con una inversión ya anotada, Principiante la sigue viendo; `#inversion` y la lección de Aprende siguen abriendo (nada se bloquea, D2).
+- `seOfreceLugar()` en `infra/nivel.js` y `data-pieza` sincronizado por `ui/piezas.js` en cada render y al cambiar de nivel.
+- Tests: 7 unitarios (`niveles-piezas.test.js`). SW v996.
 ### feat(documentos): DIC.4, cada apartado con su forma · 2026-12-20
 
 [ADR 245](DECISIONS/245-cada-apartado-con-su-forma.md), ficha [documentos](contexto/documentos.md). La hoja de la voz era igual en todas las secciones y el escáner ponía siempre "Registrar como gasto" primero.

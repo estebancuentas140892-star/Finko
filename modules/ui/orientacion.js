@@ -19,6 +19,7 @@
  */
 
 import { S } from '../core/state.js';
+import { seOfreceLugar } from '../infra/nivel.js';
 import { save } from '../core/storage.js';
 import { esc } from '../infra/utils.js';
 import { icon } from '../infra/icons.js';
@@ -56,6 +57,9 @@ const _AHORRO = [
   ['inversion', 'Para hacer crecer lo que no necesitas pronto', 'Sale de la cuenta, si la eliges'],
 ];
 const _GRUPO_AHORRO = { titulo: 'En Ahorro hay cuatro lugares', filas: _AHORRO, corto: true };
+
+/** Cuántos lugares, en palabras, para el título de Ahorro cuando el nivel deja menos (ADR 230 D12). */
+const _CUANTOS = ['', 'un lugar', 'dos lugares', 'tres lugares', 'cuatro lugares'];
 
 /** Lo que se llena solo dice de dónde se llena (D2): dónde se anota cada cosa. */
 const _SE_ANOTA = {
@@ -269,7 +273,12 @@ export function htmlHojaParaQue(lugar) {
   const tambien = h.tambien?.length ? `
     <h3 class="para-que__k">Lo verás también en</h3>
     <div class="para-que__chips">${h.tambien.map(([l, etiqueta]) => `<a class="para-que__chip" href="#${esc(l)}" data-action="para-que-ir">${esc(etiqueta ?? LUGARES[l].nombre)}</a>`).join('')}</div>` : '';
-  const filas = (h.grupo?.filas ?? []).map(([l, para, nota]) => {
+  // ADR 230 D12: un lugar que el nivel no ofrece no se lista (el propio sí).
+  const filasGrupo = (h.grupo?.filas ?? []).filter(([l]) => l === lugar || seOfreceLugar(l));
+  const titulo = h.grupo === _GRUPO_AHORRO && filasGrupo.length !== _AHORRO.length
+    ? `En Ahorro hay ${_CUANTOS[filasGrupo.length]}`
+    : h.grupo?.titulo;
+  const filas = filasGrupo.map(([l, para, nota]) => {
     const aqui = l === lugar;
     const nombre = h.grupo.corto ? LUGARES[l].nombre : LUGARES[l].ruta;
     const textos = `
@@ -288,7 +297,7 @@ export function htmlHojaParaQue(lugar) {
         </a>`;
   }).join('');
   const grupo = filas ? `
-    <h3 class="para-que__k">${esc(h.grupo.titulo)}</h3>
+    <h3 class="para-que__k">${esc(titulo)}</h3>
     <div class="para-que__filas">${filas}
     </div>` : '';
   return `
