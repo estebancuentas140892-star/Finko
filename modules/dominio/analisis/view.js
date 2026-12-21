@@ -20,7 +20,7 @@ import {
   calcularEstadoRenta, detectarNudgesRenta, inferirEstadoDeclarante,
   repartirPorcentajes,
   lecturaPatrimonio, lecturaTendencia, lecturaCategorias, lecturaComparacion,
-  datosPeriodo, tuMesEnTresRespuestas,
+  datosPeriodo, tuMesEnTresRespuestas, consejosDelMes,
 } from './logic.js';
 import {
   htmlAnalisisTelefono, htmlAnalisisVacioTelefono, htmlHojaSituacion, htmlHojaHormiga, htmlHojaPeriodo, SUB_DETALLE, subRenta,
@@ -199,8 +199,15 @@ export function renderAnalisis() {
   // muestra lo de siempre con una franja para volver: nada se bloquea.
   const principiante = ve('analisis-esencial');
   if (principiante && !analisisCompletoAbierto()) {
+    const datos = tuMesEnTresRespuestas(S.gastos, S.ingresosPuntuales ?? [], fechaHoy, {
+      compromisos: S.compromisos,
+      tope: topeHormiga(S.config),
+      personalizadas: S.categoriasPersonalizadas ?? [],
+      aprendidos: aprendidosDe(S.config),
+    });
     el.innerHTML = htmlTuMesEsencial({
-      datos: tuMesEnTresRespuestas(S.gastos, S.ingresosPuntuales ?? [], fechaHoy),
+      datos,
+      consejos: consejosDelMes(datos),
       hoyISO: fechaHoy,
       oculto: montosOcultos('analisis'),
       personalizadas: S.categoriasPersonalizadas ?? [],

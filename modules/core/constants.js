@@ -1672,7 +1672,7 @@ export const NOVEDADES_POR_VERSION = {
     items: [
       'Elige cómo ver Finko: Principiante, Intermedio o Avanzado. Está en Ajustes, en "Cómo ves Finko".',
       'Intermedio es lo que ya conoces: si te gusta así, no tienes que hacer nada.',
-      'En Principiante, Análisis te cuenta tu mes en tres respuestas: cuánto te entró, cuánto gastaste y en qué se fue.',
+      'En Principiante, Análisis te cuenta tu mes en sencillo: cuánto te entró, cuánto salió, cuánto te queda, en qué se fue y en qué fijarte.',
       'Tus datos son los mismos en los tres y puedes cambiar cuando quieras.',
     ],
   },

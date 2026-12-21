@@ -26,7 +26,10 @@
 ## 2. Últimas 5 tareas cerradas
 
 **Salario mínimo 2027 y el dólar oficial - 2026-12-21**
-Finko trae el salario, el auxilio y la UVT de 2027, que rigen solos el 1 de enero; "Dólar hoy" aclara que es la TRM oficial. SW v1032.
+Finko trae el salario, el auxilio y la UVT de 2027, que rigen solos el 1 de enero; "Dólar hoy" aclara que es la TRM oficial. SW v1033.
+
+**Análisis sencillo para Principiante - 2026-12-21**
+Te entró, salió y te queda, en qué se fue y hasta tres consejos de su mes ([ADR 266](DECISIONS/266-analisis-sencillo-para-principiante.md)). SW v1032.
 
 **Ajustes con el diseño nuevo - 2026-12-21**
 En el teléfono, Ajustes en cuatro grupos con tarjeta de nombre y nivel, Valores al día para leer y Borrar todo aparte ([ADR 267](DECISIONS/267-ajustes-con-el-diseno-nuevo.md)). SW v1031.
@@ -37,8 +40,7 @@ Ajustes pasa a 11 filas: sin apariencia, letra, atajos ni CSV; centavos e Impues
 **Leer el extracto del banco - 2026-12-21**
 El lector reconoce el PDF del extracto, lista sus movimientos marcando lo que falta y los agrega sin mover el saldo ([ADR 264](DECISIONS/264-leer-el-extracto-del-banco.md)). SW v1027.
 
-**El negocio arriba en la factura - 2026-12-21**
-La factura del gasto dice arriba el negocio, la entidad o la empresa; el recibo y el mensaje del banco lo llenan ([ADR 263](DECISIONS/263-el-negocio-arriba-en-la-factura.md)). SW v1026.
+---
 
 ## 3. Qué sigue
 

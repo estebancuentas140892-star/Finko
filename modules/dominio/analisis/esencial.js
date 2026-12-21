@@ -1,10 +1,11 @@
 /**
- * analisis/esencial.js - Análisis en el nivel Principiante (NIV.1, ADR 230 D7).
+ * analisis/esencial.js - Análisis en el nivel Principiante (NIV.1, ADR 230 D7;
+ * ADR 266).
  *
- * "Tu mes en tres respuestas": cuánto te entró, cuánto gastaste y en qué se
- * fue, en pesos y sin porcentajes. Una sola gráfica (las barras de en qué se
- * fue) y Tino que acompaña. Es la misma pantalla en el teléfono y en el
- * escritorio.
+ * "Así va tu mes": te entró, salió y te queda, en qué se fue y "Fíjate en
+ * esto", hasta tres consejos sobre cómo va su dinero. En pesos y sin
+ * porcentajes. Una sola gráfica (las barras de en qué se fue) y Tino que
+ * acompaña. Es la misma pantalla en el teléfono y en el escritorio.
  *
  * Nada se bloquea: "Ver el análisis completo" muestra el de Intermedio mientras
  * la persona siga en Análisis; al salir, vuelve a lo esencial.
@@ -44,20 +45,6 @@ function _cuantos(n, uno, varios) {
   return `${n} ${n === 1 ? uno : varios}`;
 }
 
-/**
- * La línea de lo que quedó. Solo con ingresos: sin ellos, "te quedan" sería
- * un número que nadie anotó.
- * @param {ReturnType<typeof import('./logic.js').tuMesEnTresRespuestas>} d
- * @param {(n: number) => string} m
- * @returns {string}
- */
-export function fraseBalanceEsencial(d, m) {
-  if (!(d.entro > 0)) return '';
-  if (d.quedan > 0) return `Te quedan <strong>${m(d.quedan)}</strong> de lo que te entró este mes.`;
-  if (d.quedan === 0) return 'Gastaste justo lo que te entró este mes.';
-  return `Gastaste <strong>${m(-d.quedan)}</strong> más de lo que te entró este mes.`;
-}
-
 /** Una categoría en pesos, con su barra contra la mayor (decorativa). */
 function _filaCategoria(c, mayor, m, personalizadas) {
   const ancho = mayor > 0 ? Math.max(4, Math.round((c.total / mayor) * 100)) : 0;
@@ -75,28 +62,119 @@ function _filaCategoria(c, mayor, m, personalizadas) {
         </li>`;
 }
 
+/** El icono de cada tono de consejo. */
+const _ICONO_TONO = Object.freeze({ atencion: 'i-alert', ojo: 'i-lightbulb', bien: 'i-check-circle' });
+
+/**
+ * Lo que dice cada consejo (ADR 266 D2): un título corto y una frase con el
+ * hecho y qué hacer. Sin porcentajes ni palabras de finanzas.
+ * @param {ReturnType<typeof import('./logic.js').consejosDelMes>[number]} c
+ * @param {(n: number) => string} m
+ * @returns {{ titulo: string, texto: string, accion?: string }}
+ */
+export function textoConsejo(c, m) {
+  const cat = c.categoria ? _esc(c.categoria) : '';
+  switch (c.tipo) {
+    case 'gasta-mas':
+      return {
+        titulo: 'Salió más de lo que entró',
+        texto: `Este mes salieron <strong>${m(c.monto)}</strong> más de lo que te entró.${cat ? ` De lo que puedes bajar, lo que más pesó fue ${cat}: empieza por ahí.` : ''}`,
+      };
+    case 'no-alcanza':
+      return {
+        titulo: 'Lo que falta pagar no cabe',
+        texto: `Aún te faltan <strong>${m(c.monto)}</strong> en cuentas y cuotas de este mes, y te quedan ${m(c.monto2)}. Separa primero lo de esas cuentas.`,
+      };
+    case 'ritmo':
+      return {
+        titulo: 'Vas rápido este mes',
+        texto: `Si sigues así, al final del mes habrán salido unos <strong>${m(c.monto)}</strong>, y te entró ${m(c.monto2)}. Frena un poco en lo que no es necesario.`,
+      };
+    case 'mas-que-antes':
+      return {
+        titulo: 'Vas por encima del mes pasado',
+        texto: `A esta misma fecha del mes pasado habías gastado <strong>${m(c.monto)}</strong> menos.`,
+      };
+    case 'hormiga':
+      return {
+        titulo: 'Las compras pequeñas suman',
+        texto: `${_cuantos(c.monto2, 'compra pequeña', 'compras pequeñas')} de gusto ya suman <strong>${m(c.monto)}</strong>. Una a una no se notan; juntas, sí.`,
+      };
+    case 'una-cosa':
+      return {
+        titulo: `${cat} es lo que más pesa`,
+        texto: `Ahí se fueron <strong>${m(c.monto)}</strong> de los ${m(c.monto2)} que salieron. Si bajas un poco solo en eso, se nota en todo el mes.`,
+      };
+    case 'tarjeta':
+      return {
+        titulo: 'Compraste con tarjeta de crédito',
+        texto: `Esas compras suman <strong>${m(c.monto)}</strong>. No salen hoy, pero las pagas después. Si las difieres a cuotas, te cobran intereses.`,
+      };
+    case 'sin-ingresos':
+      return {
+        titulo: 'Anota lo que te entra',
+        texto: 'Sin tu sueldo o tus pagos, Finko no puede decirte si te alcanza el dinero.',
+        accion: '<button type="button" class="ana-esencial__enlace" data-action="nuevo-ingreso-puntual">Anotar un ingreso</button>',
+      };
+    case 'ahorra':
+      return {
+        titulo: 'Vas bien',
+        texto: `Te quedan <strong>${m(c.monto)}</strong>. Si guardas una parte hoy, no se te va en el resto del mes.`,
+      };
+    default:
+      return {
+        titulo: 'Sigue anotando',
+        texto: 'Entre más gastos anotes, mejor te ayuda Finko a ver en qué se te va el dinero.',
+      };
+  }
+}
+
+function _htmlConsejos(consejos, m) {
+  if (!consejos.length) return '';
+  const filas = consejos.map((c) => {
+    const t = textoConsejo(c, m);
+    return `
+        <li class="ana-esencial__consejo ana-esencial__consejo--${c.tono}" data-consejo="${c.tipo}">
+          <span class="ana-esencial__consejo-icono" aria-hidden="true"><svg class="icon"><use href="#${_ICONO_TONO[c.tono] ?? 'i-lightbulb'}"/></svg></span>
+          <span class="ana-esencial__consejo-textos">
+            <strong class="ana-esencial__consejo-titulo">${t.titulo}</strong>
+            <span class="ana-esencial__nota">${t.texto}</span>
+            ${t.accion ?? ''}
+          </span>
+        </li>`;
+  }).join('');
+  return `
+      <section class="ana-esencial__bloque" aria-labelledby="ana-esencial-consejos">
+        <h3 class="ana-esencial__pregunta" id="ana-esencial-consejos">Fíjate en esto</h3>
+        <ul class="ana-esencial__consejos" role="list">${filas}
+        </ul>
+      </section>`;
+}
+
 /**
  * La pantalla. Sin gastos ni ingresos en el mes, Tino explica qué va a
  * aparecer y ofrece anotar el primero.
  *
  * @param {{
  *   datos: ReturnType<typeof import('./logic.js').tuMesEnTresRespuestas>,
+ *   consejos?: ReturnType<typeof import('./logic.js').consejosDelMes>,
  *   hoyISO: string,
  *   oculto?: boolean,
  *   personalizadas?: Array<{ nombre: string, icono: string }>,
  * }} opciones
  * @returns {string}
  */
-export function htmlTuMesEsencial({ datos: d, hoyISO, oculto = false, personalizadas = [] }) {
+export function htmlTuMesEsencial({ datos: d, consejos = [], hoyISO, oculto = false, personalizadas = [] }) {
   const m = (n) => (oculto ? SALDO_MASCARA_CUENTA : f(n));
+  const grande = (n) => (oculto ? SALDO_MASCARA : f(n));
   const mesNombre = _MESES[Number(hoyISO.slice(5, 7)) - 1] ?? '';
 
-  if (d.cuantosGastos === 0 && d.cuantosIngresos === 0) {
+  if (d.cuantos === 0 && d.cuantosIngresos === 0) {
     return `
     <section class="ana-esencial ana-esencial--vacio" aria-labelledby="ana-esencial-titulo">
       ${htmlTinoSol('explica', { tamano: 112, clase: 'ana-esencial__tino' })}
       <h2 class="ana-esencial__titulo" id="ana-esencial-titulo">Aquí verás cómo va tu mes</h2>
-      <p class="ana-esencial__intro">Cuánto te entró, cuánto gastaste y en qué se fue. Se arma solo con lo que anotes.</p>
+      <p class="ana-esencial__intro">Cuánto te entró, cuánto salió, cuánto te queda y en qué se fue. Se arma solo con lo que anotes.</p>
       <div class="ana-esencial__acciones">
         <button type="button" class="btn btn-primary" data-action="nuevo-gasto" data-fecha="${hoyISO}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Anotar un gasto</button>
         <button type="button" class="btn btn-ghost" data-action="nuevo-ingreso-puntual">Anotar un ingreso</button>
@@ -108,11 +186,13 @@ export function htmlTuMesEsencial({ datos: d, hoyISO, oculto = false, personaliz
   const mayor = d.categorias[0];
   const vistas = d.categorias.slice(0, CATEGORIAS_ESENCIAL);
   const resto = d.categorias.length - vistas.length;
-  const balance = fraseBalanceEsencial(d, m);
+  const conIngresos = d.entro > 0;
+  const falta = conIngresos && d.quedan < 0;
 
-  const entro = d.cuantosIngresos > 0
-    ? `<p class="ana-esencial__nota">${_cuantos(d.cuantosIngresos, 'ingreso anotado', 'ingresos anotados')}.</p>`
-    : `<p class="ana-esencial__nota">Aún no anotas lo que te entró este mes.</p>
+  const queda = conIngresos
+    ? `<p class="ana-esencial__cifra">${grande(Math.abs(d.quedan))}</p>
+          <p class="ana-esencial__nota">${falta ? 'Salió más de lo que entró.' : 'Lo que entró menos lo que salió.'}</p>`
+    : `<p class="ana-esencial__nota">Anota lo que te entró para saberlo.</p>
           <button type="button" class="ana-esencial__enlace" data-action="nuevo-ingreso-puntual">Anotar un ingreso</button>`;
   const enQue = mayor
     ? `<p class="ana-esencial__nota">Lo que más se llevó tu dinero: <strong>${_esc(mayor.categoria)}, ${m(mayor.total)}</strong>.</p>
@@ -127,26 +207,30 @@ export function htmlTuMesEsencial({ datos: d, hoyISO, oculto = false, personaliz
         ${htmlTinoSol('explica', { tamano: 72, clase: 'ana-esencial__tino' })}
         <div class="ana-esencial__cabeza-textos">
           <h2 class="ana-esencial__titulo" id="ana-esencial-titulo">Así va tu mes</h2>
-          <p class="ana-esencial__intro">Del 1 de ${mesNombre} a hoy, en tres respuestas.</p>
+          <p class="ana-esencial__intro">Del 1 de ${mesNombre} a hoy.</p>
         </div>
       </div>
       <ol class="ana-esencial__respuestas" role="list">
-        <li class="ana-esencial__respuesta">
-          <h3 class="ana-esencial__pregunta">¿Cuánto te entró?</h3>
-          <p class="ana-esencial__cifra">${oculto ? SALDO_MASCARA : f(d.entro)}</p>
-          ${entro}
+        <li class="ana-esencial__respuesta ana-esencial__respuesta--entro">
+          <h3 class="ana-esencial__pregunta">Te entró</h3>
+          <p class="ana-esencial__cifra">${grande(d.entro)}</p>
+          <p class="ana-esencial__nota">${d.cuantosIngresos > 0 ? `${_cuantos(d.cuantosIngresos, 'ingreso', 'ingresos')}.` : 'Aún no anotas ingresos.'}</p>
         </li>
-        <li class="ana-esencial__respuesta">
-          <h3 class="ana-esencial__pregunta">¿Cuánto gastaste?</h3>
-          <p class="ana-esencial__cifra">${oculto ? SALDO_MASCARA : f(d.gastaste)}</p>
-          <p class="ana-esencial__nota">${d.cuantosGastos > 0 ? `En ${_cuantos(d.cuantosGastos, 'gasto', 'gastos')}.` : 'Aún no anotas gastos este mes.'}</p>
+        <li class="ana-esencial__respuesta ana-esencial__respuesta--salio">
+          <h3 class="ana-esencial__pregunta">Salió</h3>
+          <p class="ana-esencial__cifra">${grande(d.salio)}</p>
+          <p class="ana-esencial__nota">${d.cuantos > 0 ? `${_cuantos(d.cuantos, 'gasto o pago', 'gastos y pagos')}.` : 'Aún no anotas gastos.'}</p>
         </li>
-        <li class="ana-esencial__respuesta">
-          <h3 class="ana-esencial__pregunta">¿En qué se fue?</h3>
-          ${enQue}
+        <li class="ana-esencial__respuesta ana-esencial__respuesta--queda${falta ? ' ana-esencial__respuesta--falta' : ''}">
+          <h3 class="ana-esencial__pregunta">${falta ? 'Te faltó' : 'Te queda'}</h3>
+          ${queda}
         </li>
       </ol>
-      ${balance ? `<p class="ana-esencial__balance">${balance}</p>` : ''}
+      <section class="ana-esencial__bloque" aria-labelledby="ana-esencial-enque">
+        <h3 class="ana-esencial__pregunta" id="ana-esencial-enque">¿En qué se fue?</h3>
+        ${enQue}
+      </section>
+      ${_htmlConsejos(consejos, m)}
       ${_htmlVerCompleto()}
     </section>`;
 }
@@ -165,6 +249,6 @@ export function htmlVolverAEsencial() {
   return `
     <div class="ana-esencial__volver" role="note">
       <span>Estás viendo el análisis completo.</span>
-      <button type="button" class="ana-esencial__enlace" data-action="analisis-ver-esencial">Volver a tu mes en tres respuestas</button>
+      <button type="button" class="ana-esencial__enlace" data-action="analisis-ver-esencial">Volver a lo sencillo</button>
     </div>`;
 }
