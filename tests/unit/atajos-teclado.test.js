@@ -46,11 +46,24 @@ describe('atajos de teclado de escritorio (INT.1h)', () => {
     expect(abrir).not.toHaveBeenCalled();
   });
 
-  it('con S.config.atajosTeclado en false, ? no abre el modal', () => {
+  it('con S.config.atajosTeclado en false, ? sigue abriendo la lista con el interruptor apagado (ADR 265)', () => {
+    document.getElementById('modal-atajos').innerHTML = '<input id="toggle-atajos" type="checkbox" data-action="toggle-atajos" checked />';
     S.config.atajosTeclado = false;
     disparar('?');
     const overlay = document.getElementById('modal-atajos');
-    expect(overlay.hasAttribute('data-open')).toBe(false);
+    expect(overlay.hasAttribute('data-open')).toBe(true);
+    expect(document.getElementById('toggle-atajos').checked).toBe(false);
+  });
+
+  it('el interruptor de la lista enciende y apaga los atajos (ADR 265)', async () => {
+    document.body.insertAdjacentHTML('beforeend', '<input id="toggle-atajos" type="checkbox" data-action="toggle-atajos" />');
+    const interruptor = document.getElementById('toggle-atajos');
+    interruptor.click();
+    expect(S.config.atajosTeclado).toBe(true);
+    await new Promise(r => setTimeout(r, 0));
+    expect(interruptor.checked).toBe(true);
+    interruptor.click();
+    expect(S.config.atajosTeclado).toBe(false);
   });
 
   it('escribiendo en un input, N no dispara la accion (no choca con escritura)', () => {

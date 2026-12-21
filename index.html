@@ -2341,9 +2341,9 @@
     </div>
   </div>
 
-  <!-- Modal: Atajos de teclado (INT.1h, escritorio). Contenido estatico,
-       sin JS propio: la abre "?" (actions.js _handleKeydown) o el enlace de
-       Ajustes. Interruptor de Ajustes (WCAG 2.1.4) apaga N/G/? sin tocar Esc. -->
+  <!-- Modal: Atajos de teclado (INT.1h, escritorio). La abre "?"
+       (actions.js _handleKeydown). ADR 265: el interruptor (WCAG 2.1.4) vive
+       aca y no en Ajustes; apaga N y G, y "?" sigue abriendo esta lista. -->
   <div class="modal-overlay" id="modal-atajos"
        role="dialog" aria-modal="true"
        aria-labelledby="modal-atajos-title" aria-hidden="true">
@@ -2374,9 +2374,14 @@
             <dd>Cerrar la ventana abierta</dd>
           </div>
         </dl>
-        <p class="form-hint">
-          Se apagan desde Ajustes → La app → Atajos de teclado.
-        </p>
+        <label class="config-toggle" for="toggle-atajos">
+          <span class="toggle">
+            <input id="toggle-atajos" type="checkbox" role="switch"
+                   data-action="toggle-atajos" checked />
+            <span class="toggle__track" aria-hidden="true"></span>
+          </span>
+          <span class="config-toggle__label">Usar N y G</span>
+        </label>
       </div>
     </div>
   </div>

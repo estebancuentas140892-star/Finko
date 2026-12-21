@@ -208,18 +208,6 @@
   color: var(--fk-text-secondary);
 }
 
-.compartir-finko__destinos {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--fk-space-2);
-  max-width: 480px; /* en escritorio, del ancho de dos botones y no de la tarjeta */
-}
-
-.compartir-finko__destino {
-  justify-content: center;
-  min-width: 0;
-}
-
 /* Form de perfil */
 .config-form {
   display: flex;
@@ -349,14 +337,6 @@
   min-width: 160px;
 }
 
-/* D4: los atajos solo existen con mouse o trackpad (ui/actions.js), y su
-   interruptor se ve con la misma condición, en todos los anchos. */
-@media not all and (any-pointer: fine) {
-  .config-section--atajos {
-    display: none;
-  }
-}
-
 /* Fila del botón de guardar + la confirmación visible (B12/R14). El chip
    verde es el mismo `.chip-success` de atoms.css; nace apagado y
    `config/index.js` lo enciende unos segundos tras persistir. `.chip`
@@ -426,44 +406,6 @@
 .config-toggle__label {
   font-size: var(--fk-text-sm);
   font-weight: var(--fk-font-medium);
-  color: var(--fk-text-primary);
-}
-
-/* Tamaño de la letra (MEJ.3a, ADR 229 D1): los cuatro tamaños en dos
-   filas, que caben a 320 px con la letra al 130 %, y una muestra que
-   crece con ellos. */
-.config-letra {
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-/* Le gana a las tres columnas de `.familia-segmento` (nino.css va después). */
-.config-letra .config-letra__opciones {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.config-letra__muestra {
-  display: flex;
-  flex-direction: column;
-  gap: var(--fk-space-1);
-  margin-top: var(--fk-space-3);
-  padding: var(--fk-space-3) var(--fk-space-4);
-  border-radius: var(--fk-radius-md);
-  background: var(--fk-bg-elevated);
-}
-
-.config-letra__muestra-t {
-  font-size: var(--fk-text-sm);
-  color: var(--fk-text-secondary);
-}
-
-.config-letra__muestra-cifra {
-  font-family: var(--fk-font-mono);
-  font-size: var(--fk-text-2xl);
-  font-weight: var(--fk-font-bold);
-  font-variant-numeric: tabular-nums;
   color: var(--fk-text-primary);
 }
 

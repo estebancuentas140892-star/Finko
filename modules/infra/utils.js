@@ -4,10 +4,10 @@
  * Reglas:
  * - Sin DOM.
  * - Todas las funciones son puras o tienen efectos acotados y documentados.
- * - CEN.1 (ADR 221): `f()` lee `S.config.centavos` (Configuración).
+ * - CEN.1 (ADR 221): `f()` lee `centavosActivos()` (el interruptor y el nivel, ADR 265).
  */
 
-import { S } from '../core/state.js';
+import { centavosActivos } from './nivel.js';
 
 // ── ESCAPE HTML ──────────────────────────────────────────────────
 
@@ -52,7 +52,7 @@ export function f(monto) {
  * @returns {number}
  */
 export function centavosDe(monto) {
-  if (S.config?.centavos !== true) return 0;
+  if (!centavosActivos()) return 0;
   const n = Math.abs(Number(monto));
   if (!Number.isFinite(n)) return 0;
   // 5000,996 se redondea a 500100 centavos: $5.001, sin centavos que decir.

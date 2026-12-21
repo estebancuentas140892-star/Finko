@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(config): Ajustes, solo lo que sirve · 2026-12-21
+
+[ADR 265](DECISIONS/265-ajustes-solo-lo-que-sirve.md) (retira el 229 D1-D2; extiende el 230); ficha [`contexto/configuracion.md`](contexto/configuracion.md). SW v1028. Pedido directo.
+
+- Salen Apariencia (el tema tiene su botón arriba), "Tamaño de la letra" con su muestra "Tu dinero disponible hoy" y el bloque de atajos. Un `fk_letra` guardado se borra al arrancar.
+- Centavos va en Tu perfil y, como Impuestos, solo desde Intermedio: `centavosActivos()` deja todo redondeado en Principiante sin cambiar el dato.
+- Respaldo: guardar, restaurar y borrar. El CSV y el informe salen de Ajustes (el informe sigue en Análisis); el código del CSV queda sin botón.
+- "Tus categorías" sale solo con alguna propia; Comparte Finko es un botón (sin hoja del sistema, copia el enlace); "Acerca de Finko" dice la versión con su número y trae "Buscar actualización".
+- El interruptor de los atajos vive en la lista que abre "?", que se abre siempre.
+
 ### feat(documentos): Finko lee el extracto del banco · 2026-12-21
 
 [ADR 264](DECISIONS/264-leer-el-extracto-del-banco.md) (saca HF.4d de NUBE.4 y extiende el 091 P4 a `IngresoPuntual`); ficha [`contexto/documentos.md`](contexto/documentos.md). SW v1027. Pedido directo.

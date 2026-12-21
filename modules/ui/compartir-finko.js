@@ -2,13 +2,10 @@
  * compartir-finko.js - "Comparte Finko": recomendar la app a alguien
  * (Etapa 1, [ADR 226](../../docs/DECISIONS/226-proteger-y-arrancar-bien.md) D4).
  *
- * Qué hace:
- * 1. Con la Web Share API (Android, iPhone, Chrome de escritorio), "Compartir"
- *    abre la hoja del sistema: WhatsApp, Telegram, correo y lo demás que la
- *    persona tenga instalado, en un toque.
- * 2. Sin ella (Firefox de escritorio, navegadores viejos), los mismos
- *    destinos quedan a la vista como enlaces: WhatsApp, Telegram, correo y
- *    "Copiar enlace".
+ * Qué hace (ADR 265): un solo botón, "Compartir". Abre la hoja del sistema
+ * (Android, iPhone, Chrome de escritorio) y la persona elige dónde: WhatsApp,
+ * Telegram, correo o lo que tenga instalado. Sin esa hoja (Firefox de
+ * escritorio, navegadores viejos), copia el enlace y lo dice.
  *
  * Lo que se comparte es el enlace de la app y una frase fija. Nunca un dato
  * de la persona: ni su nombre, ni cifras, ni nada de `S`. El enlace sale del
@@ -20,16 +17,12 @@
 import { icon } from '../infra/icons.js';
 import { htmlTinoSol } from '../infra/ilustraciones.js';
 import { copiarTexto } from '../infra/portapapeles.js';
-import { esc } from '../infra/utils.js';
 import { registrarAccion } from './actions.js';
 import { mostrarToast } from './toast.js';
 
 /** La frase que acompaña el enlace. Sin datos de la persona. */
 export const TEXTO_COMPARTIR =
   'Te recomiendo Finko: una app gratis para organizar tu dinero, tus gastos y tus deudas. No necesitas crear una cuenta.';
-
-/** Asunto del correo. */
-const ASUNTO_CORREO = 'Te recomiendo Finko';
 
 // ── PURAS ────────────────────────────────────────────────────────
 
@@ -41,22 +34,6 @@ const ASUNTO_CORREO = 'Te recomiendo Finko';
  */
 export function enlaceFinko(origen) {
   return `${String(origen ?? '').replace(/\/+$/, '')}/`;
-}
-
-/**
- * Los enlaces de cada destino, para cuando no hay hoja del sistema.
- *
- * @param {string} texto
- * @param {string} url
- * @returns {{ whatsapp: string, telegram: string, correo: string }}
- */
-export function enlacesCompartir(texto, url) {
-  const juntos = encodeURIComponent(`${texto} ${url}`);
-  return {
-    whatsapp: `https://wa.me/?text=${juntos}`,
-    telegram: `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(texto)}`,
-    correo: `mailto:?subject=${encodeURIComponent(ASUNTO_CORREO)}&body=${juntos}`,
-  };
 }
 
 /**
@@ -72,14 +49,11 @@ export function puedeCompartir(nav = globalThis.navigator) {
 /**
  * El bloque "Comparte Finko" de Ajustes. Abre con su `<h2>` y cierra con
  * `</section>`, como todo bloque de Ajustes, así en móvil es una fila más.
+ * ADR 265: solo el botón; dónde compartir lo elige la persona.
  *
- * @param {{ puede: boolean, url: string }} d
  * @returns {string}
  */
-export function htmlCompartirFinko({ puede, url }) {
-  const e = enlacesCompartir(TEXTO_COMPARTIR, url);
-  const destino = (href, texto) => `
-        <a class="btn btn-secondary compartir-finko__destino" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${texto}</a>`;
+export function htmlCompartirFinko() {
   return `
     <section class="config-section" aria-labelledby="config-compartir-title">
       <h2 class="config-section__title" id="config-compartir-title">Comparte Finko</h2>
@@ -87,15 +61,9 @@ export function htmlCompartirFinko({ puede, url }) {
         ${htmlTinoSol('compartir', { tamano: 88 })}
         <p class="compartir-finko__txt">¿Conoces a alguien a quien le sirva? Mándale el enlace. Solo se comparte la app: nada de tus datos.</p>
       </div>
-      ${puede ? `<button type="button" class="btn btn-primary compartir-finko__principal" data-action="compartir-finko">
+      <button type="button" class="btn btn-primary compartir-finko__principal" data-action="compartir-finko">
         ${icon('compartir', 'icon icon--sm')}<span>Compartir</span>
-      </button>` : ''}
-      <div class="compartir-finko__destinos" role="group" aria-label="${puede ? 'Otras formas de compartir' : 'Compartir por'}">
-        ${destino(e.whatsapp, 'WhatsApp')}
-        ${destino(e.telegram, 'Telegram')}
-        ${destino(e.correo, 'Correo')}
-        <button type="button" class="btn btn-secondary compartir-finko__destino" data-action="copiar-enlace-finko">Copiar enlace</button>
-      </div>
+      </button>
     </section>`;
 }
 
@@ -135,5 +103,4 @@ export async function compartirFinko() {
 /** Se llama una vez desde bootstrap.js. */
 export function initCompartirFinko() {
   registrarAccion('compartir-finko', () => { compartirFinko(); });
-  registrarAccion('copiar-enlace-finko', () => { _copiarEnlace(); });
 }

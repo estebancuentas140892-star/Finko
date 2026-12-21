@@ -80,6 +80,11 @@ const _IDS = new Set(NIVELES.map(n => n.id));
  *   D15): el dinero de hoy menos lo que falta pagar del mes.
  * - `deuda-primero`: en Deudas, qué deuda atender primero dicho en una frase
  *   (NIV.2c, D15). Es lo que Principiante ve en lugar del simulador.
+ * - `impuestos`: el bloque Impuestos de Ajustes, el perfil fiscal y los
+ *   datos de renta (ADR 265). Su lectura, la renta de Análisis, ya era de
+ *   `analisis-completo`. Lo guardado se conserva.
+ * - `centavos`: ver y escribir centavos (ADR 265). Principiante ve todo
+ *   redondeado aunque el interruptor esté encendido: `centavosActivos()`.
  *
  * @type {Readonly<Record<string, readonly string[]>>}
  */
@@ -92,6 +97,8 @@ const _PIEZAS = Object.freeze({
   'consejos': Object.freeze(['principiante', 'intermedio']),
   'puedes-gastar': Object.freeze(['principiante']),
   'deuda-primero': Object.freeze(['principiante']),
+  'impuestos': Object.freeze(['intermedio', 'avanzado']),
+  'centavos': Object.freeze(['intermedio', 'avanzado']),
 });
 
 /**
@@ -171,6 +178,17 @@ export function seMuestra(pieza, state = S) {
 export function seOfreceLugar(lugar, state = S) {
   const pieza = _PIEZA_DE_LUGAR[lugar];
   return pieza ? seMuestra(pieza, state) : true;
+}
+
+/**
+ * ¿Se ven y se escriben centavos? (CEN.1, ADR 221 y ADR 265). El interruptor
+ * de Ajustes encendido y un nivel que los ve. El dato guardado no cambia al
+ * pasar a Principiante: vuelve a valer al subir de nivel.
+ * @param {{ centavos?: unknown, nivel?: unknown } | undefined | null} [config]
+ * @returns {boolean}
+ */
+export function centavosActivos(config = S.config) {
+  return config?.centavos === true && ve('centavos', nivelActual(config));
 }
 
 /**
