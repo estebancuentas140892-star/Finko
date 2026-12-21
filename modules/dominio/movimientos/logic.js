@@ -237,6 +237,8 @@ export function movimientosDesdeIngresosPuntuales(ingresosPuntuales) {
     dominio:     'ingresos',
     // MOV.4 (ADR 200 D4): "Ingreso · Salario" en la fila y en la búsqueda.
     categoriaIngreso: i.categoria ?? null,
+    // ADR 264 D4: lo que entró según el extracto del banco no movió la cuenta.
+    ...(i.sinEfectoSaldo ? { sinEfectoSaldo: true } : {}),
   }));
 }
 
@@ -507,7 +509,8 @@ export function movimientosDesdeAjustes(ajustes) {
  * Lo que las filas dicen que le pasó a una cuenta (R-HF2, ADR 143 D1): entra
  * suma, sale resta; una transferencia resta del origen lo enviado más su
  * 4x1000 y suma al destino lo que llegó. Un gasto importado (`sinEfectoSaldo`,
- * HF.0c) no movió la cuenta y no cuenta. Pura.
+ * HF.0c) no movió la cuenta y no cuenta, ni un ingreso del extracto (ADR 264).
+ * Pura.
  *
  * El saldo de hoy de una cuenta es su saldo de apertura más este número.
  *

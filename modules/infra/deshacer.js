@@ -202,7 +202,8 @@ function _planIngreso(estado, ingreso) {
     nombre: ingreso.descripcion?.trim() || 'Ingreso',
     monto,
     registros: [{ coleccion: 'ingresosPuntuales', id: ingreso.id }],
-    cuentas: _cuentasExistentes(estado, ingreso.cuentaId && monto ? { [ingreso.cuentaId]: -monto } : {}),
+    // ADR 264 D4: el ingreso del extracto nunca sumó a la cuenta; quitarlo no le resta.
+    cuentas: _cuentasExistentes(estado, ingreso.cuentaId && monto && ingreso.sinEfectoSaldo !== true ? { [ingreso.cuentaId]: -monto } : {}),
     deudas: {},
     cuotas: {},
     pendientes: [],

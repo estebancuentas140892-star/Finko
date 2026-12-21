@@ -60,6 +60,13 @@ export const RUTAS_LECTOR = Object.freeze({
 export const MAX_BYTES = 15 * 1024 * 1024;
 /** Páginas de un PDF que se leen: un recibo o una factura caben en pocas. */
 export const MAX_PAGINAS_PDF = 3;
+
+/**
+ * Hasta cuántas páginas se leen las filas de un PDF con texto: un extracto
+ * del banco (ADR 264) trae los movimientos de varios meses. Sacar el texto
+ * de una página es rápido; solo se dibuja la primera.
+ */
+export const MAX_PAGINAS_EXTRACTO = 40;
 /** Tiempo máximo de lectura de una página antes de rendirse. */
 export const TIEMPO_MAXIMO_MS = 90_000;
 /** LEC.8: si la IA no contesta en este tiempo, lee Tesseract. */
@@ -118,29 +125,42 @@ export function nombreParaGuardar(nombre, extension) {
 }
 
 /**
- * Arma las líneas de una página de PDF a partir de los trozos de texto de
+ * Arma las filas de una página de PDF a partir de los trozos de texto de
  * pdf.js. Un PDF no guarda líneas: guarda trozos con su posición. Los que
- * comparten altura son una línea (el rótulo "TOTAL" y su valor, aunque estén
- * en columnas distintas); se ordenan de arriba abajo y de izquierda a derecha.
+ * comparten altura son una fila (el rótulo "TOTAL" y su valor, aunque estén
+ * en columnas distintas); se ordenan de arriba abajo y cada fila de izquierda
+ * a derecha. Cada trozo conserva su `x`: el extracto del banco (ADR 264) la
+ * usa para saber qué texto sigue en la misma columna en la fila de abajo.
+ *
+ * @param {Array<{ str?: string, transform?: number[], height?: number }>} items
+ * @returns {Array<Array<{ texto: string, x: number }>>}
+ */
+export function filasDeTextoPdf(items) {
+  const trozos = (Array.isArray(items) ? items : [])
+    .filter(it => it && typeof it.str === 'string' && it.str.trim() !== '' && Array.isArray(it.transform))
+    .map(it => ({ texto: it.str.trim().replace(/\s+/g, ' '), x: Number(it.transform[4]) || 0, y: Number(it.transform[5]) || 0, alto: Math.abs(Number(it.height) || Number(it.transform[3]) || 8) }))
+    .sort((a, b) => b.y - a.y || a.x - b.x);
+  const filas = [];
+  for (const t of trozos) {
+    const ultima = filas.at(-1);
+    if (ultima && Math.abs(ultima.y - t.y) <= Math.max(2, Math.min(ultima.alto, t.alto) * 0.5)) {
+      ultima.trozos.push(t);
+    } else {
+      filas.push({ y: t.y, alto: t.alto, trozos: [t] });
+    }
+  }
+  return filas.map(l => l.trozos.sort((a, b) => a.x - b.x).map(t => ({ texto: t.texto, x: Math.round(t.x) })));
+}
+
+/**
+ * Las líneas de texto de una página de PDF: cada fila de `filasDeTextoPdf()`
+ * con sus trozos unidos por un espacio.
  *
  * @param {Array<{ str?: string, transform?: number[], height?: number }>} items
  * @returns {string[]}
  */
 export function lineasDeTextoPdf(items) {
-  const trozos = (Array.isArray(items) ? items : [])
-    .filter(it => it && typeof it.str === 'string' && it.str.trim() !== '' && Array.isArray(it.transform))
-    .map(it => ({ texto: it.str.trim(), x: Number(it.transform[4]) || 0, y: Number(it.transform[5]) || 0, alto: Math.abs(Number(it.height) || Number(it.transform[3]) || 8) }))
-    .sort((a, b) => b.y - a.y || a.x - b.x);
-  const lineas = [];
-  for (const t of trozos) {
-    const ultima = lineas.at(-1);
-    if (ultima && Math.abs(ultima.y - t.y) <= Math.max(2, Math.min(ultima.alto, t.alto) * 0.5)) {
-      ultima.trozos.push(t);
-    } else {
-      lineas.push({ y: t.y, alto: t.alto, trozos: [t] });
-    }
-  }
-  return lineas.map(l => l.trozos.sort((a, b) => a.x - b.x).map(t => t.texto).join(' ').replace(/\s+/g, ' ').trim());
+  return filasDeTextoPdf(items).map(f => f.map(t => t.texto).join(' ').replace(/\s+/g, ' ').trim());
 }
 
 /**
@@ -583,10 +603,14 @@ async function _leerPdf(archivo, alProgreso, senal) {
   try {
     const paginas = Math.min(doc.numPages, MAX_PAGINAS_PDF);
     const textos = [];
-    for (let n = 1; n <= paginas; n++) {
+    const filas = [];
+    for (let n = 1; n <= Math.min(doc.numPages, MAX_PAGINAS_EXTRACTO); n++) {
+      if (senal?.aborted) throw new ErrorLector('cancelado');
       const pagina = await doc.getPage(n);
       const contenido = await pagina.getTextContent();
-      textos.push(lineasDeTextoPdf(contenido.items).join('\n'));
+      const deLaPagina = filasDeTextoPdf(contenido.items);
+      filas.push(...deLaPagina);
+      if (n <= paginas) textos.push(deLaPagina.map(f => f.map(t => t.texto).join(' ')).join('\n'));
     }
     const texto = textos.join('\n\n').trim();
     const primera = await _dibujarPagina(await doc.getPage(1));
@@ -595,7 +619,7 @@ async function _leerPdf(archivo, alProgreso, senal) {
     try {
       const qr = await _buscarQr(primera);
       if (caracteresUtiles(texto) >= MIN_CARACTERES_PDF) {
-        return { fuente: 'pdf-texto', texto, confianza: null, qr, vista, calidad: null, paginas };
+        return { fuente: 'pdf-texto', texto, confianza: null, qr, vista, calidad: null, paginas, filas };
       }
       // PDF escaneado: sus páginas van al OCR, la primera ya dibujada.
       const lecturas = [];

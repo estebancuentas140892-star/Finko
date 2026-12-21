@@ -36,7 +36,7 @@ import { desdeMiles } from '../../infra/miles.js';
 import { S, EventBus } from '../../core/state.js';
 import { TARJETA_PREFIJO } from '../../core/constants.js';
 import { marcaPorId, resolverMarca } from '../../infra/marcas.js';
-import { genId } from '../../infra/crud.js';
+import { genId, guardar, eliminar } from '../../infra/crud.js';
 import { mostrarToast } from '../../ui/toast.js';
 import { copiarTexto } from '../../infra/portapapeles.js';
 import { destinosAbono, destinosPagoFijo } from '../../ui/registrar.js';
@@ -48,7 +48,7 @@ import {
   htmlErrorEscaner, textoDeProgreso, porcentajeDeProgreso, htmlPegarMensaje, htmlResultadoMensaje,
   htmlDictar, htmlResultadoDictado, htmlFranjaDicho, DICTAR_SEGUN, htmlAntesDeDictar, PREGUNTA_ANTES,
   htmlBotonDocumentos, htmlAvisoGuardar, htmlGuardado, htmlDocumentos, htmlDocumento, datosParaGuardar, nombreDelDocumento,
-  htmlDocumentoAusente, MENSAJES_GUARDAR,
+  htmlDocumentoAusente, MENSAJES_GUARDAR, htmlExtracto, textoAgregarExtracto,
 } from './view.js';
 
 /** @type {AbortController|null} */
@@ -117,6 +117,21 @@ function _cargarApartado() {
   return _apartado;
 }
 
+/** @type {Promise<typeof import('./extracto.js')>|null} */
+let _extractoMod = null;
+/**
+ * El extracto del banco abierto (ADR 264): lo leído, lo que ya está en Finko,
+ * lo marcado y la cuenta elegida.
+ * @type {{ extracto: import('./extracto.js').Extracto, ya: Set<number>, marcados: Set<number>, cuentaId: string|null, mod: typeof import('./extracto.js') }|null}
+ */
+let _extracto = null;
+
+function _cargarExtracto() {
+  _extractoMod ??= import('./extracto.js');
+  _extractoMod.catch(() => { _extractoMod = null; });
+  return _extractoMod;
+}
+
 function _cargarMensajes() {
   _mensajes ??= import('./mensajes.js');
   _mensajes.catch(() => { _mensajes = null; });
@@ -130,6 +145,7 @@ function _cancelar() {
   _controlador?.abort();
   _controlador = null;
   _ultimo = null;
+  _extracto = null;
   _soltarDescarga();
 }
 
@@ -496,6 +512,13 @@ async function _leer(archivo) {
       alProgreso: p => { if (turno === _turno) _pintarProgreso(p); },
     });
     if (turno !== _turno) return;
+    // ADR 264: un PDF con la tabla de movimientos es el extracto del banco.
+    if (lectura.filas?.length) {
+      const mod = await _cargarExtracto();
+      if (turno !== _turno) return;
+      const extracto = mod.leerExtracto(lectura.filas, { hoy: hoy(), gastos: S.gastos ?? [] });
+      if (extracto) { _abrirExtracto(mod, extracto); return; }
+    }
     const interpretacion = logica.interpretarDocumento({ texto: lectura.texto, qr: lectura.qr, fuente: lectura.fuente, hoy: hoy() });
     const propuesta = logica.propuestaDeGasto(interpretacion, hoy());
     // DIC.3 (ADR 243 D4): lo leído también puede ser un gasto fijo nuevo.
@@ -520,6 +543,74 @@ async function _leer(archivo) {
   } finally {
     if (turno === _turno) _controlador = null;
   }
+}
+
+// ── EL EXTRACTO DEL BANCO (ADR 264) ──────────────────────────────
+
+const _cuentasDelExtracto = () => (S.cuentas ?? []).filter(c => c?.activa !== false);
+
+function _abrirExtracto(mod, extracto) {
+  const cuentas = _cuentasDelExtracto();
+  const ya = mod.yaAnotados(extracto.movimientos, { gastos: S.gastos ?? [], ingresosPuntuales: S.ingresosPuntuales ?? [] });
+  const marcados = new Set(extracto.movimientos
+    .filter(m => mod.vieneMarcado(m, ya) && (m.sentido === 'sale' || cuentas.length))
+    .map(m => m.n));
+  _extracto = { extracto, ya, marcados, cuentaId: mod.cuentaDelExtracto(extracto, cuentas), mod };
+  _pintarExtracto();
+  const n = extracto.movimientos.length;
+  announce(`Listo. Finko encontró ${n} movimiento${n === 1 ? '' : 's'} en el extracto.`);
+}
+
+function _pintarExtracto() {
+  if (!_extracto) return;
+  _pintar(htmlExtracto({ ..._extracto, cuentas: _cuentasDelExtracto() }));
+}
+
+/** El botón de agregar dice cuántos hay marcados. */
+function _contarMarcados() {
+  const boton = _cuerpo()?.querySelector('[data-action="extracto-agregar"]');
+  if (!boton || !_extracto) return;
+  const n = _extracto.marcados.size;
+  boton.disabled = n === 0;
+  const texto = boton.querySelector('[data-extracto-agregar-texto]');
+  if (texto) texto.textContent = textoAgregarExtracto(n);
+}
+
+function _agregarExtracto() {
+  if (!_extracto || !_extracto.marcados.size) return;
+  const { extracto, marcados, cuentaId, mod } = _extracto;
+  if (_cuentasDelExtracto().length && !cuentaId) {
+    const select = _cuerpo()?.querySelector('[data-extracto-cuenta]');
+    select?.setAttribute('aria-invalid', 'true');
+    select?.focus();
+    announce('Elige de cuál de tus cuentas es el extracto.', 'assertive');
+    return;
+  }
+  const elegidos = extracto.movimientos.filter(m => marcados.has(m.n));
+  const { gastos, ingresos } = mod.registrosDelExtracto(elegidos, cuentaId);
+  const hechos = [
+    ...gastos.map(g => ({ coleccion: 'gastos', id: guardar('gastos', g).id })),
+    ...ingresos.map(i => ({ coleccion: 'ingresosPuntuales', id: guardar('ingresosPuntuales', i).id })),
+  ];
+  _extracto = null;
+  const overlay = _overlay();
+  if (overlay) cerrarModal(overlay);
+  const partes = [
+    gastos.length ? `${gastos.length} gasto${gastos.length === 1 ? '' : 's'}` : '',
+    ingresos.length ? `${ingresos.length} ingreso${ingresos.length === 1 ? '' : 's'}` : '',
+  ].filter(Boolean).join(' y ');
+  mostrarToast({
+    titulo: `Agregaste ${partes} del extracto`,
+    detalle: 'El saldo de tus cuentas no cambió: el banco ya lo había descontado o sumado.',
+    accion: {
+      texto: 'Deshacer',
+      alTocar: () => {
+        for (const h of hechos) eliminar(h.coleccion, h.id);
+        announce('Listo: lo del extracto no quedó anotado.');
+      },
+    },
+  });
+  announce(`Agregaste ${partes} del extracto.`);
 }
 
 // ── GUARDAR EN EL TELÉFONO (LEC.5a, ADR 228 D10) ─────────────────
@@ -1097,6 +1188,7 @@ export function initDocumentos() {
   registrarAccion('escanear-elegir-fijo', _elegirFijo);
   registrarAccion('escanear-revisar-fijo', _revisarFijo);
   registrarAccion('escanear-guardar', _guardar);
+  registrarAccion('extracto-agregar', _agregarExtracto);
   registrarAccion('escanear-documentos', _verDocumentos);
   registrarAccion('escanear-ver-documento', _verDocumento);
   registrarAccion('escanear-borrar-documento', _borrarDocumento);
@@ -1147,6 +1239,15 @@ export function initDocumentos() {
     if (input?.matches?.('input[type="file"][data-escaner-input]')) _leer(input.files?.[0] ?? null);
     if (input?.matches?.('[data-escaner-guardar-al-registrar]') && _ultimo) _ultimo.guardarAlRegistrar = input.checked;
     if (input?.matches?.('[data-escaner-cambio-otra-cuenta]') && _ultimo) _ultimo.cambioAOtraCuenta = input.checked;
+    if (input?.matches?.('[data-extracto-mov]') && _extracto) {
+      const n = Number(input.dataset.extractoMov);
+      if (input.checked) _extracto.marcados.add(n); else _extracto.marcados.delete(n);
+      _contarMarcados();
+    }
+    if (input?.matches?.('[data-extracto-cuenta]') && _extracto) {
+      _extracto.cuentaId = input.value || null;
+      input.removeAttribute('aria-invalid');
+    }
   });
   overlay.addEventListener('submit', (e) => {
     const form = e.target?.closest?.('form[data-escaner-editar]');

@@ -137,6 +137,10 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  *                                          un ingreso fijo, mismo criterio que
  *                                          `Gasto.compromisoId` (ADR 002). Ausente = entrada
  *                                          manual, la mayoría hoy.
+ * @property {boolean}     [sinEfectoSaldo] ADR 264 D4: entró por el extracto del banco
+ *                                          y registra historia que el saldo de la cuenta
+ *                                          ya refleja: crearlo o quitarlo no la toca.
+ *                                          Mismo criterio que `Gasto.sinEfectoSaldo`.
  * @property {'distribucion'} [origen]     Opcional (HF.1d-2, ADR 143 D6). Lo escribió
  *                                          "Distribuir mi ingreso" al acreditar el cobro:
  *                                          la hoja de créditos automáticos lo descarta por
