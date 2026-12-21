@@ -523,6 +523,8 @@ function _htmlRegistrarGasto(p, { cuentas = 0, cambioAOtraCuenta = false, primar
     p.caracter ? `data-caracter="${esc(p.caracter)}"` : '',
     p.aLaFactura ? 'data-a-la-factura' : (p.revisarMonto ? 'data-revisar-monto' : ''),
     cambio ? `data-cambio="${esc(String(p.cambio))}"` : '',
+    // ADR 258 D3: lo de la factura que la persona usa (hora, pagaste, número, NIT).
+    ...Object.entries(p.compra ?? {}).map(([k, v]) => `data-compra-${k}="${esc(String(v))}"`),
   ].filter(Boolean).join(' ');
   return `${cambio ? htmlCasillaCambio(p.cambio, cambioAOtraCuenta) : ''}
         <button class="btn ${primario ? 'btn-primary' : 'btn-secondary'} escaner__boton" type="button" data-action="registrar-abrir" data-target-action="nuevo-gasto" data-escaner-registra ${datos}>

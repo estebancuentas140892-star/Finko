@@ -1084,5 +1084,30 @@ export function propuestaDeGasto(interp, hoy = '') {
     revisarMonto: interp.total.confianza !== 'alta',
     // LEC.7: el cambio que se puede pasar a otra cuenta después del gasto.
     cambio: interp.cambio?.valor > 0 ? interp.cambio.valor : null,
+    compra: _compraDelRecibo(interp, segura),
   };
+}
+
+/**
+ * ADR 258 D3: lo que la factura del gasto muestra del recibo: la hora, con
+ * cuánto se pagó en efectivo, el número de la factura y el NIT del lugar.
+ * Solo lo seguro; lo demás queda en el documento guardado.
+ * @param {Interpretacion} interp
+ * @param {(c: Campo|null) => any} segura
+ * @returns {{ hora?: string, pagaste?: number, factura?: string, nit?: string }}
+ */
+function _compraDelRecibo(interp, segura) {
+  const compra = {};
+  const hora = segura(interp.hora);
+  if (/^\d{2}:\d{2}$/.test(hora)) compra.hora = hora;
+  const total = interp.total.valor;
+  const pagaste = Number(segura(interp.entregado)) || (Number(segura(interp.cambio)) > 0 ? total + Number(interp.cambio.valor) : 0);
+  if (pagaste >= total && pagaste > 0) compra.pagaste = pagaste;
+  if (interp.tipo !== 'comprobante') {
+    const factura = String(segura(interp.numero) ?? '').trim().slice(0, 40);
+    if (factura) compra.factura = factura;
+  }
+  const nit = interp.nit;
+  if (nit?.numero && nit.valido !== false) compra.nit = nit.dv ? `${nit.numero}-${nit.dv}` : nit.numero;
+  return compra;
 }

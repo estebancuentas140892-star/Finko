@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(gastos): lo que sirve de la factura (hora, pagaste con, factura y NIT) · 2026-12-21
+
+[ADR 258](DECISIONS/258-lo-que-sirve-de-la-factura.md); fichas [`contexto/gastos-registro.md`](contexto/gastos-registro.md) y [`contexto/documentos.md`](contexto/documentos.md). SW v1019. Sin migración: `Gasto.compra` es opcional.
+
+- Solo cuatro datos y solo si existen; IVA, propina y productos siguen en el documento guardado.
+- El cambio no se guarda: es `pagaste - monto` (`compraDelGasto()`, `horaDicha()` en `gastos/logic.js`).
+- El recibo manda lo seguro en `data-compra-*`; el NIT, solo si cuadra con su dígito de verificación (`_compraDelRecibo()`).
+- Al editar en el teléfono, vaciar las casillas borra `compra`; escritorio no la toca. "Repetir" no la copia.
+- Tests: 6 unitarios nuevos y 2 ajustados (`gastos`, `gastos-telefono`, `documentos-logic`), 1 E2E nuevo (`gastos-registro`).
+
 ### feat(documentos): la cuenta que cambia cada mes deja su valor nuevo · 2026-12-21
 
 [ADR 257](DECISIONS/257-la-cuenta-que-cambia-deja-su-valor-nuevo.md); ficha [`contexto/documentos.md`](contexto/documentos.md). SW v1018. Pagar la luz o el internet desde su factura dejaba el fijo con el valor viejo.

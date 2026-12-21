@@ -74,6 +74,11 @@ function _nuevoGasto(el) {
 
   // LEC.5b (ADR 232 D6): el documento del recibo escaneado viaja con el gasto.
   if (form && el?.dataset?.adjuntoId) form.dataset.adjuntoId = el.dataset.adjuntoId;
+  // ADR 258 D3: la hora, con cuánto pagaste, la factura y el NIT del recibo.
+  if (form) _marcarCompra(form, {
+    hora: el?.dataset?.compraHora, pagaste: Number(el?.dataset?.compraPagaste) || 0,
+    factura: el?.dataset?.compraFactura, nit: el?.dataset?.compraNit,
+  });
 
   // GAS.8c (ADR 182 D3): las tejas de "¿En qué gastaste hoy?" llegan con su
   // categoría marcada; el monto sigue siendo lo primero que se pide.
@@ -285,6 +290,9 @@ async function _guardarGasto() {
     // contra el gasto anterior. Maneja cambios de monto y/o de cuenta.
     const gasto = normalizarGasto(datos);
     const anterior = S.gastos.find(g => g.id === idEdit);
+    // ADR 258 D1: la factura que se vació borra sus datos; un formulario sin
+    // esos campos (escritorio) los deja como estaban.
+    if (!gasto.compra && 'compraHora' in datos && anterior?.compra) gasto.compra = null;
     // GAS.14a (ADR 189 D1): un abono no pasa de lo que se debía cuando se
     // hizo (el saldo de hoy más el abono mismo), como al crearlo. Antes se
     // acotaba en 0 en silencio y al borrarlo la deuda volvía con de más.
@@ -515,7 +523,8 @@ function _restaurarGasto(previo) {
   ));
   _aplicarDeltasADeudas(deltasPorEdicionEnDeuda(actual, previo, S.compromisos));
   _aplicarDeltasACuotaMensual(deltasPorEdicionEnCuotaMensual(actual, previo));
-  editar('gastos', previo.id, previo);
+  // ADR 258 D1: si antes no tenía datos de la factura, se quitan.
+  editar('gastos', previo.id, { compra: null, ...previo });
   renderListaGastos();
   updSaldo();
   const overlay = document.getElementById('modal-gasto');
@@ -591,6 +600,7 @@ function _editarGasto(el) {
 
   const notaEl = form.querySelector('[name="nota"]');
   if (notaEl) notaEl.value = gasto.nota ?? '';
+  _marcarCompra(form, gasto.compra);
 
   // Precargar el origen del gasto en el selector: su cuenta, o su tarjeta si
   // fue un consumo (MC.16b). Si el gasto venía sin origen (versiones previas),
@@ -692,6 +702,22 @@ function _prellenarCamposGasto(form, datos) {
   irAEtapaGasto(form, _faltaRespuesta(form) ? 'detalle' : 'revisar');
 
   form.querySelector('button[type="submit"]')?.focus();
+}
+
+/**
+ * ADR 258 D1: pone los datos de la factura en sus campos (editar, el recibo).
+ * @param {HTMLFormElement} form
+ * @param {import('../../core/state.js').Gasto['compra']|null|undefined} compra
+ */
+function _marcarCompra(form, compra) {
+  const poner = (name, valor) => {
+    const campo = form.querySelector(`[name="${name}"]`);
+    if (campo) campo.value = valor ?? '';
+  };
+  poner('compraHora', compra?.hora);
+  poner('compraPagaste', compra?.pagaste > 0 ? miles(compra.pagaste) : '');
+  poner('compraFactura', compra?.factura);
+  poner('compraNit', compra?.nit);
 }
 
 /**

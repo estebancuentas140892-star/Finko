@@ -943,6 +943,7 @@ const _PARA_PAGAR = 'Lo tienes a mano cuando vayas a pagar';
 export const PARA_QUE_SIRVE = Object.freeze({
   'Pago automático':             'Se descuenta solo de tu cuenta',
   'Nota':                        'Algo que quieras recordar',
+  'Datos de la factura':         'La hora, el cambio y el NIT',
   ...Object.fromEntries([...Object.values(DATO_PAGO_FIJO), DATO_PAGO_FIJO_OTROS]
     .filter(d => !d.cobra).map(d => [d.rotulo, _PARA_PAGAR])),
   'Para pagar':                  'Su llave o número de cuenta',

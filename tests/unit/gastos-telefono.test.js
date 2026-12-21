@@ -573,7 +573,7 @@ describe('FORM.2b - Registrar gasto por etapas en el teléfono', () => {
     tocarTeja(form, 'Café');
     const extra = form.querySelector('[data-gasto-papel-extra]');
     expect(extra.querySelector('.papel__agrega').textContent).toBe('Agrega si quieres');
-    expect(form.querySelector('#gasto-papel-nota .papel__mas-t').textContent).toBe('Nota');
+    expect(form.querySelector('#gasto-papel-nota .papel__mas-t').textContent).toMatch(/^Nota/);
     form.querySelector('#gasto-papel-nota').click();
     const mini = form.querySelector('#gasto-mini-nota');
     // "Nota", el campo y "Listo": sin la frase de ayuda.
@@ -584,7 +584,45 @@ describe('FORM.2b - Registrar gasto por etapas en el teléfono', () => {
     expect(mini.hidden).toBe(true);
     expect(form.querySelector('#gasto-papel-nota .papel__k-chico').textContent).toBe('Nota');
     expect(form.querySelector('#gasto-papel-nota .papel__v-fila').textContent).toBe('Con Ana');
-    expect(extra.querySelector('.papel__agrega')).toBeNull();
+    // ADR 258: con la nota puesta, "Agrega si quieres" ofrece solo la factura.
+    expect([...extra.querySelectorAll('.papel__mas')].map(b => b.id)).toEqual(['gasto-papel-compra']);
+  });
+
+  it('ADR 258: "Datos de la factura" pone la hora junto a la fecha, con cuánto pagaste y lo que te devolvieron, y la factura con su NIT', async () => {
+    accion('nuevo-gasto');
+    const form = document.getElementById('form-gasto');
+    tocar(form, '1'); tocar(form, '2'); tocar(form, '000');
+    form.querySelector('[data-gasto-seguir="monto"]').click();
+    elegirTeja(form, 'Mercado');
+    tocarOpcion(form, 'subcategoriaId', 'mercado-super');
+    expect(form.querySelector('#gasto-papel-compra .papel__mas-t').textContent).toMatch(/^Datos de la factura/);
+    form.querySelector('#gasto-papel-compra').click();
+    const mini = form.querySelector('#gasto-mini-compra');
+    expect(mini.hidden).toBe(false);
+    const poner = (name, valor) => {
+      const c = mini.querySelector(`[name="${name}"]`);
+      c.value = valor;
+      c.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+    poner('compraHora', '15:45');
+    poner('compraPagaste', '10.000');
+    expect(mini.querySelector('[data-compra-cambio]').textContent).toBe('Es menos que el gasto ($12.000)');
+    poner('compraPagaste', '20.000');
+    expect(mini.querySelector('[data-compra-cambio]').textContent).toBe('Te devolvieron $8.000');
+    poner('compraFactura', 'FE-77');
+    poner('compraNit', '900.123.456-8');
+    mini.querySelector('[data-mini-cerrar].btn').click();
+    expect(form.querySelector('#gasto-papel-fecha .papel__sub').textContent).toBe('3:45 p. m.');
+    expect(form.querySelector('#gasto-papel-pagaste .papel__v-fila').textContent).toBe('$20.000');
+    expect(form.querySelector('#gasto-papel-pagaste .papel__sub').textContent).toBe('Te devolvieron $8.000');
+    expect(form.querySelector('#gasto-papel-factura .papel__v-fila').textContent).toBe('N.º FE-77');
+    expect(form.querySelector('#gasto-papel-factura .papel__sub').textContent).toBe('NIT 900123456-8');
+    // Con algo de la factura puesto, ya no se ofrece: se cambia tocando su renglón.
+    expect(form.querySelector('#gasto-papel-compra')).toBeNull();
+    form.dispatchEvent(new Event('submit', { cancelable: true }));
+    await esperar();
+    const g = S.gastos.find(x => x.categoria === 'Mercado' && x.monto === 12_000);
+    expect(g?.compra).toEqual({ hora: '15:45', pagaste: 20_000, factura: 'FE-77', nit: '900123456-8' });
   });
 
   it('GAS.15f (ADR 194 D2): "¿Eliminar este gasto?" con la papelera, la tarjeta del gasto y "Eliminar gasto" a todo el ancho', async () => {
@@ -862,6 +900,18 @@ describe('FORM.2b - Registrar gasto por etapas en el teléfono', () => {
     expect(form.querySelector('[name="nota"]').value).toBe('SUPERMERCADO DE PRUEBA S.A.S');
     expect(form.querySelector('#gasto-papel-nota').getAttribute('aria-label')).toContain('SUPERMERCADO DE PRUEBA S.A.S');
     expect(S.gastos).toHaveLength(antes);
+  });
+
+  it('ADR 258 D3: el recibo llena la hora, con cuánto pagaste y la factura; nada que no traiga', () => {
+    accion('nuevo-gasto', {
+      monto: '33100', fecha: '2026-11-12', categoria: 'Mercado',
+      compraHora: '18:42', compraPagaste: '50000', compraFactura: 'FE-12345',
+    });
+    const form = document.getElementById('form-gasto');
+    expect(form.querySelector('#gasto-papel-fecha .papel__sub').textContent).toBe('6:42 p. m.');
+    expect(form.querySelector('#gasto-papel-pagaste .papel__sub').textContent).toBe('Te devolvieron $16.900');
+    expect(form.querySelector('#gasto-papel-factura .papel__v-fila').textContent).toBe('N.º FE-12345');
+    expect(form.querySelector('#gasto-papel-factura .papel__sub')).toBeNull();
   });
 
   it('LEC.4: con el total por revisar, o sin categoría, empieza por el monto ya escrito', () => {

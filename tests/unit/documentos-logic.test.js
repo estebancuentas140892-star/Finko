@@ -792,10 +792,19 @@ describe('propuestaDeGasto(): lo que el formulario de gasto recibe (LEC.4)', () 
       monto: 33100, fecha: '2026-12-15', nota: 'SUPERMERCADO DE PRUEBA S.A.S', categoria: 'Mercado', revisarMonto: false,
       // LEC.7: entregó $50.000 en efectivo.
       cambio: 16900,
+      // ADR 258 D3: lo que la factura del gasto muestra del recibo.
+      // El NIT de prueba no cuadra con su dígito de verificación: no se muestra.
+      compra: { hora: '18:42', pagaste: 50000, factura: 'FE-12345' },
     });
     expect(proponer(DROGUERIA).categoria).toBe('Salud');
     expect(proponer(RESTAURANTE).categoria).toBe('Restaurantes');
     expect(proponer(ENERGIA).categoria).toBe('Servicios públicos');
+  });
+
+  it('ADR 258 D3: el NIT que cuadra con su dígito y el pago sin "efectivo" impreso, desde el cambio', () => {
+    const recibo = SUPERMERCADO.replace('NIT 900.123.456-7', 'NIT 900.123.456-8').replace(/EFECTIVO .*\n/, '');
+    expect(proponer(recibo).compra).toMatchObject({ nit: '900123456-8', pagaste: 50000 });
+    expect(proponer('TOTAL $12.000').compra).toEqual({});
   });
 
   it('un total sin confirmar pide empezar por el monto', () => {

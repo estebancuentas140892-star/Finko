@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-21. Última tarea cerrada: la cuenta que cambia cada mes deja su valor nuevo (ADR 257).
+> Revisado: 2026-12-21. Última tarea cerrada: lo que sirve de la factura (ADR 258).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,7 +13,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7760/7760 (2026-12-21) |
+| Tests unitarios + integración | 7767/7767 (2026-12-21) |
 | Tests E2E | 998/999 (2026-12-19); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Lo que sirve de la factura - 2026-12-21**
+La factura del gasto suma la hora, con cuánto pagaste y lo que te devolvieron, y el número de factura con el NIT, solo si existen; el recibo los llena ([ADR 258](DECISIONS/258-lo-que-sirve-de-la-factura.md)). SW v1019.
 
 **La cuenta que cambia cada mes deja su valor nuevo - 2026-12-21**
 Pagar la luz, el internet o el celular desde su factura deja el fijo con el valor nuevo, con "antes y ahora" y Deshacer ([ADR 257](DECISIONS/257-la-cuenta-que-cambia-deja-su-valor-nuevo.md)). SW v1018.
@@ -36,9 +39,6 @@ Cerrar la factura de lo dicho ya no trae la colilla, y cambiar un dato de la fac
 
 **Cada casilla dice para qué sirve - 2026-12-20**
 Debajo de cada casilla opcional, una frase de para qué es; "Se cobra solo a" y "Débito automático" pasan a "Pago automático" con su interruptor ([ADR 254](DECISIONS/254-cada-casilla-dice-para-que-sirve.md)). SW v1012.
-
-**Finko llena y la persona corrige - 2026-12-20**
-El ingreso fijo y la deuda dichos salen completos (quincena = 15 y 30, sueldo el 30, cuota calculada, "Cuando pueda") y abren la factura lista ([ADR 253](DECISIONS/253-finko-llena-y-la-persona-corrige.md)). SW v1011.
 
 ---
 
