@@ -756,6 +756,37 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     // Borrar todo va aparte y al final.
     await expect(page.locator('#panel-config > .config-peligro:last-child [data-action="resetear-app"]')).toBeVisible();
   });
+  for (const ancho of [320, 360, 393]) {
+    test(`Ajustes a ${ancho} px y letra al 130 %: los niveles y los nombres caben enteros (ADR 267)`, async ({ page }) => {
+      await page.setViewportSize({ width: ancho, height: 800 });
+      await page.addInitScript(() => {
+        document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '20.8px'; });
+      });
+      await sembrar(page, estadoBase({ cuentas: CUENTAS, perfil: { nombre: 'Esteban Restrepo', smmlv: 1750905 }, config: { ultimaVersionVista: 9999, nivel: 'avanzado' } }));
+      await page.goto('/#config');
+      await expect(page.locator('.config-yo')).toBeVisible({ timeout: 10_000 });
+      const problemas = await page.evaluate(() => {
+        const mal = [];
+        for (const t of document.querySelectorAll('.config-yo__nivel span')) {
+          const a = t.getBoundingClientRect(); const c = t.parentElement.getBoundingClientRect();
+          if (a.left < c.left - 0.5 || a.right > c.right + 0.5) mal.push(`nivel ${t.textContent}`);
+        }
+        for (const el of document.querySelectorAll('#panel-config *')) {
+          const r = el.getBoundingClientRect();
+          if (r.width > 0 && (r.right > window.innerWidth + 0.5 || r.left < -0.5)) mal.push(`fuera ${el.className}`);
+        }
+        // Ninguna palabra partida en dos renglones.
+        for (const el of document.querySelectorAll('.config-yo__nombre, .config-fila__nombre, .config-valor__nombre, .config-yo__nivel span')) {
+          const rango = document.createRange(); rango.selectNodeContents(el);
+          const renglones = new Set([...rango.getClientRects()].map(x => Math.round(x.top))).size;
+          if (renglones > el.textContent.trim().split(/\s+/).length) mal.push(`partida ${el.textContent.trim()}`);
+        }
+        return mal;
+      });
+      expect(problemas).toEqual([]);
+    });
+  }
+
   test('al bajar, la barra de lentes queda arriba y sigue llevando a su lente (ADR 113)', async ({ page }) => {
     test.skip(new Date().getDate() < 8, 'la lista del mes aún no se desplaza');
     await seedConGastos(page);

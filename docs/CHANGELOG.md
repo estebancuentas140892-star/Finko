@@ -28,6 +28,15 @@ Sin ADR (aplica el 224 y el 246); ficha [`contexto/configuracion.md`](contexto/c
 - "Fíjate en esto": hasta tres consejos de su mes (`consejosDelMes()`): salió más de lo que entró, lo que falta pagar no cabe, el ritmo del mes, más que el mes pasado, compras pequeñas, lo que más pesa, la tarjeta, sin ingresos o "Vas bien".
 - Intermedio y Avanzado no cambian.
 
+### fix(config): Ajustes cabe en celulares angostos y con letra grande · 2026-12-21
+
+[ADR 267](DECISIONS/267-ajustes-con-el-diseno-nuevo.md); ficha [`contexto/configuracion.md`](contexto/configuracion.md). SW v1035. Captura de un Android de 360 px donde "Principiante" se salía del botón.
+
+- Los niveles van uno debajo del otro cuando no caben los tres en una fila. El corte es una consulta de contenedor en `em`, así que también salta con la letra grande del teléfono.
+- Con poco ancho, el nombre de la tarjeta se achica antes de partir una palabra, la cifra de Valores al día baja debajo de su nombre y las filas pierden algo de aire a los lados.
+- En el teléfono el dólar se llama "Dólar oficial", con una línea más corta que dice la diferencia con Google.
+- E2E nuevo a 320, 360 y 393 px con la letra al 130 %: nada se sale y ninguna palabra se parte.
+
 ### feat(config): Ajustes con el diseño nuevo, en el teléfono · 2026-12-21
 
 [ADR 267](DECISIONS/267-ajustes-con-el-diseno-nuevo.md) (cambia el 250 y el 265 en el teléfono); ficha [`contexto/configuracion.md`](contexto/configuracion.md). SW v1031. Diseño aprobado en Claude Design.

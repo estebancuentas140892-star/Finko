@@ -600,7 +600,7 @@ export function htmlValoresAlDia() {
             <dd class="config-valor__linea">${linea}</dd>
           </div>`;
     return [
-      valor('Dólar hoy (TRM oficial)', dolar ? _esc(textoTasa(dolar.tasa)) : 'Sin consultar', 'El precio oficial, uno por día. Google y las casas de cambio muestran el del mercado, que cambia a cada rato'),
+      valor('Dólar oficial', dolar ? _esc(textoTasa(dolar.tasa)) : 'Sin consultar', 'La TRM de hoy. En Google ves el del mercado, que cambia a cada rato'),
       valor('Salario mínimo', f(vigente.smmlv), `Lo mínimo que se paga al mes en ${vigente.anio}${siguiente ? `. Desde el 1 de enero de ${vigente.anio + 1} será ${f(siguiente.smmlv)}` : ''}`),
       usura ? valor('Interés máximo', `${_esc(textoPorcentaje(usura.valor))} <span class="config-valor__unidad">al año</span>`, 'Lo más que te pueden cobrar (tasa de usura)') : '',
     ].join('');

@@ -4371,7 +4371,7 @@ label.config-accion { cursor: pointer; }
   font-size: var(--fk-text-xl);
   font-weight: var(--fk-font-bold);
   line-height: var(--fk-leading-tight);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word; /* parte la palabra solo si no cabe sola */
 }
 .config-yo__editar {
   display: grid;
@@ -4424,6 +4424,33 @@ label.config-accion { cursor: pointer; }
 .config-yo__nivel[aria-pressed="true"] {
   background: var(--fk-brand-on);
   color: var(--fk-brand-bosque);
+}
+/* Celular angosto o letra grande: si los tres nombres no caben uno al
+   lado del otro, van uno debajo del otro, enteros. El corte va en em, así
+   que crece con la letra del teléfono. */
+.config-yo { container: yo / inline-size; }
+@container yo (max-width: 19.5em) {
+  .config-yo__niveles { grid-template-columns: minmax(0, 1fr); }
+  .config-yo__nivel {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--fk-space-3);
+    min-height: 48px;
+    padding-inline: var(--fk-space-4);
+  }
+  #panel-config .config-yo__nombre { font-size: var(--fk-text-lg); }
+  .config-yo__inicial { width: var(--fk-space-10); height: var(--fk-space-10); }
+}
+/* En Valores al día, la cifra baja debajo del nombre antes que partirlo. */
+.config-valores { container: valores / inline-size; }
+@container valores (max-width: 17em) {
+  #panel-config .config-valor { grid-template-columns: minmax(0, 1fr); }
+  #panel-config .config-valor__cifra { text-align: start; }
+}
+/* Lo mismo en las filas: menos aire a los lados antes que cortar un nombre. */
+.config-lista { container: lista / inline-size; }
+@container lista (max-width: 17em) {
+  #panel-config .config-lista .config-fila__boton { gap: var(--fk-space-2); padding-inline: var(--fk-space-3); }
 }
 .config-yo__barras {
   width: var(--fk-space-6);
