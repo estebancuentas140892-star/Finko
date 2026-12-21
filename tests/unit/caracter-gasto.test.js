@@ -160,7 +160,7 @@ describe('renderFormGasto() - "¿En qué fue?" y la pregunta (ADR 147 D5; GAS.5c
     }
     const mecato = div.querySelector('[data-sub-grupo="Antojos"]');
     expect([...mecato.querySelectorAll('[name="subcategoriaId"]')].map(r => r.value))
-      .toEqual(['mecato-dulces', 'mecato-paquetes', 'mecato-helado', 'mecato-bebidas', 'mecato-panaderia', '']);
+      .toEqual(['mecato-dulces', 'mecato-paquetes', 'mecato-helado', 'mecato-bebidas', 'mecato-panaderia', 'mecato-cigarrillo', '']);
     // GAS.5c: "Otra cosa" al final; "Necesidad" y "Deseo" (el dato de Deseo sigue siendo gusto).
     expect(mecato.querySelector('label:last-child').textContent.trim()).toBe('Otra cosa');
     expect([...div.querySelectorAll('[data-caracter-grupo] [name="caracter"]')].map(r => r.value)).toEqual(['necesidad', 'gusto']);

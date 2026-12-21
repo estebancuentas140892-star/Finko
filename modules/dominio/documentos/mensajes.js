@@ -83,6 +83,7 @@ const _CATEGORIA_POR_COMERCIO = [
   [/\b(?:CINE COLOMBIA|CINEMARK|PROCINAL|ROYAL FILMS|NETFLIX|SPOTIFY|DISNEY|STEAM)\b/, 'Entretenimiento'],
   [/\b(?:ZARA|KOAJ|ARTURO CALLE|STUDIO F|H ?& ?M|PAT PRIMO|GEF|TENNIS|VELEZ)\b/, 'Ropa'],
   [/\b(?:HOMECENTER|EASY|PANAMERICANA)\b/, 'Hogar'],
+  [/\b(?:KTRONIX|MAC ?CENTER|ISHOP|SAMSUNG STORE)\b/, 'Tecnología'],
 ];
 
 const _campo = (valor, confianza, linea) => ({ valor, confianza, linea });

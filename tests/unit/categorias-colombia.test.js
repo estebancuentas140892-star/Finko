@@ -21,11 +21,11 @@ beforeEach(() => {
 const nombres = (cat) => hijosDeCategoria(SUBCATEGORIAS_GASTO, cat).map(h => h.nombre);
 
 describe('las áreas y las categorías (ADR 185 D3)', () => {
-  it('cuatro áreas con las dieciséis del tablero, en su orden; Otros va sin área', () => {
+  it('cuatro áreas con las del tablero y Tecnología (ADR 259 D1), en su orden; Otros va sin área', () => {
     expect(AREAS_GASTO.map(a => a.nombre)).toEqual(['Comida', 'Transporte', 'Personal', 'Casa y familia']);
     expect(AREAS_GASTO.flatMap(a => a.categorias)).toEqual([
       'Mercado', 'Restaurantes', 'Café', 'Antojos', 'Bus, taxi y apps', 'Carro o moto',
-      'Salud', 'Cuidado personal', 'Ropa', 'Entretenimiento', 'Hogar', 'Familia', 'Mascotas', 'Educación',
+      'Salud', 'Cuidado personal', 'Ropa', 'Entretenimiento', 'Tecnología', 'Hogar', 'Familia', 'Mascotas', 'Educación',
     ]);
     const enAreas = new Set(AREAS_GASTO.flatMap(a => a.categorias));
     expect(CATEGORIAS_GASTO_USUARIO.filter(c => !enAreas.has(c))).toEqual(['Otros']);
@@ -33,7 +33,7 @@ describe('las áreas y las categorías (ADR 185 D3)', () => {
 
   it('Carro o moto es nueva y Bus, taxi y apps (antes Transporte) queda con tres', () => {
     expect(nombres('Bus, taxi y apps')).toEqual(['Transporte público', 'Taxi', 'App de transporte']);
-    expect(nombres('Carro o moto')).toEqual(['Gasolina', 'Parqueadero', 'Peajes', 'Lavado', 'Taller y repuestos']);
+    expect(nombres('Carro o moto')).toEqual(['Gasolina', 'Parqueadero', 'Peajes', 'Lavado', 'Taller y repuestos', 'SOAT y tecnomecánica']);
     expect(CATEGORIA_ICONO['Carro o moto']).toBe('c-carro');
     expect(CARACTER_CATEGORIA_GASTO['Carro o moto']).toBe('necesidad');
     // El carro sigue entre los íconos propios: metas, cuentas y fijos lo usan.
@@ -44,7 +44,7 @@ describe('las áreas y las categorías (ADR 185 D3)', () => {
     expect(nombres('Mercado')).toContain('Frutas y verduras');
     expect(nombres('Antojos')).toContain('Paquetes y snacks');
     expect(nombres('Cuidado personal')).toContain('Maquillaje y belleza');
-    expect(nombres('Hogar')).toEqual(['Aseo y limpieza', 'Ferretería y arreglos', 'Muebles y electrodomésticos', 'Decoración']);
+    expect(nombres('Hogar')).toEqual(['Aseo y limpieza', 'Ferretería y arreglos', 'Muebles y electrodomésticos', 'Decoración', 'Gas de pipeta', 'Lavandería']);
     expect(hijoPorId(SUBCATEGORIAS_GASTO, 'hogar-arreglos')).toBeNull();
   });
 

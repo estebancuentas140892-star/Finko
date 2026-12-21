@@ -12,6 +12,17 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(categorias): CAT.5, las categorías que Finko reconoce solo · 2026-12-21
+
+[ADR 259](DECISIONS/259-las-categorias-que-finko-reconoce.md); ficha [`contexto/categorias.md`](contexto/categorias.md). SW v1021, schema v61.
+
+- Día a día suma Tecnología (recargas = necesidad, apps = deseo) y subcategorías que caían en Otros: cigarrillo, SOAT, terapias, uniformes, pipeta, lavandería, cosas del bebé.
+- Fijos suma Transporte escolar, Parqueadero, Ayuda a la familia y Donaciones; Donaciones es no esencial (Estilo de vida).
+- Deudas suma Negocio y "Jefe o empresa". La natillera sale de Deudas (la deuda que ya la tiene la conserva) y entra a Metas como ahorro.
+- Lo dicho reconoce las palabras nuevas (`_CATEGORIA_POR_PALABRA`, `_SUB_POR_PALABRA`, `_FIJO_POR_PALABRA`, `_RELACION`).
+- Migración v61: una propia con el nombre de una nueva se une a la de Finko (`CATEGORIAS_NUEVAS_V61`).
+- Tests: 10 unitarios nuevos (`categorias-nuevas`), 8 ajustados; 2 E2E ajustados (textos de deuda).
+
 ### feat(gastos): lo que sirve de la factura (hora, pagaste con, factura y NIT) · 2026-12-21
 
 [ADR 258](DECISIONS/258-lo-que-sirve-de-la-factura.md); fichas [`contexto/gastos-registro.md`](contexto/gastos-registro.md) y [`contexto/documentos.md`](contexto/documentos.md). SW v1019. Sin migración: `Gasto.compra` es opcional.
