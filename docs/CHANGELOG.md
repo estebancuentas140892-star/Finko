@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### refactor(config): Ajustes ya no pregunta cómo recibes tus ingresos · 2026-12-21
+
+[ADR 262](DECISIONS/262-ajustes-sin-como-recibes-tus-ingresos.md) (cambia el 136 D2); ficha [`contexto/configuracion.md`](contexto/configuracion.md). SW v1025. Pedido directo.
+
+- Tu perfil queda con el nombre. La situación laboral ya guardada no se borra al guardar el perfil y Renta la sigue usando.
+- Sin situación guardada, el encuadre del veredicto de renta ya no manda a Ajustes: da el consejo genérico.
+
 ### feat(apartados): Reservas para lo que no tienes presente y suma mucho · 2026-12-21
 
 [ADR 261](DECISIONS/261-reservas-para-lo-que-no-tienes-presente.md); ficha [`contexto/apartados.md`](contexto/apartados.md). SW v1024. Pedido directo.

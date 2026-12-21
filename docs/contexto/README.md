@@ -1,6 +1,6 @@
 # Contexto técnico por funcionalidad - Finko Claude
 
-> Revisado: 2026-12-18.
+> Revisado: 2026-12-21.
 
 > Registro técnico permanente. Una ficha por sección de la app; dentro de cada ficha, un bloque por funcionalidad.
 > Objetivo: cada funcionalidad se analiza a fondo **una sola vez**, el resultado queda escrito aquí y las sesiones futuras lo reutilizan en vez de volver a recorrer el proyecto.
@@ -114,7 +114,7 @@ Una ficha por sección de la app (mismo agrupamiento que [`BOARD.md`](../BOARD.m
 | Me deben | [`me-deben.md`](me-deben.md) | activa (préstamos conectados a cuentas y patrimonio, PE.7) |
 | Movimientos | [`movimientos.md`](movimientos.md) | activa (ledger unificado y accionable; buscador que entiende criterios y hoja de filtros, MOV.4) |
 | Análisis | [`analisis.md`](analisis.md) | activa (panel de análisis, PERF.2) |
-| Configuración | [`configuracion.md`](configuracion.md) | activa (panel de Ajustes, CFG.1a situación laboral) |
+| Configuración | [`configuracion.md`](configuracion.md) | activa (panel de Ajustes) |
 | Transversal no visual (persistencia y cuota, pipeline de render, CTA de cuenta, motor de avisos, infra compartida, aviso de versión, guía, legal) | [`transversal.md`](transversal.md) | activa |
 | Sistema visual (identidad de color por sección, tejas de marca y biblioteca gráfica, navegación) | [`sistema-visual.md`](sistema-visual.md) | activa (partida de `transversal.md` el 2026-07-24) |
 | Identidad visual v3 (paleta del isotipo, tipografía, tarjetas de identidad, banda de marca, barra de abajo) y Tino en el adulto | [`identidad.md`](identidad.md) | activa (ADR 127, 2026-11-05) |
