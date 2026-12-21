@@ -18,7 +18,7 @@ import { AVISOS_PREVIOS, HORA_AVISO } from '../../infra/calendario-ics.js';
 import { DOCUMENTOS_LEGALES } from './legal.js';
 import { candadoActivo, cryptoDisponible, PIN_LARGO_MIN, PIN_LARGO_MAX } from './bloqueo.js';
 import { ninos, hayNinos } from '../../infra/perfiles.js';
-import { NIVELES, nivelActual, datosNivel } from '../../infra/nivel.js';
+import { NIVELES, nivelActual, datosNivel, ve } from '../../infra/nivel.js';
 import { htmlFamilia } from './familia-view.js';
 import { htmlNube } from './nube-view.js';
 import { dolarHoy, inflacionHoy, usuraHoy, textoInflacion, textoVigenciaUsura, textoPorcentaje } from '../../infra/indicadores.js';
@@ -26,8 +26,7 @@ import { textoCotizacion } from '../../infra/cotizaciones.js';
 import { textoTasa } from '../../infra/monedas.js';
 import { estadoNube } from './nube.js';
 import { textoFamilia } from '../../ui/hoja-perfil.js';
-import { htmlCompartirFinko, puedeCompartir, enlaceFinko } from '../../ui/compartir-finko.js';
-import { TAMANOS_LETRA, letraGuardada, tamanoLetra } from '../../ui/letra.js';
+import { htmlCompartirFinko } from '../../ui/compartir-finko.js';
 import { htmlCategorias, estadoCategorias } from './categorias-view.js';
 
 // ── FORMATO DE MONTOS EN CAPTURA (B4/R16) ────────────────────────
@@ -56,34 +55,41 @@ export function renderPanelConfig() {
     _filasAbiertas.add('nube');
   }
 
-  // ADR 250: 13 bloques en cuatro grupos, los mismos en los dos anchos. Lo
-  // que decía lo mismo o se usa junto va en un solo bloque (`_unir()`):
-  // perfil y nivel, tema, letra y centavos, actualizar, instalar y atajos,
-  // y "Acerca de" con los valores al día.
+  // ADR 250: bloques en cuatro grupos, los mismos en los dos anchos. Lo que
+  // decía lo mismo o se usa junto va en un solo bloque (`_unir()`).
+  // ADR 265: fuera lo que ya está en otro lado o no se usaba (apariencia,
+  // letra, atajos). Las categorías se crean en los formularios: "Tus
+  // categorías" sale solo con alguna tuya, para cambiarle el nombre,
+  // archivarla o borrarla. Centavos va con el nivel y no es de Principiante,
+  // como Impuestos; actualizar va en "Acerca de Finko".
   const respaldo = textoUltimoRespaldo(S.config?.ultimoRespaldoISO).replace(/\.$/, '');
   const recordatorios = _estadoRecordatorios();
   const instalada = estaInstalada() || instaladaDesdeEsteNavegador();
+  // ADR 267: en el teléfono, la pantalla del diseño nuevo.
+  if (movil) {
+    el.innerHTML = _renderTelefono(nube, recordatorios, instalada);
+    return;
+  }
   const grupos = [
     ['Tú y tu familia', [
-      ['perfil', _unir([_renderPerfil(), _renderNivel()]), `${S.perfil.nombre || 'Sin nombre'}, nivel ${datosNivel().nombre.toLowerCase()}`, { inicial: (S.perfil.nombre || '?').trim().charAt(0).toUpperCase() || '?' }],
+      ['perfil', _unir([_renderPerfil(), _renderNivel(), ve('centavos') ? _renderCentavos() : '']), `${S.perfil.nombre || 'Sin nombre'}, nivel ${datosNivel().nombre.toLowerCase()}`, { inicial: (S.perfil.nombre || '?').trim().charAt(0).toUpperCase() || '?' }],
       ['familia', htmlFamilia(ninos(), hoy()), textoFamilia(ninos()), { icono: 'users' }],
       ['bloqueo', _renderBloqueo(), !cryptoDisponible() ? 'No disponible' : candadoActivo(S.config?.bloqueo) ? 'Activo' : 'Apagado', { icono: 'lock' }],
     ]],
     ['Tus datos', [
       ['nube', htmlNube(nube), _estadoNube(nube), { icono: 'cloud', aviso: nube.eleccion || nube.sesion?.porDecidir === true }],
       ['datos', _renderDatos(), respaldo, { icono: 'archive', aviso: _respaldoPideAtencion(S.config?.ultimoRespaldoISO) }],
-      ['categorias', htmlCategorias(), estadoCategorias(), { icono: 'gastos' }],
-      ['impuestos', _renderImpuestos(), 'Opcional', { icono: 'percent' }],
+      (S.categoriasPersonalizadas ?? []).length > 0 ? ['categorias', htmlCategorias(), estadoCategorias(), { icono: 'gastos' }] : null,
+      ve('impuestos') ? ['impuestos', _renderImpuestos(), 'Opcional', { icono: 'percent' }] : null,
     ]],
     [movil ? 'La app en este teléfono' : 'La app', [
-      ['apariencia', _unir([_renderTema(), _renderLetra(), _renderCentavos()]), estadoApariencia(), { icono: 'letra' }],
       ['recordatorios', _renderNotificaciones(), recordatorios, { icono: 'bell', aviso: recordatorios === 'Bloqueados en este dispositivo' }],
-      ['app', _unir([_renderActualizar(), _renderInstalarApp(), _renderAtajos()], 'Actualizar e instalar'), instalada ? 'Instalada' : 'Instálala en tu pantalla de inicio', { icono: 'refresh' }],
+      ['app', _renderInstalarApp(), instalada ? 'Instalada' : 'Instálala en tu pantalla de inicio', { icono: 'download' }],
     ]],
     ['Información', [
-      ['compartir', _renderCompartir(), 'Recomiéndala a alguien', { icono: 'compartir' }],
+      ['compartir', htmlCompartirFinko(), 'Recomiéndala a alguien', { icono: 'compartir' }],
       ['legal', _renderLegal(), `${DOCUMENTOS_LEGALES.length} documentos`, { icono: 'doc' }],
-      ['acerca', _unir([_renderAcercaDe(), _renderTasasEnInternet()]), `Versión ${APP_VERSION}`, { icono: 'info' }],
+      ['acerca', _unir([_renderAcercaDe(), _renderActualizar(), _renderTasasEnInternet()]), `Versión ${APP_VERSION}`, { icono: 'info' }],
     ]],
   ];
 
@@ -91,9 +97,212 @@ export function renderPanelConfig() {
   // estado; desde 1024px se pinta abierto, como siempre.
   el.innerHTML = `
     ${_renderAvisoVigencia()}
-    ${grupos.map(([rotulo, bloques]) => _grupo(rotulo, bloques.map(([id, html, estado, opciones]) =>
+    ${grupos.map(([rotulo, bloques]) => _grupo(rotulo, bloques.filter(Boolean).map(([id, html, estado, opciones]) =>
       movil ? _fila(id, html, estado, opciones) : html))).join('')}
   `;
+}
+
+/**
+ * Ajustes en el teléfono (ADR 267, el diseño de "Ajustes de Finko"): cuatro
+ * grupos (Tú, Valores al día, Tu información y Finko) y "Borrar todo" aparte,
+ * al final y en rojo. Arriba, la tarjeta con tu nombre y tu nivel, que se
+ * cambia con un toque. Lo que se hace de una vez (guardar o recuperar una
+ * copia, compartir, buscar actualización) es una fila que lo hace; lo que
+ * tiene más adentro se despliega en su sitio, como antes (ADR 112).
+ *
+ * @param {ReturnType<typeof estadoNube>} nube
+ * @param {string} recordatorios - la línea de Recordatorios
+ * @param {boolean} instalada
+ * @returns {string}
+ */
+function _renderTelefono(nube, recordatorios, instalada) {
+  const ultimo = S.config?.ultimoRespaldoISO;
+  const atrasado = _respaldoPideAtencion(ultimo);
+  const propias = (S.categoriasPersonalizadas ?? []).length > 0;
+  const tu = [
+    ve('centavos') ? _filaCentavos() : '',
+    ve('impuestos') ? _accion('abrir-perfil-fiscal', 'percent', 'Impuestos', 'Para saber si declaras renta') : '',
+    propias ? _fila('categorias', htmlCategorias(), estadoCategorias(), { icono: 'gastos' }) : '',
+    _fila('familia', htmlFamilia(ninos(), hoy()), textoFamilia(ninos()), { icono: 'users' }),
+  ];
+  const info = [
+    _accion('exportar-datos', 'download', 'Guardar una copia',
+      atrasado ? textoUltimoRespaldo(ultimo).replace(/\.$/, '') : 'Para no perder tus datos',
+      { aviso: atrasado, estadoId: 'config-ultimo-respaldo' }),
+    _accion('importar-datos', 'refresh', 'Recuperar tus datos', 'Desde una copia que guardaste'),
+    _fila('nube', htmlNube(nube), _estadoNube(nube), { icono: 'cloud', aviso: nube.eleccion || nube.sesion?.porDecidir === true }),
+    _fila('bloqueo', _unir([_renderBloqueo(), _renderCuidarCopias()], 'Proteger tus datos'),
+      !cryptoDisponible() ? 'Candado no disponible aquí' : candadoActivo(S.config?.bloqueo) ? 'Candado puesto' : 'Candado y contraseña de la copia',
+      { icono: 'lock' }),
+  ];
+  const finko = [
+    _fila('recordatorios', _renderNotificaciones(), recordatorios, { icono: 'bell', aviso: recordatorios === 'Bloqueados en este dispositivo' }),
+    instalada ? '' : _fila('app', _renderInstalarApp(), 'Ponla en tu pantalla de inicio', { icono: 'download' }),
+    _accion('compartir-finko', 'compartir', 'Compartir Finko', 'Recomiéndala a alguien'),
+    _fila('legal', _renderLegal(), 'Términos y privacidad', { icono: 'doc' }),
+    _filaActualizar(),
+  ];
+  return `
+    ${_renderAvisoVigencia()}
+    ${_grupoTel('tu', 'Tú', `${_htmlYo()}${_lista(tu)}`)}
+    ${_grupoTel('valores', 'Valores al día', _htmlValoresTelefono())}
+    ${_grupoTel('info', 'Tu información', `${_renderAvisoAlmacenamiento()}${_lista(info)}
+      <input type="file" accept=".json" id="config-importar-json" hidden />`)}
+    ${_grupoTel('finko', 'Finko', _lista(finko))}
+    <div class="config-peligro">
+      <button type="button" class="config-fila__boton config-peligro__boton" data-action="resetear-app">
+        <span class="config-fila__teja config-fila__teja--peligro" aria-hidden="true">${icon('trash')}</span>
+        <span class="config-fila__textos">
+          <span class="config-fila__nombre">Borrar todo</span>
+          <span class="config-fila__estado">No se puede deshacer. Antes, Finko te ofrece guardar una copia.</span>
+        </span>
+      </button>
+    </div>`;
+}
+
+/** Un grupo del teléfono: su título y lo que lleva (ADR 267). */
+function _grupoTel(id, titulo, cuerpo) {
+  return `
+    <section class="config-grupo config-grupo--tel" aria-labelledby="config-grupo-${id}">
+      <h2 class="config-grupo__label" id="config-grupo-${id}">${_esc(titulo)}</h2>
+      ${cuerpo}
+    </section>`;
+}
+
+/** Las filas de un grupo en una sola tarjeta; sin filas, nada. */
+function _lista(filas) {
+  const llenas = filas.filter(Boolean);
+  return llenas.length ? `<div class="config-lista">${llenas.join('')}</div>` : '';
+}
+
+/**
+ * Una fila que hace algo con un toque (ADR 267): ícono, nombre, una línea de
+ * para qué sirve y la flecha. La acción es la de siempre (`data-action`).
+ */
+function _accion(accion, icono, nombre, linea, { aviso = false, estadoId = '' } = {}) {
+  return `
+        <button type="button" class="config-fila__boton config-accion" data-action="${accion}">
+          <span class="config-fila__teja" aria-hidden="true">${icon(icono)}</span>
+          <span class="config-fila__textos">
+            <span class="config-fila__nombre">${_esc(nombre)}</span>
+            <span class="config-fila__estado${aviso ? ' config-fila__estado--aviso' : ''}">${aviso ? icon('alert', 'icon icon--sm') : ''}<span${estadoId ? ` id="${estadoId}"` : ''}>${_esc(linea)}</span></span>
+          </span>
+          ${icon('chevron-right', 'icon icon--sm config-fila__flecha')}
+        </button>`;
+}
+
+/** "Mostrar centavos" como interruptor en la fila (ADR 267). */
+function _filaCentavos() {
+  const activo = S.config?.centavos === true;
+  return `
+        <label class="config-fila__boton config-accion" for="toggle-centavos">
+          <span class="config-fila__teja" aria-hidden="true">${icon('saldo')}</span>
+          <span class="config-fila__textos">
+            <span class="config-fila__nombre">Mostrar centavos</span>
+            <span class="config-fila__estado">${activo ? 'Ves valores como $5.000,60' : 'Los valores van redondeados'}</span>
+          </span>
+          <span class="toggle">
+            <input id="toggle-centavos" type="checkbox" role="switch" data-action="toggle-centavos"${activo ? ' checked' : ''} />
+            <span class="toggle__track" aria-hidden="true"></span>
+          </span>
+        </label>`;
+}
+
+/**
+ * "Buscar actualización" con la versión en su línea (ADR 267). El resultado
+ * lo escribe `config/index.js` en `#config-actualizar-estado`; "Reparar la
+ * app" sale debajo solo si la búsqueda no trajo nada nuevo.
+ */
+function _filaActualizar() {
+  return `
+        <div class="config-actualizar-tel">
+          <button type="button" class="config-fila__boton config-accion" id="config-actualizar-btn" data-action="buscar-actualizacion">
+            <span class="config-fila__teja" aria-hidden="true">${icon('refresh')}</span>
+            <span class="config-fila__textos">
+              <span class="config-fila__nombre">Buscar actualización</span>
+              <span class="config-fila__estado">Tienes la versión ${_esc(APP_VERSION)}<span id="config-version-instalada"></span></span>
+            </span>
+            ${icon('chevron-right', 'icon icon--sm config-fila__flecha')}
+          </button>
+          <p class="form-hint config-actualizar-tel__estado" id="config-actualizar-estado" role="status" aria-live="polite"></p>
+          <button type="button" class="btn btn-ghost config-actualizar-tel__reparar" id="config-reparar-btn" data-action="reparar-app" hidden>
+            ¿Sigues viendo una versión vieja? Reparar la app
+          </button>
+        </div>`;
+}
+
+/**
+ * La tarjeta de arriba (ADR 267): tu inicial, tu nombre con el lápiz que
+ * abre la mini-hoja para cambiarlo, y los tres niveles en un toque.
+ */
+function _htmlYo() {
+  const nombre = (S.perfil.nombre || '').trim();
+  const actual = nivelActual();
+  const barras = (n) => `<svg class="config-yo__barras" viewBox="0 0 24 24" aria-hidden="true">${[[3, 14, 6], [9.5, 9, 11], [16, 4, 16]]
+    .map(([x, y, h], i) => `<rect x="${x}" y="${y}" width="4.5" height="${h}" rx="1.5"${i < n ? '' : ' class="config-yo__barra-off"'}/>`).join('')}</svg>`;
+  return `
+      <div class="config-yo">
+        <div class="config-yo__cabeza">
+          <span class="config-yo__inicial" aria-hidden="true">${_esc(nombre.charAt(0).toUpperCase() || '?')}</span>
+          <p class="config-yo__nombre" id="config-perfil-title">${_esc(nombre || 'Sin nombre')}</p>
+          <button type="button" class="config-yo__editar" data-action="config-nombre" aria-label="Cambiar tu nombre">${icon('edit')}</button>
+        </div>
+        <!-- En el teléfono el formulario se vuelve una mini-hoja (ADR 142 D7):
+             el lápiz la abre y la lista que pinta queda oculta (CSS). -->
+        <div class="config-yo__form">
+        <form id="form-perfil" class="config-form" novalidate data-ajustes>
+          <div class="form-group">
+            <label for="config-nombre" class="label">Tu nombre</label>
+            <input id="config-nombre" name="nombre" class="input" type="text" value="${_esc(nombre)}"
+                   placeholder="Tu nombre" autocomplete="given-name" />
+          </div>
+          ${_botonGuardar('config-perfil-ok', 'Guardar')}
+        </form>
+        </div>
+        <p class="config-yo__rotulo" id="config-nivel-title">Tu nivel: toca para cambiarlo</p>
+        <div class="config-yo__niveles" role="group" aria-labelledby="config-nivel-title">
+          ${NIVELES.map((n, i) => `
+          <button type="button" class="config-yo__nivel" data-action="config-nivel" value="${n.id}" aria-pressed="${n.id === actual}">
+            ${barras(i + 1)}<span>${_esc(n.nombre)}</span>
+          </button>`).join('')}
+        </div>
+        <p class="config-yo__frase">${_esc(datosNivel().corta)}</p>
+      </div>`;
+}
+
+/**
+ * "Valores al día" en el teléfono (ADR 267): solo para consultar, sin filas
+ * que se toquen, cada valor con una línea en palabras simples. Debajo, el
+ * interruptor de consultar en internet (INT.1, ADR 223 D4).
+ */
+function _htmlValoresTelefono() {
+  const activo = S.config?.serviciosExternos !== false;
+  return `
+      <div class="config-valores">
+        <dl class="config-valores__lista">${htmlValoresAlDia()}
+        </dl>
+        <label class="config-valores__pie" for="toggle-servicios-externos">
+          <span class="config-valores__pie-txt">${activo ? 'Solo para consultar. Se ponen al día solos.' : 'Solo para consultar. No se ponen al día: está apagado.'}</span>
+          <span class="toggle">
+            <input id="toggle-servicios-externos" type="checkbox" role="switch" data-action="toggle-servicios-externos"
+                   aria-label="Poner estos valores al día por internet"${activo ? ' checked' : ''} />
+            <span class="toggle__track" aria-hidden="true"></span>
+          </span>
+        </label>
+      </div>`;
+}
+
+/**
+ * La contraseña de la copia y el borrado del navegador, como un bloque para
+ * unir al candado en "Proteger tus datos" (ADR 267).
+ */
+function _renderCuidarCopias() {
+  return `
+    <section class="config-section" aria-labelledby="config-cuidar-title">
+      <h2 class="config-section__title" id="config-cuidar-title">Contraseña de la copia</h2>
+      ${_renderCifradoRespaldo()}
+      ${_renderPersistencia()}
+    </section>`;
 }
 
 /**
@@ -115,16 +324,6 @@ function _unir([primero, ...resto], titulo) {
   const fin = base.lastIndexOf('</section>');
   return `${base.slice(0, fin)}${partes.join('')}
     ${base.slice(fin)}`;
-}
-
-/**
- * La línea de la fila "Apariencia": el tema y la letra. La usa también
- * `config/index.js` cuando cambian sin repintar el panel.
- * @returns {string}
- */
-export function estadoApariencia() {
-  const claro = document.body.classList.contains('light-theme');
-  return `Tema ${claro ? 'claro' : 'oscuro'}, letra ${tamanoLetra(letraGuardada()).nombre.toLowerCase()}`;
 }
 
 /**
@@ -282,29 +481,6 @@ function _renderAvisoVigencia() {
     </div>`;
 }
 
-function _renderTema() {
-  const light = document.body.classList.contains('light-theme');
-  // ADR 250: el interruptor dice lo que hace encendido ("Tema claro"); antes
-  // decía "Tema oscuro activo" con el interruptor apagado.
-  return `
-    <section class="config-section" aria-labelledby="config-tema-title">
-      <h2 class="config-section__title" id="config-tema-title">Apariencia</h2>
-      <label class="config-toggle" for="toggle-tema">
-        <span class="toggle">
-          <input
-            id="toggle-tema"
-            type="checkbox"
-            data-action="theme-toggle"
-            ${light ? 'checked' : ''}
-            aria-label="Cambiar entre tema oscuro y claro"
-          />
-          <span class="toggle__track" aria-hidden="true"></span>
-        </span>
-        <span class="config-toggle__label">${icon('sun')} Tema claro</span>
-      </label>
-    </section>`;
-}
-
 /**
  * NIV.1 (ADR 230 D4): "Cómo ves Finko", los tres niveles con lo que cambia
  * en cada uno. Un radio por nivel; elegir otro repinta toda la app
@@ -364,31 +540,6 @@ function _renderCentavos() {
 }
 
 /**
- * MEJ.3a (ADR 229 D1): "Tamaño de la letra", en este teléfono. Cuatro
- * tamaños en botones y una muestra con una frase y una cifra de Finko; el
- * cambio se ve en el acto en toda la app (ui/letra.js).
- */
-function _renderLetra() {
-  const actual = letraGuardada();
-  const opciones = TAMANOS_LETRA.map(t => `
-          <label class="familia-segmento__op"><input class="sr-only" type="radio" name="letra" value="${t.id}" data-letra${t.id === actual ? ' checked' : ''} /><span>${_esc(t.nombre)}</span></label>`).join('');
-  return `
-    <section class="config-section config-section--letra" aria-labelledby="config-letra-title">
-      <h2 class="config-section__title" id="config-letra-title">Tamaño de la letra</h2>
-      <fieldset class="config-letra">
-        <legend class="sr-only">Tamaño de la letra</legend>
-        <div class="familia-segmento config-letra__opciones">${opciones}
-        </div>
-      </fieldset>
-      <div class="config-letra__muestra" aria-hidden="true">
-        <span class="config-letra__muestra-t">Tu dinero disponible hoy</span>
-        <span class="config-letra__muestra-cifra">$ 1.250.000</span>
-      </div>
-      <p class="form-hint">Vale solo en este teléfono. Si la letra del teléfono ya es grande, Finko no la agranda más para que todo quepa.</p>
-    </section>`;
-}
-
-/**
  * IND.1 e IND.2 (ADR 224 y 225): "Valores al día". Lo que cambia con el tiempo y
  * Finko mantiene solo (el dólar de hoy, el salario mínimo del año, la
  * inflación y la tasa de usura), con su fecha y su fuente, y el interruptor
@@ -440,6 +591,20 @@ export function htmlValoresAlDia() {
   const notaSalario = siguiente
     ? `Desde el 1 de enero de ${vigente.anio + 1} será ${f(siguiente.smmlv)}. Tus ingresos de salario mínimo se ponen al día solos`
     : 'Tus ingresos de salario mínimo se ponen al día solos';
+  // ADR 267: en el teléfono, tres valores con su línea en palabras simples.
+  if (_enMovil()) {
+    const valor = (nombre, cifra, linea) => `
+          <div class="config-valor">
+            <dt class="config-valor__nombre">${nombre}</dt>
+            <dd class="config-valor__cifra">${cifra}</dd>
+            <dd class="config-valor__linea">${linea}</dd>
+          </div>`;
+    return [
+      valor('Dólar hoy', dolar ? _esc(textoTasa(dolar.tasa)) : 'Sin consultar', 'Precio oficial de 1 dólar (TRM). En bancos y casas de cambio cambia durante el día'),
+      valor('Salario mínimo', f(vigente.smmlv), `Lo mínimo que se paga al mes en ${vigente.anio}${siguiente ? `. Desde el 1 de enero de ${vigente.anio + 1} será ${f(siguiente.smmlv)}` : ''}`),
+      usura ? valor('Interés máximo', `${_esc(textoPorcentaje(usura.valor))} <span class="config-valor__unidad">al año</span>`, 'Lo más que te pueden cobrar (tasa de usura)') : '',
+    ].join('');
+  }
   return `
         <dt>Dólar hoy</dt>
         <dd>${dolar ? `${_esc(textoTasa(dolar.tasa))} <span class="config-info__nota">${_esc(textoCotizacion(dolar))}. Es el valor oficial: en bancos y casas de cambio el precio cambia durante el día</span>` : 'Todavía sin consultar'}</dd>
@@ -449,39 +614,6 @@ export function htmlValoresAlDia() {
         <dd>${_esc(textoPorcentaje(inflacion.valor))} <span class="config-info__nota">${_esc(textoInflacion(inflacion))}</span></dd>` : ''}
         ${usura ? `<dt>Tasa de usura</dt>
         <dd>${_esc(textoPorcentaje(usura.valor))} E.A. <span class="config-info__nota">${_esc(textoVigenciaUsura(usura))}, Superintendencia Financiera</span></dd>` : ''}`;
-}
-
-/**
- * Interruptor de los atajos de teclado de escritorio (INT.1h). WCAG 2.1.4
- * exige poder apagar un atajo de una sola tecla: este es el apagador.
- * ADR 112 D4: sin un puntero fino no hay atajos (`ui/actions.js`) y el bloque
- * se esconde por CSS con la misma condición.
- */
-function _renderAtajos() {
-  const activo = S.config?.atajosTeclado !== false;
-  return `
-    <section class="config-section config-section--atajos" aria-labelledby="config-atajos-title">
-      <h2 class="config-section__title" id="config-atajos-title">Atajos de teclado</h2>
-      <label class="config-toggle" for="toggle-atajos">
-        <span class="toggle">
-          <input
-            id="toggle-atajos"
-            type="checkbox"
-            data-action="toggle-atajos"
-            ${activo ? 'checked' : ''}
-            aria-label="Activar o desactivar los atajos de teclado"
-          />
-          <span class="toggle__track" aria-hidden="true"></span>
-        </span>
-        <span class="config-toggle__label">
-          ${activo ? 'Atajos activados' : 'Atajos desactivados'}
-        </span>
-      </label>
-      <p class="form-hint">
-        En pantallas de escritorio: <kbd>N</kbd> registra, <kbd>G</kbd> + letra salta de
-        sección, <kbd>?</kbd> muestra la lista completa.
-      </p>
-    </section>`;
 }
 
 // ── SECCIONES ────────────────────────────────────────────────────
@@ -1096,8 +1228,9 @@ function _renderCifradoRespaldo() {
 function _renderDatos() {
   // ADR 136 D3: arriba, qué pasa sin la nube y cuándo fue el último respaldo
   // (con aviso si pide atención); "Guardar respaldo ahora" como primario y la
-  // contraseña debajo; restaurar, exportar, importar y el borrado automático
-  // bajo "Más opciones", a la vista; borrar todo aparte, con lo que borra.
+  // contraseña debajo; restaurar y el borrado automático bajo "Más opciones",
+  // a la vista; borrar todo aparte, con lo que borra. ADR 265: sin el CSV ni
+  // el informe (vive en Análisis): el respaldo ya lleva todo.
   const ultimo = S.config?.ultimoRespaldoISO;
   const aviso  = _respaldoPideAtencion(ultimo);
   // El tablero mira el teléfono; en el computador se dice "dispositivo".
@@ -1112,7 +1245,7 @@ function _renderDatos() {
           </button>`;
   return `
     <section class="config-section" aria-labelledby="config-datos-title">
-      <h2 class="config-section__title" id="config-datos-title">Respaldo y exportación</h2>
+      <h2 class="config-section__title" id="config-datos-title">Respaldo de tus datos</h2>
       ${_renderAvisoAlmacenamiento()}
       <p class="config-section__desc">
         ${estadoNube().sesion
@@ -1132,10 +1265,7 @@ function _renderDatos() {
       <div class="respaldo-mas">
         <p class="respaldo-mas__resumen">Más opciones</p>
         <div class="respaldo-mas__filas">
-          ${fila('informe-abrir', 'Descargar un informe', 'En PDF o Excel, con tus totales', ' aria-label="Descargar un informe de un periodo en PDF o Excel"')}
           ${fila('importar-datos', 'Restaurar desde un respaldo', `Reemplaza lo de ${aqui}`, ' aria-label="Restaurar todos tus datos desde un archivo de respaldo JSON"')}
-          ${fila('exportar-gastos-csv', 'Exportar gastos en CSV', 'Para volver a importarlos', ' aria-label="Exportar todos los gastos a archivo CSV para volver a importarlos"')}
-          ${fila('abrir-import', 'Importar gastos desde un CSV', 'Desde tu banco u otra app', ' aria-label="Importar gastos desde archivo CSV"')}
         </div>
         ${_renderPersistencia()}
       </div>
@@ -1212,11 +1342,6 @@ function _renderLegal() {
         </ul>
       </details>
     </section>`;
-}
-
-/** "Comparte Finko" (Etapa 1, ADR 226 D4): el enlace de la app, sin datos tuyos. */
-function _renderCompartir() {
-  return htmlCompartirFinko({ puede: puedeCompartir(), url: enlaceFinko(location.origin) });
 }
 
 /**

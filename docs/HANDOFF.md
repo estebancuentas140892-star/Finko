@@ -13,7 +13,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7784/7784 (2026-12-21) |
+| Tests unitarios + integración | 7797/7797 (2026-12-21) |
 | Tests E2E | 998/999 (2026-12-19); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -26,21 +26,19 @@
 ## 2. Últimas 5 tareas cerradas
 
 **Salario mínimo 2027 y el dólar oficial - 2026-12-21**
-Finko trae el salario, el auxilio y la UVT de 2027, que rigen solos el 1 de enero; "Dólar hoy" aclara que es la TRM oficial. SW v1028.
+Finko trae el salario, el auxilio y la UVT de 2027, que rigen solos el 1 de enero; "Dólar hoy" aclara que es la TRM oficial. SW v1032.
+
+**Ajustes con el diseño nuevo - 2026-12-21**
+En el teléfono, Ajustes en cuatro grupos con tarjeta de nombre y nivel, Valores al día para leer y Borrar todo aparte ([ADR 267](DECISIONS/267-ajustes-con-el-diseno-nuevo.md)). SW v1031.
+
+**Ajustes, solo lo que sirve - 2026-12-21**
+Ajustes pasa a 11 filas: sin apariencia, letra, atajos ni CSV; centavos e Impuestos desde Intermedio; actualizar en Acerca de ([ADR 265](DECISIONS/265-ajustes-solo-lo-que-sirve.md)). SW v1028.
 
 **Leer el extracto del banco - 2026-12-21**
 El lector reconoce el PDF del extracto, lista sus movimientos marcando lo que falta y los agrega sin mover el saldo ([ADR 264](DECISIONS/264-leer-el-extracto-del-banco.md)). SW v1027.
 
 **El negocio arriba en la factura - 2026-12-21**
 La factura del gasto dice arriba el negocio, la entidad o la empresa; el recibo y el mensaje del banco lo llenan ([ADR 263](DECISIONS/263-el-negocio-arriba-en-la-factura.md)). SW v1026.
-
-**Ajustes sin cómo recibes tus ingresos - 2026-12-21**
-Tu perfil queda con el nombre; la situación ya guardada se conserva para Renta ([ADR 262](DECISIONS/262-ajustes-sin-como-recibes-tus-ingresos.md)). SW v1025.
-
-**Reservas para lo que no tienes presente - 2026-12-21**
-Reservas se explica con el aseo personal, la ropa y los regalos, y esas plantillas salen primero ([ADR 261](DECISIONS/261-reservas-para-lo-que-no-tienes-presente.md)). SW v1024.
-
----
 
 ## 3. Qué sigue
 

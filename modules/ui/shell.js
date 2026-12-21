@@ -570,7 +570,7 @@ export function initShell() {
   // de oscuro a claro en cada apertura) y, con la página oculta o el hilo
   // ocupado, la transición se abortaba con error en consola (PERF.11).
   _ponerTema(saved === 'light', { alArrancar: true });
-  // MEJ.3a (ADR 229 D1): la letra de este teléfono, antes del primer pintado.
+  // ADR 265: borra el tamaño de letra que hubiera quedado de MEJ.3a.
   initLetra();
 
   // El primario de la barra (INT.1e) puede quedar desactualizado sin

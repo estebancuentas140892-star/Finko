@@ -20,7 +20,8 @@ import { save } from '../core/storage.js';
 
 /**
  * Los tres niveles, de menos a más. `frase` es la de la pantalla de elegir
- * (las palabras de Esteban en su pedido); `queCambia`, la línea de Ajustes.
+ * (las palabras de Esteban en su pedido); `queCambia`, la línea de Ajustes en el computador; `corta`, la de la
+ * tarjeta de Ajustes en el teléfono (ADR 267).
  * Avanzado ve por ahora lo mismo que Intermedio: sus análisis llegan con NIV.3
  * y NIV.4, y la línea lo dice en vez de prometer lo que no hay.
  */
@@ -30,6 +31,7 @@ export const NIVELES = Object.freeze([
     nombre: 'Principiante',
     frase: 'Quiero aprender a organizar mi dinero desde cero.',
     queCambia: 'Ves lo esencial, en pesos: cuánto puedes gastar, qué pagar y qué deuda atender primero. Tino te avisa y te aconseja.',
+    corta: 'Lo esencial, y Finko te avisa y te aconseja más.',
     icono: 'i-ahorro',
   }),
   Object.freeze({
@@ -37,6 +39,7 @@ export const NIVELES = Object.freeze([
     nombre: 'Intermedio',
     frase: 'Ya organizo mi dinero y quiero mejorar mi control.',
     queCambia: 'Finko completo: límites, metas, comparaciones y la salud de tu dinero.',
+    corta: 'Finko completo: límites, metas y comparaciones.',
     icono: 'i-presupuesto',
   }),
   Object.freeze({
@@ -44,6 +47,7 @@ export const NIVELES = Object.freeze([
     nombre: 'Avanzado',
     frase: 'Quiero herramientas detalladas para analizar mis finanzas.',
     queCambia: 'Finko completo y con menos avisos: sin los consejos que ya conoces. Los análisis detallados llegan en las próximas versiones.',
+    corta: 'Finko completo, con menos avisos.',
     icono: 'i-bar-chart',
   }),
 ]);
@@ -80,6 +84,11 @@ const _IDS = new Set(NIVELES.map(n => n.id));
  *   D15): el dinero de hoy menos lo que falta pagar del mes.
  * - `deuda-primero`: en Deudas, qué deuda atender primero dicho en una frase
  *   (NIV.2c, D15). Es lo que Principiante ve en lugar del simulador.
+ * - `impuestos`: el bloque Impuestos de Ajustes, el perfil fiscal y los
+ *   datos de renta (ADR 265). Su lectura, la renta de Análisis, ya era de
+ *   `analisis-completo`. Lo guardado se conserva.
+ * - `centavos`: ver y escribir centavos (ADR 265). Principiante ve todo
+ *   redondeado aunque el interruptor esté encendido: `centavosActivos()`.
  *
  * @type {Readonly<Record<string, readonly string[]>>}
  */
@@ -92,6 +101,8 @@ const _PIEZAS = Object.freeze({
   'consejos': Object.freeze(['principiante', 'intermedio']),
   'puedes-gastar': Object.freeze(['principiante']),
   'deuda-primero': Object.freeze(['principiante']),
+  'impuestos': Object.freeze(['intermedio', 'avanzado']),
+  'centavos': Object.freeze(['intermedio', 'avanzado']),
 });
 
 /**
@@ -171,6 +182,17 @@ export function seMuestra(pieza, state = S) {
 export function seOfreceLugar(lugar, state = S) {
   const pieza = _PIEZA_DE_LUGAR[lugar];
   return pieza ? seMuestra(pieza, state) : true;
+}
+
+/**
+ * ¿Se ven y se escriben centavos? (CEN.1, ADR 221 y ADR 265). El interruptor
+ * de Ajustes encendido y un nivel que los ve. El dato guardado no cambia al
+ * pasar a Principiante: vuelve a valer al subir de nivel.
+ * @param {{ centavos?: unknown, nivel?: unknown } | undefined | null} [config]
+ * @returns {boolean}
+ */
+export function centavosActivos(config = S.config) {
+  return config?.centavos === true && ve('centavos', nivelActual(config));
 }
 
 /**

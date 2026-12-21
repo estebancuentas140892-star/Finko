@@ -6,14 +6,14 @@
  * a infra (regla 3 del ADR 060). Los dos dominios lo reexportan con el mismo
  * nombre de siempre.
  *
- * CEN.1 (ADR 221): con "Mostrar centavos" (`S.config.centavos`), la coma es
+ * CEN.1 (ADR 221): con "Mostrar centavos" (`centavosActivos()`, ADR 265), la coma es
  * el decimal: "5.000,60" se lee 5000.6 y un número con centavos se escribe
  * con ellos. Sin la opción, todo es entero como siempre.
  */
 
-import { S } from '../core/state.js';
+import { centavosActivos } from './nivel.js';
 
-const _conCentavos = () => S.config?.centavos === true;
+const _conCentavos = () => centavosActivos();
 
 /**
  * Agrupa miles con punto para mostrar dentro de un campo de texto.

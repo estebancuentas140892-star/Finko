@@ -32,6 +32,7 @@ import { S } from '../core/state.js';
 import { save } from '../core/storage.js';
 import { miles, desdeMiles } from '../infra/miles.js';
 import { f } from '../infra/utils.js';
+import { centavosActivos } from '../infra/nivel.js';
 import { marcarCambios } from './hojas.js';
 
 const MQ_MOVIL = '(max-width: 1023.98px)';
@@ -220,7 +221,7 @@ export function cantidadEnPalabras(valor, unidad) {
 const _conComa = (modo) => modo === 'decimal' || modo === 'porcentaje';
 
 /** CEN.1 (ADR 221): el dinero lleva coma si se eligió "Mostrar centavos". */
-const _dineroConCentavos = (modo) => !modo && S.config?.centavos === true;
+const _dineroConCentavos = (modo) => !modo && centavosActivos();
 
 // ── DOM ──────────────────────────────────────────────────────────
 

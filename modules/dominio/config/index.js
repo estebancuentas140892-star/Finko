@@ -18,6 +18,7 @@ import { registrarAccion } from '../../ui/actions.js';
 import { renderSmart, renderAll } from '../../infra/render.js';
 import { announce } from '../../infra/a11y.js';
 import { hoy, esc } from '../../infra/utils.js';
+import { APP_VERSION } from '../../core/constants.js';
 import { mdToHtml } from '../../infra/markdown.js';
 import { confirmar } from '../../ui/confirm.js';
 import { pedirPermiso } from '../../infra/notificaciones.js';
@@ -30,9 +31,7 @@ import {
 } from '../../infra/cripto-respaldo.js';
 import { pedirContrasenaRespaldo } from '../../ui/contrasena-respaldo.js';
 import { abrirModal } from '../../ui/modales.js';
-import { elegirLetra } from '../../ui/letra.js';
-import { renderPanelConfig, renderModalFiscal, desdeMiles, textoUltimoRespaldo, alternarFila, htmlResumenBorrado, htmlValoresAlDia, estadoApariencia } from './view.js';
-import { gastosACSV } from '../export/logic.js';
+import { renderPanelConfig, renderModalFiscal, desdeMiles, textoUltimoRespaldo, alternarFila, htmlResumenBorrado, htmlValoresAlDia } from './view.js';
 import { documentoLegalPorId, cargarDocumentoLegal, VERSION_LEGAL } from './legal.js';
 import { validarPin, crearBloqueo, verificarPin, limpiarFallos, candadoActivo } from './bloqueo.js';
 import { confirmarPin } from '../../ui/bloqueo-acceso.js';
@@ -40,9 +39,10 @@ import { mostrarErroresForm } from '../../infra/form-errors.js';
 import { mostrarToast } from '../../ui/toast.js';
 import { hayNinos } from '../../infra/perfiles.js';
 import { elegirNivel, datosNivel } from '../../infra/nivel.js';
+import { gastosACSV } from '../export/logic.js';
 import { initFamilia } from './familia.js';
-import { initNube } from './nube.js';
 import { initCategorias } from './categorias.js';
+import { initNube } from './nube.js';
 import { leerSesion } from '../../infra/nube.js';
 import { resumenParaBorrar, PALABRA_BORRAR_TODO } from './borrado.js';
 
@@ -125,6 +125,12 @@ async function _descargarRespaldo({ pedirPin = true } = {}) {
     save();
     const sello = document.getElementById('config-ultimo-respaldo');
     if (sello) sello.textContent = textoUltimoRespaldo(fecha).replace(/\.$/, '');
+    // ADR 267: en el teléfono la línea de "Guardar una copia" deja de avisar.
+    const linea = sello?.closest('.config-fila__estado--aviso');
+    if (linea) {
+      linea.classList.remove('config-fila__estado--aviso');
+      linea.querySelector(':scope > .icon')?.remove();
+    }
 
     announce('Datos exportados correctamente.');
     return true;
@@ -381,6 +387,17 @@ function _toggleCentavos(el) {
 }
 
 /**
+ * ADR 267: el lápiz de la tarjeta de arriba abre la mini-hoja del nombre, la
+ * que `ui/captura-telefono.js` arma con el formulario del perfil. Si todavía
+ * no está armada, el foco va al campo.
+ */
+function _editarNombre() {
+  const fila = document.querySelector('#form-perfil .ajustes-lista .recibo__fila');
+  if (fila) fila.click();
+  else document.getElementById('config-nombre')?.focus();
+}
+
+/**
  * NIV.1 (ADR 230 D4): "Cómo ves Finko". Toda la app se repinta con el nivel
  * nuevo; el foco vuelve al radio elegido, que el repintado recrea.
  * @param {HTMLInputElement} el - el radio del nivel
@@ -390,7 +407,7 @@ function _elegirNivel(el) {
   if (!elegirNivel(nivel)) return;
   renderAll();
   _repintarPanel();
-  document.querySelector(`#panel-config .config-nivel__radio[value="${nivel}"]`)?.focus();
+  document.querySelector(`#panel-config [data-action="config-nivel"][value="${nivel}"]`)?.focus();
   announce(`Ahora ves Finko en nivel ${datosNivel(nivel).nombre}.`);
 }
 
@@ -407,31 +424,6 @@ function _toggleServiciosExternos(el) {
   announce(el.checked
     ? 'Finko consultará la tasa del día cuando la necesite.'
     : 'Finko ya no consulta tasas en internet. Usará la última guardada o la que escribas.');
-}
-
-/** @param {HTMLElement} el - el <input type="checkbox"> */
-function _toggleAtajos(el) {
-  if (!S.config) S.config = {};
-  S.config.atajosTeclado = el.checked;
-  save();
-  _repintarPanel();
-  announce(el.checked ? 'Atajos de teclado activados.' : 'Atajos de teclado desactivados.');
-}
-
-function _exportarGastosCSV() {
-  const csv = gastosACSV(S.gastos ?? [], S.cuentas ?? []);
-  if (!csv) {
-    announce('No hay gastos para exportar.', 'assertive');
-    return;
-  }
-  try {
-    descargarCSV(`finko-gastos-${hoy()}.csv`, csv);
-    const n = S.gastos?.length ?? 0;
-    announce(`${n} gasto${n === 1 ? '' : 's'} exportado${n === 1 ? '' : 's'} a CSV.`);
-  } catch (err) {
-    console.error('[config] exportarGastosCSV falló:', err);
-    announce('No se pudo exportar. Intenta de nuevo.', 'assertive');
-  }
 }
 
 /**
@@ -637,6 +629,13 @@ function _inyectarPanel() {
     if (nombre) S.perfil.nombre = nombre;
 
     save();
+    // ADR 267: en el teléfono, la tarjeta de arriba dice el nombre y su inicial.
+    if (nombre) {
+      const titulo = panel.querySelector('.config-yo__nombre');
+      const inicial = panel.querySelector('.config-yo__inicial');
+      if (titulo) titulo.textContent = nombre;
+      if (inicial) inicial.textContent = nombre.charAt(0).toUpperCase();
+    }
     _confirmarGuardado('config-perfil-ok');
     announce('Perfil actualizado.');
   });
@@ -658,6 +657,27 @@ function _inyectarPanel() {
   _pintarVersion();
 }
 
+/**
+ * Exportar los gastos a CSV. ADR 265: ya no tiene botón en Ajustes (el
+ * respaldo lleva todo); la acción y sus pruebas quedan hasta decidir si el
+ * CSV se borra del todo.
+ */
+function _exportarGastosCSV() {
+  const csv = gastosACSV(S.gastos ?? [], S.cuentas ?? []);
+  if (!csv) {
+    announce('No hay gastos para exportar.', 'assertive');
+    return;
+  }
+  try {
+    descargarCSV(`finko-gastos-${hoy()}.csv`, csv);
+    const n = S.gastos?.length ?? 0;
+    announce(`${n} gasto${n === 1 ? '' : 's'} exportado${n === 1 ? '' : 's'} a CSV.`);
+  } catch (err) {
+    console.error('[config] exportarGastosCSV falló:', err);
+    announce('No se pudo exportar. Intenta de nuevo.', 'assertive');
+  }
+}
+
 // ── ACTUALIZAR APP (UPD.3) ───────────────────────────────────────
 
 /** Copy de cada resultado de `buscarActualizacion()` que deja al usuario en Ajustes. */
@@ -677,6 +697,9 @@ async function _pintarVersion() {
   const numero = await versionInstalada();
   const el = document.getElementById('config-version-instalada');
   if (el && numero) el.textContent = ` (${numero})`;
+  // ADR 265: la fila cerrada de "Acerca de Finko" dice también cuál es.
+  const fila = document.querySelector('[data-fila="acerca"] .config-fila__estado');
+  if (fila && numero) fila.textContent = `Versión ${APP_VERSION} (${numero})`;
 }
 
 /** @param {string} texto */
@@ -714,6 +737,9 @@ async function _buscarActualizacion() {
 
   if (boton) boton.disabled = false;
   _estadoActualizacion(_COPY_ACTUALIZACION[resultado]);
+  // ADR 267: en el teléfono "Reparar la app" sale solo cuando hace falta.
+  const reparar = document.getElementById('config-reparar-btn');
+  if (reparar) reparar.hidden = false;
 }
 
 /**
@@ -794,12 +820,6 @@ async function _crearCandado(e) {
   });
 }
 
-/** La línea de la fila "Apariencia" al cambiar el tema o la letra sin repintar (ADR 250). */
-function _pintarEstadoApariencia() {
-  const estado = document.querySelector('[data-fila="apariencia"] .config-fila__estado');
-  if (estado) estado.textContent = estadoApariencia();
-}
-
 /**
  * Quita el candado. Pide el PIN actual: sin eso, cualquiera que llegue al panel
  * con la app ya abierta lo desactiva.
@@ -845,7 +865,6 @@ export function initConfig() {
   registrarAccion('proteger-datos',         _protegerDatos);
   registrarAccion('activar-notificaciones', _activarNotificaciones);
   registrarAccion('toggle-notificaciones',  _toggleNotificaciones);
-  registrarAccion('toggle-atajos',          _toggleAtajos);
   registrarAccion('toggle-centavos',        _toggleCentavos);
   registrarAccion('config-nivel',           _elegirNivel);
   registrarAccion('toggle-servicios-externos', _toggleServiciosExternos);
@@ -856,6 +875,7 @@ export function initConfig() {
   registrarAccion('buscar-actualizacion', _buscarActualizacion);
   registrarAccion('reparar-app',          _repararApp);
   registrarAccion('config-fila',          alternarFila);
+  registrarAccion('config-nombre',        _editarNombre);
   _wireLegalLinks();
 
   // El panel se inyecta la primera vez que la sección está activa.
@@ -889,7 +909,7 @@ export function initConfig() {
   // recargar (antes seguía con el de ayer hasta volver a entrar).
   // Solo esas filas: rehacer Ajustes borraría lo que se esté escribiendo.
   EventBus.on('indicadores:actualizados', () => {
-    const valores = document.querySelector('.config-section--tasas .config-info--valores');
+    const valores = document.querySelector('.config-section--tasas .config-info--valores, .config-valores__lista');
     if (valores) valores.innerHTML = htmlValoresAlDia();
   });
   EventBus.on('storage:cuota', ({ nivel }) => {
@@ -897,29 +917,5 @@ export function initConfig() {
       announce('Tu almacenamiento local está casi lleno. Exporta un respaldo desde Ajustes.', 'assertive');
     }
     renderSmart(_inyectarPanel, 'config');
-  });
-
-  document.addEventListener('change', (e) => {
-    // MEJ.3a (ADR 229 D1): la letra cambia en el acto; la fila dice cuál quedó.
-    if (e.target?.matches?.('[data-letra]')) {
-      const t = elegirLetra(e.target.value);
-      _pintarEstadoApariencia();
-      announce(`Letra ${t.nombre.toLowerCase()}.`);
-    }
-  });
-
-  // Resyncar el toggle de tema cuando el usuario lo cambia (desde aqui,
-  // desde el sidebar o desde el modal Mas). El handler global `theme-toggle`
-  // ya hace el trabajo de aplicar el tema; aqui solo refrescamos el checkbox
-  // y el texto del label dentro del panel de config.
-  // setTimeout(0): el browser revierte `checked` asíncronamente después de
-  // e.preventDefault() en el click del checkbox; hay que esperar ese tick.
-  EventBus.on('theme:change', ({ light }) => {
-    setTimeout(() => {
-      const toggle = document.getElementById('toggle-tema');
-      if (!toggle) return;
-      _pintarEstadoApariencia();
-      toggle.checked = light;
-    }, 0);
   });
 }

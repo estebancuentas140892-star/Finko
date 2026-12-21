@@ -14,11 +14,30 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(config): salario mínimo 2027 y el dólar dice que es el oficial · 2026-12-21
 
-Sin ADR (aplica el 224 y el 246); ficha [`contexto/configuracion.md`](contexto/configuracion.md). SW v1028. Pedido directo.
+Sin ADR (aplica el 224 y el 246); ficha [`contexto/configuracion.md`](contexto/configuracion.md). SW v1032. Pedido directo.
 
 - `LEGAL_POR_ANIO[2027]`: salario $1.927.746 y auxilio $294.254 (acuerdo de la Comisión de Concertación del 15-12-2026), UVT $55.673 (proyecto de resolución DIAN del 25-11-2026). Rigen solos desde el 1 de enero; falta poner el número del decreto y de la resolución final cuando salgan.
-- El dólar no estaba atrasado: $3.445,69 es la TRM que rige del 19 al 21 de diciembre. Lo que la persona ve en otros sitios es el precio del mercado durante el día, que no tiene fuente gratis y oficial; la nota lo dice.
+- El dólar no estaba atrasado: $3.445,69 es la TRM que rige del 19 al 21 de diciembre. Lo que la persona ve en otros sitios es el precio del mercado durante el día, que no tiene fuente gratis y oficial; la línea del dólar lo dice en los dos anchos.
 - En diciembre, "Salario mínimo" dice cuánto será desde el 1 de enero.
+
+### feat(config): Ajustes con el diseño nuevo, en el teléfono · 2026-12-21
+
+[ADR 267](DECISIONS/267-ajustes-con-el-diseno-nuevo.md) (cambia el 250 y el 265 en el teléfono); ficha [`contexto/configuracion.md`](contexto/configuracion.md). SW v1031. Diseño aprobado en Claude Design.
+
+- Cuatro grupos (Tú, Valores al día, Tu información, Finko) y "Borrar todo" al final, aparte y en rojo. Cada fila con ícono, nombre corto y una línea de para qué sirve.
+- Arriba, la tarjeta con tu nombre (el lápiz abre su mini-hoja) y los tres niveles en un toque, con una frase corta (`corta` en `NIVELES`).
+- Guardar y recuperar una copia, Impuestos, Compartir y Buscar actualización se hacen con un toque; "Reparar la app" sale solo después de buscar. Valores al día es para leer, sin la inflación.
+- Lo que el diseño no traía se conserva: el candado, la contraseña de la copia y el borrado del navegador van juntos en "Proteger tus datos"; "Acerca de" sale y la versión va en Buscar actualización.
+
+### feat(config): Ajustes, solo lo que sirve · 2026-12-21
+
+[ADR 265](DECISIONS/265-ajustes-solo-lo-que-sirve.md) (retira el 229 D1-D2; extiende el 230); ficha [`contexto/configuracion.md`](contexto/configuracion.md). SW v1028. Pedido directo.
+
+- Salen Apariencia (el tema tiene su botón arriba), "Tamaño de la letra" con su muestra "Tu dinero disponible hoy" y el bloque de atajos. Un `fk_letra` guardado se borra al arrancar.
+- Centavos va en Tu perfil y, como Impuestos, solo desde Intermedio: `centavosActivos()` deja todo redondeado en Principiante sin cambiar el dato.
+- Respaldo: guardar, restaurar y borrar. El CSV y el informe salen de Ajustes (el informe sigue en Análisis); el código del CSV queda sin botón.
+- "Tus categorías" sale solo con alguna propia; Comparte Finko es un botón (sin hoja del sistema, copia el enlace); "Acerca de Finko" dice la versión con su número y trae "Buscar actualización".
+- El interruptor de los atajos vive en la lista que abre "?", que se abre siempre.
 
 ### feat(documentos): Finko lee el extracto del banco · 2026-12-21
 
@@ -442,4 +461,3 @@ Ficha [documentos](contexto/documentos.md). La misma factura daba otra cosa en e
 - **Lugar:** la palabra del tipo de lugar a la que le falta o le sobra una letra se devuelve ("OTARÍA" es NOTARÍA), con una lista de 26 palabras.
 - **Fecha:** "2026/12/71 11:53" (el esfero vuelve 7 el 1) se lee como el 11, con "Revisa".
 - Tests: 7 unitarios con el texto que leyeron el celular y el PC. SW v972.
-

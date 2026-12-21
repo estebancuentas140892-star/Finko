@@ -83,13 +83,12 @@ test.describe('Tu informe (ADR 233)', () => {
     await expect(page.locator('#modal-informe [data-informe-cuenta]')).toContainText('la primera fecha no puede ser después');
   });
 
-  test('desde Ajustes: "Descargar un informe" abre la misma hoja', async ({ page }) => {
+  test('Ajustes ya no lo repite: el informe vive en Análisis (ADR 265)', async ({ page }) => {
     await sembrar(page, ESTADO);
     await page.goto('/#config');
     await page.waitForSelector('#sec-config.active', { timeout: 10_000 });
-    await page.locator('[data-action="config-fila"][data-fila="datos"]').click();
-    await page.locator('#config-fila-datos [data-action="informe-abrir"]').click();
-    await expect(page.locator('#modal-informe[data-open]')).toHaveCount(1);
+    await expect(page.locator('#panel-config [data-action="importar-datos"]')).toBeVisible();
+    await expect(page.locator('#panel-config [data-action="informe-abrir"]')).toHaveCount(0);
   });
 });
 

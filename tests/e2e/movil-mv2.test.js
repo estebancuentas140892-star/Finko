@@ -729,29 +729,32 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect(page.locator('#sec-agenda .banner-proposito')).toHaveCount(0);
     await expect(page.locator('.cal-mes .cal-d:not(.cal-d--vacio)').first()).toBeVisible();
   });
-  test('Ajustes: un índice de filas que se abren en su sitio (ADR 112)', async ({ page }) => {
+  test('Ajustes: grupos con título, filas que se abren en su sitio y Borrar todo al final (ADR 267)', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: CUENTAS, perfil: { nombre: 'Laura', smmlv: 1750905 } }));
     await page.goto('/#config');
-    const filas = page.locator('#sec-config .config-fila__boton');
-    await expect(filas.first()).toBeVisible({ timeout: 10_000 });
-    // ADR 136 D1: "Tú y tu familia" primero, con la inicial en la teja.
-    await expect(page.locator('#sec-config .config-grupo__label').first()).toHaveText('Tú y tu familia');
-    await expect(filas.first()).toContainText('Laura');
+    await expect(page.locator('#sec-config .config-yo')).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('#sec-config .config-grupo__label')).toHaveText(['Tú', 'Valores al día', 'Tu información', 'Finko']);
+    await expect(page.locator('.config-yo__nombre')).toHaveText('Laura');
+    // ADR 267: todo cabe en unas dos pantallas de 844 px.
     const alto = await page.evaluate(() => document.querySelector('#sec-config').getBoundingClientRect().height);
-    // ADR 250: de 19 filas a 13; a 390 px el índice mide unos 1.100 px.
-    expect(alto).toBeLessThan(1250);
+    expect(alto).toBeLessThan(1700);
+    // Cada fila que se toca mide al menos 44 px.
+    const bajas = await page.evaluate(() => [...document.querySelectorAll('#sec-config .config-fila__boton, #sec-config .config-yo__nivel, #sec-config .config-yo__editar')]
+      .filter(el => el.getBoundingClientRect().height < 44).length);
+    expect(bajas).toBe(0);
 
-    // El candado se abre en su sitio, con su formulario.
+    // Proteger tus datos se abre en su sitio, con el candado.
     await expect(page.locator('#form-bloqueo-crear')).toBeHidden();
     await page.locator('[data-fila="bloqueo"]').click();
     await expect(page.locator('#form-bloqueo-crear')).toBeVisible();
 
-    // Cambiar el tema, dentro de "Apariencia" (ADR 250), cambia la línea de
-    // su fila: lo abierto sigue abierto.
-    await page.locator('[data-fila="apariencia"]').click();
-    await page.locator('label[for="toggle-tema"]').click();
-    await expect(page.locator('[data-fila="apariencia"] .config-fila__estado')).toHaveText('Tema claro, letra normal');
+    // Abrir otra fila no cierra la que estaba abierta.
+    await page.locator('[data-fila="legal"]').click();
+    await expect(page.locator('#config-fila-legal [data-action="abrir-legal"]').first()).toBeVisible();
     await expect(page.locator('#form-bloqueo-crear')).toBeVisible();
+
+    // Borrar todo va aparte y al final.
+    await expect(page.locator('#panel-config > .config-peligro:last-child [data-action="resetear-app"]')).toBeVisible();
   });
   test('al bajar, la barra de lentes queda arriba y sigue llevando a su lente (ADR 113)', async ({ page }) => {
     test.skip(new Date().getDate() < 8, 'la lista del mes aún no se desplaza');
@@ -1250,7 +1253,9 @@ test.describe('MV2 - escritorio sin cambios', () => {
     await expect(page.locator('#sec-config .config-fila__boton')).toHaveCount(0);
     // ADR 250: el mismo orden del teléfono.
     await expect(page.locator('#sec-config .config-grupo__label').first()).toHaveText('Tú y tu familia');
-    await expect(page.locator('#toggle-atajos')).toBeAttached();
+    // ADR 265: el interruptor de los atajos vive en su lista, no en Ajustes.
+    await expect(page.locator('#panel-config #toggle-atajos')).toHaveCount(0);
+    await expect(page.locator('#modal-atajos #toggle-atajos')).toBeAttached();
   });
 
   test('Distribuir desde Inicio sigue llevando a Mis cuentas (ADR 110 D1)', async ({ page }) => {
