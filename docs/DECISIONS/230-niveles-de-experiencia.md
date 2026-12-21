@@ -1,6 +1,6 @@
 # ADR 230 - Niveles de experiencia: Principiante, Intermedio y Avanzado
 
-**Estado:** Aceptada. NIV.1 aplicada (2026-12-17, SW v953); NIV.2a aplicada (2026-12-20, SW v996, D12); NIV.2b aplicada (2026-12-20, SW v998, D13 y D14); NIV.2c a NIV.5 pendientes en el tablero.
+**Estado:** Aceptada. NIV.1 aplicada (2026-12-17, SW v953); NIV.2a aplicada (2026-12-20, SW v996, D12); NIV.2b aplicada (2026-12-20, SW v998, D13 y D14); NIV.2c aplicada (2026-12-21, SW v1020, D15 y D16); NIV.2d a NIV.5 pendientes en el tablero.
 **Fecha:** 2026-12-17
 **Autores:** Esteban (pedido: tres niveles de conocimiento financiero sobre los mismos datos, que cambien la experiencia completa y no bloqueen funciones; aprobó en una tarjeta de decisión la propuesta "Finko: niveles de experiencia, auditoría y propuesta" con sus cinco recomendaciones); Claude Opus 5.5 (auditoría e implementación).
 **Relación:** **Acota** el [ADR 003](003-tono-neutral-profesional.md) (en Avanzado se permiten términos técnicos, cada uno con su línea que lo explica; rige desde NIV.3). **Reabre** la nota 1 del D3 del [ADR 024](024-reorganizacion-navegacion-movil.md) (Análisis vuelve a mostrar el ingreso como flujo: en NIV.1 solo en Principiante). **Respeta** el [ADR 087](087-inicio-en-movil-tambien-avisa-y-no-resume.md) (Inicio avisa, no resume: el panel de Avanzado vive en Análisis), el [ADR 101](101-finko-del-adulto-decide-no-ensena.md) (el adulto decide, no recibe lecciones) y el [ADR 219](219-captura-guiada.md) (los formularios guiados no cambian). **No toca** el perfil del niño ([ADR 093](093-perfiles-en-el-dispositivo-y-modo-nino.md), [ADR 100](100-el-nino-empieza-solo.md)). No toca el ADN ni el schema (sigue en v60). Sin servicios nuevos ni costos.
@@ -117,6 +117,24 @@ Para quien ya sabe, que Finko le repita cómo ahorrar molesta. Se separa **el he
 - **No se tocan** los avisos de pagos, límites excedidos, respaldo ni metas alcanzadas: son hechos. Tampoco las hojas de ayuda (?), que se abren a pedido.
 - Ajustes dice el cambio: Principiante "Ves lo esencial, en pesos, y Tino te acompaña con consejos"; Avanzado "Finko completo, sin los consejos que ya conoces".
 
+### D15. Principiante: Finko ayuda más (NIV.2c)
+
+Pedido directo (2026-12-21): los niveles son una escuela. Quien no sabe nada de finanzas necesita respuestas simples y que Finko le avise; quien avanza, menos ayuda. Principiante no necesita un análisis: necesita saber cuánto tiene, cuánto gastó, cuánto puede gastar y qué tiene que pagar. Lo primero, lo segundo y lo cuarto ya estaban (el saldo, Día a día en pesos, Atención hoy); faltaba lo tercero y una ayuda con las deudas.
+
+- **Pieza `puedes-gastar`** (solo Principiante): bajo el saldo de Inicio, "Puedes gastar $X hasta fin de mes" y "Unos $Y al día, después de pagar $Z". $X es el dinero de hoy menos lo que falta pagar del mes (lo vencido y lo que vence hasta el último día), con el mismo motor de "Pagar los N" (`pagosPendientesDelMes`). Si los pagos pasan el dinero, no da una cifra negativa: dice "Tus pagos del mes suman más que tu dinero" y cuánto falta. Con el ojo puesto o sin cuentas, no sale. Es un aviso (ADR 087), no un resumen.
+- **Pieza `deuda-primero`** (solo Principiante): en Deudas, con Tino, qué deuda atender primero en una frase ("Abona primero a Tarjeta: es la más pequeña..."). No es otro cálculo: traduce la recomendación principal del motor (ADR 189 D5), así dice lo mismo que "Finko revisó tus deudas" de Intermedio. Sin porcentajes ni estrategias (D13). Si una deuda crece, dice eso primero.
+- **El resumen de cada pestaña se queda.** La hoja "Resumen" (las barras de seis meses) es también el selector de mes y solo se abre a pedido; está en pesos y se entiende sin saber finanzas.
+
+### D16. Avanzado: menos avisos (NIV.2c)
+
+Quien ya sabe qué es un gasto fantasma o qué deuda pagar primero no necesita que Finko se lo diga cada mes. Se amplía la pieza `consejos` (D14), que Avanzado no ve:
+
+- **Gastos fantasma** (la sugerencia de Día a día con Tino y el aviso de gastos hormiga de escritorio). La pregunta "¿Fue una necesidad o un deseo?" sí sale: es un dato que falta, no un consejo.
+- **"Finko revisó tus deudas"**: en su lugar, la entrada de siempre al simulador ("¿Cómo salir más rápido?"). La herramienta queda; el consejo, no.
+- **El aviso "Tus suscripciones"** de Inicio (`suscripciones-varias`), que invita a revisarlas.
+- Siguen en Avanzado los hechos: pagos, débitos sin saldo, límites pasados, respaldo, metas y "¿Es un gasto fijo?", que ahorra trabajo de anotar.
+- **Intermedio no cambia**: ve las alertas de siempre (D5).
+
 ### D11. Las rebanadas
 
 | Rebanada | Qué entra |
@@ -124,7 +142,8 @@ Para quien ya sabe, que Finko le repita cómo ahorrar molesta. Se separa **el he
 | **NIV.1** (esta) | La base (D3, D6), elegir al empezar y en Ajustes (D4), Novedades (D5) y Análisis en Principiante (D7) |
 | NIV.2a | Inversión fuera de la navegación de Principiante (D12) |
 | NIV.2b | Estrategia de deudas y porcentajes fuera de Principiante (D13); consejos fuera de Avanzado (D14) |
-| NIV.2c | Lo que falta de Principiante: "cuánto puedes gastar" en Inicio, Gastos en pesos y Deudas con lo esencial |
+| NIV.2c | Principiante: "cuánto puedes gastar" en Inicio y qué deuda atender primero (D15); Avanzado con menos avisos (D16) |
+| NIV.2d | La tarjeta de reparto del ingreso en pesos para Principiante |
 | NIV.3 | Avanzado: flujo de caja de seis meses, nivel de endeudamiento, variación por categoría y el lenguaje técnico explicado (D8, D9) |
 | NIV.4 | Evolución del patrimonio, con una foto mensual guardada desde que se publique (bump de schema) |
 | NIV.5 | Finko sugiere avanzar, sin cambiar el nivel solo |

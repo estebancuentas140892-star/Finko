@@ -29,7 +29,7 @@ export const NIVELES = Object.freeze([
     id: 'principiante',
     nombre: 'Principiante',
     frase: 'Quiero aprender a organizar mi dinero desde cero.',
-    queCambia: 'Ves lo esencial, en pesos, y Tino te acompaña con consejos. Lo demás sigue a un toque.',
+    queCambia: 'Ves lo esencial, en pesos: cuánto puedes gastar, qué pagar y qué deuda atender primero. Tino te avisa y te aconseja.',
     icono: 'i-ahorro',
   }),
   Object.freeze({
@@ -43,7 +43,7 @@ export const NIVELES = Object.freeze([
     id: 'avanzado',
     nombre: 'Avanzado',
     frase: 'Quiero herramientas detalladas para analizar mis finanzas.',
-    queCambia: 'Finko completo, sin los consejos que ya conoces. Los análisis detallados llegan en las próximas versiones.',
+    queCambia: 'Finko completo y con menos avisos: sin los consejos que ya conoces. Los análisis detallados llegan en las próximas versiones.',
     icono: 'i-bar-chart',
   }),
 ]);
@@ -73,7 +73,13 @@ const _IDS = new Set(NIVELES.map(n => n.id));
  * - `consejos`: los consejos de cómo manejar el dinero (D14): felicitaciones
  *   y sugerencias de Límites, la recomendación del 20 % en Ahorro, el costo
  *   de un avance y el aviso de avances seguidos. Avanzado ya los conoce y no
- *   los ve; los hechos (cuánto, cuándo, qué venció) se ven en todos.
+ *   los ve; los hechos (cuánto, cuándo, qué venció) se ven en todos. Desde
+ *   NIV.2c (D16) también: Gastos fantasma, "Finko revisó tus deudas" y el
+ *   aviso de revisar las suscripciones.
+ * - `puedes-gastar`: "Puedes gastar $X hasta fin de mes" en Inicio (NIV.2c,
+ *   D15): el dinero de hoy menos lo que falta pagar del mes.
+ * - `deuda-primero`: en Deudas, qué deuda atender primero dicho en una frase
+ *   (NIV.2c, D15). Es lo que Principiante ve en lugar del simulador.
  *
  * @type {Readonly<Record<string, readonly string[]>>}
  */
@@ -84,6 +90,8 @@ const _PIEZAS = Object.freeze({
   'deudas-estrategia': Object.freeze(['intermedio', 'avanzado']),
   'porcentajes': Object.freeze(['intermedio', 'avanzado']),
   'consejos': Object.freeze(['principiante', 'intermedio']),
+  'puedes-gastar': Object.freeze(['principiante']),
+  'deuda-primero': Object.freeze(['principiante']),
 });
 
 /**

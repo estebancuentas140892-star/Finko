@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-21. Última tarea cerrada: lo que sirve de la factura (ADR 258).
+> Revisado: 2026-12-21. Última tarea cerrada: NIV.2c, lo que ve cada nivel (ADR 230 D15 y D16).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,7 +13,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7767/7767 (2026-12-21) |
+| Tests unitarios + integración | 7774/7774 (2026-12-21) |
 | Tests E2E | 998/999 (2026-12-19); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Lo que ve cada nivel - 2026-12-21**
+Principiante ve cuánto puede gastar y qué deuda pagar primero; Avanzado, menos consejos ([ADR 230](DECISIONS/230-niveles-de-experiencia.md) D15 y D16). SW v1020.
 
 **Lo que sirve de la factura - 2026-12-21**
 La factura del gasto suma la hora, con cuánto pagaste y lo que te devolvieron, y el número de factura con el NIT, solo si existen; el recibo los llena ([ADR 258](DECISIONS/258-lo-que-sirve-de-la-factura.md)). SW v1019.
@@ -37,15 +40,12 @@ Cerrar la factura de lo dicho ya no trae la colilla, y cambiar un dato de la fac
 **El mensaje de cualquier empresa - 2026-12-21**
 "Un mensaje que te llegó" lee el SMS de tu banco, Claro, EPM u otra empresa, y toma la empresa como quien cobra ([ADR 255](DECISIONS/255-el-mensaje-de-cualquier-empresa.md)). SW v1013.
 
-**Cada casilla dice para qué sirve - 2026-12-20**
-Debajo de cada casilla opcional, una frase de para qué es; "Se cobra solo a" y "Débito automático" pasan a "Pago automático" con su interruptor ([ADR 254](DECISIONS/254-cada-casilla-dice-para-que-sirve.md)). SW v1012.
-
 ---
 
 ## 3. Qué sigue
 
 - **Fase actual:** post-v1.0. **Nueva etapa de mejoras** (tarjeta MEJ en [`board/transversal.md`](board/transversal.md)): sigue MEJ.6, recordatorios; MEJ.4 se afina con mensajes reales. **Lector de recibos** (LEC): LEC.7 lee lo entregado y el cambio; sigue LEC.6b, informe final.
-- **Niveles** (tarjeta NIV, [ADR 230](DECISIONS/230-niveles-de-experiencia.md)): siguen NIV.2c a NIV.5.
+- **Niveles** (tarjeta NIV, [ADR 230](DECISIONS/230-niveles-de-experiencia.md)): siguen NIV.2d a NIV.5.
 - **Captura guiada** ([ADR 219](DECISIONS/219-captura-guiada.md)): GUI.1 a GUI.5b, GUI.6 y GUI.7 cerradas; sigue GUI.5c (la categoría nueva de un gasto); GUI.0 y GUI.8 esperan un iPhone y el Redmi reales ([`board/transversal.md`](board/transversal.md)).
 - **Un teclado para cada dato, formularios de Ahorro y dónde lo guardas** ([ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md), [216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md), [217](DECISIONS/217-donde-lo-guardas-por-entidad.md)): aplicados enteros; falta un iPhone y el Redmi al 115 %.
 - **Orientación del teléfono** ([ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md)): ORI.1 entera; de ORI.2 llegaron seis dibujos de Tino y faltan cinco ([`board/transversal.md`](board/transversal.md)); falta el Redmi al 115 %.

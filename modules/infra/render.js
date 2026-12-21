@@ -9,7 +9,7 @@
  */
 
 import { S } from '../core/state.js';
-import { f, esc as _esc } from './utils.js';
+import { f, esc as _esc, hoy } from './utils.js';
 import { countUp, stopCount } from './animate.js';
 import { ajustarCifra } from './cifra-que-cabe.js';
 import { bancoAvatar, bancoClase } from './bancos.js';
@@ -19,6 +19,8 @@ import { calcularTotalCuentas, cuentasActivas as activasDe, nombreCortoCuenta, r
 // INI.6a (ADR 181 D1): qué es efectivo lo dice una sola regla, la de Retirar efectivo.
 import { esCuentaEfectivo } from '../dominio/tesoreria/logic/transferencias.js';
 import { montosOcultos } from './privacidad.js';
+import { ve } from './nivel.js';
+import { cuantoPuedesGastar } from './estado-obligacion.js';
 import { seccionDelHash } from './router.js';
 
 /**
@@ -188,6 +190,32 @@ export function vaciarRendersProgramados() {
 // ── ACTUALIZACIONES DE ESTADO GLOBAL ────────────────────────────
 
 /**
+ * "Puedes gastar $X hasta fin de mes" (ADR 230 D15): solo en Principiante,
+ * con cuentas y sin el ojo puesto. Si los pagos del mes pasan el dinero, lo
+ * dice en vez de dar una cifra negativa.
+ *
+ * @param {boolean} callar sin cuentas o con los montos ocultos.
+ * @param {number} disponible el total de las cuentas.
+ */
+function _pintarLibre(callar, disponible) {
+  const el = document.getElementById('saldo-libre');
+  if (!el) return;
+  const r = !callar && ve('puedes-gastar')
+    ? cuantoPuedesGastar({ disponible, compromisos: S.compromisos, gastos: S.gastos, hoyISO: hoy() })
+    : null;
+  el.hidden = !r;
+  if (!r) { el.innerHTML = ''; return; }
+  const falta = r.libre < 0;
+  el.classList.toggle('hero-inicio__libre--falta', falta);
+  const pagos = r.pagos > 0 ? `, después de pagar ${f(r.pagos)}` : '';
+  el.innerHTML = falta
+    ? `<span class="hero-inicio__libre-t">Tus pagos del mes suman más que tu dinero</span>
+       <span class="hero-inicio__libre-sub">Te faltan <strong>${f(-r.libre)}</strong> para cubrir ${f(r.pagos)}</span>`
+    : `<span class="hero-inicio__libre-t">Puedes gastar <strong>${f(r.libre)}</strong> hasta fin de mes</span>
+       <span class="hero-inicio__libre-sub">${r.dias > 1 ? `Unos ${f(r.porDia)} al día` : 'Hoy es el último día'}${pagos}</span>`;
+}
+
+/**
  * Recalcula el saldo total visible en el dashboard.
  *
  * - Suma `saldo` de todas las `S.cuentas` activas.
@@ -252,6 +280,8 @@ export function updSaldo() {
   const desc  = document.getElementById('saldo-desc');
   const label = document.getElementById('hero-saldo-label');
   const valor = document.getElementById('saldo-total');
+
+  _pintarLibre(sinCuentas || oculto, totalCuentas);
 
   if (guia)  guia.hidden  = !sinCuentas;
   if (desc)  desc.hidden  =  sinCuentas;

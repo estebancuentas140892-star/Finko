@@ -686,6 +686,9 @@ function _renderInsightHormigas(delMes, oculto) {
   const { anio, mes } = _mesVisible();
   const pregunta = preguntaHormiga(S.gastos ?? [], `${anio}-${String(mes + 1).padStart(2, '0')}`, opciones);
   if (pregunta) return htmlPreguntaHormiga(pregunta, oculto);
+  // ADR 230 D16: Gastos fantasma es un consejo; Avanzado ya sabe qué es y no
+  // lo ve. La pregunta de arriba sí: es un dato que falta, no un consejo.
+  if (!ve('consejos')) return '';
 
   const hormigas = detectarHormigas(delMes, opciones.tope, undefined, {
     historial: S.gastos ?? [],

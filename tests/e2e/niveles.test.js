@@ -45,6 +45,17 @@ test.describe('teléfono', () => {
     expect(Math.abs(finRiel - finMetas)).toBeLessThan(3);
   });
 
+  test('Principiante: Inicio dice cuánto puedes gastar, y el ojo lo tapa (ADR 230 D15)', async ({ page }) => {
+    await sembrarSiVacio(page, conDatos({ nivel: 'principiante' }));
+    await page.goto('/#dash');
+    const libre = page.locator('#saldo-libre');
+    await expect(libre).toBeVisible();
+    await expect(libre).toContainText('Puedes gastar $1.500.000 hasta fin de mes');
+    // Con el ojo puesto la cifra no sale.
+    await page.locator('#sec-dash [data-action$="saldo-visibilidad"]:visible').first().click();
+    await expect(libre).toBeHidden();
+  });
+
   test('Principiante: tu mes en tres respuestas, el completo a un toque y de vuelta', async ({ page }) => {
     await sembrar(page, conDatos({ nivel: 'principiante' }));
     await page.goto('/#analisis');

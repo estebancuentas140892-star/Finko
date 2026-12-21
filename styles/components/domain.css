@@ -1981,6 +1981,23 @@ button.chip:focus-visible {
   color: var(--fk-text-secondary);
 }
 
+/* ADR 230 D15 (NIV.2c): "Puedes gastar $X hasta fin de mes", solo en
+   Principiante. Dos líneas: la cifra y cómo se reparte. Si los pagos pasan
+   el dinero, la primera línea va en el color de advertencia. */
+.hero-inicio__libre {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: var(--fk-space-3) 0 0;
+  font-size: var(--fk-text-sm);
+  color: var(--fk-text-primary);
+}
+.hero-inicio__libre-sub {
+  font-size: var(--fk-text-xs);
+  color: var(--fk-text-secondary);
+}
+.hero-inicio__libre--falta .hero-inicio__libre-t { color: var(--fk-warning-text); font-weight: var(--fk-font-bold); }
+
 /* Ojo de privacidad (IN.2 + ADR 034 D3): anclado a la esquina, fuera del
    flujo del monto: su posición nunca cambia al alternar visible/oculto.
    Botón propio (sin .btn): el min-height táctil de 44px que responsive.css

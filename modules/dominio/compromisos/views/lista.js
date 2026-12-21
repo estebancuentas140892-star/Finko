@@ -35,7 +35,7 @@ import {
 import {
   pagosPendientesDelMes, textoEstadoObligacion, resumenObligaciones, tituloObligaciones,
 } from '../../../infra/estado-obligacion.js';
-import { getEstrategiaUI, htmlEntradaPlanSalida } from './estrategia.js';
+import { getEstrategiaUI, htmlEntradaPlanSalida, htmlDeudaPrimero } from './estrategia.js';
 import { etiquetaCategoriaDeuda } from './formularios.js';
 import { prefijoMesBloque } from '../../../infra/mes-bloque.js';
 import { vigilarTejas } from '../../../ui/tejas.js';
@@ -1440,7 +1440,7 @@ function _renderInventarioDeudas(deudas, oculto, atrasos) {
   // GAS.15c (ADR 191 D8): "Finko revisó tus N deudas" va bajo la tarjeta, en
   // las dos pestañas, como el lienzo.
   return `
-    ${htmlEntradaPlanSalida({ sugerencia: true })}
+    ${htmlEntradaPlanSalida({ sugerencia: true })}${htmlDeudaPrimero()}
     <div class="deudas-puertas" role="group" aria-label="Tipo de deuda">${puertas}</div>
     ${listaHtml}
     <button type="button" class="deudas-agregar" data-action="comp-elegir-tipo-nuevo-ir" data-tipo="${puerta.tipo}">
