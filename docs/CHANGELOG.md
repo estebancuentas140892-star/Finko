@@ -12,6 +12,12 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(documentos): escanear un recibo ya no ofrece pegar un mensaje · 2026-12-21
+
+Ficha [`contexto/documentos.md`](contexto/documentos.md). SW v1017. El inicio del escáner repetía "Pegar un mensaje que te llegó", que ya tiene su entrada en Registrar y en la hoja de contarle a Finko. Ahora solo dice "Tomar foto" y "Elegir imagen o PDF".
+
+- Tests: 1 unitario ajustado (`mensajes-banco.test.js`).
+
 ### fix(documentos): un solo formulario, y cambiar un dato cambia solo ese · 2026-12-21
 
 [ADR 256](DECISIONS/256-un-solo-formulario-al-hablar.md); ficha [`contexto/documentos.md`](contexto/documentos.md). SW v1016. Cerrar la factura de lo dicho devolvía la colilla: la persona veía dos formularios.

@@ -397,9 +397,6 @@ export function htmlInicioEscaner({ descargado, guardados = 0 }) {
         <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-elegir" data-fuente="archivo">
           ${icon('doc')}<span>Elegir imagen o PDF</span>
         </button>
-        <button class="btn btn-ghost escaner__boton" type="button" data-action="escanear-pegar">
-          ${icon('nota')}<span>Pegar un mensaje que te llegó</span>
-        </button>
       </div>
       <div class="escaner__acciones" data-escaner-guardados${guardados > 0 ? `>${htmlBotonDocumentos(guardados)}` : ' hidden>'}</div>${primeraVez}
     </div>`;
