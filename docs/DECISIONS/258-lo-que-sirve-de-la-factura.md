@@ -1,6 +1,6 @@
 # ADR 258 - Lo que sirve de la factura, y nada más
 
-**Estado:** Aceptada y aplicada (2026-12-21, SW v1018).
+**Estado:** Aceptada y aplicada (2026-12-21, SW v1019).
 **Fecha:** 2026-12-21
 **Autores:** pedido de la persona dueña del proyecto ("mira qué apartado sería bueno agregar a la factura: hora, cuánto pagó, cuánto devolvieron, el total, NIT"; y luego "no rellenemos, la persona va a tener el archivo guardado; que aparezca lo que verdaderamente necesita"); Claude Opus 5.5 (revisión e implementación).
 **Relación:** **Extiende** el papel del gasto ([ADR 209](209-un-papel-para-cada-operacion.md) D6) y lo que el lector manda al gasto ([ADR 228](228-lector-de-documentos-en-el-telefono.md) D9 y D11). Sigue el [ADR 254](254-cada-casilla-dice-para-que-sirve.md): la casilla dice para qué sirve. Sin migración.

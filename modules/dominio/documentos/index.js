@@ -44,6 +44,7 @@ import { confirmar } from '../../ui/confirm.js';
 import { guardarAdjunto, listarAdjuntos, leerAdjunto, borrarAdjunto, vincularAdjunto, fichasSueltas } from '../../infra/adjuntos.js';
 import {
   htmlInicioEscaner, htmlAntesDeElegir, htmlLeyendo, htmlResultado, htmlElegirDeuda, htmlElegirFijo, htmlRevisarFijo, fechaDelPagoFijo,
+  cambiaCadaMes, textoDelValorFijo,
   htmlErrorEscaner, textoDeProgreso, porcentajeDeProgreso, htmlPegarMensaje, htmlResultadoMensaje,
   htmlDictar, htmlResultadoDictado, htmlFranjaDicho, DICTAR_SEGUN, htmlAntesDeDictar, PREGUNTA_ANTES,
   htmlBotonDocumentos, htmlAvisoGuardar, htmlGuardado, htmlDocumentos, htmlDocumento, datosParaGuardar, nombreDelDocumento,
@@ -151,7 +152,8 @@ const _cuentasActivas = () => (S.cuentas ?? []).filter(c => c.activa !== false).
 const _fijos = () => destinosPagoFijo(S.compromisos, S.gastos, _mes()).map((x) => {
   const c = (S.compromisos ?? []).find(k => k.id === x.id);
   const marca = marcaPorId(c?.marcaId) ?? resolverMarca(`${c?.descripcion ?? ''} ${c?.nota ?? ''}`);
-  return { ...x, marca: marca?.id ?? null, empresa: marca?.nombre ?? '' };
+  // ADR 257: la luz o el internet cambian cada mes; pagarlos desde su factura deja el valor nuevo.
+  return { ...x, marca: marca?.id ?? null, empresa: marca?.nombre ?? '', cambia: cambiaCadaMes(c, _ultimo?.interpretacion) };
 });
 
 /**
@@ -269,6 +271,10 @@ function _alCorregirValor(campo) {
   boton.disabled = !(valor > 0);
   const texto = boton.querySelector('[data-escaner-pagar-texto]');
   if (texto) texto.textContent = valor > 0 ? `Pagar ${f(valor)}` : 'Escribe cuánto pagaste';
+  // ADR 257: "Antes $X, ahora $Y" sigue a la cifra corregida.
+  const fijo = _fijos().find(x => x.id === boton.dataset.id);
+  const aviso = _cuerpo()?.querySelector('[data-escaner-valor-fijo]');
+  if (fijo && aviso) aviso.textContent = textoDelValorFijo(fijo, valor);
 }
 
 /** LEC.4b: las deudas con saldo, para abonarles lo que dice el recibo. */
