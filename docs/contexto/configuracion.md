@@ -134,7 +134,7 @@
 
 **Cambios realizados**:
 
-- 2026-12-21 IND.3: "Dólar hoy" dice que es el valor oficial (en bancos y casas de cambio cambia durante el día); en diciembre, "Salario mínimo" anuncia el del año siguiente si ya está en `LEGAL_POR_ANIO`
+- 2026-12-21 IND.3: "Dólar hoy (TRM oficial)" dice que es uno por día y que Google y las casas de cambio muestran el del mercado; en diciembre, "Salario mínimo" anuncia el del año siguiente si ya está en `LEGAL_POR_ANIO`
 - 2026-12-21 ([ADR 265](../DECISIONS/265-ajustes-solo-lo-que-sirve.md)): Ajustes de 13 a 11 filas; sin apariencia, letra, atajos, CSV ni destinos de compartir; centavos e Impuestos desde Intermedio; actualizar en Acerca de.
 - 2026-12-21 ([ADR 262](../DECISIONS/262-ajustes-sin-como-recibes-tus-ingresos.md)): Tu perfil sin "¿Cómo recibes tus ingresos?"; el dato guardado se conserva y el encuadre de renta ya no manda a Ajustes.
 - 2026-12-20 ([ADR 250](../DECISIONS/250-ajustes-mas-simple.md)): de 19 a 13 bloques con `_unir()`, mismos grupos en los dos anchos, "Acerca de" sin datos viejos, el tema dice "Tema claro".
