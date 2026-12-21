@@ -175,7 +175,7 @@ test.describe('GAS.3: Registrar gasto (ADR 156)', () => {
     await form.locator('#gasto-papel-compra').click();
     const mini = form.locator('#gasto-mini-compra');
     await expect(mini).toBeVisible();
-    // ADR 262: el negocio va arriba en la factura, bajo el sello de Finko.
+    // ADR 263: el negocio va arriba en la factura, bajo el sello de Finko.
     await expect(form.locator('#gasto-papel-negocio')).toBeHidden();
     await mini.locator('[name="compraNegocio"]').fill('Éxito Laureles');
     await mini.locator('[name="compraHora"]').fill('18:42');

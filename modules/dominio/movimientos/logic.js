@@ -84,7 +84,7 @@ export function movimientosDesdeGastos(gastos, categoriasPersonalizadas = []) {
 function _movimientoDeGasto(g, categoriasPersonalizadas) {
   const sub = hijoPorId(SUBCATEGORIAS_GASTO, g.subcategoriaId);
   const subcategoria = sub && sub.categorias.includes(g.categoria) ? sub : null;
-  // ADR 262: sin nota, el negocio de la factura.
+  // ADR 263: sin nota, el negocio de la factura.
   const nota = g.nota?.trim() || g.compra?.negocio?.trim() || null;
   return {
     id:          g.id,

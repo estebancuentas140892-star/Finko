@@ -1,6 +1,6 @@
-# ADR 262 - El negocio, arriba en la factura del gasto
+# ADR 263 - El negocio, arriba en la factura del gasto
 
-**Estado:** Aceptada y aplicada (2026-12-21, SW v1025).
+**Estado:** Aceptada y aplicada (2026-12-21, SW v1026).
 **Fecha:** 2026-12-21
 **Autores:** pedido de la persona dueña del proyecto ("me gustaría que en la parte superior de las facturas apareciera el nombre de la entidad, negocio o empresa, para saber bien la factura a quién pertenece"); Claude Opus 5.5 (revisión e implementación).
 **Relación:** **Extiende** el [ADR 258](258-lo-que-sirve-de-la-factura.md) D1 y D2 (un dato más en `Gasto.compra`) y **revierte** una de sus alternativas descartadas ("un lugar aparte de la nota"), a pedido de la persona. Sin migración.
@@ -42,4 +42,4 @@ Sin nota, el negocio es el título del gasto en Gastos y Movimientos, en las com
 ## Pruebas
 
 - Unitarias: `gastos.test.js` (`compraDelGasto` con el negocio), `gastos-telefono.test.js` (arriba, sin repetir en la nota, se corrige y se guarda; sin negocio no hay renglón) y `documentos-logic.test.js` (`propuestaDeGasto` con el negocio).
-- E2E: `gastos-registro.test.js` ("ADR 258 y 262"), `escaner.test.js` (el recibo y la colilla corregida) y `mensajes-banco.test.js`.
+- E2E: `gastos-registro.test.js` ("ADR 258 y 263"), `escaner.test.js` (el recibo y la colilla corregida) y `mensajes-banco.test.js`.

@@ -794,7 +794,7 @@ describe('propuestaDeGasto(): lo que el formulario de gasto recibe (LEC.4)', () 
       cambio: 16900,
       // ADR 258 D3: lo que la factura del gasto muestra del recibo.
       // El NIT de prueba no cuadra con su dígito de verificación: no se muestra.
-      // ADR 262: el negocio, arriba en la factura del gasto.
+      // ADR 263: el negocio, arriba en la factura del gasto.
       compra: { negocio: 'SUPERMERCADO DE PRUEBA S.A.S', hora: '18:42', pagaste: 50000, factura: 'FE-12345' },
     });
     expect(proponer(DROGUERIA).categoria).toBe('Salud');

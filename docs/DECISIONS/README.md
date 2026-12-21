@@ -261,4 +261,5 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 259 | [Las categorías que Finko reconoce solo, y la natillera es ahorro](259-las-categorias-que-finko-reconoce.md) | Vigente (cambia la lista de fijos no esenciales del 014) |
 | 260 | [La ayuda del (?) cabe en la pantalla y se lee de un vistazo](260-la-ayuda-del-signo-cabe-y-se-lee-rapido.md) | Vigente (cambia el 215 D2) |
 | 261 | [Reservas es para lo que no tienes presente y suma mucho](261-reservas-para-lo-que-no-tienes-presente.md) | Vigente (precisa el propósito de Reservas) |
-| 262 | [El negocio, arriba en la factura del gasto](262-el-negocio-arriba-en-la-factura.md) | Vigente (extiende el 258 y revierte su alternativa "lugar aparte de la nota") |
+| 262 | [Ajustes sin cómo recibes tus ingresos](262-ajustes-sin-como-recibes-tus-ingresos.md) | Vigente (cambia el 136 D2) |
+| 263 | [El negocio, arriba en la factura del gasto](263-el-negocio-arriba-en-la-factura.md) | Vigente (extiende el 258 y revierte su alternativa "lugar aparte de la nota") |

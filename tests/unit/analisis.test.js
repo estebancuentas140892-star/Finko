@@ -1523,9 +1523,10 @@ describe('inferirEstadoDeclarante()', () => {
     expect(emp.mensaje).toBe(ind.mensaje);
   });
 
-  it('sin situación laboral el encuadre invita a registrarla', () => {
+  it('sin situación laboral el encuadre es el genérico y no manda a Ajustes (ADR 263)', () => {
     const v = inferirEstadoDeclarante(conGasto(1.20), null, '');
-    expect(v.encuadre).toContain('Ajustes');
+    expect(v.encuadre).not.toContain('Ajustes');
+    expect(v.encuadre).toBe(inferirEstadoDeclarante(conGasto(1.20), null, 'otro').encuadre);
   });
 
   it('una situación laboral desconocida cae en el encuadre genérico', () => {

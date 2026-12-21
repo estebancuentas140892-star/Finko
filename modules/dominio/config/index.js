@@ -19,7 +19,6 @@ import { renderSmart, renderAll } from '../../infra/render.js';
 import { announce } from '../../infra/a11y.js';
 import { hoy, esc } from '../../infra/utils.js';
 import { mdToHtml } from '../../infra/markdown.js';
-import { SITUACIONES_LABORALES } from '../../core/constants.js';
 import { confirmar } from '../../ui/confirm.js';
 import { pedirPermiso } from '../../infra/notificaciones.js';
 import { LABEL_SECCION_AVISO } from '../../infra/avisos.js';
@@ -632,11 +631,10 @@ function _inyectarPanel() {
     e.preventDefault();
     const datos  = Object.fromEntries(new FormData(e.target));
     const nombre = datos.nombre?.trim();
-    const sit    = String(datos.situacionLaboral ?? '');
 
+    // ADR 263: el formulario ya no trae la situación laboral; la guardada
+    // no se toca.
     if (nombre) S.perfil.nombre = nombre;
-    // Solo se acepta un id conocido o '' (sin especificar): nunca un valor libre.
-    S.perfil.situacionLaboral = SITUACIONES_LABORALES.some(s => s.id === sit) ? sit : '';
 
     save();
     _confirmarGuardado('config-perfil-ok');

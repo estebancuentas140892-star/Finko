@@ -3559,7 +3559,7 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
   text-transform: uppercase;
   color: var(--fk-factura-tinta-2);
 }
-/* ADR 262: el negocio arriba, como en una factura de verdad. Va después de
+/* ADR 263: el negocio arriba, como en una factura de verdad. Va después de
    .papel__l (que hereda la letra), por eso la clase doble. */
 .papel__l.papel__negocio {
   justify-content: center;

@@ -75,7 +75,7 @@ function _nuevoGasto(el) {
   // LEC.5b (ADR 232 D6): el documento del recibo escaneado viaja con el gasto.
   if (form && el?.dataset?.adjuntoId) form.dataset.adjuntoId = el.dataset.adjuntoId;
   // ADR 258 D3: la hora, con cuánto pagaste, la factura y el NIT del recibo;
-  // ADR 262: también el negocio, que la factura muestra arriba.
+  // ADR 263: también el negocio, que la factura muestra arriba.
   if (form) _marcarCompra(form, {
     negocio: el?.dataset?.compraNegocio, hora: el?.dataset?.compraHora, pagaste: Number(el?.dataset?.compraPagaste) || 0,
     factura: el?.dataset?.compraFactura, nit: el?.dataset?.compraNit,
@@ -98,7 +98,7 @@ function _nuevoGasto(el) {
   const radioCuotas = cuotasDichas ? [...(form?.querySelectorAll('input[name="cuotas"]') ?? [])].find(r => r.value === cuotasDichas) : null;
   if (radioCuotas) radioCuotas.checked = true;
   if (form && monto > 0) {
-    // ADR 262: en el teléfono el negocio ya va arriba en la factura; no se
+    // ADR 263: en el teléfono el negocio ya va arriba en la factura; no se
     // repite en la nota. El formulario de escritorio no lo tiene: lo deja ahí.
     const arriba = form.querySelector('[name="compraNegocio"]') && _mismoTexto(el.dataset.nota, el.dataset.compraNegocio);
     const nota = arriba ? '' : el.dataset.nota ?? '';
@@ -709,7 +709,7 @@ function _prellenarCamposGasto(form, datos) {
 }
 
 /**
- * ADR 262: dos textos que dicen lo mismo ("ÉXITO LAURELES" y "Éxito Laureles").
+ * ADR 263: dos textos que dicen lo mismo ("ÉXITO LAURELES" y "Éxito Laureles").
  * @param {string|undefined} a
  * @param {string|undefined} b
  */

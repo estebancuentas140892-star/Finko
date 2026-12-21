@@ -914,7 +914,7 @@ describe('FORM.2b - Registrar gasto por etapas en el teléfono', () => {
     expect(form.querySelector('#gasto-papel-factura .papel__sub')).toBeNull();
   });
 
-  it('ADR 262: el negocio del recibo va arriba en la factura y no se repite en la nota', async () => {
+  it('ADR 263: el negocio del recibo va arriba en la factura y no se repite en la nota', async () => {
     accion('nuevo-gasto', {
       monto: '3100', fecha: '2026-11-12', categoria: 'Mercado',
       nota: 'ÉXITO LAURELES', compraNegocio: 'Éxito Laureles', compraHora: '18:42',
@@ -944,7 +944,7 @@ describe('FORM.2b - Registrar gasto por etapas en el teléfono', () => {
     expect(g?.nota).toBe('');
   });
 
-  it('ADR 262: sin negocio no queda un renglón vacío arriba, y con una nota distinta la nota sigue', () => {
+  it('ADR 263: sin negocio no queda un renglón vacío arriba, y con una nota distinta la nota sigue', () => {
     accion('nuevo-gasto', { monto: '12000', fecha: '2026-11-12', categoria: 'Mercado', nota: 'Con Ana', compraNegocio: 'D1' });
     let form = document.getElementById('form-gasto');
     expect(form.querySelector('[name="nota"]').value).toBe('Con Ana');

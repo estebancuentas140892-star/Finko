@@ -1,6 +1,6 @@
 # Ficha de contexto: Gastos, el registro
 
-> Revisado: 2026-12-21 (ADR 262, el negocio arriba en la factura).
+> Revisado: 2026-12-21 (ADR 263, el negocio arriba en la factura).
 
 > Cómo se registra un gasto: el formulario, la confirmación tras guardar y "Repetir". Partida de [`gastos.md`](gastos.md) el 2026-11-19 (GAS.9a) por el techo de 40 KB; los bloques se movieron sin cambios. Reglas de uso en [`README.md`](README.md).
 
@@ -74,7 +74,7 @@
 
 **Cambios realizados**:
 
-- 2026-12-21 ([ADR 262](../DECISIONS/262-el-negocio-arriba-en-la-factura.md)): `compra.negocio` arriba del papel (`#gasto-papel-negocio`, abre `#gasto-mini-compra`); desde el recibo vacía la nota si dice lo mismo (`_mismoTexto`, solo con la casilla en el formulario). Riesgo: donde la nota era el nombre del gasto se lee `nota || compra.negocio`; un lector nuevo de la nota debe hacer lo mismo.
+- 2026-12-21 ([ADR 263](../DECISIONS/263-el-negocio-arriba-en-la-factura.md)): `compra.negocio` arriba del papel (`#gasto-papel-negocio`, abre `#gasto-mini-compra`); desde el recibo vacía la nota si dice lo mismo (`_mismoTexto`, solo con la casilla en el formulario). Riesgo: donde la nota era el nombre del gasto se lee `nota || compra.negocio`; un lector nuevo de la nota debe hacer lo mismo.
 - 2026-12-21 ([ADR 258](../DECISIONS/258-lo-que-sirve-de-la-factura.md)): `Gasto.compra` (hora, pagaste, factura, NIT) con la hoja `#gasto-mini-compra`, sus renglones en el papel (`_htmlExtrasPapel`) y en el detalle de escritorio; `_marcarCompra()` la pone al editar y desde el recibo (`data-compra-*`). Riesgo: el formulario de escritorio no trae esos campos, por eso editar solo borra `compra` si el formulario tiene `compraHora`.
 - 2026-12-18 LEC.5b ([ADR 232](../DECISIONS/232-guardar-documentos-en-el-telefono.md) D6, `faece8b`): `_nuevoGasto()` lee `data-adjunto-id` y el gasto nuevo guarda `adjuntoId` (editar lo conserva, repetir no lo copia); la ficha y la hoja del detalle muestran "Ver el documento" (`htmlDocumentoDelGasto()` en `detalle.js`).
 - 2026-12-17 LEC.4a ([ADR 228](../DECISIONS/228-lector-de-documentos-en-el-telefono.md) D9, `2b0dda7`): `_nuevoGasto()` recibe del lector de recibos `data-monto`, `data-nota` y `data-revisar-monto`; con el total confirmado y la categoría puesta, el teléfono salta al papel (`_prellenarCamposGasto`). `_marcarFechaGasto()` marca el atajo de fecha en escritorio, también al editar (detalle en [`documentos.md`](documentos.md)).

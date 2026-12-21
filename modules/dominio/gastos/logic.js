@@ -803,7 +803,7 @@ export function normalizarGasto(datos) {
  * más (lo demás queda en el documento guardado): la hora, con cuánto pagó en
  * efectivo (el cambio se calcula, no se guarda), el número de la factura y el
  * NIT del lugar. Llegan del formulario como `compraHora`, `compraPagaste`,
- * `compraFactura` y `compraNit`. ADR 262: también el negocio, la entidad o la
+ * `compraFactura` y `compraNit`. ADR 263: también el negocio, la entidad o la
  * empresa que cobró (`compraNegocio`), que la factura muestra arriba. Lo que pagó por debajo del gasto no es un
  * pago en efectivo con cambio: se descarta. Pura.
  *

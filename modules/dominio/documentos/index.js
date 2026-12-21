@@ -241,7 +241,7 @@ async function _guardarDato(form) {
       if (campo === 'fecha') p.fecha = nuevo.fecha?.valor ?? null;
       if (campo === 'establecimiento') {
         p.nota = String(nuevo.establecimiento?.valor ?? '').slice(0, 60);
-        // ADR 262: el negocio de arriba de la factura sigue al lugar corregido.
+        // ADR 263: el negocio de arriba de la factura sigue al lugar corregido.
         if (p.compra?.negocio) p.compra.negocio = p.nota.trim();
       }
     }

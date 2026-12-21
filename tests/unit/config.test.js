@@ -5,7 +5,7 @@ import { S, createInitialState } from '../../modules/core/state.js';
 import { DOCUMENTOS_LEGALES, documentoLegalPorId } from '../../modules/dominio/config/legal.js';
 import { confirmar } from '../../modules/ui/confirm.js';
 
-// ── PERFIL: situación laboral (CFG.1) ────────────────────────────
+// ── PERFIL (CFG.1; la situación laboral salió en el ADR 263) ────────────────────────────
 
 describe('renderPanelConfig() - perfil con situación laboral (CFG.1)', () => {
   beforeEach(() => {
@@ -21,36 +21,12 @@ describe('renderPanelConfig() - perfil con situación laboral (CFG.1)', () => {
     expect(html()).not.toContain('id="config-smmlv"');
   });
 
-  it('la situación laboral va en botones, con "Prefiero no decir" como respuesta vacía (ADR 136 D2)', () => {
-    renderPanelConfig();
-    const opciones = [...document.querySelectorAll('#config-situacion input[name="situacionLaboral"]')];
-    expect(opciones.map(o => o.value)).toEqual(['empleado', 'independiente', 'pensionado', 'mixto', 'otro', '']);
-    expect(document.querySelector('#config-situacion input[value=""]').closest('label').textContent.trim()).toBe('Prefiero no decir');
-    expect(document.querySelector('.config-situacion legend').textContent).toContain('¿Cómo recibes tus ingresos?');
-  });
-
-  it('sin situación laboral registrada, queda marcado "Prefiero no decir"', () => {
-    S.perfil.situacionLaboral = '';
-    renderPanelConfig();
-    expect([...document.querySelectorAll('#config-situacion input[checked]')].map(o => o.value)).toEqual(['']);
-  });
-
-  it('con una situación laboral registrada, la preselecciona', () => {
+  it('Ajustes ya no pregunta cómo recibes tus ingresos (ADR 263)', () => {
     S.perfil.situacionLaboral = 'independiente';
     renderPanelConfig();
-
-    // La opción correcta lleva el atributo `selected` (el comportamiento real de
-    // `select.value` lo verifica el E2E en Chromium: happy-dom no lo sincroniza
-    // desde el atributo puesto vía innerHTML).
-    const opcion = document.querySelector('#config-situacion input[value="independiente"]');
-    expect(opcion).not.toBeNull();
-    expect(opcion.hasAttribute('checked')).toBe(true);
-  });
-
-  it('una situación laboral corrupta (id desconocido) no preselecciona nada', () => {
-    S.perfil.situacionLaboral = 'valor-invalido';
-    renderPanelConfig();
-    expect(document.querySelector('#config-situacion input[checked]')).toBeNull();
+    expect(document.getElementById('config-situacion')).toBeNull();
+    expect(document.querySelector('#form-perfil input[name="situacionLaboral"]')).toBeNull();
+    expect(html()).not.toContain('¿Cómo recibes tus ingresos?');
   });
 
   // B3: el `<dl class="config-info">` del perfil repetía los mismos dos datos

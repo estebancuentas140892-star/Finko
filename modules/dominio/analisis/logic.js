@@ -1043,9 +1043,11 @@ const ENCUADRE_LABORAL = {
   otro:          'Antes de declarar, reúne los soportes de todo lo que recibiste durante el año.',
 };
 
-/** Encuadre cuando el usuario no registró su situación laboral. */
-const ENCUADRE_SIN_SITUACION =
-  'Registra tu situación laboral en Ajustes y Finko ajusta esta explicación a tu caso.';
+/**
+ * Encuadre cuando no hay situación laboral guardada. ADR 263: ya no se pide en
+ * Ajustes, así que no invita a registrarla; da el consejo que sirve a todos.
+ */
+const ENCUADRE_SIN_SITUACION = ENCUADRE_LABORAL.otro;
 
 /** Une etiquetas en una enumeración legible: "A", "A y B", "A, B y C". */
 function _enumerar(etiquetas) {

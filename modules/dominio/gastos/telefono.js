@@ -457,7 +457,7 @@ function _htmlMiniNota() {
 
 /**
  * ADR 258 D1 y D2: "Datos de la factura", una hoja aparte como la nota, con
- * solo lo que una persona usa de su factura: el negocio (ADR 262), la hora, con cuánto pagó en
+ * solo lo que una persona usa de su factura: el negocio (ADR 263), la hora, con cuánto pagó en
  * efectivo (debajo, lo que le devolvieron), el número de la factura y el NIT.
  * Todo opcional; lo demás queda en el documento guardado.
  */
@@ -994,7 +994,7 @@ function _pintarPapelGasto(form) {
     cifra.setAttribute('aria-label', m > 0 ? `Gastaste ${_plata(m)}. Cambiar` : 'Gastaste: sin responder');
   }
 
-  // ADR 262: arriba, el negocio, la entidad o la empresa, como en una factura.
+  // ADR 263: arriba, el negocio, la entidad o la empresa, como en una factura.
   const filaNegocio = form.querySelector('#gasto-papel-negocio');
   if (filaNegocio) {
     const negocio = (form.querySelector('[name="compraNegocio"]')?.value ?? '').replace(/\s+/g, ' ').trim();
@@ -1147,7 +1147,7 @@ function _htmlExtrasPapel(form, monto) {
   }
   const faltan = [
     nota ? '' : mas('gasto-papel-nota', 'gasto-mini-nota', 'Nota'),
-    // ADR 262: el negocio va arriba; sin nada más, se ofrece el resto.
+    // ADR 263: el negocio va arriba; sin nada más, se ofrece el resto.
     Object.keys(compra).some(k => k !== 'negocio') ? '' : mas('gasto-papel-compra', 'gasto-mini-compra', 'Datos de la factura'),
   ].filter(Boolean);
   return filas.join('')

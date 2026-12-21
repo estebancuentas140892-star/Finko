@@ -294,7 +294,7 @@ test.describe('Escanear un recibo (ADR 228)', () => {
     const form = page.locator('#modal-gasto[data-open] #form-gasto');
     await expect(form).toHaveAttribute('data-etapa-actual', 'revisar');
     await expect(form.locator('#gasto-papel-monto .papel__monto')).toHaveText('$33.100');
-    // ADR 262: el lugar va arriba en la factura y no se repite en la nota.
+    // ADR 263: el lugar va arriba en la factura y no se repite en la nota.
     await expect(form.locator('#gasto-papel-negocio')).toHaveText('SUPERMERCADO DE PRUEBA S.A.S');
     await expect(form.locator('#gasto-papel-nota.papel__fila')).toHaveCount(0);
     expect((await leerEstado(page)).gastos ?? []).toEqual([]);
