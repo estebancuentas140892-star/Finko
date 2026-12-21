@@ -17,6 +17,7 @@
 
 import { limpiarTexto, normalizarRotulo, leerMonto, buscarFechas, buscarHoras } from '../../infra/lector-pesos.js';
 import { resolverMarca } from '../../infra/marcas.js';
+import { empresaDicha } from './apartado.js';
 
 /** Dinero que te llegó. Va antes que `_SALE`: "pago de nómina" y "transferencia recibida" entran. */
 const _ENTRA = /\b(?:RECIBISTE|RECIBIO|HAS RECIBIDO|HA RECIBIDO|TE (?:ENVIARON|CONSIGNARON|TRANSFIRIERON|PAGARON|LLEGO|LLEGARON|ABONARON)|CONSIGNACION|CONSIGNARON|ABONO (?:A|EN) TU CUENTA|ABONAMOS|PAGO DE NOMINA|TRANSFERENCIA RECIBIDA|DEPOSITO RECIBIDO)\b/;
@@ -246,6 +247,13 @@ export function interpretarMensaje({ texto, hoy = '' }) {
     interp.establecimiento = _campo(_nombreLegible(lugar), 'media', lugar);
     const marca = resolverMarca(lugar);
     if (marca?.nombre) interp.marcaId = marca.id;
+  }
+  // ADR 254 D3: el mensaje de una empresa (Claro, EPM, Tigo) la nombra al
+  // empezar ("EPM te informa"), no después del valor: ella es quien cobra.
+  const empresa = empresaDicha(linea, { documento: true });
+  if (empresa && (!interp.marcaId || interp.marcaId === empresa.id)) {
+    interp.establecimiento = _campo(empresa.nombre, 'media', empresa.nombre);
+    interp.marcaId = empresa.id;
   }
   return interp;
 }

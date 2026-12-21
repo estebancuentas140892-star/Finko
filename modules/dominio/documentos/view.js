@@ -398,7 +398,7 @@ export function htmlInicioEscaner({ descargado, guardados = 0 }) {
           ${icon('doc')}<span>Elegir imagen o PDF</span>
         </button>
         <button class="btn btn-ghost escaner__boton" type="button" data-action="escanear-pegar">
-          ${icon('nota')}<span>Pegar un mensaje del banco</span>
+          ${icon('nota')}<span>Pegar un mensaje que te llegó</span>
         </button>
       </div>
       <div class="escaner__acciones" data-escaner-guardados${guardados > 0 ? `>${htmlBotonDocumentos(guardados)}` : ' hidden>'}</div>${primeraVez}
@@ -959,9 +959,9 @@ export function htmlErrorEscaner(codigo) {
 export function htmlPegarMensaje({ texto = '', aviso = '', portapapeles = false } = {}) {
   return `
     <div class="escaner escaner--pegar" data-escaner-estado="pegar">
-      <p class="escaner__lead">Copia el mensaje que te mandó el banco (el SMS, el correo o la notificación) y pégalo aquí. Un mensaje completo, sin recortar, se lee mejor.</p>
+      <p class="escaner__lead">Copia el mensaje que te llegó de tu banco, Claro, EPM u otra empresa (el SMS, el correo o la notificación) y pégalo aquí. Un mensaje completo, sin recortar, se lee mejor.</p>
       <form class="escaner__mensaje" data-escaner-form-mensaje novalidate>
-        <label class="sr-only" for="escaner-mensaje">Mensaje del banco</label>
+        <label class="sr-only" for="escaner-mensaje">Mensaje que te llegó</label>
         <textarea id="escaner-mensaje" name="mensaje" class="input escaner__recuadro" rows="5" maxlength="2000"
                   placeholder="Ej. Compraste $45.900 en Éxito con tu tarjeta *1234">${esc(texto)}</textarea>
         ${aviso ? `<p class="escaner__nota" data-escaner-aviso-pegar role="status">${esc(aviso)}</p>` : ''}
@@ -1020,7 +1020,7 @@ export function htmlResultadoMensaje({ texto, interpretacion, propuesta = null, 
     cabeza = `
       <div class="escaner__tino">${htmlTinoSol('pensando', { tamano: 80 })}</div>
       <p class="escaner__lead"><strong>No encontré un pago en este mensaje</strong></p>
-      <p class="escaner__nota">Revisa que sea el mensaje del banco que trae el valor, o anótalo a mano.</p>`;
+      <p class="escaner__nota">Revisa que sea el mensaje que trae el valor, o anótalo a mano.</p>`;
   } else {
     const otraMoneda = interp.moneda && interp.moneda !== 'COP';
     cabeza = `${interp.sentido === 'entra' ? `
@@ -1043,7 +1043,7 @@ export function htmlResultadoMensaje({ texto, interpretacion, propuesta = null, 
     <div class="escaner escaner--resultado escaner--mensaje" data-escaner-estado="resultado" data-fuente="mensaje" data-tipo="${esc(interp?.tipo ?? '')}" data-sentido="${esc(interp?.sentido ?? '')}">
       ${cabeza}${aviso}
       <details class="escaner__texto"${hallado ? '' : ' open'}>
-        <summary>Mensaje del banco</summary>
+        <summary>El mensaje que pegaste</summary>
         <pre class="escaner__pre" tabindex="0">${esc(String(texto ?? '').trim() || 'Sin texto')}</pre>
       </details>
       <div class="escaner__acciones">${destinos}

@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(documentos): el mensaje de cualquier empresa · 2026-12-21
+
+[ADR 255](DECISIONS/255-el-mensaje-de-cualquier-empresa.md); ficha [`contexto/documentos.md`](contexto/documentos.md). SW v1013. "Un mensaje del banco" no decía que un SMS de Claro o EPM también sirve.
+
+- "Un mensaje que te llegó": de tu banco, Claro, EPM u otra empresa, en Registrar, el escáner y la hoja.
+- `interpretarMensaje()` toma la empresa que manda el mensaje (`empresaDicha()`) como el lugar: "EPM te informa ... $187.450" da EPM.
+- Tests: 3 unitarios nuevos, 2 ajustados; 2 E2E ajustados.
+
 ### feat(formularios): cada casilla dice para qué sirve · 2026-12-20
 
 [ADR 254](DECISIONS/254-cada-casilla-dice-para-que-sirve.md) (cambia el 188 D3); fichas [`contexto/papel.md`](contexto/papel.md) y [`contexto/gastos-fijos.md`](contexto/gastos-fijos.md). SW v1012. Las casillas opcionales decían solo su nombre y "Se cobra solo a" no se entendía.
