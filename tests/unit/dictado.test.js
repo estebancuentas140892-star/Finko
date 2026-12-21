@@ -21,7 +21,7 @@ import { resolve } from 'node:path';
 import { describe, it, expect, vi, beforeAll, beforeEach, afterAll, afterEach } from 'vitest';
 import { interpretarDictado, propuestaDelDictado, detalleDelDictado } from '../../modules/dominio/documentos/dictado.js';
 import { categoriaDelComercio } from '../../modules/dominio/documentos/mensajes.js';
-import { htmlDictar, htmlResultadoDictado } from '../../modules/dominio/documentos/view.js';
+import { htmlDictar, htmlResultadoDictado, DICTAR_SEGUN } from '../../modules/dominio/documentos/view.js';
 import { S, createInitialState } from '../../modules/core/state.js';
 import { guardar } from '../../modules/infra/crud.js';
 import { initAcciones, dispatch } from '../../modules/ui/actions.js';
@@ -228,6 +228,13 @@ describe('el permiso del micrófono en producción', () => {
 });
 
 describe('htmlDictar() y htmlResultadoDictado()', () => {
+  it('la invitación de cada apartado es una sola frase corta', () => {
+    for (const dice of Object.values(DICTAR_SEGUN)) {
+      expect(dice.lead.length).toBeLessThanOrEqual(55);
+      expect(dice.lead).not.toContain('para que la revises');
+    }
+  });
+
   it('con micrófono ofrece "Hablar"; sin él, el micrófono del teclado', () => {
     const con = div(htmlDictar({ microfono: true }));
     expect(con.querySelector('[data-action="dictar-escuchar"]').textContent).toContain('Hablar');
@@ -394,7 +401,7 @@ describe('el camino entero: de lo dicho al formulario, sin guardar nada', () => 
   it('vacío lo pide; "Decirlo otra vez" vuelve con lo dicho', async () => {
     const hoja = abrirDictado();
     enviar(hoja.querySelector('[data-escaner-form-dictado]'));
-    await vi.waitFor(() => expect(hoja.querySelector('[data-escaner-estado-voz]')?.textContent).toContain('Cuéntale a Finko'));
+    await vi.waitFor(() => expect(hoja.querySelector('[data-escaner-estado-voz]')?.textContent).toContain('Cuéntale en el recuadro'));
     hoja.querySelector('#escaner-dictado').value = 'fui al cine';
     enviar(hoja.querySelector('[data-escaner-form-dictado]'));
     await vi.waitFor(() => expect(hoja.textContent).toContain('No entendí cuánto fue'));
@@ -527,7 +534,7 @@ describe('el camino entero: de lo dicho al formulario, sin guardar nada', () => 
       negar(1);
       await espera();
       expect(instancias).toHaveLength(2);
-      expect(hoja.querySelector('[data-escaner-estado-voz]').textContent).toContain('El micrófono tiene permiso');
+      expect(hoja.querySelector('[data-escaner-estado-voz]').textContent).toContain('El teléfono no dejó escuchar');
     });
   });
 });
