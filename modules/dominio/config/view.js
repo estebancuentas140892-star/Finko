@@ -550,7 +550,7 @@ function _renderActualizar() {
 function _renderPerfil() {
   const nombre = _esc(S.perfil.nombre || 'Sin nombre');
 
-  // ADR 262: "¿Cómo recibes tus ingresos?" salió de Ajustes. El dato
+  // ADR 263: "¿Cómo recibes tus ingresos?" salió de Ajustes. El dato
   // guardado (`S.perfil.situacionLaboral`) se conserva y lo sigue usando Renta.
   // B3: el resumen `<dl>` decía los mismos dos datos que los campos de
   // abajo ya muestran rellenados. Queda solo el formulario.

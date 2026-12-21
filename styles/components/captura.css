@@ -3559,6 +3559,22 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
   text-transform: uppercase;
   color: var(--fk-factura-tinta-2);
 }
+/* ADR 263: el negocio arriba, como en una factura de verdad. Va después de
+   .papel__l (que hereda la letra), por eso la clase doble. */
+.papel__l.papel__negocio {
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+  font-family: var(--fk-font-display);
+  font-size: 1.25rem;
+  font-weight: var(--fk-font-extrabold);
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  color: var(--fk-factura-tinta);
+}
+.papel__l.papel__negocio[hidden] { display: none; }
 .papel__corte { height: 3px; margin: 10px 0; }
 .papel__corte--puntos { background: radial-gradient(circle, var(--fk-factura-marco) 1.2px, transparent 1.6px) left center / 7px 3px repeat-x; }
 .papel__corte--guiones { margin: 12px 0 10px; background: repeating-linear-gradient(90deg, var(--fk-factura-marco) 0 11px, transparent 11px 19px); }

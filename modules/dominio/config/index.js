@@ -632,7 +632,7 @@ function _inyectarPanel() {
     const datos  = Object.fromEntries(new FormData(e.target));
     const nombre = datos.nombre?.trim();
 
-    // ADR 262: el formulario ya no trae la situación laboral; la guardada
+    // ADR 263: el formulario ya no trae la situación laboral; la guardada
     // no se toca.
     if (nombre) S.perfil.nombre = nombre;
 

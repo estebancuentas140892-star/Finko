@@ -1898,7 +1898,7 @@ test.describe('Tema claro/oscuro', () => {
   });
 });
 
-// ── SUITE 8b: Perfil (CFG.1, ADR 262) ───────────────────────────────────────
+// ── SUITE 8b: Perfil (CFG.1, ADR 263) ───────────────────────────────────────
 // "¿Cómo recibes tus ingresos?" salió de Ajustes. Guardar el perfil cambia el
 // nombre y no borra la situación laboral que ya estaba guardada: Renta la usa.
 

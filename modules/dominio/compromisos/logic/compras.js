@@ -56,7 +56,7 @@ export function comprasACuotas(tarjeta, gastos, hoyISO) {
       const valorCuota = Math.round(monto / cuotas);
       return {
         id: g.id,
-        nombre: String(g.nota ?? '').trim() || g.categoria || 'Compra',
+        nombre: String(g.nota ?? '').trim() || String(g.compra?.negocio ?? '').trim() || g.categoria || 'Compra',
         fecha: g.fecha,
         monto,
         cuotas,

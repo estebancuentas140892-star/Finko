@@ -294,13 +294,16 @@ test.describe('Escanear un recibo (ADR 228)', () => {
     const form = page.locator('#modal-gasto[data-open] #form-gasto');
     await expect(form).toHaveAttribute('data-etapa-actual', 'revisar');
     await expect(form.locator('#gasto-papel-monto .papel__monto')).toHaveText('$33.100');
-    await expect(form.locator('#gasto-papel-nota')).toContainText('SUPERMERCADO DE PRUEBA S.A.S');
+    // ADR 263: el lugar va arriba en la factura y no se repite en la nota.
+    await expect(form.locator('#gasto-papel-negocio')).toHaveText('SUPERMERCADO DE PRUEBA S.A.S');
+    await expect(form.locator('#gasto-papel-nota.papel__fila')).toHaveCount(0);
     expect((await leerEstado(page)).gastos ?? []).toEqual([]);
 
     await form.locator('button[type="submit"]').click();
     await expect.poll(async () => (await leerEstado(page)).gastos?.length ?? 0).toBe(1);
     const [gasto] = (await leerEstado(page)).gastos;
-    expect(gasto).toMatchObject({ monto: 33100, categoria: 'Mercado', fecha: '2026-12-15', nota: 'SUPERMERCADO DE PRUEBA S.A.S', cuentaId: 'c-lec' });
+    expect(gasto).toMatchObject({ monto: 33100, categoria: 'Mercado', fecha: '2026-12-15', nota: '', cuentaId: 'c-lec' });
+    expect(gasto.compra.negocio).toBe('SUPERMERCADO DE PRUEBA S.A.S');
   });
 
   test('la colilla: tocar un dato lo abre, "Listo" lo cambia y el gasto sale con lo escrito', async ({ page, browser }) => {
@@ -335,7 +338,7 @@ test.describe('Escanear un recibo (ADR 228)', () => {
     await resultado.getByRole('button', { name: 'Registrar como gasto' }).click();
     const form = page.locator('#modal-gasto[data-open] #form-gasto');
     await expect(form.locator('#gasto-papel-monto .papel__monto')).toHaveText('$30.000');
-    await expect(form.locator('#gasto-papel-nota')).toContainText('Mi tienda');
+    await expect(form.locator('#gasto-papel-negocio')).toHaveText('Mi tienda');
   });
 
   test('"Es un abono a una deuda": elige la deuda, vuelve si quiere y abre el abono con lo leído', async ({ page, browser }) => {

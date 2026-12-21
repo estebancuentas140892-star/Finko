@@ -58,7 +58,8 @@ test.describe('Un mensaje del banco (ADR 231)', () => {
     await page.locator('#form-gasto [type="submit"]').click();
     await expect.poll(async () => (await leerEstado(page)).gastos.length).toBe(1);
     const [gasto] = (await leerEstado(page)).gastos;
-    expect(gasto).toMatchObject({ monto: 45900, fecha: '2026-12-16', categoria: 'Mercado', nota: 'Exito' });
+    // ADR 263: el comercio va arriba en la factura, no en la nota.
+    expect(gasto).toMatchObject({ monto: 45900, fecha: '2026-12-16', categoria: 'Mercado', nota: '', compra: { negocio: 'Exito' } });
   });
 
   test('"Compartir con Finko": abre con el mensaje, lo borra de la dirección y un ingreso va a "Anotar como ingreso"', async ({ page }) => {

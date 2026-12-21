@@ -386,6 +386,12 @@ describe('compraDelGasto() y horaDicha() (ADR 258)', () => {
     expect(normalizarGasto({ ...base, compraHora: '18:42' }).compra).toEqual({ hora: '18:42' });
   });
 
+  it('ADR 263: el negocio, sin espacios de más y hasta 60 letras', () => {
+    expect(compraDelGasto({ compraNegocio: '  Éxito   Laureles ' }, 1000)).toEqual({ negocio: 'Éxito Laureles' });
+    expect(compraDelGasto({ compraNegocio: 'x'.repeat(80) }, 1000).negocio).toHaveLength(60);
+    expect(compraDelGasto({ compraNegocio: '   ' }, 1000)).toBeNull();
+  });
+
   it('la hora como se dice en Colombia', () => {
     expect(horaDicha('00:10')).toBe('12:10 a. m.');
     expect(horaDicha('12:00')).toBe('12:00 p. m.');

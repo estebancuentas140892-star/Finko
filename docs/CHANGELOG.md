@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(gastos): el negocio, arriba en la factura del gasto · 2026-12-21
+
+[ADR 263](DECISIONS/263-el-negocio-arriba-en-la-factura.md) (extiende el 258); fichas [`contexto/gastos-registro.md`](contexto/gastos-registro.md) y [`contexto/documentos.md`](contexto/documentos.md). SW v1026. Pedido directo.
+
+- `Gasto.compra.negocio`: el recibo y el mensaje del banco lo llenan con el lugar; en el teléfono la nota ya no lo repite. Se corrige en "Datos de la factura" o tocando el nombre.
+- Sin nota, el negocio es el nombre del gasto en las listas, los avisos de cuotas, la hormiga, los recurrentes, la categoría por comercio y el CSV.
+- Fuera: lo dicho por voz sigue poniendo el lugar en la nota (va junto con quién); los gastos viejos no se tocan.
+
 ### refactor(config): Ajustes ya no pregunta cómo recibes tus ingresos · 2026-12-21
 
 [ADR 262](DECISIONS/262-ajustes-sin-como-recibes-tus-ingresos.md) (cambia el 136 D2); ficha [`contexto/configuracion.md`](contexto/configuracion.md). SW v1025. Pedido directo.

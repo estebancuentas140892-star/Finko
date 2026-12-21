@@ -1523,7 +1523,7 @@ describe('inferirEstadoDeclarante()', () => {
     expect(emp.mensaje).toBe(ind.mensaje);
   });
 
-  it('sin situación laboral el encuadre es el genérico y no manda a Ajustes (ADR 262)', () => {
+  it('sin situación laboral el encuadre es el genérico y no manda a Ajustes (ADR 263)', () => {
     const v = inferirEstadoDeclarante(conGasto(1.20), null, '');
     expect(v.encuadre).not.toContain('Ajustes');
     expect(v.encuadre).toBe(inferirEstadoDeclarante(conGasto(1.20), null, 'otro').encuadre);

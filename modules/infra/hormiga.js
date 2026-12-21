@@ -161,7 +161,7 @@ export function conceptoDeGasto(gasto) {
   const categoria = gasto?.categoria || 'Otros';
   const sub = hijoPorId(SUBCATEGORIAS_GASTO, gasto?.subcategoriaId);
   if (sub && sub.categorias.includes(categoria)) return `s:${sub.id}`;
-  return `c:${categoria}|${_palabraClave(gasto?.nota || gasto?.descripcion)}`;
+  return `c:${categoria}|${_palabraClave(gasto?.nota || gasto?.compra?.negocio || gasto?.descripcion)}`;
 }
 
 /**

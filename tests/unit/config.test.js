@@ -5,7 +5,7 @@ import { S, createInitialState } from '../../modules/core/state.js';
 import { DOCUMENTOS_LEGALES, documentoLegalPorId } from '../../modules/dominio/config/legal.js';
 import { confirmar } from '../../modules/ui/confirm.js';
 
-// ── PERFIL (CFG.1; la situación laboral salió en el ADR 262) ────────────────────────────
+// ── PERFIL (CFG.1; la situación laboral salió en el ADR 263) ────────────────────────────
 
 describe('renderPanelConfig() - perfil con situación laboral (CFG.1)', () => {
   beforeEach(() => {
@@ -21,7 +21,7 @@ describe('renderPanelConfig() - perfil con situación laboral (CFG.1)', () => {
     expect(html()).not.toContain('id="config-smmlv"');
   });
 
-  it('Ajustes ya no pregunta cómo recibes tus ingresos (ADR 262)', () => {
+  it('Ajustes ya no pregunta cómo recibes tus ingresos (ADR 263)', () => {
     S.perfil.situacionLaboral = 'independiente';
     renderPanelConfig();
     expect(document.getElementById('config-situacion')).toBeNull();

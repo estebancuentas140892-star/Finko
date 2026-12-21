@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-21. Última tarea cerrada: Ajustes sin cómo recibes tus ingresos (ADR 262).
+> Revisado: 2026-12-21. Última tarea cerrada: el negocio arriba en la factura (ADR 263).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,7 +13,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7781/7781 (2026-12-21) |
+| Tests unitarios + integración | 7784/7784 (2026-12-21) |
 | Tests E2E | 998/999 (2026-12-19); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**El negocio arriba en la factura - 2026-12-21**
+La factura del gasto dice arriba el negocio, la entidad o la empresa; el recibo y el mensaje del banco lo llenan ([ADR 263](DECISIONS/263-el-negocio-arriba-en-la-factura.md)). SW v1026.
 
 **Ajustes sin cómo recibes tus ingresos - 2026-12-21**
 Tu perfil queda con el nombre; la situación ya guardada se conserva para Renta ([ADR 262](DECISIONS/262-ajustes-sin-como-recibes-tus-ingresos.md)). SW v1025.
@@ -36,9 +39,6 @@ La hoja "¿Para qué sirve?" ya se desplaza en el teléfono y dice cada lugar en
 
 **Lo que ve cada nivel - 2026-12-21**
 Principiante ve cuánto puede gastar y qué deuda pagar primero; Avanzado, menos consejos ([ADR 230](DECISIONS/230-niveles-de-experiencia.md) D15 y D16). SW v1022.
-
-**Las categorías que Finko reconoce solo - 2026-12-21**
-Tecnología y subcategorías nuevas en Día a día, cuatro fijos nuevos (ruta escolar, parqueadero, ayuda a la familia, donaciones), Negocio y Jefe en Deudas; la natillera pasa de Deudas a Metas ([ADR 259](DECISIONS/259-las-categorias-que-finko-reconoce.md)). SW v1021.
 
 ---
 

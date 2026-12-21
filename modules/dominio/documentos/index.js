@@ -239,7 +239,11 @@ async function _guardarDato(form) {
       if (!p) continue;
       if (campo === 'total' && nuevo.total) { p.monto = nuevo.total.valor; p.revisarMonto = false; }
       if (campo === 'fecha') p.fecha = nuevo.fecha?.valor ?? null;
-      if (campo === 'establecimiento') p.nota = String(nuevo.establecimiento?.valor ?? '').slice(0, 60);
+      if (campo === 'establecimiento') {
+        p.nota = String(nuevo.establecimiento?.valor ?? '').slice(0, 60);
+        // ADR 263: el negocio de arriba de la factura sigue al lugar corregido.
+        if (p.compra?.negocio) p.compra.negocio = p.nota.trim();
+      }
     }
   } else {
     _ultimo.propuesta = logica.propuestaDeGasto(nuevo, hoy());
