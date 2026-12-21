@@ -14,11 +14,17 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(documentos): la cuenta que cambia cada mes deja su valor nuevo · 2026-12-21
 
-[ADR 257](DECISIONS/257-la-cuenta-que-cambia-deja-su-valor-nuevo.md); ficha [`contexto/documentos.md`](contexto/documentos.md). SW v1017 (v1016 es de la rama del ADR 256). Pagar la luz o el internet desde su factura dejaba el fijo con el valor viejo.
+[ADR 257](DECISIONS/257-la-cuenta-que-cambia-deja-su-valor-nuevo.md); ficha [`contexto/documentos.md`](contexto/documentos.md). SW v1018. Pagar la luz o el internet desde su factura dejaba el fijo con el valor viejo.
 
 - "Pago de X" de una cuenta de Servicios públicos, Internet y TV o Celular dice "Antes $X, ahora $Y" y, al pagar, el fijo queda con el valor nuevo; un aviso trae "Deshacer".
 - El arriendo y las suscripciones siguen igual: un pago distinto ahí suele ser un abono.
 - Tests: 3 unitarios nuevos.
+
+### style(documentos): escanear un recibo ya no ofrece pegar un mensaje · 2026-12-21
+
+Ficha [`contexto/documentos.md`](contexto/documentos.md). SW v1017. El inicio del escáner repetía "Pegar un mensaje que te llegó", que ya tiene su entrada en Registrar y en la hoja de contarle a Finko. Ahora solo dice "Tomar foto" y "Elegir imagen o PDF".
+
+- Tests: 1 unitario ajustado (`mensajes-banco.test.js`).
 
 ### fix(documentos): un solo formulario, y cambiar un dato cambia solo ese · 2026-12-21
 

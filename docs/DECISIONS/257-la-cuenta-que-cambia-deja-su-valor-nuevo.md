@@ -1,6 +1,6 @@
 # ADR 257 - La cuenta que cambia cada mes deja su valor nuevo en el fijo
 
-**Estado:** Aceptada y aplicada (2026-12-21, SW v1017).
+**Estado:** Aceptada y aplicada (2026-12-21, SW v1018).
 **Fecha:** 2026-12-21
 **Autores:** pedido de la persona dueña del proyecto ("cada vez que la persona escanee la cuenta de servicios que siempre suele cambiar cada mes, Finko actualice la anterior a la nueva"); Claude Opus 5.5 (revisión e implementación).
 **Relación:** **Cambia** el [ADR 228](228-lector-de-documentos-en-el-telefono.md) D9 ("el fijo sigue con su valor") para las cuentas que cambian cada mes. Usa el reconocimiento de la empresa del [ADR 243](243-cuentale-a-finko-en-cada-apartado.md) D5 y sigue el [ADR 253](253-finko-llena-y-la-persona-corrige.md): Finko llena, la persona corrige. Sin migración.

@@ -173,8 +173,8 @@ describe('propuestaDeIngreso() y gastoYaAnotado()', () => {
 });
 
 describe('la hoja: pegar y el resultado del mensaje', () => {
-  it('el inicio del escáner ofrece pegar un mensaje del banco', () => {
-    expect(div(htmlInicioEscaner({ descargado: true })).querySelector('[data-action="escanear-pegar"]')).not.toBeNull();
+  it('el inicio del escáner es solo para recibos: pegar un mensaje tiene su propia entrada', () => {
+    expect(div(htmlInicioEscaner({ descargado: true })).querySelector('[data-action="escanear-pegar"]')).toBeNull();
   });
 
   it('pegar: el recuadro, "Pegar lo que copiaste" solo si se puede, y el aviso', () => {

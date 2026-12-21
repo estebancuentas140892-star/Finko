@@ -26,7 +26,7 @@
 ## 2. Últimas 5 tareas cerradas
 
 **La cuenta que cambia cada mes deja su valor nuevo - 2026-12-21**
-Pagar la luz, el internet o el celular desde su factura deja el fijo con el valor nuevo, con "antes y ahora" y Deshacer ([ADR 257](DECISIONS/257-la-cuenta-que-cambia-deja-su-valor-nuevo.md)). SW v1017.
+Pagar la luz, el internet o el celular desde su factura deja el fijo con el valor nuevo, con "antes y ahora" y Deshacer ([ADR 257](DECISIONS/257-la-cuenta-que-cambia-deja-su-valor-nuevo.md)). SW v1018.
 
 **Un solo formulario - 2026-12-21**
 Cerrar la factura de lo dicho ya no trae la colilla, y cambiar un dato de la factura del gasto ya no repite el formulario; lo dicho, "¿Va en otro lado?" y "Decirlo otra vez" van en una franja arriba de la factura ([ADR 256](DECISIONS/256-un-solo-formulario-al-hablar.md)). SW v1016.
