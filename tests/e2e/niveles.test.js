@@ -1,6 +1,6 @@
 /**
  * NIV.1 (ADR 230): niveles de experiencia. En Principiante, Análisis cuenta
- * el mes en tres respuestas y "Ver el análisis completo" muestra lo de
+ * el mes en sencillo con consejos (ADR 266) y "Ver el análisis completo" muestra lo de
  * siempre; el nivel se cambia en Ajustes y se guarda en `config.nivel`.
  */
 import { test, expect } from '@playwright/test';
@@ -56,14 +56,15 @@ test.describe('teléfono', () => {
     await expect(libre).toBeHidden();
   });
 
-  test('Principiante: tu mes en tres respuestas, el completo a un toque y de vuelta', async ({ page }) => {
+  test('Principiante: así va tu mes, con consejos, el completo a un toque y de vuelta', async ({ page }) => {
     await sembrar(page, conDatos({ nivel: 'principiante' }));
     await page.goto('/#analisis');
     const esencial = page.locator('#panel-analisis .ana-esencial');
-    await expect(esencial.locator('.ana-esencial__pregunta')).toHaveText(['¿Cuánto te entró?', '¿Cuánto gastaste?', '¿En qué se fue?']);
-    await expect(esencial.locator('.ana-esencial__cifra')).toHaveText(['$2.000.000', '$222.000']);
+    await expect(esencial.locator('.ana-esencial__pregunta')).toHaveText(['Te entró', 'Salió', 'Te queda', '¿En qué se fue?', 'Fíjate en esto']);
+    await expect(esencial.locator('.ana-esencial__cifra')).toHaveText(['$2.000.000', '$222.000', '$1.778.000']);
     await expect(esencial.locator('.ana-esencial__cat-nombre')).toHaveText(['Mercado', 'Restaurantes']);
-    await expect(esencial.locator('.ana-esencial__balance')).toContainText('Te quedan $1.778.000');
+    // ADR 266 D2: Mercado es lo que más pesa, y Finko lo dice.
+    await expect(esencial.locator('[data-consejo="una-cosa"]')).toContainText('Mercado es lo que más pesa');
     await expect(esencial.locator('.ana-esencial__tino')).toBeVisible();
     // Sin desbordes a lo ancho.
     expect(await page.locator('#panel-analisis').evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
@@ -94,17 +95,23 @@ test.describe('teléfono', () => {
   });
 });
 
-test('escritorio: Principiante ve las tres respuestas a lo ancho del panel', async ({ page }) => {
+test('escritorio: Principiante ve te entró, salió y te queda como una cuenta', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await sembrar(page, conDatos({ nivel: 'principiante' }));
   await page.goto('/#analisis');
   const esencial = page.locator('#panel-analisis .ana-esencial');
   await expect(esencial).toBeVisible();
   await expect(esencial.locator('.ana-esencial__respuesta')).toHaveCount(3);
-  // Las dos primeras respuestas, lado a lado; la tercera, debajo.
-  const cajas = await esencial.locator('.ana-esencial__respuesta').evaluateAll(els => els.map(e => e.getBoundingClientRect().top));
-  expect(Math.abs(cajas[0] - cajas[1])).toBeLessThan(2);
-  expect(cajas[2]).toBeGreaterThan(cajas[0]);
+  // Las tres cifras en una sola tarjeta, una debajo de otra, con la cifra a la
+  // derecha de su nombre (ADR 266 D1).
+  const filas = await esencial.locator('.ana-esencial__respuesta').evaluateAll(els => els.map((e) => {
+    const r = e.getBoundingClientRect();
+    const c = e.querySelector('.ana-esencial__cifra').getBoundingClientRect();
+    return { top: r.top, derecha: Math.abs(r.right - c.right) };
+  }));
+  expect(filas[1].top).toBeGreaterThan(filas[0].top);
+  expect(filas[2].top).toBeGreaterThan(filas[1].top);
+  for (const f of filas) expect(f.derecha).toBeLessThan(2);
 
   await esencial.locator('[data-action="analisis-ver-completo"]').click();
   await expect(page.locator('#panel-analisis > .ana-esencial__volver')).toBeVisible();

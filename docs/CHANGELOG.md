@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(niveles): Análisis sencillo para Principiante, con consejos · 2026-12-21
+
+[ADR 266](DECISIONS/266-analisis-sencillo-para-principiante.md) (modifica el D7 del ADR 230); ficha [`contexto/niveles.md`](contexto/niveles.md). SW v1030. Pedido directo.
+
+- Tres cifras que cuadran: te entró, salió (también cuotas y fijos pagados; la compra con tarjeta no) y te queda, o "Te faltó" en ámbar. "¿En qué se fue?" reparte lo mismo que suma Salió.
+- "Fíjate en esto": hasta tres consejos de su mes (`consejosDelMes()`): salió más de lo que entró, lo que falta pagar no cabe, el ritmo del mes, más que el mes pasado, compras pequeñas, lo que más pesa, la tarjeta, sin ingresos o "Vas bien".
+- Intermedio y Avanzado no cambian.
+
 ### feat(documentos): Finko lee el extracto del banco · 2026-12-21
 
 [ADR 264](DECISIONS/264-leer-el-extracto-del-banco.md) (saca HF.4d de NUBE.4 y extiende el 091 P4 a `IngresoPuntual`); ficha [`contexto/documentos.md`](contexto/documentos.md). SW v1027. Pedido directo.

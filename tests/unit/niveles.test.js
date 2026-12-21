@@ -13,9 +13,9 @@ import {
   NIVELES, NIVEL_POR_DEFECTO, NIVEL_AL_EMPEZAR,
   esNivel, nivelActual, datosNivel, ve, elegirNivel,
 } from '../../modules/infra/nivel.js';
-import { tuMesEnTresRespuestas } from '../../modules/dominio/analisis/logic.js';
+import { tuMesEnTresRespuestas, consejosDelMes } from '../../modules/dominio/analisis/logic.js';
 import {
-  htmlTuMesEsencial, fraseBalanceEsencial, htmlVolverAEsencial,
+  htmlTuMesEsencial, textoConsejo, htmlVolverAEsencial,
   verAnalisisCompleto, analisisCompletoAbierto, CATEGORIAS_ESENCIAL,
 } from '../../modules/dominio/analisis/esencial.js';
 import { renderAnalisis } from '../../modules/dominio/analisis/view.js';
@@ -146,8 +146,8 @@ describe('tuMesEnTresRespuestas (D7)', () => {
     expect(d.hasta).toBe(HOY);
     expect(d.entro).toBe(2_300_000);
     expect(d.cuantosIngresos).toBe(2);
-    expect(d.gastaste).toBe(500_000);
-    expect(d.cuantosGastos).toBe(3);
+    expect(d.salio).toBe(500_000);
+    expect(d.cuantos).toBe(3);
     expect(d.categorias.map(c => [c.categoria, c.total])).toEqual([['Mercado', 380_000], ['Restaurantes', 120_000]]);
     expect(d.quedan).toBe(1_800_000);
   });
@@ -158,31 +158,105 @@ describe('tuMesEnTresRespuestas (D7)', () => {
     expect(d.cuantosIngresos).toBe(0);
     expect(d.quedan).toBe(-500_000);
   });
-});
 
-describe('fraseBalanceEsencial (D7)', () => {
-  const m = (n) => `$${n}`;
-  it('solo con ingresos; tres casos', () => {
-    expect(fraseBalanceEsencial({ entro: 0, quedan: -10 }, m)).toBe('');
-    expect(fraseBalanceEsencial({ entro: 100, quedan: 40 }, m)).toContain('Te quedan <strong>$40</strong>');
-    expect(fraseBalanceEsencial({ entro: 100, quedan: 0 }, m)).toBe('Gastaste justo lo que te entró este mes.');
-    expect(fraseBalanceEsencial({ entro: 100, quedan: -25 }, m)).toContain('Gastaste <strong>$25</strong> más');
+  it('salió es lo que dejó el bolsillo: la cuota y el fijo sí, la compra con tarjeta no (ADR 266 D1)', () => {
+    const d = tuMesEnTresRespuestas([
+      g('m', '2026-12-02', 100_000, 'Mercado'),
+      g('cuota', '2026-12-05', 200_000, 'Deudas'),
+      g('luz', '2026-12-06', 80_000, 'Gastos fijos'),
+      g('tc', '2026-12-07', 150_000, 'Ropa', { consumoTC: true }),
+    ], [ing('i', '2026-12-01', 1_000_000)], HOY);
+    expect(d.salio).toBe(380_000);
+    expect(d.conTarjeta).toBe(150_000);
+    expect(d.quedan).toBe(620_000);
+    expect(d.categorias.reduce((s, c) => s + c.total, 0)).toBe(d.salio);
+  });
+
+  it('compara con el mes pasado a la misma fecha', () => {
+    const d = tuMesEnTresRespuestas([
+      g('ahora', '2026-12-10', 300_000),
+      g('antes', '2026-11-10', 100_000),
+      g('despues', '2026-11-25', 900_000),
+    ], [], HOY);
+    expect(d.anterior).toBe(100_000);
+    expect(d.diaDelMes).toBe(17);
+    expect(d.ultimoDia).toBe(31);
   });
 });
 
-describe('htmlTuMesEsencial: tu mes en tres respuestas (D7)', () => {
+describe('consejosDelMes (ADR 266 D2)', () => {
+  const base = {
+    entro: 1_000_000, cuantosIngresos: 1, salio: 200_000, cuantos: 4, quedan: 800_000,
+    categorias: [{ categoria: 'Mercado', total: 70_000 }, { categoria: 'Café', total: 70_000 }, { categoria: 'Bus', total: 60_000 }],
+    conTarjeta: 0, anterior: 0, diaDelMes: 17, ultimoDia: 31, faltaPagar: 0, hormiga: { total: 0, cuantos: 0 },
+  };
+  const tipos = (extra) => consejosDelMes({ ...base, ...extra }).map(c => c.tipo);
+
+  it('sin nada en el mes no aconseja', () => {
+    expect(consejosDelMes({ ...base, cuantos: 0, cuantosIngresos: 0 })).toEqual([]);
+  });
+  it('va bien: un solo consejo, guardar una parte', () => {
+    expect(tipos({})).toEqual(['ahorra']);
+  });
+  it('no aconseja bajar un fijo ni una deuda: nombra lo que sí se puede bajar', () => {
+    const c = consejosDelMes({
+      ...base, salio: 1_200_000, quedan: -200_000,
+      categorias: [{ categoria: 'Deudas', total: 600_000 }, { categoria: 'Gastos fijos', total: 400_000 }, { categoria: 'Ropa', total: 200_000 }],
+    });
+    expect(c[0].categoria).toBe('Ropa');
+    expect(c.some(x => x.tipo === 'una-cosa')).toBe(false);
+  });
+
+  it('salió más de lo que entró va primero y nombra lo que más pesó', () => {
+    const c = consejosDelMes({ ...base, salio: 1_200_000, quedan: -200_000 });
+    expect(c[0]).toMatchObject({ tipo: 'gasta-mas', tono: 'atencion', monto: 200_000, categoria: 'Mercado' });
+    expect(c.some(x => x.tipo === 'ahorra')).toBe(false);
+  });
+  it('lo que falta pagar no cabe en lo que queda', () => {
+    expect(tipos({ faltaPagar: 900_000 })).toContain('no-alcanza');
+  });
+  it('el ritmo proyecta el cierre del mes, desde el día 7', () => {
+    expect(tipos({ salio: 600_000, quedan: 400_000 })).toContain('ritmo');
+    expect(tipos({ salio: 600_000, quedan: 400_000, diaDelMes: 5 })).not.toContain('ritmo');
+  });
+  it('hábitos: más que el mes pasado, compras pequeñas, una cosa que pesa, tarjeta', () => {
+    expect(tipos({ anterior: 100_000 })).toContain('mas-que-antes');
+    expect(tipos({ anterior: 190_000 })).not.toContain('mas-que-antes');
+    expect(tipos({ hormiga: { total: 45_000, cuantos: 5 } })).toContain('hormiga');
+    expect(tipos({ categorias: [{ categoria: 'Mercado', total: 150_000 }, { categoria: 'Café', total: 50_000 }] })).toContain('una-cosa');
+    expect(tipos({ conTarjeta: 300_000 })).toContain('tarjeta');
+  });
+  it('sin ingresos pide anotarlos', () => {
+    expect(tipos({ entro: 0, cuantosIngresos: 0, quedan: -200_000 })[0]).toBe('sin-ingresos');
+  });
+  it('nunca más de tres', () => {
+    const c = consejosDelMes({
+      ...base, salio: 1_200_000, quedan: -200_000, anterior: 100_000, conTarjeta: 1,
+      hormiga: { total: 45_000, cuantos: 5 },
+    });
+    expect(c).toHaveLength(3);
+  });
+  it('cada consejo tiene título y texto, sin porcentajes', () => {
+    const m = n => `$${n}`;
+    for (const tipo of ['gasta-mas', 'no-alcanza', 'ritmo', 'mas-que-antes', 'hormiga', 'una-cosa', 'tarjeta', 'sin-ingresos', 'ahorra', 'sigue']) {
+      const t = textoConsejo({ tipo, monto: 10, monto2: 3, categoria: 'Mercado' }, m);
+      expect(t.titulo.length).toBeGreaterThan(0);
+      expect(t.texto).not.toMatch(/%/);
+    }
+  });
+});
+
+describe('htmlTuMesEsencial: así va tu mes (D7, ADR 266)', () => {
   const datos = (gastos, ingresos = []) => tuMesEnTresRespuestas(gastos, ingresos, HOY);
 
-  it('tres preguntas en orden, en pesos y sin porcentajes', () => {
-    document.body.innerHTML = htmlTuMesEsencial({
-      datos: datos([g('a', '2026-12-03', 200_000, 'Mercado'), g('b', '2026-12-04', 50_000, 'Café')], [ing('i', '2026-12-01', 1_000_000)]),
-      hoyISO: HOY,
-    });
+  it('te entró, salió y te queda; en qué se fue y los consejos, en pesos y sin porcentajes', () => {
+    const d = datos([g('a', '2026-12-03', 200_000, 'Mercado'), g('b', '2026-12-04', 50_000, 'Café')], [ing('i', '2026-12-01', 1_000_000)]);
+    document.body.innerHTML = htmlTuMesEsencial({ datos: d, consejos: consejosDelMes(d), hoyISO: HOY });
     expect([...document.querySelectorAll('.ana-esencial__pregunta')].map(h => h.textContent))
-      .toEqual(['¿Cuánto te entró?', '¿Cuánto gastaste?', '¿En qué se fue?']);
-    expect([...document.querySelectorAll('.ana-esencial__cifra')].map(p => p.textContent)).toEqual([f(1_000_000), f(250_000)]);
-    expect(document.querySelector('.ana-esencial__intro').textContent).toBe('Del 1 de diciembre a hoy, en tres respuestas.');
-    expect(document.querySelector('.ana-esencial__balance').textContent).toContain(`Te quedan ${f(750_000)}`);
+      .toEqual(['Te entró', 'Salió', 'Te queda', '¿En qué se fue?', 'Fíjate en esto']);
+    expect([...document.querySelectorAll('.ana-esencial__cifra')].map(p => p.textContent)).toEqual([f(1_000_000), f(250_000), f(750_000)]);
+    expect(document.querySelector('.ana-esencial__intro').textContent).toBe('Del 1 de diciembre a hoy.');
+    expect(document.querySelectorAll('.ana-esencial__consejo').length).toBeGreaterThan(0);
     expect(document.querySelectorAll('.ana-esencial__cat')).toHaveLength(2);
     expect(document.body.textContent).not.toMatch(/%/);
     // Tino acompaña y nada se bloquea: la salida al análisis completo.
@@ -200,16 +274,20 @@ describe('htmlTuMesEsencial: tu mes en tres respuestas (D7)', () => {
 
   it('sin ingresos invita a anotar uno y no inventa lo que queda', () => {
     document.body.innerHTML = htmlTuMesEsencial({ datos: datos([g('a', '2026-12-03', 200_000)]), hoyISO: HOY });
-    expect(document.body.textContent).toContain('Aún no anotas lo que te entró este mes.');
-    expect(document.querySelector('.ana-esencial__respuesta [data-action="nuevo-ingreso-puntual"]')).not.toBeNull();
-    expect(document.querySelector('.ana-esencial__balance')).toBeNull();
+    expect(document.body.textContent).toContain('Anota lo que te entró para saberlo.');
+    expect(document.querySelector('.ana-esencial__respuesta--queda [data-action="nuevo-ingreso-puntual"]')).not.toBeNull();
+    expect(document.querySelectorAll('.ana-esencial__cifra')).toHaveLength(2);
+  });
+
+  it('si salió más de lo que entró, dice "Te faltó"', () => {
+    document.body.innerHTML = htmlTuMesEsencial({ datos: datos([g('a', '2026-12-03', 300_000)], [ing('i', '2026-12-01', 100_000)]), hoyISO: HOY });
+    expect(document.querySelector('.ana-esencial__respuesta--falta .ana-esencial__pregunta').textContent).toBe('Te faltó');
+    expect(document.querySelector('.ana-esencial__respuesta--falta .ana-esencial__cifra').textContent).toBe(f(200_000));
   });
 
   it('con los montos ocultos, ninguna cifra se ve', () => {
-    document.body.innerHTML = htmlTuMesEsencial({
-      datos: datos([g('a', '2026-12-03', 200_000)], [ing('i', '2026-12-01', 1_000_000)]),
-      hoyISO: HOY, oculto: true,
-    });
+    const d = datos([g('a', '2026-12-03', 200_000)], [ing('i', '2026-12-01', 1_000_000)]);
+    document.body.innerHTML = htmlTuMesEsencial({ datos: d, consejos: consejosDelMes(d), hoyISO: HOY, oculto: true });
     expect(document.body.textContent).not.toContain(f(200_000));
     expect(document.body.textContent).not.toContain(f(1_000_000));
     expect(document.body.textContent).not.toContain(f(800_000));
@@ -253,7 +331,7 @@ describe('renderAnalisis según el nivel (D7)', () => {
     expect(document.querySelector('.score-hero')).not.toBeNull();
   });
 
-  it('Principiante ve tu mes en tres respuestas', () => {
+  it('Principiante ve así va tu mes', () => {
     S.config.nivel = 'principiante';
     renderAnalisis();
     expect(document.querySelector('.ana-esencial')).not.toBeNull();

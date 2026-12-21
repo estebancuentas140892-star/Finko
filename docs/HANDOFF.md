@@ -25,6 +25,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**Análisis sencillo para Principiante - 2026-12-21**
+Te entró, salió y te queda, en qué se fue y hasta tres consejos de su mes ([ADR 266](DECISIONS/266-analisis-sencillo-para-principiante.md)). SW v1030.
+
 **Leer el extracto del banco - 2026-12-21**
 El lector reconoce el PDF del extracto, lista sus movimientos marcando lo que falta y los agrega sin mover el saldo ([ADR 264](DECISIONS/264-leer-el-extracto-del-banco.md)). SW v1027.
 
@@ -36,9 +39,6 @@ Tu perfil queda con el nombre; la situación ya guardada se conserva para Renta 
 
 **Reservas para lo que no tienes presente - 2026-12-21**
 Reservas se explica con el aseo personal, la ropa y los regalos, y esas plantillas salen primero ([ADR 261](DECISIONS/261-reservas-para-lo-que-no-tienes-presente.md)). SW v1024.
-
-**La ayuda del (?) se desplaza y es más corta - 2026-12-21**
-La hoja "¿Para qué sirve?" ya se desplaza en el teléfono y dice cada lugar en una o dos frases ([ADR 260](DECISIONS/260-la-ayuda-del-signo-cabe-y-se-lee-rapido.md)). SW v1023.
 
 ---
 
