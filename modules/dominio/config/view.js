@@ -12,7 +12,7 @@ import { SECCIONES_AVISO, LABEL_SECCION_AVISO, DIAS_RESPALDO_ATRASADO } from '..
 import { estadoCuota } from '../../core/storage.js';
 import { diasHastaFecha } from '../../infra/bolsas.js';
 import { cifradoDisponible } from '../../infra/cripto-respaldo.js';
-import { legalVigente, estadoVigenciaLegal, APP_VERSION, SITUACIONES_LABORALES } from '../../core/constants.js';
+import { legalVigente, estadoVigenciaLegal, APP_VERSION } from '../../core/constants.js';
 import { estaInstalada, instaladaDesdeEsteNavegador, esIOS } from '../../ui/install-prompt.js';
 import { AVISOS_PREVIOS, HORA_AVISO } from '../../infra/calendario-ics.js';
 import { DOCUMENTOS_LEGALES } from './legal.js';
@@ -547,27 +547,11 @@ function _renderActualizar() {
     </section>`;
 }
 
-/** Los nombres cortos de cada situación laboral, para los botones del perfil. */
-const _SITUACION_CORTA = {
-  empleado:      'Empleado con contrato',
-  independiente: 'Independiente',
-  pensionado:    'Pensionado',
-  mixto:         'Mixto',
-  otro:          'Otro',
-};
-
 function _renderPerfil() {
   const nombre = _esc(S.perfil.nombre || 'Sin nombre');
-  const sitId  = typeof S.perfil.situacionLaboral === 'string' ? S.perfil.situacionLaboral : '';
 
-  // ADR 136 D2: la situación en botones a la vista, con nombres cortos, y
-  // "Prefiero no decir" como la respuesta vacía. Un id desconocido no marca
-  // ninguno.
-  const opciones = [...SITUACIONES_LABORALES.map(s => [s.id, _SITUACION_CORTA[s.id] ?? s.label]), ['', 'Prefiero no decir']]
-    .map(([id, label]) => `
-            <label class="familia-segmento__op"><input class="sr-only" type="radio" name="situacionLaboral" value="${id}"${id === sitId ? ' checked' : ''} /><span>${_esc(label)}</span></label>`)
-    .join('');
-
+  // ADR 262: "¿Cómo recibes tus ingresos?" salió de Ajustes. El dato
+  // guardado (`S.perfil.situacionLaboral`) se conserva y lo sigue usando Renta.
   // B3: el resumen `<dl>` decía los mismos dos datos que los campos de
   // abajo ya muestran rellenados. Queda solo el formulario.
   return `
@@ -580,12 +564,6 @@ function _renderPerfil() {
                  value="${nombre !== 'Sin nombre' ? nombre : ''}"
                  placeholder="Tu nombre" autocomplete="given-name" />
         </div>
-        <fieldset class="form-group config-situacion">
-          <legend class="label">¿Cómo recibes tus ingresos? <span class="form-optional">Opcional</span></legend>
-          <div class="familia-segmento" id="config-situacion">${opciones}
-          </div>
-          <p class="form-hint">Ayuda a Finko a entender tus ingresos y tus impuestos.</p>
-        </fieldset>
         ${_botonGuardar('config-perfil-ok', 'Guardar perfil')}
       </form>
     </section>`;

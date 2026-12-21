@@ -1898,40 +1898,37 @@ test.describe('Tema claro/oscuro', () => {
   });
 });
 
-// ── SUITE 8b: Perfil - situación laboral (CFG.1) ─────────────────────────────
-// El encabezado del perfil en Ajustes reemplazó el SMMLV muerto por un selector
-// de situación laboral. Verifica que se guarda y persiste tras recarga.
+// ── SUITE 8b: Perfil (CFG.1, ADR 262) ───────────────────────────────────────
+// "¿Cómo recibes tus ingresos?" salió de Ajustes. Guardar el perfil cambia el
+// nombre y no borra la situación laboral que ya estaba guardada: Renta la usa.
 
-test.describe('Perfil - situación laboral', () => {
+test.describe('Perfil - sin situación laboral en Ajustes', () => {
   test.beforeEach(async ({ page }) => {
     await saltearOnboarding(page);
     await page.goto('/#config');
     await page.waitForSelector('#sec-config.active', { timeout: 10_000 });
   });
 
-  test('el encabezado del perfil ya no muestra el campo SMMLV', async ({ page }) => {
-    await expect(page.locator('#config-situacion')).toBeVisible();
+  test('el perfil ya no muestra el SMMLV ni cómo recibes tus ingresos', async ({ page }) => {
+    await expect(page.locator('#config-nombre')).toBeAttached();
     await expect(page.locator('#config-smmlv')).toHaveCount(0);
+    await expect(page.locator('#config-situacion')).toHaveCount(0);
   });
 
-  test('guarda la situación laboral, confirma en pantalla y la persiste', async ({ page }) => {
-    // ADR 136 D2: la situación en botones.
-    await page.locator('#config-situacion label', { hasText: 'Independiente' }).click();
+  test('guardar el perfil conserva la situación laboral guardada', async ({ page }) => {
+    await parchar(page, { perfil: { nombre: 'TestUser', smmlv: 1750905, situacionLaboral: 'pensionado' } });
+    await page.reload();
+    await page.waitForSelector('#sec-config.active', { timeout: 10_000 });
+
+    await page.locator('#config-nombre').fill('Ana');
     await page.locator('#form-perfil button[type="submit"]').click();
-
-    // B12/R14: la confirmación es visible, no solo para lectores de pantalla, y
-    // el panel ya no se re-renderiza entero, así que el campo conserva su valor
-    // sin perder foco ni posición de scroll.
     await expect(page.locator('#config-perfil-ok')).toBeVisible();
-    await expect(page.locator('#config-situacion input[value="independiente"]')).toBeChecked();
 
-    // Persistencia real: el dato queda en localStorage (save debounced 200 ms).
-    // No se recarga porque el addInitScript de saltearOnboarding resembraría
-    // el estado en cada carga; el chequeo del store es la prueba de persistencia.
     await expect.poll(
-      async () => (await leerEstado(page))?.perfil?.situacionLaboral,
+      async () => (await leerEstado(page))?.perfil?.nombre,
       { timeout: 5_000 },
-    ).toBe('independiente');
+    ).toBe('Ana');
+    expect((await leerEstado(page))?.perfil?.situacionLaboral).toBe('pensionado');
   });
 });
 
