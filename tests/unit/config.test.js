@@ -599,56 +599,63 @@ describe('renderPanelConfig() - índice de filas bajo 1024px (ADR 112)', () => {
     window.matchMedia = original;
   });
 
-  it('cada bloque es una fila con su estado, cerrada, y lo tuyo va primero (D1, D3)', () => {
+  it('ADR 267: cuatro grupos, la tarjeta de tu nombre y "Borrar todo" aparte, al final', () => {
     anchoTelefono(true);
     renderPanelConfig();
     const rotulos = [...document.querySelectorAll('.config-grupo__label')].map(e => e.textContent.trim());
-    // ADR 136 D1: cuatro grupos en frase.
-    expect(rotulos).toEqual(['Tú y tu familia', 'Tus datos', 'La app en este teléfono', 'Información']);
-    // ADR 265: 11 filas; sin Tus categorías ni Apariencia, e Impuestos solo
-    // desde Intermedio.
-    expect(document.querySelectorAll('.config-fila__boton')).toHaveLength(11);
-    const perfil = document.querySelector('.config-fila__boton[data-fila="perfil"]');
-    expect(perfil.querySelector('.config-fila__teja--inicial').textContent).toBe('L');
-    expect(perfil.closest('h2').id).toBe('config-perfil-title');
-    expect(perfil.getAttribute('aria-expanded')).toBe('false');
-    expect(perfil.querySelector('.config-fila__estado').textContent).toBe('Laura, nivel intermedio');
-    expect(document.getElementById('config-fila-perfil').hidden).toBe(true);
+    expect(rotulos).toEqual(['Tú', 'Valores al día', 'Tu información', 'Finko']);
+    // La tarjeta de arriba: inicial, nombre y el lápiz que abre la mini-hoja.
+    expect(document.querySelector('.config-yo__inicial').textContent).toBe('L');
+    expect(document.getElementById('config-perfil-title').textContent).toBe('Laura');
+    expect(document.querySelector('.config-yo__editar').dataset.action).toBe('config-nombre');
     // El formulario sigue dentro del panel, con su id: config/index.js lo cablea igual.
-    expect(document.querySelector('#panel-config #form-perfil')).not.toBeNull();
-    expect(document.querySelector('.config-fila__boton[data-fila="bloqueo"] .config-fila__estado').textContent).toBe('Apagado');
-    // ADR 136 D1: cada fila con la teja del tablero.
-    const teja = (fila) => document.querySelector(`.config-fila__boton[data-fila="${fila}"] .config-fila__teja use`)?.getAttribute('href');
-    expect(['familia', 'nube', 'datos', 'recordatorios', 'app', 'compartir', 'legal'].map(teja))
-      .toEqual(['#i-users', '#i-cloud', '#i-archive', '#i-bell', '#i-download', '#i-compartir', '#i-doc']);
-    // ADR 226 D4: "Comparte Finko" abre el grupo Información.
-    const info = [...document.querySelectorAll('.config-grupo')].at(-1);
-    expect([...info.querySelectorAll('.config-fila__boton')].map(b => b.dataset.fila)).toEqual(['compartir', 'legal', 'acerca']);
-    expect(document.querySelector('.config-fila__boton[data-fila="compartir"] .config-fila__estado').textContent).toBe('Recomiéndala a alguien');
+    expect(document.querySelector('#panel-config #form-perfil #config-nombre')).not.toBeNull();
+    // Los tres niveles, el actual marcado.
+    const niveles = [...document.querySelectorAll('.config-yo__nivel')];
+    expect(niveles.map(n => n.value)).toEqual(['principiante', 'intermedio', 'avanzado']);
+    expect(niveles.map(n => n.getAttribute('aria-pressed'))).toEqual(['false', 'true', 'false']);
+    expect(niveles.every(n => n.dataset.action === 'config-nivel')).toBe(true);
+    // Lo que se hace de una vez es una fila que lo hace.
+    const acciones = [...document.querySelectorAll('.config-accion[data-action]')].map(b => b.dataset.action);
+    expect(acciones).toEqual(['abrir-perfil-fiscal', 'exportar-datos', 'importar-datos', 'compartir-finko', 'buscar-actualizacion']);
+    // Lo que tiene más adentro se despliega en su sitio, por grupo.
+    const filas = (i) => [...document.querySelectorAll('.config-grupo--tel')[i].querySelectorAll('.config-fila__boton[data-fila]')].map(b => b.dataset.fila);
+    expect(filas(0)).toEqual(['familia']);
+    expect(filas(2)).toEqual(['nube', 'bloqueo']);
+    expect(filas(3)).toEqual(['recordatorios', 'app', 'legal']);
+    expect(document.querySelector('.config-fila__boton[data-fila="bloqueo"] .config-fila__nombre').textContent).toBe('Proteger tus datos');
+    // Borrar todo: fuera de los grupos y al final.
+    const ultimo = document.getElementById('panel-config').lastElementChild;
+    expect(ultimo.classList.contains('config-peligro')).toBe(true);
+    expect(ultimo.querySelector('[data-action="resetear-app"]')).not.toBeNull();
+    // Acerca de, el CSV y la versión en su propio bloque ya no están.
+    expect(document.querySelector('[data-fila="acerca"]')).toBeNull();
+    expect(document.querySelector('#config-importar-json')).not.toBeNull();
   });
 
   it('una fila abierta sigue abierta después de repintar el panel (D2)', () => {
     anchoTelefono(true);
     renderPanelConfig();
-    alternarFila(document.querySelector('.config-fila__boton[data-fila="impuestos"]'));
-    expect(document.getElementById('config-fila-impuestos').hidden).toBe(false);
+    alternarFila(document.querySelector('.config-fila__boton[data-fila="nube"]'));
+    expect(document.getElementById('config-fila-nube').hidden).toBe(false);
     renderPanelConfig();
-    expect(document.querySelector('.config-fila__boton[data-fila="impuestos"]').getAttribute('aria-expanded')).toBe('true');
-    expect(document.getElementById('config-fila-impuestos').hidden).toBe(false);
+    expect(document.querySelector('.config-fila__boton[data-fila="nube"]').getAttribute('aria-expanded')).toBe('true');
+    expect(document.getElementById('config-fila-nube').hidden).toBe(false);
   });
 
-  it('actualizar va en "Acerca de Finko"; lo que pide atención lleva su aviso (ADR 265, ADR 136 D1)', () => {
+  it('Valores al día es para leer; guardar una copia avisa si nunca guardaste (ADR 267)', () => {
     anchoTelefono(true);
     renderPanelConfig();
-    expect(document.querySelector('.config-fila__boton[data-fila="apariencia"]')).toBeNull();
-    expect(document.querySelector('.config-fila__boton[data-fila="categorias"]')).toBeNull();
-    expect(document.querySelector('#config-fila-acerca [data-action="buscar-actualizacion"]')).not.toBeNull();
-    expect(document.querySelector('#config-fila-acerca #config-tasas-title')).not.toBeNull();
-    expect(document.querySelector('#config-fila-app [data-action="buscar-actualizacion"]')).toBeNull();
-    const respaldo = document.querySelector('.config-fila__boton[data-fila="datos"]');
-    expect(respaldo.querySelector('.config-fila__nombre').textContent).toBe('Respaldo de tus datos');
-    expect(respaldo.querySelector('.config-fila__estado--aviso').textContent).toBe('Nunca has guardado un respaldo');
-    expect(document.querySelector('.config-fila__boton[data-fila="nube"] .config-fila__nombre').textContent).toContain('Copia en la nube');
+    const valores = document.querySelector('.config-valores');
+    expect(valores.querySelector('button')).toBeNull();
+    expect([...valores.querySelectorAll('.config-valor__nombre')].map(e => e.textContent)).toContain('Salario mínimo');
+    expect(valores.querySelector('#toggle-servicios-externos')).not.toBeNull();
+    const copia = document.querySelector('.config-accion[data-action="exportar-datos"]');
+    expect(copia.querySelector('.config-fila__estado--aviso').textContent).toBe('Nunca has guardado un respaldo');
+    expect(document.getElementById('config-ultimo-respaldo')).not.toBeNull();
+    const actualizar = document.getElementById('config-actualizar-btn');
+    expect(actualizar.textContent).toContain('Tienes la versión');
+    expect(document.getElementById('config-reparar-btn').hidden).toBe(true);
   });
 
   it('desde 1024px el panel se pinta abierto, sin filas (D6)', () => {
@@ -675,13 +682,12 @@ describe('renderPanelConfig() - índice de filas bajo 1024px (ADR 112)', () => {
     S.config.nivel = 'principiante';
     S.config.centavos = true;
     renderPanelConfig();
-    expect(document.querySelector('.config-fila__boton[data-fila="impuestos"]')).toBeNull();
+    expect(document.querySelector('[data-action="abrir-perfil-fiscal"]')).toBeNull();
     expect(document.getElementById('toggle-centavos')).toBeNull();
-    expect(document.querySelectorAll('.config-fila__boton')).toHaveLength(10);
     expect(S.config.centavos).toBe(true);
     S.config.nivel = 'avanzado';
     renderPanelConfig();
-    expect(document.querySelector('.config-fila__boton[data-fila="impuestos"]')).not.toBeNull();
+    expect(document.querySelector('[data-action="abrir-perfil-fiscal"]')).not.toBeNull();
     expect(document.getElementById('toggle-centavos')).not.toBeNull();
     delete S.config.nivel;
     delete S.config.centavos;

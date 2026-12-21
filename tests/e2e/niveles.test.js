@@ -80,14 +80,12 @@ test.describe('teléfono', () => {
   test('Ajustes: elegir Principiante cambia Análisis y se guarda', async ({ page }) => {
     await sembrarSiVacio(page, conDatos());
     await page.goto('/#config');
-    // ADR 250: el nivel va en la fila "Tu perfil", que lo dice.
-    const fila = page.locator('.config-fila__boton[data-fila="perfil"]');
-    await expect(fila.locator('.config-fila__estado')).toContainText('nivel intermedio');
-    await fila.click();
-    await page.locator('.config-nivel__opcion', { hasText: 'Principiante' }).click();
+    // ADR 267: el nivel se cambia con un toque en la tarjeta de arriba.
+    await expect(page.locator('.config-yo__nivel[aria-pressed="true"]')).toHaveText('Intermedio');
+    await page.locator('.config-yo__nivel', { hasText: 'Principiante' }).click();
     await expect.poll(async () => (await leerEstado(page)).config.nivel).toBe('principiante');
-    await expect(page.locator('.config-nivel__radio[value="principiante"]')).toBeChecked();
-    await expect(fila.locator('.config-fila__estado')).toContainText('nivel principiante');
+    await expect(page.locator('.config-yo__nivel[aria-pressed="true"]')).toHaveText('Principiante');
+    await expect(page.locator('.config-yo__nivel[value="principiante"]')).toBeFocused();
 
     await page.goto('/#analisis');
     await expect(page.locator('#panel-analisis .ana-esencial')).toBeVisible();

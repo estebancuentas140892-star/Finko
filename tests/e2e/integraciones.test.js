@@ -65,12 +65,12 @@ test.describe('INT.1: los servicios externos', () => {
     await expect(page.locator('.config-section--tasas .form-hint')).toContainText('no se conecta a ningún servicio');
   });
 
-  test('teléfono: "Valores al día" va en la fila "Acerca de Finko", con su interruptor (ADR 250)', async ({ page }) => {
+  test('teléfono: "Valores al día" es una tarjeta para leer, con su interruptor (ADR 267)', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999, serviciosExternos: false } }));
     await page.goto('/#config');
-    await page.locator('[data-action="config-fila"][data-fila="acerca"]').click();
-    await expect(page.locator('#config-tasas-title')).toBeVisible();
+    await expect(page.locator('.config-valores')).toBeVisible();
+    await expect(page.locator('.config-valores__pie-txt')).toContainText('No se ponen al día');
     await expect(page.locator('#toggle-servicios-externos')).not.toBeChecked();
     await page.locator('label[for="toggle-servicios-externos"]').click();
     await expect.poll(async () => (await leerEstado(page)).config.serviciosExternos).toBe(true);
@@ -218,8 +218,7 @@ test.describe('IND.2: inflación y tasa de usura', () => {
     const viejo = { tasa: 3459.43, fecha: '2026-01-02', hasta: '2026-01-02', fuente: 'BANREP', indirecta: false, consultada: '2026-01-02T12:00:00.000Z' };
     await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999, cotizaciones: { tasas: { USD: viejo } } } }));
     await page.goto('/#config');
-    await page.locator('[data-action="config-fila"][data-fila="acerca"]').click();
-    await expect(page.locator('.config-section--tasas .config-info--valores')).toContainText('$3.445,69');
+    await expect(page.locator('.config-valores__lista')).toContainText('$3.445,69');
   });
 
   test('una deuda con entidad sobre la usura vigente avisa en ámbar y se guarda igual', async ({ page }) => {
