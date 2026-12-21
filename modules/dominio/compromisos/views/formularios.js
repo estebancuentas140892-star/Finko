@@ -577,7 +577,7 @@ export function renderFormGastoFijo({ categoriaActual = '' } = {}) {
   return `
     <form id="form-gasto-fijo" novalidate data-preguntas="Nuevo gasto fijo" data-papel data-papel-color="indigo"
           data-resumen-titulo="Así queda tu gasto fijo" data-resumen-agregar="También puedes hacerlo después."
-          data-factura-titulo="Nuevo gasto fijo" data-resumen-opcionales="Débito automático|Para pagar|Nota" data-resumen-opcionales-dos>
+          data-factura-titulo="Nuevo gasto fijo" data-resumen-opcionales="Pago automático|Para pagar|Nota" data-resumen-opcionales-dos>
       <input type="hidden" name="tipo" value="fijo" />
       <div hidden data-factura-quien id="gfijo-factura-quien"></div>
       ${_htmlPapelFijo()}
@@ -707,14 +707,14 @@ export function renderFormGastoFijo({ categoriaActual = '' } = {}) {
           <svg class="icon" aria-hidden="true"><use href="#i-mas"/></svg>
           <span class="form-disclosure__text">
             <span class="form-disclosure__title">Más opciones</span>
-            <span class="form-disclosure__desc" id="gfijo-mas-desc">${debito ? 'Débito automático' : 'Nota'} &middot; opcional</span>
+            <span class="form-disclosure__desc" id="gfijo-mas-desc">${debito ? 'Pago automático' : 'Nota'} &middot; opcional</span>
           </span>
           <svg class="icon form-disclosure__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
         </button>
         <div class="form-disclosure__panel" id="gfijo-mas-panel" hidden>
           <div id="gfijo-ranura-nota" data-opcional="Nota" hidden></div>
           ${htmlCamposPago('gfijo')}
-          ${debito ? `<div id="gfijo-ranura-debito" data-opcional="Débito automático">${debito}</div>` : ''}
+          ${debito ? `<div id="gfijo-ranura-debito" data-opcional="Pago automático" data-titulo-opcional="¿Se descuenta solo de tu cuenta?">${debito}</div>` : ''}
         </div>
       </div>
 
@@ -1329,7 +1329,7 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
   // D.14: solo al crear y con cuentas activas: el dinero de la deuda entró a una cuenta.
   const cuentasActivas = (S.cuentas ?? []).filter(c => c.activa !== false);
   const bloqueOrigen = (modoEdit || tarjeta || cuentasActivas.length === 0) ? '' : `
-      <div data-opcional="Recibí este dinero" data-resumen-hint="Si llegó a una de tus cuentas">
+      <div data-opcional="Recibí este dinero">
       <div class="form-group">
         <label class="toggle-row">
           <span class="toggle">
@@ -1431,7 +1431,7 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
           ${frecOpts}
         </select>
       </div>`;
-  const debito = debitoHtml ? `<div data-opcional="Débito automático">${debitoHtml}</div>` : '';
+  const debito = debitoHtml ? `<div data-opcional="Pago automático" data-titulo-opcional="¿Se descuenta solo de tu cuenta?">${debitoHtml}</div>` : '';
   const pie = `
       <div class="modal__footer modal__footer--principal">
         <button type="button" class="btn btn-ghost" data-action="modal-close">Cancelar</button>
@@ -1465,7 +1465,7 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
     <form id="form-compromiso" novalidate
           data-preguntas="${modoEdit ? 'Tu deuda' : 'Nueva deuda'}" data-resumen-titulo="Así queda tu deuda"
           data-preguntas-inicio="${modoEdit ? 'resumen' : tarjeta ? 'cupo' : ''}" data-papel
-          data-factura-tipo="Deuda" data-resumen-opcionales="Tasa de interés|Cuotas que faltan|Cupo de la tarjeta|Frecuencia|Débito automático|Recibí este dinero|Nota|Ícono">
+          data-factura-tipo="Deuda" data-resumen-opcionales="Tasa de interés|Cuotas que faltan|Cupo de la tarjeta|Frecuencia|Pago automático|Recibí este dinero|Nota|Ícono">
       <input type="hidden" name="tipo" value="${_esc(tipo)}" />
       <input type="hidden" id="comp-descripcion" name="descripcion" value="${_esc(vDesc)}"${auto ? ' data-auto' : ''} />
       ${_htmlPapelDeuda(true, { tarjeta })}
@@ -1589,7 +1589,7 @@ ${tarjeta ? '' : cupoHtml}
     <form id="form-compromiso" novalidate
           data-preguntas="${modoEdit ? 'Tu deuda' : 'Nueva deuda'}" data-resumen-titulo="Así queda tu deuda"
           data-preguntas-inicio="${modoEdit ? 'resumen' : ''}" data-papel
-          data-factura-tipo="Deuda personal" data-resumen-opcionales="Te prestó el|Te cobra interés|Para pagar|Frecuencia|Débito automático|Recibí este dinero|Nota|Ícono">
+          data-factura-tipo="Deuda personal" data-resumen-opcionales="Te prestó el|Te cobra interés|Para pagar|Frecuencia|Pago automático|Recibí este dinero|Nota|Ícono">
       <input type="hidden" name="tipo" value="${_esc(tipo)}" />
       ${_htmlPapelDeuda(false)}
       <p class="deuda-direccion"><svg class="icon" aria-hidden="true"><use href="#i-sale"/></svg>Tú le debes a esta persona</p>

@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-20. Última tarea cerrada: Finko llena y la persona corrige (ADR 253).
+> Revisado: 2026-12-20. Última tarea cerrada: cada casilla dice para qué sirve (ADR 254).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,7 +13,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7750/7750 (2026-12-20) |
+| Tests unitarios + integración | 7753/7753 (2026-12-20) |
 | Tests E2E | 998/999 (2026-12-19); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Cada casilla dice para qué sirve - 2026-12-20**
+Debajo de cada casilla opcional, una frase de para qué es; "Se cobra solo a" y "Débito automático" pasan a "Pago automático" con su interruptor ([ADR 254](DECISIONS/254-cada-casilla-dice-para-que-sirve.md)). SW v1012.
 
 **Finko llena y la persona corrige - 2026-12-20**
 El ingreso fijo y la deuda dichos salen completos (quincena = 15 y 30, sueldo el 30, cuota calculada, "Cuando pueda") y abren la factura lista ([ADR 253](DECISIONS/253-finko-llena-y-la-persona-corrige.md)). SW v1011.
@@ -36,9 +39,6 @@ Los montos que todavía abrían el teclado del celular (perfil fiscal, fijo en o
 
 **Ajustes más simple - 2026-12-20**
 De 19 filas a 13: lo que se usa junto va en un bloque, y "Acerca de" ya no dice cosas viejas ([ADR 250](DECISIONS/250-ajustes-mas-simple.md)). SW v1008.
-
-**Fix NIV.2a, sin hueco en Ahorro - 2026-12-20**
-En Principiante, Fondo, Reservas y Metas llenan el riel donde estaba Inversión ([ADR 230](DECISIONS/230-niveles-de-experiencia.md) D12). SW v1007.
 
 ---
 

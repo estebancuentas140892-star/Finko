@@ -24,7 +24,7 @@ import { montosOcultos } from '../../../infra/privacidad.js';
 import { datosDePago, nombreDatoPago, textoLlave } from '../../../infra/llaves.js';
 import { esFijoEnOtraMoneda, textoEnMoneda, infoMoneda } from '../../../infra/monedas.js';
 import { textoCotizacion } from '../../../infra/cotizaciones.js';
-import { datoPagoDeFijo, DATO_PAGO_FIJO_OTROS } from '../../../core/constants.js';
+import { datoPagoDeFijo, DATO_PAGO_FIJO_OTROS, paraQueSirve } from '../../../core/constants.js';
 import { htmlFacturaSello, htmlFacturaBarras } from '../../../ui/factura.js';
 import { bancoAvatar } from '../../../infra/bancos.js';
 import { htmlCifraPapel, htmlFilaPapel, htmlTarjetaPapel, htmlMedidorPapel } from '../../../ui/papel.js';
@@ -433,7 +433,7 @@ export function htmlFichaDeuda(c, { prefijoMes, monto }) {
           ${corte('puntos')}
           <p class="papel__agrega">Agrega si quieres</p>
           <div class="papel__agregar">${agrega.map(r => _renglonDeuda(id, r,
-            `<span class="papel__mas-ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="papel__mas-t">${_esc(r)}</span>`,
+            `<span class="papel__mas-ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="papel__mas-t">${_esc(r)}${paraQueSirve(r) ? `<small class="papel__mas-s">${_esc(paraQueSirve(r))}</small>` : ''}</span>`,
             { clase: 'papel__mas', etiqueta: `Agregar: ${r}` })).join('')}
           </div>`;
 
@@ -551,14 +551,15 @@ export function htmlDetalleFijo(c, { prefijoMes }) {
   const cuentaDebito = c.debitoAutomatico ? (S.cuentas ?? []).find(x => x.id === c.cuentaDebitoId) : null;
   const debito = c.debitoAutomatico
     ? _filaFijo({
-      id, paso: 'Débito automático', icono: ico('i-bolt'), k: 'Débito automático',
-      v: cuentaDebito ? `<span class="ficha-fijo__banco">${bancoAvatar(cuentaDebito.banco, cuentaDebito.icono)}</span>Desde ${_esc(cuentaDebito.nombre)}` : 'Sí',
+      id, paso: 'Pago automático', icono: ico('i-bolt'), k: 'Pago automático',
+      v: cuentaDebito ? `<span class="ficha-fijo__banco">${bancoAvatar(cuentaDebito.banco, cuentaDebito.icono)}</span>Se descuenta de ${_esc(cuentaDebito.nombre)}` : 'Activado',
       fin: '<span class="ficha-fijo__interruptor ficha-fijo__interruptor--on" aria-hidden="true"></span>',
-      etiqueta: `Débito automático: sí${cuentaDebito ? `, desde ${cuentaDebito.nombre}` : ''}. Cambiar`,
+      etiqueta: `Pago automático: activado${cuentaDebito ? `, se descuenta de ${cuentaDebito.nombre}` : ''}. Cambiar`,
     })
     : (S.cuentas ?? []).some(x => x.activa !== false)
-      ? _filaFijo({ id, paso: 'Débito automático', icono: ico('i-bolt'), k: 'Débito automático', v: 'No', vacia: true,
-        fin: '<span class="ficha-fijo__interruptor" aria-hidden="true"></span>', etiqueta: 'Débito automático: no. Cambiar' })
+      // ADR 254 D1: apagado, dice para qué sirve.
+      ? _filaFijo({ id, paso: 'Pago automático', icono: ico('i-bolt'), k: 'Pago automático', v: 'Desactivado. Actívalo si tu banco lo descuenta solo', vacia: true,
+        fin: '<span class="ficha-fijo__interruptor" aria-hidden="true"></span>', etiqueta: 'Pago automático: desactivado. Cambiar' })
       : '';
   // Los datos para pagar (el contrato, la llave, la cuenta): cada uno se
   // cambia al tocarlo y se copia con su botón (PAG.1, ADR 175).

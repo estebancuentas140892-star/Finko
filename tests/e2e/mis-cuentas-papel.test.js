@@ -179,7 +179,7 @@ test.describe('MCD.1b - la ficha de una cuenta es su papel (ADR 210 D6)', () => 
     await expect(hoja.locator('[data-paso="gmf"] .papel__v-fila')).toHaveText('Exenta hasta $18.330.900 al mes');
     await expect(hoja.locator('[data-paso="Cuota de manejo"] .papel__v-fila')).toHaveText('$18.000 el día 5');
     await expect(hoja.locator('.papel__fila--copia .papel__copiar')).toHaveText('Copiar');
-    await expect(hoja.locator('.papel__mas')).toHaveText(['Número de cuenta']);
+    await expect(hoja.locator('.papel__mas')).toHaveText([/^Número de cuenta/]);
 
     await hoja.locator('[data-paso="saldo"]').click();
     const form = page.locator('#modal-cuenta[data-open] #form-cuenta');
@@ -264,7 +264,7 @@ test.describe('MCD.1c - agregar una cuenta en papel (ADR 210 D3 a D5)', () => {
     await expect(form.locator('#form-group-4x1000 .cuenta-op__sub')).toHaveText(['No paga 4x1000 hasta $18.330.900 al mes', 'Paga 4x1000 en cada retiro']);
     await form.locator('#form-group-4x1000 .cuenta-op', { hasText: 'Paga 4x1000 en cada retiro' }).click();
     await expect(form.locator('#cuenta-papel-gmf .papel__v-fila')).toHaveText('Paga 4x1000 en cada retiro');
-    await expect(form.locator('.papel__mas')).toHaveText(['Cuota de manejo', 'Datos para que te consignen']);
+    await expect(form.locator('.papel__mas')).toHaveText([/^Cuota de manejo/, /^Datos para que te consignen/]);
     await form.locator('button[type="submit"]:visible').click();
 
     await expect(page.locator('#modal-cuenta[data-open]')).toHaveCount(0);
@@ -317,7 +317,7 @@ test.describe('MCD.1d - la cuota de manejo y los datos para recibir en el papel 
     await teclear(form.locator('[data-pregunta-on]'), ['9', '0', '0', '000']);
     await form.locator('[data-preguntas-seguir]:visible').click();
     await form.locator('#form-group-4x1000 .cuenta-op', { hasText: 'Paga 4x1000 en cada retiro' }).click();
-    await expect(form.locator('.papel__mas')).toHaveText(['Cuota de manejo', 'Datos para que te consignen']);
+    await expect(form.locator('.papel__mas')).toHaveText([/^Cuota de manejo/, /^Datos para que te consignen/]);
     return form;
   };
 
@@ -332,7 +332,7 @@ test.describe('MCD.1d - la cuota de manejo y los datos para recibir en el papel 
     await form.locator('[data-pregunta-on] [data-dia="5"]').first().click();
     await expect(form.locator('#cuenta-papel-cuota .papel__v-fila')).toHaveText('$18.000 el día 5');
     // Ya no se ofrece: tiene su renglón.
-    await expect(form.locator('.papel__mas')).toHaveText(['Datos para que te consignen']);
+    await expect(form.locator('.papel__mas')).toHaveText([/^Datos para que te consignen/]);
 
     await form.locator('.papel__mas', { hasText: 'Datos para que te consignen' }).click();
     await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Qué llave de Bre‑B compartes?');
@@ -365,7 +365,7 @@ test.describe('MCD.1d - la cuota de manejo y los datos para recibir en el papel 
     await form.locator('[data-preguntas-saltar]:visible').click();
     await expect(form.locator('#cuenta-papel-cuota')).toBeHidden();
     await expect(form.locator('[data-papel-falta-linea]')).toBeHidden();
-    await expect(form.locator('.papel__mas')).toHaveText(['Cuota de manejo', 'Datos para que te consignen']);
+    await expect(form.locator('.papel__mas')).toHaveText([/^Cuota de manejo/, /^Datos para que te consignen/]);
     await expect(form.locator('#cuenta-cuota-toggle')).not.toBeChecked();
   });
 
@@ -607,7 +607,7 @@ test.describe('MCD.1h - registrar un préstamo en el vale (ADR 210 D11)', () => 
     await expect(form.locator('[data-pregunta-on] .pers-cuenta__no')).toContainText('No salió de una cuenta');
     await form.locator('[data-pregunta-on] .cuenta-sel__row', { hasText: 'Bancolombia' }).first().click();
     await expect(form.locator('#pers-papel-cuenta .papel__sub')).toHaveText('Te quedan $1.900.000');
-    await expect(form.locator('.papel__mas')).toHaveText(['Cuándo te lo devuelve', 'Para qué fue', 'Le cobras interés']);
+    await expect(form.locator('.papel__mas')).toHaveText([/^Cuándo te lo devuelve/, /^Para qué fue/, /^Le cobras interés/]);
     const guardar = form.locator('button[type="submit"]:visible');
     await expect(guardar).toHaveText('Guardar préstamo');
     await guardar.click();

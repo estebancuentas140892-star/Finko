@@ -803,7 +803,8 @@ describe('DEU.2 (ADR 208): papel y teclado', () => {
     const mas = [...overlay.querySelectorAll('[data-papel-extra] .papel__mas')].at(-1);
     expect(mas.querySelector('.papel__mas-t').firstChild.textContent).toBe('Anotar algo');
     expect(mas.querySelector('.papel__mas-s').textContent).toBe('Lo que quieras recordar');
-    expect(mas.getAttribute('aria-label')).toBe('Agregar anotar algo');
+    // ADR 254 D1: el lector de pantalla también dice para qué sirve.
+    expect(mas.getAttribute('aria-label')).toBe('Agregar anotar algo: lo que quieras recordar');
   });
 
   it('con todo respondido, el papel es el resumen: lo opcional al final y el botón de guardar', () => {
@@ -815,9 +816,11 @@ describe('DEU.2 (ADR 208): papel y teclado', () => {
     // "Te prestó el" va con las filas; lo demás, bajo "Agrega si quieres", en su orden.
     expect([...extra.querySelectorAll('.papel__fila .papel__k-chico')].map(k => k.textContent)).toEqual(['Te prestó el']);
     expect(extra.querySelector('.papel__fila').textContent).toContain('Hoy, 30 de noviembre');
-    expect([...extra.querySelectorAll('.papel__mas-t')].map(k => k.textContent)).toEqual(['Te cobra interés', 'Nota']);
+    expect([...extra.querySelectorAll('.papel__mas-t')].map(k => k.firstChild.textContent)).toEqual(['Te cobra interés', 'Nota']);
+    // ADR 254 D1: cada una dice para qué sirve.
+    expect([...extra.querySelectorAll('.papel__mas-s')].map(k => k.textContent)).toEqual(['Si te cobra algo por prestarte', 'Algo que quieras recordar']);
     expect(extra.querySelector('.papel__mas .papel__sugerida').textContent).toBe('Sugerida');
-    expect(extra.querySelector('.papel__mas').getAttribute('aria-label')).toBe('Agregar te cobra interés, sugerida');
+    expect(extra.querySelector('.papel__mas').getAttribute('aria-label')).toBe('Agregar te cobra interés: si te cobra algo por prestarte, sugerida');
     // Agregar una nota la pasa a las filas.
     extra.querySelector('[data-preguntas-ir]:not(.papel__fila):last-child').click();
     expect(titulo(form)).toBe('Nota');
@@ -1403,7 +1406,7 @@ describe('GAS.20c (ADR 209 D5 y D9): las fichas y lo que ya viene puesto', () =>
     form.querySelector('[data-preguntas-seguir]').click();
     expect(form.dataset.preguntaActual).toBe('resumen');
     expect(form.querySelector('#l-cuenta').hidden).toBe(false);
-    expect([...form.querySelectorAll('.papel__mas-t')].map(t => t.textContent)).toEqual(['Nota']);
+    expect([...form.querySelectorAll('.papel__mas-t')].map(t => t.firstChild.textContent)).toEqual(['Nota']);
   });
 });
 

@@ -310,13 +310,13 @@ describe('htmlAtencionHoy()', () => {
     expect(otras[0].querySelector('.fila-atencion__estado--info').textContent.trim()).toBe('Sin distribuir');
     expect(otras[0].querySelector('.fila-atencion__control').dataset.action).toBe('distribuir-desde-inicio');
     expect(otras[1].dataset.seccion).toBe('debitos');
-    expect(otras[1].querySelector('.fila-atencion__nombre').textContent).toBe('Débito automático de EPM');
+    expect(otras[1].querySelector('.fila-atencion__nombre').textContent).toBe('Pago automático de EPM');
     expect(otras[1].querySelector('.fila-atencion__estado--info').textContent.trim()).toBe('Falta saldo en Nequi');
     expect(otras[1].querySelector('.fila-atencion__estado use').getAttribute('href')).toBe('#i-info');
     expect(otras[1].querySelector('.fila-atencion__valor').textContent).toBe(f(45_000));
     const control = otras[1].querySelector('.fila-atencion__control');
     expect(control.getAttribute('href')).toBe('#tesoreria');
-    expect(control.getAttribute('aria-label')).toBe('Débito automático de EPM, ver tus cuentas');
+    expect(control.getAttribute('aria-label')).toBe('Pago automático de EPM, ver tus cuentas');
   });
 
   it('sin pagos, lo demás va en la única tarjeta, sin subtítulo ni botón', () => {
