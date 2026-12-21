@@ -772,6 +772,10 @@
               <div class="hero-inicio__detalle" id="saldo-detalle" hidden></div>
               <a class="hero-inicio__ir-cuentas" href="#tesoreria">Ver mis cuentas<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
             </div>
+            <!-- ADR 230 D15 (NIV.2c): en Principiante, cuánto puedes gastar
+                 hasta fin de mes, ya sin los pagos del mes. updSaldo() lo
+                 llena; en los otros niveles, con el ojo o sin cuentas, oculto. -->
+            <p class="hero-inicio__libre" id="saldo-libre" hidden></p>
             <!-- Conteo visible solo con el detalle colapsado (expandido lo
                  vuelve redundante); updSaldo() calcula el texto real. -->
             <p class="hero-inicio__desc" id="saldo-desc">efectivo + cuentas bancarias</p>

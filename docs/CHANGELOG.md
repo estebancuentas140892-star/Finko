@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(niveles): NIV.2c, Principiante con más ayuda y Avanzado con menos avisos · 2026-12-21
+
+[ADR 230](DECISIONS/230-niveles-de-experiencia.md) D15 y D16; ficha [`contexto/niveles.md`](contexto/niveles.md). SW v1022. Pedido directo: los niveles como una escuela.
+
+- Principiante: "Puedes gastar $X hasta fin de mes" en Inicio (`cuantoPuedesGastar()`, el motor de "Pagar los N" con el último día del mes como hoy). Con pagos mayores que el dinero, dice cuánto falta en vez de una cifra negativa.
+- Principiante: en Deudas, qué deuda atender primero en una frase (`deudaPrimero()` traduce la recomendación del motor; dice lo mismo que la revisión de Intermedio).
+- Avanzado: sin Gastos fantasma, sin "Finko revisó tus deudas" (queda "¿Cómo salir más rápido?") y sin el aviso "Tus suscripciones". Intermedio no cambia.
+- Tests: 7 unitarios nuevos en `niveles-piezas`.
+
 ### feat(categorias): CAT.5, las categorías que Finko reconoce solo · 2026-12-21
 
 [ADR 259](DECISIONS/259-las-categorias-que-finko-reconoce.md); ficha [`contexto/categorias.md`](contexto/categorias.md). SW v1021, schema v61.

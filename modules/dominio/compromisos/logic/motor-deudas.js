@@ -209,6 +209,37 @@ export function efectoAbonoUnico(deuda, monto) {
 }
 
 /**
+ * Qué deuda atender primero, para decirlo en una frase a quien empieza
+ * (ADR 230 D15). No calcula nada nuevo: traduce la recomendación principal de
+ * `analizarDeudas`, así dice lo mismo que "Finko revisó tus deudas".
+ *
+ * - `crece`: la recomendación es frenar lo que crece (la cuota no cubre los
+ *   intereses). Es lo más urgente.
+ * - `cara`: Avalancha. La que recibe primero lo que sobra es la de mayor tasa.
+ * - `pequena`: Bola de nieve con dos deudas o más: la de menor saldo.
+ * - `null`: una sola deuda, faltan datos o no hay deudas: no hay qué elegir,
+ *   o decirlo sería inventar.
+ *
+ * @param {ReturnType<typeof analizarDeudas>} analisis
+ * @returns {{ tipo: 'crece', nombres: string[] } | { tipo: 'cara'|'pequena', nombre: string } | null}
+ */
+export function deudaPrimero(analisis) {
+  const id = analisis?.principal?.id;
+  const simulables = analisis?.simulables ?? [];
+  if (id === 'detener-crecimiento') {
+    return { tipo: 'crece', nombres: simulables.filter(d => d.crece).map(d => d.descripcion) };
+  }
+  if (simulables.length < 2) return null;
+  if (id === 'avalancha') {
+    return { tipo: 'cara', nombre: [...simulables].sort((a, b) => b.tasaEA - a.tasaEA)[0].descripcion };
+  }
+  if (id === 'bolaNieve') {
+    return { tipo: 'pequena', nombre: [...simulables].sort((a, b) => a.saldo - b.saldo)[0].descripcion };
+  }
+  return null;
+}
+
+/**
  * Las deudas que se pueden unir en un crédito nuevo (regla 6): con tasa
  * conocida mayor que 0 y con cuota. Una personal sin interés nunca: no es un
  * crédito y unirla solo le pondría intereses (regla 8); una personal con

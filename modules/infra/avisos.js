@@ -861,7 +861,8 @@ export function avisosDeHoy(state, hoyISO) {
 
 /**
  * Avisos que son un consejo y no un hecho (ADR 230 D14): Avanzado no los ve.
- * "Tus avances" cuenta un patrón para enseñar que cuesta; quien ya lo sabe no
- * necesita que se lo repitan.
+ * "Tus avances" cuenta un patrón para enseñar que cuesta; "Tus suscripciones"
+ * invita a revisar lo que se cobra solo (D16). Quien ya lo sabe no necesita
+ * que se lo repitan.
  */
-const _AVISOS_DE_CONSEJO = new Set(['avances-seguidos']);
+const _AVISOS_DE_CONSEJO = new Set(['avances-seguidos', 'suscripciones-varias']);

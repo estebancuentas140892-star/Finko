@@ -251,3 +251,28 @@ export function pagosPendientesDelMes(compromisos, gastos, prefijoMes, hoyISO) {
     }));
   return [...deAntes, ...delMes].sort((a, b) => a.diasRestantes - b.diasRestantes);
 }
+
+/**
+ * Cuánto puedes gastar hasta fin de mes (ADR 230 D15): el dinero de hoy menos
+ * lo que falta pagar del mes (lo vencido y lo que vence de aquí al último día,
+ * con el mismo motor que "Pagar los N"). Es la cifra de Inicio en Principiante.
+ *
+ * `libre` puede ser negativo: los pagos del mes suman más que el dinero, y eso
+ * se dice. `porDia` reparte lo libre entre los días que quedan, hoy incluido.
+ *
+ * @param {{ disponible: number, compromisos?: import('../core/state.js').Compromiso[],
+ *   gastos?: import('../core/state.js').Gasto[], hoyISO: string }} datos
+ * @returns {{ pagos: number, libre: number, dias: number, porDia: number } | null}
+ *   `null` si `hoyISO` no es una fecha.
+ */
+export function cuantoPuedesGastar({ disponible, compromisos = [], gastos = [], hoyISO } = {}) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(hoyISO ?? '');
+  if (!m) return null;
+  const ultimo = new Date(+m[1], +m[2], 0).getDate();
+  const finDeMes = `${m[1]}-${m[2]}-${String(ultimo).padStart(2, '0')}`;
+  const pagos = pagosPendientesDelMes(compromisos, gastos, `${m[1]}-${m[2]}`, finDeMes)
+    .reduce((a, p) => a + (Number(p.monto) || 0), 0);
+  const libre = Math.round((Number(disponible) || 0) - pagos);
+  const dias = Math.max(1, ultimo - +m[3] + 1);
+  return { pagos, libre, dias, porDia: libre > 0 ? Math.floor(libre / dias) : 0 };
+}

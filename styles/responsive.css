@@ -738,6 +738,7 @@
   .banda-inicio > .hero-inicio > .hero-inicio__ojo   { grid-area: 1 / 2; }
   .banda-inicio > .hero-inicio > .hero-inicio__valor { grid-area: 2 / 1 / auto / -1; }
   .banda-inicio > .hero-inicio > .hero-inicio__desc  { grid-area: 3 / 1 / auto / -1; }
+  .banda-inicio > .hero-inicio > .hero-inicio__libre { grid-area: 4 / 1 / auto / -1; }
   /* Sin cuentas el resto está [hidden] y solo queda la guía. Ocupa las dos
      pistas y se centra en ellas: IN.9e la definió como una pieza de 620px
      centrada, y como ítem de rejilla se quedaría pegada a la izquierda. */

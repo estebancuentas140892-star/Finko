@@ -30,6 +30,7 @@ import {
   recomendarPalanca,
   calcularFijosMensuales,
   deudasUnibles,
+  deudaPrimero,
 } from '../logic.js';
 import {
   renderImpactoAvalancha,
@@ -145,6 +146,9 @@ export function htmlEntradaPlanSalida({ sugerencia = false } = {}) {
   const n = pagables.length;
   // ADR 230 D13: el plan de salida es la estrategia; Principiante no la ve.
   if (n < 2 || !ve('deudas-estrategia')) return '';
+  // ADR 230 D16: "Finko revisó tus deudas" es un consejo. Avanzado sabe qué
+  // deuda pagar primero: ve la entrada de siempre al simulador, sin la revisión.
+  if (sugerencia && !ve('consejos')) return _htmlEntradaClasica(pagables);
   if (sugerencia) {
     // GAS.13h (ADR 188 D7): una tarjeta, "Finko revisó tus deudas", que
     // lleva al plan (tu plan, comparar, cómo funciona, aplicar).
@@ -172,6 +176,40 @@ export function htmlEntradaPlanSalida({ sugerencia = false } = {}) {
     </button>`;
   }
   return _htmlEntradaClasica(pagables);
+}
+
+/**
+ * Qué deuda atender primero, en una frase y sin simulador (ADR 230 D15). Es
+ * lo que Principiante ve en lugar de "Finko revisó tus deudas": la sugerencia
+ * de Tino, sin porcentajes ni estrategias. Sin nada que decir, nada.
+ *
+ * @returns {string}
+ */
+export function htmlDeudaPrimero() {
+  if (!ve('deuda-primero')) return '';
+  const r = deudaPrimero(analisisDelPlan());
+  if (!r) return '';
+  const titulo = r.tipo === 'crece'
+    ? `${_listaNombres(r.nombres)} ${r.nombres.length === 1 ? 'crece' : 'crecen'} cada mes`
+    : `Abona primero a ${r.nombre}`;
+  const texto = {
+    crece: 'La cuota no alcanza a cubrir los intereses, así que lo que debes sube. Si puedes, paga un poco más que la cuota.',
+    cara: `Es la que más intereses te cobra. Paga la cuota de todas y, si un mes te sobra dinero, ponlo en ${r.nombre}.`,
+    pequena: `Es la más pequeña. Paga la cuota de todas y, si un mes te sobra dinero, ponlo en ${r.nombre}: al terminarla te queda libre su cuota.`,
+  }[r.tipo];
+  return `
+    <div class="sugerencia deuda-primero" role="note" aria-labelledby="deuda-primero-t">
+      ${htmlTinoSol('pensando', { tamano: 58, clase: 'sugerencia__tino' })}
+      <div class="sugerencia__textos">
+        <p class="sugerencia__titulo" id="deuda-primero-t">${_esc(titulo)}</p>
+        <p class="sugerencia__texto">${_esc(texto)}</p>
+      </div>
+    </div>`;
+}
+
+/** "A", "A y B", "A, B y C". */
+function _listaNombres(nombres) {
+  return nombres.length < 2 ? (nombres[0] ?? '') : `${nombres.slice(0, -1).join(', ')} y ${nombres[nombres.length - 1]}`;
 }
 
 /** "Dos" hasta diez; de ahí en adelante, el número (ADR 202 D6). */

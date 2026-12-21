@@ -418,6 +418,9 @@
     align-items: stretch;
     text-align: left;
   }
+  /* ADR 230 D15: lo que puedes gastar, en blanco sobre el bosque. */
+  #sec-dash .hero-inicio__libre { color: var(--fk-brand-on); text-align: center; }
+  #sec-dash .hero-inicio__libre-sub { color: var(--fk-brand-on-2); }
   #sec-dash .hero-inicio__label {
     font-size: var(--fk-text-sm);
     line-height: 18px;
@@ -5608,6 +5611,9 @@ body:not(.light-theme) .cov__fill {
     cursor: pointer;
   }
   .sugerencia__cerrar .icon { --fk-icon-size: 16px; }
+  /* ADR 230 D15: qué deuda atender primero, pegada al hero de Deudas como
+     la tarjeta de "Finko revisó tus deudas" que reemplaza. */
+  .sugerencia.deuda-primero { margin-block-start: 0; }
 
   /* El mes sin gastos: la tarjeta de Tino, las cuatro tejas y la pista. */
   .dia-nuevo { display: flex; flex-direction: column; gap: var(--fk-space-3); }

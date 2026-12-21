@@ -59,7 +59,7 @@
 
 #### NIV - Niveles de experiencia (pedido de Esteban del 2026-12-17, ADR 230)
 - Prioridad  : alta
-- Estado     : NIV.1, NIV.2a y NIV.2b cerradas ([ADR 230](../DECISIONS/230-niveles-de-experiencia.md)); siguen NIV.2c a NIV.5, una a la vez
+- Estado     : NIV.1 a NIV.2c cerradas ([ADR 230](../DECISIONS/230-niveles-de-experiencia.md)); siguen NIV.2d a NIV.5, una a la vez
 - Área       : ambos
 - Objetivo   : que cada nivel (Principiante, Intermedio, Avanzado) vea Finko con la profundidad que le sirve, sobre los mismos datos y sin bloquear nada.
 - Secciones  : Inicio, Gastos, Deudas y Análisis
@@ -67,7 +67,7 @@
 - Depende de : nada (NIV.4 lleva bump de schema)
 - Modelo     : capacidad alta, esfuerzo medio
 - Qué falta  :
-  1. NIV.2c Lo que falta de Principiante: "cuánto puedes gastar" en Inicio y la tarjeta de reparto del ingreso en pesos (hoy dice "Hoy X% · lo recomendado es Y%").
+  1. NIV.2d La tarjeta de reparto del ingreso en pesos para Principiante (hoy dice "Hoy X% · lo recomendado es Y%").
   2. NIV.3 Avanzado: flujo de caja de seis meses, nivel de endeudamiento y variación por categoría, en un panel de Análisis con enlace desde Inicio (D9); el lenguaje técnico explicado (D8). Ajustes deja de decir "por ahora ves lo mismo que en Intermedio".
   3. NIV.4 Evolución del patrimonio: una foto mensual guardada desde que se publique (bump de schema); antes no hay datos que mostrar.
   4. NIV.5 Finko sugiere avanzar de nivel, sin cambiarlo solo.

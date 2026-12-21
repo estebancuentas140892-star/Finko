@@ -97,6 +97,7 @@ export {
   extraParaFrenar,
   efectoAbonoUnico,
   deudasUnibles,
+  deudaPrimero,
   mesMas,
   SUPUESTOS_MOTOR,
 } from './logic/motor-deudas.js';
