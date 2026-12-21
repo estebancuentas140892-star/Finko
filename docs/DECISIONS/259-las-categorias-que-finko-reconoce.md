@@ -1,6 +1,6 @@
 # ADR 259 - Las categorías que Finko reconoce solo, y la natillera es ahorro
 
-**Estado:** Aceptada y aplicada (2026-12-21, SW v1020, schema v61).
+**Estado:** Aceptada y aplicada (2026-12-21, SW v1021, schema v61).
 **Fecha:** 2026-12-21
 **Autores:** pedido de la persona dueña del proyecto ("como Finko elige las categorías por sí solo, miremos cuáles podemos agregar, por ejemplo en fijos transporte escolar"; "en deudas aparece la natillera y la natillera es un ahorro que sale de mí pero queda ahorrado"); Claude Opus 5.5 (revisión e implementación).
 **Relación:** **Extiende** el catálogo de Gastos ([ADR 185](185-gastos-movil-cada-lugar-con-una-funcion.md) D3, [ADR 147](147-gusto-o-necesidad-hormiga-sin-adivinar.md) D3), el de gastos fijos ([ADR 167](167-gastos-fijos-categorias-de-colombia.md), [ADR 177](177-el-gasto-fijo-en-cuatro-pasos-con-nombre.md) D2), el de deudas ([ADR 015](015-categorias-de-deuda-dos-dimensiones.md)) y lo que Finko entiende de lo dicho ([ADR 243](243-cuentale-a-finko-en-cada-apartado.md), [ADR 248](248-de-lo-dicho-a-la-factura-en-un-paso.md) D3). **Cambia** la lista de fijos no esenciales del [ADR 014](014-taxonomia-categorias-transversal.md) (suma Donaciones) y saca la natillera de los ejemplos de deuda del ADR 015 y el [ADR 191](191-las-deudas-del-lienzo.md).

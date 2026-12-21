@@ -26,7 +26,7 @@
 ## 2. Últimas 5 tareas cerradas
 
 **Las categorías que Finko reconoce solo - 2026-12-21**
-Tecnología y subcategorías nuevas en Día a día, cuatro fijos nuevos (ruta escolar, parqueadero, ayuda a la familia, donaciones), Negocio y Jefe en Deudas; la natillera pasa de Deudas a Metas ([ADR 259](DECISIONS/259-las-categorias-que-finko-reconoce.md)). SW v1020.
+Tecnología y subcategorías nuevas en Día a día, cuatro fijos nuevos (ruta escolar, parqueadero, ayuda a la familia, donaciones), Negocio y Jefe en Deudas; la natillera pasa de Deudas a Metas ([ADR 259](DECISIONS/259-las-categorias-que-finko-reconoce.md)). SW v1021.
 
 **Lo que sirve de la factura - 2026-12-21**
 La factura del gasto suma la hora, con cuánto pagaste y lo que te devolvieron, y el número de factura con el NIT, solo si existen; el recibo los llena ([ADR 258](DECISIONS/258-lo-que-sirve-de-la-factura.md)). SW v1019.
