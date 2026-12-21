@@ -600,14 +600,14 @@ export function htmlValoresAlDia() {
             <dd class="config-valor__linea">${linea}</dd>
           </div>`;
     return [
-      valor('Dólar hoy', dolar ? _esc(textoTasa(dolar.tasa)) : 'Sin consultar', 'Precio oficial de 1 dólar (TRM). En bancos y casas de cambio cambia durante el día'),
+      valor('Dólar hoy (TRM oficial)', dolar ? _esc(textoTasa(dolar.tasa)) : 'Sin consultar', 'El precio oficial, uno por día. Google y las casas de cambio muestran el del mercado, que cambia a cada rato'),
       valor('Salario mínimo', f(vigente.smmlv), `Lo mínimo que se paga al mes en ${vigente.anio}${siguiente ? `. Desde el 1 de enero de ${vigente.anio + 1} será ${f(siguiente.smmlv)}` : ''}`),
       usura ? valor('Interés máximo', `${_esc(textoPorcentaje(usura.valor))} <span class="config-valor__unidad">al año</span>`, 'Lo más que te pueden cobrar (tasa de usura)') : '',
     ].join('');
   }
   return `
-        <dt>Dólar hoy</dt>
-        <dd>${dolar ? `${_esc(textoTasa(dolar.tasa))} <span class="config-info__nota">${_esc(textoCotizacion(dolar))}. Es el valor oficial: en bancos y casas de cambio el precio cambia durante el día</span>` : 'Todavía sin consultar'}</dd>
+        <dt>Dólar hoy (TRM oficial)</dt>
+        <dd>${dolar ? `${_esc(textoTasa(dolar.tasa))} <span class="config-info__nota">${_esc(textoCotizacion(dolar))}. El precio oficial, uno por día. Google y las casas de cambio muestran el del mercado, que cambia a cada rato</span>` : 'Todavía sin consultar'}</dd>
         <dt>Salario mínimo ${vigente.anio}</dt>
         <dd>${f(vigente.smmlv)} <span class="config-info__nota">${notaSalario}</span></dd>
         ${inflacion ? `<dt>Inflación anual</dt>

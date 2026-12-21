@@ -77,7 +77,8 @@ describe('renderPanelConfig() - inflación y usura en Valores al día (IND.2)', 
     vi.useFakeTimers({ now: new Date(2026, 11, 21, 10, 0), toFake: ['Date'] });
     S.config.cotizaciones = { tasas: { USD: { tasa: 3445.69, fecha: '2026-12-19', hasta: '2026-12-21', consultada: '2026-12-21T12:00:00Z', fuente: 'BANREP' } } };
     renderPanelConfig();
-    expect(valores()).toContain('Es el valor oficial: en bancos y casas de cambio el precio cambia durante el día');
+    expect(valores()).toContain('Dólar hoy (TRM oficial)');
+    expect(valores()).toContain('Google y las casas de cambio muestran el del mercado, que cambia a cada rato');
     expect(valores()).toContain('Desde el 1 de enero de 2027 será $1.927.746');
   });
 
