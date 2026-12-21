@@ -50,23 +50,25 @@ describe('legalVigente', () => {
   });
 
   it('cae al último año publicado cuando el año en curso no tiene entrada', () => {
-    const v = legalVigente(enAnio(2027));
-    expect(v.anio).toBe(2026);
-    expect(v.smmlv).toBe(1_750_905);
+    const v = legalVigente(enAnio(2028));
+    expect(v.anio).toBe(2027);
+    expect(v.smmlv).toBe(1_927_746);
   });
 
   it('mantiene el fallback varios años hacia adelante', () => {
-    expect(legalVigente(enAnio(2030)).anio).toBe(2026);
+    expect(legalVigente(enAnio(2030)).anio).toBe(2027);
   });
 });
 
 describe('legalDelAnio', () => {
   it('devuelve el objeto de un año publicado', () => {
     expect(legalDelAnio(2026)?.uvt).toBe(52_374);
+    expect(legalDelAnio(2027)?.smmlv).toBe(1_927_746);
+    expect(legalDelAnio(2027)?.auxilioTransporte).toBe(294_254);
   });
 
   it('devuelve null para un año sin valores cargados', () => {
-    expect(legalDelAnio(2027)).toBeNull();
+    expect(legalDelAnio(2028)).toBeNull();
     expect(legalDelAnio(1999)).toBeNull();
   });
 });
@@ -76,7 +78,8 @@ describe('aniosPublicados', () => {
     const anios = aniosPublicados();
     expect(anios).toContain(2025);
     expect(anios).toContain(2026);
-    expect(anios).not.toContain(2027); // 2027 está como null
+    expect(anios).toContain(2027);
+    expect(anios).not.toContain(2028); // 2028 está como null
     expect([...anios]).toEqual([...anios].sort((a, b) => a - b));
   });
 });
@@ -96,17 +99,17 @@ describe('estadoVigenciaLegal', () => {
   });
 
   it('marca desactualizado cuando el año en curso aún no tiene valores', () => {
-    const e = estadoVigenciaLegal(enAnio(2027));
+    const e = estadoVigenciaLegal(enAnio(2028));
     expect(e.desactualizado).toBe(true);
-    expect(e.anioActual).toBe(2027);
-    expect(e.anioVigente).toBe(2026); // referencia provisional
+    expect(e.anioActual).toBe(2028);
+    expect(e.anioVigente).toBe(2027); // referencia provisional
   });
 
   it('sigue marcando desactualizado varios años después', () => {
     const e = estadoVigenciaLegal(enAnio(2031));
     expect(e.desactualizado).toBe(true);
     expect(e.anioActual).toBe(2031);
-    expect(e.anioVigente).toBe(2026);
+    expect(e.anioVigente).toBe(2027);
   });
 
   it('usa la fecha actual por defecto y retorna las tres claves', () => {

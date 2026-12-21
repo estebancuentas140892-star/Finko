@@ -12,7 +12,7 @@ import { SECCIONES_AVISO, LABEL_SECCION_AVISO, DIAS_RESPALDO_ATRASADO } from '..
 import { estadoCuota } from '../../core/storage.js';
 import { diasHastaFecha } from '../../infra/bolsas.js';
 import { cifradoDisponible } from '../../infra/cripto-respaldo.js';
-import { legalVigente, estadoVigenciaLegal, APP_VERSION } from '../../core/constants.js';
+import { legalVigente, legalDelAnio, estadoVigenciaLegal, APP_VERSION } from '../../core/constants.js';
 import { estaInstalada, instaladaDesdeEsteNavegador, esIOS } from '../../ui/install-prompt.js';
 import { AVISOS_PREVIOS, HORA_AVISO } from '../../infra/calendario-ics.js';
 import { DOCUMENTOS_LEGALES } from './legal.js';
@@ -436,11 +436,15 @@ export function htmlValoresAlDia() {
   const vigente = legalVigente();
   const inflacion = inflacionHoy();
   const usura = usuraHoy();
+  const siguiente = legalDelAnio(vigente.anio + 1);
+  const notaSalario = siguiente
+    ? `Desde el 1 de enero de ${vigente.anio + 1} será ${f(siguiente.smmlv)}. Tus ingresos de salario mínimo se ponen al día solos`
+    : 'Tus ingresos de salario mínimo se ponen al día solos';
   return `
         <dt>Dólar hoy</dt>
-        <dd>${dolar ? `${_esc(textoTasa(dolar.tasa))} <span class="config-info__nota">${_esc(textoCotizacion(dolar))}</span>` : 'Todavía sin consultar'}</dd>
+        <dd>${dolar ? `${_esc(textoTasa(dolar.tasa))} <span class="config-info__nota">${_esc(textoCotizacion(dolar))}. Es el valor oficial: en bancos y casas de cambio el precio cambia durante el día</span>` : 'Todavía sin consultar'}</dd>
         <dt>Salario mínimo ${vigente.anio}</dt>
-        <dd>${f(vigente.smmlv)} <span class="config-info__nota">Tus ingresos de salario mínimo se ponen al día solos</span></dd>
+        <dd>${f(vigente.smmlv)} <span class="config-info__nota">${notaSalario}</span></dd>
         ${inflacion ? `<dt>Inflación anual</dt>
         <dd>${_esc(textoPorcentaje(inflacion.valor))} <span class="config-info__nota">${_esc(textoInflacion(inflacion))}</span></dd>` : ''}
         ${usura ? `<dt>Tasa de usura</dt>

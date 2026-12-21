@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-21. Última tarea cerrada: leer el extracto del banco (ADR 264).
+> Revisado: 2026-12-21. Última tarea cerrada: salario mínimo 2027 y el dólar oficial (IND.3).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -25,6 +25,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**Salario mínimo 2027 y el dólar oficial - 2026-12-21**
+Finko trae el salario, el auxilio y la UVT de 2027, que rigen solos el 1 de enero; "Dólar hoy" aclara que es la TRM oficial. SW v1028.
+
 **Leer el extracto del banco - 2026-12-21**
 El lector reconoce el PDF del extracto, lista sus movimientos marcando lo que falta y los agrega sin mover el saldo ([ADR 264](DECISIONS/264-leer-el-extracto-del-banco.md)). SW v1027.
 
@@ -36,9 +39,6 @@ Tu perfil queda con el nombre; la situación ya guardada se conserva para Renta 
 
 **Reservas para lo que no tienes presente - 2026-12-21**
 Reservas se explica con el aseo personal, la ropa y los regalos, y esas plantillas salen primero ([ADR 261](DECISIONS/261-reservas-para-lo-que-no-tienes-presente.md)). SW v1024.
-
-**La ayuda del (?) se desplaza y es más corta - 2026-12-21**
-La hoja "¿Para qué sirve?" ya se desplaza en el teléfono y dice cada lugar en una o dos frases ([ADR 260](DECISIONS/260-la-ayuda-del-signo-cabe-y-se-lee-rapido.md)). SW v1023.
 
 ---
 

@@ -73,6 +73,14 @@ describe('renderPanelConfig() - inflación y usura en Valores al día (IND.2)', 
     expect(valores()).toContain('Tasa de usura 25,02 % E.A. Vigente en diciembre de 2026, Superintendencia Financiera');
   });
 
+  it('el dólar dice que es el valor oficial y en diciembre se ve el salario del año siguiente', () => {
+    vi.useFakeTimers({ now: new Date(2026, 11, 21, 10, 0), toFake: ['Date'] });
+    S.config.cotizaciones = { tasas: { USD: { tasa: 3445.69, fecha: '2026-12-19', hasta: '2026-12-21', consultada: '2026-12-21T12:00:00Z', fuente: 'BANREP' } } };
+    renderPanelConfig();
+    expect(valores()).toContain('Es el valor oficial: en bancos y casas de cambio el precio cambia durante el día');
+    expect(valores()).toContain('Desde el 1 de enero de 2027 será $1.927.746');
+  });
+
   it('una usura vencida no se muestra', () => {
     vi.useFakeTimers({ now: new Date(2027, 0, 3, 10, 0), toFake: ['Date'] });
     S.config.indicadores = { usura: { valor: 0.2502, desde: '2026-12-01', hasta: '2026-12-31', fuente: 'SFC' } };

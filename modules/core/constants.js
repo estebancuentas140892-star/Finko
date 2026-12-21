@@ -18,10 +18,10 @@
  *
  * Año nuevo (cada diciembre/enero):
  *   1. Agregar UNA entrada en `LEGAL_POR_ANIO` con los valores oficiales:
- *      2027: { smmlv: ..., auxilioTransporte: ..., uvt: ...,
- *               vigenciaDesde: '2027-01-01', fuentes: { ... } }
+ *      2028: { smmlv: ..., auxilioTransporte: ..., uvt: ...,
+ *               vigenciaDesde: '2028-01-01', fuentes: { ... } }
  *   2. Listo. Toda la app (UI, cálculos, tests) usa los valores nuevos
- *      automáticamente cuando la fecha del sistema entra en 2027.
+ *      automáticamente cuando la fecha del sistema entra en 2028.
  *
  * Reglas:
  *   - Toda constante se exporta con nombre. Sin window.X.
@@ -65,16 +65,30 @@ const LEGAL_POR_ANIO = {
       uvt:     'Resolución DIAN 000238 del 15-12-2025',
     },
   },
-  // 2027: agregar aquí cuando se publiquen los decretos/resoluciones
-  //       (esperado: última semana de diciembre 2026).
-  2027: null,
+  2027: {
+    smmlv:             1_927_746, // +10,10 %
+    auxilioTransporte:   294_254, // +18,13 %
+    uvt:                  55_673,
+    vigenciaDesde: '2027-01-01',
+    // Revisado 2026-12-21. El salario y el auxilio salieron del acuerdo de la
+    // Comisión de Concertación del 15-12-2026; la UVT, del proyecto de
+    // resolución DIAN del 25-11-2026. Confirmar contra el decreto y la
+    // resolución definitivos cuando se publiquen y poner aquí su número.
+    fuentes: {
+      smmlv:   'Acuerdo de la Comisión de Concertación del 15-12-2026 (decreto por publicar)',
+      auxilio: 'Acuerdo de la Comisión de Concertación del 15-12-2026 (decreto por publicar)',
+      uvt:     'Proyecto de resolución DIAN del 25-11-2026 (resolución final por publicar)',
+    },
+  },
+  // 2028: agregar aquí cuando se publiquen los decretos/resoluciones.
+  2028: null,
 };
 
 // ── SELECTORES (vigencia dinámica por fecha) ─────────────────────
 
 /**
  * Devuelve los valores legales vigentes en una fecha dada.
- * Si la fecha cae en un año sin entrada (ej. enero 2027 antes de que se
+ * Si la fecha cae en un año sin entrada (ej. enero 2028 antes de que se
  * publiquen los valores), retorna el último año publicado disponible.
  *
  * @param {Date} [fecha] - Por defecto: ahora.
