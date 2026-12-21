@@ -84,7 +84,7 @@
 
 **Riesgos**:
 
-- **En el teléfono el panel no pasa por `_grupo()` ni por `_unir()` salvo en "Proteger tus datos"** (ADR 267): un bloque nuevo hay que sumarlo también a `_renderTelefono()`. Sus estilos van en `identidad.css`: en `config.css` (capa `components`) pierden contra las reglas del teléfono del ADR 136.
+- **En el teléfono el panel no pasa por `_grupo()` ni por `_unir()` salvo en "Proteger tus datos"** (ADR 267): un bloque nuevo hay que sumarlo también a `_renderTelefono()`. Sus estilos van en `identidad.css`: en `config.css` (capa `components`) pierden contra las reglas del teléfono del ADR 136. Lo angosto se resuelve con consultas de contenedor en `em` (`yo`, `lista`, `valores`), que saltan también con letra grande; sus reglas llevan `#panel-config` porque las de base van después en el archivo.
 
 - **El código del CSV y de categorías sigue aunque Ajustes ya no lo ofrezca siempre (ADR 265 D4 y D5)**: `exportar-gastos-csv` y `abrir-import` no tienen botón; sus E2E (`importar-gastos.test.js`) los tocan con un botón creado en la prueba. Borrar el CSV es un cambio aparte.
 - **Centavos se pregunta con `centavosActivos()`, nunca leyendo `S.config.centavos`** (ADR 265 D2): el dato puede estar encendido en Principiante y no debe verse.
