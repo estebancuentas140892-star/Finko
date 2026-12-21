@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(niveles): Análisis sencillo para Principiante, con consejos · 2026-12-21
+
+[ADR 266](DECISIONS/266-analisis-sencillo-para-principiante.md) (modifica el D7 del ADR 230); ficha [`contexto/niveles.md`](contexto/niveles.md). SW v1032. Pedido directo.
+
+- Tres cifras que cuadran: te entró, salió (también cuotas y fijos pagados; la compra con tarjeta no) y te queda, o "Te faltó" en ámbar. "¿En qué se fue?" reparte lo mismo que suma Salió.
+- "Fíjate en esto": hasta tres consejos de su mes (`consejosDelMes()`): salió más de lo que entró, lo que falta pagar no cabe, el ritmo del mes, más que el mes pasado, compras pequeñas, lo que más pesa, la tarjeta, sin ingresos o "Vas bien".
+- Intermedio y Avanzado no cambian.
+
 ### feat(config): Ajustes con el diseño nuevo, en el teléfono · 2026-12-21
 
 [ADR 267](DECISIONS/267-ajustes-con-el-diseno-nuevo.md) (cambia el 250 y el 265 en el teléfono); ficha [`contexto/configuracion.md`](contexto/configuracion.md). SW v1031. Diseño aprobado en Claude Design.

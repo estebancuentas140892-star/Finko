@@ -2340,7 +2340,7 @@
 .progress--sub { height: 4px; }
 .limite-subs-lista__resto { margin: var(--fk-space-2) 0 0; font-size: var(--fk-text-xs); color: var(--fk-text-muted); }
 
-/* ── TU MES EN TRES RESPUESTAS (NIV.1, ADR 230 D7) ──────────────
+/* ── ASÍ VA TU MES (NIV.1, ADR 230 D7; ADR 266) ─────────────────
    Análisis en el nivel Principiante: la misma pantalla en el teléfono y en
    el escritorio, por eso vive acá y no en el bloque del teléfono de
    identidad.css. Una columna de lectura; la receta de tarjeta es la de
@@ -2379,17 +2379,32 @@
   color: var(--fk-text-secondary);
 }
 .ana-esencial__respuestas {
-  display: grid;
-  gap: var(--fk-space-3);
+  display: flex;
+  flex-direction: column;
   margin: 0;
-  padding: 0;
+  padding: var(--fk-space-2) var(--fk-space-4);
   list-style: none;
+  background: var(--fk-bg-surface);
+  border: 1px solid var(--fk-border-subtle);
+  border-radius: var(--fk-radius-xl);
+  box-shadow: var(--fk-shadow-sm);
 }
-@media (min-width: 640px) {
-  .ana-esencial__respuestas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ana-esencial__respuesta:last-child { grid-column: 1 / -1; }
-}
+/* Las tres cifras como una cuenta: te entró, salió y, bajo la raya, te queda
+   (ADR 266 D1). El nombre a la izquierda y la cifra a la derecha. */
 .ana-esencial__respuesta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: var(--fk-space-3);
+  padding: var(--fk-space-3) 0;
+}
+.ana-esencial__respuesta .ana-esencial__nota,
+.ana-esencial__respuesta .ana-esencial__enlace { grid-column: 1 / -1; }
+.ana-esencial__respuesta--queda { border-top: 1px solid var(--fk-border-default); }
+.ana-esencial__respuesta .ana-esencial__cifra { font-size: var(--fk-text-xl); }
+.ana-esencial__respuesta--queda .ana-esencial__cifra { font-size: var(--fk-text-2xl); }
+.ana-esencial__respuesta--queda .ana-esencial__pregunta { color: var(--fk-text-primary); font-size: var(--fk-text-base); }
+.ana-esencial__bloque {
   display: flex;
   flex-direction: column;
   gap: var(--fk-space-2);
@@ -2487,12 +2502,51 @@
   border-radius: inherit;
   background: var(--tramo, var(--fk-dom-gastos));
 }
-.ana-esencial__balance {
+.ana-esencial__respuesta--falta .ana-esencial__cifra { color: var(--fk-warning-text); }
+/* Fíjate en esto (ADR 266 D2): cada consejo con su icono por tono. Gastar
+   no es incumplir (ADR 031 D5): la atención es ámbar, nunca rojo. */
+.ana-esencial__consejos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fk-space-3);
   margin: 0;
-  padding: var(--fk-space-3) var(--fk-space-4);
+  padding: 0;
+  list-style: none;
+}
+.ana-esencial__consejo {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--fk-space-3);
+  padding: var(--fk-space-3);
   border-radius: var(--fk-radius-lg);
-  background: var(--fk-accent-subtle);
+  border: 1px solid var(--fk-nudge-medium-border);
+  background: var(--fk-nudge-medium-bg);
+  --consejo-acento: var(--fk-warning-text);
+}
+.ana-esencial__consejo--ojo {
+  border-color: var(--fk-nudge-info-border);
+  background: var(--fk-nudge-info-bg);
+  --consejo-acento: var(--fk-info-text);
+}
+.ana-esencial__consejo--bien {
+  border-color: var(--fk-nudge-success-border);
+  background: var(--fk-nudge-success-bg);
+  --consejo-acento: var(--fk-success-text);
+}
+.ana-esencial__consejo-icono {
+  flex-shrink: 0;
+  display: inline-flex;
+  color: var(--consejo-acento);
+}
+.ana-esencial__consejo-textos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fk-space-1);
+  min-width: 0;
+}
+.ana-esencial__consejo-titulo {
   font-size: var(--fk-text-base);
+  font-weight: var(--fk-font-semibold);
   line-height: var(--fk-leading-snug);
   color: var(--fk-text-primary);
 }

@@ -25,6 +25,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**Análisis sencillo para Principiante - 2026-12-21**
+Te entró, salió y te queda, en qué se fue y hasta tres consejos de su mes ([ADR 266](DECISIONS/266-analisis-sencillo-para-principiante.md)). SW v1032.
+
 **Ajustes con el diseño nuevo - 2026-12-21**
 En el teléfono, Ajustes en cuatro grupos con tarjeta de nombre y nivel, Valores al día para leer y Borrar todo aparte ([ADR 267](DECISIONS/267-ajustes-con-el-diseno-nuevo.md)). SW v1031.
 
@@ -37,8 +40,7 @@ El lector reconoce el PDF del extracto, lista sus movimientos marcando lo que fa
 **El negocio arriba en la factura - 2026-12-21**
 La factura del gasto dice arriba el negocio, la entidad o la empresa; el recibo y el mensaje del banco lo llenan ([ADR 263](DECISIONS/263-el-negocio-arriba-en-la-factura.md)). SW v1026.
 
-**Ajustes sin cómo recibes tus ingresos - 2026-12-21**
-Tu perfil queda con el nombre; la situación ya guardada se conserva para Renta ([ADR 262](DECISIONS/262-ajustes-sin-como-recibes-tus-ingresos.md)). SW v1025.
+---
 
 ## 3. Qué sigue
 
