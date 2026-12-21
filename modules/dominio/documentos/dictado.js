@@ -281,16 +281,19 @@ const _CATEGORIA_POR_PALABRA = [
   [/\b(?:supermercados?|mercado|mercar|mercamos|merque|viveres|plaza de mercado|tienda de barrio|la tienda|minimercado|fruver|carniceria|panaderia|verduras|frutas)\b/, 'Mercado', 'Mercado'],
   [/\b(?:restaurantes?|almuerzos?|almorzar|almorzamos|almorce|cena|cenar|cenamos|cene|comida rapida|corrientazo|hamburguesas?|pizzas?|pollo|asadero|sushi|domicilio|desayuno|desayunar|desayunamos)\b/, 'Restaurantes', 'Comida'],
   [/\b(?:cafe|tinto|cafeteria|capuchino)\b/, 'Café', 'Café'],
-  [/\b(?:helados?|dulces?|mecato|paquetes?|galletas?|chocolatinas?|empanadas?|antojos?|onces|postres?|gaseosas?)\b/, 'Antojos', 'Antojo'],
+  [/\b(?:helados?|dulces?|mecato|paquetes?|galletas?|chocolatinas?|empanadas?|antojos?|onces|postres?|gaseosas?|cigarrillos?|cigarros?|vape|vapeador|pola|polas)\b/, 'Antojos', 'Antojo'],
   [/\b(?:taxis?|uber|didi|indrive|cabify|picap|bus|buses|buseta|metro|metrocable|transmilenio|pasajes?|mototaxi|colectivo)\b/, 'Bus, taxi y apps', 'Transporte'],
   [/\b(?:gasolina|tanquear|tanquee|parqueadero|peajes?|taller|lavada del carro|aceite del carro|soat|tecnomecanica|llantas?)\b/, 'Carro o moto', 'Carro o moto'],
-  [/\b(?:drogueria|farmacia|medicamentos?|medicinas?|remedios?|pastillas|medico|cita medica|consulta|odontologo|dentista|examenes|laboratorio|eps|optica|gafas)\b/, 'Salud', 'Salud'],
-  [/\b(?:colegio|universidad|matricula|pension del colegio|curso|clases?|libros?|cuadernos|utiles|uniformes?)\b/, 'Educación', 'Educación'],
+  [/\b(?:drogueria|farmacia|medicamentos?|medicinas?|remedios?|pastillas|medico|cita medica|consulta|odontologo|dentista|examenes|laboratorio|eps|optica|gafas|terapias?|fisioterapia|psicolog[oa])\b/, 'Salud', 'Salud'],
+  [/\b(?:colegio|universidad|matricula|pension del colegio|curso|clases?|libros?|cuadernos|utiles|uniformes?|salida pedagogica|excursion del colegio)\b/, 'Educación', 'Educación'],
   [/\b(?:cine|pelicula|concierto|teatro|fiesta|rumba|discoteca|bar|cervezas?|tragos|entradas?|boletas?|partido|paseo|juegos?|netflix|spotify)\b/, 'Entretenimiento', 'Salida'],
   [/\b(?:ropa|zapatos|tenis|camisas?|camisetas?|pantalon(?:es)?|jean|vestido|chaqueta|medias|blusas?)\b/, 'Ropa', 'Ropa'],
-  [/\b(?:ferreteria|muebles?|electrodomesticos?|ollas|sabanas|cortinas|bombillos?|productos de aseo|detergente|jabon de loza|implementos de aseo|arreglo de la casa)\b/, 'Hogar', 'Hogar'],
+  [/\b(?:ferreteria|muebles?|electrodomesticos?|ollas|sabanas|cortinas|bombillos?|productos de aseo|detergente|jabon de loza|implementos de aseo|arreglo de la casa|pipeta|cilindro de gas|lavanderia)\b/, 'Hogar', 'Hogar'],
   [/\b(?:perros?|gatos?|mascotas?|veterinari[oa]|concentrado|cuido|purina)\b/, 'Mascotas', 'Mascota'],
   [/\b(?:peluqueria|barberia|corte de pelo|cortarme el pelo|unas|manicure|pedicure|maquillaje|spa|cremas?|shampoo|perfume)\b/, 'Cuidado personal', 'Cuidado personal'],
+  // CAT.5 (ADR 259 D6): lo de la familia y lo del celular, que caían en Otros.
+  [/\b(?:panales|panitos|leche de formula|teteros?|mesada|regalos?|le mande a mi \S+|ayuda a mi \S+)\b/, 'Familia', 'Familia'],
+  [/\b(?:recargas?|recargue|paquete de datos|minutos|celular nuevo|cargador|audifonos|forro|vidrio templado|pantalla del celular|computador|portatil|tablet|impresora|tinta|app store|play store)\b/, 'Tecnología', 'Tecnología'],
 ];
 
 /** Lo que no es el nombre del lugar: dónde termina "en el supermercado ...". */
@@ -458,6 +461,7 @@ const _SUB_POR_PALABRA = Object.freeze({
     [/\b(?:helados?|paletas?)\b/, 'mecato-helado'],
     [/\b(?:gaseosas?|jugos?|refrescos?)\b/, 'mecato-bebidas'],
     [/\b(?:empanadas?|pan|panaderia|bunuelos?|pandebonos?|arepas?|fritos?)\b/, 'mecato-panaderia'],
+    [/\b(?:cigarrillos?|cigarros?|vape|vapeador)\b/, 'mecato-cigarrillo'],
   ],
   'Café': [
     [/\b(?:tintos?)\b/, 'cafe-tinto'],
@@ -487,11 +491,13 @@ const _SUB_POR_PALABRA = Object.freeze({
     [/\b(?:peajes?)\b/, 'transp-peajes'],
     [/\b(?:lavada|lavado|lavadero)\b/, 'carro-lavado'],
     [/\b(?:taller|aceite|llantas?|repuestos?|mecanico)\b/, 'carro-taller'],
+    [/\b(?:soat|tecnomecanica|revision tecnico)\b/, 'carro-soat'],
   ],
   'Salud': [
     [/\b(?:odontolog\w*|dentista)\b/, 'salud-odontologia'],
     [/\b(?:optica|gafas|lentes)\b/, 'salud-optica'],
     [/\b(?:examenes|examen|laboratorio)\b/, 'salud-examenes'],
+    [/\b(?:terapias?|fisioterapia|psicolog[oa])\b/, 'salud-terapias'],
     [/\b(?:cita|consulta|medico|copago|eps)\b/, 'salud-cita'],
     [/\b(?:drogueria|farmacia|medicamentos?|medicinas?|remedios?|pastillas)\b/, 'salud-medicamentos'],
   ],
@@ -500,12 +506,16 @@ const _SUB_POR_PALABRA = Object.freeze({
     [/\b(?:libros?)\b/, 'edu-libros'],
     [/\b(?:curso|clases?|taller)\b/, 'edu-curso'],
     [/\b(?:utiles|cuadernos?|fotocopias?|colores|lapices)\b/, 'edu-utiles'],
+    [/\b(?:uniformes?)\b/, 'edu-uniformes'],
+    [/\b(?:salida pedagogica|excursion|actividad del colegio|izada)\b/, 'edu-actividades'],
   ],
   'Hogar': [
     [/\b(?:muebles?|electrodomesticos?|nevera|lavadora|televisor|estufa)\b/, 'hogar-muebles'],
     [/\b(?:decoracion|cortinas|cuadros?|cojines)\b/, 'hogar-decoracion'],
     [/\b(?:ferreteria|arreglos?|bombillos?|herramientas?)\b/, 'hogar-herramientas'],
     [/\b(?:aseo|detergente|jabon de loza|limpieza|productos de aseo)\b/, 'hogar-aseo'],
+    [/\b(?:pipeta|cilindro de gas|gas)\b/, 'hogar-gas'],
+    [/\b(?:lavanderia)\b/, 'hogar-lavanderia'],
   ],
   'Mascotas': [
     [/\b(?:veterinari[oa])\b/, 'masc-veterinario'],
@@ -531,6 +541,20 @@ const _SUB_POR_PALABRA = Object.freeze({
     [/\b(?:rumba|discoteca|bar|cervezas?|tragos|licor)\b/, 'entret-rumba'],
     [/\b(?:chance|loteria|apuestas?)\b/, 'entret-apuestas'],
     [/\b(?:paseo|viaje)\b/, 'entret-paseos'],
+  ],
+  // CAT.5 (ADR 259 D6).
+  'Familia': [
+    [/\b(?:panales|panitos|leche de formula|teteros?|bebe)\b/, 'familia-bebe'],
+    [/\b(?:mesada)\b/, 'familia-mesada'],
+    [/\b(?:regalos?)\b/, 'familia-regalos'],
+    [/\b(?:le mande a mi \S+|ayuda a mi \S+|ayuda)\b/, 'familia-ayuda'],
+  ],
+  'Tecnología': [
+    [/\b(?:recargas?|recargue|paquete de datos|minutos)\b/, 'tec-recargas'],
+    [/\b(?:arreglo|arreglar|pantalla del celular|reparacion)\b/, 'tec-arreglos'],
+    [/\b(?:cargador|audifonos|forro|vidrio templado|accesorios?)\b/, 'tec-accesorios'],
+    [/\b(?:celular nuevo|computador|portatil|tablet|impresora)\b/, 'tec-equipos'],
+    [/\b(?:app store|play store|apps?|aplicacion)\b/, 'tec-apps'],
   ],
 });
 

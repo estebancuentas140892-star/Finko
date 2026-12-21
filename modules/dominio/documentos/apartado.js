@@ -101,21 +101,26 @@ const _FIJO_POR_PALABRA = [
   [/\b(?:internet|wifi|television|cable|tigo|etb)\b/, 'Internet y TV', null],
   [/\b(?:celular|plan de datos|plan del celular|movistar)\b/, 'Celular', 'Celular'],
   [/\b(?:suscripcion|icloud|google one|chatgpt)\b/, 'Suscripciones', null],
-  [/\b(?:colegio|universidad|pension del colegio|matricula|jardin infantil|guarderia|semestre)\b/, 'Educación', null],
+  [/\b(?:colegio|universidad|pension del colegio|matricula|jardin infantil|guarderia|semestre|clases de \S+|escuela de \S+)\b/, 'Educación', null],
   [/\b(?:medicina prepagada|prepagada|colsanitas)\b/, 'Medicina prepagada', 'Medicina prepagada'],
-  [/\b(?:seguro|seguros|poliza)\b/, 'Seguros', 'Seguro'],
+  [/\b(?:seguro|seguros|poliza|plan exequial|funeraria|exequias)\b/, 'Seguros', 'Seguro'],
   [/\b(?:seguridad social|pila|eps|pension)\b/, 'Seguridad social', 'Seguridad social'],
   [/\b(?:predial|impuesto|impuestos)\b/, 'Impuestos', null],
   [/\b(?:gimnasio|gym|smart fit|bodytech)\b/, 'Gimnasio', 'Gimnasio'],
-  [/\b(?:empleada|servicio domestico|senora del aseo)\b/, 'Servicio doméstico', 'Servicio doméstico'],
+  [/\b(?:empleada|servicio domestico|senora del aseo|ninera)\b/, 'Servicio doméstico', 'Servicio doméstico'],
   [/\bcuota de manejo\b/, 'Cuota de manejo', 'Cuota de manejo'],
+  // CAT.5 (ADR 259 D3 y D6).
+  [/\b(?:transporte escolar|ruta escolar|ruta del colegio|la ruta)\b/, 'Transporte escolar', 'Transporte escolar'],
+  [/\bparqueadero\b/, 'Parqueadero', 'Parqueadero'],
+  [/\b(?:ayuda (?:a|para) (?:mi|mis) \S+|le mando a (?:mi|mis) \S+|les mando a (?:mi|mis) \S+|le doy a (?:mi|mis) \S+)\b/, 'Ayuda a la familia', 'Ayuda a la familia'],
+  [/\b(?:diezmo|ofrenda|donacion|donaciones|fundacion)\b/, 'Donaciones', null],
 ];
 
 /** Cómo se escribe el nombre de lo dicho ("epm" es "EPM"). */
 const _NOMBRE_PROPIO = {
   epm: 'EPM', etb: 'ETB', hbo: 'HBO Max', eps: 'EPS', pila: 'PILA', icloud: 'iCloud', chatgpt: 'ChatGPT',
   disney: 'Disney+', 'star plus': 'Star+', 'prime video': 'Prime Video', 'amazon prime': 'Prime Video',
-  sistecredito: 'Sistecrédito', addi: 'Addi', icetex: 'Icetex', 'rappi pay': 'RappiPay', rappipay: 'RappiPay',
+  sistecredito: 'Sistecrédito', bancamia: 'Bancamía', 'mundo mujer': 'Mundo Mujer', addi: 'Addi', icetex: 'Icetex', 'rappi pay': 'RappiPay', rappipay: 'RappiPay',
   'youtube premium': 'YouTube Premium', 'apple music': 'Apple Music', 'smart fit': 'Smart Fit', 'google one': 'Google One',
 };
 
@@ -225,13 +230,14 @@ const _ENTIDADES = [
 ];
 
 /** Las que no están en la lista: van en "Otra" con su nombre. */
-const _OTRAS_ENTIDADES = /\b(sistecredito|addi|icetex|cooperativa \S+|cooperativa|fondo de empleados|banco agrario|bancamia|banco falabella|falabella|banco caja social|caja social|rappi ?pay|credifamilia|confiar|cotrafa|comfama|comfenalco)\b/;
+const _OTRAS_ENTIDADES = /\b(sistecredito|addi|icetex|cooperativa \S+|cooperativa|fondo de empleados|banco agrario|bancamia|mundo mujer|banco falabella|falabella|banco caja social|caja social|rappi ?pay|credifamilia|confiar|cotrafa|comfama|comfenalco)\b/;
 
 /** El tipo de crédito con una entidad (CATEGORIAS_DEUDA). */
 const _CREDITO_POR_PALABRA = [
   [/\b(?:hipoteca|vivienda|apartamento|leasing habitacional)\b/, 'Vivienda'],
   [/\b(?:carro|moto|vehiculo)\b/, 'Vehículo'],
   [/\b(?:icetex|estudio|universidad|semestre|educativo)\b/, 'Educativo'],
+  [/\b(?:negocio|microcredito|emprendimiento|bancamia|mundo mujer)\b/, 'Negocio'],
   [/\b(?:compre|compramos|sistecredito|addi|almacen)\b/, 'Compra a cuotas'],
   [/\b(?:libre inversion|credito|prestamo)\b/, 'Libre inversión'],
   [/\b(?:a|en) (?:\S+ )?cuotas\b/, 'Compra a cuotas'],
@@ -242,7 +248,8 @@ const _RELACION = [
   [/\b(?:mama|papa|mami|papi|madre|padre|hermano|hermana|tio|tia|primo|prima|abuelo|abuela|abuelita|suegro|suegra|hijo|hija|esposo|esposa|novio|novia|cunado|cunada)\b/, 'Familiar'],
   [/\b(?:amigo|amiga|parcero|parcera|companero|companera)\b/, 'Amigo'],
   [/\b(?:vecino|vecina)\b/, 'Vecino'],
-  [/\bnatillera\b/, 'Natillera'],
+  // CAT.5 (ADR 259 D4 y D5): el adelanto del jefe; la natillera ya no es una deuda.
+  [/\b(?:jefe|jefa|patron|patrona|adelanto de sueldo|adelanto de nomina|anticipo)\b/, 'Jefe o empresa'],
   [/\b(?:prestamista|gota a gota|paga diario)\b/, 'Prestamista particular'],
   [/\b(?:tienda|fiado|me fiaron|me fio)\b/, 'Fiado'],
 ];

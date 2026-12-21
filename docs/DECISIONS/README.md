@@ -258,3 +258,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 256 | [Un solo formulario: la colilla no vuelve y cambiar un dato de la factura cambia solo ese](256-un-solo-formulario-al-hablar.md) | Vigente (supera el 248 D2) |
 | 257 | [La cuenta que cambia cada mes deja su valor nuevo en el fijo](257-la-cuenta-que-cambia-deja-su-valor-nuevo.md) | Vigente (cambia el 228 D9 en las cuentas de servicios) |
 | 258 | [Lo que sirve de la factura, y nada más: hora, pagaste con, factura y NIT](258-lo-que-sirve-de-la-factura.md) | Vigente |
+| 259 | [Las categorías que Finko reconoce solo, y la natillera es ahorro](259-las-categorias-que-finko-reconoce.md) | Vigente (cambia la lista de fijos no esenciales del 014) |
