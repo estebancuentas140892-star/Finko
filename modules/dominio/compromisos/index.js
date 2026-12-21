@@ -1214,11 +1214,6 @@ function _inyectarFormGastoFijo(compromiso = null) {
     // GF.2 (ADR 177 D3): en el teléfono la empresa es su propia pantalla; ya
     // no hace falta traerla a la vista al elegir la categoría.
     if (e.target.name === 'categoria') { _syncCategoriaGastoFijo(form); _pintarDatoPagoFijo(form); }
-    // GAS.13c: en lo que se cobra solo, elegir la cuenta ya es el débito.
-    if (e.target.name === 'cuentaDebitoId' && 'cobraSolo' in (form.querySelector('#gfijo-ranura-debito')?.dataset ?? {})) {
-      const check = form.querySelector('#gfijo-debito-check');
-      if (check) check.checked = true;
-    }
     if (e.target.name === 'categoria' || e.target.name === 'marcaId') _syncSinEmpresaGastoFijo(form);
     if (e.target.name === 'marcaId') _rotularQueEsGastoFijo(form);
     // GAS.10f (ADR 185 D7): un chip de "Otra" escribe la frecuencia.
@@ -1765,8 +1760,8 @@ function _pintarTejaSinEmpresa(form) {
  * El dato para pagar del tipo de fijo (GAS.13c, ADR 188 D3), en el teléfono:
  * la fila y la pantalla llevan su nombre ("Número de contrato") y la ayuda va
  * dentro del campo. Lo que se cobra solo (Streaming, Suscripciones, Gimnasio,
- * Cuota de manejo) no pide dato: la fila del débito pasa a "Se cobra solo a"
- * (o "Se cobra en") y solo pide la cuenta. En escritorio no cambia nada.
+ * Cuota de manejo) no pide dato: el pago automático queda sugerido y se
+ * prende con su interruptor (ADR 254 D2). En escritorio no cambia nada.
  * @param {HTMLFormElement} form
  */
 function _pintarDatoPagoFijo(form) {
@@ -1788,17 +1783,11 @@ function _pintarDatoPagoFijo(form) {
   if (!debito) return;
   const grupo = debito.querySelector('#grupo-gfijo-debito-cuenta');
   const check = debito.querySelector('#gfijo-debito-check');
-  if (cobra) {
-    debito.dataset.resumen = dato.rotulo;
-    debito.dataset.tituloOpcional = dato.rotulo;
-    debito.dataset.cobraSolo = '';
-    if (grupo) grupo.hidden = false;
-  } else {
-    delete debito.dataset.resumen;
-    delete debito.dataset.tituloOpcional;
-    delete debito.dataset.cobraSolo;
-    if (grupo && check) grupo.hidden = !check.checked;
-  }
+  // ADR 254 D2: también lo que se cobra solo se prende con su interruptor;
+  // el papel lo marca como sugerido.
+  if (cobra) debito.dataset.papelSugerida = '';
+  else delete debito.dataset.papelSugerida;
+  if (grupo && check) grupo.hidden = !check.checked;
 }
 
 function _syncCategoriaGastoFijo(form) {

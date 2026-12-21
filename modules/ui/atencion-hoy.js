@@ -806,7 +806,7 @@ export function filasDeGrupo(g) {
         const cuenta = (S.cuentas ?? []).find(k => k.id === x.extra?.cuentaId);
         return {
           logo: cuenta ? `<span class="atencion-hoy__icono atencion-hoy__logo">${bancoAvatar(cuenta.banco, cuenta.icono)}</span>` : teja(c.icono),
-          nombre: `Débito automático de ${x.nombre}`,
+          nombre: `Pago automático de ${x.nombre}`,
           estado: info(`Falta saldo en ${x.extra?.cuentaNombre || 'tu cuenta'}`),
           valor: monto(x),
           cta: c.cta,

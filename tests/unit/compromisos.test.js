@@ -65,7 +65,7 @@ import {
   CATEGORIAS_AGENDA_RETIRADAS, RENOMBRES_CATEGORIA_AGENDA,
   CATEGORIAS_DEUDA, CATEGORIA_DEUDA_ICONO,
   CATEGORIAS_DEUDA_PERSONAL, CATEGORIA_DEUDA_PERSONAL_ICONO,
-  datoPagoDeFijo, DATO_PAGO_FIJO_OTROS,
+  datoPagoDeFijo, DATO_PAGO_FIJO_OTROS, paraQueSirve,
 } from '../../modules/core/constants.js';
 
 // ── FIXTURES ─────────────────────────────────────────────────────
@@ -3010,7 +3010,8 @@ describe('htmlDetalleCompromiso() - la hoja de un pago (ADR 132 D7)', () => {
     expect(el.querySelector('[data-paso="Cuotas que faltan"] .papel__sub').textContent).toBe('Con tu cuota y tu tasa');
     const pasos = [...el.querySelectorAll('[data-target-action="editar-compromiso"]')].map(b => b.dataset.paso);
     expect(pasos).toEqual(['entidad', 'credito', 'saldo', 'cuota', 'dia', 'Tasa de interés', 'Cuotas que faltan', 'Nota']);
-    expect([...el.querySelectorAll('.papel__mas')].map(b => b.textContent.trim())).toEqual(['Nota']);
+    // ADR 254 D1: debajo del nombre, para qué sirve.
+    expect([...el.querySelectorAll('.papel__mas')].map(b => b.textContent.trim())).toEqual(['NotaAlgo que quieras recordar']);
     // Sin abonos no hay barra de lo pagado.
     expect(el.querySelector('.papel__cifra .papel-medidor')).toBeNull();
     // Abajo, "Abonar" con la cifra; eliminar es la papelera junto a la ✕.
@@ -6195,7 +6196,7 @@ describe('renderFormGastoFijo() - lenguaje de formularios v2', () => {
     try {
       const div = formFijo();
       const panel = div.querySelector('#gfijo-mas-panel');
-      expect([...panel.querySelectorAll('[data-opcional]')].map(b => b.dataset.opcional)).toEqual(['Nota', 'Para pagar', 'Débito automático']);
+      expect([...panel.querySelectorAll('[data-opcional]')].map(b => b.dataset.opcional)).toEqual(['Nota', 'Para pagar', 'Pago automático']);
       expect(div.querySelector('#gfijo-mas').hasAttribute('data-opcional')).toBe(false);
     } finally {
       S.cuentas = [];
@@ -6250,7 +6251,7 @@ describe('renderFormGastoFijo() - lenguaje de formularios v2', () => {
     const div = formFijo();
     const form = div.querySelector('#form-gasto-fijo');
     expect(form.dataset.facturaTitulo).toBe('Nuevo gasto fijo');
-    expect(form.dataset.resumenOpcionales).toBe('Débito automático|Para pagar|Nota');
+    expect(form.dataset.resumenOpcionales).toBe('Pago automático|Para pagar|Nota');
     // GAS.15i (ADR 195 D6): lo opcional en dos líneas; "Qué es" ya no es una
     // fila: la factura lo dice arriba, con la teja; bajo la cifra, "cada mes".
     expect('resumenOpcionalesDos' in form.dataset).toBe(true);
@@ -7018,8 +7019,8 @@ describe('GAS.13c (ADR 188 D3): el dato para pagar de cada tipo de fijo', () => 
     expect(datoPagoDeFijo('Servicio doméstico').rotulo).toBe('A quién le pagas');
     expect(datoPagoDeFijo('Medicina prepagada').rotulo).toBe('Número de póliza');
     expect(datoPagoDeFijo('Impuestos').rotulo).toBe('Placa o ficha catastral');
-    expect(datoPagoDeFijo('Streaming')).toMatchObject({ rotulo: 'Se cobra solo a', cobra: true });
-    expect(datoPagoDeFijo('Cuota de manejo')).toMatchObject({ rotulo: 'Se cobra en', cobra: true });
+    expect(datoPagoDeFijo('Streaming')).toMatchObject({ rotulo: 'Pago automático', cobra: true });
+    expect(datoPagoDeFijo('Cuota de manejo')).toMatchObject({ rotulo: 'Pago automático', cobra: true });
     expect(datoPagoDeFijo('Otros')).toEqual({ rotulo: 'Dato para pagar', ayuda: 'Referencia, cuenta o lo que necesites' });
     expect(datoPagoDeFijo('Mi categoría')).toEqual(DATO_PAGO_FIJO_OTROS);
   });
@@ -7031,6 +7032,40 @@ describe('GAS.13c (ADR 188 D3): el dato para pagar de cada tipo de fijo', () => 
     const div = document.createElement('div');
     div.innerHTML = htmlDetalleCompromiso(c, { prefijoMes: '2026-11', monto: 185_000 });
     expect(div.querySelector('.ficha-fijo__fila[data-paso="Para pagar"] .ficha-fijo__k').textContent).toBe('Número de contrato');
+  });
+});
+
+describe('ADR 254: cada casilla dice para qué sirve', () => {
+  it('D1: el catálogo da una frase corta a cada casilla opcional; el rótulo más propio manda', () => {
+    expect(paraQueSirve('Pago automático')).toBe('Se descuenta solo de tu cuenta');
+    expect(paraQueSirve('Número de contrato')).toBe('Lo tienes a mano cuando vayas a pagar');
+    expect(paraQueSirve('Le cobras interés', 'Interés')).toBe('Si le cobras algo por prestarle');
+    expect(paraQueSirve('No existe', 'Nota')).toBe('Algo que quieras recordar');
+    expect(paraQueSirve('No existe')).toBe('');
+  });
+
+  it('D2: el fijo que se cobra solo usa el mismo pago automático, con su interruptor', () => {
+    S.cuentas = [{ id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 500_000, activa: true }];
+    const div = document.createElement('div');
+    div.innerHTML = renderFormGastoFijo();
+    const ranura = div.querySelector('#gfijo-ranura-debito');
+    expect(ranura.dataset.opcional).toBe('Pago automático');
+    expect(ranura.dataset.tituloOpcional).toBe('¿Se descuenta solo de tu cuenta?');
+    expect(ranura.querySelector('.toggle-row__label').textContent).toBe('Activar pago automático');
+    expect(ranura.querySelector('#grupo-gfijo-debito-cuenta').textContent).toContain('¿De qué cuenta se descuenta?');
+  });
+
+  it('D1: la ficha del fijo dice si el pago automático está activado y de dónde se descuenta', () => {
+    S.gastos = [];
+    S.cuentas = [{ id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 500_000, activa: true }];
+    const base = { id: 'f9', tipo: 'fijo', descripcion: 'Netflix', categoria: 'Streaming', monto: 45_000, frecuencia: 'Mensual', diaPago: 5, activo: true };
+    const fila = (c) => {
+      const div = document.createElement('div');
+      div.innerHTML = htmlDetalleCompromiso(c, { prefijoMes: '2026-11', monto: 45_000 });
+      return div.querySelector('.ficha-fijo__fila[data-paso="Pago automático"]');
+    };
+    expect(fila(base).querySelector('.ficha-fijo__v').textContent).toBe('Desactivado. Actívalo si tu banco lo descuenta solo');
+    expect(fila({ ...base, debitoAutomatico: true, cuentaDebitoId: 'c1' }).querySelector('.ficha-fijo__v').textContent.trim()).toBe('Se descuenta de Nequi');
   });
 });
 
@@ -7115,7 +7150,7 @@ describe('renderFormDeuda() - los pasos del lienzo (GAS.15b, ADR 191)', () => {
     // El nombre no se pregunta: sale de lo elegido.
     expect(form.querySelector('#comp-descripcion').type).toBe('hidden');
     // Lo opcional al final del papel; la tasa, sugerida.
-    expect(form.dataset.resumenOpcionales.split('|')).toEqual(['Tasa de interés', 'Cuotas que faltan', 'Cupo de la tarjeta', 'Frecuencia', 'Débito automático', 'Recibí este dinero', 'Nota', 'Ícono']);
+    expect(form.dataset.resumenOpcionales.split('|')).toEqual(['Tasa de interés', 'Cuotas que faltan', 'Cupo de la tarjeta', 'Frecuencia', 'Pago automático', 'Recibí este dinero', 'Nota', 'Ícono']);
     expect('papelSugerida' in form.querySelector('#grupo-comp-tasa').dataset).toBe(true);
     // El papel: oculto hasta que el teléfono lo arma, con sus renglones.
     const papel = form.querySelector('[data-papel-hoja]');
@@ -7147,11 +7182,11 @@ describe('renderFormDeuda() - los pasos del lienzo (GAS.15b, ADR 191)', () => {
     expect(fecha.hidden).toBe(true);
     expect('elige' in fecha.dataset).toBe(true);
     expect(fecha.querySelector('[data-calendario-finko]#comp-calendario')).not.toBeNull();
-    expect(form.dataset.resumenOpcionales.split('|')).toEqual(['Te prestó el', 'Te cobra interés', 'Para pagar', 'Frecuencia', 'Débito automático', 'Recibí este dinero', 'Nota', 'Ícono']);
+    expect(form.dataset.resumenOpcionales.split('|')).toEqual(['Te prestó el', 'Te cobra interés', 'Para pagar', 'Frecuencia', 'Pago automático', 'Recibí este dinero', 'Nota', 'Ícono']);
     expect('resumenFila' in form.querySelector('[data-opcional="Te prestó el"]').dataset).toBe(true);
     expect(form.querySelector('#comp-fecha-prestamo').value).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     // Sin débito automático: es de los bancos.
-    expect(form.querySelector('[data-opcional="Débito automático"]')).toBeNull();
+    expect(form.querySelector('[data-opcional="Pago automático"]')).toBeNull();
     expect(form.querySelector('#comp-cobra-interes-ayuda').hidden).toBe(true);
     const papel = form.querySelector('[data-papel-hoja]');
     expect([...papel.querySelectorAll('[data-papel-de]')].map(l => l.dataset.papelDe)).toEqual(['nombre', 'relacion', 'saldo', 'como cuota dia fecha']);
@@ -7245,8 +7280,8 @@ describe('renderFormDeuda() - los pasos del lienzo (GAS.15b, ADR 191)', () => {
   it('DEU.1c (ADR 207 D10): una guardada con débito automático lo conserva para poder apagarlo', () => {
     S.cuentas = [{ id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 100_000, activa: true }];
     const base = { id: 'p1', tipo: 'deuda-personal', descripcion: 'Juan', categoria: 'Familiar', saldoTotal: 600_000, cuotaMensual: 100_000, diaPago: 10, activo: true, frecuencia: 'Mensual' };
-    expect(pinta(renderFormDeuda('deuda-personal', { ...base, debitoAutomatico: true, cuentaDebitoId: 'c1' })).querySelector('[data-opcional="Débito automático"]')).not.toBeNull();
-    expect(pinta(renderFormDeuda('deuda-personal', base)).querySelector('[data-opcional="Débito automático"]')).toBeNull();
+    expect(pinta(renderFormDeuda('deuda-personal', { ...base, debitoAutomatico: true, cuentaDebitoId: 'c1' })).querySelector('[data-opcional="Pago automático"]')).not.toBeNull();
+    expect(pinta(renderFormDeuda('deuda-personal', base)).querySelector('[data-opcional="Pago automático"]')).toBeNull();
   });
 
   it('DEU.1 (ADR 207 D5 y D9): la línea que confirma cómo se paga', () => {

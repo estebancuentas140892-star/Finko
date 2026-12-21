@@ -237,7 +237,7 @@ function _lineaPago(c) {
   const tipo = c.tipo ?? 'fijo';
   if (c.debitoAutomatico) {
     const cuenta = (S.cuentas ?? []).find(x => x.id === c.cuentaDebitoId);
-    return cuenta ? `Débito automático desde ${_esc(cuenta.nombre)}` : 'Débito automático';
+    return cuenta ? `Pago automático desde ${_esc(cuenta.nombre)}` : 'Pago automático';
   }
   const cada = _CADA[c.frecuencia] ?? '';
   if (tipo === 'deuda-entidad') return `Cuota de deuda${cada ? `, ${cada}` : ''}`;

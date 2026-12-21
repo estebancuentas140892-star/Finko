@@ -159,14 +159,14 @@ export function renderBloqueDebitoAutomatico(cuentas, { id = 'debito-auto', acti
             <span class="toggle__track" aria-hidden="true"></span>
           </span>
           <span class="toggle-row__text">
-            <span class="toggle-row__label">Se descuenta automáticamente de mi cuenta</span>
-            <span class="toggle-row__hint">Actívalo si tu banco lo debita solo cada vez que vence. Finko no registra el pago por su cuenta: al abrir la app te lo deja listo y tú lo confirmas de un toque.</span>
+            <span class="toggle-row__label">Activar pago automático</span>
+            <span class="toggle-row__hint">Actívalo si tu banco lo descuenta solo de tu cuenta cada vez que vence. Finko te lo deja listo y tú lo confirmas de un toque.</span>
           </span>
         </label>
       </div>
       <div id="grupo-${_esc(id)}-cuenta"${activo ? '' : ' hidden'}>
         ${renderSelectorCuenta(activas, {
-          label:          '¿De qué cuenta lo descuentan?',
+          label:          '¿De qué cuenta se descuenta?',
           name:           'cuentaDebitoId',
           selectedId,
           preseleccionar: false,

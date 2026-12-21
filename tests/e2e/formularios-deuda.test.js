@@ -248,7 +248,7 @@ test.describe('ADR 208: deuda con una persona', () => {
     // "Te prestó el" con las filas; sin débito automático (es de los bancos).
     await expect(form.locator('.papel__filas')).toContainText('Te prestó el');
     await expect(form.locator('.papel__filas')).toContainText(/Hoy, \d+ de [a-z]+/);
-    await expect(form.locator('.papel__mas-t')).toHaveText(['Te cobra interés', 'Para pagar', 'Recibí este dinero', 'Nota']);
+    await expect(form.locator('.papel__mas-t')).toHaveText([/^Te cobra interés/, /^Para pagar/, /^Recibí este dinero/, /^Nota/]);
     // Con Prestamista, la ayuda de lo que suelen cobrar.
     await form.locator('.papel__mas', { hasText: 'Te cobra interés' }).click();
     await expect(form.locator('#comp-cobra-interes-ayuda')).toBeVisible();
@@ -416,7 +416,7 @@ test.describe('ADR 209 (GAS.20c): abonar a una deuda en papel', () => {
     await expect(form.locator('#abono-papel-cuenta')).toContainText('Tiene $900.000, faltan $5.100.000');
     await expect(form.locator('#abono-papel-cuenta')).toHaveClass(/papel__fila--alerta/);
     await expect(form.locator('#abono-papel-fecha')).toContainText('Hoy');
-    await expect(form.locator('.papel__mas-t')).toHaveText(['Nota']);
+    await expect(form.locator('.papel__mas-t')).toHaveText(['NotaAlgo que quieras recordar']);
     await expect(form.locator('button[type="submit"]')).toHaveText('Abonar $6.000.000');
 
     // Tocar la cifra vuelve a su teclado; la cuota cabe en la cuenta.

@@ -911,7 +911,9 @@ export const RENOMBRES_CATEGORIA_GASTO = Object.freeze({ 'Mecato': 'Antojos' });
  */
 const _A_QUIEN = Object.freeze({ rotulo: 'A quién le pagas', ayuda: 'Nequi 300 123 4567 · don Carlos' });
 const _POLIZA = Object.freeze({ rotulo: 'Número de póliza', ayuda: 'Está en tu póliza' });
-const _COBRA_SOLO = Object.freeze({ rotulo: 'Se cobra solo a', cobra: true });
+// ADR 254 D2: lo que se cobra solo se llama como el resto, "Pago automático",
+// y se prende con su interruptor; la marca `cobra` lo sugiere en el papel.
+const _COBRA_SOLO = Object.freeze({ rotulo: 'Pago automático', cobra: true });
 export const DATO_PAGO_FIJO = Object.freeze({
   'Servicios públicos': Object.freeze({ rotulo: 'Número de contrato', ayuda: 'Está en tu factura: 1029 3847' }),
   'Internet y TV':      Object.freeze({ rotulo: 'Número de cuenta', ayuda: 'Está en tu factura' }),
@@ -927,9 +929,61 @@ export const DATO_PAGO_FIJO = Object.freeze({
   'Streaming':          _COBRA_SOLO,
   'Suscripciones':      _COBRA_SOLO,
   'Gimnasio':           _COBRA_SOLO,
-  'Cuota de manejo':    Object.freeze({ rotulo: 'Se cobra en', cobra: true }),
+  'Cuota de manejo':    _COBRA_SOLO,
 });
 export const DATO_PAGO_FIJO_OTROS = Object.freeze({ rotulo: 'Dato para pagar', ayuda: 'Referencia, cuenta o lo que necesites' });
+
+/**
+ * ADR 254 D1: para qué sirve cada casilla opcional, en una frase corta que va
+ * debajo de su nombre ("Agrega si quieres", la factura y las fichas) mientras
+ * esté vacía. La llave es el rótulo que ve la persona. Un formulario puede
+ * decir el suyo con `data-papel-mas-sub` o `data-resumen-hint`, que mandan.
+ */
+const _PARA_PAGAR = 'Lo tienes a mano cuando vayas a pagar';
+export const PARA_QUE_SIRVE = Object.freeze({
+  'Pago automático':             'Se descuenta solo de tu cuenta',
+  'Nota':                        'Algo que quieras recordar',
+  ...Object.fromEntries([...Object.values(DATO_PAGO_FIJO), DATO_PAGO_FIJO_OTROS]
+    .filter(d => !d.cobra).map(d => [d.rotulo, _PARA_PAGAR])),
+  'Para pagar':                  'Su llave o número de cuenta',
+  'Ícono':                       'Para reconocerla rápido en tu lista',
+  'Recibí este dinero':          'Suma el préstamo al saldo de tu cuenta',
+  'Cupo de la tarjeta':          'Lo máximo que puedes gastar con ella',
+  'Frecuencia':                  'Cada cuánto pagas, si no es cada mes',
+  'Tasa de interés':             'Para saber cuánto pagas de más',
+  'Cuotas que faltan':           'Para saber cuándo terminas de pagar',
+  'Te prestó el':                'El día que te prestó el dinero',
+  'Te cobra interés':            'Si te cobra algo por prestarte',
+  'Para cuándo':                 'Para saber cuánto apartar cada vez',
+  'Cada cuánto aportas':         'Cada cuánto vas a poner dinero',
+  'Cuota de manejo':             'Lo que te cobra el banco por la cuenta',
+  'Datos para recibir':          'Tu llave o número, para compartirlos',
+  'Datos para que te consignen': 'Tu llave o número, para compartirlos',
+  'Fecha del préstamo':          'El día que le prestaste',
+  'Le cobras interés':           'Si le cobras algo por prestarle',
+  'Interés':                     'Si le cobras algo por prestarle',
+  'Para qué fue':                'Para recordar por qué le prestaste',
+  'Motivo':                      'Para recordar por qué le prestaste',
+  'Cuándo te lo devuelve':       'El día que quedaron de devolvértelo',
+  'Fecha pactada':               'El día que quedaron de devolvértelo',
+  'Máximo al mes':               'Tu límite para estos gastos pequeños',
+  'Fecha límite':                'Para saber cuánto apartar cada mes',
+  'Categoría':                   'Para agruparla con otras parecidas',
+  'Fecha de inicio':             'Para calcular cuánto ha ganado',
+  'De qué cuenta salió':         'Se descuenta del saldo de esa cuenta',
+  'Dónde la tienes':             'El banco o la plataforma',
+  'Dónde lo guardas':            'La cuenta o el bolsillo donde está',
+  'Tu ingreso':                  'Solo afina lo sugerido, no se guarda',
+});
+
+/**
+ * @param {...string} rotulos los nombres de la casilla, del más al menos propio.
+ * @returns {string} la frase de para qué sirve, o ''.
+ */
+export function paraQueSirve(...rotulos) {
+  for (const r of rotulos) if (r && PARA_QUE_SIRVE[r]) return PARA_QUE_SIRVE[r];
+  return '';
+}
 
 /**
  * @param {string} categoria del gasto fijo
