@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(config): salario mínimo 2027 y el dólar dice que es el oficial · 2026-12-21
+
+Sin ADR (aplica el 224 y el 246); ficha [`contexto/configuracion.md`](contexto/configuracion.md). SW v1033. Pedido directo.
+
+- `LEGAL_POR_ANIO[2027]`: salario $1.927.746 y auxilio $294.254 (acuerdo de la Comisión de Concertación del 15-12-2026), UVT $55.673 (proyecto de resolución DIAN del 25-11-2026). Rigen solos desde el 1 de enero; falta poner el número del decreto y de la resolución final cuando salgan.
+- El dólar no estaba atrasado: $3.445,69 es la TRM que rige del 19 al 21 de diciembre. Lo que la persona ve en otros sitios es el precio del mercado durante el día, que no tiene fuente gratis y oficial; la línea del dólar lo dice en los dos anchos.
+- En diciembre, "Salario mínimo" dice cuánto será desde el 1 de enero.
+
 ### feat(niveles): Análisis sencillo para Principiante, con consejos · 2026-12-21
 
 [ADR 266](DECISIONS/266-analisis-sencillo-para-principiante.md) (modifica el D7 del ADR 230); ficha [`contexto/niveles.md`](contexto/niveles.md). SW v1032. Pedido directo.
