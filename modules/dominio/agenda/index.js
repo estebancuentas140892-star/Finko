@@ -36,6 +36,7 @@ import { registrarAccion } from '../../ui/actions.js';
 import { abrirModal, cerrarModal } from '../../ui/modales.js';
 import { hoy, f } from '../../infra/utils.js';
 import { confirmar } from '../../ui/confirm.js';
+import { mostrarToast } from '../../ui/toast.js';
 import { resolverPagoConSelector, cuentaHabitualDe, mensajeSinSaldo } from '../../infra/cuenta-helper.js';
 import { tejaDePago } from '../../infra/fila-pago.js';
 import { htmlPapelPago } from '../../ui/papel.js';
@@ -164,6 +165,10 @@ function _mostrarDia(el) {
  * `data-monto` y `data-fecha`: el pago lleva el valor del recibo (el fijo
  * sigue con el suyo) y su fecha si es de ese mes y no es futura.
  *
+ * ADR 257: con `data-actualizar-valor` (la factura de una cuenta que cambia
+ * cada mes, como la luz o el internet), el fijo queda además con el valor
+ * pagado, y un aviso dice "Antes $X, ahora $Y" con "Deshacer".
+ *
  * @param {HTMLElement} el - botón con data-id del compromiso y data-mes del mes visible.
  */
 const _MESES_LARGOS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -254,9 +259,38 @@ async function _marcarPagadoGastoFijo(el) {
   const adjuntoId = el.dataset.adjuntoId || null;
   aplicarPagosCompromisos([{ comp, fecha: fechaPago, partes: splits, adjuntoId, ...(cobro ? { cotizacion: cobro.cotizaciones[comp.moneda] } : {}) }]);
 
+  const antes = Number(comp.monto) || 0;
+  const actualiza = 'actualizarValor' in el.dataset && delRecibo > 0 && delRecibo !== antes;
+  if (actualiza) editar('compromisos', comp.id, { monto: delRecibo });
+
   renderAgenda();
   updSaldo();
   announce(`Pago de ${f(monto)} registrado para "${comp.descripcion}".`);
+  if (actualiza) _avisarValorNuevo(comp, antes, delRecibo);
+}
+
+/**
+ * ADR 257: el fijo tomó el valor de su factura. El aviso lo dice y
+ * "Deshacer" le devuelve el de antes (el pago queda registrado).
+ * @param {{ id: string, descripcion: string }} comp
+ * @param {number} antes
+ * @param {number} ahora
+ */
+function _avisarValorNuevo(comp, antes, ahora) {
+  mostrarToast({
+    titulo: `${comp.descripcion}: antes ${f(antes)}, ahora ${f(ahora)}`,
+    detalle: 'Tu gasto fijo quedó con el valor de esta factura.',
+    accion: {
+      texto: 'Deshacer',
+      alTocar: () => {
+        const c = S.compromisos.find(x => x.id === comp.id);
+        if (!c || Number(c.monto) !== ahora) return;
+        editar('compromisos', comp.id, { monto: antes });
+        renderAgenda();
+        announce(`${comp.descripcion} vuelve a ${f(antes)}.`);
+      },
+    },
+  });
 }
 
 // ── HANDLERS: PAGOS AUTOMÁTICOS (PA.1a, ADR 052) ────────────────

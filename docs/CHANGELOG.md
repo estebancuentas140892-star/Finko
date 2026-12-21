@@ -1,6 +1,6 @@
 # Changelog - Finko Claude
 
-> Revisado: 2026-12-20.
+> Revisado: 2026-12-21.
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/).
 Versiones en [Semantic Versioning](https://semver.org/lang/es/).
@@ -11,6 +11,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 ---
 
 ## Mes corriente (2026-12)
+
+### feat(documentos): la cuenta que cambia cada mes deja su valor nuevo · 2026-12-21
+
+[ADR 257](DECISIONS/257-la-cuenta-que-cambia-deja-su-valor-nuevo.md); ficha [`contexto/documentos.md`](contexto/documentos.md). SW v1018. Pagar la luz o el internet desde su factura dejaba el fijo con el valor viejo.
+
+- "Pago de X" de una cuenta de Servicios públicos, Internet y TV o Celular dice "Antes $X, ahora $Y" y, al pagar, el fijo queda con el valor nuevo; un aviso trae "Deshacer".
+- El arriendo y las suscripciones siguen igual: un pago distinto ahí suele ser un abono.
+- Tests: 3 unitarios nuevos.
 
 ### style(documentos): escanear un recibo ya no ofrece pegar un mensaje · 2026-12-21
 
@@ -27,6 +35,7 @@ Ficha [`contexto/documentos.md`](contexto/documentos.md). SW v1017. El inicio de
 - Cambiar de apartado desde la franja cierra esa factura y abre la otra. Cerrar la hoja de la voz suelta lo dicho (`_cancelar`): la franja guarda su copia.
 - Factura del gasto (D3): cambiar el valor desde ella ya no vuelve a preguntar la categoría ni en qué fue (`corrige` en `gastos/telefono.js`).
 - Tests: 1 unitario reescrito (`apartado.test.js`), 3 E2E reescritos y 1 nuevo (`dictado.test.js`, `dictado-apartados.test.js`).
+
 ### style(documentos): textos más cortos en la hoja de contarle a Finko · 2026-12-21
 
 Ficha [`contexto/documentos.md`](contexto/documentos.md). SW v1015 (v1014 queda para la rama del ADR 254 bis de otro hilo). La invitación de cada apartado pasa a una frase ("Cuéntale cuánto gastaste, en qué y cuándo."); se va "Finko lo pone en su lugar y arma la colilla para que la revises". También se acortan la guía de pegar un mensaje, la nota del micrófono del teclado y dos avisos de permiso. El ejemplo del recuadro ("Toca Hablar y di, por ejemplo") se queda: se entiende bien.

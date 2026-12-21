@@ -256,3 +256,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 251 | [El teclado de Finko en cada monto: la bandeja flotante](251-el-teclado-de-finko-en-cada-monto.md) | Vigente |
 | 253 | [Finko llena y la persona corrige: lo que no se dijo sale con un valor sensato](253-finko-llena-y-la-persona-corrige.md) | Vigente (supera el 243 D2 en el ingreso fijo y la deuda dichos) |
 | 256 | [Un solo formulario: la colilla no vuelve y cambiar un dato de la factura cambia solo ese](256-un-solo-formulario-al-hablar.md) | Vigente (supera el 248 D2) |
+| 257 | [La cuenta que cambia cada mes deja su valor nuevo en el fijo](257-la-cuenta-que-cambia-deja-su-valor-nuevo.md) | Vigente (cambia el 228 D9 en las cuentas de servicios) |

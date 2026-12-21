@@ -613,13 +613,48 @@ export function htmlElegirFijo({ propuesta, fijos }) {
 }
 
 /**
+ * ADR 257: las cuentas cuyo valor cambia cada mes (la luz, el agua, el
+ * internet, el celular). Al pagarlas desde su factura, el gasto fijo queda
+ * con el valor nuevo. El arriendo o Netflix no: un pago distinto ahí suele
+ * ser un abono o un descuento, no el precio nuevo.
+ */
+const _CAMBIAN_CADA_MES = new Set(['Servicios públicos', 'Internet y TV', 'Celular']);
+
+/**
+ * ¿El fijo es una cuenta que cambia cada mes? Por su categoría o, si no
+ * tiene una de esas, porque lo leído es una cuenta de servicios.
+ * @param {{ categoria?: string|null }|null} comp
+ * @param {{ tipo?: string }|null} [interp]
+ * @returns {boolean}
+ */
+export function cambiaCadaMes(comp, interp = null) {
+  return _CAMBIAN_CADA_MES.has(comp?.categoria ?? '') || interp?.tipo === 'cuenta';
+}
+
+/**
+ * Lo que pasa con el valor del fijo al pagar `valor` (ADR 257).
+ * @param {{ monto: number, cambia?: boolean }} fijo
+ * @param {number} valor
+ * @returns {string}
+ */
+export function textoDelValorFijo(fijo, valor) {
+  const antes = Number(fijo?.monto) || 0;
+  if (!fijo?.cambia || !(valor > 0) || valor === antes) return `Tu gasto fijo sigue en ${f(antes)}.`;
+  return `Antes ${f(antes)}, ahora ${f(valor)}: tu gasto fijo queda en ${f(valor)}.`;
+}
+
+/**
  * Estado "Pago de X" (LEC.4c, ADR 228 D9): el valor del recibo en un campo
  * que se corrige, la fecha del pago y "Pagar", que pasa por
  * `registrar-abrir` a "Marcar pagado" del fijo con ese valor. Con varias
- * cuentas, allá se elige de cuál sale. El valor del fijo no cambia.
+ * cuentas, allá se elige de cuál sale.
+ *
+ * ADR 257: una cuenta que cambia cada mes (`cambiaCadaMes`) deja su valor
+ * nuevo en el fijo al pagar: la pista dice "Antes $X, ahora $Y" y el botón
+ * lleva `data-actualizar-valor`. Los demás fijos siguen con su valor.
  * @param {{
  *   propuesta: NonNullable<ReturnType<typeof import('./logic.js').propuestaDeGasto>>,
- *   fijo: { id: string, label: string, monto: number },
+ *   fijo: { id: string, label: string, monto: number, cambia?: boolean },
  *   mes: string,
  *   fecha: string,
  * }} d `mes` 'YYYY-MM' del pago; `fecha`, la de `fechaDelPagoFijo`.
@@ -628,6 +663,7 @@ export function htmlElegirFijo({ propuesta, fijos }) {
 export function htmlRevisarFijo({ propuesta, fijo, mes, fecha }) {
   const valor = Number(propuesta.monto) || 0;
   const pista = propuesta.revisarMonto ? 'Revisa este valor: el recibo no lo dice claro.' : 'Es el valor del recibo.';
+  const actualiza = Boolean(fijo.cambia);
   return `
     <div class="escaner escaner--revisar" data-escaner-estado="revisar-fijo">
       <p class="escaner__lead"><strong>Pago de ${esc(fijo.label)}</strong></p>
@@ -638,14 +674,14 @@ export function htmlRevisarFijo({ propuesta, fijo, mes, fecha }) {
           <input id="escaner-fijo-monto" class="input input--big-amount" type="text" inputmode="numeric" autocomplete="off"
                  data-miles data-escaner-monto-fijo value="${esc(miles(valor))}" aria-describedby="escaner-fijo-pista" />
         </div>
-        <span class="monto-hero__hint" id="escaner-fijo-pista">${esc(pista)} Tu gasto fijo sigue en ${esc(f(fijo.monto))}.</span>
+        <span class="monto-hero__hint" id="escaner-fijo-pista">${esc(pista)} <span data-escaner-valor-fijo>${esc(textoDelValorFijo(fijo, valor))}</span></span>
       </div>
       <dl class="escaner__campos escaner__campos--pago">
         <div class="escaner__campo"><dt>Fecha del pago</dt><dd>${esc(fechaLegible(fecha))}</dd></div>
       </dl>
       <div class="escaner__acciones">
         <button class="btn btn-primary escaner__boton" type="button" data-action="registrar-abrir" data-target-action="agenda-marcar-pagado-fijo"
-                data-id="${esc(fijo.id)}" data-mes="${esc(mes)}" data-fecha="${esc(fecha)}" data-monto="${valor}" data-escaner-pagar data-escaner-registra>
+                data-id="${esc(fijo.id)}" data-mes="${esc(mes)}" data-fecha="${esc(fecha)}" data-monto="${valor}"${actualiza ? ' data-actualizar-valor' : ''} data-escaner-pagar data-escaner-registra>
           ${icon('check-circle')}<span data-escaner-pagar-texto>Pagar ${esc(f(valor))}</span>
         </button>
         <p class="escaner__nota">Nada se registra hasta que toques Pagar.</p>
