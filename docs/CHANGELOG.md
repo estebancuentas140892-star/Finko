@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(orientacion): la ayuda del (?) se desplaza y es más corta · 2026-12-21
+
+[ADR 260](DECISIONS/260-la-ayuda-del-signo-cabe-y-se-lee-rapido.md) (cambia el 215 D2); ficha [`contexto/orientacion.md`](contexto/orientacion.md). SW v1023. Pedido directo.
+
+- La hoja "¿Para qué sirve?" no se podía desplazar: `.modal` corta con `overflow: hidden` y `.para-que__body` no tenía scroll. Ahora el cuerpo se desplaza y no mueve la página de fondo.
+- Textos de una o dos frases (140 letras como tope, antes hasta 330), "Bueno saber" de a lo sumo dos, sin "Lo verás también en" y sin las notas en las filas de Ahorro. El banner de escritorio (ADR 016) no cambia.
+- Tests: la regla de hoja corta en `orientacion.test.js` (unitario) y un E2E a 320 x 480 que llega al pie de la hoja desplazando (falla sin el arreglo).
+
 ### feat(niveles): NIV.2c, Principiante con más ayuda y Avanzado con menos avisos · 2026-12-21
 
 [ADR 230](DECISIONS/230-niveles-de-experiencia.md) D15 y D16; ficha [`contexto/niveles.md`](contexto/niveles.md). SW v1022. Pedido directo: los niveles como una escuela.
@@ -516,11 +524,3 @@ Ficha [documentos](contexto/documentos.md). Con la foto real de un tiquete de no
 - **"Borrar todos mis datos"** (Ajustes y "Olvidé mi PIN") espera a borrar la base antes de recargar. Los documentos no van al respaldo ni a la nube (ADR 232 D5).
 - **ARCHITECTURE** vuelve bajo su techo (LEC.4 lo pasó por 96 bytes): el resumen repetido del ADN, ya desactualizado en la regla 12, cede al enlace a `CLAUDE.md`.
 - Tests: 27 unitarios nuevos (`adjuntos.test.js`, la vista y el motor) y un E2E (guardar, listar, ver, descargar igual al original y borrar); la foto con la CSP de producción se guarda en JPEG y se descarga; la prueba de anchos suma la lista y el documento; "Borrar todos mis datos" comprueba que la base desaparece. E2E 967/969 (la falla de `movil-mv2` es la de siempre; el intermitente de `ahorro-inversion` falla igual en `main`, 1 de 16). SW v960.
-
-### feat(documentos): LEC.4c, pagar un gasto fijo desde un recibo · 2026-12-18
-
-[ADR 228](DECISIONS/228-lector-de-documentos-en-el-telefono.md) D9, fichas [documentos](contexto/documentos.md) y [calendario](contexto/calendario.md). Cierra la Etapa 4. Esteban eligió pagar con el valor del recibo (la otra opción era el valor guardado del fijo).
-- **"Es el pago de un gasto fijo"** en el resultado, si hay alguno por pagar este mes (`destinosPagoFijo()`: en pesos, con algo que vence en el mes y sin el mes completo). "¿Qué gasto fijo pagaste con $X?" lista cada uno con su valor de siempre.
-- **"Pago de X"** es la confirmación que el pago de un fijo no tenía: el valor del recibo en un campo que se corrige ("Revisa" si el total es dudoso), la fecha del pago y "Pagar $X". De ahí, `registrar-abrir` a "Marcar pagado": con varias cuentas, la hoja de la cuenta; con una, registra.
-- **El fijo no cambia:** el pago lleva el valor del recibo y su fecha si es de este mes y no futura (si no, hoy); el valor guardado del fijo sigue igual. Los fijos en otra moneda no se ofrecen.
-- Tests: 10 unitarios nuevos (la lista de fijos, los estados de la hoja y el camino entero con el valor corregido) y un E2E; la prueba de anchos (320 a 430 px) suma "Pago de X". E2E 950/952. SW v958 (main ya iba en v957 con MEJ.3).

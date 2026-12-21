@@ -78,7 +78,7 @@ for (const tema of ['dark', 'light']) {
       await page.locator('#sec-gast .bloque-gastos__ayuda').click();
       const hoja = page.locator('#modal-para-que[data-open]');
       await expect(hoja.locator('#para-que-titulo')).toHaveText('¿Para qué sirve Día a día?');
-      await expect(hoja.locator('.para-que__texto')).toContainText('Gastos te muestra en qué gastas');
+      await expect(hoja.locator('.para-que__texto')).toContainText('en qué se te va el dinero');
       await page.waitForTimeout(250);
       const malos = [...(await violaciones(page)), ...(await page.evaluate(zonasChicas))];
       expect(malos, malos.join('\n')).toEqual([]);
@@ -103,6 +103,25 @@ for (const tema of ['dark', 'light']) {
     });
   });
 }
+
+test.describe('la hoja del (?) se desplaza en un teléfono bajo (ADR 260)', () => {
+  test.use({ viewport: { width: 320, height: 480 } });
+
+  test('lo de abajo de la hoja se alcanza desplazando su cuerpo', async ({ page }) => {
+    await sembrar(page, UNA_CUENTA);
+    await page.goto('/#apartados');
+    await expect(page.locator('#sec-apartados.active')).toBeVisible({ timeout: 10_000 });
+    await despejar(page);
+    await page.locator('#sec-apartados .bloque-ahorro__ayuda').click();
+    const hoja = page.locator('#modal-para-que[data-open]');
+    await expect(hoja.locator('#para-que-titulo')).toBeVisible();
+    const cuerpo = hoja.locator('#para-que-body');
+    const panel = await hoja.locator('.modal').boundingBox();
+    expect(panel.height).toBeLessThanOrEqual(480);
+    await cuerpo.evaluate(el => { el.scrollTop = el.scrollHeight; });
+    await expect(hoja.locator('.para-que__boton')).toBeInViewport();
+  });
+});
 
 test.describe('el (?) en las pantallas de Más (ORI.1a)', () => {
   test.use({ viewport: { width: 393, height: 740 } });

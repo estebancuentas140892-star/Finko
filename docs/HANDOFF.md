@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-21. Última tarea cerrada: NIV.2c, lo que ve cada nivel (ADR 230 D15 y D16).
+> Revisado: 2026-12-21. Última tarea cerrada: la ayuda del (?) se desplaza y es más corta (ADR 260).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -25,6 +25,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**La ayuda del (?) se desplaza y es más corta - 2026-12-21**
+La hoja "¿Para qué sirve?" ya se desplaza en el teléfono y dice cada lugar en una o dos frases ([ADR 260](DECISIONS/260-la-ayuda-del-signo-cabe-y-se-lee-rapido.md)). SW v1023.
+
 **Lo que ve cada nivel - 2026-12-21**
 Principiante ve cuánto puede gastar y qué deuda pagar primero; Avanzado, menos consejos ([ADR 230](DECISIONS/230-niveles-de-experiencia.md) D15 y D16). SW v1022.
 
@@ -36,9 +39,6 @@ La factura del gasto suma la hora, con cuánto pagaste y lo que te devolvieron, 
 
 **La cuenta que cambia cada mes deja su valor nuevo - 2026-12-21**
 Pagar la luz, el internet o el celular desde su factura deja el fijo con el valor nuevo, con "antes y ahora" y Deshacer ([ADR 257](DECISIONS/257-la-cuenta-que-cambia-deja-su-valor-nuevo.md)). SW v1018.
-
-**Un solo formulario - 2026-12-21**
-Cerrar la factura de lo dicho ya no trae la colilla, y cambiar un dato de la factura del gasto ya no repite el formulario; lo dicho, "¿Va en otro lado?" y "Decirlo otra vez" van en una franja arriba de la factura ([ADR 256](DECISIONS/256-un-solo-formulario-al-hablar.md)). SW v1016.
 
 ---
 
