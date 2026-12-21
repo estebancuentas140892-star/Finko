@@ -5081,6 +5081,54 @@ button.chip--gastos.chip--active {
 
 .escaner__pct { font-variant-numeric: tabular-nums; }
 
+/* El extracto del banco (ADR 264): la lista para marcar lo que se agrega.
+   Cada fila: casilla, nombre con fecha y categoría debajo, y el valor a la
+   derecha. Lo que ya está en Finko se ve apagado. */
+.escaner--extracto { align-items: stretch; text-align: start; }
+.escaner--extracto .escaner__lead,
+.escaner--extracto .escaner__nota { max-width: none; }
+.extracto__cuenta { margin: 0; }
+.extracto__grupo { display: flex; flex-direction: column; gap: var(--fk-space-2); }
+.extracto__titulo {
+  margin: 0;
+  font-size: var(--fk-text-sm);
+  font-weight: 600;
+  color: var(--fk-text-secondary);
+}
+.extracto__cuantos { font-weight: 400; color: var(--fk-text-muted); }
+.extracto__lista {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--fk-border-subtle);
+  border-radius: var(--fk-radius-md);
+}
+.extracto__fila + .extracto__fila { border-top: 1px solid var(--fk-border-subtle); }
+.extracto__casilla {
+  min-height: 44px;
+  padding: var(--fk-space-2) var(--fk-space-3);
+}
+.extracto__texto { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.extracto__nombre { overflow-wrap: anywhere; }
+.extracto__detalle { font-size: var(--fk-text-xs); color: var(--fk-text-muted); }
+.extracto__monto {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  color: var(--fk-text-primary);
+}
+.extracto__monto--entra { color: var(--fk-success-text); }
+.extracto__fila--ya .extracto__nombre,
+.extracto__fila--ya .extracto__monto { color: var(--fk-text-muted); }
+.extracto__acciones {
+  position: sticky;
+  bottom: 0;
+  align-self: center;
+  padding-block: var(--fk-space-2);
+  background: var(--fk-bg-surface);
+}
+
 .escaner__avisos {
   display: flex;
   flex-direction: column;

@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-21. Última tarea cerrada: el negocio arriba en la factura (ADR 263).
+> Revisado: 2026-12-21. Última tarea cerrada: leer el extracto del banco (ADR 264).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -25,6 +25,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**Leer el extracto del banco - 2026-12-21**
+El lector reconoce el PDF del extracto, lista sus movimientos marcando lo que falta y los agrega sin mover el saldo ([ADR 264](DECISIONS/264-leer-el-extracto-del-banco.md)). SW v1027.
+
 **El negocio arriba en la factura - 2026-12-21**
 La factura del gasto dice arriba el negocio, la entidad o la empresa; el recibo y el mensaje del banco lo llenan ([ADR 263](DECISIONS/263-el-negocio-arriba-en-la-factura.md)). SW v1026.
 
@@ -36,9 +39,6 @@ Reservas se explica con el aseo personal, la ropa y los regalos, y esas plantill
 
 **La ayuda del (?) se desplaza y es más corta - 2026-12-21**
 La hoja "¿Para qué sirve?" ya se desplaza en el teléfono y dice cada lugar en una o dos frases ([ADR 260](DECISIONS/260-la-ayuda-del-signo-cabe-y-se-lee-rapido.md)). SW v1023.
-
-**Lo que ve cada nivel - 2026-12-21**
-Principiante ve cuánto puede gastar y qué deuda pagar primero; Avanzado, menos consejos ([ADR 230](DECISIONS/230-niveles-de-experiencia.md) D15 y D16). SW v1022.
 
 ---
 

@@ -112,6 +112,9 @@ function _comercio(texto) {
   return t.replace(/\s*\*\s*/g, ' ').replace(/\s(COM|CO)$/, '.$1').trim();
 }
 
+/** El mismo limpiador para el extracto del banco (ADR 264). */
+export { _comercio as comercioSinCiudad };
+
 /** "EXITO COLOMBIA" → "Exito Colombia"; un nombre con minúsculas queda igual. */
 function _nombreLegible(texto) {
   const t = String(texto ?? '').replace(/[.\-\s]+$/, '').trim();

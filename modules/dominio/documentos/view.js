@@ -85,7 +85,7 @@ export const CONSEJOS_ANTES = Object.freeze({
   },
   archivo: {
     titulo: 'Elige el archivo original',
-    texto: 'Si la factura llegó en PDF, elige el PDF: se lee exacto. Una foto reenviada por WhatsApp llega con menos calidad que la original.',
+    texto: 'Si la factura llegó en PDF, elige el PDF: se lee exacto. También lee el extracto que descargas de tu banco y anota todos sus movimientos.',
     boton: 'Elegir imagen o PDF',
     icono: 'doc',
   },
@@ -1539,4 +1539,100 @@ export function htmlFranjaDicho({ texto, avisos = '', destinos = '' }) {
 function _otrosSinAnalisis(elegido, { fijos = 0, deudas = 0 }) {
   return ['gasto', 'pago-fijo', 'abono', 'ingreso'].filter(a => a !== elegido
     && (a !== 'pago-fijo' || fijos > 0) && (a !== 'abono' || deudas > 0));
+}
+
+// ── EL EXTRACTO DEL BANCO (ADR 264) ──────────────────────────────
+
+/** Los grupos de la lista del extracto, en orden. */
+const _GRUPOS_EXTRACTO = Object.freeze([
+  { id: 'gastos', titulo: 'Lo que gastaste', clases: ['compra', 'costo'] },
+  { id: 'entradas', titulo: 'Lo que entró', clases: ['ingreso'] },
+  { id: 'otros', titulo: 'Pagos de deudas, transferencias y ahorro', clases: ['deuda', 'transferencia', 'ahorro'],
+    nota: 'Vienen sin marcar: suelen estar ya en Finko o ir a otra cuenta tuya. Marca los que quieras anotar como gasto.' },
+]);
+
+/**
+ * El texto del botón que agrega lo marcado.
+ * @param {number} n
+ * @returns {string}
+ */
+export function textoAgregarExtracto(n) {
+  if (!n) return 'Marca lo que quieres agregar';
+  return n === 1 ? 'Agregar 1 movimiento' : `Agregar ${n} movimientos`;
+}
+
+/**
+ * La hoja del extracto: de qué banco y de qué fechas es, si cuadra con los
+ * saldos, la cuenta de Finko y la lista para marcar. Nada se agrega sin que
+ * la persona toque el botón.
+ *
+ * @param {{
+ *   extracto: import('./extracto.js').Extracto,
+ *   ya: Set<number>,
+ *   marcados: Set<number>,
+ *   cuentas: Array<{ id: string, nombre: string }>,
+ *   cuentaId: string|null,
+ * }} d
+ * @returns {string}
+ */
+export function htmlExtracto({ extracto, ya, marcados, cuentas = [], cuentaId = null }) {
+  const movs = extracto.movimientos;
+  const banco = extracto.banco ? `Extracto de ${extracto.banco}` : 'Extracto de tu banco';
+  const cuenta = extracto.cuenta ? ` (cuenta terminada en ${extracto.cuenta})` : '';
+  const periodo = `${movs.length} movimiento${movs.length === 1 ? '' : 's'} del ${fechaLegible(extracto.desde)} al ${fechaLegible(extracto.hasta)}.`;
+  const cuadra = extracto.cuadra
+    ? '<p class="escaner__nota extracto__cuadra" data-extracto-cuadra="si">Todos cuadran con los saldos del banco.</p>'
+    : '<p class="escaner__nota escaner__nota--error" data-extracto-cuadra="no">Algunos saldos no cuadran: revisa los valores antes de agregar.</p>';
+  const opciones = cuentas.map(c => `<option value="${esc(c.id)}"${c.id === cuentaId ? ' selected' : ''}>${esc(c.nombre)}</option>`).join('');
+  const selectorCuenta = cuentas.length ? `
+      <div class="form-group extracto__cuenta">
+        <label for="extracto-cuenta">¿De cuál de tus cuentas es?</label>
+        <select id="extracto-cuenta" class="input" data-extracto-cuenta>
+          <option value=""${cuentaId ? '' : ' selected'}>Elige la cuenta</option>${opciones}
+        </select>
+        <p class="escaner__nota">No cambia su saldo: el banco ya lo descontó o lo sumó.</p>
+      </div>` : `
+      <p class="escaner__nota" data-extracto-sin-cuentas>Lo que entró se anota en una cuenta: crea la de tu banco en Mis cuentas para agregarlo. Los gastos sí se pueden agregar.</p>`;
+  const grupos = _GRUPOS_EXTRACTO.map((g) => {
+    const lista = movs.filter(m => g.clases.includes(m.clase));
+    if (!lista.length) return '';
+    return `
+      <section class="extracto__grupo" data-extracto-grupo="${g.id}">
+        <h3 class="extracto__titulo">${esc(g.titulo)} <span class="extracto__cuantos">(${lista.length})</span></h3>${g.nota ? `
+        <p class="escaner__nota">${esc(g.nota)}</p>` : ''}
+        <ul class="extracto__lista" role="list">${lista.map(m => _htmlFilaExtracto(m, { ya: ya.has(m.n), marcado: marcados.has(m.n), sinCuenta: !cuentas.length })).join('')}
+        </ul>
+      </section>`;
+  }).join('');
+  return `
+    <div class="escaner escaner--extracto" data-escaner-estado="extracto">
+      <p class="escaner__lead"><strong>${esc(banco)}</strong>${esc(cuenta)}</p>
+      <p class="escaner__nota">${esc(periodo)}</p>${cuadra}${selectorCuenta}${grupos}
+      <div class="escaner__acciones extracto__acciones">
+        <button class="btn btn-primary escaner__boton" type="button" data-action="extracto-agregar"${marcados.size ? '' : ' disabled'}>
+          ${icon('check')}<span data-extracto-agregar-texto>${esc(textoAgregarExtracto(marcados.size))}</span>
+        </button>
+        <button class="btn btn-secondary escaner__boton" type="button" data-action="escanear-otra-vez">
+          ${icon('doc')}<span>Leer otro documento</span>
+        </button>
+      </div>
+    </div>`;
+}
+
+/** Una fila de la lista: la casilla, el nombre, la fecha y la categoría, y el valor con su signo. */
+function _htmlFilaExtracto(m, { ya, marcado, sinCuenta }) {
+  const entra = m.sentido === 'entra';
+  const bloqueada = entra && sinCuenta;
+  const detalle = [fechaLegible(m.fecha), m.categoria].filter(Boolean).join(' · ');
+  return `
+          <li class="extracto__fila${ya ? ' extracto__fila--ya' : ''}">
+            <label class="checkbox-row extracto__casilla">
+              <input type="checkbox" data-extracto-mov="${m.n}"${marcado && !bloqueada ? ' checked' : ''}${bloqueada ? ' disabled' : ''} />
+              <span class="extracto__texto">
+                <span class="extracto__nombre">${esc(m.nombre)}</span>
+                <span class="extracto__detalle">${esc(detalle)}${ya ? ' · <strong>Ya está en Finko</strong>' : ''}</span>
+              </span>
+              <span class="extracto__monto${entra ? ' extracto__monto--entra' : ''}">${entra ? '+' : '-'}${esc(f(m.monto))}</span>
+            </label>
+          </li>`;
 }

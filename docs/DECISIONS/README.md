@@ -263,3 +263,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 261 | [Reservas es para lo que no tienes presente y suma mucho](261-reservas-para-lo-que-no-tienes-presente.md) | Vigente (precisa el propósito de Reservas) |
 | 262 | [Ajustes sin cómo recibes tus ingresos](262-ajustes-sin-como-recibes-tus-ingresos.md) | Vigente (cambia el 136 D2) |
 | 263 | [El negocio, arriba en la factura del gasto](263-el-negocio-arriba-en-la-factura.md) | Vigente (extiende el 258 y revierte su alternativa "lugar aparte de la nota") |
+| 264 | [Leer el extracto del banco](264-leer-el-extracto-del-banco.md) | Vigente (saca HF.4d de NUBE.4; extiende el 091 P4 a `IngresoPuntual`) |

@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(documentos): Finko lee el extracto del banco · 2026-12-21
+
+[ADR 264](DECISIONS/264-leer-el-extracto-del-banco.md) (saca HF.4d de NUBE.4 y extiende el 091 P4 a `IngresoPuntual`); ficha [`contexto/documentos.md`](contexto/documentos.md). SW v1027. Pedido directo.
+
+- "Elegir imagen o PDF" reconoce el extracto: lista cada movimiento con su fecha, nombre corto, categoría y valor, y dice si todos cuadran con los saldos del banco.
+- Vienen marcadas las compras, los costos y lo que entró; las cuotas, transferencias, ahorro y lo ya anotado (mismo valor, a un día o menos) no. "Agregar" no mueve el saldo de la cuenta y el aviso ofrece Deshacer.
+- `filasDeTextoPdf()` conserva la `x` de cada trozo y el PDF con texto se lee hasta 40 páginas.
+- Fuera: PDF con contraseña, Excel o CSV del banco, extracto de tarjeta de crédito y ajustar el saldo al del extracto.
+
 ### feat(gastos): el negocio, arriba en la factura del gasto · 2026-12-21
 
 [ADR 263](DECISIONS/263-el-negocio-arriba-en-la-factura.md) (extiende el 258); fichas [`contexto/gastos-registro.md`](contexto/gastos-registro.md) y [`contexto/documentos.md`](contexto/documentos.md). SW v1026. Pedido directo.
