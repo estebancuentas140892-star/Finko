@@ -5350,6 +5350,48 @@ button.chip--gastos.chip--active {
 }
 .escaner__apartado .icon { flex: none; color: var(--fk-accent); }
 
+/* ADR 256 D2: la franja de lo dicho bajo el título de la factura: lo que
+   dijiste en una línea, "Cambiar" despliega "¿Va en otro lado?" y "Decirlo
+   otra vez". Un solo formulario: la colilla no vuelve. */
+.dicho-franja {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fk-space-2);
+  padding: 0 var(--fk-space-4) var(--fk-space-2);
+}
+.dicho-franja__mas { border-radius: var(--fk-radius-md); background: var(--fk-accent-subtle); }
+.dicho-franja__fila {
+  display: flex;
+  align-items: center;
+  gap: var(--fk-space-2);
+  min-height: 44px;
+  padding: var(--fk-space-1) var(--fk-space-3);
+  list-style: none;
+  cursor: pointer;
+  font-size: var(--fk-text-sm);
+  color: var(--fk-text-primary);
+}
+.dicho-franja__fila::-webkit-details-marker { display: none; }
+.dicho-franja__ico { flex: none; color: var(--fk-accent); }
+.dicho-franja__q {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fk-text-secondary);
+}
+.dicho-franja__cambiar { flex: none; font-weight: var(--fk-font-semibold); color: var(--fk-accent); }
+.dicho-franja__mas[open] .dicho-franja__q { white-space: normal; }
+.dicho-franja__cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fk-space-2);
+  padding: 0 var(--fk-space-3) var(--fk-space-3);
+}
+.dicho-franja__t { margin: 0; font-size: var(--fk-text-sm); font-weight: var(--fk-font-semibold); color: var(--fk-text-primary); }
+.dicho-franja__otra { align-self: stretch; }
+
 .escaner__otro-lado {
   align-self: stretch;
   padding-top: var(--fk-space-3);
