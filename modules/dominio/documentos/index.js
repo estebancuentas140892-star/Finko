@@ -358,7 +358,7 @@ const _puedeLeerCopiado = () => typeof navigator !== 'undefined' && typeof navig
 /** Estado "pegar", con el recuadro listo para recibir el mensaje. */
 function _pintarPegar({ texto = '', aviso = '', foco = true } = {}) {
   _cancelar();
-  _titulo('Un mensaje del banco');
+  _titulo('Un mensaje que te llegó');
   _pintar(htmlPegarMensaje({ texto, aviso, portapapeles: _puedeLeerCopiado() }), { foco: false });
   if (foco) _cuerpo()?.querySelector('#escaner-mensaje')?.focus();
 }
@@ -378,7 +378,7 @@ async function _pegarCopiado() {
   try {
     const texto = await navigator.clipboard.readText();
     if (!texto?.trim()) {
-      _pintarPegar({ aviso: 'No hay nada copiado. Copia el mensaje del banco y vuelve a intentarlo.' });
+      _pintarPegar({ aviso: 'No hay nada copiado. Copia el mensaje y vuelve a intentarlo.' });
       return;
     }
     await _leerTexto(texto);
@@ -395,12 +395,12 @@ async function _pegarCopiado() {
 async function _leerTexto(texto) {
   const limpio = String(texto ?? '').trim();
   if (!limpio) {
-    _pintarPegar({ aviso: 'Pega el mensaje del banco en el recuadro.' });
+    _pintarPegar({ aviso: 'Pega el mensaje en el recuadro.' });
     return;
   }
   _cancelar();
   const turno = _turno;
-  _titulo('Un mensaje del banco');
+  _titulo('Un mensaje que te llegó');
   try {
     const [logica, mensajes] = await Promise.all([_cargarLogica(), _cargarMensajes()]);
     if (turno !== _turno) return;

@@ -1,6 +1,6 @@
 # Ficha de contexto: el lector de documentos (escanear recibos)
 
-> Revisado: 2026-12-20 (de lo dicho a la factura en un paso).
+> Revisado: 2026-12-21 (el mensaje de cualquier empresa).
 
 > Leer recibos, facturas y comprobantes en el teléfono para registrar movimientos sin escribirlos ([ADR 228](../DECISIONS/228-lector-de-documentos-en-el-telefono.md)). Reglas de uso en [`README.md`](README.md).
 >
@@ -100,7 +100,7 @@
 
 - **Objetivo**          : anotar el pago que avisa el banco (SMS, correo o notificación) sin escribir el monto: la persona pega o comparte el mensaje y Finko propone el gasto, el ingreso, el abono o el pago del fijo ([ADR 231](../DECISIONS/231-los-pagos-que-avisa-tu-banco.md)). Nada se lee en segundo plano y el texto no se guarda.
 - **Estado actual**     : aplicado (MEJ.4 y MEJ.4b). Pegar en todos los teléfonos; "Compartir con Finko" solo en Android con la app instalada (iPhone no tiene `share_target`).
-- **Verificado contra** : commit de MEJ.4b (2026-12-18).
+- **Verificado contra** : commit del ADR 255 (2026-12-21). Antes: MEJ.4b.
 
 **Dónde vive**
 
@@ -127,7 +127,7 @@
 
 **Cambios pendientes**: afinar las reglas con más mensajes reales con los datos tapados; con dos cuentas del mismo banco, elegirla por los últimos dígitos (las cuentas no los guardan); el abono y el pago del fijo no reciben la cuenta; Atajos de iPhone, solo si Esteban los pide (ADR 231, alternativas).
 
-**Cambios realizados**: 2026-12-18 MEJ.4 (`bc15a43`): pegar y compartir el mensaje del banco. 2026-12-18 MEJ.4b: el comercio de cualquier banco y la cuenta del banco que escribe (detalle en CHANGELOG).
+**Cambios realizados**: 2026-12-18 MEJ.4 (`bc15a43`): pegar y compartir el mensaje del banco. 2026-12-18 MEJ.4b: el comercio de cualquier banco y la cuenta del banco que escribe (detalle en CHANGELOG). 2026-12-21 ([ADR 255](../DECISIONS/255-el-mensaje-de-cualquier-empresa.md)): "Un mensaje que te llegó" de cualquier empresa; la que lo manda es quien cobra (`empresaDicha()`).
 
 ---
 
