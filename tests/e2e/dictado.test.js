@@ -99,6 +99,23 @@ test.describe('Cuéntale a Finko (ADR 242)', () => {
     expect((await leerEstado(page)).gastos).toHaveLength(0);
   });
 
+  test('cambiar el valor desde la factura vuelve a ella, sin preguntar otra vez la categoría (ADR 256 D3)', async ({ page }) => {
+    await abrirDictado(page);
+    await page.fill('#escaner-dictado', DICHO);
+    await page.click('#modal-escaner [data-escaner-form-dictado] [type="submit"]');
+    const form = page.locator('#modal-gasto[data-open] #form-gasto');
+    await expect(form).toHaveAttribute('data-etapa-actual', 'revisar');
+    await form.locator('[data-gasto-ir="monto"]').first().click();
+    await expect(form).toHaveAttribute('data-etapa-actual', 'monto');
+    await form.locator('[name="monto"]').fill('95.000');
+    await form.locator('[data-etapa="monto"] [data-gasto-seguir]').click();
+    await expect(form).toHaveAttribute('data-etapa-actual', 'revisar');
+    await expect(form.locator('[name="categoria"]:checked')).toHaveValue('Mercado');
+    await form.locator('[type="submit"]').click();
+    await expect.poll(async () => (await leerEstado(page)).gastos.length).toBe(1);
+    expect((await leerEstado(page)).gastos[0]).toMatchObject({ monto: 95000, categoria: 'Mercado' });
+  });
+
   test('"Hablar": lo oído llega al recuadro y se lee al terminar', async ({ page }) => {
     await page.addInitScript(() => {
       // Chrome trae su propio reconocimiento: se cambia por uno que no oye.
