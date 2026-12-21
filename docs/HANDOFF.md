@@ -28,6 +28,9 @@
 **La cuenta que cambia cada mes deja su valor nuevo - 2026-12-21**
 Pagar la luz, el internet o el celular desde su factura deja el fijo con el valor nuevo, con "antes y ahora" y Deshacer ([ADR 257](DECISIONS/257-la-cuenta-que-cambia-deja-su-valor-nuevo.md)). SW v1017.
 
+**Un solo formulario - 2026-12-21**
+Cerrar la factura de lo dicho ya no trae la colilla, y cambiar un dato de la factura del gasto ya no repite el formulario; lo dicho, "¿Va en otro lado?" y "Decirlo otra vez" van en una franja arriba de la factura ([ADR 256](DECISIONS/256-un-solo-formulario-al-hablar.md)). SW v1016.
+
 **El mensaje de cualquier empresa - 2026-12-21**
 "Un mensaje que te llegó" lee el SMS de tu banco, Claro, EPM u otra empresa, y toma la empresa como quien cobra ([ADR 255](DECISIONS/255-el-mensaje-de-cualquier-empresa.md)). SW v1013.
 
@@ -36,9 +39,6 @@ Debajo de cada casilla opcional, una frase de para qué es; "Se cobra solo a" y 
 
 **Finko llena y la persona corrige - 2026-12-20**
 El ingreso fijo y la deuda dichos salen completos (quincena = 15 y 30, sueldo el 30, cuota calculada, "Cuando pueda") y abren la factura lista ([ADR 253](DECISIONS/253-finko-llena-y-la-persona-corrige.md)). SW v1011.
-
-**Pausar un gasto fijo sin fechas - 2026-12-20**
-El fijo nuevo no pide fechas; "Pausar", "Ya no lo pago" y "Reanudar" van en un toque, y "cada quincena" dicho es el 15 sin preguntar ([ADR 252](DECISIONS/252-pausar-un-fijo-sin-fechas.md)). SW v1010.
 
 ---
 
