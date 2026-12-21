@@ -713,8 +713,18 @@ export function montarFormGastoTelefono(form, { titulo, etapa = 'monto' }) {
   let puntero = 'mouse';
   form.addEventListener('pointerdown', (e) => { puntero = e.pointerType || 'mouse'; }, true);
   const temprano = (e) => enPapel && e.detail > 0 && puntero !== 'mouse' && performance.now() - pantallaDesde < GRACIA_MS;
+  /**
+   * ADR 256 D3: un dato tocado en la factura se cambia solo: el valor vuelve a
+   * ella sin pasar por la categoría, y la misma categoría no vuelve a
+   * preguntar en qué fue. Otra categoría sí pide su detalle, que va con ella.
+   */
+  let corrige = false;
+  let categoriaAntes = '';
+  const pideDetalle = (cat = categoria()) => necesitaDetalle(cat) && !(corrige && cat === categoriaAntes);
+
   const irA = (etapa, { foco = true } = {}) => {
     if (!etapas.includes(etapa)) return;
+    if (etapa === 'revisar') corrige = false;
     esToque.nuevaPantalla();
     pantallaDesde = performance.now();
     actual = etapa;
@@ -751,7 +761,7 @@ export function montarFormGastoTelefono(form, { titulo, etapa = 'monto' }) {
     // Desde el monto se pasa por la categoría (se puede cambiar; tocar la
     // misma teja sigue). Un pago de compromiso no tiene esa etapa. GAS.20g
     // (ADR 209 D13): en la ficha se cambió solo la cifra: vuelve al papel.
-    irA(tieneCategoria && !esFicha ? 'categoria' : 'revisar');
+    irA(tieneCategoria && !esFicha && !corrige ? 'categoria' : 'revisar');
   };
 
   const seguirDesdeCategoria = () => {
@@ -765,7 +775,7 @@ export function montarFormGastoTelefono(form, { titulo, etapa = 'monto' }) {
       mostrarErroresForm(form, ['Elige en qué fue el gasto.']);
       return;
     }
-    irA(necesitaDetalle() ? 'detalle' : 'revisar');
+    irA(pideDetalle() ? 'detalle' : 'revisar');
   };
 
   // GAS.5c: con Enter, o al volver a tocar lo ya elegido. La pregunta, si
@@ -813,6 +823,9 @@ export function montarFormGastoTelefono(form, { titulo, etapa = 'monto' }) {
     }
     const ir = e.target.closest('[data-gasto-ir]');
     if (ir) {
+      // ADR 256 D3: tocado desde la factura, cambiar ese dato vuelve a ella.
+      corrige = actual === 'revisar';
+      categoriaAntes = categoria();
       irA(ir.dataset.gastoIr);
       return;
     }
@@ -832,7 +845,7 @@ export function montarFormGastoTelefono(form, { titulo, etapa = 'monto' }) {
     // elegida. Con el teclado se elige y se sigue con Enter (ui/toque.js).
     const radio = e.target.closest('input[name="categoria"]');
     if (radio && esToque(e, radio) && radio.value !== CATEGORIA_NUEVA_VALUE && actual === 'categoria') {
-      irA(necesitaDetalle(radio.value) ? 'detalle' : 'revisar');
+      irA(pideDetalle(radio.value) ? 'detalle' : 'revisar');
       return;
     }
     // GAS.5c: en "¿En qué fue?", una opción que no pide la pregunta avanza;

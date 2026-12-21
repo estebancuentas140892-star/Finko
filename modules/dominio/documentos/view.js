@@ -1468,6 +1468,35 @@ export function htmlResultadoDictado({ texto, interpretacion, propuesta = null, 
     </div>`;
 }
 
+/**
+ * ADR 256 D2: la franja bajo el título de la factura de lo dicho. Lleva lo
+ * que antes solo tenía la colilla: lo que dijiste, el aviso si lo hay y,
+ * plegados, "¿Va en otro lado?" (los mismos botones de la colilla) y
+ * "Decirlo otra vez". Así hay un solo formulario: la factura.
+ * @param {{ texto: string, avisos?: string, destinos?: string }} d `avisos`
+ *   y `destinos`: el HTML ya armado de la colilla (`.escaner__avisos`,
+ *   `.escaner__destinos`).
+ * @returns {string}
+ */
+export function htmlFranjaDicho({ texto, avisos = '', destinos = '' }) {
+  const dicho = String(texto ?? '').trim();
+  return `
+      <div class="dicho-franja" data-dicho-franja>
+        <details class="dicho-franja__mas">
+          <summary class="dicho-franja__fila">
+            ${icon('micro', 'icon dicho-franja__ico')}<q class="dicho-franja__q">${esc(dicho || 'Lo que dijiste')}</q>
+            <span class="dicho-franja__cambiar">Cambiar</span>
+          </summary>
+          <div class="dicho-franja__cuerpo">
+            <p class="dicho-franja__t">¿Va en otro lado?</p>${destinos}
+            <button class="btn btn-secondary dicho-franja__otra" type="button" data-action="escanear-dictar">
+              ${icon('micro')}<span>Decirlo otra vez</span>
+            </button>
+          </div>
+        </details>${avisos}
+      </div>`;
+}
+
 /** Sin el análisis (una prueba vieja), los apartados de siempre: gasto, fijo y deuda, o el ingreso. */
 function _otrosSinAnalisis(elegido, { fijos = 0, deudas = 0 }) {
   return ['gasto', 'pago-fijo', 'abono', 'ingreso'].filter(a => a !== elegido
