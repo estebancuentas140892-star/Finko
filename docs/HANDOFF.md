@@ -25,6 +25,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**Ajustes con el diseño nuevo - 2026-12-21**
+En el teléfono, Ajustes en cuatro grupos con tarjeta de nombre y nivel, Valores al día para leer y Borrar todo aparte ([ADR 267](DECISIONS/267-ajustes-con-el-diseno-nuevo.md)). SW v1031.
+
 **Ajustes, solo lo que sirve - 2026-12-21**
 Ajustes pasa a 11 filas: sin apariencia, letra, atajos ni CSV; centavos e Impuestos desde Intermedio; actualizar en Acerca de ([ADR 265](DECISIONS/265-ajustes-solo-lo-que-sirve.md)). SW v1028.
 
@@ -36,11 +39,6 @@ La factura del gasto dice arriba el negocio, la entidad o la empresa; el recibo 
 
 **Ajustes sin cómo recibes tus ingresos - 2026-12-21**
 Tu perfil queda con el nombre; la situación ya guardada se conserva para Renta ([ADR 262](DECISIONS/262-ajustes-sin-como-recibes-tus-ingresos.md)). SW v1025.
-
-**Reservas para lo que no tienes presente - 2026-12-21**
-Reservas se explica con el aseo personal, la ropa y los regalos, y esas plantillas salen primero ([ADR 261](DECISIONS/261-reservas-para-lo-que-no-tienes-presente.md)). SW v1024.
-
----
 
 ## 3. Qué sigue
 

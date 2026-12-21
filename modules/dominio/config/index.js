@@ -125,6 +125,12 @@ async function _descargarRespaldo({ pedirPin = true } = {}) {
     save();
     const sello = document.getElementById('config-ultimo-respaldo');
     if (sello) sello.textContent = textoUltimoRespaldo(fecha).replace(/\.$/, '');
+    // ADR 267: en el teléfono la línea de "Guardar una copia" deja de avisar.
+    const linea = sello?.closest('.config-fila__estado--aviso');
+    if (linea) {
+      linea.classList.remove('config-fila__estado--aviso');
+      linea.querySelector(':scope > .icon')?.remove();
+    }
 
     announce('Datos exportados correctamente.');
     return true;
@@ -381,6 +387,17 @@ function _toggleCentavos(el) {
 }
 
 /**
+ * ADR 267: el lápiz de la tarjeta de arriba abre la mini-hoja del nombre, la
+ * que `ui/captura-telefono.js` arma con el formulario del perfil. Si todavía
+ * no está armada, el foco va al campo.
+ */
+function _editarNombre() {
+  const fila = document.querySelector('#form-perfil .ajustes-lista .recibo__fila');
+  if (fila) fila.click();
+  else document.getElementById('config-nombre')?.focus();
+}
+
+/**
  * NIV.1 (ADR 230 D4): "Cómo ves Finko". Toda la app se repinta con el nivel
  * nuevo; el foco vuelve al radio elegido, que el repintado recrea.
  * @param {HTMLInputElement} el - el radio del nivel
@@ -390,7 +407,7 @@ function _elegirNivel(el) {
   if (!elegirNivel(nivel)) return;
   renderAll();
   _repintarPanel();
-  document.querySelector(`#panel-config .config-nivel__radio[value="${nivel}"]`)?.focus();
+  document.querySelector(`#panel-config [data-action="config-nivel"][value="${nivel}"]`)?.focus();
   announce(`Ahora ves Finko en nivel ${datosNivel(nivel).nombre}.`);
 }
 
@@ -612,6 +629,13 @@ function _inyectarPanel() {
     if (nombre) S.perfil.nombre = nombre;
 
     save();
+    // ADR 267: en el teléfono, la tarjeta de arriba dice el nombre y su inicial.
+    if (nombre) {
+      const titulo = panel.querySelector('.config-yo__nombre');
+      const inicial = panel.querySelector('.config-yo__inicial');
+      if (titulo) titulo.textContent = nombre;
+      if (inicial) inicial.textContent = nombre.charAt(0).toUpperCase();
+    }
     _confirmarGuardado('config-perfil-ok');
     announce('Perfil actualizado.');
   });
@@ -713,6 +737,9 @@ async function _buscarActualizacion() {
 
   if (boton) boton.disabled = false;
   _estadoActualizacion(_COPY_ACTUALIZACION[resultado]);
+  // ADR 267: en el teléfono "Reparar la app" sale solo cuando hace falta.
+  const reparar = document.getElementById('config-reparar-btn');
+  if (reparar) reparar.hidden = false;
 }
 
 /**
@@ -848,6 +875,7 @@ export function initConfig() {
   registrarAccion('buscar-actualizacion', _buscarActualizacion);
   registrarAccion('reparar-app',          _repararApp);
   registrarAccion('config-fila',          alternarFila);
+  registrarAccion('config-nombre',        _editarNombre);
   _wireLegalLinks();
 
   // El panel se inyecta la primera vez que la sección está activa.
@@ -881,7 +909,7 @@ export function initConfig() {
   // recargar (antes seguía con el de ayer hasta volver a entrar).
   // Solo esas filas: rehacer Ajustes borraría lo que se esté escribiendo.
   EventBus.on('indicadores:actualizados', () => {
-    const valores = document.querySelector('.config-section--tasas .config-info--valores');
+    const valores = document.querySelector('.config-section--tasas .config-info--valores, .config-valores__lista');
     if (valores) valores.innerHTML = htmlValoresAlDia();
   });
   EventBus.on('storage:cuota', ({ nivel }) => {
