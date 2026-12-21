@@ -34,7 +34,7 @@ async function abrirPegar(page, estado = estadoBase({ cuentas: [CUENTA] })) {
   await page.click('.nav-item--registrar');
   await page.click('.registrar__tile[data-kind="mensaje"]');
   await expect(page.locator('#modal-escaner[data-open]')).toHaveCount(1);
-  await expect(page.locator('#modal-escaner-title')).toHaveText('Un mensaje del banco');
+  await expect(page.locator('#modal-escaner-title')).toHaveText('Un mensaje que te llegó');
   await expect(page.locator('#modal-escaner [data-escaner-estado="pegar"]')).toBeVisible();
 }
 

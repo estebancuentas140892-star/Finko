@@ -358,7 +358,7 @@ const _puedeLeerCopiado = () => typeof navigator !== 'undefined' && typeof navig
 /** Estado "pegar", con el recuadro listo para recibir el mensaje. */
 function _pintarPegar({ texto = '', aviso = '', foco = true } = {}) {
   _cancelar();
-  _titulo('Un mensaje del banco');
+  _titulo('Un mensaje que te llegó');
   _pintar(htmlPegarMensaje({ texto, aviso, portapapeles: _puedeLeerCopiado() }), { foco: false });
   if (foco) _cuerpo()?.querySelector('#escaner-mensaje')?.focus();
 }
@@ -378,7 +378,7 @@ async function _pegarCopiado() {
   try {
     const texto = await navigator.clipboard.readText();
     if (!texto?.trim()) {
-      _pintarPegar({ aviso: 'No hay nada copiado. Copia el mensaje del banco y vuelve a intentarlo.' });
+      _pintarPegar({ aviso: 'No hay nada copiado. Copia el mensaje y vuelve a intentarlo.' });
       return;
     }
     await _leerTexto(texto);
@@ -395,12 +395,12 @@ async function _pegarCopiado() {
 async function _leerTexto(texto) {
   const limpio = String(texto ?? '').trim();
   if (!limpio) {
-    _pintarPegar({ aviso: 'Pega el mensaje del banco en el recuadro.' });
+    _pintarPegar({ aviso: 'Pega el mensaje en el recuadro.' });
     return;
   }
   _cancelar();
   const turno = _turno;
-  _titulo('Un mensaje del banco');
+  _titulo('Un mensaje que te llegó');
   try {
     const [logica, mensajes] = await Promise.all([_cargarLogica(), _cargarMensajes()]);
     if (turno !== _turno) return;
@@ -821,13 +821,13 @@ function _volverADictar() {
 
 /** Qué decir cuando el micrófono del navegador falla. */
 const _AVISO_VOZ = {
-  'not-allowed': 'Finko no tiene permiso para usar el micrófono. Actívalo en los permisos del sitio (el candado junto a la dirección) o, si instalaste Finko, en los permisos de la app. Mientras, usa el micrófono del teclado.',
+  'not-allowed': 'Finko no tiene permiso para el micrófono. Actívalo en los permisos del sitio o de la app. Mientras, usa el micrófono del teclado.',
   'service-not-allowed': 'Tu teléfono no dejó usar el micrófono aquí. Toca el recuadro y usa el micrófono del teclado.',
   'no-speech': 'No te escuché. Toca "Hablar" y cuéntalo otra vez.',
   'audio-capture': 'No encontré un micrófono. Escríbelo en el recuadro.',
   network: 'Para escucharte, tu teléfono necesita internet. Escríbelo o usa el micrófono del teclado.',
   'no-arranca': 'No pude abrir el micrófono. Toca "Hablar" otra vez o usa el micrófono del teclado.',
-  'voz-negada': 'El micrófono tiene permiso, pero el teléfono no dejó escuchar aquí. Cierra Finko, ábrelo otra vez y prueba. Mientras, usa el micrófono del teclado.',
+  'voz-negada': 'El teléfono no dejó escuchar. Cierra Finko y ábrelo otra vez. Mientras, usa el micrófono del teclado.',
 };
 
 /**
@@ -941,7 +941,7 @@ function _alternarEscucha(_el, { reintento = false } = {}) {
 async function _leerDictado(texto) {
   const limpio = String(texto ?? '').trim();
   if (!limpio) {
-    _pintarDictar({ aviso: 'Cuéntale a Finko en el recuadro qué pasó con tu dinero.' });
+    _pintarDictar({ aviso: 'Cuéntale en el recuadro qué pasó.' });
     return;
   }
   _cancelar();

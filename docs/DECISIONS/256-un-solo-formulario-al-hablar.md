@@ -1,6 +1,6 @@
 # ADR 256 - Un solo formulario: la colilla no vuelve y cambiar un dato de la factura cambia solo ese
 
-**Estado:** Aceptada y aplicada (2026-12-21, SW v1014).
+**Estado:** Aceptada y aplicada (2026-12-21, SW v1016).
 **Fecha:** 2026-12-21
 **Autores:** pedido de la persona dueña del proyecto ("se están abriendo dos formularios cuando hablo, quedó el anterior y el que tú creaste, organiza para que solo aparezca uno y mira qué tiene cada uno para que lo agreguemos al que tiene el diseño tipo factura"; "cuando le doy a una casilla en la factura para modificar la información y la modifico inmediatamente me vuelve a salir todo el apartado del formulario a llenar, quiero que cada que modifique un campo solo afecte a este"); Claude Opus 5.5 (revisión e implementación).
 **Relación:** **Supera** el [ADR 248](248-de-lo-dicho-a-la-factura-en-un-paso.md) D2 (cerrar la factura sin guardar devolvía la colilla) y la excepción de D1 (con un aviso, la colilla se quedaba a la vista). **Conserva** el ADR 248 D1 y D3 y el [ADR 243](243-cuentale-a-finko-en-cada-apartado.md) (Finko decide el apartado y la persona puede elegir otro). No toca el ADN ni el modelo: sin migración.

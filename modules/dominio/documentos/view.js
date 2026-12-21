@@ -398,7 +398,7 @@ export function htmlInicioEscaner({ descargado, guardados = 0 }) {
           ${icon('doc')}<span>Elegir imagen o PDF</span>
         </button>
         <button class="btn btn-ghost escaner__boton" type="button" data-action="escanear-pegar">
-          ${icon('nota')}<span>Pegar un mensaje del banco</span>
+          ${icon('nota')}<span>Pegar un mensaje que te llegó</span>
         </button>
       </div>
       <div class="escaner__acciones" data-escaner-guardados${guardados > 0 ? `>${htmlBotonDocumentos(guardados)}` : ' hidden>'}</div>${primeraVez}
@@ -959,9 +959,9 @@ export function htmlErrorEscaner(codigo) {
 export function htmlPegarMensaje({ texto = '', aviso = '', portapapeles = false } = {}) {
   return `
     <div class="escaner escaner--pegar" data-escaner-estado="pegar">
-      <p class="escaner__lead">Copia el mensaje que te mandó el banco (el SMS, el correo o la notificación) y pégalo aquí. Un mensaje completo, sin recortar, se lee mejor.</p>
+      <p class="escaner__lead">Pega el SMS o el correo de tu banco, Claro, EPM u otra empresa.</p>
       <form class="escaner__mensaje" data-escaner-form-mensaje novalidate>
-        <label class="sr-only" for="escaner-mensaje">Mensaje del banco</label>
+        <label class="sr-only" for="escaner-mensaje">Mensaje que te llegó</label>
         <textarea id="escaner-mensaje" name="mensaje" class="input escaner__recuadro" rows="5" maxlength="2000"
                   placeholder="Ej. Compraste $45.900 en Éxito con tu tarjeta *1234">${esc(texto)}</textarea>
         ${aviso ? `<p class="escaner__nota" data-escaner-aviso-pegar role="status">${esc(aviso)}</p>` : ''}
@@ -1020,7 +1020,7 @@ export function htmlResultadoMensaje({ texto, interpretacion, propuesta = null, 
     cabeza = `
       <div class="escaner__tino">${htmlTinoSol('pensando', { tamano: 80 })}</div>
       <p class="escaner__lead"><strong>No encontré un pago en este mensaje</strong></p>
-      <p class="escaner__nota">Revisa que sea el mensaje del banco que trae el valor, o anótalo a mano.</p>`;
+      <p class="escaner__nota">Revisa que sea el mensaje que trae el valor, o anótalo a mano.</p>`;
   } else {
     const otraMoneda = interp.moneda && interp.moneda !== 'COP';
     cabeza = `${interp.sentido === 'entra' ? `
@@ -1043,7 +1043,7 @@ export function htmlResultadoMensaje({ texto, interpretacion, propuesta = null, 
     <div class="escaner escaner--resultado escaner--mensaje" data-escaner-estado="resultado" data-fuente="mensaje" data-tipo="${esc(interp?.tipo ?? '')}" data-sentido="${esc(interp?.sentido ?? '')}">
       ${cabeza}${aviso}
       <details class="escaner__texto"${hallado ? '' : ' open'}>
-        <summary>Mensaje del banco</summary>
+        <summary>El mensaje que pegaste</summary>
         <pre class="escaner__pre" tabindex="0">${esc(String(texto ?? '').trim() || 'Sin texto')}</pre>
       </details>
       <div class="escaner__acciones">${destinos}
@@ -1064,43 +1064,43 @@ export function htmlResultadoMensaje({ texto, interpretacion, propuesta = null, 
 export const DICTAR_SEGUN = Object.freeze({
   '': {
     titulo: 'Registrar un gasto',
-    lead: 'Cuéntale a Finko qué pasó con tu dinero: cuánto, en qué y cuándo. Finko lo pone en su lugar y arma la colilla para que la revises.',
+    lead: 'Cuéntale cuánto gastaste, en qué y cuándo.',
     ejemplo: 'Toca "Hablar" y di, por ejemplo:\n"Ayer gasté 120.000 pesos en el supermercado"',
     rotulo: 'Lo que gastaste',
   },
   fijo: {
     titulo: 'Nuevo gasto fijo',
-    lead: 'Cuéntale a Finko qué pagas, cuánto y cada cuánto. Finko arma el gasto fijo para que lo revises.',
+    lead: 'Cuéntale qué pagas, cuánto y cada cuánto.',
     ejemplo: 'Toca "Hablar" y di, por ejemplo:\n"Pago Netflix 45.000 pesos cada mes, el 15"',
     rotulo: 'Tu gasto fijo',
   },
   porpagar: {
     titulo: 'Agregar a Por pagar',
-    lead: 'Cuéntale a Finko qué pagas cada mes o qué debes: cuánto, a quién y cuándo. Finko lo pone en su lugar y lo arma para que lo revises.',
+    lead: 'Cuéntale qué pagas o debes, cuánto y cuándo.',
     ejemplo: 'Toca "Hablar" y di, por ejemplo:\n"Pago 1.200.000 de arriendo el 5 de cada mes"',
     rotulo: 'Lo que pagas o debes',
   },
   deuda: {
     titulo: 'Nueva deuda',
-    lead: 'Cuéntale a Finko con quién es, cuánto debes y cuánto pagas. Finko arma la deuda para que la revises.',
+    lead: 'Cuéntale con quién es, cuánto debes y cuánto pagas.',
     ejemplo: 'Toca "Hablar" y di, por ejemplo:\n"Le debo 2 millones a Bancolombia y pago 200.000 el 5 de cada mes"',
     rotulo: 'Tu deuda',
   },
   'deuda-entidad': {
     titulo: 'Deuda con una entidad',
-    lead: 'Cuéntale a Finko con qué entidad es, cuánto debes y cuánto pagas. Finko arma la deuda para que la revises.',
+    lead: 'Cuéntale la entidad, cuánto debes y cuánto pagas.',
     ejemplo: 'Toca "Hablar" y di, por ejemplo:\n"Le debo 2 millones a Bancolombia y pago 200.000 el 5 de cada mes"',
     rotulo: 'Tu deuda',
   },
   'deuda-personal': {
     titulo: 'Deuda con una persona',
-    lead: 'Cuéntale a Finko a quién le debes, cuánto y cómo le vas a pagar. Finko arma la deuda para que la revises.',
+    lead: 'Cuéntale a quién le debes, cuánto y cómo le pagas.',
     ejemplo: 'Toca "Hablar" y di, por ejemplo:\n"Le debo 500.000 a mi mamá y le pago 100.000 cada mes"',
     rotulo: 'Tu deuda',
   },
   ingreso: {
     titulo: 'Nuevo ingreso',
-    lead: 'Cuéntale a Finko qué te pagan, cuánto y cuándo. Finko arma el ingreso para que lo revises.',
+    lead: 'Cuéntale qué te pagan, cuánto y cuándo.',
     ejemplo: 'Toca "Hablar" y di, por ejemplo:\n"Me pagan el sueldo de 3 millones cada 30"',
     rotulo: 'Tu ingreso',
   },
@@ -1183,7 +1183,7 @@ export function htmlDictar({ texto = '', aviso = '', microfono = false, escuchan
                   placeholder="${esc(ejemplo)}">${esc(texto)}</textarea>
         <p class="escaner__nota" data-escaner-estado-voz role="status">${esc(aviso || (escuchando ? 'Te escucho…' : ''))}</p>
         <button class="btn btn-primary escaner__boton" type="submit" data-escaner-listo${texto.trim() ? '' : ' hidden'}>${icon('check')}<span>Listo</span></button>${microfono ? '' : `
-        <p class="escaner__nota">Toca el recuadro y usa el micrófono de tu teclado para dictarlo.</p>`}
+        <p class="escaner__nota">O dicta con el micrófono de tu teclado.</p>`}
       </form>
       <div class="escaner__acciones">${hablar}
         <button class="btn ${microfono ? 'btn-secondary' : 'btn-primary'} escaner__boton" type="button" data-action="dictar-escanear">

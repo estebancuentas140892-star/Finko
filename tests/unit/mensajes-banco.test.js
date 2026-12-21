@@ -77,7 +77,7 @@ describe('interpretarMensaje(): lo que sale', () => {
   it('un pago "a" una empresa es como una compra "en" ella', () => {
     const i = leer('Bancolombia: Pagaste $120.000 a EPM por PSE desde tu cuenta *1234 el 16/12/2026.');
     expect(i).toMatchObject({ tipo: 'recibo', sentido: 'sale' });
-    expect(i.establecimiento.valor).toBe('Epm');
+    expect(i.establecimiento.valor).toBe('EPM'); // ADR 255: el nombre de la empresa, como lo escribe ella.
     expect(i.medioPago.valor).toBe('pse');
   });
 
@@ -258,6 +258,29 @@ describe('el comercio en el mensaje de cualquier banco', () => {
   });
 });
 
+describe('ADR 255: el mensaje de cualquier empresa, no solo del banco', () => {
+  it('Claro, EPM y Tigo: la empresa que lo manda es quien cobra', () => {
+    const lee = (texto) => interpretarMensaje({ texto, hoy: '2026-12-21' });
+    expect(lee('Claro: Tu factura de diciembre por $85.900 vence el 20/12/2026. Paga en claro.com.co'))
+      .toMatchObject({ total: { valor: 85_900 }, establecimiento: { valor: 'Claro' }, marcaId: 'claro' });
+    expect(lee('EPM te informa: el valor de tu factura es $187.450, fecha limite de pago 15/01/2027'))
+      .toMatchObject({ total: { valor: 187_450 }, establecimiento: { valor: 'EPM' }, marcaId: 'epm' });
+    expect(lee('Tigo: recibimos tu pago por $65.000. Gracias'))
+      .toMatchObject({ total: { valor: 65_000 }, establecimiento: { valor: 'Tigo' }, marcaId: 'tigo' });
+  });
+
+  it('el mensaje del banco sigue diciendo el comercio, no una empresa de servicios', () => {
+    const i = interpretarMensaje({ texto: 'Bancolombia: Compraste $45.000 en EXITO con tu T.Deb *1234 el 20/12/2026 a las 10:31', hoy: '2026-12-21' });
+    expect(i.establecimiento.valor).toBe('Exito');
+    expect(i.marcaId).toBeNull();
+  });
+
+  it('la hoja no habla solo del banco', () => {
+    expect(htmlPegarMensaje()).toContain('de tu banco, Claro, EPM u otra empresa');
+    expect(htmlInicioEscaner({}) ?? '').not.toContain('mensaje del banco');
+  });
+});
+
 describe('cuentaDelMensaje(): de qué cuenta salió el dinero', () => {
   const BOGOTA = { id: 'bb', banco: 'Banco de Bogotá', activa: true };
   const BC = { id: 'bc', banco: 'Bancolombia', activa: true };
@@ -320,7 +343,7 @@ describe('el camino entero: del mensaje al formulario, sin guardar nada', () => 
     tocar(boton);
     const hoja = document.getElementById('modal-escaner');
     expect(hoja.hasAttribute('data-open')).toBe(true);
-    expect(document.getElementById('modal-escaner-title').textContent).toBe('Un mensaje del banco');
+    expect(document.getElementById('modal-escaner-title').textContent).toBe('Un mensaje que te llegó');
     hoja.querySelector('#escaner-mensaje').value = 'Bancolombia: Compraste $45.900 en EXITO el 16/12/2026';
     hoja.querySelector('[data-escaner-form-mensaje]').dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
     await vi.waitFor(() => expect(hoja.querySelector('[data-target-action="nuevo-gasto"]')).not.toBeNull());
