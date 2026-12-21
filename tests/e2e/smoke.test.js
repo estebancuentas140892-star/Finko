@@ -1858,11 +1858,8 @@ test.describe('Gastos-Cuenta (integrado)', () => {
 });
 
 // ── SUITE 8: Tema ────────────────────────────────────────────────────────────
-// El toggle de tema vive solo en la sección Ajustes (#config), visible en
-// todos los tamaños de pantalla. TX.11 (2026-07-15): el <input type="checkbox">
-// real queda visualmente oculto dentro de `.toggle` (mismo componente que
-// D.14/Deudas y los chips de otros formularios); se clickea la etiqueta
-// visible (`label[for="toggle-tema"]`), que reenvía el click al input anidado.
+// ADR 265: el tema ya no vive en Ajustes; se cambia con el botón de la barra
+// de arriba (`.topbar__theme`), visible en todas las secciones.
 
 test.describe('Tema claro/oscuro', () => {
   test.beforeEach(async ({ page }) => {
@@ -1872,7 +1869,7 @@ test.describe('Tema claro/oscuro', () => {
   });
 
   test('toggle cambia la clase light-theme en el body', async ({ page }) => {
-    const label = page.locator('label[for="toggle-tema"]');
+    const label = page.locator('.topbar__theme');
 
     // Estado inicial: oscuro (body sin light-theme)
     await expect(page.locator('body')).not.toHaveClass(/light-theme/);
@@ -1887,7 +1884,7 @@ test.describe('Tema claro/oscuro', () => {
   });
 
   test('el tema persiste tras recarga', async ({ page }) => {
-    await page.locator('label[for="toggle-tema"]').click();
+    await page.locator('.topbar__theme').click();
     await expect(page.locator('body')).toHaveClass(/light-theme/);
 
     await page.reload();

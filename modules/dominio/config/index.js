@@ -18,6 +18,7 @@ import { registrarAccion } from '../../ui/actions.js';
 import { renderSmart, renderAll } from '../../infra/render.js';
 import { announce } from '../../infra/a11y.js';
 import { hoy, esc } from '../../infra/utils.js';
+import { APP_VERSION } from '../../core/constants.js';
 import { mdToHtml } from '../../infra/markdown.js';
 import { confirmar } from '../../ui/confirm.js';
 import { pedirPermiso } from '../../infra/notificaciones.js';
@@ -30,9 +31,7 @@ import {
 } from '../../infra/cripto-respaldo.js';
 import { pedirContrasenaRespaldo } from '../../ui/contrasena-respaldo.js';
 import { abrirModal } from '../../ui/modales.js';
-import { elegirLetra } from '../../ui/letra.js';
-import { renderPanelConfig, renderModalFiscal, desdeMiles, textoUltimoRespaldo, alternarFila, htmlResumenBorrado, htmlValoresAlDia, estadoApariencia } from './view.js';
-import { gastosACSV } from '../export/logic.js';
+import { renderPanelConfig, renderModalFiscal, desdeMiles, textoUltimoRespaldo, alternarFila, htmlResumenBorrado, htmlValoresAlDia } from './view.js';
 import { documentoLegalPorId, cargarDocumentoLegal, VERSION_LEGAL } from './legal.js';
 import { validarPin, crearBloqueo, verificarPin, limpiarFallos, candadoActivo } from './bloqueo.js';
 import { confirmarPin } from '../../ui/bloqueo-acceso.js';
@@ -40,9 +39,10 @@ import { mostrarErroresForm } from '../../infra/form-errors.js';
 import { mostrarToast } from '../../ui/toast.js';
 import { hayNinos } from '../../infra/perfiles.js';
 import { elegirNivel, datosNivel } from '../../infra/nivel.js';
+import { gastosACSV } from '../export/logic.js';
 import { initFamilia } from './familia.js';
-import { initNube } from './nube.js';
 import { initCategorias } from './categorias.js';
+import { initNube } from './nube.js';
 import { leerSesion } from '../../infra/nube.js';
 import { resumenParaBorrar, PALABRA_BORRAR_TODO } from './borrado.js';
 
@@ -409,31 +409,6 @@ function _toggleServiciosExternos(el) {
     : 'Finko ya no consulta tasas en internet. Usará la última guardada o la que escribas.');
 }
 
-/** @param {HTMLElement} el - el <input type="checkbox"> */
-function _toggleAtajos(el) {
-  if (!S.config) S.config = {};
-  S.config.atajosTeclado = el.checked;
-  save();
-  _repintarPanel();
-  announce(el.checked ? 'Atajos de teclado activados.' : 'Atajos de teclado desactivados.');
-}
-
-function _exportarGastosCSV() {
-  const csv = gastosACSV(S.gastos ?? [], S.cuentas ?? []);
-  if (!csv) {
-    announce('No hay gastos para exportar.', 'assertive');
-    return;
-  }
-  try {
-    descargarCSV(`finko-gastos-${hoy()}.csv`, csv);
-    const n = S.gastos?.length ?? 0;
-    announce(`${n} gasto${n === 1 ? '' : 's'} exportado${n === 1 ? '' : 's'} a CSV.`);
-  } catch (err) {
-    console.error('[config] exportarGastosCSV falló:', err);
-    announce('No se pudo exportar. Intenta de nuevo.', 'assertive');
-  }
-}
-
 /**
  * MEJ.6 (ADR 237): lleva los pagos al calendario del teléfono. Con el ojo o el
  * candado puestos, los eventos no llevan el valor (D4). En iPhone el archivo
@@ -658,6 +633,27 @@ function _inyectarPanel() {
   _pintarVersion();
 }
 
+/**
+ * Exportar los gastos a CSV. ADR 265: ya no tiene botón en Ajustes (el
+ * respaldo lleva todo); la acción y sus pruebas quedan hasta decidir si el
+ * CSV se borra del todo.
+ */
+function _exportarGastosCSV() {
+  const csv = gastosACSV(S.gastos ?? [], S.cuentas ?? []);
+  if (!csv) {
+    announce('No hay gastos para exportar.', 'assertive');
+    return;
+  }
+  try {
+    descargarCSV(`finko-gastos-${hoy()}.csv`, csv);
+    const n = S.gastos?.length ?? 0;
+    announce(`${n} gasto${n === 1 ? '' : 's'} exportado${n === 1 ? '' : 's'} a CSV.`);
+  } catch (err) {
+    console.error('[config] exportarGastosCSV falló:', err);
+    announce('No se pudo exportar. Intenta de nuevo.', 'assertive');
+  }
+}
+
 // ── ACTUALIZAR APP (UPD.3) ───────────────────────────────────────
 
 /** Copy de cada resultado de `buscarActualizacion()` que deja al usuario en Ajustes. */
@@ -677,6 +673,9 @@ async function _pintarVersion() {
   const numero = await versionInstalada();
   const el = document.getElementById('config-version-instalada');
   if (el && numero) el.textContent = ` (${numero})`;
+  // ADR 265: la fila cerrada de "Acerca de Finko" dice también cuál es.
+  const fila = document.querySelector('[data-fila="acerca"] .config-fila__estado');
+  if (fila && numero) fila.textContent = `Versión ${APP_VERSION} (${numero})`;
 }
 
 /** @param {string} texto */
@@ -794,12 +793,6 @@ async function _crearCandado(e) {
   });
 }
 
-/** La línea de la fila "Apariencia" al cambiar el tema o la letra sin repintar (ADR 250). */
-function _pintarEstadoApariencia() {
-  const estado = document.querySelector('[data-fila="apariencia"] .config-fila__estado');
-  if (estado) estado.textContent = estadoApariencia();
-}
-
 /**
  * Quita el candado. Pide el PIN actual: sin eso, cualquiera que llegue al panel
  * con la app ya abierta lo desactiva.
@@ -845,7 +838,6 @@ export function initConfig() {
   registrarAccion('proteger-datos',         _protegerDatos);
   registrarAccion('activar-notificaciones', _activarNotificaciones);
   registrarAccion('toggle-notificaciones',  _toggleNotificaciones);
-  registrarAccion('toggle-atajos',          _toggleAtajos);
   registrarAccion('toggle-centavos',        _toggleCentavos);
   registrarAccion('config-nivel',           _elegirNivel);
   registrarAccion('toggle-servicios-externos', _toggleServiciosExternos);
@@ -897,29 +889,5 @@ export function initConfig() {
       announce('Tu almacenamiento local está casi lleno. Exporta un respaldo desde Ajustes.', 'assertive');
     }
     renderSmart(_inyectarPanel, 'config');
-  });
-
-  document.addEventListener('change', (e) => {
-    // MEJ.3a (ADR 229 D1): la letra cambia en el acto; la fila dice cuál quedó.
-    if (e.target?.matches?.('[data-letra]')) {
-      const t = elegirLetra(e.target.value);
-      _pintarEstadoApariencia();
-      announce(`Letra ${t.nombre.toLowerCase()}.`);
-    }
-  });
-
-  // Resyncar el toggle de tema cuando el usuario lo cambia (desde aqui,
-  // desde el sidebar o desde el modal Mas). El handler global `theme-toggle`
-  // ya hace el trabajo de aplicar el tema; aqui solo refrescamos el checkbox
-  // y el texto del label dentro del panel de config.
-  // setTimeout(0): el browser revierte `checked` asíncronamente después de
-  // e.preventDefault() en el click del checkbox; hay que esperar ese tick.
-  EventBus.on('theme:change', ({ light }) => {
-    setTimeout(() => {
-      const toggle = document.getElementById('toggle-tema');
-      if (!toggle) return;
-      _pintarEstadoApariencia();
-      toggle.checked = light;
-    }, 0);
   });
 }

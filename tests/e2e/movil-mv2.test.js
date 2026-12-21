@@ -738,7 +738,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect(page.locator('#sec-config .config-grupo__label').first()).toHaveText('Tú y tu familia');
     await expect(filas.first()).toContainText('Laura');
     const alto = await page.evaluate(() => document.querySelector('#sec-config').getBoundingClientRect().height);
-    // ADR 250: de 19 filas a 13; a 390 px el índice mide unos 1.100 px.
+    // ADR 250: de 19 filas a 13 (ADR 265: 11); a 390 px el índice mide unos 1.000 px.
     expect(alto).toBeLessThan(1250);
 
     // El candado se abre en su sitio, con su formulario.
@@ -746,12 +746,12 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await page.locator('[data-fila="bloqueo"]').click();
     await expect(page.locator('#form-bloqueo-crear')).toBeVisible();
 
-    // Cambiar el tema, dentro de "Apariencia" (ADR 250), cambia la línea de
-    // su fila: lo abierto sigue abierto.
-    await page.locator('[data-fila="apariencia"]').click();
-    await page.locator('label[for="toggle-tema"]').click();
-    await expect(page.locator('[data-fila="apariencia"] .config-fila__estado')).toHaveText('Tema claro, letra normal');
+    // Abrir otra fila no cierra la que estaba abierta. ADR 265: el tema ya
+    // no vive en Ajustes.
+    await page.locator('[data-fila="acerca"]').click();
+    await expect(page.locator('#config-fila-acerca [data-action="buscar-actualizacion"]')).toBeVisible();
     await expect(page.locator('#form-bloqueo-crear')).toBeVisible();
+    await expect(page.locator('[data-fila="apariencia"]')).toHaveCount(0);
   });
   test('al bajar, la barra de lentes queda arriba y sigue llevando a su lente (ADR 113)', async ({ page }) => {
     test.skip(new Date().getDate() < 8, 'la lista del mes aún no se desplaza');
@@ -1250,7 +1250,9 @@ test.describe('MV2 - escritorio sin cambios', () => {
     await expect(page.locator('#sec-config .config-fila__boton')).toHaveCount(0);
     // ADR 250: el mismo orden del teléfono.
     await expect(page.locator('#sec-config .config-grupo__label').first()).toHaveText('Tú y tu familia');
-    await expect(page.locator('#toggle-atajos')).toBeAttached();
+    // ADR 265: el interruptor de los atajos vive en su lista, no en Ajustes.
+    await expect(page.locator('#panel-config #toggle-atajos')).toHaveCount(0);
+    await expect(page.locator('#modal-atajos #toggle-atajos')).toBeAttached();
   });
 
   test('Distribuir desde Inicio sigue llevando a Mis cuentas (ADR 110 D1)', async ({ page }) => {

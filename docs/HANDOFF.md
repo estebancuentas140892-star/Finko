@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-21. Última tarea cerrada: leer el extracto del banco (ADR 264).
+> Revisado: 2026-12-21. Última tarea cerrada: Ajustes, solo lo que sirve (ADR 265).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,7 +13,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7784/7784 (2026-12-21) |
+| Tests unitarios + integración | 7797/7797 (2026-12-21) |
 | Tests E2E | 998/999 (2026-12-19); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Ajustes, solo lo que sirve - 2026-12-21**
+Ajustes pasa a 11 filas: sin apariencia, letra, atajos ni CSV; centavos e Impuestos desde Intermedio; actualizar en Acerca de ([ADR 265](DECISIONS/265-ajustes-solo-lo-que-sirve.md)). SW v1028.
 
 **Leer el extracto del banco - 2026-12-21**
 El lector reconoce el PDF del extracto, lista sus movimientos marcando lo que falta y los agrega sin mover el saldo ([ADR 264](DECISIONS/264-leer-el-extracto-del-banco.md)). SW v1027.
@@ -36,9 +39,6 @@ Tu perfil queda con el nombre; la situación ya guardada se conserva para Renta 
 
 **Reservas para lo que no tienes presente - 2026-12-21**
 Reservas se explica con el aseo personal, la ropa y los regalos, y esas plantillas salen primero ([ADR 261](DECISIONS/261-reservas-para-lo-que-no-tienes-presente.md)). SW v1024.
-
-**La ayuda del (?) se desplaza y es más corta - 2026-12-21**
-La hoja "¿Para qué sirve?" ya se desplaza en el teléfono y dice cada lugar en una o dos frases ([ADR 260](DECISIONS/260-la-ayuda-del-signo-cabe-y-se-lee-rapido.md)). SW v1023.
 
 ---
 
