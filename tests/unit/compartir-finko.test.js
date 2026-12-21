@@ -3,9 +3,8 @@
  *
  * Cubre:
  * - enlaceFinko(): la raíz del origen, con una sola barra.
- * - enlacesCompartir(): WhatsApp, Telegram y correo con el texto codificado.
- * - htmlCompartirFinko(): "Compartir" solo con la hoja del sistema; los
- *   destinos y "Copiar enlace" siempre; nada de datos de la persona.
+ * - htmlCompartirFinko(): solo el botón "Compartir" (ADR 265); dónde
+ *   compartir lo elige la persona; nada de datos de la persona.
  * - compartirFinko(): usa la hoja del sistema; si la persona la cierra no
  *   pasa nada; si falla o no existe, copia el enlace.
  */
@@ -14,7 +13,6 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import {
   TEXTO_COMPARTIR,
   enlaceFinko,
-  enlacesCompartir,
   puedeCompartir,
   htmlCompartirFinko,
   compartirFinko,
@@ -29,22 +27,6 @@ describe('enlaceFinko()', () => {
   });
 });
 
-describe('enlacesCompartir()', () => {
-  const e = enlacesCompartir('Hola & chao', 'https://finko.co/');
-
-  it('WhatsApp lleva el texto y el enlace juntos', () => {
-    expect(e.whatsapp).toBe('https://wa.me/?text=Hola%20%26%20chao%20https%3A%2F%2Ffinko.co%2F');
-  });
-
-  it('Telegram lleva el enlace y el texto por separado', () => {
-    expect(e.telegram).toBe('https://t.me/share/url?url=https%3A%2F%2Ffinko.co%2F&text=Hola%20%26%20chao');
-  });
-
-  it('el correo lleva asunto y cuerpo', () => {
-    expect(e.correo).toBe('mailto:?subject=Te%20recomiendo%20Finko&body=Hola%20%26%20chao%20https%3A%2F%2Ffinko.co%2F');
-  });
-});
-
 describe('puedeCompartir()', () => {
   it('solo si el navegador tiene navigator.share', () => {
     expect(puedeCompartir({ share: () => {} })).toBe(true);
@@ -54,37 +36,20 @@ describe('puedeCompartir()', () => {
 });
 
 describe('htmlCompartirFinko()', () => {
-  const url = 'https://finko.co/';
-
   it('es un bloque de Ajustes con su título, para que en móvil sea una fila', () => {
-    const d = div(htmlCompartirFinko({ puede: true, url }));
+    const d = div(htmlCompartirFinko());
     expect(d.querySelector('section.config-section h2#config-compartir-title').textContent).toBe('Comparte Finko');
   });
 
-  it('con la hoja del sistema, "Compartir" va primero', () => {
-    const d = div(htmlCompartirFinko({ puede: true, url }));
+  it('solo el botón "Compartir": sin lista de destinos ni "Copiar enlace" (ADR 265)', () => {
+    const d = div(htmlCompartirFinko());
     expect(d.querySelector('[data-action="compartir-finko"]').textContent.trim()).toBe('Compartir');
-    expect(d.querySelector('.compartir-finko__destinos').getAttribute('aria-label')).toBe('Otras formas de compartir');
-  });
-
-  it('sin ella no hay "Compartir", y los destinos quedan a la vista', () => {
-    const d = div(htmlCompartirFinko({ puede: false, url }));
-    expect(d.querySelector('[data-action="compartir-finko"]')).toBeNull();
-    const destinos = [...d.querySelectorAll('.compartir-finko__destino')].map(el => el.textContent.trim());
-    expect(destinos).toEqual(['WhatsApp', 'Telegram', 'Correo', 'Copiar enlace']);
-    expect(d.querySelector('[data-action="copiar-enlace-finko"]')).not.toBeNull();
-  });
-
-  it('los enlaces abren aparte y sin pasar quién los abrió', () => {
-    const d = div(htmlCompartirFinko({ puede: false, url }));
-    for (const a of d.querySelectorAll('a.compartir-finko__destino')) {
-      expect(a.getAttribute('target')).toBe('_blank');
-      expect(a.getAttribute('rel')).toBe('noopener noreferrer');
-    }
+    expect(d.querySelectorAll('button, a')).toHaveLength(1);
+    expect(d.querySelector('[data-action="copiar-enlace-finko"]')).toBeNull();
   });
 
   it('Tino acompaña el bloque y la frase dice que no se comparten tus datos', () => {
-    const d = div(htmlCompartirFinko({ puede: true, url }));
+    const d = div(htmlCompartirFinko());
     expect(d.querySelector('.tino-sol[data-pose="compartir"]')).not.toBeNull();
     expect(d.textContent).toContain('nada de tus datos');
   });

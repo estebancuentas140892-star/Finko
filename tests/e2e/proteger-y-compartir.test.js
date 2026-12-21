@@ -102,14 +102,19 @@ test.describe('ADR 226 D4: Comparte Finko', () => {
     expect(datos.text).not.toContain('Laura');
   });
 
-  test('sin la hoja del sistema, WhatsApp, Telegram, correo y copiar quedan a la vista', async ({ page }) => {
-    await page.addInitScript(() => { delete globalThis.Navigator.prototype.share; });
+  test('sin la hoja del sistema, "Compartir" copia el enlace (ADR 265)', async ({ page }) => {
+    await page.addInitScript(() => {
+      delete globalThis.Navigator.prototype.share;
+      window.__copiado = null;
+      Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: (t) => { window.__copiado = t; return Promise.resolve(); } } });
+    });
     await sembrarUnaVez(page, estadoBase());
     await page.goto('/#config');
 
     const bloque = page.locator('section[aria-labelledby="config-compartir-title"]');
-    await expect(bloque.locator('[data-action="compartir-finko"]')).toHaveCount(0);
-    await expect(bloque.locator('.compartir-finko__destino')).toHaveText(['WhatsApp', 'Telegram', 'Correo', 'Copiar enlace']);
-    await expect(bloque.locator('a', { hasText: 'WhatsApp' })).toHaveAttribute('href', /^https:\/\/wa\.me\/\?text=/);
+    await expect(bloque.locator('button, a')).toHaveCount(1);
+    await bloque.locator('[data-action="compartir-finko"]').click();
+    await expect.poll(() => page.evaluate(() => window.__copiado)).toBe('http://localhost:8081/');
+    await expect(page.locator('.fk-toast')).toContainText('Copiaste el enlace de Finko');
   });
 });

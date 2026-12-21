@@ -95,20 +95,22 @@ describe('renderPanelConfig() - grupos, jerarquía de botón y sprite (B1, B2, B
     expect(rotulos).toEqual(['Tú y tu familia', 'Tus datos', 'La app', 'Información']);
   });
 
-  it('tema, letra y centavos son un solo bloque, "Apariencia" (ADR 250)', () => {
-    const apariencia = document.querySelector('section[aria-labelledby="config-tema-title"]');
-    expect(apariencia.querySelector('#toggle-tema')).not.toBeNull();
-    expect(apariencia.querySelector('#config-letra-title').tagName).toBe('H3');
-    expect(apariencia.querySelector('#toggle-centavos')).not.toBeNull();
-    expect(document.querySelector('label[for="toggle-tema"]').textContent.trim()).toBe('Tema claro');
+  it('sin Apariencia, letra ni atajos; centavos va con el nivel (ADR 265)', () => {
+    expect(document.getElementById('toggle-tema')).toBeNull();
+    expect(document.getElementById('config-letra-title')).toBeNull();
+    expect(document.getElementById('toggle-atajos')).toBeNull();
+    const perfil = document.querySelector('section[aria-labelledby="config-perfil-title"]');
+    expect(perfil.querySelector('#config-nivel-title').tagName).toBe('H3');
+    expect(perfil.querySelector('#toggle-centavos')).not.toBeNull();
   });
 
   it('deja un solo botón primario en reposo: el de guardar perfil', () => {
     // Los dos formularios de impuestos ya no viven montados en el panel
     // (CFG.2c: pasaron al asistente); los de instalar y activar recordatorios
     // pasaron a secundario (R11).
+    // "Compartir" es el único botón de su bloque (ADR 265) y no cuenta.
     const primarios = [...document.querySelectorAll('#panel-config .btn-primary')]
-      .filter(b => !b.closest('details'));
+      .filter(b => !b.closest('details') && b.dataset.action !== 'compartir-finko');
     expect(primarios).toHaveLength(1);
     expect(primarios[0].textContent.trim()).toBe('Guardar perfil');
     expect(document.querySelector('[data-action="install-pwa"]').className)
@@ -156,15 +158,16 @@ describe('renderPanelConfig() - gestión de datos (B5, B6)', () => {
     expect(input.classList.contains('sr-only')).toBe(false);
   });
 
-  it('guardar va primero; el informe, restaurar, exportar e importar en "Más opciones", y borrar aparte (ADR 136 D3, ADR 233 D1)', () => {
+  it('guardar va primero; restaurar en "Más opciones", sin CSV ni informe, y borrar aparte (ADR 136 D3, ADR 265)', () => {
     const datos = document.querySelector('section[aria-labelledby="config-datos-title"]');
     expect(datos.querySelector('.respaldo-guardar').dataset.action).toBe('exportar-datos');
     expect(datos.querySelector('.respaldo-guardar').textContent.trim()).toBe('Guardar respaldo ahora');
     const filas = [...datos.querySelectorAll('.respaldo-mas .respaldo-fila')];
-    expect(filas.map(f => f.dataset.action)).toEqual(['informe-abrir', 'importar-datos', 'exportar-gastos-csv', 'abrir-import']);
+    expect(filas.map(f => f.dataset.action)).toEqual(['importar-datos']);
     expect(filas.map(f => f.querySelector('.respaldo-fila__sub').textContent))
       // En escritorio (el ancho de este entorno) se dice "dispositivo".
-      .toEqual(['En PDF o Excel, con tus totales', 'Reemplaza lo de este dispositivo', 'Para volver a importarlos', 'Desde tu banco u otra app']);
+      .toEqual(['Reemplaza lo de este dispositivo']);
+    expect(document.querySelector('#panel-config [data-action="exportar-gastos-csv"], #panel-config [data-action="abrir-import"], #panel-config [data-action="informe-abrir"]')).toBeNull();
     expect(datos.querySelector('.config-danger [data-action="resetear-app"]')).not.toBeNull();
   });
 });
@@ -437,11 +440,8 @@ describe('renderPanelConfig() - toggle de tema con el switch único (TX.11)', ()
     expect(label.querySelector('.toggle-switch')).toBeNull();
   });
 
-  it('el input real sigue siendo #toggle-tema con su data-action intacto', () => {
-    const input = document.getElementById('toggle-tema');
-    expect(input).not.toBeNull();
-    expect(input.closest('.toggle')).not.toBeNull();
-    expect(input.dataset.action).toBe('theme-toggle');
+  it('el tema ya no vive en Ajustes: se cambia con su botón de arriba (ADR 265)', () => {
+    expect(document.getElementById('toggle-tema')).toBeNull();
   });
 });
 
@@ -605,8 +605,9 @@ describe('renderPanelConfig() - índice de filas bajo 1024px (ADR 112)', () => {
     const rotulos = [...document.querySelectorAll('.config-grupo__label')].map(e => e.textContent.trim());
     // ADR 136 D1: cuatro grupos en frase.
     expect(rotulos).toEqual(['Tú y tu familia', 'Tus datos', 'La app en este teléfono', 'Información']);
-    // ADR 250: 13 filas; perfil y nivel van juntos.
-    expect(document.querySelectorAll('.config-fila__boton')).toHaveLength(13);
+    // ADR 265: 11 filas; sin Tus categorías ni Apariencia, e Impuestos solo
+    // desde Intermedio.
+    expect(document.querySelectorAll('.config-fila__boton')).toHaveLength(11);
     const perfil = document.querySelector('.config-fila__boton[data-fila="perfil"]');
     expect(perfil.querySelector('.config-fila__teja--inicial').textContent).toBe('L');
     expect(perfil.closest('h2').id).toBe('config-perfil-title');
@@ -619,7 +620,7 @@ describe('renderPanelConfig() - índice de filas bajo 1024px (ADR 112)', () => {
     // ADR 136 D1: cada fila con la teja del tablero.
     const teja = (fila) => document.querySelector(`.config-fila__boton[data-fila="${fila}"] .config-fila__teja use`)?.getAttribute('href');
     expect(['familia', 'nube', 'datos', 'recordatorios', 'app', 'compartir', 'legal'].map(teja))
-      .toEqual(['#i-users', '#i-cloud', '#i-archive', '#i-bell', '#i-refresh', '#i-compartir', '#i-doc']);
+      .toEqual(['#i-users', '#i-cloud', '#i-archive', '#i-bell', '#i-download', '#i-compartir', '#i-doc']);
     // ADR 226 D4: "Comparte Finko" abre el grupo Información.
     const info = [...document.querySelectorAll('.config-grupo')].at(-1);
     expect([...info.querySelectorAll('.config-fila__boton')].map(b => b.dataset.fila)).toEqual(['compartir', 'legal', 'acerca']);
@@ -636,16 +637,16 @@ describe('renderPanelConfig() - índice de filas bajo 1024px (ADR 112)', () => {
     expect(document.getElementById('config-fila-impuestos').hidden).toBe(false);
   });
 
-  it('el tema va en la fila "Apariencia"; lo que pide atención lleva su aviso (ADR 250, ADR 136 D1)', () => {
+  it('actualizar va en "Acerca de Finko"; lo que pide atención lleva su aviso (ADR 265, ADR 136 D1)', () => {
     anchoTelefono(true);
     renderPanelConfig();
-    const apariencia = document.querySelector('.config-fila__boton[data-fila="apariencia"]');
-    expect(apariencia.querySelector('.config-fila__estado').textContent).toBe('Tema oscuro, letra normal');
-    expect(document.querySelector('#config-fila-apariencia #toggle-tema')).not.toBeNull();
-    expect(document.querySelector('#config-fila-apariencia #config-letra-title')).not.toBeNull();
+    expect(document.querySelector('.config-fila__boton[data-fila="apariencia"]')).toBeNull();
+    expect(document.querySelector('.config-fila__boton[data-fila="categorias"]')).toBeNull();
+    expect(document.querySelector('#config-fila-acerca [data-action="buscar-actualizacion"]')).not.toBeNull();
     expect(document.querySelector('#config-fila-acerca #config-tasas-title')).not.toBeNull();
+    expect(document.querySelector('#config-fila-app [data-action="buscar-actualizacion"]')).toBeNull();
     const respaldo = document.querySelector('.config-fila__boton[data-fila="datos"]');
-    expect(respaldo.querySelector('.config-fila__nombre').textContent).toBe('Respaldo y exportación');
+    expect(respaldo.querySelector('.config-fila__nombre').textContent).toBe('Respaldo de tus datos');
     expect(respaldo.querySelector('.config-fila__estado--aviso').textContent).toBe('Nunca has guardado un respaldo');
     expect(document.querySelector('.config-fila__boton[data-fila="nube"] .config-fila__nombre').textContent).toContain('Copia en la nube');
   });
@@ -657,10 +658,33 @@ describe('renderPanelConfig() - índice de filas bajo 1024px (ADR 112)', () => {
     expect(document.querySelector('.config-grupo__label').textContent.trim()).toBe('Tú y tu familia');
   });
 
-  it('el bloque de atajos lleva la clase que lo esconde sin puntero fino (D4)', () => {
-    anchoTelefono(false);
+  it('"Tus categorías" sale solo con alguna tuya (ADR 265)', () => {
+    anchoTelefono(true);
+    const antes = S.categoriasPersonalizadas;
+    S.categoriasPersonalizadas = [];
     renderPanelConfig();
-    expect(document.getElementById('toggle-atajos').closest('.config-section').classList.contains('config-section--atajos')).toBe(true);
+    expect(document.querySelector('.config-fila__boton[data-fila="categorias"]')).toBeNull();
+    S.categoriasPersonalizadas = [{ id: 'cp1', nombre: 'Pilates', icono: 'c-pesa', seccion: 'gasto' }];
+    renderPanelConfig();
+    expect(document.querySelector('.config-fila__boton[data-fila="categorias"] .config-fila__estado').textContent).toBe('1 tuya');
+    S.categoriasPersonalizadas = antes;
+  });
+
+  it('Principiante no ve Impuestos ni Centavos; lo guardado se conserva (ADR 265)', () => {
+    anchoTelefono(true);
+    S.config.nivel = 'principiante';
+    S.config.centavos = true;
+    renderPanelConfig();
+    expect(document.querySelector('.config-fila__boton[data-fila="impuestos"]')).toBeNull();
+    expect(document.getElementById('toggle-centavos')).toBeNull();
+    expect(document.querySelectorAll('.config-fila__boton')).toHaveLength(10);
+    expect(S.config.centavos).toBe(true);
+    S.config.nivel = 'avanzado';
+    renderPanelConfig();
+    expect(document.querySelector('.config-fila__boton[data-fila="impuestos"]')).not.toBeNull();
+    expect(document.getElementById('toggle-centavos')).not.toBeNull();
+    delete S.config.nivel;
+    delete S.config.centavos;
   });
 });
 

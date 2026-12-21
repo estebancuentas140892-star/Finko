@@ -15,6 +15,7 @@ import { S, EventBus } from '../core/state.js';
 import { save } from '../core/storage.js';
 import { updSaldo, alternarDetalleCuentas, cerrarDetalleCuentas } from '../infra/render.js';
 import { alternarMontosOcultos } from '../infra/privacidad.js';
+import { announce } from '../infra/a11y.js';
 
 /** Mapa de acciones registradas: nombre → función handler. */
 const _acciones = new Map();
@@ -124,12 +125,23 @@ function _handleKeydown(e) {
     return;
   }
 
-  if (S.config?.atajosTeclado === false) return;
-  // ADR 112 D4: los atajos son de escritorio, como dice su texto en Ajustes.
-  // Sin mouse ni trackpad no existen, y así un teléfono con teclado bluetooth
-  // no queda con atajos que no tiene dónde apagar (WCAG 2.1.4).
+  // ADR 112 D4: los atajos son de escritorio. Sin mouse ni trackpad no
+  // existen, y así un teléfono con teclado bluetooth no queda con atajos que
+  // no tiene dónde apagar (WCAG 2.1.4).
   if (window.matchMedia?.('(any-pointer: fine)').matches === false) return;
   if (_atajoBloqueado(e)) { _desarmarG(); return; }
+
+  // ADR 265: el interruptor vive en la lista de atajos, así que "?" la abre
+  // siempre (es como se vuelven a encender); N y G se apagan con él.
+  if (e.key === '?') {
+    const overlay = document.getElementById('modal-atajos');
+    const interruptor = document.getElementById('toggle-atajos');
+    if (interruptor) interruptor.checked = S.config?.atajosTeclado !== false;
+    if (overlay) abrirModal(overlay);
+    return;
+  }
+
+  if (S.config?.atajosTeclado === false) return;
 
   if (_gArmado) {
     _desarmarG();
@@ -146,12 +158,6 @@ function _handleKeydown(e) {
 
   if (e.key.toLowerCase() === 'n') {
     _acciones.get('registrar-abrir-hoja')?.();
-    return;
-  }
-
-  if (e.key === '?') {
-    const overlay = document.getElementById('modal-atajos');
-    if (overlay) abrirModal(overlay);
   }
 }
 
@@ -161,6 +167,17 @@ function _handleKeydown(e) {
  */
 export function initAcciones() {
   registrarAccion('theme-toggle', () => toggleTheme());
+  // ADR 265: el interruptor de los atajos, en su propia lista (WCAG 2.1.4).
+  registrarAccion('toggle-atajos', (el) => {
+    if (!S.config) S.config = {};
+    const activo = el.checked;
+    S.config.atajosTeclado = activo;
+    save();
+    // dispatch() cancela el click y el navegador revierte `checked` después:
+    // se vuelve a poner en el tick siguiente, como el tema en Ajustes.
+    setTimeout(() => { el.checked = activo; }, 0);
+    announce(activo ? 'Atajos de teclado activados.' : 'Atajos de teclado desactivados. Con ? vuelves a esta lista.');
+  });
   registrarAccion('sidebar-toggle', () => toggleSidebarCollapse());
 
   registrarAccion('modal-open', (el) => {

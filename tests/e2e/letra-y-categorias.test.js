@@ -2,8 +2,8 @@
  * letra-y-categorias.test.js - Etapa 3 de la nueva etapa de mejoras (MEJ.3,
  * ADR 229).
  *
- * MEJ.3a (D1, D2): el tamaño de la letra en Ajustes, que se ve en el acto,
- * se guarda en este teléfono y no hace salir nada de la pantalla a 320 px.
+ * MEJ.3a (D1, D2): el tamaño de la letra salió de Ajustes (ADR 265); queda
+ * probar que nadie se queda con el que había guardado.
  * MEJ.3b y 3c (D3 a D5): tus categorías en Ajustes: crear, cambiar nombre e
  * ícono, archivar y borrar sin perder ningún registro.
  */
@@ -19,69 +19,17 @@ const CUENTA = {
 const letraRaiz = (page) => page.evaluate(() => getComputedStyle(document.documentElement).fontSize);
 const sinDesborde = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
 
-test.describe('MEJ.3a: el tamaño de la letra (ADR 229 D1)', () => {
-  test('en el teléfono se elige en Ajustes, se ve en el acto y sigue al volver', async ({ page }) => {
+test.describe('MEJ.3a retirado: la letra es la del teléfono (ADR 265)', () => {
+  test('un tamaño guardado se borra al abrir y Ajustes ya no lo ofrece', async ({ page }) => {
     await page.setViewportSize({ width: 393, height: 852 });
-    await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999 } }));
-    await page.goto('/#config');
-    // ADR 250: la letra va en la fila "Apariencia", que la dice.
-    const fila = page.locator('[data-action="config-fila"][data-fila="apariencia"]');
-    await expect(fila.locator('.config-fila__estado')).toHaveText('Tema oscuro, letra normal');
-    await fila.click();
-    await expect(page.locator('input[name="letra"][value="normal"]')).toBeChecked();
-    await page.locator('label:has(input[name="letra"][value="muy-grande"])').click();
-    await expect.poll(() => letraRaiz(page)).toBe('20.8px');
-    await expect(fila.locator('.config-fila__estado')).toHaveText('Tema oscuro, letra muy grande');
-    expect(await page.evaluate(() => localStorage.getItem('fk_letra'))).toBe('muy-grande');
-
-    await page.reload();
-    await expect.poll(() => letraRaiz(page)).toBe('20.8px');
-    await page.goto('/#config');
-    await page.locator('[data-action="config-fila"][data-fila="apariencia"]').click();
-    await page.locator('label:has(input[name="letra"][value="normal"])').click();
-    await expect.poll(() => letraRaiz(page)).toBe('16px');
-    expect(await page.evaluate(() => localStorage.getItem('fk_letra'))).toBeNull();
-  });
-
-  test('a 320 px con Muy grande, Inicio, Mis cuentas y Ajustes no se salen de la pantalla', async ({ page }) => {
-    await page.setViewportSize({ width: 320, height: 640 });
     await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999 } }));
     await page.addInitScript(() => localStorage.setItem('fk_letra', 'muy-grande'));
-    await page.goto('/#dash');
-    await expect.poll(() => letraRaiz(page)).toBe('20.8px');
-    expect(await sinDesborde(page)).toBe(true);
-    await page.goto('/#tesoreria');
-    expect(await sinDesborde(page)).toBe(true);
     await page.goto('/#config');
-    await page.locator('[data-action="config-fila"][data-fila="apariencia"]').click();
-    const opciones = page.locator('.config-letra__opciones label');
-    await expect(opciones).toHaveCount(4);
-    for (const op of await opciones.all()) {
-      const caja = await op.boundingBox();
-      expect(caja.x + caja.width).toBeLessThanOrEqual(320);
-    }
-    expect(await sinDesborde(page)).toBe(true);
-  });
-
-  test('el escritorio la tiene en "La app", junto al tema', async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999 } }));
-    await page.goto('/#config');
-    await page.locator('label:has(input[name="letra"][value="grande"])').click();
-    await expect.poll(() => letraRaiz(page)).toBe('18.4px');
-  });
-
-  test('los campos del teléfono crecen con la letra y nunca bajan de 16 px (D2)', async ({ page }) => {
-    await page.setViewportSize({ width: 393, height: 852 });
-    await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999 } }));
-    await page.addInitScript(() => { if (!localStorage.getItem('fk_letra')) localStorage.setItem('fk_letra', 'grande'); });
-    await page.goto('/#config');
-    await page.locator('[data-action="config-fila"][data-fila="perfil"]').click();
-    expect(await page.locator('#config-nombre').evaluate(el => getComputedStyle(el).fontSize)).toBe('18.4px');
-    await page.evaluate(() => localStorage.setItem('fk_letra', 'pequeno'));
-    await page.reload();
-    await page.locator('[data-action="config-fila"][data-fila="perfil"]').click();
-    expect(await page.locator('#config-nombre').evaluate(el => getComputedStyle(el).fontSize)).toBe('16px');
+    await expect.poll(() => letraRaiz(page)).toBe('16px');
+    expect(await page.evaluate(() => localStorage.getItem('fk_letra'))).toBeNull();
+    await expect(page.locator('#sec-config .config-fila__boton')).not.toHaveCount(0);
+    await expect(page.locator('input[name="letra"]')).toHaveCount(0);
+    await expect(page.locator('[data-fila="apariencia"]')).toHaveCount(0);
   });
 });
 
@@ -114,7 +62,7 @@ async function abrirCategorias(page) {
   return fila;
 }
 
-test.describe('MEJ.3b: tus categorías en Ajustes (ADR 229 D3)', () => {
+test.describe('MEJ.3b: tus categorías en Ajustes, con alguna tuya (ADR 229 D3, ADR 265)', () => {
   test.beforeEach(async ({ page }) => {
     await page.clock.setFixedTime(new Date('2026-12-17T10:00:00'));
     await page.setViewportSize({ width: 393, height: 852 });
@@ -166,9 +114,8 @@ test.describe('MEJ.3b: tus categorías en Ajustes (ADR 229 D3)', () => {
     await expect(page.locator('.cats-propias__nombre')).toHaveText(['Club', 'Pilates']);
   });
 
-  test('a 320 px con la letra al 130 % la lista y la ficha caben', async ({ page }) => {
+  test('a 320 px la lista y la ficha caben', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
-    await page.addInitScript(() => { if (!localStorage.getItem('fk_letra')) localStorage.setItem('fk_letra', 'muy-grande'); });
     await sembrarSiVacio(page, conCategorias());
     await abrirCategorias(page);
     expect(await sinDesborde(page)).toBe(true);
@@ -256,6 +203,7 @@ test.describe('MEJ.3c: archivar y borrar sin perder registros (ADR 229 D4 y D5)'
     await expect(confirmar.locator('#confirm-title')).toHaveText('¿Borrar Pilates?');
     await confirmar.getByRole('button', { name: 'Borrar' }).click();
     await expect.poll(async () => (await leerEstado(page)).categoriasPersonalizadas.length).toBe(0);
-    await expect(page.locator('.cats-propias__vacio')).toBeVisible();
+    // ADR 265: sin ninguna tuya, la fila sale de Ajustes.
+    await expect(page.locator('[data-fila="categorias"]')).toHaveCount(0);
   });
 });

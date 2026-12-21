@@ -233,3 +233,34 @@ describe('Principiante con más ayuda, Avanzado con menos avisos (D15 y D16)', (
     expect(deTipo(avisosDeHoy(state, '2026-12-21'))).toHaveLength(0);
   });
 });
+
+// ── ADR 265: Impuestos y centavos no son de Principiante ──────────
+
+import { centavosActivos } from '../../modules/infra/nivel.js';
+import { f } from '../../modules/infra/utils.js';
+import { miles } from '../../modules/infra/miles.js';
+
+describe('ADR 265 - impuestos y centavos por nivel', () => {
+  it('Impuestos se ve desde Intermedio', () => {
+    expect(ve('impuestos', 'principiante')).toBe(false);
+    expect(ve('impuestos', 'intermedio')).toBe(true);
+    expect(ve('impuestos', 'avanzado')).toBe(true);
+  });
+
+  it('centavos: el interruptor encendido y un nivel que los ve', () => {
+    expect(centavosActivos({ centavos: true, nivel: 'principiante' })).toBe(false);
+    expect(centavosActivos({ centavos: true, nivel: 'intermedio' })).toBe(true);
+    expect(centavosActivos({ centavos: true })).toBe(true);
+    expect(centavosActivos({ centavos: false, nivel: 'avanzado' })).toBe(false);
+  });
+
+  it('en Principiante el dinero va redondeado aunque el interruptor esté encendido, y vuelve al subir', () => {
+    const antes = { ...S.config };
+    S.config = { ...antes, centavos: true, nivel: 'principiante' };
+    expect(f(5000.6)).not.toContain(',60');
+    expect(miles(5000.6)).toBe('5.001');
+    S.config.nivel = 'avanzado';
+    expect(f(5000.6)).toContain(',60');
+    S.config = antes;
+  });
+});

@@ -26,14 +26,13 @@ import { ninos, entrarComo } from '../infra/perfiles.js';
 import { leerSesion, leerToken, estadoSync, haceCuanto } from '../infra/nube.js';
 import { registrarAccion } from './actions.js';
 import { abrirModal, cerrarModal } from './modales.js';
-import { compartirFinko, puedeCompartir } from './compartir-finko.js';
+import { compartirFinko } from './compartir-finko.js';
 
 /** El bloque de Ajustes al que lleva cada fila: su título es el ancla. */
 const TITULO_BLOQUE = {
   perfil:    'config-perfil-title',
   familia:   'config-familia-title',
   nube:      'config-nube-title',
-  compartir: 'config-compartir-title',
 };
 
 // ── PURAS ────────────────────────────────────────────────────────
@@ -194,16 +193,10 @@ export function initHojaPerfil() {
     navigate('config');
   });
 
-  // ADR 226 D4: con la hoja del sistema, un toque; sin ella, a "Comparte
-  // Finko" de Ajustes, que deja los destinos a la vista.
+  // ADR 226 D4 y ADR 265: un toque. Sin la hoja del sistema, copia el enlace.
   registrarAccion('perfil-compartir', (el) => {
     _cerrarHoja(el);
-    if (puedeCompartir()) {
-      compartirFinko();
-      return;
-    }
-    window.addEventListener('hashchange', () => _irABloque('compartir'), { once: true });
-    navigate('config');
+    compartirFinko();
   });
 
   // De adulto a niño es libre (ADR 093 D1); volver pide el PIN.
