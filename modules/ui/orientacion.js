@@ -50,7 +50,7 @@ export const LUGARES = Object.freeze({
 /** Los cuatro lugares de Ahorro, con lo que los distingue (D2). */
 const _AHORRO = [
   ['fondo', 'Para lo que no esperas'],
-  ['apartados', 'Para lo que sabes que viene'],
+  ['apartados', 'Para lo que no tienes presente y suma mucho'],
   ['metas', 'Para algo que quieres lograr'],
   ['inversion', 'Para hacer crecer lo que no necesitas pronto'],
 ];
@@ -103,7 +103,7 @@ export const HOJAS_PARA_QUE = Object.freeze({
     bueno: ['Se mide con lo que anotas en Día a día y avisa al llegar al 75 %.'],
     grupo: { titulo: '¿Buscabas otra cosa?', filas: [
       ['gast', 'Donde anotas cada gasto'],
-      ['apartados', 'Para apartar dinero de un gasto que ya sabes que viene'],
+      ['apartados', 'Para apartar dinero de lo que compras de vez en cuando'],
     ] },
     boton: 'El botón + de abajo crea un límite aquí.',
   },
@@ -114,7 +114,7 @@ export const HOJAS_PARA_QUE = Object.freeze({
     boton: 'El botón + de abajo empieza tu fondo o aporta a él.',
   },
   apartados: {
-    texto: 'Separas poco a poco el dinero de un gasto que sabes que viene, como el SOAT o la matrícula, y lo tienes listo cuando llegue.',
+    texto: 'Lo que no tienes presente y al comprarlo suma mucho: el aseo personal, la ropa, los regalos. Separas poco a poco y lo tienes listo.',
     bueno: ['Al aportar, el dinero sale de la cuenta que elijas.'],
     grupo: _GRUPO_AHORRO,
     boton: 'El botón + de abajo crea una reserva aquí.',

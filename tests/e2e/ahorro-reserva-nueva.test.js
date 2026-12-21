@@ -1,7 +1,7 @@
 /**
  * ahorro-reserva-nueva.test.js - AHO.4f (ADR 216 D10; antes MV2.30 de
  * movil-mv2): en el teléfono, la reserva nueva se arma en la tarjeta viva.
- * Las plantillas en tejas con íconos de Finko (seis a la vista, "14 más" y
+ * Las plantillas en tejas con íconos de Finko (seis a la vista, "16 más" y
  * "Escribir otro"); tocar una pone el nombre y el ícono y sigue a la cifra,
  * sin fichas; elegir el día dibuja el camino de aportes, con la frecuencia
  * de tu cobro ("Cada mes", que se toca en la tarjeta). Completa, la tarjeta
@@ -62,7 +62,7 @@ test.describe('AHO.4f (ADR 216 D10): reserva nueva con la tarjeta viva', () => {
     await expect(form).toHaveAttribute('data-papel-viva', 'reservas');
     await expect(form).toHaveAttribute('data-pregunta-actual', 'plantilla');
     await expect(form.locator('#reserva-viva-k')).toHaveText('Tu reserva');
-    await expect(form.locator('#reserva-viva-lema')).toHaveText('Un pago que ya sabes que llega');
+    await expect(form.locator('#reserva-viva-lema')).toHaveText('Lo que no tienes presente y suma mucho');
     await expect(form.locator('[data-papel-falta-t]')).toHaveText('Falta para qué pago, cuánto y para cuándo');
     await expect(form.locator('[data-preguntas-s]')).toHaveText('Toca uno o escribe el tuyo.');
     await expect(form.locator('.reserva-que .reserva-teja:visible')).toHaveCount(8);
@@ -111,12 +111,12 @@ test.describe('AHO.4f (ADR 216 D10): reserva nueva con la tarjeta viva', () => {
     await expect.poll(async () => (await reservas(page)).length).toBe(1);
   });
 
-  test('"14 más" muestra las demás; "Escribir otro" escribe en la tarjeta; "Sin fecha" y la nota', async ({ page }) => {
+  test('"16 más" muestra las demás; "Escribir otro" escribe en la tarjeta; "Sin fecha" y la nota', async ({ page }) => {
     const form = await abrir(page);
     await form.locator('[data-reserva-mas]').click();
     await expect(form.locator('[data-reserva-mas]')).toBeHidden();
     await expect(form.locator('.reserva-teja--extra', { hasText: 'Arriendo' })).toBeVisible();
-    await expect(form.locator('.reserva-que .reserva-teja:visible')).toHaveCount(21);
+    await expect(form.locator('.reserva-que .reserva-teja:visible')).toHaveCount(23);
     await form.locator('.reserva-teja--otro').click();
 
     await expect(form).toHaveAttribute('data-pregunta-actual', 'nombre');
@@ -151,7 +151,7 @@ test.describe('AHO.4f (ADR 216 D10): reserva nueva con la tarjeta viva', () => {
 
   test('la frecuencia viene de tu cobro; tocar "Cada quincena" en la tarjeta la cambia y el camino también', async ({ page }) => {
     const form = await abrir(page, QUINCENAL);
-    await form.locator('.reserva-teja', { hasText: 'Impuestos' }).first().click();
+    await form.locator('.reserva-teja', { hasText: 'Aseo del hogar' }).first().click();
     await teclear(form, ['5', '2', '0', '000']);
     await form.locator('[data-preguntas-seguir]').click();
     await elegirDia(form, enDias(100));
@@ -177,9 +177,9 @@ test.describe('AHO.4f (ADR 216 D10): reserva nueva con la tarjeta viva', () => {
     await expect(form).toHaveAttribute('data-pregunta-actual', 'objetivo');
     await form.locator('#reserva-viva-teja').click();
     await expect(form).toHaveAttribute('data-pregunta-actual', 'plantilla');
-    await form.locator('.reserva-teja', { hasText: 'Navidad' }).click();
+    await form.locator('.reserva-teja', { hasText: 'Ropa y zapatos' }).click();
     await expect(form).toHaveAttribute('data-pregunta-actual', 'objetivo');
-    await expect(form.locator('#reserva-viva-nombre')).toHaveText('Navidad');
-    await expect(form.locator('#reserva-viva-teja use')).toHaveAttribute('href', '#i-star');
+    await expect(form.locator('#reserva-viva-nombre')).toHaveText('Ropa y zapatos');
+    await expect(form.locator('#reserva-viva-teja use')).toHaveAttribute('href', '#c-ropa');
   });
 });

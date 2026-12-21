@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(apartados): Reservas para lo que no tienes presente y suma mucho · 2026-12-21
+
+[ADR 261](DECISIONS/261-reservas-para-lo-que-no-tienes-presente.md); ficha [`contexto/apartados.md`](contexto/apartados.md). SW v1024. Pedido directo.
+
+- Una sola frase para Reservas en la ayuda, la sección, la casa de Ahorro y la tarjeta viva; ejemplos de aseo personal, ropa y regalos en lugar del SOAT.
+- Plantillas: "Productos personales" es "Aseo personal"; entran "Aseo del hogar" y "Ropa y zapatos", y las tres van a la vista.
+
 ### fix(orientacion): la ayuda del (?) se desplaza y es más corta · 2026-12-21
 
 [ADR 260](DECISIONS/260-la-ayuda-del-signo-cabe-y-se-lee-rapido.md) (cambia el 215 D2); ficha [`contexto/orientacion.md`](contexto/orientacion.md). SW v1023. Pedido directo.
@@ -514,13 +521,3 @@ Ficha [documentos](contexto/documentos.md). Con la foto real de un tiquete de no
 - **La hoja** dice qué leyó y ofrece lo de siempre (gasto, abono, pago del fijo); si entró dinero, "Anotar como ingreso", que abre "Ingreso puntual" con monto, fecha y "De X". La categoría sale del último gasto con ese comercio o de una lista corta. Si ya hay un gasto igual ese día o el anterior, lo avisa y deja seguir.
 - **"Compartir con Finko"** (Android, app instalada): `share_target` por GET con `fk_titulo`, `fk_texto` y `fk_url`. Se toma y se borra de la dirección como `?accion=` (ADR 144 D4) y espera los mismos gates.
 - Tests: 30 unitarios (`mensajes-banco.test.js`: plantillas de bancos, rechazos, ingreso, duplicado, vista, camino entero y el share target) y 8 E2E (pegar y guardar, compartir por la dirección, mensaje sin pago y anchos de 320 a 430 px con letra al 130 %). `registrar-destinos` suma la fila. E2E 975/976. SW v959.
-
-### feat(documentos): LEC.5a, guardar documentos en el teléfono · 2026-12-18
-
-[ADR 232](DECISIONS/232-guardar-documentos-en-el-telefono.md) (desarrolla el D10 del 228), ficha [documentos](contexto/documentos.md). Primera rebanada de la Etapa 5; la segunda une el documento al movimiento.
-- **"Guardar el documento"** en el resultado: principal cuando no hay nada que registrar (un contrato o pagaré, un documento sin total); "Solo guardar el documento" junto a registrar. Nunca toca `fk_v1`.
-- **El almacén** es `infra/adjuntos.js`: IndexedDB `fk_adjuntos`, fichas (lo que se lista) y archivos aparte, escritos en una sola transacción. La foto va en JPEG de hasta 1600 px (si no aligera, queda la original) y el PDF tal cual, hasta 5 MB. De lo leído quedan el tipo y, sin dudas, el título, la fecha y el total; de un contrato, solo el texto.
-- **"Tus documentos (N)"** en el inicio de la hoja: la lista y cada documento con su vista (`data:`, la CSP no cambia), sus datos, el texto, "Descargar" (enlace `blob:`) y "Borrar el documento" con confirmación.
-- **"Borrar todos mis datos"** (Ajustes y "Olvidé mi PIN") espera a borrar la base antes de recargar. Los documentos no van al respaldo ni a la nube (ADR 232 D5).
-- **ARCHITECTURE** vuelve bajo su techo (LEC.4 lo pasó por 96 bytes): el resumen repetido del ADN, ya desactualizado en la regla 12, cede al enlace a `CLAUDE.md`.
-- Tests: 27 unitarios nuevos (`adjuntos.test.js`, la vista y el motor) y un E2E (guardar, listar, ver, descargar igual al original y borrar); la foto con la CSP de producción se guarda en JPEG y se descarga; la prueba de anchos suma la lista y el documento; "Borrar todos mis datos" comprueba que la base desaparece. E2E 967/969 (la falla de `movil-mv2` es la de siempre; el intermitente de `ahorro-inversion` falla igual en `main`, 1 de 16). SW v960.

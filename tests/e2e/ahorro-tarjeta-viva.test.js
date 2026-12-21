@@ -481,7 +481,7 @@ for (const tema of ['dark', 'light']) {
       await expect(form).toHaveAttribute('data-pregunta-actual', 'plantilla');
       await revisar('las plantillas');
       await form.locator('[data-reserva-mas]').click();
-      await revisar('las 14 más');
+      await revisar('las 16 más');
       await form.locator('.reserva-teja--otro').click();
       await expect(form).toHaveAttribute('data-pregunta-actual', 'nombre');
       await revisar('escribir otro');

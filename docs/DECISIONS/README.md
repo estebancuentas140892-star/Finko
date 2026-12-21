@@ -260,3 +260,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 258 | [Lo que sirve de la factura, y nada más: hora, pagaste con, factura y NIT](258-lo-que-sirve-de-la-factura.md) | Vigente |
 | 259 | [Las categorías que Finko reconoce solo, y la natillera es ahorro](259-las-categorias-que-finko-reconoce.md) | Vigente (cambia la lista de fijos no esenciales del 014) |
 | 260 | [La ayuda del (?) cabe en la pantalla y se lee de un vistazo](260-la-ayuda-del-signo-cabe-y-se-lee-rapido.md) | Vigente (cambia el 215 D2) |
+| 261 | [Reservas es para lo que no tienes presente y suma mucho](261-reservas-para-lo-que-no-tienes-presente.md) | Vigente (precisa el propósito de Reservas) |

@@ -587,7 +587,7 @@ function _vacioTelefono() {
     lugar: 'apartados',
     pose: 'frasco',
     titulo: 'Separa hoy lo que pagarás después',
-    linea: 'Como el SOAT o la matrícula: Finko te dice cuánto apartar en cada pago.',
+    linea: 'Como el champú, el desodorante o la ropa: Finko te dice cuánto apartar en cada pago.',
     primaria: { texto: 'Crear mi primera reserva', accion: 'nuevo-apartado' },
     puentes: [htmlPuente({ lugar: 'presupuesto', pregunta: '¿Buscabas ponerle tope a lo que gastas?' })],
   });
@@ -729,7 +729,7 @@ export function renderFormApartado(apartado = null, frecuenciaPreferida = 'Mensu
         <div class="apartado-nombre-row">
           ${renderIconoPicker(ICONOS_CATEGORIA_PERSONALIZADA, { id: 'apartado-icono', nombreCampo: 'icono', label: '', valorActual: _valorIconoEditable(apartado) })}
           <input data-texto="entidad" id="apartado-nombre" name="nombre" class="input apartado-nombre-row__nombre" type="text"
-                 placeholder="Ej. SOAT, Productos personales" required aria-required="true" autocomplete="off"
+                 placeholder="Ej. Aseo personal, SOAT" required aria-required="true" autocomplete="off"
                  value="${_esc(apartado?.nombre ?? '')}" />
         </div>
       </div>
@@ -775,7 +775,7 @@ export function renderFormApartado(apartado = null, frecuenciaPreferida = 'Mensu
 /**
  * Reserva nueva con la tarjeta viva (AHO.4f, ADR 216 D10). La tarjeta arriba
  * se arma con lo que respondes (la pinta `apartados/index.js` con
- * `vivaNuevaReserva`): "Un pago que ya sabes que llega" hasta que eliges
+ * `vivaNuevaReserva`): "Lo que no tienes presente y suma mucho" hasta que eliges
  * para qué pago es; luego su teja con el ícono de Finko, la cifra mientras
  * se escribe y el camino de aportes con la fecha. Abajo, una pregunta a la
  * vez: las plantillas en tejas (seis a la vista, "14 más" y "Escribir
@@ -816,7 +816,7 @@ function _formApartadoPapel(frecuencia, apartado = null) {
         </div>
       </div>
       <div class="form-group" data-pregunta="¿Cómo se llama ese pago?" data-pregunta-id="nombre" data-papel-escribe data-letras${_sugierePlantillas()}
-           data-ayuda="La matrícula, el seguro de la moto, la revisión." data-falta="Ponle un nombre a la reserva.">
+           data-ayuda="El aseo personal, el SOAT, la matrícula." data-falta="Ponle un nombre a la reserva.">
         <label for="apartado-nombre" class="label deuda-escribe__k">¿Cómo se llama ese pago?</label>
         <textarea data-texto="entidad" id="apartado-nombre" name="nombre" class="input deuda-escribe__in" rows="1" data-enter-sigue
                placeholder="Ej. Revisión de la moto" required aria-required="true" autocomplete="off"
@@ -872,7 +872,7 @@ function _htmlVivaReserva() {
             <button type="button" class="tviva__teja" id="reserva-viva-teja" data-preguntas-ir="plantilla" data-papel-de="plantilla" data-papel-tira-teja aria-label="Elegir para qué pago es"></button>
             <div class="tviva__cab-txt">
               <p class="tviva__eyebrow" id="reserva-viva-k" data-papel-tira-k>Tu reserva</p>
-              <p class="tviva__titulo reserva-viva__lema" id="reserva-viva-lema">Un pago que ya sabes que llega</p>
+              <p class="tviva__titulo reserva-viva__lema" id="reserva-viva-lema">Lo que no tienes presente y suma mucho</p>
               <button type="button" class="papel__l tviva__titulo meta-viva__nombre" id="reserva-viva-nombre" data-preguntas-ir="nombre" data-papel-de="nombre" data-papel-cede="nombre" data-papel-falta="para qué pago" data-papel-tira-t></button>
               <div class="tviva__ranura" data-papel-ranura="nombre"></div>
               <button type="button" class="papel__l tviva__cifra" id="reserva-viva-objetivo" data-preguntas-ir="objetivo" data-papel-de="objetivo" data-papel-falta="cuánto" data-papel-cifra></button>
@@ -916,7 +916,7 @@ function _tejasReserva(elegida = null) {
   const mas = resto.length === 0 ? '' : `
           <button type="button" class="teja-op reserva-teja reserva-teja--punteada reserva-teja--mas" data-reserva-mas aria-expanded="false" aria-label="Ver las otras ${resto.length} plantillas">
             <span class="teja-op__teja" aria-hidden="true">${icon('chevron-down')}</span>
-            <span class="reserva-teja__txt" aria-hidden="true"><span class="teja-op__t">${resto.length} más</span><span class="reserva-teja__s">Arriendo, matrícula…</span></span>
+            <span class="reserva-teja__txt" aria-hidden="true"><span class="teja-op__t">${resto.length} más</span><span class="reserva-teja__s">Impuestos, mascotas…</span></span>
           </button>`;
   return frecuentes.map(p => teja(p, false)).join('')
     + resto.map(p => teja(p, true)).join('')
