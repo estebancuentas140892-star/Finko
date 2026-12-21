@@ -123,8 +123,8 @@ describe('catálogos exportados', () => {
 // ── CATEGORIAS_AGENDA / CATEGORIA_AGENDA_ICONO (MC.9-Agenda) ──────
 
 describe('CATEGORIAS_AGENDA', () => {
-  it('contiene 16 categorías predefinidas (GF.1)', () => {
-    expect(CATEGORIAS_AGENDA).toHaveLength(16);
+  it('contiene 20 categorías predefinidas (GF.1; CAT.4, ADR 259 D3)', () => {
+    expect(CATEGORIAS_AGENDA).toHaveLength(20);
   });
 
   it('GF.1 (ADR 167): Mercado, Transporte y Mascotas ya no se ofrecen; "Otros" cierra la lista', () => {
@@ -184,8 +184,8 @@ describe('CATEGORIA_AGENDA_ICONO', () => {
 // ── CATEGORIAS_DEUDA / CATEGORIA_DEUDA_ICONO ──────────────────────
 
 describe('CATEGORIAS_DEUDA', () => {
-  it('contiene 7 tipos de deuda predefinidos (curado en ADR 015)', () => {
-    expect(CATEGORIAS_DEUDA).toHaveLength(7);
+  it('contiene 8 tipos de deuda predefinidos (curado en ADR 015; Negocio, ADR 259 D4)', () => {
+    expect(CATEGORIAS_DEUDA).toHaveLength(8);
   });
 
   it('todas son strings no vacíos', () => {
@@ -2412,9 +2412,11 @@ describe('renderFormDeuda() - selector de categoría', () => {
     const htmlPersonal = renderFormDeuda('deuda-personal');
     expect(htmlEntidad).toContain('Libre inversión');
     expect(htmlEntidad).not.toContain('Familiar');
-    for (const c of CATEGORIAS_DEUDA_PERSONAL) {
+    for (const c of CATEGORIAS_DEUDA_PERSONAL.filter(c => c !== 'Natillera')) {
       expect(htmlPersonal).toContain(`value="${c}"`);
     }
+    // ADR 259 D5: la natillera es ahorro; solo la ve quien ya la tenía.
+    expect(htmlPersonal).not.toContain('value="Natillera"');
     expect(htmlPersonal).not.toContain('Tarjeta de crédito');
   });
 
@@ -5966,20 +5968,20 @@ describe('renderFormGastoFijo() - selector de categoría', () => {
   });
 
   it('GF.2 (ADR 177 D2): las categorías van en sus familias, cada una con su rótulo', () => {
-    S.categoriasPersonalizadas = [{ id: 'p1', nombre: 'Parqueadero', icono: 'c-carro', seccion: 'fijo', fechaCreacion: '2026-01-01' }];
+    S.categoriasPersonalizadas = [{ id: 'p1', nombre: 'Lavadero', icono: 'c-carro', seccion: 'fijo', fechaCreacion: '2026-01-01' }];
     try {
       const div = document.createElement('div');
       div.innerHTML = renderFormGastoFijo();
       const familias = [...div.querySelectorAll('.familia-cat')];
       expect(familias.map(f => f.dataset.familia)).toEqual(['casa', 'conexion', 'salud', 'estudio', 'propias', 'otros']);
       expect(familias.map(f => f.querySelector('.familia-cat__t').textContent)).toEqual([
-        'Casa', 'Conexión y entretenimiento', 'Salud y bienestar', 'Estudio, banco e impuestos', 'Tus categorías', '¿No está en la lista?',
+        'Casa y familia', 'Conexión y entretenimiento', 'Salud y bienestar', 'Estudio, banco e impuestos', 'Tus categorías', '¿No está en la lista?',
       ]);
       const casa = familias[0];
       expect([...casa.querySelectorAll('[name="categoria"]')].map(r => r.value))
-        .toEqual(['Arriendo', 'Administración', 'Servicios públicos', 'Servicio doméstico']);
+        .toEqual(['Arriendo', 'Administración', 'Servicios públicos', 'Servicio doméstico', 'Parqueadero', 'Ayuda a la familia', 'Donaciones']);
       expect(casa.querySelector('[role="radiogroup"]').getAttribute('aria-labelledby')).toBe(casa.querySelector('.familia-cat__t').id);
-      expect(familias[4].querySelector('[name="categoria"]').value).toBe('Parqueadero');
+      expect(familias[4].querySelector('[name="categoria"]').value).toBe('Lavadero');
       expect([...familias[5].querySelectorAll('[name="categoria"]')].map(r => r.value)).toEqual(['Otros', '__nueva__']);
     } finally {
       S.categoriasPersonalizadas = [];
@@ -7138,7 +7140,7 @@ describe('renderFormDeuda() - los pasos del lienzo (GAS.15b, ADR 191)', () => {
     const credito = form.querySelector('[data-pregunta-id="credito"]');
     expect(credito.dataset.pregunta).toBe('¿Qué crédito es?');
     expect([...credito.querySelectorAll('.chip-cat__label')].map(l => l.textContent))
-      .toEqual(['Libre inversión', 'Vivienda', 'Vehículo', 'Estudio', 'Compra a cuotas', 'Otro']);
+      .toEqual(['Libre inversión', 'Vivienda', 'Vehículo', 'Estudio', 'Compra a cuotas', 'Negocio', 'Otro']);
     expect(credito.querySelector('.deuda-sin-tarjeta').textContent.replace(/\s+/g, ' ').trim()).toBe('¿Es una tarjeta de crédito? Agrégala en Mis cuentas');
     // Las dos ayudas: lo que falta y la ⓘ de la tasa.
     expect(form.querySelector('[data-pregunta-id="saldo"]').dataset.ayuda).toBe('Lo que te falta, no lo que te prestaron.');
@@ -7168,7 +7170,7 @@ describe('renderFormDeuda() - los pasos del lienzo (GAS.15b, ADR 191)', () => {
     const relacion = form.querySelector('[data-pregunta-id="relacion"]');
     expect(relacion.dataset.pregunta).toBe('¿Quién es para ti?');
     expect([...relacion.querySelectorAll('.chip-cat__label')].map(l => l.textContent))
-      .toEqual(['Familiar', 'Amigo', 'Vecino', 'Natillera', 'Prestamista', 'La tienda (fiado)', 'Otro']);
+      .toEqual(['Familiar', 'Amigo', 'Vecino', 'Jefe o empresa', 'Prestamista', 'La tienda (fiado)', 'Otro']);
     expect(form.querySelector('[data-pregunta-id="saldo"]').dataset.pregunta).toBe('¿Cuánto le debes?');
     expect(form.querySelector('[data-pregunta-id="saldo"]').dataset.ayuda).toBe('Lo que te falta, no lo que te prestó.');
     const como = form.querySelector('[data-pregunta-id="como"]');

@@ -21,6 +21,7 @@ import {
   CATEGORIAS_AGENDA_RETIRADAS,
   CATEGORIAS_DEUDA,
   CATEGORIAS_DEUDA_PERSONAL,
+  CATEGORIAS_DEUDA_PERSONAL_USUARIO,
   CATEGORIA_DEUDA_ICONO,
   CATEGORIA_DEUDA_PERSONAL_ICONO,
   ICONOS_CATEGORIA_PERSONALIZADA,
@@ -1307,7 +1308,9 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
   const vNota  = modoEdit ? _esc(deuda.nota ?? '') : '';
   const catSel = modoEdit ? deuda.categoria : null;
 
-  const catalogo  = !esEntidad ? CATEGORIAS_DEUDA_PERSONAL
+  // CAT.5 (ADR 259 D5): la natillera ya no se ofrece; la que ya la tiene la conserva.
+  const catalogo  = !esEntidad
+    ? CATEGORIAS_DEUDA_PERSONAL.filter(c => CATEGORIAS_DEUDA_PERSONAL_USUARIO.includes(c) || c === catSel)
     : ofreceTarjeta ? CATEGORIAS_DEUDA : CATEGORIAS_DEUDA.filter(c => c !== 'Tarjeta de crédito');
   const iconoCat  = esEntidad ? CATEGORIA_DEUDA_ICONO : CATEGORIA_DEUDA_PERSONAL_ICONO;
   const categoriaOtra = esEntidad ? 'Otra' : 'Otro';
@@ -1372,7 +1375,7 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
                 data-action="comp-elegir-tipo" data-tipo="deuda-personal" data-pregunta-avanza aria-pressed="${!esEntidad}">
           <span class="deuda-con__ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-personales"/></svg></span>
           <span class="deuda-con__txt"><span class="deuda-con__t">Con una persona</span>
-          <span class="deuda-con__s">Familia, amigos, natillera, prestamista o la tienda que fía</span>
+          <span class="deuda-con__s">Familia, amigos, tu jefe, prestamista o la tienda que fía</span>
           <span class="deuda-con__fila" aria-hidden="true">${avatares}</span></span>
           <svg class="icon deuda-con__chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>
         </button>

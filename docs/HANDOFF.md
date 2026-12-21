@@ -13,9 +13,9 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7774/7774 (2026-12-21) |
+| Tests unitarios + integración | 7784/7784 (2026-12-21) |
 | Tests E2E | 998/999 (2026-12-19); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
-| Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
+| Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
 | `onclick` / `window.X` en módulos | 0 / 0. `style=""` es 0 en HTML estático, no en el HTML que generan los módulos (29 usos) |
@@ -26,7 +26,10 @@
 ## 2. Últimas 5 tareas cerradas
 
 **Lo que ve cada nivel - 2026-12-21**
-Principiante ve cuánto puede gastar y qué deuda pagar primero; Avanzado, menos consejos ([ADR 230](DECISIONS/230-niveles-de-experiencia.md) D15 y D16). SW v1020.
+Principiante ve cuánto puede gastar y qué deuda pagar primero; Avanzado, menos consejos ([ADR 230](DECISIONS/230-niveles-de-experiencia.md) D15 y D16). SW v1022.
+
+**Las categorías que Finko reconoce solo - 2026-12-21**
+Tecnología y subcategorías nuevas en Día a día, cuatro fijos nuevos (ruta escolar, parqueadero, ayuda a la familia, donaciones), Negocio y Jefe en Deudas; la natillera pasa de Deudas a Metas ([ADR 259](DECISIONS/259-las-categorias-que-finko-reconoce.md)). SW v1021.
 
 **Lo que sirve de la factura - 2026-12-21**
 La factura del gasto suma la hora, con cuánto pagaste y lo que te devolvieron, y el número de factura con el NIT, solo si existen; el recibo los llena ([ADR 258](DECISIONS/258-lo-que-sirve-de-la-factura.md)). SW v1019.
@@ -36,9 +39,6 @@ Pagar la luz, el internet o el celular desde su factura deja el fijo con el valo
 
 **Un solo formulario - 2026-12-21**
 Cerrar la factura de lo dicho ya no trae la colilla, y cambiar un dato de la factura del gasto ya no repite el formulario; lo dicho, "¿Va en otro lado?" y "Decirlo otra vez" van en una franja arriba de la factura ([ADR 256](DECISIONS/256-un-solo-formulario-al-hablar.md)). SW v1016.
-
-**El mensaje de cualquier empresa - 2026-12-21**
-"Un mensaje que te llegó" lee el SMS de tu banco, Claro, EPM u otra empresa, y toma la empresa como quien cobra ([ADR 255](DECISIONS/255-el-mensaje-de-cualquier-empresa.md)). SW v1013.
 
 ---
 

@@ -1454,7 +1454,7 @@ const _CAMINOS_DEUDAS = [
   // GAS.9d (ADR 183 D4): la tarjeta de crédito se agrega en Mis cuentas.
   // GAS.15b (ADR 191): los textos del lienzo (página 7).
   { tipo: 'deuda-entidad', icono: 'c-edificio', titulo: 'Con un banco o entidad', ejemplo: 'Créditos, libranzas, compras a cuotas' },
-  { tipo: 'deuda-personal', icono: 'i-personales', titulo: 'Con una persona', ejemplo: 'Familia, amigos, natillera, fiado' },
+  { tipo: 'deuda-personal', icono: 'i-personales', titulo: 'Con una persona', ejemplo: 'Familia, amigos, tu jefe, fiado' },
 ];
 
 /**

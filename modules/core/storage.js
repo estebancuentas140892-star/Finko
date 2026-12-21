@@ -12,6 +12,7 @@ import { S, EventBus, createInitialState } from './state.js';
 import {
   ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida, CATEGORIAS_AGENDA, RENOMBRES_CATEGORIA_AGENDA, TIPOS_LLAVE,
   RENOMBRES_CATEGORIA_GASTO_V59, RENOMBRES_CATEGORIA_GASTO, SUBCATEGORIAS_A_CARRO, SUBCATEGORIAS_UNIDAS,
+  CATEGORIAS_NUEVAS_V61,
 } from './constants.js';
 
 /** Clave de localStorage. Bumpear con cuidado: implica migración. */
@@ -21,7 +22,7 @@ const STORAGE_KEY = 'fk_v1';
 const DEBOUNCE_MS = 200;
 
 /** Versión esperada del schema en memoria. */
-const SCHEMA_VERSION = 60;
+const SCHEMA_VERSION = 61;
 
 /** Timer interno del debounce. Variable de módulo - nunca en window. */
 let _saveTimer = null;
@@ -950,6 +951,35 @@ function _migrate(raw) {
       if (!Number.isFinite(tasa) || tasa <= 0) continue;
       for (let i = 0; i < 3 && tasa < piso; i++) tasa *= 100;
       c.tasa = Number(tasa.toFixed(8));
+    }
+  }
+
+  // v60 → v61: categorías nuevas (CAT.5, ADR 259 D7). Una categoría propia
+  // que se llama como una de las nuevas de su sección ("Tecnología" en
+  // Gastos, "Parqueadero" en fijos) se retira y sus registros toman la de
+  // Finko, como hizo v55. Idempotente: sin propias que choquen, no hace nada.
+  if ((typeof data._version === 'number' ? data._version : 1) < 61 && Array.isArray(data.categoriasPersonalizadas)) {
+    const clave = (s) => String(s ?? '').trim().toLocaleLowerCase('es').normalize('NFD').replace(/\p{Diacritic}/gu, '');
+    const nativas = { gasto: new Map(), fijo: new Map() };
+    for (const [seccion, lista] of Object.entries(CATEGORIAS_NUEVAS_V61)) for (const c of lista) nativas[seccion].set(clave(c), c);
+    const cambio = { gasto: new Map(), fijo: new Map() };
+    data.categoriasPersonalizadas = data.categoriasPersonalizadas.filter(c => {
+      const seccion = c?.seccion === 'fijo' ? 'fijo' : 'gasto';
+      const nativa = c && nativas[seccion].get(clave(c.nombre));
+      if (nativa) cambio[seccion].set(c.nombre, nativa);
+      return !nativa;
+    });
+    for (const g of Array.isArray(data.gastos) ? data.gastos : []) {
+      if (g && cambio.gasto.has(g.categoria)) g.categoria = cambio.gasto.get(g.categoria);
+    }
+    for (const p of Array.isArray(data.presupuestos) ? data.presupuestos : []) {
+      if (p && cambio.gasto.has(p.categoria)) p.categoria = cambio.gasto.get(p.categoria);
+    }
+    for (const c of Array.isArray(data.compromisos) ? data.compromisos : []) {
+      if (!c || c.tipo !== 'fijo' || !cambio.fijo.has(c.categoria)) continue;
+      const nativa = cambio.fijo.get(c.categoria);
+      if (c.descripcion === c.categoria) c.descripcion = nativa;
+      c.categoria = nativa;
     }
   }
 

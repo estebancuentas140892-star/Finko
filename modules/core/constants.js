@@ -559,6 +559,9 @@ export const CATEGORIAS_GASTO = [
   'Cuidado personal',
   // APR.3e (ADR 093 D3): la mesada y el premio del niño se anotan aquí.
   'Familia',
+  // CAT.5 (ADR 259 D1): recargas, accesorios y arreglos del celular o el
+  // computador; antes caían en Otros.
+  'Tecnología',
   'Gastos hormiga',
   'Deudas',
   'Ahorro',
@@ -611,6 +614,7 @@ export const CATEGORIA_ICONO = {
   'Mascotas':           'c-mascotas',
   'Cuidado personal':   'c-cuidado',
   'Familia':            'c-familia',
+  'Tecnología':         'c-telefono',
   'Gastos hormiga':     'c-hormiga',
   'Deudas':             'i-deudas',
   'Ahorro':             'i-ahorro',
@@ -673,6 +677,8 @@ export const CARACTER_CATEGORIA_GASTO = Object.freeze({
   // GAS.10b (ADR 185 D3): deseo sin preguntar.
   'Entretenimiento':  'gusto',
   'Familia':          'necesidad',
+  // CAT.5 (ADR 259 D1): la recarga es necesidad; el equipo nuevo, depende.
+  'Tecnología':       'depende',
   'Otros':            'depende',
   // SUS.2b: las que ya no se ofrecen pero viven en gastos guardados. Quien
   // anotó algo en "Gastos hormiga" ya dijo que era un gusto (SUS.1b la
@@ -711,6 +717,8 @@ export const SUBCATEGORIAS_GASTO = Object.freeze([
   { id: 'mecato-helado',        nombre: 'Helado',                     categorias: ['Antojos'] },
   { id: 'mecato-bebidas',       nombre: 'Gaseosas y jugos',           categorias: ['Antojos'] },
   { id: 'mecato-panaderia',     nombre: 'Panadería y fritos',         categorias: ['Antojos'] },
+  // CAT.5 (ADR 259 D2): el gasto hormiga más típico, con nombre propio.
+  { id: 'mecato-cigarrillo',    nombre: 'Cigarrillo o vapeador',      categorias: ['Antojos'] },
 
   { id: 'cafe-tinto',           nombre: 'Tinto',                      categorias: ['Café'] },
   { id: 'cafe-cafeteria',       nombre: 'Café de cafetería',          categorias: ['Café'] },
@@ -735,22 +743,28 @@ export const SUBCATEGORIAS_GASTO = Object.freeze([
   { id: 'transp-peajes',        nombre: 'Peajes',                     categorias: ['Carro o moto'] },
   { id: 'carro-lavado',         nombre: 'Lavado',                     categorias: ['Carro o moto'] },
   { id: 'carro-taller',         nombre: 'Taller y repuestos',         categorias: ['Carro o moto'] },
+  { id: 'carro-soat',           nombre: 'SOAT y tecnomecánica',       categorias: ['Carro o moto'] },
 
   { id: 'salud-medicamentos',   nombre: 'Medicamentos',               categorias: ['Salud'] },
   { id: 'salud-cita',           nombre: 'Cita o copago',              categorias: ['Salud'] },
   { id: 'salud-examenes',       nombre: 'Exámenes',                   categorias: ['Salud'] },
   { id: 'salud-optica',         nombre: 'Óptica',                     categorias: ['Salud'] },
   { id: 'salud-odontologia',    nombre: 'Odontología',                categorias: ['Salud'] },
+  { id: 'salud-terapias',       nombre: 'Terapias',                   categorias: ['Salud'] },
 
   { id: 'edu-utiles',           nombre: 'Útiles y fotocopias',        categorias: ['Educación'] },
   { id: 'edu-libros',           nombre: 'Libros',                     categorias: ['Educación'] },
   { id: 'edu-curso',            nombre: 'Curso o taller',             categorias: ['Educación'] },
   { id: 'edu-matricula',        nombre: 'Matrícula',                  categorias: ['Educación'] },
+  { id: 'edu-uniformes',        nombre: 'Uniformes',                  categorias: ['Educación'] },
+  { id: 'edu-actividades',      nombre: 'Salidas y actividades',      categorias: ['Educación'] },
 
   { id: 'hogar-aseo',           nombre: 'Aseo y limpieza',            categorias: ['Hogar'] },
   { id: 'hogar-herramientas',   nombre: 'Ferretería y arreglos',      categorias: ['Hogar'] },
   { id: 'hogar-muebles',        nombre: 'Muebles y electrodomésticos', categorias: ['Hogar'], caracter: 'depende' },
   { id: 'hogar-decoracion',     nombre: 'Decoración',                 categorias: ['Hogar'], caracter: 'gusto' },
+  { id: 'hogar-gas',            nombre: 'Gas de pipeta',              categorias: ['Hogar'] },
+  { id: 'hogar-lavanderia',     nombre: 'Lavandería',                 categorias: ['Hogar'], caracter: 'depende' },
 
   { id: 'masc-comida',          nombre: 'Comida',                     categorias: ['Mascotas'] },
   { id: 'masc-veterinario',     nombre: 'Veterinario',                categorias: ['Mascotas'] },
@@ -778,6 +792,15 @@ export const SUBCATEGORIAS_GASTO = Object.freeze([
   { id: 'familia-mesada',       nombre: 'Mesada',                     categorias: ['Familia'] },
   { id: 'familia-ayuda',        nombre: 'Ayuda a un familiar',        categorias: ['Familia'] },
   { id: 'familia-regalos',      nombre: 'Regalos',                    categorias: ['Familia'], caracter: 'depende' },
+  // CAT.5 (ADR 259 D2): pañales, leche de fórmula y lo del bebé.
+  { id: 'familia-bebe',         nombre: 'Cosas del bebé',             categorias: ['Familia'] },
+
+  // CAT.5 (ADR 259 D1): Tecnología.
+  { id: 'tec-recargas',         nombre: 'Recargas y paquetes',        categorias: ['Tecnología'], caracter: 'necesidad' },
+  { id: 'tec-arreglos',         nombre: 'Arreglos',                   categorias: ['Tecnología'], caracter: 'necesidad' },
+  { id: 'tec-accesorios',       nombre: 'Accesorios y cargadores',    categorias: ['Tecnología'] },
+  { id: 'tec-equipos',          nombre: 'Celular o computador',       categorias: ['Tecnología'] },
+  { id: 'tec-apps',             nombre: 'Apps y compras en línea',    categorias: ['Tecnología'], caracter: 'gusto' },
 ]);
 
 /**
@@ -881,6 +904,7 @@ export const TONO_CATEGORIA = Object.freeze({
   'Educación':          'educacion',
   'Cuidado personal':   'cuidado',
   'Familia':            'restaurantes',
+  'Tecnología':         'servicios',
 });
 
 /**
@@ -893,7 +917,7 @@ export const AREAS_GASTO = Object.freeze([
   // GAS.13a (ADR 188 D1): el área se llama Transporte y la categoría que
   // antes se llamaba así, "Bus, taxi y apps": ninguna repite el nombre de otra.
   { nombre: 'Transporte',     categorias: ['Bus, taxi y apps', 'Carro o moto'] },
-  { nombre: 'Personal',       categorias: ['Salud', 'Cuidado personal', 'Ropa', 'Entretenimiento'] },
+  { nombre: 'Personal',       categorias: ['Salud', 'Cuidado personal', 'Ropa', 'Entretenimiento', 'Tecnología'] },
   { nombre: 'Casa y familia', categorias: ['Hogar', 'Familia', 'Mascotas', 'Educación'] },
 ]);
 
@@ -921,6 +945,10 @@ export const DATO_PAGO_FIJO = Object.freeze({
   'Arriendo':           _A_QUIEN,
   'Administración':     _A_QUIEN,
   'Servicio doméstico': _A_QUIEN,
+  'Transporte escolar': _A_QUIEN,
+  'Parqueadero':        _A_QUIEN,
+  'Ayuda a la familia': _A_QUIEN,
+  'Donaciones':         _A_QUIEN,
   'Educación':          Object.freeze({ rotulo: 'Código del estudiante', ayuda: 'El del recibo del colegio' }),
   'Seguros':            _POLIZA,
   'Medicina prepagada': _POLIZA,
@@ -993,6 +1021,15 @@ export function paraQueSirve(...rotulos) {
 export function datoPagoDeFijo(categoria) {
   return DATO_PAGO_FIJO[categoria] ?? DATO_PAGO_FIJO_OTROS;
 }
+
+/**
+ * CAT.5 (ADR 259 D7, migración v61): las categorías que nacen en esta
+ * versión, por sección. Una propia con el mismo nombre se une a ella.
+ */
+export const CATEGORIAS_NUEVAS_V61 = Object.freeze({
+  gasto: Object.freeze(['Tecnología']),
+  fijo: Object.freeze(['Transporte escolar', 'Parqueadero', 'Ayuda a la familia', 'Donaciones']),
+});
 
 /** GAS.13a (ADR 188 D1, migración v59): la categoría Transporte se renombra. */
 export const RENOMBRES_CATEGORIA_GASTO_V59 = Object.freeze({ 'Transporte': 'Bus, taxi y apps' });
@@ -1097,6 +1134,11 @@ export const CATEGORIAS_AGENDA = [
   'Gimnasio',
   'Servicio doméstico',
   'Cuota de manejo',
+  // CAT.5 (ADR 259 D3): pagos con fecha y valor que casi no cambia.
+  'Transporte escolar',
+  'Parqueadero',
+  'Ayuda a la familia',
+  'Donaciones',
   'Otros',
 ];
 
@@ -1108,10 +1150,10 @@ export const CATEGORIAS_AGENDA = [
  * clave del color (`data-familia` en CSS, sobre los tokens de sección).
  */
 export const GRUPOS_CATEGORIA_AGENDA = Object.freeze([
-  { familia: 'casa',    nombre: 'Casa',                       categorias: ['Arriendo', 'Administración', 'Servicios públicos', 'Servicio doméstico'] },
+  { familia: 'casa',    nombre: 'Casa y familia',             categorias: ['Arriendo', 'Administración', 'Servicios públicos', 'Servicio doméstico', 'Parqueadero', 'Ayuda a la familia', 'Donaciones'] },
   { familia: 'conexion', nombre: 'Conexión y entretenimiento', categorias: ['Internet y TV', 'Celular', 'Streaming', 'Suscripciones'] },
   { familia: 'salud',   nombre: 'Salud y bienestar',          categorias: ['Medicina prepagada', 'Seguridad social', 'Seguros', 'Gimnasio'] },
-  { familia: 'estudio', nombre: 'Estudio, banco e impuestos', categorias: ['Educación', 'Cuota de manejo', 'Impuestos'] },
+  { familia: 'estudio', nombre: 'Estudio, banco e impuestos', categorias: ['Educación', 'Transporte escolar', 'Cuota de manejo', 'Impuestos'] },
   { familia: 'otros',   nombre: '¿No está en la lista?',      categorias: ['Otros'] },
 ]);
 
@@ -1162,8 +1204,12 @@ export function esCategoriaAgenda(categoria) {
  *
  * GF.1 (ADR 167): las categorías nuevas son esenciales (la lista sigue
  * cerrada) y "Celular" hereda la decisión de "Telefonía".
+ *
+ * CAT.5 (ADR 259 D3): Donaciones entra (el diezmo o la fundación se dan por
+ * decisión propia); Transporte escolar, Parqueadero y Ayuda a la familia son
+ * esenciales.
  */
-export const CATEGORIAS_AGENDA_NO_ESENCIALES = ['Streaming', 'Suscripciones'];
+export const CATEGORIAS_AGENDA_NO_ESENCIALES = ['Streaming', 'Suscripciones', 'Donaciones'];
 
 /**
  * Qué tags de `MARCAS` ofrece cada categoría de gasto fijo en el selector de
@@ -1208,6 +1254,10 @@ export const CATEGORIA_AGENDA_ICONO = {
   'Gimnasio':           'c-pesa',
   'Servicio doméstico': 'c-hogar',
   'Cuota de manejo':    'i-deudas',
+  'Transporte escolar': 'c-bus',
+  'Parqueadero':        'c-carro',
+  'Ayuda a la familia': 'c-familia',
+  'Donaciones':         'c-regalo',
   'Otros':              'c-otros',
   // Retiradas (GF.1): solo para los fijos que ya las tenían.
   'Mercado':            'c-mercado',
@@ -1233,6 +1283,8 @@ export const CATEGORIAS_DEUDA = [
   'Vehículo',
   'Educativo',
   'Compra a cuotas',
+  // CAT.5 (ADR 259 D4): el microcrédito para trabajar (Bancamía, Mundo Mujer).
+  'Negocio',
   'Otra',
 ];
 
@@ -1261,6 +1313,7 @@ export const CATEGORIA_DEUDA_ICONO = {
   'Vehículo':           'c-carro',
   'Educativo':          'c-birrete',
   'Compra a cuotas':    'c-compras',
+  'Negocio':            'c-maletin',
   'Otra':               'c-otros',
 };
 
@@ -1275,17 +1328,28 @@ export const CATEGORIAS_DEUDA_PERSONAL = [
   'Familiar',
   'Amigo',
   'Vecino',
+  // CAT.5 (ADR 259 D4): el adelanto de sueldo que da el jefe o la empresa.
+  'Jefe o empresa',
   'Natillera',
   'Prestamista particular',
   'Fiado',
   'Otro',
 ];
 
+/**
+ * Las relaciones que ofrece el formulario de deuda con una persona. CAT.5
+ * (ADR 259 D5): la natillera es un ahorro, no una deuda; se va de la lista y
+ * de los ejemplos, y vive en Metas. Las deudas ya guardadas con ella se
+ * siguen leyendo y editando (queda en `CATEGORIAS_DEUDA_PERSONAL`).
+ */
+export const CATEGORIAS_DEUDA_PERSONAL_USUARIO = CATEGORIAS_DEUDA_PERSONAL.filter(c => c !== 'Natillera');
+
 /** Ícono del sprite por relación de deuda personal. Solo UI; nunca en el valor almacenado. */
 export const CATEGORIA_DEUDA_PERSONAL_ICONO = {
   'Familiar':               'c-familia',
   'Amigo':                  'c-amigos',
   'Vecino':                 'c-vecino',
+  'Jefe o empresa':         'c-edificio',
   'Natillera':              'c-bolsa',
   'Prestamista particular': 'c-maletin',
   'Fiado':                  'c-tienda',
@@ -1312,6 +1376,9 @@ export const CATEGORIAS_META = [
   'Hijo(s)',
   'Vacaciones',
   'Emprendimiento',
+  // CAT.5 (ADR 259 D5): lo que aportas cada semana o quincena y te entregan
+  // en diciembre. Es ahorro: sale de ti pero queda guardado.
+  'Natillera',
   'Otra',
 ];
 
@@ -1390,6 +1457,10 @@ export const SUBCATEGORIAS_META = [
   { id: 'emprendimiento-capital', nombre: 'Capital inicial',         categorias: ['Emprendimiento'] },
   { id: 'emprendimiento-equipos', nombre: 'Equipos y herramientas',  categorias: ['Emprendimiento'] },
   { id: 'emprendimiento-local',   nombre: 'Local o puesto',          categorias: ['Emprendimiento'] },
+  // Natillera (CAT.5, ADR 259 D5): con quién la haces.
+  { id: 'natillera-barrio',      nombre: 'Del barrio o los vecinos', categorias: ['Natillera'] },
+  { id: 'natillera-trabajo',     nombre: 'Del trabajo',              categorias: ['Natillera'] },
+  { id: 'natillera-familia',     nombre: 'De la familia',            categorias: ['Natillera'] },
 ];
 
 /**
@@ -1415,6 +1486,7 @@ export const CATEGORIA_META_ICONO = {
   'Hijo(s)':        'c-biberon',
   'Vacaciones':     'c-palmera',
   'Emprendimiento': 'c-cohete',
+  'Natillera':      'c-bolsa',
   'Otra':           'c-otros',
 };
 
@@ -1448,6 +1520,7 @@ export const CATEGORIA_META_SILUETA = {
   'Hijo(s)':        'biberon',
   'Vacaciones':     'avion',
   'Emprendimiento': 'cohete',
+  'Natillera':      'caja',
   'Otra':           'caja',
 };
 

@@ -226,7 +226,7 @@ test.describe('ADR 208: deuda con una persona', () => {
     await nombre.press('Enter');
     await expect(titulo).toHaveText('¿Quién es para ti?');
     await expect(form.locator('#comp-papel-nombre')).toHaveText('Juan Diego');
-    await expect(form.locator('.papel-teclado .chip-cat__label')).toHaveText(['Familiar', 'Amigo', 'Vecino', 'Natillera', 'Prestamista', 'La tienda (fiado)', 'Otro']);
+    await expect(form.locator('.papel-teclado .chip-cat__label')).toHaveText(['Familiar', 'Amigo', 'Vecino', 'Jefe o empresa', 'Prestamista', 'La tienda (fiado)', 'Otro']);
     await form.locator('.papel-teclado .chip-cat', { hasText: 'Prestamista' }).click();
     await expect(titulo).toHaveText('¿Cuánto le debes?');
     await expect(form.locator('[data-preguntas-s]')).toHaveText('Lo que te falta, no lo que te prestó.');
