@@ -24,7 +24,7 @@ import { describe, it, expect } from 'vitest';
 import {
   avisosDeLectura, AVISO_LECTOR_PROPIO, textoDeProgreso, porcentajeDeProgreso, htmlInicioEscaner, htmlAntesDeElegir, htmlLeyendo,
   htmlResultado, htmlErrorEscaner, MENSAJES_ERROR, CONSEJOS_CALIDAD, CONFIANZA_DUDOSA,
-  horaLegible, nitLegible, filasDelDocumento, htmlElegirDeuda, htmlElegirFijo, htmlRevisarFijo, fechaDelPagoFijo,
+  horaLegible, nitLegible, filasDelDocumento, htmlElegirDeuda, htmlElegirFijo, htmlRevisarFijo, fechaDelPagoFijo, cambiaCadaMes, textoDelValorFijo,
   TIPOS_DOCUMENTO, MENSAJES_GUARDAR, datosParaGuardar, nombreDelDocumento, detalleDelDocumento,
   htmlBotonDocumentos, htmlAvisoGuardar, htmlGuardado, htmlDocumentos, htmlDocumento,
   htmlCasillaGuardar, htmlDocumentoAusente, valorParaEditar,
@@ -329,6 +329,27 @@ describe('del resultado a registrar (LEC.4)', () => {
     });
     expect(pagar.textContent.trim()).toBe('Pagar $12.000');
     expect(d.querySelector('[data-action="escanear-elegir-fijo"]').textContent).toBe('Volver');
+  });
+
+  it('ADR 257: la luz, el internet y el celular cambian cada mes; el arriendo no, salvo que lo leído sea una cuenta', () => {
+    expect(cambiaCadaMes({ categoria: 'Servicios públicos' })).toBe(true);
+    expect(cambiaCadaMes({ categoria: 'Internet y TV' })).toBe(true);
+    expect(cambiaCadaMes({ categoria: 'Celular' })).toBe(true);
+    expect(cambiaCadaMes({ categoria: 'Arriendo' })).toBe(false);
+    expect(cambiaCadaMes({ categoria: 'Streaming' })).toBe(false);
+    expect(cambiaCadaMes({ categoria: null }, { tipo: 'cuenta' })).toBe(true);
+    expect(cambiaCadaMes(null)).toBe(false);
+  });
+
+  it('ADR 257: "Pago de X" de una cuenta que cambia dice antes y ahora y lleva data-actualizar-valor', () => {
+    const fijo = { id: 'f1', label: 'Energía', monto: 120_000, cambia: true };
+    const d = div(htmlRevisarFijo({ propuesta, fijo, mes: '2026-12', fecha: '2026-12-15' }));
+    expect(d.querySelector('#escaner-fijo-pista').textContent).toBe('Es el valor del recibo. Antes $120.000, ahora $12.000: tu gasto fijo queda en $12.000.');
+    expect('actualizarValor' in d.querySelector('[data-escaner-pagar]').dataset).toBe(true);
+    expect(textoDelValorFijo(fijo, 120_000)).toBe('Tu gasto fijo sigue en $120.000.');
+    expect(textoDelValorFijo({ ...fijo, cambia: false }, 12_000)).toBe('Tu gasto fijo sigue en $120.000.');
+    const fijo2 = div(htmlRevisarFijo({ propuesta, fijo: { ...fijo, cambia: false }, mes: '2026-12', fecha: '2026-12-15' }));
+    expect('actualizarValor' in fijo2.querySelector('[data-escaner-pagar]').dataset).toBe(false);
   });
 
   it('LEC.4c: un total dudoso pide revisar el valor', () => {

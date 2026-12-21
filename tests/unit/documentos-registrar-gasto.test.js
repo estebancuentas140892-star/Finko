@@ -178,6 +178,32 @@ describe('LEC.4: "Registrar como gasto" desde el escáner', () => {
     expect(S.compromisos.find(c => c.id === 'f1').monto).toBe(120_000);
   });
 
+  it('ADR 257: la cuenta de la luz deja su valor nuevo en el fijo, con "antes y ahora" y Deshacer', async () => {
+    guardar('compromisos', { id: 'f3', descripcion: 'Energía EPM', tipo: 'fijo', categoria: 'Servicios públicos', monto: 120_000, frecuencia: 'Mensual', diaPago: 20, fechaCreacion: '2026-12-01', activo: true });
+    const interpretacion = interpretarDocumento({ texto: RECIBO, hoy: HOY, fuente: 'pdf-texto' });
+    const hoja = document.getElementById('modal-escaner');
+    hoja.querySelector('#modal-escaner-body').innerHTML = htmlRevisarFijo({
+      propuesta: propuestaDeGasto(interpretacion, HOY), fijo: { id: 'f3', label: 'Energía EPM', monto: 120_000, cambia: true }, mes: '2026-12', fecha: '2026-12-15',
+    });
+    abrirModal(hoja);
+    const aviso = hoja.querySelector('[data-escaner-valor-fijo]');
+    expect(aviso.textContent).toBe('Antes $120.000, ahora $11.300: tu gasto fijo queda en $11.300.');
+    const campo = hoja.querySelector('#escaner-fijo-monto');
+    campo.value = '134.500';
+    campo.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(aviso.textContent).toBe('Antes $120.000, ahora $134.500: tu gasto fijo queda en $134.500.');
+
+    tocar(hoja.querySelector('[data-escaner-pagar]'));
+    await vi.waitFor(() => expect(S.gastos).toHaveLength(1));
+    expect(S.gastos[0]).toMatchObject({ compromisoId: 'f3', monto: 134_500 });
+    expect(S.compromisos.find(c => c.id === 'f3').monto).toBe(134_500);
+    const toast = document.querySelector('.fk-toast');
+    expect(toast.querySelector('.fk-toast__titulo').textContent).toBe('Energía EPM: antes $120.000, ahora $134.500');
+    toast.querySelector('.fk-toast__accion').click();
+    expect(S.compromisos.find(c => c.id === 'f3').monto).toBe(120_000);
+    expect(S.gastos).toHaveLength(1);
+  });
+
   it('LEC.4c: una fecha que no es de ese mes, o futura, no se usa: el pago va con hoy', async () => {
     guardar('compromisos', { id: 'f2', descripcion: 'Internet', tipo: 'fijo', monto: 95_000, frecuencia: 'Mensual', diaPago: 20, fechaCreacion: '2026-12-01', activo: true });
     for (const fecha of ['2026-11-28', '2026-12-24']) {

@@ -1,6 +1,6 @@
 # Changelog - Finko Claude
 
-> Revisado: 2026-12-20.
+> Revisado: 2026-12-21.
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/).
 Versiones en [Semantic Versioning](https://semver.org/lang/es/).
@@ -11,6 +11,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 ---
 
 ## Mes corriente (2026-12)
+
+### feat(documentos): la cuenta que cambia cada mes deja su valor nuevo · 2026-12-21
+
+[ADR 257](DECISIONS/257-la-cuenta-que-cambia-deja-su-valor-nuevo.md); ficha [`contexto/documentos.md`](contexto/documentos.md). SW v1017 (v1016 es de la rama del ADR 256). Pagar la luz o el internet desde su factura dejaba el fijo con el valor viejo.
+
+- "Pago de X" de una cuenta de Servicios públicos, Internet y TV o Celular dice "Antes $X, ahora $Y" y, al pagar, el fijo queda con el valor nuevo; un aviso trae "Deshacer".
+- El arriendo y las suscripciones siguen igual: un pago distinto ahí suele ser un abono.
+- Tests: 3 unitarios nuevos.
 
 ### style(documentos): textos más cortos en la hoja de contarle a Finko · 2026-12-21
 

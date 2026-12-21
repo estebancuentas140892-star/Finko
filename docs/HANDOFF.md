@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-21. Última tarea cerrada: el mensaje de cualquier empresa (ADR 255).
+> Revisado: 2026-12-21. Última tarea cerrada: la cuenta que cambia cada mes deja su valor nuevo (ADR 257).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,7 +13,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7756/7756 (2026-12-21) |
+| Tests unitarios + integración | 7760/7760 (2026-12-21) |
 | Tests E2E | 998/999 (2026-12-19); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**La cuenta que cambia cada mes deja su valor nuevo - 2026-12-21**
+Pagar la luz, el internet o el celular desde su factura deja el fijo con el valor nuevo, con "antes y ahora" y Deshacer ([ADR 257](DECISIONS/257-la-cuenta-que-cambia-deja-su-valor-nuevo.md)). SW v1017.
 
 **El mensaje de cualquier empresa - 2026-12-21**
 "Un mensaje que te llegó" lee el SMS de tu banco, Claro, EPM u otra empresa, y toma la empresa como quien cobra ([ADR 255](DECISIONS/255-el-mensaje-de-cualquier-empresa.md)). SW v1013.
@@ -36,9 +39,6 @@ El ingreso fijo y la deuda dichos salen completos (quincena = 15 y 30, sueldo el
 
 **Pausar un gasto fijo sin fechas - 2026-12-20**
 El fijo nuevo no pide fechas; "Pausar", "Ya no lo pago" y "Reanudar" van en un toque, y "cada quincena" dicho es el 15 sin preguntar ([ADR 252](DECISIONS/252-pausar-un-fijo-sin-fechas.md)). SW v1010.
-
-**El teclado de Finko en cada monto - 2026-12-20**
-Los montos que todavía abrían el teclado del celular (perfil fiscal, fijo en otra moneda, reparto, filtros, estrategia) abren el de Finko en una bandeja abajo, con la hoja encima ([ADR 251](DECISIONS/251-el-teclado-de-finko-en-cada-monto.md)). SW v1009.
 
 ---
 
