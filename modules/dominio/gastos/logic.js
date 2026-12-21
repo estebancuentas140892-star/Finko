@@ -6,6 +6,7 @@
 import { CATEGORIAS_GASTO_USUARIO, SUBCATEGORIAS_GASTO, TARJETA_PREFIJO, iconoDeCategoriaGasto } from '../../core/constants.js';
 import { hijoPorId } from '../../infra/taxonomia.js';
 import { f } from '../../infra/utils.js';
+import { desdeMiles } from '../../infra/miles.js';
 import { UMBRAL_GASTO_HORMIGA, gastosHormiga, caracterDeGasto } from '../../infra/hormiga.js';
 
 // ── FILTROS Y AGRUPACIÓN ─────────────────────────────────────────
@@ -792,7 +793,46 @@ export function normalizarGasto(datos) {
       ? datos.caracter : null,
   };
   if (datos.descripcion?.trim()) base.descripcion = datos.descripcion.trim();
+  const compra = compraDelGasto(datos, base.monto);
+  if (compra) base.compra = compra;
   return base;
+}
+
+/**
+ * ADR 258 D1: los datos de la factura que una persona usa de verdad, y nada
+ * más (lo demás queda en el documento guardado): la hora, con cuánto pagó en
+ * efectivo (el cambio se calcula, no se guarda), el número de la factura y el
+ * NIT del lugar. Llegan del formulario como `compraHora`, `compraPagaste`,
+ * `compraFactura` y `compraNit`. Lo que pagó por debajo del gasto no es un
+ * pago en efectivo con cambio: se descarta. Pura.
+ *
+ * @param {Record<string, unknown>} datos lo del formulario.
+ * @param {number} monto el valor del gasto.
+ * @returns {{ hora?: string, pagaste?: number, factura?: string, nit?: string }|null}
+ */
+export function compraDelGasto(datos, monto) {
+  const compra = {};
+  const hora = String(datos?.compraHora ?? '').trim();
+  if (/^([01]\d|2[0-3]):[0-5]\d$/.test(hora)) compra.hora = hora;
+  const pagaste = desdeMiles(String(datos?.compraPagaste ?? '')) ?? 0;
+  if (pagaste > 0 && pagaste >= (Number(monto) || 0)) compra.pagaste = pagaste;
+  const factura = String(datos?.compraFactura ?? '').trim().slice(0, 40);
+  if (factura) compra.factura = factura;
+  const nit = String(datos?.compraNit ?? '').replace(/[^\d-]/g, '').slice(0, 20);
+  if (/\d{5,}/.test(nit)) compra.nit = nit;
+  return Object.keys(compra).length > 0 ? compra : null;
+}
+
+/**
+ * ADR 258 D2: la hora como se dice en Colombia ("3:45 p. m."). Pura.
+ * @param {string} hora `HH:MM`.
+ * @returns {string}
+ */
+export function horaDicha(hora) {
+  const m = /^(\d{2}):(\d{2})$/.exec(hora ?? '');
+  if (!m) return '';
+  const h = Number(m[1]);
+  return `${h % 12 || 12}:${m[2]} ${h < 12 ? 'a. m.' : 'p. m.'}`;
 }
 
 /**

@@ -19,7 +19,7 @@ import { icon, tejaCategoria } from '../../infra/icons.js';
 import { SALDO_MASCARA_CUENTA } from '../../infra/render.js';
 import { iconoDeCategoriaGasto, tonoDeCategoria } from '../../core/constants.js';
 import { calcularProgreso, presupuestosActivos } from '../presupuesto/logic.js';
-import { iconoPorOrigen, deltasPorEdicionDeGasto } from './logic.js';
+import { iconoPorOrigen, deltasPorEdicionDeGasto, horaDicha } from './logic.js';
 import { mismaOperacion } from '../../infra/deshacer.js';
 import { caracterDeGasto, aprendidosDe } from '../../infra/hormiga.js';
 import { naturalezaDeGasto, NATURALEZA_GASTO } from '../../infra/naturaleza.js';
@@ -185,6 +185,11 @@ export function htmlDetalleGasto(gasto, { desdeMovimientos = false } = {}) {
     tarjeta && ['Con la tarjeta', tarjeta],
     nota && ['Nota', nota],
     ['Categoría', catKey],
+    // ADR 258 D2: lo de la factura que la persona usa, solo si existe.
+    gasto.compra?.hora && ['Hora', horaDicha(gasto.compra.hora)],
+    gasto.compra?.pagaste > 0 && ['Pagaste con', `${m(gasto.compra.pagaste)}${gasto.compra.pagaste > gasto.monto ? `, te devolvieron ${m(gasto.compra.pagaste - gasto.monto)}` : ''}`],
+    gasto.compra?.factura && ['Factura', `N.º ${gasto.compra.factura}`],
+    gasto.compra?.nit && ['NIT', gasto.compra.nit],
   ].filter(Boolean).map(([k, v]) => `
       <div class="detalle-gasto__dato"><dt>${k}</dt><dd>${_esc(v)}</dd></div>`).join('');
 

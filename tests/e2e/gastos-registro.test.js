@@ -159,6 +159,38 @@ test.describe('GAS.3: Registrar gasto (ADR 156)', () => {
     expect(gasto).toMatchObject({ monto: 45_000, categoria: 'Bus, taxi y apps', subcategoriaId: 'transp-taxi', caracter: 'gusto', cuentaId: 'c1', fecha, nota: 'Con el equipo' });
   });
 
+  test('ADR 258: "Datos de la factura" en su hoja; la hora va con la fecha, lo que te devolvieron bajo lo que pagaste, y queda en el gasto', async ({ page }) => {
+    await sembrar(page, estadoBase({ cuentas: CUENTAS }));
+    await page.goto('/#gast');
+    await page.locator('.nav-item--registrar').click();
+    await page.click('[data-escaner-a-mano]');
+    const form = page.locator('#form-gasto');
+    await expect(form.locator('.kp__k')).toHaveCount(12, { timeout: 10_000 });
+    for (const t of ['3', '3', '1', '0', '0']) await form.locator(`[data-tecla="${t}"]`).click();
+    await form.locator('[data-gasto-seguir="monto"]').click();
+    await form.locator('.teja-op', { hasText: 'Mercado' }).click();
+    await form.locator('[data-etapa="detalle"] .chip-cat', { hasText: 'Supermercado' }).click();
+
+    await expect(form.locator('#gasto-papel-compra .papel__mas-s')).toHaveText('La hora, el cambio y el NIT');
+    await form.locator('#gasto-papel-compra').click();
+    const mini = form.locator('#gasto-mini-compra');
+    await expect(mini).toBeVisible();
+    await mini.locator('[name="compraHora"]').fill('18:42');
+    await mini.locator('[name="compraPagaste"]').fill('50000');
+    await expect(mini.locator('[data-compra-cambio]')).toHaveText('Te devolvieron $16.900');
+    await mini.locator('[name="compraFactura"]').fill('FE-12345');
+    await mini.locator('[name="compraNit"]').fill('900123456-8');
+    await mini.locator('.mini-hoja__pie .btn').click();
+
+    await expect(form.locator('#gasto-papel-fecha .papel__sub')).toHaveText('6:42 p. m.');
+    await expect(form.locator('#gasto-papel-pagaste .papel__sub')).toHaveText('Te devolvieron $16.900');
+    await expect(form.locator('#gasto-papel-factura')).toContainText('N.º FE-12345');
+    await form.locator('.recibo__pie [type="submit"]').click();
+    await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(0);
+    await expect.poll(async () => (await leerEstado(page)).gastos?.at(-1)?.compra)
+      .toEqual({ hora: '18:42', pagaste: 50_000, factura: 'FE-12345', nit: '900123456-8' });
+  });
+
   test('a 320 x 568 el papel se recoge en la tira, se abre con "Sigues en" y en el papel completo el par se apila (GAS.20e, ADR 209 D3 y D4)', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 568 });
     await sembrar(page, estadoBase({ cuentas: CUENTAS }));

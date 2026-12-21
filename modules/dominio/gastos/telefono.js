@@ -46,6 +46,7 @@
 import { S } from '../../core/state.js';
 import {
   AREAS_GASTO, ICONOS_CATEGORIA_GASTO_PROPIA, TARJETA_PREFIJO, iconoDeCategoriaGasto, tonoDeCategoria, CUOTAS_COMPRA,
+  paraQueSirve,
 } from '../../core/constants.js';
 import { f, hoy, esc as _esc } from '../../infra/utils.js';
 import { miles, desdeMiles } from '../../infra/miles.js';
@@ -64,6 +65,7 @@ import { vigilarToques, GRACIA_MS } from '../../ui/toque.js';
 import {
   gastosFrecuentes, tarjetasDeCredito, cuentaHabitual,
   planSiNoAlcanza, validarCategoriaPersonalizada, preguntaNecesidadODeseo,
+  compraDelGasto, horaDicha,
 } from './logic.js';
 import { CATEGORIA_NUEVA_VALUE, htmlDetalleCategoriaGasto, nombreSubcategoriaGasto, textosFilaGasto } from './view.js';
 import { gmfDeRetiro } from '../../infra/pago-compromiso.js';
@@ -453,6 +455,31 @@ function _htmlMiniNota() {
 }
 
 /**
+ * ADR 258 D1 y D2: "Datos de la factura", una hoja aparte como la nota, con
+ * solo lo que una persona usa de su factura: la hora, con cuánto pagó en
+ * efectivo (debajo, lo que le devolvieron), el número de la factura y el NIT.
+ * Todo opcional; lo demás queda en el documento guardado.
+ */
+function _htmlMiniCompra() {
+  const campo = (id, rotulo, input) => `
+        <div class="form-group mini-compra__campo">
+          <label class="label" for="${id}">${rotulo}</label>
+          ${input}
+        </div>`;
+  return htmlMiniHoja({
+    id: 'gasto-mini-compra',
+    titulo: 'Datos de la factura',
+    sub: 'Solo lo que te sirva. Lo demás queda en el documento.',
+    cuerpo: campo('gasto-compra-hora', 'Hora', '<input id="gasto-compra-hora" name="compraHora" class="input" type="time" autocomplete="off" />')
+      + campo('gasto-compra-pagaste', 'Pagaste en efectivo con', `<input id="gasto-compra-pagaste" name="compraPagaste" class="input" type="text" inputmode="numeric" data-miles autocomplete="off" placeholder="Ej. 50.000" aria-describedby="gasto-compra-cambio" />
+          <p class="mini-compra__cambio" id="gasto-compra-cambio" data-compra-cambio aria-live="polite"></p>`)
+      + campo('gasto-compra-factura', 'N.º de factura', '<input data-texto="referencia" id="gasto-compra-factura" name="compraFactura" class="input" type="text" maxlength="40" autocomplete="off" placeholder="Ej. FE-12345" />')
+      + campo('gasto-compra-nit', 'NIT del lugar', '<input data-texto="identificador" id="gasto-compra-nit" name="compraNit" class="input" type="text" maxlength="20" autocomplete="off" placeholder="Ej. 900123456-7" />'),
+    pie: '<button type="button" class="btn btn-primary" data-mini-cerrar>Listo</button>',
+  });
+}
+
+/**
  * El formulario de gasto del teléfono. Mismo contrato que `renderFormGasto`
  * (sin cuentas lo resuelve el caller con el vacío de siempre).
  *
@@ -487,6 +514,7 @@ export function renderFormGastoTelefono({ sugerencias = true, categoriaFija = nu
       ${_htmlMiniCuotas()}
       ${_htmlMiniFecha()}
       ${_htmlMiniNota()}
+      ${_htmlMiniCompra()}
     </form>`;
 }
 
@@ -906,10 +934,16 @@ export function montarFormGastoTelefono(form, { titulo, etapa = 'monto' }) {
     } else if (e.target.name === 'categoriaNuevaNombre') {
       e.preventDefault();
       seguirDesdeCategoria();
-    } else if (e.target.matches('[data-gasto-nota]')) {
+    } else if (e.target.matches('[data-gasto-nota]') || e.target.closest('#gasto-mini-compra')) {
+      // ADR 258: Enter en un dato de la factura cierra su hoja; no guarda.
       e.preventDefault();
       cerrarMiniHoja(e.target.closest('.mini-hoja'));
     }
+  });
+
+  // ADR 258 D2: lo que te devolvieron se ve mientras escribes con cuánto pagaste.
+  form.addEventListener('input', (e) => {
+    if (e.target.name === 'compraPagaste') _pintarRecibo(form);
   });
 
   _controles.set(form, { irA, pintar });
@@ -1040,9 +1074,11 @@ function _pintarPapelGasto(form) {
   }
   const filaFecha = form.querySelector('#gasto-papel-fecha');
   if (filaFecha) {
+    // ADR 258 D2: la hora, debajo de la fecha.
+    const hora = horaDicha(form.querySelector('[name="compraHora"]')?.value ?? '');
     const dicha = fechaPapel(form.querySelector('#gasto-fecha')?.value ?? '', hoy());
-    set(filaFecha, htmlFilaPapel({ icono: 'i-agenda', rotulo: 'Fecha', valor: dicha }));
-    filaFecha.setAttribute('aria-label', `Fecha: ${dicha}. Cambiar`);
+    set(filaFecha, htmlFilaPapel({ icono: 'i-agenda', rotulo: 'Fecha', valor: dicha, sub: hora }));
+    filaFecha.setAttribute('aria-label', `Fecha: ${dicha}${hora ? `, ${hora}` : ''}. Cambiar`);
   }
   const filaCuotas = form.querySelector('#grupo-gasto-cuotas');
   if (filaCuotas) {
@@ -1052,17 +1088,58 @@ function _pintarPapelGasto(form) {
     filaCuotas.setAttribute('aria-label', `Cuotas: ${dichas}. Cambiar`);
   }
   const extra = form.querySelector('[data-gasto-papel-extra]');
-  if (extra) {
-    const nota = form.querySelector('[name="nota"]')?.value?.trim() ?? '';
-    set(extra, nota
-      ? `<button type="button" class="papel__l papel__fila" id="gasto-papel-nota" data-mini="gasto-mini-nota" aria-label="Nota: ${_esc(nota)}. Cambiar">${htmlFilaPapel({ icono: 'i-nota', rotulo: 'Nota', valor: nota })}</button>`
-      : `<p class="papel__agrega">Agrega si quieres</p><div class="papel__agregar"><button type="button" class="papel__mas" id="gasto-papel-nota" data-mini="gasto-mini-nota"><span class="papel__mas-ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="papel__mas-t">Nota</span></button></div>`);
-  }
+  if (extra) set(extra, _htmlExtrasPapel(form, m));
 
   // Si no alcanza, "Sale de" toma la fila (D6); si un nombre no cabe, también (D4).
   if (actual === 'revisar') apilarParPapel(filaCuenta?.closest('.papel__par') ?? null, Boolean(plan));
   _pintarCompleta(form, plan);
   _pintarHormiga(form, { cat, m, origen });
+}
+
+/**
+ * Lo de abajo del papel (GAS.10d y ADR 258 D2): la nota, con cuánto pagaste
+ * y la factura, cada uno solo si tiene algo; lo que falta va en "Agrega si
+ * quieres". La hora va junto a la fecha. Pinta también lo que te devolvieron
+ * en la hoja de la factura.
+ * @param {HTMLFormElement} form
+ * @param {number} monto
+ * @returns {string}
+ */
+function _htmlExtrasPapel(form, monto) {
+  const valor = name => form.querySelector(`[name="${name}"]`)?.value ?? '';
+  const nota = valor('nota').trim();
+  const compra = compraDelGasto({
+    compraHora: valor('compraHora'), compraPagaste: valor('compraPagaste'),
+    compraFactura: valor('compraFactura'), compraNit: valor('compraNit'),
+  }, monto) ?? {};
+  const cambio = compra.pagaste ? compra.pagaste - monto : 0;
+  const cambioEl = form.querySelector('[data-compra-cambio]');
+  if (cambioEl) {
+    const pagaste = desdeMiles(valor('compraPagaste')) ?? 0;
+    cambioEl.textContent = !(pagaste > 0) ? ''
+      : (pagaste < monto ? `Es menos que el gasto (${_plata(monto)})` : (cambio > 0 ? `Te devolvieron ${_plata(cambio)}` : 'Pagaste justo, sin cambio'));
+  }
+  const fila = (id, mini, aria, html) => `<button type="button" class="papel__l papel__fila" id="${id}" data-mini="${mini}" aria-label="${_esc(aria)}. Cambiar">${html}</button>`;
+  const mas = (id, mini, rotulo) => `<button type="button" class="papel__mas" id="${id}" data-mini="${mini}"><span class="papel__mas-ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="papel__mas-t">${_esc(rotulo)}${paraQueSirve(rotulo) ? `<small class="papel__mas-s">${_esc(paraQueSirve(rotulo))}</small>` : ''}</span></button>`;
+  const filas = [];
+  if (nota) filas.push(fila('gasto-papel-nota', 'gasto-mini-nota', `Nota: ${nota}`, htmlFilaPapel({ icono: 'i-nota', rotulo: 'Nota', valor: nota })));
+  if (compra.pagaste) {
+    const sub = cambio > 0 ? `Te devolvieron ${_plata(cambio)}` : 'Sin cambio';
+    filas.push(fila('gasto-papel-pagaste', 'gasto-mini-compra', `Pagaste con ${_plata(compra.pagaste)}. ${sub}`,
+      htmlFilaPapel({ icono: 'i-saldo', rotulo: 'Pagaste con', valor: _plata(compra.pagaste), sub })));
+  }
+  if (compra.factura || compra.nit) {
+    const v = compra.factura ? `N.º ${compra.factura}` : `NIT ${compra.nit}`;
+    const sub = compra.factura && compra.nit ? `NIT ${compra.nit}` : '';
+    filas.push(fila('gasto-papel-factura', 'gasto-mini-compra', `Factura: ${v}${sub ? `, ${sub}` : ''}`,
+      htmlFilaPapel({ icono: 'i-doc', rotulo: 'Factura', valor: v, sub })));
+  }
+  const faltan = [
+    nota ? '' : mas('gasto-papel-nota', 'gasto-mini-nota', 'Nota'),
+    Object.keys(compra).length > 0 ? '' : mas('gasto-papel-compra', 'gasto-mini-compra', 'Datos de la factura'),
+  ].filter(Boolean);
+  return filas.join('')
+    + (faltan.length > 0 ? `<p class="papel__agrega">Agrega si quieres</p><div class="papel__agregar">${faltan.join('')}</div>` : '');
 }
 
 /**

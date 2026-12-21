@@ -2086,6 +2086,18 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
   line-height: 1.4;
 }
 
+/* ADR 258: "Datos de la factura", cuatro casillas cortas; bajo "Pagaste
+   con", lo que te devolvieron. */
+#gasto-mini-compra .mini-compra__campo { margin-top: 0; margin-bottom: var(--fk-space-3); }
+#gasto-mini-compra .mini-compra__cambio {
+  min-height: 1.25em;
+  margin-top: var(--fk-space-1);
+  font-size: var(--fk-text-sm);
+  color: var(--fk-text-muted);
+}
+#gasto-mini-compra .mini-compra__cambio:empty { display: none; }
+[data-gasto-papel-extra] .papel__fila + .papel__agrega { margin-top: var(--fk-space-3); }
+
 /* ── GAS.10e (ADR 185 D6): el gasto fijo, qué es, empresa y sin empresa ──
    Sin "Pagas $X", sin el título ni el aviso: la barra de pasos dice dónde
    estás y la cifra va bajo el título de la hoja. */
