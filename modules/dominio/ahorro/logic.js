@@ -153,7 +153,7 @@ export const MODALIDADES_AHORRO = [
   },
   {
     clave: 'apartados', seccion: 'apartados', label: 'Reservas',
-    para: 'Para pagos que ya sabes que llegan',
+    para: 'Para lo que no tienes presente y suma mucho',
   },
   {
     clave: 'metas', seccion: 'metas', label: 'Metas',

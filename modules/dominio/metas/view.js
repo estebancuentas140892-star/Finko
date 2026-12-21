@@ -433,7 +433,7 @@ function _vacioTelefono() {
     linea: 'Un viaje, un computador: Finko te dice cuánto apartar y cuándo llegas.',
     primaria: { texto: 'Crear mi primera meta', accion: 'nueva-meta' },
     puentes: [htmlPuente({
-      lugar: 'apartados', pregunta: '¿Un gasto que ya sabes que viene, como el SOAT?', destino: 'Va en Ahorro › Reservas',
+      lugar: 'apartados', pregunta: '¿Algo que compras de vez en cuando, como el aseo personal?', destino: 'Va en Ahorro › Reservas',
     })],
   });
 }
@@ -443,9 +443,9 @@ function _renderEmptyState() {
     <div class="empty-state pattern-dots">
       <div class="empty-state__icon">${emptyArt('metas')}</div>
       <p class="empty-state__title">Sin metas de ahorro</p>
-      <p class="empty-state__desc">Crea tu primera meta: un viaje, una laptop, la boda o lo que quieras. Para gastos que ya sabes que vienen (SOAT, impuestos, arriendo), usa Reservas.</p>
+      <p class="empty-state__desc">Crea tu primera meta: un viaje, una laptop, la boda o lo que quieras. Para lo que compras de vez en cuando y suma mucho (aseo personal, SOAT, impuestos), usa Reservas.</p>
       <button class="btn btn-primary" data-action="nueva-meta">+ Crear meta</button>
-      <p class="empty-state__tip">Para gastos que ya sabes que vienen (SOAT, impuestos, arriendo), usa <a class="link" href="#apartados">Reservas</a>.</p>
+      <p class="empty-state__tip">Para lo que compras de vez en cuando y suma mucho (aseo personal, SOAT, impuestos), usa <a class="link" href="#apartados">Reservas</a>.</p>
     </div>`;
 }
 

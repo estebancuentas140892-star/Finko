@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-21. Última tarea cerrada: la ayuda del (?) se desplaza y es más corta (ADR 260).
+> Revisado: 2026-12-21. Última tarea cerrada: Reservas para lo que no tienes presente (ADR 261).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -25,6 +25,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**Reservas para lo que no tienes presente - 2026-12-21**
+Reservas se explica con el aseo personal, la ropa y los regalos, y esas plantillas salen primero ([ADR 261](DECISIONS/261-reservas-para-lo-que-no-tienes-presente.md)). SW v1024.
+
 **La ayuda del (?) se desplaza y es más corta - 2026-12-21**
 La hoja "¿Para qué sirve?" ya se desplaza en el teléfono y dice cada lugar en una o dos frases ([ADR 260](DECISIONS/260-la-ayuda-del-signo-cabe-y-se-lee-rapido.md)). SW v1023.
 
@@ -36,9 +39,6 @@ Tecnología y subcategorías nuevas en Día a día, cuatro fijos nuevos (ruta es
 
 **Lo que sirve de la factura - 2026-12-21**
 La factura del gasto suma la hora, con cuánto pagaste y lo que te devolvieron, y el número de factura con el NIT, solo si existen; el recibo los llena ([ADR 258](DECISIONS/258-lo-que-sirve-de-la-factura.md)). SW v1019.
-
-**La cuenta que cambia cada mes deja su valor nuevo - 2026-12-21**
-Pagar la luz, el internet o el celular desde su factura deja el fijo con el valor nuevo, con "antes y ahora" y Deshacer ([ADR 257](DECISIONS/257-la-cuenta-que-cambia-deja-su-valor-nuevo.md)). SW v1018.
 
 ---
 
