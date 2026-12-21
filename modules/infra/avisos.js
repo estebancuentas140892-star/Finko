@@ -391,7 +391,7 @@ function _deCuotasTerminadas(compromisos, gastos, hoyISO) {
       tipo:      'cuota-terminada',
       severidad: 'baja',
       id:        g.id,
-      nombre:    String(g.nota ?? '').trim() || g.categoria || 'Tu compra',
+      nombre:    String(g.nota ?? '').trim() || String(g.compra?.negocio ?? '').trim() || g.categoria || 'Tu compra',
       monto:     Math.round((Number(g.monto) || 0) / Number(g.cuotas)),
       dias,
       sentido:   'atraso',

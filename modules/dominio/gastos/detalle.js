@@ -183,6 +183,7 @@ export function htmlDetalleGasto(gasto, { desdeMovimientos = false } = {}) {
   const datos = [
     cuenta && ['Salió de', cuenta],
     tarjeta && ['Con la tarjeta', tarjeta],
+    gasto.compra?.negocio && ['Negocio', gasto.compra.negocio],
     nota && ['Nota', nota],
     ['Categoría', catKey],
     // ADR 258 D2: lo de la factura que la persona usa, solo si existe.

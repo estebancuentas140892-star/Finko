@@ -272,7 +272,7 @@ export function categoriaDelComercio(nota, gastos = []) {
   const clave = normalizarRotulo(nota);
   if (!clave) return null;
   const previos = (Array.isArray(gastos) ? gastos : [])
-    .filter(g => g?.categoria && normalizarRotulo(g.nota) === clave)
+    .filter(g => g?.categoria && (normalizarRotulo(g.nota) === clave || normalizarRotulo(g.compra?.negocio) === clave))
     .sort((a, b) => String(b.fecha ?? '').localeCompare(String(a.fecha ?? '')));
   if (previos.length) return previos[0].categoria;
   return _CATEGORIA_POR_COMERCIO.find(([rx]) => rx.test(clave))?.[1] ?? null;

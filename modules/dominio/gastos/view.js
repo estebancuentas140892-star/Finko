@@ -946,7 +946,7 @@ export function complementoDiaGastos(iso) {
 export function textosFilaGasto(gasto, cuentas = [], { conCategoria = true } = {}) {
   const categoria = gasto?.categoria ?? 'Otros';
   const laCuenta = gasto?.cuentaId ? cuentas.find(c => c.id === gasto.cuentaId) ?? null : null;
-  const propios = [gasto?.descripcion, gasto?.nota].map(t => String(t ?? '').trim()).filter(Boolean);
+  const propios = [gasto?.descripcion, gasto?.nota || gasto?.compra?.negocio].map(t => String(t ?? '').trim()).filter(Boolean);
   const sub = nombreSubcategoriaGasto(gasto);
   const titulo = propios[0] ?? sub ?? categoria;
   const subtitulo = [

@@ -914,6 +914,46 @@ describe('FORM.2b - Registrar gasto por etapas en el teléfono', () => {
     expect(form.querySelector('#gasto-papel-factura .papel__sub')).toBeNull();
   });
 
+  it('ADR 262: el negocio del recibo va arriba en la factura y no se repite en la nota', async () => {
+    accion('nuevo-gasto', {
+      monto: '3100', fecha: '2026-11-12', categoria: 'Mercado',
+      nota: 'ÉXITO LAURELES', compraNegocio: 'Éxito Laureles', compraHora: '18:42',
+    });
+    const form = document.getElementById('form-gasto');
+    const arriba = form.querySelector('#gasto-papel-negocio');
+    expect(arriba.hidden).toBe(false);
+    expect(arriba.textContent).toBe('Éxito Laureles');
+    expect(arriba.getAttribute('aria-label')).toBe('Negocio: Éxito Laureles. Cambiar');
+    // Va justo debajo del sello de Finko, antes de lo que gastaste.
+    expect(arriba.previousElementSibling.classList.contains('factura__sello')).toBe(true);
+    expect(form.querySelector('[name="nota"]').value).toBe('');
+    expect(form.querySelector('#gasto-papel-nota.papel__fila')).toBeNull();
+    // Tocarlo abre "Datos de la factura" para corregirlo.
+    arriba.click();
+    const mini = form.querySelector('#gasto-mini-compra');
+    expect(mini.hidden).toBe(false);
+    const campo = mini.querySelector('[name="compraNegocio"]');
+    expect(campo.value).toBe('Éxito Laureles');
+    campo.value = 'Éxito';
+    mini.querySelector('[data-mini-cerrar].btn').click();
+    expect(arriba.textContent).toBe('Éxito');
+    form.dispatchEvent(new Event('submit', { cancelable: true }));
+    await esperar();
+    const g = S.gastos.find(x => x.compra?.negocio === 'Éxito');
+    expect(g?.compra).toEqual({ negocio: 'Éxito', hora: '18:42' });
+    expect(g?.nota).toBe('');
+  });
+
+  it('ADR 262: sin negocio no queda un renglón vacío arriba, y con una nota distinta la nota sigue', () => {
+    accion('nuevo-gasto', { monto: '12000', fecha: '2026-11-12', categoria: 'Mercado', nota: 'Con Ana', compraNegocio: 'D1' });
+    let form = document.getElementById('form-gasto');
+    expect(form.querySelector('[name="nota"]').value).toBe('Con Ana');
+    expect(form.querySelector('#gasto-papel-negocio').textContent).toBe('D1');
+    accion('nuevo-gasto', { monto: '12000', fecha: '2026-11-12', categoria: 'Mercado' });
+    form = document.getElementById('form-gasto');
+    expect(form.querySelector('#gasto-papel-negocio').hidden).toBe(true);
+  });
+
   it('LEC.4: con el total por revisar, o sin categoría, empieza por el monto ya escrito', () => {
     accion('nuevo-gasto', { monto: '50000', categoria: 'Carro o moto', revisarMonto: '' });
     let form = document.getElementById('form-gasto');

@@ -207,7 +207,7 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  *                                    `fk_adjuntos` (`infra/adjuntos.js`). Solo el id: el
  *                                    archivo no viaja en `fk_v1`, el respaldo ni la nube.
  *                                    Sin migración: falta en los demás gastos.
- * @property {{ hora?: string, pagaste?: number, factura?: string, nit?: string }} [compra]
+ * @property {{ negocio?: string, hora?: string, pagaste?: number, factura?: string, nit?: string }} [compra]
  *                                    ADR 258 D1: lo que una persona usa de su factura: la
  *                                    hora (`HH:MM`), con cuánto pagó en efectivo (el cambio
  *                                    se calcula), el número de la factura y el NIT. Cada

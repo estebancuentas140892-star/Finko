@@ -74,9 +74,10 @@ function _nuevoGasto(el) {
 
   // LEC.5b (ADR 232 D6): el documento del recibo escaneado viaja con el gasto.
   if (form && el?.dataset?.adjuntoId) form.dataset.adjuntoId = el.dataset.adjuntoId;
-  // ADR 258 D3: la hora, con cuánto pagaste, la factura y el NIT del recibo.
+  // ADR 258 D3: la hora, con cuánto pagaste, la factura y el NIT del recibo;
+  // ADR 262: también el negocio, que la factura muestra arriba.
   if (form) _marcarCompra(form, {
-    hora: el?.dataset?.compraHora, pagaste: Number(el?.dataset?.compraPagaste) || 0,
+    negocio: el?.dataset?.compraNegocio, hora: el?.dataset?.compraHora, pagaste: Number(el?.dataset?.compraPagaste) || 0,
     factura: el?.dataset?.compraFactura, nit: el?.dataset?.compraNit,
   });
 
@@ -97,7 +98,10 @@ function _nuevoGasto(el) {
   const radioCuotas = cuotasDichas ? [...(form?.querySelectorAll('input[name="cuotas"]') ?? [])].find(r => r.value === cuotasDichas) : null;
   if (radioCuotas) radioCuotas.checked = true;
   if (form && monto > 0) {
-    const nota = el.dataset.nota ?? '';
+    // ADR 262: en el teléfono el negocio ya va arriba en la factura; no se
+    // repite en la nota. El formulario de escritorio no lo tiene: lo deja ahí.
+    const arriba = form.querySelector('[name="compraNegocio"]') && _mismoTexto(el.dataset.nota, el.dataset.compraNegocio);
+    const nota = arriba ? '' : el.dataset.nota ?? '';
     const cuentaId = el.dataset.cuentaId ?? '';
     // ADR 248 D3: lo dicho a Finko trae en qué fue y si fue necesidad o
     // deseo: abre en la factura completa, y cada renglón se toca para cambiarlo.
@@ -705,6 +709,16 @@ function _prellenarCamposGasto(form, datos) {
 }
 
 /**
+ * ADR 262: dos textos que dicen lo mismo ("ÉXITO LAURELES" y "Éxito Laureles").
+ * @param {string|undefined} a
+ * @param {string|undefined} b
+ */
+function _mismoTexto(a, b) {
+  const plano = t => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+  return Boolean(plano(a)) && plano(a) === plano(b);
+}
+
+/**
  * ADR 258 D1: pone los datos de la factura en sus campos (editar, el recibo).
  * @param {HTMLFormElement} form
  * @param {import('../../core/state.js').Gasto['compra']|null|undefined} compra
@@ -714,6 +728,7 @@ function _marcarCompra(form, compra) {
     const campo = form.querySelector(`[name="${name}"]`);
     if (campo) campo.value = valor ?? '';
   };
+  poner('compraNegocio', compra?.negocio);
   poner('compraHora', compra?.hora);
   poner('compraPagaste', compra?.pagaste > 0 ? miles(compra.pagaste) : '');
   poner('compraFactura', compra?.factura);

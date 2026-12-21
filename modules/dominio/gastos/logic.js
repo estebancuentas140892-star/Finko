@@ -333,7 +333,7 @@ export function gastosFrecuentes(gastos, hoyISO, opciones = {}) {
  * @returns {{ clave: string, texto: string }}
  */
 function _conceptoDe(g) {
-  const texto = (g?.descripcion?.trim() || g?.nota?.trim() || '');
+  const texto = (g?.descripcion?.trim() || g?.nota?.trim() || g?.compra?.negocio?.trim() || '');
   const clave = _normalizarTexto(texto).replace(/[^\p{L}]+/gu, ' ').trim();
   return { clave, texto: clave ? texto : '' };
 }
@@ -803,15 +803,18 @@ export function normalizarGasto(datos) {
  * más (lo demás queda en el documento guardado): la hora, con cuánto pagó en
  * efectivo (el cambio se calcula, no se guarda), el número de la factura y el
  * NIT del lugar. Llegan del formulario como `compraHora`, `compraPagaste`,
- * `compraFactura` y `compraNit`. Lo que pagó por debajo del gasto no es un
+ * `compraFactura` y `compraNit`. ADR 262: también el negocio, la entidad o la
+ * empresa que cobró (`compraNegocio`), que la factura muestra arriba. Lo que pagó por debajo del gasto no es un
  * pago en efectivo con cambio: se descarta. Pura.
  *
  * @param {Record<string, unknown>} datos lo del formulario.
  * @param {number} monto el valor del gasto.
- * @returns {{ hora?: string, pagaste?: number, factura?: string, nit?: string }|null}
+ * @returns {{ negocio?: string, hora?: string, pagaste?: number, factura?: string, nit?: string }|null}
  */
 export function compraDelGasto(datos, monto) {
   const compra = {};
+  const negocio = String(datos?.compraNegocio ?? '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  if (negocio) compra.negocio = negocio;
   const hora = String(datos?.compraHora ?? '').trim();
   if (/^([01]\d|2[0-3]):[0-5]\d$/.test(hora)) compra.hora = hora;
   const pagaste = desdeMiles(String(datos?.compraPagaste ?? '')) ?? 0;

@@ -263,6 +263,7 @@ function _htmlPapelGasto({ edicion = false } = {}) {
       <div class="papel" data-papel-hoja tabindex="-1" aria-label="${edicion ? 'Tu gasto' : 'Tu gasto nuevo'}">
         <div class="papel__hoja">
         ${htmlFacturaSello('Comprobante')}
+        <button type="button" class="papel__l papel__negocio" id="gasto-papel-negocio" data-mini="gasto-mini-compra" hidden></button>
         ${corte('puntos')}
         <button type="button" class="papel__l papel__cifra" id="gasto-papel-monto" data-gasto-ir="monto"></button>
         <div class="gasto-papel__cat" data-gasto-papel-cat hidden>
@@ -456,7 +457,7 @@ function _htmlMiniNota() {
 
 /**
  * ADR 258 D1 y D2: "Datos de la factura", una hoja aparte como la nota, con
- * solo lo que una persona usa de su factura: la hora, con cuánto pagó en
+ * solo lo que una persona usa de su factura: el negocio (ADR 262), la hora, con cuánto pagó en
  * efectivo (debajo, lo que le devolvieron), el número de la factura y el NIT.
  * Todo opcional; lo demás queda en el documento guardado.
  */
@@ -470,7 +471,8 @@ function _htmlMiniCompra() {
     id: 'gasto-mini-compra',
     titulo: 'Datos de la factura',
     sub: 'Solo lo que te sirva. Lo demás queda en el documento.',
-    cuerpo: campo('gasto-compra-hora', 'Hora', '<input id="gasto-compra-hora" name="compraHora" class="input" type="time" autocomplete="off" />')
+    cuerpo: campo('gasto-compra-negocio', 'Negocio o empresa', '<input data-texto="entidad" id="gasto-compra-negocio" name="compraNegocio" class="input" type="text" maxlength="60" autocomplete="off" placeholder="Ej. Éxito, EPM, Farmacia La 80" />')
+      + campo('gasto-compra-hora', 'Hora', '<input id="gasto-compra-hora" name="compraHora" class="input" type="time" autocomplete="off" />')
       + campo('gasto-compra-pagaste', 'Pagaste en efectivo con', `<input id="gasto-compra-pagaste" name="compraPagaste" class="input" type="text" inputmode="numeric" data-miles autocomplete="off" placeholder="Ej. 50.000" aria-describedby="gasto-compra-cambio" />
           <p class="mini-compra__cambio" id="gasto-compra-cambio" data-compra-cambio aria-live="polite"></p>`)
       + campo('gasto-compra-factura', 'N.º de factura', '<input data-texto="referencia" id="gasto-compra-factura" name="compraFactura" class="input" type="text" maxlength="40" autocomplete="off" placeholder="Ej. FE-12345" />')
@@ -992,6 +994,15 @@ function _pintarPapelGasto(form) {
     cifra.setAttribute('aria-label', m > 0 ? `Gastaste ${_plata(m)}. Cambiar` : 'Gastaste: sin responder');
   }
 
+  // ADR 262: arriba, el negocio, la entidad o la empresa, como en una factura.
+  const filaNegocio = form.querySelector('#gasto-papel-negocio');
+  if (filaNegocio) {
+    const negocio = (form.querySelector('[name="compraNegocio"]')?.value ?? '').replace(/\s+/g, ' ').trim();
+    filaNegocio.hidden = !negocio;
+    if (filaNegocio.textContent !== negocio) filaNegocio.textContent = negocio;
+    filaNegocio.setAttribute('aria-label', negocio ? `Negocio: ${negocio}. Cambiar` : '');
+  }
+
   // La categoría, su detalle y la pastilla.
   const bloqueCat = form.querySelector('[data-gasto-papel-cat]');
   if (bloqueCat) bloqueCat.hidden = !nombreCat;
@@ -1109,7 +1120,7 @@ function _htmlExtrasPapel(form, monto) {
   const valor = name => form.querySelector(`[name="${name}"]`)?.value ?? '';
   const nota = valor('nota').trim();
   const compra = compraDelGasto({
-    compraHora: valor('compraHora'), compraPagaste: valor('compraPagaste'),
+    compraNegocio: valor('compraNegocio'), compraHora: valor('compraHora'), compraPagaste: valor('compraPagaste'),
     compraFactura: valor('compraFactura'), compraNit: valor('compraNit'),
   }, monto) ?? {};
   const cambio = compra.pagaste ? compra.pagaste - monto : 0;
@@ -1136,7 +1147,8 @@ function _htmlExtrasPapel(form, monto) {
   }
   const faltan = [
     nota ? '' : mas('gasto-papel-nota', 'gasto-mini-nota', 'Nota'),
-    Object.keys(compra).length > 0 ? '' : mas('gasto-papel-compra', 'gasto-mini-compra', 'Datos de la factura'),
+    // ADR 262: el negocio va arriba; sin nada más, se ofrece el resto.
+    Object.keys(compra).some(k => k !== 'negocio') ? '' : mas('gasto-papel-compra', 'gasto-mini-compra', 'Datos de la factura'),
   ].filter(Boolean);
   return filas.join('')
     + (faltan.length > 0 ? `<p class="papel__agrega">Agrega si quieres</p><div class="papel__agregar">${faltan.join('')}</div>` : '');

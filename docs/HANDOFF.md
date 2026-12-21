@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-21. Última tarea cerrada: Reservas para lo que no tienes presente (ADR 261).
+> Revisado: 2026-12-21. Última tarea cerrada: el negocio arriba en la factura (ADR 262).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,7 +13,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7784/7784 (2026-12-21) |
+| Tests unitarios + integración | 7787/7787 (2026-12-21) |
 | Tests E2E | 998/999 (2026-12-19); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**El negocio arriba en la factura - 2026-12-21**
+La factura del gasto dice arriba el negocio, la entidad o la empresa; el recibo y el mensaje del banco lo llenan ([ADR 262](DECISIONS/262-el-negocio-arriba-en-la-factura.md)). SW v1025.
 
 **Reservas para lo que no tienes presente - 2026-12-21**
 Reservas se explica con el aseo personal, la ropa y los regalos, y esas plantillas salen primero ([ADR 261](DECISIONS/261-reservas-para-lo-que-no-tienes-presente.md)). SW v1024.
@@ -36,9 +39,6 @@ Principiante ve cuánto puede gastar y qué deuda pagar primero; Avanzado, menos
 
 **Las categorías que Finko reconoce solo - 2026-12-21**
 Tecnología y subcategorías nuevas en Día a día, cuatro fijos nuevos (ruta escolar, parqueadero, ayuda a la familia, donaciones), Negocio y Jefe en Deudas; la natillera pasa de Deudas a Metas ([ADR 259](DECISIONS/259-las-categorias-que-finko-reconoce.md)). SW v1021.
-
-**Lo que sirve de la factura - 2026-12-21**
-La factura del gasto suma la hora, con cuánto pagaste y lo que te devolvieron, y el número de factura con el NIT, solo si existen; el recibo los llena ([ADR 258](DECISIONS/258-lo-que-sirve-de-la-factura.md)). SW v1019.
 
 ---
 

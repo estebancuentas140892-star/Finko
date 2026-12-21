@@ -1094,7 +1094,7 @@ export function propuestaDeGasto(interp, hoy = '') {
  * Solo lo seguro; lo demás queda en el documento guardado.
  * @param {Interpretacion} interp
  * @param {(c: Campo|null) => any} segura
- * @returns {{ hora?: string, pagaste?: number, factura?: string, nit?: string }}
+ * @returns {{ negocio?: string, hora?: string, pagaste?: number, factura?: string, nit?: string }}
  */
 function _compraDelRecibo(interp, segura) {
   const compra = {};
@@ -1104,6 +1104,9 @@ function _compraDelRecibo(interp, segura) {
   const pagaste = Number(segura(interp.entregado)) || (Number(segura(interp.cambio)) > 0 ? total + Number(interp.cambio.valor) : 0);
   if (pagaste >= total && pagaste > 0) compra.pagaste = pagaste;
   if (interp.tipo !== 'comprobante') {
+    // ADR 262: el negocio, la entidad o la empresa, arriba en la factura.
+    const negocio = String(segura(interp.establecimiento) ?? '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (negocio) compra.negocio = negocio;
     const factura = String(segura(interp.numero) ?? '').trim().slice(0, 40);
     if (factura) compra.factura = factura;
   }

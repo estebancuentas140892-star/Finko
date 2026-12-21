@@ -60,6 +60,7 @@ export function gastosSinNombre(gastos, hoyISO) {
       && !g.compromisoId
       && !g.subcategoriaId
       && !_dice(g.nota)
+      && !_dice(g.compra?.negocio)
       && !_dice(g.descripcion)
       && typeof g.fecha === 'string'
       && g.fecha.slice(0, 10) >= desde
