@@ -1,6 +1,6 @@
 # Ficha de contexto: Gastos fijos, sus etapas
 
-> Revisado: 2026-12-20 (PAU.1).
+> Revisado: 2026-12-20 (ADR 254).
 
 > La vida de un gasto fijo en el tiempo: pausarlo, reactivarlo y su último pago. Nace aparte de [`gastos.md`](gastos.md), que ya pasaba el techo de 40 KB; el motor de vencimientos que comparten está allí (GAS.12, GAS.14). Reglas de uso en [`README.md`](README.md).
 
@@ -10,7 +10,7 @@
 
 - **Objetivo**          : el pedido directo ([ADR 236](../DECISIONS/236-gastos-fijos-por-etapas.md)): pausar, saltar un pago, reactivar y ponerle un último pago a un fijo sin borrarlo.
 - **Estado actual**     : ETP.1 y ETP.2 cerradas; PAU.1 ([ADR 252](../DECISIONS/252-pausar-un-fijo-sin-fechas.md)) quitó las fechas del alta y puso "Pausar", "Ya no lo pago" y "Reanudar" a la vista. Sin pendientes.
-- **Verificado contra** : PAU.1 (2026-12-20). Antes: PRU.1.
+- **Verificado contra** : ADR 254 (2026-12-20). Antes: PAU.1.
 
 **Dónde vive**
 
@@ -33,3 +33,4 @@
 - 2026-12-20 ETP.2 (ADR 236 D8 y D9): la pausa que se repite cada año y el último pago desde el alta.
 - 2026-12-20 PRU.1: en el alta sin fecha de primer pago, el último no puede caer antes del próximo vencimiento (`primerPagoTrasElFin`).
 - 2026-12-20 PAU.1 (ADR 252): el alta sin fechas, Pausar y Ya no lo pago en un toque, Reanudar desde la fila y el fijo dicho sin día.
+- 2026-12-20 ADR 254 D2: "Pago automático" con interruptor también en lo que se cobra solo (antes "Se cobra solo a").

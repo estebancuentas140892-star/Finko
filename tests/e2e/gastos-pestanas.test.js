@@ -327,7 +327,7 @@ test.describe('Nuevo límite en papel (GAS.20d, ADR 209 D10)', () => {
     await expect(form.locator('#hormiga-papel-mes')).toContainText('Este mes, con ese tope');
     await form.locator('[data-preguntas-seguir]').click();
     await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
-    await expect(form.locator('.papel__mas-t')).toHaveText(['Máximo al mes']);
+    await expect(form.locator('.papel__mas-t')).toHaveText(['Máximo al mesTu límite para estos gastos pequeños']);
     await form.locator('button[type="submit"]').click();
     await expect(page.locator('#modal-presupuesto[data-open]')).toHaveCount(0);
   });
@@ -623,7 +623,7 @@ test.describe('Cada vencimiento con su pago (GAS.12, ADR 187)', () => {
     await form.locator('[data-pregunta-on] [data-dia="15"]').click();
     await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
     // Ni primer pago ni último pago entre lo opcional: se pausa desde la ficha.
-    await expect(form.locator('.papel__mas-t')).toHaveText(['Débito automático', 'Número de contrato', 'Nota']);
+    await expect(form.locator('.papel__mas-t')).toHaveText([/^Pago automático/, /^Número de contrato/, /^Nota/]);
     await expect(form.locator('#gfijo-papel-cuando .papel__sub')).toHaveText(/^El próximo, el 15 de /);
     await form.locator('button[type="submit"]').click();
     await expect(page.locator('#modal-gasto-fijo[data-open]')).toHaveCount(0);

@@ -5350,7 +5350,7 @@ button.chip--gastos.chip--active {
 }
 .escaner__apartado .icon { flex: none; color: var(--fk-accent); }
 
-/* ADR 254 D2: la franja de lo dicho bajo el título de la factura: lo que
+/* ADR 256 D2: la franja de lo dicho bajo el título de la factura: lo que
    dijiste en una línea, "Cambiar" despliega "¿Va en otro lado?" y "Decirlo
    otra vez". Un solo formulario: la colilla no vuelve. */
 .dicho-franja {

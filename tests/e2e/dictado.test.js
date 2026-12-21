@@ -6,7 +6,7 @@
  *   abre de una vez la factura del gasto con todo puesto (ADR 248 D1).
  *   Solo se guarda al confirmar. Es el único formulario: lo dicho, "¿Va en
  *   otro lado?" y "Decirlo otra vez" van en su franja, y cerrarla no deja
- *   otra hoja abierta (ADR 254).
+ *   otra hoja abierta (ADR 256).
  * - "Hablar" con un reconocimiento de voz simulado (el de verdad necesita
  *   un micrófono): lo oído llega al recuadro y se lee al terminar.
  * - A 320, 375 y 430 px, y con la letra del teléfono al 130 %, nada se sale
@@ -77,7 +77,7 @@ test.describe('Cuéntale a Finko (ADR 242)', () => {
     expect((await leerEstado(page)).gastos[0]).toMatchObject({ monto: 60000, categoria: 'Restaurantes', subcategoriaId: 'rest-salida', caracter: 'gusto' });
   });
 
-  test('un solo formulario: la franja trae lo dicho y "Decirlo otra vez"; cerrar no deja otra hoja (ADR 254)', async ({ page }) => {
+  test('un solo formulario: la franja trae lo dicho y "Decirlo otra vez"; cerrar no deja otra hoja (ADR 256)', async ({ page }) => {
     await abrirDictado(page);
     await page.fill('#escaner-dictado', DICHO);
     await page.click('#modal-escaner [data-escaner-form-dictado] [type="submit"]');
@@ -149,7 +149,7 @@ test.describe('La hoja de dictar en cada ancho de teléfono', () => {
 
       await page.fill('#escaner-dictado', DICHO);
       await page.click('#modal-escaner [data-escaner-form-dictado] [type="submit"]');
-      // ADR 254 D2: la franja de la factura, desplegada, cabe en el ancho.
+      // ADR 256 D2: la franja de la factura, desplegada, cabe en el ancho.
       await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(1);
       await page.locator('#modal-gasto [data-dicho-franja] summary').click();
       await quieta(page);

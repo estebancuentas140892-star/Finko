@@ -12,14 +12,23 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
-### fix(documentos): un solo formulario al hablar · 2026-12-20
+### fix(documentos): un solo formulario, y cambiar un dato cambia solo ese · 2026-12-21
 
-[ADR 254](DECISIONS/254-un-solo-formulario-al-hablar.md); ficha [`contexto/documentos.md`](contexto/documentos.md). SW v1012. Cerrar la factura de lo dicho devolvía la colilla: la persona veía dos formularios.
+[ADR 256](DECISIONS/256-un-solo-formulario-al-hablar.md); ficha [`contexto/documentos.md`](contexto/documentos.md). SW v1014. Cerrar la factura de lo dicho devolvía la colilla: la persona veía dos formularios.
 
 - La colilla ya no vuelve. Lo que solo ella tenía (lo que dijiste, el aviso, "¿Va en otro lado?", "Decirlo otra vez") va en una franja bajo el título de la factura (`htmlFranjaDicho`, `_ponerFranja`).
 - Con un aviso (ya lo anotaste, cuotas sin tarjeta) también se va directo a la factura, con el aviso en la franja.
 - Cambiar de apartado desde la franja cierra esa factura y abre la otra. Cerrar la hoja de la voz suelta lo dicho (`_cancelar`): la franja guarda su copia.
-- Tests: 1 unitario reescrito (`apartado.test.js`), 3 E2E reescritos (`dictado.test.js`, `dictado-apartados.test.js`).
+- Factura del gasto (D3): cambiar el valor desde ella ya no vuelve a preguntar la categoría ni en qué fue (`corrige` en `gastos/telefono.js`).
+- Tests: 1 unitario reescrito (`apartado.test.js`), 3 E2E reescritos y 1 nuevo (`dictado.test.js`, `dictado-apartados.test.js`).
+### feat(formularios): cada casilla dice para qué sirve · 2026-12-20
+
+[ADR 254](DECISIONS/254-cada-casilla-dice-para-que-sirve.md) (cambia el 188 D3); fichas [`contexto/papel.md`](contexto/papel.md) y [`contexto/gastos-fijos.md`](contexto/gastos-fijos.md). SW v1012. Las casillas opcionales decían solo su nombre y "Se cobra solo a" no se entendía.
+
+- `PARA_QUE_SIRVE` y `paraQueSirve()` (`core/constants.js`): una frase por casilla, debajo de su nombre mientras está vacía, en el papel, la factura y las fichas.
+- "Débito automático" y "Se cobra solo a" pasan a "Pago automático", con "Activar pago automático" y "¿De qué cuenta se descuenta?". Lo que se cobra solo tiene el mismo interruptor, marcado "Sugerida".
+- La fila activada dice "Se descuenta de Nequi"; la ficha apagada, "Desactivado. Actívalo si tu banco lo descuenta solo".
+- Tests: 3 unitarios nuevos, 9 ajustados; 2 E2E ajustados.
 
 ### feat(documentos): Finko llena y la persona corrige · 2026-12-20
 

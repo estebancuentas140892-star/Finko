@@ -5756,7 +5756,9 @@ describe('htmlDetalleCuenta() (MCD.1b, ADR 210 D6)', () => {
     expect(pasos).toEqual([
       ['banco', 'c1'], ['saldo', 'c1'], ['gmf', 'c1'], ['Cuota de manejo', 'c1'], ['Datos para que te consignen', 'c1'],
     ]);
-    expect([...document.querySelectorAll('.papel__mas-t')].map(e => e.textContent)).toEqual(['Datos para recibir']);
+    expect([...document.querySelectorAll('.papel__mas-t')].map(e => e.firstChild.textContent)).toEqual(['Datos para recibir']);
+    // ADR 254 D1: debajo, para qué sirve.
+    expect(document.querySelector('.papel__mas-s').textContent).toBe('Tu llave o número, para compartirlos');
     const otras = [...document.querySelectorAll('[data-action="registrar-abrir"]:not([data-target-action="editar-cuenta"])')]
       .map(b => [b.dataset.targetAction, b.dataset.id]);
     // MEJ.2d (ADR 227 D6): "Archivar la cuenta" bajo "Ver sus movimientos".
@@ -5771,7 +5773,7 @@ describe('htmlDetalleCuenta() (MCD.1b, ADR 210 D6)', () => {
     const gmf = document.querySelector('[data-paso="gmf"]');
     expect(gmf.querySelector('.papel__k-chico').textContent).toBe('4x1000 · tu cuenta exenta');
     expect(gmf.querySelector('.papel__v-fila').textContent).toBe('Exenta hasta $18.330.900 al mes');
-    const mas = [...document.querySelectorAll('.papel__mas')].map(b => [b.textContent.trim(), b.dataset.paso]);
+    const mas = [...document.querySelectorAll('.papel__mas')].map(b => [b.querySelector('.papel__mas-t').firstChild.textContent, b.dataset.paso]);
     expect(mas).toEqual([['Cuota de manejo', 'Cuota de manejo'], ['Número de cuenta', 'Datos para que te consignen']]);
   });
 

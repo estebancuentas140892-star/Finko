@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-20. Última tarea cerrada: un solo formulario al hablar (ADR 254).
+> Revisado: 2026-12-20. Última tarea cerrada: un solo formulario al hablar (ADR 256).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,7 +13,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7750/7750 (2026-12-20) |
+| Tests unitarios + integración | 7753/7753 (2026-12-20) |
 | Tests E2E | 998/999 (2026-12-19); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v60 (tasas reparadas, GAS.14a) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -25,8 +25,11 @@
 
 ## 2. Últimas 5 tareas cerradas
 
-**Un solo formulario al hablar - 2026-12-20**
-Cerrar la factura de lo dicho ya no trae la colilla; lo dicho, "¿Va en otro lado?" y "Decirlo otra vez" van en una franja arriba de la factura ([ADR 254](DECISIONS/254-un-solo-formulario-al-hablar.md)). SW v1012.
+**Un solo formulario - 2026-12-21**
+Cerrar la factura de lo dicho ya no trae la colilla, y cambiar un dato de la factura del gasto ya no repite el formulario; lo dicho, "¿Va en otro lado?" y "Decirlo otra vez" van en una franja arriba de la factura ([ADR 256](DECISIONS/256-un-solo-formulario-al-hablar.md)). SW v1014.
+
+**Cada casilla dice para qué sirve - 2026-12-20**
+Debajo de cada casilla opcional, una frase de para qué es; "Se cobra solo a" y "Débito automático" pasan a "Pago automático" con su interruptor ([ADR 254](DECISIONS/254-cada-casilla-dice-para-que-sirve.md)). SW v1012.
 
 **Finko llena y la persona corrige - 2026-12-20**
 El ingreso fijo y la deuda dichos salen completos (quincena = 15 y 30, sueldo el 30, cuota calculada, "Cuando pueda") y abren la factura lista ([ADR 253](DECISIONS/253-finko-llena-y-la-persona-corrige.md)). SW v1011.
@@ -36,9 +39,6 @@ El fijo nuevo no pide fechas; "Pausar", "Ya no lo pago" y "Reanudar" van en un t
 
 **El teclado de Finko en cada monto - 2026-12-20**
 Los montos que todavía abrían el teclado del celular (perfil fiscal, fijo en otra moneda, reparto, filtros, estrategia) abren el de Finko en una bandeja abajo, con la hoja encima ([ADR 251](DECISIONS/251-el-teclado-de-finko-en-cada-monto.md)). SW v1009.
-
-**Ajustes más simple - 2026-12-20**
-De 19 filas a 13: lo que se usa junto va en un bloque, y "Acerca de" ya no dice cosas viejas ([ADR 250](DECISIONS/250-ajustes-mas-simple.md)). SW v1008.
 
 ---
 

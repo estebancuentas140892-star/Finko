@@ -990,7 +990,7 @@ async function _leerDictado(texto) {
   }
 }
 
-// ── DIC.5 (ADR 248) y ADR 254: de lo dicho, a una sola factura ─
+// ── DIC.5 (ADR 248) y ADR 256: de lo dicho, a una sola factura ─
 
 /**
  * La factura de lo dicho mientras está abierta, con lo dicho y su puerta:
@@ -1003,7 +1003,7 @@ let _hojaDicha = null;
  * ADR 248 D1: Finko entendió cuánto fue, así que él mismo toca el botón de
  * la colilla. La factura del apartado (o "Pago de X", o la lista para elegir
  * la deuda o el fijo) sale de una vez: ahí se cambia lo que haga falta y se
- * registra. ADR 254 D1: también con un aviso (ya lo anotaste, las cuotas sin
+ * registra. ADR 256 D1: también con un aviso (ya lo anotaste, las cuotas sin
  * tarjeta), que va en la franja de arriba de la factura.
  */
 function _irALaFactura() {
@@ -1029,7 +1029,7 @@ function _irALaFactura() {
 }
 
 /**
- * ADR 254 D2: la colilla ya no vuelve al cerrar la factura; lo que solo ella
+ * ADR 256 D2: la colilla ya no vuelve al cerrar la factura; lo que solo ella
  * tenía (lo que dijiste, el aviso, "¿Va en otro lado?" y "Decirlo otra vez")
  * va en una franja bajo el título de la factura. Sale al cerrarla. La hoja
  * puede tardar un cuadro en abrir (un formulario que se carga al pedirlo).
@@ -1100,7 +1100,7 @@ export function initDocumentos() {
   registrarAccion('escanear-editar-cancelar', () => _cerrarEdicion(_ultimo?.editando));
   // ADR 242: contarle a Finko el gasto, con la voz o con el teclado.
   registrarAccion('escanear-dictar', (el) => {
-    // ADR 254 D2: "Decirlo otra vez" desde la factura la cierra y vuelve a la voz.
+    // ADR 256 D2: "Decirlo otra vez" desde la factura la cierra y vuelve a la voz.
     if (el?.closest?.('[data-dicho-franja]')) {
       _quitarFranja({ cerrar: true });
       _titulo(DICTAR_SEGUN[_puerta.contexto]?.titulo ?? DICTAR_SEGUN[''].titulo);
@@ -1119,7 +1119,7 @@ export function initDocumentos() {
   // Fijos, Deudas e Ingresos abren la hoja con su pista (ningún dominio
   // importa a otro: llegan por el bus).
   registrarAccion('dictar-apartado', (el) => {
-    // ADR 254 D2: desde la franja de la factura, esa factura se cierra.
+    // ADR 256 D2: desde la franja de la factura, esa factura se cierra.
     const desdeFactura = Boolean(el?.closest?.('[data-dicho-franja]'));
     if (desdeFactura) _quitarFranja({ cerrar: true });
     if (!_ultimo?.analisis || !el?.dataset?.apartado) return;

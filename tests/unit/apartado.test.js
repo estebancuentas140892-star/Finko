@@ -535,12 +535,12 @@ describe('el camino entero: de lo dicho a cada formulario, sin guardar nada', ()
     expect(S.ingresos).toHaveLength(0);
   });
 
-  it('"¿Va en otro lado?" desde la franja de la factura cambia el apartado: siempre un solo formulario (ADR 254)', async () => {
+  it('"¿Va en otro lado?" desde la franja de la factura cambia el apartado: siempre un solo formulario (ADR 256)', async () => {
     const hoja = await decir('ayer gasté 85 mil en la luz');
     expect(hoja.querySelector('[data-escaner-estado="resultado"]').dataset.apartado).toBe('gasto');
     const gasto = document.getElementById('modal-gasto');
     expect(gasto.hasAttribute('data-open')).toBe(true);
-    // ADR 254 D2: lo que tenía la colilla va en la franja bajo el título de la factura.
+    // ADR 256 D2: lo que tenía la colilla va en la franja bajo el título de la factura.
     await vi.waitFor(() => expect(gasto.querySelector('[data-dicho-franja]')).not.toBeNull());
     const franja = gasto.querySelector('[data-dicho-franja]');
     expect(franja.textContent).toContain('ayer gasté 85 mil en la luz');

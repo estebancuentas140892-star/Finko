@@ -5,7 +5,7 @@
  * Cubre:
  * - Fijos: el botón central abre la voz con la pista de la pestaña; lo
  *   dicho abre de una vez la factura del gasto fijo (ADR 248 D1). Nada se
- *   guarda sin confirmar; cerrarla no deja otra hoja abierta (ADR 254 D2).
+ *   guarda sin confirmar; cerrarla no deja otra hoja abierta (ADR 256 D2).
  * - Ingresos: "Cuéntaselo a Finko" lleva el sueldo dicho a la factura del
  *   ingreso fijo, con todo respondido: se guarda desde ahí.
  * - Una deuda con una persona abre en su factura, con "Cuando pueda"
@@ -27,7 +27,7 @@ async function decir(page, texto) {
   await hoja.locator('[data-escaner-form-dictado] [type="submit"]').click();
 }
 
-/** ADR 254 D2: "Cambiar" en la franja de la factura y elegir otro apartado. */
+/** ADR 256 D2: "Cambiar" en la franja de la factura y elegir otro apartado. */
 async function otroApartado(page, factura, apartado) {
   const franja = page.locator(`${factura}[data-open] [data-dicho-franja]`);
   await franja.locator('summary').click();
@@ -44,7 +44,7 @@ test.describe('Cuéntale a Finko en cada apartado (ADR 243)', () => {
     await decir(page, 'Pago el arriendo, 1.200.000 pesos el 5 de cada mes');
     // ADR 248 D1: la factura del gasto fijo sale sin pasar por la colilla.
     await expect(page.locator('#modal-gasto-fijo[data-open]')).toHaveCount(1);
-    // ADR 254 D2: un solo formulario; lo dicho va en la franja de arriba.
+    // ADR 256 D2: un solo formulario; lo dicho va en la franja de arriba.
     await expect(page.locator('#modal-escaner[data-open]')).toHaveCount(0);
     await expect(page.locator('#modal-gasto-fijo [data-dicho-franja]')).toContainText('Pago el arriendo');
     const form = page.locator('#modal-gasto-fijo[data-open] #form-gasto-fijo');
@@ -98,7 +98,7 @@ test.describe('Cuéntale a Finko en cada apartado (ADR 243)', () => {
     await page.click('.nav-item--registrar');
     await decir(page, 'le debo a mi mamá 500 mil');
     await expect(page.locator('#modal-compromiso[data-open]')).toHaveCount(1);
-    // ADR 254 D2: "¿Va en otro lado?" desde la factura cierra esa y abre la otra; nunca dos.
+    // ADR 256 D2: "¿Va en otro lado?" desde la factura cierra esa y abre la otra; nunca dos.
     await otroApartado(page, '#modal-compromiso', 'gasto');
     await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(1);
     await expect(page.locator('#modal-compromiso[data-open]')).toHaveCount(0);

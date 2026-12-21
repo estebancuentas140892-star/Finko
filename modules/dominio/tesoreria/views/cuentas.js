@@ -18,7 +18,7 @@ import { SALDO_MASCARA, SALDO_MASCARA_CUENTA } from '../../../infra/render.js';
 import { htmlCifraPapel, htmlFilaPapel } from '../../../ui/papel.js';
 import { htmlFacturaSello } from '../../../ui/factura.js';
 import { htmlVacioCorto } from '../../../ui/orientacion.js';
-import { BANCOS_CO, TIPOS_LLAVE, MAX_LLAVES_CUENTA, ICONOS_CATEGORIA_PERSONALIZADA } from '../../../core/constants.js';
+import { BANCOS_CO, TIPOS_LLAVE, MAX_LLAVES_CUENTA, ICONOS_CATEGORIA_PERSONALIZADA, paraQueSirve } from '../../../core/constants.js';
 import { renderIconoPicker } from '../../../infra/icon-picker.js';
 import { htmlAyudaTino } from '../../../ui/mini-hoja.js';
 import {
@@ -473,7 +473,7 @@ export function htmlDetalleCuenta(cuenta) {
           ${corte('puntos')}
           <p class="papel__agrega">Agrega si quieres</p>
           <div class="papel__agregar">${agrega.map(r => renglon(pasoAgrega(r),
-            `<span class="papel__mas-ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="papel__mas-t">${_esc(rotuloAgrega(r))}</span>`,
+            `<span class="papel__mas-ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="papel__mas-t">${_esc(rotuloAgrega(r))}${paraQueSirve(pasoAgrega(r)) ? `<small class="papel__mas-s">${_esc(paraQueSirve(pasoAgrega(r)))}</small>` : ''}</span>`,
             { clase: 'papel__mas', etiqueta: `Agregar: ${rotuloAgrega(r)}` })).join('')}
           </div>`;
 

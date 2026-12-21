@@ -1472,7 +1472,7 @@ export function htmlResultadoDictado({ texto, interpretacion, propuesta = null, 
 }
 
 /**
- * ADR 254 D2: la franja bajo el título de la factura de lo dicho. Lleva lo
+ * ADR 256 D2: la franja bajo el título de la factura de lo dicho. Lleva lo
  * que antes solo tenía la colilla: lo que dijiste, el aviso si lo hay y,
  * plegados, "¿Va en otro lado?" (los mismos botones de la colilla) y
  * "Decirlo otra vez". Así hay un solo formulario: la factura.
