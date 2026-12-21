@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(documentos): un solo formulario al hablar · 2026-12-20
+
+[ADR 254](DECISIONS/254-un-solo-formulario-al-hablar.md); ficha [`contexto/documentos.md`](contexto/documentos.md). SW v1012. Cerrar la factura de lo dicho devolvía la colilla: la persona veía dos formularios.
+
+- La colilla ya no vuelve. Lo que solo ella tenía (lo que dijiste, el aviso, "¿Va en otro lado?", "Decirlo otra vez") va en una franja bajo el título de la factura (`htmlFranjaDicho`, `_ponerFranja`).
+- Con un aviso (ya lo anotaste, cuotas sin tarjeta) también se va directo a la factura, con el aviso en la franja.
+- Cambiar de apartado desde la franja cierra esa factura y abre la otra. Cerrar la hoja de la voz suelta lo dicho (`_cancelar`): la franja guarda su copia.
+- Tests: 1 unitario reescrito (`apartado.test.js`), 3 E2E reescritos (`dictado.test.js`, `dictado-apartados.test.js`).
+
 ### feat(documentos): Finko llena y la persona corrige · 2026-12-20
 
 [ADR 253](DECISIONS/253-finko-llena-y-la-persona-corrige.md); ficha [`contexto/documentos.md`](contexto/documentos.md). SW v1011. Lo dicho de un ingreso fijo o una deuda nueva ya no deja casillas para llenar: sale con valores sensatos y la factura abre lista para corregir.

@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-20. Última tarea cerrada: Finko llena y la persona corrige (ADR 253).
+> Revisado: 2026-12-20. Última tarea cerrada: un solo formulario al hablar (ADR 254).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -25,6 +25,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**Un solo formulario al hablar - 2026-12-20**
+Cerrar la factura de lo dicho ya no trae la colilla; lo dicho, "¿Va en otro lado?" y "Decirlo otra vez" van en una franja arriba de la factura ([ADR 254](DECISIONS/254-un-solo-formulario-al-hablar.md)). SW v1012.
+
 **Finko llena y la persona corrige - 2026-12-20**
 El ingreso fijo y la deuda dichos salen completos (quincena = 15 y 30, sueldo el 30, cuota calculada, "Cuando pueda") y abren la factura lista ([ADR 253](DECISIONS/253-finko-llena-y-la-persona-corrige.md)). SW v1011.
 
@@ -36,9 +39,6 @@ Los montos que todavía abrían el teclado del celular (perfil fiscal, fijo en o
 
 **Ajustes más simple - 2026-12-20**
 De 19 filas a 13: lo que se usa junto va en un bloque, y "Acerca de" ya no dice cosas viejas ([ADR 250](DECISIONS/250-ajustes-mas-simple.md)). SW v1008.
-
-**Fix NIV.2a, sin hueco en Ahorro - 2026-12-20**
-En Principiante, Fondo, Reservas y Metas llenan el riel donde estaba Inversión ([ADR 230](DECISIONS/230-niveles-de-experiencia.md) D12). SW v1007.
 
 ---
 

@@ -4,8 +4,9 @@
  * Cubre:
  * - "Cuéntale a Finko" en Registrar abre la hoja en "dictar"; lo dicho
  *   abre de una vez la factura del gasto con todo puesto (ADR 248 D1).
- *   Solo se guarda al confirmar. Cerrarla sin guardar devuelve la colilla
- *   (valor, fecha, categoría y nota) con sus opciones (ADR 248 D2).
+ *   Solo se guarda al confirmar. Es el único formulario: lo dicho, "¿Va en
+ *   otro lado?" y "Decirlo otra vez" van en su franja, y cerrarla no deja
+ *   otra hoja abierta (ADR 254).
  * - "Hablar" con un reconocimiento de voz simulado (el de verdad necesita
  *   un micrófono): lo oído llega al recuadro y se lee al terminar.
  * - A 320, 375 y 430 px, y con la letra del teléfono al 130 %, nada se sale
@@ -76,22 +77,25 @@ test.describe('Cuéntale a Finko (ADR 242)', () => {
     expect((await leerEstado(page)).gastos[0]).toMatchObject({ monto: 60000, categoria: 'Restaurantes', subcategoriaId: 'rest-salida', caracter: 'gusto' });
   });
 
-  test('cerrar la factura sin guardar devuelve la colilla, y su botón la abre otra vez', async ({ page }) => {
+  test('un solo formulario: la franja trae lo dicho y "Decirlo otra vez"; cerrar no deja otra hoja (ADR 254)', async ({ page }) => {
     await abrirDictado(page);
     await page.fill('#escaner-dictado', DICHO);
     await page.click('#modal-escaner [data-escaner-form-dictado] [type="submit"]');
     await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(1);
-    await page.locator('#modal-gasto .modal__close').click();
-    const resultado = page.locator('#modal-escaner[data-open] [data-escaner-estado="resultado"]');
-    await expect(resultado).toBeVisible();
-    await expect(page.locator('#modal-escaner-title')).toHaveText('Registrar un gasto');
-    await expect(resultado.locator('.escaner__total-valor')).toHaveText('$120.000');
-    await expect(resultado.locator('.escaner__campo', { hasText: 'Categoría' })).toContainText('Mercado');
-    await expect(resultado.locator('.escaner__campo', { hasText: 'Nota' })).toContainText('Supermercado con mi mamá');
-    await expect(resultado.locator('[data-action="escanear-dictar"]')).toBeVisible();
-
-    await resultado.locator('[data-escaner-registra][data-target-action="nuevo-gasto"]').click();
+    const franja = page.locator('#modal-gasto [data-dicho-franja]');
+    await expect(franja).toContainText('supermercado');
+    await franja.locator('summary').click();
+    await franja.locator('[data-action="escanear-dictar"]').click();
+    // Vuelve a la voz con lo dicho en el recuadro, y la factura se cerró.
+    await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(0);
+    await expect(page.locator('#modal-escaner[data-open] [data-escaner-estado="dictar"]')).toBeVisible();
+    await expect(page.locator('#escaner-dictado')).toHaveValue(DICHO);
+    await page.click('#modal-escaner [data-escaner-form-dictado] [type="submit"]');
     await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(1);
+    await expect(page.locator('#modal-gasto [data-dicho-franja]')).toHaveCount(1);
+    await page.locator('#modal-gasto .modal__close').click();
+    await expect(page.locator('.modal-overlay[data-open]')).toHaveCount(0);
+    await expect(page.locator('[data-dicho-franja]')).toHaveCount(0);
     expect((await leerEstado(page)).gastos).toHaveLength(0);
   });
 
@@ -119,7 +123,7 @@ test.describe('Cuéntale a Finko (ADR 242)', () => {
 
 test.describe('La hoja de dictar en cada ancho de teléfono', () => {
   for (const ancho of [320, 375, 430]) {
-    test(`a ${ancho} px y con la letra al 130 % nada se sale, ni al dictar ni con la colilla`, async ({ page }) => {
+    test(`a ${ancho} px y con la letra al 130 % nada se sale, ni al dictar ni en la franja de la factura`, async ({ page }) => {
       await page.setViewportSize({ width: ancho, height: 740 });
       await page.addInitScript(() => {
         window.SpeechRecognition = window.webkitSpeechRecognition = class { start() {} stop() {} abort() {} };
@@ -145,13 +149,20 @@ test.describe('La hoja de dictar en cada ancho de teléfono', () => {
 
       await page.fill('#escaner-dictado', DICHO);
       await page.click('#modal-escaner [data-escaner-form-dictado] [type="submit"]');
-      // La colilla sale al cerrar la factura sin guardar (ADR 248 D2).
+      // ADR 254 D2: la franja de la factura, desplegada, cabe en el ancho.
       await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(1);
-      await page.locator('#modal-gasto .modal__close').click();
-      await expect(page.locator('#modal-escaner[data-open] [data-escaner-estado="resultado"]')).toBeVisible();
+      await page.locator('#modal-gasto [data-dicho-franja] summary').click();
       await quieta(page);
-      expect(await desbordes()).toEqual({ pagina: 0, fuera: [] });
-      await botones();
+      expect(await page.evaluate(() => {
+        const fuera = [...document.querySelectorAll('#modal-gasto [data-dicho-franja] *')].filter((el) => {
+          const r = el.getBoundingClientRect();
+          return r.width > 0 && (r.right > window.innerWidth + 0.5 || r.left < -0.5);
+        });
+        return { pagina: document.documentElement.scrollWidth - window.innerWidth, fuera: fuera.map(el => el.className || el.tagName) };
+      })).toEqual({ pagina: 0, fuera: [] });
+      for (const alto of await page.locator('#modal-gasto [data-dicho-franja] summary, #modal-gasto [data-dicho-franja] .btn').evaluateAll(els => els.map(e => e.getBoundingClientRect().height))) {
+        expect(alto).toBeGreaterThanOrEqual(44);
+      }
     });
   }
 });

@@ -29,7 +29,7 @@
  */
 
 import { registrarAccion } from '../../ui/actions.js';
-import { abrirModal } from '../../ui/modales.js';
+import { abrirModal, cerrarModal } from '../../ui/modales.js';
 import { announce } from '../../infra/a11y.js';
 import { f, hoy } from '../../infra/utils.js';
 import { desdeMiles } from '../../infra/miles.js';
@@ -45,7 +45,7 @@ import { guardarAdjunto, listarAdjuntos, leerAdjunto, borrarAdjunto, vincularAdj
 import {
   htmlInicioEscaner, htmlAntesDeElegir, htmlLeyendo, htmlResultado, htmlElegirDeuda, htmlElegirFijo, htmlRevisarFijo, fechaDelPagoFijo,
   htmlErrorEscaner, textoDeProgreso, porcentajeDeProgreso, htmlPegarMensaje, htmlResultadoMensaje,
-  htmlDictar, htmlResultadoDictado, DICTAR_SEGUN, htmlAntesDeDictar, PREGUNTA_ANTES,
+  htmlDictar, htmlResultadoDictado, htmlFranjaDicho, DICTAR_SEGUN, htmlAntesDeDictar, PREGUNTA_ANTES,
   htmlBotonDocumentos, htmlAvisoGuardar, htmlGuardado, htmlDocumentos, htmlDocumento, datosParaGuardar, nombreDelDocumento,
   htmlDocumentoAusente, MENSAJES_GUARDAR,
 } from './view.js';
@@ -990,59 +990,80 @@ async function _leerDictado(texto) {
   }
 }
 
-// ── DIC.5 (ADR 248): de lo dicho, directo a la factura ──────────
-
-/** Lo dicho y su puerta mientras su factura está abierta: para volver a la colilla. */
-let _vuelta = null;
+// ── DIC.5 (ADR 248) y ADR 254: de lo dicho, a una sola factura ─
 
 /**
- * ADR 248 D1: Finko entendió cuánto fue y no tiene nada que avisar, así que
- * él mismo toca el botón de la colilla. La factura del apartado (o "Pago de
- * X", o la lista para elegir la deuda o el fijo) sale de una vez: ahí se
- * cambia lo que haga falta y se registra. Con un aviso (ya lo anotaste, las
- * cuotas sin tarjeta) la colilla se queda a la vista.
+ * La factura de lo dicho mientras está abierta, con lo dicho y su puerta:
+ * cerrar la hoja de la voz los suelta (`_cancelar`), y la franja los usa.
+ * @type {{ hoja: Element, ultimo: object, puerta: object }|null}
+ */
+let _hojaDicha = null;
+
+/**
+ * ADR 248 D1: Finko entendió cuánto fue, así que él mismo toca el botón de
+ * la colilla. La factura del apartado (o "Pago de X", o la lista para elegir
+ * la deuda o el fijo) sale de una vez: ahí se cambia lo que haga falta y se
+ * registra. ADR 254 D1: también con un aviso (ya lo anotaste, las cuotas sin
+ * tarjeta), que va en la franja de arriba de la factura.
  */
 function _irALaFactura() {
   const res = _cuerpo()?.querySelector('[data-escaner-estado="resultado"][data-fuente="dictado"]');
   const boton = res?.querySelector('.escaner__acciones .btn-primary');
-  if (!boton || boton.disabled || res.querySelector('.escaner__avisos')) return;
-  if (boton.dataset.action !== 'registrar-abrir') { boton.click(); return; }
+  if (!boton || boton.disabled) return;
+  if (boton.dataset.action !== 'registrar-abrir') {
+    // La lista para elegir el fijo o la deuda vive en la misma hoja.
+    if (_overlay()?.getAttribute('aria-hidden') === 'true') abrirModal(_overlay());
+    boton.click();
+    return;
+  }
+  const franja = htmlFranjaDicho({
+    texto: _ultimo?.lectura?.texto ?? '',
+    avisos: res.querySelector('.escaner__avisos')?.outerHTML ?? '',
+    destinos: res.querySelector('.escaner__destinos')?.outerHTML ?? '',
+  });
   const abiertas = () => [...document.querySelectorAll('.modal-overlay[data-open]:not(#modal-escaner)')];
-  const vuelta = { ultimo: _ultimo, puerta: { ..._puerta }, registro: false, antes: new Set(abiertas()), abiertas };
-  _vuelta = vuelta;
+  const antes = new Set(abiertas());
+  const dicho = { ultimo: _ultimo, puerta: { ..._puerta } };
   boton.click();
-  _vigilarFactura(vuelta);
+  _ponerFranja(franja, dicho, antes, abiertas);
 }
 
 /**
- * ADR 248 D2: si la factura se cierra sin registrar nada, vuelve la colilla
- * con "Decirlo otra vez" y "¿Va en otro lado?". La hoja del destino puede
- * tardar un cuadro en abrir (un formulario que se carga al pedirlo).
- * @param {{ ultimo: object, puerta: object, registro: boolean, antes: Set<Element>, abiertas: () => Element[] }} vuelta
+ * ADR 254 D2: la colilla ya no vuelve al cerrar la factura; lo que solo ella
+ * tenía (lo que dijiste, el aviso, "¿Va en otro lado?" y "Decirlo otra vez")
+ * va en una franja bajo el título de la factura. Sale al cerrarla. La hoja
+ * puede tardar un cuadro en abrir (un formulario que se carga al pedirlo).
  */
-function _vigilarFactura(vuelta, intentos = 30) {
-  const hoja = vuelta.abiertas().find(o => !vuelta.antes.has(o));
+function _ponerFranja(franja, dicho, antes, abiertas, intentos = 30) {
+  const hoja = abiertas().find(o => !antes.has(o));
   if (!hoja) {
-    if (intentos > 0 && _vuelta === vuelta) requestAnimationFrame(() => _vigilarFactura(vuelta, intentos - 1));
-    else if (_vuelta === vuelta) _vuelta = null;
+    if (intentos > 0) requestAnimationFrame(() => _ponerFranja(franja, dicho, antes, abiertas, intentos - 1));
     return;
   }
+  _quitarFranja();
+  hoja.querySelector('.modal__header')?.insertAdjacentHTML('afterend', franja);
+  _hojaDicha = { hoja, ...dicho };
   const vigia = new MutationObserver(() => {
     if (hoja.getAttribute('aria-hidden') !== 'true') return;
     vigia.disconnect();
-    // Un cuadro después: lo guardado ya avisó y otra hoja encima ya abrió.
-    setTimeout(() => {
-      if (_vuelta !== vuelta) return;
-      _vuelta = null;
-      if (vuelta.registro || vuelta.abiertas().some(o => !vuelta.antes.has(o))) return;
-      _ultimo = vuelta.ultimo;
-      _puerta = vuelta.puerta;
-      _titulo(DICTAR_SEGUN[_puerta.contexto]?.titulo ?? DICTAR_SEGUN[''].titulo);
-      _pintarResultado({ foco: false });
-      abrirModal(_overlay());
-    }, 0);
+    hoja.querySelector('[data-dicho-franja]')?.remove();
+    if (_hojaDicha?.hoja === hoja) _hojaDicha = null;
   });
   vigia.observe(hoja, { attributes: true, attributeFilter: ['aria-hidden'] });
+}
+
+/**
+ * Quita la franja de la factura abierta. Con `cerrar` (otro apartado,
+ * decirlo otra vez), cierra la factura y devuelve lo dicho y su puerta.
+ */
+function _quitarFranja({ cerrar = false } = {}) {
+  const actual = _hojaDicha;
+  _hojaDicha = null;
+  actual?.hoja.querySelector('[data-dicho-franja]')?.remove();
+  if (!cerrar || !actual) return;
+  cerrarModal(actual.hoja);
+  _ultimo = actual.ultimo;
+  _puerta = actual.puerta;
 }
 
 /** "Copiar el texto": el texto leído de la misma sección, para pegarlo donde se quiera. */
@@ -1078,7 +1099,15 @@ export function initDocumentos() {
   registrarAccion('escanear-editar', _editarDato);
   registrarAccion('escanear-editar-cancelar', () => _cerrarEdicion(_ultimo?.editando));
   // ADR 242: contarle a Finko el gasto, con la voz o con el teclado.
-  registrarAccion('escanear-dictar', _volverADictar);
+  registrarAccion('escanear-dictar', (el) => {
+    // ADR 254 D2: "Decirlo otra vez" desde la factura la cierra y vuelve a la voz.
+    if (el?.closest?.('[data-dicho-franja]')) {
+      _quitarFranja({ cerrar: true });
+      _titulo(DICTAR_SEGUN[_puerta.contexto]?.titulo ?? DICTAR_SEGUN[''].titulo);
+      abrirModal(_overlay());
+    }
+    _volverADictar();
+  });
   registrarAccion('dictar-escuchar', _alternarEscucha);
   registrarAccion('gasto-elegir-forma', _abrirDictado);
   // DIC.3 (ADR 243 D3): la misma hoja desde otra sección (`data-contexto`,
@@ -1090,9 +1119,12 @@ export function initDocumentos() {
   // Fijos, Deudas e Ingresos abren la hoja con su pista (ningún dominio
   // importa a otro: llegan por el bus).
   registrarAccion('dictar-apartado', (el) => {
+    // ADR 254 D2: desde la franja de la factura, esa factura se cierra.
+    const desdeFactura = Boolean(el?.closest?.('[data-dicho-franja]'));
+    if (desdeFactura) _quitarFranja({ cerrar: true });
     if (!_ultimo?.analisis || !el?.dataset?.apartado) return;
     _ultimo.apartado = el.dataset.apartado;
-    _pintarResultado();
+    _pintarResultado({ foco: !desdeFactura });
     // ADR 248 D1: elegir otro apartado también lleva a su factura.
     _irALaFactura();
   });
@@ -1133,8 +1165,6 @@ export function initDocumentos() {
     _prepararCambio(boton);
   });
   EventBus.on('state:change', ({ section } = {}) => {
-    // ADR 248 D2: algo quedó registrado desde la factura: no se vuelve a la colilla.
-    if (_vuelta) _vuelta.registro = true;
     if (section === 'gastos' && _pendientes.size) _vincularPendientes();
   });
   overlay.addEventListener('submit', (e) => {

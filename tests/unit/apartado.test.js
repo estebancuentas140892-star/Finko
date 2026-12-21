@@ -460,6 +460,8 @@ describe('el camino entero: de lo dicho a cada formulario, sin guardar nada', ()
     S.onboarded = true;
     vi.setSystemTime(new Date(2026, 11, 19, 10, 0, 0));
     guardar('cuentas', { id: 'bc', nombre: 'Ahorros', banco: 'Bancolombia', tipo: 'Ahorros', saldo: 1_000_000, activa: true });
+    // Cada prueba empieza sin hojas abiertas de la anterior.
+    document.querySelectorAll('.modal-overlay[data-open]').forEach(cerrarModal);
   });
 
   it('desde Fijos: la hoja dice lo suyo y lo dicho abre el gasto fijo lleno', async () => {
@@ -533,20 +535,28 @@ describe('el camino entero: de lo dicho a cada formulario, sin guardar nada', ()
     expect(S.ingresos).toHaveLength(0);
   });
 
-  it('"¿Va en otro lado?" cambia el apartado y su botón', async () => {
+  it('"¿Va en otro lado?" desde la franja de la factura cambia el apartado: siempre un solo formulario (ADR 254)', async () => {
     const hoja = await decir('ayer gasté 85 mil en la luz');
     expect(hoja.querySelector('[data-escaner-estado="resultado"]').dataset.apartado).toBe('gasto');
-    // ADR 248 D2: la factura del gasto se cierra sin guardar y vuelve la colilla.
     const gasto = document.getElementById('modal-gasto');
     expect(gasto.hasAttribute('data-open')).toBe(true);
-    cerrarModal(gasto);
-    await vi.waitFor(() => expect(hoja.hasAttribute('data-open')).toBe(true));
-    expect(hoja.querySelector('[data-escaner-estado="resultado"]').dataset.apartado).toBe('gasto');
-    tocar(hoja.querySelector('[data-action="dictar-apartado"][data-apartado="nuevo-fijo"]'));
-    // ADR 248 D1: elegir otro apartado abre su factura de una vez.
+    // ADR 254 D2: lo que tenía la colilla va en la franja bajo el título de la factura.
+    await vi.waitFor(() => expect(gasto.querySelector('[data-dicho-franja]')).not.toBeNull());
+    const franja = gasto.querySelector('[data-dicho-franja]');
+    expect(franja.textContent).toContain('ayer gasté 85 mil en la luz');
+    expect(franja.querySelector('[data-action="escanear-dictar"]')).not.toBeNull();
+    tocar(franja.querySelector('[data-action="dictar-apartado"][data-apartado="nuevo-fijo"]'));
+    // La factura del gasto se cierra y abre la del gasto fijo; la colilla no sale.
+    expect(gasto.hasAttribute('data-open')).toBe(false);
     expect(hoja.hasAttribute('data-open')).toBe(false);
-    expect(document.getElementById('modal-gasto-fijo').hasAttribute('data-open')).toBe(true);
+    const fijo = document.getElementById('modal-gasto-fijo');
+    expect(fijo.hasAttribute('data-open')).toBe(true);
     expect(document.getElementById('form-gasto-fijo').querySelector('[name="monto"]').value).toBe('85.000');
+    await vi.waitFor(() => expect(fijo.querySelector('[data-dicho-franja]')).not.toBeNull());
+    // Cerrarla sin guardar no deja nada abierto ni la franja puesta.
+    cerrarModal(fijo);
+    await vi.waitFor(() => expect(fijo.querySelector('[data-dicho-franja]')).toBeNull());
+    expect(hoja.hasAttribute('data-open')).toBe(false);
     expect(S.compromisos).toHaveLength(0);
   });
 

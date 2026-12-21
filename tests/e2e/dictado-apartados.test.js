@@ -5,7 +5,7 @@
  * Cubre:
  * - Fijos: el botón central abre la voz con la pista de la pestaña; lo
  *   dicho abre de una vez la factura del gasto fijo (ADR 248 D1). Nada se
- *   guarda sin confirmar; cerrarla devuelve la colilla (ADR 248 D2).
+ *   guarda sin confirmar; cerrarla no deja otra hoja abierta (ADR 254 D2).
  * - Ingresos: "Cuéntaselo a Finko" lleva el sueldo dicho a la factura del
  *   ingreso fijo, con todo respondido: se guarda desde ahí.
  * - Una deuda con una persona abre en su factura, con "Cuando pueda"
@@ -27,12 +27,11 @@ async function decir(page, texto) {
   await hoja.locator('[data-escaner-form-dictado] [type="submit"]').click();
 }
 
-/** ADR 248 D2: cerrar la factura sin guardar devuelve la colilla. */
-async function volverALaColilla(page, factura) {
-  await page.locator(`${factura} .modal__close`).click();
-  const resultado = page.locator('#modal-escaner[data-open] [data-escaner-estado="resultado"]');
-  await expect(resultado).toBeVisible();
-  return resultado;
+/** ADR 254 D2: "Cambiar" en la franja de la factura y elegir otro apartado. */
+async function otroApartado(page, factura, apartado) {
+  const franja = page.locator(`${factura}[data-open] [data-dicho-franja]`);
+  await franja.locator('summary').click();
+  await franja.locator(`[data-action="dictar-apartado"][data-apartado="${apartado}"]`).click();
 }
 
 test.describe('Cuéntale a Finko en cada apartado (ADR 243)', () => {
@@ -45,14 +44,9 @@ test.describe('Cuéntale a Finko en cada apartado (ADR 243)', () => {
     await decir(page, 'Pago el arriendo, 1.200.000 pesos el 5 de cada mes');
     // ADR 248 D1: la factura del gasto fijo sale sin pasar por la colilla.
     await expect(page.locator('#modal-gasto-fijo[data-open]')).toHaveCount(1);
-    const resultado = await volverALaColilla(page, '#modal-gasto-fijo');
-    await expect(resultado).toHaveAttribute('data-apartado', 'nuevo-fijo');
-    await expect(resultado.locator('.escaner__apartado')).toContainText('Gasto fijo nuevo');
-    await expect(resultado.locator('.escaner__total-valor')).toHaveText('$1.200.000');
-    await expect(resultado.locator('.escaner__campo', { hasText: 'Qué es' })).toContainText('Arriendo');
-    await expect(resultado.locator('.escaner__campo', { hasText: 'Día de pago' })).toContainText('5');
-
-    await resultado.locator('[data-target-action="comp-nuevo-fijo-con-datos"]').click();
+    // ADR 254 D2: un solo formulario; lo dicho va en la franja de arriba.
+    await expect(page.locator('#modal-escaner[data-open]')).toHaveCount(0);
+    await expect(page.locator('#modal-gasto-fijo [data-dicho-franja]')).toContainText('Pago el arriendo');
     const form = page.locator('#modal-gasto-fijo[data-open] #form-gasto-fijo');
     await expect(form).toBeVisible();
     await expect(form.locator('[name="monto"]')).toHaveValue('1.200.000');
@@ -97,24 +91,19 @@ test.describe('Cuéntale a Finko en cada apartado (ADR 243)', () => {
     expect((await leerEstado(page)).ingresos ?? []).toHaveLength(0);
   });
 
-  test('una deuda con una persona abre en su factura, lista; "¿Va en otro lado?" cambia el apartado', async ({ page }) => {
+  test('una deuda con una persona abre en su factura, lista; "¿Va en otro lado?" desde la franja cambia el apartado', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
     await page.goto('/#gast');
     await page.waitForSelector('#sec-gast.active', { timeout: 10_000 });
     await page.click('.nav-item--registrar');
     await decir(page, 'le debo a mi mamá 500 mil');
     await expect(page.locator('#modal-compromiso[data-open]')).toHaveCount(1);
-    const resultado = await volverALaColilla(page, '#modal-compromiso');
-    await expect(resultado).toHaveAttribute('data-apartado', 'nueva-deuda');
-    await expect(resultado.locator('.escaner__campo', { hasText: 'Con' }).first()).toContainText('Mamá');
-
-    // Elegir otro apartado abre su factura (ADR 248 D1); cerrarla, la colilla de ese apartado.
-    await resultado.locator('[data-action="dictar-apartado"][data-apartado="gasto"]').click();
+    // ADR 254 D2: "¿Va en otro lado?" desde la factura cierra esa y abre la otra; nunca dos.
+    await otroApartado(page, '#modal-compromiso', 'gasto');
     await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(1);
-    const deGasto = await volverALaColilla(page, '#modal-gasto');
-    await expect(deGasto).toHaveAttribute('data-apartado', 'gasto');
-    await deGasto.locator('[data-action="dictar-apartado"][data-apartado="nueva-deuda"]').click();
-
+    await expect(page.locator('#modal-compromiso[data-open]')).toHaveCount(0);
+    await otroApartado(page, '#modal-gasto', 'nueva-deuda');
+    await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(0);
     const form = page.locator('#modal-compromiso[data-open] #form-compromiso');
     await expect(form).toBeVisible();
     await expect(form.locator('[name="descripcion"]')).toHaveValue('Mamá');
