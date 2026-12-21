@@ -20,7 +20,8 @@ import { save } from '../core/storage.js';
 
 /**
  * Los tres niveles, de menos a más. `frase` es la de la pantalla de elegir
- * (las palabras de Esteban en su pedido); `queCambia`, la línea de Ajustes.
+ * (las palabras de Esteban en su pedido); `queCambia`, la línea de Ajustes en el computador; `corta`, la de la
+ * tarjeta de Ajustes en el teléfono (ADR 267).
  * Avanzado ve por ahora lo mismo que Intermedio: sus análisis llegan con NIV.3
  * y NIV.4, y la línea lo dice en vez de prometer lo que no hay.
  */
@@ -30,6 +31,7 @@ export const NIVELES = Object.freeze([
     nombre: 'Principiante',
     frase: 'Quiero aprender a organizar mi dinero desde cero.',
     queCambia: 'Ves lo esencial, en pesos: cuánto puedes gastar, qué pagar y qué deuda atender primero. Tino te avisa y te aconseja.',
+    corta: 'Lo esencial, y Finko te avisa y te aconseja más.',
     icono: 'i-ahorro',
   }),
   Object.freeze({
@@ -37,6 +39,7 @@ export const NIVELES = Object.freeze([
     nombre: 'Intermedio',
     frase: 'Ya organizo mi dinero y quiero mejorar mi control.',
     queCambia: 'Finko completo: límites, metas, comparaciones y la salud de tu dinero.',
+    corta: 'Finko completo: límites, metas y comparaciones.',
     icono: 'i-presupuesto',
   }),
   Object.freeze({
@@ -44,6 +47,7 @@ export const NIVELES = Object.freeze([
     nombre: 'Avanzado',
     frase: 'Quiero herramientas detalladas para analizar mis finanzas.',
     queCambia: 'Finko completo y con menos avisos: sin los consejos que ya conoces. Los análisis detallados llegan en las próximas versiones.',
+    corta: 'Finko completo, con menos avisos.',
     icono: 'i-bar-chart',
   }),
 ]);

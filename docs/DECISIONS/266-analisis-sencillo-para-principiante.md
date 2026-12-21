@@ -1,6 +1,6 @@
 # ADR 266 - Análisis sencillo para Principiante: te entró, salió, te queda y en qué fijarte
 
-**Estado:** Aceptada y aplicada (2026-12-21, SW v1030).
+**Estado:** Aceptada y aplicada (2026-12-21, SW v1032).
 **Fecha:** 2026-12-21
 **Autores:** pedido de la persona dueña del proyecto ("al perfil novato le podemos dejar el análisis, pero algo sencillo: ingresos, egresos y total; en análisis se puede hacer un resumen de su comportamiento y darle tips o decirle en qué debe prestar más atención", y "no lo hagas tal cual: piensa en una persona que no sepa de finanzas"); Claude Opus 5.5 (análisis e implementación).
 **Relación:** **Modifica** el D7 del [ADR 230](230-niveles-de-experiencia.md) ("tu mes en tres respuestas"): cambia la lente de lo que salió y suma los consejos. Usa la lente del ingreso del [ADR 139](139-la-naturaleza-de-un-gasto.md) y el motor de "Puedes gastar" (ADR 230 D15). Respeta el ADR 031 D5: gastar no es incumplir, la atención es ámbar.

@@ -4279,6 +4279,253 @@ body:not(.light-theme) .cov__fill {
   .config-fila__estado--aviso .icon { flex: none; width: 14px; height: 14px; } /* del alto del texto */
 }
 
+/* ════════════════════════════════════════════════════════════
+   ADR 267: Ajustes en el teléfono, el diseño nuevo. Solo existe bajo
+   1024px (`_renderTelefono()` en config/view.js): grupos con título,
+   la tarjeta de tu nombre y tu nivel, Valores al día para leer, filas
+   con su ícono y su línea, y "Borrar todo" aparte, en rojo. Vive acá y
+   no en config.css porque esa capa (components) pierde siempre contra
+   este archivo, sin capa (las tejas del ADR 136 están arriba).
+   ════════════════════════════════════════════════════════════ */
+.config-grupo--tel {
+  gap: var(--fk-space-3);
+}
+.config-grupo--tel > .config-grupo__label {
+  margin: 0 var(--fk-space-1);
+}
+
+/* Las filas de un grupo forman una tarjeta, con un filete entre filas. */
+.config-lista {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--fk-bg-surface);
+  border: 1px solid var(--fk-border-subtle);
+  border-radius: var(--fk-radius-xl);
+}
+.config-lista > * + * {
+  border-block-start: 1px solid var(--fk-border-subtle);
+}
+.config-lista > .config-section--fila {
+  border-width: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.config-lista > * + .config-section--fila {
+  border-block-start-width: 1px;
+}
+.config-lista .config-fila__boton {
+  padding-block: var(--fk-space-2); /* dos pantallas de 844 px como mucho */
+}
+.config-accion {
+  min-height: 60px;
+  border-radius: 0;
+}
+.config-accion:active,
+.config-lista .config-fila__boton:active {
+  background: var(--fk-bg-hover);
+}
+label.config-accion { cursor: pointer; }
+
+/* La teja verde de cada fila, como en el diseño. */
+#panel-config .config-grupo--tel .config-fila__teja {
+  width: var(--fk-space-10);
+  height: var(--fk-space-10);
+  background: var(--fk-accent-subtle);
+  color: var(--fk-text-accent);
+}
+#panel-config .config-grupo--tel .config-fila__estado { line-height: var(--fk-leading-snug); }
+
+/* Tu nombre y tu nivel: la tarjeta bosque de la marca. */
+.config-yo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fk-space-4);
+  padding: var(--fk-space-5);
+  border-radius: var(--fk-radius-2xl);
+  background: var(--fk-grad-bosque);
+  color: var(--fk-brand-on);
+}
+.config-yo__cabeza {
+  display: flex;
+  align-items: center;
+  gap: var(--fk-space-3);
+}
+.config-yo__inicial {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--fk-space-12);
+  height: var(--fk-space-12);
+  border-radius: var(--fk-radius-full);
+  background: color-mix(in srgb, var(--fk-brand-on) 16%, transparent);
+  font-size: var(--fk-text-lg);
+  font-weight: var(--fk-font-bold);
+}
+#panel-config .config-yo__nombre {
+  flex: 1;
+  color: var(--fk-brand-on);
+  min-width: 0;
+  margin: 0;
+  font-size: var(--fk-text-xl);
+  font-weight: var(--fk-font-bold);
+  line-height: var(--fk-leading-tight);
+  overflow-wrap: anywhere;
+}
+.config-yo__editar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--fk-radius-full);
+  background: color-mix(in srgb, var(--fk-brand-on) 16%, transparent);
+  color: var(--fk-brand-on);
+  cursor: pointer;
+}
+/* El formulario del nombre vive como mini-hoja (captura-telefono.js): su
+   lista y su botón de guardar no se ven; el lápiz la abre. */
+.config-yo__form,
+.config-yo__form > form { display: contents; }
+.config-yo__form > form > .form-group,
+.config-yo__form .ajustes-lista,
+.config-yo__form .config-form__guardar { display: none; }
+#panel-config .config-yo__rotulo {
+  margin: 0 0 calc(var(--fk-space-2) * -1);
+  font-size: var(--fk-text-sm);
+  font-weight: var(--fk-font-semibold);
+  color: var(--fk-brand-on-2);
+}
+.config-yo__niveles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--fk-space-2);
+}
+.config-yo__nivel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fk-space-1);
+  min-height: 72px;
+  padding: var(--fk-space-2) var(--fk-space-1);
+  border: 0;
+  border-radius: var(--fk-radius-lg);
+  background: color-mix(in srgb, var(--fk-brand-on) 12%, transparent);
+  color: var(--fk-brand-on);
+  font: inherit;
+  font-size: var(--fk-text-sm);
+  font-weight: var(--fk-font-semibold);
+  cursor: pointer;
+}
+.config-yo__nivel[aria-pressed="true"] {
+  background: var(--fk-brand-on);
+  color: var(--fk-brand-bosque);
+}
+.config-yo__barras {
+  width: var(--fk-space-6);
+  height: var(--fk-space-6);
+  fill: currentColor;
+}
+.config-yo__barra-off { opacity: 0.35; }
+#panel-config .config-yo__frase {
+  margin: 0;
+  font-size: var(--fk-text-sm);
+  line-height: var(--fk-leading-snug);
+  color: var(--fk-brand-on-2);
+}
+
+/* Valores al día: para leer, no para tocar. */
+.config-valores {
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--fk-space-4);
+  border: 1px solid var(--fk-border-subtle);
+  border-radius: var(--fk-radius-xl);
+  background: var(--fk-bg-elevated);
+}
+.config-valores__lista { margin: 0; }
+.config-valor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--fk-space-3);
+  row-gap: 2px;
+  padding: var(--fk-space-3) 0;
+  border-block-end: 1px solid var(--fk-border-subtle);
+}
+.config-valor__nombre {
+  font-weight: var(--fk-font-semibold);
+  color: var(--fk-text-primary);
+}
+.config-valor__cifra {
+  margin: 0;
+  font-family: var(--fk-font-display);
+  font-size: var(--fk-text-lg);
+  font-weight: var(--fk-font-bold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--fk-text-primary);
+  text-align: end;
+}
+.config-valor__unidad {
+  font-family: var(--fk-font-sans);
+  font-size: var(--fk-text-sm);
+  font-weight: var(--fk-font-medium);
+  color: var(--fk-text-secondary);
+}
+.config-valor__linea {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: var(--fk-text-sm);
+  line-height: var(--fk-leading-snug);
+  color: var(--fk-text-secondary);
+}
+.config-valores__pie {
+  display: flex;
+  align-items: center;
+  gap: var(--fk-space-3);
+  min-height: 52px;
+  cursor: pointer;
+}
+.config-valores__pie-txt {
+  flex: 1;
+  font-size: var(--fk-text-sm);
+  line-height: var(--fk-leading-snug);
+  color: var(--fk-text-secondary);
+}
+
+/* Buscar actualización: el resultado y "Reparar" debajo, solo si hacen falta. */
+.config-actualizar-tel__estado:empty { display: none; }
+.config-actualizar-tel__estado {
+  margin: 0;
+  padding: 0 var(--fk-space-4) var(--fk-space-2);
+}
+.config-actualizar-tel__reparar {
+  min-height: 44px;
+  margin: 0 var(--fk-space-4) var(--fk-space-3);
+}
+.config-actualizar-tel__reparar[hidden] { display: none; }
+
+/* Borrar todo: aparte, al final y en rojo. */
+.config-peligro {
+  overflow: hidden;
+  margin-block-start: var(--fk-space-2);
+  border: 1px solid color-mix(in srgb, var(--fk-danger) 35%, transparent);
+  border-radius: var(--fk-radius-xl);
+  background: var(--fk-bg-surface);
+}
+.config-peligro__boton { min-height: 72px; }
+.config-peligro__boton .config-fila__nombre { color: var(--fk-danger-text); }
+#panel-config .config-fila__teja--peligro {
+  width: var(--fk-space-10);
+  height: var(--fk-space-10);
+  background: var(--fk-danger-bg);
+  color: var(--fk-danger-text);
+}
+
 /* D3: Respaldo y exportación, en los dos anchos. */
 .respaldo-estado {
   display: flex;

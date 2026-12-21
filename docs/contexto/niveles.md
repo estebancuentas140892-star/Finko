@@ -12,7 +12,7 @@
 
 - **Objetivo**          : que cada persona vea Finko con la profundidad que le sirve, sin tres apps, sin datos distintos y sin bloquear funciones. El nivel decide qué se muestra primero, nunca qué se guarda.
 - **Estado actual**     : en evolución (tarjeta NIV). **NIV.1 cerrada (2026-12-17)**: el dato y la tabla, elegir al empezar y en Ajustes, Novedades para quien ya usaba Finko y Análisis en Principiante ("tu mes en tres respuestas"; desde el ADR 266, "Así va tu mes": te entró, salió, te queda y "Fíjate en esto" con `consejosDelMes()`). Avanzado ve por ahora lo mismo que Intermedio y Ajustes lo dice. **NIV.2a (2026-12-20)**: Principiante no ve Inversión en la navegación salvo que ya tenga una (D12). **NIV.2b (2026-12-20)**: Principiante sin estrategia de deudas y en pesos (D13); Avanzado sin consejos (D14). **NIV.2c (2026-12-21)**: Principiante con "puedes gastar" en Inicio y qué deuda atender primero (D15); Avanzado sin Gastos fantasma, sin "Finko revisó tus deudas" y sin el aviso de suscripciones (D16).
-- **Verificado contra** : ADR 266 (2026-12-21, SW v1030, `analisis/logic.js`, `analisis/esencial.js`). Antes: NIV.2c (2026-12-21, SW v1022).
+- **Verificado contra** : ADR 266 (2026-12-21, SW v1032, `analisis/logic.js`, `analisis/esencial.js`). Antes: NIV.2c (2026-12-21, SW v1022).
 
 **Dónde vive**
 
