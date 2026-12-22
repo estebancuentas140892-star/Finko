@@ -84,11 +84,9 @@ test.describe('NAV.A2b - destinos de la hoja Registrar', () => {
     // Elegir una cierra la hoja y abre el modal de abono de esa deuda.
     await items.first().click();
     await expect(page.locator('#modal-registrar[data-open]')).toHaveCount(0);
-    await expect(page.locator('#modal-abono[data-open]')).toHaveCount(1);
-    // GAS.20c (ADR 209 D9): en el teléfono la hoja dice la operación y el
-    // papel del abono, la deuda.
-    await expect(page.locator('#modal-abono .modal__title')).toHaveText('Abonar a una deuda');
-    await expect(page.locator('#modal-abono .papel__quien')).toContainText('Tarjeta Bancolombia');
+    await expect(page.locator('#modal-deuda[data-open]')).toHaveCount(1);
+    // ADR 283: en el teléfono la hoja pregunta cuánto y dice a cuál.
+    await expect(page.locator('#deuda-hoja-titulo')).toContainText(/tarjeta/i);
   });
 
   test('Aporte con fondo, meta y apartado lista los 3 y enruta al fondo', async ({ page }) => {
@@ -136,6 +134,6 @@ test.describe('NAV.A2b - destinos de la hoja Registrar', () => {
 
     await abono.click();
     await expect(page.locator('#modal-registrar[data-open]')).toHaveCount(0);
-    await expect(page.locator('#modal-abono[data-open]')).toHaveCount(1);
+    await expect(page.locator('#modal-deuda[data-open]')).toHaveCount(1);
   });
 });

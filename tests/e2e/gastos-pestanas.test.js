@@ -58,8 +58,8 @@ test.describe('Fijos (GAS.7d, ADR 179 D4)', () => {
   });
 });
 
-test.describe('Deudas (GAS.8e, ADR 182 D5)', () => {
-  test('la tarjeta dice lo que debes; las puertas parten entidades y personas', async ({ page }) => {
+test.describe('Deudas (ADR 283)', () => {
+  test('dice lo que debes y las numera todas en una lista', async ({ page }) => {
     await sembrar(page, estadoBase({
       cuentas: [CUENTA],
       compromisos: [
@@ -72,89 +72,32 @@ test.describe('Deudas (GAS.8e, ADR 182 D5)', () => {
       ],
     }));
     await page.goto('/#deudas');
-    const hero = page.locator('#compromisos-hero .hero-deudas');
-    // SIT.1b (ADR 202 D2): "Debes en total" y el mes, sin punto.
-    await expect(hero.locator('.hero-compromisos__label')).toHaveText(/^Debes en total [a-z]+$/, { timeout: 10_000 });
-    await expect(hero.locator('.hero-compromisos__valor')).toHaveText('$8.050.000');
-    // GAS.10g (ADR 185 D8): "Cuotas de noviembre: $680.000".
-    await expect(hero.locator('.hero-compromisos__linea')).toHaveText(/^Cuotas de [a-z]+: \$680\.000$/);
-    // Sin leyenda: la barra dice lo pagado de las cuotas del mes.
-    await expect(hero.locator('.hero-gastos__ley')).toHaveCount(0);
-    // SIT.2b (ADR 203 D6): sin pagos en el mes, sin barra vacía.
-    await expect(hero.locator('.hero-deudas__barra')).toHaveCount(0);
-
-    const puertas = page.locator('.deudas-puerta');
-    // Un selector de dos pestañas con cuántas y cuánto, sin la frase de cada una.
-    // SIT.1b (ADR 202 D6): el conteo como insignia junto a la cifra.
-    await expect(puertas.locator('.deudas-puerta__cuantas')).toHaveText(['2', '1']);
-    await expect(puertas).toHaveText([/Con entidades\s*2\s*\$7\.450\.000/, /Con personas\s*1\s*\$600\.000/]);
-    await expect(puertas.first()).toHaveAttribute('aria-label', 'Con entidades, 2 deudas, $7.450.000');
-    await expect(page.locator('.deudas-frase')).toHaveCount(0);
-    await expect(puertas.first()).toHaveAttribute('aria-pressed', 'true');
-    // Con entidades: lo que falta, el avance pagado y el cupo usado.
-    const d1 = page.locator('.deuda-inv__fila[data-id="d1"]');
-    // SIT.1b (ADR 202 D6): el tipo arriba, la entidad sola y la cuota con palabras; el cupo junto a la barra.
-    await expect(d1.locator('.deuda-inv__nombre')).toHaveText('Crédito libre inversión');
-    // SIT.2b (ADR 203 D6): sin la entidad (logo) ni el día (estado).
-    await expect(d1.locator('.deuda-inv__meta')).toHaveText(['Cuota de $400.000']);
-    await expect(d1.locator('.deuda-inv__avance-texto')).toHaveCount(0);
-    await expect(d1.locator('.deuda-inv__barra-fill')).toHaveAttribute('style', /--deuda-pct: 40%/);
-    await expect(page.locator('.deuda-inv__fila[data-id="d2"] .deuda-inv__avance-texto')).toHaveText('Cupo $2.000.000');
-    await expect(page.locator('.deuda-inv__fila[data-id="d2"] .deuda-inv__falta')).toHaveText('usado');
-    await expect(page.locator('.deudas-agregar')).toHaveText('Agregar deuda con una entidad');
-
-    // Con personas: su deuda, la pista de Me deben y su botón.
-    await puertas.nth(1).click();
-    await expect(puertas.nth(1)).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('.deuda-inv__fila')).toHaveCount(1);
-    await expect(page.locator('.deuda-inv__fila[data-id="d3"] .deuda-inv__meta')).toHaveText('Cuota de $100.000');
-    await expect(page.locator('.deuda-inv__fila[data-id="d3"] .deuda-inv__falta')).toHaveText('le debes');
-    await expect(page.locator('.deudas-pista')).toHaveAttribute('href', '#personales');
-    await page.locator('.deudas-agregar').click();
+    // ADR 283: una sola lista, entidades y personas juntas, numeradas en el orden en que conviene pagarlas.
+    await expect(page.locator('#compromisos-hero')).toContainText('$8.050.000', { timeout: 10_000 });
+    await expect(page.locator('#compromisos-hero')).toContainText('Ya bajaste $4.000.000.');
+    await expect(page.locator('.deu-numero')).toHaveText(['1', '2', '3']);
+    const nombres = await page.locator('.deu-lista .fijo-nombre').allTextContents();
+    expect(nombres.map(n => n.trim()).sort()).toEqual(['Crédito libre inversión Davivienda', 'Juan Diego', 'Tarjeta']);
+    await expect(page.locator('.deu-lista [data-id="d1"] .deu-barra i')).toHaveAttribute('style', 'width:40%');
+    await page.locator('#lista-compromisos .fijo-agregar').click();
     await expect(page.locator('#modal-compromiso[data-open] #form-compromiso')).toHaveCount(1);
   });
 
-  test('sin deudas: un Tino, la pregunta, dos tarjetas lado a lado y el puente a Me deben, sin desplazar (GAS.10g, ORI.1d)', async ({ page }) => {
-    await page.setViewportSize({ width: 393, height: 740 });
-    await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
-    await page.goto('/#deudas');
-    await expect(page.locator('#sec-compromisos .deudas-vacio .dia-nuevo__titulo')).toHaveText('¿Le debes dinero a alguien?', { timeout: 10_000 });
-    await expect(page.locator('#compromisos-hero')).toBeEmpty();
-    await expect(page.locator('#proposito-compromisos')).toBeHidden();
-    const caminos = page.locator('.deudas-vacio .vacio-caminos__fila');
-    await expect(caminos).toHaveCount(2);
-    // GAS.15b (ADR 191): los textos del lienzo, página 7.
-    await expect(caminos).toHaveText([/Con un banco o entidad\s*Créditos, libranzas, compras a cuotas\s*Agregar/, /Con una persona\s*Familia, amigos, tu jefe, fiado\s*Agregar/]);
-    // Lado a lado.
-    const [a, b] = await caminos.evaluateAll(els => els.map(e => Math.round(e.getBoundingClientRect().top)));
-    expect(a).toBe(b);
-    await expect(page.locator('.deudas-vacio .tino-sol')).toHaveCount(1);
-    // ORI.1d (ADR 215 D3): el puente a Me deben reemplaza la calma.
-    await expect(page.locator('.deudas-vacio__calma')).toHaveCount(0);
-    await expect(page.locator('.deudas-vacio .puente')).toContainText('¿Alguien te debe a ti?');
-    // Cabe en el Redmi Note 11 sin desplazar: el puente se ve encima de la barra.
-    const calma = await page.locator('.deudas-vacio .puente').boundingBox();
-    const barra = await page.locator('#sidebar').boundingBox();
-    expect(calma.y + calma.height).toBeLessThanOrEqual(barra ? barra.y : 740);
-
-    await caminos.filter({ hasText: 'Con una persona' }).click();
-    await expect(page.locator('#modal-compromiso[data-open] #form-compromiso')).toHaveCount(1);
-  });
-
-  test('sin deudas en una pantalla más baja: Tino se achica, la letra no, y el puente queda sobre la barra (GAS.11d, ORI.1d)', async ({ page }) => {
-    await page.setViewportSize({ width: 360, height: 640 });
-    await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
-    await page.goto('/#deudas');
-    await expect(page.locator('#sec-compromisos .deudas-vacio .puente')).toBeVisible({ timeout: 10_000 });
-    const tino = await page.locator('.deudas-vacio .tino-sol').boundingBox();
-    expect(tino.width).toBeLessThan(104);
-    expect(tino.width).toBeGreaterThanOrEqual(64);
-    const letra = await page.locator('.deudas-vacio .dia-nuevo__titulo').evaluate(e => getComputedStyle(e).fontSize);
-    expect(letra).toBe('20px');
-    const calma = await page.locator('.deudas-vacio .puente').boundingBox();
-    const barra = await page.locator('#sidebar').boundingBox();
-    expect(calma.y + calma.height).toBeLessThanOrEqual(barra ? barra.y : 640);
-  });
+  for (const [ancho, alto] of [[393, 740], [360, 640]]) {
+    test(`sin deudas a ${ancho} x ${alto}: la pregunta, a quién y el puente a Me deben, sin desplazar (ADR 283)`, async ({ page }) => {
+      await page.setViewportSize({ width: ancho, height: alto });
+      await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
+      await page.goto('/#deudas');
+      await expect(page.locator('#sec-compromisos .fijo-pregunta')).toHaveText('¿A quién le debes?', { timeout: 10_000 });
+      await expect(page.locator('#proposito-compromisos')).toBeHidden();
+      await expect(page.locator('#lista-compromisos [data-quien]')).toHaveText(['Una persona', 'Un banco', 'Una tarjeta', 'La tienda']);
+      const puente = await page.locator('.deu-siTeDeben').boundingBox();
+      const barra = await page.locator('#sidebar').boundingBox();
+      expect(puente.y + puente.height).toBeLessThanOrEqual(barra ? barra.y : alto);
+      await page.locator('[data-quien="tarjeta"]').click();
+      await expect(page.locator('#modal-compromiso[data-open] .modal__title')).toHaveText('Nueva tarjeta de crédito');
+    });
+  }
 });
 
 test.describe('Límites (GAS.8f, ADR 182 D6)', () => {
@@ -346,7 +289,7 @@ test.describe('Los resúmenes del lienzo (GAS.15d, ADR 192)', () => {
     expect(parseFloat(zona)).toBeGreaterThanOrEqual(44);
   });
 
-  test('Deudas: el estado de cada pago y lo que debías al cierre', async ({ page }) => {
+  test('Deudas dice lo de este mes en su pantalla, sin una hoja de resumen (ADR 283)', async ({ page }) => {
     test.skip(enTresDias <= hoy.getDate(), 'el pago de dentro de tres días tiene que caer después de hoy');
     const dia1 = iso(new Date(hoy.getFullYear(), hoy.getMonth(), 1));
     await sembrar(page, estadoBase({
@@ -358,19 +301,10 @@ test.describe('Los resúmenes del lienzo (GAS.15d, ADR 192)', () => {
       ],
       gastos: [{ id: 'p1', compromisoId: 'f1', categoria: 'Gastos fijos', monto: 900_000, fecha: dia1, cuentaId: 'c1' }],
     }));
-    // ADR 277: en el teléfono, Fijos ya lo dice en su lista; el resumen del
-    // mes con los estados de cada pago es el de Deudas.
-    const hoja = page.locator('#modal-elegir-mes[data-open]');
     await page.goto('/#deudas');
-    await page.locator('#compromisos-hero .mes-rotulo').click({ timeout: 10_000 });
-    await expect(hoja.locator('#modal-elegir-mes-title')).toHaveText('Resumen · Deudas');
-    await expect(hoja.locator('.resumen-graf__que')).toHaveText('Lo que debías al cierre de cada mes');
-    await expect(hoja.locator('.resumen-barra--visto .resumen-barra__cifra')).toHaveText('6 M');
-    await expect(hoja.locator('.resumen__grande')).toHaveText(/\$0\s*de \$400\.000 en cuotas/);
-    await expect(hoja.locator('.resumen__cuotas-cuenta')).toHaveText('1 por pagar');
-    await expect(hoja.locator('.resumen__pago-nombre')).toHaveText(['Crédito libre inversión']);
-    await expect(hoja.locator('.resumen__pago-estado')).toHaveText(`Cuota de $400.000 · vence el ${enTresDias}`);
-    await expect(hoja.locator('.resumen__salida')).toHaveText('Ver los abonos en Movimientos');
+    await expect(page.locator('.deu-toca')).toContainText('Cuota del crédito libre inversión Davivienda', { timeout: 10_000 });
+    await expect(page.locator('.deu-toca')).toContainText('$400.000');
+    await expect(page.locator('#compromisos-hero .mes-rotulo')).toHaveCount(0);
   });
 });
 
@@ -479,9 +413,8 @@ test.describe('Cada lugar con una función (GAS.10a; GAS.13d, ADR 188 D4)', () =
     await page.locator('#sec-gast .bloque-tabs__tab[data-section="deudas"]').click();
     const ojoPorPagar = page.locator('#tabs-compromisos .bloque-gastos__ojo');
     await expect(ojoPorPagar).toHaveAttribute('aria-pressed', 'false');
-    await expect(page.locator('#compromisos-hero .hero-deudas .hero-compromisos__ojo')).toBeHidden();
     await ojoPorPagar.click();
-    await expect(page.locator('#compromisos-hero .hero-compromisos__valor')).toContainText('••');
+    await expect(page.locator('#compromisos-hero .dia-total')).toContainText('••');
     await page.locator('#sec-compromisos .bloque-tabs__tab[data-section="fijos"]').click();
     await expect(ojoPorPagar).toHaveAttribute('aria-pressed', 'false');
     await page.locator('#sec-compromisos .bloque-tabs__tab[data-section="gast"]').click();

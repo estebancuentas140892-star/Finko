@@ -216,6 +216,10 @@ for (const tema of ['dark', 'light']) {
       await page.goto('/#deudas');
       await page.waitForTimeout(700);
       await abrir(page, 'compromiso-detalle', { id: 'd1' });
+      await expect(page.locator('#modal-deuda[data-open]')).toBeVisible();
+      await revisar(page, 'el detalle de la deuda', malos);
+      await page.locator('#modal-deuda [data-hoja="corregir"]').click();
+      await page.locator('#deuda-mini [data-action="deuda-datos"]').click();
       await expect(page.locator('#modal-detalle-fila .ficha-papel')).toBeVisible();
       await revisar(page, 'ficha de la deuda', malos);
       expect(malos, malos.join('\n')).toEqual([]);

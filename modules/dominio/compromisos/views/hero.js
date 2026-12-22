@@ -12,8 +12,10 @@
 
 import { S } from '../../../core/state.js';
 import { f, fechaLocalISO } from '../../../infra/utils.js';
+import { loQueBaja } from '../../../infra/interes-deuda.js';
 import { SALDO_MASCARA } from '../../../infra/render.js';
 import { resumenDeudas, compromisosActivos, esDeuda, calcularCompromisoMensual, calcularAbonosDelMes } from '../logic.js';
+import { htmlArribaDeudas } from './deudas-telefono.js';
 import { htmlArribaFijos } from './fijos.js';
 import { faltaPorPagarDelMes, filtroDeLente, resumenFijosDelMes } from './lista.js';
 import { montosOcultos, ojoDePorPagar } from '../../../infra/privacidad.js';
@@ -53,6 +55,10 @@ export function renderHeroCompromisos() {
 
   if (filtroDeLente() === 'fijo' && window.matchMedia?.('(max-width: 1023.98px)').matches) {
     el.innerHTML = htmlArribaFijos();
+    return;
+  }
+  if (filtroDeLente() === 'deuda' && window.matchMedia?.('(max-width: 1023.98px)').matches) {
+    el.innerHTML = htmlArribaDeudas();
     return;
   }
 
@@ -148,8 +154,7 @@ export function saldoDeudaAlCierre(c, gastos, prefijoMes) {
   let saldo = Number(c?.saldoTotal) || 0;
   for (const g of Array.isArray(gastos) ? gastos : []) {
     if (g?.compromisoId !== c.id || g.sinEfectoSaldo || typeof g.fecha !== 'string' || g.fecha.slice(0, 7) <= prefijoMes) continue;
-    const monto = Number(g.monto) || 0;
-    saldo += g.consumoTC ? -monto : monto;
+    saldo += g.consumoTC ? -(Number(g.monto) || 0) : loQueBaja(g);
   }
   return Math.max(0, saldo);
 }

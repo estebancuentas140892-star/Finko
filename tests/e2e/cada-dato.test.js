@@ -220,30 +220,25 @@ test.describe('Lo esencial en la fila (SIT.2, ADR 203)', () => {
     await expect(page.locator('#lista-gastos .list-item--fila[data-id="g3"] .fila__texto')).not.toContainText('Bus, taxi y apps');
   });
 
-  test('"Pagar" dibuja 30 px y se toca en 44 (SIT.2a, D1)', async ({ page }) => {
+  test('"Ya lo pagué" y la casilla de las otras cuotas se tocan en 44 o más (ADR 283)', async ({ page }) => {
     await sembrar(page, ESCENARIO_LARGO);
     await page.goto('/#deudas');
-    const pagar = page.locator('.deuda-inv__pagar').first();
-    await expect(pagar).toBeVisible({ timeout: 15_000 });
-    const caja = await pagar.boundingBox();
-    expect(Math.round(caja.height)).toBe(30);
-    // El toque 6 px por encima y por debajo del dibujo sigue cayendo en el botón.
-    const toca = await page.evaluate(({ x, y1, y2 }) => [y1, y2].map(y => document.elementFromPoint(x, y)?.classList.contains('deuda-inv__pagar')),
-      { x: caja.x + caja.width / 2, y1: caja.y - 6, y2: caja.y + caja.height + 6 });
-    expect(toca).toEqual([true, true]);
+    const pagar = page.locator('#lista-compromisos [data-action="deuda-pagar"]');
+    await expect(pagar.first()).toBeVisible({ timeout: 15_000 });
+    const chicos = await pagar.evaluateAll(els => els.map(e => e.getBoundingClientRect()).filter(r => r.height < 44 || r.width < 44).length);
+    expect(chicos).toBe(0);
   });
 });
 
 test.describe('Fijos, Deudas y la factura del fijo (SIT.2b, ADR 203 D5 a D7)', () => {
   test.use({ viewport: { width: 393, height: 900 } });
 
-  test('Fijos no dice "N pagos de"; el total de Deudas sin barra vacía', async ({ page }) => {
+  test('Fijos no dice "N pagos de"; Deudas dice cuánto se debe en total', async ({ page }) => {
     await sembrar(page, ESCENARIO_LARGO);
     await page.goto('/#fijos');
     await expect(page.locator('#sec-compromisos')).not.toContainText('pagos de', { timeout: 15_000 });
     await page.evaluate(() => { location.hash = '#deudas'; });
-    await expect(page.locator('#compromisos-hero .hero-deudas')).toBeVisible({ timeout: 10_000 });
-    await expect(page.locator('#compromisos-hero .hero-deudas__barra')).toHaveCount(0);
+    await expect(page.locator('#compromisos-hero')).toContainText('Debes en total', { timeout: 10_000 });
   });
 
   for (const ancho of ANCHOS) {

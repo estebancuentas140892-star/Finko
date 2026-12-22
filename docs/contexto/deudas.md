@@ -1,6 +1,8 @@
 # Ficha de contexto: Por pagar (antes Deudas)
 
-> Revisado: 2026-12-20 (CUO.2).
+> Revisado: 2026-12-22 (DEU.3).
+>
+> **En el teléfono, la sección vive en [`deudas-telefono.md`](deudas-telefono.md)** (ADR 283): acá quedan el computador, los formularios y la tarjeta de crédito. Lo que esta ficha dice de la lista, el inventario y el plan "en el teléfono" es anterior.
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md).
 
@@ -48,16 +50,14 @@
 
 **Cambios realizados**:
 
+- 2026-12-22 DEU.3 ([ADR 283](../DECISIONS/283-deudas-dice-por-cual-empezar.md) D4): un pago baja la deuda sin su interés (`infra/interes-deuda.js`), también en el computador.
 - 2026-12-17 IND.2a ([ADR 225](../DECISIONS/225-inflacion-y-usura-al-dia.md) D4): una deuda con entidad cuya tasa supera la usura vigente lo dice en el aviso ámbar (`avisoTasaAlta(..., usura)`, `logic/modelo.js`; `usuraHoy()` en `compromisos/index.js`); sin usura vigente, no hay aviso.
 - 2026-12-16 USD.2 y MON.1: "Pagar varios" pide una tasa por moneda y lo que de verdad te cobraron por cada fijo en otra moneda.
 - 2026-12-16 DEU.1: la ficha de la deuda dice "Llevas pagado $X de $Y en N pagos" con su medidor y estima "Unas N cuotas" con la cuota y la tasa (`avanceDeDeuda`, `logic/motor-deudas.js`).
 - 2026-12-04 ORI.1d ([ADR 215](../DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D3): en el teléfono, Deudas vacía lleva el puente a Me deben en lugar de la calma; el fijo nuevo ofrece "¿Es la cuota de un crédito?" y la deuda con una persona dice la dirección y ofrece "¿Es al revés?".
 - 2026-12-01 GAS.20f ([ADR 209](../DECISIONS/209-un-papel-para-cada-operacion.md) D12): en el teléfono, el lote es un papel con "Pagas en total" y "Sale de", y "Marcar pagado" un fijo abre su papel (detalle en [`papel.md`](papel.md)).
 - 2026-11-16 OB.1 ([ADR 151](../DECISIONS/151-el-estado-de-una-obligacion-se-decide-una-vez.md)): el lote, "Por pagar" y sus textos leen `pagosPendientesDelMes` y `textoEstadoObligacion`; `marcaDeGasto` hereda la plataforma del fijo por `compromisoId` (desde OB.1b vive en `infra/fila-pago.js`, con la regla de la teja, `marcaDePago`).
-- 2026-11-15: 2 hitos resumidos el 2026-11-18 para que la ficha quepa en su techo (SUS.1a, la plataforma del fijo, y FORM.2h, la tasa muy alta en ámbar). Detalle en [2026-11](../changelog/2026-11.md).
-- 2026-11-13 a 2026-11-14: 4 hitos resumidos el 2026-11-18 para que la ficha quepa en su techo (FORM.2e, REV.2b con ADR 141, REV.2a con ADR 140, REV.1 con ADR 137). Detalle en [2026-11](../changelog/2026-11.md) y el [CHANGELOG](../CHANGELOG.md).
-- 2026-11-04 a 2026-11-06: 3 hitos resumidos el 2026-11-18 para que la ficha quepa en su techo (MV2.3 tanda 4, ADR 132 tandas 2 y 5: el plan de salida en hoja, los grupos en frase y el círculo del pago). Detalle en [2026-11](../changelog/2026-11-a.md).
-- 2026-08-18 a 2026-11-03: 5 hitos resumidos el 2026-11-18 para que la ficha quepa en su techo (dos de agosto, MOV.1 ficha 08, HF.0d y MV2.3 tanda 2). Detalle en [2026-08](../changelog/2026-08.md), [2026-10](../changelog/2026-10.md) y el [CHANGELOG](../CHANGELOG.md).
+- 2026-08-18 a 2026-11-15: 14 hitos resumidos. Detalle en [2026-08](../changelog/2026-08.md), [2026-10](../changelog/2026-10.md), [2026-11](../changelog/2026-11.md) y [2026-11-a](../changelog/2026-11-a.md).
 
 ---
 
@@ -223,13 +223,3 @@ Fuera de esas dos, la iniciativa "Deudas v2: de registro a asesor" (brief 2026-0
 **Cambios realizados**:
 
 - 2026-07-10 a 2026-07-25: 11 hitos resumidos el 2026-11-15 para que la ficha quepa en su techo (DIS.2, D.15a, D.15b, D.15d-2, D.15e, D.15d-1, D.16d, D.16, D.16c, D.16b, D.16a, BUG-011, D.14). Detalle en [2026-07](../changelog/2026-07.md).
-
-
-
-
-
-
-
-
-
-

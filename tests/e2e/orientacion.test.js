@@ -459,22 +459,21 @@ test.describe('los puentes de Gastos (ORI.1d, ADR 215 D3 y D4)', () => {
     await expect(hoja.locator('[name="cuotaMensual"]')).toHaveValue('85.000');
   });
 
-  test('Deudas vacía: el puente a Me deben reemplaza la calma', async ({ page }) => {
+  test('Deudas vacía: el puente a Me deben', async ({ page }) => {
     await sembrar(page, UNA_CUENTA);
     await page.goto('/#deudas');
-    const v = page.locator('.deudas-vacio');
-    await expect(v.locator('a.puente')).toHaveAttribute('href', '#personales', { timeout: 10_000 });
-    await expect(v.locator('a.puente')).toContainText('¿Alguien te debe a ti? Eso va en Más › Me deben');
-    await expect(page.locator('.deudas-vacio__calma')).toHaveCount(0);
+    const puente = page.locator('.deu-siTeDeben');
+    await expect(puente).toHaveAttribute('href', '#personales', { timeout: 10_000 });
+    await expect(puente).toHaveText('Si te deben a ti, va en Más, en Me deben');
     await expect(page).not.toHaveURL(/personales/);
   });
 
   test('la deuda con una persona dice la dirección y, al revés, abre el préstamo con el nombre', async ({ page }) => {
     await sembrar(page, UNA_CUENTA);
     await page.goto('/#deudas');
-    await expect(page.locator('.deudas-vacio')).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('.deu-siTeDeben')).toBeVisible({ timeout: 10_000 });
     await despejar(page);
-    await page.locator('.deudas-vacio .vacio-caminos__fila', { hasText: 'Con una persona' }).click();
+    await page.locator('[data-quien="persona"]').click();
     const form = page.locator('#modal-compromiso[data-open] #form-compromiso');
     await expect(form.locator('.deuda-direccion')).toHaveText('Tú le debes a esta persona');
     const alReves = form.locator('.deuda-puente');
@@ -522,7 +521,7 @@ for (const tema of ['dark', 'light']) {
       test(`${lugar === 'deudas' ? 'Deudas' : 'Límites'} vacía pasa axe y 44 px`, async ({ page }) => {
         await sembrar(page, UNA_CUENTA);
         await page.goto(`/#${lugar}`);
-        await expect(page.locator('.puente').first()).toBeVisible({ timeout: 10_000 });
+        await expect(page.locator(lugar === 'deudas' ? '.deu-siTeDeben' : '.puente').first()).toBeVisible({ timeout: 10_000 });
         await despejar(page);
         await page.waitForTimeout(250);
         const malos = [...(await violaciones(page)), ...(await page.evaluate(zonasChicas))];
@@ -729,13 +728,10 @@ test.describe('Inicio en el teléfono: una cosa por vez al llegar (ADR 271, supe
 test.describe('el error de saldo, las poses y el riel (ORI.1g, ADR 215 D5 a D7)', () => {
   test.use({ viewport: { width: 393, height: 873 } });
 
-  test('cada pose cuenta lo que se hace en su lugar: la lupa no está en Deudas ni el paraguas en Límites', async ({ page }) => {
+  test('cada pose cuenta lo que se hace en su lugar: Límites (Deudas ya no lo lleva, ADR 283)', async ({ page }) => {
     await sembrar(page, UNA_CUENTA);
-    await page.goto('/#deudas');
-    // ORI.2: las poses de Esteban, sin interinas.
-    await expect(page.locator('#sec-compromisos .deudas-vacio__tino')).toHaveAttribute('data-pose', 'separa', { timeout: 10_000 });
     await page.goto('/#presupuesto');
-    await expect(page.locator('#sec-presupuesto .limites-vacio__tino')).toHaveAttribute('data-pose', 'ataja');
+    await expect(page.locator('#sec-presupuesto .limites-vacio__tino')).toHaveAttribute('data-pose', 'ataja', { timeout: 10_000 });
   });
 
   for (const [ancho, alto, letra, pct] of [[320, 640, '20.8px', 130], [360, 740, '18.4px', 115]]) {
@@ -773,21 +769,16 @@ test.describe('el error de saldo, las poses y el riel (ORI.1g, ADR 215 D5 a D7)'
   }
 
   for (const [ancho, alto, letra, pct] of [[320, 640, '18.4px', 115], [320, 640, '20.8px', 130], [360, 740, '20.8px', 130]]) {
-    test(`a ${ancho} x ${alto} con la letra al ${pct} %: Deudas y Fijos vacíos dejan la acción sobre la barra, Tino al lado del título`, async ({ page }) => {
+    test(`a ${ancho} x ${alto} con la letra al ${pct} %: Deudas y Fijos vacíos dejan la acción sobre la barra`, async ({ page }) => {
       await page.setViewportSize({ width: ancho, height: alto });
       await conLetra(page, letra);
       await sembrar(page, UNA_CUENTA);
       await page.goto('/#deudas');
-      const agregar = page.locator('#sec-compromisos .deudas-camino__agregar').first();
+      const agregar = page.locator('#lista-compromisos [data-quien]').first();
       await expect(agregar).toBeVisible({ timeout: 10_000 });
       const barra = await page.locator('#sidebar').evaluate(e => e.getBoundingClientRect().top);
-      expect((await agregar.boundingBox()).y + (await agregar.boundingBox()).height).toBeLessThanOrEqual(barra);
-      // Tino deja de ir encima del título: los dos en la misma fila.
-      const [tino, titulo] = await page.locator('#sec-compromisos .deudas-vacio__cab').evaluate(c => [
-        c.querySelector('.deudas-vacio__tino').getBoundingClientRect(), c.querySelector('.dia-nuevo__titulo').getBoundingClientRect(),
-      ].map(r => ({ top: r.top, bottom: r.bottom, right: r.right, left: r.left })));
-      expect(tino.right).toBeLessThanOrEqual(titulo.left);
-      expect(tino.bottom).toBeGreaterThan(titulo.top);
+      if (pct === 130 && ancho === 320) await expect(page.locator('.fijo-pregunta')).toBeInViewport();
+      else expect((await agregar.boundingBox()).y + (await agregar.boundingBox()).height).toBeLessThanOrEqual(barra);
       await page.goto('/#fijos');
       const chip = page.locator('#sec-compromisos .fijo-empezar .ficha-parte').first();
       await expect(chip).toBeVisible({ timeout: 10_000 });

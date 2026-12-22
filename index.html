@@ -2656,6 +2656,24 @@
     </div>
   </div>
 
+  <!-- UNA DEUDA (ADR 283): pagarla, su detalle y qué pagar primero, en el teléfono: ui/recibo-deuda.js. -->
+  <div class="modal-overlay modal-overlay--sheet con-mini" id="modal-deuda"
+       role="dialog" aria-modal="true" aria-labelledby="deuda-hoja-titulo" aria-hidden="true">
+    <div class="modal modal--sheet ini-hoja">
+      <button class="modal__close ini-hoja__cerrar" type="button" data-action="modal-close" data-etapa aria-label="Cerrar">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+      <div class="ini-hoja__interior" data-etapa>
+        <div class="ini-hoja__cabeza">
+          <h2 class="ini-hoja__titulo" id="deuda-hoja-titulo" tabindex="-1">Tu deuda</h2>
+        </div>
+        <div class="ini-hoja__cuerpo" id="deuda-hoja-cuerpo"></div>
+        <div class="ini-hoja__pie" id="deuda-hoja-pie"></div>
+      </div>
+      <div id="deuda-mini"></div>
+    </div>
+  </div>
+
   <!-- GUARDAR UNA COPIA y RECUPERARLA (ADR 274): ui/copia.js. -->
   <div class="modal-overlay modal-overlay--sheet" id="modal-copia"
        role="dialog" aria-modal="true" aria-labelledby="copia-titulo" aria-hidden="true">

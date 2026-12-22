@@ -48,12 +48,14 @@ let _activo = false;
  *   icono?:   string,
  *   tino?:    string,
  *   accion?:  { texto: string, alTocar: () => void },
+ *   enlace?:  { texto: string, alTocar: () => void }|null,
  * }} opciones - `tino`: una pose de Tino (ADR 127 D9) en lugar del ícono.
  *   `accion`: un botón de texto ("Deshacer", ADR 142 D4 y 062) que cierra
- *   el aviso y llama a `alTocar`.
+ *   el aviso y llama a `alTocar`. `enlace`: algo más que se puede hacer,
+ *   debajo del texto ("¿Te cobraron más?", ADR 283).
  */
-export function mostrarToast({ titulo, detalle = '', tono = 'ok', icono, tino, accion = null }) {
-  _cola.push({ titulo, detalle, tono, icono: icono ?? _ICONO_POR_TONO[tono], tino, accion });
+export function mostrarToast({ titulo, detalle = '', tono = 'ok', icono, tino, accion = null, enlace = null }) {
+  _cola.push({ titulo, detalle, tono, icono: icono ?? _ICONO_POR_TONO[tono], tino, accion, enlace });
   if (!_activo) _siguiente();
 }
 
@@ -64,7 +66,7 @@ function _siguiente() {
   _crear(sig);
 }
 
-function _crear({ titulo, detalle, tono, icono, tino, accion }) {
+function _crear({ titulo, detalle, tono, icono, tino, accion, enlace }) {
   const toast = document.createElement('div');
   toast.className = `fk-toast fk-toast--${tono}${tino ? ' fk-toast--tino' : ''}`;
   toast.setAttribute('role', 'status');
@@ -77,6 +79,7 @@ function _crear({ titulo, detalle, tono, icono, tino, accion }) {
     <div class="fk-toast__body">
       <p class="fk-toast__titulo">${_esc(titulo)}</p>
       ${detalle ? `<p class="fk-toast__detalle">${_esc(detalle)}</p>` : ''}
+      ${enlace ? `<button type="button" class="fk-toast__enlace">${_esc(enlace.texto)}</button>` : ''}
     </div>
     ${accion ? `<button type="button" class="fk-toast__accion">${_esc(accion.texto)}</button>` : ''}
     <button type="button" class="fk-toast__cerrar" aria-label="Cerrar aviso">&times;</button>`;
@@ -137,9 +140,11 @@ function _crear({ titulo, detalle, tono, icono, tino, accion }) {
     if (timer !== null) clearTimeout(timer);
     cerrar();
   });
-  toast.querySelector('.fk-toast__accion')?.addEventListener('click', () => {
-    if (timer !== null) clearTimeout(timer);
-    cerrar();
-    accion.alTocar();
-  });
+  for (const [clase, boton] of [['accion', accion], ['enlace', enlace]]) {
+    toast.querySelector(`.fk-toast__${clase}`)?.addEventListener('click', () => {
+      if (timer !== null) clearTimeout(timer);
+      cerrar();
+      boton.alTocar();
+    });
+  }
 }

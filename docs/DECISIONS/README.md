@@ -10,7 +10,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | N.º | Decisión | Estado |
 |---|---|---|
 | 001 | [Sin build step en runtime](001-no-build-step.md) | Vigente |
-| 002 | [Abono de deudas con selector de cuenta](002-abono-deudas.md) | Vigente |
+| 002 | [Abono de deudas con selector de cuenta](002-abono-deudas.md) | Vigente (D3 cambiado por el 283: el interés no baja la deuda) |
 | 003 | [Tono de voz neutral y profesional (refinamiento de la regla 11)](003-tono-neutral-profesional.md) | Vigente |
 | 004 | [Eliminar la tasa de usura (refinamiento de la regla 12)](004-eliminar-tasa-usura.md) | Superada |
 | 005 | [No desglozar IVA ni propina en el registro de gastos](005-no-desglose-iva-servicio.md) | Vigente |
@@ -282,3 +282,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 280 | [Lo que cobran en otra moneda se cuenta en pesos, y al final vale lo que cobró el banco](280-lo-que-cobran-en-dolares.md) | Vigente (en el teléfono amplía el 222, 275, 276, 277 y 279) |
 | 281 | [El logo de la empresa acompaña su nombre en las pantallas del teléfono](281-el-logo-de-la-empresa.md) | Vigente (amplía el 025, 276 y 277; ajusta el 151 D6) |
 | 282 | [En el teléfono, contar algo es del botón Registrar](282-registrar-es-la-puerta-para-contar.md) | Vigente (ajusta el 277, 243 D3 y 227 D1) |
+| 283 | [Deudas: qué pagar este mes, por cuál empezar y cuánto baja cada pago](283-deudas-dice-por-cual-empezar.md) | Vigente (en el teléfono sustituye las deudas del 182, 189, 190, 191, 202, 203, 209 y 215 D3; cambia el 002 D3) |

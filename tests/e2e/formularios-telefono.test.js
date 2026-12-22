@@ -26,7 +26,7 @@ const FORMULARIOS = [
   ['nuevo-gasto', {}, '#form-gasto'],
   ['nuevo-compromiso', {}, '#form-compromiso'],
   ['nuevo-gasto-fijo', {}, '#form-gasto-fijo'],
-  ['abrir-abono', { id: 'd1' }, '#form-abono'],
+  ['abrir-abono', { id: 'd1' }, '#modal-deuda'],
   ['nueva-meta', {}, '#form-meta'],
   ['nuevo-ingreso', {}, '#form-ingreso'],
   ['nuevo-ingreso-puntual', {}, '#form-ingreso-puntual'],
@@ -218,7 +218,7 @@ test.describe('Agregar cuenta por tipo y por entidad (GAS.8h, ADR 182 D8)', () =
     await expect(hoja.locator('[data-target-action="abrir-avance"]')).toHaveText('Sacar un avance');
     await hoja.locator('[data-action="tc-ver-deuda"]').click();
     await expect(page).toHaveURL(/#deudas$/);
-    await expect(page.locator('.deuda-inv__fila[data-id="t1"]')).toBeVisible();
+    await expect(page.locator('.deu-lista [data-id="t1"]')).toBeVisible();
   });
 
   test('"¿No está tu entidad?": se escribe y la cuenta lleva ese nombre', async ({ page }) => {

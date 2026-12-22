@@ -10,7 +10,7 @@
  *     o los usuarios seguirán viendo la versión vieja.
  */
 
-const CACHE_NAME = 'finko-v1052';
+const CACHE_NAME = 'finko-v1053';
 
 // ── El lector de documentos (ADR 228 D5) ──────────────────────────────────
 // Tesseract.js, su núcleo, el idioma, pdf.js y jsQR pesan unos 4 MB (más el
@@ -64,6 +64,7 @@ const CORE_ASSETS = [
   './styles/anotar.css',
   './styles/dia.css',
   './styles/fijos.css',
+  './styles/deudas.css',
   './styles/reparto.css',
 
   // Core
@@ -80,6 +81,7 @@ const CORE_ASSETS = [
   './modules/infra/taxonomia.js',
   './modules/infra/cuenta-helper.js',
   './modules/infra/pago-compromiso.js',
+  './modules/infra/interes-deuda.js',
   './modules/infra/deshacer.js',
   './modules/infra/credito-ingreso.js',
   './modules/infra/regreso.js',
@@ -156,6 +158,8 @@ const CORE_ASSETS = [
   './modules/infra/suele-ser-fijo.js',
   './modules/ui/recibo-fijo.js',
   './modules/ui/fijo-vista.js',
+  './modules/ui/recibo-deuda.js',
+  './modules/ui/deuda-vista.js',
   './modules/ui/anotar-reparto.js',
   './modules/ui/reparto.js',
   './modules/ui/reparto-vista.js',
@@ -236,6 +240,10 @@ const CORE_ASSETS = [
   './modules/dominio/gastos/view.js',
   './modules/dominio/gastos/dia.js',
   './modules/dominio/compromisos/acciones-fijo.js',
+  './modules/dominio/compromisos/acciones-deuda.js',
+  './modules/dominio/compromisos/deudas-textos.js',
+  './modules/dominio/compromisos/logic/deudas-plan.js',
+  './modules/dominio/compromisos/views/deudas-telefono.js',
   './modules/dominio/compromisos/fijos-textos.js',
   './modules/dominio/compromisos/logic/fijos-mes.js',
   './modules/dominio/compromisos/views/fijos.js',

@@ -42,6 +42,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
+import { abrirFichaDeLaDeuda } from './helpers/registrar.js';
 
 /**
  * GAS.5c (ADR 162 D1): tras la categoría va "¿En qué fue?". Elige "Otra
@@ -863,28 +864,13 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await page.locator('#sec-compromisos .bloque-tabs__tab[data-section="deudas"]').click();
     await expect(page).toHaveURL(/#deudas$/);
 
-    // GAS.8e (ADR 182 D5): Deudas es el inventario. La fila dice cómo se paga
-    // ("Cuota $X · día N", GAS.10g, ADR 185 D8) y lo que falta; la cuota
-    // vencida trae su pastilla roja, que abona.
-    const fila = page.locator('.deuda-inv__fila[data-id="d1"]');
-    // GAS.15c (ADR 191 D8): la entidad y el día; el aviso en su línea y "Pagar" aparte.
-    // SIT.1b (ADR 202 D6): la entidad sola y la cuota con palabras.
-    // SIT.2b (ADR 203 D6): la cuota sola; la entidad la dice el logo.
-    await expect(fila.locator('.deuda-inv__meta')).toHaveText(['Cuota de $420.000']);
-    await expect(fila.locator('.deuda-inv__monto')).toHaveText('$3.200.000');
-    await expect(fila.locator('.deuda-inv__vencida-texto')).toContainText('Cuota vencida hace');
-    const pagar = fila.locator('button.deuda-inv__pagar');
-    await expect(pagar).toHaveText('Pagar');
-    // Zona sensible de 44 (R4) por encima del botón de la fila.
-    const zona = await pagar.evaluate(el => getComputedStyle(el, '::before').height);
-    expect(zona).toBe('44px');
-    await pagar.click();
-    await expect(page.locator('#modal-abono[data-open]')).toBeVisible();
-    await page.keyboard.press('Escape');
-    await expect(page.locator('#modal-abono[data-open]')).toHaveCount(0);
+    // ADR 283: lo vencido va primero y "Ya lo pagué" pregunta de dónde salió si no se sabe.
+    await expect(page.locator('.deu-toca')).toContainText('Venció');
+    await expect(page.locator('.deu-toca')).toContainText('$420.000');
+    await expect(page.locator('.deu-lista [data-id="d1"]')).toContainText('$3.200.000');
 
-    // La fila entera abre la hoja de la deuda, armada con sus datos.
-    await fila.locator('.list-item__detalle').click();
+    // Su ficha completa, desde "Corregir".
+    await abrirFichaDeLaDeuda(page, 'd1');
     const hoja = page.locator('#modal-detalle-fila[data-open]');
     await expect(hoja.locator('.detalle-fila__titulo')).toHaveText('Tarjeta Visa Bancolombia');
     // GAS.20g (ADR 209 D13): su papel, con los renglones que se tocan.
@@ -1027,7 +1013,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect(page).toHaveURL(/#gast$/);
   });
 
-  test('Deudas termina en "¿Cómo salir más rápido?" y el plan se abre en su hoja (ADR 119 D1, ADR 132 D10, ADR 182 D5)', async ({ page }) => {
+  test('Deudas recomienda cómo pagar y "Ver mi plan" abre el orden, lo de más y la comparación (ADR 283)', async ({ page }) => {
     await sembrar(page, estadoBase({
       cuentas: CUENTAS,
       compromisos: [
@@ -1037,59 +1023,23 @@ test.describe('MV2 - móvil (ADR 098)', () => {
           cuotaMensual: 100_000, frecuencia: 'Mensual', diaPago: 28, activo: true, tasa: 0 },
       ],
     }));
-    // GAS.8d (ADR 182 D4): el plan para salir vive en Deudas, no en Por pagar.
-    // GAS.8e (D5): va en la puerta de las entidades, como sugerencia girasol.
     await page.goto('/#deudas');
-    const entrada = page.locator('#lista-compromisos .plan-salida--sugerencia');
-    await expect(entrada).toBeVisible({ timeout: 10_000 });
-    // GAS.13h (ADR 188 D7): la tarjeta "Finko revisó tus deudas".
-    // SIT.1b (ADR 202 D6): el rótulo, sin el conteo; el titular y el enlace debajo.
-    await expect(entrada.locator('.plan-salida__titulo')).toHaveText('Finko revisó tus deudas');
-    await expect(entrada.locator('.plan-salida__enlace')).toBeVisible();
+    const lista = page.locator('#lista-compromisos');
+    await expect(lista).toContainText('Qué pagar primero', { timeout: 10_000 });
     await expect(page.locator('#plan-salida-entrada')).toBeEmpty();
-    // El simulador ya no ocupa la sección: vive en la hoja.
     await expect(page.locator('#sec-compromisos > #estrategia-pago')).toHaveCount(0);
 
-    await entrada.click();
-    const hoja = page.locator('#modal-plan-salida[data-open]');
-    // GAS.15a (ADR 190): la página 8 del lienzo. La recomendación primero.
-    await expect(hoja.locator('#plan-hoja-titulo')).toHaveText('Tu plan para salir de deudas');
-    await expect(hoja.locator('.plan-reco__eyebrow')).toHaveText(/finko te recomienda/i);
-    await expect(hoja.locator('.plan-cambia__dato')).toHaveCount(3);
-    await expect(hoja.locator('.plan-orden__fila')).toHaveCount(2);
-    await expect(hoja.locator('.plan-hoja__aplicar')).toHaveText('Aplicar este plan');
-
-    // Comparar: el extra en chips y las formas de pagar. El préstamo del
-    // hermano no cobra interés: no hay qué unificar (ADR 189 D5, regla 6).
-    await hoja.locator('[data-action="plan-ver-comparar"]').click();
-    await expect(hoja.locator('#plan-hoja-titulo')).toHaveText('Compara formas de pagar');
-    await hoja.locator('.plan-cmp__chip[data-monto="100000"]').click();
-    await expect(hoja.locator('.plan-cmp__chip[data-monto="100000"]')).toHaveAttribute('aria-pressed', 'true');
-    await expect(hoja.locator('.plan-cmp__nombre')).toHaveText(['Avalancha', 'Bola de nieve', 'Seguir como vas']);
-    const otra = hoja.locator('.plan-cmp__opcion[aria-pressed="false"]');
-    const nombreOtra = (await otra.locator('.plan-cmp__nombre').textContent()).trim();
-    await otra.click();
-    await expect(hoja.locator('.plan-cmp__opcion--activa .plan-cmp__nombre')).toHaveText(nombreOtra);
-    await expect(hoja.locator('.plan-hoja__aplicar')).toHaveText(`Aplicar ${nombreOtra}`);
-
-    // De vuelta: es "Tu elección" y el extra va a la primera del orden.
-    await hoja.locator('[data-action="plan-volver"]').click();
-    await expect(hoja.locator('.plan-reco__eyebrow')).toHaveText(/tu elección/i);
-    await expect(hoja.locator('.plan-reco__nombre')).toHaveText(nombreOtra);
-    await expect(hoja.locator('.plan-orden__estado--primera')).toHaveText('Aquí va el extra');
-    await expect(hoja.locator('.plan-cambia__dato').nth(2)).toContainText('$100.000');
-
-    // Cómo funciona, mes a mes.
-    await hoja.locator('[data-action="plan-ver-como"]').click();
-    await expect(hoja.locator('.plan-hoja__subtitulo')).toHaveText('Cómo funciona, mes a mes');
-    await expect(hoja.locator('.plan-como__fila')).toHaveCount(2);
-
-    // Aplicar: con extra sube las cuotas, tras confirmar, y la hoja se cierra.
-    await hoja.locator('.plan-hoja__aplicar').click();
-    await page.locator('[data-role="confirmar"]').click();
-    await expect(page.locator('#modal-plan-salida[data-open]')).toHaveCount(0);
-    await expect.poll(async () => (await leerEstado(page)).compromisos
-      .reduce((a, c) => a + (Number(c.cuotaMensual) || 0), 0)).toBe(620_000);
+    await lista.locator('[data-action="deuda-plan"]').click();
+    const hoja = page.locator('#modal-deuda[data-open]');
+    await expect(hoja.locator('#deuda-hoja-titulo')).toHaveText('Qué pagar primero');
+    await expect(hoja.locator('.deu-orden li')).toHaveCount(2);
+    // $100.000 más viene elegido; otro valor cambia el plan y se guarda.
+    await expect(hoja.locator('[data-action="deuda-extra"][aria-pressed="true"]')).toHaveText('$100.000');
+    await hoja.locator('[data-action="deuda-extra"][data-valor="50000"]').click();
+    await expect(hoja.locator('[data-action="deuda-extra"][aria-pressed="true"]')).toHaveText('$50.000');
+    await expect.poll(async () => (await leerEstado(page)).config.planDeudas?.extra).toBe(50_000);
+    // El plan guía: no cambia las cuotas de nadie.
+    expect((await leerEstado(page)).compromisos.reduce((a, c) => a + (Number(c.cuotaMensual) || 0), 0)).toBe(520_000);
   });
 
   test('la ficha del gasto dice de qué cuenta salió, cómo va su límite y lleva a sus gastos del mes (ADR 119 D2, 142 D6)', async ({ page }) => {
@@ -1761,7 +1711,7 @@ test.describe('FORM.2e - Nueva deuda por preguntas (ADR 142 D5; papel y teclado,
   test('GAS.15b (ADR 191): la deuda con una persona, sin volver a preguntar con quién; una cuota cada mes', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: CUENTAS }));
     await page.goto('/#deudas');
-    await page.locator('.deudas-vacio [data-tipo="deuda-personal"]').click();
+    await page.locator('[data-quien="persona"]').click();
     const form = page.locator('#modal-compromiso[data-open] #form-compromiso');
     const titulo = form.locator('[data-preguntas-t]');
     await expect(titulo).toHaveText('¿A quién le debes?');

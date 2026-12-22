@@ -45,3 +45,22 @@ export async function abrirFichaDelFijo(page, id = '') {
   await page.locator('#fijo-mini [data-action="fijo-datos"]').click();
   await expect(page.locator('#modal-detalle-fila[data-open]')).toHaveCount(1);
 }
+
+/**
+ * Desde #deudas en el teléfono, abre una deuda y su ficha completa: el cupo,
+ * los avances, sus pagos y editar todo (ADR 283).
+ * @param {import('@playwright/test').Page} page
+ * @param {string} id
+ */
+export async function abrirFichaDeLaDeuda(page, id) {
+  await page.locator(`.deu-lista [data-id="${id}"]`).click({ timeout: 10_000 });
+  await page.locator('#modal-deuda[data-open] [data-hoja="corregir"]').click();
+  await page.locator('#deuda-mini [data-action="deuda-datos"]').click();
+  await expect(page.locator('#modal-detalle-fila[data-open]')).toHaveCount(1);
+}
+
+/** Desde #deudas en el teléfono, "Agregar una deuda" y con quién es. */
+export async function agregarDeuda(page, tipo = 'deuda-entidad') {
+  await page.locator('#lista-compromisos [data-action="deuda-agregar"]:not([data-quien])').click({ timeout: 10_000 });
+  await page.locator('#modal-compromiso[data-open] .deuda-con__op').nth(tipo === 'deuda-entidad' ? 0 : 1).click();
+}

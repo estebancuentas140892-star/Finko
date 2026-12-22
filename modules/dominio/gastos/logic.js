@@ -5,6 +5,7 @@
 
 import { CATEGORIAS_GASTO_USUARIO, SUBCATEGORIAS_GASTO, TARJETA_PREFIJO, iconoDeCategoriaGasto } from '../../core/constants.js';
 import { cambioDelCobro } from '../../infra/monedas.js';
+import { loQueBaja } from '../../infra/interes-deuda.js';
 import { hijoPorId } from '../../infra/taxonomia.js';
 import { f } from '../../infra/utils.js';
 import { desdeMiles } from '../../infra/miles.js';
@@ -607,15 +608,15 @@ export function deltasPorEdicionDeGasto(antes, despues) {
  * Cuánto le suma un gasto al `saldoTotal` de su deuda mientras existe. Un abono
  * lo baja (ADR 002), un consumo con tarjeta lo sube (MC.16b, ADR 051 D3): el
  * signo lo fija `consumoTC`, porque los dos llevan el mismo `compromisoId` y
- * sin él el ajuste sería ambiguo. Devuelve 0 si el gasto no toca deuda.
+ * sin él el ajuste sería ambiguo. Devuelve 0 si el gasto no toca deuda. Del abono no
+ * cuenta lo que fue interés o mora (ADR 283).
  *
  * @param {import('../../core/state.js').Gasto|null|undefined} gasto
  * @returns {number}
  */
 export function efectoEnDeuda(gasto) {
   if (!gasto?.compromisoId) return 0;
-  const monto = Number(gasto.monto) || 0;
-  return gasto.consumoTC ? monto : -monto;
+  return gasto.consumoTC ? Number(gasto.monto) || 0 : -loQueBaja(gasto) || 0;
 }
 
 /**

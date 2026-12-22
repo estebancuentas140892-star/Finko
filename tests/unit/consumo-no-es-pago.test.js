@@ -420,7 +420,9 @@ describe('BUG-037 - rutas reales: comprar, abonar, editar y borrar', () => {
     expect(a).toMatchObject({ compromisoId: 'tc', cuentaId: 'cta', monto: 50_000 });
     expect(a.consumoTC).toBeFalsy();
     expect(cta().saldo).toBe(950_000);
-    expect(tc().saldoTotal).toBe(1_450_000);
+    // ADR 283: el interés del mes (31.177) no baja la deuda.
+    expect(a.interes).toBe(31_177);
+    expect(tc().saldoTotal).toBe(1_481_177);
     expect(calcularAbonosDelMes(S.gastos, 'tc', '2026-02')).toBe(50_000);
     expect(estadoPagoMes(S.gastos, tc(), '2026-02')).toBe('parcial');
   });
@@ -466,7 +468,7 @@ describe('BUG-037 - rutas reales: comprar, abonar, editar y borrar', () => {
     accion('eliminar-gasto', { id: g.id });
     await confirmarDialogo();
     expect(S.gastos.some(x => x.id === g.id)).toBe(false);
-    expect(tc()).toMatchObject({ saldoTotal: 850_000, cuotaMensual: 200_000 });
+    expect(tc()).toMatchObject({ saldoTotal: 881_177, cuotaMensual: 200_000 });
     expect(calcularAbonosDelMes(S.gastos, 'tc', '2026-02')).toBe(50_000);
     expect(estadoPagoMes(S.gastos, tc(), '2026-02')).toBe('parcial');
     expect(fechaUltimoAbono(S.gastos, 'tc')).toBe('2026-02-12');
