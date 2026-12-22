@@ -263,7 +263,43 @@
   --fk-bg-hover:       rgba(255, 255, 255, 0.045);
   --fk-bg-active:      rgba(255, 255, 255, 0.085);
   --fk-bg-glass:       rgba(17, 24, 22, 0.78);
-  --fk-bg-overlay:     rgba(2, 6, 5, 0.66);   /* fondo oscuro del modal overlay */
+  --fk-bg-overlay:     rgba(2, 6, 5, 0.66);   /* ── PIEZAS (ADR 270 D7) ───────────────────────────────────────
+     Un color plano por lo que la pieza dice; el texto va en
+     --fk-text-primary salvo en las de dinero y vencido, que lo llevan en
+     blanco. Los tonos claros están en themes.css. */
+  --fk-pz-neutra:        #1c2422;
+  --fk-pz-borde:         transparent;
+  --fk-pz-dinero:        #184e40;
+  --fk-pz-dinero-2:      #cfe3d9;   /* texto de apoyo sobre dinero */
+  --fk-pz-dinero-capa:   #2c6a58;   /* los días del mes sobre dinero */
+  --fk-pz-dinero-queda:  #8fe3bd;   /* la parte que queda en la barra */
+  --fk-pz-sobre:         #ffffff;   /* texto y botones sobre dinero y vencido */
+  --fk-pz-vencido:       #8e1f2b;
+  --fk-pz-vencido-tinta: #8e1420;   /* texto del botón blanco sobre vencido */
+  --fk-pz-girasol:       #f3c13c;
+  --fk-pz-girasol-tinta: #17201d;
+  --fk-pz-aviso:         #4a3c0e;
+  --fk-pz-bien:          #1f3a32;
+  --fk-pz-bien-icono:    #8fe3bd;
+  --fk-pz-fecha:         #39427f;
+  --fk-pz-fecha-dia:     #dce1fb;   /* el día con pago, sobre dinero */
+  --fk-pz-fondo:         #0f6b4a;
+  --fk-pz-fondo-icono:   #8fe3bd;
+  --fk-pz-entra:         #1f4a3c;
+  --fk-pz-efectivo:      #15803d;   /* la teja del efectivo */
+  --fk-pz-deben:         #7a2a62;
+  --fk-pz-limite:        #f3b740;
+  --fk-pz-limite-paso:   #ff8a93;
+
+  /* Las formas: dos esquinas opuestas grandes y dos chicas. */
+  --fk-forma-pieza:    44px 14px 44px 14px;
+  --fk-forma-compacta: 30px 12px 30px 12px;
+  --fk-forma-ficha:    24px 10px 24px 10px;
+  --fk-forma-boton:    22px 9px 22px 9px;
+  --fk-forma-icono:    18px 8px 18px 8px;
+  --fk-forma-dia:      10px 4px 10px 4px;
+
+  /* fondo oscuro del modal overlay */
 
   /* ── TEXTO ───────────────────────────────────────────────────── */
   /* Contraste medido contra base, surface y elevated (ADR 127 D1):
@@ -567,7 +603,7 @@
      deja sitio a la pequeña. Si la cifra no cabe, cifra-que-cabe.js la
      achica de a 1 px hasta su mínimo. */
   --fk-cifra-tarjeta: min(2.375rem, 43.7px);  /* 38 */
-  --fk-cifra-saldo:   min(3.5rem, 64.4px);    /* 56 */
+  --fk-cifra-saldo:   min(3.875rem, 71.3px);  /* 62 */
   --fk-cifra-monto:   min(3.625rem, 66.7px);  /* 58 */
   --fk-titulo-22:     min(1.375rem, 25.3px);
   /* TEL.1c (ADR 199 D11): arriba de la hoja, fuera de la isla y la barra de

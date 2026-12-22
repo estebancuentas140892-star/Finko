@@ -35,7 +35,8 @@ import { eventosDelMes, pendientesDePagoDelMes } from '../../modules/dominio/age
 import { recolectarAvisos } from '../../modules/infra/avisos.js';
 import { inicioDeVencimientos, ocurrenciasEnRango } from '../../modules/infra/vencimientos.js';
 import { renderListaCompromisos, setFiltroPorPagar } from '../../modules/dominio/compromisos/views/lista.js';
-import { renderPanelPrioridades, renderPanelVencidos } from '../../modules/dominio/compromisos/views/dashboard.js';
+import { renderPanelVencidos } from '../../modules/dominio/compromisos/views/dashboard.js';
+import { pagosDeInicio } from '../../modules/infra/inicio.js';
 import { irAMesActualBloque } from '../../modules/infra/mes-bloque.js';
 import { S } from '../../modules/core/state.js';
 
@@ -492,9 +493,9 @@ describe('HF.0d - Inicio y Por pagar pintan la regla única', () => {
   const _matchMediaReal = window.matchMedia;
 
   beforeEach(() => {
-    window.matchMedia = () => ({ matches: false }); // Inicio en móvil: celda de prioridades propia
+    window.matchMedia = () => ({ matches: false }); // Inicio en móvil
     vi.useFakeTimers();
-    document.body.innerHTML = '<div id="panel-prioridades"></div><div id="panel-vencidos"></div><div id="lista-compromisos"></div>';
+    document.body.innerHTML = '<div id="panel-vencidos"></div><div id="lista-compromisos"></div>';
     S.compromisos = [];
     S.gastos = [];
     S.personales = [];
@@ -510,30 +511,27 @@ describe('HF.0d - Inicio y Por pagar pintan la regla única', () => {
 
   const enFecha = iso => { vi.setSystemTime(ref(iso)); irAMesActualBloque(); };
 
-  it('Inicio: Internet pagado el 15 no sale en las próximas prioridades del 17', () => {
+  /** Todo lo que Inicio lista en el teléfono ese día. */
+  const enInicio = iso => Object.values(pagosDeInicio({ compromisos: S.compromisos, gastos: S.gastos, hoyISO: iso }))
+    .flat().map(p => p.descripcion);
+
+  it('Inicio: Internet pagado el 15 no sale en la lista del 17', () => {
     enFecha('2026-10-17');
     S.compromisos = [internet()];
     S.gastos = [pago('internet', '2026-10-15', 100_000)];
-    renderPanelPrioridades();
-    const el = document.getElementById('panel-prioridades');
-    expect(el.innerHTML).not.toContain('Internet');
-    // SIT.1d (ADR 202 D9): la semana sin nada no pinta lista; su fila
-    // "Nada más esta semana" la esconde el CSS si no hay un pago hoy.
-    expect(el.querySelector('.esta-semana__lista')).toBeNull();
+    expect(enInicio('2026-10-17')).toEqual([]);
   });
 
   it('Inicio: sin el pago, Internet sí sale mañana', () => {
     enFecha('2026-10-17');
     S.compromisos = [internet()];
-    renderPanelPrioridades();
-    expect(document.getElementById('panel-prioridades').innerHTML).toContain('Internet');
+    expect(enInicio('2026-10-17')).toEqual(['Internet']);
   });
 
   it('Inicio: el bimestral no sale en septiembre, ni como próximo ni como vencido', () => {
     enFecha('2026-09-08');
     S.compromisos = [seguro()];
-    renderPanelPrioridades();
-    expect(document.getElementById('panel-prioridades').innerHTML).not.toContain('Seguro del carro');
+    expect(enInicio('2026-09-08')).toEqual([]);
     enFecha('2026-09-15');
     renderPanelVencidos();
     expect(document.getElementById('panel-vencidos').innerHTML).not.toContain('Seguro del carro');

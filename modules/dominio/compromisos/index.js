@@ -76,7 +76,6 @@ import {
   getEstrategiaUI,
   renderAlertaDeudasDurmiendo,
   renderPanelVencidos,
-  renderPanelPrioridades,
   renderLoteCard,
   renderFormPagoLote,
   setFiltroPorPagar,
@@ -114,7 +113,6 @@ function _prefijoMesActual() {
  */
 function _renderDashboardPanels() {
   renderPanelVencidos();
-  renderPanelPrioridades();
 }
 
 /**

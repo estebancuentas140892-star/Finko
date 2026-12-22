@@ -45,15 +45,29 @@ test.describe('teléfono', () => {
     expect(Math.abs(finRiel - finMetas)).toBeLessThan(3);
   });
 
-  test('Principiante: Inicio dice cuánto puedes gastar, y el ojo lo tapa (ADR 230 D15)', async ({ page }) => {
-    await sembrarSiVacio(page, conDatos({ nivel: 'principiante' }));
+  test('Principiante: Inicio dice cuánto puedes gastar, y el ojo lo tapa (ADR 230 D15, ADR 270 D2)', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-12-22T10:00:00'));
+    await sembrarSiVacio(page, { ...conDatos({ nivel: 'principiante' }),
+      compromisos: [{ id: 'k1', descripcion: 'Arriendo', tipo: 'fijo', categoria: 'Vivienda', monto: 600_000, frecuencia: 'Mensual', diaPago: 28, activo: true, fechaCreacion: '2026-12-01T15:00:00.000Z' }],
+      ahorro: { fondoEmergencia: { activo: true, metaMeses: 3, montoActual: 200_000 }, compromisoMensual: 0, aportes: [] } });
     await page.goto('/#dash');
-    const libre = page.locator('#saldo-libre');
-    await expect(libre).toBeVisible();
-    await expect(libre).toContainText('Puedes gastar $1.500.000 hasta fin de mes');
-    // Con el ojo puesto la cifra no sale.
+    // 1.500.000 menos 200.000 del fondo y 600.000 del arriendo.
+    await expect(page.locator('#hero-saldo-label')).toContainText('Puedes gastar');
+    await expect(page.locator('#saldo-total')).toHaveText('$700.000');
+    await expect(page.locator('#donde-total')).toHaveText('$1.500.000');
+    await expect(page.locator('#atencion-hoy-titulo')).toHaveText('Ya está descontado');
+    // Con el ojo puesto no queda ninguna cifra.
     await page.locator('#sec-dash [data-action$="saldo-visibilidad"]:visible').first().click();
-    await expect(libre).toBeHidden();
+    await expect(page.locator('#saldo-total')).toHaveText('$••••••');
+    expect(await page.locator('#sec-dash').innerText()).not.toMatch(/\$\s?\d/);
+  });
+
+  test('Principiante sin fijos ni deudas: su dinero disponible, sin prometer (ADR 270 D2)', async ({ page }) => {
+    await sembrar(page, conDatos({ nivel: 'principiante' }));
+    await page.goto('/#dash');
+    await expect(page.locator('#hero-saldo-label')).toContainText('Tu dinero disponible');
+    await expect(page.locator('#saldo-total')).toHaveText('$1.500.000');
+    await expect(page.locator('#sec-dash')).not.toContainText('Puedes gastar');
   });
 
   test('Principiante: así va tu mes, con consejos, el completo a un toque y de vuelta', async ({ page }) => {

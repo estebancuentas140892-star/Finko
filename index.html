@@ -743,39 +743,9 @@
                  la pantalla; desde 1024px hay una columna al lado y el mismo
                  contenido vive en #panel-cuentas-detalle, siempre visible.
                  updSaldo() oculta el pill y vacia esta lista en escritorio. -->
-            <!-- INI.7a (ADR 184 D1): dos fichas en la banda, sin flecha.
-                 Bancos con sus logos y Efectivo con su teja, cada una con su
-                 monto; cada una abre su grupo de cuentas. Los dos montos
-                 suman el saldo. updSaldo() llena tejas, montos y nombres
-                 accesibles, y calla la ficha que no tiene cuentas. -->
-            <div class="hero-inicio__fichas-banda" id="saldo-fichas" hidden>
-              <button class="hero-inicio__lado" type="button" id="saldo-lado-bancos"
-                      data-action="saldo-detalle" data-lado="bancos" aria-expanded="false"
-                      aria-controls="saldo-detalle-caja" aria-label="Ver tus cuentas de banco">
-                <span class="hero-inicio__fichas" id="saldo-detalle-fichas" aria-hidden="true"></span>
-                <span class="hero-inicio__lado-textos">
-                  <span class="hero-inicio__lado-rotulo">Bancos</span>
-                  <span class="hero-inicio__lado-monto" id="saldo-bancos"></span>
-                </span>
-              </button>
-              <button class="hero-inicio__lado" type="button" id="saldo-lado-efectivo"
-                      data-action="saldo-detalle" data-lado="efectivo" aria-expanded="false"
-                      aria-controls="saldo-detalle-caja" aria-label="Ver tu efectivo">
-                <span class="hero-inicio__teja-efectivo" aria-hidden="true"><svg class="icon"><use href="#c-billete"/></svg></span>
-                <span class="hero-inicio__lado-textos">
-                  <span class="hero-inicio__lado-rotulo">Efectivo</span>
-                  <span class="hero-inicio__lado-monto" id="saldo-efectivo"></span>
-                </span>
-              </button>
-            </div>
-            <div class="hero-inicio__detalle-caja" id="saldo-detalle-caja" hidden>
-              <div class="hero-inicio__detalle" id="saldo-detalle" hidden></div>
-              <a class="hero-inicio__ir-cuentas" href="#tesoreria">Ver mis cuentas<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
-            </div>
-            <!-- ADR 230 D15 (NIV.2c): en Principiante, cuánto puedes gastar
-                 hasta fin de mes, ya sin los pagos del mes. updSaldo() lo
-                 llena; en los otros niveles, con el ojo o sin cuentas, oculto. -->
-            <p class="hero-inicio__libre" id="saldo-libre" hidden></p>
+            <!-- ADR 270 D2: lo que acompaña a la cifra según el nivel (los días
+                 que quedan, una frase, o Libre y Tu fondo). updSaldo() lo llena. -->
+            <div class="hero-inicio__libre" id="saldo-libre" hidden></div>
             <!-- Conteo visible solo con el detalle colapsado (expandido lo
                  vuelve redundante); updSaldo() calcula el texto real. -->
             <p class="hero-inicio__desc" id="saldo-desc">efectivo + cuentas bancarias</p>
@@ -900,10 +870,6 @@
                la llena y la deja [hidden] sin nada que decir. -->
           <section id="panel-primeros-pasos" class="primeros-pasos" hidden></section>
 
-          <!-- TU SEMANA (SEM.1, ADR 269): de lunes a miércoles, una vez. Solo
-               bajo 1024px: ui/semana.js la llena o la deja [hidden]. -->
-          <section id="panel-semana" class="regreso" aria-labelledby="semana-t" hidden></section>
-
           <!-- ATENCIÓN HOY (IN.8a, ADR 034 D1): lo accionable del día, justo
                debajo del hero. Cada panel se aplana (bento__cell--flat): el
                componente interno pone su propia superficie, sin doble card.
@@ -969,34 +935,54 @@
                 <div id="panel-vencidos" class="bento__cell bento__cell--flat bento__cell--half"
                      role="region" aria-label="Deudas y pagos vencidos" hidden></div>
 
-                <!-- PRÓXIMAS PRIORIDADES: próximos 7 días, agrupado por día.
-                     Desde 1024px vive fusionada dentro de #panel-vencidos
-                     (DSK.1d) y esta celda queda vacía; dashboard.js sigue
-                     llenándola bajo ese ancho. -->
-                <div id="panel-prioridades" class="bento__cell bento__cell--flat bento__cell--half"
-                     role="region" aria-label="Próximas prioridades" hidden></div>
-
-              </div>
-
-              <!-- "Todo al día" (INI.2f, ADR 152 D8; la hamaca, INI.4, ADR 155):
-                   sin nada en "Atención hoy" ni en "Esta semana", Tino descansa
-                   en su hamaca, colgada del borde del saldo, en lugar de las dos
-                   tarjetas, y lo dice con texto. Lo decide el CSS (identidad.css,
-                   sección 12) mirando lo que pintaron esas dos celdas, así no
-                   depende del orden en que se dibujan. Solo bajo 1024px. -->
-              <div id="panel-todo-al-dia" class="bento__cell bento__cell--full bento__cell--flat todo-al-dia">
-                <div class="todo-al-dia__escena">
-                  <div class="todo-al-dia__mece" aria-hidden="true">
-                    <span class="todo-al-dia__luna"></span>
-                    <img class="todo-al-dia__tino" src="assets/tino/tino-hamaca.svg" alt="" width="918" height="1009" loading="lazy" decoding="async" draggable="false">
-                  </div>
-                  <h2 class="todo-al-dia__titulo">¡Fuera preocupaciones!</h2>
-                  <p class="todo-al-dia__texto">No tienes pagos pendientes hoy ni esta semana.</p>
-                </div>
               </div>
 
             </div>
           </div>
+
+          <!-- DÓNDE ESTÁ TU DINERO, en el teléfono (ADR 270 D4). En escritorio lo
+               dice #panel-cuentas-detalle. Cuando arriba va lo que puedes
+               gastar, el título es "Tu dinero disponible" con su total. -->
+          <section id="panel-donde" class="ini-donde" aria-labelledby="donde-titulo" hidden>
+            <div class="ini-cabeza">
+              <h2 class="ini-titulo" id="donde-titulo">Dónde está tu dinero</h2>
+              <span class="ini-cifra" id="donde-total" hidden></span>
+              <a class="ini-enlace" href="#tesoreria">Cuentas<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+            </div>
+          <!-- INI.7a (ADR 184 D1): dos fichas, sin flecha.
+               Bancos con sus logos y Efectivo con su teja, cada una con su
+               monto; cada una abre su grupo de cuentas. Los dos montos
+               suman el saldo. updSaldo() llena tejas, montos y nombres
+               accesibles, y calla la ficha que no tiene cuentas. -->
+          <div class="hero-inicio__fichas-banda" id="saldo-fichas" hidden>
+            <button class="hero-inicio__lado" type="button" id="saldo-lado-bancos"
+                    data-action="saldo-detalle" data-lado="bancos" aria-expanded="false"
+                    aria-controls="saldo-detalle-caja" aria-label="Ver tus cuentas de banco">
+              <span class="hero-inicio__fichas" id="saldo-detalle-fichas" aria-hidden="true"></span>
+              <span class="hero-inicio__lado-textos">
+                <span class="hero-inicio__lado-rotulo">Bancos</span>
+                <span class="hero-inicio__lado-monto" id="saldo-bancos"></span>
+              </span>
+            </button>
+            <button class="hero-inicio__lado" type="button" id="saldo-lado-efectivo"
+                    data-action="saldo-detalle" data-lado="efectivo" aria-expanded="false"
+                    aria-controls="saldo-detalle-caja" aria-label="Ver tu efectivo">
+              <span class="hero-inicio__teja-efectivo" aria-hidden="true"><svg class="icon"><use href="#c-billete"/></svg></span>
+              <span class="hero-inicio__lado-textos">
+                <span class="hero-inicio__lado-rotulo">Efectivo</span>
+                <span class="hero-inicio__lado-monto" id="saldo-efectivo"></span>
+              </span>
+            </button>
+          </div>
+          <div class="hero-inicio__detalle-caja" id="saldo-detalle-caja" hidden>
+            <div class="hero-inicio__detalle" id="saldo-detalle" hidden></div>
+            <a class="hero-inicio__ir-cuentas" href="#tesoreria">Ver mis cuentas<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+          </div>
+          </section>
+
+          <!-- TU SEMANA (SEM.1, ADR 269): de lunes a miércoles, una vez. Solo
+               bajo 1024px: ui/semana.js la llena o la deja [hidden]. -->
+          <section id="panel-semana" class="regreso" aria-labelledby="semana-t" hidden></section>
 
           <!-- POR COMPLETAR y NOVEDADES (INI.1, ADR 149 D2 y D3): lo que podrías
                olvidar, después de lo de hoy y lo de la semana. Los dos anchos,
@@ -1013,6 +999,10 @@
                    role="region" aria-labelledby="novedades-titulo" hidden></div>
             </div>
           </div>
+
+          <!-- GASTOS DEL MES (ADR 270 D6): la cifra de Día a día y su puerta. Solo
+               bajo 1024px; ui/atencion-hoy.js la llena. -->
+          <div id="panel-gastos-mes" hidden></div>
 
           <!-- RESUMEN DE LA SEMANA y ACTIVIDAD RECIENTE ya no viven en Inicio.
                DSK.1a (ADR 070 D2) los retiro de escritorio y dejo escrito que

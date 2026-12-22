@@ -1,9 +1,8 @@
 /**
  * compromisos/views/dashboard.js - paneles del dashboard relacionados con compromisos.
  *
- * Renderiza dos paneles independientes:
- *   - Vencidos del mes (`#panel-vencidos`)
- *   - Próximas prioridades a 7 días (`#panel-prioridades`)
+ * Pinta los vencidos del mes (`#panel-vencidos`) y dice qué cae esta semana
+ * que no es un pago (`otrosDeLaSemana()`, para Inicio en el teléfono).
  *
  * Puede leer S. No puede mutarlo. Sin lógica de negocio (toda en logic.js).
  */
@@ -13,7 +12,7 @@ import { f, esc as _esc, formateadorFecha } from '../../../infra/utils.js';
 import { ocurrenciasEnMes } from '../../../infra/vencimientos.js';
 import { icon, tejaCategoria } from '../../../infra/icons.js';
 import { SALDO_MASCARA_CUENTA } from '../../../infra/render.js';
-import { tejaDePago, chipEstadoPago, diaDelProximo } from '../../../infra/fila-pago.js';
+import { tejaDePago, chipEstadoPago } from '../../../infra/fila-pago.js';
 import {
   compromisosActivos,
   compromisosProximos,
@@ -385,10 +384,7 @@ export function renderPanelVencidos() {
     </section>`;
 }
 
-// ── DASHBOARD: ESTA SEMANA (antes PRÓXIMAS PRIORIDADES) ──────────
-
-/** Filas a la vista; el resto va al Calendario (MV2.15b, ADR 099 D5). */
-const MAX_FILAS_SEMANA = 4;
+// ── DASHBOARD: LO DE LA SEMANA ───────────────────────────────────
 
 /**
  * La segunda línea de cada fila dice el tipo con palabras, en minúscula: el
@@ -428,170 +424,16 @@ export function cuandoSemana(dias, hoy = new Date()) {
 }
 
 /**
- * Una fila de "Esta semana" (INI.2b, ADR 152 D4, que vuelve al ADR 126 D4):
- * el día a la izquierda (sin encabezado por día),
- * qué es y cuándo, y el monto con su signo. ADR 126 D4: el recuadro del día
- * ya no lleva la flecha (el signo del monto dice la dirección, ADR 088 D3) y
- * el día se escribe una sola vez: la fila del mismo día que la anterior deja
- * un hueco en su lugar.
+ * Lo que cae de mañana a 7 días y no es un pago (ADR 270 D3): tus ingresos,
+ * lo que te deben, la fecha de una reserva y el cierre del compromiso del
+ * fondo. Inicio lo mezcla con los pagos del mes, por día.
  *
- * @param {object} c - la cosa que vence.
- * @param {number} i - su posición en la lista.
- * @param {object[]} lista - la lista visible, para mirar la fila anterior.
+ * @returns {Array<{ tipo: 'ingreso'|'personal'|'apartado'|'fondo', descripcion: string, monto: number, dias: number }>}
  */
-function _filaSemana(c, i, lista) {
-  const tipo  = c.tipo ?? 'fijo';
-  const dias  = c.diasRestantes;
-  const hoy   = new Date();
-  const fecha = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + dias);
-  const cuando = dias === 1 ? 'mañana' : `en ${dias} días`;
-  // Las deudas guardan su cuota en `cuotaMensual` (v6); el resto, `monto`.
-  const valor = Number(c.monto ?? c.cuotaMensual);
-  const { signo } = _direccionFila(tipo);
-  const monto = Number.isFinite(valor) ? `${signo}${_m(valor)}` : '';
-  const mismoDia = i > 0 && lista[i - 1]?.diasRestantes === dias;
-  // SIT.2c (ADR 203 D8, ajusta el ADR 202 D7): la teja de 44 dice el día y
-  // el número ("Mañana" en el color de acción cuando falta un día); salen
-  // "en N días" y el renglón del tipo, que ya dicen el signo y el color de
-  // la cifra. El lector sigue oyendo el tipo, el día y el monto después del
-  // nombre.
-  const manana = dias === 1;
-  const dia = mismoDia
-    ? '<span class="esta-semana__cuando esta-semana__cuando--hueco" aria-hidden="true"></span>'
-    : `<span class="esta-semana__cuando${manana ? ' esta-semana__cuando--manana' : ''}" aria-hidden="true"><i>${manana ? 'Mañana' : _diaCorto(fecha)}</i><b>${fecha.getDate()}</b></span>`;
-  const tipoTxt = _TIPO_SEMANA[tipo] ?? tipo;
-  const tipoCap = tipoTxt.charAt(0).toUpperCase() + tipoTxt.slice(1);
-  return `
-        <li class="esta-semana__fila">
-          ${dia}
-          <div class="esta-semana__textos fila__texto">
-            ${monto ? `<span class="fila__der" aria-hidden="true"><span class="esta-semana__monto fila__cifra${signo === '+' ? ' esta-semana__monto--entra' : ''}">${monto}</span></span>` : ''}<p class="esta-semana__nombre fila__nombre">${_esc(c.descripcion ?? '(sin descripción)')}</p>
-            <p class="esta-semana__lector sr-only">${_esc(tipoCap)}, ${_diaCorto(fecha)} ${fecha.getDate()}, ${cuando}${monto ? `: ${monto}` : ''}</p>
-          </div>
-        </li>`;
-}
-
-/**
- * Renderiza en `#panel-prioridades` "Esta semana" (MV2.15b, ADR 099 D5): lo
- * que entra y lo que sale de mañana a 7 días. Solo bajo 1024px.
- *
- * Fuentes de datos:
- *   - S.compromisos  (diaPago recurrente, sin lo ya pagado)
- *   - S.personales   (fechaLimite, si el préstamo no está liquidado)
- *   - S.apartados    (fechaObjetivo, si el apartado no está completado)
- *   - S.ingresos     (día de pago de los fijos activos)
- *   - S.ahorro       (el cierre del compromiso del fondo que falta, AHO.3,
- *                     ADR 214 D2)
- *
- * Lo de hoy no entra: vive en "Atención hoy" (ADR 099 D2). Tope de cuatro
- * filas; al pie, lo que entra y lo que sale en toda la semana (un apartado
- * no cuenta en ninguno de los dos lados: no le mueve dinero a nadie).
- *
- * Si no hay nada activo en ninguna fuente, o nada cae en la semana, limpia el
- * panel (INI.3: el vacío lo dice Tino, no una tarjeta).
- * No-op si el contenedor no existe.
- */
-export function renderPanelPrioridades() {
-  const el = document.getElementById('panel-prioridades');
-  if (!el) return;
-
-  // En escritorio esta celda no tiene contenido propio: lo que mostraba está
-  // dentro de "Lo que tienes que pagar" (DSK.1d, ADR 070 D8). Se vacía en vez
-  // de retirarse del marcado porque bajo 1024px es "Esta semana".
-  if (_enEscritorio()) {
-    el.innerHTML = '';
-    el.hidden = true;
-    return;
-  }
-
-  // Lo que vence hoy vive en "Atención hoy" (IN.7, ADR 099 D2): esta lista
-  // empieza mañana para todas las fuentes. Con los gastos, lo pagado antes
-  // de vencer no sale (HF.0d).
-  const proxComp = compromisosProximos(S.compromisos, 7, new Date(), S.gastos).filter(c => c.diasRestantes > 0);
-  const proxPers = _personalesProximos(7).filter(p => p.diasRestantes > 0);
-  const proxApar = _apartadosProximos(7).filter(a => a.diasRestantes > 0);
-  const proxIngr = _ingresosProximos(7);
-  const proxFondo = _fondoProximo().filter(c => c.diasRestantes > 0);
-
-  const compActivos = compromisosActivos(S.compromisos).length > 0;
-  const ingrActivos = (Array.isArray(S.ingresos) ? S.ingresos : []).some(i => i && i.activo !== false);
-  if (!compActivos && !ingrActivos && proxPers.length === 0 && proxApar.length === 0 && proxFondo.length === 0) {
-    el.innerHTML = '';
-    el.hidden = true;
-    return;
-  }
-  // Por día; el mismo día, lo que entra primero (sort estable).
-  const todos = [...proxIngr, ...proxPers, ...proxComp, ...proxApar, ...proxFondo]
-    .sort((a, b) => a.diasRestantes - b.diasRestantes);
-
-  // INI.3 (ADR 153 D7): sin nada en la semana el vacío lo dice Tino ("Todo
-  // al día", identidad.css sección 12) cuando tampoco hay pagos hoy.
-  // SIT.1d (ADR 202 D9): con pagos hoy, el bloque conserva su título y su
-  // enlace con una fila que dice lo próximo (el CSS la esconde cuando
-  // Atención hoy no trae un pago, y Tino lo dice).
-  if (todos.length === 0) {
-    el.hidden = false;
-    el.innerHTML = _htmlSemanaSinPagos();
-    return;
-  }
-  el.hidden = false;
-
-  // ADR 126 D4 (de vuelta con INI.2b, ADR 152 D4): los totales van arriba,
-  // antes de la tarjeta, y "Y N más" es la fila de pie de la tarjeta.
-  const lado   = (c) => _direccionFila(c.tipo ?? 'fijo').signo;
-  const entran = todos.filter(c => lado(c) === '+');
-  const salen  = todos.filter(c => lado(c) === '-');
-  const resto  = todos.length - MAX_FILAS_SEMANA;
-  // SIT.2c (ADR 203 D8): "Entra $X" y "Sale $Y" en línea, dos unidades que
-  // envuelven, sin punto (antes, el rótulo encima de su cifra).
-  const par = (rotulo, cifra, clase = '') => `
-        <p class="esta-semana__par fk-unidad">${rotulo} <b class="esta-semana__total${clase}">${cifra}</b></p>`;
-  const partes = [];
-  if (entran.length) partes.push(par('Entra', _m(sumarMontos(entran)), ' esta-semana__total--entra'));
-  partes.push(salen.length
-    ? par('Sale', _m(sumarMontos(salen)))
-    : '<p class="esta-semana__par esta-semana__par--sin">Sin pagos esta semana</p>');
-  const totales = `<div class="esta-semana__totales">${partes.join('')}
-      </div>`;
-  const visibles = todos.slice(0, MAX_FILAS_SEMANA);
-  const restoHtml = resto > 0
-    ? `<a href="#agenda" class="esta-semana__resto">Y ${resto} más en el Calendario${icon('chevron-right', 'icon icon--sm')}</a>`
-    : '';
-  const cuerpo = `
-      <ul class="esta-semana__lista" role="list">${visibles.map(_filaSemana).join('')}
-      </ul>${restoHtml}`;
-
-  el.innerHTML = `
-    <section class="esta-semana" aria-labelledby="esta-semana-titulo">
-      <div class="esta-semana__cabeza">
-        <h2 class="esta-semana__titulo" id="esta-semana-titulo">Esta semana</h2>
-        <a href="#agenda" class="esta-semana__calendario" aria-label="Ir al calendario">Calendario${icon('chevron-right', 'icon icon--sm')}</a>
-      </div>
-      ${totales}
-      <div class="esta-semana__cuerpo">${cuerpo}
-      </div>
-    </section>`;
-}
-
-/** "Nada más esta semana" y el día del próximo pago (ADR 202 D9). */
-function _htmlSemanaSinPagos() {
-  const [p] = compromisosProximos(S.compromisos, 62, new Date(), S.gastos).filter(c => c.diasRestantes > 7);
-  const proximo = p ? `<p class="esta-semana__vacia-dato fila__dato">El próximo pago es el <span class="fk-unidad">${_esc(diaDelProximo(p.diasRestantes))}</span></p>` : '';
-  return `
-    <section class="esta-semana esta-semana--vacia" aria-labelledby="esta-semana-titulo">
-      <div class="esta-semana__cabeza">
-        <h2 class="esta-semana__titulo" id="esta-semana-titulo">Esta semana</h2>
-        <a href="#agenda" class="esta-semana__calendario" aria-label="Ir al calendario">Calendario${icon('chevron-right', 'icon icon--sm')}</a>
-      </div>
-      <div class="esta-semana__cuerpo">
-        <div class="esta-semana__vacia">
-          <span class="cat-teja esta-semana__vacia-icono" data-dom="agenda" aria-hidden="true">${icon('agenda')}</span>
-          <div class="fila__texto">
-            <p class="esta-semana__vacia-titulo fila__nombre">Nada más esta semana</p>${proximo}
-          </div>
-        </div>
-      </div>
-    </section>`;
+export function otrosDeLaSemana() {
+  return [..._ingresosProximos(7), ..._personalesProximos(7), ..._apartadosProximos(7), ..._fondoProximo()]
+    .filter(o => o.diasRestantes > 0)
+    .map(({ tipo, descripcion, monto, diasRestantes }) => ({ tipo, descripcion, monto, dias: diasRestantes }));
 }
 
 // ── HELPERS ──────────────────────────────────────────────────────

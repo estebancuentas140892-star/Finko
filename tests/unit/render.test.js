@@ -406,13 +406,13 @@ describe('updSaldo() - detalle por cuenta expandible (móvil)', () => {
     expect(document.body.innerHTML).not.toContain('2.135.000');
   });
 
-  it('INI.7a: sin efectivo, solo la ficha de Bancos; sin bancos, solo la de Efectivo', () => {
+  it('INI.7a: sin efectivo, solo la ficha del banco, con su nombre si es el único; sin bancos, solo la de Efectivo', () => {
     S.cuentas = [cuenta(100_000, { id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'Ahorros' })];
     updSaldo();
     expect(elBancos().hidden).toBe(false);
     expect(elEfectivo().hidden).toBe(true);
     expect(document.getElementById('saldo-efectivo').textContent).toBe('');
-    expect(elBancos().getAttribute('aria-label')).toBe('Bancos $100.000. Ver tus cuentas de banco');
+    expect(elBancos().getAttribute('aria-label')).toBe('Nequi $100.000. Ver tus cuentas de banco');
     alternarDetalleCuentas('bancos');
     expect(grupos()).toEqual(['En bancos · 1 cuenta']);
     alternarDetalleCuentas('bancos');

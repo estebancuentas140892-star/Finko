@@ -2488,7 +2488,6 @@
   .perfil-inicio__acciones > .perfil-inicio__ojo { display: flex; }
 
 
-
   /* ── D7: Mis cuentas no se vuelve una tira de 29 pantallas ────────────
      Se ven los cinco ingresos puntuales más recientes; el resto vive en el
      historial, con buscador. */
@@ -2925,8 +2924,8 @@
   .hero-tesoreria__ojo,
   .hero-agenda__ojo,
   .patri-card__ojo { display: none; }
-  .hero-inicio { text-align: left; }
-  .hero-inicio__pill { align-self: flex-start; }
+  
+  
 
   /* ── ADR 106 D6: volver solo en el nivel 3 ────────────────────────────
      Movimientos abierto desde la barra o desde "Más" decía "‹ Inicio" (el
@@ -3373,132 +3372,29 @@
 
 @media (max-width: 1023px) {
 
-  /* ── ADR 126 D4: "Esta semana" (de vuelta con INI.2b, ADR 152 D4) ──
-     Título en 18px como "Atención hoy"; los totales arriba de la tarjeta;
-     el día en un recuadro de 44, una sola vez por día y sin flecha (el
-     signo del monto dice la dirección); "Y N más" como fila de pie. */
-  .esta-semana__cabeza {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--fk-space-3);
-    min-height: 44px;
-  }
-  .esta-semana__titulo {
-    margin: 0;
-    font-size: var(--fk-text-lg);
-    line-height: 24px;
-    font-weight: var(--fk-font-bold);
-    letter-spacing: -0.01em;
-    color: var(--fk-text-primary);
-  }
-  .esta-semana__calendario {
-    display: inline-flex;
-    align-items: center;
-    gap: 2px;
-    min-height: 44px;
-    padding-left: var(--fk-space-3);
-    font-size: var(--fk-text-sm);
-    font-weight: var(--fk-font-semibold);
-    color: var(--fk-text-accent);
-    text-decoration: none;
-  }
-  .esta-semana__calendario .icon { --fk-icon-size: var(--fk-icon-sm); }
-  .esta-semana__cabeza { flex-wrap: wrap; }
-  .esta-semana__totales {
-    margin: 0;
-    font-size: var(--fk-text-sm);
-    line-height: 20px;
-    color: var(--fk-text-secondary);
-    font-variant-numeric: tabular-nums;
-  }
-  .esta-semana__total {
-    font-weight: var(--fk-font-semibold);
-    color: var(--fk-text-primary);
-  }
-  .esta-semana__total--entra { color: var(--fk-text-accent); }
 
-  .esta-semana__cuerpo {
-    margin-top: 10px;
-    background: var(--fk-bg-surface);
-    border: 1px solid var(--fk-border-subtle);
-    border-radius: 20px;
-    box-shadow: var(--fk-shadow-sm);
-    overflow: hidden;
-  }
-  .esta-semana__lista {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  /* TEL.1a (ADR 199 D2): el monto baja a su renglón, a la derecha, cuando
-     no cabe junto a la palabra más larga del nombre. */
-  .esta-semana__fila {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px var(--fk-space-3);
-    min-height: 64px;
-    padding: 10px var(--fk-space-4) 10px var(--fk-space-3);
-  }
-  .esta-semana__fila + .esta-semana__fila { border-top: 1px solid var(--fk-border-subtle); }
-  .esta-semana__cuando {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    background: var(--fk-bg-elevated);
-    font-size: 0.6875rem;
-    line-height: 13px;
-    font-weight: var(--fk-font-semibold);
-    color: var(--fk-text-muted);
-  }
-  .esta-semana__cuando b {
-    font-size: 1.0625rem;
-    line-height: 20px;
-    font-weight: var(--fk-font-bold);
-    color: var(--fk-text-primary);
-  }
-  .esta-semana__cuando { flex: none; }
-  .esta-semana__cuando--hueco { background: none; }
-  .esta-semana__textos { flex: 1 1 0; }
-  .esta-semana__nombre {
-    margin: 0;
-    font-size: 0.9375rem;
-    line-height: 20px;
-    font-weight: 550;
-    color: var(--fk-text-primary);
-    overflow-wrap: normal;
-  }
-  .esta-semana__monto {
-    font-size: 0.9375rem;
-    line-height: 20px;
-    font-weight: 650;
-    font-variant-numeric: tabular-nums;
-    color: var(--fk-text-primary);
-    white-space: nowrap;
-    flex: none;
-    margin-left: auto;
-  }
-  /* Lo que entra lleva el color de un ingreso en toda la app; el signo ya
-     lo dijo (R90): el color no viaja solo. */
-  .esta-semana__monto--entra { color: var(--fk-success-text); }
-  .esta-semana__resto {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 48px;
-    padding: 0 10px 0 var(--fk-space-4);
-    border-top: 1px solid var(--fk-border-subtle);
-    font-size: var(--fk-text-sm);
-    font-weight: var(--fk-font-semibold);
-    color: var(--fk-text-accent);
-    text-decoration: none;
-  }
-  .esta-semana__resto .icon { --fk-icon-size: var(--fk-icon-sm); }
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
 
   /* Sin nada en la semana no hay tarjeta (INI.3, ADR 153 D7): lo dice Tino,
      "Todo al día", en identidad.css sección 12. */
@@ -3871,126 +3767,28 @@
   }
   [data-action="bloque-saldo-visibilidad"][aria-pressed="true"] .icon { --fk-icon-size: var(--fk-icon-md); }
 
-  /* ── D2. El saldo, sin tarjeta ─────────────────────────────────────
-     El rótulo y el monto van sueltos sobre el fondo; la forma decorativa y
-     el degradado se quedan en escritorio. */
-  #sec-dash .hero-inicio {
-    gap: 0;
-    padding: 0;
-    border: none;
-    border-radius: 0;
-    background: none;
-    box-shadow: none;
-    overflow: visible;
-  }
-  #sec-dash .hero-inicio > .decor,
-  #sec-dash .hero-inicio__desc { display: none; }
-  #sec-dash .hero-inicio__label {
-    font-size: var(--fk-text-sm);
-    line-height: 20px;
-    font-weight: var(--fk-font-medium);
-    letter-spacing: 0;
-  }
-  #sec-dash .hero-inicio__valor {
-    margin-top: 2px;
-    font-size: clamp(2rem, 1.25rem + 3.6vw, 2.5rem);
-    line-height: 1.2;
-    font-weight: 750;
-    letter-spacing: -0.03em;
-  }
 
-  /* La ficha de cuentas: tejas de marca en círculo, el reparto y la flecha. */
-  #sec-dash .hero-inicio__pill {
-    align-self: flex-start;
-    gap: 10px;
-    max-width: 100%;
-    min-height: 44px;
-    margin-top: var(--fk-space-3);
-    padding: 5px var(--fk-space-3) 5px 6px;
-    border: 1px solid var(--fk-border-subtle);
-    background: var(--fk-bg-surface);
-    color: var(--fk-text-secondary);
-    font-size: var(--fk-text-sm);
-    line-height: 20px;
-    font-weight: var(--fk-font-medium);
-    box-shadow: var(--fk-shadow-sm);
-  }
-  #sec-dash .hero-inicio__pill[aria-expanded="true"] {
-    border-color: var(--fk-border-default);
-    color: var(--fk-text-primary);
-  }
-  .hero-inicio__fichas { display: flex; flex: none; }
-  .hero-inicio__fichas:empty { display: none; }
-  .hero-inicio__fichas > .bank-avatar,
-  .hero-inicio__fichas-mas {
-    box-sizing: border-box;
-    width: 28px;
-    height: 28px;
-    border: 2px solid var(--fk-bg-surface);
-    border-radius: var(--fk-radius-full);
-    font-size: 10px;
-  }
-  .hero-inicio__fichas > * + * { margin-left: calc(-1 * var(--fk-space-2)); }
-  .hero-inicio__fichas-mas {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--fk-bg-elevated);
-    color: var(--fk-text-secondary);
-    font-weight: var(--fk-font-bold);
-  }
-  .hero-inicio__pill-flecha { flex: none; --fk-icon-size: var(--fk-icon-sm); }
+  
+  
+  
 
-  /* El detalle abierto: una tarjeta con una fila por cuenta y la salida a
-     Mis cuentas al pie. */
-  .hero-inicio__detalle-caja {
-    margin-top: 10px;
-    border: 1px solid var(--fk-border-subtle);
-    border-radius: 20px;
-    background: var(--fk-bg-surface);
-    box-shadow: var(--fk-shadow-sm);
-    overflow: hidden;
-  }
-  #sec-dash .hero-inicio__detalle {
-    margin: 0;
-    padding: 0;
-    border-top: none;
-    gap: 0;
-  }
-  #sec-dash .hero-inicio__cuenta {
-    min-height: 56px;
-    padding: 10px var(--fk-space-4) 10px var(--fk-space-3);
-    gap: var(--fk-space-3);
-  }
-  #sec-dash .hero-inicio__cuenta + .hero-inicio__cuenta { border-top: 1px solid var(--fk-border-subtle); }
-  #sec-dash .hero-inicio__cuenta-nombre {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    font-size: 0.9375rem;
-    line-height: 20px;
-    font-weight: var(--fk-font-medium);
-    white-space: normal;
-  }
-  #sec-dash .hero-inicio__cuenta-saldo {
-    flex: none;
-    font-size: 0.9375rem;
-    line-height: 20px;
-    font-weight: 650;
-  }
-  .hero-inicio__ir-cuentas {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 48px;
-    padding: 0 var(--fk-space-3) 0 var(--fk-space-4);
-    border-top: 1px solid var(--fk-border-subtle);
-    color: var(--fk-text-accent);
-    font-size: var(--fk-text-sm);
-    font-weight: var(--fk-font-semibold);
-    text-decoration: none;
-  }
-  .hero-inicio__ir-cuentas .icon { --fk-icon-size: var(--fk-icon-sm); }
+
+  
+  
+  
+  
+  
+  
+  
+
+
+  
+  
+  
+  
+  
+  
+  
 
   /* Entre el saldo, "Atención hoy" y "Esta semana", 28px. */
   #sec-dash .bento--dash { gap: 28px; }

@@ -317,7 +317,7 @@ document.addEventListener('click', e => {
 ## 8. CSS - capas `@layer`
 
 ```css
-@layer reset, base, tokens, layout, components, modals, themes, a11y, responsive, utils;
+@layer reset, base, tokens, layout, components, modals, themes, a11y, responsive, identidad, inicio, captura, utils;
 ```
 
 | Capa | Contenido |
@@ -331,6 +331,7 @@ document.addEventListener('click', e => {
 | `themes` | Modo oscuro (default) y claro (`body.light-theme`) |
 | `a11y` | `prefers-reduced-motion`, alto contraste, `forced-colors` |
 | `responsive` | Breakpoints: 1680px / 1440px / 1024px / 768px / 540px / 360px |
+| `inicio` | Inicio en el teléfono, entero (`styles/inicio.css`, [ADR 270](DECISIONS/270-inicio-por-niveles-en-el-telefono.md)); va después de `identidad` |
 | `utils` | `.sr-only`, `.visually-hidden`, helpers de display |
 
 ### 8.1 Sistema de íconos SVG

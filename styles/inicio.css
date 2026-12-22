@@ -1,0 +1,517 @@
+/* ============================================================
+   FINKO - INICIO EN EL TELÉFONO (ADR 270)
+   Solo bajo 1024px; el computador conserva su banda.
+
+   Una pieza es un bloque de color plano con dos esquinas grandes y dos
+   chicas. Entre piezas van 8 px, y la página deja 10 a cada lado (8 en
+   las pantallas de 340 o menos). El color dice qué es, nunca solo: cada
+   pieza lo escribe también con palabras.
+
+   1. La página     2. El encabezado    3. La cifra
+   4. Piezas y filas 5. Los pagos        6. Después de pagar
+   7. Dónde está    8. Tino y consejos   9. Lo de siempre, con estas formas
+   ============================================================ */
+
+@media (max-width: 1023px) {
+  /* ── 1. LA PÁGINA ─────────────────────────────────────────── */
+  body.light-theme:not(.kid) { --fk-bg-base: var(--fk-ini-papel); }
+
+  #sec-dash {
+    --ini-lado: 10px;
+    --ini-marco: var(--fk-space-4);
+    --ini-adentro: 20px;
+    padding-top: 0;
+  }
+  @media (max-width: 359px) {
+    #sec-dash { --ini-marco: var(--fk-space-3); }
+  }
+  @media (max-width: 340px) {
+    #sec-dash { --ini-lado: 8px; --ini-adentro: 16px; }
+  }
+  /* El margen general es mayor (`--ini-marco`): estas piezas van más cerca del borde. */
+  #sec-dash .bento--dash {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: auto;
+    max-width: none;
+    margin-inline: calc(var(--ini-lado) - var(--ini-marco));
+  }
+  #sec-dash .bento--dash > :not([hidden]) { min-width: 0; }
+  #sec-dash :is(.bento__group, .bento__group-cells) { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+
+  /* ── 2. EL ENCABEZADO ─────────────────────────────────────── */
+  #sec-dash > .perfil-inicio {
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 0;
+    margin: 0;
+    padding: calc(14px + env(safe-area-inset-top, 0px)) 0 0 4px;
+  }
+  /* El saludo va con la cifra: "Hola, Laura. Tu dinero disponible". */
+  #sec-dash .perfil-inicio__saludo { display: none; }
+  #sec-dash > .perfil-inicio > .perfil-inicio__marca {
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    border-radius: var(--fk-forma-icono);
+  }
+  #sec-dash .perfil-inicio__marca .marca-isotipo { width: 20px; height: 24px; }
+  #sec-dash .perfil-inicio__acciones { gap: 8px; margin: 0; }
+  #sec-dash .perfil-inicio__acciones > button {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--fk-forma-icono);
+    background: var(--fk-pz-neutra);
+    box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde);
+    color: var(--fk-text-primary);
+  }
+  #sec-dash .perfil-inicio__acciones > .perfil-inicio__ojo[aria-pressed="true"] { background: var(--fk-pz-bien); }
+  #sec-dash .perfil-inicio__acciones > .perfil-inicio__avatar-btn {
+    background: var(--fk-pz-girasol);
+    box-shadow: none;
+    color: var(--fk-pz-girasol-tinta);
+  }
+  #sec-dash .perfil-inicio__avatar-disco {
+    width: auto;
+    height: auto;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-family: var(--fk-font-display);
+    font-size: 1.0625rem;
+    font-weight: var(--fk-font-extrabold);
+  }
+  #sec-dash .perfil-inicio__avatar-disco .icon { color: inherit; }
+
+  /* ── 3. LA CIFRA ──────────────────────────────────────────── */
+  #sec-dash .hero-inicio {
+    align-items: stretch;
+    gap: 6px;
+    min-width: 0;
+    padding: 14px 10px 6px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    overflow: visible;
+    text-align: left;
+  }
+  #sec-dash .hero-inicio:hover { transform: none; }
+  #sec-dash .hero-inicio > .decor,
+  #sec-dash .hero-inicio__desc { display: none; }
+  #sec-dash .hero-inicio__label {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.35;
+    font-weight: var(--fk-font-medium);
+    letter-spacing: 0;
+    color: var(--fk-text-secondary);
+    overflow-wrap: break-word;
+  }
+  #sec-dash .hero-inicio__valor {
+    margin: 0;
+    font-family: var(--fk-font-display);
+    font-size: var(--fk-cifra-saldo); /* si no cabe, la baja cifra-que-cabe.js */
+    contain: inline-size;
+    line-height: 1.04;
+    font-weight: var(--fk-font-extrabold);
+    letter-spacing: -0.045em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--fk-text-primary);
+  }
+  #sec-dash .hero-inicio__libre {
+    max-width: none;
+    margin: 8px 0 0;
+    font-size: 1.0625rem;
+    line-height: 1.4;
+    text-align: left;
+    color: inherit;
+  }
+
+  /* Principiante: todo dentro de una pieza verde. */
+  #sec-dash .hero-inicio--pieza {
+    gap: 8px;
+    margin-top: 14px;
+    padding: 22px var(--ini-adentro) 20px;
+    border-radius: var(--fk-forma-pieza);
+    background: var(--fk-pz-dinero);
+    color: var(--fk-pz-sobre);
+  }
+  #sec-dash .hero-inicio--pieza :is(.hero-inicio__label, .hero-inicio__valor) { color: var(--fk-pz-sobre); }
+  #sec-dash .hero-inicio--pieza .hero-inicio__label { font-weight: var(--fk-font-semibold); }
+  .ini-dias {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(26px, 1fr));
+    gap: 4px;
+  }
+  .ini-dias i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 48px;
+    height: 44px;
+    border-radius: var(--fk-forma-dia);
+    background: var(--fk-pz-dinero-capa);
+    font-size: 0.875rem;
+    font-style: normal;
+    font-weight: var(--fk-font-bold);
+  }
+  .ini-dias--muchos i { height: 32px; }
+  .ini-dias .es-hoy { background: var(--fk-pz-girasol); color: var(--fk-pz-girasol-tinta); }
+  .ini-dias .con-pago { background: var(--fk-pz-fecha-dia); color: var(--fk-pz-girasol-tinta); }
+  .ini-dias__frase { display: block; margin-top: 10px; font-weight: var(--fk-font-semibold); }
+  .ini-frase { display: block; }
+
+  /* Los demás niveles: Libre y Tu fondo, cada uno con el ancho de su parte. */
+  .ini-partes { display: flex; flex-wrap: wrap; gap: 8px; margin-inline: -10px; }
+  .ini-parte {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1px;
+    min-width: 128px;
+    min-height: 66px;
+    padding: 9px 13px;
+    border-radius: var(--fk-forma-ficha);
+    background: var(--fk-pz-neutra);
+    box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde);
+    color: var(--fk-text-primary);
+    text-decoration: none;
+  }
+  .ini-parte > span { display: flex; align-items: center; gap: 6px; font-size: 0.9375rem; line-height: 1.3; font-weight: var(--fk-font-semibold); }
+  .ini-parte > b { font-family: var(--fk-font-display); font-size: 1.25rem; line-height: 1.2; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; white-space: nowrap; }
+  .ini-parte--fondo { background: var(--fk-pz-fondo); box-shadow: none; }
+  .ini-parte .icon { --fk-icon-size: 18px; flex: none; color: var(--fk-pz-fondo-icono); }
+
+  /* Sin cuentas: la guía de los primeros pasos, en su pieza. */
+  #sec-dash .hero-inicio:has(> .hero-guia:not([hidden])) { padding: 14px 0 0; }
+  #sec-dash .hero-guia__movil { border-radius: var(--fk-forma-pieza); box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde); background: var(--fk-pz-neutra); }
+
+  /* ── 4. PIEZAS Y FILAS ────────────────────────────────────── */
+  .ini-cabeza {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 12px;
+    min-height: 44px;
+    padding: 6px 0 0 10px;
+  }
+  .ini-titulo,
+  #sec-dash .atencion-hoy__titulo {
+    margin: 0;
+    font-family: var(--fk-font-display);
+    font-size: 1.25rem;
+    line-height: 1.25;
+    font-weight: var(--fk-font-bold);
+    letter-spacing: -0.01em;
+    color: var(--fk-text-primary);
+  }
+  .ini-enlace {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    min-height: 44px;
+    padding: 0 6px 0 0;
+    font-size: 1rem;
+    font-weight: var(--fk-font-semibold);
+    color: var(--fk-text-primary);
+    text-decoration: none;
+  }
+  .ini-enlace .icon,
+  .ini-chev { --fk-icon-size: 18px; flex: none; }
+  .ini-subtitulo {
+    margin: 10px 0 0 10px;
+    font-size: 1.0625rem;
+    line-height: 1.3;
+    font-weight: var(--fk-font-bold);
+    color: var(--fk-text-primary);
+  }
+  .ini-nota { margin: 0 10px; font-size: 1rem; line-height: 1.4; color: var(--fk-text-secondary); }
+  .ini-lista { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+
+  .ini-pieza {
+    box-sizing: border-box;
+    display: flex;
+    width: 100%;
+    margin: 0;
+    padding: 12px 18px 12px 14px;
+    border: 0;
+    border-radius: var(--fk-forma-compacta);
+    background: var(--fk-pz-neutra);
+    color: var(--fk-text-primary);
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+  }
+  :is(button, a).ini-pieza { cursor: pointer; }
+  :is(button, a).ini-pieza:active,
+  .ini-boton:active { transform: scale(0.98); }
+  :is(.ini-pieza, .ini-boton) { transition: transform var(--fk-transition-fast); }
+  /* Dos renglones para el nombre; entero, en su ficha. */
+  .ini-nombre {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    margin: 0;
+    overflow: hidden;
+    overflow-wrap: break-word;
+    hyphens: none;
+    font-size: 1.0625rem;
+    line-height: 1.3;
+    font-weight: var(--fk-font-bold);
+    color: inherit;
+  }
+  /* La fila deja a cada palabra su ancho y baja el monto; un enlace sí se parte. */
+  .ini-nombre--enlace { overflow-wrap: anywhere; }
+  .ini-cifra {
+    flex: none;
+    margin-left: auto;
+    font-family: var(--fk-font-display);
+    font-size: 1.1875rem;
+    line-height: 1.2;
+    font-weight: var(--fk-font-extrabold);
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: inherit;
+  }
+  .ini-boton {
+    min-height: 48px;
+    padding: 6px 14px;
+    border: 0;
+    border-radius: var(--fk-forma-boton);
+    background: var(--fk-pz-sobre);
+    color: var(--fk-pz-girasol-tinta);
+    font-family: var(--fk-font-display);
+    font-size: 1rem;
+    line-height: 1.2;
+    font-weight: var(--fk-font-bold);
+    text-align: center;
+    cursor: pointer;
+  }
+  .ini-boton--borde {
+    width: 100%;
+    background: none;
+    box-shadow: inset 0 0 0 2px var(--fk-text-primary);
+    color: var(--fk-text-primary);
+  }
+
+  /* Una fila que lleva a otra parte. */
+  .ini-fila { flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 68px; padding: 12px 14px 12px 18px; box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde); }
+  .ini-fila > .icon:first-child { --fk-icon-size: 22px; flex: none; }
+  .ini-fila--fecha { background: var(--fk-pz-fecha); box-shadow: none; }
+  .ini-fila__textos { display: flex; flex: 1 1 110px; flex-direction: column; gap: 1px; min-width: min-content; }
+  .ini-fila__fin { display: flex; flex: none; align-items: center; gap: 8px; margin-left: auto; }
+  .ini-fila__dato { font-size: 0.9375rem; line-height: 1.35; color: var(--fk-text-secondary); }
+  .ini-fila--fecha .ini-fila__dato { color: inherit; }
+
+  /* ── 5. LOS PAGOS ─────────────────────────────────────────── */
+  #sec-dash #panel-atencion-hoy:not([hidden]) { display: flex; flex-direction: column; gap: 8px; }
+  .ini-ahora {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    min-height: 88px;
+    padding: 14px 14px 14px var(--ini-adentro);
+    border-radius: var(--fk-forma-pieza);
+  }
+  .ini-ahora--vencido { background: var(--fk-pz-vencido); color: var(--fk-pz-sobre); }
+  .ini-ahora--hoy { background: var(--fk-pz-aviso); }
+  .ini-ahora__textos { display: flex; flex: 999 1 150px; flex-direction: column; gap: 3px; min-width: min-content; }
+  .ini-ahora__estado { display: flex; gap: 6px; margin: 0; font-size: 0.875rem; line-height: 1.3; font-weight: var(--fk-font-medium); color: inherit; }
+  .ini-ahora__estado .icon { --fk-icon-size: 16px; flex: none; margin-top: 1px; }
+  .ini-ahora__pagar { flex: 1 1 auto; min-height: 52px; white-space: nowrap; }
+  .ini-ahora--vencido .ini-ahora__pagar { color: var(--fk-pz-vencido-tinta); }
+
+  .ini-proximo { flex-wrap: wrap; align-items: center; gap: 6px 12px; min-height: 84px; background: var(--fk-pz-fecha); }
+  .ini-proximo--entra { background: var(--fk-pz-entra); }
+  .ini-proximo--deben { background: var(--fk-pz-deben); }
+  .ini-proximo--guarda { background: var(--fk-pz-fondo); }
+  .ini-proximo__textos { display: flex; flex: 1 1 110px; flex-direction: column; gap: 1px; min-width: min-content; }
+  .ini-proximo__cuando { font-size: 0.875rem; line-height: 1.3; font-weight: var(--fk-font-medium); }
+  .ini-dia {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 4.25rem;
+    min-height: 60px;
+    padding: 4px;
+    border-radius: var(--fk-forma-icono);
+    background: var(--fk-pz-sobre);
+    color: var(--fk-pz-girasol-tinta);
+  }
+  .ini-dia > span { font-size: 0.8125rem; line-height: 1.25; font-weight: var(--fk-font-semibold); }
+  .ini-dia > b { font-family: var(--fk-font-display); font-size: 1.625rem; line-height: 1.1; font-weight: var(--fk-font-extrabold); letter-spacing: -0.04em; }
+  .ini-proximo--denso { min-height: 60px; padding: 8px 18px; }
+  .ini-proximo--denso .ini-nombre { font-size: 1rem; }
+
+  /* El único pago que falta: el nombre arriba, el monto grande abajo y el
+     día a la derecha. */
+  .ini-proximo--grande {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px 12px;
+    min-height: 122px;
+    padding: 15px 16px 15px var(--ini-adentro);
+    border-radius: var(--fk-forma-pieza);
+  }
+  .ini-proximo--grande .ini-dia { grid-area: 1 / 2 / 3 / 3; min-width: 4.625rem; min-height: 84px; }
+  .ini-proximo--grande .ini-dia > b { font-size: 2.25rem; }
+  .ini-proximo--grande .ini-proximo__textos { grid-area: 1 / 1; }
+  .ini-proximo--grande .ini-cifra { grid-area: 2 / 1; margin: 0; font-size: clamp(1.5rem, 8.6vw, 2.25rem); letter-spacing: -0.045em; line-height: 1.04; }
+
+  /* ── 6. DESPUÉS DE PAGAR ──────────────────────────────────── */
+  .ini-despues {
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px var(--ini-adentro);
+    border-radius: var(--fk-forma-pieza);
+    background: var(--fk-pz-dinero);
+    color: var(--fk-pz-sobre);
+  }
+  .ini-despues__titulo { display: flex; gap: 6px; margin: 0; font-size: 1.0625rem; line-height: 1.3; font-weight: var(--fk-font-semibold); color: inherit; }
+  .ini-despues__titulo .icon { --fk-icon-size: 18px; flex: none; margin-top: 2px; }
+  .ini-despues__titulo small { display: block; font-size: 0.875rem; font-weight: var(--fk-font-normal); color: var(--fk-pz-dinero-2); }
+  .ini-despues__cifra {
+    margin: 0;
+    font-family: var(--fk-font-display);
+    font-size: min(2.75rem, 50px);
+    line-height: 1.04;
+    font-weight: var(--fk-font-extrabold);
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+    color: inherit;
+  }
+  .ini-despues__nota { margin: 0; font-size: 0.9375rem; line-height: 1.35; color: var(--fk-pz-dinero-2); }
+  .ini-reparto { display: flex; gap: 4px; height: 14px; }
+  .ini-reparto i { flex: 1 1 0; min-width: 6px; border-radius: 7px 3px; background: var(--fk-pz-dinero-queda); }
+  .ini-reparto i + i { background: var(--fk-pz-girasol); }
+
+  /* ── 7. DÓNDE ESTÁ TU DINERO ──────────────────────────────── */
+  #panel-donde:not([hidden]) { display: flex; flex-direction: column; gap: 8px; }
+  #panel-donde #donde-total:not([hidden]) + .ini-enlace { display: none; }
+  #panel-donde #donde-total { padding-right: 10px; }
+  .hero-inicio__fichas-banda:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hero-inicio__lado:not([hidden]) {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: 10px;
+    min-height: 60px;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: var(--fk-forma-ficha);
+    background: var(--fk-pz-neutra);
+    box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde);
+    color: var(--fk-text-primary);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .hero-inicio__lado[aria-expanded="true"] { box-shadow: inset 0 0 0 2px var(--fk-text-primary); }
+  .hero-inicio__lado-textos { display: flex; flex-direction: column; min-width: 0; }
+  .hero-inicio__lado-rotulo { font-size: 0.875rem; line-height: 1.3; color: var(--fk-text-secondary); }
+  .hero-inicio__lado-monto { font-family: var(--fk-font-display); font-size: 1.0625rem; line-height: 1.3; font-weight: var(--fk-font-bold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .hero-inicio__fichas { display: flex; flex: none; }
+  .hero-inicio__fichas:empty { display: none; }
+  .hero-inicio__fichas > .bank-avatar,
+  .hero-inicio__fichas-mas,
+  .hero-inicio__teja-efectivo {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 10px;
+    box-shadow: 0 0 0 2px var(--fk-pz-neutra);
+    font-size: 10px;
+  }
+  .hero-inicio__fichas > * + * { margin-left: -8px; }
+  .hero-inicio__fichas-mas { background: var(--fk-bg-elevated); color: var(--fk-text-primary); font-weight: var(--fk-font-bold); }
+  .hero-inicio__teja-efectivo { background: var(--fk-pz-efectivo); color: var(--fk-pz-sobre); }
+  .hero-inicio__teja-efectivo .icon { --fk-icon-size: 18px; }
+
+  .hero-inicio__detalle-caja:not([hidden]) { display: block; padding: 6px 0 0; border-radius: var(--fk-forma-compacta); background: var(--fk-pz-neutra); box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde); color: var(--fk-text-primary); }
+  .hero-inicio__detalle { margin: 0; padding: 0; border: 0; }
+  .hero-inicio__grupo { margin: 0; padding: 10px 18px 2px; font-size: 0.875rem; font-weight: var(--fk-font-semibold); color: var(--fk-text-secondary); }
+  .hero-inicio__grupo-lista { margin: 0; padding: 0; list-style: none; }
+  .hero-inicio__detalle-caja .hero-inicio__cuenta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 60px; padding: 8px 18px; border: 0; }
+  .hero-inicio__detalle-caja .hero-inicio__cuenta > .bank-avatar { flex: none; width: 36px; height: 36px; border-radius: 12px; }
+  .hero-inicio__detalle-caja .hero-inicio__cuenta-textos { display: flex; flex: 1 1 7.5rem; flex-direction: column; min-width: 0; }
+  .hero-inicio__detalle-caja .hero-inicio__cuenta-nombre { overflow: visible; font-size: 1rem; line-height: 1.3; font-weight: var(--fk-font-semibold); white-space: normal; overflow-wrap: break-word; color: inherit; }
+  .hero-inicio__detalle-caja .hero-inicio__cuenta-tipo { margin: 0; font-size: 0.875rem; line-height: 1.3; color: var(--fk-text-secondary); }
+  .hero-inicio__detalle-caja .hero-inicio__cuenta-saldo { flex: none; margin-left: auto; font-family: var(--fk-font-display); font-size: 1rem; font-weight: var(--fk-font-bold); white-space: nowrap; color: inherit; }
+  .hero-inicio__ir-cuentas { display: flex; align-items: center; gap: 4px; min-height: 48px; padding: 0 18px; font-size: 1rem; font-weight: var(--fk-font-semibold); color: var(--fk-text-primary); text-decoration: none; }
+  .hero-inicio__ir-cuentas .icon { --fk-icon-size: 18px; }
+
+  /* ── 8. TINO Y LOS CONSEJOS ───────────────────────────────── */
+  #sec-dash :is(#panel-regreso, #panel-semana).regreso:not([hidden]) {
+    margin: 8px 0 0;
+    padding: 16px 16px 16px 14px;
+    border: 0;
+    border-radius: var(--fk-forma-pieza);
+    background: var(--fk-pz-aviso);
+    box-shadow: none;
+  }
+  #sec-dash .regreso .regreso__titulo { font-family: var(--fk-font-display); font-size: 1.375rem; line-height: 1.15; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: break-word; }
+  #sec-dash .regreso .regreso__d { font-size: 1rem; line-height: 1.35; color: var(--fk-text-primary); }
+  #sec-dash .regreso .regreso__botones .btn {
+    min-height: 48px;
+    border: 0;
+    border-radius: var(--fk-forma-boton);
+    box-shadow: none;
+    font-size: 1rem;
+  }
+  #sec-dash .regreso .btn-primary { background: var(--fk-pz-sobre); color: var(--fk-pz-girasol-tinta); font-family: var(--fk-font-display); font-weight: var(--fk-font-bold); }
+  #sec-dash .regreso .btn-secondary { background: none; color: var(--fk-text-primary); }
+
+  .ini-al-dia { flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 18px 18px 14px; border-radius: var(--fk-forma-pieza); background: var(--fk-pz-bien); }
+  .ini-al-dia > div { flex: 1 1 130px; min-width: 0; }
+  .ini-al-dia > .icon { --fk-icon-size: 28px; flex: none; color: var(--fk-pz-bien-icono); }
+  .ini-al-dia__tino { flex: none; width: min(42%, 170px); height: auto; }
+  .ini-al-dia__titulo { margin: 0 0 6px; font-family: var(--fk-font-display); font-size: 1.75rem; line-height: 1.1; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; color: inherit; }
+  .ini-al-dia__texto { margin: 0; font-size: 1rem; line-height: 1.35; color: inherit; }
+
+  .ini-consejo { gap: 12px; padding: 16px 18px; background: var(--fk-pz-bien); }
+  .ini-consejo .icon { --fk-icon-size: 24px; flex: none; color: var(--fk-pz-bien-icono); }
+  .ini-consejo span { min-width: 0; font-size: 1rem; line-height: 1.4; }
+  .ini-consejo b { display: block; margin-bottom: 3px; font-size: 1.0625rem; line-height: 1.3; }
+
+  .ini-limite { flex-direction: column; gap: 14px; padding: 18px var(--ini-adentro) 20px; border-radius: var(--fk-forma-pieza); box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde); }
+  .ini-limite__cabeza { display: flex; align-items: center; gap: 12px; }
+  .ini-limite__teja { display: flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: var(--fk-forma-icono); background: var(--fk-pz-girasol); color: var(--fk-pz-girasol-tinta); }
+  .ini-limite__barra { display: flex; align-items: center; gap: 3px; height: 20px; }
+  .ini-limite__barra i { width: var(--hasta); height: 14px; border-radius: 7px 2px 2px 7px; background: var(--fk-pz-limite); }
+  .ini-limite__barra b { display: none; }
+  .ini-limite__barra s { flex: 1; height: 14px; border-radius: 2px 7px 7px 2px; background: var(--fk-bg-elevated); }
+  .ini-limite__barra--paso b { display: block; width: 3px; height: 20px; border-radius: 2px; background: var(--fk-text-primary); }
+  .ini-limite__barra--paso s { background: var(--fk-pz-limite-paso); }
+
+  /* ── 9. LO DE SIEMPRE, CON ESTAS FORMAS ───────────────────── */
+  #sec-dash #panel-novedades:not([hidden]) { display: flex; flex-direction: column; gap: 8px; }
+  #sec-dash .atencion-hoy__cabeza { min-height: 0; margin: 0; padding: 10px 0 0 10px; }
+  #sec-dash :is(.atencion-hoy__lista, .atencion-hoy__explica) {
+    border: 0;
+    border-radius: var(--fk-forma-compacta);
+    background: var(--fk-pz-neutra);
+    box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde);
+  }
+  #sec-dash .primeros-pasos:not([hidden]) { margin: 0; border: 0; border-radius: var(--fk-forma-pieza); background: var(--fk-pz-neutra); box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde); }
+}

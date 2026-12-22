@@ -66,6 +66,9 @@ import { bancoAvatar } from '../infra/bancos.js';
 import { tejaDePago, chipEstadoPago, diaDelProximo } from '../infra/fila-pago.js';
 import { avisosDeHoy } from '../infra/avisos.js';
 import { compromisosProximos } from '../dominio/compromisos/logic.js';
+import { otrosDeLaSemana } from '../dominio/compromisos/view.js';
+import { calcularTotalCuentas } from '../dominio/tesoreria/logic/cuentas.js';
+import { esDelDiaADia, gastosMes, totalGastos } from '../dominio/gastos/logic.js';
 import { tituloCompromiso } from '../dominio/ahorro/logic.js';
 import {
   textoEstadoObligacion, diasRestantesDeAviso, resumenObligaciones,
@@ -78,6 +81,9 @@ import { montosOcultos } from '../infra/privacidad.js';
 import { guiaAbierta, cierreEnCurso } from './primeros-pasos.js';
 import { regresoPendiente } from '../infra/regreso.js';
 import { semanaALaVista } from './semana.js';
+import { nivelActual } from '../infra/nivel.js';
+import { dineroDeInicio, pagosDeInicio, primeraCifra } from '../infra/inicio.js';
+import { htmlCabezaMes, htmlGastosDelMes, htmlLimite, htmlMes, htmlTodoAlDia, tituloDelMes } from './inicio-mes.js';
 
 /**
  * Los montos de la lista y de su hoja obedecen al ojo de la pantalla (ADR 106
@@ -765,27 +771,8 @@ function _htmlFila(g, i, prefijo = 'atencion-hoy') {
         <li class="atencion-hoy__fila" data-seccion="${esc(g.seccion)}">${control}</li>`;
 }
 
-/** Filas a la vista de cada tarjeta antes de "N más" (INI.7b, ADR 184 D2). */
-export const MAX_PAGOS_ATENCION = 3;
-
 /** Ícono de cada estado de la fila (ADR 184 D2): triángulo, reloj, calendario, círculo. */
 const _ICONO_ESTADO = Object.freeze({ vencido: 'alert', hoy: 'clock', proximo: 'agenda', info: 'info' });
-
-/**
- * Lo que dice la fila de un pago: su estado con la palabra de
- * `estado-obligacion.js` (OB.1), la misma de la hoja del lote. Puro.
- *
- * @param {import('../infra/avisos.js').Aviso} a
- * @returns {{ nombre: string, estado: { clave: string, texto: string }|null, valor: string }}
- */
-export function filaDePago(a) {
-  const e = textoEstadoObligacion(diasRestantesDeAviso(a));
-  return {
-    nombre: a.nombre || 'Pago',
-    estado: e ? { clave: e.estado, texto: e.texto } : null,
-    valor: _m(Number(a.monto) || 0),
-  };
-}
 
 /**
  * Las filas de lo que no es un pago (INI.7b, ADR 184 D2): una por aviso, con
@@ -889,18 +876,6 @@ function _nombreVisible(visible, accion) {
   return `${visible}, ${accion.charAt(0).toLowerCase()}${accion.slice(1)}`;
 }
 
-/** La fila de un pago: se toca entera y abre ese pago (`inicio-pagar-uno`). */
-function _htmlFilaPago(a, i) {
-  const id = `atencion-hoy-pago-${i}`;
-  const f = filaDePago(a);
-  return `
-        <li class="atencion-hoy__fila fila-atencion" data-seccion="compromisos">
-          <button type="button" class="fila-atencion__control" data-action="inicio-pagar-uno" data-id="${esc(_idCompromiso(a))}"
-                  aria-label="${esc(_nombreVisible(f.nombre, 'Pagar'))}" aria-describedby="${id}">${_piezasFila(id, _tejaAviso(a, { neutra: true }), f)}
-          </button>
-        </li>`;
-}
-
 /** La fila de lo que no es un pago: su acción es la de su grupo. */
 function _htmlFilaOtra(seccion, f, i) {
   const id = `atencion-hoy-otro-${i}`;
@@ -933,72 +908,17 @@ function _htmlMas(tejas, texto, monto) {
 }
 
 /**
- * HTML de la lista. Puro respecto al estado (lee `S` solo para los logos).
+ * HTML de la lista de Inicio en el teléfono (ADR 270 D3): el título y el
+ * enlace al Calendario, los pagos del mes y, aparte, lo que no es un pago.
+ * Puro respecto al estado (lee `S` solo para los logos).
  *
- * INI.7b (ADR 184 D2): "Atención hoy" y, con dos pagos o más, "N pagos · $X"
- * debajo; la tarjeta de los pagos (hasta tres filas, "N pagos más" y "Pagar
- * los N" al pie) y, aparte, lo que no es un pago. Sin pagos, lo demás va en
- * la única tarjeta, sin subtítulo.
- *
- * @param {ReturnType<typeof gruposAtencionHoy>} grupos
+ * @param {ReturnType<typeof gruposAtencionHoy>} grupos lo de hoy.
+ * @param {{ titulo: string, mes?: string, alDia?: string, conPagos?: boolean }} partes
+ *   `mes`, la lista ya hecha (`htmlMes`); `alDia`, lo que se dice sin ella.
  * @returns {string}
  */
-export function htmlAtencionHoy(grupos, { proximo = '', conPagos = true } = {}) {
-  const cabeza = `
-    <div class="atencion-hoy__cabeza">
-      <h2 class="atencion-hoy__titulo" id="atencion-hoy-titulo">Atención hoy</h2>
-    </div>`;
-
-  // SIT.1d (ADR 202 D9): sin nada hoy, el bloque queda con una fila que lo
-  // confirma y dice cuándo es lo próximo; no ocupa más que una fila normal.
-  // Si tampoco hay nada en la semana, Tino descansa (identidad.css 12).
-  // ORI.1f (ADR 215 D5): sin fijos ni deudas no hay calma que celebrar; la
-  // tarjeta dice en una línea qué va a mostrar, sin Tino.
-  if (grupos.length === 0 && !conPagos) {
-    return `${cabeza}
-    <div class="atencion-hoy__explica">
-      ${icon('agenda')}
-      <p class="atencion-hoy__explica-t">Aquí te avisaremos qué pagar hoy y esta semana, cuando anotes tus fijos y deudas.</p>
-    </div>`;
-  }
-  if (grupos.length === 0) {
-    return `${cabeza}
-    <div class="atencion-hoy__ok atencion-hoy__ok--fila">
-      <span class="cat-teja atencion-hoy__icono" data-dom="compromisos" aria-hidden="true">${icon('check-circle')}</span>
-      <div class="atencion-hoy__textos fila__texto">
-        <p class="atencion-hoy__frase fila__nombre">Nada pendiente hoy</p>
-        <p class="atencion-hoy__detalle fila__dato">${proximo ? `Lo próximo es el <span class="fk-unidad">${esc(proximo)}</span>` : 'Ningún pago vencido y nada sin repartir.'}</p>
-      </div>
-    </div>`;
-  }
-
-  const ordenados = ordenarGruposAtencion(grupos);
-  const gPagos = ordenados.find(g => g.seccion === 'compromisos');
-  const pagos = gPagos ? ordenarPagos(gPagos.avisos) : [];
-  const n = pagos.length;
-  const resumen = n > 1
-    ? `<p class="atencion-hoy__resumen"><span class="fk-unidad">${n} pagos</span> por <span class="atencion-hoy__resumen-total fk-unidad">${esc(_m(_suma(pagos)))}</span></p>`
-    : '';
-
-  let tarjetaPagos = '';
-  if (n > 0) {
-    const c = contenidoGrupo(gPagos);
-    const visibles = pagos.slice(0, MAX_PAGOS_ATENCION);
-    const resto = pagos.slice(MAX_PAGOS_ATENCION);
-    const mas = resto.length
-      ? _htmlMas(resto.map(a => _tejaAviso(a, { neutra: true })), resto.length === 1 ? '1 pago más' : `${resto.length} pagos más`, _m(_suma(resto)))
-      : '';
-    const texto = n === 1 ? `Pagar ${pagos[0].nombre}` : `Pagar los ${n}`;
-    tarjetaPagos = `
-    <ul class="atencion-hoy__lista atencion-hoy__lista--pagos" role="list">${visibles.map(_htmlFilaPago).join('')}${mas}
-        <li class="fila-atencion__pie">
-          <button type="button" class="btn-dominio btn-dominio--bloque atencion-hoy__boton" data-dom="compromisos"
-                  data-action="inicio-pagar-lote" aria-label="${esc(c.cta.largo)}">${esc(texto)}</button>
-        </li>
-    </ul>`;
-  }
-
-  const otras = ordenados.filter(g => g.seccion !== 'compromisos')
+export function htmlAtencionHoy(grupos, { titulo, mes = '', alDia = '', conPagos = true }) {
+  const otras = ordenarGruposAtencion(grupos).filter(g => g.seccion !== 'compromisos')
     .flatMap(g => filasDeGrupo(g).map(f => ({ seccion: g.seccion, f })));
   let tarjetaOtras = '';
   if (otras.length) {
@@ -1008,12 +928,19 @@ export function htmlAtencionHoy(grupos, { proximo = '', conPagos = true } = {}) 
       ? _htmlMas(resto.map(o => o.f.logo), resto.length === 1 ? '1 más' : `${resto.length} más`, '')
       : '';
     tarjetaOtras = `
-    ${n > 0 ? '<p class="atencion-hoy__subtitulo">También necesita tu atención</p>' : ''}
+    <h3 class="ini-subtitulo">${mes ? 'También necesita' : 'Necesita'} tu atención</h3>
     <ul class="atencion-hoy__lista atencion-hoy__lista--otras" role="list">${visibles.map((o, i) => _htmlFilaOtra(o.seccion, o.f, i)).join('')}${mas}
     </ul>`;
   }
-
-  return `${cabeza}${resumen}${tarjetaPagos}${tarjetaOtras}`;
+  // ORI.1f (ADR 215 D5): sin fijos ni deudas no hay calma que celebrar; la
+  // tarjeta dice en una línea qué va a mostrar, sin Tino.
+  const explica = `
+    <div class="atencion-hoy__explica">
+      ${icon('agenda')}
+      <p class="atencion-hoy__explica-t">Aquí te avisaremos qué pagar hoy y esta semana, cuando anotes tus fijos y deudas.</p>
+    </div>`;
+  const cuerpo = mes || (conPagos ? alDia : explica);
+  return `${htmlCabezaMes(titulo)}${cuerpo}${tarjetaOtras}`;
 }
 
 /**
@@ -1084,7 +1011,7 @@ export function htmlHojaAvisosHoy(grupos) {
   return `
     <h2 class="avisos-hoy__titulo" id="avisos-hoy-titulo">Avisos de hoy<span class="avisos-hoy__cuenta"><span class="sr-only"> · </span>${total}</span></h2>
     ${secciones}
-    <p class="avisos-hoy__nota">Lo que viene después de hoy está en Esta semana.</p>`;
+    <p class="avisos-hoy__nota">Lo que viene después de hoy está en Inicio y en el Calendario.</p>`;
 }
 
 // ── DOM ──────────────────────────────────────────────────────────
@@ -1109,21 +1036,30 @@ export function renderAtencionHoy() {
     return;
   }
 
-  const grupos = gruposAtencionHoy(avisosDeHoy(S, hoy()));
+  const hoyISO = hoy();
+  const grupos = gruposAtencionHoy(avisosDeHoy(S, hoyISO));
   const hayCuentas = (S.cuentas ?? []).some(c => c.activa !== false);
-  if (grupos.length === 0 && !hayCuentas) {
+  const pagos = { ...pagosDeInicio({ compromisos: S.compromisos ?? [], gastos: S.gastos ?? [], hoyISO }), otros: otrosDeLaSemana() };
+  const vacio = Object.values(pagos).every(l => l.length === 0);
+  if (grupos.length === 0 && vacio && !hayCuentas) {
     el.innerHTML = '';
     el.hidden = true;
     return;
   }
   el.hidden = false;
-  // ORI.1f (ADR 215 D5): la hamaca sale solo con un fijo o una deuda activa,
-  // con la guía de primeros pasos completa y sin su cierre a la vista;
-  // identidad.css 12 lee la marca.
-  const conPagos = (S.compromisos ?? []).some(c => c.activo !== false);
-  el.toggleAttribute('data-sin-hamaca', !conPagos || guiaAbierta(S) || cierreEnCurso(S)
-    || regresoPendiente(S, hoy()) !== null || semanaALaVista()); // REG.1 y SEM.1: un solo Tino, el de la tarjeta
-  el.innerHTML = htmlAtencionHoy(grupos, { proximo: grupos.length ? '' : _proximoPago(), conPagos });
+  const nivel = nivelActual();
+  const dinero = dineroDeInicio({ disponible: calcularTotalCuentas(S.cuentas), ahorro: S.ahorro, compromisos: S.compromisos, gastos: S.gastos, hoyISO });
+  const oculto = montosOcultos('dash');
+  const primera = oculto ? 'disponible' : primeraCifra(dinero, nivel);
+  // ORI.1f (ADR 215 D5), REG.1 y SEM.1: un solo Tino en pantalla, el de la
+  // tarjeta que esté a la vista.
+  const conTino = !guiaAbierta(S) && !cierreEnCurso(S) && regresoPendiente(S, hoyISO) === null && !semanaALaVista();
+  el.innerHTML = htmlAtencionHoy(grupos, {
+    titulo: tituloDelMes(nivel, dinero.pagos > 0 ? primera : 'disponible', dinero.ultimoDia),
+    mes: htmlMes(pagos, dinero, { nivel, oculto }),
+    alDia: htmlTodoAlDia({ proximo: _proximoPago(), conTino }),
+    conPagos: (S.compromisos ?? []).some(c => c.activo !== false),
+  });
 }
 
 /**
@@ -1144,14 +1080,29 @@ function _proximoPago() {
 export function renderNovedades() {
   const el = document.getElementById('panel-novedades');
   if (!el) return;
-  const grupos = gruposNovedades(avisosDeHoy(S, hoy()));
-  if (grupos.length === 0) {
-    el.innerHTML = '';
-    el.hidden = true;
-    return;
+  let grupos = gruposNovedades(avisosDeHoy(S, hoy()));
+  // ADR 270 D5: en el teléfono el límite tiene su propia pieza, con su barra
+  // o como consejo según el nivel.
+  let limite = '';
+  if (!_enEscritorio()) {
+    limite = htmlLimite(grupos.find(g => g.seccion === 'presupuesto')?.avisos ?? [], { nivel: nivelActual(), oculto: montosOcultos('dash') });
+    grupos = grupos.filter(g => g.seccion !== 'presupuesto');
   }
-  el.hidden = false;
-  el.innerHTML = htmlNovedades(grupos);
+  el.hidden = !limite && grupos.length === 0;
+  el.toggleAttribute('data-solo-limite', !!limite && grupos.length === 0);
+  if (limite && grupos.length === 0) el.setAttribute('aria-label', 'Tu límite de gasto');
+  else el.removeAttribute('aria-label');
+  el.innerHTML = `${limite}${grupos.length ? htmlNovedades(grupos) : ''}`;
+}
+
+/** "Gastos del mes" en el teléfono: la cifra de Día a día y su puerta. */
+export function renderGastosDelMes() {
+  const el = document.getElementById('panel-gastos-mes');
+  if (!el) return;
+  const [anio, mes] = hoy().split('-').map(Number);
+  const delMes = _enEscritorio() ? [] : gastosMes(S.gastos ?? [], anio, mes).filter(esDelDiaADia);
+  el.innerHTML = htmlGastosDelMes(totalGastos(delMes), delMes.length, { oculto: montosOcultos('dash') });
+  el.hidden = delMes.length === 0;
 }
 
 /** "Ver los N": la hoja se arma al abrirla, con el estado de ese momento. */
@@ -1167,6 +1118,7 @@ function _abrirHoja() {
 function _render() {
   renderAtencionHoy();
   renderNovedades();
+  renderGastosDelMes();
 }
 
 /** Se llama una vez desde bootstrap.js. */

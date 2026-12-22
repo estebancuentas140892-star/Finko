@@ -8,7 +8,7 @@
  *   DIAS_FONDO_COMPROMISO días antes del cierre; lo aportado en el período
  *   de la frecuencia de cobro descuenta (D1).
  * - "Atención hoy": el día del cierre, una fila con "Aportar" (D2).
- * - "Esta semana" en el teléfono y la tarjeta de escritorio (D2 y D3).
+ * - Lo que viene en el teléfono (ADR 270 D3) y la tarjeta de escritorio (D2 y D3).
  */
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
@@ -19,7 +19,7 @@ import {
 import {
   esDeHoy, gruposAtencionHoy, contenidoGrupo, filasDeGrupo, htmlAtencionHoy,
 } from '../../modules/ui/atencion-hoy.js';
-import { renderPanelPrioridades, renderPanelVencidos, cuandoSemana } from '../../modules/dominio/compromisos/views/dashboard.js';
+import { otrosDeLaSemana, renderPanelVencidos, cuandoSemana } from '../../modules/dominio/compromisos/views/dashboard.js';
 import { S } from '../../modules/core/state.js';
 
 const quincenal = [{ id: 'i1', descripcion: 'Sueldo', monto: 1_600_000, frecuencia: 'Quincenal', diaPago: 15, activo: true }];
@@ -109,7 +109,7 @@ describe('Atención hoy: el compromiso del fondo (ADR 214 D2)', () => {
   });
 
   it('la fila de Inicio lleva la teja de Ahorro y el botón de la acción', () => {
-    document.body.innerHTML = `<div>${htmlAtencionHoy(gruposAtencionHoy(delMotor('2026-12-15')))}</div>`;
+    document.body.innerHTML = `<div>${htmlAtencionHoy(gruposAtencionHoy(delMotor('2026-12-15')), { titulo: 'De aquí a fin de mes' })}</div>`;
     const fila = document.querySelector('.atencion-hoy__fila[data-seccion="fondo"]');
     expect(fila).not.toBeNull();
     expect(fila.querySelector('[data-action="ahorro-nuevo-aporte"]')).not.toBeNull();
@@ -117,7 +117,7 @@ describe('Atención hoy: el compromiso del fondo (ADR 214 D2)', () => {
   });
 });
 
-describe('Esta semana y la tarjeta de escritorio (ADR 214 D2 y D3)', () => {
+describe('Lo que viene en el teléfono y la tarjeta de escritorio (ADR 214 D2 y D3)', () => {
   const _matchMediaReal = window.matchMedia;
   const guardado = {};
 
@@ -140,25 +140,13 @@ describe('Esta semana y la tarjeta de escritorio (ADR 214 D2 y D3)', () => {
     for (const k of Object.keys(guardado)) S[k] = guardado[k];
   });
 
-  it('en el teléfono, el día del cierre, sin signo: no le mueve dinero a nadie', () => {
-    window.matchMedia = () => ({ matches: false });
-    document.body.innerHTML = '<div id="panel-prioridades"></div>';
-    renderPanelPrioridades();
-    const fila = document.querySelector('.esta-semana__fila');
-    expect(fila.querySelector('.esta-semana__nombre').textContent).toBe('Compromiso del fondo');
-    expect(fila.querySelector('.esta-semana__cuando b').textContent).toBe('31');
-    expect(fila.querySelector('.esta-semana__monto').textContent.trim()).toBe('$150.000');
-    expect(fila.querySelector('.esta-semana__lector').textContent).toContain('Fondo de emergencia');
-    // No suma a "Sale": es dinero tuyo que va a tu fondo.
-    expect(document.querySelector('.esta-semana__par--sin')).not.toBeNull();
+  it('en el teléfono, el día del cierre va entre lo que viene, como algo que se guarda', () => {
+    expect(otrosDeLaSemana()).toEqual([{ tipo: 'fondo', descripcion: 'Compromiso del fondo', monto: 150_000, dias: 3 }]);
   });
 
-  it('el día del cierre no sale en Esta semana: vive en Atención hoy', () => {
+  it('el día del cierre no sale en lo que viene: vive en lo que necesita tu atención', () => {
     vi.setSystemTime(new Date(2026, 11, 31, 10));
-    window.matchMedia = () => ({ matches: false });
-    document.body.innerHTML = '<div id="panel-prioridades"></div>';
-    renderPanelPrioridades();
-    expect(document.body.textContent).not.toContain('Compromiso del fondo');
+    expect(otrosDeLaSemana()).toEqual([]);
   });
 
   it('en escritorio va entre lo próximo, con la teja de Ahorro, y el día del cierre dice "hoy"', () => {
