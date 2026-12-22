@@ -219,3 +219,17 @@ export function fechaLegible(iso) {
   const anio = String(iso).slice(0, 4);
   return anio === hoy().slice(0, 4) ? diaMes : `${diaMes} de ${anio}`;
 }
+
+const _alMediodia = iso => new Date(`${iso}T12:00:00`);
+
+/** "Hoy", "Ayer", "Viernes 18" (esta semana) o "18 de noviembre". */
+export function diaCorto(iso, hoyISO) {
+  const dias = Math.round((_alMediodia(hoyISO) - _alMediodia(iso)) / 86_400_000);
+  if (dias === 0) return 'Hoy';
+  if (dias === 1) return 'Ayer';
+  if (dias > 1 && dias < 7) {
+    const dia = formateadorFecha('es-CO', { weekday: 'long', day: 'numeric' }).format(_alMediodia(iso)).replace(',', '');
+    return dia[0].toUpperCase() + dia.slice(1);
+  }
+  return formateadorFecha('es-CO', { day: 'numeric', month: 'long', ...(iso.slice(0, 4) === hoyISO.slice(0, 4) ? {} : { year: 'numeric' }) }).format(_alMediodia(iso));
+}

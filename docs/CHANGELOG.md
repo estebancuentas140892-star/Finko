@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(gastos): MON.3, lo que cobran en dólares se ve en pesos · 2026-12-22
+
+[ADR 280](DECISIONS/280-lo-que-cobran-en-dolares.md); fichas [`contexto/anotar.md`](contexto/anotar.md), [`contexto/fijos-telefono.md`](contexto/fijos-telefono.md) y [`contexto/dia-a-dia.md`](contexto/dia-a-dia.md). SW v1049. Solo el teléfono.
+
+- Un gasto en otra moneda ya no pide los pesos si se sabe la tasa: queda como estimado hasta poner lo que cobró el banco.
+- Un fijo en dólares sale en pesos ("Cerca de") y entra así en lo que falta del mes.
+- "Cada 15" es quincenal, y "cada mes" ya no queda en el nombre del fijo.
+- Palabras como "con" o "del" ya no hacen que un gasto se confunda con un fijo que las tiene en su nombre.
+- Las pruebas que esperaban pedir los pesos siempre se reescribieron.
+
 ### feat(gastos): FIJ.3, de Día a día a Fijos y al revés · 2026-12-22
 
 [ADR 279](DECISIONS/279-fijo-o-del-dia-a-dia.md); fichas [`contexto/fijos-telefono.md`](contexto/fijos-telefono.md) y [`contexto/dia-a-dia.md`](contexto/dia-a-dia.md). SW v1048. Solo el teléfono.

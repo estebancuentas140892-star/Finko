@@ -225,6 +225,12 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  *                                    hora (`HH:MM`), con cuánto pagó en efectivo (el cambio
  *                                    se calcula), el número de la factura y el NIT. Cada
  *                                    dato solo si existe. Sin migración: falta en los demás.
+ * @property {string} [moneda]        ADR 280 (y ADR 222 en el pago de un fijo): ISO 4217 si se
+ *                                    cobró en otra moneda. Con `montoOriginal`, `tasaCambio`,
+ *                                    `tasaFecha`, `tasaFuente`, `tasaIndirecta` y `montoEstimado`,
+ *                                    los de ese día: no se recalculan. Sin migración.
+ * @property {boolean|null} [cobroEstimado] ADR 280: `monto` son los pesos calculados con la
+ *                                    tasa; falta lo que cobró el banco.
  * @property {number} [cuotas]        MC.16d. Solo con `consumoTC`: a cuántas cuotas se
  *                                    difirió el consumo (1 = pago único). Sube
  *                                    `cuotaMensual` de la tarjeta en `monto / cuotas`; no

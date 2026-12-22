@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-22. Última tarea cerrada: de Día a día a Fijos (FIJ.3).
+> Revisado: 2026-12-22. Última tarea cerrada: el dólar en el teléfono (MON.3).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,7 +13,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8105/8105 (2026-12-22) |
+| Tests unitarios + integración | 8124/8124 (2026-12-22) |
 | Tests E2E | 998/999 (2026-12-19); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Lo que cobran en dólares - 2026-12-22**
+Se ve en pesos y vale lo que cobró el banco ([ADR 280](DECISIONS/280-lo-que-cobran-en-dolares.md)). SW v1049.
 
 **De Día a día a Fijos y al revés - 2026-12-22**
 Finko pregunta, propone y deja volver, sin mover el saldo ([ADR 279](DECISIONS/279-fijo-o-del-dia-a-dia.md)). SW v1048.
@@ -36,9 +39,6 @@ Cuánto falta este mes, y pagar contándolo ([ADR 277](DECISIONS/277-fijos-se-pa
 
 **Día a día en el teléfono - 2026-12-22**
 Piezas que crecen con el gasto y un recibo que se corrige tocando ([ADR 276](DECISIONS/276-dia-a-dia-por-piezas.md)). SW v1045.
-
-**Registrar en el teléfono - 2026-12-22**
-Una caja para escribir, hablar, fotografiar o pegar; Finko dice qué es ([ADR 275](DECISIONS/275-una-sola-pantalla-para-anotar.md)). SW v1044.
 
 ---
 

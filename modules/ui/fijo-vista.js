@@ -8,12 +8,13 @@
 import { bancoAvatar } from '../infra/bancos.js';
 import { icon } from '../infra/icons.js';
 import { miles } from '../infra/miles.js';
+import { esFijoEnOtraMoneda } from '../infra/monedas.js';
 import { parte } from '../infra/partes.js';
 import { SALDO_MASCARA } from '../infra/render.js';
 import { esc, f } from '../infra/utils.js';
 import { cadaCuanto, cuandoSePaga, cuandoToca, diaDelMes, diaSemana, fechaLarga, mayuscula, mesDe, mesesEnPalabras, nombreDelFijo, textoCambia } from '../dominio/compromisos/fijos-textos.js';
 import { MESES_DE, cambiaElValor, mesMas } from '../dominio/compromisos/logic/fijos-mes.js';
-import { boton, enlace, htmlFicha, htmlServicios } from './anotar-vista.js';
+import { boton, enlace, filaPapel, htmlFicha, htmlFichaDeLaMoneda, htmlServicios } from './anotar-vista.js';
 
 const _plata = (n, oculto) => (oculto ? SALDO_MASCARA : f(n));
 
@@ -62,15 +63,18 @@ export function htmlFichaCuenta({ cuenta, partes = 1, porFuera, accion = 'fijo-h
  * @param {object} d.c El fijo.
  * @param {ReturnType<typeof import('../dominio/compromisos/logic/fijos-mes.js').situacionDelPago>} d.s
  * @param {string} d.valor El valor listo para leer.
+ * @param {boolean} d.cerca Es un estimado.
+ * @param {string} d.debajo Lo que lo explica (HTML).
  * @param {boolean} d.basico Principiante: solo la cuenta y la fecha.
  */
-export function htmlFijo({ c, s, valor, oculto, hoyISO, momento, cuenta, hayCuentas, basico, proximo, corregible }) {
+export function htmlFijo({ c, s, valor, cerca = false, debajo = '', oculto, hoyISO, momento, cuenta, hayCuentas, basico, proximo, corregible }) {
   const compra = Number(c.cuotasTotal) > 0;
   const pagado = Boolean(s.pago);
   const fichas = [
     hayCuentas || cuenta ? htmlFichaCuenta({ cuenta, partes: s.pago?.partes, porFuera: pagado }) : '',
     htmlFicha('cuando', `${icon('agenda')}<span>${esc(cuandoSePaga(c, proximo))}</span>`, { accion: 'fijo-hoja' }),
   ];
+  if (esFijoEnOtraMoneda(c)) fichas.push(htmlFichaDeLaMoneda(c.moneda, 'fijo-hoja'));
   if (!basico) {
     if (!compra) fichas.push(htmlFicha('como', `${icon(c.debitoAutomatico ? 'recurring' : 'personales')}<span>${c.debitoAutomatico ? 'Se descuenta solo' : 'Lo pago yo'}</span>`, { accion: 'fijo-hoja' }));
     if (!compra && cambiaElValor(c)) fichas.push(htmlFicha('como', `${icon('cambia')}<span>${textoCambia(c)}</span>`, { accion: 'fijo-hoja' }));
@@ -81,7 +85,7 @@ export function htmlFijo({ c, s, valor, oculto, hoyISO, momento, cuenta, hayCuen
   return `
     <section class="ano-tarjeta dia-recibo fijo-ficha" data-parte="fijos" aria-label="${compra ? 'Compra a cuotas' : 'Pago fijo'}">
       <div class="ano-tarjeta__cabeza"><span class="parte-icono" aria-hidden="true">${icon('recurring')}</span><span>${compra ? 'Compra a cuotas' : 'Pago fijo'}</span><button type="button" class="ano-tarjeta__cambiar" data-action="fijo-hoja" data-hoja="corregir" aria-haspopup="dialog" aria-label="Corregir el valor o el nombre">Corregir</button></div>
-      ${htmlPapelFijo({ nombre: nombreDelFijo(c), fecha: _dia(s, hoyISO), estado: _estado(s, hoyISO, momento), valor, cerca: s.estimado && !oculto, clase })}
+      ${htmlPapelFijo({ nombre: nombreDelFijo(c), fecha: _dia(s, hoyISO), estado: _estado(s, hoyISO, momento), valor, cerca: cerca && !oculto, clase, debajo })}
       <div class="ano-fichas">${fichas.join('')}</div>
     </section>`;
 }
@@ -90,6 +94,13 @@ const _aparte = (titulo, cuerpo) => `<section class="fijo-aparte">${titulo ? `<h
 
 /** Un pago con varios servicios: cuánto fue cada uno. */
 export const htmlLoQueTrae = (servicios, oculto) => _aparte('Lo que trae', htmlServicios(servicios, { oculto: oculto ? SALDO_MASCARA : '' }));
+
+/** Lo que cobraron en otra moneda y a cómo (ADR 280). @param {[string, string][]} filas */
+export const htmlComoSeCobro = (filas, nota) => _aparte('Cómo se cobró', `<div class="moneda-cobro">${filas.map(([rotulo, valor]) => filaPapel(esc(rotulo), valor)).join('')}</div><p>${esc(nota)}</p>`);
+
+/** "USD 10 cada vez", para cambiarlo. */
+export const htmlCadaVez = ({ cuanto, pesos }) => `
+      <button type="button" class="fijo-como" data-action="fijo-hoja" data-hoja="moneda" aria-haspopup="dialog">${icon('saldo')}<span class="fijo-como__textos"><b>${esc(cuanto)} cada vez</b>${pesos ? `<span>Cerca de ${esc(f(pesos))}</span>` : ''}</span>${icon('edit')}</button>`;
 
 /** De dónde sale el dinero, si el pago usa el fondo. */
 export const htmlDeDondeSale = ({ libre, usa }, oculto) => _aparte('De dónde sale', `

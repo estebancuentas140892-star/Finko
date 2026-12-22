@@ -84,7 +84,8 @@ export function anotarPagadoPorFuera(compromiso, fechaISO, { monto, adjuntoId = 
   // MON.1: en otra moneda, con la tasa de ese día si el historial la tiene
   // (INT.2, sin red); si no, con la última del fijo (no se preguntó otra).
   const delDia = esFijoEnOtraMoneda(compromiso) ? cotizacionEnFecha(compromiso.moneda, fechaISO) : null;
-  const pesos = delDia ? pesosDe(compromiso.montoOriginal, delDia.tasa) : Number(monto ?? compromiso.monto) || 0;
+  // ADR 280 D4: si se sabe cuánto cobraron, vale eso.
+  const pesos = delDia && !(monto > 0) ? pesosDe(compromiso.montoOriginal, delDia.tasa) : Number(monto ?? compromiso.monto) || 0;
   const cambio = cambioDelPago(compromiso, { pesos, total: pesos, periodo: fechaISO, cotizacion: delDia });
   return guardar('gastos', {
     descripcion:    `Pago: ${compromiso.descripcion}`,

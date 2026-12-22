@@ -178,20 +178,53 @@ test.describe('Contarlo', () => {
     await expect(page.locator('#sec-compromisos')).toContainText('$94.300');
   });
 
-  test('uno en dólares se guarda en su moneda, se ve en ella y al pagarlo pregunta los pesos', async ({ page }) => {
-    await abrir(page, { ...ESTADO, compromisos: [...ESTADO.compromisos, fijo('gpt', 'ChatGPT', 80_000, 23, { moneda: 'USD', montoOriginal: 20, tasaCambio: 4000, tasaFecha: '2026-12-20' })] });
-    await expect(page.locator('#sec-compromisos')).toContainText('USD 20');
-    await page.locator('#sec-compromisos [data-action="fijo-pagar"][data-id="gpt"]').first().click();
-    await expect(page.getByRole('dialog').filter({ hasText: 'Cuánto te cobraron' }).first()).toBeVisible();
-    await page.keyboard.press('Escape');
-    await page.locator('.fijo-agregar').click();
-    await page.fill('#anotar-texto', 'Netflix 10 dólares cada mes el 6');
-    await expect(caja(page)).toContainText('Son USD 10');
-    await caja(page).getByRole('button', { name: 'Guardarlo en dólares' }).click();
-    const form = page.locator('#modal-gasto-fijo[data-open] #form-gasto-fijo');
-    await expect(form.locator('[name="moneda"]')).toHaveValue('USD');
-    await expect(form.locator('[name="montoOriginal"]')).toHaveValue('10');
-    await expect(form.locator('[name="diaPago"]')).toHaveValue('6');
+  test.describe('en dólares (ADR 280)', () => {
+    const USD = { tasa: 3500, fecha: '2026-12-22', fuente: 'BANREP', indirecta: false, consultada: '2026-12-22T09:00:00Z' };
+    const conDolar = (x = {}) => ({ ...ESTADO, config: { ...ESTADO.config, cotizaciones: { tasas: { USD }, catalogo: null } },
+      compromisos: [...ESTADO.compromisos, fijo('gpt', 'ChatGPT', 70_000, 23, { moneda: 'USD', montoOriginal: 20, tasaCambio: 3500, tasaFecha: '2026-12-22', tasaFuente: 'BANREP' })], ...x });
+    test.beforeEach(({ page }) => page.route(/frankfurter|datos\.gov/, r => r.abort()));
+
+    test('se ve en pesos, pregunta cuánto cobraron y guarda eso', async ({ page }) => {
+      await abrir(page, conDolar());
+      const sec = page.locator('#sec-compromisos');
+      await expect(sec).toContainText(/Cerca de\s*\$70\.000/);
+      await expect(sec).toContainText('USD 20');
+      await expect(sec).toContainText('Incluye un estimado: ChatGPT se cobra en dólares.');
+      await sec.locator('[data-action="fijo-pagar"][data-id="gpt"]').first().click();
+      await expect(hoja(page)).toContainText('¿Cuánto te cobraron?');
+      await expect(page.locator('#cobro-monto')).toHaveValue('70.000');
+      // Un valor muy lejos se pide revisar una vez.
+      await page.fill('#cobro-monto', '728000');
+      await hoja(page).getByRole('button', { name: 'Ya lo pagué' }).click();
+      await expect(page.locator('#cobro-aviso')).toContainText('Revisa el valor.');
+      await page.fill('#cobro-monto', '72800');
+      await expect(page.locator('#cobro-a-como')).toHaveText('Te cobraron el dólar a $3.640.');
+      await page.keyboard.press('Enter');
+      await hoja(page).getByRole('button', { name: /Nequi/ }).click();
+      const st = await guardado(page, s => s.gastos.length === 4);
+      expect(st.gastos.at(-1)).toMatchObject({ compromisoId: 'gpt', monto: 72_800, moneda: 'USD', montoOriginal: 20, tasaCambio: 3500, montoEstimado: 70_000 });
+      expect(st.cuentas.find(c => c.id === 'n').saldo).toBe(127_200);
+      expect(st.compromisos.find(c => c.id === 'gpt').monto).toBe(70_000);
+    });
+
+    test('uno nuevo se guarda en dólares, y uno en pesos pasa a dólares desde Corregir', async ({ page }) => {
+      await abrir(page, conDolar());
+      await page.locator('.fijo-agregar').click();
+      await page.fill('#anotar-texto', 'Netflix 10 dólares cada mes el 6');
+      await expect(caja(page)).toContainText('$35.000');
+      await expect(caja(page)).toContainText('USD 10, con el dólar a $3.500 de hoy');
+      await caja(page).getByRole('button', { name: 'Guardar pago fijo' }).click();
+      const st = await guardado(page, s => s.compromisos.length === 7);
+      expect(st.compromisos.at(-1)).toMatchObject({ descripcion: 'Netflix', moneda: 'USD', montoOriginal: 10, monto: 35_000, diaPago: 6 });
+      await page.locator('#sec-compromisos [data-action="fijo-ver"][data-id="gym"]').first().click();
+      await hoja(page).getByRole('button', { name: 'Corregir' }).click();
+      await page.getByRole('button', { name: 'Me lo cobran en otra moneda' }).click();
+      await page.fill('#moneda-monto', '25,5');
+      await expect(page.locator('#moneda-en-pesos')).toContainText('Cerca de $89.250');
+      await page.locator('[data-action="moneda-lista"]').click();
+      const dos = await guardado(page, s => s.compromisos.find(c => c.id === 'gym').moneda === 'USD');
+      expect(dos.compromisos.find(c => c.id === 'gym')).toMatchObject({ montoOriginal: 25.5, monto: 89_250 });
+    });
   });
 
   test('una compra a cuotas pregunta cómo se paga', async ({ page }) => {

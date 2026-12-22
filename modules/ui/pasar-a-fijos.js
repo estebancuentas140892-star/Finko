@@ -10,8 +10,10 @@
 import { S } from '../core/state.js';
 import { save } from '../core/storage.js';
 import { announce } from '../infra/a11y.js';
+import { avisoDeSinTasa, pesosEstimados, valorDelDia } from '../infra/cobro-textos.js';
 import { icon } from '../infra/icons.js';
 import { desdeMiles, miles } from '../infra/miles.js';
+import { textoEnMoneda } from '../infra/monedas.js';
 import { montosOcultos } from '../infra/privacidad.js';
 import { SALDO_MASCARA, renderAll } from '../infra/render.js';
 import { claveDelGasto } from '../infra/suele-ser-fijo.js';
@@ -55,11 +57,14 @@ function _elQueYaTiene(nombre, monto) {
   return fijoId ?? null;
 }
 
+/** Si el gasto fue en otra moneda, el fijo también lo es (ADR 280). */
+const _enMoneda = g => (g?.moneda ? { moneda: g.moneda, montoOriginal: g.montoOriginal, cot: valorDelDia(g.moneda).cot } : null);
+
 /** Lo que se está proponiendo. */
 let _p = null;
 let _cuando = {};
 const _gasto = () => S.gastos.find(g => g.id === _p.gastoId);
-const _alGuardar = p => ({ fijoId: p.fijoId, nombre: p.nombre, monto: p.monto, frecuencia: p.frecuencia, diaPago: p.diaPago, semana: p.semana, ..._comoFijo(p.nombre, p.monto) });
+const _alGuardar = p => ({ fijoId: p.fijoId, nombre: p.nombre, monto: p.monto, frecuencia: p.frecuencia, diaPago: p.diaPago, semana: p.semana, enMoneda: _enMoneda(_gasto()), ..._comoFijo(p.nombre, p.monto) });
 
 /** Un pago que se descuenta de Día a día y queda pagado en Fijos. */
 function _pasar(gastoId, datos) {
@@ -87,7 +92,9 @@ function _html() {
   const lineas = [];
   if (ya) lineas.push({ icono: 'info', html: `Ya tienes ${esc(conArticulo(nombreDelFijo(ya)))} en Fijos. Este gasto queda como su pago.` });
   lineas.push({ icono: 'cuentas', html: `Tu cuenta no cambia.${cuenta && !montosOcultos() ? ` En ${esc(cuenta.nombre)} sigues con <b>${esc(_plata(cuenta.saldo))}</b>.` : ''}` });
-  if (_p.monto !== g.monto) lineas.push({ icono: 'info', html: `${esteMes ? 'Este mes quedan' : `En ${mesDe(g.fecha)} quedan`} los <b>${esc(_plata(g.monto))}</b> que pagaste. El valor nuevo va desde ${mesDe(_proximo())}.` });
+  const en = ya ? null : _enMoneda(g);
+  if (en) lineas.push({ icono: 'saldo', html: `Son ${esc(textoEnMoneda(en.montoOriginal, en.moneda))} cada vez. ${en.cot ? `Hoy, cerca de <b>${esc(_plata(pesosEstimados(en)))}</b>.` : esc(avisoDeSinTasa(en.moneda))}` });
+  if (!en && _p.monto !== g.monto) lineas.push({ icono: 'info', html: `${esteMes ? 'Este mes quedan' : `En ${mesDe(g.fecha)} quedan`} los <b>${esc(_plata(g.monto))}</b> que pagaste. El valor nuevo va desde ${mesDe(_proximo())}.` });
   return `
     <section class="ano-tarjeta dia-recibo fijo-ficha" data-parte="fijos" aria-label="Así quedaría en Fijos">
       <div class="ano-tarjeta__cabeza"><span class="parte-icono" aria-hidden="true">${icon('recurring')}</span><span>Así quedaría</span>${ya ? '' : '<button type="button" class="ano-tarjeta__cambiar" data-action="pasar-hoja" data-hoja="corregir" aria-haspopup="dialog" aria-label="Corregir el valor o el nombre">Corregir</button>'}</div>
@@ -121,7 +128,7 @@ const _HOJAS = {
   corregir: () => ({
     titulo: 'Corregir',
     cuerpo: `
-      <div class="dia-dato"><label for="pasar-monto">Cuánto es</label><span class="dia-dato__valor"><span aria-hidden="true">$</span><input type="text" id="pasar-monto" inputmode="numeric" autocomplete="off" data-miles value="${esc(miles(_p.monto))}"></span></div>
+      ${_enMoneda(_gasto()) ? '' : `<div class="dia-dato"><label for="pasar-monto">Cuánto es</label><span class="dia-dato__valor"><span aria-hidden="true">$</span><input type="text" id="pasar-monto" inputmode="numeric" autocomplete="off" data-miles value="${esc(miles(_p.monto))}"></span></div>`}
       <div class="dia-dato"><label for="pasar-nombre">Cómo se llama</label><input type="text" id="pasar-nombre" maxlength="60" autocomplete="off" value="${esc(_p.nombre)}"></div>`,
     pie: boton({ texto: 'Listo', accion: 'pasar-corregido' }),
   }),
@@ -150,7 +157,7 @@ export function accionesDePasar(en) {
     },
     'pasar-cuando-listo': () => { Object.assign(_p, _deLaHoja()); pintar('cuando'); },
     'pasar-corregido': () => {
-      const [monto, nombre] = [desdeMiles(_el('pasar-monto').value), _el('pasar-nombre').value.trim()];
+      const [monto, nombre] = [_el('pasar-monto') ? desdeMiles(_el('pasar-monto').value) : _p.monto, _el('pasar-nombre').value.trim()];
       if (!(monto > 0)) { _el('pasar-monto').focus(); announce('Escribe un valor.', 'assertive'); return; }
       if (!nombre) { _el('pasar-nombre').focus(); announce('Escribe un nombre.', 'assertive'); return; }
       Object.assign(_p, { monto, nombre });
@@ -178,7 +185,7 @@ function _responder(clave) {
 function _pasarElRepetido(clave) {
   const r = _repetido(clave);
   if (!r) return;
-  const datos = { nombre: r.nombre, monto: r.monto, frecuencia: r.frecuencia, diaPago: r.diaPago, ..._comoFijo(r.nombre, r.monto) };
+  const datos = { nombre: r.nombre, monto: r.monto, frecuencia: r.frecuencia, diaPago: r.diaPago, enMoneda: _enMoneda(S.gastos.find(g => g.id === r.ultimoId)), ..._comoFijo(r.nombre, r.monto) };
   if (r.ultimaFecha.startsWith(hoy().slice(0, 7))) { _pasar(r.ultimoId, datos); return; }
   // El de este mes todavía no se ha pagado: los de antes se quedan en su mes.
   const { id, deshacer } = crearFijo({ ...datos, cuentaId: S.gastos.find(g => g.id === r.ultimoId)?.cuentaId ?? null });

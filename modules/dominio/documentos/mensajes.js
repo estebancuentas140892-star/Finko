@@ -29,7 +29,7 @@ const _SALE = /\b(?:COMPRASTE|COMPRA|PAGASTE|PAGO|RETIRASTE|RETIRO|TRANSFERISTE|
 const _RECHAZADO = /\b(?:RECHAZAD[AO]|DECLINAD[AO]|NO (?:FUE )?(?:EXITOS[AO]|APROBAD[AO]|PROCESAD[AO])|FALLID[AO]|FONDOS INSUFICIENTES|NO SE PUDO)\b/;
 
 /** Un monto con su signo o rótulo. El grupo 1 es la cifra. */
-const _RX_MONTO = /(?:\$|\bCOP\b|\bUSD\b|\bUS\$)\s?(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)/gi;
+const _RX_MONTO = /(?:\$|\bCOP\b|\bUSD\b|\bUS\$|\bEUR\b|€)\s?(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)/gi;
 
 /** Un monto sin signo, tras "por" o "valor": "Compra por 45.900". */
 const _RX_MONTO_ROTULADO = /\b(?:POR|VALOR(?: DE)?)\s+(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?)/gi;
@@ -148,7 +148,7 @@ function _monto(n) {
 
 function _moneda(texto) {
   if (/(?:\bUSD\b|US\$|DOLARES)/.test(texto)) return 'USD';
-  if (/\b(?:EUR|EUROS)\b/.test(texto)) return 'EUR';
+  if (/\b(?:EUR|EUROS)\b|€/.test(texto)) return 'EUR';
   return null;
 }
 

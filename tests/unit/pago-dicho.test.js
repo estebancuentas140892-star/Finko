@@ -81,10 +81,8 @@ describe('en dólares o euros', () => {
     expect(uno(frase)).toMatchObject({ tipo, nombre, monto: null, moneda, montoOriginal });
   });
 
-  it('si también se dicen los pesos, valen los pesos', () => {
-    const a = uno('Hosting 10 dólares, 42 mil pesos');
-    expect(a).toMatchObject({ nombre: 'Hosting', monto: 42_000 });
-    expect(a.moneda).toBeUndefined();
+  it('si también se dicen los pesos, son los que cobraron (ADR 280)', () => {
+    expect(uno('Hosting 10 dólares, 42 mil pesos')).toMatchObject({ nombre: 'Hosting', monto: 42_000, moneda: 'USD', montoOriginal: 10 });
   });
 
   it('comprar dólares con pesos es un gasto en pesos', () => {

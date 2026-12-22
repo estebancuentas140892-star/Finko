@@ -153,10 +153,10 @@ test.describe('Lo demás que se le puede contar', () => {
     expect(st.gastos.at(-1)).toMatchObject({ compromisoId: 'f', monto: 92000 });
   });
 
-  test('un gasto en dólares pide cuánto cobraron en pesos y no se guarda antes', async ({ page }) => {
+  test('un gasto en dólares, sin saber la tasa, pide cuánto cobraron en pesos y no se guarda antes', async ({ page }) => {
     await abrir(page);
     await contar(page, 'ChatGPT US$20 con Nequi');
-    await expect(page.locator('#anotar-cuerpo')).toContainText('Son USD 20');
+    await expect(page.locator('#anotar-cuerpo')).toContainText('USD 20');
     await pie(page, 'Guardar gasto').click();
     await expect(page.locator('#anotar-monto')).toBeFocused();
     expect((await leerEstado(page)).gastos).toHaveLength(2);
@@ -166,10 +166,31 @@ test.describe('Lo demás que se le puede contar', () => {
     expect((await leerEstado(page)).gastos).toHaveLength(3);
   });
 
-  test('el mensaje del banco en dólares también pide los pesos', async ({ page }) => {
+  test('un gasto en dólares se guarda con los pesos calculados y luego con lo que cobró el banco', async ({ page }) => {
+    const USD = { tasa: 3500, fecha: HOY, fuente: 'BANREP', indirecta: false, consultada: `${HOY}T09:00:00Z` };
+    await abrir(page, { config: { nivel: 'intermedio', cotizaciones: { tasas: { USD }, catalogo: null } } });
+    await contar(page, 'Camisa 10 dólares con Nequi');
+    await expect(page.locator('#anotar-cuerpo')).toContainText('Cerca de');
+    await expect(page.locator('#anotar-cuerpo')).toContainText('USD 10, con el dólar a $3.500 de hoy');
+    await pie(page, 'Guardar gasto').click();
+    await cerrada(page);
+    let st = await guardado(page, s => s.gastos.length === 3);
+    expect(st.gastos.at(-1)).toMatchObject({ monto: 35_000, moneda: 'USD', montoOriginal: 10, tasaCambio: 3500, cobroEstimado: true });
+    await page.goto('/#gast');
+    await page.locator(`#sec-gast [data-id="${st.gastos.at(-1).id}"]:visible`).first().click();
+    await page.getByRole('button', { name: 'Poner lo que cobró el banco' }).click();
+    await page.fill('#cobro-monto', '36400');
+    await page.locator('[data-action="cobro-listo"]').click();
+    st = await guardado(page, s => s.gastos.at(-1).monto === 36_400);
+    expect(st.gastos.at(-1)).toMatchObject({ moneda: 'USD', montoOriginal: 10, montoEstimado: 35_000, cobroEstimado: null });
+    expect(st.cuentas.find(c => c.id === 'n').saldo).toBe(306_100);
+    await expect(page.getByRole('dialog')).toContainText('$3.640');
+  });
+
+  test('el mensaje del banco en dólares, sin saber la tasa, también pide los pesos', async ({ page }) => {
     await abrir(page);
     await contar(page, 'Bancolombia: Compraste USD20,00 en OPENAI con tu T.Cred *1234, el 21/12/2026 a las 20:14. Si tienes dudas, comunicate.');
-    await expect(page.locator('#anotar-cuerpo')).toContainText('Son USD 20');
+    await expect(page.locator('#anotar-cuerpo')).toContainText('USD 20');
     await expect(page.locator('#anotar-monto')).toBeVisible();
   });
 
