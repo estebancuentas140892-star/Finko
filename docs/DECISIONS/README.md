@@ -268,3 +268,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 266 | [Análisis sencillo para Principiante](266-analisis-sencillo-para-principiante.md) | Vigente (cambia el 230 D7) |
 | 267 | [Ajustes con el diseño nuevo](267-ajustes-con-el-diseno-nuevo.md) | Vigente |
 | 268 | [Regreso sin regaño: ponerse al día en un minuto](268-regreso-sin-regano.md) | Vigente (amplía el 127 D6) |
+| 269 | [Tu semana con Tino: un motivo para volver cada lunes](269-tu-semana-con-tino.md) | Vigente (modifica el 087 D1) |

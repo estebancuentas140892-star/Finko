@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-22. Última tarea cerrada: regreso sin regaño (REG.1).
+> Revisado: 2026-12-22. Última tarea cerrada: tu semana con Tino (SEM.1).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,7 +13,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7824/7824 (2026-12-22) |
+| Tests unitarios + integración | 7841/7841 (2026-12-22) |
 | Tests E2E | 998/999 (2026-12-19); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Tu semana con Tino - 2026-12-22**
+De lunes a miércoles, tres pasos: cómo te fue, lo que hiciste bien y lo que sigue ([ADR 269](DECISIONS/269-tu-semana-con-tino.md)). SW v1037.
 
 **Regreso sin regaño - 2026-12-22**
 Tras 5 días sin anotar, Tino saluda y "Ponte al día" corrige saldos y pagos ([ADR 268](DECISIONS/268-regreso-sin-regano.md)). SW v1036.
@@ -36,9 +39,6 @@ Te entró, salió y te queda, en qué se fue y hasta tres consejos de su mes ([A
 
 **Ajustes con el diseño nuevo - 2026-12-21**
 En el teléfono, Ajustes en cuatro grupos con tarjeta de nombre y nivel, Valores al día para leer y Borrar todo aparte ([ADR 267](DECISIONS/267-ajustes-con-el-diseno-nuevo.md)). SW v1031.
-
-**Ajustes, solo lo que sirve - 2026-12-21**
-Ajustes pasa a 11 filas: sin apariencia, letra, atajos ni CSV; centavos e Impuestos desde Intermedio; actualizar en Acerca de ([ADR 265](DECISIONS/265-ajustes-solo-lo-que-sirve.md)). SW v1028.
 
 ---
 

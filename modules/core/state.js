@@ -667,6 +667,14 @@ export function createInitialState() {
        */
       regresoVisto: null,
       /**
+       * "Tu semana con Tino" (SEM.1, ADR 269): el lunes de la última semana
+       * atendida, y lo que se eligió cuidar, `{ categoria, base, desde }` con
+       * lo gastado como punto de partida y su lunes. Sin bump de schema:
+       * ausentes se leen como `null`.
+       */
+      semanaVista: null,
+      semanaCuidar: null,
+      /**
        * Candado de acceso local (CFG.5a, schema v36, ADR 063). null = sin
        * candado (default). Activo: `{ hash, salt, creado }`. Es pantalla de
        * privacidad, no cifrado: `fk_v1` sigue en texto plano.

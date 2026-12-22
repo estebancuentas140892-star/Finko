@@ -900,6 +900,10 @@
                la llena y la deja [hidden] sin nada que decir. -->
           <section id="panel-primeros-pasos" class="primeros-pasos" hidden></section>
 
+          <!-- TU SEMANA (SEM.1, ADR 269): de lunes a miércoles, una vez. Solo
+               bajo 1024px: ui/semana.js la llena o la deja [hidden]. -->
+          <section id="panel-semana" class="regreso" aria-labelledby="semana-t" hidden></section>
+
           <!-- ATENCIÓN HOY (IN.8a, ADR 034 D1): lo accionable del día, justo
                debajo del hero. Cada panel se aplana (bento__cell--flat): el
                componente interno pone su propia superficie, sin doble card.
@@ -2308,6 +2312,22 @@
         <!-- Vista destino: selector "¿a cuál?" (registrar.js la llena y muestra). -->
         <div id="registrar-vista-destino" hidden></div>
       </div>
+    </div>
+  </div>
+
+  <!-- "Tu semana con Tino" (SEM.1, ADR 269): ui/semana.js pinta el cuerpo. -->
+  <div class="modal-overlay" id="modal-semana"
+       role="dialog" aria-modal="true"
+       aria-labelledby="modal-semana-title" aria-hidden="true">
+    <div class="modal modal--mas">
+      <header class="modal__header">
+        <h2 class="modal__title" id="modal-semana-title">Tu semana con Tino</h2>
+        <button class="modal__close" type="button"
+                data-action="modal-close" aria-label="Cerrar">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </header>
+      <div class="modal__body"></div>
     </div>
   </div>
 
