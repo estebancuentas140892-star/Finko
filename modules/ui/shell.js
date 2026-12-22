@@ -201,13 +201,10 @@ export function toggleTheme() {
 // ── ACTIVE NAV ──────────────────────────────────────────────────
 
 export function markActiveNav(hash) {
-  // .nav-item: sidebar + barra inferior. .mas-tile: tiles del menú "Más"
-  // v2 (NAV2.1a, ADR 040 D2), que resaltan la sección activa con el
-  // tinte de su dominio igual que el nav. .bloque-tabs__tab: las tres lentes
-  // del bloque Gastos (ADR 069) y las cuatro modalidades de Ahorro (ADR 104),
+  // .nav-item: sidebar + barra inferior. .bloque-tabs__tab: las lentes del bloque Gastos (ADR 069) y las cuatro modalidades de Ahorro (ADR 104),
   // que son navegación y ya traen data-section.
   document.querySelectorAll(
-    '.nav-item[data-section], .mas-tile[data-section], .bloque-tabs__tab[data-section]'
+    '.nav-item[data-section], .bloque-tabs__tab[data-section]'
   ).forEach(item => {
     // ADR 179 D1: una pestaña se enciende con su hash exacto (Fijos no es
     // Deudas); una fila del sidebar, con su sección (`#fijos` y `#deudas`
@@ -219,20 +216,14 @@ export function markActiveNav(hash) {
     item.setAttribute('aria-current', active ? 'page' : 'false');
   });
 
-  // El botón "Más" (barra inferior móvil) se resalta cuando el hash actual
-  // pertenece a una sección que vive dentro del menú "Más", para que el
-  // usuario nunca pierda el "estás aquí" al navegar en móvil.
-  //
-  // Ya no toma el nombre ni el ícono de esa sección (hallazgo H5 de la ficha
-  // 01, ADR 069): el único rótulo estable del menú no puede cambiar de
-  // palabra según dónde estés, o el control que abre el mapa deja de
-  // reconocerse. Quién dice el lugar: el encabezado de sección (R33), que ya
-  // es obligatorio y ya alimenta la barra superior.
-  const masBtn = document.querySelector('.nav-item[data-modal="modal-mas"]');
-  if (masBtn) {
-    const enMas = MAS_SECTIONS.has(hash);
-    masBtn.classList.toggle('active', enMas);
-    masBtn.setAttribute('aria-current', enMas ? 'page' : 'false');
+  // "Más" (barra inferior móvil, ADR 273) se enciende también en las
+  // secciones que viven adentro, para no perder el "estás aquí". No toma el
+  // nombre de esa sección (hallazgo H5 de la ficha 01, ADR 069): el lugar lo
+  // dice el encabezado (R33).
+  const masBtn = document.querySelector('.nav-item[data-section="mas"]');
+  if (masBtn && MAS_SECTIONS.has(hash)) {
+    masBtn.classList.add('active');
+    masBtn.setAttribute('aria-current', 'page');
   }
 
   // La entrada de Gastos en la barra inferior (ADR 069) se resalta en las

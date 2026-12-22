@@ -35,9 +35,9 @@ export function seccionVisible() {
 /**
  * GAS.13d (ADR 188 D4, un ojo por pestaña): Fijos y Deudas guardan el suyo;
  * sin él siguen lo que decía el de Por pagar (`compromisos`), y sin ese, el
- * flag de antes.
+ * flag de antes. Más empieza como Mis cuentas, que es la cifra que muestra.
  */
-const _PADRE = Object.freeze({ fijos: 'compromisos', deudas: 'compromisos' });
+const _PADRE = Object.freeze({ fijos: 'compromisos', deudas: 'compromisos', mas: 'tesoreria' });
 
 /**
  * La clave del ojo de Por pagar a la vista: la pestaña (`fijos`, `deudas`) o,

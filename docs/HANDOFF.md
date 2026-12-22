@@ -13,7 +13,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7886/7886 (2026-12-22) |
+| Tests unitarios + integración | 7972/7972 (2026-12-22) |
 | Tests E2E | 998/999 (2026-12-19); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Ubicarse en el teléfono - 2026-12-22**
+Más en tres grupos, buscar en todo Finko y un color por parte ([ADR 272](DECISIONS/272-un-color-para-cada-parte.md), [273](DECISIONS/273-ubicarse-mas-y-buscar.md)). SW v1042.
 
 **Primer uso - 2026-12-22**
 Tu nombre y dónde tienes tu dinero, en dos pantallas; Inicio propone una cosa por vez ([ADR 271](DECISIONS/271-primer-uso-nombre-y-donde-esta-tu-dinero.md)). SW v1041.
@@ -36,9 +39,6 @@ Un enlace sin espacios baja de renglón en Gastos y Movimientos, y la frase del 
 
 **Tu semana con Tino - 2026-12-22**
 De lunes a miércoles, tres pasos: cómo te fue, lo que hiciste bien y lo que sigue ([ADR 269](DECISIONS/269-tu-semana-con-tino.md)). SW v1037.
-
-**Regreso sin regaño - 2026-12-22**
-Tras 5 días sin anotar, Tino saluda y "Ponte al día" corrige saldos y pagos ([ADR 268](DECISIONS/268-regreso-sin-regano.md)). SW v1036.
 
 ---
 

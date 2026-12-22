@@ -5,7 +5,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { S, createInitialState } from '../../modules/core/state.js';
 import { montosOcultos, alternarMontosOcultos, seccionVisible } from '../../modules/infra/privacidad.js';
-import { estadosMas } from '../../modules/ui/menu-mas.js';
+import { lineasMas } from '../../modules/ui/menu-mas.js';
 
 describe('montosOcultos() y alternarMontosOcultos()', () => {
   beforeEach(() => {
@@ -42,9 +42,12 @@ describe('montosOcultos() y alternarMontosOcultos()', () => {
   it('el menú Más tapa cada resumen con el ojo de su sección', () => {
     S.cuentas = [{ id: 'c1', nombre: 'Nequi', banco: 'Nequi', saldo: 300_000, activa: true }];
     S.config.ocultarPorSeccion = { tesoreria: true };
-    expect(estadosMas(S, '2026-11-17').tesoreria.texto).not.toContain('300.000');
+    expect(lineasMas(S, '2026-11-17').tesoreria.total).not.toContain('300.000');
     S.config.ocultarPorSeccion = { tesoreria: false, gast: true };
-    expect(estadosMas(S, '2026-11-17').tesoreria.texto).toContain('$300.000');
+    expect(lineasMas(S, '2026-11-17').tesoreria.total).toContain('$300.000');
+    // ADR 273: el ojo de Más, si se tocó, manda en Más.
+    S.config.ocultarPorSeccion = { tesoreria: false, mas: true };
+    expect(lineasMas(S, '2026-11-17').tesoreria.total).not.toContain('300.000');
   });
 });
 

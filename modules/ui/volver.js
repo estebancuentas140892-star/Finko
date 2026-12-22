@@ -18,7 +18,7 @@
  *    "Ver todo", un número), la entrada guarda de dónde. La sección pinta
  *    "‹ {origen}" y ese control hace `history.back()`, así que el regreso
  *    también recupera la altura. Si se llegó por la navegación principal
- *    (barra, menú Más, pestañas del bloque, chips de Ahorro) no hay origen:
+ *    (barra, Más, el buscador, pestañas del bloque, chips de Ahorro) no hay origen:
  *    es un destino de primer nivel y la barra ya es la salida.
  * 3. Si la sección ya trae un volver propio que apunta al mismo origen (las
  *    hijas de Ahorro), no se agrega otro: el propio pasa a volver atrás.
@@ -59,6 +59,7 @@ export const NOMBRE_SECCION = {
   inversion: 'Inversión',
   analisis: 'Análisis',
   config: 'Ajustes',
+  mas: 'Más',
 };
 
 /**
@@ -66,7 +67,7 @@ export const NOMBRE_SECCION = {
  * también, para que volver no se cuente como ir.
  */
 export const RAIZ_NAVEGACION = [
-  '#sidebar', '#modal-mas', '.bloque-tabs', '.section__volver',
+  '#sidebar', '#sec-mas', '#modal-buscar', '.bloque-tabs', '.section__volver',
 ].join(', ');
 
 /** Cuánto vale un toque como causa de la navegación que le sigue. */

@@ -710,7 +710,8 @@ test.describe('Ocultar/mostrar el dinero disponible (IN.2)', () => {
     // anatomia con la lista de obligaciones. Su casa es Movimientos, que sigue a
     // un toque desde "Mas".
     await expect(page.locator('#panel-actividad-reciente')).toHaveCount(0);
-    await expect(page.locator('.mas-tile[href="#movimientos"]')).toHaveCount(1);
+    await page.evaluate(() => { window.location.hash = '#mas'; });
+    await expect(page.locator('#sec-mas .mas-parte[href="#movimientos"]')).toHaveCount(1);
   });
 
   test('escritorio: Inicio avisa y no resume: sin Accesos rápidos, sin Actividad reciente y sin Resumen semanal (DSK.1a, ADR 070 D2 y D10)', async ({ page }) => {

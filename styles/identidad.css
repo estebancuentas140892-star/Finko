@@ -2732,49 +2732,6 @@ body:not(.light-theme) .cov__fill {
    ADR 134: Consultar del adulto en el teléfono (tablero "rediseño3")
    ════════════════════════════════════════════════════════════ */
 
-/* D1: la hoja Más. Rótulos en frase; cada destino con su estado debajo del
-   nombre y una flecha a la derecha. La teja ocupa las dos líneas. */
-/* ORI.1e (ADR 215 D1): cada grupo dice su regla a la derecha ("se llena
-   solo", "aquí anotas") y, sin datos, la línea de un destino es su
-   propósito: puede tomar dos renglones. */
-.mas-sheet__group-label { display: flex; align-items: baseline; justify-content: space-between; gap: var(--fk-space-2); }
-.mas-sheet__group-nota { font-size: var(--fk-text-xs); font-weight: var(--fk-font-regular); color: var(--fk-text-muted); }
-.mas-sheet__grid > .mas-tile .mas-tile__estado--proposito { white-space: normal; text-wrap: pretty; }
-/* Con dos renglones la hoja sigue bajo su techo de 444 px (R83): menos aire
-   entre los grupos (antes 16). */
-.mas-sheet__grid { margin-bottom: var(--fk-space-2); }
-.mas-sheet__group-label {
-  font-size: var(--fk-text-sm);
-  font-weight: var(--fk-font-semibold);
-  text-transform: none;
-  letter-spacing: 0;
-  color: var(--fk-text-secondary);
-}
-.mas-sheet__grid > .mas-tile,
-.mas-sheet__footer .mas-tile--full {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  column-gap: var(--fk-space-3);
-  row-gap: 0;
-  align-content: center;
-  padding-block: 3px; /* dos líneas sin pasar el techo de la hoja (R83); 3 desde ORI.1e, con el propósito de cada destino */
-}
-.mas-sheet__grid > .mas-tile .mas-tile__teja,
-.mas-sheet__footer .mas-tile--full .mas-tile__teja { grid-column: 1; grid-row: 1 / span 2; align-self: center; }
-.mas-sheet__grid > .mas-tile .mas-tile__label,
-.mas-sheet__footer .mas-tile--full .mas-tile__label { grid-column: 2; font-size: var(--fk-text-base); line-height: 1.25; font-weight: var(--fk-font-semibold); color: var(--fk-text-primary); }
-.mas-sheet__grid > .mas-tile .mas-tile__estado,
-.mas-sheet__footer .mas-tile--full .mas-tile__estado { grid-column: 2; text-align: left; font-size: var(--fk-text-xs); color: var(--fk-text-secondary); }
-.mas-sheet__grid > .mas-tile:has(.mas-tile__estado[hidden]) .mas-tile__label,
-.mas-sheet__footer .mas-tile--full:has(.mas-tile__estado[hidden]) .mas-tile__label { grid-row: 1 / span 2; align-self: center; }
-.mas-tile__ir { grid-column: 3; grid-row: 1 / span 2; align-self: center; width: 18px; height: 18px; color: var(--fk-text-muted); }
-/* A 320 la línea de Ajustes necesita el ancho de la flecha (ADR 108 D4): al
-   lado está el botón del tema. */
-@media (max-width: 359px) {
-  .mas-sheet__footer .mas-tile__ir { display: none; }
-  .mas-sheet__footer .mas-tile--full { grid-template-columns: auto minmax(0, 1fr); }
-}
-
 /* D3: lo que sale es un punto en el color de Por pagar, lo que entra un aro
    (DIS.11 C6); la leyenda lo dice así, con el día vencido y hoy. */
 .cal-dot--fijo,

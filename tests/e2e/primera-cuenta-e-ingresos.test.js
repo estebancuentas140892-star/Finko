@@ -21,7 +21,7 @@ import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
 const CREADA = '2026-01-01T00:00:00.000Z';
 const CUENTA = { id: 'c1', nombre: 'Bancolombia Ahorros', banco: 'Bancolombia', tipo: 'Ahorros', saldo: 2_400_000, activa: true, fechaCreacion: CREADA };
 
-test.describe('ADR 227 D1: el "+" de Mis cuentas también agrega ingresos', () => {
+test.describe('ADR 227 D1: el botón central en Mis cuentas también agrega ingresos', () => {
   test.use({ viewport: { width: 393, height: 873 }, hasTouch: true });
 
   for (const [fila, modal] of [['Un ingreso', '#modal-ingreso-puntual'], ['Un ingreso que se repite', '#modal-ingreso']]) {
@@ -33,7 +33,8 @@ test.describe('ADR 227 D1: el "+" de Mis cuentas también agrega ingresos', () =
       const mas = page.locator('#sec-tesoreria > .section__header > .btn-primary');
       await expect(mas).toHaveAttribute('aria-label', 'Agregar una cuenta o un ingreso');
       await expect(page.locator('.nav-item--registrar')).toHaveAttribute('aria-label', 'Agregar una cuenta o un ingreso');
-      await mas.click();
+      await expect(mas).toBeHidden();
+      await page.locator('.nav-item--registrar').click();
 
       const hoja = page.locator('#modal-agregar-cuenta[data-open]');
       await expect(hoja.locator('#agregar-entra')).toHaveText('Dinero que entra');
@@ -55,7 +56,7 @@ test.describe('ADR 227 D1: nada se sale a 320 px con la letra al 130 %', () => {
     });
     await page.goto('/#tesoreria');
     await expect(page.locator('#sec-tesoreria.active')).toBeVisible({ timeout: 10_000 });
-    await page.locator('#sec-tesoreria > .section__header > .btn-primary').click();
+    await page.locator('.nav-item--registrar').click();
     const hoja = page.locator('#modal-agregar-cuenta[data-open]');
     await expect(hoja.locator('#agregar-entra')).toBeVisible();
     const sobra = await hoja.locator('.modal__body').evaluate(el => el.scrollWidth - el.clientWidth);
@@ -88,7 +89,7 @@ test.describe('ADR 227 D4: las tejas en grupos caben a 320 px con la letra al 13
       document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '20.8px'; });
     });
     await page.goto('/#tesoreria');
-    await page.locator('#sec-tesoreria > .section__header > .btn-primary').click({ timeout: 10_000 });
+    await page.locator('.nav-item--registrar').click({ timeout: 10_000 });
     await page.locator('#modal-agregar-cuenta[data-open] .agregar-cuenta__titulo').getByText('Un ingreso que se repite', { exact: true }).click();
     const form = page.locator('#modal-ingreso[data-open] #form-ingreso');
     await expect(form.locator('.ingreso-tejas__grupo')).toHaveCount(3);

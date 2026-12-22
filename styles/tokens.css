@@ -281,19 +281,45 @@
   --fk-pz-aviso:         #4a3c0e;
   --fk-pz-bien:          #1f3a32;
   --fk-pz-bien-icono:    #8fe3bd;
-  --fk-pz-fecha:         #39427f;
-  --fk-pz-fecha-dia:     #dce1fb;   /* el día con pago, sobre dinero */
-  --fk-pz-fondo:         #0f6b4a;
-  --fk-pz-fondo-icono:   #8fe3bd;
+  --fk-pz-fecha-dia:     #dcf4fd;   /* el día con pago, sobre dinero */
   --fk-pz-entra:         #1f4a3c;
   --fk-pz-efectivo:      #15803d;   /* la teja del efectivo */
-  --fk-pz-deben:         #7a2a62;
-  --fk-pz-cuentas:       #234c8a;
-  --fk-pz-cuentas-barra: #a9c6fb;
-  --fk-pz-inversion:     #0f5650;
-  --fk-pz-deuda:         #6f2438;
   --fk-pz-limite:        #f3b740;
   --fk-pz-limite-paso:   #ff8a93;
+
+  /* ── UN COLOR PARA CADA PARTE (ADR 272) ─────────────────────────
+     Dice a qué parte de Finko pertenece algo, en cualquier pantalla, y
+     nunca va solo: siempre con su nombre o su ícono. `-fuerte` es para el
+     ícono y la figura. El rojo sigue siendo solo de lo vencido. */
+  --fk-parte-gast: #733f00;   /* durazno */
+  --fk-parte-gast-fuerte: #f49938;
+  --fk-parte-fijos: #026c86;   /* cielo */
+  --fk-parte-fijos-fuerte: #b9f2ff;
+  --fk-parte-deudas: #682337;   /* rosado */
+  --fk-parte-deudas-fuerte: #feb7b9;
+  --fk-parte-presupuesto: #6a6908;   /* amarillo */
+  --fk-parte-presupuesto-fuerte: #f5dd4b;
+  --fk-parte-fondo: #057350;   /* verde */
+  --fk-parte-fondo-fuerte: #9dfda1;
+  --fk-parte-apartados: #182e00;   /* oliva */
+  --fk-parte-apartados-fuerte: #a5bc74;
+  --fk-parte-metas: #3e104a;   /* morado */
+  --fk-parte-metas-fuerte: #c090d5;
+  --fk-parte-inversion: #00454a;   /* turquesa */
+  --fk-parte-inversion-fuerte: #43e0cc;
+  --fk-parte-tesoreria: #11186e;   /* azul */
+  --fk-parte-tesoreria-fuerte: #7392f6;
+  --fk-parte-movimientos: #4a3607;   /* café */
+  --fk-parte-movimientos-fuerte: #be8d68;
+  --fk-parte-personales: #76257b;   /* fucsia */
+  --fk-parte-personales-fuerte: #f299fd;
+  --fk-parte-agenda: #495bad;   /* lila */
+  --fk-parte-agenda-fuerte: #d6ceff;
+  --fk-parte-analisis: #4d5256;   /* gris azul */
+  --fk-parte-analisis-fuerte: #a8b4c5;
+  --fk-parte-config: #22211f;   /* arena */
+  --fk-parte-config-fuerte: #f6edd7;
+  --fk-parte-sobre: #0d1211;   /* el ícono sobre el fuerte */
 
   /* Las formas: dos esquinas opuestas grandes y dos chicas. */
   --fk-forma-pieza:    44px 14px 44px 14px;

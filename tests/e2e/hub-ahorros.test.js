@@ -48,33 +48,18 @@ async function seedConAhorros(page) {
 test.describe('Ahorro en el teléfono (AH.7a, ADR 212)', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test('el menú Más queda en dos rótulos que sí excluyen (ADR 069)', async ({ page }) => {
+  test('Más tiene tres grupos con nombre y siete lugares (ADR 273 D2)', async ({ page }) => {
     await seedVacio(page);
     await page.goto('/#dash');
     await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
 
-    await page.click('.nav-item[data-modal="modal-mas"]');
-    await expect(page.locator('#modal-mas[data-open]')).toHaveCount(1);
-
-    // "Gestión del dinero" cubría las 15 secciones de una app de finanzas, así
-    // que no reducía nada (hallazgo H7). Lo reemplazan dos rótulos que sí
-    // dejan secciones fuera.
-    // ORI.1e (ADR 215 D1): cada rótulo lleva su regla en una nota aparte.
-    const grupos = await page.$$eval('#modal-mas .mas-sheet__group-label', els =>
-      els.map(e => e.firstChild.textContent.trim()));
-    expect(grupos).toEqual(['Consultar', 'Tu dinero']);
-    const notas = await page.$$eval('#modal-mas .mas-sheet__group-nota', els =>
-      els.map(e => e.textContent.trim()));
-    expect(notas).toEqual(['se llena solo', 'aquí anotas']);
-
-    // Deudas y Límites salen de la hoja: son lentes del bloque Gastos. Ahorro
-    // ya se había ido a la barra inferior (AH.7a, ADR 065 D2).
-    const labels = await page.$$eval('#modal-mas .mas-tile__label', els =>
-      els.map(e => e.textContent.trim()));
-    expect(labels).toEqual([
-      'Calendario', 'Movimientos', 'Análisis',
-      'Mis cuentas', 'Me deben',
-      'Ajustes',
+    await page.click('.nav-item[data-section="mas"]');
+    const mas = page.locator('#sec-mas.active');
+    await expect(mas).toBeVisible();
+    await expect(mas.locator('h2')).toHaveText(['Tu dinero', 'Tus fechas y tu resumen', 'Tú y Finko']);
+    // Deudas, Límites y Ahorro no se repiten: están en la barra (ADR 065, 069).
+    await expect(mas.locator('.mas-parte__nombre, .mas-renglon__nombre')).toHaveText([
+      'Mis cuentas', 'Movimientos', 'Me deben', 'Calendario', 'Análisis', 'Guardar una copia', 'Ajustes',
     ]);
   });
 
@@ -83,7 +68,7 @@ test.describe('Ahorro en el teléfono (AH.7a, ADR 212)', () => {
     await page.goto('/#dash');
     await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
 
-    await expect(page.locator('#modal-mas a[href="#ahorro"]')).toHaveCount(0);
+    await expect(page.locator('#sec-mas a[href="#ahorro"]')).toHaveCount(0);
     await page.click('.nav-item--mobile-only[data-section="ahorro"]');
 
     await expect(page.locator('#sec-fondo.active')).toBeVisible();
@@ -92,37 +77,27 @@ test.describe('Ahorro en el teléfono (AH.7a, ADR 212)', () => {
     await expect(page.locator('#sec-ahorro')).toHaveCount(0);
   });
 
-  test('el tile "Calendario" abre la sección y cierra la hoja (AH.7a)', async ({ page }) => {
+  test('Calendario se abre desde Más y Atrás vuelve a Más (AH.7a, ADR 273 D2)', async ({ page }) => {
     await seedVacio(page);
-    await page.goto('/#dash');
-    await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
-
-    await page.click('.nav-item[data-modal="modal-mas"]');
-    await page.click('#modal-mas a[href="#agenda"]');
-
-    await expect(page.locator('#modal-mas[data-open]')).toHaveCount(0);
+    await page.goto('/#mas');
+    await page.locator('#sec-mas.active a[href="#agenda"]').click({ timeout: 10_000 });
     await expect(page.locator('#sec-agenda.active')).toBeVisible();
+
+    await page.goBack();
+    await expect(page.locator('#sec-mas.active')).toBeVisible();
   });
 
-  test('la hoja marca la sección activa y el botón de tema alterna sin cerrarla (NAV2.1a, ADR 040 D2/D3)', async ({ page }) => {
+  test('el botón de tema de Más alterna y dice su estado (NAV2.1a, ADR 040 D3, ADR 273 D2)', async ({ page }) => {
     await seedVacio(page);
-    await page.goto('/#analisis');
-    await page.waitForSelector('#sec-analisis.active', { timeout: 10_000 });
-
-    await page.click('.nav-item[data-modal="modal-mas"]');
-
-    // El tile de la sección actual queda resaltado con aria-current.
-    await expect(page.locator('#modal-mas .mas-tile[aria-current="page"] .mas-tile__label'))
-      .toHaveText('Análisis');
-
-    // El botón de tema alterna a claro, refleja el estado y NO cierra la hoja.
-    await page.click('#modal-mas .mas-sheet__theme');
+    await page.goto('/#mas');
+    const tema = page.locator('#sec-mas.active .section__tema');
+    await tema.click({ timeout: 10_000 });
     await expect(page.locator('body')).toHaveClass(/light-theme/);
-    await expect(page.locator('#modal-mas .mas-sheet__theme')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('#modal-mas[data-open]')).toHaveCount(1);
+    await expect(tema).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#sec-mas.active')).toBeVisible();
 
     // Vuelta a oscuro para no filtrar estado a otros tests.
-    await page.click('#modal-mas .mas-sheet__theme');
+    await tema.click();
     await expect(page.locator('body')).not.toHaveClass(/light-theme/);
   });
 
@@ -151,7 +126,7 @@ test.describe('Ahorro en el teléfono (AH.7a, ADR 212)', () => {
     await page.waitForSelector('#sec-fondo.active', { timeout: 10_000 });
 
     const ahorroBtn = page.locator('.nav-item--mobile-only[data-section="ahorro"]');
-    const masBtn = page.locator('.nav-item[data-modal="modal-mas"]');
+    const masBtn = page.locator('.nav-item[data-section="mas"]');
     await expect(ahorroBtn).toHaveClass(/active/);
     await expect(masBtn).not.toHaveClass(/active/);
     await expect(masBtn.locator('.nav-item__label')).toHaveText('Más');
@@ -175,7 +150,7 @@ test.describe('Ahorro en el teléfono (AH.7a, ADR 212)', () => {
     await page.goto('/#agenda');
     await page.waitForSelector('#sec-agenda.active', { timeout: 10_000 });
 
-    const masBtn = page.locator('.nav-item[data-modal="modal-mas"]');
+    const masBtn = page.locator('.nav-item[data-section="mas"]');
     await expect(masBtn).toHaveClass(/active/);
     await expect(masBtn.locator('.nav-item__label')).toHaveText('Más');
 
@@ -183,7 +158,7 @@ test.describe('Ahorro en el teléfono (AH.7a, ADR 212)', () => {
     await page.waitForSelector('#sec-analisis.active', { timeout: 5_000 });
     await expect(masBtn).toHaveClass(/active/);
     await expect(masBtn.locator('.nav-item__label')).toHaveText('Más');
-    await expect(masBtn).toHaveAttribute('aria-label', 'Mas opciones');
+    await expect(masBtn).toHaveAttribute('href', '#mas');
   });
 
   // Ficha 04 (ADR 069 D7): dentro de Ahorro no se podía ir de lado. De Metas
@@ -246,50 +221,23 @@ test.describe('Ahorro en el teléfono (AH.7a, ADR 212)', () => {
     await expect(page.locator('#sec-apartados.active')).toBeVisible();
   });
 
-  // Ficha 03 (ADR 069 D6): R83, "Más" no scrollea. El techo son 444 px (60%
-  // de 740, el alto útil más corto de los cuatro dispositivos de referencia) y
-  // es UN solo número para todos los anchos, no uno por dispositivo. Este test
-  // es la compuerta de esa regla: si una teja nueva rompe el techo, la teja no
-  // es el problema, es la señal de que algo ya no pertenece a la hoja.
-  test('la hoja "Más" cabe entera bajo el techo de 444 px y no scrollea (R83)', async ({ page }) => {
-    await seedVacio(page);
-    await page.setViewportSize({ width: 360, height: 740 });
-    await page.goto('/#dash');
-    await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
-
-    await page.click('.nav-item[data-modal="modal-mas"]');
-    await expect(page.locator('#modal-mas[data-open]')).toHaveCount(1);
-
-    const medida = await page.$eval('#modal-mas .modal--sheet', (hoja) => ({
-      alto:    Math.round(hoja.getBoundingClientRect().height),
-      scrollH: hoja.scrollHeight,
-      clientH: hoja.clientHeight,
-    }));
-
-    expect(medida.alto).toBeLessThanOrEqual(444);
-    expect(medida.scrollH).toBeLessThanOrEqual(medida.clientH + 1);
-  });
-
-  // ADR 108 D4: Ajustes dice qué guarda, debajo de su nombre. A la derecha la
-  // línea empujaba el botón del tema fuera de la pantalla a 320.
-  test('a 320 Ajustes muestra su línea y el botón del tema sigue a la vista (ADR 108 D4)', async ({ page }) => {
+  // ADR 273 D2: Más es una pantalla y se desplaza (supera el techo de 444 px
+  // del ADR 069 D6). Lo que no puede pasar es que algo se corte o se salga.
+  test('a 320 las líneas de Más se leen enteras y el botón del tema sigue a la vista (ADR 273 D2)', async ({ page }) => {
     await seedVacio(page);
     await page.setViewportSize({ width: 320, height: 640 });
-    await page.goto('/#dash');
-    await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
+    await page.goto('/#mas');
+    await expect(page.locator('#sec-mas.active .mas-renglon[href="#config"] .mas-parte__linea'))
+      .toHaveText(/^Nivel .+, avisos, familia y datos$/, { timeout: 10_000 });
 
-    await page.click('.nav-item[data-modal="modal-mas"]');
-    const ajustes = page.locator('#modal-mas .mas-tile[data-section="config"]');
-    await expect(ajustes.locator('.mas-tile__estado')).toHaveText('Perfil, Familia, nube y datos');
-    await expect(ajustes).toHaveAttribute('aria-label', 'Ajustes, Perfil, Familia, nube y datos');
-
-    const medida = await page.evaluate(() => {
-      const tema = document.querySelector('#modal-mas .mas-sheet__theme').getBoundingClientRect();
-      const linea = document.querySelector('#modal-mas .mas-tile[data-section="config"] .mas-tile__estado');
-      return { temaDerecha: tema.right, ancho: window.innerWidth, cortada: linea.scrollWidth > linea.clientWidth + 1 };
-    });
-    expect(medida.temaDerecha).toBeLessThanOrEqual(medida.ancho);
-    expect(medida.cortada).toBe(false);
+    const medida = await page.evaluate(() => ({
+      temaDerecha: document.querySelector('#sec-mas .section__tema').getBoundingClientRect().right,
+      cortadas: [...document.querySelectorAll('#sec-mas .mas-parte__linea')].filter(l => l.scrollWidth > l.clientWidth + 1).length,
+      pagina: document.documentElement.scrollWidth,
+    }));
+    expect(medida.temaDerecha).toBeLessThanOrEqual(320);
+    expect(medida.cortadas).toBe(0);
+    expect(medida.pagina).toBeLessThanOrEqual(320);
   });
 
   test('el bloque Gastos enseña sus cuatro lentes y su estado (ADR 069, ADR 179 D1)', async ({ page }) => {
@@ -348,7 +296,7 @@ test.describe('Ahorro en el teléfono (AH.7a, ADR 212)', () => {
     await expect(page.locator('#sec-compromisos .bloque-tabs__tab[data-section="fijos"]')).toHaveClass(/active/);
     await expect(page.locator('#sec-compromisos .bloque-tabs__tab[data-section="deudas"]')).not.toHaveClass(/active/);
     await expect(page.locator('.nav-item[data-section="gast"]')).toHaveClass(/nav-item--bloque-activo/);
-    await expect(page.locator('.nav-item[data-modal="modal-mas"]')).not.toHaveClass(/active/);
+    await expect(page.locator('.nav-item[data-section="mas"]')).not.toHaveClass(/active/);
   });
 });
 

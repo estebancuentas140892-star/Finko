@@ -149,7 +149,7 @@ function _limpiar() {
 function _verPrefiltrado(payload = {}) {
   ponerFiltrosMovimientos(filtrosDeLlegada(payload, hoy()));
   const campo = document.getElementById('movimientos-buscar');
-  if (campo) campo.value = '';
+  if (campo) campo.value = filtrosMovimientos().texto;
   if ((location.hash.slice(1) || 'dash') !== 'movimientos') {
     location.hash = '#movimientos';
   }

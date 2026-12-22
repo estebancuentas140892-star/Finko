@@ -41,10 +41,10 @@ test.describe('MCD.1a - la vista de Mis cuentas (ADR 210 D1)', () => {
     await expect(page.locator('#sec-tesoreria.active')).toBeVisible({ timeout: 10_000 });
 
     const cab = page.locator('#sec-tesoreria > .section__header');
-    await expect(cab.locator('.section__linea')).toBeVisible();
-    await expect(cab.locator('.section__linea')).toHaveText('Dónde está tu dinero y de dónde viene');
-    await expect(cab.locator('[data-action="nueva-cuenta"]')).toBeVisible();
-    await expect(cab.locator('[data-action="nueva-cuenta"] .btn__texto')).toBeHidden();
+    // ADR 273 D3: la frase vive en el (?) y agregar, en el botón central.
+    await expect(cab.locator('.section__linea')).toBeHidden();
+    await expect(cab.locator('[data-action="nueva-cuenta"]')).toBeHidden();
+    await expect(page.locator('.nav-item--registrar')).toHaveAttribute('aria-label', 'Agregar una cuenta o un ingreso');
 
     await expect(page.locator('.hero-tesoreria__parte')).toHaveText([/Bancos y billeteras\s*\$3\.080\.000/, /Efectivo\s*\$95\.000/]);
     await expect(page.locator('.tesoreria-sec--cuentas .tesoreria-sec__s')).toHaveText('Suman a tu dinero');
@@ -122,7 +122,8 @@ test.describe('MCD.1a - la vista de Mis cuentas (ADR 210 D1)', () => {
     await expect(page.locator('.cuentas-vacio .vacio-corto__titulo')).toHaveText('Empieza por dónde tienes tu dinero');
     await expect(page.locator('#lista-tesoreria > .empty-state')).toBeHidden();
     await expect(page.locator('#sec-tesoreria > .section__header > .btn-primary')).toBeHidden();
-    await expect(page.locator('#sec-tesoreria > .section__header > .section__ojo')).toBeHidden();
+    // ADR 273 D3: el ojo va siempre en el encabezado, también sin cuentas.
+    await expect(page.locator('#sec-tesoreria > .section__header > .section__ojo')).toBeVisible();
     await expect(page.locator('.tesoreria-sec--cuentas')).toBeHidden();
 
     await page.locator('.cuentas-vacio [data-tipo="ahorros"]').click();
@@ -243,7 +244,7 @@ test.describe('MCD.1c - agregar una cuenta en papel (ADR 210 D3 a D5)', () => {
   test('ahorros: el papel crece, el 4x1000 con lo que significa y, al guardar, "Guardaste" y la fila "Nueva"', async ({ page }) => {
     await sembrar(page, ESTADO());
     await page.goto('/#tesoreria');
-    await page.locator('#sec-tesoreria > .section__header > .btn-primary').click({ timeout: 10_000 });
+    await page.locator('.nav-item--registrar').click({ timeout: 10_000 });
     const hoja = page.locator('#modal-agregar-cuenta[data-open]');
     await expect(hoja.locator('.modal__title')).toHaveText('Agregar');
     await expect(hoja.locator('.limite-pasos__paso')).toHaveCount(0);
@@ -284,7 +285,7 @@ test.describe('MCD.1c - agregar una cuenta en papel (ADR 210 D3 a D5)', () => {
     e.cuentas = e.cuentas.filter(c => c.banco !== 'Efectivo');
     await sembrar(page, e);
     await page.goto('/#tesoreria');
-    await page.locator('#sec-tesoreria > .section__header > .btn-primary').click({ timeout: 10_000 });
+    await page.locator('.nav-item--registrar').click({ timeout: 10_000 });
     await page.locator('#modal-agregar-cuenta[data-open] [data-tipo="efectivo"]').click();
     const form = page.locator('#modal-cuenta[data-open] #form-cuenta');
     await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cuánto efectivo tienes hoy?');
@@ -309,7 +310,7 @@ test.describe('MCD.1d - la cuota de manejo y los datos para recibir en el papel 
   const hastaElPapel = async (page) => {
     await sembrar(page, ESTADO());
     await page.goto('/#tesoreria');
-    await page.locator('#sec-tesoreria > .section__header > .btn-primary').click({ timeout: 10_000 });
+    await page.locator('.nav-item--registrar').click({ timeout: 10_000 });
     const hoja = page.locator('#modal-agregar-cuenta[data-open]');
     await hoja.locator('[data-tipo="ahorros"]').click();
     await hoja.locator('[data-banco="Banco de Bogotá"]').click();
@@ -396,7 +397,7 @@ test.describe('MCD.1e - la tarjeta de crédito en su papel (ADR 210 D7)', () => 
   test('agregarla: el cupo primero, lo que debes con el medidor, la cuota y su día, y "Guardar tarjeta"', async ({ page }) => {
     await sembrar(page, ESTADO());
     await page.goto('/#tesoreria');
-    await page.locator('#sec-tesoreria > .section__header > .btn-primary').click({ timeout: 10_000 });
+    await page.locator('.nav-item--registrar').click({ timeout: 10_000 });
     const hoja = page.locator('#modal-agregar-cuenta[data-open]');
     await hoja.locator('[data-tipo="tarjeta"]').click();
     await hoja.locator('[data-banco="Davivienda"]').click();
@@ -476,7 +477,8 @@ test.describe('MCD.1f - la vista de Me deben (ADR 210 D8 y D9)', () => {
     await expect(page.locator('#sec-personales.active')).toBeVisible({ timeout: 10_000 });
     const cab = page.locator('#sec-personales > .section__header');
     await expect(cab.locator('.section__linea')).toHaveText('Dinero que prestaste y te van a devolver');
-    await expect(cab.locator('[data-action="nuevo-personal"]')).toBeVisible();
+    // ADR 273 D3: registrar es el botón central.
+    await expect(cab.locator('[data-action="nuevo-personal"]')).toBeHidden();
 
     await expect(page.locator('.medeben-total__cifra')).toHaveText('$550.000');
     await expect(page.locator('.medeben-total__quienes')).toContainText('2 personas te deben');
@@ -590,7 +592,7 @@ test.describe('MCD.1h - registrar un préstamo en el vale (ADR 210 D11)', () => 
   test('a quién (con sus fichas), cuánto, de dónde salió y el vale completo con su talón', async ({ page }) => {
     await sembrar(page, ESTADO_MD());
     await page.goto('/#personales');
-    await page.locator('#sec-personales > .section__header [data-action="nuevo-personal"]').click({ timeout: 10_000 });
+    await page.locator('.nav-item--registrar').click({ timeout: 10_000 });
     const form = page.locator('#modal-personal[data-open] #form-personal');
     await expect(form.locator('[data-papel-hoja] .factura__tipo')).toHaveText('Préstamo');
     await expect(form.locator('.pers-ficha')).toHaveText(['AGAndrés Gómez', 'TMTía Marta', 'LLaura']);
@@ -625,7 +627,7 @@ test.describe('MCD.1h - registrar un préstamo en el vale (ADR 210 D11)', () => 
   test('"No salió de una cuenta": solo seguimiento, no mueve saldos', async ({ page }) => {
     await sembrar(page, ESTADO_MD());
     await page.goto('/#personales');
-    await page.locator('#sec-personales > .section__header [data-action="nuevo-personal"]').click({ timeout: 10_000 });
+    await page.locator('.nav-item--registrar').click({ timeout: 10_000 });
     const form = page.locator('#modal-personal[data-open] #form-personal');
     await form.locator('[name="persona"]').fill('Sebas');
     await form.locator('[data-preguntas-seguir]:visible').click();

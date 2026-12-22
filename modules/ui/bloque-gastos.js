@@ -25,7 +25,7 @@ import { registrarRender, renderAll, SALDO_MASCARA_CUENTA } from '../infra/rende
 import { registrarAccion } from './actions.js';
 import { htmlBotonAyuda } from './orientacion.js';
 import { abrirModal, cerrarModal } from './modales.js';
-import { mesBloque, primerMesFinko, rangoMesBloque } from '../infra/mes-bloque.js';
+import { mesBloque, primerMesFinko } from '../infra/mes-bloque.js';
 import {
   RESUMEN_DE_LA_LENTE, finDeVentana, moverVentana, mesesDeLaVentana,
   htmlGraficaResumen, htmlCuerpoDiaADia, htmlCuerpoLimites, htmlCuerpoFijos, htmlCuerpoDeudas, familiaDeFijo,
@@ -125,8 +125,8 @@ export function htmlBloqueGastos() {
         <span class="cat-teja bloque-gastos__teja" data-dom="gastos" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-gastos"/></svg></span>
         <p class="bloque-gastos__titulo">Gastos</p>
         ${htmlBotonAyuda('bloque-gastos__ayuda')}
-        <button type="button" class="bloque-gastos__lupa" data-action="bloque-buscar"
-                aria-label="Buscar en Movimientos"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
+        <button type="button" class="bloque-gastos__lupa" data-action="buscar-abrir"
+                aria-haspopup="dialog" aria-label="Buscar en Finko"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
         <button type="button" class="bloque-gastos__ojo" data-action="bloque-saldo-visibilidad"
                 aria-pressed="false" aria-label="Ocultar tus saldos"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button>
       </div>
@@ -573,21 +573,6 @@ export function irAMesDelBloque(anio, mes) {
   if (delta !== 0) navegarMesGastos(delta);
 }
 
-/**
- * Va a Movimientos sin filtros y pone el foco en la búsqueda. La lupa del
- * bloque y la de Inicio comparten esta salida (ADR 098 D5). El foco espera a
- * que Movimientos pinte su barra: `movimientos:ver` la repinta en un timeout.
- */
-export function irABuscar(el) {
-  // GAS.13d (ADR 188 D4): desde la cabecera de Gastos, con el apartado de la
-  // pestaña y el mes a la vista; desde Inicio, sin filtros.
-  const enBloque = Boolean(el?.closest?.('[id^="tabs-"]'));
-  const lente = enBloque ? lenteDeLaHoja(el) : null;
-  const dominio = { gast: 'gastos', fijos: 'fijos', deudas: 'deudas', presupuesto: 'gastos' }[lente] ?? null;
-  EventBus.emit('movimientos:ver', dominio ? { dominio, ...rangoMesBloque() } : {});
-  setTimeout(() => document.getElementById('movimientos-buscar')?.focus(), 60);
-}
-
 // ── INIT ─────────────────────────────────────────────────────────
 
 /**
@@ -600,11 +585,6 @@ export function initBloqueGastos() {
     const slot = document.getElementById(`tabs-${hash}`);
     if (slot) slot.innerHTML = htmlBloqueGastos();
   }
-
-  // La lupa busca en todo el historial: Movimientos con los filtros limpios y
-  // el foco en el campo de búsqueda. Va por EventBus (ADN 10), igual que la
-  // salida de un tope de Límites.
-  registrarAccion('bloque-buscar', irABuscar);
 
   // El reloj manda sobre las tres lentes (G4), así que repinta todo: cada
   // dominio decide con `renderSmart` si le toca. Delega en navegarMesGastos

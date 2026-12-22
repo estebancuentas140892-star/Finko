@@ -135,18 +135,20 @@ test.describe('el (?) en las pantallas de Más (ORI.1a)', () => {
     await expect(page.locator('#modal-para-que[data-open] #para-que-titulo')).toHaveText('¿Para qué sirve Me deben?');
   });
 
-  test('Mis cuentas con datos: el (?), el ojo y el + en una fila, sin tapar el título', async ({ page }) => {
+  test('Mis cuentas con datos: el (?), la lupa y el ojo en una fila, sin tapar el título (ADR 273 D3)', async ({ page }) => {
     await sembrar(page, CON_DATOS);
     await page.goto('/#tesoreria');
     await expect(page.locator('#sec-tesoreria.active')).toBeVisible({ timeout: 10_000 });
     await despejar(page);
     const caja = async (sel) => page.locator(`#sec-tesoreria > .section__header ${sel}`).boundingBox();
-    const [titulo, ayuda, ojo, mas] = await Promise.all(['.section__title', '.section__ayuda', '.section__ojo', '.btn-primary'].map(caja));
+    const [titulo, ayuda, lupa, ojo] = await Promise.all(['.section__title', '.section__ayuda', '.section__lupa', '.section__ojo'].map(caja));
     expect(ayuda.y).toBeCloseTo(ojo.y, 0);
-    expect(ojo.y).toBeCloseTo(mas.y, 0);
+    expect(ojo.y).toBeCloseTo(lupa.y, 0);
     expect(titulo.x + titulo.width).toBeLessThanOrEqual(ayuda.x);
-    expect(ayuda.x + ayuda.width).toBeLessThan(ojo.x);
-    expect(ojo.x + ojo.width).toBeLessThan(mas.x);
+    expect(ayuda.x + ayuda.width).toBeLessThanOrEqual(lupa.x);
+    expect(lupa.x + lupa.width).toBeLessThanOrEqual(ojo.x);
+    // Agregar es el botón central de la barra.
+    await expect(page.locator('#sec-tesoreria > .section__header > .btn-primary')).toBeHidden();
   });
 });
 
@@ -561,40 +563,33 @@ test.describe('escritorio no cambia en los formularios (ORI.1d)', () => {
 
 const abrirMas = async (page) => {
   await despejar(page);
-  await page.locator('.nav-item[data-modal="modal-mas"]').click();
-  await expect(page.locator('#modal-mas[data-open]')).toHaveCount(1);
+  await page.locator('.nav-item[data-section="mas"]').click();
+  await expect(page.locator('#sec-mas.active')).toBeVisible();
 };
 
 test.describe('las pantallas de consulta en el teléfono (ORI.1e, ADR 215 D1 y D6)', () => {
   test.use({ viewport: { width: 393, height: 873 } });
 
-  test('Más sin datos: cada grupo dice su regla y cada destino para qué sirve', async ({ page }) => {
+  test('Más sin datos: cada destino dice para qué sirve (ADR 273 D2)', async ({ page }) => {
     await sembrar(page, estadoBase());
     await page.goto('/#dash');
     await expect(page.locator('#sec-dash.active')).toBeVisible({ timeout: 10_000 });
     await abrirMas(page);
-    const hoja = page.locator('#modal-mas');
-    await expect(hoja.locator('#mas-label-consultar .mas-sheet__group-nota')).toHaveText('se llena solo');
-    await expect(hoja.locator('#mas-label-tu-dinero .mas-sheet__group-nota')).toHaveText('aquí anotas');
-    const linea = s => hoja.locator(`.mas-tile[data-section="${s}"] .mas-tile__estado`);
-    await expect(linea('agenda')).toHaveText('Tus pagos e ingresos con fecha');
-    await expect(linea('movimientos')).toHaveText('Todo lo que mueve tu dinero, por fecha');
-    await expect(linea('analisis')).toHaveText('Qué pasa con tu dinero y por qué');
-    await expect(linea('tesoreria')).toHaveText('Dónde está tu dinero y de dónde viene');
-    await expect(linea('personales')).toHaveText('Dinero que prestaste y te van a devolver');
-    // Nada cortado: la línea del propósito toma dos renglones si hace falta.
-    const cortadas = await hoja.locator('.mas-tile__estado--proposito').evaluateAll(els => els.filter(e => e.scrollWidth > e.clientWidth + 1).length);
-    expect(cortadas).toBe(0);
+    const linea = s => page.locator(`#sec-mas .mas-parte[data-parte="${s}"] .mas-parte__linea`);
+    await expect(page.locator('#sec-mas .mas-cuentas__vacia')).toHaveText('Dinos dónde está tu dinero y Finko lo suma.');
+    await expect(linea('agenda')).toHaveText('Qué toca pagar y cuándo');
+    await expect(linea('movimientos')).toHaveText('Todo lo que entró y salió');
+    await expect(linea('analisis')).toHaveText('En qué se va tu dinero');
+    await expect(linea('personales')).toHaveText('¿Prestaste dinero? Anótalo aquí');
   });
 
-  test('Más con una cuenta: Mis cuentas vuelve a decir cuánto tienes', async ({ page }) => {
+  test('Más con una cuenta: Mis cuentas dice cuánto tienes y dónde', async ({ page }) => {
     await sembrar(page, UNA_CUENTA);
     await page.goto('/#dash');
     await expect(page.locator('#sec-dash.active')).toBeVisible({ timeout: 10_000 });
     await abrirMas(page);
-    const linea = page.locator('#modal-mas .mas-tile[data-section="tesoreria"] .mas-tile__estado');
-    await expect(linea).toHaveText(/\$850\.000 en 1/);
-    await expect(linea).not.toHaveClass(/mas-tile__estado--proposito/);
+    await expect(page.locator('#sec-mas .mas-cuentas__total')).toHaveText('$850.000');
+    await expect(page.locator('#sec-mas .mas-cuentas__cuales')).toHaveText(/^En /);
   });
 
   test('Movimientos sin cuentas: se llena solo, registrar y el puente a Mis cuentas; con una cuenta, sin puente', async ({ page }) => {

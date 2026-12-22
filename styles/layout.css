@@ -112,8 +112,7 @@
 }
 /* IV.2a (ADR 031): la sección activa se tiñe con el color de SU dominio,
    no con el acento genérico de marca. `--fk-nav-bg`/`--fk-nav-text` los
-   declara el mapeo de abajo vía `[data-section="X"]` (compartido con
-   .mas-tile, misma convención); Inicio y Ajustes no son dominios
+   declara el mapeo de abajo vía `[data-section="X"]`; Inicio y Ajustes no son dominios
    financieros (ADR 025 D6) y no los declaran, así que caen al acento
    genérico. `-text` es la variante seleccionada para texto sobre fondo
    claro (AA verificado, tokens.css/themes.css): el token crudo
@@ -181,7 +180,7 @@
 
 /* ── MAPEO DE ACENTO POR SECCIÓN (IV.2a, ADR 031) ──────────────
    Declara --fk-nav-bg/--fk-nav-text en cualquier elemento con
-   data-section="X" (nav-item, mas-tile): un solo lugar para toda
+   data-section="X" (nav-item): un solo lugar para toda
    la navegación. Apartados comparte la familia menta de Ahorro (ADR
    031 P4, hub Ahorros); Inicio y Ajustes no son dominios financieros
    y no aparecen aquí (caen al acento genérico por defecto).

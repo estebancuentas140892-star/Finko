@@ -21,6 +21,7 @@ import { bancoAvatar } from '../infra/bancos.js';
 import { icon } from '../infra/icons.js';
 import { miles } from '../infra/miles.js';
 import { esc, f } from '../infra/utils.js';
+import { ejemploQueToca } from '../infra/ejemplos.js';
 import { normalizarCuenta } from '../dominio/tesoreria/logic/cuentas.js';
 
 /** Los seis lugares de la primera vez. `banco` es el id de BANCOS_CO. */
@@ -123,6 +124,13 @@ const _FALTA = {
   monto: 'Escribe cuánto tienes. Si no hay nada, escribe 0.',
 };
 
+/** El ejemplo del nombre, uno por lugar: repintar no lo cambia (ADR 273 D6). */
+const _ejemplos = new Map();
+function _ejemplo(id) {
+  if (!_ejemplos.has(id)) _ejemplos.set(id, ejemploQueToca('lugar', ['alcancía', 'Nu', 'cooperativa']));
+  return _ejemplos.get(id);
+}
+
 /** Los lugares que se pueden tocar: los que no se han usado, y siempre "Otro lugar". */
 export function htmlTejasLugares(usados = []) {
   return `<div class="pu-lugares">${LUGARES
@@ -158,7 +166,7 @@ function _htmlAbierto(l, falta) {
         ${_esOtro(l.id) ? `
         <div class="pu-campo">
           <label for="lugar-nombre">¿Cómo lo llamas?</label>
-          <input class="pu-campo__texto" id="lugar-nombre" name="lugar-nombre" type="text" maxlength="${NOMBRE_LUGAR_MAX}" value="${esc(l.nombre)}" autocomplete="off"${invalido('nombre')} />
+          <input class="pu-campo__texto" id="lugar-nombre" name="lugar-nombre" type="text" maxlength="${NOMBRE_LUGAR_MAX}" value="${esc(l.nombre)}" placeholder="${_ejemplo(l.id)}" autocomplete="off"${invalido('nombre')} />
           ${aviso('nombre')}
         </div>` : ''}
         <div class="pu-campo">

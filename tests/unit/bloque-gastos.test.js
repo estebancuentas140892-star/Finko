@@ -22,7 +22,6 @@ import {
   sincronizarBloqueGastos,
   sincronizarOjos,
   initBloqueGastos,
-  irABuscar,
   primerMesFinko,
   filasHojaMeses,
   irAMesDelBloque,
@@ -35,7 +34,7 @@ import { totalesDiaADiaDelAnio } from '../../modules/dominio/gastos/logic.js';
 import { htmlMesDelRotulo } from '../../modules/infra/mes-bloque.js';
 import { htmlOjoTarjeta } from '../../modules/infra/privacidad.js';
 import { resumenLimitesDelMes } from '../../modules/dominio/presupuesto/logic.js';
-import { EventBus, S } from '../../modules/core/state.js';
+import { S } from '../../modules/core/state.js';
 import {
   mesBloque, navegarMesBloque, irAMesActualBloque,
   prefijoMesBloque, rangoMesBloque, etiquetaMesBloque, etiquetaCortaMesBloque, esMesActualBloque,
@@ -349,7 +348,7 @@ describe('cabecera en una fila (GAS.4a, ADR 157 D1)', () => {
     expect([...bloque.children].map(el => el.className)).toEqual(['bloque-gastos__cab', 'bloque-tabs']);
     expect(bloque.querySelector('.bloque-gastos__titulo').textContent).toBe('Gastos');
     expect([...bloque.querySelectorAll('.bloque-gastos__cab button')].map(b => b.dataset.action))
-      .toEqual(['para-que-sirve', 'bloque-buscar', 'bloque-saldo-visibilidad']);
+      .toEqual(['para-que-sirve', 'buscar-abrir', 'bloque-saldo-visibilidad']);
   });
 
   it('GAS.18 (ADR 205 D2): el ojo de la cabecera tapa su pestaña; Fijos y Deudas, cada una el suyo', () => {
@@ -375,30 +374,9 @@ describe('cabecera en una fila (GAS.4a, ADR 157 D1)', () => {
     }
   });
 
-  it('GAS.13d: la lupa de una pestaña abre Movimientos con su apartado y el mes', () => {
-    montar();
-    const oyente = vi.fn();
-    EventBus.on('movimientos:ver', oyente);
-    irABuscar(document.querySelector('#tabs-gast [data-action="bloque-buscar"]'));
-    EventBus.off?.('movimientos:ver', oyente);
-    expect(oyente).toHaveBeenCalledTimes(1);
-    const filtros = oyente.mock.calls[0][0];
-    expect(filtros.dominio).toBe('gastos');
-    expect(filtros.desde).toMatch(/^\d{4}-\d{2}-01$/);
-    expect(filtros.hasta).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-  });
-
   it('el ojo de una tarjeta tapa la sección donde está (ADR 166)', () => {
     document.body.innerHTML = '<section id="sec-presupuesto"><div class="hero-limites"><button data-action="bloque-saldo-visibilidad"></button></div></section>';
     expect(claveDelOjo(document.querySelector('[data-action="bloque-saldo-visibilidad"]'))).toBe('presupuesto');
-  });
-
-  it('la lupa de Inicio va al historial sin filtros por EventBus', () => {
-    const oyente = vi.fn();
-    EventBus.on('movimientos:ver', oyente);
-    irABuscar();
-    expect(oyente).toHaveBeenCalledWith({});
-    EventBus.off('movimientos:ver', oyente);
   });
 });
 
