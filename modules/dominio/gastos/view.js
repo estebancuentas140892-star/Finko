@@ -16,9 +16,9 @@ import { renderIconoPicker } from '../../infra/icon-picker.js';
 import { htmlTinoSol } from '../../infra/ilustraciones.js';
 import { topeHormiga, aprendidosDe, preguntaHormiga, gastosHormiga, caracterDeGasto } from '../../infra/hormiga.js';
 import { mesBloque, navegarMesBloque, irAMesActualBloque } from '../../infra/mes-bloque.js';
-import { CATEGORIAS_INTERNAS_GASTO, esDelDiaADia, gastosMes, filtrarGastos, ordenarRecientesPrimero, agruparPorDia, totalGastos, variacionMensualGasto, detectarHormigas, iconoPorOrigen, gastosFrecuentes, tarjetasDeCredito, detectarGastosRecurrentes } from './logic.js';
+import { CATEGORIAS_INTERNAS_GASTO, esDelDiaADia, gastosMes, filtrarGastos, ordenarRecientesPrimero, agruparPorDia, totalGastos, variacionMensualGasto, detectarHormigas, iconoPorOrigen, gastosFrecuentes, tarjetasDeCredito } from './logic.js';
 import { montosOcultos } from '../../infra/privacidad.js';
-import { htmlAbajo, htmlArriba } from './dia.js';
+import { hayTarjetaDeRepetido, htmlAbajo, htmlArriba } from './dia.js';
 
 // ── CONSTANTES ───────────────────────────────────────────────────
 
@@ -404,7 +404,7 @@ function _pintarDia(el, html) {
 function _sugerencia() {
   const oculto = montosOcultos('gast');
   const { anio, mes } = _mesVisible();
-  return _renderRecurrente(oculto) || _renderInsightHormigas(_sinInternas(gastosMes(S.gastos, anio, mes + 1)), oculto);
+  return hayTarjetaDeRepetido() ? '' : _renderInsightHormigas(_sinInternas(gastosMes(S.gastos, anio, mes + 1)), oculto);
 }
 
 /**
@@ -478,43 +478,6 @@ function _renderInsightHormigas(delMes, oculto) {
         <p class="gastos-insight__title">Gastos hormiga: ${_esc(top.categoria)}</p>
         <p class="gastos-insight__desc">${top.cantidad} compras pequeñas suman <strong>${totalTxt}</strong> este mes. Pequeñas, pero se acumulan.</p>
       </div>
-    </div>`;
-}
-
-/**
- * REC.1: "¿Es un gasto fijo?", la sugerencia girasol con Tino para un gasto
- * que se repite con el mismo valor cada quincena o cada mes
- * (`detectarGastosRecurrentes`). Solo en el mes en curso; una a la vez.
- * REC.2: lo nombra por su concepto ("Netflix") si lo tiene; si el valor
- * varía, dice el promedio.
- * "Agregar a mis fijos" abre el gasto fijo ya lleno y "No es fijo" no lo
- * vuelve a sugerir (los dos guardan la clave en
- * `S.config.recurrentesDescartados`).
- *
- * @param {boolean} oculto
- * @returns {string}
- */
-function _renderRecurrente(oculto) {
-  const { anio, mes } = _mesVisible();
-  const hoyDate = new Date();
-  if (anio !== hoyDate.getFullYear() || mes !== hoyDate.getMonth()) return '';
-  // REC.2: lo que ya es un gasto fijo no se sugiere (lectura de S, ADR 060).
-  const [r] = detectarGastosRecurrentes(S.gastos ?? [], hoy(), { descartados: S.config?.recurrentesDescartados ?? [], fijos: S.compromisos ?? [] });
-  if (!r) return '';
-  const nombre = r.concepto ?? hijoPorId(SUBCATEGORIAS_GASTO, r.subcategoriaId)?.nombre ?? r.categoria;
-  const cada = r.frecuencia === 'Quincenal' ? 'cada quincena' : 'cada mes';
-  const valor = oculto ? SALDO_MASCARA_CUENTA : f(r.monto);
-  const clave = _esc(r.clave);
-  return `
-    <div class="sugerencia gastos-recurrente" role="note" aria-labelledby="gastos-recurrente-t">
-      ${htmlTinoSol('pensando', { tamano: 58, clase: 'sugerencia__tino' })}
-      <div class="sugerencia__textos">
-        <p class="sugerencia__titulo" id="gastos-recurrente-t">¿Es un gasto fijo?</p>
-        <p class="sugerencia__texto">Pagas ${r.varia ? 'unos ' : ''}${valor} en ${_esc(nombre)} ${cada}: ya van ${r.veces} veces. Si lo agregas a tus fijos, Finko te lo recuerda.</p>
-        <button type="button" class="sugerencia__enlace" data-action="gastos-recurrente-agregar" data-clave="${clave}">Agregar a mis fijos</button>
-      </div>
-      <button type="button" class="sugerencia__cerrar" data-action="gastos-recurrente-descartar" data-clave="${clave}"
-              aria-label="No es un gasto fijo">${icon('x')}</button>
     </div>`;
 }
 

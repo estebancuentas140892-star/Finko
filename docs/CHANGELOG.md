@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(gastos): FIJ.3, de Día a día a Fijos y al revés · 2026-12-22
+
+[ADR 279](DECISIONS/279-fijo-o-del-dia-a-dia.md); fichas [`contexto/fijos-telefono.md`](contexto/fijos-telefono.md) y [`contexto/dia-a-dia.md`](contexto/dia-a-dia.md). SW v1048. Solo el teléfono.
+
+- Al pasar un gasto, el total de Día a día de este mes baja y el de Fijos sube; el saldo y los meses anteriores no cambian.
+- La sugerencia "¿Es un gasto fijo?", que abría el formulario, se retiró; sus pruebas se reescribieron para la tarjeta nueva.
+- La tarjeta también sale en un mes sin gastos todavía.
+- "No lo he pagado" ahora dice "Todavía no lo he pagado".
+
 ### feat(fijos): FIJ.2, la factura con varios servicios se reparte · 2026-12-22
 
 [ADR 278](DECISIONS/278-una-factura-con-varios-servicios.md); ficha [`contexto/fijos-telefono.md`](contexto/fijos-telefono.md). SW v1047. Solo el teléfono.

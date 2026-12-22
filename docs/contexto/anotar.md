@@ -8,7 +8,7 @@
 
 - **Objetivo**       : contar algo como salga, ver qué entendió Finko, corregir lo que esté mal y guardar.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px). El computador conserva su hoja de tejas.
-- **Verificado contra**: REG.2 (2026-12-22, SW v1044) y FIJ.1 (SW v1046).
+- **Verificado contra**: REG.2 (2026-12-22, SW v1044) y FIJ.3 (SW v1048).
 
 **Dónde vive**
 
@@ -21,6 +21,7 @@
 | Las clases de cosas | `modules/ui/anotar-tipos.js` | título, ejemplos y a qué formulario pasa cada una |
 | Entender | `modules/dominio/documentos/entender.js` | puro: frase a lista de anotaciones, sobre `dictado.js` y `apartado.js` |
 | Pagos fijos | `modules/ui/anotar-fijo.js`, `documentos/pago-dicho.js` | pagar uno que existe o crear uno ([`fijos-telefono.md`](fijos-telefono.md)) |
+| ¿Lo pagas cada mes? | `modules/infra/suele-ser-fijo.js` | puro: qué nombres suenan a fijo. La respuesta vive en `_e.cadaMes` y `_e.antes` guarda cómo volver |
 | Colilla | `modules/dominio/documentos/colilla.js` | puro: neto, ganado, descuentos y fecha |
 | Oír | `modules/ui/voz.js` | la comparte la hoja de dictar |
 | Llenar un formulario | `modules/ui/formulario-sabido.js` | `ponerSabido(form, valores)` antes de abrirlo |
@@ -40,4 +41,4 @@
 
 **Cambios pendientes**: repartir una factura en varias categorías; probar voz y cámara en un iPhone y un Android reales.
 
-**Cambios realizados**: 2026-12-22 REG.2: la pantalla (detalle en CHANGELOG).
+**Cambios realizados**: 2026-12-22 REG.2: la pantalla (detalle en CHANGELOG). 2026-12-22 FIJ.3: "¿Lo pagas cada mes?".

@@ -50,6 +50,18 @@
   .dia-enlace .icon { --fk-icon-size: 18px; }
   .dia-enlace--fin { display: flex; justify-content: center; width: 100%; min-height: 52px; margin-top: 12px; text-decoration: underline; text-underline-offset: 3px; }
 
+  /* ── LO QUE YA SE REPITIÓ (ADR 279) ───────────────────────── */
+  .dia-repetido { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; padding: 16px 14px 16px 18px; border-radius: var(--fk-forma-pieza); background: var(--parte); color: var(--fk-text-primary); }
+  .dia-repetido__meses { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .dia-repetido__meses li { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 48px; min-height: 50px; box-sizing: border-box; padding: 4px 8px; border-radius: 16px 6px; background: var(--parte-fuerte); color: var(--fk-parte-sobre); font-size: 0.9375rem; line-height: 1.25; font-weight: var(--fk-font-bold); }
+  .dia-repetido__meses .icon { --fk-icon-size: 16px; stroke-width: 3; }
+  .dia-repetido h2 { margin: 0; font-family: var(--fk-font-display); font-size: 1.25rem; line-height: 1.3; font-weight: var(--fk-font-bold); letter-spacing: -0.015em; color: inherit; overflow-wrap: break-word; }
+  .dia-repetido p { margin: 0; color: inherit; font-size: 1rem; line-height: 1.45; }
+  .dia-repetido p b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .dia-repetido__botones { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr)); gap: 8px; }
+  .dia-repetido__botones .ini-boton { min-height: 52px; font-size: 1.0625rem; }
+  .dia-repetido .dia-repetido__no { background: var(--fk-pz-neutra); color: var(--fk-text-primary); }
+
   /* ── EN QUÉ SE VA ─────────────────────────────────────────────
      El alto o el ancho de cada pieza es lo que le toca del mes
      (`--parte-de`, en milésimas), con un mínimo para que se lea. */

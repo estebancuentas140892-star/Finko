@@ -215,6 +215,9 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  *                                    ADR 278: la factura o el pago con varios servicios del
  *                                    que salió: todos los que salieron de él llevan el mismo
  *                                    `id`. `de`: la empresa. Sin migración.
+ * @property {{ categoria: string|null, subcategoriaId: string|null, caracter: string|null }|null} [eraGasto]
+ *                                    ADR 279: lo que era en Día a día antes de pasar a ser el
+ *                                    pago de un fijo, por si vuelve. Sin migración.
  * @property {{ nombre: string, monto: number }[]} [servicios] ADR 278: lo que traía una
  *                                    factura guardada como un solo pago.
  * @property {{ negocio?: string, hora?: string, pagaste?: number, factura?: string, nit?: string }} [compra]
@@ -510,6 +513,10 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  *                                           del monitor de renta, keados por año (K.4).
  *                                           Se añaden en v10. Solo contienen los campos
  *                                           que el usuario registró explícitamente.
+ * @property {string[]} [noSonFijos]         ADR 279: los gastos que la persona dijo que no paga
+ *                                           cada mes (`claveDelGasto()`): no se pregunta otra vez.
+ * @property {boolean} [fijoExplicado]       ADR 279: ya respondió una vez, y no hace falta decirle
+ *                                           qué es un fijo.
  * @property {Record<string, { modo: 'repartir'|'uno', fijoId?: string|null, sueltos?: string[] }>} [facturas]
  *                                           ADR 278: cómo se guarda la factura con varios
  *                                           servicios de cada empresa, por el id de su marca.

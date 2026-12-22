@@ -14,7 +14,7 @@ describe('detectarGastosRecurrentes() (REC.1)', () => {
     const gastos = [g('2026-09-05', 120_000), g('2026-10-05', 120_000), g('2026-11-04', 121_000), g('2026-11-20', 9_000)];
     expect(detectarGastosRecurrentes(gastos, '2026-12-01')).toEqual([{
       clave: 'Deporte||121000|Mensual', categoria: 'Deporte', subcategoriaId: null, concepto: null,
-      monto: 121_000, varia: false, frecuencia: 'Mensual', veces: 3, ultimaFecha: '2026-11-04', diaPago: 4,
+      monto: 121_000, varia: false, frecuencia: 'Mensual', veces: 3, fechas: ['2026-09-05', '2026-10-05', '2026-11-04'], ultimoId: '2026-11-04-121000', ultimaFecha: '2026-11-04', diaPago: 4,
     }]);
   });
 

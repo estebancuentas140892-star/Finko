@@ -391,7 +391,7 @@ function _yaEsFijo(fijos, { concepto, monto, frecuencia }) {
  *   fijos?: import('../../core/state.js').Compromiso[] }} [opciones]
  * @returns {Array<{ clave: string, categoria: string, subcategoriaId: string|null,
  *   concepto: string|null, monto: number, varia: boolean, frecuencia: 'Quincenal'|'Mensual',
- *   veces: number, ultimaFecha: string, diaPago: number }>} el más repetido primero.
+ *   veces: number, fechas: string[], ultimoId: string, ultimaFecha: string, diaPago: number }>} el más repetido primero.
  *   `varia`: el valor cambia más del 5 % y `monto` es el promedio.
  */
 export function detectarGastosRecurrentes(gastos, hoyISO, { descartados = [], diasVentana = 120, fijos = [] } = {}) {
@@ -474,12 +474,22 @@ export function detectarGastosRecurrentes(gastos, hoyISO, { descartados = [], di
       varia,
       frecuencia,
       veces: fechas.length,
+      fechas: [...new Set(iguales.map(y => y.g.fecha))].sort(),
+      ultimoId: iguales[0].g.id,
       ultimaFecha,
       diaPago: Number(String(ultimaFecha).slice(8, 10)) || 1,
     });
   }
   return resultado.sort((a, b) => b.veces - a.veces || b.ultimaFecha.localeCompare(a.ultimaFecha));
 }
+
+/**
+ * Lo que se repite y todavía no se ha respondido, con el nombre para decirlo.
+ * @param {{ gastos?: object[], compromisos?: object[], config?: object }} estado
+ * @param {string} hoyISO
+ */
+export const repetidos = ({ gastos, compromisos, config }, hoyISO) => detectarGastosRecurrentes(gastos ?? [], hoyISO, { descartados: config?.recurrentesDescartados ?? [], fijos: compromisos ?? [] })
+  .map(r => ({ ...r, nombre: r.concepto ?? hijoPorId(SUBCATEGORIAS_GASTO, r.subcategoriaId)?.nombre ?? r.categoria }));
 
 // ── VALIDACIÓN ───────────────────────────────────────────────────
 

@@ -33,6 +33,7 @@ import { irAMesDelBloque } from './bloque-gastos.js';
 import { htmlCalendario, montarCalendario } from './calendario-finko.js';
 import { abrirMiniHoja, cerrarMiniHoja, htmlMiniHoja } from './mini-hoja.js';
 import { abrirModal, cerrarModal } from './modales.js';
+import { accionesDePasar, sePuedePasar } from './pasar-a-fijos.js';
 import { ponerFoto } from './reparto.js';
 import { mostrarToast } from './toast.js';
 
@@ -124,7 +125,10 @@ function _htmlRecibo(g) {
       <div class="ano-fichas">${vista.htmlFichaDeLaCuenta(a, d)}${vista.htmlFichaDeLaFecha(a, d)}${vista.htmlFichaDeLaCategoria(a, d)}${factura}</div>
     </section>
     <div class="dia-recibo__pie">
-      <button type="button" class="ini-hoja__enlace" data-action="recibo-borrar">${icon('trash')}<span>Borrar gasto</span></button>
+      <div class="fijo-pie">
+        ${sePuedePasar(g) ? `<button type="button" class="ini-hoja__enlace" data-action="pasar-a-fijos">${icon('recurring')}<span>Pasar a Fijos</span></button>` : ''}
+        <button type="button" class="ini-hoja__enlace" data-action="recibo-borrar">${icon('trash')}<span>Borrar gasto</span></button>
+      </div>
       ${basico ? '' : '<button type="button" class="ano-enlace" data-action="recibo-datos">Ver todos los datos</button>'}
     </div>`;
 }
@@ -174,13 +178,17 @@ function _alCerrarHoja() {
   _el('dia-mini').replaceChildren();
 }
 
+function _ponerHoja(contenido, nombre, origen) {
+  _cerrarHoja();
+  _el('dia-mini').innerHTML = htmlMiniHoja({ id: 'recibo-hoja', ...contenido });
+  _mini().dataset.hoja = nombre;
+  abrirMiniHoja(_mini(), { origen, alCerrar: _alCerrarHoja });
+}
+
 function _abrirHoja(nombre, origen) {
   const g = _gasto();
   if (!g) return;
-  _cerrarHoja();
-  _el('dia-mini').innerHTML = htmlMiniHoja({ id: 'recibo-hoja', ...HOJAS[nombre](g, { ..._contexto(), accion: 'recibo-poner' }) });
-  _mini().dataset.hoja = nombre;
-  abrirMiniHoja(_mini(), { origen, alCerrar: _alCerrarHoja });
+  _ponerHoja(HOJAS[nombre](g, { ..._contexto(), accion: 'recibo-poner' }), nombre, origen);
   if (nombre === 'fecha') montarCalendario(_mini().querySelector('[data-calendario-finko]'), { valor: g.fecha, alElegir: iso => _poner({ fecha: iso }) });
   if (nombre === 'foto') _verFactura(g);
 }
@@ -288,10 +296,12 @@ export function initReciboGasto() {
     'recibo-quitar-factura': _quitarFactura,
     'recibo-borrar': _borrar,
     'recibo-datos': () => _irA('editar-gasto'),
+    ...accionesDePasar({ mostrar: _mostrar, hoja: _ponerHoja, mini: _mini, cerrarHoja: _cerrarHoja, cerrar: () => cerrarModal(_overlay()), gastoId: () => _id }),
   };
   for (const [nombre, fn] of Object.entries(acciones)) registrarAccion(nombre, fn);
   for (const id of ['dia-camara', 'dia-archivo']) _el(id).addEventListener('change', e => _ponerFactura(e.target.files?.[0]));
   _overlay().addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && (e.target.id === 'recibo-monto' || e.target.id === 'recibo-nombre')) { e.preventDefault(); _guardarCorregido(); }
+    if (e.key === 'Enter' && ['pasar-monto', 'pasar-nombre'].includes(e.target.id)) { e.preventDefault(); _mini().querySelector('[data-action="pasar-corregido"]').click(); }
   });
 }

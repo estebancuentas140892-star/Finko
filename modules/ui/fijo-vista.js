@@ -172,17 +172,18 @@ const _grupo = (titulo, clase, opciones) => `<h4 class="ano-titulo">${titulo}</h
 /**
  * "¿Cuándo se paga?".
  * @param {{ frecuencia: string, dia: number, mes: string, semana: number }} d Lo elegido hasta ahora.
- * @param {{ hoyISO: string, compra: boolean, accion?: string }} con `compra`: una a cuotas solo cambia de día.
+ * @param {{ hoyISO: string, compra?: boolean, pagado?: string, accion?: string }} con `compra`: una a cuotas solo cambia de día;
+ *   `pagado`: si este ya se pagó, cuándo vuelve.
  */
-export function htmlCuando(d, { hoyISO, compra, accion = 'fijo-cuando' }) {
+export function htmlCuando(d, { hoyISO, compra = false, pagado = '', accion = 'fijo-cuando' }) {
   const opcion = _opcion(accion);
   const n = MESES_DE[d.frecuencia] ?? 0;
   const partes = [];
   if (!compra) partes.push(_grupo('Cada cuánto', '', _CADA.map(([v, t]) => opcion('frecuencia', v, t, v === d.frecuencia))));
-  if (n > 1) partes.push(_grupo('Cuándo vuelve', '', Array.from({ length: n }, (_, i) => mesMas(hoyISO.slice(0, 7), i)).map(m => opcion('mes', m, mesDe(m), m === d.mes))));
+  if (n > 1 && !pagado) partes.push(_grupo('Cuándo vuelve', '', Array.from({ length: n }, (_, i) => mesMas(hoyISO.slice(0, 7), i)).map(m => opcion('mes', m, mesDe(m), m === d.mes))));
   if (d.frecuencia === 'Semanal') partes.push(_grupo('Qué día', '', _SEMANA.map(([v, t]) => opcion('semana', v, t, v === d.semana))));
   else partes.push(_grupo('Qué día', ' fijo-opciones--dias', Array.from({ length: 31 }, (_, i) => opcion('dia', i + 1, String(i + 1), i + 1 === d.dia, `Día ${i + 1}`))));
-  return `${partes.join('')}<p class="fijo-resumen" aria-live="polite">${esc(_resumen(d, n))}</p>`;
+  return `${partes.join('')}<p class="fijo-resumen" aria-live="polite">${esc(pagado || _resumen(d, n))}</p>`;
 }
 
 function _resumen(d, n) {

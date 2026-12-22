@@ -36,6 +36,7 @@ import * as vista from './fijo-vista.js';
 import { htmlFotoDe } from './anotar-reparto.js';
 import { abrirMiniHoja, cerrarMiniHoja, htmlMiniHoja } from './mini-hoja.js';
 import { abrirModal, cerrarModal } from './modales.js';
+import { devolverADiaADia, eraSoloEstaVez } from './pasar-a-fijos.js';
 import { ponerFoto } from './reparto.js';
 import { mostrarToast } from './toast.js';
 
@@ -201,10 +202,12 @@ function _pie(c, s) {
     botones.push(anotar.boton({ texto, accion: 'fijo-pagar', datos: { ...datos, mes: _visto.mes } }));
   }
   if (s.estado === 'pausado') botones.push(anotar.boton({ texto: 'Reactivar', accion: 'fijo-reactivar-ya', datos }));
-  if (s.estado === 'pagado' && !c.debitoAutomatico) enlaces.push(enlace('fijo-no-pague', 'x', 'No lo he pagado'));
+  const deshacer = [];
+  if (s.estado === 'pagado' && !c.debitoAutomatico) deshacer.push(anotar.enlace({ texto: 'Todavía no lo he pagado', accion: 'fijo-no-pague' }));
+  if (s.estado === 'pagado' && eraSoloEstaVez(c)) deshacer.push(anotar.enlace({ texto: 'Era solo esta vez', accion: 'fijo-solo-una' }));
   if (s.estado !== 'pausado' && s.estado !== 'termino' && !c.cuotasTotal) enlaces.push(enlace('fijo-pausa', 'pausa', 'Pausar'));
   enlaces.push(enlace('fijo-borrar', 'trash', 'Borrar'));
-  return `${botones.join('')}<div class="fijo-pie">${enlaces.join('')}</div>`;
+  return `${botones.join('')}${deshacer.length ? `<div class="fijo-pie fijo-pie--deshacer">${deshacer.join('')}</div>` : ''}<div class="fijo-pie">${enlaces.join('')}</div>`;
 }
 
 /**
@@ -506,6 +509,7 @@ export function initReciboFijo() {
     'fijo-archivo': (el) => { const campo = _el(el.dataset.fuente === 'camara' ? 'fijo-camara' : 'fijo-archivo'); campo.value = ''; campo.click(); },
     'fijo-quitar-factura': _quitarFactura,
     'fijo-no-pague': _noLoPague,
+    'fijo-solo-una': () => { const { id } = _visto; _cerrar(); devolverADiaADia(id); },
     'fijo-pausa': el => _pausar(el.dataset.id),
     'fijo-reactivar-ya': el => _reactivar(el.dataset.id),
     'fijo-borrar': el => _borrar(el.dataset.id),

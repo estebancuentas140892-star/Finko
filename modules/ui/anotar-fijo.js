@@ -14,7 +14,7 @@ import { icon } from '../infra/icons.js';
 import { marcaPorId, resolverMarca } from '../infra/marcas.js';
 import { esFijoEnOtraMoneda, textoEnMoneda } from '../infra/monedas.js';
 import { esc, f } from '../infra/utils.js';
-import { cambiarFijo, crearFijo, cuentaDelFijo, fijoPorId, fondoDelPago, pagarFijo } from '../dominio/compromisos/acciones-fijo.js';
+import { cambiarFijo, crearFijo, cuentaDelFijo, elQueCubre, fijoPorId, fondoDelPago, pagarFijo } from '../dominio/compromisos/acciones-fijo.js';
 import { conArticulo, cuandoSePaga, diaDelMes, fechaLarga, mayuscula, mesDe, nombreDelFijo } from '../dominio/compromisos/fijos-textos.js';
 import { cambiaElValor, cuotaDe, fijosDelMes, proximoDespuesDe, situacionDelPago } from '../dominio/compromisos/logic/fijos-mes.js';
 import { cambiaCadaMes } from '../dominio/documentos/view.js';
@@ -337,6 +337,7 @@ export function pantallaDelNuevo(a, d) {
       ${compra ? htmlFicha('cuotas', `<span>${a.cuotas} cuotas</span>`) : ''}
     </div>
   </section>
+  ${d.pregunta ?? ''}
   <div id="anotar-si">${avisoDeMoneda(a)}${siSeGuardaElNuevo(a, d)}</div>`,
   };
 }
@@ -351,9 +352,9 @@ export function siSeGuardaElNuevo(a, d) {
   lineas.push(..._bancoSinAnotar(a));
   if (a.monto > 0 && a.yaPago) lineas.push(..._comoQueda(a.monto, d.cuentas.find(c => c.id === cuentaId), d));
   if (a.cuotas > 1 && a.monto > 0) lineas.push({ icono: 'check', html: `Son ${a.cuotas} cuotas de ${esc(f(a.monto))}: <b>${esc(f(a.monto * a.cuotas))}</b> en total.` });
-  lineas.push({ icono: 'agenda', html: 'Finko te lo recuerda antes de cada pago.' });
+  lineas.push(d.cadaMes ? { icono: 'recurring', html: 'Queda pagado en Fijos. No se suma en Día a día.' } : { icono: 'agenda', html: 'Finko te lo recuerda antes de cada pago.' });
   return htmlLineas('Si lo guardas', lineas)
-    + (typeof a.yaPago === 'boolean' ? `<label class="ano-casilla"><input type="checkbox" id="anotar-ya-pago"${a.yaPago ? ' checked' : ''} /><span>Ya pagué ${a.cuotas > 1 ? 'la primera cuota' : 'el primero'}</span></label>` : '')
+    + (typeof a.yaPago === 'boolean' && !d.cadaMes ? `<label class="ano-casilla"><input type="checkbox" id="anotar-ya-pago"${a.yaPago ? ' checked' : ''} /><span>Ya pagué ${a.cuotas > 1 ? 'la primera cuota' : 'el primero'}</span></label>` : '')
     + (d.nivel === 'principiante' ? '' : enlace({ texto: 'Ver todos los datos', accion: 'anotar-formulario', extra: ' data-escaner-a-mano' }));
 }
 
@@ -374,7 +375,7 @@ export function guardarElNuevo(a, d, factura) {
   const cuentaId = _cuentaDelNuevo(a, d);
   if (a.yaPago && (cuentaId === '' || _noAlcanza(a.monto, cuentaId, d))) return { falta: 'cuenta' };
   // Lo pagado ayer es el primero: si no, cubriría el del mes que viene.
-  const desde = a.fechaInicio ?? (a.yaPago && Number(a.fecha.slice(8)) === a.diaPago ? a.fecha : null);
+  const desde = d.cadaMes ? elQueCubre(a.fecha, a) : a.fechaInicio ?? (a.yaPago && Number(a.fecha.slice(8)) === a.diaPago ? a.fecha : null);
   const { id, deshacer } = crearFijo({
     nombre: a.nombre, monto: a.monto, frecuencia: a.frecuencia, diaPago: a.diaPago, categoria: a.categoria, marca: a.marca,
     cuentaId: cuentaId || null, cuotasTotal: a.cuotas > 1 ? a.cuotas : null, fechaInicio: desde,

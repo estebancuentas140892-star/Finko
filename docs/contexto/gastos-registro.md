@@ -142,7 +142,7 @@
 
 - **Objetivo**          : el gasto cotidiano (almuerzo, café, Uber) es el registro más repetido de la app y se tecleaba entero cada vez. Dos entradas al mismo problema, patrón P2 de la auditoría de UX/producto: (1) chips derivados del historial en el formulario de "Nuevo gasto", que prellenan monto/categoría/cuenta y dejan solo confirmar; (2) botón "Repetir" en cada fila de la lista, que abre el formulario en modo creación prellenado con esa fila exacta (incluida su nota) y fecha de hoy.
 - **Estado actual**     : cerrado el 2026-07-23. Sin dato nuevo ni schema (mismo patrón que AP.5a/AH.5a): todo sale de `S.gastos` ya existente. **TX.12b** (2026-07-27) corrigió el monto que ofrece el chip.
-- **Verificado contra** : REC.2 (2026-12-17, [ADR 223](../DECISIONS/223-integraciones-por-una-sola-puerta.md) D5): `detectarGastosRecurrentes` con `_conceptoDe` y `_yaEsFijo` (`gastos/logic.js`), `_renderRecurrente` (`gastos/view.js`). Antes: REC.1 (2026-12-16). Antes: TX.12b (2026-07-27).
+- **Verificado contra** : REC.2 (2026-12-17, [ADR 223](../DECISIONS/223-integraciones-por-una-sola-puerta.md) D5): `detectarGastosRecurrentes` con `_conceptoDe` y `_yaEsFijo` (`gastos/logic.js`), `repetidos()`; la tarjeta es del teléfono ([`dia-a-dia.md`](dia-a-dia.md)). Antes: REC.1 (2026-12-16). Antes: TX.12b (2026-07-27).
 
 **Dónde vive**
 
