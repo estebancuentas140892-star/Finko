@@ -889,6 +889,11 @@
 
           </div><!-- /.banda-inicio -->
 
+          <!-- REGRESO (REG.1, ADR 268): "Qué bueno verte", para quien vuelve
+               tras varios días sin anotar. Solo bajo 1024px: ui/regreso.js
+               la llena y la deja [hidden] sin nada que decir. -->
+          <section id="panel-regreso" class="regreso" hidden></section>
+
           <!-- TUS PRIMEROS PASOS (ORI.1f, ADR 215 D5): con la primera cuenta
                la guía no se va; dice "N de 3" hasta completar los tres pasos,
                antes de "Atención hoy". Solo bajo 1024px: ui/primeros-pasos.js
@@ -2303,6 +2308,22 @@
         <!-- Vista destino: selector "¿a cuál?" (registrar.js la llena y muestra). -->
         <div id="registrar-vista-destino" hidden></div>
       </div>
+    </div>
+  </div>
+
+  <!-- "Ponte al día" (REG.1, ADR 268): ui/regreso.js pinta el cuerpo. -->
+  <div class="modal-overlay" id="modal-regreso"
+       role="dialog" aria-modal="true"
+       aria-labelledby="modal-regreso-title" aria-hidden="true">
+    <div class="modal modal--mas">
+      <header class="modal__header">
+        <h2 class="modal__title" id="modal-regreso-title">Ponte al día</h2>
+        <button class="modal__close" type="button"
+                data-action="modal-close" aria-label="Cerrar">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </header>
+      <div class="modal__body"></div>
     </div>
   </div>
 

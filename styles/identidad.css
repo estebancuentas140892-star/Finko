@@ -12256,6 +12256,93 @@ label.config-accion { cursor: pointer; }
   .primeros-pasos__cierre .primeros-pasos__d { margin: 0; }
   .primeros-pasos__listo { width: 100%; min-height: 44px; margin-top: var(--fk-space-3); }
 
+  /* REG.1 (ADR 268): "Qué bueno verte" y la hoja "Ponte al día". Las filas
+     parten el valor o las respuestas a otra línea antes que desbordarse. */
+  #panel-regreso.regreso {
+    margin-top: var(--fk-space-3);
+    padding: 16px;
+    border: 1px solid var(--fk-border-subtle);
+    border-radius: var(--fk-radius-xl);
+    background: var(--fk-bg-surface);
+    box-shadow: var(--fk-shadow-sm);
+  }
+  #panel-regreso[hidden] { display: none; }
+  /* Un solo Tino y una sola cosa por hacer: la guía espera a que se atienda. */
+  #panel-regreso:not([hidden]) + #panel-primeros-pasos { display: none; }
+  .regreso__cabeza { display: flex; align-items: center; gap: 14px; }
+  .regreso__tino { flex: none; }
+  .regreso__textos { min-width: 0; }
+  .regreso__titulo { margin: 0 0 4px; font-size: 1.125rem; font-weight: 750; line-height: 1.3; color: var(--fk-text-primary); overflow-wrap: anywhere; }
+  .regreso__d { margin: 0; font-size: 0.9375rem; line-height: 1.45; color: var(--fk-text-secondary); }
+  .regreso__botones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .regreso__botones .btn { flex: 1 1 auto; min-height: 48px; }
+
+  .regreso-hoja { display: flex; flex-direction: column; gap: 18px; }
+  .regreso__pregunta { margin: 0 0 8px; font-size: 0.9375rem; font-weight: 700; line-height: 1.35; color: var(--fk-text-primary); }
+  .regreso__caja { border: 1px solid var(--fk-border-subtle); border-radius: var(--fk-radius-lg); background: var(--fk-bg-elevated); }
+  .regreso__fila {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    width: 100%;
+    min-width: 0;
+    min-height: 56px;
+    margin: 0;
+    padding: 6px 14px;
+    border: 0;
+    background: none;
+    color: var(--fk-text-primary);
+    font: inherit;
+    text-align: left;
+  }
+  .regreso__fila + .regreso__fila { border-top: 1px solid var(--fk-border-subtle); }
+  button.regreso__fila { cursor: pointer; }
+  .regreso__nombre { flex: 1 1 90px; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+  .regreso__nombre small { display: block; font-size: 0.8125rem; font-weight: 400; color: var(--fk-text-secondary); }
+  .regreso__monto { display: inline-flex; max-width: 100%; align-items: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .regreso__monto .icon { --fk-icon-size: 16px; flex: none; margin-left: 8px; color: var(--fk-text-accent); }
+  .regreso__campo {
+    box-sizing: content-box;
+    width: calc(var(--cifras, 7) * 1ch);
+    min-height: 44px;
+    padding: 0 3px;
+    border: 0;
+    border-radius: var(--fk-radius-sm);
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 1rem;
+    text-align: right;
+  }
+  .regreso__opciones { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+  .regreso__opcion { position: relative; cursor: pointer; }
+  .regreso__opcion span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--fk-border-default);
+    border-radius: var(--fk-radius-full);
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .regreso__opcion .icon { --fk-icon-size: 14px; display: none; }
+  .regreso__opcion input:checked + span { border-color: var(--fk-accent); background: var(--fk-accent-subtle); color: var(--fk-text-accent); }
+  .regreso__opcion input:checked + span .icon { display: block; }
+  .regreso__opcion input:focus-visible + span { outline: 2px solid var(--fk-accent); outline-offset: 2px; }
+  .regreso__teja { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--fk-radius-md); background: var(--fk-accent-subtle); color: var(--fk-text-accent); }
+  .regreso__diferencia { margin: -6px 2px 0; font-size: 0.875rem; line-height: 1.45; color: var(--fk-text-secondary); }
+  .regreso__diferencia:empty { display: none; }
+  .regreso__listo { width: 100%; min-height: 50px; }
+  .regreso-fin { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+  .regreso-fin__titulo { margin: 6px 0 0; font-size: 1.375rem; font-weight: 750; outline: none; }
+  .regreso-fin__d { margin: 0 0 10px; line-height: 1.5; color: var(--fk-text-secondary); }
+  .regreso-fin__d b { color: var(--fk-text-primary); white-space: nowrap; }
+  .regreso--fin .modal__title { visibility: hidden; }
+
   #sec-dash .atencion-hoy__explica {
     display: flex;
     align-items: center;

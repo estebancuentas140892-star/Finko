@@ -662,6 +662,11 @@ export function createInitialState() {
        */
       seccionesVistas: [],
       /**
+       * El día en que se atendió "Qué bueno verte" (REG.1, ADR 268): "Ahora
+       * no" o "Listo". Sin bump de schema: ausente se lee como `null`.
+       */
+      regresoVisto: null,
+      /**
        * Candado de acceso local (CFG.5a, schema v36, ADR 063). null = sin
        * candado (default). Activo: `{ hash, salt, creado }`. Es pantalla de
        * privacidad, no cifrado: `fk_v1` sigue en texto plano.

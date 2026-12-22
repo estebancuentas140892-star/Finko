@@ -80,6 +80,7 @@ import { vigilarEnvios } from './toque.js';
 import { initHamaca } from './hamaca.js';
 import { initPorCompletar } from './por-completar.js';
 import { initPrimerosPasos } from './primeros-pasos.js';
+import { initRegreso } from './regreso.js';
 import { initHojaPerfil } from './hoja-perfil.js';
 import { initCompartirFinko } from './compartir-finko.js';
 import { initOrientacion } from './orientacion.js';
@@ -174,6 +175,8 @@ initAtencionHoy();
 initPorCompletar();
 // ORI.1f (ADR 215 D5): "Tus primeros pasos" sigue hasta completar los tres.
 initPrimerosPasos();
+// REG.1 (ADR 268): "Qué bueno verte", para quien vuelve tras varios días.
+initRegreso();
 // ADR 181 D2 (INI.6b): la hamaca de "Todo al día" mide el alto que le queda.
 initHamaca();
 // ADR 099 D6: el avatar de Inicio en móvil abre la hoja de perfil.

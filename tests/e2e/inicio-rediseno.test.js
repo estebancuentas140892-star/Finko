@@ -41,7 +41,7 @@ const fijo = (id, descripcion, monto, diaPago, categoria = 'Servicios') => ({
 
 // ORI.1f (ADR 215 D5): la hamaca es un premio; sale con la guía de primeros
 // pasos completa (una cuenta, un gasto y un fijo o una deuda).
-const GASTO_VIEJO = { id: 'g0', descripcion: 'Mercado', categoria: 'Mercado', monto: 42_000, fecha: '2026-11-10', cuentaId: 'c1', caracter: 'necesidad' };
+const GASTO_VIEJO = { id: 'g0', descripcion: 'Mercado', categoria: 'Mercado', monto: 42_000, fecha: '2026-11-14', cuentaId: 'c1', caracter: 'necesidad' };
 
 /** El caso del tablero: un arriendo vencido ayer, Netflix y Claro hoy, el colegio el jueves. */
 function estado(extra = {}) {

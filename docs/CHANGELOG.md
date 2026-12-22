@@ -1,6 +1,6 @@
 # Changelog - Finko Claude
 
-> Revisado: 2026-12-21.
+> Revisado: 2026-12-22.
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/).
 Versiones en [Semantic Versioning](https://semver.org/lang/es/).
@@ -11,6 +11,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 ---
 
 ## Mes corriente (2026-12)
+
+### feat(inicio): REG.1, regreso sin regaño · 2026-12-22
+
+[ADR 268](DECISIONS/268-regreso-sin-regano.md); ficha [`contexto/regreso.md`](contexto/regreso.md). SW v1036. Pedido directo.
+
+- Tras 5 días sin anotar, Inicio en el teléfono saluda con Tino y ofrece "Ponte al día": corregir el saldo de cada cuenta y decir qué se pagó. Tras 30, "Empezar desde hoy".
+- La diferencia se reparte sola entre los pagos marcados y un ajuste de saldo; no crea gastos inventados.
+- La ausencia sale de lo anotado, no de cuándo se abre la app.
 
 ### feat(config): salario mínimo 2027 y el dólar dice que es el oficial · 2026-12-21
 
