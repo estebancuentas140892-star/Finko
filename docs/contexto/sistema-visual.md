@@ -88,8 +88,8 @@
 | Barra del bloque Ahorro (ficha 04, ADR 104) | `modules/ui/bloque-ahorro.js` | `MODALIDADES_BLOQUE_AHORRO`, `htmlBarraBloqueAhorro()`, `.bloque-tabs--ahorro` | |
 | Isotipo del sidebar ([ADR 103](../DECISIONS/103-el-isotipo-de-finko.md); antes la "F" de NAV2.1b) | `styles/layout.css` + `index.html` | `.sidebar__logo-mark`, `.marca-isotipo`, `#id-isotipo` | ~41 |
 | Pastilla "Registrar" + indicador fijo del bottom nav (NAV2.1c) | `styles/responsive.css` | `.nav-item__fab`, `.nav-item.active::before` (bloque móvil) | ~104, ~136 |
-| Estilos del wizard de bienvenida (DIS.6/C1) | `styles/modals.css` | `.modal--onboarding`, `.onboarding__*` | ~444 |
-| Isotipo del wizard (DIS.6/C2; ADR 103) | `modules/ui/onboarding.js`, `infra/icons.js` | `_renderPaso1()`, `.onboarding__hero`, `isotipo()` | ~80 |
+| Estilos del primer uso (ADR 271) | `styles/primer-uso.css` | `.primer-uso`, `.pu*` | |
+| Isotipo del wizard (DIS.6/C2; ADR 103) | `modules/ui/onboarding.js`, `infra/icons.js` | `htmlPasoNombre()`, `.pu__marca`, `isotipo()` | ~80 |
 | Isotipo en el perfil de Inicio (DIS.6/C4; ADR 103) | `styles/components/domain.css` + `index.html` | `.perfil-inicio__marca` | ~870 |
 | Zonas táctiles de 44px de la capa (DIS.6/C5) | `styles/modals.css` | `.modal__close.mas-sheet__close` | ~242 (la mitad de `.hub-tabs__tab` se fue con DIS.18) |
 

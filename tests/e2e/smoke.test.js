@@ -352,7 +352,8 @@ test.describe('Ocultar/mostrar el dinero disponible (IN.2)', () => {
         { id: 'c2', nombre: 'Efectivo', banco: 'Efectivo', tipo: 'Efectivo', saldo: 350000, activa: true },
       ],
       ingresos: [],
-      gastos: [],
+      // Con dos gastos ya pasó la llegada (ADR 271 D5) y se ve dónde está el dinero.
+      gastos: ['g1', 'g2'].map(id => ({ id, categoria: 'Mercado', monto: 10_000, fecha: '2026-01-05', cuentaId: 'c1' })),
       compromisos: [],
       metas: [],
     });
@@ -518,7 +519,8 @@ test.describe('Ocultar/mostrar el dinero disponible (IN.2)', () => {
         { id: 'c1', nombre: 'Bancolombia', banco: 'Bancolombia', tipo: 'Ahorros', saldo: 1450000, activa: true },
       ],
       ingresos: [],
-      gastos: [],
+      // Con dos gastos ya pasó la llegada (ADR 271 D5) y se ve dónde está el dinero.
+      gastos: ['g1', 'g2'].map(id => ({ id, categoria: 'Mercado', monto: 10_000, fecha: '2026-01-05', cuentaId: 'c1' })),
       compromisos: [],
       metas: [],
     });
@@ -1055,45 +1057,28 @@ test.describe.serial('Onboarding', () => {
     });
   });
 
-  test('se puede completar el wizard (nombre + aceptación legal, LEG.2) y no reaparece tras recarga', async ({ page }) => {
+  test('con el nombre y la casilla ya se puede entrar, y no reaparece tras recarga (ADR 271)', async ({ page }) => {
     // Cada test tiene su propio contexto de browser (localStorage limpio por defecto).
     // Solo navegamos directo; si hay contaminación por workers del SW, el retry
     // configurado en playwright.config.js lo resuelve.
     await page.goto('/');
 
-    // APR.6a (ADR 100 D1): primero, quién va a usar Finko.
-    await page.locator('#onboarding [data-action="onboarding-adulto"]').click();
-
-    // Paso 1: nombre. Tino saluda en el lugar del isotipo (ADR 130 D1), y su
-    // dibujo carga de verdad (un 404 dejaría el sol vacío).
-    const tino = page.locator('#form-onboarding .onboarding__tino[data-pose="saluda"] img');
+    // Tino saluda, y su dibujo carga de verdad (un 404 dejaría el sol vacío).
+    const tino = page.locator('#form-onboarding .pu__tino[data-pose="saluda"] img');
     await expect(tino).toBeVisible();
     await expect.poll(() => tino.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
-    await page.locator('#onboarding input[name="nombre"]').fill('María Camila');
-    await page.locator('#onboarding button[type="submit"]').click();
+    await page.locator('#onboarding-nombre').fill('María Camila');
+    await page.locator('#onboarding .pu-casilla label').click();
+    await page.locator('#form-onboarding [type="submit"]').click();
 
-    // Paso 2: aceptación obligatoria del paquete legal. El wizard sigue
-    // abierto (mismo overlay #onboarding, contenido reemplazado).
-    await expect(page.locator('#onboarding[data-open]')).toBeVisible({ timeout: 3_000 });
-    await page.locator('#form-onboarding-legal input[name="acepto"]').check();
-    await page.locator('#form-onboarding-legal button[type="submit"]').click();
-
-    // NIV.1 (ADR 230 D4): cómo quiere ver Finko. "Lo elijo después" deja
-    // Principiante, el más sencillo.
-    await expect(page.locator('#onboarding-nivel-titulo')).toHaveText('¿Cómo quieres usar Finko?');
-    await expect(page.locator('#onboarding .onboarding-nivel [data-nivel] .onboarding-quien__t')).toHaveText(['Principiante', 'Intermedio', 'Avanzado']);
-    await page.locator('#onboarding .onboarding-nivel [data-action="onboarding-nivel"]:not([data-nivel])').click();
-
-    // MEJ.2b (ADR 227 D3): sin cuentas, Tino ofrece la primera; es opcional.
-    await expect(page.locator('#onboarding-cuenta-titulo')).toHaveText('¡Listo, María Camila!');
+    // La segunda pantalla se puede dejar para después.
+    await expect(page.locator('#lugares-titulo')).toHaveText('¿Dónde tienes tu dinero?');
     await page.locator('#onboarding [data-action="onboarding-despues"]').click();
-
-    // Ahora sí, el wizard debe cerrarse.
     await expect(page.locator(modalCerrado('onboarding'))).toBeAttached({
       timeout: 3_000,
     });
 
-    // ADR 226 D2: Inicio arranca arriba y sin el foco en el campo del nombre.
+    // ADR 226 D2: Inicio arranca arriba y sin el foco en un campo.
     await expect(page.locator('#sec-dash.active')).toHaveCount(1);
     expect(await page.evaluate(() => Math.round(window.scrollY))).toBe(0);
     expect(await page.evaluate(() => document.activeElement?.name ?? '')).not.toBe('nombre');
@@ -1107,18 +1092,14 @@ test.describe.serial('Onboarding', () => {
     await expect(page.locator('#onboarding[data-open]')).toHaveCount(0);
   });
 
-  test('sin marcar la casilla de aceptación, el paso 2 no avanza', async ({ page }) => {
+  test('sin marcar la casilla de aceptación no avanza, y dice qué falta', async ({ page }) => {
     await page.goto('/');
+    await page.locator('#onboarding-nombre').fill('Julián');
+    await page.locator('#form-onboarding [type="submit"]').click();
 
-    await page.locator('#onboarding [data-action="onboarding-adulto"]').click();
-    await page.locator('#onboarding input[name="nombre"]').fill('Julián');
-    await page.locator('#onboarding button[type="submit"]').click();
-
-    await expect(page.locator('#onboarding[data-open]')).toBeVisible({ timeout: 3_000 });
-    await page.locator('#form-onboarding-legal button[type="submit"]').click();
-
-    // Sigue en el paso 2: el checkbox no se marcó, no hay forma de continuar.
-    await expect(page.locator('#form-onboarding-legal')).toBeVisible();
+    await expect(page.locator('#onboarding-falta-casilla')).toHaveText('Marca la casilla para seguir.');
+    await expect(page.locator('#onboarding-nombre')).toHaveValue('Julián');
+    await expect(page.locator('#onboarding-acepto')).not.toBeChecked();
     await expect(page.locator('#onboarding[data-open]')).toBeVisible();
   });
 });

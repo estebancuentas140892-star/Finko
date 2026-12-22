@@ -3,9 +3,9 @@
  *
  * Contrato:
  * - `renderBloqueAceptacion()` es el fragmento compartido (checkbox + enlaces al
- *   Centro Legal): lo usa el paso 2 del onboarding (usuario nuevo) y el gate
- *   independiente de esta misma pantalla (usuario existente cuya versión
- *   aceptada quedó vieja).
+ *   Centro Legal): lo usan el gate independiente de esta misma pantalla
+ *   (usuario existente cuya versión aceptada quedó vieja) y el adulto que
+ *   recibe un teléfono de niño. El usuario nuevo tiene su propia casilla.
  * - `initAceptacionLegal()` solo actúa sobre usuarios YA onboarded: un usuario
  *   nuevo resuelve la aceptación dentro del wizard (onboarding.js), no acá.
  * - El overlay `#aceptacion-legal` es bloqueante (`data-bloqueante`, ver
@@ -25,8 +25,8 @@ import { mostrarNovedadesSiHay } from './novedades.js';
 /**
  * true si el usuario ya completó el onboarding pero no aceptó la versión
  * vigente del paquete legal (nunca aceptó ninguna, o aceptó una anterior).
- * Un usuario nuevo (S.onboarded === false) no cuenta acá: su aceptación es
- * paso 2 del wizard, ver onboarding.js.
+ * Un usuario nuevo (S.onboarded === false) no cuenta acá: acepta en la
+ * primera pantalla, ver onboarding.js.
  * @returns {boolean}
  */
 export function faltaAceptarLegal() {
@@ -74,10 +74,10 @@ export function registrarAceptacion() {
 }
 
 /**
- * El camino del niño (APR.6a, ADR 100 D3): no acepta un contrato, deja dicho
- * que un adulto de su familia sabe que usa Finko. `via: 'nino'` lo distingue
- * de una aceptación del adulto; el gate solo mira la versión, así que al niño
- * no le salta. No hace save().
+ * El camino del niño (ADR 271 D6): quien lo cuida acepta por él en la primera
+ * pantalla. `via: 'nino'` lo distingue de la aceptación de un adulto para sí
+ * mismo; el gate solo mira la versión, así que al niño no le salta. No hace
+ * save().
  */
 export function registrarAvisoNino() {
   if (!S.config || typeof S.config !== 'object') S.config = {};

@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(primer-uso): INI.10, tu nombre y dónde está tu dinero · 2026-12-22
+
+[ADR 271](DECISIONS/271-primer-uso-nombre-y-donde-esta-tu-dinero.md); ficha [`contexto/inicio.md`](contexto/inicio.md). SW v1041.
+
+- Dos pantallas en vez de cinco. No se pregunta el nivel ni el tipo de cuenta: se empieza en Principiante y los bancos quedan como ahorros.
+- El borrador vive en `config.primerUso` y se guarda en cada tecla; quien cierra vuelve al mismo punto.
+- `llegada()` decide qué muestra Inicio con los datos, sin guardar marcas. Reemplaza "Tus primeros pasos" en el teléfono; el computador conserva su guía.
+- En el camino del niño acepta quien lo cuida.
+- Se fueron las pruebas del nivel al empezar, de la guía "N de 3" y de la oferta de salario al empezar: esas pantallas ya no existen.
+
 ### feat(inicio): INI.9b e INI.9c, qué hacer si no alcanza y lo propio de Avanzado · 2026-12-22
 
 [ADR 270](DECISIONS/270-inicio-por-niveles-en-el-telefono.md) D8 a D10; ficha [`contexto/inicio.md`](contexto/inicio.md). SW v1040.

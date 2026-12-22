@@ -288,7 +288,7 @@
 | Registro de aceptación en el estado | `modules/core/state.js` | `config.legalAceptado` | ~425 |
 | Migración v32 a v33 (grandfather) | `modules/core/storage.js` | `SCHEMA_VERSION = 33` | ~21, ~485 |
 | Bloque compartido + gate standalone | `modules/ui/aceptacion-legal.js` | `faltaAceptarLegal()`, `renderBloqueAceptacion()`, `registrarAceptacion()`, `initAceptacionLegal()` | |
-| Paso 2 del wizard | `modules/ui/onboarding.js` | `_renderPaso2()`, `_onSubmitPaso2()` | |
+| La casilla del primer uso (ADR 271 D2) | `modules/ui/onboarding.js` | `htmlPasoNombre()`, `_enviarNombre()` | |
 | Escape ignora overlays bloqueantes | `modules/ui/actions.js` | `_handleKeydown()`, `data-bloqueante` | ~54 |
 | Overlay del gate | `index.html` | `#aceptacion-legal` | |
 | Wiring de arranque | `modules/ui/bootstrap.js` | `initAceptacionLegal()`, tras `initOnboarding()` | |

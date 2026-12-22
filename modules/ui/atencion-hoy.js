@@ -78,7 +78,7 @@ import { registrarRender, programarRender, SALDO_MASCARA_CUENTA } from '../infra
 import { registrarAccion } from './actions.js';
 import { abrirModal } from './modales.js';
 import { montosOcultos } from '../infra/privacidad.js';
-import { guiaAbierta, cierreEnCurso } from './primeros-pasos.js';
+import { llegada } from './primeros-pasos.js';
 import { regresoPendiente } from '../infra/regreso.js';
 import { semanaALaVista } from './semana.js';
 import { nivelActual } from '../infra/nivel.js';
@@ -1055,7 +1055,7 @@ export function renderAtencionHoy() {
   const primera = oculto ? 'disponible' : primeraCifra(dinero, nivel);
   // ORI.1f (ADR 215 D5), REG.1 y SEM.1: un solo Tino en pantalla, el de la
   // tarjeta que esté a la vista.
-  const conTino = !guiaAbierta(S) && !cierreEnCurso(S) && regresoPendiente(S, hoyISO) === null && !semanaALaVista();
+  const conTino = llegada(S) === null && regresoPendiente(S, hoyISO) === null && !semanaALaVista();
   el.innerHTML = htmlAtencionHoy(grupos, {
     titulo: tituloDelMes(nivel, dinero.pagos > 0 ? primera : 'disponible', dinero.ultimoDia),
     mes: htmlMes(pagos, dinero, { nivel, oculto, plan: planDeInicio() }),

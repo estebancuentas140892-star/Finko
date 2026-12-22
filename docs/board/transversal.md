@@ -10,15 +10,15 @@
 
 ## Transversal (afecta varias secciones)
 
-### INI.10 - Primer uso en el teléfono
-- Prioridad  : alta
-- Estado     : pendiente
-- Área       : ambos
-- Objetivo   : dos pantallas, nombre y dónde tienes tu dinero, y la llegada a Inicio con el primer paso; sin preguntar el nivel
-- Secciones  : primer uso, Inicio
-- Archivos   : `modules/ui/onboarding.js`, `modules/ui/aceptacion-legal.js`
-- Depende de : nada. Aparte, con confirmación: borrar `modules/ui/hamaca.js` y sus pruebas, que quedaron sin uso
-- Modelo     : alta, esfuerzo alto
+### LIM.1 - Borrar la hamaca y lo que el primer uso dejó sin entrada
+- Prioridad  : baja
+- Estado     : pendiente, pide confirmación (borra archivos y pruebas)
+- Área       : code
+- Objetivo   : retirar `modules/ui/hamaca.js` con sus pruebas (ADR 270) y, si nadie la quiere en Mis cuentas, la oferta de salario al crear una cuenta de nómina (`_ofrecerSalario`, ADR 271)
+- Secciones  : Inicio, Mis cuentas
+- Archivos   : `modules/ui/hamaca.js`, `modules/dominio/tesoreria/`
+- Depende de : nada
+- Modelo     : baja, esfuerzo bajo
 
 > **Auditoría de rendimiento 2026-07 completa** (PERF.0 a PERF.4 cerradas, ver [`scripts/perf/BASELINE.md`](../../scripts/perf/BASELINE.md)). Los dos hallazgos que siguen mandando: `renderSmart()` ya evita el recálculo cruzado, y guardar cuesta ~5 ms debounced, así que la persistencia NO se reescribió ([ADR 030](../DECISIONS/030-persistencia-diferir-rewrite-salvaguarda-cuota.md); sus disparadores del D4 quedaron acotados a dos, T1 y T2, por el [ADR 068](../DECISIONS/068-perf5-sale-del-tablero-disparadores-verificables.md)). **Disciplina obligatoria de toda tarjeta PERF: correr `pnpm perf` antes y después y comparar contra BASELINE.md**, y `pnpm perf:fluidez` si la tarjeta toca CSS, modales, navegación o animaciones (PERF.11, 2026-10-28: lo que happy-dom no ve). Lo que PERF.11 y PERF.12 midieron y no corrigieron (PERF.13 a PERF.15) salió con el ADR 138 D4: el arranque quedó como umbral de MV2.28, y lo demás ya estaba bajo lo que se nota. Sus cifras son de ese instrumento (CPU 4x, 3.000 gastos).
 

@@ -1,42 +1,35 @@
 /**
  * onboarding-nino.test.js - el camino del niño en la primera visita (APR.6a,
- * ADR 100 D2 a D4).
+ * ADR 100; ADR 271 D6).
  *
  * Cubre:
- * - validarPasoNino(): nombre y edad (7 a 12) y el dibujo, con la voz del niño.
+ * - validarNino(): edad (7 a 12) y dibujo, con la voz del niño.
  * - perfilNinoSolo(): el perfil que queda, con "Tu familia" donde no hay tutor.
- * - htmlNinoNombre(), htmlNinoDibujo(), htmlNinoAntes(): las tres pantallas;
- *   los nombres se escapan.
+ * - htmlNino(): su edad y su dibujo en una pantalla; el nombre se escapa.
  */
 
 import { describe, it, expect } from 'vitest';
-import {
-  validarPasoNino,
-  perfilNinoSolo,
-  htmlNinoNombre,
-  htmlNinoDibujo,
-  htmlNinoAntes,
-  TE_NOMBRA_SIN_TUTOR,
-} from '../../modules/ui/onboarding-nino.js';
+import { validarNino, perfilNinoSolo, htmlNino, TE_NOMBRA_SIN_TUTOR } from '../../modules/ui/onboarding-nino.js';
 import { DIBUJOS } from '../../modules/infra/ilustraciones.js';
 
 const div = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
 
-describe('validarPasoNino()', () => {
-  it('pide nombre y edad con la voz del niño', () => {
-    expect(validarPasoNino({ nombre: '', edad: null }, 'nombre')).toEqual(['Escribe tu nombre.', 'Elige cuántos años tienes.']);
+describe('validarNino()', () => {
+  const dibujo = DIBUJOS[0].id;
+
+  it('pide la edad y el dibujo con la voz del niño', () => {
+    expect(validarNino({ edad: null, dibujo: '' })).toEqual(['Elige cuántos años tienes.', 'Elige tu dibujo.']);
   });
 
   it('solo acepta edades de 7 a 12 (ADR 093 D1)', () => {
-    expect(validarPasoNino({ nombre: 'Sofía', edad: 6 }, 'nombre')).toEqual(['Elige cuántos años tienes.']);
-    expect(validarPasoNino({ nombre: 'Sofía', edad: 13 }, 'nombre')).toEqual(['Elige cuántos años tienes.']);
-    expect(validarPasoNino({ nombre: 'Sofía', edad: 7 }, 'nombre')).toEqual([]);
-    expect(validarPasoNino({ nombre: 'Sofía', edad: 12 }, 'nombre')).toEqual([]);
+    expect(validarNino({ edad: 6, dibujo })).toEqual(['Elige cuántos años tienes.']);
+    expect(validarNino({ edad: 13, dibujo })).toEqual(['Elige cuántos años tienes.']);
+    expect(validarNino({ edad: 7, dibujo })).toEqual([]);
+    expect(validarNino({ edad: 12, dibujo })).toEqual([]);
   });
 
   it('el dibujo tiene que ser del catálogo', () => {
-    expect(validarPasoNino({ dibujo: 'foto' }, 'dibujo')).toEqual(['Elige tu dibujo.']);
-    expect(validarPasoNino({ dibujo: DIBUJOS[0].id }, 'dibujo')).toEqual([]);
+    expect(validarNino({ edad: 8, dibujo: 'foto' })).toEqual(['Elige tu dibujo.']);
   });
 });
 
@@ -50,42 +43,24 @@ describe('perfilNinoSolo()', () => {
   });
 });
 
-describe('las tres pantallas', () => {
-  it('nombre y edad: seis edades de 7 a 12 y la salida al camino del adulto', () => {
-    const d = div(htmlNinoNombre({ nombre: '', edad: null, dibujo: '' }));
+describe('htmlNino() (ADR 271 D6)', () => {
+  it('Tino lo saluda por su nombre, con seis edades y todo el catálogo de dibujos', () => {
+    const d = div(htmlNino({ nombre: 'Sofía', edad: null, dibujo: '' }));
+    expect(d.querySelector('#onboarding-nino-titulo').textContent).toBe('¡Hola, Sofía! Soy Tino.');
     expect([...d.querySelectorAll('input[name="edad"]')].map(i => i.value)).toEqual(['7', '8', '9', '10', '11', '12']);
+    expect(d.querySelectorAll('input[name="dibujo"]')).toHaveLength(DIBUJOS.length);
     expect(d.querySelector('[data-action="onboarding-adulto"]').textContent).toBe('Tengo 13 años o más');
     expect(d.querySelector('[data-action="onboarding-volver"]')).not.toBeNull();
-    // Tino pregunta y los puntos dicen en qué paso va (ADR 124 D9).
-    expect(d.querySelector('#onboarding-nino-titulo').textContent).toBe('¡Hola! Soy Tino. ¿Cómo te llamas?');
-    expect(d.querySelector('.kpasos').getAttribute('aria-label')).toBe('Paso 1 de 3');
   });
 
-  it('nombre y edad: recuerda lo elegido al volver', () => {
-    const d = div(htmlNinoNombre({ nombre: 'Sofía', edad: 9, dibujo: '' }));
-    expect(d.querySelector('#onboarding-nino-nombre').value).toBe('Sofía');
+  it('recuerda lo elegido al volver', () => {
+    const d = div(htmlNino({ nombre: 'Sofía', edad: 9, dibujo: DIBUJOS[2].id }));
     expect(d.querySelector('input[name="edad"]:checked').value).toBe('9');
+    expect(d.querySelector('input[name="dibujo"]:checked').value).toBe(DIBUJOS[2].id);
   });
 
-  it('dibujo: todo el catálogo, sin fotos, con el nombre del niño en el título', () => {
-    const d = div(htmlNinoDibujo({ nombre: 'Sofía', edad: 8, dibujo: '' }));
-    expect(d.querySelectorAll('input[name="dibujo"]')).toHaveLength(DIBUJOS.length);
-    expect(d.querySelector('#onboarding-nino-titulo').textContent).toBe('Elige tu dibujo, Sofía. Así te reconoces.');
-    expect(d.textContent).toContain('Aquí no usamos fotos tuyas.');
-  });
-
-  it('antes de empezar: el botón es el aviso y los documentos quedan para el adulto (D3)', () => {
-    const d = div(htmlNinoAntes({ nombre: 'Sofía', edad: 8, dibujo: DIBUJOS[0].id }));
-    expect(d.querySelector('[type="submit"]').textContent.trim()).toBe('Un adulto de mi familia sabe que uso Finko');
-    expect(d.querySelector('input[type="checkbox"]')).toBeNull();
-    expect([...d.querySelectorAll('[data-action="abrir-legal"]')].map(b => b.dataset.doc))
-      .toEqual(['terminos-y-condiciones', 'politica-de-privacidad']);
-    expect(d.querySelector('#onboarding-nino-titulo').textContent).toBe('Antes de empezar');
-    expect(d.textContent).toContain('Todo se queda en este teléfono. No necesitas correo ni internet.');
-  });
-
-  it('los nombres se escapan', () => {
-    const d = div(htmlNinoDibujo({ nombre: '<b>x</b>', edad: 8, dibujo: DIBUJOS[0].id }));
-    expect(d.querySelector('#onboarding-nino-titulo').textContent).toBe('Elige tu dibujo, <b>x</b>. Así te reconoces.');
+  it('el nombre se escapa', () => {
+    const d = div(htmlNino({ nombre: '<b>x</b>', edad: 8, dibujo: '' }));
+    expect(d.querySelector('#onboarding-nino-titulo').textContent).toBe('¡Hola, <b>x</b>! Soy Tino.');
   });
 });

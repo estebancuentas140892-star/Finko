@@ -258,6 +258,15 @@ function _rotuloDeInicio(primera, nivel) {
   return corto ? `Hola, ${corto}. ${que}` : que;
 }
 
+/** El saludo y lo que dice la cifra van en trozos aparte: al llegar, cada uno ocupa su renglón. */
+function _pintarRotulo(label, texto) {
+  const [, saludo = '', que] = /^(Hola, .*?\. )?(.*)$/.exec(texto);
+  label.textContent = saludo;
+  const trozo = document.createElement('span');
+  trozo.textContent = que;
+  label.append(trozo);
+}
+
 /**
  * "Dónde está tu dinero", en el teléfono (ADR 270 D4). Cuando arriba va lo
  * que puedes gastar, esta pieza dice el total: las dos cifras se leen.
@@ -359,7 +368,7 @@ export function updSaldo() {
   // La pieza verde es de Principiante; en los otros la cifra va suelta.
   hero?.classList.toggle('hero-inicio--pieza', nivel === 'principiante' && !sinCuentas);
   hero?.classList.toggle('hero-inicio--gastar', primera === 'gastar');
-  if (label) label.textContent = _rotuloDeInicio(primera, nivel);
+  if (label) _pintarRotulo(label, _rotuloDeInicio(primera, nivel));
 
   if (guia)  guia.hidden  = !sinCuentas;
   if (desc)  desc.hidden  =  sinCuentas;
