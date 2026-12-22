@@ -2573,25 +2573,36 @@
     </div>
   </div>
 
-  <!-- GUARDAR UNA COPIA (ADR 273): ui/copia.js. -->
+  <!-- GUARDAR UNA COPIA y RECUPERARLA (ADR 274): ui/copia.js. -->
   <div class="modal-overlay modal-overlay--sheet" id="modal-copia"
        role="dialog" aria-modal="true" aria-labelledby="copia-titulo" aria-hidden="true">
     <div class="modal modal--sheet ini-hoja">
       <button class="modal__close ini-hoja__cerrar" type="button" data-action="modal-close" aria-label="Cerrar">
         <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
       </button>
-      <div class="ini-hoja__interior">
+      <form class="ini-hoja__interior" id="copia-form" novalidate>
         <div class="ini-hoja__cabeza">
           <h2 class="ini-hoja__titulo" id="copia-titulo">Guardar una copia</h2>
         </div>
-        <div class="ini-hoja__cuerpo">
-          <div id="copia-error" role="alert"></div>
-          <p class="ini-hoja__nota">Finko crea un archivo con todo lo que has anotado. Envíalo a tu correo o guárdalo en la nube, para tenerlo si cambias de celular.</p>
+        <div class="ini-hoja__cuerpo" id="copia-cuerpo"></div>
+        <div class="ini-hoja__pie" id="copia-pie"></div>
+      </form>
+    </div>
+  </div>
+  <div class="modal-overlay modal-overlay--sheet" id="modal-recuperar"
+       role="dialog" aria-modal="true" aria-labelledby="recuperar-titulo" aria-hidden="true">
+    <div class="modal modal--sheet ini-hoja">
+      <button class="modal__close ini-hoja__cerrar" type="button" data-action="modal-close" aria-label="Cerrar">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+      <form class="ini-hoja__interior" id="recuperar-form" novalidate>
+        <div class="ini-hoja__cabeza">
+          <h2 class="ini-hoja__titulo" id="recuperar-titulo">Recuperar tus datos</h2>
         </div>
-        <div class="ini-hoja__pie">
-          <button type="button" class="ini-boton ini-boton--dinero" id="copia-crear" data-action="copia-crear">Crear la copia</button>
-        </div>
-      </div>
+        <div class="ini-hoja__cuerpo" id="recuperar-cuerpo"></div>
+        <div class="ini-hoja__pie" id="recuperar-pie"></div>
+      </form>
+      <input type="file" id="recuperar-archivo" accept=".json,.txt" hidden />
     </div>
   </div>
 

@@ -46,7 +46,7 @@ Es un diálogo y no una sección: en iPhone el teclado solo abre si el foco lleg
 
 Más dice si hay una y de cuándo. La hoja crea el mismo archivo de Ajustes, que también la sigue ofreciendo. En iPhone sale por "Compartir" (correo, Archivos, nube); en Android se descarga, porque Chrome no comparte ese tipo de archivo.
 
-Los pasos para ponerle contraseña ahí mismo y para enviarla llegaron al lienzo después: van en una siguiente entrega.
+Los pasos para ponerle contraseña ahí mismo y para enviarla llegaron al lienzo después: los aplica el [ADR 274](274-guardar-una-copia-y-recuperarla.md).
 
 El lienzo dice "a tu celular le falta espacio". Finko no puede saber la causa, así que dice "puede que".
 

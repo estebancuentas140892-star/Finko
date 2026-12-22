@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(copia): UBI.2, contraseña, envío y recuperación en el teléfono · 2026-12-22
+
+[ADR 274](DECISIONS/274-guardar-una-copia-y-recuperarla.md); ficha [`contexto/sistema-visual.md`](contexto/sistema-visual.md). SW v1043.
+
+- En Android se comparte como `.txt` porque el navegador no deja compartir `.json`; recuperar lee los dos.
+- La copia lleva dentro su propia fecha: antes, al recuperarla, Finko decía que nunca se había guardado una.
+- Recuperar rechaza un archivo que no sea de Finko; la importación del computador solo mira que sea JSON.
+- Un interruptor con `data-action` que no repinta vuelve solo a su sitio (la acción delegada cancela el toque): ahí va `change`.
+
 ### feat(navegacion): UBI.1, Más en tres grupos, buscar en todo Finko y un color por parte · 2026-12-22
 
 [ADR 272](DECISIONS/272-un-color-para-cada-parte.md) y [273](DECISIONS/273-ubicarse-mas-y-buscar.md); ficha [`contexto/sistema-visual.md`](contexto/sistema-visual.md). SW v1042. Solo el teléfono.

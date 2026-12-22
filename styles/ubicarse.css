@@ -108,7 +108,6 @@
      Las piezas van más cerca del borde que el texto, como en Inicio. */
   #sec-mas .section__title { font-size: min(2.375rem, 9.6vw); }
   #panel-mas { display: flex; flex-direction: column; gap: 8px; margin: 10px calc(10px - var(--fk-space-4)) 0; }
-  #mas-aviso:empty { display: none; }
   .mas-buscar {
     display: flex;
     align-items: center;
@@ -191,6 +190,26 @@
   .mas-renglon__nombre { font-family: var(--fk-font-display); font-size: 1.125rem; line-height: 1.25; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; }
   .mas-renglon .mas-parte__linea { display: flex; align-items: flex-start; gap: 6px; }
   .mas-renglon .mas-parte__linea .icon { --fk-icon-size: 18px; flex: none; margin-top: 1px; }
+  /* ── GUARDAR UNA COPIA Y RECUPERARLA (ADR 274) ──────────────── */
+  .copia-fila { box-sizing: border-box; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 12px 18px; border: 0; border-radius: var(--fk-forma-compacta); background: var(--fk-pz-neutra); box-shadow: inset 0 0 0 1.5px var(--fk-border-default); color: var(--fk-text-primary); font-family: inherit; text-align: left; cursor: pointer; }
+  .copia-fila .icon { --fk-icon-size: 24px; flex: none; }
+  .copia-fila--elegida { background: var(--fk-pz-bien); box-shadow: inset 0 0 0 2px var(--fk-pz-bien-icono); }
+  .copia-fila__textos { flex: 1; min-width: 0; font-size: 0.9375rem; line-height: 1.35; overflow-wrap: break-word; }
+  .copia-fila__textos b { display: block; font-size: 1.0625rem; }
+  .copia-clave { padding: 14px 18px; border-radius: var(--fk-forma-compacta); background: var(--fk-pz-neutra); box-shadow: inset 0 0 0 1.5px var(--fk-border-default); color: var(--fk-text-primary); }
+  .copia-clave label { font-size: 1rem; line-height: 1.35; }
+  .copia-clave__fila { display: flex; align-items: center; gap: 8px; border-bottom: 3px solid var(--fk-pz-bien-icono); }
+  .copia-clave input { flex: 1; min-width: 0; min-height: 48px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 1.25rem; }
+  .copia-clave input:focus { outline: none; }
+  .copia-clave__fila:has(input:focus-visible) { outline: 3px solid var(--fk-border-focus); outline-offset: 0; border-radius: 4px; }
+  .copia-clave__ver { display: flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; background: none; color: inherit; cursor: pointer; }
+  .copia-clave p { margin: 8px 0 0; font-size: 0.9375rem; line-height: 1.4; color: var(--fk-text-secondary); }
+  .copia-clave p.copia-clave__error { color: var(--fk-danger-text); font-weight: var(--fk-font-semibold); }
+  .copia-clave__error:empty, #copia-fallo:empty, #recuperar-fallo:empty, #copia-clave-lugar:empty { display: none; }
+  .copia-donde b { color: var(--fk-text-primary); }
+  .copia-reemplaza { display: flex; gap: 10px; }
+  .copia-reemplaza .icon { --fk-icon-size: 20px; flex: none; margin-top: 2px; }
+
   .mas-aviso { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: var(--fk-forma-compacta); background: var(--fk-pz-bien); color: var(--fk-text-primary); }
   .mas-aviso__icono { display: flex; flex: none; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 16px 7px; background: var(--fk-pz-dinero); color: var(--fk-pz-sobre); }
   .mas-aviso__icono .icon { --fk-icon-size: 22px; }

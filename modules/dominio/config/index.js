@@ -31,7 +31,7 @@ import {
 } from '../../infra/cripto-respaldo.js';
 import { pedirContrasenaRespaldo } from '../../ui/contrasena-respaldo.js';
 import { abrirModal } from '../../ui/modales.js';
-import { renderPanelConfig, renderModalFiscal, desdeMiles, textoUltimoRespaldo, alternarFila, htmlResumenBorrado, htmlValoresAlDia } from './view.js';
+import { renderPanelConfig, renderModalFiscal, desdeMiles, textoUltimoRespaldo, lineaCopia, alternarFila, htmlResumenBorrado, htmlValoresAlDia } from './view.js';
 import { documentoLegalPorId, cargarDocumentoLegal, VERSION_LEGAL } from './legal.js';
 import { validarPin, crearBloqueo, verificarPin, limpiarFallos, candadoActivo } from './bloqueo.js';
 import { confirmarPin } from '../../ui/bloqueo-acceso.js';
@@ -90,67 +90,78 @@ async function _exportarDatos() {
  * @returns {Promise<boolean>} true si el archivo salió.
  */
 async function _descargarRespaldo(opciones) {
-  return (await _crearRespaldo(opciones)) === 'lista';
+  return (await _crearRespaldo(opciones)).como === 'lista';
 }
 
-/** "Guardar una copia" de Más y del buscador (ADR 273 D5). */
-export const guardarCopia = () => _crearRespaldo({ compartir: true });
+/**
+ * "Guardar una copia" del teléfono (ADR 274): la contraseña ya viene de su
+ * hoja. En iPhone el archivo sale por "Compartir", que es donde se elige el
+ * lugar; en los demás se descarga.
+ *
+ * @param {string|null} contrasena
+ */
+export const guardarCopia = (contrasena) => _crearRespaldo({ compartir: esIOS(), contrasena });
 
 /**
- * Crea el archivo y lo entrega. Con `compartir`, en iPhone sale por
- * "Compartir", que ofrece correo, Archivos y la nube; donde no se puede
- * compartir este tipo de archivo, se descarga.
+ * Crea el archivo y lo entrega.
  *
- * @param {{ pedirPin?: boolean, compartir?: boolean }} [opciones]
- * @returns {Promise<'lista'|'cancelada'|'fallo'>}
+ * @param {{ pedirPin?: boolean, compartir?: boolean, contrasena?: string|null }} [opciones]
+ *   Sin `contrasena`, se pide si la persona activó el cifrado (CFG.4c).
+ * @returns {Promise<{ como: 'lista'|'cancelada'|'fallo', json?: string, nombre?: string }>}
  */
-async function _crearRespaldo({ pedirPin = true, compartir = false } = {}) {
-  if (pedirPin && !(await confirmarPin())) return 'cancelada';
+async function _crearRespaldo({ pedirPin = true, compartir = false, contrasena } = {}) {
+  if (pedirPin && !(await confirmarPin())) return { como: 'cancelada' };
 
   // Cifrado opcional (CFG.4c, ADR 043 D2.3). El PIN de arriba autoriza la
   // acción dentro de la app; esta contraseña abre el archivo. Son secretos
   // distintos y se piden por separado, en ese orden.
-  const cifrar = S.config?.respaldoCifrado === true && cifradoDisponible();
-  let contrasena = null;
-  if (cifrar) {
-    contrasena = await pedirContrasenaRespaldo({ modo: 'crear' });
-    if (contrasena === null) return 'cancelada'; // no se exporta nada.
+  let clave = contrasena ?? null;
+  if (contrasena === undefined && S.config?.respaldoCifrado === true && cifradoDisponible()) {
+    clave = await pedirContrasenaRespaldo({ modo: 'crear' });
+    if (clave === null) return { como: 'cancelada' }; // no se exporta nada.
   }
 
   try {
-    const plano = JSON.stringify(S, null, 2);
-    const json  = contrasena === null ? plano : await cifrarRespaldo(plano, contrasena);
     const fecha = hoy();
+    // El archivo lleva su propia fecha: al recuperarlo se dice de cuándo es.
+    const plano = JSON.stringify({ ...S, config: { ...S.config, ultimoRespaldoISO: fecha } }, null, 2);
+    const json  = clave === null ? plano : await cifrarRespaldo(plano, clave);
     // El nombre distingue los dos archivos: restaurar el que no era pide la
     // contraseña equivocada y confunde justo cuando el usuario tiene prisa.
-    const nombre = contrasena === null
+    const nombre = clave === null
       ? `finko-backup-${fecha}.json`
       : `finko-backup-cifrado-${fecha}.json`;
-    const como = compartir ? await _compartirRespaldo(json, nombre) : 'no';
-    if (como === 'cancelada') return como;
-    if (como === 'no') _bajarRespaldo(json, nombre);
-
-    // Sello del último respaldo (CFG.4b, ADR 043 D2.2). Solo el respaldo
-    // completo lo actualiza: exportar gastos a CSV no cuenta, es parcial.
-    if (!S.config || typeof S.config !== 'object') S.config = {};
-    S.config.ultimoRespaldoISO = fecha;
-    save();
-    const sello = document.getElementById('config-ultimo-respaldo');
-    if (sello) sello.textContent = textoUltimoRespaldo(fecha).replace(/\.$/, '');
-    // ADR 267: en el teléfono la línea de "Guardar una copia" deja de avisar.
-    const linea = sello?.closest('.config-fila__estado--aviso');
-    if (linea) {
-      linea.classList.remove('config-fila__estado--aviso');
-      linea.querySelector(':scope > .icon')?.remove();
-    }
-
+    const envio = compartir ? await enviarCopia({ json, nombre }) : 'no';
+    if (envio === 'cancelada') return { como: 'cancelada' };
+    if (envio === 'no') _bajarRespaldo(json, nombre);
+    _sellarRespaldo(fecha);
     announce('Datos exportados correctamente.');
-    return 'lista';
+    return { como: 'lista', json, nombre };
   } catch (err) {
     console.error('[config] exportarDatos falló:', err);
-    // La hoja de la copia dice su error en la pantalla.
-    if (!compartir) announce('No se pudo exportar. Intenta de nuevo.', 'assertive');
-    return 'fallo';
+    // La hoja del teléfono dice su error en la pantalla.
+    if (contrasena === undefined) announce('No se pudo exportar. Intenta de nuevo.', 'assertive');
+    return { como: 'fallo' };
+  }
+}
+
+/**
+ * Sello del último respaldo (CFG.4b, ADR 043 D2.2). Solo el respaldo completo
+ * lo actualiza: exportar gastos a CSV no cuenta, es parcial.
+ */
+function _sellarRespaldo(fecha) {
+  if (!S.config || typeof S.config !== 'object') S.config = {};
+  S.config.ultimoRespaldoISO = fecha;
+  save();
+  const sello = document.getElementById('config-ultimo-respaldo');
+  if (!sello) return;
+  const fila = sello.closest('.config-accion');
+  sello.textContent = fila ? lineaCopia(fecha).texto : textoUltimoRespaldo(fecha).replace(/\.$/, '');
+  // ADR 267: en el teléfono la línea de "Guardar una copia" deja de avisar.
+  const linea = sello.closest('.config-fila__estado--aviso');
+  if (linea) {
+    linea.classList.remove('config-fila__estado--aviso');
+    linea.querySelector(':scope > .icon')?.remove();
   }
 }
 
@@ -163,18 +174,78 @@ function _bajarRespaldo(json, nombre) {
   URL.revokeObjectURL(url);
 }
 
-/** @returns {Promise<'compartida'|'cancelada'|'no'>} "no": este teléfono no comparte el archivo. */
-async function _compartirRespaldo(json, nombre) {
-  if (!esIOS() || typeof globalThis.File !== 'function') return 'no';
-  const archivo = new globalThis.File([json], nombre, { type: 'application/json' });
-  if (!navigator.canShare?.({ files: [archivo] })) return 'no';
+/**
+ * El archivo como lo acepta el menú de compartir de este teléfono. Chrome en
+ * Android no comparte `.json` y sí `.txt`: el contenido es el mismo, y
+ * "Recuperar tus datos" lee los dos.
+ *
+ * @returns {File|null} null: este teléfono no comparte archivos.
+ */
+function _archivoParaEnviar({ json, nombre }) {
+  if (typeof globalThis.File !== 'function' || typeof navigator.share !== 'function') return null;
+  return [[nombre, 'application/json'], [nombre.replace(/json$/, 'txt'), 'text/plain']]
+    .map(([n, type]) => new globalThis.File([json], n, { type }))
+    .find(archivo => navigator.canShare?.({ files: [archivo] })) ?? null;
+}
+
+export const puedeEnviarCopia = (copia) => _archivoParaEnviar(copia) !== null;
+
+/**
+ * Abre el menú de compartir con la copia: correo, nube o la app que se use.
+ * @returns {Promise<'enviada'|'cancelada'|'no'>} "no": este teléfono no pudo.
+ */
+export async function enviarCopia(copia) {
+  const archivo = _archivoParaEnviar(copia);
+  if (!archivo) return 'no';
   try {
     await navigator.share({ files: [archivo], title: 'Copia de Finko' });
-    return 'compartida';
+    return 'enviada';
   } catch (err) {
-    // Cerró la hoja. Cualquier otra cosa (el PIN gastó el toque), se descarga.
+    // Cerró el menú. Cualquier otra cosa (el PIN gastó el toque) no se pudo.
     return err?.name === 'AbortError' ? 'cancelada' : 'no';
   }
+}
+
+/**
+ * Lee el archivo que la persona escogió, sin tocar sus datos (ADR 274 D4).
+ * @param {File} archivo
+ * @returns {Promise<{ texto: string, cifrada: boolean, fecha: string }|null>} null: no es una copia de Finko.
+ */
+export async function leerCopia(archivo) {
+  const texto = await archivo.text();
+  const cifrada = esRespaldoCifrado(texto);
+  const datos = cifrada ? null : _datosDeCopia(texto);
+  if (!cifrada && !datos) return null;
+  const fecha = datos?.config?.ultimoRespaldoISO ?? /\d{4}-\d{2}-\d{2}/.exec(archivo.name)?.[0] ?? '';
+  return { texto, cifrada, fecha };
+}
+
+/** El contenido de una copia, o null si el archivo es otra cosa. */
+function _datosDeCopia(texto) {
+  try {
+    const datos = JSON.parse(texto);
+    return Array.isArray(datos?.cuentas) && Array.isArray(datos?.gastos) ? datos : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Reemplaza los datos de este teléfono por los de la copia. Quien llama recarga.
+ * @param {{ texto: string, cifrada: boolean }} copia
+ * @param {string} contrasena
+ * @returns {Promise<'ok'|'clave'|'danada'|'cancelada'|'espacio'>}
+ */
+export async function recuperarCopia({ texto, cifrada }, contrasena) {
+  let contenido = texto;
+  if (cifrada) {
+    const r = await descifrarRespaldo(texto, contrasena);
+    if (!r.ok) return r.motivo === 'contrasena-incorrecta' ? 'clave' : 'danada';
+    contenido = r.json;
+  }
+  if (!_datosDeCopia(contenido)) return 'danada';
+  if (!(await confirmarPin())) return 'cancelada';
+  return restaurarBlob(contenido) === 'ok' ? 'ok' : 'espacio';
 }
 
 /**

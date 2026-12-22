@@ -6,8 +6,9 @@
  * 320 px con la letra al 130 % y axe en los dos temas.
  */
 
+import { readFile } from 'node:fs/promises';
 import { test, expect } from '@playwright/test';
-import { sembrar, estadoBase } from './helpers/estado.js';
+import { sembrar, sembrarSiVacio, estadoBase } from './helpers/estado.js';
 
 const CREADA = '2026-01-01T00:00:00.000Z';
 const hoyIso = () => {
@@ -127,19 +128,6 @@ test.describe('Ubicarse en el teléfono (ADR 273)', () => {
     await expect(cuerpo.locator('.buscar-fila__monto')).toHaveText(/•/);
   });
 
-  test('guardar una copia: se crea, avisa y Más dice que hay una', async ({ page }) => {
-    await sembrar(page, ESTADO());
-    await ir(page, 'mas');
-    const copia = page.locator('#sec-mas [data-parte="copia"]');
-    await expect(copia).toContainText('Todavía no tienes ninguna');
-    await copia.click();
-    const archivo = page.waitForEvent('download');
-    await page.locator('#copia-crear').click();
-    expect((await archivo).suggestedFilename()).toMatch(/\.json$/);
-    await expect(page.locator('#mas-aviso')).toContainText('Copia creada');
-    await expect(copia).toContainText('La última es de hoy');
-  });
-
   test('a 320 px con la letra al 130 % nada se sale en Más ni en el buscador', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
     await page.addInitScript(() => {
@@ -168,6 +156,115 @@ test.describe('Ubicarse en el teléfono (ADR 273)', () => {
       expect(await violaciones(page, '#modal-buscar')).toEqual([]);
     });
   }
+});
+
+test.describe('Guardar una copia y recuperarla (ADR 274)', () => {
+  test.use({ viewport: { width: 393, height: 852 }, hasTouch: true });
+
+  /** El menú de compartir de Android: acepta `.txt` y no `.json`. */
+  const conCompartir = (page) => page.addInitScript(() => {
+    navigator.canShare = ({ files }) => files.every(a => a.name.endsWith('.txt'));
+    navigator.share = async ({ files }) => { window.__enviado = files[0].name; };
+  });
+
+  /** Guarda desde la hoja abierta y devuelve el archivo descargado. */
+  const guardar = async (page) => {
+    const [archivo] = await Promise.all([page.waitForEvent('download'), page.locator('#copia-crear').click()]);
+    return archivo;
+  };
+
+  test('sin contraseña: queda guardada, se envía y Más dice de cuándo es', async ({ page }) => {
+    await conCompartir(page);
+    await sembrar(page, ESTADO());
+    await ir(page, 'mas');
+    const fila = page.locator('#sec-mas [data-parte="copia"]');
+    await expect(fila).toContainText('Todavía no tienes ninguna');
+    await fila.click();
+    expect((await guardar(page)).suggestedFilename()).toMatch(/^finko-backup-[\d-]+\.json$/);
+
+    const hoja = page.locator('#modal-copia[data-open]');
+    await expect(hoja.locator('h2')).toHaveText('Tu copia quedó guardada');
+    await expect(hoja).toContainText('Está en Descargas');
+    await hoja.locator('[data-action="copia-enviar"]').click();
+    await expect(hoja).toHaveCount(0);
+    expect(await page.evaluate(() => window.__enviado)).toMatch(/\.txt$/);
+    await expect(fila).toContainText('La última es de hoy');
+  });
+
+  test('con contraseña: se guarda, y otro celular la recupera entera', async ({ page, browser }) => {
+    await sembrar(page, ESTADO());
+    await ir(page, 'config');
+    await page.locator('#panel-config [data-action="copia-abrir"]').click();
+    await page.locator('label[for="copia-con-clave"]').click();
+    const clave = page.locator('#copia-clave');
+    await expect(clave).toBeFocused();
+    await clave.fill('corta');
+    await page.locator('#copia-crear').click();
+    await expect(page.locator('#copia-clave-error')).toContainText('al menos 8');
+    // El interruptor se quita y se pone, y cerrar no pregunta por cambios.
+    await page.locator('label[for="copia-con-clave"]').click();
+    await expect(clave).toHaveCount(0);
+    await page.locator('#modal-copia .modal__close').click();
+    await expect(page.locator('.modal-overlay[data-open]')).toHaveCount(0);
+    await page.locator('#panel-config [data-action="copia-abrir"]').click();
+    await page.locator('label[for="copia-con-clave"]').click();
+    await clave.fill('mi clave larga');
+    await page.locator('[data-action="copia-ver-clave"]').click();
+    await expect(clave).toHaveAttribute('type', 'text');
+    const archivo = await guardar(page);
+    expect(archivo.suggestedFilename()).toContain('cifrado');
+    const ruta = await archivo.path();
+    // Sin menú de compartir no se ofrece enviarla: se dice dónde está.
+    await expect(page.locator('#modal-copia')).toContainText('Búscala en Descargas');
+
+    // El celular nuevo: vacío.
+    const nuevo = await browser.newContext({ viewport: { width: 393, height: 852 }, hasTouch: true });
+    const p2 = await nuevo.newPage();
+    await sembrarSiVacio(p2, estadoBase());
+    await p2.goto(page.url());
+    await p2.locator('#panel-config [data-action="recuperar-abrir"]').click();
+    const hoja = p2.locator('#modal-recuperar');
+    await expect(hoja).not.toContainText('reemplaza');
+
+    await p2.locator('#recuperar-archivo').setInputFiles({ name: 'foto.json', mimeType: 'application/json', buffer: Buffer.from('{"a":1}') });
+    await expect(hoja).toContainText('Ese archivo no es una copia de Finko');
+
+    await p2.locator('#recuperar-archivo').setInputFiles({ name: archivo.suggestedFilename(), mimeType: 'application/json', buffer: await readFile(ruta) });
+    await expect(p2.locator('#copia-clave')).toBeFocused();
+    await p2.locator('#copia-clave').fill('otra clave');
+    await p2.locator('#recuperar-crear').click();
+    await expect(p2.locator('#copia-clave-error')).toHaveText('Esa contraseña no abre esta copia.');
+    await p2.locator('#copia-clave').fill('mi clave larga');
+    await p2.locator('#recuperar-crear').click();
+
+    await expect(p2.locator('#sec-mas.active .mas-aviso')).toContainText('Tus datos volvieron', { timeout: 10_000 });
+    await expect(p2.locator('.mas-cuentas__total')).toHaveText('$2.460.000');
+    // El aviso se va al salir de Más.
+    await p2.locator('#sec-mas a[href="#agenda"]').click();
+    await p2.goBack();
+    await expect(p2.locator('#sec-mas.active .mas-aviso')).toHaveCount(0);
+    await nuevo.close();
+  });
+
+  test('con datos en el celular, avisa que los reemplaza; cabe a 320 con la letra al 130 % y pasa axe', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.addInitScript(() => {
+      document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '20.8px'; });
+    });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await sembrar(page, ESTADO({ config: { respaldoCifrado: true } }));
+    await ir(page, 'config');
+    for (const [abrir, id] of [['copia-abrir', 'modal-copia'], ['recuperar-abrir', 'modal-recuperar']]) {
+      await page.locator(`#panel-config [data-action="${abrir}"]`).click();
+      const hoja = page.locator(`#${id}[data-open]`);
+      await expect(hoja).toBeVisible();
+      await page.waitForTimeout(400);
+      expect(await hoja.locator('.ini-hoja__interior').evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
+      expect(await violaciones(page, `#${id}`)).toEqual([]);
+      if (id === 'modal-recuperar') await expect(hoja).toContainText('La copia reemplaza todo lo que hay hoy en este celular.');
+      await page.keyboard.press('Escape');
+    }
+  });
 });
 
 test.describe('en el computador no cambia', () => {

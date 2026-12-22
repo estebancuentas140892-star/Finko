@@ -87,7 +87,7 @@ test.describe('Tu informe (ADR 233)', () => {
     await sembrar(page, ESTADO);
     await page.goto('/#config');
     await page.waitForSelector('#sec-config.active', { timeout: 10_000 });
-    await expect(page.locator('#panel-config [data-action="importar-datos"]')).toBeVisible();
+    await expect(page.locator('#panel-config [data-action="recuperar-abrir"]')).toBeVisible();
     await expect(page.locator('#panel-config [data-action="informe-abrir"]')).toHaveCount(0);
   });
 });

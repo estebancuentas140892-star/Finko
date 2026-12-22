@@ -13,7 +13,6 @@
 
 import { S, EventBus } from '../core/state.js';
 import { f, esc, hoy, formateadorFecha } from '../infra/utils.js';
-import { diasHastaFecha } from '../infra/bolsas.js';
 import { icon } from '../infra/icons.js';
 import { memoizar } from '../infra/memo.js';
 import { montosOcultos } from '../infra/privacidad.js';
@@ -25,6 +24,7 @@ import { calcularTotalCuentas, cuentasActivas } from '../dominio/tesoreria/logic
 import { esCuentaEfectivo } from '../dominio/tesoreria/logic/transferencias.js';
 import { calcularResumen, calcularPendiente } from '../dominio/personales/logic.js';
 import { repartirPorcentajes } from '../dominio/analisis/logic.js';
+import { lineaCopia } from '../dominio/config/view.js';
 import { MASCARA } from './inicio-mes.js';
 
 /** Desde cuántas cuentas ya no se cuentan por separado los bancos y el efectivo. */
@@ -82,15 +82,6 @@ function _toca(pago, fecha) {
   if (pago.dias === 1) return `Mañana toca ${pago.descripcion || 'un pago'}`;
   const dia = new Date(fecha.getFullYear(), fecha.getMonth(), fecha.getDate() + pago.dias);
   return `El ${formateadorFecha('es-CO', { weekday: 'long' }).format(dia)} toca ${pago.descripcion || 'un pago'}`;
-}
-
-/** "Todavía no tienes ninguna", "La última es de hoy", "La última es de hace 12 días". */
-export function lineaCopia(ultimaISO, hoyISO = hoy()) {
-  const dias = ultimaISO ? diasHastaFecha(ultimaISO, hoyISO) : null;
-  if (dias === null) return { texto: 'Todavía no tienes ninguna', estado: 'falta' };
-  const hace = Math.max(0, -dias);
-  if (hace === 0) return { texto: 'La última es de hoy', estado: 'bien' };
-  return { texto: hace === 1 ? 'La última es de ayer' : `La última es de hace ${hace} días`, estado: '' };
 }
 
 /**
@@ -205,11 +196,11 @@ function _htmlCuentas(t) {
 }
 
 /** El contenido de Más. Puro respecto al DOM. */
-export function htmlMas(d) {
+export function htmlMas(d, aviso = null) {
   const estadoCopia = { falta: icon('alert'), bien: icon('check'), '': '' }[d.copia.estado];
   return `
     <button type="button" class="mas-buscar" data-action="buscar-abrir" aria-haspopup="dialog">${icon('search')}<span>Busca en todo Finko</span></button>
-    <div id="mas-aviso"></div>
+    ${aviso ? `<div class="mas-aviso"><span class="mas-aviso__icono">${icon('check')}</span><p><b>${esc(aviso.titulo)}</b>${esc(aviso.texto)}</p></div>` : ''}
     <section class="mas-grupo" aria-labelledby="mas-dinero">
       <h2 class="mas-grupo__titulo" id="mas-dinero">Tu dinero</h2>${_htmlCuentas(d.tesoreria)}
       <div class="mas-pareja">${_htmlParte('movimientos', d.movimientos, d)}${_htmlParte('personales', d.personales, d)}
@@ -235,14 +226,21 @@ export function htmlMas(d) {
     </section>`;
 }
 
+/** Un aviso verde arriba, hasta salir de la pantalla. */
+let _aviso = null;
+export function avisarEnMas(aviso) {
+  _aviso = aviso;
+  renderMas();
+}
+
 const _aLaVista = () => location.hash === '#mas';
 
 /** Pinta Más si está a la vista. */
 export function renderMas() {
   const panel = document.getElementById('panel-mas');
   if (!panel || !_aLaVista()) return;
-  const html = htmlMas(lineasMas());
-  // Igual que antes: no se toca, para no soltar el foco ni el aviso.
+  const html = htmlMas(lineasMas(), _aviso);
+  // Igual que antes: no se toca, para no soltar el foco.
   if (panel.dataset.pintado === html) return;
   panel.innerHTML = html;
   panel.dataset.pintado = html;
@@ -264,8 +262,7 @@ export function initMenuMas() {
   const alLlegar = () => { _soloTelefono(); renderMas(); };
   alLlegar();
   window.addEventListener('hashchange', () => {
-    // Al volver se pinta de nuevo: el aviso de la copia ya se leyó.
-    if (_aLaVista()) document.getElementById('panel-mas')?.removeAttribute('data-pintado');
+    if (!_aLaVista()) _aviso = null;
     alLlegar();
   });
   _ANCHO?.addEventListener?.('change', _soloTelefono);

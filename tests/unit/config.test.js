@@ -626,7 +626,7 @@ describe('renderPanelConfig() - índice de filas bajo 1024px (ADR 112)', () => {
     expect(niveles.every(n => n.dataset.action === 'config-nivel')).toBe(true);
     // Lo que se hace de una vez es una fila que lo hace.
     const acciones = [...document.querySelectorAll('.config-accion[data-action]')].map(b => b.dataset.action);
-    expect(acciones).toEqual(['abrir-perfil-fiscal', 'exportar-datos', 'importar-datos', 'compartir-finko', 'buscar-actualizacion']);
+    expect(acciones).toEqual(['abrir-perfil-fiscal', 'copia-abrir', 'recuperar-abrir', 'compartir-finko', 'buscar-actualizacion']);
     // Lo que tiene más adentro se despliega en su sitio, por grupo.
     const filas = (i) => [...document.querySelectorAll('.config-grupo--tel')[i].querySelectorAll('.config-fila__boton[data-fila]')].map(b => b.dataset.fila);
     expect(filas(0)).toEqual(['familia']);
@@ -639,7 +639,8 @@ describe('renderPanelConfig() - índice de filas bajo 1024px (ADR 112)', () => {
     expect(ultimo.querySelector('[data-action="resetear-app"]')).not.toBeNull();
     // Acerca de, el CSV y la versión en su propio bloque ya no están.
     expect(document.querySelector('[data-fila="acerca"]')).toBeNull();
-    expect(document.querySelector('#config-importar-json')).not.toBeNull();
+    // El archivo se escoge en la hoja "Recuperar tus datos" (ADR 274).
+    expect(document.querySelector('#config-importar-json')).toBeNull();
   });
 
   it('una fila abierta sigue abierta después de repintar el panel (D2)', () => {
@@ -659,8 +660,8 @@ describe('renderPanelConfig() - índice de filas bajo 1024px (ADR 112)', () => {
     expect(valores.querySelector('button')).toBeNull();
     expect([...valores.querySelectorAll('.config-valor__nombre')].map(e => e.textContent)).toContain('Salario mínimo');
     expect(valores.querySelector('#toggle-servicios-externos')).not.toBeNull();
-    const copia = document.querySelector('.config-accion[data-action="exportar-datos"]');
-    expect(copia.querySelector('.config-fila__estado--aviso').textContent).toBe('Nunca has guardado un respaldo');
+    const copia = document.querySelector('.config-accion[data-action="copia-abrir"]');
+    expect(copia.querySelector('.config-fila__estado--aviso').textContent).toBe('Todavía no tienes ninguna');
     expect(document.getElementById('config-ultimo-respaldo')).not.toBeNull();
     const actualizar = document.getElementById('config-actualizar-btn');
     expect(actualizar.textContent).toContain('Tienes la versión');
