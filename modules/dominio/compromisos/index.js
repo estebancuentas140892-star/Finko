@@ -16,6 +16,7 @@ import { miles, desdeMiles } from '../../infra/miles.js';
 import { S, EventBus } from '../../core/state.js';
 import { save } from '../../core/storage.js';
 import { guardar, editar, eliminar, genId } from '../../infra/crud.js';
+import { soltarLosDeAdentro } from './acciones-fijo.js';
 import { registrarAccion } from '../../ui/actions.js';
 import { prepararHojaTelefono, refrescarCampoFinko, fechaCorta } from '../../ui/captura-telefono.js';
 import { abrirModal, cerrarModal } from '../../ui/modales.js';
@@ -859,6 +860,7 @@ async function _eliminarCompromiso(el) {
   for (const [cuentaId, delta] of reversion) _ajustarSaldoCuenta(cuentaId, delta);
   if (reversion.length) updSaldo();
 
+  soltarLosDeAdentro(id);
   eliminar('compromisos', id);
   _renderTodo();
   announce(`Compromiso "${compromiso.descripcion}" eliminado.`);

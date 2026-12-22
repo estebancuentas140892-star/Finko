@@ -28,10 +28,12 @@ import { mesTopeGastos } from '../dominio/gastos/view.js';
 import { accionRegistrada, dispatch, registrarAccion } from './actions.js';
 import { activas, ayer, categoriasParaElegir, detalleDe } from './anotar-datos.js';
 import * as vista from './anotar-vista.js';
+import { htmlFotoDe } from './anotar-reparto.js';
 import { irAMesDelBloque } from './bloque-gastos.js';
 import { htmlCalendario, montarCalendario } from './calendario-finko.js';
 import { abrirMiniHoja, cerrarMiniHoja, htmlMiniHoja } from './mini-hoja.js';
 import { abrirModal, cerrarModal } from './modales.js';
+import { ponerFoto } from './reparto.js';
 import { mostrarToast } from './toast.js';
 
 const _el = id => document.getElementById(id);
@@ -180,11 +182,11 @@ function _abrirHoja(nombre, origen) {
   _mini().dataset.hoja = nombre;
   abrirMiniHoja(_mini(), { origen, alCerrar: _alCerrarHoja });
   if (nombre === 'fecha') montarCalendario(_mini().querySelector('[data-calendario-finko]'), { valor: g.fecha, alElegir: iso => _poner({ fecha: iso }) });
-  if (nombre === 'foto') _verFactura(g.adjuntoId);
+  if (nombre === 'foto') _verFactura(g);
 }
 
-async function _verFactura(id) {
-  const guardado = await leerAdjunto(id).catch(() => null);
+async function _verFactura(g) {
+  const guardado = await leerAdjunto(g.adjuntoId).catch(() => null);
   const donde = _el('recibo-foto');
   if (!donde) return;
   if (!guardado) { donde.innerHTML = '<p class="ano-privacidad">Esta factura ya no está en tu celular. Puedes poner otra.</p>'; return; }
@@ -192,12 +194,21 @@ async function _verFactura(id) {
   const pdf = archivo.type === 'application/pdf';
   _soltarFoto();
   if (!pdf) _foto = URL.createObjectURL(archivo);
-  donde.innerHTML = vista.htmlHojaFoto({ vista: pdf ? previa ?? '' : _foto, nombre: ficha?.nombre });
+  donde.innerHTML = vista.htmlHojaFoto({ vista: pdf ? previa ?? '' : _foto, nombre: ficha?.nombre }) + htmlFotoDe(g, montosOcultos('gast') || montosOcultos());
+}
+
+/** El recibo al día, con el foco donde estaba. */
+function _listo() {
+  const hoja = _mini()?.dataset.hoja;
+  _cerrarHoja();
+  abrirRecibo(_id);
+  const vuelve = hoja === 'factura' || hoja === 'foto' ? '[data-hoja="foto"], [data-hoja="factura"]' : `[data-hoja="${hoja}"]`;
+  _el('dia-hoja-cuerpo').querySelector(vuelve)?.focus({ preventScroll: true });
+  announce('Listo, quedó corregido.');
 }
 
 /** Un dato corregido: si se puede, el recibo queda al día; si no, la hoja dice por qué. */
 function _poner(cambios) {
-  const hoja = _mini()?.dataset.hoja;
   const r = corregirGasto(_id, cambios);
   if (!r.ok) {
     _mini()?.querySelector('.pu-fallo')?.remove();
@@ -205,11 +216,7 @@ function _poner(cambios) {
     _mini()?.querySelector('.mini-hoja__cuerpo')?.scrollTo?.({ top: 0 });
     return;
   }
-  _cerrarHoja();
-  abrirRecibo(_id);
-  const vuelve = hoja === 'factura' || hoja === 'foto' ? '[data-hoja="foto"], [data-hoja="factura"]' : `[data-hoja="${hoja}"]`;
-  _el('dia-hoja-cuerpo').querySelector(vuelve)?.focus({ preventScroll: true });
-  announce('Listo, quedó corregido.');
+  _listo();
 }
 
 function _ponerCampo({ campo, valor }) {
@@ -229,15 +236,15 @@ function _guardarCorregido() {
 
 function _ponerFactura(archivo) {
   if (!archivo) return;
-  const adjunto = { archivo };
-  _poner({ adjuntoId: guardarConElGasto(adjunto) });
+  ponerFoto(_gasto(), guardarConElGasto({ archivo }));
+  _listo();
 }
 
 function _quitarFactura() {
-  const { adjuntoId } = _gasto();
   const id = _id;
-  _poner({ adjuntoId: null });
-  mostrarToast({ titulo: 'Quitaste la factura', detalle: 'El gasto sigue igual.', accion: { texto: 'Deshacer', alTocar: () => { corregirGasto(id, { adjuntoId }); if (_id === id && _overlay().hasAttribute('data-open')) abrirRecibo(id); } } });
+  const volver = ponerFoto(_gasto(), null);
+  _listo();
+  mostrarToast({ titulo: 'Quitaste la factura', detalle: 'El gasto sigue igual.', accion: { texto: 'Deshacer', alTocar: () => { volver(); if (_id === id && _overlay().hasAttribute('data-open')) abrirRecibo(id); } } });
 }
 
 /** Cierra la hoja y hace otra acción de Finko con este gasto. */

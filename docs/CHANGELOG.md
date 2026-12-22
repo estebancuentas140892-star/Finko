@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(fijos): FIJ.2, la factura con varios servicios se reparte · 2026-12-22
+
+[ADR 278](DECISIONS/278-una-factura-con-varios-servicios.md); ficha [`contexto/fijos-telefono.md`](contexto/fijos-telefono.md). SW v1047. Solo el teléfono.
+
+- La luz, el agua, el gas y el aseo de una misma factura quedan cada uno en su pago, o todos en uno solo. Se pregunta una vez por empresa.
+- Los valores leídos solo se usan si suman el total; lo demás queda en "Otros cobros".
+- Lo ya anotado de esa factura se reemplaza y de la cuenta sale la diferencia.
+- "Ya pagué los servicios, 191 mil" y el mensaje del banco con solo el total piden repartirlo antes de guardar.
+- Borrar el pago que reúne varios (también en el computador) devuelve los que tenía adentro.
+
 ### feat(fijos): FIJ.1, cuánto falta este mes y pagar contándolo · 2026-12-22
 
 [ADR 277](DECISIONS/277-fijos-se-pagan-contandolo.md); ficha [`contexto/fijos-telefono.md`](contexto/fijos-telefono.md). SW v1046. Solo el teléfono.

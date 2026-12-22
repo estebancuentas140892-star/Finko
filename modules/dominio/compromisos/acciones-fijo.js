@@ -96,11 +96,14 @@ export function corregirPago(gastoId, cambios) {
     editar('gastos', gastoId, cambios);
     return { ok: true, gastoId, deshacer: () => editar('gastos', gastoId, { adjuntoId: antes }) };
   }
+  // De una factura con varios servicios: sigue siendo de ella, y lo que trae vale mientras sume el pago.
+  const { cobro, servicios } = g;
+  const conSuCobro = (r, monto) => { if (cobro) editar('gastos', r.gastoId, { cobro, ...(servicios && monto === de.monto ? { servicios } : {}) }); return r; };
   const de = { id: g.compromisoId, monto: Number(g.monto), cuentaId: g.cuentaId ?? null, fecha: g.fecha, adjuntoId: g.adjuntoId ?? null, veces: g.periodos ?? 1 };
   deshacerPago(gastoId);
   const r = pagarFijo({ ...de, ...cambios });
-  if (r.ok) return r;
-  return { ...r, gastoId: pagarFijo(de).gastoId };
+  if (r.ok) return conSuCobro(r, cambios.monto ?? de.monto);
+  return { ...r, gastoId: conSuCobro(pagarFijo(de), de.monto).gastoId };
 }
 
 /** Cambia datos del fijo. @returns {() => void} Cómo volver atrás. */
@@ -116,14 +119,33 @@ export const pausarFijo = id => cambiarFijo(id, { pausas: pausasConNueva(fijoPor
 /** Reactivar uno en pausa, o uno al que se le había puesto un último pago. */
 export const reactivarFijo = id => cambiarFijo(id, { pausas: pausasAlReactivar(fijoPorId(id), hoy()), fechaFin: null });
 
+/** Los pagos que se guardaron dentro de este (ADR 278): la luz y el agua, dentro de EPM. */
+export const losDentroDe = id => (S.compromisos ?? []).filter(c => c.dentroDe === id);
+
+/**
+ * Vuelven a estar aparte los que estaban dentro de un fijo que se borra. Lo de
+ * este mes no se debe si ya se pagó con él.
+ * @returns {() => void} Cómo volver atrás.
+ */
+export function soltarLosDeAdentro(id) {
+  const mes = hoy().slice(0, 7);
+  const [a, m] = mes.split('-').map(Number);
+  const pagado = (S.gastos ?? []).some(g => g.compromisoId === id && g.fecha.startsWith(mes));
+  const reinicio = pagado ? `${m === 12 ? a + 1 : a}-${String(m === 12 ? 1 : m + 1).padStart(2, '0')}-01` : `${mes}-01`;
+  const atras = losDentroDe(id).map(c => cambiarFijo(c.id, { activo: true, dentroDe: null, reinicio }));
+  return () => atras.forEach(volver => volver());
+}
+
 /** Borra el fijo. Lo que ya se pagó se queda en Movimientos. */
 export function borrarFijo(id) {
   const c = { ...fijoPorId(id) };
+  const volverAdentro = soltarLosDeAdentro(id);
   eliminar('compromisos', id);
   updSaldo();
   return () => {
     if (fijoPorId(id)) return;
     guardar('compromisos', c);
+    volverAdentro();
     updSaldo();
     save();
   };

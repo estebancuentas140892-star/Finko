@@ -22,9 +22,9 @@ import { SALDO_MASCARA, renderAll } from '../infra/render.js';
 import { esc, f, hoy } from '../infra/utils.js';
 import { guardarConElGasto } from '../dominio/documentos/index.js';
 import {
-  borrarFijo, cambiarFijo, corregirPago, cuentaDelFijo, deshacerPago, fijoPorId, fondoDelPago, pagarFijo, pausarFijo, reactivarFijo,
+  borrarFijo, cambiarFijo, corregirPago, cuentaDelFijo, deshacerPago, fijoPorId, fondoDelPago, losDentroDe, pagarFijo, pausarFijo, reactivarFijo,
 } from '../dominio/compromisos/acciones-fijo.js';
-import { conArticulo, fechaLarga, mesDe, nombreDelFijo } from '../dominio/compromisos/fijos-textos.js';
+import { conArticulo, fechaLarga, lista, mayuscula, mesDe, nombreDelFijo } from '../dominio/compromisos/fijos-textos.js';
 import { cambiaElValor, cambiosDeCuando, fijosDelMes, mesMas, mesesQueToca, promedioDePagos, proximoDespuesDe, situacionDelPago, MESES_DE } from '../dominio/compromisos/logic/fijos-mes.js';
 import { htmlParaPagar } from '../dominio/compromisos/views/detalle.js';
 import { resumenDelMes } from '../dominio/compromisos/views/fijos.js';
@@ -33,8 +33,10 @@ import { activas } from './anotar-datos.js';
 import * as anotar from './anotar-vista.js';
 import { irAMesDelBloque } from './bloque-gastos.js';
 import * as vista from './fijo-vista.js';
+import { htmlFotoDe } from './anotar-reparto.js';
 import { abrirMiniHoja, cerrarMiniHoja, htmlMiniHoja } from './mini-hoja.js';
 import { abrirModal, cerrarModal } from './modales.js';
+import { ponerFoto } from './reparto.js';
 import { mostrarToast } from './toast.js';
 
 const _el = id => document.getElementById(id);
@@ -173,6 +175,7 @@ function _aparte(c, s) {
     if (fondo) partes.push(vista.htmlDeDondeSale(fondo, oculto));
     partes.push(htmlParaPagar(c, oculto));
   }
+  if (s.pago?.servicios) partes.push(vista.htmlLoQueTrae(s.pago.servicios, oculto));
   if (cambiaElValor(c) && s.pagos.length > 1) partes.push(vista.htmlUltimos(s.pagos, promedioDePagos(s.pagos), oculto));
   if (s.cuota) {
     partes.push(vista.htmlCuotas({
@@ -291,13 +294,13 @@ function _abrirHoja(nombre, origen) {
   _mini().dataset.hoja = nombre;
   abrirMiniHoja(_mini(), { origen, alCerrar: () => { _soltarFoto(); _el('fijo-mini').replaceChildren(); } });
   if (nombre === 'cuando' || nombre === 'como') _mini().querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
-  if (nombre === 'foto') _verFactura(s.pago.adjuntoId);
+  if (nombre === 'foto') _verFactura(s.pago);
 }
 
 const _leerFactura = id => _irA('fijo-anotar', { como: 'foto', id });
 
-async function _verFactura(id) {
-  const guardado = await leerAdjunto(id).catch(() => null);
+async function _verFactura(pago) {
+  const guardado = await leerAdjunto(pago.adjuntoId).catch(() => null);
   const donde = _el('fijo-foto');
   if (!donde) return;
   if (!guardado) { donde.innerHTML = '<p class="ano-privacidad">Esta factura ya no está en tu celular. Puedes poner otra.</p>'; return; }
@@ -305,7 +308,7 @@ async function _verFactura(id) {
   const pdf = archivo.type === 'application/pdf';
   _soltarFoto();
   if (!pdf) _foto = URL.createObjectURL(archivo);
-  donde.innerHTML = anotar.htmlHojaFoto({ vista: pdf ? previa ?? '' : _foto, nombre: ficha?.nombre });
+  donde.innerHTML = anotar.htmlHojaFoto({ vista: pdf ? previa ?? '' : _foto, nombre: ficha?.nombre }) + htmlFotoDe(pago, _oculto());
 }
 
 /** En la hoja chica, por qué no se pudo. */
@@ -375,15 +378,20 @@ function _guardarCorregido() {
   _listo();
 }
 
+/** El gasto del pago que se está viendo. */
+const _elPago = () => S.gastos.find(g => g.id === _situacion(fijoPorId(_visto.id)).pago.id);
+
 function _ponerFactura(archivo) {
   if (!archivo) return;
-  if (_corregirPago({ adjuntoId: guardarConElGasto({ archivo }) })) _listo();
+  ponerFoto(_elPago(), guardarConElGasto({ archivo }));
+  _listo();
 }
 
 function _quitarFactura() {
-  const r = _corregirPago({ adjuntoId: null });
+  const pago = _elPago();
+  const volver = ponerFoto(pago, null);
   _listo();
-  mostrarToast({ titulo: 'Quitaste la factura', detalle: 'El pago sigue igual.', accion: { texto: 'Deshacer', alTocar: () => { r.deshacer(); if (_overlay().hasAttribute('data-open')) _repintar('foto'); } } });
+  mostrarToast({ titulo: 'Quitaste la factura', detalle: 'Lo que pagaste sigue igual.', accion: { texto: 'Deshacer', alTocar: () => { volver(); if (_overlay().hasAttribute('data-open')) _repintar('foto'); } } });
 }
 
 // ── PAUSAR, REACTIVAR, BORRAR Y DEVOLVER UN PAGO ─────────────────
@@ -411,7 +419,9 @@ function _reactivar(id) {
 function _borrar(id) {
   const titulo = `Borraste ${_elNombre(id)}`;
   const pagos = (S.gastos ?? []).some(g => g.compromisoId === id);
-  _yaEsta(titulo, pagos ? 'Lo que ya pagaste sigue en Movimientos.' : 'Ya no se suma en tus fijos.', borrarFijo(id));
+  const adentro = losDentroDe(id).map(c => conArticulo(nombreDelFijo(c)));
+  const vuelven = adentro.length ? `${mayuscula(lista(adentro))} ${adentro.length > 1 ? 'vuelven' : 'vuelve'} a estar aparte.` : '';
+  _yaEsta(titulo, vuelven || pagos ? vuelven || 'Lo que ya pagaste sigue en Movimientos.' : 'Ya no se suma en tus fijos.', borrarFijo(id));
 }
 
 function _noLoPague() {

@@ -14,7 +14,7 @@ export const nombreDelFijo = c => c.descripcion || c.categoria || 'Pago fijo';
 
 /** Los nombres que se dicen con artículo. Los demás van solos: "Pagaste Netflix". */
 const _ARTICULOS = [
-  ['el', /^(?:arriendo|agua|gas|internet|celular|gimnasio|gym|soat|seguro|parqueadero|colegio|tel[eé]fono|cable|plan)\b/i],
+  ['el', /^(?:arriendo|agua|gas|internet|celular|gimnasio|gym|soat|seguro|parqueadero|colegio|tel[eé]fono|cable|plan|aseo)\b/i],
   ['la', /^(?:luz|energ[ií]a|administraci[oó]n|nevera|lavadora|universidad|mensualidad|pensi[oó]n|moto|cuota|tv|televisi[oó]n)\b/i],
 ];
 

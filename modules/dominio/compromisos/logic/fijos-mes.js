@@ -64,7 +64,8 @@ export function cuotaDe(c, fecha) {
  * varias cuentas es uno solo.
  * @param {Compromiso} c
  * @param {object[]} gastos
- * @returns {{ id: string, fecha: string, vence: string|null, monto: number, veces: number, cuentaId: string|null, adjuntoId: string|null, partes: number }[]}
+ * @returns {{ id: string, fecha: string, vence: string|null, monto: number, veces: number, cuentaId: string|null, adjuntoId: string|null, partes: number,
+ *   cobro: object|null, servicios: { nombre: string, monto: number }[]|null }[]}
  */
 export function pagosHechos(c, gastos = []) {
   const vencimientos = vencimientoDeCadaPago(c, gastos);
@@ -77,7 +78,7 @@ export function pagosHechos(c, gastos = []) {
     if (previo) { previo.monto += Number(g.monto) || 0; previo.partes += 1; continue; }
     grupos.set(clave, {
       id: g.id, fecha, vence: vencimientos.get(g.id)?.vence ?? null, monto: Number(g.monto) || 0,
-      veces: g.periodos > 1 ? g.periodos : 1, cuentaId: g.cuentaId ?? null, adjuntoId: g.adjuntoId ?? null, partes: 1,
+      veces: g.periodos > 1 ? g.periodos : 1, cuentaId: g.cuentaId ?? null, adjuntoId: g.adjuntoId ?? null, partes: 1, cobro: g.cobro ?? null, servicios: g.servicios ?? null,
     });
   }
   return [...grupos.values()].sort((a, b) => a.fecha.localeCompare(b.fecha));

@@ -38,6 +38,7 @@
 @import './anotar.css' layer(captura);
 @import './dia.css' layer(captura);
 @import './fijos.css' layer(captura);
+@import './reparto.css' layer(captura);
 @import './utils.css'      layer(utils);
 
 /* ── FUENTES SELF-HOSTED ─────────────────────────────────────── */
