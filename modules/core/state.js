@@ -516,6 +516,11 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  *                                           el aviso de respaldo atrasado cuando nunca
  *                                           exportó uno: el reloj arranca cuando empezó a
  *                                           haber algo que perder, no antes.
+ * @property {{ lugares: Array<{id: string, monto: number|null, nombre: string}>, abierto: string|null, despues?: boolean }} [primerUso]
+ *                                           Lo escrito en "¿Dónde tienes tu dinero?"
+ *                                           mientras no se crean las cuentas (ADR 271 D3).
+ * @property {boolean} [masDetalleVisto] - true si ya respondió a "¿Quieres ver más
+ *                                           detalle?" (ADR 271 D7).
  * @property {boolean} [respaldoCifrado] - true si el usuario quiere que el respaldo
  *                                           salga cifrado con contraseña (CFG.4c, ADR 043
  *                                           D2.3, schema v43). Ausente = false: el respaldo

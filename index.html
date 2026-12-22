@@ -746,6 +746,8 @@
             <!-- ADR 270 D2: lo que acompaña a la cifra según el nivel (los días
                  que quedan, una frase, o Libre y Tu fondo). updSaldo() lo llena. -->
             <div class="hero-inicio__libre" id="saldo-libre" hidden></div>
+            <!-- ADR 271 D5: "En Nequi", mientras no hay nada más anotado. -->
+            <p class="ini-en-donde" id="hero-en-donde" hidden></p>
             <!-- Conteo visible solo con el detalle colapsado (expandido lo
                  vuelve redundante); updSaldo() calcula el texto real. -->
             <p class="hero-inicio__desc" id="saldo-desc">efectivo + cuentas bancarias</p>
@@ -760,44 +762,18 @@
                  2026-07-31; el copy de los tres pasos queda provisional hasta
                  la revision de UX Writing (PI5). -->
             <div class="hero-guia" id="hero-guia-saldo" hidden>
-              <!-- ADR 126 D5: en el teléfono, la misma guía de tres pasos que
-                   escritorio, en línea de tiempo; el paso 2 dice "de abajo". -->
-              <div class="hero-guia__movil">
-                <!-- ADR 127 D6: Tino saluda a quien llega por primera vez, con
-                     su dibujo original sobre su sol. Decorativo: el saludo va
-                     escrito al lado. -->
-                <!-- SIT.1d (ADR 202 D9): Tino (56 desde ORI.1f) y su saludo en una fila; el
-                     título debajo, a todo el ancho y con balance. -->
-                <div class="hero-guia__bienvenida hero-guia__bienvenida--fila">
-                  <span class="tino-sol hero-guia__tino" data-pose="saluda" aria-hidden="true"><img class="tino-sol__img" src="assets/tino/tino-saluda.svg" alt="" width="662" height="1004" decoding="async" draggable="false"></span>
-                  <p class="hero-guia__kicker">Hola, soy Tino. Te acompaño en tus primeros pasos.</p>
+              <!-- ADR 271 D4: en el teléfono no hay guía, sino los lugares para
+                   tocar; ui/primeros-pasos.js pone el nombre y los lugares. -->
+              <div class="hero-guia__movil ini-lugares">
+                <div class="ini-lugares__saludo">
+                  <p id="hero-lugares-nombre">Hola</p>
+                  <span class="tino-sol" data-pose="saluda" aria-hidden="true"><img class="tino-sol__img" src="assets/tino/tino-saluda.svg" alt="" width="662" height="1004" decoding="async" draggable="false"></span>
                 </div>
-                <!-- ORI.1f (ADR 215 D5): el contador, que sigue en "Tus primeros
-                     pasos" (ui/primeros-pasos.js) con la primera cuenta. -->
-                <p class="hero-guia__cuenta"><span class="fk-unidad">0 de 3</span><span class="hero-guia__barra" aria-hidden="true"></span></p>
-                <p class="hero-guia__title fk-balance">Empecemos por saber cuánto tienes</p>
-                <p class="hero-guia__desc">Finko no se conecta a tu banco ni te pide datos. Tú registras, Finko calcula.</p>
-                <ol class="hero-guia__linea">
-                  <li class="hero-guia__hito hero-guia__hito--ahora">
-                    <span class="hero-guia__hito-n" aria-hidden="true">1</span>
-                    <p class="hero-guia__hito-t">Agrega tus cuentas</p>
-                    <p class="hero-guia__hito-d">Efectivo, bancos y billeteras.</p>
-                  </li>
-                  <li class="hero-guia__hito">
-                    <span class="hero-guia__hito-n" aria-hidden="true">2</span>
-                    <p class="hero-guia__hito-t">Registra un gasto</p>
-                    <p class="hero-guia__hito-d">Con el botón + de abajo: cuánto y en qué.</p>
-                  </li>
-                  <li class="hero-guia__hito">
-                    <span class="hero-guia__hito-n" aria-hidden="true">3</span>
-                    <p class="hero-guia__hito-t">Anota lo que pagas cada mes</p>
-                    <p class="hero-guia__hito-d">Fijos y deudas: Inicio te avisa antes de que venzan.</p>
-                  </li>
-                </ol>
-                <a class="btn btn-primary btn-lg hero-guia__cta" href="#tesoreria">
-                  <svg class="icon" aria-hidden="true"><use href="#i-cuentas"/></svg>
-                  Agregar mis cuentas
-                </a>
+                <div class="ini-lugares__pregunta">
+                  <h2>¿Dónde tienes tu dinero?</h2>
+                  <p>Toca un lugar y escribe cuánto hay. Finko suma por ti.</p>
+                </div>
+                <div id="hero-lugares"></div>
               </div>
               <div class="hero-guia__escritorio">
                 <div class="hero-guia__bienvenida">
@@ -869,10 +845,10 @@
                la llena y la deja [hidden] sin nada que decir. -->
           <section id="panel-regreso" class="regreso" hidden></section>
 
-          <!-- TUS PRIMEROS PASOS (ORI.1f, ADR 215 D5): con la primera cuenta
-               la guía no se va; dice "N de 3" hasta completar los tres pasos,
-               antes de "Atención hoy". Solo bajo 1024px: ui/primeros-pasos.js
-               la llena y la deja [hidden] sin nada que decir. -->
+          <!-- LA LLEGADA (ADR 271 D5): lo primero que conviene anotar, el
+               primer gasto o, semanas después, si quieres ver más detalle.
+               Solo bajo 1024px: ui/primeros-pasos.js la llena y la deja
+               [hidden] sin nada que decir. -->
           <section id="panel-primeros-pasos" class="primeros-pasos" hidden></section>
 
           <!-- ATENCIÓN HOY (IN.8a, ADR 034 D1): lo accionable del día, justo
@@ -2143,7 +2119,7 @@
     </div>
   </div>
 
-  <!-- Modal: Onboarding (wizard de bienvenida, 2 pasos: nombre + aceptación legal) -->
+  <!-- La primera vez (ADR 271): tu nombre y dónde tienes tu dinero -->
   <div class="modal-overlay" id="onboarding"
        role="dialog" aria-modal="true"
        aria-label="Bienvenida a Finko" aria-hidden="true">

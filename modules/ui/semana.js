@@ -24,7 +24,7 @@ import {
   semanaPendiente, resumenSemana, loBueno, comoTeFue, opcionesParaCuidar, pagosDeLaSemana, lunesDe,
 } from '../infra/semana.js';
 import { calcularTotalCuentas } from '../dominio/tesoreria/logic.js';
-import { guiaAbierta, cierreEnCurso } from './primeros-pasos.js';
+import { llegada } from './primeros-pasos.js';
 import { registrarAccion } from './actions.js';
 import { abrirModal, cerrarModal } from './modales.js';
 
@@ -44,7 +44,7 @@ const _overlay = () => document.getElementById('modal-semana');
 
 /** ¿Está la tarjeta en Inicio? "Atención hoy" la mira para no repetir a Tino. */
 export function semanaALaVista() {
-  return !guiaAbierta(S) && !cierreEnCurso(S)
+  return llegada(S) === null
     && semanaPendiente(S, hoy())
     // Quien acaba de atender "Qué bueno verte" no recibe otra tarjeta ese día.
     && regresoPendiente(S, hoy()) === null && fechaLocalISO(S.config?.regresoVisto) !== hoy();

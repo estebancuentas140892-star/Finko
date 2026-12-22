@@ -63,7 +63,7 @@
 | Movimientos vacío y sin resultados | `modules/dominio/movimientos/view.js` | `empty-state__tino` | ~560 |
 | "Nada que atender hoy" | `modules/ui/atencion-hoy.js` | `atencion-hoy__tino` | ~441 |
 | Bienvenida del usuario nuevo | `index.html` | `.hero-guia__bienvenida` | ~710 |
-| Paso del nombre del onboarding (ADR 130) | `modules/ui/onboarding.js` | `htmlPasoNombre()`, `.onboarding__tino` | ~188 |
+| Paso del nombre del onboarding (ADR 130) | `modules/ui/onboarding.js` | `htmlPasoNombre()`, `.pu__tino` | ~188 |
 | Novedades tras actualizar y su catálogo (ADR 130) | `modules/ui/novedades.js`, `modules/core/constants.js` | `.modal--novedades`, `NOVEDADES_POR_VERSION` | ~44, ~991 |
 | Explicación de la distribución | `modules/dominio/tesoreria/views/distribucion.js` | `distribuir-card__tino` | ~985 |
 | Hitos, foto y comparación | `modules/ui/celebraciones.js` | `HITOS`, `fotoHitos()`, `hitosNuevos()` | ~40 |

@@ -19,7 +19,6 @@ import {
   verAnalisisCompleto, analisisCompletoAbierto, CATEGORIAS_ESENCIAL,
 } from '../../modules/dominio/analisis/esencial.js';
 import { renderAnalisis } from '../../modules/dominio/analisis/view.js';
-import { htmlPasoNivel } from '../../modules/ui/onboarding.js';
 import { renderPanelConfig, alternarFila } from '../../modules/dominio/config/view.js';
 import { f } from '../../modules/infra/utils.js';
 
@@ -354,20 +353,6 @@ describe('renderAnalisis según el nivel (D7)', () => {
     renderAnalisis();
     expect(document.querySelector('.ana-esencial')).not.toBeNull();
     expect(document.querySelector('.ana-lentes')).toBeNull();
-  });
-});
-
-describe('elegir el nivel al empezar (D4)', () => {
-  it('tres opciones con las frases del pedido y "Lo elijo después"', () => {
-    document.body.innerHTML = htmlPasoNivel();
-    expect(document.getElementById('onboarding-nivel-titulo').textContent).toBe('¿Cómo quieres usar Finko?');
-    const opciones = [...document.querySelectorAll('[data-action="onboarding-nivel"][data-nivel]')];
-    expect(opciones.map(b => b.dataset.nivel)).toEqual(['principiante', 'intermedio', 'avanzado']);
-    expect(opciones[0].textContent).toContain('Quiero aprender a organizar mi dinero desde cero.');
-    const despues = [...document.querySelectorAll('[data-action="onboarding-nivel"]')].find(b => !b.dataset.nivel);
-    expect(despues.textContent.trim()).toBe('Lo elijo después');
-    expect(document.body.textContent).toContain('Puedes cambiarlo cuando quieras en Ajustes.');
-    expect(document.querySelector('.onboarding__tino')).not.toBeNull();
   });
 });
 

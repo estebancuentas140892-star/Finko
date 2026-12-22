@@ -175,7 +175,7 @@ initMiles();
 initAtencionHoy();
 // ADR 149 D3: "Por completar" de Inicio, en los dos anchos.
 initPorCompletar();
-// ORI.1f (ADR 215 D5): "Tus primeros pasos" sigue hasta completar los tres.
+// ADR 271 D5: lo que Inicio muestra mientras no hay casi nada anotado.
 initPrimerosPasos();
 // REG.1 (ADR 268): "Qué bueno verte", para quien vuelve tras varios días.
 initRegreso();

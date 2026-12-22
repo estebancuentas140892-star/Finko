@@ -110,7 +110,7 @@ Bootstrap y orquestación de la interfaz.
 | `actions.js` | Delegador central de `data-action` - único lugar con `addEventListener('click', ...)` en `document` |
 | `modales.js` | Factory de modales: `abrirModal()` (trapFocus + `inert` en el fondo), `cerrarModal()` (releaseFocus), `resetModal()` |
 | `confirm.js` | Overlay de confirmación (reemplaza `confirm()` nativo) |
-| `onboarding.js` | Wizard de bienvenida para usuario nuevo (`!S.onboarded`) |
+| `onboarding.js` | Primer uso (`!S.onboarded`) |
 | `proposito.js` | Banner de "propósito de sección" (qué resuelve cada sección), patrón de [ADR 016](DECISIONS/016-banner-proposito-de-seccion.md). Desde la revisión del ADR ya no colapsa: es divulgación progresiva, sin acciones de colapsar/expandir |
 | `comparador.js` | Columnas comparables de varias bolsas contra la marca de su plan: `htmlComparador()` + `pieComparador()`. Puro, sin DOM. Lo usa la lista de Apartados |
 | `menu-mas.js` | Menú "Más" (secciones que no caben en la bottom nav móvil) |
@@ -331,7 +331,7 @@ document.addEventListener('click', e => {
 | `themes` | Modo oscuro (default) y claro (`body.light-theme`) |
 | `a11y` | `prefers-reduced-motion`, alto contraste, `forced-colors` |
 | `responsive` | Breakpoints: 1680px / 1440px / 1024px / 768px / 540px / 360px |
-| `inicio` | Inicio en el teléfono (`inicio.css`, ADR 270) |
+| `inicio` | Inicio en el teléfono (`inicio.css`, ADR 270), primer uso (`primer-uso.css`, 271) |
 | `utils` | `.sr-only`, `.visually-hidden`, helpers de display |
 
 ### 8.1 Sistema de íconos SVG

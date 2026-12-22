@@ -119,12 +119,9 @@ test.describe('INI.1 - Inicio en el teléfono (ADR 149)', () => {
 
   test('sin nada por completar ni novedades, no hay tarjetas vacías', async ({ page }) => {
     await abrir(page, estadoBase({ perfil: { nombre: 'Laura', smmlv: 1750905 }, cuentas: [CUENTA] }));
-    // ORI.1f (ADR 215 D5): sin fijos ni deudas no hay calma que celebrar. En
-    // vez de la hamaca, "Tus primeros pasos" y "Atención hoy" dice en una
-    // línea qué va a mostrar.
-    await expect(page.locator('#panel-atencion-hoy .ini-al-dia')).toHaveCount(0);
+    // ADR 271 D5: con una cuenta y nada más, solo lo primero por anotar.
+    await expect(page.locator('#panel-atencion-hoy')).toBeHidden();
     await expect(page.locator('#panel-primeros-pasos')).toBeVisible();
-    await expect(page.locator('#panel-atencion-hoy .atencion-hoy__explica')).toBeVisible();
     await expect(page.locator('#panel-por-completar')).toBeHidden();
     await expect(page.locator('#panel-novedades')).toBeHidden();
     await expect(page.locator('.inicio-seguimiento')).toBeHidden();

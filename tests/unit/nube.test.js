@@ -406,10 +406,12 @@ describe('el teléfono del niño (NUBE.3)', () => {
     expect(codigoLegible('ABC')).toBe('ABC');
   });
 
-  it('la pantalla del niño pide el código con su voz', () => {
-    const html = htmlCodigoNino({ error: 'codigo-invalido' });
+  it('la hoja de la familia pide el código, dice dónde está y conserva lo escrito', () => {
+    const html = htmlCodigoNino({ error: 'codigo-invalido', codigo: 'ABCD2' });
     expect(html).toContain('id="form-nube-codigo-nino"');
-    expect(html).toContain('Entra con tu código');
+    expect(html).toContain('Entra con tu familia');
+    expect(html).toContain('Ajustes, Familia, Su teléfono');
+    expect(html).toContain('value="ABCD2"');
     expect(html).toContain(MENSAJES_NUBE['codigo-invalido']);
     expect(html).toContain('data-action="nube-codigo-nino-volver"');
   });

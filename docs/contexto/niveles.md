@@ -20,7 +20,7 @@
 |---|---|---|---|
 | Los tres niveles, la tabla y el evento (D1, D3, D6) | `modules/infra/nivel.js` | `NIVELES`, `NIVEL_POR_DEFECTO`, `NIVEL_AL_EMPEZAR`, `_PIEZAS`, `ve()`, `nivelActual()`, `datosNivel()`, `elegirNivel()` | única fuente: una sección pregunta con `ve(pieza)` y no lee `S.config.nivel` directo |
 | El dato | `modules/core/state.js` | `config.nivel` en `createInitialState()` | `'intermedio'`; ausente o raro se lee igual (D5). Sin bump de schema |
-| Elegir al empezar (D4) | `modules/ui/onboarding.js` | `htmlPasoNivel()`, acción `onboarding-nivel`, `_despuesDelNivel()`; `_onSubmitPaso2` guarda `NIVEL_AL_EMPEZAR` | después de los documentos y antes de la primera cuenta (ADR 227 D3); "Lo elijo después" no lleva `data-nivel` |
+| Al empezar no se pregunta: Principiante (ADR 271 D1) | `modules/ui/onboarding.js` | `_enviarNombre()` guarda `NIVEL_AL_EMPEZAR` | la propuesta de ver más detalle es `tocaMasDetalle()` en `ui/primeros-pasos.js`, una vez (`config.masDetalleVisto`) |
 | "Cómo ves Finko" en Ajustes (D4) | `modules/dominio/config/view.js` / `index.js` | `_renderNivel()`, fila `nivel` en "Tú y tu familia" (teléfono), bloque en "Tu cuenta" (escritorio); acción `config-nivel` → `_elegirNivel()` | CSS `.config-nivel*` en `styles/components/config.css` |
 | Novedades para quien actualiza (D5) | `modules/core/constants.js` | `NOVEDADES_POR_VERSION[953]` "Finko a tu medida" | quien llega nuevo arranca al día y no la ve |
 | Análisis en Principiante (D7) | `modules/dominio/analisis/logic.js` / `esencial.js` / `view.js` / `index.js` | `tuMesEnTresRespuestas()`; `htmlTuMesEsencial()`, `fraseBalanceEsencial()`, `htmlVolverAEsencial()`, `verAnalisisCompleto()`; rama al inicio de `renderAnalisis()`; acciones `analisis-ver-completo` y `analisis-ver-esencial`, escucha `nivel:cambio` | CSS `.ana-esencial*` al final de `styles/components/analysis.css`, el mismo en teléfono y escritorio |
@@ -37,7 +37,6 @@
 - "Ver el análisis completo" es estado del módulo (`_verCompleto`) y se apaga al salir de `#analisis` en el `hashchange`. Si Análisis gana otra forma de entrar sin cambiar el hash, revisar que no quede abierto.
 - Ocultar una pestaña de un par (`.bloque-tabs__par`) lo deja de una columna con `:has(> [hidden])` en `identidad.css`; una pestaña nueva con pieza en otro riel necesita la misma regla o deja hueco.
 - Un enlace nuevo a un lugar con pieza (hoy solo `#inversion`) debe llevar `data-pieza` o preguntar `seOfreceLugar()`; si no, Principiante lo ve.
-- Un e2e que recorra el onboarding tiene que tocar el paso del nivel (`smoke.test.js`, `primera-cuenta-e-ingresos.test.js`).
 - "Puedes gastar" depende de que los fijos y las deudas estén anotados: sin ellos, es el saldo entero. Usa el motor de "Pagar los N" con el último día del mes como "hoy"; si ese motor cambia, la cifra cambia con él.
 - "¿Cuánto te entró?" suma `S.ingresosPuntuales`: un ingreso fijo cuenta cuando queda registrado como recibido, no cuando se espera.
 

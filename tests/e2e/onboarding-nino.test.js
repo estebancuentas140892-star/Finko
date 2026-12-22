@@ -2,9 +2,9 @@
  * onboarding-nino.test.js - el niño empieza solo (APR.6a, ADR 100).
  *
  * Cubre en el navegador, desde un teléfono vacío:
- * - D1: la primera pantalla pregunta quién va a usar Finko, con el código de
- *   la familia (NUBE.3) en esa misma pantalla.
- * - D2 a D4: el niño llega a su app en tres pantallas, sin PIN ni cuenta, y al
+ * - ADR 271 D6: la primera pantalla ofrece "Es para un niño" y el código de la
+ *   familia (NUBE.3), y quien lo cuida acepta por él.
+ * - D2 a D4: el niño llega a su app en dos pantallas, sin PIN ni cuenta, y al
  *   recargar sigue en su app: ni onboarding, ni "¿Quién usa Finko?", ni el
  *   paso legal del adulto, ni "Cambiar de perfil".
  * - "Tengo 13 años o más" y "Volver" llevan al camino del adulto y de vuelta.
@@ -17,37 +17,39 @@ import { leerEstado, sembrarSiVacio, estadoBase } from './helpers/estado.js';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
-test.describe('APR.6a - el niño empieza solo (ADR 100)', () => {
-  test('la primera pantalla pregunta quién va a usar Finko (D1)', async ({ page }) => {
+test.describe('APR.6a - el niño empieza solo (ADR 100 y 271)', () => {
+  /** La primera pantalla con el nombre del niño y la casilla de quien lo cuida. */
+  async function pasarNombre(onb, nombre = 'Sofía') {
+    await onb.locator('[data-action="onboarding-nino"]').click();
+    await expect(onb.locator('#onboarding-titulo')).toHaveText('¿Cómo se llama?');
+    await onb.locator('#onboarding-nombre').fill(nombre);
+    await onb.locator('.pu-casilla label').click();
+    await onb.locator('#form-onboarding [type="submit"]').click();
+  }
+
+  test('la primera pantalla ofrece el camino del niño y el código de la familia', async ({ page }) => {
     await page.goto('/');
     const onb = page.locator('#onboarding[data-open]');
-    await expect(onb.locator('[data-action="onboarding-adulto"]')).toBeVisible();
     await expect(onb.locator('[data-action="onboarding-nino"]')).toBeVisible();
-    await expect(onb.locator('[data-action="nube-codigo-nino"]')).toBeVisible();
+    await onb.locator('[data-action="nube-codigo-nino"]').click();
+    const hoja = onb.locator('#form-nube-codigo-nino');
+    await expect(hoja).toBeVisible();
+    await expect(hoja).toContainText('Entra con tu familia');
   });
 
-  test('el niño llega a su app en tres pantallas y al recargar sigue ahí (D2 a D4)', async ({ page }) => {
+  test('el niño llega a su app en dos pantallas y al recargar sigue ahí (D2 a D4)', async ({ page }) => {
     await page.goto('/');
     const onb = page.locator('#onboarding');
-    await onb.locator('[data-action="onboarding-nino"]').click();
+    await pasarNombre(onb);
 
-    // 1. Nombre y edad: sin ellos, lo dice en su voz.
-    await onb.locator('#form-onboarding-nino-nombre [type="submit"]').click();
-    await expect(onb.locator('#form-onboarding-nino-nombre')).toContainText('Escribe tu nombre.');
-    await onb.locator('#onboarding-nino-nombre').fill('Sofía');
-    await onb.locator('.onboarding-edad', { hasText: '8' }).click();
-    await onb.locator('#form-onboarding-nino-nombre [type="submit"]').click();
-
-    // 2. Su dibujo.
-    await expect(onb.locator('#onboarding-nino-titulo')).toHaveText('Elige tu dibujo, Sofía. Así te reconoces.');
-    // El camino del niño va con su piel, a toda la pantalla (ADR 124 D9).
+    // Su edad y su dibujo, con su piel a toda la pantalla (ADR 124 D9).
+    await expect(onb.locator('#onboarding-nino-titulo')).toHaveText('¡Hola, Sofía! Soy Tino.');
     await expect(onb).toHaveClass(/\bkid-piel\b/);
+    await onb.locator('#form-onboarding-nino [type="submit"]').click();
+    await expect(onb.locator('#form-onboarding-nino')).toBeVisible();
+    await onb.locator('.onboarding-edad', { hasText: '8' }).click();
     await onb.locator('.familia-dibujo').nth(2).click();
-    await onb.locator('#form-onboarding-nino-dibujo [type="submit"]').click();
-
-    // 3. Antes de empezar: un toque, sin casilla de contrato.
-    await expect(onb.locator('#form-onboarding-nino-antes input[type="checkbox"]')).toHaveCount(0);
-    await onb.locator('#form-onboarding-nino-antes [type="submit"]').click();
+    await onb.locator('#form-onboarding-nino [type="submit"]').click();
 
     await expect(page.locator('body')).toHaveClass(/\bkid\b/);
     await expect(page.locator('#nino-main h1')).toHaveText('¡Hola, Sofía!');
@@ -66,13 +68,14 @@ test.describe('APR.6a - el niño empieza solo (ADR 100)', () => {
     await expect(page.locator('body')).toHaveClass(/\bkid-propio\b/);
   });
 
-  test('"Tengo 13 años o más" lleva al camino del adulto, y "Volver" a la primera pantalla', async ({ page }) => {
+  test('"Tengo 13 años o más" lleva al camino del adulto, con su nombre y la casilla sin marcar', async ({ page }) => {
     await page.goto('/');
     const onb = page.locator('#onboarding');
-    await onb.locator('[data-action="onboarding-nino"]').click();
-    await onb.locator('#form-onboarding-nino-nombre [data-action="onboarding-adulto"]').click();
-    await expect(onb.locator('#onboarding-nombre')).toBeVisible();
-    await onb.locator('#form-onboarding [data-action="onboarding-volver"]').click();
+    await pasarNombre(onb);
+    await onb.locator('#form-onboarding-nino [data-action="onboarding-adulto"]').click();
+    await expect(onb.locator('#onboarding-titulo')).toHaveText('¿Cómo te llamas?');
+    await expect(onb.locator('#onboarding-nombre')).toHaveValue('Sofía');
+    await expect(onb.locator('#onboarding-acepto')).not.toBeChecked();
     await expect(onb.locator('[data-action="onboarding-nino"]')).toBeVisible();
   });
 });

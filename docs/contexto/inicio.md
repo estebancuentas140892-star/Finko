@@ -1,6 +1,6 @@
 # Ficha de contexto: Inicio (dashboard)
 
-> Revisado: 2026-12-22 (INI.9c).
+> Revisado: 2026-12-22 (INI.10).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md).
 
@@ -27,6 +27,7 @@
 - **Si no alcanza (D8):** `ui/inicio-plan.js` es la hoja `#modal-inicio-plan`; las cuentas y los textos, `infra/plan-pagos.js`. Un plan que ya no sirve no se borra: `planVigente()` lo ignora.
 - **`disponible` y `total` no son lo mismo (D9):** `dineroDeInicio()` recibe la suma de las cuentas y devuelve el `disponible` sin el fondo que no está a la mano. `#panel-fondo-aparte` lo muestra y, en Principiante, lleva también "Ver opciones" o el plan.
 - **Avanzado (D10):** `ui/inicio-avanzado.js` llena `#panel-avanzado` y `#donde-avanzado`; la clase `es-avanzado` de `#sec-dash` calla las dos fichas.
+- **La llegada (INI.10, [ADR 271](../DECISIONS/271-primer-uso-nombre-y-donde-esta-tu-dinero.md)):** `llegada()` (`ui/primeros-pasos.js`) lee los datos y pone `data-llegada` en `#sec-dash`; `inicio.css` sección 10 esconde lo demás. Los lugares (`ui/lugares.js`) son los mismos en Inicio y en la segunda pantalla del primer uso (`ui/onboarding.js`), con el borrador en `config.primerUso`. Quien agregue una colección a `S` la suma a `llegada()`, o Inicio seguirá en modo llegada.
 - **La tarjeta "Pendientes del mes" de móvil (IN.8e) ya no se ve en ningún ancho**, pero `renderPanelVencidos()` la sigue pintando oculta bajo 1024px. Su E2E (`smoke.test.js`, IN.8e) verifica el mismo caso en la lista y la hoja. Retirar ese código es limpieza pendiente, sin tarjeta.
 - **El avatar de móvil es otro elemento** (`#perfil-boton`, MV2.15c, D6): el de escritorio (`#perfil-avatar`) sigue decorativo y verde, y el CSS decide cuál se ve. `updSaludo()` llena los dos. La hoja (`ui/hoja-perfil.js`) no trae lógica: el paso al niño es `entrarComo`, y cada fila baja a su bloque de Ajustes con un `hashchange` de una vez que corre detrás del de `volver.js`. El engranaje del saludo ya no existe en el DOM (D7).
 
@@ -143,6 +144,7 @@
 
 **Cambios realizados** (una línea por hito; el detalle vive en el [CHANGELOG](../CHANGELOG.md)):
 
+- 2026-12-22 INI.10 (ADR 271): primer uso en dos pantallas y la llegada a Inicio.
 - 2026-12-22 INI.9b e INI.9c (ADR 270 D8 a D10): opciones y plan, fondo aparte, patrimonio e indicadores de Avanzado.
 - 2026-12-22 INI.9a ([ADR 270](../DECISIONS/270-inicio-por-niveles-en-el-telefono.md) D1 a D7): Inicio por niveles en el teléfono.
 - 2026-12-17 MEJ.2b ([ADR 227](../DECISIONS/227-primera-cuenta-e-ingresos.md) D3): tras aceptar los documentos y sin cuentas, el onboarding ofrece la primera (nómina, ahorros, corriente, efectivo u otra) con "Lo hago después"; la guía "0 de 3" sigue para quien la deja.

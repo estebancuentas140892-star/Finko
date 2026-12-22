@@ -5,8 +5,8 @@
  * MEJ.2a (D1): la hoja "Agregar" de Mis cuentas suma "Dinero que entra",
  * con el ingreso de hoy y el que se repite. Sin cuentas no aparece: un
  * ingreso necesita una cuenta donde entrar.
- * MEJ.2b (D3): el paso opcional de la primera cuenta en el onboarding y la
- * cuenta de nómina en "Agregar".
+ * MEJ.2b (D3): la cuenta de nómina en "Agregar". La primera cuenta al empezar
+ * es de primer-uso.test.js (ADR 271).
  * MEJ.2c (D4, D5): los tipos de ingreso en tres grupos y el ingreso de una
  * vez que parece un fijo que aún no llegó.
  * MEJ.2d (D6): archivar una cuenta y reactivarla.
@@ -16,7 +16,6 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { S } from '../../modules/core/state.js';
 import { htmlAgregarCuenta, renderListaCuentas, htmlCuentasArchivadas, htmlEfectosArchivarCuenta, htmlDetalleCuenta } from '../../modules/dominio/tesoreria/view.js';
 import { cuentasArchivadas, unidosACuenta, calcularTotalCuentas } from '../../modules/dominio/tesoreria/logic.js';
-import { htmlPasoPrimeraCuenta } from '../../modules/ui/onboarding.js';
 import { renderFormIngreso, renderFormIngresoPuntual } from '../../modules/dominio/tesoreria/view.js';
 import { ingresoFijoParecido } from '../../modules/dominio/tesoreria/logic/ingresos.js';
 import { GRUPOS_INGRESO, CATEGORIAS_INGRESO, CATEGORIA_INGRESO_ICONO } from '../../modules/core/constants.js';
@@ -71,25 +70,7 @@ describe('MEJ.2a: el "+" de Mis cuentas también agrega ingresos (ADR 227 D1)', 
   });
 });
 
-describe('MEJ.2b: la primera cuenta al empezar (ADR 227 D3)', () => {
-  it('Tino pregunta dónde manejas tu dinero, con cinco opciones y la salida', () => {
-    document.body.innerHTML = htmlPasoPrimeraCuenta('Camilo');
-    expect(document.querySelector('.onboarding__tino')).not.toBeNull();
-    expect(document.getElementById('onboarding-cuenta-titulo').textContent).toBe('¡Listo, Camilo!');
-    const opciones = [...document.querySelectorAll('[data-action="onboarding-primera-cuenta"]')];
-    expect(opciones.map(b => b.querySelector('.onboarding-quien__t').textContent))
-      .toEqual(['Cuenta de nómina', 'Cuenta de ahorros', 'Cuenta corriente', 'Efectivo', 'Otra']);
-    expect(opciones.map(b => b.dataset.tipo)).toEqual(['ahorros', 'ahorros', 'corriente', 'efectivo', '']);
-    expect(opciones.map(b => b.dataset.nomina ?? '')).toEqual(['1', '', '', '', '']);
-    expect(document.querySelector('[data-action="onboarding-despues"]').textContent).toBe('Lo hago después');
-  });
-
-  it('el nombre se escapa', () => {
-    document.body.innerHTML = htmlPasoPrimeraCuenta('<b>Ana</b>');
-    expect(document.querySelector('#onboarding-cuenta-titulo b')).toBeNull();
-    expect(document.getElementById('onboarding-cuenta-titulo').textContent).toBe('¡Listo, <b>Ana</b>!');
-  });
-
+describe('MEJ.2b: la cuenta de nómina (ADR 227 D3)', () => {
   it('"Agregar" nombra la cuenta de nómina en su segundo paso', () => {
     document.body.innerHTML = htmlAgregarCuenta({ tipo: 'ahorros', nomina: true });
     expect(document.querySelector('.agregar-cuenta__nombre').textContent).toBe('Cuenta de nómina');

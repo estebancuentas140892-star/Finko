@@ -10,6 +10,7 @@
    1. La página     2. El encabezado    3. La cifra
    4. Piezas y filas 5. Los pagos        6. Después de pagar
    7. Dónde está    8. Tino y consejos   9. Lo de siempre, con estas formas
+   10. La llegada
    ============================================================ */
 
 @media (max-width: 1023px) {
@@ -193,9 +194,6 @@
   .ini-parte--fondo { background: var(--fk-pz-fondo); box-shadow: none; }
   .ini-parte .icon { --fk-icon-size: 18px; flex: none; color: var(--fk-pz-fondo-icono); }
 
-  /* Sin cuentas: la guía de los primeros pasos, en su pieza. */
-  #sec-dash .hero-inicio:has(> .hero-guia:not([hidden])) { padding: 14px 0 0; }
-  #sec-dash .hero-guia__movil { border-radius: var(--fk-forma-pieza); box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde); background: var(--fk-pz-neutra); }
 
   /* ── 4. PIEZAS Y FILAS ────────────────────────────────────── */
   .ini-cabeza {
@@ -598,5 +596,50 @@
     background: var(--fk-pz-neutra);
     box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde);
   }
-  #sec-dash .primeros-pasos:not([hidden]) { margin: 0; border: 0; border-radius: var(--fk-forma-pieza); background: var(--fk-pz-neutra); box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde); }
+
+  /* ── 10. LA LLEGADA (ADR 271) ─────────────────────────────── */
+  /* Mientras no hay casi nada anotado, solo la cifra y una cosa por hacer. */
+  #sec-dash[data-llegada] .bento--dash > :not(.banda-inicio, #panel-primeros-pasos) { display: none !important; }
+  .primeros-pasos:not([hidden]) { display: flex; flex-direction: column; gap: 8px; }
+
+  /* Sin cuentas: el saludo, la pregunta y los lugares. */
+  #sec-dash .hero-inicio:has(> .hero-guia:not([hidden])) { padding: 0; }
+  #sec-dash .ini-lugares { align-items: stretch; gap: 8px; max-width: none; text-align: left; }
+  .ini-lugares__saludo { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 8px 0 10px; }
+  .ini-lugares__saludo > p { flex: 1; min-width: 0; margin: 0; font-family: var(--fk-font-display); font-size: min(2.125rem, 10vw); line-height: 1.08; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; overflow-wrap: break-word; color: var(--fk-text-primary); }
+  /* Tino se apoya en la pieza verde. */
+  .ini-lugares__saludo > .tino-sol { --tino-sol: clamp(64px, 23vw, 92px); flex: none; margin-bottom: -16px; }
+  .ini-lugares__pregunta { padding: 24px var(--ini-adentro) 26px; border-radius: var(--fk-forma-pieza); background: var(--fk-pz-dinero); color: var(--fk-pz-sobre); }
+  .ini-lugares__pregunta > h2 { max-width: 12em; margin: 0 0 10px; font-family: var(--fk-font-display); font-size: 1.875rem; line-height: 1.12; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; text-wrap: balance; color: inherit; }
+  .ini-lugares__pregunta > p { margin: 0; font-size: 1.0625rem; line-height: 1.4; color: inherit; }
+  .ini-lugares .pu-lugares { grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.9rem), 1fr)); }
+  .ini-lugares .pu-lugar { flex-direction: column; justify-content: center; gap: 8px; min-height: 102px; padding: 14px 6px 12px; text-align: center; }
+
+  /* Con cuentas y nada más: la cifra se toma su espacio y dice dónde está. */
+  #sec-dash[data-llegada] .hero-inicio--pieza { justify-content: space-between; min-height: min(320px, 44dvh); }
+  #sec-dash[data-llegada] .hero-inicio--pieza .hero-inicio__label { font-family: var(--fk-font-display); font-size: min(1.5rem, 7vw); line-height: 1.22; font-weight: var(--fk-font-bold); letter-spacing: -0.01em; }
+  #sec-dash[data-llegada] .hero-inicio--pieza .hero-inicio__label > span { display: block; color: var(--fk-pz-dinero-2); }
+  .ini-en-donde:not([hidden]) { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 1.0625rem; line-height: 1.3; font-weight: var(--fk-font-semibold); color: inherit; }
+  .ini-en-donde > :last-child { min-width: 0; overflow-wrap: break-word; }
+  .ini-donde__logos { display: flex; flex: none; gap: 4px; }
+  .ini-donde__logos > .bank-avatar { width: 40px; height: 40px; border-radius: 12px; }
+
+  .ini-empezar { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 16px; padding: 20px; border-radius: var(--fk-forma-pieza); background: var(--fk-pz-aviso); color: var(--fk-text-primary); }
+  .ini-empezar__tino { --tino-sol: clamp(64px, 26vw, 104px) !important; }
+  .ini-empezar__textos > p { margin: 0; color: inherit; font-size: 1rem; line-height: 1.35; }
+  .ini-empezar__titulo { margin: 0 0 8px; font-family: var(--fk-font-display); font-size: min(1.625rem, 7.6vw); line-height: 1.12; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; overflow-wrap: break-word; color: inherit; }
+  .ini-empezar > .ini-boton { grid-column: 1 / -1; }
+
+  .ini-primer__titulo { margin: 12px 0 0 10px; }
+  .ini-primer > .cat-teja { flex: none; width: 44px; height: 44px; border-radius: var(--fk-forma-icono); }
+  .ini-primer__nota { display: flex; gap: 10px; margin: 2px 10px 0; font-size: 1rem; line-height: 1.4; color: var(--fk-text-secondary); }
+  .ini-primer__nota .icon { --fk-icon-size: 20px; flex: none; margin-top: 1px; color: var(--fk-pz-bien-icono); }
+
+  .ini-detalle { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 14px; padding: 18px var(--ini-adentro); border-radius: var(--fk-forma-pieza); background: var(--fk-pz-bien); color: var(--fk-text-primary); }
+  .ini-detalle > .icon { --fk-icon-size: 26px; color: var(--fk-pz-bien-icono); }
+  .ini-detalle p { margin: 4px 0 0; font-size: 1rem; line-height: 1.4; color: inherit; }
+  .ini-detalle__botones { display: flex; flex-wrap: wrap; grid-column: 1 / -1; gap: 8px; }
+  .ini-detalle__botones > * { flex: 1 1 8rem; }
+  .ini-detalle__botones > .ini-boton { background: none; box-shadow: inset 0 0 0 2px var(--fk-pz-bien-icono); color: var(--fk-text-primary); }
+  .ini-detalle > .ini-detalle__nota { grid-column: 1 / -1; margin: 0; font-size: 0.9375rem; }
 }

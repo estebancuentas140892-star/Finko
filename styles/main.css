@@ -29,6 +29,7 @@
 @import './identidad.css'  layer(identidad);
 /* Inicio en el teléfono (ADR 270): las piezas y su orden. */
 @import './inicio.css'     layer(inicio);
+@import './primer-uso.css' layer(inicio);
 /* Captura por tarea (ADR 142): los formularios del teléfono. Clases propias
    que solo existen bajo 1024 px; van sobre modals y responsive para que la
    hoja por etapas no pelee con las reglas genéricas del cuerpo del modal. */

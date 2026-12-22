@@ -38,7 +38,7 @@ import { renderAll } from '../../infra/render.js';
 import { hoy } from '../../infra/utils.js';
 import { ninos } from '../../infra/perfiles.js';
 import { abrirModal, cerrarModal } from '../../ui/modales.js';
-import { volverAlInicio } from '../../ui/onboarding.js';
+import { cerrarHojaCodigo } from '../../ui/onboarding.js';
 import {
   ErrorNube, leerSesion, guardarSesion, resultadoEnlace, pedirAcceso, entrarConCodigo, cerrarSesion,
   leerLibro, guardarLibro, olvidarLibro, hayRegistros, ultimoCambioNube, bajarRegistros, subirRegistros,
@@ -504,18 +504,20 @@ async function _desvincular(el) {
 
 // El teléfono del niño, desde el onboarding.
 
-const _canje = { error: '', ocupado: false };
+const _canje = { error: '', ocupado: false, codigo: '' };
 
 function _pintarCanje() {
-  const cuerpo = document.querySelector('#onboarding #onboarding-body');
-  if (!cuerpo) return;
-  cuerpo.innerHTML = htmlCodigoNino(_canje);
-  cuerpo.querySelector('#nube-codigo-nino')?.focus();
+  const hoja = document.getElementById('onboarding-hoja');
+  if (!hoja) return;
+  hoja.innerHTML = htmlCodigoNino(_canje);
+  document.getElementById('form-onboarding')?.setAttribute('inert', '');
+  hoja.querySelector('#nube-codigo-nino')?.focus();
 }
 
 /** @param {HTMLFormElement} form */
 async function _canjear(form) {
   const codigo = String(new FormData(form).get('codigo') ?? '').trim();
+  _canje.codigo = codigo;
   if (!codigo) { _canje.error = 'codigo-vacio'; return _pintarCanje(); }
   Object.assign(_canje, { ocupado: true, error: '' });
   _pintarCanje();
@@ -577,8 +579,8 @@ export function initNube({ repintar }) {
   registrarAccion('nube-vincular-nino', _abrirVinculo);
   registrarAccion('nube-desvincular-nino', _desvincular);
   registrarAccion('nube-cerrar-modal', () => { const m = _modalFamilia(); if (m && 'open' in m.dataset) cerrarModal(m); });
-  registrarAccion('nube-codigo-nino', () => { Object.assign(_canje, { error: '', ocupado: false }); _pintarCanje(); });
-  registrarAccion('nube-codigo-nino-volver', volverAlInicio);
+  registrarAccion('nube-codigo-nino', () => { Object.assign(_canje, { error: '', ocupado: false, codigo: '' }); _pintarCanje(); });
+  registrarAccion('nube-codigo-nino-volver', cerrarHojaCodigo);
 
   // Los dos formularios se repintan con el panel: delegación en el documento.
   document.addEventListener('submit', (e) => {

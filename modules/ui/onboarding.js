@@ -1,199 +1,318 @@
 /**
- * onboarding.js - wizard inicial para usuarios nuevos.
+ * onboarding.js - la primera vez en Finko (INI.10,
+ * [ADR 271](../../docs/DECISIONS/271-primer-uso-nombre-y-donde-esta-tu-dinero.md)).
  *
- * Fase 6: stub funcional que auto-completaba el onboarding.
- * Fase 13: wizard real de 2 pasos (nombre + bienvenida) usando el sistema de modales.
- * LEG.2: paso 2, aceptación obligatoria del paquete legal antes de entrar.
+ * Dos pantallas dentro de `#onboarding`:
+ * 1. "¿Cómo te llamas?", con la casilla de los documentos. Con "Es para un
+ *    niño" pregunta por el niño, y quien lo cuida acepta por él; sigue en
+ *    onboarding-nino.js. "Tengo un código de mi familia" abre la hoja de
+ *    config/nube.js (NUBE.3).
+ * 2. "¿Dónde tienes tu dinero?" (ui/lugares.js), que se puede dejar para
+ *    después.
  *
  * Contrato:
- * - Si el usuario ya completó el wizard, no hace nada.
- * - Si cierra con Escape en cualquier paso, S.onboarded queda en false y
- *   nada se guarda → el wizard reaparece desde el paso 1 en la próxima visita.
- * - Solo aceptar el paso legal (paso 2) persiste el onboarding.
- * - APR.6a (ADR 100 D1): antes del nombre, "¿Quién va a usar Finko?". El
- *   adulto sigue por aquí; el niño, por onboarding-nino.js, dentro del mismo
- *   overlay; el código de la familia (NUBE.3) sube a esa primera pantalla.
- * - MEJ.2b (ADR 227 D3): aceptados los documentos, y sin cuentas, Tino
- *   pregunta dónde manejas tu dinero. Es opcional: "Lo hago después" entra a
- *   Inicio. El onboarding ya quedó guardado al aceptar.
- * - NIV.1 (ADR 230 D4): antes de esa pregunta, "¿Cómo quieres usar Finko?",
- *   con los tres niveles. Un toque; sin elegir, queda Principiante, que se
- *   guarda al aceptar los documentos por si cierran aquí.
+ * - Aceptar en la primera pantalla es lo que guarda el perfil y
+ *   `S.onboarded`. Antes de eso no se guarda nada.
+ * - El nivel no se pregunta: queda Principiante (NIVEL_AL_EMPEZAR) y se
+ *   cambia en Ajustes.
+ * - Quien cierra en la segunda pantalla vuelve a ella con lo que escribió.
  */
 
 import { S, EventBus } from '../core/state.js';
-import { navigate } from '../infra/router.js';
 import { save } from '../core/storage.js';
 import { abrirModal, cerrarModal } from './modales.js';
 import { renderAll } from '../infra/render.js';
 import { announce } from '../infra/a11y.js';
-import { mostrarErroresForm } from '../infra/form-errors.js';
 import { esc, hoy } from '../infra/utils.js';
 import { icon, isotipo } from '../infra/icons.js';
-import { htmlTino, htmlTinoSol } from '../infra/ilustraciones.js';
+import { htmlTinoSol } from '../infra/ilustraciones.js';
+import { desdeMiles } from '../infra/miles.js';
+import { NIVEL_AL_EMPEZAR } from '../infra/nivel.js';
+import { NOMBRE_MAX } from '../infra/perfiles.js';
 import { registrarAccion } from './actions.js';
-import { renderBloqueAceptacion, registrarAceptacion } from './aceptacion-legal.js';
-import { empezarCaminoNino, manejarFormNino, volverEnCaminoNino } from './onboarding-nino.js';
-import { NIVELES, NIVEL_AL_EMPEZAR, elegirNivel } from '../infra/nivel.js';
+import { registrarAceptacion } from './aceptacion-legal.js';
+import { empezarCaminoNino, manejarFormNino } from './onboarding-nino.js';
+import {
+  abrirLugar, faltaEnBorrador, guardarLugares, htmlFalta, htmlPasoLugares, largoDelMonto, leerBorrador, quitarLugar, textoSuma,
+} from './lugares.js';
 
-/** Nombre capturado en el paso 1, en memoria hasta que el paso 2 lo persiste. */
-let _nombreTemp = '';
+const _overlay = () => document.getElementById('onboarding');
+const _cuerpo = () => document.querySelector('#onboarding #onboarding-body');
 
-/**
- * Inicializa el flujo de onboarding.
- * Si el usuario ya completó el wizard, retorna inmediatamente.
- */
+/** Lo escrito en la primera pantalla, para no perderlo al cambiar de "para quién". */
+let _paso1 = { nombre: '', acepto: false, nino: false };
+
+/** La segunda pantalla se abrió desde Inicio: su flecha vuelve ahí. */
+let _desdeInicio = false;
+
 export function initOnboarding() {
-  if (S.onboarded) return;
-  registrarAccion('onboarding-adulto', () => _pintarPaso1());
-  registrarAccion('onboarding-nino', () => empezarCaminoNino());
-  registrarAccion('onboarding-volver', (el) => {
-    if (!volverEnCaminoNino(el)) volverAlInicio();
+  registrarAccion('onboarding-nino', () => _cambiarPara(true));
+  registrarAccion('onboarding-adulto', () => _cambiarPara(false));
+  registrarAccion('onboarding-volver', () => (_desdeInicio ? _dejarParaDespues() : _pintarNombre()));
+  registrarAccion('onboarding-despues', _dejarParaDespues);
+  registrarAccion('lugar-abrir', (el) => {
+    const id = el?.dataset?.lugar ?? '';
+    if (el?.closest('#onboarding')) _tocarLugar(id);
+    else _abrirDesdeInicio(id);
   });
-  registrarAccion('onboarding-primera-cuenta', (el) => {
-    _entrar();
-    navigate('tesoreria');
-    EventBus.emit('cuenta:crear', { tipo: el?.dataset?.tipo ?? '', nomina: el?.dataset?.nomina === '1' });
+  registrarAccion('lugar-quitar', (el) => {
+    _anotarBorrador(quitarLugar(_borrador(), el?.dataset?.lugar));
+    _pintarLugares();
   });
-  registrarAccion('onboarding-despues', () => _entrar());
-  // NIV.1 (ADR 230 D4): elegir un nivel, o "Lo elijo después" sin
-  // `data-nivel`, sigue a la primera cuenta.
-  registrarAccion('onboarding-nivel', (el) => {
-    elegirNivel(el?.dataset?.nivel ?? '');
-    _despuesDelNivel();
+  document.addEventListener('input', _alEscribir);
+  // El nombre va en un <textarea> para que baje de renglón: Enter continúa.
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || e.target?.id !== 'onboarding-nombre') return;
+    e.preventDefault();
+    e.target.form.requestSubmit();
   });
-  _mostrarWizard();
+
+  const sinCuentas = !(S.cuentas ?? []).some(c => c.activa !== false);
+  if (!S.onboarded) {
+    _abrir();
+    _pintarNombre();
+  } else if (sinCuentas && S.config?.primerUso && !S.config.primerUso.despues) {
+    _abrir();
+    _pintarLugares();
+  }
 }
 
-/**
- * La primera pantalla y el camino del niño llevan la piel del niño a toda la
- * pantalla; el camino del adulto vuelve al diálogo de siempre (ADR 124 D9).
- *
- * @param {boolean} si
- */
-function _pielNino(si) {
-  document.getElementById('onboarding')?.classList.toggle('kid-piel', si);
-}
-
-function _pintarPaso1() {
-  const body = document.querySelector('#onboarding #onboarding-body');
-  if (!body) return;
-  _pielNino(false);
-  body.innerHTML = htmlPasoNombre();
-  body.querySelector('input')?.focus();
-}
-
-// ── WIZARD ───────────────────────────────────────────────────────
-
-function _mostrarWizard() {
-  const overlay = document.getElementById('onboarding');
+function _abrir() {
+  const overlay = _overlay();
   if (!overlay) return;
-
-  _nombreTemp = '';
-
-  // Inyectar el contenido del wizard en el body del modal: primero, quién
-  // va a usar Finko (ADR 100 D1).
-  const body = overlay.querySelector('#onboarding-body');
-  if (body) body.innerHTML = _renderQuien();
-  _pielNino(true);
-
-  abrirModal(overlay);
-
-  // Listener del formulario - delegado dentro del overlay.
-  overlay.addEventListener('submit', _onSubmitWizard);
+  if (!('open' in overlay.dataset)) abrirModal(overlay);
+  overlay.addEventListener('submit', _alEnviar);
 }
 
-function _onSubmitWizard(e) {
-  e.preventDefault();
-  const form = e.target;
-
-  if (manejarFormNino(form)) return;
-  if (form.id === 'form-onboarding') {
-    _onSubmitPaso1(form);
-  } else if (form.id === 'form-onboarding-legal') {
-    _onSubmitPaso2(form);
-  }
+/** Pinta una pantalla y lleva el foco a su título, o a lo que falta. */
+function _pintar(html, foco) {
+  const cuerpo = _cuerpo();
+  if (!cuerpo) return;
+  _overlay().classList.remove('kid-piel');
+  _overlay().classList.add('primer-uso');
+  cuerpo.innerHTML = html;
+  _ajustarNombre(cuerpo.querySelector('#onboarding-nombre'));
+  const el = cuerpo.querySelector(foco);
+  el?.focus({ preventScroll: el.tabIndex < 0 });
+  if (el?.tabIndex < 0) _overlay().scrollTop = 0;
 }
 
-function _onSubmitPaso1(form) {
-  const nombre = form.querySelector('[name="nombre"]')?.value?.trim() ?? '';
-
-  // ADR 098 D10 (hallazgo N14): el aviso solo llegaba al lector de pantalla y
-  // "Continuar" parecía no hacer nada. Ahora se ve, con el mismo bloque de
-  // errores de todos los formularios (que también lo anuncia).
-  if (!nombre) {
-    mostrarErroresForm(form, ['Escribe tu nombre para continuar.'], 'Falta un dato:');
-    return;
-  }
-
-  _nombreTemp = nombre;
-
-  const overlay = document.getElementById('onboarding');
-  const body = overlay?.querySelector('#onboarding-body');
-  if (body) {
-    body.innerHTML = _renderPaso2(nombre);
-    body.querySelector('input, button')?.focus();
-  }
-}
-
-function _onSubmitPaso2(form) {
-  const acepto = form.querySelector('[name="acepto"]')?.checked === true;
-  if (!acepto) {
-    mostrarErroresForm(form, ['Marca la casilla para confirmar que aceptas los documentos.'], 'Falta un paso:');
-    return;
-  }
-
-  // Guardar perfil, aceptación legal y marcar onboarding completo.
-  S.perfil.nombre = _nombreTemp;
-  registrarAceptacion();
-  S.onboarded = true;
-  // Referencia del aviso de respaldo atrasado si el usuario nunca exporta uno
-  // (CFG.4b, ADR 043 D2.2): el reloj arranca acá, no antes.
-  if (!S.config || typeof S.config !== 'object') S.config = {};
-  S.config.primerUsoISO = hoy();
-  // NIV.1 (ADR 230 D4): quien empieza y no elige, o cierra en el paso del
-  // nivel, queda en el más sencillo. Elegir otro lo cambia enseguida.
-  S.config.nivel = NIVEL_AL_EMPEZAR;
-  save();
-  EventBus.emit('onboarding:completado');
-  renderAll();
-
-  const body = document.querySelector('#onboarding #onboarding-body');
-  if (!body) {
-    _entrar();
-    return;
-  }
-  body.innerHTML = htmlPasoNivel();
-  body.querySelector('h2')?.focus({ preventScroll: true });
-}
+// ── 1. EL NOMBRE ─────────────────────────────────────────────────
 
 /**
- * Lo que sigue al nivel. MEJ.2b (ADR 227 D3): sin cuentas, la primera se
- * ofrece antes de entrar.
+ * La primera pantalla.
+ * @param {{ nombre?: string, acepto?: boolean, nino?: boolean, falta?: Array<'nombre' | 'casilla'>, conSalidas?: boolean }} [d]
+ *   `conSalidas`: los enlaces al niño y al código, que sobran cuando la
+ *   persona ya aceptó y solo volvió a corregir su nombre.
+ * @returns {string}
  */
-function _despuesDelNivel() {
-  const body = document.querySelector('#onboarding #onboarding-body');
-  if (body && !(S.cuentas ?? []).some(c => c.activa !== false)) {
-    body.innerHTML = htmlPasoPrimeraCuenta(_nombreTemp);
-    body.querySelector('h2')?.focus({ preventScroll: true });
-    return;
+export function htmlPasoNombre({ nombre = '', acepto = false, nino = false, falta = [], conSalidas = true } = {}) {
+  const t = nino
+    ? { titulo: '¿Cómo se llama?', sub: 'El niño o la niña que va a usar Finko.', campo: 'Escribe solo su nombre', ejemplo: 'Su nombre',
+        casilla: 'Soy su mamá, papá o quien lo cuida, y acepto los términos y el tratamiento de sus datos.', falta: 'Escribe su nombre para seguir.' }
+    : { titulo: '¿Cómo te llamas?', sub: 'Sin correo ni contraseña.', campo: 'Escribe solo tu nombre', ejemplo: 'Tu nombre',
+        casilla: 'Acepto los términos y el tratamiento de mis datos.', falta: 'Escribe tu nombre para seguir.' };
+  const faltaNombre = falta.includes('nombre');
+  const faltaCasilla = falta.includes('casilla');
+  return `
+    <form class="pu" id="form-onboarding" novalidate>
+      <span class="pu__marca" aria-hidden="true">${isotipo()}</span>
+      <div class="pu__saludo">
+        <div>
+          <h2 class="pu__titulo" id="onboarding-titulo" tabindex="-1">${t.titulo}</h2>
+          <p class="pu__sub">${t.sub}</p>
+        </div>
+        ${htmlTinoSol('saluda', { tamano: 92, clase: 'pu__tino' })}
+      </div>
+      <section class="pu-nombre">
+        <label for="onboarding-nombre">${t.campo}</label>
+        <textarea id="onboarding-nombre" name="nombre" rows="1" maxlength="${nino ? NOMBRE_MAX : 60}" placeholder="${t.ejemplo}"
+                  autocomplete="${nino ? 'off' : 'given-name'}" autocapitalize="words" spellcheck="false" enterkeyhint="next"
+                  aria-required="true"${faltaNombre ? ' aria-invalid="true" aria-describedby="onboarding-falta-nombre"' : ''}>${esc(nombre)}</textarea>
+        ${faltaNombre ? htmlFalta('onboarding-falta-nombre', t.falta) : ''}
+      </section>
+      <section class="pu-casilla${faltaCasilla ? ' pu-casilla--falta' : ''}">
+        <label>
+          <input type="checkbox" class="sr-only" name="acepto" id="onboarding-acepto" aria-required="true"${acepto ? ' checked' : ''}${faltaCasilla ? ' aria-invalid="true" aria-describedby="onboarding-falta-casilla"' : ''} />
+          <span class="pu-casilla__marca" aria-hidden="true">${icon('check')}</span>
+          <span>${t.casilla}</span>
+        </label>
+        ${faltaCasilla ? htmlFalta('onboarding-falta-casilla', 'Marca la casilla para seguir.') : ''}
+        <div class="pu-casilla__docs">
+          <button type="button" data-action="abrir-legal" data-doc="terminos-y-condiciones">Términos</button>
+          <button type="button" data-action="abrir-legal" data-doc="tratamiento-de-datos-personales">Uso de tus datos</button>
+          <button type="button" data-action="abrir-legal" data-doc="politica-de-privacidad">Privacidad</button>
+        </div>
+      </section>
+      <div class="pu__pie">
+        <button type="submit" class="pu-boton">Continuar</button>
+      </div>
+      ${conSalidas ? `
+      <div class="pu__salidas">
+        <button type="button" class="pu-enlace pu-enlace--suave" data-action="${nino ? 'onboarding-adulto' : 'onboarding-nino'}">${nino ? 'Es para mí' : 'Es para un niño'}</button>
+        <button type="button" class="pu-enlace pu-enlace--suave" data-action="nube-codigo-nino">Tengo un código de mi familia</button>
+      </div>` : ''}
+    </form>
+    <div id="onboarding-hoja"></div>`;
+}
+
+function _pintarNombre(falta = []) {
+  _desdeInicio = false;
+  // Quien ya aceptó y vuelve ve su nombre y la casilla como los dejó.
+  if (S.onboarded) _paso1 = { nombre: S.perfil?.nombre ?? '', acepto: true, nino: false };
+  const foco = falta[0] === 'nombre' ? '#onboarding-nombre' : falta[0] === 'casilla' ? '#onboarding-acepto' : '#onboarding-titulo';
+  _pintar(htmlPasoNombre({ ..._paso1, falta, conSalidas: !S.onboarded }), foco);
+}
+
+function _leerPaso1() {
+  const form = document.getElementById('form-onboarding');
+  if (!form) return;
+  _paso1.nombre = String(form.elements.nombre.value).replace(/\s+/g, ' ').trim();
+  _paso1.acepto = form.elements.acepto.checked;
+}
+
+/** "Es para un niño" y "Es para mí": quien acepta cambia, así que la casilla se marca de nuevo. */
+function _cambiarPara(nino) {
+  _leerPaso1();
+  _paso1 = { nombre: nino ? _paso1.nombre.slice(0, NOMBRE_MAX) : _paso1.nombre, acepto: false, nino };
+  _pintarNombre();
+}
+
+function _enviarNombre() {
+  _leerPaso1();
+  const falta = [!_paso1.nombre && 'nombre', !_paso1.acepto && 'casilla'].filter(Boolean);
+  if (falta.length) { _pintarNombre(falta); return; }
+  if (_paso1.nino) { empezarCaminoNino(_paso1.nombre); return; }
+
+  if (!S.config || typeof S.config !== 'object') S.config = {};
+  S.perfil.nombre = _paso1.nombre;
+  if (!S.onboarded) {
+    registrarAceptacion();
+    S.onboarded = true;
+    // Desde aquí corre el aviso de respaldo atrasado (ADR 043 D2.2).
+    S.config.primerUsoISO = hoy();
+    S.config.nivel = NIVEL_AL_EMPEZAR;
+    S.config.primerUso = { lugares: [], abierto: null };
+    EventBus.emit('onboarding:completado');
   }
+  save();
+  renderAll();
+  _pintarLugares();
+}
+
+/** El campo crece con el nombre, hasta cuatro renglones, y la letra baja si es largo. */
+function _ajustarNombre(campo) {
+  if (!campo) return;
+  const n = campo.value.length;
+  campo.dataset.largo = n > 22 ? 'largo' : n > 12 ? 'medio' : 'corto';
+  campo.style.height = 'auto';
+  campo.style.height = `${campo.scrollHeight}px`;
+}
+
+/** Cierra la hoja del código de la familia (config/nube.js). */
+export function cerrarHojaCodigo() {
+  const hoja = document.getElementById('onboarding-hoja');
+  if (hoja) hoja.innerHTML = '';
+  document.getElementById('form-onboarding')?.removeAttribute('inert');
+  document.querySelector('#onboarding [data-action="nube-codigo-nino"]')?.focus();
+}
+
+// ── 2. DÓNDE TIENES TU DINERO ────────────────────────────────────
+
+const _borrador = () => leerBorrador(S.config?.primerUso);
+
+function _anotarBorrador(b) {
+  S.config.primerUso = b;
+  save();
+}
+
+function _pintarLugares({ falta = null, fallo = false } = {}) {
+  const b = _borrador();
+  const campo = b.abierto && (falta ?? (b.abierto.startsWith('otro') && !b.lugares.find(l => l.id === b.abierto).nombre ? 'nombre' : 'monto'));
+  _pintar(
+    htmlPasoLugares(b, { volver: _desdeInicio ? 'Inicio' : 'Tu nombre', falta, fallo }),
+    campo && !fallo ? `#lugar-${campo}` : '#lugares-titulo',
+  );
+}
+
+function _tocarLugar(id) {
+  const b = _borrador();
+  // Lo que se empezó a escribir y quedó sin nombre o sin monto se termina antes de seguir.
+  const falta = faltaEnBorrador(b);
+  const abierto = b.lugares.find(l => l.id === b.abierto);
+  if (falta && (abierto.monto !== null || abierto.nombre.trim())) { _pintarLugares({ falta }); return; }
+  _anotarBorrador(abrirLugar(b, id));
+  _pintarLugares();
+}
+
+/** Desde los lugares de Inicio: la misma pantalla, con el que se tocó abierto. */
+function _abrirDesdeInicio(id) {
+  _desdeInicio = true;
+  _anotarBorrador(abrirLugar(_borrador(), id));
+  _abrir();
+  _pintarLugares();
+}
+
+function _alEscribir(e) {
+  const campo = e.target;
+  if (campo.id === 'onboarding-nombre') { _ajustarNombre(campo); return; }
+  if (campo.id !== 'lugar-monto' && campo.id !== 'lugar-nombre') return;
+  const b = _borrador();
+  const lugar = b.lugares.find(l => l.id === b.abierto);
+  if (!lugar) return;
+  if (campo.id === 'lugar-nombre') lugar.nombre = campo.value;
+  else lugar.monto = desdeMiles(campo.value);
+  _anotarBorrador(b);
+
+  // Solo lo que depende de lo escrito: repintar todo cerraría el teclado.
+  campo.closest('.pu-monto')?.setAttribute('data-largo', largoDelMonto(lugar.monto));
+  document.getElementById('lugar-cero').hidden = lugar.monto !== 0;
+  const suma = document.getElementById('lugares-suma');
+  suma.textContent = textoSuma(b);
+  suma.closest('.pu-suma').hidden = !suma.textContent;
+}
+
+function _enviarLugares() {
+  const b = _borrador();
+  const falta = faltaEnBorrador(b);
+  if (falta) { _pintarLugares({ falta }); return; }
+  // Un lugar cerrado siempre está completo salvo que venga de un borrador viejo.
+  const pendiente = b.lugares.find(l => l.monto === null);
+  if (pendiente) { _tocarLugar(pendiente.id); return; }
+  if (!guardarLugares({ ...b, abierto: null })) { _pintarLugares({ fallo: true }); return; }
   _entrar();
 }
 
-/** Cierra el onboarding y deja Inicio arriba, con la bienvenida. */
+/** Lo escrito se queda: vuelve al tocar un lugar en Inicio. */
+function _dejarParaDespues() {
+  _anotarBorrador({ ..._borrador(), despues: true });
+  _entrar();
+}
+
+// ── ENTRAR ───────────────────────────────────────────────────────
+
+function _alEnviar(e) {
+  e.preventDefault();
+  const form = /** @type {HTMLFormElement} */ (e.target);
+  if (form.id === 'form-onboarding') _enviarNombre();
+  else if (form.id === 'form-lugares') _enviarLugares();
+  else manejarFormNino(form);
+}
+
 function _entrar() {
-  const overlay = document.getElementById('onboarding');
+  _desdeInicio = false;
+  const overlay = _overlay();
   if (overlay) cerrarModal(overlay);
+  overlay?.classList.remove('primer-uso');
+  renderAll();
   _arrancarArriba();
-  announce(`¡Bienvenido a Finko, ${_nombreTemp}!`);
+  announce(`Hola, ${S.perfil?.nombre ?? ''}. Este es tu Inicio.`);
 }
 
 /**
- * Inicio arranca arriba al terminar el onboarding (Etapa 1, ADR 226 D2). En
- * el teléfono, el teclado del paso del nombre podía dejar la página corrida
- * hacia arriba al cerrarse: se suelta el foco del campo y se salta a 0, otra
- * vez en el cuadro siguiente por si el teclado termina de bajar después.
+ * Inicio arranca arriba (ADR 226 D2). En el teléfono, el teclado podía dejar
+ * la página corrida al cerrarse: se suelta el foco del campo y se salta a 0,
+ * otra vez en el cuadro siguiente por si el teclado termina de bajar después.
  */
 function _arrancarArriba() {
   const activo = document.activeElement;
@@ -201,178 +320,4 @@ function _arrancarArriba() {
   const saltar = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   saltar();
   window.requestAnimationFrame?.(saltar);
-}
-
-// ── TEMPLATES ────────────────────────────────────────────────────
-
-/**
- * Paso 1 del wizard. El hero lleva la marca "F" de NAV2.1b (ADR 040 D4) y
- * no un emoji: el 💚 se renderizaba distinto en cada sistema operativo, así
- * que la primera impresión de la app cambiaba de dibujo según el teléfono
- * (DIS.6/C2, hallazgo H2). Los estilos de las clases .onboarding__* viven
- * en styles/modals.css.
- */
-/**
- * Primera pantalla (APR.6a, ADR 100 D1): quién va a usar Finko. El niño que
- * descarga la app solo no cae en el formulario de un adulto; el código de la
- * familia (NUBE.3) sube acá desde el paso del nombre.
- */
-function _renderQuien() {
-  return `
-    <div class="onboarding-quien">
-      <div class="onboarding__hero" aria-hidden="true">${isotipo()}</div>
-      <h2 class="onboarding__title" id="onboarding-quien-titulo" tabindex="-1">Te damos la bienvenida a Finko</h2>
-      <p class="onboarding__desc">¿Quién va a usar Finko en este teléfono?</p>
-      <div class="onboarding-quien__opciones">
-        <button type="button" class="onboarding-quien__opcion" data-action="onboarding-adulto">
-          <span class="onboarding-quien__icono" aria-hidden="true">${icon('cuentas')}</span>
-          <span class="onboarding-quien__textos">
-            <span class="onboarding-quien__t">Soy adulto</span>
-            <span class="onboarding-quien__s">Tu dinero, tus gastos, tus deudas y tus metas</span>
-          </span>
-        </button>
-        <button type="button" class="onboarding-quien__opcion" data-action="onboarding-nino">
-          <span class="onboarding-quien__icono onboarding-quien__icono--nino" aria-hidden="true">${htmlTino('saluda', { tamano: 64 })}</span>
-          <span class="onboarding-quien__textos">
-            <span class="onboarding-quien__t">Soy niño o niña</span>
-            <span class="onboarding-quien__s">De 7 a 12 años: aprende y cuida tu alcancía</span>
-          </span>
-        </button>
-      </div>
-      <p class="onboarding__note">
-        <button type="button" class="btn btn-ghost btn-sm onboarding-quien__codigo" data-action="nube-codigo-nino">Tengo un código de mi familia</button>
-      </p>
-      <p class="onboarding__note onboarding-quien__pie">Todo se guarda en este teléfono. La cuenta en la nube es opcional.</p>
-    </div>`;
-}
-
-/**
- * El paso del nombre del adulto. Tino saluda en el lugar del isotipo
- * (ADR 130 D1): es la primera vez que la persona ve la app por dentro. El
- * isotipo sigue en "¿Quién va a usar Finko?", la pantalla de la marca.
- * @returns {string}
- */
-export function htmlPasoNombre() {
-  return `
-    <form id="form-onboarding" novalidate>
-      <button type="button" class="btn btn-ghost btn-sm onboarding__volver" data-action="onboarding-volver">${icon('arrow-left')}Volver</button>
-      ${htmlTinoSol('saluda', { tamano: 96, clase: 'onboarding__tino' })}
-      <h2 class="onboarding__title">¡Bienvenido a Finko!</h2>
-      <p class="onboarding__desc">
-        Tu gestión financiera personal, en tu idioma y sin complicaciones.
-        Primero, ¿cómo te llamas?
-      </p>
-      <div class="form-group">
-        <label for="onboarding-nombre" class="label">Tu nombre</label>
-        <input id="onboarding-nombre" name="nombre" class="input" type="text"
-               placeholder="Ej. Camilo" required aria-required="true"
-               autocomplete="given-name" />
-      </div>
-      <div class="onboarding__footer">
-        <button type="submit" class="btn btn-primary btn-lg">Siguiente →</button>
-      </div>
-      <p class="onboarding__note">
-        Tus datos se guardan en tu dispositivo. La cuenta en la nube es opcional.
-      </p>
-    </form>`;
-}
-
-/**
- * Vuelve a la primera pantalla, "¿Quién va a usar Finko?" (ADR 100 D1): la
- * usan el "Volver" del adulto y del niño, y la pantalla del código del niño
- * (`config/nube.js`, NUBE.3).
- */
-export function volverAlInicio() {
-  const body = document.querySelector('#onboarding #onboarding-body');
-  if (!body) return;
-  body.innerHTML = _renderQuien();
-  _pielNino(true);
-  body.querySelector('#onboarding-quien-titulo')?.focus({ preventScroll: true });
-}
-
-/**
- * "¿Cómo quieres usar Finko?" (NIV.1, ADR 230 D4): los tres niveles con la
- * frase de cada uno y "Lo elijo después" pegado al pie, como la primera
- * cuenta. Tino explica; la nota dice que se cambia cuando quieras.
- * @returns {string}
- */
-export function htmlPasoNivel() {
-  const opcion = (n) => `
-        <button type="button" class="onboarding-quien__opcion" data-action="onboarding-nivel" data-nivel="${n.id}">
-          <span class="onboarding-quien__icono" aria-hidden="true"><svg class="icon"><use href="#${n.icono}"/></svg></span>
-          <span class="onboarding-quien__textos">
-            <span class="onboarding-quien__t">${n.nombre}</span>
-            <span class="onboarding-quien__s">${n.frase}</span>
-          </span>
-        </button>`;
-  return `
-    <div class="onboarding-nivel">
-      ${htmlTinoSol('explica', { tamano: 88, clase: 'onboarding__tino' })}
-      <h2 class="onboarding__title" id="onboarding-nivel-titulo" tabindex="-1">¿Cómo quieres usar Finko?</h2>
-      <p class="onboarding__desc" id="onboarding-nivel-pregunta">Elige cuánta información quieres ver. Tus datos son los mismos en los tres.</p>
-      <div class="onboarding-quien__opciones" role="group" aria-labelledby="onboarding-nivel-pregunta">${NIVELES.map(opcion).join('')}
-      </div>
-      <p class="onboarding__note">Puedes cambiarlo cuando quieras en Ajustes.</p>
-      <div class="onboarding__footer onboarding-cuenta__salida">
-        <button type="button" class="btn btn-ghost btn-lg" data-action="onboarding-nivel">Lo elijo después</button>
-      </div>
-    </div>`;
-}
-
-/** Las opciones de "¿Dónde manejas tu dinero?" (MEJ.2b, ADR 227 D3). */
-const _PRIMERA_CUENTA = [
-  { tipo: 'ahorros', nomina: true, titulo: 'Cuenta de nómina', sub: 'Donde te pagan el sueldo', icono: 'i-saldo' },
-  { tipo: 'ahorros', titulo: 'Cuenta de ahorros', sub: 'En un banco o en Nequi, Daviplata...', icono: 'i-ahorro' },
-  { tipo: 'corriente', titulo: 'Cuenta corriente', sub: 'Para pagos frecuentes', icono: 'i-cuentas' },
-  { tipo: 'efectivo', titulo: 'Efectivo', sub: 'Billetes y monedas que llevas contigo', icono: 'c-billete' },
-  { tipo: '', titulo: 'Otra', sub: 'Una tarjeta de crédito u otra cuenta', icono: 'i-plus' },
-];
-
-/**
- * El paso opcional de la primera cuenta (MEJ.2b, ADR 227 D3): Tino pregunta
- * dónde recibes o manejas tu dinero. Cada opción abre "Agregar" ya en ese
- * tipo; la de nómina, además, ofrece anotar el salario al guardarla.
- * @param {string} nombre
- * @returns {string}
- */
-export function htmlPasoPrimeraCuenta(nombre) {
-  const opcion = (x) => `
-        <button type="button" class="onboarding-quien__opcion" data-action="onboarding-primera-cuenta" data-tipo="${x.tipo}"${x.nomina ? ' data-nomina="1"' : ''}>
-          <span class="onboarding-quien__icono" aria-hidden="true"><svg class="icon"><use href="#${x.icono}"/></svg></span>
-          <span class="onboarding-quien__textos">
-            <span class="onboarding-quien__t">${x.titulo}</span>
-            <span class="onboarding-quien__s">${x.sub}</span>
-          </span>
-        </button>`;
-  return `
-    <div class="onboarding-cuenta">
-      ${htmlTinoSol('anima', { tamano: 88, clase: 'onboarding__tino' })}
-      <h2 class="onboarding__title" id="onboarding-cuenta-titulo" tabindex="-1">¡Listo, ${esc(nombre)}!</h2>
-      <p class="onboarding__desc" id="onboarding-cuenta-pregunta">Empecemos organizando tu dinero. ¿Dónde lo recibes o lo manejas principalmente?</p>
-      <div class="onboarding-quien__opciones" role="group" aria-labelledby="onboarding-cuenta-pregunta">${_PRIMERA_CUENTA.map(opcion).join('')}
-      </div>
-      <div class="onboarding__footer onboarding-cuenta__salida">
-        <button type="button" class="btn btn-ghost btn-lg" data-action="onboarding-despues">Lo hago después</button>
-      </div>
-    </div>`;
-}
-
-/**
- * Paso 2 del wizard (LEG.2): aceptación obligatoria del paquete legal antes
- * de entrar. El bloque de checkbox + enlaces es compartido con el gate de
- * re-aceptación de usuarios existentes (aceptacion-legal.js).
- * @param {string} nombre - ya validado en el paso 1, solo para personalizar el saludo.
- */
-function _renderPaso2(nombre) {
-  return `
-    <form id="form-onboarding-legal" novalidate>
-      <h2 class="onboarding__title">Gracias, ${esc(nombre)}</h2>
-      <p class="onboarding__desc">
-        Un último paso antes de entrar: revisa y acepta estos documentos.
-      </p>
-      ${renderBloqueAceptacion()}
-      <div class="onboarding__footer">
-        <button type="submit" class="btn btn-primary btn-lg">Entrar a Finko</button>
-      </div>
-    </form>`;
 }

@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-22. Última tarea cerrada: Inicio por niveles (INI.9c).
+> Revisado: 2026-12-22. Última tarea cerrada: primer uso (INI.10).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -25,6 +25,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**Primer uso - 2026-12-22**
+Tu nombre y dónde tienes tu dinero, en dos pantallas; Inicio propone una cosa por vez ([ADR 271](DECISIONS/271-primer-uso-nombre-y-donde-esta-tu-dinero.md)). SW v1041.
+
 **Inicio por niveles en el teléfono - 2026-12-22**
 Una lista hasta fin de mes, opciones si no alcanza y patrimonio en Avanzado ([ADR 270](DECISIONS/270-inicio-por-niveles-en-el-telefono.md)). SW v1040.
 
@@ -36,9 +39,6 @@ De lunes a miércoles, tres pasos: cómo te fue, lo que hiciste bien y lo que si
 
 **Regreso sin regaño - 2026-12-22**
 Tras 5 días sin anotar, Tino saluda y "Ponte al día" corrige saldos y pagos ([ADR 268](DECISIONS/268-regreso-sin-regano.md)). SW v1036.
-
-**Salario mínimo 2027 y el dólar oficial - 2026-12-21**
-Finko trae el salario, el auxilio y la UVT de 2027, que rigen solos el 1 de enero; "Dólar hoy" aclara que es la TRM oficial. SW v1033.
 
 ---
 
