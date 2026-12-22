@@ -81,6 +81,8 @@ import { initPorCompletar } from './por-completar.js';
 import { initPrimerosPasos } from './primeros-pasos.js';
 import { initRegreso } from './regreso.js';
 import { initSemana } from './semana.js';
+import { initInicioPlan } from './inicio-plan.js';
+import { initInicioAvanzado } from './inicio-avanzado.js';
 import { initHojaPerfil } from './hoja-perfil.js';
 import { initCompartirFinko } from './compartir-finko.js';
 import { initOrientacion } from './orientacion.js';
@@ -178,6 +180,8 @@ initPrimerosPasos();
 // REG.1 (ADR 268): "Qué bueno verte", para quien vuelve tras varios días.
 initRegreso();
 initSemana();
+initInicioPlan();
+initInicioAvanzado();
 // ADR 099 D6: el avatar de Inicio en móvil abre la hoja de perfil.
 initHojaPerfil();
 // ADR 226 D4: "Comparte Finko", en Ajustes y en la hoja de perfil.

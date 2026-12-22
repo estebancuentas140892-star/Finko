@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-22. Última tarea cerrada: Inicio por niveles (INI.9a).
+> Revisado: 2026-12-22. Última tarea cerrada: Inicio por niveles (INI.9c).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,7 +13,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7855/7855 (2026-12-22) |
+| Tests unitarios + integración | 7886/7886 (2026-12-22) |
 | Tests E2E | 998/999 (2026-12-19); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -26,7 +26,7 @@
 ## 2. Últimas 5 tareas cerradas
 
 **Inicio por niveles en el teléfono - 2026-12-22**
-Una cifra según el nivel, una lista hasta fin de mes y dónde está tu dinero ([ADR 270](DECISIONS/270-inicio-por-niveles-en-el-telefono.md)). SW v1039.
+Una lista hasta fin de mes, opciones si no alcanza y patrimonio en Avanzado ([ADR 270](DECISIONS/270-inicio-por-niveles-en-el-telefono.md)). SW v1040.
 
 **Enlaces largos y pago automático - 2026-12-22**
 Un enlace sin espacios baja de renglón en Gastos y Movimientos, y la frase del pago automático se lee entera. SW v1038.

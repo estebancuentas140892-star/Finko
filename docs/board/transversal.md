@@ -10,13 +10,13 @@
 
 ## Transversal (afecta varias secciones)
 
-### INI.9 - Inicio en el teléfono: lo que falta del ADR 270
+### INI.10 - Primer uso en el teléfono
 - Prioridad  : alta
 - Estado     : pendiente
 - Área       : ambos
-- Objetivo   : INI.9b, la hoja "Ver opciones" cuando no alcanza y la pregunta por el fondo que no está a la mano (D8 y D9); INI.9c, patrimonio e indicadores de Avanzado (D9); INI.10, el primer uso en dos pantallas (nombre y dónde tienes tu dinero)
-- Secciones  : Inicio, primer uso
-- Archivos   : `modules/infra/inicio.js`, `modules/ui/inicio-mes.js`, `styles/inicio.css`, `modules/ui/onboarding.js`
+- Objetivo   : dos pantallas, nombre y dónde tienes tu dinero, y la llegada a Inicio con el primer paso; sin preguntar el nivel
+- Secciones  : primer uso, Inicio
+- Archivos   : `modules/ui/onboarding.js`, `modules/ui/aceptacion-legal.js`
 - Depende de : nada. Aparte, con confirmación: borrar `modules/ui/hamaca.js` y sus pruebas, que quedaron sin uso
 - Modelo     : alta, esfuerzo alto
 

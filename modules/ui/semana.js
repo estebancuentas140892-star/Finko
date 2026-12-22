@@ -18,6 +18,7 @@ import { icon } from '../infra/icons.js';
 import { htmlTinoSol } from '../infra/ilustraciones.js';
 import { registrarRender, programarRender, SALDO_MASCARA_CUENTA } from '../infra/render.js';
 import { montosOcultos } from '../infra/privacidad.js';
+import { nivelActual } from '../infra/nivel.js';
 import { regresoPendiente } from '../infra/regreso.js';
 import {
   semanaPendiente, resumenSemana, loBueno, comoTeFue, opcionesParaCuidar, pagosDeLaSemana, lunesDe,
@@ -64,14 +65,23 @@ const _HTML_TARJETA = () => `
         <button type="button" class="btn btn-secondary" data-action="semana-ahora-no">Ahora no</button>
       </div>`;
 
+/** En Avanzado, una sola línea (ADR 270 D10). */
+const _HTML_LINEA = () => `
+      <button type="button" class="ini-pieza ini-fila ini-fila--semana" data-action="semana-abrir" aria-haspopup="dialog">
+        ${icon('agenda')}<span class="ini-fila__textos"><span class="ini-nombre" id="semana-t">Tu semana está lista</span></span>
+        <span class="ini-fila__fin">${icon('chevron-right', 'icon ini-chev')}</span>
+      </button>`;
+
 /** Pinta `#panel-semana` en el teléfono; sin nada que decir queda oculta. */
 export function renderSemana() {
   const el = document.getElementById('panel-semana');
   if (!el) return;
   const toca = window.matchMedia?.(MQ_TELEFONO).matches === true && semanaALaVista();
+  const enLinea = nivelActual() === 'avanzado';
   el.hidden = !toca;
   if (!toca) el.innerHTML = '';
-  else if (!el.innerHTML) el.innerHTML = _HTML_TARJETA();
+  else if (!el.innerHTML || el.classList.contains('regreso--linea') !== enLinea) el.innerHTML = enLinea ? _HTML_LINEA() : _HTML_TARJETA();
+  el.classList.toggle('regreso--linea', enLinea);
 }
 
 // ── LOS PASOS ────────────────────────────────────────────────────

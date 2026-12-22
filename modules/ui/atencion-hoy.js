@@ -83,7 +83,9 @@ import { regresoPendiente } from '../infra/regreso.js';
 import { semanaALaVista } from './semana.js';
 import { nivelActual } from '../infra/nivel.js';
 import { dineroDeInicio, pagosDeInicio, primeraCifra } from '../infra/inicio.js';
-import { htmlCabezaMes, htmlGastosDelMes, htmlLimite, htmlMes, htmlTodoAlDia, tituloDelMes } from './inicio-mes.js';
+import { htmlCabezaMes, htmlFondoAparte, htmlGastosDelMes, htmlLimite, htmlMes, htmlPlan, htmlTodoAlDia, htmlVerOpciones, tituloDelMes } from './inicio-mes.js';
+import { planDeInicio } from './inicio-plan.js';
+import { inicioAvanzado } from './inicio-avanzado.js';
 
 /**
  * Los montos de la lista y de su hoja obedecen al ojo de la pantalla (ADR 106
@@ -1056,7 +1058,7 @@ export function renderAtencionHoy() {
   const conTino = !guiaAbierta(S) && !cierreEnCurso(S) && regresoPendiente(S, hoyISO) === null && !semanaALaVista();
   el.innerHTML = htmlAtencionHoy(grupos, {
     titulo: tituloDelMes(nivel, dinero.pagos > 0 ? primera : 'disponible', dinero.ultimoDia),
-    mes: htmlMes(pagos, dinero, { nivel, oculto }),
+    mes: htmlMes(pagos, dinero, { nivel, oculto, plan: planDeInicio() }),
     alDia: htmlTodoAlDia({ proximo: _proximoPago(), conTino }),
     conPagos: (S.compromisos ?? []).some(c => c.activo !== false),
   });
@@ -1085,7 +1087,8 @@ export function renderNovedades() {
   // o como consejo según el nivel.
   let limite = '';
   if (!_enEscritorio()) {
-    limite = htmlLimite(grupos.find(g => g.seccion === 'presupuesto')?.avisos ?? [], { nivel: nivelActual(), oculto: montosOcultos('dash') });
+    // En Avanzado el límite es un indicador (D10).
+    limite = inicioAvanzado() ? '' : htmlLimite(grupos.find(g => g.seccion === 'presupuesto')?.avisos ?? [], { nivel: nivelActual(), oculto: montosOcultos('dash') });
     grupos = grupos.filter(g => g.seccion !== 'presupuesto');
   }
   el.hidden = !limite && grupos.length === 0;
@@ -1095,12 +1098,31 @@ export function renderNovedades() {
   el.innerHTML = `${limite}${grupos.length ? htmlNovedades(grupos) : ''}`;
 }
 
+/**
+ * El fondo que no se puede usar hoy y, en Principiante, qué hacer con lo que
+ * falta: esa frase va arriba, en la pieza verde (ADR 270 D8 y D9).
+ */
+export function renderFondoYPlan() {
+  const el = document.getElementById('panel-fondo-aparte');
+  if (!el) return;
+  const oculto = montosOcultos('dash');
+  const dinero = _enEscritorio() || calcularTotalCuentas(S.cuentas) === 0 ? null
+    : dineroDeInicio({ disponible: calcularTotalCuentas(S.cuentas), ahorro: S.ahorro, compromisos: S.compromisos, gastos: S.gastos, hoyISO: hoy() });
+  let plan = '';
+  if (dinero?.queda < 0 && !oculto && nivelActual() === 'principiante') {
+    const guardado = planDeInicio();
+    plan = guardado ? htmlPlan(guardado, 'h2') : htmlVerOpciones();
+  }
+  el.innerHTML = htmlFondoAparte(dinero, { oculto }) + plan;
+  el.hidden = !el.innerHTML;
+}
+
 /** "Gastos del mes" en el teléfono: la cifra de Día a día y su puerta. */
 export function renderGastosDelMes() {
   const el = document.getElementById('panel-gastos-mes');
   if (!el) return;
   const [anio, mes] = hoy().split('-').map(Number);
-  const delMes = _enEscritorio() ? [] : gastosMes(S.gastos ?? [], anio, mes).filter(esDelDiaADia);
+  const delMes = _enEscritorio() || inicioAvanzado() ? [] : gastosMes(S.gastos ?? [], anio, mes).filter(esDelDiaADia);
   el.innerHTML = htmlGastosDelMes(totalGastos(delMes), delMes.length, { oculto: montosOcultos('dash') });
   el.hidden = delMes.length === 0;
 }
@@ -1119,6 +1141,7 @@ function _render() {
   renderAtencionHoy();
   renderNovedades();
   renderGastosDelMes();
+  renderFondoYPlan();
 }
 
 /** Se llama una vez desde bootstrap.js. */

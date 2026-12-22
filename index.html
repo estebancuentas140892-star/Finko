@@ -859,6 +859,11 @@
 
           </div><!-- /.banda-inicio -->
 
+          <!-- ADR 270 D8 y D9: el fondo que no se puede usar hoy y, en
+               Principiante, qué hacer con lo que falta (ui/atencion-hoy.js).
+               Solo en el teléfono. -->
+          <div id="panel-fondo-aparte" class="ini-aparte" hidden></div>
+
           <!-- REGRESO (REG.1, ADR 268): "Qué bueno verte", para quien vuelve
                tras varios días sin anotar. Solo bajo 1024px: ui/regreso.js
                la llena y la deja [hidden] sin nada que decir. -->
@@ -940,6 +945,10 @@
             </div>
           </div>
 
+          <!-- AVANZADO (ADR 270 D10): patrimonio e indicadores, solo en el
+               teléfono (ui/inicio-avanzado.js). -->
+          <section id="panel-avanzado" class="ini-avanzado" aria-label="Tu patrimonio y tus indicadores" hidden></section>
+
           <!-- DÓNDE ESTÁ TU DINERO, en el teléfono (ADR 270 D4). En escritorio lo
                dice #panel-cuentas-detalle. Cuando arriba va lo que puedes
                gastar, el título es "Tu dinero disponible" con su total. -->
@@ -949,6 +958,9 @@
               <span class="ini-cifra" id="donde-total" hidden></span>
               <a class="ini-enlace" href="#tesoreria">Cuentas<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
             </div>
+            <!-- Avanzado: cada cuenta con su parte (ui/inicio-avanzado.js); el
+                 CSS calla las dos fichas de abajo. -->
+            <div id="donde-avanzado" hidden></div>
           <!-- INI.7a (ADR 184 D1): dos fichas, sin flecha.
                Bancos con sus logos y Efectivo con su teja, cada una con su
                monto; cada una abre su grupo de cuentas. Los dos montos
@@ -2504,6 +2516,19 @@
         <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
       </button>
       <div class="avisos-hoy__body" id="avisos-hoy-body"></div>
+    </div>
+  </div>
+
+  <!-- INI.9b (ADR 270 D8): qué hacer cuando no alcanza (ui/inicio-plan.js). -->
+  <div class="modal-overlay modal-overlay--sheet" id="modal-inicio-plan"
+       role="dialog" aria-modal="true"
+       aria-labelledby="inicio-plan-titulo" aria-hidden="true">
+    <div class="modal modal--sheet ini-hoja">
+      <button class="modal__close ini-hoja__cerrar" type="button"
+              data-action="modal-close" aria-label="Cerrar">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+      <div class="ini-hoja__interior" id="inicio-plan-body"></div>
     </div>
   </div>
 

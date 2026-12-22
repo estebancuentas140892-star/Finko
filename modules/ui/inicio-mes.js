@@ -10,8 +10,9 @@
  * `ui/atencion-hoy.js`.
  */
 
-import { f, esc, traeEnlaceLargo, formateadorFecha } from '../infra/utils.js';
+import { f, esc, traeEnlaceLargo, formateadorFecha, hoy as hoyISO } from '../infra/utils.js';
 import { icon } from '../infra/icons.js';
+import { fechaDelFondo } from '../infra/plan-pagos.js';
 
 /** Pagos para ahora con su propia pieza; el resto va en la hoja del día. */
 export const MAX_AHORA = 3;
@@ -110,9 +111,57 @@ function _htmlVerMas(resto, { oculto, hoy }) {
         </a></li>`;
 }
 
-/** Qué queda o qué falta después de pagar. Principiante lo lee arriba. */
-export function htmlDespuesDePagar(dinero, { nivel, oculto }) {
+/** Abre lo que se puede hacer con lo que falta (`ui/inicio-plan.js`). */
+export const htmlVerOpciones = () => '<button type="button" class="ini-boton ini-boton--linea" data-action="inicio-opciones" aria-haspopup="dialog">Ver opciones</button>';
+
+/** El plan que la persona guardó: ocupa el lugar de lo que falta. */
+export function htmlPlan({ titulo, texto }, h = 'h3') {
+  return `
+    <section class="ini-pieza ini-plan">
+      <${h} class="ini-plan__titulo">${titulo}</${h}>
+      <p class="ini-plan__texto">${esc(texto)}</p>
+      <button type="button" class="ini-boton ini-boton--linea" data-action="inicio-opciones" aria-haspopup="dialog" aria-label="Cambiar tu plan">Cambiar</button>
+    </section>`;
+}
+
+/**
+ * El fondo que no se puede usar hoy va aparte, y no cuenta en lo disponible
+ * (D9). Tocarlo deja cambiar la respuesta.
+ */
+export function htmlFondoAparte(dinero, { oculto }) {
+  if (!dinero || dinero.aLaMano) return '';
+  const banco = dinero.acceso === 'banco';
+  const detalle = banco ? 'Hay que ir para sacarlo'
+    : dinero.accesoHasta ? `Hasta el ${fechaDelFondo(dinero.accesoHasta)}` : 'Todavía no se puede usar';
+  return `
+    <button type="button" class="ini-pieza ini-fila ini-fila--fondo" data-action="inicio-fondo-acceso" aria-haspopup="dialog">
+      ${icon(banco ? 'cuentas' : 'lock')}
+      <span class="ini-fila__textos"><span class="ini-nombre">${banco ? 'Fondo en el banco' : 'Fondo en un CDT'}</span><span class="ini-fila__dato">${detalle}</span></span>
+      <span class="ini-fila__fin"><span class="ini-cifra">${oculto ? MASCARA : f(dinero.guardado)}</span>${icon('chevron-right', 'icon ini-chev')}</span>
+    </button>`;
+}
+
+/** Qué dice el fondo de lo que falta. */
+function _notaDelFondo({ queda, guardado, acceso, accesoHasta }, nivel) {
+  const quedaria = guardado + queda;
+  if (acceso === 'fecha') {
+    const esteMes = accesoHasta?.slice(0, 7) === hoyISO().slice(0, 7);
+    return `<p class="ini-despues__nota">${esteMes ? `Tu fondo está en un CDT hasta el ${fechaDelFondo(accesoHasta)}.` : 'Tu fondo está en un CDT y no llega a tiempo.'}</p>`;
+  }
+  if (quedaria < 0) return `<p class="ini-despues__nota">Con todo tu fondo aún faltarían ${f(-quedaria)}</p>`;
+  if (acceso === 'banco') return '<p class="ini-despues__nota">Tu fondo alcanza, pero hay que ir al banco.</p>';
+  const nota = nivel === 'avanzado' ? `Si lo cubres con el fondo, baja a ${f(quedaria)}` : `Tu fondo alcanza y quedaría en ${f(quedaria)}`;
+  return `<span class="ini-reparto" aria-hidden="true"><i style="flex-grow:${quedaria}"></i><i style="flex-grow:${-queda}"></i></span>
+        <p class="ini-despues__nota">${nota}</p>`;
+}
+
+/**
+ * Qué queda o qué falta después de pagar. Principiante lo lee arriba.
+ * `plan`: el que la persona guardó, que toma este lugar.
+ */
+export function htmlDespuesDePagar(dinero, { nivel, oculto, plan = null }) {
   if (nivel === 'principiante' || !dinero || dinero.pagos <= 0) return '';
+  if (plan && !oculto) return htmlPlan(plan);
   const { queda, guardado, ultimoDia } = dinero;
   const falta = queda < 0;
   const avanzado = nivel === 'avanzado';
@@ -121,18 +170,20 @@ export function htmlDespuesDePagar(dinero, { nivel, oculto }) {
   if (avanzado) titulo = 'Saldo libre proyectado';
   const cifra = avanzado && falta ? `-${f(-queda)}` : f(Math.abs(queda));
 
-  let fondo = '';
-  if (falta && guardado > 0 && !oculto) {
-    const quedaria = guardado + queda;
-    fondo = quedaria >= 0
-      ? `<span class="ini-reparto" aria-hidden="true"><i style="flex-grow:${quedaria}"></i><i style="flex-grow:${-queda}"></i></span>
-        <p class="ini-despues__nota">Tu fondo alcanza y quedaría en ${f(quedaria)}</p>`
-      : `<p class="ini-despues__nota">Con todo tu fondo aún faltarían ${f(-quedaria)}</p>`;
-  }
+  const conOpciones = falta && !oculto;
+  const alerta = falta && !avanzado ? icon('alert') : '';
+  const pie = avanzado ? `<small>Lo libre menos tus pagos, al ${ultimoDia}</small>` : '';
+  const monto = !avanzado && queda === 0 ? '' : `<p class="ini-despues__cifra" data-cabe="tarjeta">${oculto ? MASCARA : cifra}</p>`;
+  const nota = conOpciones && guardado > 0 ? _notaDelFondo(dinero, nivel) : '';
+  const boton = conOpciones ? htmlVerOpciones() : '';
+  const cabeza = `<h3 class="ini-despues__titulo">${alerta}<span>${titulo}${pie}</span></h3>`;
+  // Avanzado lee la cifra al lado de su nombre; los demás, debajo y grande.
   return `
-    <section class="ini-pieza ini-despues${falta ? ' ini-despues--falta' : ''}">
-      <h3 class="ini-despues__titulo">${falta && !avanzado ? icon('alert') : ''}<span>${titulo}${avanzado ? `<small>Lo libre menos tus pagos, al ${ultimoDia}</small>` : ''}</span></h3>
-      ${!avanzado && queda === 0 ? '' : `<p class="ini-despues__cifra" data-cabe="tarjeta">${oculto ? MASCARA : cifra}</p>`}${fondo}
+    <section class="ini-pieza ini-despues${falta ? ' ini-despues--falta' : ''}${avanzado ? ' ini-despues--denso' : ''}">
+      ${avanzado
+    ? `<div class="ini-despues__fila">${cabeza}${monto}</div>${nota}${boton}`
+    : `${cabeza}
+      <div class="ini-despues__fila">${monto}${boton}</div>${nota}`}
     </section>`;
 }
 
@@ -142,17 +193,17 @@ export function htmlDespuesDePagar(dinero, { nivel, oculto }) {
  *
  * @param {{ ahora: object[], delMes: object[], despues: object[], otros: object[] }} pagos
  * @param {ReturnType<typeof import('../infra/inicio.js').dineroDeInicio>} dinero
- * @param {{ nivel: string, oculto: boolean, hoy?: Date }} opciones
+ * @param {{ nivel: string, oculto: boolean, plan?: { titulo: string, texto: string }|null, hoy?: Date }} opciones
  * @returns {string} '' sin nada que mostrar.
  */
-export function htmlMes(pagos, dinero, { nivel, oculto, hoy = new Date() }) {
+export function htmlMes(pagos, dinero, { nivel, oculto, plan = null, hoy = new Date() }) {
   const { ahora, delMes, despues, otros } = pagos;
   const faltan = dinero.dias - 1;
   const porDia = (a, b) => a.dias - b.dias;
   const vienen = [...otros.filter(o => o.dias <= faltan), ...delMes].sort(porDia);
   const luego = [...otros.filter(o => o.dias > faltan), ...despues].sort(porDia);
   if (!ahora.length && !vienen.length && !luego.length) return '';
-  const op = { nivel, oculto, hoy };
+  const op = { nivel, oculto, plan, hoy };
 
   const juntos = ahora.length > 1
     ? `<button type="button" class="ini-boton ini-boton--borde" data-action="inicio-pagar-lote">${ahora.length > MAX_AHORA ? 'Ver y pagar' : 'Pagar'} los ${ahora.length}</button>`

@@ -41,6 +41,10 @@ body.light-theme {
   --fk-pz-fondo-icono: #0b7a4e;
   --fk-pz-entra:       #cde6da;
   --fk-pz-deben:       #f8daec;
+  --fk-pz-cuentas:     #d3e2fb;
+  --fk-pz-cuentas-barra: #2b62bf;
+  --fk-pz-inversion:   #cff1eb;
+  --fk-pz-deuda:       #fbcfda;
   --fk-pz-limite:      #b97a08;
   --fk-pz-limite-paso: #b4232f;
 

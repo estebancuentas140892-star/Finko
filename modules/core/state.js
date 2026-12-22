@@ -537,6 +537,10 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  *   saldo o separado, en qué espacio de la entidad (`ESPACIOS_AHORRO`) y el
  *   nombre que le puso la persona. Solo referencia: ningún cálculo lo lee. Sin
  *   migración; una cuenta eliminada se ignora.
+ * @property {'mano'|'banco'|'fecha'} [acceso]
+ *   INI.9b (ADR 270 D9): si se puede usar hoy, si hay que ir al banco o si
+ *   tiene una fecha. Ausente = no se ha preguntado; cuenta como a la mano.
+ * @property {string|null} [accesoHasta]  Con `acceso: 'fecha'`, el día en que se libera (ISO).
  */
 
 /**
@@ -674,6 +678,12 @@ export function createInitialState() {
        */
       semanaVista: null,
       semanaCuidar: null,
+      /**
+       * Lo que la persona decidió hacer cuando no le alcanza para los pagos
+       * del mes (INI.9b, ADR 270 D8): `{ tipo: 'fondo'|'esperar'|'fecha', mes,
+       * hasta }`. No mueve dinero. Sin bump de schema: ausente es `null`.
+       */
+      planPagos: null,
       /**
        * Candado de acceso local (CFG.5a, schema v36, ADR 063). null = sin
        * candado (default). Activo: `{ hash, salt, creado }`. Es pantalla de

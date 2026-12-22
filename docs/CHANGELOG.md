@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(inicio): INI.9b e INI.9c, qué hacer si no alcanza y lo propio de Avanzado · 2026-12-22
+
+[ADR 270](DECISIONS/270-inicio-por-niveles-en-el-telefono.md) D8 a D10; ficha [`contexto/inicio.md`](contexto/inicio.md). SW v1040.
+
+- "Ver opciones" guarda un plan que no mueve dinero. "Esperar un ingreso" caduca la víspera del pago: ese es el recordatorio.
+- El fondo que hay que ir a sacar, o que tiene fecha, sale del disponible del teléfono. Se pregunta una vez y se cambia tocando su pieza.
+- `infra/festivos.js` calcula los festivos por ley, sin tabla anual.
+- El patrimonio de Avanzado usa las cuentas de Análisis; sin el total de una deuda no se dice.
+
 ### feat(inicio): INI.9a, Inicio por niveles en el teléfono · 2026-12-22
 
 [ADR 270](DECISIONS/270-inicio-por-niveles-en-el-telefono.md) D1 a D7; ficha [`contexto/inicio.md`](contexto/inicio.md). SW v1039. Lienzo aprobado.

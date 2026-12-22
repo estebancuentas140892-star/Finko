@@ -288,6 +288,10 @@
   --fk-pz-entra:         #1f4a3c;
   --fk-pz-efectivo:      #15803d;   /* la teja del efectivo */
   --fk-pz-deben:         #7a2a62;
+  --fk-pz-cuentas:       #234c8a;
+  --fk-pz-cuentas-barra: #a9c6fb;
+  --fk-pz-inversion:     #0f5650;
+  --fk-pz-deuda:         #6f2438;
   --fk-pz-limite:        #f3b740;
   --fk-pz-limite-paso:   #ff8a93;
 

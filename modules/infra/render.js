@@ -229,17 +229,17 @@ function _diasQueQuedan({ dias, porDia, ultimoDia }) {
        <span class="ini-dias__frase">${dias > 1 ? `Son ${f(porDia)} para cada día, hasta el ${ultimoDia}` : 'Hoy es el último día del mes'}</span>`;
 }
 
-function _fraseDeTuDinero({ guardado, pagos, queda, ultimoDia }) {
+function _fraseDeTuDinero({ guardado, aLaMano, pagos, queda, ultimoDia }) {
   const partes = [];
-  if (guardado > 0) partes.push(`De ese dinero, ${f(guardado)} son de tu fondo.`);
+  if (guardado > 0 && aLaMano) partes.push(`De ese dinero, ${f(guardado)} son de tu fondo.`);
   if (queda < 0) partes.push(`Para tus pagos hasta el ${ultimoDia} te faltan ${f(-queda)}.`);
   else if (pagos > 0) partes.push(`Te alcanza justo para tus pagos hasta el ${ultimoDia}.`);
   return partes.length ? `<span class="ini-frase">${partes.join(' ')}</span>` : '';
 }
 
-/** Libre y fondo, cada uno con el ancho de su parte. Sin fondo, nada: todo es libre. */
-function _partesDeTuDinero({ libre, guardado }, oculto) {
-  if (guardado <= 0) return '';
+/** Libre y fondo, cada uno con el ancho de su parte. Sin fondo a la mano, nada: todo es libre. */
+function _partesDeTuDinero({ libre, guardado, aLaMano }, oculto) {
+  if (guardado <= 0 || !aLaMano) return '';
   const m = (n) => (oculto ? SALDO_MASCARA_CUENTA : f(n));
   // Con los montos tapados, el ancho tampoco los dice.
   const ancho = (n) => (oculto ? 1 : Math.max(1, Math.round(n)));
@@ -300,7 +300,10 @@ export function updSaldo() {
   // ADR 270 D2: qué cifra va primero. Con el ojo puesto siempre es el
   // disponible: el rótulo tampoco dice si te alcanza.
   const primera = enTelefono && !oculto ? primeraCifra(dinero, nivel) : 'disponible';
-  const cifraGrande = primera === 'gastar' ? dinero.queda : totalCuentas;
+  // D9: en el teléfono, el fondo que no se puede usar hoy va en su pieza.
+  const disponible = enTelefono && dinero ? dinero.disponible : totalCuentas;
+  const aparte = totalCuentas - disponible;
+  const cifraGrande = primera === 'gastar' ? dinero.queda : disponible;
 
   const elSaldo = document.getElementById('saldo-total');
   if (elSaldo) {
@@ -351,7 +354,7 @@ export function updSaldo() {
   const valor = document.getElementById('saldo-total');
 
   _pintarLibre(dinero, { primera, nivel, oculto });
-  _pintarDonde(enTelefono && !sinCuentas, cifraGrande !== totalCuentas, totalCuentas);
+  _pintarDonde(enTelefono && !sinCuentas, cifraGrande !== disponible, disponible);
   const hero = valor?.closest('.hero-inicio');
   // La pieza verde es de Principiante; en los otros la cifra va suelta.
   hero?.classList.toggle('hero-inicio--pieza', nivel === 'principiante' && !sinCuentas);
@@ -404,7 +407,8 @@ export function updSaldo() {
   const banda = document.getElementById('saldo-fichas');
   if (banda) {
     banda.hidden = !enFicha;
-    _pintarLado('bancos', reparto.bancos, oculto, enFicha, abierto && lado === 'bancos');
+    // Lo que hay que ir a sacar está en el banco: la ficha tampoco lo cuenta.
+    _pintarLado('bancos', { ...reparto.bancos, total: Math.max(0, reparto.bancos.total - aparte) }, oculto, enFicha, abierto && lado === 'bancos');
     _pintarLado('efectivo', reparto.efectivo, oculto, enFicha, abierto && lado === 'efectivo');
     const fichas = document.getElementById('saldo-detalle-fichas');
     if (fichas) fichas.innerHTML = enFicha ? fichasCuentas(reparto.bancos.cuentas) : '';

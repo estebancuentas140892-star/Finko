@@ -3,9 +3,10 @@
  *
  * Una sola cuenta para toda la pantalla, sin DOM:
  *
- *   disponible   todo lo que suman tus cuentas activas
+ *   total        todo lo que suman tus cuentas activas
  *   guardado     lo que de ese dinero es tu fondo (vive dentro del saldo, ADR 020)
- *   libre        disponible - guardado
+ *   disponible   el total; sin el fondo si no se puede usar hoy (D9)
+ *   libre        total - guardado
  *   pagos        lo vencido y lo que vence hasta el último día del mes
  *   queda        libre - pagos; negativo quiere decir que falta
  *
@@ -15,6 +16,7 @@
 import { cuantoPuedesGastar, pagosPendientesDelMes } from './estado-obligacion.js';
 import { calcularMontoTotalFondo } from '../dominio/ahorro/logic.js';
 import { compromisosProximos } from '../dominio/compromisos/logic.js';
+import { accesoAlFondo, fondoALaMano } from './plan-pagos.js';
 
 /** Días que Inicio mira aunque el mes se acabe antes. */
 export const DIAS_A_LA_VISTA = 7;
@@ -23,8 +25,10 @@ export const DIAS_A_LA_VISTA = 7;
  * @param {{ disponible: number, ahorro?: import('../core/state.js').Ahorro,
  *   compromisos?: import('../core/state.js').Compromiso[],
  *   gastos?: import('../core/state.js').Gasto[], hoyISO: string }} datos
- * @returns {{ disponible: number, guardado: number, libre: number, pagos: number,
+ * @returns {{ total: number, disponible: number, guardado: number, aLaMano: boolean,
+ *   acceso: 'mano'|'banco'|'fecha'|'', accesoHasta: string|null, libre: number, pagos: number,
  *   queda: number, dias: number, porDia: number, ultimoDia: number, conPagos: boolean } | null}
+ *   `disponible` llega como la suma de las cuentas; `aLaMano`: el fondo se puede usar hoy.
  *   `conPagos`: hay un fijo o una deuda anotados.
  */
 export function dineroDeInicio({ disponible, ahorro, compromisos, gastos, hoyISO }) {
@@ -36,8 +40,10 @@ export function dineroDeInicio({ disponible, ahorro, compromisos, gastos, hoyISO
   const libre = total - guardado;
   const r = cuantoPuedesGastar({ disponible: libre, compromisos, gastos, hoyISO });
   if (!r) return null;
+  const aLaMano = guardado === 0 || fondoALaMano(fondo, hoyISO);
   return {
-    disponible: total, guardado, libre, pagos: r.pagos, queda: r.libre, dias: r.dias, porDia: r.porDia,
+    total, disponible: aLaMano ? total : libre, guardado, aLaMano,
+    acceso: accesoAlFondo(fondo, hoyISO), accesoHasta: fondo?.accesoHasta ?? null, libre, pagos: r.pagos, queda: r.libre, dias: r.dias, porDia: r.porDia,
     ultimoDia: Number(hoyISO.slice(8)) + r.dias - 1,
     conPagos: (compromisos ?? []).some(c => c.activo !== false),
   };

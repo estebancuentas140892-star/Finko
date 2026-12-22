@@ -46,23 +46,34 @@ Una fila con el día a día del mes, igual a la cifra de Gastos, y su puerta. Lo
 
 Papel de fondo y piezas con un color por significado (`--fk-pz-*`): rojo lo vencido, lavanda lo que viene, menta lo guardado y lo que va bien, girasol lo de hoy y Registrar, bosque el resultado. Esquinas desiguales (`--fk-forma-*`). El color nunca va solo: cada estado lleva ícono y palabra. Todo lo de Inicio en el teléfono vive en `styles/inicio.css`, con su capa entre `identidad` y `captura`; las reglas viejas se borraron. "Registrar" pasa a pieza girasol en toda la app del teléfono.
 
-### D8. Si no alcanza, opciones (pendiente)
+### D8. Si no alcanza, opciones y un plan
 
-"Ver opciones" abre una hoja con salidas concretas y arma un plan. Mientras no exista, la pieza no lleva botón.
+"Ver opciones" abre una hoja con salidas concretas para lo que falta: usar el fondo, esperar un ingreso o acordar otra fecha. Cada una dice cómo quedaría el fondo y hasta qué día hay tiempo. El plazo lo pone el primer pago que el dinero libre no cubre, en orden de fecha.
 
-### D9. Fondo que no está a la mano, y lo propio de Avanzado (pendiente)
+La persona guarda un plan (`config.planPagos`) y la pieza lo dice en lugar de repetir cuánto falta. El plan no mueve dinero ni guarda cifras. Vale por el mes y mientras falte; "Esperar" caduca la víspera del pago, y ahí Finko vuelve a mostrar las opciones: es el recordatorio que promete la hoja, sin depender de notificaciones.
 
-Finko pregunta una vez si el fondo se puede usar ya. Si está en un CDT o hay que retirarlo, no cuenta en el disponible. Avanzado suma patrimonio e indicadores.
+Con el ojo puesto no hay botón ni plan: los dos dicen montos.
+
+### D9. El fondo que no está a la mano
+
+La primera vez que se tocan las opciones, Finko pregunta si el fondo se puede usar: hoy mismo, yendo al banco o cuando llegue una fecha (`fondoEmergencia.acceso` y `accesoHasta`, opcionales, sin migración). En los dos últimos casos, en el teléfono, **sale del disponible y de "Bancos"** y va en su propia pieza, que se toca para cambiar la respuesta. Cuando llega la fecha se vuelve a preguntar.
+
+El día de ir al banco es el último hábil antes del pago. `infra/festivos.js` calcula los festivos (Ley 51 de 1983): no son un dato externo que se venza. El sábado no cuenta como hábil, porque no todas las oficinas abren.
+
+### D10. Lo propio de Avanzado
+
+Después del flujo van el patrimonio (lo que tienes y lo que debes en dos columnas del mismo alto, donde cada bloque ocupa su parte), hasta seis indicadores y cada cuenta con su porcentaje. Las cifras son las de Análisis (`calcularActivos()`, `calcularPasivos()`). Si una deuda no dice su total no se calcula a medias: una línea dice cuál falta y la abre. El límite y los gastos del mes pasan a ser indicadores, y "Tu semana" se dice en una línea. Con el ojo puesto no hay porcentajes ni columnas.
 
 ## Alternativas descartadas
 
 - **Dejar "Puedes gastar" con el fondo adentro y advertirlo:** una advertencia no arregla una cifra que invita a gastar lo guardado.
 - **Un orden distinto por nivel:** al cambiar de nivel habría que volver a buscar cada cosa. Cambia cómo se dice, no dónde está.
-- **Pintar el botón "Ver opciones" desde ya:** un botón que no lleva a nada enseña a no tocar.
+- **Que el plan pase el dinero del fondo a los pagos:** Finko no mueve dinero, y anotarlo antes de que pase dejaría saldos falsos.
+- **Preguntar dónde está el fondo al crearlo:** es una pregunta más para algo que quizá nunca haga falta.
 - **Seguir corrigiendo las reglas viejas en `identidad.css`:** eran cerca de 150, repartidas en tres archivos y pisándose entre sí.
 
 ## Consecuencias
 
-- **Una cifra que la persona ya veía cambia:** en Principiante, "Puedes gastar" baja lo que tenga en el fondo.
+- **Una cifra que la persona ya veía cambia:** en Principiante, "Puedes gastar" baja lo que tenga en el fondo. Y quien responda que su fondo no está a la mano ve bajar su disponible en el teléfono; el computador sigue mostrando el total, porque su Inicio todavía no se rediseña.
 - Con la app nueva hay dos aspectos a la vez en el teléfono: Inicio con piezas y el resto con el anterior, hasta que lleguen sus diseños.
 - `ui/hamaca.js` queda sin uso; borrarlo con sus pruebas espera confirmación.
