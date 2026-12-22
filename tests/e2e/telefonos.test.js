@@ -161,10 +161,10 @@ test.describe('un enlace sin espacios y la frase del pago automático caben ente
       await page.setViewportSize({ width: ancho, height: alto });
       await conLetra(page, letra);
       await sembrar(page, conEnlace);
-      for (const [hash, seccion] of [['gast', 'gast'], ['movimientos', 'movimientos']]) {
+      for (const [hash, fila] of [['gast', '.dia-gasto__textos > b'], ['movimientos', '.fila__nombre']]) {
         await page.goto(`/#${hash}`);
-        await page.waitForSelector(`#sec-${seccion}.active`, { timeout: 15_000 });
-        const nombre = page.locator(`#sec-${seccion} .fila__nombre`, { hasText: ENLACE });
+        await page.waitForSelector(`#sec-${hash}.active`, { timeout: 15_000 });
+        const nombre = page.locator(`#sec-${hash} ${fila}`, { hasText: ENLACE });
         await expect(nombre).toBeVisible();
         expect(await nombre.evaluate(seSale), `#${hash}`).toBe(0);
         // Solo el enlace se parte: las palabras siguen enteras.
@@ -173,7 +173,11 @@ test.describe('un enlace sin espacios y la frase del pago automático caben ente
       }
 
       await page.goto('/#gast');
-      await page.locator('#sec-gast .list-item', { hasText: ENLACE }).locator('.list-item__detalle').click();
+      await page.locator('#sec-gast .dia-gasto', { hasText: ENLACE }).click();
+      const recibo = page.locator('#modal-dia .ano-nombre');
+      await expect(recibo).toHaveText(ENLACE);
+      expect(await recibo.evaluate(seSale), 'recibo').toBe(0);
+      await page.locator('#modal-dia [data-action="recibo-datos"]').click();
       const titulo = page.locator('#modal-gasto .modal__title');
       await expect(titulo).toHaveText(ENLACE);
       expect(await titulo.evaluate(seSale), 'factura').toBe(0);
@@ -243,10 +247,10 @@ test.describe('pestañas, tejas, días y cifras (TEL.1b, ADR 199 D1, D5, D6, D8,
     await expect(page.locator('meta[name="text-scale"]')).toHaveAttribute('content', 'scale');
   });
 
-  // ORI.1g (ADR 215 D6): una fila siempre; a 320 con la letra al 130 % el
-  // riel se desplaza y la activa queda a la vista (antes, 2 x 2).
-  for (const [ancho, alto, letra] of [[320, 568, '20.8px'], [430, 932, '16px']]) {
-    test(`las cuatro pestañas a ${ancho} con la raíz a ${letra}: una fila, la activa a la vista, ninguna cortada (D5)`, async ({ page }) => {
+  // ADR 276: una fila donde caben; a 320 con la letra al 130 %, dos y dos,
+  // sin deslizar para encontrar una pestaña.
+  for (const [ancho, alto, letra, filas] of [[320, 568, '20.8px', 2], [430, 932, '16px', 1]]) {
+    test(`las cuatro pestañas a ${ancho} con la raíz a ${letra}: ${filas === 1 ? 'una fila' : 'dos y dos'}, la activa a la vista, ninguna cortada (D5)`, async ({ page }) => {
       await page.setViewportSize({ width: ancho, height: alto });
       await conLetra(page, letra);
       await sembrar(page, ESTADO);
@@ -264,9 +268,8 @@ test.describe('pestañas, tejas, días y cifras (TEL.1b, ADR 199 D1, D5, D6, D8,
           fuera: [r.querySelector('.bloque-tabs__tab.active')].filter(t => t.getBoundingClientRect().right > window.innerWidth).length,
         };
       });
-      expect(m.filas).toBe(1);
-      // Una fila: 46 más el borde; con la letra grande, algo más.
-      expect(m.alto).toBeLessThanOrEqual(ancho === 320 ? 60 : 48);
+      expect(m.filas).toBe(filas);
+      expect(m.alto).toBeLessThanOrEqual(filas === 2 ? 130 : 64);
       expect(m.orden).toEqual(['gast', 'fijos', 'deudas', 'presupuesto']);
       expect(m.salen + m.fuera).toBe(0);
     });
@@ -394,7 +397,8 @@ test.describe('hojas, teclas, ficha, búsqueda y tinta (TEL.1c, ADR 199 D11, D12
     await page.setViewportSize({ width: 320, height: 568 });
     await sembrar(page, ESTADO);
     await page.goto('/#gast');
-    await page.locator('#lista-gastos .list-item .list-item__detalle').first().click({ timeout: 15_000 });
+    await page.locator('#lista-gastos .dia-gasto').first().click({ timeout: 15_000 });
+    await page.locator('#modal-dia [data-action="recibo-datos"]').click();
     const cab = page.locator('#modal-gasto[data-open] .modal__header[data-etapa-cab="ficha"]');
     await expect(cab).toBeVisible();
     const m = await cab.evaluate((c) => {
@@ -420,13 +424,24 @@ test.describe('hojas, teclas, ficha, búsqueda y tinta (TEL.1c, ADR 199 D11, D12
     }
   });
 
-  test('en oscuro, la insignia lleva tinta oscura sobre el rojo (5,87:1) (D19)', async ({ page }) => {
+  test('en oscuro, el aviso de lo vencido se ve sobre su pestaña, 3:1 o más (D19, ADR 276 D7)', async ({ page }) => {
     await page.setViewportSize({ width: 393, height: 852 });
     await sembrar(page, ESTADO);
     await page.goto('/#fijos');
-    const insignia = page.locator('#sec-compromisos .bloque-tabs__badge:visible').first();
-    await expect(insignia).toBeVisible({ timeout: 15_000 });
-    expect(await insignia.evaluate(el => getComputedStyle(el).color)).toBe('rgb(27, 5, 8)');
+    const aviso = page.locator('#sec-compromisos .bloque-tabs__badge:visible').first();
+    await expect(aviso).toBeVisible({ timeout: 15_000 });
+    const razon = await aviso.evaluate((el) => {
+      const lienzo = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+      const luz = (color) => {
+        lienzo.fillStyle = color;
+        lienzo.fillRect(0, 0, 1, 1);
+        const [r, g, b] = [...lienzo.getImageData(0, 0, 1, 1).data].map(v => v / 255).map(v => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const [a, b] = [luz(getComputedStyle(el).color), luz(getComputedStyle(el.closest('.bloque-tabs__tab')).backgroundColor)].sort((x, y) => y - x);
+      return (a + 0.05) / (b + 0.05);
+    });
+    expect(razon).toBeGreaterThanOrEqual(3);
   });
 });
 

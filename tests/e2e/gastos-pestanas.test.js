@@ -334,9 +334,8 @@ test.describe('Nuevo límite en papel (GAS.20d, ADR 209 D10)', () => {
 });
 
 test.describe('Los resúmenes del lienzo (GAS.15d, ADR 192)', () => {
-  test('Día a día y Límites: seis meses con su cifra, el mes en grande y lo que lo hizo', async ({ page }) => {
+  test('Límites: el mes en grande y lo que lo hizo (el de Día a día cambió con el ADR 276)', async ({ page }) => {
     const antes = new Date(hoy.getFullYear(), hoy.getMonth() - 1, 3);
-    const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
     const dia1 = iso(new Date(hoy.getFullYear(), hoy.getMonth(), 1));
     await sembrar(page, estadoBase({
       cuentas: [{ ...CUENTA, fechaCreacion: `${iso(antes)}T00:00:00.000Z` }],
@@ -347,27 +346,7 @@ test.describe('Los resúmenes del lienzo (GAS.15d, ADR 192)', () => {
       ],
       presupuestos: [{ id: 'p1', categoria: 'Restaurantes', montoMensual: 100_000, activo: true, fechaCreacion: '2026-01-01T00:00:00.000Z' }],
     }));
-    await page.goto('/#gast');
-    await page.locator('.hero-gastos .mes-rotulo').click({ timeout: 10_000 });
     const hoja = page.locator('#modal-elegir-mes[data-open]');
-    await expect(hoja.locator('#modal-elegir-mes-title')).toHaveText('Resumen · Día a día');
-    await expect(hoja.locator('.resumen-barra')).toHaveCount(6);
-    await expect(hoja.locator('.resumen-barra[aria-pressed="true"] .resumen-barra__cifra')).toHaveText('420 mil');
-    await expect(hoja.locator('.resumen__que')).toHaveText(`Gastaste en ${MESES[hoy.getMonth()]}`);
-    await expect(hoja.locator('.resumen__cifra')).toHaveText('$420.000');
-    await expect(hoja.locator('.resumen__pastilla')).toHaveText(`$320.000 más que ${MESES[antes.getMonth()]}`);
-    await expect(hoja.locator('.resumen__nota')).toHaveText('2 gastos');
-    await expect(hoja.locator('.resumen__parte .resumen__nombre')).toHaveText(['Mercado', 'Restaurantes']);
-    await expect(hoja.locator('.resumen__salida')).toHaveText('Ver los 2 gastos en Movimientos');
-    // La barra del mes anterior cambia de mes y la hoja sigue abierta.
-    await hoja.locator(`[data-action="bloque-ir-mes"][data-mes="${antes.getMonth()}"]`).click();
-    await expect(hoja.locator('.resumen__que')).toHaveText(`Gastaste en ${MESES[antes.getMonth()]}`);
-    await expect(hoja.locator('.resumen__cifra')).toHaveText('$100.000');
-    // Vuelve al mes en curso para Límites.
-    await hoja.locator(`[data-action="bloque-ir-mes"][data-mes="${hoy.getMonth()}"]`).click();
-    await expect(hoja.locator('.resumen__cifra')).toHaveText('$420.000');
-    await page.keyboard.press('Escape');
-
     await page.goto('/#presupuesto');
     await page.locator('#sec-presupuesto .hero-limites .mes-rotulo').click({ timeout: 10_000 });
     await expect(hoja.locator('#modal-elegir-mes-title')).toHaveText('Resumen · Límites');
@@ -418,21 +397,17 @@ test.describe('Los resúmenes del lienzo (GAS.15d, ADR 192)', () => {
 });
 
 test.describe('Primera vez y mes sin gastos (GAS.7g, ADR 179 D7; GAS.8c, ADR 182 D3)', () => {
-  test('sin gastos ni fijos: Tino, las cuatro tejas y la pista de Por pagar', async ({ page }) => {
+  test('sin gastos: los contornos de las piezas, una frase y el botón de anotar (ADR 276 D6)', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
     await page.goto('/#gast');
-    const vacio = page.locator('.dia-nuevo');
-    await expect(vacio.locator('.dia-nuevo__titulo')).toHaveText('Aquí verás en qué se va tu dinero', { timeout: 10_000 });
-    await expect(page.locator('.hero-gastos')).toHaveCount(0);
-    await expect(vacio.locator('.dia-nuevo__teja')).toHaveCount(4);
-
-    const pista = vacio.locator('.dia-nuevo__pista');
-    await expect(pista).toContainText('Anótalo en Gastos › Fijos');
-    await pista.click();
-    await expect(page).toHaveURL(/#fijos$/);
+    await expect(page.locator('.dia-vacio')).toContainText('aquí verás en qué se te va', { timeout: 10_000 });
+    await expect(page.locator('.dia-piezas--vacias')).toHaveAttribute('aria-hidden', 'true');
+    await expect(page.locator('.dia-total')).toHaveText('$0');
+    await page.locator('.dia-vacio__boton').click();
+    await expect(page.locator('#modal-anotar[data-open]')).toBeVisible();
   });
 
-  test('un mes pasado sin gastos dice "Estás viendo" y ofrece volver o ver el siguiente', async ({ page }) => {
+  test('un mes pasado sin gastos lo dice y ofrece volver', async ({ page }) => {
     test.skip(hoy.getMonth() < 2, 'hace falta que el mes de hace dos meses sea de este año');
     const hace2 = new Date(hoy.getFullYear(), hoy.getMonth() - 2, 1);
     const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -441,22 +416,13 @@ test.describe('Primera vez y mes sin gastos (GAS.7g, ADR 179 D7; GAS.8c, ADR 182
       gastos: [{ id: 'g1', categoria: 'Mercado', monto: 50_000, fecha: iso(hoy), cuentaId: 'c1' }],
     }));
     await page.goto('/#gast');
-    await page.locator('.hero-gastos .mes-rotulo').click({ timeout: 10_000 });
-    await page.locator(`[data-action="bloque-ir-mes"][data-mes="${hace2.getMonth()}"]`).click();
-    // GAS.13e (ADR 188 D5): el resumen sigue abierto con ese mes; se cierra.
-    await page.locator('#modal-elegir-mes [data-action="modal-close"]').click();
-    await expect(page.locator('#modal-elegir-mes[data-open]')).toHaveCount(0);
-
-    await expect(page.locator('.mes-viendo')).toContainText(`Estás viendo ${MESES[hace2.getMonth()]} ${hace2.getFullYear()}`);
-    await expect(page.locator('.mes-vacio .pestana-vacia__titulo')).toHaveText(`No registraste gastos en ${MESES[hace2.getMonth()]}`);
-    await expect(page.locator('.mes-vacio .pestana-vacia__texto')).toContainText('Fue tu primer mes en Finko.');
-    await expect(page.locator('.mes-vacio__volver')).toHaveText(`Volver a ${MESES[hoy.getMonth()]}`);
-
-    await page.locator('.mes-vacio__siguiente').click();
-    await expect(page.locator('.mes-vacio .pestana-vacia__titulo')).toHaveText(`No registraste gastos en ${MESES[hoy.getMonth() - 1]}`);
-    await expect(page.locator('.mes-vacio__siguiente')).toHaveCount(0);
-    await page.locator('.mes-vacio__volver').click();
-    await expect(page.locator('.hero-gastos')).toHaveCount(1);
+    await page.locator('.dia-mes').click({ timeout: 10_000 });
+    await page.locator(`#modal-dia [data-action="dia-ir-mes"][data-mes="${hace2.getMonth()}"]`).click();
+    await expect(page.locator('#modal-dia[data-open]')).toHaveCount(0);
+    await expect(page.locator('.dia-vacio')).toHaveText(`No anotaste gastos en ${MESES[hace2.getMonth()]}.`);
+    await expect(page.locator('.dia-vacio__boton')).toHaveText(`Volver a ${MESES[hoy.getMonth()]}`);
+    await page.locator('.dia-vacio__boton').click();
+    await expect(page.locator('.dia-total')).toHaveText('$50.000');
   });
 });
 
@@ -491,24 +457,6 @@ test.describe('Navegación entre las cuatro pestañas (GAS.9a, ADR 183 D1)', () 
       await expect(page.locator('.section.active .bloque-tabs__tab.active')).toHaveCount(1);
     }
   });
-
-  test('al volver a Día a día no se asoma la tarjeta compacta (la raya café)', async ({ page }) => {
-    await sembrar(page, semilla());
-    await page.goto('/#gast');
-    await expect(page.locator('#sec-gast .hero-gastos')).toBeVisible({ timeout: 10_000 });
-    const compacta = page.locator('#gastos-compacta');
-    // Abajo, con la tarjeta grande ya arriba, la compacta sí está.
-    // La página de prueba es corta: se alarga para poder bajar.
-    await page.evaluate(() => { document.body.style.minHeight = '3000px'; window.scrollTo(0, 900); });
-    await expect(compacta).toBeVisible();
-    await page.locator('.section.active .bloque-tabs__tab[data-section="fijos"]').tap();
-    await expect(page.locator('#sec-compromisos.active')).toBeVisible();
-    await page.locator('.section.active .bloque-tabs__tab[data-section="gast"]').tap();
-    // En el primer cuadro de vuelta, y después, sigue oculta.
-    expect(await compacta.evaluate(el => el.hidden)).toBe(true);
-    await page.waitForTimeout(300);
-    await expect(compacta).toBeHidden();
-  });
 });
 
 test.describe('Cada lugar con una función (GAS.10a; GAS.13d, ADR 188 D4)', () => {
@@ -526,24 +474,20 @@ test.describe('Cada lugar con una función (GAS.10a; GAS.13d, ADR 188 D4)', () =
     const tabs = page.locator('#sec-gast .bloque-tabs');
     await expect(tabs).toBeVisible({ timeout: 10_000 });
     // GAS.13d: la fila del nombre arriba (teja, "Gastos", la lupa y, desde
-    // GAS.18, el ojo) y las pestañas debajo; sin franja de lo vencido; la
-    // insignia con el número.
+    // GAS.18, el ojo) y las pestañas debajo; sin franja de lo vencido; un
+    // aviso en la pestaña (ADR 276 D7).
     const cab = await page.locator('#sec-gast .bloque-gastos__cab').boundingBox();
     const arriba = await tabs.boundingBox();
     expect(cab.y).toBeLessThan(40);
     expect(arriba.y).toBeGreaterThan(cab.y + cab.height - 1);
     await expect(page.locator('#sec-gast .bloque-gastos__titulo')).toHaveText('Gastos');
     await expect(page.locator('#sec-gast .franja-alerta')).toHaveCount(0);
-    await expect(page.locator('#sec-gast .bloque-tabs__tab[data-section="fijos"] .bloque-tabs__badge')).toHaveText('1');
+    await expect(page.locator('#sec-gast .bloque-tabs__tab[data-section="fijos"] .bloque-tabs__badge .icon')).toBeVisible();
     await expect(page.locator('#sec-gast .bloque-tabs__tab[data-section="fijos"]')).toHaveAttribute('aria-label', 'Fijos, 1 vencido');
-    // GAS.18 (ADR 205 D1): Día a día sin chips de categoría.
-    await expect(page.locator('#panel-filtros-gastos .filtros-bar')).toHaveCount(0);
-
     // GAS.18 (ADR 205 D2): el ojo, a la derecha de la lupa y en su fila; la
     // tarjeta se queda con la cifra sola.
     const ojo = page.locator('#tabs-gast .bloque-gastos__ojo');
     await expect(ojo).toBeVisible();
-    await expect(page.locator('#sec-gast .hero-gastos__ojo')).toHaveCount(0);
     const lupa = await page.locator('#tabs-gast .bloque-gastos__lupa').boundingBox();
     const caja = await ojo.boundingBox();
     expect(Math.abs(caja.y - lupa.y)).toBeLessThan(2);
@@ -551,7 +495,7 @@ test.describe('Cada lugar con una función (GAS.10a; GAS.13d, ADR 188 D4)', () =
     expect(caja.width).toBe(44);
     await ojo.click();
     await expect(ojo).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('#sec-gast .hero-gastos__valor')).toContainText('••');
+    await expect(page.locator('#sec-gast .dia-total')).toContainText('••');
     // Cada pestaña tiene su ojo: Deudas sigue a la vista, aunque comparta
     // cabecera con Fijos.
     await page.locator('#sec-gast .bloque-tabs__tab[data-section="deudas"]').click();

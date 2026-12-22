@@ -78,7 +78,7 @@ for (const tema of ['dark', 'light']) {
       await page.locator('#sec-gast .bloque-gastos__ayuda').click();
       const hoja = page.locator('#modal-para-que[data-open]');
       await expect(hoja.locator('#para-que-titulo')).toHaveText('¿Para qué sirve Día a día?');
-      await expect(hoja.locator('.para-que__texto')).toContainText('en qué se te va el dinero');
+      await expect(hoja.locator('.para-que__texto')).toContainText('lo que gastas cada día');
       await page.waitForTimeout(250);
       const malos = [...(await violaciones(page)), ...(await page.evaluate(zonasChicas))];
       expect(malos, malos.join('\n')).toEqual([]);
@@ -428,21 +428,14 @@ const disparar = (page, accion, datos = {}) => page.evaluate(([a, d]) => {
 test.describe('los puentes de Gastos (ORI.1d, ADR 215 D3 y D4)', () => {
   test.use({ viewport: { width: 393, height: 873 } });
 
-  test('Día a día la primera vez: "Anótalo en Gastos › Fijos" y "Ver para qué sirve"; al volver, sin él', async ({ page }) => {
+  test('Día a día la primera vez: una frase, el botón de anotar y el (?) a la vista (ADR 276 D6)', async ({ page }) => {
     await sembrar(page, UNA_CUENTA);
     await page.goto('/#gast');
-    const v = page.locator('.dia-nuevo');
-    await expect(v.locator('.dia-nuevo__pista')).toContainText('Anótalo en Gastos › Fijos', { timeout: 10_000 });
+    await expect(page.locator('.dia-vacio')).toContainText('Anota lo que gastas', { timeout: 10_000 });
+    await expect(page.locator('.dia-vacio__boton')).toBeInViewport();
     await despejar(page);
-    await v.locator('.ver-para-que').click();
+    await page.locator('#sec-gast .bloque-gastos__ayuda').click();
     await expect(page.locator('#modal-para-que[data-open] #para-que-titulo')).toHaveText('¿Para qué sirve Día a día?');
-    await page.keyboard.press('Escape');
-    await expect(page.locator('#modal-para-que[data-open]')).toHaveCount(0);
-    await page.evaluate(() => { location.hash = '#fijos'; });
-    await expect(page.locator('.fijos-vacio')).toBeVisible();
-    await page.evaluate(() => { location.hash = '#gast'; });
-    await expect(v.locator('.dia-nuevo__pista')).toBeVisible();
-    await expect(v.locator('.ver-para-que')).toHaveCount(0);
   });
 
   test('Fijos vacío lleva a Deudas; en el fijo, "¿Es la cuota de un crédito?" abre la deuda con lo que pagas como cuota', async ({ page }) => {
@@ -747,12 +740,10 @@ test.describe('el error de saldo, las poses y el riel (ORI.1g, ADR 215 D5 a D7)'
     await expect(page.locator('#sec-compromisos .fijos-vacio__tino')).toHaveAttribute('data-pose', 'factura');
     await page.goto('/#presupuesto');
     await expect(page.locator('#sec-presupuesto .limites-vacio__tino')).toHaveAttribute('data-pose', 'ataja');
-    await page.goto('/#gast');
-    await expect(page.locator('#lista-gastos .dia-nuevo__tino')).toHaveAttribute('data-pose', 'anota');
   });
 
   for (const [ancho, alto, letra, pct] of [[320, 640, '20.8px', 130], [360, 740, '18.4px', 115]]) {
-    test(`a ${ancho} con la letra al ${pct} %: las pestañas son un riel de una fila con la activa a la vista`, async ({ page }) => {
+    test(`a ${ancho} con la letra al ${pct} %: las de Gastos caben (dos y dos si hace falta) y las de Ahorro son un riel con la activa a la vista`, async ({ page }) => {
       await page.setViewportSize({ width: ancho, height: alto });
       await conLetra(page, letra);
       await sembrar(page, UNA_CUENTA);
@@ -774,7 +765,9 @@ test.describe('el error de saldo, las poses y el riel (ORI.1g, ADR 215 D5 a D7)'
             final: r.scrollLeft + r.clientWidth >= r.scrollWidth - 1,
           };
         });
-        expect(m.filas, hash).toBe(1);
+        // ADR 276: en Gastos no se desliza para encontrar una pestaña.
+        if (hash === 'presupuesto') expect(m.desplaza, hash).toBe(false);
+        else expect(m.filas, hash).toBe(1);
         expect(m.activaDentro, hash).toBe(true);
         expect(m.salen, hash).toBe(0);
         // El desvanecido dice que hay más a la derecha, y solo entonces.

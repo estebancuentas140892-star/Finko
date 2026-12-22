@@ -39,11 +39,16 @@ body.light-theme {
   --fk-pz-entra:       #cde6da;
   --fk-pz-suave:       #efe7d6;
   --fk-pz-limite:      #b97a08;
-  --fk-pz-limite-paso: #b4232f;
+  --fk-pz-limite-paso: #8a5200;
+  --fk-pz-aviso-rojo:  #b4232f;
 
   /* ── UN COLOR PARA CADA PARTE (ADR 272) ─────────────────── */
   --fk-parte-gast: #febe8d;
   --fk-parte-gast-fuerte: #90461f;
+  --fk-dia-pieza: #ffdcc0;
+  --fk-dia-suave: #fbebdd;
+  --fk-dia-contorno: #c98a5c;
+  --fk-dia-raya: #e6dbc3;
   --fk-parte-fijos: #dcf4fd;
   --fk-parte-fijos-fuerte: #1a7da9;
   --fk-parte-deudas: #fccfdc;

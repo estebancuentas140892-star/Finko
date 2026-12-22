@@ -1,6 +1,6 @@
 # Contexto técnico por funcionalidad - Finko Claude
 
-> Revisado: 2026-12-21.
+> Revisado: 2026-12-22.
 
 > Registro técnico permanente. Una ficha por sección de la app; dentro de cada ficha, un bloque por funcionalidad.
 > Objetivo: cada funcionalidad se analiza a fondo **una sola vez**, el resultado queda escrito aquí y las sesiones futuras lo reutilizan en vez de volver a recorrer el proyecto.
@@ -122,6 +122,7 @@ Una ficha por sección de la app (mismo agrupamiento que [`BOARD.md`](../BOARD.m
 | La orientación del teléfono (el (?) y la hoja "¿Para qué sirve?", los puentes, la primera visita, los vacíos cortos) | [`orientacion.md`](orientacion.md) | activa (ORI.1, ADR 215, 2026-12-04) |
 | Volver después de varios días ("Qué bueno verte" y la hoja "Ponte al día") | [`regreso.md`](regreso.md) | estable (REG.1, ADR 268, 2026-12-22) |
 | "¿Qué anotamos?" (Registrar en el teléfono) | [`anotar.md`](anotar.md) | activa (REG.2, ADR 275, 2026-12-22) |
+| Día a día en el teléfono (las piezas, la semana y el recibo que se corrige) | [`dia-a-dia.md`](dia-a-dia.md) | activa (DIA.1, ADR 276, 2026-12-22) |
 | Resumen semanal ("Tu semana con Tino") | [`semana.md`](semana.md) | estable (SEM.1, ADR 269, 2026-12-22) |
 | Captura (lenguaje de formularios v2, selector compacto de ícono) | [`captura.md`](captura.md) | activa (partida de `transversal.md` el 2026-07-24) |
 | Un teclado para cada dato (la bandeja única del teclado de Finko, los juegos de teclas, el teclado del teléfono por propósito) | [`entrada.md`](entrada.md) | activa (ENT, ADR 218, 2026-12-06) |

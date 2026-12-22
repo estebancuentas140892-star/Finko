@@ -251,14 +251,15 @@ describe('sincronizarBloqueGastos()', () => {
 
   // GAS.13d (ADR 188 D4): una insignia roja con el número; el conteo
   // también lo dice el nombre accesible.
-  it('avisa lo vencido con una insignia con el número y lo cuenta en el nombre accesible', () => {
+  it('avisa lo vencido con un ícono (ADR 276 D6) y lo cuenta en el nombre accesible', () => {
     sincronizarBloqueGastos({ vencidosFijos: 2, vencidasDeudas: 1, excedidos: 1 });
 
     expect(badge('fijos').hidden).toBe(false);
-    expect(badge('fijos').textContent).toBe('2');
+    expect(badge('fijos').querySelector('.icon')).not.toBeNull();
+    expect(badge('fijos').textContent).toBe('');
     expect(badge('fijos').classList.contains('bloque-tabs__badge--punto')).toBe(false);
     expect(tab('fijos').getAttribute('aria-label')).toBe('Fijos, 2 vencidos');
-    expect(badge('deudas').textContent).toBe('1');
+    expect(badge('deudas').querySelector('.icon')).not.toBeNull();
     expect(tab('deudas').getAttribute('aria-label')).toBe('Deudas, 1 cuota vencida');
   });
 
@@ -266,7 +267,7 @@ describe('sincronizarBloqueGastos()', () => {
     sincronizarBloqueGastos({ vencidosFijos: 0, vencidasDeudas: 0, excedidos: 3 });
 
     expect(badge('presupuesto').hidden).toBe(false);
-    expect(badge('presupuesto').textContent).toBe('3');
+    expect(badge('presupuesto').querySelector('.icon')).not.toBeNull();
     expect(tab('presupuesto').getAttribute('aria-label')).toBe('Límites, 3 límites pasados');
   });
 
@@ -282,7 +283,7 @@ describe('sincronizarBloqueGastos()', () => {
     sincronizarBloqueGastos({ vencidosFijos: 0, vencidasDeudas: 0, excedidos: 0 });
 
     expect(badge('fijos').hidden).toBe(true);
-    expect(badge('fijos').textContent).toBe('');
+    expect(badge('fijos').innerHTML).toBe('');
     expect(tab('fijos').getAttribute('aria-label')).toBe('Fijos');
     expect(tab('deudas').getAttribute('aria-label')).toBe('Deudas');
     expect(tab('presupuesto').getAttribute('aria-label')).toBe('Límites');

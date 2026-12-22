@@ -23,30 +23,6 @@ const CUENTAS = [
 const sobra = (page) => page.locator('#modal-gasto-body').evaluate(b => b.scrollHeight - b.clientHeight);
 
 test.describe('GAS.3: Registrar gasto (ADR 156)', () => {
-  test('el mes sin gastos: Tino y cuatro tejas; Mercado abre el gasto con su categoría (GAS.8c; GAS.10a, ADR 185 D2)', async ({ page }) => {
-    // GAS.8c (ADR 182 D3): con un fijo anotado no va la pista de Por pagar.
-    const hoy = new Date();
-    const hoyIso = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}-${String(hoy.getDate()).padStart(2, '0')}`;
-    await sembrar(page, estadoBase({
-      cuentas: CUENTAS,
-      compromisos: [{ id: 'f1', tipo: 'fijo', descripcion: 'Arriendo', monto: 900_000, frecuencia: 'Mensual', diaPago: hoy.getDate(), activo: true, fechaCreacion: hoyIso }],
-    }));
-    await page.goto('/#gast');
-    const vacio = page.locator('#lista-gastos .dia-nuevo');
-    await expect(vacio.locator('.dia-nuevo__titulo')).toHaveText('Aquí verás en qué se va tu dinero', { timeout: 10_000 });
-    await expect(vacio.locator('.tino-sol')).toHaveAttribute('data-pose', 'anota');
-    await expect(vacio.locator('.dia-nuevo__cta')).toHaveCount(0);
-    await expect(vacio.locator('.dia-nuevo__teja')).toHaveText(['Mercado', 'Restaurantes', 'Bus, taxi y apps', 'Café']);
-    await expect(vacio.locator('.dia-nuevo__pista')).toHaveCount(0);
-    // En el teléfono el banner de propósito no se pinta encima.
-    await expect(page.locator('#proposito-gast')).toBeHidden();
-
-    await vacio.locator('.dia-nuevo__teja', { hasText: 'Mercado' }).click();
-    const form = page.locator('#modal-gasto[data-open] #form-gasto[data-etapas]');
-    await expect(form).toBeVisible();
-    await expect(form.locator('[name="categoria"][value="Mercado"]')).toBeChecked();
-  });
-
   test('de principio a fin en papel (GAS.20e, ADR 209 D6): cuánto, en qué fue, qué fue, saldo que no alcanza, otra fecha, nota y un solo registro', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: CUENTAS }));
     await page.goto('/#gast');

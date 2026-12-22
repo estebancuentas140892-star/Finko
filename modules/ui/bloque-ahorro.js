@@ -136,7 +136,7 @@ export function estadoBloqueAhorro(state = S) {
  */
 export function sincronizarBloqueAhorro(estado = estadoBloqueAhorro()) {
   pintarEstadoLente(HASH_RESERVAS, estado.reservasListas, 'Reservas',
-    n => (n === 1 ? 'una lista para reiniciar' : `${n} listas para reiniciar`), true);
+    n => (n === 1 ? 'una lista para reiniciar' : `${n} listas para reiniciar`), 'punto');
 }
 
 // ── INIT ─────────────────────────────────────────────────────────

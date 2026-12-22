@@ -36,6 +36,7 @@
    hoja por etapas no pelee con las reglas genéricas del cuerpo del modal. */
 @import './components/captura.css' layer(captura);
 @import './anotar.css' layer(captura);
+@import './dia.css' layer(captura);
 @import './utils.css'      layer(utils);
 
 /* ── FUENTES SELF-HOSTED ─────────────────────────────────────── */

@@ -1101,31 +1101,6 @@ export function planSiNoAlcanza(cuentas = [], monto, cuentaId, anterior = null) 
 // ── DÍA A DÍA EN EL TELÉFONO (GAS.8b, ADR 182 D2) ─────────────────
 
 /**
- * La comparación del mes en pesos: el mes visible contra el anterior. En el
- * mes corriente, "a esta altura del mes": el anterior solo hasta el mismo día
- * (comparar 19 días contra un mes entero siempre diría "menos"). En un mes
- * cerrado, contra el mes entero. Sin base (el anterior en cero) no hay
- * comparación.
- *
- * @param {import('../../core/state.js').Gasto[]} gastos ya sin internas.
- * @param {number} anio
- * @param {number} mes 0-indexado, como Date.getMonth().
- * @param {Date} [hoyDate]
- * @returns {null | { diferencia: number, mesPrevio: number, aLaAltura: boolean }}
- */
-export function comparacionDelMes(gastos, anio, mes, hoyDate = new Date()) {
-  const aLaAltura = anio === hoyDate.getFullYear() && mes === hoyDate.getMonth();
-  const prevMes = mes === 0 ? 11 : mes - 1;
-  const prevAnio = mes === 0 ? anio - 1 : anio;
-  const dia = hoyDate.getDate();
-  const previos = gastosMes(gastos, prevAnio, prevMes + 1)
-    .filter(g => !aLaAltura || Number(g.fecha.slice(8, 10)) <= dia);
-  const base = totalGastos(previos);
-  if (base <= 0) return null;
-  return { diferencia: totalGastos(gastosMes(gastos, anio, mes + 1)) - base, mesPrevio: prevMes, aLaAltura };
-}
-
-/**
  * Cómo se reparte lo gastado entre categorías, de más a menos (a igual monto,
  * por nombre): la barra del resumen y su leyenda. Los porcentajes van
  * redondeados y solo para leer; la barra usa el total.

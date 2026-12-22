@@ -3435,7 +3435,7 @@ test.describe('Por pagar - "Otros" y las empresas de Colombia (GF.1)', () => {
 // ── Bloque Gastos: un reloj y un número honesto (ficha 07, ADR 069 D8) ─────
 
 test.describe('Bloque Gastos - el encabezado del contenedor', () => {
-  test('un solo reloj gobierna las cuatro pestañas y vive en la tarjeta (ADR 069 D8, ADR 179 D2)', async ({ page }) => {
+  test('un solo reloj gobierna las cuatro pestañas (ADR 069 D8, ADR 179 D2)', async ({ page }) => {
     const hoy = new Date();
     const hoyIso = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}-${String(hoy.getDate()).padStart(2, '0')}`;
     await sembrar(page, {
@@ -3459,28 +3459,27 @@ test.describe('Bloque Gastos - el encabezado del contenedor', () => {
 
     const bloque = page.locator('#sec-gast .bloque-gastos');
     await expect(bloque).toBeVisible();
-    // GAS.10a (ADR 185 D1): el mes va en la tarjeta (un solo reloj, G4).
+    // ADR 276: en Día a día el mes va en la frase de la cifra y abre su hoja.
     // GAS.18 (ADR 205 D2): el ojo, en la cabecera junto a la lupa.
     await expect(bloque.locator('.bloque-tabs')).toBeVisible();
     await expect(bloque.locator('[data-action="bloque-saldo-visibilidad"]')).toBeVisible();
-    await expect(page.locator('#sec-gast .hero-gastos__mes')).toBeHidden();
-    await expect(page.locator('#sec-gast .hero-gastos__ojo')).toHaveCount(0);
 
-    const chip = page.locator('#sec-gast .hero-gastos .mes-rotulo');
-    const mesInicial = (await chip.textContent()).trim();
-    await elegirMesEnHoja(page, chip, new Date(hoy.getFullYear(), hoy.getMonth() - 1, 1));
-    await expect(chip).not.toHaveText(mesInicial);
+    const NOMBRES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    const anterior = new Date(hoy.getFullYear(), hoy.getMonth() - 1, 1);
+    const deLaTarjeta = page.locator('#sec-presupuesto .hero-limites .mes-rotulo');
+    await page.locator('#sec-gast .dia-mes').click();
+    await page.locator(`#modal-dia [data-action="dia-ir-mes"][data-anio="${anterior.getFullYear()}"][data-mes="${anterior.getMonth()}"]`).click();
+    await expect(page.locator('#sec-gast .dia-mes')).toContainText(NOMBRES[anterior.getMonth()]);
 
     // Y el mes viaja con el usuario a la otra pestaña: es lo único que un
     // contenedor tiene que garantizar.
-    const mesAtras = (await chip.textContent()).trim();
     await bloque.locator('.bloque-tabs__tab[data-section="presupuesto"]').click();
     await page.waitForSelector('#sec-presupuesto.active', { timeout: 5_000 });
-    await expect(page.locator('#sec-presupuesto .hero-limites .mes-rotulo')).toHaveText(mesAtras);
+    await expect(deLaTarjeta).toContainText(NOMBRES[anterior.getMonth()]);
 
     // Volver al mes de hoy desde la hoja de Límites.
-    await elegirMesEnHoja(page, page.locator('#sec-presupuesto .hero-limites .mes-rotulo'), hoy);
-    await expect(page.locator('#sec-presupuesto .hero-limites .mes-rotulo')).toHaveText(mesInicial);
+    await elegirMesEnHoja(page, deLaTarjeta, hoy);
+    await expect(deLaTarjeta).toContainText(NOMBRES[hoy.getMonth()]);
   });
 
   test('G5: de un tope a los movimientos que lo forman, con el filtro puesto', async ({ page }) => {

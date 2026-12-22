@@ -1,0 +1,33 @@
+# Ficha de contexto: Día a día en el teléfono
+
+> Revisado: 2026-12-22.
+
+> La portada de Gastos en el celular ([ADR 276](../DECISIONS/276-dia-a-dia-por-piezas.md)).
+>
+> **Qué NO buscar acá:** las otras pestañas y Día a día en el computador ([`gastos.md`](gastos.md)); el formulario completo ([`gastos-registro.md`](gastos-registro.md)); anotar uno nuevo ([`anotar.md`](anotar.md)).
+
+- **Objetivo**       : ver de un vistazo en qué se va el dinero y corregir un gasto sin formulario.
+- **Estado actual**  : aplicada en el teléfono (bajo 1024 px).
+- **Verificado contra**: DIA.1 (2026-12-22, SW v1045).
+
+**Dónde vive**
+
+| Pieza | Archivo | Nota |
+|---|---|---|
+| Las cuentas | `modules/dominio/gastos/dia-datos.js` | puro: `piezasDelMes()`, `acomodo()`, `semanasDelDia()`, `ritmoDelMes()`, `limiteDeLaCategoria()` |
+| Lo que se pinta | `modules/dominio/gastos/dia.js` | `htmlArriba()` y `htmlAbajo()`; los llama `view.js` en vez de lo del computador |
+| Lo que se abre | `modules/ui/recibo-gasto.js` | una hoja (`#modal-dia`) para la categoría, "Otras", el mes y el recibo; las hojas pequeñas salen de `anotar-vista.js` |
+| Guardar y borrar | `modules/dominio/gastos/index.js` | `corregirGasto(id, cambios)` y `borrarGasto(id)`, que devuelve `deshacer` |
+| Estilos | `styles/dia.css` | capa `captura`; también el ámbar de Límites y las pestañas de Gastos |
+
+**Riesgos**
+
+- `_pintarDia` no toca el DOM si el HTML no cambió: así la animación de entrada no se repite en cada `renderAll`.
+- `irAMesDelBloque()` solo cambia el mes: quien la llame debe llamar `renderAll()`.
+- `gasto-detalle` se envuelve en el teléfono; con `data-desde="movimientos"` sigue la ficha de Movimientos.
+- `.con-mini` en un overlay trae los estilos de la hoja pequeña: sin esa clase sale sin forma.
+- Un límite pasado usa `--fk-pz-limite-paso` (ámbar), nunca el rojo de lo vencido.
+
+**Cambios pendientes**: guardar los productos de una factura para listarlos en el recibo.
+
+**Cambios realizados**: 2026-12-22 DIA.1: la pantalla y el recibo (detalle en CHANGELOG).
