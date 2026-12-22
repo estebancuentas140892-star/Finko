@@ -76,6 +76,7 @@ import { registrarAccion } from './actions.js';
 import { abrirModal } from './modales.js';
 import { montosOcultos } from '../infra/privacidad.js';
 import { guiaAbierta, cierreEnCurso } from './primeros-pasos.js';
+import { regresoPendiente } from '../infra/regreso.js';
 
 /**
  * Los montos de la lista y de su hoja obedecen al ojo de la pantalla (ADR 106
@@ -1119,7 +1120,8 @@ export function renderAtencionHoy() {
   // con la guía de primeros pasos completa y sin su cierre a la vista;
   // identidad.css 12 lee la marca.
   const conPagos = (S.compromisos ?? []).some(c => c.activo !== false);
-  el.toggleAttribute('data-sin-hamaca', !conPagos || guiaAbierta(S) || cierreEnCurso(S));
+  el.toggleAttribute('data-sin-hamaca', !conPagos || guiaAbierta(S) || cierreEnCurso(S)
+    || regresoPendiente(S, hoy()) !== null); // REG.1: Tino ya saluda en la tarjeta del regreso
   el.innerHTML = htmlAtencionHoy(grupos, { proximo: grupos.length ? '' : _proximoPago(), conPagos });
 }
 

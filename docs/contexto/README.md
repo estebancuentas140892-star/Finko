@@ -120,6 +120,7 @@ Una ficha por sección de la app (mismo agrupamiento que [`BOARD.md`](../BOARD.m
 | Identidad visual v3 (paleta del isotipo, tipografía, tarjetas de identidad, banda de marca, barra de abajo) y Tino en el adulto | [`identidad.md`](identidad.md) | activa (ADR 127, 2026-11-05) |
 | En todos los teléfonos (cómo se adaptan Inicio, Gastos y Movimientos al ancho, al alto y a la letra del sistema) | [`telefonos.md`](telefonos.md) | activa (ADR 199, 2026-11-25) |
 | La orientación del teléfono (el (?) y la hoja "¿Para qué sirve?", los puentes, la primera visita, los vacíos cortos) | [`orientacion.md`](orientacion.md) | activa (ORI.1, ADR 215, 2026-12-04) |
+| Volver después de varios días ("Qué bueno verte" y la hoja "Ponte al día") | [`regreso.md`](regreso.md) | estable (REG.1, ADR 268, 2026-12-22) |
 | Captura (lenguaje de formularios v2, selector compacto de ícono) | [`captura.md`](captura.md) | activa (partida de `transversal.md` el 2026-07-24) |
 | Un teclado para cada dato (la bandeja única del teclado de Finko, los juegos de teclas, el teclado del teléfono por propósito) | [`entrada.md`](entrada.md) | activa (ENT, ADR 218, 2026-12-06) |
 | Categorías (taxonomía global CAT.1, categorías personalizadas del usuario) | [`categorias.md`](categorias.md) | activa (partida de `transversal.md` el 2026-08-14) |

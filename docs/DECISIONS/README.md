@@ -265,3 +265,6 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 263 | [El negocio, arriba en la factura del gasto](263-el-negocio-arriba-en-la-factura.md) | Vigente (extiende el 258 y revierte su alternativa "lugar aparte de la nota") |
 | 264 | [Leer el extracto del banco](264-leer-el-extracto-del-banco.md) | Vigente (saca HF.4d de NUBE.4; extiende el 091 P4 a `IngresoPuntual`) |
 | 265 | [Ajustes, solo lo que sirve](265-ajustes-solo-lo-que-sirve.md) | Vigente (retira el 229 D1-D2; cambia el 250, 226 D4, 136 D3 y 112 D4; extiende el 230) |
+| 266 | [Análisis sencillo para Principiante](266-analisis-sencillo-para-principiante.md) | Vigente (cambia el 230 D7) |
+| 267 | [Ajustes con el diseño nuevo](267-ajustes-con-el-diseno-nuevo.md) | Vigente |
+| 268 | [Regreso sin regaño: ponerse al día en un minuto](268-regreso-sin-regano.md) | Vigente (amplía el 127 D6) |

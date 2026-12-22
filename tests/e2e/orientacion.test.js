@@ -703,7 +703,7 @@ for (const tema of ['dark', 'light']) {
 
 const RELOJ = new Date('2026-11-16T10:00:00');
 const FIJO = { id: 'k9', descripcion: 'Seguro', tipo: 'fijo', categoria: 'Servicios', monto: 90_000, frecuencia: 'Mensual', diaPago: 28, activo: true, fechaCreacion: '2026-11-01T15:00:00.000Z' };
-const GASTO = { id: 'g1', categoria: 'Mercado', monto: 42_000, fecha: '2026-11-10', cuentaId: 'c1' };
+const GASTO = { id: 'g1', categoria: 'Mercado', monto: 42_000, fecha: '2026-11-14', cuentaId: 'c1' };
 const conVistas = (st, vistas) => ({ ...st, config: { ...st.config, seccionesVistas: vistas } });
 const EXPLICA = 'Aquí te avisaremos qué pagar hoy y esta semana, cuando anotes tus fijos y deudas.';
 

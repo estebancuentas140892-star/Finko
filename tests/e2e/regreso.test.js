@@ -1,0 +1,135 @@
+/**
+ * regreso.test.js - "Qué bueno verte" y la hoja "Ponte al día" (REG.1, ADR 268).
+ *
+ * Cubre en el navegador, en el teléfono:
+ * - La tarjeta sale tras varios días sin anotar y "Ahora no" la guarda.
+ * - Corregir el saldo y marcar un pago explica la diferencia, y "Listo" deja
+ *   el pago, el ajuste y la cuenta como la persona dijo.
+ * - Salir a contar un gasto conserva lo escrito.
+ * - 320 px con la letra al 130 %: nada se desborda.
+ * - Quien anotó hace poco, y escritorio, no ven la tarjeta.
+ */
+
+import { test, expect } from '@playwright/test';
+import { sembrarSiVacio, estadoBase, leerEstado } from './helpers/estado.js';
+
+const HOY = new Date('2026-12-22T10:00:00');
+const CREADO = '2026-12-01T15:00:00.000Z';
+
+const estado = (fechaGasto = '2026-12-10') => estadoBase({
+  perfil: { nombre: 'Laura', smmlv: 1750905 },
+  cuentas: [
+    { id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 842_000, activa: true, fechaCreacion: CREADO },
+    { id: 'c2', nombre: 'Efectivo', tipo: 'Efectivo', saldo: 120_000, activa: true, fechaCreacion: CREADO },
+  ],
+  gastos: [{ id: 'g1', monto: 42_000, categoria: 'Mercado', fecha: fechaGasto, cuentaId: 'c1' }],
+  compromisos: [
+    { id: 'k1', descripcion: 'EPM', tipo: 'fijo', categoria: 'Servicios', monto: 180_000, frecuencia: 'Mensual', diaPago: 18, activo: true, fechaCreacion: CREADO },
+    { id: 'k2', descripcion: 'Claro', tipo: 'fijo', categoria: 'Servicios', monto: 95_000, frecuencia: 'Mensual', diaPago: 24, activo: true, fechaCreacion: CREADO },
+  ],
+});
+
+async function abrir(page, st = estado()) {
+  await page.clock.setFixedTime(HOY);
+  await sembrarSiVacio(page, st);
+  await page.goto('/#dash');
+  await page.waitForSelector('#sec-dash.active');
+}
+
+const tarjeta = (page) => page.locator('#panel-regreso');
+const nequi = (page) => page.locator('[data-regreso-cuenta="c1"]');
+
+test.describe('REG.1 - volver a Finko (ADR 268)', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+  test('saluda sin contar los días; "Ahora no" la guarda', async ({ page }) => {
+    await abrir(page);
+    await expect(tarjeta(page)).toContainText('Qué bueno verte, Laura');
+    await expect(tarjeta(page)).not.toContainText(/\d+ días/);
+    await tarjeta(page).getByRole('button', { name: 'Ahora no' }).tap();
+    await expect(tarjeta(page)).toBeHidden();
+    await expect.poll(async () => (await leerEstado(page)).config?.regresoVisto).toBe('2026-12-22');
+    await page.reload();
+    await page.waitForSelector('#sec-dash.active');
+    await expect(tarjeta(page)).toBeHidden();
+  });
+
+  test('corregir el saldo y marcar EPM: lo explica y queda anotado', async ({ page }) => {
+    await abrir(page);
+    await page.getByRole('button', { name: 'Ponerme al día' }).tap();
+    await expect(nequi(page)).toHaveValue('842.000');
+    await nequi(page).tap();
+    const bandeja = page.locator('.bandeja--flotante');
+    await expect(bandeja).toBeVisible();
+    await nequi(page).fill('610000');
+    await bandeja.locator('[data-kp-listo]').tap();
+    await expect(page.locator('#regreso-diferencia')).toContainText('$232.000 menos, sin detalle');
+    await page.locator('.regreso__opcion', { hasText: 'Sí' }).tap();
+    await expect(page.locator('#regreso-diferencia')).toContainText('$180.000 son de EPM y $52.000 quedan sin detalle');
+    await page.getByRole('button', { name: 'Listo, estoy al día' }).tap();
+    await expect(page.locator('.regreso-fin')).toContainText('Ya estás al día');
+    await expect(page.locator('.regreso-fin')).toContainText('$730.000');
+    await expect(page.locator('.regreso-fin')).toContainText('Claro, $95.000, el jueves 24');
+
+    await expect.poll(async () => (await leerEstado(page)).cuentas.find(c => c.id === 'c1').saldo).toBe(610_000);
+    const st = await leerEstado(page);
+    expect(st.gastos.find(g => g.compromisoId === 'k1')).toMatchObject({ monto: 180_000, cuentaId: 'c1' });
+    expect(st.ajustesSaldo).toHaveLength(1);
+    expect(st.ajustesSaldo[0]).toMatchObject({ cuentaId: 'c1', monto: -52_000, saldoDespues: 610_000 });
+
+    await page.getByRole('button', { name: 'Ver mi Inicio' }).tap();
+    await expect(tarjeta(page)).toBeHidden();
+    await expect(page.locator('#panel-atencion-hoy')).not.toContainText('EPM');
+  });
+
+  test('salir a contar un gasto no pierde lo escrito', async ({ page }) => {
+    await abrir(page);
+    await page.getByRole('button', { name: 'Ponerme al día' }).tap();
+    await nequi(page).fill('610000');
+    await page.locator('.regreso__opcion', { hasText: 'Sí' }).tap();
+    await page.locator('[data-destino="gasto-elegir-forma"]').tap();
+    await expect(page.locator('#modal-regreso')).not.toHaveAttribute('data-open', '');
+    await expect(page.locator('.modal-overlay[data-open]')).toHaveCount(1);
+    await page.keyboard.press('Escape');
+    await expect(tarjeta(page)).toContainText('Sigue donde ibas');
+    await tarjeta(page).getByRole('button', { name: 'Seguir' }).tap();
+    await expect(nequi(page)).toHaveValue('610.000');
+    await expect(page.locator('#regreso-diferencia')).toContainText('$180.000 son de EPM');
+  });
+
+  test('tras un mes o más empieza desde hoy, sin pedir recordar', async ({ page }) => {
+    const st = estado('2026-10-10');
+    for (const x of [...st.cuentas, ...st.compromisos]) x.fechaCreacion = '2026-10-01T15:00:00.000Z';
+    await abrir(page, st);
+    await tarjeta(page).getByRole('button', { name: 'Empezar desde hoy' }).tap();
+    await expect(page.locator('#form-regreso')).toContainText('¿Tienes esto hoy?');
+    await expect(page.locator('#form-regreso')).not.toContainText('Si recuerdas algo más');
+  });
+
+  test('quien anotó hace poco no la ve', async ({ page }) => {
+    await abrir(page, estado('2026-12-20'));
+    await expect(page.locator('#panel-atencion-hoy')).toBeVisible();
+    await expect(tarjeta(page)).toBeHidden();
+  });
+
+  test('a 320 px con la letra al 130 % nada se desborda', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await abrir(page);
+    await page.addStyleTag({ content: 'html { font-size: 20.8px !important; }' });
+    const desborda = (sel) => page.evaluate((s) => [...document.querySelectorAll(`${s}, ${s} *`)]
+      .filter(e => !e.closest('.sr-only, svg') && e.clientWidth > 0 && getComputedStyle(e).display !== 'inline' && e.scrollWidth > e.clientWidth + 1)
+      .map(e => e.className), sel);
+    expect(await desborda('#panel-regreso')).toEqual([]);
+    await page.getByRole('button', { name: 'Ponerme al día' }).tap();
+    await nequi(page).fill('610000');
+    expect(await desborda('#form-regreso')).toEqual([]);
+    await page.getByRole('button', { name: 'Listo, estoy al día' }).tap();
+    expect(await desborda('.regreso-fin')).toEqual([]);
+  });
+});
+
+test('escritorio no la muestra', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await abrir(page);
+  await expect(tarjeta(page)).toBeHidden();
+});
