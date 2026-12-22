@@ -7,6 +7,7 @@ import { BANCOS_CO, TARJETA_PREFIJO, iconoDeCategoriaGasto } from '../core/const
 import { bancoAvatar } from '../infra/bancos.js';
 import { icon, iconoCategoria } from '../infra/icons.js';
 import { miles } from '../infra/miles.js';
+import { textoEnMoneda } from '../infra/monedas.js';
 import { parte } from '../infra/partes.js';
 import { esc, f, formateadorFecha } from '../infra/utils.js';
 import { DONDE_VA, OTROS, OTROS_AL_EMPEZAR, TIPOS, cadaCuanto } from './anotar-tipos.js';
@@ -51,6 +52,11 @@ export const htmlLineas = (titulo, lineas) => (lineas.length ? `
 /** Un aviso que pide una decisión: título, texto y, si hace falta, algo más. */
 export const htmlAviso = (titulo, texto, extra = '') => `
   <div class="pu-fallo ano-aviso">${icon('alert')}<div><p><b>${esc(titulo)}</b>${esc(texto)}</p>${extra}</div></div>`;
+
+/** Se dijo en dólares o euros y falta cuánto fue en pesos. */
+export const avisoDeMoneda = a => (a?.moneda && !(a.monto > 0)
+  ? htmlAviso(a.montoOriginal > 0 ? `Son ${textoEnMoneda(a.montoOriginal, a.moneda)}` : 'El cobro es en otra moneda', a.tipo === 'fijos' ? 'Guárdalo así o escribe cuánto te cobran en pesos.' : 'Finko lleva tus cuentas en pesos. Escribe cuánto te cobraron en pesos.')
+  : '');
 
 /** Una ficha blanca de la tarjeta: abre su hoja. */
 export function htmlFicha(hoja, contenido, { nombre = '', flecha = true, contorno = false, accion = 'anotar-hoja' } = {}) {
@@ -155,11 +161,11 @@ export function htmlElegir({ primera, seguido, pocos, abono, aporte, ofrece }) {
 const _cambiar = tipo => (TIPOS[tipo].elegir ? '<button type="button" class="ano-tarjeta__cambiar" data-action="anotar-hoja" data-hoja="parte" aria-haspopup="dialog" aria-label="Cambiar dónde va">Cambiar</button>' : '');
 
 /** El valor: un botón que lo corrige o, si falta, el campo para escribirlo. */
-const _valor = monto => (monto > 0
-  ? `<button type="button" class="ano-valor" data-action="anotar-hoja" data-hoja="monto" aria-haspopup="dialog" aria-label="${esc(f(monto))}. Cambiar el valor">${esc(f(monto))}</button>`
-  : `<div class="ano-falta"><label for="anotar-monto">¿Cuánto fue?</label><span class="ano-falta__campo"><span aria-hidden="true">$</span><input type="text" id="anotar-monto" inputmode="numeric" autocomplete="off" data-miles placeholder="0" /></span></div>`);
+export const htmlValor = (monto, pregunta = '¿Cuánto fue?') => (monto > 0
+  ? `<button type="button" class="ano-valor" style="--n:${f(monto).length}" data-action="anotar-hoja" data-hoja="monto" aria-haspopup="dialog" aria-label="${esc(f(monto))}. Cambiar el valor">${esc(f(monto))}</button>`
+  : `<div class="ano-falta"><label for="anotar-monto">${pregunta}</label><span class="ano-falta__campo"><span aria-hidden="true">$</span><input type="text" id="anotar-monto" inputmode="numeric" autocomplete="off" data-miles placeholder="0" /></span></div>`);
 
-const _nombre = (nombre, vacio) => `<button type="button" class="ano-nombre" data-action="anotar-hoja" data-hoja="nombre" aria-haspopup="dialog" aria-label="${esc(nombre || vacio)}. Cambiar el nombre"><span>${esc(nombre || vacio)}</span></button>`;
+export const htmlNombre = (nombre, vacio) => `<button type="button" class="ano-nombre" data-action="anotar-hoja" data-hoja="nombre" aria-haspopup="dialog" aria-label="${esc(nombre || vacio)}. Cambiar el nombre"><span>${esc(nombre || vacio)}</span></button>`;
 
 /** La ficha de la cuenta: su logo y su nombre, la tarjeta o la cuenta por crear. */
 export function htmlFichaDeLaCuenta(a, { cuentas, tarjetas, accion }) {
@@ -201,8 +207,8 @@ export function htmlTarjeta(a, d) {
   return `
   <section class="ano-tarjeta" data-parte="${parteDe}" aria-label="${rotulo}">
     <div class="ano-tarjeta__cabeza">${a.personaId ? `<span class="parte-icono" aria-hidden="true">${icon('entra')}</span>` : _icono(a.tipo)}<span>${rotulo}</span>${_cambiar(a.tipo)}</div>
-    ${_valor(a.monto)}
-    ${_nombre(a.nombre, a.tipo === 'gasto' ? 'Gasto sin nombre' : 'Ingreso sin nombre')}
+    ${htmlValor(a.monto)}
+    ${htmlNombre(a.nombre, a.tipo === 'gasto' ? 'Gasto sin nombre' : 'Ingreso sin nombre')}
     ${_fichas(a, d)}
   </section>`;
 }
@@ -229,10 +235,11 @@ export function htmlVarios(lista, { cuentas, tarjetas, hoyISO }) {
     <li><button type="button" class="ano-varios" data-action="anotar-abrir-uno" data-n="${i}">
       <span class="parte-icono" aria-hidden="true">${icon('gastos')}</span>
       <span class="ano-varios__textos"><b>${esc(a.nombre || 'Gasto sin nombre')}</b><span>${esc([de(a), diaCorto(a.fecha, hoyISO).toLowerCase()].filter(Boolean).join(', '))}</span></span>
-      <b class="ano-varios__monto">${esc(f(a.monto))}</b>${icon('chevron-right')}
+      <b class="ano-varios__monto">${esc(!(a.monto > 0) && a.moneda ? textoEnMoneda(a.montoOriginal, a.moneda) : f(a.monto))}</b>${icon('chevron-right')}
     </button></li>`).join('')}
   </ul>
-  <p class="ano-suma"><span>Son ${lista.length} gastos</span><b>${esc(f(total))}</b></p>`;
+  <p class="ano-suma"><span>Son ${lista.length} gastos</span><b>${esc(f(total))}</b></p>
+  ${lista.some(a => avisoDeMoneda(a)) ? htmlAviso('Hay un cobro en otra moneda', 'Tócalo y escribe cuánto te cobraron en pesos.') : ''}`;
 }
 
 // ── LO QUE PASA SI SE GUARDA ─────────────────────────────────────
@@ -320,7 +327,7 @@ export function htmlFactura(a, d) {
       <p class="ano-duda__valor">${esc(f(a.monto))}</p>
       <p>Una cifra no se lee bien en la foto.</p>
       <button type="button" class="ini-boton" data-action="anotar-hoja" data-hoja="monto" aria-haspopup="dialog">Corregir el total</button>
-    </div>` : _valor(a.monto);
+    </div>` : htmlValor(a.monto);
   const mas = d.nivel === 'avanzado' ? [
     ...(d.impuestos ?? []).map(i => _filaPapel(esc(i.nombre), f(i.valor))),
     d.compra?.factura ? _filaPapel('Factura número', d.compra.factura) : '',
@@ -328,7 +335,7 @@ export function htmlFactura(a, d) {
   return `
   <section class="ano-tarjeta ano-tarjeta--papel" data-parte="gast" aria-label="${esc(d.rotulo)}">
     <div class="ano-tarjeta__cabeza">${_icono('gasto')}<span>${esc(d.dudoso ? 'Revisa un dato' : d.rotulo)}</span><button type="button" class="ano-tarjeta__cambiar" data-action="anotar-hoja" data-hoja="foto" aria-haspopup="dialog">${d.esPdf ? 'Ver el archivo' : 'Ver la foto'}</button></div>
-    ${_papel({ arriba: _nombre(a.nombre, 'Compra sin nombre'), abajo: `${diaCorto(a.fecha, d.hoyISO)}${cuando}`, valor, extra: mas })}
+    ${_papel({ arriba: htmlNombre(a.nombre, 'Compra sin nombre'), abajo: `${diaCorto(a.fecha, d.hoyISO)}${cuando}`, valor, extra: mas })}
     ${_fichas(a, { ...d, sinFactura: true })}
   </section>`;
 }
@@ -342,7 +349,7 @@ export function htmlColilla(a, d) {
   return `
   <section class="ano-tarjeta ano-tarjeta--papel" data-parte="tesoreria" aria-label="Colilla leída">
     <div class="ano-tarjeta__cabeza">${_icono('ingreso')}<span>Colilla leída</span><button type="button" class="ano-tarjeta__cambiar" data-action="anotar-hoja" data-hoja="foto" aria-haspopup="dialog">Ver el archivo</button></div>
-    ${_papel({ arriba: _nombre(a.nombre, 'Ingreso sin nombre'), abajo: d.colilla.empresa, valor: _valor(a.monto), extra })}
+    ${_papel({ arriba: htmlNombre(a.nombre, 'Ingreso sin nombre'), abajo: d.colilla.empresa, valor: htmlValor(a.monto), extra })}
     ${_fichas(a, d)}
   </section>`;
 }
@@ -392,12 +399,13 @@ export const htmlHojaParte = elegido => `
     <button type="button" class="ficha-parte" data-action="anotar-poner" data-campo="tipo" data-valor="${tipo}" data-parte="${TIPOS[tipo].parte}" aria-pressed="${tipo === elegido}">${_icono(tipo)}<span>${nombre}</span>${tipo === elegido ? icon('check') : ''}</button>`).join('')}
   </div>`;
 
-export function htmlHojaCuenta({ cuentas, tarjetas, elegida, ocultos, otra, accion }) {
+export function htmlHojaCuenta({ cuentas, tarjetas, elegida, ocultos, otra, accion, porFuera = false }) {
   return `
   <ul class="ano-opciones" role="list">
     ${cuentas.map(c => _opcion({ accion, campo: 'cuentaId', valor: c.id, elegida: c.id === elegida, html: `${bancoAvatar(c.banco, c.icono)}<b>${esc(c.nombre)}</b>`, sub: ocultos ? '' : `Tienes ${esc(f(c.saldo ?? 0))}` })).join('')}
     ${tarjetas.map(t => _opcion({ accion, campo: 'cuentaId', valor: TARJETA_PREFIJO + t.id, elegida: TARJETA_PREFIJO + t.id === elegida, html: `<span class="ano-logo" aria-hidden="true">${icon('deudas')}</span><b>${esc(t.descripcion || 'Tarjeta')}</b>`, sub: 'Tarjeta de crédito' })).join('')}
     ${otra ? `<li><button type="button" class="ano-opcion" data-action="${otra}"><span class="ano-logo" aria-hidden="true">${icon('plus')}</span><b>Agregar otra cuenta</b></button></li>` : ''}
+    ${porFuera ? _opcion({ accion, campo: 'cuentaId', valor: '', elegida: elegida === '', html: `<span class="ano-logo" aria-hidden="true">${icon('cuentas')}</span><b>Una que no está en Finko</b>`, sub: 'Tus cuentas no cambian' }) : ''}
   </ul>`;
 }
 
@@ -446,9 +454,10 @@ const _archivo = (parteDe, icono, titulo, texto, llega) => `
   </button></li>`;
 
 /** Qué archivos lee Finko y a dónde llega cada uno. */
+/** @param {string} soloFactura A dónde llega, si solo se espera la factura de lo que se está anotando. */
 export const htmlHojaArchivo = soloFactura => `
   <ul class="ano-lista" role="list">
-    ${_archivo('gast', 'gastos', 'Factura o recibo', 'Una foto guardada o un PDF', 'Día a día')}
+    ${_archivo('gast', 'gastos', 'Factura o recibo', 'Una foto guardada o un PDF', soloFactura || 'Día a día')}
     ${soloFactura ? '' : _archivo('tesoreria', 'entra', 'Colilla de pago', 'El PDF que te da tu empresa', 'Mis cuentas')}
     ${soloFactura ? '' : _archivo('movimientos', 'saldo', 'Extracto del banco', 'El PDF que descargas del banco', 'Movimientos')}
   </ul>

@@ -293,6 +293,15 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  *                                       "hasta que lo reactives". Ausente: ninguna. Sin migración.
  *
  * @property {number} [monto]            COP. Cuota fija mensual. Solo para tipo='fijo'.
+ * @property {boolean} [montoVariable]   ADR 277, solo tipo='fijo': llega distinto cada vez y
+ *                                       `monto` es lo que suele llegar. Ausente: los servicios
+ *                                       públicos sí, lo demás no. Sin migración.
+ * @property {string|null} [valorDe]     ADR 277: el vencimiento ('YYYY-MM-DD') para el que
+ *                                       `monto` ya es lo que llegó, aunque falte pagarlo.
+ * @property {number} [cuotasTotal]      ADR 277, solo tipo='fijo': cuántas cuotas tiene una
+ *                                       compra que se paga aparte; la última es `fechaFin`.
+ * @property {string|null} [cuentaPagoId] ADR 277, solo tipo='fijo': la cuenta con que se paga
+ *                                       (sin pago automático). FK a Cuenta.id.
  * @property {string|null} [moneda]     MON.1 (ADR 222), solo tipo='fijo': ISO 4217 del
  *                                       cobro ('USD', 'EUR'...). Ausente o null: en pesos.
  * @property {number|null} [montoOriginal] MON.1: el valor en esa moneda. `monto` son sus

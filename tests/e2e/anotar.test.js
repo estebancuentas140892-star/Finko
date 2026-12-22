@@ -139,14 +139,38 @@ test.describe('Lo demás que se le puede contar', () => {
     await expect(page.locator('.ano-queda__gastar')).toContainText('$3.862.500');
   });
 
-  test('un pago que ya está en Fijos abre su pago y no crea un gasto aparte', async ({ page }) => {
+  test('un pago que ya está en Fijos lo marca y no crea un gasto aparte (ADR 277 D6)', async ({ page }) => {
     await abrir(page, { compromisos: [{ id: 'f', tipo: 'fijo', descripcion: 'Luz', categoria: 'Servicios públicos', monto: 90000, frecuencia: 'Mensual', diaPago: 20, activo: true, fechaCreacion: '2026-12-10' }] });
     await contar(page, 'ya pagué la luz, 92 mil');
-    await expect(page.locator('#anotar-cuerpo')).toContainText('Ya lo tienes en Fijos');
-    await pie(page, 'Pagar $92.000').click();
+    await expect(page.locator('#anotar-cuerpo')).toContainText('Pago fijo que ya tienes');
+    // Con dos cuentas y sin decir cuál, pregunta: no adivina.
+    await pie(page, 'Guardar pago').click();
+    await expect(page.locator('#anotar-mini [aria-pressed="true"]')).toHaveCount(0);
+    await page.locator('#anotar-mini').getByRole('button', { name: /^Nequi/ }).click();
+    if (await pie(page, 'Guardar pago').count()) await pie(page, 'Guardar pago').click();
     await cerrada(page);
-    await expect(page.locator('.modal-overlay[data-open]')).toHaveCount(1);
+    const st = await guardado(page, s => s.gastos.length === 3);
+    expect(st.gastos.at(-1)).toMatchObject({ compromisoId: 'f', monto: 92000 });
+  });
+
+  test('un gasto en dólares pide cuánto cobraron en pesos y no se guarda antes', async ({ page }) => {
+    await abrir(page);
+    await contar(page, 'ChatGPT US$20 con Nequi');
+    await expect(page.locator('#anotar-cuerpo')).toContainText('Son USD 20');
+    await pie(page, 'Guardar gasto').click();
+    await expect(page.locator('#anotar-monto')).toBeFocused();
     expect((await leerEstado(page)).gastos).toHaveLength(2);
+    await page.fill('#anotar-monto', '84000');
+    await pie(page, 'Guardar gasto').click();
+    await guardado(page, s => s.gastos.some(g => g.monto === 84000 && g.cuentaId === 'n'));
+    expect((await leerEstado(page)).gastos).toHaveLength(3);
+  });
+
+  test('el mensaje del banco en dólares también pide los pesos', async ({ page }) => {
+    await abrir(page);
+    await contar(page, 'Bancolombia: Compraste USD20,00 en OPENAI con tu T.Cred *1234, el 21/12/2026 a las 20:14. Si tienes dudas, comunicate.');
+    await expect(page.locator('#anotar-cuerpo')).toContainText('Son USD 20');
+    await expect(page.locator('#anotar-monto')).toBeVisible();
   });
 
   test('una meta pasa llena a su formulario', async ({ page }) => {

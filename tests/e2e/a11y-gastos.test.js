@@ -12,6 +12,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
+import { abrirFichaDelFijo } from './helpers/registrar.js';
 
 const CUENTA = { id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 3_000_000, activa: true, fechaCreacion: '2026-01-01T00:00:00.000Z' };
 const hoy = new Date();
@@ -156,7 +157,7 @@ for (const tema of ['dark', 'light']) {
         await revisar(page, `#${h}`, malos);
       }
       await page.goto('/#fijos');
-      await page.locator('.deuda-card--fila [data-action="compromiso-detalle"]').first().click({ timeout: 10_000 });
+      await abrirFichaDelFijo(page);
       await revisar(page, 'ficha del fijo', malos);
       // ETP.1 (ADR 236) y PAU.1 (ADR 252): "Programar con fechas" desplegado.
       await page.locator('[data-action="fijo-etapas-mas"]').click();

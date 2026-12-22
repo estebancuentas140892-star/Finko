@@ -119,7 +119,7 @@ export function cuandoCompromiso(c, prefijoMes) {
  * @param {boolean} oculto
  * @returns {string} '' sin dato para pagar.
  */
-function _htmlParaPagar(c, oculto) {
+export function htmlParaPagar(c, oculto) {
   const datos = datosDePago(c.datosPago);
   if (datos.length === 0) return '';
   const id = _esc(c.id);
@@ -455,7 +455,7 @@ export function htmlFichaDeuda(c, { prefijoMes, monto }) {
   const ir = !tarjeta ? '' : `
         <button type="button" class="btn btn-ghost" data-action="${enCuentas ? 'tc-ver-deuda' : 'tc-ver-en-cuentas'}"
                 data-id="${id}">${enCuentas ? 'Ver en Deudas' : 'Ver en Mis cuentas'}</button>`;
-  const paraPagar = _htmlParaPagar(c, oculto);
+  const paraPagar = htmlParaPagar(c, oculto);
   const avances = _htmlAvances(c, m) + (tarjeta ? _htmlComprasACuotas(c, m) : '');
   const papelera = saldada ? '' : `
       <button type="button" class="btn btn-icon btn-ghost ficha-fijo__papelera" data-dom="compromisos"

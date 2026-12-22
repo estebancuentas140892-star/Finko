@@ -43,6 +43,7 @@ import { vencimientosSinPagarDelMes, ocurrenciasEnMes, etapaDelFijo } from '../.
 import { CATEGORIA_DEUDA_ICONO, CATEGORIA_DEUDA_PERSONAL_ICONO, iconoDeCategoriaGasto } from '../../../core/constants.js';
 import { montosOcultos, ojoDePorPagar } from '../../../infra/privacidad.js';
 import { ve } from '../../../infra/nivel.js';
+import { htmlAbajoFijos } from './fijos.js';
 
 // Lookup unificado: producto (entidad) + relación (personal). Sin colisiones:
 // el único label compartido ('Otro'/'Otra') difiere y ambos usan c-otros.
@@ -305,6 +306,13 @@ function _chipVencimiento(compromiso, prefijoMes, atrasos) {
 export function renderListaCompromisos() {
   const el = document.getElementById('lista-compromisos');
   if (!el) return;
+
+  if (_enMovil() && filtroDeLente() === 'fijo') {
+    el.innerHTML = htmlAbajoFijos();
+    // El botón central abre "¿Qué pagaste?" y lo dice.
+    document.querySelector('#sec-compromisos [data-action="comp-elegir-tipo-nuevo"]')?.setAttribute('aria-label', 'Anotar un pago fijo');
+    return;
+  }
 
   const activos    = compromisosActivos(S.compromisos);
   const fijosTodos = activos.filter(c => c.tipo === 'fijo');

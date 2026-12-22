@@ -10,6 +10,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar } from './helpers/estado.js';
+import { abrirFichaDelFijo } from './helpers/registrar.js';
 
 const hoy = new Date();
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -185,7 +186,7 @@ test.describe('un enlace sin espacios y la frase del pago automático caben ente
 
       await page.goto('/#fijos');
       await page.waitForSelector('#sec-compromisos.active', { timeout: 15_000 });
-      await page.locator('#sec-compromisos .list-item__detalle').first().click();
+      await abrirFichaDelFijo(page);
       const frase = page.locator('.ficha-fijo__fila--vacia .ficha-fijo__v', { hasText: 'Actívalo si tu banco' });
       await expect(frase).toBeVisible();
       expect(await frase.evaluate(e => e.scrollWidth <= e.clientWidth + 1 && e.scrollHeight <= e.clientHeight + 1)).toBe(true);
@@ -296,9 +297,9 @@ test.describe('pestañas, tejas, días y cifras (TEL.1b, ADR 199 D1, D5, D6, D8,
     await page.waitForSelector('#sec-compromisos.active', { timeout: 15_000 });
     await page.waitForTimeout(300);
     const tarjeta = await page.evaluate(() => {
-      const v = document.querySelector('#compromisos-hero [data-cabe]');
+      const v = document.querySelector('#compromisos-hero .dia-total');
       const r = document.createRange(); r.selectNodeContents(v);
-      const caja = v.closest('.hero-compromisos').getBoundingClientRect();
+      const caja = v.closest('.dia-cabeza').getBoundingClientRect();
       const ojo = document.querySelector('#tabs-compromisos .bloque-gastos__ojo').getBoundingClientRect();
       return { der: r.getBoundingClientRect().right, cajaDer: caja.right, ojoDer: ojo.right, ojoAncho: ojo.width, fs: parseFloat(getComputedStyle(v).fontSize) };
     });

@@ -14,8 +14,9 @@
  */
 
 import { BANCOS_CO, TARJETA_PREFIJO } from '../../core/constants.js';
-import { apartadoDelDictado, diaDicho, frecuenciaDicha, personaDicha } from './apartado.js';
+import { apartadoDelDictado, cuotasDichasEn, diaDicho, frecuenciaDicha, personaDicha } from './apartado.js';
 import { detalleDelDictado, interpretarDictado, montoDicho, sinValores, tarjetaDelDictado } from './dictado.js';
+import { hablaDeUnPago, pagoDicho } from './pago-dicho.js';
 
 /** @typedef {{ id: string, nombre?: string, banco?: string, activa?: boolean, saldo?: number }} Cuenta */
 
@@ -72,7 +73,7 @@ export function bancoSinCuenta(texto, cuentas = []) {
 // ── EL NOMBRE ────────────────────────────────────────────────────
 
 /** Lo que se dice al contar un gasto y no es su nombre. */
-const _SOBRA = new Set(['gaste', 'gastamos', 'pague', 'pagamos', 'compre', 'compramos', 'costo', 'costaron', 'valio', 'cobraron',
+const _SOBRA = new Set(['ya', 'gaste', 'gastamos', 'pague', 'pagamos', 'compre', 'compramos', 'costo', 'costaron', 'valio', 'cobraron',
   'fueron', 'fue', 'era', 'hice', 'hicimos', 'me', 'se', 'nos', 'hoy', 'ayer', 'antier', 'anteayer', 'anoche', 'ahorita', 'ahora', 'un', 'una', 'unos', 'unas',
   'el', 'la', 'los', 'las', 'por', 'de', 'del', 'en', 'con', 'y', 'a', 'al', 'que', 'mil', 'cuotas', 'cuota', 'tuve', 'tome', 'comi', 'fui']);
 
@@ -121,6 +122,51 @@ export function nombreDicho(texto, cuentas = []) {
   return nombre.length > PALABRAS_DEL_NOMBRE ? null : _mayuscula(nombre.join(' ').slice(0, 60));
 }
 
+// ── OTRA MONEDA ──────────────────────────────────────────────────
+
+const _MONEDAS = [
+  ['USD', String.raw`US\$|U\$S|USD`, String.raw`d[oó]lar(?:es)?|usd|us\$`],
+  ['EUR', 'EUR|€', 'euros?|eur|€'],
+];
+
+/** "15,99" o "15.99" son quince con noventa y nueve; "1.200", mil doscientos. */
+function _decimal(cifra) {
+  const [, entero, decimales = ''] = /^(.*?)(?:[.,](\d{1,2}))?$/.exec(cifra);
+  return Number(`${entero.replace(/\D/g, '')}.${decimales || 0}`);
+}
+
+/**
+ * El valor en dólares o euros que trae la frase: "Hosting, 10 dólares",
+ * "ChatGPT US$20", "veinte dólares". "Compré dólares, 500 mil" no lo es: ahí
+ * lo que se dice está en pesos.
+ * @param {string} texto
+ * @returns {{ moneda: 'USD'|'EUR', valor: number, resto: string }|null} `resto`: la frase sin ese valor.
+ */
+export function monedaDicha(texto) {
+  const t = String(texto ?? '');
+  for (const [moneda, antes, despues] of _MONEDAS) {
+    const cifra = String.raw`\d(?:[\d.,]*\d)?`;
+    const m = new RegExp(String.raw`(?:${antes})\s?(${cifra})(\s?mil\b)?`, 'i').exec(t)
+      ?? new RegExp(String.raw`\$?\s?(?<![\d.,])(${cifra})(\s?mil)?\s?(?:de\s)?(?:${despues})(?![\p{L}\d])`, 'iu').exec(t);
+    if (m) return { moneda, valor: _decimal(m[1]) * (m[2] ? 1000 : 1), resto: _sinTrozo(t, m.index, m[0].length) };
+    const palabra = new RegExp(String.raw`((?:[\p{L}]+\s+){1,4})(?:${despues})(?![\p{L}\d])`, 'iu').exec(t);
+    if (!palabra) continue;
+    // De las palabras de antes, las que juntas son un número.
+    const palabras = palabra[1].trim().split(/\s+/);
+    for (let i = 0; i < palabras.length; i++) {
+      const numero = palabras.slice(i).join(' ');
+      const valor = montoDicho(`${numero} pesos`);
+      if (valor && !nombreDicho(numero)) {
+        const desde = palabra.index + palabra[0].lastIndexOf(palabras.slice(i)[0]);
+        return { moneda, valor, resto: _sinTrozo(t, desde, palabra.index + palabra[0].length - desde) };
+      }
+    }
+  }
+  return null;
+}
+
+const _sinTrozo = (t, desde, largo) => `${t.slice(0, desde)} ${t.slice(desde + largo)}`.replace(/\s+([,.;])/g, '$1').replace(/\s+/g, ' ').replace(/[\s,;]+$/, '').trim();
+
 // ── VARIOS EN UNA FRASE ──────────────────────────────────────────
 
 /**
@@ -137,7 +183,7 @@ export function partirEnGastos(texto) {
   let previo = '';
   for (let i = 0; i < trozos.length; i += 2) {
     const actual = previo + trozos[i];
-    if (montoDicho(actual) !== null) { partes.push(actual); previo = ''; } else previo = actual + (trozos[i + 1] ?? '');
+    if (montoDicho(actual) !== null || monedaDicha(actual)) { partes.push(actual); previo = ''; } else previo = actual + (trozos[i + 1] ?? '');
   }
   if (previo.trim()) {
     if (!partes.length) return [limpio];
@@ -308,16 +354,22 @@ const _TIPO_DE = { 'gasto': 'gasto', 'ingreso': 'ingreso', 'ingreso-fijo': 'ingr
  * @property {number|null} monto
  * @property {string} nombre
  * @property {string|null} fecha
+ * @property {string} [moneda]         Se dijo en dólares o euros: `monto` queda en null.
+ * @property {number} [montoOriginal]  Cuánto, en esa moneda.
  */
 
 /**
  * @param {{ texto: string, hoy: string, cuentas?: Cuenta[], tarjetas?: object[], fijos?: object[],
- *   deudas?: object[], personales?: object[], tipo?: string,
+ *   deudas?: object[], personales?: object[], tipo?: string, firme?: boolean,
  *   cuentaDeSiempre?: (categoria: string|null) => string|null,
  *   categoriaDelLugar?: (lugar: string) => string|null,
  *   categoriaDeSiempre?: (nombre: string|null) => string|null }} d
  *   `tipo`: lo que la persona eligió; manda sobre lo que Finko deduzca.
  *   `cuentaDeSiempre`: la cuenta con que se paga casi siempre esa categoría.
+ *   `firme`: lo eligió después de ver lo que Finko entendió. Si no, "Pagué el
+ *   arriendo" es su pago fijo aunque se haya empezado por un gasto.
+ *   `fijos`: todos los que se pueden pagar; `pendiente: false`, los que no
+ *   tienen nada por pagar este mes.
  * @returns {{ pregunta: string|null, lista: Anotacion[] }}
  */
 export function entender(d) {
@@ -328,7 +380,7 @@ export function entender(d) {
   if (!d.tipo || d.tipo === 'gasto') {
     const partes = partirEnGastos(texto);
     if (partes.length > 1) {
-      const lista = partes.map(p => _una(p, { ...d, tipo: d.tipo ?? '' }));
+      const lista = partes.map(p => _una(p, { ...d, tipo: d.tipo ?? '', firme: true }));
       if (lista.every(a => a.tipo === 'gasto' && a.nombre)) {
         // "Ayer, almuerzo 22 mil y taxi 16 mil": los dos fueron ayer.
         const dichas = [...new Set(lista.filter(a => a.fechaDicha).map(a => a.fecha))];
@@ -339,7 +391,19 @@ export function entender(d) {
   return { pregunta: null, lista: [_una(texto, d)] };
 }
 
+/**
+ * Finko lleva las cuentas en pesos: lo dicho en otra moneda queda sin valor
+ * y con lo que se dijo, para pedir cuánto cobraron. Si la frase trae también
+ * los pesos ("10 dólares, 42 mil pesos"), valen esos.
+ */
 function _una(texto, d) {
+  const otra = monedaDicha(texto);
+  if (!otra) return _enPesos(texto, d);
+  const a = _enPesos(otra.resto, d);
+  return a.monto > 0 ? { ...a, texto } : { ...a, texto, monto: null, moneda: otra.moneda, montoOriginal: otra.valor };
+}
+
+function _enPesos(texto, d) {
   const { hoy, cuentas = [], tarjetas = [], fijos = [], deudas = [], personales = [], tipo = '' } = d;
   const interp = interpretarDictado({ texto, hoy, categoriaDelLugar: d.categoriaDelLugar });
   const monto = interp.total?.valor ?? null;
@@ -347,9 +411,12 @@ function _una(texto, d) {
   if (otra) return { tipo: otra, texto, fecha: null, ..._datosDeOtra(otra, { texto, hoy, cuentas, interp }) };
 
   const tarjeta = tarjetaDelDictado(interp, texto, tarjetas);
+  // Uno ya pagado este mes solo cuenta si se habla de pagarlo: "agua, 2 mil" es una botella.
+  const dicePago = hablaDeUnPago(texto);
+  const posibles = tipo === 'pago-fijo' || dicePago ? fijos : fijos.filter(x => x.pendiente !== false);
   const contexto = { fijos: 'fijo', deudas: 'deuda', ingreso: '', gasto: '' }[tipo] ?? '';
   const analisis = apartadoDelDictado({
-    texto, interp: tarjeta ? { ...interp, conTarjeta: true } : interp, fijos, deudas, contexto, tarjetas: tarjetas.length, hoy,
+    texto, interp: tarjeta ? { ...interp, conTarjeta: true } : interp, fijos: posibles, deudas, contexto, tarjetas: tarjetas.length, hoy,
   });
   const quien = quienPago(texto, personales);
   // "Andrés me pagó 100 mil": es dinero que entra, aunque "pagó" suene a gasto.
@@ -362,12 +429,28 @@ function _una(texto, d) {
     destino = destino === 'fijos' ? 'ingreso-fijo' : 'ingreso';
   }
   if (!tipo && quien && /\bme (?:pago|abono|devolvio|dio|consigno|transfirio)\b/.test(normal(texto))) destino = 'ingreso';
+  const pago = _pagoOFijoNuevo(texto, { tipo: tipo === 'gasto' && !d.firme ? '' : tipo, destino, dicePago, analisis, monto, fijos: posibles });
+  destino = pago?.tipo ?? destino;
   const base = { tipo: destino, texto, monto, fecha: interp.fecha?.valor ?? hoy, fechaDicha: Boolean(interp.fecha) };
 
-  if (destino === 'fijos') return { ...base, ...analisis.fijo, nombre: analisis.fijo.nombre || nombreDicho(texto, cuentas) || '' };
+  if (destino === 'fijos') {
+    const fijo = analisis.fijo;
+    const dia = diaDicho(texto) || fijo.frecuencia === 'Quincenal' ? fijo.diaPago : Number(base.fecha.slice(8)) || fijo.diaPago;
+    const cuotas = /\bcuotas?\b/.test(normal(texto)) ? cuotasDichasEn(texto) : null;
+    return {
+      ...base, ...fijo, diaPago: dia, nombre: fijo.nombre || nombreDicho(texto, cuentas) || '', cuentaId: cuentaDicha(texto, cuentas),
+      cuotas: cuotas > 1 ? cuotas : null, yaPago: _YA_PAGO.test(normal(texto)) || null,
+    };
+  }
   if (destino === 'deudas') return { ...base, ...analisis.deuda, tipo: 'deudas', deTipo: analisis.deuda.tipo, nombre: analisis.deuda.nombre || analisis.deuda.entidadOtra || (analisis.deuda.entidad ?? ''), monto: analisis.deuda.saldo };
   if (destino === 'ingreso-fijo') return { ...base, ...analisis.ingresoFijo };
-  if (destino === 'pago-fijo') return { ...base, fijoId: analisis.fijoId, nombre: fijos.find(x => x.id === analisis.fijoId)?.label ?? '' };
+  if (destino === 'pago-fijo') {
+    const cuentaId = cuentaDicha(texto, cuentas);
+    return {
+      ...base, fijoId: pago.fijoId, cuales: pago.cuales, nombre: fijos.find(x => x.id === pago.fijoId)?.label ?? (analisis.fijo.nombre || nombreDicho(texto, cuentas) || ''),
+      cuentaId, bancoNuevo: cuentaId ? null : bancoSinCuenta(texto, cuentas),
+    };
+  }
   if (destino === 'abono') return { ...base, deudaId: analisis.deudaId, nombre: deudas.find(x => x.id === analisis.deudaId)?.label ?? '' };
 
   const cuentaId = cuentaDicha(texto, cuentas);
@@ -399,6 +482,20 @@ function _una(texto, d) {
     bancoNuevo: tarjeta || cuentaId ? null : bancoSinCuenta(texto, cuentas),
     cuotas: tarjeta ? interp.cuotas ?? 1 : null,
   };
+}
+
+/**
+ * Si lo dicho es el pago de un fijo que ya existe o uno nuevo. `null` si no
+ * es ninguno de los dos.
+ * @returns {{ tipo: 'pago-fijo'|'fijos', fijoId?: string|null, cuales?: string[] }|null}
+ */
+function _pagoOFijoNuevo(texto, { tipo, destino, dicePago, analisis, monto, fijos }) {
+  const pago = pagoDicho({ texto, monto, marca: analisis.fijo.marca, categoria: analisis.fijo.categoria, fijoId: analisis.fijoId }, fijos);
+  if (tipo === 'fijos') return pago.fijoId && dicePago ? { tipo: 'pago-fijo', ...pago } : null;
+  // "Internet, 120 mil cada 6", dicho donde se paga: es uno nuevo.
+  if (tipo === 'pago-fijo') return !pago.fijoId && !dicePago && (frecuenciaDicha(texto) || diaDicho(texto)) ? { tipo: 'fijos' } : { tipo, ...pago };
+  if (destino === 'pago-fijo') return { tipo: destino, ...pago };
+  return !tipo && dicePago && ['gasto', 'fijos'].includes(destino) && (pago.fijoId || pago.cuales.length) ? { tipo: 'pago-fijo', ...pago } : null;
 }
 
 /** Las partes que se eligen a mano y tienen su propio formulario. */

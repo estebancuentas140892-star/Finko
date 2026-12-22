@@ -32,3 +32,16 @@ export async function abrirHojaDelComputador(page, teja = '') {
   }
   await page.setViewportSize(antes);
 }
+
+/**
+ * Desde #fijos en el teléfono, abre un fijo y su ficha completa: las pausas
+ * con fechas, saltar un pago, lo que se copia y editar (ADR 277 D4).
+ * @param {import('@playwright/test').Page} page
+ * @param {string} [id] Sin él, el primero de la lista.
+ */
+export async function abrirFichaDelFijo(page, id = '') {
+  await page.locator(`#sec-compromisos [data-action="fijo-ver"]${id ? `[data-id="${id}"]` : ''}`).first().click({ timeout: 10_000 });
+  await page.locator('#modal-fijo [data-hoja="corregir"]').first().click();
+  await page.locator('#fijo-mini [data-action="fijo-datos"]').click();
+  await expect(page.locator('#modal-detalle-fila[data-open]')).toHaveCount(1);
+}

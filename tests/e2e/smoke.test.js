@@ -2441,7 +2441,9 @@ test.describe('Agenda - marcar pagado usa el mes visible (BUG-015)', () => {
   // Ficha 08: el botón se mudó a la lista de "Por pagar", y el mes lo pone el
   // reloj del bloque. La garantía es la misma; cambia la superficie que la da.
   test('marcar pagado en el mes anterior fecha el gasto en ESE mes, no hoy', async ({ page }) => {
-    await sembrar(page, ESTADO_BUG015);
+    // El fijo existe desde el mes anterior: antes de nacer no debe nada.
+    const nace = new Date(new Date().getFullYear(), new Date().getMonth() - 1, 1, 12).toISOString();
+    await sembrar(page, { ...ESTADO_BUG015, compromisos: [{ ...ESTADO_BUG015.compromisos[0], fechaCreacion: nace }] });
     // El encabezado del bloque, con su selector de mes, solo existe bajo
     // 1024px: en escritorio cada lente conserva su propio hero.
     await page.setViewportSize({ width: 390, height: 844 });
@@ -2452,14 +2454,13 @@ test.describe('Agenda - marcar pagado usa el mes visible (BUG-015)', () => {
     const anterior  = new Date(hoy.getFullYear(), hoy.getMonth() - 1, 1);
     const prefijoAnt = `${anterior.getFullYear()}-${String(anterior.getMonth() + 1).padStart(2, '0')}`;
 
-    // GAS.7b (ADR 179 D2): el mes se elige desde el rótulo de la tarjeta.
-    await elegirMesEnHoja(page, page.locator('#compromisos-hero .mes-rotulo'), anterior);
-
-    const pagar = page.locator('[data-action="agenda-marcar-pagado-fijo"]');
-    await expect(pagar).toBeVisible();
-    await expect(pagar).toHaveAttribute('data-mes', prefijoAnt);
-
+    // ADR 277: el mes se elige desde su nombre, en la cabecera de Fijos.
+    await page.locator('#sec-compromisos [data-action="fijo-elegir-mes"]').click();
+    await page.locator(`[data-action="fijo-ir-mes"][data-anio="${anterior.getFullYear()}"][data-mes="${anterior.getMonth()}"]`).click();
+    const pagar = page.locator('#sec-compromisos [data-action="fijo-pagar"]').first();
     await pagar.click();
+    const conCuenta = page.locator('#modal-fijo[data-open] [data-action="fijo-con"]').first();
+    if (await conCuenta.count()) await conCuenta.click();
 
     // El gasto queda fechado en el mes anterior (save() es debounced 200ms).
     await expect.poll(async () => {
@@ -2469,27 +2470,23 @@ test.describe('Agenda - marcar pagado usa el mes visible (BUG-015)', () => {
     }, { timeout: 5_000 }).toBe(prefijoAnt);
 
     // El botón desaparece: no invita a re-pagar el mes que ya se pagó.
-    await expect(page.locator('[data-action="agenda-marcar-pagado-fijo"]')).toHaveCount(0);
+    await expect(page.locator('#sec-compromisos [data-action="fijo-pagar"]')).toHaveCount(0);
   });
 
-  test('el mes siguiente no se puede ni visitar: el reloj se corta en el actual', async ({ page }) => {
+  test('el mes siguiente se puede mirar, pero no pagar por error (ADR 277)', async ({ page }) => {
     await sembrar(page, ESTADO_BUG015);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/#compromisos');
     await page.waitForSelector('#lista-compromisos', { timeout: 10_000 });
-
-    // Antes el guardia vivía en el botón de pagar; ahora vive antes, en la
-    // navegación: la hoja de meses no ofrece un mes que aún no ha llegado.
     const hoy = new Date();
     const siguiente = new Date(hoy.getFullYear(), hoy.getMonth() + 1, 1);
-    await page.locator('#compromisos-hero .mes-rotulo').click();
-    const hoja = page.locator('#modal-elegir-mes[data-open]');
-    await expect(hoja.locator(`[data-action="bloque-ir-mes"][data-anio="${hoy.getFullYear()}"][data-mes="${hoy.getMonth()}"]`)).toHaveCount(1);
-    await expect(hoja.locator(`[data-action="bloque-ir-mes"][data-anio="${siguiente.getFullYear()}"][data-mes="${siguiente.getMonth()}"]`)).toHaveCount(0);
-    // GAS.15d (ADR 192 D1): en el mes tope no hay "Meses siguientes".
-    await expect(hoja.locator('[data-action="bloque-resumen-ventana"][data-delta="6"]')).toHaveCount(0);
-    await page.keyboard.press('Escape');
-    await expect(page.locator('[data-action="agenda-marcar-pagado-fijo"]')).toBeVisible();
+    const despues = new Date(hoy.getFullYear(), hoy.getMonth() + 2, 1);
+    await page.locator('#sec-compromisos [data-action="fijo-elegir-mes"]').click();
+    const ir = f => page.locator(`[data-action="fijo-ir-mes"][data-anio="${f.getFullYear()}"][data-mes="${f.getMonth()}"]`);
+    await expect(ir(despues)).toHaveCount(0);
+    await ir(siguiente).click();
+    await expect(page.locator('#sec-compromisos')).toContainText('Arriendo BUG015');
+    await expect(page.locator('#sec-compromisos [data-action="fijo-pagar"]')).toHaveCount(0);
   });
 
   test('el detalle del día del Calendario ya no ofrece pagar: solo su salida', async ({ page }) => {

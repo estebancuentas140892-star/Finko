@@ -18,6 +18,8 @@ import { PARTES } from '../infra/partes.js';
 import { partesDe, personasDe, pagosDe, movimientosDe, partesCercanas, EJEMPLOS_BUSCAR } from '../infra/buscar.js';
 import { ejemploQueToca } from '../infra/ejemplos.js';
 import { movimientosPreparados, tituloMovimiento } from '../dominio/movimientos/view.js';
+import { conArticulo, cuandoToca, fechaLarga, nombreDelFijo } from '../dominio/compromisos/fijos-textos.js';
+import { situacionDelPago } from '../dominio/compromisos/logic/fijos-mes.js';
 import { calcularPendiente } from '../dominio/personales/logic.js';
 import { cuentasActivas } from '../dominio/tesoreria/logic/cuentas.js';
 import { esCuentaEfectivo } from '../dominio/tesoreria/logic/transferencias.js';
@@ -92,6 +94,18 @@ function _htmlPersona(p) {
         </a></li>`;
 }
 
+/** Cómo va un fijo este mes: "Falta pagarlo, en 4 días". */
+function _comoVa(c) {
+  const s = situacionDelPago(c, S.gastos ?? [], { hoyISO: hoy() });
+  const ella = conArticulo(nombreDelFijo(c)).startsWith('la ');
+  if (s.estado === 'falta') return `Falta ${ella ? 'pagarla' : 'pagarlo'}, ${cuandoToca(s.fecha, hoy()).toLowerCase()}`;
+  if (s.estado === 'vencido') return cuandoToca(s.fecha, hoy());
+  if (s.estado === 'pagado') return `Ya está ${ella ? 'pagada' : 'pagado'}, el ${fechaLarga(s.fecha, hoy())}`;
+  if (s.estado === 'pausado') return 'En pausa';
+  if (s.estado === 'termino') return 'Ya terminó';
+  return s.vuelve ? `Este mes no toca. Vuelve el ${fechaLarga(s.vuelve, hoy())}` : 'En Fijos';
+}
+
 /** Un fijo o una deuda: abre su ficha, que dice si ya se pagó. */
 function _htmlPago(c) {
   const fijo = c.tipo === 'fijo';
@@ -99,7 +113,7 @@ function _htmlPago(c) {
   const oculto = _tapado(fijo ? 'fijos' : 'deudas');
   return `<li><button type="button" class="buscar-fila" data-parte="${fijo ? 'fijos' : 'deudas'}" data-action="buscar-pago" data-id="${esc(c.id)}">
           <span class="parte-icono" aria-hidden="true">${icon(fijo ? 'recurring' : 'deudas')}</span>
-          <span class="buscar-fila__textos"><b>${esc(c.descripcion || 'Pago')}</b><span>En ${fijo ? 'Fijos' : 'Deudas'}</span></span>
+          <span class="buscar-fila__textos"><b>${esc(c.descripcion || 'Pago')}</b><span>${fijo ? _comoVa(c) : 'En Deudas'}</span></span>
           ${monto > 0 ? `<span class="buscar-fila__monto">${oculto ? MASCARA : f(monto)}</span>` : ''}
         </button></li>`;
 }

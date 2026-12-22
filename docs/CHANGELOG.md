@@ -12,6 +12,19 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(fijos): FIJ.1, cuánto falta este mes y pagar contándolo · 2026-12-22
+
+[ADR 277](DECISIONS/277-fijos-se-pagan-contandolo.md); ficha [`contexto/fijos-telefono.md`](contexto/fijos-telefono.md). SW v1046. Solo el teléfono.
+
+- "Ya pagué la luz, 92 mil" marca la luz también desde Registrar y Día a día: antes dejaba un gasto suelto y la luz seguía pendiente.
+- El valor de un servicio pasa a ser el promedio de sus últimos tres pagos, así que lo que falta del mes puede cambiar frente a la versión anterior.
+- Lo que usa el fondo de emergencia se avisa antes de guardar.
+- Lo automático se sigue confirmando con un toque; ningún texto promete un aviso en una fecha.
+- **Arreglo en Registrar:** "ChatGPT US$20" se guardaba como $20 pesos. Lo que está en dólares o euros ahora pide cuánto cobraron en pesos, también en el mensaje del banco y la factura.
+- Marcar un pago mirando un mes anterior lo deja con fecha de ese mes; un fijo con varios meses sin marcar sale una sola vez.
+- Las pruebas del teléfono sobre la tarjeta, las filas y el vacío anteriores de Fijos se reescribieron para la pantalla nueva.
+- "Cada 6 meses", "cada 2 meses" y "cada 3 meses" dichos con número ya se entienden; antes solo con palabras.
+
 ### feat(gastos): DIA.1, Día a día por piezas y el gasto como recibo · 2026-12-22
 
 [ADR 276](DECISIONS/276-dia-a-dia-por-piezas.md); ficha [`contexto/dia-a-dia.md`](contexto/dia-a-dia.md). SW v1045. Solo el teléfono.

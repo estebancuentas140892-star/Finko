@@ -426,7 +426,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     // pagar ceden su lugar a las pestañas Fijos y Deudas.
     await page.goto('/#compromisos');
     await expect(page).toHaveURL(/#fijos$/, { timeout: 10_000 });
-    await expect(page.locator('#lista-compromisos .deuda-card').first()).toBeVisible();
+    await expect(page.locator('#sec-compromisos [data-action="fijo-ver"]').first()).toBeVisible();
     await expect(page.locator('#lista-compromisos > .filtros-bar')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   });
@@ -823,7 +823,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await page.locator('#modal-dia-calendario [data-action="agenda-ver-en-por-pagar"]').first().click();
     await expect(page.locator('#sec-compromisos.active')).toBeVisible();
     // D1 (N7): la tarjeta pedida se marca al llegar.
-    await expect(page.locator('#lista-compromisos .deuda-card.list-item--nuevo')).toHaveCount(1, { timeout: 3_000 });
+    await expect(page.locator('#sec-compromisos .list-item--nuevo')).toHaveCount(1, { timeout: 3_000 });
 
     // D7 (A2): un enlace de texto tiene zona táctil de 44.
     const zona = await page.evaluate(() => {
@@ -848,24 +848,16 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect(page.locator('#sec-metas .bloque-ahorro__para')).toHaveCount(0);
   });
 
-  test('Fijos y Deudas van por urgencia, marcan con un círculo y la fila abre su hoja (ADR 117 D1, ADR 132 D7, ADR 179 D1)', async ({ page }) => {
+  test('Fijos empieza por lo vencido; en Deudas la fila abre su hoja (ADR 117 D1, ADR 132 D7, ADR 179 D1)', async ({ page }) => {
     test.skip(new Date().getDate() < 3, 'hace falta que los días 1 y 2 del mes ya hayan pasado');
     await seedPorPagar(page);
     await page.goto('/#compromisos');
     // ADR 179 D1: en el teléfono Por pagar cae en la pestaña con algo vencido.
     await expect(page).toHaveURL(/#fijos$/, { timeout: 10_000 });
-    const grupos = page.locator('#lista-compromisos .porpagar-grupo__head span[id]');
-    // GAS.7d (ADR 179 D4): en Fijos el grupo es "Vencido", sin la línea de
-    // orden (OB.1 sigue en escritorio).
-    await expect(grupos.first()).toHaveText('Vencido', { timeout: 10_000 });
-    await expect(page.locator('.porpagar-grupo__orden')).toHaveCount(0);
-    // VIS.1b (ADR 168 D5): la semilla ya pagó Netflix, así que la línea de
-    // "Toca el círculo" no sale; quien no ha pagado nada la ve (unitaria).
-    await expect(page.locator('.porpagar-ayuda')).toHaveCount(0);
-    // GAS.9b (ADR 183 D2): la pestaña muestra solo su tipo; con un vencido no
-    // hay lote, y su tarjeta suelta sigue oculta.
-    await expect(page.locator('.deuda-card--fila[data-id="d1"]')).toHaveCount(0);
-    await expect(page.locator('.porpagar-grupo__pie [data-action="compromisos-pagar-lote"]')).toHaveCount(0);
+    // ADR 277 D1: lo vencido va primero, en rojo y con palabras.
+    await expect(page.locator('#sec-compromisos .fijo-grande--vencido')).toContainText('Venció', { timeout: 10_000 });
+    // GAS.9b (ADR 183 D2): la pestaña muestra solo su tipo.
+    await expect(page.locator('#sec-compromisos [data-action="fijo-ver"][data-id="d1"]')).toHaveCount(0);
     await expect(page.locator('#lote-compromisos')).toBeHidden();
 
     await page.locator('#sec-compromisos .bloque-tabs__tab[data-section="deudas"]').click();
@@ -1130,23 +1122,18 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect(page.locator('#lista-movimientos .list-item')).toHaveCount(4);
   });
 
-  test('con el texto al 200 %, el monto se queda arriba entero y las lentes van en dos líneas (ADR 117 D4, ADR 202 D1)', async ({ page }) => {
+  test('con el texto al 200 %, el monto del fijo sigue entero y las lentes van en dos líneas (ADR 117 D4, ADR 202 D1)', async ({ page }) => {
     await seedPorPagar(page);
     // GAS.8e (ADR 182 D5): las filas de una línea con su monto son las de
     // Fijos (GAS.9b, ADR 183 D2: solo fijos).
     await page.goto('/#fijos');
-    await expect(page.locator('.deuda-card--fila').first()).toBeVisible({ timeout: 10_000 });
+    const fila = page.locator('#compromisos-hero .fijo-cabeza');
+    await expect(fila).toBeVisible({ timeout: 10_000 });
     await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
-
-    const fila = page.locator('.deuda-card--fila[data-id="f1"]');
-    const nombre = await fila.locator('.deuda-card__nombre').boundingBox();
-    const monto = await fila.locator('.deuda-card__saldo').boundingBox();
-    // SIT.1b (ADR 202 R5): la cifra no se mueve: arriba a la derecha, aunque
-    // el nombre tenga que empezar debajo.
-    expect(monto.y).toBeLessThanOrEqual(nombre.y + 1);
+    const monto = await fila.locator('.dia-total').boundingBox();
     expect(monto.x + monto.width).toBeLessThanOrEqual(390);
     // El monto entero, sin cortes, y nada se desliza a lo ancho.
-    expect(await fila.locator('.deuda-card__saldo').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    expect(await fila.locator('.dia-total').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
     const lente = page.locator('#sec-compromisos .bloque-tabs__tab.active .bloque-tabs__label');

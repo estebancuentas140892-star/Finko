@@ -82,13 +82,16 @@ export const HOJAS_PARA_QUE = Object.freeze({
     boton: 'El botón + de abajo registra un gasto aquí.',
   },
   fijos: {
-    texto: 'Lo que pagas cada mes: arriendo, servicios y suscripciones. Ves qué ya pagaste y qué falta este mes.',
-    bueno: ['Al pagar un fijo, queda como gasto en Movimientos.'],
+    texto: 'Aquí está lo que se repite: arriendo, luz, agua, SOAT. Cada mes, cada año o cada cuanto sea.',
+    bueno: [
+      'Cada hoja de arriba es un pago. Se llena cuando lo pagas.',
+      'Si dejas de usar algo por un tiempo, ponlo en pausa. No se suma ni te avisamos.',
+    ],
     grupo: { titulo: 'No va aquí', filas: [
-      ['deudas', 'La cuota de un crédito: ahí ves cuánto te falta'],
+      ['deudas', 'Créditos y lo que compraste a cuotas con la tarjeta'],
       ['gast', 'Lo que pagas una sola vez'],
     ] },
-    boton: 'El botón + de abajo agrega un gasto fijo o una deuda.',
+    boton: 'El botón + de abajo anota un pago fijo.',
   },
   deudas: {
     texto: 'Lo que debes: cuánto te falta, la cuota y cuándo se paga, para que ninguna se te pase.',

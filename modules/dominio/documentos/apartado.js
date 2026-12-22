@@ -33,9 +33,9 @@ const _FRECUENCIAS = [
   [/\b(?:cada quincena|por quincena|quincenal(?:es|mente)?|cada (?:15|quince) dias)\b/, 'Quincenal'],
   [/\b(?:cada semana|por semana|semanal(?:es|mente)?|cada (?:8|ocho) dias)\b/, 'Semanal'],
   [/\b(?:cada dia|todos los dias|diario|diariamente)\b/, 'Diario'],
-  [/\b(?:cada dos meses|bimestral(?:es|mente)?)\b/, 'Bimestral'],
-  [/\b(?:cada tres meses|trimestral(?:es|mente)?)\b/, 'Trimestral'],
-  [/\b(?:cada seis meses|cada semestre|semestral(?:es|mente)?)\b/, 'Semestral'],
+  [/\b(?:cada (?:2|dos) meses|bimestral(?:es|mente)?)\b/, 'Bimestral'],
+  [/\b(?:cada (?:3|tres) meses|trimestral(?:es|mente)?)\b/, 'Trimestral'],
+  [/\b(?:cada (?:6|seis) meses|cada semestre|semestral(?:es|mente)?)\b/, 'Semestral'],
   [/\b(?:cada ano|al ano|por ano|anual(?:es|mente)?)\b/, 'Anual'],
   [/\b(?:cada mes|de cada mes|al mes|por mes|todos los meses|mensual(?:es|mente)?|mensualidad)\b/, 'Mensual'],
 ];
@@ -328,25 +328,37 @@ const _GENERICAS = new Set([
   'banco', 'libre', 'inversion', 'compra', 'cuotas', 'tarjeta', 'para', 'con', 'del', 'los', 'las', 'otra', 'otro',
 ]);
 
+/** Lo mismo dicho de otra forma: "ya pagué la energía" es la luz. */
+const _IGUALES = { energia: 'luz', acueducto: 'agua', wifi: 'internet', gym: 'gimnasio' };
+const _comun = p => _IGUALES[p] ?? p;
+
 /**
- * El fijo o la deuda que la frase nombra. Cada palabra distinta del nombre
- * que aparece en la frase vale 2 ("davivienda", "arriendo"); una genérica
- * ("tarjeta", "crédito"), 1. Gana el que más vale, si es el único con ese valor.
+ * Los fijos o las deudas que la frase nombra mejor: casi siempre uno; varios
+ * si empatan ("Luz de la casa" y "Luz de la finca" cuando se dijo "la luz").
+ * Cada palabra distinta del nombre que aparece en la frase vale 2
+ * ("davivienda", "arriendo"); una genérica ("tarjeta", "crédito"), 1.
  * @param {string} frase Normalizada.
  * @param {{ id: string, label: string }[]} lista
- * @returns {string|null} El id.
+ * @returns {string[]} Sus id.
  */
-export function nombradoEnLaFrase(frase, lista) {
-  const dichas = new Set(frase.split(' '));
-  let mejor = null;
-  let empate = false;
+export function nombradosEnLaFrase(frase, lista) {
+  const dichas = new Set(frase.split(' ').map(_comun));
+  let mejor = 0;
+  let ids = [];
   for (const item of Array.isArray(lista) ? lista : []) {
-    const palabras = [...new Set(_normal(item.label).split(' ').filter(p => p.length >= 3))];
+    const palabras = [...new Set(_normal(item.label).split(' ').filter(p => p.length >= 3).map(_comun))];
     const valor = palabras.reduce((s, p) => s + (dichas.has(p) ? (_GENERICAS.has(p) ? 1 : 2) : 0), 0);
-    if (!valor) continue;
-    if (!mejor || valor > mejor.valor) { mejor = { id: item.id, valor }; empate = false; } else if (valor === mejor.valor) empate = true;
+    if (!valor || valor < mejor) continue;
+    if (valor > mejor) { mejor = valor; ids = []; }
+    ids.push(item.id);
   }
-  return mejor && !empate ? mejor.id : null;
+  return ids;
+}
+
+/** El único que la frase nombra; `null` si no nombra ninguno o empatan dos. */
+export function nombradoEnLaFrase(frase, lista) {
+  const ids = nombradosEnLaFrase(frase, lista);
+  return ids.length === 1 ? ids[0] : null;
 }
 
 // ── LOS VALORES DE UNA DEUDA ────────────────────────────────────
@@ -368,7 +380,8 @@ function _cuota(frase) {
 }
 
 /** Cuántas cuotas faltan: "12 cuotas", "a 24 meses", "faltan diez cuotas". */
-function _cuotas(frase) {
+export function cuotasDichasEn(texto) {
+  const frase = _normal(texto);
   for (const m of frase.matchAll(/\b(\S+) (?:cuotas|meses)\b/g)) {
     const v = /^\d+$/.test(m[1]) ? Number(m[1]) : valoresDichos(m[1])[0];
     if (Number.isInteger(v) && v >= 1 && v <= 600) return v;
@@ -436,7 +449,7 @@ export function apartadoDelDictado({ texto, interp, fijos = [], deudas = [], con
     ? tipoDeuda === 'deuda-entidad'
     : Boolean(entidad || otra) || (!relacion && /\b(?:banco|credito|prestamo|hipoteca|leasing|a cuotas|en cuotas|\S+ cuotas)\b/.test(frase));
   const cuotaDicha = _cuota(frase);
-  const cuotasDichas = _cuotas(frase);
+  const cuotasDichas = cuotasDichasEn(frase);
   const montos = interp?.total ? [interp.total.valor, ...(interp.total.alternativas ?? [])] : [];
   const sinCuota = montos.filter(v => v !== cuotaDicha);
   const saldo = sinCuota.length ? Math.max(...sinCuota) : (cuotaDicha && cuotasDichas ? cuotaDicha * cuotasDichas : null);

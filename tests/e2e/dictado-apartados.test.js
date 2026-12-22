@@ -43,45 +43,22 @@ async function otroApartado(page, factura, apartado) {
 }
 
 test.describe('Cuéntale a Finko en cada apartado (ADR 243)', () => {
-  test('Fijos: la voz arma el gasto fijo y abre su formulario lleno, sin guardarlo', async ({ page }) => {
-    await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
-    await page.goto('/#fijos');
-    await page.waitForSelector('#sec-compromisos.active', { timeout: 10_000 });
-    await page.click('.nav-item--registrar');
-    await expect(page.locator('#modal-escaner-title')).toHaveText('Nuevo gasto fijo');
-    await decir(page, 'Pago el arriendo, 1.200.000 pesos el 5 de cada mes');
-    // ADR 248 D1: la factura del gasto fijo sale sin pasar por la colilla.
-    await expect(page.locator('#modal-gasto-fijo[data-open]')).toHaveCount(1);
-    // ADR 256 D2: un solo formulario; lo dicho va en la franja de arriba.
-    await expect(page.locator('#modal-escaner[data-open]')).toHaveCount(0);
-    await expect(page.locator('#modal-gasto-fijo [data-dicho-franja]')).toContainText('Pago el arriendo');
-    const form = page.locator('#modal-gasto-fijo[data-open] #form-gasto-fijo');
-    await expect(form).toBeVisible();
-    await expect(form.locator('[name="monto"]')).toHaveValue('1.200.000');
-    await expect(form.locator('[name="categoria"]:checked')).toHaveValue('Arriendo');
-    await expect(form.locator('[name="diaPago"]')).toHaveValue('5');
-    // Con todo respondido, el papel ya es la factura para revisar y guardar.
-    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
-    expect((await leerEstado(page)).compromisos).toHaveLength(0);
-    await form.locator('[type="submit"]').click();
-    await expect.poll(async () => (await leerEstado(page)).compromisos.length).toBe(1);
-    expect((await leerEstado(page)).compromisos[0]).toMatchObject({ tipo: 'fijo', categoria: 'Arriendo', monto: 1_200_000, diaPago: 5 });
-  });
-
-  test('PAU.1 (ADR 252 D5): "Netflix cada quincena" sabe que es el 15 y el 30 y abre la factura sin preguntar', async ({ page }) => {
-    await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
-    await page.goto('/#fijos');
-    await page.waitForSelector('#sec-compromisos.active', { timeout: 10_000 });
-    await page.click('.nav-item--registrar');
-    await decir(page, 'Pago Netflix 22 mil cada quincena');
-    const form = page.locator('#modal-gasto-fijo[data-open] #form-gasto-fijo');
-    await expect(form).toBeVisible();
-    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
-    await expect(form.locator('[name="frecuencia"]')).toHaveValue('Quincenal');
-    await expect(form.locator('[name="diaPago"]')).toHaveValue('15');
-    await form.locator('[type="submit"]').click();
-    await expect.poll(async () => (await leerEstado(page)).compromisos.length).toBe(1);
-    expect((await leerEstado(page)).compromisos[0]).toMatchObject({ frecuencia: 'Quincenal', diaPago: 15, monto: 22_000 });
+  test('Fijos: contarlo arma el pago fijo nuevo completo (ADR 277)', async ({ page }) => {
+    for (const [frase, espera] of [
+      ['Arriendo, 1.200.000 pesos el 5 de cada mes', { categoria: 'Arriendo', monto: 1_200_000, diaPago: 5, frecuencia: 'Mensual' }],
+      // PAU.1 (ADR 252 D5): cada quincena son el 15 y el 30.
+      ['Netflix 22 mil cada quincena', { monto: 22_000, diaPago: 15, frecuencia: 'Quincenal' }],
+    ]) {
+      await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
+      await page.goto('about:blank');
+      await page.goto('/#fijos');
+      await page.locator('.fijo-otro').click({ timeout: 10_000 });
+      await page.fill('#anotar-texto', frase);
+      expect((await leerEstado(page)).compromisos).toHaveLength(0);
+      await page.locator('#anotar-pie').getByRole('button', { name: 'Guardar pago fijo' }).click();
+      await expect.poll(async () => (await leerEstado(page)).compromisos.length).toBe(1);
+      expect((await leerEstado(page)).compromisos[0]).toMatchObject({ tipo: 'fijo', ...espera });
+    }
   });
 
   test('Ingresos: el sueldo dicho llega a la factura del ingreso fijo', async ({ page }) => {
