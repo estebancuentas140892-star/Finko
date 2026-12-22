@@ -8,7 +8,7 @@
 
 - **Objetivo**       : contar algo como salga, ver qué entendió Finko, corregir lo que esté mal y guardar.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px). El computador conserva su hoja de tejas.
-- **Verificado contra**: REG.2 (2026-12-22, SW v1044) y MON.3 (SW v1049).
+- **Verificado contra**: REG.2 (2026-12-22, SW v1044) y REG.3 (SW v1051).
 
 **Dónde vive**
 
@@ -29,6 +29,7 @@
 
 **Reglas de uso**
 
+- En el teléfono ninguna sección lleva su propia caja de voz o foto: el botón central abre esta pantalla con el tipo de la sección ([ADR 282](../DECISIONS/282-registrar-es-la-puerta-para-contar.md)).
 - Guardar pasa siempre por la función del dominio (`anotarGastos`, `anotarIngreso`, `anotarPagoPersonal`, `anotarDelExtracto`): devuelven `deshacer`.
 - Lo corregido a mano se guarda aparte de lo leído: seguir escribiendo no borra una corrección.
 - `bancoNuevo` en un gasto solo avisa; en un ingreso crea la cuenta al guardar.

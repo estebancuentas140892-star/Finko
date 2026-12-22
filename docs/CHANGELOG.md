@@ -12,6 +12,12 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### refactor(ui): REG.3, contar algo es del botón Registrar · 2026-12-22
+
+[ADR 282](DECISIONS/282-registrar-es-la-puerta-para-contar.md). SW v1051. Solo el teléfono.
+
+- Sale la caja de voz y foto de Fijos y la de ingresos en Mis cuentas; ahí, "Un ingreso" abre la pantalla de contarlo.
+
 ### fix(gastos): MK.5, vuelven los logos de las empresas · 2026-12-22
 
 [ADR 281](DECISIONS/281-el-logo-de-la-empresa.md). SW v1050.

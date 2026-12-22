@@ -563,10 +563,10 @@ function _pintarCuentas() {
 // ── ABRIR Y CERRAR ───────────────────────────────────────────────
 
 /**
- * @param {{ tipo?: string, hoja?: string, voz?: boolean, texto?: string, fijoId?: string, pegar?: boolean, mensaje?: string, estado?: EstadoAnotar }} [opciones]
+ * @param {{ tipo?: string, hoja?: string, texto?: string, fijoId?: string, pegar?: boolean, mensaje?: string, estado?: EstadoAnotar }} [opciones]
  *   `estado`: vuelve a lo que se estaba anotando.
  */
-export function abrirAnotar({ tipo = '', hoja = '', voz = false, texto = '', fijoId = '', pegar = false, mensaje = '', estado = null } = {}) {
+export function abrirAnotar({ tipo = '', hoja = '', texto = '', fijoId = '', pegar = false, mensaje = '', estado = null } = {}) {
   _registrar();
   _cerrarHoja();
   _e = estado ?? { ..._nuevo(), tipo, texto, fijoId };
@@ -578,7 +578,6 @@ export function abrirAnotar({ tipo = '', hoja = '', voz = false, texto = '', fij
   if (!overlay.hasAttribute('data-open')) abrirModal(overlay);
   _pintar({ arriba: true });
   if (hoja) _abrirHoja(hoja);
-  if (voz) _hablar();
   if (pegar) _pegar();
   if (mensaje) _leerMensaje(mensaje);
 }

@@ -6,7 +6,7 @@
  * - Fijos: el botón central abre la voz con la pista de la pestaña; lo
  *   dicho abre de una vez la factura del gasto fijo (ADR 248 D1). Nada se
  *   guarda sin confirmar; cerrarla no deja otra hoja abierta (ADR 256 D2).
- * - Ingresos: "Cuéntaselo a Finko" lleva el sueldo dicho a la factura del
+ * - Ingresos: Registrar, "Un ingreso" (ADR 282 D2) lleva el sueldo dicho a la factura del
  *   ingreso fijo, con todo respondido: se guarda desde ahí.
  * - Una deuda con una persona abre en su factura, con "Cuando pueda"
  *   puesto (ADR 253 D2), y se guarda desde ahí.
@@ -26,6 +26,13 @@ async function decir(page, texto) {
   await expect(hoja.locator('[data-escaner-estado="dictar"]')).toBeVisible();
   await hoja.locator('#escaner-dictado').fill(texto);
   await hoja.locator('[data-escaner-form-dictado] [type="submit"]').click();
+}
+
+/** ADR 282 D2: en Mis cuentas, el botón central y "Un ingreso"; la sección ya no repite el micrófono. */
+async function contarUnIngreso(page) {
+  await expect(page.locator('#sec-tesoreria [data-action="dictar-abrir"]:visible')).toHaveCount(0);
+  await page.locator('.nav-item--registrar').click();
+  await page.locator('#modal-agregar-cuenta[data-open]').getByRole('button', { name: /^Un ingreso Dinero/ }).click();
 }
 
 /** Contar un ingreso en "¿Qué anotamos?" y pasar a su formulario. */
@@ -65,7 +72,7 @@ test.describe('Cuéntale a Finko en cada apartado (ADR 243)', () => {
     await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
     await page.goto('/#tesoreria');
     await page.waitForSelector('#sec-tesoreria.active', { timeout: 10_000 });
-    await page.locator('[data-action="dictar-abrir"][data-contexto="ingreso"]').first().click();
+    await contarUnIngreso(page);
     // ADR 275: en el teléfono, el ingreso se cuenta en "¿Qué anotamos?".
     await contar(page, 'me pagan el sueldo de 3 millones cada mes el 30');
     const form = page.locator('#modal-ingreso[data-open] #form-ingreso');
@@ -106,7 +113,7 @@ test.describe('Cuéntale a Finko en cada apartado (ADR 243)', () => {
     await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
     await page.goto('/#tesoreria');
     await page.waitForSelector('#sec-tesoreria.active', { timeout: 10_000 });
-    await page.locator('[data-action="dictar-abrir"][data-contexto="ingreso"]').first().click();
+    await contarUnIngreso(page);
     await contar(page, 'me pagan el sueldo cada quincena 1.500.000');
     const form = page.locator('#modal-ingreso[data-open] #form-ingreso');
     await expect(form).toBeVisible();

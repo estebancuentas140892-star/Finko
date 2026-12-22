@@ -3409,7 +3409,8 @@ body:not(.light-theme) .cov__fill {
     gap: var(--fk-space-2);
   }
   #ingresos-altas .ingresos-altas__fuente { min-height: 48px; }
-  #ingresos-altas [data-action="dictar-abrir"] { grid-column: 1 / -1; }
+  /* ADR 282: en el teléfono, contarlo es del botón Registrar. */
+  :is(#ingresos-altas, .ingresos-vacio) [data-action="dictar-abrir"] { display: none; }
   .ingresos-altas__nota { grid-column: 1 / -1; }
 
   /* D3: la tarjeta de reparto, con el aire de las demás. */

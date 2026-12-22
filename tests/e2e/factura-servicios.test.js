@@ -23,7 +23,7 @@ async function abrir(page) {
   await page.clock.setFixedTime(new Date('2026-12-22T10:00:00'));
   await sembrar(page, ESTADO);
   await page.goto('/#fijos');
-  await page.locator('.fijo-algo__abre').click();
+  await page.locator('.nav-item--registrar').click();
   await expect(anotar(page)).toBeVisible();
 }
 
@@ -92,7 +92,7 @@ test('la misma factura leída otra vez no se suma', async ({ page, browser }) =>
   await page.locator('[data-modo="repartir"]').click();
   await guardar(page).click();
   await guardado(page, s => s.gastos.length === 3);
-  await page.locator('.fijo-algo__abre').click();
+  await page.locator('.nav-item--registrar').click();
   await leerFactura(page, browser);
   await expect(anotar(page)).toContainText('Esta factura ya está guardada');
   await expect(guardar(page)).toHaveCount(0);
