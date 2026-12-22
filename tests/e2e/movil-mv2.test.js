@@ -352,8 +352,9 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect(page.locator('#panel-filtros-gastos button.chip')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
     await page.locator('#tabs-gast .bloque-gastos__lupa').click();
-    await expect(page).toHaveURL(/#movimientos/);
-    await expect(page.locator('#movimientos-buscar')).toBeFocused();
+    // ADR 273 D4: la lupa abre "Buscar en Finko", la misma en toda la app.
+    await expect(page.locator('#modal-buscar[data-open]')).toHaveCount(1);
+    await expect(page.locator('#buscar-campo')).toBeFocused();
   });
 
   test('la fila del título: teja, nombre y ojo; crear es el botón central (GAS.4a, ADR 157 D2)', async ({ page }) => {
@@ -387,8 +388,9 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await page.goto('/#personales');
     const hdP = page.locator('#sec-personales > .section__header');
     await expect(hdP.locator('.section__title')).toBeVisible({ timeout: 10_000 });
+    // El nombre va más grande desde el ADR 273 D3: una línea de 30 px cabe en 40.
     const tP = await hdP.locator('.section__title').boundingBox();
-    expect(tP.height).toBeLessThan(32);
+    expect(tP.height).toBeLessThan(40);
   });
 
   test('a 320 el nombre baja de línea sin puntos y Por pagar cae en su pestaña, sin chips (TEL.1a, ADR 199 D2; ADR 179 D1)', async ({ page }) => {
@@ -482,19 +484,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     for (const sec of ['movimientos', 'fondo', 'metas', 'apartados', 'inversion', 'tesoreria', 'personales', 'agenda', 'analisis']) {
       await page.goto(`/#${sec}`);
       await expect(page.locator(`#sec-${sec}.active`)).toBeVisible({ timeout: 10_000 });
-      // MCD.1f (ADR 210 D9): Me deben sin préstamos no tiene montos ni ojo.
-      if (sec === 'personales' && await page.locator('#sec-personales .medeben-vacio').count()) {
-        await expect(page.locator('#sec-personales > .section__header .section__ojo')).toBeHidden();
-        continue;
-      }
-      // CYA.1 (ADR 211 D2 y D9): en el Calendario el ojo vive en la banda del
-      // mes; sin nada con fecha no hay montos ni ojo (se mira con datos en
-      // "la banda, el mes y la agenda").
-      if (sec === 'agenda') {
-        await expect(page.locator('#sec-agenda .cal-vacio')).toBeVisible({ timeout: 10_000 });
-        await expect(page.locator('#sec-agenda > .section__header .section__ojo')).toBeHidden();
-        continue;
-      }
+      // ADR 273 D3: también en Me deben y en el Calendario, tengan o no datos.
       // AHO.1a (ADR 212 D1): en Ahorro el ojo va en la cabecera del bloque.
       if (['fondo', 'metas', 'apartados', 'inversion'].includes(sec)) {
         await expect(page.locator(`#sec-${sec} .bloque-ahorro__ojo`), sec).toBeVisible({ timeout: 10_000 });
@@ -535,8 +525,8 @@ test.describe('MV2 - móvil (ADR 098)', () => {
   test('Movimientos desde "Más" no tiene volver: es nivel raíz (ADR 106 D6)', async ({ page }) => {
     await seedConTipos(page);
     await page.goto('/#dash');
-    await page.locator('.nav-item[data-modal="modal-mas"]').click();
-    await page.locator('#modal-mas .mas-tile[data-section="movimientos"]').click();
+    await page.locator('.nav-item[data-section="mas"]').click();
+    await page.locator('#sec-mas .mas-parte[data-parte="movimientos"]').click();
     await expect(page.locator('#sec-movimientos.active')).toBeVisible({ timeout: 10_000 });
     await expect(page.locator('#sec-movimientos > .section__volver:visible')).toHaveCount(0);
   });
@@ -1485,8 +1475,9 @@ test.describe('CYA.1 - Calendario en el teléfono (ADR 211)', () => {
     await expect(page.locator('#sec-agenda .section__linea')).toHaveText('Tus pagos e ingresos con fecha');
     await expect(page.locator('.cal-banda .hero-agenda__label')).toHaveText(/^Te (queda|falta) en [a-z]+$/);
     await expect(page.locator('.cal-banda .cal-banda__pill')).toHaveCount(2);
-    await expect(page.locator('.cal-banda .hero-agenda__ojo')).toBeVisible();
-    await expect(page.locator('#sec-agenda > .section__header .section__ojo')).toBeHidden();
+    // ADR 273 D3: el ojo va en el encabezado, como en todas; el de la banda se calla.
+    await expect(page.locator('.cal-banda .hero-agenda__ojo')).toBeHidden();
+    await expect(page.locator('#sec-agenda > .section__header .section__ojo')).toBeVisible();
     await expect(page.locator('.cal-mes__s')).toContainText('8 pagos');
     await expect(page.locator('.cal-ley')).toContainText('Sale un pago');
     expect(await page.locator('#panel-agenda .cal-agenda .cal-ev').count()).toBeGreaterThan(0);
@@ -1546,7 +1537,7 @@ test.describe('MV2.30 - Análisis en el teléfono (ADR 134 D7)', () => {
     await page.goto('/#analisis');
     await expect(page.locator('#sec-analisis.active')).toBeVisible({ timeout: 10_000 });
 
-    // ADR 211 D1: la línea del lienzo vuelve bajo el título.
+    // ADR 273 D3: la línea sigue en el DOM para escritorio; en el teléfono la dice el (?).
     await expect(page.locator('#sec-analisis .section__linea')).toHaveText('Qué pasa con tu dinero y por qué');
     await expect(page.locator('#panel-analisis details.analisis-grupo')).toHaveCount(0);
     // Entra por Tus gastos.
@@ -2044,7 +2035,7 @@ test.describe('MV2.30 - Me deben en el teléfono (ADR 135 D7 y D8)', () => {
     await page.goto('/#personales');
     await expect(page.locator('#sec-personales.active')).toBeVisible({ timeout: 10_000 });
 
-    // MCD.1f (ADR 210 D8): la frase vuelve a la cabecera.
+    // ADR 273 D3: la frase sigue en el DOM para escritorio; en el teléfono la dice el (?).
     await expect(page.locator('#sec-personales .section__linea')).toHaveText('Dinero que prestaste y te van a devolver');
     await expect(page.locator('.medeben-total__cifra')).toHaveText('$270.000');
     await expect(page.locator('.medeben-grupo__titulo')).toHaveText(['Sin fecha pactada']);

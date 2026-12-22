@@ -66,7 +66,7 @@ export function abrirModal(overlay) {
 }
 
 /** Las hojas que más se abren: se despiertan solas tras el arranque (PERF.16). */
-const _VIVOS_EN_IDLE = ['modal-registrar', 'modal-mas', 'modal-gasto'];
+const _VIVOS_EN_IDLE = ['modal-registrar', 'modal-buscar', 'modal-gasto'];
 
 /**
  * Despierta en idle las hojas más usadas, de a una y con un cuadro entre cada

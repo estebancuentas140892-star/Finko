@@ -24,6 +24,8 @@ const SECTIONS = new Map([
   ['presupuesto', 'sec-presupuesto'],
   ['analisis',    'sec-analisis'],
   ['config',      'sec-config'],
+  // ADR 273: solo en el teléfono; ui/menu-mas.js lo devuelve a Inicio en ancho.
+  ['mas',         'sec-mas'],
 ]);
 
 // Hashes retirados: redirigen al destino indicado (bookmarks viejos, etc.).

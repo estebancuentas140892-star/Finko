@@ -18,10 +18,8 @@
    Ajustes era una pila plana de diez tarjetas idénticas: 4.577px de
    scroll sin un solo punto de referencia, con el interruptor de tema a
    1.580px del tope. Ahora son cinco grupos (La app · Tu cuenta · Tus
-   datos · Impuestos · Información) y el rótulo copia la receta de
-   `.mas-sheet__group-label` (modals.css), el patrón que NAV2.1a ya usa
-   para agrupar la hoja "Más": mismo tamaño, mismo color, mismas
-   mayúsculas. El orden lo decide `renderPanelConfig()`. */
+   datos · Impuestos · Información) y el orden lo
+   decide `renderPanelConfig()`. */
 .config-grupo {
   display: flex;
   flex-direction: column;

@@ -810,12 +810,13 @@ export function conSugerencia(f, { clave, valor }, hoyISO) {
 /**
  * Los filtros de una llegada desde otra sección (`movimientos:ver`): la
  * reemplazan todos (S2, "Cuánto duran"). Lo que llega es un filtro más.
- * @param {{ categoria?: string|null, subcategoriaId?: string|null, compromisoId?: string|null, dominio?: string|null, cuentaId?: string|null, desde?: string, hasta?: string }} payload
+ * @param {{ categoria?: string|null, subcategoriaId?: string|null, compromisoId?: string|null, dominio?: string|null, cuentaId?: string|null, desde?: string, hasta?: string, texto?: string }} payload
  * @param {string} hoyISO
  * @returns {FiltrosMov}
  */
-export function filtrosDeLlegada({ categoria = null, subcategoriaId = null, compromisoId = null, dominio = null, cuentaId = null, desde = '', hasta = '' } = {}, hoyISO) {
+export function filtrosDeLlegada({ categoria = null, subcategoriaId = null, compromisoId = null, dominio = null, cuentaId = null, desde = '', hasta = '', texto = '' } = {}, hoyISO) {
   const f = filtrosVacios();
+  if (texto) f.texto = texto;
   if (subcategoriaId) f.subcategorias = [subcategoriaId];
   else if (categoria) f.categorias = [categoria];
   if (compromisoId) f.compromisoId = compromisoId;

@@ -36,17 +36,40 @@ body.light-theme {
   --fk-pz-aviso:       #fbebc0;
   --fk-pz-bien:        #dcebe2;
   --fk-pz-bien-icono:  #1b6a51;
-  --fk-pz-fecha:       #dce1fb;
-  --fk-pz-fondo:       #c6efda;
-  --fk-pz-fondo-icono: #0b7a4e;
   --fk-pz-entra:       #cde6da;
-  --fk-pz-deben:       #f8daec;
-  --fk-pz-cuentas:     #d3e2fb;
-  --fk-pz-cuentas-barra: #2b62bf;
-  --fk-pz-inversion:   #cff1eb;
-  --fk-pz-deuda:       #fbcfda;
   --fk-pz-limite:      #b97a08;
   --fk-pz-limite-paso: #b4232f;
+
+  /* ── UN COLOR PARA CADA PARTE (ADR 272) ─────────────────── */
+  --fk-parte-gast: #febe8d;
+  --fk-parte-gast-fuerte: #90461f;
+  --fk-parte-fijos: #dcf4fd;
+  --fk-parte-fijos-fuerte: #1a7da9;
+  --fk-parte-deudas: #fccfdc;
+  --fk-parte-deudas-fuerte: #680835;
+  --fk-parte-presupuesto: #fdee86;
+  --fk-parte-presupuesto-fuerte: #837403;
+  --fk-parte-fondo: #c3fbce;
+  --fk-parte-fondo-fuerte: #1c7f4e;
+  --fk-parte-apartados: #c3c561;
+  --fk-parte-apartados-fuerte: #444600;
+  --fk-parte-metas: #c9a6dd;
+  --fk-parte-metas-fuerte: #441476;
+  --fk-parte-inversion: #79c8b4;
+  --fk-parte-inversion-fuerte: #005859;
+  --fk-parte-tesoreria: #97b6fd;
+  --fk-parte-tesoreria-fuerte: #0e34b9;
+  --fk-parte-movimientos: #c9b086;
+  --fk-parte-movimientos-fuerte: #4d2800;
+  --fk-parte-personales: #f8b4f8;
+  --fk-parte-personales-fuerte: #93207f;
+  --fk-parte-agenda: #dce0ff;
+  --fk-parte-agenda-fuerte: #665cd0;
+  --fk-parte-analisis: #b6c1d1;
+  --fk-parte-analisis-fuerte: #2a364b;
+  --fk-parte-config: #e4d8bb;
+  --fk-parte-config-fuerte: #64635e;
+  --fk-parte-sobre: #ffffff;
 
   /* ── TEXTO ───────────────────────────────────────────────── */
   /* Contra base, surface y elevated: primario 15,5 / 16,7 / 14,4;

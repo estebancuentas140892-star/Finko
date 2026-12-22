@@ -63,9 +63,29 @@
 
 ---
 
-## Navegación v2: menú "Más" como hoja agrupada (NAV2.1, ADR 040) + capa global (DIS.6)
+## Ubicarse en el teléfono: Más, la lupa y el color de cada parte
 
-- **Objetivo**          : el menú "Más" del bottom nav móvil pasa de modal centrado con 7 tarjetas planas (ADR 024 D5) a hoja inferior agrupada: "Gestión del dinero" (Deudas, Mis cuentas, Movimientos, Me deben, Límites de gasto, Análisis), "Ahorros" (Fondo de emergencia, Metas, Apartados, Inversión) y fila final Ajustes + botón de tema. Tiles horizontales con teja de icono teñida por dominio; el tile de la sección activa se resalta con su tinte y borde. Séptima pantalla de la familia visual v2.
+- **Objetivo**          : que cualquiera encuentre cada parte tocando o escribiendo ([ADR 272](../DECISIONS/272-un-color-para-cada-parte.md) y [273](../DECISIONS/273-ubicarse-mas-y-buscar.md)).
+- **Estado actual**     : Más es la sección `#mas`, solo bajo 1024px. Las secciones por dentro conservan sus colores de dominio hasta su rediseño.
+- **Verificado contra** : SW v1042 (2026-12-22).
+
+| Pieza | Archivo | Ancla |
+|---|---|---|
+| Nombre, para qué, ícono y palabras de cada parte | `modules/infra/partes.js` | `PARTES`, `parte()` |
+| Las líneas por nivel y las figuras | `modules/ui/menu-mas.js` | `lineasMas()` (pura), `htmlMas()`, `_FIGURA` |
+| Entender lo que se escribe | `modules/infra/buscar.js` | `partesDe()`, `pagosDe()`, `movimientosDe()`, `valorDicho()` |
+| El diálogo de buscar | `modules/ui/buscar.js`, `index.html` | `#modal-buscar`, acción `buscar-abrir` |
+| Guardar una copia | `modules/ui/copia.js`, `modules/dominio/config/index.js` | `#modal-copia`, `guardarCopia()` |
+| Colores | `styles/tokens.css`, `styles/themes.css`, `styles/ubicarse.css` | `--fk-parte-<id>`, `-fuerte`; `[data-parte]` |
+| El encabezado común | `styles/ubicarse.css`, `index.html` | `.section__lupa`, `.section__tema` |
+
+**Riesgos**: una sección nueva del teléfono se suma a `PARTES`, a los tokens de los dos temas y a la regla `[data-parte]` (lo vigila `tokens-partes.test.js`). El "+" del encabezado se oculta con CSS pero sigue en el DOM: el botón central lo pulsa. Buscar tiene que enfocar el campo dentro del mismo toque o en iPhone no abre el teclado. El ojo de Más, mientras no se toque, sigue al de cada sección (`_PADRE`).
+
+---
+
+## Navegación v2: barra inferior y capa global (NAV2.1, ADR 040, DIS.6)
+
+- **Objetivo**          : la barra inferior, el botón central y la capa global del teléfono. La hoja agrupada de Más del ADR 040 pasó a ser la pantalla de arriba (ADR 273).
 - **Estado actual**     : **iniciativa COMPLETA el 2026-07-14** (las 3 rebanadas el mismo día). NAV2.1a: hoja agrupada + tejas + tile activo + toggle de tema. NAV2.1b: marca "F" con degradado de acento reemplaza el 💚 del sidebar y el grupo de uso diario pierde el rótulo visible "Diario" (conserva `aria-label="Uso diario"`). NAV2.1c: el botón central "Registrar" pasa de círculo 46px a pastilla 50x38 con el degradado de acento, y el indicador activo del bottom nav pasa de 44% a 22px fijos. Badges de notificación diferidos (ADR 040 D6, decisión de producto pendiente de Esteban). **DIS.6 (2026-07-26)** cierra la auditoría de diseño de la capa global: el botón "Más" **nombra** la sección donde estás, Movimientos gana entrada propia, el wizard de bienvenida deja de ser la única pantalla sin CSS y su hero pasa del 💚 a la marca "F", la marca entra a Inicio y suben a 44px el cierre de la hoja y las pestañas del hub. **La ficha 01 de la auditoría móvil (2026-08-15, [ADR 069](../DECISIONS/069-bloque-gastos-en-la-barra-movil.md)) revierte ese C3**: el botón vuelve a llamarse siempre "Más" y quien dice el lugar es el encabezado de sección (R33). En la misma ficha la hoja pasa a dos grupos ("Consultar": Calendario, Movimientos, Análisis; "Tu dinero": Mis cuentas, Me deben) y "Gastos" pasa de sección a bloque con tres lentes.
 - **Verificado contra** : commit de la ficha 01 de la auditoría móvil (2026-08-15).
 
@@ -73,14 +93,9 @@
 
 | Pieza | Archivo | Ancla | Línea |
 |---|---|---|---|
-| Markup de la hoja (grupos, tiles, tema) | `index.html` | `#modal-mas`, `.mas-sheet`, `.mas-tile` | ~1290 |
 | Presentación de hoja inferior (reutilizable) | `styles/modals.css` | `.modal-overlay--sheet`, `.modal--sheet` | ~207 |
-| Tiles con teja por dominio + estado activo | `styles/modals.css` | `.mas-tile`, `.mas-tile__teja`, `.mas-tile.active` | ~270 |
-| Botón de tema de la hoja | `styles/modals.css` + `index.html` | `.mas-sheet__theme` (acción `theme-toggle`) | ~330 |
-| Marcado del tile activo, y despliegue del sub-nivel de Ahorro en escritorio (INT.1b/AH.7a; desde DSK.10b también por ancho) | `modules/ui/shell.js` | `markActiveNav()` (selector `.nav-item, .mas-tile`), `GRUPO_AHORRO`, `_syncSubnavAhorro()` | ~85 |
+| Marcado del tile activo, y despliegue del sub-nivel de Ahorro en escritorio (INT.1b/AH.7a; desde DSK.10b también por ancho) | `modules/ui/shell.js` | `markActiveNav()` (selector `.nav-item`), `GRUPO_AHORRO`, `_syncSubnavAhorro()` | ~85 |
 | Sincronización de TODOS los toggles de tema | `modules/ui/shell.js` | `_syncThemeButton()` (`querySelectorAll`, swap `#i-moon`/`#i-sun`) | ~58 |
-| Cierre al navegar (el botón de tema NO cierra) | `modules/ui/menu-mas.js` | `initMenuMas()` (click en `a[href]`) | ~20 |
-| Línea de estado por destino ([ADR 108](../DECISIONS/108-mas-dice-como-esta-cada-destino.md)); sin datos, para qué sirve (ORI.1e) | `modules/ui/menu-mas.js` | `estadosMas()`, `sincronizarEstadosMas()`, `PROPOSITO_MAS`, `.mas-tile__estado` | |
 | Resaltado del botón "Más" por sección | `modules/ui/shell.js` | `MAS_SECTIONS` (6 secciones; AH.7a sacó el grupo Ahorro y sumó Agenda, la ficha 01 sacó Deudas y Límites) | ~13 |
 | Franja de lentes del bloque Gastos (ficha 01) | `modules/ui/bloque-gastos.js` + `index.html` | `LENTES_BLOQUE_GASTOS`, `initBloqueGastos()`, slots `#tabs-gast`/`#tabs-compromisos`/`#tabs-presupuesto` | ~28 |
 | Barra de lentes, una receta para Gastos y Ahorro ([ADR 104](../DECISIONS/104-una-sola-barra-para-ir-de-lado.md), solo bajo 1024px) | `styles/responsive.css` (bloque MV2) | `.bloque-tabs`, `.bloque-tabs__tab`, `.bloque-tabs__badge--punto` | |
@@ -93,14 +108,12 @@
 | Isotipo en el perfil de Inicio (DIS.6/C4; ADR 103) | `styles/components/domain.css` + `index.html` | `.perfil-inicio__marca` | ~870 |
 | Zonas táctiles de 44px de la capa (DIS.6/C5) | `styles/modals.css` | `.modal__close.mas-sheet__close` | ~242 (la mitad de `.hub-tabs__tab` se fue con DIS.18) |
 
-**Dependencias y relaciones**: los tiles heredan `--fk-nav-text` del mapeo global `[data-section]` de `layout.css` (IV.2a): cero mapeo nuevo. Las clases `.menu-mas__*` NO se tocaron: siguen siendo el launcher vertical de la hoja "Registrar" (NAV.A2) y de los accesos de Inicio (IN.4a). `.modal-overlay--sheet`/`.modal--sheet` nacen reutilizables para futuros sheets.
+**Dependencias y relaciones**: `.menu-mas__*` es el lanzador vertical de la hoja "Registrar" (NAV.A2), no de Más. `.modal-overlay--sheet`/`.modal--sheet` son la hoja común.
 
 **Riesgos**:
 
 - **El bloque "MODAL EN MÓVIL: BOTTOM SHEET" de `modals.css` (≤480px) ya convertía TODOS los modales en hoja**: a ese ancho sus reglas (max-width 100%, translateY(100%) de entrada) pisan por orden a las de `.modal--sheet` en empate de especificidad, lo cual es deseado (full width y slide completo en teléfonos). Las reglas propias de `.modal--sheet` gobiernan de 481px hacia arriba. Si se ajusta una, revisar la otra.
-- **El tinte del tile activo lleva texto en `--fk-text-primary`**, no el `-text` del dominio: sin riesgo AA por diseño (el color es decorativo). Si algún día el label activo se tiñe con el dominio, medir contraste contra el tinte (regla del 6% del bloque de abajo).
 - `_syncThemeButton` sincroniza por `querySelectorAll`: cualquier toggle futuro debe ser checkbox o botón con `<use>` interno para que el swap de glifo funcione.
-- **La hoja "Más" tiene techo y puerta desde la ficha 03** ([ADR 069](../DECISIONS/069-bloque-gastos-en-la-barra-movil.md) D6). **R83:** no scrollea; el techo son 444 px, **un solo número para los cuatro anchos** (60 % de 740, el alto útil más corto de los dispositivos de referencia). Desde MV2.21 mide 435 px a todo ancho: no cabe otra fila. Lo vigila un E2E en `hub-ahorros.test.js`. **R84:** una función entra solo si cumple las cuatro condiciones (no cuesta dinero descuidarla, no hace falta para "¿cómo estoy?", hay una pregunta que el usuario se hace en voz alta, y cabe bajo un rótulo que ya existe). Si falla alguna, no "va a Más": va al bloque que le corresponda o se queda en su contexto. Logros es el primer caso rechazado por esa puerta.
 - **Al sumar una sección al menú "Más" hay que tocar un solo sitio**: `MAS_SECTIONS` (resaltado). Desde la ficha 01 ([ADR 069](../DECISIONS/069-bloque-gastos-en-la-barra-movil.md) D5) el botón ya no cambia de nombre ni de ícono, así que `SECCION_NAV` y `_rotularMas()` dejaron de existir.
 - **La franja del bloque Gastos repite tres enlaces por lente**: `[href="#gast"]`, `[href="#compromisos"]` y `[href="#presupuesto"]` dejaron de ser únicos en el DOM. Todo selector nuevo declara su contexto (`.nav-item[...]` o `.bloque-tabs__tab[...]`), igual que el ADR 065 obligó a hacer con `#ahorro`.
 - **La franja se inyecta antes que el router** (`bootstrap.js`): `markActiveNav` corre en la primera pasada de `initRouter` y necesita las pestañas ya en el DOM para marcar la activa. Mover esa llamada más abajo deja la portada sin pestaña encendida hasta la primera navegación.
@@ -169,7 +182,6 @@
 | `.cat-teja` con color de texto correcto (`-text`) | `styles/components/atoms.css` | `.cat-teja`, `[data-dom="X"]` | ~221 |
 | Iconos del launcher `.menu-mas__*` con color correcto (`-text`; desde NAV2.1a lo usan Registrar y accesos de Inicio, ya no el menú "Más") | `styles/modals.css` | `.menu-mas__item[data-section="X"] .icon` | ~144 |
 | Markup de los 11 encabezados con teja | `index.html` | `.section__title-group` + `.section__icon` por sección | ~490-777 |
-| Tejas de la hoja "Más" con `data-section` | `index.html` | `.mas-tile[data-section="X"]` | ~1370-1400 |
 | Iconos/textos de Análisis (fondo, inversión) con `-text` (IV.2d) | `styles/components/analysis.css` | `.fondo-hero__icon`, `.fondo-hero__sub--ok`, `.fondo-hero__banner`, `.ahorro-habito__compromiso strong`, `.inversion-hero__icon`, `.inversion-hero__tipo-pct`, `.inversion-item__tipo` | ~604-885 |
 | Iconos del tile de Registrar con `-text` (IV.2d) | `styles/modals.css` | `.registrar__tile[data-kind="X"] .icon` | ~220 |
 | Título de nudge alto con `-text` (IV.2d) | `styles/components/nudges.css` | `.nudge-high .nudge__title` | ~91 |

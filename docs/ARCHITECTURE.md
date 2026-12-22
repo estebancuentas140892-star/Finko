@@ -76,7 +76,8 @@ Utilidades transversales sin dependencias de dominio.
 | `bolsas.js` | El plan de aportes de una bolsa con fecha: `diasHastaFecha`, `planDeReferencia`, `estadoDeBolsa`. Lo lee Apartados (ARQ.1) |
 | `portafolio.js` | Lo invertido, su proyección al vencimiento y la geometría del gráfico de dos columnas: de `esProyectable` a `columnasPortafolio`. Lo lee Inversión |
 | `taxonomia.js` | La estructura de dos niveles, una sola vez ([ADR 064](DECISIONS/064-estructura-de-dos-niveles.md)): `hijosDeCategoria`, `hijoPorId`, `categoriasConHijos`. Recibe el catálogo por parámetro |
-| `csv.js` | Parser/serializador CSV para importar/exportar gastos |
+| `partes.js`, `buscar.js`, `ejemplos.js` | Las partes de Finko, sus palabras y buscar en ellas (ADR 273) |
+| `csv.js` | CSV para importar/exportar gastos |
 | `notificaciones.js` | Web Notifications API para recordatorios |
 | `fuentes.js` | La única puerta a datos externos ([ADR 223](DECISIONS/223-integraciones-por-una-sola-puerta.md)): `pedirFuente()` con interruptor, tope, pausa y tiempo límite. Ninguna pantalla llama a `fetch` de un tercero |
 | `indicadores.js` | Los valores que cambian con el tiempo, al día ([ADR 224](DECISIONS/224-valores-al-dia.md)): `actualizarIndicadores()` al abrir (hoy, la TRM por `cotizaciones.js`) y `dolarHoy()` para leer. |
@@ -113,7 +114,7 @@ Bootstrap y orquestación de la interfaz.
 | `onboarding.js` | Primer uso (`!S.onboarded`) |
 | `proposito.js` | Banner de "propósito de sección" (qué resuelve cada sección), patrón de [ADR 016](DECISIONS/016-banner-proposito-de-seccion.md). Desde la revisión del ADR ya no colapsa: es divulgación progresiva, sin acciones de colapsar/expandir |
 | `comparador.js` | Columnas comparables de varias bolsas contra la marca de su plan: `htmlComparador()` + `pieComparador()`. Puro, sin DOM. Lo usa la lista de Apartados |
-| `menu-mas.js` | Menú "Más" (secciones que no caben en la bottom nav móvil) |
+| `menu-mas.js`, `buscar.js`, `copia.js` | Más, buscar y guardar copia en el teléfono (ADR 273) |
 | `bloque-gastos.js` | Franja de lentes del bloque Gastos en móvil ([ADR 069](DECISIONS/069-bloque-gastos-en-la-barra-movil.md)): inyecta las pestañas "Lo que gastaste" / "Por pagar" / "Límites" en las tres secciones y pinta su estado. Navegación por hash, sin contenedor de estado nuevo |
 | `bloque-ahorro.js` | Barra de lentes de Ahorro en móvil (ADR 104): la de Gastos, en las cuatro secciones; sin casa es la única forma de recorrer el bloque (ADR 125). Orden: `MODALIDADES_AHORRO` |
 | `install-prompt.js` | Prompt de instalación de la PWA (`beforeinstallprompt`) |
@@ -331,7 +332,7 @@ document.addEventListener('click', e => {
 | `themes` | Modo oscuro (default) y claro (`body.light-theme`) |
 | `a11y` | `prefers-reduced-motion`, alto contraste, `forced-colors` |
 | `responsive` | Breakpoints: 1680px / 1440px / 1024px / 768px / 540px / 360px |
-| `inicio` | Inicio en el teléfono (`inicio.css`, ADR 270), primer uso (`primer-uso.css`, 271) |
+| `inicio` | Teléfono: `inicio.css` (ADR 270), `primer-uso.css` (271), `ubicarse.css` (273) |
 | `utils` | `.sr-only`, `.visually-hidden`, helpers de display |
 
 ### 8.1 Sistema de íconos SVG
@@ -460,7 +461,7 @@ El dashboard (`#dash`) no tiene carpeta propia: compone widgets de otros dominio
 
 ### 13.4 Índice de estilos por widget (`styles/components/`)
 
-Estos archivos **no están organizados por dominio**, sino por tipo de widget o patrón visual, y varios widgets se comparten entre secciones a propósito (evita duplicar CSS). Antes de buscar a ciegas, revisar esta tabla:
+Estos archivos **no están organizados por dominio**, sino por tipo de widget o patrón visual, y varios widgets se comparten entre secciones a propósito. Revisar esta tabla antes de buscar:
 
 | Archivo | Qué agrupa |
 |---|---|
@@ -476,7 +477,7 @@ Estos archivos **no están organizados por dominio**, sino por tipo de widget o 
 
 Las capas base llevan el nombre de su archivo: ver [`styles/main.css`](../styles/main.css) y la sección 8.
 
-**Nota:** `.calc-*` en `domain.css` (líneas 7-190) puede ser código muerto desde que se retiraron las Calculadoras (2026-06-07). Verificar antes de borrar.
+**Nota:** `.calc-*` en `domain.css` (líneas 7-190) puede ser código muerto (2026-06-07). Verificar antes de borrar.
 
 ### 13.5 Síntoma → dónde mirar
 
@@ -499,7 +500,7 @@ Las capas base llevan el nombre de su archivo: ver [`styles/main.css`](../styles
 
 ### 13.6 Cómo agregar un dominio nuevo
 
-1. Crear `modules/dominio/<nombre>/` con los 3 archivos del patrón estándar de la sección 2.4. Ver un dominio existente como referencia, ej. `gastos/`.
+1. Crear `modules/dominio/<nombre>/` con los 3 archivos del patrón estándar de la sección 2.4. Referencia: `gastos/`.
 2. Si la vista supera ~300 líneas, o si el dominio entero crece, aplicar el corte que describe la sección 2.4 (`views/` con barrel, o las tres capas por subsistema) y sumar los archivos nuevos al precache de `service-worker.js`.
 3. Estilos: los del dominio, en un bloque nuevo del archivo de `styles/components/` que mejor encaje (13.4); antes de un patrón nuevo, buscar si ya existe.
 4. Registrar el dominio en `ui/bootstrap.js` y la navegación en `index.html`.

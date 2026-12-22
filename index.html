@@ -383,13 +383,12 @@
               <span class="nav-item__label">Ahorro</span>
             </a>
 
-            <!-- Boton "Mas" solo visible en mobile (< 1024px). Abre el modal #modal-mas. -->
-            <button class="nav-item nav-item--mobile-only" type="button"
-                    data-action="modal-open" data-modal="modal-mas"
-                    aria-label="Mas opciones" aria-haspopup="dialog">
+            <!-- "Más" (ADR 273): una pantalla con tres grupos, solo bajo 1024px. -->
+            <a class="nav-item nav-item--mobile-only" href="#mas" data-section="mas"
+               aria-label="Más: tus cuentas, tus fechas y tus ajustes">
               <svg class="nav-item__icon icon" aria-hidden="true"><use href="#i-mas"/></svg>
               <span class="nav-item__label">Más</span>
-            </button>
+            </a>
 
           </div>
         </div>
@@ -655,7 +654,7 @@
                de perfil. render.js (updSaludo) lo llena. -->
           <div class="perfil-inicio__acciones">
             <button class="perfil-inicio__buscar" type="button"
-                    data-action="bloque-buscar" aria-label="Buscar en tus movimientos">
+                    data-action="buscar-abrir" aria-haspopup="dialog" aria-label="Buscar en Finko">
               <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
             </button>
             <button class="perfil-inicio__ojo" type="button"
@@ -1042,6 +1041,10 @@
                   aria-label="Para qué sirve esta pantalla">
             <svg class="icon" aria-hidden="true"><use href="#i-ayuda"/></svg>
           </button>
+          <button class="section__lupa" type="button" data-action="buscar-abrir"
+                  aria-haspopup="dialog" aria-label="Buscar en Finko">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          </button>
           <button class="section__ojo" type="button" data-action="bloque-saldo-visibilidad"
                   aria-pressed="false" aria-label="Ocultar tus saldos">
             <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>
@@ -1053,6 +1056,24 @@
         <div id="lista-movimientos">
           <!-- movimientos/view.js: renderMovimientosCompletos() -->
         </div>
+      </section>
+
+      <!-- MÁS (ADR 273): solo en el teléfono. ui/menu-mas.js pinta el panel. -->
+      <section class="section" id="sec-mas" tabindex="-1" aria-labelledby="title-mas">
+        <header class="section__header">
+          <div class="section__title-group">
+            <h1 class="section__title" id="title-mas">Más</h1>
+          </div>
+          <button class="section__tema" type="button" data-action="theme-toggle"
+                  aria-label="Cambiar entre tema oscuro y claro" aria-pressed="false">
+            <svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg>
+          </button>
+          <button class="section__ojo" type="button" data-action="bloque-saldo-visibilidad"
+                  aria-pressed="false" aria-label="Ocultar tus saldos">
+            <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>
+          </button>
+        </header>
+        <div id="panel-mas"></div>
       </section>
 
       <!-- GASTOS -->
@@ -1161,6 +1182,10 @@
                   aria-label="Para qué sirve esta pantalla">
             <svg class="icon" aria-hidden="true"><use href="#i-ayuda"/></svg>
           </button>
+          <button class="section__lupa" type="button" data-action="buscar-abrir"
+                  aria-haspopup="dialog" aria-label="Buscar en Finko">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          </button>
           <button class="section__ojo" type="button" data-action="bloque-saldo-visibilidad"
                   aria-pressed="false" aria-label="Ocultar tus saldos">
             <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>
@@ -1193,6 +1218,10 @@
           <button class="section__ayuda boton-ayuda" type="button" data-action="para-que-sirve"
                   aria-label="Para qué sirve esta pantalla">
             <svg class="icon" aria-hidden="true"><use href="#i-ayuda"/></svg>
+          </button>
+          <button class="section__lupa" type="button" data-action="buscar-abrir"
+                  aria-haspopup="dialog" aria-label="Buscar en Finko">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
           </button>
           <button class="section__ojo" type="button" data-action="bloque-saldo-visibilidad"
                   aria-pressed="false" aria-label="Ocultar tus saldos">
@@ -1235,6 +1264,10 @@
           <button class="section__ayuda boton-ayuda" type="button" data-action="para-que-sirve"
                   aria-label="Para qué sirve esta pantalla">
             <svg class="icon" aria-hidden="true"><use href="#i-ayuda"/></svg>
+          </button>
+          <button class="section__lupa" type="button" data-action="buscar-abrir"
+                  aria-haspopup="dialog" aria-label="Buscar en Finko">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
           </button>
           <button class="section__ojo" type="button" data-action="bloque-saldo-visibilidad"
                   aria-pressed="false" aria-label="Ocultar tus saldos">
@@ -1551,6 +1584,10 @@
                   aria-label="Para qué sirve esta pantalla">
             <svg class="icon" aria-hidden="true"><use href="#i-ayuda"/></svg>
           </button>
+          <button class="section__lupa" type="button" data-action="buscar-abrir"
+                  aria-haspopup="dialog" aria-label="Buscar en Finko">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          </button>
           <button class="section__ojo" type="button" data-action="bloque-saldo-visibilidad"
                   aria-pressed="false" aria-label="Ocultar tus saldos">
             <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>
@@ -1589,6 +1626,10 @@
               <p class="section__linea">Tu perfil, tus datos y cómo funciona Finko</p>
             </div>
           </div>
+          <button class="section__lupa" type="button" data-action="buscar-abrir"
+                  aria-haspopup="dialog" aria-label="Buscar en Finko">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          </button>
         </header>
         <div id="panel-config">
           <!-- Fase 12: config/view.js renderiza aquí -->
@@ -2508,104 +2549,48 @@
     </div>
   </div>
 
-  <div class="modal-overlay modal-overlay--sheet" id="modal-mas"
-       role="dialog" aria-modal="true"
-       aria-labelledby="modal-mas-title" aria-hidden="true">
-    <div class="modal modal--sheet mas-sheet">
-      <span class="mas-sheet__handle" aria-hidden="true"></span>
-      <h2 class="modal__title sr-only" id="modal-mas-title">Más opciones</h2>
-      <button class="modal__close mas-sheet__close" type="button"
-              data-action="modal-close" aria-label="Cerrar">
-        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
-      </button>
-      <div class="mas-sheet__body">
-
-        <!-- Dos rótulos que sí excluyen (ADR 069, hallazgo H7): "Gestión del
-             dinero" cubría las 15 secciones de una app de finanzas, así que
-             no reducía nada. "Consultar" son lentes de lectura; "Tu dinero",
-             lo que el usuario tiene o va a tener. Deudas y Límites ya no
-             están acá: pasaron a ser lentes del bloque Gastos.
-
-             Los rótulos además son la puerta de admisión (R84, ficha 03): una
-             función entra a "Más" solo si (1) descuidarla no cuesta dinero,
-             (2) no hace falta para responder "¿cómo estoy?", (3) existe una
-             pregunta que el usuario se hace en voz alta y (4) cabe bajo un
-             rótulo que ya existe. Crear un grupo para un solo elemento es la
-             forma elegante de reabrir el cajón: no se hace.
-
-             El orden es por alcance del pulgar: en una hoja anclada abajo, lo
-             más bajo es lo más fácil de tocar, así que "Tu dinero" va justo
-             encima del pie y "Consultar" arriba.
-
-             R83: la hoja no scrollea. Techo de 444 px, un solo número para
-             los cuatro anchos. Lo vigila un E2E.
-             ADR 108 (MV2.21): lista en vez de rejilla, con una línea por
-             destino que escribe ui/menu-mas.js al abrir la hoja (R74). -->
-        <span class="mas-sheet__group-label" id="mas-label-consultar">Consultar <span class="mas-sheet__group-nota">se llena solo</span></span>
-        <div class="mas-sheet__grid" role="group" aria-labelledby="mas-label-consultar">
-          <!-- Calendario baja de la barra inferior a este grupo (AH.7a, ADR
-               065 D2): se consulta, no se opera. -->
-          <a class="mas-tile" href="#agenda" data-section="agenda">
-            <span class="mas-tile__teja" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-agenda"/></svg></span>
-            <span class="mas-tile__label">Calendario</span>
-            <span class="mas-tile__estado" hidden></span>
-            <svg class="icon mas-tile__ir" aria-hidden="true"><use href="#i-chevron-right"/></svg>
-          </a>
-          <!-- Movimientos (DIS.6/C6, hallazgo H6, regla R32): era la única
-               sección sin entrada de navegación. Se llegaba solo con "Ver
-               todo" de Actividad reciente, un enlace que vive en una celda
-               que arranca [hidden] y solo se activa cuando ya hay
-               movimientos: quien registra su primer gasto y quiere el
-               historial completo no tenía por dónde. Reusa i-saldo (el
-               sprite no tiene un ícono propio). -->
-          <a class="mas-tile" href="#movimientos" data-section="movimientos">
-            <span class="mas-tile__teja" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-saldo"/></svg></span>
-            <span class="mas-tile__label">Movimientos</span>
-            <span class="mas-tile__estado" hidden></span>
-            <svg class="icon mas-tile__ir" aria-hidden="true"><use href="#i-chevron-right"/></svg>
-          </a>
-          <a class="mas-tile" href="#analisis" data-section="analisis">
-            <span class="mas-tile__teja" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-analisis"/></svg></span>
-            <span class="mas-tile__label">Análisis</span>
-            <span class="mas-tile__estado" hidden></span>
-            <svg class="icon mas-tile__ir" aria-hidden="true"><use href="#i-chevron-right"/></svg>
-          </a>
-        </div>
-
-        <!-- "Me deben" se queda fuera del bloque Gastos (ADR 069 D3): es el
-             único dinero que va a entrar, y meterlo obligaba a un nombre de
-             bloque que cubriera las dos direcciones. Acá vive junto a Mis
-             cuentas, que responde la misma pregunta: cuánto tengo o voy a
-             tener. Sigue a 2 toques, igual que dentro del bloque. -->
-        <span class="mas-sheet__group-label" id="mas-label-tu-dinero">Tu dinero <span class="mas-sheet__group-nota">aquí anotas</span></span>
-        <div class="mas-sheet__grid" role="group" aria-labelledby="mas-label-tu-dinero">
-          <a class="mas-tile" href="#tesoreria" data-section="tesoreria">
-            <span class="mas-tile__teja" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-cuentas"/></svg></span>
-            <span class="mas-tile__label">Mis cuentas</span>
-            <span class="mas-tile__estado" hidden></span>
-            <svg class="icon mas-tile__ir" aria-hidden="true"><use href="#i-chevron-right"/></svg>
-          </a>
-          <a class="mas-tile" href="#personales" data-section="personales">
-            <span class="mas-tile__teja" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-personales"/></svg></span>
-            <span class="mas-tile__label">Me deben</span>
-            <span class="mas-tile__estado" hidden></span>
-            <svg class="icon mas-tile__ir" aria-hidden="true"><use href="#i-chevron-right"/></svg>
-          </a>
-        </div>
-
-        <div class="mas-sheet__footer">
-          <a class="mas-tile mas-tile--full" href="#config" data-section="config">
-            <span class="mas-tile__teja" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-ajustes"/></svg></span>
-            <span class="mas-tile__label">Ajustes</span>
-            <span class="mas-tile__estado" hidden></span>
-            <svg class="icon mas-tile__ir" aria-hidden="true"><use href="#i-chevron-right"/></svg>
-          </a>
-          <button class="mas-sheet__theme" type="button" data-action="theme-toggle"
-                  aria-label="Cambiar entre tema oscuro y claro" aria-pressed="false">
-            <svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg>
+  <!-- BUSCAR EN FINKO (ADR 273): ocupa la pantalla del teléfono. Es un diálogo
+       y no una sección para que el teclado abra con el mismo toque: iPhone
+       solo lo permite si el foco llega dentro del toque. ui/buscar.js. -->
+  <div class="modal-overlay buscar" id="modal-buscar"
+       role="dialog" aria-modal="true" aria-labelledby="buscar-titulo" aria-hidden="true">
+    <div class="modal buscar__hoja">
+      <h2 class="sr-only" id="buscar-titulo">Buscar en Finko</h2>
+      <div class="buscar__barra">
+        <button class="boton-cab" type="button" data-action="modal-close" aria-label="Volver">
+          <svg class="icon buscar__atras" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+        </button>
+        <div class="buscar__campo">
+          <input type="text" id="buscar-campo" aria-label="Buscar en Finko" enterkeyhint="search"
+                 autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="80" />
+          <button class="buscar__borrar" type="button" data-action="buscar-borrar" aria-label="Borrar lo escrito" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
           </button>
         </div>
+      </div>
+      <p class="buscar__cuenta" id="buscar-cuenta" role="status"></p>
+      <div id="buscar-body"></div>
+    </div>
+  </div>
 
+  <!-- GUARDAR UNA COPIA (ADR 273): ui/copia.js. -->
+  <div class="modal-overlay modal-overlay--sheet" id="modal-copia"
+       role="dialog" aria-modal="true" aria-labelledby="copia-titulo" aria-hidden="true">
+    <div class="modal modal--sheet ini-hoja">
+      <button class="modal__close ini-hoja__cerrar" type="button" data-action="modal-close" aria-label="Cerrar">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+      <div class="ini-hoja__interior">
+        <div class="ini-hoja__cabeza">
+          <h2 class="ini-hoja__titulo" id="copia-titulo">Guardar una copia</h2>
+        </div>
+        <div class="ini-hoja__cuerpo">
+          <div id="copia-error" role="alert"></div>
+          <p class="ini-hoja__nota">Finko crea un archivo con todo lo que has anotado. Envíalo a tu correo o guárdalo en la nube, para tenerlo si cambias de celular.</p>
+        </div>
+        <div class="ini-hoja__pie">
+          <button type="button" class="ini-boton ini-boton--dinero" id="copia-crear" data-action="copia-crear">Crear la copia</button>
+        </div>
       </div>
     </div>
   </div>

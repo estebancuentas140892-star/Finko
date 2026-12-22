@@ -25,8 +25,8 @@ export const MASCARA = '$ ••••••';
 const _OTROS = Object.freeze({
   ingreso:  { href: '#tesoreria',  tono: 'entra',   signo: '+' },
   personal: { href: '#personales', tono: 'deben',   signo: '+' },
-  apartado: { href: '#apartados',  tono: 'guarda',  signo: '' },
-  fondo:    { href: '#fondo',      tono: 'guarda',  signo: '' },
+  apartado: { href: '#apartados',  tono: 'reserva', signo: '' },
+  fondo:    { href: '#fondo',      tono: 'fondo',   signo: '' },
 });
 
 const _claseNombre = (t) => `ini-nombre${traeEnlaceLargo(t) ? ' ini-nombre--enlace' : ''}`;
@@ -78,12 +78,14 @@ function _htmlAhora(p, { nivel, oculto, hoy }) {
 function _htmlProximo(p, { nivel, oculto, hoy, grande = false }) {
   const otro = _OTROS[p.tipo];
   const fecha = _dia(p.dias, hoy);
+  // Un color para cada parte (ADR 272): el fijo, cielo; la deuda, rosado.
+  const tono = otro?.tono ?? (String(p.tipo).startsWith('deuda') ? 'deuda' : '');
   const denso = nivel === 'avanzado';
   const signo = otro ? otro.signo : (denso ? '-' : '');
   const monto = oculto ? MASCARA : `${signo}${f(p.monto)}`;
   const dia = denso ? '' : `<span class="ini-dia"><span>${_semana(fecha)}</span><b>${fecha.getDate()}</b></span>`;
   const cuando = denso ? _mayuscula(`${_semana(fecha)} ${fecha.getDate()}`) : _cuando(p.dias);
-  const clase = `ini-pieza ini-proximo${grande ? ' ini-proximo--grande' : ''}${denso ? ' ini-proximo--denso' : ''}${otro ? ` ini-proximo--${otro.tono}` : ''}`;
+  const clase = `ini-pieza ini-proximo${grande ? ' ini-proximo--grande' : ''}${denso ? ' ini-proximo--denso' : ''}${tono ? ` ini-proximo--${tono}` : ''}`;
   const dentro = `${dia}
           <span class="ini-proximo__textos">
             <span class="${_claseNombre(p.descripcion)}" title="${esc(p.descripcion)}">${esc(p.descripcion || 'Pago')}</span>

@@ -41,8 +41,7 @@ export { miles, desdeMiles };
  *
  * B1/R13: la pila plana de diez tarjetas iguales pasa a cinco grupos
  * rotulados, con lo más usado arriba (los dos interruptores) y lo opcional
- * plegado abajo (impuestos). El rótulo de grupo copia la receta de
- * `.mas-sheet__group-label`, el patrón que la hoja "Más" ya usa.
+ * plegado abajo (impuestos).
  */
 export function renderPanelConfig() {
   const el = document.getElementById('panel-config');

@@ -68,6 +68,8 @@ import { initLogros } from '../dominio/logros/index.js';
 import { initAprende } from '../dominio/aprende/index.js';
 import { initNino } from '../dominio/nino/index.js';
 import { initMenuMas, precalentarMas } from './menu-mas.js';
+import { initBuscar } from './buscar.js';
+import { initCopia } from './copia.js';
 import { despertarOverlaysEnIdle } from './modales.js';
 import { initBloqueGastos } from './bloque-gastos.js';
 import { initBloqueAhorro } from './bloque-ahorro.js';
@@ -194,6 +196,8 @@ initOnboarding();
 // Finko?" y el adulto da su PIN ahí; sin niños, el candado de siempre.
 if (!initPerfiles()) initBloqueoAcceso();
 initMenuMas();
+initBuscar();
+initCopia();
 initRegistrar();
 initInstallPrompt();
 renderAll();

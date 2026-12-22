@@ -103,7 +103,7 @@ html[data-teclado] .pu__pie { padding-bottom: 8px; }
 .pu-monto input { box-sizing: border-box; flex: 1; width: 0; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; }
 .pu-monto input:focus-visible { outline: none; }
 .pu-monto:has(:focus-visible) { outline: 3px solid var(--fk-border-focus); outline-offset: 4px; border-radius: 4px; }
-.pu-monto input::placeholder { color: var(--fk-pz-dinero-2); opacity: 0.8; }
+:is(.pu-monto input, .pu-campo__texto)::placeholder { color: var(--fk-pz-dinero-2); opacity: 0.8; }
 
 .pu-suma:not([hidden]) { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; margin: 0; padding: 0 8px 6px; font-size: 1.0625rem; color: var(--fk-text-secondary); }
 .pu-suma > b { font-family: var(--fk-font-display); font-size: 1.375rem; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; color: var(--fk-text-primary); }

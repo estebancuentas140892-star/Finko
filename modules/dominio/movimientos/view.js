@@ -298,7 +298,7 @@ function _neto(movs) {
  * fijo o la deuda, con su nombre vigente ("Microsoft 365", no "Pago:
  * Microsoft 365"): la segunda línea ya dice que es un gasto fijo (S1, 7).
  */
-function _tituloMovimiento(m) {
+export function tituloMovimiento(m) {
   if (m.tipo === 'gasto' && m.compromisoId && (m.grupo === 'fijos' || m.grupo === 'deudas')) {
     const nombre = String(S.compromisos?.find(c => c.id === m.compromisoId)?.descripcion ?? '').trim();
     if (nombre) return nombre;
@@ -432,7 +432,7 @@ function _renderMovimientoItem(m) {
   const claseMonto = esIngreso ? 'list-item__amount--ingreso' : '';
   // ADR 106 D3: el ojo del encabezado también enmascara el historial (R20).
   const monto      = montosOcultos('movimientos') ? SALDO_MASCARA_CUENTA : f(m.monto);
-  const titulo     = _tituloMovimiento(m);
+  const titulo     = tituloMovimiento(m);
   const desc       = _esc(titulo);
   // La transferencia no lleva cuenta: su nombre ya dice de dónde a dónde.
   const cuenta     = m.tipo === 'transferencia' ? null : _nombreCuenta(m.cuentaId);

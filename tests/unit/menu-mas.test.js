@@ -1,188 +1,147 @@
 /**
- * menu-mas.test.js - la hoja "Más" dice cómo está cada destino (ADR 108).
+ * menu-mas.test.js - la pantalla "Más" (ADR 273).
  *
  * Cubre:
- * - estadosMas(): una línea por destino con la cifra que su sección ya
- *   calcula, sin línea cuando no hay datos y con la máscara del ojo (R20).
- * - sincronizarEstadosMas(): escribe la línea, la oculta sin datos y arma el
- *   nombre accesible de la fila.
- * - Ajustes: su línea es fija y dice qué guarda (ADR 108 D4).
+ * - lineasMas(): lo que dice cada parte por nivel, sin datos, con uno, con
+ *   muchos y con los montos ocultos.
+ * - lineaCopia(): cuándo se guardó la última copia.
+ * - htmlMas(): los tres grupos, los enlaces y lo que escribe la persona.
+ * - ejemploQueToca(): los ejemplos salen en orden.
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import { estadosMas, sincronizarEstadosMas, precalentarMas } from '../../modules/ui/menu-mas.js';
-import { EventBus } from '../../modules/core/state.js';
+import { lineasMas, lineaCopia, htmlMas, gastosDelMes, precalentarMas } from '../../modules/ui/menu-mas.js';
+import { ejemploQueToca } from '../../modules/infra/ejemplos.js';
+import { S } from '../../modules/core/state.js';
 
-const HOY = '2026-10-15';
+const HOY = '2026-12-22'; // martes
 
-const vacio = () => ({
-  config: {}, cuentas: [], gastos: [], compromisos: [], personales: [], ingresosPuntuales: [],
-  transferencias: [], ahorro: { aportes: [] }, metas: [], apartados: [], inversiones: [],
+const estado = (nivel = 'intermedio', x = {}) => ({
+  cuentas: [], gastos: [], compromisos: [], personales: [], ...x, config: { nivel, ...(x.config ?? {}) },
 });
+const cuenta = (id, nombre, saldo, banco = nombre) => ({ id, nombre, banco, tipo: nombre === 'Efectivo' ? 'Efectivo' : 'Ahorros', saldo, activa: true });
+const TRES = [cuenta('b', 'Nequi', 342_500), cuenta('a', 'Bancolombia', 2_870_000), cuenta('c', 'Efectivo', 95_000)];
+const gasto = (id, categoria, monto, fecha = '2026-12-19') => ({ id, categoria, descripcion: categoria, monto, fecha });
+const fijo = (id, descripcion, monto, diaPago) => ({ id, tipo: 'fijo', descripcion, monto, frecuencia: 'Mensual', diaPago, activo: true, fechaCreacion: '2026-12-10' });
+const prestamo = (id, persona, monto) => ({ id, persona, monto, pagado: 0, fecha: '2026-12-01', liquidado: false });
 
-describe('estadosMas()', () => {
-  it('sin datos no hay ninguna línea, salvo la de Ajustes, que es fija', () => {
-    expect(estadosMas(vacio(), HOY)).toEqual({
-      agenda: null, movimientos: null, analisis: null, tesoreria: null, personales: null,
-      config: { texto: 'Perfil, Familia, nube y datos' },
-    });
+describe('lineasMas()', () => {
+  it('sin datos, cada parte dice para qué sirve e invita a decir dónde está el dinero', () => {
+    const d = lineasMas(estado('principiante'), HOY);
+    expect(d.tesoreria.vacia).toBe('Dinos dónde está tu dinero y Finko lo suma.');
+    expect([d.movimientos, d.personales, d.agenda, d.analisis]).toEqual([
+      'Todo lo que entró y salió', 'Lo que prestaste y quién falta', 'Qué toca pagar y cuándo', 'En qué se va tu dinero',
+    ]);
+    expect(d.config).toBe('Nivel Principiante, avisos, familia y datos');
   });
 
-  it('Ajustes dice qué guarda, sin cifra y sin depender del ojo (ADR 108 D4)', () => {
-    const s = { ...vacio(), config: { ocultarSaldo: true } };
-    expect(estadosMas(s, HOY).config).toEqual({ texto: 'Perfil, Familia, nube y datos' });
+  it('con una cuenta la nombra; con varias, cuántos bancos y si hay efectivo', () => {
+    expect(lineasMas(estado('principiante', { cuentas: [TRES[0]] }), HOY).tesoreria.cuales).toBe('En Nequi');
+    expect(lineasMas(estado('intermedio', { cuentas: TRES }), HOY).tesoreria).toMatchObject({ total: '$3.307.500', cuales: '2 bancos y efectivo' });
+    const nueve = Array.from({ length: 9 }, (_, i) => cuenta(`n${i}`, `Banco ${i}`, 1000));
+    expect(lineasMas(estado('intermedio', { cuentas: nueve }), HOY).tesoreria.cuales).toBe('9 cuentas');
   });
 
-  it('Mis cuentas: el total y cuántas cuentas activas', () => {
-    const s = { ...vacio(), cuentas: [
-      { id: 'c1', nombre: 'Nequi', saldo: 1_000_000, activa: true },
-      { id: 'c2', nombre: 'Bancolombia', saldo: 500_000, activa: true },
-      { id: 'c3', nombre: 'Vieja', saldo: 9_000, activa: false },
-    ] };
-    expect(estadosMas(s, HOY).tesoreria).toEqual({
-      texto: '$1.500.000 en 2', largo: 'tienes $1.500.000 en 2 cuentas',
-    });
+  it('Intermedio dice qué hay hoy', () => {
+    const d = lineasMas(estado('intermedio', {
+      gastos: [gasto('1', 'Mercado', 300_000), gasto('2', 'Transporte', 100_000), gasto('3', 'Mercado', 9, '2026-11-30')],
+      compromisos: [fijo('f', 'Arriendo', 1_350_000, 26)],
+      personales: [prestamo('p', 'Camilo', 150_000)],
+    }), HOY);
+    expect(d.movimientos).toBe('2 gastos este mes');
+    expect(d.analisis).toBe('Mercado es tu mayor gasto');
+    expect(d.agenda).toBe('El sábado toca Arriendo');
+    expect(d.personales).toBe('Camilo te debe $150.000');
+    expect(d.conPagos).toBe(4);
   });
 
-  it('el ojo enmascara los montos de Mis cuentas y Me deben (R20)', () => {
-    const s = { ...vacio(), config: { ocultarSaldo: true },
-      cuentas: [{ id: 'c1', nombre: 'Nequi', saldo: 1_000_000, activa: true }],
-      personales: [{ id: 'p1', persona: 'Ana', monto: 300_000, pagado: 100_000, fecha: '2026-09-01', liquidado: false }] };
-    const e = estadosMas(s, HOY);
-    expect(e.tesoreria.texto).not.toContain('1.000.000');
-    expect(e.personales.texto).not.toContain('200.000');
+  it('con muchos cuenta: pagos de la semana, vencidos y personas', () => {
+    const d = lineasMas(estado('intermedio', {
+      compromisos: [fijo('v', 'Cuota', 10, 18), fijo('a', 'Agua', 10, 24), fijo('b', 'Luz', 10, 26)],
+      personales: [prestamo('p', 'Camilo', 150_000), prestamo('q', 'Ana', 50_000), prestamo('r', 'Ana', 50_000)],
+    }), HOY);
+    expect(d.agenda).toBe('2 por pagar esta semana');
+    expect(d.vencidos).toBe(1);
+    expect(d.personales).toBe('2 personas te deben $250.000');
   });
 
-  it('Me deben: lo que falta cobrar', () => {
-    const s = { ...vacio(), personales: [{ id: 'p1', persona: 'Ana', monto: 300_000, pagado: 100_000, fecha: '2026-09-01', liquidado: false }] };
-    expect(estadosMas(s, HOY).personales).toEqual({ texto: '$200.000 por cobrar' });
+  it('Avanzado lleva las cifras', () => {
+    const d = lineasMas(estado('avanzado', {
+      cuentas: TRES,
+      gastos: [gasto('1', 'Mercado', 300_000), gasto('2', 'Transporte', 100_000)],
+      compromisos: [fijo('v', 'Cuota', 410_000, 18), fijo('f', 'Arriendo', 1_350_000, 26)],
+      personales: [prestamo('p', 'Camilo', 700_000)],
+    }), HOY);
+    expect(d.tesoreria.cuales).toBe('3 cuentas');
+    expect(d.tesoreria.reparto.replaceAll('\u00a0', ' ')).toBe('87 % en Bancolombia, 10 % en Nequi y 3 % en efectivo');
+    expect(d.movimientos).toBe('2 gastos, $18.182 al día');
+    expect(d.agenda).toBe('Salen $1.760.000 hasta el 31');
+    expect(d.analisis.replaceAll('\u00a0', ' ')).toBe('Mercado: 75 % de tus gastos');
+    expect(d.personales).toBe('Te deben $700.000');
   });
 
-  it('Calendario: los pagos de hoy a 7 días', () => {
-    const s = { ...vacio(), compromisos: [
-      { id: 'k1', descripcion: 'Arriendo', tipo: 'fijo', monto: 900_000, diaPago: 18, activo: true },
-      { id: 'k2', descripcion: 'Gimnasio', tipo: 'fijo', monto: 90_000, diaPago: 20, activo: true },
-      { id: 'k3', descripcion: 'Seguro', tipo: 'fijo', monto: 50_000, diaPago: 28, activo: true },
-    ] };
-    expect(estadosMas(s, HOY).agenda).toEqual({ texto: '2 pagos esta semana' });
+  it('los montos ocultos no salen en ninguna línea', () => {
+    const d = lineasMas(estado('avanzado', {
+      cuentas: TRES, gastos: [gasto('1', 'Mercado', 300_000)], compromisos: [fijo('f', 'Arriendo', 1_350_000, 26)],
+      personales: [prestamo('p', 'Camilo', 700_000)], config: { ocultarPorSeccion: { mas: true } },
+    }), HOY);
+    expect(JSON.stringify(d)).not.toMatch(/\$\d/);
+    expect(d.tesoreria.total).toBe('$ ••••••');
   });
 
-  it('Movimientos: el último, con su día', () => {
-    const s = { ...vacio(), gastos: [
-      { id: 'g1', monto: 20_000, categoria: 'Café', descripcion: 'Café', fecha: '2026-10-14' },
-      { id: 'g2', monto: 80_000, categoria: 'Mercado', descripcion: 'Mercado', fecha: '2026-10-02' },
-    ] };
-    expect(estadosMas(s, HOY).movimientos.texto).toMatch(/^Ayer: /);
-  });
-
-  it('Análisis: la salud de 100, en ámbar solo si la banda es crítica', () => {
-    const s = { ...vacio(), gastos: [{ id: 'g1', monto: 20_000, categoria: 'Café', fecha: '2026-10-14' }] };
-    const { analisis } = estadosMas(s, HOY);
-    expect(analisis.texto).toMatch(/^Salud \d+ de 100$/);
-    expect(typeof analisis.aviso).toBe('boolean');
-  });
-});
-
-describe('sincronizarEstadosMas()', () => {
-  beforeEach(() => {
-    document.body.innerHTML = `
-      <div id="modal-mas">
-        <a class="mas-tile" href="#tesoreria" data-section="tesoreria">
-          <span class="mas-tile__label">Mis cuentas</span>
-          <span class="mas-tile__estado" hidden></span>
-        </a>
-        <a class="mas-tile" href="#personales" data-section="personales">
-          <span class="mas-tile__label">Me deben</span>
-          <span class="mas-tile__estado" hidden></span>
-        </a>
-        <a class="mas-tile" href="#config" data-section="config">
-          <span class="mas-tile__label">Ajustes</span>
-        </a>
-      </div>`;
-  });
-
-  const linea = s => document.querySelector(`[data-section="${s}"] .mas-tile__estado`);
-  const fila = s => document.querySelector(`[data-section="${s}"]`);
-
-  it('escribe la línea y el nombre accesible completo', () => {
-    sincronizarEstadosMas({ tesoreria: { texto: '$1.500.000 en 2', largo: 'tienes $1.500.000 en 2 cuentas' }, personales: null });
-    expect(linea('tesoreria').textContent).toBe('$1.500.000 en 2');
-    expect(linea('tesoreria').hidden).toBe(false);
-    expect(fila('tesoreria').getAttribute('aria-label')).toBe('Mis cuentas, tienes $1.500.000 en 2 cuentas');
-  });
-
-  it('sin datos la línea dice para qué sirve y la fila se nombra con su texto (ORI.1e)', () => {
-    sincronizarEstadosMas({ tesoreria: null, personales: null });
-    expect(linea('personales').hidden).toBe(false);
-    expect(linea('personales').textContent).toBe('Dinero que prestaste y te van a devolver');
-    expect(linea('personales').classList.contains('mas-tile__estado--proposito')).toBe(true);
-    expect(fila('personales').hasAttribute('aria-label')).toBe(false);
-    expect(linea('tesoreria').textContent).toBe('Dónde está tu dinero y de dónde viene');
-  });
-
-  it('con datos vuelve la línea de estado, sin la marca de propósito (ORI.1e)', () => {
-    sincronizarEstadosMas({ tesoreria: null, personales: null });
-    sincronizarEstadosMas({ tesoreria: { texto: '$1.500.000 en 2', largo: 'tienes $1.500.000 en 2 cuentas' }, personales: null });
-    expect(linea('tesoreria').textContent).toBe('$1.500.000 en 2');
-    expect(linea('tesoreria').classList.contains('mas-tile__estado--proposito')).toBe(false);
-  });
-
-  it('un destino sin propósito y sin datos sigue sin línea', () => {
-    document.getElementById('modal-mas').insertAdjacentHTML('beforeend', `
-      <a class="mas-tile" href="#otro" data-section="otro">
-        <span class="mas-tile__label">Otro</span><span class="mas-tile__estado" hidden></span>
-      </a>`);
-    sincronizarEstadosMas({});
-    expect(linea('otro').hidden).toBe(true);
-  });
-
-  it('una línea que pide atención va en ámbar', () => {
-    document.getElementById('modal-mas').insertAdjacentHTML('beforeend', `
-      <a class="mas-tile" href="#analisis" data-section="analisis">
-        <span class="mas-tile__label">Análisis</span><span class="mas-tile__estado" hidden></span>
-      </a>`);
-    sincronizarEstadosMas({ analisis: { texto: 'Salud 37 de 100', aviso: true } });
-    expect(linea('analisis').classList.contains('mas-tile__estado--aviso')).toBe(true);
-  });
-
-  it('la fila de Ajustes muestra su línea y la incluye en su nombre (ADR 108 D4)', () => {
-    fila('config').insertAdjacentHTML('beforeend', '<span class="mas-tile__estado" hidden></span>');
-    sincronizarEstadosMas(estadosMas(vacio(), HOY));
-    expect(linea('config').textContent).toBe('Perfil, Familia, nube y datos');
-    expect(linea('config').hidden).toBe(false);
-    expect(fila('config').getAttribute('aria-label')).toBe('Ajustes, Perfil, Familia, nube y datos');
+  it('sin tocar el ojo de Más, no destapa lo que otra sección tapó', () => {
+    const d = lineasMas(estado('avanzado', { cuentas: TRES, personales: [prestamo('p', 'Camilo', 700_000)], config: { ocultarPorSeccion: { personales: true } } }), HOY);
+    expect(d.personales).toBe('Te deben $ ••••••');
+    expect(d.tesoreria.total).toBe('$3.307.500');
   });
 });
 
-// MV2.28: los dos cálculos que recorren el historial van memoizados y se
-// precalientan en idle; abrir "Más" no los paga en el toque.
-describe('estadosMas() memoizado (MV2.28)', () => {
-  const conGasto = () => ({ ...vacio(), gastos: [{ id: 'g1', fecha: HOY, monto: 20_000, descripcion: 'Mercado', categoria: 'alimentacion' }] });
+describe('gastosDelMes()', () => {
+  it('cuenta y suma solo el mes, y dice en qué más', () => {
+    expect(gastosDelMes([gasto('1', 'A', 5), gasto('2', 'B', 7), gasto('3', 'A', 4), gasto('4', 'B', 99, '2026-11-01')], '2026-12'))
+      .toEqual({ cuantos: 3, total: 16, mayor: { nombre: 'A', monto: 9 } });
+    expect(gastosDelMes(undefined, '2026-12').mayor).toBeNull();
+  });
+});
 
-  it('con los mismos datos devuelve las mismas líneas', () => {
-    const s = conGasto();
-    expect(estadosMas(s, HOY)).toEqual(estadosMas(s, HOY));
-    expect(estadosMas(s, HOY).movimientos.texto).toContain('Hoy');
+describe('lineaCopia()', () => {
+  it.each([
+    [null, 'Todavía no tienes ninguna', 'falta'],
+    [HOY, 'La última es de hoy', 'bien'],
+    ['2026-12-21', 'La última es de ayer', ''],
+    ['2026-12-10', 'La última es de hace 12 días', ''],
+  ])('%s', (iso, texto, estadoCopia) => {
+    expect(lineaCopia(iso, HOY)).toEqual({ texto, estado: estadoCopia });
+  });
+});
+
+describe('htmlMas()', () => {
+  beforeEach(() => { document.body.innerHTML = ''; });
+
+  it('tres grupos con nombre y todas las partes que viven en Más', () => {
+    document.body.innerHTML = htmlMas(lineasMas(estado('intermedio', { cuentas: TRES }), HOY));
+    expect([...document.querySelectorAll('h2')].map(h => h.textContent)).toEqual(['Tu dinero', 'Tus fechas y tu resumen', 'Tú y Finko']);
+    expect([...document.querySelectorAll('a')].map(a => a.getAttribute('href')))
+      .toEqual(['#tesoreria', '#movimientos', '#personales', '#agenda', '#analisis', '#config']);
+    expect(document.querySelector('[data-action="copia-abrir"]')).not.toBeNull();
+    expect(document.querySelector('[data-action="buscar-abrir"]')).not.toBeNull();
+    expect(document.querySelectorAll('.mas-cuentas__barra i')).toHaveLength(3);
   });
 
-  it('un cambio avisado por state:change recalcula, aunque el arreglo sea el mismo', () => {
-    const s = conGasto();
-    expect(estadosMas(s, HOY).movimientos.texto).toContain('Mercado');
-    s.gastos.push({ id: 'g2', fecha: '2026-10-16', monto: 5_000, descripcion: 'Bus', categoria: 'transporte' });
-    EventBus.emit('state:change', { section: 'gastos' });
-    expect(estadosMas(s, '2026-10-16').movimientos.texto).toContain('Bus');
+  it('lo que escribe la persona va como texto', () => {
+    document.body.innerHTML = htmlMas(lineasMas(estado('intermedio', { personales: [prestamo('p', '<img src=x>', 10)], compromisos: [fijo('f', '<b>x</b>', 10, 26)] }), HOY));
+    expect(document.querySelector('img, .mas-parte b')).toBeNull();
   });
+});
 
-  it('otro arreglo de gastos recalcula sin evento', () => {
-    const s = conGasto();
-    estadosMas(s, HOY);
-    const otro = { ...s, gastos: [{ id: 'g3', fecha: HOY, monto: 9_000, descripcion: 'Pan', categoria: 'alimentacion' }] };
-    expect(estadosMas(otro, HOY).movimientos.texto).toContain('Pan');
+describe('ejemploQueToca()', () => {
+  it('sale en orden y vuelve al primero', () => {
+    S.config = { ...S.config, ejemplos: {} };
+    const lista = ['uno', 'dos'];
+    expect([1, 2, 3].map(() => ejemploQueToca('caja', lista))).toEqual(['Ejemplo: uno', 'Ejemplo: dos', 'Ejemplo: uno']);
   });
+});
 
-  it('precalentarMas() no toca el DOM ni lanza', () => {
-    const antes = document.body.innerHTML;
-    expect(() => precalentarMas()).not.toThrow();
-    expect(document.body.innerHTML).toBe(antes);
-  });
+it('precalentarMas() no falla sin pantalla', () => {
+  expect(() => precalentarMas()).not.toThrow();
 });

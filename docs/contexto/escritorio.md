@@ -38,7 +38,7 @@
 | Ancho de contenido y su centrado (INT.1a, D7, regla R77) | `styles/layout.css` | `.section { max-width: var(--fk-content-max); margin-inline: auto }` |
 | Tope de ancho (único consumidor: `.section`) | `styles/tokens.css` | `--fk-content-max: 1440px` |
 | Entrada de Movimientos en el sidebar (INT.1a, D6; movida de grupo por DSK.10b) | `index.html` | `.nav-item--no-mobile` con `href="#movimientos"`, grupo `nav-label-diario` |
-| Entrada de Movimientos en móvil (sin cambios desde DIS.6/C6) | `index.html` | `.mas-tile` con `href="#movimientos"` |
+| Entrada de Movimientos en móvil (sin cambios desde DIS.6/C6) | `index.html` | `.mas-parte` con `href="#movimientos"`, en `ui/menu-mas.js` |
 | Sub-nivel de las 4 hijas de Ahorro (INT.1b, D6) | `index.html` | `.nav-subnav#nav-subnav-ahorro`, `[hidden]` por defecto |
 | Despliegue del sub-nivel según el hash activo (INT.1b) | ver [`sistema-visual.md`](sistema-visual.md), dueño único de las anclas de navegación de `ui/shell.js` | `markActiveNav()`, `GRUPO_AHORRO` |
 | Indentación y borde del sub-nivel (INT.1b) | `styles/layout.css` | `.nav-subnav`, `.nav-item--sub` |

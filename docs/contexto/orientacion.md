@@ -82,7 +82,7 @@
 | Movimientos (con su puente a Mis cuentas) | `modules/dominio/movimientos/view.js` | `_vacioTelefono()` (`.mov-vacio--telefono`) |
 | Calendario, la semana de hoy | `modules/dominio/agenda/telefono.js` | `_htmlVacio()`, `_htmlSemanaVacia()` (`.cal-mes--semana`) |
 | Análisis | `modules/dominio/analisis/telefono.js` | `_htmlNuncaGastos()` (pose `grafica`), `_htmlSinGastos()` |
-| Para qué sirve cada destino de Más | `modules/ui/menu-mas.js`, `index.html` | `PROPOSITO_MAS`, `sincronizarEstadosMas()`; `.mas-sheet__group-nota` |
+| Para qué sirve cada parte: Más y el buscador ([ADR 273](../DECISIONS/273-ubicarse-mas-y-buscar.md)) | `modules/infra/partes.js`, `modules/ui/menu-mas.js`, `modules/ui/buscar.js` | `PARTES` (`para`), `lineasMas()`, `htmlFichas()` |
 | Deudas y Fijos con la letra grande (ORI.1g) | `styles/identidad.css` | contenedores `deudasv` (16.5em y 14.5em) y `fijos` (19em y 15em) |
 | Las poses de cada lugar y sus interinas | `modules/infra/ilustraciones.js` | `POSE_TINO_INTERINA` (`anota`, `separa`, `factura`, `ataja` y las de ORI.1b a 1e) |
 | Estilos | `styles/identidad.css` | `.vacio-corto*`, contenedor `vacio` |

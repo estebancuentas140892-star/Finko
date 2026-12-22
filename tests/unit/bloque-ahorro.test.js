@@ -147,7 +147,7 @@ describe('la celda vigente la marca markActiveNav()', () => {
   beforeEach(() => {
     document.body.innerHTML = `
       <a class="nav-item" data-section="gast"></a>
-      <button class="nav-item" data-modal="modal-mas"></button>
+      <button class="nav-item" data-section="mas"></button>
       ${htmlBarraBloqueAhorro()}`;
   });
 

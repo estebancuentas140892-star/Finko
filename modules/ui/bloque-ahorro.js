@@ -106,6 +106,8 @@ export function htmlBloqueAhorro() {
         <span class="cat-teja bloque-ahorro__teja" data-dom="ahorro" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-ahorro"/></svg></span>
         <p class="bloque-ahorro__titulo">Ahorro</p>
         ${htmlBotonAyuda('bloque-ahorro__ayuda')}
+        <button type="button" class="bloque-ahorro__lupa" data-action="buscar-abrir"
+                aria-haspopup="dialog" aria-label="Buscar en Finko"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
         <button type="button" class="bloque-ahorro__ojo" data-action="bloque-saldo-visibilidad"
                 aria-pressed="false" aria-label="Ocultar tus saldos"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button>
       </div>

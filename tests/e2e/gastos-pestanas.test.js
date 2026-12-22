@@ -566,10 +566,10 @@ test.describe('Cada lugar con una función (GAS.10a; GAS.13d, ADR 188 D4)', () =
     await expect(ojo).toHaveAttribute('aria-pressed', 'true');
     await ojo.click();
 
-    // La lupa: Movimientos con Gastos marcado y el foco en la búsqueda.
+    // ADR 273 D4: la lupa abre "Buscar en Finko" con el foco en el campo.
     await page.locator('#tabs-gast .bloque-gastos__lupa').click();
-    await expect(page).toHaveURL(/#movimientos/);
-    await expect(page.locator('#movimientos-buscar')).toBeFocused();
+    await expect(page.locator('#modal-buscar[data-open]')).toHaveCount(1);
+    await expect(page.locator('#buscar-campo')).toBeFocused();
   });
 });
 

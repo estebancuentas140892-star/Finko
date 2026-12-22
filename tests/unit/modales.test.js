@@ -204,7 +204,7 @@ describe('despertarOverlay() (PERF.16)', () => {
 
 describe('despertarOverlaysEnIdle() (PERF.16)', () => {
   it('despierta solo las hojas más usadas, de a una por turno de idle', () => {
-    document.body.innerHTML = ['modal-registrar', 'modal-mas', 'modal-gasto', 'modal-apartado']
+    document.body.innerHTML = ['modal-registrar', 'modal-buscar', 'modal-gasto', 'modal-apartado']
       .map((id) => `<div class="modal-overlay" id="${id}"><div class="modal"></div></div>`).join('');
     const raf = globalThis.requestAnimationFrame;
     globalThis.requestAnimationFrame = (fn) => fn();
@@ -216,7 +216,7 @@ describe('despertarOverlaysEnIdle() (PERF.16)', () => {
       turnos.shift()();
       expect(vivos()).toEqual(['modal-registrar']);
       while (turnos.length) turnos.shift()();
-      expect(vivos()).toEqual(['modal-registrar', 'modal-mas', 'modal-gasto']);
+      expect(vivos()).toEqual(['modal-registrar', 'modal-buscar', 'modal-gasto']);
     } finally {
       globalThis.requestAnimationFrame = raf;
     }

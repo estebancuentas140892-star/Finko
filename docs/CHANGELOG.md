@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(navegacion): UBI.1, Más en tres grupos, buscar en todo Finko y un color por parte · 2026-12-22
+
+[ADR 272](DECISIONS/272-un-color-para-cada-parte.md) y [273](DECISIONS/273-ubicarse-mas-y-buscar.md); ficha [`contexto/sistema-visual.md`](contexto/sistema-visual.md). SW v1042. Solo el teléfono.
+
+- Más pasa de hoja a sección (`#mas`): Atrás vuelve a ella y en el computador lleva a Inicio.
+- Cada línea de Más respeta el ojo de su propia sección hasta que se toque el de Más.
+- El buscador entiende palabras de la calle ("tope", "le debo") y montos ("más de 100 mil"), sin internet. También trae fijos, deudas y personas, que el lienzo no pedía.
+- El "+" de los encabezados se oculta con CSS y no se borra: el botón central de la barra lo usa.
+- Las pruebas de la hoja Más, de la lupa que iba a Movimientos y del "+" del encabezado se reescribieron: esas piezas ya no existen.
+
 ### feat(primer-uso): INI.10, tu nombre y dónde está tu dinero · 2026-12-22
 
 [ADR 271](DECISIONS/271-primer-uso-nombre-y-donde-esta-tu-dinero.md); ficha [`contexto/inicio.md`](contexto/inicio.md). SW v1041.

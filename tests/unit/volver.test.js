@@ -72,7 +72,7 @@ describe('htmlVolverContexto()', () => {
   });
 
   it('la navegación principal incluye la barra, el menú Más y las franjas de los bloques', () => {
-    for (const sel of ['#sidebar', '#modal-mas', '.bloque-tabs']) {
+    for (const sel of ['#sidebar', '#sec-mas', '.bloque-tabs']) {
       expect(RAIZ_NAVEGACION).toContain(sel);
     }
   });

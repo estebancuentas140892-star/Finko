@@ -28,7 +28,7 @@
 | Filtros en una fila, solo móvil ([ADR 105](../DECISIONS/105-movimientos-los-filtros-en-una-fila.md)): tipos plegados, chip "Fechas" y "Solo …" | `view.js`, `index.js`, `styles/responsive.css` (bloque MV2) | `_tiposAbiertos`, `alternarTiposMovimientos()`, `.movimientos-filtros__fechas-chip`, `_alternarFechas()`, `.movimientos-filtros__resumen` | |
 | Filtro por cuenta y su pastilla (ficha 15, ADR 089 D3) | `modules/dominio/movimientos/view.js` | `setFiltroCuenta()`, `_categoriaHtml()` | |
 | Predicado de cuenta, con la transferencia contando doble (ADR 089 D3) | `modules/dominio/movimientos/logic.js` | `filtrarMovimientos()`, `esDeLaCuenta` | |
-| Llegada prefiltrada por dominio o por cuenta (ADR 089 D3) | `modules/dominio/movimientos/index.js` | `_verPrefiltrado()`, evento `movimientos:ver` | |
+| Llegada prefiltrada por dominio, por cuenta o por texto (ADR 089 D3; ADR 273 D4) | `modules/dominio/movimientos/index.js` | `_verPrefiltrado()`, evento `movimientos:ver` | |
 | Salida al historial desde Gastos (ADR 089 D3) | `modules/dominio/gastos/view.js` e `index.js` | `_renderSalidaHistorial()`, accion `gastos-ver-historial` | |
 | Salida al historial desde una cuenta (ADR 089 D3) | `modules/dominio/tesoreria/` | `views/cuentas.js` y `acciones/cuentas.js`, accion `cuenta-ver-movimientos` | |
 | Normalización por fuente | `modules/dominio/movimientos/logic.js` | `movimientosDesdeGastos()`, `movimientosDesdeIngresosPuntuales()`, `movimientosDesdeAportes()`, `movimientosDesdeTransferencias()` | ~60, ~81, ~104, ~131 |
