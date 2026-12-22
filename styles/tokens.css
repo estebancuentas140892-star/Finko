@@ -286,7 +286,8 @@
   --fk-pz-suave:         #2c3633;   /* el botón de apoyo */
   --fk-pz-efectivo:      #15803d;   /* la teja del efectivo */
   --fk-pz-limite:        #f3b740;
-  --fk-pz-limite-paso:   #ff8a93;
+  --fk-pz-limite-paso:   #ffe08a;   /* pasado: ámbar; el rojo es de lo vencido */
+  --fk-pz-aviso-rojo:    #ff8a93;   /* el ícono de lo vencido, sobre la página */
 
   /* ── UN COLOR PARA CADA PARTE (ADR 272) ─────────────────────────
      Dice a qué parte de Finko pertenece algo, en cualquier pantalla, y
@@ -294,6 +295,10 @@
      ícono y la figura. El rojo sigue siendo solo de lo vencido. */
   --fk-parte-gast: #733f00;   /* durazno */
   --fk-parte-gast-fuerte: #f49938;
+  --fk-dia-pieza: #4e2e0b;     /* una pieza de Día a día */
+  --fk-dia-suave: #33220f;     /* las demás juntas, y lo que falta de una barra */
+  --fk-dia-contorno: #a5662a;  /* las piezas que faltan */
+  --fk-dia-raya: #2c3633;
   --fk-parte-fijos: #026c86;   /* cielo */
   --fk-parte-fijos-fuerte: #b9f2ff;
   --fk-parte-deudas: #682337;   /* rosado */

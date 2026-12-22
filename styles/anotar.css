@@ -16,15 +16,16 @@
   .anotar :is(#anotar-arriba, #anotar-cuerpo, #anotar-si, #anotar-cuerpo > section) { display: flex; flex-direction: column; gap: 8px; }
   .anotar :is(#anotar-arriba, #anotar-cuerpo, #anotar-si):empty { display: none; }
   .anotar :is(#anotar-cuerpo, #anotar-arriba) { margin-top: 8px; }
-  .anotar ul { margin: 0; padding: 0; list-style: none; }
-  .anotar .ini-boton { display: flex; align-items: center; justify-content: center; gap: 10px; overflow-wrap: break-word; }
-  .anotar .ini-boton .icon { --fk-icon-size: 22px; flex: none; }
-  .anotar .ano-boton-suave { min-height: 52px; background: var(--fk-pz-suave); color: var(--fk-text-primary); }
+  .con-mini { --fk-section-accent: var(--fk-pz-bien-icono); }
+  .con-mini ul { margin: 0; padding: 0; list-style: none; }
+  .con-mini .ini-boton { display: flex; align-items: center; justify-content: center; gap: 10px; overflow-wrap: break-word; }
+  .con-mini .ini-boton .icon { --fk-icon-size: 22px; flex: none; }
+  .con-mini .ano-boton-suave { min-height: 52px; background: var(--fk-pz-suave); color: var(--fk-text-primary); }
   .ano-enlace { align-self: center; min-height: 48px; padding: 6px 14px; border: 0; background: none; color: var(--fk-text-primary); font: inherit; font-size: 1rem; font-weight: var(--fk-font-semibold); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .ano-enlace[hidden] { display: none; }
   .ano-enlace--izquierda { align-self: flex-start; padding-inline: 0; }
   .ano-titulo { margin: 0; padding: 12px 10px 0; font-family: var(--fk-font-display); font-size: 1.125rem; line-height: 1.3; font-weight: var(--fk-font-bold); letter-spacing: -0.01em; color: var(--fk-text-primary); }
-  .anotar :is(button, input, summary, .ano-mov, .ano-casilla):focus-visible,
+  .con-mini :is(button, input, summary, .ano-mov, .ano-casilla):focus-visible,
   .ano-mov:has(input:focus-visible) { outline: 3px solid var(--fk-border-focus); outline-offset: 2px; }
 
   /* ── LA CAJA ──────────────────────────────────────────────── */
@@ -161,35 +162,35 @@
   .ano-leyendo__frase { margin: 0; padding: 4px 10px; color: var(--fk-text-secondary); font-size: 1rem; }
 
   /* ── LAS HOJAS CHICAS ─────────────────────────────────────── */
-  .anotar .mini-hoja { position: absolute; inset: 0; }
-  .anotar .mini-hoja__panel { max-height: 92%; border-radius: 44px 14px 0 0; background: var(--fk-bg-base); }
-  .anotar .mini-hoja__cab { align-items: flex-start; padding: 20px 18px 8px 24px; border: 0; }
-  .anotar .mini-hoja__titulos { padding-block: 6px 0; }
-  .anotar .mini-hoja__t { font-family: var(--fk-font-display); font-size: 1.625rem; line-height: 1.15; font-weight: var(--fk-font-extrabold); letter-spacing: -0.03em; overflow-wrap: break-word; white-space: normal; }
-  .anotar .mini-hoja__sub { font-size: 1rem; line-height: 1.4; }
-  .anotar .mini-hoja__cerrar { flex: none; width: 44px; height: 44px; border-radius: var(--fk-forma-icono); background: var(--fk-pz-neutra); box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde); color: var(--fk-text-primary); }
-  .anotar .mini-hoja__cuerpo { display: flex; flex-direction: column; gap: 10px; min-height: 0; padding: 8px 18px 14px; overflow-y: auto; }
-  .anotar .mini-hoja__pie { display: flex; flex-direction: column; gap: 8px; padding: 6px 18px calc(18px + env(safe-area-inset-bottom, 0px)); }
-  .anotar .ficha-parte[aria-pressed="true"] { box-shadow: inset 0 0 0 2.5px var(--fk-text-primary); }
+  .con-mini .mini-hoja { position: absolute; inset: 0; }
+  .con-mini .mini-hoja__panel { max-height: 92%; border-radius: 44px 14px 0 0; background: var(--fk-bg-base); }
+  .con-mini .mini-hoja__cab { align-items: flex-start; padding: 20px 18px 8px 24px; border: 0; }
+  .con-mini .mini-hoja__titulos { padding-block: 6px 0; }
+  .con-mini .mini-hoja__t { font-family: var(--fk-font-display); font-size: 1.625rem; line-height: 1.15; font-weight: var(--fk-font-extrabold); letter-spacing: -0.03em; overflow-wrap: break-word; white-space: normal; }
+  .con-mini .mini-hoja__sub { font-size: 1rem; line-height: 1.4; }
+  .con-mini .mini-hoja__cerrar { flex: none; width: 44px; height: 44px; border-radius: var(--fk-forma-icono); background: var(--fk-pz-neutra); box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde); color: var(--fk-text-primary); }
+  .con-mini .mini-hoja__cuerpo { display: flex; flex-direction: column; gap: 10px; min-height: 0; padding: 8px 18px 14px; overflow-y: auto; }
+  .con-mini .mini-hoja__pie { display: flex; flex-direction: column; gap: 8px; padding: 6px 18px calc(18px + env(safe-area-inset-bottom, 0px)); }
+  .con-mini .ficha-parte[aria-pressed="true"] { box-shadow: inset 0 0 0 2.5px var(--fk-text-primary); }
   .ano-opciones { display: flex; flex-direction: column; gap: 8px; }
   .ano-opcion { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0 12px; width: 100%; min-height: 60px; padding: 10px 16px 10px 14px; border: 0; border-radius: var(--fk-forma-ficha); background: var(--fk-pz-neutra); box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde); color: var(--fk-text-primary); font: inherit; font-size: 1.0625rem; text-align: left; cursor: pointer; }
   .ano-opcion :is(.bank-avatar, .ano-logo) { grid-row: 1 / span 2; width: 34px; height: 34px; }
   .ano-opcion > b { grid-column: 2; overflow-wrap: anywhere; }
   .ano-opcion > .icon { --fk-icon-size: 22px; grid-row: 1 / span 2; grid-column: 3; }
   .ano-opcion__sub { grid-column: 2; color: var(--fk-text-secondary); font-size: 0.9375rem; line-height: 1.35; }
-  .anotar :is(.ano-opcion, .ano-categoria)[aria-pressed="true"] { box-shadow: inset 0 0 0 2.5px var(--fk-pz-bien-icono); }
+  .con-mini :is(.ano-opcion, .ano-categoria)[aria-pressed="true"] { box-shadow: inset 0 0 0 2.5px var(--fk-pz-bien-icono); }
   .ano-dias { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .ano-dias--cuotas { grid-template-columns: repeat(3, 1fr); }
-  .anotar .ano-dias > .ini-boton { min-height: 52px; background: var(--fk-pz-suave); color: var(--fk-text-primary); }
-  .anotar .ano-dias > .ini-boton[aria-pressed="true"] { background: var(--fk-pz-dinero); color: var(--fk-pz-sobre); }
-  .anotar .calf__d[aria-pressed="true"] { background: var(--fk-pz-dinero); color: var(--fk-pz-sobre); }
+  .con-mini .ano-dias > .ini-boton { min-height: 52px; background: var(--fk-pz-suave); color: var(--fk-text-primary); }
+  .con-mini .ano-dias > .ini-boton[aria-pressed="true"] { background: var(--fk-pz-dinero); color: var(--fk-pz-sobre); }
+  .con-mini .calf__dia[aria-pressed="true"] { background: var(--fk-pz-dinero); color: var(--fk-pz-sobre); }
   .mini-hoja__cuerpo > .ano-titulo { padding: 6px 4px 0; }
   .ano-categorias { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.25rem), 1fr)); gap: 8px; }
   .ano-categoria { display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 8px 8px 8px 11px; border: 0; border-radius: 20px 8px; background: var(--fk-pz-neutra); box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde); color: var(--fk-text-primary); font: inherit; font-size: 0.9375rem; line-height: 1.25; font-weight: var(--fk-font-semibold); text-align: left; cursor: pointer; }
   .ano-categoria .icon { --fk-icon-size: 24px; flex: none; }
   .ano-categoria span { min-width: 0; overflow-wrap: break-word; }
   .ano-dato > label { display: block; margin-bottom: 6px; color: var(--fk-text-secondary); font-size: 1rem; }
-  .anotar .ano-dato__texto { box-sizing: border-box; width: 100%; height: 60px; margin: 0; padding: 0 18px; border: 2.5px solid var(--fk-pz-bien-icono); border-radius: 26px 10px; background: var(--fk-pz-neutra); color: var(--fk-text-primary); font: inherit; font-size: 1.1875rem; font-weight: var(--fk-font-semibold); }
+  .con-mini .ano-dato__texto { box-sizing: border-box; width: 100%; height: 60px; margin: 0; padding: 0 18px; border: 2.5px solid var(--fk-pz-bien-icono); border-radius: 26px 10px; background: var(--fk-pz-neutra); color: var(--fk-text-primary); font: inherit; font-size: 1.1875rem; font-weight: var(--fk-font-semibold); }
   .ano-archivo { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 84px; padding: 12px 14px 12px 16px; border: 0; border-radius: var(--fk-forma-compacta); background: var(--parte); color: var(--fk-text-primary); font: inherit; text-align: left; cursor: pointer; }
   .ano-archivo .parte-icono { width: 44px; height: 44px; border-radius: var(--fk-forma-icono); }
   .ano-archivo .parte-icono .icon { --fk-icon-size: 24px; }
@@ -206,8 +207,8 @@
 
   /* Con el teclado abierto y poca altura, lo que importa: la caja, la tarjeta y guardar. */
   html[data-teclado] .anotar__pie { padding-block: 8px; }
-  html[data-teclado] .anotar .ini-boton--dinero { min-height: 52px; }
-  html[data-teclado] .anotar .ano-boton-suave { display: none; }
+  html[data-teclado] .con-mini .ini-boton--dinero { min-height: 52px; }
+  html[data-teclado] .con-mini .ano-boton-suave { display: none; }
   html[data-teclado] .ano-caja:has([data-hay="true"]) { padding: 10px 16px; }
   html[data-teclado] .ano-caja:has([data-hay="true"]) label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   html[data-teclado] .ano-caja:has([data-hay="true"]) textarea { min-height: 28px; max-height: 5.5rem; margin: 0; }
@@ -223,7 +224,7 @@
   @media (prefers-reduced-motion: no-preference) {
     .anotar[data-open] .ano-tarjeta { animation: ano-llega 220ms ease-out; }
     .anotar #anotar-cuerpo.ano-quieto .ano-tarjeta { animation: none; }
-    .anotar .mini-hoja__panel { animation: ano-sube 220ms ease-out; }
+    .con-mini .mini-hoja__panel { animation: ano-sube 220ms ease-out; }
     .ano-ondas i { animation: ano-onda 900ms ease-in-out infinite alternate; }
     .ano-ondas i:nth-child(2) { animation-delay: 150ms; }
     .ano-ondas i:nth-child(3) { animation-delay: 300ms; }

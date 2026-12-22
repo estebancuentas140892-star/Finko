@@ -66,8 +66,9 @@ describe('htmlHojaParaQue', () => {
   it('Día a día: el texto, "No va aquí" y la línea del botón', () => {
     const d = _dom(htmlHojaParaQue('gast'));
     expect(d.querySelector('#para-que-titulo').textContent).toBe('¿Para qué sirve Día a día?');
-    expect(d.querySelector('.para-que__texto').textContent).toContain('en qué se te va el dinero');
-    expect([...d.querySelectorAll('.para-que__k')].map(k => k.textContent)).toEqual(['No va aquí']);
+    expect(d.querySelector('.para-que__texto').textContent).toContain('lo que gastas cada día');
+    expect(d.textContent).toContain('Si es más grande, te llevó más dinero.');
+    expect([...d.querySelectorAll('.para-que__k')].map(k => k.textContent)).toEqual(['Bueno saber', 'No va aquí']);
     const rutas = [...d.querySelectorAll('.para-que__fila .para-que__t')].map(t => t.textContent);
     expect(rutas).toEqual(['Gastos › Fijos', 'Gastos › Deudas', 'Más › Me deben']);
     expect(d.querySelector('.para-que__boton').textContent).toBe('El botón + de abajo registra un gasto aquí.');

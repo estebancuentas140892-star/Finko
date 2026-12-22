@@ -17,7 +17,7 @@
 
 import { S } from '../core/state.js';
 import { save } from '../core/storage.js';
-import { CATEGORIAS_GASTO_USUARIO, TARJETA_PREFIJO, iconoDeCategoriaGasto } from '../core/constants.js';
+import { TARJETA_PREFIJO } from '../core/constants.js';
 import { announce } from '../infra/a11y.js';
 import { listarAdjuntos } from '../infra/adjuntos.js';
 import { ejemploQueToca } from '../infra/ejemplos.js';
@@ -31,12 +31,11 @@ import { normalizarCuenta } from '../dominio/tesoreria/logic/cuentas.js';
 import { anotarIngreso } from '../dominio/tesoreria/acciones/ingresos.js';
 import { igualarSaldo } from '../dominio/tesoreria/acciones/cuentas.js';
 import { anotarGastos } from '../dominio/gastos/index.js';
-import { ordenarCategoriasPorUso } from '../dominio/gastos/logic.js';
 import { anotarPagoPersonal } from '../dominio/personales/index.js';
 import { calcularPendiente } from '../dominio/personales/logic.js';
 import { anotarDelExtracto, fijosPorPagar, guardarConElGasto, leerArchivo, leerMensaje, tarjetasConCupo } from '../dominio/documentos/index.js';
 import { bancoSinCuenta, cuentaDicha, entender, pareceMensaje, traeCodigo } from '../dominio/documentos/entender.js';
-import { detalleDelDictado, MAX_DICTADO } from '../dominio/documentos/dictado.js';
+import { MAX_DICTADO } from '../dominio/documentos/dictado.js';
 import { MENSAJES_ERROR, porcentajeDeProgreso, textoDeProgreso } from '../dominio/documentos/view.js';
 import { dispatch, registrarAccion } from './actions.js';
 import { htmlCalendario, montarCalendario } from './calendario-finko.js';
@@ -598,7 +597,7 @@ async function _leerMensaje(texto) {
     const categoria = propuesta?.categoria ?? null;
     _e.base = {
       tipo: propuesta ? 'gasto' : 'ingreso', monto: p.monto, nombre: p.nota || propuesta?.compra?.negocio || '', fecha: p.fecha ?? hoy(), categoria,
-      ..._detalle(p.nota, categoria),
+      ...datos.detalleDe(p.nota, categoria),
       cuentaId: p.cuentaId ?? cuentaDicha(limpio, _cuentas()) ?? datos.cuentaDeSiempre(_cuentas(), S.gastos, categoria),
       bancoNuevo: p.cuentaId ? null : bancoSinCuenta(_e.mensaje.de ? `con ${_e.mensaje.de}` : limpio, _cuentas()),
     };
@@ -607,7 +606,6 @@ async function _leerMensaje(texto) {
 }
 
 /** En qué fue y si fue necesidad o deseo, por el nombre y la categoría. */
-const _detalle = (nombre, categoria) => (categoria ? detalleDelDictado(String(nombre ?? '').toLowerCase(), categoria) : { subcategoriaId: null, caracter: null });
 
 // ── LA FACTURA, LA COLILLA Y EL EXTRACTO ─────────────────────────
 
@@ -680,14 +678,13 @@ function _tomarLoLeido(leido) {
   const categoria = datos.categoriaDeSiempre(S.gastos, nombre) ?? p?.categoria ?? null;
   const efectivo = i.medioPago?.valor === 'efectivo' ? _cuentas().find(c => bancoClase(c.banco) === 'efectivo') : null;
   _e.base = {
-    tipo: 'gasto', nombre, categoria, monto: p?.monto ?? null, fecha: p?.fecha ?? hoy(), ..._detalle(nombre, categoria),
+    tipo: 'gasto', nombre, categoria, monto: p?.monto ?? null, fecha: p?.fecha ?? hoy(), ...datos.detalleDe(nombre, categoria),
     cuentaId: efectivo?.id ?? datos.cuentaDeSiempre(_cuentas(), S.gastos, categoria),
   };
 }
 
 // ── LAS HOJAS CHICAS ─────────────────────────────────────────────
 
-const _ayer = () => { const d = new Date(`${hoy()}T12:00:00`); d.setDate(d.getDate() - 1); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-'); };
 
 const _LISTO = '<button type="button" class="ini-boton ini-boton--dinero" data-action="anotar-dato">Listo</button>';
 
@@ -704,13 +701,11 @@ const HOJAS = {
     };
   },
   bancos: () => ({ titulo: '¿A dónde llegó?', sub: 'Finko agrega la cuenta al guardar.', cuerpo: vista.htmlHojaBancos() }),
-  fecha: () => ({ titulo: '¿Cuándo fue?', cuerpo: vista.htmlHojaFecha({ fecha: _actual().fecha, hoyISO: hoy(), ayerISO: _ayer(), calendario: htmlCalendario() }) }),
+  fecha: () => ({ titulo: '¿Cuándo fue?', cuerpo: vista.htmlHojaFecha({ fecha: _actual().fecha, hoyISO: hoy(), ayerISO: datos.ayer(hoy()), calendario: htmlCalendario() }) }),
   categoria: () => {
-    const propias = S.categoriasPersonalizadas ?? [];
-    const nombres = ordenarCategoriasPorUso([...CATEGORIAS_GASTO_USUARIO, ...propias.filter(c => (c.seccion ?? 'gasto') === 'gasto').map(c => c.nombre)], S.gastos ?? []);
     return {
       titulo: '¿En qué fue?', sub: 'Si la cambias, Finko la recuerda para la próxima.',
-      cuerpo: vista.htmlHojaCategoria({ categorias: nombres.map(nombre => ({ nombre, icono: iconoDeCategoriaGasto(nombre, propias) })), elegida: _actual()?.categoria }),
+      cuerpo: vista.htmlHojaCategoria({ categorias: datos.categoriasParaElegir(S), elegida: _actual()?.categoria }),
     };
   },
   repite: () => ({ titulo: '¿Cada cuánto llega?', cuerpo: vista.htmlHojaRepite({ elegida: _repite(_actual()).frecuencia, frecuencia: _repite(_actual()).frecuencia }) }),
@@ -769,7 +764,7 @@ function _poner(campo, valor) {
   if (campo === 'tipo') { _ponerTipo(valor); _enfocar('parte'); return; }
   if (campo === 'cuentaId') _corregir({ cuentaId: valor, bancoNuevo: null, cuentaDicha: true, cuotas: datos.esTarjeta(valor) ? 1 : null });
   else if (campo === 'bancoNuevo') _corregir({ bancoNuevo: valor });
-  else if (campo === 'categoria') _corregir({ categoria: valor, ..._detalle(_actual()?.nombre, valor) });
+  else if (campo === 'categoria') _corregir({ categoria: valor, ...datos.detalleDe(_actual()?.nombre, valor) });
   else if (campo === 'personaId') _corregir({ personaId: null });
   else _corregir({ [campo]: ['monto', 'cuotas'].includes(campo) ? Number(valor) : valor });
   _pintar({ decir: 'ya' });

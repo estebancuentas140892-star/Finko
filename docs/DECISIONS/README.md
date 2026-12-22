@@ -275,3 +275,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 273 | [Ubicarse: Más en tres grupos y buscar en todo Finko](273-ubicarse-mas-y-buscar.md) | Vigente (en el teléfono sustituye el 069 D6, el 108 y partes del 098, 106 y 188; su D5 lo sustituye el 274) |
 | 274 | [Guardar una copia y recuperarla en otro celular](274-guardar-una-copia-y-recuperarla.md) | Vigente (sustituye el 273 D5; en el teléfono cambia el 043 D2.3) |
 | 275 | [Una sola pantalla para anotar: "¿Qué anotamos?"](275-una-sola-pantalla-para-anotar.md) | Vigente (en el teléfono sustituye las tejas del 040 y la hoja de voz del gasto y el ingreso de los 242, 248 y 256) |
+| 276 | [Día a día por piezas, y el gasto como un recibo que se toca](276-dia-a-dia-por-piezas.md) | Vigente (en el teléfono sustituye el 182 D3 y partes del 183 y el 192; el límite pasado pasa a ámbar) |

@@ -20,9 +20,9 @@ import {
 } from '../../modules/dominio/compromisos/views/lista.js';
 import { irAMesActualBloque } from '../../modules/infra/mes-bloque.js';
 import {
-  renderFiltrosGastos, renderListaGastos, setFiltroCategoria, textosFilaGasto, abrirDiaGastos, alternarSemanaGastos,
-  complementoDiaGastos,
+  renderFiltrosGastos, renderListaGastos, setFiltroCategoria, textosFilaGasto,
 } from '../../modules/dominio/gastos/view.js';
+import { abrirDia } from '../../modules/dominio/gastos/dia.js';
 
 const hoyIso = () => {
   const d = new Date();
@@ -173,18 +173,19 @@ describe('lentePorPagar(): a qué pestaña cae #compromisos en el teléfono', ()
   });
 });
 
-describe('Día a día en el teléfono (GAS.7c, ADR 179 D3; GAS.8b, ADR 182 D2)', () => {
+describe('Día a día en el teléfono (ADR 276)', () => {
   const original = window.matchMedia;
-  const telefono = () => { window.matchMedia = (q) => ({ matches: true, media: q, addEventListener() {}, removeEventListener() {} }); };
   const g = (id, categoria, monto, fecha = hoyIso(), extra = {}) => ({ id, categoria, monto, fecha, cuentaId: 'c1', ...extra });
+  const texto = sel => document.querySelector(sel)?.textContent.replace(/\s+/g, ' ').trim();
+  const pintar = () => { renderFiltrosGastos(); renderListaGastos(); };
 
   beforeEach(() => {
-    telefono();
-    document.body.innerHTML = '<div id="panel-filtros-gastos"></div><div id="lista-gastos"></div><div id="gastos-compacta" hidden></div>';
-    S.cuentas = [{ id: 'c1', nombre: 'Nequi', activa: true, saldo: 0 }];
+    window.matchMedia = (q) => ({ matches: true, media: q, addEventListener() {}, removeEventListener() {} });
+    document.body.innerHTML = '<div id="panel-filtros-gastos"></div><div id="lista-gastos"></div>';
+    S.cuentas = [{ id: 'c1', nombre: 'Nequi', banco: 'Nequi', activa: true, saldo: 0 }];
     S.compromisos = [];
     S.presupuestos = [];
-    S.config = {};
+    S.config = { nivel: 'intermedio' };
     irAMesActualBloque();
     setFiltroCategoria(null);
   });
@@ -194,190 +195,105 @@ describe('Día a día en el teléfono (GAS.7c, ADR 179 D3; GAS.8b, ADR 182 D2)',
     document.body.innerHTML = '';
   });
 
-  it('GAS.18 (ADR 205 D1): sin chips de categoría; buscar es la lupa de la cabecera', () => {
-    S.gastos = [g('a', 'Mercado', 412_000), g('b', 'Restaurantes', 45_000)];
-    renderFiltrosGastos();
-    expect(document.querySelector('#panel-filtros-gastos .filtros-bar')).toBeNull();
-    expect(document.querySelector('[data-action="gastos-filtrar-cat"]')).toBeNull();
-  });
-
-  it('GAS.18 (ADR 205 D2): la tarjeta no lleva ojo; el de la pestaña está en la cabecera', () => {
-    S.gastos = [g('a', 'Mercado', 412_000)];
-    renderFiltrosGastos();
-    expect(document.querySelector('.hero-gastos__valor')).not.toBeNull();
-    expect(document.querySelector('#panel-filtros-gastos .hero-gastos__ojo')).toBeNull();
-  });
-
-  it('sin chip, la barra por categoría en su tono y la leyenda de las dos primeras (GAS.8b)', () => {
-    S.gastos = [g('a', 'Mercado', 540), g('b', 'Restaurantes', 220), g('c', 'Ropa', 220), g('d', 'Bus, taxi y apps', 20)];
-    renderFiltrosGastos();
-    const tramos = [...document.querySelectorAll('.hero-gastos__tramo')];
-    expect(tramos).toHaveLength(4);
-    expect(tramos[0].getAttribute('style')).toContain('--fk-cat-mercado-barra');
-    const leyenda = [...document.querySelectorAll('.hero-gastos__ley')].map(l => l.textContent.trim());
-    expect(leyenda).toEqual(['Mercado 54 %', 'Restaurantes 22 %']);
-    // GAS.13d (ADR 188 D4): "Resumen" abre el resumen de la pestaña.
-    expect(document.querySelector('.hero-gastos__categorias').dataset.action).toBe('bloque-elegir-mes');
-    expect(document.querySelector('.hero-gastos__categorias').textContent.trim()).toBe('Resumen');
-  });
-
-  it('el ojo tapa la barra por categoría', () => {
-    S.gastos = [g('a', 'Mercado', 540)];
-    S.config = { ocultarPorSeccion: { gast: true } };
-    renderFiltrosGastos();
-    expect(document.querySelector('.hero-gastos__reparto')).toBeNull();
-  });
-
-  it('sin chip, la tarjeta cuenta los gastos y aclara lo que no cuenta', () => {
+  it('la cifra cuenta el día a día y aclara lo que no cuenta; sin chips ni ojo en la tarjeta', () => {
     S.gastos = [g('a', 'Mercado', 1_000), g('b', 'Café', 2_000), g('c', 'Gastos fijos', 9_000)];
-    renderFiltrosGastos();
-    expect(document.querySelector('.hero-gastos__lectura').textContent).toBe('2 gastos, sin contar fijos ni deudas');
+    pintar();
+    expect(texto('.dia-total')).toBe('$3.000');
+    expect(texto('.dia-cabeza__cuantos')).toBe('2 gastos, sin contar fijos ni deudas');
+    expect(document.querySelector('.filtros-bar, [data-action="gastos-filtrar-cat"], .hero-gastos__ojo')).toBeNull();
   });
 
-  it('GAS.18 (ADR 205 D1): un filtro que venía de escritorio no sobrevive: todo el mes y sin ficha de límite', () => {
-    S.gastos = [g('a', 'Restaurantes', 200_000), g('b', 'Restaurantes', 145_000), g('c', 'Mercado', 5_000)];
-    S.presupuestos = [{ id: 'p1', categoria: 'Restaurantes', montoMensual: 300_000, activo: true }];
+  it('un filtro que venía de escritorio no sobrevive', () => {
+    S.gastos = [g('a', 'Restaurantes', 200_000), g('b', 'Mercado', 5_000)];
     setFiltroCategoria('Restaurantes');
-    renderFiltrosGastos();
-    renderListaGastos();
-    expect(document.querySelector('.hero-gastos__label').textContent).toMatch(/^Gastaste en/);
-    expect(document.querySelector('.hero-gastos__valor').textContent.replace(/\s+/g, '')).toBe('$350.000');
-    expect(document.querySelector('.hero-gastos__limite')).toBeNull();
-    expect(document.querySelector('#gastos-compacta .gastos-compacta__cuantos').textContent).toBe('3 gastos');
-    expect(document.querySelectorAll('#lista-gastos article[data-id]')).toHaveLength(3);
+    pintar();
+    expect(texto('.dia-total')).toBe('$205.000');
+    expect(document.querySelectorAll('.dia-gasto')).toHaveLength(2);
   });
 
-  it('con un chip, la fila no repite la categoría', () => {
+  it('las piezas: la más grande dice lo que queda del límite; la que se pasó, avisa', () => {
+    S.gastos = [g('a', 'Mercado', 500), g('b', 'Restaurantes', 300), g('c', 'Ropa', 200)];
+    S.presupuestos = [{ id: 'p1', categoria: 'Mercado', montoMensual: 900, activo: true }, { id: 'p2', categoria: 'Restaurantes', montoMensual: 100, activo: true }];
+    pintar();
+    const [mercado, restaurantes] = document.querySelectorAll('.dia-pieza');
+    expect(mercado.textContent).toContain('Quedan $400 de tu límite');
+    expect(restaurantes.textContent).toContain('Pasó su límite');
+    expect(restaurantes.getAttribute('aria-label')).toBe('Restaurantes, $300, pasó su límite. Ver sus gastos');
+  });
+
+  it('cada nivel ve lo suyo: Principiante sin porcentajes; Avanzado con ellos y con el ritmo', () => {
+    S.gastos = [g('a', 'Mercado', 600), g('b', 'Ropa', 400)];
+    S.config = { nivel: 'principiante' };
+    pintar();
+    expect(texto('.dia-pieza')).toContain('Es donde más se te va');
+    expect(document.querySelector('.dia-pieza__pct, .dia-ritmo, .dia-gasto__textos > span')).toBeNull();
+    S.config = { nivel: 'avanzado' };
+    pintar();
+    expect(texto('.dia-pieza__pct')).toBe('60 %');
+    expect(texto('.dia-ritmo')).toContain('Promedio diario');
+  });
+
+  it('con el ojo cerrado no se ve ni el monto ni el tamaño', () => {
+    S.gastos = [g('a', 'Mercado', 540), g('b', 'Ropa', 10)];
+    S.config = { nivel: 'avanzado', ocultarPorSeccion: { gast: true } };
+    pintar();
+    expect(document.querySelector('.dia-piezas--iguales')).not.toBeNull();
+    expect(document.querySelector('.dia-pieza--grande, .dia-pieza__pct')).toBeNull();
+    expect(document.body.textContent).not.toMatch(/540/);
+  });
+
+  it('un día largo muestra seis; "Ver N más" los abre todos', () => {
+    S.gastos = Array.from({ length: 9 }, (_, i) => g(`d${i}`, 'Café', 1_000 * (i + 1)));
+    pintar();
+    expect(document.querySelectorAll('.dia-gasto')).toHaveLength(6);
+    expect(texto('[data-action="gastos-dia-mas"]')).toBe('Ver 3 más');
+    abrirDia(hoyIso());
+    pintar();
+    expect(document.querySelectorAll('.dia-gasto')).toHaveLength(9);
+  });
+
+  it('la fila: su logo, cómo se llama, su categoría y su monto', () => {
+    S.gastos = [g('a', 'Mercado', 385_500, hoyIso(), { nota: 'Compra <b>grande</b>' }), g('b', 'Café', 2_500)];
+    pintar();
+    const [compra, cafe] = ['a', 'b'].map(id => document.querySelector(`.dia-gasto[data-id="${id}"]`));
+    expect(compra.querySelector('.dia-gasto__textos b').textContent).toBe('Compra <b>grande</b>');
+    expect(compra.querySelector('.dia-gasto__textos > span').textContent).toBe('Mercado');
+    expect(compra.querySelector('.dia-logo .bank-avatar')).not.toBeNull();
+    // Si se llama igual que su categoría, no se repite.
+    expect(cafe.querySelector('.dia-gasto__textos > span')).toBeNull();
+  });
+
+  it('sin gastos: qué se verá aquí y el botón para anotar', () => {
+    S.gastos = [];
+    pintar();
+    expect(texto('.dia-vacio')).toContain('aquí verás en qué se te va');
+    expect(document.querySelector('.dia-vacio__boton').dataset.action).toBe('registrar-segun-seccion');
+    expect(document.getElementById('lista-gastos').innerHTML).toBe('');
+  });
+
+  it('Gastos fantasma va debajo de la semana; descartada en el mes, no sale', () => {
+    // GAS.11b: Antojos es deseo sin preguntar; Café ya pregunta (ADR 186 D5).
+    S.gastos = [g('x', 'Mercado', 300_000), ...Array.from({ length: 12 }, (_, i) => g(`c${i}`, 'Antojos', 9_000))];
+    pintar();
+    const fantasma = document.querySelector('#lista-gastos .gastos-fantasma');
+    expect(fantasma.querySelector('.sugerencia__texto').textContent).toBe('12 cafés y antojos pequeños ya suman $108.000 este mes.');
+    expect(fantasma.previousElementSibling.classList.contains('dia-dias')).toBe(true);
+    S.config = { nivel: 'intermedio', fantasmaDescartado: fantasma.querySelector('.sugerencia__cerrar').dataset.mes };
+    pintar();
+    expect(document.querySelector('.gastos-fantasma')).toBeNull();
+  });
+
+  it('no repinta si nada cambió: quien iba leyendo no pierde el foco', () => {
+    S.gastos = [g('a', 'Mercado', 1_000)];
+    pintar();
+    const antes = document.querySelector('.dia-pieza');
+    pintar();
+    expect(document.querySelector('.dia-pieza')).toBe(antes);
+  });
+
+  it('en escritorio, con un chip, la fila no repite la categoría', () => {
     expect(textosFilaGasto({ categoria: 'Restaurantes', descripcion: 'Cena', cuentaId: 'c1' }, S.cuentas, { conCategoria: false }).subtitulo).toBe('Nequi');
     expect(textosFilaGasto({ categoria: 'Restaurantes', descripcion: 'Cena', cuentaId: 'c1' }, S.cuentas).subtitulo).toBe('Restaurantes · Nequi');
-  });
-
-  it('un día con más de cinco gastos muestra cuatro y "N gastos más"; abrirlo los muestra todos', () => {
-    const fecha = hoyIso();
-    S.gastos = Array.from({ length: 6 }, (_, i) => g(`d${i}`, 'Café', 1_000 * (i + 1), fecha));
-    renderListaGastos();
-    expect(document.querySelectorAll('#lista-gastos .list-item--detalle')).toHaveLength(4);
-    const mas = document.querySelector('[data-action="gastos-dia-mas"]');
-    expect(mas.textContent.replace(/\s+/g, ' ').trim()).toMatch(/^2 gastos más de hoy \$/);
-    abrirDiaGastos(fecha);
-    renderListaGastos();
-    expect(document.querySelectorAll('#lista-gastos .list-item--detalle')).toHaveLength(6);
-  });
-
-  it('sin franja de lo vencido: lo avisan Atención hoy y la pestaña (GAS.10a, ADR 185 D1)', () => {
-    if (new Date().getDate() < 3) return;
-    S.gastos = [g('a', 'Mercado', 1_000)];
-    S.compromisos = [
-      { id: 'f1', tipo: 'fijo', descripcion: 'Netflix', monto: 44_900, frecuencia: 'Mensual', diaPago: 1, activo: true, fechaCreacion: _inicioDelMes() },
-    ];
-    renderFiltrosGastos();
-    expect(document.querySelector('#panel-filtros-gastos .franja-alerta')).toBeNull();
-  });
-
-  it('el día lleva su complemento en el mismo rótulo: "Hoy, jueves 26"; nada con el nombre del día (SIT.2a, ADR 203 D3)', () => {
-    const fecha = hoyIso();
-    S.gastos = [g('a', 'Mercado', 1_000, fecha)];
-    renderListaGastos();
-    const extra = document.querySelector('#lista-gastos .gastos-dia__extra');
-    expect(extra.textContent).toBe(`, ${complementoDiaGastos(fecha)}`);
-    expect(document.querySelector('#lista-gastos .gastos-dia__label').textContent).toMatch(/^Hoy, [a-záéíóú]+ \d{1,2}$/);
-    expect(complementoDiaGastos(fecha)).toMatch(/^[a-záéíóú]{5,9} \d{1,2}$/);
-    expect(complementoDiaGastos('2026-11-17')).toBe('');
-  });
-
-  it('la fila del gasto: cifra flotante antes del título y la cuenta como unidad; la clasificación va a la factura (SIT.1a, ADR 202 D1; SIT.2a, ADR 203 D2)', () => {
-    S.cuentas = [
-      { id: 'c1', nombre: 'Bancolombia Ahorros', banco: 'Bancolombia', tipo: 'Ahorros', activa: true, saldo: 0 },
-      { id: 'c2', nombre: 'Nequi', banco: 'Nequi', tipo: 'Ahorros', activa: true, saldo: 0 },
-    ];
-    S.gastos = [
-      g('a', 'Mercado', 385_500, hoyIso(), { nota: 'Mercado quincenal', subcategoriaId: 'mercado-super' }),
-      g('b', 'Café', 2_500, hoyIso(), { subcategoriaId: 'cafe-tinto', cuentaId: 'c2' }),
-    ];
-    renderListaGastos();
-    const mercado = document.querySelector('#lista-gastos .list-item--fila[data-id="a"]');
-    const tinto = document.querySelector('#lista-gastos .list-item--fila[data-id="b"]');
-    const cuerpo = mercado.querySelector('.fila__texto');
-    expect(cuerpo.firstElementChild.classList.contains('fila__der')).toBe(true);
-    expect(mercado.querySelector('.list-item__meta')).toBeNull();
-    expect(mercado.querySelector('.fila__nombre').textContent).toBe('Mercado quincenal');
-    const datos = [...mercado.querySelectorAll('.fila__dato')].map(d => d.textContent.trim());
-    expect(datos).toEqual(['Bancolombia Ahorros']);
-    // El lector oye la subcategoría en el nombre del botón.
-    expect(mercado.querySelector('.list-item__detalle').getAttribute('aria-label')).toContain('Supermercado');
-    expect(mercado.querySelector('.fila__cuenta .fila__cuenta-t')).not.toBeNull();
-    expect(mercado.querySelector('.fila-gasto__tipo').classList.contains('fk-unidad')).toBe(true);
-    expect(mercado.querySelector('.fila-gasto__logo .bank-avatar')).not.toBeNull();
-    // La billetera no lleva tipo; nada se une con punto.
-    expect([...tinto.querySelectorAll('.fila__dato')].map(d => d.textContent.trim())).toEqual(['Nequi']);
-    expect(document.getElementById('lista-gastos').textContent).not.toContain(' · ');
-  });
-
-  it('el mes sin gastos: Tino al lado de la frase, cuatro tejas con su categoría y la pista de Fijos (GAS.8c; GAS.10a, ADR 185 D2)', () => {
-    S.gastos = [];
-    renderListaGastos();
-    const vacio = document.querySelector('#lista-gastos .dia-nuevo');
-    expect(vacio.querySelector('.dia-nuevo__titulo').textContent).toBe('Aquí verás en qué se va tu dinero');
-    expect(vacio.querySelector('.dia-nuevo__texto').textContent).toBe('Cada gasto que registres aparece aquí, ordenado por día.');
-    expect(vacio.querySelector('.dia-nuevo__cta')).toBeNull();
-    expect(vacio.querySelector('.dia-nuevo__tino.tino-sol')).not.toBeNull();
-    const tejas = [...vacio.querySelectorAll('.dia-nuevo__teja')];
-    expect(tejas.map(t => t.dataset.categoria)).toEqual(['Mercado', 'Restaurantes', 'Bus, taxi y apps', 'Café']);
-    expect(tejas[0].querySelector('.cat-teja').dataset.cat).toBe('mercado');
-    expect(tejas.map(t => t.textContent.trim())).toEqual(['Mercado', 'Restaurantes', 'Bus, taxi y apps', 'Café']);
-    const pista = vacio.querySelector('.dia-nuevo__pista');
-    expect(pista.getAttribute('href')).toBe('#fijos');
-    expect(pista.textContent.replace(/\s+/g, ' ').trim()).toBe('¿Pagas algo cada mes? Anótalo en Gastos › Fijos');
-  });
-
-  it('con un fijo no va la pista; con gastos de otro mes, la tarjeta del mes lo dice y Tino no repite (SIT.1a, ADR 202 D4)', () => {
-    S.compromisos = [{ id: 'f1', tipo: 'fijo', descripcion: 'Arriendo', monto: 1, diaPago: 1, activo: true }];
-    S.gastos = [g('a', 'Mercado', 1_000, '2020-01-05')];
-    renderListaGastos();
-    renderFiltrosGastos();
-    expect(document.querySelector('.dia-nuevo__pista')).toBeNull();
-    expect(document.querySelector('.dia-nuevo__tarjeta')).toBeNull();
-    expect(document.querySelector('.dia-nuevo__pregunta').textContent).toBe('¿En qué gastaste hoy?');
-    expect(document.querySelector('.hero-gastos__lectura').textContent).toBe('Aún no anotas gastos este mes.');
-    expect(document.querySelector('.hero-gastos__reparto')).toBeNull();
-  });
-
-  it('Gastos fantasma va después del primer día; descartada en el mes, no sale (GAS.8c)', () => {
-    const fecha = hoyIso();
-    // GAS.11b: Antojos es deseo sin preguntar; Café ya pregunta (ADR 186 D5).
-    S.gastos = [g('x', 'Mercado', 300_000, fecha), ...Array.from({ length: 12 }, (_, i) => g(`c${i}`, 'Antojos', 9_000, fecha))];
-    renderListaGastos();
-    const lista = document.getElementById('lista-gastos');
-    const fantasma = lista.querySelector('.gastos-fantasma');
-    expect(fantasma.querySelector('.sugerencia__titulo').textContent).toBe('Gastos fantasma');
-    expect(fantasma.querySelector('.sugerencia__texto').textContent).toBe('12 cafés y antojos pequeños ya suman $108.000 este mes.');
-    expect(fantasma.querySelector('.sugerencia__enlace').dataset.hoja).toBe('hormiga');
-    expect(fantasma.querySelector('.tino-sol').dataset.pose).toBe('con-lupa');
-    expect(fantasma.previousElementSibling.classList.contains('gastos-dia')).toBe(true);
-
-    S.config = { fantasmaDescartado: fantasma.querySelector('.sugerencia__cerrar').dataset.mes };
-    renderListaGastos();
-    expect(lista.querySelector('.gastos-fantasma')).toBeNull();
-  });
-
-  it('la semana más reciente va por día y las anteriores se pliegan (GAS.8b)', () => {
-    const hoyD = new Date();
-    if (hoyD.getDate() < 15) return; // hace falta otra semana dentro del mes
-    const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    const haceDias = (n) => iso(new Date(hoyD.getFullYear(), hoyD.getMonth(), hoyD.getDate() - n));
-    S.gastos = [g('a', 'Mercado', 1_000, hoyIso()), g('b', 'Café', 2_000, haceDias(8)), g('c', 'Café', 3_000, haceDias(9))];
-    renderListaGastos();
-    const filas = document.querySelectorAll('.gastos-semana__fila');
-    expect(filas.length).toBeGreaterThanOrEqual(1);
-    expect(filas[0].getAttribute('aria-expanded')).toBe('false');
-    expect(document.querySelector('.gastos-semanas__titulo').textContent).toBe('Semanas anteriores');
-    expect(document.querySelectorAll('#lista-gastos .list-item--detalle')).toHaveLength(1);
-    const clave = filas[0].dataset.semana;
-    alternarSemanaGastos(clave);
-    renderListaGastos();
-    expect(document.querySelector('.gastos-semana__fila').getAttribute('aria-expanded')).toBe('true');
-    expect(document.querySelectorAll('#lista-gastos .list-item--detalle').length).toBeGreaterThan(1);
-    alternarSemanaGastos(clave);
   });
 });
 

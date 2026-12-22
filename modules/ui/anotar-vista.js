@@ -53,8 +53,8 @@ export const htmlAviso = (titulo, texto, extra = '') => `
   <div class="pu-fallo ano-aviso">${icon('alert')}<div><p><b>${esc(titulo)}</b>${esc(texto)}</p>${extra}</div></div>`;
 
 /** Una ficha blanca de la tarjeta: abre su hoja. */
-function _ficha(hoja, contenido, { nombre = '', flecha = true, contorno = false } = {}) {
-  return `<button type="button" class="ano-ficha${contorno ? ' ano-ficha--contorno' : ''}" data-action="anotar-hoja" data-hoja="${hoja}" aria-haspopup="dialog"${nombre ? ` aria-label="${esc(nombre)}"` : ''}>${contenido}${flecha ? icon('chevron-down') : ''}</button>`;
+export function htmlFicha(hoja, contenido, { nombre = '', flecha = true, contorno = false, accion = 'anotar-hoja' } = {}) {
+  return `<button type="button" class="ano-ficha${contorno ? ' ano-ficha--contorno' : ''}" data-action="${accion}" data-hoja="${hoja}" aria-haspopup="dialog"${nombre ? ` aria-label="${esc(nombre)}"` : ''}>${contenido}${flecha ? icon('chevron-down') : ''}</button>`;
 }
 
 /** Un botón del pie. */
@@ -162,31 +162,33 @@ const _valor = monto => (monto > 0
 const _nombre = (nombre, vacio) => `<button type="button" class="ano-nombre" data-action="anotar-hoja" data-hoja="nombre" aria-haspopup="dialog" aria-label="${esc(nombre || vacio)}. Cambiar el nombre"><span>${esc(nombre || vacio)}</span></button>`;
 
 /** La ficha de la cuenta: su logo y su nombre, la tarjeta o la cuenta por crear. */
-function _fichaDeLaCuenta(a, { cuentas, tarjetas }) {
-  if (a.bancoNuevo && a.tipo === 'ingreso') return _ficha('cuenta', `${bancoAvatar(a.bancoNuevo)}<span>${esc(a.bancoNuevo)}</span>`);
+export function htmlFichaDeLaCuenta(a, { cuentas, tarjetas, accion }) {
+  if (a.bancoNuevo && a.tipo === 'ingreso') return htmlFicha('cuenta', `${bancoAvatar(a.bancoNuevo)}<span>${esc(a.bancoNuevo)}</span>`);
   const id = String(a.cuentaId ?? '');
   const tarjeta = tarjetas.find(t => TARJETA_PREFIJO + t.id === id);
   if (tarjeta) {
-    return _ficha('cuenta', `${icon('deudas')}<span>${esc(tarjeta.descripcion || 'Tarjeta')}</span>`)
-      + _ficha('cuotas', `<span>${a.cuotas > 1 ? `${a.cuotas} cuotas` : 'Una cuota'}</span>`);
+    return htmlFicha('cuenta', `${icon('deudas')}<span>${esc(tarjeta.descripcion || 'Tarjeta')}</span>`, { accion })
+      + htmlFicha('cuotas', `<span>${a.cuotas > 1 ? `${a.cuotas} cuotas` : 'Una cuota'}</span>`, { accion });
   }
   const c = cuentas.find(x => x.id === id);
-  if (c) return _ficha('cuenta', `${bancoAvatar(c.banco, c.icono)}<span>${esc(c.nombre)}</span>`);
-  return a.tipo === 'ingreso' || cuentas.length ? _ficha('cuenta', `${icon('cuentas')}<span>${a.tipo === 'ingreso' ? '¿A dónde llegó?' : '¿Con qué pagaste?'}</span>`) : '';
+  if (c) return htmlFicha('cuenta', `${bancoAvatar(c.banco, c.icono)}<span>${esc(c.nombre)}</span>`, { accion });
+  return a.tipo === 'ingreso' || cuentas.length ? htmlFicha('cuenta', `${icon('cuentas')}<span>${a.tipo === 'ingreso' ? '¿A dónde llegó?' : '¿Con qué pagaste?'}</span>`, { accion }) : '';
 }
 
-const _fichaDeLaFecha = (a, hoyISO) => _ficha('fecha', `${icon('agenda')}<span>${esc(diaCorto(a.fecha, hoyISO))}</span>`);
+export const htmlFichaDeLaFecha = (a, { hoyISO, accion }) => htmlFicha('fecha', `${icon('agenda')}<span>${esc(diaCorto(a.fecha, hoyISO))}</span>`, { accion });
+
+export const htmlFichaDeLaCategoria = (a, { personalizadas, accion }) => htmlFicha('categoria', `${a.categoria ? iconoCategoria(iconoDeCategoriaGasto(a.categoria, personalizadas)) : icon('filtro')}<span>${esc(a.categoria ?? '¿En qué fue?')}</span>`, { accion });
 
 /** Las fichas de un gasto o de un ingreso. */
 function _fichas(a, d) {
-  const lista = [_fichaDeLaCuenta(a, d), _fichaDeLaFecha(a, d.hoyISO)];
+  const lista = [htmlFichaDeLaCuenta(a, d), htmlFichaDeLaFecha(a, d)];
   if (a.tipo === 'gasto') {
     if (d.nivel !== 'principiante' || !a.nombre) {
-      lista.push(_ficha('categoria', `${a.categoria ? iconoCategoria(iconoDeCategoriaGasto(a.categoria, d.personalizadas)) : icon('filtro')}<span>${esc(a.categoria ?? '¿En qué fue?')}</span>`));
+      lista.push(htmlFichaDeLaCategoria(a, d));
     }
-    if (!d.sinFactura) lista.push(_ficha(d.conFactura ? 'foto' : 'archivo', `${icon(d.conFactura ? 'check' : 'camara')}<span>${d.conFactura ? 'Con factura' : 'Factura'}</span>`, { flecha: false, contorno: true }));
+    if (!d.sinFactura) lista.push(htmlFicha(d.conFactura ? 'foto' : 'archivo', `${icon(d.conFactura ? 'check' : 'camara')}<span>${d.conFactura ? 'Con factura' : 'Factura'}</span>`, { flecha: false, contorno: true }));
   } else if (!a.personaId) {
-    lista.push(_ficha('repite', `${icon('recurring')}<span>${d.repite.frecuencia ? esc(cadaCuanto(d.repite.frecuencia)) : 'Solo esta vez'}</span>`));
+    lista.push(htmlFicha('repite', `${icon('recurring')}<span>${d.repite.frecuencia ? esc(cadaCuanto(d.repite.frecuencia)) : 'Solo esta vez'}</span>`));
   }
   return `<div class="ano-fichas">${lista.join('')}</div>`;
 }
@@ -369,7 +371,7 @@ export function htmlExtractoLeido({ extracto, ya, marcados, cuenta, cuentas, hoy
     <p class="ano-tarjeta__detalle">Del ${esc(_soloDia(extracto.desde))} al ${esc(_soloDia(extracto.hasta))}.${viejos.length && n ? ` ${viejos.length === 1 ? 'El otro ya lo tenías' : `Los otros ${viejos.length} ya los tenías`}.` : ''}</p>
     ${n ? `<div class="ano-papel"><div class="ano-papel__hoja"><ul role="list">${nuevos.map(m => _filaMovimiento(m, marcados.has(m.n))).join('')}</ul>
       <p class="ano-papel__fila ano-papel__fila--suma"><span>${suma < 0 ? 'Salió' : 'Entró'}</span><b id="anotar-suma">${esc(f(Math.abs(suma)))}</b></p></div></div>` : ''}
-    ${cuentas.length && n ? `<div class="ano-fichas">${_ficha('cuenta', cuenta ? `${bancoAvatar(cuenta.banco, cuenta.icono)}<span>${esc(cuenta.nombre)}</span>` : `${icon('cuentas')}<span>¿De qué cuenta es?</span>`)}</div>` : ''}
+    ${cuentas.length && n ? `<div class="ano-fichas">${htmlFicha('cuenta', cuenta ? `${bancoAvatar(cuenta.banco, cuenta.icono)}<span>${esc(cuenta.nombre)}</span>` : `${icon('cuentas')}<span>¿De qué cuenta es?</span>`)}</div>` : ''}
   </section>
   ${extracto.cuadra === false ? htmlAviso('Revisa los valores', 'Algunos no cuadran con los saldos del banco.') : ''}
   ${n ? htmlLineas('Si los agregas', [{ icono: 'cuentas', html: 'El saldo de tu cuenta no cambia: el banco ya lo descontó o lo sumó.' }]) : ''}
@@ -390,11 +392,11 @@ export const htmlHojaParte = elegido => `
     <button type="button" class="ficha-parte" data-action="anotar-poner" data-campo="tipo" data-valor="${tipo}" data-parte="${TIPOS[tipo].parte}" aria-pressed="${tipo === elegido}">${_icono(tipo)}<span>${nombre}</span>${tipo === elegido ? icon('check') : ''}</button>`).join('')}
   </div>`;
 
-export function htmlHojaCuenta({ cuentas, tarjetas, elegida, ocultos, otra }) {
+export function htmlHojaCuenta({ cuentas, tarjetas, elegida, ocultos, otra, accion }) {
   return `
   <ul class="ano-opciones" role="list">
-    ${cuentas.map(c => _opcion({ campo: 'cuentaId', valor: c.id, elegida: c.id === elegida, html: `${bancoAvatar(c.banco, c.icono)}<b>${esc(c.nombre)}</b>`, sub: ocultos ? '' : `Tienes ${esc(f(c.saldo ?? 0))}` })).join('')}
-    ${tarjetas.map(t => _opcion({ campo: 'cuentaId', valor: TARJETA_PREFIJO + t.id, elegida: TARJETA_PREFIJO + t.id === elegida, html: `<span class="ano-logo" aria-hidden="true">${icon('deudas')}</span><b>${esc(t.descripcion || 'Tarjeta')}</b>`, sub: 'Tarjeta de crédito' })).join('')}
+    ${cuentas.map(c => _opcion({ accion, campo: 'cuentaId', valor: c.id, elegida: c.id === elegida, html: `${bancoAvatar(c.banco, c.icono)}<b>${esc(c.nombre)}</b>`, sub: ocultos ? '' : `Tienes ${esc(f(c.saldo ?? 0))}` })).join('')}
+    ${tarjetas.map(t => _opcion({ accion, campo: 'cuentaId', valor: TARJETA_PREFIJO + t.id, elegida: TARJETA_PREFIJO + t.id === elegida, html: `<span class="ano-logo" aria-hidden="true">${icon('deudas')}</span><b>${esc(t.descripcion || 'Tarjeta')}</b>`, sub: 'Tarjeta de crédito' })).join('')}
     ${otra ? `<li><button type="button" class="ano-opcion" data-action="${otra}"><span class="ano-logo" aria-hidden="true">${icon('plus')}</span><b>Agregar otra cuenta</b></button></li>` : ''}
   </ul>`;
 }
@@ -403,17 +405,17 @@ export function htmlHojaCuenta({ cuentas, tarjetas, elegida, ocultos, otra }) {
 export const htmlHojaBancos = () => `
   <ul class="ano-opciones" role="list">${BANCOS_CO.filter(b => b.id !== 'Otro').map(b => _opcion({ campo: 'bancoNuevo', valor: b.id, html: `${bancoAvatar(b.id)}<b>${esc(b.id)}</b>` })).join('')}</ul>`;
 
-export const htmlHojaFecha = ({ fecha, hoyISO, ayerISO, calendario }) => `
+export const htmlHojaFecha = ({ fecha, hoyISO, ayerISO, calendario, accion = 'anotar-poner' }) => `
   <div class="ano-dias">
-    <button type="button" class="ini-boton" data-action="anotar-poner" data-campo="fecha" data-valor="${hoyISO}" aria-pressed="${fecha === hoyISO}">Hoy</button>
-    <button type="button" class="ini-boton" data-action="anotar-poner" data-campo="fecha" data-valor="${ayerISO}" aria-pressed="${fecha === ayerISO}">Ayer</button>
+    <button type="button" class="ini-boton" data-action="${accion}" data-campo="fecha" data-valor="${hoyISO}" aria-pressed="${fecha === hoyISO}">Hoy</button>
+    <button type="button" class="ini-boton" data-action="${accion}" data-campo="fecha" data-valor="${ayerISO}" aria-pressed="${fecha === ayerISO}">Ayer</button>
   </div>
   <h4 class="ano-titulo">Otro día</h4>
   ${calendario}`;
 
-export const htmlHojaCategoria = ({ categorias, elegida }) => `
+export const htmlHojaCategoria = ({ categorias, elegida, accion = 'anotar-poner' }) => `
   <div class="ano-categorias">${categorias.map(c => `
-    <button type="button" class="ano-categoria" data-action="anotar-poner" data-campo="categoria" data-valor="${esc(c.nombre)}" aria-pressed="${c.nombre === elegida}">${iconoCategoria(c.icono)}<span>${esc(c.nombre)}</span></button>`).join('')}
+    <button type="button" class="ano-categoria" data-action="${accion}" data-campo="categoria" data-valor="${esc(c.nombre)}" aria-pressed="${c.nombre === elegida}">${iconoCategoria(c.icono)}<span>${esc(c.nombre)}</span></button>`).join('')}
   </div>`;
 
 export function htmlHojaRepite({ elegida, frecuencia }) {
@@ -422,9 +424,9 @@ export function htmlHojaRepite({ elegida, frecuencia }) {
   return `<ul class="ano-opciones" role="list">${opciones.map(([valor, texto, sub]) => _opcion({ campo: 'frecuencia', valor, elegida: valor === elegida, html: `<b>${esc(texto)}</b>`, sub })).join('')}</ul>`;
 }
 
-export const htmlHojaCuotas = elegida => `
+export const htmlHojaCuotas = (elegida, accion = 'anotar-poner') => `
   <div class="ano-dias ano-dias--cuotas">${[1, 2, 3, 6, 12, 18, 24, 36, 48].map(n => `
-    <button type="button" class="ini-boton" data-action="anotar-poner" data-campo="cuotas" data-valor="${n}" aria-pressed="${n === elegida}" aria-label="${n === 1 ? 'Una cuota' : `${n} cuotas`}">${n}</button>`).join('')}
+    <button type="button" class="ini-boton" data-action="${accion}" data-campo="cuotas" data-valor="${n}" aria-pressed="${n === elegida}" aria-label="${n === 1 ? 'Una cuota' : `${n} cuotas`}">${n}</button>`).join('')}
   </div>`;
 
 /** Una sola casilla: el valor o el nombre. */

@@ -4,11 +4,12 @@
  * datos y no toca el DOM ni el estado.
  */
 
-import { TARJETA_PREFIJO, SUBCATEGORIAS_GASTO } from '../core/constants.js';
+import { CATEGORIAS_GASTO_USUARIO, SUBCATEGORIAS_GASTO, TARJETA_PREFIJO, iconoDeCategoriaGasto } from '../core/constants.js';
 import { dineroDeInicio } from '../infra/inicio.js';
-import { planSiNoAlcanza, cuentaHabitual } from '../dominio/gastos/logic.js';
+import { cuentaHabitual, ordenarCategoriasPorUso, planSiNoAlcanza } from '../dominio/gastos/logic.js';
 import { calcularProgreso } from '../dominio/presupuesto/logic.js';
 import { ingresoFijoParecido } from '../dominio/tesoreria/logic/ingresos.js';
+import { detalleDelDictado } from '../dominio/documentos/dictado.js';
 import { normal } from '../dominio/documentos/entender.js';
 
 /** @typedef {import('../dominio/documentos/entender.js').Anotacion & Record<string, any>} Anotacion */
@@ -185,4 +186,16 @@ export function repeticionDelIngreso(a, { ingresos = [], ingresosPuntuales = [] 
   if (a.frecuencia === '') return { frecuencia: '', fijo: null };
   const fijo = ingresoFijoParecido(a, ingresos, ingresosPuntuales);
   return { frecuencia: a.frecuencia || fijo?.frecuencia || '', fijo };
+}
+
+/** El día antes de `iso`. */
+export const ayer = (iso) => { const d = new Date(`${iso}T12:00:00`); d.setDate(d.getDate() - 1); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-'); };
+
+/** Lo que Finko sabe de un gasto por su nombre y su categoría: el detalle y si es necesidad o deseo. */
+export const detalleDe = (nombre, categoria) => (categoria ? detalleDelDictado(String(nombre ?? '').toLowerCase(), categoria) : { subcategoriaId: null, caracter: null });
+
+/** Las categorías de un gasto, primero las que más se usan, con su dibujo. */
+export function categoriasParaElegir({ gastos = [], categoriasPersonalizadas: propias = [] }) {
+  const suyas = propias.filter(c => (c.seccion ?? 'gasto') === 'gasto').map(c => c.nombre);
+  return ordenarCategoriasPorUso([...CATEGORIAS_GASTO_USUARIO, ...suyas], gastos).map(nombre => ({ nombre, icono: iconoDeCategoriaGasto(nombre, propias) }));
 }

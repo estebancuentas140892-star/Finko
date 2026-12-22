@@ -1096,9 +1096,6 @@
              inyecta la misma franja en las tres lentes; solo se ve bajo
              1024px. -->
         <div id="tabs-gast"></div>
-        <!-- GAS.7c (ADR 179 D3): la tarjeta de una línea que queda bajo las
-             pestañas al desplazar; gastos/view.js la pinta y la enciende. -->
-        <div id="gastos-compacta" hidden></div>
         <div id="proposito-gast">
           <!-- proposito.js inyecta el banner de propósito de sección (ADR 016) -->
         </div>
@@ -2576,7 +2573,7 @@
   <!-- ¿QUÉ ANOTAMOS? (ADR 275): Registrar en el teléfono. ui/anotar.js. La
        caja y los dos <input type="file"> no se repintan: así no se pierde el
        teclado ni lo escogido. -->
-  <div class="modal-overlay anotar" id="modal-anotar"
+  <div class="modal-overlay anotar con-mini" id="modal-anotar"
        role="dialog" aria-modal="true" aria-labelledby="anotar-titulo" aria-hidden="true">
     <div class="modal anotar__hoja">
       <header class="anotar__cab" data-etapa>
@@ -2598,6 +2595,25 @@
       <input type="file" id="anotar-camara" accept="image/*" capture="environment" hidden>
       <input type="file" id="anotar-archivo" accept="image/*,application/pdf" hidden>
       <div id="anotar-mini"></div>
+    </div>
+  </div>
+
+  <!-- EL RECIBO DE UN GASTO, los gastos de una categoría y el mes, en el teléfono (ADR 276): ui/recibo-gasto.js. -->
+  <div class="modal-overlay modal-overlay--sheet con-mini" id="modal-dia"
+       role="dialog" aria-modal="true" aria-labelledby="dia-hoja-titulo" aria-hidden="true">
+    <div class="modal modal--sheet ini-hoja">
+      <button class="modal__close ini-hoja__cerrar" type="button" data-action="modal-close" data-etapa aria-label="Cerrar">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+      <div class="ini-hoja__interior" data-etapa>
+        <div class="ini-hoja__cabeza">
+          <h2 class="ini-hoja__titulo" id="dia-hoja-titulo" tabindex="-1">Tu gasto</h2>
+        </div>
+        <div class="ini-hoja__cuerpo" id="dia-hoja-cuerpo"></div>
+      </div>
+      <input type="file" id="dia-camara" accept="image/*" capture="environment" hidden>
+      <input type="file" id="dia-archivo" accept="image/*,application/pdf" hidden>
+      <div id="dia-mini"></div>
     </div>
   </div>
 

@@ -4465,41 +4465,8 @@ label.config-accion { cursor: pointer; }
   .gastos-dia__mas .icon { --fk-icon-size: var(--fk-icon-sm); color: var(--fk-text-secondary); }
 
   /* La tarjeta de una línea, fija bajo las pestañas al desplazar. */
-  #gastos-compacta {
-    position: fixed;
-    top: calc(env(safe-area-inset-top, 0px) + 64px);
-    left: var(--fk-space-4);
-    right: var(--fk-space-4);
-    z-index: calc(var(--fk-z-dropdown) - 2);
-  }
-  #gastos-compacta[hidden] { display: none; }
-  .gastos-compacta {
-    --hero-c: var(--fk-dom-gastos);
-    display: flex;
-    align-items: center;
-    gap: var(--fk-space-2);
-    min-height: 52px;
-    padding: var(--fk-space-2) var(--fk-space-3);
-    border-radius: var(--fk-radius-lg);
-    color: var(--fk-hero-texto);
-    background: linear-gradient(150deg,
-      color-mix(in srgb, var(--hero-c) 52%, var(--fk-hero-tinta)) 0%,
-      color-mix(in srgb, var(--hero-c) 30%, var(--fk-hero-tinta)) 100%);
-    box-shadow: var(--fk-hero-filo), 0 10px 24px -14px color-mix(in srgb, var(--hero-c) 55%, transparent);
-    --fk-text-secondary: var(--fk-hero-texto-2);
-  }
-  .gastos-compacta__mes { flex: 1; min-width: 0; font-weight: var(--fk-font-semibold); }
-  .gastos-compacta__valor {
-    font-family: var(--fk-font-mono);
-    font-size: var(--fk-text-lg);
-    font-weight: var(--fk-font-extrabold);
-    font-variant-numeric: tabular-nums;
-  }
-  .gastos-compacta__cuantos { font-size: var(--fk-text-sm); color: var(--fk-hero-texto-2); }
-  .gastos-compacta .hero-gastos__signo { font-size: 0.6em; }
 }
 @media (min-width: 1024px) {
-  #gastos-compacta { display: none; }
 }
 
 /* D4 (GAS.7d): Fijos. */
@@ -5160,66 +5127,8 @@ label.config-accion { cursor: pointer; }
 
   /* Semanas anteriores: el encabezado y una tarjeta con una fila por
      semana; abierta, sus días van debajo de la fila. */
-  .gastos-semanas { margin-block-start: var(--fk-space-4); }
-  .gastos-semanas__head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    padding: 0 4px var(--fk-space-2);
-  }
-  .gastos-semanas__titulo {
-    margin: 0;
-    font-family: var(--fk-font-display);
-    font-size: 0.9375rem;
-    font-weight: var(--fk-font-extrabold);
-  }
-  .gastos-semanas__ayuda { font-size: 0.78125rem; color: var(--fk-text-muted); }
-  .gastos-semanas__lista {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border: 1px solid var(--fk-border-subtle);
-    border-radius: 18px; /* sin token: el radio de las tarjetas de la lista */
-    background: var(--fk-bg-surface);
-    box-shadow: var(--fk-shadow-sm);
-    overflow: hidden;
-  }
-  .gastos-semana + .gastos-semana { border-top: 1px solid var(--fk-border-subtle); }
-  .gastos-semana__fila {
-    display: flex;
-    align-items: center;
-    gap: var(--fk-space-3);
-    width: 100%;
-    min-height: 56px;
-    padding: var(--fk-space-3) 14px;
-    border: 0;
-    background: transparent;
-    color: var(--fk-text-primary);
-    font: inherit;
-    text-align: start;
-    cursor: pointer;
-  }
-  .gastos-semana__textos { display: flex; flex: 1; flex-direction: column; min-width: 0; }
-  .gastos-semana__rango { font-size: var(--fk-text-sm); font-weight: var(--fk-font-semibold); }
-  .gastos-semana__cuantos { margin-block-start: 2px; font-size: var(--fk-text-xs); color: var(--fk-text-muted); }
-  .gastos-semana__total {
-    font-family: var(--fk-font-display);
-    font-size: var(--fk-text-sm);
-    font-weight: var(--fk-font-bold);
-    color: var(--fk-text-secondary);
-    font-variant-numeric: tabular-nums;
-  }
-  .gastos-semana__chev { --fk-icon-size: 18px; color: var(--fk-text-muted); }
-  .gastos-semana--abierta .gastos-semana__chev { rotate: 180deg; }
-  .gastos-semana__dias { padding: 0 var(--fk-space-2) var(--fk-space-2); }
-  .gastos-semana__dias .gastos-dia { margin-block-start: var(--fk-space-2); }
 
   /* La tarjeta de una línea que queda pegada al desplazar, también bosque. */
-  .gastos-compacta {
-    background: var(--fk-resumen);
-    box-shadow: var(--fk-resumen-sombra);
-  }
-  .gastos-compacta .hero-gastos__signo { font-size: inherit; }
 
   /* Entre las pestañas y la tarjeta, el aire del tablero (16). */
   :is(.bloque-gastos, .bloque-ahorro) > .bloque-tabs { margin-bottom: var(--fk-space-4); }
@@ -6570,11 +6479,6 @@ label.config-accion { cursor: pointer; }
 @media (max-width: 1023px) {
   /* La compacta es el resumen de Día a día: bosque, como su tarjeta
      (ADR 182 D1), y no el coral de GAS.7c que se leía café. */
-  .gastos-compacta {
-    background: var(--fk-resumen);
-    box-shadow: var(--fk-resumen-sombra);
-    --fk-hero-texto-2: var(--fk-resumen-texto-2);
-  }
 }
 
 /* ════════════════════════════════════════════════════════════
@@ -6673,7 +6577,6 @@ label.config-accion { cursor: pointer; }
 
 /* D2 (GAS.10a): la primera vez de Día a día. */
 @media (max-width: 1023px) {
-  #lista-gastos .dia-nuevo { gap: 0; }
   /* Tino al lado de la frase, sin el sol ni el botón. */
   .dia-nuevo__tarjeta--fila {
     flex-direction: row;
@@ -6690,26 +6593,12 @@ label.config-accion { cursor: pointer; }
     font-size: 1.1875rem;
   }
   .dia-nuevo__tarjeta--fila .dia-nuevo__texto { margin-block-start: 6px; }
-  #lista-gastos .dia-nuevo__pregunta { margin: 22px 0 10px; }
-  #lista-gastos .dia-nuevo__teja {
-    min-height: 0;
-    padding: var(--fk-space-3) 2px 10px;
-    border-radius: var(--fk-space-4);
-    font-size: var(--fk-text-xs);
-    font-weight: var(--fk-font-semibold);
-  }
-  #lista-gastos .dia-nuevo__teja .cat-teja { width: 44px; height: 44px; border-radius: 14px; }
   /* GAS.13a (ADR 188 D1): "Bus, taxi y apps" va en dos renglones; las cuatro
      tejas miden lo mismo y el nombre va centrado. */
   .dia-nuevo__tejas > li { display: flex; }
   /* TEL.1b (ADR 199 D7): 2 x 2 hasta que las cuatro caben con su palabra
      más larga ("Restaurantes", 79,8 px a 12 px, más 2 de aire por lado):
      22,5 rem de ancho, que crecen con la letra del sistema. */
-  #lista-gastos .dia-nuevo { container: dia-nuevo / inline-size; }
-  #lista-gastos .dia-nuevo__tejas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  @container dia-nuevo (width >= 22.5rem) {
-    #lista-gastos .dia-nuevo__tejas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  }
   .dia-nuevo__teja > span { text-align: center; line-height: 1.2; text-wrap: balance; }
   /* La pista punteada, con el ícono de lo que se repite en frambuesa. */
   .dia-nuevo__pista--punteada {

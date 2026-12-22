@@ -20,6 +20,7 @@
 
 import { S, EventBus } from '../core/state.js';
 import { save } from '../core/storage.js';
+import { icon } from '../infra/icons.js';
 import { hoy, f } from '../infra/utils.js';
 import { registrarRender, renderAll, SALDO_MASCARA_CUENTA } from '../infra/render.js';
 import { registrarAccion } from './actions.js';
@@ -102,7 +103,7 @@ const SLOTS_BLOQUE_GASTOS = ['gast', 'compromisos', 'presupuesto'];
  */
 export function htmlBloqueGastos() {
   const tab = ({ hash, etiqueta }) => `
-          <a class="bloque-tabs__tab" href="#${hash}" data-section="${hash}" aria-label="${etiqueta}">
+          <a class="bloque-tabs__tab" href="#${hash}" data-section="${hash}" data-parte="${hash}" aria-label="${etiqueta}">
             <span class="bloque-tabs__label">${etiqueta}</span>
             <span class="badge bloque-tabs__badge" aria-hidden="true" hidden></span>
           </a>`;
@@ -196,15 +197,15 @@ export function claveDelOjo(el) {
 export function sincronizarBloqueGastos(estado = estadoLentesGastos()) {
   sincronizarOjos();
 
-  // GAS.13d (ADR 188 D4): una insignia roja con el número: pagos vencidos en
-  // Fijos, cuotas vencidas en Deudas, límites pasados en Límites. Sin
-  // pendientes no hay insignia; Día a día no la lleva.
+  // ADR 276 D6: un ícono de aviso y no un número: rojo si hay algo vencido
+  // (Fijos y Deudas), ámbar si pasaste un límite. El cuánto lo dice el nombre
+  // de la pestaña. Día a día no avisa.
   pintarEstadoLente('fijos', estado.vencidosFijos ?? 0,
-    'Fijos', n => `${n} ${n === 1 ? 'vencido' : 'vencidos'}`);
+    'Fijos', n => `${n} ${n === 1 ? 'vencido' : 'vencidos'}`, 'aviso');
   pintarEstadoLente('deudas', estado.vencidasDeudas ?? 0,
-    'Deudas', n => `${n} ${n === 1 ? 'cuota vencida' : 'cuotas vencidas'}`);
+    'Deudas', n => `${n} ${n === 1 ? 'cuota vencida' : 'cuotas vencidas'}`, 'aviso');
   pintarEstadoLente('presupuesto', estado.excedidos,
-    'Límites', n => `${n === 1 ? 'un límite pasado' : `${n} límites pasados`}`);
+    'Límites', n => `${n === 1 ? 'un límite pasado' : `${n} límites pasados`}`, 'aviso');
 }
 
 /**
@@ -231,14 +232,15 @@ export function sincronizarOjos() {
  * @param {number} n
  * @param {string} etiqueta
  * @param {(n:number) => string} frase
- * @param {boolean} [comoPunto=false] Muestra un punto en vez del número.
+ * @param {''|'punto'|'aviso'} [como=''] Un punto o un ícono de aviso en vez del número.
  */
-export function pintarEstadoLente(hash, n, etiqueta, frase, comoPunto = false) {
+export function pintarEstadoLente(hash, n, etiqueta, frase, como = '') {
   document.querySelectorAll(`.bloque-tabs__tab[data-section="${hash}"]`).forEach((tab) => {
     const badge = tab.querySelector('.bloque-tabs__badge');
     if (badge) {
-      badge.textContent = n > 0 && !comoPunto ? String(n) : '';
-      badge.classList.toggle('bloque-tabs__badge--punto', comoPunto);
+      if (como === 'aviso') badge.innerHTML = n > 0 ? icon('alert') : '';
+      else badge.textContent = n > 0 && !como ? String(n) : '';
+      badge.classList.toggle('bloque-tabs__badge--punto', como === 'punto');
       badge.hidden = n === 0;
     }
     tab.setAttribute('aria-label', n > 0 ? `${etiqueta}, ${frase(n)}` : etiqueta);

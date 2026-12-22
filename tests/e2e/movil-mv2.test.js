@@ -180,7 +180,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     test.skip(new Date().getDate() < 8, 'la lista del mes aún no se desplaza');
     await seedConGastos(page);
     await page.goto('/#gast');
-    await page.waitForSelector('#sec-gast.active #lista-gastos .list-item', { timeout: 10_000 });
+    await page.waitForSelector('#sec-gast.active #lista-gastos .dia-gasto', { timeout: 10_000 });
 
     const historial = page.locator('#sec-gast [data-action="gastos-ver-historial"]');
     // Al fondo de la lista, y quieto: los días fuera de pantalla miden una
@@ -195,7 +195,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     expect(await scrollY(page)).toBeGreaterThan(300);
     // La fila que se estaba leyendo, y dónde estaba en la pantalla.
     const leida = await page.evaluate(() => {
-      const el = [...document.querySelectorAll('#lista-gastos .list-item[data-id]')]
+      const el = [...document.querySelectorAll('#lista-gastos .dia-gasto[data-id]')]
         .find(f => { const r = f.getBoundingClientRect(); return r.top >= 0 && r.bottom <= window.innerHeight; });
       return el ? { id: el.dataset.id, top: Math.round(el.getBoundingClientRect().top) } : null;
     });
@@ -215,13 +215,13 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect(page.locator('#sec-gast.active')).toBeVisible();
     // De vuelta en la misma fila, a la misma altura de la pantalla.
     await expect.poll(() => page.evaluate((id) => Math.round(
-      document.querySelector(`#lista-gastos .list-item[data-id="${id}"]`).getBoundingClientRect().top), leida.id))
+      document.querySelector(`#lista-gastos .dia-gasto[data-id="${id}"]`).getBoundingClientRect().top), leida.id))
       .toBeGreaterThan(leida.top - 4);
     // GAS.8b (ADR 182 D2): con las semanas anteriores plegadas la lista es
     // corta y la fila puede caer en el primer día, que entra con su cascada
     // (8 px que se asientan en ~100 ms): se mide ya quieta.
     await expect.poll(() => page.evaluate((id) => Math.round(
-      document.querySelector(`#lista-gastos .list-item[data-id="${id}"]`).getBoundingClientRect().top), leida.id))
+      document.querySelector(`#lista-gastos .dia-gasto[data-id="${id}"]`).getBoundingClientRect().top), leida.id))
       .toBeLessThan(leida.top + 4);
   });
 
@@ -234,17 +234,17 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect(page.locator('.section__volver--contexto')).toHaveCount(0);
   });
 
-  test('la fila mide una línea y abre la ficha del gasto, que es su formulario (D4, ADR 142 D6)', async ({ page }) => {
+  test('la fila abre el recibo y "Ver todos los datos" lleva a la ficha, que es su formulario (ADR 276 D4, ADR 142 D6)', async ({ page }) => {
     await seedConGastos(page);
     await page.goto('/#gast');
-    const fila = page.locator('#lista-gastos .list-item').first();
+    const fila = page.locator('#lista-gastos .dia-gasto').first();
     await expect(fila).toBeVisible({ timeout: 10_000 });
 
     const caja = await fila.boundingBox();
     expect(caja.height).toBeLessThan(90);
-    await expect(fila.locator('.list-item__action')).toBeHidden();
 
-    await fila.locator('.list-item__detalle').click();
+    await fila.click();
+    await page.locator('#modal-dia[data-open] [data-action="recibo-datos"]').click();
     // FORM.2d (ADR 142 D6): la ficha es el formulario; editar ya no reabre el de crear.
     const hoja = page.locator('#modal-gasto[data-open]');
     await expect(hoja).toHaveCount(1);
@@ -347,7 +347,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
   test('Día a día no tiene chips de categoría: buscar es la lupa de la cabecera (GAS.18, ADR 205 D1)', async ({ page }) => {
     await seedConGastos(page);
     await page.goto('/#gast');
-    await expect(page.locator('#lista-gastos .list-item').first()).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('#lista-gastos .dia-gasto').first()).toBeVisible({ timeout: 10_000 });
     await expect(page.locator('#panel-filtros-gastos .filtros-bar')).toHaveCount(0);
     await expect(page.locator('#panel-filtros-gastos button.chip')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
@@ -1025,13 +1025,13 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await seedConGastos(page);
     await page.goto('/#gast');
     test.skip(!(await page.evaluate(() => Array.isArray(window.__vigias))), 'este Chromium no trae CloseWatcher');
-    const fila = page.locator('#lista-gastos .list-item--detalle').first();
+    const fila = page.locator('#lista-gastos .dia-gasto').first();
     await expect(fila).toBeVisible({ timeout: 10_000 });
-    await fila.locator('.list-item__detalle').click();
-    await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(1);
+    await fila.click();
+    await expect(page.locator('#modal-dia[data-open]')).toHaveCount(1);
 
     await page.evaluate(() => window.__vigias.at(-1).close());
-    await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(0);
+    await expect(page.locator('#modal-dia[data-open]')).toHaveCount(0);
     await expect(page).toHaveURL(/#gast$/);
   });
 
@@ -1109,12 +1109,13 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await page.goto('/#gast');
     // GAS.7c (ADR 179 D3): la semilla junta varios gastos en el día de hoy y
     // el día se pliega; "N gastos más" lo abre.
-    await expect(page.locator('#lista-gastos .list-item--detalle').first()).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('#lista-gastos .dia-gasto').first()).toBeVisible({ timeout: 10_000 });
     const mas = page.locator('#lista-gastos [data-action="gastos-dia-mas"]');
     if (await mas.count()) await mas.first().click();
-    const fila = page.locator('#lista-gastos .list-item--detalle[data-id="g0"]');
+    const fila = page.locator('#lista-gastos .dia-gasto[data-id="g0"]');
     await expect(fila).toBeVisible({ timeout: 10_000 });
-    await fila.locator('.list-item__detalle').click();
+    await fila.click();
+    await page.locator('#modal-dia[data-open] [data-action="recibo-datos"]').click();
     const hoja = page.locator('#modal-gasto[data-open]');
     await expect(hoja.locator('#gasto-papel-categoria')).toHaveText('Mercado');
     await expect(hoja.locator('#gasto-papel-cuenta')).toContainText('Nequi');

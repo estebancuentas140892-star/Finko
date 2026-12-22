@@ -12,6 +12,18 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(gastos): DIA.1, Día a día por piezas y el gasto como recibo · 2026-12-22
+
+[ADR 276](DECISIONS/276-dia-a-dia-por-piezas.md); ficha [`contexto/dia-a-dia.md`](contexto/dia-a-dia.md). SW v1045. Solo el teléfono.
+
+- Corregir y borrar tienen una sola función en el dominio, que usan el recibo y el formulario; borrar devuelve cómo deshacerlo.
+- El límite pasado va en ámbar también en Inicio y Límites: el rojo queda para lo vencido.
+- La pestaña activa de la barra de abajo es verde en todas las secciones (en Gastos era roja).
+- Con el ojo cerrado las piezas quedan iguales: el tamaño también cuenta cuánto.
+- Salieron del teléfono la comparación con el mes anterior, la tarjeta que quedaba pegada al bajar y el resumen de seis meses de Día a día.
+- En el calendario de Registrar, el día elegido salía blanco sobre blanco: ya se ve.
+- Las pruebas del teléfono sobre la tarjeta, el vacío con tejas y la ficha del gasto anteriores se reescribieron para la pantalla nueva.
+
 ### feat(registrar): REG.2, "¿Qué anotamos?", una sola pantalla para anotar · 2026-12-22
 
 [ADR 275](DECISIONS/275-una-sola-pantalla-para-anotar.md); ficha [`contexto/anotar.md`](contexto/anotar.md). SW v1044. Solo el teléfono.

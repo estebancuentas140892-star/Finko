@@ -72,7 +72,8 @@ const _SE_ANOTA = {
  */
 export const HOJAS_PARA_QUE = Object.freeze({
   gast: {
-    texto: 'Aquí anotas lo que gastas en el día: el mercado, el bus, un café. Así ves en qué se te va el dinero.',
+    texto: 'Aquí queda lo que gastas cada día: comida, transporte, compras.',
+    bueno: ['Cada pieza es una categoría. Si es más grande, te llevó más dinero. Tócala y verás sus gastos.'],
     grupo: { titulo: 'No va aquí', filas: [
       ['fijos', 'Lo que pagas cada mes: arriendo, servicios'],
       ['deudas', 'Cuotas de créditos y lo que debes'],
