@@ -75,7 +75,7 @@ test('cada empresa sale con su logo en la lista y en el detalle', async ({ page 
   await abrir(page, { ...ESTADO, gastos: [], compromisos: [fijo('net', 'Netflix', 44_900, 23), fijo('epm', 'EPM', 290_000, 26), fijo('arr', 'Arriendo', 900_000, 28)] });
   const sec = page.locator('#sec-compromisos');
   await expect(sec.locator('[data-id="net"] .logo-marca use').first()).toHaveAttribute('href', '#b-netflix');
-  await expect(sec.locator('[data-id="epm"] .logo-marca').first()).toHaveText('EP');
+  await expect(sec.locator('[data-id="epm"] .logo-marca use').first()).toHaveAttribute('href', '#b-epm');
   await expect(sec.locator('[data-id="arr"] .logo-marca')).toHaveCount(0);
   await sec.locator('[data-action="fijo-ver"][data-id="net"]').first().click();
   await expect(hoja(page).locator('.logo-marca use')).toHaveAttribute('href', '#b-netflix');

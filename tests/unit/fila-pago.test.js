@@ -114,7 +114,7 @@ describe('el logo por el nombre (ADR 281)', () => {
     const html = logoEnElNombre(marcaPorNombre('Netflix'));
     expect(html).toContain('#b-netflix');
     expect(html).toContain('aria-hidden="true"');
-    expect(logoEnElNombre(marcaPorNombre('EPM'))).toContain('>EP</span>');
+    expect(logoEnElNombre(marcaPorNombre('Enel'))).toContain('>EN</span>');
     expect(logoEnElNombre(null)).toBe('');
   });
 });
