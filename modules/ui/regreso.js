@@ -25,6 +25,7 @@ import { nombreCortoCuenta } from '../infra/cuenta-helper.js';
 import { guardar, editar } from '../infra/crud.js';
 import { miles, desdeMiles } from '../infra/miles.js';
 import { pagosPendientesDelMes } from '../infra/estado-obligacion.js';
+import { loQueBaja } from '../infra/interes-deuda.js';
 import { gastoDePagoCompromiso, bajarSaldoDeuda, esCompromisoDeuda, cambioDelPago } from '../infra/pago-compromiso.js';
 import { situacionDelFijo } from '../infra/vencimientos.js';
 import { esFijoEnOtraMoneda } from '../infra/monedas.js';
@@ -241,8 +242,8 @@ function _guardar(plan, pagos) {
     const periodos = pagos.find(p => p.id === id)?.periodos ?? 1;
     const periodo = esFijoEnOtraMoneda(comp) ? situacionDelFijo(comp, S.gastos ?? [], hoy()).fecha : null;
     // Sin 4x1000: la cuenta queda en el saldo que la persona dijo, que ya lo trae.
-    gastoDePagoCompromiso(comp, { monto, fecha: hoy(), cuentaId, periodos, cambio: cambioDelPago(comp, { pesos: monto, total: monto, periodos, periodo }) });
-    if (esCompromisoDeuda(comp)) bajarSaldoDeuda(comp, monto);
+    const g = gastoDePagoCompromiso(comp, { monto, fecha: hoy(), cuentaId, periodos, cambio: cambioDelPago(comp, { pesos: monto, total: monto, periodos, periodo }) });
+    if (esCompromisoDeuda(comp)) bajarSaldoDeuda(comp, loQueBaja(g));
     const cuenta = cuentaId && S.cuentas.find(c => c.id === cuentaId);
     if (cuenta) editar('cuentas', cuentaId, { saldo: (Number(cuenta.saldo) || 0) - monto });
   }

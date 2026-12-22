@@ -231,6 +231,10 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  *                                    los de ese día: no se recalculan. Sin migración.
  * @property {boolean|null} [cobroEstimado] ADR 280: `monto` son los pesos calculados con la
  *                                    tasa; falta lo que cobró el banco.
+ * @property {number} [interes]       ADR 283, en el pago de una deuda: lo que se fue en el
+ *                                    interés del mes y no bajó la deuda. Sin migración.
+ * @property {{ tipo: 'mora'|'seguros'|'otro', monto: number }} [cargo] ADR 283: lo que
+ *                                    el banco cobró de más. Va dentro de `monto`.
  * @property {number} [cuotas]        MC.16d. Solo con `consumoTC`: a cuántas cuotas se
  *                                    difirió el consumo (1 = pago único). Sube
  *                                    `cuotaMensual` de la tarjeta en `monto / cuotas`; no
@@ -320,6 +324,10 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  *                                       compra que se paga aparte; la última es `fechaFin`.
  * @property {string|null} [cuentaPagoId] ADR 277, solo tipo='fijo': la cuenta con que se paga
  *                                       (sin pago automático). FK a Cuenta.id.
+ * @property {number|null} [interesRevisado] ADR 283, solo en deudas: la tasa con la que la
+ *                                       persona ya dijo "Ya lo revisé" al aviso del máximo legal.
+ * @property {Object|null} [eraDeuda]   ADR 283, solo tipo='fijo': los datos que tenía como
+ *                                       deuda y los ids de sus `pagos`, por si vuelve.
  * @property {string|null} [moneda]     MON.1 (ADR 222), solo tipo='fijo': ISO 4217 del
  *                                       cobro ('USD', 'EUR'...). Ausente o null: en pesos.
  * @property {number|null} [montoOriginal] MON.1: el valor en esa moneda. `monto` son sus
@@ -717,6 +725,12 @@ export function createInitialState() {
        */
       semanaVista: null,
       semanaCuidar: null,
+      /**
+       * Cómo quiere salir de sus deudas (ADR 283): `{ forma: 'avalancha' |
+       * 'bolaNieve' | null, extra }`. Solo ordena y calcula; no cambia ninguna
+       * cuota. Sin bump de schema: ausente se lee como la forma recomendada.
+       */
+      planDeudas: null,
       /**
        * Lo que la persona decidió hacer cuando no le alcanza para los pagos
        * del mes (INI.9b, ADR 270 D8): `{ tipo: 'fondo'|'esperar'|'fecha', mes,

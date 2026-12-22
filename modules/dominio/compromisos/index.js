@@ -33,6 +33,7 @@ import { confirmar } from '../../ui/confirm.js';
 import { mostrarToast } from '../../ui/toast.js';
 import { resolverPagoConPreferida, resolverPagoConSelector, wireToggleDebitoAutomatico, cuentaHabitualDe, cuentaPropuesta, nombreCortoCuenta, VOLVER, mensajeSinSaldo } from '../../infra/cuenta-helper.js';
 import { asignarSplitsPorItem } from '../../infra/distribuir-pago.js';
+import { interesDelPago, loQueBaja } from '../../infra/interes-deuda.js';
 import { gastoDePagoCompromiso, bajarSaldoDeuda, fechaPagoDelMes, aplicarPagosCompromisos, gmfDeRetiro, anotarPagadoPorFuera } from '../../infra/pago-compromiso.js';
 import { vencimientosSinPagar, ocurrenciasEnRango } from '../../infra/vencimientos.js';
 import { wireIconoPicker } from '../../infra/icon-picker.js';
@@ -84,7 +85,6 @@ import {
   filtroDeLente,
   lentePorPagar,
   setGrupoDeudas,
-  tipoDeLaPuertaVisible,
 } from './view.js';
 import { montarCalendario } from '../../ui/calendario-finko.js';
 import { sincronizarBotonCentral } from '../../ui/shell.js';
@@ -293,9 +293,10 @@ function _verCompromisoEnPorPagar({ id } = {}) {
   setTimeout(() => {
     renderSmart(_renderTodo, 'compromisos');
     if (!id) return;
-    // En el teléfono, los fijos van en su lista propia (ADR 277).
+    // En el teléfono, los fijos y las deudas van en su lista propia (ADR 277 y 283).
     const destino = document.querySelector(`#lista-compromisos .deuda-card[data-id="${CSS.escape(id)}"]`)
-      ?? document.querySelector(`#sec-compromisos [data-action="fijo-ver"][data-id="${CSS.escape(id)}"]`)?.closest('li, section');
+      ?? document.querySelector(`#sec-compromisos [data-action="fijo-ver"][data-id="${CSS.escape(id)}"]`)?.closest('li, section')
+      ?? document.querySelector(`#lista-compromisos .deu-lista [data-id="${CSS.escape(id)}"]`)?.closest('li');
     if (!destino) return;
     destino.scrollIntoView({ behavior: 'smooth', block: 'center' });
     // N7 (ADR 116 D1): con 20 filas a la vista nada decía cuál era la pedida.
@@ -915,11 +916,7 @@ function _elegirTipoNuevoAMano() {
   const filtro = filtroDeLente() ?? getFiltroPorPagar();
   if (filtro === 'fijo')  { _nuevoGastoFijo(); return; }
   if (filtro === 'deuda') {
-    // DEU.1a (ADR 207 D1): en el teléfono, la puerta que se ve ya dice el
-    // tipo; sin deudas (o en escritorio) no hay puerta y se pregunta.
-    const tipo = tipoDeLaPuertaVisible();
-    if (tipo) _elegirTipoNuevoIr({ dataset: { tipo } });
-    else _nuevoCompromiso();
+    _nuevoCompromiso();
     return;
   }
   const overlay = document.getElementById('modal-compromiso-tipo');
@@ -2102,7 +2099,8 @@ function _pintarPapelAbono(form, deuda) {
   const faltan = form.querySelector('#abono-papel-faltan');
   if (faltan) {
     faltan.hidden = !(monto > 0);
-    const despues = Math.max(saldo - monto, 0);
+    const fecha = form.querySelector('[name="fecha"]')?.value || hoy();
+    const despues = Math.max(saldo - monto + interesDelPago(deuda, S.gastos, monto, fecha), 0);
     const html = htmlFilaPapel({ icono: 'i-saldo', rotulo: despues > 0 ? 'Después te faltan' : 'Con este abono', valor: despues > 0 ? f(despues) : 'Saldas la deuda' });
     if (faltan.innerHTML !== html) faltan.innerHTML = html;
   }
@@ -2172,10 +2170,11 @@ async function _guardarAbono() {
   const adjuntoId = form.dataset.adjuntoId || null;
   // MOV.3 (ADR 154 D3): las partes del abono se deshacen juntas.
   const operacionId = repartido ? genId() : null;
+  let bajaLaDeuda = 0;
   for (const s of splits) {
     // GMF.1b (ADR 165 D4): el abono también paga su 4x1000.
     const gmf = gmfDeRetiro(s.cuentaId, s.monto, datos.fecha);
-    gastoDePagoCompromiso(deuda, {
+    bajaLaDeuda += loQueBaja(gastoDePagoCompromiso(deuda, {
       monto:    s.monto,
       fecha:    datos.fecha,
       cuentaId: s.cuentaId,
@@ -2183,15 +2182,15 @@ async function _guardarAbono() {
       operacionId,
       costoGMF: gmf,
       adjuntoId,
-    });
+    }));
     const cuenta = S.cuentas.find(x => x.id === s.cuentaId);
     if (cuenta) {
       editar('cuentas', s.cuentaId, { saldo: (cuenta.saldo ?? 0) - s.monto - gmf });
     }
   }
 
-  // Reducir el saldo de la deuda por el total abonado (ARQ.2 punto 2).
-  bajarSaldoDeuda(deuda, montoAjustado);
+  // El saldo baja una vez, sin el interés del mes (ARQ.2 punto 2, ADR 283).
+  bajarSaldoDeuda(deuda, bajaLaDeuda);
 
   const overlay = document.getElementById('modal-abono');
   if (overlay) cerrarModal(overlay);
@@ -3430,8 +3429,7 @@ export function initCompromisos() {
     for (const it of abonos) {
       const deuda = S.compromisos.find(c => c.id === it.id);
       if (!deuda) continue;
-      gastoDePagoCompromiso(deuda, { monto: it.monto, fecha: hoy(), cuentaId: cuentaOrigenId });
-      bajarSaldoDeuda(deuda, it.monto);
+      bajarSaldoDeuda(deuda, loQueBaja(gastoDePagoCompromiso(deuda, { monto: it.monto, fecha: hoy(), cuentaId: cuentaOrigenId })));
     }
   });
 

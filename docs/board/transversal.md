@@ -14,9 +14,9 @@
 - Prioridad  : baja
 - Estado     : pendiente, pide confirmación (borra archivos y pruebas)
 - Área       : code
-- Objetivo   : retirar `modules/ui/hamaca.js` con sus pruebas (ADR 270) y, si nadie la quiere en Mis cuentas, la oferta de salario al crear una cuenta de nómina (`_ofrecerSalario`, ADR 271)
-- Secciones  : Inicio, Mis cuentas
-- Archivos   : `modules/ui/hamaca.js`, `modules/dominio/tesoreria/`
+- Objetivo   : retirar `modules/ui/hamaca.js` con sus pruebas (ADR 270) y, si nadie la quiere en Mis cuentas, la oferta de salario al crear una cuenta de nómina (`_ofrecerSalario`, ADR 271); y lo que el [ADR 283](../DECISIONS/283-deudas-dice-por-cual-empezar.md) dejó sin entrada en el teléfono: `_renderInventarioDeudas`, `_renderFilaInventario`, `_renderVacioDeudas`, `setGrupoDeudas`, la acción `comp-ver-grupo`, la hoja del plan y el papel del abono del teléfono
+- Secciones  : Inicio, Mis cuentas, Deudas
+- Archivos   : `modules/ui/hamaca.js`, `modules/dominio/tesoreria/`, `modules/dominio/compromisos/views/`, `styles/identidad.css` (`.deudas-puerta*`, `.deuda-inv__*`: algunas clases siguen en uso)
 - Depende de : nada
 - Modelo     : baja, esfuerzo bajo
 

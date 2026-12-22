@@ -12,6 +12,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
+import { abrirFichaDeLaDeuda } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
@@ -106,7 +107,7 @@ test.describe('ENT.4 - los montos sueltos en una mini-hoja', () => {
     await sembrar(page, estadoBase({ cuentas: [BANCOLOMBIA], compromisos: [VISA_SIN_TASA] }));
     await page.goto('/#compromisos');
     await page.waitForSelector('#sec-compromisos.active', { timeout: 10_000 });
-    await page.locator('.deuda-inv__fila[data-id="t1"] .list-item__detalle').click();
+    await abrirFichaDeLaDeuda(page, 't1');
     await page.locator('#modal-detalle-fila [data-target-action="abrir-avance"]').click();
     const form = page.locator('#form-avance');
     await teclearMonto(form, ['5', '0', '0', '000']);

@@ -12,6 +12,7 @@
  * `faltantes`; una deuda sin cuota tampoco se simula.
  */
 
+import { loQueBaja } from '../../../infra/interes-deuda.js';
 import { f } from '../../../infra/utils.js';
 import { compromisosActivos, esDeuda, tasaEADe } from './modelo.js';
 import { simularPagoDeuda, simularEstrategiaPago, compararEstrategias } from './estrategia.js';
@@ -68,7 +69,7 @@ export function avanceDeDeuda(c, gastos) {
   let pagos = 0;
   for (const g of Array.isArray(gastos) ? gastos : []) {
     if (!c?.id || g?.compromisoId !== c.id || g.consumoTC) continue;
-    pagado += Number(g.monto) || 0;
+    pagado += loQueBaja(g);
     pagos += 1;
   }
   const total = Math.max(saldo + pagado, Number(c?.montoAcreditado) || 0);

@@ -25,6 +25,7 @@ import { guardarConElGasto } from '../dominio/documentos/index.js';
 import {
   borrarFijo, cambiarFijo, corregirPago, cuentaDelFijo, deshacerPago, fijoPorId, fondoDelPago, losDentroDe, pagarFijo, pausarFijo, reactivarFijo,
 } from '../dominio/compromisos/acciones-fijo.js';
+import { puedeSerDeuda } from '../dominio/compromisos/acciones-deuda.js';
 import { conArticulo, fechaLarga, lista, mayuscula, mesDe, nombreDelFijo } from '../dominio/compromisos/fijos-textos.js';
 import { cambiaElValor, cambiosDeCuando, fijosDelMes, mesMas, mesesQueToca, promedioDePagos, proximoDespuesDe, situacionDelPago, MESES_DE } from '../dominio/compromisos/logic/fijos-mes.js';
 import { htmlParaPagar } from '../dominio/compromisos/views/detalle.js';
@@ -39,6 +40,7 @@ import { htmlFotoDe } from './anotar-reparto.js';
 import { abrirMiniHoja, cerrarMiniHoja, htmlMiniHoja } from './mini-hoja.js';
 import { abrirModal, cerrarModal } from './modales.js';
 import { devolverADiaADia, eraSoloEstaVez } from './pasar-a-fijos.js';
+import { pasarADeudas } from './recibo-deuda.js';
 import { ponerFoto } from './reparto.js';
 import { mostrarToast } from './toast.js';
 
@@ -230,6 +232,7 @@ function _pie(c, s) {
   if (s.pago?.enMoneda && s.pago.partes === 1 && !_oculto()) deshacer.push(anotar.enlace({ texto: `${s.pago.enMoneda.cobroEstimado ? 'Poner' : 'Cambiar'} lo que cobró el banco`, accion: 'fijo-hoja', datos: { hoja: 'cobro' } }));
   if (s.estado === 'pagado' && !c.debitoAutomatico) deshacer.push(anotar.enlace({ texto: 'Todavía no lo he pagado', accion: 'fijo-no-pague' }));
   if (s.estado === 'pagado' && eraSoloEstaVez(c)) deshacer.push(anotar.enlace({ texto: 'Era solo esta vez', accion: 'fijo-solo-una' }));
+  if (puedeSerDeuda(c)) deshacer.push(anotar.enlace({ texto: 'Pasarla a Deudas', accion: 'fijo-a-deudas' }));
   if (s.estado !== 'pausado' && s.estado !== 'termino' && !c.cuotasTotal) enlaces.push(enlace('fijo-pausa', 'pausa', 'Pausar'));
   enlaces.push(enlace('fijo-borrar', 'trash', 'Borrar'));
   return `${botones.join('')}${deshacer.length ? `<div class="fijo-pie fijo-pie--deshacer">${deshacer.join('')}</div>` : ''}<div class="fijo-pie">${enlaces.join('')}</div>`;
@@ -543,6 +546,7 @@ export function initReciboFijo() {
     'fijo-quitar-factura': _quitarFactura,
     'fijo-no-pague': _noLoPague,
     'fijo-solo-una': () => { const { id } = _visto; _cerrar(); devolverADiaADia(id); },
+    'fijo-a-deudas': () => { const { id } = _visto; _cerrar(); pasarADeudas(id); },
     'fijo-pausa': el => _pausar(el.dataset.id),
     'fijo-reactivar-ya': el => _reactivar(el.dataset.id),
     'fijo-borrar': el => _borrar(el.dataset.id),

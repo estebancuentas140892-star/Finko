@@ -45,7 +45,7 @@ import {
 } from '../../modules/dominio/compromisos/logic.js';
 import { renderFormAbono, renderFormDeuda, renderFormGastoFijo, textoBannerGastoFijo, textoSePagaFijo, htmlFacturaQuienFijo, textoFrecuenciaGastoFijo, htmlContextoGastoFijo, ENTIDADES_DEUDA, nombreDeudaEntidad, htmlFacturaQuienDeuda, formaPagoDeDeuda, etiquetaCategoriaDeuda, htmlConfirmaPagoDeuda, fechaLargaDeuda, htmlRenglonPapel, htmlTejaPapelDeuda, htmlCifraPapel, htmlPagoPapel, htmlSePagaPapel, quienPapelDeuda } from '../../modules/dominio/compromisos/views/formularios.js';
 import { renderLoteCard, renderFormPagoLote, ordenarLote } from '../../modules/dominio/compromisos/views/lote.js';
-import { renderListaCompromisos, setFiltroPorPagar, getFiltroPorPagar, setGrupoDeudas, tituloDeuda } from '../../modules/dominio/compromisos/views/lista.js';
+import { renderListaCompromisos, setFiltroPorPagar, getFiltroPorPagar, tituloDeuda } from '../../modules/dominio/compromisos/views/lista.js';
 import { navegarMesBloque, irAMesActualBloque, prefijoMesBloque } from '../../modules/infra/mes-bloque.js';
 import { renderAlertaDeudasDurmiendo } from '../../modules/dominio/compromisos/views/alertas.js';
 import { otrosDeLaSemana, renderPanelVencidos, cuandoSemana } from '../../modules/dominio/compromisos/views/dashboard.js';
@@ -7142,7 +7142,7 @@ describe('la lista de Deudas del lienzo (GAS.15c, ADR 191 D8)', () => {
     expect(tituloDeuda({ ...deuda(), tipo: 'deuda-personal', descripcion: 'Juan Diego' })).toBe('Juan Diego');
   });
 
-  it('las filas (SIT.1b, ADR 202 D6): la entidad sola, "Cuota de $X el día 28", "te falta" bajo el saldo; "Pagar" aparte; "le debes" a una persona', () => {
+  it('en el teléfono (ADR 283): todas en una lista, numeradas, con lo que falta y qué hacer con cada una', () => {
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date(2026, 10, 22, 10));
     const mm = window.matchMedia;
@@ -7150,36 +7150,27 @@ describe('la lista de Deudas del lienzo (GAS.15c, ADR 191 D8)', () => {
     history.replaceState(null, '', '#deudas');
     try {
       document.body.innerHTML = '<section id="sec-compromisos" data-lente="deuda"><div id="lista-compromisos"></div></section>';
-      setGrupoDeudas('entidad');
       S.gastos = [];
-      S.compromisos = [deuda({ fechaCreacion: '2026-09-01' }),
-        deuda({ id: 'tc', descripcion: 'Tarjeta Bancolombia', categoria: 'Tarjeta de crédito', saldoTotal: 1_450_000, cupoTotal: 3_000_000, cuotaMensual: 180_000, diaPago: 15, fechaCreacion: '2026-09-01' }),
-        { id: 'p1', tipo: 'deuda-personal', descripcion: 'Juan Diego', categoria: 'Familiar', saldoTotal: 600_000, cuotaMensual: 100_000, diaPago: 10, frecuencia: 'Mensual', tasa: 0, activo: true, fechaCreacion: '2026-10-02' }];
+      S.cuentas = [];
+      S.compromisos = [deuda({ fechaCreacion: '2026-11-01' }),
+        deuda({ id: 'tc', descripcion: 'Tarjeta Bancolombia', categoria: 'Tarjeta de crédito', saldoTotal: 1_450_000, cupoTotal: 3_000_000, cuotaMensual: 180_000, diaPago: 15, fechaCreacion: '2026-11-01' }),
+        { id: 'p1', tipo: 'deuda-personal', descripcion: 'Juan Diego', categoria: 'Familiar', saldoTotal: 600_000, cuotaMensual: null, diaPago: null, tasa: 0, activo: true, fechaCreacion: '2026-10-02' }];
       renderListaCompromisos();
-      const filas = [...document.querySelectorAll('.deuda-inv__fila')];
-      const libre = filas.find(f => f.dataset.id === 'd1');
-      expect(libre.querySelector('.deuda-inv__nombre').textContent).toBe('Libre inversión');
-      const meta = (el) => [...el.querySelectorAll('.deuda-inv__meta')].map(m => m.textContent);
-      // SIT.2b (ADR 203 D6): sin la entidad (la dice el logo) ni el día (lo dice el estado).
-      expect(meta(libre)).toEqual([`Cuota de ${f(400_000)}`]);
-      expect(libre.querySelector('.deuda-inv__falta').textContent).toBe('te falta');
-      expect(libre.querySelector('.deuda-inv__avance-texto')).toBeNull();
-      expect(libre.querySelector('.deuda-inv__info').firstElementChild.classList.contains('fila__der')).toBe(true);
-      const pagar = libre.querySelector('.deuda-inv__pagar');
-      expect(pagar?.textContent).toBe('Pagar');
-      expect(pagar.dataset.action).toBe('abrir-abono');
-      expect(libre.querySelector('.deuda-inv__vencida-texto').textContent).toMatch(/^Cuota vencida hace \d+ días?$/);
-      const tarjeta = filas.find(f => f.dataset.id === 'tc');
-      expect(tarjeta.querySelector('.deuda-inv__falta').textContent).toBe('usado');
-      expect(tarjeta.querySelector('.deuda-inv__avance-texto').textContent).toBe(`Cupo ${f(3_000_000)}`);
-      expect([...document.querySelectorAll('.deudas-puerta__sub')].map(e => [...e.children].map(c => c.textContent))).toEqual([['2', f(7_450_000)], ['1', f(600_000)]]);
-      setGrupoDeudas('persona');
+      const filas = [...document.querySelectorAll('.deu-lista .deu-fila')];
+      const de = (el, clase) => el.querySelector(clase)?.textContent.trim();
+      // La tarjeta venció el 15: va primero.
+      expect(filas.map(x => [de(x, '.deu-numero'), de(x, '.fijo-nombre'), de(x, '.deu-fila__valor'), de(x, '.deu-fila__orden')])).toEqual([
+        ['1', 'Tarjeta Bancolombia', f(1_450_000), 'Págala primero'],
+        ['2', 'Libre inversión Davivienda', f(6_000_000), 'Paga solo la cuota'],
+        ['3', 'Juan Diego', f(600_000), 'Puede esperar'],
+      ]);
+      expect(filas[0].textContent).toContain(`Este mes: ${f(180_000)}, para ponerte al día`);
+      expect(document.querySelector('.deu-toca [data-action="deuda-pagar"]').dataset.id).toBe('tc');
+      expect(document.querySelector('.deu-vencio').textContent).toBe('Venció el 15');
+      S.compromisos = [];
       renderListaCompromisos();
-      const juan = document.querySelector('.deuda-inv__fila[data-id="p1"]');
-      expect(meta(juan)).toEqual([`Cuota de ${f(100_000)}`]);
-      expect(juan.querySelector('.deuda-inv__falta').textContent).toBe('le debes');
-      expect(juan.querySelector('.deuda-inv__avance')).toBeNull();
-      expect(document.querySelector('.deudas-pista').textContent).toMatch(/¿Alguien te debe a ti\? Eso va en Me deben/);
+      expect(document.querySelector('.fijo-pregunta').textContent).toBe('¿A quién le debes?');
+      expect(document.querySelector('.deu-siTeDeben').textContent).toBe('Si te deben a ti, va en Más, en Me deben');
     } finally {
       vi.useRealTimers();
       window.matchMedia = mm;

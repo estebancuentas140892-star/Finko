@@ -298,8 +298,9 @@ function _aplicarEdicion(anterior, gasto) {
   }
 
   // Sincronizar saldoTotal si el gasto tocaba una deuda (abono o consumo).
-  // GAS.14a: lo importado (sin efecto en el saldo) tampoco toca una deuda.
-  _aplicarDeltasADeudas(deltasPorEdicionEnDeuda(anterior, { ...gasto, sinEfectoSaldo: anterior.sinEfectoSaldo }, S.compromisos));
+  // GAS.14a: lo importado (sin efecto en el saldo) tampoco toca una deuda. El
+  // formulario no muestra el interés ni otro cobro del pago: siguen siendo los suyos.
+  _aplicarDeltasADeudas(deltasPorEdicionEnDeuda(anterior, { ...gasto, interes: anterior.interes, cargo: anterior.cargo, sinEfectoSaldo: anterior.sinEfectoSaldo }, S.compromisos));
   // CUO.2 (ADR 247 D1): una compra que queda pagada no suma a la cuota;
   // si deja de estarlo (más cuotas, otra fecha), vuelve a sumar. El null
   // es explícito para que editar() no deje la marca de antes.

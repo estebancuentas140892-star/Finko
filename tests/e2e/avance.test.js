@@ -10,6 +10,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
+import { abrirFichaDeLaDeuda } from './helpers/registrar.js';
 
 const HOY = new Date('2026-11-18T10:00:00');
 const CREADA = '2025-01-01T00:00:00.000Z';
@@ -89,9 +90,8 @@ test.describe('AVC.1b - sacar un avance a 390 px', () => {
 
   test('desde la hoja de la tarjeta, en dos etapas con el teclado de Finko', async ({ page }) => {
     await abrir(page);
-    // GAS.9b (ADR 183 D2): con solo una tarjeta, Por pagar abre en Deudas,
-    // el inventario de GAS.8e; su fila abre la misma hoja.
-    await page.locator('.deuda-inv__fila[data-id="t1"] .list-item__detalle').click();
+    // ADR 283: en Deudas, la ficha con los avances está en "Corregir".
+    await abrirFichaDeLaDeuda(page, 't1');
     const accion = page.locator('#modal-detalle-fila [data-target-action="abrir-avance"]');
     await expect(accion).toHaveText('Sacar un avance');
     await accion.click();
@@ -117,7 +117,7 @@ test.describe('AVC.1b - sacar un avance a 390 px', () => {
     const avanceId = await comprobarGuardado(page);
 
     // AVC.1d (ADR 169 D6): la hoja de la tarjeta lista el avance y lo deshace.
-    await page.locator('.deuda-inv__fila[data-id="t1"] .list-item__detalle').click();
+    await abrirFichaDeLaDeuda(page, 't1');
     const hoja = page.locator('#modal-detalle-fila');
     await expect(hoja.locator('.detalle-compromiso__rotulo--avances')).toHaveText('Tu avance');
     const deshacer = hoja.locator(`[data-target-action="deshacer-avance"][data-id="${avanceId}"]`);
@@ -136,7 +136,7 @@ test.describe('AVC.1b - sacar un avance a 390 px', () => {
 test.describe('AVC.1c - el aviso de avances seguidos a 390 px', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test('dos avances en tres meses: Novedades lo dice y "Ver tu plan de salida" abre el plan en Deudas', async ({ page }) => {
+  test('dos avances en tres meses: Novedades lo dice y "Ver tu plan de salida" abre qué pagar primero', async ({ page }) => {
     await page.clock.setFixedTime(HOY);
     const avance = (id, fecha, monto) => ({ id, fecha, monto, cuentaId: 'c1', cuotas: 12, cuota: 50_000, comision: 0 });
     const conAvances = { ...VISA, avances: [avance('a1', '2026-09-20', 500_000), avance('a2', '2026-11-10', 300_000)] };
@@ -147,10 +147,9 @@ test.describe('AVC.1c - el aviso de avances seguidos a 390 px', () => {
     await expect(fila).toContainText('Llevas 2 avances en tres meses');
     await expect(fila).toContainText('Suman $800.000. Es señal de que el mes no alcanza.');
     await fila.locator('button[data-action="compromisos-ver-plan"]').click();
-    // ADR 179 D1: en el teléfono el plan vive en la pestaña Deudas.
-    await expect(page).toHaveURL(/#deudas$/);
-    const plan = page.locator('#modal-plan-salida');
-    await expect(plan).toHaveAttribute('data-open', '');
-    await expect(plan.locator('#plan-salida-body #estrategia-pago')).toBeVisible();
+    // ADR 283: en el teléfono, qué pagar primero se abre ahí mismo.
+    const plan = page.locator('#modal-deuda[data-open]');
+    await expect(plan.locator('#deuda-hoja-titulo')).toHaveText('Qué pagar primero');
+    await expect(plan.locator('.deu-orden li')).toHaveCount(2);
   });
 });

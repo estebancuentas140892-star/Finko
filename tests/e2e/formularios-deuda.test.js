@@ -3,8 +3,8 @@
  * formularios de deuda del lienzo "Finko · Formularios de deuda", en el
  * teléfono de referencia (393 x 873).
  *
- * - ADR 207 D1 y D2: desde la pestaña Deudas, Registrar abre la deuda de la
- *   puerta que se ve, con su título; sin deudas se pregunta "¿Con quién es?".
+ * - ADR 207 D2 y ADR 283: desde la pestaña Deudas, Registrar y "Agregar una
+ *   deuda" preguntan "¿Con quién es?" y abren su formulario, con su título.
  * - ADR 208, papel y teclado: el papel arriba dice lo respondido y lo que
  *   falta, el renglón de ahora en frambuesa; abajo, la pregunta y su control.
  *   Elegir avanza; el dinero sigue con "Siguiente" (GUI.1); "Otra" y el nombre se
@@ -12,11 +12,12 @@
  *   opcional al final y un solo botón.
  * - ADR 209 (GAS.20a): lo que falta va en una línea y, si el papel no cabe
  *   sobre el control, se recoge en una tira que se abre al tocarla.
- * - ADR 209 (GAS.20c): abonar a una deuda en su papel.
+ * - ADR 283: abonar a una deuda.
  */
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
+import { agregarDeuda } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 393, height: 873 } });
 
@@ -49,12 +50,12 @@ async function marcar(form, teclas) {
 }
 
 test.describe('ADR 207 D1 y D2: desde la pestaña, directo al formulario', () => {
-  test('Registrar abre la deuda de la puerta que se ve, con su título y su papel', async ({ page }) => {
+  test('Registrar pregunta con quién es la deuda y abre su formulario, con su título y su papel (ADR 283)', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: [CUENTA], compromisos: DEUDAS }));
     await page.goto('/#deudas');
-    await expect(page.locator('.deuda-inv__fila[data-id="d1"]')).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('.deu-lista [data-id="d1"]')).toBeVisible({ timeout: 10_000 });
     const registrar = page.locator('.nav-item--registrar');
-    await expect(registrar).toHaveAttribute('aria-label', 'Agregar deuda con una entidad');
+    await expect(registrar).toHaveAttribute('aria-label', 'Agregar una deuda');
     await registrar.click();
     // ADR 245 D2: primero "¿Con quién es la deuda?"; luego "Cuéntale a Finko" y, a mano, ese formulario.
     await page.click('#modal-escaner[data-open] [data-action="dictar-elegir-tipo"][data-tipo="deuda-entidad"]');
@@ -69,8 +70,6 @@ test.describe('ADR 207 D1 y D2: desde la pestaña, directo al formulario', () =>
     await expect(hoja.locator('.etapas')).toHaveCount(0);
     await cerrarHoja(page);
 
-    await page.locator('.deudas-puerta').nth(1).click();
-    await expect(registrar).toHaveAttribute('aria-label', 'Agregar deuda con una persona');
     await registrar.click();
     await page.click('#modal-escaner[data-open] [data-action="dictar-elegir-tipo"][data-tipo="deuda-personal"]');
     await page.click('#modal-escaner[data-open] [data-escaner-a-mano]');
@@ -81,10 +80,10 @@ test.describe('ADR 207 D1 y D2: desde la pestaña, directo al formulario', () =>
     await expect(hoja.locator('.papel .deuda-escribe__k')).toHaveText('¿A quién le debes?');
   });
 
-  test('sin deudas no hay puerta: Registrar pregunta "¿Con quién es la deuda?" y sigue por el nombre', async ({ page }) => {
+  test('sin deudas: Registrar pregunta "¿Con quién es la deuda?" y sigue por el nombre', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
     await page.goto('/#deudas');
-    await expect(page.locator('#sec-compromisos .deudas-vacio')).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('#sec-compromisos .fijo-pregunta')).toBeVisible({ timeout: 10_000 });
     await page.locator('.nav-item--registrar').click();
     // ADR 245 D2: la hoja de Finko pregunta antes de la voz y del escáner.
     const antes = page.locator('#modal-escaner[data-open] [data-escaner-estado="antes-de-dictar"]');
@@ -103,8 +102,8 @@ test.describe('ADR 208: deuda con una entidad', () => {
   test('logos y "Otra" escrita en el papel, el tipo, la cifra y la cuota; el papel es el resumen', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: [CUENTA], compromisos: DEUDAS }));
     await page.goto('/#deudas');
-    await expect(page.locator('.deuda-inv__fila[data-id="d1"]')).toBeVisible({ timeout: 10_000 });
-    await page.locator('.deudas-agregar').click();
+    await expect(page.locator('.deu-lista [data-id="d1"]')).toBeVisible({ timeout: 10_000 });
+    await agregarDeuda(page);
     const hoja = page.locator('#modal-compromiso[data-open]');
     const form = hoja.locator('#form-compromiso');
     const titulo = form.locator('[data-preguntas-t]');
@@ -164,7 +163,7 @@ test.describe('ADR 208: deuda con una entidad', () => {
   test('tocar un renglón vuelve a su control con el valor puesto; el de la cuota recorre la cuota y el día', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: [CUENTA], compromisos: DEUDAS }));
     await page.goto('/#deudas');
-    await expect(page.locator('.deuda-inv__fila[data-id="d1"]')).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('.deu-lista [data-id="d1"]')).toBeVisible({ timeout: 10_000 });
     await page.evaluate(() => { const b = document.createElement('button'); b.dataset.action = 'editar-compromiso'; b.dataset.id = 'd1'; document.body.appendChild(b); b.click(); b.remove(); });
     const form = page.locator('#modal-compromiso[data-open] #form-compromiso');
     const titulo = form.locator('[data-preguntas-t]');
@@ -192,8 +191,8 @@ test.describe('ADR 208: deuda con una entidad', () => {
     await page.setViewportSize({ width: 360, height: 740 });
     await sembrar(page, estadoBase({ cuentas: [CUENTA], compromisos: DEUDAS }));
     await page.goto('/#deudas');
-    await expect(page.locator('.deuda-inv__fila[data-id="d1"]')).toBeVisible({ timeout: 10_000 });
-    await page.locator('.deudas-agregar').click();
+    await expect(page.locator('.deu-lista [data-id="d1"]')).toBeVisible({ timeout: 10_000 });
+    await agregarDeuda(page);
     const hoja = page.locator('#modal-compromiso[data-open]');
     const form = hoja.locator('#form-compromiso');
     await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Con qué entidad es?');
@@ -215,9 +214,8 @@ test.describe('ADR 208: deuda con una persona', () => {
   test('el nombre en el papel, quién es, cuánto y todo en una fecha con el calendario de Finko', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: [CUENTA], compromisos: DEUDAS }));
     await page.goto('/#deudas');
-    await expect(page.locator('.deuda-inv__fila[data-id="d1"]')).toBeVisible({ timeout: 10_000 });
-    await page.locator('.deudas-puerta').nth(1).click();
-    await page.locator('.deudas-agregar').click();
+    await expect(page.locator('.deu-lista [data-id="d1"]')).toBeVisible({ timeout: 10_000 });
+    await agregarDeuda(page, 'deuda-personal');
     const form = page.locator('#modal-compromiso[data-open] #form-compromiso');
     const titulo = form.locator('[data-preguntas-t]');
     const nombre = form.locator('.papel #comp-descripcion');
@@ -304,8 +302,8 @@ test.describe('ADR 208: accesibilidad del papel y el teclado', () => {
     test.setTimeout(90_000);
     await sembrar(page, estadoBase({ cuentas: [CUENTA], compromisos: DEUDAS }));
     await page.goto('/#deudas');
-    await expect(page.locator('.deuda-inv__fila[data-id="d1"]')).toBeVisible({ timeout: 10_000 });
-    await page.locator('.deudas-agregar').click();
+    await expect(page.locator('.deu-lista [data-id="d1"]')).toBeVisible({ timeout: 10_000 });
+    await agregarDeuda(page);
     const form = page.locator('#modal-compromiso[data-open] #form-compromiso');
     const malos = [];
     const revisar = async (pantalla) => {
@@ -337,9 +335,8 @@ test.describe('ADR 209 (GAS.20a): el papel crece y, si no cabe, se recoge', () =
     await page.setViewportSize({ width: 320, height: 568 });
     await sembrar(page, estadoBase({ cuentas: [CUENTA], compromisos: DEUDAS }));
     await page.goto('/#deudas');
-    await expect(page.locator('.deuda-inv__fila[data-id="d1"]')).toBeVisible({ timeout: 10_000 });
-    await page.locator('.deudas-puerta').nth(1).click();
-    await page.locator('.deudas-agregar').click();
+    await expect(page.locator('.deu-lista [data-id="d1"]')).toBeVisible({ timeout: 10_000 });
+    await agregarDeuda(page, 'deuda-personal');
     const hoja = page.locator('#modal-compromiso[data-open]');
     const form = hoja.locator('#form-compromiso');
     const titulo = form.locator('[data-preguntas-t]');
@@ -382,57 +379,30 @@ test.describe('ADR 209 (GAS.20a): el papel crece y, si no cabe, se recoge', () =
   });
 });
 
-test.describe('ADR 209 (GAS.20c): abonar a una deuda en papel', () => {
-  test('la deuda, "Abonas" con las fichas, lo que falta después y "Sale de" con "Fecha" al final', async ({ page }) => {
+test.describe('ADR 283: abonar a una deuda', () => {
+  test('la cuota ya viene puesta; si la cuenta no alcanza se dice antes de guardar, y con un toque se cambia', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: [CUENTA], compromisos: DEUDAS }));
     await page.goto('/#deudas');
-    await expect(page.locator('.deuda-inv__fila[data-id="d1"]')).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('.deu-lista [data-id="d1"]')).toBeVisible({ timeout: 10_000 });
     await page.evaluate(() => { const b = document.createElement('button'); b.dataset.action = 'abrir-abono'; b.dataset.id = 'd1'; document.body.appendChild(b); b.click(); b.remove(); });
-    const hoja = page.locator('#modal-abono[data-open]');
-    const form = hoja.locator('#form-abono');
-    await expect(hoja.locator('.modal__title')).toHaveText('Abonar a una deuda');
-    // El papel entero cabe a 393 x 873: la deuda, la cifra con la cuota y lo que falta después.
-    await expect(form).not.toHaveClass(/form-papel--tira/);
-    await expect(form.locator('.papel .factura__tipo')).toHaveText('Abono');
-    await expect(form.locator('.papel__quien')).toContainText('Libre inversión');
-    await expect(form.locator('.papel__quien')).toContainText('Davivienda');
-    await expect(form.locator('#abono-papel-monto')).toHaveClass(/papel__l--on/);
-    await expect(form.locator('#abono-papel-monto .papel__monto')).toHaveText('$400.000');
-    await expect(form.locator('#abono-papel-faltan')).toContainText('Después te faltan');
-    await expect(form.locator('#abono-papel-faltan')).toContainText('$5.600.000');
-    // "Sale de" y "Fecha" ya vienen puestos: van al final.
-    await expect(form.locator('#abono-papel-cuenta')).toBeHidden();
-    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cuánto abonas?');
-    const fichas = form.locator('[data-pregunta-on] .papel-fichas .atajo-monto');
-    await expect(fichas).toHaveText([/La cuota\s*\$400\.000/, /Toda la deuda\s*\$6\.000\.000/]);
-    await fichas.nth(1).click();
-    await expect(form.locator('#abono-papel-monto .papel__monto')).toHaveText('$6.000.000');
-    await expect(form.locator('#abono-papel-faltan')).toContainText('Saldas la deuda');
-    await form.locator('[data-preguntas-seguir]').click();
+    const hoja = page.locator('#modal-deuda[data-open]');
+    const dice = hoja.locator('#deuda-resultado');
+    await expect(hoja.locator('#deuda-hoja-titulo')).toHaveText('¿Cuánto abonas?');
+    await expect(hoja.locator('#deuda-monto')).toHaveValue('400.000');
+    await expect(hoja.locator('[data-action="deuda-atajo"][aria-pressed="true"]')).toHaveText('La cuota, $400.000');
+    await expect(dice).toContainText('Quedas debiendo $5.600.000.');
+    await expect(dice).toContainText('Nequi queda en $500.000.');
 
-    // El papel completo: la cuenta no alcanza y lo dice en ámbar; el remate dice la cifra.
-    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
-    await expect(form.locator('#abono-papel-cuenta')).toContainText('Nequi');
-    await expect(form.locator('#abono-papel-cuenta')).toContainText('Tiene $900.000, faltan $5.100.000');
-    await expect(form.locator('#abono-papel-cuenta')).toHaveClass(/papel__fila--alerta/);
-    await expect(form.locator('#abono-papel-fecha')).toContainText('Hoy');
-    await expect(form.locator('.papel__mas-t')).toHaveText(['NotaAlgo que quieras recordar']);
-    await expect(form.locator('button[type="submit"]')).toHaveText('Abonar $6.000.000');
+    // La cuenta no alcanza: lo dice y no guarda.
+    await hoja.locator('#deuda-monto').fill('6000000');
+    await expect(dice).toContainText('En Nequi tienes $900.000. No alcanza.');
+    await hoja.locator('#deuda-guardar-pago').click();
+    expect((await leerEstado(page)).gastos ?? []).toHaveLength(0);
 
-    // Tocar la cifra vuelve a su teclado; la cuota cabe en la cuenta.
-    await form.locator('#abono-papel-monto').click();
-    await form.locator('[data-pregunta-on] .papel-fichas .atajo-monto').first().click();
-    await form.locator('[data-preguntas-seguir]').click();
-    await expect(form.locator('#abono-papel-cuenta')).toContainText('Te quedan $500.000');
-    await expect(form.locator('#abono-papel-cuenta')).not.toHaveClass(/papel__fila--alerta/);
-    // Tocar "Sale de" abre las cuentas, abiertas.
-    await form.locator('#abono-papel-cuenta').click();
-    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿De qué cuenta sale?');
-    await expect(form.locator('[data-pregunta-on] .cuenta-sel__row')).toHaveCount(1);
-    await form.locator('[data-pregunta-on] .cuenta-sel__row').first().click();
-    await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
-    await form.locator('button[type="submit"]').click();
-    await expect(page.locator('#modal-abono[data-open]')).toHaveCount(0);
+    await hoja.locator('[data-action="deuda-atajo"]').first().click();
+    await expect(hoja.locator('[data-action="deuda-con"]')).toHaveCount(2);
+    await hoja.locator('#deuda-guardar-pago').click();
+    await expect(page.locator('#modal-deuda[data-open]')).toHaveCount(0);
     await expect.poll(async () => (await leerEstado(page)).compromisos?.find(c => c.id === 'd1')?.saldoTotal).toBe(5_600_000);
     const estado = await leerEstado(page);
     expect(estado.gastos.at(-1)).toMatchObject({ compromisoId: 'd1', monto: 400_000, cuentaId: 'c1' });

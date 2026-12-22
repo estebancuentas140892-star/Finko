@@ -14,6 +14,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
+import { abrirFichaDeLaDeuda } from './helpers/registrar.js';
 
 const CREADA = '2026-01-01T00:00:00.000Z';
 const CUENTA = { id: 'c1', nombre: 'Efectivo', banco: '', tipo: 'Efectivo', saldo: 95_000, activa: true, fechaCreacion: CREADA };
@@ -64,7 +65,7 @@ async function fichaDeLaDeuda(page) {
   }));
   await page.goto('/#deudas');
   await page.waitForSelector('#sec-compromisos.active', { timeout: 10_000 });
-  await abrir(page, 'compromiso-detalle', { id: 'd1' });
+  await abrirFichaDeLaDeuda(page, 'd1');
   const hoja = page.locator('#modal-detalle-fila[data-open]');
   await expect(hoja.locator('.ficha-papel')).toBeVisible();
   return hoja;
