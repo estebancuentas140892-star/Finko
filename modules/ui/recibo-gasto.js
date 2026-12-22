@@ -13,6 +13,7 @@ import { TARJETA_PREFIJO, iconoDeCategoriaGasto } from '../core/constants.js';
 import { announce } from '../infra/a11y.js';
 import { leerAdjunto } from '../infra/adjuntos.js';
 import { NO_CAMBIA, cobroDelGasto, filasDelCobro, loQueCobroDeMas } from '../infra/cobro-textos.js';
+import { logoEnElNombre, marcaPorNombre } from '../infra/fila-pago.js';
 import { icon, iconoCategoria } from '../infra/icons.js';
 import { mesBloque, nombreMes, primerMesFinko } from '../infra/mes-bloque.js';
 import { desdeMiles, miles } from '../infra/miles.js';
@@ -124,7 +125,7 @@ function _htmlRecibo(g) {
     <section class="ano-tarjeta dia-recibo" data-parte="gast" aria-label="Gasto del día a día">
       <div class="ano-tarjeta__cabeza"><span class="parte-icono" aria-hidden="true">${icon('gastos')}</span><span>Gasto del día a día</span><button type="button" class="ano-tarjeta__cambiar" data-action="recibo-hoja" data-hoja="corregir" aria-haspopup="dialog" aria-label="Corregir el valor o el nombre">Corregir</button></div>
       <div class="ano-papel"><div class="ano-papel__hoja">
-        <p class="ano-nombre"><span>${esc(nombreDelGasto(g))}</span></p>
+        <p class="ano-nombre"><span>${logoEnElNombre(marcaPorNombre(nombreDelGasto(g)))}${esc(nombreDelGasto(g))}</span></p>
         ${enMoneda && g.cobroEstimado ? '<p class="moneda-cerca">Cerca de</p>' : ''}
         <p class="ano-valor">${esc(plata(g.monto))}</p>
         ${enMoneda ? `<div class="moneda-filas">${filasDelCobro(g, nivel).map(([rotulo, valor]) => vista.filaPapel(esc(rotulo), valor)).join('')}</div>` : ''}

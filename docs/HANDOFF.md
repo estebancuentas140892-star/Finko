@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-22. Última tarea cerrada: el dólar en el teléfono (MON.3).
+> Revisado: 2026-12-22. Última tarea cerrada: los logos de las empresas (MK.5).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -25,6 +25,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**Logos de las empresas - 2026-12-22**
+Vuelven a Fijos, Día a día y Registrar ([ADR 281](DECISIONS/281-el-logo-de-la-empresa.md)). SW v1050.
+
 **Lo que cobran en dólares - 2026-12-22**
 Se ve en pesos y vale lo que cobró el banco ([ADR 280](DECISIONS/280-lo-que-cobran-en-dolares.md)). SW v1049.
 
@@ -36,9 +39,6 @@ Se reparte entre los fijos o queda como un solo pago ([ADR 278](DECISIONS/278-un
 
 **Fijos en el teléfono - 2026-12-22**
 Cuánto falta este mes, y pagar contándolo ([ADR 277](DECISIONS/277-fijos-se-pagan-contandolo.md)). SW v1046.
-
-**Día a día en el teléfono - 2026-12-22**
-Piezas que crecen con el gasto y un recibo que se corrige tocando ([ADR 276](DECISIONS/276-dia-a-dia-por-piezas.md)). SW v1045.
 
 ---
 

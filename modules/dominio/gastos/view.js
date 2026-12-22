@@ -6,7 +6,9 @@
 import { S } from '../../core/state.js';
 import { f, hoy, formateadorFecha, esc as _esc } from '../../infra/utils.js';
 import { ve } from '../../infra/nivel.js';
+import { marcaDeGasto, marcaPorNombre } from '../../infra/fila-pago.js';
 import { icon, tejaCategoria } from '../../infra/icons.js';
+import { tejaMarca } from '../../infra/marcas.js';
 import { SALDO_MASCARA, SALDO_MASCARA_CUENTA } from '../../infra/render.js';
 import { CATEGORIAS_GASTO_USUARIO, ICONOS_CATEGORIA_GASTO_PROPIA, SUBCATEGORIAS_GASTO, iconoDeCategoriaGasto, tonoDeCategoria, CUOTAS_COMPRA } from '../../core/constants.js';
 import { categoriasConHijos, hijosDeCategoria, hijoPorId } from '../../infra/taxonomia.js';
@@ -747,6 +749,8 @@ function _renderGastoItem(gasto, oculto, conCategoria = true) {
   // en la teja teñida del dominio.
   const simbolo = iconoPorOrigen(gasto, S.compromisos, S.categoriasPersonalizadas) ?? iconoDeCategoriaGasto(catKey, S.categoriasPersonalizadas);
 
+  const marca = marcaDeGasto(gasto, S.compromisos) ?? marcaPorNombre(gasto.nota || gasto.descripcion || gasto.compra?.negocio);
+
   // ADR 098 D4: en móvil la fila entera abre la hoja de detalle y las tres
   // acciones viven ahí. En escritorio el botón no se ve. ADR 119 D2: la hoja
   // del gasto la arma `detalle.js` con sus datos, no la copia de la fila.
@@ -754,7 +758,7 @@ function _renderGastoItem(gasto, oculto, conCategoria = true) {
     <article class="list-item list-item--detalle" data-id="${_esc(gasto.id)}">
       <button class="list-item__detalle" type="button" data-action="gasto-detalle"
               data-id="${_esc(gasto.id)}" aria-label="Ver detalle: ${cat}, ${montoTxt}"></button>
-      <div class="list-item__icon" aria-hidden="true">${tejaCategoria(simbolo, 'gastos', tonoDeCategoria(catKey))}</div>
+      <div class="list-item__icon" aria-hidden="true">${marca ? tejaMarca(marca) : tejaCategoria(simbolo, 'gastos', tonoDeCategoria(catKey))}</div>
       <div class="list-item__body">
         <p class="list-item__title">${cat}</p>
         ${subtitulo}

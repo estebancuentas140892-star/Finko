@@ -12,7 +12,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { tejaDePago, chipEstadoPago, ICONO_ESTADO_PAGO, marcaDePago, marcaDeGasto } from '../../modules/infra/fila-pago.js';
+import { tejaDePago, chipEstadoPago, ICONO_ESTADO_PAGO, marcaDePago, marcaDeGasto, logoEnElNombre, marcaPorNombre } from '../../modules/infra/fila-pago.js';
 
 const div = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
 const simbolo = (html) => div(html).querySelector('use')?.getAttribute('href');
@@ -101,5 +101,20 @@ describe('marcaDePago() / marcaDeGasto()', () => {
   it('un gasto suelto no tiene servicio, aunque su nota mencione una marca', () => {
     expect(marcaDeGasto({ id: 'g', categoria: 'Entretenimiento', descripcion: 'Netflix', nota: 'Bancolombia' }, compromisos)).toBeNull();
     expect(marcaDeGasto(null, compromisos)).toBeNull();
+  });
+});
+
+describe('el logo por el nombre (ADR 281)', () => {
+  it.each([
+    ['Netflix', 'netflix'], ['Prime', 'primevideo'], ['Domicilio de Rappi', 'rappi'], ['Recarga Tigo', 'tigo'], ['Factura EPM', 'epm'],
+    ['Claro', 'claro'], ['Plan Claro', 'claro'], ['Vestido azul claro', undefined], ['Almuerzo', undefined], ['Taxi con Nequi', undefined], ['', undefined],
+  ])('%s', (nombre, id) => { expect(marcaPorNombre(nombre)?.id).toBe(id); });
+
+  it('va delante del nombre y no se lee en voz alta; sin empresa no hay nada', () => {
+    const html = logoEnElNombre(marcaPorNombre('Netflix'));
+    expect(html).toContain('#b-netflix');
+    expect(html).toContain('aria-hidden="true"');
+    expect(logoEnElNombre(marcaPorNombre('EPM'))).toContain('>EP</span>');
+    expect(logoEnElNombre(null)).toBe('');
   });
 });

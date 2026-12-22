@@ -17,7 +17,7 @@
 import { CATEGORIA_DEUDA_ICONO, iconoDeCategoriaGasto } from '../core/constants.js';
 import { esc } from './utils.js';
 import { icon, tejaCategoria } from './icons.js';
-import { marcaPorId, resolverMarca, tejaMarca } from './marcas.js';
+import { marcaPorId, normalizarAlias, resolverMarca, tejaMarca } from './marcas.js';
 
 /** Los tres estados de un pago y el ícono que los acompaña (D1). */
 export const ICONO_ESTADO_PAGO = Object.freeze({
@@ -68,6 +68,24 @@ export function marcaDeGasto(gasto, compromisos) {
   const c = (Array.isArray(compromisos) ? compromisos : []).find(x => x?.id === gasto.compromisoId);
   return c ? marcaDePago(c) : resolverMarca(gasto.descripcion);
 }
+
+/** "Claro" también es un color: solo es la empresa si se nombra como tal. */
+const _ES_CLARO = /^claro\b|\b(?:de|con|en|a|plan|internet|celular|recarga|factura|pago|datos) claro\b/;
+
+/**
+ * La empresa que nombra un gasto suelto ("Netflix", "Domicilio de Rappi"):
+ * solo para pintar su logo, no se guarda. Los bancos no cuentan: ahí dicen con
+ * qué se pagó (ADR 281).
+ * @param {string} nombre
+ * @returns {ReturnType<typeof marcaPorId>}
+ */
+export function marcaPorNombre(nombre) {
+  const marca = marcaPorId(resolverMarca(nombre)?.id);
+  return marca?.id === 'claro' && !_ES_CLARO.test(normalizarAlias(nombre)) ? null : marca;
+}
+
+/** El logo que va delante de un nombre, del alto de su letra; '' sin empresa conocida. */
+export const logoEnElNombre = marca => (marca ? `<span class="logo-marca" aria-hidden="true">${tejaMarca(marca)}</span>` : '');
 
 /**
  * La teja de un pago: la marca guardada (`marcaId`), la que menciona su

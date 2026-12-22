@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(gastos): MK.5, vuelven los logos de las empresas · 2026-12-22
+
+[ADR 281](DECISIONS/281-el-logo-de-la-empresa.md). SW v1050.
+
+- Fijos, Día a día, Registrar y sus recibos los habían perdido en el rediseño; Movimientos y la lista de Gastos no los tenían.
+- "Prime" a secas ya se reconoce. "Azul claro" no pinta el logo de Claro.
+- EPM sigue con iniciales hasta tener su archivo oficial.
+
 ### feat(gastos): MON.3, lo que cobran en dólares se ve en pesos · 2026-12-22
 
 [ADR 280](DECISIONS/280-lo-que-cobran-en-dolares.md); fichas [`contexto/anotar.md`](contexto/anotar.md), [`contexto/fijos-telefono.md`](contexto/fijos-telefono.md) y [`contexto/dia-a-dia.md`](contexto/dia-a-dia.md). SW v1049. Solo el teléfono.

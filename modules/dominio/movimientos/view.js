@@ -19,7 +19,9 @@
 
 import { S } from '../../core/state.js';
 import { f, esc as _esc, formateadorFecha, hoy, traeEnlaceLargo } from '../../infra/utils.js';
+import { marcaDePago, marcaPorNombre } from '../../infra/fila-pago.js';
 import { icon, tejaCategoria } from '../../infra/icons.js';
+import { tejaMarca } from '../../infra/marcas.js';
 import { htmlRenglonCuenta } from '../../infra/cuenta-helper.js';
 import { htmlTinoSol } from '../../infra/ilustraciones.js';
 import { htmlPuente } from '../../ui/orientacion.js';
@@ -442,6 +444,10 @@ function _renderMovimientoItem(m) {
 
   // ADR 098 D4: con acciones, en móvil la fila abre la hoja de detalle
   // (ui/detalle-fila.js) y los botones salen de la fila. En escritorio no.
+  // ADR 281: la empresa, si se conoce; si no, el dibujo de lo que es.
+  const marca = m.grupo === 'gastos' ? marcaPorNombre(titulo) : ['fijos', 'deudas'].includes(m.grupo) ? marcaDePago(null, titulo) : null;
+  const teja  = marca ? tejaMarca(marca) : tejaCategoria(m.icono, dom === 'neutro' ? '' : dom);
+
   const conAcciones = Boolean(_ACCIONES_POR_TIPO[m.tipo]);
   // ADR 134 D6: un gasto abre la hoja del gasto; el resto, la de la fila.
   const accionHoja  = m.tipo === 'gasto' ? 'gasto-detalle' : 'fila-detalle';
@@ -468,7 +474,7 @@ function _renderMovimientoItem(m) {
     return `
     <article class="list-item mov-fila list-item--fila${conAcciones ? ' list-item--detalle' : ''}" data-id="${_esc(m.id)}">
       ${detalle}
-      <div class="list-item__icon" aria-hidden="true">${tejaCategoria(m.icono, dom === 'neutro' ? '' : dom)}</div>
+      <div class="list-item__icon" aria-hidden="true">${teja}</div>
       <div class="list-item__body fila__texto">
         <span class="fila__der" aria-hidden="true"><span class="fila__cifra list-item__amount ${claseMonto}">${signo}${monto}</span>${conAcciones ? icon('chevron-right', 'icon fila__chev') : ''}</span><p class="list-item__title fila__nombre${traeEnlaceLargo(titulo) ? ' fila__nombre--enlace' : ''}">${_resaltar(titulo)}${lector}</p>
         ${queEs}
@@ -481,7 +487,7 @@ function _renderMovimientoItem(m) {
   return `
     <article class="list-item mov-fila${conAcciones ? ' list-item--detalle' : ''}" data-id="${_esc(m.id)}">
       ${detalle}
-      <div class="list-item__icon" aria-hidden="true">${tejaCategoria(m.icono, dom === 'neutro' ? '' : dom)}</div>
+      <div class="list-item__icon" aria-hidden="true">${teja}</div>
       <div class="list-item__body">
         <p class="list-item__title">${_resaltar(titulo)}</p>
         <p class="list-item__subtitle">${_esc(_linea2(m, titulo))}</p>

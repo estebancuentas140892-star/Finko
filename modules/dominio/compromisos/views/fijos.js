@@ -7,6 +7,7 @@
  */
 
 import { S } from '../../../core/state.js';
+import { logoEnElNombre, marcaDePago } from '../../../infra/fila-pago.js';
 import { icon, iconoCategoria } from '../../../infra/icons.js';
 import { mesBloque, nombreMes, prefijoMesBloque } from '../../../infra/mes-bloque.js';
 import { avisoDeTasaVieja, cobroDelFijo, lineaDelCobro, queEsLaTrm } from '../../../infra/cobro-textos.js';
@@ -134,7 +135,7 @@ function _grande(p, { conMonto, nivel }) {
       <section class="fijo-grande${vencido ? ' fijo-grande--vencido' : ''}">
         <button type="button" class="fijo-grande__abre" ${_abrir(p, _dicho(p, cuando))}>
           <span class="fijo-grande__textos">
-            <b class="fijo-nombre" style="--p:${_palabraLarga(nombreDelFijo(p.c))}">${esc(nombreDelFijo(p.c))}</b>
+            <b class="fijo-nombre" style="--p:${_palabraLarga(nombreDelFijo(p.c))}">${logoEnElNombre(marcaDePago(p.c))}${esc(nombreDelFijo(p.c))}</b>
             <span class="fijo-grande__cuando">${vencido ? icon('alert') : ''}<span>${esc(cuando)}</span></span>
             ${conMonto || p.estimado || p.enMoneda ? `<span class="fijo-grande__monto">${cerca ? 'Cerca de' : ''}<b class="dia-cifra" style="--n:${valor.length}">${esc(valor)}</b></span>` : ''}
             ${notas.map(n => `<span class="fijo-grande__nota">${n}</span>`).join('')}
@@ -159,7 +160,7 @@ function _porPagar(p) {
         <li class="fijo-fila${p.dias < 0 ? ' fijo-fila--vencida' : ''}">
           <button type="button" class="fijo-fila__abre" ${_abrir(p, _dicho(p, cuando))}>
             ${_dia(diaDelMes(p.fecha), `<span>${p.dias < 0 ? mesCorto(p.fecha) : diaSemanaCorto(p.fecha)}</span>`, 'blanca')}
-            <span class="fijo-textos" style="--p:${_palabraLarga(nombre)}"><b class="fijo-nombre">${esc(nombre)}</b><b class="fijo-monto">${cerca ? 'Cerca de ' : ''}<span>${esc(valor)}</span></b><span>${esc([cuando, _enSuMoneda(p.c), detalle].filter(Boolean).join('. '))}</span></span>
+            <span class="fijo-textos" style="--p:${_palabraLarga(nombre)}"><b class="fijo-nombre">${logoEnElNombre(marcaDePago(p.c))}${esc(nombre)}</b><b class="fijo-monto">${cerca ? 'Cerca de ' : ''}<span>${esc(valor)}</span></b><span>${esc([cuando, _enSuMoneda(p.c), detalle].filter(Boolean).join('. '))}</span></span>
           </button>
           ${deUnaVez ? `<button type="button" class="fijo-casilla" data-action="fijo-pagar" data-id="${esc(p.id)}"${_delMesVisto()} aria-label="${esc(p.estimado ? `Anotar cuánto llegó: ${nombre}` : `Ya lo pagué: ${nombre}`)}">${icon(p.estimado ? 'edit' : 'check')}</button>` : ''}
         </li>`;
@@ -172,7 +173,7 @@ function _renglon({ p, dia, sub = '', valor, cerca = false, debajo = '', dicho, 
         <li class="fijo-renglon">
           <button type="button" class="fijo-renglon__abre" ${_abrir(p, dicho, extra)}>
             ${dia}
-            <span class="fijo-textos" style="--p:${_palabraLarga(nombre)}"><b class="fijo-nombre">${esc(nombre)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</span>
+            <span class="fijo-textos" style="--p:${_palabraLarga(nombre)}"><b class="fijo-nombre">${logoEnElNombre(marcaDePago(p.c))}${esc(nombre)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</span>
             ${valor ? `<span class="fijo-renglon__valor">${cerca ? '<span>Cerca de</span>' : ''}<b>${esc(valor)}</b>${debajo ? `<span>${debajo}</span>` : ''}</span>` : ''}
           </button>${despues}
         </li>`;

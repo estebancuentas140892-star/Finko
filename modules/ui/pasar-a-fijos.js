@@ -12,6 +12,7 @@ import { save } from '../core/storage.js';
 import { announce } from '../infra/a11y.js';
 import { avisoDeSinTasa, pesosEstimados, valorDelDia } from '../infra/cobro-textos.js';
 import { icon } from '../infra/icons.js';
+import { marcaDePago } from '../infra/fila-pago.js';
 import { desdeMiles, miles } from '../infra/miles.js';
 import { textoEnMoneda } from '../infra/monedas.js';
 import { montosOcultos } from '../infra/privacidad.js';
@@ -98,7 +99,7 @@ function _html() {
   return `
     <section class="ano-tarjeta dia-recibo fijo-ficha" data-parte="fijos" aria-label="Así quedaría en Fijos">
       <div class="ano-tarjeta__cabeza"><span class="parte-icono" aria-hidden="true">${icon('recurring')}</span><span>Así quedaría</span>${ya ? '' : '<button type="button" class="ano-tarjeta__cambiar" data-action="pasar-hoja" data-hoja="corregir" aria-haspopup="dialog" aria-label="Corregir el valor o el nombre">Corregir</button>'}</div>
-      ${htmlPapelFijo({ nombre: ya ? nombreDelFijo(ya) : _p.nombre, fecha: esteMes ? mayuscula(`${diaSemana(g.fecha)} ${diaDelMes(g.fecha)}`) : fechaLarga(g.fecha, hoy()), estado: `<span>${icon('check')}Pagado</span>`, valor })}
+      ${htmlPapelFijo({ nombre: ya ? nombreDelFijo(ya) : _p.nombre, marca: marcaDePago(ya, _p.nombre), fecha: esteMes ? mayuscula(`${diaSemana(g.fecha)} ${diaDelMes(g.fecha)}`) : fechaLarga(g.fecha, hoy()), estado: `<span>${icon('check')}Pagado</span>`, valor })}
       ${ya ? '' : `<div class="ano-fichas">${htmlFicha('cuando', `${icon('agenda')}<span>${esc(cuandoSePaga(_comoQueda(_p), _proximo()))}</span>`, { accion: 'pasar-hoja' })}</div>`}
     </section>
     <section class="pasar-cambia" aria-label="Qué cambia"><h3 class="ano-titulo">Qué cambia</h3>

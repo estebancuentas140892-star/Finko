@@ -11,6 +11,7 @@
 import { S } from '../core/state.js';
 import { bancoAvatar } from '../infra/bancos.js';
 import { icon } from '../infra/icons.js';
+import { logoEnElNombre, marcaDePago } from '../infra/fila-pago.js';
 import { marcaPorId, resolverMarca } from '../infra/marcas.js';
 import { esFijoEnOtraMoneda, textoEnMoneda } from '../infra/monedas.js';
 import { esc, f } from '../infra/utils.js';
@@ -61,7 +62,7 @@ function _valorDe({ c, estimado }) {
 const _htmlLista = (lista, d, { conDia = true } = {}) => `
   <ul class="ano-lista" role="list" data-parte="fijos">${lista.map(x => `
     <li><button type="button" class="ano-cual" data-action="anotar-cual" data-id="${esc(x.c.id)}">
-      <span class="ano-cual__textos"><b>${esc(nombreDelFijo(x.c))}</b>${conDia && _cuando(x, d.hoyISO) ? `<span>${_cuando(x, d.hoyISO)}</span>` : ''}</span>
+      <span class="ano-cual__textos"><b>${logoEnElNombre(marcaDePago(x.c))}${esc(nombreDelFijo(x.c))}</b>${conDia && _cuando(x, d.hoyISO) ? `<span>${_cuando(x, d.hoyISO)}</span>` : ''}</span>
       ${d.ocultos ? '' : `<b class="ano-cual__valor">${esc(_valorDe(x))}</b>`}
     </button></li>`).join('')}
   </ul>`;
@@ -199,7 +200,7 @@ export function pantallaDelPago(a, d) {
   <section class="ano-tarjeta" data-parte="fijos" aria-label="Pago fijo que ya tienes">
     ${_cabeza('Pago fijo que ya tienes', 'cual', 'Cambiar cuál pagaste')}
     ${htmlCuanto({ ...a, monto: p.monto }, d)}
-    <p class="ano-nombre"><span>${esc(nombre)}</span></p>
+    <p class="ano-nombre"><span>${logoEnElNombre(marcaDePago(p.c))}${esc(nombre)}</span></p>
     <div class="ano-fichas">${fichas.join('')}</div>
   </section>
   <div id="anotar-si">${siSeGuardaElPago(a, d)}</div>`,

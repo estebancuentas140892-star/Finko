@@ -8,7 +8,7 @@
 
 - **Objetivo**       : ver cuánto falta este mes y pagar sin llenar nada.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px).
-- **Verificado contra**: MON.3 (2026-12-22, SW v1049).
+- **Verificado contra**: MK.5 (2026-12-22, SW v1050).
 
 **Dónde vive**
 
@@ -30,6 +30,7 @@
 
 **Riesgos**
 
+- El logo de la empresa sale de `infra/fila-pago.js` y va con `aria-hidden` ([ADR 281](../DECISIONS/281-el-logo-de-la-empresa.md)); con iniciales suma letras al `textContent`.
 - `montoVariable` sin valor significa "según la categoría": no convertirlo a `false` al guardar.
 - `anotar.js` marca `firme` cuando la persona elige el tipo a mano; sin eso, "Pagué el arriendo" vuelve a ser el fijo.
 - Un pago repartido entre cuentas comparte `operacionId`: contarlo con `pagosHechos()`, nunca con `gastos.length`.
