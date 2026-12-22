@@ -1,0 +1,41 @@
+# Ficha de contexto: "¿Qué anotamos?" (Registrar en el teléfono)
+
+> Revisado: 2026-12-22.
+
+> La pantalla única para anotar en el celular ([ADR 275](../DECISIONS/275-una-sola-pantalla-para-anotar.md)).
+>
+> **Qué NO buscar acá:** el motor del lector y la hoja de voz de Fijos, Deudas y Por pagar ([`documentos.md`](documentos.md)); el formulario completo del gasto ([`gastos-registro.md`](gastos-registro.md)); Registrar en el computador ([`captura.md`](captura.md)).
+
+- **Objetivo**       : contar algo como salga, ver qué entendió Finko, corregir lo que esté mal y guardar.
+- **Estado actual**  : aplicada en el teléfono (bajo 1024 px). El computador conserva su hoja de tejas.
+- **Verificado contra**: REG.2 (2026-12-22, SW v1044).
+
+**Dónde vive**
+
+| Pieza | Archivo | Nota |
+|---|---|---|
+| La puerta | `modules/ui/anotar-puerta.js` | envuelve las acciones que abrían la hoja anterior; en el teléfono carga `anotar.js` a demanda |
+| La pantalla | `modules/ui/anotar.js` | estado `_e` (texto, tipo elegido, correcciones, archivo leído), `_pantalla*` decide qué se ve y `_guardar*` guarda |
+| Lo que se pinta | `modules/ui/anotar-vista.js`, `styles/anotar.css` | la capa es `captura`, para ganarle a la mini-hoja |
+| Qué propone y qué revisa | `modules/ui/anotar-datos.js` | puro: lo repetido, la cuenta de siempre, no alcanza, ya anotado, límite |
+| Las clases de cosas | `modules/ui/anotar-tipos.js` | título, ejemplos y a qué formulario pasa cada una |
+| Entender | `modules/dominio/documentos/entender.js` | puro: frase a lista de anotaciones, sobre `dictado.js` y `apartado.js` |
+| Colilla | `modules/dominio/documentos/colilla.js` | puro: neto, ganado, descuentos y fecha |
+| Oír | `modules/ui/voz.js` | la comparte la hoja de dictar |
+| Llenar un formulario | `modules/ui/formulario-sabido.js` | `ponerSabido(form, valores)` antes de abrirlo |
+
+**Reglas de uso**
+
+- Guardar pasa siempre por la función del dominio (`anotarGastos`, `anotarIngreso`, `anotarPagoPersonal`, `anotarDelExtracto`): devuelven `deshacer`.
+- Lo corregido a mano se guarda aparte de lo leído: seguir escribiendo no borra una corrección.
+- `bancoNuevo` en un gasto solo avisa; en un ingreso crea la cuenta al guardar.
+
+**Riesgos**
+
+- `_pintar()` reemplaza el HTML. Repintar en un `change` se come el toque que sacó a la persona del campo: por eso el valor espera `ESPERA_TOQUE`.
+- Los tests que abren el formulario del gasto en el teléfono pasan por "Ver todos los datos" o "Llenar el formulario" (`data-escaner-a-mano`).
+- En iPhone la voz puede fallar con la app instalada: queda escribir, y el micrófono del teclado.
+
+**Cambios pendientes**: repartir una factura en varias categorías; probar voz y cámara en un iPhone y un Android reales.
+
+**Cambios realizados**: 2026-12-22 REG.2: la pantalla (detalle en CHANGELOG).

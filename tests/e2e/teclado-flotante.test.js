@@ -82,7 +82,7 @@ test.describe('ADR 251 - el teclado de Finko en los montos sueltos', () => {
     await page.goto('/#gast');
     await page.waitForSelector('#sec-gast.active', { timeout: 10_000 });
     await page.tap('.nav-item--registrar');
-    await page.tap('#modal-escaner [data-escaner-a-mano]');
+    await page.tap('#modal-anotar [data-escaner-a-mano]');
     await page.locator('#modal-gasto [data-tecla="2"]:visible').first().tap();
     await expect(page.locator('#modal-gasto [name="monto"]')).toHaveValue('2');
     await expect(page.locator('.bandeja--flotante')).toHaveCount(0);

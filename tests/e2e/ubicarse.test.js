@@ -241,6 +241,7 @@ test.describe('Guardar una copia y recuperarla (ADR 274)', () => {
     await expect(p2.locator('.mas-cuentas__total')).toHaveText('$2.460.000');
     // El aviso se va al salir de Más.
     await p2.locator('#sec-mas a[href="#agenda"]').click();
+    await expect(p2.locator('#sec-agenda.active')).toHaveCount(1);
     await p2.goBack();
     await expect(p2.locator('#sec-mas.active .mas-aviso')).toHaveCount(0);
     await nuevo.close();

@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-22. Última tarea cerrada: primer uso (INI.10).
+> Revisado: 2026-12-22. Última tarea cerrada: Registrar (REG.2).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,7 +13,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7972/7972 (2026-12-22) |
+| Tests unitarios + integración | 8004/8004 (2026-12-22) |
 | Tests E2E | 998/999 (2026-12-19); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Registrar en el teléfono - 2026-12-22**
+Una caja para escribir, hablar, fotografiar o pegar; Finko dice qué es ([ADR 275](DECISIONS/275-una-sola-pantalla-para-anotar.md)). SW v1044.
 
 **Ubicarse en el teléfono - 2026-12-22**
 Más en tres grupos, buscar en todo Finko y un color por parte ([ADR 272](DECISIONS/272-un-color-para-cada-parte.md), [273](DECISIONS/273-ubicarse-mas-y-buscar.md)); copia con contraseña y envío ([274](DECISIONS/274-guardar-una-copia-y-recuperarla.md)). SW v1043.
@@ -36,9 +39,6 @@ Una lista hasta fin de mes, opciones si no alcanza y patrimonio en Avanzado ([AD
 
 **Enlaces largos y pago automático - 2026-12-22**
 Un enlace sin espacios baja de renglón en Gastos y Movimientos, y la frase del pago automático se lee entera. SW v1038.
-
-**Tu semana con Tino - 2026-12-22**
-De lunes a miércoles, tres pasos: cómo te fue, lo que hiciste bien y lo que sigue ([ADR 269](DECISIONS/269-tu-semana-con-tino.md)). SW v1037.
 
 ---
 

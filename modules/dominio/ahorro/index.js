@@ -11,6 +11,7 @@
  *   cambian compromisos (porque el objetivo del fondo depende de los gastos fijos).
  */
 
+import { ponerSabido } from '../../ui/formulario-sabido.js';
 import { leerGuardadoEn, validarGuardadoEn } from '../../infra/guardado-en.js';
 import { miles, desdeMiles } from '../../infra/miles.js';
 import { S, EventBus }              from '../../core/state.js';
@@ -436,7 +437,7 @@ async function _desactivarFondo() {
 
 // ── ACCIONES: APORTES (J.1b) ─────────────────────────────────────
 
-function _nuevoAporte() {
+function _nuevoAporte(el) {
   const overlay = _getOverlay();
   if (!overlay) return;
 
@@ -456,6 +457,7 @@ function _nuevoAporte() {
       _guardarAporte(form);
     });
     if (papel) _wireAporteFondoPapel(form);
+    ponerSabido(form, { monto: el?.dataset?.monto });
   }
   abrirModal(overlay);
 }

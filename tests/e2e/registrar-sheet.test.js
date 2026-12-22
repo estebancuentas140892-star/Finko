@@ -8,6 +8,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar } from './helpers/estado.js';
+import { abrirHojaDelComputador } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -37,10 +38,7 @@ test.describe('NAV.A2a - hoja Registrar', () => {
   });
 
   test('el botón central abre la hoja y la teja Ingreso abre su modal', async ({ page }) => {
-    await page.click('.nav-item--registrar');
-    await expect(page.locator('#modal-registrar[data-open]')).toHaveCount(1);
-
-    await page.click('.registrar__tile[data-kind="ingreso"]');
+    await abrirHojaDelComputador(page, 'ingreso');
     // La hoja se cierra y se abre el modal de ingreso puntual (sin anidarse).
     await expect(page.locator('#modal-registrar[data-open]')).toHaveCount(0);
     await expect(page.locator('#modal-ingreso-puntual[data-open]')).toHaveCount(1);
@@ -48,8 +46,7 @@ test.describe('NAV.A2a - hoja Registrar', () => {
   });
 
   test('la teja Gasto abre el modal de nuevo gasto', async ({ page }) => {
-    await page.click('.nav-item--registrar');
-    await page.click('.registrar__tile[data-kind="gasto"]');
+    await abrirHojaDelComputador(page, 'gasto');
     await page.click('[data-escaner-a-mano]');
     await expect(page.locator('#modal-registrar[data-open]')).toHaveCount(0);
     await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(1);
@@ -70,8 +67,7 @@ test.describe('NAV.A2a - registro sin cuentas guía a crear la cuenta', () => {
   });
 
   test('Nuevo ingreso sin cuentas: el CTA abre directo el formulario de nueva cuenta', async ({ page }) => {
-    await page.click('.nav-item--registrar');
-    await page.click('.registrar__tile[data-kind="ingreso"]');
+    await abrirHojaDelComputador(page, 'ingreso');
 
     // Sin cuentas no hay form: aparece el estado guiado con el CTA de crear cuenta.
     await expect(page.locator('#modal-ingreso-puntual[data-open]')).toHaveCount(1);
@@ -90,8 +86,7 @@ test.describe('NAV.A2a - registro sin cuentas guía a crear la cuenta', () => {
   });
 
   test('Nuevo gasto sin cuentas: mismo CTA "Crear una cuenta"', async ({ page }) => {
-    await page.click('.nav-item--registrar');
-    await page.click('.registrar__tile[data-kind="gasto"]');
+    await abrirHojaDelComputador(page, 'gasto');
     await page.click('[data-escaner-a-mano]');
 
     await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(1);

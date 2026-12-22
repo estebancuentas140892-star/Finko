@@ -9,6 +9,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar } from './helpers/estado.js';
+import { abrirHojaDelComputador } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -38,8 +39,7 @@ async function seed(page, extra) {
 }
 
 async function abrirHoja(page) {
-  await page.click('.nav-item--registrar');
-  await expect(page.locator('#modal-registrar[data-open]')).toHaveCount(1);
+  await abrirHojaDelComputador(page);
 }
 
 test.describe('NAV.A2b - destinos de la hoja Registrar', () => {
@@ -106,8 +106,9 @@ test.describe('NAV.A2b - destinos de la hoja Registrar', () => {
     await expect(page.locator('#modal-ahorro[data-open]')).toHaveCount(1);
   });
 
-  test('"Volver" regresa del selector a las tejas de registro', async ({ page }) => {
+  test('"Volver" regresa del selector: en el computador a las tejas, en el teléfono a "¿Qué anotamos?" (ADR 275)', async ({ page }) => {
     await seed(page, { compromisos: DOS_DEUDAS });
+    await page.setViewportSize({ width: 1280, height: 800 });
     await abrirHoja(page);
 
     await page.click('.registrar__tile[data-kind="abono"]');
@@ -116,6 +117,12 @@ test.describe('NAV.A2b - destinos de la hoja Registrar', () => {
     await expect(page.locator('#registrar-vista-destino')).toBeHidden();
     await expect(page.locator('#registrar-vista-raiz')).toBeVisible();
     await expect(page.locator('#modal-registrar-title')).toHaveText('¿Qué quieres registrar?');
+
+    await page.click('.registrar__tile[data-kind="abono"]');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.click('.registrar__volver');
+    await expect(page.locator('#modal-registrar[data-open]')).toHaveCount(0);
+    await expect(page.locator('#modal-anotar[data-open]')).toHaveCount(1);
   });
 
   test('un solo destino enruta directo, sin pasar por el selector', async ({ page }) => {

@@ -141,14 +141,23 @@ function _esRetiro() {
 }
 
 /** Abre "Retirar efectivo" (MC.20a, ADR 171 D3): la misma hoja, otro formulario. */
-function _abrirRetiro() {
-  _abrirTransferencia({ retiro: true });
+function _abrirRetiro(el) {
+  _abrirTransferencia({ retiro: true, desde: el?.dataset });
+}
+
+/** Marca la cuenta que ya se sabe en un selector del formulario (ADR 275 D6). */
+function _marcarCuenta(form, nombre, id) {
+  const radio = id ? form.querySelector(`input[type="radio"][name="${nombre}"][value="${CSS.escape(id)}"]`) : null;
+  if (!radio || radio.checked) return;
+  radio.checked = true;
+  radio.dispatchEvent(new Event('change', { bubbles: true }));
 }
 
 /**
  * Abre el modal de transferencia en modo creación; con `retiro`, el de
  * "Retirar efectivo" (MC.20a). LEC.7: el cambio de un recibo la abre con
- * `desde` (los `data-*` del botón): `monto`, `origenId`, `nota` e `intro`.
+ * `desde` (los `data-*` del botón): `monto`, `origenId`, `destinoId`, `nota`
+ * e `intro`.
  * @param {{ retiro?: boolean, desde?: DOMStringMap|null }} [opciones]
  */
 function _abrirTransferencia({ retiro = false, desde = null } = {}) {
@@ -186,6 +195,8 @@ function _abrirTransferencia({ retiro = false, desde = null } = {}) {
         if (e.target.name === 'cuentaOrigenId') _refrescarSeccionGMF();
         else if (e.target.name === 'cuentaDestinoId') { _refrescarNotaTransferencia(); _actualizarHintGMF(); }
       });
+      if (retiro) _marcarCuenta(form, 'cuentaOrigenId', desde?.origenId);
+      _marcarCuenta(form, 'cuentaDestinoId', desde?.destinoId);
       const monto = Number(desde?.monto);
       const montoEl = form.querySelector('[name="monto"]');
       if (montoEl && monto > 0) {

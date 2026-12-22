@@ -38,9 +38,11 @@ import { TARJETA_PREFIJO } from '../../core/constants.js';
 import { marcaPorId, resolverMarca } from '../../infra/marcas.js';
 import { genId, guardar, eliminar } from '../../infra/crud.js';
 import { mostrarToast } from '../../ui/toast.js';
+import { escuchar, hayVoz } from '../../ui/voz.js';
 import { copiarTexto } from '../../infra/portapapeles.js';
 import { destinosAbono, destinosPagoFijo } from '../../ui/registrar.js';
 import { confirmar } from '../../ui/confirm.js';
+import { leerColilla } from './colilla.js';
 import { guardarAdjunto, listarAdjuntos, leerAdjunto, borrarAdjunto, vincularAdjunto, fichasSueltas } from '../../infra/adjuntos.js';
 import {
   htmlInicioEscaner, htmlAntesDeElegir, htmlLeyendo, htmlResultado, htmlElegirDeuda, htmlElegirFijo, htmlRevisarFijo, fechaDelPagoFijo,
@@ -165,11 +167,11 @@ const _cuentasActivas = () => (S.cuentas ?? []).filter(c => c.activa !== false).
  * cobra (la elegida en "¿Cuál plataforma?" o la de su nombre), para
  * reconocerlo cuando se dice "la de Claro" o se escanea su cuenta.
  */
-const _fijos = () => destinosPagoFijo(S.compromisos, S.gastos, _mes()).map((x) => {
+export const fijosPorPagar = (interp = _ultimo?.interpretacion) => destinosPagoFijo(S.compromisos, S.gastos, _mes()).map((x) => {
   const c = (S.compromisos ?? []).find(k => k.id === x.id);
   const marca = marcaPorId(c?.marcaId) ?? resolverMarca(`${c?.descripcion ?? ''} ${c?.nota ?? ''}`);
   // ADR 257: la luz o el internet cambian cada mes; pagarlos desde su factura deja el valor nuevo.
-  return { ...x, marca: marca?.id ?? null, empresa: marca?.nombre ?? '', cambia: cambiaCadaMes(c, _ultimo?.interpretacion) };
+  return { ...x, marca: marca?.id ?? null, empresa: marca?.nombre ?? '', cambia: cambiaCadaMes(c, interp) };
 });
 
 /**
@@ -177,17 +179,17 @@ const _fijos = () => destinosPagoFijo(S.compromisos, S.gastos, _mes()).map((x) =
  * activas. Mismo criterio que el selector del gasto; se lee S, no se importa
  * el dominio que las pinta (ADN 10).
  */
-const _tarjetas = () => (S.compromisos ?? []).filter(c => c.tipo === 'deuda-entidad'
+export const tarjetasConCupo = () => (S.compromisos ?? []).filter(c => c.tipo === 'deuda-entidad'
   && c.categoria === 'Tarjeta de crédito' && (Number(c.cupoTotal) || 0) > 0 && c.activo !== false);
 
 /** El resultado a la vista, para volver a él desde "¿A qué deuda abonas?". */
 function _pintarResultado({ foco = true } = {}) {
   if (!_ultimo) return;
-  const cuantos = { deudas: destinosAbono(S.compromisos).length, fijos: _fijos().length };
+  const cuantos = { deudas: destinosAbono(S.compromisos).length, fijos: fijosPorPagar().length };
   if (_ultimo.lectura?.fuente === 'dictado') {
     // DIC.3 (ADR 243): el apartado a la vista, lo que la frase nombra y los demás.
     const a = _ultimo.analisis;
-    const fijo = a?.fijoId ? _fijos().find(x => x.id === a.fijoId) ?? null : null;
+    const fijo = a?.fijoId ? fijosPorPagar().find(x => x.id === a.fijoId) ?? null : null;
     const deuda = a?.deudaId ? destinosAbono(S.compromisos).find(x => x.id === a.deudaId) ?? null : null;
     const otros = _apartadoListo?.otrosApartados(_ultimo.apartado, cuantos) ?? [];
     _pintar(htmlResultadoDictado({
@@ -270,14 +272,14 @@ async function _guardarDato(form) {
 
 /** LEC.4c: los fijos por pagar, para pagar uno con lo que dice el recibo. */
 function _elegirFijo() {
-  const fijos = _fijos();
+  const fijos = fijosPorPagar();
   if (!_ultimo?.propuesta || !fijos.length) return;
   _pintar(htmlElegirFijo({ propuesta: _ultimo.propuesta, fijos }));
 }
 
 /** LEC.4c: "Pago de X", con el valor del recibo para revisar antes de pagar. */
 function _revisarFijo(el) {
-  const fijo = _fijos().find(x => x.id === el?.dataset?.id);
+  const fijo = fijosPorPagar().find(x => x.id === el?.dataset?.id);
   if (!_ultimo?.propuesta || !fijo) return;
   _pintar(htmlRevisarFijo({ propuesta: _ultimo.propuesta, fijo, mes: _mes(), fecha: fechaDelPagoFijo(_ultimo.propuesta, hoy()) }));
 }
@@ -292,7 +294,7 @@ function _alCorregirValor(campo) {
   const texto = boton.querySelector('[data-escaner-pagar-texto]');
   if (texto) texto.textContent = valor > 0 ? `Pagar ${f(valor)}` : 'Escribe cuánto pagaste';
   // ADR 257: "Antes $X, ahora $Y" sigue a la cifra corregida.
-  const fijo = _fijos().find(x => x.id === boton.dataset.id);
+  const fijo = fijosPorPagar().find(x => x.id === boton.dataset.id);
   const aviso = _cuerpo()?.querySelector('[data-escaner-valor-fijo]');
   if (fijo && aviso) aviso.textContent = textoDelValorFijo(fijo, valor);
 }
@@ -414,6 +416,24 @@ async function _pegarCopiado() {
 }
 
 /**
+ * Lo que dice el mensaje de un banco o una empresa (ADR 231): el gasto o el
+ * ingreso que propone, con su cuenta, y si ese gasto ya está anotado.
+ * @param {string} texto
+ */
+export async function leerMensaje(texto) {
+  const [logica, mensajes] = await Promise.all([_cargarLogica(), _cargarMensajes()]);
+  const interpretacion = mensajes.interpretarMensaje({ texto, hoy: hoy() });
+  const entra = interpretacion.sentido === 'entra';
+  const propuesta = entra ? null : logica.propuestaDeGasto(interpretacion, hoy());
+  if (propuesta && !propuesta.categoria) propuesta.categoria = mensajes.categoriaDelComercio(propuesta.nota, S.gastos);
+  const ingreso = entra ? mensajes.propuestaDeIngreso(interpretacion, hoy()) : null;
+  // El banco que escribe dice de qué cuenta salió (o a cuál entró) el dinero.
+  const cuentaId = mensajes.cuentaDelMensaje(interpretacion, S.cuentas);
+  if (cuentaId) for (const p of [propuesta, ingreso]) if (p) p.cuentaId = cuentaId;
+  return { interpretacion, propuesta, ingreso, repetido: mensajes.gastoYaAnotado(propuesta, S.gastos, hoy()) };
+}
+
+/**
  * Lee un mensaje del banco y pinta lo que dice. Nada se guarda aquí: cada
  * destino se confirma en su formulario.
  * @param {string} texto
@@ -428,18 +448,10 @@ async function _leerTexto(texto) {
   const turno = _turno;
   _titulo('Un mensaje que te llegó');
   try {
-    const [logica, mensajes] = await Promise.all([_cargarLogica(), _cargarMensajes()]);
+    const leido = await leerMensaje(limpio);
     if (turno !== _turno) return;
-    const interpretacion = mensajes.interpretarMensaje({ texto: limpio, hoy: hoy() });
-    const entra = interpretacion.sentido === 'entra';
-    const propuesta = entra ? null : logica.propuestaDeGasto(interpretacion, hoy());
-    if (propuesta && !propuesta.categoria) propuesta.categoria = mensajes.categoriaDelComercio(propuesta.nota, S.gastos);
-    const ingreso = entra ? mensajes.propuestaDeIngreso(interpretacion, hoy()) : null;
-    // El banco que escribe dice de qué cuenta salió (o a cuál entró) el dinero.
-    const cuentaId = mensajes.cuentaDelMensaje(interpretacion, S.cuentas);
-    if (cuentaId) for (const p of [propuesta, ingreso]) if (p) p.cuentaId = cuentaId;
-    const repetido = mensajes.gastoYaAnotado(propuesta, S.gastos, hoy());
-    _ultimo = { lectura: { fuente: 'mensaje', texto: limpio }, interpretacion, propuesta, ingreso, repetido };
+    const { interpretacion } = leido;
+    _ultimo = { lectura: { fuente: 'mensaje', texto: limpio }, ...leido };
     _pintarResultado();
     announce(interpretacion.total && interpretacion.aviso !== 'rechazado'
       ? `Listo. Finko encontró ${f(interpretacion.total.valor)}.`
@@ -498,6 +510,41 @@ function _pintarProgreso(p) {
   if (frase && frase.textContent !== texto) frase.textContent = texto;
 }
 
+/**
+ * Lee una foto o un PDF y dice qué es: el extracto del banco (ADR 264), una
+ * colilla de pago (ADR 275 D7) o una factura, con el gasto que propone.
+ * @param {File} archivo
+ * @param {{ senal?: AbortSignal, alProgreso?: (p: object) => void }} [opciones]
+ */
+export async function leerArchivo(archivo, { senal, alProgreso } = {}) {
+  const [motor, logica, apartado] = await Promise.all([_cargarMotor(), _cargarLogica(), _cargarApartado()]);
+  const lectura = await motor.leerDocumento(archivo, { senal, alProgreso });
+  // ADR 264: un PDF con la tabla de movimientos es el extracto del banco.
+  if (lectura.filas?.length) {
+    const mod = await _cargarExtracto();
+    const extracto = mod.leerExtracto(lectura.filas, { hoy: hoy(), gastos: S.gastos ?? [] });
+    if (extracto) {
+      const cuentas = _cuentasDelExtracto();
+      const ya = mod.yaAnotados(extracto.movimientos, { gastos: S.gastos ?? [], ingresosPuntuales: S.ingresosPuntuales ?? [] });
+      const marcados = new Set(extracto.movimientos
+        .filter(m => mod.vieneMarcado(m, ya) && (m.sentido === 'sale' || cuentas.length))
+        .map(m => m.n));
+      return { extracto, ya, marcados, cuentaId: mod.cuentaDelExtracto(extracto, cuentas), mod };
+    }
+  }
+  const interpretacion = logica.interpretarDocumento({ texto: lectura.texto, qr: lectura.qr, fuente: lectura.fuente, hoy: hoy() });
+  const propuesta = logica.propuestaDeGasto(interpretacion, hoy());
+  // DIC.3 (ADR 243 D4): lo leído también puede ser un gasto fijo nuevo.
+  const nuevoFijo = apartado.fijoDelDocumento(interpretacion, propuesta, lectura.texto);
+  // La cuenta de una empresa que ya tiene su gasto fijo ("la de Claro"): es su pago.
+  const deLaEmpresa = nuevoFijo?.marca ? fijosPorPagar(interpretacion).filter(x => x.marca === nuevoFijo.marca) : [];
+  return {
+    lectura, interpretacion, propuesta, archivo, nuevoFijo,
+    fijoDeLaCuenta: deLaEmpresa.length === 1 ? deLaEmpresa[0] : null,
+    colilla: leerColilla({ texto: lectura.texto, hoy: hoy() }),
+  };
+}
+
 async function _leer(archivo) {
   if (!archivo) return;
   _cancelar();
@@ -506,27 +553,11 @@ async function _leer(archivo) {
   const senal = _controlador.signal;
   _pintar(htmlLeyendo({}));
   try {
-    const [motor, logica, apartado] = await Promise.all([_cargarMotor(), _cargarLogica(), _cargarApartado()]);
-    const lectura = await motor.leerDocumento(archivo, {
-      senal,
-      alProgreso: p => { if (turno === _turno) _pintarProgreso(p); },
-    });
+    const leido = await leerArchivo(archivo, { senal, alProgreso: p => { if (turno === _turno) _pintarProgreso(p); } });
     if (turno !== _turno) return;
-    // ADR 264: un PDF con la tabla de movimientos es el extracto del banco.
-    if (lectura.filas?.length) {
-      const mod = await _cargarExtracto();
-      if (turno !== _turno) return;
-      const extracto = mod.leerExtracto(lectura.filas, { hoy: hoy(), gastos: S.gastos ?? [] });
-      if (extracto) { _abrirExtracto(mod, extracto); return; }
-    }
-    const interpretacion = logica.interpretarDocumento({ texto: lectura.texto, qr: lectura.qr, fuente: lectura.fuente, hoy: hoy() });
-    const propuesta = logica.propuestaDeGasto(interpretacion, hoy());
-    // DIC.3 (ADR 243 D4): lo leído también puede ser un gasto fijo nuevo.
-    const nuevoFijo = apartado.fijoDelDocumento(interpretacion, propuesta, lectura.texto);
-    // La cuenta de una empresa que ya tiene su gasto fijo ("la de Claro"): es su pago.
-    const deLaEmpresa = nuevoFijo?.marca ? _fijos().filter(x => x.marca === nuevoFijo.marca) : [];
-    const fijoDeLaCuenta = deLaEmpresa.length === 1 ? deLaEmpresa[0] : null;
-    _ultimo = { lectura, interpretacion, propuesta, archivo, nuevoFijo, fijoDeLaCuenta };
+    if (leido.extracto) { _abrirExtracto(leido); return; }
+    const { interpretacion } = leido;
+    _ultimo = leido;
     _pintarResultado();
     announce(interpretacion.total
       ? `Listo. Finko encontró un total de ${f(interpretacion.total.valor)}.`
@@ -549,13 +580,9 @@ async function _leer(archivo) {
 
 const _cuentasDelExtracto = () => (S.cuentas ?? []).filter(c => c?.activa !== false);
 
-function _abrirExtracto(mod, extracto) {
-  const cuentas = _cuentasDelExtracto();
-  const ya = mod.yaAnotados(extracto.movimientos, { gastos: S.gastos ?? [], ingresosPuntuales: S.ingresosPuntuales ?? [] });
-  const marcados = new Set(extracto.movimientos
-    .filter(m => mod.vieneMarcado(m, ya) && (m.sentido === 'sale' || cuentas.length))
-    .map(m => m.n));
-  _extracto = { extracto, ya, marcados, cuentaId: mod.cuentaDelExtracto(extracto, cuentas), mod };
+function _abrirExtracto(leido) {
+  const { extracto } = leido;
+  _extracto = leido;
   _pintarExtracto();
   const n = extracto.movimientos.length;
   announce(`Listo. Finko encontró ${n} movimiento${n === 1 ? '' : 's'} en el extracto.`);
@@ -587,14 +614,25 @@ function _agregarExtracto() {
     return;
   }
   const elegidos = extracto.movimientos.filter(m => marcados.has(m.n));
+  _extracto = null;
+  const overlay = _overlay();
+  if (overlay) cerrarModal(overlay);
+  anotarDelExtracto(mod, elegidos, cuentaId);
+}
+
+/**
+ * Anota los movimientos elegidos del extracto y lo avisa. No mueve el saldo
+ * de las cuentas (ADR 264): el banco ya lo descontó o lo sumó.
+ * @param {typeof import('./extracto.js')} mod
+ * @param {object[]} elegidos
+ * @param {string|null} cuentaId
+ */
+export function anotarDelExtracto(mod, elegidos, cuentaId) {
   const { gastos, ingresos } = mod.registrosDelExtracto(elegidos, cuentaId);
   const hechos = [
     ...gastos.map(g => ({ coleccion: 'gastos', id: guardar('gastos', g).id })),
     ...ingresos.map(i => ({ coleccion: 'ingresosPuntuales', id: guardar('ingresosPuntuales', i).id })),
   ];
-  _extracto = null;
-  const overlay = _overlay();
-  if (overlay) cerrarModal(overlay);
   const partes = [
     gastos.length ? `${gastos.length} gasto${gastos.length === 1 ? '' : 's'}` : '',
     ingresos.length ? `${ingresos.length} ingreso${ingresos.length === 1 ? '' : 's'}` : '',
@@ -657,6 +695,12 @@ async function _guardar(boton) {
 
 /** "Tus documentos": la lista de los guardados. */
 async function _verDocumentos() {
+  const overlay = _overlay();
+  if (overlay && !overlay.hasAttribute('data-open')) {
+    _cancelar();
+    _pintar('', { foco: false });
+    abrirModal(overlay);
+  }
   const paso = ++_paso;
   let fichas = [];
   try {
@@ -744,13 +788,24 @@ function _prepararDocumento(boton) {
     delete boton.dataset.adjuntoId;
     return;
   }
-  ultimo.adjuntoId ??= genId();
-  boton.dataset.adjuntoId = ultimo.adjuntoId;
-  if (_pendientes.has(ultimo.adjuntoId)) return;
-  const guardado = _guardarParaRegistrar(ultimo);
-  _pendientes.set(ultimo.adjuntoId, guardado);
-  // Con una sola cuenta, el pago de un fijo queda registrado antes que el documento.
-  guardado.then(ok => { if (ok) _vincularPendientes(); });
+  boton.dataset.adjuntoId = guardarConElGasto(ultimo);
+}
+
+/**
+ * Guarda el documento mientras se registra su gasto y da el id que ese gasto
+ * lleva en `adjuntoId`: cuando el gasto queda guardado, se unen.
+ * @param {{ archivo: File, adjuntoId?: string, interpretacion?: object, lectura?: object }} leido
+ * @returns {string}
+ */
+export function guardarConElGasto(leido) {
+  leido.adjuntoId ??= genId();
+  if (!_pendientes.has(leido.adjuntoId)) {
+    const guardado = _guardarParaRegistrar(leido);
+    _pendientes.set(leido.adjuntoId, guardado);
+    // Con una sola cuenta, el pago de un fijo queda registrado antes que el documento.
+    guardado.then(ok => { if (ok) _vincularPendientes(); });
+  }
+  return leido.adjuntoId;
 }
 
 async function _guardarParaRegistrar(ultimo) {
@@ -834,24 +889,13 @@ function _ofrecerCambio() {
 
 // ── CUÉNTALE A FINKO (ADR 242) ───────────────────────────────────
 
-/** El reconocimiento de voz del navegador, si lo hay (Chrome, Safari). */
-const _Reconocedor = () => globalThis.SpeechRecognition ?? globalThis.webkitSpeechRecognition ?? null;
-
-/** @type {any} El reconocimiento en curso, o null. */
+/** @type {ReturnType<typeof escuchar>|null} La escucha en curso. */
 let _escucha = null;
-/** @type {(() => void)|null} "Terminar" de la escucha en curso. */
-let _terminarEscucha = null;
 
 /** Suelta el micrófono sin leer lo que alcanzó a oír. */
 function _soltarMicrofono() {
-  const escucha = _escucha;
+  _escucha?.soltar();
   _escucha = null;
-  _terminarEscucha = null;
-  if (!escucha) return;
-  escucha.onresult = null;
-  escucha.onerror = null;
-  escucha.onend = null;
-  try { escucha.abort(); } catch { /* ya había parado */ }
 }
 
 /**
@@ -864,7 +908,7 @@ let _puerta = { contexto: '', aMano: 'nuevo-gasto', aManoTipo: '' };
 function _pintarDictar({ texto = '', aviso = '', foco = true, escuchando = false } = {}) {
   if (!escuchando) _cancelar();
   _titulo(DICTAR_SEGUN[_puerta.contexto]?.titulo ?? DICTAR_SEGUN[''].titulo);
-  _pintar(htmlDictar({ texto, aviso, microfono: Boolean(_Reconocedor()), escuchando, ..._puerta }), { foco: false });
+  _pintar(htmlDictar({ texto, aviso, microfono: hayVoz(), escuchando, ..._puerta }), { foco: false });
   if (foco && !escuchando) _cuerpo()?.querySelector('#escaner-dictado')?.focus();
 }
 
@@ -932,104 +976,30 @@ const _AVISO_VOZ = {
 };
 
 /**
- * Pide el micrófono con `getUserMedia` cuando la voz respondió `not-allowed`
- * (2026-12-20): en Android, Chrome puede negar la voz sin mostrar la
- * pregunta del permiso; `getUserMedia` sí la muestra. Suelta el micrófono
- * enseguida y dice si quedó permitido.
- * @returns {Promise<'si'|'no'|'sin-microfono'>}
- */
-async function _pedirMicrofono() {
-  try {
-    const flujo = await globalThis.navigator.mediaDevices.getUserMedia({ audio: true });
-    flujo.getTracks().forEach(pista => pista.stop());
-    return 'si';
-  } catch (e) {
-    return e?.name === 'NotFoundError' ? 'sin-microfono' : 'no';
-  }
-}
-
-/** Ya se pidió el permiso tras este toque de "Hablar": no se pregunta dos veces. */
-let _yaPidioPermiso = false;
-/** El permiso pedido quedó concedido y la voz igual dijo `not-allowed`. */
-let _permisoConcedido = false;
-
-/**
  * "Hablar" y "Terminar". Lo que se oye va al recuadro mientras se habla; al
- * terminar, Finko lo lee. El navegador decide dónde se convierte la voz en
- * texto (en Chrome y Safari, en los servidores de Google o de Apple).
- *
- * "Terminar" no espera al navegador (2026-12-20): en algunos teléfonos
- * `stop()` no corta la escucha ni avisa `onend`, y el botón quedaba en
- * "Terminar" con el micrófono abierto. Al tocarlo, Finko suelta el micrófono
- * con `abort()` y lee lo que ya está en el recuadro.
+ * terminar, Finko lo lee. El micrófono y su permiso: `ui/voz.js`.
  */
-function _alternarEscucha(_el, { reintento = false } = {}) {
+function _alternarEscucha() {
   if (_escucha) {
-    _terminarEscucha?.();
+    _escucha.terminar();
     return;
   }
-  // Cada toque de "Hablar" empieza limpio; solo la vuelta tras el permiso los conserva.
-  if (!reintento) { _yaPidioPermiso = false; _permisoConcedido = false; }
-  const Reconocedor = _Reconocedor();
-  if (!Reconocedor) return;
+  if (!hayVoz()) return;
   const previo = _cuerpo()?.querySelector('#escaner-dictado')?.value?.trim() ?? '';
-  let oido = '';
-  let fallo = '';
-  const escucha = new Reconocedor();
-  escucha.lang = 'es-CO';
-  escucha.interimResults = true;
-  escucha.continuous = false;
-  escucha.maxAlternatives = 1;
-  /** Cierra la escucha una sola vez: al terminar sola o al tocar "Terminar". */
-  const cerrar = (tocado) => {
-    if (_escucha !== escucha) return;
-    _escucha = null;
-    _terminarEscucha = null;
-    escucha.onresult = null;
-    escucha.onerror = null;
-    escucha.onend = null;
-    if (tocado) {
-      try { escucha.abort(); } catch { try { escucha.stop(); } catch { /* ya había parado */ } }
-    }
-    const texto = [previo, oido].filter(Boolean).join(' ');
-    if (oido) {
-      _leerDictado(texto);
-      return;
-    }
-    if (fallo === 'not-allowed' && !tocado && !_yaPidioPermiso && globalThis.navigator?.mediaDevices?.getUserMedia) {
-      _yaPidioPermiso = true;
-      _pintarDictar({ texto, foco: false });
-      _pedirMicrofono().then((permiso) => {
-        if (!_cuerpo()?.querySelector('#escaner-dictado')) return;
-        if (permiso === 'si') { _permisoConcedido = true; _alternarEscucha(null, { reintento: true }); return; }
-        const otro = permiso === 'sin-microfono' ? _AVISO_VOZ['audio-capture'] : _AVISO_VOZ['not-allowed'];
-        _pintarDictar({ texto, aviso: otro, foco: false });
-        announce(otro);
-      });
-      return;
-    }
-    const clave = fallo === 'not-allowed' && _permisoConcedido ? 'voz-negada' : fallo;
-    const aviso = fallo === 'aborted' ? '' : (_AVISO_VOZ[clave] ?? _AVISO_VOZ['no-speech']);
-    _pintarDictar({ texto, aviso, foco: false });
-    if (aviso) announce(aviso);
-  };
-  escucha.onresult = (e) => {
-    oido = Array.from(e.results).map(r => r[0]?.transcript ?? '').join(' ').trim();
-    const recuadro = _cuerpo()?.querySelector('#escaner-dictado');
-    if (recuadro) recuadro.value = [previo, oido].filter(Boolean).join(' ');
-  };
-  escucha.onerror = (e) => { fallo = e?.error ?? 'otro'; };
-  escucha.onend = () => cerrar(false);
-  _escucha = escucha;
-  _terminarEscucha = () => cerrar(true);
-  try {
-    escucha.start();
-  } catch {
-    _escucha = null;
-    _terminarEscucha = null;
-    _pintarDictar({ texto: previo, aviso: _AVISO_VOZ['no-arranca'], foco: false });
-    return;
-  }
+  const conPrevio = oido => [previo, oido].filter(Boolean).join(' ');
+  _escucha = escuchar({
+    alOir: (oido) => {
+      const recuadro = _cuerpo()?.querySelector('#escaner-dictado');
+      if (recuadro) recuadro.value = conPrevio(oido);
+    },
+    alTerminar: ({ oido, fallo }) => {
+      _escucha = null;
+      if (oido) { _leerDictado(conPrevio(oido)); return; }
+      const aviso = fallo === 'aborted' ? '' : (_AVISO_VOZ[fallo] ?? _AVISO_VOZ['no-speech']);
+      _pintarDictar({ texto: previo, aviso, foco: false });
+      if (aviso) announce(aviso);
+    },
+  });
   _pintarDictar({ texto: previo, escuchando: true, foco: false });
   _cuerpo()?.querySelector('[data-action="dictar-escuchar"]')?.focus();
 }
@@ -1060,19 +1030,19 @@ async function _leerDictado(texto) {
     // otro, así que el gasto y el ingreso quedan listos los dos.
     const propuesta = dictado.propuestaDelDictado({ ...interpretacion, sentido: 'sale' }, hoy());
     // ADR 244: "a 12 cuotas con la Visa" llega al gasto pagado con esa tarjeta.
-    const tarjeta = propuesta ? dictado.tarjetaDelDictado(interpretacion, limpio, _tarjetas()) : null;
+    const tarjeta = propuesta ? dictado.tarjetaDelDictado(interpretacion, limpio, tarjetasConCupo()) : null;
     if (tarjeta) Object.assign(propuesta, { cuentaId: TARJETA_PREFIJO + tarjeta.id, tarjeta: tarjeta.descripcion ?? '' });
-    if (propuesta) propuesta.tarjetas = _tarjetas().length;
+    if (propuesta) propuesta.tarjetas = tarjetasConCupo().length;
     const ingreso = mensajes.propuestaDeIngreso({ ...interpretacion, sentido: 'entra' }, hoy());
     const repetido = mensajes.gastoYaAnotado(propuesta, S.gastos, hoy());
     const analisis = apartado.apartadoDelDictado({
       texto: limpio,
       interp: tarjeta ? { ...interpretacion, conTarjeta: true } : interpretacion,
-      fijos: _fijos(),
+      fijos: fijosPorPagar(),
       deudas: destinosAbono(S.compromisos),
       contexto: _puerta.contexto.startsWith('deuda') ? 'deuda' : _puerta.contexto,
       tipoDeuda: _puerta.contexto.startsWith('deuda-') ? _puerta.contexto : '',
-      tarjetas: _tarjetas().length,
+      tarjetas: tarjetasConCupo().length,
       hoy: hoy(),
     });
     // La empresa dicha ("la de Claro") queda en la nota del gasto si no hay otra.

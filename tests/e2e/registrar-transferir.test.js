@@ -6,30 +6,19 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
+import { abrirHojaDelComputador } from './helpers/registrar.js';
 
 const BANCOLOMBIA = {
   id: 'c1', nombre: 'Bancolombia', banco: 'Bancolombia', tipo: 'Ahorros', saldo: 1_000_000,
   activa: true, fechaCreacion: '2026-01-01T00:00:00.000Z',
 };
 
-/** Abre la hoja de registrar como lo hace su botón. */
-async function abrirHoja(page) {
-  await page.evaluate(() => {
-    const b = document.createElement('button');
-    b.dataset.action = 'registrar-abrir-hoja';
-    document.body.appendChild(b);
-    b.click();
-    b.remove();
-  });
-  await expect(page.locator('#modal-registrar[data-open]')).toHaveCount(1);
-}
-
 test.describe('Transferir o retirar (MC.20b, ADR 171 D2)', () => {
   test('con una sola cuenta: la fila está y "Le presté dinero" abre Nuevo préstamo', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: [BANCOLOMBIA] }));
     await page.goto('/#dash');
     await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
-    await abrirHoja(page);
+    await abrirHojaDelComputador(page);
 
     const fila = page.locator('#registrar-lista [data-picker="transferir"]');
     await expect(fila).toContainText('Transferir o retirar');
@@ -49,7 +38,7 @@ test.describe('Transferir o retirar (MC.20b, ADR 171 D2)', () => {
     await sembrar(page, estadoBase({ cuentas: [BANCOLOMBIA] }));
     await page.goto('/#dash');
     await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
-    await abrirHoja(page);
+    await abrirHojaDelComputador(page);
     await page.locator('#registrar-lista [data-picker="transferir"]').click();
     await page.locator('#registrar-vista-destino .registrar__destino-item', { hasText: 'Lo saqué en efectivo' }).click();
     await expect(page.locator('#modal-transferencia-title')).toHaveText('Retirar efectivo');

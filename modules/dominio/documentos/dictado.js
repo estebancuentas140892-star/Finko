@@ -129,6 +129,8 @@ function _numeros(palabras) {
       fin = i;
       i++;
     }
+    // "2 millones 100" son $2.100.000: así se dice, sin el "mil".
+    if (total > 0 && ultimo >= 1_000_000 && actual >= 10 && actual < 1_000) actual *= 1_000;
     hallados.push({ valor: Math.round(total + actual), inicio, fin, multiplicado });
     i = fin + 1;
   }
@@ -144,6 +146,28 @@ function _numeros(palabras) {
  */
 export function valoresDichos(texto) {
   return _numeros(_palabras(texto)).map(c => c.valor);
+}
+
+/**
+ * El valor que se dice en un trozo ("taxi 16.800" da 16800), o null.
+ * @param {string} texto
+ * @returns {number|null}
+ */
+export function montoDicho(texto) {
+  return _monto(_palabras(texto))?.valor ?? null;
+}
+
+/**
+ * Lo dicho sin sus números ni lo que los rodea ("pesos", "$", "total"): de
+ * ahí sale el nombre (entender.js).
+ * @param {string} texto
+ * @returns {string}
+ */
+export function sinValores(texto) {
+  const palabras = _palabras(texto);
+  const fuera = new Set();
+  for (const c of _numeros(palabras)) for (let i = c.inicio; i <= c.fin; i++) fuera.add(i);
+  return palabras.filter((p, i) => !fuera.has(i) && !['$', 'pesos', 'cop', 'total'].includes(p.n)).map(p => p.orig).join(' ');
 }
 
 // ── EL MONTO ────────────────────────────────────────────────────

@@ -8,6 +8,7 @@
  * - Coordinar logic.js + view.js sin hacer cálculos ni generar HTML aquí.
  */
 
+import { ponerSabido } from '../../ui/formulario-sabido.js';
 import { S, EventBus } from '../../core/state.js';
 import { guardar, editar, eliminar, filasDeAporte } from '../../infra/crud.js';
 import { registrarAccion } from '../../ui/actions.js';
@@ -73,7 +74,7 @@ function _syncCategoriaMeta(form) {
   }
 }
 
-function _nuevaMeta() {
+function _nuevaMeta(el) {
   const overlay = document.getElementById('modal-meta');
   if (!overlay) return;
 
@@ -82,6 +83,8 @@ function _nuevaMeta() {
   if (titulo) titulo.textContent = metasEnTelefono() ? 'Nueva meta' : 'Nueva meta de ahorro';
 
   _inyectarFormMeta();
+  const { nombre, monto, fecha } = el?.dataset ?? {};
+  ponerSabido(overlay.querySelector('#form-meta'), { nombre, montoObjetivo: monto, fechaLimite: fecha });
   abrirModal(overlay);
 }
 

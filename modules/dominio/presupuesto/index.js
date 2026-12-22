@@ -141,7 +141,7 @@ function _nuevoPresupuesto(el) {
     const categoria = el?.dataset.categoria ?? '';
     // GAS.15k (ADR 196 D3): con la categoría ya dicha ("Poner límite"), la
     // hoja abre en el monto.
-    _hojaNueva = { categoria, modo: sub ? 'parte' : 'categoria', sub, paso: categoria ? 2 : 1, monto: null };
+    _hojaNueva = { categoria, modo: sub ? 'parte' : 'categoria', sub, paso: categoria ? 2 : 1, monto: Number(el?.dataset.monto) || null };
     _pintarHojaNueva();
     _setTitulo(overlay, 'Nuevo límite');
     abrirModal(overlay);
