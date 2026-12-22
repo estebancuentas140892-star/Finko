@@ -6,6 +6,7 @@
  */
 
 import { bancoAvatar } from '../infra/bancos.js';
+import { logoEnElNombre, marcaDePago } from '../infra/fila-pago.js';
 import { icon } from '../infra/icons.js';
 import { miles } from '../infra/miles.js';
 import { esFijoEnOtraMoneda } from '../infra/monedas.js';
@@ -37,12 +38,12 @@ function _estado(s, hoyISO, momento) {
 }
 
 /** La hoja de calendario con el nombre y el valor. */
-export function htmlPapelFijo({ nombre, fecha, estado = '', valor, cerca = false, clase = '', debajo = '' }) {
+export function htmlPapelFijo({ nombre, marca = null, fecha, estado = '', valor, cerca = false, clase = '', debajo = '' }) {
   return `
       <div class="fijo-papel${clase}">
         <p class="fijo-papel__fecha"><span>${esc(fecha)}</span>${estado}</p>
         <div class="fijo-papel__cuerpo">
-          <p class="fijo-papel__nombre">${esc(nombre)}</p>
+          <p class="fijo-papel__nombre">${logoEnElNombre(marca)}${esc(nombre)}</p>
           ${cerca ? '<p>Cerca de</p>' : ''}
           <p class="fijo-papel__valor dia-cifra" style="--n:${valor.length}">${esc(valor)}</p>${debajo}
         </div>
@@ -85,7 +86,7 @@ export function htmlFijo({ c, s, valor, cerca = false, debajo = '', oculto, hoyI
   return `
     <section class="ano-tarjeta dia-recibo fijo-ficha" data-parte="fijos" aria-label="${compra ? 'Compra a cuotas' : 'Pago fijo'}">
       <div class="ano-tarjeta__cabeza"><span class="parte-icono" aria-hidden="true">${icon('recurring')}</span><span>${compra ? 'Compra a cuotas' : 'Pago fijo'}</span><button type="button" class="ano-tarjeta__cambiar" data-action="fijo-hoja" data-hoja="corregir" aria-haspopup="dialog" aria-label="Corregir el valor o el nombre">Corregir</button></div>
-      ${htmlPapelFijo({ nombre: nombreDelFijo(c), fecha: _dia(s, hoyISO), estado: _estado(s, hoyISO, momento), valor, cerca: cerca && !oculto, clase, debajo })}
+      ${htmlPapelFijo({ nombre: nombreDelFijo(c), marca: marcaDePago(c), fecha: _dia(s, hoyISO), estado: _estado(s, hoyISO, momento), valor, cerca: cerca && !oculto, clase, debajo })}
       <div class="ano-fichas">${fichas.join('')}</div>
     </section>`;
 }

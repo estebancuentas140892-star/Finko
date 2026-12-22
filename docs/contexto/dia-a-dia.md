@@ -8,7 +8,7 @@
 
 - **Objetivo**       : ver de un vistazo en qué se va el dinero y corregir un gasto sin formulario.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px).
-- **Verificado contra**: MON.3 (2026-12-22, SW v1049).
+- **Verificado contra**: MK.5 (2026-12-22, SW v1050).
 
 **Dónde vive**
 
@@ -23,6 +23,7 @@
 
 **Riesgos**
 
+- El logo de la empresa sale de `infra/fila-pago.js` y va con `aria-hidden` ([ADR 281](../DECISIONS/281-el-logo-de-la-empresa.md)); con iniciales suma letras al `textContent`.
 - `cobroEstimado` dice que `monto` se calculó con la tasa: cualquier otro valor lo quita ([ADR 280](../DECISIONS/280-lo-que-cobran-en-dolares.md) D2).
 - `_pintarDia` no toca el DOM si el HTML no cambió: así la animación de entrada no se repite en cada `renderAll`.
 - `irAMesDelBloque()` solo cambia el mes: quien la llame debe llamar `renderAll()`.

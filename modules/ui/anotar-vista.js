@@ -5,7 +5,9 @@
 
 import { BANCOS_CO, TARJETA_PREFIJO, iconoDeCategoriaGasto } from '../core/constants.js';
 import { bancoAvatar } from '../infra/bancos.js';
+import { logoEnElNombre, marcaPorNombre } from '../infra/fila-pago.js';
 import { icon, iconoCategoria } from '../infra/icons.js';
+import { tejaMarca } from '../infra/marcas.js';
 import { miles } from '../infra/miles.js';
 import { avisoDeSinTasa, avisoDeTasaVieja, enQueMoneda, lineaDelCobro, queEsLaTrm } from '../infra/cobro-textos.js';
 import { textoEnMoneda } from '../infra/monedas.js';
@@ -128,7 +130,10 @@ const _seguido = lista => lista.map(g => `
   </button></li>`).join('');
 
 /** El logo de la marca del gasto o, si no, el dibujo de su categoría. */
-export const logoDelGasto = (g, personalizadas) => `<span class="ano-logo" aria-hidden="true">${iconoCategoria(iconoDeCategoriaGasto(g.categoria, personalizadas))}</span>`;
+export function logoDelGasto(g, nombre, personalizadas) {
+  const marca = marcaPorNombre(nombre);
+  return `<span class="ano-logo" aria-hidden="true">${marca ? tejaMarca(marca) : iconoCategoria(iconoDeCategoriaGasto(g.categoria, personalizadas))}</span>`;
+}
 
 /** Los gastos que se repiten, listos para un toque. */
 export const htmlSeguido = (titulo, lista, partida) => (lista.length ? `
@@ -198,7 +203,7 @@ export const htmlFichaDeLaMoneda = (moneda, accion) => (moneda
   ? htmlFicha('moneda', `${icon('saldo')}<span>${esc(enQueMoneda(moneda))}</span>`, { accion })
   : htmlFicha('moneda', `${icon('saldo')}<span>Me lo cobran en otra moneda</span>`, { flecha: false, contorno: true, accion }));
 
-export const htmlNombre = (nombre, vacio) => `<button type="button" class="ano-nombre" data-action="anotar-hoja" data-hoja="nombre" aria-haspopup="dialog" aria-label="${esc(nombre || vacio)}. Cambiar el nombre"><span>${esc(nombre || vacio)}</span></button>`;
+export const htmlNombre = (nombre, vacio) => `<button type="button" class="ano-nombre" data-action="anotar-hoja" data-hoja="nombre" aria-haspopup="dialog" aria-label="${esc(nombre || vacio)}. Cambiar el nombre"><span>${logoEnElNombre(marcaPorNombre(nombre))}${esc(nombre || vacio)}</span></button>`;
 
 /** La ficha de la cuenta: su logo y su nombre, la tarjeta o la cuenta por crear. */
 export function htmlFichaDeLaCuenta(a, { cuentas, tarjetas, accion }) {
@@ -268,7 +273,7 @@ export function htmlVarios(lista, { cuentas, tarjetas, hoyISO }) {
   <ul class="ano-lista" role="list" data-parte="gast">${lista.map((a, i) => `
     <li><button type="button" class="ano-varios" data-action="anotar-abrir-uno" data-n="${i}">
       <span class="parte-icono" aria-hidden="true">${icon('gastos')}</span>
-      <span class="ano-varios__textos"><b>${esc(a.nombre || 'Gasto sin nombre')}</b><span>${esc([a.enMoneda ? textoEnMoneda(a.montoOriginal, a.moneda) : '', de(a), diaCorto(a.fecha, hoyISO).toLowerCase()].filter(Boolean).join(', '))}</span></span>
+      <span class="ano-varios__textos"><b>${logoEnElNombre(marcaPorNombre(a.nombre))}${esc(a.nombre || 'Gasto sin nombre')}</b><span>${esc([a.enMoneda ? textoEnMoneda(a.montoOriginal, a.moneda) : '', de(a), diaCorto(a.fecha, hoyISO).toLowerCase()].filter(Boolean).join(', '))}</span></span>
       <b class="ano-varios__monto">${esc(a.monto > 0 || !a.moneda ? `${a.enMoneda?.estimado ? 'Cerca de ' : ''}${f(a.monto)}` : 'Sin valor')}</b>${icon('chevron-right')}
     </button></li>`).join('')}
   </ul>

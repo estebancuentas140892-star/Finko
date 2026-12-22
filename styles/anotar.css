@@ -72,6 +72,10 @@
   .ano-seguido__nombre { flex: 1 1 6rem; min-width: 0; font-size: 1.0625rem; line-height: 1.3; font-weight: var(--fk-font-bold); overflow-wrap: anywhere; }
   .ano-seguido > b, .ano-varios__monto { margin-left: auto; font-family: var(--fk-font-display); font-size: 1.125rem; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .ano-logo { display: flex; flex: none; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 13px 5px; background: var(--fk-pz-neutra); color: var(--fk-text-primary); }
+  .ano-logo > .bank-avatar { width: 100%; height: 100%; border-radius: inherit; }
+  /* El logo de la empresa delante de su nombre, del alto de la letra (ADR 281). */
+  .logo-marca { display: inline-block; overflow: hidden; width: 1.75em; height: 1.75em; margin-right: 0.45em; border-radius: 0.5em; vertical-align: -0.55em; }
+  .logo-marca > .bank-avatar { width: 100%; height: 100%; border-radius: inherit; font-size: 0.65em; line-height: 1; letter-spacing: 0; }
   .ano-logo .icon { --fk-icon-size: 21px; --fk-icon-dot: currentColor; }
   .ano-varios { position: relative; min-height: 72px; padding-right: 40px; }
   .ano-varios .parte-icono { width: 36px; height: 36px; }

@@ -8,7 +8,9 @@
 import { S } from '../../core/state.js';
 import { TARJETA_PREFIJO, iconoDeCategoriaGasto } from '../../core/constants.js';
 import { bancoAvatar } from '../../infra/bancos.js';
+import { marcaPorNombre } from '../../infra/fila-pago.js';
 import { icon, iconoCategoria } from '../../infra/icons.js';
+import { tejaMarca } from '../../infra/marcas.js';
 import { mesBloque, nombreMes } from '../../infra/mes-bloque.js';
 import { nivelActual } from '../../infra/nivel.js';
 import { montosOcultos } from '../../infra/privacidad.js';
@@ -174,9 +176,11 @@ export function htmlArriba() {
 
 // ── DÍA POR DÍA ──────────────────────────────────────────────────
 
-/** El logo de donde salió: el banco, la tarjeta o, sin cuenta, la categoría. */
+/** El logo de la empresa, con el banco de donde salió en la esquina; sin empresa, el banco, la tarjeta o la categoría. */
 export function logoDelGasto(g) {
   const c = (S.cuentas ?? []).find(x => x.id === g.cuentaId);
+  const marca = marcaPorNombre(nombreDelGasto(g));
+  if (marca) return `<span class="dia-logo dia-logo--marca" aria-hidden="true">${tejaMarca(marca)}${c ? bancoAvatar(c.banco, c.icono) : ''}</span>`;
   if (c) return `<span class="dia-logo" aria-hidden="true">${bancoAvatar(c.banco, c.icono)}</span>`;
   const dibujo = g.consumoTC ? icon('deudas') : iconoCategoria(iconoDeCategoriaGasto(g.categoria ?? 'Otros', S.categoriasPersonalizadas ?? []));
   return `<span class="dia-logo ano-logo" aria-hidden="true">${dibujo}</span>`;

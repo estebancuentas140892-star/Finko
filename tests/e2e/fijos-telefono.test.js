@@ -56,6 +56,16 @@ test('dice cuánto falta, qué está vencido, qué se pagó y qué no toca', asy
   await expect(sec).toContainText('Cada año. Vuelve en agosto');
 });
 
+test('cada empresa sale con su logo en la lista y en el detalle', async ({ page }) => {
+  await abrir(page, { ...ESTADO, gastos: [], compromisos: [fijo('net', 'Netflix', 44_900, 23), fijo('epm', 'EPM', 290_000, 26), fijo('arr', 'Arriendo', 900_000, 28)] });
+  const sec = page.locator('#sec-compromisos');
+  await expect(sec.locator('[data-id="net"] .logo-marca use').first()).toHaveAttribute('href', '#b-netflix');
+  await expect(sec.locator('[data-id="epm"] .logo-marca').first()).toHaveText('EP');
+  await expect(sec.locator('[data-id="arr"] .logo-marca')).toHaveCount(0);
+  await sec.locator('[data-action="fijo-ver"][data-id="net"]').first().click();
+  await expect(hoja(page).locator('.logo-marca use')).toHaveAttribute('href', '#b-netflix');
+});
+
 test('un fijo con varios meses sin marcar sale una sola vez', async ({ page }) => {
   await abrir(page, { ...ESTADO, gastos: [], compromisos: [fijo('arr', 'Arriendo', 900_000, 5, { fechaCreacion: '2026-08-01' })] });
   const vencido = page.locator('#sec-compromisos .fijo-grande--vencido');

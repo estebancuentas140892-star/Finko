@@ -261,7 +261,7 @@ function _pantallaVacia(d) {
 }
 
 const _seguidos = d => datos.loQueMasAnotas(S.gastos, d.hoyISO)
-  .map(g => ({ id: g.id, nombre: datos.nombreDelGasto(g), monto: g.monto, logo: vista.logoDelGasto(g, d.personalizadas) }));
+  .map(g => ({ id: g.id, nombre: datos.nombreDelGasto(g), monto: g.monto, logo: vista.logoDelGasto(g, datos.nombreDelGasto(g), d.personalizadas) }));
 
 /** Al elegir gasto o ingreso, lo que la persona ya anotó de eso. */
 function _loDeSiempre(d) {
