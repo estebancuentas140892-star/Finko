@@ -254,6 +254,8 @@ const _RELACION = [
   [/\b(?:tienda|fiado|me fiaron|me fio)\b/, 'Fiado'],
 ];
 
+export { _persona as personaDicha };
+
 const _NO_ES_NOMBRE = new Set(['el', 'la', 'los', 'las', 'un', 'una', 'mi', 'mis', 'su', 'que', 'y', 'con', 'en', 'de', 'del', 'a', 'al', 'por', 'para', 'pesos', 'mil', 'cuotas', 'banco', 'tienda', 'natillera']);
 
 /**
@@ -349,7 +351,7 @@ export function nombradoEnLaFrase(frase, lista) {
 
 // ── LOS VALORES DE UNA DEUDA ────────────────────────────────────
 
-/** La cuota: "cuotas de 200 mil", "pago 150.000 al mes". */
+/** La cuota: "cuotas de 200 mil", "pago 150.000 al mes", "8 millones, pago 400 mil". */
 function _cuota(frase) {
   let m = /\bcuotas? (?:mensual(?:es)? )?(?:de )?(.{1,30})/.exec(frase);
   if (m) {
@@ -361,7 +363,8 @@ function _cuota(frase) {
     const v = valoresDichos(m[1]).filter(x => x >= 1000).at(-1);
     if (v) return v;
   }
-  return null;
+  m = /\bpago (.{1,30})/.exec(frase);
+  return (m && valoresDichos(frase).length > 1 && valoresDichos(m[1]).find(x => x >= 1000)) || null;
 }
 
 /** Cuántas cuotas faltan: "12 cuotas", "a 24 meses", "faltan diez cuotas". */

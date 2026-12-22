@@ -15,6 +15,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
+import { abrirHojaDelComputador } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -60,8 +61,7 @@ async function elegirExtracto(page, browser) {
   await sembrar(page, estadoBase({ cuentas: [CUENTA], gastos: [YA_ANOTADO], ingresosPuntuales: [] }));
   await page.goto('/#dash');
   await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
-  await page.click('.nav-item--registrar');
-  await page.click('.registrar__tile[data-kind="escanear"]');
+  await abrirHojaDelComputador(page, 'escanear');
   await expect(page.locator('#modal-escaner [data-escaner-estado="inicio"]')).toBeVisible();
   await page.setInputFiles('#escaner-input-archivo', { name: 'extracto.pdf', mimeType: 'application/pdf', buffer: await pdfDelExtracto(browser) });
   const hoja = page.locator('#modal-escaner [data-escaner-estado="extracto"]');

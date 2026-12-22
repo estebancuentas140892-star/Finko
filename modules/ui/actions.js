@@ -31,6 +31,9 @@ export function registrarAccion(nombre, fn) {
   _acciones.set(nombre, fn);
 }
 
+/** La función registrada con ese nombre, para envolverla (ui/anotar-puerta.js). */
+export const accionRegistrada = nombre => _acciones.get(nombre) ?? null;
+
 /**
  * Despacha un click al handler registrado.
  * Separada de _handleClick para facilitar tests.

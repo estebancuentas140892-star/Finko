@@ -474,6 +474,20 @@ function _validarConGMF(form, datos) {
   return errores;
 }
 
+/**
+ * Iguala el saldo de una cuenta con lo que hay de verdad ("¿Qué anotamos?",
+ * ADR 275 D5) y deja su registro en el historial (ADR 143 D3).
+ * @param {string} cuentaId
+ * @param {number} saldo
+ */
+export function igualarSaldo(cuentaId, saldo) {
+  const saldoAntes = Number(S.cuentas.find(c => c.id === cuentaId)?.saldo) || 0;
+  if (saldo === saldoAntes) return;
+  editar('cuentas', cuentaId, { saldo });
+  guardar('ajustesSaldo', { cuentaId, fecha: hoy(), monto: saldo - saldoAntes, saldoAntes, saldoDespues: saldo });
+  updSaldo();
+}
+
 /** Lee el formulario, valida, guarda (o edita) y actualiza el DOM. */
 async function _guardarCuenta() {
   const form = document.getElementById('form-cuenta');

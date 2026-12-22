@@ -110,9 +110,10 @@ test.describe('Reflow a 320px (RWD.1, WCAG 1.4.10)', () => {
     await page.goto('/#dash');
     await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
 
-    // El ingreso puntual se abre desde la hoja "Registrar" del bottom nav.
+    // ADR 275: desde "¿Qué anotamos?", "Un ingreso" y "Llenar el formulario".
     await page.click('.nav-item--registrar');
-    await page.click('.registrar__tile[data-kind="ingreso"]');
+    await page.click('#modal-anotar [data-tipo="ingreso"]');
+    await page.click('#modal-anotar [data-escaner-a-mano]');
     await page.waitForSelector('#modal-ingreso-puntual[data-open]', { timeout: 5_000 });
 
     const modal = page.locator('#modal-ingreso-puntual .modal');

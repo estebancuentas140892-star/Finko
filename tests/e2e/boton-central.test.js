@@ -2,8 +2,8 @@
  * boton-central.test.js - el botón central registra según la sección (ADR 148).
  *
  * En el teléfono, el "+" del centro de la barra abre el formulario de alta de
- * la sección activa y, donde no hay nada que crear, la hoja "¿Qué quieres
- * registrar?" de siempre (ADR 024 D2).
+ * la sección activa y, donde no hay nada que crear, "¿Qué anotamos?"
+ * (ADR 275).
  */
 
 import { test, expect } from '@playwright/test';
@@ -30,8 +30,8 @@ async function centralAbre(page, modalId) {
 
 test.describe('ADR 148 - el botón central abre el alta de la sección', () => {
   const MAPA = [
-    // ADR 242 D4: en Gastos, primero la voz; "Escribir a mano" abre el gasto.
-    ['gast',        'modal-escaner'],
+    // ADR 275 D1: en Gastos, "¿Qué anotamos?" ya puesto en un gasto.
+    ['gast',        'modal-anotar'],
     ['presupuesto', 'modal-presupuesto'],
     // GAS.8h (ADR 182 D8): en el teléfono, primero qué y en qué entidad.
     ['tesoreria',  'modal-agregar-cuenta'],
@@ -95,11 +95,11 @@ test.describe('ADR 148 - el botón central abre el alta de la sección', () => {
   });
 });
 
-test.describe('ADR 148 - donde no hay alta, la hoja de siempre', () => {
+test.describe('ADR 148 - donde no hay alta, "¿Qué anotamos?" (ADR 275)', () => {
   for (const hash of ['dash', 'movimientos', 'agenda', 'analisis', 'config']) {
-    test(`en #${hash} abre la hoja Registrar`, async ({ page }) => {
+    test(`en #${hash} abre "¿Qué anotamos?"`, async ({ page }) => {
       await abrir(page, hash);
-      await centralAbre(page, 'modal-registrar');
+      await centralAbre(page, 'modal-anotar');
     });
   }
 });

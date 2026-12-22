@@ -190,6 +190,69 @@ function _completaDelGasto(datos, plan) {
   return c && (Number(c.saldo) || 0) >= plan.falta ? c : null;
 }
 
+/**
+ * Guarda un gasto nuevo con todo lo que mueve: las cuentas y su 4x1000 o, con
+ * tarjeta, la deuda y su cuota. Es la única puerta: la usan el formulario y
+ * "¿Qué anotamos?" (ADR 275 D5).
+ * @param {ReturnType<typeof normalizarGasto> & { adjuntoId?: string }} base
+ * @param {{ cuentaId: string|null, monto: number }[]} [partes] De qué cuentas
+ *   sale. Sin esto, entero de la suya.
+ * @returns {string[]} Los ids de lo guardado.
+ */
+function _anotarGasto(base, partes = [{ cuentaId: base.cuentaId, monto: base.monto }]) {
+  if (base.consumoTC) {
+    // MC.16b (ADR 051 D3): un consumo con tarjeta no sale de ninguna cuenta,
+    // así que no pasa por el reparto ni por el aviso de sobregiro. Sube el
+    // saldo de la tarjeta y nada más; lo demás (categoría, límites, análisis)
+    // lo recibe como cualquier gasto.
+    // CUO.2 (ADR 247 D1): una compra de hace meses con sus cuotas ya
+    // pagadas entra sin subir la cuota. La marca es su fecha: no avisa.
+    if (compraTerminada(base, hoy())) base.cuotaTerminada = base.fecha;
+    const id = guardar('gastos', base).id;
+    _aplicarDeltasADeudas(deltasPorEdicionEnDeuda(null, base, S.compromisos));
+    // MC.16d: el consumo sube cuotaMensual en monto/cuotas (1 = pago único).
+    _aplicarDeltasACuotaMensual(deltasPorEdicionEnCuotaMensual(null, base));
+    return [id];
+  }
+  const repartido = partes.length > 1;
+  // MOV.3 (ADR 154 D3): las partes de un gasto repartido se deshacen juntas.
+  const operacionId = repartido ? genId() : null;
+  return partes.map((p) => {
+    // GMF.1b (ADR 165 D4): el 4x1000 de esta parte, con lo que la cuenta
+    // ya retiró en el mes.
+    const gmf = p.cuentaId ? gmfDeRetiro(p.cuentaId, p.monto, base.fecha) : 0;
+    const { id } = guardar('gastos', {
+      ...base,
+      cuentaId: p.cuentaId || null,
+      monto:    p.monto,
+      nota:     repartido ? [base.nota, 'Gasto repartido entre varias cuentas'].filter(Boolean).join(' · ') : base.nota,
+      ...(operacionId ? { operacionId } : {}),
+      ...(gmf > 0 ? { costoGMF: gmf } : {}),
+    });
+    _ajustarSaldoCuenta(p.cuentaId, -(p.monto + gmf));
+    return id;
+  });
+}
+
+/**
+ * Anota uno o varios gastos que ya se revisaron en "¿Qué anotamos?" (ADR 275
+ * D5). `partes` reparte un gasto entre dos cuentas (ADR 209 D6).
+ * @param {{ datos: Record<string, any>, adjuntoId?: string|null, partes?: { cuentaId: string, monto: number }[] }[]} gastos
+ * @returns {{ deshacer: () => void, sugerir: () => void }} `sugerir`: propone un
+ *   límite si va siendo hora (GAS.9e); se llama después del aviso.
+ */
+export function anotarGastos(gastos) {
+  const ids = gastos.flatMap(({ datos, adjuntoId = null, partes }) => _anotarGasto(
+    { ...normalizarGasto(datos), ...(adjuntoId ? { adjuntoId } : {}) }, partes,
+  ));
+  renderListaGastos();
+  updSaldo();
+  return {
+    deshacer: () => _deshacerGastos(ids),
+    sugerir: () => { if (gastos.length === 1) _sugerirLimite(S.gastos.find(g => g.id === ids[0])); },
+  };
+}
+
 async function _guardarGasto() {
   const form = document.getElementById('form-gasto');
   if (!form) return;
@@ -365,17 +428,7 @@ async function _guardarGasto() {
     if (form.dataset.adjuntoId) base.adjuntoId = form.dataset.adjuntoId;
 
     if (base.consumoTC) {
-      // MC.16b (ADR 051 D3): un consumo con tarjeta no sale de ninguna cuenta,
-      // así que no pasa por el reparto ni por el aviso de sobregiro. Sube el
-      // saldo de la tarjeta y nada más; lo demás (categoría, límites, análisis)
-      // lo recibe como cualquier gasto.
-      // CUO.2 (ADR 247 D1): una compra de hace meses con sus cuotas ya
-      // pagadas entra sin subir la cuota. La marca es su fecha: no avisa.
-      if (compraTerminada(base, hoy())) base.cuotaTerminada = base.fecha;
-      guardados.push(guardar('gastos', base).id);
-      _aplicarDeltasADeudas(deltasPorEdicionEnDeuda(null, base, S.compromisos));
-      // MC.16d: el consumo sube cuotaMensual en monto/cuotas (1 = pago único).
-      _aplicarDeltasACuotaMensual(deltasPorEdicionEnCuotaMensual(null, base));
+      guardados.push(..._anotarGasto(base));
     } else {
       // GAS.3 (ADR 156 D6): en el teléfono el gasto sale entero de la cuenta
       // elegida, y solo si alcanza (`_gastoSinSaldo`, arriba). En escritorio,
@@ -393,25 +446,9 @@ async function _guardarGasto() {
       // GAS.5b: ya no hay "¿Registrar de todas formas?". Una sola cuenta que
       // no alcanza se detuvo arriba; el reparto nunca deja una en negativo.
 
-      const repartido = splits.length > 1;
       // GAS.2b: solo una cuenta real involucrada tiene "el" saldo que nombrar.
-      cuentaIdConsecuencia = repartido ? null : (splits[0]?.cuentaId || null);
-      // MOV.3 (ADR 154 D3): las partes de un gasto repartido se deshacen juntas.
-      const operacionId = repartido ? genId() : null;
-      for (const s of splits) {
-        // GMF.1b (ADR 165 D4): el 4x1000 de esta parte, con lo que la cuenta
-        // ya retiró en el mes.
-        const gmf = s.cuentaId ? gmfDeRetiro(s.cuentaId, s.monto, base.fecha) : 0;
-        guardados.push(guardar('gastos', {
-          ...base,
-          cuentaId: s.cuentaId || null,
-          monto:    s.monto,
-          nota:     repartido ? [base.nota, 'Gasto repartido entre varias cuentas'].filter(Boolean).join(' · ') : base.nota,
-          ...(operacionId ? { operacionId } : {}),
-          ...(gmf > 0 ? { costoGMF: gmf } : {}),
-        }).id);
-        _ajustarSaldoCuenta(s.cuentaId, -(s.monto + gmf));
-      }
+      cuentaIdConsecuencia = splits.length > 1 ? null : (splits[0]?.cuentaId || null);
+      guardados.push(..._anotarGasto(base, splits));
     }
   }
 

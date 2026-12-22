@@ -2573,6 +2573,34 @@
     </div>
   </div>
 
+  <!-- ¿QUÉ ANOTAMOS? (ADR 275): Registrar en el teléfono. ui/anotar.js. La
+       caja y los dos <input type="file"> no se repintan: así no se pierde el
+       teclado ni lo escogido. -->
+  <div class="modal-overlay anotar" id="modal-anotar"
+       role="dialog" aria-modal="true" aria-labelledby="anotar-titulo" aria-hidden="true">
+    <div class="modal anotar__hoja">
+      <header class="anotar__cab" data-etapa>
+        <h2 class="anotar__titulo" id="anotar-titulo">¿Qué anotamos?</h2>
+        <button class="boton-cab" type="button" data-action="modal-close" aria-label="Cerrar">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </header>
+      <form class="anotar__cuerpo" id="anotar-form" data-etapa novalidate>
+        <div class="ano-caja" id="anotar-caja">
+          <label for="anotar-texto">Escríbelo o dilo como te salga</label>
+          <textarea id="anotar-texto" rows="1" autocomplete="off" autocapitalize="sentences"></textarea>
+          <div class="ano-caja__pie" id="anotar-caja-pie"></div>
+        </div>
+        <div id="anotar-arriba"></div>
+        <div id="anotar-cuerpo"></div>
+      </form>
+      <div class="anotar__pie" id="anotar-pie" data-etapa></div>
+      <input type="file" id="anotar-camara" accept="image/*" capture="environment" hidden>
+      <input type="file" id="anotar-archivo" accept="image/*,application/pdf" hidden>
+      <div id="anotar-mini"></div>
+    </div>
+  </div>
+
   <!-- GUARDAR UNA COPIA y RECUPERARLA (ADR 274): ui/copia.js. -->
   <div class="modal-overlay modal-overlay--sheet" id="modal-copia"
        role="dialog" aria-modal="true" aria-labelledby="copia-titulo" aria-hidden="true">

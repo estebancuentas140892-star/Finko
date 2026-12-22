@@ -15,6 +15,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
+import { abrirHojaDelComputador } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -25,6 +26,13 @@ async function decir(page, texto) {
   await expect(hoja.locator('[data-escaner-estado="dictar"]')).toBeVisible();
   await hoja.locator('#escaner-dictado').fill(texto);
   await hoja.locator('[data-escaner-form-dictado] [type="submit"]').click();
+}
+
+/** Contar un ingreso en "¿Qué anotamos?" y pasar a su formulario. */
+async function contar(page, texto) {
+  await expect(page.locator('#modal-anotar[data-open]')).toHaveCount(1);
+  await page.fill('#anotar-texto', texto);
+  await page.locator('#anotar-pie').getByRole('button', { name: 'Revisar y guardar' }).click();
 }
 
 /** ADR 256 D2: "Cambiar" en la franja de la factura y elegir otro apartado. */
@@ -81,8 +89,8 @@ test.describe('Cuéntale a Finko en cada apartado (ADR 243)', () => {
     await page.goto('/#tesoreria');
     await page.waitForSelector('#sec-tesoreria.active', { timeout: 10_000 });
     await page.locator('[data-action="dictar-abrir"][data-contexto="ingreso"]').first().click();
-    await expect(page.locator('#modal-escaner-title')).toHaveText('Nuevo ingreso');
-    await decir(page, 'me pagan el sueldo de 3 millones cada mes el 30');
+    // ADR 275: en el teléfono, el ingreso se cuenta en "¿Qué anotamos?".
+    await contar(page, 'me pagan el sueldo de 3 millones cada mes el 30');
     const form = page.locator('#modal-ingreso[data-open] #form-ingreso');
     await expect(form).toBeVisible();
     await expect(form.locator('[name="monto"]')).toHaveValue('3.000.000');
@@ -95,7 +103,7 @@ test.describe('Cuéntale a Finko en cada apartado (ADR 243)', () => {
     await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
     await page.goto('/#gast');
     await page.waitForSelector('#sec-gast.active', { timeout: 10_000 });
-    await page.click('.nav-item--registrar');
+    await abrirHojaDelComputador(page, 'gasto');
     await decir(page, 'le debo a mi mamá 500 mil');
     await expect(page.locator('#modal-compromiso[data-open]')).toHaveCount(1);
     // ADR 256 D2: "¿Va en otro lado?" desde la factura cierra esa y abre la otra; nunca dos.
@@ -122,7 +130,7 @@ test.describe('Cuéntale a Finko en cada apartado (ADR 243)', () => {
     await page.goto('/#tesoreria');
     await page.waitForSelector('#sec-tesoreria.active', { timeout: 10_000 });
     await page.locator('[data-action="dictar-abrir"][data-contexto="ingreso"]').first().click();
-    await decir(page, 'me pagan el sueldo cada quincena 1.500.000');
+    await contar(page, 'me pagan el sueldo cada quincena 1.500.000');
     const form = page.locator('#modal-ingreso[data-open] #form-ingreso');
     await expect(form).toBeVisible();
     await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');

@@ -12,6 +12,17 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(registrar): REG.2, "¿Qué anotamos?", una sola pantalla para anotar · 2026-12-22
+
+[ADR 275](DECISIONS/275-una-sola-pantalla-para-anotar.md); ficha [`contexto/anotar.md`](contexto/anotar.md). SW v1044. Solo el teléfono.
+
+- Una frase puede traer varios gastos, y cada uno conserva su cuenta y su día.
+- La colilla de pago se reconoce y anota el neto; antes entraba como un gasto.
+- El gasto, el ingreso, el pago de Me deben y el extracto tienen una sola función para guardar, que usan la pantalla y el formulario.
+- El lienzo ofrecía "Guardar así" cuando no alcanza: se cambió por usar, completar o corregir, porque ninguna cuenta baja de cero.
+- Repintar en el `change` del valor se comía el toque en el botón siguiente: ahora espera lo que dura un toque.
+- Las pruebas del teléfono que abrían la hoja de tejas y la hoja de voz del gasto se reescribieron: ahí se abre la pantalla nueva.
+
 ### feat(copia): UBI.2, contraseña, envío y recuperación en el teléfono · 2026-12-22
 
 [ADR 274](DECISIONS/274-guardar-una-copia-y-recuperarla.md); ficha [`contexto/sistema-visual.md`](contexto/sistema-visual.md). SW v1043.

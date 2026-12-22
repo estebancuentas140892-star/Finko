@@ -15,6 +15,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
+import { abrirHojaDelComputador } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -28,8 +29,7 @@ async function abrirDictado(page) {
   await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
   await page.goto('/#dash');
   await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
-  await page.click('.nav-item--registrar');
-  await page.click('.registrar__tile[data-kind="gasto"]');
+  await abrirHojaDelComputador(page, 'gasto');
   await expect(page.locator('#modal-escaner[data-open]')).toHaveCount(1);
   await expect(page.locator('#modal-escaner-title')).toHaveText('Registrar un gasto');
   await expect(page.locator('#modal-escaner [data-escaner-estado="dictar"]')).toBeVisible();

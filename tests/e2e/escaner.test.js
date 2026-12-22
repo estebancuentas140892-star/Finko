@@ -44,6 +44,7 @@ import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
+import { abrirHojaDelComputador } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -199,8 +200,7 @@ async function abrirEscaner(page, estado = estadoBase()) {
   await sembrar(page, estado);
   await page.goto('/#dash');
   await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
-  await page.click('.nav-item--registrar');
-  await page.click('.registrar__tile[data-kind="escanear"]');
+  await abrirHojaDelComputador(page, 'escanear');
   await expect(page.locator('#modal-escaner[data-open]')).toHaveCount(1);
   await expect(page.locator('#modal-escaner [data-escaner-estado="inicio"]')).toBeVisible();
 }
@@ -431,8 +431,7 @@ test.describe('Escanear un recibo (ADR 228)', () => {
 
     // Cerrar y volver a abrir: el inicio lo cuenta.
     await hoja.locator('[data-action="modal-close"]').click();
-    await page.click('.nav-item--registrar');
-    await page.click('.registrar__tile[data-kind="escanear"]');
+    await abrirHojaDelComputador(page, 'escanear');
     await expect(hoja.locator('[data-escaner-guardados] [data-action="escanear-documentos"]')).toHaveText('Tus documentos (1)');
 
     await hoja.locator('[data-action="escanear-documentos"]').click();
@@ -520,8 +519,7 @@ test.describe('Escanear un recibo (ADR 228)', () => {
     await detalle.locator('[data-target-action="deshacer-movimiento"]').click();
     await page.locator('.modal--confirm [data-role="confirmar"]').click();
     await expect.poll(async () => (await leerEstado(page)).gastos?.length ?? 0).toBe(0);
-    await page.click('.nav-item--registrar');
-    await page.click('.registrar__tile[data-kind="escanear"]');
+    await abrirHojaDelComputador(page, 'escanear');
     await expect(hoja.locator('[data-escaner-estado="inicio"]')).toBeVisible();
     await expect.poll(() => page.evaluate(async () => (await (await import('/modules/infra/adjuntos.js')).listarAdjuntos()).length)).toBe(0);
     await expect(hoja.locator('[data-escaner-guardados]')).toBeHidden();
@@ -543,8 +541,7 @@ test.describe('Escanear un recibo (ADR 228)', () => {
     await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(0);
     expect((await leerEstado(page)).gastos ?? []).toEqual([]);
 
-    await page.click('.nav-item--registrar');
-    await page.click('.registrar__tile[data-kind="escanear"]');
+    await abrirHojaDelComputador(page, 'escanear');
     await expect(hoja.locator('[data-action="escanear-documentos"]')).toHaveText('Tus documentos (1)');
     await hoja.locator('[data-action="escanear-documentos"]').click();
     await hoja.locator('[data-action="escanear-ver-documento"]').click();

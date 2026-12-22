@@ -97,6 +97,7 @@ import { initMiniHojas } from './mini-hoja.js';
 import { initMiles } from './miles.js';
 import { initTelefonoAdulto } from './telefono-adulto.js';
 import { initRegistrar } from './registrar.js';
+import { initAnotar } from './anotar-puerta.js';
 import { initInstallPrompt } from './install-prompt.js';
 import { initSwAviso } from './sw-aviso.js';
 import { mostrarNovedadesSiHay } from './novedades.js';
@@ -199,6 +200,7 @@ initMenuMas();
 initBuscar();
 initCopia();
 initRegistrar();
+initAnotar();
 initInstallPrompt();
 renderAll();
 // MES.1 (ADR 235 D3): la app que vuelve a la vista en otro mes se repinta

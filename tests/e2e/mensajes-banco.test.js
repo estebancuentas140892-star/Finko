@@ -17,6 +17,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
+import { abrirHojaDelComputador } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -31,8 +32,7 @@ async function abrirPegar(page, estado = estadoBase({ cuentas: [CUENTA] })) {
   await sembrar(page, estado);
   await page.goto('/#dash');
   await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
-  await page.click('.nav-item--registrar');
-  await page.click('.registrar__tile[data-kind="mensaje"]');
+  await abrirHojaDelComputador(page, 'mensaje');
   await expect(page.locator('#modal-escaner[data-open]')).toHaveCount(1);
   await expect(page.locator('#modal-escaner-title')).toHaveText('Un mensaje que te llegó');
   await expect(page.locator('#modal-escaner [data-escaner-estado="pegar"]')).toBeVisible();
@@ -62,18 +62,18 @@ test.describe('Un mensaje del banco (ADR 231)', () => {
     expect(gasto).toMatchObject({ monto: 45900, fecha: '2026-12-16', categoria: 'Mercado', nota: '', compra: { negocio: 'Exito' } });
   });
 
-  test('"Compartir con Finko": abre con el mensaje, lo borra de la dirección y un ingreso va a "Anotar como ingreso"', async ({ page }) => {
+  test('"Compartir con Finko": abre "¿Qué anotamos?" con el mensaje, lo borra de la dirección y el ingreso se guarda en un toque (ADR 275)', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
     await page.goto(`/?fk_texto=${encodeURIComponent(LLEGO)}#dash`);
-    const resultado = page.locator('#modal-escaner [data-escaner-estado="resultado"]');
-    await expect(resultado).toBeVisible({ timeout: 10_000 });
+    const hoja = page.locator('#modal-anotar[data-open]');
+    await expect(hoja.locator('#anotar-titulo')).toHaveText('Tu ingreso', { timeout: 10_000 });
     expect(new URL(page.url()).search).toBe('');
-    await expect(resultado).toContainText('Te llegó dinero');
-    await expect(resultado.locator('[data-target-action="nuevo-gasto"]')).toHaveCount(0);
-    await resultado.locator('[data-target-action="nuevo-ingreso-puntual"]').click();
-    await expect(page.locator('#modal-ingreso-puntual[data-open]')).toHaveCount(1);
-    await expect(page.locator('#ingreso-p-monto')).toHaveValue('50.000');
-    await expect(page.locator('#ingreso-p-desc')).toHaveValue('De Maria Lopez');
+    await expect(hoja).toContainText('$50.000');
+    await expect(hoja).toContainText('De Maria Lopez');
+    // El mensaje es de Nequi y esa cuenta no está: se agrega o se elige otra.
+    await hoja.getByRole('button', { name: 'Guardar y agregar cuenta' }).click();
+    await expect.poll(async () => (await leerEstado(page)).ingresosPuntuales?.length ?? 0).toBe(1);
+    expect((await leerEstado(page)).cuentas.at(-1)).toMatchObject({ banco: 'Nequi', saldo: 50000 });
   });
 
   test('un mensaje sin pago lo dice y deja pegar otro', async ({ page }) => {

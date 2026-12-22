@@ -39,6 +39,7 @@ import {
   renderFormIngresoPuntual,
 } from '../view.js';
 import { montosOcultos } from '../../../infra/privacidad.js';
+import { planDeshacer, aplicarDeshacer } from '../../../infra/deshacer.js';
 import { nombreMes } from '../../../infra/mes-bloque.js';
 
 // ── INGRESOS RECURRENTES ─────────────────────────────────────────
@@ -326,6 +327,46 @@ function _ajustarSaldoCuenta(cuentaId, delta) {
   editar('cuentas', cuentaId, { saldo: (cuenta.saldo ?? 0) + delta });
 }
 
+/** Acredita la cuenta destino (espejo de un gasto, que la descuenta) y guarda el ingreso. */
+function _acreditarIngreso(ingreso) {
+  _ajustarSaldoCuenta(ingreso.cuentaId, +ingreso.monto);
+  return guardar('ingresosPuntuales', ingreso);
+}
+
+/**
+ * Anota un ingreso que ya se revisó en "¿Qué anotamos?" (ADR 275 D5).
+ * @param {Record<string, any>} datos Lo de `normalizarIngresoPuntual`.
+ * @param {{ repite?: { frecuencia: string, diaPago: number|null }|null, fijoId?: string|null,
+ *   cuentaNueva?: object|null }} [opciones] `repite`: además lo deja como
+ *   ingreso fijo. `fijoId`: es el de este mes de un fijo que ya existe (ADR
+ *   227 D5). `cuentaNueva`: la cuenta que hay que crear, con saldo 0.
+ * @returns {{ cuenta: string, deshacer: () => void }}
+ */
+export function anotarIngreso(datos, { repite = null, fijoId = null, cuentaNueva = null } = {}) {
+  const creada = cuentaNueva ? guardar('cuentas', cuentaNueva) : null;
+  const ingreso = normalizarIngresoPuntual({ ...datos, cuentaId: creada?.id ?? datos.cuentaId });
+  const fijo = repite ? guardar('ingresos', normalizarIngreso({
+    descripcion: ingreso.descripcion, monto: ingreso.monto, categoria: ingreso.categoria, cuentaId: ingreso.cuentaId, ...repite,
+  })) : null;
+  if (fijo || fijoId) ingreso.ingresoId = fijo?.id ?? fijoId;
+  const { id } = _acreditarIngreso(ingreso);
+  const pintar = () => { updSaldo(); renderListaIngresos(); renderListaIngresosPuntuales(); };
+  pintar();
+  return {
+    cuenta: (S.cuentas ?? []).find(c => c.id === ingreso.cuentaId)?.nombre ?? '',
+    deshacer: () => {
+      const plan = planDeshacer(S, id);
+      if (!plan.ok) { announce(plan.mensaje, 'assertive'); return; }
+      aplicarDeshacer(plan);
+      if (fijo) eliminar('ingresos', fijo.id);
+      // La cuenta que nació con este ingreso se va con él, si nada más la usa.
+      if (creada && !(S.cuentas.find(c => c.id === creada.id)?.saldo)) eliminar('cuentas', creada.id);
+      pintar();
+      announce('Listo: el ingreso no quedó anotado.');
+    },
+  };
+}
+
 /** Abre el modal de ingreso puntual en modo creación. */
 function _nuevoIngresoPuntual(el) {
   const overlay = document.getElementById('modal-ingreso-puntual');
@@ -399,9 +440,7 @@ async function _guardarIngresoPuntual() {
     if (es === true) ingreso.ingresoId = fijo.id;
   }
 
-  // Acreditar la cuenta destino (espejo de un gasto, que la descuenta).
-  _ajustarSaldoCuenta(ingreso.cuentaId, +ingreso.monto);
-  guardar('ingresosPuntuales', ingreso);
+  _acreditarIngreso(ingreso);
 
   const overlay = document.getElementById('modal-ingreso-puntual');
   if (overlay) cerrarModal(overlay);
