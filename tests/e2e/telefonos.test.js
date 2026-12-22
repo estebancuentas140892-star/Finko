@@ -137,6 +137,58 @@ const conLetra = (page, tam) => page.addInitScript((t) => {
   document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = t; });
 }, tam);
 
+// Un enlace pegado como nombre se salía de la fila y pasaba por debajo de la
+// papelera y la ✕ en la factura; la frase del pago automático salía cortada.
+test.describe('un enlace sin espacios y la frase del pago automático caben enteros', () => {
+  const ENLACE = 'https://tienda.exito.com/pedido/8837462918374650192837';
+  const conEnlace = {
+    ...ESTADO,
+    gastos: [
+      { ...ESTADO.gastos[0], descripcion: ENLACE },
+      { ...ESTADO.gastos[1], descripcion: 'Mantenimiento de la motocicleta' },
+    ],
+  };
+  /** Trozos del enlace que pasan del borde derecho de `tope`. */
+  const seSale = (el) => {
+    const r = document.createRange();
+    r.selectNodeContents(el);
+    const tope = el.getBoundingClientRect().right;
+    return [...r.getClientRects()].filter(x => x.right > tope + 1.5).length;
+  };
+
+  for (const [ancho, alto, letra] of [[320, 568, '16px'], [320, 568, '20.8px'], [393, 852, '16px']]) {
+    test(`a ${ancho} con la raíz a ${letra}`, async ({ page }) => {
+      await page.setViewportSize({ width: ancho, height: alto });
+      await conLetra(page, letra);
+      await sembrar(page, conEnlace);
+      for (const [hash, seccion] of [['gast', 'gast'], ['movimientos', 'movimientos']]) {
+        await page.goto(`/#${hash}`);
+        await page.waitForSelector(`#sec-${seccion}.active`, { timeout: 15_000 });
+        const nombre = page.locator(`#sec-${seccion} .fila__nombre`, { hasText: ENLACE });
+        await expect(nombre).toBeVisible();
+        expect(await nombre.evaluate(seSale), `#${hash}`).toBe(0);
+        // Solo el enlace se parte: las palabras siguen enteras.
+        const partidas = (await page.evaluate(problemas)).filter(x => !x.includes(ENLACE));
+        expect(partidas, `#${hash}`).toEqual([]);
+      }
+
+      await page.goto('/#gast');
+      await page.locator('#sec-gast .list-item', { hasText: ENLACE }).locator('.list-item__detalle').click();
+      const titulo = page.locator('#modal-gasto .modal__title');
+      await expect(titulo).toHaveText(ENLACE);
+      expect(await titulo.evaluate(seSale), 'factura').toBe(0);
+      await page.keyboard.press('Escape');
+
+      await page.goto('/#fijos');
+      await page.waitForSelector('#sec-compromisos.active', { timeout: 15_000 });
+      await page.locator('#sec-compromisos .list-item__detalle').first().click();
+      const frase = page.locator('.ficha-fijo__fila--vacia .ficha-fijo__v', { hasText: 'Actívalo si tu banco' });
+      await expect(frase).toBeVisible();
+      expect(await frase.evaluate(e => e.scrollWidth <= e.clientWidth + 1 && e.scrollHeight <= e.clientHeight + 1)).toBe(true);
+    });
+  }
+});
+
 /** Abre una hoja por su `data-action`, como lo hace un botón de la app. */
 const abrir = (page, accion) => page.evaluate((a) => {
   const b = document.createElement('button');

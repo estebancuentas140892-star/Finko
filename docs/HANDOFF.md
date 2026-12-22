@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-22. Última tarea cerrada: tu semana con Tino (SEM.1).
+> Revisado: 2026-12-22. Última tarea cerrada: enlaces largos (TXT.1).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,7 +13,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 7841/7841 (2026-12-22) |
+| Tests unitarios + integración | 7843/7843 (2026-12-22) |
 | Tests E2E | 998/999 (2026-12-19); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Enlaces largos y pago automático - 2026-12-22**
+Un enlace sin espacios baja de renglón en Gastos y Movimientos, y la frase del pago automático se lee entera. SW v1038.
 
 **Tu semana con Tino - 2026-12-22**
 De lunes a miércoles, tres pasos: cómo te fue, lo que hiciste bien y lo que sigue ([ADR 269](DECISIONS/269-tu-semana-con-tino.md)). SW v1037.
@@ -36,9 +39,6 @@ Finko trae el salario, el auxilio y la UVT de 2027, que rigen solos el 1 de ener
 
 **Análisis sencillo para Principiante - 2026-12-21**
 Te entró, salió y te queda, en qué se fue y hasta tres consejos de su mes ([ADR 266](DECISIONS/266-analisis-sencillo-para-principiante.md)). SW v1032.
-
-**Ajustes con el diseño nuevo - 2026-12-21**
-En el teléfono, Ajustes en cuatro grupos con tarjeta de nombre y nivel, Valores al día para leer y Borrar todo aparte ([ADR 267](DECISIONS/267-ajustes-con-el-diseno-nuevo.md)). SW v1031.
 
 ---
 
