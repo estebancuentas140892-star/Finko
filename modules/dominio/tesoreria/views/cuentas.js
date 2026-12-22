@@ -1184,10 +1184,11 @@ const _TIPOS_AGREGAR = {
 /**
  * MEJ.2a (ADR 227 D1): el dinero que entra, en la misma hoja. Cada fila
  * cierra la hoja y abre el formulario de siempre (`registrar-abrir`): el
- * ingreso de hoy es el de Registrar y el que se repite es la fuente fija.
+ * ingreso de hoy se cuenta en "¿Qué anotamos?" (ADR 282 D2) y el que se
+ * repite es la fuente fija.
  */
 const _INGRESOS_AGREGAR = [
-  { accion: 'nuevo-ingreso-puntual', titulo: 'Un ingreso', sub: 'Dinero que te llegó: una venta, un pago, un regalo', icono: 'i-saldo' },
+  { accion: 'dictar-abrir', datos: 'data-contexto="ingreso" data-a-mano="nuevo-ingreso-puntual"', titulo: 'Un ingreso', sub: 'Dinero que te llegó: una venta, un pago, un regalo', icono: 'i-saldo' },
   { accion: 'nuevo-ingreso', titulo: 'Un ingreso que se repite', sub: 'Como tu sueldo o un arriendo que te pagan', icono: 'i-recurring' },
 ];
 
@@ -1236,7 +1237,7 @@ function _htmlTiposAgregar({ subtitulos = false, conIngresos = false } = {}) {
 function _htmlIngresosAgregar(subtitulos) {
   const fila = (x) => `
           <li>
-            <button type="button" class="agregar-cuenta__tipo" data-action="registrar-abrir" data-target-action="${x.accion}">
+            <button type="button" class="agregar-cuenta__tipo" data-action="registrar-abrir" data-target-action="${x.accion}"${x.datos ? ` ${x.datos}` : ''}>
               <span class="agregar-cuenta__teja agregar-cuenta__teja--ingreso" aria-hidden="true"><svg class="icon"><use href="#${x.icono}"/></svg></span>
               <span class="agregar-cuenta__textos">
                 <span class="agregar-cuenta__titulo">${x.titulo}</span>

@@ -218,14 +218,6 @@ const _yaTermino = c => _renglon({
 
 const _lista = (filas, clase = 'fijo-renglones') => `<ul class="${clase}" role="list">${filas.join('')}</ul>`;
 
-/** "¿Pagaste algo más?": escribirlo, decirlo o leer la factura. */
-const _ALGO_MAS = `
-      <div class="fijo-algo" role="group" aria-label="Anotar un pago">
-        <button type="button" class="fijo-algo__abre" data-action="fijo-anotar" aria-haspopup="dialog"><b>¿Pagaste algo más?</b><span>Escríbelo, dilo o lee la factura</span></button>
-        <button type="button" class="fijo-algo__icono" data-action="fijo-anotar" data-como="voz" aria-haspopup="dialog" aria-label="Decirlo">${icon('micro')}</button>
-        <button type="button" class="fijo-algo__icono" data-action="fijo-anotar" data-como="foto" aria-haspopup="dialog" aria-label="Leer la factura">${icon('camara')}</button>
-      </div>`;
-
 const _AGREGAR = `<button type="button" class="dia-enlace dia-enlace--fin fijo-agregar" data-action="fijo-agregar" aria-haspopup="dialog">${icon('plus')}<span>Agregar un pago fijo</span></button>`;
 
 function _vacio() {
@@ -264,7 +256,7 @@ export function htmlAbajoFijos(m = fijosDelBloque()) {
   if (m.momento === 'ahora') {
     const [primero, ...tambien] = m.semana;
     const nada = !primero && m.vencidos.length ? `<p class="fijo-nada">No tienes nada más por pagar${m.despues.length ? ' esta semana' : ''}.</p>` : '';
-    partes.push(_seccion(`${primero || nada ? _titulo('Esta semana') : ''}${primero ? _grande(primero, { conMonto: varios, nivel }) : nada}${_ALGO_MAS}`));
+    if (primero || nada) partes.push(_seccion(_titulo('Esta semana') + (primero ? _grande(primero, { conMonto: varios, nivel }) : nada)));
     if (tambien.length) partes.push(_seccion(_titulo('También esta semana') + _lista(tambien.map(_porPagar), 'fijo-filas')));
     if (m.despues.length) partes.push(_seccion(_titulo(`Después, en ${mes}`) + _lista(m.despues.map(_porPagar), 'fijo-filas')));
   }

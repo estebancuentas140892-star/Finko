@@ -4,7 +4,7 @@
  *
  * Lo que los unitarios no cubren:
  * - D1: en el teléfono, el "+" de Mis cuentas abre "Agregar" con "Dinero
- *   que entra"; cada fila cierra la hoja y abre su formulario de siempre.
+ *   que entra"; cada fila cierra la hoja y abre la suya de siempre.
  * - D2: el botón central dice lo que abre.
  * - D3 ya no aplica: el primer uso crea los lugares (ADR 271,
  *   primer-uso.test.js).
@@ -24,8 +24,8 @@ const CUENTA = { id: 'c1', nombre: 'Bancolombia Ahorros', banco: 'Bancolombia', 
 test.describe('ADR 227 D1: el botón central en Mis cuentas también agrega ingresos', () => {
   test.use({ viewport: { width: 393, height: 873 }, hasTouch: true });
 
-  for (const [fila, modal] of [['Un ingreso', '#modal-ingreso-puntual'], ['Un ingreso que se repite', '#modal-ingreso']]) {
-    test(`"${fila}" cierra la hoja y abre su formulario`, async ({ page }) => {
+  for (const [fila, modal] of [['Un ingreso', '#modal-anotar'], ['Un ingreso que se repite', '#modal-ingreso']]) {
+    test(`"${fila}" cierra la hoja y abre la suya`, async ({ page }) => {
       await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
       await page.goto('/#tesoreria');
       await expect(page.locator('#sec-tesoreria.active')).toBeVisible({ timeout: 10_000 });

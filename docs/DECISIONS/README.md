@@ -281,3 +281,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 279 | [Un gasto pasa a Fijos, o un fijo a Día a día, sin mover el dinero](279-fijo-o-del-dia-a-dia.md) | Vigente (amplía el 276 y el 277) |
 | 280 | [Lo que cobran en otra moneda se cuenta en pesos, y al final vale lo que cobró el banco](280-lo-que-cobran-en-dolares.md) | Vigente (en el teléfono amplía el 222, 275, 276, 277 y 279) |
 | 281 | [El logo de la empresa acompaña su nombre en las pantallas del teléfono](281-el-logo-de-la-empresa.md) | Vigente (amplía el 025, 276 y 277; ajusta el 151 D6) |
+| 282 | [En el teléfono, contar algo es del botón Registrar](282-registrar-es-la-puerta-para-contar.md) | Vigente (ajusta el 277, 243 D3 y 227 D1) |

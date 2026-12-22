@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-22. Última tarea cerrada: los logos de las empresas (MK.5).
+> Revisado: 2026-12-22. Última tarea cerrada: contar algo es del botón Registrar (REG.3).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -25,6 +25,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**Registrar sin repeticiones - 2026-12-22**
+Las secciones ya no llevan su caja de voz y foto ([ADR 282](DECISIONS/282-registrar-es-la-puerta-para-contar.md)). SW v1051.
+
 **Logos de las empresas - 2026-12-22**
 Vuelven a Fijos, Día a día y Registrar ([ADR 281](DECISIONS/281-el-logo-de-la-empresa.md)). SW v1050.
 
@@ -36,9 +39,6 @@ Finko pregunta, propone y deja volver, sin mover el saldo ([ADR 279](DECISIONS/2
 
 **Factura con varios servicios - 2026-12-22**
 Se reparte entre los fijos o queda como un solo pago ([ADR 278](DECISIONS/278-una-factura-con-varios-servicios.md)). SW v1047.
-
-**Fijos en el teléfono - 2026-12-22**
-Cuánto falta este mes, y pagar contándolo ([ADR 277](DECISIONS/277-fijos-se-pagan-contandolo.md)). SW v1046.
 
 ---
 

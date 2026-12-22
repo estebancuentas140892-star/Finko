@@ -46,7 +46,7 @@ describe('MEJ.2a: el "+" de Mis cuentas también agrega ingresos (ADR 227 D1)', 
     expect(filas.map(b => b.querySelector('.agregar-cuenta__titulo').textContent))
       .toEqual(['Un ingreso', 'Un ingreso que se repite']);
     expect(filas.map(b => b.dataset.action)).toEqual(['registrar-abrir', 'registrar-abrir']);
-    expect(filas.map(b => b.dataset.targetAction)).toEqual(['nuevo-ingreso-puntual', 'nuevo-ingreso']);
+    expect(filas.map(b => b.dataset.targetAction)).toEqual(['dictar-abrir', 'nuevo-ingreso']);
     expect(filas.every(b => b.querySelector('.agregar-cuenta__teja--ingreso'))).toBe(true);
   });
 
