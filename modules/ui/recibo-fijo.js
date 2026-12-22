@@ -11,10 +11,11 @@
 import { S } from '../core/state.js';
 import { announce } from '../infra/a11y.js';
 import { leerAdjunto } from '../infra/adjuntos.js';
+import { NO_CAMBIA, cobroDelFijo, cobroDelGasto, fijoEnMoneda, fijoEnPesos, filasDelCobro, loQueCobroDeMas, pesosEstimados, valorDelDia } from '../infra/cobro-textos.js';
 import { icon } from '../infra/icons.js';
 import { nombreMes, prefijoMesBloque, primerMesFinko } from '../infra/mes-bloque.js';
 import { desdeMiles, miles } from '../infra/miles.js';
-import { esFijoEnOtraMoneda, textoEnMoneda } from '../infra/monedas.js';
+import { esFijoEnOtraMoneda, redondearEnMoneda, textoEnMoneda } from '../infra/monedas.js';
 import { nivelActual } from '../infra/nivel.js';
 import { fechaPagoDelMes } from '../infra/pago-compromiso.js';
 import { montosOcultos } from '../infra/privacidad.js';
@@ -32,6 +33,7 @@ import { accionRegistrada, dispatch, registrarAccion } from './actions.js';
 import { activas } from './anotar-datos.js';
 import * as anotar from './anotar-vista.js';
 import { irAMesDelBloque } from './bloque-gastos.js';
+import { hojaCobro, hojaMoneda } from './en-moneda.js';
 import * as vista from './fijo-vista.js';
 import { htmlFotoDe } from './anotar-reparto.js';
 import { abrirMiniHoja, cerrarMiniHoja, htmlMiniHoja } from './mini-hoja.js';
@@ -81,11 +83,17 @@ function _irA(accion, datos = {}) {
 function _pagar(id, { veces = 1, mes = '' } = {}) {
   const c = fijoPorId(id);
   if (!c) return;
-  // En otra moneda se pregunta cuánto cobraron: esa hoja ya existe.
-  if (esFijoEnOtraMoneda(c)) { _irA('agenda-marcar-pagado-fijo', { id, ...(mes ? { mes } : {}) }); return; }
   const s = situacionDelPago(c, S.gastos ?? [], { hoyISO: hoy(), prefijoMes: mes || hoy().slice(0, 7) });
-  _pago = { id, veces: s.estimado ? 1 : veces, mes, s, monto: s.estimado ? 0 : s.monto * veces, cuentaId: cuentaDelFijo(c)?.id ?? '', conFondo: false };
+  _pago = { id, veces: s.estimado ? 1 : veces, mes, s, monto: s.estimado || esFijoEnOtraMoneda(c) ? 0 : s.monto * veces, enMoneda: _loQueCobran(c, veces, mes), cuentaId: cuentaDelFijo(c)?.id ?? '', conFondo: false };
   _seguirPagando();
+}
+
+/** Lo que cobran esta vez en otra moneda, con la tasa del día en que se paga; null si es en pesos. */
+function _loQueCobran(c, veces, mes) {
+  const cobro = cobroDelFijo(c);
+  if (!cobro) return null;
+  const dia = mes && mes !== hoy().slice(0, 7) ? fechaPagoDelMes(c, mes) : null;
+  return { ...cobro, cot: (dia && valorDelDia(c.moneda, dia).cot) || cobro.cot, montoOriginal: redondearEnMoneda(cobro.montoOriginal * veces, cobro.moneda) };
 }
 
 function _seguirPagando() {
@@ -103,6 +111,12 @@ function _seguirPagando() {
 }
 
 function _preguntarCuanto(c) {
+  if (_pago.enMoneda) {
+    const h = hojaCobro({ ..._pago.enMoneda, texto: 'Ya lo pagué', alListo: (monto) => { _pago.monto = monto; _seguirPagando(); } });
+    _mostrar(h.titulo, `<p class="moneda-de">${esc(nombreDelFijo(c))}</p>${h.cuerpo}`, h.pie);
+    _el('cobro-monto').focus({ preventScroll: true });
+    return;
+  }
   const anterior = _pago.s.pagos.at(-1);
   const h = vista.htmlCuantoLlego({
     mes: _pago.s.fecha ? `en ${mesDe(_pago.s.fecha)}` : 'esta vez', valor: '', leer: nivelActual() !== 'principiante',
@@ -121,10 +135,10 @@ function _preguntarConQue({ volver = false } = {}) {
 }
 
 function _hacerElPago(c) {
-  const { id, monto, cuentaId, veces, mes } = _pago;
+  const { id, monto, cuentaId, veces, mes, enMoneda } = _pago;
   const delMes = mes && mes !== hoy().slice(0, 7) ? fechaPagoDelMes(c, mes) : null;
   const fondo = cuentaId ? fondoDelPago(monto) : null;
-  const r = pagarFijo({ id, monto, cuentaId, veces, fecha: delMes ?? hoy() });
+  const r = pagarFijo({ id, monto, cuentaId, veces, enMoneda, fecha: delMes ?? hoy() });
   if (!r.ok) { _preguntarConQue(); return; }
   _pago = null;
   _cerrar();
@@ -166,9 +180,17 @@ function _guardarElValor() {
 const _situacion = c => situacionDelPago(c, S.gastos ?? [], { hoyISO: hoy(), prefijoMes: _visto.mes, pagoId: _visto.pagoId });
 const _momento = () => (_visto.mes === hoy().slice(0, 7) ? 'ahora' : _visto.mes < hoy().slice(0, 7) ? 'antes' : 'despues');
 
+/** Lo que cobran en otra moneda, calculado en pesos; null si es en pesos. */
+function _estimado(c) {
+  const cobro = cobroDelFijo(c);
+  return cobro && { ...cobro, estimado: Boolean(cobro.cot) };
+}
+
 /** Lo que va debajo de la tarjeta, según cómo es el pago. */
 function _aparte(c, s) {
   const oculto = _oculto();
+  const nivel = nivelActual();
+  const enMoneda = _estimado(c);
   const partes = [];
   const falta = s.estado === 'falta' || s.estado === 'vencido';
   if (falta && _momento() !== 'despues') {
@@ -176,6 +198,8 @@ function _aparte(c, s) {
     if (fondo) partes.push(vista.htmlDeDondeSale(fondo, oculto));
     partes.push(htmlParaPagar(c, oculto));
   }
+  if (s.pago?.enMoneda && !oculto) partes.push(vista.htmlComoSeCobro(filasDelCobro(s.pago.enMoneda, nivel), `${loQueCobroDeMas(s.pago.enMoneda, nivel)} ${NO_CAMBIA(s.pago.enMoneda.moneda)}`.trim()));
+  if (falta && enMoneda && !oculto) partes.push(anotar.htmlDelValor({ enMoneda, tipo: 'fijos' }, { nivel }));
   if (s.pago?.servicios) partes.push(vista.htmlLoQueTrae(s.pago.servicios, oculto));
   if (cambiaElValor(c) && s.pagos.length > 1) partes.push(vista.htmlUltimos(s.pagos, promedioDePagos(s.pagos), oculto));
   if (s.cuota) {
@@ -203,6 +227,7 @@ function _pie(c, s) {
   }
   if (s.estado === 'pausado') botones.push(anotar.boton({ texto: 'Reactivar', accion: 'fijo-reactivar-ya', datos }));
   const deshacer = [];
+  if (s.pago?.enMoneda && s.pago.partes === 1 && !_oculto()) deshacer.push(anotar.enlace({ texto: `${s.pago.enMoneda.cobroEstimado ? 'Poner' : 'Cambiar'} lo que cobró el banco`, accion: 'fijo-hoja', datos: { hoja: 'cobro' } }));
   if (s.estado === 'pagado' && !c.debitoAutomatico) deshacer.push(anotar.enlace({ texto: 'Todavía no lo he pagado', accion: 'fijo-no-pague' }));
   if (s.estado === 'pagado' && eraSoloEstaVez(c)) deshacer.push(anotar.enlace({ texto: 'Era solo esta vez', accion: 'fijo-solo-una' }));
   if (s.estado !== 'pausado' && s.estado !== 'termino' && !c.cuotasTotal) enlaces.push(enlace('fijo-pausa', 'pausa', 'Pausar'));
@@ -223,9 +248,10 @@ export function abrirFijo(id, { mes = hoy().slice(0, 7), pagoId = '' } = {}) {
   const s = _situacion(c);
   const cuenta = s.pago ? (S.cuentas ?? []).find(x => x.id === s.pago.cuentaId) : cuentaDelFijo(c);
   const extranjero = esFijoEnOtraMoneda(c);
-  const valor = extranjero && !s.pago && !_oculto() ? textoEnMoneda(c.montoOriginal, c.moneda) : _plata(s.monto);
+  const enMoneda = !s.pago && !_oculto() ? _estimado(c) : null;
+  const valor = enMoneda && !(s.monto > 0) ? textoEnMoneda(c.montoOriginal, c.moneda) : _plata(s.monto);
   _mostrar(c.cuotasTotal ? 'Tu compra' : 'Tu pago', vista.htmlFijo({
-    c, s, valor, oculto: _oculto(), hoyISO: hoy(), momento: _momento(), cuenta, hayCuentas: activas(S.cuentas ?? []).length > 0, basico: nivelActual() === 'principiante',
+    c, s, valor, cerca: s.pago ? s.pago.enMoneda?.cobroEstimado : s.estimado || enMoneda?.estimado, debajo: enMoneda ? anotar.htmlEnMoneda(enMoneda, null, nivelActual()) : '', oculto: _oculto(), hoyISO: hoy(), momento: _momento(), cuenta, hayCuentas: activas(S.cuentas ?? []).length > 0, basico: nivelActual() === 'principiante',
     proximo: s.vuelve ?? s.fecha ?? proximoDespuesDe(c, S.gastos ?? [], hoy(), hoy()), corregible: Boolean(s.pago) || !extranjero,
   }) + _aparte(c, s), _pie(c, s));
 }
@@ -255,11 +281,18 @@ const HOJAS = {
     _elegido = { automatico: c.debitoAutomatico === true, cambia: cambiaElValor(c), mensual: !c.frecuencia || c.frecuencia === 'Mensual' };
     return { titulo: 'Cómo es este pago', cuerpo: vista.htmlComo(_elegido), pie: _LISTO('fijo-guardar-como') };
   },
+  cobro: (c, s) => hojaCobro({ ...cobroDelGasto(s.pago.enMoneda), monto: s.pago.enMoneda.cobroEstimado ? null : s.monto, alListo: (monto) => { if (_corregirPago({ monto })) _listo(); } }),
+  moneda: c => hojaMoneda({
+    moneda: c.moneda, montoOriginal: c.montoOriginal, monto: c.monto,
+    alListo: (r) => { cambiarFijo(c.id, r.moneda ? fijoEnMoneda({ ...r, cot: valorDelDia(r.moneda).cot }) : fijoEnPesos(r.monto)); _listo(); },
+  }),
   corregir: (c, s) => ({
     titulo: 'Corregir',
     cuerpo: `
+      ${esFijoEnOtraMoneda(c) ? vista.htmlCadaVez({ cuanto: textoEnMoneda(c.montoOriginal, c.moneda), pesos: pesosEstimados(cobroDelFijo(c)) }) : ''}
       ${_seCorrigeElValor(c, s) ? `<div class="dia-dato"><label for="fijo-corregir-monto">${s.pago ? 'Cuánto pagaste' : s.estimado ? 'Cuánto llega, más o menos' : 'Cuánto es'}</label><span class="dia-dato__valor"><span aria-hidden="true">$</span><input type="text" id="fijo-corregir-monto" inputmode="numeric" autocomplete="off" data-miles value="${esc(miles(s.monto))}"></span></div>` : ''}
       <div class="dia-dato"><label for="fijo-corregir-nombre">Cómo se llama</label><input type="text" id="fijo-corregir-nombre" maxlength="60" autocomplete="off" value="${esc(nombreDelFijo(c))}"></div>
+      ${!esFijoEnOtraMoneda(c) && !c.cuotasTotal && !cambiaElValor(c) ? anotar.htmlFichaDeLaMoneda(null, 'fijo-hoja') : ''}
       ${nivelActual() === 'principiante' ? '' : anotar.enlace({ texto: 'Ver todos los datos', accion: 'fijo-datos' })}`,
     pie: anotar.boton({ texto: 'Guardar', accion: 'fijo-guardar' }),
   }),

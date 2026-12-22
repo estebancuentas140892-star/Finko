@@ -59,13 +59,16 @@ export function cuotaDe(c, fecha) {
 
 // ── LO YA PAGADO ─────────────────────────────────────────────────
 
+const _enMoneda = ({ moneda, montoOriginal, monto, tasaCambio, tasaFecha, tasaFuente, montoEstimado, cobroEstimado }) => (moneda && montoOriginal > 0
+  ? { moneda, montoOriginal, monto: Number(monto), tasaCambio, tasaFecha, tasaFuente, montoEstimado, cobroEstimado } : null);
+
 /**
  * Los pagos de un fijo, del más viejo al más nuevo. Uno repartido entre
  * varias cuentas es uno solo.
  * @param {Compromiso} c
  * @param {object[]} gastos
  * @returns {{ id: string, fecha: string, vence: string|null, monto: number, veces: number, cuentaId: string|null, adjuntoId: string|null, partes: number,
- *   cobro: object|null, servicios: { nombre: string, monto: number }[]|null }[]}
+ *   cobro: object|null, servicios: { nombre: string, monto: number }[]|null, enMoneda: object|null }[]} `enMoneda`: lo que cobraron en otra moneda, con su tasa.
  */
 export function pagosHechos(c, gastos = []) {
   const vencimientos = vencimientoDeCadaPago(c, gastos);
@@ -75,10 +78,15 @@ export function pagosHechos(c, gastos = []) {
     const fecha = g.fecha.slice(0, 10);
     const clave = g.operacionId ?? (g.nota === NOTA_PAGO_REPARTIDO ? `rep:${fecha}` : g.id);
     const previo = grupos.get(clave);
-    if (previo) { previo.monto += Number(g.monto) || 0; previo.partes += 1; continue; }
+    if (previo) {
+      previo.monto += Number(g.monto) || 0;
+      previo.partes += 1;
+      for (const k of ['monto', 'montoOriginal', 'montoEstimado']) if (previo.enMoneda) previo.enMoneda[k] += Number(g[k]) || 0;
+      continue;
+    }
     grupos.set(clave, {
       id: g.id, fecha, vence: vencimientos.get(g.id)?.vence ?? null, monto: Number(g.monto) || 0,
-      veces: g.periodos > 1 ? g.periodos : 1, cuentaId: g.cuentaId ?? null, adjuntoId: g.adjuntoId ?? null, partes: 1, cobro: g.cobro ?? null, servicios: g.servicios ?? null,
+      veces: g.periodos > 1 ? g.periodos : 1, cuentaId: g.cuentaId ?? null, adjuntoId: g.adjuntoId ?? null, partes: 1, cobro: g.cobro ?? null, servicios: g.servicios ?? null, enMoneda: _enMoneda(g),
     });
   }
   return [...grupos.values()].sort((a, b) => a.fecha.localeCompare(b.fecha));
@@ -101,7 +109,7 @@ export function proximoDespuesDe(c, gastos, desde, hoyISO) {
 
 const _pendiente = (c, fecha, hoyISO) => ({
   c, id: c.id, fecha, dias: diasEntre(hoyISO, fecha), monto: Number(c.monto) || 0,
-  estimado: esEstimado(c, fecha), automatico: c.debitoAutomatico === true, cuota: cuotaDe(c, fecha),
+  estimado: esEstimado(c, fecha), enMoneda: esFijoEnOtraMoneda(c), automatico: c.debitoAutomatico === true, cuota: cuotaDe(c, fecha),
 });
 
 function _pagado(c, p, prefijoMes, anterior) {
@@ -122,7 +130,7 @@ function _pagado(c, p, prefijoMes, anterior) {
  * @param {{ compromisos?: Compromiso[], gastos?: object[], prefijoMes: string, hoyISO: string }} d
  * @returns {{ momento: 'antes'|'ahora'|'despues', hay: boolean, vencidos: object[], semana: object[], despues: object[],
  *   pagados: object[], noTocan: { c: Compromiso, id: string, fecha: string|null }[], pausados: Compromiso[], terminados: Compromiso[],
- *   falta: number, pagado: number, cuantos: number, hechos: number, cambian: Compromiso[], proximo: { c: Compromiso, fecha: string }|null }}
+ *   falta: number, pagado: number, cuantos: number, hechos: number, cambian: Compromiso[], enMoneda: Compromiso[], proximo: { c: Compromiso, fecha: string }|null }}
  *   `cuantos` y `hechos` cuentan pagos: una quincena son dos. `proximo`: lo
  *   que sigue después de este mes.
  */
@@ -169,6 +177,7 @@ export function fijosDelMes({ compromisos = [], gastos = [], prefijoMes, hoyISO 
     pagado: pagados.reduce((s, p) => s + p.monto, 0),
     cuantos: pendientes.length + hechos, hechos,
     cambian: [...new Set(pendientes.filter(p => p.estimado).map(p => p.c))],
+    enMoneda: [...new Set(pendientes.filter(p => p.enMoneda).map(p => p.c))],
     proximo,
   };
 }

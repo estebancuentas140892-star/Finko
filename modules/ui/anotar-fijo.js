@@ -19,7 +19,9 @@ import { conArticulo, cuandoSePaga, diaDelMes, fechaLarga, mayuscula, mesDe, nom
 import { cambiaElValor, cuotaDe, fijosDelMes, proximoDespuesDe, situacionDelPago } from '../dominio/compromisos/logic/fijos-mes.js';
 import { cambiaCadaMes } from '../dominio/documentos/view.js';
 import { problemaDelGasto } from './anotar-datos.js';
-import { avisoDeMoneda, boton, diaCorto, enlace, htmlAviso, htmlFicha, htmlFichaDeLaFecha, htmlLineas, htmlNombre, htmlValor } from './anotar-vista.js';
+import {
+  avisoDeMoneda, boton, diaCorto, enlace, htmlAviso, htmlCuanto, htmlDelValor, htmlFicha, htmlFichaDeLaFecha, htmlFichaDeLaMoneda, htmlFichaDelCobro, htmlLineas, htmlNombre,
+} from './anotar-vista.js';
 import { htmlFichaCuenta } from './fijo-vista.js';
 
 // ── LOS QUE SE PUEDEN PAGAR ──────────────────────────────────────
@@ -51,8 +53,8 @@ function _cuando({ fecha, pago }, hoyISO) {
 }
 
 function _valorDe({ c, estimado }) {
-  if (esFijoEnOtraMoneda(c)) return textoEnMoneda(c.montoOriginal, c.moneda);
-  return `${estimado ? 'Cerca de ' : ''}${f(c.monto)}`;
+  if (esFijoEnOtraMoneda(c) && !(c.monto > 0)) return textoEnMoneda(c.montoOriginal, c.moneda);
+  return `${estimado || esFijoEnOtraMoneda(c) ? 'Cerca de ' : ''}${f(c.monto)}`;
 }
 
 /** Los fijos para tocar el que se pagó. */
@@ -112,7 +114,7 @@ function _delPago(a, d) {
   const cuenta = a.cuentaId === '' ? null : d.cuentas.find(x => x.id === a.cuentaId) ?? cuentaDelFijo(c);
   return {
     c, s, fecha, cuenta, cuentaId: a.cuentaId === '' || !d.cuentas.length ? null : cuenta?.id ?? '',
-    monto: a.monto ?? (a.moneda || s.estimado || s.estado === 'pagado' ? null : Number(c.monto) || null),
+    monto: a.monto ?? (a.enMoneda || s.estimado || s.estado === 'pagado' ? null : Number(c.monto) || null),
   };
 }
 
@@ -186,26 +188,21 @@ export function pantallaDelPago(a, d) {
   const p = _delPago(a, d);
   if (p.s.estado === 'pagado' && !a.siguiente) return _yaPagado(p, d);
   const nombre = _nombreDelPago(p.c, p.fecha, d.hoyISO);
-  if (esFijoEnOtraMoneda(p.c)) {
-    return {
-      titulo: 'Tu pago fijo', decir: `${nombre}.`, pie: [{ texto: 'Anotar cuánto te cobraron', accion: 'anotar-formulario' }],
-      cuerpo: `<section class="ano-tarjeta" data-parte="fijos" aria-label="Pago fijo que ya tienes">${_cabeza('Pago fijo que ya tienes', 'cual', 'Cambiar cuál pagaste')}<p class="ano-valor">${esc(textoEnMoneda(p.c.montoOriginal, p.c.moneda))}</p><p class="ano-nombre"><span>${esc(nombre)}</span></p></section>`,
-    };
-  }
   const fichas = [
     d.cuentas.length ? htmlFichaCuenta({ cuenta: p.cuenta, porFuera: p.cuentaId === null, accion: 'anotar-hoja' }) : '', htmlFichaDeLaFecha(a, { hoyISO: d.hoyISO }),
     htmlFicha(d.adjunto ? 'foto' : 'archivo', `${icon(d.adjunto ? 'check' : 'camara')}<span>${d.adjunto ? 'Con factura' : 'Factura'}</span>`, { flecha: false, contorno: !d.adjunto }),
+    a.enMoneda && p.monto > 0 ? htmlFichaDelCobro(a.enMoneda) : '',
   ];
   return {
-    titulo: 'Tu pago fijo', pie: pieDelPago(a, d), decir: p.monto > 0 ? `${nombre}, ${f(p.monto)}.` : `${nombre}. Falta cuánto fue.`,
+    titulo: 'Tu pago fijo', pie: pieDelPago(a, d), decir: p.monto > 0 ? `${nombre}, ${a.enMoneda?.estimado ? 'cerca de ' : ''}${f(p.monto)}.` : `${nombre}. Falta cuánto fue.`,
     cuerpo: `
   <section class="ano-tarjeta" data-parte="fijos" aria-label="Pago fijo que ya tienes">
     ${_cabeza('Pago fijo que ya tienes', 'cual', 'Cambiar cuál pagaste')}
-    ${htmlValor(p.monto)}
+    ${htmlCuanto({ ...a, monto: p.monto }, d)}
     <p class="ano-nombre"><span>${esc(nombre)}</span></p>
     <div class="ano-fichas">${fichas.join('')}</div>
   </section>
-  <div id="anotar-si">${avisoDeMoneda(a) || siSeGuardaElPago(a, d)}</div>`,
+  <div id="anotar-si">${siSeGuardaElPago(a, d)}</div>`,
   };
 }
 
@@ -218,11 +215,11 @@ const _noAlcanza = (monto, cuentaId, d) => {
 const _avisoNoAlcanza = (problema, d) => htmlAviso(`En ${problema.cuenta.nombre} ${d.ocultos ? 'no alcanza' : `tienes ${f(Math.max(0, problema.cuenta.saldo))}`}`, `Te faltan ${f(problema.falta)}. ¿Pagaste con otra cuenta?`);
 
 /** El aviso y las líneas de cómo quedan la cuenta y el fondo. */
-function _comoQueda(monto, cuenta, d) {
+function _comoQueda(monto, cuenta, d, cerca = false) {
   if (!cuenta) return [];
   const fondo = fondoDelPago(monto);
   return [
-    { icono: 'cuentas', html: d.ocultos ? 'Tus saldos siguen ocultos.' : `En ${esc(cuenta.nombre)} te quedan <b>${esc(f((Number(cuenta.saldo) || 0) - monto))}</b>.` },
+    { icono: 'cuentas', html: d.ocultos ? 'Tus saldos siguen ocultos.' : `En ${esc(cuenta.nombre)} ${cerca ? 'te quedarían cerca de' : 'te quedan'} <b>${esc(f((Number(cuenta.saldo) || 0) - monto))}</b>.` },
     ...(fondo ? [{ icono: 'alert', aviso: true, html: d.ocultos ? 'Este pago usa tu fondo.' : `Usa <b>${esc(f(fondo.usa))}</b> de tu fondo. Quedaría en ${esc(f(fondo.queda))}.` }] : []),
   ];
 }
@@ -238,8 +235,8 @@ export function siSeGuardaElPago(a, d) {
   const problema = _noAlcanza(monto, cuentaId, d);
   if (problema) return _avisoNoAlcanza(problema, d);
   const cuota = cuotaDe(c, fecha);
-  return htmlLineas('Si lo guardas', [
-    ..._bancoSinAnotar(a), ..._comoQueda(monto, cuentaId ? cuenta : null, d),
+  return htmlDelValor(a, d) + htmlLineas('Si lo guardas', [
+    ..._bancoSinAnotar(a), ..._comoQueda(monto, cuentaId ? cuenta : null, d, a.enMoneda?.estimado),
     ...(cuota ? [{ icono: 'check', html: `Es la cuota ${cuota.n} de ${cuota.total}.` }] : []),
     { icono: 'recurring', html: 'Queda en Fijos. No se suma en Día a día.' },
   ]);
@@ -277,7 +274,7 @@ export function guardarElPago(a, d, factura) {
   if (!(monto > 0)) return { falta: 'monto' };
   if (cuentaId === '' || _noAlcanza(monto, cuentaId, d)) return { falta: 'cuenta' };
   const fondo = cuentaId ? fondoDelPago(monto) : null;
-  const { deshacer } = pagarFijo({ id: c.id, monto, cuentaId, fecha: a.fecha, adjuntoId: factura(), valorNuevo: _valorNuevo(c, monto, d) });
+  const { deshacer } = pagarFijo({ id: c.id, monto, cuentaId, fecha: a.fecha, adjuntoId: factura(), valorNuevo: _valorNuevo(c, monto, d), enMoneda: a.enMoneda });
   return { id: c.id, cuentaId, fondo, deshacer };
 }
 
@@ -317,6 +314,9 @@ const _preguntarComo = () => ({
     </ul>`) + htmlLineas('', [{ icono: 'info', html: 'Así no queda anotada dos veces.' }]),
 });
 
+/** Lo que en Colombia siempre se cobra en pesos: no se ofrece otra moneda. */
+const _EN_PESOS = ['Arriendo', 'Administración', 'Servicios públicos', 'Internet y TV', 'Celular'];
+
 export function pantallaDelNuevo(a, d) {
   if (a.cuotas > 1 && !a.aparte) return _preguntarComo();
   const cuenta = d.cuentas.find(c => c.id === _cuentaDelNuevo(a, d));
@@ -325,16 +325,17 @@ export function pantallaDelNuevo(a, d) {
   const contenido = cuenta ? `${bancoAvatar(cuenta.banco, cuenta.icono)}<span>${esc(cuenta.nombre)}</span>` : `${icon('cuentas')}<span>${a.cuentaId === '' ? 'Con otra cuenta' : a.yaPago ? '¿Con qué pagaste?' : '¿Con qué lo pagas?'}</span>`;
   const rotulo = compra ? 'Compra a cuotas' : 'Pago fijo nuevo';
   return {
-    titulo: compra ? 'Tu compra' : 'Tu pago fijo', pie: pieDelNuevo(a, d), decir: a.monto > 0 ? `${nombre}, ${f(a.monto)}.` : `${nombre}. Falta cuánto es.`,
+    titulo: compra ? 'Tu compra' : 'Tu pago fijo', pie: pieDelNuevo(a, d), decir: a.monto > 0 ? `${nombre}, ${a.enMoneda?.estimado ? 'cerca de ' : ''}${f(a.monto)}.` : `${nombre}. Falta cuánto es.`,
     cuerpo: `
   <section class="ano-tarjeta" data-parte="fijos" aria-label="${rotulo}">
     ${_cabeza(rotulo, 'parte', 'Cambiar dónde va')}
-    ${htmlValor(a.monto, compra ? '¿De cuánto es la cuota?' : '¿Cuánto es?')}
+    ${htmlCuanto(a, d, compra ? '¿De cuánto es la cuota?' : '¿Cuánto es?')}
     ${htmlNombre(a.nombre, 'Pago sin nombre')}
     <div class="ano-fichas">
       ${d.cuentas.length ? htmlFicha('cuenta', contenido) : ''}
       ${htmlFicha('cuando', `${icon('agenda')}<span>${esc(cuandoSePaga(_comoFijo(a), _primero(a, d.hoyISO)))}</span>`)}
-      ${compra ? htmlFicha('cuotas', `<span>${a.cuotas} cuotas</span>`) : ''}
+      ${compra ? htmlFicha('cuotas', `<span>${a.cuotas} cuotas</span>`) : a.enMoneda || !_EN_PESOS.includes(a.categoria) ? htmlFichaDeLaMoneda(a.enMoneda?.moneda) : ''}
+      ${a.enMoneda && a.yaPago && a.monto > 0 ? htmlFichaDelCobro(a.enMoneda) : ''}
     </div>
   </section>
   ${d.pregunta ?? ''}
@@ -350,18 +351,16 @@ export function siSeGuardaElNuevo(a, d) {
   const lineas = [];
   if (repetido) lineas.push({ icono: 'alert', aviso: true, html: `Ya tienes “${esc(nombreDelFijo(repetido.c))}” en tus pagos fijos.` });
   lineas.push(..._bancoSinAnotar(a));
-  if (a.monto > 0 && a.yaPago) lineas.push(..._comoQueda(a.monto, d.cuentas.find(c => c.id === cuentaId), d));
+  if (a.monto > 0 && a.yaPago) lineas.push(..._comoQueda(a.monto, d.cuentas.find(c => c.id === cuentaId), d, a.enMoneda?.estimado));
   if (a.cuotas > 1 && a.monto > 0) lineas.push({ icono: 'check', html: `Son ${a.cuotas} cuotas de ${esc(f(a.monto))}: <b>${esc(f(a.monto * a.cuotas))}</b> en total.` });
   lineas.push(d.cadaMes ? { icono: 'recurring', html: 'Queda pagado en Fijos. No se suma en Día a día.' } : { icono: 'agenda', html: 'Finko te lo recuerda antes de cada pago.' });
-  return htmlLineas('Si lo guardas', lineas)
+  return htmlDelValor(a, d) + htmlLineas('Si lo guardas', lineas)
     + (typeof a.yaPago === 'boolean' && !d.cadaMes ? `<label class="ano-casilla"><input type="checkbox" id="anotar-ya-pago"${a.yaPago ? ' checked' : ''} /><span>Ya pagué ${a.cuotas > 1 ? 'la primera cuota' : 'el primero'}</span></label>` : '')
     + (d.nivel === 'principiante' ? '' : enlace({ texto: 'Ver todos los datos', accion: 'anotar-formulario', extra: ' data-escaner-a-mano' }));
 }
 
 export function pieDelNuevo(a, d) {
-  // En dólares o euros, el formulario guarda el valor en su moneda y su tasa.
-  const enSuMoneda = a.moneda && !(a.monto > 0) && !(a.cuotas > 1);
-  return enSuMoneda ? [{ texto: `Guardarlo en ${a.moneda === 'EUR' ? 'euros' : 'dólares'}`, accion: 'anotar-formulario' }] : _pieConCuenta(a.yaPago ? a.monto : 0, a.yaPago ? _cuentaDelNuevo(a, d) : '', d, { texto: a.cuotas > 1 ? 'Guardar compra' : 'Guardar pago fijo', accion: 'anotar-guardar' });
+  return _pieConCuenta(a.yaPago ? a.monto : 0, a.yaPago ? _cuentaDelNuevo(a, d) : '', d, { texto: a.cuotas > 1 ? 'Guardar compra' : 'Guardar pago fijo', accion: 'anotar-guardar' });
 }
 
 /**
@@ -370,7 +369,7 @@ export function pieDelNuevo(a, d) {
  * @returns {{ falta: 'monto'|'nombre'|'cuenta' } | { titulo: string, detalle: string, deshacer: () => void }}
  */
 export function guardarElNuevo(a, d, factura) {
-  if (!(a.monto > 0)) return { falta: 'monto' };
+  if (!(a.monto > 0) && !(a.enMoneda && !a.yaPago)) return { falta: 'monto' };
   if (!a.nombre) return { falta: 'nombre' };
   const cuentaId = _cuentaDelNuevo(a, d);
   if (a.yaPago && (cuentaId === '' || _noAlcanza(a.monto, cuentaId, d))) return { falta: 'cuenta' };
@@ -378,10 +377,10 @@ export function guardarElNuevo(a, d, factura) {
   const desde = d.cadaMes ? elQueCubre(a.fecha, a) : a.fechaInicio ?? (a.yaPago && Number(a.fecha.slice(8)) === a.diaPago ? a.fecha : null);
   const { id, deshacer } = crearFijo({
     nombre: a.nombre, monto: a.monto, frecuencia: a.frecuencia, diaPago: a.diaPago, categoria: a.categoria, marca: a.marca,
-    cuentaId: cuentaId || null, cuotasTotal: a.cuotas > 1 ? a.cuotas : null, fechaInicio: desde,
+    cuentaId: cuentaId || null, cuotasTotal: a.cuotas > 1 ? a.cuotas : null, fechaInicio: desde, enMoneda: a.enMoneda,
   });
   const c = fijoPorId(id);
-  const pago = a.yaPago ? pagarFijo({ id, monto: a.monto, cuentaId, fecha: a.fecha, adjuntoId: factura() }) : null;
+  const pago = a.yaPago ? pagarFijo({ id, monto: a.monto, cuentaId, fecha: a.fecha, adjuntoId: factura(), enMoneda: a.enMoneda }) : null;
   const proximo = proximoDespuesDe(c, S.gastos ?? [], '', d.hoyISO);
   return {
     titulo: `${pago ? 'Agregaste y pagaste' : 'Agregaste'} ${conArticulo(nombreDelFijo(c))}`, detalle: `${pago && proximo ? `Vuelve el ${fechaLarga(proximo, d.hoyISO)}` : cuandoSePaga(c, proximo)}.`,

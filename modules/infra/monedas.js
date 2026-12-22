@@ -166,3 +166,9 @@ export function textoTasa(tasa) {
 export function esFijoEnOtraMoneda(c) {
   return c?.tipo === 'fijo' && Boolean(c?.moneda) && c.moneda !== MONEDA_BASE && Number(c?.montoOriginal) > 0;
 }
+
+/** Lo que un gasto o un pago recuerda del cobro (ADR 222 D4): ya no cambia. @param {import('./cobro-textos.js').EnMoneda} c */
+export const cambioDelCobro = ({ moneda, montoOriginal, cot, estimado = false }) => ({
+  moneda, montoOriginal, tasaCambio: cot?.tasa ?? null, tasaFecha: cot?.fecha ?? null, tasaFuente: cot?.fuente ?? null, tasaIndirecta: cot?.indirecta === true,
+  montoEstimado: cot ? pesosDe(montoOriginal, cot.tasa) : null, ...(estimado ? { cobroEstimado: true } : {}),
+});

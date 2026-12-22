@@ -12,6 +12,7 @@ import { S } from '../core/state.js';
 import { TARJETA_PREFIJO, iconoDeCategoriaGasto } from '../core/constants.js';
 import { announce } from '../infra/a11y.js';
 import { leerAdjunto } from '../infra/adjuntos.js';
+import { NO_CAMBIA, cobroDelGasto, filasDelCobro, loQueCobroDeMas } from '../infra/cobro-textos.js';
 import { icon, iconoCategoria } from '../infra/icons.js';
 import { mesBloque, nombreMes, primerMesFinko } from '../infra/mes-bloque.js';
 import { desdeMiles, miles } from '../infra/miles.js';
@@ -31,6 +32,7 @@ import * as vista from './anotar-vista.js';
 import { htmlFotoDe } from './anotar-reparto.js';
 import { irAMesDelBloque } from './bloque-gastos.js';
 import { htmlCalendario, montarCalendario } from './calendario-finko.js';
+import { hojaCobro } from './en-moneda.js';
 import { abrirMiniHoja, cerrarMiniHoja, htmlMiniHoja } from './mini-hoja.js';
 import { abrirModal, cerrarModal } from './modales.js';
 import { accionesDePasar, sePuedePasar } from './pasar-a-fijos.js';
@@ -111,7 +113,10 @@ const _contexto = () => ({
 function _htmlRecibo(g) {
   const d = _contexto();
   const a = { ...g, tipo: 'gasto', cuentaId: origenDelGasto(g), categoria: g.categoria ?? 'Otros' };
-  const basico = nivelActual() === 'principiante';
+  const nivel = nivelActual();
+  const basico = nivel === 'principiante';
+  // Con los montos ocultos, tampoco se dice cuánto fue en la otra moneda.
+  const enMoneda = Boolean(g.moneda) && !montosOcultos('gast');
   const factura = g.adjuntoId
     ? vista.htmlFicha('foto', `${icon('check')}<span>Con factura</span>`, { flecha: false, accion: d.accion })
     : basico ? '' : vista.htmlFicha('factura', `${icon('camara')}<span>Factura</span>`, { flecha: false, contorno: true, accion: d.accion });
@@ -120,10 +125,13 @@ function _htmlRecibo(g) {
       <div class="ano-tarjeta__cabeza"><span class="parte-icono" aria-hidden="true">${icon('gastos')}</span><span>Gasto del día a día</span><button type="button" class="ano-tarjeta__cambiar" data-action="recibo-hoja" data-hoja="corregir" aria-haspopup="dialog" aria-label="Corregir el valor o el nombre">Corregir</button></div>
       <div class="ano-papel"><div class="ano-papel__hoja">
         <p class="ano-nombre"><span>${esc(nombreDelGasto(g))}</span></p>
+        ${enMoneda && g.cobroEstimado ? '<p class="moneda-cerca">Cerca de</p>' : ''}
         <p class="ano-valor">${esc(plata(g.monto))}</p>
+        ${enMoneda ? `<div class="moneda-filas">${filasDelCobro(g, nivel).map(([rotulo, valor]) => vista.filaPapel(esc(rotulo), valor)).join('')}</div>` : ''}
       </div></div>
-      <div class="ano-fichas">${vista.htmlFichaDeLaCuenta(a, d)}${vista.htmlFichaDeLaFecha(a, d)}${vista.htmlFichaDeLaCategoria(a, d)}${factura}</div>
+      <div class="ano-fichas">${vista.htmlFichaDeLaCuenta(a, d)}${vista.htmlFichaDeLaFecha(a, d)}${vista.htmlFichaDeLaCategoria(a, d)}${factura}${enMoneda ? vista.htmlFichaDelCobro({ estimado: g.cobroEstimado }, d.accion) : ''}</div>
     </section>
+    ${enMoneda ? `<p class="moneda-nota">${esc(`${loQueCobroDeMas(g, nivel)} ${NO_CAMBIA(g.moneda)}`.trim())}</p>` : ''}
     <div class="dia-recibo__pie">
       <div class="fijo-pie">
         ${sePuedePasar(g) ? `<button type="button" class="ini-hoja__enlace" data-action="pasar-a-fijos">${icon('recurring')}<span>Pasar a Fijos</span></button>` : ''}
@@ -146,6 +154,7 @@ const HOJAS = {
   cuenta: (g, d) => _lista('¿Con qué pagaste?', vista.htmlHojaCuenta({ ...d, elegida: origenDelGasto(g), ocultos: montosOcultos('gast') })),
   cuotas: (g, d) => _lista('¿A cuántas cuotas?', vista.htmlHojaCuotas(Number(g.cuotas) || 1, d.accion)),
   fecha: (g, d) => _lista('¿Cuándo fue?', vista.htmlHojaFecha({ ...d, fecha: g.fecha, ayerISO: ayer(d.hoyISO), calendario: htmlCalendario() })),
+  cobro: g => hojaCobro({ ...cobroDelGasto(g), monto: g.cobroEstimado ? null : g.monto, alListo: monto => _poner({ monto, cobrado: true }) }),
   categoria: (g, d) => _lista('¿En qué fue?', vista.htmlHojaCategoria({ ...d, categorias: categoriasParaElegir(S), elegida: g.categoria ?? 'Otros' })),
   corregir: g => ({
     titulo: 'Corregir',

@@ -9,6 +9,7 @@
  */
 
 import { miles, desdeMiles } from '../../infra/miles.js';
+import { redondearEnMoneda } from '../../infra/monedas.js';
 import { gmfDeRetiro } from '../../infra/pago-compromiso.js';
 import { S, EventBus } from '../../core/state.js';
 import { save } from '../../core/storage.js';
@@ -215,6 +216,10 @@ function _anotarGasto(base, partes = [{ cuentaId: base.cuentaId, monto: base.mon
     return [id];
   }
   const repartido = partes.length > 1;
+  // ADR 280: lo cobrado en otra moneda se reparte igual que los pesos.
+  const enSuMoneda = p => (repartido && base.moneda ? {
+    montoOriginal: redondearEnMoneda(base.montoOriginal * (p.monto / base.monto), base.moneda), montoEstimado: base.montoEstimado ? Math.round(base.montoEstimado * (p.monto / base.monto)) : null,
+  } : {});
   // MOV.3 (ADR 154 D3): las partes de un gasto repartido se deshacen juntas.
   const operacionId = repartido ? genId() : null;
   return partes.map((p) => {
@@ -222,7 +227,7 @@ function _anotarGasto(base, partes = [{ cuentaId: base.cuentaId, monto: base.mon
     // ya retiró en el mes.
     const gmf = p.cuentaId ? gmfDeRetiro(p.cuentaId, p.monto, base.fecha) : 0;
     const { id } = guardar('gastos', {
-      ...base,
+      ...base, ...enSuMoneda(p),
       cuentaId: p.cuentaId || null,
       monto:    p.monto,
       nota:     repartido ? [base.nota, 'Gasto repartido entre varias cuentas'].filter(Boolean).join(' · ') : base.nota,
@@ -302,6 +307,8 @@ function _aplicarEdicion(anterior, gasto) {
   else if (anterior.cuotaTerminada) gasto.cuotaTerminada = null;
   // MC.16d: sincronizar cuotaMensual si el consumo cambió de monto o de cuotas.
   _aplicarDeltasACuotaMensual(deltasPorEdicionEnCuotaMensual(anterior, gasto));
+  // ADR 280 D4: otro valor es el que cobró el banco, no el calculado.
+  if (anterior.cobroEstimado && Number(gasto.monto) !== Number(anterior.monto)) gasto.cobroEstimado = null;
   editar('gastos', anterior.id, gasto);
 }
 
@@ -310,8 +317,8 @@ function _aplicarEdicion(anterior, gasto) {
  * queda igual. Ninguna cuenta baja de cero (ADR 163): si no alcanza, no
  * cambia nada y lo dice.
  * @param {string} id
- * @param {{ monto?: number, nota?: string, categoria?: string, subcategoriaId?: string|null, caracter?: string|null, fecha?: string, cuentaId?: string, cuotas?: number, adjuntoId?: string|null }} cambios
- *   `cuentaId` es el origen del selector: una cuenta o `tc:` y la tarjeta.
+ * @param {{ monto?: number, nota?: string, categoria?: string, subcategoriaId?: string|null, caracter?: string|null, fecha?: string, cuentaId?: string, cuotas?: number, adjuntoId?: string|null, cobrado?: boolean }} cambios
+ *   `cuentaId` es el origen del selector: una cuenta o `tc:` y la tarjeta. `cobrado`: `monto` es lo que de verdad cobró el banco.
  * @returns {{ ok: true } | { ok: false, falta: string }}
  */
 export function corregirGasto(id, cambios) {
@@ -326,6 +333,8 @@ export function corregirGasto(id, cambios) {
   if (falta) return { ok: false, falta };
   const gasto = normalizarGasto(datos);
   delete gasto.compra;
+  // Ya se sabe cuánto cobraron: deja de ser un estimado (ADR 280).
+  if (cambios.cobrado) gasto.cobroEstimado = null;
   // El nombre viejo (`descripcion`) y el del negocio mandan sobre la nota: al
   // escribir otro nombre, la descripción se vacía.
   if ('nota' in cambios && anterior.descripcion) gasto.descripcion = '';

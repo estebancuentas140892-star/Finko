@@ -98,6 +98,9 @@ function _sinCuenta(texto, cuentas) {
   return salida + texto.normalize('NFC').slice(desde);
 }
 
+/** Cada cuánto se paga no es parte del nombre: "Hosting, 40 mil cada mes". */
+const _CADA_CUANTO = /\b(?:de\s+)?(?:cada\s+(?:mes|quincena|semana|semestre|a[ñn]o|d[ií]a|(?:\d{1,2}|dos|tres|seis|ocho|quince)(?:\s+(?:d[ií]as|meses))?)|(?:al|por)\s+(?:mes|quincena|semana|a[ñn]o)|todos\s+los\s+(?:meses|d[ií]as))\b/gi;
+
 /** Lo más largo que se deja como nombre dicho; de ahí en adelante se resume. */
 const PALABRAS_DEL_NOMBRE = 6;
 
@@ -162,6 +165,24 @@ export function monedaDicha(texto) {
       }
     }
   }
+  return null;
+}
+
+/** Lo que va antes de un valor que no es el cobro. */
+const _NO_ES_EL_COBRO = /(?:saldo|cupo|disponible|l[ií]mite|comisi[oó]n|manejo)[^$\d]{0,25}$/i;
+
+/**
+ * Cuántos pesos cobraron, en un mensaje que también trae el valor en otra
+ * moneda: "Compraste USD 10,00 en NETFLIX. Te cobramos $36.400".
+ * @param {string} texto
+ * @param {{ rotulados?: boolean }} [d] Solo los que dicen COP: en una factura del exterior, "$" son dólares.
+ * @returns {number|null}
+ */
+export function pesosDelCobro(texto, { rotulados = false } = {}) {
+  const t = String(texto ?? '');
+  const cifra = String.raw`(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?|\d{4,}(?:[.,]\d{1,2})?)`;
+  const rx = new RegExp(rotulados ? String.raw`\bCOP\s?\$?\s?${cifra}|\$?\s?${cifra}\s?COP\b` : String.raw`(?:(?<![US])\$|\bCOP\s?\$?)\s?${cifra}`, 'gi');
+  for (const m of t.matchAll(rx)) if (!_NO_ES_EL_COBRO.test(t.slice(0, m.index))) return Math.round(_decimal(m[1] ?? m[2]));
   return null;
 }
 
@@ -354,7 +375,7 @@ const _TIPO_DE = { 'gasto': 'gasto', 'ingreso': 'ingreso', 'ingreso-fijo': 'ingr
  * @property {number|null} monto
  * @property {string} nombre
  * @property {string|null} fecha
- * @property {string} [moneda]         Se dijo en dólares o euros: `monto` queda en null.
+ * @property {string} [moneda]         Se dijo en dólares o euros: `monto` son los pesos que cobraron, si se dijeron.
  * @property {number} [montoOriginal]  Cuánto, en esa moneda.
  */
 
@@ -393,14 +414,14 @@ export function entender(d) {
 
 /**
  * Finko lleva las cuentas en pesos: lo dicho en otra moneda queda sin valor
- * y con lo que se dijo, para pedir cuánto cobraron. Si la frase trae también
- * los pesos ("10 dólares, 42 mil pesos"), valen esos.
+ * y con lo que se dijo, para calcularlo. Si la frase trae también los pesos
+ * ("10 dólares, 42 mil pesos"), son los que cobraron.
  */
 function _una(texto, d) {
   const otra = monedaDicha(texto);
   if (!otra) return _enPesos(texto, d);
   const a = _enPesos(otra.resto, d);
-  return a.monto > 0 ? { ...a, texto } : { ...a, texto, monto: null, moneda: otra.moneda, montoOriginal: otra.valor };
+  return { ...a, texto, monto: a.monto > 0 ? a.monto : null, moneda: otra.moneda, montoOriginal: otra.valor };
 }
 
 function _enPesos(texto, d) {
@@ -438,7 +459,7 @@ function _enPesos(texto, d) {
     const dia = diaDicho(texto) || fijo.frecuencia === 'Quincenal' ? fijo.diaPago : Number(base.fecha.slice(8)) || fijo.diaPago;
     const cuotas = /\bcuotas?\b/.test(normal(texto)) ? cuotasDichasEn(texto) : null;
     return {
-      ...base, ...fijo, diaPago: dia, nombre: fijo.nombre || nombreDicho(texto, cuentas) || '', cuentaId: cuentaDicha(texto, cuentas),
+      ...base, ...fijo, diaPago: dia, nombre: fijo.nombre || nombreDicho(texto.replace(_CADA_CUANTO, ' '), cuentas) || '', cuentaId: cuentaDicha(texto, cuentas),
       cuotas: cuotas > 1 ? cuotas : null, yaPago: _YA_PAGO.test(normal(texto)) || null,
     };
   }

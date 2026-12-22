@@ -51,7 +51,7 @@ export const TIPOS = Object.freeze({
   fijos: {
     parte: 'fijos', elegir: 'Un pago fijo', titulo: 'Tu pago fijo', rotulo: 'Pago fijo nuevo',
     ejemplos: ['"Internet, 120 mil cada 6"', '"El arriendo, 900 mil, el 5"', '"Netflix, 27 mil cada mes"', '"El internet de Claro, 89 mil"'],
-    formulario: a => ({ accion: 'comp-nuevo-fijo-con-datos', datos: { nombre: a.nombre, categoria: a.categoria, marca: a.marca, monto: a.monto, frecuencia: a.frecuencia, diaPago: a.diaPago, ...(a.monto > 0 ? {} : { moneda: a.moneda, original: a.montoOriginal }) } }),
+    formulario: a => ({ accion: 'comp-nuevo-fijo-con-datos', datos: { nombre: a.nombre, categoria: a.categoria, marca: a.marca, frecuencia: a.frecuencia, diaPago: a.diaPago, ...(a.moneda ? { moneda: a.moneda, original: a.montoOriginal } : { monto: a.monto }) } }),
   },
   deudas: {
     parte: 'deudas', elegir: 'Una deuda', titulo: 'Tu deuda', rotulo: 'Lo que debes',

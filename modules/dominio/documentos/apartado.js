@@ -30,7 +30,7 @@ const _normal = t => String(t ?? '').toLowerCase().normalize('NFD').replace(/[\u
 // ── CADA CUÁNTO Y QUÉ DÍA ───────────────────────────────────────
 
 const _FRECUENCIAS = [
-  [/\b(?:cada quincena|por quincena|quincenal(?:es|mente)?|cada (?:15|quince) dias)\b/, 'Quincenal'],
+  [/\b(?:cada quincena|por quincena|quincenal(?:es|mente)?|cada (?:15|quince)(?: dias)?(?! (?:de|del|mil|lucas|pesos|meses|semanas)\b))\b/, 'Quincenal'],
   [/\b(?:cada semana|por semana|semanal(?:es|mente)?|cada (?:8|ocho) dias)\b/, 'Semanal'],
   [/\b(?:cada dia|todos los dias|diario|diariamente)\b/, 'Diario'],
   [/\b(?:cada (?:2|dos) meses|bimestral(?:es|mente)?)\b/, 'Bimestral'],
@@ -325,8 +325,11 @@ function _ingresoDicho(frase) {
 /** Palabras de un nombre que no lo distinguen de otros. */
 const _GENERICAS = new Set([
   'pago', 'gasto', 'fijo', 'cuota', 'servicio', 'servicios', 'plan', 'mensual', 'deuda', 'credito', 'prestamo',
-  'banco', 'libre', 'inversion', 'compra', 'cuotas', 'tarjeta', 'para', 'con', 'del', 'los', 'las', 'otra', 'otro',
+  'banco', 'libre', 'inversion', 'compra', 'cuotas', 'tarjeta', 'otra', 'otro',
 ]);
+
+/** Las que solo unen: estar en la frase no dice nada. */
+const _UNEN = new Set(['para', 'por', 'con', 'del', 'los', 'las', 'una', 'mis']);
 
 /** Lo mismo dicho de otra forma: "ya pagué la energía" es la luz. */
 const _IGUALES = { energia: 'luz', acueducto: 'agua', wifi: 'internet', gym: 'gimnasio' };
@@ -346,7 +349,7 @@ export function nombradosEnLaFrase(frase, lista) {
   let mejor = 0;
   let ids = [];
   for (const item of Array.isArray(lista) ? lista : []) {
-    const palabras = [...new Set(_normal(item.label).split(' ').filter(p => p.length >= 3).map(_comun))];
+    const palabras = [...new Set(_normal(item.label).split(' ').filter(p => p.length >= 3 && !_UNEN.has(p)).map(_comun))];
     const valor = palabras.reduce((s, p) => s + (dichas.has(p) ? (_GENERICAS.has(p) ? 1 : 2) : 0), 0);
     if (!valor || valor < mejor) continue;
     if (valor > mejor) { mejor = valor; ids = []; }

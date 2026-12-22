@@ -8,7 +8,7 @@
 
 - **Objetivo**       : ver cuánto falta este mes y pagar sin llenar nada.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px).
-- **Verificado contra**: FIJ.3 (2026-12-22, SW v1048).
+- **Verificado contra**: MON.3 (2026-12-22, SW v1049).
 
 **Dónde vive**
 
@@ -25,6 +25,7 @@
 | Leer cada servicio | `modules/dominio/documentos/servicios.js` | puro: solo si suman el total |
 | A cuál fijo va cada parte | `modules/dominio/compromisos/logic/reparto.js` | puro |
 | De un lado al otro | `modules/ui/pasar-a-fijos.js` | [ADR 279](../DECISIONS/279-fijo-o-del-dia-a-dia.md); guarda con `pasarGastoAFijo()` y `pasarFijoAGasto()` |
+| En otra moneda | `modules/infra/cobro-textos.js`, `modules/ui/en-moneda.js` | [ADR 280](../DECISIONS/280-lo-que-cobran-en-dolares.md); `pagarFijo({ enMoneda })` guarda la tasa en el pago, nunca en el fijo |
 | Estilos | `styles/fijos.css`, `styles/reparto.css` | capa `captura` |
 
 **Riesgos**
@@ -33,11 +34,11 @@
 - `anotar.js` marca `firme` cuando la persona elige el tipo a mano; sin eso, "Pagué el arriendo" vuelve a ser el fijo.
 - Un pago repartido entre cuentas comparte `operacionId`: contarlo con `pagosHechos()`, nunca con `gastos.length`.
 - Un fijo con `dentroDe` está inactivo pero no archivado: vuelve si se borra el que lo reúne (`soltarLosDeAdentro()`).
-- `corregirPago()` rehace el gasto: lo que cuelgue de él (`cobro`, `servicios`) hay que volverlo a poner.
+- `corregirPago()` rehace el gasto: lo que cuelgue de él (`cobro`, `servicios`, la moneda y su tasa) hay que volverlo a poner.
 - Los avisos de Finko solo salen al abrir la app: ningún texto debe prometer una fecha de aviso.
 - Un gasto pasado a Fijos conserva su `id` y guarda su categoría en `eraGasto`: es el mismo registro, no uno nuevo.
 - `fechaInicio` de un fijo que nace pagado sale de `elQueCubre()`: con la fecha de hoy, ese pago cubriría el mes que viene.
 
 **Cambios pendientes**: ninguno.
 
-**Cambios realizados**: 2026-12-22 FIJ.1: la sección (detalle en CHANGELOG). 2026-12-22 FIJ.2: la factura con varios servicios. 2026-12-22 FIJ.3: pasar un gasto a Fijos y al revés.
+**Cambios realizados**: 2026-12-22 FIJ.1: la sección (detalle en CHANGELOG). 2026-12-22 FIJ.2: la factura con varios servicios. 2026-12-22 FIJ.3: pasar un gasto a Fijos y al revés. 2026-12-22 MON.3: otra moneda en pesos.

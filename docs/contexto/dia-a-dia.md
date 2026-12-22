@@ -8,7 +8,7 @@
 
 - **Objetivo**       : ver de un vistazo en qué se va el dinero y corregir un gasto sin formulario.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px).
-- **Verificado contra**: FIJ.3 (2026-12-22, SW v1048).
+- **Verificado contra**: MON.3 (2026-12-22, SW v1049).
 
 **Dónde vive**
 
@@ -23,6 +23,7 @@
 
 **Riesgos**
 
+- `cobroEstimado` dice que `monto` se calculó con la tasa: cualquier otro valor lo quita ([ADR 280](../DECISIONS/280-lo-que-cobran-en-dolares.md) D2).
 - `_pintarDia` no toca el DOM si el HTML no cambió: así la animación de entrada no se repite en cada `renderAll`.
 - `irAMesDelBloque()` solo cambia el mes: quien la llame debe llamar `renderAll()`.
 - `gasto-detalle` se envuelve en el teléfono; con `data-desde="movimientos"` sigue la ficha de Movimientos.
@@ -31,4 +32,4 @@
 
 **Cambios pendientes**: guardar los productos de una factura para listarlos en el recibo.
 
-**Cambios realizados**: 2026-12-22 DIA.1: la pantalla y el recibo (detalle en CHANGELOG). 2026-12-22 FIJ.3: la tarjeta y "Pasar a Fijos".
+**Cambios realizados**: 2026-12-22 DIA.1: la pantalla y el recibo (detalle en CHANGELOG). 2026-12-22 FIJ.3: la tarjeta y "Pasar a Fijos". 2026-12-22 MON.3: el recibo de un gasto en otra moneda.

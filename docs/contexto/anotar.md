@@ -8,7 +8,7 @@
 
 - **Objetivo**       : contar algo como salga, ver qué entendió Finko, corregir lo que esté mal y guardar.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px). El computador conserva su hoja de tejas.
-- **Verificado contra**: REG.2 (2026-12-22, SW v1044) y FIJ.3 (SW v1048).
+- **Verificado contra**: REG.2 (2026-12-22, SW v1044) y MON.3 (SW v1049).
 
 **Dónde vive**
 
@@ -22,6 +22,7 @@
 | Entender | `modules/dominio/documentos/entender.js` | puro: frase a lista de anotaciones, sobre `dictado.js` y `apartado.js` |
 | Pagos fijos | `modules/ui/anotar-fijo.js`, `documentos/pago-dicho.js` | pagar uno que existe o crear uno ([`fijos-telefono.md`](fijos-telefono.md)) |
 | ¿Lo pagas cada mes? | `modules/infra/suele-ser-fijo.js` | puro: qué nombres suenan a fijo. La respuesta vive en `_e.cadaMes` y `_e.antes` guarda cómo volver |
+| En otra moneda | `modules/infra/cobro-textos.js`, `modules/ui/en-moneda.js` | [ADR 280](../DECISIONS/280-lo-que-cobran-en-dolares.md): el estimado y cómo se dice; "¿Cuánto te cobraron?" y "¿En qué moneda?", también en los recibos |
 | Colilla | `modules/dominio/documentos/colilla.js` | puro: neto, ganado, descuentos y fecha |
 | Oír | `modules/ui/voz.js` | la comparte la hoja de dictar |
 | Llenar un formulario | `modules/ui/formulario-sabido.js` | `ponerSabido(form, valores)` antes de abrirlo |
@@ -34,11 +35,11 @@
 
 **Riesgos**
 
-- Un valor en otra moneda llega con `monto: null`, `moneda` y `montoOriginal`: nunca pasar `montoOriginal` como pesos.
+- Un valor en otra moneda llega con `monto: null`, `moneda` y `montoOriginal`: nunca pasar `montoOriginal` como pesos. `_enPesos()` lo calcula en `a.enMoneda`; antes de copiar `a` al estado, `_sinEstimado()`, o el estimado pasa por lo que cobraron.
 - `_pintar()` reemplaza el HTML. Repintar en un `change` se come el toque que sacó a la persona del campo: por eso el valor espera `ESPERA_TOQUE`.
 - Los tests que abren el formulario del gasto en el teléfono pasan por "Ver todos los datos" o "Llenar el formulario" (`data-escaner-a-mano`).
 - En iPhone la voz puede fallar con la app instalada: queda escribir, y el micrófono del teclado.
 
-**Cambios pendientes**: repartir una factura en varias categorías; probar voz y cámara en un iPhone y un Android reales.
+**Cambios pendientes**: un ingreso y una compra a cuotas en otra moneda (hoy piden los pesos); repartir una factura en varias categorías; probar voz y cámara en un iPhone y un Android reales.
 
-**Cambios realizados**: 2026-12-22 REG.2: la pantalla (detalle en CHANGELOG). 2026-12-22 FIJ.3: "¿Lo pagas cada mes?".
+**Cambios realizados**: 2026-12-22 REG.2: la pantalla (detalle en CHANGELOG). 2026-12-22 FIJ.3: "¿Lo pagas cada mes?". 2026-12-22 MON.3: otra moneda.

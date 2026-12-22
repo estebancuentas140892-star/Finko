@@ -73,9 +73,9 @@
   .ano-seguido > b, .ano-varios__monto { margin-left: auto; font-family: var(--fk-font-display); font-size: 1.125rem; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .ano-logo { display: flex; flex: none; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 13px 5px; background: var(--fk-pz-neutra); color: var(--fk-text-primary); }
   .ano-logo .icon { --fk-icon-size: 21px; --fk-icon-dot: currentColor; }
-  .ano-varios { min-height: 72px; }
+  .ano-varios { position: relative; min-height: 72px; padding-right: 40px; }
   .ano-varios .parte-icono { width: 36px; height: 36px; }
-  .ano-varios > .icon { --fk-icon-size: 20px; flex: none; }
+  .ano-varios > .icon { --fk-icon-size: 20px; position: absolute; top: calc(50% - 10px); right: 12px; }
   .ano-varios__textos { display: flex; flex: 1 1 6rem; flex-direction: column; min-width: 0; font-size: 0.9375rem; line-height: 1.35; }
   .ano-varios__textos b { font-size: 1.0625rem; overflow-wrap: anywhere; }
   .ano-suma { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; margin: 0; padding: 12px 10px; color: var(--fk-text-secondary); font-size: 1rem; }
@@ -152,6 +152,23 @@
   .ano-propuesta .ano-enlace { padding-inline: 0; }
   .ano-casilla { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 10px; font-size: 1rem; line-height: 1.35; }
   .anotar :is(.ano-casilla, .ano-mov) input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--fk-pz-dinero); }
+
+  /* ── EN OTRA MONEDA (ADR 280) ─────────────────────────────── */
+  .moneda-cuanto { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .moneda-cuanto > .ano-falta { align-self: stretch; }
+  .moneda-cerca { margin: 0; color: inherit; font-size: 1rem; line-height: 1.35; font-weight: var(--fk-font-semibold); }
+  .moneda-linea { display: flex; align-items: flex-start; gap: 8px; margin: 0; color: inherit; font-size: 1rem; line-height: 1.4; }
+  .moneda-linea:empty { display: none; }
+  .moneda-linea .icon { --fk-icon-size: 20px; flex: none; margin-top: 1px; }
+  .moneda-cuanto .moneda-linea { margin-top: 6px; }
+  .moneda-nota { margin: 0; padding: 0 6px; color: var(--fk-text-secondary); font-size: 1rem; line-height: 1.45; }
+  .moneda-de { margin: 0; font-size: 1.125rem; font-weight: var(--fk-font-bold); }
+  .moneda-valor { gap: 0.3em; }
+  #cobro-aviso:empty { display: none; }
+  #moneda-hoja { display: flex; flex-direction: column; gap: 12px; }
+  .moneda-filas { margin-top: 4px; padding-top: 6px; border-top: 2px dashed var(--fk-pz-borde); }
+  .moneda-cobro { padding: 10px 16px 12px; border-radius: var(--fk-forma-compacta); background: var(--fk-pz-neutra); }
+  .moneda-cobro .ano-papel__fila + .ano-papel__fila { padding-top: 6px; border-top: 1.5px solid var(--fk-pz-borde); }
 
   /* ── LO LEÍDO, EN SU PAPEL ────────────────────────────────── */
   .ano-papel { filter: drop-shadow(0 1px 0 rgb(0 0 0 / 0.08)); }

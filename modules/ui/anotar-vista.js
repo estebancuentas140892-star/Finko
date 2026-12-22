@@ -7,25 +7,16 @@ import { BANCOS_CO, TARJETA_PREFIJO, iconoDeCategoriaGasto } from '../core/const
 import { bancoAvatar } from '../infra/bancos.js';
 import { icon, iconoCategoria } from '../infra/icons.js';
 import { miles } from '../infra/miles.js';
+import { avisoDeSinTasa, avisoDeTasaVieja, enQueMoneda, lineaDelCobro, queEsLaTrm } from '../infra/cobro-textos.js';
 import { textoEnMoneda } from '../infra/monedas.js';
 import { parte } from '../infra/partes.js';
 import { iconoDelServicio } from '../infra/servicios-publicos.js';
-import { esc, f, formateadorFecha } from '../infra/utils.js';
+import { diaCorto, esc, f, formateadorFecha } from '../infra/utils.js';
 import { DONDE_VA, OTROS, OTROS_AL_EMPEZAR, TIPOS, cadaCuanto } from './anotar-tipos.js';
 
 // ── LAS PALABRAS ─────────────────────────────────────────────────
 
-const _fecha = iso => new Date(`${iso}T12:00:00`);
-const _mayuscula = t => t[0].toUpperCase() + t.slice(1);
-
-/** "Hoy", "Ayer", "Viernes 18" (esta semana) o "18 de noviembre". */
-export function diaCorto(iso, hoyISO) {
-  const dias = Math.round((_fecha(hoyISO) - _fecha(iso)) / 86_400_000);
-  if (dias === 0) return 'Hoy';
-  if (dias === 1) return 'Ayer';
-  if (dias > 1 && dias < 7) return _mayuscula(formateadorFecha('es-CO', { weekday: 'long', day: 'numeric' }).format(_fecha(iso)).replace(',', ''));
-  return formateadorFecha('es-CO', { day: 'numeric', month: 'long', ...(iso.slice(0, 4) === hoyISO.slice(0, 4) ? {} : { year: 'numeric' }) }).format(_fecha(iso));
-}
+export { diaCorto };
 
 const _hora = (hhmm) => {
   const m = /^(\d{2}):(\d{2})$/.exec(hhmm ?? '');
@@ -54,10 +45,21 @@ export const htmlLineas = (titulo, lineas) => (lineas.length ? `
 export const htmlAviso = (titulo, texto, extra = '') => `
   <div class="pu-fallo ano-aviso">${icon('alert')}<div><p><b>${esc(titulo)}</b>${esc(texto)}</p>${extra}</div></div>`;
 
-/** Se dijo en dólares o euros y falta cuánto fue en pesos. */
-export const avisoDeMoneda = a => (a?.moneda && !(a.monto > 0)
-  ? htmlAviso(a.montoOriginal > 0 ? `Son ${textoEnMoneda(a.montoOriginal, a.moneda)}` : 'El cobro es en otra moneda', a.tipo === 'fijos' ? 'Guárdalo así o escribe cuánto te cobran en pesos.' : 'Finko lleva tus cuentas en pesos. Escribe cuánto te cobraron en pesos.')
+/** Un ingreso o una compra a cuotas en otra moneda: Finko no los calcula, y falta cuánto son en pesos. */
+export const avisoDeMoneda = a => (a?.moneda && !a.enMoneda && !(a.monto > 0)
+  ? htmlAviso(a.montoOriginal > 0 ? `Son ${textoEnMoneda(a.montoOriginal, a.moneda)}` : 'Está en otra moneda', a.tipo === 'ingreso' ? 'Finko lleva tus cuentas en pesos. Escribe cuánto te llegó en pesos.' : 'Finko lleva tus cuentas en pesos. Escribe cuánto es en pesos.')
   : '');
+
+/** Lo que hay que saber de la tasa con que se calculó: si es vieja, si falta y, en Avanzado, qué es la TRM (ADR 280). */
+export function htmlDelValor({ enMoneda: e, tipo, monto }, { nivel }) {
+  if (!e || (monto > 0 && !e.estimado)) return '';
+  const lineas = [];
+  if (e.vieja) lineas.push({ icono: 'sin-internet', html: esc(avisoDeTasaVieja(e.moneda)) });
+  if (!e.cot && !e.buscando && tipo === 'fijos') lineas.push({ icono: 'sin-internet', html: esc(avisoDeSinTasa(e.moneda)) });
+  const trm = queEsLaTrm(e.cot, nivel);
+  if (trm) lineas.push({ icono: 'info', html: trm });
+  return htmlLineas('', lineas);
+}
 
 /** Una ficha blanca de la tarjeta: abre su hoja. */
 export function htmlFicha(hoja, contenido, { nombre = '', flecha = true, contorno = false, accion = 'anotar-hoja' } = {}) {
@@ -170,9 +172,31 @@ export function htmlElegir({ primera, seguido, pocos, abono, aporte, ofrece }) {
 const _cambiar = tipo => (TIPOS[tipo].elegir ? '<button type="button" class="ano-tarjeta__cambiar" data-action="anotar-hoja" data-hoja="parte" aria-haspopup="dialog" aria-label="Cambiar dónde va">Cambiar</button>' : '');
 
 /** El valor: un botón que lo corrige o, si falta, el campo para escribirlo. */
-export const htmlValor = (monto, pregunta = '¿Cuánto fue?') => (monto > 0
-  ? `<button type="button" class="ano-valor" style="--n:${f(monto).length}" data-action="anotar-hoja" data-hoja="monto" aria-haspopup="dialog" aria-label="${esc(f(monto))}. Cambiar el valor">${esc(f(monto))}</button>`
+export const htmlValor = (monto, pregunta = '¿Cuánto fue?', hoja = 'monto') => (monto > 0
+  ? `<button type="button" class="ano-valor" style="--n:${f(monto).length}" data-action="anotar-hoja" data-hoja="${hoja}" aria-haspopup="dialog" aria-label="${esc(f(monto))}. Cambiar el valor">${esc(f(monto))}</button>`
   : `<div class="ano-falta"><label for="anotar-monto">${pregunta}</label><span class="ano-falta__campo"><span aria-hidden="true">$</span><input type="text" id="anotar-monto" inputmode="numeric" autocomplete="off" data-miles placeholder="0" /></span></div>`);
+
+/** La otra moneda, debajo de los pesos: de dónde salen (ADR 280). */
+export const htmlEnMoneda = (e, monto, nivel) => `<p class="moneda-linea">${icon('saldo')}<span>${esc(lineaDelCobro({ ...e, monto }, nivel))}</span></p>`;
+
+/** El valor de lo que se anota; si lo cobran en otra moneda, los pesos en grande y ella debajo. */
+export function htmlCuanto(a, { nivel }, pregunta) {
+  const e = a.enMoneda;
+  if (!e) return htmlValor(a.monto, pregunta);
+  const nuevo = a.tipo === 'fijos';
+  const valor = a.monto > 0 || !e.buscando
+    ? htmlValor(a.monto, nuevo ? '¿Cuánto te cobran en pesos?' : '¿Cuánto te cobraron en pesos?', nuevo ? 'moneda' : 'cobro')
+    : `<p class="ano-valor">${esc(textoEnMoneda(e.montoOriginal, e.moneda))}</p>`;
+  return `<div class="moneda-cuanto">${e.estimado ? '<p class="moneda-cerca">Cerca de</p>' : ''}${valor}${htmlEnMoneda(e, a.monto, nivel)}</div>`;
+}
+
+/** "Poner lo que cobró el banco". */
+export const htmlFichaDelCobro = ({ estimado }, accion) => htmlFicha('cobro', `${icon('edit')}<span>${estimado ? 'Poner' : 'Cambiar'} lo que cobró el banco</span>`, { flecha: false, accion });
+
+/** "En dólares" o, si es en pesos, "Me lo cobran en otra moneda". */
+export const htmlFichaDeLaMoneda = (moneda, accion) => (moneda
+  ? htmlFicha('moneda', `${icon('saldo')}<span>${esc(enQueMoneda(moneda))}</span>`, { accion })
+  : htmlFicha('moneda', `${icon('saldo')}<span>Me lo cobran en otra moneda</span>`, { flecha: false, contorno: true, accion }));
 
 export const htmlNombre = (nombre, vacio) => `<button type="button" class="ano-nombre" data-action="anotar-hoja" data-hoja="nombre" aria-haspopup="dialog" aria-label="${esc(nombre || vacio)}. Cambiar el nombre"><span>${esc(nombre || vacio)}</span></button>`;
 
@@ -202,6 +226,7 @@ function _fichas(a, d) {
       lista.push(htmlFichaDeLaCategoria(a, d));
     }
     if (!d.sinFactura) lista.push(htmlFicha(d.conFactura ? 'foto' : 'archivo', `${icon(d.conFactura ? 'check' : 'camara')}<span>${d.conFactura ? 'Con factura' : 'Factura'}</span>`, { flecha: false, contorno: true }));
+    if (a.enMoneda && a.monto > 0) lista.push(htmlFichaDelCobro(a.enMoneda));
   } else if (!a.personaId) {
     lista.push(htmlFicha('repite', `${icon('recurring')}<span>${d.repite.frecuencia ? esc(cadaCuanto(d.repite.frecuencia)) : 'Solo esta vez'}</span>`));
   }
@@ -216,7 +241,7 @@ export function htmlTarjeta(a, d) {
   return `
   <section class="ano-tarjeta" data-parte="${parteDe}" aria-label="${rotulo}">
     <div class="ano-tarjeta__cabeza">${a.personaId ? `<span class="parte-icono" aria-hidden="true">${icon('entra')}</span>` : _icono(a.tipo)}<span>${rotulo}</span>${_cambiar(a.tipo)}</div>
-    ${htmlValor(a.monto)}
+    ${htmlCuanto(a, d)}
     ${htmlNombre(a.nombre, a.tipo === 'gasto' ? 'Gasto sin nombre' : 'Ingreso sin nombre')}
     ${_fichas(a, d)}
   </section>`;
@@ -243,28 +268,29 @@ export function htmlVarios(lista, { cuentas, tarjetas, hoyISO }) {
   <ul class="ano-lista" role="list" data-parte="gast">${lista.map((a, i) => `
     <li><button type="button" class="ano-varios" data-action="anotar-abrir-uno" data-n="${i}">
       <span class="parte-icono" aria-hidden="true">${icon('gastos')}</span>
-      <span class="ano-varios__textos"><b>${esc(a.nombre || 'Gasto sin nombre')}</b><span>${esc([de(a), diaCorto(a.fecha, hoyISO).toLowerCase()].filter(Boolean).join(', '))}</span></span>
-      <b class="ano-varios__monto">${esc(!(a.monto > 0) && a.moneda ? textoEnMoneda(a.montoOriginal, a.moneda) : f(a.monto))}</b>${icon('chevron-right')}
+      <span class="ano-varios__textos"><b>${esc(a.nombre || 'Gasto sin nombre')}</b><span>${esc([a.enMoneda ? textoEnMoneda(a.montoOriginal, a.moneda) : '', de(a), diaCorto(a.fecha, hoyISO).toLowerCase()].filter(Boolean).join(', '))}</span></span>
+      <b class="ano-varios__monto">${esc(a.monto > 0 || !a.moneda ? `${a.enMoneda?.estimado ? 'Cerca de ' : ''}${f(a.monto)}` : 'Sin valor')}</b>${icon('chevron-right')}
     </button></li>`).join('')}
   </ul>
-  <p class="ano-suma"><span>Son ${lista.length} gastos</span><b>${esc(f(total))}</b></p>
-  ${lista.some(a => avisoDeMoneda(a)) ? htmlAviso('Hay un cobro en otra moneda', 'Tócalo y escribe cuánto te cobraron en pesos.') : ''}`;
+  <p class="ano-suma"><span>Son ${lista.length} gastos</span><b>${lista.some(a => a.enMoneda?.estimado) ? 'Cerca de ' : ''}${esc(f(total))}</b></p>
+  ${lista.some(a => a.moneda && !(a.monto > 0)) ? htmlAviso('Hay un cobro en otra moneda', 'Tócalo y escribe cuánto te cobraron en pesos.') : ''}`;
 }
 
 // ── LO QUE PASA SI SE GUARDA ─────────────────────────────────────
 
 /**
  * "Si lo guardas", de un gasto. Principiante solo ve la cuenta.
- * @param {{ nivel: string, ocultos: boolean, cuenta: object|null, limite: object|null, libre: number|null, promedio: object|null, cuotas: string }} d
+ * @param {{ nivel: string, ocultos: boolean, cuenta: object|null, limite: object|null, libre: number|null, promedio: object|null, cerca?: boolean }} d
+ *   `cerca`: el valor es un estimado.
  */
-export function htmlSiGuardasElGasto({ nivel, ocultos, cuenta, limite, libre, promedio }) {
+export function htmlSiGuardasElGasto({ nivel, ocultos, cuenta, limite, libre, promedio, cerca = false }) {
   const lineas = [];
   if (cuenta) {
     lineas.push({
       icono: 'cuentas',
       html: ocultos ? 'Tus saldos siguen ocultos.' : nivel === 'avanzado' && libre !== null
-        ? `${esc(cuenta.nombre)}: ${_saldo(cuenta.saldo)}. Libre: ${_saldo(libre)}.`
-        : `En ${esc(cuenta.nombre)} te quedan ${_saldo(cuenta.saldo)}.`,
+        ? `${esc(cuenta.nombre)}: ${cerca ? 'cerca de ' : ''}${_saldo(cuenta.saldo)}. Libre: ${_saldo(libre)}.`
+        : `En ${esc(cuenta.nombre)} ${cerca ? 'te quedarían cerca de' : 'te quedan'} ${_saldo(cuenta.saldo)}.`,
     });
   }
   if (nivel !== 'principiante' && limite) {
@@ -321,7 +347,7 @@ const _papel = ({ arriba, abajo, valor, extra = '' }) => `
     ${arriba}${abajo ? `<p class="ano-papel__fecha">${esc(abajo)}</p>` : ''}${valor}${extra}
   </div></div>`;
 
-const _filaPapel = (rotulo, valor) => `<p class="ano-papel__fila"><span>${rotulo}</span><b>${esc(valor)}</b></p>`;
+export const filaPapel = (rotulo, valor) => `<p class="ano-papel__fila"><span>${rotulo}</span><b>${esc(valor)}</b></p>`;
 
 /**
  * La factura leída, como un papel sobre el color de los gastos.
@@ -338,8 +364,8 @@ export function htmlFactura(a, d) {
       <button type="button" class="ini-boton" data-action="anotar-hoja" data-hoja="monto" aria-haspopup="dialog">Corregir el total</button>
     </div>` : htmlValor(a.monto);
   const mas = d.nivel === 'avanzado' ? [
-    ...(d.impuestos ?? []).map(i => _filaPapel(esc(i.nombre), f(i.valor))),
-    d.compra?.factura ? _filaPapel('Factura número', d.compra.factura) : '',
+    ...(d.impuestos ?? []).map(i => filaPapel(esc(i.nombre), f(i.valor))),
+    d.compra?.factura ? filaPapel('Factura número', d.compra.factura) : '',
   ].join('') : '';
   return `
   <section class="ano-tarjeta ano-tarjeta--papel" data-parte="gast" aria-label="${esc(d.rotulo)}">
@@ -352,8 +378,8 @@ export function htmlFactura(a, d) {
 /** La colilla de pago leída: un ingreso, con lo que se ganó y lo que se descontó. */
 export function htmlColilla(a, d) {
   const extra = [
-    d.colilla.ganaste ? _filaPapel('Ganaste', f(d.colilla.ganaste)) : '',
-    d.colilla.descuentos ? _filaPapel('Te descontaron', f(d.colilla.descuentos)) : '',
+    d.colilla.ganaste ? filaPapel('Ganaste', f(d.colilla.ganaste)) : '',
+    d.colilla.descuentos ? filaPapel('Te descontaron', f(d.colilla.descuentos)) : '',
   ].join('');
   return `
   <section class="ano-tarjeta ano-tarjeta--papel" data-parte="tesoreria" aria-label="Colilla leída">
@@ -394,7 +420,7 @@ export function htmlExtractoLeido({ extracto, ya, marcados, cuenta, cuentas, hoy
   ${viejos.length && n ? `<details class="ano-viejos"><summary>Ver ${viejos.length === 1 ? 'el que ya tenías' : `los ${viejos.length} que ya tenías`}</summary><ul role="list">${viejos.map(m => _filaMovimiento(m, false)).join('')}</ul></details>` : ''}`;
 }
 
-const _soloDia = iso => formateadorFecha('es-CO', { day: 'numeric', month: 'long' }).format(_fecha(iso));
+const _soloDia = iso => formateadorFecha('es-CO', { day: 'numeric', month: 'long' }).format(new Date(`${iso}T12:00:00`));
 
 // ── LAS HOJAS CHICAS ─────────────────────────────────────────────
 

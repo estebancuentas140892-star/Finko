@@ -4,6 +4,7 @@
  * Puro. Lo usan la lista, el detalle y "¿Qué anotamos?".
  */
 
+import { enQueMoneda } from '../../infra/cobro-textos.js';
 import { diasEntre } from './logic/fijos-mes.js';
 
 const _MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -78,6 +79,15 @@ export function puedenCambiar(fijos) {
   if (!fijos.length) return '';
   if (fijos.length > 2) return 'Algunos pueden cambiar.';
   return `${mayuscula(lista(fijos.map(c => conArticulo(nombreDelFijo(c)))))} ${fijos.length === 1 ? 'puede' : 'pueden'} cambiar.`;
+}
+
+/** "Incluye un estimado: Netflix se cobra en dólares." @param {object[]} fijos Los que se cobran en otra moneda. */
+export function incluyeEstimados(fijos) {
+  if (!fijos.length) return '';
+  const monedas = new Set(fijos.map(c => c.moneda));
+  const en = monedas.size === 1 ? enQueMoneda([...monedas][0]).toLowerCase() : 'en otra moneda';
+  if (fijos.length > 2) return `Incluye ${fijos.length} estimados: se cobran ${en}.`;
+  return `Incluye ${fijos.length === 1 ? 'un estimado' : 'dos estimados'}: ${lista(fijos.map(c => conArticulo(nombreDelFijo(c))))} se ${fijos.length === 1 ? 'cobra' : 'cobran'} ${en}.`;
 }
 
 /** Los meses en que toca, en palabras: "enero, marzo y mayo". */

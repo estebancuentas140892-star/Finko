@@ -21,8 +21,11 @@ import { save } from '../core/storage.js';
 import { TARJETA_PREFIJO } from '../core/constants.js';
 import { announce } from '../infra/a11y.js';
 import { listarAdjuntos } from '../infra/adjuntos.js';
+import { lineaDelCobro, pesosEstimados, valorDelDia } from '../infra/cobro-textos.js';
+import { actualizarCotizaciones, cotizacionDe, debeConsultarse } from '../infra/cotizaciones.js';
 import { ejemploQueToca } from '../infra/ejemplos.js';
 import { desdeMiles } from '../infra/miles.js';
+import { esFijoEnOtraMoneda } from '../infra/monedas.js';
 import { nivelActual, seOfreceLugar } from '../infra/nivel.js';
 import { montosOcultos } from '../infra/privacidad.js';
 import { parte } from '../infra/partes.js';
@@ -40,7 +43,7 @@ import { calcularPendiente } from '../dominio/personales/logic.js';
 import { anotarDelExtracto, guardarConElGasto, leerArchivo, leerMensaje, tarjetasConCupo } from '../dominio/documentos/index.js';
 import { cambiosDeCuando, proximoDespuesDe } from '../dominio/compromisos/logic/fijos-mes.js';
 import { empresaDicha } from '../dominio/documentos/apartado.js';
-import { bancoSinCuenta, cuentaDicha, entender, pareceMensaje, traeCodigo } from '../dominio/documentos/entender.js';
+import { bancoSinCuenta, cuentaDicha, entender, monedaDicha, pareceMensaje, pesosDelCobro, traeCodigo } from '../dominio/documentos/entender.js';
 import { pagoLeido } from '../dominio/documentos/pago-dicho.js';
 import { MAX_DICTADO } from '../dominio/documentos/dictado.js';
 import { MENSAJES_ERROR, porcentajeDeProgreso, textoDeProgreso } from '../dominio/documentos/view.js';
@@ -49,6 +52,7 @@ import { htmlCalendario, montarCalendario } from './calendario-finko.js';
 import { abrirMiniHoja, cerrarMiniHoja, htmlMiniHoja } from './mini-hoja.js';
 import { abrirModal, cerrarModal } from './modales.js';
 import { destinosAbono, destinosAporte } from './registrar.js';
+import { hojaCobro, hojaMoneda } from './en-moneda.js';
 import { htmlCuando } from './fijo-vista.js';
 import { noPreguntarMas } from './pasar-a-fijos.js';
 import { avisarPago } from './recibo-fijo.js';
@@ -134,7 +138,45 @@ function _pensar() {
   });
   // Se dijo un gasto más o uno menos: lo corregido ya no se sabe de cuál es.
   if (_e.corregido.length > deLoLeido.lista.length) _e.corregido = [];
-  return { pregunta: deLoLeido.pregunta, lista: deLoLeido.lista.map((a, i) => ({ ...a, ...(_e.corregido[i] ?? {}) })) };
+  return { pregunta: deLoLeido.pregunta, lista: deLoLeido.lista.map((a, i) => _enPesos({ ...a, ...(_e.corregido[i] ?? {}) })) };
+}
+
+/**
+ * Un cobro en otra moneda, con sus pesos: los que cobró el banco, si se
+ * saben, o los que da la tasa de ese día (ADR 280). "Ya pagué Netflix" toma
+ * la moneda de su fijo.
+ */
+function _enPesos(a) {
+  const c = a.tipo === 'pago-fijo' && !a.moneda ? fijoPorId(a.fijoId) : null;
+  const { moneda, montoOriginal } = esFijoEnOtraMoneda(c) ? c : a;
+  if (!moneda || !(montoOriginal > 0) || !['gasto', 'fijos', 'pago-fijo'].includes(a.tipo) || (a.tipo === 'fijos' && a.cuotas > 1)) return a;
+  const dia = valorDelDia(moneda, a.tipo === 'fijos' && !a.yaPago ? hoy() : a.fecha ?? hoy());
+  const enMoneda = { moneda, montoOriginal, ...dia, estimado: !(a.monto > 0) && Boolean(dia.cot), buscando: _buscando.has(moneda) };
+  return { ...a, moneda, montoOriginal, monto: a.monto > 0 ? a.monto : pesosEstimados(enMoneda), enMoneda };
+}
+
+/** Lo mismo, sin el estimado: así no pasa por lo que de verdad cobraron. */
+const _sinEstimado = a => ({ ...a, enMoneda: undefined, monto: a.enMoneda?.estimado ? null : a.monto });
+
+/** Las monedas que se están consultando y las que ya se consultaron desde que se abrió. */
+const _buscando = new Set();
+const _pedidas = new Set();
+
+/** La tasa que falta, sin frenar: cuando llega, se cuenta otra vez. */
+function _pedirTasas() {
+  if (_e.modo || _e.extracto || !(_e.base || _e.texto.trim())) return;
+  for (const { enMoneda } of _pensar().lista) {
+    const moneda = enMoneda?.moneda;
+    if (!moneda || _pedidas.has(moneda) || !debeConsultarse(cotizacionDe(moneda))) continue;
+    _pedidas.add(moneda);
+    _buscando.add(moneda);
+    actualizarCotizaciones([moneda]).finally(() => {
+      _buscando.delete(moneda);
+      if (_overlay().hasAttribute('data-open') && document.activeElement?.id !== 'anotar-monto') _pintar();
+      // Quiso guardar mientras se buscaba: si no se supo la tasa, sigue escribir los pesos.
+      if (_e.quisoGuardar) { _e.quisoGuardar = false; _el('anotar-monto')?.focus(); }
+    });
+  }
 }
 
 /** Lo que se está mirando: el único, o el que se abrió de varios. */
@@ -286,12 +328,15 @@ function _pantallaDelGasto(a, d) {
     };
   }
   const dudoso = deLaFoto && _e.leido.propuesta?.revisarMonto === true && !_e.corregido[0]?.monto;
-  const tarjeta = deLaFoto ? vista.htmlFactura(a, {
+  // La que está en otra moneda va como un gasto contado: los pesos son un cálculo, no lo que dice el papel.
+  const enPapel = deLaFoto && !a.enMoneda;
+  const tarjeta = enPapel ? vista.htmlFactura(a, {
     ...d, compra, dudoso, rotulo: _e.leido.interpretacion?.numero ? 'Factura leída' : 'Recibo leído', impuestos: _e.leido.interpretacion?.impuestos, esPdf: _esPdf(_e.adjunto?.archivo),
   }) : vista.htmlTarjeta(a, { ...d, conFactura });
   return {
-    titulo: deLaFoto ? 'La factura' : 'Tu gasto', cuerpo: `${tarjeta}<div id="anotar-cada">${_preguntaCadaMes(a)}</div><div id="anotar-si">${_siSeGuarda(a, d)}</div>`, pie: _pieDelGasto(a, dudoso),
-    decir: a.monto > 0 ? `${a.nombre || 'Gasto sin nombre'}, ${f(a.monto)}.` : `${a.nombre || 'Un gasto'}. Falta cuánto fue.`,
+    ...(deLaFoto && !enPapel ? { arriba: fijo.htmlFacturaLeida(_e.leido, d.hoyISO, _esPdf(_e.adjunto?.archivo)) } : {}),
+    titulo: enPapel ? 'La factura' : 'Tu gasto', cuerpo: `${tarjeta}<div id="anotar-cada">${_preguntaCadaMes(a)}</div><div id="anotar-si">${_siSeGuarda(a, d)}</div>`, pie: _pieDelGasto(a, dudoso),
+    decir: a.monto > 0 ? `${a.nombre || 'Gasto sin nombre'}, ${a.enMoneda?.estimado ? 'cerca de ' : ''}${f(a.monto)}.` : `${a.nombre || 'Un gasto'}. Falta cuánto fue.`,
   };
 }
 
@@ -311,11 +356,11 @@ function _preguntaCadaMes(a) {
 function _ponerCadaMes(valor) {
   if (valor === _e.cadaMes) return;
   if (valor === 'si') {
-    const a = _actual();
+    const a = _sinEstimado(_actual());
     const antes = { tipo: _e.tipo, firme: _e.firme, base: _e.base, corregido: _e.corregido };
     _ponerTipo('fijos');
     Object.assign(_e, { cadaMes: 'si', antes });
-    _corregir({ yaPago: true, monto: a.monto, nombre: a.nombre, fecha: a.fecha, cuentaId: a.cuentaId, bancoNuevo: a.bancoNuevo, frecuencia: 'Mensual', diaPago: Number(a.fecha.slice(8)) });
+    _corregir({ yaPago: true, monto: a.monto, moneda: a.moneda, montoOriginal: a.montoOriginal, nombre: a.nombre, fecha: a.fecha, cuentaId: a.cuentaId, bancoNuevo: a.bancoNuevo, frecuencia: 'Mensual', diaPago: Number(a.fecha.slice(8)) });
   } else Object.assign(_e, _e.antes ?? {}, { cadaMes: 'no', antes: null });
   _pintar({ decir: 'ya' });
   _overlay().querySelector(`[data-action="anotar-cada-mes"][data-valor="${valor}"]`)?.focus({ preventScroll: true });
@@ -334,7 +379,7 @@ function _siSeGuarda(a, d = _contexto()) {
   if (a.tipo === 'fijos') return fijo.siSeGuardaElNuevo(a, d);
   const problema = datos.problemaDelGasto(a, { cuentas: d.cuentas, gastos: S.gastos ?? [], repetidoVisto: _e.repetidoVisto });
   if (problema?.tipo === 'monto') {
-    return _e.leido ? vista.htmlLineas('', [{ icono: 'info', html: 'Finko no encontró el total. Escríbelo y listo.' }]) : '';
+    return _e.leido && !a.enMoneda ? vista.htmlLineas('', [{ icono: 'info', html: 'Finko no encontró el total. Escríbelo y listo.' }]) : '';
   }
   if (problema?.tipo === 'alcanza') {
     const tiene = d.ocultos ? '' : ` tienes ${f(Math.max(0, problema.cuenta.saldo))}`;
@@ -350,19 +395,19 @@ function _siSeGuarda(a, d = _contexto()) {
     lineas.push({ icono: 'alert', aviso: true, html: `${_e.leido.lectura.sinIa === 'sin-red' ? 'Se leyó sin internet, y así' : 'La leyó tu celular, y así'} Finko se equivoca más. Mira que el total sea el de tu factura.` });
   }
   if (a.partes) lineas.push({ icono: 'cuentas', html: a.partes.map(p => `${esc(d.cuentas.find(c => c.id === p.cuentaId)?.nombre)} pone <b>${esc(f(p.monto))}</b>`).join(' y ') + '.' });
-  const antes = vista.htmlLineas('', lineas);
+  const antes = vista.htmlDelValor(a, d) + vista.htmlLineas('', lineas);
   const cambio = _e.leido?.propuesta?.cambio;
   const productos = _e.leido?.interpretacion?.productos ?? [];
   return antes + vista.htmlSiGuardasElGasto({
     nivel: d.nivel, ocultos: d.ocultos,
-    cuenta: a.partes ? null : datos.quedaEnLaCuenta(a, d.cuentas),
+    cuenta: a.partes ? null : datos.quedaEnLaCuenta(a, d.cuentas), cerca: a.enMoneda?.estimado,
     limite: datos.limiteDelGasto(a, { presupuestos: S.presupuestos, gastos: S.gastos, hoyISO: d.hoyISO }),
     libre: d.nivel === 'avanzado' && !datos.esTarjeta(a.cuentaId) ? datos.dineroConEsto(-a.monto, { ...S, hoyISO: d.hoyISO }).despues?.libre ?? null : null,
     promedio: d.nivel === 'avanzado' ? datos.promedioDiario(a, S.gastos, d.hoyISO) : null,
   })
   + (cambio && d.cuentas.length > 1 && d.nivel !== 'principiante' ? `<label class="ano-casilla"><input type="checkbox" id="anotar-cambio"${_e.cambio ? ' checked' : ''} /><span>El cambio, ${esc(f(cambio))}, quedó en otra cuenta</span></label>` : '')
   + (productos.length > 1 ? vista.enlace({ texto: `Ver las ${productos.length} cosas que compraste`, accion: 'anotar-hoja', datos: { hoja: 'compraste' } }) : '')
-  + (d.nivel !== 'principiante' && !_e.leido ? vista.enlace({ texto: 'Ver todos los datos', accion: 'anotar-formulario', extra: ' data-escaner-a-mano' }) : '');
+  + (d.nivel !== 'principiante' && !_e.leido && !a.enMoneda ? vista.enlace({ texto: 'Ver todos los datos', accion: 'anotar-formulario', extra: ' data-escaner-a-mano' }) : '');
 }
 
 /** Los botones de abajo de lo que se guarda aquí mismo. */
@@ -474,6 +519,7 @@ const _htmlPie = pie => pie.map(b => b.html ?? (b.enlace ? vista.enlace(b) : vis
  */
 function _pintar({ decir = '', arriba = false } = {}) {
   clearTimeout(_pintarLuego);
+  _pedirTasas();
   const p = _pantalla();
   _el('anotar-titulo').textContent = p.titulo;
   _el('anotar-caja').hidden = !p.caja;
@@ -524,6 +570,7 @@ export function abrirAnotar({ tipo = '', hoja = '', voz = false, texto = '', fij
   _registrar();
   _cerrarHoja();
   _e = estado ?? { ..._nuevo(), tipo, texto, fijoId };
+  _pedidas.clear();
   _caja().value = _e.texto;
   _el('anotar-caja-pie').dataset.hay = '';
   _caja().placeholder = ejemploQueToca(`anotar-${tipo || 'todo'}`, TIPOS[tipo || 'gasto'].ejemplos);
@@ -659,9 +706,9 @@ async function _leerMensaje(texto) {
   const { interpretacion, propuesta, ingreso } = await leerMensaje(limpio);
   if (mio !== _e || !_overlay().hasAttribute('data-open')) return;
   _e.mensaje.de = interpretacion.banco?.valor ?? interpretacion.establecimiento?.valor ?? '';
-  // En dólares o euros no hay propuesta: queda el pago, sin su valor en pesos.
+  // En dólares o euros no hay propuesta: queda el pago, con lo que cobraron en pesos si el mensaje lo dice.
   const enOtra = !propuesta && !ingreso && interpretacion.total && interpretacion.moneda && interpretacion.moneda !== 'COP' && interpretacion.sentido !== 'entra'
-    ? { nota: interpretacion.establecimiento?.valor ?? '', monto: null, fecha: interpretacion.fecha?.valor } : null;
+    ? { nota: interpretacion.establecimiento?.valor ?? '', monto: pesosDelCobro(limpio), fecha: interpretacion.fecha?.valor } : null;
   const p = propuesta ?? ingreso ?? enOtra;
   if (interpretacion.aviso === 'rechazado') Object.assign(_e, { modo: 'sin-pago', fallo: 'rechazado' });
   else if (!p && traeCodigo(limpio)) {
@@ -675,7 +722,7 @@ async function _leerMensaje(texto) {
     _e.base = {
       ...pago, marca: pago?.marca ?? null,
       tipo: pago ? 'pago-fijo' : propuesta || enOtra ? 'gasto' : 'ingreso', monto: p.monto,
-      ...(enOtra ? { moneda: interpretacion.moneda, montoOriginal: interpretacion.total.valor } : {}), nombre, fecha: p.fecha ?? hoy(), categoria,
+      ...(enOtra ? { moneda: interpretacion.moneda, montoOriginal: monedaDicha(limpio)?.valor ?? interpretacion.total.valor } : {}), nombre, fecha: p.fecha ?? hoy(), categoria,
       ...datos.detalleDe(p.nota, categoria),
       cuentaId: p.cuentaId ?? cuentaDicha(limpio, _cuentas()) ?? (pago ? null : datos.cuentaDeSiempre(_cuentas(), S.gastos, categoria)),
       bancoNuevo: p.cuentaId ? null : bancoSinCuenta(_e.mensaje.de ? `con ${_e.mensaje.de}` : limpio, _cuentas()),
@@ -766,8 +813,9 @@ function _tomarLoLeido(leido) {
   }
   if (!i?.total && !i?.establecimiento && !i?.productos?.length) { Object.assign(_e, { modo: 'fallo-archivo', fallo: 'no-se-lee', leido: null, adjunto: null }); return; }
   const nombre = p?.nota || p?.compra?.negocio || i.establecimiento?.valor || '';
-  const monto = p?.monto ?? null;
-  const otra = !p && i.moneda && i.moneda !== 'COP' ? { moneda: i.moneda, montoOriginal: i.total?.valor } : {};
+  const enOtra = !p && i.moneda && i.moneda !== 'COP' && i.total;
+  const monto = p?.monto ?? (enOtra ? pesosDelCobro(leido.lectura?.texto, { rotulados: true }) : null);
+  const otra = enOtra ? { moneda: i.moneda, montoOriginal: i.total.valor } : {};
   const pago = leido.servicios.length > 1 ? { fijoId: null, cuales: [] } : _e.fijoId ? { fijoId: _e.fijoId } : _pagoDeLoLeido({ empresa: nuevoFijo, nombre, monto, dePago: _e.tipo === 'pago-fijo' });
   if (pago) { _e.base = { tipo: 'pago-fijo', ...pago, ...otra, nombre, monto, fecha: hoy() }; return; }
   const categoria = datos.categoriaDeSiempre(S.gastos, nombre) ?? p?.categoria ?? null;
@@ -815,6 +863,14 @@ const HOJAS = {
   },
   repite: () => ({ titulo: '¿Cada cuánto llega?', cuerpo: vista.htmlHojaRepite({ elegida: _repite(_actual()).frecuencia, frecuencia: _repite(_actual()).frecuencia }) }),
   cuotas: () => ({ titulo: '¿A cuántas cuotas?', cuerpo: vista.htmlHojaCuotas(Number(_actual()?.cuotas) || 1) }),
+  cobro: () => _hojaDelCobro(),
+  moneda: () => {
+    const { moneda, montoOriginal, monto } = _actual();
+    return hojaMoneda({
+      moneda, montoOriginal, monto,
+      alListo: (r) => { _cerrarHoja(); _corregir({ moneda: r.moneda, montoOriginal: r.montoOriginal ?? null, monto: r.monto ?? null }); _pintar({ decir: 'ya' }); _enfocar('moneda'); },
+    });
+  },
   monto: () => ({ titulo: '¿Cuánto fue?', cuerpo: vista.htmlHojaDato({ campo: 'monto', rotulo: 'Valor', valor: _valorALaVista() }), pie: _LISTO }),
   nombre: () => ({ titulo: _actual()?.tipo === 'fijos' ? '¿Cómo se llama?' : '¿Qué fue?', cuerpo: vista.htmlHojaDato({ campo: 'nombre', rotulo: 'Nombre', valor: _actual()?.nombre }), pie: _LISTO }),
   saldo: () => {
@@ -849,6 +905,15 @@ const HOJAS = {
     return { titulo: 'Lo que compraste', cuerpo: vista.htmlHojaCompraste({ productos, suma: productos.reduce((s, p) => s + p.valor, 0), total: _actual().monto }), pie: '<button type="button" class="ini-boton ini-boton--dinero" data-mini-cerrar>Listo</button>' };
   },
 };
+
+/** "¿Cuánto te cobraron?". Al pagar un fijo se pregunta antes de guardar: `alListo` lo guarda. */
+function _hojaDelCobro({ texto, alListo } = {}) {
+  const { enMoneda, monto } = _actual();
+  return hojaCobro({
+    ...enMoneda, monto: enMoneda.estimado ? null : monto, texto,
+    alListo: (valor) => { _cerrarHoja(); _corregir({ monto: valor }); if (alListo) { alListo(); return; } _pintar({ decir: 'ya' }); _enfocar('cobro'); },
+  });
+}
 
 const _mini = () => _el('anotar-mini').firstElementChild;
 const _htmlCuando = () => htmlCuando(_cuando, { hoyISO: hoy(), compra: _cuando.compra, accion: 'anotar-cuando' });
@@ -903,7 +968,7 @@ const _enfocar = hoja => (_overlay().querySelector(`[data-hoja="${hoja}"]:not(.m
 
 /** "¿Dónde va?": con una frase se vuelve a leer; de un mensaje o una foto queda el valor y el nombre. */
 function _ponerTipo(tipo) {
-  const a = _actual();
+  const a = _sinEstimado(_actual());
   Object.assign(_e, { cadaMes: '', antes: null });
   _e.uno = null;
   if (_e.base) {
@@ -911,11 +976,12 @@ function _ponerTipo(tipo) {
     // Lo leído de una factura trae el día con el nombre de su campo.
     if (nuevoFijo) nuevoFijo.diaPago = nuevoFijo['dia-pago'] ?? undefined;
     const [otra] = entender({ texto: `${a.nombre} ${a.monto ?? ''}`, tipo, hoy: hoy(), cuentas: _cuentas() }).lista;
-    _e.base = { ...otra, ...nuevoFijo, tipo, monto: a.monto, nombre: a.nombre, fecha: tipo === 'ingreso' || tipo === 'gasto' ? a.fecha : otra.fecha, cuentaId: a.cuentaId };
+    _e.base = { ...otra, ...nuevoFijo, tipo, monto: a.monto, moneda: a.moneda, montoOriginal: a.montoOriginal, nombre: a.nombre, fecha: tipo === 'ingreso' || tipo === 'gasto' ? a.fecha : otra.fecha, cuentaId: a.cuentaId };
     _e.corregido = [];
   } else {
     Object.assign(_e, { tipo, firme: true });
-    _e.corregido = _e.corregido[0]?.monto ? [{ monto: _e.corregido[0].monto }] : [];
+    const { monto, moneda, montoOriginal } = _e.corregido[0] ?? {};
+    _e.corregido = monto || moneda ? [{ monto, ...(moneda ? { moneda, montoOriginal } : {}) }] : [];
   }
   // Se estaba pagando: el fijo nuevo queda pagado de una vez.
   if (tipo === 'fijos' && (a.tipo === 'pago-fijo' || _e.base)) _corregir({ yaPago: true });
@@ -951,7 +1017,7 @@ function _datosDelGasto(a) {
   const negocio = compra.negocio ?? '';
   return {
     monto: a.monto, categoria: a.categoria ?? 'Otros', subcategoriaId: a.subcategoriaId ?? '', caracter: a.caracter ?? '', fecha: a.fecha,
-    cuentaId: a.cuentaId ?? '', cuotas: a.cuotas ?? '',
+    cuentaId: a.cuentaId ?? '', cuotas: a.cuotas ?? '', enMoneda: a.enMoneda,
     // ADR 263: si el nombre es el del negocio, no se repite como nota.
     nota: a.nombre === negocio ? '' : a.nombre,
     compraNegocio: negocio, compraHora: compra.hora, compraPagaste: compra.pagaste, compraFactura: compra.factura, compraNit: compra.nit,
@@ -963,7 +1029,10 @@ function _guardar() {
   const a = lista[0];
   if (!a) return;
   if (lista.length > 1) { _guardarVarios(lista); return; }
-  if (!(_valorALaVista() > 0)) {
+  // Un fijo nuevo en otra moneda se guarda sin sus pesos: se calculan cuando se sepa la tasa.
+  const sinTasa = a.tipo === 'fijos' && a.enMoneda && !a.yaPago;
+  if (!(_valorALaVista() > 0) && !sinTasa) {
+    if (a.enMoneda?.buscando) { _e.quisoGuardar = true; announce(lineaDelCobro(a.enMoneda, nivelActual())); return; }
     (_el('anotar-monto') ?? _overlay().querySelector('[data-hoja="monto"]'))?.focus();
     announce('Escribe cuánto fue.', 'assertive');
     return;
@@ -991,6 +1060,8 @@ function _guardarGasto(a) {
 const _guardarFactura = () => (_e.adjunto ? guardarConElGasto(_e.adjunto) : null);
 
 function _guardarPago(a) {
+  // Sale lo que de verdad cobraron: con un estimado, se pregunta (ADR 280 D4).
+  if (a.enMoneda?.estimado) { _abrirHoja('cobro', null, _hojaDelCobro({ texto: 'Ya lo pagué', alListo: () => _guardarPago(_actual()) })); return; }
   const r = fijo.guardarElPago(a, _contexto(), _guardarFactura);
   if (r.falta) { _abrirHoja(r.falta); return; }
   cerrarModal(_overlay());
@@ -1032,7 +1103,7 @@ function _ponerReparto(r, foco = '') {
 
 /** Una compra a cuotas con tarjeta: el gasto entero, en la tarjeta (ADR 051). */
 function _compraConTarjeta() {
-  const a = _actual();
+  const a = _sinEstimado(_actual());
   const [tarjeta] = tarjetasConCupo();
   if (!tarjeta) { _irA('comp-nueva-deuda-con-datos', { tipo: 'deuda-entidad', nombre: a.nombre, categoria: 'Tarjeta de crédito', saldo: (a.monto ?? 0) * a.cuotas, cuota: a.monto, cuotas: a.cuotas }); return; }
   _ponerTipo('gasto');
@@ -1124,7 +1195,7 @@ function _quitarFoto() {
   const antes = { adjunto: _e.adjunto, foto: _foto };
   _e.adjunto = null;
   _foto = '';
-  if (_e.leido) { _e.base = { ..._actual() }; _e.leido = null; _e.corregido = []; }
+  if (_e.leido) { _e.base = _sinEstimado(_actual()); _e.leido = null; _e.corregido = []; }
   _pintar();
   _enfocar('archivo');
   mostrarToast({ titulo: 'Quitaste la factura', detalle: `El ${_deUnFijo() ? 'pago' : 'gasto'} sigue igual.`, accion: { texto: 'Deshacer', alTocar: () => { _e.adjunto = antes.adjunto; _pintar(); } } });

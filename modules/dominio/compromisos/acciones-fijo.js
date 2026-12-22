@@ -10,7 +10,9 @@ import { save } from '../../core/storage.js';
 import { cuentaHabitualDe } from '../../infra/cuenta-helper.js';
 import { editar, eliminar, guardar } from '../../infra/crud.js';
 import { aplicarDeshacer, planDeshacer } from '../../infra/deshacer.js';
+import { cobroDelFijo, fijoEnMoneda } from '../../infra/cobro-textos.js';
 import { dineroDeInicio } from '../../infra/inicio.js';
+import { cambioDelCobro, redondearEnMoneda } from '../../infra/monedas.js';
 import { anotarPagadoPorFuera, aplicarPagosCompromisos } from '../../infra/pago-compromiso.js';
 import { updSaldo } from '../../infra/render.js';
 import { situacionDelFijo } from '../../infra/vencimientos.js';
@@ -45,12 +47,12 @@ export const fondoDelPago = monto => fondoQueUsa(monto, dineroDeHoy());
  * queda en lo que suele llegar; lo mismo hace `valorNuevo` (el de su factura)
  * en los demás (ADR 257).
  *
- * @param {{ id: string, monto: number, cuentaId: string|null, fecha?: string, adjuntoId?: string|null, veces?: number, valorNuevo?: boolean }} d
- *   `cuentaId` null: lo pagó con una cuenta que no está en Finko, y ninguna cambia.
+ * @param {{ id: string, monto: number, cuentaId: string|null, fecha?: string, adjuntoId?: string|null, veces?: number, valorNuevo?: boolean, enMoneda?: import('../../infra/cobro-textos.js').EnMoneda|null }} d
+ *   `enMoneda`: lo que cobraron en otra moneda; si no se dice, lo de siempre de ese fijo. `cuentaId` null: lo pagó con una cuenta que no está en Finko, y ninguna cambia.
  *   `veces`: cuántos vencimientos cubre.
  * @returns {{ ok: true, gastoId: string, deshacer: () => void } | { ok: false, falta: number }} `falta`: lo que no alcanza en esa cuenta.
  */
-export function pagarFijo({ id, monto, cuentaId, fecha = hoy(), adjuntoId = null, veces = 1, valorNuevo = false }) {
+export function pagarFijo({ id, monto, cuentaId, fecha = hoy(), adjuntoId = null, veces = 1, valorNuevo = false, enMoneda = null }) {
   const c = fijoPorId(id);
   const cuenta = _activas().find(x => x.id === cuentaId);
   if (cuentaId && !((Number(cuenta?.saldo) || 0) >= monto)) return { ok: false, falta: monto - (Number(cuenta?.saldo) || 0) };
@@ -62,10 +64,19 @@ export function pagarFijo({ id, monto, cuentaId, fecha = hoy(), adjuntoId = null
   } else {
     gastoId = anotarPagadoPorFuera(c, fecha, { monto, adjuntoId, periodos: veces });
   }
+  // ADR 280 D4: sale lo que cobró el banco; la tasa es la de ese día, y el fijo sigue con la suya.
+  const cobro = enMoneda ?? _loDeSiempre(c, veces);
+  if (cobro) editar('gastos', gastoId, cambioDelCobro(cobro));
   if (cambiaElValor(c)) editar('compromisos', id, { monto: promedioDePagos(pagosHechos(c, S.gastos)), valorDe: null });
   else if (valorNuevo) editar('compromisos', id, { monto });
   updSaldo();
   return { ok: true, gastoId, deshacer: () => { deshacerPago(gastoId, antes); } };
+}
+
+/** Lo que cobran cada vez en otra moneda, por los vencimientos que se pagan; null si es en pesos. */
+function _loDeSiempre(c, veces) {
+  const cobro = cobroDelFijo(c);
+  return cobro && { ...cobro, montoOriginal: redondearEnMoneda(cobro.montoOriginal * veces, cobro.moneda) };
 }
 
 /**
@@ -81,6 +92,8 @@ export function deshacerPago(gastoId, fijoDeAntes = null) {
   updSaldo();
   return true;
 }
+
+const _DEL_CAMBIO = ['moneda', 'montoOriginal', 'tasaCambio', 'tasaFecha', 'tasaFuente', 'tasaIndirecta', 'montoEstimado', 'cobroEstimado', 'periodo'];
 
 /**
  * Corrige un pago ya hecho: cuánto fue, con qué o su factura. Si la cuenta no
@@ -98,11 +111,17 @@ export function corregirPago(gastoId, cambios) {
   }
   // De una factura con varios servicios: sigue siendo de ella, y lo que trae vale mientras sume el pago.
   const { cobro, servicios } = g;
-  const conSuCobro = (r, monto) => { if (cobro) editar('gastos', r.gastoId, { cobro, ...(servicios && monto === de.monto ? { servicios } : {}) }); return r; };
+  // Lo que se cobró en otra moneda, con la tasa de ese día, no cambia (ADR 280 D5).
+  const enSuMoneda = Object.fromEntries(_DEL_CAMBIO.map(k => [k, g[k] ?? null]));
+  const conSuCobro = (r, monto, corregido = false) => {
+    if (g.moneda || S.gastos.find(x => x.id === r.gastoId).moneda) editar('gastos', r.gastoId, { ...enSuMoneda, ...(corregido ? { cobroEstimado: null } : {}) });
+    if (cobro) editar('gastos', r.gastoId, { cobro, ...(servicios && monto === de.monto ? { servicios } : {}) });
+    return r;
+  };
   const de = { id: g.compromisoId, monto: Number(g.monto), cuentaId: g.cuentaId ?? null, fecha: g.fecha, adjuntoId: g.adjuntoId ?? null, veces: g.periodos ?? 1 };
   deshacerPago(gastoId);
   const r = pagarFijo({ ...de, ...cambios });
-  if (r.ok) return conSuCobro(r, cambios.monto ?? de.monto);
+  if (r.ok) return conSuCobro(r, cambios.monto ?? de.monto, 'monto' in cambios);
   return { ...r, gastoId: conSuCobro(pagarFijo(de), de.monto).gastoId };
 }
 
@@ -154,10 +173,11 @@ export function borrarFijo(id) {
 /**
  * Crea un fijo con lo que se contó. El primero es su próximo día de pago.
  * @param {{ nombre: string, monto: number, frecuencia?: string|null, diaPago: number, categoria?: string|null, marca?: string|null,
- *   cuentaId?: string|null, cuotasTotal?: number|null, fechaInicio?: string|null, automatico?: boolean, montoVariable?: boolean }} d
+ *   cuentaId?: string|null, cuotasTotal?: number|null, fechaInicio?: string|null, automatico?: boolean, montoVariable?: boolean,
+ *   enMoneda?: import('../../infra/cobro-textos.js').EnMoneda|null }} d `enMoneda`: lo cobran en otra moneda y `monto` son sus pesos.
  * @returns {{ id: string, deshacer: () => void }}
  */
-export function crearFijo({ nombre, monto, frecuencia, diaPago, categoria = null, marca = null, cuentaId = null, cuotasTotal = null, fechaInicio = null, automatico, montoVariable }) {
+export function crearFijo({ nombre, monto, frecuencia, diaPago, categoria = null, marca = null, cuentaId = null, cuotasTotal = null, fechaInicio = null, automatico, montoVariable, enMoneda = null }) {
   const propias = (S.categoriasPersonalizadas ?? []).filter(c => c.seccion === 'fijo');
   const c = {
     ...normalizarCompromiso({
@@ -170,6 +190,7 @@ export function crearFijo({ nombre, monto, frecuencia, diaPago, categoria = null
   if (nombre && !c.marcaId) Object.assign(c, { descripcion: nombre, nota: '' });
   if (montoVariable !== undefined) c.montoVariable = montoVariable;
   if (cuotasTotal > 0) c.cuotasTotal = cuotasTotal;
+  if (enMoneda) Object.assign(c, fijoEnMoneda({ ...enMoneda, monto }));
   const { id } = guardar('compromisos', c);
   if (cuotasTotal > 0) editar('compromisos', id, { fechaFin: _ultimaCuota(fijoPorId(id), cuotasTotal) });
   updSaldo();
@@ -207,7 +228,7 @@ export function elQueCubre(fecha, { frecuencia, diaPago, semana }) {
  * Un gasto del día a día pasa a ser el pago de un fijo: de uno que ya existe
  * (`fijoId`) o de uno nuevo. El dinero no se mueve: ya salió de la cuenta.
  * @param {string} gastoId
- * @param {{ fijoId?: string|null, nombre: string, monto: number, frecuencia: string, diaPago: number, semana?: number, categoria?: string|null, marca?: string|null }} d
+ * @param {{ fijoId?: string|null, nombre: string, monto: number, frecuencia: string, diaPago: number, semana?: number, categoria?: string|null, marca?: string|null, enMoneda?: object|null }} d
  * @returns {{ id: string, deshacer: () => void }}
  */
 export function pasarGastoAFijo(gastoId, d) {
@@ -236,7 +257,7 @@ export function pasarGastoAFijo(gastoId, d) {
 /** ¿Este fijo se puede devolver a Día a día? Solo si tiene un único pago: con más, ya se repitió. */
 export function eraSoloEstaVez(c) {
   const pagos = pagosHechos(c, S.gastos ?? []);
-  return !c.cuotasTotal && !c.moneda && !losDentroDe(c.id).length && pagos.length === 1 && pagos[0].partes === 1 && pagos[0].veces === 1;
+  return !c.cuotasTotal && !losDentroDe(c.id).length && pagos.length === 1 && pagos[0].partes === 1 && pagos[0].veces === 1;
 }
 
 /**

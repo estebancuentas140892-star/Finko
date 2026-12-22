@@ -4,6 +4,7 @@
  */
 
 import { CATEGORIAS_GASTO_USUARIO, SUBCATEGORIAS_GASTO, TARJETA_PREFIJO, iconoDeCategoriaGasto } from '../../core/constants.js';
+import { cambioDelCobro } from '../../infra/monedas.js';
 import { hijoPorId } from '../../infra/taxonomia.js';
 import { f } from '../../infra/utils.js';
 import { desdeMiles } from '../../infra/miles.js';
@@ -803,6 +804,7 @@ export function normalizarGasto(datos) {
       ? datos.caracter : null,
   };
   if (datos.descripcion?.trim()) base.descripcion = datos.descripcion.trim();
+  if (datos.enMoneda) Object.assign(base, cambioDelCobro(datos.enMoneda));
   const compra = compraDelGasto(datos, base.monto);
   if (compra) base.compra = compra;
   return base;
