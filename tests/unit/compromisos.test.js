@@ -3256,14 +3256,14 @@ describe('renderListaCompromisos() - teja de marca en el ícono', () => {
 
   it('una deuda que nombra una marca sin glifo muestra sus iniciales sobre su color', () => {
     // Con BR.3 completo, todo banco/billetera real del catálogo ya tiene
-    // glifo propio; YouTube Music (MARCAS) sigue sin símbolo y ejemplifica el
+    // glifo propio; Roblox (MARCAS) sigue sin símbolo y ejemplifica el
     // fallback de iniciales.
-    S.compromisos = [deudaBase({ descripcion: 'Suscripción YouTube Music' })];
+    S.compromisos = [deudaBase({ descripcion: 'Suscripción Roblox' })];
     renderListaCompromisos();
     const teja = document.querySelector('.deuda-card__icon .bank-avatar');
     expect(teja).not.toBeNull();
-    expect(teja.textContent).toBe('YM');
-    expect(teja.getAttribute('style')).toContain('background:#EB0000');
+    expect(teja.textContent).toBe('RB');
+    expect(teja.getAttribute('style')).toContain('background:#1B1B1B');
   });
 
   it('sin marca reconocida en el nombre, conserva el ícono genérico del tipo', () => {
@@ -5866,8 +5866,8 @@ describe('renderFormGastoFijo() - selector de plataforma (SUS.1a)', () => {
   });
 
   it('una plataforma sin glifo muestra sus iniciales', () => {
-    const chip = montar().querySelector('[data-plataforma-grupo="Streaming"] .chip-cat:has([value="youtubemusic"])');
-    expect(chip.querySelector('.bank-avatar').textContent.trim()).toBe('YM');
+    const chip = montar().querySelector('[data-plataforma-grupo="Suscripciones"] .chip-cat:has([value="roblox"])');
+    expect(chip.querySelector('.bank-avatar').textContent.trim()).toBe('RB');
   });
 
   it('GF.2 (ADR 177 D3): la empresa es su propia pregunta, opcional, del paso "Qué es" y sin fila propia', () => {

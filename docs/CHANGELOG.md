@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(marcas): MK.6, trece empresas con su logo · 2026-12-22
+
+[ADR 281](DECISIONS/281-el-logo-de-la-empresa.md) D4 y [027](DECISIONS/027-logos-de-marca-a-color-excepcion-monocromo.md); ficha [`contexto/sistema-visual.md`](contexto/sistema-visual.md). SW v1052.
+
+- EPM, ETB, DirecTV, Starlink, Móvil Éxito, Virgin Mobile, Kalley Móvil, Microsoft 365, McAfee, ViX, Win+ Fútbol, YouTube Music y Amazon Music dejan las iniciales. HBO Max pasa al logo completo.
+- Con logos largos va solo el símbolo (DirecTV, McAfee, Microsoft, Starlink) o la palabra que se lee en pequeño (éxito).
+- Win+ Fútbol llegó como imagen: se calcó de ella. Virgin Mobile se calcó de su vector, que pesaba 119 KB.
+- WOM sigue por fuera del catálogo (ADR 172 D1).
+
 ### refactor(ui): REG.3, contar algo es del botón Registrar · 2026-12-22
 
 [ADR 282](DECISIONS/282-registrar-es-la-puerta-para-contar.md). SW v1051. Solo el teléfono.

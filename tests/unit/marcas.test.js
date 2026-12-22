@@ -236,6 +236,11 @@ describe('MARCAS - tags y nombres (SUS.1a)', () => {
       rappi: '#f04e46', tigo: '#27348b', xbox: '#0f7c10',
       applemusic: '#fa243c', appletv: '#000000', deezer: '#ffffff', paramountplus: '#0064ff',
       spotify: '#1ed760',
+      // MK.6: trece empresas dejan las iniciales.
+      epm: '#008237', etb: '#ffffff', directv: '#ffffff', starlink: '#000000',
+      movilexito: '#f7e036', virginmobile: '#ffffff', kalleymovil: '#ffffff',
+      microsoft365: '#ffffff', mcafee: '#ffffff', vix: '#ffffff',
+      winfutbol: '#ffffff', youtubemusic: '#ff0000', amazonmusic: '#ffffff',
     };
     for (const [id, fondo] of Object.entries(esperado)) {
       const m = MARCAS.find(x => x.id === id);
@@ -246,7 +251,7 @@ describe('MARCAS - tags y nombres (SUS.1a)', () => {
   });
 
   it('las plataformas que esperan su vector siguen con iniciales', () => {
-    for (const id of ['youtubemusic', 'amazonmusic']) {
+    for (const id of ['enel', 'roblox']) {
       const m = MARCAS.find(x => x.id === id);
       expect(m, id).toBeDefined();
       expect(m.simbolo, id).toBeUndefined();

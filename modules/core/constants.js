@@ -385,9 +385,8 @@ export const ESPACIOS_AHORRO = {
  * silueta monocroma sobre su rojo; Apple TV+ (fondo negro, desde BR.7) y
  * Deezer (onda morada sobre teja blanca) van a color; Paramount+
  * trae su fondo azul. Spotify cambió su silueta de Simple Icons por el
- * círculo verde de Esteban. Siguen con iniciales YouTube Music y Amazon
- * Music. Los colores de las que no tienen glifo son los de Simple Icons salvo Amazon
- * Music, aproximación documentada. Las de nombre compuesto van ANTES de la
+ * círculo verde de Esteban. MK.6 (2026-12-22) trajo YouTube Music, Amazon
+ * Music y once más. Las de nombre compuesto van ANTES de la
  * genérica que contiene su primera palabra ("YouTube Music" antes que
  * YouTube, "Apple TV+" antes que Apple, "Amazon Music" antes que el alias
  * `amazon` de Prime Video): gana la primera que coincide. El orden dentro de
@@ -396,9 +395,9 @@ export const ESPACIOS_AHORRO = {
 export const MARCAS = [
   // Música
   { id: 'spotify',      nombre: 'Spotify',       aliases: ['spotify'],                               categorias: ['musica'],    color: '#1ed760', texto: '#121212', iniciales: 'S',  simbolo: 'b-spotify' },
-  { id: 'youtubemusic', nombre: 'YouTube Music', aliases: ['youtube music', 'yt music'],             categorias: ['musica'],    color: '#EB0000', texto: '#ffffff', iniciales: 'YM' },
+  { id: 'youtubemusic', nombre: 'YouTube Music', aliases: ['youtube music', 'yt music'],             categorias: ['musica'],    color: '#ff0000', texto: '#ffffff', iniciales: 'YM', simbolo: 'b-youtubemusic' },
   { id: 'applemusic',   nombre: 'Apple Music',   aliases: ['apple music'],                           categorias: ['musica'],    color: '#FA243C', texto: '#ffffff', iniciales: 'AM', simbolo: 'b-applemusic' },
-  { id: 'amazonmusic',  nombre: 'Amazon Music',  aliases: ['amazon music'],                          categorias: ['musica'],    color: '#25D1DA', texto: '#121212', iniciales: 'AZ' },
+  { id: 'amazonmusic',  nombre: 'Amazon Music',  aliases: ['amazon music'],                          categorias: ['musica'],    color: '#ffffff', texto: '#1a1a1a', iniciales: 'AZ', simbolo: 'b-amazonmusic' },
   { id: 'deezer',       nombre: 'Deezer',        aliases: ['deezer'],                                categorias: ['musica'],    color: '#ffffff', texto: '#000000', iniciales: 'DZ', simbolo: 'b-deezer' },
   // Streaming de video
   { id: 'netflix',      nombre: 'Netflix',       aliases: ['netflix'],                               categorias: ['streaming'], color: '#E50914', texto: '#ffffff', iniciales: 'N',  simbolo: 'b-netflix' },
@@ -410,7 +409,7 @@ export const MARCAS = [
   { id: 'appletv',      nombre: 'Apple TV+',     aliases: ['apple tv', 'appletv'],                   categorias: ['streaming'], color: '#000000', texto: '#ffffff', iniciales: 'TV', simbolo: 'b-appletv' },
   { id: 'crunchyroll',  nombre: 'Crunchyroll',   aliases: ['crunchyroll'],                           categorias: ['streaming'], color: '#FF5E00', texto: '#ffffff', iniciales: 'CR', simbolo: 'b-crunchyroll' },
   // MK.3a (ADR 172 D3): ViX, después de Crunchyroll.
-  { id: 'vix',          nombre: 'ViX',           aliases: ['vix premium', 'vix'],                    categorias: ['streaming'], color: '#F45D0C', texto: '#1a1a1a', iniciales: 'VX' },
+  { id: 'vix',          nombre: 'ViX',           aliases: ['vix premium', 'vix'],                    categorias: ['streaming'], color: '#ffffff', texto: '#1a1a1a', iniciales: 'VX', simbolo: 'b-vix' },
   // Tecnología e IA
   { id: 'icloud',       nombre: 'iCloud',        aliases: ['icloud'],                                categorias: ['nube'],      color: '#3693F3', texto: '#ffffff', iniciales: 'iC', simbolo: 'b-icloud' },
   { id: 'apple',        nombre: 'Apple',         aliases: ['apple'],                                 categorias: [],            color: '#000000', texto: '#ffffff', iniciales: 'A',  simbolo: 'b-apple' },
@@ -434,19 +433,19 @@ export const MARCAS = [
   // MK.3a (ADR 172 D2 y D4): Roblox Premium (sin "robux": son compras sueltas),
   // y el software que se renueva cada año (sin "microsoft": Xbox también lo es).
   { id: 'roblox',       nombre: 'Roblox',        aliases: ['roblox'],                                categorias: ['gaming'],    color: '#1B1B1B', texto: '#ffffff', iniciales: 'RB' },
-  { id: 'microsoft365', nombre: 'Microsoft 365', aliases: ['microsoft 365', 'office 365', 'microsoft office'], categorias: ['software'], color: '#0078D4', texto: '#ffffff', iniciales: 'M3' },
-  { id: 'mcafee',       nombre: 'McAfee',        aliases: ['mcafee'],                                categorias: ['software'],  color: '#C01818', texto: '#ffffff', iniciales: 'MC' },
+  { id: 'microsoft365', nombre: 'Microsoft 365', aliases: ['microsoft 365', 'office 365', 'microsoft office'], categorias: ['software'], color: '#ffffff', texto: '#1a1a1a', iniciales: 'M3', simbolo: 'b-microsoft365' },
+  { id: 'mcafee',       nombre: 'McAfee',        aliases: ['mcafee'],                                categorias: ['software'],  color: '#ffffff', texto: '#bf2528', iniciales: 'MC', simbolo: 'b-mcafee' },
   { id: 'duolingo',     nombre: 'Duolingo',      aliases: ['duolingo'],                              categorias: ['educacion'], color: '#58CC02', texto: '#ffffff', iniciales: 'DU', simbolo: 'b-duolingo' },
   { id: 'platzi',       nombre: 'Platzi',        aliases: ['platzi'],                                categorias: ['educacion'], color: '#121F3D', texto: '#98CA3F', iniciales: 'PL', simbolo: 'b-platzi' },
-  // GF.1 (ADR 167 D5): las empresas colombianas de los gastos fijos. Entran
-  // con iniciales hasta tener el vector de Esteban (regla de fidelidad, D5
-  // del ADR 025). Colores tomados de la web de cada empresa el 2026-11-18
-  // (CSS, `theme-color` o el logo); Enel, Alcanos, DirecTV, Starlink,
+  // GF.1 (ADR 167 D5): las empresas colombianas de los gastos fijos. Las que
+  // no tienen `simbolo` van con iniciales hasta tener su archivo (regla de
+  // fidelidad, D5 del ADR 025). Colores tomados de la web de cada empresa el 2026-11-18
+  // (CSS, `theme-color` o el logo); Enel, Alcanos,
   // Allianz y AXA Colpatria son aproximación documentada en el ADR 167.
   // Aliases solo de frase propia: "bolivar", "estado" o "compensar" a secas
   // pintarían la teja en textos que no hablan de la empresa.
   // Servicios públicos, de más a menos usuarios
-  { id: 'epm',          nombre: 'EPM',           aliases: ['epm', 'empresas publicas de medellin'],  categorias: ['servicios'], color: '#007934', texto: '#ffffff', iniciales: 'EP' },
+  { id: 'epm',          nombre: 'EPM',           aliases: ['epm', 'empresas publicas de medellin'],  categorias: ['servicios'], color: '#008237', texto: '#ffffff', iniciales: 'EP', simbolo: 'b-epm' },
   { id: 'enel',         nombre: 'Enel',          aliases: ['enel', 'codensa'],                       categorias: ['servicios'], color: '#E70066', texto: '#ffffff', iniciales: 'EN' },
   { id: 'vanti',        nombre: 'Vanti',         aliases: ['vanti'],                                 categorias: ['servicios'], color: '#00315C', texto: '#ffffff', iniciales: 'VA' },
   { id: 'eaab',         nombre: 'Acueducto de Bogotá', aliases: ['acueducto de bogota', 'eaab'],     categorias: ['servicios'], color: '#008AC8', texto: '#1a1a1a', iniciales: 'AB' },
@@ -463,20 +462,20 @@ export const MARCAS = [
   { id: 'essa',         nombre: 'ESSA',          aliases: ['essa'],                                  categorias: ['servicios'], color: '#1A97D4', texto: '#1a1a1a', iniciales: 'ES' },
   { id: 'chec',         nombre: 'CHEC',          aliases: ['chec'],                                  categorias: ['servicios'], color: '#007934', texto: '#ffffff', iniciales: 'CH' },
   // Internet y TV (Claro, Movistar y Tigo, arriba, venden los dos)
-  { id: 'etb',          nombre: 'ETB',           aliases: ['etb'],                                   categorias: ['telefonia'], color: '#004583', texto: '#ffffff', iniciales: 'ET' },
+  { id: 'etb',          nombre: 'ETB',           aliases: ['etb'],                                   categorias: ['telefonia'], color: '#ffffff', texto: '#00537f', iniciales: 'ET', simbolo: 'b-etb' },
   // MK.3a (ADR 172 D1 y D4): operadores solo móviles, con tag propio para que
   // "Internet y TV" no los ofrezca. Sin "exito" ni "kalley" solos: son el
   // supermercado y los televisores.
-  { id: 'movilexito',   nombre: 'Móvil Éxito',   aliases: ['movil exito'],                           categorias: ['movil'],     color: '#FFE600', texto: '#1a1a1a', iniciales: 'MÉ' },
-  { id: 'virginmobile', nombre: 'Virgin Mobile', aliases: ['virgin mobile', 'virgin'],               categorias: ['movil'],     color: '#E10A0A', texto: '#ffffff', iniciales: 'VM' },
-  { id: 'kalleymovil',  nombre: 'Kalley Móvil',  aliases: ['kalley movil'],                          categorias: ['movil'],     color: '#111111', texto: '#ffffff', iniciales: 'KM' },
+  { id: 'movilexito',   nombre: 'Móvil Éxito',   aliases: ['movil exito'],                           categorias: ['movil'],     color: '#f7e036', texto: '#1a1a1a', iniciales: 'MÉ', simbolo: 'b-movilexito' },
+  { id: 'virginmobile', nombre: 'Virgin Mobile', aliases: ['virgin mobile', 'virgin'],               categorias: ['movil'],     color: '#ffffff', texto: '#c0181f', iniciales: 'VM', simbolo: 'b-virginmobile' },
+  { id: 'kalleymovil',  nombre: 'Kalley Móvil',  aliases: ['kalley movil'],                          categorias: ['movil'],     color: '#ffffff', texto: '#020e87', iniciales: 'KM', simbolo: 'b-kalleymovil' },
   // MK.3a (ADR 172 D5): plataformas de inversión, para "¿Dónde la tienes?" (MK.3b).
   { id: 'trii',         nombre: 'trii',          aliases: ['trii'],                                  categorias: ['inversion'], color: '#5B2DE1', texto: '#ffffff', iniciales: 'TR' },
   { id: 'wenia',        nombre: 'Wenia',         aliases: ['wenia'],                                 categorias: ['inversion'], color: '#000000', texto: '#FDDA24', iniciales: 'WE' },
-  { id: 'directv',      nombre: 'DirecTV',       aliases: ['directv', 'direct tv'],                  categorias: ['tv'],        color: '#0071BA', texto: '#ffffff', iniciales: 'DT' },
-  { id: 'starlink',     nombre: 'Starlink',      aliases: ['starlink'],                              categorias: ['internet'],  color: '#000000', texto: '#ffffff', iniciales: 'SL' },
+  { id: 'directv',      nombre: 'DirecTV',       aliases: ['directv', 'direct tv'],                  categorias: ['tv'],        color: '#ffffff', texto: '#005f99', iniciales: 'DT', simbolo: 'b-directv' },
+  { id: 'starlink',     nombre: 'Starlink',      aliases: ['starlink'],                              categorias: ['internet'],  color: '#000000', texto: '#ffffff', iniciales: 'SL', simbolo: 'b-starlink' },
   // Streaming de fútbol colombiano
-  { id: 'winfutbol',    nombre: 'Win+ Fútbol',   aliases: ['win futbol', 'win sports', 'winplay', 'win play'], categorias: ['streaming'], color: '#0D222E', texto: '#ffffff', iniciales: 'W+' },
+  { id: 'winfutbol',    nombre: 'Win+ Fútbol',   aliases: ['win futbol', 'win sports', 'winplay', 'win play'], categorias: ['streaming'], color: '#ffffff', texto: '#1a1a1a', iniciales: 'W+', simbolo: 'b-winfutbol' },
   // Medicina prepagada (Sura y Allianz también venden seguros)
   { id: 'colsanitas',   nombre: 'Colsanitas',    aliases: ['colsanitas'],                            categorias: ['salud'],     color: '#002E5B', texto: '#ffffff', iniciales: 'CS' },
   { id: 'colmedica',    nombre: 'Colmédica',     aliases: ['colmedica'],                             categorias: ['salud'],     color: '#005CAC', texto: '#ffffff', iniciales: 'CM' },

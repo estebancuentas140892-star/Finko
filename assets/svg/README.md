@@ -40,11 +40,12 @@ assets/svg/
 │   └── categorias/        → 43 glifos de categorías (mercado, bus, salud...)
 ├── logos/                 → marcas de terceros: silueta monocroma, color en catálogo
 │   ├── bancos/            → bancos y billeteras CO (nequi, nubank + 10 plantillas)
-│   ├── streaming/         → netflix, spotify, youtube, hbomax, crunchyroll...
+│   ├── streaming/         → netflix, spotify, youtube, hbomax, vix, winfutbol...
 │   ├── ia/                → claude, gemini, chatgpt
-│   ├── tecnologia/        → apple, icloud, google, playstation, xbox
+│   ├── tecnologia/        → apple, icloud, google, playstation, xbox, microsoft365, mcafee
 │   ├── pagos/             → paypal, mercadopago
-│   ├── telecom/           → movistar, claro, tigo
+│   ├── telecom/           → movistar, claro, tigo, etb, directv, starlink, móviles virtuales
+│   ├── servicios/         → epm
 │   ├── movilidad/         → uber, rappi
 │   └── educacion/         → duolingo, platzi
 ├── decoracion/            → formas orgánicas de fondo (DV.2b, ADR 033 D3)
