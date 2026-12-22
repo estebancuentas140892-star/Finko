@@ -3,8 +3,8 @@
  * (INI.1, ADR 149).
  *
  * Cubre en el navegador:
- * - D1: el orden de la pantalla, en el teléfono: Atención hoy, Esta semana,
- *   Por completar y Novedades.
+ * - El orden de la pantalla en el teléfono (ADR 270 D7): los pagos del mes,
+ *   dónde está tu dinero, Por completar, Novedades y los gastos del mes.
  * - D2: lo que es novedad (límite pasado, meta alcanzada) no está en
  *   "Atención hoy"; "Novedades" lo dice con sus filas.
  * - D3: "Por completar" abre el gasto sin nombre y contesta la pregunta de
@@ -63,10 +63,10 @@ async function abrir(page, estado = completo()) {
 test.describe('INI.1 - Inicio en el teléfono (ADR 149)', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test('el orden: Atención hoy, Esta semana, Por completar y Novedades (D1)', async ({ page }) => {
+  test('el orden: los pagos del mes, dónde está tu dinero, Por completar, Novedades y los gastos (ADR 270 D7)', async ({ page }) => {
     await abrir(page);
     await expect(page.locator('#panel-novedades')).toBeVisible();
-    const tops = await page.evaluate(() => ['#panel-atencion-hoy', '#panel-prioridades', '#panel-por-completar', '#panel-novedades']
+    const tops = await page.evaluate(() => ['#panel-atencion-hoy', '#panel-donde', '#panel-por-completar', '#panel-novedades', '#panel-gastos-mes']
       .map(s => document.querySelector(s).getBoundingClientRect().top));
     expect([...tops].sort((a, b) => a - b)).toEqual(tops);
     const sobra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -81,10 +81,14 @@ test.describe('INI.1 - Inicio en el teléfono (ADR 149)', () => {
     await expect(hoy).not.toContainText('Moto');
 
     const filas = page.locator('#panel-novedades .atencion-hoy__fila');
-    await expect(filas).toHaveCount(2);
-    await expect(filas.nth(0)).toContainText('Restaurantes pasó su límite');
-    await expect(filas.nth(1)).toContainText('Alcanzaste tu meta Moto');
-    await expect(filas.nth(1).locator('a')).toHaveAttribute('href', '#metas');
+    await expect(filas).toHaveCount(1);
+    await expect(filas.nth(0)).toContainText('Alcanzaste tu meta Moto');
+    await expect(filas.nth(0).locator('a')).toHaveAttribute('href', '#metas');
+    // ADR 270 D5: el límite tiene su propia pieza, con su barra.
+    const limite = page.locator('#panel-novedades .ini-limite');
+    await expect(limite).toContainText('Restaurantes pasó su límite');
+    await expect(limite).toContainText('$135.000 de $100.000');
+    await expect(limite).toHaveAttribute('href', '#presupuesto');
   });
 
   test('"Completar" abre el gasto sin nombre y, con nota, la fila pasa al siguiente (D3)', async ({ page }) => {
@@ -118,7 +122,7 @@ test.describe('INI.1 - Inicio en el teléfono (ADR 149)', () => {
     // ORI.1f (ADR 215 D5): sin fijos ni deudas no hay calma que celebrar. En
     // vez de la hamaca, "Tus primeros pasos" y "Atención hoy" dice en una
     // línea qué va a mostrar.
-    await expect(page.locator('#panel-todo-al-dia')).toBeHidden();
+    await expect(page.locator('#panel-atencion-hoy .ini-al-dia')).toHaveCount(0);
     await expect(page.locator('#panel-primeros-pasos')).toBeVisible();
     await expect(page.locator('#panel-atencion-hoy .atencion-hoy__explica')).toBeVisible();
     await expect(page.locator('#panel-por-completar')).toBeHidden();

@@ -335,315 +335,54 @@
    ════════════════════════════════════════════════════════════ */
 
 @media (max-width: 1023px) {
-  #sec-dash { padding-top: 0; }
+  
 
-  /* INI.2a (ADR 152 D1): la banda es un degradado de arriba abajo, del
-     bosque claro al profundo, con tres círculos centrados en el monto: el
-     disco de girasol y dos anillos. Las dos cajas (encabezado y saldo) pintan
-     los mismos círculos desde el mismo centro, así se leen como uno solo.
-     `--fk-banda-centro` es la distancia del borde de arriba del saldo al
-     centro del monto. */
-  #sec-dash {
-    --fk-banda-centro: 62px;
-    --fk-banda-junta: color-mix(in srgb, var(--fk-brand-bosque) 62%, var(--fk-brand-bosque-2));
-  }
-  #sec-dash :is(.perfil-inicio, .hero-inicio) {
-    --fk-banda-disco: radial-gradient(circle at 50% var(--fk-banda-y), color-mix(in srgb, var(--fk-brand-girasol) 7%, transparent) 117.5px, transparent 118px);
-    --fk-banda-anillos:
-      radial-gradient(circle at 50% var(--fk-banda-y), transparent 162.75px, rgba(255, 255, 255, 0.08) 163.25px, rgba(255, 255, 255, 0.08) 164.75px, transparent 165.25px),
-      radial-gradient(circle at 50% var(--fk-banda-y), transparent 230.75px, rgba(255, 255, 255, 0.05) 231.25px, rgba(255, 255, 255, 0.05) 232.75px, transparent 233.25px);
-  }
-  #sec-dash .perfil-inicio {
-    --fk-banda-y: calc(100% + var(--fk-banda-centro));
-    margin: 0 calc(-1 * var(--fk-space-4));
-    padding: calc(var(--fk-space-4) + env(safe-area-inset-top, 0px)) var(--fk-space-4) var(--fk-space-6);
-    background:
-      var(--fk-banda-anillos),
-      var(--fk-banda-disco),
-      linear-gradient(180deg, var(--fk-brand-bosque-2) 0%, var(--fk-banda-junta) 100%);
-    color: var(--fk-brand-on);
-  }
-  #sec-dash .perfil-inicio__franja { color: var(--fk-brand-on-2); }
-  #sec-dash .perfil-inicio__nombre { color: var(--fk-brand-on); font-family: var(--fk-font-display); }
-  #sec-dash .perfil-inicio__acciones > .perfil-inicio__buscar,
-  #sec-dash .perfil-inicio__acciones > .perfil-inicio__ojo { color: var(--fk-brand-on-2); }
-  #sec-dash .perfil-inicio__acciones > .perfil-inicio__buscar:hover,
-  #sec-dash .perfil-inicio__acciones > .perfil-inicio__ojo:hover { color: var(--fk-brand-on); }
-  #sec-dash .perfil-inicio__ojo[aria-pressed="true"],
-  #sec-dash .perfil-inicio__ojo[aria-pressed="true"]:hover {
-    background: radial-gradient(circle, var(--fk-hero-borde) 18px, transparent 18.5px);
-    color: var(--fk-brand-on);
-  }
-  #sec-dash .perfil-inicio__avatar-disco {
-    border: 0;
-    background: linear-gradient(150deg, var(--fk-avatar-grad-a), var(--fk-avatar-grad-b));
-    color: var(--fk-avatar-ink);
-    box-shadow: 0 0 0 2px var(--fk-hero-borde);
-  }
-  #sec-dash .perfil-inicio__marca { box-shadow: var(--fk-shadow-marca); }
 
-  /* La junta (INI.6d, ADR 181 D4): el saldo sube 1 px sobre el encabezado.
-     Con la densidad fraccionaria de muchos Android (2,625), el borde entre
-     las dos cajas caía a medio píxel físico y cada una pintaba media fila:
-     por ahí se veía el fondo de la página, una raya que aparecía al
-     desplazar. Montadas, la fila queda sobre el mismo verde. El relleno
-     sube 1 y el centro de los círculos baja 1: nada se mueve. */
-  /* INI.8 (ADR 201 D2): la banda es una celda del grid del bento (su
-     envoltorio es `display: contents`), y una celda con `min-width: auto`
-     ensancha su columna hasta lo que pida su contenido. Con 0, lo que no
-     quepa se acomoda adentro y la página nunca se corre de lado. */
-  #sec-dash .hero-inicio {
-    --fk-banda-y: calc(var(--fk-banda-centro) + 1px);
-    position: relative;
-    isolation: isolate;
-    min-width: 0;
-    align-items: center;
-    margin: -1px calc(-1 * var(--fk-space-4)) 0;
-    padding: 7px var(--fk-space-4) 22px;
-    border-radius: 0 0 var(--fk-radius-2xl) var(--fk-radius-2xl);
-    background:
-      var(--fk-banda-anillos),
-      var(--fk-banda-disco),
-      linear-gradient(180deg, var(--fk-banda-junta) 0%, var(--fk-brand-bosque) 27%, var(--fk-brand-bosque-3) 100%);
-    box-shadow: var(--fk-shadow-banda);
-    text-align: center;
-    overflow: visible;
-  }
-  /* Tampoco se levanta al pasar el puntero (INI.6d, ADR 181 D4): el
-     "levantar lo que se pulsa" de DSK.10c es de las tarjetas de escritorio, y
-     aquí despegaba el saldo 2 px del encabezado y abría la misma raya. */
-  #sec-dash .hero-inicio:hover { transform: none; }
-  /* Sin cuentas, la guía del usuario nuevo ocupa el saldo: se alinea como siempre. */
-  #sec-dash .hero-inicio:has(> .hero-guia:not([hidden])) {
-    align-items: stretch;
-    text-align: left;
-  }
-  /* ADR 230 D15: lo que puedes gastar, en blanco sobre el bosque. */
-  #sec-dash .hero-inicio__libre { color: var(--fk-brand-on); text-align: center; }
-  #sec-dash .hero-inicio__libre-sub { color: var(--fk-brand-on-2); }
-  #sec-dash .hero-inicio__label {
-    font-size: var(--fk-text-sm);
-    line-height: 18px;
-    font-weight: var(--fk-font-medium);
-    letter-spacing: 0.01em;
-    color: rgba(255, 255, 255, 0.84);
-  }
-  /* El monto: la cifra en 56 y el "$" volado en 28, como el tablero. Con más
-     de once caracteres (de mil millones para arriba) baja a 44 y cabe. */
-  #sec-dash .hero-inicio__valor {
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 3px;
-    margin-top: var(--fk-space-2);
-    color: var(--fk-brand-on);
-    font-family: var(--fk-font-display);
-    font-size: var(--fk-cifra-saldo); /* 56; si no cabe, baja de a 1 px (TEL.1b) */
-    /* La cifra no ensancha la portada: mide lo que le dan y se achica. */
-    contain: inline-size;
-    line-height: 1;
-    font-weight: 780;
-    letter-spacing: -0.035em;
-    font-variant-numeric: tabular-nums;
-  }
-  /* TEL.1b (ADR 199 D9): el tamaño lo ajusta cifra-que-cabe.js. */
-  #sec-dash .hero-inicio__signo {
-    margin-top: 5px;
-    font-size: 0.5em;
-    font-weight: var(--fk-font-bold);
-    letter-spacing: 0;
-    opacity: 0.92;
-  }
-  /* Dos fichas en la banda (INI.7a, ADR 184 D1, tablero "Mejoras visuales
-     de Inicio - Bancos, Efectivo y Atención hoy", la alternativa): Bancos y
-     Efectivo, cada una una píldora de 52 con su teja, su rótulo de 11,5 y su
-     monto de 15,5 en blanco, a 8 una de otra y sin flecha. Cada una abre su
-     grupo. La que no tiene cuentas se calla y la otra queda sola, centrada.
-     Con 4 de margen abajo, la banda sigue midiendo 268 a 390 x 844. En
-     pantallas angostas se encogen el relleno, el espacio y la letra; si aun
-     así no caben (letra del sistema muy grande), bajan a otra línea: los
-     montos nunca se cortan. */
-  #sec-dash .hero-inicio__fichas-banda {
-    align-self: stretch;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-    margin: 18px 0 4px;
-  }
-  #sec-dash .hero-inicio__fichas-banda[hidden] { display: none; }
-  #sec-dash .hero-inicio__lado {
-    display: flex;
-    flex: none;
-    align-items: center;
-    gap: clamp(6px, 2.6vw, 10px);
-    min-height: 52px;
-    margin: 0;
-    padding: 0 clamp(10px, 4.1vw, 16px) 0 8px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: var(--fk-radius-full);
-    background: rgba(255, 255, 255, 0.11);
-    color: var(--fk-brand-on);
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-    backdrop-filter: blur(6px);
-    transition: background var(--fk-transition-fast);
-  }
-  #sec-dash .hero-inicio__lado[hidden] { display: none; }
-  #sec-dash .hero-inicio__lado:hover { background: var(--fk-hero-borde); }
-  /* La ficha con su grupo abierto se nota más clara. */
-  #sec-dash .hero-inicio__lado[aria-expanded="true"] {
-    border-color: rgba(255, 255, 255, 0.34);
-    background: rgba(255, 255, 255, 0.2);
-  }
-  #sec-dash .hero-inicio__lado-textos {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
-  #sec-dash .hero-inicio__lado-rotulo {
-    font-size: 0.71875rem;
-    line-height: 14px;
-    font-weight: var(--fk-font-semibold);
-    color: rgba(255, 255, 255, 0.78);
-  }
-  #sec-dash .hero-inicio__lado-monto {
-    white-space: nowrap;
-    font-family: var(--fk-font-display);
-    font-size: min(0.96875rem, 4vw);
-    line-height: 20px;
-    font-weight: 750;
-    letter-spacing: -0.01em;
-    font-variant-numeric: tabular-nums;
-    color: var(--fk-brand-on);
-  }
-  /* Cifras largas: de diez caracteres para arriba, la letra baja a 14. */
-  #sec-dash .hero-inicio__lado-monto--largo { font-size: min(0.875rem, 3.6vw); }
-  /* La teja del efectivo: el disco verde billete de 34 con su billete. */
-  #sec-dash .hero-inicio__teja-efectivo {
-    display: flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    width: clamp(30px, 8.8vw, 34px);
-    height: clamp(30px, 8.8vw, 34px);
-    border-radius: var(--fk-radius-full);
-    background: #16a34a; /* el verde de la teja Efectivo del catálogo de bancos */
-    color: #ffffff;
-  }
-  #sec-dash .hero-inicio__teja-efectivo .icon { --fk-icon-size: 18px; }
-  /* Las tejas de los bancos: 26 en círculo (22 en las pantallas más
-     angostas), montadas 8 sobre la anterior, con un aro del color de la
-     banda. La primera queda encima. */
-  #sec-dash .hero-inicio__fichas > .bank-avatar,
-  #sec-dash .hero-inicio__fichas-mas {
-    width: clamp(22px, 6.7vw, 26px);
-    height: clamp(22px, 6.7vw, 26px);
-    border: 0;
-    font-size: 10px;
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--fk-brand-bosque-2) 50%, var(--fk-brand-bosque));
-  }
-  #sec-dash .hero-inicio__fichas > * + * { margin-left: -8px; }
-  #sec-dash .hero-inicio__fichas > :nth-child(1) { position: relative; z-index: 3; }
-  #sec-dash .hero-inicio__fichas > :nth-child(2) { position: relative; z-index: 2; }
-  #sec-dash .hero-inicio__fichas > :nth-child(3) { position: relative; z-index: 1; }
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
-  /* Las cuentas abiertas (INI.2a, ADR 152 D2): una caja translúcida sobre la
-     banda, una fila por cuenta con su logo de 40, el nombre y el tipo, y el
-     saldo; al pie, "Ver mis cuentas" centrado. Desde INI.6a (ADR 181 D1), en
-     dos grupos con su rótulo: "En bancos" y "En efectivo". */
-  #sec-dash .hero-inicio__detalle-caja {
-    align-self: stretch;
-    margin-top: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.13);
-    border-radius: 22px;
-    background: rgba(4, 24, 18, 0.36);
-    box-shadow: none;
-    color: var(--fk-brand-on);
-    text-align: left;
-  }
-  #sec-dash .hero-inicio__grupo {
-    margin: 0;
-    padding: 12px var(--fk-space-4) 2px;
-    font-size: 0.75rem;
-    line-height: 16px;
-    font-weight: var(--fk-font-semibold);
-    letter-spacing: 0.025em;
-    color: rgba(255, 255, 255, 0.64);
-  }
-  #sec-dash .hero-inicio__grupo-lista {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  #sec-dash .hero-inicio__grupo-lista + .hero-inicio__grupo { border-top: 1px solid rgba(255, 255, 255, 0.1); }
-  /* INI.8 (ADR 201 D1): como las filas de TEL.1a (ADR 199 D2), nombre y
-     tipo bajan de línea sin puntos ni palabras partidas, la columna de
-     textos no baja de su palabra más larga y el saldo baja a su renglón, a
-     la derecha, cuando no cabe al lado. Con `nowrap` la fila no se dejaba
-     encoger: "Depósito de bajo monto" con la letra del sistema grande
-     ensanchaba la columna del bento y la banda entera se corría a la
-     derecha al abrir el desplegable. */
-  #sec-dash .hero-inicio__cuenta {
-    flex-wrap: wrap;
-    gap: 4px 14px;
-    min-height: 0;
-    padding: 12px var(--fk-space-4);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  }
-  #sec-dash .hero-inicio__cuenta:last-child { border-bottom: 0; }
-  #sec-dash .hero-inicio__cuenta + .hero-inicio__cuenta { border-top: 0; }
-  #sec-dash .hero-inicio__cuenta > .bank-avatar {
-    flex: none;
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
-  }
-  .hero-inicio__cuenta-textos {
-    flex: 1 1 0;
-    min-width: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  #sec-dash .hero-inicio__cuenta-nombre {
-    display: block;
-    overflow: visible;
-    white-space: normal;
-    overflow-wrap: normal;
-    font-size: 1rem;
-    line-height: 1.3;
-    font-weight: var(--fk-font-semibold);
-    color: var(--fk-brand-on);
-  }
-  .hero-inicio__cuenta-tipo {
-    overflow-wrap: normal;
-    font-size: 0.8125rem;
-    line-height: 1.3;
-    color: rgba(255, 255, 255, 0.74);
-  }
-  #sec-dash .hero-inicio__cuenta-saldo {
-    flex: none;
-    margin-left: auto;
-    white-space: nowrap;
-    font-family: var(--fk-font-display);
-    font-size: 1rem;
-    line-height: 1.3;
-    font-weight: var(--fk-font-bold);
-    color: var(--fk-brand-on);
-    font-variant-numeric: tabular-nums;
-  }
-  #sec-dash .hero-inicio__ir-cuentas {
-    justify-content: center;
-    gap: 6px;
-    min-height: 52px;
-    padding: 0 var(--fk-space-4);
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    color: var(--fk-brand-on);
-    font-size: 0.9375rem;
-  }
-  #sec-dash .hero-inicio__ir-cuentas .icon { --fk-icon-size: 18px; }
+
+  
+
+
+  
+  
+  
+  
+
+  
+  
+  
+
+
+  
+
+  
+  
+  
+  
+
+
+  
+  
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
   #sec-dash .hero-guia__movil {
     color: var(--fk-text-primary);
     background: var(--fk-bg-surface);
@@ -674,23 +413,14 @@
   /* "Atención hoy" y "Esta semana" comparten grupo: entre ellos, los 28 del
      resto de Inicio. */
   #sec-dash .bento__group-cells:has(> #panel-atencion-hoy) { row-gap: 28px; }
-  #sec-dash :is(.atencion-hoy__titulo, .esta-semana__titulo) {
-    font-family: var(--fk-font-display);
-    font-size: 1.25rem;
-    line-height: 26px;
-    font-weight: var(--fk-font-bold);
-    letter-spacing: 0;
-  }
+  
   /* El título a 4 del borde de la tarjeta y la tarjeta a 12 del título. */
   #sec-dash .atencion-hoy__cabeza {
     min-height: 0;
     margin-bottom: 0;
     padding: 0 0 0 var(--fk-space-1);
   }
-  #sec-dash :is(.atencion-hoy__lista, .atencion-hoy__ok) {
-    border-radius: 24px;
-    box-shadow: none;
-  }
+  
 
   /* El destacado se fue de "Atención hoy" con INI.7b (ADR 184 D2): queda
      el de la pregunta de "Por completar". */
@@ -700,12 +430,7 @@
     color: var(--fk-text-primary);
   }
   #sec-dash .atencion-hoy__estado { font-weight: var(--fk-font-semibold); }
-  #sec-dash .atencion-hoy__boton {
-    min-height: 50px;
-    border-radius: var(--fk-radius-full);
-    font-size: 1rem;
-    font-weight: 650;
-  }
+  
 
   /* Las filas que se tocan enteras. */
   #sec-dash .atencion-hoy__control {
@@ -731,32 +456,9 @@
     font-weight: 650;
   }
 
-  /* "Atención hoy" en filas (INI.7b, ADR 184 D2, tablero "Mejoras visuales
-     de Inicio - Bancos, Efectivo y Atención hoy"). Debajo del título, "N
-     pagos · $X" en 14. Cada compromiso es una fila de 84 que se toca entera:
-     logo de 40 con radio 12, y a su lado el nombre (15, 600, una línea), el
-     estado con su ícono y su palabra en su color (12,5, 600) y el valor (15,5,
-     700, cifras tabulares); la flecha a la derecha. Entre filas, una raya
-     desde el texto; "N pagos más" va con raya entera y el botón al pie. Lo
-     que no es un pago va aparte, bajo "También necesita tu atención". */
-  #sec-dash .atencion-hoy__resumen {
-    margin: -6px 0 0 var(--fk-space-1);
-    font-size: var(--fk-text-sm);
-    line-height: 20px;
-    color: var(--fk-text-secondary);
-    font-variant-numeric: tabular-nums;
-  }
-  #sec-dash .atencion-hoy__resumen-total {
-    font-weight: 650;
-    color: var(--fk-text-primary);
-  }
-  #sec-dash .atencion-hoy__subtitulo {
-    margin: 6px 0 -4px var(--fk-space-1);
-    font-size: 0.8125rem;
-    line-height: 18px;
-    font-weight: var(--fk-font-semibold);
-    color: var(--fk-text-secondary);
-  }
+
+  
+  
   #sec-dash .fila-atencion { position: relative; }
   #sec-dash .fila-atencion + .fila-atencion { border-top: 0; }
   #sec-dash .fila-atencion + .fila-atencion:not(.fila-atencion--mas)::before {
@@ -898,63 +600,20 @@
     font-weight: var(--fk-font-semibold);
     color: var(--fk-text-primary);
   }
-  /* El botón al pie: 48 de alto, redondo, con el frambuesa de Por pagar, que
-     es la acción de la sección. */
-  #sec-dash .fila-atencion__pie { padding: 6px 16px 16px; }
-  #sec-dash .fila-atencion__pie .atencion-hoy__boton {
-    min-height: 48px;
-    border-radius: var(--fk-radius-full);
-    font-size: 0.96875rem;
-    font-weight: 650;
-  }
 
-  /* "Esta semana": el título con "Calendario", "Sale" debajo y la tarjeta. */
-  #sec-dash .esta-semana__cabeza { padding-left: var(--fk-space-1); }
-  #sec-dash .esta-semana__calendario {
-    padding: 0 var(--fk-space-1);
-    font-size: 0.9375rem;
-  }
-  #sec-dash .esta-semana__totales {
-    margin: 0 0 var(--fk-space-3) var(--fk-space-1);
-    line-height: 1.4;
-  }
-  #sec-dash .esta-semana__total { font-weight: 650; }
-  #sec-dash .esta-semana__cuerpo {
-    margin-top: 0;
-    border-radius: 24px;
-    box-shadow: none;
-  }
-  #sec-dash .esta-semana__cabeza + .esta-semana__cuerpo { margin-top: 6px; }
-  #sec-dash .esta-semana__fila {
-    column-gap: 14px;
-    padding: 14px 18px 14px 14px;
-  }
-  #sec-dash .esta-semana__cuando {
-    width: 48px;
-    height: 52px;
-    border-radius: 14px;
-    font-size: 0.6875rem;
-    line-height: 1.3;
-    font-weight: var(--fk-font-semibold);
-    color: var(--fk-text-muted);
-  }
-  #sec-dash .esta-semana__cuando b {
-    font-family: var(--fk-font-display);
-    font-size: 1.125rem;
-    line-height: 1.1;
-    font-weight: var(--fk-font-bold);
-  }
-  #sec-dash .esta-semana__nombre {
-    font-size: 1rem;
-    line-height: 1.3;
-    font-weight: var(--fk-font-semibold);
-  }
-  #sec-dash .esta-semana__monto {
-    font-family: var(--fk-font-display);
-    font-size: 1rem;
-    line-height: 1.3;
-    font-weight: var(--fk-font-bold);
-  }
+  
+
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 }
 
 /* ════════════════════════════════════════════════════════════
@@ -1153,143 +812,6 @@
   opacity: 1;
 }
 
-/* ════════════════════════════════════════════════════════════
-   12. "TODO AL DÍA" (INI.2f, ADR 152 D8; la hamaca, INI.4, ADR 155;
-   bajo 1024px)
-   Sin nada en "Atención hoy" (su vacío, .atencion-hoy__ok) ni filas en
-   "Esta semana", las dos tarjetas se van y Tino descansa en su hamaca,
-   colgada del borde de abajo del saldo, con dos anillos detrás y el texto
-   debajo: "¡Fuera preocupaciones!". El disco crema es la luna, aparte y
-   quieta (INI.6c). Lo decide :has() sobre lo que pintaron las dos celdas:
-   no importa cuál se dibuja primero. Sin cuentas, "Atención hoy" no pinta
-   su vacío y manda la guía.
-   Las medidas van en fracciones de `--hamaca`, el ancho del dibujo (300
-   en una pantalla de 390, ADR 181 D2): los ganchos quedan sobre el borde del saldo (0,0347 del
-   ancho) y los anillos, centrados en el disco, miden 0,5375 y 0,75 del
-   ancho de radio.
-   ════════════════════════════════════════════════════════════ */
-.todo-al-dia { display: none; }
-
-@media (max-width: 1023px) {
-  #sec-dash .bento__group-cells:has(#panel-atencion-hoy:not([data-sin-hamaca]) .atencion-hoy__ok):not(:has(#panel-prioridades .esta-semana__lista)) > #panel-atencion-hoy,
-  #sec-dash .bento__group-cells:has(#panel-atencion-hoy:not([data-sin-hamaca]) .atencion-hoy__ok):not(:has(#panel-prioridades .esta-semana__lista)) #panel-prioridades {
-    display: none;
-  }
-  .todo-al-dia {
-    --hamaca: 200px;
-    --hamaca-anillo-1: rgba(255, 255, 255, 0.06);
-    --hamaca-anillo-2: rgba(255, 255, 255, 0.04);
-  }
-  body.light-theme .todo-al-dia {
-    --hamaca-anillo-1: color-mix(in srgb, var(--fk-brand-bosque) 10%, transparent);
-    --hamaca-anillo-2: color-mix(in srgb, var(--fk-brand-bosque) 6%, transparent);
-  }
-  /* La hamaca colgada (INI.6b, ADR 181 D2): 78 % del ancho, hasta 300 y no
-     menos de 120, y más chica si el alto no alcanza para que su mensaje
-     quede sobre "Registrar". Ese alto lo mide `ui/hamaca.js` en el teléfono
-     (`--hamaca-libre`); antes de medir, una cota por el alto de la ventana.
-     Sube 28 (el espacio del bento bajo el saldo) más lo que los ganchos
-     pisan el saldo. */
-  #sec-dash .bento__group-cells:has(#panel-atencion-hoy:not([data-sin-hamaca]) .atencion-hoy__ok):not(:has(#panel-prioridades .esta-semana__lista)) > #panel-todo-al-dia {
-    --hamaca: max(120px, min(78vw, 300px, var(--hamaca-libre, calc((100svh - 415px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) * 0.91))));
-    --hamaca-colgar: calc(-28px - var(--hamaca) * 0.0347);
-    display: block;
-  }
-  /* Los anillos: desde el borde del saldo hacia abajo, a lo ancho de la
-     pantalla, detrás del dibujo y del texto. */
-  #sec-dash .bento__group-cells:has(#panel-atencion-hoy:not([data-sin-hamaca]) .atencion-hoy__ok):not(:has(#panel-prioridades .esta-semana__lista)) > #panel-todo-al-dia .todo-al-dia__escena::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    top: -28px;
-    left: calc(50% - 50vw);
-    width: 100vw;
-    height: calc(var(--hamaca) * 1.4375 + 2px);
-    background:
-      radial-gradient(circle at 50% calc(var(--hamaca) * 0.6875), transparent calc(var(--hamaca) * 0.5375 - 0.75px), var(--hamaca-anillo-1) calc(var(--hamaca) * 0.5375 - 0.25px), var(--hamaca-anillo-1) calc(var(--hamaca) * 0.5375 + 0.75px), transparent calc(var(--hamaca) * 0.5375 + 1.25px)),
-      radial-gradient(circle at 50% calc(var(--hamaca) * 0.6875), transparent calc(var(--hamaca) * 0.75 - 0.75px), var(--hamaca-anillo-2) calc(var(--hamaca) * 0.75 - 0.25px), var(--hamaca-anillo-2) calc(var(--hamaca) * 0.75 + 0.75px), transparent calc(var(--hamaca) * 0.75 + 1.25px));
-    pointer-events: none;
-  }
-  /* INI.3 (ADR 153 D7): "Esta semana" vacía ya no pinta tarjeta. Si "Atención
-     hoy" trae algo que no es un pago (tu ingreso por distribuir, lo que te
-     deben), Tino dice "Todo al día" debajo de esa tarjeta, más chico y sin
-     colgar. Con un pago hoy o un débito sin saldo no aparece: no sería
-     cierto. */
-  #sec-dash .bento__group-cells:has(#panel-atencion-hoy:not([data-sin-hamaca]) .atencion-hoy__lista):not(:has(#panel-atencion-hoy [data-seccion="compromisos"], #panel-atencion-hoy [data-seccion="debitos"])):not(:has(#panel-prioridades .esta-semana__lista)) > #panel-todo-al-dia {
-    display: block;
-  }
-  .todo-al-dia__escena {
-    position: relative;
-    isolation: isolate;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-  /* La caja de la hamaca, del tamaño del dibujo. Decorativa: no recibe
-     toques (ni el menú de guardar imagen al dejar el dedo encima), como en
-     el tablero. Adentro, la luna quieta y Tino, que se mece. */
-  .todo-al-dia__mece {
-    position: relative;
-    width: var(--hamaca);
-    margin-top: var(--hamaca-colgar, 0px);
-    aspect-ratio: 918.31 / 1009.14;
-    pointer-events: none;
-  }
-  /* La luna (INI.6c, ADR 181 D3): el disco crema salió del dibujo para
-     quedarse quieta detrás de Tino. Centro y radio del viewBox (460,42;
-     667,56; 341,58) en fracciones de la caja. */
-  .todo-al-dia__luna {
-    position: absolute;
-    left: 12.9412%;
-    top: 32.3028%;
-    width: 74.3932%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--fk-tino-luna);
-  }
-  .todo-al-dia__tino {
-    position: relative;
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  /* El mensaje del tablero (INI.6b, ADR 181 D2): 22/28 a 12 del dibujo y el
-     texto de 14/20 a 4, equilibrado si no cabe en una línea. */
-  .todo-al-dia__titulo {
-    margin: 12px 0 0;
-    font-family: var(--fk-font-display);
-    font-size: 1.375rem;
-    line-height: 28px;
-    font-weight: var(--fk-font-extrabold);
-    letter-spacing: -0.02em;
-    color: var(--fk-text-primary);
-    text-wrap: balance;
-  }
-  .todo-al-dia__texto {
-    margin: 4px 0 0;
-    font-size: var(--fk-text-sm);
-    line-height: 20px;
-    color: var(--fk-text-secondary);
-    text-wrap: balance;
-  }
-}
-
-/* La hamaca se mece desde los ganchos (2,6 % del alto del dibujo), un
-   ladeo de 1,3 grados a cada lado en 5,6 s. Se mece la imagen de Tino, no
-   la caja: la luna queda quieta (INI.6c, ADR 181 D3). Con "reducir
-   movimiento" se queda quieta. */
-@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
-  .todo-al-dia__tino {
-    transform-origin: 50% 2.6%;
-    animation: todo-al-dia-mece 5.6s ease-in-out infinite;
-  }
-}
-@keyframes todo-al-dia-mece {
-  0%, 100% { transform: skewX(-1.3deg); }
-  50%      { transform: skewX(1.3deg); }
-}
-
 /* En escritorio la banda de contexto (ADR 070 D6: saldo y cuentas en una
    sola superficie) es la que se viste de bosque. Sus tokens se redefinen
    como en las tarjetas de identidad: las fichas de cuenta de adentro pasan
@@ -1323,9 +845,9 @@
 /* ════════════════════════════════════════════════════════════
    10. LA BARRA DE ABAJO (D8, bajo 1024px)
    Cristal sobre el contenido, la píldora del activo (ADR 126 D8) y
-   "Registrar" como el botón que sobresale: un círculo de 56px que sube
+   "Registrar" como el botón que sobresale: una pieza girasol que sube
    sobre la barra con un anillo del color del fondo, el único elemento
-   flotante de la app.
+   flotante de la app (ADR 270 D7).
    ════════════════════════════════════════════════════════════ */
 
 @media (max-width: 1023px) {
@@ -1335,7 +857,7 @@
     backdrop-filter: saturate(1.4) blur(16px);
     border-top: 1px solid var(--fk-border-subtle);
   }
-  .sidebar .nav-item::before { border-radius: var(--fk-radius-full); }
+  .sidebar .nav-item::before { border-radius: var(--fk-forma-icono); }
 
   /* TEL.1a (ADR 199 D4): "Registrar" en una columna del ancho de su texto;
      las otras cuatro reparten el resto. Así ninguna etiqueta se corta, ni
@@ -1353,26 +875,16 @@
     padding-bottom: var(--fk-space-2);
     gap: 2px;
   }
+  /* ADR 270 D7: girasol y con la forma de las piezas, en los dos temas. */
   .sidebar .nav-item__fab {
-    width: 56px;
-    height: 56px;
-    margin-top: -26px; /* sube 26px sobre la barra: la mitad del círculo */
-    border-radius: var(--fk-radius-full);
-    background: linear-gradient(150deg, var(--fk-accent-hover), var(--fk-accent) 60%);
-    color: var(--fk-text-on-accent);
-    box-shadow:
-      0 0 0 5px var(--fk-bg-base),
-      var(--fk-luz-filo-fuerte),
-      0 10px 22px -6px color-mix(in srgb, var(--fk-accent) 65%, transparent);
+    width: 60px;
+    height: 52px;
+    margin-top: -26px; /* sube 26px sobre la barra: la mitad del botón */
+    border-radius: var(--fk-forma-boton);
+    background: var(--fk-pz-girasol);
+    color: var(--fk-pz-girasol-tinta);
+    box-shadow: 0 0 0 5px var(--fk-bg-base);
     transition: transform var(--fk-transition-fast);
-  }
-  body.light-theme .sidebar .nav-item__fab {
-    background: linear-gradient(150deg, var(--fk-brand-bosque-2), var(--fk-brand-bosque) 60%);
-    color: var(--fk-brand-on);
-    box-shadow:
-      0 0 0 5px var(--fk-bg-base),
-      var(--fk-luz-filo),
-      var(--fk-shadow-fab-claro);
   }
   .sidebar .nav-item__fab .icon { --fk-icon-size: 26px; stroke-width: 2.6; }
   .sidebar .nav-item--registrar:active .nav-item__fab { transform: scale(0.92); }
@@ -9486,74 +8998,23 @@ label.config-accion { cursor: pointer; }
 }
 
 @media (max-width: 1023px) {
-  /* D7: la lista de bancos de la banda. El saldo arriba a la derecha, el
-     nombre a todo el ancho desde su segundo renglón y el tipo en el suyo. */
-  #sec-dash .hero-inicio__cuenta--fila { flex-wrap: nowrap; align-items: flex-start; gap: 12px; }
-  #sec-dash .hero-inicio__cuenta--fila .hero-inicio__cuenta-textos.fila__texto { display: flow-root; flex: 1 1 0; min-width: 0; }
-  #sec-dash .hero-inicio__cuenta--fila .hero-inicio__cuenta-nombre.fila__nombre {
-    font-size: 0.9375rem;
-    line-height: 1.25rem;
-    color: var(--fk-brand-on);
-  }
-  #sec-dash .hero-inicio__cuenta--fila .hero-inicio__cuenta-tipo.fila__dato {
-    display: block;
-    margin-block-start: 3px;
-    color: rgba(255, 255, 255, 0.74);
-  }
-  #sec-dash .hero-inicio__cuenta--fila .hero-inicio__cuenta-saldo.fila__cifra {
-    margin: 0;
-    font-size: 0.9375rem;
-    line-height: 1.25rem;
-    color: var(--fk-brand-on);
-  }
 
-  /* SIT.2c (ADR 203 D8, ajusta el D7 del ADR 202): Esta semana. La teja de
-     44 dice el día y el número ("Mañana" en el color de acción); sin "en N
-     días" ni el renglón del tipo. La teja se centra en la fila y el monto
-     flota arriba a la derecha. La teja va en rem: crece con la letra, así
-     "Mañana" cabe entero con la letra al 130 %. */
-  #sec-dash .esta-semana__fila { flex-wrap: nowrap; align-items: center; gap: 12px; padding: 10px 14px; min-height: 0; }
-  #sec-dash .esta-semana__cuando {
-    width: 2.75rem;
-    height: 2.75rem;
-    min-height: 0;
-    padding: 0;
-    gap: 0;
-    border-radius: 12px;
-  }
-  #sec-dash .esta-semana__cuando i {
-    font-style: normal;
-    font-size: 0.65625rem;
-    line-height: 0.75rem;
-    font-weight: var(--fk-font-semibold);
-    color: var(--fk-text-muted);
-    white-space: nowrap;
-  }
-  #sec-dash .esta-semana__cuando b { font-size: 1.0625rem; line-height: 1.25rem; }
-  #sec-dash .esta-semana__cuando--manana i { color: var(--fk-text-accent); }
-  #sec-dash .esta-semana__textos.fila__texto { display: flow-root; flex: 1 1 0; min-width: 0; }
-  #sec-dash .esta-semana__nombre.fila__nombre { font-size: 0.9375rem; line-height: 1.25rem; font-weight: var(--fk-font-semibold); }
-  #sec-dash .fila__der .esta-semana__monto { margin: 0; font-size: 0.9375rem; line-height: 1.25rem; }
-  /* "Entra $X" y "Sale $Y" en línea: dos unidades que envuelven. */
-  #sec-dash .esta-semana__totales {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 20px;
-    margin: 0 0 var(--fk-space-3) var(--fk-space-1);
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-    color: var(--fk-text-muted);
-  }
-  #sec-dash .esta-semana__par { margin: 0; line-height: 1.25rem; }
-  /* La cifra en Plus Jakarta con alto de línea 1: así no estira el renglón
-     de Inter (20 px). */
-  #sec-dash .esta-semana__par .esta-semana__total {
-    margin-inline-start: 2px;
-    font-family: var(--fk-font-display);
-    font-size: 0.9375rem;
-    line-height: 1;
-    font-weight: var(--fk-font-bold);
-  }
+  
+  
+  
+  
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+
 
   /* D7: Novedades y lo que no es un pago. El estado en su renglón; sin
      "Ver" escrito, la flecha sola. */
@@ -9620,26 +9081,15 @@ label.config-accion { cursor: pointer; }
     hyphens: manual;
   }
 
-  /* D9: Atención hoy sin nada hoy y con algo en la semana: una fila. */
-  #sec-dash .atencion-hoy__ok--fila {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 12px 14px;
-    text-align: start;
-  }
-  #sec-dash .atencion-hoy__ok--fila .atencion-hoy__icono { flex: none; width: 40px; height: 40px; border-radius: 12px; }
-  #sec-dash .atencion-hoy__ok--fila .atencion-hoy__frase { margin: 0; }
-  #sec-dash .atencion-hoy__ok--fila .atencion-hoy__detalle { display: block; margin: 3px 0 0; }
 
-  /* D9: Esta semana sin pagos y con algo hoy: el título, el enlace y una
-     fila con lo próximo. Sin un pago hoy, la dice Tino (sección 12). */
-  .esta-semana__vacia { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; }
-  .esta-semana__vacia-icono { flex: none; width: 40px; height: 40px; border-radius: 12px; }
-  .esta-semana__vacia-titulo { margin: 0; }
-  #sec-dash .bento__group-cells:not(:has(#panel-atencion-hoy [data-seccion="compromisos"], #panel-atencion-hoy [data-seccion="debitos"])) #panel-prioridades:has(.esta-semana--vacia) {
-    display: none;
-  }
+  
+  
+  
+
+
+  
+  
+  
 
   /* D9: Inicio sin cuentas. Tino (56 desde ORI.1f; antes 44) y su saludo
      en una fila; el título debajo, a todo el ancho. */

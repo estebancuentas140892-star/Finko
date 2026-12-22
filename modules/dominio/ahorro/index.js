@@ -380,7 +380,12 @@ function _guardarFondo(form) {
 
   const yaActivo = S.ahorro?.fondoEmergencia?.activo === true;
   // AH.9 (ADR 174 D2): dónde está, solo referencia.
-  S.ahorro.fondoEmergencia = { activo: true, metaMeses, montoActual, guardadoEn: leerGuardadoEn(datos) };
+  // Lo que se respondió en Inicio (si se puede usar hoy, ADR 270 D9) se conserva.
+  const { acceso, accesoHasta } = S.ahorro?.fondoEmergencia ?? {};
+  S.ahorro.fondoEmergencia = {
+    activo: true, metaMeses, montoActual, guardadoEn: leerGuardadoEn(datos),
+    ...(acceso ? { acceso, accesoHasta: accesoHasta ?? null } : {}),
+  };
   _actualizarCompletado();
   save();
   EventBus.emit('state:change', { section: 'ahorro' });

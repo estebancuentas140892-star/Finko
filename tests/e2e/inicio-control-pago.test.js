@@ -11,8 +11,7 @@
  *   sumando todas alcanza, el botón se apaga.
  * - D6: lo desmarcado no se paga y nada se paga dos veces (si el pago entró
  *   por otro lado mientras se elegía la cuenta, no se registra).
- * - D7: "Esta semana" vacía no pinta tarjeta; Tino dice "Todo al día" solo si
- *   tampoco hay pagos hoy.
+ * - D7 (ADR 270 D3): "Todo al día" sale solo si no queda ningún pago del mes.
  *
  * Reloj fijo: lo vencido y lo de hoy dependen del día del mes.
  */
@@ -187,9 +186,8 @@ test.describe('INI.3 - el control del pago (ADR 153 D3 a D6)', () => {
     await expect(hoja).toHaveCount(0);
 
     expect(await gastosPorCompromiso(page)).toEqual({ k1: 1, k3: 1 });
-    // INI.7b (ADR 184 D2): un pago es una fila con su nombre y su estado.
-    await expect(page.locator('#panel-atencion-hoy .fila-atencion__nombre')).toHaveText(['Netflix']);
-    await expect(page.locator('#panel-atencion-hoy .fila-atencion__estado')).toHaveText(['Vence hoy']);
+    await expect(page.locator('#panel-atencion-hoy .ini-ahora .ini-nombre')).toHaveText(['Netflix']);
+    await expect(page.locator('#panel-atencion-hoy .ini-ahora__estado')).toHaveText(['Vence hoy']);
   });
 
   test('si un pago entra por otro lado mientras eliges la cuenta, no se registra dos veces', async ({ page }) => {
@@ -210,43 +208,32 @@ test.describe('INI.3 - el control del pago (ADR 153 D3 a D6)', () => {
   });
 });
 
-test.describe('INI.3 - "Esta semana" vacía y "Todo al día" (ADR 153 D7)', () => {
+test.describe('INI.3 - "Todo al día" (ADR 153 D7, ADR 270 D3)', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  // SIT.1d (ADR 202 D9): "Esta semana" conserva su título y su enlace con una
-  // fila que dice lo próximo, en vez de desaparecer; sin tarjeta vacía.
-  test('con pagos hoy y nada en la semana: "Nada más esta semana" y sin Tino', async ({ page }) => {
+  test('con pagos hoy no sale', async ({ page }) => {
     await abrir(page);
-    await expect(page.locator('#panel-atencion-hoy')).toBeVisible();
-    await expect(page.locator('#panel-prioridades .esta-semana__vacia-titulo')).toHaveText('Nada más esta semana');
-    await expect(page.locator('#panel-prioridades .esta-semana__lista')).toHaveCount(0);
-    await expect(page.locator('#sec-dash')).not.toContainText('Sin vencimientos en los próximos 7 días');
-    await expect(page.locator('#panel-todo-al-dia')).toBeHidden();
+    await expect(page.locator('#panel-atencion-hoy .ini-ahora')).toHaveCount(3);
+    await expect(page.locator('#panel-atencion-hoy .ini-al-dia')).toHaveCount(0);
   });
 
-  test('sin pagos pero con algo para hoy (me deben): Tino debajo de Atención hoy', async ({ page }) => {
+  test('sin más pagos este mes pero con algo para hoy (me deben): sale, y lo demás va debajo', async ({ page }) => {
     await abrir(page, estado({
-      compromisos: [fijo('k9', 'Seguro', 90_000, 28)],
+      compromisos: [fijo('k9', 'Seguro', 90_000, 10)],
       // ORI.1f (ADR 215 D5): con la guía completa (también un gasto) sale Tino.
-      gastos: [{ id: 'g0', descripcion: 'Mercado', categoria: 'Mercado', monto: 42_000, fecha: '2026-11-14', cuentaId: 'c1', caracter: 'necesidad' }],
+      gastos: [
+        { id: 'g0', descripcion: 'Mercado', categoria: 'Mercado', monto: 42_000, fecha: '2026-11-14', cuentaId: 'c1', caracter: 'necesidad' },
+        { id: 'g1', descripcion: 'Seguro', categoria: 'Servicios', monto: 90_000, fecha: '2026-11-10', cuentaId: 'c1', compromisoId: 'k9', fechaCreacion: '2026-11-10T15:00:00.000Z' },
+      ],
       personales: [{ id: 'pe1', persona: 'Juan', monto: 100_000, pagado: 0, fecha: '2026-11-01', fechaLimite: '2026-11-16', liquidado: false, fechaCreacion: '2026-11-01T00:00:00.000Z' }],
     }));
-    const hoy = page.locator('#panel-atencion-hoy');
-    await expect(hoy).toBeVisible();
-    await expect(hoy.locator('[data-seccion="personales"]')).toHaveCount(1);
-    await expect(page.locator('#panel-prioridades')).toBeHidden();
-    const tino = page.locator('#panel-todo-al-dia');
-    await expect(tino).toBeVisible();
-    // INI.4 (ADR 155): la misma hamaca, más chica y sin colgar del saldo.
-    await expect(tino.locator('img')).toHaveAttribute('src', 'assets/tino/tino-hamaca.svg');
-    await expect(tino.getByRole('heading', { level: 2 })).toHaveText('¡Fuera preocupaciones!');
-    // Debajo de la tarjeta, centrada y a su alto: no empuja la página.
-    await expect.poll(() => page.evaluate(() => {
-      const t = document.querySelector('#panel-todo-al-dia').getBoundingClientRect();
-      const h = document.querySelector('#panel-atencion-hoy').getBoundingClientRect();
-      const m = document.querySelector('#panel-todo-al-dia .todo-al-dia__mece').getBoundingClientRect();
-      return t.top >= h.bottom && m.top >= h.bottom && t.height < 320
-        && Math.abs(m.left + m.width / 2 - (t.left + t.width / 2)) < 2;
-    })).toBe(true);
+    const lista = page.locator('#panel-atencion-hoy');
+    const alDia = lista.locator('.ini-al-dia');
+    await expect(alDia.locator('.ini-al-dia__titulo')).toHaveText('Todo al día');
+    await expect(alDia.locator('img')).toHaveAttribute('src', 'assets/tino/tino-hamaca.svg');
+    const juan = lista.locator('[data-seccion="personales"]');
+    await expect(juan).toHaveCount(1);
+    const [a, j] = [await alDia.boundingBox(), await juan.boundingBox()];
+    expect(j.y).toBeGreaterThanOrEqual(a.y + a.height);
   });
 });

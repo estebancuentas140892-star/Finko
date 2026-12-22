@@ -1,6 +1,6 @@
 # Tablero - Finko Claude
 
-> Revisado: 2026-12-18.
+> Revisado: 2026-12-22.
 
 > Tablero Kanban de trabajo pendiente. Reemplaza a `TASKS.md` y `ROADMAP.md` (retirados 2026-07-02, ver [CHANGELOG](CHANGELOG.md)).
 > Regla de oro: **solo lo pendiente vive aquí.** Al cerrar una tarea, su tarjeta se borra de este archivo y su historia completa queda en [`CHANGELOG.md`](CHANGELOG.md) (ver la skill `cerrar-tarea`).
@@ -44,6 +44,7 @@ Las tarjetas del tablero, **en orden de valor** desde la poda del 2026-11-13 ([A
 |---|---|---|---|---|
 | MEJ | Nueva etapa de mejoras: MEJ.6 a MEJ.8 (pedido del 2026-12-17) | Transversal | alta | nada |
 | LEC | Lector de recibos y documentos: LEC.6b (pedido del 2026-12-17) | Transversal | alta | LEC.6b: tiempos en teléfono e informe final |
+| INI.10 | Primer uso en el teléfono: nombre y dónde tienes tu dinero, en dos pantallas | Primer uso | alta | nada |
 | NIV | Niveles de experiencia: NIV.2d a NIV.5 (reparto en pesos, Avanzado, evolución del patrimonio, sugerir avanzar) | Transversal | alta | nada |
 | ORI.2 | Los dibujos nuevos de Tino (faltan cinco SVG de once; mientras, interinas) | Transversal | media | SVG de Esteban |
 | REV.3b | La app instalada tiene tus datos y la versión publicada (absorbe REV.5) | Transversal | alta | una prueba en un iPhone real y los datos del teléfono de Esteban |

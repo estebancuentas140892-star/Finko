@@ -253,7 +253,8 @@ export function pagosPendientesDelMes(compromisos, gastos, prefijoMes, hoyISO) {
 }
 
 /**
- * Cuánto puedes gastar hasta fin de mes (ADR 230 D15): el dinero de hoy menos
+ * Cuánto puedes gastar hasta fin de mes (ADR 230 D15): el dinero que se puede
+ * gastar (sin el fondo desde el ADR 270 D1: `dineroDeInicio()`) menos
  * lo que falta pagar del mes (lo vencido y lo que vence de aquí al último día,
  * con el mismo motor que "Pagar los N"). Es la cifra de Inicio en Principiante.
  *

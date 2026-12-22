@@ -1,0 +1,183 @@
+/**
+ * inicio-plan.test.js - "Ver opciones" y el fondo que no está a la mano
+ * (INI.9b, ADR 270 D8 y D9): festivos, cuentas, textos y lo que se guarda.
+ */
+import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
+import { S } from '../../modules/core/state.js';
+import { festivosDe, abreElBanco } from '../../modules/infra/festivos.js';
+import {
+  accesoAlFondo, diaDeBanco, fechaDelFondo, opcionesParaPagar, pagoQueNoAlcanza,
+  planVigente, recordarEl, textoDelPlan,
+} from '../../modules/infra/plan-pagos.js';
+import { dineroDeInicio, pagosDeInicio } from '../../modules/infra/inicio.js';
+import { htmlDespuesDePagar, htmlFondoAparte } from '../../modules/ui/inicio-mes.js';
+import { htmlOpciones, htmlPregunta, initInicioPlan, planDeInicio } from '../../modules/ui/inicio-plan.js';
+import { dispatch } from '../../modules/ui/actions.js';
+
+/** Toca un botón con esa acción. */
+function despachar(action, datos = {}) {
+  const el = document.createElement('button');
+  Object.assign(el.dataset, { action, ...datos });
+  dispatch(el, new Event('click'));
+}
+
+const HOY = '2026-12-22'; // martes
+const fijo = (id, descripcion, monto, diaPago) => ({ id, tipo: 'fijo', descripcion, monto, frecuencia: 'Mensual', diaPago, activo: true, fechaCreacion: '2026-12-10' });
+const COMPROMISOS = [fijo('f1', 'Cuota', 410000, 18), fijo('f2', 'Arriendo', 1350000, 26)];
+const fondo = (x = {}) => ({ fondoEmergencia: { activo: true, metaMeses: 3, montoActual: 2400000, ...x }, aportes: [], compromisoMensual: 0 });
+const dinero = (x = {}, disponible = 3307500) => dineroDeInicio({ disponible, ahorro: fondo(x), compromisos: COMPROMISOS, gastos: [], hoyISO: HOY });
+const pago = { id: 'f2', descripcion: 'Arriendo', monto: 1350000, dias: 4 };
+
+beforeEach(() => { vi.useFakeTimers(); vi.setSystemTime(new Date(2026, 11, 22, 10)); });
+afterEach(() => vi.useRealTimers());
+
+describe('festivos de Colombia', () => {
+  it('los de 2026 son los 18 de la ley', () => {
+    expect([...festivosDe(2026)].sort()).toEqual([
+      '2026-01-01', '2026-01-12', '2026-03-23', '2026-04-02', '2026-04-03', '2026-05-01', '2026-05-18',
+      '2026-06-08', '2026-06-15', '2026-06-29', '2026-07-20', '2026-08-07', '2026-08-17', '2026-10-12',
+      '2026-11-02', '2026-11-16', '2026-12-08', '2026-12-25',
+    ]);
+  });
+  it('el banco no abre en fin de semana ni en festivo', () => {
+    expect(abreElBanco(new Date(2026, 11, 24))).toBe(true);
+    expect(abreElBanco(new Date(2026, 11, 25))).toBe(false);
+    expect(abreElBanco(new Date(2026, 11, 26))).toBe(false);
+  });
+});
+
+describe('las cuentas', () => {
+  it('sin responder, el fondo cuenta; en el banco o con fecha, va aparte', () => {
+    expect(dinero()).toMatchObject({ disponible: 3307500, libre: 907500, aLaMano: true, acceso: '' });
+    for (const acceso of ['banco', 'fecha']) {
+      expect(dinero({ acceso })).toMatchObject({ total: 3307500, disponible: 907500, guardado: 2400000, aLaMano: false, queda: -852500 });
+    }
+  });
+  it('cuando llega la fecha del CDT se vuelve a preguntar', () => {
+    expect(accesoAlFondo(fondo({ acceso: 'fecha', accesoHasta: '2026-12-22' }).fondoEmergencia, HOY)).toBe('');
+    expect(accesoAlFondo(fondo({ acceso: 'fecha', accesoHasta: '2027-03-15' }).fondoEmergencia, HOY)).toBe('fecha');
+    expect(accesoAlFondo(fondo({ acceso: 'raro' }).fondoEmergencia, HOY)).toBe('');
+  });
+  it('el pago que no alcanza es el primero que el dinero libre no cubre', () => {
+    const pagos = pagosDeInicio({ compromisos: COMPROMISOS, gastos: [], hoyISO: HOY });
+    expect(pagoQueNoAlcanza(pagos, 907500)).toMatchObject({ id: 'f2', dias: 4 });
+    expect(pagoQueNoAlcanza(pagos, 100000).id).toBe('f1');
+    expect(pagoQueNoAlcanza(pagos, 9000000)).toBeNull();
+  });
+  it('el día de ir al banco es el último que abre antes del pago', () => {
+    expect(diaDeBanco(4, HOY)).toMatchObject({ fecha: new Date(2026, 11, 24), tarde: false, festivo: new Date(2026, 11, 25) });
+    expect(diaDeBanco(0, HOY)).toMatchObject({ fecha: new Date(2026, 11, 22), tarde: false });
+    // Sábado 26 con pago el domingo 27: ya no abre antes.
+    expect(diaDeBanco(1, '2026-12-26')).toMatchObject({ fecha: new Date(2026, 11, 28), tarde: true });
+  });
+  it('la fecha del fondo lleva el año solo si falta un año', () => {
+    expect(fechaDelFondo('2027-03-15', HOY)).toBe('15 de marzo');
+    expect(fechaDelFondo('2028-03-15', HOY)).toBe('15 de marzo de 2028');
+  });
+});
+
+describe('las opciones', () => {
+  const ids = (x, d) => opcionesParaPagar({ dinero: dinero(x, d), pago, hoyISO: HOY }).map(o => o.id);
+  it('dependen de si el fondo se puede usar y de si alcanza', () => {
+    expect(ids({ acceso: 'mano' })).toEqual(['fondo', 'esperar']);
+    expect(ids({ acceso: 'banco' })).toEqual(['fondo', 'esperar']);
+    expect(ids({ acceso: 'fecha' })).toEqual(['esperar', 'fecha', 'no']);
+    expect(ids({ montoActual: 0 }, 100000)).toEqual(['esperar', 'fecha']);
+    expect(ids({ acceso: 'mano', montoActual: 100000 }, 200000)).toEqual(['fondo', 'esperar', 'fecha']);
+  });
+  it('dicen cómo queda el fondo y hasta cuándo ir al banco', () => {
+    const [mano] = opcionesParaPagar({ dinero: dinero({ acceso: 'mano' }), pago, hoyISO: HOY });
+    expect(mano.texto).toBe('Lo tienes a la mano. Pasa de $2.400.000 a $1.547.500 y luego lo repones.');
+    const [banco] = opcionesParaPagar({ dinero: dinero({ acceso: 'banco' }), pago, hoyISO: HOY });
+    expect(banco.texto).toBe('Ve al banco a más tardar el jueves 24. El viernes es festivo. Quedaría en $1.547.500.');
+  });
+  it('si Finko sabe qué ingreso llega, lo nombra', () => {
+    const o = opcionesParaPagar({ dinero: dinero({ acceso: 'mano' }), pago, hoyISO: HOY, ingreso: { descripcion: 'Sueldo', dias: 1 } });
+    expect(o[1].texto).toBe('Sueldo llega mañana. Te lo recordamos aquí el viernes 25.');
+  });
+  it('escapa el nombre del pago', () => {
+    const html = htmlOpciones({ dinero: dinero({ acceso: 'fecha' }), pago: { ...pago, descripcion: '<img src=x>' }, hoyISO: HOY });
+    expect(html).not.toContain('<img');
+  });
+});
+
+describe('el plan', () => {
+  const plan = (tipo, x = {}) => ({ tipo, mes: '2026-12', hasta: null, ...x });
+  it('vale por el mes, mientras falte dinero y se pueda hacer', () => {
+    expect(planVigente(plan('fondo'), dinero({ acceso: 'mano' }), HOY)).toBeTruthy();
+    expect(planVigente(plan('fondo', { mes: '2026-11' }), dinero(), HOY)).toBeNull();
+    expect(planVigente(plan('fondo'), dinero({}, 9000000), HOY)).toBeNull();
+    expect(planVigente(plan('fondo'), dinero({ acceso: 'fecha' }), HOY)).toBeNull();
+    expect(planVigente(null, dinero(), HOY)).toBeNull();
+  });
+  it('esperar vale hasta la víspera del pago', () => {
+    expect(recordarEl(4, HOY)).toBe('2026-12-25');
+    expect(recordarEl(0, HOY)).toBe('2026-12-23');
+    const p = plan('esperar', { hasta: '2026-12-25' });
+    expect(planVigente(p, dinero(), '2026-12-24')).toBeTruthy();
+    expect(planVigente(p, dinero(), '2026-12-25')).toBeNull();
+  });
+  it('se dice en una pieza', () => {
+    expect(textoDelPlan(plan('fondo'), { dinero: dinero({ acceso: 'mano' }), pago, hoyISO: HOY })).toEqual({ titulo: 'Tu plan: usar el fondo', texto: 'Cubres $852.500 y luego lo repones.' });
+    expect(textoDelPlan(plan('fondo'), { dinero: dinero({ acceso: 'banco' }), pago, hoyISO: HOY })).toEqual({ titulo: 'Tu plan: sacar $852.500 del fondo', texto: 'Ve al banco a más tardar el jueves 24. El viernes es festivo.' });
+  });
+  it('toma el lugar de lo que falta; con los montos ocultos no sale', () => {
+    const d = dinero({ acceso: 'mano' });
+    const p = { titulo: 'Tu plan: usar el fondo', texto: 'x' };
+    expect(htmlDespuesDePagar(d, { nivel: 'intermedio', oculto: false, plan: p })).not.toContain('Te faltan');
+    expect(htmlDespuesDePagar(d, { nivel: 'intermedio', oculto: true, plan: p })).not.toContain('Tu plan');
+    expect(htmlDespuesDePagar(d, { nivel: 'intermedio', oculto: true })).not.toContain('Ver opciones');
+  });
+});
+
+describe('el fondo aparte', () => {
+  it('dice dónde está; a la mano no hay pieza', () => {
+    expect(htmlFondoAparte(dinero({ acceso: 'mano' }), { oculto: false })).toBe('');
+    expect(htmlFondoAparte(dinero({ acceso: 'banco' }), { oculto: false })).toContain('Fondo en el banco');
+    expect(htmlFondoAparte(dinero({ acceso: 'fecha', accesoHasta: '2027-03-15' }), { oculto: false })).toContain('Hasta el 15 de marzo');
+    expect(htmlFondoAparte(dinero({ acceso: 'banco' }), { oculto: true })).not.toContain('2.400.000');
+  });
+  it('la pregunta marca la respuesta que ya había', () => {
+    expect(htmlPregunta()).toContain('una sola vez');
+    expect(htmlPregunta('banco')).toMatch(/data-acceso="banco" aria-current="true"/);
+  });
+});
+
+describe('la hoja', () => {
+  const hoja = () => document.getElementById('modal-inicio-plan');
+  const enviar = (id) => document.getElementById(id).dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+  beforeEach(() => {
+    document.body.innerHTML = '<div class="modal-overlay" id="modal-inicio-plan"><div id="inicio-plan-body"></div></div>';
+    Object.assign(S, { cuentas: [{ id: 'a', nombre: 'Bancolombia', banco: 'Bancolombia', saldo: 3307500, activa: true }], ahorro: fondo(), compromisos: COMPROMISOS, gastos: [], ingresos: [], personales: [], apartados: [] });
+    S.config = { ...S.config, planPagos: null };
+    initInicioPlan();
+  });
+  it('pregunta una vez, guarda la respuesta y ofrece las opciones', () => {
+    despachar('inicio-opciones');
+    expect(hoja().textContent).toContain('¿Puedes usar tu fondo?');
+    despachar('inicio-fondo-responder', { acceso: 'banco' });
+    expect(S.ahorro.fondoEmergencia.acceso).toBe('banco');
+    expect(hoja().textContent).toContain('Sacar una parte del fondo');
+    enviar('form-inicio-plan');
+    expect(S.config.planPagos).toEqual({ tipo: 'fondo', mes: '2026-12', hasta: null });
+    expect(planDeInicio().titulo).toContain('$852.500');
+    despachar('inicio-opciones');
+    expect(hoja().textContent).toContain('Te faltan $852.500');
+  });
+  it('un CDT pide su fecha, y sin saberla también sigue', () => {
+    despachar('inicio-opciones');
+    despachar('inicio-fondo-responder', { acceso: 'fecha' });
+    document.querySelector('[name="hasta"]').value = '2027-03-15';
+    enviar('form-inicio-fondo-fecha');
+    expect(S.ahorro.fondoEmergencia).toMatchObject({ acceso: 'fecha', accesoHasta: '2027-03-15' });
+    expect(hoja().textContent).toContain('El fondo no se puede usar');
+    despachar('inicio-fondo-sin-fecha');
+    expect(S.ahorro.fondoEmergencia.accesoHasta).toBeNull();
+  });
+  it('sin fondo no pregunta', () => {
+    S.ahorro = fondo({ activo: false });
+    S.cuentas[0].saldo = 500000;
+    despachar('inicio-opciones');
+    expect(hoja().textContent).toContain('Te faltan');
+  });
+});

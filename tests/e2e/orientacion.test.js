@@ -729,7 +729,7 @@ test.describe('Inicio en el teléfono: la guía hasta completarla (ORI.1f, ADR 2
     await expect(page.locator('#panel-primeros-pasos')).toBeHidden();
   });
 
-  test('con una cuenta: 1 de 3 y el gasto abierto con Tino; Atención hoy explica y no hay hamaca', async ({ page }) => {
+  test('con una cuenta: 1 de 3 y el gasto abierto con Tino; la lista de pagos explica y no dice "Todo al día"', async ({ page }) => {
     await abrirInicio(page, UNA_CUENTA);
     const card = page.locator('#panel-primeros-pasos');
     await expect(card).toBeVisible();
@@ -739,9 +739,8 @@ test.describe('Inicio en el teléfono: la guía hasta completarla (ORI.1f, ADR 2
     await expect(card.locator('.primeros-pasos__abierto .tino-sol')).toHaveAttribute('data-pose', 'anima');
     await expect(card.locator('.primeros-pasos__paso').last()).toContainText('Gastos › Fijos y Deudas');
     await expect(page.locator('#panel-atencion-hoy .atencion-hoy__explica')).toHaveText(EXPLICA);
-    await expect(page.locator('#panel-atencion-hoy')).toHaveAttribute('data-sin-hamaca', '');
-    await expect(page.locator('#panel-todo-al-dia')).toBeHidden();
-    // La tarjeta va antes de "Atención hoy".
+    await expect(page.locator('#panel-atencion-hoy .ini-al-dia')).toHaveCount(0);
+    // La tarjeta va antes de la lista.
     const [t, a] = await Promise.all([card.boundingBox(), page.locator('#panel-atencion-hoy').boundingBox()]);
     expect(t.y).toBeLessThan(a.y);
     // El paso abierto abre el gasto.
@@ -758,11 +757,12 @@ test.describe('Inicio en el teléfono: la guía hasta completarla (ORI.1f, ADR 2
     await expect(page).toHaveURL(/#fijos$/);
   });
 
-  test('con fijos y sin gasto: la guía sigue y la hamaca espera; "Nada pendiente hoy" vuelve', async ({ page }) => {
-    await abrirInicio(page, estadoBase({ cuentas: [NEQUI], compromisos: [FIJO] }));
+  test('con fijos y sin gasto: la guía sigue, y si no queda nada por pagar lo dice sin otro Tino', async ({ page }) => {
+    await abrirInicio(page, estadoBase({ cuentas: [NEQUI], compromisos: [{ ...FIJO, diaPago: 10, fechaCreacion: '2026-11-12T15:00:00.000Z' }] }));
     await expect(page.locator('#panel-primeros-pasos .primeros-pasos__cuenta')).toHaveText('2 de 3');
-    await expect(page.locator('#panel-todo-al-dia')).toBeHidden();
-    await expect(page.locator('#panel-atencion-hoy .atencion-hoy__frase')).toHaveText('Nada pendiente hoy');
+    const alDia = page.locator('#panel-atencion-hoy .ini-al-dia');
+    await expect(alDia.locator('.ini-al-dia__titulo')).toHaveText('Todo al día');
+    await expect(alDia.locator('img')).toHaveCount(0);
     await expect(page.locator('#panel-atencion-hoy .atencion-hoy__explica')).toHaveCount(0);
   });
 
@@ -781,11 +781,10 @@ test.describe('Inicio en el teléfono: la guía hasta completarla (ORI.1f, ADR 2
     await expect(card).toBeHidden();
   });
 
-  test('quien ya tenía todo anotado no ve la guía ni el cierre, y con el pago al día cuelga la hamaca', async ({ page }) => {
-    await abrirInicio(page, estadoBase({ cuentas: [NEQUI], gastos: [GASTO], compromisos: [FIJO] }));
-    await expect(page.locator('#panel-todo-al-dia')).toBeVisible();
+  test('quien ya tenía todo anotado no ve la guía ni el cierre, y con el mes al día sale Tino', async ({ page }) => {
+    await abrirInicio(page, estadoBase({ cuentas: [NEQUI], gastos: [GASTO], compromisos: [{ ...FIJO, diaPago: 10, fechaCreacion: '2026-11-12T15:00:00.000Z' }] }));
+    await expect(page.locator('#panel-atencion-hoy .ini-al-dia img')).toBeVisible();
     await expect(page.locator('#panel-primeros-pasos')).toBeHidden();
-    await expect(page.locator('#panel-atencion-hoy')).not.toHaveAttribute('data-sin-hamaca', '');
   });
 
   test('en escritorio no hay tarjeta', async ({ page }) => {

@@ -17,6 +17,7 @@ body.light-theme {
   /* Papel cálido (ADR 127 D1): misma luminancia que el gris anterior
      (#f6f7fa), así los -text de dominio siguen sobre 4,5:1. */
   --fk-bg-base:     #f8f7f3;
+  --fk-ini-papel:   #fbf6ec;   /* el fondo del teléfono (ADR 270 D7) */
   --fk-bg-surface:  #ffffff;
   --fk-bg-elevated: #f0eee8;
   --fk-bg-hover:    rgba(23, 32, 29, 0.04);
@@ -27,6 +28,25 @@ body.light-theme {
   --fk-papel-ranura: #c9c5bb;
   /* GAS.C: la hoja del comprobante de gasto es crema detrás del papel. */
   --fk-cmp-fondo:   #f6efe3;
+
+  /* ── PIEZAS (ADR 270 D7) ────────────────────────────────── */
+  --fk-pz-neutra:      #ffffff;
+  --fk-pz-borde:       #e6dbc3;
+  --fk-pz-vencido:     #b4232f;
+  --fk-pz-aviso:       #fbebc0;
+  --fk-pz-bien:        #dcebe2;
+  --fk-pz-bien-icono:  #1b6a51;
+  --fk-pz-fecha:       #dce1fb;
+  --fk-pz-fondo:       #c6efda;
+  --fk-pz-fondo-icono: #0b7a4e;
+  --fk-pz-entra:       #cde6da;
+  --fk-pz-deben:       #f8daec;
+  --fk-pz-cuentas:     #d3e2fb;
+  --fk-pz-cuentas-barra: #2b62bf;
+  --fk-pz-inversion:   #cff1eb;
+  --fk-pz-deuda:       #fbcfda;
+  --fk-pz-limite:      #b97a08;
+  --fk-pz-limite-paso: #b4232f;
 
   /* ── TEXTO ───────────────────────────────────────────────── */
   /* Contra base, surface y elevated: primario 15,5 / 16,7 / 14,4;

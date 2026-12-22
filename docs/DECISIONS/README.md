@@ -269,3 +269,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 267 | [Ajustes con el diseño nuevo](267-ajustes-con-el-diseno-nuevo.md) | Vigente |
 | 268 | [Regreso sin regaño: ponerse al día en un minuto](268-regreso-sin-regano.md) | Vigente (amplía el 127 D6) |
 | 269 | [Tu semana con Tino: un motivo para volver cada lunes](269-tu-semana-con-tino.md) | Vigente (modifica el 087 D1) |
+| 270 | [Inicio por niveles en el teléfono: una cifra, una lista y dónde está tu dinero](270-inicio-por-niveles-en-el-telefono.md) | Vigente (en el teléfono sustituye partes del 034, 099, 126, 152, 155, 181, 184, 202 y 203; corrige el 230 D15) |

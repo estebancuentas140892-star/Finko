@@ -317,7 +317,7 @@ document.addEventListener('click', e => {
 ## 8. CSS - capas `@layer`
 
 ```css
-@layer reset, base, tokens, layout, components, modals, themes, a11y, responsive, utils;
+@layer reset, base, tokens, layout, components, modals, themes, a11y, responsive, identidad, inicio, captura, utils;
 ```
 
 | Capa | Contenido |
@@ -331,6 +331,7 @@ document.addEventListener('click', e => {
 | `themes` | Modo oscuro (default) y claro (`body.light-theme`) |
 | `a11y` | `prefers-reduced-motion`, alto contraste, `forced-colors` |
 | `responsive` | Breakpoints: 1680px / 1440px / 1024px / 768px / 540px / 360px |
+| `inicio` | Inicio en el teléfono (`inicio.css`, ADR 270) |
 | `utils` | `.sr-only`, `.visually-hidden`, helpers de display |
 
 ### 8.1 Sistema de íconos SVG
@@ -467,13 +468,13 @@ Estos archivos **no están organizados por dominio**, sino por tipo de widget o 
 | `buttons.css` | Botones y cards genéricas |
 | `charts.css` | Sparkline + donut, modal de importar CSV, chooser entidad/personal, estrategia de pago de deudas |
 | `config.css` | Configuración (perfil, notificaciones, datos, acerca de), install PWA, Agenda/Calendario |
-| `domain.css` | Grupo grande y heterogéneo: calculadoras (posible código muerto, ver nota abajo), herramienta-inline, ingresos-card, mes-nav, filtros-bar/chip, distribución de ingreso, gastos-resumen, apartados, abono a deudas, cuenta-picker/multi/sel, widgets de Inicio, personales-resumen, form de apartados, casa de Ahorro, banner-propósito, escáner de documentos (ADR 228) |
+| `domain.css` | Grupo grande y heterogéneo: calculadoras (ver nota), herramienta-inline, ingresos-card, mes-nav, filtros-bar/chip, distribución de ingreso, gastos-resumen, apartados, abono a deudas, cuenta-picker/multi/sel, widgets de Inicio, personales-resumen, form de apartados, casa de Ahorro, banner-propósito, escáner de documentos (ADR 228) |
 | `forms.css` | Sistema de íconos SVG de línea, inputs/formularios |
 | `nudges.css` | Sistema de nudges (5 niveles), logro toast, bank avatar/picker, badges de dominio |
 | `analysis.css` | Todo el panel de Análisis: bento, métricas, salud financiera, presupuesto, ahorro, inversión, gastos, patrimonio |
 | `aprende.css` | Ruta de Aprende y lección a pantalla completa |
 
-Capas base (sin agrupar por widget, aplican a toda la app): `reset.css`, `base.css`, `tokens.css`, `layout.css`, `modals.css`, `themes.css`, `a11y.css`, `responsive.css`, `utils.css`. Ver el orden de cascada en [`styles/main.css`](../styles/main.css) y la tabla de `@layer` en la sección 8.
+Las capas base llevan el nombre de su archivo: ver [`styles/main.css`](../styles/main.css) y la sección 8.
 
 **Nota:** `.calc-*` en `domain.css` (líneas 7-190) puede ser código muerto desde que se retiraron las Calculadoras (2026-06-07). Verificar antes de borrar.
 

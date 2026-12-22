@@ -12,6 +12,24 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(inicio): INI.9b e INI.9c, qué hacer si no alcanza y lo propio de Avanzado · 2026-12-22
+
+[ADR 270](DECISIONS/270-inicio-por-niveles-en-el-telefono.md) D8 a D10; ficha [`contexto/inicio.md`](contexto/inicio.md). SW v1040.
+
+- "Ver opciones" guarda un plan que no mueve dinero. "Esperar un ingreso" caduca la víspera del pago: ese es el recordatorio.
+- El fondo que hay que ir a sacar, o que tiene fecha, sale del disponible del teléfono. Se pregunta una vez y se cambia tocando su pieza.
+- `infra/festivos.js` calcula los festivos por ley, sin tabla anual.
+- El patrimonio de Avanzado usa las cuentas de Análisis; sin el total de una deuda no se dice.
+
+### feat(inicio): INI.9a, Inicio por niveles en el teléfono · 2026-12-22
+
+[ADR 270](DECISIONS/270-inicio-por-niveles-en-el-telefono.md) D1 a D7; ficha [`contexto/inicio.md`](contexto/inicio.md). SW v1039. Lienzo aprobado.
+
+- "Puedes gastar" de Principiante ya no cuenta el fondo de emergencia, en los dos anchos: la cifra baja para quien tiene uno. Sin fijos ni deudas anotados, en el teléfono no se promete nada.
+- "Atención hoy" y "Esta semana" son una sola lista hasta fin de mes que suma lo mismo que se descuenta arriba (`infra/inicio.js`, con prueba).
+- `styles/inicio.css` es la única hoja de Inicio en el teléfono: salieron unas 150 reglas de `identidad.css` y `responsive.css`.
+- `ui/hamaca.js` quedó sin uso y sin cablear; borrarlo espera confirmación.
+
 ### fix(telefono): TXT.1, enlaces largos y la frase del pago automático · 2026-12-22
 
 Sin ADR (aplica el 199 D2); ficha [`contexto/telefonos.md`](contexto/telefonos.md). SW v1038.

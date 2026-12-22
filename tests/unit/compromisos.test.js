@@ -48,7 +48,7 @@ import { renderLoteCard, renderFormPagoLote, ordenarLote } from '../../modules/d
 import { renderListaCompromisos, setFiltroPorPagar, getFiltroPorPagar, setGrupoDeudas, tituloDeuda } from '../../modules/dominio/compromisos/views/lista.js';
 import { navegarMesBloque, irAMesActualBloque, prefijoMesBloque } from '../../modules/infra/mes-bloque.js';
 import { renderAlertaDeudasDurmiendo } from '../../modules/dominio/compromisos/views/alertas.js';
-import { renderPanelPrioridades, renderPanelVencidos, cuandoSemana } from '../../modules/dominio/compromisos/views/dashboard.js';
+import { otrosDeLaSemana, renderPanelVencidos, cuandoSemana } from '../../modules/dominio/compromisos/views/dashboard.js';
 import { renderResumenExtra, renderImpactoAvalancha, renderComparativaRenegociacion, renderComparativaConsolidacion } from '../../modules/dominio/compromisos/views/estrategia-impacto.js';
 import { renderEstrategiaPago, setEstrategiaUI, renderEntradaPlanSalida, htmlEntradaPlanSalida } from '../../modules/dominio/compromisos/views/estrategia.js';
 import { renderHeroCompromisos } from '../../modules/dominio/compromisos/views/hero.js';
@@ -3295,113 +3295,64 @@ describe('renderAlertaDeudasDurmiendo() - saldo pendiente (regresión $NaN)', ()
   });
 });
 
-// ── renderPanelPrioridades() ─────────────────────────────────────
+// ── Inicio: lo que viene en el teléfono y la tarjeta de escritorio ─
 
-// DSK.1d (ADR 070 D8): desde 1024px estas dos tarjetas se fusionan en "Lo que
-// tienes que pagar". Los cinco bloques que siguen cubren la forma de móvil,
-// que no cambió, así que falsean el ancho: happy-dom no tiene viewport real y
-// su `matchMedia` responde contra 1024x768, o sea el lado de escritorio.
-// Mismo apaño que usan agenda.test.js y analisis.test.js.
+// happy-dom no tiene viewport real y su `matchMedia` responde contra
+// 1024x768, o sea el lado de escritorio: los bloques del teléfono falsean el
+// ancho. Mismo apaño que usan agenda.test.js y analisis.test.js.
 const _matchMediaReal = window.matchMedia;
 const anchoMovil       = () => { window.matchMedia = () => ({ matches: false }); };
 const anchoEscritorio  = () => { window.matchMedia = () => ({ matches: true  }); };
 const restaurarAncho   = () => { window.matchMedia = _matchMediaReal; };
 
-describe('renderPanelPrioridades() - monto por tipo (regresión: deudas sin cifra)', () => {
-  beforeEach(anchoMovil);
-  afterEach(restaurarAncho);
-
-  beforeEach(() => {
-    document.body.innerHTML = '<div id="panel-prioridades"></div>';
-    S.compromisos = [];
-    S.personales  = [];
-    S.apartados   = [];
+describe('otrosDeLaSemana() (ADR 270 D3)', () => {
+  const _enDias = n => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); };
+  const _iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const ingreso = (o = {}) => ({
+    id: 'i1', descripcion: 'Salario', monto: 4_200_000, frecuencia: 'Mensual', categoria: 'Salario',
+    diaPago: _enDias(1).getDate(), activo: true, fechaCreacion: '2025-01-01T00:00:00.000Z', ...o,
+  });
+  const prestamo = (persona, dias, o = {}) => ({
+    id: persona, persona, monto: 50_000, pagado: 0, liquidado: false, fechaLimite: _iso(_enDias(dias)), ...o,
   });
 
-  it('muestra la cuota mensual de una deuda próxima a vencer', () => {
-    S.compromisos = [{
-      id: 'd1', descripcion: 'Préstamo moto', tipo: 'deuda-entidad',
-      saldoTotal: 5_800_000, cuotaMensual: 410_000, frecuencia: 'Mensual',
-      diaPago: DIA_MANANA, activo: true, fechaCreacion: '2025-01-15T10:00:00Z',
-    }];
-    renderPanelPrioridades();
-    const html = document.getElementById('panel-prioridades').innerHTML;
-    expect(html).toContain('Préstamo moto');
-    expect(html).toContain('$410.000');
+  beforeEach(() => { S.compromisos = []; S.personales = []; S.apartados = []; S.ingresos = []; });
+  afterEach(() => { S.personales = []; S.apartados = []; S.ingresos = []; });
+
+  it('trae el ingreso, lo que te deben y la reserva, cada uno con su tipo y su día', () => {
+    S.ingresos = [ingreso()];
+    S.personales = [prestamo('Ana', 2, { pagado: 20_000 })];
+    S.apartados = [{ id: 'a1', nombre: 'SOAT moto', montoObjetivo: 120_000, montoActual: 0, fechaObjetivo: _iso(_enDias(3)), completado: false }];
+    expect(otrosDeLaSemana()).toEqual(expect.arrayContaining([
+      { tipo: 'ingreso', descripcion: 'Salario', monto: 4_200_000, dias: 1 },
+      { tipo: 'personal', descripcion: 'Ana te debe', monto: 30_000, dias: 2 },
+      { tipo: 'apartado', descripcion: 'SOAT moto', monto: 120_000, dias: 3 },
+    ]));
+    expect(otrosDeLaSemana()).toHaveLength(3);
   });
 
-  it('sigue mostrando el monto de los gastos fijos', () => {
-    S.compromisos = [compromisoBase({ diaPago: DIA_MANANA })];
-    renderPanelPrioridades();
-    const html = document.getElementById('panel-prioridades').innerHTML;
-    expect(html).toContain('$1.500.000');
+  // MV2.15a (ADR 099 D2, "hoy es hoy"): lo de hoy lo dice lo que necesita tu
+  // atención; lo que viene empieza mañana y llega a siete días.
+  it('lo de hoy no sale, lo de mañana sí, y lo de la otra semana tampoco', () => {
+    S.ingresos = [ingreso({ diaPago: _enDias(0).getDate() })];
+    S.personales = [prestamo('Juan', 0), prestamo('Ana', 1), prestamo('Eva', 7), prestamo('Luis', 8)];
+    expect(otrosDeLaSemana().map(o => o.descripcion)).toEqual(['Ana te debe', 'Eva te debe']);
   });
 
-  // MV2.15b (ADR 099 D5): el pie dice lo que sale en la semana, no un
-  // "total de próximas prioridades".
-  it('arriba, lo que sale en la semana (IN.1, ADR 099 D5, ADR 126 D4)', () => {
-    S.compromisos = [
-      compromisoBase({ id: 'c1', descripcion: 'Arriendo', monto: 1_500_000, diaPago: DIA_MANANA }),
-      { id: 'd1', descripcion: 'Préstamo moto', tipo: 'deuda-entidad',
-        saldoTotal: 5_800_000, cuotaMensual: 410_000, frecuencia: 'Mensual',
-        diaPago: DIA_MANANA, activo: true, fechaCreacion: '2025-01-15T10:00:00Z' },
-    ];
-    renderPanelPrioridades();
-    const totales = document.querySelector('#panel-prioridades .esta-semana__totales').textContent;
-    expect(totales).toContain('Sale $1.910.000');
+  it('los fijos y las deudas no van aquí: los trae pagosDeInicio()', () => {
+    S.compromisos = [compromisoBase({ diaPago: _enDias(1).getDate() })];
+    expect(otrosDeLaSemana()).toEqual([]);
   });
 
-  // INI.3 (ADR 153 D7): sin nada en la semana no hay tarjeta ni "Todo al
-  // día" escrito; el vacío lo dice Tino (CSS), y solo si tampoco hay pagos hoy.
-  // SIT.1d (ADR 202 D9): el bloque queda con su título, su enlace y una fila
-  // con lo próximo; el CSS lo esconde cuando Atención hoy no trae un pago.
-  it('sin nada en los próximos 7 días (hay activos), una fila "Nada más esta semana"', () => {
-    S.compromisos = [compromisoBase({ diaPago: DIA_FUTURO })]; // fuera de la ventana de 7 días
-    renderPanelPrioridades();
-    const el = document.getElementById('panel-prioridades');
-    expect(el.hidden).toBe(false);
-    expect(el.querySelector('.esta-semana--vacia .esta-semana__titulo').textContent).toBe('Esta semana');
-    expect(el.querySelector('.esta-semana__vacia-titulo').textContent).toBe('Nada más esta semana');
-    expect(el.querySelector('.esta-semana__lista')).toBeNull();
-    expect(el.querySelector('.esta-semana__calendario').getAttribute('href')).toBe('#agenda');
-  });
-
-  it('no duplica un compromiso que vence hoy: solo vive en Pendientes del mes (IN.7)', () => {
-    S.compromisos = [compromisoBase({ id: 'c1', descripcion: 'Arriendo', diaPago: DIA_HOY })];
-    renderPanelPrioridades();
-    const el = document.getElementById('panel-prioridades');
-    expect(el.innerHTML).not.toContain('Arriendo');
-    // Con un pago hoy, "Todo al día" sería falso: la semana dice "Nada más".
-    expect(el.innerHTML).not.toContain('Todo al día');
-    expect(el.querySelector('.esta-semana__lista')).toBeNull();
-  });
-
-  // MV2.15a (ADR 099 D2, "hoy es hoy"): lo de hoy vive en "Atención hoy";
-  // esta lista empieza mañana. Antes mostraba los préstamos y apartados del
-  // día porque no tenían otro panel en móvil.
-  it('un préstamo personal que vence hoy no sale; el de mañana sí', () => {
-    const local = (n) => {
-      const d = new Date();
-      d.setDate(d.getDate() + n);
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    };
-    S.compromisos = [];
-    S.apartados   = [];
-    S.personales  = [
-      { id: 'p1', persona: 'Juan', monto: 100_000, pagado: 0, liquidado: false, fechaLimite: local(0) },
-      { id: 'p2', persona: 'Ana',  monto:  50_000, pagado: 0, liquidado: false, fechaLimite: local(1) },
-    ];
-    renderPanelPrioridades();
-    const html = document.getElementById('panel-prioridades').innerHTML;
-    expect(html).not.toContain('Juan te debe');
-    expect(html).toContain('Ana te debe');
+  it('un préstamo ya saldado no sale', () => {
+    S.personales = [prestamo('Ana', 2, { liquidado: true })];
+    expect(otrosDeLaSemana()).toEqual([]);
   });
 });
 
 // -- MOV.1 ficha 14 (C3): la direccion del dinero se lee sin color ---
 
-describe('renderPanelPrioridades() - direccion con flecha y signo (ficha 14)', () => {
-  beforeEach(anchoMovil);
+describe('renderPanelVencidos() - direccion con flecha y signo (ficha 14)', () => {
   afterEach(restaurarAncho);
 
   const _fechaEnDias = n => {
@@ -3411,55 +3362,9 @@ describe('renderPanelPrioridades() - direccion con flecha y signo (ficha 14)', (
   };
 
   beforeEach(() => {
-    document.body.innerHTML = '<div id="panel-prioridades"></div>';
     S.compromisos = [];
     S.personales  = [];
     S.apartados   = [];
-  });
-
-  const filas = () => [...document.querySelectorAll('.esta-semana__fila')];
-
-  // ADR 126 D4: en el teléfono la dirección la dice el signo del monto; la
-  // flecha se queda en escritorio (`_filaObligacion`).
-  it('lo que te deben entra: monto con signo mas', () => {
-    S.personales = [{ id: 'p1', persona: 'Juan', monto: 150_000, pagado: 0,
-      liquidado: false, fechaLimite: _fechaEnDias(2) }];
-    renderPanelPrioridades();
-    const fila = filas()[0];
-    expect(fila.querySelector('.obligacion-dir')).toBeNull();
-    expect(fila.querySelector('.esta-semana__monto').textContent.trim()).toBe('+$150.000');
-  });
-
-  it('lo que debes sale: monto con signo menos', () => {
-    S.compromisos = [compromisoBase({ descripcion: 'Arriendo', monto: 300_000, diaPago: DIA_MANANA })];
-    renderPanelPrioridades();
-    const fila = filas()[0];
-    expect(fila.querySelector('.obligacion-dir')).toBeNull();
-    expect(fila.querySelector('.esta-semana__monto').textContent.trim()).toBe('-$300.000');
-  });
-
-  it('un apartado no lleva flecha ni signo: no le mueve dinero a nadie', () => {
-    S.apartados = [{ id: 'a1', nombre: 'SOAT moto', montoObjetivo: 120_000,
-      montoActual: 0, fechaObjetivo: _fechaEnDias(3), completado: false }];
-    renderPanelPrioridades();
-    const fila = filas()[0];
-    expect(fila.querySelector('.obligacion-dir')).toBeNull();
-    expect(fila.querySelector('.esta-semana__monto').textContent.trim()).toBe('$120.000');
-  });
-
-  // ADR 126 D4: el recuadro del día es decorativo y se escribe una sola vez
-  // por día; la fila siguiente del mismo día deja un hueco.
-  it('el recuadro del día es decorativo y no se repite el mismo día', () => {
-    S.personales = [{ id: 'p1', persona: 'Juan', monto: 150_000, pagado: 0,
-      liquidado: false, fechaLimite: _fechaEnDias(2) }];
-    S.apartados = [{ id: 'a1', nombre: 'SOAT moto', montoObjetivo: 120_000,
-      montoActual: 0, fechaObjetivo: _fechaEnDias(2), completado: false }];
-    renderPanelPrioridades();
-    const [primero, segundo] = filas().map(f => f.querySelector('.esta-semana__cuando'));
-    expect(primero.getAttribute('aria-hidden')).toBe('true');
-    expect(primero.querySelector('b')).not.toBeNull();
-    expect(segundo.classList.contains('esta-semana__cuando--hueco')).toBe(true);
-    expect(segundo.textContent).toBe('');
   });
 
   it('en escritorio la tarjeta fusionada usa la misma señal', () => {
@@ -3788,133 +3693,12 @@ describe('Lo que tienes que pagar (escritorio) - anatomía de fila con teja', ()
   });
 });
 
-describe('renderPanelPrioridades() - Esta semana (MV2.15b, ADR 099 D5)', () => {
-  beforeEach(anchoMovil);
-  afterEach(restaurarAncho);
-
-  const _enDias = n => {
-    const d = new Date();
-    return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
-  };
-  const _iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  const ingreso = (o = {}) => ({
-    id: 'i1', descripcion: 'Salario', monto: 4_200_000, frecuencia: 'Mensual', categoria: 'Salario',
-    diaPago: _enDias(1).getDate(), activo: true, fechaCreacion: '2025-01-01T00:00:00.000Z', ...o,
-  });
-  const panel = () => document.getElementById('panel-prioridades');
-
-  beforeEach(() => {
-    document.body.innerHTML = '<div id="panel-prioridades"></div>';
-    S.compromisos = [];
-    S.personales  = [];
-    S.apartados   = [];
-    S.ingresos    = [];
-  });
-  afterEach(() => { S.ingresos = []; });
-
-  it('el título es "Esta semana", sin ícono inline, con salida al Calendario', () => {
-    S.compromisos = [compromisoBase({ diaPago: DIA_MANANA })];
-    renderPanelPrioridades();
-    const titulo = panel().querySelector('.esta-semana__titulo');
-    expect(titulo.querySelector('svg')).toBeNull();
-    expect(titulo.textContent.trim()).toBe('Esta semana');
-    expect(panel().querySelector('.esta-semana__calendario').getAttribute('href')).toBe('#agenda');
-  });
-
-  // La fecha real de mañana: DIA_MANANA envuelve en 1..28 y el 29 vale 2.
-  it('la teja dice "Mañana" y el número; el tipo y "en N días" solo los oye el lector (SIT.2c, ADR 203 D8)', () => {
-    const manana = _enDias(1).getDate();
-    S.compromisos = [compromisoBase({ descripcion: 'Arriendo', diaPago: manana })];
-    renderPanelPrioridades();
-    const fila = panel().querySelector('.esta-semana__fila');
-    const teja = fila.querySelector('.esta-semana__cuando');
-    expect(teja.querySelector('i').textContent).toBe('Mañana');
-    expect(teja.querySelector('b').textContent).toBe(String(manana));
-    expect(teja.querySelector('em')).toBeNull();
-    expect(teja.classList.contains('esta-semana__cuando--manana')).toBe(true);
-    expect(fila.querySelector('.esta-semana__nombre').textContent).toBe('Arriendo');
-    expect(fila.querySelector('.esta-semana__tipo')).toBeNull();
-    expect(fila.querySelector('.esta-semana__lector').textContent).toMatch(/^Gasto fijo, \p{Lu}\p{Ll}+ \d{1,2}, mañana: -\$/u);
-    // El monto flota antes del nombre; nada se une con punto.
-    expect(fila.querySelector('.fila__texto').firstElementChild.classList.contains('fila__der')).toBe(true);
-    expect(panel().textContent).not.toContain(' · ');
-    expect(panel().querySelector('.prioridades-card__group-label')).toBeNull();
-  });
-
-  it('pasado mañana la teja dice el día corto, sin "Mañana" (SIT.2c)', () => {
-    const fecha = _enDias(2);
-    S.compromisos = [compromisoBase({ descripcion: 'Arriendo', diaPago: fecha.getDate() })];
-    renderPanelPrioridades();
-    const teja = panel().querySelector('.esta-semana__cuando');
-    expect(teja.querySelector('i').textContent).not.toBe('Mañana');
-    expect(teja.classList.contains('esta-semana__cuando--manana')).toBe(false);
-    expect(panel().querySelector('.esta-semana__lector').textContent).toContain('en 2 días');
-  });
-
+describe('cuandoSemana()', () => {
   // Las filas de escritorio (AH.1d) dicen cuándo como la pastilla de "próximo".
-  it('cuandoSemana(): "mañana" y "en N días" desde pasado mañana', () => {
+  it('"mañana" y "en N días" desde pasado mañana', () => {
     const lunes = new Date(2026, 10, 16);
     expect(cuandoSemana(3, lunes)).toBe('Jue 19 · en 3 días');
     expect(cuandoSemana(1, lunes)).toBe('Mar 17 · mañana');
-  });
-
-  it('el día de pago de un ingreso entra: signo más, color de ingreso y "ingreso"', () => {
-    S.ingresos = [ingreso()];
-    renderPanelPrioridades();
-    const fila = panel().querySelector('.esta-semana__fila');
-    expect(fila.querySelector('.esta-semana__nombre').textContent).toBe('Salario');
-    expect(fila.querySelector('.esta-semana__lector').textContent).toMatch(/^Ingreso, /);
-    const monto = fila.querySelector('.esta-semana__monto');
-    expect(monto.textContent.trim()).toBe('+$4.200.000');
-    expect(monto.classList.contains('esta-semana__monto--entra')).toBe(true);
-    // ADR 126 D4: los totales van arriba de la tarjeta. SIT.2c (ADR 203 D8):
-    // "Entra $X" es una unidad, el rótulo y su cifra en línea.
-    const totales = panel().querySelector('.esta-semana__totales');
-    expect(totales.textContent).toContain('Entra $4.200.000');
-    expect(totales.querySelector('.esta-semana__par').classList.contains('fk-unidad')).toBe(true);
-    expect(totales.querySelector('.esta-semana__rotulo')).toBeNull();
-    expect(totales.textContent).toContain('Sin pagos esta semana');
-    expect(totales.nextElementSibling.classList.contains('esta-semana__cuerpo')).toBe(true);
-  });
-
-  it('un ingreso que cae hoy no sale: lo dice "Atención hoy"', () => {
-    S.ingresos = [ingreso({ diaPago: _enDias(0).getDate() })];
-    renderPanelPrioridades();
-    expect(panel().innerHTML).not.toContain('Salario');
-  });
-
-  it('el mismo día, lo que entra va primero', () => {
-    S.compromisos = [compromisoBase({ descripcion: 'Arriendo', diaPago: _enDias(1).getDate() })];
-    S.ingresos = [ingreso()];
-    renderPanelPrioridades();
-    const nombres = [...panel().querySelectorAll('.esta-semana__nombre')].map(n => n.textContent);
-    expect(nombres).toEqual(['Salario', 'Arriendo']);
-  });
-
-  it('tope de cuatro filas; el resto es la fila de pie y los totales cuentan toda la semana', () => {
-    S.personales = [1, 2, 3, 4, 5].map(n => ({
-      id: `p${n}`, persona: `Persona ${n}`, monto: 10_000, pagado: 0, liquidado: false, fechaLimite: _iso(_enDias(n)),
-    }));
-    renderPanelPrioridades();
-    expect(panel().querySelectorAll('.esta-semana__fila')).toHaveLength(4);
-    const resto = panel().querySelector('.esta-semana__cuerpo .esta-semana__resto');
-    expect(resto.textContent).toContain('Y 1 más en el Calendario');
-    expect(resto.getAttribute('href')).toBe('#agenda');
-    expect(panel().querySelector('.esta-semana__totales').textContent).toContain('Entra $50.000');
-  });
-
-  it('un apartado no cuenta en los totales: no le mueve dinero a nadie', () => {
-    S.apartados = [{ id: 'a1', nombre: 'SOAT moto', montoObjetivo: 120_000,
-      montoActual: 0, fechaObjetivo: _iso(_enDias(3)), completado: false }];
-    renderPanelPrioridades();
-    const totales = panel().querySelector('.esta-semana__totales').textContent;
-    expect(totales).not.toContain('$120.000');
-    expect(totales).toContain('Sin pagos esta semana');
-  });
-
-  it('sin ninguna fuente activa, el panel no se muestra', () => {
-    renderPanelPrioridades();
-    expect(panel().hidden).toBe(true);
   });
 });
 
@@ -3931,8 +3715,7 @@ describe('renderPanelVencidos() - "Lo que tienes que pagar" en escritorio (DSK.1
     vi.setSystemTime(new Date(2026, 6, 15)); // 15 julio 2026
     document.body.innerHTML = `
       <div id="panel-vencidos" class="bento__cell bento__cell--flat bento__cell--half"
-           aria-label="Deudas y pagos vencidos"></div>
-      <div id="panel-prioridades"></div>`;
+           aria-label="Deudas y pagos vencidos"></div>`;
     S.compromisos = [];
     S.personales  = [];
     S.apartados   = [];
@@ -3958,7 +3741,6 @@ describe('renderPanelVencidos() - "Lo que tienes que pagar" en escritorio (DSK.1
   it('una sola tarjeta con lo vencido al frente y lo que viene detrás', () => {
     sembrarMixto();
     renderPanelVencidos();
-    renderPanelPrioridades();
 
     expect(panel().querySelector('.card__title').textContent).toBe('Lo que tienes que pagar');
     const grupos = [...panel().querySelectorAll('.prioridades-card__group-label')]
@@ -3966,12 +3748,6 @@ describe('renderPanelVencidos() - "Lo que tienes que pagar" en escritorio (DSK.1
     expect(grupos[0]).toBe('Pagos vencidos');
     expect(grupos).toHaveLength(2);
     expect(panel().querySelectorAll('.prioridades-card__item')).toHaveLength(3);
-
-    // Y la celda de al lado se queda sin contenido propio: lo que mostraba
-    // vive dentro de esta tarjeta.
-    const prioridades = document.getElementById('panel-prioridades');
-    expect(prioridades.hidden).toBe(true);
-    expect(prioridades.innerHTML).toBe('');
   });
 
   // D9: la tarjeta ES la celda. Antes iba dentro de una celda `--flat`, con su
@@ -4082,18 +3858,14 @@ describe('renderPanelVencidos() - "Lo que tienes que pagar" en escritorio (DSK.1
   });
 
   // Bajo 1024px nada de esto pasa: es territorio de la auditoría móvil.
-  it('bajo el umbral vuelven las dos tarjetas de siempre', () => {
+  it('bajo el umbral vuelve la tarjeta de siempre', () => {
     sembrarMixto();
     anchoMovil();
     renderPanelVencidos();
-    renderPanelPrioridades();
 
     expect(panel().querySelector('.vencidos-card__title').textContent).toContain('Pendientes del mes');
     expect(panel().classList.contains('bento__cell--flat')).toBe(true);
     expect(panel().classList.contains('obligaciones-card')).toBe(false);
-    expect(document.getElementById('panel-prioridades').hidden).toBe(false);
-    // MV2.15b (ADR 099 D5): la celda de móvil es "Esta semana".
-    expect(document.querySelector('.esta-semana__titulo').textContent).toBe('Esta semana');
   });
 });
 

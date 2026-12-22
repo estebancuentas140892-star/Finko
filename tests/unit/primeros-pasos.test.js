@@ -155,17 +155,16 @@ describe('contenidoPrimerosPasos(): el cierre, una vez', () => {
 });
 
 describe('htmlAtencionHoy() sin fijos ni deudas (ORI.1f)', () => {
-  it('dice en una línea qué va a mostrar, sin Tino ni "Nada pendiente hoy"', () => {
-    const d = _dom(htmlAtencionHoy([], { conPagos: false }));
+  it('dice en una línea qué va a mostrar, sin decir que todo está al día', () => {
+    const d = _dom(htmlAtencionHoy([], { titulo: 'Tus pagos', alDia: '<p class="al-dia"></p>', conPagos: false }));
     expect(d.querySelector('.atencion-hoy__explica-t').textContent)
       .toBe('Aquí te avisaremos qué pagar hoy y esta semana, cuando anotes tus fijos y deudas.');
-    expect(d.querySelector('.atencion-hoy__ok')).toBeNull();
-    expect(d.querySelector('.tino-sol')).toBeNull();
+    expect(d.querySelector('.al-dia')).toBeNull();
   });
 
-  it('con fijos o deudas sigue "Nada pendiente hoy"', () => {
-    const d = _dom(htmlAtencionHoy([], { conPagos: true }));
-    expect(d.querySelector('.atencion-hoy__ok .atencion-hoy__frase').textContent).toBe('Nada pendiente hoy');
+  it('con fijos o deudas, "Todo al día"', () => {
+    const d = _dom(htmlAtencionHoy([], { titulo: 'Tus pagos', alDia: '<p class="al-dia"></p>', conPagos: true }));
+    expect(d.querySelector('.al-dia')).not.toBeNull();
     expect(d.querySelector('.atencion-hoy__explica')).toBeNull();
   });
 });

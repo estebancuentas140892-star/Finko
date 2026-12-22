@@ -504,7 +504,7 @@ test.describe('Ocultar/mostrar el dinero disponible (IN.2)', () => {
     await expect(panel).toContainText('$1.450.000');
   });
 
-  test('móvil: la banda de escritorio no existe, el saldo va sin tarjeta sobre la banda de marca y el ojo va en el encabezado (DSK.1b, ADR 070 D6, ADR 106 D3, ADR 126 D2, ADR 127 D7)', async ({ page }) => {
+  test('móvil: la banda de escritorio no existe, el saldo va suelto sobre el fondo y el ojo va en el encabezado (DSK.1b, ADR 070 D6, ADR 106 D3, ADR 270 D7)', async ({ page }) => {
     // Contracara del test anterior: el envoltorio `.banda-inicio` es
     // `display: contents` bajo 1024px, así que sus dos hijos vuelven a ser
     // celdas sueltas del bento. Si alguien quita ese `contents`, este test cae.
@@ -534,20 +534,14 @@ test.describe('Ocultar/mostrar el dinero disponible (IN.2)', () => {
       return {
         borde: c.borderTopWidth,
         fondo: c.backgroundImage,
-        radioArriba: c.borderTopLeftRadius,
-        ancho: Math.round(el.getBoundingClientRect().width),
         decor: el.querySelector('.decor') ? getComputedStyle(el.querySelector('.decor')).display : 'none',
       };
     });
-    // ADR 126 D2: en el teléfono el saldo va suelto, sin tarjeta: sin borde
-    // y sin la forma decorativa de escritorio. ADR 127 D7: lo que tiene
-    // detrás es la banda de marca, a sangre (los 390 px del ancho) y sin
-    // esquinas de arriba, que continúa el bosque del encabezado.
+    // ADR 270 D7: en el teléfono el saldo va suelto sobre el papel: sin
+    // borde, sin banda de marca y sin la forma decorativa de escritorio.
     expect(hero.borde).toBe('0px');
     expect(hero.decor).toBe('none');
-    expect(hero.fondo).toContain('linear-gradient');
-    expect(hero.radioArriba).toBe('0px');
-    expect(hero.ancho).toBe(390);
+    expect(hero.fondo).toBe('none');
 
     // El ojo no se movió del DOM: sigue siendo hermano de la etiqueta, no un
     // hijo suyo. En el teléfono se calla y manda el del encabezado, junto a
@@ -567,7 +561,7 @@ test.describe('Ocultar/mostrar el dinero disponible (IN.2)', () => {
     await expect(page.locator('#saldo-fichas')).toBeVisible();
   });
 
-  test('Pendientes del mes en móvil: lo vencido y lo de hoy viven en "Atención hoy" (IN.8e, ADR 099 D1)', async ({ page }) => {
+  test('Pendientes del mes en móvil: lo vencido y lo de hoy viven en los pagos del mes (IN.8e, ADR 270 D3)', async ({ page }) => {
     // La tarjeta "Pendientes del mes" de móvil (IN.8e) ya no se ve bajo
     // 1024px: la reemplaza la lista de "Atención hoy" (MV2.15a, ADR 099). El
     // caso es el mismo de siempre (uno vencido hace 2 días y uno que vence
@@ -608,13 +602,12 @@ test.describe('Ocultar/mostrar el dinero disponible (IN.2)', () => {
 
     await expect(page.locator('#panel-vencidos')).toBeHidden();
 
-    // Cada pago es una fila con su estado en su color, lo vencido primero
-    // (INI.7b, ADR 184 D2; sin línea roja, ADR 019).
-    const filas = page.locator('#panel-atencion-hoy .atencion-hoy__lista--pagos .fila-atencion');
+    // Cada pago dice su estado con ícono y palabra, lo vencido primero.
+    const filas = page.locator('#panel-atencion-hoy .ini-ahora');
     await expect(filas).toHaveCount(2);
-    await expect(filas.nth(0).locator('.fila-atencion__nombre')).toHaveText('Tarjeta Visa');
-    await expect(filas.nth(0).locator('.fila-atencion__estado--vencido')).toBeVisible();
-    await expect(filas.nth(1).locator('.fila-atencion__estado--hoy')).toHaveText('Vence hoy');
+    await expect(filas.nth(0).locator('.ini-nombre')).toHaveText('Tarjeta Visa');
+    await expect(filas.nth(0)).toHaveClass(/ini-ahora--vencido/);
+    await expect(filas.nth(1).locator('.ini-ahora__estado')).toHaveText('Vence hoy');
 
     // Y se pagan juntos: "Pagar los 2" abre el lote con exactamente esos dos.
     const pagar = page.locator('#panel-atencion-hoy [data-action="inicio-pagar-lote"]');
@@ -6187,7 +6180,6 @@ test.describe('DSK.1d - "Lo que tienes que pagar" (ADR 070 D8/D9)', () => {
 
     const panel = page.locator('#panel-vencidos');
     await expect(panel.locator('.card__title')).toHaveText('Lo que tienes que pagar');
-    await expect(page.locator('#panel-prioridades')).toBeHidden();
 
     const grupos = panel.locator('.prioridades-card__group-label');
     await expect(grupos.first()).toHaveText('Pagos vencidos');
@@ -6335,7 +6327,7 @@ test.describe('DSK.1c - "Atención hoy" deja de ser un 2x2 dependiente del estad
 
     const orden = await page.evaluate(() => {
       const wrap = document.querySelector('.atencion-hoy__avisos');
-      const sel = '#panel-distribuir-inicio, #panel-vencidos, #panel-prioridades, #panel-avisos';
+      const sel = '#panel-distribuir-inicio, #panel-vencidos, #panel-donde, #panel-avisos';
       return {
         avisosEsContents: getComputedStyle(wrap).display === 'contents',
         secuencia: [...document.querySelectorAll(sel)].map(c => c.id),
@@ -6343,7 +6335,7 @@ test.describe('DSK.1c - "Atención hoy" deja de ser un 2x2 dependiente del estad
     });
     expect(orden.avisosEsContents).toBe(true);
     expect(orden.secuencia).toEqual([
-      'panel-distribuir-inicio', 'panel-avisos', 'panel-vencidos', 'panel-prioridades',
+      'panel-distribuir-inicio', 'panel-avisos', 'panel-vencidos', 'panel-donde',
     ]);
   });
 });

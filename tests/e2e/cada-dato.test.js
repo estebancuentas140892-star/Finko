@@ -177,29 +177,29 @@ test.describe('Inicio sin información (SIT.1d, ADR 202 D9)', () => {
   const enDiasExactos = (n) => { const d = new Date(hoy); d.setDate(hoy.getDate() + n); return d.getDate(); };
   const cuenta = { id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 500_000, activa: true, fechaCreacion: creada };
 
-  test('sin nada hoy y con algo en la semana: "Nada pendiente hoy" y lo próximo', async ({ page }) => {
+  test('sin nada hoy y con un solo pago más este mes: su día y su cifra se leen de lejos (ADR 270 D3)', async ({ page }) => {
     test.skip(hoy.getDate() > 24, 'el pago de dentro de dos días tiene que caer en este mes');
     await sembrar(page, { ...ESCENARIO_LARGO, gastos: [], presupuestos: [], cuentas: [cuenta],
       // Creado hoy: sin pagos de meses pasados que hoy aparezcan vencidos.
       compromisos: [{ id: 'f1', tipo: 'fijo', descripcion: 'Administración', monto: 320_000, frecuencia: 'Mensual', diaPago: enDiasExactos(2), categoria: 'Arriendo', activo: true, fechaCreacion: iso(hoy) }],
       ingresos: [] });
     await page.goto('/#dash');
-    const hoyBloque = page.locator('#panel-atencion-hoy');
-    await expect(hoyBloque.locator('.atencion-hoy__ok .atencion-hoy__frase')).toHaveText('Nada pendiente hoy', { timeout: 15_000 });
-    await expect(hoyBloque.locator('.atencion-hoy__ok .atencion-hoy__detalle')).toHaveText(/^Lo próximo es el [a-záéíóú]+ \d{1,2}$/);
-    await expect(hoyBloque).toBeVisible();
-    await expect(page.locator('#panel-prioridades .esta-semana__lista')).toBeVisible();
+    const lista = page.locator('#panel-atencion-hoy');
+    const pago = lista.locator('.ini-proximo--grande');
+    await expect(pago.locator('.ini-nombre')).toHaveText('Administración', { timeout: 15_000 });
+    await expect(pago.locator('.ini-dia b')).toHaveText(String(enDiasExactos(2)));
+    await expect(pago.locator('.ini-proximo__cuando')).toHaveText('En 2 días');
+    await expect(lista.locator('.ini-ahora')).toHaveCount(0);
   });
 
-  test('con un pago hoy y nada en la semana: "Nada más esta semana" con su enlace', async ({ page }) => {
+  test('con un pago hoy y nada más: su botón, el enlace al Calendario y ningún "Todo al día"', async ({ page }) => {
     await sembrar(page, { ...ESCENARIO_LARGO, gastos: [], presupuestos: [], cuentas: [cuenta], ingresos: [],
-      compromisos: [{ id: 'f1', tipo: 'fijo', descripcion: 'Netflix', monto: 38_900, frecuencia: 'Mensual', diaPago: hoy.getDate(), categoria: 'Suscripciones', activo: true, fechaCreacion: '2026-01-01' }] });
+      compromisos: [{ id: 'f1', tipo: 'fijo', descripcion: 'Netflix', monto: 38_900, frecuencia: 'Mensual', diaPago: hoy.getDate(), categoria: 'Suscripciones', activo: true, fechaCreacion: iso(hoy) }] });
     await page.goto('/#dash');
-    const semana = page.locator('#panel-prioridades');
-    await expect(semana.locator('.esta-semana__vacia-titulo')).toHaveText('Nada más esta semana', { timeout: 15_000 });
-    await expect(semana).toBeVisible();
-    await expect(semana.locator('.esta-semana__calendario')).toHaveAttribute('href', '#agenda');
-    await expect(page.locator('#panel-todo-al-dia')).toBeHidden();
+    const lista = page.locator('#panel-atencion-hoy');
+    await expect(lista.locator('.ini-ahora__pagar')).toHaveText('Pagar $38.900', { timeout: 15_000 });
+    await expect(lista.locator('.ini-enlace')).toHaveAttribute('href', '#agenda');
+    await expect(lista.locator('.ini-al-dia')).toHaveCount(0);
   });
 });
 
@@ -271,57 +271,54 @@ test.describe('Inicio y Tu plan: lo esencial (SIT.2c, ADR 203 D8 y D9)', () => {
   const fijoHoy = (id, descripcion, monto) => ({ id, tipo: 'fijo', descripcion, monto, frecuencia: 'Mensual', diaPago: hoy.getDate(), categoria: 'Suscripciones', activo: true, fechaCreacion: '2026-01-01' });
   const manana = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + 1);
 
-  test('Esta semana: filas de hasta 66 px, teja de 44 sin "en N días" ni tipo, y los totales en un renglón (D8)', async ({ page }) => {
+  test('lo que viene: el día en su recuadro, el nombre y la cifra enteros, y se toca en 44 o más (ADR 270 D3)', async ({ page }) => {
     await sembrar(page, ESCENARIO_LARGO);
     await page.goto('/#dash');
-    const semana = page.locator('#panel-prioridades');
-    await expect(semana.locator('.esta-semana__fila').first()).toBeVisible({ timeout: 15_000 });
-    const m = await semana.evaluate(el => ({
-      filas: [...el.querySelectorAll('.esta-semana__fila')].map(f => f.getBoundingClientRect().height),
-      tejas: [...el.querySelectorAll('.esta-semana__cuando')].map(t => [Math.round(t.getBoundingClientRect().width), Math.round(t.getBoundingClientRect().height)]),
-      totales: el.querySelector('.esta-semana__totales').getBoundingClientRect().height,
-    }));
-    for (const alto of m.filas) expect(alto).toBeLessThanOrEqual(66);
-    for (const teja of m.tejas) expect(teja).toEqual([44, 44]);
-    expect(m.totales).toBeLessThanOrEqual(21);
-    await expect(semana.locator('.esta-semana__cuando em, .esta-semana__tipo')).toHaveCount(0);
+    const lista = page.locator('#panel-atencion-hoy');
+    await expect(lista.locator('.ini-proximo').first()).toBeVisible({ timeout: 15_000 });
+    const m = await lista.evaluate(el => [...el.querySelectorAll('.ini-proximo')].map(f => ({
+      alto: f.getBoundingClientRect().height,
+      cortado: [...f.querySelectorAll('.ini-nombre, .ini-cifra, .ini-dia')].some(x => x.scrollWidth > x.clientWidth + 1),
+    })));
+    for (const fila of m) {
+      expect(fila.alto).toBeGreaterThanOrEqual(44);
+      expect(fila.cortado).toBe(false);
+    }
   });
 
   for (const raiz of ['16px', '20.8px']) {
-    test(`con la raíz a ${raiz}, "Mañana" cabe entero en la teja, en el color de acción (D8)`, async ({ page }) => {
+    test(`con la raíz a ${raiz}, lo de mañana dice "Mañana" y su día cabe en el recuadro`, async ({ page }) => {
       test.skip(manana.getMonth() !== hoy.getMonth(), 'mañana tiene que caer en este mes');
       await page.addInitScript((tam) => {
         document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = tam; });
       }, raiz);
       await sembrar(page, { ...ESCENARIO_LARGO, ingresos: [],
-        compromisos: [{ id: 'f9', tipo: 'fijo', descripcion: 'Servicio de internet', monto: 139_900, frecuencia: 'Mensual', diaPago: manana.getDate(), categoria: 'Servicios públicos', activo: true, fechaCreacion: '2026-01-01' }] });
+        compromisos: [{ id: 'f9', tipo: 'fijo', descripcion: 'Servicio de internet', monto: 139_900, frecuencia: 'Mensual', diaPago: manana.getDate(), categoria: 'Servicios públicos', activo: true, fechaCreacion: iso(hoy) }] });
       await page.goto('/#dash');
-      const teja = page.locator('#panel-prioridades .esta-semana__cuando--manana');
-      await expect(teja).toHaveText(`Mañana${manana.getDate()}`, { timeout: 15_000 });
-      const cabe = await teja.evaluate(t => {
-        const r = t.getBoundingClientRect();
-        const i = t.querySelector('i').getBoundingClientRect();
-        return i.left >= r.left - 0.5 && i.right <= r.right + 0.5;
-      });
-      expect(cabe).toBe(true);
-      const colores = await teja.evaluate(t => [getComputedStyle(t.querySelector('i')).color, getComputedStyle(document.querySelector('.esta-semana__calendario')).color]);
-      expect(colores[0]).toBe(colores[1]);
+      const fila = page.locator('#panel-atencion-hoy .ini-proximo');
+      await expect(fila.locator('.ini-proximo__cuando')).toHaveText('Mañana', { timeout: 15_000 });
+      const dia = fila.locator('.ini-dia');
+      await expect(dia.locator('b')).toHaveText(String(manana.getDate()));
+      expect(await dia.evaluate(t => [...t.children].every(i => {
+        const [r, c] = [t.getBoundingClientRect(), i.getBoundingClientRect()];
+        return c.left >= r.left - 0.5 && c.right <= r.right + 0.5;
+      }))).toBe(true);
     });
   }
 
-  test('Atención hoy: "N pagos más por $X" en un renglón con la flecha, sin "Ver todos" (D8)', async ({ page }) => {
+  test('con cinco pagos para hoy: tres a la vista y "Ver y pagar los 5"', async ({ page }) => {
+    const nuevo = (...datos) => ({ ...fijoHoy(...datos), fechaCreacion: iso(hoy) });
     await sembrar(page, { ...ESCENARIO_LARGO, compromisos: [
-      fijoHoy('a', 'Netflix', 38_900), fijoHoy('b', 'Spotify', 16_900), fijoHoy('c', 'Gimnasio Bodytech', 129_900),
-      fijoHoy('d', 'Plan Claro Hogar internet y TV', 139_900), fijoHoy('e', 'Administración conjunto residencial', 320_000),
+      nuevo('a', 'Netflix', 38_900), nuevo('b', 'Spotify', 16_900), nuevo('c', 'Gimnasio Bodytech', 129_900),
+      nuevo('d', 'Plan Claro Hogar internet y TV', 139_900), nuevo('e', 'Administración conjunto residencial', 320_000),
     ] });
     await page.goto('/#dash');
-    const mas = page.locator('#panel-atencion-hoy .fila-atencion__control--mas');
-    await expect(mas).toBeVisible({ timeout: 15_000 });
-    await expect(mas).not.toContainText('Ver todos');
-    const texto = mas.locator('.fila-atencion__mas-texto');
-    await expect(texto).toHaveText(/^\d+ pagos? más por \$[\d.]+$/);
-    expect(await texto.evaluate(e => e.getBoundingClientRect().height)).toBeLessThanOrEqual(21);
-    await expect(mas.locator('.fila__chev')).toBeVisible();
+    const lista = page.locator('#panel-atencion-hoy');
+    const todos = lista.locator('[data-action="inicio-pagar-lote"]');
+    await expect(todos).toHaveText('Ver y pagar los 5', { timeout: 15_000 });
+    await expect(lista.locator('.ini-ahora')).toHaveCount(3);
+    await todos.click();
+    await expect(page.locator('#modal-pago-lote-body input[type="checkbox"]')).toHaveCount(5);
   });
 
   test('Tu plan sin datos: una fila que dice cuándo se llena; escritorio sigue con sus tres grupos (D9)', async ({ page }) => {

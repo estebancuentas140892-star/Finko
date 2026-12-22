@@ -1,13 +1,11 @@
 /**
- * inicio-hoy.test.js - "Atención hoy" de Inicio en móvil (MV2.15a, ADR 099).
+ * inicio-hoy.test.js - Los pagos del mes en Inicio, en el teléfono (ADR 099, ADR 270).
  *
  * Cubre en el navegador lo que los unitarios no pueden medir:
- * - D1: una fila por clase de aviso, tope de tres, y los paneles que reemplaza
- *   no se ven bajo 1024px.
- * - D3: la lente, "Ver los N" y la hoja dicen el mismo número; pagar desde la
- *   hoja la cierra y abre el lote con esos mismos pagos.
- * - D2: lo de mañana no cuenta arriba y sigue en la lista de la semana.
- * - D5 (MV2.15b): "Esta semana", con lo que entra primero y el pie por lado.
+ * - ADR 270 D3: lo vencido y lo de hoy, cada uno con su botón; lo que viene,
+ *   por día, en la misma lista; y lo que no es un pago, aparte. Los paneles
+ *   que reemplaza no se ven bajo 1024px.
+ * - "Ver y pagar los N" abre el lote con esos mismos pagos.
  * - Escritorio no cambia: la lista no existe y los paneles siguen.
  * - INI.1 (ADR 149 D2): el límite pasado ya no está en "Atención hoy"; lo dice
  *   "Novedades", en los dos anchos.
@@ -74,22 +72,26 @@ async function abrir(page, st = estado()) {
 test.describe('MV2.15a - Atención hoy en móvil (ADR 099)', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test('un pago por fila, lo demás aparte, y los paneles que reemplaza no se ven (D1)', async ({ page }) => {
+  test('lo de hoy con su botón, lo que viene por día y lo demás aparte (ADR 270 D3)', async ({ page }) => {
     await abrir(page);
-    // INI.7b (ADR 184 D2): cada pago es una fila; lo que no es un pago va
-    // bajo "También necesita tu atención".
-    const hoy = page.locator('#panel-atencion-hoy');
-    await expect(hoy.locator('.atencion-hoy__resumen')).toHaveText('2 pagos por $1.415.000');
-    await expect(hoy.locator('.atencion-hoy__lista--pagos .fila-atencion__nombre')).toHaveText(['Arriendo', 'Plan Claro']);
-    await expect(hoy.locator('.atencion-hoy__lista--pagos .fila-atencion__estado')).toHaveText(['Venció hace 8 días', 'Vence hoy']);
-    await expect(hoy.locator('[data-action="inicio-pagar-lote"]')).toHaveText('Pagar los 2');
-    await expect(hoy.locator('.atencion-hoy__subtitulo')).toHaveText('También necesita tu atención');
-    const otras = hoy.locator('.atencion-hoy__lista--otras .fila-atencion');
+    const lista = page.locator('#panel-atencion-hoy');
+    await expect(lista.locator('#atencion-hoy-titulo')).toHaveText('De aquí a fin de mes');
+    await expect(lista.locator('.ini-ahora .ini-nombre')).toHaveText(['Arriendo', 'Plan Claro']);
+    await expect(lista.locator('.ini-ahora__estado')).toHaveText(['Venció el 5 de agosto', 'Vence hoy']);
+    await expect(lista.locator('.ini-ahora__pagar')).toHaveText(['Pagar $1.350.000', 'Pagar $65.000']);
+    await expect(lista.locator('[data-action="inicio-pagar-lote"]')).toHaveText('Pagar los 2');
+    // Lo de mañana: lo que te deben entra, el colegio se paga.
+    await expect(lista.locator('.ini-proximo .ini-nombre')).toHaveText(['Juan te debe', 'Colegio']);
+    await expect(lista.locator('.ini-proximo .ini-cifra')).toHaveText(['+$100.000', '$682.016']);
+    await expect(lista.locator('.ini-proximo__cuando')).toHaveText(['Mañana', 'Mañana']);
+    // 3.000.000 menos 2.097.016 de pagos hasta el 31.
+    await expect(lista.locator('.ini-despues__cifra')).toHaveText('$902.984');
+
+    await expect(lista.locator('.ini-subtitulo')).toHaveText('También necesita tu atención');
+    const otras = lista.locator('.atencion-hoy__lista--otras .fila-atencion');
     await expect(otras).toHaveCount(1);
     await expect(otras.locator('.fila-atencion__nombre')).toHaveText('Tu ingreso del 1 de ago');
     await expect(otras.locator('.fila-atencion__estado--info')).toHaveText('Sin distribuir');
-    // Todo cabe: no hay "Ver todos".
-    await expect(hoy.locator('[data-action="atencion-hoy-ver"]')).toHaveCount(0);
     for (const id of ['#panel-vencidos', '#panel-distribuir-inicio', '#label-atencion-hoy']) {
       await expect(page.locator(id)).toBeHidden();
     }
@@ -98,56 +100,24 @@ test.describe('MV2.15a - Atención hoy en móvil (ADR 099)', () => {
     await expect(page.locator('#panel-novedades')).toContainText('Restaurantes pasó su límite');
   });
 
-  test('"N pagos más" abre la hoja con todo lo de hoy; lo de mañana no cuenta (D2, D3)', async ({ page }) => {
+  test('lo que viene abre su ficha, y lo que te deben lleva a su sección', async ({ page }) => {
+    await abrir(page);
+    const lista = page.locator('#panel-atencion-hoy');
+    await expect(lista.locator('.ini-proximo', { hasText: 'Juan te debe' })).toHaveAttribute('href', '#personales');
+    await lista.locator('.ini-proximo', { hasText: 'Colegio' }).click();
+    await expect(page.locator('#modal-detalle-fila[data-open] .ficha-fijo__nombre-t')).toHaveText('Colegio');
+  });
+
+  test('con cuatro para hoy: tres a la vista y "Ver y pagar los 4" abre el lote con todos (D3)', async ({ page }) => {
     await abrir(page, estadoConMas());
     // ADR 101 D1: Inicio ya no tiene lentes.
     await expect(page.locator('#tabs-dash')).toHaveCount(0);
-    // INI.7b (ADR 184 D2): tres pagos a la vista y "1 pago más"; lo demás,
-    // tu ingreso, el SOAT y Ana, en su tarjeta.
-    await expect(page.locator('#panel-atencion-hoy .atencion-hoy__lista--pagos .fila-atencion:not(.fila-atencion--mas)')).toHaveCount(3);
-    await expect(page.locator('#panel-atencion-hoy .atencion-hoy__lista--otras .fila-atencion__nombre'))
-      .toHaveText(['Tu ingreso del 1 de ago', 'Ana', 'SOAT']);
-    const ver = page.locator('#panel-atencion-hoy [data-action="atencion-hoy-ver"]');
-    // SIT.2c (ADR 203 D8): "1 pago más por $X" y la flecha, sin "Ver todos".
-    await expect(ver).toContainText(/^\s*1 pago más por \$[\d.]+\s*$/);
-    await expect(ver).toHaveAttribute('aria-label', /^1 pago más por \$[\d.]+, ver todo lo de hoy$/);
-
-    await ver.click();
-    const hoja = page.locator('#modal-avisos-hoy');
-    await expect(hoja).toHaveAttribute('data-open', '');
-    await expect(hoja.locator('#avisos-hoy-titulo')).toHaveText('Avisos de hoy · 7');
-    await expect(hoja.locator('.avisos-hoy__item')).toHaveCount(7);
-
-    // Lo de mañana sigue abajo, y lo de hoy ya no se repite ahí.
-    const prioridades = page.locator('#panel-prioridades');
-    await expect(prioridades).toContainText('Colegio');
-    await expect(prioridades).toContainText('Juan te debe');
-    await expect(prioridades).not.toContainText('Plan Claro');
-  });
-
-  test('Esta semana: lo de mañana, lo que entra primero y el pie con cada lado (MV2.15b, D5)', async ({ page }) => {
-    await abrir(page);
-    const semana = page.locator('#panel-prioridades');
-    await expect(semana.locator('.esta-semana__titulo')).toHaveText('Esta semana');
-    const filas = semana.locator('.esta-semana__fila');
-    await expect(filas).toHaveCount(2);
-    await expect(filas.nth(0)).toContainText('Juan te debe');
-    await expect(filas.nth(0).locator('.esta-semana__monto')).toHaveText('+$100.000');
-    await expect(filas.nth(1)).toContainText('Colegio');
-    // SIT.2c (ADR 203 D8): el tipo ya no se escribe; lo oye el lector.
-    await expect(filas.nth(1).locator('.esta-semana__lector')).toContainText('Gasto fijo');
-    await expect(filas.nth(1).locator('.esta-semana__monto')).toHaveText('-$682.016');
-    // ADR 126 D4: los totales van arriba de la tarjeta.
-    await expect(semana.locator('.esta-semana__totales')).toContainText('Entra $100.000');
-    await expect(semana.locator('.esta-semana__totales')).toContainText('Sale $682.016');
-  });
-
-  test('pagar desde la hoja la cierra y abre el lote con esos mismos pagos (D3)', async ({ page }) => {
-    await abrir(page, estadoConMas());
-    await page.locator('#panel-atencion-hoy [data-action="atencion-hoy-ver"]').click();
-    await page.locator('#modal-avisos-hoy .avisos-hoy__cta[data-target-action="inicio-pagar-lote"]').click();
-
-    await expect(page.locator('#modal-avisos-hoy')).not.toHaveAttribute('data-open', '');
+    const lista = page.locator('#panel-atencion-hoy');
+    await expect(lista.locator('.ini-ahora')).toHaveCount(3);
+    await expect(lista.locator('.atencion-hoy__lista--otras .fila-atencion__nombre')).toHaveText(['Tu ingreso del 1 de ago', 'Ana', 'SOAT']);
+    const todos = lista.locator('[data-action="inicio-pagar-lote"]');
+    await expect(todos).toHaveText('Ver y pagar los 4');
+    await todos.click();
     await expect(page.locator('#modal-pago-lote')).toHaveAttribute('data-open', '');
     await expect(page.locator('#modal-pago-lote-body input[type="checkbox"]')).toHaveCount(4);
   });
@@ -157,7 +127,7 @@ test.describe('MV2.15a - Atención hoy en móvil (ADR 099)', () => {
     await abrir(page);
     const medidas = await page.evaluate(() => ({
       sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      altos: [...document.querySelectorAll('#panel-atencion-hoy .fila-atencion__control, #panel-atencion-hoy .atencion-hoy__boton')]
+      altos: [...document.querySelectorAll('#panel-atencion-hoy :is(a, button)')]
         // Redondeado: bajo carga se midió 43,99997 a mitad de la animación de entrada.
         .map(b => Math.round(b.getBoundingClientRect().height)),
     }));
