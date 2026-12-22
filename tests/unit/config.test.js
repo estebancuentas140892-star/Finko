@@ -661,7 +661,7 @@ describe('renderPanelConfig() - índice de filas bajo 1024px (ADR 112)', () => {
     expect([...valores.querySelectorAll('.config-valor__nombre')].map(e => e.textContent)).toContain('Salario mínimo');
     expect(valores.querySelector('#toggle-servicios-externos')).not.toBeNull();
     const copia = document.querySelector('.config-accion[data-action="copia-abrir"]');
-    expect(copia.querySelector('.config-fila__estado--aviso').textContent).toBe('Nunca has guardado un respaldo');
+    expect(copia.querySelector('.config-fila__estado--aviso').textContent).toBe('Todavía no tienes ninguna');
     expect(document.getElementById('config-ultimo-respaldo')).not.toBeNull();
     const actualizar = document.getElementById('config-actualizar-btn');
     expect(actualizar.textContent).toContain('Tienes la versión');
@@ -714,7 +714,7 @@ describe('confirmar() con aviso (ADR 136 D3)', () => {
       mensaje: 'Se borran tus gastos.',
       aviso: { titulo: 'Nunca has guardado un respaldo', texto: 'No habrá cómo recuperarlos.', accion: 'Guardar respaldo primero' },
     });
-    expect(document.querySelector('.confirm__aviso .nudge__title').textContent).toBe('Todavía no tienes ninguna');
+    expect(document.querySelector('.confirm__aviso .nudge__title').textContent).toBe('Nunca has guardado un respaldo');
     const salida = document.querySelector('[data-role="aviso"]');
     expect(salida.textContent.trim()).toBe('Guardar respaldo primero');
     salida.click();
