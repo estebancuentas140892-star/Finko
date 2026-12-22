@@ -27,6 +27,7 @@ import { nivelActual, seOfreceLugar } from '../infra/nivel.js';
 import { montosOcultos } from '../infra/privacidad.js';
 import { parte } from '../infra/partes.js';
 import { bancoClase } from '../infra/bancos.js';
+import { FIJO_O_DIA, claveDelGasto, sueleSerFijo } from '../infra/suele-ser-fijo.js';
 import { esc, f, hoy } from '../infra/utils.js';
 import { normalizarCuenta } from '../dominio/tesoreria/logic/cuentas.js';
 import { anotarIngreso } from '../dominio/tesoreria/acciones/ingresos.js';
@@ -49,6 +50,7 @@ import { abrirMiniHoja, cerrarMiniHoja, htmlMiniHoja } from './mini-hoja.js';
 import { abrirModal, cerrarModal } from './modales.js';
 import { destinosAbono, destinosAporte } from './registrar.js';
 import { htmlCuando } from './fijo-vista.js';
+import { noPreguntarMas } from './pasar-a-fijos.js';
 import { avisarPago } from './recibo-fijo.js';
 import { mostrarToast } from './toast.js';
 import { escuchar, hayVoz } from './voz.js';
@@ -74,7 +76,7 @@ const _caja = () => _el('anotar-texto');
 /** @returns {EstadoAnotar} */
 const _nuevo = () => ({
   tipo: '', texto: '', deVoz: false, base: null, mensaje: null, leido: null, adjunto: null, extracto: null,
-  firme: false, fijoId: '', modo: '', fallo: '', oido: '', corregido: [], uno: null, repetidoVisto: false, cambio: false, reparto: null,
+  firme: false, fijoId: '', modo: '', fallo: '', oido: '', corregido: [], uno: null, repetidoVisto: false, cambio: false, reparto: null, cadaMes: '', antes: null,
 });
 
 /**
@@ -96,6 +98,8 @@ const _nuevo = () => ({
  * @property {number|null} uno     Cuál de varios gastos se está mirando.
  * @property {boolean} repetidoVisto
  * @property {boolean} cambio      El cambio en efectivo quedó en otra cuenta.
+ * @property {''|'si'|'no'} cadaMes  Lo que respondió a "¿Lo pagas cada mes?" (ADR 279).
+ * @property {object|null} antes   Cómo iba el gasto antes de decir que sí, por si se arrepiente.
  * @property {object|null} reparto Una factura o un pago con varios servicios (ADR 278).
  */
 let _e = _nuevo();
@@ -116,7 +120,7 @@ const _cuentas = () => datos.activas(S.cuentas ?? []);
 
 const _contexto = () => ({
   hoyISO: hoy(), nivel: nivelActual(), ocultos: montosOcultos(), cuentas: _cuentas(), tarjetas: tarjetasConCupo(),
-  personalizadas: S.categoriasPersonalizadas ?? [], leido: _e.leido, adjunto: _e.adjunto,
+  personalizadas: S.categoriasPersonalizadas ?? [], leido: _e.leido, adjunto: _e.adjunto, cadaMes: _e.cadaMes === 'si',
 });
 
 /** De la frase (o de lo leído) a lo que se anota, con las correcciones encima. */
@@ -186,7 +190,7 @@ function _pantalla() {
   if (a.tipo === 'gasto') return { ...mensaje, ..._pantallaDelGasto(a, d) };
   if (a.tipo === 'ingreso') return { ...mensaje, ..._pantallaDelIngreso(a, d) };
   if (a.tipo === 'pago-fijo') return { ...mensaje, ...(_e.leido ? { arriba: fijo.htmlFacturaLeida(_e.leido, d.hoyISO, _esPdf(_e.adjunto?.archivo)) } : {}), ...(_reparto(a) ? pantallaDelReparto(_e.reparto, a, d) : fijo.pantallaDelPago(a, d)) };
-  if (a.tipo === 'fijos') return { ...mensaje, ...fijo.pantallaDelNuevo(a, d) };
+  if (a.tipo === 'fijos') return { ...mensaje, ...fijo.pantallaDelNuevo(a, { ...d, pregunta: _preguntaCadaMes(a) }) };
   return { ...mensaje, ..._pantallaDeOtro(a) };
 }
 
@@ -286,9 +290,40 @@ function _pantallaDelGasto(a, d) {
     ...d, compra, dudoso, rotulo: _e.leido.interpretacion?.numero ? 'Factura leída' : 'Recibo leído', impuestos: _e.leido.interpretacion?.impuestos, esPdf: _esPdf(_e.adjunto?.archivo),
   }) : vista.htmlTarjeta(a, { ...d, conFactura });
   return {
-    titulo: deLaFoto ? 'La factura' : 'Tu gasto', cuerpo: `${tarjeta}<div id="anotar-si">${_siSeGuarda(a, d)}</div>`, pie: _pieDelGasto(a, dudoso),
+    titulo: deLaFoto ? 'La factura' : 'Tu gasto', cuerpo: `${tarjeta}<div id="anotar-cada">${_preguntaCadaMes(a)}</div><div id="anotar-si">${_siSeGuarda(a, d)}</div>`, pie: _pieDelGasto(a, dudoso),
     decir: a.monto > 0 ? `${a.nombre || 'Gasto sin nombre'}, ${f(a.monto)}.` : `${a.nombre || 'Un gasto'}. Falta cuánto fue.`,
   };
+}
+
+/**
+ * "¿Lo pagas cada mes?", solo cuando el nombre suena a pago fijo. No frena:
+ * sin responder, se guarda como gasto. En Avanzado no se pregunta, y a quien
+ * eligió "Gasto" en "¿Dónde va?" tampoco: ya respondió.
+ */
+function _preguntaCadaMes(a) {
+  const nivel = nivelActual();
+  const seguro = _e.firme || _e.uno !== null || _e.leido || a.cuotas > 1 || datos.esTarjeta(a.cuentaId ?? '') || (S.config.noSonFijos ?? []).includes(claveDelGasto(a.nombre));
+  if (!_e.cadaMes && (a.tipo !== 'gasto' || nivel === 'avanzado' || seguro || !sueleSerFijo(a.nombre, a.monto))) return '';
+  return vista.htmlCadaMes({ elegido: _e.cadaMes, frase: nivel === 'principiante' && !S.config.fijoExplicado ? FIJO_O_DIA : '' });
+}
+
+/** Responde "¿Lo pagas cada mes?". Con "Sí", el gasto pasa a ser un fijo ya pagado; con "No", vuelve a como iba. */
+function _ponerCadaMes(valor) {
+  if (valor === _e.cadaMes) return;
+  if (valor === 'si') {
+    const a = _actual();
+    const antes = { tipo: _e.tipo, firme: _e.firme, base: _e.base, corregido: _e.corregido };
+    _ponerTipo('fijos');
+    Object.assign(_e, { cadaMes: 'si', antes });
+    _corregir({ yaPago: true, monto: a.monto, nombre: a.nombre, fecha: a.fecha, cuentaId: a.cuentaId, bancoNuevo: a.bancoNuevo, frecuencia: 'Mensual', diaPago: Number(a.fecha.slice(8)) });
+  } else Object.assign(_e, _e.antes ?? {}, { cadaMes: 'no', antes: null });
+  _pintar({ decir: 'ya' });
+  _overlay().querySelector(`[data-action="anotar-cada-mes"][data-valor="${valor}"]`)?.focus({ preventScroll: true });
+}
+
+/** Si se cambia lo que se contó, la respuesta era de otra cosa. */
+function _olvidarCadaMes() {
+  Object.assign(_e, _e.antes ? { ..._e.antes, corregido: [] } : {}, { cadaMes: '', antes: null });
 }
 
 /** Lo que va debajo de la tarjeta: cambia mientras se escribe el valor. */
@@ -474,6 +509,8 @@ function _pintarCuentas() {
   const si = _el('anotar-si');
   if (!a || !si) return;
   si.innerHTML = _siSeGuarda(a);
+  const cada = _el('anotar-cada');
+  if (cada) cada.innerHTML = _preguntaCadaMes(a);
   _el('anotar-pie').innerHTML = _htmlPie(_pieDe(a));
 }
 
@@ -867,6 +904,7 @@ const _enfocar = hoja => (_overlay().querySelector(`[data-hoja="${hoja}"]:not(.m
 /** "¿Dónde va?": con una frase se vuelve a leer; de un mensaje o una foto queda el valor y el nombre. */
 function _ponerTipo(tipo) {
   const a = _actual();
+  Object.assign(_e, { cadaMes: '', antes: null });
   _e.uno = null;
   if (_e.base) {
     const nuevoFijo = tipo === 'fijos' && _e.leido?.nuevoFijo ? { ..._e.leido.nuevoFijo } : null;
@@ -940,6 +978,7 @@ function _guardarGasto(a) {
   const adjuntoId = _e.adjunto ? guardarConElGasto(_e.adjunto) : null;
   const cambio = _e.cambio && _e.leido?.propuesta?.cambio ? { monto: _e.leido.propuesta.cambio, origenId: a.cuentaId, nota: `Cambio de ${a.nombre || 'una compra'}`, intro: 'Pasa el cambio a la cuenta donde quedó.' } : null;
   const { deshacer, sugerir } = anotarGastos([{ datos: _datosDelGasto(a), adjuntoId, partes: a.partes }]);
+  if (_e.cadaMes === 'no') noPreguntarMas(a.nombre);
   if (cambio) _irA('abrir-transferencia', cambio); else cerrarModal(_overlay());
   const con = a.partes ? '' : _cuentas().find(c => c.id === a.cuentaId)?.nombre ?? tarjetasConCupo().find(t => TARJETA_PREFIJO + t.id === a.cuentaId)?.descripcion;
   mostrarToast({
@@ -968,6 +1007,7 @@ function _pagarDespues() {
 function _guardarFijo(a) {
   const r = fijo.guardarElNuevo(a, _contexto(), _guardarFactura);
   if (r.falta) { _abrirHoja(r.falta); return; }
+  if (_e.cadaMes) { S.config.fijoExplicado = true; save(); }
   cerrarModal(_overlay());
   mostrarToast({ titulo: r.titulo, detalle: r.detalle, accion: { texto: 'Deshacer', alTocar: r.deshacer } });
 }
@@ -1130,6 +1170,7 @@ function _registrar() {
       _pintar({ decir: 'ya' });
       _enfocar('');
     },
+    'anotar-cada-mes': el => _ponerCadaMes(el.dataset.valor),
     'anotar-otro': () => { _e.repetidoVisto = true; _guardar(); },
     'anotar-abrir-uno': (el) => { _e.uno = Number(el.dataset.n); _pintar({ decir: 'ya', arriba: true }); _enfocar('monto'); },
     'anotar-cerrar-uno': () => { const n = _e.uno; _e.uno = null; _pintar(); _overlay().querySelector(`[data-n="${n}"]`)?.focus(); },
@@ -1156,6 +1197,7 @@ function _registrar() {
     if (pareceMensaje(texto)) { _leerMensaje(texto); return; }
     const vacio = !texto.trim();
     Object.assign(_e, { texto, deVoz: false, modo: '', fallo: '', repetidoVisto: false });
+    if (_e.cadaMes) _olvidarCadaMes();
     if (vacio) _e.corregido = [];
     _pintarCaja();
     clearTimeout(_pintarLuego);

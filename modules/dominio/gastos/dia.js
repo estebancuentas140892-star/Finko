@@ -13,9 +13,10 @@ import { mesBloque, nombreMes } from '../../infra/mes-bloque.js';
 import { nivelActual } from '../../infra/nivel.js';
 import { montosOcultos } from '../../infra/privacidad.js';
 import { SALDO_MASCARA } from '../../infra/render.js';
+import { FIJO_O_DIA, enFrase } from '../../infra/suele-ser-fijo.js';
 import { esc, f, formateadorFecha, hoy } from '../../infra/utils.js';
 import { acomodo, limiteDeLaCategoria, piezasDelMes, rangoDeLaSemana, ritmoDelMes, semanasDelDia } from './dia-datos.js';
-import { esDelDiaADia, gastosMes, totalGastos } from './logic.js';
+import { esDelDiaADia, gastosMes, repetidos, totalGastos } from './logic.js';
 
 /** Las filas de un día antes de "Ver N más". */
 const FILAS_POR_DIA = 6;
@@ -52,6 +53,38 @@ function _cabeza(delMes) {
 }
 
 const _prefijo = () => { const { anio, mes } = mesBloque(); return `${anio}-${String(mes + 1).padStart(2, '0')}`; };
+
+// ── LO QUE YA SE REPITIÓ (ADR 279) ───────────────────────────────
+
+const _NUMEROS = ['', '', '', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve'];
+
+/** Un solo gasto por vez, en el mes en curso. En Avanzado no se propone: está en el recibo. */
+function _elRepetido() {
+  if (!hoy().startsWith(_prefijo()) || nivelActual() === 'avanzado') return null;
+  return repetidos(S, hoy())[0] ?? null;
+}
+export const hayTarjetaDeRepetido = () => Boolean(_elRepetido());
+
+function _tarjetaDelRepetido() {
+  const r = _elRepetido();
+  if (!r) return '';
+  const quincena = r.frecuencia === 'Quincenal';
+  const cuantos = _NUMEROS[r.veces] ?? r.veces;
+  const mes = formateadorFecha('es-CO', { month: 'short' });
+  const hojitas = r.fechas.slice(-3).map(d => `<li><span>${quincena ? Number(d.slice(8)) : ''} ${mes.format(_diaDe(d)).replace('.', '')}</span>${icon('check')}</li>`).join('');
+  const clave = esc(r.clave);
+  return `
+    <section class="dia-repetido" data-parte="fijos" aria-labelledby="dia-repetido-t">
+      <ul class="dia-repetido__meses" role="list" aria-label="Cuándo lo pagaste">${hojitas}</ul>
+      <h2 id="dia-repetido-t">Pagaste ${esc(enFrase(r.nombre))} ${cuantos} ${quincena ? 'quincenas seguidas' : 'meses seguidos'}. ¿Lo pasamos a Fijos?</h2>
+      <p>Quedaría en ${r.varia ? 'cerca de ' : ''}<b>${esc(plata(r.monto))}</b>. ${quincena ? 'Cada quincena' : `Cada mes, el ${r.diaPago}`}.</p>
+      ${nivelActual() === 'principiante' && !S.config?.fijoExplicado ? `<p>${FIJO_O_DIA}</p>` : ''}
+      <div class="dia-repetido__botones">
+        <button type="button" class="ini-boton ini-boton--dinero" data-action="repetido-pasar" data-clave="${clave}">Pasarlo</button>
+        <button type="button" class="ini-boton dia-repetido__no" data-action="repetido-no" data-clave="${clave}">No es fijo</button>
+      </div>
+    </section>`;
+}
 
 // ── EN QUÉ SE VA ─────────────────────────────────────────────────
 
@@ -135,8 +168,8 @@ function _sinGastos() {
 export function htmlArriba() {
   const delMes = gastosDelDia();
   const nivel = nivelActual();
-  if (!delMes.length) return _cabeza(delMes) + _sinGastos();
-  return _cabeza(delMes) + _enQueSeVa(delMes, nivel) + (nivel === 'avanzado' ? _ritmo(delMes) : '');
+  if (!delMes.length) return _cabeza(delMes) + _tarjetaDelRepetido() + _sinGastos();
+  return _cabeza(delMes) + _tarjetaDelRepetido() + _enQueSeVa(delMes, nivel) + (nivel === 'avanzado' ? _ritmo(delMes) : '');
 }
 
 // ── DÍA POR DÍA ──────────────────────────────────────────────────

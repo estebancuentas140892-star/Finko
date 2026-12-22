@@ -71,6 +71,14 @@ export const boton = ({ texto, accion, datos = {}, icono = '', principal = true,
 export const enlace = ({ texto, accion, datos = {}, extra = '' }) =>
   `<button type="button" class="ano-enlace" data-action="${accion}"${Object.entries(datos).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('')}${extra}>${esc(texto)}</button>`;
 
+/** "¿Lo pagas cada mes?" (ADR 279). @param {{ elegido: ''|'si'|'no', frase: string }} d `frase`: la diferencia, la primera vez. */
+export const htmlCadaMes = ({ elegido, frase }) => `
+  <section class="ano-cada" data-parte="fijos" aria-labelledby="ano-cada-t">
+    <h3 id="ano-cada-t"><span class="parte-icono" aria-hidden="true">${icon('recurring')}</span><span>¿Lo pagas cada mes?</span></h3>
+    ${frase ? `<p>${frase}</p>` : ''}
+    <div class="ano-dias">${[['si', 'Sí, cada mes'], ['no', 'No, solo esta vez']].map(([valor, texto]) => `<button type="button" class="ini-boton" data-action="anotar-cada-mes" data-valor="${valor}" aria-pressed="${elegido === valor}">${texto}</button>`).join('')}</div>
+  </section>`;
+
 // ── LA CAJA ──────────────────────────────────────────────────────
 
 /** Los botones de abajo de la caja, según haya texto o no. */

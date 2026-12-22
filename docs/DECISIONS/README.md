@@ -278,3 +278,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 276 | [Día a día por piezas, y el gasto como un recibo que se toca](276-dia-a-dia-por-piezas.md) | Vigente (en el teléfono sustituye el 182 D3 y partes del 183 y el 192; el límite pasado pasa a ámbar) |
 | 277 | [Fijos: cuánto falta este mes, y pagar contándolo](277-fijos-se-pagan-contandolo.md) | Vigente (en el teléfono sustituye el resumen, las filas y la ficha de Fijos del 182 y el 183; amplía el 275) |
 | 278 | [Una factura con varios servicios se reparte o se guarda como un solo pago](278-una-factura-con-varios-servicios.md) | Vigente (amplía el 275 y el 277) |
+| 279 | [Un gasto pasa a Fijos, o un fijo a Día a día, sin mover el dinero](279-fijo-o-del-dia-a-dia.md) | Vigente (amplía el 276 y el 277) |

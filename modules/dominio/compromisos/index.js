@@ -3417,8 +3417,6 @@ export function initCompromisos() {
   // operarlo manda su id, y esta lente pone el chip y lo trae a pantalla. El
   // emisor no puede filtrar acá porque ningún dominio importa a otro (ADN 10).
   EventBus.on('porPagar:ver-compromiso', _verCompromisoEnPorPagar);
-  // REC.1: Gastos sugiere pasar a fijos un gasto que se repite.
-  EventBus.on('porPagar:nuevo-fijo', (datos) => _nuevoGastoFijo(datos ?? {}));
 
   // "Distribuir mi ingreso" (ADR 012, MC.4b): aplica los abonos extra a deudas
   // del plan. Registra el gasto-abono (mismo shape que el abono individual y que

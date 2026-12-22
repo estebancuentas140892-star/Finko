@@ -183,3 +183,73 @@ function _ultimaCuota(c, total) {
   const dia = Math.min(c.diaPago, ultima.getDate());
   return `${ultima.getFullYear()}-${String(ultima.getMonth() + 1).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
 }
+
+// ── DE DÍA A DÍA A FIJOS, Y AL REVÉS (ADR 279) ───────────────────
+
+/** Lo que un gasto cambia al pasar de un lado al otro. */
+const _DEL_GASTO = ['compromisoId', 'categoria', 'subcategoriaId', 'caracter', 'descripcion', 'nota', 'eraGasto'];
+const _datosDe = g => Object.fromEntries(_DEL_GASTO.map(k => [k, g[k] ?? null]));
+
+/** El vencimiento que un pago cubre, aunque se haya hecho otro día: el de su mes, su quincena o su semana. */
+export function elQueCubre(fecha, { frecuencia, diaPago, semana }) {
+  const [a, m, d] = fecha.split('-').map(Number);
+  const iso = x => [x.getFullYear(), x.getMonth() + 1, x.getDate()].map(n => String(n).padStart(2, '0')).join('-');
+  if (frecuencia === 'Semanal') return iso(new Date(a, m - 1, d - (Number.isInteger(semana) ? (new Date(a, m - 1, d).getDay() - semana + 7) % 7 : 0)));
+  if (frecuencia === 'Diario') return fecha;
+  const ultimo = new Date(a, m, 0).getDate();
+  if (frecuencia !== 'Quincenal') return iso(new Date(a, m - 1, Math.min(diaPago, ultimo)));
+  const primero = diaPago > 15 ? diaPago - 15 : diaPago;
+  const segundo = Math.min(primero + 15, ultimo);
+  return iso(new Date(a, m - 1, d >= segundo ? segundo : d >= primero ? primero : d));
+}
+
+/**
+ * Un gasto del día a día pasa a ser el pago de un fijo: de uno que ya existe
+ * (`fijoId`) o de uno nuevo. El dinero no se mueve: ya salió de la cuenta.
+ * @param {string} gastoId
+ * @param {{ fijoId?: string|null, nombre: string, monto: number, frecuencia: string, diaPago: number, semana?: number, categoria?: string|null, marca?: string|null }} d
+ * @returns {{ id: string, deshacer: () => void }}
+ */
+export function pasarGastoAFijo(gastoId, d) {
+  const g = S.gastos.find(x => x.id === gastoId);
+  const antes = _datosDe(g);
+  const nuevo = d.fijoId ? null : crearFijo({ ...d, cuentaId: g.cuentaId ?? null, fechaInicio: elQueCubre(g.fecha, d) });
+  const id = d.fijoId ?? nuevo.id;
+  const c = fijoPorId(id);
+  const valorDeAntes = { monto: c.monto, valorDe: c.valorDe ?? null };
+  editar('gastos', gastoId, {
+    compromisoId: id, categoria: 'Gastos fijos', subcategoriaId: null, caracter: null, descripcion: `Pago: ${c.descripcion}`, nota: '',
+    eraGasto: { categoria: antes.categoria, subcategoriaId: antes.subcategoriaId, caracter: antes.caracter },
+  });
+  if (d.fijoId && cambiaElValor(c)) editar('compromisos', id, { monto: promedioDePagos(pagosHechos(c, S.gastos)), valorDe: null });
+  updSaldo();
+  return {
+    id,
+    deshacer: () => {
+      editar('gastos', gastoId, antes);
+      if (nuevo) nuevo.deshacer(); else editar('compromisos', id, valorDeAntes);
+      updSaldo();
+    },
+  };
+}
+
+/** ¿Este fijo se puede devolver a Día a día? Solo si tiene un único pago: con más, ya se repitió. */
+export function eraSoloEstaVez(c) {
+  const pagos = pagosHechos(c, S.gastos ?? []);
+  return !c.cuotasTotal && !c.moneda && !losDentroDe(c.id).length && pagos.length === 1 && pagos[0].partes === 1 && pagos[0].veces === 1;
+}
+
+/**
+ * "Era solo esta vez": su único pago vuelve a ser un gasto y el fijo se quita.
+ * @param {string} id
+ * @param {{ categoria: string, subcategoriaId: string|null, caracter: string|null }} detalle Si no se sabe de qué categoría era.
+ * @returns {() => void} Cómo volver atrás.
+ */
+export function pasarFijoAGasto(id, detalle) {
+  const c = fijoPorId(id);
+  const g = S.gastos.find(x => x.compromisoId === id);
+  const antes = _datosDe(g);
+  editar('gastos', g.id, { ...(g.eraGasto ?? detalle), compromisoId: null, descripcion: '', nota: c.descripcion || c.categoria || '', eraGasto: null });
+  const volver = borrarFijo(id);
+  return () => { volver(); editar('gastos', g.id, antes); updSaldo(); };
+}

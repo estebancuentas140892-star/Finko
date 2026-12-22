@@ -124,6 +124,16 @@
   .fijo-pie { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 0 12px; }
   .fijo-pie .ini-hoja__enlace { gap: 8px; }
   .fijo-pie .icon { --fk-icon-size: 20px; }
+  .fijo-pie--deshacer { justify-content: flex-start; gap: 0; }
+
+  /* ── PASAR A FIJOS (ADR 279) ──────────────────────────────── */
+  .pasar-cambia { display: flex; flex-direction: column; gap: 8px; }
+  .pasar-lados { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
+  .pasar-lados p { display: flex; flex: 1 1 7rem; flex-direction: column; justify-content: space-between; gap: 6px; min-width: min-content; margin: 0; padding: 12px 14px; border-radius: 22px 8px; background: var(--parte); color: var(--fk-text-primary); font-size: 1rem; line-height: 1.35; }
+  .pasar-lados p > b { display: flex; align-items: center; gap: 8px; }
+  .pasar-lados p span b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .pasar-lados .icon { --fk-icon-size: 20px; flex: none; align-self: center; }
+
   #fijo-hoja-pie:empty { display: none; }
 
   /* ── LAS HOJAS CHICAS ─────────────────────────────────────── */

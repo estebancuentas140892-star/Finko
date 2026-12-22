@@ -112,13 +112,10 @@ test.describe('REC.2: el gasto que se repite, por su concepto', () => {
     }));
     await page.goto('/#gast');
     await expect(page.locator('#sec-gast.active')).toBeVisible({ timeout: 10_000 });
-    const sug = page.locator('.gastos-recurrente');
-    await expect(sug.locator('.sugerencia__texto')).toHaveText('Pagas $45.000 en Netflix cada mes: ya van 4 veces. Si lo agregas a tus fijos, Finko te lo recuerda.');
-    await sug.locator('[data-action="gastos-recurrente-agregar"]').click();
-    const form = page.locator('#modal-gasto-fijo[data-open] #form-gasto-fijo');
-    await expect(form).toBeVisible();
-    await expect(form.locator('[name="descripcion"]')).toHaveValue('Netflix');
-    await expect.poll(async () => (await leerEstado(page)).config.recurrentesDescartados).toEqual(['Entretenimiento||c:netflix|Mensual']);
+    const sug = page.locator('.dia-repetido');
+    await expect(sug.locator('h2')).toHaveText('Pagaste Netflix cuatro meses seguidos. ¿Lo pasamos a Fijos?');
+    await sug.getByRole('button', { name: 'Pasarlo' }).click();
+    await expect.poll(async () => (await leerEstado(page)).compromisos.map(c => [c.descripcion, c.monto, c.diaPago])).toEqual([['Netflix', 45_000, 12]]);
   });
 });
 
