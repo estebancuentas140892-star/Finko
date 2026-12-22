@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-22. Última tarea cerrada: Día a día (DIA.1).
+> Revisado: 2026-12-22. Última tarea cerrada: Fijos (FIJ.1).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,7 +13,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8014/8014 (2026-12-22) |
+| Tests unitarios + integración | 8068/8068 (2026-12-22) |
 | Tests E2E | 998/999 (2026-12-19); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Fijos en el teléfono - 2026-12-22**
+Cuánto falta este mes, y pagar contándolo ([ADR 277](DECISIONS/277-fijos-se-pagan-contandolo.md)). SW v1046.
 
 **Día a día en el teléfono - 2026-12-22**
 Piezas que crecen con el gasto y un recibo que se corrige tocando ([ADR 276](DECISIONS/276-dia-a-dia-por-piezas.md)). SW v1045.
@@ -36,9 +39,6 @@ Más en tres grupos, buscar en todo Finko y un color por parte ([ADR 272](DECISI
 
 **Primer uso - 2026-12-22**
 Tu nombre y dónde tienes tu dinero, en dos pantallas; Inicio propone una cosa por vez ([ADR 271](DECISIONS/271-primer-uso-nombre-y-donde-esta-tu-dinero.md)). SW v1041.
-
-**Inicio por niveles en el teléfono - 2026-12-22**
-Una lista hasta fin de mes, opciones si no alcanza y patrimonio en Avanzado ([ADR 270](DECISIONS/270-inicio-por-niveles-en-el-telefono.md)). SW v1040.
 
 ---
 

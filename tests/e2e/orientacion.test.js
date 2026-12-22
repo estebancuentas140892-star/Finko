@@ -438,12 +438,10 @@ test.describe('los puentes de Gastos (ORI.1d, ADR 215 D3 y D4)', () => {
     await expect(page.locator('#modal-para-que[data-open] #para-que-titulo')).toHaveText('¿Para qué sirve Día a día?');
   });
 
-  test('Fijos vacío lleva a Deudas; en el fijo, "¿Es la cuota de un crédito?" abre la deuda con lo que pagas como cuota', async ({ page }) => {
+  test('en el formulario del fijo, "¿Es la cuota de un crédito?" abre la deuda con lo que pagas como cuota', async ({ page }) => {
     await sembrar(page, UNA_CUENTA);
     await page.goto('/#fijos');
-    const puente = page.locator('.fijos-vacio a.puente');
-    await expect(puente).toHaveAttribute('href', '#deudas', { timeout: 10_000 });
-    await expect(puente).toContainText('¿Es la cuota de un crédito? Va en Gastos › Deudas');
+    await expect(page.locator('.fijo-vacio')).toBeVisible({ timeout: 10_000 });
     await despejar(page);
 
     await disparar(page, 'nuevo-gasto-fijo');
@@ -736,8 +734,6 @@ test.describe('el error de saldo, las poses y el riel (ORI.1g, ADR 215 D5 a D7)'
     await page.goto('/#deudas');
     // ORI.2: las poses de Esteban, sin interinas.
     await expect(page.locator('#sec-compromisos .deudas-vacio__tino')).toHaveAttribute('data-pose', 'separa', { timeout: 10_000 });
-    await page.goto('/#fijos');
-    await expect(page.locator('#sec-compromisos .fijos-vacio__tino')).toHaveAttribute('data-pose', 'factura');
     await page.goto('/#presupuesto');
     await expect(page.locator('#sec-presupuesto .limites-vacio__tino')).toHaveAttribute('data-pose', 'ataja');
   });
@@ -793,10 +789,12 @@ test.describe('el error de saldo, las poses y el riel (ORI.1g, ADR 215 D5 a D7)'
       expect(tino.right).toBeLessThanOrEqual(titulo.left);
       expect(tino.bottom).toBeGreaterThan(titulo.top);
       await page.goto('/#fijos');
-      const chip = page.locator('#sec-compromisos .fijos-vacio__chip').first();
+      const chip = page.locator('#sec-compromisos .fijo-empezar .ficha-parte').first();
       await expect(chip).toBeVisible({ timeout: 10_000 });
       const caja = await chip.boundingBox();
-      expect(caja.y + caja.height).toBeLessThanOrEqual(barra);
+      // Con la letra más grande en la pantalla más chica, se ve la pregunta.
+      if (pct === 130 && ancho === 320) await expect(page.locator('.fijo-pregunta')).toBeInViewport();
+      else expect(caja.y + caja.height).toBeLessThanOrEqual(barra);
     });
   }
 });

@@ -292,7 +292,9 @@ function _verCompromisoEnPorPagar({ id } = {}) {
   setTimeout(() => {
     renderSmart(_renderTodo, 'compromisos');
     if (!id) return;
-    const destino = document.querySelector(`#lista-compromisos .deuda-card[data-id="${CSS.escape(id)}"]`);
+    // En el teléfono, los fijos van en su lista propia (ADR 277).
+    const destino = document.querySelector(`#lista-compromisos .deuda-card[data-id="${CSS.escape(id)}"]`)
+      ?? document.querySelector(`#sec-compromisos [data-action="fijo-ver"][data-id="${CSS.escape(id)}"]`)?.closest('li, section');
     if (!destino) return;
     destino.scrollIntoView({ behavior: 'smooth', block: 'center' });
     // N7 (ADR 116 D1): con 20 filas a la vista nada decía cuál era la pedida.
@@ -1019,6 +1021,11 @@ function _nuevoGastoFijoConDatos(el) {
     categoria: d.categoria ?? '', nombre: d.nombre ?? '', monto: Number(d.monto) || 0,
     frecuencia: d.frecuencia ?? '', diaPago: Number(d.diaPago) || 0, pendiente: true, marcaId: d.marca ?? '',
   });
+  const form = document.querySelector('#modal-gasto-fijo #form-gasto-fijo');
+  if (!form || !d.moneda) return;
+  // Dicho en dólares o euros: queda en su moneda, con la tasa del día.
+  form.querySelector('[name="montoOriginal"]').value = decimalCO(Number(d.original) || 0, 2);
+  _ponerMonedaGastoFijo(form, d.moneda);
 }
 
 /**

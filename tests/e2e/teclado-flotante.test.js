@@ -64,8 +64,7 @@ test.describe('ADR 251 - el teclado de Finko en los montos sueltos', () => {
     await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
     await page.goto('/#fijos');
     await page.waitForSelector('#sec-compromisos.active', { timeout: 10_000 });
-    await page.tap('.nav-item--registrar');
-    await page.tap('#modal-escaner [data-escaner-a-mano]');
+    await page.evaluate(() => { const b = document.createElement('button'); b.dataset.action = 'nuevo-gasto-fijo'; document.body.appendChild(b); b.click(); b.remove(); });
     await page.locator('#modal-gasto-fijo [data-moneda="otra"]').tap();
     const campo = page.locator('#gfijo-original');
     await campo.tap();

@@ -14,6 +14,7 @@ import { S } from '../../../core/state.js';
 import { f, fechaLocalISO } from '../../../infra/utils.js';
 import { SALDO_MASCARA } from '../../../infra/render.js';
 import { resumenDeudas, compromisosActivos, esDeuda, calcularCompromisoMensual, calcularAbonosDelMes } from '../logic.js';
+import { htmlArribaFijos } from './fijos.js';
 import { faltaPorPagarDelMes, filtroDeLente, resumenFijosDelMes } from './lista.js';
 import { montosOcultos, ojoDePorPagar } from '../../../infra/privacidad.js';
 import { htmlMesDelRotulo, prefijoMesBloque } from '../../../infra/mes-bloque.js';
@@ -49,6 +50,11 @@ function _rotulo(lente, esActual) {
 export function renderHeroCompromisos() {
   const el = document.getElementById('compromisos-hero');
   if (!el) return;
+
+  if (filtroDeLente() === 'fijo' && window.matchMedia?.('(max-width: 1023.98px)').matches) {
+    el.innerHTML = htmlArribaFijos();
+    return;
+  }
 
   const falta = faltaPorPagarDelMes();
   const { saldoTotal, cantidad, saldadas } = resumenDeudas(S.compromisos);

@@ -235,19 +235,20 @@ test.describe('INI.7b - los pagos de Inicio (ADR 270 D3)', () => {
     await expect(page.locator('#modal-pago-lote .lote-row__check:checked')).toHaveCount(3);
   });
 
-  test('el botón de un pago abre el lote con solo ese marcado', async ({ page }) => {
+  test('el botón de un pago lo paga solo a él y se puede deshacer (ADR 277 D2)', async ({ page }) => {
     await abrir(page);
     const boton = page.locator('#panel-atencion-hoy .ini-ahora', { hasText: 'Netflix' }).locator('button');
     // TEL.1c (ADR 199 D18): el nombre empieza por lo que se ve.
     await expect(boton).toHaveAttribute('aria-label', 'Pagar $38.900, Netflix');
     await boton.click();
-    const lote = page.locator('#modal-pago-lote');
-    await expect(lote).toHaveAttribute('data-open', '');
-    await expect(lote.locator('.lote-row__check')).toHaveCount(3);
-    await expect(lote.locator('.lote-row__check:checked')).toHaveCount(1);
-    await expect(lote.locator('.lote-row', { has: page.locator('.lote-row__check:checked') })).toContainText('Netflix');
-    // GAS.20f (ADR 209 D12): en el teléfono, el total va en el papel.
-    await expect(lote.locator('[data-role="lote-cifra"] .papel__monto')).toHaveText('$38.900');
+    const hoja = page.locator('#modal-fijo[data-open]');
+    await expect(hoja).toBeVisible();
+    await expect(page.locator('#modal-pago-lote[data-open]')).toHaveCount(0);
+    await hoja.locator('[data-action="fijo-con"]').first().click();
+    await expect(page.locator('.fk-toast')).toContainText('Pagaste Netflix');
+    await expect(page.locator('#panel-atencion-hoy .ini-ahora', { hasText: 'Netflix' })).toHaveCount(0);
+    await page.locator('.fk-toast__accion', { hasText: 'Deshacer' }).click();
+    await expect(page.locator('#panel-atencion-hoy .ini-ahora', { hasText: 'Netflix' })).toHaveCount(1);
   });
 });
 

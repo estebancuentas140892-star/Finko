@@ -9,6 +9,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
+import { abrirFichaDelFijo } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -33,41 +34,27 @@ test.describe('Fijos (GAS.7d, ADR 179 D4)', () => {
       gastos: [{ id: 'p1', compromisoId: 'f2', categoria: 'Gastos fijos', monto: 60_000, fecha: iso(new Date(hoy.getFullYear(), hoy.getMonth(), 1)), cuentaId: 'c1' }],
     }));
     await page.goto('/#fijos');
-    const hero = page.locator('#compromisos-hero .hero-compromisos');
-    await expect(hero.locator('.hero-compromisos__label')).toContainText('Te falta pagar en', { timeout: 10_000 });
-    // SIT.1b (ADR 202 D2): lo pagado y cuántos, dos unidades sin punto.
-    await expect(hero.locator('.hero-compromisos__linea .fk-unidad')).toHaveText(['Pagaste $60.000 de $960.000', '1 de 2 pagos']);
-
-    const titulos = page.locator('#lista-compromisos .porpagar-grupo__head span[id]');
-    await expect(titulos).toContainText(['Esta semana', 'Pagado este mes']);
+    // ADR 277 D1: primero cuánto falta y cuántos van; después, por semana.
+    const arriba = page.locator('#compromisos-hero .fijo-cabeza');
+    await expect(arriba.locator('.dia-cabeza__mes')).toContainText('Falta pagar en', { timeout: 10_000 });
+    await expect(arriba.locator('.dia-total')).toHaveText('$900.000');
+    await expect(arriba.locator('.dia-cabeza__cuantos')).toContainText('1 de 2 pagados');
+    await expect(page.locator('#sec-compromisos')).toContainText('Pagado este mes');
     // La fila no repite "gasto fijo": la pestaña ya lo dice.
-    await expect(page.locator('.deuda-card--fila[data-id="f1"]')).not.toContainText('Gasto fijo');
+    await expect(page.locator('#lista-compromisos')).not.toContainText('Gasto fijo');
   });
 
-  test('sin fijos: Tino y ocho caminos; Energía abre el gasto fijo en Servicios públicos', async ({ page }) => {
+  test('sin fijos: una frase y seis para empezar; Luz abre el pago nuevo ya nombrado (ADR 277)', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
     await page.goto('/#fijos');
-    await expect(page.locator('#sec-compromisos .pestana-vacia__titulo')).toHaveText('Anota lo que pagas cada mes', { timeout: 10_000 });
-    await expect(page.locator('#compromisos-hero')).toBeEmpty();
-    const chips = page.locator('.fijos-vacio__chip');
-    await expect(chips).toHaveCount(8);
-    // GAS.15h (ADR 195 D2): Tino y la frase en una tarjeta; los caminos en
-    // el tono de su familia. SIT.1d (ADR 202 D9): en columnas de su palabra
-    // más larga, "Administración" entera (3 por fila a 390).
-    await expect(page.locator('.fijos-vacio__tarjeta .fijos-vacio__tino')).toBeVisible();
-    await expect(page.locator('.fijos-vacio__tarjeta .pestana-vacia__texto')).toHaveText('Finko te recuerda cada pago y te dice cuánto te falta en el mes.');
-    const arriba = await chips.evaluateAll(els => els.map(e => Math.round(e.getBoundingClientRect().top)));
-    expect(new Set(arriba.slice(0, 3)).size).toBe(1);
-    expect(arriba[3]).toBeGreaterThan(arriba[0]);
-    const admin = chips.filter({ hasText: 'Administración' }).locator('.fijos-vacio__nombre');
-    expect(await admin.evaluate(e => e.scrollWidth <= e.clientWidth + 1 && getComputedStyle(e).textOverflow !== 'ellipsis')).toBe(true);
-    await expect(chips.filter({ hasText: 'Internet' })).toHaveAttribute('data-familia', 'conexion');
-
-    await chips.filter({ hasText: 'Energía' }).click();
-    const form = page.locator('#modal-gasto-fijo[data-open] #form-gasto-fijo');
-    await expect(form).toHaveCount(1);
-    await expect(form.locator('[name="categoria"][value="Servicios públicos"]')).toBeChecked();
-    await expect(form.locator('[name="descripcion"]')).toHaveValue('Energía');
+    await expect(page.locator('#sec-compromisos .fijo-vacio')).toContainText('Anota una sola vez lo que pagas cada mes', { timeout: 10_000 });
+    const fichas = page.locator('.fijo-empezar .ficha-parte');
+    await expect(fichas).toHaveText(['Arriendo', 'Luz', 'Agua', 'Internet', 'Celular', 'Gimnasio']);
+    expect(await fichas.evaluateAll(els => els.every(e => e.scrollWidth <= e.clientWidth + 1))).toBe(true);
+    await fichas.filter({ hasText: 'Luz' }).click();
+    const caja = page.locator('#modal-anotar[data-open]');
+    await expect(caja.locator('#anotar-texto')).toHaveValue('Luz');
+    await expect(caja).toContainText('Pago fijo nuevo');
   });
 });
 
@@ -359,7 +346,7 @@ test.describe('Los resúmenes del lienzo (GAS.15d, ADR 192)', () => {
     expect(parseFloat(zona)).toBeGreaterThanOrEqual(44);
   });
 
-  test('Fijos y Deudas: el estado de cada pago y lo que debías al cierre', async ({ page }) => {
+  test('Deudas: el estado de cada pago y lo que debías al cierre', async ({ page }) => {
     test.skip(enTresDias <= hoy.getDate(), 'el pago de dentro de tres días tiene que caer después de hoy');
     const dia1 = iso(new Date(hoy.getFullYear(), hoy.getMonth(), 1));
     await sembrar(page, estadoBase({
@@ -371,18 +358,9 @@ test.describe('Los resúmenes del lienzo (GAS.15d, ADR 192)', () => {
       ],
       gastos: [{ id: 'p1', compromisoId: 'f1', categoria: 'Gastos fijos', monto: 900_000, fecha: dia1, cuentaId: 'c1' }],
     }));
-    await page.goto('/#fijos');
-    await page.locator('#compromisos-hero .mes-rotulo').click({ timeout: 10_000 });
+    // ADR 277: en el teléfono, Fijos ya lo dice en su lista; el resumen del
+    // mes con los estados de cada pago es el de Deudas.
     const hoja = page.locator('#modal-elegir-mes[data-open]');
-    await expect(hoja.locator('#modal-elegir-mes-title')).toHaveText('Resumen · Fijos');
-    await expect(hoja.locator('.resumen__grande')).toHaveText(/\$900\.000\s*de \$940\.000/);
-    await expect(hoja.locator('.resumen__pastilla')).toHaveText('1 de 2 pagos');
-    await expect(hoja.locator('.resumen__ley')).toHaveText([/Casa\s*96 %/, /Conexión\s*4 %/]);
-    await expect(hoja.locator('.resumen__pago-nombre')).toHaveText(['Arriendo', 'Netflix']);
-    await expect(hoja.locator('.resumen__pago-estado').first()).toHaveText(/^Pagado el 1 /);
-    await expect(hoja.locator('.resumen-barra--visto .resumen-barra__esperado')).toHaveCount(1);
-    await page.keyboard.press('Escape');
-
     await page.goto('/#deudas');
     await page.locator('#compromisos-hero .mes-rotulo').click({ timeout: 10_000 });
     await expect(hoja.locator('#modal-elegir-mes-title')).toHaveText('Resumen · Deudas');
@@ -533,12 +511,7 @@ test.describe('Cada vencimiento con su pago (GAS.12, ADR 187)', () => {
       compromisos: [{ id: 'dis', tipo: 'fijo', descripcion: 'Disney+', monto: 38_900, frecuencia: 'Mensual', diaPago: 15, categoria: 'Streaming', activo: true, fechaCreacion: `${inicioISO}T15:00:00.000Z` }],
     }));
     await page.goto('/#fijos');
-    const fila = page.locator('.deuda-card--fila[data-id="dis"]');
-    // SIT.2b (ADR 203 D5 y D7): la fila ya no dice "N pagos de $X": lo dice su factura.
-    await expect(fila.locator('.deuda-card__urgencia')).toBeVisible({ timeout: 10_000 });
-    await expect(fila.locator('.deuda-card__dato')).toHaveCount(0);
-    await expect(fila.locator('.deuda-card__saldo')).toHaveText(pesos(38_900 * pendientes));
-    await fila.locator('[data-action="compromiso-detalle"]').click();
+    await abrirFichaDelFijo(page, 'dis');
     const hoja = page.locator('#modal-detalle-fila[data-open]');
     await expect(hoja.locator('.ficha-fijo__pendiente')).toHaveText(`Pendiente: ${pendientes} pagos de ${pesos(38_900)}`);
     await hoja.locator('[data-action="fijo-ya-pagado"]').click();
@@ -554,9 +527,8 @@ test.describe('Cada vencimiento con su pago (GAS.12, ADR 187)', () => {
     await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
     await page.goto('/#compromisos');
     await page.waitForSelector('#sec-compromisos.active', { timeout: 10_000 });
-    await page.evaluate(() => document.querySelector('#sec-compromisos [data-action="comp-elegir-tipo-nuevo"]')?.click());
-    // DIC.3 (ADR 243 D3): "Agregar" abre la voz; "Escribir a mano" el gasto fijo.
-    await page.click('#modal-escaner[data-open] [data-escaner-a-mano]');
+    // ADR 277: el teléfono empieza por contarlo; el papel sigue siendo el del computador.
+    await page.evaluate(() => { const b = document.createElement('button'); b.dataset.action = 'nuevo-gasto-fijo'; document.body.appendChild(b); b.click(); b.remove(); });
     const form = page.locator('#form-gasto-fijo');
     for (const t of ['8', '5', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
     await form.locator('[data-preguntas-seguir]').click();

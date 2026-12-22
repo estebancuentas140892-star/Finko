@@ -48,17 +48,14 @@ test.describe('ADR 148 - el botón central abre el alta de la sección', () => {
     });
   }
 
-  test('la pestaña decide: Fijos abre el gasto fijo y Deudas la deuda (ADR 179 D1)', async ({ page }) => {
+  test('la pestaña decide: Fijos anota un pago fijo y Deudas la deuda (ADR 179 D1)', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: [CUENTA], compromisos: [FIJO, DEUDA] }));
     await page.goto('/#fijos');
     await page.waitForSelector('#sec-compromisos.active', { timeout: 10_000 });
 
-    // DIC.3 (ADR 243 D3): primero "Cuéntale a Finko" con la pista de la
-    // pestaña; "Escribir a mano" abre lo de siempre.
-    await centralAbre(page, 'modal-escaner');
-    await expect(page.locator('#modal-escaner-title')).toHaveText('Nuevo gasto fijo');
-    await page.click('#modal-escaner [data-escaner-a-mano]');
-    await expect(page.locator('#modal-gasto-fijo[data-open]')).toHaveCount(1);
+    // ADR 277 D6: en Fijos se cuenta el pago en "¿Qué anotamos?".
+    await centralAbre(page, 'modal-anotar');
+    await expect(page.locator('#anotar-titulo')).toHaveText('¿Qué pagaste?');
     await page.keyboard.press('Escape');
     await expect(page.locator('.modal-overlay[data-open]')).toHaveCount(0);
 

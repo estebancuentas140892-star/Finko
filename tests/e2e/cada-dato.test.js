@@ -20,6 +20,7 @@
 import { test, expect } from '@playwright/test';
 import { sembrar } from './helpers/estado.js';
 import { estadoMovimientos } from './helpers/movimientos.js';
+import { abrirFichaDelFijo } from './helpers/registrar.js';
 
 const hoy = new Date();
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -221,13 +222,13 @@ test.describe('Lo esencial en la fila (SIT.2, ADR 203)', () => {
 
   test('"Pagar" dibuja 30 px y se toca en 44 (SIT.2a, D1)', async ({ page }) => {
     await sembrar(page, ESCENARIO_LARGO);
-    await page.goto('/#fijos');
-    const pagar = page.locator('.deuda-card--fila .porpagar-pagar').first();
+    await page.goto('/#deudas');
+    const pagar = page.locator('.deuda-inv__pagar').first();
     await expect(pagar).toBeVisible({ timeout: 15_000 });
     const caja = await pagar.boundingBox();
     expect(Math.round(caja.height)).toBe(30);
     // El toque 6 px por encima y por debajo del dibujo sigue cayendo en el botón.
-    const toca = await page.evaluate(({ x, y1, y2 }) => [y1, y2].map(y => document.elementFromPoint(x, y)?.classList.contains('porpagar-pagar')),
+    const toca = await page.evaluate(({ x, y1, y2 }) => [y1, y2].map(y => document.elementFromPoint(x, y)?.classList.contains('deuda-inv__pagar')),
       { x: caja.x + caja.width / 2, y1: caja.y - 6, y2: caja.y + caja.height + 6 });
     expect(toca).toEqual([true, true]);
   });
@@ -236,14 +237,10 @@ test.describe('Lo esencial en la fila (SIT.2, ADR 203)', () => {
 test.describe('Fijos, Deudas y la factura del fijo (SIT.2b, ADR 203 D5 a D7)', () => {
   test.use({ viewport: { width: 393, height: 900 } });
 
-  test('la fila de un fijo con "Pagar" y nombre de un renglón mide hasta 66 px; el total de Deudas sin barra vacía', async ({ page }) => {
+  test('Fijos no dice "N pagos de"; el total de Deudas sin barra vacía', async ({ page }) => {
     await sembrar(page, ESCENARIO_LARGO);
     await page.goto('/#fijos');
-    const sura = page.locator('.deuda-card--fila[data-id="f3"]');
-    await expect(sura.locator('.porpagar-pagar')).toBeVisible({ timeout: 15_000 });
-    expect(await sura.evaluate(e => e.getBoundingClientRect().height)).toBeLessThanOrEqual(66);
-    await expect(sura).not.toContainText('pagos de');
-    await expect(page.locator('.porpagar-grupo__pie .btn-dominio')).toHaveText(/^Pagar los \d+ por \$[\d.]+$/);
+    await expect(page.locator('#sec-compromisos')).not.toContainText('pagos de', { timeout: 15_000 });
     await page.evaluate(() => { location.hash = '#deudas'; });
     await expect(page.locator('#compromisos-hero .hero-deudas')).toBeVisible({ timeout: 10_000 });
     await expect(page.locator('#compromisos-hero .hero-deudas__barra')).toHaveCount(0);
@@ -254,9 +251,7 @@ test.describe('Fijos, Deudas y la factura del fijo (SIT.2b, ADR 203 D5 a D7)', (
       await page.setViewportSize({ width: ancho, height: 900 });
       await sembrar(page, ESCENARIO_LARGO);
       await page.goto('/#fijos');
-      const epm = page.locator('.deuda-card--fila[data-id="f2"] .list-item__detalle');
-      await expect(epm).toBeVisible({ timeout: 15_000 });
-      await epm.click();
+      await abrirFichaDelFijo(page, 'f2');
       const nombre = page.locator('#modal-detalle-fila[data-open] .ficha-fijo__nombre-t');
       await expect(nombre).toHaveText('Empresas Públicas de Medellín EPM');
       expect(await nombre.evaluate(e => getComputedStyle(e).textOverflow !== 'ellipsis' && e.scrollWidth <= e.clientWidth + 1)).toBe(true);

@@ -49,10 +49,9 @@ export const TIPOS = Object.freeze({
     detalles: a => [cadaCuanto(a.frecuencia), _dia(a)],
   },
   fijos: {
-    parte: 'fijos', elegir: 'Un pago de cada mes', titulo: 'Tu pago de cada mes', rotulo: 'Se paga cada mes',
-    ejemplos: ['"El arriendo, 900 mil, el 5"', '"Netflix, 27 mil cada mes"', '"El internet de Claro, 89 mil"'],
-    formulario: a => ({ accion: 'comp-nuevo-fijo-con-datos', datos: { nombre: a.nombre, categoria: a.categoria, marca: a.marca, monto: a.monto, frecuencia: a.frecuencia, diaPago: a.diaPago } }),
-    detalles: a => [cadaCuanto(a.frecuencia), _dia(a)],
+    parte: 'fijos', elegir: 'Un pago fijo', titulo: 'Tu pago fijo', rotulo: 'Pago fijo nuevo',
+    ejemplos: ['"Internet, 120 mil cada 6"', '"El arriendo, 900 mil, el 5"', '"Netflix, 27 mil cada mes"', '"El internet de Claro, 89 mil"'],
+    formulario: a => ({ accion: 'comp-nuevo-fijo-con-datos', datos: { nombre: a.nombre, categoria: a.categoria, marca: a.marca, monto: a.monto, frecuencia: a.frecuencia, diaPago: a.diaPago, ...(a.monto > 0 ? {} : { moneda: a.moneda, original: a.montoOriginal }) } }),
   },
   deudas: {
     parte: 'deudas', elegir: 'Una deuda', titulo: 'Tu deuda', rotulo: 'Lo que debes',
@@ -102,7 +101,9 @@ export const TIPOS = Object.freeze({
     formulario: _plan('inversion-nueva'),
   },
   'pago-fijo': {
-    parte: 'fijos', elegir: '', titulo: 'Un pago de este mes', rotulo: 'Ya lo tienes en Fijos', ejemplos: [],
+    parte: 'fijos', elegir: '¿Qué pagaste?', titulo: 'Tu pago fijo', rotulo: 'Pago fijo que ya tienes',
+    ejemplos: ['"Ya pagué la luz, 92 mil con Nequi"', '"Pagué el arriendo ayer"', '"Internet, 120 mil con Bancolombia"'],
+    // Uno en dólares o repartido entre cuentas se termina en su hoja.
     formulario: a => ({ accion: 'agenda-marcar-pagado-fijo', datos: { id: a.fijoId, mes: a.mes, fecha: a.fecha, monto: a.monto, actualizarValor: a.actualizarValor, adjuntoId: a.adjuntoId } }),
   },
   abono: {

@@ -8,7 +8,7 @@
 
 - **Objetivo**       : contar algo como salga, ver qué entendió Finko, corregir lo que esté mal y guardar.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px). El computador conserva su hoja de tejas.
-- **Verificado contra**: REG.2 (2026-12-22, SW v1044).
+- **Verificado contra**: REG.2 (2026-12-22, SW v1044) y FIJ.1 (SW v1046).
 
 **Dónde vive**
 
@@ -20,6 +20,7 @@
 | Qué propone y qué revisa | `modules/ui/anotar-datos.js` | puro: lo repetido, la cuenta de siempre, no alcanza, ya anotado, límite |
 | Las clases de cosas | `modules/ui/anotar-tipos.js` | título, ejemplos y a qué formulario pasa cada una |
 | Entender | `modules/dominio/documentos/entender.js` | puro: frase a lista de anotaciones, sobre `dictado.js` y `apartado.js` |
+| Pagos fijos | `modules/ui/anotar-fijo.js`, `documentos/pago-dicho.js` | pagar uno que existe o crear uno ([`fijos-telefono.md`](fijos-telefono.md)) |
 | Colilla | `modules/dominio/documentos/colilla.js` | puro: neto, ganado, descuentos y fecha |
 | Oír | `modules/ui/voz.js` | la comparte la hoja de dictar |
 | Llenar un formulario | `modules/ui/formulario-sabido.js` | `ponerSabido(form, valores)` antes de abrirlo |
@@ -32,6 +33,7 @@
 
 **Riesgos**
 
+- Un valor en otra moneda llega con `monto: null`, `moneda` y `montoOriginal`: nunca pasar `montoOriginal` como pesos.
 - `_pintar()` reemplaza el HTML. Repintar en un `change` se come el toque que sacó a la persona del campo: por eso el valor espera `ESPERA_TOQUE`.
 - Los tests que abren el formulario del gasto en el teléfono pasan por "Ver todos los datos" o "Llenar el formulario" (`data-escaner-a-mano`).
 - En iPhone la voz puede fallar con la app instalada: queda escribir, y el micrófono del teclado.

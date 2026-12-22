@@ -6,6 +6,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
+import { abrirFichaDelFijo } from './helpers/registrar.js';
 
 const hoy = new Date();
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -20,7 +21,7 @@ test.describe('Gastos fijos por etapas (ETP.1, ADR 236)', () => {
   test('PAU.1: Pausar en un toque lo pasa a "En pausa"; Reanudar desde la fila lo devuelve', async ({ page }) => {
     await sembrar(page, estadoBase({ compromisos: [fijo] }));
     await page.goto('/#fijos');
-    await page.locator('.deuda-card--fila [data-action="compromiso-detalle"]').first().click({ timeout: 10_000 });
+    await abrirFichaDelFijo(page);
     const ficha = page.locator('.ficha-fijo__etapas');
     await expect(ficha.locator('.ficha-fijo__etapas-t')).toHaveText('¿Lo dejas de pagar un tiempo?');
     // Sin fechas a la vista: están plegadas.
@@ -32,17 +33,17 @@ test.describe('Gastos fijos por etapas (ETP.1, ADR 236)', () => {
     await expect.poll(async () => (await fijoGuardado(page)).pausas).toEqual([{ desde: HOY, hasta: null }]);
 
     await page.keyboard.press('Escape');
-    await expect(page.locator('#porpagar-pausa')).toHaveText('En pausa');
-    await page.locator('.deuda-card--pausa [data-action="fijo-reactivar"]').click();
+    await expect(page.locator('#sec-compromisos')).toContainText('En pausa');
+    await page.locator('#sec-compromisos [data-action="fijo-reactivar-ya"]').click();
     await expect.poll(async () => (await fijoGuardado(page)).pausas).toEqual([]);
-    await expect(page.locator('#porpagar-pausa')).toHaveCount(0);
+    await expect(page.locator('#sec-compromisos')).not.toContainText('En pausa');
   });
 
   test('PAU.1: "Ya no lo pago" lo termina ayer y "Volver a pagarlo" lo devuelve', async ({ page }) => {
     // Con un primer pago de hace meses, para que haya un ayer válido.
     await sembrar(page, estadoBase({ compromisos: [{ ...fijo, fechaInicio: null, fechaCreacion: '2026-01-01' }] }));
     await page.goto('/#fijos');
-    await page.locator('.deuda-card--fila [data-action="compromiso-detalle"]').first().click({ timeout: 10_000 });
+    await abrirFichaDelFijo(page);
     await page.locator('[data-action="fijo-terminar"]').click();
     const ayer = iso(new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() - 1));
     await expect.poll(async () => (await fijoGuardado(page)).fechaFin).toBe(ayer);
@@ -55,7 +56,7 @@ test.describe('Gastos fijos por etapas (ETP.1, ADR 236)', () => {
   test('saltar el próximo pago y deshacerlo', async ({ page }) => {
     await sembrar(page, estadoBase({ compromisos: [fijo] }));
     await page.goto('/#fijos');
-    await page.locator('.deuda-card--fila [data-action="compromiso-detalle"]').first().click({ timeout: 10_000 });
+    await abrirFichaDelFijo(page);
     const saltar = page.locator('[data-action="fijo-saltar"]');
     const fecha = await saltar.getAttribute('data-fecha');
     await saltar.click();
@@ -67,7 +68,7 @@ test.describe('Gastos fijos por etapas (ETP.1, ADR 236)', () => {
   test('ETP.2: una pausa que se repite cada año se guarda y se lista sin año', async ({ page }) => {
     await sembrar(page, estadoBase({ compromisos: [fijo] }));
     await page.goto('/#fijos');
-    await page.locator('.deuda-card--fila [data-action="compromiso-detalle"]').first().click({ timeout: 10_000 });
+    await abrirFichaDelFijo(page);
     const ficha = page.locator('.ficha-fijo__etapas');
     await expect(ficha.locator('[data-action="fijo-etapas-mas"]')).toHaveText('Programar con fechas');
     await ficha.locator('[data-action="fijo-etapas-mas"]').click();

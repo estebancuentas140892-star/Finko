@@ -76,13 +76,15 @@ export const NOTA_PAGADO_POR_FUERA = 'Pagado por fuera de Finko';
  *
  * @param {import('../core/state.js').Compromiso} compromiso Un gasto fijo.
  * @param {string} fechaISO 'YYYY-MM-DD' del vencimiento que cubre.
+ * @param {{ monto?: number, adjuntoId?: string|null, periodos?: number }} [opciones] Lo que se pagó, si no
+ *   es el valor de siempre, su factura y cuántos vencimientos cubre (ADR 277).
  * @returns {string} El id del gasto, para deshacerlo.
  */
-export function anotarPagadoPorFuera(compromiso, fechaISO) {
+export function anotarPagadoPorFuera(compromiso, fechaISO, { monto, adjuntoId = null, periodos = 1 } = {}) {
   // MON.1: en otra moneda, con la tasa de ese día si el historial la tiene
   // (INT.2, sin red); si no, con la última del fijo (no se preguntó otra).
   const delDia = esFijoEnOtraMoneda(compromiso) ? cotizacionEnFecha(compromiso.moneda, fechaISO) : null;
-  const pesos = delDia ? pesosDe(compromiso.montoOriginal, delDia.tasa) : Number(compromiso.monto) || 0;
+  const pesos = delDia ? pesosDe(compromiso.montoOriginal, delDia.tasa) : Number(monto ?? compromiso.monto) || 0;
   const cambio = cambioDelPago(compromiso, { pesos, total: pesos, periodo: fechaISO, cotizacion: delDia });
   return guardar('gastos', {
     descripcion:    `Pago: ${compromiso.descripcion}`,
@@ -93,6 +95,8 @@ export function anotarPagadoPorFuera(compromiso, fechaISO) {
     nota:           NOTA_PAGADO_POR_FUERA,
     compromisoId:   compromiso.id,
     sinEfectoSaldo: true,
+    ...(periodos > 1 ? { periodos } : {}),
+    ...(adjuntoId ? { adjuntoId } : {}),
     ...(cambio ?? {}),
   }).id;
 }

@@ -105,7 +105,7 @@ test.describe('MV2.15a - Atención hoy en móvil (ADR 099)', () => {
     const lista = page.locator('#panel-atencion-hoy');
     await expect(lista.locator('.ini-proximo', { hasText: 'Juan te debe' })).toHaveAttribute('href', '#personales');
     await lista.locator('.ini-proximo', { hasText: 'Colegio' }).click();
-    await expect(page.locator('#modal-detalle-fila[data-open] .ficha-fijo__nombre-t')).toHaveText('Colegio');
+    await expect(page.locator('#modal-fijo[data-open] .fijo-papel__nombre')).toHaveText('Colegio');
   });
 
   test('con cuatro para hoy: tres a la vista y "Ver y pagar los 4" abre el lote con todos (D3)', async ({ page }) => {
