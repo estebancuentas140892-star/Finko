@@ -81,6 +81,7 @@ import { initHamaca } from './hamaca.js';
 import { initPorCompletar } from './por-completar.js';
 import { initPrimerosPasos } from './primeros-pasos.js';
 import { initRegreso } from './regreso.js';
+import { initSemana } from './semana.js';
 import { initHojaPerfil } from './hoja-perfil.js';
 import { initCompartirFinko } from './compartir-finko.js';
 import { initOrientacion } from './orientacion.js';
@@ -177,6 +178,7 @@ initPorCompletar();
 initPrimerosPasos();
 // REG.1 (ADR 268): "Qué bueno verte", para quien vuelve tras varios días.
 initRegreso();
+initSemana();
 // ADR 181 D2 (INI.6b): la hamaca de "Todo al día" mide el alto que le queda.
 initHamaca();
 // ADR 099 D6: el avatar de Inicio en móvil abre la hoja de perfil.

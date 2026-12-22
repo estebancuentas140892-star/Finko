@@ -12258,7 +12258,7 @@ label.config-accion { cursor: pointer; }
 
   /* REG.1 (ADR 268): "Qué bueno verte" y la hoja "Ponte al día". Las filas
      parten el valor o las respuestas a otra línea antes que desbordarse. */
-  #panel-regreso.regreso {
+  :is(#panel-regreso, #panel-semana).regreso {
     margin-top: var(--fk-space-3);
     padding: 16px;
     border: 1px solid var(--fk-border-subtle);
@@ -12266,7 +12266,7 @@ label.config-accion { cursor: pointer; }
     background: var(--fk-bg-surface);
     box-shadow: var(--fk-shadow-sm);
   }
-  #panel-regreso[hidden] { display: none; }
+  :is(#panel-regreso, #panel-semana)[hidden] { display: none; }
   /* Un solo Tino y una sola cosa por hacer: la guía espera a que se atienda. */
   #panel-regreso:not([hidden]) + #panel-primeros-pasos { display: none; }
   .regreso__cabeza { display: flex; align-items: center; gap: 14px; }
@@ -12342,6 +12342,54 @@ label.config-accion { cursor: pointer; }
   .regreso-fin__d { margin: 0 0 10px; line-height: 1.5; color: var(--fk-text-secondary); }
   .regreso-fin__d b { color: var(--fk-text-primary); white-space: nowrap; }
   .regreso--fin .modal__title { visibility: hidden; }
+
+  /* SEM.1 (ADR 269): "Tu semana con Tino", con las piezas del regreso. */
+  .semana__avance { display: flex; align-items: center; gap: 6px; }
+  .semana__avance i { flex: 1; height: 5px; border-radius: var(--fk-radius-full); background: var(--fk-border-default); }
+  .semana__avance i.on { background: var(--fk-accent); }
+  .semana__avance > span { margin-left: 6px; font-size: 0.8125rem; color: var(--fk-text-secondary); white-space: nowrap; }
+  .semana__rotulo { margin: 0; font-size: 0.9375rem; font-weight: 400; line-height: 1.45; color: var(--fk-text-secondary); outline: none; }
+  .semana__titulo { min-width: 0; margin: 0; font-size: 1.25rem; font-weight: 750; line-height: 1.3; color: var(--fk-text-primary); outline: none; }
+  .regreso__pregunta:focus { outline: none; }
+  .semana__cifra { margin: 4px 0 8px; font-size: clamp(1.75rem, 11vw, 2.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; color: var(--fk-text-primary); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .semana__cambio {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 6px 12px;
+    border-radius: var(--fk-radius-lg);
+    background: var(--fk-bg-elevated);
+    color: var(--fk-text-primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .semana__cambio .icon { --fk-icon-size: 16px; flex: none; }
+  .semana__cambio--baja { background: var(--fk-accent-subtle); color: var(--fk-text-accent); }
+  .semana__barras { display: flex; gap: 8px; height: 128px; }
+  .semana__dia { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; min-width: 0; font-size: 0.8125rem; color: var(--fk-text-secondary); }
+  .semana__dia i { width: 100%; max-width: 34px; height: calc(var(--alto) * 96px); min-height: 4px; border-radius: 8px 8px 4px 4px; background: var(--fk-text-muted); opacity: 0.55; }
+  .semana__dia--mayor { font-weight: 700; color: var(--fk-text-primary); }
+  .semana__dia--mayor i { background: var(--fk-accent); opacity: 1; }
+  .semana__d { margin: 10px 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--fk-text-secondary); }
+  .regreso-hoja > .semana__d { margin: 0; }
+  .semana__d:empty { display: none; }
+  :is(.semana__d, .semana__cambio) b { white-space: nowrap; }
+  .semana__d b { color: var(--fk-text-primary); }
+  .semana__lista { margin: 0; padding: 0; list-style: none; }
+  .semana__cuidar { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .semana__opcion { flex-wrap: nowrap; cursor: pointer; }
+  .semana__opcion:has(input:checked) { background: var(--fk-accent-subtle); }
+  .semana__opcion:has(input:focus-visible) { outline: 2px solid var(--fk-accent); outline-offset: -2px; }
+  .semana__opcion:first-child { border-radius: var(--fk-radius-lg) var(--fk-radius-lg) 0 0; }
+  .semana__opcion:last-child { border-radius: 0 0 var(--fk-radius-lg) var(--fk-radius-lg); }
+  .semana__marca { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid var(--fk-text-muted); border-radius: var(--fk-radius-full); color: transparent; }
+  .semana__marca .icon { --fk-icon-size: 14px; }
+  input:checked + .semana__marca { border-color: var(--fk-accent); background: var(--fk-accent); color: var(--fk-bg-surface); }
+  .semana__botones { display: flex; gap: 8px; }
+  .semana__botones .btn { flex: 1; min-height: 50px; }
+  .semana__botones .btn-primary { flex: 2; }
 
   #sec-dash .atencion-hoy__explica {
     display: flex;

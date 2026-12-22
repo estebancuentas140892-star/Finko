@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(inicio): SEM.1, tu semana con Tino · 2026-12-22
+
+[ADR 269](DECISIONS/269-tu-semana-con-tino.md); ficha [`contexto/semana.md`](contexto/semana.md). SW v1037. Pedido directo.
+
+- De lunes a miércoles, Inicio en el teléfono ofrece la semana en tres pasos: cómo te fue, lo que hiciste bien y lo que sigue. El resumen que el ADR 087 sacó de Inicio vuelve como invitación, no como panel.
+- Se puede elegir algo para cuidar; el lunes siguiente cuenta cómo le fue, también si subió.
+- Con menos de tres gastos en una semana no resume ni compara.
+
 ### feat(inicio): REG.1, regreso sin regaño · 2026-12-22
 
 [ADR 268](DECISIONS/268-regreso-sin-regano.md); ficha [`contexto/regreso.md`](contexto/regreso.md). SW v1036. Pedido directo.
