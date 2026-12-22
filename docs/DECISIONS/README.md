@@ -272,4 +272,5 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 270 | [Inicio por niveles en el teléfono: una cifra, una lista y dónde está tu dinero](270-inicio-por-niveles-en-el-telefono.md) | Vigente (en el teléfono sustituye partes del 034, 099, 126, 152, 155, 181, 184, 202 y 203; corrige el 230 D15) |
 | 271 | [Primer uso: tu nombre y dónde está tu dinero](271-primer-uso-nombre-y-donde-esta-tu-dinero.md) | Vigente (sustituye el 227 D3, el 100 D1 a D3 y partes del 230 D4 y el 215 D5) |
 | 272 | [Un color para cada parte de Finko](272-un-color-para-cada-parte.md) | Vigente (amplía el 270 D7; convive con el 031) |
-| 273 | [Ubicarse: Más en tres grupos y buscar en todo Finko](273-ubicarse-mas-y-buscar.md) | Vigente (en el teléfono sustituye el 069 D6, el 108 y partes del 098, 106 y 188) |
+| 273 | [Ubicarse: Más en tres grupos y buscar en todo Finko](273-ubicarse-mas-y-buscar.md) | Vigente (en el teléfono sustituye el 069 D6, el 108 y partes del 098, 106 y 188; su D5 lo sustituye el 274) |
+| 274 | [Guardar una copia y recuperarla en otro celular](274-guardar-una-copia-y-recuperarla.md) | Vigente (sustituye el 273 D5; en el teléfono cambia el 043 D2.3) |

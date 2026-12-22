@@ -26,7 +26,7 @@
 ## 2. Últimas 5 tareas cerradas
 
 **Ubicarse en el teléfono - 2026-12-22**
-Más en tres grupos, buscar en todo Finko y un color por parte ([ADR 272](DECISIONS/272-un-color-para-cada-parte.md), [273](DECISIONS/273-ubicarse-mas-y-buscar.md)). SW v1042.
+Más en tres grupos, buscar en todo Finko y un color por parte ([ADR 272](DECISIONS/272-un-color-para-cada-parte.md), [273](DECISIONS/273-ubicarse-mas-y-buscar.md)); copia con contraseña y envío ([274](DECISIONS/274-guardar-una-copia-y-recuperarla.md)). SW v1043.
 
 **Primer uso - 2026-12-22**
 Tu nombre y dónde tienes tu dinero, en dos pantallas; Inicio propone una cosa por vez ([ADR 271](DECISIONS/271-primer-uso-nombre-y-donde-esta-tu-dinero.md)). SW v1041.

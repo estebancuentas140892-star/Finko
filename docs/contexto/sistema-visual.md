@@ -67,7 +67,7 @@
 
 - **Objetivo**          : que cualquiera encuentre cada parte tocando o escribiendo ([ADR 272](../DECISIONS/272-un-color-para-cada-parte.md) y [273](../DECISIONS/273-ubicarse-mas-y-buscar.md)).
 - **Estado actual**     : Más es la sección `#mas`, solo bajo 1024px. Las secciones por dentro conservan sus colores de dominio hasta su rediseño.
-- **Verificado contra** : SW v1042 (2026-12-22).
+- **Verificado contra** : SW v1043 (2026-12-22).
 
 | Pieza | Archivo | Ancla |
 |---|---|---|
@@ -75,7 +75,7 @@
 | Las líneas por nivel y las figuras | `modules/ui/menu-mas.js` | `lineasMas()` (pura), `htmlMas()`, `_FIGURA` |
 | Entender lo que se escribe | `modules/infra/buscar.js` | `partesDe()`, `pagosDe()`, `movimientosDe()`, `valorDicho()` |
 | El diálogo de buscar | `modules/ui/buscar.js`, `index.html` | `#modal-buscar`, acción `buscar-abrir` |
-| Guardar una copia | `modules/ui/copia.js`, `modules/dominio/config/index.js` | `#modal-copia`, `guardarCopia()` |
+| Guardar una copia y recuperarla ([ADR 274](../DECISIONS/274-guardar-una-copia-y-recuperarla.md)) | `modules/ui/copia.js`, `modules/dominio/config/index.js` | `#modal-copia`, `#modal-recuperar`, `guardarCopia()`, `recuperarCopia()` |
 | Colores | `styles/tokens.css`, `styles/themes.css`, `styles/ubicarse.css` | `--fk-parte-<id>`, `-fuerte`; `[data-parte]` |
 | El encabezado común | `styles/ubicarse.css`, `index.html` | `.section__lupa`, `.section__tema` |
 

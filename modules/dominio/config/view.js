@@ -125,10 +125,9 @@ function _renderTelefono(nube, recordatorios, instalada) {
     _fila('familia', htmlFamilia(ninos(), hoy()), textoFamilia(ninos()), { icono: 'users' }),
   ];
   const info = [
-    _accion('exportar-datos', 'download', 'Guardar una copia',
-      atrasado ? textoUltimoRespaldo(ultimo).replace(/\.$/, '') : 'Para no perder tus datos',
+    _accion('copia-abrir', 'download', 'Guardar una copia', lineaCopia(ultimo).texto,
       { aviso: atrasado, estadoId: 'config-ultimo-respaldo' }),
-    _accion('importar-datos', 'refresh', 'Recuperar tus datos', 'Desde una copia que guardaste'),
+    _accion('recuperar-abrir', 'refresh', 'Recuperar tus datos', 'Desde una copia que guardaste'),
     _fila('nube', htmlNube(nube), _estadoNube(nube), { icono: 'cloud', aviso: nube.eleccion || nube.sesion?.porDecidir === true }),
     _fila('bloqueo', _unir([_renderBloqueo(), _renderCuidarCopias()], 'Proteger tus datos'),
       !cryptoDisponible() ? 'Candado no disponible aquí' : candadoActivo(S.config?.bloqueo) ? 'Candado puesto' : 'Candado y contraseña de la copia',
@@ -145,8 +144,7 @@ function _renderTelefono(nube, recordatorios, instalada) {
     ${_renderAvisoVigencia()}
     ${_grupoTel('tu', 'Tú', `${_htmlYo()}${_lista(tu)}`)}
     ${_grupoTel('valores', 'Valores al día', _htmlValoresTelefono())}
-    ${_grupoTel('info', 'Tu información', `${_renderAvisoAlmacenamiento()}${_lista(info)}
-      <input type="file" accept=".json" id="config-importar-json" hidden />`)}
+    ${_grupoTel('info', 'Tu información', `${_renderAvisoAlmacenamiento()}${_lista(info)}`)}
     ${_grupoTel('finko', 'Finko', _lista(finko))}
     <div class="config-peligro">
       <button type="button" class="config-fila__boton config-peligro__boton" data-action="resetear-app">
@@ -1178,6 +1176,15 @@ export function textoUltimoRespaldo(ultimoRespaldoISO) {
   if (transcurridos === 0) return 'Guardaste tu último respaldo hoy.';
   if (transcurridos === 1) return 'Guardaste tu último respaldo ayer.';
   return `Guardaste tu último respaldo hace ${transcurridos} días.`;
+}
+
+/** La copia en el teléfono (Más y Ajustes): "Todavía no tienes ninguna", "La última es de hoy", "La última es de hace 12 días". */
+export function lineaCopia(ultimaISO, hoyISO = hoy()) {
+  const dias = ultimaISO ? diasHastaFecha(ultimaISO, hoyISO) : null;
+  if (dias === null) return { texto: 'Todavía no tienes ninguna', estado: 'falta' };
+  const hace = Math.max(0, -dias);
+  if (hace === 0) return { texto: 'La última es de hoy', estado: 'bien' };
+  return { texto: hace === 1 ? 'La última es de ayer' : `La última es de hace ${hace} días`, estado: '' };
 }
 
 /**

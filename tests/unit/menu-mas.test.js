@@ -10,7 +10,8 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import { lineasMas, lineaCopia, htmlMas, gastosDelMes, precalentarMas } from '../../modules/ui/menu-mas.js';
+import { lineaCopia } from '../../modules/dominio/config/view.js';
+import { lineasMas, htmlMas, gastosDelMes, precalentarMas } from '../../modules/ui/menu-mas.js';
 import { ejemploQueToca } from '../../modules/infra/ejemplos.js';
 import { S } from '../../modules/core/state.js';
 
