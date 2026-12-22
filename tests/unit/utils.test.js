@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { f, hoy, fechaLegible, fechaDiaMes, tiempoRelativo, formateadorFecha } from '../../modules/infra/utils.js';
+import { f, hoy, fechaLegible, fechaDiaMes, tiempoRelativo, formateadorFecha, traeEnlaceLargo } from '../../modules/infra/utils.js';
 
 describe('f() - formato moneda COP', () => {
   it('formatea cero', () => {
@@ -167,5 +167,18 @@ describe('tiempoRelativo() - días como texto natural (PE.2)', () => {
   it('trunca decimales antes de clasificar', () => {
     expect(tiempoRelativo(1.9)).toBe('ayer');
     expect(tiempoRelativo(6.99)).toBe('hace 6 días');
+  });
+});
+describe('traeEnlaceLargo() - lo que sí puede partirse en una fila (ADR 199 D2)', () => {
+  it('un enlace o un código sin espacios, también en medio del texto', () => {
+    expect(traeEnlaceLargo('https://tienda.exito.com/pedido/8837462918374650192837')).toBe(true);
+    expect(traeEnlaceLargo('Pedido 8837462918374650192837 del mercado')).toBe(true);
+  });
+
+  it('las palabras largas y los textos largos con espacios, no', () => {
+    expect(traeEnlaceLargo('Electroencefalograma de control')).toBe(false);
+    expect(traeEnlaceLargo('Mercado quincenal en el Éxito con frutas, verduras y carne')).toBe(false);
+    expect(traeEnlaceLargo('')).toBe(false);
+    expect(traeEnlaceLargo(null)).toBe(false);
   });
 });

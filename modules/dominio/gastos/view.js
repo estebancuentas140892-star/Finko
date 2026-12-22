@@ -4,7 +4,7 @@
  */
 
 import { S } from '../../core/state.js';
-import { f, hoy, formateadorFecha, esc as _esc } from '../../infra/utils.js';
+import { f, hoy, formateadorFecha, esc as _esc, traeEnlaceLargo } from '../../infra/utils.js';
 import { ve } from '../../infra/nivel.js';
 import { icon, tejaCategoria } from '../../infra/icons.js';
 import { SALDO_MASCARA, SALDO_MASCARA_CUENTA } from '../../infra/render.js';
@@ -1084,7 +1084,7 @@ function _renderGastoItem(gasto, oculto, conCategoria = true, telefono = false) 
               data-id="${_esc(gasto.id)}" aria-label="Ver detalle: ${cat}${telefono && textos.clasificacion ? `, ${_esc(textos.clasificacion)}` : ''}, ${montoTxt}"></button>
       <div class="list-item__icon" aria-hidden="true">${tejaCategoria(simbolo, 'gastos', tonoDeCategoria(catKey))}</div>
       <div class="list-item__body${telefono ? ' fila__texto' : ''}">
-        ${cifra}<p class="list-item__title${telefono ? ' fila__nombre' : ''}">${cat}</p>
+        ${cifra}<p class="list-item__title${telefono ? ' fila__nombre' : ''}${telefono && traeEnlaceLargo(titulo) ? ' fila__nombre--enlace' : ''}">${cat}</p>
         ${subtitulo}
       </div>${meta}
       <div class="list-item__action">

@@ -24,6 +24,18 @@ export function esc(str) {
     .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
+/**
+ * Dice si el texto trae un tramo sin espacios más largo que cualquier palabra
+ * común ("Electroencefalograma" tiene 20 letras): un enlace o un código. Ese
+ * sí puede partirse para no salirse de su fila; las palabras, no (ADR 199 D2).
+ *
+ * @param {string | null | undefined} texto
+ * @returns {boolean}
+ */
+export function traeEnlaceLargo(texto) {
+  return /\S{21,}/.test(String(texto ?? ''));
+}
+
 // ── FORMATO MONEDA ───────────────────────────────────────────────
 
 /**

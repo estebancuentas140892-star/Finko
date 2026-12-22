@@ -18,7 +18,7 @@
  */
 
 import { S } from '../../core/state.js';
-import { f, esc as _esc, formateadorFecha, hoy } from '../../infra/utils.js';
+import { f, esc as _esc, formateadorFecha, hoy, traeEnlaceLargo } from '../../infra/utils.js';
 import { icon, tejaCategoria } from '../../infra/icons.js';
 import { htmlRenglonCuenta } from '../../infra/cuenta-helper.js';
 import { htmlTinoSol } from '../../infra/ilustraciones.js';
@@ -470,7 +470,7 @@ function _renderMovimientoItem(m) {
       ${detalle}
       <div class="list-item__icon" aria-hidden="true">${tejaCategoria(m.icono, dom === 'neutro' ? '' : dom)}</div>
       <div class="list-item__body fila__texto">
-        <span class="fila__der" aria-hidden="true"><span class="fila__cifra list-item__amount ${claseMonto}">${signo}${monto}</span>${conAcciones ? icon('chevron-right', 'icon fila__chev') : ''}</span><p class="list-item__title fila__nombre">${_resaltar(titulo)}${lector}</p>
+        <span class="fila__der" aria-hidden="true"><span class="fila__cifra list-item__amount ${claseMonto}">${signo}${monto}</span>${conAcciones ? icon('chevron-right', 'icon fila__chev') : ''}</span><p class="list-item__title fila__nombre${traeEnlaceLargo(titulo) ? ' fila__nombre--enlace' : ''}">${_resaltar(titulo)}${lector}</p>
         ${queEs}
         ${cuentaFila}
       </div>

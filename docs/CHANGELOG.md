@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(telefono): TXT.1, enlaces largos y la frase del pago automático · 2026-12-22
+
+Sin ADR (aplica el 199 D2); ficha [`contexto/telefonos.md`](contexto/telefonos.md). SW v1038.
+
+- Un enlace o código sin espacios se salía de su fila en Día a día y Movimientos, y en la factura del gasto pasaba por debajo de la papelera y la ✕. Ahora baja de renglón.
+- Solo se parte lo que tiene más de 20 letras seguidas (`traeEnlaceLargo()`): con `break-word` para todos los nombres se partían palabras comunes junto a la cifra que flota.
+- En la factura de un gasto fijo, "Desactivado. Actívalo si tu banco lo descuenta solo" se lee entero.
+
 ### feat(inicio): SEM.1, tu semana con Tino · 2026-12-22
 
 [ADR 269](DECISIONS/269-tu-semana-con-tino.md); ficha [`contexto/semana.md`](contexto/semana.md). SW v1037. Pedido directo.

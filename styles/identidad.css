@@ -9220,6 +9220,9 @@ label.config-accion { cursor: pointer; }
     overflow-wrap: normal;
     hyphens: manual;
   }
+  /* Un enlace o un código sin espacios baja de renglón en vez de salirse. Solo
+     él: junto a la cifra que flota, `break-word` partiría palabras comunes. */
+  .fila__nombre--enlace { overflow-wrap: break-word; }
   .fila__dato {
     margin-block-start: 3px;
     font-size: 0.8125rem;
