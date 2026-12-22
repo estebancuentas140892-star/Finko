@@ -1,0 +1,65 @@
+/* ============================================================
+   FINKO - UNA FACTURA CON VARIOS SERVICIOS (ADR 278)
+   En el teléfono: cuánto pesa cada servicio, a cuál pago va y
+   cuánto falta por repartir. Dentro de "¿Qué anotamos?".
+   ============================================================ */
+
+@media (max-width: 1023px) {
+  .rep-cabeza > span:nth-child(2) { flex: 1 1 8rem; }
+  .rep-total p { margin: 0; color: inherit; }
+  .rep-total > p:first-child { margin-bottom: 4px; font-size: 1rem; }
+
+  .rep-barra { display: flex; gap: 4px; height: 44px; }
+  .rep-barra > i { display: flex; flex-basis: 0; align-items: center; justify-content: center; min-width: 26px; overflow: hidden; border-radius: 14px 5px; background: var(--parte-fuerte); color: var(--fk-parte-sobre); }
+  .rep-barra .icon { --fk-icon-size: 20px; flex: none; }
+  .rep-barra > .rep-barra__falta { min-width: 8px; border: 2px dashed currentColor; background: none; color: var(--fk-text-primary); }
+
+  .con-mini .rep-lista { display: flex; flex-direction: column; gap: 10px; }
+  #anotar-cuerpo .rep-lista { gap: 0; padding: 4px 14px; border-radius: var(--fk-forma-ficha); background: var(--fk-pz-neutra); }
+  #anotar-cuerpo .rep-lista li { min-height: 46px; padding-block: 4px; }
+  #anotar-cuerpo .rep-lista li + li { border-top: 1px solid var(--fk-pz-borde); }
+  .rep-lista li { display: flex; align-items: center; gap: 10px; color: var(--fk-text-primary); font-size: 1rem; line-height: 1.35; }
+  .rep-lista .icon { --fk-icon-size: 22px; flex: none; }
+  .rep-lista span { flex: 1; min-width: 0; overflow-wrap: break-word; }
+  .rep-lista b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rep-lista [data-este] span { font-weight: var(--fk-font-bold); }
+
+  .con-mini .rep-partes { display: flex; flex-direction: column; gap: 6px; }
+  .rep-parte { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 8px 8px 8px 12px; border-radius: var(--fk-forma-ficha); background: var(--fk-pz-neutra); color: var(--fk-text-primary); }
+  .rep-servicio { display: flex; flex: none; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 14px 5px; background: var(--parte); }
+  .rep-servicio .icon { --fk-icon-size: 22px; }
+  .rep-parte__textos { display: flex; flex: 1 1 5rem; flex-direction: column; min-width: min-content; font-size: 0.9375rem; line-height: 1.35; }
+  .rep-parte__textos b { font-size: 1.0625rem; overflow-wrap: break-word; }
+  .rep-parte__textos span { color: var(--fk-text-secondary); }
+  .rep-valor { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; margin-left: auto; padding: 4px 8px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  .rep-valor b { font-family: var(--fk-font-display); font-size: 1.125rem; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rep-valor .icon { --fk-icon-size: 18px; flex: none; }
+  .rep-parte__elegir { display: grid; flex: 1 0 100%; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.25rem), 1fr)); gap: 6px; padding: 4px 4px 4px 0; }
+  .con-mini .rep-parte__elegir .ini-boton { min-height: 48px; padding: 6px 10px; background: var(--fk-pz-suave); color: var(--fk-text-primary); font-size: 1rem; line-height: 1.25; }
+  .con-mini .rep-parte__elegir .ini-boton[aria-pressed="true"] { background: var(--fk-pz-dinero); color: var(--fk-pz-sobre); }
+
+  .rep-marca { display: flex; flex: 1 1 9rem; align-items: center; gap: 12px; min-height: 48px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .rep-casilla { box-sizing: border-box; display: flex; flex: none; align-items: center; justify-content: center; width: 30px; height: 30px; border: 2px solid currentColor; border-radius: 11px 5px; }
+  .rep-casilla .icon { --fk-icon-size: 20px; stroke-width: 3; }
+  .rep-marca[aria-checked="true"] .rep-casilla { border-color: var(--parte-fuerte); background: var(--parte-fuerte); color: var(--fk-parte-sobre); }
+
+  .rep-otro { flex-wrap: nowrap; background: var(--fk-pz-neutra); box-shadow: inset 0 0 0 2px currentColor; }
+  .ano-lista .rep-otro { box-shadow: inset 0 0 0 2.5px var(--fk-pz-bien-icono); }
+  .rep-otro .ano-cual__textos { min-width: 0; }
+  .rep-otro .ano-cual__textos span { color: var(--fk-text-secondary); }
+
+  .rep-nota { display: flex; gap: 10px; margin: 0; padding: 0 6px 2px; color: var(--fk-text-primary); font-size: 1rem; line-height: 1.4; }
+  .rep-nota .icon { --fk-icon-size: 20px; flex: none; margin-top: 1px; }
+  .rep-nota > span { min-width: 0; overflow-wrap: break-word; }
+  .rep-nota b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .rep-nota[role="alert"] .icon { color: var(--fk-pz-limite); }
+  .con-mini .ano-dato .ano-falta__campo { padding: 4px 0; font-size: 1.75rem; letter-spacing: -0.03em; }
+  .con-mini .ano-dato .ano-falta__campo input:focus-visible { outline: none; }
+  .rep-error { margin: 0; color: var(--fk-text-primary); font-size: 1rem; font-weight: var(--fk-font-semibold); line-height: 1.35; }
+  .rep-error:empty { display: none; }
+
+  .rep-foto { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; border-radius: 12px; }
+  .rep-foto:focus-visible { outline: 3px solid var(--fk-border-focus); outline-offset: 2px; }
+  .rep-foto > p { margin: 0; }
+  .ano-foto:has(+ .rep-foto) { max-height: 30vh; object-fit: cover; object-position: top; }
+}

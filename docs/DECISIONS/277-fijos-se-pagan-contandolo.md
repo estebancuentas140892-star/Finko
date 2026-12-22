@@ -67,7 +67,7 @@ Lo dicho, pegado o leído en dólares o euros queda sin valor y pide cuánto cob
 - Dos pagos en una misma frase no se separan: se pregunta cuál.
 - Un fijo en otra moneda usa la hoja de pago y el formulario anteriores: su diseño para el teléfono está por hacerse.
 - Las pausas con fechas, saltar un pago y el último pago siguen en la ficha completa ("Ver todos los datos").
-- Una factura con varios servicios (luz, agua y gas) todavía se toma como un solo pago.
+- Una factura con varios servicios (luz, agua y gas) se toma como un solo pago (lo cambia el [278](278-una-factura-con-varios-servicios.md)).
 
 ## Cómo se verifica
 

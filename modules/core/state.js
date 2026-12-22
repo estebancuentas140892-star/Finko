@@ -211,6 +211,12 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  *                                    `fk_adjuntos` (`infra/adjuntos.js`). Solo el id: el
  *                                    archivo no viaja en `fk_v1`, el respaldo ni la nube.
  *                                    Sin migración: falta en los demás gastos.
+ * @property {{ id: string, de: string, total: number, fecha: string }} [cobro]
+ *                                    ADR 278: la factura o el pago con varios servicios del
+ *                                    que salió: todos los que salieron de él llevan el mismo
+ *                                    `id`. `de`: la empresa. Sin migración.
+ * @property {{ nombre: string, monto: number }[]} [servicios] ADR 278: lo que traía una
+ *                                    factura guardada como un solo pago.
  * @property {{ negocio?: string, hora?: string, pagaste?: number, factura?: string, nit?: string }} [compra]
  *                                    ADR 258 D1: lo que una persona usa de su factura: la
  *                                    hora (`HH:MM`), con cuánto pagó en efectivo (el cambio
@@ -298,6 +304,9 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  *                                       públicos sí, lo demás no. Sin migración.
  * @property {string|null} [valorDe]     ADR 277: el vencimiento ('YYYY-MM-DD') para el que
  *                                       `monto` ya es lo que llegó, aunque falte pagarlo.
+ * @property {string|null} [dentroDe]    ADR 278, solo tipo='fijo' con `activo` en false: el pago
+ *                                       fijo que ahora lo incluye (la luz, dentro de EPM). FK a
+ *                                       Compromiso.id. Sin migración.
  * @property {number} [cuotasTotal]      ADR 277, solo tipo='fijo': cuántas cuotas tiene una
  *                                       compra que se paga aparte; la última es `fechaFin`.
  * @property {string|null} [cuentaPagoId] ADR 277, solo tipo='fijo': la cuenta con que se paga
@@ -501,6 +510,9 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  *                                           del monitor de renta, keados por año (K.4).
  *                                           Se añaden en v10. Solo contienen los campos
  *                                           que el usuario registró explícitamente.
+ * @property {Record<string, { modo: 'repartir'|'uno', fijoId?: string|null, sueltos?: string[] }>} [facturas]
+ *                                           ADR 278: cómo se guarda la factura con varios
+ *                                           servicios de cada empresa, por el id de su marca.
  * @property {AceptacionLegal|null} legalAceptado - Registro de aceptación versionada
  *                                           del paquete legal (LEG.2, schema v33). `null`
  *                                           = todavía no aceptó la versión vigente

@@ -28,6 +28,7 @@
  * `mensajes.js` y su resultado lleva a los mismos destinos, más el ingreso.
  */
 
+import { serviciosDeLaFactura } from './servicios.js';
 import { registrarAccion } from '../../ui/actions.js';
 import { abrirModal, cerrarModal } from '../../ui/modales.js';
 import { announce } from '../../infra/a11y.js';
@@ -542,6 +543,8 @@ export async function leerArchivo(archivo, { senal, alProgreso } = {}) {
     lectura, interpretacion, propuesta, archivo, nuevoFijo,
     fijoDeLaCuenta: deLaEmpresa.length === 1 ? deLaEmpresa[0] : null,
     colilla: leerColilla({ texto: lectura.texto, hoy: hoy() }),
+    // ADR 278: la cuenta que trae luz, agua y gas, con lo que vale cada uno.
+    servicios: interpretacion.tipo === 'cuenta' ? serviciosDeLaFactura(lectura.texto, interpretacion.total?.valor ?? null) : [],
   };
 }
 

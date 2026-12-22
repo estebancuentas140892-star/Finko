@@ -64,9 +64,9 @@ const _htmlLista = (lista, d, { conDia = true } = {}) => `
     </button></li>`).join('')}
   </ul>`;
 
-/** "¿Cuál pagaste?": lo que falta este mes y, si no falta nada, los demás. */
-export function hojaCual(d) {
-  const todos = _losQueHay(d.hoyISO);
+/** "¿Cuál pagaste?": lo que falta este mes y, si no falta nada, los demás. `sin`: los que no se ofrecen. */
+export function hojaCual(d, { sin = [] } = {}) {
+  const todos = _losQueHay(d.hoyISO).filter(x => !sin.includes(x.c.id));
   const faltan = todos.filter(x => x.pendiente);
   return {
     titulo: '¿Cuál pagaste?', cuerpo: _htmlLista(faltan.length ? faltan : todos.filter(x => !x.pago), d),

@@ -447,7 +447,7 @@ function _enPesos(texto, d) {
   if (destino === 'pago-fijo') {
     const cuentaId = cuentaDicha(texto, cuentas);
     return {
-      ...base, fijoId: pago.fijoId, cuales: pago.cuales, nombre: fijos.find(x => x.id === pago.fijoId)?.label ?? (analisis.fijo.nombre || nombreDicho(texto, cuentas) || ''),
+      ...base, fijoId: pago.fijoId, cuales: pago.cuales, marca: analisis.fijo.marca ?? null, nombre: fijos.find(x => x.id === pago.fijoId)?.label ?? (analisis.fijo.nombre || nombreDicho(texto, cuentas) || ''),
       cuentaId, bancoNuevo: cuentaId ? null : bancoSinCuenta(texto, cuentas),
     };
   }

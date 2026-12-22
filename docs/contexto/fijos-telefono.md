@@ -2,13 +2,13 @@
 
 > Revisado: 2026-12-22.
 
-> Los pagos fijos en el celular ([ADR 277](../DECISIONS/277-fijos-se-pagan-contandolo.md)).
+> Los pagos fijos en el celular ([ADR 277](../DECISIONS/277-fijos-se-pagan-contandolo.md)) y la factura con varios servicios ([278](../DECISIONS/278-una-factura-con-varios-servicios.md)).
 >
 > **Qué NO buscar acá:** pausas, etapas y último pago ([`gastos-fijos.md`](gastos-fijos.md)); el motor de vencimientos y el computador ([`gastos.md`](gastos.md)); la pantalla de anotar ([`anotar.md`](anotar.md)).
 
 - **Objetivo**       : ver cuánto falta este mes y pagar sin llenar nada.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px).
-- **Verificado contra**: FIJ.1 (2026-12-22, SW v1046).
+- **Verificado contra**: FIJ.2 (2026-12-22, SW v1047).
 
 **Dónde vive**
 
@@ -21,15 +21,20 @@
 | Las hojas | `modules/ui/recibo-fijo.js`, `modules/ui/fijo-vista.js` | `#modal-fijo` y su mini-hoja `#fijo-mini` |
 | Contarlo | `modules/ui/anotar-fijo.js` | las pantallas de pago fijo dentro de `anotar.js` |
 | A cuál corresponde | `modules/dominio/documentos/pago-dicho.js` | puro: `pagoDicho()` por frase, `pagoLeido()` por factura o mensaje |
-| Estilos | `styles/fijos.css` | capa `captura` |
+| Varios servicios | `modules/ui/reparto.js`, `reparto-vista.js`, `anotar-reparto.js` | el reparto y guardarlo, su HTML y sus toques dentro de `anotar.js` |
+| Leer cada servicio | `modules/dominio/documentos/servicios.js` | puro: solo si suman el total |
+| A cuál fijo va cada parte | `modules/dominio/compromisos/logic/reparto.js` | puro |
+| Estilos | `styles/fijos.css`, `styles/reparto.css` | capa `captura` |
 
 **Riesgos**
 
 - `montoVariable` sin valor significa "según la categoría": no convertirlo a `false` al guardar.
 - `anotar.js` marca `firme` cuando la persona elige el tipo a mano; sin eso, "Pagué el arriendo" vuelve a ser el fijo.
 - Un pago repartido entre cuentas comparte `operacionId`: contarlo con `pagosHechos()`, nunca con `gastos.length`.
+- Un fijo con `dentroDe` está inactivo pero no archivado: vuelve si se borra el que lo reúne (`soltarLosDeAdentro()`).
+- `corregirPago()` rehace el gasto: lo que cuelgue de él (`cobro`, `servicios`) hay que volverlo a poner.
 - Los avisos de Finko solo salen al abrir la app: ningún texto debe prometer una fecha de aviso.
 
-**Cambios pendientes**: la factura con varios servicios; pasar un gasto del día a día a Fijos.
+**Cambios pendientes**: pasar un gasto del día a día a Fijos.
 
-**Cambios realizados**: 2026-12-22 FIJ.1: la sección (detalle en CHANGELOG).
+**Cambios realizados**: 2026-12-22 FIJ.1: la sección (detalle en CHANGELOG). 2026-12-22 FIJ.2: la factura con varios servicios.

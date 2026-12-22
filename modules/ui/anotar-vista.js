@@ -9,6 +9,7 @@ import { icon, iconoCategoria } from '../infra/icons.js';
 import { miles } from '../infra/miles.js';
 import { textoEnMoneda } from '../infra/monedas.js';
 import { parte } from '../infra/partes.js';
+import { iconoDelServicio } from '../infra/servicios-publicos.js';
 import { esc, f, formateadorFecha } from '../infra/utils.js';
 import { DONDE_VA, OTROS, OTROS_AL_EMPEZAR, TIPOS, cadaCuanto } from './anotar-tipos.js';
 
@@ -478,3 +479,7 @@ export const htmlHojaCompraste = ({ productos, suma, total }) => `
   <ul class="ano-compras" role="list">${productos.map(p => `<li><span>${esc(p.descripcion)}</span><b>${esc(f(p.valor))}</b></li>`).join('')}</ul>
   <p class="ano-suma"><span>${suma === total ? 'Suma el total' : 'Suman'}</span><b>${esc(f(suma))}</b></p>
   <p class="ini-hoja__nota">No tienes que anotar todo. El total del gasto no cambia.</p>`;
+
+/** Los servicios con su valor, sin nada que tocar. `este`: el id del pago desde el que se mira. */
+export const htmlServicios = (servicios, { este = '', oculto = '' } = {}) => `
+    <ul class="rep-lista" role="list">${servicios.map(s => `<li${este && s.id === este ? ' data-este' : ''}>${icon(iconoDelServicio(s.nombre))}<span>${esc(s.nombre)}${este && s.id === este ? ' · este pago' : ''}</span><b>${esc(oculto || f(s.monto))}</b></li>`).join('')}</ul>`;

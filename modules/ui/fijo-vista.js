@@ -13,7 +13,7 @@ import { SALDO_MASCARA } from '../infra/render.js';
 import { esc, f } from '../infra/utils.js';
 import { cadaCuanto, cuandoSePaga, cuandoToca, diaDelMes, diaSemana, fechaLarga, mayuscula, mesDe, mesesEnPalabras, nombreDelFijo, textoCambia } from '../dominio/compromisos/fijos-textos.js';
 import { MESES_DE, cambiaElValor, mesMas } from '../dominio/compromisos/logic/fijos-mes.js';
-import { boton, enlace, htmlFicha } from './anotar-vista.js';
+import { boton, enlace, htmlFicha, htmlServicios } from './anotar-vista.js';
 
 const _plata = (n, oculto) => (oculto ? SALDO_MASCARA : f(n));
 
@@ -87,6 +87,9 @@ export function htmlFijo({ c, s, valor, oculto, hoyISO, momento, cuenta, hayCuen
 }
 
 const _aparte = (titulo, cuerpo) => `<section class="fijo-aparte">${titulo ? `<h3>${esc(titulo)}</h3>` : ''}${cuerpo}</section>`;
+
+/** Un pago con varios servicios: cuánto fue cada uno. */
+export const htmlLoQueTrae = (servicios, oculto) => _aparte('Lo que trae', htmlServicios(servicios, { oculto: oculto ? SALDO_MASCARA : '' }));
 
 /** De dónde sale el dinero, si el pago usa el fondo. */
 export const htmlDeDondeSale = ({ libre, usa }, oculto) => _aparte('De dónde sale', `
