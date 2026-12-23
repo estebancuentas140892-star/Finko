@@ -195,7 +195,7 @@ export function htmlPasoLugares(b, { volver = 'Tu nombre', falta = null, fallo =
   return `
     <form class="pu" id="form-lugares" novalidate>
       <button type="button" class="pu__volver" data-action="onboarding-volver">${icon('arrow-left')}<span>${volver}</span></button>
-      <h2 class="pu__titulo" id="lugares-titulo" tabindex="-1">¿Dónde tienes tu dinero?</h2>
+      <h2 class="pu__titulo portada" id="lugares-titulo" tabindex="-1">¿Dónde tienes tu dinero?</h2>
       ${fallo ? `
       <div class="pu-fallo" role="alert">${icon('alert')}<p><b>No se guardó tu dinero</b> A tu celular le falta espacio. Libera un poco e intenta otra vez. Lo que escribiste sigue aquí.</p></div>` : ''}
       ${b.lugares.map(l => (l.id === b.abierto ? _htmlAbierto(l, falta) : _htmlListo(l))).join('')}

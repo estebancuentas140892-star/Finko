@@ -17,7 +17,15 @@ body.light-theme {
   /* Papel cálido (ADR 127 D1): misma luminancia que el gris anterior
      (#f6f7fa), así los -text de dominio siguen sobre 4,5:1. */
   --fk-bg-base:     #f8f7f3;
-  --fk-ini-papel:   #fbf6ec;   /* el fondo del teléfono (ADR 270 D7) */
+  --fk-ini-papel:    #fffdf8;   /* la hoja, y el fondo del teléfono (ADR 285) */
+  --fk-ini-barra:    #ffffff;
+  --fk-ini-vencido:  #fbe8e6;
+  --fk-ini-semana:   #fcf1d0;
+  --fk-ini-contorno: #5e7f75;
+  --fk-ini-agenda:   #2f3e93;
+  --fk-pz-boton:     #184e40;
+  --fk-pz-boton-tinta: #ffffff;
+  --fk-pz-tinta:     #184e40;
   --fk-bg-surface:  #ffffff;
   --fk-bg-elevated: #f0eee8;
   --fk-bg-hover:    rgba(23, 32, 29, 0.04);
@@ -31,7 +39,7 @@ body.light-theme {
 
   /* ── PIEZAS (ADR 270 D7) ────────────────────────────────── */
   --fk-pz-neutra:      #ffffff;
-  --fk-pz-borde:       #e6dbc3;
+  --fk-pz-borde:       #eae3d3;
   --fk-pz-vencido:     #b4232f;
   --fk-pz-aviso:       #fbebc0;
   --fk-pz-bien:        #dcebe2;
@@ -48,7 +56,7 @@ body.light-theme {
   --fk-dia-pieza: #ffdcc0;
   --fk-dia-suave: #fbebdd;
   --fk-dia-contorno: #c98a5c;
-  --fk-dia-raya: #e6dbc3;
+  --fk-dia-raya: #eae3d3;
   --fk-parte-fijos: #dcf4fd;
   --fk-parte-fijos-fuerte: #1a7da9;
   --fk-parte-deudas: #fccfdc;
@@ -76,6 +84,25 @@ body.light-theme {
   --fk-parte-config: #e4d8bb;
   --fk-parte-config-fuerte: #64635e;
   --fk-parte-sobre: #ffffff;
+
+  /* ── LA PORTADA DE CADA SECCIÓN (ADR 285) ───────────────── */
+  --fk-portada-inicio-1: #1d5c4b;
+  --fk-portada-inicio-2: #123f34;
+  --fk-portada-gast-1: #9a4a1d;
+  --fk-portada-gast-2: #66290b;
+  --fk-portada-fijos-1: #11678d;
+  --fk-portada-fijos-2: #0a4359;
+  --fk-portada-deudas-1: #7f1c4a;
+  --fk-portada-deudas-2: #560a31;
+  --fk-portada-presupuesto-1: #6b600a;
+  --fk-portada-presupuesto-2: #443c04;
+  --fk-portada-registrar-1: #ffda6b;
+  --fk-portada-registrar-2: #f3bc3a;
+  --fk-portada-registrar-tinta: #17201d;
+  --fk-portada-registrar-boton: rgba(255, 255, 255, 0.6);
+  --fk-portada-mas-1: #2f4640;
+  --fk-portada-mas-2: #1a2925;
+  --fk-deu-falta: #f3dce4;
 
   /* ── TEXTO ───────────────────────────────────────────────── */
   /* Contra base, surface y elevated: primario 15,5 / 16,7 / 14,4;

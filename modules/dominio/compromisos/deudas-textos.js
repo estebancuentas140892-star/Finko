@@ -94,6 +94,26 @@ export function recomendacion({ plan, deudas }) {
   return { titulo: 'Este es el orden', razon: 'Con estas cuotas las deudas no terminan. Si abonas un poco más, sí.' };
 }
 
+/** La recomendación en una frase, para la vista corta: "Te conviene la avalancha: pagas $45.000 menos en intereses." */
+export function enUnaFrase(m) {
+  const { plan, deudas } = m;
+  const { avalancha: a, bolaNieve: b } = plan.formas;
+  const { recomendada, elegida } = plan;
+  if (recomendada === 'igual') {
+    const primera = deudas.find(d => d.id === a.orden[0]);
+    const quien = enFrase(primera.c, deudas.map(d => d.c));
+    if (plan.vencidas.length && plan.vencidas[0] !== primera.id) return `Primero ponte al día. Después sigue ${quien}.`;
+    return `Primero ${quien}: es la deuda ${primera.tasaEA ? 'que más interés cobra' : 'más pequeña'}.`;
+  }
+  if (!recomendada) return 'Con estas cuotas las deudas no terminan. Si abonas un poco más, sí.';
+  const antes = a.completo ? a.primera.meses - b.primera?.meses : 0;
+  const ventaja = !(recomendada === 'avalancha' ? b : a).completo ? 'sí terminas de pagar'
+    : recomendada === 'avalancha' ? `pagas ${f(miles(b.intereses - a.intereses) || b.intereses - a.intereses)} menos en intereses`
+      : antes > 0 ? `acabas la primera deuda ${meses(antes)} antes` : 'empiezas por la más pequeña';
+  const laForma = id => `la ${NOMBRE_FORMA[id].toLowerCase()}`;
+  return elegida === recomendada ? `Te conviene ${laForma(recomendada)}: ${ventaja}.` : `Vas con ${laForma(elegida)}. Con ${laForma(recomendada)} ${ventaja}.`;
+}
+
 /** "Davivienda va primero hasta que te pongas al día. Después sigue la tarjeta." */
 export function vaPrimero({ plan, deudas }) {
   if (!plan.vencidas.length) return '';

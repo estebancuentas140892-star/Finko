@@ -16,7 +16,7 @@ import { SALDO_MASCARA } from '../../../infra/render.js';
 import { esc, f, hoy } from '../../../infra/utils.js';
 import { deudasDeHoy } from '../acciones-deuda.js';
 import {
-  NOMBRE_FORMA, QUE_HACE, cuandoVence, cuotasQueFaltan, deQuien, enFrase, fechaConAnio, mayuscula, mesDe, mesYAnio, meses, miles, nombreDeuda, porciento, queHacer, recomendacion, vaPrimero,
+  NOMBRE_FORMA, QUE_HACE, cuandoVence, cuotasQueFaltan, deQuien, enFrase, enUnaFrase, fechaConAnio, mayuscula, mesDe, mesYAnio, meses, miles, nombreDeuda, porciento, queHacer, recomendacion, vaPrimero,
 } from '../deudas-textos.js';
 import { diaDelMes, diaSemana, diaSemanaCorto } from '../fijos-textos.js';
 import { comprasACuotas } from '../logic/compras.js';
@@ -24,12 +24,13 @@ import { esTarjeta, proximaFecha } from '../logic/deudas-plan.js';
 
 /**
  * Lo que cambia con el nivel, todo aquí: así Deudas se acorta o se alarga sin
- * tocar el resto.
+ * tocar el resto. `corta`: solo cuánto debe, qué paga ahora y en qué orden; lo
+ * demás se abre en "Ver mi plan" (ADR 285).
  */
 const _VE = {
-  principiante: { lasDosFormas: false, consejo: true, cuantosMeses: false, tejas: false, tasa: false },
-  intermedio:   { lasDosFormas: true, consejo: false, cuantosMeses: false, tejas: false, tasa: false },
-  avanzado:     { lasDosFormas: true, consejo: false, cuantosMeses: true, tejas: true, tasa: true },
+  principiante: { corta: true, lasDosFormas: false, cuantosMeses: false, tejas: false, tasa: false },
+  intermedio:   { corta: false, lasDosFormas: true, cuantosMeses: false, tejas: false, tasa: false },
+  avanzado:     { corta: false, lasDosFormas: true, cuantosMeses: true, tejas: true, tasa: true },
 };
 const _ve = () => _VE[nivelActual()] ?? _VE.principiante;
 
@@ -51,6 +52,9 @@ const _logo = c => logoEnElNombre(marcaDePago(c)) || `<span class="deu-icono" ar
 
 // ── LO QUE DEBES ─────────────────────────────────────────────────
 
+/** En la vista corta, cuándo termina está en "Ver mi plan"; con una sola deuda no hay plan y se queda arriba. */
+const _enElPlan = m => _ve().corta && Boolean(m.plan);
+
 function _cuandoTermina(m) {
   const vivas = m.deudas.map(d => d.c);
   const faltan = m.sinFecha.filter(d => !d.noBaja);
@@ -67,15 +71,14 @@ function _cuandoTermina(m) {
 /** Lo de arriba: cuánto se debe, cuánto ha bajado y cuándo termina. */
 export function htmlArribaDeudas(m = deudasDeHoy()) {
   if (!m.deudas.length) {
-    return `<div class="dia-cabeza fijo-cabeza" data-parte="deudas"><p class="deu-vacio">${m.hay ? 'Ya no debes nada' : 'No tienes deudas anotadas'}</p><p>${m.hay ? 'Terminaste todas tus deudas.' : 'Aquí va lo que tú debes. Finko te dice qué pagar, cuándo y cómo salir antes.'}</p></div>`;
+    return `<div class="dia-cabeza fijo-cabeza portada" data-parte="deudas"><p class="deu-vacio">${m.hay ? 'Ya no debes nada' : 'No tienes deudas anotadas'}</p><p>${m.hay ? 'Terminaste todas tus deudas.' : 'Aquí va lo que tú debes. Finko te dice qué pagar, cuándo y cómo salir antes.'}</p></div>`;
   }
   const cifra = plataDeudas(m.debes);
   return `
-    <div class="dia-cabeza fijo-cabeza" data-parte="deudas">
+    <div class="dia-cabeza fijo-cabeza portada" data-parte="deudas">
       <p class="dia-cabeza__mes">Debes en total</p>
       <p class="dia-cabeza__total"><span class="dia-total dia-cifra" style="--n:${cifra.length}">${esc(cifra)}</span></p>
-      ${_barra(m.pct, ' deu-barra--total')}
-      ${_cuandoTermina(m)}
+      ${_enElPlan(m) ? '' : _barra(m.pct, ' deu-barra--total') + _cuandoTermina(m)}
     </div>`;
 }
 
@@ -90,10 +93,8 @@ const _atrasadas = p => (p.pendientes > 1 ? `Llevas ${p.pendientes} cuotas sin m
 function _laQueToca(p, vivas) {
   const nombre = _queCuota(p.c, vivas);
   const valor = plataDeudas(p.monto);
-  const consejo = !_ve().consejo ? '' : p.dias < 0 && p.c.tasa !== 0 ? 'Paga primero esta: mientras más se demora, más interés cobra.' : '';
-  const notas = [_atrasadas(p), consejo].filter(Boolean);
   return `
-      <section class="fijo-grande deu-toca">
+      <section class="fijo-grande deu-toca${p.dias < 0 ? ' fijo-grande--vencido' : ''}">
         <button type="button" class="fijo-grande__abre" data-action="deuda-ver" data-id="${esc(p.id)}" aria-haspopup="dialog" aria-label="${esc(`${nombre}, ${montosOcultos('deudas') ? 'monto oculto' : valor}, ${cuandoVence(p, hoy()).toLowerCase()}. Ver detalle`)}">
           <span class="fijo-grande__textos">
             <b class="fijo-nombre" style="--p:${_palabraLarga(nombre)}">${logoEnElNombre(marcaDePago(p.c))}${esc(nombre)}</b>
@@ -102,7 +103,7 @@ function _laQueToca(p, vivas) {
           </span>
           <span class="fijo-calendario" aria-hidden="true"><span>${p.fecha.slice(0, 7) === hoy().slice(0, 7) ? diaSemana(p.fecha) : mesDe(p.fecha)}</span><b>${diaDelMes(p.fecha)}</b></span>
         </button>
-        ${notas.map(n => `<p class="fijo-grande__nota">${esc(n)}</p>`).join('')}
+        ${_atrasadas(p) ? `<p class="fijo-grande__nota">${_atrasadas(p)}</p>` : ''}
         <button type="button" class="ini-boton ini-boton--dinero" data-action="deuda-pagar" data-id="${esc(p.id)}" aria-label="${esc(`Ya lo pagué: ${nombre}`)}">Ya lo pagué</button>
       </section>`;
 }
@@ -110,7 +111,7 @@ function _laQueToca(p, vivas) {
 function _tambien(p, vivas) {
   const nombre = _queCuota(p.c, vivas);
   return `
-        <li class="fijo-fila">
+        <li class="fijo-fila${p.dias < 0 ? ' fijo-fila--vencida' : ''}">
           <button type="button" class="fijo-fila__abre" data-action="deuda-ver" data-id="${esc(p.id)}" aria-haspopup="dialog">
             <span class="fijo-dia fijo-dia--blanca" aria-hidden="true">${diaDelMes(p.fecha)}<span>${p.fecha.slice(0, 7) === hoy().slice(0, 7) ? diaSemanaCorto(p.fecha) : mesDe(p.fecha).slice(0, 3)}</span></span>
             <span class="fijo-textos" style="--p:${_palabraLarga(nombre)}"><b class="fijo-nombre">${logoEnElNombre(marcaDePago(p.c))}${esc(nombre)}</b><b class="fijo-monto"><span>${esc(plataDeudas(p.monto))}</span></b>${_etiqueta(p)}</span>
@@ -166,9 +167,12 @@ export function loQueAhorra({ plan, extra }) {
   return partes.length ? `Con ${f(extra)} más al mes ${partes.join(' y ')}.` : '';
 }
 
-function _quePagarPrimero(m) {
+const _tapado = texto => (montosOcultos('deudas') ? texto.replace(/\$[\d.]+/g, SALDO_MASCARA) : texto);
+const _nota = () => (_vista.nota ? `<p class="deu-nota" role="status">${icon('check')}<span>${esc(_vista.nota)}</span></p>` : '');
+
+/** Cuál forma conviene, por qué y qué da cada una. */
+function _formas(m) {
   const { plan } = m;
-  if (!plan) return '';
   const { titulo, razon } = recomendacion(m);
   const recomendada = plan.recomendada || 'avalancha';
   const otra = recomendada === 'avalancha' ? 'bolaNieve' : 'avalancha';
@@ -176,17 +180,34 @@ function _quePagarPrimero(m) {
   const formas = plan.recomendada === 'igual' ? `<div class="deu-forma">${_loQueDa(plan.con, m)}</div>`
     : `<div class="deu-formas" role="group" aria-label="Forma de pagar">${_forma(recomendada, m)}${lasDos ? _forma(otra, m) : ''}</div>
       ${_ve().lasDosFormas || plan.elegida !== recomendada ? '' : `<button type="button" class="dia-enlace deu-enlace" data-action="deuda-otra-forma" aria-expanded="${_vista.otraForma}">${_vista.otraForma ? 'Ocultar la otra forma' : 'Ver la otra forma'}</button>`}`;
+  const suma = _ve().corta && plan.solo && plan.con.completo ? `<p>Aquí ya sumamos ${plataDeudas(m.extra)} más cada mes.</p>` : '';
+  return `
+      <div class="deu-razon"><h3>${esc(titulo)}</h3><p>${esc(_tapado(razon))}</p>${vaPrimero(m) ? `<p>${esc(vaPrimero(m))}</p>` : ''}${suma}</div>
+      ${formas}`;
+}
+
+/** Lo que en la vista corta se abre con "Ver mi plan": cómo vas y las formas de pagar. '' en los demás niveles. */
+export function htmlPlanCorto(m) {
+  if (!_ve().corta) return '';
+  return `<section class="fijo-aparte"><h3>Cómo vas</h3>${_barra(m.pct, ' deu-barra--total')}<div class="deu-razon">${_cuandoTermina(m)}</div></section>
+    <section class="fijo-bloque">${_formas(m)}</section>`;
+}
+
+function _quePagarPrimero(m) {
+  if (!m.plan) return '';
+  if (_ve().corta) {
+    return _seccion(`${_nota()}<div class="deu-razon deu-razon--corta"><p><b>${esc(_tapado(enUnaFrase(m)))}</b></p><button type="button" class="ini-boton deu-plan-boton" data-action="deuda-plan" aria-haspopup="dialog">Ver mi plan${icon('chevron-right')}</button></div>`);
+  }
   const ahorro = loQueAhorra(m);
   return _seccion(`
       ${_titulo('Qué pagar primero')}
-      ${_vista.nota ? `<p class="deu-nota" role="status">${icon('check')}<span>${esc(_vista.nota)}</span></p>` : ''}
-      <div class="deu-razon"><h3>${esc(titulo)}</h3><p>${esc(montosOcultos('deudas') ? razon.replace(/\$[\d.]+/g, SALDO_MASCARA) : razon)}</p>${vaPrimero(m) ? `<p>${esc(vaPrimero(m))}</p>` : ''}</div>
-      ${formas}
+      ${_nota()}
+      ${_formas(m)}
       <div class="deu-razon">
         ${ahorro ? `<p><b>${esc(ahorro)}</b></p>` : ''}
-        ${m.deudas.filter(d => d.cuota > 0).length > 1 || m.deudas.some(d => d.cuota > 0) ? '<p>Al terminar una deuda, su cuota pasa a la siguiente.</p>' : ''}
+        ${m.deudas.some(d => d.cuota > 0) ? '<p>Al terminar una deuda, su cuota pasa a la siguiente.</p>' : ''}
         ${m.orden.some(d => d.noAlcanza) ? '<p>Este mes, lo que tienes libre no alcanza para abonar de más.</p>' : ''}
-        <button type="button" class="dia-enlace deu-enlace" data-action="deuda-plan" aria-haspopup="dialog">Ver mi plan</button>
+        <button type="button" class="ini-boton deu-plan-boton" data-action="deuda-plan" aria-haspopup="dialog">Ver mi plan</button>
       </div>`);
 }
 
@@ -209,19 +230,28 @@ function _comoVa(d) {
   return [base, tasa].filter(Boolean).join('. ');
 }
 
+/** Una sola indicación. La primera, y la que no baja, dicen además qué hacer. */
+function _ordenCorto(d, i, q, m) {
+  if (i && d.que !== 'sube') return `<span class="deu-sub">${esc(q.orden)}</span>`;
+  const { sigue, vencidas } = m.plan;
+  const hasta = d.que === 'al-dia' && vencidas.length > 1 ? 'Solo hasta ponerte al día.' : d.que === 'al-dia' && sigue && sigue !== d.id ? `Solo hasta ponerte al día. Después sigue ${enFrase(m.deudas.find(x => x.id === sigue).c, m.deudas.map(x => x.c))}.` : q.cuanto;
+  return `<b>${esc(q.orden)}</b>${hasta ? `<span>${esc(hasta)}</span>` : ''}`;
+}
+
 function _fila(d, i, m) {
   const nombre = nombreDeuda(d.c);
   const varias = m.deudas.length > 1;
   const q = varias ? queHacer(d, { n: i + 1, hoyISO: hoy(), extra: m.extra, plata: plataDeudas }) : null;
+  const corta = varias && _ve().corta;
   return `
         <li class="deu-fila">
           <button type="button" class="deu-fila__abre${varias ? '' : ' deu-fila__abre--sola'}" data-action="deuda-ver" data-id="${esc(d.id)}" aria-haspopup="dialog">
             ${varias ? `<span class="deu-numero${i ? '' : ' deu-numero--uno'}">${i + 1}</span>` : ''}
             <span class="deu-fila__textos">
               <span class="deu-fila__nombre" style="--p:${_palabraLarga(nombre)}"><b class="fijo-nombre">${_logo(d.c)}${esc(nombre)}</b><b class="deu-fila__valor">${esc(plataDeudas(d.saldo))}</b></span>
-              ${_comoVa(d) ? `<span class="deu-sub">${esc(_comoVa(d))}</span>` : ''}
+              ${corta ? _ordenCorto(d, i, q, m) : `${_comoVa(d) ? `<span class="deu-sub">${esc(_comoVa(d))}</span>` : ''}
               ${_barra(d.pct)}
-              ${q ? `<b class="deu-fila__orden">${esc(q.orden)}</b>${q.cuanto ? `<span>${esc(q.cuanto)}</span>` : ''}` : ''}
+              ${q ? `<b class="deu-fila__orden">${esc(q.orden)}</b>${q.cuanto ? `<span>${esc(q.cuanto)}</span>` : ''}` : ''}`}
             </span>
           </button>
         </li>`;

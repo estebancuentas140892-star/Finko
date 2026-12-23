@@ -1,0 +1,43 @@
+/** El aspecto del teléfono (ADR 285): la portada de cada sección y la barra del sistema. */
+import { test, expect } from '@playwright/test';
+import { estadoBase, sembrar } from './helpers/estado.js';
+
+test.use({ hasTouch: true, isMobile: true });
+
+const barra = page => page.locator('meta[name="theme-color"]').first();
+const color = (page, nombre) => page.evaluate(n => getComputedStyle(document.body).getPropertyValue(n).trim(), nombre);
+
+for (const width of [320, 393]) {
+  test(`cada sección trae su portada y nada se sale, a ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await sembrar(page, estadoBase());
+    for (const [hash, parte] of [['dash', 'inicio'], ['gast', 'gast'], ['fijos', 'fijos'], ['deudas', 'deudas'], ['presupuesto', 'presupuesto'], ['mas', 'mas']]) {
+      await page.goto(`/#${hash}`);
+      // Límites sin ninguno todavía no tiene cifra que mostrar: ahí la portada son las pestañas.
+      if (hash !== 'presupuesto') await expect(page.locator('.section.active .portada:visible').first()).toBeVisible();
+      await expect(barra(page)).toHaveAttribute('content', await color(page, `--fk-portada-${parte}-1`));
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+    }
+  });
+}
+
+test('Registrar pone su color en la barra del sistema y al cerrar vuelve el de la sección', async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 800 });
+  await sembrar(page, estadoBase());
+  await page.goto('/#dash');
+  const inicio = await color(page, '--fk-portada-inicio-1');
+  await expect(barra(page)).toHaveAttribute('content', inicio);
+  await page.locator('.nav-item--registrar, [data-action="registrar"]').locator('visible=true').first().click();
+  await expect(page.locator('#modal-anotar[data-open]')).toBeVisible();
+  await expect(barra(page)).toHaveAttribute('content', await color(page, '--fk-portada-registrar-1'));
+  await page.locator('#modal-anotar [data-action="modal-close"]').first().click();
+  await expect(barra(page)).toHaveAttribute('content', inicio);
+});
+
+test('en el computador no hay portadas', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await sembrar(page, estadoBase());
+  await page.goto('/#dash');
+  await expect(page.locator('#sec-dash.active')).toBeVisible();
+  expect(await page.evaluate(() => getComputedStyle(document.querySelector('#sec-dash .portada'), '::before').content)).toBe('none');
+});

@@ -507,9 +507,8 @@ test.describe('Ocultar/mostrar el dinero disponible (IN.2)', () => {
   });
 
   test('móvil: la banda de escritorio no existe, el saldo va suelto sobre el fondo y el ojo va en el encabezado (DSK.1b, ADR 070 D6, ADR 106 D3, ADR 270 D7)', async ({ page }) => {
-    // Contracara del test anterior: el envoltorio `.banda-inicio` es
-    // `display: contents` bajo 1024px, así que sus dos hijos vuelven a ser
-    // celdas sueltas del bento. Si alguien quita ese `contents`, este test cae.
+    // Contracara del test anterior: bajo 1024px `.banda-inicio` es la portada
+    // (ADR 285), sin las dos columnas ni la caja del computador.
     await page.setViewportSize({ width: 390, height: 844 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await sembrarSiVacio(page, {
@@ -529,8 +528,8 @@ test.describe('Ocultar/mostrar el dinero disponible (IN.2)', () => {
     await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
 
     const banda = await page.locator('.banda-inicio')
-      .evaluate(el => getComputedStyle(el).display);
-    expect(banda).toBe('contents');
+      .evaluate(el => { const c = getComputedStyle(el); return [c.display, c.borderTopWidth, c.backgroundImage]; });
+    expect(banda).toEqual(['block', '0px', 'none']);
 
     const hero = await page.locator('.hero-inicio').evaluate(el => {
       const c = getComputedStyle(el);

@@ -237,15 +237,16 @@ function _fraseDeTuDinero({ total, guardado, aLaMano, pagos, queda, ultimoDia })
   return partes.length ? `<span class="ini-frase">${partes.join(' ')}</span>` : '';
 }
 
-/** Libre y fondo, cada uno con el ancho de su parte. Sin fondo a la mano, nada: todo es libre. */
+/** Libre y fondo: una barra con el ancho de cada parte y, debajo, sus montos. Sin fondo a la mano, nada: todo es libre. */
 function _partesDeTuDinero({ libre, guardado, aLaMano }, oculto) {
   if (guardado <= 0 || !aLaMano) return '';
   const m = (n) => (oculto ? SALDO_MASCARA_CUENTA : f(n));
   // Con los montos tapados, el ancho tampoco los dice.
   const ancho = (n) => (oculto ? 1 : Math.max(1, Math.round(n)));
-  return `<span class="ini-partes">
-      <span class="ini-parte" style="flex-grow:${ancho(libre)}"><span>Libre</span><b>${m(libre)}</b></span>
-      <a class="ini-parte ini-parte--fondo" href="#fondo" style="flex-grow:${ancho(guardado)}"><span><svg class="icon" aria-hidden="true"><use href="#i-ahorro"/></svg>Tu fondo</span><b>${m(guardado)}</b></a>
+  return `<span class="ini-barra" aria-hidden="true"><i style="flex-grow:${ancho(libre)}"></i><i style="flex-grow:${ancho(guardado)}"></i></span>
+    <span class="ini-partes">
+      <span class="ini-parte"><span>Libre</span><b>${m(libre)}</b></span>
+      <a class="ini-parte ini-parte--fondo" href="#fondo"><span><svg class="icon" aria-hidden="true"><use href="#i-ahorro"/></svg>Tu fondo</span><b>${m(guardado)}</b></a>
     </span>`;
 }
 

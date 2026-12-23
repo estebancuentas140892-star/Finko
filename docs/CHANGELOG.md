@@ -1,6 +1,6 @@
 # Changelog - Finko Claude
 
-> Revisado: 2026-12-22.
+> Revisado: 2026-12-23.
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/).
 Versiones en [Semantic Versioning](https://semver.org/lang/es/).
@@ -11,6 +11,17 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 ---
 
 ## Mes corriente (2026-12)
+
+### style(telefono): ASP.1, portada de color y hoja clara en el celular · 2026-12-23
+
+[ADR 285](DECISIONS/285-el-aspecto-del-telefono.md), ficha [`contexto/aspecto-telefono.md`](contexto/aspecto-telefono.md). SW v1055. Solo el teléfono; ninguna cifra cambia.
+
+- Inicio, las cuatro pestañas de Gastos, Más, Buscar, Registrar y Primer uso abren con un degradado de su color. El resto espera su diseño.
+- Todo está en una capa (`styles/aspecto.css`): quitar su línea de `main.css` devuelve el aspecto anterior.
+- Principiante ve Deudas en corto: qué pagar, una frase con lo que le conviene y "Ver mi plan".
+- La tarjeta de la semana muestra la fecha en grande y deja a Tino.
+- La barra del sistema toma el color de la portada; en iPhone la hora ya se lee en el tema claro.
+- Misma rapidez al cambiar de sección y la mitad de dibujo al deslizar. `fluidez.js` volvió a correr: usaba botones que ya no existen.
 
 ### feat(inicio): INI.11, "Por resolver" junta los avisos en Inicio · 2026-12-22
 

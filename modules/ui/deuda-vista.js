@@ -213,10 +213,12 @@ function _comparado({ nombre, que, datos, mayor, elegida }, { plata }) {
       <li class="deu-compara" data-elegida="${elegida}"><b>${elegida ? icon('check') : ''}${esc(nombre)}</b><span>${esc(que)}</span>${_barra(Math.round((datos.meses / mayor) * 100))}<p><b>${meses(datos.meses)}</b><span>${esc(plata(miles(datos.intereses) || datos.intereses))} en intereses</span></p></li>`;
 }
 
-export function htmlPlan(m, { plata, avanzado, oculto }) {
+/** @param {string} [arriba] Lo que va antes del orden: en Principiante, cómo va y las formas de pagar. */
+export function htmlPlan(m, { plata, avanzado, oculto }, arriba = '') {
   const { plan, extra } = m;
   const vivas = m.deudas.map(d => d.c);
-  const partes = [`<ol class="deu-orden">${m.orden.map((d, i) => `<li><span class="deu-numero${i ? '' : ' deu-numero--uno'}" aria-hidden="true">${i + 1}</span><span><b>${logoEnElNombre(marcaDePago(d.c))}${esc(nombreDeuda(d.c))}</b><span>${esc(_porQue(d, i, m, { plata, avanzado }))}</span></span></li>`).join('')}</ol>`];
+  const orden = `<ol class="deu-orden">${m.orden.map((d, i) => `<li><span class="deu-numero${i ? '' : ' deu-numero--uno'}" aria-hidden="true">${i + 1}</span><span><b>${logoEnElNombre(marcaDePago(d.c))}${esc(nombreDeuda(d.c))}</b><span>${esc(_porQue(d, i, m, { plata, avanzado }))}</span></span></li>`).join('')}</ol>`;
+  const partes = arriba ? [arriba, _aparte('Por qué este orden', orden)] : [orden];
   const otro = !EXTRAS.includes(extra);
   partes.push(_aparte('Si abonas un poco más cada mes', `<div class="fijo-opciones" role="group" aria-label="Cuánto más">${EXTRAS.map(n => _opcion('deuda-extra', n, f(n), n === extra)).join('')}<button type="button" data-action="deuda-hoja" data-hoja="extra" aria-haspopup="dialog" aria-pressed="${otro}">${otro && !oculto ? esc(f(extra)) : 'Otro'}</button></div>`));
   const { solo, con } = plan;

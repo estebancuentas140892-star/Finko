@@ -52,17 +52,23 @@ export function semanaALaVista() {
 
 // ── LA TARJETA ───────────────────────────────────────────────────
 
-const _HTML_TARJETA = () => `
-      <div class="regreso__cabeza">
-        ${htmlTinoSol('con-calendario', { tamano: 72, clase: 'regreso__tino' })}
-        <div class="regreso__textos">
-          <h2 class="regreso__titulo" id="semana-t">Tu semana está lista</h2>
-          <p class="regreso__d">Tino te la cuenta en menos de un minuto.</p>
+/** La semana que pasó: "Del 14 al 20 de diciembre", con el primer día en grande. */
+function _htmlFecha() {
+  const lunes = new Date(`${lunesDe(hoy())}T12:00:00`);
+  const dia = (resta) => new Date(lunes.getFullYear(), lunes.getMonth(), lunes.getDate() - resta);
+  const fin = dia(1);
+  return `<p class="semana-fecha">Del <b>${dia(7).getDate()}</b> al ${fin.getDate()} de ${fin.toLocaleDateString('es-CO', { month: 'long' })}</p>`;
+}
+
+const _htmlTarjeta = () => `
+      ${_htmlFecha()}
+      <div class="regreso__textos">
+        <h2 class="regreso__titulo" id="semana-t">Tu semana está lista</h2>
+        <p class="regreso__d">Mírala en un minuto.</p>
+        <div class="regreso__botones">
+          <button type="button" class="btn btn-primary" data-action="semana-abrir">Ver mi semana</button>
+          <button type="button" class="btn btn-secondary" data-action="semana-ahora-no">Ahora no</button>
         </div>
-      </div>
-      <div class="regreso__botones">
-        <button type="button" class="btn btn-primary" data-action="semana-abrir">Ver mi semana</button>
-        <button type="button" class="btn btn-secondary" data-action="semana-ahora-no">Ahora no</button>
       </div>`;
 
 /** En Avanzado, una sola línea (ADR 270 D10). */
@@ -80,7 +86,7 @@ export function renderSemana() {
   const enLinea = nivelActual() === 'avanzado';
   el.hidden = !toca;
   if (!toca) el.innerHTML = '';
-  else if (!el.innerHTML || el.classList.contains('regreso--linea') !== enLinea) el.innerHTML = enLinea ? _HTML_LINEA() : _HTML_TARJETA();
+  else if (!el.innerHTML || el.classList.contains('regreso--linea') !== enLinea) el.innerHTML = enLinea ? _HTML_LINEA() : _htmlTarjeta();
   el.classList.toggle('regreso--linea', enLinea);
 }
 
