@@ -42,7 +42,7 @@ Venía con Vitest. Pasa a dependencia directa con versión fija (`0.21.5`): no e
 ## Consecuencias
 
 - Abrir baja de 3,5 a 1,1 segundos en la misma medición (`scripts/perf/BASELINE.md`).
-- Cada versión baja el archivo de código completo (unos 0,8 MB comprimidos), aunque cambie una línea. Va por detrás, con la app ya abierta.
+- Cada versión baja el archivo de código completo (0,9 MB en producción; 1,1 si también cambian los estilos), aunque cambie una línea. Va por detrás, con la app ya abierta.
 - Lo que corre en el teléfono no es, letra por letra, lo que está en el repositorio. Lo cuidan `publicar.test.js` y `publicado.test.js`, que abre la publicación real con su Service Worker.
 - esbuild escribe lo que recibe la persona: subir su versión se revisa como un cambio de la app.
 - **Volver atrás:** quitar `buildCommand` y `outputDirectory` de `vercel.json` y subir `CACHE_NAME`. La raíz del repositorio sigue siendo una app completa.

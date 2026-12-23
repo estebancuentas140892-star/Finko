@@ -459,3 +459,5 @@ Abrir mientras el SW se activa espera a que termine (4,2 s contra 2,7): por eso 
 | lista para usar (DCL) | 3.509 | 1.118 |
 
 **Cuánto comprimir** (lista para usar, otra corrida): tal cual, 1.314; sin comentarios ni espacios, 1.190; con nombres cortos además, 1.201. Los nombres cortos no abren antes y vuelven ilegible un error, así que no se usan.
+
+**En producción** (SW v1065): 931 KB el código y 194 KB los estilos, como los comprime Vercel. Abre sin red después de la primera visita.
