@@ -650,6 +650,8 @@ function _deRespaldo(ultimoRespaldoISO, primerUsoISO, hoyISO, hayDatos) {
     dias,
     sentido:   'atraso',
     seccion:   'respaldo',
+    // Sin ninguna copia, `dias` cuenta desde el primer uso: no se puede decir "hace N días".
+    extra:     { nunca: !ultimoRespaldoISO },
   })];
 }
 

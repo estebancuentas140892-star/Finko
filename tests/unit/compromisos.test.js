@@ -4215,6 +4215,40 @@ describe('estadoPagoMes()', () => {
     expect(estadoPagoMes(g, deuda, '2026-06')).toBe('parcial');
   });
 
+  // ADR 295 D2 (BUG-043): comprar con la tarjeta después de pagarla no reabre el mes.
+  describe('la tarjeta que se usa después de pagarla', () => {
+    const abono = (fecha, monto = 200_000) => ({ compromisoId: 'deuda-1', fecha, monto, categoria: 'Deudas' });
+    const compra = (fecha, monto = 120_000, extra = {}) => ({ compromisoId: 'deuda-1', fecha, monto, consumoTC: true, cuotas: 1, ...extra });
+    // La compra ya subió la cuota: 200.000 de antes y 120.000 de la compra.
+    const tarjeta = { ...deuda, cuotaMensual: 320_000 };
+
+    it('pagada y después usada: el mes sigue pagado, y el siguiente trae la compra', () => {
+      const g = [abono('2026-06-10'), compra('2026-06-15')];
+      expect(estadoPagoMes(g, tarjeta, '2026-06')).toBe('completo');
+      expect(estadoPagoMes([...g, abono('2026-07-10')], tarjeta, '2026-07')).toBe('parcial');
+    });
+
+    it('usada y después pagada: la compra cuenta', () => {
+      expect(estadoPagoMes([compra('2026-06-05'), abono('2026-06-10')], tarjeta, '2026-06')).toBe('parcial');
+    });
+
+    it('el mismo día manda el orden en que se anotaron', () => {
+      expect(estadoPagoMes([abono('2026-06-10'), compra('2026-06-10')], tarjeta, '2026-06')).toBe('completo');
+      expect(estadoPagoMes([compra('2026-06-10'), abono('2026-06-10')], tarjeta, '2026-06')).toBe('parcial');
+    });
+
+    it('un abono que no cubría la cuota sigue siendo parcial', () => {
+      expect(estadoPagoMes([abono('2026-06-10', 90_000), compra('2026-06-15')], tarjeta, '2026-06')).toBe('parcial');
+    });
+
+    it('en cuotas solo sube la parte del mes; un avance también cuenta', () => {
+      const cuotas = { ...deuda, cuotaMensual: 240_000 };
+      expect(estadoPagoMes([abono('2026-06-10'), compra('2026-06-15', 120_000, { cuotas: 3 })], cuotas, '2026-06')).toBe('completo');
+      const conAvance = { ...deuda, cuotaMensual: 250_000, avances: [{ fecha: '2026-06-20', monto: 600_000, cuota: 50_000 }] };
+      expect(estadoPagoMes([abono('2026-06-10')], conAvance, '2026-06')).toBe('completo');
+    });
+  });
+
   it('gasto fijo: cualquier pago vinculado = completo (no tiene cuota parcial)', () => {
     expect(estadoPagoMes(gastoFijo, fijo, '2026-06')).toBe('completo');
   });

@@ -29,8 +29,9 @@ import { bancoClase } from '../../infra/bancos.js';
  * @property {string} descripcion
  * @property {number} monto
  * @property {'ingreso'|'egreso'|'neutro'} direccion  'neutro' (MC.17c) es un
- *   traslado interno o un aporte al fondo (ADR 139 D3): no suma ni resta, se
- *   pinta sin signo ni color.
+ *   traslado interno, un aporte al fondo (ADR 139 D3) o una compra con tarjeta
+ *   de crédito (ADR 295 D3): no suma ni resta, se pinta sin signo ni color.
+ * @property {boolean} [consumoTC]  Compra con tarjeta de crédito: la fila dice con cuál.
  * @property {string} icono        Id de símbolo del sprite.
  * @property {string|null} cuentaId
  * @property {string} [cuentaOrigenId]   Solo en tipo 'transferencia' (MC.17c).
@@ -92,7 +93,9 @@ function _movimientoDeGasto(g, categoriasPersonalizadas) {
     tipo:        'gasto',
     descripcion: g.descripcion?.trim() || nota || subcategoria?.nombre || g.categoria || 'Gasto',
     monto:       g.monto,
-    direccion:   'egreso',
+    // ADR 295 D3: la compra con tarjeta todavía no sacó dinero; sale con el pago.
+    direccion:   g.consumoTC ? 'neutro' : 'egreso',
+    ...(g.consumoTC ? { consumoTC: true } : {}),
     icono:       iconoDeCategoriaGasto(g.categoria, categoriasPersonalizadas),
     cuentaId:    g.cuentaId ?? null,
     // GMF.1b (ADR 165 D4): el 4x1000 que el gasto le costó a la cuenta.
@@ -698,8 +701,9 @@ export const CATEGORIA_POR_TIPO = Object.freeze({
  * con las columnas de `COLUMNAS_EXCEL`. Recibe lo que la lista muestra (ya
  * filtrado) y se queda con el mes pedido. Entrada y Salida van como números
  * sin formato, para que Excel los sume: Entrada menos Salida da el total que
- * la lista pone junto al mes. Una transferencia o un aporte al fondo no suman
- * a ningún lado (`neutro`): su monto va en la descripción, no en las columnas.
+ * la lista pone junto al mes. Una transferencia, un aporte al fondo o una compra
+ * con tarjeta no suman a ningún lado (`neutro`): su monto va en la descripción,
+ * no en las columnas.
  *
  * Pura: no lee `S` ni el DOM.
  *
@@ -727,7 +731,7 @@ export function filasDelMesParaExcel(movimientos, prefijoMes, cuentas = []) {
 export function filaParaExcel(m, cuentas = []) {
   const nombreCuenta = (id) => (cuentas ?? []).find(c => c.id === id)?.nombre ?? '';
   const monto = Number(m.monto) || 0;
-  const desc  = descripcionMovimiento(m, cuentas);
+  const desc  = `${descripcionMovimiento(m, cuentas)}${m.consumoTC ? ', con tarjeta de crédito' : ''}`;
   return {
     Fecha:         m.fecha,
     'Descripción': m.direccion === 'neutro' ? `${desc}: ${f(monto)}` : desc,
@@ -757,7 +761,7 @@ export const BUSQUEDAS_RECIENTES_MAX = 5;
 /**
  * Lo que suman unos movimientos: lo que sale, lo que entra y el neto. Una
  * transferencia (`neutro`) mueve dinero entre cuentas propias y no suma a
- * ningún lado.
+ * ningún lado; una compra con tarjeta suma cuando se paga la tarjeta.
  *
  * @param {Movimiento[]} movimientos
  * @returns {{ sale: number, entra: number, neto: number }}

@@ -128,10 +128,14 @@ function _planGasto(estado, gasto) {
   const partes = (estado.gastos ?? []).filter(g => mismaOperacion(gasto, g));
   const compromisos = estado.compromisos ?? [];
 
-  // "Ya lo usé" de una reserva (HF.1c) deja el gasto y además reinicia la
-  // reserva: quitar solo el gasto no la devuelve a como estaba.
+  // "Ya lo usé" de una reserva (HF.1c) o de una meta (ADR 295 D1) deja el gasto
+  // y además la reinicia o la cierra: quitar solo el gasto no la devuelve a
+  // como estaba.
   if (partes.some(g => g.apartadoId)) {
-    return _bloqueo('reserva', 'Este gasto lo dejó "Ya lo usé" de una reserva, que además la reinició. Quitarlo no devolvería la reserva a como estaba, así que Finko no lo quita.');
+    return _bloqueo('reserva', 'Este gasto lo dejó "Ya lo usé" de una reserva, que además la reinició o la cerró. Quitarlo no devolvería la reserva a como estaba, así que Finko no lo quita.');
+  }
+  if (partes.some(g => g.metaId)) {
+    return _bloqueo('meta', 'Este gasto lo dejó "Ya la usé" de una meta. Quitarlo no devolvería la meta a como estaba, así que Finko no lo quita.');
   }
 
   const cuentas = {};

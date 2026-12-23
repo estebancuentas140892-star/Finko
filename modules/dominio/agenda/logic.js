@@ -13,7 +13,7 @@
  * compartan una sola fuente de verdad (regla 2.7).
  */
 
-import { ocurrenciasEnMes, vencimientosSinPagarDelMes, vencimientosSinPagar, inicioDeVencimientos } from '../../infra/vencimientos.js';
+import { cuotaDelMes, ocurrenciasEnMes, vencimientosSinPagarDelMes, vencimientosSinPagar, inicioDeVencimientos } from '../../infra/vencimientos.js';
 import { fechaLocalISO } from '../../infra/utils.js';
 
 /**
@@ -215,7 +215,7 @@ export function totalDia(evs) {
  * Totales financieros del mes visible para el hero (CAL.4a, ADR 037 D1).
  *
  * - `total`: suma de cada aparición de compromiso en el mes (`monto` para
- *   fijos, `cuotaMensual` para deudas, mismo criterio que `totalDia`): un
+ *   fijos, la cuota de ese mes para deudas, `cuotaDelMes`): un
  *   quincenal cuenta dos veces. Los días de ingreso no son dinero a pagar
  *   (ADR 021) y las apariciones sin monto positivo (ej. fiado sin cuota
  *   fija, D.13) no suman.
@@ -243,7 +243,7 @@ export function totalesDelMes(eventos, gastos, prefijoMes) {
     for (const c of evs) {
       if (!c || typeof c !== 'object') continue;
       if (c.tipo === 'ingreso' || c.tipo === 'meta') continue;
-      const raw = c.tipo === 'fijo' ? c.monto : c.cuotaMensual;
+      const raw = c.tipo === 'fijo' ? c.monto : cuotaDelMes(c, gastos, prefijoMes);
       const n = Number(raw);
       if (!Number.isFinite(n) || n <= 0) continue;
       out.total += n;
@@ -409,8 +409,8 @@ export function pendientesDePagoDelMes(eventos, gastos, prefijoMes, hoyISO) {
       if (!c.id) continue;
 
       // Lo que vence este mes: el monto del fijo, la cuota de la deuda
-      // (mismo criterio que `totalDia` y `totalesDelMes`).
-      const monto = Number(deuda ? c.cuotaMensual : c.monto);
+      // (mismo criterio que `totalesDelMes`).
+      const monto = Number(deuda ? cuotaDelMes(c, gastos, prefijoMes) : c.monto);
       if (!Number.isFinite(monto) || monto <= 0) continue;
 
       // Una deuda saldada no tiene nada que abonar; su saldo es además el

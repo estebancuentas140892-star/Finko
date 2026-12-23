@@ -85,7 +85,7 @@ export const HITOS = Object.freeze([
     logro: 'planificador',
     pose: 'celebra',
     titulo: 'Pusiste tu primer límite de gasto',
-    detalle: 'Finko te avisa antes de que te pases, no después.',
+    detalle: 'Si te acercas al tope, lo verás en Inicio.',
   },
   {
     id: 'primera-meta',

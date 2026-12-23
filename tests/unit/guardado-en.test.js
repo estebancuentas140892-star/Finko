@@ -158,6 +158,9 @@ describe('"Guardado aquí" en la hoja de la cuenta (ADR 174 D3, ADR 217 D5)', ()
     ]);
     expect(r.fondo).toEqual({ guardadoEn: { cuentaId: 'c2', lugar: 'separado', espacio: 'nequi-colchon', bolsillo: null }, monto: 600_000 });
     expect(guardadoEnCuenta('c1', estado)).toEqual({ bolsas: [], fondo: null });
+    // ADR 295 D1: la que ya se usó no guarda nada.
+    const usadas = { ...estado, metas: [{ ...estado.metas[0], usadaEl: '2026-12-20' }] };
+    expect(guardadoEnCuenta('c2', usadas).bolsas.map(b => b.nombre)).toEqual(['SOAT']);
   });
 });
 

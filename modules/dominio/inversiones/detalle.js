@@ -173,7 +173,7 @@ export function htmlInversionTelefono(inversiones) {
   // El aviso del fondo dice cuánto lleva, como en Metas (AHO.1b).
   const cob = momento?.aviso ? coberturaFondo(S.ahorro, S.compromisos) : null;
   const avisoTexto = cob
-    ? `Tu fondo de emergencia va en <b>${_esc(mesesEnPalabras(cob.meses))} de ${cob.metaMeses}</b>. Conviene completarlo antes de invertir más.`
+    ? `Tu fondo de emergencia va en <b>${_esc(mesesEnPalabras(cob.meses))} de ${cob.metaMeses} ${cob.metaMeses === 1 ? 'mes' : 'meses'}</b>. Conviene completarlo antes de invertir más.`
     : momento?.aviso ? `${_esc(momento.aviso.titulo)}. ${_esc(momento.aviso.desc)}` : '';
   const aviso = avisoTexto ? `
     <p class="metas-fondo">${_icono('i-ahorro')}<span class="metas-fondo__texto">${avisoTexto}</span> <a class="link metas-fondo__ir" href="#fondo">Ir al fondo</a></p>` : '';

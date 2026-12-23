@@ -157,7 +157,7 @@ export function htmlDetalleApartado(apartado) {
   const acumulado = Number(apartado.montoActual) || 0;
   const objetivo  = Number(apartado.montoObjetivo) || 0;
   const listo  = estaListoParaReiniciar(apartado);
-  const { faltante, completado } = calcularProgreso(apartado);
+  const { faltante } = calcularProgreso(apartado);
   const { pct, planPct, dias } = estadoDeBolsa(apartado, hoyISO);
   const plan     = planDeReferencia(apartado, hoyISO);
   const sugerido = listo ? null : calcularAporteSugerido(apartado, hoyISO);
@@ -170,7 +170,7 @@ export function htmlDetalleApartado(apartado) {
 
   let veredicto = '';
   if (listo) {
-    veredicto = `<p class="detalle-reserva__veredicto">Ya la reuniste. Cuando pagues, márcala como usada y arranca el ciclo siguiente.</p>`;
+    veredicto = `<p class="detalle-reserva__veredicto">Ya la reuniste. Cuando pagues, márcala como usada y ${apartado.recurrente === true ? 'arranca el ciclo siguiente' : 'se cierra'}.</p>`;
   } else if (plan && plan.delta <= -1) {
     const n = Math.abs(plan.delta);
     veredicto = `<p class="detalle-reserva__veredicto detalle-reserva__veredicto--warning">Vas ${n === 1 ? 'un aporte' : `${n} aportes`} atrás. Repón ${m(plan.cuotaPrevista * n)} y quedas al día.</p>`;
@@ -197,11 +197,6 @@ export function htmlDetalleApartado(apartado) {
 
   const periodo = _esc(etiquetaPeriodoMeses(apartado.periodoMeses ?? PERIODO_RECURRENCIA_DEFAULT));
   const recurrente = apartado.recurrente === true;
-  // Apagar la recurrencia de una reserva ya reunida pide confirmar (se va de
-  // la lista): esa confirmación no se apila sobre la hoja, la cierra primero.
-  const accionSwitch = recurrente && completado
-    ? 'data-action="registrar-abrir" data-target-action="toggle-recurrente-apartado"'
-    : 'data-action="toggle-recurrente-apartado"';
   const interruptor = `
     <label class="detalle-reserva__repite" for="reserva-repite-${id}">
       ${_icono('i-recurring')}
@@ -211,7 +206,7 @@ export function htmlDetalleApartado(apartado) {
       </span>
       <span class="toggle">
         <input id="reserva-repite-${id}" type="checkbox" role="switch"${recurrente ? ' checked' : ''}
-               ${accionSwitch} data-id="${id}" />
+               data-action="toggle-recurrente-apartado" data-id="${id}" />
         <span class="toggle__track" aria-hidden="true"></span>
       </span>
     </label>`;
@@ -221,8 +216,7 @@ export function htmlDetalleApartado(apartado) {
                 data-action="registrar-abrir" data-target-action="${accion}" data-id="${id}">${etiqueta}</button>`;
   const principal = listo
     ? boton('reiniciar-apartado', `${_icono('i-check')}Ya la usé`, 'btn-dominio btn-dominio--bloque')
-    : completado ? ''
-      : boton('aportar-apartado', `${_icono('i-plus')}${sugerido?.aportePorPeriodo > 0 && !oculto ? `Aportar ${f(sugerido.aportePorPeriodo)}` : 'Aportar'}`, 'btn-dominio btn-dominio--bloque');
+    : boton('aportar-apartado', `${_icono('i-plus')}${sugerido?.aportePorPeriodo > 0 && !oculto ? `Aportar ${f(sugerido.aportePorPeriodo)}` : 'Aportar'}`, 'btn-dominio btn-dominio--bloque');
 
   return `
     <div class="detalle-fila__cabeza" data-reserva-id="${id}">
@@ -424,7 +418,7 @@ export function vivaAporteReserva(apartado, monto, hoyISO = hoy()) {
 
 /**
  * El aviso del aporte a una reserva (AHO.4g): cuánto aportaste y cómo
- * queda. La que no se repite se cierra al reunirla (AP.5): el aviso lo dice.
+ * queda. La que no se repite espera igual su "Ya la usé" (ADR 295 D1).
  *
  * @param {import('../../core/state.js').Apartado} apartado
  * @param {number} aporte
@@ -437,7 +431,7 @@ export function avisoAporteReserva(apartado, aporte, montoActual) {
   const objetivo = Math.max(0, Number(apartado?.montoObjetivo) || 0);
   const titulo = `Aportaste ${f(aporte)} a ${nombre}`;
   if (objetivo > 0 && montoActual >= objetivo) {
-    return { titulo, detalle: apartado?.recurrente === true ? 'La reuniste completa' : 'La reuniste completa: se cierra porque no se repite' };
+    return { titulo, detalle: 'La reuniste completa: márcala cuando la uses' };
   }
   return { titulo, detalle: `Llevas ${m(montoActual)} de ${m(objetivo)}` };
 }

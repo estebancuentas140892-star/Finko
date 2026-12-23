@@ -18,6 +18,7 @@ import { memoizar } from '../infra/memo.js';
 import { montosOcultos } from '../infra/privacidad.js';
 import { nivelActual, datosNivel } from '../infra/nivel.js';
 import { pagosDeInicio } from '../infra/inicio.js';
+import { esConsumo, saleDelIngreso } from '../infra/naturaleza.js';
 import { parte } from '../infra/partes.js';
 import { registrarRender, programarRender } from '../infra/render.js';
 import { calcularTotalCuentas, cuentasActivas } from '../dominio/tesoreria/logic/cuentas.js';
@@ -33,23 +34,31 @@ const MUCHAS_CUENTAS = 5;
 const _pagos = memoizar(pagosDeInicio, ['compromisos', 'gastos'],
   (d) => [d.compromisos, d.gastos, d.hoyISO]);
 
-/** Lo que se gastó este mes: cuántos, cuánto y en qué más. Un recorrido. */
+/**
+ * Los gastos de este mes: cuántos, cuánto salió y en qué más se gastó. Un
+ * recorrido. Con las dos lentes del ADR 139: al total no entra la compra con
+ * tarjeta (sale con su pago) y a la categoría no entra el pago de una deuda,
+ * como en Análisis.
+ */
 export function gastosDelMes(gastos, prefijo) {
   let cuantos = 0;
   let total = 0;
+  let consumo = 0;
   const porCategoria = new Map();
   for (const g of gastos ?? []) {
     if (!String(g?.fecha).startsWith(prefijo)) continue;
     const monto = Number(g.monto) || 0;
     cuantos += 1;
-    total += monto;
+    if (saleDelIngreso(g)) total += monto;
+    if (!esConsumo(g)) continue;
+    consumo += monto;
     porCategoria.set(g.categoria, (porCategoria.get(g.categoria) ?? 0) + monto);
   }
   let mayor = null;
   for (const [nombre, monto] of porCategoria) {
     if (nombre && monto > (mayor?.monto ?? 0)) mayor = { nombre, monto };
   }
-  return { cuantos, total, mayor };
+  return { cuantos, total, consumo, mayor };
 }
 const _gastosDelMes = memoizar(gastosDelMes, ['gastos'], (gastos, prefijo) => [gastos, prefijo]);
 
@@ -145,7 +154,7 @@ export function lineasMas(state = S, hoyISO = hoy()) {
   let analisis = parte('analisis').para;
   if (!principiante && mesActual.mayor) {
     analisis = avanzado
-      ? `${mesActual.mayor.nombre}: ${Math.round((mesActual.mayor.monto / mesActual.total) * 100)}\u00a0% de tus gastos`
+      ? `${mesActual.mayor.nombre}: ${Math.round((mesActual.mayor.monto / mesActual.consumo) * 100)}\u00a0% de tus gastos`
       : `${mesActual.mayor.nombre} es tu mayor gasto`;
   }
 

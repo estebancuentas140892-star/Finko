@@ -1260,20 +1260,18 @@
   /* Las filas se declaran a mano y no por auto-colocación: la estrategia
      tiene que arrancar en la fila del lote (arriba del todo de su columna) y
      abarcar hacia abajo, y con colocación automática caería debajo del
-     bloque anterior de su misma columna. Los tres bloques de la izquierda son
+     bloque anterior de su misma columna. Los dos bloques de la izquierda son
      un número fijo, así que la cuenta no se desincroniza sola: si mañana
-     entra un cuarto, entra acá. */
+     entra un tercero, entra acá. */
   #sec-compromisos > #lote-compromisos        { grid-column: 1 / span 8; grid-row: 5; }
-  #sec-compromisos > #estrategia-pago         { grid-column: 9 / -1;     grid-row: 5 / span 3; }
-  #sec-compromisos > #nudge-deudas-durmiendo  { grid-column: 1 / span 8; grid-row: 6; }
-  #sec-compromisos > #lista-compromisos       { grid-column: 1 / span 8; grid-row: 7; }
+  #sec-compromisos > #estrategia-pago         { grid-column: 9 / -1;     grid-row: 5 / span 2; }
+  #sec-compromisos > #lista-compromisos       { grid-column: 1 / span 8; grid-row: 6; }
 
   /* D4: sin deudas la estrategia no se pinta (`renderEstrategiaPago` sale
      temprano), así que el reparto dejaría el estado vacío con un tercio de
      pantalla en blanco al lado. Misma solución que el mes sin día abierto de
      Calendario. */
   #sec-compromisos:not(:has(> #estrategia-pago .estrategia-card)) > #lote-compromisos,
-  #sec-compromisos:not(:has(> #estrategia-pago .estrategia-card)) > #nudge-deudas-durmiendo,
   #sec-compromisos:not(:has(> #estrategia-pago .estrategia-card)) > #lista-compromisos {
     grid-column: 1 / -1;
   }

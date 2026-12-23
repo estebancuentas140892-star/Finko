@@ -366,8 +366,8 @@ function _contenidoApartados(avisos) {
     icono: 'apartados',
     titulo: listo(a) ? `${a.nombre}: ya reuniste el dinero` : `${a.nombre} es para hoy`,
     detalle: (listo(a) ? _m(Number(a.monto) || 0) : (Number(a.monto) > 0 ? `Te faltan ${_m(a.monto)}` : 'Ya está completo')) + resto,
-    cta: { texto: 'Ver', largo: n === 1 ? `Ver ${a.nombre}` : 'Ver tus apartados', href: '#apartados' },
-    grupo: { titulo: 'Apartados', cta: 'Ver tus apartados' },
+    cta: { texto: 'Ver', largo: n === 1 ? `Ver ${a.nombre}` : 'Ver tus reservas', href: '#apartados' },
+    grupo: { titulo: 'Reservas', cta: 'Ver tus reservas' },
     item: (x) => ({
       t: x.nombre,
       s: listo(x) ? 'Ya reuniste el dinero' : 'Su fecha es hoy',
@@ -397,13 +397,17 @@ function _contenidoPersonales(avisos) {
 
 function _contenidoRespaldo(avisos) {
   const a = avisos[0];
-  const hace = `Hace ${Number(a.dias) || 0} días que no lo haces`;
+  const hace = a.extra?.nunca ? 'Todavía no tienes ninguna copia' : `Hace ${Number(a.dias) || 0} días que no lo haces`;
+  // La hoja "Guardar una copia" es del teléfono; en escritorio se hace en Ajustes.
+  const ir = _enEscritorio()
+    ? { largo: 'Ir a respaldar tus datos', href: '#config' }
+    : { largo: 'Guardar una copia de tus datos', accion: 'copia-abrir' };
   return {
     icono: 'ajustes',
     titulo: 'Respalda tus datos',
     detalle: hace,
-    cta: { texto: 'Ver', largo: 'Ir a respaldar tus datos', href: '#config' },
-    grupo: { titulo: 'Respaldo de tus datos', cta: 'Ir a respaldar tus datos' },
+    cta: { texto: 'Ver', ...ir },
+    grupo: { titulo: 'Respaldo de tus datos', cta: ir.largo },
     item: () => ({ t: 'Respaldo de tus datos', s: hace, tono: '', v: '' }),
   };
 }

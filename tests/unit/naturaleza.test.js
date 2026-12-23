@@ -20,7 +20,7 @@ import {
 } from '../../modules/dominio/analisis/logic.js';
 import { ejecutadoPorGrupoDelMes, desgloseNecesidadesDelMes } from '../../modules/dominio/presupuesto/logic.js';
 import { gastoDelMesQueSaleDelIngreso, calcularTasaAhorro } from '../../modules/dominio/ahorro/logic.js';
-import { movimientosDesdeAportes, sumaDeMovimientos } from '../../modules/dominio/movimientos/logic.js';
+import { filaParaExcel, movimientosCompletos, movimientosDesdeAportes, sumaDeMovimientos } from '../../modules/dominio/movimientos/logic.js';
 
 // ── Datos inventados ─────────────────────────────────────────────
 
@@ -146,6 +146,18 @@ describe('lo que la compra con tarjeta ya no hace', () => {
     const [item] = desgloseNecesidadesDelMes([TARJETA], [compra], 2026, 11);
     expect(item.ejecutado).toBe(0);
     expect(item.estadoPago).toBe('ninguno');
+  });
+});
+
+describe('Movimientos: comprar 100 con la tarjeta y pagarla 100 resta 100 (ADR 295 D3)', () => {
+  it('la compra es neutra, dice que fue con tarjeta y el pago es lo que sale', () => {
+    const movs = movimientosCompletos({ gastos: [
+      { id: 'c', monto: 100, categoria: 'Ropa', fecha: '2026-11-03', compromisoId: 't', consumoTC: true },
+      { id: 'p', monto: 100, categoria: 'Deudas', fecha: '2026-11-20', cuentaId: 'n', compromisoId: 't' },
+    ] });
+    expect(movs.find(m => m.id === 'c')).toMatchObject({ direccion: 'neutro', consumoTC: true });
+    expect(sumaDeMovimientos(movs)).toEqual({ sale: 100, entra: 0, neto: -100 });
+    expect(filaParaExcel(movs.find(m => m.id === 'c'))).toMatchObject({ 'Descripción': 'Ropa, con tarjeta de crédito: $100', Entrada: '', Salida: '' });
   });
 });
 

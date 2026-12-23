@@ -1,6 +1,9 @@
 /**
  * compromisos/views/alertas.js - nudges de la sección Deudas relacionados con compromisos.
  *
+ * Sin uso desde el ADR 295 D6: ninguna pantalla trae su contenedor. Falta el
+ * visto bueno para borrar este archivo, `detectarDeudasDurmiendo()` y sus pruebas.
+ *
  * Renderiza la alerta de deudas durmiendo (G.1).
  * Los gastos fijos vencidos del mes se centralizaron en el panel
  * "N pendientes del mes" del Dashboard (#panel-vencidos, D.6).

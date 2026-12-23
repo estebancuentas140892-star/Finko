@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import {
   apartadosActivos,
   estaListoParaReiniciar,
+  usarApartado,
   calcularProgreso,
   diasHastaFecha,
   calcularAporteSugerido,
@@ -66,10 +67,9 @@ describe('apartadosActivos()', () => {
     expect(apartadosActivos(lista)).toHaveLength(2);
   });
 
-  it('excluye los completados no recurrentes', () => {
-    const lista = [apartadoBase(), apartadoBase({ id: 'a2', completado: true })];
-    expect(apartadosActivos(lista)).toHaveLength(1);
-    expect(apartadosActivos(lista)[0].id).toBe('a1');
+  it('uno completo sigue hasta que se usa, se repita o no (ADR 295 D1)', () => {
+    const lista = [apartadoBase(), apartadoBase({ id: 'a2', completado: true }), apartadoBase({ id: 'a3', completado: true, usadaEl: '2026-12-20' })];
+    expect(apartadosActivos(lista).map(a => a.id)).toEqual(['a1', 'a2']);
   });
 
   it('mantiene visibles los completados recurrentes (esperan reinicio)', () => {
@@ -99,9 +99,31 @@ describe('estaListoParaReiniciar()', () => {
     expect(estaListoParaReiniciar(a)).toBe(false);
   });
 
-  it('false si está completo pero no es recurrente', () => {
+  it('el que no se repite también espera que lo uses; ya usado, no (ADR 295 D1)', () => {
     const a = apartadoBase({ recurrente: false, montoActual: 360_000, montoObjetivo: 360_000 });
-    expect(estaListoParaReiniciar(a)).toBe(false);
+    expect(estaListoParaReiniciar(a)).toBe(true);
+    expect(estaListoParaReiniciar({ ...a, usadaEl: '2026-12-20' })).toBe(false);
+  });
+});
+
+// ── usarApartado() ───────────────────────────────────────────────
+
+describe('usarApartado() (ADR 295 D1)', () => {
+  const lleno = { montoActual: 400_000, montoObjetivo: 360_000, completado: true };
+
+  it('el que no se repite se cierra ese día, con todo lo que tenía', () => {
+    const a = apartadoBase(lleno);
+    const { despues, liberado } = usarApartado(a, '2026-12-22');
+    expect(liberado).toBe(400_000);
+    expect(despues).toEqual({ ...a, usadaEl: '2026-12-22' });
+    expect(apartadosActivos([despues])).toEqual([]);
+  });
+
+  it('el que se repite empieza otro ciclo y conserva lo que sobró', () => {
+    const { despues, liberado } = usarApartado(apartadoBase({ ...lleno, recurrente: true, periodoMeses: 12, fechaObjetivo: '2026-12-20' }), '2026-12-22');
+    expect(despues.usadaEl).toBeUndefined();
+    expect(liberado + despues.montoActual).toBe(400_000);
+    expect(despues.completado).toBe(false);
   });
 });
 
@@ -711,11 +733,9 @@ describe('agruparApartadosPorUrgencia()', () => {
     expect(agruparApartadosPorUrgencia(lista, hoy, 15).proximas.map(a => a.id)).toEqual(['a']);
   });
 
-  // Una reserva no recurrente completada no se lista (el gasto fue unico), asi
-  // que no puede aparecer en ningun grupo.
   it('deja fuera lo que apartadosActivos() no lista', () => {
     const lista = [
-      apt({ id: 'no-recurrente', fechaObjetivo: '2026-06-20', montoActual: 100_000, completado: true }),
+      apt({ id: 'usada', fechaObjetivo: '2026-06-20', montoActual: 100_000, completado: true, usadaEl: '2026-06-01' }),
       apt({ id: 'viva',          fechaObjetivo: '2026-06-25' }),
     ];
     const g = agruparApartadosPorUrgencia(lista, hoy);
@@ -2156,10 +2176,11 @@ describe('vivaAporteReserva() (AHO.4g, ADR 216 D11)', () => {
     expect(tituloAporteReserva(SOAT({ fechaObjetivo: '2026-11-30' }), HOY)).toBe('SOAT');
   });
 
-  it('avisoAporteReserva(): cuánto llevas; reunida, y la que no se repite se cierra', () => {
+  it('avisoAporteReserva(): cuánto llevas; reunida, que está completa', () => {
     expect(avisoAporteReserva(SOAT(), 86_700, 286_700)).toEqual({ titulo: 'Aportaste $86.700 a SOAT', detalle: 'Llevas $286.700 de $520.000' });
-    expect(avisoAporteReserva(SOAT({ recurrente: true }), 320_000, 520_000).detalle).toBe('La reuniste completa');
-    expect(avisoAporteReserva(SOAT(), 320_000, 520_000).detalle).toBe('La reuniste completa: se cierra porque no se repite');
+    for (const recurrente of [true, false]) {
+      expect(avisoAporteReserva(SOAT({ recurrente }), 320_000, 520_000).detalle).toBe('La reuniste completa: márcala cuando la uses');
+    }
     S.config = { ocultarSaldo: true };
     expect(avisoAporteReserva(SOAT(), 86_700, 286_700)).toEqual({ titulo: 'Aportaste $86.700 a SOAT', detalle: 'Llevas •••• de ••••' });
   });

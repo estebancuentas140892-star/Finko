@@ -12,7 +12,7 @@ import { totalGastosMes, gastosMes, gastosPorCategoria, detectarHormigas }
   from '../gastos/logic.js';
 import { calcularTotalCompromisos, compromisosActivos, esDeuda } from '../compromisos/logic.js';
 import { calcularTotalCuentas }                         from '../tesoreria/logic.js';
-import { metasActivas }                                 from '../metas/logic.js';
+import { metasSinUsar }                                 from '../metas/logic.js';
 import { apartadosActivos }                             from '../apartados/logic.js';
 import { calcularTotalInvertido }                       from '../inversiones/logic.js';
 import { calcularTotalPorCobrar, calcularPrestamosSinCuenta } from '../personales/logic.js';
@@ -84,6 +84,7 @@ export function repartirPorcentajes(valores) {
  *
  * Las metas/apartados se cuentan como activo porque, contablemente, ese dinero
  * pertenece al usuario aunque esté "comprometido" para un objetivo específico.
+ * Cumplirlos no lo gasta: salen del total con "Ya la usé" (ADR 295 D1).
  *
  * @param {import('../../core/state.js').Cuenta[]}    cuentas
  * @param {import('../../core/state.js').Meta[]}      metas
@@ -94,7 +95,7 @@ export function repartirPorcentajes(valores) {
  */
 export function calcularActivos(cuentas, metas, apartados = [], inversiones = [], personales = []) {
   const totalCuentas = calcularTotalCuentas(cuentas);
-  const totalMetas   = metasActivas(metas)
+  const totalMetas   = metasSinUsar(metas)
     .reduce((acc, m) => acc + (m.montoActual ?? 0), 0);
   const totalApartados = apartadosActivos(apartados)
     .reduce((acc, a) => acc + (Number(a.montoActual) || 0), 0);
@@ -965,6 +966,9 @@ export function calcularEstadoRenta(state, anio) {
   const valorPB = patrimonioBruto(s.cuentas, s.inversiones);
   const valorCG = totalGastosAnio(s.gastos, anio);
   const valorIB = estimarIngresosBrutosAnio(s.ingresos, s.ingresosPuntuales, anio);
+  const valorTC = (Array.isArray(s.gastos) ? s.gastos : [])
+    .filter(g => g?.consumoTC && String(g.fecha).startsWith(`${anio}-`))
+    .reduce((a, g) => a + (Number(g.monto) || 0), 0);
 
   // Valores manuales del año (K.4). Solo cuentan los campos efectivamente
   // registrados como número finito; un 0 explícito es "medido en cero".
@@ -975,7 +979,7 @@ export function calcularEstadoRenta(state, anio) {
     Object.prototype.hasOwnProperty.call(man, k) && Number.isFinite(Number(man[k])) && Number(man[k]) >= 0;
   const valorManual = (k) => (provisto(k) ? Number(man[k]) : 0);
   const tipManual = (k, base) =>
-    provisto(k) ? 'Valor que registraste manualmente en Configuración.' : base;
+    provisto(k) ? 'Valor que registraste manualmente en Ajustes.' : base;
 
   const construir = (id, etiqueta, topeUVT, valor, medible, tip) => {
     const tope = topeUVT * uvt;
@@ -1011,18 +1015,21 @@ export function calcularEstadoRenta(state, anio) {
         provisto('ingresosBrutos') ? valorManual('ingresosBrutos') : valorIB,
         provisto('ingresosBrutos') || valorIB > 0,
         tipManual('ingresosBrutos', valorIB > 0
-          ? `Estimación: tus ingresos registrados proyectados al año completo, más los ingresos puntuales de ${anio}. Regístralo en Configuración si tu año real fue otro.`
-          : 'Finko no ve ingresos registrados. Agrégalos en Ingresos, o escribe el total del año en Configuración.')),
+          ? `Estimación: tus ingresos registrados proyectados al año completo, más los ingresos puntuales de ${anio}. Regístralo en Ajustes si tu año real fue otro.`
+          : 'Finko no ve ingresos registrados. Agrégalos en Ingresos, o escribe el total del año en Ajustes.')),
       construir('patrimonioBruto', 'Patrimonio bruto a 31 dic',      t.patrimonioBruto, valorPB, true,
         'Saldos de cuentas activas más monto invertido.'),
       construir('consumosTotales', 'Compras y consumos totales',     t.consumosTotales, valorCG, true,
         'Suma de tus gastos registrados durante el año.'),
       construir('consumosTC',      'Consumos con tarjeta de crédito', t.consumosTC,
-        valorManual('consumosTC'), provisto('consumosTC'),
-        tipManual('consumosTC', 'Finko no distingue tarjeta de crédito. Regístralos en Configuración para incluirlos.')),
+        provisto('consumosTC') ? valorManual('consumosTC') : valorTC,
+        provisto('consumosTC') || valorTC > 0,
+        tipManual('consumosTC', valorTC > 0
+          ? `Suma de las compras con tarjeta que anotaste en ${anio}. Si faltan, escribe el total en Ajustes.`
+          : 'No tienes compras con tarjeta anotadas este año. Si las hubo, escribe el total en Ajustes.')),
       construir('consignaciones',  'Consignaciones y depósitos',     t.consignaciones,
         valorManual('consignaciones'), provisto('consignaciones'),
-        tipManual('consignaciones', 'Finko no separa consignaciones de otros ingresos. Regístralas en Configuración para incluirlas.')),
+        tipManual('consignaciones', 'Finko no separa consignaciones de otros ingresos. Regístralas en Ajustes para incluirlas.')),
     ],
   };
 }

@@ -132,8 +132,8 @@ export function planMeta(ahorro, enCero, m) {
  * abre su hoja (`meta-detalle`); el círculo de la derecha aporta. Dice el
  * porcentaje con lo reunido de cuánto y, debajo, la fecha con su plan ("30 de
  * abr · 10 aportes de $266.000"); sin fecha, "Ponle fecha", que abre el
- * editar. La cumplida dice cuándo se logró y lo reunido a la derecha, sin
- * círculo.
+ * editar. La cumplida dice cuándo se logró o se usó y lo reunido a la derecha,
+ * sin círculo.
  *
  * @param {import('../../core/state.js').Meta} meta
  * @param {string} frecuencia frecuencia de ingresos (MT.4).
@@ -154,7 +154,7 @@ export function htmlFilaMeta(meta, frecuencia, oculto) {
   let derecha;
   if (cumplida) {
     const lograda = fechaLegible(fechaMetaAlcanzada(meta) ?? '');
-    lineas = `<p class="meta-linea__dato">${lograda ? `Lograda el ${lograda}` : 'Meta lograda'}</p>`;
+    lineas = `<p class="meta-linea__dato">${meta.usadaEl ? `Usada el ${fechaLegible(meta.usadaEl)}` : lograda ? `Lograda el ${lograda}` : 'Meta lograda'}</p>`;
     derecha = `<span class="meta-linea__monto">${m(acumulado)}</span>`;
   } else {
     lineas = `<p class="meta-linea__dato"><strong>${porcentaje}%</strong> · ${nw(acumulado)} de ${nw(objetivo)}</p>`;
@@ -297,8 +297,14 @@ function _accionDato(id, paso) {
     : `data-dom="metas" data-action="registrar-abrir" data-target-action="editar-meta" data-id="${id}" data-paso="${_esc(paso)}"`;
 }
 
-/** Un dato de la ficha: el rótulo, el valor y la flecha; se toca para cambiarlo. */
+/**
+ * Un dato de la ficha: el rótulo, el valor y la flecha; se toca para
+ * cambiarlo. Sin `paso` solo se lee: la meta ya se usó (ADR 295 D1).
+ */
 function _datoMeta(id, { k, v, paso, etiqueta, alerta = false }) {
+  if (!paso) {
+    return `<div class="meta-ficha__dato"><span class="meta-ficha__dato-txt"><span class="meta-ficha__k">${_esc(k)}</span><span class="meta-ficha__v">${_esc(v)}</span></span></div>`;
+  }
   return `<button type="button" class="meta-ficha__dato${alerta ? ' meta-ficha__dato--alerta' : ''}" ${_accionDato(id, paso)} aria-label="${_esc(etiqueta)}">`
     + `<span class="meta-ficha__dato-txt"><span class="meta-ficha__k">${_esc(k)}</span><span class="meta-ficha__v">${_esc(v)}</span></span>`
     + '<svg class="icon meta-ficha__chev" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>';
@@ -356,7 +362,8 @@ function _cabFicha(meta, papelera) {
  * "Tus aportes", del más nuevo al más viejo, con su día, de dónde salió y
  * cómo quedó; al final "Antes". "Aportar" fijo abajo; la papelera, junto a
  * la ✕. La lograda: Tino arriba, la figura llena en verde y "La lograste el
- * ...", sin "Aportar" ni datos por agregar.
+ * ...", con "Ya la usé" en vez de "Aportar" y sin datos por agregar; ya usada
+ * (ADR 295 D1), solo se lee.
  *
  * El título lleva el id que nombra a la hoja (`#modal-detalle-fila`).
  *
@@ -374,6 +381,7 @@ export function htmlDetalleMeta(meta, hoyISO = hoy()) {
   const ahorro    = cumplida ? null : calcularAhorroPorPeriodo(meta, frecuenciaPrincipalIngresos(S.ingresos));
   const cuentas   = new Map((S.cuentas ?? []).map(c => [c.id, c.nombre]));
   const lograda   = cumplida ? fechaMetaAlcanzada(meta) : null;
+  const usada     = Boolean(meta.usadaEl);
   const pct       = cumplida ? 100 : porcentaje;
   const dias      = meta.fechaLimite ? diasHastaFecha(meta.fechaLimite, hoyISO) : null;
 
@@ -394,7 +402,8 @@ export function htmlDetalleMeta(meta, hoyISO = hoy()) {
   // Los datos, que se tocan (D2); lo que falta, con "+".
   const datos = [];
   const mas = [];
-  datos.push(_datoMeta(id, { k: cumplida ? 'Necesitabas' : 'Necesitas', v: m(objetivo), paso: 'objetivo',
+  const paso = (p) => (usada ? '' : p);
+  datos.push(_datoMeta(id, { k: cumplida ? 'Necesitabas' : 'Necesitas', v: m(objetivo), paso: paso('objetivo'),
     etiqueta: `${cumplida ? 'Necesitabas' : 'Necesitas'} ${oculto ? 'un monto oculto' : f(objetivo)}. Cambiar` }));
   if (!cumplida) {
     if (meta.fechaLimite) {
@@ -408,21 +417,21 @@ export function htmlDetalleMeta(meta, hoyISO = hoy()) {
   }
   if (meta.categoria) {
     const sub = hijoPorId(SUBCATEGORIAS_META, meta.subcategoriaId)?.nombre ?? '';
-    datos.push(_datoMeta(id, { k: 'Es para', v: `${meta.categoria}${sub ? ` · ${sub}` : ''}`, paso: 'categoria',
+    datos.push(_datoMeta(id, { k: 'Es para', v: `${meta.categoria}${sub ? ` · ${sub}` : ''}`, paso: paso('categoria'),
       etiqueta: `Es para ${meta.categoria}${sub ? `, ${sub}` : ''}. Cambiar` }));
   } else if (!cumplida) {
     mas.push(_masMeta(id, 'Qué es', 'categoria'));
   }
   // GUA.1 (ADR 217 D5): "Nequi · Bolsillo «Viaje»", con el espacio de su entidad.
   const donde = lugarGuardado(meta.guardadoEn, S.cuentas);
-  if (donde) {
+  if (donde && !usada) {
     datos.push(_datoMeta(id, { k: 'Guardado en', v: donde, paso: 'Dónde lo guardas', etiqueta: `Guardado en ${donde}. Cambiar` }));
   } else if (!cumplida) {
     mas.push(_masMeta(id, 'Dónde lo guardas', 'Dónde lo guardas'));
   }
   const nota = String(meta.nota ?? '').trim();
   if (nota) {
-    datos.push(_datoMeta(id, { k: 'Nota', v: nota, paso: 'Nota', etiqueta: `Nota: ${nota}. Cambiar` }));
+    datos.push(_datoMeta(id, { k: 'Nota', v: nota, paso: paso('Nota'), etiqueta: `Nota: ${nota}. Cambiar` }));
   } else if (!cumplida) {
     mas.push(_masMeta(id, 'Nota', 'Nota'));
   }
@@ -450,13 +459,16 @@ export function htmlDetalleMeta(meta, hoyISO = hoy()) {
       ${htmlTinoSol('meta-cumplida', { tamano: 84 })}
       <div>
         <p class="libreta__logro-t">Lograste tu meta</p>
-        <p class="libreta__logro-s">Reuniste todo el dinero que te propusiste.</p>
+        <p class="libreta__logro-s">${usada ? `La usaste el ${_fechaLarga(meta.usadaEl, hoyISO).toLowerCase()}.` : 'Cuenta en lo que tienes hasta que la uses.'}</p>
       </div>
     </div>` : '';
 
-  const aportar = cumplida ? '' : `
+  const [accion, icono, rotulo] = cumplida
+    ? ['usar-meta', 'i-check', 'Ya la usé']
+    : ['abonar-meta', 'i-plus', ahorro && !oculto ? `Aportar ${f(ahorro.montoPorPeriodo)}` : 'Aportar'];
+  const pie = usada ? '' : `
     <div class="meta-ficha__pie">
-      <button type="button" class="btn btn-primary" data-dom="metas" data-action="registrar-abrir" data-target-action="abonar-meta" data-id="${id}">${_icono('i-plus')}${ahorro && !oculto ? `Aportar ${f(ahorro.montoPorPeriodo)}` : 'Aportar'}</button>
+      <button type="button" class="btn btn-primary" data-dom="metas" data-action="registrar-abrir" data-target-action="${accion}" data-id="${id}">${_icono(icono)}${rotulo}</button>
     </div>`;
 
   return `${_cabFicha(meta, true)}${logro}
@@ -469,7 +481,7 @@ export function htmlDetalleMeta(meta, hoyISO = hoy()) {
         ${filasHtml ? `<ol class="meta-ficha__lista" role="list">${filasHtml}
         </ol>` : '<p class="meta-ficha__nada">Todavía no le has aportado.</p>'}
       </section>
-    </div>${aportar}`;
+    </div>${pie}`;
 }
 
 /**

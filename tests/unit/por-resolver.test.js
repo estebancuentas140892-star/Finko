@@ -95,6 +95,14 @@ describe('pendientesDeInicio()', () => {
     expect(claves({ compromisos, config: { dejadoEsteMes: { 'dato:interes:A': '2026-12' } } })).toContain('dato:interes:B');
   });
 
+  it('cuál deuda pagar primero, solo si hay más de una; "iCloud" no cambia de nombre (ADR 295 D7)', () => {
+    const una = lista({ compromisos: [deuda('A', { tasa: null, diaPago: 31 })] });
+    expect(una.find(p => p.clave === 'dato:interes:A').sub).toBe('');
+    const dos = lista({ compromisos: [deuda('A', { tasa: null, diaPago: 31 }), deuda('B', { diaPago: 31 })] });
+    expect(dos.find(p => p.clave === 'dato:interes:A').sub).toContain('cuál deuda pagar primero');
+    expect(lista({ compromisos: [fijo('iCloud', 24, 5_000)] })[0].que).toBe('iCloud');
+  });
+
   it('va de lo más urgente a lo que puede esperar', () => {
     const estado = { compromisos: [fijo('Vencido', 18, 900_000), deuda('A', { tasa: null, diaPago: 31 })], presupuestos: [limite()], gastos: [gasto(136_000)] };
     expect(claves(estado, {
