@@ -1,14 +1,14 @@
-# Ficha de contexto: "Llenar a mano" (el + en el teléfono)
+# Ficha de contexto: "Llenar a mano" y "Apunte rápido" (el + en el teléfono)
 
 > Revisado: 2026-12-23.
 
-> El formulario único del botón central ([ADR 288](../DECISIONS/288-un-solo-formulario-desde-el-mas.md)).
+> El formulario único del botón central ([ADR 288](../DECISIONS/288-un-solo-formulario-desde-el-mas.md)) y su versión corta, la de Inicio ([ADR 293](../DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md) D6 a D8).
 >
 > **Qué NO buscar acá:** contar algo por voz, foto o mensaje ([`anotar.md`](anotar.md)); los formularios del computador (la ficha de cada sección).
 
 - **Objetivo**       : llenar cualquier cosa de Finko con el mismo orden y sin datos de más.
-- **Estado actual**  : los doce tipos y sus cinco segundas opciones (abono, sacar del fondo, dinero para una meta o reserva, me pagaron), en el teléfono.
-- **Verificado contra**: MANO.1 (2026-12-23, SW v1057).
+- **Estado actual**  : los doce tipos y sus cinco segundas opciones (abono, sacar del fondo, dinero para una meta o reserva, me pagaron), en el teléfono. "Apunte rápido" abre con el + de Inicio.
+- **Verificado contra**: MANO.3 y MANO.4 (2026-12-23, SW v1067).
 
 **Dónde vive**
 
@@ -19,6 +19,9 @@
 | Guardar | `modules/ui/mano-guardar.js` | `guardarLoDeMano()` y `sumarALaDeuda()`: devuelven `parte`, `ver` y `deshacer` |
 | El HTML | `modules/ui/mano-vista.js`, `styles/mano.css` | reusa las fichas y las hojas chicas de `anotar-vista.js` |
 | La pantalla | `modules/ui/mano.js` | `_m` es lo que se llena, `_p` cómo está la pantalla, `HOJAS` las hojas chicas |
+| "Apunte rápido" | `modules/ui/apunte.js`, `styles/apunte.css` | la misma pantalla con `_p.rapido`: palabras y piezas propias en `apunte.js`; lo que se mueve, en el bloque "APUNTE RÁPIDO" de `mano.js` |
+| Leer una frase | `modules/ui/lo-dicho.js` | `leerFrase()`, la misma de "¿Qué anotamos?" |
+| "Quedó en ..." | `modules/ui/quedo-en.js` | el aviso de todo lo guardado desde el +; `otro` cambia "Ver" por "Anotar otro" |
 | El color | `styles/aspecto.css`, sección 10 | `--fk-portada-<parte>-1/-2` según `data-parte` |
 | Dónde se toca el + | `modules/ui/anotar-puerta.js` | `_lugar()`; Fijos y Deudas comparten sección |
 
@@ -29,6 +32,10 @@
 - El HTML de `detalle()` y `comoQueda()` ya sale escapado; el de `aviso()` se escapa en la vista.
 - `falta()` y `aviso()` se revisan antes de guardar: `guardarLoDeMano()` no valida.
 - `categoriaDicha`, `bancoDicho` y `repiteDicho` marcan lo que eligió la persona: sin ellas, el nombre lo vuelve a decidir.
+- En "Apunte rápido" lo que se guarda es `_loQueSeGuarda()`, no `_m`: si `_p.parece` trae otra cosa ("Pagué la luz"), es esa. `_pensar()` lo recalcula al escribir el nombre o el valor y al pintar.
+- El valor escrito a mano gana al de la frase: `montoDicho` recuerda cuál vino de ella.
+- El teclado de Finko se monta de nuevo en cada `_pintar()`, porque el campo del valor es otro.
+- Una cuenta que no existe va como `nueva:Nombre` en `destinoId`: se lee con `destinoDe()`, nunca con `cuentaDe()`.
 - `_nombreCompleto()` no repinta: corre en un `change`, justo antes del toque que sacó a la persona del campo. `nombreCorto` recuerda lo que ya se completó.
 
 **Cambios pendientes**: MANO.2, lo que falta para quitar los últimos "Agregar" (tabla en el [ADR 289](../DECISIONS/289-la-seccion-no-repite-el-mas.md) D3); probar en un iPhone y un Android reales.
@@ -38,4 +45,6 @@
 - 2026-12-23 MANO.1: la pantalla, desde el + (detalle en CHANGELOG).
 - 2026-12-23 MANO.1b: las secciones no repiten el +; vacías, su botón lo abre (`registrar-segun-seccion`).
 - 2026-12-23 LIM.3: el límite llega con su valor y se puede cambiar (`cambiaSuLimite()`); "Solo una parte" abre el formulario anterior ([ADR 290](../DECISIONS/290-limites-dice-cuanto-queda.md)).
+- 2026-12-23 MANO.3: clases por tipo, el límite de una parte dentro del formulario y "Quedó en ..." en todo ([ADR 293](../DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)).
+- 2026-12-23 MANO.4: "Apunte rápido".
 - 2026-12-23 MK.7: el nombre corto de un servicio se completa ([ADR 291](../DECISIONS/291-el-servicio-por-su-nombre-corto.md)).

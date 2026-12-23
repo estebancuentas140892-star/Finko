@@ -86,9 +86,10 @@ describe('comoQueda() y detalle()', () => {
   const s = datos({ compromisos: [DEUDA], metas: [{ id: 'v', nombre: 'Viaje', montoObjetivo: 1000000, montoActual: 200000 }], personales: [{ id: 'p', persona: 'Luis', monto: 100000, pagado: 0 }] });
   it.each(casos)('%s %o', (tipo, con, frase) => expect(texto(md.comoQueda(m(tipo, con), s, como()))).toContain(frase));
 
-  it('sin valor no dice nada', () => {
+  it('sin valor dice cómo va hoy, solo donde ayuda', () => {
+    const hoy = { fijos: 'Lo verás en Inicio unos días antes.', deudas: 'Hoy debes $300.000 en total.' };
     for (const [tipo] of casos) {
-      expect(md.comoQueda(m(tipo, { monto: null }), s, como())).toBe('');
+      expect(texto(md.comoQueda(m(tipo, { monto: null }), s, como()))).toBe(hoy[tipo] ?? '');
       expect(md.detalle(m(tipo, { monto: null }), s, como())).toBe('');
       expect(md.aviso(m(tipo, { monto: null }), s, como())).toBeNull();
     }

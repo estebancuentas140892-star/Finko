@@ -1,0 +1,85 @@
+/* ============================================================
+   FINKO - APUNTE RÁPIDO (ADR 293)
+   El + de Inicio: los cuatro, el valor, hablar o tomar foto y el
+   teclado de Finko. Es la pantalla de "Llenar a mano" con menos,
+   así que aquí va solo lo suyo. Solo el teléfono.
+   ============================================================ */
+
+@media (max-width: 1023px) {
+  /* ── LOS CUATRO ───────────────────────────────────────────── */
+  .mano[data-pantalla="apunte"] .anotar__titulo { flex: 1 1 auto; font-size: min(1.625rem, 7.4vw); }
+  .mano[data-pantalla="apunte"] .mano-arriba { gap: 0; padding: 0 10px 12px; }
+  .apu-opciones { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; margin-bottom: 10px; }
+  .apu-opcion { display: flex; flex: 1 0 auto; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 62px; padding: 6px 8px; border: 0; border-radius: 20px 8px; background: var(--fk-portada-registrar-boton); color: inherit; font: inherit; font-size: min(0.9375rem, 3.9vw); line-height: 1.25; cursor: pointer; }
+  .apu-opcion > b { font-weight: var(--fk-font-semibold); }
+  .apu-opcion .parte-icono { width: 28px; height: 28px; border-radius: 10px 4px; background: none; color: inherit; }
+  .apu-opcion .parte-icono .icon { --fk-icon-size: 20px; }
+  .apu-opcion[aria-pressed="true"] { background: var(--fk-pz-neutra); box-shadow: inset 0 0 0 2.5px var(--fk-text-primary); color: var(--fk-text-primary); }
+  .apu-opcion[aria-pressed="true"] > b { font-weight: var(--fk-font-bold); }
+  .apu-opcion[aria-pressed="true"] .parte-icono { background: var(--parte-fuerte); color: var(--fk-parte-sobre); }
+  .apu-opcion[aria-pressed="true"] .parte-icono .icon { --fk-icon-size: 18px; }
+
+  /* ── EL VALOR Y LAS OTRAS FORMAS ──────────────────────────── */
+  .apu-valor { display: flex; flex-direction: column; align-items: center; max-width: 100%; }
+  .apu-valor > label { font-size: 1.0625rem; line-height: 1.35; font-weight: var(--fk-font-medium); }
+  .apu-formas { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; margin-top: 12px; }
+  .apu-forma { display: flex; flex: 1 1 8rem; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 6px 12px; border: 0; border-radius: 20px 8px; background: var(--fk-pz-neutra); color: var(--fk-text-primary); font: inherit; font-size: 1.0625rem; font-weight: var(--fk-font-bold); cursor: pointer; }
+  .apu-forma .icon { --fk-icon-size: 21px; flex: none; }
+
+  /* ── LOS DATOS ────────────────────────────────────────────── */
+  .mano[data-pantalla="apunte"] .anotar__resto { gap: 8px; }
+  #apunte-fichas:empty { display: none; }
+  .apu-pregunta { margin: 0; padding: 0 8px; color: var(--fk-text-primary); font-size: 1rem; line-height: 1.4; }
+  .apu-lados { display: flex; flex-wrap: wrap; gap: 8px; }
+  .apu-lado { display: flex; flex: 1 1 8rem; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 6px 12px; border: 0; border-radius: 20px 8px; background: var(--fk-pz-neutra); box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde); color: var(--fk-text-primary); font: inherit; font-size: 1.0625rem; font-weight: var(--fk-font-semibold); cursor: pointer; }
+  .apu-lado .icon { --fk-icon-size: 20px; stroke-width: 2.6; }
+  .apu-lado[aria-pressed="true"] { background: var(--fk-pz-dinero); box-shadow: none; color: var(--fk-pz-sobre); font-weight: var(--fk-font-bold); }
+  .mano .ano-ficha.apu-accion { background: var(--fk-pz-suave); box-shadow: none; }
+  .mano .ano-ficha.apu-accion[data-parte] { background: var(--parte); color: var(--fk-text-primary); }
+  .mano .ano-ficha.apu-accion[aria-pressed="true"] { box-shadow: inset 0 0 0 2.5px var(--parte-fuerte); }
+  .mano .ano-parece { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; padding: 12px 14px 4px 12px; border-radius: 30px 12px; background: var(--fk-pz-neutra); box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde); }
+  .mano .ano-parece > div > p:last-child { padding-bottom: 8px; }
+
+  /* De dónde sale y a dónde llega, lado a lado; con letra grande, uno sobre otro. */
+  .mano[data-pantalla="apunte"] .mano-entre { display: flex; align-items: stretch; gap: 48px; background: none; box-shadow: none; }
+  .mano[data-pantalla="apunte"] .mano-lado { flex: 1 1 0; gap: 8px; min-width: 0; padding: 8px 10px; border: 0; border-radius: 22px 9px; background: var(--fk-pz-neutra); box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde); }
+  .mano[data-pantalla="apunte"] .mano-lado .mano-textos { padding: 0; }
+  .mano[data-pantalla="apunte"] .mano-lado .mano-textos > b { font-size: 1rem; }
+  .mano[data-pantalla="apunte"] .mano-lado > .icon { display: none; }
+  .mano[data-pantalla="apunte"] .mano-lado > :is(.bank-avatar, .ano-logo) { width: 28px; height: 28px; }
+  .mano[data-pantalla="apunte"] .mano-entre:not([data-error]) .mano-lado--falta { box-shadow: inset 0 0 0 2.5px var(--fk-text-primary); }
+  .mano[data-pantalla="apunte"] .mano-entre[data-error] .mano-lado--falta { box-shadow: inset 0 0 0 2.5px var(--fk-pz-limite); }
+  .mano[data-pantalla="apunte"] .mano-voltear { right: auto; left: calc(50% - 22px); background: none; }
+  .mano[data-pantalla="apunte"] .mano-voltear .icon { transform: none; }
+
+  /* ── HABLAR ───────────────────────────────────────────────── */
+  .apu-oye { padding: 4px 8px 0; }
+  .apu-oye__t { display: flex; align-items: center; gap: 12px; margin: 0 0 6px; color: var(--fk-text-primary); font-family: var(--fk-font-display); font-size: 1.375rem; letter-spacing: -0.02em; }
+  .apu-oye__t .icon { --fk-icon-size: 26px; flex: none; color: var(--fk-pz-bien-icono); }
+  .apu-ejemplos li { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 6px 0; color: var(--fk-text-primary); font-size: 1.125rem; line-height: 1.35; }
+  .apu-ejemplos li + li { border-top: 1.5px solid var(--fk-pz-suave); }
+  .apu-ejemplos .parte-icono { flex: none; width: 34px; height: 34px; border-radius: 12px 5px; background: var(--parte-fuerte); color: var(--fk-parte-sobre); }
+  .apu-ejemplos .parte-icono .icon { --fk-icon-size: 20px; }
+
+  /* ── EL TECLADO DE FINKO ──────────────────────────────────── */
+  #mano-teclas { flex: none; padding: 0 10px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--fk-bg-base); }
+  #mano-teclas[hidden] { display: none; }
+  .mano:has(#mano-teclas:not([hidden])) .anotar__pie { padding-bottom: 8px; }
+  .apu-teclas .kp { gap: 6px; }
+  .apu-teclas .kp__k { min-height: 50px; border-radius: 18px 7px; background: var(--fk-pz-suave); box-shadow: none; }
+  .apu-teclas .kp__k--suave { background: transparent; color: var(--fk-text-primary); }
+  /* El aviso de lo recién guardado espera arriba: abajo taparía las teclas y Guardar. */
+  body:has(#modal-mano[data-open][data-pantalla="apunte"]) .fk-toast { top: calc(10px + env(safe-area-inset-top, 0px)); bottom: auto; }
+  @media (max-height: 760px) {
+    .mano:has(#mano-teclas:not([hidden])) .apu-opcion { flex-direction: row; gap: 6px; min-height: 46px; padding: 4px 6px; }
+    .mano:has(#mano-teclas:not([hidden])) .apu-opcion .parte-icono { display: none; }
+    .mano:has(#mano-teclas:not([hidden])) .mano-valor__campo { font-size: min(2.75rem, 12vw); }
+    .mano:has(#mano-teclas:not([hidden])) #mano-queda { display: none; }
+    .apu-teclas .kp__k { min-height: 44px; }
+  }
+  html[data-teclado] .mano[data-pantalla="apunte"] :is(.apu-opciones, .apu-formas) { display: none; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.apu-opcion, .apu-lado) { transition: background-color 150ms ease, box-shadow 150ms ease; }
+  }
+}

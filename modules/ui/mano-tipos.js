@@ -17,8 +17,10 @@
  * @property {string} guardar   Lo que dice el botón.
  * @property {string} faltaValor
  * @property {string} [faltaNombre]
+ * @property {string} [titulo]  El de la pantalla, si no es su nombre: un abono es de Deuda.
  * @property {Array<{ tipo: string, titulo: string, para: string, icono: string }>} [caminos]
  *   Las dos cosas que se pueden anotar de esa parte; el segundo se ofrece si ya hay algo.
+ * @property {string} [clases]  Con qué se elige lo nuevo (CLASES): entonces, siempre se pregunta.
  */
 
 /** @type {Readonly<Record<string, Formulario>>} */
@@ -37,18 +39,26 @@ export const FORMULARIOS = Object.freeze({
   },
   fijos: {
     nombre: 'Pago fijo', parte: 'fijos', para: 'Se repite: arriendo, internet', cuanto: '¿Cuánto es?', que: '¿Qué pagas?', guardar: 'Guardar pago fijo',
-    faltaValor: 'Escribe cuánto es.', faltaNombre: 'Escribe qué pagas.',
+    faltaValor: 'Escribe cuánto es.', faltaNombre: 'Escribe qué pagas.', clases: 'queEs',
+    caminos: [
+      { tipo: 'fijos', titulo: 'Crear uno nuevo', para: 'Se repite: arriendo, internet', icono: 'plus' },
+      { tipo: 'pago-fijo', titulo: 'Pagar uno que ya tengo', para: 'Pagaste uno que ya está en Fijos', icono: 'saldo' },
+    ],
+  },
+  'pago-fijo': {
+    nombre: 'Pago fijo', parte: 'fijos', para: 'Pagaste uno que ya está en Fijos', cuanto: '¿Cuánto pagaste?', cual: '¿Cuál pagaste?', guardar: 'Guardar pago',
+    faltaValor: 'Escribe cuánto pagaste.', faltaNombre: 'Elige cuál pagaste.',
   },
   deudas: {
     nombre: 'Deuda', parte: 'deudas', para: 'Lo que debes o un abono', cuanto: '¿Cuánto debes?', que: '¿A quién le debes?', guardar: 'Guardar deuda',
-    faltaValor: 'Escribe cuánto debes.', faltaNombre: 'Escribe a quién le debes.',
+    faltaValor: 'Escribe cuánto debes.', faltaNombre: 'Escribe a quién le debes.', clases: 'aQuien',
     caminos: [
-      { tipo: 'deudas', titulo: 'Una deuda nueva', para: 'Le debes a alguien, a un banco o a una tienda', icono: 'deudas' },
-      { tipo: 'abono', titulo: 'Un abono', para: 'Pagaste una parte de lo que ya debes', icono: 'trending-down' },
+      { tipo: 'deudas', titulo: 'Agregar una deuda', para: 'Le debes a alguien, a un banco o a una tienda', icono: 'plus' },
+      { tipo: 'abono', titulo: 'Abonar', para: 'Pagaste una parte de lo que ya debes', icono: 'saldo' },
     ],
   },
   abono: {
-    nombre: 'Abono', parte: 'deudas', icono: 'trending-down', para: 'Pagaste una parte de lo que ya debes', cuanto: '¿Cuánto abonaste?', cual: '¿Cuál pagaste?', guardar: 'Guardar abono',
+    nombre: 'Abono', titulo: 'Deuda', parte: 'deudas', icono: 'trending-down', para: 'Pagaste una parte de lo que ya debes', cuanto: '¿Cuánto abonaste?', cual: '¿Cuál pagaste?', guardar: 'Guardar abono',
     faltaValor: 'Escribe cuánto abonaste.', faltaNombre: 'Elige cuál pagaste.',
   },
   presupuesto: {
@@ -111,6 +121,45 @@ export const FORMULARIOS = Object.freeze({
   },
 });
 
+/**
+ * @typedef {object} Clase
+ * @property {string} nombre   Al elegirla ("Servicio").
+ * @property {string} ficha    En su ficha, ya elegida ("Un banco").
+ * @property {string} para     Qué cabe ahí.
+ * @property {string} icono    Con su prefijo del sprite.
+ * @property {string} que      La pregunta del nombre.
+ * @property {string} [cuanto] La del valor, si no es la de su formulario.
+ * @property {string} falta
+ * @property {string} ejemplo
+ * @property {string|null} categoria La que lleva si el nombre no dice otra.
+ */
+
+/** Lo que se puede crear en Fijos y a quién se le puede deber (ADR 293). @type {Readonly<Record<string, Readonly<Record<string, Clase>>>>} */
+export const CLASES = Object.freeze({
+  queEs: {
+    servicio: { nombre: 'Servicio', ficha: 'Servicio', para: 'Luz, agua, gas o internet', icono: 'i-lightbulb', que: '¿Qué servicio es?', falta: 'Escribe qué servicio es.', ejemplo: 'Luz', categoria: 'Servicios públicos' },
+    suscripcion: { nombre: 'Suscripción', ficha: 'Suscripción', para: 'Películas, música o gimnasio', icono: 'c-streaming', que: '¿Qué suscripción es?', falta: 'Escribe qué suscripción es.', ejemplo: 'Spotify', categoria: 'Suscripciones' },
+    arriendo: { nombre: 'Arriendo', ficha: 'Arriendo', para: 'Casa, cuarto o local', icono: 'i-home', que: '¿Qué arriendas?', falta: 'Escribe qué arriendas.', ejemplo: 'Arriendo de la casa', categoria: 'Arriendo' },
+    otro: { nombre: 'Otro pago', ficha: 'Otro pago', para: 'Seguro, colegio o transporte', icono: 'i-recurring', que: '¿Qué pagas?', falta: 'Escribe qué pagas.', ejemplo: 'Colegio', categoria: null },
+  },
+  aQuien: {
+    banco: { nombre: 'Banco', ficha: 'Un banco', para: 'Un crédito o un préstamo', icono: 'i-cuentas', que: '¿Cuál banco es?', falta: 'Escribe cuál banco es.', ejemplo: 'Banco de Bogotá', categoria: '' },
+    tarjeta: { nombre: 'Tarjeta de crédito', ficha: 'Una tarjeta de crédito', para: 'Lo que has comprado con ella', icono: 'i-deudas', que: '¿Cuál tarjeta es?', falta: 'Escribe cuál tarjeta es.', ejemplo: 'Tarjeta Bancolombia', categoria: 'Tarjeta de crédito' },
+    almacen: { nombre: 'Almacén o tienda', ficha: 'Un almacén o una tienda', para: 'Lo que te fiaron o vendieron a cuotas', icono: 'c-tienda', que: '¿Cuál almacén o tienda es?', falta: 'Escribe cuál almacén o tienda es.', ejemplo: 'Alkosto', categoria: 'Compra a cuotas' },
+    otra: { nombre: 'Otra', ficha: 'Otra entidad', para: 'Cooperativa, empresa o fondo', icono: 'c-etiqueta', que: '¿A quién le debes?', falta: 'Escribe a quién le debes.', ejemplo: 'Cooperativa', categoria: 'Otra' },
+    persona: { nombre: 'Familia, un amigo o un vecino', ficha: 'Una persona', para: 'Familia, un amigo o un vecino', icono: 'i-personales', que: '¿A quién le debes?', cuanto: '¿Cuánto le debes?', falta: 'Escribe a quién le debes.', ejemplo: 'Ana', categoria: '' },
+  },
+});
+
+/** Las que se ofrecen juntas, con su rótulo si lo necesitan. */
+export const GRUPOS_DE_CLASES = Object.freeze({
+  queEs: [['', ['servicio', 'suscripcion', 'arriendo', 'otro']]],
+  aQuien: [['A una entidad', ['banco', 'tarjeta', 'almacen', 'otra']], ['A una persona', ['persona']]],
+});
+
+/** La clase de lo que se llena, o null. @param {{ tipo: string } & Record<string, any>} m */
+export const claseDe = (m) => { const campo = FORMULARIOS[m.tipo].clases; return campo ? CLASES[campo][m[campo]] ?? null : null; };
+
 /** Los de siempre, debajo del que se sugiere. */
 export const DE_SIEMPRE = Object.freeze(['gasto', 'ingreso', 'transferir', 'fijos', 'deudas']);
 
@@ -121,6 +170,10 @@ export const GRUPOS = Object.freeze([
   ['Lo que guardo', ['fondo', 'apartados', 'metas', 'inversion']],
   ['Otros', ['presto', 'cuenta']],
 ]);
+
+/** Desde "Apunte rápido", lo de ahí está de último: con más datos. */
+export const CON_MAS_DATOS = Object.freeze({ gasto: 'Con factura, cuotas u otra moneda', ingreso: 'Si llega cada mes', transferir: 'Con lo que cobró el banco' });
+export const GRUPOS_DEL_APUNTE = Object.freeze([...GRUPOS.slice(1), ['Con más datos', GRUPOS[0][1]]]);
 
 /** Cómo se llama en una ficha, donde cabe más que en el título. */
 export const nombreEnFicha = tipo => (tipo === 'transferir' ? 'Pasar entre mis cuentas' : FORMULARIOS[tipo].nombre);

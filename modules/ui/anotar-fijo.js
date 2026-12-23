@@ -28,8 +28,8 @@ import { htmlFichaCuenta } from './fijo-vista.js';
 // ── LOS QUE SE PUEDEN PAGAR ──────────────────────────────────────
 
 /** @returns {{ c: object, fecha: string|null, pendiente: boolean, estimado: boolean, pago: object|null }[]} Primero lo que falta este mes, por fecha. */
-function _losQueHay(hoyISO) {
-  const m = fijosDelMes({ compromisos: S.compromisos ?? [], gastos: S.gastos ?? [], prefijoMes: hoyISO.slice(0, 7), hoyISO });
+function _losQueHay(hoyISO, s = S) {
+  const m = fijosDelMes({ compromisos: s.compromisos ?? [], gastos: s.gastos ?? [], prefijoMes: hoyISO.slice(0, 7), hoyISO });
   const vistos = new Set();
   const de = (lista, pendiente) => lista.map(x => ({ c: x.c ?? x, fecha: x.fecha ?? null, pendiente, estimado: cambiaElValor(x.c ?? x), pago: x.pago ?? null }));
   return [...de([...m.vencidos, ...m.semana, ...m.despues], true), ...de([...m.noTocan, ...m.pausados, ...m.pagados], false)]
@@ -57,6 +57,16 @@ function _valorDe({ c, estimado }) {
   if (esFijoEnOtraMoneda(c) && !(c.monto > 0)) return textoEnMoneda(c.montoOriginal, c.moneda);
   return `${estimado || esFijoEnOtraMoneda(c) ? 'Cerca de ' : ''}${f(c.monto)}`;
 }
+
+/**
+ * Los que se pueden pagar desde "Llenar a mano": primero lo que falta. Uno que
+ * cambia cada vez o está en otra moneda llega sin valor: se pregunta.
+ * @returns {{ id: string, nombre: string, monto: number|null, cuando: string, son: string, pendiente: boolean }[]}
+ */
+export const fijosParaPagar = (s, hoyISO) => _losQueHay(hoyISO, s).filter(x => !x.pago).map(x => ({
+  id: x.c.id, nombre: nombreDelFijo(x.c), pendiente: x.pendiente, monto: x.estimado || esFijoEnOtraMoneda(x.c) ? null : Number(x.c.monto) || null,
+  cuando: x.fecha > hoyISO ? _cuando(x, hoyISO).replace('El', 'Vence el') : _cuando(x, hoyISO), son: _valorDe(x).replace(/^\$/, 'Son $'),
+}));
 
 /** Los fijos para tocar el que se pagó. */
 const _htmlLista = (lista, d, { conDia = true } = {}) => `
@@ -118,6 +128,15 @@ function _nombreDelPago(c, fecha, hoyISO) {
   const nombre = nombreDelFijo(c);
   if (!fecha) return nombre;
   return ['Semanal', 'Quincenal', 'Diario'].includes(c.frecuencia) ? `${nombre} del ${fechaLarga(fecha, hoyISO)}` : `${nombre} de ${mesDe(fecha)}`;
+}
+
+/** A cuál mes va ese pago, antes de guardarlo: "Arriendo de diciembre. Se guarda en Fijos". `siguiente`: el de este mes ya está pagado. */
+export function aCualMesVa(a, d) {
+  const { c, s, fecha } = _delPago(a, d);
+  const nombre = _nombreDelPago(c, s.estado === 'pagado' ? s.pago.vence ?? s.pago.fecha : fecha, d.hoyISO);
+  if (s.estado !== 'pagado') return { siguiente: false, texto: `${nombre}. Se guarda en Fijos, no en Día a día.` };
+  const ella = _esElla(c);
+  return { siguiente: true, texto: `${mayuscula(conArticulo(nombre))} ya está ${ella ? 'pagada' : 'pagado'}. ${fecha ? `Si guardas, queda como ${ella ? 'la' : 'el'} de ${mesDe(fecha)}.` : ''}`.trim() };
 }
 
 const _esElla = c => conArticulo(nombreDelFijo(c)).startsWith('la ');

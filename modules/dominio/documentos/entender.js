@@ -278,6 +278,12 @@ export function otraParteDicha(texto) {
   return _OTRAS.find(([, rx]) => rx.test(frase))?.[0] ?? '';
 }
 
+/** "Pasé 100 mil a Nequi": si Nequi es una cuenta suya, el dinero solo cambió de lugar. */
+const _pasoASuCuenta = (texto, cuentas) => {
+  const m = /^(?!les? ).*?\b(?:pase|transferi|movi|mande|envie)\b.*? (a .+)$/.exec(normal(texto));
+  return Boolean(m && cuentaDicha(m[1], cuentas));
+};
+
 /** El nombre de una meta, una reserva o una inversión: sin el plazo ni lo que se pide. */
 function _nombreDelPlan(texto) {
   const sinPlazo = String(texto ?? '')
@@ -431,7 +437,7 @@ function _enPesos(texto, d) {
   const { hoy, cuentas = [], tarjetas = [], fijos = [], deudas = [], personales = [], tipo = '' } = d;
   const interp = interpretarDictado({ texto, hoy, categoriaDelLugar: d.categoriaDelLugar });
   const monto = interp.total?.valor ?? null;
-  const otra = tipo in _OTRA_ELEGIDA ? tipo : (tipo ? '' : otraParteDicha(texto));
+  const otra = tipo in _OTRA_ELEGIDA ? tipo : (tipo ? '' : otraParteDicha(texto) || (_pasoASuCuenta(texto, cuentas) ? 'transferir' : ''));
   if (otra) return { tipo: otra, texto, fecha: null, ..._datosDeOtra(otra, { texto, hoy, cuentas, interp }) };
 
   const tarjeta = tarjetaDelDictado(interp, texto, tarjetas);

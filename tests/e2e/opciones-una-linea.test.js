@@ -83,7 +83,7 @@ for (const ancho of [360, 393]) {
       }));
       await page.goto('/#presupuesto');
       await page.waitForSelector('#sec-presupuesto.active', { timeout: 10_000 });
-      await hacer(page, 'limite-por-parte', { categoria: 'Restaurantes' });
+      await hacer(page, 'nuevo-presupuesto', { categoria: 'Restaurantes', sub: 'rest-domicilio' });
       await page.locator('#form-presupuesto [data-action="limite-cambiar-categoria"]').click();
       await expect(page.locator('#form-presupuesto .limite-cat').first()).toBeVisible();
       expect(await page.evaluate(problemas, '#form-presupuesto .limite-cat')).toEqual([]);

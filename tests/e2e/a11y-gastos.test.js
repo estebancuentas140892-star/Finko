@@ -132,8 +132,9 @@ for (const tema of ['dark', 'light']) {
       await page.goto('about:blank');
       await page.goto('/#presupuesto');
       await page.waitForSelector('#sec-presupuesto.active', { timeout: 10_000 });
-      // ADR 290: "Solo una parte" abre su formulario, en lo que abarca.
-      await hacer(page, 'limite-por-parte', { categoria: 'Café' });
+      // ADR 293: la sugerencia de una parte abre su formulario; de ahí se llega a lo que abarca.
+      await hacer(page, 'nuevo-presupuesto', { categoria: 'Café', sub: 'cafe-tinto' });
+      await page.locator('#form-presupuesto [data-action="limite-paso"][data-paso="alcance"]').first().click();
       await page.locator('#form-presupuesto [data-modo="parte"]').click();
       await revisar(page, 'límite parte', malos);
       expect(malos, malos.join('\n')).toEqual([]);

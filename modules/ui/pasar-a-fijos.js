@@ -204,6 +204,9 @@ function _noEsFijo(clave) {
   _avisar('Listo, sigue en Día a día', `No volvemos a preguntar por ${conArticulo(r.nombre)}.`, deshacer);
 }
 
+/** ¿Ya respondió que ese gasto no lo paga cada mes? Vale para la caja y para la mano. */
+export const yaDijoQueNo = nombre => (S.config.noSonFijos ?? []).includes(claveDelGasto(nombre));
+
 /** La persona dijo que no lo paga cada mes. */
 export function noPreguntarMas(nombre) {
   const clave = claveDelGasto(nombre);

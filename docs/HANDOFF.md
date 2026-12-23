@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-23. Última tarea cerrada: tus recordatorios en el Calendario (MEJ.6c). En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-23. Última tarea cerrada: el + pregunta lo de la sección (MANO.3 y MANO.4). En curso ahora: [RELEVO](RELEVO.md).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8385/8386 (2026-12-23, MEJ.6c): falla solo `a11y.test.js`, el falso positivo de la axe-core 4.11 que fija `pnpm-lock.yaml` (con la 4.14 pasa) |
-| Tests E2E | 1.146 pasan, 7 fallan (2026-12-23), igual sobre `dist/`: `a11y-gastos`, `anotar` y `monedas` en dólares, `movil-mv2`. `nube`, `primer-uso` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 8422/8423 (2026-12-23): falla solo `a11y.test.js`, el falso positivo de la axe-core 4.11 que fija `pnpm-lock.yaml` (con la 4.14 pasa) |
+| Tests E2E | 1.190 pasan, 8 fallan (2026-12-23), igual en `main`: `a11y-gastos`, `movil-mv2`; `anotar`, `monedas` e `integraciones` en dólares. `nube`, `primer-uso` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**El + pregunta lo de la sección - 2026-12-23**
+Y en Inicio abre "Apunte rápido" ([ADR 293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)). SW v1067.
 
 **Tus recordatorios en el Calendario - 2026-12-23**
 Lo que no es un pago, con hora, repetición y aviso; al teléfono con el archivo de los pagos ([ADR 292](DECISIONS/292-tus-recordatorios.md)). SW v1066.
@@ -36,9 +39,6 @@ Qué hace cada una y qué se le pidió a Claude Design ([RELEVO](RELEVO.md), REL
 
 **Publicar una versión no frena la app - 2026-12-23**
 Baja solo lo que cambió, después de abrir (PERF.18). SW v1064.
-
-**El servicio por su nombre corto - 2026-12-23**
-"Win+" es Win+ Fútbol y "prime", Prime Video ([ADR 291](DECISIONS/291-el-servicio-por-su-nombre-corto.md)). SW v1063.
 
 ---
 

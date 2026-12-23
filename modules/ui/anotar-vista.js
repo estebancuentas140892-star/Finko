@@ -85,16 +85,16 @@ export const htmlCadaMes = ({ elegido, frase }) => `
 
 // ── LA CAJA ──────────────────────────────────────────────────────
 
-const _forma = (accion, icono, texto, extra = '') => `<button type="button" class="ano-forma${extra}" data-action="${accion}"${accion === 'anotar-hoja' ? ' data-hoja="archivo" aria-haspopup="dialog"' : ''}>${icon(icono)}<span>${texto}</span></button>`;
+const _forma = ({ accion, icono, texto, datos = {} }, i) => `<button type="button" class="ano-forma${i ? '' : ' ano-forma--principal'}" data-action="${accion}"${Object.entries(datos).map(([k, v]) => ` data-${k}="${v}"`).join('')}${accion === 'anotar-hoja' ? ' aria-haspopup="dialog"' : ''}>${icon(icono)}<span>${texto}</span></button>`;
 
 /**
  * Con texto, corregirlo; vacía, las otras formas de contarlo.
- * @param {{ texto: boolean, voz: boolean, mano: boolean }} d `mano`: lo escrito se puede pasar a su formulario.
+ * @param {{ texto: boolean, voz: boolean, mano: boolean, formas: import('./anotar-seccion.js').Forma[] }} d `mano`: lo escrito se puede pasar a su formulario.
  */
-export function htmlBotonesDeLaCaja({ texto, voz, mano }) {
+export function htmlBotonesDeLaCaja({ texto, voz, mano, formas }) {
   return texto
     ? `<button type="button" class="ano-caja__boton" data-action="anotar-borrar">Borrar</button>${mano ? '<button type="button" class="ano-caja__boton" data-action="anotar-formulario">Llenar a mano</button>' : ''}${voz ? `<button type="button" class="ano-caja__micro" data-action="anotar-hablar" aria-label="Hablar">${icon('micro')}</button>` : ''}`
-    : `<div class="ano-formas">${voz ? _forma('anotar-hablar', 'micro', 'Hablar', ' ano-forma--principal') : ''}${_forma('anotar-hoja', 'camara', 'Foto o archivo')}${_forma('anotar-pegar', 'nota', 'Pegar mensaje')}</div>`;
+    : `<div class="ano-formas">${formas.map((x, i) => (voz || x.accion !== 'anotar-hablar' ? _forma(x, i) : '')).join('')}</div>`;
 }
 
 /** El mensaje pegado, en lugar de la caja. */
@@ -143,7 +143,7 @@ export const htmlSeguido = (titulo, lista, partida, accion = 'anotar-seguido') =
   </section>` : '');
 
 /** Lo primero que ve quien no ha anotado nada. */
-export const htmlPista = () => `<p class="ano-pista">${icon('lightbulb')}<span>Cuéntale a Finko qué pasó. Él llena los datos y tú corriges si hace falta.</span></p>`;
+export const htmlPista = () => `<p class="ano-pista">${icon('lightbulb')}<span>Cuéntale a Finko qué pasó, o llénalo a mano.</span></p>`;
 
 // ── LA TARJETA DEL RESULTADO ─────────────────────────────────────
 
@@ -470,7 +470,8 @@ const _archivo = (parteDe, icono, titulo, texto, llega) => `
 /** @param {string} soloFactura A dónde llega, si solo se espera la factura de lo que se está anotando. */
 export const htmlHojaArchivo = soloFactura => `
   <ul class="ano-lista" role="list">
-    ${_archivo('gast', 'gastos', 'Factura o recibo', 'Una foto guardada o un PDF', soloFactura || 'Día a día')}
+    ${soloFactura === 'Deudas' ? _archivo('deudas', 'deudas', 'Comprobante del abono', 'Una foto guardada o un PDF', 'Deudas') : _archivo('gast', 'gastos', 'Factura o recibo', 'Una foto guardada o un PDF', soloFactura || 'Día a día')}
+    ${soloFactura === 'Deudas' ? _archivo('movimientos', 'saldo', 'Extracto del banco', 'El PDF que descargas del banco', 'Movimientos') : ''}
     ${soloFactura ? '' : _archivo('tesoreria', 'entra', 'Colilla de pago', 'El PDF que te da tu empresa', 'Mis cuentas')}
     ${soloFactura ? '' : _archivo('movimientos', 'saldo', 'Extracto del banco', 'El PDF que descargas del banco', 'Movimientos')}
   </ul>

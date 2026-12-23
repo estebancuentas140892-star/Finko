@@ -12,6 +12,17 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(anotar): MANO.3 y MANO.4, el + pregunta lo de la sección y "Apunte rápido" en Inicio · 2026-12-23
+
+[ADR 293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md), fichas [`anotar.md`](contexto/anotar.md) y [`mano.md`](contexto/mano.md). SW v1067.
+
+- En Día a día, Fijos, Deudas y Límites el + ofrece pagar lo que ya existe o crear lo nuevo. También dentro del detalle de una deuda o de un pago fijo, con la barra de abajo.
+- En Inicio, "Apunte rápido" es la pantalla de "Llenar a mano" con menos, no otra: por eso avisa y guarda igual.
+- Lo que suena a otra cosa se dice antes de guardar. "Pasé 100 mil a Nequi" ya no es un gasto si Nequi es una cuenta suya.
+- El aviso "Anotaste ..." ahora dice "Quedó en ..." en todo lo del teléfono.
+- El "No" a "¿Lo pagas cada mes?" se recuerda también aquí (`yaDijoQueNo()`, una sola para las dos pantallas).
+- El límite de una sola parte se pone desde el +; sale la acción `limite-por-parte`.
+
 ### feat(agenda): MEJ.6c, tus recordatorios en el Calendario · 2026-12-23
 
 [ADR 292](DECISIONS/292-tus-recordatorios.md), ficha [`contexto/calendario.md`](contexto/calendario.md). SW v1066. Sin bump de esquema (`S.recordatorios` nace vacío).
