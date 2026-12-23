@@ -16,3 +16,25 @@
 - Archivos   : `modules/ui/mano*.js`
 - Depende de : el dibujo de esos datos
 - Modelo     : ver la skill `elegir-modelo`
+
+### MANO.3 - El + abre lo de la sección
+- Prioridad  : alta
+- Estado     : en proceso desde el 2026-12-23
+- Área       : code (el dibujo está aprobado en el lienzo "Finko · Rediseño")
+- Objetivo   : que el + de Día a día, Fijos, Deudas y Límites pregunte lo de esa sección, con su color, y ofrezca pagar lo que ya existe o crear lo nuevo; también dentro del detalle de una deuda o de un pago fijo
+- Riesgo     : cambia el [ADR 288](../DECISIONS/288-un-solo-formulario-desde-el-mas.md) D1 (el + abría lo mismo en todas partes): lo dice el ADR 293
+- Secciones  : Gastos, Deudas, Límites
+- Archivos   : `modules/ui/anotar*.js`, `modules/ui/mano*.js`, `modules/ui/quedo-en.js`, `styles/anotar.css`, `styles/mano.css`
+- Depende de : nada
+- Aceptación : tests de los formularios y del + por sección; capturas en claro y oscuro, de 320 a 430 y con la letra al 130 %
+
+### MANO.4 - "Apunte rápido" en Inicio
+- Prioridad  : alta
+- Estado     : pendiente
+- Área       : code (el dibujo está aprobado en el lienzo "Finko · Rediseño")
+- Objetivo   : que el + de Inicio apunte en segundos un gasto, un ingreso, una transferencia o un préstamo, con teclado propio y sin salir de una sola hoja
+- Riesgo     : es la entrada más usada de la app
+- Secciones  : Inicio
+- Archivos   : `modules/ui/anotar*.js`, `modules/ui/mano*.js`
+- Depende de : MANO.3
+- Aceptación : las cuatro opciones guardan donde deben, con prueba de cada una

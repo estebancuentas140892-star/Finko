@@ -46,6 +46,8 @@ Las tarjetas del tablero, **en orden de valor** desde la poda del 2026-11-13 ([A
 | LEC | Lector de recibos y documentos: LEC.6b (pedido del 2026-12-17) | Transversal | alta | LEC.6b: tiempos en teléfono e informe final |
 | LIM.1 | Borrar el Inicio de Avanzado (`ui/inicio-avanzado.js`), la hamaca, la oferta de salario y las deudas de antes que quedaron sin entrada | Inicio, Deudas | baja | confirmación |
 | LIM.4 | Borrar los estilos y el código que la pantalla nueva de Límites dejó sin uso | Límites | baja | nada |
+| MANO.3 | **En proceso** desde el 2026-12-23: el + abre lo de la sección en Día a día, Fijos, Deudas y Límites (ADR 293) | Gastos, Deudas, Límites | alta | nada |
+| MANO.4 | "Apunte rápido": el + de Inicio, para lo que pasó sin aviso (ADR 293) | Inicio | alta | MANO.3 |
 | MANO.2 | Lo que falta en el + para quitar los últimos "Agregar" ([ADR 289](DECISIONS/289-la-seccion-no-repite-el-mas.md) D3) | Deudas, Límites, Mis cuentas, Fondo | media | dibujo de los datos nuevos |
 | NIV | Niveles de experiencia: NIV.2d a NIV.5 (reparto en pesos, Avanzado, evolución del patrimonio, sugerir avanzar) | Transversal | alta | nada |
 | ORI.2 | Los dibujos nuevos de Tino (faltan cinco SVG de once; mientras, interinas) | Transversal | media | SVG de Esteban |
@@ -91,7 +93,7 @@ Cuatro tarjetas: **GAS.15**, las pantallas del lienzo "Gastos · Rediseño integ
 
 ### Por pagar (dominio `compromisos`)
 
-MANO.2: [`board/deudas.md`](board/deudas.md)
+MANO.2 a MANO.4: [`board/deudas.md`](board/deudas.md)
 
 ### Configuración (dominio `config`)
 
