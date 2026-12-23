@@ -81,6 +81,45 @@ export function resolverMarca(texto) {
   return null;
 }
 
+/** Lo que se dice alrededor de un servicio y no es su nombre: "la suscripción de Max". */
+const _DE_RELLENO = /^(?:(?:suscripcion|plan|mensualidad|servicio|app|el|la|a|al|de|del) )+/;
+
+/** De cuál plan se habla: el servicio es el mismo, pero el nombre lo dice. */
+const _DEL_PLAN = /(?: (?:premium|familiar|individual|mensual|anual|estandar|basico))+$/;
+
+/**
+ * El servicio que un nombre completo dice, con su nombre corto o mal escrito
+ * (ADR 291): "Win+" es Win+ Fútbol y "prime", Prime Video. "Netflix con mi
+ * hermana" dice más que el servicio: null.
+ *
+ * @param {string} nombre
+ * @param {{ fijo?: boolean }} [opciones] `fijo`: es el nombre de un gasto
+ *   fijo. Ahí "Max" es HBO Max; en un gasto suelto puede ser el perro.
+ * @returns {(typeof MARCAS)[number] | null}
+ */
+export function servicioPorNombre(nombre, { fijo = false } = {}) {
+  const n = normalizarAlias(nombre).replace(_DE_RELLENO, '').replace(_DEL_PLAN, '');
+  if (!n) return null;
+  return MARCAS.find(m => normalizarAlias(m.nombre) === n || m.aliases.includes(n) || (fijo && m.aSolas?.includes(n))) ?? null;
+}
+
+/** Los que dicen algo que el nombre de la empresa no dice: se quedan como se escribieron. */
+const _DICE_MAS = new Set(['game pass', 'gamepass', 'ps plus', 'playstation plus', 'rappipro', 'directv go', 'dgo', 'anthropic', 'openai', 'codensa', 'liberty seguros']);
+
+/**
+ * El nombre completo de lo que se escribió corto: "prime" da "Prime Video".
+ * Lo que no es solo un servicio vuelve igual.
+ *
+ * @param {string} nombre
+ * @param {{ fijo?: boolean }} [opciones] Como en `servicioPorNombre`.
+ * @returns {string}
+ */
+export function nombreDelServicio(nombre, opciones) {
+  const n = normalizarAlias(nombre);
+  if (_DICE_MAS.has(n) || _DEL_PLAN.test(n)) return nombre;
+  return servicioPorNombre(nombre, opciones)?.nombre ?? nombre;
+}
+
 /**
  * Plataformas que ofrece una categoría de gasto fijo, en el orden de sus tags
  * (`TAGS_CATEGORIA_AGENDA`) y, dentro de cada tag, en el del catálogo. Una

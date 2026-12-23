@@ -109,6 +109,12 @@ describe('marcaDePago() / marcaDeGasto()', () => {
   });
 });
 
+it('un fijo que se llama "Max" es HBO Max; un gasto o una persona, no (ADR 291)', () => {
+  expect(marcaDePago({ tipo: 'fijo', descripcion: 'Max' })?.id).toBe('hbomax');
+  expect(marcaDePago({ tipo: 'deuda-personal', descripcion: 'Max' })).toBeNull();
+  expect(marcaPorNombre('Max')).toBeNull();
+});
+
 describe('el logo por el nombre (ADR 281)', () => {
   it.each([
     ['Netflix', 'netflix'], ['Prime', 'primevideo'], ['Domicilio de Rappi', 'rappi'], ['Recarga Tigo', 'tigo'], ['Factura EPM', 'epm'],

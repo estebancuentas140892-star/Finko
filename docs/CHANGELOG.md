@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(registrar): MK.7, el servicio por su nombre corto · 2026-12-23
+
+[ADR 291](DECISIONS/291-el-servicio-por-su-nombre-corto.md), fichas [`contexto/anotar.md`](contexto/anotar.md) y [`contexto/mano.md`](contexto/mano.md). SW v1063. Sin cambio de esquema.
+
+- "Win+", "prime", "netflis" o "espotifai" quedan con el nombre completo, el logo y la categoría, al contarlo y al llenarlo a mano.
+- "Max", "Amazon", "Smart" y "Office" solo son el servicio en un pago fijo. Una compra en Amazon deja de llevar el logo de Prime Video.
+- "¿Lo pagas cada mes?" sale también con esos nombres. "Claro" solo, en un pago fijo, ya trae su categoría.
+
 ### fix(limites): Límites tiene su propio color · 2026-12-23
 
 Aplica el [ADR 285](DECISIONS/285-el-aspecto-del-telefono.md) D1 (cada portada, del color de su parte), ficha [`contexto/aspecto-telefono.md`](contexto/aspecto-telefono.md). SW v1062. Solo el teléfono.

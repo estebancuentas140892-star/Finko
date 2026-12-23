@@ -183,3 +183,19 @@ test('con algo guardado, la sección no repite el +', async ({ page }) => {
     await expect(page.locator(`#sec-${seccion} [data-action="${accion}"]:visible`)).toHaveCount(0);
   }
 });
+
+test('un servicio con su nombre corto queda completo, y se puede devolver (ADR 291)', async ({ page }) => {
+  await abrir(page);
+  await elegir(page, 'fijos');
+  await page.fill('#mano-monto', '40000');
+  await page.fill('#mano-nombre', 'Win+');
+  await page.locator('#mano-nombre').press('Enter');
+  await expect(page.locator('#mano-nombre')).toHaveValue('Win+ Fútbol');
+  await page.fill('#mano-nombre', 'Win+');
+  await page.locator('#mano-nombre').press('Enter');
+  await expect(page.locator('#mano-nombre')).toHaveValue('Win+');
+  await page.fill('#mano-nombre', 'max');
+  // Se guarda sin salir del campo: también se completa.
+  await guardar(page);
+  await expect.poll(async () => (await datos(page)).compromisos.filter(c => c.tipo === 'fijo').map(c => [c.descripcion, c.marcaId, c.categoria])).toEqual([['HBO Max', 'hbomax', 'Streaming']]);
+});

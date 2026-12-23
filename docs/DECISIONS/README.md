@@ -290,3 +290,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 288 | [En el teléfono, el + abre todos los formularios y son uno solo](288-un-solo-formulario-desde-el-mas.md) | Vigente (en el teléfono supera el 148 y sustituye partes del 275) |
 | 289 | [En el teléfono, una sección no repite lo que hace el +](289-la-seccion-no-repite-el-mas.md) | Vigente (completa el 288; retira botones del 135, 212 y 277) |
 | 290 | [En el teléfono, Límites dice cuánto queda y qué no tiene límite](290-limites-dice-cuanto-queda.md) | Vigente (en el teléfono sustituye partes del 085, 132, 179, 182, 187, 196, 203 y 215; cambia el umbral del 019) |
+| 291 | [Finko reconoce un servicio por su nombre corto](291-el-servicio-por-su-nombre-corto.md) | Vigente (amplía el 025 y el 281) |

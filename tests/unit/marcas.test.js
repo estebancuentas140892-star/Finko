@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { normalizarAlias, resolverMarca, tejaMarca, marcasDeCategoriaAgenda, marcaPorId, marcaEnCategoriaAgenda } from '../../modules/infra/marcas.js';
+import { normalizarAlias, resolverMarca, tejaMarca, marcasDeCategoriaAgenda, marcaPorId, marcaEnCategoriaAgenda, nombreDelServicio, servicioPorNombre } from '../../modules/infra/marcas.js';
 import { MARCAS, BANCOS_CO } from '../../modules/core/constants.js';
 
 /**
@@ -371,5 +371,38 @@ describe('GAS.17: las iniciales de las marcas con contraste AA', () => {
       .map(m => `${m.id}: ${m.texto} sobre ${m.color} = ${contraste(m.color, m.texto).toFixed(2)}`)
       .filter((_, i) => contraste(conIniciales[i].color, conIniciales[i].texto) < 4.5);
     expect(bajas).toEqual([]);
+  });
+});
+
+
+// ── ADR 291: el servicio por su nombre corto ─────────────────────
+
+describe('un servicio por su nombre corto o mal escrito (ADR 291)', () => {
+  it.each([
+    ['Win+', 'Win+ Fútbol'], ['win más', 'Win+ Fútbol'], ['win sport', 'Win+ Fútbol'], ['prime', 'Prime Video'], ['disney', 'Disney+'],
+    ['hbo', 'HBO Max'], ['netflis', 'Netflix'], ['espotifai', 'Spotify'], ['yutú', 'YouTube'], ['gpt', 'ChatGPT'], ['epm', 'EPM'],
+  ])('%s es %s', (corto, nombre) => {
+    expect(nombreDelServicio(corto)).toBe(nombre);
+    expect(resolverMarca(corto)?.nombre).toBe(nombre);
+  });
+
+  it('lo que también es otra cosa solo cuenta como nombre de un fijo', () => {
+    for (const [corto, id] of [['Max', 'hbomax'], ['Amazon', 'primevideo'], ['Smart', 'smartfit'], ['Office', 'microsoft365']]) {
+      expect(nombreDelServicio(corto), corto).toBe(corto);
+      expect(resolverMarca(corto), corto).toBeNull();
+      expect(servicioPorNombre(corto, { fijo: true })?.id, corto).toBe(id);
+    }
+    expect(servicioPorNombre('Suscripción de Max', { fijo: true })?.id).toBe('hbomax');
+    expect(servicioPorNombre('Paseador de Max', { fijo: true })).toBeNull();
+  });
+
+  it.each(['Netflix con mi hermana', 'Netflix y Spotify', 'Netflix familiar', 'Game Pass', 'Prima', 'Carne prime', 'Windows', 'Almuerzo', ''])('"%s" se queda como se escribió', (nombre) => {
+    expect(nombreDelServicio(nombre)).toBe(nombre);
+  });
+
+  it('un nombre corto no es de dos empresas', () => {
+    const todos = MARCAS.flatMap(m => [...m.aliases, ...(m.aSolas ?? [])]);
+    expect(todos.filter((a, i) => todos.indexOf(a) !== i)).toEqual([]);
+    expect(todos.filter(a => normalizarAlias(a) !== a)).toEqual([]);
   });
 });
