@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(registrar): MANO.1b, las secciones no repiten el + · 2026-12-23
+
+[ADR 289](DECISIONS/289-la-seccion-no-repite-el-mas.md), ficha [`contexto/mano.md`](contexto/mano.md). SW v1058. Solo el teléfono.
+
+- Salen los "Agregar" de Fijos, Metas, Reservas, Inversión, Me deben y los ingresos de una vez.
+- Vacías, Metas, Reservas, Inversión y Me deben conservan su botón, que abre el mismo +.
+- Se quedan los que hacen algo que el + todavía no hace: deudas, límites, cuentas, ingreso fijo y empezar el fondo (MANO.2).
+
 ### feat(registrar): MANO.1, el + llena todos los formularios · 2026-12-23
 
 [ADR 288](DECISIONS/288-un-solo-formulario-desde-el-mas.md), ficha [`contexto/mano.md`](contexto/mano.md). SW v1057. Solo el teléfono. Cierra DEU.4.

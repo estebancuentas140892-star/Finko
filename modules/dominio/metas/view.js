@@ -120,7 +120,7 @@ export function metasEnTelefono() {
  * identidad, el aviso del fondo y los grupos en frase. "Con plazo" abre con
  * la meta más cercana en grande (`htmlSiguienteMeta`) y sigue con las demás
  * en filas; "Sin plazo" ofrece ponerles fecha; "Cumplidas" dice cuándo se
- * lograron. Al final, "Nueva meta". La pista "Toca + para aportar" sale: el
+ * lograron. Una nueva se agrega con el + (ADR 288). La pista "Toca + para aportar" sale: el
  * botón de la siguiente meta ya lo dice.
  */
 function _listaTelefono({ conPlazo, sinPlazo, cumplidas, hayActivas, frecuenciaIngresos, oculto }) {
@@ -142,8 +142,7 @@ function _listaTelefono({ conPlazo, sinPlazo, cumplidas, hayActivas, frecuenciaI
   return `
     ${hayActivas ? _renderFranjaMetas(oculto, true) : ''}
     ${hayActivas ? _lineaFondo() : ''}
-    ${grupos}
-    <div class="bolsa-lista metas-nueva"><button type="button" class="metas-nueva__btn" data-action="nueva-meta">${icon('plus')}Nueva meta</button></div>`;
+    ${grupos}`;
 }
 
 /**
@@ -431,7 +430,7 @@ function _vacioTelefono() {
     pose: 'catalejo',
     titulo: 'Ponle fecha a lo que quieres lograr',
     linea: 'Un viaje, un computador: Finko te dice cuánto apartar y cuándo llegas.',
-    primaria: { texto: 'Crear mi primera meta', accion: 'nueva-meta' },
+    primaria: { texto: 'Crear mi primera meta', accion: 'registrar-segun-seccion' },
     puentes: [htmlPuente({
       lugar: 'apartados', pregunta: '¿Algo que compras de vez en cuando, como el aseo personal?', destino: 'Va en Ahorro › Reservas',
     })],

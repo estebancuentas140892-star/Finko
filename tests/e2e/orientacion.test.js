@@ -234,7 +234,7 @@ test.describe('los vacíos de Ahorro en el teléfono (ORI.1b, ADR 215 D1, D4 y D
     await expect(page.locator('#sec-metas.active')).toBeVisible({ timeout: 10_000 });
     const v = page.locator('#sec-metas .vacio-corto');
     await expect(v.locator('.vacio-corto__titulo')).toHaveText('Ponle fecha a lo que quieres lograr');
-    await expect(v.locator('.vacio-corto__primaria')).toHaveAttribute('data-action', 'nueva-meta');
+    await expect(v.locator('.vacio-corto__primaria')).toHaveAttribute('data-action', 'registrar-segun-seccion');
     await expect(v.locator('a.puente')).toHaveAttribute('href', '#apartados');
     await expect(page.locator('#sec-metas .metas-fondo')).toHaveCount(0);
   });
@@ -246,7 +246,7 @@ test.describe('los vacíos de Ahorro en el teléfono (ORI.1b, ADR 215 D1, D4 y D
     const v = page.locator('#sec-inversion .vacio-corto');
     await expect(v.locator('.vacio-corto__linea')).toHaveText('Antes de invertir, conviene tener tu fondo de emergencia completo.');
     await expect(v.locator('.vacio-corto__primaria')).toHaveAttribute('href', '#fondo');
-    await expect(v.locator('.vacio-corto__secundaria')).toHaveAttribute('data-action', 'inversion-nueva');
+    await expect(v.locator('.vacio-corto__secundaria')).toHaveAttribute('data-action', 'registrar-segun-seccion');
     await expect(v.locator('.vacio-corto__secundaria')).toBeVisible();
   });
 

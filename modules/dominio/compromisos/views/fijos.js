@@ -218,8 +218,6 @@ const _yaTermino = c => _renglon({
 
 const _lista = (filas, clase = 'fijo-renglones') => `<ul class="${clase}" role="list">${filas.join('')}</ul>`;
 
-const _AGREGAR = `<button type="button" class="dia-enlace dia-enlace--fin fijo-agregar" data-action="fijo-agregar" aria-haspopup="dialog">${icon('plus')}<span>Agregar un pago fijo</span></button>`;
-
 function _vacio() {
   return `
     <p class="dia-vacio fijo-vacio">Anota una sola vez lo que pagas cada mes. Finko te lo recuerda antes de cada fecha.</p>
@@ -279,7 +277,6 @@ export function htmlAbajoFijos(m = fijosDelBloque()) {
   if (m.noTocan.length) partes.push(_seccion(`${_titulo(m.momento === 'ahora' ? 'Este mes no tocan' : `En ${mes} no tocan`)}<p class="fijo-nada">No se suman en ${mes}.</p>${_lista(m.noTocan.map(_noToca))}`));
   if (m.pausados.length) partes.push(_seccion(_titulo('En pausa') + _lista(m.pausados.map(_enPausa))));
   if (m.terminados.length) partes.push(_seccion(_titulo('Ya terminaron') + _lista(m.terminados.map(_yaTermino))));
-  if (m.momento !== 'antes') partes.push(_AGREGAR);
   return `<div class="fijo-partes" data-parte="fijos">${partes.join('')}</div>`;
 }
 

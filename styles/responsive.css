@@ -296,10 +296,9 @@
      mide 36px desde este mismo archivo. */
   .fondo-card__secundaria { min-height: 44px; }
 
-  /* DIS.17, mismo motivo de capa: "Registrar otra inversión" baja a secundaria
-     cuando la tarjeta del momento ofrece primero ir al Fondo de emergencia, y
-     como `.btn-sm` mediría 36px. */
-  .inversion-momento__secundaria { min-height: 44px; }
+  /* ADR 288: en el teléfono, otra inversión se anota con el +. */
+  .inversion-momento__secundaria,
+  .inversion-momento__acciones--registrar { display: none; }
 
   /* DIS.7 (hallazgo L7, regla R4): el "+ Límite" de la tarjeta de Estilo de
      vida medía 36px y es el único control de creación que queda dentro de la

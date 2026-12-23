@@ -45,6 +45,7 @@ Las tarjetas del tablero, **en orden de valor** desde la poda del 2026-11-13 ([A
 | MEJ | Nueva etapa de mejoras: MEJ.6 a MEJ.8 (pedido del 2026-12-17) | Transversal | alta | nada |
 | LEC | Lector de recibos y documentos: LEC.6b (pedido del 2026-12-17) | Transversal | alta | LEC.6b: tiempos en teléfono e informe final |
 | LIM.1 | Borrar el Inicio de Avanzado (`ui/inicio-avanzado.js`), la hamaca, la oferta de salario y las deudas de antes que quedaron sin entrada | Inicio, Deudas | baja | confirmación |
+| MANO.2 | Lo que falta en el + para quitar los últimos "Agregar" ([ADR 289](DECISIONS/289-la-seccion-no-repite-el-mas.md) D3) | Deudas, Límites, Mis cuentas, Fondo | media | dibujo de los datos nuevos |
 | NIV | Niveles de experiencia: NIV.2d a NIV.5 (reparto en pesos, Avanzado, evolución del patrimonio, sugerir avanzar) | Transversal | alta | nada |
 | ORI.2 | Los dibujos nuevos de Tino (faltan cinco SVG de once; mientras, interinas) | Transversal | media | SVG de Esteban |
 | REV.3b | La app instalada tiene tus datos y la versión publicada (absorbe REV.5) | Transversal | alta | una prueba en un iPhone real y los datos del teléfono de Esteban |
@@ -89,7 +90,7 @@ Cuatro tarjetas: **GAS.15**, las pantallas del lienzo "Gastos · Rediseño integ
 
 ### Por pagar (dominio `compromisos`)
 
-Sin tarjetas abiertas: [`board/deudas.md`](board/deudas.md)
+MANO.2: [`board/deudas.md`](board/deudas.md)
 
 ### Configuración (dominio `config`)
 

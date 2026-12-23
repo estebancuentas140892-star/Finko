@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-23. Última tarea cerrada: el + llena todo (MANO.1).
+> Revisado: 2026-12-23. Última tarea cerrada: las secciones no repiten el + (MANO.1b).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -14,7 +14,7 @@
 | Métrica | Valor |
 |---|---|
 | Tests unitarios + integración | 8282/8282 (2026-12-23) |
-| Tests E2E | 1.078 pasan, 60 fallan (2026-12-23), también en `main` antes de ASP.1: buscan pasos o textos que ya cambiaron (`ahorro-tarjeta-viva`, `captura-guiada`, `a11y-gastos`, `teclado-*`). `nube` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests E2E | 1.083 pasan, 60 fallan (2026-12-23), también en `main` antes de ASP.1: buscan pasos o textos que ya cambiaron (`ahorro-tarjeta-viva`, `captura-guiada`, `a11y-gastos`, `teclado-*`). `nube` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Las secciones no repiten el + - 2026-12-23**
+Salen los "Agregar" que el + ya cubre ([ADR 289](DECISIONS/289-la-seccion-no-repite-el-mas.md)). SW v1058.
 
 **El + llena todos los formularios - 2026-12-23**
 Uno solo para todo, que cambia de tipo sin perder nada ([ADR 288](DECISIONS/288-un-solo-formulario-desde-el-mas.md)). SW v1057.
@@ -36,9 +39,6 @@ Un consejo a la vez en Inicio, con su porqué ([ADR 286](DECISIONS/286-finko-te-
 
 **El aspecto nuevo del teléfono - 2026-12-23**
 Portada de color, hoja clara y botones redondos ([ADR 285](DECISIONS/285-el-aspecto-del-telefono.md)). SW v1055.
-
-**"Por resolver" en Inicio - 2026-12-22**
-Los avisos se juntan en una lista y salen de las secciones ([ADR 284](DECISIONS/284-los-avisos-viven-en-inicio.md)). SW v1054.
 
 ---
 

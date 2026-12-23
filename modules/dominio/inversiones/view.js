@@ -155,7 +155,7 @@ function _vacioTelefono() {
   const fondo = S.ahorro?.fondoEmergencia;
   const faltaFondo = fondo?.activo !== true;
   const completo = fondo?.completado === true;
-  const registrar = { texto: 'Registrar una inversión', accion: 'inversion-nueva' };
+  const registrar = { texto: 'Registrar una inversión', accion: 'registrar-segun-seccion' };
   return htmlVacioCorto({
     lugar: 'inversion',
     pose: 'sembrar',
@@ -394,7 +394,7 @@ function _renderAcciones(momento) {
   }
 
   return `
-      <div class="inversion-momento__acciones">
+      <div class="inversion-momento__acciones inversion-momento__acciones--registrar">
         <button class="inversion-momento__principal" type="button" data-action="inversion-nueva">
           ${_esc(momento.accion)}
         </button>

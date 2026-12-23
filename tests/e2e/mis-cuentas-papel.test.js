@@ -494,9 +494,7 @@ test.describe('MCD.1f - la vista de Me deben (ADR 210 D8 y D9)', () => {
     await expect(marta.locator('.medeben-fila__etiqueta')).toHaveText('Solo seguimiento');
     await expect(page.locator('.medeben-fila--pagado .medeben-fila__linea')).toHaveText('$150.000 · te pagó todo');
 
-    await page.locator('.medeben-mas').click();
-    await expect(page.locator('#modal-personal[data-open]')).toHaveCount(1);
-    await page.keyboard.press('Escape');
+    await expect(page.locator('#sec-personales [data-action="nuevo-personal"]:visible')).toHaveCount(0);
     await page.locator('.medeben-puente').click();
     await expect(page).toHaveURL(/#deudas$/);
   });
@@ -507,7 +505,7 @@ test.describe('MCD.1f - la vista de Me deben (ADR 210 D8 y D9)', () => {
     const sec = page.locator('#sec-personales');
     await expect(sec.locator('.medeben-vacio__t')).toHaveText('Nadie te debe dinero', { timeout: 10_000 });
     await expect(sec.locator('.section__header [data-action="nuevo-personal"]')).toBeHidden();
-    await expect(sec.locator('[data-action="nuevo-personal"]:visible')).toHaveCount(1);
+    await expect(sec.locator('[data-action="registrar-segun-seccion"]:visible')).toHaveCount(1);
     await expect(sec.locator('.medeben-vacio .medeben-puente')).toBeVisible();
   });
 });
@@ -525,7 +523,7 @@ test.describe('MCD.1f - Me deben a 320 px con la letra al 130 % (ADR 210 D13)', 
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
     const cortados = await page.evaluate(() => [...document.querySelectorAll(
       '.medeben-total__cifra, .medeben-total__chip, .medeben-total__quienes, .medeben-fila__nombre, .medeben-fila__linea, '
-      + '.medeben-fila__etiqueta, .medeben-fila__pago-t, .medeben-grupo__titulo, .medeben-grupo__suma, .medeben-mas, .medeben-puente__t',
+      + '.medeben-fila__etiqueta, .medeben-fila__pago-t, .medeben-grupo__titulo, .medeben-grupo__suma, .medeben-puente__t',
     )].filter(e => e.getBoundingClientRect().width > 0)
       .filter(e => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().right > 320)
       .map(e => e.textContent.trim()));

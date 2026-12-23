@@ -3236,7 +3236,9 @@ body:not(.light-theme) .cov__fill {
   }
   #ingresos-altas .ingresos-altas__fuente { min-height: 48px; }
   /* ADR 282: en el teléfono, contarlo es del botón Registrar. */
-  :is(#ingresos-altas, .ingresos-vacio) [data-action="dictar-abrir"] { display: none; }
+  :is(#ingresos-altas, .ingresos-vacio) [data-action="dictar-abrir"],
+  #ingresos-altas [data-action="nuevo-ingreso-puntual"],
+  .ingresos-altas__suelto { display: none; }
   .ingresos-altas__nota { grid-column: 1 / -1; }
 
   /* D3: la tarjeta de reparto, con el aire de las demás. */
@@ -9305,24 +9307,7 @@ label.config-accion { cursor: pointer; }
   .medeben-fila__chev { display: grid; flex: none; align-self: center; place-items: center; color: var(--fk-text-muted); }
   .medeben-fila__chev .icon { width: 18px; height: 18px; }
 
-  /* La lista cierra con "+ Registrar un préstamo"; al final, el puente. */
-  .medeben-mas {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--fk-space-2);
-    width: 100%;
-    min-height: 52px;
-    margin-top: 12px;
-    border: 1px solid var(--fk-border-subtle);
-    border-radius: var(--fk-radius-xl);
-    background: var(--fk-bg-surface);
-    color: var(--fk-dom-personales-text);
-    font: inherit;
-    font-weight: var(--fk-font-semibold);
-    cursor: pointer;
-  }
-  .medeben-mas .icon { width: 18px; height: 18px; }
+  /* Al final, el puente. */
   .medeben-puente {
     display: flex;
     align-items: center;
@@ -10732,24 +10717,6 @@ label.config-accion { cursor: pointer; }
     #lista-metas .meta-linea__teja { width: 44px; height: 44px; padding: 6px; border-radius: 14px; }
   }
   .nw { white-space: nowrap; }
-
-  /* "Nueva meta" al final, en su tarjeta. */
-  .metas-nueva__btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: 100%;
-    min-height: 56px;
-    padding: 0;
-    border: 0;
-    background: none;
-    font: inherit;
-    font-weight: var(--fk-font-semibold);
-    color: var(--fk-success-text);
-    cursor: pointer;
-  }
-  .metas-nueva__btn .icon { --fk-icon-size: 20px; }
 }
 
 /* ════════════════════════════════════════════════════════════

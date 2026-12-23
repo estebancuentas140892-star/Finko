@@ -27,6 +27,8 @@ const PUERTAS = {
   'gasto-elegir-forma': () => ({ tipo: 'gasto' }),
   // Deudas sigue con su propia hoja para contar.
   'dictar-abrir': el => (el?.dataset?.contexto === 'ingreso' ? { tipo: 'ingreso' } : null),
+  // Sin ingresos todavía, "¿Te entró dinero una sola vez?" lleva a lo mismo que el +.
+  'nuevo-ingreso-puntual': el => (el?.closest?.('.ingresos-vacio') ? { tipo: 'ingreso' } : null),
   'escanear-abrir': () => ({ tipo: 'gasto', hoja: 'archivo' }),
   'mensaje-abrir': () => ({ pegar: true }),
   'mensaje-compartido': el => ({ mensaje: el?.dataset?.texto ?? '' }),

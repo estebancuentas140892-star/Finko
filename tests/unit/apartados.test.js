@@ -1815,7 +1815,7 @@ describe('renderListaApartados() en el teléfono (ADR 133 D4)', () => {
     expect(document.querySelector('.bolsa-grupo__sub').textContent).toBe('Ponles fecha y Finko calcula cuánto separar');
   });
 
-  it('AHO.1g (ADR 212 D10): la pista de la rayita va al pie, y al final "Nueva reserva"', () => {
+  it('AHO.1g (ADR 212 D10): la pista de la rayita va al pie; una nueva es del + (ADR 288)', () => {
     renderListaApartados();
     const lista = document.getElementById('lista-apartados');
     const pista = lista.querySelector('.bolsa-pista--pie');
@@ -1823,8 +1823,7 @@ describe('renderListaApartados() en el teléfono (ADR 133 D4)', () => {
     const grupos = [...lista.querySelectorAll('.bolsa-grupo')];
     const hijos = [...lista.children];
     expect(hijos.indexOf(pista)).toBeGreaterThan(hijos.indexOf(grupos.at(-1).closest('#lista-apartados > *')));
-    const nueva = lista.lastElementChild.querySelector('[data-action="nuevo-apartado"]');
-    expect(nueva.textContent).toBe('Nueva reserva');
+    expect(lista.querySelector('[data-action="nuevo-apartado"]')).toBeNull();
   });
 
   it('cada fila abre su hoja; el círculo aporta o, si está lista, la marca como usada', () => {

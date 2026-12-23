@@ -515,8 +515,8 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect(sec.locator('.medeben-vacio__t')).toHaveText('Nadie te debe dinero', { timeout: 10_000 });
     await expect(sec.locator('.banner-proposito')).toBeHidden();
     await expect(sec.locator('.empty-state__title')).toBeHidden();
-    await expect(sec.locator('[data-action="nuevo-personal"]:visible')).toHaveCount(1);
-    await expect(sec.locator('.medeben-vacio [data-action="nuevo-personal"]')).toHaveText('Registrar un préstamo');
+    await expect(sec.locator('[data-action="registrar-segun-seccion"]:visible')).toHaveCount(1);
+    await expect(sec.locator('.medeben-vacio [data-action="registrar-segun-seccion"]')).toHaveText('Registrar un préstamo');
     await expect(sec.locator('.medeben-vacio .medeben-puente')).toBeVisible();
   });
 
@@ -1347,13 +1347,12 @@ test.describe('MV2.30 - Metas en el teléfono (ADR 133 D5)', () => {
     await page.keyboard.press('Escape');
     await expect(page.locator('#modal-abono-meta[data-open], #modal-aporte-meta[data-open]')).toHaveCount(0);
 
-    // El botón de la grande aporta; "Nueva meta" al final abre el formulario.
+    // El botón de la grande aporta; una nueva es del + (ADR 288).
     await page.locator('.meta-sig[data-id="m1"] .meta-sig__aportar').click();
     await expect(page.locator('#modal-abono-meta[data-open], #modal-aporte-meta[data-open]')).toHaveCount(1);
     await page.keyboard.press('Escape');
     await expect(page.locator('#modal-abono-meta[data-open], #modal-aporte-meta[data-open]')).toHaveCount(0);
-    await page.locator('.metas-nueva__btn').click();
-    await expect(page.locator('#modal-meta[data-open]')).toHaveCount(1);
+    await expect(page.locator('#sec-metas [data-action="nueva-meta"]:visible')).toHaveCount(0);
   });
 });
 
@@ -1636,7 +1635,7 @@ test.describe('MV2.30 - Mis cuentas en el teléfono (ADR 135 D1 a D3)', () => {
     // MCD.1a: en la fila, la línea corta; la larga sigue en la hoja.
     await expect(page.locator('#lista-ingresos .list-item__subtitle')).toHaveText(/Llega el 1$/);
     await expect(page.locator('#ingresos-nudge-proximo')).toBeHidden();
-    await expect(page.locator('#ingresos-altas [data-action="nuevo-ingreso-puntual"]')).toHaveText('De una vez');
+    await expect(page.locator('#ingresos-altas button:visible')).toHaveText(['Ingreso fijo']);
 
     // MCD.1a: "Reparte" se compacta en una fila; los grupos, en escritorio.
     const reparte = page.locator('.distribuir-card');
