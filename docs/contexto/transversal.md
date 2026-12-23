@@ -224,7 +224,7 @@
 
 - **Objetivo**          : que una versión nueva llegue sin desinstalar la app ni borrar la caché, y sin perder datos. UPD.1 sumó el aviso con botón (solo cuando la recarga automática no era segura) y el resumen de novedades. UPD.3 ([ADR 097](../DECISIONS/097-version-nueva-con-boton.md)) quita la recarga silenciosa: el aviso sale siempre, y Ajustes busca a pedido y repara.
 - **Estado actual**     : **cerrada (2026-10-28, UPD.3)**. `sw-register.js` nunca recarga; avisa. "Acerca de" muestra el número instalado de `CACHE_NAME`.
-- **Verificado contra** : commit de PERF.18 (2026-12-23).
+- **Verificado contra** : commit de PERF.19 (2026-12-23).
 
 **Dónde vive**
 
@@ -245,9 +245,9 @@
 
 **Riesgos**:
 
-- **El ciclo real del SW no tiene E2E**: `sw-register.js` no registra en localhost. Se verifica a mano sirviendo la app en un host `*.localhost` (ej. `finko-sim.localhost`), que la app trata como producción y el navegador como contexto seguro, y subiendo `CACHE_NAME` en la copia servida para simular una publicación. Lo automatizado: `actualizacion.js` y `sw-aviso.js` con dobles, y `sw-precache.test.js` lee `sw-register.js` como texto (sin `location.reload()`, las dos señales, la guarda de primera instalación).
+- **El SW solo corre en un host `*.localhost`**, no en `localhost`: ahí lo prueba `tests/e2e/publicado.test.js`, con `dist/` y dos versiones. Los botones de Ajustes se prueban con dobles.
+- **Al activarse no se borra el caché anterior** (ADR 294 D3): `caches.match()` solo empieza por él. El SW busca con `_guardado()`.
 - **`NOVEDADES_POR_VERSION` depende de disciplina manual** y su copy es decisión de producto.
-- **HTML nuevo con JS anterior en memoria** (iPhone, 2026-11-16): un `data-action` nuevo no hace nada. Causa sin probar; se sale cerrando la app.
 
 **Cambios pendientes**: ninguno.
 
@@ -258,6 +258,7 @@
 - 2026-11-16 UPD.4: `.js` y `.css` con `max-age=0` en `vercel.json`.
 - 2026-12-19 PERF.17: el precache de `install` revalida (`cache: 'no-cache'`) en vez de bajar todo (`reload`): lo que no cambió vuelve como 304.
 - 2026-12-23 PERF.18: `huellas.js`: lo que no cambió se copia del caché anterior, y el registro espera a `load`.
+- 2026-12-23 PERF.19: `dist/` con un archivo de código y uno de estilos, con huella en el nombre; el caché anterior se queda una versión.
 
 ---
 

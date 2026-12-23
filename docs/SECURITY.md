@@ -1,6 +1,6 @@
 # SECURITY - Finko Claude
 
-> Revisado: 2026-12-17.
+> Revisado: 2026-12-23.
 
 > Política de seguridad, modelo de amenaza y prácticas recomendadas para el proyecto.
 
@@ -19,7 +19,7 @@ Desde el [ADR 096](DECISIONS/096-finko-en-la-nube-con-supabase.md) Finko tiene d
 | Datos del usuario | Solo `localStorage` | `localStorage` (la copia que manda) y una copia en la nube |
 | Recursos externos | Cero: sin CDNs, fonts remotas ni analytics | Igual, más `connect-src` al dominio del proyecto |
 
-**Vector de siempre:** el supply chain de las dependencias de desarrollo (Vitest, Playwright, ESLint), que corren en la máquina del developer y en CI con sus permisos. **Vectores nuevos con cuenta:** reglas RLS mal escritas (la fuga más común en Supabase), robo de sesión por XSS, toma de cuenta, código de vinculación del niño adivinado y dispositivo perdido con la sesión abierta. Sus reglas: sección 8.
+**Vector de siempre:** el supply chain de las dependencias de desarrollo (Vitest, Playwright, ESLint), que corren en la máquina del developer. esbuild además escribe lo que se publica (ADR 294): versión fija, y subirla se revisa como un cambio de la app. **Vectores nuevos con cuenta:** reglas RLS mal escritas (la fuga más común en Supabase), robo de sesión por XSS, toma de cuenta, código de vinculación del niño adivinado y dispositivo perdido con la sesión abierta. Sus reglas: sección 8.
 
 ---
 

@@ -1,4 +1,6 @@
 {
+  "buildCommand": "node scripts/publicar.js",
+  "outputDirectory": "dist",
   "headers": [
     {
       "source": "/(.*)\\.js",

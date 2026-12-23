@@ -66,6 +66,7 @@ pnpm run format
 
 # Servidor local (los ES6 modules no cargan abriendo index.html directo)
 pnpm run serve               # http://localhost:8080
+pnpm run publicado           # lo mismo que recibe el teléfono (dist/, ADR 294)
 
 # Harness de rendimiento (comparar contra scripts/perf/BASELINE.md)
 pnpm perf

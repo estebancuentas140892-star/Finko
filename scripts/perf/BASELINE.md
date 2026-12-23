@@ -443,3 +443,21 @@ Del hilo principal (traza, sin SW): estilo y layout ~380 ms, módulos (`v8.evalu
 Abrir mientras el SW se activa espera a que termine (4,2 s contra 2,7): por eso el traspaso lee el caché nuevo una vez y no archivo por archivo.
 
 **Lo que esto no arregla:** abrir la app instalada cuesta unos 3 s en ese teléfono, haya versión nueva o no. Son los ~330 archivos leídos uno por uno: con los mismos módulos en un solo archivo baja a 1,1 s. Precargar todos (`modulepreload`) baja a 2,7 pero pinta más tarde (1,1 a 2,5 s), y quitar comentarios baja a 2,7.
+
+---
+
+## PERF.19 (2026-12-23): abrir la app instalada
+
+**Por qué.** Lo que PERF.18 dejó dicho: abrir costaba unos 3 s, con o sin versión nueva ([ADR 294](../../docs/DECISIONS/294-los-archivos-se-juntan-al-publicar.md)).
+
+**Cómo se midió.** Igual que PERF.18, con la app ya instalada y el navegador recién abierto en cada ronda (5 rondas, medianas).
+
+| Abrir la app (ms) | suelta | junta |
+|---|---|---|
+| archivos leídos | 250 | 13 |
+| primer texto en pantalla | 712 | 520 |
+| lista para usar (DCL) | 3.509 | 1.118 |
+
+**Cuánto comprimir** (lista para usar, otra corrida): tal cual, 1.314; sin comentarios ni espacios, 1.190; con nombres cortos además, 1.201. Los nombres cortos no abren antes y vuelven ilegible un error, así que no se usan.
+
+**En producción** (SW v1065): 931 KB el código y 194 KB los estilos, como los comprime Vercel. Abre sin red después de la primera visita.

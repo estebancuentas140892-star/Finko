@@ -62,7 +62,7 @@ describe('versionInstalada()', () => {
     await expect(versionInstalada(cachesCon(['finko-v616']))).resolves.toBe(616);
   });
 
-  it('con dos caches a la vez (traspaso de activate) gana el mayor', async () => {
+  it('con dos caches a la vez (la versión anterior se queda) gana el mayor', async () => {
     await expect(versionInstalada(cachesCon(['finko-v616', 'finko-v617']))).resolves.toBe(617);
   });
 
