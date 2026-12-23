@@ -60,33 +60,40 @@ if ('serviceWorker' in navigator) {
       document.dispatchEvent(new CustomEvent('sw:actualizacion-lista'));
     });
 
-    // updateViaCache: 'none' obliga al navegador a pedir service-worker.js a la
-    // red y no al HTTP cache. La cabecera `no-store` ya lo pide (vercel.json),
-    // pero en movil el HTTP cache es mas agresivo y esto no depende del server.
-    navigator.serviceWorker
-      .register('./service-worker.js', { updateViaCache: 'none' })
-      .then(function (reg) {
-        // Chequear si hay una versión nueva del SW al arrancar. Sin esto el
-        // navegador puede demorar hasta 24h en re-fetchear el SW.
-        reg.update().catch(function () { /* offline o sin red: ignorar */ });
-
-        // Y chequear también al volver a la app. Esto es lo que arregla el
-        // móvil: una PWA instalada casi nunca "navega". El usuario la manda al
-        // fondo y la vuelve a traer, y sin navegación el navegador no vuelve a
-        // pedir service-worker.js, así que no descubre la versión nueva ni en
-        // días. En escritorio un F5 basta; en el teléfono, volver a la app es
-        // el equivalente y es el momento correcto de mirar.
-        let _ultimoChequeo = Date.now();
-        document.addEventListener('visibilitychange', function () {
-          if (document.visibilityState !== 'visible') return;
-          // Cambiar de app rápido varias veces no debe disparar N chequeos.
-          if (Date.now() - _ultimoChequeo < CHEQUEO_MIN_MS) return;
-          _ultimoChequeo = Date.now();
+    // PERF.18: el registro espera a que la app termine de abrir. Este script
+    // corre antes que los módulos, así que registrar acá ponía a bajar la
+    // versión nueva justo mientras el teléfono leía la que iba a mostrar.
+    const _registrar = function () {
+      // updateViaCache: 'none' obliga al navegador a pedir service-worker.js a la
+      // red y no al HTTP cache. La cabecera `no-store` ya lo pide (vercel.json),
+      // pero en movil el HTTP cache es mas agresivo y esto no depende del server.
+      navigator.serviceWorker
+        .register('./service-worker.js', { updateViaCache: 'none' })
+        .then(function (reg) {
+          // Chequear si hay una versión nueva del SW al arrancar. Sin esto el
+          // navegador puede demorar hasta 24h en re-fetchear el SW.
           reg.update().catch(function () { /* offline o sin red: ignorar */ });
+
+          // Y chequear también al volver a la app. Esto es lo que arregla el
+          // móvil: una PWA instalada casi nunca "navega". El usuario la manda al
+          // fondo y la vuelve a traer, y sin navegación el navegador no vuelve a
+          // pedir service-worker.js, así que no descubre la versión nueva ni en
+          // días. En escritorio un F5 basta; en el teléfono, volver a la app es
+          // el equivalente y es el momento correcto de mirar.
+          let _ultimoChequeo = Date.now();
+          document.addEventListener('visibilitychange', function () {
+            if (document.visibilityState !== 'visible') return;
+            // Cambiar de app rápido varias veces no debe disparar N chequeos.
+            if (Date.now() - _ultimoChequeo < CHEQUEO_MIN_MS) return;
+            _ultimoChequeo = Date.now();
+            reg.update().catch(function () { /* offline o sin red: ignorar */ });
+          });
+        })
+        .catch(function (err) {
+          console.error('[SW] Error al registrar:', err);
         });
-      })
-      .catch(function (err) {
-        console.error('[SW] Error al registrar:', err);
-      });
+    };
+    if (document.readyState === 'complete') _registrar();
+    else window.addEventListener('load', _registrar, { once: true });
   }
 }

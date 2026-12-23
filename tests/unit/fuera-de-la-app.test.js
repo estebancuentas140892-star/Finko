@@ -182,7 +182,7 @@ function cargarSW({ ventanas = [], cache = {} } = {}) {
   };
   const red = vi.fn(async () => ({ status: 200, type: 'basic', clone: () => ({}) }));
   const codigo = readFileSync(join(RAIZ, 'service-worker.js'), 'utf-8');
-  new Function('self', 'caches', 'fetch', codigo)(self, caches, red);
+  new Function('self', 'caches', 'fetch', 'importScripts', codigo)(self, caches, red, () => {});
   return { listeners, abiertas, caches, red };
 }
 

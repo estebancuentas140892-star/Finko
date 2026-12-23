@@ -3,6 +3,7 @@
  *
  * Estrategia: Cache First.
  *   install  → precachea CORE_ASSETS; OPTIONAL_ASSETS se cachean sin bloquear.
+ *              Lo que no cambió se copia del caché anterior, sin red (PERF.18).
  *   activate → elimina caches de versiones anteriores.
  *   fetch    → sirve desde cache; si no está, va a red y actualiza cache.
  *
@@ -10,7 +11,13 @@
  *     o los usuarios seguirán viendo la versión vieja.
  */
 
-const CACHE_NAME = 'finko-v1063';
+const CACHE_NAME = 'finko-v1064';
+
+// ── Qué cambió entre versiones (PERF.18) ──────────────────────────────────
+// `huellas.js` trae `self.HUELLAS`: ruta → huella del contenido. Cada caché
+// guarda la suya en HUELLAS_CLAVE, y la versión siguiente las compara.
+importScripts('./huellas.js');
+const HUELLAS_CLAVE = './__huellas';
 
 // ── El lector de documentos (ADR 228 D5) ──────────────────────────────────
 // Tesseract.js, su núcleo, el idioma, pdf.js y jsQR pesan unos 4 MB (más el
@@ -477,27 +484,19 @@ const OPTIONAL_ASSETS = [
 
 // ── INSTALL ────────────────────────────────────────────────────────────────
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(async (cache) => {
-      // Core: fallo aquí = install falla = SW no se activa (comportamiento correcto).
-      // `cache: 'no-cache'` (PERF.17) pregunta siempre al origen, así que nunca
-      // sirve una versión vieja del HTTP cache, pero con la copia que ya tiene:
-      // el archivo que no cambió vuelve como 304, sin cuerpo. Con `reload` cada
-      // versión nueva bajaba los ~330 archivos (8,5 MB) aunque cambiaran dos.
-      await cache.addAll(
-        CORE_ASSETS.map((url) => new Request(url, { cache: 'no-cache' })),
-      );
+  event.waitUntil((async () => {
+    const cache  = await caches.open(CACHE_NAME);
+    const previo = await _versionAnterior();
 
-      // Opcionales: ignorar individualmente para no bloquear el install.
-      await Promise.allSettled(
-        OPTIONAL_ASSETS.map((url) =>
-          cache.add(new Request(url, { cache: 'no-cache' })).catch(() => {
-            // Íconos pueden no existir aún; no es crítico para funcionar offline.
-          })
-        )
-      );
-    })
-  );
+    // Core: fallo aquí = install falla = SW no se activa (comportamiento correcto).
+    await Promise.all(CORE_ASSETS.map((url) => _guardar(cache, previo, url)));
+
+    // Opcionales: un ícono que falte no bloquea el install.
+    await Promise.allSettled(OPTIONAL_ASSETS.map((url) => _guardar(cache, previo, url)));
+
+    // Al final: una instalación a medias no deja huellas en las que confiar.
+    await cache.put(HUELLAS_CLAVE, new Response(JSON.stringify(self.HUELLAS)));
+  })());
 
   // skipWaiting() SÍ, y acá está el porqué (UPD.1, revisa la decisión anterior
   // de este mismo bloque, que decía lo contrario).
@@ -523,6 +522,40 @@ self.addEventListener('install', (event) => {
   // siguen en memoria.
   self.skipWaiting();
 });
+
+/**
+ * El caché de la versión anterior que terminó de instalarse, con sus huellas;
+ * `null` si no hay (instalación nueva, o versión anterior a PERF.18).
+ *
+ * @returns {Promise<{ cache: Cache, huellas: Record<string, string> } | null>}
+ */
+async function _versionAnterior() {
+  const nombres = (await caches.keys())
+    .filter((n) => n.startsWith('finko-') && n !== CACHE_NAME)
+    .reverse(); // `keys()` va en orden de creación: la más nueva primero
+  for (const nombre of nombres) {
+    const cache = await caches.open(nombre);
+    const huellas = await cache.match(HUELLAS_CLAVE);
+    if (huellas) return { cache, huellas: await huellas.json() };
+  }
+  return null;
+}
+
+/**
+ * Deja `url` en el caché nuevo: copiada del anterior si su huella es la misma,
+ * de la red si no.
+ *
+ * `cache: 'no-cache'` (PERF.17) pregunta siempre al origen, así que nunca sirve
+ * una versión vieja del HTTP cache, pero con la copia que ya tiene: si no
+ * cambió vuelve como 304, sin cuerpo.
+ */
+async function _guardar(cache, previo, url) {
+  if (previo && self.HUELLAS[url] && previo.huellas[url] === self.HUELLAS[url]) {
+    const copia = await previo.cache.match(url);
+    if (copia) return cache.put(url, copia);
+  }
+  return cache.add(new Request(url, { cache: 'no-cache' }));
+}
 
 // ── ACTIVATE ───────────────────────────────────────────────────────────────
 self.addEventListener('activate', (event) => {
@@ -580,6 +613,9 @@ async function _traspasarYPurgar() {
   if (viejos.length === 0) return _purgarLectoresViejos();
 
   const nuevo = await caches.open(CACHE_NAME);
+  // Una sola lectura de lo que ya está, no una por archivo: mientras el SW se
+  // activa, abrir la app espera (PERF.18).
+  const yaEstan = new Set((await nuevo.keys()).map((r) => r.url));
 
   for (const nombre of viejos) {
     const viejo = await caches.open(nombre);
@@ -588,7 +624,7 @@ async function _traspasarYPurgar() {
     for (const req of claves) {
       try {
         if (new URL(req.url).origin !== self.location.origin) continue;
-        if (await nuevo.match(req)) continue;      // la versión nueva ya lo trae
+        if (yaEstan.has(req.url)) continue;        // la versión nueva ya lo trae
         const res = await viejo.match(req);
         if (res && res.ok) await nuevo.put(req, res.clone());
       } catch {

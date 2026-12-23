@@ -20,7 +20,7 @@ Las cinco son obligatorias. Si alguna falla, se arregla la causa: no se commitea
 | 1 | Tests unitarios verdes | `pnpm test` | siempre que se tocó `modules/` o `tests/` |
 | 2 | Lint verde | `pnpm run lint` | siempre que se tocó `.js` |
 | 3 | Cero guion largo (U+2014, U+2013) | comando de abajo | siempre, también en tareas de solo documentación |
-| 4 | Bump del Service Worker | subir `CACHE_NAME` en `service-worker.js`, ver `OPERACION.md` runbook 3 | siempre que cambió un archivo que el SW precachea (`.js`, `.css`, `index.html`, `docs/legal/*.md`) |
+| 4 | Bump del Service Worker | subir `CACHE_NAME` en `service-worker.js` y correr `node scripts/huellas.js`, ver `OPERACION.md` runbook 3 | siempre que cambió un archivo que el SW precachea (`.js`, `.css`, `index.html`, `docs/legal/*.md`) |
 | 5 | E2E verdes si el cambio toca runtime | `pnpm run e2e:check`; si dice OBLIGATORIA, `pnpm run test:e2e` | lo decide el script, no quien cierra |
 
 Compuerta 3, en Git Bash. **Salida vacía significa que pasa:**
