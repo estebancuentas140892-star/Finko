@@ -51,14 +51,6 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 - **Fuera:** la tarjeta de crédito, el límite sugerido de Ropa y el interés "Al año", hasta que su diseño esté aprobado.
 - **Reservado:** ADR 293. Cambia el [288](DECISIONS/288-un-solo-formulario-desde-el-mas.md) D1 (el + abría lo mismo en todas partes).
 
-### Tus recordatorios en el Calendario (MEJ.6c)
-
-- **Cuenta:** Esteban, desde el 2026-12-18. [PR 118](https://github.com/estebancuentas140892-star/Finko/pull/118), en borrador.
-- **Va en:** terminado y probado sobre el archivo de calendario del [ADR 237](DECISIONS/237-recordatorios-en-el-calendario-del-telefono.md): la hoja, el Calendario, el aviso y Por resolver en Inicio (en el computador, su panel de avisos). Este bloque se borra al unir.
-- **Fuera:** unir un recordatorio con un pago (los pagos ya van al teléfono desde Ajustes) y los avisos con la app cerrada (MEJ.6b).
-- **Se espera:** que Esteban lo revise y diga si se une.
-- **Reservado:** ADR 292. SW: el siguiente a `main` al unir.
-
 ### Documentos fáciles de leer (ORD.2)
 
 - **Cuenta:** Esteban. **Detenido** desde el 2026-12-16 en el [PR 4](https://github.com/estebancuentas140892-star/Finko/pull/4).
