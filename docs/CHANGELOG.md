@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### docs(relevo): REL.1, un relevo entre las dos cuentas · 2026-12-23
+
+[`RELEVO.md`](RELEVO.md). Sin cambios en la app, sin bump del SW.
+
+- Las dos cuentas de Claude no ven los chats de la otra: el PR 21 repitió el PR 23, y un pedido a Claude Design se perdió. Ahora cada frente tiene un bloque con su cuenta, y los pedidos se guardan en [`relevo/`](relevo/) antes de pegarlos.
+- El aviso de "esto lo estoy haciendo yo" es el PR en borrador, porque se ve sin esperar a unirlo.
+- Se descartó un issue de GitHub (el repositorio es público y cualquiera puede comentarlo) y un documento aparte (Claude no lo lee solo al abrir el repositorio).
+
 ### perf(sw): PERF.18, publicar una versión no frena la app · 2026-12-23
 
 Ficha [`contexto/transversal.md`](contexto/transversal.md) (aviso de actualización), medidas en [`BASELINE.md`](../scripts/perf/BASELINE.md). SW v1064.
