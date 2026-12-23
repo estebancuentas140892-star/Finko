@@ -31,7 +31,7 @@
   body:not(.kid) #sec-gast { --portada-1: var(--fk-portada-gast-1); --portada-2: var(--fk-portada-gast-2); }
   body:not(.kid) #sec-compromisos { --portada-1: var(--fk-portada-fijos-1); --portada-2: var(--fk-portada-fijos-2); }
   body:not(.kid) #sec-compromisos[data-lente="deuda"] { --portada-1: var(--fk-portada-deudas-1); --portada-2: var(--fk-portada-deudas-2); }
-  body:not(.kid) #sec-presupuesto { --portada-1: var(--fk-portada-gast-1); --portada-2: var(--fk-portada-gast-2); }
+  body:not(.kid) #sec-presupuesto { --portada-1: var(--fk-portada-presupuesto-1); --portada-2: var(--fk-portada-presupuesto-2); }
   body:not(.kid) #sec-mas { --portada-1: var(--fk-portada-mas-1); --portada-2: var(--fk-portada-mas-2); }
 
   /* ── 2. LA PORTADA ────────────────────────────────────────────
@@ -214,7 +214,7 @@
   #sec-gast { --raya: var(--fk-raya-gast); }
   #sec-compromisos { --raya: var(--fk-raya-fijos); }
   #sec-compromisos[data-lente="deuda"] { --raya: var(--fk-raya-deudas); }
-  #sec-presupuesto { --raya: var(--fk-raya-gast); }
+  #sec-presupuesto { --raya: var(--fk-raya-presupuesto); }
   body:not(.kid) .bloque-gastos__cab { position: relative; z-index: var(--fk-z-dropdown); margin-inline: calc(-1 * var(--marco-seccion)); padding-inline: var(--marco-seccion); background: var(--portada-1); }
   body:not(.kid) .bloque-gastos__cab::before { position: absolute; right: 0; bottom: 100%; left: 0; height: 480px; background: var(--portada-1); content: ''; }
   /* "‹ Calendario": va sobre la portada, por encima del color de la cabecera. */
