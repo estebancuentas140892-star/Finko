@@ -13,7 +13,8 @@
  */
 
 import { SUBCATEGORIAS_GASTO } from '../../core/constants.js';
-import { marcaPorId, resolverMarca } from '../../infra/marcas.js';
+import { marcaDePago } from '../../infra/fila-pago.js';
+import { resolverMarca } from '../../infra/marcas.js';
 import { vencimientoDeCadaPago } from '../../infra/vencimientos.js';
 import { f as plata } from '../../infra/utils.js';
 import { claseMovimiento, descripcionMovimiento } from './logic.js';
@@ -337,14 +338,14 @@ export function prepararMovimientos(movimientos, { compromisos = [], gastos = []
       categoriaFiltro = m.categoria ?? null;
     } else if (grupo === 'fijos' && c) {
       categoriaFiltro = c.categoria ?? null;
-      const marca = marcaPorId(c.marcaId) ?? resolverMarca(c.descripcion);
+      const marca = marcaDePago(c);
       if (marca) { empresa = marca.nombre; marcaId = marca.id; }
     } else if (grupo === 'deudas' && c) {
       categoriaFiltro = c.categoria ?? null;
       const nombre = String(c.descripcion ?? '').trim() || null;
       if (c.tipo === 'deuda-personal') persona = nombre;
       else {
-        const marca = marcaPorId(c.marcaId) ?? resolverMarca(c.descripcion);
+        const marca = resolverMarca(c.descripcion);
         empresa = marca?.nombre ?? nombre;
         marcaId = marca?.id ?? null;
       }

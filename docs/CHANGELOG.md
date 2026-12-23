@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(fijos): el logo sigue al nombre corregido · 2026-12-23
+
+Ficha [`contexto/fijos-telefono.md`](contexto/fijos-telefono.md). SW v1060. Sin cambio de esquema.
+
+- Corregir el nombre de un fijo dejaba su `marcaId`: "Netflix" pasaba a "VIX" con el logo de Netflix. Ahora `cambiarFijo()` cambia los dos, y deshacer también.
+- `marcaDePago()` lee primero el nombre: los fijos ya corregidos salen con su logo sin tocarlos. Un nombre sin empresa ("Plan familiar") conserva la guardada.
+- Calendario, Movimientos, el lector y la factura con varios servicios usan esa misma función; antes cada uno repetía la regla.
+
 ### feat(inicio): INI.13, el límite en fila y dos consejos más · 2026-12-23
 
 Sigue el [ADR 286](DECISIONS/286-finko-te-aconseja-en-inicio.md) y el [287](DECISIONS/287-inicio-es-un-cartel.md), fichas [`contexto/inicio.md`](contexto/inicio.md) y [`contexto/consejos.md`](contexto/consejos.md). SW v1059. Solo el teléfono.

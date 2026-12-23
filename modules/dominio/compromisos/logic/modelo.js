@@ -9,6 +9,7 @@
 import { leerDecimal, pesosDe, esCodigoMoneda, infoMoneda, MONEDA_BASE } from '../../../infra/monedas.js';
 import { FRECUENCIAS, CATEGORIAS_AGENDA_NO_ESENCIALES, CATEGORIAS_DEUDA, CATEGORIAS_DEUDA_PERSONAL, ICONOS_CATEGORIA_PERSONALIZADA, esCategoriaAgenda } from '../../../core/constants.js';
 import { ocurrenciasEnRango, etapaDelFijo } from '../../../infra/vencimientos.js';
+import { marcaDePago } from '../../../infra/fila-pago.js';
 import { marcaEnCategoriaAgenda, marcaPorId } from '../../../infra/marcas.js';
 import { pareceTarjeta, limpiarLlave, errorFormatoLlave, esTipoLlave } from '../../../infra/llaves.js';
 
@@ -166,7 +167,7 @@ export function resumenSuscripciones(compromisos) {
   let mensual = 0;
   for (const c of activas) {
     mensual += calcularCompromisoMensual(c);
-    const clave = c.marcaId || c.id;
+    const clave = (c.marcaId && marcaDePago(c)?.id) || c.id;
     if (!porPlataforma.has(clave)) porPlataforma.set(clave, c.descripcion || c.categoria);
   }
   mensual = Math.round(mensual);
