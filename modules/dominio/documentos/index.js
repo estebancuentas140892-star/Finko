@@ -36,7 +36,7 @@ import { f, hoy } from '../../infra/utils.js';
 import { desdeMiles } from '../../infra/miles.js';
 import { S, EventBus } from '../../core/state.js';
 import { TARJETA_PREFIJO } from '../../core/constants.js';
-import { marcaPorId, resolverMarca } from '../../infra/marcas.js';
+import { marcaDePago } from '../../infra/fila-pago.js';
 import { genId, guardar, eliminar } from '../../infra/crud.js';
 import { mostrarToast } from '../../ui/toast.js';
 import { escuchar, hayVoz } from '../../ui/voz.js';
@@ -170,7 +170,7 @@ const _cuentasActivas = () => (S.cuentas ?? []).filter(c => c.activa !== false).
  */
 export const fijosPorPagar = (interp = _ultimo?.interpretacion) => destinosPagoFijo(S.compromisos, S.gastos, _mes()).map((x) => {
   const c = (S.compromisos ?? []).find(k => k.id === x.id);
-  const marca = marcaPorId(c?.marcaId) ?? resolverMarca(`${c?.descripcion ?? ''} ${c?.nota ?? ''}`);
+  const marca = marcaDePago(c);
   // ADR 257: la luz o el internet cambian cada mes; pagarlos desde su factura deja el valor nuevo.
   return { ...x, marca: marca?.id ?? null, empresa: marca?.nombre ?? '', cambia: cambiaCadaMes(c, interp) };
 });

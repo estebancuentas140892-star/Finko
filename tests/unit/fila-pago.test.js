@@ -76,6 +76,11 @@ describe('marcaDePago() / marcaDeGasto()', () => {
     expect(marcaDePago({ ...disney, descripcion: 'Plan familiar' }).id).toBe('disneyplus');
   });
 
+  it('si el nombre menciona otra empresa, gana el nombre: era Netflix y ahora es ViX', () => {
+    expect(marcaDePago({ ...netflix, descripcion: 'VIX' }).id).toBe('vix');
+    expect(marcaDePago({ ...netflix, descripcion: 'VIX', nota: 'Antes Netflix' }).id).toBe('vix');
+  });
+
   it('sin marcaId cae al nombre o la nota; sin compromiso, al nombre de la fila', () => {
     expect(marcaDePago({ id: 'x', descripcion: 'HBO Max' }).id).toBe('hbomax');
     expect(marcaDePago({ id: 'x', descripcion: 'Plan', nota: 'Prime Video' }).id).toBe('primevideo');

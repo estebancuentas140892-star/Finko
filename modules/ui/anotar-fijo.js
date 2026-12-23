@@ -12,7 +12,7 @@ import { S } from '../core/state.js';
 import { bancoAvatar } from '../infra/bancos.js';
 import { icon } from '../infra/icons.js';
 import { logoEnElNombre, marcaDePago } from '../infra/fila-pago.js';
-import { marcaPorId, resolverMarca } from '../infra/marcas.js';
+import { marcaPorId } from '../infra/marcas.js';
 import { esFijoEnOtraMoneda, textoEnMoneda } from '../infra/monedas.js';
 import { esc, f } from '../infra/utils.js';
 import { cambiarFijo, crearFijo, cuentaDelFijo, elQueCubre, fijoPorId, fondoDelPago, pagarFijo } from '../dominio/compromisos/acciones-fijo.js';
@@ -39,7 +39,7 @@ function _losQueHay(hoyISO) {
 /** Los fijos como los busca `pago-dicho.js`. */
 export const fijosPagables = hoyISO => _losQueHay(hoyISO).map(({ c, pendiente }) => ({
   id: c.id, label: nombreDelFijo(c), monto: Number(c.monto) || 0, categoria: c.categoria ?? null, pendiente,
-  marca: (marcaPorId(c.marcaId) ?? resolverMarca(`${c.descripcion ?? ''} ${c.nota ?? ''}`))?.id ?? null,
+  marca: marcaDePago(c)?.id ?? null,
 }));
 
 /** "hoy", "el viernes 18", "el 5 de diciembre": el día en que se pagó. */

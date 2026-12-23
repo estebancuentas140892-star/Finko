@@ -12,6 +12,7 @@ import { editar, eliminar, guardar } from '../../infra/crud.js';
 import { aplicarDeshacer, planDeshacer } from '../../infra/deshacer.js';
 import { cobroDelFijo, fijoEnMoneda } from '../../infra/cobro-textos.js';
 import { dineroDeInicio } from '../../infra/inicio.js';
+import { marcaEnCategoriaAgenda, resolverMarca } from '../../infra/marcas.js';
 import { cambioDelCobro, redondearEnMoneda } from '../../infra/monedas.js';
 import { anotarPagadoPorFuera, aplicarPagosCompromisos } from '../../infra/pago-compromiso.js';
 import { updSaldo } from '../../infra/render.js';
@@ -125,9 +126,15 @@ export function corregirPago(gastoId, cambios) {
   return { ...r, gastoId: conSuCobro(pagarFijo(de), de.monto).gastoId };
 }
 
-/** Cambia datos del fijo. @returns {() => void} Cómo volver atrás. */
-export function cambiarFijo(id, cambios) {
+/**
+ * Cambia datos del fijo. Si el nombre nuevo menciona otra empresa, la guardada
+ * cambia con él: de Netflix a ViX.
+ * @returns {() => void} Cómo volver atrás.
+ */
+export function cambiarFijo(id, datos) {
   const c = fijoPorId(id);
+  const marca = resolverMarca(datos.descripcion);
+  const cambios = marca ? { ...datos, marcaId: marcaEnCategoriaAgenda(marca.id, c.categoria) ? marca.id : null } : datos;
   const antes = Object.fromEntries(Object.keys(cambios).map(k => [k, c[k] ?? null]));
   editar('compromisos', id, cambios);
   updSaldo();

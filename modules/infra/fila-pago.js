@@ -27,8 +27,10 @@ export const ICONO_ESTADO_PAGO = Object.freeze({
 });
 
 /**
- * La marca (el servicio) de un pago: la guardada (`marcaId`) o la que
- * menciona su nombre o su nota. Es la regla de la teja (D2); OB.1b la expone
+ * La marca (el servicio) de un pago: la que menciona su nombre, la guardada
+ * (`marcaId`) o la de su nota. El nombre va primero porque se puede corregir:
+ * uno que pasó de Netflix a ViX es ViX. Si no menciona ninguna ("Plan
+ * familiar"), sigue la guardada. Es la regla de la teja (D2); OB.1b la expone
  * para que el servicio de un gasto (`marcaDeGasto`) se lea igual.
  *
  * @param {{ descripcion?: string, nota?: string, marcaId?: string|null } | null | undefined} compromiso
@@ -37,8 +39,7 @@ export const ICONO_ESTADO_PAGO = Object.freeze({
  */
 export function marcaDePago(compromiso, nombre = '') {
   const c = compromiso ?? {};
-  return (c.marcaId ? marcaPorId(c.marcaId) : null)
-    ?? resolverMarca(`${c.descripcion ?? nombre ?? ''} ${c.nota ?? ''}`);
+  return resolverMarca(c.descripcion ?? nombre) ?? marcaPorId(c.marcaId) ?? resolverMarca(c.nota);
 }
 
 /**
@@ -88,8 +89,7 @@ export function marcaPorNombre(nombre) {
 export const logoEnElNombre = marca => (marca ? `<span class="logo-marca" aria-hidden="true">${tejaMarca(marca)}</span>` : '');
 
 /**
- * La teja de un pago: la marca guardada (`marcaId`), la que menciona su
- * nombre o, sin marca, el ícono de su categoría sobre el tinte de Por pagar.
+ * La teja de un pago: su marca (`marcaDePago`) o, sin marca, el ícono de su categoría sobre el tinte de Por pagar.
  *
  * @param {{ descripcion?: string, nota?: string, tipo?: string, categoria?: string,
  *           icono?: string, marcaId?: string|null } | null | undefined} compromiso

@@ -4,7 +4,7 @@
  * qué ya estaba anotado. Puro.
  */
 
-import { marcaPorId, resolverMarca } from '../../../infra/marcas.js';
+import { marcaDePago } from '../../../infra/fila-pago.js';
 import { serviciosEn } from '../../../infra/servicios-publicos.js';
 import { diasEntre, pagosHechos } from './fijos-mes.js';
 
@@ -13,7 +13,7 @@ import { diasEntre, pagosHechos } from './fijos-mes.js';
 /** Un pago anotado hace menos de estos días es el de esta misma factura, no el del mes que viene. */
 const DIAS_DEL_MISMO_PAGO = 15;
 
-const _marca = c => (marcaPorId(c.marcaId) ?? resolverMarca(`${c.descripcion ?? ''} ${c.nota ?? ''}`))?.id ?? null;
+const _marca = c => marcaDePago(c)?.id ?? null;
 const _nombre = c => `${c.descripcion ?? ''} ${c.nota ?? ''}`;
 /** Los que se usan y los que quedaron dentro de otro: esos vuelven si la factura se reparte. */
 const _sirve = c => c?.tipo === 'fijo' && (c.activo !== false || Boolean(c.dentroDe));

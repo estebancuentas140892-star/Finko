@@ -134,6 +134,19 @@ test('el detalle se corrige dato por dato: la fecha, el nombre y la pausa', asyn
   await expect(page.locator('#sec-compromisos')).toContainText('En pausa');
 });
 
+test('al corregir el nombre por el de otra empresa cambia el logo, en el detalle y en la lista', async ({ page }) => {
+  const [arr, ...demas] = ESTADO.compromisos;
+  await abrir(page, { ...ESTADO, compromisos: [{ ...arr, descripcion: 'Netflix', categoria: 'Streaming', marcaId: 'netflix' }, ...demas] });
+  await page.locator('#sec-compromisos [data-action="fijo-ver"][data-id="arr"]').first().click();
+  await expect(hoja(page).locator('.fijo-papel__nombre use')).toHaveAttribute('href', '#b-netflix');
+  await hoja(page).locator('[data-hoja="corregir"]').click();
+  await page.fill('#fijo-corregir-nombre', 'VIX');
+  await page.locator('#fijo-mini').getByRole('button', { name: 'Guardar' }).click();
+  await expect(hoja(page).locator('.fijo-papel__nombre use')).toHaveAttribute('href', '#b-vix');
+  await expect(page.locator('#sec-compromisos use[href="#b-vix"]').first()).toBeAttached();
+  await expect(page.locator('#sec-compromisos use[href="#b-netflix"]')).toHaveCount(0);
+});
+
 test.describe('Contarlo', () => {
   test('"Ya pagué" marca el fijo que ya existe y no crea un gasto aparte', async ({ page }) => {
     await abrir(page);

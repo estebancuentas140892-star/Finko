@@ -14,7 +14,8 @@
 import { S } from '../../core/state.js';
 import { f, esc as _esc, hoy, fechaLegible } from '../../infra/utils.js';
 import { icon, tejaCategoria } from '../../infra/icons.js';
-import { resolverMarca, tejaMarca } from '../../infra/marcas.js';
+import { marcaDePago } from '../../infra/fila-pago.js';
+import { tejaMarca } from '../../infra/marcas.js';
 import { CATEGORIA_INGRESO_ICONO, iconoDeCategoriaGasto } from '../../core/constants.js';
 import { SALDO_MASCARA, SALDO_MASCARA_CUENTA } from '../../infra/render.js';
 import { LABEL_TIPO, ICONO_TIPO, calcularAbonosDelMes, estadoPagoMes } from '../compromisos/logic.js';
@@ -1195,7 +1196,7 @@ function _renderDetalleItem(c, viewYear, viewMonth, dia) {
   // categoría (dominio "presupuesto", igual que en Gastos); sin ella, el
   // círculo genérico de "fijo" usa el índigo propio del calendario
   // (IV.2c, ADR 031): el color que .cal-dot--fijo ya usa para "fijo".
-  const marca = resolverMarca(`${c.descripcion ?? ''} ${c.nota ?? ''}`);
+  const marca = marcaDePago(c);
   // CAT.2f: categoría "Otro" con ícono elegido por el usuario prevalece
   // sobre el fijo por categoría (mismo patrón que Deudas, CAT.2d).
   const simboloCategoria = (!marca && tipo === 'fijo')

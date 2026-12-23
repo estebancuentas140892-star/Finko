@@ -37,6 +37,7 @@ import { interesDelPago, loQueBaja } from '../../infra/interes-deuda.js';
 import { gastoDePagoCompromiso, bajarSaldoDeuda, fechaPagoDelMes, aplicarPagosCompromisos, gmfDeRetiro, anotarPagadoPorFuera } from '../../infra/pago-compromiso.js';
 import { vencimientosSinPagar, ocurrenciasEnRango } from '../../infra/vencimientos.js';
 import { wireIconoPicker } from '../../infra/icon-picker.js';
+import { marcaDePago } from '../../infra/fila-pago.js';
 import { resolverMarca, marcaEnCategoriaAgenda, marcaPorId, tejaMarca } from '../../infra/marcas.js';
 import { htmlFilaPapel, fechaPapel, saleDePapel, apilarParPapel, htmlTarjetaPapel, htmlMedidorPapel } from '../../ui/papel.js';
 import { renderBannerProposito } from '../../ui/proposito.js';
@@ -1136,8 +1137,8 @@ function _inyectarFormGastoFijo(compromiso = null) {
     // propone la que su nombre o su nota ya mencionan (si es de su
     // categoría), y queda guardada solo si el usuario guarda.
     if (nombreAuto) {
-      const sugerida = resolverMarca(`${compromiso.nota ?? ''} ${compromiso.descripcion ?? ''}`)?.id;
-      const marcaId = compromiso.marcaId ?? (marcaEnCategoriaAgenda(sugerida, categoria) ? sugerida : null);
+      const sugerida = marcaDePago(compromiso)?.id;
+      const marcaId = marcaEnCategoriaAgenda(sugerida, categoria) ? sugerida : null;
       const f_marca = marcaId
         ? form.querySelector(`[data-plataforma-grupo="${CSS.escape(categoria)}"] [name="marcaId"][value="${CSS.escape(marcaId)}"]`)
         : null;

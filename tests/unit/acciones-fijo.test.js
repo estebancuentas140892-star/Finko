@@ -6,7 +6,7 @@
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { S } from '../../modules/core/state.js';
-import { borrarFijo, corregirPago, crearFijo, cuentaDelFijo, deshacerPago, fijoPorId, pagarFijo, pausarFijo, reactivarFijo } from '../../modules/dominio/compromisos/acciones-fijo.js';
+import { borrarFijo, cambiarFijo, corregirPago, crearFijo, cuentaDelFijo, deshacerPago, fijoPorId, pagarFijo, pausarFijo, reactivarFijo } from '../../modules/dominio/compromisos/acciones-fijo.js';
 
 const saldo = id => S.cuentas.find(c => c.id === id).saldo;
 const foto = () => JSON.stringify([S.cuentas, S.gastos, S.compromisos.map(({ id, monto, valorDe }) => ({ id, monto, valorDe: valorDe ?? null }))]);
@@ -54,6 +54,32 @@ describe('pagarFijo', () => {
     expect(fijoPorId('luz').monto).toBe(95_000);
     r.deshacer();
     expect(fijoPorId('luz').monto).toBe(89_000);
+  });
+});
+
+describe('cambiarFijo', () => {
+  const suscripcion = () => crearFijo({ nombre: 'Netflix', monto: 30_000, diaPago: 10, categoria: 'Streaming', marca: 'netflix' }).id;
+
+  it('al cambiar el nombre a otra empresa cambia también su marca, y deshacer devuelve las dos', () => {
+    const id = suscripcion();
+    expect(fijoPorId(id).marcaId).toBe('netflix');
+    const deshacer = cambiarFijo(id, { descripcion: 'VIX' });
+    expect(fijoPorId(id)).toMatchObject({ descripcion: 'VIX', marcaId: 'vix' });
+    deshacer();
+    expect(fijoPorId(id)).toMatchObject({ descripcion: 'Netflix', marcaId: 'netflix' });
+  });
+
+  it('un nombre sin empresa, u otro dato, conserva la que tenía', () => {
+    const id = suscripcion();
+    cambiarFijo(id, { descripcion: 'Plan familiar' });
+    cambiarFijo(id, { monto: 40_000 });
+    expect(fijoPorId(id).marcaId).toBe('netflix');
+  });
+
+  it('una empresa de otra categoría no queda guardada: su logo sale del nombre', () => {
+    const id = suscripcion();
+    cambiarFijo(id, { descripcion: 'Claro' });
+    expect(fijoPorId(id).marcaId).toBeNull();
   });
 });
 
