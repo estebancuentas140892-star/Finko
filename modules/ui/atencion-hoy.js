@@ -741,7 +741,7 @@ function _deAhora() {
     repetido: nivel === 'avanzado' ? null : repetidos(S, hoyISO)[0] ?? null,
     completar: pendientesDeHoy(S, hoyISO),
   });
-  const consejo = consejoDeHoy(S, { hoyISO, nivel, oculto, dinero, hayVencidos: pagos.ahora.some(p => p.dias < 0), deudas: deudasDeHoy });
+  const consejo = consejoDeHoy(S, { hoyISO, nivel, oculto, dinero, hayVencidos: pagos.ahora.some(p => p.dias < 0), avisos, deudas: deudasDeHoy });
   // Si el consejo ya habla de esos gastos, la pregunta por ellos espera.
   const yaDicho = new Set((consejo?.conceptos ?? []).map(c => `gusto:${c}`));
   return { lista: lista.filter(p => !yaDicho.has(p.clave)), oculto, juntos: pagos.ahora.length, nivel, dinero, plan, cuantos: pagosDelMes(pagos), consejo, cuidado: cuidadosDeHoy(S, { hoyISO, avisos }) };

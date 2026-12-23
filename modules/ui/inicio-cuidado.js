@@ -21,6 +21,9 @@ import { htmlLimite, MASCARA } from './inicio-mes.js';
 /** Una inversión entra cuando le faltan estos días o menos para vencer. */
 export const DIAS_INVERSION_POR_VENCER = 15;
 
+/** Sin un nombre propio se lee como en el diseño: "Tu CDT". */
+const _nombreInversion = ({ nombre, tipo }) => (/^cdt$/i.test(nombre || tipo || '') ? 'Tu CDT' : nombre || tipo);
+
 /** Lo que recibe al mes más lo que entró una sola vez este mes, frente a lo que ha gastado. */
 function _masDeLoQueRecibe(state, hoyISO) {
   const mes = hoyISO.slice(0, 7);
@@ -43,24 +46,24 @@ export function cuidadosDeHoy(state, { hoyISO, avisos = [] }) {
   const filas = [];
   const mas = _masDeLoQueRecibe(state, hoyISO);
   if (mas) {
-    filas.push({ clave: 'gastas-mas', icono: 'trending-up', titulo: 'Este mes has gastado más de lo que recibes', dato: `Van ${f(mas.gastado)} y recibes ${f(mas.recibe)}`, href: '#gast' });
+    filas.push({ clave: 'gastas-mas', icono: 'trending-up', titulo: 'Este mes has gastado más de lo que recibes', dato: `Van ${f(mas.gastado)} y recibes ${f(mas.recibe)}.`, href: '#gast' });
   }
   const avances = avisos.find(a => a.tipo === 'avances-seguidos');
   if (avances) {
-    filas.push({ clave: 'avances', icono: 'deudas', titulo: `Llevas ${Number(avances.extra?.cuantos) || 0} avances con tarjeta en tres meses`, dato: `Suman ${f(Number(avances.monto) || 0)}. Es señal de que el mes no alcanza`, accion: 'compromisos-ver-plan' });
+    filas.push({ clave: 'avances', icono: 'deudas', titulo: `Llevas ${Number(avances.extra?.cuantos) || 0} avances con tarjeta en tres meses`, dato: `Suman ${f(Number(avances.monto) || 0)}. Es señal de que el mes no alcanza.`, accion: 'compromisos-ver-plan' });
   }
   for (const inv of state.inversiones ?? []) {
     const vence = Number(inv?.monto) > 0 ? fechaVencimientoInversion(inv) : null;
     const dias = vence ? diasHastaFecha(vence, hoyISO) : null;
     if (dias === null || dias < 0 || dias > DIAS_INVERSION_POR_VENCER) continue;
     const cuando = dias === 0 ? 'vence hoy' : dias === 1 ? 'vence mañana' : `vence el ${fechaLarga(vence, hoyISO)}`;
-    filas.push({ clave: `inversion:${inv.id}`, icono: 'inversion', titulo: `${inv.nombre || inv.tipo} ${cuando}`, dato: 'Decide si retiras el dinero. Algunas inversiones se renuevan solas', href: '#inversion' });
+    filas.push({ clave: `inversion:${inv.id}`, icono: 'inversion', titulo: `${_nombreInversion(inv)} ${cuando}`, dato: 'Decide si retiras el dinero. Algunas inversiones se renuevan solas.', href: '#inversion' });
   }
   for (const a of state.apartados ?? []) {
     const plan = Number(a?.montoActual) < Number(a?.montoObjetivo) ? planDeReferencia(a, hoyISO) : null;
     if (!plan || plan.delta > -1) continue;
     const n = -plan.delta;
-    filas.push({ clave: `reserva:${a.id}`, icono: 'apartados', titulo: `Tu reserva para ${a.nombre} va atrás`, dato: `Con ${f(plan.cuotaPrevista * n)} quedas al día`, href: '#apartados' });
+    filas.push({ clave: `reserva:${a.id}`, icono: 'apartados', titulo: `Tu reserva para ${a.nombre} va atrás`, dato: `Con ${f(plan.cuotaPrevista * n)} quedas al día.`, href: '#apartados' });
   }
   return { filas, limites: avisos.filter(a => a.tipo === 'limite-alerta') };
 }

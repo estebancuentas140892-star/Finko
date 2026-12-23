@@ -145,7 +145,7 @@ describe('las otras piezas', () => {
 
   it('htmlLimite(): el más urgente con su barra, y cuántos más hay', () => {
     const d = dom(htmlLimite([aviso(), aviso({ nombre: 'Ropa' })], { oculto: false }));
-    expect(d.querySelector('.ini-fila__dato').textContent).toBe(`${f(300_000)} de ${f(400_000)}. Y 1 límite más`);
+    expect(d.querySelector('.ini-fila__dato').textContent).toBe(`${f(300_000)} de ${f(400_000)}. Y 1 límite más.`);
   });
 
   it('htmlLimite(): cerca del límite, y sin cifras con el ojo puesto', () => {

@@ -21,7 +21,7 @@ describe('cuidadosDeHoy()', () => {
 
   it('gastar más de lo que recibe: con sueldo, solo lo de este mes, y cuenta lo que entró una vez', () => {
     const state = { ingresos: [sueldo(1_000_000)], gastos: [gasto(1_200_000), gasto(900_000, { fecha: '2026-11-10' })] };
-    expect(cuidadosDeHoy(state, { hoyISO }).filas[0]).toMatchObject({ clave: 'gastas-mas', dato: `Van ${f(1_200_000)} y recibes ${f(1_000_000)}` });
+    expect(cuidadosDeHoy(state, { hoyISO }).filas[0]).toMatchObject({ clave: 'gastas-mas', dato: `Van ${f(1_200_000)} y recibes ${f(1_000_000)}.` });
     expect(claves({ ...state, ingresosPuntuales: [{ id: 'p', monto: 300_000, fecha: '2026-12-15' }] })).toEqual([]);
     expect(claves({ ...state, ingresosPuntuales: [{ id: 'p', monto: 300_000, fecha: '2026-11-15' }] })).toEqual(['gastas-mas']);
     expect(claves({ ...state, ingresos: [] })).toEqual([]);
@@ -30,8 +30,8 @@ describe('cuidadosDeHoy()', () => {
 
   it('una inversión entra quince días antes de vencer y sale al pasar la fecha', () => {
     const cdt = (fechaInicio) => ({ inversiones: [{ id: 'v', tipo: 'CDT', nombre: 'CDT', monto: 1, plazoMeses: 6, fechaInicio }] });
-    expect(cuidadosDeHoy(cdt('2026-07-04'), { hoyISO }).filas[0].titulo).toBe('CDT vence el 4 de enero');
-    expect(cuidadosDeHoy(cdt('2026-06-22'), { hoyISO }).filas[0].titulo).toBe('CDT vence hoy');
+    expect(cuidadosDeHoy(cdt('2026-07-04'), { hoyISO }).filas[0].titulo).toBe('Tu CDT vence el 4 de enero');
+    expect(cuidadosDeHoy(cdt('2026-06-22'), { hoyISO }).filas[0].titulo).toBe('Tu CDT vence hoy');
     expect(claves(cdt('2026-07-07'))).toEqual([]);
     expect(claves(cdt('2026-06-21'))).toEqual([]);
   });

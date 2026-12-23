@@ -9,6 +9,7 @@
   .res-fila { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 12px; padding: 14px 0; color: var(--fk-text-primary); }
   .res-fila + .res-fila { border-top: 1.5px solid var(--fk-pz-borde); }
   .res-icono { --fk-icon-size: 22px; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: var(--fk-forma-icono); background: var(--fk-pz-suave); }
+  .res-fila--pago .res-icono { background: var(--fk-parte-agenda); color: var(--fk-ini-agenda); }
   .res-fila--rojo .res-icono { background: var(--fk-pz-vencido); color: var(--fk-pz-sobre); }
   .res-fila--ambar .res-icono { background: var(--fk-pz-aviso); }
   .res-textos { align-self: center; min-width: 0; }

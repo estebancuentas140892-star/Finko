@@ -438,13 +438,7 @@
   #sec-dash .regreso .btn-primary { background: var(--fk-pz-sobre); color: var(--fk-pz-girasol-tinta); font-family: var(--fk-font-display); font-weight: var(--fk-font-bold); }
   #sec-dash .regreso .btn-secondary { background: none; color: var(--fk-text-primary); }
 
-  .ini-limite { flex-direction: column; gap: 14px; padding: 18px var(--ini-adentro) 20px; border-radius: var(--fk-forma-pieza); box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde); }
-  .ini-limite__cabeza { display: flex; align-items: center; gap: 12px; }
-  .ini-limite__teja { display: flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: var(--fk-forma-icono); background: var(--fk-pz-girasol); color: var(--fk-pz-girasol-tinta); }
-  .ini-limite__barra { display: flex; align-items: center; gap: 3px; height: 20px; }
-  .ini-limite__barra i { width: var(--hasta); height: 14px; border-radius: 7px 2px 2px 7px; background: var(--fk-pz-limite); }
-  .ini-limite__barra b { display: none; }
-  .ini-limite__barra s { flex: 1; height: 14px; border-radius: 2px 7px 7px 2px; background: var(--fk-bg-elevated); }
+  .ini-limite__barra { height: 10px; margin: 5px 0 3px; border-radius: 5px; background: linear-gradient(var(--fk-pz-limite), var(--fk-pz-limite)) left / var(--hasta) 100% no-repeat, var(--fk-pz-suave); }
 
   /* ── 9. LO DE SIEMPRE, CON ESTAS FORMAS ───────────────────── */
   #sec-dash #panel-novedades:not([hidden]) { display: flex; flex-direction: column; gap: 8px; }

@@ -198,7 +198,7 @@ function _fila(p, { oculto, principal }) {
   const conCifra = p.cifra !== undefined ? `${esc(p.pasa)} <span class="res-cifra">${m(p.cifra)}</span>` : junto(p.pasa);
   const partes = [p.antes ? esc(p.antes) : '', p.que ? `<b>${esc(p.que)}</b>` : '', p.pasa ? (p.fuerte ? `<b class="res-pasa">${conCifra}</b>` : conCifra) : '', junto(p.luego)].filter(Boolean).join(' ');
   return `
-      <li class="res-fila${p.tono ? ` res-fila--${p.tono}` : ''}" data-clave="${esc(p.clave)}">
+      <li class="res-fila${p.tono ? ` res-fila--${p.tono}` : p.icono === 'agenda' ? ' res-fila--pago' : ''}" data-clave="${esc(p.clave)}">
         <span class="res-icono" aria-hidden="true">${icon(p.icono)}</span>
         <div class="res-textos"><p${_claseFrase(frase)}>${partes}</p>${sub ? `<p class="res-sub">${esc(sub)}</p>` : ''}</div>
         <div class="res-pie">${p.monto > 0 ? `<b class="ini-cifra res-monto">${p.cerca && !oculto ? '<small>Cerca de</small> ' : ''}${m(p.monto)}</b>` : ''}<span class="res-botones">${p.botones.map((b, i) => _boton(b, frase, principal && i === p.botones.length - 1)).join('')}</span></div>

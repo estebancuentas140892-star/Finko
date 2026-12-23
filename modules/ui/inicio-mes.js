@@ -74,13 +74,13 @@ export function htmlLimite(avisos, { oculto }) {
   const tope = Number(a.extra?.asignado) || 0;
   const nombre = esc(a.nombre);
   const mas = avisos.length - 1;
+  const cifras = oculto ? '' : `${f(gastado)} de ${f(tope)}.`;
+  const otros = mas > 0 ? `Y ${mas} ${mas === 1 ? 'límite' : 'límites'} más.` : '';
   return `
-    <a class="ini-pieza ini-limite" href="#presupuesto">
-      <span class="ini-limite__cabeza">
-        <span class="ini-limite__teja" aria-hidden="true">${icon('presupuesto')}</span>
-        <span class="ini-fila__textos"><span class="ini-nombre">${nombre} está cerca de su límite</span>
-          <span class="ini-fila__dato">${oculto ? '' : `${f(gastado)} de ${f(tope)}`}${mas > 0 ? `${oculto ? '' : '. '}Y ${mas} ${mas === 1 ? 'límite' : 'límites'} más` : ''}</span></span>
-      </span>
-      ${oculto ? '' : `<span class="ini-limite__barra" style="--hasta:${((gastado / tope) * 100).toFixed(1)}%" aria-hidden="true"><i></i><b></b><s></s></span>`}
+    <a class="ini-pieza ini-fila" href="#presupuesto">${icon('presupuesto')}
+      <span class="ini-fila__textos"><span class="ini-nombre">${nombre} está cerca de su límite</span>
+        ${oculto ? '' : `<span class="ini-limite__barra" style="--hasta:${((gastado / tope) * 100).toFixed(1)}%" aria-hidden="true"></span>`}
+        <span class="ini-fila__dato">${[cifras, otros].filter(Boolean).join(' ')}</span></span>
+      <span class="ini-fila__fin">${icon('chevron-right', 'icon ini-chev')}</span>
     </a>`;
 }
