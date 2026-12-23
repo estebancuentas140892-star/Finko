@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(agenda): MEJ.6c, tus recordatorios en el Calendario · 2026-12-23
+
+[ADR 292](DECISIONS/292-tus-recordatorios.md), ficha [`contexto/calendario.md`](contexto/calendario.md). SW v1066. Sin bump de esquema (`S.recordatorios` nace vacío).
+
+- Para lo que no es un pago: los pagos ya van al teléfono desde Ajustes (ADR 237). Por eso la hoja no pregunta "¿Es de un pago?", que traía la primera versión.
+- El archivo sale de `calendarioICS()`, el de los pagos, con una fecha por evento del próximo año y `SEQUENCE`. `generarICS()` ahora lo usa: mismo texto, salvo el `PRODID`.
+- `entregarArchivo()` (`infra/csv.js`) junta la entrega por Compartir en iPhone que vivía dentro de Ajustes.
+- El permiso de notificaciones se pide con el primer recordatorio, solo si el navegador aún no preguntó (D5).
+- Inicio: "Por resolver" en el teléfono y el panel de avisos en el computador. El aviso al abrir dice "Hoy: …", "Mañana: …" o "En N días: …".
+
 ### perf(publicación): PERF.19, los archivos se juntan al publicar · 2026-12-23
 
 [ADR 294](DECISIONS/294-los-archivos-se-juntan-al-publicar.md), ficha [`contexto/transversal.md`](contexto/transversal.md) (aviso de actualización), medidas en [`BASELINE.md`](../scripts/perf/BASELINE.md). SW v1065.

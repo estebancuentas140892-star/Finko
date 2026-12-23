@@ -51,12 +51,6 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 - **Fuera:** la tarjeta de crédito, el límite sugerido de Ropa y el interés "Al año", hasta que su diseño esté aprobado.
 - **Reservado:** ADR 293. Cambia el [288](DECISIONS/288-un-solo-formulario-desde-el-mas.md) D1 (el + abría lo mismo en todas partes).
 
-### Tus recordatorios en el Calendario (MEJ.6c)
-
-- **Cuenta:** Esteban, desde el 2026-12-18.
-- **Va en:** programado sobre el archivo de calendario del [ADR 237](DECISIONS/237-recordatorios-en-el-calendario-del-telefono.md). Faltan las pruebas en navegador y abrir el PR.
-- **Reservado:** ADR 292.
-
 ### Documentos fáciles de leer (ORD.2)
 
 - **Cuenta:** Esteban. **Detenido** desde el 2026-12-16 en el [PR 4](https://github.com/estebancuentas140892-star/Finko/pull/4).
@@ -82,6 +76,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 - **2026-12-23, Finko se comporta como la entidad real.** La tarjeta de crédito es un medio de pago: la deuda aparece sola al usarla y baja al pagarla. No se agrega a mano desde Deudas.
 - **2026-12-23, el + de Inicio es para lo imprevisto:** gasto, ingreso, transferencia y préstamo. Lo que pide calma (metas, límites, cuentas) va en su sección.
+- **2026-12-23, antes de hacer un cambio pedido:** decir qué otra parte de la app toca y, si hay una idea mejor, proponerla. No se aplica tal cual sin pensarlo.
 
 ---
 

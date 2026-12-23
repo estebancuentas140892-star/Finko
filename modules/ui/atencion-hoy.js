@@ -46,6 +46,7 @@ import { consejoRecienDejado, htmlConsejo, initConsejos } from './consejos.js';
 import { consejoDeHoy, dejadosVigentes } from './consejos-cuales.js';
 import { planDeInicio } from './inicio-plan.js';
 import { cuidadosDeHoy, htmlCuidado } from './inicio-cuidado.js';
+import { horaLegible } from '../dominio/agenda/recordatorios.js';
 
 /**
  * Los montos de la lista y de su hoja obedecen al ojo de la pantalla (ADR 106
@@ -79,6 +80,8 @@ const _DOM_POR_SECCION = {
   fondo:       'ahorro',
   // CUO.2: la compra a cuotas que terminaste de pagar es de la tarjeta.
   cuotas:      'compromisos',
+  // MEJ.6c (ADR 292): tus recordatorios viven en el Calendario.
+  agenda:      'agenda',
 };
 
 /** La severidad dicha con palabras: la hoja la muestra, el lector la oye. */
@@ -133,6 +136,8 @@ const _dom = (seccion) => _DOM_POR_SECCION[seccion] ?? 'analisis';
  */
 export function esDeHoy(aviso) {
   if (aviso?.tipo === 'debito-sin-saldo') return true;
+  // MEJ.6c (ADR 292): la persona eligió cuántos días antes quiere enterarse.
+  if (aviso?.tipo === 'recordatorio') return true;
   return aviso?.sentido !== 'restante' || aviso?.dias === 0;
 }
 
@@ -539,6 +544,27 @@ function _contenidoFondo(avisos) {
   };
 }
 
+/** "Hoy, 3:00 p. m.", "Mañana" o "En 3 días". */
+function _cuandoRecordatorio(a) {
+  const d = Number(a.dias) || 0;
+  if (d === 0) return a.extra?.hora ? `Hoy, ${horaLegible(a.extra.hora)}` : 'Hoy';
+  return d === 1 ? 'Mañana' : `En ${d} días`;
+}
+
+/** MEJ.6c (ADR 292): lo que la persona pidió recordar. Lleva al Calendario. */
+function _contenidoRecordatorios(avisos) {
+  const a = avisos[0];
+  const n = avisos.length;
+  return {
+    icono: 'bell',
+    titulo: n === 1 ? a.nombre : `${n} recordatorios`,
+    detalle: n === 1 ? _cuandoRecordatorio(a) : `El primero: ${a.nombre}`,
+    cta: { texto: 'Ver', largo: n === 1 ? `Ver el recordatorio ${a.nombre}` : 'Ver tus recordatorios', href: '#agenda' },
+    grupo: { titulo: 'Tus recordatorios', cta: 'Ver el calendario' },
+    item: (x) => ({ t: x.nombre, s: _cuandoRecordatorio(x), tono: '', v: '' }),
+  };
+}
+
 /** ADR 122 D6: este teléfono y la nube tienen datos distintos. */
 function _contenidoNube() {
   return {
@@ -565,6 +591,7 @@ const _CONTENIDO_POR_SECCION = {
   avances:     _contenidoAvances,
   cuotas:      _contenidoCuotas,
   fondo:       _contenidoFondo,
+  agenda:      _contenidoRecordatorios,
 };
 
 /**
@@ -693,6 +720,7 @@ export function pendientesDeGrupo(g) {
     personales: x => [x.nombre, x.sentido === 'atraso' ? `acordó pagarte ${_hace(x.dias)}` : 'acordó pagarte hoy'],
     nube: () => ['Tu copia en la nube', 'espera que decidas qué hacer'],
     fondo: x => [tituloCompromiso(x.extra?.frecuencia, hoy()), 'cierra hoy. Te falta esto'],
+    agenda: x => [x.nombre, _cuandoRecordatorio(x).toLowerCase()],
   }[g.seccion] ?? (x => [x.nombre, '']);
   return g.avisos.map(x => ({ ...como(x, ...frase(x)), ...(g.seccion === 'debitos' ? { tono: 'ambar', urgente: true } : {}) }));
 }

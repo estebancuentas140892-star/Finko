@@ -44,6 +44,7 @@ import { renderBannerProposito } from '../../ui/proposito.js';
 import { debitosAutomaticosVencidos, creditosAutomaticosVencidos, resolverDebitosContraCuentas, MESES_CATCHUP_AUTOMATICOS } from './logic.js';
 import { renderAgenda, renderFormAutomaticos, navegarMes, mostrarDia, abrirDia, soltarDia, marcarEntradaSeccion, resumenMesVisible, diaSeleccionado, resetearVistaAlMesActual } from './view.js';
 import { alternarPagados, cerrarPagados } from './telefono.js';
+import { initRecordatorios } from './hoja-recordatorio.js';
 import { alternarMontosOcultos } from '../../infra/privacidad.js';
 
 // ── HANDLERS DE NAVEGACIÓN ───────────────────────────────────────
@@ -542,6 +543,8 @@ export function initAgenda() {
   registrarAccion('agenda-mostrar-dia',       _mostrarDia);
   registrarAccion('agenda-marcar-pagado-fijo', _marcarPagadoGastoFijo);
   registrarAccion('agenda-distribuir-ingreso', _distribuirDesdeAgenda);
+  // MEJ.6c (ADR 292): crear, cambiar y llevar al teléfono un recordatorio.
+  initRecordatorios();
 
   // ADR 211 D8: fuera del mes en curso, "Volver a hoy" trae el mes de hoy.
   registrarAccion('agenda-volver-hoy', () => {
@@ -639,7 +642,9 @@ export function initAgenda() {
   EventBus.on('state:change', ({ section }) => {
     // MT.6d: el plan de aportes de una meta (generado/regenerado por Metas)
     // también se pinta acá, así que un cambio de metas repinta el calendario.
-    if (section === 'compromisos' || section === 'ingresos' || section === 'gastos' || section === 'metas') {
+    // MEJ.6c: y los recordatorios propios.
+    if (section === 'compromisos' || section === 'ingresos' || section === 'gastos' || section === 'metas'
+      || section === 'recordatorios') {
       programarRender(_renderReactivo);
     }
   });
