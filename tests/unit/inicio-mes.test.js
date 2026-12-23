@@ -12,7 +12,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { DIAS_A_LA_VISTA, dineroDeInicio, pagosDeInicio, primeraCifra } from '../../modules/infra/inicio.js';
-import { MASCARA, htmlCalendario, htmlGastosDelMes, htmlLimite } from '../../modules/ui/inicio-mes.js';
+import { htmlCalendario, htmlLimite } from '../../modules/ui/inicio-mes.js';
 import { f } from '../../modules/infra/utils.js';
 
 const HOY_ISO = '2026-12-22';
@@ -127,15 +127,12 @@ describe('htmlCalendario() (ADR 284 D5)', () => {
     expect(dom(htmlCalendario(plata(50_000), 2, { nivel: 'principiante', oculto: false })).querySelector('.ini-fila__dato').textContent).toBe('2 pagos hasta el 31');
   });
 
-  it('sin pagos lo dice, y Avanzado no ve la pieza', () => {
+  it('sin pagos lo dice', () => {
     expect(texto(htmlCalendario(plata(50_000, 0), 0, { nivel: 'intermedio', oculto: false }))).toBe('CalendarioNo quedan pagos hasta el 31');
-    expect(htmlCalendario(plata(50_000, 0), 0, { nivel: 'avanzado', oculto: false })).toBe('');
   });
 
-  it('Avanzado lee el saldo que quedaría, con signo', () => {
-    const d = dom(htmlCalendario(plata(-50_000), 2, { nivel: 'avanzado', oculto: false }));
-    expect(d.querySelector('.ini-titulo').textContent).toBe('Flujo hasta el 31');
-    expect(d.querySelector('.ini-despues__cifra').textContent).toBe(`-${f(50_000)}`);
+  it('Avanzado lee la misma fila (ADR 287)', () => {
+    expect(dom(htmlCalendario(plata(50_000), 2, { nivel: 'avanzado', oculto: false })).querySelector('.ini-fila__dato').textContent).toBe(`2 pagos hasta el 31. Te quedan libres ${f(50_000)}.`);
   });
 
   it('con el ojo puesto no hay cifras', () => {
@@ -146,30 +143,17 @@ describe('htmlCalendario() (ADR 284 D5)', () => {
 describe('las otras piezas', () => {
   const aviso = (o = {}) => ({ tipo: 'limite-alerta', nombre: 'Mercado', monto: 300_000, extra: { asignado: 400_000 }, ...o });
 
-  it('htmlLimite(): Principiante lee un consejo; los demás, la barra', () => {
-    const consejo = dom(htmlLimite([aviso()], { nivel: 'principiante', oculto: false }));
-    expect(consejo.querySelector('.ini-consejo').textContent).toContain(`En Mercado llevas ${f(300_000)}, y querías gastar ${f(400_000)}.`);
-    const d = dom(htmlLimite([aviso(), aviso({ nombre: 'Ropa' })], { nivel: 'intermedio', oculto: false }));
+  it('htmlLimite(): el más urgente con su barra, y cuántos más hay', () => {
+    const d = dom(htmlLimite([aviso(), aviso({ nombre: 'Ropa' })], { oculto: false }));
     expect(d.querySelector('.ini-fila__dato').textContent).toBe(`${f(300_000)} de ${f(400_000)}. Y 1 límite más`);
   });
 
   it('htmlLimite(): cerca del límite, y sin cifras con el ojo puesto', () => {
     const cerca = aviso();
-    const d = dom(htmlLimite([cerca], { nivel: 'avanzado', oculto: false }));
+    const d = dom(htmlLimite([cerca], { oculto: false }));
     expect(d.querySelector('.ini-nombre').textContent).toBe('Mercado está cerca de su límite');
     expect(d.querySelector('.ini-limite__barra').getAttribute('style')).toBe('--hasta:75.0%');
-    for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
-      expect(htmlLimite([cerca], { nivel, oculto: true }), nivel).not.toMatch(/\$|--hasta/);
-    }
-    expect(htmlLimite([], { nivel: 'intermedio', oculto: false })).toBe('');
-  });
-
-  it('htmlGastosDelMes(): cuántos y cuánto; sin gastos, nada', () => {
-    const d = dom(htmlGastosDelMes(80_000, 2, { oculto: false }));
-    expect(d.querySelector('a').getAttribute('href')).toBe('#gast');
-    expect(d.querySelector('.ini-fila__dato').textContent).toBe('2 gastos');
-    expect(d.querySelector('.ini-cifra').textContent).toBe(f(80_000));
-    expect(dom(htmlGastosDelMes(80_000, 1, { oculto: true })).textContent.replace(/\s+/g, ' ')).toContain(`1 gasto ${MASCARA}`);
-    expect(htmlGastosDelMes(0, 0, { oculto: false })).toBe('');
+    expect(htmlLimite([cerca], { oculto: true })).not.toMatch(/\$|--hasta/);
+    expect(htmlLimite([], { oculto: false })).toBe('');
   });
 });

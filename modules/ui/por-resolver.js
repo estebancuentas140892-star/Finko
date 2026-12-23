@@ -126,7 +126,7 @@ export function pendientesDeInicio(state, { hoyISO, nivel, pagos, dinero, conPla
   if (dinero?.queda < 0 && !conPlan) {
     lista.push({
       clave: 'falta', tono: 'ambar', icono: 'saldo', fuerte: true,
-      ...(nivel === 'avanzado' ? { pasa: 'Lo libre no alcanza', luego: `para tus pagos hasta el ${dinero.ultimoDia}` } : { pasa: 'Te faltan', cifra: -dinero.queda, luego: `para tus pagos hasta el ${dinero.ultimoDia}` }),
+      pasa: 'Te faltan', cifra: -dinero.queda, luego: `para tus pagos hasta el ${dinero.ultimoDia}`,
       botones: [{ texto: 'Ver opciones', accion: 'inicio-opciones', ventana: true }],
     });
   }

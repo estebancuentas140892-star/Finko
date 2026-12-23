@@ -69,11 +69,11 @@ test.describe('INI.1 - Inicio en el teléfono (ADR 149)', () => {
     return page.locator('#modal-resolver[data-open]');
   }
 
-  test('el orden: por resolver, dónde está tu dinero, Novedades y los gastos (ADR 270 D7, ADR 284)', async ({ page }) => {
+  test('el orden: por resolver, dónde está tu dinero y Novedades (ADR 284, ADR 287)', async ({ page }) => {
     await abrir(page);
     await expect(page.locator('#panel-novedades')).toBeVisible();
     await expect(page.locator('#panel-por-completar')).toBeHidden();
-    const tops = await page.evaluate(() => ['#panel-atencion-hoy', '#panel-donde', '#panel-novedades', '#panel-gastos-mes']
+    const tops = await page.evaluate(() => ['#panel-atencion-hoy', '#panel-donde', '#panel-novedades']
       .map(s => document.querySelector(s).getBoundingClientRect().top));
     expect([...tops].sort((a, b) => a - b)).toEqual(tops);
     const sobra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -120,6 +120,19 @@ test.describe('INI.1 - Inicio en el teléfono (ADR 149)', () => {
     const otra = await todos(page);
     await expect(otra).not.toContainText('Domicilio');
     await expect(otra).toContainText('2 gastos');
+  });
+
+  test('en los tres niveles no hay gastos del mes ni indicadores; lo que se sale, en "Ten cuidado" (ADR 287)', async ({ page }) => {
+    const estado = completo();
+    estado.gastos = [...(estado.gastos ?? []), { id: 'tope', categoria: 'Ropa', descripcion: 'Tenis', monto: 85000, fecha: '2026-11-15', cuentaId: CUENTA.id, necesidad: 'necesidad' }];
+    estado.presupuestos = [{ id: 'pr', categoria: 'Ropa', montoMensual: 100_000, activo: true, fechaCreacion: '2025-01-01T00:00:00.000Z' }];
+    for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
+      await abrir(page, { ...estado, config: { ...estado.config, nivel } });
+      await expect(page.locator('.ini-cuidado')).toContainText('Ropa está cerca de su límite');
+      await expect(page.locator('#panel-novedades')).not.toContainText('Ropa');
+      await expect(page.locator('#sec-dash')).not.toContainText(/Gastos del mes|Tu patrimonio|Indicadores|Saldo libre proyectado/);
+      await expect(page.locator('#saldo-fichas')).toBeVisible();
+    }
   });
 
   test('sin nada por completar ni novedades, no hay tarjetas vacías', async ({ page }) => {

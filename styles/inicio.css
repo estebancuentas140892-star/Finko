@@ -303,36 +303,12 @@
   .ini-fila__fin { display: flex; flex: none; align-items: center; gap: 8px; margin-left: auto; }
   .ini-fila__dato { font-size: 0.9375rem; line-height: 1.35; color: var(--fk-text-secondary); }
 
-  /* ── 5. LO PENDIENTE ─────────────────────────────────────────── */
+  /* ── 5. LO PENDIENTE Y DÓNDE TENER CUIDADO ───────────────────── */
+  .ini-cuidado { display: flex; flex-direction: column; gap: 8px; }
+  /* Acá el nombre es el aviso: se lee entero. */
+  .ini-cuidado .ini-nombre { display: block; overflow: visible; -webkit-line-clamp: none; }
   #sec-dash #panel-atencion-hoy:not([hidden]) { display: flex; flex-direction: column; gap: 8px; }
 
-  /* ── 6. DESPUÉS DE PAGAR ──────────────────────────────────── */
-  .ini-despues {
-    flex-direction: column;
-    gap: 10px;
-    padding: 18px var(--ini-adentro);
-    border-radius: var(--fk-forma-pieza);
-    background: var(--fk-pz-dinero);
-    color: var(--fk-pz-sobre);
-  }
-  .ini-despues__titulo { display: flex; gap: 6px; margin: 0; font-size: 1.0625rem; line-height: 1.3; font-weight: var(--fk-font-semibold); color: inherit; }
-  .ini-despues__titulo .icon { --fk-icon-size: 18px; flex: none; margin-top: 2px; }
-  .ini-despues__titulo small { display: block; font-size: 0.875rem; font-weight: var(--fk-font-regular); color: var(--fk-pz-dinero-2); }
-  .ini-despues__cifra {
-    margin: 0;
-    font-family: var(--fk-font-display);
-    font-size: min(2.5rem, 10.2vw);
-    line-height: 1.04;
-    font-weight: var(--fk-font-extrabold);
-    letter-spacing: -0.045em;
-    white-space: nowrap;
-    color: inherit;
-  }
-  .ini-despues__fila { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-width: 0; }
-  .ini-despues__fila:empty { display: none; }
-  .ini-despues__fila > .ini-boton { flex: 1 1 auto; }
-  .ini-despues--denso .ini-despues__titulo { flex: 1 1 9rem; }
-  .ini-despues--denso .ini-despues__cifra { font-size: min(1.75rem, 7.6vw); }
   .ini-boton--linea { background: none; box-shadow: inset 0 0 0 2px var(--fk-pz-sobre); color: var(--fk-pz-sobre); white-space: nowrap; }
   .ini-reparto { display: flex; gap: 4px; height: 14px; }
   .ini-reparto i { flex: 1 1 0; min-width: 6px; border-radius: 7px 3px; background: var(--fk-pz-dinero-queda); }
@@ -438,43 +414,6 @@
   .hero-inicio__ir-cuentas { display: flex; align-items: center; gap: 4px; min-height: 48px; padding: 0 18px; font-size: 1rem; font-weight: var(--fk-font-semibold); color: var(--fk-text-primary); text-decoration: none; }
   .hero-inicio__ir-cuentas .icon { --fk-icon-size: 18px; }
 
-  /* ── AVANZADO: PATRIMONIO, INDICADORES Y CUENTAS ──────────── */
-  .ini-avanzado:not([hidden]) { display: flex; flex-direction: column; gap: 8px; }
-  .ini-patrimonio { padding: 12px 10px 4px; }
-  .ini-patrimonio__cifra { margin: 2px 0 4px; color: var(--fk-text-primary); font-family: var(--fk-font-display); font-size: min(2.5rem, 10.2vw); line-height: 1.04; font-weight: var(--fk-font-extrabold); letter-spacing: -0.045em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .ini-patrimonio .ini-fila__dato { margin: 0; }
-  .ini-balance { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.6rem), 1fr)); gap: 8px; }
-  .ini-columna { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-  .ini-columna__total { display: flex; flex-direction: column; margin: 0; padding: 0 8px; font-size: 0.9375rem; color: var(--fk-text-secondary); }
-  .ini-columna__total b { font-family: var(--fk-font-display); font-size: 1.125rem; line-height: 1.25; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; color: var(--fk-text-primary); }
-  .ini-columna__bloques { display: flex; flex: 1; flex-direction: column; gap: 6px; min-height: 24rem; }
-  .ini-bloque { box-sizing: border-box; display: flex; flex: 1 0 0; flex-direction: column; justify-content: space-between; gap: 2px; padding: 9px 14px; border-radius: var(--fk-forma-ficha); background: var(--fk-parte-fondo); }
-  .ini-bloque > span { font-size: 0.9375rem; line-height: 1.25; font-weight: var(--fk-font-semibold); }
-  .ini-bloque > b { font-family: var(--fk-font-display); font-size: 1.125rem; line-height: 1.2; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; }
-  .ini-bloque--cuentas { background: var(--fk-parte-tesoreria); }
-  .ini-bloque--inversiones { background: var(--fk-parte-inversion); }
-  .ini-bloque--deben { background: var(--fk-parte-personales); }
-  .ini-bloque:is(.ini-bloque--creditos, .ini-bloque--tarjetas, .ini-bloque--personas) { background: var(--fk-parte-deudas); }
-  .ini-bloque--tuyo { background: var(--fk-pz-dinero); color: var(--fk-pz-sobre); }
-  .ini-bloque--falta { background: none; box-shadow: inset 0 0 0 2px var(--fk-text-secondary); }
-  .ini-indicadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: 8px; }
-  .ini-indicador { container-type: inline-size; flex-direction: column; gap: 4px; min-height: 104px; padding: 16px; box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde); font-size: 0.9375rem; line-height: 1.3; font-weight: var(--fk-font-semibold); overflow-wrap: break-word; }
-  .ini-indicador:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  /* La cifra se achica antes que partirse: a 320 px un millón no cabía. */
-  .ini-indicador > b { font-family: var(--fk-font-display); font-size: min(1.375rem, 15cqi); line-height: 1.1; font-weight: var(--fk-font-extrabold); letter-spacing: -0.03em; }
-  .ini-indicador > small { font-size: 0.875rem; line-height: 1.35; font-weight: var(--fk-font-regular); color: var(--fk-text-secondary); }
-  #sec-dash.es-avanzado :is(#saldo-fichas, #saldo-detalle-caja) { display: none; }
-  .ini-cuentas { flex-direction: column; gap: 6px; padding: 18px 18px 14px; border-radius: var(--fk-forma-pieza); background: var(--fk-parte-tesoreria); }
-  .ini-cuentas ul { margin: 0; padding: 0; list-style: none; }
-  .ini-cuentas__barra { display: flex; gap: 3px; height: 14px; }
-  .ini-cuentas__barra i { flex: 1 0 0; min-width: 4px; border-radius: 6px 3px; background: var(--fk-parte-tesoreria-fuerte); }
-  .ini-cuenta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 44px; }
-  .ini-cuenta > .bank-avatar { flex: none; width: 28px; height: 28px; border-radius: 10px; font-size: 10px; }
-  .ini-cuenta .ini-nombre { font-size: 1rem; }
-  .ini-cuenta__nota { font-size: 0.875rem; line-height: 1.3; }
-  .ini-cuenta__parte { min-width: 3.1rem; font-size: 0.9375rem; text-align: right; }
-  .ini-cuenta .ini-fila__fin { flex-wrap: nowrap; }
-  .ini-cuenta .ini-cifra { min-width: 6.2rem; margin: 0; font-size: 1rem; text-align: right; }
   #sec-dash .bento--dash #panel-semana.regreso--linea:not([hidden]) { margin: 0; padding: 0; background: none; }
   .ini-fila--semana { min-height: 60px; background: var(--fk-pz-aviso); box-shadow: none; }
 
@@ -498,11 +437,6 @@
   }
   #sec-dash .regreso .btn-primary { background: var(--fk-pz-sobre); color: var(--fk-pz-girasol-tinta); font-family: var(--fk-font-display); font-weight: var(--fk-font-bold); }
   #sec-dash .regreso .btn-secondary { background: none; color: var(--fk-text-primary); }
-
-  .ini-consejo { gap: 12px; padding: 16px 18px; background: var(--fk-pz-bien); }
-  .ini-consejo .icon { --fk-icon-size: 24px; flex: none; color: var(--fk-pz-bien-icono); }
-  .ini-consejo span { min-width: 0; font-size: 1rem; line-height: 1.4; }
-  .ini-consejo b { display: block; margin-bottom: 3px; font-size: 1.0625rem; line-height: 1.3; }
 
   .ini-limite { flex-direction: column; gap: 14px; padding: 18px var(--ini-adentro) 20px; border-radius: var(--fk-forma-pieza); box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde); }
   .ini-limite__cabeza { display: flex; align-items: center; gap: 12px; }

@@ -12,6 +12,26 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(inicio): INI.12, Inicio es un cartel de lo importante · 2026-12-23
+
+[ADR 287](DECISIONS/287-inicio-es-un-cartel.md), ficha [`contexto/inicio.md`](contexto/inicio.md). SW v1056. Solo el teléfono.
+
+- Salen de Inicio los gastos del mes, el patrimonio, los indicadores y el saldo proyectado. Lo que solo estaba ahí (cuánta deuda se pagaría hoy, qué parte está en el fondo) pasa a Análisis.
+- "Ten cuidado" junta lo que se sale de control: gastar más de lo que se recibe, avances seguidos, inversiones por vencer, reservas atrasadas y límites que se acercan.
+- Gastar más de lo que se recibe cuenta también lo que entró una sola vez en el mes; el aviso del Fondo no lo hacía.
+- Avanzado ve la misma fila "Calendario" que los demás, y "Te faltan $X" con su cifra.
+
+### feat(inicio): CON.1, "Finko te aconseja" · 2026-12-23
+
+[ADR 286](DECISIONS/286-finko-te-aconseja-en-inicio.md), ficha [`contexto/consejos.md`](contexto/consejos.md). SW v1056. Solo el teléfono; ninguna cifra cambia.
+
+- Un consejo a la vez debajo de "Por resolver", con las cifras de cada sección: deudas, gastos pequeños, servicios de video, emergencia, lo que gastó de menos y el ritmo.
+- "Ver por qué" muestra los números; "Ahora no" lo calla una semana y ese día no sale otro.
+- Se guarda para una emergencia y se pone un límite sin salir de Inicio, con "Deshacer".
+- Quien anota poco no recibe ritmos: se le dice qué falta.
+- Sale "Un consejo" del final de Inicio: el límite cercano se ve con su barra también en Principiante.
+- Inicio no repinta la lista si no cambió nada: el foco del lector de pantalla se queda donde estaba.
+
 ### style(telefono): ASP.1, portada de color y hoja clara en el celular · 2026-12-23
 
 [ADR 285](DECISIONS/285-el-aspecto-del-telefono.md), ficha [`contexto/aspecto-telefono.md`](contexto/aspecto-telefono.md). SW v1055. Solo el teléfono; ninguna cifra cambia.

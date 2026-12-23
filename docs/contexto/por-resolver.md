@@ -1,6 +1,6 @@
 # Ficha de contexto: Por resolver
 
-> Revisado: 2026-12-22.
+> Revisado: 2026-12-23.
 
 > La lista de Inicio en el celular que junta avisos y pendientes ([ADR 284](../DECISIONS/284-los-avisos-viven-en-inicio.md)).
 >
@@ -23,7 +23,7 @@
 
 **Reglas**
 
-- Un aviso nuevo entra acá, no en su sección. La fila de la sección dice el estado ("Venció el viernes 18"), sin pedir nada.
+- Un aviso nuevo que pide pagar o decidir entra acá; si solo hay que vigilarlo, en "Ten cuidado" (`ui/inicio-cuidado.js`, ADR 287). Nunca en su sección. La fila de la sección dice el estado ("Venció el viernes 18"), sin pedir nada.
 - El orden vive en un solo sitio, y rojo es solo para lo vencido.
 - Los pagos de la lista y los del Calendario salen de la misma cuenta (`pagosDeInicio()`): si se toca una, la otra también.
 - La hoja se cierra sola cuando se toca algo que abre otra pantalla; las acciones propias empiezan por `resolver-`.
@@ -31,7 +31,7 @@
 
 **Pendiente**
 
-- Sin lugar en Inicio todavía, siguen en su sección: ver D6 del ADR.
+- Sin lugar en Inicio todavía, siguen en su sección: ver Consecuencias del ADR 287.
 - Verlo en un iPhone y un Android reales, y con lector de pantalla.
 
 **Cambios realizados**

@@ -34,6 +34,8 @@ import {
 } from './logic.js';
 import { topeHormiga, aprendidosDe } from '../../infra/hormiga.js';
 import { montosOcultos } from '../../infra/privacidad.js';
+import { nivelActual } from '../../infra/nivel.js';
+import { dineroDeInicio } from '../../infra/inicio.js';
 
 const _MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
   'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -281,6 +283,25 @@ function _deudasConSaldo() {
 }
 
 /**
+ * Cuánto de la deuda se pagaría hoy con las cuentas y qué parte de ellas está
+ * en el fondo. Solo en Avanzado: estaban en Inicio hasta el ADR 287.
+ *
+ * @param {{ total: number, guardado: number }} dinero lo que hay en las cuentas.
+ * @param {{ total: number, deudasSinSaldo: number }} pasivos
+ * @returns {string[]}
+ */
+export function frasesDeCuentas({ total, guardado }, pasivos) {
+  const frases = [];
+  if (!(total > 0)) return frases;
+  if (pasivos.total > 0 && !pasivos.deudasSinSaldo) {
+    const cubre = Math.round((total / pasivos.total) * 100);
+    frases.push(cubre >= 100 ? 'Con tus cuentas podrías pagar hoy toda tu deuda.' : `Con tus cuentas pagarías hoy el ${cubre} % de tu deuda.`);
+  }
+  if (guardado > 0) frases.push(`El ${Math.min(100, Math.round((guardado / total) * 100))} % de tus cuentas está en tu fondo.`);
+  return frases;
+}
+
+/**
  * Tu situación: la salud, lo que realmente tienes y la renta.
  *
  * @param {{ resumen: object, lecturas: object, anio: number, fechaHoy: string, criterios: Array<{estado: string}> }} p
@@ -355,12 +376,15 @@ function _htmlTuSituacion({ resumen, lecturas, anio, fechaHoy, criterios }) {
           <span class="ana-balanza__linea"><span>${etiqueta}</span><strong>${m(valor)}</strong></span>
           <span class="ana-barra ana-balanza__barra" aria-hidden="true"><span style="width:${Math.round(((Number(valor) || 0) / tope) * 100)}%"></span></span>
         </div>`;
+  const masFrases = nivelActual() === 'avanzado'
+    ? frasesDeCuentas(dineroDeInicio({ disponible: Number(activos.totalCuentas) || 0, ahorro: S.ahorro, compromisos: S.compromisos, gastos: S.gastos, hoyISO: fechaHoy }) ?? {}, pasivos) : [];
   const tienes = `
     <section class="ana-tarjeta ana-tienes" aria-labelledby="ana-tienes-titulo">
       <div class="ana-tarjeta__cuerpo">
         <h2 class="ana-rotulo" id="ana-tienes-titulo">Lo que realmente tienes</h2>
         <p class="ana-neto${patrimonioNeto < 0 ? ' ana-neto--negativo' : ''}">${neto}</p>${balanza('tienes', 'Tienes', activos.total)}${balanza('debes', 'Debes', pasivos.total)}
-        ${lectura ? `<p class="ana-texto">${lectura}</p>` : ''}
+        ${lectura ? `<p class="ana-texto">${lectura}</p>` : ''}${masFrases.map(t => `
+        <p class="ana-texto">${t}</p>`).join('')}
       </div>${filaTienes}${filaDebes}
     </section>`;
 

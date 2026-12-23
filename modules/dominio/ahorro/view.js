@@ -316,7 +316,7 @@ function _renderFondoTelefono(fondo, gastosFijosMensuales, tasaAhorro, sugerenci
     </p>
     ${_compromisoTelefono(compromisoMensual, aportes, sugerencia, frecuencia, m)}
     ${_aportesTelefono(aportes)}
-    ${tasaAhorro !== null ? _renderNudgeTasa(tasaAhorro) : ''}`;
+    ${tasaAhorro !== null && tasaAhorro >= 0 ? _renderNudgeTasa(tasaAhorro) : ''}`;
 }
 
 /**
