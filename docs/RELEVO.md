@@ -64,6 +64,12 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 - **Va en:** programado sobre el archivo de calendario del [ADR 237](DECISIONS/237-recordatorios-en-el-calendario-del-telefono.md). Faltan las pruebas en navegador y abrir el PR.
 - **Reservado:** ADR 292.
 
+### Revisión de toda la app como tres personas
+
+- **Cuenta:** Esteban, desde el 2026-12-23.
+- **Va en:** recorriendo cada sección en el teléfono con datos inventados, como la persona que se desanima, la juiciosa y el experto.
+- **Entrega:** un informe con qué mejorar, modificar o eliminar. No cambia código: Esteban elige qué se hace.
+
 ### Documentos fáciles de leer (ORD.2)
 
 - **Cuenta:** Esteban. **Detenido** desde el 2026-12-16 en el [PR 4](https://github.com/estebancuentas140892-star/Finko/pull/4).
