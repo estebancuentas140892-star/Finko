@@ -157,3 +157,29 @@ for (const ancho of [320, 390, 430]) {
     }
   });
 }
+
+for (const [lugar, boton, sugerido] of [['metas', 'Crear mi primera meta', 'metas'], ['apartados', 'Crear mi primera reserva', 'apartados'], ['personales', 'Registrar un préstamo', 'presto'], ['inversion', 'Registrar una inversión', 'inversion']]) {
+  test(`#${lugar} vacío: su botón abre el mismo +, con lo suyo primero`, async ({ page }) => {
+    await sembrar(page, estadoBase(BASE));
+    await page.goto(`/#${lugar}`);
+    await page.getByRole('button', { name: boton }).click();
+    await expect(page.locator('#anotar-titulo')).toHaveText('¿Qué anotamos?');
+    await expect(page.locator('.mano-sugerido')).toHaveAttribute('data-tipo', sugerido);
+  });
+}
+
+test('con algo guardado, la sección no repite el +', async ({ page }) => {
+  await sembrar(page, estadoBase({
+    ...BASE,
+    compromisos: [{ id: 'f', tipo: 'fijo', descripcion: 'Arriendo', categoria: 'Arriendo', monto: 900000, frecuencia: 'Mensual', diaPago: 5, activo: true }],
+    metas: [{ id: 'm', nombre: 'Viaje', montoObjetivo: 1000000, montoActual: 0, completada: false }],
+    apartados: [{ id: 'r', nombre: 'SOAT', montoObjetivo: 600000, montoActual: 0, completado: false }],
+    personales: [{ id: 'p', persona: 'Camila', monto: 80000, pagado: 0, fecha: '2026-12-01', liquidado: false }],
+    inversiones: [{ id: 'i', tipo: 'CDT', nombre: 'CDT', monto: 500000, tasaEA: 10, fechaInicio: '2026-11-01', plazoMeses: 6 }],
+  }));
+  for (const [lugar, seccion, nombre, accion] of [['fijos', 'compromisos', 'Arriendo', 'fijo-agregar'], ['metas', 'metas', 'Viaje', 'nueva-meta'], ['apartados', 'apartados', 'SOAT', 'nuevo-apartado'], ['personales', 'personales', 'Camila', 'nuevo-personal'], ['inversion', 'inversion', 'CDT', 'inversion-nueva']]) {
+    await page.goto(`/#${lugar}`);
+    await expect(page.locator(`#sec-${seccion}`)).toContainText(nombre);
+    await expect(page.locator(`#sec-${seccion} [data-action="${accion}"]:visible`)).toHaveCount(0);
+  }
+});

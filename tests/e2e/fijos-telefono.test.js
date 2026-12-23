@@ -5,6 +5,7 @@
 
 import { test, expect } from '@playwright/test';
 import { estadoBase, sembrar } from './helpers/estado.js';
+import { hacer } from './helpers/registrar.js';
 
 const HOY = '2026-12-22T10:00:00';
 const fijo = (id, descripcion, monto, diaPago, x = {}) => ({ id, tipo: 'fijo', descripcion, monto, diaPago, frecuencia: 'Mensual', activo: true, fechaCreacion: '2026-12-01', ...x });
@@ -236,7 +237,7 @@ test.describe('Contarlo', () => {
 
     test('uno nuevo se guarda en dólares, y uno en pesos pasa a dólares desde Corregir', async ({ page }) => {
       await abrir(page, conDolar());
-      await page.locator('.fijo-agregar').click();
+      await hacer(page, 'fijo-agregar');
       await page.fill('#anotar-texto', 'Netflix 10 dólares cada mes el 6');
       await expect(caja(page)).toContainText('$35.000');
       await expect(caja(page)).toContainText('USD 10, con el dólar a $3.500 de hoy');
@@ -256,7 +257,7 @@ test.describe('Contarlo', () => {
 
   test('una compra a cuotas pregunta cómo se paga', async ({ page }) => {
     await abrir(page);
-    await page.locator('.fijo-agregar').click();
+    await hacer(page, 'fijo-agregar');
     await expect(caja(page)).toContainText('¿Es una compra a cuotas?');
     await page.fill('#anotar-texto', 'Lavadora, 110 mil a 12 cuotas');
     await caja(page).getByRole('button', { name: /Aparte, al almacén/ }).click();

@@ -192,7 +192,6 @@ export function htmlPersonalesTelefono({ lista, hoy, oculto, porPersona = '' }) 
     ${grupo('Sin fecha pactada', sinFecha)}
     ${grupo('Con fecha por delante', adelante)}
     ${grupo('Ya te pagaron', liquidados, false)}
-    <button type="button" class="medeben-mas" data-action="nuevo-personal">${icon('plus')}Registrar un préstamo</button>
     ${porPersona}
     ${htmlPuenteDeudas()}`;
 }

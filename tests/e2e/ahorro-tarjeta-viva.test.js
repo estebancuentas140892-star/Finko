@@ -155,7 +155,7 @@ test.describe('AHO.4 (ADR 216 D14): a 320 px con la letra al 130 % nada se corta
     });
     await page.goto('/#metas');
     await page.waitForSelector('#sec-metas.active', { timeout: 10_000 });
-    await page.locator('[data-action="nueva-meta"]:visible').first().click();
+    await hacer(page, 'nueva-meta');
     const form = page.locator('#form-meta');
     await form.locator('#meta-nombre').fill('Emprendimiento de panadería artesanal');
     expect(await page.evaluate(cortados)).toEqual([]);
@@ -381,7 +381,7 @@ for (const tema of ['dark', 'light']) {
       await page.addInitScript((t) => { localStorage.setItem('fk_theme', t); }, tema);
       await page.goto('/#metas');
       await page.waitForSelector('#sec-metas.active', { timeout: 10_000 });
-      await page.locator('[data-action="nueva-meta"]:visible').first().click();
+      await hacer(page, 'nueva-meta');
       const form = page.locator('#form-meta');
       const malos = [];
       const revisar = async (pantalla) => {

@@ -427,7 +427,7 @@ function _renderEmptyState() {
       </div>
       <h2 class="medeben-vacio__t">Nadie te debe dinero</h2>
       <p class="medeben-vacio__s">Cuando le prestes a alguien, anótalo: verás cuánto te ha devuelto y cuánto falta.</p>
-      <button type="button" class="btn btn-primary medeben-vacio__boton" data-action="nuevo-personal">${icon('plus')}Registrar un préstamo</button>
+      <button type="button" class="btn btn-primary medeben-vacio__boton" data-action="registrar-segun-seccion">${icon('plus')}Registrar un préstamo</button>
       ${htmlPuenteDeudas()}
     </div>
     <div class="empty-state">

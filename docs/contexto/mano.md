@@ -30,6 +30,9 @@
 - `falta()` y `aviso()` se revisan antes de guardar: `guardarLoDeMano()` no valida.
 - `categoriaDicha`, `bancoDicho` y `repiteDicho` marcan lo que eligió la persona: sin ellas, el nombre lo vuelve a decidir.
 
-**Cambios pendientes**: quitar los "Agregar" de las secciones cuando se confirme; probar en un iPhone y un Android reales.
+**Cambios pendientes**: MANO.2, lo que falta para quitar los últimos "Agregar" (tabla en el [ADR 289](../DECISIONS/289-la-seccion-no-repite-el-mas.md) D3); probar en un iPhone y un Android reales.
 
-**Cambios realizados**: 2026-12-23 MANO.1: la pantalla, desde el + (detalle en CHANGELOG).
+**Cambios realizados**
+
+- 2026-12-23 MANO.1: la pantalla, desde el + (detalle en CHANGELOG).
+- 2026-12-23 MANO.1b: las secciones no repiten el +; vacías, su botón lo abre (`registrar-segun-seccion`).

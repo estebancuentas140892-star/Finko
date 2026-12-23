@@ -103,7 +103,7 @@ export function reservasEnTelefono() {
  * La lista en el teléfono (ADR 133 D4): arriba lo reservado con la pastilla
  * de lo que vence en 30 días; debajo los grupos en frase, cada uno una
  * tarjeta con una fila por reserva. AHO.1g (ADR 212 D10): la pista de la
- * rayita va al pie, con "Nueva reserva" al final, como en el lienzo. El aviso de
+ * rayita va al pie; una nueva se agrega con el + (ADR 288). El aviso de
  * proximidad y el comparador quedan para escritorio: la pastilla dice lo mismo
  * que el aviso y cada barra ya trae su rayita.
  */
@@ -146,8 +146,7 @@ function _renderListaTelefono({ listas, proximas, adelante, sinFecha }, activos,
       ${pastilla}
     </section>
     ${gruposHtml}
-    ${pista}
-    <div class="bolsa-lista metas-nueva"><button type="button" class="metas-nueva__btn" data-action="nuevo-apartado"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Nueva reserva</button></div>`;
+    ${pista}`;
 }
 
 /**
@@ -588,7 +587,7 @@ function _vacioTelefono() {
     pose: 'frasco',
     titulo: 'Separa hoy lo que pagarás después',
     linea: 'Como el champú, el desodorante o la ropa: Finko te dice cuánto apartar en cada pago.',
-    primaria: { texto: 'Crear mi primera reserva', accion: 'nuevo-apartado' },
+    primaria: { texto: 'Crear mi primera reserva', accion: 'registrar-segun-seccion' },
     puentes: [htmlPuente({ lugar: 'presupuesto', pregunta: '¿Buscabas ponerle tope a lo que gastas?' })],
   });
 }

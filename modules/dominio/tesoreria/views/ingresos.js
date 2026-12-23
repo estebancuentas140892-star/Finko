@@ -79,7 +79,7 @@ export function renderAltasIngreso() {
             aria-label="Contarle a Finko un ingreso con tu voz">
       ${icon('micro')} Cuéntaselo a Finko
     </button>
-    <p class="ingresos-altas__nota">Fijo: tu salario o un arriendo que recibes. De una vez: una venta, un trabajo suelto o un regalo.</p>`;
+    <p class="ingresos-altas__nota">Fijo: tu salario o un arriendo que recibes.<span class="ingresos-altas__suelto"> De una vez: una venta, un trabajo suelto o un regalo.</span></p>`;
 }
 
 /** Ingresos fijos que la lista muestra (los dados de baja no cuentan). */

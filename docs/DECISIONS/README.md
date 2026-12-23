@@ -284,3 +284,8 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 282 | [En el teléfono, contar algo es del botón Registrar](282-registrar-es-la-puerta-para-contar.md) | Vigente (ajusta el 277, 243 D3 y 227 D1) |
 | 283 | [Deudas: qué pagar este mes, por cuál empezar y cuánto baja cada pago](283-deudas-dice-por-cual-empezar.md) | Vigente (en el teléfono sustituye las deudas del 182, 189, 190, 191, 202, 203, 209 y 215 D3; cambia el 002 D3) |
 | 284 | [En el teléfono, lo que hay que resolver está en Inicio](284-los-avisos-viven-en-inicio.md) | Vigente (en el teléfono sustituye partes del 099, 149, 150, 184, 188, 270, 276, 279 y 283; retira la hamaca del 155) |
+| 285 | [En el teléfono, cada sección abre con una portada de su color](285-el-aspecto-del-telefono.md) | Vigente (cambia el aspecto del 270, 271, 273 y 275 en adelante) |
+| 286 | [En el teléfono, Inicio da un consejo a la vez](286-finko-te-aconseja-en-inicio.md) | Vigente (sustituye partes del 270) |
+| 287 | [En el teléfono, Inicio es un cartel de lo importante](287-inicio-es-un-cartel.md) | Vigente (sustituye partes del 270 y 284) |
+| 288 | [En el teléfono, el + abre todos los formularios y son uno solo](288-un-solo-formulario-desde-el-mas.md) | Vigente (en el teléfono supera el 148 y sustituye partes del 275) |
+| 289 | [En el teléfono, una sección no repite lo que hace el +](289-la-seccion-no-repite-el-mas.md) | Vigente (completa el 288; retira botones del 135, 212 y 277) |
