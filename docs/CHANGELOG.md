@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(limites): Límites tiene su propio color · 2026-12-23
+
+Aplica el [ADR 285](DECISIONS/285-el-aspecto-del-telefono.md) D1 (cada portada, del color de su parte), ficha [`contexto/aspecto-telefono.md`](contexto/aspecto-telefono.md). SW v1062. Solo el teléfono.
+
+- La portada, la pestaña y la barra de Límites usaban el durazno de Día a día. Pasan al amarillo de su parte, el que ya tenían sus íconos y el formulario del +.
+- Lo que se pasó de un límite sigue en ámbar, con ícono y texto.
+
 ### feat(limites): LIM.3, Límites dice cuánto queda · 2026-12-23
 
 [ADR 290](DECISIONS/290-limites-dice-cuanto-queda.md), ficha [`contexto/limites-telefono.md`](contexto/limites-telefono.md). SW v1061. La pantalla, solo en el teléfono; dos cuentas cambian en toda la app.

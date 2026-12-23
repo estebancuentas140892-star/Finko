@@ -8,7 +8,7 @@
 
 - **Objetivo**       : que Finko se vea moderno sin perder rapidez ni contraste.
 - **Estado actual**  : aplicado bajo 1024 px en Inicio, Gastos (cuatro pestañas), Más, Buscar, Registrar y Primer uso.
-- **Verificado contra**: ASP.1 (2026-12-23, SW v1055).
+- **Verificado contra**: portada de Límites (2026-12-23, SW v1062).
 
 **Dónde vive**
 
@@ -35,4 +35,5 @@
 
 **Cambios realizados**
 
+- 2026-12-23: Límites deja el color de Día a día y usa el suyo.
 - 2026-12-23 ASP.1 (ADR 285): portada, hoja, botones y Deudas corta en Principiante.

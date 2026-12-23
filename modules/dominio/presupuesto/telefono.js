@@ -72,7 +72,7 @@ function _cabeza(m, llevas) {
   const pie = hay ? `<p class="lim-usaste">Usaste ${esc(deTanto(m.usado, m.total))}</p>${m.dias ? `<p>${m.dias === 1 ? 'Hoy termina el mes' : `Faltan ${m.dias} días, contando hoy`}</p>` : ''}`
     : `${cifra ? '<p>' : '<p class="lim-todavia">'}${m.pasado ? 'En ese mes no tenías límites' : 'Todavía no tienes límites'}</p>${cifra || m.pasado ? '' : '<p>Pon uno y aquí verás cuánto te queda.</p>'}`;
   return `
-    <div class="dia-cabeza portada" data-parte="gast">
+    <div class="dia-cabeza portada" data-parte="presupuesto">
       <p class="dia-cabeza__mes">${rotulo} <button type="button" class="dia-mes" data-action="limite-elegir-mes" aria-haspopup="dialog" aria-label="Cambiar de mes, ahora ${nombre}">${nombre}${icon('chevron-down')}</button></p>
       ${cifra ? `<p class="dia-cabeza__total"><span class="dia-total dia-cifra" style="--n:${cifra.length}">${esc(cifra)}</span></p>` : ''}
       ${hay ? htmlBarraLimite({ gastado: m.usado, limite: m.total }) : ''}

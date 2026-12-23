@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-23. Última tarea cerrada: Límites en el teléfono (LIM.3).
+> Revisado: 2026-12-23. Última tarea cerrada: el color de Límites.
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -25,6 +25,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**Límites tiene su propio color - 2026-12-23**
+Ya no usa el durazno de Día a día. SW v1062.
+
 **Límites dice cuánto queda - 2026-12-23**
 Pantalla nueva en el teléfono; "cerca" desde el 80 % ([ADR 290](DECISIONS/290-limites-dice-cuanto-queda.md)). SW v1061.
 
@@ -36,9 +39,6 @@ De Netflix a ViX cambia también el logo. SW v1060.
 
 **Las secciones no repiten el + - 2026-12-23**
 Salen los "Agregar" que el + ya cubre ([ADR 289](DECISIONS/289-la-seccion-no-repite-el-mas.md)). SW v1058.
-
-**El + llena todos los formularios - 2026-12-23**
-Uno solo para todo, que cambia de tipo sin perder nada ([ADR 288](DECISIONS/288-un-solo-formulario-desde-el-mas.md)). SW v1057.
 
 ---
 
