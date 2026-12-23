@@ -12,6 +12,18 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(limites): LIM.3, Límites dice cuánto queda · 2026-12-23
+
+[ADR 290](DECISIONS/290-limites-dice-cuanto-queda.md), ficha [`contexto/limites-telefono.md`](contexto/limites-telefono.md). SW v1061. La pantalla, solo en el teléfono; dos cuentas cambian en toda la app.
+
+- Una cifra con lo que queda del mes, cada límite con su barra, lo que no tiene límite y los gastos pequeños. Intermedio ve cuánto puede gastar por día; Avanzado, las partes y tres meses.
+- Un límite por dentro: en qué se va, sus gastos, los meses anteriores, cambiar y quitar con "Deshacer".
+- "Cerca" pasa del 75 % al 80 % en toda la app. El límite de una parte ya no se suma además del de su categoría.
+- Un límite que cambia guarda su valor anterior: los meses pasados se miden con el de entonces.
+- El valor sugerido deja lo gastado por debajo del 80 %, y el formulario ya no promete avisar: "Lo verás en Inicio".
+- Salen del teléfono el plan por grupos, el dinero extraordinario, la suscripción larga, la sugerencia con Tino, "Nuevo" y la hoja "Resumen · Límites".
+- Las pruebas de la pantalla anterior se reescribieron o se quitaron con ella.
+
 ### fix(fijos): el logo sigue al nombre corregido · 2026-12-23
 
 Ficha [`contexto/fijos-telefono.md`](contexto/fijos-telefono.md). SW v1060. Sin cambio de esquema.

@@ -100,6 +100,7 @@ import { initAnotar } from './anotar-puerta.js';
 import { initReciboGasto } from './recibo-gasto.js';
 import { initReciboFijo } from './recibo-fijo.js';
 import { initReciboDeuda } from './recibo-deuda.js';
+import { initReciboLimite } from './recibo-limite.js';
 import { initInstallPrompt } from './install-prompt.js';
 import { initSwAviso } from './sw-aviso.js';
 import { mostrarNovedadesSiHay } from './novedades.js';
@@ -205,6 +206,7 @@ initAnotar();
 initReciboGasto();
 initReciboFijo();
 initReciboDeuda();
+initReciboLimite();
 initInstallPrompt();
 renderAll();
 // MES.1 (ADR 235 D3): la app que vuelve a la vista en otro mes se repinta

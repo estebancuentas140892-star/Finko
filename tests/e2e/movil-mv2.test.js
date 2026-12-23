@@ -877,42 +877,6 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect(hoja.locator('.ficha-fijo__papelera')).toHaveAttribute('aria-label', 'Eliminar esta deuda');
   });
 
-  test('Límites: los topes son filas en una tarjeta y cada una abre su hoja (ADR 132 D8)', async ({ page }) => {
-    await sembrar(page, estadoBase({
-      cuentas: CUENTAS,
-      presupuestos: [
-        { id: 'p1', categoria: 'Restaurantes', montoMensual: 200_000, activo: true, fechaCreacion: '2026-01-01T00:00:00.000Z' },
-        { id: 'p2', categoria: 'Mercado', montoMensual: 600_000, activo: true, fechaCreacion: '2026-01-01T00:00:00.000Z' },
-      ],
-      gastos: [
-        { id: 'g1', categoria: 'Restaurantes', monto: 215_900, fecha: fechaDelMes(1), cuentaId: 'c1' },
-        { id: 'g2', categoria: 'Mercado', monto: 300_700, fecha: fechaDelMes(1), cuentaId: 'c1' },
-        { id: 'g3', categoria: 'Ropa', monto: 159_900, fecha: fechaDelMes(1), cuentaId: 'c1' },
-      ],
-    }));
-    await page.goto('/#presupuesto');
-    const filas = page.locator('.limites-lista .limite-fila');
-    await expect(filas).toHaveCount(2, { timeout: 10_000 });
-    await expect(page.locator('.envelope')).toHaveCount(0);
-    // GAS.15j (ADR 196 D1): una lista, lo usado y el estado en la barra, sin
-    // la suma de los límites al pie.
-    await expect(page.locator('.estilo-olla')).toHaveCount(0);
-    await expect(filas.first()).toHaveAttribute('data-estado', 'excedido');
-    await expect(filas.nth(1)).toHaveAttribute('data-estado', 'ok');
-    await expect(filas.first().locator('.limite-fila__queda')).toHaveText(/Te pasaste\s*\$15\.900/);
-    await expect(filas.first().locator('.limite-fila__uso')).toHaveText('$215.900 de $200.000');
-    await expect(page.locator('.envelope-huerfanas__btn').first()).toContainText('Límite');
-
-    await filas.first().locator('.list-item__detalle').click();
-    const hoja = page.locator('#modal-detalle-fila[data-open]');
-    await expect(hoja.locator('.detalle-fila__titulo')).toHaveText('Restaurantes');
-    await expect(hoja.locator('.detalle-limite__estado')).toHaveText('Pasó su límite por $15.900 · 108%');
-    await expect(hoja.locator('.detalle-fila__accion')).toHaveText(['Cambiar el límite', 'Quitar este límite']);
-    await hoja.locator('[data-target-action="editar-presupuesto"]').click();
-    await expect(page.locator('#modal-presupuesto[data-open]')).toBeVisible();
-    await expect(page.locator('#modal-detalle-fila[data-open]')).toHaveCount(0);
-  });
-
   test('Nuevo gasto: pregunta en frase y "Sale de" se cambia en el desplegable de Finko (ADR 132 D9, 142 D4)', async ({ page }) => {
     await sembrar(page, estadoBase({
       cuentas: [

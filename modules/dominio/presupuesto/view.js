@@ -9,8 +9,6 @@ import { propiasParaElegir } from '../../infra/categorias-propias.js';
 import { f, esc as _esc, hoy } from '../../infra/utils.js';
 import { ve } from '../../infra/nivel.js';
 import { icon, iconoCategoria, tejaCategoria } from '../../infra/icons.js';
-import { htmlTinoSol } from '../../infra/ilustraciones.js';
-import { esPrimeraVisita, htmlPuente, htmlVerParaQue } from '../../ui/orientacion.js';
 import { htmlTecladoFinko } from '../../ui/teclado-finko.js';
 import { htmlFacturaSello } from '../../ui/factura.js';
 import { htmlRenglonPapel, htmlCifraPapel } from '../../ui/papel.js';
@@ -40,17 +38,11 @@ import {
   progresoHormiga,
   calcularProgresoSubcategorias,
   esLimitePorSubcategoria,
-  resumenLimitesDelMes,
-  sinLimiteDelMes,
-  categoriaParaSugerirLimite,
-  UMBRAL_ALERTA,
   gastoPorSubcategoria,
-  esLimiteDeUnaParte,
 } from './logic.js';
+import { htmlLimitesTelefono } from './telefono.js';
 import { estimarSalarioMensual } from '../../infra/financiero.js';
-import { mesBloque, htmlMesDelRotulo } from '../../infra/mes-bloque.js';
-import { montosOcultos, htmlOjoTarjeta } from '../../infra/privacidad.js';
-import { SALDO_MASCARA } from '../../infra/render.js';
+import { mesBloque } from '../../infra/mes-bloque.js';
 import { aprendidosDe, etiquetaConcepto } from '../../infra/hormiga.js';
 import {
   sugerirMontoTope,
@@ -82,74 +74,9 @@ export function renderPanelPresupuesto() {
   const { anio, mes: mes0 } = mesBloque();
   const mes = mes0 + 1;
 
-  // GAS.7b (ADR 179 D2): en el teléfono la lente abre con su tarjeta, que
-  // lleva el mes y el ojo del bloque.
-  el.innerHTML = (_enMovil() ? _renderHeroLimites(anio, mes) : '') + _renderResumenGrupos(anio, mes);
+  // En el teléfono, Límites tiene su propia pantalla (ADR 290).
+  el.innerHTML = _enMovil() ? htmlLimitesTelefono() : _renderResumenGrupos(anio, mes);
   _sincronizarBotonEncabezado();
-}
-
-/**
- * La tarjeta de Límites (GAS.7b, ADR 179 D2 y D6): lo que queda de los topes
- * del mes, la barra de lo usado y "Usaste $X de $Y · N límite pasado". Si se
- * pasó del total, lo dice. Sin topes, la invitación a poner el primero.
- *
- * @param {number} anio
- * @param {number} mes - 1-12
- * @returns {string} HTML.
- */
-function _renderHeroLimites(anio, mes) {
-  const r = resumenLimitesDelMes(S.presupuestos ?? [], S.gastos ?? [], anio, mes);
-  const oculto = montosOcultos('presupuesto');
-  const m = (n) => (oculto ? SALDO_MASCARA : f(n));
-  const mesTxt = htmlMesDelRotulo();
-
-  // GAS.8f (ADR 182 D6): sin límites no hay tarjeta; el primer uso explica
-  // qué es un límite.
-  if (r.cantidad === 0) return '';
-
-  const pasado = r.queda < 0;
-  const usado = r.asignado > 0 ? Math.round((r.gastado / r.asignado) * 100) : 0;
-  const pct = Math.min(100, usado);
-  // GAS.15j (ADR 196 D1): como la página 9 del lienzo, una sola línea, "Usaste
-  // $563.400 de $1.160.000 · faltan 9 días", y la barra; cuántos límites son
-  // lo dice "Tus límites · 4" y el porcentaje, la barra.
-  const dias = _textoDiasDelMes(anio, mes);
-  return `
-    <div class="hero-limites portada">
-      <p class="hero-limites__label">${pasado ? 'Te pasaste en' : 'Te queda para gastar en'} ${mesTxt}</p>
-      <p class="hero-limites__valor" data-cabe="tarjeta">${_conSignoLimites(m(Math.abs(r.queda)))}</p>${htmlOjoTarjeta(oculto)}${oculto ? '' : `
-      <p class="hero-limites__linea">Usaste <span class="fk-unidad"><strong>${m(r.gastado)}</strong> de ${m(r.asignado)}</span>${dias ? `, <span class="fk-unidad">${dias}</span>` : ''}</p>
-      <div class="hero-limites__barra" role="progressbar" aria-label="Lo que usaste de tus límites: ${usado} %"
-           aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}">
-        <span class="hero-limites__barra-fill" style="--limites-pct: ${oculto ? 0 : pct}%"></span>
-      </div>`}
-    </div>`;
-}
-
-/** "faltan 9 días", "falta 1 día" u "hoy cierra el mes"; '' en un mes cerrado (GAS.15j). */
-function _textoDiasDelMes(anio, mes) {
-  const dias = _diasParaCerrar(anio, mes);
-  if (dias === null) return '';
-  if (dias === 0) return 'hoy cierra el mes';
-  return dias === 1 ? 'falta 1 día' : `faltan ${dias} días`;
-}
-
-/**
- * Los días que le quedan al mes que muestra el bloque, o null si ya cerró.
- *
- * @param {number} anio
- * @param {number} mes - 1-12
- * @param {Date} [hoyDate]
- * @returns {number | null}
- */
-function _diasParaCerrar(anio, mes, hoyDate = new Date()) {
-  if (anio !== hoyDate.getFullYear() || mes !== hoyDate.getMonth() + 1) return null;
-  return new Date(anio, mes, 0).getDate() - hoyDate.getDate();
-}
-
-/** El "$" chico y arriba, como en la tarjeta de Día a día (ADR 157 D4). */
-function _conSignoLimites(txt) {
-  return txt.startsWith('$') ? `<span class="hero-limites__signo">$</span>${txt.slice(1)}` : txt;
 }
 
 /**
@@ -187,7 +114,7 @@ function _sincronizarBotonEncabezado() {
  *
  * El argumento que lo cierra es el trato asimétrico del [ADR 019]: Necesidades
  * se monitorea y nunca se alarma, Ahorro celebra superar la meta, y solo
- * Estilo de vida tiene alerta al 75% y excedido al 100%. O sea que **de las
+ * Estilo de vida tiene alerta al 80% y excedido al 100%. O sea que **de las
  * tres tarjetas de "Límites de gasto", exactamente una se comportaba como un
  * límite de gasto.**
  *
@@ -247,15 +174,6 @@ function _renderResumenGrupos(anio, mes) {
   // ADR 132 D8: con plan, los avisos de cada grupo van dentro de su tarjeta;
   // sin plan (no hay tarjeta) siguen sueltos arriba.
   const avisosPlan = mensajes.filter(m => m.grupo && !_esMensajeDeCategoria(m));
-  // GAS.7f (ADR 179 D6): en el teléfono la lente abre con los topes por
-  // estado, como el tablero; el plan del mes, que el tablero no trae, no se
-  // borra: baja al final.
-  if (_enMovil()) {
-    return `
-    ${_renderDetalleEstiloVida(anio, mes, asignadoPorGrupo['estilo-de-vida'] ?? 0, notasCategoria)}
-    ${_renderRefuerzoCombinado(mensajes)}
-    ${dist ? _renderFranjaPlan(resumen, mes, avisosPlan) : avisosPlan.map(_renderNudge).join('')}`;
-  }
   return `
     ${_renderRefuerzoCombinado(mensajes)}
     ${dist ? _renderFranjaPlan(resumen, mes, avisosPlan) : avisosPlan.map(_renderNudge).join('')}
@@ -320,13 +238,7 @@ function _renderFranjaPlan(resumen, mes, avisos = []) {
       <p class="plan-franja__aviso plan-franja__aviso--${nivel}" role="${nivel === 'excedido' ? 'alert' : 'status'}">${iconoCategoria(_NUDGE_ICONO[nivel])}<span>${_esc(m.mensaje)}</span></p>`;
   }).join('');
 
-  // SIT.2c (ADR 203 D9): en el teléfono, con los tres grupos en 0 % una fila
-  // dice cuándo se llena, en vez de tres líneas en 0 %. Escritorio no cambia.
-  const sinDatos = _enMovil() && ['estilo-de-vida', 'necesidades', 'ahorro'].every(g => (resumen[g]?.pct ?? 0) === 0);
-  const cuerpo = sinDatos
-    ? `
-      <p class="plan-franja__vacio"><span class="plan-franja__vacio-icono" aria-hidden="true">${icon('presupuesto')}</span><span>Se llena cuando registres gastos: estilo de vida, necesidades y ahorro.</span></p>`
-    : `
+  const cuerpo = `
       <ul class="plan-franja__lista" role="list">${lineas}</ul>`;
 
   return `
@@ -472,58 +384,12 @@ function _renderDetalleEstiloVida(anio, mes, presupuestoEV, notasCategoria = new
 
   // ADR 132 D6: el vacío trae su propio "Crear límite"; con él, el "+" del
   // encabezado se esconde en el teléfono (un botón siempre, ADR 077 D4).
-  // ADR 132 D8: en el teléfono los topes son filas en una sola tarjeta y cada
-  // una abre su hoja; desde 1024px siguen los sobres con sus acciones. El
-  // límite de deseos pequeños, si lo hay, es la última fila.
-  const movil = _enMovil();
-  // GAS.8f (ADR 182 D6): en el teléfono, la alerta del límite más cerca,
-  // "Tus límites" en una lista con su pastilla, la sugerencia con Tino y
-  // "Otras categorías sin límite"; lo que el tablero no trae (la suma de los
-  // topes, el extraordinario, la suscripción larga) sigue al final.
-  if (movil) {
-    const personalizadas = S.categoriasPersonalizadas ?? [];
-    const sinLimite = sinLimiteDelMes(S.presupuestos, gastos, anio, mes)
-      .filter(s => _puedeTenerTope(s.categoria, personalizadas));
-    const extra = `
-      ${_renderExtraordinario(extraordinarioDelMes(S.ingresosPuntuales, anio, mes), presupuestoEV)}
-      ${_renderSuscripcionLarga(suscripcion)}`;
-    if (activos.length === 0) {
-      const empieza = [...sinLimite].sort((a, b) => b.cantidad - a.cantidad || b.gastado - a.gastado)[0];
-      return `
-    <div class="estilo-limites estilo-limites--primera">
-      ${_renderPonleUnTope(Boolean(empieza))}
-      ${_renderLaQueMasUsas(empieza)}
-      ${_renderOtrasConGastos(sinLimite.filter(x => x.categoria !== empieza?.categoria))}${empieza ? '' : `
-      ${htmlPuente({ lugar: 'gast', pregunta: 'Un límite se mide con lo que anotas en', destino: 'Gastos › Día a día' })}`}${esPrimeraVisita('presupuesto') ? `
-      ${htmlVerParaQue('presupuesto')}` : ''}
-      ${extra}
-    </div>`;
-    }
-    const filas = activos.map(p => _renderFilaLimite(p, gastos, anio, mes));
-    const hormiga = _renderFilaHormiga(anio, mes);
-    if (hormiga) filas.push(hormiga);
-    const sugerida = _sugerenciaVigente(categoriaParaSugerirLimite(sinLimite), anio, mes);
-    return `
-    <div class="estilo-limites estilo-limites--lista">
-      <div class="limites-cabeza">
-        <h3 class="limites-cabeza__titulo">Tus límites <span class="limites-cabeza__cuantos deudas-puerta__cuantas">${filas.length}</span></h3>
-        <button type="button" class="limites-cabeza__nuevo" data-action="nuevo-presupuesto">${icon('plus')}Nuevo</button>
-      </div>
-      <div class="limites-lista">${filas.join('')}</div>
-      ${_renderSugerenciaLimite(sugerida, anio, mes)}
-      ${_renderSinPresupuesto(activos, sugerida?.categoria)}
-      ${extra}
-    </div>`;
-  }
-  const filaHormiga = '';
   const lista = activos.length === 0
     ? `<div class="empty-state estilo-limites__vacio-caja">
         <p class="estilo-limites__vacio">${vacio}</p>
         <button type="button" class="btn btn-primary" data-action="nuevo-presupuesto">${icon('plus')}Crear límite</button>
       </div>`
-    : movil
-      ? `<div class="limites-lista">${activos.map(p => _renderFilaLimite(p, gastos, anio, mes)).join('')}${filaHormiga}</div>`
-      : `<div class="envelope-list">${activos.map(p => _renderEnvelope(p, gastos, anio, mes, notasCategoria.get(p.categoria))).join('')}</div>`;
+    : `<div class="envelope-list">${activos.map(p => _renderEnvelope(p, gastos, anio, mes, notasCategoria.get(p.categoria))).join('')}</div>`;
 
   // El resumen cuenta cuántos topes se pasaron: es lo primero que se busca.
   const excedidos = activos.filter(p => calcularProgreso(p, gastos, anio, mes).estado === 'excedido').length;
@@ -537,149 +403,11 @@ function _renderDetalleEstiloVida(anio, mes, presupuestoEV, notasCategoria = new
       ${_renderOllaFinita(cobertura, excedidos, activos.length)}
       ${_renderExtraordinario(extraordinarioDelMes(S.ingresosPuntuales, anio, mes), presupuestoEV)}
       ${lista}
-      ${filaHormiga ? '' : _renderHormiga(anio, mes)}
+      ${_renderHormiga(anio, mes)}
       ${_renderSugerenciaTope(sugerencia)}
       ${_renderSinPresupuesto(activos)}
       ${_renderSuscripcionLarga(suscripcion)}
     </div>`;
-}
-
-// ── LÍMITES EN EL TELÉFONO (GAS.8f, ADR 182 D6) ──────────────────
-
-/** "este mes" en el mes corriente; "en octubre" en otro. */
-function _cuandoMes(anio, mes) {
-  return _diasParaCerrar(anio, mes) === null ? `en ${_MESES_CORTOS[mes - 1] ?? ''}` : 'este mes';
-}
-
-/** La sugerencia del mes, salvo que se haya descartado ("Ahora no"). */
-function _sugerenciaVigente(sugerida, anio, mes) {
-  if (!sugerida) return null;
-  const clave = `${anio}-${String(mes).padStart(2, '0')}:${sugerida.categoria}`;
-  return S.config?.limiteSugerenciaDescartada === clave ? null : { ...sugerida, clave };
-}
-
-/**
- * La sugerencia girasol de Límites: la categoría sin tope con más gastos
- * del mes, con "Poner límite a {categoría}" y "Ahora no" (la descarta en
- * ese mes, `S.config.limiteSugerenciaDescartada`).
- *
- * @param {{categoria:string, gastado:number, cantidad:number, clave:string} | null} s
- * @param {number} anio
- * @param {number} mes - 1-12
- * @returns {string}
- */
-function _renderSugerenciaLimite(s, anio, mes) {
-  if (!s) return '';
-  const cat = _esc(s.categoria);
-  return `
-      <section class="sugerencia limites-sugerencia" aria-labelledby="limites-sugerencia-t">
-        ${htmlTinoSol('pensando', { tamano: 54, clase: 'sugerencia__tino' })}
-        <div class="sugerencia__textos">
-          <p class="sugerencia__titulo" id="limites-sugerencia-t">Has hecho ${s.cantidad} gastos en ${cat} ${_cuandoMes(anio, mes)}</p>
-          <p class="sugerencia__texto">Suman ${f(s.gastado)}. ¿Qué tal si le pones un límite para decidir cuánto quieres gastar ahí?</p>
-          <div class="limites-sugerencia__botones">
-            <button type="button" class="btn btn-primary btn-sm" data-action="nuevo-presupuesto" data-categoria="${cat}">Poner límite a ${cat}</button>
-            <button type="button" class="btn btn-ghost btn-sm" data-action="limites-sugerencia-descartar"
-                    data-clave="${_esc(s.clave)}">Ahora no</button>
-          </div>
-        </div>
-      </section>`;
-}
-
-/**
- * GAS.15j ([ADR 196](../../../docs/DECISIONS/196-los-limites-del-lienzo.md)
- * D2): la primera vez, como la página 9 del lienzo: Tino con su paraguas de
- * hoja en una tarjeta, "Ponle un tope a lo que más gastas" y cuándo avisa
- * Finko (antes "¿Qué es un límite?" con tres pasos, GAS.13h). ORI.1d (ADR
- * 215 D3): con gastos, Tino pequeño y solo el título; "La que más usas"
- * ya dice por dónde empezar.
- *
- * @param {boolean} [conGastos]
- */
-function _renderPonleUnTope(conGastos = false) {
-  return `
-      <section class="limites-vacio${conGastos ? ' limites-vacio--chico' : ''}" aria-labelledby="limites-vacio-t">
-        ${htmlTinoSol('ataja', { tamano: conGastos ? 56 : 104, clase: 'limites-vacio__tino' })}
-        <div class="limites-vacio__textos">
-          <h2 class="limites-vacio__titulo" id="limites-vacio-t">Ponle un tope a lo que más gastas</h2>${conGastos ? '' : `
-          <p class="limites-vacio__texto">Finko te avisa cuando llegues al ${Math.round(UMBRAL_ALERTA * 100)} % del límite.</p>`}
-        </div>
-      </section>`;
-}
-
-/**
- * "La que más usas": la categoría con más gastos del mes y "Poner límite".
- * Sin gastos todavía, el botón de crear el primero.
- */
-function _renderLaQueMasUsas(e) {
-  if (!e) {
-    return `
-      <button type="button" class="btn btn-primary btn-block limites-primero__cta" data-action="nuevo-presupuesto">${icon('plus')}Crear mi primer límite</button>`;
-  }
-  const cat = _esc(e.categoria);
-  const teja = tejaCategoria(iconoDeCategoriaGasto(e.categoria, S.categoriasPersonalizadas), 'presupuesto', tonoDeCategoria(e.categoria));
-  return `
-      <button type="button" class="limites-empieza" data-action="nuevo-presupuesto" data-categoria="${cat}"
-              aria-label="La que más usas: ${cat}, ${f(e.gastado)}. Poner límite">
-        <span class="limites-empieza__teja" aria-hidden="true">${teja}</span>
-        <span class="limites-empieza__textos">
-          <span class="limites-empieza__k">La que más usas</span>
-          <span class="limites-empieza__titulo">${cat}: <span class="fk-unidad">${f(e.gastado)}</span></span>
-        </span>
-        <span class="limites-empieza__cta" aria-hidden="true">Poner límite</span>
-      </button>`;
-}
-
-/** "Otras categorías con gastos": un chip por categoría que abre su límite. */
-function _renderOtrasConGastos(otras) {
-  if (otras.length === 0) return '';
-  return `
-      <section class="limites-otras" aria-labelledby="limites-otras-t">
-        <p class="limites-otras__t" id="limites-otras-t">Otras categorías con gastos</p>
-        <div class="limites-otras__chips">${otras.map(o => `
-          <button type="button" class="limites-otras__chip" data-action="nuevo-presupuesto" data-categoria="${_esc(o.categoria)}"
-                  aria-label="Poner límite a ${_esc(o.categoria)}">${_esc(o.categoria)}</button>`).join('')}
-        </div>
-      </section>`;
-}
-
-/** La pastilla de cada estado y su texto (ADR 182 D6). */
-const _PASTILLA_LIMITE = {
-  excedido: 'Te pasaste',
-  alerta:   'Cerca',
-  ok:       'Vas bien',
-};
-
-/**
- * Una fila de "Tus límites" en el teléfono: la teja en su tono, "Usaste $X
- * de $Y", lo que queda (o "por encima") a la derecha y la barra con su
- * pastilla. La fila entera abre su hoja.
- */
-function _renderFilaEstado(cat, icono, accion, idAttr, { gastado, asignado, restante, porcentaje, estado }, subs) {
-  const pasado = restante < 0;
-  // SIT.1d (ADR 202 D8): el nombre solo en su renglón; debajo, el uso y el
-  // veredicto como dos unidades que bajan enteras si no caben juntas.
-  const veredicto = pasado
-    ? `Te pasaste <strong>${f(-restante)}</strong>`
-    : gastado <= 0 ? 'Sin gastos este mes' : `Quedan <strong>${f(restante)}</strong>`;
-  return `
-    <article class="limite-fila limite-fila--estado list-item--detalle" data-estado="${estado}"${idAttr}>
-      <button type="button" class="list-item__detalle" data-action="${accion}"${idAttr}
-              aria-label="Ver el límite de ${cat}"></button>
-      <span class="limite-fila__teja" aria-hidden="true">${tejaCategoria(icono, 'presupuesto', tonoDeCategoria(cat.split(' · ')[0]))}</span>
-      <div class="limite-fila__info">
-        <p class="limite-fila__nombre fila__nombre">${cat}</p>
-        <p class="lim-par">
-          <span class="limite-fila__uso fk-unidad"><strong>${f(gastado)}</strong> de ${f(asignado)}</span>
-          <span class="limite-fila__queda limite-fila__queda--${estado} fk-unidad">${veredicto}</span>
-        </p>
-      </div>
-      <div class="limite-fila__estado-fila">
-        <span class="limite-fila__barra" role="progressbar" aria-valuenow="${porcentaje}" aria-valuemin="0" aria-valuemax="100"
-              aria-label="Uso del límite de ${cat}: ${porcentaje}%. ${_PASTILLA_LIMITE[estado] ?? _PASTILLA_LIMITE.ok}"><span class="limite-fila__barra-fill" style="--limite-pct: ${Math.min(porcentaje, 100)}%"></span></span>
-      </div>
-      ${subs}
-    </article>`;
 }
 
 // ── SUGERENCIAS DEL MOTOR (LIM.1c, ADR 044) ──────────────────────
@@ -859,8 +587,6 @@ function _renderEnvelope(presupuesto, gastos, anio, mes, nota = '') {
     </article>`;
 }
 
-// ── EN EL TELÉFONO: FILAS CON HOJA (ADR 132 D8) ──────────────────
-
 /** Bajo el corte de escritorio de la app (1024px), como Por pagar (ADR 117). */
 function _enMovil() {
   return window.matchMedia?.('(max-width: 1023.98px)').matches === true;
@@ -868,7 +594,7 @@ function _enMovil() {
 
 /**
  * Lo que dice un tope bajo su barra: "Pasó por $X" en rojo, "Quedan $X" en
- * ámbar desde el 75 % y neutro antes. Lo comparten la fila y su hoja.
+ * ámbar desde el 80 % y neutro antes.
  *
  * @param {{ restante: number, estado: string }} progreso
  * @returns {{ texto: string, tono: string }}
@@ -879,49 +605,10 @@ export function estadoDeLimite({ restante, estado }) {
 }
 
 /**
- * Una fila de tope: teja, categoría con lo gastado al lado, la barra y debajo
- * lo que queda (o en cuánto se pasó) con el porcentaje de su tope. Sin botones:
- * la fila entera abre su hoja, con cambiar y quitar.
- *
- * @param {string} cat - nombre ya escapado.
- * @param {string} icono - id del símbolo.
- * @param {string} accion - `limite-detalle` u `hormiga-detalle`.
- * @param {string} id - id del tope ('' para deseos pequeños).
- * @param {{ gastado: number, asignado: number, restante: number, porcentaje: number, estado: string }} progreso
- */
-function _renderFila(cat, icono, accion, id, { gastado, asignado, restante, porcentaje, estado }, subs = '') {
-  const { texto, tono } = estadoDeLimite({ restante, estado });
-  const idAttr = id ? ` data-id="${_esc(id)}"` : '';
-  if (_enMovil()) {
-    return _renderFilaEstado(cat, icono, accion, idAttr, { gastado, asignado, restante, porcentaje, estado }, subs);
-  }
-  return `
-    <article class="limite-fila list-item--detalle" data-estado="${estado}"${idAttr}>
-      <button type="button" class="list-item__detalle" data-action="${accion}"${idAttr}
-              aria-label="Ver el límite de ${cat}"></button>
-      <span class="limite-fila__teja" aria-hidden="true">${tejaCategoria(icono, 'presupuesto', tonoDeCategoria(cat.split(' · ')[0]))}</span>
-      <div class="limite-fila__info">
-        <p class="limite-fila__linea">
-          <span class="limite-fila__nombre">${cat}</span>
-          <span class="limite-fila__gastado">${f(gastado)}</span>
-        </p>
-        <div class="progress" role="progressbar" aria-valuenow="${porcentaje}" aria-valuemin="0" aria-valuemax="100"
-             aria-label="Progreso de ${cat}: ${porcentaje}%">
-          <div class="progress-bar ${_claseProgreso(porcentaje)}" style="width:${Math.min(porcentaje, 100)}%"></div>
-        </div>
-        <p class="limite-fila__meta">
-          ${_lineaFilaLimite({ texto, tono, restante, asignado, porcentaje })}
-        </p>
-        ${subs}
-      </div>
-    </article>`;
-}
-
-/**
  * LIM.2 (ADR 164): bajo un tope por subcategoría, una línea por cada una
  * con su barra fina y "$gastado de $máximo", y lo gastado sin límite
  * propio (cuenta solo en el total). '' si el tope es de toda la categoría.
- * Lo comparten la fila del teléfono, el sobre de escritorio y la hoja.
+ * Lo comparten el sobre de escritorio y la hoja.
  *
  * @param {import('../../core/state.js').Presupuesto} presupuesto
  * @param {import('../../core/state.js').Gasto[]} gastos
@@ -951,57 +638,6 @@ export function htmlSubcategoriasLimite(presupuesto, gastos, anio, mes) {
   return `
       <ul class="limite-subs-lista" role="list" aria-label="Límites por subcategoría de ${_esc(presupuesto.categoria)}">${filas}
       </ul>${resto}`;
-}
-
-/**
- * La línea bajo la barra. En el teléfono (ADR 179 D6), una sola frase:
- * "Te pasaste $45.000 · límite $300.000" o "Quedan $88.000 de $500.000".
- * En escritorio, el estado y el porcentaje de siempre.
- */
-function _lineaFilaLimite({ texto, tono, restante, asignado, porcentaje }) {
-  const clase = `limite-fila__estado${tono ? ` limite-fila__estado--${tono}` : ''}`;
-  if (_enMovil()) {
-    const frase = restante < 0
-      ? `Te pasaste ${f(-restante)} · límite ${f(asignado)}`
-      : `Quedan ${f(restante)} de ${f(asignado)}`;
-    return `<span class="${clase}">${frase}</span>`;
-  }
-  return `<span class="${clase}">${texto}</span>
-          <span>${porcentaje}% de ${f(asignado)}</span>`;
-}
-
-function _renderFilaLimite(presupuesto, gastos, anio, mes) {
-  // GAS.8g (ADR 182 D7): el límite de una sola parte se nombra por ella
-  // ("Restaurantes · Domicilio") y no repite su única línea debajo.
-  const partes = esLimiteDeUnaParte(presupuesto)
-    ? hijosDeCategoria(SUBCATEGORIAS_GASTO, presupuesto.categoria).filter(h => Number(presupuesto.subcategorias?.[h.id]) > 0)
-    : [];
-  if (partes.length === 1) {
-    return _renderFila(
-      `${_esc(presupuesto.categoria)} · ${_esc(partes[0].nombre)}`,
-      iconoDeCategoriaGasto(presupuesto.categoria, S.categoriasPersonalizadas),
-      'limite-detalle',
-      presupuesto.id,
-      calcularProgreso(presupuesto, gastos, anio, mes),
-    );
-  }
-  return _renderFila(
-    _esc(presupuesto.categoria),
-    iconoDeCategoriaGasto(presupuesto.categoria, S.categoriasPersonalizadas),
-    'limite-detalle',
-    presupuesto.id,
-    calcularProgreso(presupuesto, gastos, anio, mes),
-    htmlSubcategoriasLimite(presupuesto, gastos, anio, mes),
-  );
-}
-
-/** El límite de deseos pequeños, si tiene uno, como una fila más. */
-function _renderFilaHormiga(anio, mes) {
-  const p = progresoHormiga(S.gastos ?? [], S.config, anio, mes, S.categoriasPersonalizadas ?? []);
-  if (!p.limite) return '';
-  return _renderFila('Gastos hormiga', 'c-hormiga', 'hormiga-detalle', '', {
-    gastado: p.gastado, asignado: p.limite, restante: p.restante, porcentaje: p.porcentaje, estado: p.estado,
-  });
 }
 
 // ── GASTOS PEQUEÑOS (APR.1b, ADR 092) ────────────────────────────
@@ -1204,14 +840,6 @@ const _DESTINO_SIN_TOPE = {
   'Ahorro':             '#fondo',
 };
 
-/** En el teléfono (ADR 179 D1), la pestaña donde se controla cada una. */
-const _PESTANA_SIN_TOPE_MOVIL = {
-  'Vivienda':           { motivo: 'Se controla en Fijos', destino: '#fijos' },
-  'Servicios públicos': { motivo: 'Se controla en Fijos', destino: '#fijos' },
-  'Gastos fijos':       { motivo: 'Se controla en Fijos', destino: '#fijos' },
-  'Deudas':             { motivo: 'Se controla en Deudas', destino: '#deudas' },
-};
-
 /**
  * Categorías con gasto del mes y sin tope. Regla R35 ("todo consejo tiene
  * puerta"): cada fila **es** el botón que abre el formulario con su categoría
@@ -1222,15 +850,11 @@ const _PESTANA_SIN_TOPE_MOVIL = {
  * @param {import('../../core/state.js').Presupuesto[]} presupuestos
  * @returns {string} HTML.
  */
-function _renderSinPresupuesto(presupuestos, excluir = '') {
+function _renderSinPresupuesto(presupuestos) {
   // Mismo reloj que el resumen de la lente (G4): si el bloque está en junio,
   // "gastas acá y no tiene tope" tiene que hablar de junio.
   const { anio, mes } = mesBloque();
-  // GAS.8f (ADR 182 D6): en el teléfono la fila dice cuántos gastos son, y
-  // la categoría que ya propone la sugerencia no se repite.
-  const huerfanas = _enMovil()
-    ? sinLimiteDelMes(presupuestos, S.gastos, anio, mes + 1).filter(h => h.categoria !== excluir)
-    : categoriasSinPresupuesto(presupuestos, S.gastos, anio, mes + 1);
+  const huerfanas = categoriasSinPresupuesto(presupuestos, S.gastos, anio, mes + 1);
   if (huerfanas.length === 0) return '';
 
   const personalizadas = S.categoriasPersonalizadas ?? [];
@@ -1238,9 +862,7 @@ function _renderSinPresupuesto(presupuestos, excluir = '') {
     const cat   = _esc(h.categoria);
     // ADR 132 D8: la teja de la categoría en vez del ícono suelto.
     const teja = tejaCategoria(iconoDeCategoriaGasto(h.categoria, personalizadas), 'presupuesto', tonoDeCategoria(h.categoria));
-    // GAS.7f (ADR 179 D6): en el teléfono el monto va bajo el nombre, "este mes".
-    const cuerpo = _enMovil() ? `
-        <span class="envelope-huerfanas__cat">${teja}<span class="envelope-huerfanas__nombre">${cat}<span class="envelope-huerfanas__mes"><span class="fk-unidad">${f(h.gastado)}</span> <span class="fk-unidad">${_cuandoMes(anio, mes + 1)}</span></span></span></span>` : `
+    const cuerpo = `
         <span class="envelope-huerfanas__cat">${teja}<span>${cat}</span></span>
         <span class="envelope-huerfanas__monto">${f(h.gastado)}</span>`;
 
@@ -1249,11 +871,8 @@ function _renderSinPresupuesto(presupuestos, excluir = '') {
       // 05 y seguía siendo texto muerto. Aparece en la fila de una categoría
       // en la que el usuario ESTÁ gastando y donde busca control, así que la
       // salida se enlaza. Sin destino conocido se queda como texto.
-      // GAS.7f (ADR 179 D6): en el teléfono "Por pagar" ya no es pestaña; la
-      // fila nombra la que sí existe, Fijos o Deudas.
-      const movilPestana = _enMovil() ? _PESTANA_SIN_TOPE_MOVIL[h.categoria] : null;
-      const motivo  = movilPestana?.motivo ?? _MOTIVO_SIN_TOPE[h.categoria] ?? 'No lleva tope';
-      const destino = movilPestana?.destino ?? _DESTINO_SIN_TOPE[h.categoria] ?? '';
+      const motivo  = _MOTIVO_SIN_TOPE[h.categoria] ?? 'No lleva tope';
+      const destino = _DESTINO_SIN_TOPE[h.categoria] ?? '';
       const motivoHtml = destino
         ? `<a class="envelope-huerfanas__motivo envelope-huerfanas__motivo--link" href="${destino}">${_esc(motivo)}</a>`
         : `<span class="envelope-huerfanas__motivo">${_esc(motivo)}</span>`;
@@ -1279,9 +898,7 @@ function _renderSinPresupuesto(presupuestos, excluir = '') {
 
   return `
     <section class="envelope-huerfanas" aria-label="Categorías con gastos sin límite asignado">
-      ${_enMovil()
-        ? '<h3 class="envelope-huerfanas__title">Sin límite</h3>'
-        : '<h3 class="envelope-huerfanas__title">Gastas acá y no tiene tope</h3>'}
+      <h3 class="envelope-huerfanas__title">Gastas acá y no tiene tope</h3>
       <ul class="envelope-huerfanas__list" role="list">${filas}</ul>
     </section>`;
 }

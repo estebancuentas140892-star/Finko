@@ -17,6 +17,7 @@ import { normalizarInversion } from '../dominio/inversiones/logic.js';
 import { calcularProgreso as progresoDeMeta, generarPlanAportes, normalizarMeta } from '../dominio/metas/logic.js';
 import { anotarPagoPersonal } from '../dominio/personales/index.js';
 import { normalizarPersonal } from '../dominio/personales/logic.js';
+import { conMontoNuevo } from '../dominio/presupuesto/limites-mes.js';
 import { normalizarPresupuesto } from '../dominio/presupuesto/logic.js';
 import { anotarIngreso } from '../dominio/tesoreria/acciones/ingresos.js';
 import { normalizarCuenta } from '../dominio/tesoreria/logic/cuentas.js';
@@ -26,7 +27,7 @@ import { gastosFijosMensuales } from '../infra/bolsas.js';
 import { editar, eliminar, filasDeAporte, genId, guardar } from '../infra/crud.js';
 import { aplicarDeshacer, planDeshacer } from '../infra/deshacer.js';
 import { renderAll } from '../infra/render.js';
-import { hoy } from '../infra/utils.js';
+import { f, hoy } from '../infra/utils.js';
 import { detalleDe } from './anotar-datos.js';
 import { guardarElNuevo } from './anotar-fijo.js';
 import { EFECTIVO_NUEVO, cobroDelGobierno, limiteDe, mesesHasta, tasaDe } from './mano-datos.js';
@@ -37,6 +38,8 @@ import { EFECTIVO_NUEVO, cobroDelGobierno, limiteDe, mesesHasta, tasaDe } from '
  * @property {string} parte   Dónde quedó (infra/partes.js).
  * @property {() => void} deshacer
  * @property {{ accion: string, id: string }|null} [ver]  Lo que abre su detalle; sin él, se va a la parte.
+ * @property {string} [titulo]  Lo que dice el aviso, si no es "Quedó en …".
+ * @property {string} [detalle]
  * @property {() => void} [despues] Lo que se ofrece al terminar.
  */
 
@@ -171,8 +174,13 @@ const _GUARDAR = {
 
   presupuesto(m) {
     const ya = limiteDe(m.categoria, S);
-    if (ya) return { parte: 'presupuesto', deshacer: _cambio('presupuestos', ya.id, { montoMensual: m.monto, subcategorias: null }) };
-    return { parte: 'presupuesto', deshacer: _nuevo('presupuestos', normalizarPresupuesto({ categoria: m.categoria, montoMensual: m.monto })).deshacer };
+    if (ya) {
+      return {
+        parte: 'presupuesto', deshacer: _cambio('presupuestos', ya.id, { ...conMontoNuevo(ya, m.monto, hoy()), subcategorias: null }),
+        titulo: `Cambiaste el límite de ${ya.categoria}`, detalle: `Ahora es ${f(m.monto)} al mes.`,
+      };
+    }
+    return { parte: 'presupuesto', deshacer: _nuevo('presupuestos', normalizarPresupuesto({ categoria: m.categoria, montoMensual: m.monto })).deshacer, detalle: `${m.categoria}, ${f(m.monto)}.` };
   },
 
   fondo: m => ({ parte: 'fondo', deshacer: _alFondo(m.monto, m) }),

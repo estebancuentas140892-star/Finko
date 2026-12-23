@@ -100,46 +100,6 @@ test.describe('Deudas (ADR 283)', () => {
   }
 });
 
-test.describe('Límites (GAS.8f, ADR 182 D6)', () => {
-  test('la lista como el lienzo (GAS.15j, ADR 196 D1), la alerta del más cerca y "Sin límite"', async ({ page }) => {
-    const dia = iso(new Date(hoy.getFullYear(), hoy.getMonth(), 1));
-    await sembrar(page, estadoBase({
-      cuentas: [CUENTA],
-      presupuestos: [
-        { id: 'p1', categoria: 'Restaurantes', montoMensual: 200_000, activo: true, fechaCreacion: '2026-01-01T00:00:00.000Z' },
-        { id: 'p2', categoria: 'Mercado', montoMensual: 400_000, activo: true, fechaCreacion: '2026-01-01T00:00:00.000Z' },
-      ],
-      gastos: [
-        { id: 'g1', categoria: 'Restaurantes', monto: 245_000, fecha: dia, cuentaId: 'c1' },
-        { id: 'g2', categoria: 'Mercado', monto: 340_000, fecha: dia, cuentaId: 'c1' },
-        { id: 'g3', categoria: 'Salud', monto: 96_500, fecha: dia, cuentaId: 'c1' },
-        { id: 'g4', categoria: 'Vivienda', monto: 120_000, fecha: dia, cuentaId: 'c1' },
-        // GAS.12a (ADR 187 D1): lo pagado en fijos no es de Límites.
-        { id: 'g5', categoria: 'Gastos fijos', monto: 80_000, fecha: dia, cuentaId: 'c1', compromisoId: 'f-borrado' },
-      ],
-    }));
-    await page.goto('/#presupuesto');
-    await expect(page.locator('.hero-limites__linea')).toHaveText(/^Usaste \$585\.000 de \$600\.000(, (faltan \d+ días|falta 1 día|hoy cierra el mes))?$/, { timeout: 10_000 });
-    await expect(page.locator('.limites-cabeza__titulo')).toHaveText(/Tus límites\s*2/);
-    await expect(page.locator('.limite-fila__pastilla')).toHaveCount(0);
-    await expect(page.locator('.limite-fila[data-id="p1"] .limite-fila__queda')).toHaveText(/Te pasaste\s*\$45\.000/);
-    await expect(page.locator('.limite-fila[data-id="p2"] .limite-fila__queda')).toHaveText(/Quedan\s*\$60\.000/);
-    await expect(page.locator('.limite-fila[data-id="p1"] .limite-fila__uso')).toHaveText('$245.000 de $200.000');
-
-    // ADR 284: sin franja de alerta; la fila abre su hoja.
-    await expect(page.locator('#sec-presupuesto .franja-alerta')).toHaveCount(0);
-    await page.locator('.limite-fila[data-id="p2"]').click();
-    await expect(page.locator('#modal-detalle-fila[data-open] .detalle-fila__titulo')).toHaveText('Mercado');
-    await page.keyboard.press('Escape');
-
-    await expect(page.locator('.envelope-huerfanas__title')).toHaveText('Sin límite');
-    await expect(page.locator('.envelope-huerfanas__btn[data-categoria="Salud"] .envelope-huerfanas__mes .fk-unidad')).toHaveText(['$96.500', 'este mes']);
-    const fijos = page.locator('.envelope-huerfanas__motivo--link', { hasText: 'Se controla en Fijos' });
-    await expect(fijos).toHaveAttribute('href', '#fijos');
-    await expect(page.locator('.envelope-huerfanas', { hasText: 'Gastos fijos' })).toHaveCount(0);
-  });
-});
-
 test.describe('Nuevo límite en papel (GAS.20d, ADR 209 D10)', () => {
   test('solo una parte: Domicilio con su máximo, y la fila se nombra por la parte', async ({ page }) => {
     const dia = iso(new Date(hoy.getFullYear(), hoy.getMonth(), 1));
@@ -152,9 +112,13 @@ test.describe('Nuevo límite en papel (GAS.20d, ADR 209 D10)', () => {
       ],
     }));
     await page.goto('/#presupuesto');
-    await page.locator('.limites-cabeza__nuevo').click();
+    // ADR 290: se llega desde el límite del +, con "Solo una parte".
+    await page.locator('.lim-sin[data-categoria="Restaurantes"]').click();
+    await page.locator('[data-action="mano-solo-parte"]').click();
     const hoja = page.locator('#modal-presupuesto[data-open]');
     const form = hoja.locator('#form-presupuesto');
+    await expect(form.locator('#limite-pregunta')).toHaveText('¿Todo Restaurantes o solo una parte?');
+    await form.locator('[data-action="limite-cambiar-categoria"]').click();
     // Sin nada todavía, el papel va en su tira; las categorías con lo que llevas.
     await expect(form.locator('.papel-tira__s')).toHaveText('Falta la categoría y el máximo');
     await expect(form.locator('#limite-pregunta')).toHaveText('¿A qué le pones límite?');
@@ -188,52 +152,9 @@ test.describe('Nuevo límite en papel (GAS.20d, ADR 209 D10)', () => {
     await form.locator('button[type="submit"]').click();
     await expect(page.locator('#modal-presupuesto[data-open]')).toHaveCount(0);
 
-    const fila = page.locator('.limite-fila', { hasText: 'Restaurantes · Domicilio' });
-    await expect(fila.locator('.limite-fila__uso')).toHaveText('$45.000 de $60.000');
-    await expect(fila).toHaveAttribute('data-estado', 'alerta');
-  });
-
-  test('GAS.15j (ADR 196): la primera vez, "La que más usas" abre el máximo; "Listo" sin cifra no sigue', async ({ page }) => {
-    const dia = iso(new Date(hoy.getFullYear(), hoy.getMonth(), 1));
-    await sembrar(page, estadoBase({
-      cuentas: [CUENTA],
-      gastos: [
-        { id: 'g1', categoria: 'Mercado', monto: 120_000, fecha: dia, cuentaId: 'c1' },
-        { id: 'g2', categoria: 'Mercado', monto: 80_000, fecha: dia, cuentaId: 'c1' },
-        { id: 'g3', categoria: 'Ropa', monto: 90_000, fecha: dia, cuentaId: 'c1' },
-      ],
-    }));
-    await page.goto('/#presupuesto');
-    await expect(page.locator('.limites-vacio__titulo')).toHaveText('Ponle un tope a lo que más gastas', { timeout: 10_000 });
-    await expect(page.locator('.limites-empieza .limites-empieza__titulo')).toHaveText('Mercado: $200.000');
-    await expect(page.locator('.limites-otras__chip')).toHaveText(['Ropa']);
-    await page.locator('.limites-empieza').click();
-    const form = page.locator('#modal-presupuesto[data-open] #form-presupuesto');
-    // En el papel el campo va oculto (la cifra se ve en el papel): se vacía
-    // como lo dejaría el teclado.
-    const vaciarMonto = () => form.locator('#presupuesto-monto').evaluate((el) => {
-      el.value = '';
-      el.dispatchEvent(new Event('input', { bubbles: true }));
-    });
-    await expect(form).toHaveAttribute('data-paso', '2');
-    await expect(form.locator('.papel__l--n')).toHaveText('Mercado');
-    // ENT.1 (ADR 218 D2): el ícono del teclado del teléfono y "Ocultar".
-    await expect(form.locator('.kp__sistema--icono')).toHaveAttribute('aria-label', 'Usar el teclado del teléfono');
-    await expect(form.locator('[data-kp-ocultar]')).toHaveCount(1);
-    // Sin cifra, "Listo" no sigue.
-    await vaciarMonto();
-    await form.locator('[data-action="limite-paso"][data-paso="listo"]').click();
-    await expect(form).toHaveAttribute('data-paso', '2');
-    // Tocar la categoría en el papel vuelve a elegirla.
-    await form.locator('[data-action="limite-cambiar-categoria"]').click();
-    await expect(form).toHaveAttribute('data-paso', '1');
-    await form.locator('[data-action="limite-elegir-categoria"][data-categoria="Mercado"]').click();
-    await vaciarMonto();
-    for (const t of ['3', '0', '0', '000']) await form.locator(`.limite-monto__teclado [data-tecla="${t}"]`).click();
-    await form.locator('[data-action="limite-paso"][data-paso="listo"]').click();
-    await form.locator('button[type="submit"]').click();
-    await expect(page.locator('#modal-presupuesto[data-open]')).toHaveCount(0);
-    await expect(page.locator('.limite-fila', { hasText: 'Mercado' }).locator('.limite-fila__uso')).toHaveText('$200.000 de $300.000');
+    const fila = page.locator('.lim-fila', { hasText: 'Parte de Restaurantes' });
+    await expect(fila.locator('.lim-nombre')).toHaveText('Domicilio');
+    await expect(fila.locator('.lim-llevas')).toHaveText(/Llevas \$45\.000 de\s\$60\.000/);
   });
 
   test('gastos hormiga en papel: el tope y lo que cuenta este mes; el máximo del mes, al final', async ({ page }) => {
@@ -262,31 +183,6 @@ test.describe('Nuevo límite en papel (GAS.20d, ADR 209 D10)', () => {
 });
 
 test.describe('Los resúmenes del lienzo (GAS.15d, ADR 192)', () => {
-  test('Límites: el mes en grande y lo que lo hizo (el de Día a día cambió con el ADR 276)', async ({ page }) => {
-    const antes = new Date(hoy.getFullYear(), hoy.getMonth() - 1, 3);
-    const dia1 = iso(new Date(hoy.getFullYear(), hoy.getMonth(), 1));
-    await sembrar(page, estadoBase({
-      cuentas: [{ ...CUENTA, fechaCreacion: `${iso(antes)}T00:00:00.000Z` }],
-      gastos: [
-        { id: 'g1', categoria: 'Mercado', monto: 300_000, fecha: dia1, cuentaId: 'c1' },
-        { id: 'g2', categoria: 'Restaurantes', monto: 120_000, fecha: dia1, cuentaId: 'c1' },
-        { id: 'g3', categoria: 'Mercado', monto: 100_000, fecha: iso(antes), cuentaId: 'c1' },
-      ],
-      presupuestos: [{ id: 'p1', categoria: 'Restaurantes', montoMensual: 100_000, activo: true, fechaCreacion: '2026-01-01T00:00:00.000Z' }],
-    }));
-    const hoja = page.locator('#modal-elegir-mes[data-open]');
-    await page.goto('/#presupuesto');
-    await page.locator('#sec-presupuesto .hero-limites .mes-rotulo').click({ timeout: 10_000 });
-    await expect(hoja.locator('#modal-elegir-mes-title')).toHaveText('Resumen · Límites');
-    await expect(hoja.locator('.resumen-graf__que')).toHaveText('Cuánto usaste de tus límites');
-    await expect(hoja.locator('.resumen-graf__tope')).toHaveText('100 %');
-    await expect(hoja.locator('.resumen__pastilla')).toHaveText('1 de 1 límite se pasó');
-    await expect(hoja.locator('.resumen__parte--limite .resumen__uso')).toHaveText('$120.000 de $100.000');
-    // La zona de "Meses anteriores" mide 44 (R4).
-    const zona = await hoja.locator('[data-action="bloque-resumen-ventana"]').evaluate(el => getComputedStyle(el, '::before').width);
-    expect(parseFloat(zona)).toBeGreaterThanOrEqual(44);
-  });
-
   test('Deudas dice lo de este mes en su pantalla, sin una hoja de resumen (ADR 283)', async ({ page }) => {
     test.skip(enTresDias <= hoy.getDate(), 'el pago de dentro de tres días tiene que caer después de hoy');
     const dia1 = iso(new Date(hoy.getFullYear(), hoy.getMonth(), 1));

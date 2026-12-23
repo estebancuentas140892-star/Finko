@@ -368,6 +368,9 @@
   --fk-raya-deudas: #ffc3d3;
   --fk-raya-presupuesto: #f5dd4b;
   --fk-raya-falta: rgba(255, 255, 255, 0.24);
+  --fk-lim-falta: #3b3a1c;          /* lo que falta de una barra de Límites */
+  --fk-lim-de-mas: #f3c13c;         /* lo que se pasó de un límite */
+  --fk-lim-pequenos: #7a3f1c;       /* la teja de los gastos pequeños */
   --fk-deu-falta: #4a2433;          /* lo que falta de una barra de Deudas */
   --fk-ini-papel: #111816;          /* la hoja, y el fondo del teléfono */
   --fk-ini-barra: #18211e;          /* la barra de abajo */

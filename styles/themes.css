@@ -114,6 +114,9 @@ body.light-theme {
   --fk-portada-registrar-boton: rgba(255, 255, 255, 0.6);
   --fk-portada-mas-1: #2f4640;
   --fk-portada-mas-2: #1a2925;
+  --fk-lim-falta: #efe8c6;
+  --fk-lim-de-mas: #c98a00;
+  --fk-lim-pequenos: #ffdcc0;
   --fk-deu-falta: #f3dce4;
 
   /* ── TEXTO ───────────────────────────────────────────────── */

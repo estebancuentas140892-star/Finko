@@ -114,6 +114,7 @@ Una ficha por sección de la app (mismo agrupamiento que [`BOARD.md`](../BOARD.m
 | Metas | [`metas.md`](metas.md) | activa (metas de ahorro, EDIT.1a editar sin destruir el progreso) |
 | Ahorro | [`ahorro.md`](ahorro.md) | activa (fondo de emergencia, AH.5a monto prellenado en Registrar aporte) |
 | Inversión | [`inversion.md`](inversion.md) | activa (la sección por momentos, DIS.17 arquitectura O) |
+| Límites en el teléfono | [`limites-telefono.md`](limites-telefono.md) | activa (ADR 290: cuánto queda, cada límite, lo que no tiene) |
 | Límites de gasto | [`limites.md`](limites.md) | activa (tres grupos por rol, DIS.7 auditoría de diseño) |
 | Me deben | [`me-deben.md`](me-deben.md) | activa (préstamos conectados a cuentas y patrimonio, PE.7) |
 | Movimientos | [`movimientos.md`](movimientos.md) | activa (ledger unificado y accionable; buscador que entiende criterios y hoja de filtros, MOV.4) |

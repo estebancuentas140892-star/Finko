@@ -131,12 +131,9 @@ for (const tema of ['dark', 'light']) {
       await page.keyboard.press('Escape');
       await page.goto('about:blank');
       await page.goto('/#presupuesto');
-      await page.locator('.limites-cabeza__nuevo').click({ timeout: 10_000 });
-      await revisar(page, 'límite categoría', malos);
-      await page.locator('#form-presupuesto [data-categoria="Café"]').click();
-      await revisar(page, 'límite monto', malos);
-      // GAS.20d (ADR 209 D10): "Solo una parte" se pide tocando lo que abarca.
-      await page.locator('#form-presupuesto .papel [data-paso="alcance"]').click();
+      await page.waitForSelector('#sec-presupuesto.active', { timeout: 10_000 });
+      // ADR 290: "Solo una parte" abre su formulario, en lo que abarca.
+      await hacer(page, 'limite-por-parte', { categoria: 'Café' });
       await page.locator('#form-presupuesto [data-modo="parte"]').click();
       await revisar(page, 'límite parte', malos);
       expect(malos, malos.join('\n')).toEqual([]);

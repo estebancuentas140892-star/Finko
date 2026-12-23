@@ -19,7 +19,7 @@ import { resumenHormigaMes, topeHormiga, limiteHormiga, aprendidosDe, TOPE_HORMI
 // ── CONSTANTES ───────────────────────────────────────────────────
 
 /** Umbrales de estado (fracciones del monto asignado). */
-export const UMBRAL_ALERTA   = 0.75;
+export const UMBRAL_ALERTA   = 0.80;
 export const UMBRAL_EXCEDIDO = 1.00;
 
 /** Estados posibles del progreso de un envelope. */
@@ -103,8 +103,8 @@ export function calcularGastadoCategoria(gastos, categoria, anio, mes) {
  * Calcula el progreso de un envelope contra los gastos del mes actual.
  *
  * Estados:
- *   - 'ok'        → gastado < 75% del asignado
- *   - 'alerta'    → 75% ≤ gastado ≤ 100%
+ *   - 'ok'        → gastado < 80% del asignado (`UMBRAL_ALERTA`, ADR 290)
+ *   - 'alerta'    → 80% ≤ gastado ≤ 100%
  *   - 'excedido'  → gastado > 100%
  *
  * @param {import('../../core/state.js').Presupuesto} presupuesto
@@ -201,7 +201,7 @@ export function validarHormiga(datos) {
 /**
  * Agrega asignado/ejecutado/restante/% por cada uno de los 3 grupos
  * financieros (Necesidades, Estilo de vida, Ahorro), con el mismo criterio
- * de estado que `calcularProgreso` (75% alerta, 100% excedido).
+ * de estado que `calcularProgreso` (80% alerta, 100% excedido).
  *
  * Pura: recibe los montos ya sumados por el caller (asignado desde la
  * distribución de ingreso, ejecutado desde los flujos del mes de cada
@@ -589,11 +589,21 @@ export function generarMensajesLimites({
 }
 
 /**
- * Suma el monto mensual de todos los envelopes activos.
+ * Los que entran en un total: el límite de una parte ya está dentro del de su
+ * categoría, si ella también tiene uno (ADR 290).
+ */
+function _losQueSuman(presupuestos) {
+  const activos = presupuestosActivos(presupuestos);
+  const enteras = new Set(activos.filter(p => !esLimiteDeUnaParte(p)).map(p => p.categoria));
+  return activos.filter(p => !esLimiteDeUnaParte(p) || !enteras.has(p.categoria));
+}
+
+/**
+ * Suma el monto mensual de los envelopes activos, sin contar dos veces una parte.
  * @param {import('../../core/state.js').Presupuesto[]} presupuestos
  */
 export function totalAsignadoMensual(presupuestos) {
-  return presupuestosActivos(presupuestos)
+  return _losQueSuman(presupuestos)
     .reduce((acc, p) => acc + (p.montoMensual ?? 0), 0);
 }
 
@@ -833,7 +843,7 @@ export function tienePresupuesto(categoria, presupuestos) {
  * @returns {{ asignado:number, gastado:number, queda:number, excedidos:number, cantidad:number }}
  */
 export function resumenLimitesDelMes(presupuestos, gastos, anio, mes) {
-  const progresos = presupuestosActivos(presupuestos).map(p => calcularProgreso(p, gastos, anio, mes));
+  const progresos = _losQueSuman(presupuestos).map(p => calcularProgreso(p, gastos, anio, mes));
   const asignado = progresos.reduce((acc, p) => acc + p.asignado, 0);
   const gastado = progresos.reduce((acc, p) => acc + p.gastado, 0);
   return {

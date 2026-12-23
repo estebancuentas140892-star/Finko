@@ -288,19 +288,15 @@ test.describe('Inicio y Tu plan: lo esencial (SIT.2c, ADR 203 D8 y D9)', () => {
     await expect(page.locator('#modal-pago-lote-body input[type="checkbox"]')).toHaveCount(5);
   });
 
-  test('Tu plan sin datos: una fila que dice cuándo se llena; escritorio sigue con sus tres grupos (D9)', async ({ page }) => {
+  test('Tu plan solo está en el computador, con sus tres grupos (ADR 290)', async ({ page }) => {
     await sembrar(page, { ...ESCENARIO_LARGO, gastos: [], compromisos: [] });
     await page.goto('/#presupuesto');
-    const plan = page.locator('#sec-presupuesto .plan-franja');
-    await expect(plan.locator('.plan-franja__vacio')).toHaveText('Se llena cuando registres gastos: estilo de vida, necesidades y ahorro.', { timeout: 15_000 });
-    await expect(plan.locator('.plan-franja__fila')).toHaveCount(0);
-    await expect(plan.locator('.plan-franja__link')).toBeVisible();
-    expect(await plan.evaluate(e => e.getBoundingClientRect().height)).toBeLessThanOrEqual(110);
+    await expect(page.locator('#sec-presupuesto .lim-hoja')).toBeVisible({ timeout: 15_000 });
+    await expect(page.locator('#sec-presupuesto .plan-franja')).toHaveCount(0);
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.reload();
     await page.waitForSelector('#sec-presupuesto.active', { timeout: 15_000 });
     await expect(page.locator('#sec-presupuesto .plan-franja .plan-franja__fila')).toHaveCount(3, { timeout: 10_000 });
-    await expect(page.locator('#sec-presupuesto .plan-franja__vacio')).toHaveCount(0);
   });
 });
 

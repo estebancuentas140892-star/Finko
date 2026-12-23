@@ -172,7 +172,7 @@ describe('calcularGastadoCategoria()', () => {
 // ── calcularProgreso() ────────────────────────────────────────────────────────
 
 describe('calcularProgreso()', () => {
-  it('progreso "ok" con < 75% gastado', () => {
+  it('progreso "ok" con < 80% gastado', () => {
     const gastos = [gasto({ monto: 200_000 })]; // 40% de 500k
     const r = calcularProgreso(presupuesto(), gastos, 2026, 5);
     expect(r.gastado).toBe(200_000);
@@ -182,15 +182,15 @@ describe('calcularProgreso()', () => {
     expect(r.estado).toBe('ok');
   });
 
-  it('progreso "alerta" entre 75% y 100%', () => {
-    const gastos = [gasto({ monto: 400_000 })]; // 80% de 500k
+  it('progreso "alerta" entre 80% y 100%', () => {
+    const gastos = [gasto({ monto: 450_000 })]; // 90% de 500k
     const r = calcularProgreso(presupuesto(), gastos, 2026, 5);
-    expect(r.porcentaje).toBe(80);
+    expect(r.porcentaje).toBe(90);
     expect(r.estado).toBe('alerta');
   });
 
-  it('progreso "alerta" exacto en 75%', () => {
-    const gastos = [gasto({ monto: 375_000 })]; // 75% de 500k
+  it('progreso "alerta" exacto en 80%', () => {
+    const gastos = [gasto({ monto: 400_000 })]; // 80% de 500k
     const r = calcularProgreso(presupuesto(), gastos, 2026, 5);
     expect(r.estado).toBe('alerta');
   });
@@ -224,7 +224,7 @@ describe('calcularProgreso()', () => {
   });
 
   it('umbrales accesibles como constantes', () => {
-    expect(UMBRAL_ALERTA).toBe(0.75);
+    expect(UMBRAL_ALERTA).toBe(0.8);
     expect(UMBRAL_EXCEDIDO).toBe(1.00);
   });
 });
@@ -253,14 +253,14 @@ describe('resumenGrupos()', () => {
     });
   });
 
-  it('estado "alerta" entre 75% y 100%', () => {
+  it('estado "alerta" entre 80% y 100%', () => {
     const r = resumenGrupos({ necesidades: 500_000 }, { necesidades: 400_000 }); // 80%
     expect(r.necesidades.pct).toBe(80);
     expect(r.necesidades.estado).toBe('alerta');
   });
 
-  it('estado "alerta" exacto en 75%', () => {
-    const r = resumenGrupos({ necesidades: 400_000 }, { necesidades: 300_000 }); // 75%
+  it('estado "alerta" exacto en 80%', () => {
+    const r = resumenGrupos({ necesidades: 400_000 }, { necesidades: 320_000 }); // 80%
     expect(r.necesidades.estado).toBe('alerta');
   });
 
@@ -298,13 +298,13 @@ describe('resumenGrupos()', () => {
   });
 
   it('usa los mismos umbrales que calcularProgreso', () => {
-    // 75% exacto: alerta en ambas funciones.
+    // 80% exacto: alerta en ambas funciones.
     const progresoCategoria = calcularProgreso(
       { montoMensual: 400_000, categoria: 'X' },
-      [{ monto: 300_000, categoria: 'X', fecha: '2026-05-01' }],
+      [{ monto: 320_000, categoria: 'X', fecha: '2026-05-01' }],
       2026, 5,
     );
-    const grupo = resumenGrupos({ necesidades: 400_000 }, { necesidades: 300_000 }).necesidades;
+    const grupo = resumenGrupos({ necesidades: 400_000 }, { necesidades: 320_000 }).necesidades;
     expect(progresoCategoria.estado).toBe(grupo.estado);
   });
 });
@@ -1722,7 +1722,7 @@ describe('Límites: la tarjeta de gastos pequeños', () => {
 
 // ── ADR 132 D8: Límites en el teléfono, filas con hoja ──────────────────────
 
-describe('Límites en el teléfono (ADR 132 D8)', () => {
+describe('Límites en el computador y la hoja de siempre (ADR 132 D8)', () => {
   const matchMediaReal = window.matchMedia;
   const hoy  = new Date();
   const anio = hoy.getFullYear();
@@ -1749,150 +1749,11 @@ describe('Límites en el teléfono (ADR 132 D8)', () => {
   });
   afterEach(() => { window.matchMedia = matchMediaReal; });
 
-  it('cada tope es una fila sin botones que abre su hoja', () => {
-    renderPanelPresupuesto();
-    const filas = [...panel().querySelectorAll('.limites-lista .limite-fila')];
-    expect(filas.map(f => f.dataset.id)).toEqual(['p1', 'p2']);
-    expect(panel().querySelector('.envelope')).toBeNull();
-    const abrir = filas[0].querySelector('.list-item__detalle');
-    expect(abrir.dataset.action).toBe('limite-detalle');
-    expect(abrir.dataset.id).toBe('p1');
-    expect(filas[0].querySelectorAll('button')).toHaveLength(1);
-  });
-
-  // SIT.2c (ADR 203 D9): con los tres grupos en 0 %, una fila dice cuándo
-  // se llena el plan; con algo gastado, las tres líneas de siempre.
-  const salario = { id: 'i1', descripcion: 'Salario', monto: 3_200_000, frecuencia: 'Mensual', diaPago: 30, categoria: 'Salario', fecha: dia(1) };
-
-  it('Tu plan sin datos: una fila que dice cuándo se llena, con "Ajustar" (SIT.2c, ADR 203 D9)', () => {
-    S.ingresos = [salario];
-    S.gastos = [];
-    renderPanelPresupuesto();
-    const plan = panel().querySelector('.plan-franja');
-    expect(plan.querySelector('.plan-franja__lista')).toBeNull();
-    expect(plan.querySelector('.plan-franja__vacio').textContent.trim())
-      .toBe('Se llena cuando registres gastos: estilo de vida, necesidades y ahorro.');
-    expect(plan.querySelector('.plan-franja__vacio-icono use').getAttribute('href')).toBe('#i-presupuesto');
-    expect(plan.querySelector('.plan-franja__link').dataset.action).toBe('presupuesto-abrir-distribucion');
-  });
-
-  it('Tu plan con algo gastado sigue con sus tres grupos (SIT.2c)', () => {
-    S.ingresos = [salario];
-    renderPanelPresupuesto();
-    expect(panel().querySelector('.plan-franja__vacio')).toBeNull();
-    expect(panel().querySelectorAll('.plan-franja__fila')).toHaveLength(3);
-  });
-
-  it('la fila dice lo usado y lo que queda o cuánto se pasó; el estado va en la barra (GAS.15j, ADR 196 D1)', () => {
-    renderPanelPresupuesto();
-    const txt = (id, sel) => panel().querySelector(`.limite-fila[data-id="${id}"] ${sel}`).textContent.replace(/\s+/g, ' ').trim();
-    expect(txt('p1', '.limite-fila__uso')).toBe('$215.900 de $200.000');
-    expect(txt('p1', '.limite-fila__queda')).toBe('Te pasaste $15.900');
-    expect(txt('p2', '.limite-fila__queda')).toBe('Quedan $299.300');
-    expect(panel().querySelector('.limite-fila__pastilla')).toBeNull();
-    expect(panel().querySelector('.limite-fila[data-id="p1"] .limite-fila__barra').getAttribute('aria-label')).toMatch(/Te pasaste$/);
-    expect(panel().querySelector('.limite-fila[data-id="p2"] .limite-fila__barra').getAttribute('aria-label')).toMatch(/Vas bien$/);
-  });
-
-  it('"Tus límites" es una sola lista, lo pasado primero, con cuántos hay (GAS.8f, ADR 182 D6)', () => {
-    renderPanelPresupuesto();
-    expect(panel().querySelector('.limites-grupo')).toBeNull();
-    expect([...panel().querySelectorAll('.limites-lista .limite-fila')].map(f => f.dataset.id)).toEqual(['p1', 'p2']);
-    // SIT.1d (ADR 202 D2): el conteo como insignia, sin punto.
-    expect(panel().querySelector('.limites-cabeza__titulo').textContent.replace(/\s+/g, ' ').trim()).toBe('Tus límites 2');
-  });
-
-  it('la tarjeta dice lo que queda, lo usado y los días que faltan en una línea (GAS.15j, ADR 196 D1)', () => {
-    S.gastos = [gasto({ id: 'g2', categoria: 'Mercado', monto: 300_700, fecha: dia(1) })];
-    renderPanelPresupuesto();
-    const h = panel().querySelector('.hero-limites');
-    expect(h.querySelector('.hero-limites__label').textContent).toMatch(/^Te queda para gastar en /);
-    expect(h.querySelector('.hero-limites__valor').textContent).toBe('$499.300');
-    expect(h.querySelector('.hero-limites__linea').textContent).toMatch(/^Usaste \$300\.700 de \$800\.000, (faltan \d+ días|falta 1 día|hoy cierra el mes)$/);
-    expect(h.querySelector('.hero-limites__linea strong').textContent).toBe('$300.700');
-    expect(h.querySelector('.hero-limites__barra').getAttribute('aria-valuenow')).toBe('38');
-    expect(h.querySelector('.hero-limites__pie')).toBeNull();
-  });
-
-  it('no hay franja de alerta: el que se pasó o está cerca lo dice su fila y se resuelve en Inicio (ADR 284)', () => {
-    S.presupuestos.push(presupuesto({ id: 'p3', categoria: 'Ropa', montoMensual: 100_000 }));
-    S.gastos.push(gasto({ id: 'g3', categoria: 'Ropa', monto: 91_000, fecha: dia(1) }));
-    renderPanelPresupuesto();
-    expect(panel().querySelector('.franja-alerta')).toBeNull();
-    expect(panel().querySelectorAll('.limite-fila--estado[data-estado="excedido"]').length).toBeGreaterThan(0);
-  });
-
-  it('la sugerencia propone la categoría sin tope con más gastos y "Ahora no" la calla en el mes', () => {
-    for (let i = 0; i < 3; i += 1) S.gastos.push(gasto({ id: `c${i}`, categoria: 'Café', monto: 9_000, fecha: dia(1) }));
-    S.gastos.push(gasto({ id: 'r1', categoria: 'Ropa', monto: 90_000, fecha: dia(1) }));
-    renderPanelPresupuesto();
-    const s = panel().querySelector('.limites-sugerencia');
-    expect(s.querySelector('.sugerencia__titulo').textContent).toMatch(/^Has hecho 3 gastos en Café /);
-    expect(s.querySelector('[data-action="nuevo-presupuesto"]').dataset.categoria).toBe('Café');
-    // La sugerida no se repite en "Sin límite".
-    const otras = [...panel().querySelectorAll('.envelope-huerfanas__btn')].map(b => b.dataset.categoria);
-    expect(otras).toEqual(['Ropa']);
-    S.config.limiteSugerenciaDescartada = s.querySelector('[data-action="limites-sugerencia-descartar"]').dataset.clave;
-    renderPanelPresupuesto();
-    expect(panel().querySelector('.limites-sugerencia')).toBeNull();
-  });
-
-  it('sin límites: "Ponle un tope" pequeño, "La que más usas" y las otras con gastos (GAS.15j, ADR 196 D2; ORI.1d)', () => {
-    S.presupuestos = [];
-    S.gastos.push(gasto({ id: 'g4', categoria: 'Mercado', monto: 20_000, fecha: dia(2) }));
-    renderPanelPresupuesto();
-    expect(panel().querySelector('.hero-limites')).toBeNull();
-    expect(panel().querySelector('.limites-vacio__titulo').textContent).toBe('Ponle un tope a lo que más gastas');
-    // ORI.1d (ADR 215 D3): con gastos, Tino pequeño y solo el título; sin puente.
-    expect(panel().querySelector('.limites-vacio--chico')).not.toBeNull();
-    expect(panel().querySelector('.limites-vacio__texto')).toBeNull();
-    expect(panel().querySelector('.puente')).toBeNull();
-    // ORI.1g (ADR 215 D7): el paraguas es del Fondo; Límites ataja (ORI.2).
-    expect(panel().querySelector('.limites-vacio__tino').dataset.pose).toBe('ataja');
-    const masUsa = panel().querySelector('.limites-empieza');
-    expect(masUsa.dataset.categoria).toBe('Mercado');
-    expect(masUsa.querySelector('.limites-empieza__k').textContent).toBe('La que más usas');
-    expect(masUsa.querySelector('.limites-empieza__titulo').textContent).toMatch(/^Mercado: \$/);
-    expect(masUsa.querySelector('.limites-empieza__cta').textContent).toBe('Poner límite');
-    expect([...panel().querySelectorAll('.limites-otras__chip')].map(b => b.dataset.categoria)).toEqual(['Restaurantes']);
-    expect(panel().querySelector('.limites-que')).toBeNull();
-  });
-
-  it('sin límites ni gastos: la tarjeta y "Crear mi primer límite" (GAS.15j, ADR 196 D2)', () => {
-    S.presupuestos = [];
-    S.gastos = [];
-    renderPanelPresupuesto();
-    expect(panel().querySelector('.limites-vacio')).not.toBeNull();
-    expect(panel().querySelector('.limites-vacio--chico')).toBeNull();
-    expect(panel().querySelector('.limites-vacio__texto').textContent).toBe('Finko te avisa cuando llegues al 75 % del límite.');
-    // ORI.1d (ADR 215 D3): sin gastos, el puente dice con qué se mide un límite.
-    const puente = panel().querySelector('a.puente');
-    expect(puente.getAttribute('href')).toBe('#gast');
-    expect(puente.textContent.replace(/\s+/g, ' ').trim()).toContain('Un límite se mide con lo que anotas en Gastos › Día a día');
-    expect(panel().querySelector('.limites-primero__cta').textContent.trim()).toBe('Crear mi primer límite');
-    expect(panel().querySelector('.limites-otras')).toBeNull();
-  });
-
-  it('GAS.15j (ADR 196 D1): en el teléfono no va "Tus límites suman": la tarjeta ya dice lo usado de todos', () => {
-    renderPanelPresupuesto();
-    expect(panel().querySelector('.estilo-olla')).toBeNull();
-    expect(panel().querySelector('.estilo-limites__intro')).toBeNull();
-  });
-
   it('desde 1024px siguen los sobres con sus acciones', () => {
     window.matchMedia = () => ({ matches: false, addEventListener() {} });
     renderPanelPresupuesto();
     expect(panel().querySelector('.limite-fila')).toBeNull();
     expect(panel().querySelectorAll('.envelope')).toHaveLength(2);
-  });
-
-  it('el límite de gastos pequeños es la última fila y abre su propia hoja', () => {
-    S.config = { hormiga: { tope: 20_000, limite: 150_000 } };
-    S.gastos.push(gasto({ id: 'g3', categoria: 'Café', monto: 9_500, fecha: dia(1) }));
-    renderPanelPresupuesto();
-    const filas = panel().querySelectorAll('.limites-lista .limite-fila');
-    expect(filas[filas.length - 1].querySelector('.list-item__detalle').dataset.action).toBe('hormiga-detalle');
-    expect(panel().querySelector('.envelope--hormiga, .hormiga-oferta')).toBeNull();
   });
 
   it('la hoja de un tope: lo gastado de su tope, en cuánto se pasó, su aviso y sus acciones', () => {

@@ -7,6 +7,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
+import { hacer } from './helpers/registrar.js';
 
 const CUENTA = { id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 3_000_000, activa: true, fechaCreacion: '2026-01-01T00:00:00.000Z' };
 
@@ -81,7 +82,9 @@ for (const ancho of [360, 393]) {
         presupuestos: [{ id: 'p1', categoria: 'Mercado', montoMensual: 400_000, activo: true, fechaCreacion: '2026-01-01T00:00:00.000Z' }],
       }));
       await page.goto('/#presupuesto');
-      await page.locator('.limites-cabeza__nuevo').click({ timeout: 10_000 });
+      await page.waitForSelector('#sec-presupuesto.active', { timeout: 10_000 });
+      await hacer(page, 'limite-por-parte', { categoria: 'Restaurantes' });
+      await page.locator('#form-presupuesto [data-action="limite-cambiar-categoria"]').click();
       await expect(page.locator('#form-presupuesto .limite-cat').first()).toBeVisible();
       expect(await page.evaluate(problemas, '#form-presupuesto .limite-cat')).toEqual([]);
       expect(new Set(await page.evaluate(lineasDe, ['#form-presupuesto .limite-cat', '.limite-cat__n']))).toEqual(new Set([1]));
