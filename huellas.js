@@ -101,7 +101,7 @@ self.HUELLAS = {
   './modules/infra/categorias-propias.js': 'e8b5d9b1fcea',
   './modules/infra/notificaciones.js': '1d71652651e3',
   './modules/infra/sw-register.js': '74b4a68ada6e',
-  './modules/infra/actualizacion.js': 'd41aa843b936',
+  './modules/infra/actualizacion.js': 'c1b11f09fdad',
   './modules/infra/form-errors.js': 'af9562fa48b8',
   './modules/infra/gmf.js': 'b9d77c72a02e',
   './modules/infra/guardado-en.js': '820843471797',

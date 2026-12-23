@@ -9,7 +9,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 
 | N.º | Decisión | Estado |
 |---|---|---|
-| 001 | [Sin build step en runtime](001-no-build-step.md) | Vigente |
+| 001 | [Sin build step en runtime](001-no-build-step.md) | Vigente (el 294 junta los archivos al publicar) |
 | 002 | [Abono de deudas con selector de cuenta](002-abono-deudas.md) | Vigente (D3 cambiado por el 283: el interés no baja la deuda) |
 | 003 | [Tono de voz neutral y profesional (refinamiento de la regla 11)](003-tono-neutral-profesional.md) | Vigente |
 | 004 | [Eliminar la tasa de usura (refinamiento de la regla 12)](004-eliminar-tasa-usura.md) | Superada |
@@ -292,3 +292,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 290 | [En el teléfono, Límites dice cuánto queda y qué no tiene límite](290-limites-dice-cuanto-queda.md) | Vigente (en el teléfono sustituye partes del 085, 132, 179, 182, 187, 196, 203 y 215; cambia el umbral del 019) |
 | 291 | [Finko reconoce un servicio por su nombre corto](291-el-servicio-por-su-nombre-corto.md) | Vigente (amplía el 025 y el 281) |
 | 293 | [En el teléfono, el + pregunta lo de la sección donde se toca](293-el-mas-pregunta-lo-de-la-seccion.md) | Vigente (cambia el 288 D1; precisa el 275 y el 282) |
+| 294 | [Los archivos se juntan al publicar](294-los-archivos-se-juntan-al-publicar.md) | Vigente (cambia el 001 en lo que se publica y reemplaza el traspaso del 097) |

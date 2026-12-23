@@ -97,7 +97,7 @@ Si no existe, el primer paso de la tarea es el análisis profundo y **escribir e
 
 ## 4. Reglas innegociables (ADN)
 
-1. **Vanilla JS sin build step** - no agregar bundlers, TS, frameworks.
+1. **Vanilla JS sin build step** - no agregar bundlers, TS, frameworks. Única excepción: al publicar, `scripts/publicar.js` junta los archivos ([ADR 294](docs/DECISIONS/294-los-archivos-se-juntan-al-publicar.md)).
 2. **Offline-first** - el SW garantiza operación sin red.
 3. **Sin servidor propio; nube opcional** - cada dispositivo guarda todo en `localStorage` (clave `fk_v1`) y es la copia que manda. Con cuenta, Supabase sincroniza una copia ([ADR 096](docs/DECISIONS/096-finko-en-la-nube-con-supabase.md), rige desde NUBE.1).
 4. **Singleton `S` mutable** - no reactivity, no proxies.

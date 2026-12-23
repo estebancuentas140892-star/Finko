@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-23. Última tarea cerrada: el relevo entre cuentas (REL.1). En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-23. Última tarea cerrada: los archivos se juntan al publicar (PERF.19). En curso ahora: [RELEVO](RELEVO.md).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8339/8339 (2026-12-23) |
-| Tests E2E | 1.090 pasan, 60 fallan (2026-12-23), también en `main` antes de ASP.1: buscan pasos o textos que ya cambiaron (`ahorro-tarjeta-viva`, `captura-guiada`, `a11y-gastos`, `teclado-*`). `nube` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 8347/8347 (2026-12-23) con axe-core 4.14; la 4.11 que fija `pnpm-lock.yaml` marca un falso positivo en `a11y.test.js` |
+| Tests E2E | 1.146 pasan, 7 fallan (2026-12-23), igual sobre `dist/`: `a11y-gastos`, `anotar` y `monedas` en dólares, `movil-mv2`. `nube`, `primer-uso` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Los archivos se juntan al publicar - 2026-12-23**
+Abrir baja de 3,5 a 1,1 s ([ADR 294](DECISIONS/294-los-archivos-se-juntan-al-publicar.md)). SW v1065.
 
 **Un relevo entre las dos cuentas - 2026-12-23**
 Qué hace cada una y qué se le pidió a Claude Design ([RELEVO](RELEVO.md), REL.1).
@@ -36,9 +39,6 @@ Baja solo lo que cambió, después de abrir (PERF.18). SW v1064.
 
 **Límites tiene su propio color - 2026-12-23**
 Ya no usa el durazno de Día a día. SW v1062.
-
-**Límites dice cuánto queda - 2026-12-23**
-Pantalla nueva en el teléfono; "cerca" desde el 80 % ([ADR 290](DECISIONS/290-limites-dice-cuanto-queda.md)). SW v1061.
 
 ---
 
