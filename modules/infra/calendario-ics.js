@@ -13,8 +13,13 @@
  * que cae en 30, el quincenal, el bimestral en su ciclo, la fecha del primer
  * pago). Una `RRULE` reimplementaría esa regla en el formato de otro.
  *
+ * `calendarioICS()` arma el archivo de cualquier lista de eventos: lo usan
+ * los pagos (`generarICS`) y tus recordatorios del Calendario (MEJ.6c,
+ * [ADR 292](../../docs/DECISIONS/292-tus-recordatorios.md)), así el formato
+ * vive en un solo lugar.
+ *
  * Puro: sin DOM y sin `S` (salvo `f()`, que lee la preferencia de centavos).
- * La entrega del archivo vive en `config/index.js`.
+ * La entrega del archivo es `entregarArchivo()` de `infra/csv.js`.
  */
 
 import { compromisosActivos, esDeuda, vencimientosDesde } from '../dominio/compromisos/logic.js';
@@ -71,41 +76,78 @@ export function vencimientosParaCalendario(compromisos, hoy = new Date()) {
  * @returns {string} Texto con fin de línea CRLF.
  */
 export function generarICS(vencimientos, { hora = HORA_AVISO, avisoDias = 1, conMonto = true, ahora = new Date() } = {}) {
-  const [hh, mm] = _hora(hora);
   const dias = Number.isInteger(avisoDias) && avisoDias >= 0 ? avisoDias : 1;
+  const eventos = vencimientos.map(v => ({
+    uid: `${v.id}-${v.fecha.replace(/-/g, '')}@finko`,
+    fecha: v.fecha,
+    hora,
+    titulo: conMonto && v.monto > 0 ? `Pagar ${v.nombre}: ${f(v.monto)}` : `Pagar ${v.nombre}`,
+    descripcion: 'Recordatorio de Finko. Cuando pagues, regístralo en Finko.',
+    alarmasDias: [dias],
+  }));
+  return calendarioICS(eventos, { nombre: 'Pagos de Finko', ahora });
+}
+
+/**
+ * Arma un `.ics` con eventos de 15 minutos, cada uno con sus alarmas.
+ *
+ * @param {EventoICS[]} eventos
+ * @param {object} [opciones]
+ * @param {string} [opciones.nombre] Nombre del calendario (`X-WR-CALNAME`).
+ * @param {Date} [opciones.ahora=new Date()] Sello `DTSTAMP`.
+ * @returns {string} Texto con fin de línea CRLF.
+ */
+export function calendarioICS(eventos, { nombre = '', ahora = new Date() } = {}) {
   const sello = ahora.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
   const lineas = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Finko//Recordatorios de pagos//ES',
+    'PRODID:-//Finko//Recordatorios//ES',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
-    'X-WR-CALNAME:Pagos de Finko',
   ];
-  for (const v of vencimientos) {
-    const fecha = v.fecha.replace(/-/g, '');
-    const titulo = conMonto && v.monto > 0 ? `Pagar ${v.nombre}: ${f(v.monto)}` : `Pagar ${v.nombre}`;
+  if (nombre) lineas.push(`X-WR-CALNAME:${_texto(nombre)}`);
+  for (const e of Array.isArray(eventos) ? eventos : []) {
+    const [hh, mm] = _hora(e.hora);
     lineas.push(
       'BEGIN:VEVENT',
-      `UID:${_texto(v.id)}-${fecha}@finko`,
+      `UID:${_texto(e.uid)}`,
       `DTSTAMP:${sello}`,
       // Hora flotante: suena a esa hora donde esté el teléfono (D3).
-      `DTSTART:${fecha}T${hh}${mm}00`,
+      `DTSTART:${e.fecha.replace(/-/g, '')}T${hh}${mm}00`,
       'DURATION:PT15M',
-      `SUMMARY:${_texto(titulo)}`,
-      `DESCRIPTION:${_texto('Recordatorio de Finko. Cuando pagues, regístralo en Finko.')}`,
+      `SUMMARY:${_texto(e.titulo)}`,
+      `DESCRIPTION:${_texto(e.descripcion ?? 'Recordatorio de Finko.')}`,
       'TRANSP:TRANSPARENT',
-      'BEGIN:VALARM',
-      'ACTION:DISPLAY',
-      `DESCRIPTION:${_texto(titulo)}`,
-      `TRIGGER:${dias === 0 ? 'PT0M' : `-P${dias}D`}`,
-      'END:VALARM',
-      'END:VEVENT',
     );
+    // Sube con cada cambio: el calendario que lo entiende actualiza en vez de duplicar.
+    if (Number.isInteger(e.secuencia) && e.secuencia > 0) lineas.push(`SEQUENCE:${e.secuencia}`);
+    for (const d of Array.isArray(e.alarmasDias) && e.alarmasDias.length ? e.alarmasDias : [0]) {
+      const dias = Number.isInteger(d) && d >= 0 ? d : 0;
+      lineas.push(
+        'BEGIN:VALARM',
+        'ACTION:DISPLAY',
+        `DESCRIPTION:${_texto(e.titulo)}`,
+        `TRIGGER:${dias === 0 ? 'PT0M' : `-P${dias}D`}`,
+        'END:VALARM',
+      );
+    }
+    lineas.push('END:VEVENT');
   }
   lineas.push('END:VCALENDAR');
   return lineas.map(_plegar).join('\r\n') + '\r\n';
 }
+
+/**
+ * @typedef {object} EventoICS
+ * @property {string} uid          Estable (`id-fecha@finko`): volver a llevarlo no duplica donde el calendario lo respeta.
+ * @property {string} fecha        'YYYY-MM-DD'.
+ * @property {string} hora         'HH:MM', hora local; si no es válida, la sugerida.
+ * @property {string} titulo
+ * @property {string} [descripcion]
+ * @property {number[]} [alarmasDias] Días antes del inicio; 0 = a la hora. Sin ellas, una a la hora.
+ * @property {number} [secuencia]  Versión del evento.
+ */
 
 /** Nombre del archivo: con la fecha, para no pisar uno viejo sin saberlo. */
 export function nombreArchivoICS(hoyISO) {

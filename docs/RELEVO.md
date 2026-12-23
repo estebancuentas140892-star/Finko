@@ -60,8 +60,8 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### Tus recordatorios en el Calendario (MEJ.6c)
 
-- **Cuenta:** Esteban, desde el 2026-12-18. PR en borrador: la rama `claude/project-thread-v2gfc0`.
-- **Va en:** programado y probado en navegador sobre el archivo de calendario del [ADR 237](DECISIONS/237-recordatorios-en-el-calendario-del-telefono.md): la hoja, el Calendario, el aviso y Por resolver en Inicio (en el computador, su panel de avisos). Corren las pruebas E2E completas; después se sube el código al mismo PR.
+- **Cuenta:** Esteban, desde el 2026-12-18. [PR 118](https://github.com/estebancuentas140892-star/Finko/pull/118), en borrador.
+- **Va en:** terminado y probado sobre el archivo de calendario del [ADR 237](DECISIONS/237-recordatorios-en-el-calendario-del-telefono.md): la hoja, el Calendario, el aviso y Por resolver en Inicio (en el computador, su panel de avisos). Este bloque se borra al unir.
 - **Fuera:** unir un recordatorio con un pago (los pagos ya van al teléfono desde Ajustes) y los avisos con la app cerrada (MEJ.6b).
 - **Se espera:** que Esteban lo revise y diga si se une.
 - **Reservado:** ADR 292. SW: el siguiente a `main` al unir.
@@ -91,6 +91,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 - **2026-12-23, Finko se comporta como la entidad real.** La tarjeta de crédito es un medio de pago: la deuda aparece sola al usarla y baja al pagarla. No se agrega a mano desde Deudas.
 - **2026-12-23, el + de Inicio es para lo imprevisto:** gasto, ingreso, transferencia y préstamo. Lo que pide calma (metas, límites, cuentas) va en su sección.
+- **2026-12-23, antes de hacer un cambio pedido:** decir qué otra parte de la app toca y, si hay una idea mejor, proponerla. No se aplica tal cual sin pensarlo.
 
 ---
 

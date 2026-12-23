@@ -1,6 +1,6 @@
 # Ficha de contexto: Calendario
 
-> Revisado: 2026-12-18 (LEC.5b).
+> Revisado: 2026-12-23 (MEJ.6c).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md).
 
@@ -166,3 +166,33 @@ Lo que **DIS.11 dejó abierto**, con su medición: (1) **el alto del formulario 
 - 2026-10-17 (**HF.0h**, BUG-032): la hoja deja de ofrecer un cobro que "Distribuir mi ingreso" ya acreditó (`cobrosDistribuidos`, por ocurrencia). Ver CHANGELOG.
 - 2026-08-14 (**PA.1b**, ADR 052 D2-D4 completos): crédito automático del ingreso fijo sobre la misma hoja `#modal-automaticos`. `Ingreso.creditoAutomatico` reusa `Ingreso.cuentaId` como destino (sin FK nueva); `IngresoPuntual.ingresoId` (espejo de `Gasto.compromisoId`) evita cobrar dos veces el mismo mes. Schema v40 → v41 (migración no-op). Ver CHANGELOG.
 - 2026-08-13 (**PA.1a**, ADR 052): captura en los formularios de gasto fijo y de deuda, `debitosAutomaticosVencidos()`, hoja `#modal-automaticos` al abrir, registro con la fecha real del vencimiento y bloqueo explicado por falta de saldo o de cuenta. Schema v38 → v39 (migración no-op). Ver CHANGELOG.
+
+---
+
+## Tus recordatorios (dominio `agenda`, MEJ.6c)
+
+- **Objetivo**          : lo que no es un pago (una cita, renovar el SOAT) con su día, hora, repetición y aviso, en el Calendario, en Inicio, en el aviso al abrir y en el calendario del teléfono ([ADR 292](../DECISIONS/292-tus-recordatorios.md)).
+- **Estado actual**     : MEJ.6c cerrada (2026-12-23). `S.recordatorios`, sin bump de esquema. Fechas del motor de los pagos (`ocurrenciasEnMes`/`EnRango`). El archivo `.ics` sale de `calendarioICS()`, el mismo de los pagos (ADR 237).
+- **Verificado contra** : MEJ.6c (2026-12-23), sobre `main` en `d8be4fe`.
+
+**Dónde vive**
+
+| Pieza | Archivo | Ancla |
+|---|---|---|
+| Fechas, avisos de hoy, validación, textos y eventos del archivo (puro) | `modules/dominio/agenda/recordatorios.js` | `recordatoriosDelMes()`, `recordatoriosParaAvisar()`, `validarRecordatorio()`, `eventosDelRecordatorio()` |
+| Hoja, filas del día, "Tus recordatorios" y acciones `recordatorio-*` | `modules/dominio/agenda/hoja-recordatorio.js` | `initRecordatorios()`, `_guardar()`, `_alCalendario()` |
+| Marca del mes y taco (teléfono) / celda, leyenda y detalle (computador) | `modules/dominio/agenda/telefono.js`, `view.js` | `marcasDelDia()`, `htmlTacoDia()`, `_renderEventosCelda()`, `_renderLeyenda()` |
+| Aviso `recordatorio` | `modules/infra/avisos.js` | `_deRecordatorios()` |
+| Inicio: Por resolver (teléfono) y panel de avisos (computador) | `ui/atencion-hoy.js`, `resumen/view.js` | `pendientesDeGrupo()`, `_filaAviso()` |
+| Archivo y entrega | `modules/infra/calendario-ics.js`, `modules/infra/csv.js` | `calendarioICS()`, `entregarArchivo()` |
+
+**Riesgos**:
+
+- El archivo cubre un año: un recordatorio anual lleva un evento. Cambiarlo en Finko no cambia el del teléfono (la hoja lo dice).
+- La hoja se apila sobre `#modal-dia-calendario`: va después en `index.html`. Tras guardar borra `dataset.cambios` para que "Ahora no" cierre sin pedir confirmar.
+
+**Cambios pendientes**: MEJ.6b (push con cuenta) avisaría con Finko cerrada sin pasar por el calendario del teléfono.
+
+**Cambios realizados**:
+
+- 2026-12-23 MEJ.6c: nace la funcionalidad ([ADR 292](../DECISIONS/292-tus-recordatorios.md)).

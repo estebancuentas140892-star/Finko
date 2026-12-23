@@ -7,7 +7,7 @@
  * - No usa EventBus (las mutaciones se manejan directamente aquí).
  */
 
-import { descargarCSV, descargarArchivo } from '../../infra/csv.js';
+import { descargarCSV, entregarArchivo } from '../../infra/csv.js';
 import { vencimientosParaCalendario, generarICS, nombreArchivoICS, HORA_AVISO } from '../../infra/calendario-ics.js';
 import { montosOcultos } from '../../infra/privacidad.js';
 import { esIOS } from '../../ui/install-prompt.js';
@@ -553,19 +553,11 @@ async function _llevarAlCalendario() {
   const nombre    = nombreArchivoICS(hoy());
 
   try {
-    const archivo = typeof globalThis.File === 'function' ? new globalThis.File([texto], nombre, { type: 'text/calendar' }) : null;
-    if (esIOS() && archivo && navigator.canShare?.({ files: [archivo] })) {
-      try {
-        await navigator.share({ files: [archivo], title: 'Pagos de Finko' });
-      } catch (err) {
-        if (err?.name === 'AbortError') return; // cerró la hoja: no pasó nada.
-        throw err;
-      }
-      mostrarToast({ titulo: 'Archivo listo', detalle: 'Si lo guardaste en Archivos, tócalo allí y elige Agregar todo.' });
-    } else {
-      descargarArchivo(nombre, texto, 'text/calendar;charset=utf-8');
-      mostrarToast({ titulo: 'Archivo descargado', detalle: 'Ábrelo y elige agregar los eventos a tu calendario.' });
-    }
+    const como = await entregarArchivo(nombre, texto, 'text/calendar;charset=utf-8', { titulo: 'Pagos de Finko', compartir: esIOS() });
+    if (como === 'cancelado') return; // cerró la hoja: no pasó nada.
+    mostrarToast(como === 'compartido'
+      ? { titulo: 'Archivo listo', detalle: 'Si lo guardaste en Archivos, tócalo allí y elige Agregar todo.' }
+      : { titulo: 'Archivo descargado', detalle: 'Ábrelo y elige agregar los eventos a tu calendario.' });
     announce(`${vencimientos.length} pagos listos para tu calendario.`);
   } catch (err) {
     console.error('[config] llevarAlCalendario falló:', err);

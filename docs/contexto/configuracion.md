@@ -1,6 +1,6 @@
 # Ficha de contexto: Configuración (Ajustes)
 
-> Revisado: 2026-12-21 (IND.3).
+> Revisado: 2026-12-23 (MEJ.6c).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md).
 
@@ -36,7 +36,7 @@
 | Modal del asistente fiscal | `index.html` | `#modal-fiscal`, `#modal-fiscal-body` | ~1508 |
 | Abrir el asistente + cablear sus dos formularios | `modules/dominio/config/index.js` | `_abrirPerfilFiscal()`, `_wireFormularioFiscal()` | ~230 |
 | Aviso de almacenamiento (ADR 030) | `modules/dominio/config/view.js` | `_renderAvisoAlmacenamiento()` | ~383 |
-| Recordatorios: "Llevar a mi calendario" (MEJ.6, ADR 237) | `config/view.js`, `config/index.js`, `infra/calendario-ics.js` | `_renderCalendarioPagos()`, `_llevarAlCalendario()`, `vencimientosParaCalendario()`, `generarICS()` | |
+| Recordatorios: "Llevar a mi calendario" (MEJ.6, ADR 237) | `config/view.js`, `config/index.js`, `infra/calendario-ics.js`, `infra/csv.js` | `_renderCalendarioPagos()`, `_llevarAlCalendario()`, `vencimientosParaCalendario()`, `generarICS()`, `entregarArchivo()` (ADR 292) | |
 | Recordatorios: interruptor por sección de aviso (CFG.3c) | `modules/dominio/config/view.js` | `_renderPreferenciasAvisos()` | ~344 |
 | Recordatorios: handler del interruptor por sección | `modules/dominio/config/index.js` | `_toggleAvisoSeccion()` | ~130 |
 | Motor de avisos: secciones, etiquetas y filtro por preferencia | `modules/infra/avisos.js` | `SECCIONES_AVISO`, `LABEL_SECCION_AVISO`, `filtrarPorPreferencia()` | |

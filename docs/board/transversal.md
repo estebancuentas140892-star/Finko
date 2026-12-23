@@ -1,6 +1,6 @@
 # Tablero - Transversal
 
-> Revisado: 2026-12-18.
+> Revisado: 2026-12-23.
 
 > Satélite de [`BOARD.md`](../BOARD.md) (afecta varias secciones). Reglas de uso, plantilla de tarjeta y skill `triaje-tarea`: ver el índice.
 
@@ -42,7 +42,7 @@
 
 #### MEJ - Nueva etapa de mejoras (pedido de Esteban del 2026-12-17)
 - Prioridad  : alta
-- Estado     : MEJ.1 a MEJ.6 cerradas (2026-12-17 y 18, [ADR 226](../DECISIONS/226-proteger-y-arrancar-bien.md), [227](../DECISIONS/227-primera-cuenta-e-ingresos.md), [229](../DECISIONS/229-tu-letra-y-tus-categorias.md), [231](../DECISIONS/231-los-pagos-que-avisa-tu-banco.md), [233](../DECISIONS/233-informes-en-excel-y-pdf.md) y [237](../DECISIONS/237-recordatorios-en-el-calendario-del-telefono.md)); siguen MEJ.6b, MEJ.7 y MEJ.8, una a la vez, cada una con su ADR
+- Estado     : MEJ.1 a MEJ.6 y MEJ.6c cerradas (2026-12-17, 18 y 23, [ADR 226](../DECISIONS/226-proteger-y-arrancar-bien.md), [227](../DECISIONS/227-primera-cuenta-e-ingresos.md), [229](../DECISIONS/229-tu-letra-y-tus-categorias.md), [231](../DECISIONS/231-los-pagos-que-avisa-tu-banco.md), [233](../DECISIONS/233-informes-en-excel-y-pdf.md), [237](../DECISIONS/237-recordatorios-en-el-calendario-del-telefono.md) y [292](../DECISIONS/292-tus-recordatorios.md)); siguen MEJ.6b, MEJ.7 y MEJ.8, una a la vez, cada una con su ADR
 - Área       : ambos
 - Objetivo   : las mejoras del pedido, en el orden del plan aprobado (documento "Finko: auditoría y plan de la nueva etapa de mejoras", cinco decisiones aprobadas en una tarjeta).
 - Secciones  : varias, según la etapa

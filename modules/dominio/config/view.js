@@ -930,7 +930,8 @@ function _renderCalendarioPagos() {
       </button>
       <p class="form-hint">
         Si cambias un pago o agregas uno nuevo, vuelve a llevarlo. El archivo se
-        queda en tu teléfono: Finko no lo envía a ningún lado.
+        queda en tu teléfono: Finko no lo envía a ningún lado. Para algo que no
+        es un pago, crea un recordatorio en <a href="#agenda" class="link">Calendario</a>.
       </p>
     </div>`;
 }
