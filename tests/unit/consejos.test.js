@@ -151,6 +151,26 @@ describe('consejoDeHoy(): lo que sobra', () => {
   });
 });
 
+describe('consejoDeHoy(): lo que también está en "Ten cuidado"', () => {
+  const avances = { tipo: 'avances-seguidos', monto: 800_000, extra: { cuantos: 2 } };
+  const ropa = (monto = 85_000) => ({ tipo: 'limite-alerta', nombre: 'Ropa', monto, extra: { asignado: 100_000 } });
+
+  it('avances seguidos: qué puede esperar, antes que lo demás', () => {
+    const c = consejo(estado(), { nivel: 'intermedio', avisos: [ropa(), avances] });
+    expect(c).toMatchObject({ clave: 'avances', boton: { texto: 'Ver gastos', href: '#gast' } });
+    expect(c.frase).toBe('Antes de pedir otro avance, mira qué gasto puede esperar a enero. El avance cobra interés desde el primer día.');
+    expect(limpio(dom(htmlPorque(c, { oculto: false })))).toContain(`2 avances con tarjetaEn los últimos tres meses${f(800_000)}`);
+  });
+
+  it('un límite que se acerca: cuánto queda; el último día del mes ya no', () => {
+    expect(consejo(estado(), { nivel: 'intermedio', avisos: [ropa()] }).frase).toBe(`En Ropa te quedan ${f(15_000)} hasta el 31. Si no es urgente, deja la próxima compra para enero.`);
+    expect(consejo(estado(), { avisos: [ropa(100_000)] }).clave).toBe('emergencia');
+    expect(consejo(estado(), { hoyISO: '2026-12-31', avisos: [ropa()] })?.clave).not.toBe('limite:Ropa');
+    const o = consejo(estado(), { oculto: true, avisos: [ropa()] });
+    expect(htmlConsejo(o, { nivel: 'principiante' }) + htmlPorque(o, { oculto: true })).not.toMatch(/\$\s?\d/);
+  });
+});
+
 describe('"Ahora no"', () => {
   const con = consejosDejados => estado({ config: { consejosDejados } });
   it('una semana sin ese consejo, y ese día ninguno', () => {

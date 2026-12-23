@@ -2,8 +2,8 @@
  * consejos-cuales.js - qué consejo le sirve más a la persona hoy ([ADR 286](../../docs/DECISIONS/286-finko-te-aconseja-en-inicio.md)).
  *
  * `consejoDeHoy()` prueba los consejos en orden y devuelve el primero que
- * aplica: las deudas, lo pequeño que se repite, los servicios de video,
- * guardar para una emergencia, lo que gastó de menos, el ritmo y cuánto queda
+ * aplica: las deudas, los avances con tarjeta, lo pequeño que se repite, los servicios de video,
+ * un límite que se acerca, guardar para una emergencia, lo que gastó de menos, el ritmo y cuánto queda
  * por día. Puro: no lee S ni toca el DOM. Las cifras salen de donde las saca
  * cada sección, para que nunca digan algo distinto.
  *
@@ -154,6 +154,47 @@ function _porqueDeudas({ plan, deudas, extra }, { dinero, conCuentas }) {
     palabra: plan.elegida === 'bolaNieve'
       ? ['Bola de nieve', 'pagas todas tus cuotas y el dinero de más va a la deuda más pequeña.']
       : ['Avalancha', 'pagas todas tus cuotas y el dinero de más va a la deuda que más interés cobra.'],
+  };
+}
+
+/** El mes que sigue, por su nombre: "puede esperar a enero". */
+const _mesQueViene = iso => mesDe(`2000-${String((Number(iso.slice(5, 7)) % 12) + 1).padStart(2, '0')}-01`);
+
+/** Avances seguidos con la tarjeta: antes del siguiente, qué puede esperar. */
+function _deAvances({ hoyISO, avisos }) {
+  const a = avisos.find(x => x.tipo === 'avances-seguidos');
+  if (!a) return null;
+  const titulo = `Antes de pedir otro avance, mira qué gasto puede esperar a ${_mesQueViene(hoyISO)}`;
+  const cobra = 'El avance cobra interés desde el primer día.';
+  return {
+    clave: 'avances', titulo, parrafos: [cobra], frase: `${titulo}. ${cobra}`,
+    boton: { texto: 'Ver gastos', href: '#gast' },
+    porque: {
+      filas: [{ nombre: `${_n(a.extra?.cuantos)} avances con tarjeta`, dato: 'En los últimos tres meses', monto: _n(a.monto) }],
+      textos: ['Cuando se repiten, suele ser porque el dinero del mes no alcanza.'],
+      palabra: ['Avance', 'sacar efectivo con la tarjeta de crédito. Es un préstamo.'],
+    },
+  };
+}
+
+/** Un límite que se acerca: cuánto le queda y qué puede esperar. */
+function _deLimite({ oculto, hoyISO, va, avisos }) {
+  const a = avisos.find(x => x.tipo === 'limite-alerta');
+  const tope = _n(a?.extra?.asignado);
+  const queda = tope - _n(a?.monto);
+  if (!(queda > 0) || va.dia === va.diasMes) return null;
+  const titulo = oculto ? `${a.nombre} está cerca de su límite` : `En ${a.nombre} te quedan ${f(queda)} hasta el ${va.diasMes}`;
+  const espera = `Si no es urgente, deja la próxima compra para ${_mesQueViene(hoyISO)}.`;
+  return {
+    clave: `limite:${a.nombre}`, titulo, parrafos: [espera], frase: `${titulo}. ${espera}`,
+    boton: { texto: 'Ver gastos', href: '#gast' },
+    porque: {
+      filas: [
+        { nombre: 'Tu límite', dato: `Para todo ${va.mes}`, monto: tope },
+        { nombre: 'Llevas', dato: `Del 1 al ${va.dia}`, monto: _n(a.monto) },
+      ],
+      textos: ['El límite lo pusiste tú y lo puedes cambiar en Límites.'],
+    },
   };
 }
 
@@ -344,22 +385,22 @@ function _dePocosDatos({ va, hayDonde }) {
   };
 }
 
-const _EN_ORDEN = [_deDeudas, _dePequenos, _deVideo, _deEmergencia, _deMenos, _deRitmo, _dePorDia, _dePocosDatos];
+const _EN_ORDEN = [_deDeudas, _deAvances, _dePequenos, _deVideo, _deLimite, _deEmergencia, _deMenos, _deRitmo, _dePorDia, _dePocosDatos];
 
 /**
  * El consejo de hoy, o null. Avanzado solo se entera de lo que cambió en su plan.
  *
  * @param {object} state
- * @param {{ hoyISO: string, nivel?: string, oculto?: boolean, dinero: object|null, hayVencidos?: boolean, deudas: () => object }} datos
+ * @param {{ hoyISO: string, nivel?: string, oculto?: boolean, dinero: object|null, hayVencidos?: boolean, avisos?: import('../infra/avisos.js').Aviso[], deudas: () => object }} datos
  *   `deudas`: lo que muestra Deudas hoy (`deudasDeHoy`); se pide solo si hace falta.
  */
-export function consejoDeHoy(state, { hoyISO, nivel = nivelActual(state.config), oculto = false, dinero, hayVencidos = false, deudas }) {
+export function consejoDeHoy(state, { hoyISO, nivel = nivelActual(state.config), oculto = false, dinero, hayVencidos = false, avisos = [], deudas }) {
   const dejados = dejadosVigentes(state.config?.consejosDejados, hoyISO);
   // Uno a la vez: si hoy ya respondió a uno, el siguiente es otro día.
   if (Object.values(dejados).includes(hoyISO)) return null;
   const va = comoVaElMes(state.gastos, hoyISO);
   const hayDonde = (state.cuentas ?? []).some(c => c.activa !== false);
-  const con = { state, hoyISO, nivel, oculto, dinero, hayVencidos, deudas, va, hayDonde };
+  const con = { state, hoyISO, nivel, oculto, dinero, hayVencidos, avisos, deudas, va, hayDonde };
   for (const cual of nivel === 'avanzado' ? [_deDeudas] : _EN_ORDEN) {
     const consejo = cual(con);
     if (consejo && !dejados[consejo.clave]) return consejo;

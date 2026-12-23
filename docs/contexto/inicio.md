@@ -1,6 +1,6 @@
 # Ficha de contexto: Inicio (dashboard)
 
-> Revisado: 2026-12-23 (INI.12).
+> Revisado: 2026-12-23 (INI.13).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md).
 
@@ -17,7 +17,7 @@
 
 **Inicio en el teléfono (INI.9a, [ADR 270](../DECISIONS/270-inicio-por-niveles-en-el-telefono.md)).** Lo que diga otra cosa más abajo sobre el teléfono es historia. **La lista es ahora "Por resolver" ([`por-resolver.md`](por-resolver.md), ADR 284), y debajo va el consejo ([`consejos.md`](consejos.md), ADR 286).**
 - **Las cifras salen de un solo sitio:** `dineroDeInicio()`, `primeraCifra()` y `pagosDeInicio()` (`infra/inicio.js`, puro). `render.js` pinta el encabezado y `ui/atencion-hoy.js` la lista, los dos con esa misma cuenta: si se toca una, `ahora` más `delMes` tiene que seguir sumando `pagos` (lo cuida `inicio-mes.test.js`).
-- **Sin cifras para mirar (INI.12, [ADR 287](../DECISIONS/287-inicio-es-un-cartel.md)):** nada de gastos del mes, patrimonio ni indicadores. Lo que se sale de control va en "Ten cuidado" (`ui/inicio-cuidado.js`, `cuidadosDeHoy()`, pura), dentro de `#panel-atencion-hoy`.
+- **Sin cifras para mirar (INI.12, [ADR 287](../DECISIONS/287-inicio-es-un-cartel.md)):** nada de gastos del mes, patrimonio ni indicadores. Lo que se sale de control va en "Ten cuidado" (`ui/inicio-cuidado.js`, `cuidadosDeHoy()`, pura), dentro de `#panel-atencion-hoy`. Todo va en filas, también el límite que se acerca (INI.13).
 - **Orden del DOM:** lista, `#panel-donde`, `#panel-semana`, Por completar y Novedades. `#panel-donde` contiene `#saldo-fichas` y `#saldo-detalle-caja` (`repartoBancosEfectivo`; se cierra al navegar, al tocar fuera y con Escape, ADR 153 D2).
 - **Estilos:** `styles/inicio.css`, capa `inicio`, después de `identidad`. Las piezas van a 10 px del borde (8 hasta 340 px) con margen negativo sobre el de la sección (`--ini-marco`, 12 bajo 360).
 - **Trampa de posición:** `#panel-atencion-hoy` va fuera de `.atencion-hoy__avisos`: el `:has()` de DSK.1c que decide el `span 12` de escritorio cuenta solo lo de adentro.

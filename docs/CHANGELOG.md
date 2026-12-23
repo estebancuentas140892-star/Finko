@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(inicio): INI.13, el límite en fila y dos consejos más · 2026-12-23
+
+Sigue el [ADR 286](DECISIONS/286-finko-te-aconseja-en-inicio.md) y el [287](DECISIONS/287-inicio-es-un-cartel.md), fichas [`contexto/inicio.md`](contexto/inicio.md) y [`contexto/consejos.md`](contexto/consejos.md). SW v1059. Solo el teléfono.
+
+- Un límite que se acerca deja de ser una tarjeta: es una fila más de "Ten cuidado", con su barra.
+- Consejos nuevos: qué puede esperar antes de otro avance con tarjeta, y cuánto queda en una categoría cerca de su límite. El último día del mes no sale el del límite: ya no hay qué cuidar.
+- Un pago que viene lleva el ícono del color del Calendario; el rojo y el ámbar siguen siendo de lo vencido y de los avisos.
+
 ### feat(registrar): MANO.1b, las secciones no repiten el + · 2026-12-23
 
 [ADR 289](DECISIONS/289-la-seccion-no-repite-el-mas.md), ficha [`contexto/mano.md`](contexto/mano.md). SW v1058. Solo el teléfono.

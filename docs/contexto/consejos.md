@@ -8,7 +8,7 @@
 
 - **Objetivo**       : ayudar a decidir con los datos de la persona, sin llenar la pantalla.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px).
-- **Verificado contra**: CON.1 (2026-12-23, SW v1056).
+- **Verificado contra**: INI.13 (2026-12-23, SW v1059).
 
 **Dónde vive**
 
@@ -35,4 +35,5 @@
 
 **Cambios realizados**
 
+- 2026-12-23 INI.13: avances seguidos y límite que se acerca. Leen los avisos del motor que también usa "Ten cuidado".
 - 2026-12-23 CON.1 (ADR 286): la tarjeta, sus ocho consejos y sus hojas.

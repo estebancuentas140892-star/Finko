@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-23. Última tarea cerrada: las secciones no repiten el + (MANO.1b).
+> Revisado: 2026-12-23. Última tarea cerrada: el límite en fila y dos consejos más (INI.13).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,7 +13,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8282/8282 (2026-12-23) |
+| Tests unitarios + integración | 8284/8284 (2026-12-23) |
 | Tests E2E | 1.083 pasan, 60 fallan (2026-12-23), también en `main` antes de ASP.1: buscan pasos o textos que ya cambiaron (`ahorro-tarjeta-viva`, `captura-guiada`, `a11y-gastos`, `teclado-*`). `nube` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**El límite en fila y dos consejos más - 2026-12-23**
+"Ten cuidado" con todo en filas; consejos por avances y por un límite que se acerca. SW v1059.
 
 **Las secciones no repiten el + - 2026-12-23**
 Salen los "Agregar" que el + ya cubre ([ADR 289](DECISIONS/289-la-seccion-no-repite-el-mas.md)). SW v1058.
@@ -36,9 +39,6 @@ Salen las estadísticas y entra "Ten cuidado" ([ADR 287](DECISIONS/287-inicio-es
 
 **Finko te aconseja - 2026-12-23**
 Un consejo a la vez en Inicio, con su porqué ([ADR 286](DECISIONS/286-finko-te-aconseja-en-inicio.md)). SW v1056.
-
-**El aspecto nuevo del teléfono - 2026-12-23**
-Portada de color, hoja clara y botones redondos ([ADR 285](DECISIONS/285-el-aspecto-del-telefono.md)). SW v1055.
 
 ---
 
