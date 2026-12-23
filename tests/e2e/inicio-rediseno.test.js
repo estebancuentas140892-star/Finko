@@ -7,19 +7,20 @@
  *   tu dinero" con Bancos y Efectivo, cada uno abriendo su grupo.
  * - D2 (INI.2a): las cuentas abiertas con su tipo debajo del nombre y "Ver mis
  *   cuentas" al pie.
- * - ADR 270 D3: cada pago con su botón, y "Pagar los N" con el lote.
+ * - ADR 284: cada pago con su botón y "Ver todos", con el lote al pie.
  * - D5 (INI.2c): la hoja "Pagos para hoy", tarjetas que se tocan enteras.
  * - D6 (INI.2d): "¿Desde qué cuenta pagas?", el aviso de lo que falta, volver
  *   al lote con las mismas casillas y pagar desde la marcada.
  * - D7 (INI.2e): "Completa el pago" reparte en el orden en que se marcan las
  *   cuentas y paga solo con el pago cubierto.
- * - "Todo al día": sin más pagos este mes, Tino descansa; con alguno, no.
+ * - "Estás al día": sin nada por resolver.
  *
  * Reloj fijo: lo vencido y lo de hoy dependen del día del mes.
  */
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
+import { abrirLote } from './helpers/lote.js';
 
 const HOY = new Date('2026-11-16T10:00:00');
 // GAS.9c (ADR 183 D3): sin pagos, lo que vence desde la creación está vencido;
@@ -36,10 +37,6 @@ const fijo = (id, descripcion, monto, diaPago, categoria = 'Servicios') => ({
   id, descripcion, tipo: 'fijo', categoria, monto, frecuencia: 'Mensual',
   diaPago, activo: true, fechaCreacion: FIJO_CREADO,
 });
-
-// ORI.1f (ADR 215 D5): la hamaca es un premio; sale con la guía de primeros
-// pasos completa (una cuenta, un gasto y un fijo o una deuda).
-const GASTO_VIEJO = { id: 'g0', descripcion: 'Mercado', categoria: 'Mercado', monto: 42_000, fecha: '2026-11-14', cuentaId: 'c1', caracter: 'necesidad' };
 
 /** El caso del tablero: un arriendo vencido ayer, Netflix y Claro hoy, el colegio el jueves. */
 function estado(extra = {}) {
@@ -205,50 +202,51 @@ test.describe('INI.6d - el encabezado y el saldo sin junta', () => {
   }
 });
 
-test.describe('INI.7b - los pagos de Inicio (ADR 270 D3)', () => {
+test.describe('INI.7b - los pagos de Inicio (ADR 284 D2)', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test('cada pago tiene su botón y "Pagar los 3" abre el lote', async ({ page }) => {
+  test('tres a la vista, cada uno con su botón; "Ver todos" los trae y ofrece marcar varios juntos', async ({ page }) => {
     await abrir(page);
     const lista = page.locator('#panel-atencion-hoy');
-    const pagos = lista.locator('.ini-ahora');
-    await expect(pagos.locator('.ini-nombre')).toHaveText(['Arriendo', 'Plan Claro', 'Netflix']);
-    await expect(pagos.locator('.ini-ahora__estado')).toHaveText(['Venció ayer', 'Vence hoy', 'Vence hoy']);
-    await expect(pagos.locator('.ini-ahora__pagar')).toHaveText(['Pagar $1.350.000', 'Pagar $65.000', 'Pagar $38.900']);
-    await expect(pagos.nth(0).locator('.ini-ahora__estado use')).toHaveAttribute('href', '#i-alert');
-    await expect(pagos.nth(1).locator('.ini-ahora__estado use')).toHaveAttribute('href', '#i-clock');
-    // El colegio, el jueves, y lo que queda: 3.894.400 menos 2.135.916.
-    await expect(lista.locator('.ini-proximo .ini-dia')).toHaveText('jueves19');
-    await expect(lista.locator('.ini-despues__cifra')).toHaveText('$1.758.484');
-    const pagar = lista.locator('[data-action="inicio-pagar-lote"]');
-    await expect(pagar).toHaveText('Pagar los 3');
+    await expect(lista.locator('.res-textos')).toHaveText(['El arriendo venció ayer', 'El plan Claro vence hoy', 'Netflix vence hoy']);
+    await expect(lista.locator('.res-monto')).toHaveText(['$1.350.000', '$65.000', '$38.900']);
+    await expect(lista.locator('.res-boton')).toHaveText(['Ya lo pagué', 'Ya lo pagué', 'Ya lo pagué']);
+    // Lo que queda: 3.894.400 menos 2.135.916.
+    await expect(lista.locator('a[href="#agenda"]')).toContainText('4 pagos hasta el 30. Te quedan libres $1.758.484.');
     const m = await page.evaluate(() => ({
-      altos: [...document.querySelectorAll('#panel-atencion-hoy .ini-boton')].map(b => Math.round(b.getBoundingClientRect().height)),
+      altos: [...document.querySelectorAll('#panel-atencion-hoy :is(a, button)')].map(b => Math.round(b.getBoundingClientRect().height)),
       sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth,
       cifras: getComputedStyle(document.querySelector('#panel-atencion-hoy .ini-cifra')).fontVariantNumeric,
     }));
-    for (const alto of m.altos) expect(alto).toBeGreaterThanOrEqual(48);
+    for (const alto of m.altos) expect(alto).toBeGreaterThanOrEqual(44);
     expect(m.sobra).toBe(0);
     expect(m.cifras).toContain('tabular-nums');
-    await pagar.click();
+
+    await lista.getByRole('button', { name: 'Ver todos (4)' }).click();
+    const hoja = page.locator('#modal-resolver[data-open]');
+    await expect(hoja.locator('.res-fila')).toHaveCount(4);
+    await expect(hoja.locator('.res-textos').last()).toContainText('El colegio vence el jueves');
+    await hoja.getByRole('button', { name: 'Marcar varios pagos juntos' }).click();
+    await expect(page.locator('#modal-resolver[data-open]')).toHaveCount(0);
     await expect(page.locator('#modal-pago-lote')).toHaveAttribute('data-open', '');
     await expect(page.locator('#modal-pago-lote .lote-row__check:checked')).toHaveCount(3);
   });
 
   test('el botón de un pago lo paga solo a él y se puede deshacer (ADR 277 D2)', async ({ page }) => {
     await abrir(page);
-    const boton = page.locator('#panel-atencion-hoy .ini-ahora', { hasText: 'Netflix' }).locator('button');
+    const fila = page.locator('#panel-atencion-hoy .res-fila', { hasText: 'Netflix' });
+    const boton = fila.locator('button');
     // TEL.1c (ADR 199 D18): el nombre empieza por lo que se ve.
-    await expect(boton).toHaveAttribute('aria-label', 'Pagar $38.900, Netflix');
+    await expect(boton).toHaveAttribute('aria-label', 'Ya lo pagué. Netflix vence hoy');
     await boton.click();
     const hoja = page.locator('#modal-fijo[data-open]');
     await expect(hoja).toBeVisible();
     await expect(page.locator('#modal-pago-lote[data-open]')).toHaveCount(0);
     await hoja.locator('[data-action="fijo-con"]').first().click();
     await expect(page.locator('.fk-toast')).toContainText('Pagaste Netflix');
-    await expect(page.locator('#panel-atencion-hoy .ini-ahora', { hasText: 'Netflix' })).toHaveCount(0);
+    await expect(fila).toHaveCount(0);
     await page.locator('.fk-toast__accion', { hasText: 'Deshacer' }).click();
-    await expect(page.locator('#panel-atencion-hoy .ini-ahora', { hasText: 'Netflix' })).toHaveCount(1);
+    await expect(fila).toHaveCount(1);
   });
 });
 
@@ -257,7 +255,7 @@ test.describe('INI.2c - la hoja "Pagos para hoy" (ADR 152 D5; GAS.20f, ADR 209 D
 
   test('cada pago va en el papel con su logo y su estado; "Pagas en total" y "Sale de"', async ({ page }) => {
     await abrir(page);
-    await page.locator('#panel-atencion-hoy [data-action="inicio-pagar-lote"]').click();
+    await abrirLote(page);
     const hoja = page.locator('#modal-pago-lote');
     await expect(hoja).toHaveAttribute('data-open', '');
     await expect(hoja.locator('#modal-pago-lote-title')).toHaveText('Pagos para hoy');
@@ -301,7 +299,7 @@ test.describe('INI.2d - "¿Desde qué cuenta pagas?" (ADR 152 D6)', () => {
   // tocando "Sale de" en el papel del lote.
   async function hastaLaCuenta(page) {
     await abrir(page);
-    await page.locator('#panel-atencion-hoy [data-action="inicio-pagar-lote"]').click();
+    await abrirLote(page);
     await page.locator('#modal-pago-lote [data-action="compromisos-lote-cuenta"]').click();
     const hoja = page.locator('.modal--cuenta-pago');
     await expect(hoja.locator('#cuenta-pref-title')).toHaveText('¿Desde qué cuenta pagas?');
@@ -323,7 +321,7 @@ test.describe('INI.2d - "¿Desde qué cuenta pagas?" (ADR 152 D6)', () => {
 
   test('volver regresa al lote con las mismas casillas', async ({ page }) => {
     await abrir(page);
-    await page.locator('#panel-atencion-hoy [data-action="inicio-pagar-lote"]').click();
+    await abrirLote(page);
     const lote = page.locator('#modal-pago-lote');
     await lote.locator('.lote-row').nth(2).click();
     await lote.locator('[data-action="compromisos-lote-cuenta"]').click();
@@ -338,7 +336,7 @@ test.describe('INI.2d - "¿Desde qué cuenta pagas?" (ADR 152 D6)', () => {
 
   test('GAS.20f: "Pagar 3 pagos" sale de Bancolombia sin otra hoja, y Atención hoy queda sin pagos', async ({ page }) => {
     await abrir(page);
-    await page.locator('#panel-atencion-hoy [data-action="inicio-pagar-lote"]').click();
+    await abrirLote(page);
     const hoja = page.locator('#modal-pago-lote');
     await hoja.locator('[data-action="compromisos-confirmar-lote"]').click();
     await expect(hoja).not.toHaveAttribute('data-open', '');
@@ -354,7 +352,7 @@ test.describe('INI.2e - "Completa el pago" (ADR 152 D7)', () => {
 
   test('Bogotá no alcanza: Nequi completa los $80.000 y el pago sale de las dos', async ({ page }) => {
     await abrir(page);
-    await page.locator('#panel-atencion-hoy [data-action="inicio-pagar-lote"]').click();
+    await abrirLote(page);
     await page.locator('#modal-pago-lote [data-action="compromisos-lote-cuenta"]').click();
     const cuenta = page.locator('.modal--cuenta-pago').first();
     await cuenta.locator('.cuenta-pago__opcion').nth(0).click();
@@ -387,7 +385,7 @@ test.describe('INI.2e - "Completa el pago" (ADR 152 D7)', () => {
 
   test('volver desde "Completa el pago" regresa a la cuenta con Bogotá marcada', async ({ page }) => {
     await abrir(page);
-    await page.locator('#panel-atencion-hoy [data-action="inicio-pagar-lote"]').click();
+    await abrirLote(page);
     await page.locator('#modal-pago-lote [data-action="compromisos-lote-cuenta"]').click();
     await page.locator('.modal--cuenta-pago .cuenta-pago__opcion').nth(0).click();
     await page.locator('.modal--cuenta-pago [data-role="confirmar"]').click();
@@ -398,52 +396,28 @@ test.describe('INI.2e - "Completa el pago" (ADR 152 D7)', () => {
   });
 });
 
-test.describe('INI.2f - "Todo al día" (ADR 152 D8, ADR 270 D3)', () => {
+test.describe('INI.2f - "Estás al día" (ADR 284 D4)', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  // Pagado el 10: no queda nada en noviembre; el próximo es el 10 de diciembre.
+  // Pagado el 10: no queda nada en noviembre.
   const PAGADO = { id: 'g9', descripcion: 'Seguro', categoria: 'Servicios', monto: 90_000, fecha: '2026-11-10', cuentaId: 'c1', compromisoId: 'k9', fechaCreacion: '2026-11-10T15:00:00.000Z' };
-  const alDia = () => estado({ compromisos: [fijo('k9', 'Seguro', 90_000, 10)], gastos: [GASTO_VIEJO, PAGADO] });
-
-  test('sin más pagos este mes, Tino descansa en la lista y dice cuándo es el próximo', async ({ page }) => {
-    await abrir(page, alDia());
-    const pieza = page.locator('#panel-atencion-hoy .ini-al-dia');
-    await expect(pieza.getByRole('heading', { level: 3 })).toHaveText('Todo al día');
-    await expect(pieza.locator('.ini-al-dia__texto')).toHaveText(/^No tienes más pagos en noviembre\. El próximo es el [a-záéíóú]+ 10/);
-    await expect(pieza.locator('img')).toHaveAttribute('src', 'assets/tino/tino-hamaca.svg');
-    await expect(pieza.locator('img')).toHaveAttribute('alt', '');
-  });
+  const alDia = () => estado({ compromisos: [fijo('k9', 'Seguro', 90_000, 10)], gastos: [PAGADO] });
 
   for (const [ancho, letra] of [[320, 16], [320, 20.8], [412, 16]]) {
-    test(`a ${ancho} con la letra a ${letra}, Tino y su mensaje caben en la pieza`, async ({ page }) => {
+    test(`a ${ancho} con la letra a ${letra}, lo dice y nada se sale`, async ({ page }) => {
       await page.setViewportSize({ width: ancho, height: 640 });
       await abrir(page, alDia());
       await page.addStyleTag({ content: `html { font-size: ${letra}px; }` });
-      const pieza = page.locator('#panel-atencion-hoy .ini-al-dia');
-      await expect(pieza.locator('img')).toBeVisible();
-      const m = await pieza.evaluate(p => {
-        const c = p.getBoundingClientRect();
-        return {
-          dentro: [...p.querySelectorAll('img, h3, p')].every(e => {
-            const r = e.getBoundingClientRect();
-            return r.left >= c.left && r.right <= c.right && r.bottom <= c.bottom;
-          }),
-          sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-        };
-      });
-      expect(m).toEqual({ dentro: true, sobra: 0 });
+      await expect(page.locator('#atencion-hoy-titulo')).toHaveText('Estás al día');
+      await expect(page.locator('#panel-atencion-hoy .res-fila')).toHaveCount(0);
+      const sobra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(sobra).toBe(0);
     });
   }
 
-  test('con algún pago del mes pendiente, Tino no sale', async ({ page }) => {
-    await abrir(page);
-    await expect(page.locator('#panel-atencion-hoy .ini-ahora')).toHaveCount(3);
-    await expect(page.locator('#panel-atencion-hoy .ini-al-dia')).toHaveCount(0);
-  });
-
-  test('escritorio no cambia: Tino no sale', async ({ page }) => {
+  test('escritorio no cambia: no sale', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await abrir(page, estado({ compromisos: [] }));
-    await expect(page.locator('.ini-al-dia:visible')).toHaveCount(0);
+    await expect(page.locator('#panel-atencion-hoy')).toBeHidden();
   });
 });

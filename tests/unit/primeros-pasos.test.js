@@ -7,13 +7,11 @@
  * - htmlPrimerosPasos(): lo primero por anotar, el primer gasto y la
  *   propuesta de ver más detalle.
  * - htmlEnDonde(): dónde está el dinero, al pie de la cifra.
- * - htmlAtencionHoy() sin fijos ni deudas: la línea que explica, sin Tino.
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
 import { S } from '../../modules/core/state.js';
 import { llegada, htmlEnDonde, htmlPrimerosPasos, tocaMasDetalle } from '../../modules/ui/primeros-pasos.js';
-import { htmlAtencionHoy } from '../../modules/ui/atencion-hoy.js';
 
 const _dom = (html) => {
   const div = document.createElement('div');
@@ -110,20 +108,5 @@ describe('la propuesta de ver más detalle (ADR 271 D7)', () => {
     expect(tocaMasDetalle(con({ masDetalleVisto: true }), HOY)).toBe(false);
     S.config.nivel = 'intermedio';
     expect(tocaMasDetalle(con(), HOY)).toBe(false);
-  });
-});
-
-describe('htmlAtencionHoy() sin fijos ni deudas (ORI.1f)', () => {
-  it('dice en una línea qué va a mostrar, sin decir que todo está al día', () => {
-    const d = _dom(htmlAtencionHoy([], { titulo: 'Tus pagos', alDia: '<p class="al-dia"></p>', conPagos: false }));
-    expect(d.querySelector('.atencion-hoy__explica-t').textContent)
-      .toBe('Aquí te avisaremos qué pagar hoy y esta semana, cuando anotes tus fijos y deudas.');
-    expect(d.querySelector('.al-dia')).toBeNull();
-  });
-
-  it('con fijos o deudas, "Todo al día"', () => {
-    const d = _dom(htmlAtencionHoy([], { titulo: 'Tus pagos', alDia: '<p class="al-dia"></p>', conPagos: true }));
-    expect(d.querySelector('.al-dia')).not.toBeNull();
-    expect(d.querySelector('.atencion-hoy__explica')).toBeNull();
   });
 });

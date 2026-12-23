@@ -197,16 +197,18 @@ export function claveDelOjo(el) {
 export function sincronizarBloqueGastos(estado = estadoLentesGastos()) {
   sincronizarOjos();
 
-  // ADR 276 D6: un ícono de aviso y no un número: rojo si hay algo vencido
-  // (Fijos y Deudas), ámbar si pasaste un límite. El cuánto lo dice el nombre
-  // de la pestaña. Día a día no avisa.
-  pintarEstadoLente('fijos', estado.vencidosFijos ?? 0,
-    'Fijos', n => `${n} ${n === 1 ? 'vencido' : 'vencidos'}`, 'aviso');
-  pintarEstadoLente('deudas', estado.vencidasDeudas ?? 0,
-    'Deudas', n => `${n} ${n === 1 ? 'cuota vencida' : 'cuotas vencidas'}`, 'aviso');
-  pintarEstadoLente('presupuesto', estado.excedidos,
-    'Límites', n => `${n === 1 ? 'un límite pasado' : `${n} límites pasados`}`, 'aviso');
+  // ADR 284: en el teléfono las pestañas no avisan; lo pendiente está en
+  // Inicio y su estado, en cada fila.
+  const n = _enEscritorio() ? estado : {};
+  pintarEstadoLente('fijos', n.vencidosFijos ?? 0,
+    'Fijos', x => `${x} ${x === 1 ? 'vencido' : 'vencidos'}`, 'aviso');
+  pintarEstadoLente('deudas', n.vencidasDeudas ?? 0,
+    'Deudas', x => `${x} ${x === 1 ? 'cuota vencida' : 'cuotas vencidas'}`, 'aviso');
+  pintarEstadoLente('presupuesto', n.excedidos ?? 0,
+    'Límites', x => `${x === 1 ? 'un límite pasado' : `${x} límites pasados`}`, 'aviso');
 }
+
+const _enEscritorio = () => window.matchMedia?.('(min-width: 1024px)').matches === true;
 
 /**
  * OJO.1 (ADR 166): cada ojo dice el de su lente o su sección (los

@@ -1,0 +1,39 @@
+# Ficha de contexto: Por resolver
+
+> Revisado: 2026-12-22.
+
+> La lista de Inicio en el celular que junta avisos y pendientes ([ADR 284](../DECISIONS/284-los-avisos-viven-en-inicio.md)).
+>
+> **Qué NO buscar acá:** el resto de Inicio y el computador ([`inicio.md`](inicio.md)); el motor de avisos y sus interruptores ([ADR 066](../DECISIONS/066-motor-unico-de-avisos.md)).
+
+- **Objetivo**       : que la persona sepa en Inicio qué debe pagar o decidir, sin entrar a cada sección.
+- **Estado actual**  : aplicada en el teléfono (bajo 1024 px).
+- **Verificado contra**: INI.11 (2026-12-22, SW v1054).
+
+**Dónde vive**
+
+| Pieza | Archivo | Nota |
+|---|---|---|
+| La lista, el orden y sus frases | `modules/ui/por-resolver.js` | puro, salvo la hoja `#modal-resolver` y "Ahora no" |
+| De dónde salen los datos | `modules/ui/atencion-hoy.js` | `_deAhora()` junta los datos y `renderAtencionHoy()` pinta |
+| La fila "Calendario" | `modules/ui/inicio-mes.js` | `htmlCalendario()` |
+| Los datos que faltan | `modules/ui/recibo-fijo.js` (`fijo-dato`), `recibo-deuda.js` (`deuda-dato`) | abren la ficha en el dato que falta |
+| Lo que se dejó para otro mes | `config.dejadoEsteMes` | `{ clave: 'YYYY-MM' }` |
+| Estilos | `styles/por-resolver.css` | capa `captura` |
+
+**Reglas**
+
+- Un aviso nuevo entra acá, no en su sección. La fila de la sección dice el estado ("Venció el viernes 18"), sin pedir nada.
+- El orden vive en un solo sitio, y rojo es solo para lo vencido.
+- Los pagos de la lista y los del Calendario salen de la misma cuenta (`pagosDeInicio()`): si se toca una, la otra también.
+- La hoja se cierra sola cuando se toca algo que abre otra pantalla; las acciones propias empiezan por `resolver-`.
+- Con el ojo cerrado se tapan todos los montos, también los que van dentro de una frase.
+
+**Pendiente**
+
+- Sin lugar en Inicio todavía, siguen en su sección: ver D6 del ADR.
+- Verlo en un iPhone y un Android reales, y con lector de pantalla.
+
+**Cambios realizados**
+
+- 2026-12-22 INI.11 (ADR 284): la lista, la hoja y el Calendario; salen los avisos repetidos de las secciones.

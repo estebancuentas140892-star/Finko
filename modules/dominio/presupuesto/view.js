@@ -43,7 +43,6 @@ import {
   resumenLimitesDelMes,
   sinLimiteDelMes,
   categoriaParaSugerirLimite,
-  limiteDeLaAlerta,
   UMBRAL_ALERTA,
   gastoPorSubcategoria,
   esLimiteDeUnaParte,
@@ -506,7 +505,6 @@ function _renderDetalleEstiloVida(anio, mes, presupuestoEV, notasCategoria = new
     const sugerida = _sugerenciaVigente(categoriaParaSugerirLimite(sinLimite), anio, mes);
     return `
     <div class="estilo-limites estilo-limites--lista">
-      ${_renderAlertaLimite(anio, mes)}
       <div class="limites-cabeza">
         <h3 class="limites-cabeza__titulo">Tus límites <span class="limites-cabeza__cuantos deudas-puerta__cuantas">${filas.length}</span></h3>
         <button type="button" class="limites-cabeza__nuevo" data-action="nuevo-presupuesto">${icon('plus')}Nuevo</button>
@@ -551,54 +549,6 @@ function _renderDetalleEstiloVida(anio, mes, presupuestoEV, notasCategoria = new
 /** "este mes" en el mes corriente; "en octubre" en otro. */
 function _cuandoMes(anio, mes) {
   return _diasParaCerrar(anio, mes) === null ? `en ${_MESES_CORTOS[mes - 1] ?? ''}` : 'este mes';
-}
-
-/**
- * La alerta de Límites: una sola, la del límite más cerca de pasarse, en
- * ámbar y con Tino sorprendido ("Restaurantes va en 91 %", "Te quedan
- * $15.500 para 11 días", "Ver"); sin uno cerca y con uno pasado, la roja.
- * "Ver" abre la hoja de ese límite.
- *
- * @param {number} anio
- * @param {number} mes - 1-12
- * @returns {string}
- */
-function _renderAlertaLimite(anio, mes) {
-  const a = limiteDeLaAlerta(S.presupuestos, S.gastos ?? [], anio, mes);
-  if (!a) return '';
-  const cat = _esc(a.presupuesto.categoria);
-  const { restante, porcentaje, estado } = a.progreso;
-  const dias = _diasParaCerrar(anio, mes);
-  const ver = `<span class="franja-alerta__verbo">Ver${icon('chevron-right')}</span>`;
-  if (estado === 'alerta') {
-    const sub = dias === null ? `Te quedaron ${f(restante)}`
-      : dias === 0 ? `Te quedan ${f(restante)} para hoy`
-        : `Te quedan ${f(restante)} para ${dias} ${dias === 1 ? 'día' : 'días'}`;
-    return `
-      <button type="button" class="franja-alerta franja-alerta--ambar limites-alerta" data-action="limite-detalle"
-              data-id="${_esc(a.presupuesto.id)}" aria-label="${cat} va en ${porcentaje} %. ${sub}. Ver el límite">
-        ${htmlTinoSol('sorpresa', { tamano: 48, clase: 'limites-alerta__tino' })}
-        <span class="franja-alerta__textos">
-          <span class="franja-alerta__titulo">${cat} va en ${porcentaje} %</span>
-          <span class="franja-alerta__sub">${sub}</span>
-        </span>
-        ${ver}
-      </button>`;
-  }
-  // GAS.13e (ADR 188 D5): un límite pasado no lleva franja aparte; lo dice su
-  // fila, en rojo (texto y barra).
-  if (estado === 'excedido') return '';
-  const sub = `Te pasaste ${f(-restante)} ${_cuandoMes(anio, mes)}`;
-  return `
-      <button type="button" class="franja-alerta limites-alerta" data-action="limite-detalle"
-              data-id="${_esc(a.presupuesto.id)}" aria-label="${cat} pasó su límite. ${sub}. Ver el límite">
-        <span class="franja-alerta__icono" aria-hidden="true">${icon('alert')}</span>
-        <span class="franja-alerta__textos">
-          <span class="franja-alerta__titulo">${cat} pasó su límite</span>
-          <span class="franja-alerta__sub">${sub}</span>
-        </span>
-        ${ver}
-      </button>`;
 }
 
 /** La sugerencia del mes, salvo que se haya descartado ("Ahora no"). */

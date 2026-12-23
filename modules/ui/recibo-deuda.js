@@ -519,7 +519,8 @@ export function initReciboDeuda() {
     'deuda-guardar-cargo': _guardarCargo,
     'deuda-no-pague': _noLaPague,
     'deuda-hoja': el => _abrirHoja(el.dataset.hoja, el),
-    'deuda-interes-de': (el) => { if (abrirDeuda(el.dataset.id)) _abrirHoja('interes', _el('deuda-hoja-cuerpo').querySelector('[data-hoja="interes"]')); },
+    // Desde Inicio: la deuda se abre con la hoja del dato que le falta.
+    'deuda-dato': (el) => { const { id, hoja } = el.dataset; if (abrirDeuda(id)) _abrirHoja(hoja, _el('deuda-hoja-cuerpo').querySelector(`[data-hoja="${hoja}"]`)); },
     'deuda-unidad': (el) => { _unidad = el.dataset.valor; for (const b of el.parentElement.children) b.setAttribute('aria-pressed', String(b === el)); _decirInteres(); },
     'deuda-guardar-interes': _guardarInteres,
     'deuda-sin-interes': () => _cambiar({ tasa: 0 }),

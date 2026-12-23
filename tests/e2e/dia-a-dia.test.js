@@ -122,12 +122,11 @@ test('otro mes: se elige y todo cambia', async ({ page }) => {
   await expect(page.locator('.dia-mes')).toContainText('noviembre');
 });
 
-test('las pestañas: ámbar si pasaste un límite, y quedan pegadas al bajar', async ({ page }) => {
+test('las pestañas no avisan (ADR 284) y quedan pegadas al bajar', async ({ page }) => {
   await abrir(page);
   const limites = page.locator('#tabs-gast [data-section="presupuesto"]');
-  await expect(limites).toHaveAttribute('aria-label', 'Límites, un límite pasado');
-  await expect(limites.locator('.icon')).toBeVisible();
-  await expect(page.locator('#tabs-gast [data-section="fijos"] .bloque-tabs__badge')).toBeHidden();
+  await expect(limites).toHaveAttribute('aria-label', 'Límites');
+  await expect(page.locator('#tabs-gast .bloque-tabs__badge:visible')).toHaveCount(0);
   await page.evaluate(() => window.scrollTo(0, 500));
   await page.waitForTimeout(200);
   expect((await limites.boundingBox()).y).toBeLessThan(40);

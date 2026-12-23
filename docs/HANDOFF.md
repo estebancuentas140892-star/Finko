@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-22. Última tarea cerrada: Deudas en el teléfono (DEU.3).
+> Revisado: 2026-12-22. Última tarea cerrada: "Por resolver" en Inicio (INI.11).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,7 +13,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8171/8171 (2026-12-22) |
+| Tests unitarios + integración | 8165/8165 (2026-12-22) |
 | Tests E2E | 998/999 (2026-12-19); falla "deslizar la hoja hacia abajo la cierra" de `movil-mv2.test.js`, también en `main`; `nube`, `ahorro-inversion`, `distribucion-*` y `registrar-distribucion` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**"Por resolver" en Inicio - 2026-12-22**
+Los avisos se juntan en una lista y salen de las secciones ([ADR 284](DECISIONS/284-los-avisos-viven-en-inicio.md)). SW v1054.
 
 **Deudas: por cuál empezar - 2026-12-22**
 Numera las deudas según la estrategia, y un pago ya no baja la deuda por su interés ([ADR 283](DECISIONS/283-deudas-dice-por-cual-empezar.md)). SW v1053.
@@ -36,9 +39,6 @@ Las secciones ya no llevan su caja de voz y foto ([ADR 282](DECISIONS/282-regist
 
 **Logos de las empresas - 2026-12-22**
 Vuelven a Fijos, Día a día y Registrar ([ADR 281](DECISIONS/281-el-logo-de-la-empresa.md)). SW v1050.
-
-**Lo que cobran en dólares - 2026-12-22**
-Se ve en pesos y vale lo que cobró el banco ([ADR 280](DECISIONS/280-lo-que-cobran-en-dolares.md)). SW v1049.
 
 ---
 

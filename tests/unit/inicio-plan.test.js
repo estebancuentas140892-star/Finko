@@ -10,7 +10,7 @@ import {
   planVigente, recordarEl, textoDelPlan,
 } from '../../modules/infra/plan-pagos.js';
 import { dineroDeInicio, pagosDeInicio } from '../../modules/infra/inicio.js';
-import { htmlDespuesDePagar, htmlFondoAparte } from '../../modules/ui/inicio-mes.js';
+import { htmlFondoAparte } from '../../modules/ui/inicio-mes.js';
 import { htmlOpciones, htmlPregunta, initInicioPlan, planDeInicio } from '../../modules/ui/inicio-plan.js';
 import { dispatch } from '../../modules/ui/actions.js';
 
@@ -120,13 +120,6 @@ describe('el plan', () => {
   it('se dice en una pieza', () => {
     expect(textoDelPlan(plan('fondo'), { dinero: dinero({ acceso: 'mano' }), pago, hoyISO: HOY })).toEqual({ titulo: 'Tu plan: usar el fondo', texto: 'Cubres $852.500 y luego lo repones.' });
     expect(textoDelPlan(plan('fondo'), { dinero: dinero({ acceso: 'banco' }), pago, hoyISO: HOY })).toEqual({ titulo: 'Tu plan: sacar $852.500 del fondo', texto: 'Ve al banco a más tardar el jueves 24. El viernes es festivo.' });
-  });
-  it('toma el lugar de lo que falta; con los montos ocultos no sale', () => {
-    const d = dinero({ acceso: 'mano' });
-    const p = { titulo: 'Tu plan: usar el fondo', texto: 'x' };
-    expect(htmlDespuesDePagar(d, { nivel: 'intermedio', oculto: false, plan: p })).not.toContain('Te faltan');
-    expect(htmlDespuesDePagar(d, { nivel: 'intermedio', oculto: true, plan: p })).not.toContain('Tu plan');
-    expect(htmlDespuesDePagar(d, { nivel: 'intermedio', oculto: true })).not.toContain('Ver opciones');
   });
 });
 

@@ -166,15 +166,6 @@ export function loQueAhorra({ plan, extra }) {
   return partes.length ? `Con ${f(extra)} más al mes ${partes.join(' y ')}.` : '';
 }
 
-function _faltaElInteres(m) {
-  const [una, ...otras] = m.faltaInteres;
-  if (!una) return '';
-  const de = deQuien(una.c, m.deudas.map(d => d.c));
-  return `
-      <div class="deu-falta">${icon('percent')}<div><p><b>Falta el interés ${esc(de)}.</b> ${otras.length ? `Y el de ${otras.length === 1 ? 'otra deuda' : `otras ${otras.length}`}. ` : ''}Con ese dato, el orden puede cambiar.</p>
-        <button type="button" class="dia-enlace deu-enlace" data-action="deuda-interes-de" data-id="${esc(una.id)}" aria-haspopup="dialog">Agregar ese dato</button></div></div>`;
-}
-
 function _quePagarPrimero(m) {
   const { plan } = m;
   if (!plan) return '';
@@ -191,7 +182,6 @@ function _quePagarPrimero(m) {
       ${_vista.nota ? `<p class="deu-nota" role="status">${icon('check')}<span>${esc(_vista.nota)}</span></p>` : ''}
       <div class="deu-razon"><h3>${esc(titulo)}</h3><p>${esc(montosOcultos('deudas') ? razon.replace(/\$[\d.]+/g, SALDO_MASCARA) : razon)}</p>${vaPrimero(m) ? `<p>${esc(vaPrimero(m))}</p>` : ''}</div>
       ${formas}
-      ${_faltaElInteres(m)}
       <div class="deu-razon">
         ${ahorro ? `<p><b>${esc(ahorro)}</b></p>` : ''}
         ${m.deudas.filter(d => d.cuota > 0).length > 1 || m.deudas.some(d => d.cuota > 0) ? '<p>Al terminar una deuda, su cuota pasa a la siguiente.</p>' : ''}
@@ -215,7 +205,7 @@ function _tejas(m) {
 function _comoVa(d) {
   const compras = esTarjeta(d.c) ? comprasACuotas(d.c, S.gastos ?? [], hoy()).length : 0;
   const base = compras ? `${compras === 1 ? '1 compra' : `${compras} compras`} por pagar` : d.noBaja ? 'La cuota no la baja' : d.cuota ? cuotasQueFaltan(d) : 'Sin fecha';
-  const tasa = !_ve().tasa ? '' : d.tasaEA === null ? 'Falta su interés' : d.tasaEA > 0 ? `${porciento(d.tasaEA)} al año` : 'Sin interés';
+  const tasa = d.tasaEA === null ? 'Falta su interés' : !_ve().tasa ? '' : d.tasaEA > 0 ? `${porciento(d.tasaEA)} al año` : 'Sin interés';
   return [base, tasa].filter(Boolean).join('. ');
 }
 

@@ -12,6 +12,18 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(inicio): INI.11, "Por resolver" junta los avisos en Inicio · 2026-12-22
+
+[ADR 284](DECISIONS/284-los-avisos-viven-en-inicio.md), ficha [`contexto/por-resolver.md`](contexto/por-resolver.md). SW v1054. Solo el teléfono.
+
+- Una sola lista con lo que espera una decisión: tres a la vista, "Ver todos" trae el resto, cada fila con su botón. Sin pendientes, "Estás al día".
+- Los pagos que faltan del mes pasan a la fila "Calendario", con lo que queda libre. "Pagar los N" ahora es "Marcar varios pagos juntos", dentro de "Ver todos".
+- "Ahora no" deja un dato que falta o un límite pasado para el mes siguiente.
+- Salen de las secciones los avisos que ya están en Inicio: señales de las pestañas de Gastos, franja de Límites, gasto repetido, necesidad o deseo y el interés que falta. Los que no tienen lugar en Inicio se quedan.
+- Retirados con su CSS: `#modal-avisos-hoy`, "También necesita tu atención", la lista del mes y Tino en la hamaca.
+- Los indicadores de Avanzado achican la cifra en vez de partirla (a 320 px).
+- Pruebas del diseño anterior reescritas (16 E2E y 7 unitarias); nuevas en `por-resolver.test.js`.
+
 ### feat(deudas): DEU.3, por cuál deuda empezar y cuánto baja cada pago · 2026-12-22
 
 [ADR 283](DECISIONS/283-deudas-dice-por-cual-empezar.md), ficha [`contexto/deudas-telefono.md`](contexto/deudas-telefono.md). SW v1053. La pantalla, solo en el teléfono; el interés, en toda la app.

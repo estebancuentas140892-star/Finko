@@ -14,11 +14,13 @@ import { S, EventBus } from '../core/state.js';
 import { save } from '../core/storage.js';
 import { f, esc, hoy } from '../infra/utils.js';
 import { icon } from '../infra/icons.js';
+import { montosOcultos } from '../infra/privacidad.js';
 import { dineroDeInicio, pagosDeInicio } from '../infra/inicio.js';
 import { opcionesParaPagar, pagoQueNoAlcanza, planVigente, recordarEl, textoDelPlan } from '../infra/plan-pagos.js';
 import { calcularTotalCuentas } from '../dominio/tesoreria/logic/cuentas.js';
 import { otrosDeLaSemana } from '../dominio/compromisos/view.js';
 import { registrarAccion } from './actions.js';
+import { MASCARA } from './inicio-mes.js';
 import { abrirModal, cerrarModal } from './modales.js';
 
 const _hoja = () => document.getElementById('modal-inicio-plan');
@@ -115,7 +117,8 @@ export function htmlOpciones({ dinero, pago, hoyISO, ingreso }, elegida = '') {
 function _pintar(html) {
   const cuerpo = document.getElementById('inicio-plan-body');
   if (!cuerpo) return;
-  cuerpo.innerHTML = html;
+  // Con el ojo cerrado tampoco se dicen aquí.
+  cuerpo.innerHTML = montosOcultos('dash') ? html.replace(/\$\s?[\d.]+/g, MASCARA) : html;
   cuerpo.scrollTop = 0;
   if (_hoja().hasAttribute('data-open')) document.getElementById('inicio-plan-titulo')?.focus();
   else abrirModal(_hoja());

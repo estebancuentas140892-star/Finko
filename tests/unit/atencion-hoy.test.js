@@ -6,9 +6,8 @@
  * - gruposAtencionHoy(): una fila por sección, en el orden del motor, y el
  *   "te llega hoy" que sobra si el ingreso por distribuir es de hoy (D3).
  * - contenidoGrupo(): la frase y la acción de cada clase (D1).
- * - htmlAtencionHoy(): el título, la lista del mes ya hecha y, aparte, lo que
- *   no es un pago (ADR 270 D3). Los pagos los cubre inicio-mes.test.js.
- * - htmlHojaAvisosHoy(): la hoja dice el mismo número que su botón.
+ * - pendientesDeGrupo(): lo que no es un pago, dicho en "Por resolver"
+ *   (ADR 284). La lista entera la cubre por-resolver.test.js.
  * - INI.1 (ADR 149 D2): las novedades (límites, reserva lista, meta
  *   alcanzada, respaldo, suscripciones) salen de "Atención hoy" y van a
  *   "Novedades" (gruposNovedades, htmlNovedades).
@@ -20,10 +19,7 @@ import {
   gruposAtencionHoy,
   totalAvisosHoy,
   contenidoGrupo,
-  htmlAtencionHoy,
-  htmlHojaAvisosHoy,
-  MAX_FILAS_ATENCION,
-  filasDeGrupo,
+  pendientesDeGrupo,
   esNovedad,
   gruposNovedades,
   htmlNovedades,
@@ -218,149 +214,38 @@ describe('contenidoGrupo() con el ojo puesto (ADR 116 D2)', () => {
   });
 });
 
-// ── HTML: LISTA Y HOJA ───────────────────────────────────────────
+// ── LO QUE VA A POR RESOLVER ───────────────────────────────────────────
 
-describe('htmlAtencionHoy()', () => {
-  const div = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
+describe('pendientesDeGrupo() (ADR 284)', () => {
+  const de = (...avisos) => ordenarGruposAtencion(gruposAtencionHoy(avisos)).flatMap(pendientesDeGrupo);
 
-  const TITULO = 'De aquí a fin de mes';
-  const MES = '<ul class="ini-lista"></ul>';
-  const pinta = (grupos, o = {}) => div(htmlAtencionHoy(grupos, { titulo: TITULO, ...o }));
-
-  it('la cabeza dice de qué es la lista y lleva al Calendario; la lista va debajo', () => {
-    const d = pinta(gruposAtencionHoy([pago('Arriendo', 2, 1_350_000)]), { mes: MES });
-    expect(d.querySelector('h2#atencion-hoy-titulo').textContent).toBe(TITULO);
-    expect(d.querySelector('.ini-enlace').getAttribute('href')).toBe('#agenda');
-    expect(d.querySelector('.ini-lista')).not.toBeNull();
-    // Los pagos ya van en la lista: no se repiten abajo.
-    expect(d.querySelector('.fila-atencion')).toBeNull();
-    expect(d.textContent).not.toContain('Arriendo');
+  it('cada aviso es un pendiente con su frase y su acción', () => {
+    const [ingreso, ana] = de(prestamo('Ana', 5), reparto(false, '2026-08-05'));
+    expect(ingreso).toMatchObject({ que: 'Tu ingreso del 5 de agosto', pasa: 'está sin repartir', botones: [{ texto: 'Distribuir', accion: 'distribuir-desde-inicio' }] });
+    expect(ana).toMatchObject({ clave: 'aviso:prestamo-vencido:Ana', que: 'Ana', pasa: 'acordó pagarte hace 5 días', monto: 50_000, botones: [{ texto: 'Ver', href: '#personales' }] });
   });
 
-  it('lo que no es un pago va aparte, bajo "También necesita tu atención", en azul', () => {
-    const d = pinta(gruposAtencionHoy([pago('Gimnasio', 1, 120_000), debito('EPM', 2), reparto(false)]), { mes: MES });
-    expect(d.querySelector('.ini-subtitulo').textContent).toBe('También necesita tu atención');
-    const otras = d.querySelectorAll('.atencion-hoy__lista--otras .fila-atencion');
-    expect(otras).toHaveLength(2);
-    // ADR 150 D7: tu ingreso antes que lo demás.
-    expect(otras[0].dataset.seccion).toBe('tesoreria');
-    expect(otras[0].querySelector('.fila-atencion__estado--info').textContent.trim()).toBe('Sin distribuir');
-    expect(otras[0].querySelector('.fila-atencion__control').dataset.action).toBe('distribuir-desde-inicio');
-    expect(otras[1].dataset.seccion).toBe('debitos');
-    expect(otras[1].querySelector('.fila-atencion__nombre').textContent).toBe('Pago automático de EPM');
-    expect(otras[1].querySelector('.fila-atencion__estado--info').textContent.trim()).toBe('Falta saldo en Nequi');
-    expect(otras[1].querySelector('.fila-atencion__estado use').getAttribute('href')).toBe('#i-info');
-    expect(otras[1].querySelector('.fila-atencion__valor').textContent).toBe(f(45_000));
-    const control = otras[1].querySelector('.fila-atencion__control');
-    expect(control.getAttribute('href')).toBe('#tesoreria');
-    expect(control.getAttribute('aria-label')).toBe('Pago automático de EPM, ver tus cuentas');
+  it('el ingreso de hoy y el que llega hoy', () => {
+    expect(de(reparto(true))[0].que).toBe('Tu ingreso de hoy');
+    expect(de(diaDePago())[0]).toMatchObject({ que: 'Salario', pasa: 'te llega hoy', monto: 2_000_000 });
   });
 
-  it('sin pagos, lo demás es lo único: "Necesita tu atención", sin botón', () => {
-    const d = pinta(gruposAtencionHoy([prestamo('Ana', 5), reparto(false)]));
-    expect(d.querySelector('.ini-subtitulo').textContent).toBe('Necesita tu atención');
-    expect(d.querySelector('.atencion-hoy__lista--pagos')).toBeNull();
-    expect(d.querySelector('.atencion-hoy__boton')).toBeNull();
-    const nombres = [...d.querySelectorAll('.fila-atencion__nombre')].map(n => n.textContent);
-    expect(nombres[0]).toContain('Tu ingreso del');
-    expect(nombres[1]).toBe('Ana');
-    expect(d.querySelectorAll('.fila-atencion__estado')[1].textContent.trim()).toBe('Acordaron pagarte hace 5 días');
+  it('el débito sin saldo es urgente y en ámbar: va con los pagos', () => {
+    expect(de(debito('EPM', 2))[0]).toMatchObject({ urgente: true, tono: 'ambar', que: 'El pago automático de EPM', pasa: 'no alcanza con lo que hay en Nequi' });
+    expect(de(prestamo('Ana', 5))[0].urgente).toBeUndefined();
   });
 
-  it(`lo demás también se corta en ${MAX_FILAS_ATENCION} con "N más"`, () => {
-    const d = pinta(gruposAtencionHoy([
-      prestamo('Ana', 5), prestamo('Luis', 3), prestamo('Eva', 2), prestamo('Juan', 1), prestamo('Sara', 4),
-    ]));
-    expect(d.querySelectorAll('.atencion-hoy__lista--otras .fila-atencion:not(.fila-atencion--mas)')).toHaveLength(MAX_FILAS_ATENCION);
-    expect(d.querySelector('.fila-atencion__mas-cuantos').textContent).toBe('2 más');
-  });
-
-  it('el orden de los grupos sigue siendo pagos, tu ingreso y lo demás (ADR 150 D7)', () => {
+  it('el orden de los grupos: pagos, tu ingreso y lo demás (ADR 150 D7)', () => {
     const grupos = gruposAtencionHoy([debito('Netflix', 2), prestamo('Ana', 5), reparto(false), pago('Arriendo', 3, 1)]);
     expect(ordenarGruposAtencion(grupos).map(g => g.seccion)).toEqual(['compromisos', 'tesoreria', 'debitos', 'personales']);
-    const d = pinta(grupos);
-    expect([...d.querySelectorAll('.fila-atencion[data-seccion]')].map(li => li.dataset.seccion))
-      .toEqual(['tesoreria', 'debitos', 'personales']);
-    // La hoja sigue el mismo orden.
-    const hoja = div(htmlHojaAvisosHoy(grupos));
-    expect([...hoja.querySelectorAll('.avisos-hoy__grupo-titulo')].map(h => h.textContent).slice(0, 2))
-      .toEqual([contenidoGrupo(grupos[3]).grupo.titulo, 'Tu ingreso']);
   });
 
-  it('filasDeGrupo() es lo que dice cada fila', () => {
-    const [hoyMismo] = filasDeGrupo({ seccion: 'tesoreria', severidad: 'media', avisos: [reparto(true)] });
-    expect(hoyMismo.nombre).toBe('Tu ingreso de hoy');
-    expect(hoyMismo.valor).toBe('');
-    const [llega] = filasDeGrupo({ seccion: 'tesoreria', severidad: 'media', avisos: [diaDePago()] });
-    expect(llega).toMatchObject({ nombre: 'Salario', estado: { clave: 'info', texto: 'Te llega hoy' }, valor: `+${f(2_000_000)}` });
-  });
-
-  it('la frase del ingreso: "del 30 de oct", con el mes en tres letras (ADR 152 D9)', () => {
+  it('la frase del ingreso en su grupo: "del 30 de oct", con el mes en tres letras (ADR 152 D9)', () => {
     const anio = new Date().getFullYear();
     const c = contenidoGrupo({ seccion: 'tesoreria', severidad: 'media', avisos: [reparto(false, `${anio}-10-30`)] });
     expect(c.titulo).toBe('Recibiste tu ingreso del 30 de oct');
     const viejo = contenidoGrupo({ seccion: 'tesoreria', severidad: 'media', avisos: [reparto(false, '2020-08-01')] });
     expect(viejo.titulo).toBe('Recibiste tu ingreso del 1 de ago de 2020');
-  });
-
-  it('el débito sin saldo de una sola cuenta lleva el logo de esa cuenta', async () => {
-    const { S } = await import('../../modules/core/state.js');
-    const antes = S.cuentas;
-    S.cuentas = [{ id: 'nequi', nombre: 'Nequi', banco: 'Nequi', saldo: 20_000, activa: true }];
-    const d = pinta(gruposAtencionHoy([prestamo('Ana', 5), debito('Netflix', 2)]));
-    S.cuentas = antes;
-    const teja = d.querySelectorAll('.fila-atencion')[1].querySelector('.fila-atencion__logo');
-    expect(teja.querySelector('.bank-avatar use').getAttribute('href')).toBe('#b-nequi');
-  });
-
-  it('sin nada por pagar dice que todo está al día; con la lista, no', () => {
-    const alDia = '<p class="al-dia">Todo al día</p>';
-    expect(pinta([], { alDia }).querySelector('.al-dia')).not.toBeNull();
-    expect(pinta([], { alDia, mes: MES }).querySelector('.al-dia')).toBeNull();
-  });
-});
-
-describe('htmlHojaAvisosHoy()', () => {
-  const div = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
-
-  it('el título dice el mismo número que "Ver los N"', () => {
-    const grupos = gruposAtencionHoy([pago('Arriendo', 3, 1), deHoy('Luz', 1), prestamo('Ana', 5)]);
-    const d = div(htmlHojaAvisosHoy(grupos));
-    // El número va en pastilla; el lector sigue oyendo "Avisos de hoy · 3".
-    expect(d.querySelector('#avisos-hoy-titulo').textContent).toBe('Avisos de hoy · 3');
-    expect(d.querySelector('.avisos-hoy__cuenta').textContent).toBe(' · 3');
-    expect(d.querySelectorAll('.avisos-hoy__item')).toHaveLength(3);
-  });
-
-  it('cada grupo dice su severidad en texto', () => {
-    const d = div(htmlHojaAvisosHoy(gruposAtencionHoy([pago('Arriendo', 3, 1), debito('Netflix', 2)])));
-    expect([...d.querySelectorAll('.avisos-hoy__sev')].map(s => s.textContent)).toEqual(['Urgente', 'Importante']);
-  });
-
-  it('las acciones cierran la hoja antes: el lote por registrar-abrir, la navegación por ir-a-seccion', () => {
-    const d = div(htmlHojaAvisosHoy(gruposAtencionHoy([pago('Arriendo', 3, 1), prestamo('Ana', 5)])));
-    const [pagar, ver] = d.querySelectorAll('.avisos-hoy__cta');
-    expect(pagar.dataset.action).toBe('registrar-abrir');
-    expect(pagar.dataset.targetAction).toBe('inicio-pagar-lote');
-    expect(pagar.classList.contains('btn-dominio')).toBe(true);
-    expect(ver.classList.contains('btn-secondary')).toBe(true);
-    expect(ver.dataset.action).toBe('ir-a-seccion');
-    expect(ver.getAttribute('href')).toBe('#personales');
-  });
-
-  it('los nombres del usuario se escapan', () => {
-    const d = div(htmlHojaAvisosHoy(gruposAtencionHoy([pago('<b>x</b>', 3, 1)])));
-    expect(d.querySelector('.avisos-hoy__item-t').textContent).toBe('<b>x</b>');
-  });
-
-  it('cada pago lleva su logo y su estado en pastilla, lo vencido primero (ADR 150)', () => {
-    const d = div(htmlHojaAvisosHoy(gruposAtencionHoy([deHoy('Disney+', 1), pago('Netflix', 2, 1)])));
-    const items = [...d.querySelectorAll('.avisos-hoy__item')];
-    expect(items.map(i => i.querySelector('.avisos-hoy__item-t').textContent)).toEqual(['Netflix', 'Disney+']);
-    expect(items.map(i => i.querySelector('.chip-estado').className)).toEqual([
-      'chip-estado chip-estado--vencido', 'chip-estado chip-estado--hoy',
-    ]);
-    expect(items[0].querySelector('.avisos-hoy__logo .bank-avatar')).not.toBeNull();
   });
 });
 
@@ -492,7 +377,6 @@ describe('Novedades (INI.1, ADR 149 D2)', () => {
     expect(d.querySelector('#novedades-titulo').textContent).toBe('Novedades');
     expect(d.querySelectorAll('.atencion-hoy__fila')).toHaveLength(4);
     expect(d.querySelector('.atencion-hoy__fila--destacada')).toBeNull();
-    expect(d.querySelector('[data-action="atencion-hoy-ver"]')).toBeNull();
     // Los ids de las frases no chocan con los de Atención hoy.
     const ids = [...d.querySelectorAll('.atencion-hoy__control')].map(c => c.getAttribute('aria-describedby'));
     expect(ids.every(id => id.startsWith('novedades-frase-'))).toBe(true);

@@ -17,7 +17,7 @@
 | Las cuentas | `modules/dominio/gastos/dia-datos.js` | puro: `piezasDelMes()`, `acomodo()`, `semanasDelDia()`, `ritmoDelMes()`, `limiteDeLaCategoria()` |
 | Lo que se pinta | `modules/dominio/gastos/dia.js` | `htmlArriba()` y `htmlAbajo()`; los llama `view.js` en vez de lo del computador |
 | Lo que se abre | `modules/ui/recibo-gasto.js` | una hoja (`#modal-dia`) para la categoría, "Otras", el mes y el recibo; las hojas pequeñas salen de `anotar-vista.js` |
-| Lo que ya se repitió | `dia.js` (la tarjeta), `gastos/logic.js` `repetidos()` | pasarlo o decir que no: `modules/ui/pasar-a-fijos.js` ([ADR 279](../DECISIONS/279-fijo-o-del-dia-a-dia.md)) |
+| Lo que ya se repitió | `gastos/logic.js` `repetidos()`; se avisa en Inicio ([`por-resolver.md`](por-resolver.md)) | pasarlo o decir que no: `modules/ui/pasar-a-fijos.js` ([ADR 279](../DECISIONS/279-fijo-o-del-dia-a-dia.md)) |
 | Guardar y borrar | `modules/dominio/gastos/index.js` | `corregirGasto(id, cambios)` y `borrarGasto(id)`, que devuelve `deshacer` |
 | Estilos | `styles/dia.css` | capa `captura`; también el ámbar de Límites y las pestañas de Gastos |
 

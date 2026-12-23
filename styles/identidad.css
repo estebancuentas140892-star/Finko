@@ -28,7 +28,6 @@
      13. Gastos en el teléfono (ADR 132)
    ============================================================ */
 
-
 /* ════════════════════════════════════════════════════════════
    1. TIPOGRAFÍA (D2)
    Títulos y cifras en Plus Jakarta Sans; el cuerpo sigue en Inter.
@@ -68,7 +67,6 @@
 .list-item__value {
   letter-spacing: -0.025em;
 }
-
 
 /* ════════════════════════════════════════════════════════════
    2. BOTONES (D3)
@@ -130,7 +128,6 @@
   border-radius: var(--fk-radius-full);
 }
 
-
 /* ════════════════════════════════════════════════════════════
    3. TARJETAS Y SUPERFICIES (D4)
    En oscuro la profundidad la da un filo de luz arriba; en claro, una
@@ -149,7 +146,6 @@
   box-shadow: var(--fk-shadow-filo), var(--fk-shadow-sm);
 }
 
-
 /* ════════════════════════════════════════════════════════════
    4. ENCABEZADO DE SECCIÓN
    La teja de la sección crece y gana un degradado de su color; el título
@@ -161,7 +157,6 @@
   background:
     linear-gradient(150deg, color-mix(in srgb, var(--cat-dom) 30%, transparent), color-mix(in srgb, var(--cat-dom) 12%, transparent));
 }
-
 
 /* ════════════════════════════════════════════════════════════
    5. LENTES Y CHIPS
@@ -194,7 +189,6 @@
   box-shadow: 0 4px 12px -6px color-mix(in srgb, var(--fk-btn-primary-bg) 80%, transparent);
 }
 
-
 /* ════════════════════════════════════════════════════════════
    6. CAMPOS
    Rellenos, sin borde duro, con anillo de foco de marca.
@@ -219,7 +213,6 @@
   box-shadow: 0 0 0 3px var(--fk-accent-subtle);
 }
 
-
 /* ════════════════════════════════════════════════════════════
    7. FILAS DE LISTA
    Las tejas de categoría pasan a "squircle" de 12px y el monto va en la
@@ -229,7 +222,6 @@
 .cat-teja { border-radius: var(--fk-radius-md); }
 .list-item__amount,
 .list-item__value { font-weight: var(--fk-font-bold); }
-
 
 /* ════════════════════════════════════════════════════════════
    8. TARJETAS DE IDENTIDAD (D5)
@@ -322,7 +314,6 @@
   }
 }
 
-
 /* ════════════════════════════════════════════════════════════
    9. INICIO: LA BANDA DE MARCA (D7, bajo 1024px)
    El encabezado y el saldo viven sobre el bosque del isotipo, a sangre y
@@ -365,7 +356,6 @@
     margin-bottom: 0;
     padding: 0 0 0 var(--fk-space-1);
   }
-  
 
   /* El destacado se fue de "Atención hoy" con INI.7b (ADR 184 D2): queda
      el de la pregunta de "Por completar". */
@@ -375,7 +365,6 @@
     color: var(--fk-text-primary);
   }
   #sec-dash .atencion-hoy__estado { font-weight: var(--fk-font-semibold); }
-  
 
   /* Las filas que se tocan enteras. */
   #sec-dash .atencion-hoy__control {
@@ -400,165 +389,6 @@
     font-size: var(--fk-text-sm);
     font-weight: 650;
   }
-
-
-  
-  
-  #sec-dash .fila-atencion { position: relative; }
-  #sec-dash .fila-atencion + .fila-atencion { border-top: 0; }
-  #sec-dash .fila-atencion + .fila-atencion:not(.fila-atencion--mas)::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 70px;
-    right: 0;
-    height: 1px;
-    background: var(--fk-border-subtle);
-  }
-  #sec-dash .fila-atencion + .fila-atencion--mas { border-top: 1px solid var(--fk-border-subtle); }
-  #sec-dash .fila-atencion__control {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    width: 100%;
-    min-height: 84px;
-    margin: 0;
-    padding: 12px 14px 12px 16px;
-    border: 0;
-    background: none;
-    font: inherit;
-    color: inherit;
-    text-align: left;
-    text-decoration: none;
-    cursor: pointer;
-  }
-  #sec-dash .fila-atencion__control:hover { background: var(--fk-bg-hover); }
-  #sec-dash .fila-atencion__logo {
-    display: flex;
-    flex: none;
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
-    overflow: hidden;
-  }
-  #sec-dash .fila-atencion__logo > *,
-  #sec-dash .fila-atencion__logo > * > .bank-avatar {
-    width: 100%;
-    height: 100%;
-    border-radius: inherit;
-  }
-  #sec-dash .fila-atencion__logo:has(.bank-avatar) {
-    outline: 1px solid var(--fk-border-subtle);
-    outline-offset: -1px;
-  }
-  #sec-dash .fila-atencion__logo .cat-teja .icon { --fk-icon-size: 20px; width: 20px; height: 20px; }
-  /* TEL.1a (ADR 199 D2): nombre y estado bajan de línea, sin puntos. */
-  #sec-dash .fila-atencion__textos {
-    display: flex;
-    flex: 1 1 0;
-    flex-direction: column;
-  }
-  #sec-dash .fila-atencion__nombre {
-    overflow-wrap: normal;
-    font-size: 0.9375rem;
-    line-height: 19px;
-    font-weight: var(--fk-font-semibold);
-    color: var(--fk-text-primary);
-  }
-  #sec-dash .fila-atencion__estado {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    min-width: 0;
-    margin-top: 2px;
-    font-size: 0.78125rem;
-    line-height: 16px;
-    font-weight: var(--fk-font-semibold);
-  }
-  #sec-dash .fila-atencion__estado-icono { flex: none; --fk-icon-size: 14px; width: 14px; height: 14px; }
-  /* Cuatro estados que no se parecen: rojo con triángulo, ámbar con reloj,
-     gris con calendario y azul con círculo. */
-  #sec-dash .fila-atencion__estado--vencido { color: var(--fk-danger-text); }
-  #sec-dash .fila-atencion__estado--hoy     { color: var(--fk-warning-text); }
-  #sec-dash .fila-atencion__estado--proximo { color: var(--fk-text-secondary); }
-  #sec-dash .fila-atencion__estado--info    { color: var(--fk-info-text); }
-  #sec-dash .fila-atencion__valor {
-    margin-top: 3px;
-    font-family: var(--fk-font-display);
-    font-size: 0.96875rem;
-    line-height: 20px;
-    font-weight: var(--fk-font-bold);
-    letter-spacing: -0.01em;
-    font-variant-numeric: tabular-nums;
-    color: var(--fk-text-primary);
-  }
-  #sec-dash .fila-atencion__flecha {
-    flex: none;
-    --fk-icon-size: 18px;
-    width: 18px;
-    height: 18px;
-    color: var(--fk-text-secondary);
-  }
-  /* "N pagos más": los logos de los que no caben, 24 en círculo y montados
-     7, y la flecha (SIT.2c). */
-  #sec-dash .fila-atencion__control--mas {
-    gap: 10px;
-    min-height: 52px;
-    padding: 8px 14px 8px 16px;
-  }
-  #sec-dash .fila-atencion__mas-logos {
-    display: flex;
-    flex: none;
-    width: 54px;
-  }
-  #sec-dash .fila-atencion__mas-logo {
-    position: relative;
-    display: flex;
-    flex: none;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    overflow: hidden;
-    box-shadow: 0 0 0 2px var(--fk-bg-surface);
-  }
-  #sec-dash .fila-atencion__mas-logo + .fila-atencion__mas-logo { margin-left: -7px; }
-  #sec-dash .fila-atencion__mas-logo:nth-child(1) { z-index: 3; }
-  #sec-dash .fila-atencion__mas-logo:nth-child(2) { z-index: 2; }
-  #sec-dash .fila-atencion__mas-logo:nth-child(3) { z-index: 1; }
-  #sec-dash .fila-atencion__mas-logo > *,
-  #sec-dash .fila-atencion__mas-logo > * > .bank-avatar {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    font-size: 9px;
-  }
-  #sec-dash .fila-atencion__mas-logo .cat-teja .icon { --fk-icon-size: 13px; width: 13px; height: 13px; }
-  /* Una línea si cabe; si no (pantallas angostas, letra grande), baja de
-     línea sin puntos (TEL.1a, ADR 199 D2). */
-  #sec-dash .fila-atencion__mas-texto {
-    flex: 1 1 0;
-    font-size: var(--fk-text-sm);
-    line-height: 19px;
-    color: var(--fk-text-secondary);
-  }
-  #sec-dash .fila-atencion__mas-cuantos {
-    font-weight: var(--fk-font-semibold);
-    color: var(--fk-text-primary);
-  }
-
-  
-
-
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
 }
 
 /* ════════════════════════════════════════════════════════════
@@ -786,7 +616,6 @@
   .banda-inicio .hero-inicio__valor { font-family: var(--fk-font-display); }
 }
 
-
 /* ════════════════════════════════════════════════════════════
    10. LA BARRA DE ABAJO (D8, bajo 1024px)
    Cristal sobre el contenido, la píldora del activo (ADR 126 D8) y
@@ -845,7 +674,6 @@
   }
 }
 
-
 /* ════════════════════════════════════════════════════════════
    11. AJUSTES DE CONTRASTE MEDIDOS (axe, 390 px, los dos temas)
    ════════════════════════════════════════════════════════════ */
@@ -857,7 +685,6 @@
 body:not(.light-theme) .cov__fill {
   background: color-mix(in srgb, var(--fk-dom-ahorro) 50%, var(--fk-bg-elevated));
 }
-
 
 /* ════════════════════════════════════════════════════════════
    12. TINO (D6, ADR 220)
@@ -1061,7 +888,6 @@ body:not(.light-theme) .cov__fill {
 
 /* El vacío propio de Gastos y el banner (ADR 107 D5): desde GAS.3 (ADR 156
    D2) lo decide `domain.css`, junto al vacío. */
-
 
 /* ════════════════════════════════════════════════════════════
    13. GASTOS EN EL TELÉFONO (ADR 132, tablero "rediseño1")
@@ -3657,7 +3483,6 @@ body:not(.light-theme) .cov__fill {
 
   /* El historial por persona, al pie y con el aire de los grupos. */
   #lista-personales > .personales-personas { margin-top: var(--fk-space-6); }
-
 }
 
 /* ════════════════════════════════════════════════════════════
@@ -4012,7 +3837,6 @@ label.config-accion { cursor: pointer; }
   }
 }
 
-
 /* ════════════════════════════════════════════════════════════
    GAS.4a · ENCABEZADOS SIN BOTÓN DE REGISTRO (ADR 157 D1-D2)
    Tablero "Gastos · Rediseño integral", página "Encabezados sin botón de
@@ -4043,7 +3867,6 @@ label.config-accion { cursor: pointer; }
 @media (max-width: 359px) {
   .section .section__title { font-size: var(--fk-text-xl); }
 }
-
 
 /* ════════════════════════════════════════════════════════════
    GAS.4b · LA LISTA DEL MES (ADR 157 D4-D6)
@@ -4099,7 +3922,6 @@ label.config-accion { cursor: pointer; }
     color: var(--fk-text-secondary);
   }
 }
-
 
 /* ════════════════════════════════════════════════════════════
    GAS.7 (ADR 179): GASTOS EN CUATRO PESTAÑAS
@@ -4467,9 +4289,6 @@ label.config-accion { cursor: pointer; }
 
   /* La tarjeta de una línea, fija bajo las pestañas al desplazar. */
 }
-@media (min-width: 1024px) {
-}
-
 /* D4 (GAS.7d): Fijos. */
 @media (max-width: 1023px) {
   /* La tarjeta: el "$" chico, la barra de lo pagado y su línea. */
@@ -4921,7 +4740,6 @@ label.config-accion { cursor: pointer; }
 .inv-fila__teja--marca { background: none; overflow: hidden; }
 .inv-fila__teja--marca > .bank-avatar { width: 100%; height: 100%; border-radius: inherit; }
 
-
 /* ════════════════════════════════════════════════════════════
    GAS.8 (ADR 182): CADA COSA CON SU FORMA Y SU COLOR
    Tablero "Gastos de Finko · Rediseño móvil". Bosque resume, rojo avisa,
@@ -4973,7 +4791,6 @@ label.config-accion { cursor: pointer; }
     vertical-align: baseline;
     color: inherit;
   }
-
 }
 
 /* D2 (GAS.8b): Día a día. */
@@ -7817,7 +7634,6 @@ label.config-accion { cursor: pointer; }
   color: var(--fk-on-danger);
 }
 
-
 /* ════════════════════════════════════════════════════════════
    MOVIMIENTOS: BUSCAR Y FILTRAR (MOV.4, ADR 200)
    Los resultados mandan y los controles quedan a un toque: un buscador
@@ -8594,7 +8410,6 @@ label.config-accion { cursor: pointer; }
     font-weight: var(--fk-font-regular);
     color: var(--fk-text-muted);
   }
-
 }
 
 @media (max-width: 1023.98px) {
@@ -8767,42 +8582,12 @@ label.config-accion { cursor: pointer; }
   /* D1 en Atención hoy (cambia el ADR 184 D2): el valor y la flecha arriba
      a la derecha, el nombre a todo el ancho desde su segundo renglón y el
      estado en el suyo. */
-  #sec-dash .fila-atencion__control { align-items: flex-start; gap: 12px; min-height: 0; padding: 12px 14px; }
-  #sec-dash .fila-atencion__textos.fila__texto { display: flow-root; flex: 1 1 0; min-width: 0; }
-  #sec-dash .fila-atencion__nombre.fila__nombre { display: block; font-size: 0.9375rem; line-height: 1.25rem; }
-  #sec-dash .fila-atencion__estado { margin-top: 4px; font-size: 0.78125rem; line-height: 1.125rem; }
-  #sec-dash .fila-atencion__control > .fila-atencion__flecha { display: none; }
   /* SIT.2c (ADR 203 D8): "4 pagos más por $1.875.300" en un renglón, dos
      unidades que bajan enteras, y la flecha de las demás filas arriba a la
      derecha (antes, la cifra en su renglón y "Ver todos" escrito). */
-  #sec-dash .fila-atencion__control--mas { align-items: center; }
-  #sec-dash .fila-atencion__mas-texto.fila__texto {
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-    font-weight: var(--fk-font-semibold);
-    color: var(--fk-text-primary);
-  }
-  #sec-dash .fila-atencion__mas-monto { font-variant-numeric: tabular-nums; }
 }
 
 @media (max-width: 1023px) {
-
-  
-  
-  
-  
-
-
-  
-  
-  
-  
-  
-  
-  
-
-  
-
 
   /* D7: Novedades y lo que no es un pago. El estado en su renglón; sin
      "Ver" escrito, la flecha sola. */
@@ -8868,16 +8653,6 @@ label.config-accion { cursor: pointer; }
     overflow-wrap: normal;
     hyphens: manual;
   }
-
-
-  
-  
-  
-
-
-  
-  
-  
 
   }
 @media (max-width: 1023px) {
@@ -10975,9 +10750,7 @@ label.config-accion { cursor: pointer; }
     cursor: pointer;
   }
   .metas-nueva__btn .icon { --fk-icon-size: 20px; }
-
 }
-
 
 /* ════════════════════════════════════════════════════════════
    ORI.1 (ADR 215): la orientación del teléfono. El (?) del encabezado y

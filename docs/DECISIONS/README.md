@@ -163,7 +163,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 152 | [Inicio, rediseño: el saldo al centro, "Atención hoy" resumida y el pago en hojas](152-inicio-rediseno-saldo-al-centro-y-pago-en-hojas.md) | Vigente |
 | 153 | [Inicio: el desplegable de cuentas se cierra solo y el pago queda en manos del usuario](153-inicio-control-del-pago-y-desplegable-de-cuentas.md) | Vigente |
 | 154 | [Deshacer un movimiento: quitarlo como si nunca se hubiera registrado](154-deshacer-un-movimiento.md) | Vigente |
-| 155 | [Inicio: Tino descansa en su hamaca cuando todo está al día](155-inicio-tino-descansa-en-la-hamaca.md) | Vigente |
+| 155 | [Inicio: Tino descansa en su hamaca cuando todo está al día](155-inicio-tino-descansa-en-la-hamaca.md) | Superado por el 284 |
 | 156 | [Registrar gasto en el teléfono: la hoja del tablero integral y lo que la hacía fallar](156-registrar-gasto-en-el-telefono-tablero-integral.md) | Vigente |
 | 157 | [Gastos: encabezados sin botón de registro y la lista del mes](157-gastos-encabezados-sin-registro-y-lista-del-mes.md) | Vigente |
 | 158 | [El recibo de "Registrar gasto" es un comprobante](158-el-recibo-de-gasto-es-un-comprobante.md) | Vigente |
@@ -269,7 +269,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 267 | [Ajustes con el diseño nuevo](267-ajustes-con-el-diseno-nuevo.md) | Vigente |
 | 268 | [Regreso sin regaño: ponerse al día en un minuto](268-regreso-sin-regano.md) | Vigente (amplía el 127 D6) |
 | 269 | [Tu semana con Tino: un motivo para volver cada lunes](269-tu-semana-con-tino.md) | Vigente (modifica el 087 D1) |
-| 270 | [Inicio por niveles en el teléfono: una cifra, una lista y dónde está tu dinero](270-inicio-por-niveles-en-el-telefono.md) | Vigente (en el teléfono sustituye partes del 034, 099, 126, 152, 155, 181, 184, 202 y 203; corrige el 230 D15) |
+| 270 | [Inicio por niveles en el teléfono: una cifra, una lista y dónde está tu dinero](270-inicio-por-niveles-en-el-telefono.md) | Vigente (la lista y su cierre, D3 y D5, cambian con el 284; en el teléfono sustituye partes del 034, 099, 126, 152, 155, 181, 184, 202 y 203; corrige el 230 D15) |
 | 271 | [Primer uso: tu nombre y dónde está tu dinero](271-primer-uso-nombre-y-donde-esta-tu-dinero.md) | Vigente (sustituye el 227 D3, el 100 D1 a D3 y partes del 230 D4 y el 215 D5) |
 | 272 | [Un color para cada parte de Finko](272-un-color-para-cada-parte.md) | Vigente (amplía el 270 D7; convive con el 031) |
 | 273 | [Ubicarse: Más en tres grupos y buscar en todo Finko](273-ubicarse-mas-y-buscar.md) | Vigente (en el teléfono sustituye el 069 D6, el 108 y partes del 098, 106 y 188; su D5 lo sustituye el 274) |
@@ -283,3 +283,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 281 | [El logo de la empresa acompaña su nombre en las pantallas del teléfono](281-el-logo-de-la-empresa.md) | Vigente (amplía el 025, 276 y 277; ajusta el 151 D6) |
 | 282 | [En el teléfono, contar algo es del botón Registrar](282-registrar-es-la-puerta-para-contar.md) | Vigente (ajusta el 277, 243 D3 y 227 D1) |
 | 283 | [Deudas: qué pagar este mes, por cuál empezar y cuánto baja cada pago](283-deudas-dice-por-cual-empezar.md) | Vigente (en el teléfono sustituye las deudas del 182, 189, 190, 191, 202, 203, 209 y 215 D3; cambia el 002 D3) |
+| 284 | [En el teléfono, lo que hay que resolver está en Inicio](284-los-avisos-viven-en-inicio.md) | Vigente (en el teléfono sustituye partes del 099, 149, 150, 184, 188, 270, 276, 279 y 283; retira la hamaca del 155) |

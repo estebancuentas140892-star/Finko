@@ -513,6 +513,7 @@ export function initReciboFijo() {
   const acciones = {
     'compromiso-detalle': enElTelefono(ficha, el => abrirFijo(el.dataset.id, { mes: el.dataset.mes || undefined })),
     'inicio-pagar-uno': enElTelefono(accionRegistrada('inicio-pagar-uno'), el => _pagar(el.dataset.id, { veces: _faltan(el.dataset.id) })),
+    'fijo-dato': (el) => { const { id, hoja } = el.dataset; abrirFijo(id); _abrirHoja(hoja, document.querySelector(`#modal-fijo [data-hoja="${hoja}"]`)); },
     'fijo-ver': el => abrirFijo(el.dataset.id, { mes: el.dataset.mes || prefijoMesBloque(), pagoId: el.dataset.pago ?? '' }),
     'fijo-pagar': el => _pagar(el.dataset.id, { mes: el.dataset.mes ?? '' }),
     'fijo-si': () => { _pago.conFondo = true; _seguirPagando(); },

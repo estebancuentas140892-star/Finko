@@ -15,9 +15,8 @@
 
 **Cuatro bloques en orden de urgencia (INI.1, [ADR 149](../DECISIONS/149-inicio-centro-de-atencion-rapida.md)):** Atención hoy, Esta semana, Por completar y Novedades. Los dos nuevos van en los dos anchos con las filas `.atencion-hoy__*` (desde INI.1 esas reglas viven fuera del `@media` en `responsive.css`). Novedad (`TIPOS_NOVEDAD`) nunca entra a "Atención hoy" ni a `#panel-avisos`; `#panel-limites` salió del DOM y `renderPanelLimites()` se retiró con su CSS (`.limites-card`) y su prueba. "Por completar" no pasa por el motor de avisos ni por el interruptor de Ajustes.
 
-**Inicio en el teléfono (INI.9a, [ADR 270](../DECISIONS/270-inicio-por-niveles-en-el-telefono.md)).** Lo que diga otra cosa más abajo sobre el teléfono es historia.
+**Inicio en el teléfono (INI.9a, [ADR 270](../DECISIONS/270-inicio-por-niveles-en-el-telefono.md)).** Lo que diga otra cosa más abajo sobre el teléfono es historia. **La lista es ahora "Por resolver" ([`por-resolver.md`](por-resolver.md), ADR 284).**
 - **Las cifras salen de un solo sitio:** `dineroDeInicio()`, `primeraCifra()` y `pagosDeInicio()` (`infra/inicio.js`, puro). `render.js` pinta el encabezado y `ui/atencion-hoy.js` la lista, los dos con esa misma cuenta: si se toca una, `ahora` más `delMes` tiene que seguir sumando `pagos` (lo cuida `inicio-mes.test.js`).
-- **`#panel-atencion-hoy` es la lista del mes:** `htmlMes()` y las demás piezas en `ui/inicio-mes.js`; lo que no es un pago (`otrosDeLaSemana()`, `compromisos/views/dashboard.js`) entra por su día. Lo de hoy que no es un pago va aparte (`filasDeGrupo`), y el orden de los grupos lo pone `ordenarGruposAtencion`.
 - **Orden del DOM:** lista, `#panel-donde`, `#panel-semana`, Por completar y Novedades, `#panel-gastos-mes`. `#panel-donde` contiene `#saldo-fichas` y `#saldo-detalle-caja` (`repartoBancosEfectivo`; se cierra al navegar, al tocar fuera y con Escape, ADR 153 D2).
 - **Estilos:** `styles/inicio.css`, capa `inicio`, después de `identidad`. Las piezas van a 10 px del borde (8 hasta 340 px) con margen negativo sobre el de la sección (`--ini-marco`, 12 bajo 360).
 - **Trampa de posición:** `#panel-atencion-hoy` va fuera de `.atencion-hoy__avisos`: el `:has()` de DSK.1c que decide el `span 12` de escritorio cuenta solo lo de adentro.
@@ -144,6 +143,7 @@
 
 **Cambios realizados** (una línea por hito; el detalle vive en el [CHANGELOG](../CHANGELOG.md)):
 
+- 2026-12-22 INI.11 ([ADR 284](../DECISIONS/284-los-avisos-viven-en-inicio.md)): "Por resolver" reemplaza la lista del mes y la hamaca.
 - 2026-12-22 INI.10 (ADR 271): primer uso en dos pantallas y la llegada a Inicio.
 - 2026-12-22 INI.9b e INI.9c (ADR 270 D8 a D10): opciones y plan, fondo aparte, patrimonio e indicadores de Avanzado.
 - 2026-12-22 INI.9a ([ADR 270](../DECISIONS/270-inicio-por-niveles-en-el-telefono.md) D1 a D7): Inicio por niveles en el teléfono.

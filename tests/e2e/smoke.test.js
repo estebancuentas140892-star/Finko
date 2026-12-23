@@ -21,6 +21,7 @@ import { test, expect } from '@playwright/test';
 import { SCHEMA_VERSION as SCHEMA_VERSION_VIGENTE } from '../../modules/core/storage.js';
 // PERF.10b: la clave del estado se nombra en un solo sitio de los tests E2E.
 import { sembrar, sembrarSiVacio, parchar, leerEstado } from './helpers/estado.js';
+import { abrirLote } from './helpers/lote.js';
 
 // ── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -604,17 +605,14 @@ test.describe('Ocultar/mostrar el dinero disponible (IN.2)', () => {
 
     await expect(page.locator('#panel-vencidos')).toBeHidden();
 
-    // Cada pago dice su estado con ícono y palabra, lo vencido primero.
-    const filas = page.locator('#panel-atencion-hoy .ini-ahora');
-    await expect(filas).toHaveCount(2);
-    await expect(filas.nth(0).locator('.ini-nombre')).toHaveText('Tarjeta Visa');
-    await expect(filas.nth(0)).toHaveClass(/ini-ahora--vencido/);
-    await expect(filas.nth(1).locator('.ini-ahora__estado')).toHaveText('Vence hoy');
+    // Cada pago dice cuándo, lo vencido primero y en rojo.
+    const filas = page.locator('#panel-atencion-hoy .res-fila');
+    await expect(filas.nth(0)).toContainText('Visa venció el viernes 13');
+    await expect(filas.nth(0)).toHaveClass(/res-fila--rojo/);
+    await expect(filas.nth(1)).toContainText('Netflix vence hoy');
 
-    // Y se pagan juntos: "Pagar los 2" abre el lote con exactamente esos dos.
-    const pagar = page.locator('#panel-atencion-hoy [data-action="inicio-pagar-lote"]');
-    await expect(pagar).toHaveText('Pagar los 2');
-    await pagar.click();
+    // Y el lote trae exactamente esos dos.
+    await abrirLote(page);
     await expect(page.locator('#modal-pago-lote')).toHaveAttribute('data-open', '');
     await expect(page.locator('#modal-pago-lote-body input[type="checkbox"]')).toHaveCount(2);
   });

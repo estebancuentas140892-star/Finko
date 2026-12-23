@@ -110,11 +110,10 @@ test.describe('REC.2: el gasto que se repite, por su concepto', () => {
       gastos: [g('g1', '2026-09-12', 'Netflix'), g('g2', '2026-10-12', 'Netflix'), g('g3', '2026-10-25', 'Cine'), g('g4', '2026-11-12', 'Netflix'), g('g5', '2026-12-12', 'Netflix')],
       config: { ultimaVersionVista: 9999 },
     }));
-    await page.goto('/#gast');
-    await expect(page.locator('#sec-gast.active')).toBeVisible({ timeout: 10_000 });
-    const sug = page.locator('.dia-repetido');
-    await expect(sug.locator('h2')).toHaveText('Pagaste Netflix cuatro meses seguidos. ¿Lo pasamos a Fijos?');
-    await sug.getByRole('button', { name: 'Pasarlo' }).click();
+    await page.goto('/#dash');
+    const sug = page.locator('#panel-atencion-hoy .res-fila[data-clave^="repetido:"]');
+    await expect(sug).toContainText('Netflix se repite hace 4 meses. ¿Es un pago fijo?', { timeout: 10_000 });
+    await sug.getByRole('button', { name: 'Pasar a Fijos' }).click();
     await expect.poll(async () => (await leerEstado(page)).compromisos.map(c => [c.descripcion, c.monto, c.diaPago])).toEqual([['Netflix', 45_000, 12]]);
   });
 });

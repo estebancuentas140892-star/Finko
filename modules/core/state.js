@@ -738,6 +738,12 @@ export function createInitialState() {
        */
       planPagos: null,
       /**
+       * Lo que la persona dejó para otro mes en "Por resolver" (ADR 284 D4):
+       * `{ clave: 'YYYY-MM' }`. Solo oculta el recordatorio ese mes. Sin bump
+       * de schema: ausente se lee como nada dejado.
+       */
+      dejadoEsteMes: {},
+      /**
        * Candado de acceso local (CFG.5a, schema v36, ADR 063). null = sin
        * candado (default). Activo: `{ hash, salt, creado }`. Es pantalla de
        * privacidad, no cifrado: `fk_v1` sigue en texto plano.

@@ -17,7 +17,7 @@ import {
   DIAS_FONDO_COMPROMISO, TIPOS_AVISO,
 } from '../../modules/infra/avisos.js';
 import {
-  esDeHoy, gruposAtencionHoy, contenidoGrupo, filasDeGrupo, htmlAtencionHoy,
+  esDeHoy, gruposAtencionHoy, contenidoGrupo, pendientesDeGrupo,
 } from '../../modules/ui/atencion-hoy.js';
 import { otrosDeLaSemana, renderPanelVencidos, cuandoSemana } from '../../modules/dominio/compromisos/views/dashboard.js';
 import { S } from '../../modules/core/state.js';
@@ -104,16 +104,7 @@ describe('Atención hoy: el compromiso del fondo (ADR 214 D2)', () => {
     expect(c.detalle).toBe('Te faltan $150.000');
     expect(c.cta).toMatchObject({ texto: 'Aportar', accion: 'ahorro-nuevo-aporte', mueve: true });
 
-    const [fila] = filasDeGrupo(g);
-    expect(fila).toMatchObject({ nombre: 'Tu compromiso de esta quincena', estado: { clave: 'info', texto: 'Cierra hoy' }, valor: '$150.000' });
-  });
-
-  it('la fila de Inicio lleva la teja de Ahorro y el botón de la acción', () => {
-    document.body.innerHTML = `<div>${htmlAtencionHoy(gruposAtencionHoy(delMotor('2026-12-15')), { titulo: 'De aquí a fin de mes' })}</div>`;
-    const fila = document.querySelector('.atencion-hoy__fila[data-seccion="fondo"]');
-    expect(fila).not.toBeNull();
-    expect(fila.querySelector('[data-action="ahorro-nuevo-aporte"]')).not.toBeNull();
-    expect(fila.querySelector('.cat-teja').getAttribute('data-dom')).toBe('ahorro');
+    expect(pendientesDeGrupo(g)).toMatchObject([{ que: 'Tu compromiso de esta quincena', pasa: 'cierra hoy. Te falta esto', monto: 150_000, botones: [{ texto: 'Aportar', accion: 'ahorro-nuevo-aporte' }] }]);
   });
 });
 

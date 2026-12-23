@@ -130,8 +130,7 @@ test.describe('MOV.3 - deshacer en el teléfono (ADR 154)', () => {
 
     await page.evaluate(() => { location.hash = '#dash'; });
     await page.waitForSelector('#sec-dash.active');
-    await expect(page.locator('#panel-atencion-hoy .ini-ahora .ini-nombre')).toHaveText(['Netflix']);
-    await expect(page.locator('#panel-atencion-hoy .ini-ahora__estado')).toHaveText(['Vence hoy']);
+    await expect(page.locator('#panel-atencion-hoy .res-textos')).toHaveText(['Netflix vence hoy']);
   });
 
   test('una transferencia se deshace desde su hoja: vuelven los dos saldos', async ({ page }) => {
