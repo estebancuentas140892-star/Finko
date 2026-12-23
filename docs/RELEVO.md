@@ -54,8 +54,8 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 ### Abrir más rápido: juntar los archivos al publicar
 
 - **Cuenta:** Esteban, desde el 2026-12-23. La de Linay lo probó (abrir pasó de 3,4 a 1,1 segundos) y no dejó código. Lo primero, PERF.18, ya está en la app.
-- **Va en:** midiendo cuánto tarda hoy en un Android lento simulado.
-- **Se espera:** ADR y visto bueno del usuario, porque toca la regla 1 del ADN (sin build step).
+- **Va en:** programado y aprobado por Esteban el 2026-12-23 ([ADR 294](DECISIONS/294-los-archivos-se-juntan-al-publicar.md)). Abrir baja de 3,5 a 1,1 segundos. Faltan las últimas pruebas y unirlo.
+- **Ojo:** toca `service-worker.js`, `vercel.json` y las dependencias. Agregar un archivo a la app sigue igual: se suma a la lista del SW.
 - **Reservado:** ADR 294.
 
 ### Tus recordatorios en el Calendario (MEJ.6c)

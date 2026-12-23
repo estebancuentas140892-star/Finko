@@ -16,8 +16,8 @@
  * proyecto) un solo 503 impide que `bootstrap.js` corra: la app queda en el
  * HTML estático, que se lee como "volví a una versión vieja".
  *
- * El SW tiene desde UPD.2 una red de abajo (traspasa del cache viejo al nuevo
- * lo que el nuevo no trae), pero la red de arriba es esta: que la lista no
+ * El SW tiene una red de abajo (guarda el cache de la versión anterior y busca
+ * ahí lo que el suyo no trae), pero la red de arriba es esta: que la lista no
  * pueda quedarse corta sin que alguien se entere.
  */
 
@@ -121,21 +121,6 @@ describe('service-worker.js - ciclo de actualización', () => {
     expect(SW).toContain('self.skipWaiting()');
   });
 
-  // UPD.2: el claim va DESPUÉS del traspaso. Reclamar la página con el cache a
-  // medio poblar es el hueco por el que se colaba el 503.
-  it('reclama la página solo cuando el cache nuevo está completo', () => {
-    expect(SW).toMatch(/waitUntil\(\s*_traspasarYPurgar\(\)\.then\(\(\) => self\.clients\.claim\(\)\)\s*\)/);
-  });
-
-  it('traspasa del cache viejo al nuevo antes de purgar', () => {
-    // El orden importa: si se purga primero, lo que el viejo tenía y el nuevo
-    // no se pierde sin remedio.
-    const iPut    = SW.indexOf('nuevo.put(req, res.clone())');
-    const iDelete = SW.indexOf('viejos.map((n) => caches.delete(n))');
-    expect(iPut).toBeGreaterThan(-1);
-    expect(iDelete).toBeGreaterThan(iPut);
-  });
-
   it('solo purga caches de Finko, no los de otros orígenes de la misma máquina', () => {
     expect(SW).toContain("n.startsWith('finko-')");
   });
@@ -159,7 +144,10 @@ function cachesDeMentira() {
     const m = new Map();
     return {
       m,
-      match: async (r) => (m.has(url(r)) ? new Response(m.get(url(r))) : undefined),
+      match: async (r, { ignoreSearch } = {}) => {
+        const u = ignoreSearch ? url(r).replace(/\?.*$/, '') : url(r);
+        return m.has(u) ? new Response(m.get(u)) : undefined;
+      },
       put:   async (r, res) => { m.set(url(r), await res.text()); },
       add:   async (r) => { m.set(url(r), await red(url(r))); },
       keys:  async () => [...m.keys()].map((u) => ({ url: u })),
@@ -171,12 +159,20 @@ function cachesDeMentira() {
       keys:   async () => [...todos.keys()],
       open:   async (n) => { if (!todos.has(n)) todos.set(n, hacer(red)); return todos.get(n); },
       delete: async (n) => todos.delete(n),
+      // Como el de verdad: empieza por el caché más viejo.
+      match:  async (r, op) => {
+        for (const c of todos.values()) { const res = await c.match(r, op); if (res) return res; }
+        return undefined;
+      },
     }),
   };
 }
 
-/** Instala y activa el SW real como versión `n`; devuelve lo que pidió a la red. */
-async function publicar(almacen, n, huellas, red = async (u) => `v${n} ${u}`) {
+/**
+ * Instala y activa el SW real como versión `n`. Devuelve lo que pidió a la red
+ * y `abrir(ruta)`, que contesta como él a una página sin conexión.
+ */
+async function instalar(almacen, n, huellas, red = async (u) => `v${n} ${u}`) {
   const pedidos = [];
   const oyentes = {};
   const self = {
@@ -189,15 +185,27 @@ async function publicar(almacen, n, huellas, red = async (u) => `v${n} ${u}`) {
   class Pedido { constructor(u) { this.url = new URL(u, 'https://finko.test/').href; } }
   const caches = almacen.conRed(async (u) => { pedidos.push(new URL(u).pathname); return red(u); });
   const codigo = SW.replace(/finko-v\d+/, `finko-v${n}`);
-  new Function('self', 'caches', 'importScripts', 'Request', codigo)(
-    self, caches, () => { self.HUELLAS = huellas; }, Pedido);
+  const sinRed = async () => { throw new Error('sin red'); };
+  new Function('self', 'caches', 'importScripts', 'Request', 'fetch', codigo)(
+    self, caches, () => { self.HUELLAS = huellas; }, Pedido, sinRed);
   for (const fase of ['install', 'activate']) {
     let espera;
     oyentes[fase]({ waitUntil: (p) => { espera = p; } });
     await espera;
   }
-  return pedidos;
+  const abrir = async (ruta, mode = 'no-cors') => {
+    let respuesta;
+    oyentes.fetch({
+      request: { method: 'GET', mode, url: `https://finko.test${ruta}` },
+      respondWith: (p) => { respuesta = p; },
+    });
+    return (await respuesta).text();
+  };
+  return { pedidos, abrir };
 }
+
+/** Publica la versión `n`; devuelve lo que pidió a la red. */
+const publicar = async (...args) => (await instalar(...args)).pedidos;
 
 describe('service-worker.js - una versión nueva baja solo lo que cambió (PERF.18)', () => {
   const HUELLAS = Object.fromEntries(rutasDelSW(RAIZ).map((r) => [r, huella(RAIZ, r)]));
@@ -214,7 +222,6 @@ describe('service-worker.js - una versión nueva baja solo lo que cambió (PERF.
     const nuevas = { ...HUELLAS, './styles/main.css': 'otra' };
     expect(await publicar(almacen, 2, nuevas)).toEqual(['/styles/main.css']);
 
-    expect([...almacen.todos.keys()]).toEqual(['finko-v2']);
     const { m } = almacen.todos.get('finko-v2');
     expect(m.get('https://finko.test/styles/main.css')).toMatch(/^v2 /);
     expect(m.get('https://finko.test/index.html')).toMatch(/^v1 /);
@@ -237,6 +244,60 @@ describe('service-worker.js - una versión nueva baja solo lo que cambió (PERF.
     await publicar(almacen, 1, HUELLAS);
     almacen.todos.get('finko-v1').m.delete('https://finko.test/__huellas');
     expect(await publicar(almacen, 2, HUELLAS)).toHaveLength(TOTAL);
+  });
+});
+
+// ── ADR 294 D3: cada página recibe los archivos de su propia versión ─────────
+
+describe('service-worker.js - la versión anterior se queda hasta la siguiente (PERF.19)', () => {
+  const de = (n, ...rutas) => Object.fromEntries(['./', './index.html', ...rutas].map((r) => [r, `v${n}`]));
+
+  /** El SW real, con una lista corta en vez de la suya. */
+  async function conLista(almacen, n, ...rutas) {
+    const huellas = de(n, ...rutas);
+    const version = await instalar(almacen, n, huellas);
+    // La lista del SW es la del repo: acá solo interesa lo que cambia entre versiones.
+    const { m } = almacen.todos.get(`finko-v${n}`);
+    for (const u of [...m.keys()]) {
+      const ruta = `.${new URL(u).pathname}`;
+      if (ruta !== './__huellas' && !(ruta in huellas)) m.delete(u);
+    }
+    for (const r of rutas) m.set(new URL(r, 'https://finko.test/').href, `v${n} ${r}`);
+    return version;
+  }
+
+  it('activarse no copia archivos: deja el caché anterior y borra los demás', async () => {
+    const almacen = cachesDeMentira();
+    await conLista(almacen, 1, './app/finko-UNO.js');
+    await conLista(almacen, 2, './app/finko-DOS.js');
+    expect([...almacen.todos.keys()]).toEqual(['finko-v1', 'finko-v2']);
+    await conLista(almacen, 3, './app/finko-TRES.js');
+    expect([...almacen.todos.keys()]).toEqual(['finko-v2', 'finko-v3']);
+  });
+
+  it('una página que abrió antes de actualizarse sigue recibiendo lo suyo, sin red', async () => {
+    const almacen = cachesDeMentira();
+    await conLista(almacen, 1, './app/finko-UNO.js');
+    const { abrir } = await conLista(almacen, 2, './app/finko-DOS.js');
+    expect(await abrir('/app/finko-UNO.js')).toMatch(/^v1 /);
+    expect(await abrir('/app/finko-DOS.js')).toMatch(/^v2 /);
+  });
+
+  it('abrir la app da siempre la versión nueva, aunque la anterior siga guardada', async () => {
+    const almacen = cachesDeMentira();
+    await conLista(almacen, 1);
+    const { abrir } = await conLista(almacen, 2);
+    expect(await abrir('/', 'navigate')).toMatch(/^v2 /);
+    expect(await abrir('/?accion=gasto', 'navigate')).toMatch(/^v2 /);
+    expect(await abrir('/una-ruta-que-no-existe', 'navigate')).toMatch(/^v2 /);
+  });
+
+  it('si ninguna versión anterior trae huellas, no borra ninguna', async () => {
+    const almacen = cachesDeMentira();
+    await conLista(almacen, 1, './modules/viejo.js');
+    almacen.todos.get('finko-v1').m.delete('https://finko.test/__huellas');
+    const { abrir } = await conLista(almacen, 2);
+    expect(await abrir('/modules/viejo.js')).toMatch(/^v1 /);
   });
 });
 

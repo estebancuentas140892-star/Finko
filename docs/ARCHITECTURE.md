@@ -36,7 +36,7 @@ Navegador
   ├─ index.html          → Shell (estructura, modales, navegación, sprite SVG)
   ├─ service-worker.js   → Cache-first (offline garantizado)
   ├─ styles/main.css     → Design system vía @layer
-  └─ modules/            → ES6 modules (sin bundler)
+  └─ modules/            → ES6 modules (juntos al publicar)
        ├─ core/          → Estado + persistencia + constantes
        ├─ infra/         → Utilidades transversales
        ├─ ui/            → Navegación + eventos + shell
@@ -353,8 +353,8 @@ Una sola fuente: **Inter Variable**, self-hosted (`assets/fonts/inter-variable.w
 
 ## 9. PWA y Service Worker
 
-- **Cache-first.** Precachea HTML, CSS, JS, íconos y manifest; `vendor/` va a `fk-lector-*` al pedirse (ADR 228 D5).
-- **Regla crítica:** cada cambio de JS, CSS o HTML sube `CACHE_NAME`.
+- **Cache-first.** Precachea todo menos `vendor/`, que va a `fk-lector-*` (ADR 228 D5).
+- Cada cambio de JS, CSS o HTML sube `CACHE_NAME`. `publicar.js` arma `dist/` (ADR 294).
 
 ---
 
