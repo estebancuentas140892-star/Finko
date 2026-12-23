@@ -28,6 +28,17 @@ describe('entender: a dónde va cada frase', () => {
     ['Netflix, 44.900 el 11 de cada mes', { tipo: 'fijos', monto: 44900 }],
   ])('%s', (frase, espera) => { expect(uno(frase)).toMatchObject(espera); });
 
+  it('pasar dinero a una cuenta suya no es un gasto; a otra persona, sí (ADR 293)', () => {
+    expect(uno('Pasé 100 mil a Nequi')).toMatchObject({ tipo: 'transferir', monto: 100000, destinoId: 'n' });
+    expect(uno('Le pasé 100 mil a Camila').tipo).not.toBe('transferir');
+    expect(uno('Le pasé 100 mil a mi mamá por Nequi').tipo).not.toBe('transferir');
+  });
+
+  it('"Ana me prestó" dice quién, y un día no es una persona (ADR 293)', () => {
+    expect(uno('Ana me prestó 200 mil')).toMatchObject({ tipo: 'deudas', monto: 200000, nombre: 'Ana' });
+    expect(uno('Ayer me prestaron 200 mil').nombre).toBe('');
+  });
+
   it('"8 millones, pago 400 mil" es una deuda con su cuota', () => {
     expect(uno('Le debo a Bancolombia 8 millones, pago 400 mil')).toMatchObject({ tipo: 'deudas', monto: 8000000, cuota: 400000 });
   });

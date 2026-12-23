@@ -181,13 +181,8 @@ export function initReciboLimite() {
   const nuevoDeSiempre = accionRegistrada('nuevo-presupuesto');
   const acciones = {
     'limite-detalle': (el, e) => { if (!_enTelefono() || !abrirLimite(el.dataset.id)) detalleDeSiempre?.(el, e); },
-    // El de una sola parte sigue en su formulario: el del + todavía no la pregunta.
+    // La sugerencia al anotar un gasto ya trae la parte: sigue en su formulario.
     'nuevo-presupuesto': (el, e) => { if (!_enTelefono() || el?.dataset?.sub) nuevoDeSiempre?.(el, e); else _poner(el?.dataset?.categoria ?? ''); },
-    // Una sola parte (solo domicilios): su formulario sigue siendo el de antes.
-    'limite-por-parte': (el) => {
-      nuevoDeSiempre?.(el);
-      accionRegistrada('limite-modo')?.({ dataset: { modo: 'parte' } });
-    },
     'limite-primero': () => { const { categoria, monto } = primerLimite(datosDelMes()); _poner(categoria, monto); },
     'limite-de-pequenos': el => _poner(el.dataset.categoria),
     'limite-cambiar': _cambiar,

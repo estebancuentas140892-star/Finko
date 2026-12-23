@@ -29,8 +29,9 @@ import { aplicarDeshacer, planDeshacer } from '../infra/deshacer.js';
 import { renderAll } from '../infra/render.js';
 import { f, hoy } from '../infra/utils.js';
 import { detalleDe } from './anotar-datos.js';
-import { guardarElNuevo } from './anotar-fijo.js';
-import { EFECTIVO_NUEVO, cobroDelGobierno, limiteDe, mesesHasta, tasaDe } from './mano-datos.js';
+import { guardarElNuevo, guardarElPago } from './anotar-fijo.js';
+import { categoriaDelFijo, cobroDelGobierno, destinoDe, enUnaFecha, esNueva, limiteDe, limiteDeLaParte, mesesHasta, nombreDelLimite, proximoDia, tasaDe } from './mano-datos.js';
+import { claseDe } from './mano-tipos.js';
 
 /** @typedef {import('./mano-datos.js').Mano & Record<string, any>} Mano */
 /**
@@ -101,17 +102,17 @@ function _alFondo(monto, m) {
   };
 }
 
+const _cuentaEn = (banco, nombre, saldo) => normalizarCuenta({ banco, nombre, tipo: bancoClase(banco) === 'banco' || banco === 'Otro' ? 'Ahorros' : '', saldo });
+
 /** @type {Record<string, (m: Mano, d: object) => Guardado>} */
 const _GUARDAR = {
   gasto(m, d) {
-    const antes = new Set((S.gastos ?? []).map(g => g.id));
     const categoria = m.categoria ?? 'Otros';
-    const { deshacer, sugerir } = anotarGastos([{
+    const { ids: [id], deshacer, sugerir } = anotarGastos([{
       datos: { monto: m.monto, categoria, ...detalleDe(m.nombre, categoria), fecha: m.fecha, cuentaId: m.cuentaId ?? '', cuotas: m.cuotas ?? '', nota: m.nombre.trim(), enMoneda: m.enMoneda },
       adjuntoId: d.factura(),
     }]);
-    const id = S.gastos.find(g => !antes.has(g.id))?.id;
-    return { parte: 'gast', deshacer, despues: sugerir, ver: id ? { accion: 'gasto-detalle', id } : null };
+    return { parte: 'gast', deshacer, despues: sugerir, ver: { accion: 'gasto-detalle', id } };
   },
 
   ingreso(m) {
@@ -120,15 +121,16 @@ const _GUARDAR = {
       {
         fijoId: m.frecuencia ? m.fijoId ?? null : null,
         repite: m.frecuencia && !m.fijoId ? { frecuencia: m.frecuencia, diaPago: m.frecuencia === 'Quincenal' ? 15 : Number(m.fecha.slice(8)) } : null,
-        cuentaNueva: m.bancoNuevo ? normalizarCuenta({ banco: m.bancoNuevo, nombre: m.bancoNuevo, tipo: bancoClase(m.bancoNuevo) === 'banco' ? 'Ahorros' : '', saldo: 0 }) : null,
+        cuentaNueva: m.bancoNuevo ? _cuentaEn(m.bancoNuevo, m.bancoNuevo, 0) : null,
       },
     );
-    return { parte: 'tesoreria', deshacer };
+    return { parte: 'movimientos', deshacer };
   },
 
   transferir(m) {
     const cobro = cobroDelGobierno(m, S);
-    const nueva = m.destinoId === EFECTIVO_NUEVO ? guardar('cuentas', cuentaEfectivoNueva()).id : null;
+    const destino = destinoDe(m, S);
+    const nueva = esNueva(m.destinoId) ? guardar('cuentas', destino.banco === 'Efectivo' ? cuentaEfectivoNueva() : _cuentaEn(destino.banco, destino.nombre, 0)).id : null;
     const t = normalizarTransferencia({ cuentaOrigenId: m.cuentaId, cuentaDestinoId: nueva ?? m.destinoId, monto: m.monto, fecha: m.fecha, nota: m.nota }, cobro, m.comision);
     for (const { cuentaId, saldo } of calcularTransferencia(t, S.cuentas).actualizaciones) editar('cuentas', cuentaId, { saldo });
     const { id } = guardar('transferencias', t);
@@ -147,10 +149,15 @@ const _GUARDAR = {
     const nombre = m.nombre.trim();
     const empresa = empresaDicha(nombre, { documento: true });
     const { id, deshacer } = guardarElNuevo({
-      ...m, tipo: 'fijos', nombre, categoria: m.categoria ?? empresa?.categoria ?? null, marca: empresa?.id ?? empresa?.marca ?? null,
+      ...m, tipo: 'fijos', nombre, categoria: m.categoria ?? empresa?.categoria ?? categoriaDelFijo(m), marca: empresa?.id ?? empresa?.marca ?? null,
       frecuencia: m.frecuencia ?? 'Mensual',
     }, d, d.factura);
     return { parte: 'fijos', deshacer, ver: { accion: 'fijo-ver', id } };
+  },
+
+  'pago-fijo'(m, d) {
+    const r = guardarElPago({ ...m, fijoId: m.id }, d, d.factura);
+    return { parte: 'fijos', deshacer: r.deshacer, ver: { accion: 'fijo-ver', id: m.id } };
   },
 
   deudas(m) {
@@ -158,8 +165,8 @@ const _GUARDAR = {
     const recibe = m.meEntro && m.cuentaId ? m.cuentaId : null;
     const deuda = normalizarCompromiso(datosDeFormaPago({
       tipo: persona ? 'deuda-personal' : 'deuda-entidad', descripcion: m.nombre, saldoTotal: m.monto, cuotaMensual: m.cuota ?? '', diaPago: m.diaPago ?? '', frecuencia: 'Mensual',
-      categoria: m.aQuien === 'tarjeta' ? 'Tarjeta de crédito' : '', tasa: tasaDe(m) || '', tasaUnidad: persona ? 'mensual' : 'EA', nota: m.nota ?? '',
-      ...(persona ? { formaPago: m.cuota > 0 || m.diaPago ? 'cuotas' : 'cuando', cobraInteres: 'on' } : {}),
+      categoria: claseDe(m)?.categoria ?? '', tasa: tasaDe(m) || '', tasaUnidad: persona ? 'mensual' : 'EA', nota: m.nota ?? '',
+      ...(persona ? { formaPago: enUnaFecha(m) ? 'fecha' : m.cuota > 0 ? 'cuotas' : 'cuando', fechaInicio: enUnaFecha(m) ? proximoDia(m.diaPago, hoy()) : '', cobraInteres: 'on' } : {}),
     }));
     if (recibe) Object.assign(deuda, { cuentaOrigenId: recibe, montoAcreditado: deuda.saldoTotal });
     const { id } = guardar('compromisos', deuda);
@@ -173,6 +180,16 @@ const _GUARDAR = {
   },
 
   presupuesto(m) {
+    const nombre = nombreDelLimite(m);
+    if (m.soloParte) {
+      const suyo = limiteDeLaParte(m, S);
+      if (!suyo) return { parte: 'presupuesto', deshacer: _nuevo('presupuestos', normalizarPresupuesto({ categoria: m.categoria, modoLimite: 'subcategorias', soloParte: '1', [`limiteSub.${m.subcategoriaId}`]: String(m.monto) })).deshacer, detalle: `${nombre}, ${f(m.monto)}.` };
+      const subcategorias = { ...suyo.subcategorias, [m.subcategoriaId]: m.monto };
+      return {
+        parte: 'presupuesto', deshacer: _cambio('presupuestos', suyo.id, { ...conMontoNuevo(suyo, Object.values(subcategorias).reduce((t, n) => t + _n(n), 0), hoy()), subcategorias }),
+        titulo: `Cambiaste el límite de ${nombre}`, detalle: `Ahora es ${f(m.monto)} al mes.`,
+      };
+    }
     const ya = limiteDe(m.categoria, S);
     if (ya) {
       return {
@@ -218,8 +235,7 @@ const _GUARDAR = {
   'me-pagaron': m => ({ parte: 'personales', deshacer: anotarPagoPersonal({ id: m.id, monto: m.monto, cuentaId: m.cuentaId, fecha: m.fecha }).deshacer }),
 
   cuenta(m) {
-    const cuenta = normalizarCuenta({ banco: m.banco, nombre: m.nombre, tipo: bancoClase(m.banco) === 'banco' || m.banco === 'Otro' ? 'Ahorros' : '', saldo: m.monto });
-    return { parte: 'tesoreria', deshacer: _nuevo('cuentas', cuenta).deshacer };
+    return { parte: 'tesoreria', deshacer: _nuevo('cuentas', _cuentaEn(m.banco, m.nombre, m.monto)).deshacer };
   },
 };
 

@@ -655,6 +655,7 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  *   transferencias: Transferencia[],
  *   gastos: Gasto[],
  *   compromisos: Compromiso[],
+ *   recordatorios: object[],
  *   metas: Meta[],
  *   apartados: Apartado[],
  *   presupuestos: Presupuesto[],
@@ -831,6 +832,12 @@ export function createInitialState() {
 
     /** Compromisos: gastos fijos, deudas y agenda de pagos. */
     compromisos: [],
+
+    /**
+     * Recordatorios del Calendario (MEJ.6c, ADR 292). Sin bump de schema:
+     * ausente se lee como `[]` (`_applyToS`). Forma en `agenda/recordatorios.js`.
+     */
+    recordatorios: [],
 
     /** Metas de ahorro. */
     metas: [],

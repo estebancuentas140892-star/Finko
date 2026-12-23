@@ -8,13 +8,16 @@
 
 - **Objetivo**       : contar algo como salga, ver qué entendió Finko, corregir lo que esté mal y guardar.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px). El computador conserva su hoja de tejas.
-- **Verificado contra**: REG.2 (2026-12-22, SW v1044) y REG.3 (SW v1051).
+- **Verificado contra**: MANO.3 (2026-12-23, SW v1067).
 
 **Dónde vive**
 
 | Pieza | Archivo | Nota |
 |---|---|---|
-| La puerta | `modules/ui/anotar-puerta.js` | envuelve las acciones que abrían la hoja anterior; en el teléfono carga `anotar.js` a demanda |
+| La puerta | `modules/ui/anotar-puerta.js` | envuelve las acciones que abrían la hoja anterior; en el teléfono carga `anotar.js` a demanda. En Inicio abre "Apunte rápido" ([`mano.md`](mano.md)) |
+| Lo de cada sección | `modules/ui/anotar-seccion.js` | puro: `SECCIONES` (pregunta, formas y caminos de Día a día, Fijos, Deudas y Límites) y "Esto parece ..." ([ADR 293](../DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)) |
+| El + dentro de un detalle | `modules/ui/barra-en-hoja.js` | copia de la barra mientras `#modal-fijo` o `#modal-deuda` están abiertos |
+| Leer con lo de la persona | `modules/ui/lo-dicho.js` | `leerFrase()`, `noSeEntendio()` y por qué falló la voz; la comparte "Apunte rápido" |
 | La pantalla | `modules/ui/anotar.js` | estado `_e` (texto, tipo elegido, correcciones, archivo leído), `_pantalla*` decide qué se ve y `_guardar*` guarda |
 | Lo que se pinta | `modules/ui/anotar-vista.js`, `styles/anotar.css` | la capa es `captura`, para ganarle a la mini-hoja |
 | Qué propone y qué revisa | `modules/ui/anotar-datos.js` | puro: lo repetido, la cuenta de siempre, no alcanza, ya anotado, límite |
@@ -30,17 +33,19 @@
 
 **Reglas de uso**
 
-- En el teléfono ninguna sección lleva su propia caja de voz o foto: el botón central abre esta pantalla y sugiere lo de la sección ([ADR 282](../DECISIONS/282-registrar-es-la-puerta-para-contar.md) y [288](../DECISIONS/288-un-solo-formulario-desde-el-mas.md)).
+- En el teléfono ninguna sección lleva su propia caja de voz o foto: el botón central pregunta lo de la sección o, si no tiene lo suyo, lo sugiere ([ADR 293](../DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md), [282](../DECISIONS/282-registrar-es-la-puerta-para-contar.md) y [288](../DECISIONS/288-un-solo-formulario-desde-el-mas.md)).
 - Guardar pasa siempre por la función del dominio (`anotarGastos`, `anotarIngreso`, `anotarPagoPersonal`, `anotarDelExtracto`): devuelven `deshacer`.
 - Lo corregido a mano se guarda aparte de lo leído: seguir escribiendo no borra una corrección.
 - `bancoNuevo` en un gasto solo avisa; en un ingreso crea la cuenta al guardar.
 
 **Riesgos**
 
+- La barra copiada va debajo de las hojas chicas del detalle (`z-index` en `mano.css`): encima tapa su botón de guardar.
+- La frase cambia de tipo según la sección solo si da para las dos cosas (`enFijos`, `firme` en `entender()`): un gasto dicho en Deudas sigue siendo un gasto.
 - Un valor en otra moneda llega con `monto: null`, `moneda` y `montoOriginal`: nunca pasar `montoOriginal` como pesos. `_enPesos()` lo calcula en `a.enMoneda`; antes de copiar `a` al estado, `_sinEstimado()`, o el estimado pasa por lo que cobraron.
 - `_pintar()` reemplaza el HTML. Repintar en un `change` se come el toque que sacó a la persona del campo: por eso el valor espera `ESPERA_TOQUE`.
 - En iPhone la voz puede fallar con la app instalada: queda escribir, y el micrófono del teclado.
 
 **Cambios pendientes**: un ingreso y una compra a cuotas en otra moneda (hoy piden los pesos); repartir una factura en varias categorías; probar voz y cámara en un iPhone y un Android reales.
 
-**Cambios realizados**: 2026-12-22 REG.2: la pantalla (detalle en CHANGELOG). 2026-12-22 FIJ.3: "¿Lo pagas cada mes?". 2026-12-22 MON.3: otra moneda. 2026-12-23 MANO.1: "Llenar a mano" en lugar de las tejas. 2026-12-23 MK.7: nombres cortos.
+**Cambios realizados**: 2026-12-22 REG.2: la pantalla (detalle en CHANGELOG). 2026-12-22 FIJ.3: "¿Lo pagas cada mes?". 2026-12-22 MON.3: otra moneda. 2026-12-23 MANO.1: "Llenar a mano" en lugar de las tejas. 2026-12-23 MK.7: nombres cortos. 2026-12-23 MANO.3: el + pregunta lo de la sección.

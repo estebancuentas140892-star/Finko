@@ -32,7 +32,7 @@ function _renderAvisosReactivo() {
 // Secciones de S cuyo cambio puede alterar los avisos de `_TIPOS_SIN_PANEL_PROPIO`
 // (apartado-listo, dia-de-pago, prestamo-vencido): el motor lee las seis a la vez,
 // así que cualquiera de ellas puede mover la lista.
-const _SECCIONES_AVISOS = ['compromisos', 'gastos', 'presupuestos', 'apartados', 'personales', 'ingresos'];
+const _SECCIONES_AVISOS = ['compromisos', 'gastos', 'presupuestos', 'apartados', 'personales', 'ingresos', 'recordatorios'];
 
 export function initResumen() {
   // El resumen vive en el dashboard: se actualiza en cada renderAll() para

@@ -142,6 +142,35 @@ export function descargarArchivo(nombre, contenido, tipo) {
   URL.revokeObjectURL(url);
 }
 
+/**
+ * Entrega un archivo que la persona lleva a otra app. En iPhone (`compartir`)
+ * sale por la hoja de Compartir, que ofrece Calendario o Guardar en Archivos:
+ * un enlace de descarga en la app instalada abre una vista previa en vez de
+ * descargar (ADR 237 D5). En el resto, o si no se puede compartir, se descarga.
+ *
+ * @param {string} nombre Nombre del archivo, con su extensión.
+ * @param {string} texto  Contenido ya serializado.
+ * @param {string} tipo   Tipo MIME.
+ * @param {{ titulo?: string, compartir?: boolean }} [opciones]
+ * @returns {Promise<'compartido'|'descargado'|'cancelado'>} 'cancelado' si cerró la hoja.
+ */
+export async function entregarArchivo(nombre, texto, tipo, { titulo = 'Finko', compartir = false } = {}) {
+  const archivo = compartir && typeof globalThis.File === 'function'
+    ? new globalThis.File([texto], nombre, { type: tipo.split(';')[0] })
+    : null;
+  if (archivo && navigator.canShare?.({ files: [archivo] })) {
+    try {
+      await navigator.share({ files: [archivo], title: titulo });
+      return 'compartido';
+    } catch (err) {
+      if (err?.name === 'AbortError') return 'cancelado';
+      throw err;
+    }
+  }
+  descargarArchivo(nombre, texto, tipo);
+  return 'descargado';
+}
+
 // ── INTERNAS ─────────────────────────────────────────────────────
 
 /**

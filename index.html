@@ -357,8 +357,8 @@
 
             <!-- Boton central "Registrar" (NAV.A2, ADR 024): solo mobile, slot
                  central del bottom nav. No es una sección: es la acción de
-                 registro en la zona del pulgar. Abre siempre "¿Qué anotamos?" y
-                 sugiere lo de la sección donde se toca (ADR 288). -->
+                 registro en la zona del pulgar. Pregunta lo de la sección
+                 donde se toca y, en Inicio, abre "Apunte rápido" (ADR 293). -->
             <button class="nav-item nav-item--registrar nav-item--mobile-only" type="button"
                     data-action="registrar-segun-seccion" data-modal="modal-registrar"
                     aria-label="Registrar: gasto, ingreso, pago o ahorro" aria-haspopup="dialog">
@@ -2490,6 +2490,23 @@
     </div>
   </div>
 
+  <!-- Modal: Recordatorio (MEJ.6c, ADR 292). Va despues de la hoja del dia
+       para quedar encima de ella: se abre desde el taco sin cerrarlo.
+       agenda/hoja-recordatorio.js arma el cuerpo en cada apertura. -->
+  <div class="modal-overlay" id="modal-recordatorio" data-dom="agenda"
+       role="dialog" aria-modal="true"
+       aria-labelledby="modal-recordatorio-title" aria-hidden="true">
+    <div class="modal modal--mas">
+      <header class="modal__header">
+        <span class="modal__teja" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></span>
+        <h2 class="modal__title" id="modal-recordatorio-title">Nuevo recordatorio</h2>
+        <button class="modal__close btn btn-icon btn-ghost"
+                data-action="modal-close" aria-label="Cerrar"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </header>
+      <div class="modal__body" id="modal-recordatorio-body"></div>
+    </div>
+  </div>
+
   <!-- Hoja "Tu perfil" (MV2.15c, ADR 099 D6): la abre el avatar de Inicio
        en móvil. ui/hoja-perfil.js la arma al abrirla. -->
   <div class="modal-overlay modal-overlay--sheet" id="modal-perfil"
@@ -2635,7 +2652,9 @@
         <div class="anotar__resto" id="mano-cuerpo"></div>
       </div>
       <div class="anotar__pie" id="mano-pie" data-etapa></div>
+      <div id="mano-teclas" data-etapa hidden></div>
       <input type="file" id="mano-archivo" accept="image/*,application/pdf" hidden>
+      <input type="file" id="mano-camara" accept="image/*" capture="environment" hidden>
       <div id="mano-mini"></div>
     </div>
   </div>

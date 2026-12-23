@@ -44,19 +44,6 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
-### El + según la sección y "Apunte rápido"
-
-- **Cuenta:** Esteban, desde el 2026-12-23. Venía de la de Linay, que no dejó código empezado.
-- **Va en:** programando el + de Día a día, Fijos, Deudas y Límites. Después, "Apunte rápido" en Inicio.
-- **Fuera:** la tarjeta de crédito, el límite sugerido de Ropa y el interés "Al año", hasta que su diseño esté aprobado.
-- **Reservado:** ADR 293. Cambia el [288](DECISIONS/288-un-solo-formulario-desde-el-mas.md) D1 (el + abría lo mismo en todas partes).
-
-### Tus recordatorios en el Calendario (MEJ.6c)
-
-- **Cuenta:** Esteban, desde el 2026-12-18.
-- **Va en:** programado sobre el archivo de calendario del [ADR 237](DECISIONS/237-recordatorios-en-el-calendario-del-telefono.md). Faltan las pruebas en navegador y abrir el PR.
-- **Reservado:** ADR 292.
-
 ### Errores pequeños de la revisión como tres personas
 
 - **Cuenta:** Esteban, desde el 2026-12-23. La revisión terminó: dejó BUG-040 a BUG-051 en [`BUGS.md`](BUGS.md), y Esteban eligió empezar por los pequeños.
@@ -81,16 +68,14 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 | 1 | Tarjeta de crédito como medio de pago | por pegar | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
 | 2 | Correcciones del lienzo | en espera de aprobar la 1 | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
 | 3 | Ahorro con el aspecto nuevo | sin pedir | se escribe al llegar |
-| - | "Apunte rápido", el + de Inicio | aprobado | en la sección 2 |
-| - | El + de Día a día, Fijos, Deudas y Límites | dibujado, se está programando | en la sección 2 |
 
 ---
 
 ## 4. Decidido en el chat y todavía sin ADR
 
 - **2026-12-23, Finko se comporta como la entidad real.** La tarjeta de crédito es un medio de pago: la deuda aparece sola al usarla y baja al pagarla. No se agrega a mano desde Deudas.
-- **2026-12-23, el + de Inicio es para lo imprevisto:** gasto, ingreso, transferencia y préstamo. Lo que pide calma (metas, límites, cuentas) va en su sección.
 - **2026-12-23, de la revisión como tres personas, primero los errores pequeños.** Lo demás (contar hasta el próximo sueldo, Metas y Reservas como el Fondo) se decide después.
+- **2026-12-23, antes de hacer un cambio pedido:** decir qué otra parte de la app toca y, si hay una idea mejor, proponerla. No se aplica tal cual sin pensarlo.
 
 ---
 

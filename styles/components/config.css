@@ -2243,3 +2243,103 @@ body:has(.modal-overlay[data-open]) .install-banner {
   font-size: var(--fk-text-sm);
   color: var(--fk-text-secondary);
 }
+
+/* ════════════════════════════════════════════════════════════
+   RECORDATORIOS DEL CALENDARIO (MEJ.6c, ADR 292)
+   "Tus recordatorios" al pie del Calendario, el botón del día y el
+   paso de después de guardar. Teléfono y escritorio; el taco del
+   teléfono ajusta sus colores al papel en identidad.css.
+   ════════════════════════════════════════════════════════════ */
+/* Un rombo gris: no es dinero, es una nota con fecha. */
+.cal-dot--recordatorio {
+  border-radius: 1px;
+  transform: rotate(45deg);
+  background: var(--fk-text-secondary);
+  color: var(--fk-text-secondary);
+}
+.recordatorios {
+  margin-top: var(--fk-space-5);
+  padding: var(--fk-space-4);
+  border-radius: var(--fk-radius-xl);
+  background: var(--fk-bg-elevated);
+}
+.recordatorios__cab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fk-space-3);
+}
+.recordatorios__titulo {
+  margin: 0;
+  font-size: var(--fk-text-base);
+  font-weight: var(--fk-font-bold);
+  color: var(--fk-text-primary);
+}
+.recordatorios__cab .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fk-space-1);
+  min-height: 44px;
+}
+.recordatorios__lista { margin: var(--fk-space-2) 0 0; padding: 0; list-style: none; }
+.recordatorios__fila {
+  display: flex;
+  align-items: center;
+  gap: var(--fk-space-3);
+  width: 100%;
+  min-height: 56px;
+  padding: var(--fk-space-2) 0;
+  border: 0;
+  border-top: 1px solid var(--fk-border-subtle);
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: var(--fk-text-primary);
+  cursor: pointer;
+}
+.recordatorios__lista li:first-child .recordatorios__fila { border-top: 0; }
+.recordatorios__fila > .icon { flex: none; width: 16px; height: 16px; color: var(--fk-text-secondary); }
+.recordatorios__teja { flex: none; }
+.recordatorios__txt { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.recordatorios__n { font-weight: var(--fk-font-semibold); overflow-wrap: anywhere; }
+.recordatorios__l { font-size: var(--fk-text-sm); color: var(--fk-text-secondary); }
+.recordatorios__vacio {
+  margin: var(--fk-space-2) 0 0;
+  font-size: var(--fk-text-sm);
+  line-height: var(--fk-leading-relaxed);
+  color: var(--fk-text-secondary);
+}
+.recordatorio-nuevo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fk-space-2);
+  width: 100%;
+  min-height: 48px;
+  margin-top: var(--fk-space-3);
+  border: 1.5px dashed var(--fk-border-strong);
+  border-radius: var(--fk-radius-lg);
+  background: none;
+  font: inherit;
+  font-weight: var(--fk-font-bold);
+  color: var(--fk-text-accent);
+  cursor: pointer;
+}
+.recordatorio-nuevo .icon { width: 18px; height: 18px; }
+.cal-detail .recordatorio-nuevo { margin: var(--fk-space-3) var(--fk-space-4) var(--fk-space-4); width: auto; }
+.recordatorio-listo__t {
+  margin: 0;
+  font-size: var(--fk-text-lg);
+  font-weight: var(--fk-font-bold);
+  overflow-wrap: anywhere;
+  color: var(--fk-text-primary);
+}
+.recordatorio-listo__l { margin: var(--fk-space-2) 0 var(--fk-space-3); color: var(--fk-text-secondary); }
+.recordatorio-listo .modal__footer .btn-primary .icon { width: 18px; height: 18px; }
+/* Día y hora, repetición y aviso: cada par a la misma altura. Le gana a
+   `form:not(.config-form) .form-group:not(:first-child)` (forms.css), que
+   bajaba el segundo de cada par 20px en el computador. */
+.recordatorio .recordatorio__cuando > .form-group:not(:first-child) { margin-top: 0; }
+/* Dos por fila si caben; con la letra grande o a 320 px, uno debajo del otro. */
+.recordatorio .recordatorio__cuando { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); }
+.recordatorio .recordatorio__cuando .input { width: 100%; min-width: 0; }

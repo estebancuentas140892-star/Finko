@@ -9587,6 +9587,8 @@ label.config-accion { cursor: pointer; }
   .cal-m--pagado { box-shadow: inset 0 0 0 1.5px var(--fk-dom-agenda-text); }
   .cal-m--entra { background: var(--fk-success-text); }
   .cal-m--meta { background: var(--fk-dom-metas-text); }
+  /* MEJ.6c (ADR 292): el recordatorio, un rombo gris: una nota, no dinero. */
+  .cal-m--aviso { border-radius: 1px; transform: rotate(45deg) scale(0.85); background: var(--fk-text-secondary); }
   .cal-ley {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -9992,6 +9994,10 @@ label.config-accion { cursor: pointer; }
   }
   .taco-btn--azul { background: var(--fk-papel-azul); }
   .taco-btn--morado { background: var(--fk-papel-morado); }
+  /* MEJ.6c (ADR 292): el recordatorio del día, en el papel. */
+  .taco-btn--indigo { background: var(--fk-papel-indigo); }
+  .taco-btn--linea { background: none; box-shadow: inset 0 0 0 1.5px var(--fk-papel-tinta-2); color: var(--fk-papel-tinta); }
+  .taco .recordatorio-nuevo { border-color: var(--fk-papel-tinta-2); color: var(--fk-papel-indigo); }
   .taco__nota {
     margin: 10px 0 0;
     padding-top: 10px;

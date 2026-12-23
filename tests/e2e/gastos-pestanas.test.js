@@ -112,12 +112,12 @@ test.describe('Nuevo límite en papel (GAS.20d, ADR 209 D10)', () => {
       ],
     }));
     await page.goto('/#presupuesto');
-    // ADR 290: se llega desde el límite del +, con "Solo una parte".
-    await page.locator('.lim-sin[data-categoria="Restaurantes"]').click();
-    await page.locator('[data-action="mano-solo-parte"]').click();
+    await page.waitForSelector('#sec-presupuesto.active', { timeout: 10_000 });
+    // ADR 293: el + ya pone límite a una parte; aquí llega la sugerencia de después de anotar un gasto.
+    await page.evaluate(() => { const b = document.createElement('button'); Object.assign(b.dataset, { action: 'nuevo-presupuesto', categoria: 'Restaurantes', sub: 'rest-domicilio' }); document.body.appendChild(b); b.click(); b.remove(); });
     const hoja = page.locator('#modal-presupuesto[data-open]');
     const form = hoja.locator('#form-presupuesto');
-    await expect(form.locator('#limite-pregunta')).toHaveText('¿Todo Restaurantes o solo una parte?');
+    await expect(form.locator('#limite-pregunta')).toHaveText('¿Cuánto es lo máximo al mes?');
     await form.locator('[data-action="limite-cambiar-categoria"]').click();
     // Sin nada todavía, el papel va en su tira; las categorías con lo que llevas.
     await expect(form.locator('.papel-tira__s')).toHaveText('Falta la categoría y el máximo');

@@ -20,6 +20,7 @@ import { vencimientoCubierto } from '../../infra/vencimientos.js';
 import { flujoDelMes, totalEventosDelMes } from './logic.js';
 import { iconoEvento, fraseLoProximo } from './listas.js';
 import { htmlTinoSol } from '../../infra/ilustraciones.js';
+import { htmlRecordatorioDelDia, htmlNuevoRecordatorioDelDia, htmlTusRecordatorios } from './hoja-recordatorio.js';
 
 const _MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
   'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -136,19 +137,21 @@ function _htmlBanda({ eventos, year, month, hoyISO }) {
  * Las marcas de un día (D1): qué pasa ese día, no de qué tipo es el pago.
  * Entra un ingreso, sale un pago, ya pagado y aporte a meta; hasta tres y
  * "+N". El orden pone primero lo que entra y al final el recordatorio.
+ * MEJ.6c (ADR 292): los recordatorios propios van después, con su marca.
  */
-export function marcasDelDia(evs, pagado) {
+export function marcasDelDia(evs, pagado, nRecordatorios = 0) {
   const marcas = [
     ...evs.filter(_esIngreso).map(() => 'entra'),
     ...evs.filter(e => _esPago(e) && !pagado(e)).map(() => 'sale'),
     ...evs.filter(e => _esPago(e) && pagado(e)).map(() => 'pagado'),
     ...evs.filter(_esMeta).map(() => 'meta'),
+    ...Array.from({ length: Math.max(0, Number(nRecordatorios) || 0) }, () => 'aviso'),
   ];
   return { visibles: marcas.slice(0, 3), mas: Math.max(0, marcas.length - 3), presentes: new Set(marcas) };
 }
 
 /** El nombre accesible de un día: "Miércoles 2: tres pagos, dos vencidos". */
-function _ariaDia({ y, m, d, evs, pagado, vencidos, esHoy }) {
+function _ariaDia({ y, m, d, evs, pagado, vencidos, esHoy, nRec = 0 }) {
   const nIng = evs.filter(_esIngreso).length;
   const pagos = evs.filter(_esPago);
   const nPag = pagos.filter(pagado).length;
@@ -161,11 +164,12 @@ function _ariaDia({ y, m, d, evs, pagado, vencidos, esHoy }) {
   if (nIng > 0) partes.push(nIng === 1 ? 'entra tu ingreso' : `entran ${cuantos(nIng, 'ingreso', 'ingresos')}`);
   if (deLosPagos) partes.push(deLosPagos);
   if (nMeta > 0) partes.push(cuantos(nMeta, 'aporte a meta', 'aportes a meta'));
+  if (nRec > 0) partes.push(cuantos(nRec, 'recordatorio', 'recordatorios'));
   const dia = esHoy ? `Hoy, ${_dow(y, m, d)} ${d}` : `${_cap(_dow(y, m, d))} ${d}`;
   return `${dia}: ${partes.length ? enLista(partes) : 'nada'}`;
 }
 
-function _htmlMes({ eventos, year, month, hoyISO, diaSel, vencidosPorDia, pagado }) {
+function _htmlMes({ eventos, year, month, hoyISO, diaSel, vencidosPorDia, pagado, recordatorios = {} }) {
   const { cuando, diaHoy } = tiempoDelMes(year, month, hoyISO);
   const diasEnMes = new Date(year, month + 1, 0).getDate();
   const inicio = (new Date(year, month, 1).getDay() + 6) % 7; // lunes primero
@@ -173,7 +177,7 @@ function _htmlMes({ eventos, year, month, hoyISO, diaSel, vencidosPorDia, pagado
   const siguiente = _MESES[(month + 1) % 12];
 
   // El subtítulo cuenta lo del mes como la rejilla: pagos, ingresos y aportes.
-  let nPagos = 0, nIng = 0, nMeta = 0;
+  let nPagos = 0, nIng = 0, nMeta = 0, nRecs = 0;
   const presentes = new Set();
   const celdas = [];
   for (let i = 0; i < inicio; i++) celdas.push('<span class="cal-d cal-d--vacio" aria-hidden="true"></span>');
@@ -182,8 +186,10 @@ function _htmlMes({ eventos, year, month, hoyISO, diaSel, vencidosPorDia, pagado
     nIng += evs.filter(_esIngreso).length;
     nMeta += evs.filter(_esMeta).length;
     nPagos += evs.filter(_esPago).length;
+    const nRec = (recordatorios[d] ?? []).length;
+    nRecs += nRec;
     const pagadoDia = (e) => pagado(e, d);
-    const { visibles, mas, presentes: p } = marcasDelDia(evs, pagadoDia);
+    const { visibles, mas, presentes: p } = marcasDelDia(evs, pagadoDia, nRec);
     p.forEach(x => presentes.add(x));
     const esHoy = d === diaHoy;
     const venc = vencidosPorDia[d] ?? 0;
@@ -194,13 +200,14 @@ function _htmlMes({ eventos, year, month, hoyISO, diaSel, vencidosPorDia, pagado
       venc > 0 && 'cal-d--venc',
       d === diaSel && 'cal-d--abierto',
     ].filter(Boolean).join(' ');
-    celdas.push(`<button type="button" class="${cls}" data-action="agenda-mostrar-dia" data-day="${d}" aria-label="${_esc(_ariaDia({ y: year, m: month, d, evs, pagado: pagadoDia, vencidos: venc, esHoy }))}"><span class="cal-d__n">${d}</span><span class="cal-d__m" aria-hidden="true">${visibles.map(x => `<span class="cal-m cal-m--${x}"></span>`).join('')}${mas ? `<span class="cal-d__mas">+${mas}</span>` : ''}</span></button>`);
+    celdas.push(`<button type="button" class="${cls}" data-action="agenda-mostrar-dia" data-day="${d}" aria-label="${_esc(_ariaDia({ y: year, m: month, d, evs, pagado: pagadoDia, vencidos: venc, esHoy, nRec }))}"><span class="cal-d__n">${d}</span><span class="cal-d__m" aria-hidden="true">${visibles.map(x => `<span class="cal-m cal-m--${x}"></span>`).join('')}${mas ? `<span class="cal-d__mas">+${mas}</span>` : ''}</span></button>`);
   }
 
   const partes = [];
   if (nPagos > 0) partes.push(`${nPagos} ${nPagos === 1 ? 'pago' : 'pagos'}`);
   if (nIng > 0) partes.push(`${nIng} ${nIng === 1 ? 'ingreso' : 'ingresos'}`);
   if (nMeta > 0) partes.push(`${nMeta} ${nMeta === 1 ? 'aporte' : 'aportes'}`);
+  if (nRecs > 0) partes.push(`${nRecs} ${nRecs === 1 ? 'recordatorio' : 'recordatorios'}`);
   const sub = partes.length ? enLista(partes) : 'Sin pagos ni ingresos';
 
   const hayVenc = Object.keys(vencidosPorDia).length > 0;
@@ -209,6 +216,7 @@ function _htmlMes({ eventos, year, month, hoyISO, diaSel, vencidosPorDia, pagado
     presentes.has('pagado') && ['<span class="cal-m cal-m--pagado"></span>', 'Ya pagado'],
     presentes.has('entra') && ['<span class="cal-m cal-m--entra"></span>', 'Entra un ingreso'],
     presentes.has('meta') && ['<span class="cal-m cal-m--meta"></span>', 'Aporte a meta'],
+    presentes.has('aviso') && ['<span class="cal-m cal-m--aviso"></span>', 'Recordatorio'],
     hayVenc && ['<span class="cal-ley__c cal-ley__c--venc"></span>', 'Vencido'],
     cuando === 'curso' && presentes.size > 0 && ['<span class="cal-ley__c cal-ley__c--hoy"></span>', 'Hoy'],
   ].filter(Boolean);
@@ -533,20 +541,22 @@ function _htmlSemanaVacia(year, month, hoyISO) {
  *   pendientes: Array<{ id: string, monto: number, dia: number, tipo?: string, descripcion?: string }> }} p
  * @returns {string}
  */
-export function htmlCalendarioTelefono({ eventos, year, month, hoyISO, diaSel, vencidosPorDia, lote, pendientes, sinNada = false }) {
+export function htmlCalendarioTelefono({ eventos, year, month, hoyISO, diaSel, vencidosPorDia, lote, pendientes, sinNada = false, recordatorios = {}, listaRecordatorios = [] }) {
   const oculto = montosOcultos('agenda');
   const m = (n) => (oculto ? SALDO_MASCARA_CUENTA : f(n));
   const prefijo = _iso(year, month, 1).slice(0, 7);
   const gastos = S.gastos ?? [];
   const pagado = (e, d) => _esPago(e) && pagadoEnElDia(gastos, e, prefijo, d);
   const { cuando, diaHoy } = tiempoDelMes(year, month, hoyISO);
-  const mes = _htmlMes({ eventos, year, month, hoyISO, diaSel, vencidosPorDia, pagado });
+  const mes = _htmlMes({ eventos, year, month, hoyISO, diaSel, vencidosPorDia, pagado, recordatorios });
+  // MEJ.6c (ADR 292): "Tus recordatorios" cierra la pantalla en todos los casos.
+  const tuyos = htmlTusRecordatorios(listaRecordatorios, hoyISO);
 
-  if (sinNada) return `${_htmlVacio()}${_htmlSemanaVacia(year, month, hoyISO)}`;
+  if (sinNada) return `${_htmlVacio()}${_htmlSemanaVacia(year, month, hoyISO)}${tuyos}`;
   if (totalEventosDelMes(eventos) === 0) {
     // D9: un mes despejado conserva la rejilla y lo dice.
     return `${mes}
-    <p class="cal-despejado"><span class="cal-pasado__ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><strong>${_cap(_MESES[month])} está despejado.</strong> No hay pagos ni ingresos con fecha este mes.</span></p>`;
+    <p class="cal-despejado"><span class="cal-pasado__ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><strong>${_cap(_MESES[month])} está despejado.</strong> No hay pagos ni ingresos con fecha este mes.</span></p>${tuyos}`;
   }
 
   // Lo vencido del mes en curso es el del lote (`pagosPendientesDelMes`), el
@@ -563,7 +573,8 @@ export function htmlCalendarioTelefono({ eventos, year, month, hoyISO, diaSel, v
       ${_htmlVencido({ vencidos, prefijo, m, cuando, diaHoy, year, month })}
       ${_htmlLoQueViene({ eventos, year, month, hoyISO, m, pagado })}
       ${_htmlPagados({ eventos, year, month, m, pagado })}
-    </div>`;
+    </div>
+    ${tuyos}`;
 }
 
 // ── EL DÍA COMO HOJA DE TACO (D6, D7, D9) ────────────────────────
@@ -700,7 +711,7 @@ function _htmlTevMeta(meta, m) {
  * @param {{ eventos: Record<number, any[]>, year: number, month: number, dia: number, hoyISO: string }} p
  * @returns {string}
  */
-export function htmlTacoDia({ eventos, year, month, dia, hoyISO }) {
+export function htmlTacoDia({ eventos, year, month, dia, hoyISO, recordatorios = {} }) {
   const oculto = montosOcultos('agenda');
   const m = (n) => (oculto ? SALDO_MASCARA_CUENTA : f(n));
   const prefijo = _iso(year, month, 1).slice(0, 7);
@@ -708,8 +719,9 @@ export function htmlTacoDia({ eventos, year, month, dia, hoyISO }) {
   const { cuando, diaHoy } = tiempoDelMes(year, month, hoyISO);
   const dif = _diasDesdeHoy(year, month, dia, hoyISO);
   const evs = eventos[dia] ?? [];
+  const recs = recordatorios[dia] ?? [];
   const ultimo = new Date(year, month + 1, 0).getDate();
-  const conAlgo = (d) => (eventos[d] ?? []).length > 0;
+  const conAlgo = (d) => (eventos[d] ?? []).length > 0 || (recordatorios[d] ?? []).length > 0;
   let ant = null;
   let sig = null;
   for (let d = dia - 1; d >= 1; d--) if (conAlgo(d)) { ant = d; break; }
@@ -734,12 +746,16 @@ export function htmlTacoDia({ eventos, year, month, dia, hoyISO }) {
           </div>
         </div>`;
 
+  // MEJ.6c (ADR 292): hoy o un día que viene ofrecen un recordatorio nuevo.
+  const nuevo = dif >= 0 ? htmlNuevoRecordatorioDelDia(_iso(year, month, dia)) : '';
+  const filasRec = recs.map(htmlRecordatorioDelDia).join('');
+
   let cuerpo;
-  if (evs.length === 0) {
+  if (evs.length === 0 && recs.length === 0) {
     // D9: el día vacío dice lo siguiente con fecha y lleva a él.
     let ir = '';
     if (sig !== null) {
-      const e = eventos[sig][0];
+      const e = eventos[sig]?.[0] ?? { descripcion: recordatorios[sig][0].concepto };
       const monto = _montoDe(e);
       const cifra = monto > 0 ? `, <span class="cal-nb">${_esIngreso(e) ? '+' : ''}${m(monto)}</span>` : '';
       ir = `
@@ -749,7 +765,7 @@ export function htmlTacoDia({ eventos, year, month, dia, hoyISO }) {
         </button>`;
     }
     cuerpo = `
-        <p class="taco__vacio">No hay pagos ni ingresos este día.</p>${ir}`;
+        <p class="taco__vacio">No hay pagos ni ingresos este día.</p>${ir}${nuevo}`;
   } else {
     const { entra, sale } = flujoDelMes({ [dia]: evs });
     const nPagos = pagos.length;
@@ -766,7 +782,7 @@ export function htmlTacoDia({ eventos, year, month, dia, hoyISO }) {
         vencido: vencidos.includes(c), pagado: pagado(c), dif, m, abonado: abonos.get(c.id) ?? 0, prefijo,
       })),
       ...evs.filter(_esMeta).map(e => _htmlTevMeta(e, m)),
-    ].join('');
+    ].join('') + filasRec;
     const nota = nPagos === 0 ? ''
       : vencidos.length > 0 ? 'Lo vencido se paga en Gastos, junto o uno por uno. Al volver, este día sigue abierto.'
         : 'Los pagos se marcan en Gastos. Al volver, este día sigue abierto.';
@@ -774,7 +790,7 @@ export function htmlTacoDia({ eventos, year, month, dia, hoyISO }) {
         ${pares ? `<div class="taco__pares">${pares}</div>` : ''}
         <div class="taco__corte" aria-hidden="true"></div>
         ${filas}
-        ${nota ? `<p class="taco__nota">${nota}</p>` : ''}`;
+        ${nota ? `<p class="taco__nota">${nota}</p>` : ''}${nuevo}`;
   }
 
   return `
