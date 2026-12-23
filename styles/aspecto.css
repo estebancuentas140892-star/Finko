@@ -31,7 +31,7 @@
   body:not(.kid) #sec-gast { --portada-1: var(--fk-portada-gast-1); --portada-2: var(--fk-portada-gast-2); }
   body:not(.kid) #sec-compromisos { --portada-1: var(--fk-portada-fijos-1); --portada-2: var(--fk-portada-fijos-2); }
   body:not(.kid) #sec-compromisos[data-lente="deuda"] { --portada-1: var(--fk-portada-deudas-1); --portada-2: var(--fk-portada-deudas-2); }
-  body:not(.kid) #sec-presupuesto { --portada-1: var(--fk-portada-presupuesto-1); --portada-2: var(--fk-portada-presupuesto-2); }
+  body:not(.kid) #sec-presupuesto { --portada-1: var(--fk-portada-gast-1); --portada-2: var(--fk-portada-gast-2); }
   body:not(.kid) #sec-mas { --portada-1: var(--fk-portada-mas-1); --portada-2: var(--fk-portada-mas-2); }
 
   /* ── 2. LA PORTADA ────────────────────────────────────────────
@@ -82,7 +82,6 @@
   body:not(.kid) .ini-lugares__saludo,
   body:not(.kid) .bloque-gastos,
   body:not(.kid) .dia-cabeza,
-  body:not(.kid) .hero-limites,
   body:not(.kid) #sec-mas > .section__header,
   body:not(.kid) .pu > .pu__saludo,
   body:not(.kid) .pu > .pu__volver,
@@ -215,7 +214,7 @@
   #sec-gast { --raya: var(--fk-raya-gast); }
   #sec-compromisos { --raya: var(--fk-raya-fijos); }
   #sec-compromisos[data-lente="deuda"] { --raya: var(--fk-raya-deudas); }
-  #sec-presupuesto { --raya: var(--fk-raya-presupuesto); }
+  #sec-presupuesto { --raya: var(--fk-raya-gast); }
   body:not(.kid) .bloque-gastos__cab { position: relative; z-index: var(--fk-z-dropdown); margin-inline: calc(-1 * var(--marco-seccion)); padding-inline: var(--marco-seccion); background: var(--portada-1); }
   body:not(.kid) .bloque-gastos__cab::before { position: absolute; right: 0; bottom: 100%; left: 0; height: 480px; background: var(--portada-1); content: ''; }
   /* "‹ Calendario": va sobre la portada, por encima del color de la cabecera. */
@@ -238,10 +237,10 @@
   #sec-compromisos,
   #sec-presupuesto { --marco-seccion: var(--fk-space-4); }
 
-  :is(#sec-gast, #sec-compromisos) .dia-cabeza { --hojas-suben: 60px; }
+  :is(#sec-gast, #sec-compromisos, #sec-presupuesto) .dia-cabeza { --hojas-suben: 60px; }
 
   /* La cifra, en el centro. */
-  body:not(.kid) :is(#sec-gast, #sec-compromisos) .dia-cabeza { padding: 10px 10px 26px; text-align: center; }
+  body:not(.kid) :is(#sec-gast, #sec-compromisos, #sec-presupuesto) .dia-cabeza { padding: 10px 10px 26px; text-align: center; }
   body:not(.kid) #sec-compromisos[data-lente="deuda"] .dia-cabeza { padding-top: 18px; }
   body:not(.kid) .dia-cabeza .dia-cabeza__mes { justify-content: center; font-weight: var(--fk-font-medium); }
   body:not(.kid) #sec-compromisos #lista-compromisos { position: relative; z-index: 1; }
@@ -287,19 +286,13 @@
   #modal-deuda .deu-razon .deu-termina { margin: 0; color: var(--fk-text-primary); font-size: 1.0625rem; font-weight: var(--fk-font-bold); }
   #modal-deuda .fijo-bloque .deu-razon { padding-inline: 6px; }
 
-  /* Límites: su cifra también va en la portada. */
-  body:not(.kid) #sec-presupuesto #panel-presupuesto { display: block; }
-  body:not(.kid) #sec-presupuesto .hero-limites { --hojas-suben: 60px; margin: 0; padding: 10px 10px 26px; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; text-align: center; }
-  body:not(.kid) .hero-limites .hero-limites__label { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 4px; padding: 0; font-size: 1.0625rem; color: var(--fk-text-secondary); }
-  body:not(.kid) .hero-limites .mes-rotulo { min-height: 44px; padding: 4px 6px 4px 4px; border: 0; background: none; box-shadow: none; color: var(--fk-portada-tinta); font-size: 1.0625rem; font-weight: var(--fk-font-bold); }
-  body:not(.kid) .hero-limites .hero-limites__valor { justify-content: center; margin: 0; font-size: min(3.625rem, 14.8vw); line-height: 1.04; font-weight: var(--fk-font-extrabold); letter-spacing: -0.045em; color: var(--fk-portada-tinta); }
-  body:not(.kid) .hero-limites .hero-limites__signo { font-size: 1em; color: inherit; vertical-align: baseline; }
-  body:not(.kid) .hero-limites .hero-limites__linea { margin-top: 6px; font-size: 1rem; color: var(--fk-text-secondary); }
-  body:not(.kid) .hero-limites .hero-limites__barra { height: 12px; margin-top: 14px; border-radius: 6px; background: var(--fk-raya-falta); }
-  body:not(.kid) .hero-limites .hero-limites__barra-fill { border-radius: 6px; background: var(--raya); }
   body:not(.kid) .dia-cabeza + .fijo-pregunta { margin-top: 14px; }
-  body:not(.kid) .hero-limites ~ * { position: relative; z-index: 1; margin-top: 18px; }
-  body:not(.kid) #panel-presupuesto > :first-child:not(.hero-limites) { margin-top: 20px; }
+
+  /* ── LÍMITES ──────────────────────────────────────────────── */
+  .lim-hoja { position: relative; z-index: 1; padding-top: 14px; }
+  .dia-cabeza .lim-barra { background: var(--fk-raya-falta); }
+  .dia-cabeza .lim-barra i { background: var(--raya); }
+  .dia-cabeza .lim-barra .lim-barra__mas { background: var(--fk-portada-tinta); }
 
   /* ── 8. DÍA A DÍA ─────────────────────────────────────────── */
   body:not(.kid) .dia-pieza:not(.dia-pieza--grande),

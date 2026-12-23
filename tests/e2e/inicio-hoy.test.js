@@ -114,7 +114,7 @@ test.describe('MV2.15a - Atención hoy en móvil (ADR 099)', () => {
     await page.getByRole('button', { name: 'Dejarlo así este mes' }).click();
     await expect(page.locator('#panel-atencion-hoy [data-action="resolver-todos"]')).toHaveText('Ver todos (4)');
     await page.evaluate(() => { location.hash = '#presupuesto'; });
-    await expect(page.locator('#sec-presupuesto .limite-fila')).toContainText('de $200.000');
+    await expect(page.locator('#sec-presupuesto .lim-fila')).toContainText(/de\s\$200\.000/);
   });
 
   test('las pestañas de Gastos no avisan: lo pendiente está en Inicio (ADR 284 D6)', async ({ page }) => {

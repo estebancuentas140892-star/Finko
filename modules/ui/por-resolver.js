@@ -23,6 +23,7 @@ import { conArticulo, diaDelMes, diaSemana, fechaLarga, mayuscula, nombreDelFijo
 import { esTarjeta } from '../dominio/compromisos/logic/deudas-plan.js';
 import { esEstimado, fijosDelMes } from '../dominio/compromisos/logic/fijos-mes.js';
 import { compromisosActivos, esDeuda } from '../dominio/compromisos/logic/modelo.js';
+import { conMontoNuevo } from '../dominio/presupuesto/limites-mes.js';
 import { calcularProgreso, presupuestosActivos } from '../dominio/presupuesto/logic.js';
 import { enFrase, FIJO_O_DIA } from '../infra/suele-ser-fijo.js';
 import { accionRegistrada, registrarAccion } from './actions.js';
@@ -281,14 +282,14 @@ function _subirLimite(id) {
   const p = S.presupuestos.find(x => x.id === id);
   const monto = desdeMiles(document.getElementById('resolver-monto').value);
   if (!(monto > 0)) { document.getElementById('resolver-monto').focus(); announce('Escribe un valor.', 'assertive'); return; }
-  const antes = p.montoMensual;
-  p.montoMensual = monto;
+  const antes = { montoMensual: p.montoMensual, montosAntes: p.montosAntes };
+  Object.assign(p, conMontoNuevo(p, monto, hoy()));
   _cambio('presupuestos');
   cerrarModal(_hoja());
   const { oculto } = _deAhora();
   mostrarToast({
-    titulo: `${monto > antes ? 'Subiste' : 'Cambiaste'} el límite de ${p.categoria}`, detalle: oculto ? '' : `Ahora es ${f(monto)} al mes.`,
-    accion: { texto: 'Deshacer', alTocar: () => { p.montoMensual = antes; _cambio('presupuestos'); } },
+    titulo: `${monto > antes.montoMensual ? 'Subiste' : 'Cambiaste'} el límite de ${p.categoria}`, detalle: oculto ? '' : `Ahora es ${f(monto)} al mes.`,
+    accion: { texto: 'Deshacer', alTocar: () => { Object.assign(p, antes); _cambio('presupuestos'); } },
   });
 }
 

@@ -176,7 +176,7 @@ describe('Solo una parte (GAS.8g, ADR 182 D7)', () => {
     const { calcularProgreso, calcularProgresoSubcategorias, esLimiteDeUnaParte } = await import('../../modules/dominio/presupuesto/logic.js');
     const parte = { categoria: 'Restaurantes', montoMensual: 60_000, subcategorias: { 'rest-domicilio': 60_000 }, soloParte: true, activo: true };
     expect(esLimiteDeUnaParte(parte)).toBe(true);
-    expect(calcularProgreso(parte, gastos, 2026, 3)).toMatchObject({ gastado: 45_000, estado: 'alerta' });
+    expect(calcularProgreso(parte, gastos, 2026, 3)).toMatchObject({ gastado: 45_000, estado: 'ok' });
     expect(calcularProgresoSubcategorias(parte, gastos, 2026, 3).sinLimite).toBe(0);
     const todo = { ...parte, soloParte: undefined };
     expect(esLimiteDeUnaParte(todo)).toBe(false);

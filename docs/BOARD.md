@@ -1,6 +1,6 @@
 # Tablero - Finko Claude
 
-> Revisado: 2026-12-22.
+> Revisado: 2026-12-23.
 
 > Tablero Kanban de trabajo pendiente. Reemplaza a `TASKS.md` y `ROADMAP.md` (retirados 2026-07-02, ver [CHANGELOG](CHANGELOG.md)).
 > Regla de oro: **solo lo pendiente vive aquí.** Al cerrar una tarea, su tarjeta se borra de este archivo y su historia completa queda en [`CHANGELOG.md`](CHANGELOG.md) (ver la skill `cerrar-tarea`).
@@ -45,6 +45,7 @@ Las tarjetas del tablero, **en orden de valor** desde la poda del 2026-11-13 ([A
 | MEJ | Nueva etapa de mejoras: MEJ.6 a MEJ.8 (pedido del 2026-12-17) | Transversal | alta | nada |
 | LEC | Lector de recibos y documentos: LEC.6b (pedido del 2026-12-17) | Transversal | alta | LEC.6b: tiempos en teléfono e informe final |
 | LIM.1 | Borrar el Inicio de Avanzado (`ui/inicio-avanzado.js`), la hamaca, la oferta de salario y las deudas de antes que quedaron sin entrada | Inicio, Deudas | baja | confirmación |
+| LIM.4 | Borrar los estilos y el código que la pantalla nueva de Límites dejó sin uso | Límites | baja | nada |
 | MANO.2 | Lo que falta en el + para quitar los últimos "Agregar" ([ADR 289](DECISIONS/289-la-seccion-no-repite-el-mas.md) D3) | Deudas, Límites, Mis cuentas, Fondo | media | dibujo de los datos nuevos |
 | NIV | Niveles de experiencia: NIV.2d a NIV.5 (reparto en pesos, Avanzado, evolución del patrimonio, sugerir avanzar) | Transversal | alta | nada |
 | ORI.2 | Los dibujos nuevos de Tino (faltan cinco SVG de once; mientras, interinas) | Transversal | media | SVG de Esteban |

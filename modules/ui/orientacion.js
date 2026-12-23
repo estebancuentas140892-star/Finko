@@ -103,8 +103,8 @@ export const HOJAS_PARA_QUE = Object.freeze({
     boton: 'El botón + de abajo agrega un gasto fijo o una deuda.',
   },
   presupuesto: {
-    texto: 'Decides cuánto quieres gastar en cada cosa, como restaurantes o transporte, y Finko te avisa antes de pasarte.',
-    bueno: ['Se mide con lo que anotas en Día a día y avisa al llegar al 75 %.'],
+    texto: 'Un límite es lo máximo que quieres gastar en algo durante el mes. Tú lo decides.',
+    bueno: ['Cada mes empieza de nuevo el día 1.', 'Si te pasas, puedes seguir anotando. Inicio te lo muestra para que decidas qué hacer.'],
     grupo: { titulo: '¿Buscabas otra cosa?', filas: [
       ['gast', 'Donde anotas cada gasto'],
       ['apartados', 'Para apartar dinero de lo que compras de vez en cuando'],

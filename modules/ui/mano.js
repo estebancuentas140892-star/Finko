@@ -11,7 +11,7 @@
 
 import { S } from '../core/state.js';
 import { save } from '../core/storage.js';
-import { iconoDeCategoriaGasto } from '../core/constants.js';
+import { iconoDeCategoriaGasto, SUBCATEGORIAS_GASTO } from '../core/constants.js';
 import { announce } from '../infra/a11y.js';
 import { bancoClase } from '../infra/bancos.js';
 import { lineaDelCobro, pesosEstimados, valorDelDia } from '../infra/cobro-textos.js';
@@ -22,6 +22,7 @@ import { nivelActual, seOfreceLugar } from '../infra/nivel.js';
 import { parte } from '../infra/partes.js';
 import { montosOcultos } from '../infra/privacidad.js';
 import { sueleSerFijo } from '../infra/suele-ser-fijo.js';
+import { hijosDeCategoria } from '../infra/taxonomia.js';
 import { esc, f, hoy } from '../infra/utils.js';
 import { cuandoSePaga } from '../dominio/compromisos/fijos-textos.js';
 import { cambiosDeCuando, proximoDespuesDe } from '../dominio/compromisos/logic/fijos-mes.js';
@@ -167,7 +168,10 @@ function _fichas(d) {
     case 'deudas':
       lista.push(vista.ficha('aQuien', m.aQuien === 'persona' ? 'personales' : 'cuentas', _A_QUIEN[m.aQuien]), vista.ficha('dia', 'agenda', m.diaPago ? `El ${m.diaPago} de cada mes` : 'Sin fecha'));
       break;
-    case 'presupuesto': lista.push(`<span class="mano-dicho">${icon('recurring')}Cada mes</span>`); break;
+    case 'presupuesto':
+      lista.push(`<span class="mano-dicho">${icon('recurring')}Cada mes</span>`);
+      if (m.categoria && !datos.cambiaSuLimite(m) && hijosDeCategoria(SUBCATEGORIAS_GASTO, m.categoria).length) lista.push(hojas.htmlFicha('parte', '<span>Solo una parte</span>', { accion: 'mano-solo-parte', flecha: false }));
+      break;
     case 'fondo': if (d.cuentas.length && !S.ahorro?.fondoEmergencia?.activo) lista.push(cuenta()); lista.push(fecha()); break;
     case 'metas': case 'apartados': lista.push(mes('Para', '¿Para cuándo?')); break;
     case 'metas-aporte': case 'apartados-aporte': if (d.cuentas.length) lista.push(cuenta()); break;
@@ -222,15 +226,18 @@ function _enOtraMoneda(d) {
   return vista.htmlDetalle(esc(lineaDelCobro(e, d.nivel))) + (_m.monto > 0 || _m.tipo === 'fijos' ? '' : vista.htmlDetalle('Escribe arriba cuánto te cobraron en pesos.'));
 }
 
+/** De dónde salió el valor con que se abrió un límite (ADR 290). */
+const _elSugerido = () => (_m.sugerido && _m.categoria === _m.sugerido.categoria && _m.monto === _m.sugerido.monto ? vista.htmlDetalle(`Te sugerimos ${esc(f(_m.monto))} ${esc(_m.sugerido.porque)}. Lo puedes cambiar.`) : '');
+
 /** Lo que cambia mientras se escribe. */
 const _htmlSi = (d) => {
   const aviso = datos.aviso(_m, S, d);
-  return _enOtraMoneda(d) + (aviso?.frena ? '' : vista.htmlDetalle(datos.detalle(_m, S, d))) + vista.htmlAviso(aviso) + (aviso ? '' : _siEsFijo(d));
+  return _elSugerido() + _enOtraMoneda(d) + (aviso?.frena ? '' : vista.htmlDetalle(datos.detalle(_m, S, d))) + vista.htmlAviso(aviso) + (aviso ? '' : _siEsFijo(d));
 };
 
 function _htmlPie(d) {
   const aviso = datos.aviso(_m, S, d);
-  return vista.htmlPie(aviso?.frena ? '' : datos.comoQueda(_m, S, d), aviso?.guardar ?? FORMULARIOS[_m.tipo].guardar);
+  return vista.htmlPie(aviso?.frena ? '' : datos.comoQueda(_m, S, d), aviso?.guardar ?? (datos.cambiaSuLimite(_m) ? 'Cambiar límite' : FORMULARIOS[_m.tipo].guardar));
 }
 
 /** Lo último que llegó, para no escribirlo otra vez. */
@@ -341,11 +348,14 @@ export function olvidarBorrador() {
   save();
 }
 
+/** Un límite que se abrió con su valor y no se tocó: no hay nada que guardar. */
+const _comoSeAbrio = () => _m.tipo === 'presupuesto' && (_m.monto === _m.sugerido?.monto || (datos.cambiaSuLimite(_m) && _m.monto === Number(datos.limiteDe(_m.categoria, S)?.montoMensual)));
+
 /** Al cerrar sin guardar, lo que se llevaba queda esperando. */
 function _alCerrar() {
   _cerrarHoja();
   if (_volver) { const estado = _volver; setTimeout(() => _regresar(estado, null), 0); return; }
-  if (_p.listo || !_m || !datos.llevaAlgo(_m)) return;
+  if (_p.listo || !_m || !datos.llevaAlgo(_m) || _comoSeAbrio()) return;
   // El archivo y la tasa no se guardan con el borrador: se leen otra vez.
   const { adjunto: _a, enMoneda: _e, ...borrador } = _m;
   S.config.borrador = borrador;
@@ -540,7 +550,7 @@ function _terminar(guardar) {
   _p.listo = true;
   cerrarModal(_overlay());
   mostrarToast({
-    titulo: `Quedó en ${parte(r.parte).nombre}`, detalle: [que && `${que}.`, queda].filter(Boolean).join(' '),
+    titulo: r.titulo ?? `Quedó en ${parte(r.parte).nombre}`, detalle: r.detalle ?? [que && `${que}.`, queda].filter(Boolean).join(' '),
     accion: { texto: 'Deshacer', alTocar: r.deshacer },
     enlace: { texto: 'Ver', alTocar: () => (r.ver ? _irA(r.ver.accion, { id: r.ver.id }) : _irA('ir-a-seccion', { target: r.parte })) },
   });
@@ -566,6 +576,7 @@ function _registrar() {
       _pintar({ arriba: true, foco: '#mano-titulo' });
     },
     'mano-camino': ({ dataset: { tipo } }) => { _pasarA(tipo); _pintar({ arriba: true, foco: '#mano-titulo' }); },
+    'mano-solo-parte': () => { _p.listo = true; cerrarModal(_overlay()); _irA('limite-por-parte', { categoria: _m.categoria }); },
     'mano-hoja': el => _abrirHoja(el.dataset.hoja, el),
     [_PONER]: el => _poner(el.dataset.campo, el.dataset.valor),
     'mano-destino': el => _poner('destinoId', el.dataset.valor),

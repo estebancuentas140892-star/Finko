@@ -37,6 +37,8 @@ import { FORMULARIOS } from './mano-tipos.js';
  * @property {string} [frecuencia]
  * @property {'persona'|'banco'|'tarjeta'} [aQuien]
  * @property {number|null} [cuota]
+ * @property {string} [cambia]     El límite que se vino a cambiar: su categoría.
+ * @property {{ categoria: string, monto: number, porque: string }|null} [sugerido] El valor con que se abrió un límite.
  * @property {string} [interes]    Como se escribió, en %.
  */
 
@@ -77,6 +79,9 @@ export const totalDelFondo = s => calcularMontoTotalFondo(s.ahorro?.fondoEmergen
 
 /** ¿Hay algo a qué abonarle, de dónde sacar o a qué sumarle? */
 export const hayDe = (tipo, s) => (tipo === 'fondo-sacar' ? totalDelFondo(s) > 0 : deCuales(tipo, s).length > 0);
+
+/** ¿Se vino a cambiar el límite que ya tiene esa categoría? */
+export const cambiaSuLimite = m => m.tipo === 'presupuesto' && Boolean(m.cambia) && m.cambia === m.categoria;
 
 /** El límite que ya tiene esa categoría entera. */
 export const limiteDe = (categoria, s) => (s.presupuestos ?? []).find(p => p.categoria === categoria && !p.soloParte) ?? null;
@@ -202,7 +207,7 @@ export function aviso(m, s, d) {
   if (m.tipo === 'deudas' && avisoTasaAlta({ tipo: m.aQuien === 'persona' ? 'deuda-personal' : 'deuda-entidad', tasa: tasaDe(m) || '' })) {
     return { clave: 'interes', titulo: 'El interés parece muy alto', texto: 'Revisa que esté bien.', botones: [] };
   }
-  const limite = m.tipo === 'presupuesto' ? limiteDe(m.categoria, s) : null;
+  const limite = m.tipo === 'presupuesto' && !cambiaSuLimite(m) ? limiteDe(m.categoria, s) : null;
   if (limite) {
     return { clave: 'limite', suave: true, guardar: 'Cambiar límite', titulo: `Ya tienes un límite de ${limite.categoria}`, texto: `Es de ${f(_n(limite.montoMensual))} al mes. Si guardas, cambia por este.`, botones: [] };
   }
@@ -317,7 +322,8 @@ export function comoQueda(m, s, d) {
     case 'presupuesto': {
       if (!m.categoria) return '';
       const { gastado, restante } = _progresoDelLimite(m, s, d);
-      return `Este mes llevas ${esc(f(gastado))}. ${restante >= 0 ? `Te quedan ${esc(f(restante))}.` : `Ya te pasaste por ${esc(f(-restante))}.`}`;
+      if (!gastado) return 'Lo verás en Inicio cuando te acerques.';
+      return restante >= 0 ? `Este mes llevas ${esc(f(gastado))}. Te quedan ${esc(f(restante))}.` : `Este mes ya llevas ${esc(f(gastado))}. Quedaría pasado.`;
     }
     case 'fondo': return `Tu fondo queda en ${esc(d.plata(totalDelFondo(s) + m.monto))}. El dinero sigue en ${cuenta ? esc(cuenta.nombre) : 'tus cuentas'}.`;
     case 'fondo-sacar': return `En tu fondo quedan ${esc(d.plata(totalDelFondo(s) - m.monto))}. El dinero sigue en tus cuentas.`;

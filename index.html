@@ -2700,6 +2700,23 @@
     </div>
   </div>
 
+  <!-- UN LÍMITE (ADR 290): cómo va, cambiarlo, quitarlo y el mes, en el teléfono: ui/recibo-limite.js. -->
+  <div class="modal-overlay modal-overlay--sheet con-mini" id="modal-limite"
+       role="dialog" aria-modal="true" aria-labelledby="limite-hoja-titulo" aria-hidden="true">
+    <div class="modal modal--sheet ini-hoja">
+      <button class="modal__close ini-hoja__cerrar" type="button" data-action="modal-close" aria-label="Cerrar">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+      <div class="ini-hoja__interior">
+        <div class="ini-hoja__cabeza">
+          <h2 class="ini-hoja__titulo" id="limite-hoja-titulo" tabindex="-1">Tu límite</h2>
+        </div>
+        <div class="ini-hoja__cuerpo" id="limite-hoja-cuerpo"></div>
+        <div class="ini-hoja__pie" id="limite-hoja-pie"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- GUARDAR UNA COPIA y RECUPERARLA (ADR 274): ui/copia.js. -->
   <div class="modal-overlay modal-overlay--sheet" id="modal-copia"
        role="dialog" aria-modal="true" aria-labelledby="copia-titulo" aria-hidden="true">

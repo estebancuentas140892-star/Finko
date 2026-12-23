@@ -165,7 +165,7 @@ export function htmlMas(filas, abierto) {
 
 /** Cómo queda y el botón. */
 export const htmlPie = (queda, texto) => `
-  ${queda ? `<p class="mano-queda" id="mano-queda">${icon(queda.startsWith('¿') ? 'agenda' : 'check-circle')}<span>${queda}</span></p>` : ''}
+  ${queda ? `<p class="mano-queda" id="mano-queda">${icon(queda.startsWith('¿') ? 'agenda' : queda.endsWith('pasado.') ? 'alert' : 'check-circle')}<span>${queda}</span></p>` : ''}
   ${boton({ texto, accion: 'mano-guardar' })}`;
 
 // ── LAS HOJAS CHICAS ─────────────────────────────────────────────

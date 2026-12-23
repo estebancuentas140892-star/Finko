@@ -487,27 +487,6 @@ test.describe('los puentes de Gastos (ORI.1d, ADR 215 D3 y D4)', () => {
     await expect(prestamo.locator('[name="persona"]')).toHaveValue('Tía Marta');
     await expect(prestamo.locator('.deuda-direccion')).toHaveText('Esta persona te debe');
   });
-
-  test('Límites sin gastos: el puente a Día a día y "Ver para qué sirve"', async ({ page }) => {
-    await sembrar(page, UNA_CUENTA);
-    await page.goto('/#presupuesto');
-    const v = page.locator('.estilo-limites--primera');
-    await expect(v.locator('a.puente')).toHaveAttribute('href', '#gast', { timeout: 10_000 });
-    await expect(v.locator('a.puente')).toContainText('Un límite se mide con lo que anotas en Gastos › Día a día');
-    await expect(v.locator('.ver-para-que')).toBeVisible();
-    await expect(v.locator('.limites-vacio__texto')).toBeVisible();
-  });
-
-  test('Límites con gastos y sin topes: Tino pequeño, solo el título y sin puente', async ({ page }) => {
-    await sembrar(page, CON_DATOS);
-    await page.goto('/#presupuesto');
-    const v = page.locator('.estilo-limites--primera');
-    await expect(v.locator('.limites-empieza')).toBeVisible({ timeout: 10_000 });
-    await expect(v.locator('a.puente')).toHaveCount(0);
-    await expect(v.locator('.limites-vacio__texto')).toHaveCount(0);
-    const tino = await v.locator('.limites-vacio__tino').boundingBox();
-    expect(tino.width).toBeLessThanOrEqual(56);
-  });
 });
 
 for (const tema of ['dark', 'light']) {
@@ -521,7 +500,7 @@ for (const tema of ['dark', 'light']) {
       test(`${lugar === 'deudas' ? 'Deudas' : 'Límites'} vacía pasa axe y 44 px`, async ({ page }) => {
         await sembrar(page, UNA_CUENTA);
         await page.goto(`/#${lugar}`);
-        await expect(page.locator(lugar === 'deudas' ? '.deu-siTeDeben' : '.puente').first()).toBeVisible({ timeout: 10_000 });
+        await expect(page.locator(lugar === 'deudas' ? '.deu-siTeDeben' : '.lim-primero').first()).toBeVisible({ timeout: 10_000 });
         await despejar(page);
         await page.waitForTimeout(250);
         const malos = [...(await violaciones(page)), ...(await page.evaluate(zonasChicas))];
@@ -727,12 +706,6 @@ test.describe('Inicio en el teléfono: una cosa por vez al llegar (ADR 271, supe
 
 test.describe('el error de saldo, las poses y el riel (ORI.1g, ADR 215 D5 a D7)', () => {
   test.use({ viewport: { width: 393, height: 873 } });
-
-  test('cada pose cuenta lo que se hace en su lugar: Límites (Deudas ya no lo lleva, ADR 283)', async ({ page }) => {
-    await sembrar(page, UNA_CUENTA);
-    await page.goto('/#presupuesto');
-    await expect(page.locator('#sec-presupuesto .limites-vacio__tino')).toHaveAttribute('data-pose', 'ataja', { timeout: 10_000 });
-  });
 
   for (const [ancho, alto, letra, pct] of [[320, 640, '20.8px', 130], [360, 740, '18.4px', 115]]) {
     test(`a ${ancho} con la letra al ${pct} %: las de Gastos caben (dos y dos si hace falta) y las de Ahorro son un riel con la activa a la vista`, async ({ page }) => {

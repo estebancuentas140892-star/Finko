@@ -71,14 +71,15 @@ export async function agregarDeuda(page, tipo = 'deuda-entidad') {
  * los del computador y los de "Agregar".
  * @param {import('@playwright/test').Page} page
  * @param {string} accion
+ * @param {Record<string, string>} [datos] Los `data-` del botón.
  */
-export async function hacer(page, accion) {
+export async function hacer(page, accion, datos = {}) {
   await page.waitForSelector('.section.active', { timeout: 10_000 });
-  await page.evaluate((a) => {
+  await page.evaluate(([a, d]) => {
     const b = document.createElement('button');
-    b.dataset.action = a;
+    Object.assign(b.dataset, { action: a }, d);
     document.body.appendChild(b);
     b.click();
     b.remove();
-  }, accion);
+  }, [accion, datos]);
 }

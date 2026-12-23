@@ -29,25 +29,6 @@ import { abrirLote } from './helpers/lote.js';
  * Inyecta un estado inicial en localStorage para saltear el onboarding.
  * Se llama en `page.addInitScript` antes de que la app cargue.
  */
-/**
- * GAS.7b (ADR 179 D2): elige un mes en la hoja Resumen, que abre el mes del
- * rótulo de la tarjeta `chip`. GAS.15d (ADR 192 D1): la hoja muestra seis
- * meses; si el mes no está, "Meses anteriores" hasta que aparezca.
- */
-async function elegirMesEnHoja(page, chip, fecha) {
-  await chip.click();
-  const hoja = page.locator('#modal-elegir-mes[data-open]');
-  await expect(hoja).toBeVisible();
-  const barra = hoja.locator(`[data-action="bloque-ir-mes"][data-anio="${fecha.getFullYear()}"][data-mes="${fecha.getMonth()}"]`);
-  const antes = hoja.locator('[data-action="bloque-resumen-ventana"][data-delta="-6"]');
-  for (let i = 0; i < 12 && (await barra.count()) === 0 && (await antes.isEnabled()); i++) await antes.click();
-  await barra.click();
-  // GAS.13e (ADR 188 D5): tocar una barra cambia de mes y el resumen sigue abierto.
-  await expect(hoja).toBeVisible();
-  await hoja.locator('[data-action="modal-close"]').click();
-  await expect(page.locator('#modal-elegir-mes[data-open]')).toHaveCount(0);
-}
-
 async function saltearOnboarding(page) {
   await sembrar(page, {
     version: 1,
@@ -3460,7 +3441,7 @@ test.describe('Bloque Gastos - el encabezado del contenedor', () => {
 
     const NOMBRES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
     const anterior = new Date(hoy.getFullYear(), hoy.getMonth() - 1, 1);
-    const deLaTarjeta = page.locator('#sec-presupuesto .hero-limites .mes-rotulo');
+    const deLaTarjeta = page.locator('#sec-presupuesto .dia-mes');
     await page.locator('#sec-gast .dia-mes').click();
     await page.locator(`#modal-dia [data-action="dia-ir-mes"][data-anio="${anterior.getFullYear()}"][data-mes="${anterior.getMonth()}"]`).click();
     await expect(page.locator('#sec-gast .dia-mes')).toContainText(NOMBRES[anterior.getMonth()]);
@@ -3472,7 +3453,8 @@ test.describe('Bloque Gastos - el encabezado del contenedor', () => {
     await expect(deLaTarjeta).toContainText(NOMBRES[anterior.getMonth()]);
 
     // Volver al mes de hoy desde la hoja de Límites.
-    await elegirMesEnHoja(page, deLaTarjeta, hoy);
+    await deLaTarjeta.click();
+    await page.locator(`#modal-limite [data-action="limite-ir-mes"][data-anio="${hoy.getFullYear()}"][data-mes="${hoy.getMonth()}"]`).click();
     await expect(deLaTarjeta).toContainText(NOMBRES[hoy.getMonth()]);
   });
 

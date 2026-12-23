@@ -36,3 +36,4 @@
 
 - 2026-12-23 MANO.1: la pantalla, desde el + (detalle en CHANGELOG).
 - 2026-12-23 MANO.1b: las secciones no repiten el +; vacías, su botón lo abre (`registrar-segun-seccion`).
+- 2026-12-23 LIM.3: el límite llega con su valor y se puede cambiar (`cambiaSuLimite()`); "Solo una parte" abre el formulario anterior ([ADR 290](../DECISIONS/290-limites-dice-cuanto-queda.md)).

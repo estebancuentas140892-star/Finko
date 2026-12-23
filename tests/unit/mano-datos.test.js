@@ -72,7 +72,7 @@ describe('comoQueda() y detalle()', () => {
     ['deudas', {}, 'En total debes $400.000.'],
     ['abono', { id: 'd' }, 'Quedas debiendo $200.000.'],
     ['abono', { id: 'd', monto: 300000 }, 'terminas de pagarla'],
-    ['presupuesto', { categoria: 'Café' }, 'Este mes llevas $0. Te quedan $100.000.'],
+    ['presupuesto', { categoria: 'Café' }, 'Lo verás en Inicio cuando te acerques.'],
     ['fondo', {}, 'Tu fondo queda en $400.000. El dinero sigue en Bancolombia.'],
     ['fondo-sacar', {}, 'En tu fondo quedan $200.000.'],
     ['metas', { monto: 600000, hasta: '2027-06-30' }, 'Guarda $100.000 al mes y en junio de 2027 la tienes.'],

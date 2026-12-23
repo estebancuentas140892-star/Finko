@@ -386,8 +386,9 @@ test.describe('hojas, teclas, ficha, búsqueda y tinta (TEL.1c, ADR 199 D11, D12
     await page.setViewportSize({ width: 430, height: 932 });
     await sembrar(page, ESTADO);
     await page.goto('/#presupuesto');
-    await page.locator('.limites-cabeza__nuevo').click({ timeout: 15_000 });
-    await page.locator('#form-presupuesto [data-categoria="Restaurantes"]').click();
+    await page.waitForSelector('#sec-presupuesto.active', { timeout: 15_000 });
+    await hacer(page, 'limite-por-parte', { categoria: 'Restaurantes' });
+    await page.locator('#form-presupuesto [data-modo="categoria"]').click();
     const tecla = page.locator('#form-presupuesto .limite-monto__teclado .kp__k').first();
     await expect(tecla).toBeVisible();
     expect(Math.round((await tecla.boundingBox()).height)).toBe(52);
