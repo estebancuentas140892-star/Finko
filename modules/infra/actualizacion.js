@@ -72,7 +72,7 @@ async function _registro(nav) {
  * y la clave de `NOVEDADES_POR_VERSION`. `null` si no hay cache (desarrollo o
  * primera carga sin terminar).
  *
- * Si conviven dos (el traspaso de `activate` dura un instante), gana el mayor.
+ * Si conviven dos (la anterior se queda guardada, ADR 294 D3), gana el mayor.
  *
  * @param {object} [cs] Inyectable en tests.
  * @returns {Promise<number|null>}

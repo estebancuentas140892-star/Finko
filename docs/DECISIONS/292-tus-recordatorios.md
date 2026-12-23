@@ -1,6 +1,6 @@
 # ADR 292 - Tus recordatorios en el Calendario (MEJ.6c)
 
-**Estado:** Aceptada y aplicada (2026-12-23, SW v1065).
+**Estado:** Aceptada y aplicada (2026-12-23, SW v1066).
 **Fecha:** 2026-12-23
 **Autores:** Esteban (pedido del 2026-12-17, punto 4: recordatorios en el calendario; plan de la Etapa 6 aprobado en el documento de la etapa). Claude Opus 5.5 (análisis e implementación).
 **Relación:** **Completa** el [237](237-recordatorios-en-el-calendario-del-telefono.md): ese lleva los pagos al calendario del teléfono; este agrega lo que no es un pago. **Respeta** el 237 D1 (llevar todos los pagos sigue solo en Ajustes), D2 (una fecha por evento, sin `RRULE`) y D5 (cómo llega el archivo). **Suma** una fuente al motor de avisos del [066](066-motor-unico-de-avisos.md) y entra en "Por resolver" del [284](284-los-avisos-viven-en-inicio.md). **Revisa** la convención "el permiso de notificaciones se pide desde Ajustes" (066 y [144](144-lo-que-finko-muestra-fuera-de-la-app.md)): ver D5.

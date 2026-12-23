@@ -1,6 +1,6 @@
 # ADR 001 - Sin build step en runtime
 
-**Estado:** Aceptada
+**Estado:** Aceptada. Desde el 2026-12-23 no rige en lo que se publica: el [ADR 294](294-los-archivos-se-juntan-al-publicar.md) junta los archivos al publicar. Escribir y correr la app sigue sin build.
 **Fecha:** 2026-05-12
 **Autores:** Esteban (producto), Claude Sonnet 4.6 (arquitectura)
 

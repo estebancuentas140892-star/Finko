@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8374/8374 (2026-12-23) |
-| Tests E2E | 1.093 pasan, 64 fallan (2026-12-23, MEJ.6c): 63 fallan igual en `main`, el otro (`escaner`) pasa solo. Vienen de antes de ASP.1: buscan pasos o textos que ya cambiaron (`ahorro-tarjeta-viva`, `captura-guiada`, `a11y-gastos`, `teclado-*`). `nube` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 8385/8386 (2026-12-23, MEJ.6c): falla solo `a11y.test.js`, el falso positivo de la axe-core 4.11 que fija `pnpm-lock.yaml` (con la 4.14 pasa) |
+| Tests E2E | 1.146 pasan, 7 fallan (2026-12-23), igual sobre `dist/`: `a11y-gastos`, `anotar` y `monedas` en dólares, `movil-mv2`. `nube`, `primer-uso` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -26,7 +26,10 @@
 ## 2. Últimas 5 tareas cerradas
 
 **Tus recordatorios en el Calendario - 2026-12-23**
-Lo que no es un pago, con hora, repetición y aviso; al teléfono con el archivo de los pagos ([ADR 292](DECISIONS/292-tus-recordatorios.md)). SW v1065.
+Lo que no es un pago, con hora, repetición y aviso; al teléfono con el archivo de los pagos ([ADR 292](DECISIONS/292-tus-recordatorios.md)). SW v1066.
+
+**Los archivos se juntan al publicar - 2026-12-23**
+Abrir baja de 3,5 a 1,1 s ([ADR 294](DECISIONS/294-los-archivos-se-juntan-al-publicar.md)). SW v1065.
 
 **Un relevo entre las dos cuentas - 2026-12-23**
 Qué hace cada una y qué se le pidió a Claude Design ([RELEVO](RELEVO.md), REL.1).
@@ -36,9 +39,6 @@ Baja solo lo que cambió, después de abrir (PERF.18). SW v1064.
 
 **El servicio por su nombre corto - 2026-12-23**
 "Win+" es Win+ Fútbol y "prime", Prime Video ([ADR 291](DECISIONS/291-el-servicio-por-su-nombre-corto.md)). SW v1063.
-
-**Límites tiene su propio color - 2026-12-23**
-Ya no usa el durazno de Día a día. SW v1062.
 
 ---
 

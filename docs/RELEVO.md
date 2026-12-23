@@ -51,13 +51,6 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 - **Fuera:** la tarjeta de crédito, el límite sugerido de Ropa y el interés "Al año", hasta que su diseño esté aprobado.
 - **Reservado:** ADR 293. Cambia el [288](DECISIONS/288-un-solo-formulario-desde-el-mas.md) D1 (el + abría lo mismo en todas partes).
 
-### Abrir más rápido: juntar los archivos al publicar
-
-- **Cuenta:** Esteban, desde el 2026-12-23. La de Linay lo probó (abrir pasó de 3,4 a 1,1 segundos) y no dejó código. Lo primero, PERF.18, ya está en la app.
-- **Va en:** midiendo cuánto tarda hoy en un Android lento simulado.
-- **Se espera:** ADR y visto bueno del usuario, porque toca la regla 1 del ADN (sin build step).
-- **Reservado:** ADR 294.
-
 ### Tus recordatorios en el Calendario (MEJ.6c)
 
 - **Cuenta:** Esteban, desde el 2026-12-18. [PR 118](https://github.com/estebancuentas140892-star/Finko/pull/118), en borrador.
