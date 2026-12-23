@@ -60,9 +60,11 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### Tus recordatorios en el Calendario (MEJ.6c)
 
-- **Cuenta:** Esteban, desde el 2026-12-18.
-- **Va en:** programado sobre el archivo de calendario del [ADR 237](DECISIONS/237-recordatorios-en-el-calendario-del-telefono.md). Faltan las pruebas en navegador y abrir el PR.
-- **Reservado:** ADR 292.
+- **Cuenta:** Esteban, desde el 2026-12-18. PR en borrador: la rama `claude/project-thread-v2gfc0`.
+- **Va en:** programado y probado en navegador sobre el archivo de calendario del [ADR 237](DECISIONS/237-recordatorios-en-el-calendario-del-telefono.md): la hoja, el Calendario, el aviso y Por resolver en Inicio (en el computador, su panel de avisos). Corren las pruebas E2E completas; después se sube el código al mismo PR.
+- **Fuera:** unir un recordatorio con un pago (los pagos ya van al teléfono desde Ajustes) y los avisos con la app cerrada (MEJ.6b).
+- **Se espera:** que Esteban lo revise y diga si se une.
+- **Reservado:** ADR 292. SW: el siguiente a `main` al unir.
 
 ### Documentos fáciles de leer (ORD.2)
 
