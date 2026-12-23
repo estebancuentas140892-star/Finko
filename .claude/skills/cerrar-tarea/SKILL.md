@@ -58,8 +58,8 @@ Cuatro ediciones siempre, dos condicionales. La única larga es la ficha de cont
 
 1. **`docs/contexto/<sección>.md`** (edición sustantiva). Actualizar el bloque de la funcionalidad tocada: `Estado actual`, `Cambios pendientes`, `Riesgos` si aparecieron, y `Verificado contra` con el commit nuevo. En `Cambios realizados` va **una línea por hito** (`YYYY-MM-DD <ID>: qué`), nunca un párrafo: el detalle vive en el CHANGELOG. Si el bloque no existía, se escribió al empezar la tarea, no ahora.
 2. **`docs/CHANGELOG.md`** (una entrada). Antes de escribir, comprobar la rotación: si el mes de la última entrada no es el mes actual, mover el mes cerrado a `docs/changelog/YYYY-MM.md` y dejar CHANGELOG.md con el mes nuevo más el índice. Formato: encabezado `### tipo(área): ID, título · fecha`, una línea de contexto con los ADR y la ficha, y viñetas. Cada viñeta trae el punto que **no** se deduce del diff.
-3. **`docs/HANDOFF.md`** (una a tres líneas). Agregar la tarea al tope de "Últimas 5 tareas cerradas", **borrar la sexta** (su detalle vive en el CHANGELOG), y actualizar el sello `Revisado:` y la tabla de métricas si alguna cifra cambió. Su cabecera imprime el contrato: nada de comandos, runbooks, arquitectura ni identidad.
-4. **`docs/BOARD.md`** (borrar). Eliminar la tarjeta cerrada. Si la tarea era una rebanada, dejar la tarjeta padre con las rebanadas que faltan y **cero narrativa de lo que ya cerró**. Si la tarea destapó trabajo nuevo, entra por la skill `triaje-tarea`, no directo.
+3. **`docs/HANDOFF.md`** (una a tres líneas). Agregar la tarea al tope de "Últimas 5 tareas cerradas", **borrar la sexta** y actualizar el sello `Revisado:` y la tabla de métricas si alguna cifra cambió. Su cabecera imprime el contrato: nada de comandos, runbooks, arquitectura ni identidad.
+4. **`docs/BOARD.md`** (borrar). Eliminar la tarjeta cerrada, y su bloque de `docs/RELEVO.md`. Si la tarea era una rebanada, dejar la tarjeta padre con las rebanadas que faltan y **cero narrativa de lo que ya cerró**. Si la tarea destapó trabajo nuevo, entra por la skill `triaje-tarea`, no directo.
 
 Condicionales:
 
@@ -68,18 +68,19 @@ Condicionales:
 
 Y si la tarea introdujo una convención nueva, `docs/ARCHITECTURE.md` o `docs/CONTRIBUTING.md` según sea técnica o de proceso.
 
-**La prueba de que la secuencia está bien hecha:** el mismo hecho no aparece narrado dos veces. Si el CHANGELOG y la ficha dicen lo mismo con otras palabras, sobra uno de los dos.
+**La prueba de que la secuencia está bien hecha:** el mismo hecho no aparece narrado dos veces. Si el CHANGELOG y la ficha dicen lo mismo, sobra uno.
 
 ---
 
 ## 5. Techos de tamaño y vigencia
 
-Antes de cerrar, verificar que ningún archivo vivo superó su techo. Superarlo no se "deja pasar": obliga a podar o a partir por eje real.
+Antes de cerrar, verificar que ningún archivo vivo superó su techo. Superarlo obliga a podar o a partir por eje real.
 
 | Archivo | Techo (KB) |
 |---|---|
 | `CLAUDE.md` | 12 |
 | `docs/HANDOFF.md` | 6 |
+| `docs/RELEVO.md` | 9 |
 | `docs/BOARD.md` | 40 |
 | `docs/BUGS.md` | 9 |
 | `docs/CHANGELOG.md` (mes corriente) | 60 (fusible: forzar rotacion, no se sube aunque el mes lo supere) |
@@ -94,7 +95,7 @@ Antes de cerrar, verificar que ningún archivo vivo superó su techo. Superarlo 
 | mes cerrado de `docs/changelog/` | 200 |
 
 ```bash
-for f in CLAUDE.md docs/HANDOFF.md docs/BOARD.md docs/BUGS.md docs/CHANGELOG.md docs/ARCHITECTURE.md docs/CONTRIBUTING.md docs/DESIGN_SYSTEM.md docs/SECURITY.md; do printf '%6s KB  %s\n' "$(( ($(wc -c < "$f") + 1023) / 1024 ))" "$f"; done
+for f in CLAUDE.md docs/HANDOFF.md docs/RELEVO.md docs/BOARD.md docs/BUGS.md docs/CHANGELOG.md docs/ARCHITECTURE.md docs/CONTRIBUTING.md docs/DESIGN_SYSTEM.md docs/SECURITY.md; do printf '%6s KB  %s\n' "$(( ($(wc -c < "$f") + 1023) / 1024 ))" "$f"; done
 ```
 
 **Vigencia:** todo documento que se toque actualiza su sello `Revisado: YYYY-MM-DD`. Los que pasen de 90 días sin cambios se verifican contra el código antes de citarlos como fuente de verdad:

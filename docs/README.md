@@ -1,6 +1,6 @@
 # Guía de la documentación de Finko
 
-> Revisado: 2026-12-16. Para personas que llegan al proyecto. Las reglas para asistentes de IA están en [`../CLAUDE.md`](../CLAUDE.md).
+> Revisado: 2026-12-23. Para personas que llegan al proyecto. Las reglas para asistentes de IA están en [`../CLAUDE.md`](../CLAUDE.md).
 
 ## Empieza aquí
 
@@ -15,6 +15,7 @@
 | Cómo está construida la app (capas, datos, eventos) | [`ARCHITECTURE.md`](ARCHITECTURE.md) |
 | En qué archivo vive una pantalla o dónde mirar ante un error | [`ARCHITECTURE.md`](ARCHITECTURE.md), sección 13 |
 | Cómo funciona una sección por dentro, sus riesgos y pendientes | [`contexto/`](contexto/README.md), una ficha por sección |
+| Qué está haciendo cada cuenta ahora y qué se le pidió a Claude Design | [`RELEVO.md`](RELEVO.md); los textos, en [`relevo/`](relevo/) |
 | Por qué se decidió algo | [`DECISIONS/`](DECISIONS/README.md), índice de los ADR |
 | Qué cambió y cuándo | [`CHANGELOG.md`](CHANGELOG.md) (mes corriente) y [`changelog/`](changelog/README.md) (meses anteriores) |
 | Qué errores conocidos hay | [`BUGS.md`](BUGS.md) |
