@@ -12,6 +12,17 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(registrar): MANO.1, el + llena todos los formularios · 2026-12-23
+
+[ADR 288](DECISIONS/288-un-solo-formulario-desde-el-mas.md), ficha [`contexto/mano.md`](contexto/mano.md). SW v1057. Solo el teléfono. Cierra DEU.4.
+
+- El + abre lo mismo en toda la app y sugiere lo de la sección. Antes abría el alta de cada una (supera el ADR 148).
+- Un formulario para gasto, ingreso, entre cuentas, pago fijo, deuda, abono, límite, fondo, reserva, meta, inversión, me deben y cuenta. Se cambia de uno a otro sin perder lo escrito.
+- Cada uno dice cómo queda antes de guardar, y al guardar dónde quedó, con "Ver" y "Deshacer".
+- Cerrar a medias guarda un borrador en `config.borrador`.
+- Se puede sacar dinero del fondo: queda como un aporte en negativo con su nota.
+- Una deuda, un abono, una meta o un préstamo contados por voz se terminan aquí, no en la hoja anterior.
+
 ### feat(inicio): INI.12, Inicio es un cartel de lo importante · 2026-12-23
 
 [ADR 287](DECISIONS/287-inicio-es-un-cartel.md), ficha [`contexto/inicio.md`](contexto/inicio.md). SW v1056. Solo el teléfono.

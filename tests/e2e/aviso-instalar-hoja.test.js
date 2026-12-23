@@ -6,6 +6,7 @@
 
 import { test, expect, devices } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
+import { hacer } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 390, height: 664 }, userAgent: devices['iPhone 13'].userAgent, hasTouch: true });
 
@@ -16,7 +17,7 @@ test('con una hoja abierta el aviso se esconde y vuelve al cerrarla', async ({ p
   const aviso = page.locator('#install-banner');
   await expect(aviso).toBeVisible();
 
-  await page.click('.nav-item--registrar');
+  await hacer(page, 'comp-elegir-tipo-nuevo');
   await expect(aviso).toBeHidden();
   await page.click('#modal-escaner [data-action="dictar-elegir-tipo"][data-tipo="deuda-entidad"]', { timeout: 5_000 });
   await page.click('#modal-escaner [data-escaner-a-mano]', { timeout: 5_000 });

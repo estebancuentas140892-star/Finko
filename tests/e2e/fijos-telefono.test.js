@@ -60,8 +60,9 @@ test('contar un pago es del botón Registrar, sin otra caja en la lista (ADR 282
   await abrir(page);
   await expect(page.locator('#sec-compromisos [data-action="fijo-anotar"]')).toHaveCount(0);
   await page.locator('.nav-item--registrar').click();
-  await expect(page.locator('#anotar-titulo')).toHaveText('¿Qué pagaste?');
-  await expect(caja(page).getByRole('button', { name: /^Leer la factura/ })).toBeVisible();
+  await expect(page.locator('#anotar-titulo')).toHaveText('¿Qué anotamos?');
+  await expect(page.locator('.mano-sugerido')).toContainText('Estás en Fijos');
+  await expect(caja(page).getByRole('button', { name: 'Foto o archivo' })).toBeVisible();
 });
 
 test('desde otra sección, Registrar también reconoce el pago fijo', async ({ page }) => {
@@ -194,7 +195,7 @@ test.describe('Contarlo', () => {
     await ctx.close();
     await abrir(page);
     await page.locator('.nav-item--registrar').click();
-    await caja(page).getByRole('button', { name: /^Leer la factura/ }).click();
+    await caja(page).getByRole('button', { name: 'Foto o archivo' }).click();
     await page.setInputFiles('#anotar-archivo', { name: 'epm.pdf', mimeType: 'application/pdf', buffer: pdf });
     await expect(page.locator('#anotar-titulo')).toHaveText('Tu pago fijo', { timeout: 20_000 });
     await expect(caja(page)).toContainText('Factura de EPM');

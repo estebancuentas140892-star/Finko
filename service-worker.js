@@ -10,7 +10,7 @@
  *     o los usuarios seguirán viendo la versión vieja.
  */
 
-const CACHE_NAME = 'finko-v1056';
+const CACHE_NAME = 'finko-v1057';
 
 // ── El lector de documentos (ADR 228 D5) ──────────────────────────────────
 // Tesseract.js, su núcleo, el idioma, pdf.js y jsQR pesan unos 4 MB (más el
@@ -65,6 +65,7 @@ const CORE_ASSETS = [
   './styles/primer-uso.css',
   './styles/ubicarse.css',
   './styles/anotar.css',
+  './styles/mano.css',
   './styles/dia.css',
   './styles/fijos.css',
   './styles/deudas.css',
@@ -172,6 +173,11 @@ const CORE_ASSETS = [
   './modules/ui/anotar-fijo.js',
   './modules/ui/anotar-tipos.js',
   './modules/ui/anotar-vista.js',
+  './modules/ui/mano.js',
+  './modules/ui/mano-tipos.js',
+  './modules/ui/mano-datos.js',
+  './modules/ui/mano-guardar.js',
+  './modules/ui/mano-vista.js',
   './modules/ui/anotar.js',
   './modules/ui/formulario-sabido.js',
   './modules/ui/voz.js',

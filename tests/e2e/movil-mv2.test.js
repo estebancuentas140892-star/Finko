@@ -42,7 +42,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
-import { abrirFichaDeLaDeuda } from './helpers/registrar.js';
+import { abrirFichaDeLaDeuda, hacer } from './helpers/registrar.js';
 
 /**
  * GAS.5c (ADR 162 D1): tras la categoría va "¿En qué fue?". Elige "Otra
@@ -268,7 +268,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(1);
   });
 
-  test('el botón central abre el gasto por etapas y cada paso tiene su botón a la vista (ADR 148, 142 D4)', async ({ page }) => {
+  test('el gasto por etapas: cada paso tiene su botón a la vista (ADR 142 D4)', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 });
     await seedConGastos(page);
     await page.goto('/#gast');
@@ -277,8 +277,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect(page.locator('#sec-gast > .section__header')).toBeHidden();
     // GAS.4a (ADR 157 D1): el bloque ya no trae "+ Gasto"; registra el central.
     await expect(page.locator('#sec-gast .bloque-gastos__primario')).toHaveCount(0);
-    await page.click('.nav-item--registrar');
-    await page.click('[data-escaner-a-mano]');
+    await hacer(page, 'nuevo-gasto');
     await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(1);
 
     // Monto con el teclado de Finko: "Continuar" y el teclado a la vista.
@@ -311,8 +310,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await seedConGastos(page);
     await page.goto('/#gast');
     await page.waitForSelector('#sec-gast.active', { timeout: 10_000 });
-    await page.click('.nav-item--registrar');
-    await page.click('[data-escaner-a-mano]');
+    await hacer(page, 'nuevo-gasto');
     await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(1);
 
     // El monto no abre el teclado del sistema: la nota sí, en su mini-hoja.
@@ -377,7 +375,6 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     const crear = propio.locator(':scope > .btn-primary');
     await expect(crear).toHaveAttribute('aria-label', 'Nueva meta de ahorro');
     await expect(crear).toBeHidden();
-    await expect(page.locator('.nav-item--registrar')).toHaveAttribute('aria-label', 'Nueva meta de ahorro');
     const caja = async (l) => l.boundingBox();
     const [h, t, o] = await Promise.all([hd, hd.locator('.bloque-ahorro__titulo'), hd.locator('.bloque-ahorro__ojo')].map(caja));
     // Una sola fila: el ojo a la altura del nombre y el encabezado no pasa de 60px.
@@ -924,8 +921,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
       ],
     }));
     await page.goto('/#gast');
-    await page.locator('.nav-item--registrar').click();
-    await page.click('[data-escaner-a-mano]');
+    await hacer(page, 'nuevo-gasto');
     const form = page.locator('#form-gasto');
     await expect(form.locator('.pmonto__q')).toHaveText('¿Cuánto gastaste?', { timeout: 10_000 });
     expect(await form.locator('.pmonto__q').evaluate(el => getComputedStyle(el).textTransform)).toBe('none');
@@ -1377,7 +1373,6 @@ test.describe('MV2.30 - Inversión en el teléfono (ADR 133 D6)', () => {
     await expect(page.locator('.inv-etapa__tag')).toHaveText('Aprendiendo');
     // GAS.4a (ADR 157 D2): el primario del encabezado se oculta y el central lo dispara.
     await expect(page.locator('#sec-inversion .section__header [data-action="inversion-nueva"]')).toBeAttached();
-    await expect(page.locator('.nav-item--registrar')).toHaveAttribute('aria-label', 'Nueva inversión');
 
     await page.locator('.inv-fila[data-id="v1"] .list-item__detalle').click();
     const hoja = page.locator('#modal-detalle-fila');

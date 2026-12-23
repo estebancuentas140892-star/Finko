@@ -6,6 +6,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
+import { hacer } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -25,8 +26,7 @@ const DOS = [1, 2].map(i => ({
 }));
 
 async function registrarRestaurante(page, monto = ['3', '0', '000']) {
-  await page.click('.nav-item--registrar');
-  await page.click('[data-escaner-a-mano]');
+  await hacer(page, 'nuevo-gasto');
   const form = page.locator('#modal-gasto[data-open] #form-gasto');
   for (const t of monto) await form.locator(`[data-tecla="${t}"]`).click();
   await form.locator('[data-gasto-seguir="monto"]').click();

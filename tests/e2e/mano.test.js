@@ -1,0 +1,159 @@
+/**
+ * mano.test.js - "Llenar a mano" desde el + (ADR 288), en el teléfono: un
+ * solo formulario para todo, que se cambia de tipo sin perder lo escrito.
+ */
+
+import { test, expect } from '@playwright/test';
+import { sembrar, estadoBase } from './helpers/estado.js';
+
+test.use({ viewport: { width: 390, height: 844 } });
+
+const cta = (id, nombre, banco, saldo) => ({ id, nombre, banco, tipo: 'Ahorros', saldo, activa: true });
+const BASE = {
+  cuentas: [cta('a', 'Bancolombia', 'Bancolombia', 1000000), cta('b', 'Nequi', 'Nequi', 200000)],
+  compromisos: [{ id: 'd', tipo: 'deuda-entidad', descripcion: 'Davivienda', categoria: 'Libre inversión', saldoTotal: 900000, cuotaMensual: 150000, tasa: 0, diaPago: 18, frecuencia: 'Mensual', activo: true, fechaCreacion: '2026-10-01' }],
+};
+const datos = page => page.evaluate(() => JSON.parse(localStorage.getItem('fk_v1')));
+
+async function abrir(page, { lugar = 'dash', ...extra } = {}) {
+  await page.clock.setFixedTime(new Date('2026-12-22T10:00:00'));
+  await sembrar(page, estadoBase({ ...BASE, ...extra }));
+  await page.goto(`/#${lugar}`);
+  await page.waitForSelector('.section.active');
+  await page.click('.nav-item--registrar');
+  await expect(page.locator('#modal-anotar[data-open]')).toHaveCount(1);
+}
+const elegir = (page, tipo) => page.click(`#modal-anotar [data-action="mano-abrir"][data-tipo="${tipo}"]`);
+const cambiarA = async (page, tipo) => { await page.click('#mano-cambiar'); await page.click(`[data-action="mano-tipo"][data-tipo="${tipo}"]`); };
+const guardar = page => page.click('#mano-pie [data-action="mano-guardar"]');
+
+test('un gasto: el valor, el nombre y listo', async ({ page }) => {
+  await abrir(page);
+  await elegir(page, 'gasto');
+  await page.fill('#mano-monto', '22000');
+  await page.fill('#mano-nombre', 'Almuerzo');
+  await expect(page.locator('#mano-queda')).toContainText('te quedan');
+  await guardar(page);
+  await expect(page.locator('.modal-overlay[data-open]')).toHaveCount(0);
+  await expect(page.getByText('Quedó en Día a día')).toBeVisible();
+  await expect.poll(async () => (await datos(page)).gastos.map(g => [g.monto, g.nota])).toEqual([[22000, 'Almuerzo']]);
+  await page.getByRole('button', { name: 'Deshacer' }).click();
+  await expect.poll(async () => (await datos(page)).gastos.length).toBe(0);
+});
+
+test('sin valor no guarda: dice qué falta al lado del campo', async ({ page }) => {
+  await abrir(page);
+  await elegir(page, 'gasto');
+  await guardar(page);
+  await expect(page.locator('#mano-error-monto')).toHaveText('Escribe cuánto fue.');
+  await expect(page.locator('#mano-monto')).toBeFocused();
+  await page.fill('#mano-monto', '5000');
+  await expect(page.locator('.mano-error')).toHaveCount(0);
+});
+
+test('al cambiar de tipo queda lo que ya se llenó', async ({ page }) => {
+  await abrir(page);
+  await elegir(page, 'gasto');
+  await page.fill('#mano-monto', '55000');
+  await page.fill('#mano-nombre', 'Plan del celular');
+  await cambiarA(page, 'fijos');
+  await expect(page.locator('#mano-titulo')).toHaveText('Pago fijo');
+  await expect(page.locator('#mano-monto')).toHaveValue('55.000');
+  await expect(page.locator('#mano-nombre')).toHaveValue('Plan del celular');
+  await guardar(page);
+  await expect.poll(async () => (await datos(page)).compromisos.filter(c => c.tipo === 'fijo').map(c => [c.descripcion, c.monto])).toEqual([['Plan del celular', 55000]]);
+});
+
+test('un abono: se elige cuál y se ofrece su cuota', async ({ page }) => {
+  await abrir(page);
+  await elegir(page, 'deudas');
+  await page.click('[data-action="mano-camino"][data-tipo="abono"]');
+  await expect(page.locator('.mano-opcion[aria-pressed="true"]')).toContainText('Davivienda');
+  await page.fill('#mano-monto', '100000');
+  await expect(page.locator('#mano-queda')).toHaveText('Quedas debiendo $800.000.');
+  await guardar(page);
+  await expect.poll(async () => (await datos(page)).compromisos[0].saldoTotal).toBe(800000);
+});
+
+test('lo que no alcanza se corrige con un toque', async ({ page }) => {
+  await abrir(page, { gastos: [{ id: 'g', monto: 1000, categoria: 'Otros', nota: 'X', fecha: '2026-12-20', cuentaId: 'b' }] });
+  await elegir(page, 'gasto');
+  await page.click('#mano-form [data-hoja="cuenta"]');
+  await page.click('#mano-mini [data-valor="b"]');
+  await page.fill('#mano-monto', '500000');
+  await expect(page.locator('.mano-aviso')).toContainText('Te faltan $300.000');
+  await page.click('.mano-aviso [data-valor="a"]');
+  await expect(page.locator('.mano-aviso')).toHaveCount(0);
+  await expect(page.locator('#mano-queda')).toHaveText('En Bancolombia te quedan $500.000.');
+});
+
+test('al cerrar a medias, el + ofrece seguir', async ({ page }) => {
+  await abrir(page);
+  await elegir(page, 'gasto');
+  await page.fill('#mano-monto', '100000');
+  await page.fill('#mano-nombre', 'Droguería');
+  await page.click('#modal-mano [data-action="modal-close"]');
+  await expect(page.getByText('Guardamos lo que llevabas')).toBeVisible();
+  await expect.poll(async () => (await datos(page)).config.borrador?.nombre).toBe('Droguería');
+  await page.click('.nav-item--registrar');
+  await page.click('[data-action="mano-seguir-borrador"]');
+  await expect(page.locator('#mano-nombre')).toHaveValue('Droguería');
+  await guardar(page);
+  await expect.poll(async () => [(await datos(page)).gastos.length, (await datos(page)).config.borrador]).toEqual([1, undefined]);
+});
+
+test('de la frase a mano, con lo que Finko entendió', async ({ page }) => {
+  await abrir(page);
+  await page.fill('#anotar-texto', 'Quiero juntar 4 millones para un viaje');
+  await page.click('#anotar-caja-pie [data-action="anotar-formulario"]');
+  await expect(page.locator('#mano-titulo')).toHaveText('Meta');
+  await expect(page.locator('#mano-monto')).toHaveValue('4.000.000');
+  await page.click('#mano-form [data-hoja="mes"]');
+  await page.click('[data-action="mano-mes"][data-valor="2027-06"]');
+  await expect(page.locator('#mano-queda')).toContainText('en junio de 2027 la tienes');
+  await guardar(page);
+  await expect.poll(async () => (await datos(page)).metas.map(m => [m.montoObjetivo, m.fechaLimite])).toEqual([[4000000, '2027-06-30']]);
+});
+
+test('una cuenta que falta se agrega sin perder lo que se llenaba', async ({ page }) => {
+  await abrir(page);
+  await elegir(page, 'ingreso');
+  await page.fill('#mano-monto', '80000');
+  await page.click('#mano-form [data-hoja="cuenta"]');
+  await page.click('[data-action="mano-agregar-cuenta"]');
+  await page.fill('#mano-monto', '0');
+  await page.fill('#mano-nombre', 'Daviplata');
+  await guardar(page);
+  await expect(page.locator('#mano-titulo')).toHaveText('Ingreso');
+  await expect(page.locator('#mano-monto')).toHaveValue('80.000');
+  await expect(page.locator('#mano-queda')).toHaveText('Daviplata sube a $80.000.');
+});
+
+test('entre cuentas: se elige, se voltea y se guarda', async ({ page }) => {
+  await abrir(page);
+  await elegir(page, 'transferir');
+  await page.fill('#mano-monto', '50000');
+  const antes = await page.locator('.mano-lado b').allTextContents();
+  await page.click('[data-action="mano-voltear"]');
+  expect(await page.locator('.mano-lado b').allTextContents()).toEqual(antes.reverse());
+  await guardar(page);
+  await expect.poll(async () => (await datos(page)).transferencias?.length).toBe(1);
+});
+
+for (const ancho of [320, 390, 430]) {
+  test(`a ${ancho}px todo cabe en los 12 formularios`, async ({ page }) => {
+    await page.setViewportSize({ width: ancho, height: 780 });
+    await abrir(page, { config: { nivel: 'avanzado', semanaVista: '2099-01-01' } });
+    await page.click('#modal-anotar [data-action="mano-abrir"][data-tipo=""]');
+    const tipos = await page.locator('[data-action="mano-tipo"]').evaluateAll(l => l.map(b => b.dataset.tipo));
+    expect(tipos).toHaveLength(12);
+    for (const tipo of tipos) {
+      await page.click(`[data-action="mano-tipo"][data-tipo="${tipo}"]`);
+      if (await page.locator('[data-action="mano-camino"]').count()) await page.locator('[data-action="mano-camino"]').first().click();
+      await page.fill('#mano-monto', '123456789');
+      const seSale = await page.evaluate(() => [...document.querySelectorAll('#modal-mano :is(button, input, textarea, p)')].filter(e => e.checkVisibility() && (e.getBoundingClientRect().right > window.innerWidth + 0.5 || e.getBoundingClientRect().left < -0.5)).map(e => e.id || e.className));
+      expect(seSale, tipo).toEqual([]);
+      await page.click('#mano-cambiar');
+    }
+  });
+}

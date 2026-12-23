@@ -14,7 +14,7 @@ import { textoEnMoneda } from '../infra/monedas.js';
 import { parte } from '../infra/partes.js';
 import { iconoDelServicio } from '../infra/servicios-publicos.js';
 import { diaCorto, esc, f, formateadorFecha } from '../infra/utils.js';
-import { DONDE_VA, OTROS, OTROS_AL_EMPEZAR, TIPOS, cadaCuanto } from './anotar-tipos.js';
+import { DONDE_VA, TIPOS, cadaCuanto } from './anotar-tipos.js';
 
 // ── LAS PALABRAS ─────────────────────────────────────────────────
 
@@ -85,11 +85,16 @@ export const htmlCadaMes = ({ elegido, frase }) => `
 
 // ── LA CAJA ──────────────────────────────────────────────────────
 
-/** Los botones de abajo de la caja, según haya texto o no. */
-export function htmlBotonesDeLaCaja({ texto, voz }) {
+const _forma = (accion, icono, texto, extra = '') => `<button type="button" class="ano-forma${extra}" data-action="${accion}"${accion === 'anotar-hoja' ? ' data-hoja="archivo" aria-haspopup="dialog"' : ''}>${icon(icono)}<span>${texto}</span></button>`;
+
+/**
+ * Con texto, corregirlo; vacía, las otras formas de contarlo.
+ * @param {{ texto: boolean, voz: boolean, mano: boolean }} d `mano`: lo escrito se puede pasar a su formulario.
+ */
+export function htmlBotonesDeLaCaja({ texto, voz, mano }) {
   return texto
-    ? `<button type="button" class="ano-caja__boton" data-action="anotar-borrar">Borrar</button>${voz ? `<button type="button" class="ano-caja__micro" data-action="anotar-hablar" aria-label="Hablar">${icon('micro')}</button>` : ''}`
-    : `<button type="button" class="ano-caja__boton" data-action="anotar-pegar">${icon('nota')}<span>Pegar mensaje del banco</span></button>`;
+    ? `<button type="button" class="ano-caja__boton" data-action="anotar-borrar">Borrar</button>${mano ? '<button type="button" class="ano-caja__boton" data-action="anotar-formulario">Llenar a mano</button>' : ''}${voz ? `<button type="button" class="ano-caja__micro" data-action="anotar-hablar" aria-label="Hablar">${icon('micro')}</button>` : ''}`
+    : `<div class="ano-formas">${voz ? _forma('anotar-hablar', 'micro', 'Hablar', ' ano-forma--principal') : ''}${_forma('anotar-hoja', 'camara', 'Foto o archivo')}${_forma('anotar-pegar', 'nota', 'Pegar mensaje')}</div>`;
 }
 
 /** El mensaje pegado, en lugar de la caja. */
@@ -119,13 +124,8 @@ export function htmlOido(texto) {
 
 // ── AL ABRIR ─────────────────────────────────────────────────────
 
-const _teja = (tipo, titulo, texto) => `
-  <button type="button" class="ano-teja" data-action="anotar-elegir" data-tipo="${tipo}" data-parte="${TIPOS[tipo].parte}">
-    ${_icono(tipo)}<b>${titulo}</b><span>${texto}</span>
-  </button>`;
-
-const _seguido = lista => lista.map(g => `
-  <li><button type="button" class="ano-seguido" data-action="anotar-seguido" data-id="${esc(g.id)}">
+const _seguido = (lista, accion) => lista.map(g => `
+  <li><button type="button" class="ano-seguido" data-action="${accion}" data-id="${esc(g.id)}">
     ${g.logo}<span class="ano-seguido__nombre">${esc(g.nombre)}</span><b>${esc(f(g.monto))}</b>
   </button></li>`).join('');
 
@@ -136,41 +136,14 @@ export function logoDelGasto(g, nombre, personalizadas) {
 }
 
 /** Los gastos que se repiten, listos para un toque. */
-export const htmlSeguido = (titulo, lista, partida) => (lista.length ? `
+export const htmlSeguido = (titulo, lista, partida, accion = 'anotar-seguido') => (lista.length ? `
   <section data-parte="${partida}">
     <h3 class="ano-titulo">${titulo}</h3>
-    <ul class="ano-lista" role="list">${_seguido(lista)}</ul>
+    <ul class="ano-lista" role="list">${_seguido(lista, accion)}</ul>
   </section>` : '');
 
-const _chip = ({ accion, datos, tipo, texto }) =>
-  `<button type="button" class="ficha-parte" data-action="${accion}" data-parte="${TIPOS[tipo].parte}"${Object.entries(datos).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('')}>${_icono(tipo)}<span>${texto}</span></button>`;
-
-/**
- * "¿Qué anotamos?" sin nada escrito.
- * @param {{ primera: boolean, seguido: object[], pocos: boolean, abono: boolean, aporte: boolean, ofrece: (tipo: string) => boolean }} d
- */
-export function htmlElegir({ primera, seguido, pocos, abono, aporte, ofrece }) {
-  const otros = OTROS.slice(0, pocos ? OTROS_AL_EMPEZAR : OTROS.length).filter(ofrece);
-  return `
-    ${primera ? `<p class="ano-pista">${icon('lightbulb')}<span>Cuéntale a Finko qué pasó. Él llena los datos y tú corriges si hace falta.</span></p>` : ''}
-    <h3 class="ano-titulo">O elige qué es</h3>
-    <div class="ano-tejas">
-      ${_teja('gasto', 'Un gasto', 'Algo que pagaste')}
-      ${_teja('ingreso', 'Un ingreso', 'Dinero que te llegó')}
-    </div>
-    <button type="button" class="ano-factura" data-action="anotar-hoja" data-hoja="archivo" data-parte="gast" aria-haspopup="dialog">
-      <span class="ano-factura__icono" aria-hidden="true">${icon('camara')}</span>
-      <span class="ano-factura__textos"><b>Una factura</b><span>Tómale una foto y Finko la llena</span></span>
-      ${icon('chevron-right')}
-    </button>
-    ${htmlSeguido('Lo que más anotas', seguido, 'gast')}
-    <h3 class="ano-titulo">También puedes contarle</h3>
-    <div class="ano-otros">
-      ${otros.map(t => _chip({ accion: 'anotar-elegir', datos: { tipo: t }, tipo: t, texto: TIPOS[t].elegir })).join('')}
-      ${abono ? _chip({ accion: 'anotar-destino', datos: { picker: 'abono' }, tipo: 'deudas', texto: 'Un abono a tu deuda' }) : ''}
-      ${aporte ? _chip({ accion: 'anotar-destino', datos: { picker: 'aporte' }, tipo: 'metas', texto: 'Dinero para lo que ahorras' }) : ''}
-    </div>`;
-}
+/** Lo primero que ve quien no ha anotado nada. */
+export const htmlPista = () => `<p class="ano-pista">${icon('lightbulb')}<span>Cuéntale a Finko qué pasó. Él llena los datos y tú corriges si hace falta.</span></p>`;
 
 // ── LA TARJETA DEL RESULTADO ─────────────────────────────────────
 
@@ -429,7 +402,7 @@ const _soloDia = iso => formateadorFecha('es-CO', { day: 'numeric', month: 'long
 
 // ── LAS HOJAS CHICAS ─────────────────────────────────────────────
 
-const _opcion = ({ accion = 'anotar-poner', campo, valor, html, sub = '', elegida = false }) => `
+export const opcion = ({ accion = 'anotar-poner', campo, valor, html, sub = '', elegida = false }) => `
   <li><button type="button" class="ano-opcion" data-action="${accion}" data-campo="${campo}" data-valor="${esc(valor)}" aria-pressed="${elegida}">
     ${html}${sub ? `<span class="ano-opcion__sub">${sub}</span>` : ''}${elegida ? icon('check') : ''}
   </button></li>`;
@@ -442,16 +415,16 @@ export const htmlHojaParte = elegido => `
 export function htmlHojaCuenta({ cuentas, tarjetas, elegida, ocultos, otra, accion, porFuera = false }) {
   return `
   <ul class="ano-opciones" role="list">
-    ${cuentas.map(c => _opcion({ accion, campo: 'cuentaId', valor: c.id, elegida: c.id === elegida, html: `${bancoAvatar(c.banco, c.icono)}<b>${esc(c.nombre)}</b>`, sub: ocultos ? '' : `Tienes ${esc(f(c.saldo ?? 0))}` })).join('')}
-    ${tarjetas.map(t => _opcion({ accion, campo: 'cuentaId', valor: TARJETA_PREFIJO + t.id, elegida: TARJETA_PREFIJO + t.id === elegida, html: `<span class="ano-logo" aria-hidden="true">${icon('deudas')}</span><b>${esc(t.descripcion || 'Tarjeta')}</b>`, sub: 'Tarjeta de crédito' })).join('')}
+    ${cuentas.map(c => opcion({ accion, campo: 'cuentaId', valor: c.id, elegida: c.id === elegida, html: `${bancoAvatar(c.banco, c.icono)}<b>${esc(c.nombre)}</b>`, sub: ocultos ? '' : `Tienes ${esc(f(c.saldo ?? 0))}` })).join('')}
+    ${tarjetas.map(t => opcion({ accion, campo: 'cuentaId', valor: TARJETA_PREFIJO + t.id, elegida: TARJETA_PREFIJO + t.id === elegida, html: `<span class="ano-logo" aria-hidden="true">${icon('deudas')}</span><b>${esc(t.descripcion || 'Tarjeta')}</b>`, sub: 'Tarjeta de crédito' })).join('')}
     ${otra ? `<li><button type="button" class="ano-opcion" data-action="${otra}"><span class="ano-logo" aria-hidden="true">${icon('plus')}</span><b>Agregar otra cuenta</b></button></li>` : ''}
-    ${porFuera ? _opcion({ accion, campo: 'cuentaId', valor: '', elegida: elegida === '', html: `<span class="ano-logo" aria-hidden="true">${icon('cuentas')}</span><b>Una que no está en Finko</b>`, sub: 'Tus cuentas no cambian' }) : ''}
+    ${porFuera ? opcion({ accion, campo: 'cuentaId', valor: '', elegida: elegida === '', html: `<span class="ano-logo" aria-hidden="true">${icon('cuentas')}</span><b>Una que no está en Finko</b>`, sub: 'Tus cuentas no cambian' }) : ''}
   </ul>`;
 }
 
 /** Dónde llegó el dinero cuando la cuenta todavía no está en Finko. */
-export const htmlHojaBancos = () => `
-  <ul class="ano-opciones" role="list">${BANCOS_CO.filter(b => b.id !== 'Otro').map(b => _opcion({ campo: 'bancoNuevo', valor: b.id, html: `${bancoAvatar(b.id)}<b>${esc(b.id)}</b>` })).join('')}</ul>`;
+export const htmlHojaBancos = ({ accion, campo = 'bancoNuevo', elegido = '', otro = false } = {}) => `
+  <ul class="ano-opciones" role="list">${BANCOS_CO.filter(b => otro || b.id !== 'Otro').map(b => opcion({ accion, campo, valor: b.id, elegida: b.id === elegido, html: `${bancoAvatar(b.id)}<b>${esc(b.id)}</b>` })).join('')}</ul>`;
 
 export const htmlHojaFecha = ({ fecha, hoyISO, ayerISO, calendario, accion = 'anotar-poner' }) => `
   <div class="ano-dias">
@@ -466,10 +439,10 @@ export const htmlHojaCategoria = ({ categorias, elegida, accion = 'anotar-poner'
     <button type="button" class="ano-categoria" data-action="${accion}" data-campo="categoria" data-valor="${esc(c.nombre)}" aria-pressed="${c.nombre === elegida}">${iconoCategoria(c.icono)}<span>${esc(c.nombre)}</span></button>`).join('')}
   </div>`;
 
-export function htmlHojaRepite({ elegida, frecuencia }) {
+export function htmlHojaRepite({ elegida, frecuencia, accion }) {
   const opciones = [['', 'Solo esta vez', ''], ['Mensual', 'Cada mes', ''], ['Quincenal', 'Cada quincena', 'El 15 y el último día del mes']];
   if (frecuencia && !opciones.some(([v]) => v === frecuencia)) opciones.push([frecuencia, cadaCuanto(frecuencia), '']);
-  return `<ul class="ano-opciones" role="list">${opciones.map(([valor, texto, sub]) => _opcion({ campo: 'frecuencia', valor, elegida: valor === elegida, html: `<b>${esc(texto)}</b>`, sub })).join('')}</ul>`;
+  return `<ul class="ano-opciones" role="list">${opciones.map(([valor, texto, sub]) => opcion({ accion, campo: 'frecuencia', valor, elegida: valor === elegida, html: `<b>${esc(texto)}</b>`, sub })).join('')}</ul>`;
 }
 
 export const htmlHojaCuotas = (elegida, accion = 'anotar-poner') => `

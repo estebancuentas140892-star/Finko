@@ -1,6 +1,6 @@
 # Ficha de contexto: "¿Qué anotamos?" (Registrar en el teléfono)
 
-> Revisado: 2026-12-22.
+> Revisado: 2026-12-23.
 
 > La pantalla única para anotar en el celular ([ADR 275](../DECISIONS/275-una-sola-pantalla-para-anotar.md)).
 >
@@ -18,7 +18,7 @@
 | La pantalla | `modules/ui/anotar.js` | estado `_e` (texto, tipo elegido, correcciones, archivo leído), `_pantalla*` decide qué se ve y `_guardar*` guarda |
 | Lo que se pinta | `modules/ui/anotar-vista.js`, `styles/anotar.css` | la capa es `captura`, para ganarle a la mini-hoja |
 | Qué propone y qué revisa | `modules/ui/anotar-datos.js` | puro: lo repetido, la cuenta de siempre, no alcanza, ya anotado, límite |
-| Las clases de cosas | `modules/ui/anotar-tipos.js` | título, ejemplos y a qué formulario pasa cada una |
+| Las clases de cosas | `modules/ui/anotar-tipos.js` | título y ejemplos; lo que no se guarda aquí se termina en [`mano.md`](mano.md) |
 | Entender | `modules/dominio/documentos/entender.js` | puro: frase a lista de anotaciones, sobre `dictado.js` y `apartado.js` |
 | Pagos fijos | `modules/ui/anotar-fijo.js`, `documentos/pago-dicho.js` | pagar uno que existe o crear uno ([`fijos-telefono.md`](fijos-telefono.md)) |
 | ¿Lo pagas cada mes? | `modules/infra/suele-ser-fijo.js` | puro: qué nombres suenan a fijo. La respuesta vive en `_e.cadaMes` y `_e.antes` guarda cómo volver |
@@ -29,7 +29,7 @@
 
 **Reglas de uso**
 
-- En el teléfono ninguna sección lleva su propia caja de voz o foto: el botón central abre esta pantalla con el tipo de la sección ([ADR 282](../DECISIONS/282-registrar-es-la-puerta-para-contar.md)).
+- En el teléfono ninguna sección lleva su propia caja de voz o foto: el botón central abre esta pantalla y sugiere lo de la sección ([ADR 282](../DECISIONS/282-registrar-es-la-puerta-para-contar.md) y [288](../DECISIONS/288-un-solo-formulario-desde-el-mas.md)).
 - Guardar pasa siempre por la función del dominio (`anotarGastos`, `anotarIngreso`, `anotarPagoPersonal`, `anotarDelExtracto`): devuelven `deshacer`.
 - Lo corregido a mano se guarda aparte de lo leído: seguir escribiendo no borra una corrección.
 - `bancoNuevo` en un gasto solo avisa; en un ingreso crea la cuenta al guardar.
@@ -38,9 +38,8 @@
 
 - Un valor en otra moneda llega con `monto: null`, `moneda` y `montoOriginal`: nunca pasar `montoOriginal` como pesos. `_enPesos()` lo calcula en `a.enMoneda`; antes de copiar `a` al estado, `_sinEstimado()`, o el estimado pasa por lo que cobraron.
 - `_pintar()` reemplaza el HTML. Repintar en un `change` se come el toque que sacó a la persona del campo: por eso el valor espera `ESPERA_TOQUE`.
-- Los tests que abren el formulario del gasto en el teléfono pasan por "Ver todos los datos" o "Llenar el formulario" (`data-escaner-a-mano`).
 - En iPhone la voz puede fallar con la app instalada: queda escribir, y el micrófono del teclado.
 
 **Cambios pendientes**: un ingreso y una compra a cuotas en otra moneda (hoy piden los pesos); repartir una factura en varias categorías; probar voz y cámara en un iPhone y un Android reales.
 
-**Cambios realizados**: 2026-12-22 REG.2: la pantalla (detalle en CHANGELOG). 2026-12-22 FIJ.3: "¿Lo pagas cada mes?". 2026-12-22 MON.3: otra moneda.
+**Cambios realizados**: 2026-12-22 REG.2: la pantalla (detalle en CHANGELOG). 2026-12-22 FIJ.3: "¿Lo pagas cada mes?". 2026-12-22 MON.3: otra moneda. 2026-12-23 MANO.1: "Llenar a mano" en lugar de las tejas.

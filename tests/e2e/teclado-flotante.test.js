@@ -10,6 +10,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
+import { hacer } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
@@ -80,8 +81,7 @@ test.describe('ADR 251 - el teclado de Finko en los montos sueltos', () => {
     await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
     await page.goto('/#gast');
     await page.waitForSelector('#sec-gast.active', { timeout: 10_000 });
-    await page.tap('.nav-item--registrar');
-    await page.tap('#modal-anotar [data-escaner-a-mano]');
+    await hacer(page, 'nuevo-gasto');
     await page.locator('#modal-gasto [data-tecla="2"]:visible').first().tap();
     await expect(page.locator('#modal-gasto [name="monto"]')).toHaveValue('2');
     await expect(page.locator('.bandeja--flotante')).toHaveCount(0);

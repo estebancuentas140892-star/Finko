@@ -381,7 +381,7 @@ const _TIPO_DE = { 'gasto': 'gasto', 'ingreso': 'ingreso', 'ingreso-fijo': 'ingr
 
 /**
  * @param {{ texto: string, hoy: string, cuentas?: Cuenta[], tarjetas?: object[], fijos?: object[],
- *   deudas?: object[], personales?: object[], tipo?: string, firme?: boolean,
+ *   deudas?: object[], personales?: object[], tipo?: string, firme?: boolean, enFijos?: boolean,
  *   cuentaDeSiempre?: (categoria: string|null) => string|null,
  *   categoriaDelLugar?: (lugar: string) => string|null,
  *   categoriaDeSiempre?: (nombre: string|null) => string|null }} d
@@ -389,6 +389,7 @@ const _TIPO_DE = { 'gasto': 'gasto', 'ingreso': 'ingreso', 'ingreso-fijo': 'ingr
  *   `cuentaDeSiempre`: la cuenta con que se paga casi siempre esa categoría.
  *   `firme`: lo eligió después de ver lo que Finko entendió. Si no, "Pagué el
  *   arriendo" es su pago fijo aunque se haya empezado por un gasto.
+ *   `enFijos`: se está contando desde Fijos: un pago que no tiene fijo es uno por crear.
  *   `fijos`: todos los que se pueden pagar; `pendiente: false`, los que no
  *   tienen nada por pagar este mes.
  * @returns {{ pregunta: string|null, lista: Anotacion[] }}
@@ -450,7 +451,7 @@ function _enPesos(texto, d) {
     destino = destino === 'fijos' ? 'ingreso-fijo' : 'ingreso';
   }
   if (!tipo && quien && /\bme (?:pago|abono|devolvio|dio|consigno|transfirio)\b/.test(normal(texto))) destino = 'ingreso';
-  const pago = _pagoOFijoNuevo(texto, { tipo: tipo === 'gasto' && !d.firme ? '' : tipo, destino, dicePago, analisis, monto, fijos: posibles });
+  const pago = _pagoOFijoNuevo(texto, { tipo: tipo === 'gasto' && !d.firme ? '' : tipo, destino, dicePago, analisis, monto, fijos: posibles, enFijos: d.enFijos });
   destino = pago?.tipo ?? destino;
   const base = { tipo: destino, texto, monto, fecha: interp.fecha?.valor ?? hoy, fechaDicha: Boolean(interp.fecha) };
 
@@ -510,13 +511,13 @@ function _enPesos(texto, d) {
  * es ninguno de los dos.
  * @returns {{ tipo: 'pago-fijo'|'fijos', fijoId?: string|null, cuales?: string[] }|null}
  */
-function _pagoOFijoNuevo(texto, { tipo, destino, dicePago, analisis, monto, fijos }) {
+function _pagoOFijoNuevo(texto, { tipo, destino, dicePago, analisis, monto, fijos, enFijos = false }) {
   const pago = pagoDicho({ texto, monto, marca: analisis.fijo.marca, categoria: analisis.fijo.categoria, fijoId: analisis.fijoId }, fijos);
   if (tipo === 'fijos') return pago.fijoId && dicePago ? { tipo: 'pago-fijo', ...pago } : null;
   // "Internet, 120 mil cada 6", dicho donde se paga: es uno nuevo.
   if (tipo === 'pago-fijo') return !pago.fijoId && !dicePago && (frecuenciaDicha(texto) || diaDicho(texto)) ? { tipo: 'fijos' } : { tipo, ...pago };
   if (destino === 'pago-fijo') return { tipo: destino, ...pago };
-  return !tipo && dicePago && ['gasto', 'fijos'].includes(destino) && (pago.fijoId || pago.cuales.length) ? { tipo: 'pago-fijo', ...pago } : null;
+  return !tipo && dicePago && ['gasto', 'fijos'].includes(destino) && (enFijos || pago.fijoId || pago.cuales.length) ? { tipo: 'pago-fijo', ...pago } : null;
 }
 
 /** Las partes que se eligen a mano y tienen su propio formulario. */

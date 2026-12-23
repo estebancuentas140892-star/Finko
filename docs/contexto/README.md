@@ -125,6 +125,7 @@ Una ficha por sección de la app (mismo agrupamiento que [`BOARD.md`](../BOARD.m
 | En todos los teléfonos (cómo se adaptan Inicio, Gastos y Movimientos al ancho, al alto y a la letra del sistema) | [`telefonos.md`](telefonos.md) | activa (ADR 199, 2026-11-25) |
 | La orientación del teléfono (el (?) y la hoja "¿Para qué sirve?", los puentes, la primera visita, los vacíos cortos) | [`orientacion.md`](orientacion.md) | activa (ORI.1, ADR 215, 2026-12-04) |
 | Volver después de varios días ("Qué bueno verte" y la hoja "Ponte al día") | [`regreso.md`](regreso.md) | estable (REG.1, ADR 268, 2026-12-22) |
+| "Llenar a mano" (el + en el teléfono) | [`mano.md`](mano.md) | activa (MANO.1, ADR 288, 2026-12-23) |
 | "¿Qué anotamos?" (Registrar en el teléfono) | [`anotar.md`](anotar.md) | activa (REG.2, ADR 275, 2026-12-22) |
 | Día a día en el teléfono (las piezas, la semana y el recibo que se corrige) | [`dia-a-dia.md`](dia-a-dia.md) | activa (DIA.1, ADR 276, 2026-12-22) |
 | Fijos en el teléfono (cuánto falta, pagar contándolo, corregir dato por dato) | [`fijos-telefono.md`](fijos-telefono.md) | activa (FIJ.1, ADR 277, 2026-12-22) |

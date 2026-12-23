@@ -3,7 +3,7 @@
  * 275). Una caja donde se cuenta lo que pasó, escrito, hablado, pegado de un
  * mensaje o leído de una foto: Finko lo llena y la persona corrige lo que no
  * quedó bien. El gasto, el ingreso y el pago fijo se guardan aquí; lo demás
- * abre su formulario con los datos puestos.
+ * se termina en "Llenar a mano" (`mano.js`, ADR 288), con los datos puestos.
  *
  * - Entender una frase: `documentos/entender.js`.
  * - Las cuentas (qué queda, qué falta): `anotar-datos.js`. El HTML:
@@ -26,7 +26,7 @@ import { actualizarCotizaciones, cotizacionDe, debeConsultarse } from '../infra/
 import { ejemploQueToca } from '../infra/ejemplos.js';
 import { desdeMiles } from '../infra/miles.js';
 import { esFijoEnOtraMoneda } from '../infra/monedas.js';
-import { nivelActual, seOfreceLugar } from '../infra/nivel.js';
+import { nivelActual } from '../infra/nivel.js';
 import { montosOcultos } from '../infra/privacidad.js';
 import { parte } from '../infra/partes.js';
 import { bancoClase } from '../infra/bancos.js';
@@ -51,7 +51,7 @@ import { dispatch, registrarAccion } from './actions.js';
 import { htmlCalendario, montarCalendario } from './calendario-finko.js';
 import { abrirMiniHoja, cerrarMiniHoja, htmlMiniHoja } from './mini-hoja.js';
 import { abrirModal, cerrarModal } from './modales.js';
-import { destinosAbono, destinosAporte } from './registrar.js';
+import { destinosAbono } from './registrar.js';
 import { hojaCobro, hojaMoneda } from './en-moneda.js';
 import { htmlCuando } from './fijo-vista.js';
 import { noPreguntarMas } from './pasar-a-fijos.js';
@@ -59,14 +59,16 @@ import { avisarPago } from './recibo-fijo.js';
 import { mostrarToast } from './toast.js';
 import { escuchar, hayVoz } from './voz.js';
 import { TIPOS } from './anotar-tipos.js';
+import { abrirMano, borradorDeMano, olvidarBorrador } from './mano.js';
+import { deLaAnotacion, resumen } from './mano-datos.js';
+import { sugeridoEn } from './mano-tipos.js';
+import { htmlBorrador, htmlLlenarAMano } from './mano-vista.js';
 import * as datos from './anotar-datos.js';
 import * as fijo from './anotar-fijo.js';
 import { faltaRepartir } from './reparto.js';
 import { accionesDelReparto, alElegirFijo, cuentaDelReparto, pantallaDelReparto, repartoDe } from './anotar-reparto.js';
 import * as vista from './anotar-vista.js';
 
-/** Con menos gastos que estos, Finko ofrece menos cosas de entrada. */
-const POCOS_GASTOS = 10;
 /** Cuánto espera después de una tecla para volver a pintar, y para contarlo al lector de pantalla. */
 const ESPERA_PINTAR = 120;
 /** Lo que dura un toque: al salir del valor, se repinta después. */
@@ -79,13 +81,14 @@ const _caja = () => _el('anotar-texto');
 
 /** @returns {EstadoAnotar} */
 const _nuevo = () => ({
-  tipo: '', texto: '', deVoz: false, base: null, mensaje: null, leido: null, adjunto: null, extracto: null,
+  tipo: '', lugar: '', texto: '', deVoz: false, base: null, mensaje: null, leido: null, adjunto: null, extracto: null,
   firme: false, fijoId: '', modo: '', fallo: '', oido: '', corregido: [], uno: null, repetidoVisto: false, cambio: false, reparto: null, cadaMes: '', antes: null,
 });
 
 /**
  * @typedef {object} EstadoAnotar
  * @property {string} tipo     Lo que la persona eligió; '' deja que Finko decida.
+ * @property {string} lugar    La parte donde se tocó el +, para sugerir lo suyo.
  * @property {boolean} firme   La eligió en "¿Dónde va?": Finko ya no la cambia.
  * @property {string} texto    Lo que hay en la caja.
  * @property {boolean} deVoz   Lo último lo dijo hablando.
@@ -130,7 +133,7 @@ const _contexto = () => ({
 /** De la frase (o de lo leído) a lo que se anota, con las correcciones encima. */
 function _pensar() {
   const deLoLeido = _e.base ? { pregunta: null, lista: [_e.base] } : entender({
-    texto: _e.texto, tipo: _e.tipo, firme: _e.firme, hoy: hoy(), cuentas: _cuentas(), tarjetas: tarjetasConCupo(),
+    texto: _e.texto, tipo: _e.tipo, firme: _e.firme, enFijos: _e.lugar === 'fijos', hoy: hoy(), cuentas: _cuentas(), tarjetas: tarjetasConCupo(),
     fijos: fijo.fijosPagables(hoy()), deudas: destinosAbono(S.compromisos), personales: S.personales ?? [],
     cuentaDeSiempre: categoria => datos.cuentaDeSiempre(_cuentas(), S.gastos, categoria),
     categoriaDeSiempre: nombre => datos.categoriaDeSiempre(S.gastos, nombre),
@@ -238,38 +241,31 @@ function _pantalla() {
 
 const _tituloVacio = () => (_e.tipo ? TIPOS[_e.tipo].elegir : '¿Qué anotamos?');
 
+/** Sin nada escrito: contarlo en la caja o llenarlo a mano, con lo de este lugar primero (ADR 288). */
 function _pantallaVacia(d) {
   const titulo = _tituloVacio();
-  if (_e.tipo === 'pago-fijo') return { titulo, caja: true, cuerpo: fijo.vacioDelPago(d), pie: [_HABLAR()] };
-  if (_e.tipo) {
-    const { cuerpo } = _loDeSiempre(d);
-    return { titulo, caja: true, cuerpo, pie: [{ texto: 'Llenar el formulario', accion: 'anotar-formulario', enlace: true, extra: ' data-escaner-a-mano' }, _HABLAR()] };
-  }
-  const transferible = d.cuentas.length > 1 || d.cuentas.some(c => bancoClase(c.banco) !== 'efectivo');
+  if (_e.tipo === 'pago-fijo') return { titulo, caja: true, cuerpo: fijo.vacioDelPago(d), pie: [] };
+  const sugerido = _e.tipo || sugeridoEn(_e.lugar);
+  const donde = !_e.tipo && sugerido !== 'gasto' ? `Estás en ${parte(_e.lugar).nombre}` : '';
+  const borrador = _e.tipo ? null : borradorDeMano();
+  const primera = !(S.gastos?.length || S.ingresosPuntuales?.length);
   return {
-    titulo, caja: true,
-    cuerpo: vista.htmlElegir({
-      primera: !(S.gastos?.length || S.ingresosPuntuales?.length),
-      seguido: _seguidos(d),
-      pocos: d.nivel === 'principiante' || (S.gastos?.length ?? 0) < POCOS_GASTOS,
-      abono: destinosAbono(S.compromisos).length > 0,
-      aporte: (S.metas ?? []).some(m => !m.completada) || (S.apartados ?? []).length > 0,
-      ofrece: tipo => (tipo === 'transferir' ? transferible : seOfreceLugar(TIPOS[tipo].parte)),
-    }),
-    pie: [_HABLAR()],
+    titulo, caja: true, pie: [],
+    cuerpo: (borrador ? htmlBorrador(borrador, resumen(borrador)) : '') + (primera ? vista.htmlPista() : '')
+      + htmlLlenarAMano({ sugerido, donde }) + _loDeSiempre(_e.tipo || 'gasto', d),
   };
 }
 
 const _seguidos = d => datos.loQueMasAnotas(S.gastos, d.hoyISO)
   .map(g => ({ id: g.id, nombre: datos.nombreDelGasto(g), monto: g.monto, logo: vista.logoDelGasto(g, datos.nombreDelGasto(g), d.personalizadas) }));
 
-/** Al elegir gasto o ingreso, lo que la persona ya anotó de eso. */
-function _loDeSiempre(d) {
-  if (_e.tipo === 'gasto') return { cuerpo: vista.htmlSeguido('Lo que más anotas', _seguidos(d), 'gast') };
-  if (_e.tipo === 'fijos') return { cuerpo: fijo.vacioDelNuevo() };
-  if (_e.tipo !== 'ingreso') return { cuerpo: '' };
+/** Lo que la persona ya anotó de eso, a un toque. */
+function _loDeSiempre(tipo, d) {
+  if (tipo === 'gasto') return vista.htmlSeguido('Lo que más anotas', _seguidos(d), 'gast');
+  if (tipo === 'fijos') return fijo.vacioDelNuevo();
+  if (tipo !== 'ingreso') return '';
   const lista = datos.loUltimoQueLlego(S.ingresosPuntuales, d.hoyISO).map(i => ({ id: i.id, nombre: i.descripcion, monto: i.monto, logo: '' }));
-  return { cuerpo: vista.htmlSeguido('Lo último que te llegó', lista, 'tesoreria') };
+  return vista.htmlSeguido('Lo último que te llegó', lista, 'tesoreria');
 }
 
 /** ¿Lo oído no da para anotar nada? Un nombre corto sin valor sí da: se pregunta cuánto fue. */
@@ -407,7 +403,7 @@ function _siSeGuarda(a, d = _contexto()) {
   })
   + (cambio && d.cuentas.length > 1 && d.nivel !== 'principiante' ? `<label class="ano-casilla"><input type="checkbox" id="anotar-cambio"${_e.cambio ? ' checked' : ''} /><span>El cambio, ${esc(f(cambio))}, quedó en otra cuenta</span></label>` : '')
   + (productos.length > 1 ? vista.enlace({ texto: `Ver las ${productos.length} cosas que compraste`, accion: 'anotar-hoja', datos: { hoja: 'compraste' } }) : '')
-  + (d.nivel !== 'principiante' && !_e.leido && !a.enMoneda ? vista.enlace({ texto: 'Ver todos los datos', accion: 'anotar-formulario', extra: ' data-escaner-a-mano' }) : '');
+  + (d.nivel !== 'principiante' && !_e.leido && !a.enMoneda ? vista.enlace({ texto: 'Ver todos los datos', accion: 'anotar-formulario' }) : '');
 }
 
 /** Los botones de abajo de lo que se guarda aquí mismo. */
@@ -529,21 +525,26 @@ function _pintar({ decir = '', arriba = false } = {}) {
   cuerpo.classList.toggle('ano-quieto', Boolean(cuerpo.querySelector('.ano-tarjeta')));
   cuerpo.innerHTML = p.cuerpo;
   _el('anotar-pie').innerHTML = _htmlPie(p.pie);
-  if (p.caja) _pintarCaja();
+  if (p.caja) {
+    // Varios gastos o el pago de un fijo no tienen un formulario donde quepan.
+    const { lista } = _e.texto.trim() ? _pensar() : { lista: [] };
+    _pintarCaja(lista.length === 1 && lista[0].tipo !== 'pago-fijo');
+  }
   if (arriba) _el('anotar-form').scrollTop = 0;
   clearTimeout(_decirLuego);
   if (decir && p.decir) _decirLuego = setTimeout(() => announce(p.decir), decir === 'ya' ? 0 : ESPERA_DECIR);
 }
 
 /** La caja: sus botones y su alto, que crece con lo que se escribe. */
-function _pintarCaja() {
+function _pintarCaja(mano = _el('anotar-caja-pie').dataset.hay === 'mano') {
   const caja = _caja();
   if (caja.value !== _e.texto) caja.value = _e.texto;
   const hay = Boolean(_e.texto.trim());
   const pie = _el('anotar-caja-pie');
-  if (pie.dataset.hay !== String(hay)) {
-    pie.dataset.hay = String(hay);
-    pie.innerHTML = vista.htmlBotonesDeLaCaja({ texto: hay, voz: hayVoz() });
+  const estado = !hay ? 'false' : mano ? 'mano' : 'true';
+  if (pie.dataset.hay !== estado) {
+    pie.dataset.hay = estado;
+    pie.innerHTML = vista.htmlBotonesDeLaCaja({ texto: hay, voz: hayVoz(), mano });
   }
   caja.style.height = 'auto';
   caja.style.height = `${caja.scrollHeight}px`;
@@ -563,13 +564,13 @@ function _pintarCuentas() {
 // ── ABRIR Y CERRAR ───────────────────────────────────────────────
 
 /**
- * @param {{ tipo?: string, hoja?: string, texto?: string, fijoId?: string, pegar?: boolean, mensaje?: string, estado?: EstadoAnotar }} [opciones]
+ * @param {{ tipo?: string, lugar?: string, hoja?: string, texto?: string, fijoId?: string, pegar?: boolean, mensaje?: string, estado?: EstadoAnotar }} [opciones]
  *   `estado`: vuelve a lo que se estaba anotando.
  */
-export function abrirAnotar({ tipo = '', hoja = '', texto = '', fijoId = '', pegar = false, mensaje = '', estado = null } = {}) {
+export function abrirAnotar({ tipo = '', lugar = '', hoja = '', texto = '', fijoId = '', pegar = false, mensaje = '', estado = null } = {}) {
   _registrar();
   _cerrarHoja();
-  _e = estado ?? { ..._nuevo(), tipo, texto, fijoId };
+  _e = estado ?? { ..._nuevo(), tipo, lugar, texto, fijoId };
   _pedidas.clear();
   _caja().value = _e.texto;
   _el('anotar-caja-pie').dataset.hay = '';
@@ -628,24 +629,24 @@ function _agregarCuenta() {
   vigia.observe(hoja, { attributes: true, attributeFilter: ['data-open'] });
 }
 
-/** El formulario de lo que se está anotando, con lo que ya se sabe. */
+/** Lo que se está anotando, en su formulario y con lo que ya se sabe. */
 function _alFormulario() {
-  const a = _e.texto.trim() || _e.base ? _actual() : null;
-  const tipo = a?.tipo ?? _e.tipo;
-  if (tipo === 'gasto') {
-    _irA('nuevo-gasto', a ? {
-      monto: a.monto, fecha: a.fecha, categoria: a.categoria, subcategoriaId: a.subcategoriaId, caracter: a.caracter, nota: a.nombre,
-      cuentaId: a.cuentaId, cuotas: a.cuotas, aLaFactura: a.monto > 0, adjuntoId: _e.adjunto ? guardarConElGasto(_e.adjunto) : null,
-    } : {});
+  const a = _actual();
+  const conSuHoja = TIPOS[a.tipo].formulario;
+  if (conSuHoja) {
+    const { accion, datos: con } = conSuHoja(a.tipo === 'pago-fijo' ? { ...a, mes: hoy().slice(0, 7), adjuntoId: _guardarFactura() } : a);
+    _irA(accion, con);
     return;
   }
-  if (tipo === 'ingreso') { _irA('nuevo-ingreso-puntual'); return; }
-  if (tipo === 'fondo' && !S.ahorro?.fondoEmergencia?.activo) { _irA('ahorro-activar-fondo'); return; }
-  if (tipo === 'pago-fijo') {
-    Object.assign(a, { mes: hoy().slice(0, 7), adjuntoId: _e.adjunto ? guardarConElGasto(_e.adjunto) : null });
-  }
-  const { accion, datos: con } = TIPOS[tipo].formulario(a ?? {});
-  _irA(accion, con);
+  const { adjunto } = _e;
+  cerrarModal(_overlay());
+  abrirMano({ tipo: a.tipo, con: { ...deLaAnotacion(a), ...(adjunto ? { adjunto } : {}) } });
+}
+
+/** "Llenar a mano", sin nada escrito. */
+function _aMano(opciones) {
+  cerrarModal(_overlay());
+  abrirMano(opciones);
 }
 
 // ── LA VOZ ───────────────────────────────────────────────────────
@@ -681,7 +682,7 @@ function _escribir() {
 }
 
 function _borrar() {
-  Object.assign(_e, { ..._nuevo(), tipo: _e.tipo });
+  Object.assign(_e, { ..._nuevo(), tipo: _e.tipo, lugar: _e.lugar });
   delete _overlay().dataset.cambios;
   _pintar({ arriba: true });
   _caja().focus();
@@ -1181,14 +1182,6 @@ function _seguido(id) {
   _el('anotar-pie').querySelector('.ini-boton--dinero')?.focus({ preventScroll: true });
 }
 
-function _abrirDestino(cual) {
-  const destinos = cual === 'abono'
-    ? destinosAbono(S.compromisos).map(d => ({ ...d, targetAction: 'abrir-abono' }))
-    : destinosAporte(S.ahorro, S.metas, S.apartados);
-  if (destinos.length === 1) _irA(destinos[0].targetAction, { id: destinos[0].id });
-  else _irA('registrar-transferir', { picker: cual });
-}
-
 function _quitarFoto() {
   _cerrarHoja();
   const antes = { adjunto: _e.adjunto, foto: _foto };
@@ -1215,7 +1208,6 @@ function _registrar() {
     'anotar-borrar': _borrar,
     'anotar-pegar': _pegar,
     'anotar-ver-mensaje': () => { _e.mensaje.completo = !_e.mensaje.completo; _pintar(); _overlay().querySelector('[data-action="anotar-ver-mensaje"]')?.focus(); },
-    'anotar-elegir': el => abrirAnotar({ tipo: el.dataset.tipo }),
     'anotar-seguido': el => _seguido(el.dataset.id),
     'anotar-cual': el => _elegirFijo(el.dataset.id),
     'anotar-pagar-despues': _pagarDespues,
@@ -1227,7 +1219,9 @@ function _registrar() {
       _mini().querySelector(`[data-campo="${campo}"][data-valor="${valor}"]`)?.focus({ preventScroll: true });
     },
     'anotar-cuando-listo': _ponerCuando,
-    'anotar-destino': el => _abrirDestino(el.dataset.picker),
+    'mano-abrir': el => _aMano({ tipo: el.dataset.tipo }),
+    'mano-seguir-borrador': () => _aMano({ borrador: true }),
+    'mano-quitar-borrador': () => { olvidarBorrador(); _pintar(); _el('anotar-titulo').focus({ preventScroll: true }); announce('Descartaste lo que llevabas.'); },
     'anotar-hoja': el => _abrirHoja(el.dataset.hoja, el),
     'anotar-bancos': () => _abrirHoja('bancos'),
     'anotar-agregar-cuenta': _agregarCuenta,

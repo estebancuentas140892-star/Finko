@@ -30,6 +30,6 @@
 - Una deuda abierta desde Mis cuentas usa la ficha anterior (cupo y avances), no `#modal-deuda`.
 - Sin usura vigente no hay aviso del máximo: no es un fallo.
 
-**Cambios pendientes**: etapa 2, contar una deuda o un abono desde Registrar (tarjeta DEU.4).
+**Cambios pendientes**: ninguno. Una deuda o un abono se llenan desde el + ([`mano.md`](mano.md)).
 
 **Cambios realizados**: 2026-12-22 DEU.3: la sección, el interés de cada pago y el orden según la estrategia (detalle en CHANGELOG). 2026-12-23 ASP.1: Principiante ve una frase y "Ver mi plan" (`htmlPlanCorto()`, `enUnaFrase()`).
