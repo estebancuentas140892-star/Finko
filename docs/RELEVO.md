@@ -57,12 +57,13 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 - **Va en:** programado sobre el archivo de calendario del [ADR 237](DECISIONS/237-recordatorios-en-el-calendario-del-telefono.md). Faltan las pruebas en navegador y abrir el PR.
 - **Reservado:** ADR 292.
 
-### Revisión de toda la app como tres personas
+### Errores pequeños de la revisión como tres personas
 
-- **Cuenta:** Esteban, desde el 2026-12-23. **Terminada la revisión;** no cambió código.
-- **Quedó:** doce errores en [`BUGS.md`](BUGS.md), BUG-040 a BUG-051, y un informe con lo que conviene modificar y quitar, que tiene Esteban.
-- **Se espera:** que Esteban elija qué se hace primero.
-- **Ojo:** BUG-042 y el retiro del BUG-051 son del + (PR 115). BUG-043 toca el rediseño de la tarjeta: al pedido le falta el caso "compra después de haber pagado".
+- **Cuenta:** Esteban, desde el 2026-12-23. La revisión terminó: dejó BUG-040 a BUG-051 en [`BUGS.md`](BUGS.md), y Esteban eligió empezar por los pequeños.
+- **Va en:** programando BUG-040, 043, 045, 048, 049 y 050, y los textos que confunden.
+- **Fuera:** BUG-042 y el retiro del BUG-051 son del + (PR 115). BUG-041, 044, 046 y 047 esperan que Esteban los elija.
+- **Ojo:** al pedido de la tarjeta de crédito le falta el caso "compra después de haber pagado" (BUG-043 de raíz).
+- **Reservado:** ADR 295.
 
 ### Documentos fáciles de leer (ORD.2)
 
@@ -89,6 +90,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 - **2026-12-23, Finko se comporta como la entidad real.** La tarjeta de crédito es un medio de pago: la deuda aparece sola al usarla y baja al pagarla. No se agrega a mano desde Deudas.
 - **2026-12-23, el + de Inicio es para lo imprevisto:** gasto, ingreso, transferencia y préstamo. Lo que pide calma (metas, límites, cuentas) va en su sección.
+- **2026-12-23, de la revisión como tres personas, primero los errores pequeños.** Lo demás (contar hasta el próximo sueldo, Metas y Reservas como el Fondo) se decide después.
 
 ---
 
