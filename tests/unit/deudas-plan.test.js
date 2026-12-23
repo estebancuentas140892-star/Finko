@@ -1,7 +1,7 @@
 /** El orden, las fechas y el plan de Deudas en el teléfono, y cómo se dicen (ADR 283). */
 import { describe, it, expect } from 'vitest';
 import { comoVa, cuotaQueLaBaja, mesesMenos, planDeDeudas, proximaFecha, queConviene } from '../../modules/dominio/compromisos/logic/deudas-plan.js';
-import { aQuien, cuotasQueFaltan, cuandoVence, deQuien, enFrase, fechaConAnio, nombreDeuda, porciento, queCambio, queHacer, recomendacion, vaPrimero } from '../../modules/dominio/compromisos/deudas-textos.js';
+import { aQuien, cuotasQueFaltan, cuandoVence, deQuien, enFrase, enUnaFrase, fechaConAnio, nombreDeuda, porciento, queCambio, queHacer, recomendacion, vaPrimero } from '../../modules/dominio/compromisos/deudas-textos.js';
 
 const HOY = '2026-12-22';
 const banco = (id, descripcion, saldoTotal, cuotaMensual, diaPago, tasa, x = {}) => ({ id, tipo: 'deuda-entidad', categoria: 'Libre inversión', descripcion, saldoTotal, cuotaMensual, diaPago, tasa, tasaUnidad: 'EA', frecuencia: 'Mensual', activo: true, fechaCreacion: '2026-12-01', ...x });
@@ -81,6 +81,26 @@ describe('queConviene()', () => {
     expect(queConviene({ avalancha: camino(['a', 'b'], 100_000, 6), bolaNieve: camino(['b', 'a'], 102_000, 2) })).toBe('bolaNieve');
     expect(queConviene({ avalancha: camino(['a', 'b'], 100_000, 3), bolaNieve: camino(['b', 'a'], 102_000, 2) })).toBe('avalancha');
     expect(queConviene({ avalancha: camino(['a', 'b'], 0, 3, false), bolaNieve: camino(['b', 'a'], 0, 2, false) })).toBe('');
+  });
+});
+
+describe('enUnaFrase(): el consejo de Principiante', () => {
+  const formas = (avalancha, bolaNieve, recomendada) => ({ deudas: [], plan: { recomendada, elegida: recomendada, vencidas: [], formas: { avalancha, bolaNieve } } });
+  const forma = (intereses, meses, completo = true) => ({ completo, intereses, orden: [], primera: { meses } });
+
+  it('dice la forma y lo que se gana con ella, sin más', () => {
+    expect(enUnaFrase(formas(forma(300_000, 9), forma(345_000, 5), 'avalancha')).replace(/\u00a0/g, ' ')).toBe('Te conviene la avalancha: pagas $45.000 menos en intereses.');
+    expect(enUnaFrase(formas(forma(300_000, 9), forma(301_000, 5), 'bolaNieve'))).toBe('Te conviene la bola de nieve: acabas la primera deuda 4 meses antes.');
+  });
+
+  it('si ninguna forma termina las deudas, no promete nada', () => {
+    expect(enUnaFrase(formas(forma(0, 0, false), forma(0, 0, false), null))).toBe('Con estas cuotas las deudas no terminan. Si abonas un poco más, sí.');
+  });
+
+  it('si las dos dan el mismo orden, nombra la primera deuda y no una forma', () => {
+    const m = plan([TARJETA, banco('x', 'Popular', 9_000_000, 900_000, 26, 0.1)]);
+    expect(m.plan.recomendada).toBe('igual');
+    expect(enUnaFrase(m)).toMatch(/^Primero .*: es la deuda que más interés cobra\.$/);
   });
 });
 

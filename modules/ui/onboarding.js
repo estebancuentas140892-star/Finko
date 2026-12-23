@@ -124,7 +124,7 @@ export function htmlPasoNombre({ nombre = '', acepto = false, nino = false, falt
         </div>
         ${htmlTinoSol('saluda', { tamano: 92, clase: 'pu__tino' })}
       </div>
-      <section class="pu-nombre">
+      <section class="pu-nombre portada">
         <label for="onboarding-nombre">${t.campo}</label>
         <textarea id="onboarding-nombre" name="nombre" rows="1" maxlength="${nino ? NOMBRE_MAX : 60}" placeholder="${t.ejemplo}"
                   autocomplete="${nino ? 'off' : 'given-name'}" autocapitalize="words" spellcheck="false" enterkeyhint="next"

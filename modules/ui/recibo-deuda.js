@@ -25,7 +25,7 @@ import { aQuien, deQuien, enFrase, mesDe, meses, queCambio } from '../dominio/co
 import { conArticulo, nombreDelFijo } from '../dominio/compromisos/fijos-textos.js';
 import { comprasACuotas } from '../dominio/compromisos/logic/compras.js';
 import { comoVa, cuotaQueLaBaja, esTarjeta, mesesMenos, proximaFecha } from '../dominio/compromisos/logic/deudas-plan.js';
-import { alternarOtraForma, decirQueCambio } from '../dominio/compromisos/views/deudas-telefono.js';
+import { alternarOtraForma, decirQueCambio, htmlPlanCorto } from '../dominio/compromisos/views/deudas-telefono.js';
 import { accionRegistrada, dispatch, registrarAccion } from './actions.js';
 import { activas } from './anotar-datos.js';
 import { boton } from './anotar-vista.js';
@@ -385,20 +385,35 @@ function _abrirPlan() {
   const m = deudasDeHoy();
   if (!m.plan) return false;
   const orden = m.orden.map(d => ({ ...d, tasaMes: tasaDelMes(d.tasaEA) }));
-  _mostrar('Qué pagar primero', vista.htmlPlan({ ...m, orden }, { ..._con(), avanzado: nivelActual() === 'avanzado' }));
+  const corto = htmlPlanCorto(m);
+  _mostrar(corto ? 'Tu plan' : 'Qué pagar primero', vista.htmlPlan({ ...m, orden }, { ..._con(), avanzado: nivelActual() === 'avanzado' }, corto));
   return true;
 }
+
+/** Vuelve a pintar el plan abierto sin moverlo, con el foco en lo que se tocó. */
+function _repintarPlan(selector) {
+  const interior = _overlay().querySelector('.ini-hoja__interior');
+  const donde = interior.scrollTop;
+  _abrirPlan();
+  interior.scrollTop = donde;
+  _el('deuda-hoja-cuerpo').querySelector(selector)?.focus({ preventScroll: true });
+}
+
+/** ¿Se tocó dentro del plan abierto? En Principiante las formas de pagar viven ahí. */
+const _enElPlan = el => Boolean(el?.closest('#modal-deuda'));
 
 function _elegirExtra(extra) {
   elegirPlan({ extra });
   _cerrarHoja();
   renderAll();
-  _abrirPlan();
-  _el('deuda-hoja-cuerpo').querySelector('[data-action="deuda-extra"][aria-pressed="true"], [data-hoja="extra"]')?.focus({ preventScroll: true });
+  _repintarPlan('[data-action="deuda-extra"][aria-pressed="true"], [data-hoja="extra"]');
 }
 
-function _elegirForma(forma) {
+function _elegirForma(el) {
+  const { forma } = el.dataset;
+  const enElPlan = _enElPlan(el);
   _conElOrden('forma', '', () => elegirPlan({ forma }));
+  if (enElPlan) { _repintarPlan(`[data-action="deuda-forma"][data-forma="${forma}"]`); return; }
   document.querySelector(`#sec-compromisos [data-action="deuda-forma"][data-forma="${forma}"]`)?.focus({ preventScroll: true });
 }
 
@@ -534,8 +549,8 @@ export function initReciboDeuda() {
     'deuda-plan': _abrirPlan,
     'deuda-extra': el => _elegirExtra(Number(el.dataset.valor)),
     'deuda-guardar-extra': () => { const n = _valorDe('deuda-extra', 'Escribe cuánto más.'); if (n) _elegirExtra(n); },
-    'deuda-forma': el => _elegirForma(el.dataset.forma),
-    'deuda-otra-forma': () => { alternarOtraForma(); renderAll(); document.querySelector('[data-action="deuda-otra-forma"]')?.focus({ preventScroll: true }); },
+    'deuda-forma': _elegirForma,
+    'deuda-otra-forma': () => { alternarOtraForma(); _repintarPlan('[data-action="deuda-otra-forma"]'); },
     'deuda-otra-parte': _otraParte,
     'deuda-dejar': () => abrirDeuda(_id),
     'deuda-a-fijos': () => { const c = deudaPorId(_id); _mostrar(`¿Pasar ${enFrase(c, _vivas())} a Fijos?`, vista.htmlSeguroAFijos({ saldo: Number(c.saldoTotal), cuota: Number(c.cuotaMensual) }, _con())); },

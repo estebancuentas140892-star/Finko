@@ -41,6 +41,10 @@
 @import './deudas.css' layer(captura);
 @import './por-resolver.css' layer(captura);
 @import './reparto.css' layer(captura);
+/* El aspecto del teléfono (ADR 285): portada con degradado, hoja que sube y
+   botones redondos sobre las piezas de arriba. Quitar esta línea lo deja como
+   estaba. */
+@import './aspecto.css' layer(aspecto);
 @import './utils.css'      layer(utils);
 
 /* ── FUENTES SELF-HOSTED ─────────────────────────────────────── */

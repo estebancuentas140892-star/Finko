@@ -131,7 +131,8 @@ test.describe('el saldo y dónde está (ADR 152 D2, ADR 270 D4 y D7)', () => {
       const lado = ancho === 320 ? 8 : 10;
       expect(medidas.izquierda).toBeCloseTo(lado, 0);
       expect(medidas.derecha).toBeCloseTo(lado, 0);
-      expect(medidas.espacio).toBeCloseTo(8, 0);
+      // Sin aire: los separa una línea, no el hueco entre dos piezas (ADR 285 D2).
+      expect(medidas.espacio).toBeCloseTo(0, 0);
       if (ancho === 390) expect(medidas.mismaLinea).toBe(true);
       expect(medidas.alto).toBeGreaterThanOrEqual(52);
       expect(medidas.enteros).toBe(true);

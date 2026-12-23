@@ -1,6 +1,6 @@
 # Ficha de contexto: Deudas en el teléfono
 
-> Revisado: 2026-12-22.
+> Revisado: 2026-12-23.
 
 > Las deudas en el celular ([ADR 283](../DECISIONS/283-deudas-dice-por-cual-empezar.md)).
 >
@@ -8,7 +8,7 @@
 
 - **Objetivo**       : saber qué pagar este mes y por cuál deuda empezar.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px), etapa 1.
-- **Verificado contra**: DEU.3 (2026-12-22, SW v1053).
+- **Verificado contra**: ASP.1 (2026-12-23, SW v1055).
 
 **Dónde vive**
 
@@ -30,6 +30,6 @@
 - Una deuda abierta desde Mis cuentas usa la ficha anterior (cupo y avances), no `#modal-deuda`.
 - Sin usura vigente no hay aviso del máximo: no es un fallo.
 
-**Cambios pendientes**: etapa 2, contar una deuda o un abono desde Registrar (tarjeta DEU.4). Versión más corta para Principiante, cuando esté dibujada.
+**Cambios pendientes**: etapa 2, contar una deuda o un abono desde Registrar (tarjeta DEU.4).
 
-**Cambios realizados**: 2026-12-22 DEU.3: la sección, el interés de cada pago y el orden según la estrategia (detalle en CHANGELOG).
+**Cambios realizados**: 2026-12-22 DEU.3: la sección, el interés de cada pago y el orden según la estrategia (detalle en CHANGELOG). 2026-12-23 ASP.1: Principiante ve una frase y "Ver mi plan" (`htmlPlanCorto()`, `enUnaFrase()`).

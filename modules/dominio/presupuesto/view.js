@@ -115,7 +115,7 @@ function _renderHeroLimites(anio, mes) {
   // lo dice "Tus límites · 4" y el porcentaje, la barra.
   const dias = _textoDiasDelMes(anio, mes);
   return `
-    <div class="hero-limites">
+    <div class="hero-limites portada">
       <p class="hero-limites__label">${pasado ? 'Te pasaste en' : 'Te queda para gastar en'} ${mesTxt}</p>
       <p class="hero-limites__valor" data-cabe="tarjeta">${_conSignoLimites(m(Math.abs(r.queda)))}</p>${htmlOjoTarjeta(oculto)}${oculto ? '' : `
       <p class="hero-limites__linea">Usaste <span class="fk-unidad"><strong>${m(r.gastado)}</strong> de ${m(r.asignado)}</span>${dias ? `, <span class="fk-unidad">${dias}</span>` : ''}</p>

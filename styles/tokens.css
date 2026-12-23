@@ -327,6 +327,46 @@
   --fk-parte-config-fuerte: #f6edd7;
   --fk-parte-sobre: #0d1211;   /* el ícono sobre el fuerte */
 
+  /* ── LA PORTADA DE CADA SECCIÓN (ADR 285) ───────────────────────
+     Arriba de cada sección, en el teléfono: de `-1` (arriba) a `-2`. Encima
+     va texto blanco, salvo en Registrar, que en claro lo lleva oscuro. */
+  --fk-portada-inicio-1: #1b5243;
+  --fk-portada-inicio-2: #0e2f27;
+  --fk-portada-gast-1: #7c3a15;
+  --fk-portada-gast-2: #451c07;
+  --fk-portada-fijos-1: #0f5371;
+  --fk-portada-fijos-2: #072e40;
+  --fk-portada-deudas-1: #651a3d;
+  --fk-portada-deudas-2: #3b0b23;
+  --fk-portada-presupuesto-1: #554c08;
+  --fk-portada-presupuesto-2: #312b03;
+  --fk-portada-registrar-1: #6a5212;
+  --fk-portada-registrar-2: #3d2f08;
+  --fk-portada-registrar-tinta: #ffffff;
+  --fk-portada-registrar-boton: rgba(255, 255, 255, 0.14);
+  --fk-portada-tinta: #ffffff;
+  --fk-portada-tinta-2: rgba(255, 255, 255, 0.88);
+  --fk-portada-boton: rgba(255, 255, 255, 0.14);
+  --fk-mas-1: #ffd659;
+  --fk-mas-2: #f3b62c;
+  --fk-portada-mas-1: #26382f;
+  --fk-portada-mas-2: #141d1a;
+  --fk-raya-gast: #f6b98c;          /* la pestaña de ahora y las barras, sobre la portada */
+  --fk-raya-fijos: #9fddf5;
+  --fk-raya-deudas: #ffc3d3;
+  --fk-raya-presupuesto: #f5dd4b;
+  --fk-raya-falta: rgba(255, 255, 255, 0.24);
+  --fk-deu-falta: #4a2433;          /* lo que falta de una barra de Deudas */
+  --fk-ini-papel: #111816;          /* la hoja, y el fondo del teléfono */
+  --fk-ini-barra: #18211e;          /* la barra de abajo */
+  --fk-ini-vencido: #3b1a1d;        /* la fila de lo vencido */
+  --fk-ini-semana: #3a2f0e;         /* la franja de Tu semana */
+  --fk-ini-contorno: #6f8f85;       /* el borde de un botón de apoyo */
+  --fk-ini-agenda: #dce0ff;         /* el ícono del calendario */
+  --fk-pz-boton: #2bd49a;           /* el botón principal */
+  --fk-pz-boton-tinta: #0d1f18;
+  --fk-pz-tinta: #eef3f0;           /* el texto de un botón de apoyo */
+
   /* Las formas: dos esquinas opuestas grandes y dos chicas. */
   --fk-forma-pieza:    44px 14px 44px 14px;
   --fk-forma-compacta: 30px 12px 30px 12px;

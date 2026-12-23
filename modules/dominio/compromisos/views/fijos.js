@@ -78,7 +78,7 @@ export function htmlArribaFijos(m = fijosDelBloque()) {
   const boton = `<button type="button" class="dia-mes" data-action="fijo-elegir-mes" aria-haspopup="dialog" aria-label="Cambiar de mes, ahora ${nombre}">${nombre}${icon('chevron-down')}</button>`;
   const cifra = listo ? 'Todo pagado' : plataFijos(m.falta);
   return `
-    <div class="dia-cabeza fijo-cabeza" data-parte="fijos">
+    <div class="dia-cabeza fijo-cabeza portada" data-parte="fijos">
       <p class="dia-cabeza__mes">${listo ? 'Tus fijos de' : m.momento === 'antes' ? 'Quedó sin pagar en' : 'Falta pagar en'} ${boton}</p>
       <p class="dia-cabeza__total"><span class="dia-total dia-cifra" style="--n:${cifra.length}">${esc(cifra)}</span></p>
       ${_hojas(m)}

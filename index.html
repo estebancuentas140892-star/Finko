@@ -714,7 +714,7 @@
                ser celdas sueltas del bento, exactamente como antes: móvil no
                cambia ni un píxel. Mismo criterio que IN.9c y IN.9e, los dos
                anchos conviven en el DOM y el CSS decide. -->
-          <div class="bento__cell bento__cell--full banda-inicio">
+          <div class="bento__cell bento__cell--full banda-inicio portada">
 
           <!-- HERO: saldo disponible, centrado y protagonista (IN.8b, ADR 034
                D2/D3; piloto visual ADR 033 D1/D2 acotado a Inicio).
@@ -787,7 +787,7 @@
                   <p id="hero-lugares-nombre">Hola</p>
                   <span class="tino-sol" data-pose="saluda" aria-hidden="true"><img class="tino-sol__img" src="assets/tino/tino-saluda.svg" alt="" width="662" height="1004" decoding="async" draggable="false"></span>
                 </div>
-                <div class="ini-lugares__pregunta">
+                <div class="ini-lugares__pregunta portada">
                   <h2>¿Dónde tienes tu dinero?</h2>
                   <p>Toca un lugar y escribe cuánto hay. Finko suma por ti.</p>
                 </div>
@@ -2177,7 +2177,7 @@
   </div>
 
   <!-- La primera vez (ADR 271): tu nombre y dónde tienes tu dinero -->
-  <div class="modal-overlay" id="onboarding"
+  <div class="modal-overlay con-portada" id="onboarding"
        role="dialog" aria-modal="true"
        aria-label="Bienvenida a Finko" aria-hidden="true">
     <div class="modal modal--onboarding">
@@ -2565,7 +2565,7 @@
   <!-- BUSCAR EN FINKO (ADR 273): ocupa la pantalla del teléfono. Es un diálogo
        y no una sección para que el teclado abra con el mismo toque: iPhone
        solo lo permite si el foco llega dentro del toque. ui/buscar.js. -->
-  <div class="modal-overlay buscar" id="modal-buscar"
+  <div class="modal-overlay buscar con-portada" id="modal-buscar"
        role="dialog" aria-modal="true" aria-labelledby="buscar-titulo" aria-hidden="true">
     <div class="modal buscar__hoja">
       <h2 class="sr-only" id="buscar-titulo">Buscar en Finko</h2>
@@ -2589,7 +2589,7 @@
   <!-- ¿QUÉ ANOTAMOS? (ADR 275): Registrar en el teléfono. ui/anotar.js. La
        caja y los dos <input type="file"> no se repintan: así no se pierde el
        teclado ni lo escogido. -->
-  <div class="modal-overlay anotar con-mini" id="modal-anotar"
+  <div class="modal-overlay anotar con-mini con-portada" id="modal-anotar"
        role="dialog" aria-modal="true" aria-labelledby="anotar-titulo" aria-hidden="true">
     <div class="modal anotar__hoja">
       <header class="anotar__cab" data-etapa>
@@ -2604,8 +2604,10 @@
           <textarea id="anotar-texto" rows="1" autocomplete="off" autocapitalize="sentences"></textarea>
           <div class="ano-caja__pie" id="anotar-caja-pie"></div>
         </div>
-        <div id="anotar-arriba"></div>
-        <div id="anotar-cuerpo"></div>
+        <div class="anotar__resto">
+          <div id="anotar-arriba"></div>
+          <div id="anotar-cuerpo"></div>
+        </div>
       </form>
       <div class="anotar__pie" id="anotar-pie" data-etapa></div>
       <input type="file" id="anotar-camara" accept="image/*" capture="environment" hidden>

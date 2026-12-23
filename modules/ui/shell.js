@@ -132,17 +132,39 @@ function _ponerTema(light, { alArrancar = false } = {}) {
  * ADR 098 D11 (hallazgo N15): las dos `<meta name="theme-color">` siguen el
  * tema del sistema operativo, no el de Finko. Con el teléfono en oscuro y
  * Finko en claro, la barra de estado quedaba negra sobre una app blanca. En
- * móvil las dos pasan a decir el fondo vigente (`--fk-bg-base`, que también
- * cambia con la piel del perfil niño); en escritorio se dejan como estaban.
+ * móvil las dos pasan a decir lo que se ve arriba: el color de la portada
+ * (`--portada-1`, ADR 285) o, sin portada, el fondo vigente (`--fk-bg-base`,
+ * que también cambia con la piel del perfil niño); en escritorio se dejan
+ * como estaban.
  */
 export function sincronizarColorBarra() {
   if (!window.matchMedia?.('(max-width: 1023px)').matches) return;
-  const color = getComputedStyle(document.body).getPropertyValue('--fk-bg-base').trim();
+  const arriba = [...document.querySelectorAll('.con-portada[data-open]')].pop()
+    ?? document.querySelector('.section.active')
+    ?? document.body;
+  const estilo = getComputedStyle(arriba);
+  const color = (document.body.classList.contains('kid') ? '' : estilo.getPropertyValue('--portada-1').trim())
+    || estilo.getPropertyValue('--fk-bg-base').trim();
   if (!color) return;
   document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
     m.setAttribute('content', color);
   });
 }
+
+/**
+ * Lo mismo al cambiar de sección o abrir una pantalla completa. Después de
+ * pintar: leer el estilo en el toque obligaría a calcularlo dos veces.
+ */
+let _barraPedida = false;
+export function pedirColorBarra() {
+  if (_barraPedida || typeof requestAnimationFrame !== 'function') return;
+  _barraPedida = true;
+  requestAnimationFrame(() => setTimeout(() => {
+    _barraPedida = false;
+    if (typeof document !== 'undefined') sincronizarColorBarra();
+  }, 0));
+}
+EventBus.on('modal:cambio', pedirColorBarra);
 
 /**
  * Aplica un cambio de piel con el fundido del cambio de tema (CFG.7): lo usan
@@ -201,6 +223,7 @@ export function toggleTheme() {
 // ── ACTIVE NAV ──────────────────────────────────────────────────
 
 export function markActiveNav(hash) {
+  pedirColorBarra();
   // .nav-item: sidebar + barra inferior. .bloque-tabs__tab: las lentes del bloque Gastos (ADR 069) y las cuatro modalidades de Ahorro (ADR 104),
   // que son navegación y ya traen data-section.
   document.querySelectorAll(

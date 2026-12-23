@@ -199,7 +199,7 @@ function _htmlCuentas(t) {
 export function htmlMas(d, aviso = null) {
   const estadoCopia = { falta: icon('alert'), bien: icon('check'), '': '' }[d.copia.estado];
   return `
-    <button type="button" class="mas-buscar" data-action="buscar-abrir" aria-haspopup="dialog">${icon('search')}<span>Busca en todo Finko</span></button>
+    <button type="button" class="mas-buscar portada" data-action="buscar-abrir" aria-haspopup="dialog">${icon('search')}<span>Busca en todo Finko</span></button>
     ${aviso ? `<div class="mas-aviso"><span class="mas-aviso__icono">${icon('check')}</span><p><b>${esc(aviso.titulo)}</b>${esc(aviso.texto)}</p></div>` : ''}
     <section class="mas-grupo" aria-labelledby="mas-dinero">
       <h2 class="mas-grupo__titulo" id="mas-dinero">Tu dinero</h2>${_htmlCuentas(d.tesoreria)}

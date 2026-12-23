@@ -46,7 +46,7 @@ function _cabeza(delMes) {
   const n = delMes.length;
   const enCurso = hoy().startsWith(_prefijo());
   return `
-    <div class="dia-cabeza">
+    <div class="dia-cabeza portada">
       <p class="dia-cabeza__mes">Gastaste en <button type="button" class="dia-mes" data-action="dia-elegir-mes" aria-haspopup="dialog" aria-label="Cambiar de mes, ahora ${nombre}">${nombre}${icon('chevron-down')}</button></p>
       <p class="dia-cabeza__total">${_cifra(plata(totalGastos(delMes)), 'dia-total')}</p>
       <p class="dia-cabeza__cuantos">${n ? `${cuantosGastos(n)}, sin contar fijos ni deudas` : enCurso ? 'Todavía no hay gastos anotados' : 'Sin gastos anotados'}</p>

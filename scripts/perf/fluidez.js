@@ -30,6 +30,8 @@
  *                                [--json salida.json] [--trazas carpeta]
  *                                [--url https://finko-brown.vercel.app]
  *
+ * Con la variable CHROMIUM usa ese navegador en vez del de Playwright.
+ *
  * `--trazas` guarda las trazas crudas de la primera ronda (se abren en el panel
  * Performance de DevTools). Sin `--url` levanta su propio servidor (python -m
  * http.server) en un puerto libre; con `--url` mide esa dirección, por ejemplo
@@ -265,21 +267,21 @@ const INTERACCIONES = [
   ['tab Ahorro',       '.sidebar__nav [data-section="ahorro"]',  'document.querySelector("#sec-fondo.active, #sec-ahorro.active")'],
   ['tab Inicio',       '.sidebar__nav [data-section="dash"]',    'document.getElementById("sec-dash").classList.contains("active")'],
   ['tab Gastos (otra)', '.sidebar__nav [data-section="gast"]',   'document.getElementById("sec-gast").classList.contains("active")'],
-  ['abrir Registrar',  '.sidebar__nav [data-action="registrar-abrir-hoja"]', 'document.getElementById("modal-registrar").hasAttribute("data-open")'],
-  ['form Gasto',       '#modal-registrar [data-target-action="nuevo-gasto"]', 'document.getElementById("modal-gasto").hasAttribute("data-open")'],
-  ['cerrar form',      '#modal-gasto [data-action="modal-close"]', '!document.getElementById("modal-gasto").hasAttribute("data-open")'],
-  ['abrir Más',        '.sidebar__nav [data-modal="modal-mas"]', 'document.getElementById("modal-mas").hasAttribute("data-open")'],
-  ['Más a Análisis',   '#modal-mas [data-section="analisis"]',   'document.getElementById("sec-analisis").classList.contains("active")'],
+  // La hoja de anotar es una sola desde el ADR 275, y Más es una sección desde el 273.
+  ['abrir Registrar',  '.sidebar__nav .nav-item--registrar',     'document.getElementById("modal-anotar").hasAttribute("data-open")'],
+  ['cerrar Registrar', '#modal-anotar [data-action="modal-close"]', '!document.getElementById("modal-anotar").hasAttribute("data-open")'],
+  ['abrir Más',        '.sidebar__nav [data-section="mas"]',     'document.getElementById("sec-mas").classList.contains("active")'],
+  ['Más a Análisis',   '#sec-mas a[href="#analisis"]',           'document.getElementById("sec-analisis").classList.contains("active")'],
   ['tab Inicio (otra)', '.sidebar__nav [data-section="dash"]',   'document.getElementById("sec-dash").classList.contains("active")'],
 ];
 
-const SCROLL = ['#dash', '#gast', '#movimientos', '#analisis', '#fondo'];
+const SCROLL = ['#dash', '#gast', '#compromisos', '#movimientos', '#analisis', '#fondo'];
 
 // ── principal ───────────────────────────────────────────────────
 
 async function main() {
   const { url, proc } = URL_EXTERNA ? { url: URL_EXTERNA.replace(/\/$/, ''), proc: null } : await levantarServidor();
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM || undefined });
   const res = { url, cpu: CPU, gastos: GASTOS, rondas: RONDAS, arranque: [], interacciones: {}, scroll: {}, errores: [] };
   try {
     const estado = JSON.stringify(estadoSembrado());

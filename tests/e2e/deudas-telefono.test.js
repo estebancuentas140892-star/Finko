@@ -150,9 +150,13 @@ test('sin deudas pregunta a quién se le debe', async ({ page }) => {
   await expect(page.locator('#modal-compromiso[data-open]')).toBeVisible();
 });
 
-test('en Principiante solo se ve la forma recomendada, y la otra a un toque', async ({ page }) => {
+test('en Principiante va una frase con lo que conviene, y el plan completo a un toque', async ({ page }) => {
   await abrir(page, { ...ESTADO, config: { ...ESTADO.config, nivel: 'principiante' } });
-  await expect(page.locator('.deu-forma')).toHaveCount(1);
-  await page.locator('[data-action="deuda-otra-forma"]').click();
-  await expect(page.locator('.deu-forma')).toHaveCount(2);
+  await expect(page.locator('.deu-razon--corta')).toContainText('Te conviene la avalancha');
+  await expect(page.locator('.deu-forma')).toHaveCount(0);
+  await page.locator('[data-action="deuda-plan"]').click();
+  await expect(hoja(page).getByRole('heading', { name: 'Tu plan' })).toBeVisible();
+  await expect(hoja(page).locator('.deu-forma')).toHaveCount(1);
+  await hoja(page).locator('[data-action="deuda-otra-forma"]').click();
+  await expect(hoja(page).locator('.deu-forma')).toHaveCount(2);
 });
