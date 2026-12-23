@@ -11,7 +11,7 @@
  *     o los usuarios seguirán viendo la versión vieja.
  */
 
-const CACHE_NAME = 'finko-v1064';
+const CACHE_NAME = 'finko-v1065';
 
 // ── Qué cambió entre versiones (PERF.18) ──────────────────────────────────
 // `huellas.js` trae `self.HUELLAS`: ruta → huella del contenido. Cada caché
@@ -73,6 +73,7 @@ const CORE_ASSETS = [
   './styles/ubicarse.css',
   './styles/anotar.css',
   './styles/mano.css',
+  './styles/apunte.css',
   './styles/dia.css',
   './styles/fijos.css',
   './styles/deudas.css',
@@ -180,9 +181,14 @@ const CORE_ASSETS = [
   './modules/dominio/documentos/servicios.js',
   './modules/dominio/compromisos/logic/reparto.js',
   './modules/ui/anotar-fijo.js',
+  './modules/ui/anotar-seccion.js',
   './modules/ui/anotar-tipos.js',
   './modules/ui/anotar-vista.js',
+  './modules/ui/barra-en-hoja.js',
+  './modules/ui/quedo-en.js',
   './modules/ui/mano.js',
+  './modules/ui/apunte.js',
+  './modules/ui/lo-dicho.js',
   './modules/ui/mano-tipos.js',
   './modules/ui/mano-datos.js',
   './modules/ui/mano-guardar.js',

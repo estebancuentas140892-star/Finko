@@ -271,6 +271,8 @@ export { _persona as personaDicha };
 
 const _NO_ES_NOMBRE = new Set(['el', 'la', 'los', 'las', 'un', 'una', 'mi', 'mis', 'su', 'que', 'y', 'con', 'en', 'de', 'del', 'a', 'al', 'por', 'para', 'pesos', 'mil', 'cuotas', 'banco', 'tienda', 'natillera']);
 
+const _ES_UN_DIA = /^(?:hoy|ayer|antier|anteayer|anoche|lunes|martes|miercoles|jueves|viernes|sabado|domingo)$/;
+
 /**
  * A quién se le debe, si es una persona: "le debo a mi mamá" da "Mamá"; "me
  * prestó Juan" o "le debo 300 mil a Juan Pérez", "Juan Pérez".
@@ -299,7 +301,8 @@ function _persona(texto) {
     }
     // "me prestó X", "me prestó mi mamá".
     if ((n[i] === 'presto' || n[i] === 'fio') && n[i - 1] === 'me') {
-      const p = tomar(i + 1);
+      // "Ana me prestó", "mi mamá me fió": quien va antes, si no se dijo después.
+      const p = tomar(i + 1) ?? (_ES_UN_DIA.test(n[i - 2]) ? null : tomar(['mi', 'su'].includes(n[i - 3]) ? i - 3 : i - 2));
       if (p) return p;
     }
   }

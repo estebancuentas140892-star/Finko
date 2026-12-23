@@ -357,8 +357,8 @@
 
             <!-- Boton central "Registrar" (NAV.A2, ADR 024): solo mobile, slot
                  central del bottom nav. No es una sección: es la acción de
-                 registro en la zona del pulgar. Abre siempre "¿Qué anotamos?" y
-                 sugiere lo de la sección donde se toca (ADR 288). -->
+                 registro en la zona del pulgar. Pregunta lo de la sección
+                 donde se toca y, en Inicio, abre "Apunte rápido" (ADR 293). -->
             <button class="nav-item nav-item--registrar nav-item--mobile-only" type="button"
                     data-action="registrar-segun-seccion" data-modal="modal-registrar"
                     aria-label="Registrar: gasto, ingreso, pago o ahorro" aria-haspopup="dialog">
@@ -2638,7 +2638,9 @@
         <div class="anotar__resto" id="mano-cuerpo"></div>
       </div>
       <div class="anotar__pie" id="mano-pie" data-etapa></div>
+      <div id="mano-teclas" data-etapa hidden></div>
       <input type="file" id="mano-archivo" accept="image/*,application/pdf" hidden>
+      <input type="file" id="mano-camara" accept="image/*" capture="environment" hidden>
       <div id="mano-mini"></div>
     </div>
   </div>

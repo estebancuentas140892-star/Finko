@@ -57,6 +57,7 @@ test('al cambiar de tipo queda lo que ya se llenó', async ({ page }) => {
   await page.fill('#mano-monto', '55000');
   await page.fill('#mano-nombre', 'Plan del celular');
   await cambiarA(page, 'fijos');
+  await page.click('[data-clase="servicio"]');
   await expect(page.locator('#mano-titulo')).toHaveText('Pago fijo');
   await expect(page.locator('#mano-monto')).toHaveValue('55.000');
   await expect(page.locator('#mano-nombre')).toHaveValue('Plan del celular');
@@ -67,8 +68,9 @@ test('al cambiar de tipo queda lo que ya se llenó', async ({ page }) => {
 test('un abono: se elige cuál y se ofrece su cuota', async ({ page }) => {
   await abrir(page);
   await elegir(page, 'deudas');
-  await page.click('[data-action="mano-camino"][data-tipo="abono"]');
-  await expect(page.locator('.mano-opcion[aria-pressed="true"]')).toContainText('Davivienda');
+  await page.click('[data-action="mano-abrir"][data-tipo="abono"]');
+  await expect(page.locator('.mano-cual .mano-opcion')).toContainText('Davivienda');
+  await expect(page.locator('#mano-monto')).toHaveValue('150.000');
   await page.fill('#mano-monto', '100000');
   await expect(page.locator('#mano-queda')).toHaveText('Quedas debiendo $800.000.');
   await guardar(page);
@@ -149,7 +151,8 @@ for (const ancho of [320, 390, 430]) {
     expect(tipos).toHaveLength(12);
     for (const tipo of tipos) {
       await page.click(`[data-action="mano-tipo"][data-tipo="${tipo}"]`);
-      if (await page.locator('[data-action="mano-camino"]').count()) await page.locator('[data-action="mano-camino"]').first().click();
+      const camino = page.locator('#modal-mano :is([data-action="mano-camino"], [data-clase])');
+      if (await camino.count()) await camino.first().click();
       await page.fill('#mano-monto', '123456789');
       const seSale = await page.evaluate(() => [...document.querySelectorAll('#modal-mano :is(button, input, textarea, p)')].filter(e => e.checkVisibility() && (e.getBoundingClientRect().right > window.innerWidth + 0.5 || e.getBoundingClientRect().left < -0.5)).map(e => e.id || e.className));
       expect(seSale, tipo).toEqual([]);
@@ -187,6 +190,7 @@ test('con algo guardado, la sección no repite el +', async ({ page }) => {
 test('un servicio con su nombre corto queda completo, y se puede devolver (ADR 291)', async ({ page }) => {
   await abrir(page);
   await elegir(page, 'fijos');
+  await page.click('[data-clase="suscripcion"]');
   await page.fill('#mano-monto', '40000');
   await page.fill('#mano-nombre', 'Win+');
   await page.locator('#mano-nombre').press('Enter');

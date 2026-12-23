@@ -61,8 +61,7 @@ test('contar un pago es del botón Registrar, sin otra caja en la lista (ADR 282
   await abrir(page);
   await expect(page.locator('#sec-compromisos [data-action="fijo-anotar"]')).toHaveCount(0);
   await page.locator('.nav-item--registrar').click();
-  await expect(page.locator('#anotar-titulo')).toHaveText('¿Qué anotamos?');
-  await expect(page.locator('.mano-sugerido')).toContainText('Estás en Fijos');
+  await expect(page.locator('#anotar-titulo')).toHaveText('¿Qué pago hiciste?');
   await expect(caja(page).getByRole('button', { name: 'Foto o archivo' })).toBeVisible();
 });
 

@@ -253,7 +253,7 @@ export function anotarGastos(gastos) {
   renderListaGastos();
   updSaldo();
   return {
-    deshacer: () => _deshacerGastos(ids),
+    ids, deshacer: () => _deshacerGastos(ids),
     sugerir: () => { if (gastos.length === 1) _sugerirLimite(S.gastos.find(g => g.id === ids[0])); },
   };
 }

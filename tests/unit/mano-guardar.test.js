@@ -33,7 +33,7 @@ beforeEach(() => {
 /** Tipo, lo que se llena, dónde queda y cuánto cambia la cuenta de donde sale o a donde llega. */
 const CASOS = [
   ['gasto', { categoria: 'Salud' }, 'gast', -100000, () => S.gastos.length === 1],
-  ['ingreso', {}, 'tesoreria', 100000, () => S.ingresosPuntuales.length === 1],
+  ['ingreso', {}, 'movimientos', 100000, () => S.ingresosPuntuales.length === 1],
   ['transferir', { destinoId: 'b' }, 'movimientos', null, () => saldo('b') === 300000 && saldo('a') <= 900000],
   ['fijos', { frecuencia: 'Mensual', diaPago: 28 }, 'fijos', 0, () => S.compromisos.length === 2 && S.gastos.length === 0],
   ['fijos', { frecuencia: 'Mensual', diaPago: 22, yaPago: true }, 'fijos', -100000, () => S.compromisos.length === 2 && S.gastos.length === 1],

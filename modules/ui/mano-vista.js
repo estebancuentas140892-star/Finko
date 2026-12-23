@@ -6,14 +6,14 @@
 
 import { TARJETA_PREFIJO } from '../core/constants.js';
 import { bancoAvatar } from '../infra/bancos.js';
-import { icon } from '../infra/icons.js';
-import { logoEnElNombre, marcaPorNombre } from '../infra/fila-pago.js';
+import { icon, iconoCategoria } from '../infra/icons.js';
+import { marcaPorNombre } from '../infra/fila-pago.js';
+import { tejaMarca } from '../infra/marcas.js';
 import { miles } from '../infra/miles.js';
 import { parte } from '../infra/partes.js';
 import { esc, f } from '../infra/utils.js';
 import { boton, htmlFicha } from './anotar-vista.js';
-import { EFECTIVO_NUEVO } from './mano-datos.js';
-import { DE_SIEMPRE, FORMULARIOS, GRUPOS, nombreEnFicha } from './mano-tipos.js';
+import { CLASES, CON_MAS_DATOS, DE_SIEMPRE, FORMULARIOS, GRUPOS, GRUPOS_DEL_APUNTE, GRUPOS_DE_CLASES, claseDe, nombreEnFicha } from './mano-tipos.js';
 
 const _icono = tipo => `<span class="parte-icono" aria-hidden="true">${icon(FORMULARIOS[tipo].icono ?? parte(FORMULARIOS[tipo].parte).icono)}</span>`;
 const _LO_TUYO = { transferir: 'lo que pasaste', presto: 'lo que te deben', 'me-pagaron': 'lo que te pagaron' };
@@ -39,24 +39,64 @@ export const htmlLlenarAMano = ({ sugerido, donde }) => `
     <button type="button" class="mano-todas" data-action="mano-abrir" data-tipo="">Ver todas${icon('chevron-right')}</button>
   </section>`;
 
-/** Lo que se dejó a medias: seguir o descartarlo. */
-export const htmlBorrador = (m, texto) => `
+/** Lo que se dejó a medias: seguir o descartarlo. @param {{ seguir?: string, quitar?: string }} [acciones] */
+export const htmlBorrador = (m, texto, { seguir = 'mano-seguir-borrador', quitar = 'mano-quitar-borrador' } = {}) => `
   <div class="mano-borrador">
     <span class="mano-textos"><b>Seguir con ${_LO_TUYO[m.tipo] ?? `tu ${FORMULARIOS[m.tipo].nombre.toLowerCase()}`}</b><span>${esc(texto)}</span></span>
-    <button type="button" class="mano-borrador__quitar" data-action="mano-quitar-borrador" aria-label="Descartar lo que llevabas">${icon('trash')}</button>
-    <button type="button" class="mano-borrador__ir" data-action="mano-seguir-borrador">Seguir</button>
+    <button type="button" class="mano-borrador__quitar" data-action="${quitar}" aria-label="Descartar lo que llevabas">${icon('trash')}</button>
+    <button type="button" class="mano-borrador__ir" data-action="${seguir}">Seguir</button>
   </div>`;
 
-/** "¿Qué es?": todo lo que se puede llenar. */
-export const htmlTodas = ({ elegido, ofrece }) => GRUPOS.map(([titulo, tipos]) => [titulo, tipos.filter(ofrece)]).filter(([, tipos]) => tipos.length).map(([titulo, tipos]) => `
+/**
+ * "¿Qué es?": todo lo que se puede llenar. Desde "Apunte rápido", lo que ya
+ * se puede apuntar ahí va de último, por los datos que ahí no se piden.
+ */
+export const htmlTodas = ({ elegido, ofrece, delApunte = false }) => (delApunte ? GRUPOS_DEL_APUNTE : GRUPOS).map(([titulo, tipos]) => [titulo, tipos.filter(ofrece)]).filter(([, tipos]) => tipos.length).map(([titulo, tipos]) => `
   <section class="mano-elegir">
     <h3 class="ano-titulo">${titulo}</h3>
     <div class="mano-tejas">${tipos.map(t => `
       <button type="button" class="mano-teja mano-teja--alta" data-action="mano-tipo" data-tipo="${t}" data-parte="${FORMULARIOS[t].parte}" aria-pressed="${t === elegido}">
-        <span class="mano-teja__cab">${_icono(t)}${t === elegido ? _listo : ''}</span><b>${nombreEnFicha(t)}</b><span>${FORMULARIOS[t].para}</span>
+        <span class="mano-teja__cab">${_icono(t)}${t === elegido ? _listo : ''}</span><b>${nombreEnFicha(t)}</b><span>${(delApunte && CON_MAS_DATOS[t]) || FORMULARIOS[t].para}</span>
       </button>`).join('')}
     </div>
-  </section>`).join('');
+  </section>`).join('') + (delApunte ? `<button type="button" class="mano-todas" data-action="apunte-mensaje">${icon('nota')}Pegar un mensaje del banco</button>` : '');
+
+/** El dibujo de algo que ya existe: el logo de su marca o el de lo que es. */
+export const htmlLogoDe = (tipo, x) => {
+  const marca = marcaPorNombre(x.nombre);
+  if (marca) return `<span class="ano-logo" aria-hidden="true">${tejaMarca(marca)}</span>`;
+  const { icono } = CLASES.aQuien[x.aQuien] ?? {};
+  return `<span class="parte-icono" aria-hidden="true">${icono ? iconoCategoria(icono) : icon(tipo === 'pago-fijo' ? 'agenda' : FORMULARIOS[tipo].icono ?? parte(FORMULARIOS[tipo].parte).icono)}</span>`;
+};
+const _textosDe = x => `<span class="mano-textos"><b>${esc(x.nombre)}</b><span>${x.sub}</span></span>`;
+
+/**
+ * Lo que ya existe, para tocar cuál se pagó.
+ * @param {string} tipo 'abono' o 'pago-fijo'.
+ * @param {{ id: string, nombre: string, sub: string, aQuien?: string }[]} lista
+ */
+export const htmlLosQueHay = (tipo, lista) => `
+  <ul class="mano-lista" role="list">${lista.map(x => `
+    <li><button type="button" class="mano-opcion" data-action="mano-abrir" data-tipo="${tipo}" data-id="${esc(x.id)}">${htmlLogoDe(tipo, x)}${_textosDe(x)}${icon('chevron-right')}</button></li>`).join('')}
+  </ul>`;
+
+/** Lo nuevo que se puede crear, por lo que es. @param {string} tipo 'fijos' o 'deudas'. */
+export function htmlClases(tipo) {
+  const { clases, parte: parteDe } = FORMULARIOS[tipo];
+  return GRUPOS_DE_CLASES[clases].map(([rotulo, ids]) => `
+    ${rotulo ? `<p class="mano-rotulo">${rotulo}</p>` : ''}
+    <div class="mano-tejas">${ids.map((id) => {
+    const c = CLASES[clases][id];
+    return `<button type="button" class="mano-teja" data-action="mano-abrir" data-tipo="${tipo}" data-clase="${id}" data-parte="${parteDe}"><span class="parte-icono" aria-hidden="true">${iconoCategoria(c.icono)}</span><b>${c.nombre}</b>${ids.length === 1 ? icon('chevron-right') : ''}</button>`;
+  }).join('')}</div>`).join('');
+}
+
+/** "¿Qué deuda es?": lo que ya existe y lo nuevo, en la misma pantalla (ADR 293). */
+export function htmlQueEs(tipo, lista) {
+  const [nuevo, deSiempre] = FORMULARIOS[tipo].caminos;
+  return `${lista.length ? `<section class="mano-elegir"><h3 class="ano-titulo">${deSiempre.titulo}</h3>${htmlLosQueHay(deSiempre.tipo, lista)}</section>` : ''}
+  <section class="mano-elegir"><h3 class="ano-titulo">${nuevo.titulo}</h3>${htmlClases(tipo)}</section>`;
+}
 
 /** Las dos cosas que se pueden anotar de una parte. */
 export const htmlCaminos = tipo => FORMULARIOS[tipo].caminos.map(c => `
@@ -71,52 +111,66 @@ export const htmlError = (campo, error) => (error ? `<p class="mano-error" id="m
 /** El ancho de una cifra, en letras: así queda centrada con su $. */
 export const anchoDelValor = texto => [...(texto || '0')].reduce((n, c) => n + (c === '.' ? 0.27 : 0.6), 0.04).toFixed(2);
 
-export const htmlValor = (m, error) => `
-  <label for="mano-monto">${FORMULARIOS[m.tipo].cuanto}</label>
+/** @param {{ cuanto?: string, que?: string, ejemplo?: string }} [dicho] Lo que aquí se pregunta distinto ("Apunte rápido"). */
+export const htmlValor = (m, error, dicho = {}) => `
+  <label for="mano-monto">${dicho.cuanto ?? claseDe(m)?.cuanto ?? FORMULARIOS[m.tipo].cuanto}</label>
   <span class="mano-valor__campo" style="--n:${anchoDelValor(miles(m.monto ?? ''))}"><span aria-hidden="true">$</span><input type="text" id="mano-monto" inputmode="numeric" autocomplete="off" data-miles placeholder="0" value="${esc(m.monto === null ? '' : miles(m.monto) || '0')}"${error ? ' aria-invalid="true" aria-describedby="mano-error-monto"' : ''}></span>
   ${htmlError('monto', error)}`;
 
-export const htmlNombre = (m, error) => `
+export const htmlNombre = (m, error, dicho = {}) => `
   <div class="mano-nombre"${error ? ' data-error' : ''}>
-    <label for="mano-nombre">${FORMULARIOS[m.tipo].que}</label>
-    <textarea id="mano-nombre" rows="1" maxlength="60" autocomplete="off" autocapitalize="sentences"${error ? ' aria-invalid="true" aria-describedby="mano-error-nombre"' : ''}>${esc(m.nombre)}</textarea>
+    <label for="mano-nombre">${dicho.que ?? claseDe(m)?.que ?? FORMULARIOS[m.tipo].que}</label>
+    <textarea id="mano-nombre" rows="1"${dicho.ejemplo ?? claseDe(m)?.ejemplo ? ` placeholder="Ejemplo: ${dicho.ejemplo ?? claseDe(m).ejemplo}"` : ''} maxlength="60" autocomplete="off" autocapitalize="sentences"${error ? ' aria-invalid="true" aria-describedby="mano-error-nombre"' : ''}>${esc(m.nombre)}</textarea>
     ${htmlError('nombre', error)}
   </div>`;
 
-/** Elegir entre lo que ya existe. @param {{ id: string, nombre: string, sub: string }[]} lista */
-export const htmlCual = (m, lista, error) => `
-  <section class="mano-cual" aria-labelledby="mano-cual-t"${error ? ' data-error' : ''}>
-    <h3 id="mano-cual-t">${FORMULARIOS[m.tipo].cual}</h3>
-    ${htmlError('cual', error)}
-    <ul role="list">${lista.map(x => `
-      <li><button type="button" class="mano-opcion" data-action="mano-poner" data-campo="id" data-valor="${esc(x.id)}" aria-pressed="${x.id === m.id}">
-        <span class="mano-textos"><b>${logoEnElNombre(marcaPorNombre(x.nombre))}${esc(x.nombre)}</b><span>${x.sub}</span></span>${x.id === m.id ? _listo : ''}
-      </button></li>`).join('')}</ul>
+const _seccion = (titulo, cuerpo, error, campo, otra = '') => `
+  <section class="mano-cual" aria-labelledby="mano-${campo}-t"${error ? ' data-error' : ''}>
+    <div class="mano-cual__cab"><h3 id="mano-${campo}-t">${titulo}</h3>${otra}</div>
+    ${htmlError(campo, error)}
+    ${cuerpo}
   </section>`;
+
+/**
+ * Elegir entre lo que ya existe. Ya elegido, queda solo ese: tocarlo ofrece
+ * los demás.
+ * @param {{ id: string, nombre: string, sub: string, aQuien?: string }[]} lista
+ */
+export function htmlCual(m, lista, error) {
+  const elegido = lista.find(x => x.id === m.id);
+  const fila = (x, extra, final) => `<button type="button" class="mano-opcion" ${extra}>${htmlLogoDe(m.tipo, x)}${_textosDe(x)}${final}</button>`;
+  return _seccion(FORMULARIOS[m.tipo].cual, elegido
+    ? fila(elegido, lista.length > 1 ? 'data-action="mano-hoja" data-hoja="cual" aria-haspopup="dialog"' : 'disabled', lista.length > 1 ? icon('chevron-down') : '')
+    : `<ul class="mano-lista" role="list">${lista.map(x => `<li>${fila(x, `data-action="mano-poner" data-campo="id" data-valor="${esc(x.id)}"`, icon('chevron-right'))}</li>`).join('')}</ul>`, error, 'cual');
+}
+
+/** Los mismos, en la hoja de cambiar cuál. */
+export const htmlHojaCual = (m, lista) => `<ul class="mano-lista" role="list">${lista.map(x => `<li><button type="button" class="mano-opcion" data-action="mano-poner" data-campo="id" data-valor="${esc(x.id)}" aria-pressed="${x.id === m.id}">${htmlLogoDe(m.tipo, x)}${_textosDe(x)}${x.id === m.id ? _listo : ''}</button></li>`).join('')}</ul>`;
+
+const _otra = (hoja, texto, dicho) => `<button type="button" class="mano-cual__otra" data-action="mano-hoja" data-hoja="${hoja}" aria-haspopup="dialog" aria-label="${esc(dicho)}">${esc(texto)}</button>`;
+const _deUnToque = (campo, lista, elegido) => `<div class="ano-fichas">${lista.map(x => `<button type="button" class="ano-ficha" data-action="mano-poner" data-campo="${campo}" data-valor="${esc(x.id)}" aria-pressed="${x.id === elegido}">${x.html ?? ''}<span>${esc(x.nombre)}</span></button>`).join('')}</div>`;
 
 /** "¿En qué?", de un límite: las categorías que más se usan. @param {{ nombre: string, html: string }[]} categorias */
-export const htmlEnQue = (m, categorias, error) => `
-  <section class="mano-cual" aria-labelledby="mano-cual-t"${error ? ' data-error' : ''}>
-    <h3 id="mano-cual-t">${FORMULARIOS[m.tipo].cual}</h3>
-    ${htmlError('cual', error)}
-    <div class="ano-fichas">${categorias.map(c => `<button type="button" class="ano-ficha" data-action="mano-poner" data-campo="categoria" data-valor="${esc(c.nombre)}" aria-pressed="${c.nombre === m.categoria}">${c.html}<span>${esc(c.nombre)}</span></button>`).join('')}
-      ${htmlFicha('categoria', `${icon('plus')}<span>Otra</span>`, { flecha: false, accion: 'mano-hoja' })}</div>
-  </section>`;
+export const htmlEnQue = (m, categorias, error) => _seccion(FORMULARIOS[m.tipo].cual, _deUnToque('categoria', categorias.map(c => ({ ...c, id: c.nombre })), m.categoria), error, 'cual', _otra('categoria', 'Otra', 'Otra categoría'));
 
-const _lado = (hoja, rotulo, c) => `
-  <button type="button" class="mano-lado" data-action="mano-hoja" data-hoja="${hoja}" aria-haspopup="dialog">
-    ${c ? bancoAvatar(c.banco, c.icono) : `<span class="ano-logo" aria-hidden="true">${icon('cuentas')}</span>`}<span class="mano-textos"><span>${rotulo}</span><b>${c ? esc(c.nombre) : 'Elige una cuenta'}</b></span>${icon('chevron-down')}
+/** "¿Cuál parte?", de un límite de una sola parte. @param {{ id: string, nombre: string }[]} partes `hayMas`: no caben todas. */
+export const htmlCualParte = (m, partes, hayMas, error) => _seccion('¿Cuál parte?', _deUnToque('subcategoriaId', partes, m.subcategoriaId), error, 'parte', hayMas ? _otra('parte', 'Otra', 'Otra parte') : '');
+
+const _CADA = [['Mensual', 'Mes'], ['Bimestral', '2 meses'], ['Anual', 'Año']];
+/** "¿Cada cuánto se paga?": lo de siempre a un toque. @param {string} otro Cómo se dice, si no es una de esas. */
+export const htmlCadaCuanto = (m, otro) => _seccion('¿Cada cuánto se paga?', _deUnToque('cada', _CADA.map(([id, nombre]) => ({ id, nombre })), m.frecuencia), '', 'cada', _otra('cuando', _CADA.some(([id]) => id === m.frecuencia) ? 'Otro' : otro, 'Otra frecuencia'));
+
+const _lado = (hoja, rotulo, c, sinElegir = 'Elige una cuenta') => `
+  <button type="button" class="mano-lado${c ? '' : ' mano-lado--falta'}" data-action="mano-hoja" data-hoja="${hoja}" aria-haspopup="dialog">
+    ${c ? bancoAvatar(c.banco, c.icono) : `<span class="ano-logo" aria-hidden="true">${icon('cuentas')}</span>`}<span class="mano-textos"><span>${rotulo}</span><b>${c ? esc(c.nombre) : sinElegir}</b></span>${icon('chevron-down')}
   </button>`;
 
-/** De qué cuenta sale y a cuál llega. */
-export const htmlEntre = (m, cuentas, error) => {
-  const de = id => (id === EFECTIVO_NUEVO ? { banco: 'Efectivo', nombre: 'Efectivo' } : cuentas.find(c => c.id === id));
-  return `
+/** De qué cuenta sale y a cuál llega. @param {{ sale: object|null, llega: object|null, sinElegir?: string }} cuentas */
+export const htmlEntre = ({ sale, llega, sinElegir }, error) => `
   <div class="mano-entre"${error ? ' data-error' : ''}>
-    ${_lado('cuenta', 'Sale de', de(m.cuentaId))}${_lado('destino', 'Llega a', de(m.destinoId))}
+    ${_lado('cuenta', 'Sale de', sale)}${_lado('destino', 'Llega a', llega, sinElegir)}
     <button type="button" class="mano-voltear" data-action="mano-voltear" aria-label="Cambiar el orden de las cuentas">${icon('transferencia')}</button>
   </div>${htmlError('cuenta', error)}`;
-};
 
 // ── LOS DATOS ────────────────────────────────────────────────────
 
@@ -140,7 +194,7 @@ export const ficha = (hoja, icono, texto, opciones = {}) => htmlFicha(hoja, `${i
 export const fichaQueCambia = (campo, icono, texto, valor) => `<button type="button" class="ano-ficha" data-action="mano-poner" data-campo="${campo}" data-valor="${valor}">${icon(icono)}<span>${esc(texto)}</span>${icon('cambia')}</button>`;
 
 /** Lo que ayuda a decidir, en una línea. */
-export const htmlDetalle = html => (html ? `<p class="mano-detalle">${icon('info')}<span>${html}</span></p>` : '');
+export const htmlDetalle = (html, icono = 'info') => (html ? `<p class="mano-detalle"${icono === 'alert' ? ' data-aviso' : ''}>${icon(icono)}<span>${html}</span></p>` : '');
 
 export const htmlAviso = a => (a ? `
   <section class="mano-aviso" role="status">
@@ -151,6 +205,13 @@ export const htmlAviso = a => (a ? `
 const _fila = x => ('puesto' in x
   ? `<button type="button" role="switch" class="mano-fila" data-action="mano-poner" data-campo="${x.campo}" data-valor="${x.puesto ? '' : '1'}" aria-checked="${x.puesto}">${icon(x.icono)}<span class="mano-fila__rotulo">${x.rotulo}</span><span class="mano-switch" aria-hidden="true"></span></button>`
   : `<button type="button" class="mano-fila" data-action="mano-hoja" data-hoja="${x.hoja}" aria-haspopup="dialog">${icon(x.icono)}<span class="mano-fila__rotulo">${x.rotulo}</span><b>${esc(x.valor || 'Agregar')}</b>${icon('chevron-right')}</button>`);
+
+/** "¿Cómo la pagas?": lo que se puede dejar así si no se sabe. */
+export const htmlComoLaPagas = (filas, sub) => `
+  <section class="mano-cual" aria-labelledby="mano-como-t">
+    <div class="mano-cual__cab"><h3 id="mano-como-t">¿Cómo la pagas?</h3></div><p class="mano-cual__sub">${sub}</p>
+    <div class="mano-bloque">${filas.map(_fila).join('')}</div>
+  </section>`;
 
 /** "Agregar más datos": lo que no hace falta para guardar. */
 export function htmlMas(filas, abierto) {
@@ -199,5 +260,6 @@ export const htmlHojaCasilla = ({ tipo, rotulo, valor }) => `
   </div>`;
 
 /** Lo que se sabe de cada cosa que ya existe. */
-export const subDe = (tipo, x, plata) => (tipo === 'abono' ? `Debes ${esc(plata(x.debe))}.${x.cuota ? ` Cuota ${esc(f(x.cuota))}` : ''}`
+export const subDe = (tipo, x, plata) => (tipo === 'abono' ? `Debes ${esc(plata(x.debe))}.${x.cuota ? ` ${x.aQuien === 'tarjeta' ? 'Mínimo' : 'Cuota'} ${esc(f(x.cuota))}` : ''}`
+  : tipo === 'pago-fijo' ? [x.cuando, x.son].filter(Boolean).map(t => `${esc(t)}.`).join(' ')
   : tipo === 'me-pagaron' ? `Te debe ${esc(plata(x.debe))}` : `Llevas ${esc(plata(x.lleva))} de ${esc(f(x.meta))}`);

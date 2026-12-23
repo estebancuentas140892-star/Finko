@@ -9,6 +9,7 @@
 
 import { accionRegistrada, registrarAccion } from './actions.js';
 import { filtroDeLente } from '../dominio/compromisos/view.js';
+import { initBarraEnHojas } from './barra-en-hoja.js';
 import { cerrarModal } from './modales.js';
 
 const _esMovil = () => window.matchMedia?.('(max-width: 1023.98px)').matches === true;
@@ -19,12 +20,23 @@ function _lugar() {
   return seccion === 'compromisos' ? { fijo: 'fijos', deuda: 'deudas' }[filtroDeLente()] ?? '' : seccion;
 }
 
+/** Lo que se estaba viendo en el detalle desde donde se tocó el +. */
+function _elegidoEn(hoja) {
+  const id = hoja?.dataset.elegido;
+  if (!id) return null;
+  return hoja.id === 'modal-fijo' ? { lugar: 'fijos', elegido: { tipo: 'pago-fijo', id } } : { lugar: 'deudas', elegido: { tipo: 'abono', id } };
+}
+
 /** Cada acción y con qué abre la pantalla; null la deja como siempre. */
 const PUERTAS = {
   'registrar-abrir-hoja': () => ({}),
-  // El + es el mismo en toda la app: abre "¿Qué anotamos?" y sugiere lo del lugar (ADR 288).
-  'registrar-segun-seccion': () => ({ lugar: _lugar() }),
-  'gasto-elegir-forma': () => ({ tipo: 'gasto' }),
+  // El + pregunta lo de la sección donde está (ADR 293): en Inicio, un apunte rápido; en las que no tienen lo suyo, "¿Qué anotamos?".
+  'registrar-segun-seccion': (el) => {
+    const hoja = el?.closest?.('.modal-overlay');
+    if (hoja) cerrarModal(hoja);
+    return _elegidoEn(hoja) ?? (_lugar() === 'dash' ? { rapido: true } : { lugar: _lugar() });
+  },
+  'gasto-elegir-forma': () => (_lugar() === 'gast' ? { lugar: 'gast' } : { tipo: 'gasto' }),
   // Deudas sigue con su propia hoja para contar.
   'dictar-abrir': el => (el?.dataset?.contexto === 'ingreso' ? { tipo: 'ingreso' } : null),
   // Sin ingresos todavía, "¿Te entró dinero una sola vez?" lleva a lo mismo que el +.
@@ -34,7 +46,7 @@ const PUERTAS = {
   'mensaje-compartido': el => ({ mensaje: el?.dataset?.texto ?? '' }),
   // Fijos (ADR 277): leer la factura de uno, pagar uno que ya existe y agregar uno nuevo.
   'fijo-anotar': ({ dataset: { como, id } }) => ({ tipo: 'pago-fijo', hoja: como === 'foto' ? 'archivo' : '', fijoId: id ?? '' }),
-  'comp-elegir-tipo-nuevo': () => (filtroDeLente() === 'fijo' ? { tipo: 'pago-fijo' } : null),
+  'comp-elegir-tipo-nuevo': () => (filtroDeLente() === 'fijo' ? { lugar: 'fijos' } : null),
   'comp-elegir-tipo-nuevo-ir': el => (el?.dataset?.tipo === 'fijo' ? { tipo: 'fijos' } : null),
   'fijo-agregar': el => ({ tipo: 'fijos', texto: el.dataset.nombre ?? '' }),
   'registrar-volver': (el) => {
@@ -47,6 +59,7 @@ const PUERTAS = {
 /** Se llama una vez desde bootstrap.js, con las acciones de los dominios ya registradas. */
 export function initAnotar() {
   if (!document.getElementById('modal-anotar')) return;
+  initBarraEnHojas(_esMovil);
   const cargar = () => import('./anotar.js');
   for (const [accion, con] of Object.entries(PUERTAS)) {
     const deSiempre = accionRegistrada(accion);
