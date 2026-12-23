@@ -2,7 +2,7 @@
 
 > Punto de entrada para Claude Code y cualquier asistente de IA al abrir esta carpeta.
 > Acá vive la **norma**. Los procedimientos viven en `.claude/skills/`; la referencia, en `docs/`.
-> Revisado: 2026-12-18.
+> Revisado: 2026-12-23.
 
 ---
 
@@ -21,6 +21,7 @@ Leer solo lo que la tarea pide. La columna de la derecha evita el error más car
 | Documento | Cuándo leerlo | Qué NO buscar ahí |
 |---|---|---|
 | [`docs/HANDOFF.md`](docs/HANDOFF.md) | siempre, al arrancar: dónde estamos hoy, métricas, últimas 5 tareas | historia, workflow, comandos, runbooks |
+| [`docs/RELEVO.md`](docs/RELEVO.md) | **siempre, al arrancar y al parar:** qué está haciendo cada cuenta, pedidos a Claude Design, lo decidido en el chat | tareas sin empezar, historia |
 | [`docs/BOARD.md`](docs/BOARD.md) | al elegir en qué trabajar | tareas cerradas: se borran al cerrar |
 | [`docs/contexto/`](docs/contexto/README.md) | **antes de tocar una sección**: qué piezas la componen, riesgos, pendientes | prioridades, cronología |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | secciones 1 a 12: capas, flujo de datos, EventBus, convenciones técnicas. **Sección 13 (mapa operativo):** sección visible → carpeta → archivos clave, índice de estilos y síntoma → dónde mirar | el inventario archivo por archivo: eso lo responde `ls` |
@@ -38,6 +39,8 @@ Leer solo lo que la tarea pide. La columna de la derecha evita el error más car
 ## 2. Workflow obligatorio
 
 Reglas del usuario. Aplican siempre, sin pedirlas en cada sesión.
+
+**Dos cuentas, un solo hilo.** Finko se trabaja desde la cuenta de Esteban y la de Linay, que no ven los chats de la otra. Antes de empezar: leer [`docs/RELEVO.md`](docs/RELEVO.md) y los PR abiertos, también los borradores; si la otra cuenta ya tiene ese frente, no se repite. Al empezar, PR en borrador antes de programar. Al terminar o hacer una pausa, todo en GitHub y el relevo al día.
 
 **Una tarea a la vez.** No saltar al paso siguiente sin que la tarea activa esté verificada en la app y commiteada. La tarjeta "En proceso" no se abandona por ideas nuevas.
 
