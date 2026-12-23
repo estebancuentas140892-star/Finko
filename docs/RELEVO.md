@@ -59,9 +59,10 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### Revisión de toda la app como tres personas
 
-- **Cuenta:** Esteban, desde el 2026-12-23.
-- **Va en:** recorriendo cada sección en el teléfono con datos inventados, como la persona que se desanima, la juiciosa y el experto.
-- **Entrega:** un informe con qué mejorar, modificar o eliminar. No cambia código: Esteban elige qué se hace.
+- **Cuenta:** Esteban, desde el 2026-12-23. **Terminada la revisión;** no cambió código.
+- **Quedó:** doce errores en [`BUGS.md`](BUGS.md), BUG-040 a BUG-051, y un informe con lo que conviene modificar y quitar, que tiene Esteban.
+- **Se espera:** que Esteban elija qué se hace primero.
+- **Ojo:** BUG-042 y el retiro del BUG-051 son del + (PR 115). BUG-043 toca el rediseño de la tarjeta: al pedido le falta el caso "compra después de haber pagado".
 
 ### Documentos fáciles de leer (ORD.2)
 
