@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8339/8339 (2026-12-23) |
-| Tests E2E | 1.090 pasan, 60 fallan (2026-12-23), también en `main` antes de ASP.1: buscan pasos o textos que ya cambiaron (`ahorro-tarjeta-viva`, `captura-guiada`, `a11y-gastos`, `teclado-*`). `nube` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 8347/8347 (2026-12-23) con axe-core 4.14; la 4.11 que fija `pnpm-lock.yaml` marca un falso positivo en `a11y.test.js` |
+| Tests E2E | 1.146 pasan, 7 fallan (2026-12-23), igual sobre `dist/`: `a11y-gastos`, `anotar` y `monedas` en dólares, `movil-mv2`. `nube`, `primer-uso` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
