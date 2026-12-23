@@ -1,6 +1,6 @@
 # ADR 291 - Finko reconoce un servicio por su nombre corto
 
-**Estado:** Aceptada y aplicada (2026-12-23, SW v1062).
+**Estado:** Aceptada y aplicada (2026-12-23, SW v1063).
 **Fecha:** 2026-12-23
 **Autores:** Claude Opus 5.6.
 **Relación:** amplía el [025](025-logotipos-de-marca-y-tejas.md) (D4) y el [281](281-el-logo-de-la-empresa.md). Sigue el [288](288-un-solo-formulario-desde-el-mas.md).

@@ -26,7 +26,10 @@
 ## 2. Últimas 5 tareas cerradas
 
 **El servicio por su nombre corto - 2026-12-23**
-"Win+" es Win+ Fútbol y "prime", Prime Video ([ADR 291](DECISIONS/291-el-servicio-por-su-nombre-corto.md)). SW v1062.
+"Win+" es Win+ Fútbol y "prime", Prime Video ([ADR 291](DECISIONS/291-el-servicio-por-su-nombre-corto.md)). SW v1063.
+
+**Límites tiene su propio color - 2026-12-23**
+Ya no usa el durazno de Día a día. SW v1062.
 
 **Límites dice cuánto queda - 2026-12-23**
 Pantalla nueva en el teléfono; "cerca" desde el 80 % ([ADR 290](DECISIONS/290-limites-dice-cuanto-queda.md)). SW v1061.
@@ -36,9 +39,6 @@ De Netflix a ViX cambia también el logo. SW v1060.
 
 **El límite en fila y dos consejos más - 2026-12-23**
 "Ten cuidado" con todo en filas; consejos por avances y por un límite que se acerca. SW v1059.
-
-**Las secciones no repiten el + - 2026-12-23**
-Salen los "Agregar" que el + ya cubre ([ADR 289](DECISIONS/289-la-seccion-no-repite-el-mas.md)). SW v1058.
 
 ---
 

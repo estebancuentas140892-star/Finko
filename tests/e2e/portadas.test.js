@@ -11,7 +11,7 @@ for (const width of [320, 393]) {
   test(`cada sección trae su portada y nada se sale, a ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await sembrar(page, estadoBase());
-    for (const [hash, parte] of [['dash', 'inicio'], ['gast', 'gast'], ['fijos', 'fijos'], ['deudas', 'deudas'], ['presupuesto', 'gast'], ['mas', 'mas']]) {
+    for (const [hash, parte] of [['dash', 'inicio'], ['gast', 'gast'], ['fijos', 'fijos'], ['deudas', 'deudas'], ['presupuesto', 'presupuesto'], ['mas', 'mas']]) {
       await page.goto(`/#${hash}`);
       await expect(page.locator('.section.active .portada:visible').first()).toBeVisible();
       await expect(barra(page)).toHaveAttribute('content', await color(page, `--fk-portada-${parte}-1`));
