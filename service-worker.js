@@ -4,14 +4,17 @@
  * Estrategia: Cache First.
  *   install  → precachea CORE_ASSETS; OPTIONAL_ASSETS se cachean sin bloquear.
  *              Lo que no cambió se copia del caché anterior, sin red (PERF.18).
- *   activate → elimina caches de versiones anteriores.
+ *   activate → deja el caché de la versión anterior y borra los demás.
  *   fetch    → sirve desde cache; si no está, va a red y actualiza cache.
+ *
+ * Este archivo lista los módulos sueltos. Al publicar, `scripts/publicar.js` los
+ * cambia en la copia de `dist/` por los dos archivos juntos (ADR 294).
  *
  * ⚠️  Bumpear CACHE_NAME cada vez que cambien assets en producción,
  *     o los usuarios seguirán viendo la versión vieja.
  */
 
-const CACHE_NAME = 'finko-v1064';
+const CACHE_NAME = 'finko-v1065';
 
 // ── Qué cambió entre versiones (PERF.18) ──────────────────────────────────
 // `huellas.js` trae `self.HUELLAS`: ruta → huella del contenido. Cada caché
@@ -527,7 +530,7 @@ self.addEventListener('install', (event) => {
  * El caché de la versión anterior que terminó de instalarse, con sus huellas;
  * `null` si no hay (instalación nueva, o versión anterior a PERF.18).
  *
- * @returns {Promise<{ cache: Cache, huellas: Record<string, string> } | null>}
+ * @returns {Promise<{ nombre: string, cache: Cache, huellas: Record<string, string> } | null>}
  */
 async function _versionAnterior() {
   const nombres = (await caches.keys())
@@ -536,7 +539,7 @@ async function _versionAnterior() {
   for (const nombre of nombres) {
     const cache = await caches.open(nombre);
     const huellas = await cache.match(HUELLAS_CLAVE);
-    if (huellas) return { cache, huellas: await huellas.json() };
+    if (huellas) return { nombre, cache, huellas: await huellas.json() };
   }
   return null;
 }
@@ -559,82 +562,38 @@ async function _guardar(cache, previo, url) {
 
 // ── ACTIVATE ───────────────────────────────────────────────────────────────
 self.addEventListener('activate', (event) => {
-  // El claim va DESPUÉS del traspaso, no en paralelo (UPD.2): reclamar la
-  // página con el cache a medio poblar es justamente el hueco por el que se
-  // colaba el 503. Cuesta los pocos cientos de milisegundos del traspaso y
-  // garantiza que cuando esta versión toma el control, su cache está completo.
-  event.waitUntil(_traspasarYPurgar().then(() => self.clients.claim()));
+  event.waitUntil(_purgarViejos().then(() => self.clients.claim()));
 
   // clients.claim() hace que este SW controle la página apenas se activa.
   // En la PRIMERA instalación (no había SW antes) eso habilita el modo offline
   // de inmediato. En una ACTUALIZACIÓN, junto con el skipWaiting del install,
   // es lo que hace que la página en curso pase a este SW y que se dispare
-  // 'controllerchange': la señal que sw-register.js usa para recargar una sola
-  // vez y con guardas.
+  // 'controllerchange': la señal que sw-register.js usa para avisar.
 });
 
 /**
- * Traspasa al cache nuevo lo que el viejo tenía y este no, y solo después
- * borra los caches de versiones anteriores (UPD.2).
+ * Borra los cachés de versiones viejas, menos el de la anterior (ADR 294 D3).
  *
- * ## El defecto que corrige
+ * El anterior se queda porque sus archivos todavía hacen falta: los pide una
+ * página que abrió antes de que esta versión tomara el control. Cada una recibe
+ * así los archivos de su propia versión, nunca una mezcla de dos. También cubre
+ * lo que cubría el traspaso de UPD.2: si a la lista le falta un archivo, el que
+ * ya estaba en el teléfono sigue sirviendo sin red.
  *
- * La estrategia es Cache First con relleno en `fetch`: un asset que NO está en
- * `CORE_ASSETS` igual termina cacheado la primera vez que el navegador lo pide.
- * Durante meses eso tapó una omisión: siete módulos que la app importa de forma
- * estática nunca estuvieron en la lista de precache, entre ellos
- * `infra/cuenta-helper.js`, que importan 18 módulos.
+ * Antes esos archivos se copiaban al caché nuevo, uno por uno. Abrir la app
+ * mientras tanto esperaba a que la copia terminara: era parte de la demora
+ * después de cada publicación.
  *
- * Mientras la instalación no se actualizaba, funcionaba: esos siete vivían en
- * el cache por relleno. Al actualizar, el `activate` borraba el cache anterior
- * **con ellos dentro** y el cache nuevo no los traía, así que una instalación
- * existente quedaba con menos assets que antes de actualizar. Con red no se
- * notaba (el relleno los volvía a pedir); sin red, cada uno devolvía el 503 de
- * más abajo, y como el grafo de imports es estático y no hay ningún
- * `import()` dinámico en el proyecto, un solo 503 impide que `bootstrap.js`
- * llegue a correr: la app queda en el HTML estático, sin nada de lo que
- * pintan los módulos. Se lee como "volví a una versión vieja".
- *
- * ## Por qué el traspaso y no solo completar la lista
- *
- * La lista ya está completa y un test la guarda (`tests/unit/sw-precache.test.js`).
- * Pero la lista se mantiene a mano, y este mismo error tardó meses en verse.
- * El traspaso es la red de abajo: **una actualización nunca puede dejar a una
- * instalación con menos de lo que ya tenía**, aunque la lista vuelva a quedar
- * corta. No borra nada del usuario, no depende de la red y no cambia el
- * comportamiento de una instalación nueva (no hay cache anterior que traspasar).
- *
- * Solo traspasa respuestas del mismo origen: lo de terceros no se sirve desde
- * acá (la CSP lo prohíbe) y no tiene por qué sobrevivir a una versión.
+ * Si ninguno trae huellas (instalación anterior a PERF.18) no se sabe cuál
+ * terminó de instalarse: se quedan todos hasta la próxima versión.
  */
-async function _traspasarYPurgar() {
-  const nombres = await caches.keys();
-  const viejos  = nombres.filter((n) => n !== CACHE_NAME && n.startsWith('finko-'));
-  if (viejos.length === 0) return _purgarLectoresViejos();
-
-  const nuevo = await caches.open(CACHE_NAME);
-  // Una sola lectura de lo que ya está, no una por archivo: mientras el SW se
-  // activa, abrir la app espera (PERF.18).
-  const yaEstan = new Set((await nuevo.keys()).map((r) => r.url));
-
-  for (const nombre of viejos) {
-    const viejo = await caches.open(nombre);
-    const claves = await viejo.keys();
-
-    for (const req of claves) {
-      try {
-        if (new URL(req.url).origin !== self.location.origin) continue;
-        if (yaEstan.has(req.url)) continue;        // la versión nueva ya lo trae
-        const res = await viejo.match(req);
-        if (res && res.ok) await nuevo.put(req, res.clone());
-      } catch {
-        // Una entrada ilegible no puede bloquear la activación: el relleno de
-        // `fetch` la recupera en la primera carga con red.
-      }
-    }
+async function _purgarViejos() {
+  const anterior = await _versionAnterior();
+  if (anterior) {
+    const sobran = (await caches.keys())
+      .filter((n) => n.startsWith('finko-') && n !== CACHE_NAME && n !== anterior.nombre);
+    await Promise.all(sobran.map((n) => caches.delete(n)));
   }
-
-  await Promise.all(viejos.map((n) => caches.delete(n)));
   await _purgarLectoresViejos();
 }
 
@@ -697,6 +656,17 @@ function _rutaDeNotificacion(data) {
 }
 
 // ── FETCH ──────────────────────────────────────────────────────────────────
+
+/**
+ * Lo guardado para `request`: lo de esta versión y, si no lo trae, lo de la
+ * anterior. El orden va escrito porque `caches.match()` solo empieza por el
+ * caché más viejo.
+ */
+async function _guardado(request, opciones) {
+  const propio = await caches.open(CACHE_NAME);
+  return (await propio.match(request, opciones)) ?? caches.match(request, opciones);
+}
+
 self.addEventListener('fetch', (event) => {
   // Solo interceptar GETs del mismo origen.
   if (event.request.method !== 'GET') return;
@@ -711,19 +681,18 @@ self.addEventListener('fetch', (event) => {
   }
 
   // ADR 144 D4: un acceso directo del ícono abre `/?accion=...`. Es el mismo
-  // shell que `/`: se sirve ese y no se guarda una copia aparte, que el
-  // traspaso de `activate` arrastraría vieja de una versión a la siguiente.
+  // shell que `/`: se sirve ese y no se guarda una copia aparte.
   if (event.request.mode === 'navigate' && url.search) {
     event.respondWith(
-      caches.match(event.request, { ignoreSearch: true })
+      _guardado(event.request, { ignoreSearch: true })
         .then((cached) => cached || fetch(event.request))
-        .catch(() => caches.match('./')),
+        .catch(() => _guardado('./')),
     );
     return;
   }
 
   event.respondWith(
-    caches.match(event.request).then((cached) => {
+    _guardado(event.request).then((cached) => {
       // Cache hit → devolver inmediatamente.
       if (cached) return cached;
 
@@ -749,7 +718,7 @@ self.addEventListener('fetch', (event) => {
         .catch(() => {
           // Sin red y sin cache: para navegación, devolver el shell.
           if (event.request.mode === 'navigate') {
-            return caches.match('./');
+            return _guardado('./');
           }
           // Para otros recursos: dejar que el error llegue al cliente.
           return new Response('Sin conexión', {

@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### perf(publicación): PERF.19, los archivos se juntan al publicar · 2026-12-23
+
+[ADR 294](DECISIONS/294-los-archivos-se-juntan-al-publicar.md), ficha [`contexto/transversal.md`](contexto/transversal.md) (aviso de actualización), medidas en [`BASELINE.md`](../scripts/perf/BASELINE.md). SW v1065.
+
+- Abrir la app baja de 3,5 a 1,1 segundos en un Android lento simulado: lee 13 archivos y no 250.
+- Vercel publica `dist/`, que arma `scripts/publicar.js`. En el repositorio nada cambia de forma: un archivo nuevo se suma a la lista del SW, como siempre. Tras traer `main`, `pnpm install` una vez (esbuild).
+- El caché de la versión anterior se queda hasta la siguiente en vez de copiarse. Un HTML ya no puede quedar con el código de otra versión.
+- `publicado.test.js` es la primera prueba del SW real en un navegador.
+
 ### docs(relevo): REL.1, un relevo entre las dos cuentas · 2026-12-23
 
 [`RELEVO.md`](RELEVO.md). Sin cambios en la app, sin bump del SW.
