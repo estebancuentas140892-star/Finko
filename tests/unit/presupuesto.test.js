@@ -1814,19 +1814,12 @@ describe('Límites en el teléfono (ADR 132 D8)', () => {
     expect(h.querySelector('.hero-limites__pie')).toBeNull();
   });
 
-  it('la alerta es una sola: la del límite más cerca, en ámbar; el pasado no lleva franja (GAS.13e, ADR 188 D5)', () => {
+  it('no hay franja de alerta: el que se pasó o está cerca lo dice su fila y se resuelve en Inicio (ADR 284)', () => {
     S.presupuestos.push(presupuesto({ id: 'p3', categoria: 'Ropa', montoMensual: 100_000 }));
     S.gastos.push(gasto({ id: 'g3', categoria: 'Ropa', monto: 91_000, fecha: dia(1) }));
     renderPanelPresupuesto();
-    let alertas = panel().querySelectorAll('.limites-alerta');
-    expect(alertas).toHaveLength(1);
-    expect(alertas[0].classList.contains('franja-alerta--ambar')).toBe(true);
-    expect(alertas[0].dataset.id).toBe('p3');
-    expect(alertas[0].querySelector('.franja-alerta__titulo').textContent).toBe('Ropa va en 91 %');
-    S.presupuestos.pop();
-    renderPanelPresupuesto();
-    alertas = panel().querySelectorAll('.limites-alerta');
-    expect(alertas).toHaveLength(0);
+    expect(panel().querySelector('.franja-alerta')).toBeNull();
+    expect(panel().querySelectorAll('.limite-fila--estado[data-estado="excedido"]').length).toBeGreaterThan(0);
   });
 
   it('la sugerencia propone la categoría sin tope con más gastos y "Ahora no" la calla en el mes', () => {

@@ -82,13 +82,20 @@ test.describe('Al anotar', () => {
   });
 });
 
-test.describe('Lo que ya se repitió', () => {
-  test('"Pasarlo" mueve el pago de este mes; los de antes se quedan', async ({ page }) => {
+test.describe('Lo que ya se repitió, en Inicio (ADR 284)', () => {
+  const repetido = page => page.locator('#panel-atencion-hoy .res-fila[data-clave^="repetido:"]');
+  const enInicio = async (page) => {
+    await page.evaluate(() => { location.hash = '#dash'; });
+    await expect(page.locator('#sec-dash.active')).toBeVisible();
+  };
+
+  test('"Pasar a Fijos" mueve el pago de este mes; los de antes se quedan', async ({ page }) => {
     await abrir(page, estado(REPETIDO));
-    const tarjeta = page.locator('.dia-repetido');
-    await expect(tarjeta.locator('h2')).toHaveText('Pagaste internet tres meses seguidos. ¿Lo pasamos a Fijos?');
-    await expect(tarjeta).toContainText('Quedaría en $62.000. Cada mes, el 22.');
-    await tarjeta.getByRole('button', { name: 'Pasarlo' }).click();
+    await enInicio(page);
+    const tarjeta = repetido(page);
+    await expect(tarjeta).toContainText('Internet se repite hace 3 meses. ¿Es un pago fijo?');
+    await expect(tarjeta.locator('.res-monto')).toHaveText('$62.000');
+    await tarjeta.getByRole('button', { name: 'Pasar a Fijos' }).click();
     await expect(aviso(page)).toContainText('Sale de Día a día y queda pagado en Fijos. Tu cuenta no cambia.');
     await expect(tarjeta).toHaveCount(0);
     await expect.poll(async () => (await leerEstado(page)).gastos.map(g => Boolean(g.compromisoId))).toEqual([false, false, true]);
@@ -101,17 +108,20 @@ test.describe('Lo que ya se repitió', () => {
 
   test('si este mes falta por pagar, crea el fijo sin tocar los gastos', async ({ page }) => {
     await abrir(page, estado(['09', '10', '11'].map((m, i) => gasto(`g${i}`, `2026-${m}-26`)), 'intermedio'));
-    await page.locator('.dia-repetido').getByRole('button', { name: 'Pasarlo' }).click();
+    await enInicio(page);
+    await repetido(page).getByRole('button', { name: 'Pasar a Fijos' }).click();
     await expect(aviso(page)).toContainText('Toca el 26 de diciembre. Lo que ya pagaste no cambia.');
     await expect.poll(async () => (await leerEstado(page)).gastos.some(g => g.compromisoId)).toBe(false);
     await expect.poll(async () => (await guardado(page)).fijos).toBe(1);
   });
 
-  test('"No es fijo" no vuelve a salir, ni al anotarlo; en Avanzado no sale', async ({ page }) => {
+  test('"No" no vuelve a salir, ni al anotarlo; en Avanzado no sale', async ({ page }) => {
     await abrir(page, estado(REPETIDO));
-    await page.locator('.dia-repetido').getByRole('button', { name: 'No es fijo' }).click();
+    await expect(page.locator('#sec-gast')).not.toContainText('¿Es un pago fijo?');
+    await enInicio(page);
+    await repetido(page).getByRole('button', { name: /^No, / }).click();
     await expect(aviso(page)).toContainText('Listo, sigue en Día a día');
-    await expect(page.locator('.dia-repetido')).toHaveCount(0);
+    await expect(repetido(page)).toHaveCount(0);
     await expect.poll(async () => (await leerEstado(page)).config.recurrentesDescartados?.length).toBe(1);
     await anotar(page, 'Internet 62 mil');
     await expect(page.locator('#anotar-titulo')).toHaveText('Tu gasto');
@@ -120,7 +130,8 @@ test.describe('Lo que ya se repitió', () => {
     await abrir(page, estado(REPETIDO, 'avanzado'));
     await page.reload();
     await expect(page.locator('.dia-cabeza')).toBeVisible();
-    await expect(page.locator('.dia-repetido')).toHaveCount(0);
+    await enInicio(page);
+    await expect(repetido(page)).toHaveCount(0);
   });
 });
 

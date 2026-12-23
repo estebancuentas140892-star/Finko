@@ -1,14 +1,12 @@
 /**
- * inicio-hoy.test.js - Los pagos del mes en Inicio, en el teléfono (ADR 099, ADR 270).
+ * inicio-hoy.test.js - "Por resolver" en Inicio, en el teléfono (ADR 099, ADR 284).
  *
  * Cubre en el navegador lo que los unitarios no pueden medir:
- * - ADR 270 D3: lo vencido y lo de hoy, cada uno con su botón; lo que viene,
- *   por día, en la misma lista; y lo que no es un pago, aparte. Los paneles
- *   que reemplaza no se ven bajo 1024px.
- * - "Ver y pagar los N" abre el lote con esos mismos pagos.
+ * - ADR 284: lo vencido, lo de hoy, lo de esta semana y lo demás en una sola
+ *   lista; tres a la vista y "Ver todos". Los paneles que reemplaza no se ven
+ *   bajo 1024px. Un límite pasado se revisa desde ahí.
+ * - "Marcar varios pagos juntos" abre el lote.
  * - Escritorio no cambia: la lista no existe y los paneles siguen.
- * - INI.1 (ADR 149 D2): el límite pasado ya no está en "Atención hoy"; lo dice
- *   "Novedades", en los dos anchos.
  * - A 320px nada desborda a lo ancho.
  * - D6 y D7 (MV2.15c): el avatar abre la hoja de perfil, que lleva a cada
  *   bloque de Ajustes y le pasa el teléfono a un niño; sin engranaje.
@@ -66,58 +64,78 @@ async function abrir(page, st = estado()) {
   await page.clock.setFixedTime(HOY);
   await sembrar(page, st);
   await page.goto('/#dash');
-  await page.waitForSelector('#panel-atencion-hoy:not([hidden]) .atencion-hoy__fila', { timeout: 10_000 });
+  await page.waitForSelector('#panel-atencion-hoy:not([hidden]) .res-fila', { timeout: 10_000 });
 }
 
 test.describe('MV2.15a - Atención hoy en móvil (ADR 099)', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test('lo de hoy con su botón, lo que viene por día y lo demás aparte (ADR 270 D3)', async ({ page }) => {
+  test('una sola lista: lo vencido, lo de hoy, lo de esta semana y lo demás (ADR 284 D2)', async ({ page }) => {
     await abrir(page);
     const lista = page.locator('#panel-atencion-hoy');
-    await expect(lista.locator('#atencion-hoy-titulo')).toHaveText('De aquí a fin de mes');
-    await expect(lista.locator('.ini-ahora .ini-nombre')).toHaveText(['Arriendo', 'Plan Claro']);
-    await expect(lista.locator('.ini-ahora__estado')).toHaveText(['Venció el 5 de agosto', 'Vence hoy']);
-    await expect(lista.locator('.ini-ahora__pagar')).toHaveText(['Pagar $1.350.000', 'Pagar $65.000']);
-    await expect(lista.locator('[data-action="inicio-pagar-lote"]')).toHaveText('Pagar los 2');
-    // Lo de mañana: lo que te deben entra, el colegio se paga.
-    await expect(lista.locator('.ini-proximo .ini-nombre')).toHaveText(['Juan te debe', 'Colegio']);
-    await expect(lista.locator('.ini-proximo .ini-cifra')).toHaveText(['+$100.000', '$682.016']);
-    await expect(lista.locator('.ini-proximo__cuando')).toHaveText(['Mañana', 'Mañana']);
+    await expect(lista.locator('#atencion-hoy-titulo')).toHaveText('Por resolver');
+    await expect(lista.locator('.res-textos')).toHaveText(['El arriendo venció el 5 de agosto', 'El plan Claro vence hoy', 'El colegio vence mañana']);
+    await expect(lista.locator('.res-fila').first()).toHaveClass(/res-fila--rojo/);
+    await expect(lista.locator('.res-fila--rojo')).toHaveCount(1);
     // 3.000.000 menos 2.097.016 de pagos hasta el 31.
-    await expect(lista.locator('.ini-despues__cifra')).toHaveText('$902.984');
+    await expect(lista.locator('a[href="#agenda"]')).toContainText('3 pagos hasta el 31. Te quedan libres $902.984.');
 
-    await expect(lista.locator('.ini-subtitulo')).toHaveText('También necesita tu atención');
-    const otras = lista.locator('.atencion-hoy__lista--otras .fila-atencion');
-    await expect(otras).toHaveCount(1);
-    await expect(otras.locator('.fila-atencion__nombre')).toHaveText('Tu ingreso del 1 de ago');
-    await expect(otras.locator('.fila-atencion__estado--info')).toHaveText('Sin distribuir');
+    await lista.locator('[data-action="resolver-todos"]').click();
+    const hoja = page.locator('#modal-resolver[data-open]');
+    await expect(hoja.locator('.res-textos').nth(3)).toContainText('Restaurantes pasó su límite por $50.000');
+    await expect(hoja.locator('.res-textos').nth(4)).toHaveText('Tu ingreso del 1 de agosto está sin repartir');
     for (const id of ['#panel-vencidos', '#panel-distribuir-inicio', '#label-atencion-hoy']) {
       await expect(page.locator(id)).toBeHidden();
     }
-    // INI.1 (ADR 149 D2): el límite pasado es novedad.
-    await expect(page.locator('#panel-limites')).toHaveCount(0);
-    await expect(page.locator('#panel-novedades')).toContainText('Restaurantes pasó su límite');
+    await expect(page.locator('#panel-novedades')).toBeHidden();
   });
 
-  test('lo que viene abre su ficha, y lo que te deben lleva a su sección', async ({ page }) => {
+  test('un límite pasado se revisa ahí mismo: subirlo lo saca de la lista, y se deshace', async ({ page }) => {
     await abrir(page);
-    const lista = page.locator('#panel-atencion-hoy');
-    await expect(lista.locator('.ini-proximo', { hasText: 'Juan te debe' })).toHaveAttribute('href', '#personales');
-    await lista.locator('.ini-proximo', { hasText: 'Colegio' }).click();
-    await expect(page.locator('#modal-fijo[data-open] .fijo-papel__nombre')).toHaveText('Colegio');
+    await page.locator('[data-action="resolver-todos"]').click();
+    const hoja = page.locator('#modal-resolver[data-open]');
+    await hoja.locator('[data-action="resolver-limite"]').click();
+    await expect(hoja.locator('#resolver-titulo')).toHaveText('Restaurantes pasó su límite');
+    await expect(hoja.locator('#resolver-monto')).toHaveValue('250.000');
+    await hoja.locator('#resolver-monto').fill('300000');
+    await hoja.getByRole('button', { name: 'Guardar límite' }).click();
+    await expect(page.locator('#modal-resolver[data-open]')).toHaveCount(0);
+    await expect(page.locator('.fk-toast')).toContainText('Subiste el límite de Restaurantes');
+    const pendientes = () => page.locator('#panel-atencion-hoy [data-action="resolver-todos"]');
+    await expect(pendientes()).toHaveText('Ver todos (4)');
+    await page.locator('.fk-toast__accion', { hasText: 'Deshacer' }).click();
+    await expect(pendientes()).toHaveText('Ver todos (5)');
   });
 
-  test('con cuatro para hoy: tres a la vista y "Ver y pagar los 4" abre el lote con todos (D3)', async ({ page }) => {
+  test('"Dejarlo así este mes" lo calla sin cambiar el límite', async ({ page }) => {
+    await abrir(page);
+    await page.locator('[data-action="resolver-todos"]').click();
+    await page.locator('#modal-resolver [data-action="resolver-limite"]').click();
+    await page.getByRole('button', { name: 'Dejarlo así este mes' }).click();
+    await expect(page.locator('#panel-atencion-hoy [data-action="resolver-todos"]')).toHaveText('Ver todos (4)');
+    await page.evaluate(() => { location.hash = '#presupuesto'; });
+    await expect(page.locator('#sec-presupuesto .limite-fila')).toContainText('de $200.000');
+  });
+
+  test('las pestañas de Gastos no avisan: lo pendiente está en Inicio (ADR 284 D6)', async ({ page }) => {
+    await abrir(page);
+    await page.evaluate(() => { location.hash = '#gast'; });
+    await expect(page.locator('#sec-gast.active .bloque-tabs__tab').first()).toBeVisible();
+    await expect(page.locator('.bloque-gastos .bloque-tabs__badge:visible')).toHaveCount(0);
+    await expect(page.locator('#sec-gast .bloque-tabs__tab[data-section="fijos"]')).toHaveAttribute('aria-label', 'Fijos');
+  });
+
+  test('con más pagos para hoy, "Ver todos" los trae y el lote los marca juntos', async ({ page }) => {
     await abrir(page, estadoConMas());
     // ADR 101 D1: Inicio ya no tiene lentes.
     await expect(page.locator('#tabs-dash')).toHaveCount(0);
     const lista = page.locator('#panel-atencion-hoy');
-    await expect(lista.locator('.ini-ahora')).toHaveCount(3);
-    await expect(lista.locator('.atencion-hoy__lista--otras .fila-atencion__nombre')).toHaveText(['Tu ingreso del 1 de ago', 'Ana', 'SOAT']);
-    const todos = lista.locator('[data-action="inicio-pagar-lote"]');
-    await expect(todos).toHaveText('Ver y pagar los 4');
-    await todos.click();
+    await expect(lista.locator('.res-fila')).toHaveCount(3);
+    await lista.locator('[data-action="resolver-todos"]').click();
+    const hoja = page.locator('#modal-resolver[data-open]');
+    await expect(hoja).toContainText('Ana acordó pagarte hace 1 día');
+    await expect(hoja).toContainText('SOAT es para hoy');
+    await hoja.locator('[data-action="inicio-pagar-lote"]').click();
     await expect(page.locator('#modal-pago-lote')).toHaveAttribute('data-open', '');
     await expect(page.locator('#modal-pago-lote-body input[type="checkbox"]')).toHaveCount(4);
   });

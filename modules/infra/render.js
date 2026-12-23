@@ -229,11 +229,11 @@ function _diasQueQuedan({ dias, porDia, ultimoDia }) {
        <span class="ini-dias__frase">${dias > 1 ? `Son ${f(porDia)} para cada día, hasta el ${ultimoDia}` : 'Hoy es el último día del mes'}</span>`;
 }
 
-function _fraseDeTuDinero({ guardado, aLaMano, pagos, queda, ultimoDia }) {
+function _fraseDeTuDinero({ total, guardado, aLaMano, pagos, queda, ultimoDia }) {
   const partes = [];
-  if (guardado > 0 && aLaMano) partes.push(`De ese dinero, ${f(guardado)} son de tu fondo.`);
-  if (queda < 0) partes.push(`Para tus pagos hasta el ${ultimoDia} te faltan ${f(-queda)}.`);
-  else if (pagos > 0) partes.push(`Te alcanza justo para tus pagos hasta el ${ultimoDia}.`);
+  if (guardado > 0 && aLaMano) partes.push(guardado >= total ? 'Todo ese dinero es de tu fondo.' : `De ese dinero, ${f(guardado)} son de tu fondo.`);
+  // Lo que falta está en "Por resolver" (ADR 284).
+  if (queda >= 0 && pagos > 0) partes.push(`Te alcanza justo para tus pagos hasta el ${ultimoDia}.`);
   return partes.length ? `<span class="ini-frase">${partes.join(' ')}</span>` : '';
 }
 

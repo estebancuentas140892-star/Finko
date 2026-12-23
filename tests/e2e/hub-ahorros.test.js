@@ -269,21 +269,17 @@ test.describe('Ahorro en el teléfono (AH.7a, ADR 212)', () => {
     ]);
     await expect(franja.locator('.bloque-tabs__tab[data-section="gast"]')).toHaveClass(/active/);
 
-    // GAS.13d (ADR 188 D4): lo vencido y lo pasado llevan su insignia; el nombre que oye el lector lo dice también.
-    await expect(franja.locator('.bloque-tabs__tab[data-section="fijos"]')).toHaveAttribute('aria-label', 'Fijos, 1 vencido');
+    // ADR 284 D6: en el teléfono las pestañas no avisan; lo vencido y lo pasado se resuelven en Inicio.
+    await expect(franja.locator('.bloque-tabs__tab[data-section="fijos"]')).toHaveAttribute('aria-label', 'Fijos');
     await expect(franja.locator('.bloque-tabs__tab[data-section="deudas"]')).toHaveAttribute('aria-label', 'Deudas');
-    await expect(franja.locator('.bloque-tabs__tab[data-section="presupuesto"]')).toHaveAttribute('aria-label', 'Límites, un límite pasado');
-    await expect(franja.locator('.bloque-tabs__badge')).toHaveCount(4);
-    // ADR 276 D7: el mismo aviso, en rojo lo vencido y en ámbar el límite pasado.
-    await expect(franja.locator('.bloque-tabs__tab[data-section="fijos"] .bloque-tabs__badge .icon')).toBeVisible();
-    await expect(franja.locator('.bloque-tabs__tab[data-section="presupuesto"] .bloque-tabs__badge .icon')).toBeVisible();
-    await expect(franja.locator('.bloque-tabs__tab[data-section="deudas"] .bloque-tabs__badge')).toBeHidden();
+    await expect(franja.locator('.bloque-tabs__tab[data-section="presupuesto"]')).toHaveAttribute('aria-label', 'Límites');
+    await expect(franja.locator('.bloque-tabs__badge:visible')).toHaveCount(0);
 
     // ADR 104 D2: a 320 la barra no se desliza (medía 298px en 294).
     await page.setViewportSize({ width: 320, height: 640 });
     const desborda = await franja.evaluate(el => el.scrollWidth > el.clientWidth + 1);
     expect(desborda, 'la barra de Gastos se desliza a 320px').toBe(false);
-    // Y "Fijos" con su aviso cabe sin puntos suspensivos.
+    // Y cada nombre cabe sin puntos suspensivos.
     const cortados = await franja.locator('.bloque-tabs__label').evaluateAll(
       ls => ls.filter(l => l.scrollWidth > l.clientWidth).map(l => l.textContent));
     expect(cortados).toEqual([]);

@@ -22,7 +22,7 @@ test.describe('ADR 270 D8: ver opciones para pagar', () => {
   });
 
   test('elegir una opción guarda el plan, y Inicio lo dice hasta cambiarlo', async ({ page }) => {
-    await page.locator('#panel-fondo-aparte [data-action="inicio-opciones"]').click();
+    await page.locator('#panel-atencion-hoy [data-action="inicio-opciones"]').click();
     const hoja = page.locator('#modal-inicio-plan[data-open]');
     await expect(hoja).toBeVisible();
     await expect(hoja).toContainText('Arriendo');
@@ -30,9 +30,9 @@ test.describe('ADR 270 D8: ver opciones para pagar', () => {
     await opcion.click();
     await hoja.locator('.ini-boton--dinero').click();
 
-    await expect(page.locator('#panel-fondo-aparte .ini-plan')).toBeVisible();
+    await expect(page.locator('#panel-atencion-hoy .ini-plan')).toBeVisible();
     await expect.poll(async () => (await leerEstado(page)).config.planPagos).toBeTruthy();
     await page.reload();
-    await expect(page.locator('#panel-fondo-aparte .ini-plan')).toBeVisible();
+    await expect(page.locator('#panel-atencion-hoy .ini-plan')).toBeVisible();
   });
 });

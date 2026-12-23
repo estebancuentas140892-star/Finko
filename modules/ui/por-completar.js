@@ -2,7 +2,8 @@
  * por-completar.js - "Por completar" de Inicio (INI.1,
  * [ADR 149](../../docs/DECISIONS/149-inicio-centro-de-atencion-rapida.md) D3).
  *
- * Lo que el usuario dejó a medio registrar, en los dos anchos: los gastos en
+ * Lo que el usuario dejó a medio registrar, en escritorio (en el teléfono va
+ * en "Por resolver", ADR 284): los gastos en
  * "Otros" que no dicen en qué fueron y la pregunta "¿es un gusto o algo que
  * necesitas?" que hasta ahora solo aparecía dentro de Gastos. Los datos salen
  * de `infra/pendientes.js`; acá solo va el copy y el HTML.
@@ -129,7 +130,7 @@ export function renderPorCompletar() {
   const el = document.getElementById('panel-por-completar');
   if (!el) return;
   const hoyISO = hoy();
-  const pendientes = pendientesDeHoy(S, hoyISO);
+  const pendientes = window.matchMedia?.('(max-width: 1023.98px)').matches ? [] : pendientesDeHoy(S, hoyISO);
   if (pendientes.length === 0) {
     el.innerHTML = '';
     el.hidden = true;
@@ -147,5 +148,6 @@ function _render() {
 /** Se llama una vez desde bootstrap.js. */
 export function initPorCompletar() {
   registrarRender(_render);
+  window.matchMedia?.('(min-width: 1024px)').addEventListener?.('change', () => programarRender(_render));
   EventBus.on('state:change', () => programarRender(_render));
 }

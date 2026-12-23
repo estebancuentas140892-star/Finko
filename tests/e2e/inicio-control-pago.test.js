@@ -1,5 +1,5 @@
 /**
- * inicio-control-pago.test.js - Inicio: el desplegable de cuentas, "Todo al
+ * inicio-control-pago.test.js - Inicio: el desplegable de cuentas, "Estás al
  * día" y el control del pago (INI.3, ADR 153).
  *
  * Cubre en el navegador:
@@ -11,13 +11,14 @@
  *   sumando todas alcanza, el botón se apaga.
  * - D6: lo desmarcado no se paga y nada se paga dos veces (si el pago entró
  *   por otro lado mientras se elegía la cuenta, no se registra).
- * - D7 (ADR 270 D3): "Todo al día" sale solo si no queda ningún pago del mes.
+ * - D7 (ADR 284 D4): "Estás al día" sale solo si no hay nada por resolver.
  *
  * Reloj fijo: lo vencido y lo de hoy dependen del día del mes.
  */
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
+import { abrirLote } from './helpers/lote.js';
 
 const HOY = new Date('2026-11-16T10:00:00');
 const CREADA = '2025-01-01T00:00:00.000Z';
@@ -105,7 +106,7 @@ test.describe('INI.3 - el desplegable de cuentas (ADR 153 D2)', () => {
 
     await ficha(page).click();
     await expect(caja(page)).toBeVisible();
-    await page.locator('#panel-atencion-hoy [data-action="inicio-pagar-lote"]').click();
+    await abrirLote(page);
     await expect(page.locator('#modal-pago-lote')).toHaveAttribute('data-open', '');
     await expect(caja(page)).toBeHidden();
   });
@@ -133,7 +134,7 @@ test.describe('INI.3 - el control del pago (ADR 153 D3 a D6)', () => {
   // GAS.20f (ADR 209 D12): en el teléfono, la hoja de la cuenta se abre
   // tocando "Sale de" en el papel del lote.
   async function hastaLaCuenta(page) {
-    await page.locator('#panel-atencion-hoy [data-action="inicio-pagar-lote"]').click();
+    await abrirLote(page);
     await page.locator('#modal-pago-lote [data-action="compromisos-lote-cuenta"]').click();
     const hoja = page.locator('.modal--cuenta-pago');
     await expect(hoja.locator('#cuenta-pref-title')).toHaveText('¿Desde qué cuenta pagas?');
@@ -175,7 +176,7 @@ test.describe('INI.3 - el control del pago (ADR 153 D3 a D6)', () => {
 
   test('lo desmarcado no se paga: Netflix sigue pendiente', async ({ page }) => {
     await abrir(page);
-    await page.locator('#panel-atencion-hoy [data-action="inicio-pagar-lote"]').click();
+    await abrirLote(page);
     const lote = page.locator('#modal-pago-lote');
     await lote.locator('.lote-row', { hasText: 'Netflix' }).click();
     await expect(lote.locator('[data-role="lote-cifra"] .papel__monto')).toHaveText('$1.415.000');
@@ -186,8 +187,7 @@ test.describe('INI.3 - el control del pago (ADR 153 D3 a D6)', () => {
     await expect(hoja).toHaveCount(0);
 
     expect(await gastosPorCompromiso(page)).toEqual({ k1: 1, k3: 1 });
-    await expect(page.locator('#panel-atencion-hoy .ini-ahora .ini-nombre')).toHaveText(['Netflix']);
-    await expect(page.locator('#panel-atencion-hoy .ini-ahora__estado')).toHaveText(['Vence hoy']);
+    await expect(page.locator('#panel-atencion-hoy .res-textos')).toHaveText(['Netflix vence hoy']);
   });
 
   test('si un pago entra por otro lado mientras eliges la cuenta, no se registra dos veces', async ({ page }) => {
@@ -208,32 +208,27 @@ test.describe('INI.3 - el control del pago (ADR 153 D3 a D6)', () => {
   });
 });
 
-test.describe('INI.3 - "Todo al día" (ADR 153 D7, ADR 270 D3)', () => {
+test.describe('INI.3 - "Estás al día" (ADR 153 D7, ADR 284 D4)', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
   test('con pagos hoy no sale', async ({ page }) => {
     await abrir(page);
-    await expect(page.locator('#panel-atencion-hoy .ini-ahora')).toHaveCount(3);
-    await expect(page.locator('#panel-atencion-hoy .ini-al-dia')).toHaveCount(0);
+    await expect(page.locator('#panel-atencion-hoy .res-fila')).toHaveCount(3);
+    await expect(page.locator('#atencion-hoy-titulo')).toHaveText('Por resolver');
   });
 
-  test('sin más pagos este mes pero con algo para hoy (me deben): sale, y lo demás va debajo', async ({ page }) => {
-    await abrir(page, estado({
+  test('sin más pagos este mes pero con algo para hoy (me deben), todavía hay algo por resolver', async ({ page }) => {
+    const pagado = {
       compromisos: [fijo('k9', 'Seguro', 90_000, 10)],
-      // ORI.1f (ADR 215 D5): con la guía completa (también un gasto) sale Tino.
-      gastos: [
-        { id: 'g0', descripcion: 'Mercado', categoria: 'Mercado', monto: 42_000, fecha: '2026-11-14', cuentaId: 'c1', caracter: 'necesidad' },
-        { id: 'g1', descripcion: 'Seguro', categoria: 'Servicios', monto: 90_000, fecha: '2026-11-10', cuentaId: 'c1', compromisoId: 'k9', fechaCreacion: '2026-11-10T15:00:00.000Z' },
-      ],
+      gastos: [{ id: 'g1', descripcion: 'Seguro', categoria: 'Servicios', monto: 90_000, fecha: '2026-11-10', cuentaId: 'c1', compromisoId: 'k9', fechaCreacion: '2026-11-10T15:00:00.000Z' }],
+    };
+    await abrir(page, estado({
+      ...pagado,
       personales: [{ id: 'pe1', persona: 'Juan', monto: 100_000, pagado: 0, fecha: '2026-11-01', fechaLimite: '2026-11-16', liquidado: false, fechaCreacion: '2026-11-01T00:00:00.000Z' }],
     }));
     const lista = page.locator('#panel-atencion-hoy');
-    const alDia = lista.locator('.ini-al-dia');
-    await expect(alDia.locator('.ini-al-dia__titulo')).toHaveText('Todo al día');
-    await expect(alDia.locator('img')).toHaveAttribute('src', 'assets/tino/tino-hamaca.svg');
-    const juan = lista.locator('[data-seccion="personales"]');
-    await expect(juan).toHaveCount(1);
-    const [a, j] = [await alDia.boundingBox(), await juan.boundingBox()];
-    expect(j.y).toBeGreaterThanOrEqual(a.y + a.height);
+    await expect(lista.locator('.res-textos')).toHaveText(['Juan acordó pagarte hoy']);
+    await expect(lista.locator('.res-fila a')).toHaveAttribute('href', '#personales');
+    await expect(lista.locator('a[href="#agenda"]')).toContainText('No quedan pagos hasta el 30');
   });
 });

@@ -258,7 +258,7 @@ test.describe('pestañas, tejas, días y cifras (TEL.1b, ADR 199 D1, D5, D6, D8,
       await page.goto('/#fijos');
       await page.waitForSelector('#sec-compromisos.active', { timeout: 15_000 });
       const riel = page.locator('#sec-compromisos .bloque-tabs');
-      await expect(riel.locator('.bloque-tabs__badge:visible').first()).toBeVisible();
+      await expect(riel).toBeVisible();
       const m = await riel.evaluate((r) => {
         const tabs = [...r.querySelectorAll('.bloque-tabs__tab')];
         return {
@@ -425,25 +425,6 @@ test.describe('hojas, teclas, ficha, búsqueda y tinta (TEL.1c, ADR 199 D11, D12
     }
   });
 
-  test('en oscuro, el aviso de lo vencido se ve sobre su pestaña, 3:1 o más (D19, ADR 276 D7)', async ({ page }) => {
-    await page.setViewportSize({ width: 393, height: 852 });
-    await sembrar(page, ESTADO);
-    await page.goto('/#fijos');
-    const aviso = page.locator('#sec-compromisos .bloque-tabs__badge:visible').first();
-    await expect(aviso).toBeVisible({ timeout: 15_000 });
-    const razon = await aviso.evaluate((el) => {
-      const lienzo = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-      const luz = (color) => {
-        lienzo.fillStyle = color;
-        lienzo.fillRect(0, 0, 1, 1);
-        const [r, g, b] = [...lienzo.getImageData(0, 0, 1, 1).data].map(v => v / 255).map(v => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
-        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-      };
-      const [a, b] = [luz(getComputedStyle(el).color), luz(getComputedStyle(el.closest('.bloque-tabs__tab')).backgroundColor)].sort((x, y) => y - x);
-      return (a + 0.05) / (b + 0.05);
-    });
-    expect(razon).toBeGreaterThanOrEqual(3);
-  });
 });
 
 test.describe('avanzar al tocar, con frenos (TEL.1c, ADR 199 D15)', () => {

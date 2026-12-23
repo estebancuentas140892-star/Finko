@@ -1,61 +1,21 @@
 /**
- * atencion-hoy.js - "Atención hoy" de Inicio en móvil: una lista que cuadra
- * (MV2.15a, [ADR 099](../../docs/DECISIONS/099-inicio-movil-hoy-en-una-lista.md) D1 a D3).
+ * atencion-hoy.js - lo que Inicio reúne de los avisos del motor.
  *
- * Bajo 1024px los cuatro paneles de aviso de Inicio (ingreso por distribuir,
- * límites, avisos del motor y Pendientes del mes) medían 1.275px con uso
- * normal. Acá se reemplazan por una lista: una fila por clase de aviso, cada
- * una con su acción directa, tope de tres filas, y una hoja con todos.
+ * En el teléfono arma "Por resolver" ([ADR 284](../../docs/DECISIONS/284-los-avisos-viven-en-inicio.md)):
+ * junta los pagos, lo que falta, los avisos de hoy y los datos a medias, y se
+ * los pasa a `ui/por-resolver.js`, que los ordena y los pinta. Debajo van el
+ * plan guardado y lo que queda por pagar. En los dos anchos pinta
+ * "Novedades": lo que no pide nada hoy sino que conviene saber (una reserva o
+ * una meta que se completó, el respaldo, las suscripciones; ADR 149 D2).
  *
- * - La clase de una fila es la sección de origen del aviso (`seccion` del
- *   motor), la misma granularidad del interruptor de Ajustes (CFG.3c).
- * - El orden es el del motor (ADR 066 D4): una fila toma el lugar de su aviso
- *   más importante. Esta superficie no reordena.
- * - "Hoy es hoy" (D2): lo que apunta a una fecha futura no entra; vive en la
- *   lista de la semana.
- * - Un solo número (D3): "Ver los N" y el título de la hoja cuentan lo
- *   mismo, `totalAvisosHoy()`.
- *
- * No hay acción nueva de dominio: "Pagar" es el lote de Pendientes del mes
- * (`inicio-pagar-lote`), "Distribuir" es el del aviso de Inicio
- * (`distribuir-desde-inicio`) y "Ver" navega. Desde la hoja viajan por
- * `registrar-abrir` e `ir-a-seccion`, que cierran la hoja antes.
- *
- * ADR 126 D3: el primer aviso va destacado, con su urgencia escrita y su
- * botón a todo el ancho; los demás son filas que se tocan enteras. La teja
- * dice la sección (su color de dominio) y la urgencia se lee. El botón que
- * mueve dinero viste su sección (`.btn-dominio`); el que lleva a otro lugar
- * es neutro.
+ * - La clase de un aviso es su sección de origen (`seccion` del motor), la
+ *   misma granularidad del interruptor de Ajustes (CFG.3c).
+ * - "Hoy es hoy" (ADR 099 D2): lo que apunta a una fecha futura no entra; los
+ *   pagos de la semana los cuenta `pagosDeInicio()`.
+ * - No hay acción nueva de dominio: "Distribuir" es `distribuir-desde-inicio`,
+ *   "Aportar" es `ahorro-nuevo-aporte` (ADR 214 D2) y "Ver" navega.
  *
  * Los paneles de escritorio siguen en el DOM; responsive.css decide cuál se ve.
- *
- * INI.1 ([ADR 149](../../docs/DECISIONS/149-inicio-centro-de-atencion-rapida.md)
- * D2): lo que no es para hoy sino para saber (un límite pasado, una reserva o
- * una meta que se completó, el respaldo, las suscripciones) sale de esta lista
- * y va a "Novedades", que este mismo módulo pinta en los dos anchos con las
- * mismas filas. Así "Atención hoy" queda con lo que pide hacer algo ya.
- *
- * AH.1 ([ADR 150](../../docs/DECISIONS/150-estados-de-pago-y-logos-en-inicio.md)):
- * el débito sin saldo lleva el logo de la cuenta que no alcanza; lo que no es
- * un pago conserva la teja de su sección. La hoja "Avisos de hoy" lista cada
- * pago con su logo y su estado en pastilla.
- *
- * INI.2b ([ADR 152](../../docs/DECISIONS/152-inicio-rediseno-saldo-al-centro-y-pago-en-hojas.md)
- * D3): los pagos vuelven a ser un aviso destacado que se lee de un vistazo
- * ("3 pagos para hoy", el total y "1 ya vencido") con un botón "Pagar"; la
- * lista con logos vive en la hoja del lote, que ese botón abre.
- *
- * INI.7b ([ADR 184](../../docs/DECISIONS/184-inicio-dos-fichas-en-la-banda-y-atencion-hoy-en-filas.md)
- * D2): cada compromiso es una fila de cuatro piezas (logo, nombre, estado con
- * ícono y palabra en su color, valor) que abre su pago; hasta tres y "N pagos
- * más"; "Pagar los N" al pie. Lo que no es un pago va aparte, con las mismas
- * filas, en "También necesita tu atención". El destacado de antes queda solo
- * en "Novedades" y "Por completar", que usan `_htmlFila`.
- *
- * AHO.3 ([ADR 214](../../docs/DECISIONS/214-compromiso-del-fondo-en-inicio.md)
- * D2): el día que cierra el período, el compromiso del fondo que falta es una
- * fila más, con "Aportar" (`ahorro-nuevo-aporte`, la acción de la lente Fondo,
- * invocada por nombre).
  */
 
 import { S, EventBus } from '../core/state.js';
@@ -63,12 +23,9 @@ import { save } from '../core/storage.js';
 import { f, esc, hoy, fechaLegible } from '../infra/utils.js';
 import { icon } from '../infra/icons.js';
 import { bancoAvatar } from '../infra/bancos.js';
-import { tejaDePago, chipEstadoPago, diaDelProximo } from '../infra/fila-pago.js';
 import { avisosDeHoy } from '../infra/avisos.js';
-import { compromisosProximos } from '../dominio/compromisos/logic.js';
-import { otrosDeLaSemana } from '../dominio/compromisos/view.js';
 import { calcularTotalCuentas } from '../dominio/tesoreria/logic/cuentas.js';
-import { esDelDiaADia, gastosMes, totalGastos } from '../dominio/gastos/logic.js';
+import { esDelDiaADia, gastosMes, repetidos, totalGastos } from '../dominio/gastos/logic.js';
 import { tituloCompromiso } from '../dominio/ahorro/logic.js';
 import {
   textoEstadoObligacion, diasRestantesDeAviso, resumenObligaciones,
@@ -76,14 +33,14 @@ import {
 } from '../infra/estado-obligacion.js';
 import { registrarRender, programarRender, SALDO_MASCARA_CUENTA } from '../infra/render.js';
 import { registrarAccion } from './actions.js';
-import { abrirModal } from './modales.js';
 import { montosOcultos } from '../infra/privacidad.js';
-import { llegada } from './primeros-pasos.js';
-import { regresoPendiente } from '../infra/regreso.js';
-import { semanaALaVista } from './semana.js';
 import { nivelActual } from '../infra/nivel.js';
 import { dineroDeInicio, pagosDeInicio, primeraCifra } from '../infra/inicio.js';
-import { htmlCabezaMes, htmlFondoAparte, htmlGastosDelMes, htmlLimite, htmlMes, htmlPlan, htmlTodoAlDia, htmlVerOpciones, tituloDelMes } from './inicio-mes.js';
+import { fechaLarga } from '../dominio/compromisos/fijos-textos.js';
+import { usuraHoy } from '../infra/indicadores.js';
+import { htmlCalendario, htmlFondoAparte, htmlGastosDelMes, htmlLimite, htmlPlan } from './inicio-mes.js';
+import { pendientesDeHoy } from './por-completar.js';
+import { htmlPorResolver, initPorResolver, pendientesDeInicio, refrescarTodos } from './por-resolver.js';
 import { planDeInicio } from './inicio-plan.js';
 import { inicioAvanzado } from './inicio-avanzado.js';
 
@@ -94,20 +51,6 @@ import { inicioAvanzado } from './inicio-avanzado.js';
  * @param {number} n
  */
 const _m = (n) => (montosOcultos('dash') ? SALDO_MASCARA_CUENTA : f(n));
-
-/** Filas a la vista antes de mandar el resto a la hoja (D1). */
-export const MAX_FILAS_ATENCION = 3;
-
-/** La severidad dicha con palabras: la hoja la muestra, el lector la oye. */
-const _SEVERIDAD_TEXTO = {
-  urgente: 'Urgente',
-  alta:    'Importante',
-  media:   'Para revisar',
-  baja:    'Para tu información',
-};
-
-/** Tono del rótulo de severidad. La teja ya no lo usa: dice la sección. */
-const _TONO = { urgente: 'danger', alta: 'warning', media: 'info', baja: 'neutro' };
 
 /**
  * El dominio de cada sección de aviso, para la teja y para el botón que mueve
@@ -133,6 +76,14 @@ const _DOM_POR_SECCION = {
   fondo:       'ahorro',
   // CUO.2: la compra a cuotas que terminaste de pagar es de la tarjeta.
   cuotas:      'compromisos',
+};
+
+/** La severidad dicha con palabras: la hoja la muestra, el lector la oye. */
+const _SEVERIDAD_TEXTO = {
+  urgente: 'Urgente',
+  alta:    'Importante',
+  media:   'Para revisar',
+  baja:    'Para tu información',
 };
 
 /**
@@ -633,30 +584,6 @@ export function contenidoGrupo(grupo) {
   };
 }
 
-/**
- * Clases del botón de un grupo según su peso (ADR 126 D3, "Piezas de
- * Inicio"): mover dinero viste su sección; ir a otro lugar es neutro.
- * @returns {{ clase: string, dom: string }}
- */
-function _pesoBoton(cta, dom) {
-  return cta.mueve
-    ? { clase: 'btn-dominio btn-dominio--bloque', dom: ` data-dom="${dom}"` }
-    : { clase: 'btn btn-secondary', dom: '' };
-}
-
-/**
- * Acción del grupo dentro de la hoja: cierra la hoja antes de abrir el lote o
- * el asistente (`registrar-abrir`) o antes de navegar (`ir-a-seccion`).
- */
-function _accionHoja(cta, texto, dom) {
-  const { clase, dom: attr } = _pesoBoton(cta, dom);
-  const cls = `${clase} avisos-hoy__cta`;
-  if (cta.accion) {
-    return `<button type="button" class="${cls}"${attr} data-action="registrar-abrir" data-target-action="${cta.accion}">${esc(texto)}</button>`;
-  }
-  return `<a class="${cls}" href="${cta.href}" data-action="ir-a-seccion">${esc(texto)}</a>`;
-}
-
 /** El detalle de una fila, con el estado del lote en su color si lo hay. */
 function _htmlDetalle(c) {
   if (!c.detalle && !c.estado) return '';
@@ -707,24 +634,6 @@ function _idCompromiso(a) {
 }
 
 /**
- * La teja de un pago del motor: busca su compromiso por id (ADR 150 D2).
- * INI.7b (ADR 184 D2): sin logo, la teja de su categoría es neutra, para que
- * el frambuesa de Por pagar no se confunda con el rojo de lo vencido.
- */
-function _tejaAviso(a, opciones = {}) {
-  const compromiso = (S.compromisos ?? []).find(x => x.id === _idCompromiso(a));
-  return tejaDePago(compromiso, a.nombre, S.categoriasPersonalizadas, opciones);
-}
-
-/**
- * El estado de un pago dentro de su fila: el que diga el contenido o, si no
- * lo dice, el que se lee en su tono (rojo vencido, ámbar para hoy).
- */
-function _estadoItem(it) {
-  return it.estado ?? (it.tono === 'danger' ? 'vencido' : it.tono === 'warning' ? 'hoy' : null);
-}
-
-/**
  * El orden de "Atención hoy" y de su hoja (AH.1b, ADR 150 D7): los pagos,
  * después tu ingreso, después lo demás en el orden del motor. Estable: dentro
  * de cada tramo no se mueve nada. Pura.
@@ -735,18 +644,6 @@ function _estadoItem(it) {
 export function ordenarGruposAtencion(grupos) {
   const tramo = (g) => (g.seccion === 'compromisos' ? 0 : g.seccion === 'tesoreria' ? 1 : 2);
   return [...grupos].sort((a, b) => tramo(a) - tramo(b));
-}
-
-/**
- * Lo vencido va primero (ADR 150 D1), el más atrasado arriba; después lo de
- * hoy, en el orden del motor. Pura.
- *
- * @param {import('../infra/avisos.js').Aviso[]} avisos
- * @returns {import('../infra/avisos.js').Aviso[]}
- */
-export function ordenarPagos(avisos) {
-  const atraso = (a) => (a.sentido === 'atraso' ? Number(a.dias) || 0 : -1);
-  return [...avisos].sort((a, b) => atraso(b) - atraso(a));
 }
 
 /** Una fila que se toca entera: lleva a su sección o abre su acción. */
@@ -773,176 +670,28 @@ function _htmlFila(g, i, prefijo = 'atencion-hoy') {
         <li class="atencion-hoy__fila" data-seccion="${esc(g.seccion)}">${control}</li>`;
 }
 
-/** Ícono de cada estado de la fila (ADR 184 D2): triángulo, reloj, calendario, círculo. */
-const _ICONO_ESTADO = Object.freeze({ vencido: 'alert', hoy: 'clock', proximo: 'agenda', info: 'info' });
-
 /**
- * Las filas de lo que no es un pago (INI.7b, ADR 184 D2): una por aviso, con
- * su estado en azul ("requiere atención": no es un atraso, pide una acción).
- * La acción es la de su grupo. Puro respecto al estado, salvo el logo de la
- * cuenta del débito, que se busca en `S.cuentas`.
+ * Los avisos de hoy que no son un pago, como pendientes de "Por resolver"
+ * (ADR 284). El débito sin saldo va con los pagos: esperar es que lo rechacen.
  *
  * @param {ReturnType<typeof gruposAtencionHoy>[number]} g
- * @returns {Array<{ logo: string, nombre: string, estado: { clave: string, texto: string }|null, valor: string, cta: object }>}
+ * @returns {ReturnType<typeof pendientesDeInicio>}
  */
-export function filasDeGrupo(g) {
-  const c = contenidoGrupo(g);
-  const dom = _dom(g.seccion);
-  const info = (texto) => (texto ? { clave: 'info', texto } : null);
-  const teja = (icono) => _teja({ icono }, dom);
-  const monto = (x) => (Number(x.monto) > 0 ? _m(Number(x.monto)) : '');
-  switch (g.seccion) {
-    case 'debitos':
-      return g.avisos.map((x) => {
-        const cuenta = (S.cuentas ?? []).find(k => k.id === x.extra?.cuentaId);
-        return {
-          logo: cuenta ? `<span class="atencion-hoy__icono atencion-hoy__logo">${bancoAvatar(cuenta.banco, cuenta.icono)}</span>` : teja(c.icono),
-          nombre: `Pago automático de ${x.nombre}`,
-          estado: info(`Falta saldo en ${x.extra?.cuentaNombre || 'tu cuenta'}`),
-          valor: monto(x),
-          cta: c.cta,
-        };
-      });
-    case 'tesoreria': {
-      const reparto = g.avisos.find(x => x.tipo === 'ingreso-por-distribuir');
-      if (reparto) {
-        return [{
-          logo: teja('trending-up'),
-          nombre: reparto.extra?.esHoy ? 'Tu ingreso de hoy' : `Tu ingreso del ${fechaLegible(reparto.extra?.periodoISO)}`,
-          estado: info('Sin distribuir'),
-          valor: Number(reparto.monto) > 0 ? `+${_m(Number(reparto.monto))}` : '',
-          cta: c.cta,
-        }];
-      }
-      return g.avisos.map(x => ({
-        logo: teja('trending-up'), nombre: x.nombre || 'Tu ingreso', estado: info('Te llega hoy'),
-        valor: Number(x.monto) > 0 ? `+${_m(Number(x.monto))}` : '', cta: c.cta,
-      }));
-    }
-    case 'apartados':
-      return g.avisos.map(x => ({
-        logo: teja(c.icono), nombre: x.nombre,
-        estado: info(x.tipo === 'apartado-listo' ? 'Ya reuniste el dinero' : 'Su fecha es hoy'),
-        valor: monto(x), cta: c.cta,
-      }));
-    case 'personales':
-      return g.avisos.map(x => ({
-        logo: teja(c.icono), nombre: x.nombre,
-        estado: info(x.sentido === 'atraso' ? `Acordaron pagarte ${_hace(x.dias)}` : 'Acordaron pagarte hoy'),
-        valor: monto(x), cta: c.cta,
-      }));
-    case 'nube':
-      return [{ logo: teja(c.icono), nombre: 'Tu copia en la nube', estado: info('Falta decidir qué hacer'), valor: '', cta: c.cta }];
-    case 'fondo':
-      // AHO.3 (ADR 214 D2): como la reserva de hoy, la cifra es lo que falta.
-      return g.avisos.map(x => ({
-        logo: teja(c.icono), nombre: tituloCompromiso(x.extra?.frecuencia, hoy()),
-        estado: info('Cierra hoy'), valor: monto(x), cta: c.cta,
-      }));
-    default:
-      return [{ logo: teja(c.icono), nombre: c.titulo, estado: info(c.detalle), valor: '', cta: c.cta }];
-  }
-}
-
-/**
- * Las piezas de una fila (ADR 184 D2), dentro del control que la abre.
- * SIT.1b (ADR 202 D1, cambia el ADR 184 D2): en el teléfono el valor sube
- * arriba a la derecha con la flecha (`.fila__der`, antes del nombre para
- * flotar) y el estado queda en su renglón, como en Fijos. La cifra de
- * arriba no se lee (`aria-hidden`); el lector la oye al final, después del
- * nombre y el estado (`.fila-atencion__valor`, solo para él).
- */
-function _piezasFila(id, logo, f) {
-  const unidad = f.estado && f.estado.clave !== 'info' ? ' fk-unidad' : '';
-  const estado = f.estado
-    ? `<span class="fila-atencion__estado fila-atencion__estado--${f.estado.clave}${unidad}">${icon(_ICONO_ESTADO[f.estado.clave] ?? 'info', 'icon fila-atencion__estado-icono')}<span class="fila-atencion__estado-texto">${esc(f.estado.texto)}</span></span>`
-    : '';
-  const der = `<span class="fila__der fila-atencion__der" aria-hidden="true">${f.valor ? `<span class="fila__cifra">${esc(f.valor)}</span>` : ''}${icon('chevron-right', 'icon fila__chev')}</span>`;
-  return `
-            <span class="fila-atencion__logo">${logo}</span>
-            <span class="fila-atencion__textos fila__texto" id="${id}">${der}
-              <span class="fila-atencion__nombre fila__nombre">${esc(f.nombre)}</span>
-              ${estado}
-              ${f.valor ? `<span class="fila-atencion__valor sr-only">${esc(f.valor)}</span>` : ''}
-            </span>
-            ${icon('chevron-right', 'icon fila-atencion__flecha')}`;
-}
-
-/**
- * TEL.1c (ADR 199 D18): el nombre accesible empieza por lo que se ve y suma
- * la acción ("Te pasaste en Café, ver el límite de Café"): quien maneja el
- * teléfono con la voz dice lo que lee.
- */
-function _nombreVisible(visible, accion) {
-  if (!visible || accion.toLowerCase().startsWith(visible.toLowerCase())) return accion;
-  return `${visible}, ${accion.charAt(0).toLowerCase()}${accion.slice(1)}`;
-}
-
-/** La fila de lo que no es un pago: su acción es la de su grupo. */
-function _htmlFilaOtra(seccion, f, i) {
-  const id = `atencion-hoy-otro-${i}`;
-  const comun = `class="fila-atencion__control" aria-label="${esc(_nombreVisible(f.nombre, f.cta.largo))}" aria-describedby="${id}"`;
-  const dentro = _piezasFila(id, f.logo, f);
-  const control = f.cta.accion
-    ? `<button type="button" ${comun} data-action="${f.cta.accion}">${dentro}</button>`
-    : `<a ${comun} href="${f.cta.href}">${dentro}</a>`;
-  return `
-        <li class="atencion-hoy__fila fila-atencion" data-seccion="${esc(seccion)}">${control}</li>`;
-}
-
-/**
- * "4 pagos más por $1.875.300" en un renglón y la flecha de las demás filas
- * (SIT.2c, ADR 203 D8; antes, "Ver todos" escrito): los logos de los que no
- * caben, hasta tres, y la hoja con todo lo de hoy (`atencion-hoy-ver`). El
- * nombre accesible empieza por lo que se ve (ADR 199 D18).
- */
-function _htmlMas(tejas, texto, monto) {
-  const logos = tejas.slice(0, 3).map(t => `<span class="fila-atencion__mas-logo">${t}</span>`).join('');
-  const visible = monto ? `${texto} por ${monto}` : texto;
-  return `
-        <li class="atencion-hoy__fila fila-atencion fila-atencion--mas">
-          <button type="button" class="fila-atencion__control fila-atencion__control--mas" data-action="atencion-hoy-ver" aria-haspopup="dialog"
-                  aria-label="${esc(_nombreVisible(visible, 'Ver todo lo de hoy'))}">
-            <span class="fila-atencion__mas-logos" aria-hidden="true">${logos}</span>
-            <span class="fila-atencion__mas-texto fila__texto"><span class="fila__der fila-atencion__der">${icon('chevron-right', 'icon fila__chev')}</span><span class="fila-atencion__mas-cuantos fk-unidad">${esc(texto)}</span>${monto ? ` por <span class="fila-atencion__mas-monto fk-unidad">${esc(monto)}</span>` : ''}</span>
-          </button>
-        </li>`;
-}
-
-/**
- * HTML de la lista de Inicio en el teléfono (ADR 270 D3): el título y el
- * enlace al Calendario, los pagos del mes y, aparte, lo que no es un pago.
- * Puro respecto al estado (lee `S` solo para los logos).
- *
- * @param {ReturnType<typeof gruposAtencionHoy>} grupos lo de hoy.
- * @param {{ titulo: string, mes?: string, alDia?: string, conPagos?: boolean }} partes
- *   `mes`, la lista ya hecha (`htmlMes`); `alDia`, lo que se dice sin ella.
- * @returns {string}
- */
-export function htmlAtencionHoy(grupos, { titulo, mes = '', alDia = '', conPagos = true }) {
-  const otras = ordenarGruposAtencion(grupos).filter(g => g.seccion !== 'compromisos')
-    .flatMap(g => filasDeGrupo(g).map(f => ({ seccion: g.seccion, f })));
-  let tarjetaOtras = '';
-  if (otras.length) {
-    const visibles = otras.slice(0, MAX_FILAS_ATENCION);
-    const resto = otras.slice(MAX_FILAS_ATENCION);
-    const mas = resto.length
-      ? _htmlMas(resto.map(o => o.f.logo), resto.length === 1 ? '1 más' : `${resto.length} más`, '')
-      : '';
-    tarjetaOtras = `
-    <h3 class="ini-subtitulo">${mes ? 'También necesita' : 'Necesita'} tu atención</h3>
-    <ul class="atencion-hoy__lista atencion-hoy__lista--otras" role="list">${visibles.map((o, i) => _htmlFilaOtra(o.seccion, o.f, i)).join('')}${mas}
-    </ul>`;
-  }
-  // ORI.1f (ADR 215 D5): sin fijos ni deudas no hay calma que celebrar; la
-  // tarjeta dice en una línea qué va a mostrar, sin Tino.
-  const explica = `
-    <div class="atencion-hoy__explica">
-      ${icon('agenda')}
-      <p class="atencion-hoy__explica-t">Aquí te avisaremos qué pagar hoy y esta semana, cuando anotes tus fijos y deudas.</p>
-    </div>`;
-  const cuerpo = mes || (conPagos ? alDia : explica);
-  return `${htmlCabezaMes(titulo)}${cuerpo}${tarjetaOtras}`;
+export function pendientesDeGrupo(g) {
+  const { icono, cta } = contenidoGrupo(g);
+  const boton = { texto: cta.texto, largo: cta.largo, ...(cta.accion ? { accion: cta.accion } : { href: cta.href }) };
+  const como = (x, que, pasa) => ({ clave: `aviso:${x.id}`, tono: '', icono, que, pasa, monto: Number(x.monto) || 0, botones: [boton] });
+  const reparto = g.avisos.find(x => x.tipo === 'ingreso-por-distribuir');
+  if (reparto) return [como(reparto, reparto.extra?.esHoy ? 'Tu ingreso de hoy' : `Tu ingreso del ${fechaLarga(reparto.extra?.periodoISO, hoy())}`, 'está sin repartir')];
+  const frase = {
+    debitos: x => [`El pago automático de ${x.nombre}`, `no alcanza con lo que hay en ${x.extra?.cuentaNombre || 'tu cuenta'}`],
+    tesoreria: x => [x.nombre || 'Tu ingreso', 'te llega hoy'],
+    apartados: x => [x.nombre, 'es para hoy. Te falta esto por guardar'],
+    personales: x => [x.nombre, x.sentido === 'atraso' ? `acordó pagarte ${_hace(x.dias)}` : 'acordó pagarte hoy'],
+    nube: () => ['Tu copia en la nube', 'espera que decidas qué hacer'],
+    fondo: x => [tituloCompromiso(x.extra?.frecuencia, hoy()), 'cierra hoy. Te falta esto'],
+  }[g.seccion] ?? (x => [x.nombre, '']);
+  return g.avisos.map(x => ({ ...como(x, ...frase(x)), ...(g.seccion === 'debitos' ? { tono: 'ambar', urgente: true } : {}) }));
 }
 
 /**
@@ -962,60 +711,6 @@ export function htmlNovedades(grupos) {
     <ul class="atencion-hoy__lista" role="list">${grupos.map((g, i) => _htmlFila(g, i, 'novedades')).join('')}</ul>`;
 }
 
-/**
- * HTML de la hoja "Avisos de hoy". Puro respecto al estado.
- *
- * @param {ReturnType<typeof gruposAtencionHoy>} grupos
- * @returns {string}
- */
-export function htmlHojaAvisosHoy(grupos) {
-  const total = totalAvisosHoy(grupos);
-  const secciones = ordenarGruposAtencion(grupos).map((g) => {
-    const c = contenidoGrupo(g);
-    const tono = _TONO[g.severidad] ?? 'info';
-    const dom = _dom(g.seccion);
-    // AH.1 (ADR 150 D3): cada pago con su logo y su estado en pastilla; el
-    // débito sin saldo, con el logo de su cuenta.
-    const esPago = g.seccion === 'compromisos';
-    const items = (esPago ? ordenarPagos(g.avisos) : g.avisos).map((a) => {
-      const it = c.item(a);
-      let logo = '';
-      if (esPago) logo = `<span class="avisos-hoy__logo">${_tejaAviso(a, { neutra: true })}</span>`;
-      else if (g.seccion === 'debitos') {
-        const cuenta = (S.cuentas ?? []).find(x => x.id === a.extra?.cuentaId);
-        if (cuenta) logo = `<span class="avisos-hoy__logo">${bancoAvatar(cuenta.banco, cuenta.icono)}</span>`;
-      }
-      const sub = esPago
-        ? chipEstadoPago(_estadoItem(it), it.s)
-        : (it.s ? `<p class="avisos-hoy__item-s${it.tono ? ` avisos-hoy__item-s--${it.tono}` : ''}">${esc(it.s)}</p>` : '');
-      return `
-          <li class="avisos-hoy__item">
-            ${logo}
-            <div class="avisos-hoy__item-textos">
-              <p class="avisos-hoy__item-t">${esc(it.t)}</p>
-              ${sub}
-            </div>
-            ${it.v ? `<span class="avisos-hoy__item-v">${esc(it.v)}</span>` : ''}
-          </li>`;
-    }).join('');
-    return `
-      <section class="avisos-hoy__grupo" aria-labelledby="avisos-hoy-${esc(g.seccion)}">
-        <div class="avisos-hoy__grupo-cabeza">
-          ${_teja(c, dom)}
-          <h3 class="avisos-hoy__grupo-titulo" id="avisos-hoy-${esc(g.seccion)}">${esc(c.grupo.titulo)}</h3>
-          <span class="avisos-hoy__sev avisos-hoy__sev--${tono}">${_SEVERIDAD_TEXTO[g.severidad] ?? ''}</span>
-        </div>
-        <ul class="avisos-hoy__lista" role="list">${items}</ul>
-        ${_accionHoja(c.cta, c.grupo.cta, dom)}
-      </section>`;
-  }).join('');
-
-  return `
-    <h2 class="avisos-hoy__titulo" id="avisos-hoy-titulo">Avisos de hoy<span class="avisos-hoy__cuenta"><span class="sr-only"> · </span>${total}</span></h2>
-    ${secciones}
-    <p class="avisos-hoy__nota">Lo que viene después de hoy está en Inicio y en el Calendario.</p>`;
-}
-
 // ── DOM ──────────────────────────────────────────────────────────
 
 /** Mismo umbral que el resto de Inicio (DSK.1, ADR 070 D1). */
@@ -1023,56 +718,63 @@ function _enEscritorio() {
   return window.matchMedia?.('(min-width: 1024px)').matches === true;
 }
 
+/** Todo lo de este momento: lo pendiente y las cifras con que se dice. */
+function _deAhora() {
+  const hoyISO = hoy();
+  const nivel = nivelActual();
+  const datos = { compromisos: S.compromisos ?? [], gastos: S.gastos ?? [], hoyISO };
+  const pagos = pagosDeInicio(datos);
+  const dinero = dineroDeInicio({ disponible: calcularTotalCuentas(S.cuentas), ahorro: S.ahorro, ...datos });
+  const oculto = montosOcultos('dash');
+  const grupos = ordenarGruposAtencion(gruposAtencionHoy(avisosDeHoy(S, hoyISO))).filter(g => g.seccion !== 'compromisos');
+  const plan = planDeInicio();
+  const lista = pendientesDeInicio(S, {
+    hoyISO, nivel, pagos, dinero, conPlan: Boolean(plan), usura: usuraHoy(),
+    descontado: !oculto && primeraCifra(dinero, nivel) === 'gastar',
+    otras: grupos.flatMap(pendientesDeGrupo),
+    sinSaldo: grupos.filter(g => g.seccion === 'debitos').flatMap(g => g.avisos.map(a => a.id.replace('debito-sin-saldo:', ''))),
+    // Avanzado ya sabe qué es un fijo: lo pasa desde el recibo (ADR 279).
+    repetido: nivel === 'avanzado' ? null : repetidos(S, hoyISO)[0] ?? null,
+    completar: pendientesDeHoy(S, hoyISO),
+  });
+  return { lista, oculto, juntos: pagos.ahora.length, nivel, dinero, plan, cuantos: pagosDelMes(pagos) };
+}
+
+/** Los pagos que faltan este mes: uno que venció y vuelve a tocar cuenta por dos. */
+const pagosDelMes = ({ ahora, delMes }) => ahora.length + delMes.length;
+
 /**
- * Pinta la lista en `#panel-atencion-hoy`. Sin cuentas y sin avisos no hay
- * nada que decir: manda la guía del hero (IN.9e). En escritorio no se pinta.
- * No-op si el contenedor no existe.
+ * "Por resolver" y lo que queda del mes, en `#panel-atencion-hoy`. Sin cuentas
+ * y sin pendientes no hay nada que decir: manda la guía del hero (IN.9e). En
+ * escritorio no se pinta. No-op si el contenedor no existe.
  */
 export function renderAtencionHoy() {
   const el = document.getElementById('panel-atencion-hoy');
   if (!el) return;
-
-  if (_enEscritorio()) {
-    el.innerHTML = '';
-    el.hidden = true;
-    return;
-  }
-
-  const hoyISO = hoy();
-  const grupos = gruposAtencionHoy(avisosDeHoy(S, hoyISO));
+  const ahora = _enEscritorio() ? null : _deAhora();
   const hayCuentas = (S.cuentas ?? []).some(c => c.activa !== false);
-  const pagos = { ...pagosDeInicio({ compromisos: S.compromisos ?? [], gastos: S.gastos ?? [], hoyISO }), otros: otrosDeLaSemana() };
-  const vacio = Object.values(pagos).every(l => l.length === 0);
-  if (grupos.length === 0 && vacio && !hayCuentas) {
+  if (!ahora || (!ahora.lista.length && !hayCuentas && !(S.compromisos ?? []).length)) {
     el.innerHTML = '';
     el.hidden = true;
     return;
   }
   el.hidden = false;
-  const nivel = nivelActual();
-  const dinero = dineroDeInicio({ disponible: calcularTotalCuentas(S.cuentas), ahorro: S.ahorro, compromisos: S.compromisos, gastos: S.gastos, hoyISO });
-  const oculto = montosOcultos('dash');
-  const primera = oculto ? 'disponible' : primeraCifra(dinero, nivel);
-  // ORI.1f (ADR 215 D5), REG.1 y SEM.1: un solo Tino en pantalla, el de la
-  // tarjeta que esté a la vista.
-  const conTino = llegada(S) === null && regresoPendiente(S, hoyISO) === null && !semanaALaVista();
-  el.innerHTML = htmlAtencionHoy(grupos, {
-    titulo: tituloDelMes(nivel, dinero.pagos > 0 ? primera : 'disponible', dinero.ultimoDia),
-    mes: htmlMes(pagos, dinero, { nivel, oculto, plan: planDeInicio() }),
-    alDia: htmlTodoAlDia({ proximo: _proximoPago(), conTino }),
-    conPagos: (S.compromisos ?? []).some(c => c.activo !== false),
-  });
+  const { lista, oculto, nivel, dinero, plan, cuantos } = ahora;
+  const conPagos = (S.compromisos ?? []).some(c => c.activo !== false);
+  // ORI.1f (ADR 215 D5): sin fijos ni deudas no hay calma que celebrar; una
+  // línea dice qué va a mostrar.
+  const explica = `
+    <div class="atencion-hoy__explica">
+      ${icon('agenda')}
+      <p class="atencion-hoy__explica-t">Aquí verás lo que tienes que pagar o decidir, cuando anotes tus fijos y deudas.</p>
+    </div>`;
+  el.innerHTML = [
+    lista.length || conPagos ? htmlPorResolver(lista, { oculto }) : explica,
+    plan ? htmlPlan(oculto ? { titulo: plan.titulo, texto: '' } : plan) : '',
+    conPagos ? htmlCalendario(dinero, cuantos, { nivel, oculto }) : '',
+  ].join('');
+  refrescarTodos();
 }
-
-/**
- * El día del próximo pago, después de hoy: "sábado 28" esta semana, "jueves 3
- * de diciembre" más adelante; '' si no hay ninguno en el próximo mes.
- */
-function _proximoPago() {
-  const [p] = compromisosProximos(S.compromisos ?? [], 31, new Date(), S.gastos ?? []).filter(c => c.diasRestantes > 0);
-  return p ? diaDelProximo(p.diasRestantes) : '';
-}
-
 
 /**
  * Pinta "Novedades" en `#panel-novedades`, en los dos anchos (ADR 149 D2).
@@ -1088,7 +790,8 @@ export function renderNovedades() {
   let limite = '';
   if (!_enEscritorio()) {
     // En Avanzado el límite es un indicador (D10).
-    limite = inicioAvanzado() ? '' : htmlLimite(grupos.find(g => g.seccion === 'presupuesto')?.avisos ?? [], { nivel: nivelActual(), oculto: montosOcultos('dash') });
+    // El que se pasó está en "Por resolver" (ADR 284).
+    limite = inicioAvanzado() ? '' : htmlLimite((grupos.find(g => g.seccion === 'presupuesto')?.avisos ?? []).filter(a => a.tipo === 'limite-alerta'), { nivel: nivelActual(), oculto: montosOcultos('dash') });
     grupos = grupos.filter(g => g.seccion !== 'presupuesto');
   }
   el.hidden = !limite && grupos.length === 0;
@@ -1098,22 +801,13 @@ export function renderNovedades() {
   el.innerHTML = `${limite}${grupos.length ? htmlNovedades(grupos) : ''}`;
 }
 
-/**
- * El fondo que no se puede usar hoy y, en Principiante, qué hacer con lo que
- * falta: esa frase va arriba, en la pieza verde (ADR 270 D8 y D9).
- */
-export function renderFondoYPlan() {
+/** El fondo que no se puede usar hoy (ADR 270 D9). */
+export function renderFondoAparte() {
   const el = document.getElementById('panel-fondo-aparte');
   if (!el) return;
-  const oculto = montosOcultos('dash');
   const dinero = _enEscritorio() || calcularTotalCuentas(S.cuentas) === 0 ? null
     : dineroDeInicio({ disponible: calcularTotalCuentas(S.cuentas), ahorro: S.ahorro, compromisos: S.compromisos, gastos: S.gastos, hoyISO: hoy() });
-  let plan = '';
-  if (dinero?.queda < 0 && !oculto && nivelActual() === 'principiante') {
-    const guardado = planDeInicio();
-    plan = guardado ? htmlPlan(guardado, 'h2') : htmlVerOpciones();
-  }
-  el.innerHTML = htmlFondoAparte(dinero, { oculto }) + plan;
+  el.innerHTML = htmlFondoAparte(dinero, { oculto: montosOcultos('dash') });
   el.hidden = !el.innerHTML;
 }
 
@@ -1127,26 +821,17 @@ export function renderGastosDelMes() {
   el.hidden = delMes.length === 0;
 }
 
-/** "Ver los N": la hoja se arma al abrirla, con el estado de ese momento. */
-function _abrirHoja() {
-  const hoja = document.getElementById('modal-avisos-hoy');
-  const cuerpo = document.getElementById('avisos-hoy-body');
-  if (!hoja || !cuerpo) return;
-  cuerpo.innerHTML = htmlHojaAvisosHoy(gruposAtencionHoy(avisosDeHoy(S, hoy())));
-  abrirModal(hoja);
-}
-
 /** Identidad estable para el coalescer de renders (PERF.6). */
 function _render() {
   renderAtencionHoy();
   renderNovedades();
   renderGastosDelMes();
-  renderFondoYPlan();
+  renderFondoAparte();
 }
 
 /** Se llama una vez desde bootstrap.js. */
 export function initAtencionHoy() {
-  registrarAccion('atencion-hoy-ver', _abrirHoja);
+  initPorResolver(_deAhora);
   registrarAccion('suscripciones-revisar', revisarSuscripciones);
   registrarRender(_render);
   EventBus.on('state:change', () => programarRender(_render));

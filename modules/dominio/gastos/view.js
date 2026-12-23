@@ -20,7 +20,7 @@ import { topeHormiga, aprendidosDe, preguntaHormiga, gastosHormiga, caracterDeGa
 import { mesBloque, navegarMesBloque, irAMesActualBloque } from '../../infra/mes-bloque.js';
 import { CATEGORIAS_INTERNAS_GASTO, esDelDiaADia, gastosMes, filtrarGastos, ordenarRecientesPrimero, agruparPorDia, totalGastos, variacionMensualGasto, detectarHormigas, iconoPorOrigen, gastosFrecuentes, tarjetasDeCredito } from './logic.js';
 import { montosOcultos } from '../../infra/privacidad.js';
-import { hayTarjetaDeRepetido, htmlAbajo, htmlArriba } from './dia.js';
+import { htmlAbajo, htmlArriba } from './dia.js';
 
 // ── CONSTANTES ───────────────────────────────────────────────────
 
@@ -406,7 +406,7 @@ function _pintarDia(el, html) {
 function _sugerencia() {
   const oculto = montosOcultos('gast');
   const { anio, mes } = _mesVisible();
-  return hayTarjetaDeRepetido() ? '' : _renderInsightHormigas(_sinInternas(gastosMes(S.gastos, anio, mes + 1)), oculto);
+  return _renderInsightHormigas(_sinInternas(gastosMes(S.gastos, anio, mes + 1)), oculto);
 }
 
 /**
@@ -455,7 +455,8 @@ function _renderInsightHormigas(delMes, oculto) {
   // todavía no dijo qué es, se pregunta antes de mostrar cifras.
   const { anio, mes } = _mesVisible();
   const pregunta = preguntaHormiga(S.gastos ?? [], `${anio}-${String(mes + 1).padStart(2, '0')}`, opciones);
-  if (pregunta) return htmlPreguntaHormiga(pregunta, oculto);
+  // En el teléfono se pregunta en Inicio (ADR 284) y aquí se espera la respuesta.
+  if (pregunta) return _enTelefono() ? '' : htmlPreguntaHormiga(pregunta, oculto);
   // ADR 230 D16: Gastos fantasma es un consejo; Avanzado ya sabe qué es y no
   // lo ve. La pregunta de arriba sí: es un dato que falta, no un consejo.
   if (!ve('consejos')) return '';

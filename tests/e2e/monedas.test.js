@@ -11,6 +11,7 @@
  */
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
+import { abrirLote } from './helpers/lote.js';
 
 const CREADA = '2025-01-01T00:00:00.000Z';
 const CUENTA = { id: 'c1', nombre: 'Bancolombia Ahorros', banco: 'Bancolombia', tipo: 'Ahorros', saldo: 2_000_000, activa: true, fechaCreacion: CREADA };
@@ -129,7 +130,8 @@ test.describe('en el teléfono', () => {
     await simularTasas(page);
     await sembrar(page, estadoBase({ cuentas: [CUENTA], compromisos: [SPOTIFY, ICLOUD, AGUA], config: { ultimaVersionVista: 9999 } }));
     await page.goto('/');
-    await page.locator('#panel-atencion-hoy [data-action="inicio-pagar-lote"]').click();
+    await page.waitForSelector('#sec-dash.active');
+    await abrirLote(page);
     const lote = page.locator('#modal-pago-lote');
     await expect(lote).toHaveAttribute('data-open', '');
     await expect(lote.locator('.lote-row__check:checked')).toHaveCount(3);

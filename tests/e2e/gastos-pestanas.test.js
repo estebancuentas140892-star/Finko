@@ -126,11 +126,9 @@ test.describe('Límites (GAS.8f, ADR 182 D6)', () => {
     await expect(page.locator('.limite-fila[data-id="p2"] .limite-fila__queda')).toHaveText(/Quedan\s*\$60\.000/);
     await expect(page.locator('.limite-fila[data-id="p1"] .limite-fila__uso')).toHaveText('$245.000 de $200.000');
 
-    // Una sola alerta: Mercado va en 85 % y se acerca; "Ver" abre su hoja.
-    const alerta = page.locator('.limites-alerta');
-    await expect(alerta).toHaveCount(1);
-    await expect(alerta.locator('.franja-alerta__titulo')).toHaveText('Mercado va en 85 %');
-    await alerta.click();
+    // ADR 284: sin franja de alerta; la fila abre su hoja.
+    await expect(page.locator('#sec-presupuesto .franja-alerta')).toHaveCount(0);
+    await page.locator('.limite-fila[data-id="p2"]').click();
     await expect(page.locator('#modal-detalle-fila[data-open] .detalle-fila__titulo')).toHaveText('Mercado');
     await page.keyboard.press('Escape');
 
@@ -372,7 +370,7 @@ test.describe('Navegación entre las cuatro pestañas (GAS.9a, ADR 183 D1)', () 
 });
 
 test.describe('Cada lugar con una función (GAS.10a; GAS.13d, ADR 188 D4)', () => {
-  test('la fila del nombre con la lupa, las pestañas con su insignia, el ojo junto a la cifra y la lupa abre Movimientos', async ({ page }) => {
+  test('la fila del nombre con la lupa, las pestañas, el ojo junto a la cifra y la lupa abre Movimientos', async ({ page }) => {
     await sembrar(page, estadoBase({
       cuentas: [CUENTA],
       compromisos: [
@@ -386,16 +384,16 @@ test.describe('Cada lugar con una función (GAS.10a; GAS.13d, ADR 188 D4)', () =
     const tabs = page.locator('#sec-gast .bloque-tabs');
     await expect(tabs).toBeVisible({ timeout: 10_000 });
     // GAS.13d: la fila del nombre arriba (teja, "Gastos", la lupa y, desde
-    // GAS.18, el ojo) y las pestañas debajo; sin franja de lo vencido; un
-    // aviso en la pestaña (ADR 276 D7).
+    // GAS.18, el ojo) y las pestañas debajo; sin franja ni
+    // aviso de lo vencido, que está en Inicio (ADR 284).
     const cab = await page.locator('#sec-gast .bloque-gastos__cab').boundingBox();
     const arriba = await tabs.boundingBox();
     expect(cab.y).toBeLessThan(40);
     expect(arriba.y).toBeGreaterThan(cab.y + cab.height - 1);
     await expect(page.locator('#sec-gast .bloque-gastos__titulo')).toHaveText('Gastos');
     await expect(page.locator('#sec-gast .franja-alerta')).toHaveCount(0);
-    await expect(page.locator('#sec-gast .bloque-tabs__tab[data-section="fijos"] .bloque-tabs__badge .icon')).toBeVisible();
-    await expect(page.locator('#sec-gast .bloque-tabs__tab[data-section="fijos"]')).toHaveAttribute('aria-label', 'Fijos, 1 vencido');
+    await expect(page.locator('#sec-gast .bloque-tabs__badge:visible')).toHaveCount(0);
+    await expect(page.locator('#sec-gast .bloque-tabs__tab[data-section="fijos"]')).toHaveAttribute('aria-label', 'Fijos');
     // GAS.18 (ADR 205 D2): el ojo, a la derecha de la lupa y en su fila; la
     // tarjeta se queda con la cifra sola.
     const ojo = page.locator('#tabs-gast .bloque-gastos__ojo');

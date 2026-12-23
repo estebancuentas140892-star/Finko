@@ -10,7 +10,7 @@
  *     o los usuarios seguirán viendo la versión vieja.
  */
 
-const CACHE_NAME = 'finko-v1053';
+const CACHE_NAME = 'finko-v1054';
 
 // ── El lector de documentos (ADR 228 D5) ──────────────────────────────────
 // Tesseract.js, su núcleo, el idioma, pdf.js y jsQR pesan unos 4 MB (más el
@@ -59,6 +59,7 @@ const CORE_ASSETS = [
   './styles/responsive.css',
   './styles/identidad.css',
   './styles/inicio.css',
+  './styles/por-resolver.css',
   './styles/primer-uso.css',
   './styles/ubicarse.css',
   './styles/anotar.css',
@@ -224,6 +225,7 @@ const CORE_ASSETS = [
   './modules/ui/inicio-avanzado.js',
   './modules/ui/inicio-mes.js',
   './modules/ui/inicio-plan.js',
+  './modules/ui/por-resolver.js',
   './modules/ui/hoja-perfil.js',
   './modules/ui/compartir-finko.js',
   './modules/ui/letra.js',
@@ -442,7 +444,6 @@ const OPTIONAL_ASSETS = [
   './assets/tino/tino-frasco.svg',
   './assets/tino/tino-cuenta.svg',
   // ADR 155: "Todo al día" en Inicio.
-  './assets/tino/tino-hamaca.svg',
 
   './assets/icons/favicon.svg',
   './assets/icons/icon-192.png',
