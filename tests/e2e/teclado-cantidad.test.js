@@ -13,6 +13,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
+import { hacer } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 393, height: 852 } });
 
@@ -102,7 +103,7 @@ test.describe('ENT.3 - el teclado de cantidad', () => {
     await sembrar(page, estadoBase({ cuentas: [CUENTA], inversiones: [] }));
     await page.goto('/#inversion');
     await page.waitForSelector('#sec-inversion.active', { timeout: 10_000 });
-    await page.locator('.nav-item--registrar').click();
+    await hacer(page, 'inversion-nueva');
     const form = page.locator('#modal-inversion #form-inversion');
     await form.locator('.inv-teja', { hasText: 'CDT' }).click();
     await form.locator('#inv-nombre').fill('CDT Bancolombia');

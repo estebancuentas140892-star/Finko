@@ -87,7 +87,6 @@ import {
   setGrupoDeudas,
 } from './view.js';
 import { montarCalendario } from '../../ui/calendario-finko.js';
-import { sincronizarBotonCentral } from '../../ui/shell.js';
 import { renderResumenExtra, renderComparativaRenegociacion, renderComparativaConsolidacion } from './views/estrategia-impacto.js';
 import { htmlDetalleCompromiso } from './views/detalle.js';
 import { montoDeLaHoja } from './views/lista.js';
@@ -3109,8 +3108,6 @@ export function initCompromisos() {
   registrarAccion('deudas-grupo', (el) => {
     setGrupoDeudas(el?.dataset?.grupo);
     _renderTodo();
-    // DEU.1a (ADR 207 D1): Registrar abre la deuda de la puerta nueva.
-    sincronizarBotonCentral();
   });
 
   // Ficha 05 (ADR 069): "Por pagar" es la única entrada para crear un

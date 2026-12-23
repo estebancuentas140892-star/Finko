@@ -1,6 +1,6 @@
 # ADR 148 - El botón central registra según la sección
 
-**Estado:** Aceptada (2026-11-15). Pedido de Esteban en chat; el mapa y el cambio al ADR 024 los confirmó él antes de implementar.
+**Estado:** Superado en el teléfono por el [288](288-un-solo-formulario-desde-el-mas.md). Aceptada (2026-11-15). Pedido de Esteban en chat; el mapa y el cambio al ADR 024 los confirmó él antes de implementar.
 **Fecha:** 2026-11-15
 **Autores:** Esteban (visión de producto), Claude Fable 5.2 (diseño e implementación)
 **Relación:** **Revisa** el [ADR 024](024-reorganizacion-navegacion-movil.md) D1 en un punto: el botón central ya no abre lo mismo "sin depender de en qué sección estés". La hoja del 024 D2 no cambia. **Se apoya** en la regla de un solo primario por pantalla (R1) y en el espejo de la barra superior del [ADR 059](059-interfaz-de-escritorio.md) D3, que ya lee ese primario del encabezado de la sección. Respeta el [ADR 069](069-bloque-gastos-en-la-barra-movil.md) (el filtro de Por pagar decide el formulario) y el [ADR 133](133-las-pantallas-de-ahorro-en-el-telefono.md) D6 (el primario de Inversión solo existe en el teléfono).

@@ -15,7 +15,7 @@ import { f } from '../infra/utils.js';
  * @property {string} [icono]    Si no es el de su parte.
  * @property {string[]} ejemplos
  * @property {(a: object) => { accion: string, datos?: Record<string, any> }} [formulario]
- *   Sin él, se guarda en la misma pantalla.
+ *   Sin él, se guarda en la misma pantalla o en "Llenar a mano".
  * @property {(a: object) => string[]} [detalles] Lo que Finko entendió, además del valor y el nombre.
  */
 
@@ -31,8 +31,6 @@ const _paraCuando = (iso) => {
   return `Para el ${dia} de ${_MESES[mes - 1]} de ${anio}`;
 };
 
-const _plan = accion => a => ({ accion, datos: { nombre: a.nombre, monto: a.monto, fecha: a.fecha } });
-
 /** @type {Readonly<Record<string, Tipo>>} */
 export const TIPOS = Object.freeze({
   gasto: {
@@ -45,60 +43,49 @@ export const TIPOS = Object.freeze({
   },
   'ingreso-fijo': {
     parte: 'tesoreria', elegir: 'Un ingreso', titulo: 'Lo que te llega siempre', rotulo: 'Dinero que entra', icono: 'entra', ejemplos: [],
+    // Lo que va a llegar siempre no es dinero que llegó hoy: "Llenar a mano" lo sumaría a la cuenta.
     formulario: a => ({ accion: 'nuevo-ingreso', datos: { categoria: a.categoria, nombre: a.nombre, monto: a.monto, frecuencia: a.frecuencia, diaPago: a.diaPago } }),
     detalles: a => [cadaCuanto(a.frecuencia), _dia(a)],
   },
   fijos: {
     parte: 'fijos', elegir: 'Un pago fijo', titulo: 'Tu pago fijo', rotulo: 'Pago fijo nuevo',
     ejemplos: ['"Internet, 120 mil cada 6"', '"El arriendo, 900 mil, el 5"', '"Netflix, 27 mil cada mes"', '"El internet de Claro, 89 mil"'],
-    formulario: a => ({ accion: 'comp-nuevo-fijo-con-datos', datos: { nombre: a.nombre, categoria: a.categoria, marca: a.marca, frecuencia: a.frecuencia, diaPago: a.diaPago, ...(a.moneda ? { moneda: a.moneda, original: a.montoOriginal } : { monto: a.monto }) } }),
   },
   deudas: {
     parte: 'deudas', elegir: 'Una deuda', titulo: 'Tu deuda', rotulo: 'Lo que debes',
     ejemplos: ['"Le debo 300 mil a mi hermana"', '"Un crédito de 5 millones a 24 cuotas"'],
-    formulario: a => ({
-      accion: 'comp-nueva-deuda-con-datos',
-      datos: {
-        tipo: a.deTipo, nombre: a.nombre, entidad: a.entidad, entidadOtra: a.entidadOtra, categoria: a.categoria,
-        saldo: a.monto, cuota: a.cuota, cuotas: a.cuotas, diaPago: a.diaPago, forma: a.forma,
-      },
-    }),
     detalles: a => [a.cuotas > 1 ? `${a.cuotas} cuotas` : '', a.cuota ? `Cuota de ${f(a.cuota)}` : '', _dia(a)],
   },
   presto: {
     parte: 'personales', elegir: 'Presté dinero', titulo: 'Lo que prestaste', rotulo: 'Te deben',
     ejemplos: ['"Le presté 200 mil a Camila"', '"Mi primo me debe 50 mil"'],
-    formulario: _plan('nuevo-personal'), detalles: a => [_paraCuando(a.fecha)],
+    detalles: a => [_paraCuando(a.fecha)],
   },
   fondo: {
     parte: 'fondo', elegir: 'Guardar para el fondo', titulo: 'Para tu fondo', rotulo: 'Se guarda en tu fondo',
     ejemplos: ['"Guardé 100 mil en el fondo"', '"50 mil para emergencias"'],
-    formulario: a => ({ accion: 'ahorro-nuevo-aporte', datos: { monto: a.monto } }),
   },
   transferir: {
     parte: 'movimientos', elegir: 'Pasé dinero entre cuentas', titulo: 'Entre tus cuentas', rotulo: 'No es un gasto', icono: 'transferencia',
     ejemplos: ['"Pasé 200 mil de Bancolombia a Nequi"', '"Saqué 100 mil del cajero"'],
-    formulario: a => ({ accion: a.retiro ? 'abrir-retiro' : 'abrir-transferencia', datos: { monto: a.monto, origenId: a.cuentaId, destinoId: a.destinoId } }),
   },
   presupuesto: {
     parte: 'presupuesto', elegir: 'Un límite', titulo: 'Tu límite', rotulo: 'Lo máximo al mes',
     ejemplos: ['"Máximo 300 mil en restaurantes"', '"No más de 150 mil en ropa"'],
-    formulario: a => ({ accion: 'nuevo-presupuesto', datos: { categoria: a.categoria, monto: a.monto } }),
   },
   metas: {
     parte: 'metas', elegir: 'Una meta', titulo: 'Tu meta', rotulo: 'Quieres juntar',
     ejemplos: ['"Un viaje, 3 millones para diciembre"', '"Quiero una moto de 8 millones"'],
-    formulario: _plan('nueva-meta'), detalles: a => [_paraCuando(a.fecha)],
+    detalles: a => [_paraCuando(a.fecha)],
   },
   apartados: {
     parte: 'apartados', elegir: 'Una reserva', titulo: 'Tu reserva', rotulo: 'Para tener a tiempo',
     ejemplos: ['"El SOAT, 700 mil para junio"', '"Apartar 300 mil para los regalos"'],
-    formulario: _plan('nuevo-apartado'), detalles: a => [_paraCuando(a.fecha)],
+    detalles: a => [_paraCuando(a.fecha)],
   },
   inversion: {
     parte: 'inversion', elegir: 'Una inversión', titulo: 'Tu inversión', rotulo: 'Dinero que crece',
     ejemplos: ['"Un CDT de 2 millones"', '"Invertí 500 mil en acciones"'],
-    formulario: _plan('inversion-nueva'),
   },
   'pago-fijo': {
     parte: 'fijos', elegir: '¿Qué pagaste?', titulo: 'Tu pago fijo', rotulo: 'Pago fijo que ya tienes',
@@ -108,13 +95,8 @@ export const TIPOS = Object.freeze({
   },
   abono: {
     parte: 'deudas', elegir: '', titulo: 'Un abono', rotulo: 'Va a tu deuda', ejemplos: [],
-    formulario: a => ({ accion: 'abrir-abono', datos: { id: a.deudaId, monto: a.monto, fecha: a.fecha } }),
   },
 });
-
-/** Los que siempre se ofrecen; con poca historia, solo los primeros. */
-export const OTROS = Object.freeze(['fijos', 'deudas', 'presto', 'fondo', 'transferir', 'presupuesto', 'metas', 'apartados', 'inversion']);
-export const OTROS_AL_EMPEZAR = 4;
 
 /** Las respuestas de "¿Dónde va?", en el orden de la app. */
 export const DONDE_VA = Object.freeze([

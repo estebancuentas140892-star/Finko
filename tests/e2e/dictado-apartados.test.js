@@ -28,11 +28,10 @@ async function decir(page, texto) {
   await hoja.locator('[data-escaner-form-dictado] [type="submit"]').click();
 }
 
-/** ADR 282 D2: en Mis cuentas, el botón central y "Un ingreso"; la sección ya no repite el micrófono. */
+/** ADR 282 D2: en Mis cuentas, el botón central; la sección ya no repite el micrófono. */
 async function contarUnIngreso(page) {
   await expect(page.locator('#sec-tesoreria [data-action="dictar-abrir"]:visible')).toHaveCount(0);
   await page.locator('.nav-item--registrar').click();
-  await page.locator('#modal-agregar-cuenta[data-open]').getByRole('button', { name: /^Un ingreso Dinero/ }).click();
 }
 
 /** Contar un ingreso en "¿Qué anotamos?" y pasar a su formulario. */

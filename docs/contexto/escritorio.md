@@ -43,7 +43,7 @@
 | Despliegue del sub-nivel según el hash activo (INT.1b) | ver [`sistema-visual.md`](sistema-visual.md), dueño único de las anclas de navegación de `ui/shell.js` | `markActiveNav()`, `GRUPO_AHORRO` |
 | Indentación y borde del sub-nivel (INT.1b) | `styles/layout.css` | `.nav-subnav`, `.nav-item--sub` |
 | Clases de plataforma del nav | `styles/responsive.css` | `.nav-item--mobile-only`, `.nav-item--no-mobile` |
-| Disparador de Registrar en móvil: abre el alta de la sección activa o, sin alta, la hoja (NAV.D, [ADR 148](../DECISIONS/148-el-boton-central-registra-segun-la-seccion.md)) | `index.html`, `modules/ui/shell.js`, `modules/ui/actions.js` | `.nav-item--registrar.nav-item--mobile-only`, `altaDeSeccion()`, `_syncBotonCentral()`, acción `registrar-segun-seccion` |
+| Disparador de Registrar en móvil: abre "¿Qué anotamos?" en todas partes ([ADR 288](../DECISIONS/288-un-solo-formulario-desde-el-mas.md)) | `index.html`, `modules/ui/anotar-puerta.js` | `.nav-item--registrar.nav-item--mobile-only`, acción `registrar-segun-seccion` |
 | Hoja de registrar (existe en el DOM en las dos plataformas) | `index.html` | `#modal-registrar` |
 | Ancho de modal en escritorio (INT.1f, D8): 840px, `--onboarding` se excluye a mano | `styles/modals.css` | `.modal`, `.modal--sm/--lg/--xl/--mas/--onboarding` |
 | Grid de 2 columnas del `<form>` en escritorio (INT.1f, D8): emparejamiento vía `:has()` | `styles/responsive.css` | bloque "ESCRITORIO (>= 1024px): formulario de modal a dos columnas" |

@@ -111,7 +111,7 @@ test.describe('Un gasto', () => {
       window.SpeechRecognition = window.webkitSpeechRecognition = class { start() { window.__escucha = this; } stop() {} abort() {} };
     });
     await abrir(page);
-    await pie(page, 'Hablar').click();
+    await page.locator('#anotar-caja-pie').getByRole('button', { name: 'Hablar', exact: true }).click();
     await page.waitForFunction(() => window.__escucha);
     await page.evaluate(() => window.__escucha.onresult({ results: [[{ transcript: 'gasté 25 mil en el almuerzo' }]] }));
     await expect(page.locator('#modal-anotar')).toContainText('gasté 25 mil en el almuerzo');
@@ -194,13 +194,13 @@ test.describe('Lo demás que se le puede contar', () => {
     await expect(page.locator('#anotar-monto')).toBeVisible();
   });
 
-  test('una meta pasa llena a su formulario', async ({ page }) => {
+  test('una meta pasa llena a su formulario (ADR 288)', async ({ page }) => {
     await abrir(page);
     await contar(page, 'Un viaje, 3 millones para junio');
     await pie(page, 'Revisar y guardar').click();
-    await expect(page.locator('#modal-meta[data-open]')).toHaveCount(1);
-    await expect(page.locator('#modal-meta [name="nombre"]')).toHaveValue('Viaje');
-    await expect(page.locator('#modal-meta [name="montoObjetivo"]')).toHaveValue('3.000.000');
+    await expect(page.locator('#modal-mano[data-open]')).toHaveCount(1);
+    await expect(page.locator('#mano-nombre')).toHaveValue('Viaje');
+    await expect(page.locator('#mano-monto')).toHaveValue('3.000.000');
   });
 
   test('el mensaje del banco se reconoce al pegarlo', async ({ page }) => {
@@ -228,7 +228,7 @@ test.describe('La factura', () => {
     await ctx.close();
 
     await abrir(page);
-    await page.locator('#anotar-cuerpo [data-hoja="archivo"]').click();
+    await page.locator('#anotar-caja-pie').getByRole('button', { name: 'Foto o archivo' }).click();
     const mini = page.locator('#anotar-mini');
     await expect(mini).toContainText('Antes de la primera foto');
     await expect(mini).toContainText('Si no tienes internet, la lee tu celular');

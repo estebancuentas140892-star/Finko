@@ -357,9 +357,8 @@
 
             <!-- Boton central "Registrar" (NAV.A2, ADR 024): solo mobile, slot
                  central del bottom nav. No es una sección: es la acción de
-                 registro en la zona del pulgar. ADR 148: abre el alta de la
-                 sección activa (el primario de su encabezado) y, donde no hay,
-                 la hoja #modal-registrar. shell.js le cambia el aria-label. -->
+                 registro en la zona del pulgar. Abre siempre "¿Qué anotamos?" y
+                 sugiere lo de la sección donde se toca (ADR 288). -->
             <button class="nav-item nav-item--registrar nav-item--mobile-only" type="button"
                     data-action="registrar-segun-seccion" data-modal="modal-registrar"
                     aria-label="Registrar: gasto, ingreso, pago o ahorro" aria-haspopup="dialog">
@@ -2615,6 +2614,32 @@
       <input type="file" id="anotar-camara" accept="image/*" capture="environment" hidden>
       <input type="file" id="anotar-archivo" accept="image/*,application/pdf" hidden>
       <div id="anotar-mini"></div>
+    </div>
+  </div>
+
+  <!-- LLENAR A MANO (ADR 288): un solo formulario para todo lo que se anota,
+       en el teléfono. ui/mano.js. No es un <form>: al cerrar no pregunta, lo
+       que se llevaba queda como borrador. -->
+  <div class="modal-overlay anotar mano con-mini con-portada" id="modal-mano"
+       role="dialog" aria-modal="true" aria-labelledby="mano-titulo" aria-hidden="true">
+    <div class="modal anotar__hoja">
+      <header class="anotar__cab" data-etapa>
+        <button class="boton-cab" type="button" id="mano-atras" data-action="mano-atras" aria-label="Volver" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+        </button>
+        <h2 class="anotar__titulo" id="mano-titulo" tabindex="-1">Llenar a mano</h2>
+        <button class="mano-cambiar" type="button" id="mano-cambiar" data-action="mano-cambiar" aria-label="Cambiar qué es">Cambiar</button>
+        <button class="boton-cab" type="button" data-action="modal-close" aria-label="Cerrar">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </header>
+      <div class="anotar__cuerpo" id="mano-form" data-etapa>
+        <div class="mano-arriba" id="mano-arriba"></div>
+        <div class="anotar__resto" id="mano-cuerpo"></div>
+      </div>
+      <div class="anotar__pie" id="mano-pie" data-etapa></div>
+      <input type="file" id="mano-archivo" accept="image/*,application/pdf" hidden>
+      <div id="mano-mini"></div>
     </div>
   </div>
 

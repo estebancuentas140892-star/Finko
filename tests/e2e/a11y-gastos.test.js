@@ -12,7 +12,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
-import { abrirFichaDelFijo } from './helpers/registrar.js';
+import { abrirFichaDelFijo, hacer } from './helpers/registrar.js';
 
 const CUENTA = { id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 3_000_000, activa: true, fechaCreacion: '2026-01-01T00:00:00.000Z' };
 const hoy = new Date();
@@ -121,7 +121,7 @@ for (const tema of ['dark', 'light']) {
       }));
       const malos = [];
       await page.goto('/#gast');
-      await page.locator('.nav-item--registrar').click({ timeout: 10_000 });
+      await hacer(page, 'nuevo-gasto');
       const g = page.locator('#form-gasto');
       for (const t of ['4', '5', '0', '0']) await g.locator(`[data-tecla="${t}"]`).first().click();
       await g.locator('[data-gasto-seguir="monto"]').click();

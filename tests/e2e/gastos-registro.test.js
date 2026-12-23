@@ -11,6 +11,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
+import { hacer } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -26,8 +27,7 @@ test.describe('GAS.3: Registrar gasto (ADR 156)', () => {
   test('de principio a fin en papel (GAS.20e, ADR 209 D6): cuánto, en qué fue, qué fue, saldo que no alcanza, otra fecha, nota y un solo registro', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: CUENTAS }));
     await page.goto('/#gast');
-    await page.locator('.nav-item--registrar').click();
-    await page.click('[data-escaner-a-mano]');
+    await hacer(page, 'nuevo-gasto');
     const form = page.locator('#form-gasto');
 
     // 1. Monto: el teclado de Finko y nada más; la cifra se escribe en el papel.
@@ -138,8 +138,7 @@ test.describe('GAS.3: Registrar gasto (ADR 156)', () => {
   test('ADR 258 y 262: "Datos de la factura" en su hoja; el negocio arriba; la hora va con la fecha, lo que te devolvieron bajo lo que pagaste, y queda en el gasto', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: CUENTAS }));
     await page.goto('/#gast');
-    await page.locator('.nav-item--registrar').click();
-    await page.click('[data-escaner-a-mano]');
+    await hacer(page, 'nuevo-gasto');
     const form = page.locator('#form-gasto');
     await expect(form.locator('.kp__k')).toHaveCount(12, { timeout: 10_000 });
     for (const t of ['3', '3', '1', '0', '0']) await form.locator(`[data-tecla="${t}"]`).click();
@@ -175,8 +174,7 @@ test.describe('GAS.3: Registrar gasto (ADR 156)', () => {
     await page.setViewportSize({ width: 320, height: 568 });
     await sembrar(page, estadoBase({ cuentas: CUENTAS }));
     await page.goto('/#gast');
-    await page.locator('.nav-item--registrar').click();
-    await page.click('[data-escaner-a-mano]');
+    await hacer(page, 'nuevo-gasto');
     const form = page.locator('#form-gasto');
     await expect(form.locator('.kp__k')).toHaveCount(12, { timeout: 10_000 });
     for (const t of ['4', '5', '000']) await form.locator(`[data-tecla="${t}"]`).click();

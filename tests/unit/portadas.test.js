@@ -27,7 +27,7 @@ const oscuro = tokens('tokens.css');
 const claro = { ...oscuro, ...tokens('themes.css') };
 const HOJAS = Number(css('aspecto.css').match(/fill-opacity='([.\d]+)'/)[1]);
 const TINTA_2 = Number(oscuro['portada-tinta-2'].match(/([\d.]+)\)$/)[1]);
-const PARTES = ['inicio', 'gast', 'fijos', 'deudas', 'presupuesto', 'mas'];
+const PARTES = ['inicio', 'gast', 'fijos', 'deudas', 'presupuesto', 'mas', 'tesoreria', 'fondo', 'apartados', 'metas', 'inversion', 'personales'];
 
 describe.each([['oscuro', oscuro], ['claro', claro]])('portadas, tema %s', (_, t) => {
   it.each(PARTES)('%s: el texto se lee en todo el degradado', (parte) => {

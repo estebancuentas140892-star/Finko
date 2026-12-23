@@ -13,6 +13,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
+import { hacer } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
@@ -36,7 +37,7 @@ async function abrirNueva(page, extra = {}) {
   await sembrar(page, estadoBase({ cuentas: CUENTAS, inversiones: [], ...extra }));
   await page.goto('/#inversion');
   await page.waitForSelector('#sec-inversion.active', { timeout: 10_000 });
-  await page.locator('.nav-item--registrar').click();
+  await hacer(page, 'inversion-nueva');
   const form = page.locator('#modal-inversion #form-inversion');
   await expect(form).toHaveAttribute('data-papel-viva', 'inversion');
   return form;

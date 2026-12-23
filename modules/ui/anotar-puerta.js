@@ -13,9 +13,17 @@ import { cerrarModal } from './modales.js';
 
 const _esMovil = () => window.matchMedia?.('(max-width: 1023.98px)').matches === true;
 
+/** La parte que se está viendo. Fijos y Deudas comparten sección. */
+function _lugar() {
+  const seccion = document.querySelector('.section.active')?.id.replace('sec-', '') ?? '';
+  return seccion === 'compromisos' ? { fijo: 'fijos', deuda: 'deudas' }[filtroDeLente()] ?? '' : seccion;
+}
+
 /** Cada acción y con qué abre la pantalla; null la deja como siempre. */
 const PUERTAS = {
   'registrar-abrir-hoja': () => ({}),
+  // El + es el mismo en toda la app: abre "¿Qué anotamos?" y sugiere lo del lugar (ADR 288).
+  'registrar-segun-seccion': () => ({ lugar: _lugar() }),
   'gasto-elegir-forma': () => ({ tipo: 'gasto' }),
   // Deudas sigue con su propia hoja para contar.
   'dictar-abrir': el => (el?.dataset?.contexto === 'ingreso' ? { tipo: 'ingreso' } : null),

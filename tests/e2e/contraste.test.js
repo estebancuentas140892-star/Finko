@@ -12,6 +12,7 @@
 import { test, expect } from '@playwright/test';
 import { sembrar } from './helpers/estado.js';
 import { semillaNormal } from './helpers/semillas.js';
+import { hacer } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -71,7 +72,7 @@ test.describe('Contraste AA en oscuro y claro (tablero 12, ADR 123 D3)', () => {
       await page.goto('/#metas');
       await page.waitForSelector('#sec-metas.active', { timeout: 10_000 });
       // GAS.4a (ADR 157 D2): con metas, crear una es el botón central.
-      await page.locator('.nav-item--registrar').click();
+      await hacer(page, 'nueva-meta');
       await page.waitForSelector('#modal-meta[data-open]');
       // ADR 142 D5 (FORM.2f): en el teléfono la meta va de a una pregunta;
       // seguir sin responder deja el error de esa pregunta.

@@ -45,6 +45,12 @@ describe('desde Fijos', () => {
     expect(pago('Ya pagué el gas, 38 mil con Nequi')).toMatchObject({ tipo: 'pago-fijo', fijoId: null, cuales: [], nombre: 'Gas', monto: 38_000 });
   });
 
+  it('con el + tocado en Fijos también; sin decir que se pagó, sigue siendo un gasto', () => {
+    expect(uno('Ya pagué el gas, 38 mil con Nequi', { enFijos: true })).toMatchObject({ tipo: 'pago-fijo', fijoId: null, cuales: [], nombre: 'Gas' });
+    expect(uno('almuerzo 22 mil', { enFijos: true }).tipo).toBe('gasto');
+    expect(uno('Ya pagué el gas, 38 mil', { enFijos: true, tipo: 'gasto', firme: true }).tipo).toBe('gasto');
+  });
+
   it('"cada 6" es uno nuevo', () => {
     expect(pago('Gas, 38 mil cada 6')).toMatchObject({ tipo: 'fijos', nombre: 'Gas', monto: 38_000, diaPago: 6, yaPago: null });
   });

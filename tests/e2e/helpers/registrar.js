@@ -64,3 +64,21 @@ export async function agregarDeuda(page, tipo = 'deuda-entidad') {
   await page.locator('#lista-compromisos [data-action="deuda-agregar"]:not([data-quien])').click({ timeout: 10_000 });
   await page.locator('#modal-compromiso[data-open] .deuda-con__op').nth(tipo === 'deuda-entidad' ? 0 : 1).click();
 }
+
+/**
+ * Hace una acción de Finko como si se tocara su botón. Desde el ADR 288 el +
+ * del teléfono ya no abre los formularios de cada sección, que siguen siendo
+ * los del computador y los de "Agregar".
+ * @param {import('@playwright/test').Page} page
+ * @param {string} accion
+ */
+export async function hacer(page, accion) {
+  await page.waitForSelector('.section.active', { timeout: 10_000 });
+  await page.evaluate((a) => {
+    const b = document.createElement('button');
+    b.dataset.action = a;
+    document.body.appendChild(b);
+    b.click();
+    b.remove();
+  }, accion);
+}

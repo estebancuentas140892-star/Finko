@@ -10,6 +10,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
+import { hacer } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -40,7 +41,7 @@ async function abrir(page, ingresos = []) {
   await sembrar(page, estadoBase({ cuentas: CUENTAS, ingresos, apartados: [OTRA] }));
   await page.goto('/#apartados');
   await expect(page.locator('#sec-apartados.active')).toBeVisible({ timeout: 10_000 });
-  await page.click('.nav-item--registrar');
+  await hacer(page, 'nuevo-apartado');
   return page.locator('#modal-apartado[data-open] #form-apartado');
 }
 

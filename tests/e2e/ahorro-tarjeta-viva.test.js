@@ -10,6 +10,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
+import { hacer } from './helpers/registrar.js';
 
 const CUENTAS = [
   { id: 'c1', nombre: 'Bancolombia', banco: 'Bancolombia', tipo: 'Ahorros', saldo: 3_000_000, activa: true, fechaCreacion: '2026-01-01T00:00:00.000Z' },
@@ -224,7 +225,7 @@ test.describe('AHO.4 (ADR 216 D14): a 320 px con la letra al 130 % nada se corta
     });
     await page.goto('/#apartados');
     await page.waitForSelector('#sec-apartados.active', { timeout: 10_000 });
-    await page.click('.nav-item--registrar');
+    await hacer(page, 'nuevo-apartado');
     const form = page.locator('#form-apartado');
     await expect(form).toHaveAttribute('data-pregunta-actual', 'plantilla');
     await form.locator('[data-reserva-mas]').click();
@@ -313,7 +314,7 @@ test.describe('AHO.4 (ADR 216 D14): a 320 px con la letra al 130 % nada se corta
     });
     await page.goto('/#inversion');
     await page.waitForSelector('#sec-inversion.active', { timeout: 10_000 });
-    await page.locator('.nav-item--registrar').click();
+    await hacer(page, 'inversion-nueva');
     const form = page.locator('#form-inversion');
     await expect(form).toHaveAttribute('data-pregunta-actual', 'clase');
     expect(await page.evaluate(cortados)).toEqual([]);
@@ -470,7 +471,7 @@ for (const tema of ['dark', 'light']) {
       await page.addInitScript((t) => { localStorage.setItem('fk_theme', t); }, tema);
       await page.goto('/#apartados');
       await page.waitForSelector('#sec-apartados.active', { timeout: 10_000 });
-      await page.click('.nav-item--registrar');
+      await hacer(page, 'nuevo-apartado');
       const form = page.locator('#form-apartado');
       const malos = [];
       const revisar = async (pantalla) => {
@@ -573,7 +574,7 @@ for (const tema of ['dark', 'light']) {
       await page.addInitScript((t) => { localStorage.setItem('fk_theme', t); }, tema);
       await page.goto('/#inversion');
       await page.waitForSelector('#sec-inversion.active', { timeout: 10_000 });
-      await page.locator('.nav-item--registrar').click();
+      await hacer(page, 'inversion-nueva');
       const form = page.locator('#form-inversion');
       const malos = [];
       const revisar = async (pantalla) => {
