@@ -357,7 +357,12 @@ export const ESPACIOS_AHORRO = {
  *               es por palabra o frase completa, nunca substring: "clarooscuro"
  *               NO resuelve a Claro. El orden del catálogo importa: gana la
  *               primera entrada cuyo alias aparezca ("Google Gemini" resuelve
- *               a Gemini porque Gemini está antes que Google).
+ *               a Gemini porque Gemini está antes que Google). Incluye los
+ *               nombres cortos y los errores comunes al escribirla ("Win",
+ *               "netflis"), nunca una palabra que signifique otra cosa.
+ *   aSolas    - opcional (ADR 291): nombres cortos que también son otra cosa
+ *               ("max", "amazon"). Solo cuentan si son el nombre completo de
+ *               un gasto fijo: `servicioPorNombre(nombre, { fijo: true })`.
  *   color     - fondo de la teja (color oficial de la marca).
  *   texto     - color del glifo o las iniciales encima.
  *   iniciales - fallback visual cuando no hay glifo (ADR 025 D2).
@@ -388,54 +393,53 @@ export const ESPACIOS_AHORRO = {
  * círculo verde de Esteban. MK.6 (2026-12-22) trajo YouTube Music, Amazon
  * Music y once más. Las de nombre compuesto van ANTES de la
  * genérica que contiene su primera palabra ("YouTube Music" antes que
- * YouTube, "Apple TV+" antes que Apple, "Amazon Music" antes que el alias
- * `amazon` de Prime Video): gana la primera que coincide. El orden dentro de
- * un tag es también el orden del selector de plataforma.
+ * YouTube, "Apple TV+" antes que Apple): gana la primera que coincide. El orden
+ * dentro de un tag es también el orden del selector de plataforma.
  */
 export const MARCAS = [
   // Música
-  { id: 'spotify',      nombre: 'Spotify',       aliases: ['spotify'],                               categorias: ['musica'],    color: '#1ed760', texto: '#121212', iniciales: 'S',  simbolo: 'b-spotify' },
-  { id: 'youtubemusic', nombre: 'YouTube Music', aliases: ['youtube music', 'yt music'],             categorias: ['musica'],    color: '#ff0000', texto: '#ffffff', iniciales: 'YM', simbolo: 'b-youtubemusic' },
-  { id: 'applemusic',   nombre: 'Apple Music',   aliases: ['apple music'],                           categorias: ['musica'],    color: '#FA243C', texto: '#ffffff', iniciales: 'AM', simbolo: 'b-applemusic' },
+  { id: 'spotify',      nombre: 'Spotify',       aliases: ['spotify', 'spotifi', 'espotify', 'espotifi', 'espotifai', 'spotifay', 'spoti'],                               categorias: ['musica'],    color: '#1ed760', texto: '#121212', iniciales: 'S',  simbolo: 'b-spotify' },
+  { id: 'youtubemusic', nombre: 'YouTube Music', aliases: ['youtube music', 'yt music', 'youtube musica', 'yutub music'],             categorias: ['musica'],    color: '#ff0000', texto: '#ffffff', iniciales: 'YM', simbolo: 'b-youtubemusic' },
+  { id: 'applemusic',   nombre: 'Apple Music',   aliases: ['apple music', 'aple music'],                           categorias: ['musica'],    color: '#FA243C', texto: '#ffffff', iniciales: 'AM', simbolo: 'b-applemusic' },
   { id: 'amazonmusic',  nombre: 'Amazon Music',  aliases: ['amazon music'],                          categorias: ['musica'],    color: '#ffffff', texto: '#1a1a1a', iniciales: 'AZ', simbolo: 'b-amazonmusic' },
-  { id: 'deezer',       nombre: 'Deezer',        aliases: ['deezer'],                                categorias: ['musica'],    color: '#ffffff', texto: '#000000', iniciales: 'DZ', simbolo: 'b-deezer' },
+  { id: 'deezer',       nombre: 'Deezer',        aliases: ['deezer', 'dezer'],                                categorias: ['musica'],    color: '#ffffff', texto: '#000000', iniciales: 'DZ', simbolo: 'b-deezer' },
   // Streaming de video
-  { id: 'netflix',      nombre: 'Netflix',       aliases: ['netflix'],                               categorias: ['streaming'], color: '#E50914', texto: '#ffffff', iniciales: 'N',  simbolo: 'b-netflix' },
-  { id: 'primevideo',   nombre: 'Prime Video',   aliases: ['prime video', 'amazon prime', 'amazon', 'prime'], categorias: ['streaming'], color: '#0c7aff', texto: '#ffffff', iniciales: 'PV', simbolo: 'b-primevideo' },
-  { id: 'disneyplus',   nombre: 'Disney+',       aliases: ['disney'],                                categorias: ['streaming'], color: '#0f5a69', texto: '#ffffff', iniciales: 'D+', simbolo: 'b-disneyplus' },
-  { id: 'hbomax',       nombre: 'HBO Max',       aliases: ['hbo'],                                   categorias: ['streaming'], color: '#000000', texto: '#ffffff', iniciales: 'HB', simbolo: 'b-hbomax' },
-  { id: 'youtube',      nombre: 'YouTube',       aliases: ['youtube'],                               categorias: ['streaming'], color: '#FF0000', texto: '#ffffff', iniciales: 'YT', simbolo: 'b-youtube' },
-  { id: 'paramountplus', nombre: 'Paramount+',   aliases: ['paramount'],                             categorias: ['streaming'], color: '#0064ff', texto: '#ffffff', iniciales: 'P+', simbolo: 'b-paramountplus' },
-  { id: 'appletv',      nombre: 'Apple TV+',     aliases: ['apple tv', 'appletv'],                   categorias: ['streaming'], color: '#000000', texto: '#ffffff', iniciales: 'TV', simbolo: 'b-appletv' },
-  { id: 'crunchyroll',  nombre: 'Crunchyroll',   aliases: ['crunchyroll'],                           categorias: ['streaming'], color: '#FF5E00', texto: '#ffffff', iniciales: 'CR', simbolo: 'b-crunchyroll' },
+  { id: 'netflix',      nombre: 'Netflix',       aliases: ['netflix', 'netflis', 'netflics', 'neflix', 'neflis', 'nesflix'],                               categorias: ['streaming'], color: '#E50914', texto: '#ffffff', iniciales: 'N',  simbolo: 'b-netflix' },
+  { id: 'primevideo',   nombre: 'Prime Video',   aliases: ['prime video', 'amazon prime', 'prime', 'primevideo', 'prime de amazon', 'amazon video', 'praim'], aSolas: ['amazon'], categorias: ['streaming'], color: '#0c7aff', texto: '#ffffff', iniciales: 'PV', simbolo: 'b-primevideo' },
+  { id: 'disneyplus',   nombre: 'Disney+',       aliases: ['disney', 'disnei', 'dysney', 'disni'],                                categorias: ['streaming'], color: '#0f5a69', texto: '#ffffff', iniciales: 'D+', simbolo: 'b-disneyplus' },
+  { id: 'hbomax',       nombre: 'HBO Max',       aliases: ['hbo', 'hbomax'], aSolas: ['max'],                                   categorias: ['streaming'], color: '#000000', texto: '#ffffff', iniciales: 'HB', simbolo: 'b-hbomax' },
+  { id: 'youtube',      nombre: 'YouTube',       aliases: ['youtube', 'you tube', 'youtub', 'yutube', 'yutub', 'yutu', 'yt'],                               categorias: ['streaming'], color: '#FF0000', texto: '#ffffff', iniciales: 'YT', simbolo: 'b-youtube' },
+  { id: 'paramountplus', nombre: 'Paramount+',   aliases: ['paramount', 'paramont', 'paramaunt'],                             categorias: ['streaming'], color: '#0064ff', texto: '#ffffff', iniciales: 'P+', simbolo: 'b-paramountplus' },
+  { id: 'appletv',      nombre: 'Apple TV+',     aliases: ['apple tv', 'appletv', 'aple tv'],                   categorias: ['streaming'], color: '#000000', texto: '#ffffff', iniciales: 'TV', simbolo: 'b-appletv' },
+  { id: 'crunchyroll',  nombre: 'Crunchyroll',   aliases: ['crunchyroll', 'crunchy roll', 'crunchyrol', 'crunchiroll', 'crunchirol'],                           categorias: ['streaming'], color: '#FF5E00', texto: '#ffffff', iniciales: 'CR', simbolo: 'b-crunchyroll' },
   // MK.3a (ADR 172 D3): ViX, después de Crunchyroll.
   { id: 'vix',          nombre: 'ViX',           aliases: ['vix premium', 'vix'],                    categorias: ['streaming'], color: '#ffffff', texto: '#1a1a1a', iniciales: 'VX', simbolo: 'b-vix' },
   // Tecnología e IA
-  { id: 'icloud',       nombre: 'iCloud',        aliases: ['icloud'],                                categorias: ['nube'],      color: '#3693F3', texto: '#ffffff', iniciales: 'iC', simbolo: 'b-icloud' },
+  { id: 'icloud',       nombre: 'iCloud',        aliases: ['icloud', 'i cloud'],                                categorias: ['nube'],      color: '#3693F3', texto: '#ffffff', iniciales: 'iC', simbolo: 'b-icloud' },
   { id: 'apple',        nombre: 'Apple',         aliases: ['apple'],                                 categorias: [],            color: '#000000', texto: '#ffffff', iniciales: 'A',  simbolo: 'b-apple' },
   { id: 'claude',       nombre: 'Claude',        aliases: ['claude', 'anthropic'],                   categorias: ['ia'],        color: '#D97757', texto: '#ffffff', iniciales: 'C',  simbolo: 'b-claude' },
-  { id: 'chatgpt',      nombre: 'ChatGPT',       aliases: ['chatgpt', 'chat gpt', 'openai'],         categorias: ['ia'],        color: '#000000', texto: '#ffffff', iniciales: 'AI', simbolo: 'b-chatgpt' },
+  { id: 'chatgpt',      nombre: 'ChatGPT',       aliases: ['chatgpt', 'chat gpt', 'openai', 'chatgtp', 'chat gtp', 'gpt'],         categorias: ['ia'],        color: '#000000', texto: '#ffffff', iniciales: 'AI', simbolo: 'b-chatgpt' },
   { id: 'gemini',       nombre: 'Gemini',        aliases: ['gemini'],                                categorias: ['ia'],        color: '#8E75B2', texto: '#ffffff', iniciales: 'G',  simbolo: 'b-gemini' },
   { id: 'google',       nombre: 'Google',        aliases: ['google'],                                categorias: ['nube'],      color: '#4285F4', texto: '#ffffff', iniciales: 'G',  simbolo: 'b-google' },
   // Pagos
-  { id: 'paypal',       nombre: 'PayPal',        aliases: ['paypal', 'pay pal'],                     categorias: ['pagos'],     color: '#002991', texto: '#ffffff', iniciales: 'PP', simbolo: 'b-paypal' },
+  { id: 'paypal',       nombre: 'PayPal',        aliases: ['paypal', 'pay pal', 'paipal'],                     categorias: ['pagos'],     color: '#002991', texto: '#ffffff', iniciales: 'PP', simbolo: 'b-paypal' },
   { id: 'mercadopago',  nombre: 'Mercado Pago',  aliases: ['mercado pago', 'mercadopago'],           categorias: ['pagos'],     color: '#00B1EA', texto: '#ffffff', iniciales: 'MP', simbolo: 'b-mercadopago' },
   // Telefonía e internet
   { id: 'claro',        nombre: 'Claro',         aliases: ['claro'],                                 categorias: ['telefonia'], color: '#cc2229', texto: '#ffffff', iniciales: 'CL', simbolo: 'b-claro' },
-  { id: 'movistar',     nombre: 'Movistar',      aliases: ['movistar'],                              categorias: ['telefonia'], color: '#019DF4', texto: '#ffffff', iniciales: 'M',  simbolo: 'b-movistar' },
+  { id: 'movistar',     nombre: 'Movistar',      aliases: ['movistar', 'mobistar', 'moviestar'],                              categorias: ['telefonia'], color: '#019DF4', texto: '#ffffff', iniciales: 'M',  simbolo: 'b-movistar' },
   { id: 'tigo',         nombre: 'Tigo',          aliases: ['tigo'],                                  categorias: ['telefonia'], color: '#27348b', texto: '#ffffff', iniciales: 'TG', simbolo: 'b-tigo' },
   // Transporte y domicilios
   { id: 'uber',         nombre: 'Uber',          aliases: ['uber'],                                  categorias: ['transporte'], color: '#000000', texto: '#ffffff', iniciales: 'U',  simbolo: 'b-uber' },
-  { id: 'rappi',        nombre: 'Rappi',         aliases: ['rappi', 'rappipro'],                     categorias: ['domicilios'], color: '#f04e46', texto: '#ffffff', iniciales: 'R',  simbolo: 'b-rappi' },
+  { id: 'rappi',        nombre: 'Rappi',         aliases: ['rappi', 'rappipro', 'rappy'],                     categorias: ['domicilios'], color: '#f04e46', texto: '#ffffff', iniciales: 'R',  simbolo: 'b-rappi' },
   // Gaming y educación
-  { id: 'playstation',  nombre: 'PlayStation',   aliases: ['playstation', 'play station', 'ps plus'], categorias: ['gaming'],   color: '#0070D1', texto: '#ffffff', iniciales: 'PS', simbolo: 'b-playstation' },
-  { id: 'xbox',         nombre: 'Xbox',          aliases: ['xbox', 'game pass', 'gamepass'],         categorias: ['gaming'],    color: '#0f7c10', texto: '#ffffff', iniciales: 'XB', simbolo: 'b-xbox' },
+  { id: 'playstation',  nombre: 'PlayStation',   aliases: ['playstation', 'play station', 'ps plus', 'playstation plus', 'pleiestation', 'psn'], categorias: ['gaming'],   color: '#0070D1', texto: '#ffffff', iniciales: 'PS', simbolo: 'b-playstation' },
+  { id: 'xbox',         nombre: 'Xbox',          aliases: ['xbox', 'game pass', 'gamepass', 'x box'],         categorias: ['gaming'],    color: '#0f7c10', texto: '#ffffff', iniciales: 'XB', simbolo: 'b-xbox' },
   // MK.3a (ADR 172 D2 y D4): Roblox Premium (sin "robux": son compras sueltas),
   // y el software que se renueva cada año (sin "microsoft": Xbox también lo es).
   { id: 'roblox',       nombre: 'Roblox',        aliases: ['roblox'],                                categorias: ['gaming'],    color: '#1B1B1B', texto: '#ffffff', iniciales: 'RB' },
-  { id: 'microsoft365', nombre: 'Microsoft 365', aliases: ['microsoft 365', 'office 365', 'microsoft office'], categorias: ['software'], color: '#ffffff', texto: '#1a1a1a', iniciales: 'M3', simbolo: 'b-microsoft365' },
-  { id: 'mcafee',       nombre: 'McAfee',        aliases: ['mcafee'],                                categorias: ['software'],  color: '#ffffff', texto: '#bf2528', iniciales: 'MC', simbolo: 'b-mcafee' },
-  { id: 'duolingo',     nombre: 'Duolingo',      aliases: ['duolingo'],                              categorias: ['educacion'], color: '#58CC02', texto: '#ffffff', iniciales: 'DU', simbolo: 'b-duolingo' },
+  { id: 'microsoft365', nombre: 'Microsoft 365', aliases: ['microsoft 365', 'office 365', 'microsoft office'], aSolas: ['office'], categorias: ['software'], color: '#ffffff', texto: '#1a1a1a', iniciales: 'M3', simbolo: 'b-microsoft365' },
+  { id: 'mcafee',       nombre: 'McAfee',        aliases: ['mcafee', 'macafee', 'mc afee'],                                categorias: ['software'],  color: '#ffffff', texto: '#bf2528', iniciales: 'MC', simbolo: 'b-mcafee' },
+  { id: 'duolingo',     nombre: 'Duolingo',      aliases: ['duolingo', 'dualingo'],                              categorias: ['educacion'], color: '#58CC02', texto: '#ffffff', iniciales: 'DU', simbolo: 'b-duolingo' },
   { id: 'platzi',       nombre: 'Platzi',        aliases: ['platzi'],                                categorias: ['educacion'], color: '#121F3D', texto: '#98CA3F', iniciales: 'PL', simbolo: 'b-platzi' },
   // GF.1 (ADR 167 D5): las empresas colombianas de los gastos fijos. Las que
   // no tienen `simbolo` van con iniciales hasta tener su archivo (regla de
@@ -467,15 +471,15 @@ export const MARCAS = [
   // "Internet y TV" no los ofrezca. Sin "exito" ni "kalley" solos: son el
   // supermercado y los televisores.
   { id: 'movilexito',   nombre: 'Móvil Éxito',   aliases: ['movil exito'],                           categorias: ['movil'],     color: '#f7e036', texto: '#1a1a1a', iniciales: 'MÉ', simbolo: 'b-movilexito' },
-  { id: 'virginmobile', nombre: 'Virgin Mobile', aliases: ['virgin mobile', 'virgin'],               categorias: ['movil'],     color: '#ffffff', texto: '#c0181f', iniciales: 'VM', simbolo: 'b-virginmobile' },
+  { id: 'virginmobile', nombre: 'Virgin Mobile', aliases: ['virgin mobile', 'virgin', 'virgin movil'],               categorias: ['movil'],     color: '#ffffff', texto: '#c0181f', iniciales: 'VM', simbolo: 'b-virginmobile' },
   { id: 'kalleymovil',  nombre: 'Kalley Móvil',  aliases: ['kalley movil'],                          categorias: ['movil'],     color: '#ffffff', texto: '#020e87', iniciales: 'KM', simbolo: 'b-kalleymovil' },
   // MK.3a (ADR 172 D5): plataformas de inversión, para "¿Dónde la tienes?" (MK.3b).
   { id: 'trii',         nombre: 'trii',          aliases: ['trii'],                                  categorias: ['inversion'], color: '#5B2DE1', texto: '#ffffff', iniciales: 'TR' },
   { id: 'wenia',        nombre: 'Wenia',         aliases: ['wenia'],                                 categorias: ['inversion'], color: '#000000', texto: '#FDDA24', iniciales: 'WE' },
-  { id: 'directv',      nombre: 'DirecTV',       aliases: ['directv', 'direct tv'],                  categorias: ['tv'],        color: '#ffffff', texto: '#005f99', iniciales: 'DT', simbolo: 'b-directv' },
-  { id: 'starlink',     nombre: 'Starlink',      aliases: ['starlink'],                              categorias: ['internet'],  color: '#000000', texto: '#ffffff', iniciales: 'SL', simbolo: 'b-starlink' },
+  { id: 'directv',      nombre: 'DirecTV',       aliases: ['directv', 'direct tv', 'directv go', 'dgo'],                  categorias: ['tv'],        color: '#ffffff', texto: '#005f99', iniciales: 'DT', simbolo: 'b-directv' },
+  { id: 'starlink',     nombre: 'Starlink',      aliases: ['starlink', 'star link', 'estarlink'],                              categorias: ['internet'],  color: '#000000', texto: '#ffffff', iniciales: 'SL', simbolo: 'b-starlink' },
   // Streaming de fútbol colombiano
-  { id: 'winfutbol',    nombre: 'Win+ Fútbol',   aliases: ['win futbol', 'win sports', 'winplay', 'win play'], categorias: ['streaming'], color: '#ffffff', texto: '#1a1a1a', iniciales: 'W+', simbolo: 'b-winfutbol' },
+  { id: 'winfutbol',    nombre: 'Win+ Fútbol',   aliases: ['win futbol', 'win sports', 'winplay', 'win play', 'win', 'win mas', 'win plus', 'win mas futbol', 'win plus futbol', 'win sport', 'winsports', 'winmas'], categorias: ['streaming'], color: '#ffffff', texto: '#1a1a1a', iniciales: 'W+', simbolo: 'b-winfutbol' },
   // Medicina prepagada (Sura y Allianz también venden seguros)
   { id: 'colsanitas',   nombre: 'Colsanitas',    aliases: ['colsanitas'],                            categorias: ['salud'],     color: '#002E5B', texto: '#ffffff', iniciales: 'CS' },
   { id: 'colmedica',    nombre: 'Colmédica',     aliases: ['colmedica'],                             categorias: ['salud'],     color: '#005CAC', texto: '#ffffff', iniciales: 'CM' },
@@ -490,8 +494,8 @@ export const MARCAS = [
   { id: 'segurosdelestado', nombre: 'Seguros del Estado', aliases: ['seguros del estado'],           categorias: ['seguros'],   color: '#003287', texto: '#ffffff', iniciales: 'SE' },
   { id: 'previsora',    nombre: 'La Previsora',  aliases: ['previsora'],                             categorias: ['seguros'],   color: '#532963', texto: '#ffffff', iniciales: 'PR' },
   // Gimnasios
-  { id: 'smartfit',     nombre: 'Smart Fit',     aliases: ['smart fit', 'smartfit'],                 categorias: ['gimnasio'],  color: '#FDB924', texto: '#1a1a1a', iniciales: 'SF' },
-  { id: 'bodytech',     nombre: 'Bodytech',      aliases: ['bodytech', 'body tech'],                 categorias: ['gimnasio'],  color: '#EB6608', texto: '#1a1a1a', iniciales: 'BT' },
+  { id: 'smartfit',     nombre: 'Smart Fit',     aliases: ['smart fit', 'smartfit', 'smarfit', 'smar fit', 'esmart fit'], aSolas: ['smart'],                 categorias: ['gimnasio'],  color: '#FDB924', texto: '#1a1a1a', iniciales: 'SF' },
+  { id: 'bodytech',     nombre: 'Bodytech',      aliases: ['bodytech', 'body tech', 'bodytec', 'boditech'],                 categorias: ['gimnasio'],  color: '#EB6608', texto: '#1a1a1a', iniciales: 'BT' },
   { id: 'spinningcenter', nombre: 'Spinning Center', aliases: ['spinning center'],                   categorias: ['gimnasio'],  color: '#F8EA1C', texto: '#1a1a1a', iniciales: 'SC' },
 ];
 

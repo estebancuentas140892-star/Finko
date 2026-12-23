@@ -12,7 +12,7 @@ import { editar, eliminar, guardar } from '../../infra/crud.js';
 import { aplicarDeshacer, planDeshacer } from '../../infra/deshacer.js';
 import { cobroDelFijo, fijoEnMoneda } from '../../infra/cobro-textos.js';
 import { dineroDeInicio } from '../../infra/inicio.js';
-import { marcaEnCategoriaAgenda, resolverMarca } from '../../infra/marcas.js';
+import { marcaEnCategoriaAgenda, resolverMarca, servicioPorNombre } from '../../infra/marcas.js';
 import { cambioDelCobro, redondearEnMoneda } from '../../infra/monedas.js';
 import { anotarPagadoPorFuera, aplicarPagosCompromisos } from '../../infra/pago-compromiso.js';
 import { updSaldo } from '../../infra/render.js';
@@ -133,7 +133,7 @@ export function corregirPago(gastoId, cambios) {
  */
 export function cambiarFijo(id, datos) {
   const c = fijoPorId(id);
-  const marca = resolverMarca(datos.descripcion);
+  const marca = resolverMarca(datos.descripcion) ?? servicioPorNombre(datos.descripcion, { fijo: true });
   const cambios = marca ? { ...datos, marcaId: marcaEnCategoriaAgenda(marca.id, c.categoria) ? marca.id : null } : datos;
   const antes = Object.fromEntries(Object.keys(cambios).map(k => [k, c[k] ?? null]));
   editar('compromisos', id, cambios);

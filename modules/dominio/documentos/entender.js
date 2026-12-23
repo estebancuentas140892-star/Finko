@@ -14,7 +14,9 @@
  */
 
 import { BANCOS_CO, TARJETA_PREFIJO } from '../../core/constants.js';
-import { apartadoDelDictado, cuotasDichasEn, diaDicho, frecuenciaDicha, personaDicha } from './apartado.js';
+import { nombreDelServicio } from '../../infra/marcas.js';
+import { seMiraOSeOye } from '../../infra/suele-ser-fijo.js';
+import { apartadoDelDictado, cuotasDichasEn, diaDicho, fijoPorSuNombre, frecuenciaDicha, personaDicha } from './apartado.js';
 import { detalleDelDictado, interpretarDictado, montoDicho, sinValores, tarjetaDelDictado } from './dictado.js';
 import { hablaDeUnPago, pagoDicho } from './pago-dicho.js';
 
@@ -456,11 +458,12 @@ function _enPesos(texto, d) {
   const base = { tipo: destino, texto, monto, fecha: interp.fecha?.valor ?? hoy, fechaDicha: Boolean(interp.fecha) };
 
   if (destino === 'fijos') {
-    const fijo = analisis.fijo;
+    const dicho = analisis.fijo.marca ? '' : nombreDicho(texto.replace(_CADA_CUANTO, ' '), cuentas) || '';
+    const fijo = { ...analisis.fijo, ...fijoPorSuNombre(dicho) };
     const dia = diaDicho(texto) || fijo.frecuencia === 'Quincenal' ? fijo.diaPago : Number(base.fecha.slice(8)) || fijo.diaPago;
     const cuotas = /\bcuotas?\b/.test(normal(texto)) ? cuotasDichasEn(texto) : null;
     return {
-      ...base, ...fijo, diaPago: dia, nombre: fijo.nombre || nombreDicho(texto.replace(_CADA_CUANTO, ' '), cuentas) || '', cuentaId: cuentaDicha(texto, cuentas),
+      ...base, ...fijo, diaPago: dia, nombre: fijo.nombre || dicho, cuentaId: cuentaDicha(texto, cuentas),
       cuotas: cuotas > 1 ? cuotas : null, yaPago: _YA_PAGO.test(normal(texto)) || null,
     };
   }
@@ -489,9 +492,11 @@ function _enPesos(texto, d) {
     };
   }
 
-  const nombre = nombreDicho(texto, cuentas);
+  const dicho = nombreDicho(texto, cuentas);
+  // "Prime" es Prime Video (ADR 291).
+  const nombre = dicho && nombreDelServicio(dicho);
   // La que la persona le puso la última vez gana sobre la de la palabra.
-  const categoria = d.categoriaDeSiempre?.(nombre) ?? interp.categoria;
+  const categoria = d.categoriaDeSiempre?.(nombre) ?? d.categoriaDeSiempre?.(dicho) ?? interp.categoria ?? (seMiraOSeOye(nombre) ? 'Entretenimiento' : null);
   return {
     ...base,
     tipo: 'gasto',

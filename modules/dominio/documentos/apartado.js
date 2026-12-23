@@ -15,6 +15,7 @@
 
 import { valoresDichos } from './dictado.js';
 import { MARCAS, TAGS_CATEGORIA_AGENDA } from '../../core/constants.js';
+import { servicioPorNombre } from '../../infra/marcas.js';
 
 /** Los apartados, en el orden en que se ofrecen como "otra opción". */
 export const APARTADOS = Object.freeze([
@@ -141,8 +142,8 @@ const _RAZON_SOCIAL = [
   ['colombia telecomunicaciones', 'movistar'], ['telefonica', 'movistar'],
 ];
 
-/** Nombres del catálogo que a secas no dicen la empresa ("compré en Amazon"). */
-const _NO_DICE_LA_EMPRESA = new Set(['amazon', 'google', 'apple']);
+/** Nombres del catálogo que a secas no dicen la empresa ("compré en Apple"). */
+const _NO_DICE_LA_EMPRESA = new Set(['google', 'apple']);
 
 /** "Claro" es también "claro que sí": dicho, cuenta solo junto a lo que se le paga. */
 const _CLARO_EMPRESA = /\b(?:de|del|a|al|con|en|el|la|pague|pago|pagar|plan|factura|recibo|cuenta|internet|celular|operador|servicio)\s+claro\b(?!\s+que\b)/;
@@ -181,6 +182,18 @@ export function empresaDicha(texto, { documento = false } = {}) {
     if (empresa) return empresa;
   }
   return null;
+}
+
+/**
+ * El servicio de un gasto fijo que se llama solo así: "Max", "Claro",
+ * "Office" (ADR 291). En una frase esas palabras pueden ser otra cosa.
+ * @param {string} nombre
+ * @returns {{ nombre: string, marca: string, categoria: string }|null}
+ */
+export function fijoPorSuNombre(nombre) {
+  const marca = servicioPorNombre(nombre, { fijo: true });
+  const grupo = marca?.categorias.find(g => g in _CATEGORIA_DEL_GRUPO);
+  return grupo ? { nombre: marca.nombre, marca: marca.id, categoria: _CATEGORIA_DEL_GRUPO[grupo] } : null;
 }
 
 /** ¿La categoría de gasto fijo ofrece la empresa en "¿Cuál plataforma?"? */

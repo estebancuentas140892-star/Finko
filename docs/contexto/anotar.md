@@ -20,6 +20,7 @@
 | Qué propone y qué revisa | `modules/ui/anotar-datos.js` | puro: lo repetido, la cuenta de siempre, no alcanza, ya anotado, límite |
 | Las clases de cosas | `modules/ui/anotar-tipos.js` | título y ejemplos; lo que no se guarda aquí se termina en [`mano.md`](mano.md) |
 | Entender | `modules/dominio/documentos/entender.js` | puro: frase a lista de anotaciones, sobre `dictado.js` y `apartado.js` |
+| Nombres cortos | `modules/infra/marcas.js` | `nombreDelServicio()` y `servicioPorNombre()`. Un nombre corto nuevo va en `MARCAS`: `aliases`, o `aSolas` si también es otra cosa ([ADR 291](../DECISIONS/291-el-servicio-por-su-nombre-corto.md)) |
 | Pagos fijos | `modules/ui/anotar-fijo.js`, `documentos/pago-dicho.js` | pagar uno que existe o crear uno ([`fijos-telefono.md`](fijos-telefono.md)) |
 | ¿Lo pagas cada mes? | `modules/infra/suele-ser-fijo.js` | puro: qué nombres suenan a fijo. La respuesta vive en `_e.cadaMes` y `_e.antes` guarda cómo volver |
 | En otra moneda | `modules/infra/cobro-textos.js`, `modules/ui/en-moneda.js` | [ADR 280](../DECISIONS/280-lo-que-cobran-en-dolares.md): el estimado y cómo se dice; "¿Cuánto te cobraron?" y "¿En qué moneda?", también en los recibos |
@@ -42,4 +43,4 @@
 
 **Cambios pendientes**: un ingreso y una compra a cuotas en otra moneda (hoy piden los pesos); repartir una factura en varias categorías; probar voz y cámara en un iPhone y un Android reales.
 
-**Cambios realizados**: 2026-12-22 REG.2: la pantalla (detalle en CHANGELOG). 2026-12-22 FIJ.3: "¿Lo pagas cada mes?". 2026-12-22 MON.3: otra moneda. 2026-12-23 MANO.1: "Llenar a mano" en lugar de las tejas.
+**Cambios realizados**: 2026-12-22 REG.2: la pantalla (detalle en CHANGELOG). 2026-12-22 FIJ.3: "¿Lo pagas cada mes?". 2026-12-22 MON.3: otra moneda. 2026-12-23 MANO.1: "Llenar a mano" en lugar de las tejas. 2026-12-23 MK.7: nombres cortos.

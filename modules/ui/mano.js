@@ -20,6 +20,7 @@ import { desdeMiles } from '../infra/miles.js';
 import { textoEnMoneda } from '../infra/monedas.js';
 import { nivelActual, seOfreceLugar } from '../infra/nivel.js';
 import { parte } from '../infra/partes.js';
+import { nombreDelServicio } from '../infra/marcas.js';
 import { montosOcultos } from '../infra/privacidad.js';
 import { sueleSerFijo } from '../infra/suele-ser-fijo.js';
 import { hijosDeCategoria } from '../infra/taxonomia.js';
@@ -108,13 +109,26 @@ function _porElNombre(m) {
   if (m.tipo === 'cuenta' && !m.bancoDicho) m.banco = datos.bancoDelNombre(m.nombre) ?? m.banco ?? null;
   if (m.tipo === 'gasto' && !m.categoriaDicha) {
     m.categoria = m.nombre.trim()
-      ? sabe.categoriaDeSiempre(S.gastos ?? [], m.nombre) ?? entender({ texto: `${m.nombre} 1000`, tipo: 'gasto', firme: true, hoy: hoy(), cuentas: [] }).lista[0]?.categoria ?? null
+      ? sabe.categoriaDeSiempre(S.gastos ?? [], m.nombre) ?? sabe.categoriaDeSiempre(S.gastos ?? [], nombreDelServicio(m.nombre)) ?? entender({ texto: `${m.nombre} 1000`, tipo: 'gasto', firme: true, hoy: hoy(), cuentas: [] }).lista[0]?.categoria ?? null
       : null;
   }
   if (m.tipo === 'ingreso' && !m.repiteDicho) {
     const { frecuencia, fijo } = sabe.repeticionDelIngreso({ ...m, categoria: m.categoria ?? null }, S);
     Object.assign(m, { frecuencia, fijoId: fijo?.id ?? null });
   }
+}
+
+/**
+ * "Prime" queda como "Prime Video" al salir del campo, a la vista (ADR 291).
+ * Si la persona lo vuelve a escribir corto, así se queda.
+ */
+function _nombreCompleto() {
+  if (!['gasto', 'fijos'].includes(_m?.tipo) || _m.nombreCorto === _m.nombre) return;
+  const nombre = nombreDelServicio(_m.nombre, { fijo: _m.tipo === 'fijos' });
+  if (nombre === _m.nombre) return;
+  Object.assign(_m, { nombreCorto: _m.nombre, nombre });
+  const campo = _el('mano-nombre');
+  if (campo) { campo.value = nombre; _crecer(); }
 }
 
 const _nuevo = (tipo, con = {}) => _completar({ tipo, monto: null, nombre: '', ...con });
@@ -520,6 +534,7 @@ const _SITIO = { cual: '.mano-opcion, [data-campo="categoria"]', cuenta: '#mano-
 
 function _guardar() {
   if (_p.listo) return;
+  _nombreCompleto();
   const falta = datos.falta(_m, S);
   if (falta) {
     _p.error = falta;
@@ -607,6 +622,7 @@ function _registrar() {
       _pasarA('fijos');
       _completar(Object.assign(_m, { yaPago: true, diaPago: Number(fecha.slice(8)) }));
       _p.mas = true;
+      _nombreCompleto();
       _pintar({ arriba: true, foco: '#mano-titulo' });
       announce('Ahora es un pago fijo.');
     },
@@ -639,6 +655,7 @@ function _registrar() {
     _pintarCuentas();
   });
   overlay.addEventListener('change', ({ target }) => {
+    if (target.id === 'mano-nombre') { _nombreCompleto(); return; }
     if (target.id !== 'mano-archivo' || !target.files?.[0]) return;
     _m.adjunto = { archivo: target.files[0] };
     _pintar({ foco: '#mano-form [data-hoja="factura"]' });

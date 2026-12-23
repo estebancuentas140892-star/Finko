@@ -29,6 +29,7 @@
 - El HTML de `detalle()` y `comoQueda()` ya sale escapado; el de `aviso()` se escapa en la vista.
 - `falta()` y `aviso()` se revisan antes de guardar: `guardarLoDeMano()` no valida.
 - `categoriaDicha`, `bancoDicho` y `repiteDicho` marcan lo que eligió la persona: sin ellas, el nombre lo vuelve a decidir.
+- `_nombreCompleto()` no repinta: corre en un `change`, justo antes del toque que sacó a la persona del campo. `nombreCorto` recuerda lo que ya se completó.
 
 **Cambios pendientes**: MANO.2, lo que falta para quitar los últimos "Agregar" (tabla en el [ADR 289](../DECISIONS/289-la-seccion-no-repite-el-mas.md) D3); probar en un iPhone y un Android reales.
 
@@ -37,3 +38,4 @@
 - 2026-12-23 MANO.1: la pantalla, desde el + (detalle en CHANGELOG).
 - 2026-12-23 MANO.1b: las secciones no repiten el +; vacías, su botón lo abre (`registrar-segun-seccion`).
 - 2026-12-23 LIM.3: el límite llega con su valor y se puede cambiar (`cambiaSuLimite()`); "Solo una parte" abre el formulario anterior ([ADR 290](../DECISIONS/290-limites-dice-cuanto-queda.md)).
+- 2026-12-23 MK.7: el nombre corto de un servicio se completa ([ADR 291](../DECISIONS/291-el-servicio-por-su-nombre-corto.md)).

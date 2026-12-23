@@ -25,6 +25,7 @@ import { lineaDelCobro, pesosEstimados, valorDelDia } from '../infra/cobro-texto
 import { actualizarCotizaciones, cotizacionDe, debeConsultarse } from '../infra/cotizaciones.js';
 import { ejemploQueToca } from '../infra/ejemplos.js';
 import { desdeMiles } from '../infra/miles.js';
+import { nombreDelServicio } from '../infra/marcas.js';
 import { esFijoEnOtraMoneda } from '../infra/monedas.js';
 import { nivelActual } from '../infra/nivel.js';
 import { montosOcultos } from '../infra/privacidad.js';
@@ -356,7 +357,7 @@ function _ponerCadaMes(valor) {
     const antes = { tipo: _e.tipo, firme: _e.firme, base: _e.base, corregido: _e.corregido };
     _ponerTipo('fijos');
     Object.assign(_e, { cadaMes: 'si', antes });
-    _corregir({ yaPago: true, monto: a.monto, moneda: a.moneda, montoOriginal: a.montoOriginal, nombre: a.nombre, fecha: a.fecha, cuentaId: a.cuentaId, bancoNuevo: a.bancoNuevo, frecuencia: 'Mensual', diaPago: Number(a.fecha.slice(8)) });
+    _corregir({ yaPago: true, monto: a.monto, moneda: a.moneda, montoOriginal: a.montoOriginal, nombre: nombreDelServicio(a.nombre, { fijo: true }), fecha: a.fecha, cuentaId: a.cuentaId, bancoNuevo: a.bancoNuevo, frecuencia: 'Mensual', diaPago: Number(a.fecha.slice(8)) });
   } else Object.assign(_e, _e.antes ?? {}, { cadaMes: 'no', antes: null });
   _pintar({ decir: 'ya' });
   _overlay().querySelector(`[data-action="anotar-cada-mes"][data-valor="${valor}"]`)?.focus({ preventScroll: true });

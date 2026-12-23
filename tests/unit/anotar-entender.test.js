@@ -71,3 +71,25 @@ NETO A PAGAR $ 4.200.000`;
     expect(leerColilla({ texto: 'MERCADO LA ESQUINA\nTOTAL $92.400', hoy: '2026-12-22' })).toBeNull();
   });
 });
+
+describe('entender: el servicio por su nombre corto (ADR 291)', () => {
+  it.each([
+    ['Win+ 40 mil', { tipo: 'gasto', nombre: 'Win+ Fútbol', categoria: 'Entretenimiento', monto: 40000 }],
+    ['pagué prime 25 mil', { tipo: 'gasto', nombre: 'Prime Video', categoria: 'Entretenimiento' }],
+    ['Prime, 25 mil cada mes', { tipo: 'fijos', nombre: 'Prime Video', marca: 'primevideo', categoria: 'Streaming' }],
+    ['Max, 40 mil cada mes', { tipo: 'fijos', nombre: 'HBO Max', marca: 'hbomax', categoria: 'Streaming' }],
+    ['Smart, 90 mil cada mes', { tipo: 'fijos', nombre: 'Smart Fit', marca: 'smartfit', categoria: 'Gimnasio' }],
+  ])('%s', (frase, espera) => { expect(uno(frase)).toMatchObject(espera); });
+
+  it('lo que puede ser otra cosa no cambia', () => {
+    expect(uno('Max 40 mil')).toMatchObject({ tipo: 'gasto', nombre: 'Max', categoria: null });
+    expect(uno('Compré en Amazon 100 mil')).toMatchObject({ tipo: 'gasto', nombre: 'Amazon', categoria: null });
+    expect(uno('La prima, 2 millones')).toMatchObject({ tipo: 'ingreso', nombre: 'Prima' });
+  });
+
+  it('la categoría que la persona le puso vale con el nombre corto y con el completo', () => {
+    for (const guardado of ['prime', 'Prime Video']) {
+      expect(uno('prime 25 mil', { categoriaDeSiempre: n => (String(n).toLowerCase() === guardado.toLowerCase() ? 'Familia' : null) }).categoria).toBe('Familia');
+    }
+  });
+});

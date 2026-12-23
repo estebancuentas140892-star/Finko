@@ -17,7 +17,7 @@
 import { CATEGORIA_DEUDA_ICONO, iconoDeCategoriaGasto } from '../core/constants.js';
 import { esc } from './utils.js';
 import { icon, tejaCategoria } from './icons.js';
-import { marcaPorId, normalizarAlias, resolverMarca, tejaMarca } from './marcas.js';
+import { marcaPorId, normalizarAlias, resolverMarca, servicioPorNombre, tejaMarca } from './marcas.js';
 
 /** Los tres estados de un pago y el ícono que los acompaña (D1). */
 export const ICONO_ESTADO_PAGO = Object.freeze({
@@ -30,7 +30,7 @@ export const ICONO_ESTADO_PAGO = Object.freeze({
  * La marca (el servicio) de un pago: la que menciona su nombre, la guardada
  * (`marcaId`) o la de su nota. El nombre va primero porque se puede corregir:
  * uno que pasó de Netflix a ViX es ViX. Si no menciona ninguna ("Plan
- * familiar"), sigue la guardada. Es la regla de la teja (D2); OB.1b la expone
+ * familiar"), sigue la guardada. Un fijo que se llama "Max" es HBO Max (ADR 291). Es la regla de la teja (D2); OB.1b la expone
  * para que el servicio de un gasto (`marcaDeGasto`) se lea igual.
  *
  * @param {{ descripcion?: string, nota?: string, marcaId?: string|null } | null | undefined} compromiso
@@ -39,7 +39,8 @@ export const ICONO_ESTADO_PAGO = Object.freeze({
  */
 export function marcaDePago(compromiso, nombre = '') {
   const c = compromiso ?? {};
-  return resolverMarca(c.descripcion ?? nombre) ?? marcaPorId(c.marcaId) ?? resolverMarca(c.nota);
+  const corto = c.tipo === 'fijo' ? servicioPorNombre(c.descripcion, { fijo: true }) : null;
+  return resolverMarca(c.descripcion ?? nombre) ?? corto ?? marcaPorId(c.marcaId) ?? resolverMarca(c.nota);
 }
 
 /**

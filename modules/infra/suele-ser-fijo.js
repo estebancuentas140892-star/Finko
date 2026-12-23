@@ -4,7 +4,7 @@
  * según cómo se llama (ADR 279). Puro.
  */
 
-import { resolverMarca } from './marcas.js';
+import { resolverMarca, servicioPorNombre } from './marcas.js';
 
 const _normal = t => String(t ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
@@ -15,6 +15,9 @@ const _NUNCA = /\b(?:mercado|supermercado|tienda|fruver|gasolina|restaurantes?|a
 const _RECIBO_MINIMO = 15_000;
 const _PLAN_MAXIMO = 150_000;
 
+/** ¿Es un servicio para ver o para oír, aunque se diga corto ("Win+", "spoti")? */
+export const seMiraOSeOye = nombre => Boolean(servicioPorNombre(nombre)?.categorias.some(c => c === 'streaming' || c === 'musica'));
+
 /**
  * @param {string} nombre
  * @param {number|null} [monto]
@@ -23,7 +26,7 @@ const _PLAN_MAXIMO = 150_000;
 export function sueleSerFijo(nombre, monto = null) {
   const t = _normal(nombre);
   if (_NUNCA.test(t)) return false;
-  if (_SUELE.test(t)) return true;
+  if (_SUELE.test(t) || seMiraOSeOye(nombre)) return true;
   if (/\b(?:luz|energia|agua|gas|aseo)\b/.test(t)) return !(monto > 0) || monto >= _RECIBO_MINIMO;
   // El plan del celular, no el celular que se compra ni una recarga.
   if (/\b(?:celular|telefono)\b/.test(t)) return monto > 0 && monto <= _PLAN_MAXIMO && !/\b(?:compr\w*|recarga|arreglo|cargador|forro|vidrio)\b/.test(t);

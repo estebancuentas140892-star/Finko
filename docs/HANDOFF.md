@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-23. Última tarea cerrada: Límites en el teléfono (LIM.3).
+> Revisado: 2026-12-23. Última tarea cerrada: el servicio por su nombre corto (MK.7).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8298/8298 (2026-12-23) |
-| Tests E2E | 1.086 pasan, 60 fallan (2026-12-23), también en `main` antes de ASP.1: buscan pasos o textos que ya cambiaron (`ahorro-tarjeta-viva`, `captura-guiada`, `a11y-gastos`, `teclado-*`). `nube` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 8330/8330 (2026-12-23) |
+| Tests E2E | 1.090 pasan, 60 fallan (2026-12-23), también en `main` antes de ASP.1: buscan pasos o textos que ya cambiaron (`ahorro-tarjeta-viva`, `captura-guiada`, `a11y-gastos`, `teclado-*`). `nube` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -24,6 +24,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**El servicio por su nombre corto - 2026-12-23**
+"Win+" es Win+ Fútbol y "prime", Prime Video ([ADR 291](DECISIONS/291-el-servicio-por-su-nombre-corto.md)). SW v1062.
 
 **Límites dice cuánto queda - 2026-12-23**
 Pantalla nueva en el teléfono; "cerca" desde el 80 % ([ADR 290](DECISIONS/290-limites-dice-cuanto-queda.md)). SW v1061.
@@ -36,9 +39,6 @@ De Netflix a ViX cambia también el logo. SW v1060.
 
 **Las secciones no repiten el + - 2026-12-23**
 Salen los "Agregar" que el + ya cubre ([ADR 289](DECISIONS/289-la-seccion-no-repite-el-mas.md)). SW v1058.
-
-**El + llena todos los formularios - 2026-12-23**
-Uno solo para todo, que cambia de tipo sin perder nada ([ADR 288](DECISIONS/288-un-solo-formulario-desde-el-mas.md)). SW v1057.
 
 ---
 
