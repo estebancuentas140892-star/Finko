@@ -34,6 +34,7 @@ import { apartadosProximos, estaListoParaReiniciar } from '../dominio/apartados/
 import { estadoPrestamo, calcularPendiente } from '../dominio/personales/logic.js';
 import { estadoDistribucion } from '../dominio/tesoreria/logic.js';
 import { estadosDebitosAutomaticos } from '../dominio/agenda/logic.js';
+import { recordatoriosParaAvisar } from '../dominio/agenda/recordatorios.js';
 import { fechaMetaAlcanzada } from '../dominio/metas/logic.js';
 import { progresoCompromiso, aportadoEnPeriodo } from '../dominio/ahorro/logic.js';
 import { diasHastaFecha } from './bolsas.js';
@@ -68,6 +69,8 @@ export const TIPOS_AVISO = Object.freeze([
   'avances-seguidos',
   'fondo-compromiso',
   'cuota-terminada',
+  // MEJ.6c (ADR 292): los recordatorios que la persona puso en el Calendario.
+  'recordatorio',
 ]);
 
 /** Severidades de mayor a menor. El orden del array ES el ranking. */
@@ -343,6 +346,24 @@ function _deApartados(apartados, hoyISO) {
   }
 
   return out;
+}
+
+/**
+ * Los recordatorios propios (MEJ.6c, ADR 292), desde sus días de aviso hasta
+ * el día. Interrumpen (severidad alta): la persona pidió que le avisaran. No
+ * son de dinero: los pagos ya avisan por su lado.
+ */
+function _deRecordatorios(recordatorios, hoyISO) {
+  return recordatoriosParaAvisar(recordatorios, hoyISO).map(({ recordatorio: r, fecha, dias }) => _aviso({
+    tipo:      'recordatorio',
+    severidad: 'alta',
+    id:        r.id,
+    nombre:    r.concepto,
+    dias,
+    sentido:   'restante',
+    seccion:   'agenda',
+    extra:     { fecha, hora: r.hora ?? null },
+  }));
 }
 
 /**
@@ -702,6 +723,7 @@ export function hayDatosParaRespaldar({
  *        el mes en que el usuario ya revisó sus suscripciones (SUS.1c).
  * @param {object|null} [params.ahorro] `S.ahorro`: el compromiso del fondo (AHO.3, ADR 214).
  *        Sin él no hay `fondo-compromiso`.
+ * @param {object[]} [params.recordatorios] `S.recordatorios` (MEJ.6c, ADR 292).
  * @param {string} params.hoyISO         'YYYY-MM-DD' de referencia (inyectable).
  * @returns {Aviso[]} `[]` si `hoyISO` no es una fecha con forma válida.
  */
@@ -721,6 +743,7 @@ export function recolectarAvisos({
   nubePorDecidir = false,
   suscripcionesRevisadas = null,
   ahorro       = null,
+  recordatorios = [],
   hoyISO,
 } = {}) {
   const m = _RX_HOY.exec(String(hoyISO ?? ''));
@@ -766,6 +789,7 @@ export function recolectarAvisos({
     ..._deSuscripciones(compromisos, hoyISO.slice(0, 7), suscripcionesRevisadas),
     ..._deAvances(compromisos, gastos, hoyISO),
     ..._deCuotasTerminadas(compromisos, gastos, hoyISO),
+    ..._deRecordatorios(recordatorios, hoyISO),
   ];
 
   return avisos.sort((a, b) => {
@@ -853,6 +877,7 @@ export function avisosDeHoy(state, hoyISO) {
       nubePorDecidir: leerSesion()?.porDecidir === true,
       suscripcionesRevisadas: state.config?.suscripcionesRevisadas ?? null,
       ahorro:       state.ahorro ?? null,
+      recordatorios: state.recordatorios ?? [],
       hoyISO,
     }),
     state.config?.avisosPorSeccion,

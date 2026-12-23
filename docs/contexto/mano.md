@@ -8,7 +8,7 @@
 
 - **Objetivo**       : llenar cualquier cosa de Finko con el mismo orden y sin datos de más.
 - **Estado actual**  : los doce tipos y sus cinco segundas opciones (abono, sacar del fondo, dinero para una meta o reserva, me pagaron), en el teléfono. "Apunte rápido" abre con el + de Inicio.
-- **Verificado contra**: MANO.3 y MANO.4 (2026-12-23, SW v1066).
+- **Verificado contra**: MANO.3 y MANO.4 (2026-12-23, SW v1067).
 
 **Dónde vive**
 

@@ -1,6 +1,6 @@
 # Índice de decisiones (ADR)
 
-> Generado desde la primera línea y el campo **Estado** de cada ADR. Revisado: 2026-12-19.
+> Generado desde la primera línea y el campo **Estado** de cada ADR. Revisado: 2026-12-23.
 > Para buscar por tema: `git grep -il "<tema>" docs/DECISIONS/`.
 
 Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron. No se reescribe: si una decisión cambia, se escribe uno nuevo que la supera y este índice cambia su estado.
@@ -291,5 +291,6 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 289 | [En el teléfono, una sección no repite lo que hace el +](289-la-seccion-no-repite-el-mas.md) | Vigente (completa el 288; retira botones del 135, 212 y 277) |
 | 290 | [En el teléfono, Límites dice cuánto queda y qué no tiene límite](290-limites-dice-cuanto-queda.md) | Vigente (en el teléfono sustituye partes del 085, 132, 179, 182, 187, 196, 203 y 215; cambia el umbral del 019) |
 | 291 | [Finko reconoce un servicio por su nombre corto](291-el-servicio-por-su-nombre-corto.md) | Vigente (amplía el 025 y el 281) |
+| 292 | [Tus recordatorios en el Calendario](292-tus-recordatorios.md) | Vigente (completa el 237; suma una fuente al 066 y al 284; revisa cuándo se pide el permiso del 066 y 144) |
 | 293 | [En el teléfono, el + pregunta lo de la sección donde se toca](293-el-mas-pregunta-lo-de-la-seccion.md) | Vigente (cambia el 288 D1; precisa el 275 y el 282) |
 | 294 | [Los archivos se juntan al publicar](294-los-archivos-se-juntan-al-publicar.md) | Vigente (cambia el 001 en lo que se publica y reemplaza el traspaso del 097) |

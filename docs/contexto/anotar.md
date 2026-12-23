@@ -8,7 +8,7 @@
 
 - **Objetivo**       : contar algo como salga, ver qué entendió Finko, corregir lo que esté mal y guardar.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px). El computador conserva su hoja de tejas.
-- **Verificado contra**: MANO.3 (2026-12-23, SW v1066).
+- **Verificado contra**: MANO.3 (2026-12-23, SW v1067).
 
 **Dónde vive**
 

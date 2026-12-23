@@ -2493,6 +2493,23 @@
     </div>
   </div>
 
+  <!-- Modal: Recordatorio (MEJ.6c, ADR 292). Va despues de la hoja del dia
+       para quedar encima de ella: se abre desde el taco sin cerrarlo.
+       agenda/hoja-recordatorio.js arma el cuerpo en cada apertura. -->
+  <div class="modal-overlay" id="modal-recordatorio" data-dom="agenda"
+       role="dialog" aria-modal="true"
+       aria-labelledby="modal-recordatorio-title" aria-hidden="true">
+    <div class="modal modal--mas">
+      <header class="modal__header">
+        <span class="modal__teja" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></span>
+        <h2 class="modal__title" id="modal-recordatorio-title">Nuevo recordatorio</h2>
+        <button class="modal__close btn btn-icon btn-ghost"
+                data-action="modal-close" aria-label="Cerrar"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </header>
+      <div class="modal__body" id="modal-recordatorio-body"></div>
+    </div>
+  </div>
+
   <!-- Hoja "Tu perfil" (MV2.15c, ADR 099 D6): la abre el avatar de Inicio
        en móvil. ui/hoja-perfil.js la arma al abrirla. -->
   <div class="modal-overlay modal-overlay--sheet" id="modal-perfil"

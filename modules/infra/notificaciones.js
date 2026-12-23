@@ -61,6 +61,7 @@ const _EMOJI = {
   'suscripciones-varias': '🔁',
   'avances-seguidos':   '💳',
   'cuota-terminada':    '💳',
+  'recordatorio':       '🔔',
 };
 
 // ── API PÚBLICA ──────────────────────────────────────────────────
@@ -242,6 +243,8 @@ export function avisosQueNotifican(state, hoyISO) {
         personales: state.personales, ingresos: state.ingresos, gastos: state.gastos,
         cuentas: state.cuentas, metas: state.metas, inversiones: state.inversiones,
       }),
+      // MEJ.6c (ADR 292): los recordatorios propios también interrumpen.
+      recordatorios: state.recordatorios ?? [],
       hoyISO,
     })),
     state.config?.avisosPorSeccion,
@@ -260,6 +263,7 @@ const _HASH_DE_SECCION = {
   tesoreria:   'tesoreria',
   respaldo:    'config',
   nube:        'config',
+  agenda:      'agenda',
 };
 
 /**
@@ -367,6 +371,12 @@ function _frase(aviso, nombre) {
 
     case 'respaldo-atrasado':
       return `Hace ${dias} días que no respaldas tus datos`;
+
+    case 'recordatorio':
+      // MEJ.6c (ADR 292): el nombre lo escribió la persona; el cuándo, Finko.
+      if (dias === 0) return `Hoy: ${nombre}`;
+      if (dias === 1) return `Mañana: ${nombre}`;
+      return `En ${dias} días: ${nombre}`;
 
     default:
       return nombre;

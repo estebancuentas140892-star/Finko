@@ -25,6 +25,8 @@ const _COLECCIONES = Object.freeze([
   { id: 'personales',  icono: 'personales', uno: 'préstamo que te deben', varios: 'préstamos que te deben', de: (s) => s.personales },
   { id: 'inversiones', icono: 'inversion',  uno: 'inversión',          varios: 'inversiones',         de: (s) => s.inversiones },
   { id: 'perfiles',    icono: 'users',      uno: 'perfil de niño',     varios: 'perfiles de niños',   de: (s) => s.perfiles },
+  // MEJ.6c (ADR 292): los recordatorios del Calendario.
+  { id: 'recordatorios', icono: 'bell',     uno: 'recordatorio',       varios: 'recordatorios',       de: (s) => s.recordatorios },
 ]);
 
 /**

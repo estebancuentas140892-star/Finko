@@ -14,6 +14,7 @@ import { S } from '../../core/state.js';
 import { f, esc as _esc, hoy } from '../../infra/utils.js';
 import { icon } from '../../infra/icons.js';
 import { avisosDeHoy } from '../../infra/avisos.js';
+import { horaLegible, textoFaltan } from '../agenda/recordatorios.js';
 
 // ── PANEL DE AVISOS (CFG.3b, ADR 066) ────────────────────────────
 
@@ -27,7 +28,7 @@ import { avisosDeHoy } from '../../infra/avisos.js';
  * INI.1 (ADR 149 D2): los límites, la reserva lista, el respaldo y las
  * suscripciones salen de acá porque los dice "Novedades", en los dos anchos.
  */
-const _TIPOS_SIN_PANEL_PROPIO = ['dia-de-pago', 'prestamo-vencido', 'nube-por-decidir', 'debito-sin-saldo'];
+const _TIPOS_SIN_PANEL_PROPIO = ['dia-de-pago', 'prestamo-vencido', 'nube-por-decidir', 'debito-sin-saldo', 'recordatorio'];
 
 /** Filas visibles antes de resumir el resto en un texto, mismo tope que "Pendientes del mes". */
 const MAX_VISIBLES_AVISOS = 4;
@@ -37,6 +38,7 @@ const _ICONO_POR_TIPO_AVISO = {
   'prestamo-vencido':  () => icon('personales'),
   'nube-por-decidir':  () => icon('alert'),
   'debito-sin-saldo':  () => icon('saldo'),
+  'recordatorio':      () => icon('bell'),
 };
 
 /**
@@ -65,6 +67,12 @@ function _filaAviso(a) {
       const falta  = Number(a.extra?.falta) > 0 ? ` · faltan ${f(a.extra.falta)}` : '';
       return { sub: `${cuenta} no alcanza · se debita ${cuando}${falta}`, badge: 'Sin saldo', clase: 'warning' };
     }
+    case 'recordatorio': {
+      // MEJ.6c (ADR 292 D6): en el computador, tus recordatorios viven acá.
+      const dias = Number(a.dias) || 0;
+      const sub = dias === 0 && a.extra?.hora ? `Hoy, ${horaLegible(a.extra.hora)}` : textoFaltan(dias).replace(/^./, c => c.toUpperCase());
+      return { sub: _esc(sub), badge: 'Recordatorio', clase: 'info' };
+    }
     default:
       return { sub: monto, badge: '', clase: 'info' };
   }
@@ -74,7 +82,7 @@ function _filaAviso(a) {
  * Renderiza en `#panel-avisos` los avisos del motor único (`infra/avisos.js`,
  * CFG.3a) que ninguna otra superficie de Inicio muestra todavía: ingresos que
  * llegan hoy, préstamos personales con la fecha pactada ya pasada, el débito
- * sin saldo y la nube por decidir. El resto de tipos ya
+ * sin saldo, la nube por decidir y tus recordatorios (MEJ.6c). El resto de tipos ya
  * vive en sus paneles propios (`_TIPOS_SIN_PANEL_PROPIO`), así que este panel
  * no los repite. Respeta además el interruptor por sección (CFG.3c,
  * `S.config.avisosPorSeccion`): una sección apagada en Ajustes tampoco
