@@ -1,0 +1,64 @@
+/** "Finko te aconseja" en Inicio, en el teléfono (ADR 286): el consejo, su porqué y sus botones. */
+import { test, expect } from '@playwright/test';
+import { estadoBase, sembrar } from './helpers/estado.js';
+
+test.use({ hasTouch: true, isMobile: true });
+
+const gasto = (id, categoria, monto, fecha) => ({ id, categoria, monto, fecha, cuentaId: 'a', fechaCreacion: `${fecha}T10:00:00` });
+const marta = (o = {}) => estadoBase({
+  config: { nivel: 'principiante' },
+  cuentas: [{ id: 'a', nombre: 'Nequi', tipo: 'Ahorros', banco: 'Nequi', saldo: 420_000, activa: true }, { id: 'b', nombre: 'Efectivo', tipo: 'Efectivo', saldo: 60_000, activa: true }],
+  compromisos: [{ id: 'cel', tipo: 'fijo', descripcion: 'Celular', monto: 45_000, frecuencia: 'Mensual', diaPago: 26, activo: true, fechaCreacion: '2026-12-10' }],
+  gastos: [gasto('g1', 'Mercado', 120_000, '2026-12-01'), gasto('g2', 'Salud', 44_000, '2026-12-12'), gasto('g3', 'Ropa', 50_000, '2026-12-21')],
+  ...o,
+});
+
+test.beforeEach(async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.clock.setFixedTime(new Date('2026-12-22T10:00:00'));
+});
+
+test('por qué, guardar en el fondo y deshacer', async ({ page }) => {
+  await sembrar(page, marta());
+  await page.goto('/#dash');
+  const tarjeta = page.locator('.cons-tarjeta');
+  await expect(tarjeta).toContainText('Guarda $50.000 para una emergencia');
+  await tarjeta.getByRole('button', { name: 'Ver por qué' }).click();
+  const hoja = page.locator('#modal-consejo[data-open]');
+  await expect(hoja).toContainText('Si sigues igual, gastarías cerca de');
+  await page.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' });
+  expect(await page.evaluate(async () => (await window.axe.run('#modal-consejo', { runOnly: ['wcag2a', 'wcag2aa', 'wcag22aa'] })).violations.map(v => v.id))).toEqual([]);
+  await hoja.getByRole('button', { name: 'Guardarlos' }).click();
+  await hoja.getByRole('button', { name: 'Efectivo' }).click();
+  await hoja.getByLabel('Cuánto guardas').fill('90000');
+  await expect(hoja).toContainText('En Efectivo tienes $60.000.');
+  await hoja.getByRole('button', { name: 'Nequi' }).click();
+  await hoja.getByRole('button', { name: 'Guardar', exact: true }).click();
+  await expect(hoja).toHaveCount(0);
+  await expect(tarjeta).toHaveCount(0);
+  await expect(page.locator('#sec-dash')).toContainText('$345.000');
+  await page.locator('.fk-toast').getByRole('button', { name: 'Deshacer' }).click();
+  await expect(tarjeta).toContainText('Guarda $50.000');
+});
+
+test('"Ahora no" lo quita, deja el foco en Deshacer y se puede devolver', async ({ page }) => {
+  await sembrar(page, marta());
+  await page.goto('/#dash');
+  await page.locator('.cons-tarjeta').getByRole('button', { name: 'Ahora no' }).click();
+  await expect(page.locator('.cons-tarjeta')).toHaveCount(0);
+  const deshacer = page.locator('[data-action="consejo-deshacer"]');
+  await expect(deshacer).toBeFocused();
+  // El repintado que sigue al guardado no se lleva el foco.
+  await page.waitForTimeout(400);
+  await expect(deshacer).toBeFocused();
+  await deshacer.click();
+  await expect(page.locator('.cons-tarjeta')).toBeVisible();
+});
+
+test('en el computador no hay consejo', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await sembrar(page, marta());
+  await page.goto('/#dash');
+  await expect(page.locator('#sec-dash.active')).toBeVisible();
+  await expect(page.locator('.cons-tarjeta')).toHaveCount(0);
+});

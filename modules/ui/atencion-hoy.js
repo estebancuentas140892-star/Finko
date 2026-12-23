@@ -25,7 +25,7 @@ import { icon } from '../infra/icons.js';
 import { bancoAvatar } from '../infra/bancos.js';
 import { avisosDeHoy } from '../infra/avisos.js';
 import { calcularTotalCuentas } from '../dominio/tesoreria/logic/cuentas.js';
-import { esDelDiaADia, gastosMes, repetidos, totalGastos } from '../dominio/gastos/logic.js';
+import { repetidos } from '../dominio/gastos/logic.js';
 import { tituloCompromiso } from '../dominio/ahorro/logic.js';
 import {
   textoEstadoObligacion, diasRestantesDeAviso, resumenObligaciones,
@@ -38,11 +38,14 @@ import { nivelActual } from '../infra/nivel.js';
 import { dineroDeInicio, pagosDeInicio, primeraCifra } from '../infra/inicio.js';
 import { fechaLarga } from '../dominio/compromisos/fijos-textos.js';
 import { usuraHoy } from '../infra/indicadores.js';
-import { htmlCalendario, htmlFondoAparte, htmlGastosDelMes, htmlLimite, htmlPlan } from './inicio-mes.js';
+import { htmlCalendario, htmlFondoAparte, htmlPlan } from './inicio-mes.js';
 import { pendientesDeHoy } from './por-completar.js';
 import { htmlPorResolver, initPorResolver, pendientesDeInicio, refrescarTodos } from './por-resolver.js';
+import { deudasDeHoy } from '../dominio/compromisos/acciones-deuda.js';
+import { consejoRecienDejado, htmlConsejo, initConsejos } from './consejos.js';
+import { consejoDeHoy, dejadosVigentes } from './consejos-cuales.js';
 import { planDeInicio } from './inicio-plan.js';
-import { inicioAvanzado } from './inicio-avanzado.js';
+import { cuidadosDeHoy, htmlCuidado } from './inicio-cuidado.js';
 
 /**
  * Los montos de la lista y de su hoja obedecen al ojo de la pantalla (ADR 106
@@ -726,7 +729,8 @@ function _deAhora() {
   const pagos = pagosDeInicio(datos);
   const dinero = dineroDeInicio({ disponible: calcularTotalCuentas(S.cuentas), ahorro: S.ahorro, ...datos });
   const oculto = montosOcultos('dash');
-  const grupos = ordenarGruposAtencion(gruposAtencionHoy(avisosDeHoy(S, hoyISO))).filter(g => g.seccion !== 'compromisos');
+  const avisos = avisosDeHoy(S, hoyISO);
+  const grupos = ordenarGruposAtencion(gruposAtencionHoy(avisos)).filter(g => g.seccion !== 'compromisos');
   const plan = planDeInicio();
   const lista = pendientesDeInicio(S, {
     hoyISO, nivel, pagos, dinero, conPlan: Boolean(plan), usura: usuraHoy(),
@@ -737,8 +741,14 @@ function _deAhora() {
     repetido: nivel === 'avanzado' ? null : repetidos(S, hoyISO)[0] ?? null,
     completar: pendientesDeHoy(S, hoyISO),
   });
-  return { lista, oculto, juntos: pagos.ahora.length, nivel, dinero, plan, cuantos: pagosDelMes(pagos) };
+  const consejo = consejoDeHoy(S, { hoyISO, nivel, oculto, dinero, hayVencidos: pagos.ahora.some(p => p.dias < 0), deudas: deudasDeHoy });
+  // Si el consejo ya habla de esos gastos, la pregunta por ellos espera.
+  const yaDicho = new Set((consejo?.conceptos ?? []).map(c => `gusto:${c}`));
+  return { lista: lista.filter(p => !yaDicho.has(p.clave)), oculto, juntos: pagos.ahora.length, nivel, dinero, plan, cuantos: pagosDelMes(pagos), consejo, cuidado: cuidadosDeHoy(S, { hoyISO, avisos }) };
 }
+
+/** Lo último que se pintó: sin cambios no se toca, y el foco se queda donde estaba. */
+let _pintado = null;
 
 /** Los pagos que faltan este mes: uno que venció y vuelve a tocar cuenta por dos. */
 const pagosDelMes = ({ ahora, delMes }) => ahora.length + delMes.length;
@@ -754,6 +764,7 @@ export function renderAtencionHoy() {
   const ahora = _enEscritorio() ? null : _deAhora();
   const hayCuentas = (S.cuentas ?? []).some(c => c.activa !== false);
   if (!ahora || (!ahora.lista.length && !hayCuentas && !(S.compromisos ?? []).length)) {
+    _pintado = null;
     el.innerHTML = '';
     el.hidden = true;
     return;
@@ -768,11 +779,17 @@ export function renderAtencionHoy() {
       ${icon('agenda')}
       <p class="atencion-hoy__explica-t">Aquí verás lo que tienes que pagar o decidir, cuando anotes tus fijos y deudas.</p>
     </div>`;
-  el.innerHTML = [
+  const html = [
     lista.length || conPagos ? htmlPorResolver(lista, { oculto }) : explica,
     plan ? htmlPlan(oculto ? { titulo: plan.titulo, texto: '' } : plan) : '',
     conPagos ? htmlCalendario(dinero, cuantos, { nivel, oculto }) : '',
+    htmlCuidado(ahora.cuidado, { oculto }),
+    htmlConsejo(ahora.consejo, { nivel, dejado: consejoRecienDejado() }),
   ].join('');
+  if (_pintado?.el !== el || _pintado.html !== html || !el.firstChild) {
+    el.innerHTML = html;
+    _pintado = { el, html };
+  }
   refrescarTodos();
 }
 
@@ -785,20 +802,14 @@ export function renderNovedades() {
   const el = document.getElementById('panel-novedades');
   if (!el) return;
   let grupos = gruposNovedades(avisosDeHoy(S, hoy()));
-  // ADR 270 D5: en el teléfono el límite tiene su propia pieza, con su barra
-  // o como consejo según el nivel.
-  let limite = '';
   if (!_enEscritorio()) {
-    // En Avanzado el límite es un indicador (D10).
-    // El que se pasó está en "Por resolver" (ADR 284).
-    limite = inicioAvanzado() ? '' : htmlLimite((grupos.find(g => g.seccion === 'presupuesto')?.avisos ?? []).filter(a => a.tipo === 'limite-alerta'), { nivel: nivelActual(), oculto: montosOcultos('dash') });
-    grupos = grupos.filter(g => g.seccion !== 'presupuesto');
+    // Si el consejo ya habla de los servicios que paga, no se le dice dos veces.
+    const yaDicho = grupos.some(g => g.seccion === 'suscripciones') && (_deAhora().consejo?.clave === 'video' || dejadosVigentes(S.config?.consejosDejados, hoy()).video);
+    // Los límites y los avances van en "Ten cuidado" (ADR 287).
+    grupos = grupos.filter(g => !['presupuesto', 'avances'].includes(g.seccion) && !(yaDicho && g.seccion === 'suscripciones'));
   }
-  el.hidden = !limite && grupos.length === 0;
-  el.toggleAttribute('data-solo-limite', !!limite && grupos.length === 0);
-  if (limite && grupos.length === 0) el.setAttribute('aria-label', 'Tu límite de gasto');
-  else el.removeAttribute('aria-label');
-  el.innerHTML = `${limite}${grupos.length ? htmlNovedades(grupos) : ''}`;
+  el.hidden = grupos.length === 0;
+  el.innerHTML = grupos.length ? htmlNovedades(grupos) : '';
 }
 
 /** El fondo que no se puede usar hoy (ADR 270 D9). */
@@ -811,27 +822,17 @@ export function renderFondoAparte() {
   el.hidden = !el.innerHTML;
 }
 
-/** "Gastos del mes" en el teléfono: la cifra de Día a día y su puerta. */
-export function renderGastosDelMes() {
-  const el = document.getElementById('panel-gastos-mes');
-  if (!el) return;
-  const [anio, mes] = hoy().split('-').map(Number);
-  const delMes = _enEscritorio() || inicioAvanzado() ? [] : gastosMes(S.gastos ?? [], anio, mes).filter(esDelDiaADia);
-  el.innerHTML = htmlGastosDelMes(totalGastos(delMes), delMes.length, { oculto: montosOcultos('dash') });
-  el.hidden = delMes.length === 0;
-}
-
 /** Identidad estable para el coalescer de renders (PERF.6). */
 function _render() {
   renderAtencionHoy();
   renderNovedades();
-  renderGastosDelMes();
   renderFondoAparte();
 }
 
 /** Se llama una vez desde bootstrap.js. */
 export function initAtencionHoy() {
   initPorResolver(_deAhora);
+  initConsejos(_deAhora, renderAtencionHoy);
   registrarAccion('suscripciones-revisar', revisarSuscripciones);
   registrarRender(_render);
   EventBus.on('state:change', () => programarRender(_render));

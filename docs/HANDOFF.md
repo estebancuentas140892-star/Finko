@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-23. Última tarea cerrada: el aspecto nuevo del teléfono (ASP.1).
+> Revisado: 2026-12-23. Última tarea cerrada: Inicio sin estadísticas (INI.12).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -13,8 +13,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8182/8182 (2026-12-23) |
-| Tests E2E | 1.063 pasan, 60 fallan (2026-12-23), también en `main` antes de ASP.1: buscan pasos o textos que ya cambiaron (`ahorro-tarjeta-viva`, `captura-guiada`, `a11y-gastos`, `teclado-*`). `nube` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 8213/8213 (2026-12-23) |
+| Tests E2E | 1.067 pasan, 60 fallan (2026-12-23), también en `main` antes de ASP.1: buscan pasos o textos que ya cambiaron (`ahorro-tarjeta-viva`, `captura-guiada`, `a11y-gastos`, `teclado-*`). `nube` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -25,6 +25,12 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**Inicio, un cartel de lo importante - 2026-12-23**
+Salen las estadísticas y entra "Ten cuidado" ([ADR 287](DECISIONS/287-inicio-es-un-cartel.md)). SW v1056.
+
+**Finko te aconseja - 2026-12-23**
+Un consejo a la vez en Inicio, con su porqué ([ADR 286](DECISIONS/286-finko-te-aconseja-en-inicio.md)). SW v1056.
+
 **El aspecto nuevo del teléfono - 2026-12-23**
 Portada de color, hoja clara y botones redondos ([ADR 285](DECISIONS/285-el-aspecto-del-telefono.md)). SW v1055.
 
@@ -33,12 +39,6 @@ Los avisos se juntan en una lista y salen de las secciones ([ADR 284](DECISIONS/
 
 **Deudas: por cuál empezar - 2026-12-22**
 Numera las deudas según la estrategia, y un pago ya no baja la deuda por su interés ([ADR 283](DECISIONS/283-deudas-dice-por-cual-empezar.md)). SW v1053.
-
-**Trece empresas con su logo - 2026-12-22**
-EPM, ETB, DirecTV y diez más dejan las iniciales ([ADR 281](DECISIONS/281-el-logo-de-la-empresa.md) D4). SW v1052.
-
-**Registrar sin repeticiones - 2026-12-22**
-Las secciones ya no llevan su caja de voz y foto ([ADR 282](DECISIONS/282-registrar-es-la-puerta-para-contar.md)). SW v1051.
 
 ---
 

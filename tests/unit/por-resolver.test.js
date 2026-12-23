@@ -68,8 +68,7 @@ describe('pendientesDeInicio()', () => {
     const [falta] = lista(estado, { disponible: 500_000 });
     expect(falta).toMatchObject({ clave: 'falta', tono: 'ambar', pasa: 'Te faltan', cifra: 400_000, luego: 'para tus pagos hasta el 31', botones: [{ accion: 'inicio-opciones' }] });
     expect(lista(estado, { disponible: 500_000, conPlan: true })).toEqual([]);
-    // Avanzado ya ve la cifra en su saldo proyectado.
-    expect(lista(estado, { disponible: 500_000, nivel: 'avanzado' })[0].cifra).toBeUndefined();
+    expect(lista(estado, { disponible: 500_000, nivel: 'avanzado' })[0].cifra).toBe(400_000);
   });
 
   it('un límite pasado, hasta que se sube o se deja para otro mes', () => {

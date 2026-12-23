@@ -45,7 +45,7 @@ Las tarjetas del tablero, **en orden de valor** desde la poda del 2026-11-13 ([A
 | MEJ | Nueva etapa de mejoras: MEJ.6 a MEJ.8 (pedido del 2026-12-17) | Transversal | alta | nada |
 | LEC | Lector de recibos y documentos: LEC.6b (pedido del 2026-12-17) | Transversal | alta | LEC.6b: tiempos en teléfono e informe final |
 | DEU.4 | Contar una deuda o un abono desde Registrar (voz, foto, mensaje o a mano) | Deudas | alta | nada |
-| LIM.1 | Borrar la hamaca, la oferta de salario y las deudas de antes que quedaron sin entrada | Inicio, Deudas | baja | confirmación |
+| LIM.1 | Borrar el Inicio de Avanzado (`ui/inicio-avanzado.js`), la hamaca, la oferta de salario y las deudas de antes que quedaron sin entrada | Inicio, Deudas | baja | confirmación |
 | NIV | Niveles de experiencia: NIV.2d a NIV.5 (reparto en pesos, Avanzado, evolución del patrimonio, sugerir avanzar) | Transversal | alta | nada |
 | ORI.2 | Los dibujos nuevos de Tino (faltan cinco SVG de once; mientras, interinas) | Transversal | media | SVG de Esteban |
 | REV.3b | La app instalada tiene tus datos y la versión publicada (absorbe REV.5) | Transversal | alta | una prueba en un iPhone real y los datos del teléfono de Esteban |

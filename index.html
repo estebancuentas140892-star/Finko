@@ -939,10 +939,6 @@
             </div>
           </div>
 
-          <!-- AVANZADO (ADR 270 D10): patrimonio e indicadores, solo en el
-               teléfono (ui/inicio-avanzado.js). -->
-          <section id="panel-avanzado" class="ini-avanzado" aria-label="Tu patrimonio y tus indicadores" hidden></section>
-
           <!-- DÓNDE ESTÁ TU DINERO, en el teléfono (ADR 270 D4). En escritorio lo
                dice #panel-cuentas-detalle. Cuando arriba va lo que puedes
                gastar, el título es "Tu dinero disponible" con su total. -->
@@ -952,9 +948,6 @@
               <span class="ini-cifra" id="donde-total" hidden></span>
               <a class="ini-enlace" href="#tesoreria">Cuentas<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
             </div>
-            <!-- Avanzado: cada cuenta con su parte (ui/inicio-avanzado.js); el
-                 CSS calla las dos fichas de abajo. -->
-            <div id="donde-avanzado" hidden></div>
           <!-- INI.7a (ADR 184 D1): dos fichas, sin flecha.
                Bancos con sus logos y Efectivo con su teja, cada una con su
                monto; cada una abre su grupo de cuentas. Los dos montos
@@ -1005,10 +998,6 @@
                    role="region" aria-labelledby="novedades-titulo" hidden></div>
             </div>
           </div>
-
-          <!-- GASTOS DEL MES (ADR 270 D6): la cifra de Día a día y su puerta. Solo
-               bajo 1024px; ui/atencion-hoy.js la llena. -->
-          <div id="panel-gastos-mes" hidden></div>
 
           <!-- RESUMEN DE LA SEMANA y ACTIVIDAD RECIENTE ya no viven en Inicio.
                DSK.1a (ADR 070 D2) los retiro de escritorio y dejo escrito que
@@ -2546,6 +2535,19 @@
         <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
       </button>
       <div class="ini-hoja__interior" id="resolver-cuerpo"></div>
+    </div>
+  </div>
+
+  <!-- "Finko te aconseja" (ADR 286, ui/consejos.js): por qué, guardar, límite y servicios. -->
+  <div class="modal-overlay modal-overlay--sheet con-mini" id="modal-consejo"
+       role="dialog" aria-modal="true"
+       aria-labelledby="consejo-titulo" aria-hidden="true">
+    <div class="modal modal--sheet ini-hoja">
+      <button class="modal__close ini-hoja__cerrar" type="button"
+              data-action="modal-close" aria-label="Cerrar">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+      <div class="ini-hoja__interior" id="consejo-cuerpo"></div>
     </div>
   </div>
 

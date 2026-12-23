@@ -1,6 +1,6 @@
 # Ficha de contexto: Inicio (dashboard)
 
-> Revisado: 2026-12-22 (INI.10).
+> Revisado: 2026-12-23 (INI.12).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md).
 
@@ -15,9 +15,10 @@
 
 **Cuatro bloques en orden de urgencia (INI.1, [ADR 149](../DECISIONS/149-inicio-centro-de-atencion-rapida.md)):** Atención hoy, Esta semana, Por completar y Novedades. Los dos nuevos van en los dos anchos con las filas `.atencion-hoy__*` (desde INI.1 esas reglas viven fuera del `@media` en `responsive.css`). Novedad (`TIPOS_NOVEDAD`) nunca entra a "Atención hoy" ni a `#panel-avisos`; `#panel-limites` salió del DOM y `renderPanelLimites()` se retiró con su CSS (`.limites-card`) y su prueba. "Por completar" no pasa por el motor de avisos ni por el interruptor de Ajustes.
 
-**Inicio en el teléfono (INI.9a, [ADR 270](../DECISIONS/270-inicio-por-niveles-en-el-telefono.md)).** Lo que diga otra cosa más abajo sobre el teléfono es historia. **La lista es ahora "Por resolver" ([`por-resolver.md`](por-resolver.md), ADR 284).**
+**Inicio en el teléfono (INI.9a, [ADR 270](../DECISIONS/270-inicio-por-niveles-en-el-telefono.md)).** Lo que diga otra cosa más abajo sobre el teléfono es historia. **La lista es ahora "Por resolver" ([`por-resolver.md`](por-resolver.md), ADR 284), y debajo va el consejo ([`consejos.md`](consejos.md), ADR 286).**
 - **Las cifras salen de un solo sitio:** `dineroDeInicio()`, `primeraCifra()` y `pagosDeInicio()` (`infra/inicio.js`, puro). `render.js` pinta el encabezado y `ui/atencion-hoy.js` la lista, los dos con esa misma cuenta: si se toca una, `ahora` más `delMes` tiene que seguir sumando `pagos` (lo cuida `inicio-mes.test.js`).
-- **Orden del DOM:** lista, `#panel-donde`, `#panel-semana`, Por completar y Novedades, `#panel-gastos-mes`. `#panel-donde` contiene `#saldo-fichas` y `#saldo-detalle-caja` (`repartoBancosEfectivo`; se cierra al navegar, al tocar fuera y con Escape, ADR 153 D2).
+- **Sin cifras para mirar (INI.12, [ADR 287](../DECISIONS/287-inicio-es-un-cartel.md)):** nada de gastos del mes, patrimonio ni indicadores. Lo que se sale de control va en "Ten cuidado" (`ui/inicio-cuidado.js`, `cuidadosDeHoy()`, pura), dentro de `#panel-atencion-hoy`.
+- **Orden del DOM:** lista, `#panel-donde`, `#panel-semana`, Por completar y Novedades. `#panel-donde` contiene `#saldo-fichas` y `#saldo-detalle-caja` (`repartoBancosEfectivo`; se cierra al navegar, al tocar fuera y con Escape, ADR 153 D2).
 - **Estilos:** `styles/inicio.css`, capa `inicio`, después de `identidad`. Las piezas van a 10 px del borde (8 hasta 340 px) con margen negativo sobre el de la sección (`--ini-marco`, 12 bajo 360).
 - **Trampa de posición:** `#panel-atencion-hoy` va fuera de `.atencion-hoy__avisos`: el `:has()` de DSK.1c que decide el `span 12` de escritorio cuenta solo lo de adentro.
 - **"Hoy es hoy":** lo que apunta a una fecha futura no entra en `gruposAtencionHoy` (`esDeHoy`), salvo el débito sin saldo (HF.2b).
@@ -25,7 +26,7 @@
 - **El ojo** tapa todo: cifras, anchos de "Libre" y "Tu fondo", y la barra del límite.
 - **Si no alcanza (D8):** `ui/inicio-plan.js` es la hoja `#modal-inicio-plan`; las cuentas y los textos, `infra/plan-pagos.js`. Un plan que ya no sirve no se borra: `planVigente()` lo ignora.
 - **`disponible` y `total` no son lo mismo (D9):** `dineroDeInicio()` recibe la suma de las cuentas y devuelve el `disponible` sin el fondo que no está a la mano. `#panel-fondo-aparte` lo muestra y, en Principiante, lleva también "Ver opciones" o el plan.
-- **Avanzado (D10):** `ui/inicio-avanzado.js` llena `#panel-avanzado` y `#donde-avanzado`; la clase `es-avanzado` de `#sec-dash` calla las dos fichas.
+- **Avanzado:** lo del D10 salió con el ADR 287; `ui/inicio-avanzado.js` quedó sin uso (LIM.1).
 - **La llegada (INI.10, [ADR 271](../DECISIONS/271-primer-uso-nombre-y-donde-esta-tu-dinero.md)):** `llegada()` (`ui/primeros-pasos.js`) lee los datos y pone `data-llegada` en `#sec-dash`; `inicio.css` sección 10 esconde lo demás. Los lugares (`ui/lugares.js`) son los mismos en Inicio y en la segunda pantalla del primer uso (`ui/onboarding.js`), con el borrador en `config.primerUso`. Quien agregue una colección a `S` la suma a `llegada()`, o Inicio seguirá en modo llegada.
 - **La tarjeta "Pendientes del mes" de móvil (IN.8e) ya no se ve en ningún ancho**, pero `renderPanelVencidos()` la sigue pintando oculta bajo 1024px. Su E2E (`smoke.test.js`, IN.8e) verifica el mismo caso en la lista y la hoja. Retirar ese código es limpieza pendiente, sin tarjeta.
 - **El avatar de móvil es otro elemento** (`#perfil-boton`, MV2.15c, D6): el de escritorio (`#perfil-avatar`) sigue decorativo y verde, y el CSS decide cuál se ve. `updSaludo()` llena los dos. La hoja (`ui/hoja-perfil.js`) no trae lógica: el paso al niño es `entrarComo`, y cada fila baja a su bloque de Ajustes con un `hashchange` de una vez que corre detrás del de `volver.js`. El engranaje del saludo ya no existe en el DOM (D7).
