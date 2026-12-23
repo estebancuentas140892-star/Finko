@@ -52,6 +52,7 @@ import { CLASES, FORMULARIOS, claseDe, grandeDe, loQueSeElige } from './mano-tip
 import * as vista from './mano-vista.js';
 import { abrirMiniHoja, cerrarMiniHoja, htmlMiniHoja } from './mini-hoja.js';
 import { abrirModal, cerrarModal } from './modales.js';
+import { noPreguntarMas, yaDijoQueNo } from './pasar-a-fijos.js';
 import { decirDondeQuedo } from './quedo-en.js';
 import { montarTecladoFinko } from './teclado-finko.js';
 import { mostrarToast } from './toast.js';
@@ -313,7 +314,7 @@ const _interesDelMes = () => _m.tipo === 'presto' || (_m.tipo === 'deudas' && _m
 
 /** "¿Lo pagas cada mes?", cuando el nombre suena a pago fijo. */
 function _siEsFijo(d) {
-  if (_m.tipo !== 'gasto' || d.nivel === 'avanzado' || _m.noEsFijo || _m.cuotas > 1 || sabe.esTarjeta(_m.cuentaId) || !sueleSerFijo(_m.nombre, _m.monto)) return '';
+  if (_m.tipo !== 'gasto' || d.nivel === 'avanzado' || _m.noEsFijo || _m.cuotas > 1 || sabe.esTarjeta(_m.cuentaId) || !sueleSerFijo(_m.nombre, _m.monto) || yaDijoQueNo(_m.nombre)) return '';
   return vista.htmlAviso({ suave: true, titulo: '¿Lo pagas cada mes?', texto: 'Si es así, va mejor en Fijos.', botones: [{ texto: 'Sí, es fijo', accion: 'mano-es-fijo', datos: {} }, { texto: 'No', accion: 'mano-no-es-fijo', datos: {} }] });
 }
 
@@ -395,20 +396,23 @@ const _loQueSeGuarda = () => (_enElApunte() && _p.parece?.m) || _m;
 /**
  * Lo escrito en "¿En qué fue?": si trae el valor, lo pone arriba; si suena a
  * otra cosa, queda en `_p.parece` para decirlo antes de guardar.
+ * @param {boolean} [conValor] `false` mientras se escribe el valor a mano: ese manda.
  */
-function _pensar() {
+function _pensar(conValor = true) {
   _p.parece = null;
   if (_m.tipo !== 'gasto') return;
   if (_m.montoDicho && _m.monto === _m.montoDicho) Object.assign(_m, { monto: null, montoDicho: null });
   const texto = _m.nombre.trim();
   if (texto.length < 3) { _ponerValor(); return; }
-  let lista = leerFrase(texto).lista;
-  if (lista.length === 1 && !(lista[0].monto > 0) && _m.monto > 0) lista = leerFrase(`${texto}, ${_m.monto}`).lista;
+  let frase = texto;
+  let lista = leerFrase(frase).lista;
+  // El valor ya está arriba: la frase se completa con él.
+  if (lista.length === 1 && !(lista[0].monto > 0) && _m.monto > 0) { frase = `${texto}, ${_m.monto}`; lista = leerFrase(frase).lista; }
   const [a] = lista;
   if (!a) return;
-  if (!_m.noEs) _p.parece = lista.length > 1 ? _sonVarios(lista.length, texto) : _otraCosa(a, texto);
+  if (!_m.noEs) _p.parece = lista.length > 1 ? _sonVarios(lista, frase) : _otraCosa(a, frase);
   const cuanto = _p.parece?.m?.monto ?? (lista.length === 1 ? a.monto : null);
-  if (!(_m.monto > 0) && cuanto > 0) _m.monto = _m.montoDicho = cuanto;
+  if (conValor && !(_m.monto > 0) && cuanto > 0) _m.monto = _m.montoDicho = cuanto;
   if (_p.parece?.m) _p.parece.m.monto = _m.monto;
   if (!_p.parece && a.tipo === 'gasto') {
     const cuenta = _m.cuentaDicha ? null : cuentaDicha(texto, _d().cuentas);
@@ -430,17 +434,17 @@ function _ponerValor() {
 
 const _parteDe = tipo => FORMULARIOS[tipo].parte;
 const _tarjetaDe = (tipo, con) => ({ parte: _parteDe(tipo), icono: tipo === 'pago-fijo' ? 'recurring' : FORMULARIOS[tipo].icono ?? parte(_parteDe(tipo)).icono, no: 'No, es un gasto', accion: 'apunte-no-es', ...con });
-const _sonVarios = (n, texto) => ({ clave: 'varios', ..._tarjetaDe('gasto', { titulo: `Son ${n} gastos`, texto: 'Toca “Seguir” y los revisas antes de guardar.', no: 'No, es uno solo' }), seguir: () => _enLaCaja({ texto }) });
+const _sonVarios = (lista, texto) => ({ clave: 'varios', ..._tarjetaDe('gasto', { titulo: `Son ${lista.length} ${lista.every(x => x.tipo === 'gasto') ? 'gastos' : 'cosas'}`, texto: 'Toca “Seguir” y los revisas antes de guardar.', no: 'No, es uno solo' }), seguir: () => _enLaCaja({ texto }) });
 
 /** La otra cosa que parece ser, o null si es un gasto. */
 function _otraCosa(a, texto) {
   if (a.moneda) return { clave: 'moneda', ..._tarjetaDe('gasto', { titulo: 'Fue en otra moneda', texto: 'Toca “Seguir” y Finko lo pasa a pesos.', no: '' }), seguir: () => _enLaCaja({ texto }) };
   // Un pago que no se sabe de qué es, aquí es un gasto: "¿Lo pagas cada mes?" pregunta lo demás.
-  if (a.tipo === 'gasto' || a.tipo === 'ingreso-fijo' || (a.tipo === 'pago-fijo' && !a.fijoId && !a.cuales?.length)) return null;
+  if (a.tipo === 'gasto' || (a.tipo === 'pago-fijo' && !a.fijoId && !a.cuales?.length)) return null;
   const tipo = a.personaId ? 'me-pagaron' : a.tipo;
   const titulo = `Esto parece ${UNO[tipo]}`;
   const seguir = { texto: 'Toca “Seguir” y revisas lo que Finko entendió.' };
-  if ((tipo === 'pago-fijo' && !a.fijoId) || (tipo === 'abono' && !a.deudaId)) return { clave: tipo, ..._tarjetaDe(tipo, { titulo, ...seguir }), seguir: () => _enLaCaja({ texto }) };
+  if (tipo === 'ingreso-fijo' || (tipo === 'pago-fijo' && !a.fijoId) || (tipo === 'abono' && !a.deudaId)) return { clave: tipo, ..._tarjetaDe(tipo === 'ingreso-fijo' ? 'ingreso' : tipo, { titulo, ...seguir }), seguir: () => _enLaCaja({ texto }) };
   const con = _con(a);
   const m = _nuevo(tipo, {
     ...con, ...(con.monto > 0 ? {} : { monto: _m.monto }), ...(_m.cuentaDicha ? { cuentaId: _m.cuentaId, cuentaDicha: true } : {}), ...(_m.fechaDicha ? { fecha: _m.fecha } : {}),
@@ -549,7 +553,7 @@ function _otraOpcion(tipo) {
     if (_m.nombre.trim()) _p.nombres[_DE_QUE(_m.tipo)] = _m.nombre;
     const queda = datos.loQueQueda(_m, tipo);
     _m = _nuevo(tipo, { ...queda, nombre: queda.nombre || _p.nombres[_DE_QUE(tipo)] || '', ...(tipo === 'deudas' ? { aQuien: 'persona', meEntro: true } : {}) });
-    Object.assign(_p, { error: null, fallo: null });
+    Object.assign(_p, { error: null, fallo: null, teclas: !(_m.monto > 0) });
   }
   const lado = ['presto', 'deudas'].includes(tipo) ? `.apu-lado[data-tipo="${tipo}"], ` : '';
   _pintar({ foco: `${lado}.apu-opcion[data-tipo="${tipo}"]` });
@@ -866,6 +870,7 @@ function _cerrarHoja() {
 function _abrirHoja(nombre, origen = null) {
   if (nombre === 'factura') { const campo = _el('mano-archivo'); campo.value = ''; campo.click(); return; }
   _cerrarHoja();
+  if (_enElApunte() && _m.monto > 0) _verTeclas(false);
   const { titulo, sub = null, cuerpo, pie = '' } = HOJAS[nombre]();
   _el('mano-mini').innerHTML = htmlMiniHoja({ id: 'mano-hoja', titulo, sub: sub && esc(sub), cuerpo, pie });
   const mini = _mini();
@@ -951,7 +956,11 @@ function _guardar() {
     _overlay().querySelector('.mano-aviso button')?.focus();
     return;
   }
-  _terminar(() => guardarLoDeMano(m, d), m);
+  _terminar(() => {
+    const r = guardarLoDeMano(m, d);
+    if (m.tipo === 'gasto' && m.noEsFijo) noPreguntarMas(m.nombre);
+    return r;
+  }, m);
 }
 
 /** Guarda, cierra y dice dónde quedó. */
@@ -1066,6 +1075,7 @@ export function registrarMano() {
     if (target.id === 'mano-monto') {
       Object.assign(_m, { monto: desdeMiles(target.value), pesosDichos: true, montoDicho: null });
       target.parentElement.style.setProperty('--n', vista.anchoDelValor(target.value));
+      if (_p.rapido) _pensar(false);
     } else if (target.id === 'mano-nombre') {
       _m.nombre = target.value.replace(/\n/g, ' ');
       _porElNombre(_m);
@@ -1078,7 +1088,7 @@ export function registrarMano() {
     _pintarCuentas();
   });
   overlay.addEventListener('change', ({ target }) => {
-    if (target.id === 'mano-nombre') { _nombreCompleto(); return; }
+    if (target.id === 'mano-nombre') { _nombreCompleto(); if (_p.parece) announce(`${_p.parece.titulo}. ${_p.parece.texto}`); return; }
     if (target.id === 'mano-camara') { _llegaLaFoto(target.files?.[0]); return; }
     if (target.id !== 'mano-archivo' || !target.files?.[0]) return;
     _m.adjunto = { archivo: target.files[0] };

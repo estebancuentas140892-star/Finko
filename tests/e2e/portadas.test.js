@@ -27,9 +27,9 @@ test('Registrar pone su color en la barra del sistema y al cerrar vuelve el de l
   const inicio = await color(page, '--fk-portada-inicio-1');
   await expect(barra(page)).toHaveAttribute('content', inicio);
   await page.locator('.nav-item--registrar, [data-action="registrar"]').locator('visible=true').first().click();
-  await expect(page.locator('#modal-anotar[data-open]')).toBeVisible();
+  await expect(page.locator('#modal-mano[data-open]')).toBeVisible();
   await expect(barra(page)).toHaveAttribute('content', await color(page, '--fk-portada-registrar-1'));
-  await page.locator('#modal-anotar [data-action="modal-close"]').first().click();
+  await page.locator('#modal-mano [data-action="modal-close"]').first().click();
   await expect(barra(page)).toHaveAttribute('content', inicio);
 });
 

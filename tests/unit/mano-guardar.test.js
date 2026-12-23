@@ -6,7 +6,7 @@ vi.mock('../../modules/infra/render.js', async original => ({ ...(await original
 
 const { S } = await import('../../modules/core/state.js');
 const { guardarLoDeMano, sumarALaDeuda } = await import('../../modules/ui/mano-guardar.js');
-const { EFECTIVO_NUEVO, totalDelFondo } = await import('../../modules/ui/mano-datos.js');
+const { EFECTIVO_NUEVO, cuentaNueva, totalDelFondo } = await import('../../modules/ui/mano-datos.js');
 
 const HOY = '2026-12-22';
 const cta = (id, nombre, banco, saldo) => ({ id, nombre, banco, tipo: 'Ahorros', saldo, activa: true });
@@ -72,6 +72,16 @@ describe('guardarLoDeMano()', () => {
     expect(S.cuentas.at(-1)).toMatchObject({ banco: 'Efectivo', saldo: 100000 });
     deshacer();
     expect(foto()).toBe(antes);
+  });
+
+  it('pasar a una cuenta que no estaba en Finko la agrega con su banco (ADR 293)', () => {
+    const antes = foto();
+    const { deshacer } = guardar(m('transferir', { destinoId: cuentaNueva('Daviplata') }));
+    expect(S.cuentas.at(-1)).toMatchObject({ nombre: 'Daviplata', banco: 'Daviplata', saldo: 100000 });
+    deshacer();
+    expect(foto()).toBe(antes);
+    guardar(m('transferir', { destinoId: cuentaNueva('La alcancía') }));
+    expect(S.cuentas.at(-1)).toMatchObject({ nombre: 'La alcancía', banco: 'Otro', saldo: 100000 });
   });
 
   it('el primer guardado empieza el fondo', () => {

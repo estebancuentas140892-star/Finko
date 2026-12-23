@@ -15,7 +15,7 @@ const BASE = {
 };
 const datos = page => page.evaluate(() => JSON.parse(localStorage.getItem('fk_v1')));
 
-async function abrir(page, { lugar = 'dash', ...extra } = {}) {
+async function abrir(page, { lugar = 'movimientos', ...extra } = {}) {
   await page.clock.setFixedTime(new Date('2026-12-22T10:00:00'));
   await sembrar(page, estadoBase({ ...BASE, ...extra }));
   await page.goto(`/#${lugar}`);

@@ -36,7 +36,7 @@ const FORMULARIOS = [
   ['nuevo-personal', {}, '#form-personal'],
   ['inversion-nueva', {}, '#form-inversion'],
   ['nuevo-presupuesto', {}, '#modal-mano'],
-  ['limite-por-parte', { categoria: 'Restaurantes' }, '#form-presupuesto'],
+  ['nuevo-presupuesto', { categoria: 'Restaurantes', sub: 'rest-domicilio' }, '#form-presupuesto'],
 ];
 
 test.describe('ADR 142 D2: en el teléfono, los controles son de Finko', () => {

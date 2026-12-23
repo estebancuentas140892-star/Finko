@@ -68,10 +68,13 @@
   .apu-teclas .kp { gap: 6px; }
   .apu-teclas .kp__k { min-height: 50px; border-radius: 18px 7px; background: var(--fk-pz-suave); box-shadow: none; }
   .apu-teclas .kp__k--suave { background: transparent; color: var(--fk-text-primary); }
+  /* El aviso de lo recién guardado espera arriba: abajo taparía las teclas y Guardar. */
+  body:has(#modal-mano[data-open][data-pantalla="apunte"]) .fk-toast { top: calc(10px + env(safe-area-inset-top, 0px)); bottom: auto; }
   @media (max-height: 760px) {
     .mano:has(#mano-teclas:not([hidden])) .apu-opcion { flex-direction: row; gap: 6px; min-height: 46px; padding: 4px 6px; }
     .mano:has(#mano-teclas:not([hidden])) .apu-opcion .parte-icono { display: none; }
     .mano:has(#mano-teclas:not([hidden])) .mano-valor__campo { font-size: min(2.75rem, 12vw); }
+    .mano:has(#mano-teclas:not([hidden])) #mano-queda { display: none; }
     .apu-teclas .kp__k { min-height: 44px; }
   }
   html[data-teclado] .mano[data-pantalla="apunte"] :is(.apu-opciones, .apu-formas) { display: none; }

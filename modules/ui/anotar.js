@@ -34,7 +34,7 @@ import { nivelActual } from '../infra/nivel.js';
 import { montosOcultos } from '../infra/privacidad.js';
 import { parte } from '../infra/partes.js';
 import { bancoClase } from '../infra/bancos.js';
-import { FIJO_O_DIA, claveDelGasto, sueleSerFijo } from '../infra/suele-ser-fijo.js';
+import { FIJO_O_DIA, sueleSerFijo } from '../infra/suele-ser-fijo.js';
 import { esc, f, hoy } from '../infra/utils.js';
 import { normalizarCuenta } from '../dominio/tesoreria/logic/cuentas.js';
 import { anotarIngreso } from '../dominio/tesoreria/acciones/ingresos.js';
@@ -58,7 +58,7 @@ import { abrirModal, cerrarModal } from './modales.js';
 import { destinosAbono } from './registrar.js';
 import { hojaCobro, hojaMoneda } from './en-moneda.js';
 import { htmlCuando } from './fijo-vista.js';
-import { noPreguntarMas } from './pasar-a-fijos.js';
+import { noPreguntarMas, yaDijoQueNo } from './pasar-a-fijos.js';
 import { decirDondeQuedo } from './quedo-en.js';
 import { avisarPago } from './recibo-fijo.js';
 import { mostrarToast } from './toast.js';
@@ -366,7 +366,7 @@ function _pantallaDelGasto(a, d) {
  */
 function _preguntaCadaMes(a) {
   const nivel = nivelActual();
-  const seguro = _e.firme || _e.uno !== null || _e.leido || a.cuotas > 1 || datos.esTarjeta(a.cuentaId ?? '') || (S.config.noSonFijos ?? []).includes(claveDelGasto(a.nombre));
+  const seguro = _e.firme || _e.uno !== null || _e.leido || a.cuotas > 1 || datos.esTarjeta(a.cuentaId ?? '') || yaDijoQueNo(a.nombre);
   if (!_e.cadaMes && (a.tipo !== 'gasto' || nivel === 'avanzado' || seguro || !sueleSerFijo(a.nombre, a.monto))) return '';
   return vista.htmlCadaMes({ elegido: _e.cadaMes, frase: nivel === 'principiante' && !S.config.fijoExplicado ? FIJO_O_DIA : '' });
 }

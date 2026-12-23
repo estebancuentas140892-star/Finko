@@ -23,8 +23,9 @@ const TAXIS = [gasto('t1', 'Taxi', 16800, '2026-12-10'), gasto('t2', 'Taxi', 168
 async function abrir(page, extra = {}) {
   await page.clock.setFixedTime(new Date(`${HOY}T10:00:00`));
   await sembrar(page, estadoBase({ cuentas: CUENTAS, gastos: TAXIS, ...extra }));
-  await page.goto('/#dash');
-  await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
+  // En Inicio el + abre "Apunte rápido" (ADR 293): "¿Qué anotamos?" es el de las que no tienen lo suyo.
+  await page.goto('/#movimientos');
+  await page.waitForSelector('#sec-movimientos.active', { timeout: 10_000 });
   await page.click('.nav-item--registrar');
   await expect(page.locator('#modal-anotar[data-open]')).toHaveCount(1);
   await expect(page.locator('#anotar-titulo')).toHaveText('¿Qué anotamos?');

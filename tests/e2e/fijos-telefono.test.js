@@ -61,13 +61,13 @@ test('contar un pago es del botón Registrar, sin otra caja en la lista (ADR 282
   await abrir(page);
   await expect(page.locator('#sec-compromisos [data-action="fijo-anotar"]')).toHaveCount(0);
   await page.locator('.nav-item--registrar').click();
-  await expect(page.locator('#anotar-titulo')).toHaveText('¿Qué pago hiciste?');
-  await expect(caja(page).getByRole('button', { name: 'Foto o archivo' })).toBeVisible();
+  await expect(page.locator('#anotar-titulo')).toHaveText('¿Qué pago fijo es?');
+  await expect(caja(page).getByRole('button', { name: 'Foto o PDF de la factura' })).toBeVisible();
 });
 
 test('desde otra sección, Registrar también reconoce el pago fijo', async ({ page }) => {
   await abrir(page);
-  await page.goto('/#dash');
+  await page.goto('/#movimientos');
   await contar(page, 'Pagué la luz, 92.400');
   await expect(caja(page)).toContainText('Luz de diciembre');
 });
@@ -208,7 +208,7 @@ test.describe('Contarlo', () => {
     await ctx.close();
     await abrir(page);
     await page.locator('.nav-item--registrar').click();
-    await caja(page).getByRole('button', { name: 'Foto o archivo' }).click();
+    await caja(page).getByRole('button', { name: 'Foto o PDF de la factura' }).click();
     await page.setInputFiles('#anotar-archivo', { name: 'epm.pdf', mimeType: 'application/pdf', buffer: pdf });
     await expect(page.locator('#anotar-titulo')).toHaveText('Tu pago fijo', { timeout: 20_000 });
     await expect(caja(page)).toContainText('Factura de EPM');

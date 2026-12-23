@@ -123,6 +123,18 @@ test.describe('Lo que ya se repitió, en Inicio (ADR 284)', () => {
     await expect(aviso(page)).toContainText('Listo, sigue en Día a día');
     await expect(repetido(page)).toHaveCount(0);
     await expect.poll(async () => (await leerEstado(page)).config.recurrentesDescartados?.length).toBe(1);
+    // ADR 293: el + de Inicio es "Apunte rápido"; tampoco lo vuelve a preguntar.
+    await page.locator('[data-action="registrar-segun-seccion"][data-modal]:visible').click();
+    const rapido = page.locator('#modal-mano[data-open]');
+    for (const t of ['6', '2', '000']) await rapido.locator(`#mano-teclas [data-tecla="${t}"]`).click();
+    await page.fill('#mano-nombre', 'Gimnasio');
+    await page.locator('#mano-nombre').blur();
+    await expect(rapido).toContainText('¿Lo pagas cada mes?');
+    await page.fill('#mano-nombre', 'Internet');
+    await page.locator('#mano-nombre').blur();
+    await expect(rapido).not.toContainText('¿Lo pagas cada mes?');
+    await rapido.locator('[data-action="modal-close"]').first().click();
+    await page.goto('/#movimientos');
     await anotar(page, 'Internet 62 mil');
     await expect(page.locator('#anotar-titulo')).toHaveText('Tu gasto');
     await expect(page.locator('.ano-cada')).toHaveCount(0);

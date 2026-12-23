@@ -243,7 +243,7 @@ function _anotarGasto(base, partes = [{ cuentaId: base.cuentaId, monto: base.mon
  * Anota uno o varios gastos que ya se revisaron en "¿Qué anotamos?" (ADR 275
  * D5). `partes` reparte un gasto entre dos cuentas (ADR 209 D6).
  * @param {{ datos: Record<string, any>, adjuntoId?: string|null, partes?: { cuentaId: string, monto: number }[] }[]} gastos
- * @returns {{ deshacer: () => void, sugerir: () => void }} `sugerir`: propone un
+ * @returns {{ ids: string[], deshacer: () => void, sugerir: () => void }} `sugerir`: propone un
  *   límite si va siendo hora (GAS.9e); se llama después del aviso.
  */
 export function anotarGastos(gastos) {

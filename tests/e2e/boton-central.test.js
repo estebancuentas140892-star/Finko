@@ -1,7 +1,8 @@
 /**
  * boton-central.test.js - el "+" del teléfono según la sección (ADR 293). En
- * Día a día, Fijos, Deudas y Límites pregunta lo de ahí; en las demás abre
- * "¿Qué anotamos?" y pone primero lo del lugar (ADR 288).
+ * Día a día, Fijos, Deudas y Límites pregunta lo de ahí; en Inicio abre
+ * "Apunte rápido" (apunte.test.js) y en las demás
+ * "¿Qué anotamos?", con lo del lugar primero (ADR 288).
  */
 
 import { test, expect } from '@playwright/test';
@@ -12,7 +13,7 @@ test.use({ viewport: { width: 390, height: 844 } });
 const CUENTA = { id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 500000, activa: true, fechaCreacion: '2026-07-01T00:00:00.000Z' };
 
 const LUGARES = [
-  ['dash', 'Gasto', 'Algo que pagaste'], ['movimientos', 'Gasto', 'Algo que pagaste'], ['agenda', 'Gasto', 'Algo que pagaste'],
+  ['movimientos', 'Gasto', 'Algo que pagaste'], ['agenda', 'Gasto', 'Algo que pagaste'],
   ['analisis', 'Gasto', 'Algo que pagaste'], ['config', 'Gasto', 'Algo que pagaste'],
   ['fondo', 'Fondo', 'Estás en Fondo'],
   ['apartados', 'Reserva', 'Estás en Reservas'], ['metas', 'Meta', 'Estás en Metas'], ['inversion', 'Inversión', 'Estás en Inversión'],
