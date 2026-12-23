@@ -108,7 +108,7 @@ El Service Worker es cache-first: si no se sube la versión, el navegador sigue 
 
 **Cuándo:** siempre que cambie un archivo que el SW precachea, es decir `.js`, `.css`, `index.html` o `docs/legal/*.md`. Una tarea de solo documentación interna (BOARD, CHANGELOG, fichas) **no** necesita bump.
 
-**Cómo:** subir en uno el número de `CACHE_NAME` en `service-worker.js`. Es la última edición antes de commitear, para que el número corresponda al contenido real que se publica.
+**Cómo:** subir en uno el número de `CACHE_NAME` en `service-worker.js`. Después, `node scripts/huellas.js` (PERF.18): anota qué archivos cambiaron. Las dos son lo último antes de commitear.
 
 **Cómo verificar:** con la app servida, en DevTools → Application → Service Workers debe aparecer la versión nueva; el archivo nuevo se sirve tras recargar. Si la app queda mostrando lo viejo, casi siempre es un bump olvidado.
 

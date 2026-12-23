@@ -426,3 +426,20 @@ Del hilo principal (traza, sin SW): estilo y layout ~380 ms, módulos (`v8.evalu
 
 1. Abrir el caché de la versión una vez en `fetch` en vez de `caches.match()`: DCL 849 y 948 contra 876 y 867. Ruido.
 2. Sacar el sprite de íconos del HTML (267 KB de 407): DCL 1.064 y 1.088 contra 1.153 y 1.189 (~8 %), bloqueo -15 a -40 ms. No se aplicó: `<use>` a un archivo externo tiene fallos conocidos en Safari con degradados y máscaras, y quien usa la app usa iPhone.
+
+---
+
+## PERF.18 (2026-12-23): publicar una versión
+
+**Por qué.** En Android la app tardaba en abrir, sobre todo después de publicar.
+
+**Cómo se midió.** Chromium como Pixel 7, con toda la CPU del navegador limitada (cgroup, 0,4 de un núcleo: también el SW y el disco, no solo la página), 20 Mbps y 60 ms, HTTP/2 y ETag como Vercel. 600 gastos.
+
+| Al llegar una versión nueva | antes | después |
+|---|---|---|
+| peticiones | 417 | 6 (3 archivos cambiados) |
+| instalar en segundo plano (s) | 9,9 | 2,1 |
+
+Abrir mientras el SW se activa espera a que termine (4,2 s contra 2,7): por eso el traspaso lee el caché nuevo una vez y no archivo por archivo.
+
+**Lo que esto no arregla:** abrir la app instalada cuesta unos 3 s en ese teléfono, haya versión nueva o no. Son los ~330 archivos leídos uno por uno: con los mismos módulos en un solo archivo baja a 1,1 s. Precargar todos (`modulepreload`) baja a 2,7 pero pinta más tarde (1,1 a 2,5 s), y quitar comentarios baja a 2,7.

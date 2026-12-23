@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### perf(sw): PERF.18, publicar una versión no frena la app · 2026-12-23
+
+Ficha [`contexto/transversal.md`](contexto/transversal.md) (aviso de actualización), medidas en [`BASELINE.md`](../scripts/perf/BASELINE.md). SW v1064.
+
+- Cada publicación preguntaba por los 417 archivos, aunque cambiaran tres, y lo hacía mientras la app abría. Ahora copia del caché anterior lo que no cambió y empieza cuando la app ya abrió.
+- `huellas.js` (nuevo, generado por `node scripts/huellas.js`) dice qué cambió. Va junto al bump de `CACHE_NAME`; un test falla si quedó viejo.
+- El primer paso a esta versión todavía pregunta por todo: el caché anterior no trae huellas.
+
 ### feat(registrar): MK.7, el servicio por su nombre corto · 2026-12-23
 
 [ADR 291](DECISIONS/291-el-servicio-por-su-nombre-corto.md), fichas [`contexto/anotar.md`](contexto/anotar.md) y [`contexto/mano.md`](contexto/mano.md). SW v1063. Sin cambio de esquema.

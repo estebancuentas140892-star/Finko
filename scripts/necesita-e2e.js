@@ -58,7 +58,7 @@ import { fileURLToPath } from 'node:url';
  * correr la suite y lo que la suite certifica tienen que ser lo mismo, o el
  * sello certificaría algo distinto de lo que se está evaluando.
  */
-export const RUTAS_RUNTIME = ['index.html', 'modules', 'styles', 'service-worker.js'];
+export const RUTAS_RUNTIME = ['index.html', 'modules', 'styles', 'service-worker.js', 'huellas.js'];
 
 /**
  * Huella del contenido **en el index** de las rutas de runtime.
