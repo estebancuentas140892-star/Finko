@@ -1,6 +1,6 @@
 # Registro de errores
 
-> Revisado: 2026-12-24 (ocho abiertos: seis de la revisión de la app como tres personas y dos de la tarjeta de crédito).
+> Revisado: 2026-12-24 (ocho abiertos: seis de la revisión de la app como tres personas y dos de contar pagos y tarjetas).
 
 **Para qué sirve este archivo**
 
@@ -32,7 +32,7 @@
 ```
 
 - Numerar `BUG-001`, `BUG-002`... de forma consecutiva.
-- No reutilizar un número aunque su error se haya borrado. El último usado es `BUG-055`.
+- No reutilizar un número aunque su error se haya borrado. El último usado es `BUG-062`.
 
 ---
 
@@ -109,12 +109,12 @@ Vistos en la app con datos inventados y confirmados en el código el 2026-12-23 
 - Función   : `_enPesos()`, y la de "Apunte rápido" que pone la cuenta dicha
 - Secciones : Anotar, Deudas
 
-### BUG-058 - "Pagué la tarjeta Nu" es un gasto si la tarjeta se llama "Nubank"
+### BUG-060 - "Tarjeta Davivienda, 800 mil" en el + de Deudas se guarda como un crédito
 - Estado    : pendiente
 - Prioridad : media
-- Problema  : "pagué la tarjeta Nu, 150 mil" sale como un gasto y la deuda no baja. Con "Nubank" sí es un abono. Se ve antes de guardar.
-- Causa     : la tarjeta se busca por su nombre, y "nu" se descarta por corto. `_bancoDe()` de `dictado.js` ya sabe que Nu es Nubank.
+- Problema  : en el + de Deudas, una tarjeta dicha con su valor queda como crédito de un banco, así que no sirve para pagar con ella ni avisa si ya está. En Inicio, "debo 800 mil de la tarjeta" va bien. Va con el diseño nuevo de la tarjeta.
+- Causa     : sin "debo" no se reconoce como tarjeta, y queda "Libre inversión".
 - Archivo   : `modules/dominio/documentos/apartado.js`
-- Función   : `_tarjetaQuePaga()`
-- Líneas    : 394-400
+- Función   : `apartadoDelDictado()`, `categoria` de la deuda
+- Líneas    : 537-539
 - Secciones : Anotar, Deudas

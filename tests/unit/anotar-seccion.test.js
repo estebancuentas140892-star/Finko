@@ -22,7 +22,7 @@ describe('la misma frase, según dónde se diga', () => {
     ['deudas', 'Un crédito de 5 millones a 24 cuotas', { tipo: 'deudas', monto: 5000000 }],
     ['deudas', '2 millones', { tipo: 'deudas', nombre: '', monto: 2000000 }],
     ['deudas', 'Davivienda 410 mil', { tipo: 'deudas', nombre: 'Davivienda', monto: 410000 }],
-    ['deudas', 'Tarjeta Nu, 800 mil', { tipo: 'deudas', nombre: '', monto: 800000 }],
+    ['deudas', 'Tarjeta Nu, 800 mil', { tipo: 'deudas', nombre: 'Nubank', monto: 800000 }],
     ['deudas', 'Tarjeta Falabella, 300 mil', { tipo: 'deudas', nombre: 'Falabella', monto: 300000 }],
     ['presupuesto', 'Restaurantes 300 mil', { tipo: 'presupuesto', categoria: 'Restaurantes', monto: 300000 }],
     ['presupuesto', '80 mil en domicilios', { tipo: 'presupuesto', categoria: 'Restaurantes', subcategoriaId: 'rest-domicilio', soloParte: true, monto: 80000 }],

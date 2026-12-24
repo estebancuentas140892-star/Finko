@@ -373,7 +373,7 @@ export function quienPago(texto, personales = []) {
 // ── TODO JUNTO ───────────────────────────────────────────────────
 
 /** Con qué se pagó: "con Nequi", "desde la cuenta de Bancolombia", "por la app de Nu". */
-const _DE_DONDE = /\b(?:con|desde|por) (?:(?:la|el|mi) )?(?:(?:cuenta|app)(?: de ahorros)? )?(?:de )?\S+/g;
+const _DE_DONDE = /\b(?:con|desde|por) (?:(?:la|el|mi) )?(?:(?:cuenta|app|tarjeta(?: de)? debito)(?: de ahorros)? )?(?:de )?\S+/g;
 
 /** Lo dicho en `apartado.js` y cómo se llama aquí. */
 const _TIPO_DE = { 'gasto': 'gasto', 'ingreso': 'ingreso', 'ingreso-fijo': 'ingreso-fijo', 'nuevo-fijo': 'fijos', 'nueva-deuda': 'deudas', 'pago-fijo': 'pago-fijo', 'abono': 'abono' };
@@ -468,6 +468,8 @@ function _enPesos(texto, d) {
   const pago = _pagoOFijoNuevo(texto, { tipo: tipo === 'gasto' && !d.firme ? '' : tipo, destino, dicePago, analisis, monto, fijos: posibles, enFijos: d.enFijos });
   destino = pago?.tipo ?? destino;
   const base = { tipo: destino, texto, monto, fecha: interp.fecha?.valor ?? hoy, fechaDicha: Boolean(interp.fecha) };
+  // "El seguro de Bancolombia con Nequi" salió de Nequi; lo que entra "a Nequi" llega ahí.
+  const cuentaId = (destino !== 'ingreso' && deDonde) || cuentaDicha(texto, cuentas);
 
   if (destino === 'fijos') {
     const dicho = analisis.fijo.marca ? '' : nombreDicho(texto.replace(_CADA_CUANTO, ' '), cuentas) || '';
@@ -475,14 +477,13 @@ function _enPesos(texto, d) {
     const dia = diaDicho(texto) || fijo.frecuencia === 'Quincenal' ? fijo.diaPago : Number(base.fecha.slice(8)) || fijo.diaPago;
     const cuotas = /\bcuotas?\b/.test(normal(texto)) ? cuotasDichasEn(texto) : null;
     return {
-      ...base, ...fijo, diaPago: dia, nombre: fijo.nombre || dicho, cuentaId: cuentaDicha(texto, cuentas),
+      ...base, ...fijo, diaPago: dia, nombre: fijo.nombre || dicho, cuentaId,
       cuotas: cuotas > 1 ? cuotas : null, yaPago: _YA_PAGO.test(normal(texto)) || null,
     };
   }
   if (destino === 'deudas') return { ...base, ...analisis.deuda, tipo: 'deudas', deTipo: analisis.deuda.tipo, nombre: analisis.deuda.nombre || analisis.deuda.entidadOtra || (analisis.deuda.entidad ?? ''), monto: analisis.deuda.saldo };
   if (destino === 'ingreso-fijo') return { ...base, ...analisis.ingresoFijo };
   if (destino === 'pago-fijo') {
-    const cuentaId = cuentaDicha(texto, cuentas);
     return {
       ...base, fijoId: pago.fijoId, cuales: pago.cuales, marca: analisis.fijo.marca ?? null, nombre: fijos.find(x => x.id === pago.fijoId)?.label ?? (analisis.fijo.nombre || nombreDicho(texto, cuentas) || ''),
       cuentaId, bancoNuevo: cuentaId ? null : bancoSinCuenta(texto, cuentas),
@@ -493,7 +494,6 @@ function _enPesos(texto, d) {
     return { ...base, deudaId: analisis.deudaId, nombre: deudas.find(x => x.id === analisis.deudaId)?.label ?? '', cuentaId: deDonde };
   }
 
-  const cuentaId = cuentaDicha(texto, cuentas);
   if (destino === 'ingreso') {
     const frecuencia = frecuenciaDicha(texto);
     return {
