@@ -20,12 +20,8 @@ function _lugar() {
   return seccion === 'compromisos' ? { fijo: 'fijos', deuda: 'deudas' }[filtroDeLente()] ?? '' : seccion;
 }
 
-/** Lo que se estaba viendo en el detalle desde donde se tocó el +. */
-function _elegidoEn(hoja) {
-  const id = hoja?.dataset.elegido;
-  if (!id) return null;
-  return hoja.id === 'modal-fijo' ? { lugar: 'fijos', elegido: { tipo: 'pago-fijo', id } } : { lugar: 'deudas', elegido: { tipo: 'abono', id } };
-}
+/** Las hojas que llevan la barra de abajo: su + es el de su sección, aunque se hayan abierto desde Inicio. */
+const _LUGAR_DE_LA_HOJA = { 'modal-fijo': 'fijos', 'modal-deuda': 'deudas' };
 
 /** Cada acción y con qué abre la pantalla; null la deja como siempre. */
 const PUERTAS = {
@@ -34,7 +30,8 @@ const PUERTAS = {
   'registrar-segun-seccion': (el) => {
     const hoja = el?.closest?.('.modal-overlay');
     if (hoja) cerrarModal(hoja);
-    return _elegidoEn(hoja) ?? (_lugar() === 'dash' ? { rapido: true } : { lugar: _lugar() });
+    const lugar = _LUGAR_DE_LA_HOJA[hoja?.id] ?? _lugar();
+    return lugar === 'dash' ? { rapido: true } : { lugar };
   },
   'gasto-elegir-forma': () => (_lugar() === 'gast' ? { lugar: 'gast' } : { tipo: 'gasto' }),
   // Deudas sigue con su propia hoja para contar.

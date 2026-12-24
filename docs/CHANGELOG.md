@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(anotar): MANO.5, el + solo registra · 2026-12-24
+
+[ADR 298](DECISIONS/298-el-mas-solo-registra.md), fichas [anotar](contexto/anotar.md) y [mano](contexto/mano.md). SW v1075.
+
+- Salen del + pagar, abonar, aportar y "Me pagaron": están en cada sección. Queda sacar del fondo, que no existe en otro lado.
+- Una factura en el + de Fijos deja su valor sin pagarla, también con varios servicios. "Pagué", el mensaje del banco y un comprobante sí la marcan.
+- Un papel leído en Deudas ya no llega con 12 cuotas supuestas.
+- En Deudas, el mensaje del banco por una compra con la tarjeta de crédito es un gasto, no un abono.
+- "Suscripción", "Arriendo" y "Almacén" ya no se parten en 320 y 360 px.
+
 ### fix(anotar): deber, pagar y comprar con la tarjeta de crédito, cada cosa donde va · 2026-12-24
 
 Cierra BUG-053 a 056 (el 056 se encontró probando); abre BUG-057 y 058. SW v1074. Ficha: [anotar](contexto/anotar.md).

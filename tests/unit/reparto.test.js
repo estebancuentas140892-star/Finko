@@ -166,6 +166,43 @@ describe('guardarla como un solo pago', () => {
   });
 });
 
+describe('en el + de Fijos solo deja los valores (ADR 298)', () => {
+  const valores = (r, a = HOY) => reparto.guardarReparto(r, { ...a, cuentas: S.cuentas }, () => 'foto', { soloValor: true });
+
+  it('cada fijo queda con lo que llegó, el que falta se crea, y nada se paga', () => {
+    const antes = como();
+    const { deshacer, titulo, detalle } = valores({ ...factura(), modo: 'repartir' }, { ...HOY, diaPago: 28 });
+    expect([S.gastos.length, saldo()]).toEqual([0, 342_500]);
+    expect(fijoPorId('luz')).toMatchObject({ monto: 92_400, activo: true });
+    expect(S.compromisos.at(-1)).toMatchObject({ descripcion: 'Gas', monto: 38_000, diaPago: 28 });
+    expect([titulo, detalle]).toEqual(['Guardaste el valor de la luz, el agua y el gas', 'Cuando los pagues, márcalos con un toque.']);
+    deshacer();
+    expect(como()).toBe(antes);
+  });
+
+  it('como uno solo, la luz y el agua quedan dentro de EPM sin pagar', () => {
+    const antes = como();
+    const { deshacer } = valores({ ...factura(), modo: 'uno' });
+    const epm = S.compromisos.at(-1);
+    expect(epm).toMatchObject({ descripcion: 'EPM', monto: 191_400 });
+    expect(fijoPorId('luz')).toMatchObject({ activo: false, dentroDe: epm.id });
+    expect([S.gastos.length, saldo()]).toEqual([0, 342_500]);
+    deshacer();
+    expect(como()).toBe(antes);
+  });
+
+  it('lo que es solo de esta vez no queda en Fijos: se anota al pagar', () => {
+    const r = factura();
+    valores(reparto.ponerDestino({ ...r, modo: 'repartir' }, r.partes[2].k, 'gasto'));
+    expect([S.gastos.length, S.compromisos.length]).toEqual([0, 2]);
+  });
+
+  it('guardar los valores no la da por guardada: después se puede pagar', () => {
+    valores({ ...factura(), modo: 'repartir' });
+    expect(cuentas(factura()).repetida).toBeNull();
+  });
+});
+
 describe('cuando solo se sabe el total', () => {
   const total = () => reparto.repartoDelTotal({ empresa: 'EPM', marca: 'epm', total: 191_400, fecha: '2026-12-21', cuales: ['luz', 'agu'] });
 

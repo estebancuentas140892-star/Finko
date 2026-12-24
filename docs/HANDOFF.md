@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-24. Última tarea cerrada: la tarjeta de crédito, cada cosa donde va (BUG-053 a 056). En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-24. Última tarea cerrada: el + solo registra (MANO.5). En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8562/8562 (2026-12-24) |
-| Tests E2E | 1.236/1.236 (2026-12-24, SW v1074). `nube`, `primer-uso`, `apunte` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 8569/8569 (2026-12-24) |
+| Tests E2E | 1.245/1.245 (2026-12-24, SW v1075). `nube`, `primer-uso`, `apunte` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**El + solo registra - 2026-12-24**
+Pagar, abonar y aportar quedan en cada sección; una factura deja su valor sin pagarla ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). SW v1075.
 
 **Deber, pagar y comprar con la tarjeta - 2026-12-24**
 Lo dicho y el mensaje del banco van donde es (BUG-053 a 056). SW v1074.
@@ -40,9 +43,6 @@ En Principiante, solo a quien ya la usa ([ADR 230](DECISIONS/230-niveles-de-expe
 
 **Pagar la tarjeta de crédito baja la deuda - 2026-12-24**
 Y comprar con ella la sube, dicho o escrito (BUG-042). SW v1071.
-
-**Cuánto puede subir el arriendo - 2026-12-24**
-En "Por resolver" y la ficha del fijo, con el IPC del año a mano ([ADR 297](DECISIONS/297-el-tope-del-arriendo-con-el-ipc.md)). SW v1070.
 
 ---
 

@@ -62,9 +62,8 @@ let _pago = null;
 let _elegido = {};
 let _foto = '';
 
-/** Pone una hoja y, si no estaba abierta, la abre. `elegido`: el fijo que se ve, para el + de la barra (ADR 293). */
-function _mostrar(titulo, cuerpo, pie = '', elegido = '') {
-  _overlay().dataset.elegido = elegido;
+/** Pone una hoja y, si no estaba abierta, la abre. */
+function _mostrar(titulo, cuerpo, pie = '') {
   _el('fijo-hoja-titulo').textContent = titulo;
   _el('fijo-hoja-cuerpo').innerHTML = cuerpo;
   _el('fijo-hoja-pie').innerHTML = pie;
@@ -270,7 +269,7 @@ export function abrirFijo(id, { mes = hoy().slice(0, 7), pagoId = '' } = {}) {
   _mostrar(c.cuotasTotal ? 'Tu compra' : 'Tu pago', vista.htmlFijo({
     c, s, valor, cerca: s.pago ? s.pago.enMoneda?.cobroEstimado : s.estimado || enMoneda?.estimado, debajo: enMoneda ? anotar.htmlEnMoneda(enMoneda, null, nivelActual()) : '', oculto: _oculto(), hoyISO: hoy(), momento: _momento(), cuenta, hayCuentas: activas(S.cuentas ?? []).length > 0, basico: nivelActual() === 'principiante',
     proximo: s.vuelve ?? s.fecha ?? proximoDespuesDe(c, S.gastos ?? [], hoy(), hoy()), corregible: Boolean(s.pago) || !extranjero,
-  }) + _aparte(c, s), _pie(c, s), id);
+  }) + _aparte(c, s), _pie(c, s));
 }
 
 /** Vuelve a pintar el detalle después de un cambio y deja el foco donde estaba. */

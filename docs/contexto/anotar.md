@@ -8,14 +8,14 @@
 
 - **Objetivo**       : contar algo como salga, ver qué entendió Finko, corregir lo que esté mal y guardar.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px). El computador conserva su hoja de tejas.
-- **Verificado contra**: BUG-042 (2026-12-24, SW v1071).
+- **Verificado contra**: MANO.5 (2026-12-24, SW v1075).
 
 **Dónde vive**
 
 | Pieza | Archivo | Nota |
 |---|---|---|
 | La puerta | `modules/ui/anotar-puerta.js` | envuelve las acciones que abrían la hoja anterior; en el teléfono carga `anotar.js` a demanda. En Inicio abre "Apunte rápido" ([`mano.md`](mano.md)) |
-| Lo de cada sección | `modules/ui/anotar-seccion.js` | puro: `SECCIONES` (pregunta, formas y caminos de Día a día, Fijos, Deudas y Límites) y "Esto parece ..." ([ADR 293](../DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)) |
+| Lo de cada sección | `modules/ui/anotar-seccion.js` | puro: `SECCIONES` (pregunta y formas de Día a día, Fijos, Deudas y Límites), `desdeElLugar()` lee la frase según dónde se dijo y "Esto parece ..." ([ADR 293](../DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)). Solo registra ([298](../DECISIONS/298-el-mas-solo-registra.md)) |
 | El + dentro de un detalle | `modules/ui/barra-en-hoja.js` | copia de la barra mientras `#modal-fijo` o `#modal-deuda` están abiertos |
 | Leer con lo de la persona | `modules/ui/lo-dicho.js` | `leerFrase()`, `noSeEntendio()` y por qué falló la voz; la comparte "Apunte rápido" |
 | La pantalla | `modules/ui/anotar.js` | estado `_e` (texto, tipo elegido, correcciones, archivo leído), `_pantalla*` decide qué se ve y `_guardar*` guarda |
@@ -35,6 +35,7 @@
 
 - En el teléfono ninguna sección lleva su propia caja de voz o foto: el botón central pregunta lo de la sección o, si no tiene lo suyo, lo sugiere ([ADR 293](../DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md), [282](../DECISIONS/282-registrar-es-la-puerta-para-contar.md) y [288](../DECISIONS/288-un-solo-formulario-desde-el-mas.md)).
 - Guardar pasa siempre por la función del dominio (`anotarGastos`, `anotarIngreso`, `anotarPagoPersonal`, `anotarDelExtracto`): devuelven `deshacer`.
+- `soloValor` en un pago fijo: en el + de Fijos nadie dijo que lo pagó, así que se guarda cuánto llegó (`_soloElValor()` en `anotar-fijo.js`; con varios servicios, `guardarReparto(..., { soloValor })`). Lo apagan "pagué", el mensaje del banco y un comprobante ([298](../DECISIONS/298-el-mas-solo-registra.md) D3).
 - Lo corregido a mano se guarda aparte de lo leído: seguir escribiendo no borra una corrección.
 - `bancoNuevo` en un gasto solo avisa; en un ingreso crea la cuenta al guardar.
 
@@ -49,6 +50,6 @@
 - `_pintar()` reemplaza el HTML. Repintar en un `change` se come el toque que sacó a la persona del campo: por eso el valor espera `ESPERA_TOQUE`.
 - En iPhone la voz puede fallar con la app instalada: queda escribir, y el micrófono del teclado.
 
-**Cambios pendientes**: un ingreso y una compra a cuotas en otra moneda (hoy piden los pesos); repartir una factura en varias categorías; probar voz y cámara en un iPhone y un Android reales.
+**Cambios pendientes**: un ingreso y una compra a cuotas en otra moneda (hoy piden los pesos); repartir una factura en varias categorías; llenar las cuotas de una deuda desde su papel; probar voz y cámara en un iPhone y un Android reales.
 
-**Cambios realizados**: 2026-12-22 REG.2: la pantalla (detalle en CHANGELOG). 2026-12-22 FIJ.3: "¿Lo pagas cada mes?". 2026-12-22 MON.3: otra moneda. 2026-12-23 MANO.1: "Llenar a mano" en lugar de las tejas. 2026-12-23 MK.7: nombres cortos. 2026-12-23 MANO.3: el + pregunta lo de la sección. 2026-12-24 BUG-042: pagar la tarjeta es un abono. 2026-12-24 BUG-053 a 056: deberla, su mensaje y la cuenta del mismo banco.
+**Cambios realizados**: 2026-12-22 REG.2: la pantalla (detalle en CHANGELOG). 2026-12-22 FIJ.3: "¿Lo pagas cada mes?". 2026-12-22 MON.3: otra moneda. 2026-12-23 MANO.1: "Llenar a mano" en lugar de las tejas. 2026-12-23 MK.7: nombres cortos. 2026-12-23 MANO.3: el + pregunta lo de la sección. 2026-12-24 BUG-042: pagar la tarjeta es un abono. 2026-12-24 BUG-053 a 056: deberla, su mensaje y la cuenta del mismo banco. 2026-12-24 MANO.5: el + solo registra.

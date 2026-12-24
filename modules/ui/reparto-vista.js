@@ -40,17 +40,18 @@ function _como(p, c, siempre) {
   if (p.destino === 'gasto') return 'Solo esta vez, en Día a día';
   if (p.destino === 'nuevo') return 'Pago fijo nuevo';
   if (!(p.monto > 0)) return siempre ? `Cerca de ${f(siempre)}` : 'Toca si lo pagaste';
-  return p.monto === siempre ? 'Lo de siempre' : `Queda ${_fem(p.nombre) ? 'pagada' : 'pagado'}`;
+  return p.monto === siempre ? 'Lo de siempre' : _queda(p);
 }
+const _queda = p => `Queda ${_fem(p.nombre) ? 'pagada' : 'pagado'}`;
 
 const _editar = p => `<button type="button" class="rep-valor" data-action="reparto-hoja" data-hoja="valor" data-k="${p.k}" aria-haspopup="dialog" aria-label="${esc(`${p.nombre}, ${f(p.monto)}. Cambiar`)}"><b>${esc(f(p.monto))}</b>${icon('edit')}</button>`;
 
 /** Un servicio de la factura. El que no está en Fijos pregunta si se crea. */
-function _deLaFactura(p, c, siempre) {
+function _deLaFactura(p, c, siempre, soloValor) {
   const elegir = (destino, texto) => `<button type="button" class="ini-boton" data-action="reparto-destino" data-k="${p.k}" data-destino="${destino}" aria-pressed="${p.destino === destino}">${texto}</button>`;
   return `
       <li class="rep-parte">${_servicio(p.nombre)}
-        <span class="rep-parte__textos"><b>${esc(p.nombre)}</b><span>${p.destino === 'fijo' ? esc(_como(p, c, siempre).replace('Lo de siempre', `Queda ${_fem(p.nombre) ? 'pagada' : 'pagado'}`)) : 'No está en Fijos'}</span></span>${_editar(p)}
+        <span class="rep-parte__textos"><b>${esc(p.nombre)}</b><span>${p.destino !== 'fijo' ? 'No está en Fijos' : soloValor ? 'Queda su valor' : esc(_como(p, c, siempre).replace('Lo de siempre', _queda(p)))}</span></span>${_editar(p)}
         ${p.destino === 'fijo' ? '' : `<span class="rep-parte__elegir" role="group" aria-label="${esc(p.nombre)}">${elegir('nuevo', 'Crear pago fijo')}${elegir('gasto', 'Solo esta vez')}</span>`}
       </li>`;
 }
@@ -83,53 +84,68 @@ const _tarjeta = (rotulo, cuerpo) => `
 const _modo = (modo, titulo, texto) => `
     <li><button type="button" class="ano-cual rep-otro" data-action="reparto-modo" data-modo="${modo}"><span class="ano-cual__textos"><b>${titulo}</b><span>${esc(texto)}</span></span>${icon('chevron-right')}</button></li>`;
 
-function _comoQuedarian(r) {
+function _comoQuedarian(r, soloValor) {
   const [hay, nuevos] = [r.partes.filter(p => p.destino === 'fijo'), r.partes.filter(p => p.destino !== 'fijo')];
   return [
-    hay.length ? `${mayuscula(conArticulos(hay))} ${hay.length > 1 ? 'quedan' : 'queda'} ${hay.every(p => _fem(p.nombre)) ? 'pagada' : 'pagado'}${hay.length > 1 ? 's' : ''}.` : '',
+    hay.length && soloValor ? `${mayuscula(conArticulos(hay))} ${hay.length > 1 ? 'quedan' : 'queda'} con su valor.` : hay.length ? `${mayuscula(conArticulos(hay))} ${hay.length > 1 ? 'quedan' : 'queda'} ${hay.every(p => _fem(p.nombre)) ? 'pagada' : 'pagado'}${hay.length > 1 ? 's' : ''}.` : '',
     nuevos.length ? `${mayuscula(conArticulos(nuevos))} ${nuevos.length > 1 ? 'los' : 'lo'} puedes crear.` : '',
   ].filter(Boolean).join(' ');
 }
 
 /** "¿Cómo la guardas?": se pregunta una sola vez por empresa. */
-function _elegir(r) {
+function _elegir(r, soloValor) {
   const rotulo = `Trae ${r.partes.length} ${r.partes.some(p => p.nombre === 'Otros cobros') ? 'cobros' : 'servicios'}`;
   return `${_tarjeta(rotulo, `${_cabeza(rotulo)}${_total('Total de la factura', r.total, r, 0)}${htmlServicios(r.partes)}`)}
   <section><h3 class="ano-titulo">¿Cómo la guardas?</h3>
   <ul class="ano-lista" role="list" data-parte="fijos">
-    ${_modo('repartir', 'Repartirla entre mis pagos', _comoQuedarian(r))}
+    ${_modo('repartir', 'Repartirla entre mis pagos', _comoQuedarian(r, soloValor))}
     ${_modo('uno', 'Guardarla como un solo pago', `Queda como ${r.empresa}, con todo adentro.`)}
   </ul></section>
   ${r.marca ? htmlLineas('', [{ icono: 'info', html: `Finko lo recuerda para tu próxima factura de ${esc(r.empresa)}.` }]) : ''}`;
 }
 
-function _repartir(r, a, d, c, siempre) {
+function _repartir(r, a, d, c, siempre, soloValor) {
   const partes = conMonto(r);
   const rotulo = !r.deFactura ? '¿A cuáles corresponde?' : c.falta > 0 ? 'Repartida entre tus pagos' : `Repartida en ${partes.length} pagos${r.recordado ? ', como la vez pasada' : ''}`;
   const cambiar = r.deFactura ? _enlaceDeCabeza('Cambiar', '', 'Cambiar cómo se guarda') : _enlaceDeCabeza('Un solo pago', 'uno', 'Guardarlo como un solo pago');
   const fila = r.deFactura ? _deLaFactura : _paraMarcar;
   return `${_tarjeta(rotulo, `${_cabeza(rotulo, cambiar)}
     ${_total(c.falta > 0 ? 'Falta repartir' : r.deFactura ? 'Total de la factura' : 'Todo repartido', c.falta > 0 ? c.falta : r.total, r, c.falta)}
-    <ul class="rep-partes" role="list">${r.partes.map(p => fila(p, c, siempre(p.fijoId))).join('')}${c.falta > 0 ? _otroPago(c.falta) : ''}</ul>
-    ${c.listo ? _fichas(a, d, c) : ''}`)}
+    <ul class="rep-partes" role="list">${r.partes.map(p => fila(p, c, siempre(p.fijoId), soloValor)).join('')}${c.falta > 0 ? _otroPago(c.falta) : ''}</ul>
+    ${c.listo && !soloValor ? _fichas(a, d, c) : ''}`)}
   ${!r.deFactura && !d.adjunto && c.falta > 0 ? `
   <button type="button" class="ano-factura" data-action="anotar-hoja" data-hoja="archivo" data-parte="fijos" aria-haspopup="dialog"><span class="ano-factura__icono" aria-hidden="true">${icon('camara')}</span><span class="ano-factura__textos"><b>Leer la factura</b><span>Así Finko pone cada valor</span></span>${icon('chevron-right')}</button>` : ''}`;
 }
 
-function _uno(r, a, d, c) {
+function _uno(r, a, d, c, soloValor) {
   const cambiar = r.deFactura ? _enlaceDeCabeza('Cambiar', '', 'Cambiar cómo se guarda') : _enlaceDeCabeza('Repartirlo', 'repartir', 'Repartirlo entre tus pagos');
   return _tarjeta('Un solo pago', `${_cabeza(`Un solo pago${r.recordado ? ', como la vez pasada' : ''}`, cambiar)}
     ${_total(`${r.empresa} de ${mesDe(a.fecha)}`, r.total, r.deFactura ? r : { ...r, partes: [] }, 0)}
     ${r.deFactura ? htmlServicios(r.partes) : ''}
-    ${_fichas(a, d, c)}`);
+    ${soloValor ? '' : _fichas(a, d, c)}`);
 }
+
+const _aFijos = r => conMonto(r).filter(p => p.destino !== 'gasto');
+
+/** En el + de Fijos la factura deja sus valores: se paga después, desde cada uno (ADR 298). */
+function _siSeGuardanLosValores(r, adentro) {
+  const sueltos = r.modo === 'uno' ? [] : conMonto(r).filter(p => p.destino === 'gasto');
+  const varios = r.modo !== 'uno' && _aFijos(r).length > 1;
+  return htmlLineas(varios ? 'Si los guardas' : 'Si lo guardas', [
+    ...(r.modo === 'uno' && adentro.length ? [_pasanAdentro(r, adentro)] : []),
+    { icono: 'recurring', html: varios ? 'Quedan sus valores en Fijos, sin pagar. Cuando los pagues, los marcas ahí.' : 'Queda su valor en Fijos, sin pagar. Cuando lo pagues, lo marcas ahí.' },
+    ...(sueltos.length ? [{ icono: 'info', html: `${esc(mayuscula(conArticulos(sueltos)))} no ${sueltos.length > 1 || sueltos[0].nombre === 'Otros cobros' ? 'quedan' : 'queda'} todavía: se ${sueltos.length > 1 || sueltos[0].nombre === 'Otros cobros' ? 'anotan' : 'anota'} al pagar.` }] : []),
+  ]);
+}
+
+const _pasanAdentro = (r, adentro) => ({ icono: 'info', html: `${esc(mayuscula(lista(adentro.map(conArticulo))))} ${adentro.length > 1 ? 'pasan' : 'pasa'} a estar dentro de ${esc(r.empresa)}. Así no se ${adentro.length > 1 ? 'suman' : 'suma'} dos veces.` });
 
 function _siSeGuarda(r, d, c, adentro) {
   const fijos = conMonto(r).filter(p => p.destino !== 'gasto');
   const sueltos = conMonto(r).filter(p => p.destino === 'gasto');
   const lineas = [];
   if (r.modo === 'uno') {
-    if (adentro.length) lineas.push({ icono: 'info', html: `${esc(mayuscula(lista(adentro.map(conArticulo))))} ${adentro.length > 1 ? 'pasan' : 'pasa'} a estar dentro de ${esc(r.empresa)}. Así no se ${adentro.length > 1 ? 'suman' : 'suma'} dos veces.` });
+    if (adentro.length) lineas.push(_pasanAdentro(r, adentro));
     else lineas.push({ icono: 'recurring', html: 'Queda en Fijos. No se suma en Día a día.' });
   } else {
     if (d.adjunto && fijos.length > 1) lineas.push({ icono: 'camara', html: `La foto se guarda una vez y se ve en los ${fijos.length} pagos.` });
@@ -157,8 +173,9 @@ function _nota(r, d, c) {
   return con('cuentas', `De ${nombre} salen <b>${esc(f(c.sale))}</b> más. Lo demás ya lo habías anotado.${queda}`);
 }
 
-function _pie(r, d, c) {
+function _pie(r, d, c, soloValor) {
   const n = conMonto(r).length;
+  if (soloValor && c.listo) return [{ texto: r.modo !== 'uno' && _aFijos(r).length > 1 ? 'Guardar los valores' : 'Guardar el valor', accion: 'reparto-guardar-valores' }];
   const texto = r.modo === 'uno' || n === 1 ? 'Guardar pago' : n ? `Guardar los ${n} pagos` : 'Guardar';
   const nota = { html: _nota(r, d, c) };
   if (c.listo && c.corto > 0) return [nota, { texto: 'Elegir con qué pagaste', accion: 'anotar-hoja', datos: { hoja: 'cuenta' } }];
@@ -182,10 +199,12 @@ export function pantallaDelReparto(r, a, d, c, { siempre, adentro, traia }) {
       pie: [r.deFactura ? { texto: 'Leer otra', accion: 'anotar-hoja', datos: { hoja: 'archivo' }, principal: false } : { texto: 'Escribir otro', accion: 'anotar-escribir', principal: false }, { texto: 'Volver sin guardar', accion: 'anotar-cerrar' }],
     };
   }
-  if (!r.modo) return { titulo, decir: `La factura trae ${conArticulos(r.partes)}. ¿Cómo la guardas?`, cuerpo: _elegir(r), pie: [] };
-  const cuerpo = r.modo === 'uno' ? _uno(r, a, d, c) : _repartir(r, a, d, c, siempre);
+  // Sigue siendo un pago si algo de esa factura ya se pagó (reemplaza lo anotado) o si nada va a Fijos.
+  const soloValor = Boolean(a.soloValor) && r.deFactura && !c.reemplaza.size && (r.modo !== 'repartir' || _aFijos(r).length > 0);
+  if (!r.modo) return { titulo, decir: `La factura trae ${conArticulos(r.partes)}. ¿Cómo la guardas?`, cuerpo: _elegir(r, soloValor), pie: [] };
+  const cuerpo = r.modo === 'uno' ? _uno(r, a, d, c, soloValor) : _repartir(r, a, d, c, siempre, soloValor);
   return {
-    titulo, cuerpo: cuerpo + (c.listo ? _siSeGuarda(r, d, c, adentro) : ''), pie: _pie(r, d, c),
+    titulo, cuerpo: cuerpo + (!c.listo ? '' : soloValor ? _siSeGuardanLosValores(r, adentro) : _siSeGuarda(r, d, c, adentro)), pie: _pie(r, d, c, soloValor),
     decir: c.falta > 0 && r.modo === 'repartir' ? `Falta repartir ${f(c.falta)}.` : `${r.empresa}, ${f(r.total)}.`,
   };
 }

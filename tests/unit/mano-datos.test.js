@@ -77,7 +77,6 @@ describe('comoQueda() y detalle()', () => {
     ['fondo-sacar', {}, 'En tu fondo quedan $200.000.'],
     ['metas', { monto: 600000, hasta: '2027-06-30' }, 'Guarda $100.000 al mes y en junio de 2027 la tienes.'],
     ['apartados', {}, '¿Para cuándo es?'],
-    ['metas-aporte', { id: 'v' }, 'Llevas $300.000 de $1.000.000. Te faltan $700.000.'],
     ['inversion', {}, 'En Bancolombia te quedan $900.000.'],
     ['presto', { nombre: 'Luis' }, 'Luis te debe $100.000.'],
     ['me-pagaron', { id: 'p' }, 'Luis queda a paz y salvo.'],
