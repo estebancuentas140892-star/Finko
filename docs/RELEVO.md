@@ -54,7 +54,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 - **Rama:** `claude/project-thread-vixolq`, PR 132 en borrador, cuenta de Esteban, última subida el 2026-12-24 a las 9:20 a. m. Usa el ADR 300. La app no cambia.
 - **Qué es:** que toda sesión llegue sabiendo qué se busca, para qué sirve cada sección, qué está aprobado y qué se descartó.
 - **Ya funciona:** [OBJETIVO](OBJETIVO.md), la carga automática, [`capturas/`](capturas/README.md) y guardar avances (`FK_AVANCE=1`).
-- **Siguiente paso:** unirlo a `main` después de los PR 127 y 131, que cambian DISENO, METODO y este archivo.
+- **Siguiente paso:** unirlo a `main` con "Squash and merge". Los PR 122, 127, 131 y 133 cambian este archivo: el que se una después trae `main` y conserva los dos bloques.
 - **Decisión que se espera:** que el usuario lo apruebe.
 
 ---
