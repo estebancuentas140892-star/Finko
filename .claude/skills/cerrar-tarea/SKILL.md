@@ -47,9 +47,9 @@ Formato, tipos y reglas del mensaje: `CONTRIBUTING.md` sección "Commits". Acá 
 
 ---
 
-## 3. Capturas para Claude Design
+## 3. Capturas de lo aprobado
 
-Si la tarea cambió algo visible (área Design o Ambos): `pnpm capturas` tras el commit, para que su `LEEME.md` cite ese hash. Rehace `../Capturas de la app`, la referencia de Claude Design. **No es compuerta:** el reporte dice si corrió o falló, y el cierre sigue. Desde un worktree, pasar como argumento la carpeta junto al clon.
+Si cambió una pantalla aprobada: `pnpm capturas` (rehace `docs/capturas/`), mirarlas y subirlas en el mismo PR. Si una sección estrena su diseño, pasa a `APROBADAS` en `scripts/capturas.mjs` y cambia de lista en `docs/OBJETIVO.md` sección 5.
 
 ---
 
@@ -81,8 +81,9 @@ Antes de cerrar, verificar que ningún archivo vivo superó su techo. Superarlo 
 |---|---|
 | `CLAUDE.md` | 12 |
 | `docs/HANDOFF.md` | 6 |
-| `docs/RELEVO.md`, `docs/DISENO.md` | 9 |
-| `docs/METODO.md` | 6 |
+| `docs/OBJETIVO.md` | 9 |
+| `docs/RELEVO.md`, `docs/DISENO.md` | 10 |
+| `docs/METODO.md` | 8 |
 | `docs/BOARD.md` | 40 |
 | `docs/BUGS.md` | 9 |
 | `docs/CHANGELOG.md` (mes corriente) | 60 (fusible: forzar rotacion, no se sube aunque el mes lo supere) |
@@ -97,7 +98,7 @@ Antes de cerrar, verificar que ningún archivo vivo superó su techo. Superarlo 
 | mes cerrado de `docs/changelog/` | 200 |
 
 ```bash
-for f in CLAUDE.md docs/HANDOFF.md docs/RELEVO.md docs/METODO.md docs/DISENO.md docs/BOARD.md docs/BUGS.md docs/CHANGELOG.md docs/ARCHITECTURE.md docs/CONTRIBUTING.md docs/DESIGN_SYSTEM.md docs/SECURITY.md; do printf '%6s KB  %s\n' "$(( ($(wc -c < "$f") + 1023) / 1024 ))" "$f"; done
+for f in CLAUDE.md docs/OBJETIVO.md docs/HANDOFF.md docs/RELEVO.md docs/METODO.md docs/DISENO.md docs/BOARD.md docs/BUGS.md docs/CHANGELOG.md docs/ARCHITECTURE.md docs/CONTRIBUTING.md docs/DESIGN_SYSTEM.md docs/SECURITY.md; do printf '%6s KB  %s\n' "$(( ($(wc -c < "$f") + 1023) / 1024 ))" "$f"; done
 ```
 
 **Vigencia:** todo documento que se toque actualiza su sello `Revisado: YYYY-MM-DD`. Los que pasen de 90 días sin cambios se verifican contra el código antes de citarlos como fuente de verdad:

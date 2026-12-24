@@ -81,7 +81,7 @@ pnpm run hooks:on     # activa la revisión automática antes de cada commit
 |---|---|
 | `pnpm run serve` | Arranca el servidor local en http://localhost:8080 |
 | `pnpm run publicado` | Sirve la app tal como la recibe el teléfono: la versión armada en `dist/` ([ADR 294](docs/DECISIONS/294-los-archivos-se-juntan-al-publicar.md)) |
-| `pnpm capturas` | Toma capturas del teléfono (modo claro y oscuro) en `../Capturas de la app`. Para otra carpeta: `pnpm capturas <ruta>` |
+| `pnpm capturas` | Rehace las capturas de lo aprobado en [`docs/capturas/`](docs/capturas/README.md). Con una carpeta, `pnpm capturas <ruta>`, saca todas las secciones en claro y oscuro para adjuntarlas a Claude Design |
 
 ---
 

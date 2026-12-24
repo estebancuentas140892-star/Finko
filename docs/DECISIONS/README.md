@@ -298,3 +298,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 297 | [Finko dice cuánto puede subir el arriendo](297-el-tope-del-arriendo-con-el-ipc.md) | Vigente (suma una fila al 284 y una ficha al 277; respeta el 225 D5) |
 | 298 | [En el teléfono, el + solo registra: lo que ya existe se paga en su sección](298-el-mas-solo-registra.md) | Vigente (supera el 293 D2 y D4 y el 288 D4, salvo el fondo; extiende el 289 D4) |
 | 299 | [Finko guarda el total de cada fin de mes](299-el-total-de-cada-fin-de-mes.md) | Vigente (adelanta los datos del 230 D11, sin bump de schema) |
+| 300 | [El contexto se carga solo, y el avance a medias también se guarda](300-el-contexto-se-carga-solo.md) | Vigente |

@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### docs: qué buscamos, cargado solo en cada sesión · 2026-12-24
+
+[ADR 300](DECISIONS/300-el-contexto-se-carga-solo.md). La app no cambia.
+
+- `CLAUDE.md` importa OBJETIVO (nuevo), METODO, RELEVO y DISENO.
+- `docs/capturas/` tiene lo aprobado. `pnpm capturas` se reescribió: la mitad de sus pantallas ya no existía.
+- `FK_AVANCE=1` sube un `wip` sin E2E; el commit que lo cierra la pide.
+
 ### fix(anotar): Nu y Nubank son el mismo banco · 2026-12-24
 
 Cierra BUG-058; abre BUG-059 y 060. SW v1076. Ficha: [anotar](contexto/anotar.md).

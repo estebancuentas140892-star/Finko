@@ -86,6 +86,7 @@ Una regla vive en **un solo lugar**. Los demás la enlazan.
 | La regla es sobre... | Va en |
 |---|---|
 | lo que nunca se puede romper | [CLAUDE.md](../CLAUDE.md) |
+| qué se busca, para qué sirve una sección o qué se descartó | [OBJETIVO](OBJETIVO.md) |
 | cómo trabajamos | esta página |
 | cómo se ve, habla o se comporta Finko | [DISENO](DISENO.md) |
 | una sola sección | su ficha en [`contexto/`](contexto/README.md) |

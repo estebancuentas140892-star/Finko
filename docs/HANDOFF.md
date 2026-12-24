@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-24. Última tarea cerrada: Nu y Nubank son el mismo banco (BUG-058). En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-24. Última tarea cerrada: el contexto se carga solo (ADR 300). En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -29,6 +29,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**El contexto se carga solo - 2026-12-24**
+Qué buscamos, capturas de lo aprobado y avances guardados ([ADR 300](DECISIONS/300-el-contexto-se-carga-solo.md)). La app no cambia.
+
 **Nu y Nubank son el mismo banco - 2026-12-24**
 Pagar, deber y comprar con "la Nu" encuentran su tarjeta (BUG-058). SW v1076.
 
@@ -40,9 +43,6 @@ Lo dicho y el mensaje del banco van donde es (BUG-053 a 056). SW v1074.
 
 **El total de cada fin de mes - 2026-12-24**
 Se guarda sin mostrarse, para la gráfica de Avanzado ([ADR 299](DECISIONS/299-el-total-de-cada-fin-de-mes.md)). SW v1073.
-
-**Pagar en otra moneda, desde Intermedio - 2026-12-24**
-En Principiante, solo a quien ya la usa ([ADR 230](DECISIONS/230-niveles-de-experiencia.md) D17). SW v1072.
 
 ---
 

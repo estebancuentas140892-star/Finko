@@ -2,7 +2,7 @@
 
 > Este archivo responde **una sola pregunta: cómo se ve, habla y se comporta Finko hoy.** Lo leen las dos cuentas antes de tocar una pantalla o de pedirle algo a Claude Design.
 > Rige el **teléfono**. El computador sigue con [DESIGN_SYSTEM](DESIGN_SYSTEM.md) hasta que se diseñe.
-> NO contiene: los valores exactos (`styles/tokens.css` y `styles/themes.css`), las piezas y las reglas con número (R10 en adelante) ([DESIGN_SYSTEM](DESIGN_SYSTEM.md)), dónde vive cada pantalla ([`contexto/`](contexto/README.md)) ni el porqué ([DECISIONS](DECISIONS/README.md)). Techo: 9 KB.
+> NO contiene: para qué sirve cada sección y qué ya se descartó ([OBJETIVO](OBJETIVO.md)), los valores exactos (`styles/tokens.css` y `styles/themes.css`), las piezas y las reglas con número (R10 en adelante) ([DESIGN_SYSTEM](DESIGN_SYSTEM.md)), dónde vive cada pantalla ([`contexto/`](contexto/README.md)) ni el porqué ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
 > Revisado: 2026-12-24. Comparado con la página "Contexto" del lienzo: 2026-12-23.
 
 ---
@@ -24,6 +24,8 @@
 4. Si se contradicen y no está claro cuál vale, decide el usuario. Nunca se elige en silencio.
 
 El lienzo vigente es ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp). Si una tarjeta cita otro (como GAS.15), se confirma con el usuario antes de empezarla.
+
+**Así se ve hoy lo aprobado:** [`capturas/`](capturas/README.md). Se miran antes de dibujar o programar una pantalla, y lo nuevo usa las mismas piezas. **Ninguna sesión inventa su propio estilo:** si algo no tiene diseño, se pide uno (sección 7).
 
 ---
 
@@ -73,7 +75,7 @@ Regla del usuario (2026-12-24, [ADR 298](DECISIONS/298-el-mas-solo-registra.md))
 - **Lo que informa lleva la forma del logo; lo que se toca es redondo.** Un solo botón lleno por pantalla.
 - **Pocas cajas y cifras grandes.** Las fichas llenan el renglón, sin huecos.
 - **Logos de empresas y bancos** ([ADR 281](DECISIONS/281-el-logo-de-la-empresa.md)); sin logo oficial, las iniciales sobre su color.
-- **Tino:** máximo uno por pantalla y con sus dibujos originales. Los crea el usuario; Claude no los redibuja.
+- **Tino:** máximo uno por pantalla, cercano, con algo de humor y haciendo algo que tenga que ver con el lugar. Va sin fondo y con la forma del espacio: vertical (2 a 3) al lado de un texto, horizontal (3 a 2) solo o arriba, franja (2 a 1) a lo ancho. **Lo dibuja el usuario:** Claude deja el espacio marcado y le describe la idea; nunca lo crea ni lo redibuja.
 - **No va:** vidrio borroso, brillos, videos, animaciones que no paran, rachas, puntos ni lecciones.
 
 ---
@@ -83,6 +85,9 @@ Regla del usuario (2026-12-24, [ADR 298](DECISIONS/298-el-mas-solo-registra.md))
 - De tú, corto y amable. "Dinero", no "plata". Una palabra técnica se explica en una línea.
 - Pesos así: $1.350.000. Lo que se cobra en dólares también se dice en pesos.
 - Letra de 16 px en lo que se lee y de 13 a 15 en los apoyos. Lo que se toca mide al menos 44 px, con 8 de separación.
+- **Un texto va de corrido:** "Win+ Fútbol", no "Win+" arriba y "Fútbol" abajo. Solo baja de renglón cuando ya no cabe.
+- **El espacio se aprovecha,** sin huecos grandes y sin achicar la letra ni lo que se toca.
+- **Los ejemplos cambian.** Cada campo donde se escribe o se habla tiene varios, propios de esa sección, y muestra uno distinto cada vez que se abre.
 - Ninguna palabra se parte y ninguna cifra se corta. Un texto baja de renglón antes que achicarse ([`contexto/telefonos.md`](contexto/telefonos.md)).
 - Contraste de 4,5 a 1 en textos y de 3 a 1 en gráficas. El color nunca es la única señal.
 - **Se revisa siempre** en 320, 360, 393 y 430 px, con la letra al 130 %, en claro y en oscuro, con textos largos, cortos y enlaces.

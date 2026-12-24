@@ -14,5 +14,5 @@
 - Objetivo   : que el + pida el cupo de una tarjeta, los datos para pagar una deuda, un ingreso que se repite o que todavía no llega y los meses del fondo; al cubrir cada uno, sale su botón ([ADR 289](../DECISIONS/289-la-seccion-no-repite-el-mas.md) D3)
 - Secciones  : Deudas, Límites, Mis cuentas, Fondo
 - Archivos   : `modules/ui/mano*.js`
-- Depende de : el dibujo de esos datos
+- Depende de : nada. El dibujo ya está en el lienzo (Registrar, "Llenar a mano")
 - Modelo     : ver la skill `elegir-modelo`
