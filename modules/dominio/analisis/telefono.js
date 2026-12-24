@@ -323,10 +323,12 @@ function _htmlTuSituacion({ resumen, lecturas, anio, fechaHoy, criterios }) {
   // El que todavía no se puede medir lo dice, sin inventar un número (ADR 303).
   const factores = FACTORES_TELEFONO.map((x) => {
     const n = score.factors[x.key];
+    const cifra = n === null ? '' : `<span class="ana-factor__valor">${n}<span class="sr-only"> de 100</span></span>`;
+    const barra = n === null ? '' : `
+              <span class="ana-barra ana-factor__barra" aria-hidden="true"><span style="width:${n}%"></span></span>`;
     return `
             <li class="ana-factor${x.key === bajo ? ' ana-factor--bajo' : ''}">
-              <span class="ana-factor__linea"><span class="ana-factor__nombre">${x.label}</span><span class="ana-factor__valor">${n === null ? 'Aún no' : `${n}<span class="sr-only"> de 100</span>`}</span></span>
-              <span class="ana-barra ana-factor__barra" aria-hidden="true"><span style="width:${n ?? 0}%"></span></span>
+              <span class="ana-factor__linea"><span class="ana-factor__nombre">${x.label}</span>${cifra}</span>${barra}
               <span class="ana-factor__desc">${n === null ? loQueFaltaMedir(x.key, resumen.mesesCompletos) : x.desc}</span>
             </li>`;
   }).join('');

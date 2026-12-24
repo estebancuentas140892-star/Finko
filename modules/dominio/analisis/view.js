@@ -807,7 +807,7 @@ function _renderScoreSalud(resumen) {
       <div class="score-hero__factor-head">
         ${icon(m.icono, 'icon score-hero__factor-icon')}
         <span class="score-hero__factor-label">${m.label}</span>
-        <span class="score-hero__factor-valor">${n ?? 'Aún no'}</span>
+        ${n === null ? '' : `<span class="score-hero__factor-valor">${n}</span>`}
       </div>
       ${medida}
     </div>`;

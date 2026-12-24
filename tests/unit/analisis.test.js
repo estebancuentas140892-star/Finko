@@ -2316,7 +2316,7 @@ describe('renderAnalisis() - ANL.2a score de salud como héroe', () => {
     renderAnalisis();
 
     const de = (i) => document.querySelectorAll('.score-hero__factor')[i];
-    expect([...document.querySelectorAll('.score-hero__factor-valor')].map(v => v.textContent)).toEqual(['100', 'Aún no', 'Aún no', '0']);
+    expect([...document.querySelectorAll('.score-hero__factor-valor')].map(v => v.textContent)).toEqual(['100', '0']);
     expect(de(1).textContent).toContain('Falta un mes completo de gastos anotados');
     expect(de(2).textContent).toContain('Faltan dos meses completos de gastos anotados');
     expect(de(1).querySelector('[role="progressbar"]')).toBeNull();

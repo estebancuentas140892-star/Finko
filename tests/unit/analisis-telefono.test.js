@@ -172,10 +172,10 @@ describe('Análisis bajo 1024px (ADR 134 D7)', () => {
     cambiarLenteAnalisis('situacion');
     renderAnalisis();
     const factores = [...document.querySelectorAll('.ana-factor')];
-    expect(factores.map(x => x.querySelector('.ana-factor__valor').textContent)).toEqual(['100 de 100', 'Aún no', 'Aún no', expect.stringMatching(/^\d+ de 100$/)]);
+    expect(factores.map(x => x.querySelector('.ana-factor__linea').textContent)).toEqual(['Deuda100 de 100', 'Liquidez', 'Control', expect.stringMatching(/^Ahorro\d+ de 100$/)]);
     expect(factores[1].querySelector('.ana-factor__desc').textContent).toBe('Falta un mes completo de gastos anotados');
     expect(factores[2].querySelector('.ana-factor__desc').textContent).toBe('Faltan dos meses completos de gastos anotados');
-    expect(factores[1].querySelector('.ana-barra > span').style.width).toBe('0%');
+    expect(factores[1].querySelector('.ana-barra')).toBeNull();
     expect(document.querySelector('.ana-factor--bajo .ana-factor__nombre').textContent).toBe('Ahorro');
   });
 
