@@ -49,6 +49,12 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
+### La salud de tu dinero, al empezar el mes (BUG-044, ADR 303) (cuenta de Esteban)
+- **Rama:** `claude/project-thread-8qjcbd`, cuenta de Esteban. Última subida: 2026-12-24, 6:35 p. m.
+- **Qué es:** los primeros días del mes, Liquidez y Control pasan de 0 a 100 con un solo gasto, porque se dividen por lo gastado en el mes en curso. Se van a medir con meses completos.
+- **Ya funciona:** nada todavía. No hay otro PR que toque esa cuenta.
+- **Siguiente paso:** en `modules/dominio/analisis/logic.js`, `generarResumen()` promedia los meses completos y `calcularScoreSalud()` los usa; lo que no se pueda medir todavía se dice, sin inventar una nota.
+
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`, cuenta de Esteban. El PR 131 se unió el 2026-12-24, 2:10 p. m.; lo que siga va en uno nuevo.
 - **Qué es:** los pedidos de todo lo que falta por dibujar, en orden (sección 3). Solo documentos: la app no cambia.
