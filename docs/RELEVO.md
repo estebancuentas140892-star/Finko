@@ -45,6 +45,12 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
+### Lo que ve cada nivel: dólares y Avanzado (NIV.2e y NIV.3)
+
+- **Cuenta:** Esteban, desde el 2026-12-23, en la rama `claude/project-thread-2h45qi`.
+- **Va en:** primero, pagar en otra moneda se ofrece desde Intermedio y en Principiante solo a quien ya la usa ([ADR 230](DECISIONS/230-niveles-de-experiencia.md) D17). SW v1069 (la v1068 es del PR 117).
+- **Después:** proponer qué estadísticas tendrá Avanzado y dónde. No se programa hasta que Esteban la apruebe.
+
 ### Documentos fáciles de leer (ORD.2)
 
 - **Cuenta:** Esteban. **Detenido** desde el 2026-12-16 en el [PR 4](https://github.com/estebancuentas140892-star/Finko/pull/4).
@@ -68,9 +74,9 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 - **2026-12-23, Finko se comporta como la entidad real.** La tarjeta de crédito es un medio de pago: la deuda aparece sola al usarla y baja al pagarla. No se agrega a mano desde Deudas.
 - **2026-12-23, antes de hacer un cambio pedido:** decir qué otra parte de la app toca y, si hay una idea mejor, proponerla. No se aplica tal cual sin pensarlo.
-- **2026-12-23, qué espera el usuario de cada nivel.** Principiante: guía, consejos y pistas. Intermedio: cosas como los pagos en dólares. Avanzado: estadísticas, análisis e inversión. **La app de hoy se aparta en dos puntos, y no se cambia hasta que el usuario decida:**
-  1. Pagar en otra moneda sale en los tres niveles, también en Principiante.
-  2. Inversión y el análisis completo salen desde Intermedio, y Avanzado todavía no tiene análisis propios (NIV.3 y NIV.4, [ADR 230](DECISIONS/230-niveles-de-experiencia.md)).
+- **2026-12-23, qué espera el usuario de cada nivel.** Principiante: guía, consejos y pistas. Intermedio: cosas como los pagos en dólares. Avanzado: estadísticas, análisis e inversión. La app se apartaba en dos puntos, y el usuario decidió:
+  1. Pagar en otra moneda sale desde Intermedio; en Principiante, solo a quien ya la usa.
+  2. Avanzado tendrá sus estadísticas detalladas (NIV.3 y NIV.4), sin quitarle nada a Intermedio, que conserva inversión y el análisis completo.
 
 ---
 
