@@ -68,6 +68,8 @@ Regla del usuario (2026-12-24, [ADR 298](DECISIONS/298-el-mas-solo-registra.md))
 
 ## 5. Cómo se ve
 
+**Hay un estilo nuevo, aprobado el 2026-12-24 y todavía sin programar.** Todo lo que se dibuje o se pida desde hoy lo usa: [así se ve](relevo/estilo/README.md) y [qué cambia](relevo/tres-disenos.md), también en Inicio. Conserva todo lo de esta lista, con una sola letra (Onest), tarjetas blancas con sombra suave y la barra de abajo flotante. La app se queda con el de hoy hasta que se programe completo: no se mezclan.
+
 - **Portada y hoja** ([ADR 285](DECISIONS/285-el-aspecto-del-telefono.md)): arriba, el degradado del color de la sección con la cifra en grande; encima sube una hoja clara y curva. Cómo se pone en otra sección y cuáles ya la tienen: [`contexto/aspecto-telefono.md`](contexto/aspecto-telefono.md).
 - **Un color para cada parte** ([ADR 272](DECISIONS/272-un-color-para-cada-parte.md)), igual en todas las pantallas y siempre con su nombre o ícono.
 - **Rojo** solo para lo vencido, **ámbar** para tener cuidado, **verde** para lo que va bien.
