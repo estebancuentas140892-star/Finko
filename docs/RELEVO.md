@@ -48,7 +48,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 ### Adjuntar la foto o el documento de un gasto, una deuda o una cuenta (MEJ.7)
 
 - **Cuenta:** Esteban, desde el 2026-12-23. Rama `claude/project-thread-v2gfc0`, PR en borrador.
-- **Va en:** paso 3, diseñar. Plan: varios documentos por gasto, deuda o cuenta, guardados sin leerlos. El pedido a Claude Design está escrito ([`adjuntos.md`](relevo/adjuntos.md)). Mientras tanto se programa lo que no se ve: unir un documento a una deuda o una cuenta y borrarlo con ella.
+- **Va en:** paso 3, diseñar. Plan: varios documentos por gasto, deuda o cuenta, guardados sin leerlos. El pedido a Claude Design está escrito ([`adjuntos.md`](relevo/adjuntos.md)). Lo que no se ve ya está en la rama: el almacén reconoce los documentos de una deuda o una cuenta (`fichasDe()`) y los borra con ella (`fichasSueltas()`). Falta todo lo que se ve.
 - **Base:** el almacén de documentos del lector (`infra/adjuntos.js`, [ADR 232](DECISIONS/232-guardar-documentos-en-el-telefono.md)). No se crea otro.
 - **Se espera:** que Esteban pegue el pedido en su turno y apruebe el diseño.
 - **Reservado:** ADR 296. SW: el siguiente a `main` al unir.
