@@ -50,7 +50,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 - **Cuenta:** Esteban, desde el 2026-12-23. Rama `claude/project-thread-v2gfc0`, PR en borrador.
 - **Va en:** **en pausa** desde el 2026-12-24, por pedido de Esteban: irá a Claude Design cuando lo que se está cambiando esté concretado. Paso 3, diseñar. Plan: varios documentos por gasto, deuda o cuenta, guardados sin leerlos. El pedido a Claude Design está escrito ([`adjuntos.md`](relevo/adjuntos.md)). Lo que no se ve ya está en la rama: el almacén reconoce los documentos de una deuda o una cuenta (`fichasDe()`) y los borra con ella (`fichasSueltas()`). Falta todo lo que se ve.
 - **Base:** el almacén de documentos del lector (`infra/adjuntos.js`, [ADR 232](DECISIONS/232-guardar-documentos-en-el-telefono.md)). No se crea otro.
-- **Se espera:** un estilo elegido y el diseño de adjuntos aprobado. Los prompts para Claude Design, también el de adjuntos, se preparan aparte (Esteban, 2026-12-24: Claude Design lleva lo gráfico y Claude Code la lógica y el código). Este frente no cambia el pedido mientras tanto.
+- **Se espera:** el diseño de adjuntos aprobado. El estilo nuevo quedó aprobado el 2026-12-24 (PR 127); lo que se programe aquí usa solo `var(--fk-*)`, para tomarlo cuando cambien los tokens. Los prompts para Claude Design, también el de adjuntos, se preparan aparte (Esteban, 2026-12-24: Claude Design lleva lo gráfico y Claude Code la lógica y el código). Este frente no cambia el pedido mientras tanto.
 - **Reservado:** ADR 296. SW: el siguiente a `main` al unir.
 
 ---
