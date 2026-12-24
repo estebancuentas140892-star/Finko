@@ -9,14 +9,17 @@
  */
 
 import { S } from '../core/state.js';
+import { DIA_DEL_IPC } from '../core/constants.js';
 import { announce } from '../infra/a11y.js';
 import { leerAdjunto } from '../infra/adjuntos.js';
+import { aumentoDelArriendo, mesDelContrato, seCumple } from '../infra/arriendo.js';
 import { NO_CAMBIA, cobroDelFijo, cobroDelGasto, fijoEnMoneda, fijoEnPesos, filasDelCobro, loQueCobroDeMas, pesosEstimados, valorDelDia } from '../infra/cobro-textos.js';
 import { icon } from '../infra/icons.js';
+import { textoPorcentaje } from '../infra/indicadores.js';
 import { nombreMes, prefijoMesBloque, primerMesFinko } from '../infra/mes-bloque.js';
 import { desdeMiles, miles } from '../infra/miles.js';
 import { esFijoEnOtraMoneda, redondearEnMoneda, textoEnMoneda } from '../infra/monedas.js';
-import { nivelActual } from '../infra/nivel.js';
+import { nivelActual, seMuestra } from '../infra/nivel.js';
 import { fechaPagoDelMes } from '../infra/pago-compromiso.js';
 import { montosOcultos } from '../infra/privacidad.js';
 import { SALDO_MASCARA, renderAll } from '../infra/render.js';
@@ -27,7 +30,7 @@ import {
 } from '../dominio/compromisos/acciones-fijo.js';
 import { puedeSerDeuda } from '../dominio/compromisos/acciones-deuda.js';
 import { conArticulo, fechaLarga, lista, mayuscula, mesDe, nombreDelFijo } from '../dominio/compromisos/fijos-textos.js';
-import { cambiaElValor, cambiosDeCuando, fijosDelMes, mesMas, mesesQueToca, promedioDePagos, proximoDespuesDe, situacionDelPago, MESES_DE } from '../dominio/compromisos/logic/fijos-mes.js';
+import { cambiaElValor, cambiosDeCuando, fijosDelMes, mesMas, mesesQueToca, pagadoAntesDe, promedioDePagos, proximoDespuesDe, situacionDelPago, MESES_DE } from '../dominio/compromisos/logic/fijos-mes.js';
 import { htmlParaPagar } from '../dominio/compromisos/views/detalle.js';
 import { resumenDelMes } from '../dominio/compromisos/views/fijos.js';
 import { accionRegistrada, dispatch, registrarAccion } from './actions.js';
@@ -59,9 +62,8 @@ let _pago = null;
 let _elegido = {};
 let _foto = '';
 
-/** Pone una hoja y, si no estaba abierta, la abre. `elegido`: el fijo que se ve, para el + de la barra (ADR 293). */
-function _mostrar(titulo, cuerpo, pie = '', elegido = '') {
-  _overlay().dataset.elegido = elegido;
+/** Pone una hoja y, si no estaba abierta, la abre. */
+function _mostrar(titulo, cuerpo, pie = '') {
   _el('fijo-hoja-titulo').textContent = titulo;
   _el('fijo-hoja-cuerpo').innerHTML = cuerpo;
   _el('fijo-hoja-pie').innerHTML = pie;
@@ -215,8 +217,18 @@ function _aparte(c, s) {
   }
   if (c.debitoAutomatico && s.estado === 'pagado') partes.push(vista.htmlNota('El banco lo descontó solo.', anotar.enlace({ texto: '¿No te lo descontaron?', accion: 'fijo-no-pague' })));
   else if (c.debitoAutomatico && falta) partes.push(vista.htmlNota('El banco lo descuenta solo. Finko te lo deja listo ese día y lo confirmas con un toque.'));
+  const subida = aumentoDelArriendo(c, hoy(), { valorDeAntes: fecha => pagadoAntesDe(c, S.gastos ?? [], fecha) });
+  if (subida && !(subida.yaCambio && (subida.tope === null || subida.monto <= subida.tope))) partes.push(vista.htmlNota(_textoSubida(subida, nivel)));
   if (s.estado === 'pausado') partes.push(vista.htmlNota(`No se suma ni te avisamos. ${s.vuelve ? `Si lo reactivas, vuelve el <b>${fechaLarga(s.vuelve, hoy())}</b>.` : ''}`));
   return partes.join('');
+}
+
+/** Cerca de la fecha del contrato, cuánto puede subir el arriendo (ADR 297). */
+function _textoSubida(a, nivel) {
+  const cuando = `<b>${fechaLarga(a.fecha, hoy())}</b>`;
+  if (a.tope === null) return `Desde el ${cuando} puede subir. Cuánto, se sabe cerca del ${DIA_DEL_IPC} de enero.`;
+  const como = nivel === 'principiante' ? '' : ` Es ${textoPorcentaje(a.ipc)} más, lo que subieron los precios en ${a.anio - 1}.`;
+  return `Desde el ${cuando} puede subir hasta <b>${esc(_plata(a.tope))}</b>.${como}`;
 }
 
 function _pie(c, s) {
@@ -257,7 +269,7 @@ export function abrirFijo(id, { mes = hoy().slice(0, 7), pagoId = '' } = {}) {
   _mostrar(c.cuotasTotal ? 'Tu compra' : 'Tu pago', vista.htmlFijo({
     c, s, valor, cerca: s.pago ? s.pago.enMoneda?.cobroEstimado : s.estimado || enMoneda?.estimado, debajo: enMoneda ? anotar.htmlEnMoneda(enMoneda, null, nivelActual()) : '', oculto: _oculto(), hoyISO: hoy(), momento: _momento(), cuenta, hayCuentas: activas(S.cuentas ?? []).length > 0, basico: nivelActual() === 'principiante',
     proximo: s.vuelve ?? s.fecha ?? proximoDespuesDe(c, S.gastos ?? [], hoy(), hoy()), corregible: Boolean(s.pago) || !extranjero,
-  }) + _aparte(c, s), _pie(c, s), id);
+  }) + _aparte(c, s), _pie(c, s));
 }
 
 /** Vuelve a pintar el detalle después de un cambio y deja el foco donde estaba. */
@@ -281,6 +293,11 @@ const HOJAS = {
     _elegido = { frecuencia: c.frecuencia ?? 'Mensual', dia: Number(c.diaPago) || Number(hoy().slice(8)), mes: proximo.slice(0, 7), semana: new Date(`${proximo}T12:00:00`).getDay() };
     return { titulo: '¿Cuándo se paga?', cuerpo: _htmlCuando(c), pie: _LISTO('fijo-guardar-cuando') };
   },
+  contrato: (c) => {
+    const cumple = seCumple(c);
+    _elegido = { mes: cumple?.mes ?? 0, anio: Number(mesDelContrato(c)?.slice(0, 4)) || 0, vivienda: !c.noEsVivienda, dia: cumple?.dia ?? (Number(c.diaPago) || 1) };
+    return { titulo: '¿En qué mes empezó tu contrato?', cuerpo: vista.htmlContrato(_elegido, { hoyISO: hoy(), accion: 'fijo-contrato' }), pie: _LISTO('fijo-guardar-contrato') };
+  },
   como: (c) => {
     _elegido = { automatico: c.debitoAutomatico === true, cambia: cambiaElValor(c), mensual: !c.frecuencia || c.frecuencia === 'Mensual' };
     return { titulo: 'Cómo es este pago', cuerpo: vista.htmlComo(_elegido), pie: _LISTO('fijo-guardar-como') };
@@ -296,7 +313,7 @@ const HOJAS = {
       ${esFijoEnOtraMoneda(c) ? vista.htmlCadaVez({ cuanto: textoEnMoneda(c.montoOriginal, c.moneda), pesos: pesosEstimados(cobroDelFijo(c)) }) : ''}
       ${_seCorrigeElValor(c, s) ? `<div class="dia-dato"><label for="fijo-corregir-monto">${s.pago ? 'Cuánto pagaste' : s.estimado ? 'Cuánto llega, más o menos' : 'Cuánto es'}</label><span class="dia-dato__valor"><span aria-hidden="true">$</span><input type="text" id="fijo-corregir-monto" inputmode="numeric" autocomplete="off" data-miles value="${esc(miles(s.monto))}"></span></div>` : ''}
       <div class="dia-dato"><label for="fijo-corregir-nombre">Cómo se llama</label><input type="text" id="fijo-corregir-nombre" maxlength="60" autocomplete="off" value="${esc(nombreDelFijo(c))}"></div>
-      ${!esFijoEnOtraMoneda(c) && !c.cuotasTotal && !cambiaElValor(c) ? anotar.htmlFichaDeLaMoneda(null, 'fijo-hoja') : ''}
+      ${!esFijoEnOtraMoneda(c) && !c.cuotasTotal && !cambiaElValor(c) && seMuestra('otra-moneda') ? anotar.htmlFichaDeLaMoneda(null, 'fijo-hoja') : ''}
       ${nivelActual() === 'principiante' ? '' : anotar.enlace({ texto: 'Ver todos los datos', accion: 'fijo-datos' })}`,
     pie: anotar.boton({ texto: 'Guardar', accion: 'fijo-guardar' }),
   }),
@@ -387,6 +404,14 @@ function _guardarCuando() {
   const r = cambiosDeCuando(c, _elegido, { gastos: S.gastos ?? [], hoyISO: hoy() });
   if (r.error) { _decirError(r.error); return; }
   if (Object.keys(r.cambios).length) cambiarFijo(c.id, r.cambios);
+  _listo();
+}
+
+/** El mes del contrato del arriendo y si es para vivir (ADR 297). */
+function _guardarContrato() {
+  const d = _elegido;
+  if (d.vivienda && !(d.mes && d.anio)) { _decirError(d.mes ? 'Elige el año.' : 'Elige el mes.'); return; }
+  cambiarFijo(_visto.id, { contratoDesde: d.mes && d.anio ? `${d.anio}-${String(d.mes).padStart(2, '0')}` : null, noEsVivienda: !d.vivienda });
   _listo();
 }
 
@@ -539,6 +564,13 @@ export function initReciboFijo() {
       _mini().querySelector('.mini-hoja__cuerpo').innerHTML = vista.htmlComo(_elegido);
       _mini().querySelector(`[data-campo="${el.dataset.campo}"][data-valor="${el.dataset.valor}"]`)?.focus({ preventScroll: true });
     },
+    'fijo-contrato': (el) => {
+      const { campo, valor } = el.dataset;
+      _elegido[campo] = campo === 'vivienda' ? Boolean(valor) : Number(valor);
+      _mini().querySelector('.mini-hoja__cuerpo').innerHTML = vista.htmlContrato(_elegido, { hoyISO: hoy(), accion: 'fijo-contrato' });
+      _mini().querySelector(`[data-campo="${campo}"][data-valor="${valor}"]`)?.focus({ preventScroll: true });
+    },
+    'fijo-guardar-contrato': _guardarContrato,
     'fijo-guardar-cuando': _guardarCuando,
     'fijo-guardar-como': _guardarComo,
     'fijo-guardar': _guardarCorregido,

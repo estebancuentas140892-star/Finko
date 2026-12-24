@@ -82,13 +82,10 @@ const _VIVOS = {
   'pago-fijo': fijosParaPagar,
   abono: s => (s.compromisos ?? []).filter(c => String(c.tipo).startsWith('deuda') && c.activo !== false && _n(c.saldoTotal) > 0)
     .map(c => ({ id: c.id, nombre: nombreDeuda(c), debe: _n(c.saldoTotal), cuota: _n(c.cuotaMensual), aQuien: esTarjeta(c) ? 'tarjeta' : c.tipo === 'deuda-personal' ? 'persona' : c.categoria === 'Compra a cuotas' ? 'almacen' : 'banco' })),
-  'metas-aporte': s => (s.metas ?? []).filter(m => !m.completada).map(_bolsa),
-  'apartados-aporte': s => (s.apartados ?? []).filter(a => !a.completado).map(_bolsa),
   'me-pagaron': s => (s.personales ?? []).filter(p => !p.liquidado).map(p => ({ id: p.id, nombre: p.persona, debe: calcularPendiente(p) })),
 };
-function _bolsa(b) { return { id: b.id, nombre: b.nombre, lleva: _n(b.montoActual), meta: _n(b.montoObjetivo) }; }
 
-/** Entre qué se puede elegir en un pago, un abono, un aporte o un pago que llegó. */
+/** Entre qué se puede elegir en un pago, un abono o un pago que llegó. */
 export const deCuales = (tipo, s, hoyISO = hoy()) => _VIVOS[tipo]?.(s, hoyISO) ?? [];
 const _elegido = (m, s) => deCuales(m.tipo, s, m.desde).find(x => x.id === m.id) ?? null;
 
@@ -100,9 +97,6 @@ export function losQueSeOfrecen(tipo, s, hoyISO) {
 }
 
 export const totalDelFondo = s => calcularMontoTotalFondo(s.ahorro?.fondoEmergencia?.montoActual, s.ahorro?.aportes);
-
-/** ¿Hay algo a qué abonarle, de dónde sacar o a qué sumarle? */
-export const hayDe = (tipo, s) => (tipo === 'fondo-sacar' ? totalDelFondo(s) > 0 : deCuales(tipo, s).length > 0);
 
 /** ¿Se vino a cambiar el límite que ya tiene esa categoría? */
 export const cambiaSuLimite = m => m.tipo === 'presupuesto' && Boolean(m.cambia) && m.cambia === m.categoria;
@@ -140,7 +134,7 @@ export function bancoDelNombre(nombre) {
 // ── LO QUE SALE ──────────────────────────────────────────────────
 
 /** Los que sacan dinero de una cuenta. */
-const _SACAN = new Set(['gasto', 'transferir', 'pago-fijo', 'abono', 'metas-aporte', 'apartados-aporte', 'inversion', 'presto']);
+const _SACAN = new Set(['gasto', 'transferir', 'pago-fijo', 'abono', 'inversion', 'presto']);
 /** Los que lo suben. */
 const _SUBEN = new Set(['ingreso', 'me-pagaron']);
 
@@ -228,7 +222,9 @@ function _yaEsta(m, s, d) {
     return c && { clave: 'repetido', titulo: `${c.descripcion} ya está en Fijos`, texto: `Pagas ${f(_n(c.monto))}.`, guardar: 'Crear otro', botones: [_boton('Ya lo pagué', 'mano-ya-pague', { id: c.id })] };
   }
   if (m.tipo === 'deudas') {
-    const c = _VIVOS.abono(s).find(x => _mismo(x.nombre, m.nombre));
+    const tarjeta = m.aQuien === 'tarjeta';
+    const c = _VIVOS.abono(s).find(x => _mismo(x.nombre, tarjeta ? nombreDeuda({ tipo: 'deuda-entidad', categoria: 'Tarjeta de crédito', descripcion: m.nombre }) : m.nombre));
+    if (c && tarjeta) return { clave: 'repetido', titulo: `${c.nombre} ya está en Deudas`, texto: `Debes ${d.plata(c.debe)}. Lo que compras con ella se suma solo.`, guardar: 'Guardar otra tarjeta', botones: [_boton('Verla', 'mano-ver-deuda', { id: c.id })] };
     return c && { clave: 'repetido', titulo: `Ya le debes a ${c.nombre}`, texto: `Son ${d.plata(c.debe)}. ¿Es más dinero de lo mismo?`, guardar: 'Guardar otra deuda', botones: [_boton('Sumarlo', 'mano-sumar', { id: c.id })] };
   }
   if (m.tipo === 'cuenta') {
@@ -328,7 +324,7 @@ export function detalle(m, s, d) {
       return dinero(0).antes?.conPagos && queda < 0 ? `Si lo guardas, te faltarían ${_b(d.plata(-queda))} para tus pagos.` : '';
     }
     case 'apartados': case 'metas': return avanzado && m.hasta ? `Son cerca de ${_b(f(Math.round((_alMes(m) * 12) / 52)))} por semana.` : '';
-    case 'metas-aporte': case 'apartados-aporte': case 'presto': {
+    case 'presto': {
       const c = cuentaDe(m, s);
       return c ? `En ${esc(c.nombre)} te quedan ${_b(d.plata(_n(c.saldo) - m.monto))}.` : '';
     }
@@ -403,11 +399,6 @@ export function comoQueda(m, s, d) {
     case 'fondo-sacar': return `En tu fondo quedan ${esc(d.plata(totalDelFondo(s) - m.monto))}. El dinero sigue en tus cuentas.`;
     case 'apartados': case 'metas':
       return m.hasta ? `Guarda ${esc(f(Math.ceil(_alMes(m))))} al mes y en ${mesYAnio(m.hasta)} ${m.tipo === 'metas' ? 'la' : 'lo'} tienes.` : '¿Para cuándo es? Con la fecha te decimos cuánto guardar al mes.';
-    case 'metas-aporte': case 'apartados-aporte': {
-      if (!x) return '';
-      const lleva = x.lleva + m.monto;
-      return lleva >= x.meta ? `Con esto completas ${esc(x.nombre)}.` : `Llevas ${esc(f(lleva))} de ${esc(f(x.meta))}. Te faltan ${esc(f(x.meta - lleva))}.`;
-    }
     case 'inversion': return cuenta ? quedan(cuenta) : 'Tus cuentas no cambian.';
     case 'presto': return `${esc(m.nombre.trim() || 'Esa persona')} te debe ${esc(f(m.monto))}.`;
     case 'me-pagaron': return x ? (x.debe - m.monto > 0 ? `${esc(x.nombre)} te queda debiendo ${esc(d.plata(x.debe - m.monto))}.` : `${esc(x.nombre)} queda a paz y salvo.`) : '';
@@ -446,7 +437,7 @@ export function deLaAnotacion(a) {
   const limpio = {
     tipo: a.personaId ? 'me-pagaron' : a.tipo, monto: a.monto > 0 ? a.monto : null, nombre: a.nombre ?? '', categoria: a.categoria ?? null, cuentaId: a.cuentaId ?? undefined,
     destinoId: a.destinoId, cuotas: a.cuotas ?? undefined, cuota: a.cuota ?? undefined, diaPago: a.diaPago ?? undefined, frecuencia: a.frecuencia ?? undefined, yaPago: a.yaPago ?? undefined, id: a.deudaId ?? a.personaId ?? a.fijoId ?? undefined,
-    ...(a.deudaId && a.cuentaId ? { cuentaDicha: true } : {}), ...(a.soloParte ? { soloParte: true, subcategoriaId: a.subcategoriaId } : {}),
+    ...(a.tipo === 'abono' && a.cuentaId ? { cuentaDicha: true } : {}), ...(a.soloParte ? { soloParte: true, subcategoriaId: a.subcategoriaId } : {}),
     ...(paraCuando ? { hasta: a.fecha ?? null } : { fecha: a.fecha ?? undefined }), ...(a.bancoNuevo && a.tipo === 'ingreso' ? { bancoNuevo: a.bancoNuevo } : {}),
     ...(a.moneda ? { moneda: a.moneda, montoOriginal: a.montoOriginal, pesosDichos: a.monto > 0 && !a.enMoneda?.estimado } : {}),
     ...(a.categoria ? { categoriaDicha: true } : {}), ...(a.frecuencia ? { repiteDicho: true } : {}),

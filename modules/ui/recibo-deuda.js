@@ -52,10 +52,8 @@ let _cargo = null;
 /** Lo elegido en "¿Cuánto interés te cobran?". */
 let _unidad = 'mensual';
 
-/** `elegido`: la deuda que se ve, para el + de la barra (ADR 293). */
-function _mostrar(titulo, { cuerpo, pie = '', elegido = '' }) {
+function _mostrar(titulo, { cuerpo, pie = '' }) {
   _cerrarHoja();
-  _overlay().dataset.elegido = elegido;
   _el('deuda-hoja-titulo').textContent = titulo;
   _el('deuda-hoja-cuerpo').innerHTML = cuerpo;
   _el('deuda-hoja-pie').innerHTML = pie;
@@ -273,7 +271,7 @@ export function abrirDeuda(id) {
     else partes.push(vista.htmlComoVas(d, con), d.noBaja ? '' : vista.htmlADondeVa(d, { ...con, explica: con.nivel !== 'avanzado' }));
   }
   if (!basico || d.terminada) partes.push(vista.htmlPagos(d.pagos, con));
-  _mostrar(d.tarjeta ? 'Tu tarjeta' : 'Tu deuda', { cuerpo: partes.join(''), pie: vista.htmlPieDeuda({ ...d, puedePasar: !d.tarjeta && !d.terminada }), elegido: d.terminada ? '' : id });
+  _mostrar(d.tarjeta ? 'Tu tarjeta' : 'Tu deuda', { cuerpo: partes.join(''), pie: vista.htmlPieDeuda({ ...d, puedePasar: !d.tarjeta && !d.terminada }) });
   return true;
 }
 

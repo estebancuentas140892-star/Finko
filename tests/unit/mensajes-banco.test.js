@@ -8,6 +8,7 @@
  * - Dónde termina el comercio en cualquier banco: el cierre ("¿Dudas?
  *   Llama"), la pasarela antes del asterisco y la ciudad al final.
  * - cuentaDelMensaje(): la única cuenta del banco que escribe.
+ * - El pago de la tarjeta de crédito, que no es una compra con ella (BUG-055).
  * - categoriaDelComercio(): la que la persona ya usó gana a la lista.
  * - propuestaDeIngreso() y gastoYaAnotado() (D5).
  * - htmlPegarMensaje() y htmlResultadoMensaje(): destinos según el sentido.
@@ -139,6 +140,38 @@ describe('interpretarMensaje(): lo que entra y lo que no es un pago', () => {
     expect(i.fecha.confianza).toBe('baja');
     expect(propuestaDeGasto(i, HOY).fecha).toBeNull();
   });
+});
+
+describe('interpretarMensaje(): el pago de la tarjeta de crédito (BUG-055)', () => {
+  const CUENTAS = [{ id: 'b', banco: 'Bancolombia' }, { id: 'n', banco: 'Nubank' }];
+  const leer = texto => interpretarMensaje({ texto, hoy: '2026-12-24' });
+
+  it.each([
+    ['Bancolombia le informa pago de Tarjeta de Credito por $250.000 desde cta *5678. 23/12/2026 09:12. Inquietudes al 018000931987.', '', 'b'],
+    ['Bancolombia: Pagaste $250.000 a NU TARJETA DE CREDITO desde tu cuenta *5678 el 23/12/2026 a las 09:12.', 'Nubank', 'b'],
+    ['Bancolombia: Transferiste $250.000 a BANCO FALABELLA TARJETA DE CREDITO desde tu cuenta *5678', 'Banco Falabella', 'b'],
+    ['Nequi: Pagaste $250.000 de tu tarjeta de credito Davivienda', 'Davivienda', null],
+    ['Banco de Bogota: pago del minimo de tu T.Cred *1234 por $250.000 desde tu cuenta *55', '', null],
+    // Escribe quien lo recibió: no se sabe de qué cuenta salió.
+    ['Nu: Recibimos el pago de tu tarjeta de crédito por $250.000. ¡Gracias!', 'Nubank', null],
+  ])('%s', (texto, banco, cuenta) => {
+    const i = leer(texto);
+    expect(i.pagaTarjeta).toMatchObject({ banco });
+    expect(i.total.valor).toBe(250000);
+    expect(i.establecimiento.valor).toBe(banco ? `Tarjeta ${banco}` : 'Tarjeta de crédito');
+    expect(cuentaDelMensaje(i, CUENTAS)).toBe(cuenta);
+  });
+
+  it.each([
+    'Bancolombia: Compraste $45.900 en EXITO COLOMBIA con tu T.Cred *1234 el 23/12/2026',
+    'Davivienda: Pago por $45.900 en NETFLIX con tu tarjeta de credito *1234',
+    'Davivienda: Pagaste $45.900 a RAPPI con tarjeta de credito *1234',
+    'Davivienda: Pago de NETFLIX tarjeta de credito *1234 por $45.900',
+    'Bancolombia: Avance de tu tarjeta de credito por $300.000',
+    'Bancolombia: El pago de tu tarjeta de credito por $250.000 vence el 05/01/2027',
+    'Bancolombia: Tu pago de tarjeta de credito por $250.000 fue rechazado',
+    'Bancolombia: Pagaste $95.000 a EPM desde tu cuenta *5678',
+  ])('no lo es: %s', (texto) => { expect(leer(texto).pagaTarjeta).toBeNull(); });
 });
 
 describe('categoriaDelComercio()', () => {

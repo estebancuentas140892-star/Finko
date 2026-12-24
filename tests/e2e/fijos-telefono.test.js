@@ -200,7 +200,7 @@ test.describe('Contarlo', () => {
     await expect(caja(page)).toContainText('$92.400');
   });
 
-  test('la factura llena el pago, y se puede dejar el valor para pagar después', async ({ page, browser }) => {
+  test('en el + de Fijos la factura deja el valor, y se paga después (ADR 298)', async ({ page, browser }) => {
     const ctx = await browser.newContext();
     const papel = await ctx.newPage();
     await papel.setContent(['EMPRESAS PUBLICAS DE MEDELLIN E.S.P.', 'NIT 890.904.996-1', 'FACTURA DE SERVICIOS PUBLICOS', 'No. 1234567', 'Fecha: 20/12/2026', 'ENERGIA 94.300', 'TOTAL A PAGAR $94.300'].map(x => `<div>${x}</div>`).join(''));
@@ -213,7 +213,9 @@ test.describe('Contarlo', () => {
     await expect(page.locator('#anotar-titulo')).toHaveText('Tu pago fijo', { timeout: 20_000 });
     await expect(caja(page)).toContainText('Factura de EPM');
     await expect(caja(page)).toContainText('$94.300');
-    await caja(page).getByRole('button', { name: 'Guardar el valor y pagar después' }).click();
+    await expect(caja(page)).toContainText('Queda su valor en Fijos, sin pagar.');
+    await expect(caja(page).getByRole('button', { name: /pag/i })).toHaveCount(0);
+    await caja(page).getByRole('button', { name: 'Guardar el valor' }).click();
     await guardado(page, s => s.compromisos.find(c => c.id === 'luz').monto === 94_300 && s.gastos.length === 3);
     await expect(page.locator('#sec-compromisos')).toContainText('$94.300');
   });

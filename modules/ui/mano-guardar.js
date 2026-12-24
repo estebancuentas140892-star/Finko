@@ -7,14 +7,14 @@
 import { S, EventBus } from '../core/state.js';
 import { save } from '../core/storage.js';
 import { calcularMontoTotalFondo, calcularObjetivoFondo, calcularProgresoFondo } from '../dominio/ahorro/logic.js';
-import { calcularProgreso as progresoDeReserva, normalizarApartado } from '../dominio/apartados/logic.js';
+import { normalizarApartado } from '../dominio/apartados/logic.js';
 import { borrarDeuda, cambiarDeuda, pagarDeuda } from '../dominio/compromisos/acciones-deuda.js';
 import { datosDeFormaPago, normalizarCompromiso } from '../dominio/compromisos/logic/modelo.js';
 import { cuentaEfectivoNueva } from '../dominio/compromisos/logic/avances.js';
 import { empresaDicha } from '../dominio/documentos/apartado.js';
 import { anotarGastos } from '../dominio/gastos/index.js';
 import { normalizarInversion } from '../dominio/inversiones/logic.js';
-import { calcularProgreso as progresoDeMeta, generarPlanAportes, normalizarMeta } from '../dominio/metas/logic.js';
+import { generarPlanAportes, normalizarMeta } from '../dominio/metas/logic.js';
 import { anotarPagoPersonal } from '../dominio/personales/index.js';
 import { normalizarPersonal } from '../dominio/personales/logic.js';
 import { conMontoNuevo } from '../dominio/presupuesto/limites-mes.js';
@@ -24,7 +24,7 @@ import { normalizarCuenta } from '../dominio/tesoreria/logic/cuentas.js';
 import { calcularTransferencia, normalizarTransferencia } from '../dominio/tesoreria/logic/transferencias.js';
 import { bancoClase } from '../infra/bancos.js';
 import { gastosFijosMensuales } from '../infra/bolsas.js';
-import { editar, eliminar, filasDeAporte, genId, guardar } from '../infra/crud.js';
+import { editar, eliminar, genId, guardar } from '../infra/crud.js';
 import { aplicarDeshacer, planDeshacer } from '../infra/deshacer.js';
 import { renderAll } from '../infra/render.js';
 import { f, hoy } from '../infra/utils.js';
@@ -59,22 +59,11 @@ function _nuevo(coleccion, item, { cuentaId = null, delta = 0 } = {}) {
 }
 
 /** Cambia algo que ya estaba. Al deshacer vuelve a como iba. */
-function _cambio(coleccion, id, cambios, { cuentaId = null, delta = 0 } = {}) {
+function _cambio(coleccion, id, cambios) {
   const x = S[coleccion].find(y => y.id === id);
   const antes = Object.fromEntries(Object.keys(cambios).map(k => [k, x[k]]));
   editar(coleccion, id, cambios);
-  _mover(cuentaId, delta);
-  return () => { if (editar(coleccion, id, antes)) _mover(cuentaId, -delta); };
-}
-
-/** Un aporte a una meta o a una reserva: sale de su cuenta (ADR 145). */
-function _aporte(coleccion, m, conLoNuevo) {
-  const x = S[coleccion].find(y => y.id === m.id);
-  const montoActual = _n(x.montoActual) + m.monto;
-  const splits = m.cuentaId ? [{ cuentaId: m.cuentaId, monto: m.monto }] : [];
-  return _cambio(coleccion, m.id, {
-    montoActual, aportes: [...(x.aportes ?? []), ...filasDeAporte(splits, m.monto, hoy())], ...conLoNuevo({ ...x, montoActual }),
-  }, { cuentaId: m.cuentaId, delta: -m.monto });
+  return () => editar(coleccion, id, antes);
 }
 
 /** El fondo, con un aporte más o, si se sacó dinero, con uno en negativo. */
@@ -208,16 +197,7 @@ const _GUARDAR = {
     return { parte: 'metas', deshacer: _nuevo('metas', { ...meta, planAportes: generarPlanAportes(meta, S.ingresos) }).deshacer };
   },
 
-  'metas-aporte': m => ({
-    parte: 'metas',
-    deshacer: _aporte('metas', m, (x) => {
-      const { completada } = progresoDeMeta(x);
-      return { completada, planAportes: generarPlanAportes({ ...x, completada }, S.ingresos) };
-    }),
-  }),
-
   apartados: m => ({ parte: 'apartados', deshacer: _nuevo('apartados', normalizarApartado({ nombre: m.nombre, montoObjetivo: m.monto, fechaObjetivo: m.hasta ?? '', nota: m.nota })).deshacer }),
-  'apartados-aporte': m => ({ parte: 'apartados', deshacer: _aporte('apartados', m, x => ({ completado: progresoDeReserva(x).completado })) }),
 
   inversion(m) {
     const inversion = normalizarInversion({

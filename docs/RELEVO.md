@@ -51,25 +51,27 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 **Lienzo:** ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp). La página "Contexto" es la copia de [DISENO](DISENO.md) que lee Claude Design. **Lo tiene:** la cuenta de Esteban, desde el 2026-12-23.
 
-**Aparte, en su propio lienzo:** [tres diseños para elegir](relevo/tres-disenos.md), pedido (cuenta de Esteban, 2026-12-24). Falta el enlace del lienzo nuevo. No cambia nada aprobado hasta que el usuario elija uno.
+**Aparte, en su propio lienzo:** ["Finko · Tres diseños"](https://claude.ai/artifact/L6xhgqnbANG678imEM2R1S), dibujado (cuenta de Esteban, 2026-12-24). Trae una sola propuesta, sin aprobar. Qué cumple, qué no y los ajustes en borrador: [`tres-disenos.md`](relevo/tres-disenos.md).
 
 | Orden | Pedido | Estado | Texto |
 |---|---|---|---|
 | 1 | Tarjeta de crédito como medio de pago | por pegar, sin dibujar | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
 | 2 | Correcciones del lienzo | en espera de aprobar la 1 | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
 | 3 | Ahorro con el aspecto nuevo | sin pedir | se escribe al llegar |
+| 4 | Análisis, con las estadísticas de Avanzado | propuesta aprobada, sin pedir | [`estadisticas-avanzado.md`](relevo/estadisticas-avanzado.md) |
 
 ---
 
 ## 4. Decidido en el chat y todavía sin ADR
 
+- **2026-12-24, tres lugares, tres oficios.** Inicio alerta, cada sección guarda su historial y ahí se paga, y el + llena un registro nuevo. Ya es regla en [DISENO](DISENO.md), sección 4, y [ADR 298](DECISIONS/298-el-mas-solo-registra.md). Vale para todo lo que se dibuje o programe desde hoy.
 - **2026-12-23, Finko se comporta como la entidad real.** La tarjeta de crédito es un medio de pago: la deuda aparece sola al usarla y baja al pagarla. No se agrega a mano desde Deudas.
 - **2026-12-23, de la revisión como tres personas, primero los errores pequeños** ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). Lo demás (contar hasta el próximo sueldo, Metas y Reservas como el Fondo) se decide después.
 - **2026-12-23, antes de hacer un cambio pedido:** decir qué otra parte de la app toca y, si hay una idea mejor, proponerla. No se aplica tal cual sin pensarlo.
-- **2026-12-24, busca el mejor aspecto para Finko.** Quiere comparar tres diseños totalmente diferentes, sin que la app pierda velocidad. Solo una muestra (Inicio y Día a día), no todas las secciones. No le importa que lo ya dibujado se dibuje otra vez.
-- **2026-12-23, qué espera el usuario de cada nivel.** Principiante: guía, consejos y pistas. Intermedio: cosas como los pagos en dólares. Avanzado: estadísticas, análisis e inversión. **La app de hoy se aparta en dos puntos, y no se cambia hasta que el usuario decida:**
-  1. Pagar en otra moneda sale en los tres niveles, también en Principiante.
-  2. Inversión y el análisis completo salen desde Intermedio, y Avanzado todavía no tiene análisis propios (NIV.3 y NIV.4, [ADR 230](DECISIONS/230-niveles-de-experiencia.md)).
+- **2026-12-24, busca el mejor aspecto para Finko,** sin que la app pierda velocidad. Mira solo una muestra (Inicio y Día a día) y no le importa que lo ya dibujado se dibuje otra vez. Lo nuevo debe respetar lo que ya había pedido desde las dos cuentas.
+- **2026-12-23, qué espera el usuario de cada nivel.** Principiante: guía, consejos y pistas. Intermedio: cosas como los pagos en dólares. Avanzado: estadísticas, análisis e inversión. La app se apartaba en dos puntos, y el usuario decidió:
+  1. Pagar en otra moneda sale desde Intermedio; en Principiante, solo a quien ya la usa.
+  2. Avanzado tendrá sus estadísticas detalladas (NIV.3 y NIV.4), sin quitarle nada a Intermedio, que conserva inversión y el análisis completo. La lista y guardar cada mes desde ya: aprobadas el 2026-12-24.
 
 ---
 

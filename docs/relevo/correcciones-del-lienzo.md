@@ -1,6 +1,6 @@
 # Pedido a Claude Design: correcciones del lienzo
 
-> Revisado: 2026-12-23. **Estado: en espera.** Se pega cuando quede aprobada la [tarjeta de crédito](tarjeta-de-credito.md).
+> Revisado: 2026-12-24. **Estado: en espera.** Se pega cuando quede aprobada la [tarjeta de crédito](tarjeta-de-credito.md).
 
 ```
 Trabaja en el lienzo "Finko · Rediseño": https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp
@@ -46,6 +46,17 @@ QUÉ CORREGIR
    - Punto 12: suma "Las reglas de esta página son las mismas de docs/DISENO.md, en el repositorio de Finko. Si una cambia aquí, dímelo para cambiarla allá".
    - Punto 6: usa "A una entidad" y "A una persona", como en las pantallas.
    - Punto 13: Límites, el + según la sección y "Apunte rápido" ya están en la app.
+
+10. El + solo registra. Regla nueva, súmala a "Contexto" con estas palabras:
+   "Inicio alerta de lo importante. Cada sección y apartado guarda el historial de lo que se hizo ahí, y ahí se paga, se abona, se aporta y se corrige. El + llena los datos de un registro nuevo, a mano, por voz o con el lector. El + no ofrece pagar."
+   Corrige en Registrar:
+   - Fijos: quita "Pagar" y la lista de lo que falta. Queda "¿Qué quieres crear?".
+   - Deudas: quita "Abonar" y la lista de deudas. Queda "¿A quién le debes?". La segunda forma dice "Foto o PDF".
+   - Dentro de una deuda o de un pago fijo: el + es el de su sección, sin nada elegido.
+   - Metas, Reservas y Me deben: abren directo lo nuevo. Quita "Dinero para una meta", "Dinero para una reserva" y "Me pagaron".
+   - Fondo queda igual, con "Guardar" y "Sacar".
+   - Dibuja lo que sale al escribir "Luz 95 mil" o subir la factura en Fijos: "Queda su valor en Fijos, sin pagar. Cuando lo pagues, lo marcas ahí", con el botón "Guardar el valor".
+   En 320 px, las fichas de Fijos y Deudas van en una columna para que ninguna palabra se parta.
 
 CÓMO REVISAR
 Mira cada pantalla que cambies en claro y oscuro, en 320, 360, 393 y 430, y con la letra al 130 %. Ninguna palabra se parte y ninguna cifra se corta. Usa los mismos datos de Laura y Marta, y revisa que las sumas cuadren. Prueba de nuevo los "Tócalo" y actualiza las listas de revisión.

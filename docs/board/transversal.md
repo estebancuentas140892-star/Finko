@@ -69,17 +69,17 @@
 
 #### NIV - Niveles de experiencia (pedido de Esteban del 2026-12-17, ADR 230)
 - Prioridad  : alta
-- Estado     : NIV.1 a NIV.2c cerradas ([ADR 230](../DECISIONS/230-niveles-de-experiencia.md)); siguen NIV.2d a NIV.5, una a la vez
+- Estado     : NIV.1 a NIV.2c, NIV.2e y NIV.3a cerradas ([ADR 230](../DECISIONS/230-niveles-de-experiencia.md), [299](../DECISIONS/299-el-total-de-cada-fin-de-mes.md)); siguen NIV.2d y NIV.3 a NIV.5, una a la vez. NIV.3 tiene su propuesta aprobada ([`estadisticas-avanzado.md`](../relevo/estadisticas-avanzado.md)) y espera el diseño de Análisis
 - Área       : ambos
 - Objetivo   : que cada nivel (Principiante, Intermedio, Avanzado) vea Finko con la profundidad que le sirve, sobre los mismos datos y sin bloquear nada.
 - Secciones  : Inicio, Gastos, Deudas y Análisis
 - Archivos   : `modules/infra/nivel.js` (la tabla `_PIEZAS`: cada rebanada suma sus piezas ahí y pregunta con `ve()`), más los de cada sección
-- Depende de : nada (NIV.4 lleva bump de schema)
+- Depende de : NIV.3 y NIV.4, del diseño de Análisis en Claude Design
 - Modelo     : capacidad alta, esfuerzo medio
 - Qué falta  :
   1. NIV.2d La tarjeta de reparto del ingreso en pesos para Principiante (hoy dice "Hoy X% · lo recomendado es Y%").
-  2. NIV.3 Avanzado: flujo de caja de seis meses, nivel de endeudamiento y variación por categoría, en un panel de Análisis con enlace desde Inicio (D9); el lenguaje técnico explicado (D8). Ajustes deja de decir "por ahora ves lo mismo que en Intermedio".
-  3. NIV.4 Evolución del patrimonio: una foto mensual guardada desde que se publique (bump de schema); antes no hay datos que mostrar.
+  2. NIV.3 Avanzado: la pestaña "Estadísticas" de Análisis, con las preguntas 1 a 4 de la propuesta, una por una; el lenguaje técnico explicado (D8). Ajustes deja de decir "por ahora ves lo mismo que en Intermedio".
+  3. NIV.4 "¿Crece lo que tengo?" (pregunta 5), con los meses que ya guarda `S.cierresMes` (ADR 299).
   4. NIV.5 Finko sugiere avanzar de nivel, sin cambiarlo solo.
 - No duplicar: el informe en PDF y Excel ya existe (MEJ.5, [ADR 233](../DECISIONS/233-informes-en-excel-y-pdf.md); el PDF con forma de extracto desde el [ADR 240](../DECISIONS/240-el-pdf-del-informe-con-forma-de-extracto.md)); NIV.3 no arma otro.
 

@@ -27,9 +27,10 @@ export default defineConfig({
     // que lo necesita lo simula con page.route; el resto falla rápido y la app
     // sigue con lo guardado. Lo mismo con Supabase: el lector con IA pide su
     // sesión sola (ADR 241), y ningún test crea usuarios ni lee con IA de
-    // verdad; los de la nube lo simulan con page.route.
+    // verdad; los de la nube lo simulan con page.route. Sin proxy: detrás de
+    // uno (el contenedor de Claude) la regla de abajo no aplica y salen a internet.
     launchOptions: {
-      args: ['--host-resolver-rules=MAP api.frankfurter.dev 127.0.0.1, MAP www.datos.gov.co 127.0.0.1, MAP dqfpryvnerbluxmboick.supabase.co 127.0.0.1'],
+      args: ['--host-resolver-rules=MAP api.frankfurter.dev 127.0.0.1, MAP www.datos.gov.co 127.0.0.1, MAP dqfpryvnerbluxmboick.supabase.co 127.0.0.1', '--no-proxy-server'],
     },
   },
 

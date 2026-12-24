@@ -50,12 +50,12 @@ export function pantallaDelReparto(r, a, d) {
 /** Lo que se corrige en la hoja chica: una parte, o una nueva si `k` está vacío. */
 let _hoja = { nombre: '', k: '' };
 
-function _contenido(r, nombre, k, d) {
+function _contenido(r, nombre, k, d, a) {
   const p = r.partes.find(x => x.k === k);
   if (nombre === 'valor') return vista.hojaValor({ p, siempre: _siempre(p.fijoId), maximo: reparto.maximoDe(r, k) });
   if (nombre === 'cual') {
     const puestos = r.partes.filter(x => x.k !== k && x.monto > 0).map(x => x.fijoId);
-    return { ...hojaCual(d, { sin: [...puestos, p?.fijoId] }), pie: vista.pieDeCual };
+    return { ...hojaCual(d, { sin: [...puestos, p?.fijoId], soloValor: Boolean(a?.soloValor) }), pie: vista.pieDeCual };
   }
   return vista.hojaNuevo({ nombre: p && p.destino !== 'fijo' ? p.nombre : '', monto: p?.monto ?? reparto.faltaRepartir(r), destino: nombre === 'gasto' ? 'gasto' : 'nuevo', sugeridos: p && p.destino !== 'fijo' ? [] : reparto.nombresSugeridos(r) });
 }
@@ -68,12 +68,12 @@ function _contenido(r, nombre, k, d) {
 export function accionesDelReparto(en) {
   const poner = (r, foco) => { en.cerrarHoja(); en.poner({ ...r, fallo: false }, foco); };
   const deLaParte = k => `[data-k="${k}"]`;
-  const guardar = () => {
+  const guardar = (soloValor) => {
     const [r, d, a] = [en.reparto(), en.contexto(), en.anotacion()];
     const c = reparto.cuentasDelReparto(r, a, d.cuentas);
     if (!c.listo) { en.poner({ ...r, fallo: true }, '[data-action="reparto-guardar"]'); return; }
-    if (c.cuentaId === '' || c.corto > 0) { en.elegirCuenta(); return; }
-    const { titulo, queda, detalle, deshacer } = reparto.guardarReparto(r, { ...a, cuentas: d.cuentas }, en.factura);
+    if (!soloValor && (c.cuentaId === '' || c.corto > 0)) { en.elegirCuenta(); return; }
+    const { titulo, queda, detalle, deshacer } = reparto.guardarReparto(r, { ...a, cuentas: d.cuentas }, en.factura, { soloValor });
     en.cerrar();
     mostrarToast({ titulo, detalle: `${d.ocultos ? '' : queda}${detalle}`, accion: { texto: 'Deshacer', alTocar: deshacer } });
   };
@@ -98,11 +98,12 @@ export function accionesDelReparto(en) {
     'reparto-hoja': (el) => {
       const seguimos = Boolean(el.closest('.mini-hoja')) && el.dataset.hoja !== 'cual';
       _hoja = { nombre: el.dataset.hoja, k: el.dataset.k ?? (seguimos ? _hoja.k : '') };
-      en.hoja(_contenido(en.reparto(), _hoja.nombre, _hoja.k, en.contexto()), el);
+      en.hoja(_contenido(en.reparto(), _hoja.nombre, _hoja.k, en.contexto(), en.anotacion()), el);
     },
     'reparto-usar': (el) => { const campo = _el(`reparto-${el.dataset.campo}`); campo.value = el.dataset.campo === 'monto' ? miles(el.dataset.valor) : el.dataset.valor; campo.focus(); },
     'reparto-dato': dato,
-    'reparto-guardar': guardar,
+    'reparto-guardar': () => guardar(false),
+    'reparto-guardar-valores': () => guardar(true),
   };
 }
 

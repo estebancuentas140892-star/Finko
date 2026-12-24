@@ -2,7 +2,8 @@
  * boton-central.test.js - el "+" del teléfono según la sección (ADR 293). En
  * Día a día, Fijos, Deudas y Límites pregunta lo de ahí; en Inicio abre
  * "Apunte rápido" (apunte.test.js) y en las demás
- * "¿Qué anotamos?", con lo del lugar primero (ADR 288).
+ * "¿Qué anotamos?", con lo del lugar primero (ADR 288). Solo registra: lo que
+ * ya existe se paga o se abona en su sección (ADR 298).
  */
 
 import { test, expect } from '@playwright/test';
@@ -63,7 +64,7 @@ const guardar = page => page.click('#mano-pie [data-action="mano-guardar"]');
 for (const [hash, titulo, formas] of [
   ['gast', '¿En qué gastaste?', ['Hablar', 'Tomar foto', 'Subir foto o PDF', 'Pegar mensaje']],
   ['fijos', '¿Qué pago fijo es?', ['Foto o PDF de la factura', 'Hablar', 'Pegar mensaje']],
-  ['deudas', '¿Qué deuda es?', ['Hablar', 'Extracto o comprobante', 'Pegar mensaje']],
+  ['deudas', '¿Qué deuda es?', ['Hablar', 'Foto o PDF', 'Pegar mensaje']],
   ['presupuesto', '¿Cuál es tu límite?', ['Hablar']],
 ]) {
   test(`en #${hash} pregunta "${titulo}"`, async ({ page }) => {
@@ -84,22 +85,72 @@ test('en Día a día, tocar con qué se pagó abre el gasto con esa cuenta', asy
   await expect(page.locator('#mano-form [data-hoja="cuenta"]')).toContainText('Nequi');
 });
 
-test('en Fijos se paga el que falta con dos toques', async ({ page }) => {
+for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
+  test(`en ${nivel}, el + de Fijos y el de Deudas solo registran: lo que falta se paga en la lista`, async ({ page }) => {
+    await abrirEn(page, 'fijos', { config: { nivel, semanaVista: '2099-01-01' } });
+    await expect(page.locator('#anotar-cuerpo')).toContainText('¿Qué quieres crear?');
+    await expect(page.locator('#anotar-cuerpo [data-tipo]:not([data-tipo="fijos"])')).toHaveCount(0);
+    await expect(page.locator('#modal-anotar')).not.toContainText('Arriendo de diciembre');
+    await page.click('#modal-anotar [data-action="modal-close"]');
+    await page.goto('/#deudas');
+    await page.click('.nav-item--registrar');
+    await expect(page.locator('#anotar-cuerpo')).toContainText('¿A quién le debes?');
+    await expect(page.locator('#anotar-cuerpo [data-tipo]:not([data-tipo="deudas"])')).toHaveCount(0);
+    await expect(page.locator('#modal-anotar')).not.toContainText('Davivienda');
+    await page.click('#modal-anotar [data-action="modal-close"]');
+    await page.goto('/#fijos');
+    await page.locator('[data-action="fijo-pagar"][data-id="f"]').first().click();
+    await expect.poll(async () => (await datos(page)).gastos.map(g => [g.compromisoId, g.monto])).toEqual([['f', 300000]]);
+  });
+}
+
+test('en Fijos, nombrar uno que ya existe guarda cuánto llegó, sin pagarlo', async ({ page }) => {
   await abrirEn(page, 'fijos');
-  await page.click('[data-action="mano-abrir"][data-id="f"]');
-  await expect(page.locator('#mano-monto')).toHaveValue('300.000');
-  await guardar(page);
-  await expect(page.getByText('Quedó en Fijos')).toBeVisible();
-  await expect.poll(async () => (await datos(page)).gastos.map(g => [g.compromisoId, g.monto])).toEqual([['f', 300000]]);
-  // Sin nada por pagar, lo que se ofrece es crear.
-  await page.click('.nav-item--registrar');
-  await expect(page.locator('#anotar-cuerpo')).toContainText('¿Qué quieres crear?');
-  await expect(page.locator('.ano-caminos')).toHaveCount(0);
+  await page.fill('#anotar-texto', 'Arriendo 320 mil');
+  await expect(page.locator('#anotar-cuerpo')).toContainText('Queda su valor en Fijos, sin pagar.');
+  await expect(page.locator('#anotar-pie button')).toHaveText(['Guardar el valor']);
+  await page.click('#anotar-pie [data-action="anotar-pagar-despues"]');
+  await expect.poll(async () => { const s = await datos(page); return [s.gastos.length, s.compromisos.find(c => c.id === 'f').monto]; }).toEqual([0, 320000]);
 });
+
+test('en Fijos, decir que ya lo pagó lo deja pagado', async ({ page }) => {
+  await abrirEn(page, 'fijos');
+  await page.fill('#anotar-texto', 'Arriendo 300 mil');
+  await expect(page.locator('#anotar-cuerpo')).toContainText('Ya tiene ese valor en Fijos.');
+  await expect(page.locator('#anotar-pie button')).toHaveText(['Listo']);
+  await page.fill('#anotar-texto', 'Pagué el arriendo, 300 mil');
+  await page.locator('#anotar-pie').getByRole('button', { name: 'Guardar pago' }).click();
+  await expect.poll(async () => (await datos(page)).gastos.map(g => [g.compromisoId, g.monto])).toEqual([['f', 300000]]);
+});
+
+test('en Deudas, un valor o un crédito dicho es una deuda nueva; "aboné" sigue siendo un abono', async ({ page }) => {
+  await abrirEn(page, 'deudas');
+  await page.fill('#anotar-texto', 'Un crédito de 5 millones a 24 cuotas');
+  await expect(page.locator('.ano-tarjeta')).toHaveAttribute('data-parte', 'deudas');
+  await expect(page.locator('.ano-parece')).toHaveCount(0);
+  await expect(page.locator('#anotar-cuerpo')).toContainText('$5.000.000');
+  await page.fill('#anotar-texto', 'Aboné 100 mil a Davivienda');
+  await expect(page.locator('#anotar-cuerpo')).toContainText('Va a tu deuda');
+  await page.click('#anotar-pie .ini-boton--dinero');
+  await expect(page.locator('#mano-queda')).toHaveText('Quedas debiendo $800.000.');
+  await guardar(page);
+  await expect.poll(async () => (await datos(page)).compromisos.find(c => c.id === 'd').saldoTotal).toBe(800000);
+});
+
+for (const [que, titulo, mensaje] of [
+  ['un pago es un abono', 'Un abono', 'Bancolombia: Pagaste $150.000 a Davivienda desde tu cuenta *5678 el 22/12/2026 a las 09:12.'],
+  ['una compra con la tarjeta de crédito es un gasto', 'Tu gasto', 'Bancolombia: Compraste $45.900 en EXITO COLOMBIA con tu T.Cred *1234 el 22/12/2026 a las 09:12.'],
+]) {
+  test(`en Deudas, el mensaje de ${que}`, async ({ page }) => {
+    await abrirEn(page, 'deudas', { compromisos: [DEUDA, { ...DEUDA, id: 't', descripcion: 'Bancolombia', categoria: 'Tarjeta de crédito', cupoTotal: 3000000 }] });
+    await page.fill('#anotar-texto', mensaje);
+    await expect(page.locator('#anotar-titulo')).toHaveText(titulo);
+    if (titulo === 'Tu gasto') await expect(page.locator('#anotar-cuerpo')).toContainText('Esto parece un gasto');
+  });
+}
 
 test('en Fijos se crea uno por lo que es', async ({ page }) => {
   await abrirEn(page, 'fijos');
-  await page.click('[data-action="anotar-opcion"][data-valor="fijos"]');
   await page.click('[data-clase="servicio"]');
   await expect(page.locator('label[for="mano-nombre"]')).toHaveText('¿Qué servicio es?');
   await page.fill('#mano-monto', '48000');
@@ -111,7 +162,6 @@ test('en Fijos se crea uno por lo que es', async ({ page }) => {
 
 test('en Deudas se agrega lo que se le debe a una persona, con su fecha', async ({ page }) => {
   await abrirEn(page, 'deudas');
-  await page.click('[data-action="anotar-opcion"][data-valor="deudas"]');
   await page.click('[data-clase="persona"]');
   await page.fill('#mano-monto', '200000');
   await page.fill('#mano-nombre', 'Ana');
@@ -155,24 +205,22 @@ test('"No, es una deuda" pregunta cuál, con el valor puesto', async ({ page }) 
   await expect(page.locator('#mano-monto')).toHaveValue('18.000');
 });
 
-test('dentro de una deuda, el + la trae elegida', async ({ page }) => {
+test('dentro de una deuda, el + registra otra: esa se abona en su hoja', async ({ page }) => {
   await abrirEn(page, 'deudas', {}, '[data-action="deuda-ver"][data-id="d"]');
-  await expect(page.locator('#anotar-titulo')).toHaveText('¿Cuánto abonaste?');
-  await expect(page.locator('.ano-elegido')).toContainText('Davivienda');
-  await page.fill('#anotar-texto', '500 mil');
-  await expect(page.locator('#anotar-cuerpo')).toContainText('Davivienda');
-  await page.fill('#anotar-texto', '');
-  await page.click('.ano-elegido [data-valor="150000"]');
-  await expect(page.locator('#mano-queda')).toHaveText('Quedas debiendo $750.000.');
+  await expect(page.locator('#anotar-titulo')).toHaveText('¿Qué deuda es?');
+  await expect(page.locator('#modal-anotar')).not.toContainText('Davivienda');
+  await page.click('[data-clase="persona"]');
+  await page.fill('#mano-monto', '200000');
+  await page.fill('#mano-nombre', 'Ana');
   await guardar(page);
-  await expect.poll(async () => (await datos(page)).compromisos.find(c => c.id === 'd').saldoTotal).toBe(750000);
+  await expect.poll(async () => (await datos(page)).compromisos.map(c => [c.descripcion, c.saldoTotal ?? null])).toEqual([['Davivienda', 900000], ['Arriendo', null], ['Ana', 200000]]);
   // La copia de la barra se fue con la hoja: queda un solo botón de Registrar.
   await expect(page.locator('.nav-item--registrar')).toHaveCount(1);
 });
 
 test('dentro de un pago fijo, la barra también lleva a otra sección', async ({ page }) => {
   await abrirEn(page, 'fijos', {}, '[data-action="fijo-ver"][data-id="f"]');
-  await expect(page.locator('#anotar-titulo')).toHaveText('¿Cuánto pagaste?');
+  await expect(page.locator('#anotar-titulo')).toHaveText('¿Qué pago fijo es?');
   await page.click('#modal-anotar [data-action="modal-close"]');
   await page.locator('[data-action="fijo-ver"][data-id="f"]').first().click();
   await page.click('.sidebar--hoja a[href="#dash"]');
@@ -195,6 +243,13 @@ for (const ancho of [320, 360, 430]) {
       await abrirEn(page, hash, { compromisos: [{ ...DEUDA, descripcion: 'Cooperativa de ahorro y crédito de los trabajadores del departamento' }, ARRIENDO] });
       const seSale = await page.evaluate(() => [...document.querySelectorAll('#modal-anotar :is(button, p, b, span)')].filter(e => e.checkVisibility() && (e.getBoundingClientRect().right > window.innerWidth + 0.5 || e.getBoundingClientRect().left < -0.5 || e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline')).map(e => e.className || e.textContent));
       expect(seSale, hash).toEqual([]);
+      const partidas = await page.evaluate(() => [...document.querySelectorAll('#modal-anotar .mano-teja > b')].flatMap(b => [...b.textContent.matchAll(/\S+/g)].filter(({ index, 0: palabra }) => {
+        const r = document.createRange();
+        r.setStart(b.firstChild, index);
+        r.setEnd(b.firstChild, index + palabra.length);
+        return r.getClientRects().length > 1;
+      }).map(m => m[0])));
+      expect(partidas, hash).toEqual([]);
     }
   });
 }

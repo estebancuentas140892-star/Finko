@@ -13,7 +13,7 @@ import { miles } from '../infra/miles.js';
 import { parte } from '../infra/partes.js';
 import { esc, f } from '../infra/utils.js';
 import { boton, htmlFicha } from './anotar-vista.js';
-import { CLASES, CON_MAS_DATOS, DE_SIEMPRE, FORMULARIOS, GRUPOS, GRUPOS_DEL_APUNTE, GRUPOS_DE_CLASES, claseDe, nombreEnFicha } from './mano-tipos.js';
+import { CLASES, CON_MAS_DATOS, CON_OTRA_MONEDA, DE_SIEMPRE, FORMULARIOS, GRUPOS, GRUPOS_DEL_APUNTE, GRUPOS_DE_CLASES, claseDe, nombreEnFicha } from './mano-tipos.js';
 
 const _icono = tipo => `<span class="parte-icono" aria-hidden="true">${icon(FORMULARIOS[tipo].icono ?? parte(FORMULARIOS[tipo].parte).icono)}</span>`;
 const _LO_TUYO = { transferir: 'lo que pasaste', presto: 'lo que te deben', 'me-pagaron': 'lo que te pagaron' };
@@ -51,18 +51,18 @@ export const htmlBorrador = (m, texto, { seguir = 'mano-seguir-borrador', quitar
  * "¿Qué es?": todo lo que se puede llenar. Desde "Apunte rápido", lo que ya
  * se puede apuntar ahí va de último, por los datos que ahí no se piden.
  */
-export const htmlTodas = ({ elegido, ofrece, delApunte = false }) => (delApunte ? GRUPOS_DEL_APUNTE : GRUPOS).map(([titulo, tipos]) => [titulo, tipos.filter(ofrece)]).filter(([, tipos]) => tipos.length).map(([titulo, tipos]) => `
+export const htmlTodas = ({ elegido, ofrece, delApunte = false, otraMoneda = true }) => (delApunte ? GRUPOS_DEL_APUNTE : GRUPOS).map(([titulo, tipos]) => [titulo, tipos.filter(ofrece)]).filter(([, tipos]) => tipos.length).map(([titulo, tipos]) => `
   <section class="mano-elegir">
     <h3 class="ano-titulo">${titulo}</h3>
     <div class="mano-tejas">${tipos.map(t => `
       <button type="button" class="mano-teja mano-teja--alta" data-action="mano-tipo" data-tipo="${t}" data-parte="${FORMULARIOS[t].parte}" aria-pressed="${t === elegido}">
-        <span class="mano-teja__cab">${_icono(t)}${t === elegido ? _listo : ''}</span><b>${nombreEnFicha(t)}</b><span>${(delApunte && CON_MAS_DATOS[t]) || FORMULARIOS[t].para}</span>
+        <span class="mano-teja__cab">${_icono(t)}${t === elegido ? _listo : ''}</span><b>${nombreEnFicha(t)}</b><span>${(delApunte && (otraMoneda ? CON_OTRA_MONEDA : CON_MAS_DATOS)[t]) || FORMULARIOS[t].para}</span>
       </button>`).join('')}
     </div>
   </section>`).join('') + (delApunte ? `<button type="button" class="mano-todas" data-action="apunte-mensaje">${icon('nota')}Pegar un mensaje del banco</button>` : '');
 
 /** El dibujo de algo que ya existe: el logo de su marca o el de lo que es. */
-export const htmlLogoDe = (tipo, x) => {
+const _logoDe = (tipo, x) => {
   const marca = marcaPorNombre(x.nombre);
   if (marca) return `<span class="ano-logo" aria-hidden="true">${tejaMarca(marca)}</span>`;
   const { icono } = CLASES.aQuien[x.aQuien] ?? {};
@@ -70,35 +70,18 @@ export const htmlLogoDe = (tipo, x) => {
 };
 const _textosDe = x => `<span class="mano-textos"><b>${esc(x.nombre)}</b><span>${x.sub}</span></span>`;
 
-/**
- * Lo que ya existe, para tocar cuál se pagó.
- * @param {string} tipo 'abono' o 'pago-fijo'.
- * @param {{ id: string, nombre: string, sub: string, aQuien?: string }[]} lista
- */
-export const htmlLosQueHay = (tipo, lista) => `
-  <ul class="mano-lista" role="list">${lista.map(x => `
-    <li><button type="button" class="mano-opcion" data-action="mano-abrir" data-tipo="${tipo}" data-id="${esc(x.id)}">${htmlLogoDe(tipo, x)}${_textosDe(x)}${icon('chevron-right')}</button></li>`).join('')}
-  </ul>`;
-
 /** Lo nuevo que se puede crear, por lo que es. @param {string} tipo 'fijos' o 'deudas'. */
 export function htmlClases(tipo) {
   const { clases, parte: parteDe } = FORMULARIOS[tipo];
   return GRUPOS_DE_CLASES[clases].map(([rotulo, ids]) => `
     ${rotulo ? `<p class="mano-rotulo">${rotulo}</p>` : ''}
-    <div class="mano-tejas">${ids.map((id) => {
+    <div class="mano-tejas mano-tejas--clases">${ids.map((id) => {
     const c = CLASES[clases][id];
     return `<button type="button" class="mano-teja" data-action="mano-abrir" data-tipo="${tipo}" data-clase="${id}" data-parte="${parteDe}"><span class="parte-icono" aria-hidden="true">${iconoCategoria(c.icono)}</span><b>${c.nombre}</b>${ids.length === 1 ? icon('chevron-right') : ''}</button>`;
   }).join('')}</div>`).join('');
 }
 
-/** "¿Qué deuda es?": lo que ya existe y lo nuevo, en la misma pantalla (ADR 293). */
-export function htmlQueEs(tipo, lista) {
-  const [nuevo, deSiempre] = FORMULARIOS[tipo].caminos;
-  return `${lista.length ? `<section class="mano-elegir"><h3 class="ano-titulo">${deSiempre.titulo}</h3>${htmlLosQueHay(deSiempre.tipo, lista)}</section>` : ''}
-  <section class="mano-elegir"><h3 class="ano-titulo">${nuevo.titulo}</h3>${htmlClases(tipo)}</section>`;
-}
-
-/** Las dos cosas que se pueden anotar de una parte. */
+/** Guardar en el fondo o sacar de él. */
 export const htmlCaminos = tipo => FORMULARIOS[tipo].caminos.map(c => `
   <button type="button" class="mano-camino" data-action="mano-camino" data-tipo="${c.tipo}">
     <span class="mano-camino__icono" aria-hidden="true">${icon(c.icono)}</span><span class="mano-textos"><b>${c.titulo}</b><span>${c.para}</span></span>${icon('chevron-right')}
@@ -138,14 +121,14 @@ const _seccion = (titulo, cuerpo, error, campo, otra = '') => `
  */
 export function htmlCual(m, lista, error) {
   const elegido = lista.find(x => x.id === m.id);
-  const fila = (x, extra, final) => `<button type="button" class="mano-opcion" ${extra}>${htmlLogoDe(m.tipo, x)}${_textosDe(x)}${final}</button>`;
+  const fila = (x, extra, final) => `<button type="button" class="mano-opcion" ${extra}>${_logoDe(m.tipo, x)}${_textosDe(x)}${final}</button>`;
   return _seccion(FORMULARIOS[m.tipo].cual, elegido
     ? fila(elegido, lista.length > 1 ? 'data-action="mano-hoja" data-hoja="cual" aria-haspopup="dialog"' : 'disabled', lista.length > 1 ? icon('chevron-down') : '')
     : `<ul class="mano-lista" role="list">${lista.map(x => `<li>${fila(x, `data-action="mano-poner" data-campo="id" data-valor="${esc(x.id)}"`, icon('chevron-right'))}</li>`).join('')}</ul>`, error, 'cual');
 }
 
 /** Los mismos, en la hoja de cambiar cuál. */
-export const htmlHojaCual = (m, lista) => `<ul class="mano-lista" role="list">${lista.map(x => `<li><button type="button" class="mano-opcion" data-action="mano-poner" data-campo="id" data-valor="${esc(x.id)}" aria-pressed="${x.id === m.id}">${htmlLogoDe(m.tipo, x)}${_textosDe(x)}${x.id === m.id ? _listo : ''}</button></li>`).join('')}</ul>`;
+export const htmlHojaCual = (m, lista) => `<ul class="mano-lista" role="list">${lista.map(x => `<li><button type="button" class="mano-opcion" data-action="mano-poner" data-campo="id" data-valor="${esc(x.id)}" aria-pressed="${x.id === m.id}">${_logoDe(m.tipo, x)}${_textosDe(x)}${x.id === m.id ? _listo : ''}</button></li>`).join('')}</ul>`;
 
 const _otra = (hoja, texto, dicho) => `<button type="button" class="mano-cual__otra" data-action="mano-hoja" data-hoja="${hoja}" aria-haspopup="dialog" aria-label="${esc(dicho)}">${esc(texto)}</button>`;
 const _deUnToque = (campo, lista, elegido) => `<div class="ano-fichas">${lista.map(x => `<button type="button" class="ano-ficha" data-action="mano-poner" data-campo="${campo}" data-valor="${esc(x.id)}" aria-pressed="${x.id === elegido}">${x.html ?? ''}<span>${esc(x.nombre)}</span></button>`).join('')}</div>`;
@@ -262,4 +245,4 @@ export const htmlHojaCasilla = ({ tipo, rotulo, valor }) => `
 /** Lo que se sabe de cada cosa que ya existe. */
 export const subDe = (tipo, x, plata) => (tipo === 'abono' ? `Debes ${esc(plata(x.debe))}.${x.cuota ? ` ${x.aQuien === 'tarjeta' ? 'Mínimo' : 'Cuota'} ${esc(f(x.cuota))}` : ''}`
   : tipo === 'pago-fijo' ? [x.cuando, x.son].filter(Boolean).map(t => `${esc(t)}.`).join(' ')
-  : tipo === 'me-pagaron' ? `Te debe ${esc(plata(x.debe))}` : `Llevas ${esc(plata(x.lleva))} de ${esc(f(x.meta))}`);
+  : `Te debe ${esc(plata(x.debe))}`);

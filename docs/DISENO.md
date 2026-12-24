@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: cómo se ve, habla y se comporta Finko hoy.** Lo leen las dos cuentas antes de tocar una pantalla o de pedirle algo a Claude Design.
 > Rige el **teléfono**. El computador sigue con [DESIGN_SYSTEM](DESIGN_SYSTEM.md) hasta que se diseñe.
 > NO contiene: los valores exactos (`styles/tokens.css` y `styles/themes.css`), las piezas y las reglas con número (R10 en adelante) ([DESIGN_SYSTEM](DESIGN_SYSTEM.md)), dónde vive cada pantalla ([`contexto/`](contexto/README.md)) ni el porqué ([DECISIONS](DECISIONS/README.md)). Techo: 9 KB.
-> Revisado: 2026-12-23. Comparado con la página "Contexto" del lienzo: 2026-12-23.
+> Revisado: 2026-12-24. Comparado con la página "Contexto" del lienzo: 2026-12-24.
 
 ---
 
@@ -41,6 +41,7 @@ El lienzo vigente es ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgM
 - **La persona no llena datos.** Finko los entiende y ella corrige lo que esté mal.
 - **No inventa.** Si falta un dato, lo dice o lo pide. Si es un cálculo, lo aclara.
 - **No promete avisos.** Cerrada no puede avisar: se escribe "Lo verás en Inicio", nunca "te avisamos". Quien suena es el calendario del teléfono ([ADR 292](DECISIONS/292-tus-recordatorios.md)).
+- **Todo se encuentra en máximo dos toques,** sin instrucciones ni tutoriales.
 - **Todo se puede deshacer.** Al guardar, cambiar o borrar se ve qué pasó.
 - **Una sola cuenta del dinero** ([ADR 270](DECISIONS/270-inicio-por-niveles-en-el-telefono.md)): *disponible* es lo que hay en las cuentas; *libre*, lo disponible menos el fondo; *puedes gastar*, lo libre menos los pagos hasta fin de mes. Un fondo que no está a la mano va aparte. Lo que va a reservas, metas e inversiones ya salió de la cuenta.
 
@@ -48,10 +49,19 @@ El lienzo vigente es ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgM
 
 ## 4. Cada cosa en su lugar
 
+Regla del usuario (2026-12-24, [ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibujar o programar algo, se mira en cuál de los tres va:
+
+| Lugar | Para qué |
+|---|---|
+| **Inicio** | Alertar de lo importante y llevar a donde se resuelve |
+| **Cada sección y apartado** | Guardar el historial de lo que se hizo ahí. En ella se paga, se abona, se aporta, se cobra y se corrige |
+| **El +** | Llenar los datos de un registro nuevo, a mano, por voz o con el lector. Queda en el historial de su sección |
+
 - **Inicio es un cartel** ([ADR 287](DECISIONS/287-inicio-es-un-cartel.md)): cuánto dinero hay, Por resolver, Calendario, Ten cuidado, Finko te aconseja, Dónde está tu dinero, Tu semana y Novedades. Sin gastos del mes, estadísticas ni análisis.
 - **Los avisos viven en Inicio** ([ADR 284](DECISIONS/284-los-avisos-viven-en-inicio.md)). Las secciones son tranquilas: dicen cómo va cada cosa, sin tarjetas de alerta.
 - **Un consejo a la vez** ([ADR 286](DECISIONS/286-finko-te-aconseja-en-inicio.md)), con los números de la persona, "Ver por qué" y "Ahora no". Nunca recomienda un banco.
 - **El + es el centro** ([ADR 293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)): en Inicio es "Apunte rápido"; en cada sección pregunta lo de esa sección. Solo salen las formas que sirven ahí.
+- **El + no ofrece pagar.** Si la persona dice "pagué la luz", Finko lo marca en ese pago y no crea otro. Una factura deja su valor, sin pagarla. Única excepción: sacar del fondo, mientras no exista en su sección.
 - **La sección no repite el +** ([ADR 289](DECISIONS/289-la-seccion-no-repite-el-mas.md)). Solo una sección vacía lleva botón, y abre ese mismo +.
 
 ---
@@ -62,7 +72,7 @@ El lienzo vigente es ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgM
 - **Un color para cada parte** ([ADR 272](DECISIONS/272-un-color-para-cada-parte.md)), igual en todas las pantallas y siempre con su nombre o ícono.
 - **Rojo** solo para lo vencido, **ámbar** para tener cuidado, **verde** para lo que va bien.
 - **Lo que informa lleva la forma del logo; lo que se toca es redondo.** Un solo botón lleno por pantalla.
-- **Pocas cajas y cifras grandes.** Las fichas llenan el renglón, sin huecos.
+- **Pocas cajas y cifras grandes.** Las fichas llenan el renglón, sin huecos, y van juntas las que quepan.
 - **Logos de empresas y bancos** ([ADR 281](DECISIONS/281-el-logo-de-la-empresa.md)); sin logo oficial, las iniciales sobre su color.
 - **Tino:** máximo uno por pantalla y con sus dibujos originales. Los crea el usuario; Claude no los redibuja.
 - **No va:** vidrio borroso, brillos, videos, animaciones que no paran, rachas, puntos ni lecciones.

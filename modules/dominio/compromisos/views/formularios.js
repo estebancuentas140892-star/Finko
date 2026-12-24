@@ -12,6 +12,7 @@
 
 import { miles } from '../../../infra/miles.js';
 import { catalogoMonedas, MONEDA_BASE } from '../../../infra/monedas.js';
+import { seMuestra } from '../../../infra/nivel.js';
 import { codigosGuardados } from '../../../infra/cotizaciones.js';
 import { S } from '../../../core/state.js';
 import { f, esc as _esc, hoy } from '../../../infra/utils.js';
@@ -594,7 +595,7 @@ export function renderFormGastoFijo({ categoriaActual = '' } = {}) {
           <input id="gfijo-monto" name="monto" class="input input--big-amount" type="text" placeholder="0" required aria-required="true"
                  autocomplete="off" inputmode="numeric" data-miles />
         </div>
-        <button type="button" class="gfijo-moneda" data-moneda="otra">¿Te lo cobran en otra moneda?</button>
+        ${seMuestra('otra-moneda') ? '<button type="button" class="gfijo-moneda" data-moneda="otra">¿Te lo cobran en otra moneda?</button>' : ''}
       </div>
       ${htmlCamposMoneda(codigosGuardados())}
 
@@ -647,7 +648,7 @@ export function renderFormGastoFijo({ categoriaActual = '' } = {}) {
         <div class="gfijo-nueva__campo">
           <label for="gfijo-categoria-nueva-nombre" class="label">¿Cómo se llama?</label>
           <input data-texto="entidad" id="gfijo-categoria-nueva-nombre" name="categoriaNuevaNombre" class="input" type="text"
-                 placeholder="Ej. Parqueadero, Clases de inglés" autocomplete="off" required aria-required="true" />
+                 placeholder="Ej. Clases de inglés, Lavandería" autocomplete="off" required aria-required="true" />
         </div>
         ${renderIconoPicker(ICONOS_CATEGORIA_PERSONALIZADA, { id: 'gfijo-categoria-nueva-icono', nombreCampo: 'categoriaNuevaIcono', label: 'Elige un ícono', abierto: true })}
         <p class="form-hint">La encontrarás en «Tus categorías» al registrar otro gasto fijo.</p>
