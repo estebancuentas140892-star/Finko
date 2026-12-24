@@ -2,7 +2,7 @@
 
 > Este archivo responde **una sola pregunta: cómo se lleva un pedido desde el chat hasta la app.** Es igual para las dos cuentas.
 > NO contiene: qué se está haciendo ahora ([RELEVO](RELEVO.md)), cómo se ve la app ([DISENO](DISENO.md)), las reglas del código ([CLAUDE.md](../CLAUDE.md)) ni los comandos ([README](../README.md)). Techo: 6 KB.
-> Revisado: 2026-12-23.
+> Revisado: 2026-12-24.
 
 ---
 
@@ -83,3 +83,17 @@ Una regla vive en **un solo lugar**. Los demás la enlazan.
 | algo que el usuario decidió hoy y todavía no tiene lugar | [RELEVO](RELEVO.md), sección 4 |
 
 El porqué de una decisión con alternativas descartadas va en un [ADR](DECISIONS/README.md).
+
+---
+
+## 7. Cómo se escribe un documento
+
+Para que cualquier persona lo entienda de un vistazo (ORD.2):
+
+1. Abrir con **"Para qué sirve este archivo"** en 2 a 4 viñetas.
+2. Pasos en orden: lista numerada. Elementos sueltos: viñetas. Datos con columnas: tabla.
+3. Párrafos de 3 líneas como máximo; lo que pase de ahí se parte en viñetas.
+4. Con más de 5 secciones, una lista **"Contenido"** al principio.
+5. La historia (qué cambió y cuándo) va al CHANGELOG, nunca al encabezado.
+
+ADR, CHANGELOG y fichas de contexto conservan su plantilla.

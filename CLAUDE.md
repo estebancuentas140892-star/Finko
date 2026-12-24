@@ -2,7 +2,7 @@
 
 > Punto de entrada para Claude Code y cualquier asistente de IA al abrir esta carpeta.
 > Acá vive la **norma**. Los procedimientos viven en `.claude/skills/`; la referencia, en `docs/`.
-> Revisado: 2026-12-23.
+> Revisado: 2026-12-24.
 
 ---
 
@@ -141,6 +141,8 @@ Aplica a **todo texto** del proyecto: respuestas en chat, commits, comentarios d
 **Excepción única:** los guiones largos que vengan en datos del usuario por copy/paste externo (ej. un CSV importado) se preservan tal cual. La regla aplica a lo que escribimos nosotros.
 
 **Estado:** limpieza terminada, cero U+2014 y U+2013 en archivos trackeados. La verificación es la compuerta 3 de la skill `cerrar-tarea`.
+
+**Formato de los documentos** (desde ORD.2): [METODO](docs/METODO.md), sección 7.
 
 ---
 

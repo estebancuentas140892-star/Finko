@@ -48,13 +48,8 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 ### El tope del arriendo con el IPC (ARR.1, ADR 295)
 
 - **Cuenta:** Esteban, desde el 2026-12-23. [PR 123](https://github.com/estebancuentas140892-star/Finko/pull/123) en borrador.
-- **Va en:** el pedido a Claude Design está escrito ([`tope-del-arriendo.md`](relevo/tope-del-arriendo.md)). No se programa hasta que el usuario apruebe el dibujo.
-- **Se espera:** que el usuario lo pegue en el lienzo y apruebe el dibujo.
-
-### Documentos fáciles de leer (ORD.2)
-
-- **Cuenta:** Esteban. **Detenido** desde el 2026-12-16 en el [PR 4](https://github.com/estebancuentas140892-star/Finko/pull/4).
-- **Se espera:** decidir si se pone al día con `main` o se cierra.
+- **Va en:** programando. El usuario eligió no esperar el dibujo: el aviso usa "Por resolver" y la ficha del fijo como ya están ([`tope-del-arriendo.md`](relevo/tope-del-arriendo.md) queda como especificación).
+- **Se espera:** que el usuario lo revise en la vista previa del PR.
 
 ---
 

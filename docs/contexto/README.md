@@ -1,10 +1,13 @@
-# Contexto técnico por funcionalidad - Finko Claude
+# Fichas de contexto: cómo funciona cada sección por dentro
 
-> Revisado: 2026-12-22.
+> Revisado: 2026-12-24.
 
-> Registro técnico permanente. Una ficha por sección de la app; dentro de cada ficha, un bloque por funcionalidad.
-> Objetivo: cada funcionalidad se analiza a fondo **una sola vez**, el resultado queda escrito aquí y las sesiones futuras lo reutilizan en vez de volver a recorrer el proyecto.
-> Reglas de workflow asociadas: [`/CLAUDE.md`](../../CLAUDE.md) sección 2 (continuidad, fuente única) y sección 3 (antes de explorar), más las skills `triaje-tarea` y `cerrar-tarea`.
+**Para qué sirve esta carpeta**
+
+- Hay **una ficha por sección** de la app, y dentro de cada ficha, un bloque por funcionalidad.
+- Cada funcionalidad se analiza a fondo **una sola vez**: lo que se encuentra queda escrito aquí para no volver a recorrer el código.
+- El índice de fichas está en la sección 4.
+- Reglas relacionadas: secciones 2 y 3 de [`/CLAUDE.md`](../../CLAUDE.md) y las skills `triaje-tarea` y `cerrar-tarea`.
 
 ---
 
@@ -18,7 +21,7 @@
 | ¿Qué se hizo y cuándo? | [`CHANGELOG.md`](../CHANGELOG.md) |
 | ¿Qué errores conocidos hay? | [`BUGS.md`](../BUGS.md) |
 
-La ficha no duplica esos documentos: enlaza a ellos. Su valor es el detalle quirúrgico (archivo + función + relaciones + riesgos) que hoy solo se obtiene recorriendo el código.
+La ficha no repite esos documentos: los enlaza. Su valor es el detalle fino (archivo, función, relaciones y riesgos) que de otra forma solo se obtiene leyendo el código.
 
 ---
 

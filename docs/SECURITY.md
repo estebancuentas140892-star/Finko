@@ -1,14 +1,28 @@
-# SECURITY - Finko Claude
+# Seguridad
 
-> Revisado: 2026-12-23.
+> Revisado: 2026-12-24.
 
-> Política de seguridad, modelo de amenaza y prácticas recomendadas para el proyecto.
+**Para qué sirve este archivo**
+
+- Explica de qué se protege Finko y cómo.
+- Es **obligatorio leerlo antes de tocar dependencias** (`package.json`).
+
+**Contenido**
+
+1. Modelo de amenaza
+2. Por qué pnpm y no npm
+3. Migración a pnpm (hecha)
+4. Rutina de seguridad
+5. Cabeceras de seguridad en producción
+6. Cómo reportar una vulnerabilidad
+7. Auditorías hechas
+8. La nube (Supabase)
 
 ---
 
 ## 1. Modelo de amenaza
 
-Desde el [ADR 096](DECISIONS/096-finko-en-la-nube-con-supabase.md) Finko tiene dos modos. **El segundo existe desde NUBE.1 (2026-10-27)**, en prueba cerrada.
+Desde el [ADR 096](DECISIONS/096-finko-en-la-nube-con-supabase.md) Finko tiene dos modos. El segundo existe desde NUBE.1 (2026-10-27), en prueba cerrada.
 
 | Componente | Sin cuenta (hoy) | Con cuenta (desde NUBE.1) |
 |---|---|---|
@@ -19,26 +33,51 @@ Desde el [ADR 096](DECISIONS/096-finko-en-la-nube-con-supabase.md) Finko tiene d
 | Datos del usuario | Solo `localStorage` | `localStorage` (la copia que manda) y una copia en la nube |
 | Recursos externos | Cero: sin CDNs, fonts remotas ni analytics | Igual, más `connect-src` al dominio del proyecto |
 
-**Vector de siempre:** el supply chain de las dependencias de desarrollo (Vitest, Playwright, ESLint), que corren en la máquina del developer. esbuild además escribe lo que se publica (ADR 294): versión fija, y subirla se revisa como un cambio de la app. **Vectores nuevos con cuenta:** reglas RLS mal escritas (la fuga más común en Supabase), robo de sesión por XSS, toma de cuenta, código de vinculación del niño adivinado y dispositivo perdido con la sesión abierta. Sus reglas: sección 8.
+**Riesgos que se vigilan**
+
+- **Siempre:** una dependencia de desarrollo comprometida (Vitest, Playwright, ESLint). Corren en la máquina de quien desarrolla, con sus permisos.
+- **Al publicar:** esbuild escribe lo que se publica ([ADR 294](DECISIONS/294-los-archivos-se-juntan-al-publicar.md)). Va con versión fija, y subirla se revisa como un cambio de la app.
+- **Con cuenta:**
+  - Reglas de acceso (RLS) mal escritas: la fuga más común en Supabase.
+  - Robo de la sesión por XSS.
+  - Toma de la cuenta.
+  - Adivinar el código de vinculación del niño.
+  - Un teléfono perdido con la sesión abierta.
+- Las reglas contra cada riesgo están en la sección 8.
 
 ---
 
 ## 2. Por qué pnpm y no npm
 
-Los scripts `preinstall`, `install` y `postinstall` de npm corren solos al instalar, con los permisos del usuario, y una dependencia transitiva comprometida basta para tomar la máquina (`event-stream` 2018, `ua-parser-js` 2021, `node-ipc` 2022, tipo-squatting 2023, oleadas "shai-hulud" 2024-2025). pnpm v10+ no corre scripts de install salvo lista blanca (`onlyBuiltDependencies`), no instala paquetes publicados hace menos de N días (`minimum-release-age`), verifica la integridad del store y respeta el lockfile en CI.
+**El problema con npm**
+
+- Al instalar, npm corre solos los scripts `preinstall`, `install` y `postinstall`, con los permisos de tu usuario.
+- Basta una dependencia escondida y comprometida para tomar la máquina. Ya pasó: `event-stream` (2018), `ua-parser-js` (2021), `node-ipc` (2022) y las oleadas "shai-hulud" (2024-2025).
+
+**Lo que hace pnpm (v10 o más)**
+
+- No corre scripts de instalación, salvo una lista blanca (`onlyBuiltDependencies`).
+- No instala paquetes publicados hace menos de N días (`minimum-release-age`).
+- Verifica la integridad de lo descargado y respeta el lockfile.
 
 ## 3. Migración a pnpm (hecha)
 
-**Ejecutada el 2026-05-18** con pnpm v11.1.3. Defensas activas en `/.npmrc`: `minimum-release-age=7`, `only-built-dependencies` (`esbuild`, `@vitest/coverage-v8`), `frozen-lockfile=true`. Vercel detecta `pnpm-lock.yaml` solo. La guía paso a paso vive en el historial de este archivo (commit `dc94488` y anteriores).
+- **Hecha el 2026-05-18** con pnpm v11.1.3.
+- Defensas activas en `/.npmrc`:
+  - `minimum-release-age=7`
+  - `only-built-dependencies` (`esbuild`, `@vitest/coverage-v8`)
+  - `frozen-lockfile=true`
+- Vercel detecta `pnpm-lock.yaml` solo.
+- La guía paso a paso quedó en el historial de este archivo (commit `dc94488` y anteriores).
 
 ---
 
-## 4. Workflow de seguridad continuo
+## 4. Rutina de seguridad
 
 ### Antes de agregar una dependencia nueva
 
-1. **¿La necesitamos realmente?** Finko evita dependencies - todo lo posible vanilla.
-2. **¿Quién la mantiene?** Preferir libs con autor conocido, > 1 año en npm, weekly downloads sólidas.
+1. **¿De verdad hace falta?** Finko evita dependencias: todo lo posible se hace en JavaScript puro.
+2. **¿Quién la mantiene?** Preferir librerías con autor conocido, más de 1 año en npm y descargas semanales sólidas.
 3. **¿Tiene `postinstall` / `preinstall`?**
    ```bash
    pnpm view <paquete> scripts
@@ -66,9 +105,9 @@ pnpm update --interactive # actualizar selectivamente
 
 ---
 
-## 5. Headers de seguridad en producción
+## 5. Cabeceras de seguridad en producción
 
-Ver `vercel.json` (la app se publica en Vercel). Headers actuales en producción:
+Viven en `vercel.json` (la app se publica en Vercel). Las de hoy:
 
 - `X-Frame-Options: DENY` - bloquea iframes externos
 - `X-Content-Type-Options: nosniff` - desactiva MIME sniffing
@@ -81,9 +120,9 @@ _(todos los hallazgos críticos del audit 2026-05-18 resueltos - H1, H2, H3 ✅)
 
 ---
 
-## 6. Reporte de vulnerabilidades
+## 6. Cómo reportar una vulnerabilidad
 
-Finko no es un servicio público - no hay programa formal de bug bounty.
+Finko no es un servicio público: no hay programa de recompensas.
 
 Si encuentras un problema de seguridad en el código del proyecto:
 
@@ -93,7 +132,7 @@ Si encuentras un problema de seguridad en el código del proyecto:
 
 ---
 
-## 7. Audits realizados
+## 7. Auditorías hechas
 
 | Fecha | Versión | Hallazgos | Documento |
 |---|---|---|---|
