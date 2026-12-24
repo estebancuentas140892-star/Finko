@@ -45,12 +45,6 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
-### BUG-059: decir con qué banco se pagó no paga un fijo (cuenta de Esteban)
-- **Rama:** `claude/project-thread-8qjcbd`, [PR 133](https://github.com/estebancuentas140892-star/finko/pull/133), desde el 2026-12-24.
-- **Qué hace:** "mercado 50 mil con Bancolombia" es un gasto, aunque haya un fijo llamado "Seguro Bancolombia".
-- **Toca:** `apartado.js`, `pago-dicho.js` y `entender.js` (`modules/dominio/documentos/`), `mano.js` y `mano-datos.js` (`modules/ui/`). SW v1077.
-- **Falta:** que Esteban diga si se une.
-
 ---
 
 ## 3. Claude Design
