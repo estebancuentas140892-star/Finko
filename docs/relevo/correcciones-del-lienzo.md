@@ -4,7 +4,7 @@
 > **Se pega con** las ocho imágenes `hoy-1` a `hoy-7` y `hoy-12` (la app de hoy en los tres niveles, con los mismos datos inventados del lienzo).
 > **Qué va hecho:** la primera parte del texto anterior. Sistema Finko, "Contexto" e Inicio ya están en el estilo aprobado (revisado el 2026-12-24, 1:50 p. m., cuando el usuario avisó que Claude Design terminó). Este texto lo reemplaza: ordena las ventanas, pone la plantilla de cuatro filas y lleva solo lo que falta.
 > **La plantilla:** el usuario pidió claro y oscuro, cada tamaño, los tres niveles y la app de hoy, sin una fila interminable de diseños. Por eso cada teléfono sale una sola vez y las columnas son siempre los niveles.
-> **El estilo:** qué se aprobó y sus valores están en `tres-disenos.md` y `estilo/`, en esta carpeta (PR 127).
+> **El estilo:** qué se aprobó y sus valores están en [`tres-disenos.md`](tres-disenos.md) y [`estilo/`](estilo/README.md).
 > **Al pegarlo se acepta una propuesta:** en el + de Día a día, "Lo que más anotas" va antes de "¿Con qué pagaste?". Esa lista ya existe en el lienzo y en la app (`loQueMasAnotas()`): es la idea de "Lo de siempre", y no se dibuja otra vez con otro nombre. "Apunte rápido" no la lleva: el usuario ya lo aprobó así, y es para lo inesperado.
 
 ```

@@ -50,13 +50,13 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
-- **Rama:** `claude/project-thread-s4jpk7`, PR 131 en borrador, cuenta de Esteban. Última subida: 2026-12-24, 2:05 p. m.
+- **Rama:** `claude/project-thread-s4jpk7`, PR 131 en borrador, cuenta de Esteban. Última subida: 2026-12-24, 1:56 p. m.
 - **Qué es:** los pedidos de todo lo que falta por dibujar, en orden (sección 3). Solo documentos: la app no cambia.
-- **Ya está:** los diez, con las ventanas en el orden de la app, y las imágenes de la app de hoy en los tres niveles.
+- **Ya está:** los diez, las imágenes de la app de hoy en los tres niveles y el estilo aprobado, que venía del PR 127.
 - **En el lienzo:** Sistema Finko, "Contexto" e Inicio ya están en el estilo aprobado. Falta ordenarlo y seguir con las demás ventanas.
 - **Se espera:** que el usuario pegue el 1, con `hoy-1` a `hoy-7` y `hoy-12`, en el mismo chat donde trabaja con Claude Design.
 - **Siguiente paso:** cuando Claude Design termine la parte 1, revisar Inicio en la plantilla de cuatro filas contra la app. Cada ventana aprobada se programa en su propio frente.
-- **Las imágenes** no están en el repositorio: las tiene Esteban. Una por ventana, con datos inventados y la versión de la app; al publicar una ventana, se rehace la suya y se borra la anterior.
+- **Las imágenes** no están en el repositorio: las tiene Esteban. Una por ventana, con datos inventados; al publicarla, se rehace la suya y se borra la anterior.
 
 ---
 
@@ -64,7 +64,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 **Lienzo:** ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp). La página "Contexto" es la copia de [DISENO](DISENO.md) que lee Claude Design. **Lo tiene:** la cuenta de Esteban, desde el 2026-12-23.
 
-**Primero el 1, después lo demás.** Ordena el lienzo como la app ([DISENO](DISENO.md), sección 7) y lo lleva al estilo aprobado el 2026-12-24, que nació en ["Finko · Tres diseños"](https://claude.ai/artifact/L6xhgqnbANG678imEM2R1S) (PR 127). Ese otro lienzo queda de referencia: desde el 1, todo se dibuja en "Finko · Rediseño".
+**El estilo aprobado el 2026-12-24** nació en ["Finko · Tres diseños"](https://claude.ai/artifact/L6xhgqnbANG678imEM2R1S), que queda de referencia. Qué se aprobó: [`tres-disenos.md`](relevo/tres-disenos.md). Cómo se ve: [`estilo/`](relevo/estilo/README.md). Todo se dibuja con él en "Finko · Rediseño". **Primero el 1,** que ordena el lienzo como la app ([DISENO](DISENO.md), sección 7).
 
 | Orden | Pedido | Estado | Texto |
 |---|---|---|---|
@@ -89,6 +89,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 - **2026-12-23, Finko se comporta como la entidad real.** La tarjeta de crédito es un medio de pago: la deuda aparece sola al usarla y baja al pagarla. No se agrega a mano desde Deudas.
 - **2026-12-23, de la revisión como tres personas, primero los errores pequeños** ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). Lo demás (contar hasta el próximo sueldo, Metas y Reservas como el Fondo) se decide después.
 - **2026-12-23, antes de hacer un cambio pedido:** decir qué otra parte de la app toca y, si hay una idea mejor, proponerla. No se aplica tal cual sin pensarlo.
+- **2026-12-24, estilo nuevo aprobado para todo Finko.** También cambia Inicio: "Te faltan" sube a la portada, Calendario es un renglón de "Por resolver" y Novedades sale solo si hay algo que sirva hoy. La app sigue igual hasta programarlo. Detalle: [`tres-disenos.md`](relevo/tres-disenos.md).
 - **2026-12-24, para qué sirve cada sección.** Inicio es solo alertas, avisos y un vistazo rápido de dónde actuar. En [OBJETIVO](OBJETIVO.md), sección 3, lo que está en cursiva es propuesta: se vuelve regla cuando el usuario lo confirme.
 - **2026-12-23, qué espera el usuario de cada nivel.** Principiante: guía, consejos y pistas. Intermedio: cosas como los pagos en dólares. Avanzado: estadísticas, análisis e inversión. La app se apartaba en dos puntos, y el usuario decidió:
   1. Pagar en otra moneda sale desde Intermedio; en Principiante, solo a quien ya la usa.
