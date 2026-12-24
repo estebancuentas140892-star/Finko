@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: cómo se ve, habla y se comporta Finko hoy.** Lo leen las dos cuentas antes de tocar una pantalla o de pedirle algo a Claude Design.
 > Rige el **teléfono**. El computador sigue con [DESIGN_SYSTEM](DESIGN_SYSTEM.md) hasta que se diseñe.
 > NO contiene: para qué sirve cada sección y qué ya se descartó ([OBJETIVO](OBJETIVO.md)), los valores exactos (`styles/tokens.css` y `themes.css`), las piezas y las reglas con número ([DESIGN_SYSTEM](DESIGN_SYSTEM.md)), dónde vive cada pantalla ([`contexto/`](contexto/README.md)) ni el porqué ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
-> Revisado: 2026-12-24. Comparado con la página "Contexto" del lienzo: 2026-12-24.
+> Revisado: 2026-12-24. Comparado con "Contexto": 2026-12-24.
 
 ---
 
@@ -75,7 +75,7 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 - **Portada y hoja** ([ADR 285](DECISIONS/285-el-aspecto-del-telefono.md)): arriba, el degradado del color de la sección con la cifra en grande; encima sube una hoja clara y curva. Cómo se pone: [`contexto/aspecto-telefono.md`](contexto/aspecto-telefono.md).
 - **Un color para cada parte** ([ADR 272](DECISIONS/272-un-color-para-cada-parte.md)), igual en todas las pantallas y siempre con su nombre o ícono.
 - **Rojo** solo para lo vencido, **ámbar** para tener cuidado, **verde** para lo que va bien.
-- **Las puntas se acomodan al lugar:** las fichas juntas forman una figura, redonda por fuera como el marco y en punta entre una y otra. Sola, toda redonda; si ya está llena y trae opciones debajo, en punta abajo. Los íconos conservan la forma del logo.
+- **Las puntas se acomodan al lugar:** las fichas juntas forman una figura, redonda por fuera como el marco y en punta entre una y otra. Sola, toda redonda; si ya está llena y trae opciones debajo, en punta abajo. Los íconos llevan la forma del logo y se alternan, uno en espejo del otro.
 - **Botones redondos,** uno solo lleno por pantalla.
 - **Pocas cajas y cifras grandes.** Las fichas llenan el renglón y van juntas las que quepan.
 - **Logos de empresas y bancos** ([ADR 281](DECISIONS/281-el-logo-de-la-empresa.md)); sin logo oficial, las iniciales sobre su color.

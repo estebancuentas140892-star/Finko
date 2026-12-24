@@ -43,7 +43,8 @@ Hoy todas las fichas tienen la punta arriba a la derecha y abajo a la izquierda.
 - Una barra partida en dos sigue lo mismo: redonda en los extremos y en punta donde se parte.
 - Si una ficha entra o sale del grupo, las esquinas se acomodan de nuevo.
 - El contorno del teléfono lleva las cuatro esquinas iguales.
-No cambian los botones, que siguen redondos, ni los íconos pequeños, que conservan la forma del logo.
+- Los íconos de una lista se alternan, para que no se vean todos iguales: el primero con la forma del logo, el siguiente en espejo, y así. En "Por resolver": la casa del arriendo hacia un lado, los cubiertos de Restaurantes hacia el otro y Calendario como el arriendo. Cada lista empieza de nuevo. Se voltea solo el cuadro de color, no el dibujo. En una cuadrícula, van como un tablero de ajedrez.
+No cambian los botones, que siguen redondos, ni los logos de bancos y empresas, ni el de Finko.
 Hazlo en Inicio y en Primera impresión: en claro, en oscuro, en los tamaños, en lo que se abre y en los "Tócalo".
 
 5. SI DESPUÉS HAY QUE CAMBIAR ALGO
