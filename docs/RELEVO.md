@@ -50,13 +50,12 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### El estilo nuevo, en la app (ASP.2, ADR 301)
-- **Rama:** `claude/project-thread-lug3ai`, [PR 134](https://github.com/estebancuentas140892-star/Finko/pull/134) en borrador, cuenta de Esteban. Última subida: 2026-12-24, 1:40 p. m.
-- **En pausa desde el 2026-12-24, 1:27 p. m.:** Esteban pidió esperar a que Claude Design termine lo que está dibujando. Se retoma cuando él avise.
-- **Qué es:** programar el [estilo aprobado](relevo/estilo/README.md) en el teléfono, con lo que [cambia](relevo/tres-disenos.md) en Inicio y Día a día. Trae los documentos del PR 127.
+- **Rama:** `claude/project-thread-lug3ai`, [PR 134](https://github.com/estebancuentas140892-star/Finko/pull/134) en borrador, cuenta de Esteban. Última subida: 2026-12-24, 1:58 p. m.
+- **Qué es:** programar en el teléfono el [estilo aprobado](relevo/estilo/README.md): la base común (Sistema Finko) e Inicio, como quedaron dibujados en "Finko · Rediseño". Las demás ventanas esperan su dibujo. Trae los documentos del PR 127.
 - **Ya funciona:** nada visible todavía; no se ha tocado `modules/` ni `styles/`.
-- **Siguiente paso:** al retomar, leer otra vez los dos lienzos por si cambió algo. Después, letra, colores y formas en `styles/tokens.css`, `styles/themes.css` y `styles/aspecto.css`; después Inicio (`modules/ui/atencion-hoy.js`, `por-resolver.js`) y Día a día (`modules/dominio/gastos/dia.js`).
+- **Siguiente paso:** letra, colores, formas y barra en `styles/tokens.css`, `styles/themes.css` y `styles/aspecto.css`; después Inicio (`modules/ui/atencion-hoy.js`, `por-resolver.js`), cuando el PR 135 esté en `main`.
 - **No se une hasta que Esteban lo vea:** los dos estilos no se mezclan en la app publicada.
-- **Espera a BUG-041:** "Te faltan" va a contar el ingreso que llega antes del pago. Lo corrige otro hilo de la misma cuenta, en su propio PR (ADR 302). Cuando esté en `main`, se trae a esta rama antes de llevar "Te faltan" a la portada.
+- **Espera a BUG-041:** "Te faltan" va a contar el ingreso que llega antes del pago. Lo corrige el PR 135 (ADR 302). Cuando esté en `main`, se trae a esta rama antes de llevar "Te faltan" a la portada.
 
 ---
 
