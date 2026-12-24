@@ -1,6 +1,6 @@
 # Registro de errores
 
-> Revisado: 2026-12-24 (quedan seis errores de la revisión de la app como tres personas y uno nuevo).
+> Revisado: 2026-12-24 (ocho abiertos: seis de la revisión de la app como tres personas y dos de la tarjeta de crédito).
 
 **Para qué sirve este archivo**
 
@@ -107,4 +107,14 @@ Vistos en la app con datos inventados y confirmados en el código el 2026-12-23 
 - Causa     : no elige entre dos (ADR 244 D1), y en vez de preguntar pone la cuenta de siempre.
 - Archivo   : `modules/dominio/documentos/entender.js`, `modules/ui/mano.js`
 - Función   : `_enPesos()`, y la de "Apunte rápido" que pone la cuenta dicha
+- Secciones : Anotar, Deudas
+
+### BUG-058 - "Pagué la tarjeta Nu" es un gasto si la tarjeta se llama "Nubank"
+- Estado    : pendiente
+- Prioridad : media
+- Problema  : "pagué la tarjeta Nu, 150 mil" sale como un gasto y la deuda no baja. Con "Nubank" sí es un abono. Se ve antes de guardar.
+- Causa     : la tarjeta se busca por su nombre, y "nu" se descarta por corto. `_bancoDe()` de `dictado.js` ya sabe que Nu es Nubank.
+- Archivo   : `modules/dominio/documentos/apartado.js`
+- Función   : `_tarjetaQuePaga()`
+- Líneas    : 394-400
 - Secciones : Anotar, Deudas

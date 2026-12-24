@@ -367,6 +367,7 @@ const CORE_ASSETS = [
   './modules/dominio/apartados/detalle.js',
   './modules/dominio/apartados/index.js',
   './modules/dominio/analisis/logic.js',
+  './modules/dominio/analisis/cierre-mes.js',
   './modules/dominio/analisis/view.js',
   './modules/dominio/analisis/telefono.js',
   './modules/dominio/analisis/esencial.js',

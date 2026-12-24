@@ -17,13 +17,13 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8541/8541 (2026-12-24) |
-| Tests E2E | 1.222/1.222 (2026-12-24, SW v1072). `nube`, `primer-uso`, `apunte` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 8562/8562 (2026-12-24) |
+| Tests E2E | 1.226/1.226 (2026-12-24, SW v1073). `nube`, `primer-uso`, `apunte` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
 | `onclick` / `window.X` en módulos | 0 / 0. `style=""` es 0 en HTML estático, no en el HTML que generan los módulos (29 usos) |
-| Errores abiertos | **7** (BUG-041, 044, 046, 047, 051, 052 y 057). Detalle: [`BUGS.md`](BUGS.md) |
+| Errores abiertos | **8** (BUG-041, 044, 046, 047, 051, 052, 057 y 058). Detalle: [`BUGS.md`](BUGS.md) |
 
 ---
 
@@ -31,6 +31,9 @@
 
 **Deber, pagar y comprar con la tarjeta - 2026-12-24**
 Lo dicho y el mensaje del banco van donde es (BUG-053 a 056). SW v1074.
+
+**El total de cada fin de mes - 2026-12-24**
+Se guarda sin mostrarse, para la gráfica de Avanzado ([ADR 299](DECISIONS/299-el-total-de-cada-fin-de-mes.md)). SW v1073.
 
 **Pagar en otra moneda, desde Intermedio - 2026-12-24**
 En Principiante, solo a quien ya la usa ([ADR 230](DECISIONS/230-niveles-de-experiencia.md) D17). SW v1072.
@@ -41,15 +44,12 @@ Y comprar con ella la sube, dicho o escrito (BUG-042). SW v1071.
 **Cuánto puede subir el arriendo - 2026-12-24**
 En "Por resolver" y la ficha del fijo, con el IPC del año a mano ([ADR 297](DECISIONS/297-el-tope-del-arriendo-con-el-ipc.md)). SW v1070.
 
-**Volver a aceptar la Política de privacidad - 2026-12-24**
-Paquete legal en Borrador v0.2: el aviso dice qué cambió; no se le pide al teléfono de un niño (LEG.3). SW v1069.
-
 ---
 
 ## 3. Qué sigue
 
 - **Fase actual:** post-v1.0. **Nueva etapa de mejoras** (tarjeta MEJ en [`board/transversal.md`](board/transversal.md)): siguen MEJ.6b, MEJ.7 y MEJ.8; MEJ.4 se afina con mensajes reales. **Lector de recibos** (LEC): LEC.7 lee lo entregado y el cambio; sigue LEC.6b, informe final.
-- **Niveles** (tarjeta NIV, [ADR 230](DECISIONS/230-niveles-de-experiencia.md)): siguen NIV.2d y NIV.3 a NIV.5.
+- **Niveles** (tarjeta NIV, [ADR 230](DECISIONS/230-niveles-de-experiencia.md)): siguen NIV.2d y NIV.3 a NIV.5; NIV.3 espera el diseño de Análisis.
 - **Captura guiada** ([ADR 219](DECISIONS/219-captura-guiada.md)): GUI.1 a GUI.5b, GUI.6 y GUI.7 cerradas; sigue GUI.5c (la categoría nueva de un gasto); GUI.0 y GUI.8 esperan un iPhone y el Redmi reales ([`board/transversal.md`](board/transversal.md)).
 - **Un teclado para cada dato, formularios de Ahorro y dónde lo guardas** ([ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md), [216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md), [217](DECISIONS/217-donde-lo-guardas-por-entidad.md)): aplicados enteros; falta un iPhone y el Redmi al 115 %.
 - **Orientación del teléfono** ([ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md)): ORI.1 entera; de ORI.2 llegaron seis dibujos de Tino y faltan cinco ([`board/transversal.md`](board/transversal.md)); falta el Redmi al 115 %.

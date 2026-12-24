@@ -45,23 +45,6 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
-### BUG-053 a 056: la tarjeta de crédito, cada cosa donde va (cuenta de Esteban)
-- **Rama:** `claude/project-thread-8qjcbd`, [PR 128](https://github.com/estebancuentas140892-star/finko/pull/128) en borrador, desde el 2026-12-24.
-- **Qué hace:** el mensaje del banco por pagar la tarjeta baja la deuda, también pegado en Inicio; "debo 2 millones de la tarjeta" es una deuda; "con Bancolombia" sale de la cuenta; el mensaje de una compra con tarjeta no sale de la cuenta.
-- **Toca:** `modules/dominio/documentos/` y poco en `modules/ui/anotar.js`, `mano.js` (pegar un mensaje) y `mano-datos.js` (aviso de tarjeta repetida). MANO.5 (PR 126) trabaja en esos archivos.
-- **Falta:** que Esteban diga si se une. SW v1074, salvo que cambie el orden.
-
-### Dólares desde Intermedio (NIV.2e)
-
-- **Cuenta:** Esteban, desde el 2026-12-23, en el [PR 121](https://github.com/estebancuentas140892-star/Finko/pull/121).
-- **Va en:** terminado, SW v1072 ([ADR 230](DECISIONS/230-niveles-de-experiencia.md) D17). Falta que Esteban lo pruebe y lo una.
-
-### Guardar el total de cada fin de mes (NIV.3a, ADR 299)
-
-- **Cuenta:** Esteban, desde el 2026-12-24. Sale en su propio PR cuando el 121 esté unido.
-- **Va en:** Finko guarda cada mes lo que tienes y lo que debes, sin mostrarlo, para la gráfica de Avanzado ([propuesta aprobada](relevo/estadisticas-avanzado.md), sección 4).
-- **Después:** pedir a Claude Design Análisis completo, con la pestaña "Estadísticas", cuando le toque en la sección 3.
-
 ---
 
 ## 3. Claude Design
