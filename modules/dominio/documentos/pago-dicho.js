@@ -5,7 +5,7 @@
  * Puro.
  */
 
-import { nombradosEnLaFrase } from './apartado.js';
+import { dichosPorSuNombre, nombradosEnLaFrase } from './apartado.js';
 
 /**
  * @typedef {{ id: string, label: string, monto: number, marca?: string|null, categoria?: string|null, pendiente?: boolean }} FijoPagable
@@ -49,7 +49,7 @@ export function pagoDicho({ texto, monto, marca = null, categoria = null, fijoId
   if (fijoId) return { fijoId, cuales: [] };
   const frase = _normal(texto);
   if (marca) return _elegir(_deLaEmpresa({ marca, categoria }, fijos), monto);
-  const nombrados = nombradosEnLaFrase(frase, fijos);
+  const nombrados = dichosPorSuNombre(frase, fijos);
   if (nombrados.length) return { fijoId: nombrados.length === 1 ? nombrados[0] : null, cuales: nombrados.length === 1 ? [] : nombrados };
   // "El recibo de la luz" sin tener la luz en Fijos no es el del agua.
   if (!_SIN_DECIR_CUAL.test(frase) || (categoria && !/\bservicios\b/.test(frase))) return { fijoId: null, cuales: [] };
