@@ -339,7 +339,7 @@ for (const tema of ['light', 'dark']) {
   });
 }
 
-test.describe('La tarjeta de crédito (BUG-042 y BUG-053 a 056)', () => {
+test.describe('La tarjeta de crédito (BUG-042, BUG-053 a 056 y BUG-058)', () => {
   const TARJETA = {
     id: 't', tipo: 'deuda-entidad', descripcion: 'Nubank', categoria: 'Tarjeta de crédito', saldoTotal: 900000, cuotaMensual: 100000, cupoTotal: 3000000,
     tasaEA: 0, diaPago: 20, activo: true, fechaCreacion: '2026-11-01',
@@ -407,6 +407,21 @@ test.describe('La tarjeta de crédito (BUG-042 y BUG-053 a 056)', () => {
       await boton(page).click();
       await expect.poll(async () => (await datos(page)).compromisos[0].saldoTotal).toBe(930000);
       expect((await datos(page)).cuentas[0].saldo).toBe(970000);
+    });
+
+    test(`en ${nivel}, "la tarjeta Nu" es la guardada como Nubank: pagarla la baja y deberla no la sube (BUG-058)`, async ({ page }) => {
+      await abrir(page, { compromisos: [TARJETA], config: { ...estadoBase().config, nivel } });
+      await nombre(page, 'Debo 2 millones de la tarjeta Nu');
+      await expect(page.locator('#mano-cuerpo')).toContainText('Esto parece una deuda');
+      await nombre(page, 'Pagué la tarjeta Nu, 150 mil con Bancolombia');
+      await boton(page).click();
+      await expect.poll(async () => (await datos(page)).compromisos[0].saldoTotal).toBe(750000);
+      expect((await datos(page)).cuentas.map(c => c.saldo)).toEqual([850000, 200000]);
+      await registrar(page);
+      await nombre(page, 'Almuerzo 30 mil con la Nu');
+      await boton(page).click();
+      await expect.poll(async () => (await datos(page)).compromisos[0].saldoTotal).toBe(780000);
+      expect((await datos(page)).cuentas.map(c => c.saldo)).toEqual([850000, 200000]);
     });
   }
 
