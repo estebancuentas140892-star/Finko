@@ -20,6 +20,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 - `docs/capturas/` tiene lo aprobado. `pnpm capturas` se reescribió: la mitad de sus pantallas ya no existía.
 - `FK_AVANCE=1` sube un `wip` sin E2E; el commit que lo cierra la pide.
 
+### fix(anotar): decir con qué banco se pagó no paga un fijo · 2026-12-24
+
+Cierra BUG-059, 061 y 062 (los dos últimos se encontraron probando). SW v1077. Ficha: [anotar](contexto/anotar.md).
+
+- "Mercado 50 mil con Bancolombia" salía como el pago de un fijo llamado "Seguro Bancolombia". El banco, Nequi o el efectivo con que se paga ya no nombra un fijo ni una deuda: solo desempata entre dos que ya nombró otra palabra. "Pagué Bancolombia" y "le pagué a Bancolombia" sí lo nombran.
+- "Pagué el seguro de Bancolombia con Nequi" sale de Nequi, también en un gasto.
+- En Inicio, un fijo pagado "con Nequi" salía de la cuenta de siempre (BUG-061).
+- En Inicio, "Guardar pago" no hacía nada si el fijo de este mes ya estaba pagado, aunque Finko decía que quedaba como el que sigue (BUG-062).
+
 ### fix(anotar): Nu y Nubank son el mismo banco · 2026-12-24
 
 Cierra BUG-058; abre BUG-059 y 060. SW v1076. Ficha: [anotar](contexto/anotar.md).
