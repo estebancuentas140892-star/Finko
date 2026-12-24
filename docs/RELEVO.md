@@ -50,13 +50,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
-- **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131, ya unido), cuenta de Esteban. Última subida: 2026-12-24, 2:12 p. m.
-- **Qué es:** los pedidos de todo lo que falta por dibujar, en orden (sección 3). Solo documentos: la app no cambia.
-- **Ya está:** los diez, las imágenes de la app de hoy en los tres niveles y el estilo aprobado, que venía del PR 127.
-- **En el lienzo:** Sistema Finko, "Contexto" e Inicio ya están en el estilo aprobado. Falta ordenarlo y seguir con las demás ventanas.
-- **Se espera:** que Claude Design ordene Inicio (parte 1). Ya leyó el texto 1 completo; no se pega otra vez.
-- **Siguiente paso:** cuando Claude Design termine la parte 1, revisar Inicio en la plantilla de cuatro filas contra la app. Cada ventana aprobada se programa en su propio frente.
-- **Las imágenes** no están en el repositorio: las tiene Esteban, y se envían una por ventana, cuando le toca. Van con datos inventados; al publicarla, se rehace la suya y se borra la anterior.
+- **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131, ya unido), cuenta de Esteban. Última subida: 2026-12-24, 2:14 p. m.
+- **Qué es:** los pedidos de todo lo que falta por dibujar (sección 3). Los diez están escritos.
+- **Se espera:** que Claude Design ordene Inicio (parte 1 del pedido 1). Ya leyó el texto: no se pega otra vez.
+- **Siguiente paso:** revisar ese Inicio contra la app. Cada ventana aprobada se programa en su propio frente.
+- **Las imágenes** `hoy-*` las tiene Esteban, no el repositorio. Se envía una por ventana, cuando le toca.
 
 ---
 
@@ -83,12 +81,9 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ## 4. Decidido en el chat hace poco
 
-- **2026-12-24, un solo lienzo, ordenado como la app.** Cada ventana lleva las mismas cuatro filas (hoy, claro, oscuro y tamaños), con los tres niveles. Nada de una fila interminable de diseños. Lo que cambia en una se corrige en las demás, y de cada pantalla queda una sola imagen vigente. Ya es regla en [DISENO](DISENO.md), sección 7.
-- **2026-12-24, tres lugares, tres oficios.** Inicio alerta, cada sección guarda su historial y ahí se paga, y el + llena un registro nuevo. Ya es regla en [DISENO](DISENO.md), sección 4, y [ADR 298](DECISIONS/298-el-mas-solo-registra.md). Vale para todo lo que se dibuje o programe desde hoy.
-- **2026-12-24, Claude Design dibuja y Claude Code programa.** Ya es regla en [METODO](METODO.md), sección 4.
+- **2026-12-24, ya son regla:** un solo lienzo, ordenado como la app y con cuatro filas por ventana ([DISENO](DISENO.md), sección 7); tres lugares, tres oficios ([DISENO](DISENO.md), sección 4, y [ADR 298](DECISIONS/298-el-mas-solo-registra.md)); Claude Design dibuja y Claude Code programa ([METODO](METODO.md), sección 4).
 - **2026-12-23, Finko se comporta como la entidad real.** La tarjeta de crédito es un medio de pago: la deuda aparece sola al usarla y baja al pagarla. No se agrega a mano desde Deudas.
 - **2026-12-23, de la revisión como tres personas, primero los errores pequeños** ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). Lo demás (contar hasta el próximo sueldo, Metas y Reservas como el Fondo) se decide después.
-- **2026-12-23, antes de hacer un cambio pedido:** decir qué otra parte de la app toca y, si hay una idea mejor, proponerla. No se aplica tal cual sin pensarlo.
 - **2026-12-24, estilo nuevo aprobado para todo Finko.** También cambia Inicio: "Te faltan" sube a la portada, Calendario es un renglón de "Por resolver" y Novedades sale solo si hay algo que sirva hoy. La app sigue igual hasta programarlo. Detalle: [`tres-disenos.md`](relevo/tres-disenos.md).
 - **2026-12-24, para qué sirve cada sección.** Inicio es solo alertas, avisos y un vistazo rápido de dónde actuar. En [OBJETIVO](OBJETIVO.md), sección 3, lo que está en cursiva es propuesta: se vuelve regla cuando el usuario lo confirme.
 - **2026-12-23, qué espera el usuario de cada nivel.** Principiante: guía, consejos y pistas. Intermedio: cosas como los pagos en dólares. Avanzado: estadísticas, análisis e inversión. La app se apartaba en dos puntos, y el usuario decidió:
