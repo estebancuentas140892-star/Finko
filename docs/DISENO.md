@@ -25,7 +25,7 @@
 
 El lienzo vigente es ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp). Si una tarjeta cita otro, se confirma con el usuario antes de empezarla.
 
-**Así se ve hoy lo aprobado:** [`capturas/`](capturas/README.md). Se miran antes de dibujar o programar una pantalla, y lo nuevo usa las mismas piezas. **Ninguna sesión inventa su propio estilo:** si algo no tiene diseño, se pide uno (sección 7).
+**Así se ve hoy la app:** [`capturas/`](capturas/README.md). Se miran antes de programar una pantalla. **Lo que se dibuje desde hoy usa el estilo aprobado el 2026-12-24,** que todavía no está en la app: [OBJETIVO](OBJETIVO.md), sección 5. **Ninguna sesión inventa su propio estilo:** si algo no tiene diseño, se pide uno (sección 7).
 
 ---
 

@@ -90,9 +90,10 @@ No se vuelve a proponer. Si parece buena idea otra vez, se dice y decide él.
 
 ## 5. Qué está aprobado y qué falta
 
-- **Con el aspecto aprobado:** Inicio, Primer uso, Más, Buscar, el + y Gastos (sus cuatro apartados). Así se ven: [`capturas/`](capturas/README.md).
+- **Hay un estilo nuevo, aprobado el 2026-12-24 para todo Finko y todavía sin programar.** Todo lo que se dibuje desde hoy lo usa. Cómo se ve: `docs/relevo/estilo/`. Qué cambia, también en el orden de Inicio: `docs/relevo/tres-disenos.md`. Si esos archivos no están en `main`, están en el [PR 127](https://github.com/estebancuentas140892-star/Finko/pull/127).
+- **Ya en la app, con el aspecto de hoy:** Inicio, Primer uso, Más, Buscar, el + y Gastos (sus cuatro apartados). Así se ven: [`capturas/`](capturas/README.md). Sirven para arreglar lo que ya está, no para dibujar algo nuevo. Los dos estilos no se mezclan: la app cambia cuando el nuevo se programe completo.
 - **Sin diseño nuevo:** Ahorro, Mis cuentas, Movimientos, Me deben, Calendario, Análisis y Ajustes. Funcionan con un diseño anterior, así que **no se copia su aspecto**, aunque el tablero diga que su lienzo quedó aplicado.
-- **Qué sigue y en qué orden:** [RELEVO](RELEVO.md), sección 3. Un estilo que se esté eligiendo no rige hasta que el usuario lo apruebe.
+- **Qué sigue y en qué orden:** [RELEVO](RELEVO.md), sección 3. Un diseño rige cuando el usuario lo aprueba, no antes.
 
 ---
 

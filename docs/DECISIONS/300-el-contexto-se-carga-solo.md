@@ -25,7 +25,7 @@
 
 ### D3. Lo aprobado también se ve
 
-[`docs/capturas/`](../capturas/README.md) tiene las pantallas aprobadas, con datos inventados. Las escribe `pnpm capturas` desde la app y se rehacen cuando cambia una de ellas. Las secciones sin diseño no están, para que nadie las copie.
+[`docs/capturas/`](../capturas/README.md) tiene las pantallas aprobadas, con datos inventados. Las escribe `pnpm capturas` desde la app y se rehacen cuando cambia una de ellas. Las secciones sin diseño no están, para que nadie las copie. Un estilo aprobado que todavía no llega a la app se anota en OBJETIVO, sección 5.
 
 ### D4. El avance se guarda en la rama
 

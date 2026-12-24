@@ -1,12 +1,12 @@
 # Así se ve lo aprobado
 
-> Este archivo responde **una sola pregunta: cómo se ve hoy lo que el usuario ya aprobó.** Lo miran las dos cuentas antes de dibujar o programar una pantalla.
+> Este archivo responde **una sola pregunta: cómo se ve hoy en la app lo que el usuario ya aprobó.** Lo miran las dos cuentas antes de tocar una pantalla.
 > Lo escribe `pnpm capturas` (`scripts/capturas.mjs`): no se edita a mano. Sacado de la versión `finko-v1076`.
 
 - **Datos inventados,** los mismos en todas: Laura, martes 22 de diciembre de 2026.
-- **Lo nuevo usa estas piezas:** la portada de color con la cifra grande, la hoja curva, las filas y los botones redondos. Las reglas están en [DISENO](../DISENO.md).
+- **Sirven para arreglar una pantalla que ya está,** con sus mismas piezas: la portada de color con la cifra grande, la hoja curva, las filas y los botones redondos. Las reglas están en [DISENO](../DISENO.md).
 - **Lo que no está aquí no se copia:** Ahorro, Mis cuentas, Movimientos, Me deben, Calendario, Análisis y Ajustes funcionan, pero esperan su diseño.
-- **Un estilo que todavía se está eligiendo tampoco está.** Entra cuando el usuario lo apruebe y llegue a la app.
+- **El estilo nuevo, aprobado el 2026-12-24, todavía no está aquí:** entra cuando llegue a la app. Para dibujar algo nuevo manda ese: [OBJETIVO](../OBJETIVO.md), sección 5.
 
 | | | |
 |---|---|---|
