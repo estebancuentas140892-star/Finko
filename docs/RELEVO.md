@@ -50,10 +50,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
-- **Rama:** `claude/project-thread-s4jpk7`, PR 131 en borrador, desde el 2026-12-24.
-- **Va en:** escritos los pedidos de todo lo que falta por dibujar, en orden (sección 3), y revisados contra los prompts que el usuario ya había dado y contra el lienzo. El 1 ya lleva el estilo que aprobó el 2026-12-24 y lo que cambia en Inicio y Día a día. Solo documentos: la app no cambia.
-- **Se espera:** que el usuario pegue el 1. Los demás van uno por uno, en orden. Cada sección aprobada se programa en su propio frente.
-- **Las imágenes** de cómo se ve hoy cada sección no van en el repositorio: las tiene Esteban, y salen de la app con datos inventados.
+- **Rama:** `claude/project-thread-s4jpk7`, PR 131 en borrador, cuenta de Esteban. Última subida: 2026-12-24, 11:15 a. m.
+- **Qué es:** los pedidos de todo lo que falta por dibujar, en orden (sección 3). Solo documentos: la app no cambia.
+- **Ya está:** los diez, revisados contra los prompts que el usuario ya había dado, el lienzo y [OBJETIVO](OBJETIVO.md). El 1 lleva el estilo aprobado y lo que cambia en Inicio y Día a día.
+- **Siguiente paso:** el usuario pega el 1 y revisa parte por parte. Al terminar, se compara "Contexto" con [DISENO](DISENO.md) y se le entrega el 2. Cada sección aprobada se programa en su propio frente.
+- **Las imágenes** que van con cada pedido no están en el repositorio: las tiene Esteban, y salen de la app con datos inventados.
 
 ---
 

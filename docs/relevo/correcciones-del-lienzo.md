@@ -33,6 +33,9 @@ Haz solo la primera y detente. Cuando te escriba "sigue", haces la siguiente.
 
 REGLAS NUEVAS PARA "CONTEXTO"
 - "Inicio alerta de lo importante. Cada sección y apartado guarda el historial de lo que se hizo ahí, y ahí se paga, se abona, se aporta, se cobra y se corrige. El + llena los datos de un registro nuevo, a mano, por voz o con el lector. El + no ofrece pagar."
+- "Cada lugar responde una pregunta, y lo que no ayuda a responderla no va ahí. Inicio: ¿dónde debo actuar? Primer uso: ¿cómo empiezo? Más y el buscador: ¿dónde está lo que busco? El +: ¿qué quiero anotar? Día a día: ¿cuánto llevo y en qué? Fijos: ¿qué me falta pagar? Deudas: ¿cuánto debo, qué pago ahora y cuándo termino? Límites: ¿cuánto me queda para gastar?"
+- "Los ejemplos cambian. Cada campo donde se escribe o se habla tiene varios, propios de esa sección, y muestra uno distinto cada vez que se abre."
+- "Tino va sin fondo, cercano y con algo de humor, haciendo algo que tenga que ver con el lugar. Se usa con la forma del espacio: vertical (2 a 3) al lado de un texto, horizontal (3 a 2) solo o arriba, y franja (2 a 1) a lo ancho. Sus dibujos los hago yo: deja el espacio marcado y escribe la idea. Nunca lo crees ni lo redibujes."
 - "Claude Design se encarga de todo lo que se ve: pantallas, textos, íconos, estados y movimientos. Claude Code, de la lógica y el código. Si a Claude Code le falta un dibujo, lo pide; no lo inventa."
 - "Cada sección se entrega completa: la pantalla principal en los tres niveles, lo que se abre al tocar, cada acción con su resultado y su Deshacer, los casos especiales, el modo oscuro, los tamaños y el Tócalo. Al lado, los colores con su valor, los tamaños y cuánto dura cada movimiento."
 - "Las reglas de esta página son las mismas de docs/DISENO.md, en el repositorio de Finko. Si una cambia aquí, dímelo para cambiarla allá."
