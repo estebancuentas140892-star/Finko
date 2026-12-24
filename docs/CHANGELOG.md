@@ -14,13 +14,31 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(anotar): MANO.5, el + solo registra · 2026-12-24
 
-[ADR 298](DECISIONS/298-el-mas-solo-registra.md), fichas [anotar](contexto/anotar.md) y [mano](contexto/mano.md). SW v1073.
+[ADR 298](DECISIONS/298-el-mas-solo-registra.md), fichas [anotar](contexto/anotar.md) y [mano](contexto/mano.md). SW v1075.
 
 - Salen del + pagar, abonar, aportar y "Me pagaron": están en cada sección. Queda sacar del fondo, que no existe en otro lado.
 - Una factura en el + de Fijos deja su valor sin pagarla, también con varios servicios. "Pagué", el mensaje del banco y un comprobante sí la marcan.
 - Un papel leído en Deudas ya no llega con 12 cuotas supuestas.
 - En Deudas, el mensaje del banco por una compra con la tarjeta de crédito es un gasto, no un abono.
 - "Suscripción", "Arriendo" y "Almacén" ya no se parten en 320 y 360 px.
+
+### fix(anotar): deber, pagar y comprar con la tarjeta de crédito, cada cosa donde va · 2026-12-24
+
+Cierra BUG-053 a 056 (el 056 se encontró probando); abre BUG-057 y 058. SW v1074. Ficha: [anotar](contexto/anotar.md).
+
+- "Con Bancolombia" es la cuenta; "con la Bancolombia", "la tarjeta Bancolombia" o a cuotas, la tarjeta (afina el D1 del [ADR 244](DECISIONS/244-compras-a-cuotas-dichas-y-a-la-vista.md)). La tarjeta débito, o la de otro banco, ya no va a la única que hay.
+- "Debo 2 millones de la tarjeta" abre la deuda, y si la tarjeta ya está lo avisa. "Me aprobaron una tarjeta de 2 millones" no toma el cupo como deuda.
+- El mensaje del banco por pagarla es un abono en cualquier parte, también pegado en "Apunte rápido": antes se cortaba a 60 letras y $250.000 quedaba en $250.
+- El mensaje de una compra con tarjeta de crédito no sale de la cuenta de ese banco: va a su tarjeta o pregunta (BUG-056).
+
+### feat(analisis): NIV.3a, Finko guarda el total de cada fin de mes · 2026-12-24
+
+[ADR 299](DECISIONS/299-el-total-de-cada-fin-de-mes.md), ficha [`niveles.md`](contexto/niveles.md). SW v1073. Sin bump de esquema (`cierresMes` nace vacío).
+
+- Una fila por mes: cuentas, metas, reservas, inversión, lo que te deben y lo que debes. La del mes en curso sigue a los datos; al cambiar de mes ya no se toca.
+- En los tres niveles y sin mostrarse: es la historia de la gráfica "¿Crece lo que tengo?" de Avanzado, que espera el diseño de Análisis.
+- Va en el respaldo y, con cuenta, cada mes viaja por separado. Un respaldo de antes abre igual.
+- Pruebas: 16 unitarias y 4 de navegador, una por nivel.
 
 ### feat(niveles): NIV.2e, pagar en otra moneda desde Intermedio · 2026-12-24
 

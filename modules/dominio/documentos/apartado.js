@@ -229,7 +229,7 @@ export function fijoDicho(frase, { documento = false } = {}) {
 // ── LO QUE SE DEBE: LA DEUDA ────────────────────────────────────
 
 /** Una deuda que nace: lo que se pidió prestado, lo que se fió, lo comprado a cuotas. */
-const _DEBE = /\b(?:le debo|les debo|debo|me prestaron|me presto|me fiaron|me fio|saque un (?:credito|prestamo)|saque (?:credito|prestamo)|pedi un (?:credito|prestamo)|me aprobaron|me desembolsaron|hipoteca|fiado|(?:a|en) (?:\S+ )?cuotas)\b/;
+const _DEBE = /\b(?:le debo|les debo|debo|me prestaron|me presto|me fiaron|me fio|saque un (?:credito|prestamo)|saque (?:credito|prestamo)|pedi un (?:credito|prestamo)|me aprobaron|me desembolsaron|tengo (?:una )?deuda|hipoteca|fiado|(?:a|en) (?:\S+ )?cuotas)\b/;
 
 /** Dinero que va a una deuda que ya existe. */
 const _ABONA = /\b(?:abone|abonamos|abono|abonar|abonarle|le abone)\b/;
@@ -482,15 +482,20 @@ export function apartadoDelDictado({ texto, interp, fijos = [], deudas = [], con
   const entidad = _ENTIDADES.find(([rx]) => rx.test(frase))?.[1] ?? null;
   const otra = entidad ? null : _OTRAS_ENTIDADES.exec(frase)?.[1] ?? null;
   const relacion = _RELACION.find(([rx]) => rx.test(frase))?.[1] ?? null;
+  // "Debo 2 millones de la tarjeta" es de una entidad, salvo que se diga a quién (BUG-054).
+  const suya = interp?.debeTarjeta ?? null;
+  const yaEsta = suya && !suya.nueva ? _tarjetaQuePaga(frase, { sola: suya.sola && !entidad && !otra }, deudas) : null;
+  const deTarjeta = Boolean(suya && (entidad || otra || yaEsta || (suya.clara && !relacion && !_persona(texto))));
   // ADR 245 D2: en Deudas la persona ya dijo si es con una entidad o con una persona.
   const conEntidad = tipoDeuda === 'deuda-entidad' || tipoDeuda === 'deuda-personal'
     ? tipoDeuda === 'deuda-entidad'
-    : Boolean(entidad || otra) || (!relacion && /\b(?:banco|credito|prestamo|hipoteca|leasing|a cuotas|en cuotas|\S+ cuotas)\b/.test(frase));
+    : Boolean(entidad || otra) || deTarjeta || (!relacion && /\b(?:banco|credito|prestamo|hipoteca|leasing|a cuotas|en cuotas|\S+ cuotas)\b/.test(frase));
   const cuotaDicha = _cuota(frase);
   const cuotasDichas = cuotasDichasEn(frase);
   const montos = interp?.total ? [interp.total.valor, ...(interp.total.alternativas ?? [])] : [];
   const sinCuota = montos.filter(v => v !== cuotaDicha);
-  const saldo = sinCuota.length ? Math.max(...sinCuota) : (cuotaDicha && cuotasDichas ? cuotaDicha * cuotasDichas : null);
+  // De una tarjeta que apenas dan, el valor dicho es lo que presta: todavía no se debe.
+  const saldo = suya?.nueva ? null : sinCuota.length ? Math.max(...sinCuota) : (cuotaDicha && cuotasDichas ? cuotaDicha * cuotasDichas : null);
   // ADR 253 D2: con una entidad, lo que no se dijo sale lleno para corregir:
   // la cuota es lo que se debe entre las cuotas (12 si no se dijeron) y se
   // paga el día de hoy. Con una persona, sin cuota ni día, "Cuando pueda".
@@ -499,10 +504,10 @@ export function apartadoDelDictado({ texto, interp, fijos = [], deudas = [], con
   const conCuota = conEntidad || Boolean(cuotaDicha || dia);
   const deuda = {
     tipo: conEntidad ? 'deuda-entidad' : 'deuda-personal',
-    nombre: conEntidad ? '' : (_persona(texto) ?? ''),
+    nombre: conEntidad ? (deTarjeta ? deudas.find(d => d.id === yaEsta?.id)?.label ?? (entidad || otra ? '' : suya.nombre) : '') : (_persona(texto) ?? ''),
     entidad: conEntidad ? (entidad ?? (otra ? 'otra' : null)) : null,
     entidadOtra: conEntidad && otra ? _titulo(otra) : '',
-    categoria: conEntidad
+    categoria: deTarjeta ? 'Tarjeta de crédito' : conEntidad
       ? (_CREDITO_POR_PALABRA.find(([rx]) => rx.test(frase))?.[1] ?? 'Libre inversión')
       : (relacion ?? 'Otro'),
     saldo,
@@ -538,9 +543,9 @@ export function apartadoDelDictado({ texto, interp, fijos = [], deudas = [], con
   const deLaDeuda = _ABONA.test(frase) || /\b(?:(?:la|mi) cuota|prestamo|deuda|(?:el|del|al|mi) credito)\b/.test(frase);
   const pagaTarjeta = interp?.pagaTarjeta && !frecuencia && (interp.pagaTarjeta.conVerbo || !contexto) ? interp.pagaTarjeta : null;
   const suTarjeta = pagaTarjeta ? _tarjetaQuePaga(frase, pagaTarjeta, deudas) : null;
-  const loPagado = sinConQue(interp?.pagaTarjeta ? _sinDecirTarjeta(fraseNombres) : fraseNombres);
+  const nombres = interp?.pagaTarjeta ? _sinDecirTarjeta(fraseNombres) : fraseNombres;
   const deudaId = suTarjeta ? suTarjeta.id
-    : nombradoEnLaFrase(loPagado, deudas) ?? (deLaDeuda ? nombradoEnLaFrase(fraseNombres, deudas) : null);
+    : nombradoEnLaFrase(sinConQue(nombres), deudas) ?? (deLaDeuda ? nombradoEnLaFrase(nombres, deudas) : null);
   const resultado = (apartado) => ({ apartado, fijoId, deudaId, fijo, deuda, ingresoFijo });
 
   // 1. Dinero que entra.
@@ -552,11 +557,14 @@ export function apartadoDelDictado({ texto, interp, fijos = [], deudas = [], con
   // 2. Una deuda que nace. Lo comprado con tarjeta es un gasto que va con
   // la tarjeta (ADR 051 D2, ADR 244); a cuotas sin decir con qué, también,
   // si hay tarjeta y no se nombró un crédito de almacén.
-  const conTarjeta = Boolean(interp?.conTarjeta) || Boolean(suTarjeta)
+  // Lo que se le debe a alguien es de esa persona, y sin ninguna tarjeta en
+  // Finko lo que se debe es una deuda, no un gasto de una cuenta (BUG-054).
+  const loDebe = /\bdebo\b/.test(frase) && (!tarjetas || (!entidad && !otra && Boolean(_persona(texto))));
+  const conTarjeta = (Boolean(interp?.conTarjeta) && !loDebe) || Boolean(suTarjeta)
     || (/\btarjeta\b/.test(frase) && /\b(?:compre|compramos|pague)\b/.test(frase))
     || (tarjetas > 0 && /\b(?:a|en) (?:\S+ )?cuotas\b/.test(frase) && /\b(?:compre|compramos|pague)\b/.test(frase)
       && !/\b(?:sistecredito|addi|almacen|fiado|me fiaron|me fio)\b/.test(frase));
-  if (_DEBE.test(frase) && !conTarjeta && !(deudaId && _ABONA.test(frase))) return resultado('nueva-deuda');
+  if ((suya || _DEBE.test(frase)) && !conTarjeta && !(deudaId && _ABONA.test(frase))) return resultado('nueva-deuda');
   // 3. Un abono a una deuda que existe. Pagar la tarjeta, también (BUG-042).
   if (suTarjeta) return resultado('abono');
   if (deudas.length && (_ABONA.test(frase) || (deudaId && /\b(?:cuota|pague|pagamos|consigne)\b/.test(frase)))) return resultado('abono');

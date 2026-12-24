@@ -1,6 +1,6 @@
 # Registro de errores
 
-> Revisado: 2026-12-24 (quedan seis errores de la revisión de la app como tres personas y tres nuevos).
+> Revisado: 2026-12-24 (ocho abiertos: seis de la revisión de la app como tres personas y dos de la tarjeta de crédito).
 
 **Para qué sirve este archivo**
 
@@ -100,32 +100,21 @@ Vistos en la app con datos inventados y confirmados en el código el 2026-12-23 
 - Líneas    : 33, 81-101 y 53
 - Secciones : Deudas
 
-### BUG-053 - "Almuerzo con Bancolombia" va a la tarjeta si también hay una de ese banco
+### BUG-057 - "Con tarjeta de crédito", con dos tarjetas, sale de una cuenta
 - Estado    : pendiente
 - Prioridad : media
-- Problema  : con la cuenta Bancolombia y la tarjeta "Visa Bancolombia", "gasté 30 mil en almuerzo con Bancolombia" sube la deuda de la tarjeta. Se ve antes de guardar y se puede cambiar.
-- Causa     : la tarjeta se busca por cualquier palabra de su nombre y gana sobre la cuenta (ADR 244 D1).
-- Archivo   : `modules/dominio/documentos/dictado.js`, `modules/dominio/documentos/entender.js`
-- Función   : `tarjetaDelDictado()`, `_enPesos()`
-- Líneas    : 696, 446
+- Problema  : con dos tarjetas en Finko, "almuerzo 30 mil con tarjeta de crédito" descuenta de la cuenta de siempre. Se ve antes de guardar y se puede cambiar. Con una sola tarjeta va bien.
+- Causa     : no elige entre dos (ADR 244 D1), y en vez de preguntar pone la cuenta de siempre.
+- Archivo   : `modules/dominio/documentos/entender.js`, `modules/ui/mano.js`
+- Función   : `_enPesos()`, y la de "Apunte rápido" que pone la cuenta dicha
 - Secciones : Anotar, Deudas
 
-### BUG-054 - "Debo 2 millones de la tarjeta de crédito" se guarda como un gasto
+### BUG-058 - "Pagué la tarjeta Nu" es un gasto si la tarjeta se llama "Nubank"
 - Estado    : pendiente
 - Prioridad : media
-- Problema  : con una tarjeta en Finko, le suma $2.000.000 como compra; sin tarjeta, los descuenta de una cuenta. "Me aprobaron una tarjeta de crédito de 2 millones" hace lo mismo.
-- Causa     : "tarjeta de crédito" cuenta como medio de pago y eso manda sobre "debo".
+- Problema  : "pagué la tarjeta Nu, 150 mil" sale como un gasto y la deuda no baja. Con "Nubank" sí es un abono. Se ve antes de guardar.
+- Causa     : la tarjeta se busca por su nombre, y "nu" se descarta por corto. `_bancoDe()` de `dictado.js` ya sabe que Nu es Nubank.
 - Archivo   : `modules/dominio/documentos/apartado.js`
-- Función   : `apartadoDelDictado()`, regla 2
-- Líneas    : 559
-- Secciones : Anotar, Deudas
-
-### BUG-055 - El mensaje del banco por pagar la tarjeta queda como un gasto
-- Estado    : pendiente
-- Prioridad : media
-- Problema  : pegar "Bancolombia le informa pago de Tarjeta de Credito por $250.000" fuera de Deudas propone el gasto "Tarjeta De Credito": sale de la cuenta y la deuda no baja. Dentro de Deudas sí es un abono.
-- Causa     : lo leído de un mensaje solo se mira como abono si la sección es Deudas; no pasa por `pagoDeTarjeta()`.
-- Archivo   : `modules/ui/anotar.js`
-- Función   : la que lee el mensaje pegado, y `_abonoDeLoLeido()`
-- Líneas    : 760-796
+- Función   : `_tarjetaQuePaga()`
+- Líneas    : 394-400
 - Secciones : Anotar, Deudas

@@ -222,7 +222,9 @@ function _yaEsta(m, s, d) {
     return c && { clave: 'repetido', titulo: `${c.descripcion} ya está en Fijos`, texto: `Pagas ${f(_n(c.monto))}.`, guardar: 'Crear otro', botones: [_boton('Ya lo pagué', 'mano-ya-pague', { id: c.id })] };
   }
   if (m.tipo === 'deudas') {
-    const c = _VIVOS.abono(s).find(x => _mismo(x.nombre, m.nombre));
+    const tarjeta = m.aQuien === 'tarjeta';
+    const c = _VIVOS.abono(s).find(x => _mismo(x.nombre, tarjeta ? nombreDeuda({ tipo: 'deuda-entidad', categoria: 'Tarjeta de crédito', descripcion: m.nombre }) : m.nombre));
+    if (c && tarjeta) return { clave: 'repetido', titulo: `${c.nombre} ya está en Deudas`, texto: `Debes ${d.plata(c.debe)}. Lo que compras con ella se suma solo.`, guardar: 'Guardar otra tarjeta', botones: [_boton('Verla', 'mano-ver-deuda', { id: c.id })] };
     return c && { clave: 'repetido', titulo: `Ya le debes a ${c.nombre}`, texto: `Son ${d.plata(c.debe)}. ¿Es más dinero de lo mismo?`, guardar: 'Guardar otra deuda', botones: [_boton('Sumarlo', 'mano-sumar', { id: c.id })] };
   }
   if (m.tipo === 'cuenta') {

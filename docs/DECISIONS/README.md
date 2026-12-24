@@ -297,3 +297,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 295 | [Lo reunido cuenta hasta que se usa, y otros cinco arreglos de la revisión](295-errores-pequenos-de-la-revision.md) | Vigente (cambia AP.5 del 216, el 268 D2 y D3 y un caso del 271 D5; extiende el 145 D4; completa el 139) |
 | 297 | [Finko dice cuánto puede subir el arriendo](297-el-tope-del-arriendo-con-el-ipc.md) | Vigente (suma una fila al 284 y una ficha al 277; respeta el 225 D5) |
 | 298 | [En el teléfono, el + solo registra: lo que ya existe se paga en su sección](298-el-mas-solo-registra.md) | Vigente (supera el 293 D2 y D4 y el 288 D4, salvo el fondo; extiende el 289 D4) |
+| 299 | [Finko guarda el total de cada fin de mes](299-el-total-de-cada-fin-de-mes.md) | Vigente (adelanta los datos del 230 D11, sin bump de schema) |

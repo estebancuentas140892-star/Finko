@@ -256,7 +256,7 @@ export function fechaQueViene(texto, hoyISO) {
 /** Lo que dice que va a una parte que no es un gasto, un ingreso, un fijo ni una deuda. El primero que calce. */
 const _OTRAS = [
   ['presto', /\b(?:le|les) (?:preste|prestamos)\b|\bpreste\b|\bme debe\b|\bme deben\b/],
-  ['transferir', /\b(?:pase|transferi|movi) .*\b(?:de|desde)\b .*\ba\b|\b(?:retire|saque)\b(?! un (?:credito|prestamo)).*/],
+  ['transferir', /\b(?:pase|transferi|movi) .*\b(?:de|desde)\b .*\ba\b|\b(?:retire|saque)\b(?! un (?:credito|prestamo)| una (?:nueva )?tarjeta).*/],
   ['fondo', /\b(?:guard\w+|ahorr\w+|mete|meti|aport\w+|pon|puse|para|al|en)\b.*\b(?:fondo|emergencias?)\b/],
   ['presupuesto', /\b(?:maximo|tope|limite|no (?:mas|gastar mas) de|hasta)\b/],
   ['inversion', /\b(?:inverti|invertir|cdt|acciones|fiducuenta|fiducia|cripto\w*|bitcoin)\b/],
@@ -349,7 +349,7 @@ export function preguntaDicha(texto) {
 export function pareceMensaje(texto) {
   const t = String(texto ?? '');
   return t.length > 60 && /\$\s?\d|\bcodigo\b|\bcódigo\b/i.test(t)
-    && /\b(?:compraste|pagaste|recibiste|transferiste|retiraste|enviaste|te informa|informa|código|codigo|transacci[oó]n|\*\d{3,4})\b/i.test(t);
+    && /\b(?:compraste|pagaste|recibiste|recibimos|hemos recibido|transferiste|retiraste|enviaste|te informa|informa|código|codigo|transacci[oó]n|\*\d{3,4})\b/i.test(t);
 }
 
 /** ¿El mensaje trae un código de seguridad? Nunca se guarda. */
@@ -443,7 +443,8 @@ function _enPesos(texto, d) {
   const otra = tipo in _OTRA_ELEGIDA ? tipo : (tipo ? '' : otraParteDicha(texto) || (_pasoASuCuenta(texto, cuentas) ? 'transferir' : ''));
   if (otra) return { tipo: otra, texto, fecha: null, ..._datosDeOtra(otra, { texto, hoy, cuentas, interp }) };
 
-  const tarjeta = tarjetaDelDictado(interp, texto, tarjetas);
+  const deDonde = cuentaDicha((normal(texto).match(_DE_DONDE) ?? []).join(' '), cuentas);
+  const tarjeta = tarjetaDelDictado(interp, texto, tarjetas, Boolean(deDonde));
   // Uno ya pagado este mes solo cuenta si se habla de pagarlo: "agua, 2 mil" es una botella.
   const dicePago = hablaDeUnPago(texto);
   const posibles = tipo === 'pago-fijo' || dicePago ? fijos : fijos.filter(x => x.pendiente !== false);
@@ -489,8 +490,7 @@ function _enPesos(texto, d) {
   }
   if (destino === 'abono') {
     // "A Davivienda" es a quién se le pagó; "con Davivienda", de dónde salió.
-    const cuentaId = cuentaDicha((normal(texto).match(_DE_DONDE) ?? []).join(' '), cuentas);
-    return { ...base, deudaId: analisis.deudaId, nombre: deudas.find(x => x.id === analisis.deudaId)?.label ?? '', cuentaId };
+    return { ...base, deudaId: analisis.deudaId, nombre: deudas.find(x => x.id === analisis.deudaId)?.label ?? '', cuentaId: deDonde };
   }
 
   const cuentaId = cuentaDicha(texto, cuentas);

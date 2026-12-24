@@ -4,7 +4,7 @@
 
 **Para qué sirve este archivo**
 
-- Propone qué estadísticas tendrá el nivel Avanzado y dónde. **Estado: aprobada por Esteban el 2026-12-24.** Falta pedir el diseño.
+- Propone qué estadísticas tendrá el nivel Avanzado y dónde. **Estado: aprobada por Esteban el 2026-12-24.** El total de cada mes ya se guarda; falta pedir el diseño.
 - Es la tarjeta NIV.3 y NIV.4 ([ADR 230](../DECISIONS/230-niveles-de-experiencia.md) D8, D9 y D11).
 - Acá mismo se escribe el pedido para Claude Design cuando le toque.
 
@@ -28,7 +28,7 @@
 | 2 | ¿Cuánto de lo que gano ya está comprometido? | Fijos y cuotas de deudas frente al ingreso de un mes | Sí |
 | 3 | ¿Cuánto me cuestan mis deudas? | Los intereses de un mes, en pesos, y cuál deuda cobra más | Sí, en las deudas con su interés |
 | 4 | ¿En qué estoy gastando distinto? | Cada categoría frente a su promedio de los últimos meses | Sí |
-| 5 | ¿Crece lo que tengo? | Lo que tienes menos lo que debes, mes a mes | **No.** Solo desde que Finko empiece a guardarlo |
+| 5 | ¿Crece lo que tengo? | Lo que tienes menos lo que debes, mes a mes | Desde diciembre de 2026, que Finko empezó a guardarlo ([ADR 299](../DECISIONS/299-el-total-de-cada-fin-de-mes.md)) |
 
 La inversión no se repite: su rendimiento, su reparto y su comparación con la inflación ya están en Ahorro, y Estadísticas lleva allá.
 
@@ -44,17 +44,18 @@ La inversión no se repite: su rendimiento, su reparto y su comparación con la 
 
 ---
 
-## 4. Una idea mejor para la número 5
+## 4. Los meses ya se están guardando
 
-Guardar desde ya, sin mostrarlo, el total de cada fin de mes: lo que tienes y lo que debes. **Un mes que no se guarda no se puede recuperar después.** Si se empieza ahora, cuando el diseño esté listo la gráfica ya tendrá historia.
+Desde el 2026-12-24 Finko guarda, sin mostrarlo y en los tres niveles, el total de cada fin de mes: lo que tienes, por partes, y lo que debes ([ADR 299](../DECISIONS/299-el-total-de-cada-fin-de-mes.md)). Para el diseño importa que:
 
-- Se guarda en el teléfono, como todo, y en los tres niveles: quien pase a Avanzado encuentra su historia.
-- Cambia la forma en que se guardan los datos, por eso va en su propio cambio, con su prueba de que nada se pierde.
+- **Al principio hay uno o dos meses.** La gráfica necesita verse bien con pocos.
+- **Puede faltar un mes** si la persona no abrió Finko. Se muestra el hueco, no se inventa.
+- **Se puede explicar por qué subió o bajó:** cuentas, metas, reservas, inversión, lo que te deben y deudas van por separado.
 
 ---
 
 ## 5. Orden
 
-1. Guardar el total de cada mes (sección 4). No necesita diseño.
+1. Guardar el total de cada mes (sección 4). **Hecho.**
 2. Claude Design dibuja Análisis completo, con esta pestaña, cuando le toque en la fila del [relevo](../RELEVO.md).
 3. Se programan de la 1 a la 4, una por una, y al final la 5.
