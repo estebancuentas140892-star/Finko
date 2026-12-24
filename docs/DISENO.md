@@ -1,0 +1,104 @@
+# Cómo diseñamos Finko
+
+> Este archivo responde **una sola pregunta: cómo se ve, habla y se comporta Finko hoy.** Lo leen las dos cuentas antes de tocar una pantalla o de pedirle algo a Claude Design.
+> Rige el **teléfono**. El computador sigue con [DESIGN_SYSTEM](DESIGN_SYSTEM.md) hasta que se diseñe.
+> NO contiene: los valores exactos (`styles/tokens.css` y `styles/themes.css`), las piezas y las reglas con número (R10 en adelante) ([DESIGN_SYSTEM](DESIGN_SYSTEM.md)), dónde vive cada pantalla ([`contexto/`](contexto/README.md)) ni el porqué ([DECISIONS](DECISIONS/README.md)). Techo: 9 KB.
+> Revisado: 2026-12-23. Comparado con la página "Contexto" del lienzo: 2026-12-23.
+
+---
+
+## 1. Quién manda si algo no coincide
+
+| Sobre... | Manda | Por qué |
+|---|---|---|
+| las reglas de diseño | **este archivo** | tiene historia y lo leen las dos cuentas. La página "Contexto" del lienzo es su copia para Claude Design |
+| una pantalla que ya está en la app | **la app y su ADR** | es lo que la gente usa. El lienzo se corrige en el siguiente pedido |
+| una pantalla aprobada que falta programar | **el lienzo** | es lo último que el usuario aprobó. Al llegar a la app, manda su ADR |
+| un color, un tamaño o un espacio | **`tokens.css` y `themes.css`** | tienen pruebas de contraste |
+
+**Para que sigan iguales:**
+
+1. Regla nueva del usuario: se escribe acá el mismo día, y el siguiente pedido a Claude Design la lleva escrita para que la ponga en "Contexto".
+2. Si la regla nació en el lienzo, la cuenta que lo tiene la trae acá antes de programar ese diseño.
+3. Antes de cada pedido se compara "Contexto" con este archivo. Lo que difiera va en el pedido.
+4. Si se contradicen y no está claro cuál vale, decide el usuario. Nunca se elige en silencio.
+
+El lienzo vigente es ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp). Si una tarjeta cita otro (como GAS.15), se confirma con el usuario antes de empezarla.
+
+---
+
+## 2. Para quién
+
+- Para cualquier edad en Colombia, sobre todo para quien no sabe de finanzas y para quien entra poco: al volver encuentra algo útil en segundos, sin culpa.
+- **Los tres niveles** son la misma app con distinta profundidad. El nivel nunca borra ni bloquea información. Qué espera cada persona: [`contexto/niveles.md`](contexto/niveles.md).
+- **Personas de los ejemplos:** Laura, Marta, Daniel, Camilo y Elena. Son inventadas, y sus datos son los mismos en todas las pantallas.
+
+---
+
+## 3. Cómo se comporta
+
+- **Como en la vida real.** Una tarjeta, un banco o un préstamo funcionan en Finko como funcionan afuera. Lo que se anota una vez se refleja donde corresponde.
+- **La persona no llena datos.** Finko los entiende y ella corrige lo que esté mal.
+- **No inventa.** Si falta un dato, lo dice o lo pide. Si es un cálculo, lo aclara.
+- **No promete avisos.** Cerrada no puede avisar: se escribe "Lo verás en Inicio", nunca "te avisamos". Quien suena es el calendario del teléfono ([ADR 292](DECISIONS/292-tus-recordatorios.md)).
+- **Todo se puede deshacer.** Al guardar, cambiar o borrar se ve qué pasó.
+- **Una sola cuenta del dinero** ([ADR 270](DECISIONS/270-inicio-por-niveles-en-el-telefono.md)): *disponible* es lo que hay en las cuentas; *libre*, lo disponible menos el fondo; *puedes gastar*, lo libre menos los pagos hasta fin de mes. Un fondo que no está a la mano va aparte. Lo que va a reservas, metas e inversiones ya salió de la cuenta.
+
+---
+
+## 4. Cada cosa en su lugar
+
+- **Inicio es un cartel** ([ADR 287](DECISIONS/287-inicio-es-un-cartel.md)): cuánto dinero hay, Por resolver, Calendario, Ten cuidado, Finko te aconseja, Dónde está tu dinero, Tu semana y Novedades. Sin gastos del mes, estadísticas ni análisis.
+- **Los avisos viven en Inicio** ([ADR 284](DECISIONS/284-los-avisos-viven-en-inicio.md)). Las secciones son tranquilas: dicen cómo va cada cosa, sin tarjetas de alerta.
+- **Un consejo a la vez** ([ADR 286](DECISIONS/286-finko-te-aconseja-en-inicio.md)), con los números de la persona, "Ver por qué" y "Ahora no". Nunca recomienda un banco.
+- **El + es el centro** ([ADR 293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)): en Inicio es "Apunte rápido"; en cada sección pregunta lo de esa sección. Solo salen las formas que sirven ahí.
+- **La sección no repite el +** ([ADR 289](DECISIONS/289-la-seccion-no-repite-el-mas.md)). Solo una sección vacía lleva botón, y abre ese mismo +.
+
+---
+
+## 5. Cómo se ve
+
+- **Portada y hoja** ([ADR 285](DECISIONS/285-el-aspecto-del-telefono.md)): arriba, el degradado del color de la sección con la cifra en grande; encima sube una hoja clara y curva. Cómo se pone en otra sección y cuáles ya la tienen: [`contexto/aspecto-telefono.md`](contexto/aspecto-telefono.md).
+- **Un color para cada parte** ([ADR 272](DECISIONS/272-un-color-para-cada-parte.md)), igual en todas las pantallas y siempre con su nombre o ícono.
+- **Rojo** solo para lo vencido, **ámbar** para tener cuidado, **verde** para lo que va bien.
+- **Lo que informa lleva la forma del logo; lo que se toca es redondo.** Un solo botón lleno por pantalla.
+- **Pocas cajas y cifras grandes.** Las fichas llenan el renglón, sin huecos.
+- **Logos de empresas y bancos** ([ADR 281](DECISIONS/281-el-logo-de-la-empresa.md)); sin logo oficial, las iniciales sobre su color.
+- **Tino:** máximo uno por pantalla y con sus dibujos originales. Los crea el usuario; Claude no los redibuja.
+- **No va:** vidrio borroso, brillos, videos, animaciones que no paran, rachas, puntos ni lecciones.
+
+---
+
+## 6. Cómo se escribe y cómo se lee
+
+- De tú, corto y amable. "Dinero", no "plata". Una palabra técnica se explica en una línea.
+- Pesos así: $1.350.000. Lo que se cobra en dólares también se dice en pesos.
+- Letra de 16 px en lo que se lee y de 13 a 15 en los apoyos. Lo que se toca mide al menos 44 px, con 8 de separación.
+- Ninguna palabra se parte y ninguna cifra se corta. Un texto baja de renglón antes que achicarse ([`contexto/telefonos.md`](contexto/telefonos.md)).
+- Contraste de 4,5 a 1 en textos y de 3 a 1 en gráficas. El color nunca es la única señal.
+- **Se revisa siempre** en 320, 360, 393 y 430 px, con la letra al 130 %, en claro y en oscuro, con textos largos, cortos y enlaces.
+
+---
+
+## 7. Pedirle algo a Claude Design
+
+El texto se guarda primero en [`relevo/`](relevo/) y su estado va en [RELEVO](RELEVO.md), secciones 1 y 3. Lleva, en este orden:
+
+1. El enlace del lienzo y "Lee completa la página Contexto antes de cambiar algo".
+2. Qué quiere el usuario y para qué, en palabras sencillas.
+3. Las reglas nuevas, para que las sume a "Contexto".
+4. Los casos: vacío, con mucho, el error, el pago vencido, deshacer y los tres niveles.
+5. Cómo revisar (sección 6) y que las sumas cuadren en todas las pantallas.
+6. "Trabaja en la misma pantalla y borra lo que reemplaces. Actualiza Contexto. Dime qué otras pantallas se afectan, sin cambiarlas. Detente ahí."
+
+Una sección a la vez. El lienzo solo guarda lo que se va a programar: sin versiones viejas ni páginas de correcciones.
+
+---
+
+## 8. Al recibir un diseño aprobado
+
+1. Mirarlo completo, también oscuro, tamaños, casos especiales y el "Tócalo".
+2. Compararlo con la app y con este archivo. Decir qué contradice **antes** de programar.
+3. Usar las piezas que ya existen. Una pieza nueva entra a [DESIGN_SYSTEM](DESIGN_SYSTEM.md).
+4. Escribir el ADR, con lo que se apartó del lienzo y por qué. Desde ahí manda el ADR.
+5. Si cambió una regla, actualizar este archivo en el mismo PR.

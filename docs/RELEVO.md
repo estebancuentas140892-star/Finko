@@ -2,6 +2,7 @@
 
 > Este archivo responde **una sola pregunta: qué está haciendo cada cuenta y qué se acordó fuera del repositorio.**
 > Finko se trabaja desde dos cuentas de Claude, la de Esteban y la de Linay. Ninguna ve los chats de la otra: **lo que no queda acá, la otra no lo sabe.**
+> Cómo trabajamos está en [METODO](METODO.md); cómo se diseña, en [DISENO](DISENO.md).
 > NO contiene: tareas sin empezar ([BOARD](BOARD.md)), tareas cerradas ([CHANGELOG](CHANGELOG.md)) ni el porqué de una decisión ([DECISIONS](DECISIONS/README.md)). Techo: 9 KB.
 > Revisado: 2026-12-23.
 
@@ -22,7 +23,7 @@
 
 ### Al pedirle algo a Claude Design
 
-1. Guardar el texto completo en [`relevo/`](relevo/) **antes** de pegarlo, y anotarlo en la sección 3.
+1. Escribirlo como dice [DISENO](DISENO.md), sección 7. Guardar el texto completo en [`relevo/`](relevo/) **antes** de pegarlo, y anotarlo en la sección 3.
 2. Mover su estado: `por pegar`, `pedido`, `dibujado`, `aprobado`, `en la app`. Solo el usuario aprueba.
 3. El lienzo lo edita **una cuenta a la vez**: la que figura en la sección 3.
 4. Todo pedido termina igual: "Actualiza la página Contexto con lo que quedó dibujado, lo aprobado y lo que falta".
@@ -53,7 +54,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ## 3. Claude Design
 
-**Lienzo:** ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp). Sus reglas están en la página "Contexto". **Lo tiene:** la cuenta de Esteban, desde el 2026-12-23.
+**Lienzo:** ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp). La página "Contexto" es la copia de [DISENO](DISENO.md) que lee Claude Design. **Lo tiene:** la cuenta de Esteban, desde el 2026-12-23.
 
 | Orden | Pedido | Estado | Texto |
 |---|---|---|---|
@@ -80,6 +81,7 @@ Los hilos que abren el repositorio ya leen esta regla en [`CLAUDE.md`](../CLAUDE
 ```
 Finko se trabaja desde dos cuentas de Claude, la de Esteban y la de Linay, que no ven los chats de la otra. Lo que comparten es docs/RELEVO.md, en el repositorio de Finko.
 - Antes de empezar algo, lee ese archivo en main y revisa los PR abiertos, también los borradores. Si la otra cuenta ya lo está haciendo, dímelo y no lo repitas.
+- Trabaja como dice docs/METODO.md y diseña como dice docs/DISENO.md. Si te pido una regla nueva, escríbela ahí para que la otra cuenta también la siga.
 - Al empezar, abre el PR en borrador antes de programar, con su bloque en el relevo.
 - Guarda en docs/relevo/ todo texto para Claude Design antes de dármelo.
 - Al terminar o hacer una pausa, sube todo a GitHub y deja el relevo al día, con lo que decidí en el chat.

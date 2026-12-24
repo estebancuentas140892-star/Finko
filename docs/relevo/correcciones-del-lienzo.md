@@ -22,7 +22,7 @@ QUÉ CORREGIR
    - Las pantallas "Tócalo".
    Búscalo en todo el lienzo. En una pausa, di que no se suma ni sale en Inicio.
 
-2. Color de Límites. En la app, Límites ya lleva arriba su propio amarillo, no el color de Gastos. En claro, degradado de #6b600a a #443c04; en oscuro, de #554c08 a #312b03. La raya de la pestaña y la barra de la portada van en #f5dd4b. Cambia todas las pantallas de Límites y donde Límites salga en Registrar. Actualiza también "Un color para cada parte" y "Piezas de Límites".
+2. Color de Límites. En la app, Límites ya lleva arriba su propio amarillo, no el color de Gastos. En claro, degradado de #6b600a a #443c04; en oscuro, de #554c08 a #312b03. La raya de la pestaña y la barra de la portada van en #f5dd4b. Cambia todas las pantallas de Límites y donde Límites salga en Registrar. Actualiza también "Piezas de Límites" y "Un color para cada parte", que todavía dice "Límites lleva arriba el color de Gastos".
 
 3. El botón de una sección vacía abre el + de esa sección. En Límites, "Poner mi primer límite" abre directo el formulario y no "¿Cuál es tu límite?". Corrígelo y muestra también qué abre el botón en Día a día, Fijos y Deudas cuando están vacías.
 
@@ -37,7 +37,13 @@ QUÉ CORREGIR
    - "El mapa de Finko": Registrar todavía dice "Contarle a Finko o llenar a mano".
    - "Ejemplos que cambian": la fila de Inicio debe llevar los ejemplos de "Apunte rápido".
 
-8. Actualiza "Contexto":
+8. "La regla del dinero" y "Color" no coinciden con la app:
+   - "Guardado" es solo el fondo de emergencia. Quita "reservas y metas": ese dinero ya salió de la cuenta, como dice "Contexto".
+   - La portada de Fondo en claro va de #1d6e42 a #0c3d22. El #1f7345 dibujado se lee peor con la letra blanca encima.
+
+9. Actualiza "Contexto":
+   - Punto 8: el fondo cuenta en el disponible solo si está a la mano. Si hay que ir al banco o esperar una fecha, va aparte.
+   - Punto 12: suma "Las reglas de esta página son las mismas de docs/DISENO.md, en el repositorio de Finko. Si una cambia aquí, dímelo para cambiarla allá".
    - Punto 6: usa "A una entidad" y "A una persona", como en las pantallas.
    - Punto 13: Límites, el + según la sección y "Apunte rápido" ya están en la app.
 

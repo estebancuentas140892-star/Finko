@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-23. Última tarea cerrada: probar en los tres niveles (REL.2). En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-23. Última tarea cerrada: METODO y DISENO (REL.2). En curso ahora: [RELEVO](RELEVO.md).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -25,8 +25,8 @@
 
 ## 2. Últimas 5 tareas cerradas
 
-**Probar en los tres niveles - 2026-12-23**
-Regla para todo cambio ([`contexto/niveles.md`](contexto/niveles.md), REL.2). Sin cambios en la app.
+**Trabajar y diseñar igual en las dos cuentas - 2026-12-23**
+[METODO](METODO.md), [DISENO](DISENO.md) y pruebas en los tres niveles (REL.2).
 
 **El + pregunta lo de la sección - 2026-12-23**
 Y en Inicio abre "Apunte rápido" ([ADR 293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)). SW v1067.
