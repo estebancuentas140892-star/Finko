@@ -59,8 +59,8 @@ LOS TRES NIVELES
 - Avanzado: porcentajes, tasas y lo que rinde de verdad después de la inflación. Sin consejos.
 
 CÓMO ENTREGARLO
-- Cada ventana, organizada como dice el punto 12 de "Contexto": Tócalo; Hoy y con el cambio; Niveles y tamaños; Acciones, paso a paso; Casos especiales; En oscuro; y Textos largos y cortos, con la letra al 130 %.
-- La imagen con los tres niveles va en la comparación. La que dice "al tocar" solo te muestra lo que se abre hoy: no va en el lienzo.
+- Cada ventana va con la plantilla de "Contexto": cuatro filas (Hoy; Con el cambio, tema claro; Con el cambio, tema oscuro; Tamaños), con los tres niveles de columnas. Lo que se abre al tocar y los casos especiales van en sus propias páginas, justo después, en claro y oscuro. Máximo cinco teléfonos por fila, cada uno una sola vez.
+- La imagen con los tres niveles es la fila "Hoy" de su ventana. La que dice "al tocar" solo te muestra lo que se abre hoy: no va en el lienzo.
 - Si en "Cambios por aplicar" hay algo de una ventana, aplícalo en ella y sácalo de ahí.
 - En Casos especiales van también los montos ocultos y algo que no se pudo guardar.
 - En Sistema Finko, sus piezas, su movimiento, las búsquedas que llegan aquí, con máximo dos toques, y su lista de revisión.

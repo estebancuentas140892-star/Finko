@@ -51,8 +51,8 @@ LOS TRES NIVELES
 - Avanzado: cuánto ha ganado en intereses y qué parte de lo prestado ha vuelto.
 
 CÓMO ENTREGARLO
-- Organizada como dice el punto 12 de "Contexto": Tócalo; Hoy y con el cambio; Niveles y tamaños; Acciones, paso a paso; Casos especiales; En oscuro; y Textos largos y cortos, con la letra al 130 %.
-- "hoy-15-me-deben" va en la comparación. La otra solo te muestra lo que se abre hoy: no va en el lienzo.
+- Va con la plantilla de "Contexto": cuatro filas (Hoy; Con el cambio, tema claro; Con el cambio, tema oscuro; Tamaños), con los tres niveles de columnas. Lo que se abre al tocar y los casos especiales van en sus propias páginas, justo después, en claro y oscuro. Máximo cinco teléfonos por fila, cada uno una sola vez.
+- "hoy-15-me-deben" es la fila "Hoy". La otra solo te muestra lo que se abre hoy: no va en el lienzo.
 - Si en "Cambios por aplicar" hay algo de esta ventana, aplícalo y sácalo de ahí.
 - En Casos especiales van también los montos ocultos y algo que no se pudo guardar.
 - En Sistema Finko, sus piezas, su movimiento, las búsquedas que llegan aquí, con máximo dos toques, y su lista de revisión.

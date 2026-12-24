@@ -108,9 +108,10 @@ El texto se guarda primero en [`relevo/`](relevo/) y su estado va en [RELEVO](RE
 **El lienzo se ordena como la app** (regla del usuario, 2026-12-24). Cada página es una "ventana":
 
 - **El orden:** 1 Primera impresión, 2 Inicio, 3 Registrar, 4 Día a día, 5 Fijos, 6 Deudas, 7 Límites, 8 Fondo, 9 Reservas, 10 Metas, 11 Inversión, 12 Más y el buscador, 13 Mis cuentas, 14 Movimientos, 15 Me deben, 16 Calendario, 17 Análisis, 18 Ajustes. Sistema Finko, al final.
-- **Adentro, siempre igual:** Tócalo; hoy y con el cambio; niveles y tamaños (los tres por los cuatro); acciones; casos especiales; oscuro; textos y letra al 130 %.
-- **Una sola imagen vigente** por ventana, nivel y tamaño, en el lienzo, en `capturas/` y en lo que se adjunta. La nueva reemplaza a la anterior, y lo aprobado solo se cambia por algo también aprobado.
-- **La única pareja** es "Hoy" (la app, con su versión y los datos del lienzo) y "Con el cambio". Se borra al publicar.
+- **Adentro, cuatro filas:** Hoy; Con el cambio, claro; Con el cambio, oscuro; Tamaños (320, 360, 393 y 430, en claro). Las columnas son los niveles y cada teléfono sale una vez.
+- **Lo que se abre al tocar y los casos especiales** van en su propia página, justo después, en claro y oscuro. Máximo cinco teléfonos por fila.
+- **Una sola imagen vigente** de cada pantalla, en el lienzo, en `capturas/` y en lo que se adjunta. Lo aprobado solo se cambia por algo aprobado.
+- **"Hoy"** es la app, con su versión y los datos del lienzo. Se borra al publicar.
 - **Un cambio que toca otra ventana se hace allá.** "Sigue" aprueba la ventana y su lista: se aplica en las demás y después va la siguiente.
 - **Nada se repite:** cada dato vive en una ventana; Inicio lo resume y lleva allá.
 
