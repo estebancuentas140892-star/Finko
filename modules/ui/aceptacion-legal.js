@@ -19,7 +19,7 @@ import { save } from '../core/storage.js';
 import { abrirModal, cerrarModal } from './modales.js';
 import { announce } from '../infra/a11y.js';
 import { hoy } from '../infra/utils.js';
-import { VERSION_LEGAL } from '../dominio/config/legal.js';
+import { VERSION_LEGAL, CAMBIO_LEGAL } from '../dominio/config/legal.js';
 import { mostrarNovedadesSiHay } from './novedades.js';
 
 /**
@@ -32,6 +32,9 @@ import { mostrarNovedadesSiHay } from './novedades.js';
 export function faltaAceptarLegal() {
   if (!S.onboarded) return false;
   const aceptado = S.config?.legalAceptado;
+  // LEG.3: en el teléfono de un niño aceptó un adulto por él (ADR 271 D6);
+  // una versión nueva no se le pide al niño.
+  if (aceptado?.via === 'nino') return false;
   return !aceptado || aceptado.version !== VERSION_LEGAL;
 }
 
@@ -102,6 +105,7 @@ export function initAceptacionLegal() {
         <p class="onboarding__desc">
           Antes de seguir usando Finko, confirma que las leíste y las aceptas.
         </p>
+        <p class="onboarding__desc" id="aceptacion-legal-cambio">${CAMBIO_LEGAL}</p>
         ${renderBloqueAceptacion()}
         <div class="onboarding__footer">
           <button type="submit" class="btn btn-primary btn-lg">Aceptar y continuar</button>

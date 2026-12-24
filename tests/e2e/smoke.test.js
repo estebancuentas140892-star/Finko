@@ -20,7 +20,7 @@ import { test, expect } from '@playwright/test';
 // hardcodeada (27) y el bump a v28 la dejó en rojo sin que el cambio la tocara.
 import { SCHEMA_VERSION as SCHEMA_VERSION_VIGENTE } from '../../modules/core/storage.js';
 // PERF.10b: la clave del estado se nombra en un solo sitio de los tests E2E.
-import { sembrar, sembrarSiVacio, parchar, leerEstado } from './helpers/estado.js';
+import { sembrar, sembrarSiVacio, parchar, leerEstado, estadoBase } from './helpers/estado.js';
 import { abrirLote } from './helpers/lote.js';
 
 // ── Helpers ─────────────────────────────────────────────────────────────────
@@ -1906,7 +1906,7 @@ test.describe('Centro Legal', () => {
     await expect(page.locator('#modal-legal')).toHaveAttribute('data-open', '');
     await expect(page.locator('#modal-legal-title')).toContainText('Política de privacidad');
     // La marca de borrador viaja con el documento, no se queda en la lista.
-    await expect(page.locator('#modal-legal-title .chip')).toHaveText('Borrador v0.1');
+    await expect(page.locator('#modal-legal-title .chip')).toHaveText('Borrador v0.2');
     await expect(page.locator('#modal-legal-body')).toContainText('localStorage');
   });
 
@@ -6294,5 +6294,26 @@ test.describe('DSK.1c - "Atención hoy" deja de ser un 2x2 dependiente del estad
     expect(orden.secuencia).toEqual([
       'panel-distribuir-inicio', 'panel-avisos', 'panel-vencidos', 'panel-donde',
     ]);
+  });
+});
+
+test.describe('LEG.3 - volver a aceptar la Política de privacidad', () => {
+  test('quien aceptó la v0.1 ve qué cambió, acepta y queda en la versión vigente', async ({ page }) => {
+    await sembrar(page, estadoBase({ config: { ultimaVersionVista: 9999, legalAceptado: { version: 'Borrador v0.1', fecha: '2026-12-01' } } }));
+    await page.goto('/');
+    const aviso = page.locator('#aceptacion-legal');
+    await expect(aviso).toHaveAttribute('data-open', '');
+    await expect(aviso.locator('#aceptacion-legal-cambio')).toContainText('Cambió la Política de privacidad');
+    await aviso.locator('[name="acepto"]').check();
+    await aviso.locator('button[type="submit"]').click();
+    await expect(aviso).not.toHaveAttribute('data-open', '');
+    await expect.poll(async () => (await leerEstado(page)).config.legalAceptado.version).toBe('Borrador v0.2');
+  });
+
+  test('el teléfono de un niño no lo pide', async ({ page }) => {
+    await sembrar(page, estadoBase({ config: { ultimaVersionVista: 9999, legalAceptado: { version: 'Borrador v0.1', fecha: '2026-10-29', via: 'nino' } } }));
+    await page.goto('/');
+    await page.waitForTimeout(800);
+    await expect(page.locator('#aceptacion-legal')).not.toHaveAttribute('data-open', '');
   });
 });

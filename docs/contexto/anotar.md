@@ -8,7 +8,7 @@
 
 - **Objetivo**       : contar algo como salga, ver qué entendió Finko, corregir lo que esté mal y guardar.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px). El computador conserva su hoja de tejas.
-- **Verificado contra**: BUG-042 (2026-12-24, SW v1069).
+- **Verificado contra**: BUG-042 (2026-12-24, SW v1071).
 
 **Dónde vive**
 
