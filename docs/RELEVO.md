@@ -45,6 +45,12 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
+### Qué buscamos y cómo venimos trabajando (cuenta de Esteban)
+
+- **Rama:** `claude/project-thread-vixolq`, PR en borrador, desde el 2026-12-24. Solo documentos: la app no cambia.
+- **Qué es:** dejar escrito lo que el usuario pidió en los prompts del rediseño, qué aprobó y qué descartó, para que no tenga que repetirlo en cada cuenta ni en cada sesión.
+- **Toca:** `OBJETIVO.md` (nuevo), METODO, DISENO y este archivo. Los PR 127 y 131 cambian los mismos: se une detrás de ellos.
+
 ---
 
 ## 3. Claude Design
