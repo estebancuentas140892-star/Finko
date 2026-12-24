@@ -78,4 +78,6 @@ Claro y oscuro, en 320, 360, 393 y 430 px, y con la letra al 130 %. Todo texto s
 
 AL TERMINAR
 Actualiza "Comparar" con el Inicio de hoy y el nuevo, lado a lado. Dime en pocas líneas qué cambiaste. Detente ahí: no empieces otra sección.
+
+Muestra también cómo responde un botón al tocarlo y cómo entra una tarjeta: movimientos cortos, y ninguno si la persona pidió menos movimiento. Revisa que los colores de las secciones no se confundan entre sí, también como los ve una persona con daltonismo, y que el rosado de Deudas no parezca el rojo de "vencido".
 ```
