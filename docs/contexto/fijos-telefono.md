@@ -1,6 +1,6 @@
 # Ficha de contexto: Fijos en el teléfono
 
-> Revisado: 2026-12-23.
+> Revisado: 2026-12-24.
 
 > Los pagos fijos en el celular ([ADR 277](../DECISIONS/277-fijos-se-pagan-contandolo.md)) y la factura con varios servicios ([278](../DECISIONS/278-una-factura-con-varios-servicios.md)).
 >
@@ -8,7 +8,7 @@
 
 - **Objetivo**       : ver cuánto falta este mes y pagar sin llenar nada.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px).
-- **Verificado contra**: el logo sigue al nombre (2026-12-23, SW v1060).
+- **Verificado contra**: ARR.1 (2026-12-24, SW v1068).
 
 **Dónde vive**
 
@@ -25,6 +25,7 @@
 | Leer cada servicio | `modules/dominio/documentos/servicios.js` | puro: solo si suman el total |
 | A cuál fijo va cada parte | `modules/dominio/compromisos/logic/reparto.js` | puro |
 | De un lado al otro | `modules/ui/pasar-a-fijos.js` | [ADR 279](../DECISIONS/279-fijo-o-del-dia-a-dia.md); guarda con `pasarGastoAFijo()` y `pasarFijoAGasto()` |
+| El contrato del arriendo | `modules/infra/arriendo.js`, `fijo-vista.js` (`htmlContrato`) | [ADR 295](../DECISIONS/295-el-tope-del-arriendo-con-el-ipc.md); la ficha "Contrato", su hoja y la nota del tope cerca de la fecha |
 | En otra moneda | `modules/infra/cobro-textos.js`, `modules/ui/en-moneda.js` | [ADR 280](../DECISIONS/280-lo-que-cobran-en-dolares.md); `pagarFijo({ enMoneda })` guarda la tasa en el pago, nunca en el fijo |
 | Estilos | `styles/fijos.css`, `styles/reparto.css` | capa `captura` |
 
@@ -40,7 +41,8 @@
 - Los avisos de Finko solo salen al abrir la app: ningún texto debe prometer una fecha de aviso.
 - Un gasto pasado a Fijos conserva su `id` y guarda su categoría en `eraGasto`: es el mismo registro, no uno nuevo.
 - `fechaInicio` de un fijo que nace pagado sale de `elQueCubre()`: con la fecha de hoy, ese pago cubriría el mes que viene.
+- El tope del arriendo sale de lo último que se pagó antes de la fecha (`pagadoAntesDe()`), no del valor anotado: si el valor ya cambió, el tope no crece con él.
 
 **Cambios pendientes**: ninguno.
 
-**Cambios realizados**: 2026-12-22 FIJ.1: la sección (detalle en CHANGELOG). 2026-12-22 FIJ.2: la factura con varios servicios. 2026-12-22 FIJ.3: pasar un gasto a Fijos y al revés. 2026-12-22 MON.3: otra moneda en pesos. 2026-12-22 REG.3: contar un pago pasa al botón Registrar. 2026-12-23: el logo sigue al nombre corregido.
+**Cambios realizados**: 2026-12-22 FIJ.1: la sección (detalle en CHANGELOG). 2026-12-22 FIJ.2: la factura con varios servicios. 2026-12-22 FIJ.3: pasar un gasto a Fijos y al revés. 2026-12-22 MON.3: otra moneda en pesos. 2026-12-22 REG.3: contar un pago pasa al botón Registrar. 2026-12-23: el logo sigue al nombre corregido. 2026-12-24 ARR.1: la ficha del contrato del arriendo y su tope.

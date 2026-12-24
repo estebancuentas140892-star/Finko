@@ -28,4 +28,9 @@
   .res-todos { border: 0; background: none; font-family: inherit; cursor: pointer; }
   .res-al-dia { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 0 0 10px; }
   .res-al-dia .icon { --fk-icon-size: 24px; flex: none; color: var(--fk-pz-bien-icono); }
+  /* El arriendo (ADR 295): lo escrito pasa lo que permite la ley. */
+  .res-aviso { display: flex; gap: 8px; margin: 0; color: var(--fk-pz-limite-paso); font-size: 1rem; line-height: 1.4; }
+  .res-aviso:empty { display: none; }
+  .res-aviso > span { min-width: 0; overflow-wrap: break-word; }
+  .res-aviso .icon { --fk-icon-size: 20px; flex: none; margin-top: 1px; }
 }

@@ -1,6 +1,6 @@
 # Changelog - Finko Claude
 
-> Revisado: 2026-12-23.
+> Revisado: 2026-12-24.
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/).
 Versiones en [Semantic Versioning](https://semver.org/lang/es/).
@@ -11,6 +11,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 ---
 
 ## Mes corriente (2026-12)
+
+### feat(inicio): ARR.1, cuánto puede subir el arriendo · 2026-12-24
+
+[ADR 295](DECISIONS/295-el-tope-del-arriendo-con-el-ipc.md), fichas [`por-resolver`](contexto/por-resolver.md) y [`fijos-telefono`](contexto/fijos-telefono.md). SW v1068. Sin el dibujo del lienzo: el usuario eligió las piezas que ya existen.
+- El IPC del año va a mano en `IPC_ARRIENDO_POR_ANIO` (2025: 5,10 %). El de 2026 entra en enero con la tarjeta E.2-2027.
+- El tope sale de lo último que se pagó antes de la fecha: si el valor ya se cambió por otro lado, no crece con él, y si pasa el tope sale en ámbar.
+- Un nombre con administración, local, oficina, bodega, parqueadero, garaje o consultorio no cuenta como vivienda.
+- Las pruebas de `por-resolver.test.js` fijan `contratoDesde` en su fijo de ejemplo: sin él, cada arriendo pedía el mes del contrato.
 
 ### docs(repo): ORD.2, documentos fáciles de leer · 2026-12-24
 
@@ -666,18 +674,3 @@ Prueba en un iPhone emulado de DIC.4, NIV.2, TRM.1, CUO.2 y ETP.2. Fichas [docum
 - La hoja de la tarjeta lista sus compras a cuotas: en qué cuota va, cuánto falta (sin intereses) y en qué mes termina. Solo lectura: la tarjeta sigue siendo una deuda (ADR 051 D2).
 - `CUOTAS_COMPRA` suma 36 cuotas. `CSS.escape` de un número no lo encuentra happy-dom: el radio de las cuotas se busca por `value`.
 - Tests: 17 unitarios (`compras-a-cuotas.test.js`). SW v992.
-
-### feat(documentos): DIC.1b, la voz es la puerta del gasto nuevo · 2026-12-19
-
-[ADR 242](DECISIONS/242-cuentale-a-finko.md) D4, ficha [documentos](contexto/documentos.md). En el teléfono, el botón central de Gastos abría el formulario a mano y "Cuéntale a Finko" no se veía.
-- "Registrar gasto" (y el botón central en Gastos) y la teja "Gasto" de Registrar abren "dictar" (`gasto-elegir-forma`); debajo, "Escanear un recibo" y el enlace "Escribir a mano".
-- Registrar pierde la fila "Cuéntale a Finko". Los accesos con un dato ya puesto (categoría, fecha, lo escaneado) siguen yendo al formulario.
-- SW v990.
-
-### perf(sw): PERF.17, una versión nueva baja solo lo que cambió · 2026-12-19
-
-Ficha [transversal](contexto/transversal.md) (aviso de actualización), cifras en [`BASELINE.md`](../scripts/perf/BASELINE.md).
-- **Antes:** cada versión nueva bajaba los 333 archivos del precache (8,5 MB) con `cache: 'reload'`, aunque cambiaran dos. Con varias versiones al día, el teléfono los bajaba varias veces.
-- **Ahora:** `cache: 'no-cache'` pregunta igual al origen (nunca sirve una copia vieja), con la copia que ya tiene: medido al subir `CACHE_NAME` sin cambiar nada, 332 de 333 vuelven como 304 sin cuerpo; el archivo tocado vuelve 200.
-- **Medido y descartado:** abrir el caché de la versión una vez en `fetch` (sin diferencia fuera del ruido) y sacar el sprite de íconos del HTML (2/3 del archivo, ~8 % del arranque a 4x, pero `<use>` externo tiene fallos conocidos en Safari con degradados).
-- Tests: 1 unitario (`sw-precache.test.js`). SW v989.

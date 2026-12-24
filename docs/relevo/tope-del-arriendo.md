@@ -1,6 +1,6 @@
 # Pedido a Claude Design: el tope del arriendo con el IPC
 
-> Revisado: 2026-12-23. **Estado: por pegar, sin dibujar.** Tarea ARR.1, [ADR 295](../DECISIONS/README.md) (se escribe al aprobar el dibujo).
+> Revisado: 2026-12-24. **Estado: no se dibuja.** El usuario eligió programarlo sin dibujo: queda como especificación de ARR.1, [ADR 295](../DECISIONS/295-el-tope-del-arriendo-con-el-ipc.md).
 > No depende de la tarjeta de crédito ni de las correcciones: toca Fijos, Ingresos e Inicio ("Por resolver"). El usuario decide en qué orden se pega.
 
 ```

@@ -92,6 +92,14 @@ export function pagosHechos(c, gastos = []) {
   return [...grupos.values()].sort((a, b) => a.fecha.localeCompare(b.fecha));
 }
 
+/**
+ * Lo último que se pagó por un periodo antes de una fecha. null sin pagos.
+ * El arriendo sube sobre ese valor ([ADR 295](../../../../docs/DECISIONS/295-el-tope-del-arriendo-con-el-ipc.md)).
+ */
+export function pagadoAntesDe(c, gastos, fecha) {
+  return pagosHechos(c, gastos).filter(p => p.veces === 1 && (p.vence ?? p.fecha) < fecha).at(-1)?.monto ?? null;
+}
+
 /** Lo que suele llegar: el promedio de los últimos pagos, en cientos. null sin pagos. */
 export function promedioDePagos(pagos) {
   const ultimos = pagos.slice(-PAGOS_DEL_PROMEDIO);
