@@ -15,7 +15,7 @@ import { gastosMes } from '../gastos/logic.js';
 import { gastosDeConsumo } from '../../infra/naturaleza.js';
 import {
   generarResumen, serieGastosMensual, seriePorCategoria,
-  calcularScoreSalud, clasificarScore,
+  calcularScoreSalud, clasificarScore, loQueFaltaMedir,
   calcularComparacionCategorias, detectarPatronGastoSemanal,
   calcularEstadoRenta, detectarNudgesRenta, inferirEstadoDeclarante,
   repartirPorcentajes,
@@ -743,15 +743,13 @@ const _FACTORES_SCORE = [
  * falsas para el usuario concreto, ver ADR 038 "Alternativas rechazadas").
  *
  * @param {string} banda
- * @param {{deuda:number, liquidez:number, control:number, ahorro:number}} factors
+ * @param {{deuda:number, liquidez:number|null, control:number|null, ahorro:number}} factors
  * @returns {string}
  */
 function _fraseScore(banda, factors) {
   if (banda === 'excelente') return 'Vas muy bien: tu base financiera es sólida. Mantén el ritmo.';
-  const peor = _FACTORES_SCORE.reduce(
-    (min, m) => (factors[m.key] < factors[min.key] ? m : min),
-    _FACTORES_SCORE[0],
-  );
+  const peor = _FACTORES_SCORE.filter(m => factors[m.key] !== null)
+    .reduce((min, m) => (factors[m.key] < factors[min.key] ? m : min));
   if (banda === 'buena')    return `Base saludable. Tu ${peor.frase} es lo que más puede mejorar.`;
   if (banda === 'ajustada') return `Atención a tu ${peor.frase}: es lo que más está frenando tu score.`;
   return `Tu base financiera está expuesta. Prioriza mejorar tu ${peor.frase}.`;
@@ -775,10 +773,12 @@ function _renderScoreSalud(resumen) {
   };
   const { iconoBanda, label } = ETIQUETAS[banda];
 
+  // ADR 303: con un factor sin medir, los demás pesan más y el fondo no vale 25.
+  const medidoTodo = Object.values(score.factors).every(n => n !== null);
   const nudgeFondo = !ahorroData.activo
     ? `<p class="analisis__hint">
-        Sin fondo de emergencia: tu base financiera esta expuesta.
-        <a href="#fondo" class="link">Activarlo suma hasta 25 pts al score.</a>
+        Sin fondo de emergencia: tu base financiera está expuesta.
+        <a href="#fondo" class="link">${medidoTodo ? 'Activarlo suma hasta 25 pts al score.' : 'Activarlo sube tu score.'}</a>
       </p>`
     : '';
 
@@ -791,21 +791,27 @@ function _renderScoreSalud(resumen) {
   // ANL.2a (ADR 038 D1): las mini-barras toman el color de la banda (dentro
   // del hero el dato semántico manda; las barras por dominio de IV.2b siguen
   // vigentes fuera de él). El número acompaña siempre a la barra (SC 1.4.11).
-  const factoresHtml = _FACTORES_SCORE.map(m => `
+  const factoresHtml = _FACTORES_SCORE.map((m) => {
+    const n = score.factors[m.key];
+    const medida = n === null
+      ? `<p class="analisis__hint">${loQueFaltaMedir(m.key, resumen.mesesCompletos)}</p>`
+      : `<div class="progress score-hero__factor-bar"
+           role="progressbar"
+           aria-valuenow="${n}"
+           aria-valuemin="0" aria-valuemax="100"
+           aria-label="${m.label}: ${n} de 100">
+        <div class="progress-bar" style="width:${n}%"></div>
+      </div>`;
+    return `
     <div class="score-hero__factor">
       <div class="score-hero__factor-head">
         ${icon(m.icono, 'icon score-hero__factor-icon')}
         <span class="score-hero__factor-label">${m.label}</span>
-        <span class="score-hero__factor-valor">${score.factors[m.key]}</span>
+        <span class="score-hero__factor-valor">${n ?? 'Aún no'}</span>
       </div>
-      <div class="progress score-hero__factor-bar"
-           role="progressbar"
-           aria-valuenow="${score.factors[m.key]}"
-           aria-valuemin="0" aria-valuemax="100"
-           aria-label="${m.label}: ${score.factors[m.key]} de 100">
-        <div class="progress-bar" style="width:${score.factors[m.key]}%"></div>
-      </div>
-    </div>`).join('');
+      ${medida}
+    </div>`;
+  }).join('');
 
   return `
     <section class="analisis__section" aria-labelledby="analisis-score-title">

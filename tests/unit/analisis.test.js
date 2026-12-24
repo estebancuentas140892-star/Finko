@@ -10,6 +10,8 @@ import {
   seriePorCategoria,
   calcularVolatilidad,
   calcularScoreSalud,
+  loQueFaltaMedir,
+  mesesCompletos,
   clasificarScore,
   calcularComparacionCategorias,
   detectarPatronGastoSemanal,
@@ -726,7 +728,7 @@ describe('calcularScoreSalud()', () => {
     activos: { total: 5_000_000 },
     pasivos: { total: 2_500_000 },
     saldoCuentas: 1_000_000,
-    gastosMes: 1_000_000,
+    gastoPromedio: 1_000_000,
     volatilidad: 100_000,
   };
 
@@ -740,7 +742,7 @@ describe('calcularScoreSalud()', () => {
       activos: { total: 0 },
       pasivos: { total: 0 },
       saldoCuentas: 0,
-      gastosMes: 1,
+      gastoPromedio: 1,
       volatilidad: 1000,
     };
     const result = calcularScoreSalud(resumen);
@@ -752,7 +754,7 @@ describe('calcularScoreSalud()', () => {
       activos: { total: 10_000_000 },
       pasivos: { total: 1_000_000 }, // bajo ratio deuda
       saldoCuentas: 12_000_000, // alta liquidez
-      gastosMes: 1_000_000,
+      gastoPromedio: 1_000_000,
       volatilidad: 50_000, // bajo (1/20)
     };
     const result = calcularScoreSalud(resumen);
@@ -804,7 +806,7 @@ describe('calcularScoreSalud()', () => {
     const resumen = {
       ...resumenBase,
       saldoCuentas: 6_000_000,
-      gastosMes: 1_000_000,
+      gastoPromedio: 1_000_000,
     };
     const result = calcularScoreSalud(resumen);
     expect(result.factors.liquidez).toBe(100);
@@ -814,7 +816,7 @@ describe('calcularScoreSalud()', () => {
     const resumen = {
       ...resumenBase,
       saldoCuentas: 3_000_000,
-      gastosMes: 1_000_000,
+      gastoPromedio: 1_000_000,
     };
     const result = calcularScoreSalud(resumen);
     expect(result.factors.liquidez).toBeGreaterThan(40);
@@ -822,13 +824,13 @@ describe('calcularScoreSalud()', () => {
   });
 
   it('factor control: baja volatilidad → puntos altos', () => {
-    const resumen = { ...resumenBase, volatilidad: 10_000, gastosMes: 1_000_000 };
+    const resumen = { ...resumenBase, volatilidad: 10_000, gastoPromedio: 1_000_000 };
     const result = calcularScoreSalud(resumen);
     expect(result.factors.control).toBeGreaterThan(80);
   });
 
   it('factor control: alta volatilidad → puntos bajos', () => {
-    const resumen = { ...resumenBase, volatilidad: 600_000, gastosMes: 1_000_000 };
+    const resumen = { ...resumenBase, volatilidad: 600_000, gastoPromedio: 1_000_000 };
     const result = calcularScoreSalud(resumen);
     expect(result.factors.control).toBeLessThan(50);
   });
@@ -839,29 +841,129 @@ describe('calcularScoreSalud()', () => {
       activos: { total: 10_000_000 },
       pasivos: { total: 0 },
       saldoCuentas: 6_000_000,
-      gastosMes: 1_000_000,
+      gastoPromedio: 1_000_000,
       volatilidad: 0,
     };
     const result = calcularScoreSalud(resumen);
     expect(result.score).toBe(100);
   });
 
-  it('acepta el field name real de generarResumen (gastoMes sin s)', () => {
-    // Regresión: generarResumen() devuelve "gastoMes" (sin s); calcularScoreSalud()
-    // antes leía solo "gastosMes" (con s) y caía al fallback de 1, lo cual
-    // distorsionaba scoreLiquidez y scoreControl en producción.
-    const resumen = {
-      activos: { total: 1_000_000 },
-      pasivos: { total: 1_000_000 },
-      saldoCuentas: 1_500_000,
-      gastoMes: 1_000_000, // ← field name real (sin s)
-      volatilidad: 100_000,
-    };
-    const result = calcularScoreSalud(resumen);
-    // Con saldoCuentas=1.5M y gastoMes=1M → 1.5 meses de runway → score liquidez ~25
-    // Si el bug existiera, leería gasteMes=1 y daría liquidez=100 (clamp).
-    expect(result.factors.liquidez).toBeLessThan(50);
-    expect(result.factors.liquidez).toBeGreaterThan(0);
+  it('mira el gasto promedio de los meses completos, no lo que va del mes (ADR 303)', () => {
+    const resumen = { ...resumenBase, saldoCuentas: 3_000_000, gastoPromedio: 1_000_000, volatilidad: 100_000 };
+    const sinGastos  = calcularScoreSalud({ ...resumen, gastoMes: 0 });
+    const conUnGasto = calcularScoreSalud({ ...resumen, gastoMes: 2_500 });
+    expect(sinGastos.factors).toEqual({ deuda: 50, liquidez: 50, control: 90 });
+    expect(conUnGasto).toEqual(sinGastos);
+  });
+
+  it('sin meses completos no inventa Liquidez ni Control: cuenta con lo que sabe (ADR 303)', () => {
+    const r = calcularScoreSalud({ ...resumenBase, gastoPromedio: null, volatilidad: null }, { activo: true, completado: false });
+    expect(r.factors).toEqual({ deuda: 50, liquidez: null, control: null, ahorro: 50 });
+    expect(r.score).toBe(50);
+    expect(r.explicacion).toBe('Deuda 50/100 • Liquidez sin medir • Control sin medir • Ahorro 50/100');
+  });
+
+  it('con un mes completo mide Liquidez, y Control espera al segundo', () => {
+    const r = calcularScoreSalud({ ...resumenBase, saldoCuentas: 6_000_000, volatilidad: null }, { activo: false, completado: false });
+    expect(r.factors).toEqual({ deuda: 50, liquidez: 100, control: null, ahorro: 0 });
+    // (50 × 30 + 100 × 25 + 0 × 25) / 80
+    expect(r.score).toBe(50);
+  });
+
+  it('sin deudas, Deuda es 100 aunque las cuentas estén en cero', () => {
+    const r = calcularScoreSalud({ ...resumenBase, activos: { total: 0 }, pasivos: { total: 0 } });
+    expect(r.factors.deuda).toBe(100);
+    // Con deudas y sin nada con qué responder, 0.
+    expect(calcularScoreSalud({ ...resumenBase, activos: { total: 0 } }).factors.deuda).toBe(0);
+  });
+
+  it('dice qué falta para medir cada uno', () => {
+    expect(loQueFaltaMedir('liquidez', 0)).toBe('Falta un mes completo de gastos anotados');
+    expect(loQueFaltaMedir('control', 0)).toBe('Faltan dos meses completos de gastos anotados');
+    expect(loQueFaltaMedir('control', 1)).toBe('Falta otro mes completo de gastos anotados');
+  });
+});
+
+// ── mesesCompletos() y el paso de un mes a otro (BUG-044, ADR 303) ─
+
+/** Un mes anotado de principio a fin: cuatro gastos que suman `total`. */
+const mesAnotado = (ym, total, dias = [2, 9, 17, 27]) => dias.map((d, i) =>
+  gasto({ id: `${ym}-${i}`, monto: total / dias.length, fecha: `${ym}-${String(d).padStart(2, '0')}` }));
+
+describe('mesesCompletos()', () => {
+  it('no cuenta el mes en curso, aunque esté lleno', () => {
+    const gastos = [...mesAnotado('2026-10', 1_000_000), ...mesAnotado('2026-11', 1_200_000), ...mesAnotado('2026-12', 900_000)];
+    expect(mesesCompletos(gastos, 2026, 12).map(m => [m.anio, m.mes, m.total])).toEqual([[2026, 10, 1_000_000], [2026, 11, 1_200_000]]);
+  });
+
+  it('en enero, el mes anterior es diciembre del año pasado', () => {
+    expect(mesesCompletos(mesAnotado('2025-12', 800_000), 2026, 1).map(m => [m.anio, m.mes])).toEqual([[2025, 12]]);
+  });
+
+  it('deja por fuera el mes en que empezó, volvió o dejó de anotar a la mitad', () => {
+    const gastos = [
+      ...mesAnotado('2026-06', 200_000, [18, 25, 30]),   // empezó el 18
+      ...mesAnotado('2026-07', 1_000_000),
+      ...mesAnotado('2026-08', 150_000, [1, 6]),         // dejó de anotar el 6
+      ...mesAnotado('2026-10', 100_000, [22, 28]),       // volvió el 22
+      ...mesAnotado('2026-11', 1_100_000),
+    ];
+    expect(mesesCompletos(gastos, 2026, 12).map(m => m.mes)).toEqual([7, 11]);
+  });
+
+  it('tres semanas entre el primero y el último es el límite', () => {
+    expect(mesesCompletos(mesAnotado('2026-11', 100, [5, 25]), 2026, 12)).toHaveLength(1);
+    expect(mesesCompletos(mesAnotado('2026-11', 100, [6, 25]), 2026, 12)).toHaveLength(0);
+  });
+
+  it('mira doce meses y no cuenta el abono a una deuda', () => {
+    const gastos = [
+      ...mesAnotado('2025-11', 500_000),
+      ...mesAnotado('2025-12', 600_000),
+      gasto({ id: 'abono', monto: 300_000, fecha: '2026-11-01', categoria: 'Deudas', compromisoId: 'd1' }),
+      gasto({ id: 'uno', monto: 50_000, fecha: '2026-11-28' }),
+    ];
+    expect(mesesCompletos(gastos, 2026, 12).map(m => [m.anio, m.mes])).toEqual([[2025, 12]]);
+  });
+
+  it('sin gastos, ninguno', () => {
+    expect(mesesCompletos([], 2026, 12)).toEqual([]);
+    expect(mesesCompletos(undefined, 2026, 12)).toEqual([]);
+  });
+});
+
+describe('la salud al empezar el mes (BUG-044)', () => {
+  const cuentas = [cuenta({ saldo: 3_600_000 })];
+  const historia = [
+    ...mesAnotado('2026-09', 1_100_000), ...mesAnotado('2026-10', 1_300_000), ...mesAnotado('2026-11', 1_200_000),
+  ];
+  const salud = (gastos, anio, mes) => calcularScoreSalud(generarResumen(gastos, [], cuentas, anio, mes), { activo: true, completado: false });
+
+  it('el primer gasto del mes no la mueve', () => {
+    const sin = salud(historia, 2026, 12);
+    const con = salud([...historia, gasto({ id: 'pan', monto: 2_500, fecha: '2026-12-02' })], 2026, 12);
+    expect(sin.factors.liquidez).toBe(50); // 3.600.000 / 1.200.000 = 3 meses de 6
+    expect(sin.factors.control).toBeGreaterThan(90);
+    expect(con).toEqual(sin);
+  });
+
+  it('de la víspera al primero se mueve poco: entra un mes más al promedio', () => {
+    const diciembre = [...historia, ...mesAnotado('2026-12', 1_400_000, [1, 10, 20, 31])];
+    const el31 = salud(diciembre, 2026, 12);
+    const el1  = salud(diciembre, 2027, 1);
+    expect(Math.abs(el31.score - el1.score)).toBeLessThanOrEqual(5);
+  });
+
+  it('quien apenas empieza no tiene Liquidez ni Control, con ningún gasto o con muchos', () => {
+    const pocos  = salud([gasto({ monto: 2_500, fecha: '2026-12-02' })], 2026, 12);
+    const muchos = salud(mesAnotado('2026-12', 5_000_000), 2026, 12);
+    expect(pocos.factors).toEqual({ deuda: 100, liquidez: null, control: null, ahorro: 50 });
+    expect(muchos).toEqual(pocos);
+  });
+
+  it('el resumen dice cuántos meses completos hay', () => {
+    expect(generarResumen(historia, [], cuentas, 2026, 12)).toMatchObject({ mesesCompletos: 3, gastoPromedio: 1_200_000 });
+    expect(generarResumen([], [], cuentas, 2026, 12)).toMatchObject({ mesesCompletos: 0, gastoPromedio: null, volatilidad: null });
   });
 });
 
@@ -872,7 +974,7 @@ describe('calcularScoreSalud() con ahorroData - 4 factores', () => {
     activos:     { total: 10_000_000 },
     pasivos:     { total: 1_000_000 },
     saldoCuentas: 12_000_000,
-    gastosMes:   1_000_000,
+    gastoPromedio:   1_000_000,
     volatilidad: 50_000,
   };
 
@@ -896,7 +998,7 @@ describe('calcularScoreSalud() con ahorroData - 4 factores', () => {
       activos:     { total: 10_000_000 },
       pasivos:     { total: 0 },
       saldoCuentas: 6_000_000,
-      gastosMes:   1_000_000,
+      gastoPromedio:   1_000_000,
       volatilidad: 0,
     };
     const r = calcularScoreSalud(resumenPerfecto, { activo: true, completado: true });
@@ -2142,30 +2244,25 @@ describe('renderAnalisis() - ANL.2a score de salud como héroe', () => {
     return `${ahora.getFullYear()}-${mm}-${String(dia).padStart(2, '0')}`;
   };
 
-  /** Fecha YYYY-MM-DD de hace 6 meses: escapa del empty state de ANL.2d sin
-   *  tocar el score (gastoMes sigue en 0: mismos factores que "todo vacío"). */
-  const fechaAntigua = () => {
-    const ahora = new Date();
-    const d = new Date(ahora.getFullYear(), ahora.getMonth() - 6, 2);
-    const mm = String(d.getMonth() + 1).padStart(2, '0');
-    return `${d.getFullYear()}-${mm}-${String(d.getDate()).padStart(2, '0')}`;
+  /** Un mes completo de hace `n` meses: gastos el 2 y el 25 que suman `total`. */
+  const mesDeHace = (n, total) => {
+    const d = new Date(new Date().getFullYear(), new Date().getMonth() - n, 1);
+    const ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    return mesAnotado(ym, total, [2, 25]);
   };
 
   beforeEach(() => {
     document.body.innerHTML = '<div id="panel-analisis"></div>';
-    // Un gasto viejo como dato mínimo (ANL.2d corto-circuita el panel entero
-    // si no hay gastos, activos ni deudas); sin gasto ESTE mes, los factores
-    // del score son los mismos del estado vacío: 20, banda crítica.
-    S.gastos = [gasto({ fecha: fechaAntigua() })];
-    S.compromisos = []; S.cuentas = [];
+    // Debe más de lo que tiene, sin nada en las cuentas ni fondo, y con dos
+    // meses iguales: solo el control aporta. Score 20, banda crítica.
+    S.gastos = [...mesDeHace(2, 800_000), ...mesDeHace(1, 800_000)];
+    S.compromisos = [deuda()]; S.cuentas = [];
     S.ingresos = []; S.ingresosPuntuales = [];
     S.metas = []; S.apartados = []; S.inversiones = [];
     S.ahorro = { fondoEmergencia: { activo: false, completado: false } };
   });
 
   it('renderiza el hero con la clase de su banda y el pill con texto + ícono', () => {
-    // Sin gasto del mes, sin activos, sin deudas: score 20 (solo control
-    // aporta) → banda crítica.
     renderAnalisis();
     const hero = document.querySelector('.score-hero');
     expect(hero).not.toBeNull();
@@ -2200,8 +2297,9 @@ describe('renderAnalisis() - ANL.2a score de salud como héroe', () => {
   it('la explicación nombra el factor más débil real, no una frase fija de banda', () => {
     // Sin deudas (deuda 100), saldo bajo frente al gasto (liquidez baja),
     // fondo activo (ahorro 50): el más débil es liquidez, banda ajustada.
+    S.compromisos = [];
     S.cuentas = [cuenta({ saldo: 500_000 })];
-    S.gastos  = [gasto({ fecha: fechaMesActual(2), monto: 1_000_000 })];
+    S.gastos  = [...mesDeHace(2, 100_000), ...mesDeHace(1, 1_900_000)];
     S.ahorro  = { fondoEmergencia: { activo: true, completado: false } };
     renderAnalisis();
 
@@ -2211,9 +2309,26 @@ describe('renderAnalisis() - ANL.2a score de salud como héroe', () => {
     expect(document.querySelector('.score-hero').textContent).not.toContain('•');
   });
 
+  it('lo que falta por medir lo dice, sin número ni barra, y no promete 25 puntos (ADR 303)', () => {
+    S.compromisos = [];
+    S.cuentas = [cuenta({ saldo: 500_000 })];
+    S.gastos  = [gasto({ fecha: fechaMesActual(1), monto: 2_500 })];
+    renderAnalisis();
+
+    const de = (i) => document.querySelectorAll('.score-hero__factor')[i];
+    expect([...document.querySelectorAll('.score-hero__factor-valor')].map(v => v.textContent)).toEqual(['100', 'Aún no', 'Aún no', '0']);
+    expect(de(1).textContent).toContain('Falta un mes completo de gastos anotados');
+    expect(de(2).textContent).toContain('Faltan dos meses completos de gastos anotados');
+    expect(de(1).querySelector('[role="progressbar"]')).toBeNull();
+    expect(document.querySelector('.score-hero__explicacion').textContent).toContain('fondo de ahorro');
+    expect(document.querySelector('#panel-analisis').textContent).toContain('Activarlo sube tu score.');
+    expect(document.querySelector('#panel-analisis').textContent).not.toContain('25 pts');
+  });
+
   it('en banda excelente la frase es de refuerzo, sin señalar factor', () => {
+    S.compromisos = [];
     S.cuentas = [cuenta({ saldo: 6_000_000 })];
-    S.gastos  = [gasto({ fecha: fechaMesActual(2), monto: 1_000_000 })];
+    S.gastos  = [...mesDeHace(2, 1_000_000), ...mesDeHace(1, 1_000_000)];
     S.ahorro  = { fondoEmergencia: { activo: true, completado: true } };
     renderAnalisis();
 

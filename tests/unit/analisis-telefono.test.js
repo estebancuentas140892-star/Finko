@@ -39,10 +39,15 @@ describe('loQueFrena (ADR 134 D7)', () => {
       .toBe('Lo que más la frena es tu fondo de emergencia: cubre 1 mes de los 3 meses que te propusiste.');
   });
 
-  it('cuando frena el control habla de los gastos en plural, con su salida', () => {
+  it('cuando frena el control habla de lo que mide, con su salida (ADR 303)', () => {
     const r = loQueFrena('critica', { deuda: 80, liquidez: 90, control: 10, ahorro: 50 });
-    expect(r.frase).toBe('Lo que más la frena son los gastos que pasan sus límites.');
+    expect(r.frase).toBe('Lo que más la frena es lo mucho que cambian tus gastos de un mes a otro.');
     expect(r.salida.href).toBe('#presupuesto');
+  });
+
+  it('lo que no se ha medido no frena', () => {
+    const r = loQueFrena('ajustada', { deuda: 60, liquidez: null, control: null, ahorro: 80 });
+    expect(r.frase).toBe('Lo que más la frena es lo que pesan tus deudas.');
   });
 
   it('con la banda excelente no hay salida', () => {
@@ -161,6 +166,17 @@ describe('Análisis bajo 1024px (ADR 134 D7)', () => {
     const num = document.querySelector('.ana-salud__num').textContent;
     expect(document.querySelector('.ana-escala__marca').style.getPropertyValue('--x')).toBe(`${num}%`);
     expect(document.querySelectorAll('.ana-escala__tramo')).toHaveLength(4);
+  });
+
+  it('sin un mes completo, Liquidez y Control dicen qué les falta (ADR 303)', () => {
+    cambiarLenteAnalisis('situacion');
+    renderAnalisis();
+    const factores = [...document.querySelectorAll('.ana-factor')];
+    expect(factores.map(x => x.querySelector('.ana-factor__valor').textContent)).toEqual(['100 de 100', 'Aún no', 'Aún no', expect.stringMatching(/^\d+ de 100$/)]);
+    expect(factores[1].querySelector('.ana-factor__desc').textContent).toBe('Falta un mes completo de gastos anotados');
+    expect(factores[2].querySelector('.ana-factor__desc').textContent).toBe('Faltan dos meses completos de gastos anotados');
+    expect(factores[1].querySelector('.ana-barra > span').style.width).toBe('0%');
+    expect(document.querySelector('.ana-factor--bajo .ana-factor__nombre').textContent).toBe('Ahorro');
   });
 
   it('las hojas de Tu situación: las partes y las deudas', () => {
