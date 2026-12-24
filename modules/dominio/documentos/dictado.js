@@ -628,7 +628,7 @@ const _RED = /\b(?:visa|master ?card|master|amex|american express|diners)\b/;
 const _CON_TARJETA = /\b(?:tarjeta de credito|con (?:la |mi )?tarjeta(?! (?:de )?debito)|con (?:la |mi )?credito|con la de)\b/;
 
 /** Con qué se pagó ("con Nequi", "con la tarjeta de Bancolombia", "desde mi cuenta de ahorros"), que no es lo que se pagó. */
-const _CON_QUE = /\b(?:con|desde) (?:(?:la|el|mi) )?(?:(?:tarjeta|cuenta|app|visa|master ?card)(?: de (?:credito|ahorros))? )?(?:de )?\S+/g;
+const _CON_QUE = /\b(?:con|desde) (?:(?:la|el|mi) )?(?:(?:tarjeta|cuenta|app|visa|master ?card)(?: de (?:credito|ahorros)|(?: de)? debito)? )?(?:de )?\S+/g;
 
 /** Lo dicho sin con qué se pagó. `frase` va normalizada. */
 export const sinConQue = frase => frase.replace(_CON_QUE, ' ').replace(/\s+/g, ' ').trim();
@@ -693,6 +693,9 @@ export function deudaDeTarjeta(texto) {
 /** Las palabras del nombre de una tarjeta que no la distinguen de otra. */
 const _NO_DISTINGUE = new Set(['tarjeta', 'credito', 'banco', 'del', 'las', 'los', 'con', 'mia', 'clasica', 'gold', 'oro', 'platinum']);
 
+/** Nu y Nubank son el mismo banco (BUG-058). `frase` va normalizada. */
+export const comoNubank = frase => frase.replace(/\bnu(?: bank)?\b/g, 'nubank');
+
 /** El banco que se nombra, por su id; null si no es un banco conocido. */
 const _bancoDe = (texto) => { const marca = resolverMarca(texto ?? ''); return marca && !marca.nombre ? marca.id : null; };
 
@@ -719,7 +722,7 @@ function _cuotas(palabras, frase) {
  * se diga tarjeta ni cuotas no se elige ninguna, aunque el lugar coincida
  * con el nombre de una ("en el Éxito" no es "con la tarjeta Éxito"). Si el
  * mismo nombre es el de una cuenta, "con Bancolombia" es la cuenta y "con la
- * Bancolombia", la tarjeta (BUG-053).
+ * Bancolombia", la tarjeta (BUG-053). Lo que se debe de ella no se pagó con ella.
  *
  * @param {ReturnType<typeof interpretarDictado>|null} interp
  * @param {string} texto Lo dicho.
@@ -729,11 +732,11 @@ function _cuotas(palabras, frase) {
  */
 export function tarjetaDelDictado(interp, texto, tarjetas, diceCuenta = false) {
   const lista = Array.isArray(tarjetas) ? tarjetas : [];
-  if (!interp || !lista.length) return null;
-  const frase = ` ${_palabras(texto).map(p => p.n).join(' ')} `;
+  if (!interp || interp.debeTarjeta || !lista.length) return null;
+  const frase = ` ${comoNubank(_palabras(texto).map(p => p.n).join(' '))} `;
   if (/\b(?:tarjeta|con)(?: de)? debito\b/.test(frase)) return null;
   const conQue = diceCuenta ? '(?:con|la de) la ' : '(?:con|la de) (?:la |el |mi )?';
-  const nombrada = lista.filter(t => _normal(`${t.descripcion ?? ''} ${t.nota ?? ''}`)
+  const nombrada = lista.filter(t => comoNubank(_normal(`${t.descripcion ?? ''} ${t.nota ?? ''}`))
     .split(/[^a-z0-9]+/)
     .filter(p => p.length >= 3 && !_NO_DISTINGUE.has(p))
     .some(p => frase.includes(` ${p} `) && (interp.conTarjeta || interp.cuotas || new RegExp(`\\b${conQue}${p}\\b`).test(frase))));

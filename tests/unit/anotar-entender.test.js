@@ -238,3 +238,57 @@ describe('entender: la cuenta y la tarjeta del mismo banco (BUG-053)', () => {
     expect(uno('almuerzo 30 mil con la tarjeta débito', { tarjetas: [VISA] })).toMatchObject({ tipo: 'gasto', cuentaId: 'n' });
   });
 });
+
+describe('entender: Nu y Nubank son el mismo banco (BUG-058)', () => {
+  const CON_NU = [...CUENTAS, { id: 'nu', nombre: 'Nu', banco: 'Nubank', saldo: 1e6 }];
+  const VISA = { id: 't2', descripcion: 'Visa Bancolombia' };
+  const deuda = t => ({ id: t.id, label: t.descripcion, tarjeta: true });
+  const con = (nombre, ...otras) => {
+    const tarjetas = [{ id: 't1', descripcion: nombre }, ...otras];
+    return { cuentas: CON_NU, tarjetas, deudas: [...tarjetas.map(deuda), { id: 'c1', label: 'Crédito de libre inversión' }] };
+  };
+
+  describe.each(['Nubank', 'Nu', 'Tarjeta Nu'])('con la tarjeta guardada como "%s"', (nombre) => {
+    it.each(['Pagué la tarjeta Nu, 150 mil', 'Pagué la tarjeta de crédito de Nu 150 mil', 'Pagué la tarjeta Nubank 150 mil', 'Pagué la tarjeta nu bank 150 mil', 'Pagué la Nu 150 mil',
+      'Pagué la cuota de la tarjeta Nu 150 mil', 'Aboné 150 mil a la tarjeta Nu', 'Aboné 150 mil a Nu', 'Le pagué 150 mil a Nu',
+      'Consigné 150 mil a la tarjeta Nu', 'Pagué lo de la tarjeta Nu 150 mil', 'Pagué 150 mil del mínimo de la Nu'])('"%s" es un abono a ella', (frase) => {
+      for (const d of [con(nombre), con(nombre, VISA)]) expect(uno(frase, d)).toMatchObject({ tipo: 'abono', deudaId: 't1', monto: 150000, cuentaId: null });
+    });
+
+    it.each(['Debo 2 millones de la tarjeta Nu', 'Debo 2 millones de la tarjeta de crédito Nubank', 'Tengo una deuda de 2 millones en la tarjeta Nu'])('"%s" es la deuda, no una compra con ella', (frase) => {
+      expect(uno(frase, con(nombre))).toMatchObject({ tipo: 'deudas', categoria: 'Tarjeta de crédito', nombre, monto: 2000000 });
+    });
+
+    it('comprar "con la Nu" es la tarjeta y "con Nu", la cuenta', () => {
+      for (const d of [con(nombre), con(nombre, VISA)]) {
+        expect(uno('Almuerzo 30 mil con la Nu', d)).toMatchObject({ tipo: 'gasto', nombre: 'Almuerzo', cuentaId: 'tc:t1' });
+        expect(uno('Almuerzo 30 mil con nu bank', d)).toMatchObject({ tipo: 'gasto', nombre: 'Almuerzo', cuentaId: 'nu' });
+      }
+    });
+
+    it.each(['Pagué el almuerzo 30 mil, Nu', 'Pagué el almuerzo en Nu 30 mil', 'Pagué 30 mil del almuerzo por Nubank', 'Pagué el almuerzo con la tarjeta débito Nu 30 mil'])('"%s" no baja la deuda: el banco dice con qué se pagó', (frase) => {
+      expect(uno(frase, con(nombre))).toMatchObject({ tipo: 'gasto', categoria: 'Restaurantes', cuentaId: 'nu' });
+    });
+  });
+
+  it('lo mismo con cualquier banco: "Pagué el arriendo 800 mil Bancolombia" no abona a su tarjeta', () => {
+    const d = { cuentas: CON_NU, tarjetas: [VISA], deudas: [deuda(VISA)] };
+    expect(uno('Pagué el arriendo 800 mil Bancolombia', d)).toMatchObject({ tipo: 'gasto', nombre: 'Arriendo', cuentaId: 'b' });
+    expect(uno('Pagué Bancolombia 150 mil', d)).toMatchObject({ tipo: 'abono', deudaId: 't2' });
+  });
+
+  it('sin el banco, "tarjeta" no nombra a otra: el almuerzo no abona a la Éxito', () => {
+    const EXITO = { id: 't3', descripcion: 'Tarjeta Éxito' };
+    expect(uno('Pagué el almuerzo 30 mil, la tarjeta Bancolombia', { tarjetas: [VISA, EXITO], deudas: [deuda(VISA), deuda(EXITO)] })).toMatchObject({ tipo: 'gasto', cuentaId: 'tc:t2' });
+  });
+
+  it('la tarjeta de un banco pagada desde otro sale de donde se dijo', () => {
+    expect(uno('Pagué la tarjeta Nu 150 mil con Bancolombia', con('Nubank'))).toMatchObject({ tipo: 'abono', deudaId: 't1', cuentaId: 'b' });
+    expect(uno('Pagué la tarjeta Nu con la tarjeta débito Bancolombia 150 mil', con('Nubank', VISA))).toMatchObject({ tipo: 'abono', deudaId: 't1', cuentaId: 'b' });
+    expect(uno('Pagué la tarjeta Bancolombia 150 mil con Nu', con('Nubank'))).toMatchObject({ tipo: 'gasto', nombre: 'Tarjeta de crédito', cuentaId: 'nu' });
+  });
+
+  it('sin tarjeta en Finko, lo que se debe es de Nubank', () => {
+    expect(uno('Debo 2 millones de la tarjeta Nu', { tarjetas: [], deudas: [] })).toMatchObject({ tipo: 'deudas', deTipo: 'deuda-entidad', nombre: 'Nubank', categoria: 'Tarjeta de crédito' });
+  });
+});

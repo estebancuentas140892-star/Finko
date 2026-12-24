@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-24. Última tarea cerrada: el + solo registra (MANO.5). En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-24. Última tarea cerrada: Nu y Nubank son el mismo banco (BUG-058). En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,17 +17,20 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8569/8569 (2026-12-24) |
-| Tests E2E | 1.245/1.245 (2026-12-24, SW v1075). `nube`, `primer-uso`, `apunte` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 8633/8633 (2026-12-24) |
+| Tests E2E | 1.248/1.248 (2026-12-24, SW v1076). `nube`, `primer-uso`, `apunte` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
 | `onclick` / `window.X` en módulos | 0 / 0. `style=""` es 0 en HTML estático, no en el HTML que generan los módulos (29 usos) |
-| Errores abiertos | **8** (BUG-041, 044, 046, 047, 051, 052, 057 y 058). Detalle: [`BUGS.md`](BUGS.md) |
+| Errores abiertos | **9** (BUG-041, 044, 046, 047, 051, 052, 057, 059 y 060). Detalle: [`BUGS.md`](BUGS.md) |
 
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Nu y Nubank son el mismo banco - 2026-12-24**
+Pagar, deber y comprar con "la Nu" encuentran su tarjeta (BUG-058). SW v1076.
 
 **El + solo registra - 2026-12-24**
 Pagar, abonar y aportar quedan en cada sección; una factura deja su valor sin pagarla ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). SW v1075.
@@ -40,9 +43,6 @@ Se guarda sin mostrarse, para la gráfica de Avanzado ([ADR 299](DECISIONS/299-e
 
 **Pagar en otra moneda, desde Intermedio - 2026-12-24**
 En Principiante, solo a quien ya la usa ([ADR 230](DECISIONS/230-niveles-de-experiencia.md) D17). SW v1072.
-
-**Pagar la tarjeta de crédito baja la deuda - 2026-12-24**
-Y comprar con ella la sube, dicho o escrito (BUG-042). SW v1071.
 
 ---
 
