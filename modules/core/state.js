@@ -89,6 +89,9 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  *                                          es diaPago + 15. null si no se capturó.
  * @property {boolean}     activo
  * @property {string}      fechaCreacion   ISO 8601.
+ * @property {string|null} [contratoDesde] ARR.1 (ADR 297), solo con categoría 'Arriendo':
+ *                                          el arriendo que se cobra. Igual que en Compromiso,
+ *                                          con `noEsVivienda` y `aumentoRevisado`.
  * @property {string}      [cuentaId]      Opcional (v27, MC.13d). FK a Cuenta.id:
  *                                          cuenta donde se recibe este ingreso.
  *                                          Ausente = no se capturó (los ingresos
@@ -311,6 +314,11 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  * @property {Array<{desde:string, hasta:string|null}>} [pausas] ETP.1 (ADR 236): solo
  *                                       tipo='fijo'. Días sin vencimientos; `hasta` null es
  *                                       "hasta que lo reactives". Ausente: ninguna. Sin migración.
+ * @property {string|null} [contratoDesde] ARR.1 (ADR 297), fijo o ingreso de categoría
+ *                                       'Arriendo': 'YYYY-MM' en que empezó el contrato. Ausente:
+ *                                       el mes de `fechaInicio`. Sin migración.
+ * @property {boolean} [noEsVivienda]    ADR 297: un local u oficina; sin tope del arriendo.
+ * @property {number|null} [aumentoRevisado] ADR 297: el año cuyo aumento ya se resolvió.
  *
  * @property {number} [monto]            COP. Cuota fija mensual. Solo para tipo='fijo'.
  * @property {boolean} [montoVariable]   ADR 277, solo tipo='fijo': llega distinto cada vez y
