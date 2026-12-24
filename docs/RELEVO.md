@@ -45,6 +45,14 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
+### Adjuntar la foto o el documento de un gasto, una deuda o una cuenta (MEJ.7)
+
+- **Cuenta:** Esteban, desde el 2026-12-23. Rama `claude/project-thread-v2gfc0`, PR en borrador.
+- **Va en:** paso 1, entender. El plan está propuesto a Esteban; sin código todavía.
+- **Base:** el almacén de documentos del lector (`infra/adjuntos.js`, [ADR 232](DECISIONS/232-guardar-documentos-en-el-telefono.md)). No se crea otro.
+- **Se espera:** que Esteban elija el plan. Después, el pedido a Claude Design.
+- **Reservado:** ADR 296. SW: el siguiente a `main` al unir.
+
 ### Documentos fáciles de leer (ORD.2)
 
 - **Cuenta:** Esteban. **Detenido** desde el 2026-12-16 en el [PR 4](https://github.com/estebancuentas140892-star/Finko/pull/4).
