@@ -51,7 +51,7 @@ Si "Qué bueno verte" aplica, sale, y los primeros pasos esperan a que se cierre
 
 ### D6. Sale "Deudas sin actividad" del computador
 
-"Por pagar" y el Calendario ya dicen qué está pendiente con la fecha real de pago. El detector y su vista quedan en el código, sin uso, hasta que Esteban confirme borrarlos con sus pruebas.
+"Por pagar" y el Calendario ya dicen qué está pendiente con la fecha real de pago. Se borran también el detector (`detectarDeudasDurmiendo()`), su vista y sus pruebas: Esteban dejó la decisión en "lo mejor para la app", y nada más los usaba.
 
 ### D7. Textos
 

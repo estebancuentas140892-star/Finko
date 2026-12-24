@@ -313,7 +313,6 @@ const CORE_ASSETS = [
   './modules/dominio/compromisos/logic/compras.js',
   './modules/dominio/compromisos/logic/etapas.js',
   './modules/dominio/compromisos/view.js',
-  './modules/dominio/compromisos/views/alertas.js',
   './modules/dominio/compromisos/views/lista.js',
   './modules/dominio/compromisos/views/detalle.js',
   './modules/dominio/compromisos/views/plan-salida.js',

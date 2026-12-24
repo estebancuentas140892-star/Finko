@@ -20,7 +20,7 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 - Lo pagado con una meta o una reserva no sale del ingreso del mes: ni en Principiante, ni en la tasa de ahorro, ni en los límites por grupo.
 - El gasto que deja una meta usada no se deshace desde Movimientos, como el de una reserva.
 - "Más" mide el porcentaje contra el consumo, no contra lo que salió: con tarjeta podía pasar de 100 %.
-- El detector de deudas sin actividad queda sin uso hasta confirmar que se borra.
+- Con "Deudas sin actividad" salen `views/alertas.js`, `detectarDeudasDurmiendo()` y sus 15 pruebas.
 
 ### docs(repo): ORD.2, documentos fáciles de leer · 2026-12-24
 
