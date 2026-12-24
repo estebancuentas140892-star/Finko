@@ -1,6 +1,6 @@
 # Mensaje a Claude Design: ajustar Inicio y hacer Primera impresión
 
-> Revisado: 2026-12-24. **Estado: pedido el 2026-12-24.** Claude Design lo está dibujando: no se cambia ni se pega otra vez. Claude Design ya ordenó Inicio (parte 1 de [`correcciones-del-lienzo.md`](correcciones-del-lienzo.md)) y se revisó contra la app: quedó bien, con los ajustes de los puntos 1 y 2.
+> Revisado: 2026-12-24. **Estado: dibujado y revisado el 2026-12-24.** No se pega otra vez. Claude Design ya ordenó Inicio (parte 1 de [`correcciones-del-lienzo.md`](correcciones-del-lienzo.md)) y se revisó contra la app: quedó bien, con los ajustes de los puntos 1 y 2.
 > **Lo que dice de las páginas 1.1 a 1.4 ya no vale:** al terminar se juntan en una sola, con [`una-sola-pagina.md`](una-sola-pagina.md).
 > **Se pegó con** `hoy-1-primera-impresion` y `logo-daviplata`.
 > **Al pegarlo, el usuario aprobó** Inicio con esos ajustes y el máximo de dos datos por ficha.

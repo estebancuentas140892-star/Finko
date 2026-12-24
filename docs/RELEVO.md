@@ -50,10 +50,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
-- **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131, ya unido), cuenta de Esteban. Última subida: 2026-12-24, 6:33 p. m.
-- **Qué es:** los pedidos de lo que falta por dibujar (sección 3), ya escritos. Inicio quedó ordenado y revisado contra la app.
-- **Se espera:** que Claude Design termine el 1b (ajustes de Inicio y Primera impresión). Lo dibuja ahora.
-- **Siguiente paso:** cuando el usuario avise, revisar el lienzo y cerrar el 1c, que deja una sola página por ventana. Después, Registrar. Cada ventana aprobada se programa en su propio frente.
+- **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131, ya unido), cuenta de Esteban. Última subida: 2026-12-24, 6:40 p. m.
+- **Qué es:** los pedidos de lo que falta por dibujar (sección 3), ya escritos. Inicio y Primera impresión ya están dibujados y revisados contra la app.
+- **Se espera:** que Esteban pegue el 1c, con la imagen `esquinas-antes-y-despues`. Al pegarlo aprueba Primera impresión.
+- **Siguiente paso:** cuando avise que terminó, revisar que haya una sola página por ventana y las puntas. Después, escribir el pedido de Registrar, parte 3 de [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md). Cada ventana aprobada se programa en su propio frente.
 - **Las imágenes** `hoy-*` las tiene Esteban. Se envía una por ventana.
 
 ---
@@ -67,8 +67,8 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 | Orden | Pedido | Estado | Texto |
 |---|---|---|---|
 | 1 | El lienzo ordenado como la app, con el estilo y las correcciones | parte 1 dibujada; las demás van una por una | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
-| 1b | Ajustes de Inicio, cada dato en su línea y la parte 2, Primera impresión | pedido el 2026-12-24 | [`despues-de-inicio.md`](relevo/despues-de-inicio.md) |
-| 1c | Una sola página por ventana y las puntas de las fichas, en Inicio y Primera impresión | en espera de que termine el 1b | [`una-sola-pagina.md`](relevo/una-sola-pagina.md) |
+| 1b | Ajustes de Inicio, cada dato en su línea y la parte 2, Primera impresión | dibujado y revisado | [`despues-de-inicio.md`](relevo/despues-de-inicio.md) |
+| 1c | Una sola página por ventana y las puntas de las fichas, en Inicio y Primera impresión | por pegar | [`una-sola-pagina.md`](relevo/una-sola-pagina.md) |
 | 2 | Tarjeta de crédito como medio de pago | por pegar, después del 1 | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
 | 3 | Ahorro (ventanas 8 a 11) | por pegar, después del 1 | [`ahorro.md`](relevo/ahorro.md) |
 | 4 | Mis cuentas (13) | por pegar, después del 2 | [`mis-cuentas.md`](relevo/mis-cuentas.md) |
