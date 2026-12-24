@@ -11,7 +11,7 @@ Quiero ver tres diseños para Finko, totalmente diferentes entre sí y con el ni
 
 ANTES DE DIBUJAR
 - Crea un lienzo nuevo, "Finko · Tres diseños". No edites "Finko · Rediseño": https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp
-- En ese lienzo lee completa la página "Contexto" (en Sistema Finko) y mira "Inicio · Pantalla principal" y "Día a día · Pantalla principal". De ahí salen los textos y los datos de Laura. No inventes otros.
+- De "Finko · Rediseño", lee completa la página "Contexto" (en Sistema Finko) y mira "Inicio · Pantalla principal" y "Día a día · Pantalla principal". De ahí salen los textos y los datos de Laura. No inventes otros.
 - Si no puedes abrirlo, dímelo y detente.
 
 QUÉ ES FINKO Y QUÉ NO CAMBIA
