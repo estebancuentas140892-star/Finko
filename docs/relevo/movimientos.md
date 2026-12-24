@@ -49,8 +49,10 @@ LOS TRES NIVELES
 CÓMO ENTREGARLO
 - Las mismas páginas de las demás secciones: Tócalo, Pantalla principal, Acciones paso a paso, Casos especiales, En oscuro, Tamaños (320, 360, 393 y 430 px, y letra al 130 %) y Textos largos y cortos.
 - En Casos especiales van también los montos ocultos y algo que no se pudo guardar.
+- En Sistema Finko, sus piezas, su movimiento, las búsquedas que llegan aquí, con máximo dos toques, y su lista de revisión.
 - Con las personas del lienzo y sus mismos datos, también Camilo, que casi no ha anotado nada. Lo que inventes, súmalo a "Contexto".
 - Las fichas llenan el renglón, sin huecos. Los textos van de corrido y solo bajan si no caben. Ninguna palabra se parte y ninguna cifra se corta.
+- Si Tino ayuda en una pantalla, deja su espacio marcado y escribe la idea. No lo dibujes: los dibujos los hago yo. La pantalla se ve completa sin él.
 - Lo que quedó del mes debe dar igual en Análisis y en Calendario.
 
 AL TERMINAR

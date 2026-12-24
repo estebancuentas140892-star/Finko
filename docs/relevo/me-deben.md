@@ -30,7 +30,7 @@ AL TOCAR UNA PERSONA
 Cuánto le prestó, para qué, cuándo y de qué cuenta salió; para cuándo quedaron; si le cobra interés; cada pago que ha hecho; corregir y eliminar.
 
 EL + DE ESTA SECCIÓN
-Abre directo un préstamo nuevo, con su título, su ejemplo ("Le presté 100 mil a Ana") y solo las formas que sirven aquí. El formulario ya está en Registrar: no lo repitas.
+Abre directo un préstamo nuevo, con su título, sus ejemplos, que cambian cada vez que se abre ("Le presté 100 mil a Ana"), y solo las formas que sirven aquí. El formulario ya está en Registrar: no lo repitas.
 
 CUANDO LE PAGAN
 "Todo lo que falta" u otro valor, y a qué cuenta entró. Al guardar se ve cuánto queda debiendo. Si terminó de pagar, se celebra en una línea y pasa a los que ya pagaron. Se puede deshacer.
@@ -52,8 +52,10 @@ LOS TRES NIVELES
 CÓMO ENTREGARLO
 - Las mismas páginas de las demás secciones: Tócalo, Pantalla principal, Acciones paso a paso, Casos especiales, En oscuro, Tamaños (320, 360, 393 y 430 px, y letra al 130 %) y Textos largos y cortos.
 - En Casos especiales van también los montos ocultos y algo que no se pudo guardar.
+- En Sistema Finko, sus piezas, su movimiento, las búsquedas que llegan aquí, con máximo dos toques, y su lista de revisión.
 - Con las personas del lienzo y sus mismos datos, también Camilo, que casi no ha anotado nada. Lo que inventes, súmalo a "Contexto".
 - Las fichas llenan el renglón, sin huecos. Los textos van de corrido y solo bajan si no caben. Ninguna palabra se parte y ninguna cifra se corta.
+- Si Tino ayuda en una pantalla, deja su espacio marcado y escribe la idea. No lo dibujes: los dibujos los hago yo. La pantalla se ve completa sin él.
 - Lo que le deben debe dar igual en Análisis y en Movimientos.
 
 AL TERMINAR

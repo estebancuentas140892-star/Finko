@@ -32,7 +32,7 @@ AL TOCAR UN DÍA
 Lo de ese día, con lo que entra y lo que sale. Cada cosa abre su detalle en su sección, y ahí se paga. Lo que cobran en otra moneda dice "Cerca de $35.000". En un día que no ha pasado se puede agregar un recordatorio.
 
 EL + DE ESTA SECCIÓN
-Pregunta "¿Qué tiene fecha?": un recordatorio, un pago fijo o un ingreso. El recordatorio es nuevo en el +: dibújalo con las mismas piezas de Registrar, y que al escribir "cita en el banco el martes a las 9" se llene solo.
+Pregunta "¿Qué tiene fecha?": un recordatorio, un pago fijo o un ingreso. El recordatorio es nuevo en el +: dibújalo con las mismas piezas de Registrar, y que al escribir "cita en el banco el martes a las 9" se llene solo. Los ejemplos cambian cada vez que se abre.
 
 CASOS
 - Vacío: que se entienda para qué sirve, sin mostrar un mes en blanco.
@@ -52,8 +52,10 @@ LOS TRES NIVELES
 CÓMO ENTREGARLO
 - Las mismas páginas de las demás secciones: Tócalo, Pantalla principal, Acciones paso a paso, Casos especiales, En oscuro, Tamaños (320, 360, 393 y 430 px, y letra al 130 %) y Textos largos y cortos.
 - En Casos especiales van también los montos ocultos y algo que no se pudo guardar.
+- En Sistema Finko, sus piezas, su movimiento, las búsquedas que llegan aquí, con máximo dos toques, y su lista de revisión.
 - Con las personas del lienzo y sus mismos datos, también Camilo, que casi no ha anotado nada. Lo que inventes, súmalo a "Contexto".
 - Las fichas llenan el renglón, sin huecos. Los textos van de corrido y solo bajan si no caben. Ninguna palabra se parte y ninguna cifra se corta.
+- Si Tino ayuda en una pantalla, deja su espacio marcado y escribe la idea. No lo dibujes: los dibujos los hago yo. La pantalla se ve completa sin él. Mi idea para esta sección: de espaldas, en vertical, señalando con el lápiz una fecha en un calendario colgado en la pared.
 - Lo que falta por pagar debe dar igual en Inicio, Fijos y Deudas.
 
 AL TERMINAR

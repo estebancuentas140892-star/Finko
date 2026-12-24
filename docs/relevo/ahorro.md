@@ -22,7 +22,7 @@ REGLAS DE AHORRO (súmalas a "Contexto")
 - Aportar al fondo no saca dinero de ninguna cuenta: solo lo aparta. Aportar a una reserva, una meta o una inversión sí lo saca.
 - Completa no es gastada: una meta o una reserva completa sigue contando hasta que la persona toca "Ya la usé".
 - Aquí se aporta, se saca, se corrige y se ve el historial. Crear una nueva es del +.
-- El + de cada pestaña lleva su título, su ejemplo y solo las formas que sirven ahí, como en Gastos. Reservas, Metas e Inversión abren directo lo nuevo. Sus formularios ya están en Registrar: no los repitas.
+- El + de cada pestaña lleva su título, sus ejemplos, que cambian cada vez que se abre, y solo las formas que sirven ahí, como en Gastos. Reservas, Metas e Inversión abren directo lo nuevo. Sus formularios ya están en Registrar: no los repitas.
 - La sección es tranquila: dice cómo va cada cosa, sin tarjetas de aviso. En Inicio ya salen "Tu reserva para la matrícula va atrás" y "Tu CDT vence". "Conviene completar tu fondo primero", que hoy sale en Metas y en Inversión, pasa a ser un consejo de "Finko te aconseja". Dime cómo quedaría, sin cambiar Inicio.
 
 1. FONDO
@@ -59,8 +59,10 @@ LOS TRES NIVELES
 CÓMO ENTREGARLO
 - Las mismas páginas de las demás secciones: Tócalo, Pantalla principal, Acciones paso a paso, Casos especiales, En oscuro, Tamaños (320, 360, 393 y 430 px, y letra al 130 %) y Textos largos y cortos.
 - En Casos especiales van también los montos ocultos y algo que no se pudo guardar.
+- En Sistema Finko, sus piezas, su movimiento, las búsquedas que llegan aquí, con máximo dos toques, y su lista de revisión.
 - Con las personas del lienzo y sus mismos datos, también Camilo, que casi no ha anotado nada. Lo que inventes, súmalo a "Contexto".
 - Las fichas llenan el renglón, sin huecos. Los textos van de corrido y solo bajan si no caben. Ninguna palabra se parte y ninguna cifra se corta.
+- Si Tino ayuda en una pantalla, deja su espacio marcado y escribe la idea. No lo dibujes: los dibujos los hago yo. La pantalla se ve completa sin él.
 - Lo guardado aquí debe dar igual en Inicio, Mis cuentas, Movimientos y Análisis.
 
 AL TERMINAR CADA PESTAÑA

@@ -33,7 +33,7 @@ AL TOCAR UNA CUENTA
 Su saldo y cómo corregirlo, el 4x1000, la cuota de manejo y su día, la llave o el número con "Copiar", ver sus movimientos, archivarla o eliminarla. Se corrige tocando el dato.
 
 EL + DE ESTA SECCIÓN
-Pregunta "¿Qué quieres agregar?": una cuenta, un ingreso o una transferencia. Usa los formularios que ya están en Registrar y no los repitas. El ingreso que se repite y todavía no llega también está ahí, en "¿Ya te llegó?". Lleva su título, su ejemplo y solo las formas que sirven aquí.
+Pregunta "¿Qué quieres agregar?": una cuenta, un ingreso o una transferencia. Usa los formularios que ya están en Registrar y no los repitas. El ingreso que se repite y todavía no llega también está ahí, en "¿Ya te llegó?". Lleva su título, sus ejemplos, que cambian cada vez que se abre, y solo las formas que sirven aquí.
 
 CASOS
 - Vacía: Finko ayuda a poner la primera cuenta, empezando por la que más usa.
@@ -52,8 +52,10 @@ LOS TRES NIVELES
 CÓMO ENTREGARLO
 - Las mismas páginas de las demás secciones: Tócalo, Pantalla principal, Acciones paso a paso, Casos especiales, En oscuro, Tamaños (320, 360, 393 y 430 px, y letra al 130 %) y Textos largos y cortos.
 - En Casos especiales van también los montos ocultos y algo que no se pudo guardar.
+- En Sistema Finko, sus piezas, su movimiento, las búsquedas que llegan aquí, con máximo dos toques, y su lista de revisión.
 - Con las personas del lienzo y sus mismos datos, también Camilo, que casi no ha anotado nada. Lo que inventes, súmalo a "Contexto".
 - Las fichas llenan el renglón, sin huecos. Los textos van de corrido y solo bajan si no caben. Ninguna palabra se parte y ninguna cifra se corta.
+- Si Tino ayuda en una pantalla, deja su espacio marcado y escribe la idea. No lo dibujes: los dibujos los hago yo. La pantalla se ve completa sin él.
 - El total debe dar igual en Inicio.
 
 AL TERMINAR
