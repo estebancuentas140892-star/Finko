@@ -47,7 +47,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### El tope del arriendo con el IPC (ARR.1, ADR 295)
 
-- **Cuenta:** Esteban, desde el 2026-12-23. PR en borrador: ver la lista de PR abiertos (`claude/tope-arriendo`).
+- **Cuenta:** Esteban, desde el 2026-12-23. [PR 123](https://github.com/estebancuentas140892-star/Finko/pull/123) en borrador.
 - **Va en:** el pedido a Claude Design está escrito ([`tope-del-arriendo.md`](relevo/tope-del-arriendo.md)). No se programa hasta que el usuario apruebe el dibujo.
 - **Se espera:** que el usuario lo pegue en el lienzo y confirme que el IPC anual va a mano en `constants.js`, como dato anual (regla 12): no hay API que lo dé y es la cifra que fija la ley para todo el año.
 
