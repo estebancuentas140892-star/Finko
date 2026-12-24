@@ -300,3 +300,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 299 | [Finko guarda el total de cada fin de mes](299-el-total-de-cada-fin-de-mes.md) | Vigente (adelanta los datos del 230 D11, sin bump de schema) |
 | 300 | [El contexto se carga solo, y el avance a medias también se guarda](300-el-contexto-se-carga-solo.md) | Vigente |
 | 302 | [Lo que falta cuenta el ingreso que llega antes del pago](302-lo-que-falta-cuenta-lo-que-llega-antes.md) | Vigente (cambia "te faltan" del 230 D15, 270 D3 y D8, 286 y 269; "Puedes gastar" sigue igual) |
+| 303 | [La salud de tu dinero se mide con meses completos](303-la-salud-se-mide-con-meses-completos.md) | Vigente (cambia de dónde salen Liquidez y Control del 038 D1 y el 211 D16; pesos, bandas y aspecto siguen) |
