@@ -285,7 +285,7 @@ const _inversion = (m) => ({ tipo: m.clase ?? 'Otro', monto: m.monto, tasaEA: ta
 export function detalle(m, s, d) {
   if (!(m.monto > 0)) return '';
   const avanzado = d.nivel === 'avanzado';
-  const dinero = signo => datos.dineroConEsto(signo * m.monto, { ...s, hoyISO: d.hoyISO });
+  const dinero = (signo, llego) => datos.dineroConEsto(signo * m.monto, { ...s, hoyISO: d.hoyISO }, llego);
   switch (m.tipo) {
     case 'gasto': {
       const limite = d.nivel === 'principiante' ? null : datos.limiteDelGasto(m, { presupuestos: s.presupuestos, gastos: s.gastos, hoyISO: d.hoyISO });
@@ -294,9 +294,9 @@ export function detalle(m, s, d) {
       return `${esc(m.categoria)} llega a ${_b(f(_progresoDelLimite(m, s, d).gastado + m.monto))} este mes.`;
     }
     case 'ingreso': {
-      const { antes, despues } = dinero(1);
-      if (!despues?.conPagos || antes.queda >= 0) return '';
-      return despues.queda < 0 ? `Va para tus pagos. Todavía te faltarían ${_b(d.plata(-despues.queda))}.` : `Cubres los ${_b(d.plata(-antes.queda))} que te faltaban para tus pagos.`;
+      const { antes, despues } = dinero(1, { monto: m.monto, fecha: m.fecha, ingresoId: m.frecuencia ? m.fijoId : null });
+      if (!despues?.conPagos || antes.minimo >= 0) return '';
+      return despues.minimo < 0 ? `Va para tus pagos. Todavía te faltarían ${_b(d.plata(-despues.minimo))}.` : `Cubres los ${_b(d.plata(-antes.minimo))} que te faltaban para tus pagos.`;
     }
     case 'transferir': {
       const cobro = cobroDelGobierno(m, s);
@@ -321,7 +321,7 @@ export function detalle(m, s, d) {
       if (m.soloParte && limiteDe(m.categoria, s)) return `${esc(m.categoria)} sigue con su límite de ${_b(f(_n(limiteDe(m.categoria, s).montoMensual)))}.`;
       return avanzado && m.categoria ? `Vas en el ${_progresoDelLimite(m, s, d).porcentaje} % del límite.` : '';
     case 'fondo': {
-      const queda = (dinero(0).antes?.queda ?? 0) - m.monto;
+      const queda = (dinero(0).antes?.minimo ?? 0) - m.monto;
       return dinero(0).antes?.conPagos && queda < 0 ? `Si lo guardas, te faltarían ${_b(d.plata(-queda))} para tus pagos.` : '';
     }
     case 'apartados': case 'metas': return avanzado && m.hasta ? `Son cerca de ${_b(f(Math.round((_alMes(m) * 12) / 52)))} por semana.` : '';

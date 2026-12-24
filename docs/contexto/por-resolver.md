@@ -8,7 +8,7 @@
 
 - **Objetivo**       : que la persona sepa en Inicio qué debe pagar o decidir, sin entrar a cada sección.
 - **Estado actual**  : aplicada en el teléfono (bajo 1024 px).
-- **Verificado contra**: ARR.1 (2026-12-24, SW v1070).
+- **Verificado contra**: BUG-041 (2026-12-24, SW v1078).
 
 **Dónde vive**
 
@@ -27,6 +27,7 @@
 - Un aviso nuevo que pide pagar o decidir entra acá; si solo hay que vigilarlo, en "Ten cuidado" (`ui/inicio-cuidado.js`, ADR 287). Nunca en su sección. La fila de la sección dice el estado ("Venció el viernes 18"), sin pedir nada.
 - El orden vive en un solo sitio, y rojo es solo para lo vencido.
 - Los pagos de la lista y los del Calendario salen de la misma cuenta (`pagosDeInicio()`): si se toca una, la otra también.
+- "Te faltan" lee `minimo`, no `queda`: ya cuenta lo que llega antes ([ADR 302](../DECISIONS/302-lo-que-falta-cuenta-lo-que-llega-antes.md)). Si un ingreso lo cubre, lo dice la fila "Calendario".
 - La hoja se cierra sola cuando se toca algo que abre otra pantalla; las acciones propias empiezan por `resolver-`.
 - Con el ojo cerrado se tapan todos los montos, también los que van dentro de una frase.
 - El arriendo espera mientras haya un pago anterior a su fecha sin hacer: ese va primero y con su valor. Sin el IPC del año, dice que lo espera; nunca usa el del año anterior.
@@ -42,3 +43,4 @@
 - 2026-12-23 MEJ.6c ([ADR 292](../DECISIONS/292-tus-recordatorios.md)): tus recordatorios entran con los demás avisos, con "Ver" al Calendario.
 - 2026-12-23 ([ADR 295](../DECISIONS/295-errores-pequenos-de-la-revision.md) D7): el aviso de la copia abre "Guardar una copia"; "cuál deuda pagar primero" solo con más de una.
 - 2026-12-24 ARR.1 ([ADR 297](../DECISIONS/297-el-tope-del-arriendo-con-el-ipc.md)): cuánto puede subir el arriendo, el que se paga y el que se cobra, y el mes del contrato como dato que falta.
+- 2026-12-24 BUG-041 (ADR 302): "Te faltan" cuenta el ingreso que llega antes del pago.

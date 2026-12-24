@@ -12,6 +12,7 @@
 
 import { f, esc } from '../infra/utils.js';
 import { icon } from '../infra/icons.js';
+import { conQueAlcanza } from '../infra/inicio.js';
 import { fechaDelFondo } from '../infra/plan-pagos.js';
 
 export const MASCARA = '$ ••••••';
@@ -53,7 +54,9 @@ export function htmlCalendario(dinero, cuantos, { nivel, oculto }) {
   const { queda, pagos, ultimoDia } = dinero;
   const cuales = cuantos ? `${cuantos === 1 ? '1 pago' : `${cuantos} pagos`} hasta el ${ultimoDia}.` : `No quedan pagos hasta el ${ultimoDia}`;
   // Principiante lee lo que le queda arriba, en "Puedes gastar".
-  const despues = !cuantos || queda < 0 || nivel === 'principiante' || oculto ? '' : queda === 0 ? ' Te alcanza justo.' : ` Te quedan libres ${f(queda)}.`;
+  let despues = '';
+  if (cuantos && !oculto && queda < 0) despues = dinero.minimo < 0 ? '' : ` Te alcanza con ${conQueAlcanza(dinero)}.`;
+  else if (cuantos && !oculto && nivel !== 'principiante') despues = queda === 0 ? ' Te alcanza justo.' : ` Te quedan libres ${f(queda)}.`;
   return `
     <a class="ini-pieza ini-fila" href="#agenda">
       ${icon('agenda')}

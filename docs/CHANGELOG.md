@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(inicio): "Te faltan" cuenta el ingreso que llega antes del pago · 2026-12-24
+
+Cierra BUG-041. SW v1078. [ADR 302](DECISIONS/302-lo-que-falta-cuenta-lo-que-llega-antes.md), ficha [por-resolver](contexto/por-resolver.md).
+
+- La cuenta iba contra todos los pagos del mes y ningún ingreso: a quien le pagan el 15 y el 30 "le faltaba" casi siempre. Ahora va día por día, y dice hasta qué día falta.
+- "Puedes gastar" sigue siendo solo lo que ya se tiene. Si un ingreso cubre los pagos, lo dice la fila "Calendario".
+- El ingreso que se anota desde el + ya no se espera otra vez.
+- El débito automático sin saldo sigue avisando sin contar lo que va a llegar.
+
 ### docs: qué buscamos, cargado solo en cada sesión · 2026-12-24
 
 [ADR 300](DECISIONS/300-el-contexto-se-carga-solo.md). La app no cambia.
@@ -592,123 +601,3 @@ Ficha [`contexto/documentos.md`](contexto/documentos.md). SW v1015 (v1014 queda 
 - "Un mensaje que te llegó": de tu banco, Claro, EPM u otra empresa, en Registrar, el escáner y la hoja.
 - `interpretarMensaje()` toma la empresa que manda el mensaje (`empresaDicha()`) como el lugar: "EPM te informa ... $187.450" da EPM.
 - Tests: 3 unitarios nuevos, 2 ajustados; 2 E2E ajustados.
-
-### feat(formularios): cada casilla dice para qué sirve · 2026-12-20
-
-[ADR 254](DECISIONS/254-cada-casilla-dice-para-que-sirve.md) (cambia el 188 D3); fichas [`contexto/papel.md`](contexto/papel.md) y [`contexto/gastos-fijos.md`](contexto/gastos-fijos.md). SW v1012. Las casillas opcionales decían solo su nombre y "Se cobra solo a" no se entendía.
-
-- `PARA_QUE_SIRVE` y `paraQueSirve()` (`core/constants.js`): una frase por casilla, debajo de su nombre mientras está vacía, en el papel, la factura y las fichas.
-- "Débito automático" y "Se cobra solo a" pasan a "Pago automático", con "Activar pago automático" y "¿De qué cuenta se descuenta?". Lo que se cobra solo tiene el mismo interruptor, marcado "Sugerida".
-- La fila activada dice "Se descuenta de Nequi"; la ficha apagada, "Desactivado. Actívalo si tu banco lo descuenta solo".
-- Tests: 3 unitarios nuevos, 9 ajustados; 2 E2E ajustados.
-
-### feat(documentos): Finko llena y la persona corrige · 2026-12-20
-
-[ADR 253](DECISIONS/253-finko-llena-y-la-persona-corrige.md); ficha [`contexto/documentos.md`](contexto/documentos.md). SW v1011. Lo dicho de un ingreso fijo o una deuda nueva ya no deja casillas para llenar: sale con valores sensatos y la factura abre lista para corregir.
-
-- `diaSinDecir()` (`documentos/apartado.js`): cada quincena es el 15 (y el 30); el sueldo y la pensión de cada mes, el 30; lo demás, hoy. Es la misma función que usa el gasto fijo dicho.
-- Ingreso fijo sin tipo: Salario ("Sueldo"); sin cada cuánto: cada mes.
-- Deuda con entidad: Libre inversión, cuota = lo que se debe entre las cuotas (12 si no se dijeron), día de hoy. Con persona: "Otro" y "Cuando pueda" si no se dijo cuota ni día.
-- Tests: 4 unitarios nuevos y 1 cambiado (`apartado.test.js`), 1 E2E nuevo y 1 cambiado (`dictado-apartados.test.js`).
-### feat(compromisos): PAU.1, pausar un gasto fijo sin fechas · 2026-12-20
-
-[ADR 252](DECISIONS/252-pausar-un-fijo-sin-fechas.md) (supera el D9 del 236); ficha [`contexto/gastos-fijos.md`](contexto/gastos-fijos.md). SW v1010. Una suscripción no tiene fechas: el alta las pedía y pausar estaba plegado tras dos campos de fecha.
-
-- El alta ya no ofrece "Primer pago" ni "Último pago". Editar no borra un `fechaFin` guardado (el formulario no trae el campo).
-- La ficha: "Pausar" (desde hoy, sin fin) y "Ya no lo pago" (último pago ayer) en un toque; en pausa, "Reanudar" con el próximo pago. Las fechas, en "Programar con fechas".
-- "Reanudar" también en la fila del grupo "En pausa"; la fila se apaga sin apagar el botón.
-- Lo dicho sin día: "cada quincena" es el 15 y lo demás el día de hoy (`diaSinDecir`), así la factura abre sin preguntar.
-- Tests: unitarios en `etapas-fijo-vista` y `apartado`; E2E en `etapas-fijo` y `dictado-apartados`. Salen los dos E2E del último pago en el alta.
-
-### feat(entrada): el teclado de Finko en cada monto · 2026-12-20
-
-[ADR 251](DECISIONS/251-el-teclado-de-finko-en-cada-monto.md); ficha [`contexto/entrada.md`](contexto/entrada.md). SW v1009. La revisión en el teléfono encontró montos fuera del motor de preguntas que abrían el teclado del celular y tapaban la casilla.
-
-- `ui/teclado-flotante.js`: todo `input[data-miles]` sin teclado propio y todo `input[data-teclado-flotante]` abre una bandeja abajo con el mismo teclado, "Ocultar" y "Listo". La hoja se pega encima con la marca del ADR 115 (`data-teclado="finko"`).
-- El valor y la tasa de un fijo en otra moneda escriben con coma (`data-teclado-flotante="decimal"`, la tasa con 4 decimales). El modo `decimal` lee los decimales del campo.
-- Al cerrar con otro valor, el campo avisa `change`. Notas y referencias siguen con el teclado del teléfono (ADR 219 D4).
-- Tests: 9 unitarios (`teclado-flotante.test.js`), 3 E2E (`teclado-flotante.test.js`).
-
-### feat(config): Ajustes más simple, 13 bloques en vez de 19 · 2026-12-20
-
-[ADR 250](DECISIONS/250-ajustes-mas-simple.md); ficha [`contexto/configuracion.md`](contexto/configuracion.md). SW v1008.
-
-- Perfil y nivel, tema, letra y centavos, actualizar, instalar y atajos, y "Acerca de" con los valores al día van juntos: `_unir()` los cose sin tocar sus ids ni su cableado.
-- El escritorio usa los mismos cuatro grupos que el teléfono (antes "La app" iba primero).
-- "Acerca de" dejaba de ser cierto con la nube ("solo en este dispositivo", "no necesitas una cuenta") y repetía el salario mínimo: queda la versión y una frase cierta.
-- El interruptor del tema dice "Tema claro": antes decía "Tema oscuro activo" estando apagado.
-
-### fix(niveles): sin hueco donde estaba Inversión · 2026-12-20
-
-[ADR 230](DECISIONS/230-niveles-de-experiencia.md) D12, ficha [niveles](contexto/niveles.md). En Principiante, las pestañas de Ahorro dejaban vacío el sitio de Inversión.
-- El par que pierde una pestaña queda de una columna y crece la mitad (`:has(> .bloque-tabs__tab[hidden])`): Fondo, Reservas y Metas llenan el riel.
-- Tests: 1 E2E nuevo (`niveles.test.js`, falla sin el arreglo). SW v1007.
-
-### feat(documentos): DIC.5b, la factura del gasto dicho abre completa · 2026-12-20
-
-[ADR 248](DECISIONS/248-de-lo-dicho-a-la-factura-en-un-paso.md) D3 (cambia el ADR 162 D2 solo en lo dicho), ficha [documentos](contexto/documentos.md). Al probar DIC.5, la factura abría en el precio o preguntando "¿Qué fue?" y necesidad o deseo.
-- Finko saca de lo dicho la subcategoría y si fue necesidad o deseo; sin categoría, Otros. La factura abre en "revisar" aunque dudara del valor.
-- Si "depende" y no se dijo, Finko supone: restaurante, domicilio, café de cafetería, maquillaje y regalos son deseo; lo demás, necesidad. Se ve en la pastilla del papel y se cambia con un toque.
-- Tests: 4 unitarios en `dictado.test.js`, 2 E2E en `dictado.test.js`. SW v1006.
-
-### a11y(transversal): la pantalla no se agranda con los dedos · 2026-12-20
-
-[ADR 249](DECISIONS/249-la-pantalla-no-se-agranda-con-los-dedos.md), ficha [telefonos](contexto/telefonos.md). Personas mayores ampliaban la página sin querer y quedaba cortada.
-- `touch-action: pan-x pan-y` en `<html>` quita pellizco y doble toque (Chrome Android, doble toque en iOS); `ui/sin-zoom.js` cancela los gestos de pellizco de Safari.
-- El viewport conserva `maximum-scale=5`: iOS lo ignora y bajarlo falla en axe. La lupa del sistema y "Tu letra" siguen.
-- Tests: 5 unitarios en `sin-zoom.test.js`. SW v1005.
-
-### feat(documentos): DIC.5, de lo dicho a la factura en un paso · 2026-12-20
-
-[ADR 248](DECISIONS/248-de-lo-dicho-a-la-factura-en-un-paso.md), ficha [documentos](contexto/documentos.md). Al probarlo, la colilla y la factura del formulario se sentían como dos formularios con los mismos datos.
-- Lo dicho abre de una vez la factura del apartado (o "Pago de X"); ahí se cambia lo que haga falta y se guarda. Elegir otro apartado también abre su factura.
-- La colilla se queda si hay un aviso (ya lo anotaste, cuotas sin tarjeta) y vuelve si la factura se cierra sin guardar, con "Decirlo otra vez" y "¿Va en otro lado?".
-- La pregunta de necesidad o deseo del gasto sigue (ADR 162 D2): es un toque dentro de la factura.
-- Tests: 2 unitarios ajustados en `apartado.test.js`; E2E nuevos y ajustados en `dictado.test.js` y `dictado-apartados.test.js`. SW v1004.
-
-### fix(documentos): en Android, "Hablar" pide el permiso del micrófono · 2026-12-20
-
-[ADR 242](DECISIONS/242-cuentale-a-finko.md), ficha [documentos](contexto/documentos.md). En Android el aviso seguía saliendo con `microphone=(self)` ya publicado.
-- Si la voz responde `not-allowed`, Finko pide el micrófono con `getUserMedia` (Chrome sí muestra esa pregunta), lo suelta y vuelve a escuchar solo, una vez por toque.
-- Cada causa con su aviso: permiso negado (dónde activarlo), permiso dado y voz negada igual (cerrar y abrir Finko), sin micrófono, y `start()` que falla ("Toca Hablar otra vez").
-- Tests: 3 unitarios en `dictado.test.js`. SW v1003.
-
-### fix(varios): PRU.1, lo que salió al probar en el iPhone lo publicado hoy · 2026-12-20
-
-Prueba en un iPhone emulado de DIC.4, NIV.2, TRM.1, CUO.2 y ETP.2. Fichas [documentos](contexto/documentos.md), [gastos-fijos](contexto/gastos-fijos.md) y [configuracion](contexto/configuracion.md).
-- El aviso "Instala Finko en tu celular" (Safari del iPhone, sin instalar) quedaba encima de las hojas y tapaba "Con una entidad" o "Seguir": con una hoja abierta se esconde.
-- La factura de EPM o Claro dicha en Gastos ("pagué la factura de EPM") va al gasto fijo nuevo, como el escáner (ADR 245 D3); con ese fijo ya creado sigue siendo su pago.
-- El alta de un fijo sin fecha de primer pago aceptaba un último pago antes del primer vencimiento y el fijo nunca vencía: ahora lo dice con la fecha del primero.
-- Ajustes abierto mientras llega el dólar del día seguía mostrando el de ayer hasta volver a entrar: evento `indicadores:actualizados`.
-- Tests: 2 unitarios y 3 E2E (`aviso-instalar-hoja.test.js`, `etapas-fijo.test.js`, `integraciones.test.js`). SW v1002.
-
-### fix(documentos): "Hablar" ya usa el micrófono · 2026-12-20
-
-[ADR 242](DECISIONS/242-cuentale-a-finko.md), ficha [documentos](contexto/documentos.md). "Hablar" respondía siempre "Tu teléfono no dejó usar el micrófono aquí".
-- Causa: `Permissions-Policy` de `vercel.json` traía `microphone=()` desde la auditoría de mayo, cuando Finko no usaba el micrófono; el navegador negaba la API de voz con `not-allowed` sin preguntar.
-- Ahora `microphone=(self)`: solo Finko puede pedirlo, ningún sitio incrustado. `SECURITY.md` lo dice.
-- Tests: 1 unitario en `dictado.test.js` que lee `vercel.json`. SW v1001: el SW sirve la página guardada con sus cabeceras viejas, y solo al renovarse la pide otra vez con el permiso nuevo.
-
-### feat(gastos): ETP.2, la pausa de cada año y el último pago al crear el fijo · 2026-12-20
-
-[ADR 236](DECISIONS/236-gastos-fijos-por-etapas.md) D8 y D9, ficha [gastos-fijos](contexto/gastos-fijos.md). Lo que ETP.1 dejó pendiente.
-- "Repetir cada año en estas fechas" en la ficha: la pausa guarda `cadaAnio` y el motor la lee cada año; puede cruzar el año.
-- Reactivar o quitar una pausa de cada año deja sus veces pasadas como pausas de una sola vez, para que nada de años anteriores vuelva a vencer.
-- "Último pago" en el alta del fijo ("¿Hasta cuándo lo pagas?"), con la regla de la ficha: no antes del primer pago.
-- Tests: 13 unitarios (`etapas-fijo-anual.test.js`) y 2 E2E en `etapas-fijo.test.js`. SW v1000.
-
-### feat(deudas): CUO.2, la cuota baja cuando terminas una compra · 2026-12-20
-
-[ADR 247](DECISIONS/247-la-cuota-baja-cuando-terminas-una-compra.md), ficha [deudas](contexto/deudas.md). Cierra el pendiente del ADR 244: la cuota de la tarjeta subía con cada compra a cuotas y nunca bajaba.
-- Al abrir (y al cambiar de mes con la app abierta), la parte de la compra pagada sale de `cuotaMensual` y el gasto guarda `cuotaTerminada`; con la marca, borrarla o editarla no resta dos veces.
-- La primera vez (`config.cuotasAlDiaDesde`) solo baja lo que terminó desde el mes anterior: lo viejo pudo bajarse a mano.
-- Aviso `cuota-terminada` en Novedades de Inicio por una semana, con lo que bajó y la cuota nueva.
-- Tests: 14 unitarios y 2 E2E (`cuota-terminada.test.js` en los dos). SW v999.
-
-### feat(niveles): NIV.2b, cada nivel con lo suyo · 2026-12-20
-
-[ADR 230](DECISIONS/230-niveles-de-experiencia.md) D13 y D14, ficha [niveles](contexto/niveles.md). Pedido directo: que cada nivel vea lo que le sirve, y que a Avanzado no le repitan consejos.
-- Principiante: sin el simulador de estrategias de Deudas ni su entrada; la leyenda de Gastos, la comparación con el mes anterior y el avance de una deuda en pesos.
-- Avanzado: sin felicitaciones ni sugerencias en Límites, sin "lo recomendado es el 20 %" en Ahorro, sin el aviso del costo del avance, sin el aviso "Tus avances" en Inicio y sin la razón al pie de la tarjeta de reparto. Los hechos siguen para todos.
-- Intermedio no cambia. Ajustes dice qué cambia en cada nivel.
-- Tests: 3 unitarios nuevos (`niveles-piezas.test.js`). SW v998.

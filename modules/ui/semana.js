@@ -17,6 +17,7 @@ import { esc, f, hoy, fechaLocalISO } from '../infra/utils.js';
 import { icon } from '../infra/icons.js';
 import { htmlTinoSol } from '../infra/ilustraciones.js';
 import { registrarRender, programarRender, SALDO_MASCARA_CUENTA } from '../infra/render.js';
+import { ingresosPorLlegar, loMasBajo } from '../infra/inicio.js';
 import { montosOcultos } from '../infra/privacidad.js';
 import { nivelActual } from '../infra/nivel.js';
 import { regresoPendiente } from '../infra/regreso.js';
@@ -168,18 +169,22 @@ function _cuando(dias) {
   return `El ${_DIAS[(d.getDay() + 6 + dias) % 7]}`;
 }
 
-function _htmlPagos(pagos, disponible) {
+function _htmlPagos(pagos, disponible, llegan) {
   if (!pagos.length) return '<p class="semana__d">No tienes pagos esta semana.</p>';
   const total = pagos.reduce((a, p) => a + p.monto, 0);
   const queda = disponible - total;
-  const resto = pagos.length - _MAX_PAGOS;
   const uno = pagos.length === 1;
+  // Lo que entra antes de un pago también lo cubre (ADR 302).
+  const hasta = Math.max(0, ...pagos.map(p => p.dias));
+  const { minimo } = loMasBajo({ libre: disponible, llegan, hasta, pagosHasta: d => pagos.filter(p => p.dias <= d).reduce((a, p) => a + p.monto, 0) });
+  const falta = minimo < 0 ? `Te faltan <b>${_m(-minimo)}</b> para ${uno ? 'pagarlo' : 'pagarlos'}.` : 'Te alcanza con lo que te llega antes.';
+  const resto = pagos.length - _MAX_PAGOS;
   return `
           <ul class="regreso__caja semana__lista" role="list">${pagos.slice(0, _MAX_PAGOS).map(p => _fila('agenda', esc(p.nombre), _cuando(p.dias), _m(p.monto))).join('')}
           </ul>
           <p class="semana__d">${resto > 0 ? `Y ${resto} más. En total son <b>${_m(total)}</b>. ` : ''}${queda >= 0
             ? `Después de ${uno ? 'pagarlo' : 'pagarlos'} te quedan <b>${_m(queda)}</b>.`
-            : `Te faltan <b>${_m(-queda)}</b> para ${uno ? 'pagarlo' : 'pagarlos'}.`}</p>`;
+            : falta}</p>`;
 }
 
 /** Cómo le fue con lo que eligió, cuando no bajó; lo que bajó ya se celebró. */
@@ -192,7 +197,7 @@ function _fraseCuidado(fue) {
 }
 
 /** Paso 3: los pagos de esta semana y qué se quiere cuidar. */
-export function htmlLoQueSigue({ pagos, disponible, opciones, fue, conResumen }) {
+export function htmlLoQueSigue({ pagos, disponible, llegan = [], opciones, fue, conResumen }) {
   const opcion = (valor, titulo, sub, marcada) => `
             <label class="regreso__fila semana__opcion"><input type="radio" class="sr-only" name="semana-cuidar" value="${esc(valor)}"${marcada ? ' checked' : ''}><span class="semana__marca" aria-hidden="true">${icon('check')}</span><span class="regreso__nombre">${esc(titulo)}${sub && `<small>${sub}</small>`}</span></label>`;
   const frase = _fraseCuidado(fue);
@@ -203,7 +208,7 @@ export function htmlLoQueSigue({ pagos, disponible, opciones, fue, conResumen })
         </div>`}
         <section>
           <h3 class="regreso__pregunta"${conResumen ? ' id="semana-paso-t" tabindex="-1"' : ''}>Lo que viene</h3>
-          ${_htmlPagos(pagos, disponible)}
+          ${_htmlPagos(pagos, disponible, llegan)}
         </section>${frase ? `
         <p class="semana__d">${frase}</p>` : ''}${opciones.length ? `
         <fieldset class="semana__cuidar">
@@ -242,7 +247,7 @@ function _calcular() {
   const opciones = opcionesParaCuidar(resumen, S.categoriasPersonalizadas);
   const sigue = {
     pagos: pagosDeLaSemana(S, hoy()), disponible: calcularTotalCuentas(S.cuentas ?? []),
-    opciones, fue: comoTeFue(S, resumen, hoy()), conResumen: resumen !== null,
+    llegan: ingresosPorLlegar({ ingresos: S.ingresos, ingresosPuntuales: S.ingresosPuntuales, hoyISO: hoy(), dias: 6 }), opciones, fue: comoTeFue(S, resumen, hoy()), conResumen: resumen !== null,
   };
   const pasos = resumen
     ? [htmlComoTeFue(resumen), htmlLoBueno(loBueno(S, resumen, hoy())), htmlLoQueSigue(sigue)].filter(Boolean)

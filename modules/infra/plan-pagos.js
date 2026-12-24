@@ -46,18 +46,19 @@ export function accesoAlFondo(fondo, hoyISO = _hoyISO()) {
 export const fondoALaMano = (fondo, hoyISO) => !['banco', 'fecha'].includes(accesoAlFondo(fondo, hoyISO));
 
 /**
- * El primer pago que el dinero libre no cubre, pagando en orden de fecha: el
- * que le pone plazo a cualquier plan.
+ * El primer pago que el dinero no cubre, pagando en orden de fecha y con cada
+ * ingreso desde que llega (ADR 302): el que le pone plazo a cualquier plan.
  *
  * @param {ReturnType<typeof import('./inicio.js').pagosDeInicio>} pagos
  * @param {number} libre
+ * @param {ReturnType<typeof import('./inicio.js').ingresosPorLlegar>} [llegan]
  * @returns {{ id: string, descripcion: string, monto: number, dias: number } | null}
  */
-export function pagoQueNoAlcanza({ ahora, delMes }, libre) {
+export function pagoQueNoAlcanza({ ahora, delMes }, libre, llegan = []) {
   let queda = libre;
   for (const p of [...ahora, ...delMes]) {
     queda -= p.monto;
-    if (queda < 0) return p;
+    if (queda + llegan.filter(i => i.dias <= Math.max(0, p.dias)).reduce((a, i) => a + i.monto, 0) < 0) return p;
   }
   return null;
 }
@@ -104,14 +105,13 @@ function _elDia(iso, hoyISO) {
  * elegir es la que viene marcada.
  *
  * @param {{ dinero: ReturnType<typeof import('./inicio.js').dineroDeInicio>,
- *   pago: { descripcion: string, dias: number } | null, hoyISO: string,
- *   ingreso?: { descripcion: string, dias: number } | null }} datos
+ *   pago: { descripcion: string, dias: number } | null, hoyISO: string }} datos
  * @returns {{ id: 'fondo'|'esperar'|'fecha'|'no', icono: string, titulo: string, texto: string }[]}
  *   `no`: se explica, no se elige.
  */
-export function opcionesParaPagar({ dinero, pago, hoyISO, ingreso = null }) {
+export function opcionesParaPagar({ dinero, pago, hoyISO }) {
   const { guardado, acceso, accesoHasta } = dinero;
-  const falta = -dinero.queda;
+  const falta = -dinero.minimo;
   const dias = pago?.dias ?? 0;
   const alcanza = guardado >= falta;
   const bloqueado = guardado > 0 && acceso === 'fecha';
@@ -129,11 +129,10 @@ export function opcionesParaPagar({ dinero, pago, hoyISO, ingreso = null }) {
     });
   }
 
-  const llega = ingreso && ingreso.dias > 0
-    ? `${ingreso.descripcion || 'Tu ingreso'} llega ${_elDia(_iso(_mas(_fecha(hoyISO), ingreso.dias)), hoyISO)}.`
-    : guardado > 0 && !bloqueado ? 'Si llega antes del pago, no tocas el fondo.' : 'Si llega antes del pago, alcanzas a pagar.';
+  // El que Finko ya espera antes de ese pago está contado (ADR 302).
+  const llega = guardado > 0 && !bloqueado ? 'Si llega antes del pago, no tocas el fondo.' : 'Si llega antes del pago, alcanzas a pagar.';
   opciones.push({
-    id: 'esperar', icono: 'arrow-left', titulo: 'Esperar un ingreso',
+    id: 'esperar', icono: 'arrow-left', titulo: dinero.llegan.length ? 'Esperar otro ingreso' : 'Esperar un ingreso',
     texto: `${llega} Te lo recordamos aquí ${_elDia(recordarEl(dias, hoyISO), hoyISO)}.`,
   });
 
@@ -161,7 +160,7 @@ export function opcionesParaPagar({ dinero, pago, hoyISO, ingreso = null }) {
  * @param {string} hoyISO
  */
 export function planVigente(plan, dinero, hoyISO) {
-  if (!plan || plan.mes !== hoyISO.slice(0, 7) || !(dinero?.queda < 0)) return null;
+  if (!plan || plan.mes !== hoyISO.slice(0, 7) || !(dinero?.minimo < 0)) return null;
   if (plan.tipo === 'fondo') return dinero.guardado > 0 && dinero.acceso !== 'fecha' ? plan : null;
   if (plan.tipo === 'esperar') return hoyISO < String(plan.hasta ?? '') ? plan : null;
   return plan.tipo === 'fecha' ? plan : null;
@@ -172,8 +171,8 @@ export function planVigente(plan, dinero, hoyISO) {
  * @returns {{ titulo: string, texto: string }}
  */
 export function textoDelPlan(plan, { dinero, pago, hoyISO }) {
-  const usa = Math.min(-dinero.queda, dinero.guardado);
-  const resto = -dinero.queda - usa;
+  const usa = Math.min(-dinero.minimo, dinero.guardado);
+  const resto = -dinero.minimo - usa;
   const aun = resto > 0 ? ` Aún te faltarían ${f(resto)}.` : '';
   if (plan.tipo === 'fondo') {
     return dinero.acceso === 'banco'
@@ -181,7 +180,7 @@ export function textoDelPlan(plan, { dinero, pago, hoyISO }) {
       : { titulo: 'Tu plan: usar el fondo', texto: `Cubres ${f(usa)} y luego lo repones.${aun}` };
   }
   if (plan.tipo === 'esperar') {
-    return { titulo: 'Tu plan: esperar un ingreso', texto: `Te faltan ${f(-dinero.queda)}. Te lo recordamos aquí ${_elDia(plan.hasta, hoyISO)}.` };
+    return { titulo: 'Tu plan: esperar un ingreso', texto: `Te faltan ${f(-dinero.minimo)}. Te lo recordamos aquí ${_elDia(plan.hasta, hoyISO)}.` };
   }
   return { titulo: 'Tu plan: acordar otra fecha', texto: `Habla con quien te cobra${pago?.descripcion ? ` ${pago.descripcion}` : ''}. Después, toca el pago y cámbiale la fecha.` };
 }

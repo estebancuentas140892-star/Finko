@@ -7,6 +7,7 @@ import { BANCOS_CO, TARJETA_PREFIJO, iconoDeCategoriaGasto } from '../core/const
 import { bancoAvatar } from '../infra/bancos.js';
 import { logoEnElNombre, marcaPorNombre } from '../infra/fila-pago.js';
 import { icon, iconoCategoria } from '../infra/icons.js';
+import { conQueAlcanza } from '../infra/inicio.js';
 import { tejaMarca } from '../infra/marcas.js';
 import { miles } from '../infra/miles.js';
 import { avisoDeSinTasa, avisoDeTasaVieja, enQueMoneda, lineaDelCobro, queEsLaTrm } from '../infra/cobro-textos.js';
@@ -291,8 +292,8 @@ export function htmlSiGuardasElIngreso({ nivel, ocultos, dinero, repite, proximo
   if (!despues) return htmlLineas('Si lo guardas', lineas);
   if (nivel === 'principiante' || !despues.conPagos) {
     lineas.unshift({ icono: 'cuentas', html: sube });
-    if (despues.conPagos && antes.queda < 0 && despues.queda >= 0) lineas.push({ icono: 'check', html: 'Ya te alcanza para tus pagos de este mes.' });
-    else if (despues.conPagos && despues.queda < 0) lineas.push({ icono: 'agenda', html: `Para tus pagos de este mes te faltan ${_saldo(-despues.queda, ocultos)}.` });
+    if (despues.conPagos && antes.minimo < 0 && despues.minimo >= 0) lineas.push({ icono: 'check', html: 'Ya te alcanza para tus pagos de este mes.' });
+    else if (despues.conPagos && despues.minimo < 0) lineas.push({ icono: 'agenda', html: `Para tus pagos de este mes te faltan ${_saldo(-despues.minimo, ocultos)}.` });
     return htmlLineas('Si lo guardas', lineas);
   }
   if (nivel === 'avanzado' && antes.total > 0) {
@@ -302,12 +303,14 @@ export function htmlSiGuardasElIngreso({ nivel, ocultos, dinero, repite, proximo
   } else {
     lineas.unshift({ icono: 'cuentas', html: sube });
   }
-  const falta = despues.queda < 0;
+  const falta = despues.minimo < 0;
+  // Lo que falta lo cubre un ingreso que llega antes: no es dinero para gastar.
+  const que = falta ? 'Te faltan' : despues.queda < 0 ? `Lo cubre ${conQueAlcanza(despues)}` : 'Puedes gastar';
   return `
   <h3 class="ano-titulo">Así te queda</h3>
   <div class="ano-queda">
     <p class="ano-queda__pagos"><span>${icon('agenda')}Para tus pagos</span>${_saldo(despues.pagos, ocultos)}</p>
-    <p class="ano-queda__gastar"><span>${icon(falta ? 'alert' : 'check')}${falta ? 'Te faltan' : 'Puedes gastar'}</span>${_saldo(Math.abs(despues.queda), ocultos)}</p>
+    <p class="ano-queda__gastar"><span>${icon(falta ? 'alert' : 'check')}${que}</span>${_saldo(falta ? -despues.minimo : Math.abs(despues.queda), ocultos)}</p>
   </div>
   ${htmlLineas('', lineas)}`;
 }

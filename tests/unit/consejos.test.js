@@ -41,7 +41,7 @@ function estado(o = {}) {
   return { config: {}, cuentas: [cuenta('a', 'Nequi', 420_000), cuenta('b', 'Efectivo', 60_000)], compromisos: [fijo('Celular', 26)], gastos: deTodo(), presupuestos: [], ahorro: { fondoEmergencia: { activo: false, metaMeses: 3, montoActual: 0 }, aportes: [] }, ...o };
 }
 function consejo(st, { nivel = 'principiante', hoyISO = HOY, ...o } = {}) {
-  const datos = { compromisos: st.compromisos, gastos: st.gastos, hoyISO };
+  const datos = { compromisos: st.compromisos, gastos: st.gastos, ingresos: st.ingresos, hoyISO };
   return consejoDeHoy(st, {
     hoyISO, nivel, dinero: dineroDeInicio({ disponible: st.cuentas.reduce((s, c) => s + c.saldo, 0), ahorro: st.ahorro, ...datos }), deudas: () => planDeDeudas(datos), ...o,
   });
@@ -73,6 +73,8 @@ describe('consejoDeHoy(): las deudas', () => {
 
   it('si el dinero no alcanza, la hoja pide no abonar de más', () => {
     expect(consejo(estado({ compromisos: dosDeudas() })).porque.aviso).toMatch(/^Este mes te faltan .* No abones de más todavía\.$/);
+    // Con el sueldo que llega antes de las cuotas, sí alcanza (ADR 302).
+    expect(consejo(estado({ compromisos: dosDeudas(), ingresos: [{ id: 'i', descripcion: 'Sueldo', monto: 2_000_000, frecuencia: 'Mensual', diaPago: 25, activo: true }] })).porque.aviso).toBe('');
   });
 
   it('calla si ya eligió una forma, si falta un interés o si es Avanzado y nada cambió', () => {
@@ -228,7 +230,7 @@ describe('los botones', () => {
     document.body.innerHTML = '<div id="inicio"></div><div class="modal-overlay" id="modal-consejo"><div class="modal"><div id="consejo-cuerpo"></div></div></div>';
     Object.assign(S, estado());
     const pintar = () => { document.getElementById('inicio').innerHTML = htmlConsejo(consejo(S), { nivel: 'principiante' }); };
-    initConsejos(() => ({ consejo: consejo(S), dinero: dineroDeInicio({ disponible: 480_000, ahorro: S.ahorro, compromisos: S.compromisos, gastos: S.gastos, hoyISO: HOY }), oculto: false }), pintar);
+    initConsejos(() => ({ consejo: consejo(S), dinero: dineroDeInicio({ disponible: 480_000, ahorro: S.ahorro, compromisos: S.compromisos, gastos: S.gastos, ingresos: S.ingresos, hoyISO: HOY }), oculto: false }), pintar);
   });
   afterEach(() => { vi.runAllTimers(); vi.useRealTimers(); Object.assign(S, antes); document.body.innerHTML = ''; });
 
@@ -243,6 +245,18 @@ describe('los botones', () => {
     deshacer();
     expect(S.ahorro).toEqual({ fondoEmergencia: { activo: false, metaMeses: 3, montoActual: 0 }, aportes: [] });
     expect(S.config.consejosDejados).toBeUndefined();
+  });
+
+  it('guardar dice si para los pagos alcanza con lo que llega o cuánto faltaría (ADR 302)', () => {
+    S.compromisos = [fijo('Celular', 28, 300_000)];
+    const resultado = () => limpio(document.getElementById('consejo-resultado'));
+    const guardar = (monto) => { const c = document.getElementById('consejo-monto'); c.value = String(monto); c.dispatchEvent(new Event('input', { bubbles: true })); };
+    toca('consejo-guardar');
+    guardar(200_000);
+    expect(resultado()).toContain(`Te faltarían ${f(20_000)} para tus pagos hasta el 31.`);
+    S.ingresos = [{ id: 'i', descripcion: 'Sueldo', monto: 2_000_000, frecuencia: 'Mensual', diaPago: 27, activo: true }];
+    guardar(200_000);
+    expect(resultado()).toContain('Para tus pagos te alcanza con tu ingreso del 27.');
   });
 
   it('guardar más de lo que hay en la cuenta no se puede', () => {

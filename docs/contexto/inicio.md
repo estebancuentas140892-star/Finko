@@ -1,6 +1,6 @@
 # Ficha de contexto: Inicio (dashboard)
 
-> Revisado: 2026-12-23 (ADR 295).
+> Revisado: 2026-12-24 (ADR 302).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md).
 
@@ -17,6 +17,7 @@
 
 **Inicio en el teléfono (INI.9a, [ADR 270](../DECISIONS/270-inicio-por-niveles-en-el-telefono.md)).** Lo que diga otra cosa más abajo sobre el teléfono es historia. **La lista es ahora "Por resolver" ([`por-resolver.md`](por-resolver.md), ADR 284), y debajo va el consejo ([`consejos.md`](consejos.md), ADR 286).**
 - **Las cifras salen de un solo sitio:** `dineroDeInicio()`, `primeraCifra()` y `pagosDeInicio()` (`infra/inicio.js`, puro). `render.js` pinta el encabezado y `ui/atencion-hoy.js` la lista, los dos con esa misma cuenta: si se toca una, `ahora` más `delMes` tiene que seguir sumando `pagos` (lo cuida `inicio-mes.test.js`).
+- **"Te faltan" lee `minimo` y lo que se puede gastar, `queda`** ([ADR 302](../DECISIONS/302-lo-que-falta-cuenta-lo-que-llega-antes.md)): quien llame a `dineroDeInicio()` para decir que falta pasa también `ingresos` e `ingresosPuntuales`; sin ellos vuelve la alarma falsa.
 - **Sin cifras para mirar (INI.12, [ADR 287](../DECISIONS/287-inicio-es-un-cartel.md)):** nada de gastos del mes, patrimonio ni indicadores. Lo que se sale de control va en "Ten cuidado" (`ui/inicio-cuidado.js`, `cuidadosDeHoy()`, pura), dentro de `#panel-atencion-hoy`. Todo va en filas, también el límite que se acerca (INI.13).
 - **Orden del DOM:** lista, `#panel-donde`, `#panel-semana`, Por completar y Novedades. `#panel-donde` contiene `#saldo-fichas` y `#saldo-detalle-caja` (`repartoBancosEfectivo`; se cierra al navegar, al tocar fuera y con Escape, ADR 153 D2).
 - **Estilos:** `styles/inicio.css`, capa `inicio`, después de `identidad`. Las piezas van a 10 px del borde (8 hasta 340 px) con margen negativo sobre el de la sección (`--ini-marco`, 12 bajo 360).
@@ -144,6 +145,7 @@
 
 **Cambios realizados** (una línea por hito; el detalle vive en el [CHANGELOG](../CHANGELOG.md)):
 
+- 2026-12-24 BUG-041 ([ADR 302](../DECISIONS/302-lo-que-falta-cuenta-lo-que-llega-antes.md)): lo que falta cuenta el ingreso que llega antes.
 - 2026-12-23 ([ADR 295](../DECISIONS/295-errores-pequenos-de-la-revision.md) D5): "Qué bueno verte" gana a los primeros pasos (`#sec-dash[data-llegada]`).
 - 2026-12-22 INI.11 ([ADR 284](../DECISIONS/284-los-avisos-viven-en-inicio.md)): "Por resolver" reemplaza la lista del mes y la hamaca.
 - 2026-12-22 INI.10 (ADR 271): primer uso en dos pantallas y la llegada a Inicio.

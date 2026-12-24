@@ -20,6 +20,7 @@ import { aumentoDelArriendo, esArriendo, mesDelContrato, seCumple } from '../inf
 import { editar } from '../infra/crud.js';
 import { icon } from '../infra/icons.js';
 import { textoPorcentaje } from '../infra/indicadores.js';
+import { cualesPagos, yaCuentaIngresos } from '../infra/inicio.js';
 import { desdeMiles, miles } from '../infra/miles.js';
 import { tasaSabida } from '../infra/interes-deuda.js';
 import { esc, f, hoy, traeEnlaceLargo } from '../infra/utils.js';
@@ -207,10 +208,10 @@ export function pendientesDeInicio(state, { hoyISO, nivel, pagos, dinero, conPla
   }
   lista.push(...otras.filter(o => o.urgente));
 
-  if (dinero?.queda < 0 && !conPlan) {
+  if (dinero?.minimo < 0 && !conPlan) {
     lista.push({
       clave: 'falta', tono: 'ambar', icono: 'saldo', fuerte: true,
-      pasa: 'Te faltan', cifra: -dinero.queda, luego: `para tus pagos hasta el ${dinero.ultimoDia}`,
+      pasa: 'Te faltan', cifra: -dinero.minimo, luego: `para tus pagos ${cualesPagos(dinero)}`, sub: yaCuentaIngresos(dinero) ? 'Ya cuenta lo que te llega antes.' : '',
       botones: [{ texto: 'Ver opciones', accion: 'inicio-opciones', ventana: true }],
     });
   }
