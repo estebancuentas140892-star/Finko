@@ -10,20 +10,25 @@
 
 PWA offline-first de gestión financiera personal para Colombia. Sin servidor, sin cuenta, sin sync: todo vive en `localStorage` (clave `fk_v1`), salvo los documentos que guarda el lector de recibos, en IndexedDB `fk_adjuntos` ([ADR 228](docs/DECISIONS/228-lector-de-documentos-en-el-telefono.md) D10). La cuenta opcional con nube en Supabase llega con la iniciativa NUBE ([ADR 096](docs/DECISIONS/096-finko-en-la-nube-con-supabase.md)). Vanilla JS con ES6 modules, **sin framework, sin build step, sin TypeScript**. Pensada para personas con poco conocimiento financiero, con normativa colombiana (SMMLV, UVT, GMF).
 
-Versión `v1.0.0`, estable y en producción. La fase actual es post-v1.0: mantenimiento y mejoras por sección, con un backlog que incluye dos decisiones de fondo aún abiertas (sincronización multidispositivo y tarjeta de crédito).
+Versión `v1.0.0`, estable y en producción. La fase actual es post-v1.0: mantenimiento y rediseño por sección.
 
 ---
 
 ## 1. Mapa de documentos
 
-Leer solo lo que la tarea pide. La columna de la derecha evita el error más caro: buscar algo donde no está.
+**Estos cuatro se cargan solos al abrir el proyecto.** Traen qué se busca, qué está aprobado, cómo se trabaja y en qué va cada cuenta. Si su texto no aparece en la sesión, se leen **antes de responder**. El usuario no tiene que repetir nada de lo que dicen:
+
+@docs/OBJETIVO.md
+@docs/METODO.md
+@docs/RELEVO.md
+@docs/DISENO.md
+
+El resto se lee según la tarea. La columna de la derecha evita el error más caro: buscar algo donde no está.
 
 | Documento | Cuándo leerlo | Qué NO buscar ahí |
 |---|---|---|
 | [`docs/HANDOFF.md`](docs/HANDOFF.md) | siempre, al arrancar: dónde estamos hoy, métricas, últimas 5 tareas | historia, workflow, comandos, runbooks |
-| [`docs/RELEVO.md`](docs/RELEVO.md) | **siempre, al arrancar y al parar:** qué está haciendo cada cuenta, pedidos a Claude Design, lo decidido en el chat | tareas sin empezar, historia |
-| [`docs/METODO.md`](docs/METODO.md) | **siempre, al arrancar:** el camino de un cambio, del chat a la app, y quién decide qué | qué se está haciendo hoy |
-| [`docs/DISENO.md`](docs/DISENO.md) | **antes de tocar una pantalla o pedirle algo a Claude Design:** cómo se ve, habla y se comporta Finko, y quién manda entre el lienzo y la app | valores exactos, componentes |
+| [`docs/capturas/`](docs/capturas/README.md) | **antes de tocar una pantalla o pedirle algo a Claude Design:** cómo se ve hoy la app | secciones sin diseño nuevo, ni el estilo aprobado que falta programar (OBJETIVO, sección 5) |
 | [`docs/BOARD.md`](docs/BOARD.md) | al elegir en qué trabajar | tareas cerradas: se borran al cerrar |
 | [`docs/contexto/`](docs/contexto/README.md) | **antes de tocar una sección**: qué piezas la componen, riesgos, pendientes | prioridades, cronología |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | secciones 1 a 12: capas, flujo de datos, EventBus, convenciones técnicas. **Sección 13 (mapa operativo):** sección visible → carpeta → archivos clave, índice de estilos y síntoma → dónde mirar | el inventario archivo por archivo: eso lo responde `ls` |
@@ -42,9 +47,11 @@ Leer solo lo que la tarea pide. La columna de la derecha evita el error más car
 
 Reglas del usuario. Aplican siempre, sin pedirlas en cada sesión.
 
-**Dos cuentas, un solo hilo.** Finko se trabaja desde la cuenta de Esteban y la de Linay, que no ven los chats de la otra. Antes de empezar: leer [`docs/RELEVO.md`](docs/RELEVO.md) y los PR abiertos, también los borradores; si la otra cuenta ya tiene ese frente, no se repite. Al empezar, PR en borrador antes de programar. Al terminar o hacer una pausa, todo en GitHub y el relevo al día.
+**Dos cuentas, un solo hilo.** Finko se trabaja desde la cuenta de Esteban y la de Linay, que no ven los chats de la otra. Antes de empezar: el relevo en `main` y los PR abiertos, también los borradores; si la otra cuenta ya tiene ese frente, no se repite. Al empezar, PR en borrador antes de programar. Mientras se trabaja, cada parte que ya funciona se sube ([`METODO.md`](docs/METODO.md), sección 8).
 
-**Una tarea a la vez.** No saltar al paso siguiente sin que la tarea activa esté verificada en la app y commiteada. La tarjeta "En proceso" no se abandona por ideas nuevas.
+**Todo se entrega completo y un paso a la vez,** revisado contra [`OBJETIVO.md`](docs/OBJETIVO.md). Solo se pregunta lo que solo el usuario puede decidir ([`METODO.md`](docs/METODO.md), sección 5).
+
+**Una tarea a la vez.** No saltar al paso siguiente sin que la tarea activa esté verificada en la app y commiteada. El frente abierto en el relevo no se abandona por ideas nuevas.
 
 **Toda idea nueva pasa por triaje antes de implementarse:** ¿ya existe?, ¿modifica algo aprobado?, ¿se integra a una iniciativa?, ¿depende de algo?, ¿se difiere? Tres reglas siempre activas: **continuidad** (no cambiar de frente a mitad de tarea), **fuente única** (una funcionalidad, una sola entrada canónica en el tablero) y **nunca revertir un ADR en silencio** (se dice y se decide con el usuario). El procedimiento completo: skill `triaje-tarea`.
 
@@ -54,11 +61,11 @@ Reglas del usuario. Aplican siempre, sin pedirlas en cada sesión.
 
 **Todo cambio se prueba varias veces en los tres niveles** (Principiante, Intermedio y Avanzado), como lo usaría cada persona. Cómo: [`contexto/niveles.md`](docs/contexto/niveles.md).
 
-**El cierre de documentos y las compuertas de verificación:** skill `cerrar-tarea`. Es el punto único de ejecución; no se improvisa la secuencia.
+**El cierre de documentos y las compuertas de verificación:** skill `cerrar-tarea`. No se improvisa la secuencia.
 
 **Confirmar antes de cambios destructivos.** Eliminar archivos, force push, reescribir historial o borrar tests existentes: siempre confirmar antes.
 
-**Design, Code o ambos** lo decide qué cambia la tarea ([`METODO.md`](docs/METODO.md), sección 4). Un mockup deja de mandar cuando su ADR se acepta ([`DISENO.md`](docs/DISENO.md), sección 1).
+**Design, Code o ambos:** `METODO.md`, sección 4. **Lienzo o app:** `DISENO.md`, sección 1.
 
 ### Estándar de comunicación
 
@@ -116,9 +123,9 @@ Tocar cualquiera de estas reglas requiere un ADR en `docs/DECISIONS/` y discusi�
 
 - **Imports:** siempre con `.js`, rutas relativas (`../core/state.js`).
 - **Commits:** `tipo(área): descripción`. Tipos: `feat`, `fix`, `refactor`, `test`, `docs`, `chore`, `style`, `perf`, `a11y`. Cuerpo en ASCII sin acentos.
-- **Commit y push autónomos:** no se pide permiso, pero solo con las compuertas en verde.
+- **Commit y push autónomos:** no se pide permiso, pero solo con las compuertas en verde. Un avance a medias va como `wip` (`METODO.md`, sección 8).
 - **Naming:** dominios en español (`ingresos`, `compromisos`); infra y ui en inglés (`state`, `actions`).
-- **Tests verdes obligatorios** antes de cada commit.
+- **Tests verdes obligatorios** antes de cada commit; en un `wip`, los de lo que se tocó.
 - **CSS:** solo `var(--fk-*)`, nunca hardcodear colores ni tamaños.
 
 ---

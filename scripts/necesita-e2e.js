@@ -41,6 +41,9 @@
  * así que editar un documento no invalida un sello válido: si lo invalidara, el
  * sello estorbaría y se buscaría la forma de saltarlo.
  *
+ * También es obligatoria si la rama trae un avance sin probar (`wip`), aunque el
+ * diff solo tenga documentos.
+ *
  * Salida: exit 0 si no hace falta, exit 1 si es obligatoria (con los archivos
  * que la disparan). El exit 1 no es un error del script: es su respuesta.
  */
@@ -87,6 +90,32 @@ function archivosTocados({ cached, desde }) {
   return git(args).split('\n').map(s => s.trim()).filter(Boolean);
 }
 
+/** Un avance a medias, subido con `FK_AVANCE=1` (docs/METODO.md, sección 8). */
+const esAvance = asunto => /^wip(\([^)]+\))?: /.test(asunto);
+
+/**
+ * Hay en la rama un avance que tocó la app y que ningún commit normal cerró.
+ *
+ * Un avance se guarda sin E2E para que la otra cuenta lo pueda seguir. Si el
+ * commit que lo cierra solo trae documentos, su diff no toca la app y la
+ * compuerta no se enteraría: por eso se mira la rama y no solo el diff.
+ * Un commit normal que descienda del avance ya pasó por acá, así que lo cierra.
+ */
+export function avanceSinProbar() {
+  let enLaRama;
+  try {
+    enLaRama = git(['log', '--no-merges', '--format=%H %s', 'origin/main..HEAD', '--', ...RUTAS_RUNTIME]);
+  } catch {
+    return false;   // un clon sin origin/main no tiene contra qué comparar
+  }
+  return enLaRama.split('\n').filter(Boolean).some(linea => {
+    const [sha, ...asunto] = linea.split(' ');
+    if (!esAvance(asunto.join(' '))) return false;
+    const despues = git(['log', '--no-merges', '--ancestry-path', '--format=%s', `${sha}..HEAD`]);
+    return despues.split('\n').filter(Boolean).every(esAvance);
+  });
+}
+
 function main() {
   if (process.argv.includes('--hash')) {
     console.log(huellaRuntime());
@@ -98,6 +127,12 @@ function main() {
   const desde = i !== -1 ? process.argv[i + 1] : 'HEAD';
 
   const tocados = archivosTocados({ cached, desde });
+
+  if (tocados.length === 0 && avanceSinProbar()) {
+    console.log('E2E: OBLIGATORIA. La rama trae un avance (wip) que tocó la app y no se ha probado.');
+    console.log('\nCorre:  pnpm run test:e2e');
+    process.exit(1);
+  }
 
   if (tocados.length === 0) {
     console.log('E2E: no requerida. El cambio no toca lo que la app ejecuta.');

@@ -1,29 +1,31 @@
 # Cómo trabajamos - Finko
 
 > Este archivo responde **una sola pregunta: cómo se lleva un pedido desde el chat hasta la app.** Es igual para las dos cuentas.
-> NO contiene: qué se está haciendo ahora ([RELEVO](RELEVO.md)), cómo se ve la app ([DISENO](DISENO.md)), las reglas del código ([CLAUDE.md](../CLAUDE.md)) ni los comandos ([README](../README.md)). Techo: 6 KB.
+> NO contiene: qué se busca y qué ya se decidió ([OBJETIVO](OBJETIVO.md)), qué se está haciendo ahora ([RELEVO](RELEVO.md)), cómo se ve la app ([DISENO](DISENO.md)), las reglas del código ([CLAUDE.md](../CLAUDE.md)) ni los comandos ([README](../README.md)). Techo: 9 KB.
 > Revisado: 2026-12-24.
 
 ---
 
-## 1. Las tres páginas que comparten las dos cuentas
+## 1. Las cuatro páginas que comparten las dos cuentas
 
 | Página | Qué responde | Cada cuánto cambia |
 |---|---|---|
+| [**OBJETIVO**](OBJETIVO.md) | Qué se busca, para qué sirve cada sección, qué se aprobó y qué se descartó | cuando el usuario decide algo |
 | **METODO** (esta) | Cómo trabajamos | casi nunca |
 | [**DISENO**](DISENO.md) | Cómo se ve, habla y se comporta Finko | cuando se aprueba un diseño |
 | [**RELEVO**](RELEVO.md) | Qué está haciendo cada cuenta y qué falta | todos los días |
 
-[`CLAUDE.md`](../CLAUDE.md) se abre solo en cada sesión y lleva a las tres.
+[`CLAUDE.md`](../CLAUDE.md) se abre solo en cada sesión y trae las cuatro. Si alguna no aparece, se abre antes de responder.
 
 ---
 
 ## 2. Al abrir una sesión
 
 1. Leer [RELEVO](RELEVO.md) en `main` y los PR abiertos: qué hace la otra cuenta y qué quedó a medias.
-2. Leer esta página. Si la tarea cambia lo que se ve, también [DISENO](DISENO.md).
+2. Leer [OBJETIVO](OBJETIVO.md) y esta página. Si la tarea cambia lo que se ve, también [DISENO](DISENO.md) y las [capturas](capturas/README.md).
 3. Leer la ficha de la sección en [`contexto/`](contexto/README.md).
-4. Contarle al usuario en pocas líneas en qué va todo, si lo pregunta. No pedirle que lo repita.
+4. **No pedirle al usuario que repita nada:** ni qué es Finko, ni cómo trabajamos, ni en qué quedó algo. Si no está escrito, se busca en los PR y en el historial. Si de verdad falta, se pregunta una vez y se escribe donde dice la sección 6.
+5. **Si dice "sigamos",** este es el orden: lo que quedó a medias ([RELEVO](RELEVO.md), sección 2), el siguiente pedido de Claude Design (sección 3) y la tarjeta más alta de [BOARD](BOARD.md) que no dependa de nada.
 
 ---
 
@@ -68,6 +70,14 @@ La norma completa está en [CLAUDE.md](../CLAUDE.md), sección 2. Lo que más im
 - Una decisión a la vez, con opciones claras y una recomendada.
 - Si algo falló, no se probó o quedó por fuera, se dice.
 
+**Cómo se le entrega algo** (regla del usuario, 2026-12-24: explicar todo otra vez es lo que quiere evitar):
+
+1. **Completo.** Antes de darle un texto, un diseño o un cambio, Claude lo compara con [OBJETIVO](OBJETIVO.md) y [DISENO](DISENO.md) y le suma lo que falte. Él no tiene que decir "agrégale esto".
+2. **Listo para usar.** Un pedido para Claude Design se entrega entero, para copiar y pegar una sola vez, con las imágenes que necesite.
+3. **Un paso a la vez.** Se le dice cuál es el único paso que le toca ahora. El siguiente llega cuando termine ese.
+4. **Solo se le pregunta lo que solo él decide:** aprobar un diseño, publicar, borrar o cambiar una regla. Siempre con una recomendación. Lo demás lo decide Claude y lo cuenta.
+5. **Si corrige algo, se corrige en todo lo parecido** y se escribe la regla ese mismo día, para que no lo tenga que decir dos veces.
+
 ---
 
 ## 6. Dónde se escribe una regla nueva
@@ -77,6 +87,7 @@ Una regla vive en **un solo lugar**. Los demás la enlazan.
 | La regla es sobre... | Va en |
 |---|---|
 | lo que nunca se puede romper | [CLAUDE.md](../CLAUDE.md) |
+| qué se busca, para qué sirve una sección o qué se descartó | [OBJETIVO](OBJETIVO.md) |
 | cómo trabajamos | esta página |
 | cómo se ve, habla o se comporta Finko | [DISENO](DISENO.md) |
 | una sola sección | su ficha en [`contexto/`](contexto/README.md) |
@@ -97,3 +108,28 @@ Para que cualquier persona lo entienda de un vistazo (ORD.2):
 5. La historia (qué cambió y cuándo) va al CHANGELOG, nunca al encabezado.
 
 ADR, CHANGELOG y fichas de contexto conservan su plantilla.
+
+---
+
+## 8. Que la otra cuenta pueda seguir
+
+Una sesión se puede quedar sin uso a mitad de una tarea. **Lo que no está en GitHub se pierde.**
+
+**Mientras se trabaja**
+
+1. Cada parte que ya funciona se sube, aunque la tarea no haya terminado:
+   ```bash
+   FK_AVANCE=1 git commit -m "wip(sección): qué ya funciona" && git push
+   ```
+   Se guarda sin esperar las pruebas del navegador (las rápidas de lo que se tocó, sí). No sirve en `main`, y el commit que cierra la tarea las pide todas. En una copia nueva, antes: `pnpm run hooks:on`.
+2. En el mismo momento, el bloque del [RELEVO](RELEVO.md) dice **el siguiente paso exacto**, con archivo y función, y la fecha con la hora.
+
+**Para seguir lo que dejó la otra cuenta**
+
+1. Leer su bloque y su PR. Se sigue desde su siguiente paso, con sus decisiones: **no se rediseña ni se empieza de cero**.
+2. Traer su rama a la propia y subirla:
+   ```bash
+   git fetch origin <su-rama> && git merge --no-edit FETCH_HEAD
+   ```
+3. Abrir un PR en borrador que diga "Continúa el #N" y poner la rama nueva en el bloque. El PR anterior lo cierra el usuario, o Claude si él lo pide.
+4. **¿Ya paró?** Se toma si el usuario lo pide o dice que esa cuenta se quedó sin uso. Si solo parece quieta, se le pregunta a él. Lo que no alcanzó a subir se perdió: se sigue desde lo último de su rama.

@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### docs: qué buscamos, cargado solo en cada sesión · 2026-12-24
+
+[ADR 300](DECISIONS/300-el-contexto-se-carga-solo.md). La app no cambia.
+
+- `CLAUDE.md` importa OBJETIVO (nuevo), METODO, RELEVO y DISENO.
+- `docs/capturas/` tiene lo aprobado. `pnpm capturas` se reescribió: la mitad de sus pantallas ya no existía.
+- `FK_AVANCE=1` sube un `wip` sin E2E; el commit que lo cierra la pide.
+
 ### fix(anotar): decir con qué banco se pagó no paga un fijo · 2026-12-24
 
 Cierra BUG-059, 061 y 062 (los dos últimos se encontraron probando). SW v1077. Ficha: [anotar](contexto/anotar.md).
