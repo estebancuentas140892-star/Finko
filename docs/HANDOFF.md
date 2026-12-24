@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8502/8502 (2026-12-24) |
-| Tests E2E | 1.202 pasan, 8 fallan (2026-12-24), las mismas en `main`: `a11y-gastos` (2), `anotar` (2), `integraciones` y `monedas` (dólares), `movil-mv2` (2). `nube` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 8541/8541 (2026-12-24) |
+| Tests E2E | 1.220 pasan, 8 fallan (2026-12-24), las mismas en `main`: `a11y-gastos` (2), `anotar` (2), `integraciones` y `monedas` (dólares), `movil-mv2` (2). `nube` y Distribuir (`smoke`) tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
