@@ -50,12 +50,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
-- **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131, ya unido), cuenta de Esteban. Última subida: 2026-12-24, 2:23 p. m.
-- **Qué es:** los pedidos de todo lo que falta por dibujar (sección 3). Los diez están escritos.
-- **Ya funciona:** Claude Design ordenó Inicio, y se revisó contra la app: quedó bien, con ajustes pequeños.
-- **Se espera:** que el usuario pegue el 1b, que aprueba Inicio y pide Primera impresión.
-- **Siguiente paso:** revisar esos ajustes y Primera impresión, y preparar el mensaje de Registrar. Cada ventana aprobada se programa en su propio frente.
-- **Las imágenes** `hoy-*` las tiene Esteban, no el repositorio. Se envía una por ventana, cuando le toca.
+- **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131, ya unido), cuenta de Esteban. Última subida: 2026-12-24, 6:15 p. m.
+- **Qué es:** los pedidos de lo que falta por dibujar (sección 3), ya escritos. Inicio quedó ordenado y revisado contra la app.
+- **Se espera:** que Claude Design termine el 1b (ajustes de Inicio y Primera impresión). Lo dibuja ahora.
+- **Siguiente paso:** cuando el usuario avise, revisar el lienzo y cerrar el 1c, que deja una sola página por ventana. Después, Registrar. Cada ventana aprobada se programa en su propio frente.
+- **Las imágenes** `hoy-*` las tiene Esteban. Se envía una por ventana.
 
 ---
 
@@ -68,7 +67,8 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 | Orden | Pedido | Estado | Texto |
 |---|---|---|---|
 | 1 | El lienzo ordenado como la app, con el estilo y las correcciones | parte 1 dibujada; las demás van una por una | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
-| 1b | Ajustes de Inicio, cada dato en su línea y la parte 2, Primera impresión | por pegar | [`despues-de-inicio.md`](relevo/despues-de-inicio.md) |
+| 1b | Ajustes de Inicio, cada dato en su línea y la parte 2, Primera impresión | pedido el 2026-12-24 | [`despues-de-inicio.md`](relevo/despues-de-inicio.md) |
+| 1c | Una sola página por ventana, en Inicio y Primera impresión | en espera de que termine el 1b | [`una-sola-pagina.md`](relevo/una-sola-pagina.md) |
 | 2 | Tarjeta de crédito como medio de pago | por pegar, después del 1 | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
 | 3 | Ahorro (ventanas 8 a 11) | por pegar, después del 1 | [`ahorro.md`](relevo/ahorro.md) |
 | 4 | Mis cuentas (13) | por pegar, después del 2 | [`mis-cuentas.md`](relevo/mis-cuentas.md) |
@@ -83,11 +83,11 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ## 4. Decidido en el chat hace poco
 
-- **2026-12-24, cada dato en su línea** ([DISENO](DISENO.md), sección 6). La app cambia con el estilo nuevo. Falta que el usuario confirme el máximo de dos por ficha, que propuso Claude.
-- **2026-12-24, ya son regla:** un solo lienzo, ordenado como la app y con cuatro filas por ventana ([DISENO](DISENO.md), sección 7); tres lugares, tres oficios ([DISENO](DISENO.md), sección 4, y [ADR 298](DECISIONS/298-el-mas-solo-registra.md)); Claude Design dibuja y Claude Code programa ([METODO](METODO.md), sección 4).
+- **2026-12-24, cada dato en su línea** ([DISENO](DISENO.md), sección 6). Máximo dos por ficha. La app cambia con el estilo nuevo.
+- **2026-12-24, una sola página por ventana** ([DISENO](DISENO.md), sección 7). Se borran las páginas sueltas y lo reemplazado, no lo aprobado que falta programar.
 - **2026-12-23, Finko se comporta como la entidad real.** La tarjeta de crédito es un medio de pago: la deuda aparece sola al usarla y baja al pagarla. No se agrega a mano desde Deudas.
 - **2026-12-23, de la revisión como tres personas, primero los errores pequeños** ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). Lo demás (contar hasta el próximo sueldo, Metas y Reservas como el Fondo) se decide después.
-- **2026-12-24, estilo nuevo aprobado para todo Finko.** También cambia Inicio: "Te faltan" sube a la portada, Calendario es un renglón de "Por resolver" y Novedades sale solo si hay algo que sirva hoy. La app sigue igual hasta programarlo. Detalle: [`tres-disenos.md`](relevo/tres-disenos.md).
+- **2026-12-24, estilo nuevo aprobado para todo Finko.** También cambia el orden de Inicio. La app sigue igual hasta programarlo: [`tres-disenos.md`](relevo/tres-disenos.md).
 - **2026-12-24, para qué sirve cada sección.** Inicio es solo alertas, avisos y un vistazo rápido de dónde actuar. En [OBJETIVO](OBJETIVO.md), sección 3, lo que está en cursiva es propuesta: se vuelve regla cuando el usuario lo confirme.
 - **2026-12-23, qué espera el usuario de cada nivel.** Principiante: guía, consejos y pistas. Intermedio: cosas como los pagos en dólares. Avanzado: estadísticas, análisis e inversión. La app se apartaba en dos puntos, y el usuario decidió:
   1. Pagar en otra moneda sale desde Intermedio; en Principiante, solo a quien ya la usa.

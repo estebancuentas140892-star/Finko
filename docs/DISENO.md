@@ -107,16 +107,16 @@ El texto se guarda primero en [`relevo/`](relevo/) y su estado va en [RELEVO](RE
 3. Las reglas nuevas, para "Contexto".
 4. Los casos: vacío, con mucho, el error, el pago vencido y deshacer.
 5. Cómo revisar (sección 6) y que las sumas cuadren.
-6. "Trabaja en la misma página y borra lo que reemplaces. Actualiza Contexto. Dime en una lista numerada qué cambia en las demás ventanas y qué se repite. Detente ahí."
+6. "Borra lo que reemplaces. Actualiza Contexto. Dime en una lista numerada qué cambia en las demás ventanas y qué se repite. Detente ahí."
 
-**El lienzo se ordena como la app** (regla del usuario, 2026-12-24). Cada página es una "ventana":
+**El lienzo se ordena como la app** (regla del usuario). Cada "ventana" es **una sola página**, sin 2.1 ni 2.2:
 
 - **El orden:** 1 Primera impresión, 2 Inicio, 3 Registrar, 4 Día a día, 5 Fijos, 6 Deudas, 7 Límites, 8 Fondo, 9 Reservas, 10 Metas, 11 Inversión, 12 Más y el buscador, 13 Mis cuentas, 14 Movimientos, 15 Me deben, 16 Calendario, 17 Análisis, 18 Ajustes. Sistema Finko, al final.
-- **Adentro, cuatro filas:** Hoy; Con el cambio, claro; Con el cambio, oscuro; Tamaños (320, 360, 393 y 430, en claro). Las columnas son los niveles y cada teléfono sale una vez.
-- **Lo que se abre al tocar y los casos especiales** van en su propia página, en claro y oscuro. Máximo cinco teléfonos por fila.
-- **Una sola imagen vigente** de cada pantalla, también en `capturas/` y en lo que se adjunta. Lo aprobado solo se cambia por algo aprobado.
-- **"Hoy"** es la app, con su versión y los datos del lienzo. Se borra al publicar.
-- **Un cambio que toca otra ventana se hace allá.** "Sigue" aprueba la ventana y su lista de cambios en las demás.
+- **Adentro, cinco filas:** Hoy; Con el cambio, claro; Con el cambio, oscuro; Tamaños (los cuatro, en claro); Para tocar. Cada teléfono sale una vez.
+- **Claro y oscuro siguen a la derecha en grupos** de máximo cinco: los niveles, lo que se abre y los casos especiales.
+- **Una sola imagen vigente** de cada pantalla, también en `capturas/`.
+- **"Hoy"** es la app, con los datos del lienzo. Se borra al publicar.
+- **Un cambio se hace en la página de su ventana,** sobre el mismo teléfono, sin crear otro. "Sigue" aprueba la ventana y su lista de cambios.
 - **Nada se repite:** cada dato vive en una ventana, e Inicio lleva allá.
 
 ---

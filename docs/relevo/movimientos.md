@@ -48,7 +48,7 @@ LOS TRES NIVELES
 - Avanzado: más filas en la misma pantalla y los totales de lo que está filtrado.
 
 CÓMO ENTREGARLO
-- Va con la plantilla de "Contexto": cuatro filas (Hoy; Con el cambio, tema claro; Con el cambio, tema oscuro; Tamaños), con los tres niveles de columnas. Lo que se abre al tocar y los casos especiales van en sus propias páginas, justo después, en claro y oscuro. Máximo cinco teléfonos por fila, cada uno una sola vez.
+- Va con la plantilla de "Contexto": cinco filas (Hoy; Con el cambio, tema claro; Con el cambio, tema oscuro; Tamaños; Para tocar), con los tres niveles de columnas. Todo va en una sola página: lo que se abre al tocar y los casos especiales siguen hacia la derecha, en grupos con su título, cada oscuro debajo de su par claro. Máximo cinco teléfonos por grupo, cada uno una sola vez.
 - "hoy-14-movimientos" es la fila "Hoy". La otra solo te muestra lo que se abre hoy: no va en el lienzo.
 - Si en "Cambios por aplicar" hay algo de esta ventana, aplícalo y sácalo de ahí.
 - En Casos especiales van también los montos ocultos y algo que no se pudo guardar.
