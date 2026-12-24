@@ -53,7 +53,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 - **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131, ya unido), cuenta de Esteban. Última subida: 2026-12-24, 2:14 p. m.
 - **Qué es:** los pedidos de todo lo que falta por dibujar (sección 3). Los diez están escritos.
 - **Se espera:** que Claude Design ordene Inicio (parte 1 del pedido 1). Ya leyó el texto: no se pega otra vez.
-- **Siguiente paso:** revisar ese Inicio contra la app. Cada ventana aprobada se programa en su propio frente.
+- **Siguiente paso:** revisar ese Inicio contra la app y completar el 1b. Cada ventana aprobada se programa en su propio frente.
 - **Las imágenes** `hoy-*` las tiene Esteban, no el repositorio. Se envía una por ventana, cuando le toca.
 
 ---
@@ -67,6 +67,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 | Orden | Pedido | Estado | Texto |
 |---|---|---|---|
 | 1 | El lienzo ordenado como la app, con el estilo y las correcciones | pedido el 2026-12-24, en la parte 1 | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
+| 1b | Cada dato en su línea, y lo que salga de revisar Inicio | en espera de que Inicio quede ordenado | [`despues-de-inicio.md`](relevo/despues-de-inicio.md) |
 | 2 | Tarjeta de crédito como medio de pago | por pegar, después del 1 | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
 | 3 | Ahorro (ventanas 8 a 11) | por pegar, después del 1 | [`ahorro.md`](relevo/ahorro.md) |
 | 4 | Mis cuentas (13) | por pegar, después del 2 | [`mis-cuentas.md`](relevo/mis-cuentas.md) |
@@ -81,6 +82,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ## 4. Decidido en el chat hace poco
 
+- **2026-12-24, cada dato en su línea** ([DISENO](DISENO.md), sección 6). La app cambia con el estilo nuevo. Falta que el usuario confirme el máximo de dos por ficha, que propuso Claude.
 - **2026-12-24, ya son regla:** un solo lienzo, ordenado como la app y con cuatro filas por ventana ([DISENO](DISENO.md), sección 7); tres lugares, tres oficios ([DISENO](DISENO.md), sección 4, y [ADR 298](DECISIONS/298-el-mas-solo-registra.md)); Claude Design dibuja y Claude Code programa ([METODO](METODO.md), sección 4).
 - **2026-12-23, Finko se comporta como la entidad real.** La tarjeta de crédito es un medio de pago: la deuda aparece sola al usarla y baja al pagarla. No se agrega a mano desde Deudas.
 - **2026-12-23, de la revisión como tres personas, primero los errores pequeños** ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). Lo demás (contar hasta el próximo sueldo, Metas y Reservas como el Fondo) se decide después.

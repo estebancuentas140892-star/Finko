@@ -59,8 +59,8 @@ Regla del usuario (2026-12-24, [ADR 298](DECISIONS/298-el-mas-solo-registra.md))
 | **Cada sección y apartado** | Guardar el historial de lo que se hizo ahí. En ella se paga, se abona, se aporta, se cobra y se corrige |
 | **El +** | Llenar los datos de un registro nuevo, a mano, por voz o con el lector. Queda en el historial de su sección |
 
-- **Inicio es un cartel** ([ADR 287](DECISIONS/287-inicio-es-un-cartel.md)): cuánto dinero hay, Por resolver, Calendario, Ten cuidado, Finko te aconseja, Dónde está tu dinero, Tu semana y Novedades. Sin gastos del mes, estadísticas ni análisis.
-- **Los avisos viven en Inicio** ([ADR 284](DECISIONS/284-los-avisos-viven-en-inicio.md)). Las secciones son tranquilas: dicen cómo va cada cosa, sin tarjetas de alerta.
+- **Inicio es un cartel** ([ADR 287](DECISIONS/287-inicio-es-un-cartel.md)): cuánto dinero hay, Por resolver, Calendario, Ten cuidado, Finko te aconseja, Dónde está tu dinero, Tu semana y Novedades.
+- **Los avisos viven en Inicio** ([ADR 284](DECISIONS/284-los-avisos-viven-en-inicio.md)). Las secciones dicen cómo va cada cosa, sin tarjetas de alerta.
 - **Un consejo a la vez** ([ADR 286](DECISIONS/286-finko-te-aconseja-en-inicio.md)), con los números de la persona, "Ver por qué" y "Ahora no". Nunca recomienda un banco.
 - **El + es el centro** ([ADR 293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)): en Inicio es "Apunte rápido"; en cada sección pregunta lo de esa sección. Solo salen las formas que sirven ahí.
 - **El + no ofrece pagar.** Si la persona dice "pagué la luz", Finko lo marca en ese pago y no crea otro. Una factura deja su valor, sin pagarla. Única excepción: guardar y sacar del fondo, mientras sacar no exista en su sección.
@@ -85,15 +85,16 @@ Regla del usuario (2026-12-24, [ADR 298](DECISIONS/298-el-mas-solo-registra.md))
 
 ## 6. Cómo se escribe y cómo se lee
 
-- De tú, corto y amable. "Dinero", no "plata". Una palabra técnica se explica en una línea.
+- De tú, corto y amable. "Dinero", no "plata". Lo técnico se explica en una línea.
 - Pesos así: $1.350.000. Lo que se cobra en dólares también se dice en pesos.
 - Letra de 16 px en lo que se lee y de 13 a 15 en los apoyos. Lo que se toca mide al menos 44 px, con 8 de separación.
-- **Un texto va de corrido:** "Win+ Fútbol", no "Win+" arriba y "Fútbol" abajo. Solo baja de renglón cuando ya no cabe.
-- **El espacio se aprovecha,** sin huecos grandes y sin achicar la letra ni lo que se toca.
-- **Los ejemplos cambian.** Cada campo donde se escribe o se habla tiene varios, propios de esa sección, y muestra uno distinto cada vez que se abre.
+- **Cada dato en su línea,** sin punto final: "Debes $5.000.000" y, debajo, "Bancolombia queda en $3.000.000". Máximo dos por ficha o aviso; el resto, al tocar. "$186.000 de $150.000" es un solo dato.
+- **Un nombre o una explicación van de corrido:** "Win+ Fútbol" no se parte. Bajan si no caben.
+- **El espacio se aprovecha,** sin huecos y sin achicar la letra ni lo que se toca.
+- **Los ejemplos cambian.** Cada campo tiene varios, propios de su sección, y muestra uno distinto cada vez.
 - Ninguna palabra se parte y ninguna cifra se corta. Un texto baja de renglón antes que achicarse ([`contexto/telefonos.md`](contexto/telefonos.md)).
 - Contraste de 4,5 a 1 en textos y de 3 a 1 en gráficas. El color nunca es la única señal.
-- **Se revisa siempre** en 320, 360, 393 y 430 px, con la letra al 130 %, en claro y oscuro, y con textos largos y cortos.
+- **Se revisa siempre** en 320, 360, 393 y 430 px, letra al 130 %, claro y oscuro, y textos largos y cortos.
 
 ---
 
@@ -122,7 +123,7 @@ El texto se guarda primero en [`relevo/`](relevo/) y su estado va en [RELEVO](RE
 
 ## 8. Al recibir un diseño aprobado
 
-1. Mirarlo completo, también oscuro, tamaños, casos especiales y el "Tócalo".
+1. Mirarlo completo, con sus casos especiales y el "Tócalo".
 2. Compararlo con la app y con este archivo. Decir qué contradice **antes** de programar.
 3. Usar las piezas que ya existen. Una pieza nueva entra a [DESIGN_SYSTEM](DESIGN_SYSTEM.md).
 4. Escribir el ADR, con lo que se apartó del lienzo y por qué. Desde ahí manda el ADR.

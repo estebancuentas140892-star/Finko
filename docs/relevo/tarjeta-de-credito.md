@@ -87,13 +87,14 @@ Muéstrame esos dos casos.
 10. MUÉSTRAME
 Crear una tarjeta en $0 y otra que ya debe. Pagar un gasto y un fijo con ella. Elegir entre dos tarjetas. La tarjeta por dentro. Pagar el mínimo y el total. Una compra después de haber pagado. Avance, devolución y cuota de manejo. La tarjeta en $0. Los dos casos del punto 8.
 Claro y oscuro, en 320, 360, 393 y 430 px, y con la letra al 130 %. Actualiza la versión para tocar y revisa que las sumas cuadren en todas las páginas donde sale la tarjeta.
+Cada dato en su línea y sin punto final, máximo dos por ficha o aviso; el resto, al tocar. Una comparación, como "$186.000 de $150.000", es un solo dato.
 
 11. ACTUALIZA LA PÁGINA "CONTEXTO"
 - En el punto 6, "A una entidad" ya no incluye la tarjeta ni pide el cupo.
 - En el punto 8, agrega la regla del punto 1 de este mensaje.
 
 12. LOS TRES CHOQUES QUE ENCONTRASTE: USA LO QUE PROPUSISTE
-- "Debes $710.000 en compras, más $12.000 de intereses", y se puede pagar hasta $722.000.
+- "Debes $710.000 en compras" y, debajo, "Más $12.000 de intereses". Se puede pagar hasta $722.000.
 - Los intereses cuentan como gasto desde ahora. Los gastos de diciembre siguen en $1.286.700.
 - Esta regla es solo para la tarjeta. La cuota de Davivienda sigue igual.
 

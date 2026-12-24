@@ -23,7 +23,7 @@
 
 Una pantalla o una función está lista cuando cumple esto:
 
-1. Se entiende en tres segundos, con una sola idea protagonista.
+1. Se entiende en tres segundos: una sola idea protagonista y cada dato en su línea.
 2. Todo se encuentra en dos toques, sin instrucciones ni tutoriales.
 3. Empezar toma menos de un minuto; anotar algo, tres pasos.
 4. La persona corrige, no llena: Finko entiende lo que dijo, la foto o el mensaje del banco.
