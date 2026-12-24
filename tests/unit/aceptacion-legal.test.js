@@ -62,6 +62,18 @@ describe('registrarAvisoNino()', () => {
     expect(faltaAceptarLegal()).toBe(false);
   });
 
+  it('LEG.3: una versión nueva no se le pide al teléfono de un niño', () => {
+    S.onboarded = true;
+    S.config.legalAceptado = { version: 'Borrador v0.1', fecha: '2026-10-29', via: 'nino' };
+    expect(faltaAceptarLegal()).toBe(false);
+  });
+
+  it('LEG.3: quien aceptó la v0.1 la acepta de nuevo', () => {
+    S.onboarded = true;
+    S.config.legalAceptado = { version: 'Borrador v0.1', fecha: '2026-12-01' };
+    expect(faltaAceptarLegal()).toBe(true);
+  });
+
   it('la aceptación del adulto no lleva marca de niño', () => {
     registrarAceptacion();
     expect(S.config.legalAceptado.via).toBeUndefined();
