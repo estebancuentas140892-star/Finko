@@ -1,10 +1,30 @@
 # Ficha de contexto: Niveles de experiencia
 
-> Revisado: 2026-12-21 (NIV.2c).
+> Revisado: 2026-12-23 (cómo se prueba un cambio en los tres niveles).
 
 > Cómo Finko se adapta a cuánto sabe la persona de finanzas: Principiante, Intermedio y Avanzado sobre los mismos datos. Iniciativa NIV, [ADR 230](../DECISIONS/230-niveles-de-experiencia.md). Reglas de uso y plantilla en [`README.md`](README.md).
 >
 > **Qué NO buscar acá:** el perfil del niño (otra app, sin nivel: [`nino.md`](nino.md)); las pantallas completas de Análisis y Ajustes (sus fichas: [`analisis.md`](analisis.md) y [`configuracion.md`](configuracion.md)).
+
+---
+
+## Cómo se prueba un cambio en los tres niveles
+
+Regla del usuario (2026-12-23, [`CLAUDE.md`](../../CLAUDE.md) sección 2). Aplica a todo cambio que se vea en la app o que mueva una cifra. Uno de solo documentación no la necesita.
+
+| Nivel | Cómo es la persona | Qué se comprueba |
+|---|---|---|
+| **Principiante** | Empieza. Finko la guía, con consejos y pistas | Entiende qué hacer sin saber de finanzas, Finko le dice qué sigue y no le sobra nada en la pantalla |
+| **Intermedio** | Ya organiza su dinero: pagos en dólares, límites, metas | Lo puede hacer completo, sin pasos de más, y los pesos de un cobro en otra moneda cuadran |
+| **Avanzado** | Mira estadísticas, análisis e inversión | Las cifras dan igual en todas las secciones, y los consejos que ya conoce no estorban |
+
+1. **En cada nivel, el camino entero:** crear, corregir, pagar o usar, y deshacer. Siempre con datos inventados.
+2. **Más de una vez:** sin datos, con varios meses de datos y al cambiar de mes.
+3. **Mirar las secciones conectadas,** no solo la que cambió: Inicio, Movimientos, Calendario y Análisis deben decir lo mismo.
+4. **Cambiar de nivel a mitad de camino:** nada se pierde ni cambia de valor.
+5. **En pantalla:** celular de 320 y 393, claro y oscuro, y computador si el cambio también vive ahí.
+6. **Dejar una prueba automática** por cada nivel que se comporte distinto. El nivel se siembra con `config: { nivel: 'principiante' }`, como en `tests/e2e/niveles.test.js`.
+7. **En el reporte,** qué se probó en cada nivel, qué falló y qué no se alcanzó a probar.
 
 ---
 

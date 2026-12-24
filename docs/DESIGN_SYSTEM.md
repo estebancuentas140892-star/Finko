@@ -1,8 +1,8 @@
 # Design System - Finko Claude
 
-> Revisado: 2026-11-26.
+> Revisado: 2026-12-23 (solo la cabecera).
 
-> Documento vivo. Se actualiza al agregar nuevos tokens o componentes.
+> Es el catálogo: tokens, componentes y reglas con número. **Empezar por [DISENO](DISENO.md)**: ahí está cómo se ve Finko hoy en el teléfono, y manda sobre esta guía si no coinciden. Se actualiza al agregar tokens o componentes.
 > Última revisión: 2026-11-05, identidad v3 "Bosque y sol" ([ADR 127](DECISIONS/127-identidad-bosque-y-sol.md)): paleta del isotipo, Plus Jakarta Sans en títulos y cifras, radios un paso más redondos, tarjetas de identidad por sección, banda de marca en Inicio y Tino en el adulto. La capa `styles/identidad.css` es dueña del lenguaje visual; esta guía, de las reglas. La historia de cada regla R está en su "Origen" y en el CHANGELOG.
 > Fuente de verdad: los archivos CSS. Si este doc y `tokens.css` difieren, manda `tokens.css` (y hay que actualizar este doc).
 

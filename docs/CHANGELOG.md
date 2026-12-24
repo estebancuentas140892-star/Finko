@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### docs(proceso): REL.2, una sola forma de trabajar y de diseñar · 2026-12-23
+
+[`METODO.md`](METODO.md), [`DISENO.md`](DISENO.md), [`contexto/niveles.md`](contexto/niveles.md). Sin cambios en la app.
+
+- Las reglas de diseño vivían solo en la página "Contexto" del lienzo. Ahora manda `DISENO.md` y esa página es su copia.
+- Todo cambio se prueba en los tres niveles (compuerta 6), y ningún pedido se aplica sin decir qué más toca.
+
 ### feat(anotar): MANO.3 y MANO.4, el + pregunta lo de la sección y "Apunte rápido" en Inicio · 2026-12-23
 
 [ADR 293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md), fichas [`anotar.md`](contexto/anotar.md) y [`mano.md`](contexto/mano.md). SW v1067.

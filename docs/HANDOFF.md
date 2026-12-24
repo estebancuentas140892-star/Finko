@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: dónde estamos hoy.**
 > NO contiene: historia ([CHANGELOG](CHANGELOG.md)), workflow ([CLAUDE.md](../CLAUDE.md) sección 2), comandos ([README](../README.md)), runbooks ([OPERACION](OPERACION.md)), arquitectura ([ARCHITECTURE](ARCHITECTURE.md)), errores ([BUGS](BUGS.md)), identidad del producto ([CLAUDE.md](../CLAUDE.md) sección 0). Techo: 6 KB.
 > Se actualiza al cerrar **cada** tarea o fase.
-> Revisado: 2026-12-23. Última tarea cerrada: el + pregunta lo de la sección (MANO.3 y MANO.4). En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-23. Última tarea cerrada: METODO y DISENO (REL.2). En curso ahora: [RELEVO](RELEVO.md).
 
 **Producción:** https://finko-brown.vercel.app - **Repositorio:** https://github.com/estebancuentas140892-star/Finko - **Versión** `v1.0.0`, rama `main`.
 
@@ -25,6 +25,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**Trabajar y diseñar igual en las dos cuentas - 2026-12-23**
+[METODO](METODO.md), [DISENO](DISENO.md) y pruebas en los tres niveles (REL.2).
+
 **El + pregunta lo de la sección - 2026-12-23**
 Y en Inicio abre "Apunte rápido" ([ADR 293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)). SW v1067.
 
@@ -36,9 +39,6 @@ Abrir baja de 3,5 a 1,1 s ([ADR 294](DECISIONS/294-los-archivos-se-juntan-al-pub
 
 **Un relevo entre las dos cuentas - 2026-12-23**
 Qué hace cada una y qué se le pidió a Claude Design ([RELEVO](RELEVO.md), REL.1).
-
-**Publicar una versión no frena la app - 2026-12-23**
-Baja solo lo que cambió, después de abrir (PERF.18). SW v1064.
 
 ---
 
