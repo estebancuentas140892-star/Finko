@@ -1,118 +1,107 @@
 # Finko - Tu dinero, tu control
 
-> Revisado: 2026-11-30.
+> Revisado: 2026-12-24.
 
-PWA offline-first para gestión financiera personal en Colombia.
-Sin servidor. Sin cuenta. Sin rastreo. Tu información nunca sale de tu dispositivo.
+Finko es una app (PWA) para organizar el dinero personal en Colombia.
 
-**Versión actual:** `v1.0.0` ✅ (post-v1.0 activo, ver [`docs/BOARD.md`](docs/BOARD.md))
-
----
-
-## Qué hace
-
-- Registra ingresos, gastos, gastos fijos y deudas
-- Gestiona deudas con estrategias de Avalancha y Bola de Nieve, más renegociación y consolidación simuladas
-- Administra cuentas bancarias, efectivo y la distribución automática del ingreso ("Distribuir mi ingreso")
-- Hace seguimiento de metas de ahorro, apartados para gastos previsibles, fondo de emergencia e inversiones
-- Provee análisis de salud financiera, patrimonio neto, logros y alertas
-- Calcula CDT, crédito de consumo, interés compuesto y regla 72 (integrados en Inversión y Deudas)
-- Opera 100% offline: funciona sin internet después de la primera carga
-- Basada en normativa financiera colombiana (SMMLV, UVT, GMF)
+- **Funciona sin internet** después de la primera carga.
+- **Tus datos viven en tu teléfono.** No hace falta crear una cuenta, y no hay rastreo.
+- **Nube opcional:** con una cuenta, una copia se respalda en Supabase ([ADR 096](docs/DECISIONS/096-finko-en-la-nube-con-supabase.md)). Hoy está en prueba cerrada.
+- **Versión:** `v1.0.0`, publicada en https://finko-brown.vercel.app
 
 ---
 
-## Cómo correr la app localmente
+## 1. Qué hace
+
+**Día a día**
+- Registra ingresos, gastos y gastos fijos (los fijos, también en otra moneda).
+- Administra cuentas bancarias, efectivo y el reparto del ingreso ("Distribuir mi ingreso").
+
+**Deudas**
+- Ordena las deudas con las estrategias Avalancha y Bola de Nieve.
+- Simula renegociar o consolidar.
+
+**Ahorro**
+- Metas, apartados para gastos que se ven venir, fondo de emergencia e inversiones.
+- Calculadoras de CDT, crédito, interés compuesto y regla del 72.
+
+**Análisis**
+- Salud financiera, patrimonio, alertas y límites de gasto.
+- Usa la normativa colombiana: salario mínimo (SMMLV), UVT y 4x1000 (GMF).
+
+---
+
+## 2. Cómo abrir la app en tu computador
+
+1. Abre una terminal en la carpeta del proyecto.
+2. Arranca un servidor local, con una de estas dos opciones:
+   ```bash
+   python -m http.server 8080   # opción 1: con Python
+   npx serve .                  # opción 2: con Node
+   ```
+3. Entra a http://localhost:8080 en el navegador.
+
+> **Importante:** no abras `index.html` con doble clic. La app usa módulos de JavaScript que solo cargan desde un servidor.
+
+---
+
+## 3. Comandos de desarrollo
+
+El proyecto usa **pnpm**. El porqué está en [`docs/SECURITY.md`](docs/SECURITY.md). Primero, una sola vez:
 
 ```bash
-# Opción 1: Python (recomendado, sin instalación)
-python -m http.server 8080
-# Abrir: http://localhost:8080
-
-# Opción 2: Node (si está instalado)
-npx serve .
+pnpm install          # instala las herramientas de desarrollo
+pnpm run hooks:on     # activa la revisión automática antes de cada commit
 ```
 
-**No abrir `index.html` directamente** - los ES6 modules requieren un servidor HTTP.
+**Pruebas**
 
----
-
-## Comandos de desarrollo
-
-El proyecto usa **pnpm** (ver [`docs/SECURITY.md`](docs/SECURITY.md) para el porqué de la migración desde npm).
-
-```bash
-# Instalar dependencias de desarrollo
-pnpm install
-
-# Tests unitarios (Vitest + happy-dom)
-pnpm test
-pnpm run test:watch          # modo TDD
-pnpm run coverage            # umbral 90% sobre capa lógica
-
-# Tests E2E (Playwright + Chromium)
-pnpm run hooks:on            # una vez por clon: activa el pre-commit de .githooks
-pnpm run e2e:check           # responde si el cambio obliga a correrlos
-pnpm run test:e2e            # al salir verde, sella el runtime que aprobó
-pnpm run test:e2e:ui         # con inspector
-
-# Auditoría Lighthouse (requiere servidor en :8080 corriendo)
-pnpm run lighthouse
-# → coverage/lighthouse-report.html
-
-# Lint y formato
-pnpm run lint
-pnpm run format
-
-# Servidor local (los ES6 modules no cargan abriendo index.html directo)
-pnpm run serve               # http://localhost:8080
-pnpm run publicado           # lo mismo que recibe el teléfono (dist/, ADR 294)
-
-# Harness de rendimiento (comparar contra scripts/perf/BASELINE.md)
-pnpm perf
-
-# Fluidez en un navegador que emula un teléfono (CPU 4x): toques, scroll, arranque
-pnpm perf:fluidez            # --trazas <carpeta> guarda las trazas para DevTools
-
-# Capturas del teléfono para Claude Design (oscuro y claro, con LEEME.md)
-pnpm capturas                # → ../Capturas de la app; otra carpeta: pnpm capturas <ruta>
-```
-
----
-
-## Documentación
-
-| Documento | Propósito |
+| Comando | Qué hace |
 |---|---|
-| [`CLAUDE.md`](CLAUDE.md) | **Punto de entrada para Claude Code/Cursor.** Workflow + reglas + estado actual. |
-| [`docs/README.md`](docs/README.md) | **Guía para personas:** dónde buscar cada cosa en la documentación. |
-| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Capas, flujo de datos, reglas innegociables. |
-| [`docs/BOARD.md`](docs/BOARD.md) | Tablero Kanban: tarea en proceso + pendientes por sección de la app. |
-| [`docs/BUGS.md`](docs/BUGS.md) | Registro de errores conocidos. |
-| [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | Memoria del proyecto - mes corriente + índice a `docs/changelog/`. |
-| [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) | Convenciones, commits, naming, patrones de código. |
-| [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) | Tokens, componentes, Bento Grid. |
-| [`docs/DECISIONS/`](docs/DECISIONS/README.md) | ADRs (Architecture Decision Records), con índice. |
+| `pnpm test` | Corre las pruebas unitarias (Vitest) |
+| `pnpm run test:watch` | Las repite cada vez que guardas un cambio |
+| `pnpm run coverage` | Mide la cobertura (meta: 90 % en la lógica) |
+| `pnpm run e2e:check` | Dice si tu cambio obliga a correr las pruebas de punta a punta |
+| `pnpm run test:e2e` | Corre las pruebas de punta a punta (Playwright) y, si pasan, deja el sello que pide el commit |
+| `pnpm run test:e2e:ui` | Lo mismo, con el inspector visual |
 
-Reglas ADN y arquitectura detallada: [`CLAUDE.md`](CLAUDE.md) §4 y [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+**Calidad y rendimiento**
 
----
-
-## Métricas actuales
-
-Cifras de tests y cobertura vivas en [`docs/HANDOFF.md`](docs/HANDOFF.md) sección 1 (se actualizan en cada tarea; no se duplican aquí para no desincronizarse).
-
-| Métrica | Objetivo |
+| Comando | Qué hace |
 |---|---|
-| Lighthouse Performance / Accessibility / Best Practices / SEO | ≥ 99 en las 4 |
-| `onclick=""` en HTML | 0 |
-| `window.X` en módulos | 0 |
-| `style=""` inline en `index.html` | 1 (el wrapper oculto del sprite SVG, deliberado) |
-| Cobertura lógica (`core/` + `dominio/*/logic.js`) | ≥ 90% |
+| `pnpm run lint` | Revisa el código con ESLint |
+| `pnpm run format` | Da formato a los archivos con Prettier |
+| `pnpm run lighthouse` | Auditoría Lighthouse (necesita el servidor en el puerto 8080). El reporte queda en `coverage/lighthouse-report.html` |
+| `pnpm perf` | Mide el rendimiento y lo compara con [`scripts/perf/BASELINE.md`](scripts/perf/BASELINE.md) |
+| `pnpm perf:fluidez` | Mide la fluidez en un teléfono simulado (toques, scroll y arranque). Con `--trazas <carpeta>` guarda las trazas para DevTools |
+
+**Otros**
+
+| Comando | Qué hace |
+|---|---|
+| `pnpm run serve` | Arranca el servidor local en http://localhost:8080 |
+| `pnpm run publicado` | Sirve la app tal como la recibe el teléfono: la versión armada en `dist/` ([ADR 294](docs/DECISIONS/294-los-archivos-se-juntan-al-publicar.md)) |
+| `pnpm capturas` | Toma capturas del teléfono (modo claro y oscuro) en `../Capturas de la app`. Para otra carpeta: `pnpm capturas <ruta>` |
 
 ---
 
-## Próximos pasos
+## 4. Dónde está la información
 
-Ver [`docs/BOARD.md`](docs/BOARD.md).
-Áreas activas: deploy a dominio custom, mantenimiento de constantes legales, mejoras por sección.
+1. **Empieza por [`docs/README.md`](docs/README.md):** la guía de dónde buscar cada cosa.
+2. **Estado de hoy:** [`docs/HANDOFF.md`](docs/HANDOFF.md).
+3. **Qué falta por hacer:** [`docs/BOARD.md`](docs/BOARD.md).
+4. **Reglas del proyecto** (para personas y asistentes de IA): [`CLAUDE.md`](CLAUDE.md).
+
+---
+
+## 5. Metas de calidad
+
+Las cifras al día (pruebas y cobertura) están en [`docs/HANDOFF.md`](docs/HANDOFF.md), sección 1.
+
+| Métrica | Meta |
+|---|---|
+| Lighthouse (rendimiento, accesibilidad, buenas prácticas y SEO) | 99 o más en los 4 |
+| `onclick=""` en el HTML | 0 |
+| `window.X` en los módulos | 0 |
+| `style=""` en `index.html` | 1 (el contenedor oculto de los íconos, a propósito) |
+| Cobertura de la lógica (`core/` y `dominio/*/logic.js`) | 90 % o más |

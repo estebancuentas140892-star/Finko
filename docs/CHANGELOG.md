@@ -12,10 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
-### feat(legal): LEG.3, volver a aceptar la Política de privacidad · 2026-12-23
+### feat(legal): LEG.3, volver a aceptar la Política de privacidad · 2026-12-24
 
-- `VERSION_LEGAL` pasa a "Borrador v0.2": quien ya usa Finko ve "Actualizamos nuestras políticas" una vez, con `CAMBIO_LEGAL` (tasas de cambio, usura y recibos con IA). Política de privacidad 0.2, cambio importante en el historial.
-- El teléfono de un niño (`via: 'nino'`) no lo ve: aceptó un adulto por él. Las siembras E2E llegan al día con la versión vigente (`conLegalAlDia`). SW v1068.
+- `VERSION_LEGAL` "Borrador v0.2": el aviso sale una vez con `CAMBIO_LEGAL`; no en el teléfono de un niño. E2E: `conLegalAlDia`. SW v1068.
+
+### docs(repo): ORD.2, documentos fáciles de leer · 2026-12-24
+
+Solo documentación, sin bump del SW. Puesto al día con `main`.
+- README, HANDOFF, BOARD, BUGS, CONTRIBUTING, OPERACION, SECURITY, DESIGN_SYSTEM y ARCHITECTURE abren con "Para qué sirve este archivo"; pasos numerados, tablas y viñetas.
+- Fuera la línea "Última actualización" de BOARD (de 36 a 15 KB) y de BUGS: era historia.
+- La regla queda en [METODO](METODO.md), sección 7; `CLAUDE.md` sección 6 la enlaza.
 
 ### docs(proceso): REL.2, una sola forma de trabajar y de diseñar · 2026-12-23
 
