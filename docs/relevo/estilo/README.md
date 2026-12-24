@@ -1,0 +1,162 @@
+# El estilo aprobado: cómo se ve y sus valores
+
+> Aprobado por el usuario el 2026-12-24. **Todavía no está en la app.** Sale del lienzo ["Finko · Tres diseños"](https://claude.ai/artifact/L6xhgqnbANG678imEM2R1S), y queda acá para que las dos cuentas lo vean aunque no puedan abrirlo.
+> Los datos son de Laura, una persona inventada. Qué se decidió: [`tres-disenos.md`](../tres-disenos.md).
+
+**Inicio:** Principiante, Intermedio, Intermedio después de pagar la cuota, Avanzado y oscuro.
+
+![Inicio](inicio.jpg)
+
+**Día a día:** Principiante, Intermedio, Avanzado y oscuro.
+
+![Día a día](dia-a-dia.jpg)
+
+## Valores
+
+- **Letra:** Onest, una sola, de 400 a 800. Licencia abierta (OFL). La del lienzo pesa 19 KB y le falta el signo €.
+- **Al programar,** los colores pasan a tokens `var(--fk-*)` en `styles/tokens.css` y `styles/themes.css`. Los nombres de abajo son los del lienzo.
+- `--z` es el tamaño de letra del teléfono y `--w`, el ancho: solo sirven para las pruebas del lienzo.
+
+```css
+.fk{
+  --gris:#2A364B;
+  --azul:#0E34B9}
+.fk.claro{
+  --riel:rgba(255,255,255,.55);
+  --piso:#F4F6F2;
+  --hoja:#FFFFFF;
+  --tx:#17201D;
+  --ap:#55615B;
+  --raya:#E7EAE3;
+  --marca:#184E40;
+  --sm:#FFFFFF;
+  --bot:linear-gradient(180deg,#24705C,#184E40);
+  --suave:#E3EEE8;
+  --tsuave:#184E40;
+  --sombra:0 1px 2px rgba(23,32,29,.05),0 5px 16px rgba(23,32,29,.07);
+  --barra:#FFFFFF;
+--rojo:#A81D29;
+  --rojob:linear-gradient(160deg,#FFEBE6,#FFDDD3);
+  --rojoi:linear-gradient(150deg,#CC3A46,#A31B27);
+  --ambar:#7A4700;
+  --ambari:linear-gradient(150deg,#FDF0CC,#F9DE9C);
+  --ambarg:#B97A08;
+--turq:#005859;
+  --turqi:linear-gradient(150deg,#96D8C7,#6FC2AD);
+  --oliva:#444600;
+  --olivai:linear-gradient(150deg,#D3D57C,#BBBD57);
+  --cielo:#1A7DA9;
+  --cieloi:linear-gradient(150deg,#E2F6FE,#BFE7F8);
+  --lila:#665CD0;
+  --lilai:linear-gradient(150deg,#E6E9FF,#C9CFFF);
+  --lilad:linear-gradient(150deg,#6D63D6,#5046B8);
+  --cielod:linear-gradient(150deg,#1A7DA9,#0F5E82);
+--durazno:#90461F;
+  --dur1:linear-gradient(155deg,#FFCB9F,#FDAE73);
+  --dur2:linear-gradient(155deg,#FFE3CD,#FFD0AC);
+  --dur3:linear-gradient(155deg,#FCEEE2,#F8DFCC);
+  --durb:linear-gradient(0deg,#B4581F,#D9772F);
+  --duri:linear-gradient(150deg,#A9572A,#813B17);
+  --duts:#6B2F0E;
+  --dutb:#FFDBBF;
+--menta:linear-gradient(155deg,#EBF7F0,#D3ECDE);
+  --mentat:#1B6A51;
+  --mentai:linear-gradient(150deg,#23805F,#175A45);
+  --mentab:#BFE1CF;
+  --tapai:linear-gradient(170deg,#1F7A5A 0%,#0F4335 100%);
+  --tapad:linear-gradient(170deg,#AE4F1A 0%,#682A0C 100%);
+  --libre:linear-gradient(90deg,#FFDA6B,#F3BC3A);
+  --fondo:linear-gradient(90deg,#B9F2C9,#8FE0AC);
+  --llena:linear-gradient(90deg,#24705C,#184E40);
+  --cafeb:#EFE4D2;
+  --cafe:#4D2800}
+.fk.oscuro{
+  --riel:rgba(0,0,0,.35);
+  --gris:#A8B4C5;
+  --azul:#9DB4FA;
+  --piso:#111816;
+  --hoja:#1C2422;
+  --tx:#EEF3F0;
+  --ap:#AAB5B0;
+  --raya:#2E3835;
+  --marca:#5BDCB0;
+  --sm:#0D1F19;
+  --bot:linear-gradient(180deg,#4BE0AE,#2BD49A);
+  --suave:#24382F;
+  --tsuave:#A9E8CF;
+  --sombra:0 1px 2px rgba(0,0,0,.25),0 5px 16px rgba(0,0,0,.22);
+  --barra:#232D2A;
+--rojo:#FFB0AA;
+  --rojob:linear-gradient(160deg,#4A2022,#3A181A);
+  --rojoi:linear-gradient(150deg,#C23A46,#8E1F2B);
+  --ambar:#FFD27A;
+  --ambari:linear-gradient(150deg,#574815,#40340C);
+  --ambarg:#D9A03A;
+--turq:#43E0CC;
+  --turqi:linear-gradient(150deg,#005C62,#003F44);
+  --oliva:#C3D891;
+  --olivai:linear-gradient(150deg,#304D0A,#1E3600);
+  --cielo:#B9F2FF;
+  --cieloi:linear-gradient(150deg,#0A7894,#035A70);
+  --lila:#D6CEFF;
+  --lilai:linear-gradient(150deg,#5566B8,#3F4F98);
+  --lilad:linear-gradient(150deg,#DDD6FF,#BFB4FA);
+  --cielod:linear-gradient(150deg,#C6F5FF,#94DDF0);
+--durazno:#F49938;
+  --dur1:linear-gradient(155deg,#8A4B0B,#693700);
+  --dur2:linear-gradient(155deg,#55300E,#432408);
+  --dur3:linear-gradient(155deg,#3D2A1A,#312114);
+  --durb:linear-gradient(0deg,#D9772F,#F9AE5C);
+  --duri:linear-gradient(150deg,#FBB366,#E98A28);
+  --duts:#FFD3AE;
+  --dutb:#6E3E14;
+--menta:linear-gradient(155deg,#22392F,#1A2D26);
+  --mentat:#8FE3C0;
+  --mentai:linear-gradient(150deg,#23805F,#175A45);
+  --mentab:#335546;
+  --tapai:linear-gradient(170deg,#1B5243 0%,#0E2F27 100%);
+  --tapad:linear-gradient(170deg,#7C3A15 0%,#451C07 100%);
+  --libre:linear-gradient(90deg,#FFDA6B,#F3BC3A);
+  --fondo:linear-gradient(90deg,#A5E3BE,#79CB9B);
+  --llena:linear-gradient(90deg,#4BE0AE,#2BD49A);
+  --cafeb:#3F3118;
+  --cafe:#EBCFAE}
+.fk *{box-sizing:border-box}
+.fk button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer;transition:transform .12s ease-out,opacity .12s ease-out}
+.fk button:active{transform:translateY(1px) scale(.96);opacity:.9}
+.fk button:focus-visible{outline:3px solid #5B95F0;outline-offset:2px}
+.fk .cf{letter-spacing:-.03em;white-space:nowrap}
+.fk .tapa{position:relative;overflow:hidden;color:#FFFFFF;padding-bottom:58px}
+.fk .tapa>*{position:relative}
+.fk .tapa>i{position:absolute;background:rgba(255,255,255,.07)}
+.fk .sube{position:relative;margin-top:-40px;border-radius:40px 40px 0 0;background:var(--piso);animation:fksube .3s cubic-bezier(.2,.8,.2,1)}
+.fk .hoja{background:var(--hoja);border-radius:26px 10px 26px 10px;box-shadow:var(--sombra);animation:fkentra .25s cubic-bezier(.2,.8,.2,1)}
+.fk .h{margin:0;font-size:calc(var(--z)*21px);line-height:1.2;font-weight:700;letter-spacing:-.025em;text-wrap:balance}
+.fk .t1{display:block;font-size:calc(var(--z)*16px);line-height:1.3;font-weight:600;text-wrap:balance}
+.fk .t2{display:block;font-size:calc(var(--z)*15px);line-height:1.35;color:var(--ap);text-wrap:pretty}
+.fk .rd{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.16);color:#FFFFFF;display:flex;align-items:center;justify-content:center;flex:none}
+.fk .ic{width:46px;height:46px;border-radius:16px 6px 16px 6px;display:flex;align-items:center;justify-content:center;flex:none}
+.fk .bt{min-height:48px;padding:6px 20px;border-radius:999px;background:var(--bot);color:var(--sm);font-size:calc(var(--z)*16px);line-height:1.2;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.fk .bs{background:var(--suave);color:var(--tsuave);min-height:44px;padding:6px 18px}
+.fk .tl{min-height:44px;min-width:44px;font-size:calc(var(--z)*16px);font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:2px;flex:none}
+.fk .par{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.fk .par>.cf{flex:999 0 auto}
+.fk .par>.bt{flex:1 0 auto}
+.fk .con{display:flex;align-items:center;gap:12px}
+.fk .fila{width:100%;min-height:62px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:9px 0}
+.fk .fila>.par{min-width:0;gap:2px 10px}
+.fk .fila>.par>span:first-child{flex:1 1 calc(var(--z)*var(--b,122px));min-width:0}
+.fk .fila+.fila{border-top:1px solid var(--raya)}
+.fk .lg{display:block;flex:none;background:#FFFFFF;border-radius:13px 5px 13px 5px;box-shadow:0 0 0 1px rgba(23,32,29,.08)}
+.fk .cb{padding:0 2px 0 6px;min-height:44px;gap:4px}
+.fk .cb>.cf{flex:none;margin-left:auto}
+.fk .con2{position:relative;display:block;flex:none;width:44px;height:44px}
+.fk .con2>.ic{width:42px;height:42px}
+.fk .con2>img{position:absolute;right:-5px;bottom:-4px;width:20px;height:20px;border-radius:8px 3px 8px 3px;background:#FFFFFF;box-shadow:0 0 0 2px var(--hoja)}
+.fk .pza{border-radius:22px 9px 22px 9px;padding:10px 14px;display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0}
+.fk .tb{flex:1 1 auto;min-height:60px;min-width:44px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;font-size:min(calc(var(--z)*13px),calc(var(--w)*.048));font-weight:500;color:var(--ap);white-space:nowrap}
+@keyframes fksube{from{transform:translateY(40px)}}
+@keyframes fkentra{from{transform:translateY(12px);opacity:0}}
+.fk .quieta{animation:none}
+@media (prefers-reduced-motion: reduce){.fk .sube,.fk .hoja{animation:none}.fk button{transition:none}.fk button:active{transform:none;opacity:1}}
+```
