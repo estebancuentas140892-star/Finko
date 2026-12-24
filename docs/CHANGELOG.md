@@ -19,6 +19,7 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 - Salen del + pagar, abonar, aportar y "Me pagaron": están en cada sección. Queda sacar del fondo, que no existe en otro lado.
 - Una factura en el + de Fijos deja su valor sin pagarla, también con varios servicios. "Pagué", el mensaje del banco y un comprobante sí la marcan.
 - Un papel leído en Deudas ya no llega con 12 cuotas supuestas.
+- En Deudas, el mensaje del banco por una compra con la tarjeta de crédito es un gasto, no un abono.
 - "Suscripción", "Arriendo" y "Almacén" ya no se parten en 320 y 360 px.
 
 ### feat(niveles): NIV.2e, pagar en otra moneda desde Intermedio · 2026-12-24

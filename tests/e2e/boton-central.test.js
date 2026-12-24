@@ -137,6 +137,18 @@ test('en Deudas, un valor o un crédito dicho es una deuda nueva; "aboné" sigue
   await expect.poll(async () => (await datos(page)).compromisos.find(c => c.id === 'd').saldoTotal).toBe(800000);
 });
 
+for (const [que, titulo, mensaje] of [
+  ['un pago es un abono', 'Un abono', 'Bancolombia: Pagaste $150.000 a Davivienda desde tu cuenta *5678 el 22/12/2026 a las 09:12.'],
+  ['una compra con la tarjeta de crédito es un gasto', 'Tu gasto', 'Bancolombia: Compraste $45.900 en EXITO COLOMBIA con tu T.Cred *1234 el 22/12/2026 a las 09:12.'],
+]) {
+  test(`en Deudas, el mensaje de ${que}`, async ({ page }) => {
+    await abrirEn(page, 'deudas', { compromisos: [DEUDA, { ...DEUDA, id: 't', descripcion: 'Bancolombia', categoria: 'Tarjeta de crédito', cupoTotal: 3000000 }] });
+    await page.fill('#anotar-texto', mensaje);
+    await expect(page.locator('#anotar-titulo')).toHaveText(titulo);
+    if (titulo === 'Tu gasto') await expect(page.locator('#anotar-cuerpo')).toContainText('Esto parece un gasto');
+  });
+}
+
 test('en Fijos se crea uno por lo que es', async ({ page }) => {
   await abrirEn(page, 'fijos');
   await page.click('[data-clase="servicio"]');

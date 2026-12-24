@@ -149,7 +149,7 @@ self.HUELLAS = {
   './modules/ui/mano-datos.js': 'a91973315f22',
   './modules/ui/mano-guardar.js': 'fad4046384f2',
   './modules/ui/mano-vista.js': 'f12a9c5215c1',
-  './modules/ui/anotar.js': '084c58ca2192',
+  './modules/ui/anotar.js': '28ddfade06d3',
   './modules/ui/formulario-sabido.js': '7e24c90db0ab',
   './modules/ui/voz.js': '46e3cba26ca9',
   './modules/ui/toast.js': '542b9f0ab8d7',

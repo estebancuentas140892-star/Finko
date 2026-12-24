@@ -772,7 +772,8 @@ async function _leerMensaje(texto) {
       cuentaId: p.cuentaId ?? cuentaDicha(limpio, _cuentas()) ?? (pago ? null : datos.cuentaDeSiempre(_cuentas(), S.gastos, categoria)),
       bancoNuevo: p.cuentaId ? null : bancoSinCuenta(_e.mensaje.de ? `con ${_e.mensaje.de}` : limpio, _cuentas()),
     };
-    if (propuesta && _enElMasDe('deudas')) _e.base = _abonoDeLoLeido({ ..._e.base, cuentaId: p.cuentaId ?? cuentaDicha(limpio, _cuentas()) }, { pagado: true }) ?? _e.base;
+    // Lo comprado con la tarjeta de crédito no la paga: es un gasto.
+    if (propuesta && _enElMasDe('deudas') && interpretacion.medioPago?.valor !== 'tarjeta-credito') _e.base = _abonoDeLoLeido({ ..._e.base, cuentaId: p.cuentaId ?? cuentaDicha(limpio, _cuentas()) }, { pagado: true }) ?? _e.base;
   }
   _pintar({ decir: 'ya', arriba: true });
 }
