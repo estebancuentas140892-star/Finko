@@ -4,7 +4,7 @@
 > Finko se trabaja desde dos cuentas de Claude, la de Esteban y la de Linay. Ninguna ve los chats de la otra: **lo que no queda acá, la otra no lo sabe.**
 > Cómo trabajamos está en [METODO](METODO.md); cómo se diseña, en [DISENO](DISENO.md).
 > NO contiene: tareas sin empezar ([BOARD](BOARD.md)), tareas cerradas ([CHANGELOG](CHANGELOG.md)) ni el porqué de una decisión ([DECISIONS](DECISIONS/README.md)). Techo: 9 KB.
-> Revisado: 2026-12-23.
+> Revisado: 2026-12-24.
 
 ---
 
@@ -44,6 +44,12 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ## 2. Frentes abiertos
 
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
+
+### BUG-042: "pagué la tarjeta de crédito" baja la deuda (cuenta de Esteban)
+- **Rama:** `claude/project-thread-8qjcbd`, PR en borrador. Sin ADR: corrige un error, no cambia una decisión.
+- **Qué hace:** separa pagar la tarjeta (un abono) de pagar algo con la tarjeta (una compra), al escribirlo y al decirlo.
+- **Toca:** `modules/dominio/documentos/` (`dictado.js`, `apartado.js`, `entender.js`) y sus pruebas.
+- **Falta:** todo. Unirlo lo decide Esteban.
 
 ---
 
