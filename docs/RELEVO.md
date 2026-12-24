@@ -45,6 +45,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
+### Los prompts para Claude Design (cuenta de Esteban)
+- **Rama:** `claude/project-thread-s4jpk7`, PR en borrador, desde el 2026-12-24.
+- **Qué hace:** un prompt por cada pantalla que falta por dibujar, y los que ya existían puestos al día. Solo documentos: la app no cambia.
+- **Toca:** `docs/relevo/`, la sección 3 de este archivo y [METODO](METODO.md), sección 4.
+
 ---
 
 ## 3. Claude Design
