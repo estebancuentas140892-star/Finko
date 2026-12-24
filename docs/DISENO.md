@@ -86,9 +86,9 @@ Regla del usuario (2026-12-24, [ADR 298](DECISIONS/298-el-mas-solo-registra.md))
 ## 6. Cómo se escribe y cómo se lee
 
 - De tú, corto y amable. "Dinero", no "plata". Lo técnico se explica en una línea.
-- Pesos así: $1.350.000. Lo que se cobra en dólares también se dice en pesos.
+- Pesos así: $1.350.000. Un cobro en dólares también se dice en pesos.
 - Letra de 16 px en lo que se lee y de 13 a 15 en los apoyos. Lo que se toca mide al menos 44 px, con 8 de separación.
-- **Cada dato en su línea,** sin punto final: "Debes $5.000.000" y, debajo, "Bancolombia queda en $3.000.000". Máximo dos por ficha o aviso; el resto, al tocar. "$186.000 de $150.000" es un solo dato.
+- **Cada dato en su línea,** sin punto final: "Debes $5.000.000" y, debajo, "Bancolombia queda en $3.000.000". Máximo dos por ficha; el resto, al tocar. "$186.000 de $150.000" es un solo dato.
 - **Un nombre o una explicación van de corrido:** "Win+ Fútbol" no se parte. Bajan si no caben.
 - **El espacio se aprovecha,** sin huecos y sin achicar la letra ni lo que se toca.
 - **Los ejemplos cambian.** Cada campo tiene varios, propios de su sección, y muestra uno distinto cada vez.
