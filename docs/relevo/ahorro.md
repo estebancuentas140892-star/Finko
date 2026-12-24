@@ -1,7 +1,7 @@
 # Pedido a Claude Design: Ahorro
 
 > Revisado: 2026-12-24. **Estado: por pegar, después de [las correcciones](correcciones-del-lienzo.md).** Orden en [RELEVO](../RELEVO.md), sección 3.
-> **Se pega con** las cuatro imágenes `03-ahorro` (la app de hoy con datos inventados).
+> **Se pega con** las ocho imágenes `hoy-8` a `hoy-11`, dos por ventana (la app de hoy con datos inventados). Son las ventanas 8 a 11 del lienzo.
 > **Al pegarlo se aceptan tres propuestas:** "Sacar" pasa del + a la sección Fondo ([ADR 298](../DECISIONS/298-el-mas-solo-registra.md) ya lo prevé), el aviso de "completa primero tu fondo" pasa a Inicio ([ADR 284](../DECISIONS/284-los-avisos-viven-en-inicio.md) D6 lo dejó pendiente), y un CDT vencido pregunta qué pasó con ese dinero (BUG-047).
 > **Al programar:** "Empezar mi fondo" no sale de la app hasta que el + pregunte los meses ([ADR 289](../DECISIONS/289-la-seccion-no-repite-el-mas.md) D3).
 
@@ -9,7 +9,7 @@
 Vas a continuar el rediseño de Finko en este lienzo: https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp
 Lee completa la página "Contexto", en Sistema Finko, antes de cambiar algo: esas reglas y ese estilo mandan. Escríbeme en español sencillo.
 Si no puedes editar este lienzo, dímelo y detente.
-Las imágenes adjuntas son la sección como está hoy, con datos inventados. Sirven para saber qué hay, no para copiar su aspecto ni sus cifras.
+Son cuatro ventanas: 8 Fondo, 9 Reservas, 10 Metas y 11 Inversión. Crea cada una en su lugar cuando le toque. Las imágenes adjuntas llevan ese número y son la app de hoy, con datos inventados. Sirven para comparar y para saber qué hay, no para copiar su aspecto.
 No quites datos ni funciones que ya existen sin preguntarme. Si algo choca con lo ya dibujado o ves una forma más simple, dímelo antes de dibujar.
 
 QUÉ QUIERO
@@ -59,7 +59,9 @@ LOS TRES NIVELES
 - Avanzado: porcentajes, tasas y lo que rinde de verdad después de la inflación. Sin consejos.
 
 CÓMO ENTREGARLO
-- Las mismas páginas de las demás secciones: Tócalo, Pantalla principal, Acciones paso a paso, Casos especiales, En oscuro, Tamaños (320, 360, 393 y 430 px, y letra al 130 %) y Textos largos y cortos.
+- Cada ventana, organizada como dice el punto 12 de "Contexto": Tócalo; Hoy y con el cambio; Niveles y tamaños; Acciones, paso a paso; Casos especiales; En oscuro; y Textos largos y cortos, con la letra al 130 %.
+- La imagen con los tres niveles va en la comparación. La que dice "al tocar" solo te muestra lo que se abre hoy: no va en el lienzo.
+- Si en "Cambios por aplicar" hay algo de una ventana, aplícalo en ella y sácalo de ahí.
 - En Casos especiales van también los montos ocultos y algo que no se pudo guardar.
 - En Sistema Finko, sus piezas, su movimiento, las búsquedas que llegan aquí, con máximo dos toques, y su lista de revisión.
 - Con las personas del lienzo y sus mismos datos, también Camilo, que casi no ha anotado nada. Lo que inventes, súmalo a "Contexto".
@@ -68,5 +70,5 @@ CÓMO ENTREGARLO
 - Lo guardado aquí debe dar igual en Inicio, Mis cuentas, Movimientos y Análisis.
 
 AL TERMINAR CADA PESTAÑA
-Trabaja en la misma pantalla y borra lo que reemplaces. Actualiza el "Tócalo" y "Contexto" con lo dibujado, lo aprobado y lo que falta. Dime qué decidiste, qué quitaste y qué otras pantallas se afectan, sin cambiarlas. Detente ahí y espera mi visto bueno.
+Actualiza el "Tócalo" y "Contexto" con lo dibujado, lo aprobado y lo que falta. Dime qué decidiste, qué quitaste y, en una lista numerada, qué cambia en las demás ventanas por esto y qué se repite en otra. Detente ahí. Si escribo "sigue", apruebo la ventana y la lista: aplícala en cada una, borra lo anterior y haz la pestaña que sigue.
 ```

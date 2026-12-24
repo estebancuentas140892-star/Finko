@@ -1,7 +1,7 @@
 # Pedido a Claude Design: Mis cuentas
 
 > Revisado: 2026-12-24. **Estado: por pegar, después de la [tarjeta de crédito](tarjeta-de-credito.md) aprobada,** porque acá también se ven las tarjetas.
-> **Se pega con** la imagen `04-mis-cuentas` (la app de hoy con datos inventados).
+> **Se pega con** `hoy-13-mis-cuentas` y `hoy-13-mis-cuentas-al-tocar` (la app de hoy con datos inventados). Es la ventana 13 del lienzo.
 > **Al pegarlo se aceptan dos propuestas:** el + de esta sección pregunta lo suyo (cuenta, ingreso o transferencia), que el [ADR 298](../DECISIONS/298-el-mas-solo-registra.md) dejó para cuando hubiera diseño; y Avanzado ve cuánto se le va en cuota de manejo y 4x1000.
 > **Al programar:** "Agregar cuenta" e "Ingreso fijo" salen de la sección cuando el + pida el cupo de una tarjeta y un ingreso que todavía no llega ([ADR 289](../DECISIONS/289-la-seccion-no-repite-el-mas.md) D3, MANO.2).
 
@@ -9,7 +9,7 @@
 Vas a continuar el rediseño de Finko en este lienzo: https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp
 Lee completa la página "Contexto", en Sistema Finko, antes de cambiar algo: esas reglas y ese estilo mandan. Escríbeme en español sencillo.
 Si no puedes editar este lienzo, dímelo y detente.
-La imagen adjunta es la sección como está hoy, con datos inventados. Sirve para saber qué hay, no para copiar su aspecto ni sus cifras.
+Es la ventana 13, Mis cuentas: créala en su lugar. Las dos imágenes adjuntas son la app de hoy, con datos inventados. Sirven para comparar y para saber qué hay, no para copiar su aspecto.
 No quites datos ni funciones que ya existen sin preguntarme. Si algo choca con lo ya dibujado o ves una forma más simple, dímelo antes de dibujar.
 
 QUÉ QUIERO
@@ -51,7 +51,9 @@ LOS TRES NIVELES
 - Avanzado: qué parte del dinero está en cada cuenta, que antes salía en Inicio, y lo que se va en cuota de manejo y 4x1000.
 
 CÓMO ENTREGARLO
-- Las mismas páginas de las demás secciones: Tócalo, Pantalla principal, Acciones paso a paso, Casos especiales, En oscuro, Tamaños (320, 360, 393 y 430 px, y letra al 130 %) y Textos largos y cortos.
+- Organizada como dice el punto 12 de "Contexto": Tócalo; Hoy y con el cambio; Niveles y tamaños; Acciones, paso a paso; Casos especiales; En oscuro; y Textos largos y cortos, con la letra al 130 %.
+- "hoy-13-mis-cuentas" va en la comparación. La otra solo te muestra lo que se abre hoy: no va en el lienzo.
+- Si en "Cambios por aplicar" hay algo de esta ventana, aplícalo y sácalo de ahí.
 - En Casos especiales van también los montos ocultos y algo que no se pudo guardar.
 - En Sistema Finko, sus piezas, su movimiento, las búsquedas que llegan aquí, con máximo dos toques, y su lista de revisión.
 - Con las personas del lienzo y sus mismos datos, también Camilo, que casi no ha anotado nada. Lo que inventes, súmalo a "Contexto".
@@ -60,5 +62,5 @@ CÓMO ENTREGARLO
 - El total debe dar igual en Inicio.
 
 AL TERMINAR
-Trabaja en la misma pantalla y borra lo que reemplaces. Actualiza el "Tócalo" y "Contexto" con lo dibujado, lo aprobado y lo que falta. Dime qué decidiste, qué quitaste y qué otras pantallas se afectan, sin cambiarlas. Detente ahí y espera mi visto bueno.
+Actualiza el "Tócalo" y "Contexto" con lo dibujado, lo aprobado y lo que falta. Dime qué decidiste, qué quitaste y, en una lista numerada, qué cambia en las demás ventanas por esto y qué se repite en otra. Detente ahí. Si escribo "sigue", apruebo la ventana y la lista: aplícala en cada una y borra lo anterior.
 ```

@@ -50,11 +50,12 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
-- **Rama:** `claude/project-thread-s4jpk7`, PR 131 en borrador, cuenta de Esteban. Última subida: 2026-12-24, 11:15 a. m.
+- **Rama:** `claude/project-thread-s4jpk7`, PR 131 en borrador, cuenta de Esteban. Última subida: 2026-12-24, 1:55 p. m.
 - **Qué es:** los pedidos de todo lo que falta por dibujar, en orden (sección 3). Solo documentos: la app no cambia.
-- **Ya está:** los diez, revisados contra los prompts que el usuario ya había dado, el lienzo y [OBJETIVO](OBJETIVO.md). El 1 lleva el estilo aprobado y lo que cambia en Inicio y Día a día.
-- **Siguiente paso:** el usuario pega el 1 y revisa parte por parte. Al terminar, se compara "Contexto" con [DISENO](DISENO.md) y se le entrega el 2. Cada sección aprobada se programa en su propio frente.
-- **Las imágenes** que van con cada pedido no están en el repositorio: las tiene Esteban, y salen de la app con datos inventados.
+- **Ya está:** los diez, con las ventanas en el orden de la app, y las imágenes de la app de hoy en los tres niveles.
+- **Se espera:** que el usuario avise que Claude Design terminó en "Finko · Tres diseños". **No se le entrega el 1 antes.**
+- **Siguiente paso:** mirar qué quedó dibujado allá, sumarlo al 1 y entregárselo con `hoy-1` a `hoy-7` y `hoy-12`, para pegar en el chat de "Finko · Rediseño" (o en el del otro lienzo, si ahí no puede escribir). Cada ventana aprobada se programa en su propio frente.
+- **Las imágenes** no están en el repositorio: las tiene Esteban. Una por ventana, con datos inventados y la versión de la app; al publicar una ventana, se rehace la suya y se borra la anterior.
 
 ---
 
@@ -62,25 +63,26 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 **Lienzo:** ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp). La página "Contexto" es la copia de [DISENO](DISENO.md) que lee Claude Design. **Lo tiene:** la cuenta de Esteban, desde el 2026-12-23.
 
-**Primero el 1, después lo demás.** Lleva todo el lienzo al estilo aprobado el 2026-12-24, que nació en ["Finko · Tres diseños"](https://claude.ai/artifact/L6xhgqnbANG678imEM2R1S) (PR 127). Lo que se dibuje antes habría que dibujarlo otra vez.
+**Primero el 1, después lo demás.** Ordena el lienzo como la app ([DISENO](DISENO.md), sección 7) y lo lleva al estilo aprobado el 2026-12-24, que nació en ["Finko · Tres diseños"](https://claude.ai/artifact/L6xhgqnbANG678imEM2R1S) (PR 127). Ese otro lienzo queda de referencia: desde el 1, todo se dibuja en "Finko · Rediseño".
 
 | Orden | Pedido | Estado | Texto |
 |---|---|---|---|
-| 1 | El lienzo al día: estilo aprobado y correcciones | por pegar, es el que sigue | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
+| 1 | El lienzo ordenado como la app, con el estilo y las correcciones | por pegar, falta la última revisión | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
 | 2 | Tarjeta de crédito como medio de pago | por pegar, después del 1 | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
-| 3 | Ahorro: Fondo, Reservas, Metas e Inversión | por pegar, después del 1 | [`ahorro.md`](relevo/ahorro.md) |
-| 4 | Mis cuentas | por pegar, después del 2 | [`mis-cuentas.md`](relevo/mis-cuentas.md) |
-| 5 | Movimientos | por pegar, después del 2 | [`movimientos.md`](relevo/movimientos.md) |
-| 6 | Me deben | por pegar, después del 1 | [`me-deben.md`](relevo/me-deben.md) |
-| 7 | Calendario | por pegar, después del 1 | [`calendario.md`](relevo/calendario.md) |
-| 8 | Análisis, con las estadísticas de Avanzado | por pegar, después del 1 | [`analisis.md`](relevo/analisis.md) |
-| 9 | Ajustes | por pegar, después del 1 | [`ajustes.md`](relevo/ajustes.md) |
+| 3 | Ahorro (ventanas 8 a 11) | por pegar, después del 1 | [`ahorro.md`](relevo/ahorro.md) |
+| 4 | Mis cuentas (13) | por pegar, después del 2 | [`mis-cuentas.md`](relevo/mis-cuentas.md) |
+| 5 | Movimientos (14) | por pegar, después del 2 | [`movimientos.md`](relevo/movimientos.md) |
+| 6 | Me deben (15) | por pegar, después del 1 | [`me-deben.md`](relevo/me-deben.md) |
+| 7 | Calendario (16) | por pegar, después del 1 | [`calendario.md`](relevo/calendario.md) |
+| 8 | Análisis, con las estadísticas de Avanzado (17) | por pegar, después del 1 | [`analisis.md`](relevo/analisis.md) |
+| 9 | Ajustes (18) | por pegar, después del 1 | [`ajustes.md`](relevo/ajustes.md) |
 | 10 | Adjuntar la foto o el documento (MEJ.7) | por pegar, después del 4 | [`adjuntos.md`](relevo/adjuntos.md) |
 
 ---
 
 ## 4. Decidido en el chat hace poco
 
+- **2026-12-24, un solo lienzo, ordenado como la app.** Cada ventana muestra los tres niveles en cada tamaño y la app de hoy al lado del cambio. Lo que cambia en una se corrige en las demás, y de cada pantalla queda una sola imagen vigente. Ya es regla en [DISENO](DISENO.md), sección 7.
 - **2026-12-24, tres lugares, tres oficios.** Inicio alerta, cada sección guarda su historial y ahí se paga, y el + llena un registro nuevo. Ya es regla en [DISENO](DISENO.md), sección 4, y [ADR 298](DECISIONS/298-el-mas-solo-registra.md). Vale para todo lo que se dibuje o programe desde hoy.
 - **2026-12-24, Claude Design dibuja y Claude Code programa.** Ya es regla en [METODO](METODO.md), sección 4.
 - **2026-12-23, Finko se comporta como la entidad real.** La tarjeta de crédito es un medio de pago: la deuda aparece sola al usarla y baja al pagarla. No se agrega a mano desde Deudas.

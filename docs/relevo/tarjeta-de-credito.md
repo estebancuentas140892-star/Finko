@@ -12,7 +12,7 @@ Lee completa la página "Contexto", en Sistema Finko, antes de cambiar algo: esa
 Si no puedes editar este lienzo, dímelo y detente.
 
 Quiero que la tarjeta de crédito en Finko funcione como en la vida real. Es un medio de pago, igual que Nequi o el efectivo, no una deuda que se agrega. La deuda aparece sola cuando se usa.
-Hazlo en las mismas páginas que ya existen y borra lo que se reemplaza. No empieces otra sección. Del + de cada sección y de "Apunte rápido", aquí solo cambia lo de la tarjeta.
+Hazlo en las ventanas que ya existen (Inicio, Registrar, Día a día, Fijos y Deudas), organizadas como dice el punto 12 de "Contexto". No abras páginas nuevas. No empieces otra sección. Del + de cada sección y de "Apunte rápido", aquí solo cambia lo de la tarjeta.
 
 1. LA REGLA
 - Se crea una sola vez, desde "Cuenta" en el +.
@@ -98,5 +98,5 @@ Claro y oscuro, en 320, 360, 393 y 430 px, y con la letra al 130 %. Actualiza la
 - Esta regla es solo para la tarjeta. La cuota de Davivienda sigue igual.
 
 Si algo de esto choca con lo ya dibujado o ves una forma más simple, dímelo antes de dibujar.
-Al terminar, dime qué decidiste y qué otras pantallas se afectan, sin cambiarlas. Detente ahí y espera mi visto bueno.
+Al terminar, dime qué decidiste y una lista numerada con lo que cambia en las demás ventanas y lo que se repite en otra. Detente ahí. Si escribo "sigue", apruebo todo: aplícalo en cada una y borra lo anterior.
 ```

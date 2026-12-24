@@ -19,11 +19,11 @@
 **Para que sigan iguales:**
 
 1. Regla nueva del usuario: se escribe acá el mismo día, y el siguiente pedido a Claude Design la lleva escrita para que la ponga en "Contexto".
-2. Si la regla nació en el lienzo, la cuenta que lo tiene la trae acá antes de programar ese diseño.
+2. Si la regla nació en el lienzo, se trae acá antes de programar ese diseño.
 3. Antes de cada pedido se compara "Contexto" con este archivo. Lo que difiera va en el pedido.
-4. Si se contradicen y no está claro cuál vale, decide el usuario. Nunca se elige en silencio.
+4. Si se contradicen y no está claro cuál vale, decide el usuario.
 
-El lienzo vigente es ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp). Si una tarjeta cita otro, se confirma con el usuario antes de empezarla.
+El lienzo vigente es ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp), y es uno solo: si algo se dibujó en otro, se trae a este.
 
 **Así se ve hoy la app:** [`capturas/`](capturas/README.md). Se miran antes de programar una pantalla. **Lo que se dibuje desde hoy usa el estilo aprobado el 2026-12-24,** que todavía no está en la app: [OBJETIVO](OBJETIVO.md), sección 5. **Ninguna sesión inventa su propio estilo:** si algo no tiene diseño, se pide uno (sección 7).
 
@@ -99,13 +99,20 @@ Regla del usuario (2026-12-24, [ADR 298](DECISIONS/298-el-mas-solo-registra.md))
 El texto se guarda primero en [`relevo/`](relevo/) y su estado va en [RELEVO](RELEVO.md), secciones 1 y 3. Lleva, en este orden:
 
 1. El enlace del lienzo y "Lee completa la página Contexto antes de cambiar algo".
-2. Qué quiere el usuario y para qué, en palabras sencillas.
+2. Qué quiere el usuario y para qué.
 3. Las reglas nuevas, para que las sume a "Contexto".
-4. Los casos: vacío, con mucho, el error, el pago vencido, deshacer y los tres niveles.
+4. Los casos: vacío, con mucho, el error, el pago vencido y deshacer.
 5. Cómo revisar (sección 6) y que las sumas cuadren en todas las pantallas.
-6. "Trabaja en la misma pantalla y borra lo que reemplaces. Actualiza Contexto. Dime qué otras pantallas se afectan, sin cambiarlas. Detente ahí."
+6. "Trabaja en la misma página y borra lo que reemplaces. Actualiza Contexto. Dime en una lista numerada qué cambia en las demás ventanas y qué se repite. Detente ahí."
 
-Una sección a la vez. Si es grande, va por partes: hace la primera, se detiene y sigue cuando el usuario escribe "sigue". Con una sección que ya existe se adjunta una imagen de cómo está hoy, con datos inventados. El lienzo solo guarda lo que se va a programar: sin versiones viejas ni páginas de correcciones.
+**El lienzo se ordena como la app** (regla del usuario, 2026-12-24). Cada página es una "ventana":
+
+- **El orden:** 1 Primera impresión, 2 Inicio, 3 Registrar, 4 Día a día, 5 Fijos, 6 Deudas, 7 Límites, 8 Fondo, 9 Reservas, 10 Metas, 11 Inversión, 12 Más y el buscador, 13 Mis cuentas, 14 Movimientos, 15 Me deben, 16 Calendario, 17 Análisis, 18 Ajustes. Sistema Finko, al final.
+- **Adentro, siempre igual:** Tócalo; hoy y con el cambio; niveles y tamaños (los tres por los cuatro); acciones; casos especiales; oscuro; textos y letra al 130 %.
+- **Una sola imagen vigente** por ventana, nivel y tamaño, en el lienzo, en `capturas/` y en lo que se adjunta. La nueva reemplaza a la anterior, y lo aprobado solo se cambia por algo también aprobado.
+- **La única pareja** es "Hoy" (la app, con su versión y los datos del lienzo) y "Con el cambio". Se borra al publicar.
+- **Un cambio que toca otra ventana se hace allá.** "Sigue" aprueba la ventana y su lista: se aplica en las demás y después va la siguiente.
+- **Nada se repite:** cada dato vive en una ventana; Inicio lo resume y lleva allá.
 
 ---
 

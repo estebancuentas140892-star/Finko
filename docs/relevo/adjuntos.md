@@ -49,5 +49,5 @@ Un gasto sin documentos, adjuntar una foto, el gasto con dos documentos (una fot
 AL TERMINAR
 - Revisa claro y oscuro, 320, 360, 393 y 430 px, letra al 130 % y nombres de archivo largos. Ninguna palabra se parte.
 - Actualiza las versiones para tocar y "Contexto".
-- Dime qué decidiste, qué choca y qué otras pantallas se afectan, sin cambiarlas. Detente y espera mi visto bueno. No empieces otra sección.
+- Dime qué decidiste, qué choca y una lista numerada con lo que cambia en las demás ventanas y lo que se repite en otra. Detente ahí. Si escribo "sigue", apruebo todo: aplícalo en cada una y borra lo anterior. No empieces otra sección.
 ```

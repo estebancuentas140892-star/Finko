@@ -51,6 +51,8 @@ Formato, tipos y reglas del mensaje: `CONTRIBUTING.md` sección "Commits". Acá 
 
 Si cambió una pantalla aprobada: `pnpm capturas` (rehace `docs/capturas/`), mirarlas y subirlas en el mismo PR. Si una sección estrena su diseño, pasa a `APROBADAS` en `scripts/capturas.mjs` y cambia de lista en `docs/OBJETIVO.md` sección 5.
 
+Si la pantalla salió de un pedido a Claude Design, al publicarla se rehace su imagen `hoy-*`, se borra la anterior y el siguiente pedido lleva escrito que borre su "Hoy y con el cambio" (`docs/DISENO.md`, sección 7).
+
 ---
 
 ## 4. Secuencia de documentos
