@@ -1,13 +1,19 @@
-# Registro de errores - Finko Claude
+# Registro de errores
 
-> Revisado: 2026-12-23 (entran BUG-040 a BUG-051, de la revisión de la app como tres personas).
+> Revisado: 2026-12-24 (quedan siete errores de la revisión de la app como tres personas).
 
-> Errores detectados durante el desarrollo, con toda la información necesaria para resolverlos sin tener que volver a buscar dónde están.
-> Al solucionarse, el error se **elimina** de este archivo y el fix queda documentado en [`CHANGELOG.md`](CHANGELOG.md) con referencia al ID.
-> Solo entra lo **verificado** contra el código (archivo, función, línea). Una sospecha no es un error: es una tarjeta de investigación en [`BOARD.md`](BOARD.md).
-> Última actualización: 2026-10-17 (iniciativa HF, [ADR 091](DECISIONS/091-un-hecho-financiero-se-informa-una-vez.md)): entran BUG-029 a BUG-031; HF.0a cierra BUG-028, HF.0b cierra BUG-030 y abre BUG-032, HF.0h cierra BUG-032; entran BUG-033 y BUG-034 (Distribuir no identifica qué ocurrencias acredita); HF.0c cierra BUG-029; HF.0i cierra BUG-033 y BUG-034; HF.0d cierra BUG-031; HF.0e cierra BUG-025. 2026-10-18: el banco de perfiles de HF.0f encuentra BUG-035 a BUG-038, cada uno con su caso mínimo en `tests/integration/perfiles-reversas.test.js`; se cierra BUG-037. 2026-11-04: se cierran BUG-035, BUG-036 y BUG-038 (5c97b98). 2026-11-13: entra BUG-039 (poda del tablero, [ADR 138](DECISIONS/138-la-poda-del-tablero-del-13-de-noviembre.md)) y se cierra el mismo día. **1 abierto.**
->
-> **Patrón recurrente que conviene vigilar (cerrado 3 veces el 2026-08-01 y 2 el 2026-10-16, BUG-028 y un test de Inversión):** tests con **fechas fijas** o con un día derivado a módulo 28 se ponen rojos según el día en que se corran, casi siempre los primeros días del mes. La regla es derivar las fechas del reloj, y **fijar el reloj** (`vi.setSystemTime`) cuando el test afirma una distancia exacta o necesita un día ya pasado dentro del mes.
+**Para qué sirve este archivo**
+
+- Guarda los errores **verificados** contra el código: archivo, función y línea.
+- Una sospecha sin verificar no va aquí: es una tarjeta de investigación en [`BOARD.md`](BOARD.md).
+- Al solucionar un error, se **borra** de aquí y el arreglo queda en el [`CHANGELOG.md`](CHANGELOG.md) con su ID.
+
+**Error que se repite: fechas fijas en los tests**
+
+- **Síntoma:** un test se pone rojo según el día en que se corre, casi siempre a principio de mes.
+- **Causa:** fechas escritas a mano, o un día calculado con `% 28`.
+- **Regla:** derivar las fechas del reloj y **fijar el reloj** (`vi.setSystemTime`) cuando el test mide una distancia exacta.
+- Ha pasado 5 veces (3 el 2026-08-01 y 2 el 2026-10-16).
 
 ---
 
@@ -25,7 +31,8 @@
 - Secciones : secciones de la app afectadas
 ```
 
-Numerar `BUG-001`, `BUG-002`... de forma consecutiva y sin reutilizar números aunque un error se elimine.
+- Numerar `BUG-001`, `BUG-002`... de forma consecutiva.
+- No reutilizar un número aunque su error se haya borrado. El último usado es `BUG-052`.
 
 ---
 

@@ -22,6 +22,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 - "Más" mide el porcentaje contra el consumo, no contra lo que salió: con tarjeta podía pasar de 100 %.
 - El detector de deudas sin actividad queda sin uso hasta confirmar que se borra.
 
+### docs(repo): ORD.2, documentos fáciles de leer · 2026-12-24
+
+Solo documentación, sin bump del SW. Puesto al día con `main`.
+- README, HANDOFF, BOARD, BUGS, CONTRIBUTING, OPERACION, SECURITY, DESIGN_SYSTEM y ARCHITECTURE abren con "Para qué sirve este archivo"; pasos numerados, tablas y viñetas.
+- Fuera la línea "Última actualización" de BOARD (de 36 a 15 KB) y de BUGS: era historia.
+- La regla queda en [METODO](METODO.md), sección 7; `CLAUDE.md` sección 6 la enlaza.
+
 ### docs(proceso): REL.2, una sola forma de trabajar y de diseñar · 2026-12-23
 
 [`METODO.md`](METODO.md), [`DISENO.md`](DISENO.md), [`contexto/niveles.md`](contexto/niveles.md). Sin cambios en la app.
