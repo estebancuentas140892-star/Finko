@@ -50,10 +50,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
-- **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131, ya unido), cuenta de Esteban. Última subida: 2026-12-24, 2:14 p. m.
+- **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131, ya unido), cuenta de Esteban. Última subida: 2026-12-24, 2:23 p. m.
 - **Qué es:** los pedidos de todo lo que falta por dibujar (sección 3). Los diez están escritos.
-- **Se espera:** que Claude Design ordene Inicio (parte 1 del pedido 1). Ya leyó el texto: no se pega otra vez.
-- **Siguiente paso:** revisar ese Inicio contra la app y completar el 1b. Cada ventana aprobada se programa en su propio frente.
+- **Ya funciona:** Claude Design ordenó Inicio, y se revisó contra la app: quedó bien, con ajustes pequeños.
+- **Se espera:** que el usuario pegue el 1b, que aprueba Inicio y pide Primera impresión.
+- **Siguiente paso:** revisar esos ajustes y Primera impresión, y preparar el mensaje de Registrar. Cada ventana aprobada se programa en su propio frente.
 - **Las imágenes** `hoy-*` las tiene Esteban, no el repositorio. Se envía una por ventana, cuando le toca.
 
 ---
@@ -66,8 +67,8 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 | Orden | Pedido | Estado | Texto |
 |---|---|---|---|
-| 1 | El lienzo ordenado como la app, con el estilo y las correcciones | pedido el 2026-12-24, en la parte 1 | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
-| 1b | Cada dato en su línea, y lo que salga de revisar Inicio | en espera de que Inicio quede ordenado | [`despues-de-inicio.md`](relevo/despues-de-inicio.md) |
+| 1 | El lienzo ordenado como la app, con el estilo y las correcciones | parte 1 dibujada; las demás van una por una | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
+| 1b | Ajustes de Inicio, cada dato en su línea y la parte 2, Primera impresión | por pegar | [`despues-de-inicio.md`](relevo/despues-de-inicio.md) |
 | 2 | Tarjeta de crédito como medio de pago | por pegar, después del 1 | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
 | 3 | Ahorro (ventanas 8 a 11) | por pegar, después del 1 | [`ahorro.md`](relevo/ahorro.md) |
 | 4 | Mis cuentas (13) | por pegar, después del 2 | [`mis-cuentas.md`](relevo/mis-cuentas.md) |
