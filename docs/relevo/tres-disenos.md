@@ -1,6 +1,6 @@
 # Pedido a Claude Design: tres diseños para elegir
 
-> Revisado: 2026-12-24. **Estado: por pegar, sin dibujar.** Va en una conversación nueva y en su propio lienzo, así que no espera a los demás pedidos.
+> Revisado: 2026-12-24. **Estado: pedido el 2026-12-24, falta ver lo dibujado.** Va en una conversación aparte y en su propio lienzo, así que no espera a los demás pedidos.
 > **Alcance, decidido por el usuario (2026-12-24):** una muestra, no todas las secciones. Son Inicio y Día a día, porque una alerta y la otra guarda el historial: con las dos se imagina el resto.
 > **Qué toca:** solo cómo se ve Finko ([DISENO](../DISENO.md), sección 5). Qué hace cada sección, los textos y los datos no cambian. Hasta que el usuario elija, manda lo aprobado.
 > **Si elige uno:** se escribe un ADR que cambia el [285](../DECISIONS/285-el-aspecto-del-telefono.md) y, si aplica, el [272](../DECISIONS/272-un-color-para-cada-parte.md). Los pedidos sin dibujar se hacen ya con ese estilo.

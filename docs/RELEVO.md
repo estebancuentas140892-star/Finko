@@ -51,7 +51,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 **Lienzo:** ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp). La página "Contexto" es la copia de [DISENO](DISENO.md) que lee Claude Design. **Lo tiene:** la cuenta de Esteban, desde el 2026-12-23.
 
-**Aparte, en su propio lienzo:** [tres diseños para elegir](relevo/tres-disenos.md), por pegar (cuenta de Esteban, 2026-12-24). No cambia nada aprobado hasta que el usuario elija uno.
+**Aparte, en su propio lienzo:** [tres diseños para elegir](relevo/tres-disenos.md), pedido (cuenta de Esteban, 2026-12-24). Falta el enlace del lienzo nuevo. No cambia nada aprobado hasta que el usuario elija uno.
 
 | Orden | Pedido | Estado | Texto |
 |---|---|---|---|
