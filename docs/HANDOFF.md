@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-24. Última tarea cerrada: seis errores de la revisión como tres personas (ADR 295). En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-24. Última tarea cerrada: pagar la tarjeta de crédito baja la deuda (BUG-042). En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,17 +17,20 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8436/8436 (2026-12-24) |
-| Tests E2E | 1.196 pasan, 8 fallan (2026-12-24), las mismas en `main`: `a11y-gastos` (2), `anotar` (2), `integraciones` y `monedas` (dólares), `movil-mv2` (2). `nube` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 8471/8471 (2026-12-24) |
+| Tests E2E | 1.202 pasan, 8 fallan (2026-12-24), las mismas en `main`: `a11y-gastos` (2), `anotar` (2), `integraciones` y `monedas` (dólares), `movil-mv2` (2). `nube` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
 | `onclick` / `window.X` en módulos | 0 / 0. `style=""` es 0 en HTML estático, no en el HTML que generan los módulos (29 usos) |
-| Errores abiertos | **7** (BUG-041, 042, 044, 046, 047, 051 y 052). Detalle: [`BUGS.md`](BUGS.md) |
+| Errores abiertos | **9** (BUG-041, 044, 046, 047 y 051 a 055). Detalle: [`BUGS.md`](BUGS.md) |
 
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Pagar la tarjeta de crédito baja la deuda - 2026-12-24**
+Y comprar con ella la sube, dicho o escrito (BUG-042). SW v1069.
 
 **Seis errores de la revisión - 2026-12-23**
 Lo reunido cuenta hasta que se usa, y otros cinco ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). SW v1068.
@@ -40,9 +43,6 @@ Abren con "Para qué sirve", con pasos numerados, tablas y viñetas; la regla qu
 
 **El + pregunta lo de la sección - 2026-12-23**
 Y en Inicio abre "Apunte rápido" ([ADR 293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)). SW v1067.
-
-**Tus recordatorios en el Calendario - 2026-12-23**
-Lo que no es un pago, con hora, repetición y aviso; al teléfono con el archivo de los pagos ([ADR 292](DECISIONS/292-tus-recordatorios.md)). SW v1066.
 
 ---
 

@@ -47,9 +47,9 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### BUG-042: "pagué la tarjeta de crédito" baja la deuda (cuenta de Esteban)
 - **Rama:** `claude/project-thread-8qjcbd`, PR en borrador. Sin ADR: corrige un error, no cambia una decisión.
-- **Qué hace:** separa pagar la tarjeta (un abono) de pagar algo con la tarjeta (una compra), al escribirlo y al decirlo.
-- **Toca:** `modules/dominio/documentos/` (`dictado.js`, `apartado.js`, `entender.js`) y sus pruebas.
-- **Falta:** todo. Unirlo lo decide Esteban.
+- **Listo:** pagar la tarjeta es un abono y pagar algo con ella es una compra, dicho o escrito, en los tres niveles. El abono sale de la cuenta que se dice.
+- **Encontrado y sin hacer:** BUG-053, 054 y 055 ([BUGS](BUGS.md)).
+- **Falta:** el sí de Esteban para unirlo. Al unir, tomar la versión del SW que siga y borrar este bloque.
 
 ---
 

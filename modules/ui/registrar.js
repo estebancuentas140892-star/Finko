@@ -42,7 +42,7 @@ const _TIPOS_DEUDA = new Set(['deuda-entidad', 'deuda-personal']);
  * Espejo de la condición del botón "Abonar" en la lista de Deudas.
  *
  * @param {Array} compromisos - S.compromisos
- * @returns {Array<{ id: string, label: string, monto: number }>}
+ * @returns {Array<{ id: string, label: string, monto: number, tarjeta?: boolean }>}
  */
 export function destinosAbono(compromisos) {
   return (Array.isArray(compromisos) ? compromisos : [])
@@ -51,6 +51,7 @@ export function destinosAbono(compromisos) {
       id:    c.id,
       label: c.descripcion || 'Deuda',
       monto: Number(c.saldoTotal) || 0,
+      ...(c.categoria === 'Tarjeta de crédito' ? { tarjeta: true } : {}),
     }));
 }
 

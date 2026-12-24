@@ -24,6 +24,14 @@ describe('destinosAbono', () => {
     expect(r[0]).toEqual({ id: 'd1', label: 'Tarjeta', monto: 500_000 });
   });
 
+  it('dice cuál es una tarjeta de crédito, para "pagué la tarjeta" (BUG-042)', () => {
+    const r = destinosAbono([
+      { id: 'd1', tipo: 'deuda-entidad', categoria: 'Tarjeta de crédito', descripcion: 'Nubank', saldoTotal: 500_000 },
+      { id: 'd2', tipo: 'deuda-entidad', categoria: 'Libre inversión', descripcion: 'Davivienda', saldoTotal: 200_000 },
+    ]);
+    expect(r.map(d => Boolean(d.tarjeta))).toEqual([true, false]);
+  });
+
   it('devuelve [] con entrada vacía o no-array', () => {
     expect(destinosAbono([])).toEqual([]);
     expect(destinosAbono(undefined)).toEqual([]);

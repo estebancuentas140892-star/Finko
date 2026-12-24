@@ -108,6 +108,14 @@ describe('apartadoDelDictado(): adónde va lo dicho', () => {
     expect(analizar('aboné 50 mil a la deuda')).toMatchObject({ apartado: 'abono', deudaId: null });
   });
 
+  it('pagar la tarjeta es un abono a ella; pagar con ella, una compra (BUG-042)', () => {
+    expect(analizar('pagué la tarjeta de crédito 250 mil', { tarjetas: 1 })).toMatchObject({ apartado: 'abono', deudaId: 'd2' });
+    expect(analizar('pagué el almuerzo con la tarjeta de Bancolombia 30 mil', { tarjetas: 1 })).toMatchObject({ apartado: 'gasto', deudaId: null });
+    // Sin "pagué" y contándolo en Deudas, es una deuda nueva; y cada mes, un gasto fijo.
+    expect(analizar('tarjeta de crédito 2 millones', { contexto: 'deuda' }).apartado).toBe('nueva-deuda');
+    expect(analizar('pago la tarjeta de crédito 200 mil cada mes').apartado).toBe('nuevo-fijo');
+  });
+
   it('lo que se repite es un gasto fijo nuevo, con nombre, categoría, cada cuánto y día', () => {
     const a = analizar('pago Netflix 45 mil cada mes el 15');
     expect(a.apartado).toBe('nuevo-fijo');
