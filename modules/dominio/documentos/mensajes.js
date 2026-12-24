@@ -6,10 +6,12 @@
  * mensajes de los bancos son plantillas fijas (verbo, monto con `$`, comercio
  * o destinatario, fecha). Devuelve una `Interpretacion` con la misma forma que
  * `interpretarDocumento()` (logic.js), así la hoja del lector la muestra y la
- * registra igual que un recibo. Suma dos campos propios:
+ * registra igual que un recibo. Suma tres campos propios:
  * - `sentido`: `'sale'` (una compra, un pago, una transferencia), `'entra'`
  *   (te llegó dinero) o null si el mensaje no lo dice.
  * - `aviso`: `'rechazado'` cuando el mensaje dice que el pago no se hizo.
+ * - `pagaTarjeta`: la tarjeta de crédito que se pagó, si el mensaje es de ese
+ *   pago y no de una compra con ella (BUG-055). `null` si no lo es.
  *
  * Funciones puras, sin DOM ni estado. Lo que no se reconoce queda en null:
  * nunca se completa con un supuesto. El texto del mensaje no se guarda.
@@ -173,8 +175,41 @@ function _vacio(tipo) {
     fecha: null, hora: null, vencimiento: null, establecimiento: null, marcaId: null,
     nit: null, numero: null, referencia: null, medioPago: null,
     destinatario: null, cuentaOrigen: null, cuentaDestino: null, banco: null, concepto: null,
-    moneda: null, cufe: null, sentido: null, aviso: null,
+    moneda: null, cufe: null, sentido: null, aviso: null, pagaTarjeta: null,
   };
+}
+
+/** El pago de la tarjeta misma: "pago de tu Tarjeta de Credito", "Pagaste $250.000 a NU TARJETA DE CREDITO". Lo comprado va "con" ella. */
+const _PAGO_DE_TARJETA = /\b(?:A|AL|DE|DEL)\s+((?:(?!(?:CON|EN|DESDE|POR)\b)[A-Z0-9&]+\s+){0,4})(?:TARJETAS?\s+(?:DE\s+)?CREDITO|T\.?\s?CRED(?:ITO)?|TC)\b((?:\s+(?!(?:CON|EN|DESDE|POR)\b)[A-Z]+){0,3})/;
+
+/** Lo que va antes de la tarjeta y no dice cuál es: "del mínimo de tu tarjeta". */
+const _NO_DICE_CUAL = /\b(?:A|DE|DEL|LA|LAS|EL|TU|TUS|SU|SUS|PAGO|MINIMO|MINIMA|TOTAL|CUOTA|SALDO|EXTRACTO|FACTURA|DEUDA)\b/g;
+
+/** El banco que nombra un trozo del mensaje: el de la lista o "Banco X". '' si no nombra ninguno. */
+function _bancoNombrado(trozo) {
+  const marca = resolverMarca(trozo);
+  if (marca && !marca.nombre) return marca.id;
+  return _nombreLegible(/\bBANCO (?:DE )?[A-Z]+/.exec(trozo)?.[0]);
+}
+
+/**
+ * La tarjeta de crédito que se pagó. "Pago de NETFLIX TARJETA DE CREDITO" es
+ * una compra: lo que va antes no es un banco. La que "vence" no se ha pagado.
+ * @param {string} n El mensaje, normalizado.
+ * @param {string|undefined} remitente El banco que escribe.
+ * @returns {{ banco: string, recibido: boolean }|null} `banco`: el de la
+ *   tarjeta, o '' si no se dice. `recibido`: escribe quien recibió el pago,
+ *   así que no se sabe de qué cuenta salió.
+ */
+function _tarjetaPagada(n, remitente = '') {
+  if (!/\b(?:PAGO|PAGASTE|PAGADO|ABONO|ABONASTE|TRANSFERISTE|TRANSFERENCIA)\b/.test(n) || /\b(?:COMPRA|COMPRASTE|AVANCE|VENCE)\b/.test(n)) return null;
+  const m = _PAGO_DE_TARJETA.exec(n);
+  if (!m) return null;
+  const antes = m[1].replace(_NO_DICE_CUAL, ' ').trim();
+  const banco = _bancoNombrado(antes || m[2]);
+  if (antes && !banco) return null;
+  const recibido = /\b(?:RECIBIMOS|HEMOS RECIBIDO)\b/.test(n);
+  return { banco: banco || (recibido ? remitente : ''), recibido };
 }
 
 /**
@@ -183,7 +218,7 @@ function _vacio(tipo) {
  * @param {{ texto: string, hoy?: string }} d `hoy` (`YYYY-MM-DD`) sirve para
  *   dudar de una fecha futura.
  * @returns {ReturnType<typeof _vacio>} Una `Interpretacion` (logic.js) más
- *   `sentido` y `aviso`.
+ *   `sentido`, `aviso` y `pagaTarjeta`.
  */
 export function interpretarMensaje({ texto, hoy = '' }) {
   const linea = limpiarTexto(texto).replace(/\n+/g, ' ').trim();
@@ -205,6 +240,7 @@ export function interpretarMensaje({ texto, hoy = '' }) {
   const transferencia = /\b(?:TRANSFERISTE|TRANSFERENCIA|ENVIASTE|ENVIO)\b/.test(n);
 
   const interp = _vacio('recibo');
+  interp.pagaTarjeta = total ? _tarjetaPagada(n, banco?.valor) : null;
   interp.total = total;
   interp.banco = banco;
   interp.sentido = sentido;
@@ -221,6 +257,13 @@ export function interpretarMensaje({ texto, hoy = '' }) {
   if (hora) interp.hora = _campo(hora, 'alta', hora);
 
   if (!total) interp.tipo = 'desconocido';
+  if (interp.pagaTarjeta) {
+    // No se pagó con ella: el dinero salió de una cuenta.
+    const suNombre = interp.pagaTarjeta.banco ? `Tarjeta ${interp.pagaTarjeta.banco}` : 'Tarjeta de crédito';
+    interp.establecimiento = _campo(suNombre, 'media', suNombre);
+    interp.medioPago = null;
+    return interp;
+  }
   if (sentido === 'entra') {
     interp.tipo = total ? 'comprobante' : 'desconocido';
     const de = buscar(_RX_DE);
@@ -285,8 +328,8 @@ export function categoriaDelComercio(nota, gastos = []) {
  * La cuenta de la que salió (o a la que entró) el dinero, si el mensaje la
  * deja clara: la única cuenta activa del banco que escribe ("Banco de Bogota:
  * Tu compra..." con una sola cuenta del Banco de Bogotá). Con dos cuentas del
- * mismo banco, o con tarjeta de crédito (sale del cupo, no de una cuenta),
- * null: la persona la elige en el formulario.
+ * mismo banco, con tarjeta de crédito (sale del cupo, no de una cuenta) o si
+ * escribe el banco de la tarjeta que se pagó, null: la persona la elige en el formulario.
  *
  * @param {ReturnType<typeof interpretarMensaje>|null} interp
  * @param {Array<{ id: string, banco?: string, activa?: boolean }>} cuentas
@@ -294,7 +337,7 @@ export function categoriaDelComercio(nota, gastos = []) {
  */
 export function cuentaDelMensaje(interp, cuentas = []) {
   const banco = interp?.banco?.valor;
-  if (!banco || interp.medioPago?.valor === 'tarjeta-credito') return null;
+  if (!banco || interp.medioPago?.valor === 'tarjeta-credito' || interp.pagaTarjeta?.recibido) return null;
   const delBanco = (Array.isArray(cuentas) ? cuentas : []).filter(c => c?.activa !== false && c.banco === banco);
   return delBanco.length === 1 ? delBanco[0].id : null;
 }

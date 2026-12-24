@@ -756,11 +756,18 @@ async function _pegar() {
 /** ¿Lo que se lee aquí es la factura o el mensaje de un pago fijo? */
 const _dePago = () => _e.tipo === 'pago-fijo' || (!_e.tipo && _e.lugar === 'fijos');
 
-/** En Deudas, un comprobante o un mensaje de lo que se pagó es un abono, si hay a qué deuda sumarlo. */
-function _abonoDeLoLeido({ nombre, monto, fecha, cuentaId }) {
-  if (_e.tipo || _e.lugar !== 'deudas') return null;
+/**
+ * En Deudas, un comprobante o un mensaje de lo que se pagó es un abono, si hay
+ * a qué deuda sumarlo. El mensaje de que se pagó la tarjeta lo es en cualquier
+ * parte, si esa tarjeta está en Finko (BUG-055).
+ * @param {object} leido
+ * @param {{ banco: string }|null} [tarjeta] La tarjeta que el mensaje dice que se pagó.
+ */
+function _abonoDeLoLeido({ nombre, monto, fecha, cuentaId }, tarjeta = null) {
+  const pago = tarjeta && _entender(`Pagué la tarjeta ${tarjeta.banco}`).lista[0];
+  if (_e.tipo || _e.elegido?.tipo === 'pago-fijo' || (_e.lugar !== 'deudas' && pago?.tipo !== 'abono')) return null;
   const deudas = destinosAbono(S.compromisos);
-  const suya = _e.elegido?.id ?? _entender(`Aboné ${nombre}`).lista[0]?.deudaId ?? (deudas.length === 1 ? deudas[0].id : null);
+  const suya = _e.elegido?.id ?? (pago ? pago.deudaId : _entender(`Aboné ${nombre}`).lista[0]?.deudaId ?? (deudas.length === 1 ? deudas[0].id : null));
   return deudas.length ? { tipo: 'abono', monto, fecha, cuentaId, deudaId: suya, nombre: deudas.find(x => x.id === suya)?.label ?? '' } : null;
 }
 
@@ -785,15 +792,20 @@ async function _leerMensaje(texto) {
     const categoria = propuesta?.categoria ?? null;
     const nombre = p.nota || propuesta?.compra?.negocio || '';
     const pago = propuesta || enOtra ? _pagoDeLoLeido({ empresa: empresaDicha(limpio, { documento: true }), nombre, monto: p.monto, dePago }) : null;
+    // Lo comprado con la tarjeta de crédito no sale de una cuenta (BUG-056).
+    const deCredito = !pago && interpretacion.medioPago?.valor === 'tarjeta-credito';
+    const suTarjeta = deCredito ? _entender(`Compra con la tarjeta de crédito ${interpretacion.banco?.valor ?? ''}`).lista[0]?.cuentaId : null;
     _e.base = {
       ...pago, marca: pago?.marca ?? null,
       tipo: pago ? 'pago-fijo' : propuesta || enOtra ? 'gasto' : 'ingreso', monto: p.monto,
       ...(enOtra ? { moneda: interpretacion.moneda, montoOriginal: monedaDicha(limpio)?.valor ?? interpretacion.total.valor } : {}), nombre, fecha: p.fecha ?? hoy(), categoria,
       ...datos.detalleDe(p.nota, categoria),
-      cuentaId: p.cuentaId ?? cuentaDicha(limpio, _cuentas()) ?? (pago ? null : datos.cuentaDeSiempre(_cuentas(), S.gastos, categoria)),
+      ...(datos.esTarjeta(suTarjeta) ? { cuotas: 1 } : {}),
+      cuentaId: deCredito ? (datos.esTarjeta(suTarjeta) ? suTarjeta : null) : p.cuentaId ?? cuentaDicha(limpio, _cuentas()) ?? (pago ? null : datos.cuentaDeSiempre(_cuentas(), S.gastos, categoria)),
       bancoNuevo: p.cuentaId ? null : bancoSinCuenta(_e.mensaje.de ? `con ${_e.mensaje.de}` : limpio, _cuentas()),
     };
-    if (propuesta) _e.base = _abonoDeLoLeido({ ..._e.base, cuentaId: p.cuentaId ?? cuentaDicha(limpio, _cuentas()) }) ?? _e.base;
+    const deTarjeta = interpretacion.pagaTarjeta;
+    if (propuesta) _e.base = _abonoDeLoLeido({ ..._e.base, cuentaId: p.cuentaId ?? (deTarjeta ? null : cuentaDicha(limpio, _cuentas())) }, deTarjeta) ?? _e.base;
   }
   _pintar({ decir: 'ya', arriba: true });
 }

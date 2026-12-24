@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-24. Última tarea cerrada: NIV.3a, el total de cada fin de mes. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-24. Última tarea cerrada: la tarjeta de crédito, cada cosa donde va (BUG-053 a 056). En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,17 +17,20 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8523/8523 (2026-12-24) |
-| Tests E2E | 1.226/1.226 (2026-12-24, SW v1073). `nube`, `primer-uso`, `apunte` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 8562/8562 (2026-12-24) |
+| Tests E2E | 1.236/1.236 (2026-12-24, SW v1074). `nube`, `primer-uso`, `apunte` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
 | `onclick` / `window.X` en módulos | 0 / 0. `style=""` es 0 en HTML estático, no en el HTML que generan los módulos (29 usos) |
-| Errores abiertos | **9** (BUG-041, 044, 046, 047 y 051 a 055). Detalle: [`BUGS.md`](BUGS.md) |
+| Errores abiertos | **8** (BUG-041, 044, 046, 047, 051, 052, 057 y 058). Detalle: [`BUGS.md`](BUGS.md) |
 
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Deber, pagar y comprar con la tarjeta - 2026-12-24**
+Lo dicho y el mensaje del banco van donde es (BUG-053 a 056). SW v1074.
 
 **El total de cada fin de mes - 2026-12-24**
 Se guarda sin mostrarse, para la gráfica de Avanzado ([ADR 299](DECISIONS/299-el-total-de-cada-fin-de-mes.md)). SW v1073.
@@ -40,9 +43,6 @@ Y comprar con ella la sube, dicho o escrito (BUG-042). SW v1071.
 
 **Cuánto puede subir el arriendo - 2026-12-24**
 En "Por resolver" y la ficha del fijo, con el IPC del año a mano ([ADR 297](DECISIONS/297-el-tope-del-arriendo-con-el-ipc.md)). SW v1070.
-
-**Volver a aceptar la Política de privacidad - 2026-12-24**
-Paquete legal en Borrador v0.2: el aviso dice qué cambió; no se le pide al teléfono de un niño (LEG.3). SW v1069.
 
 ---
 
