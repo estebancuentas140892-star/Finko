@@ -1,6 +1,6 @@
 # Ficha de contexto: Niveles de experiencia
 
-> Revisado: 2026-12-23 (cómo se prueba un cambio en los tres niveles).
+> Revisado: 2026-12-23 (NIV.2e: pagar en otra moneda, desde Intermedio).
 
 > Cómo Finko se adapta a cuánto sabe la persona de finanzas: Principiante, Intermedio y Avanzado sobre los mismos datos. Iniciativa NIV, [ADR 230](../DECISIONS/230-niveles-de-experiencia.md). Reglas de uso y plantilla en [`README.md`](README.md).
 >
@@ -31,8 +31,8 @@ Regla del usuario (2026-12-23, [`CLAUDE.md`](../../CLAUDE.md) sección 2). Aplic
 ## Niveles de experiencia (NIV, [ADR 230](../DECISIONS/230-niveles-de-experiencia.md))
 
 - **Objetivo**          : que cada persona vea Finko con la profundidad que le sirve, sin tres apps, sin datos distintos y sin bloquear funciones. El nivel decide qué se muestra primero, nunca qué se guarda.
-- **Estado actual**     : en evolución (tarjeta NIV). **NIV.1 cerrada (2026-12-17)**: el dato y la tabla, elegir al empezar y en Ajustes, Novedades para quien ya usaba Finko y Análisis en Principiante ("tu mes en tres respuestas"; desde el ADR 266, "Así va tu mes": te entró, salió, te queda y "Fíjate en esto" con `consejosDelMes()`). Avanzado ve por ahora lo mismo que Intermedio y Ajustes lo dice. **NIV.2a (2026-12-20)**: Principiante no ve Inversión en la navegación salvo que ya tenga una (D12). **NIV.2b (2026-12-20)**: Principiante sin estrategia de deudas y en pesos (D13); Avanzado sin consejos (D14). **NIV.2c (2026-12-21)**: Principiante con "puedes gastar" en Inicio y qué deuda atender primero (D15); Avanzado sin Gastos fantasma, sin "Finko revisó tus deudas" y sin el aviso de suscripciones (D16).
-- **Verificado contra** : ADR 266 (2026-12-21, SW v1032, `analisis/logic.js`, `analisis/esencial.js`). Antes: NIV.2c (2026-12-21, SW v1022).
+- **Estado actual**     : en evolución (tarjeta NIV). **NIV.1 cerrada (2026-12-17)**: el dato y la tabla, elegir al empezar y en Ajustes, Novedades para quien ya usaba Finko y Análisis en Principiante ("tu mes en tres respuestas"; desde el ADR 266, "Así va tu mes": te entró, salió, te queda y "Fíjate en esto" con `consejosDelMes()`). Avanzado ve por ahora lo mismo que Intermedio y Ajustes lo dice. **NIV.2a (2026-12-20)**: Principiante no ve Inversión en la navegación salvo que ya tenga una (D12). **NIV.2b (2026-12-20)**: Principiante sin estrategia de deudas y en pesos (D13); Avanzado sin consejos (D14). **NIV.2c (2026-12-21)**: Principiante con "puedes gastar" en Inicio y qué deuda atender primero (D15); Avanzado sin Gastos fantasma, sin "Finko revisó tus deudas" y sin el aviso de suscripciones (D16). **NIV.2e (2026-12-23)**: pagar en otra moneda se ofrece desde Intermedio; en Principiante, solo a quien ya la usa (D17).
+- **Verificado contra** : NIV.2e (2026-12-23, SW v1072, `infra/nivel.js` y lo de otra moneda). Antes: ADR 266 (2026-12-21, SW v1032).
 
 **Dónde vive**
 
@@ -47,6 +47,7 @@ Regla del usuario (2026-12-23, [`CLAUDE.md`](../../CLAUDE.md) sección 2). Aplic
 | Lo que la navegación ofrece según el nivel (D12) | `modules/infra/nivel.js` / `modules/ui/piezas.js` | `seMuestra()`, `seOfreceLugar()`, `_CON_DATOS`, `_PIEZA_DE_LUGAR`; `sincronizarPiezas()` pone `hidden` en cada `[data-pieza]` | marcados: el enlace del sidebar (`index.html`) y la pestaña de Ahorro (`bloque-ahorro.js`); además filtran la hoja de ayuda de Ahorro (`orientacion.js`) y los accesos del asistente de distribución |
 | Lo que ve cada nivel dentro de las secciones (D13, D14) | varios | `ve('deudas-estrategia')` en `compromisos/views/estrategia.js` y el acceso de `tesoreria/views/distribucion.js`; `ve('porcentajes')` en `gastos/view.js` (leyenda y comparativo) y `compromisos/views/lista.js` (`_barraDeuda`); `ve('consejos')` en `presupuesto/view.js`, `ahorro/view.js` (`_renderNudgeTasa`), `gastos/index.js` (aviso del avance), `infra/avisos.js` (`_AVISOS_DE_CONSEJO` en `avisosDeHoy`) y la nota de la tarjeta de reparto | un consejo nuevo pregunta `ve('consejos')`; un hecho, no |
 | Lo que Principiante recibe de más y Avanzado de menos (D15, D16) | varios | `ve('puedes-gastar')` en `infra/render.js` (`_pintarLibre()`, `#saldo-libre` de `index.html`) con `cuantoPuedesGastar()` de `infra/estado-obligacion.js`; `ve('deuda-primero')` en `htmlDeudaPrimero()` (`compromisos/views/estrategia.js`, la llama `lista.js`) con `deudaPrimero()` de `logic/motor-deudas.js`; `ve('consejos')` en `_renderInsightHormigas()` (`gastos/view.js`), `htmlEntradaPlanSalida()` y `suscripciones-varias` en `_AVISOS_DE_CONSEJO` | CSS `.hero-inicio__libre*` (`domain.css`, `identidad.css`, `responsive.css`) y `.sugerencia.deuda-primero` (`identidad.css`) |
+| Ofrecer otra moneda (D17) | varios | `seMuestra('otra-moneda')` en `_filas()` y "¿Qué es?" de `ui/mano.js`, `pantallaDelNuevo()` de `ui/anotar-fijo.js`, `corregir` de `ui/recibo-fijo.js` y `renderFormGastoFijo()` | lo que ya viene en otra moneda (`m.moneda`, `a.enMoneda`) se muestra siempre, para poder corregirlo |
 
 **Recursos**: `S.config.nivel`; evento `nivel:cambio` (`{ nivel }`); íconos `i-ahorro`, `i-presupuesto`, `i-bar-chart`; Tino `explica`; tokens `--fk-cat-*-barra` para las barras de categoría (por la propiedad `--tramo`).
 
@@ -60,12 +61,13 @@ Regla del usuario (2026-12-23, [`CLAUDE.md`](../../CLAUDE.md) sección 2). Aplic
 - "Puedes gastar" depende de que los fijos y las deudas estén anotados: sin ellos, es el saldo entero. Usa el motor de "Pagar los N" con el último día del mes como "hoy"; si ese motor cambia, la cifra cambia con él.
 - "¿Cuánto te entró?" suma `S.ingresosPuntuales`: un ingreso fijo cuenta cuando queda registrado como recibido, no cuando se espera.
 
-**Cambios pendientes**: ninguno conocido fuera de la tarjeta NIV (NIV.2d a NIV.5).
+**Cambios pendientes**: ninguno conocido fuera de la tarjeta NIV (NIV.2d y NIV.3 a NIV.5).
 
 **Cambios realizados**: 2026-12-17 NIV.1: la base, elegir el nivel y Análisis en Principiante (detalle en CHANGELOG). 2026-12-21 ADR 266: Análisis sencillo con consejos.
 2026-12-20 NIV.2a: Inversión fuera de la navegación de Principiante.
 2026-12-20 NIV.2b: Principiante sin estrategia de deudas y en pesos; Avanzado sin consejos.
 2026-12-20 NIV.2a fix: sin hueco en las pestañas de Ahorro.
 2026-12-21 NIV.2c: Principiante con "puedes gastar" y qué deuda primero; Avanzado con menos avisos.
+2026-12-23 NIV.2e: pagar en otra moneda, desde Intermedio.
 
 **Observaciones**: el ADR 230 acota el ADR 003 en Avanzado (desde NIV.3) y reabre la nota 1 del D3 del ADR 024 (el ingreso como flujo en Análisis; en NIV.1, solo en Principiante). Respeta el ADR 087: el panel de Avanzado irá en Análisis con un enlace desde Inicio.

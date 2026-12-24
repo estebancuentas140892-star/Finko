@@ -11,7 +11,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { S, EventBus, createInitialState } from '../../modules/core/state.js';
 import {
   NIVELES, NIVEL_POR_DEFECTO, NIVEL_AL_EMPEZAR,
-  esNivel, nivelActual, datosNivel, ve, elegirNivel,
+  esNivel, nivelActual, datosNivel, ve, seMuestra, elegirNivel,
 } from '../../modules/infra/nivel.js';
 import { tuMesEnTresRespuestas, consejosDelMes } from '../../modules/dominio/analisis/logic.js';
 import {
@@ -20,6 +20,8 @@ import {
 } from '../../modules/dominio/analisis/esencial.js';
 import { renderAnalisis } from '../../modules/dominio/analisis/view.js';
 import { renderPanelConfig, alternarFila } from '../../modules/dominio/config/view.js';
+import { renderFormGastoFijo } from '../../modules/dominio/compromisos/view.js';
+import { htmlTodas } from '../../modules/ui/mano-vista.js';
 import { f } from '../../modules/infra/utils.js';
 
 const HOY = '2026-12-17';
@@ -79,6 +81,36 @@ describe('infra/nivel.js: el dato y la tabla (ADR 230 D1 a D3, D5)', () => {
     // Sin nivel explícito, el de la persona.
     S.config.nivel = 'principiante';
     expect(ve('analisis-esencial')).toBe(true);
+  });
+});
+
+describe('pagar en otra moneda se ofrece desde Intermedio (D17)', () => {
+  const con = (nivel, x = {}) => ({ ...createInitialState(), config: { nivel }, ...x });
+
+  it('Intermedio y Avanzado siempre; Principiante, solo si ya la usa', () => {
+    expect(['principiante', 'intermedio', 'avanzado'].map(n => seMuestra('otra-moneda', con(n)))).toEqual([false, true, true]);
+    expect(seMuestra('otra-moneda', con('principiante', { gastos: [{ ...g('a', HOY, 35_000), moneda: 'USD', montoOriginal: 10 }] }))).toBe(true);
+    expect(seMuestra('otra-moneda', con('principiante', { compromisos: [{ id: 'n', tipo: 'fijo', monto: 35_000, moneda: 'EUR', montoOriginal: 8 }] }))).toBe(true);
+  });
+
+  it('lo que está en pesos no cuenta como otra moneda', () => {
+    expect(seMuestra('otra-moneda', con('principiante', {
+      gastos: [g('a', HOY, 35_000), { ...g('b', HOY, 1_000), moneda: 'COP' }], compromisos: [{ id: 'n', tipo: 'fijo', monto: 35_000, moneda: null }],
+    }))).toBe(false);
+  });
+
+  it('el formulario de un pago fijo la ofrece o no según el nivel', () => {
+    Object.assign(S, con('principiante'));
+    expect(renderFormGastoFijo()).not.toContain('data-moneda="otra"');
+    S.config = { nivel: 'intermedio' };
+    expect(renderFormGastoFijo()).toContain('data-moneda="otra"');
+  });
+
+  it('"¿Qué es?" no promete otra moneda a quien no la ve', () => {
+    const todas = otraMoneda => htmlTodas({ elegido: '', ofrece: () => true, delApunte: true, otraMoneda });
+    expect(todas(false)).toContain('Con factura o cuotas');
+    expect(todas(false)).not.toContain('moneda');
+    expect(todas(true)).toContain('Con factura, cuotas u otra moneda');
   });
 });
 

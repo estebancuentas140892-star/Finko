@@ -146,7 +146,9 @@ export const GRUPOS = Object.freeze([
 ]);
 
 /** Desde "Apunte rápido", lo de ahí está de último: con más datos. */
-export const CON_MAS_DATOS = Object.freeze({ gasto: 'Con factura, cuotas u otra moneda', ingreso: 'Si llega cada mes', transferir: 'Con lo que cobró el banco' });
+export const CON_MAS_DATOS = Object.freeze({ gasto: 'Con factura o cuotas', ingreso: 'Si llega cada mes', transferir: 'Con lo que cobró el banco' });
+/** Lo mismo, para quien paga en otra moneda (ADR 230 D17). */
+export const CON_OTRA_MONEDA = Object.freeze({ ...CON_MAS_DATOS, gasto: 'Con factura, cuotas u otra moneda' });
 export const GRUPOS_DEL_APUNTE = Object.freeze([...GRUPOS.slice(1), ['Con más datos', GRUPOS[0][1]]]);
 
 /** Cómo se llama en una ficha, donde cabe más que en el título. */

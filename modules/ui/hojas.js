@@ -189,9 +189,12 @@ export async function pedirCierre(overlay) {
 
 // ── Deslizar hacia abajo ───────────────────────────────────────
 
-/** ¿La hoja está pegada al borde de abajo? Las centradas no se arrastran. */
+/**
+ * ¿La hoja está pegada al borde de abajo? Las centradas no se arrastran.
+ * Chrome 159 lee `flex-end` como `flow-end`: valen los dos nombres.
+ */
 function _pegadaAbajo(overlay) {
-  return getComputedStyle(overlay).alignItems === 'flex-end';
+  return ['flex-end', 'flow-end'].includes(getComputedStyle(overlay).alignItems);
 }
 
 /** ¿Algo entre el dedo y la hoja está desplazado hacia abajo? Ahí el gesto es leer. */

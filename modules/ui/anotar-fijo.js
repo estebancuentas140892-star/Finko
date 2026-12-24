@@ -14,6 +14,7 @@ import { icon } from '../infra/icons.js';
 import { logoEnElNombre, marcaDePago } from '../infra/fila-pago.js';
 import { marcaPorId } from '../infra/marcas.js';
 import { esFijoEnOtraMoneda, textoEnMoneda } from '../infra/monedas.js';
+import { seMuestra } from '../infra/nivel.js';
 import { esc, f } from '../infra/utils.js';
 import { cambiarFijo, crearFijo, cuentaDelFijo, elQueCubre, fijoPorId, fondoDelPago, pagarFijo } from '../dominio/compromisos/acciones-fijo.js';
 import { conArticulo, cuandoSePaga, diaDelMes, fechaLarga, mayuscula, mesDe, nombreDelFijo } from '../dominio/compromisos/fijos-textos.js';
@@ -365,7 +366,7 @@ export function pantallaDelNuevo(a, d) {
     <div class="ano-fichas">
       ${d.cuentas.length ? htmlFicha('cuenta', contenido) : ''}
       ${htmlFicha('cuando', `${icon('agenda')}<span>${esc(cuandoSePaga(_comoFijo(a), _primero(a, d.hoyISO)))}</span>`)}
-      ${compra ? htmlFicha('cuotas', `<span>${a.cuotas} cuotas</span>`) : a.enMoneda || !_EN_PESOS.includes(a.categoria) ? htmlFichaDeLaMoneda(a.enMoneda?.moneda) : ''}
+      ${compra ? htmlFicha('cuotas', `<span>${a.cuotas} cuotas</span>`) : a.enMoneda || (seMuestra('otra-moneda') && !_EN_PESOS.includes(a.categoria)) ? htmlFichaDeLaMoneda(a.enMoneda?.moneda) : ''}
       ${a.enMoneda && a.yaPago && a.monto > 0 ? htmlFichaDelCobro(a.enMoneda) : ''}
     </div>
   </section>

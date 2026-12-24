@@ -26,7 +26,7 @@
 | Nombres cortos | `modules/infra/marcas.js` | `nombreDelServicio()` y `servicioPorNombre()`. Un nombre corto nuevo va en `MARCAS`: `aliases`, o `aSolas` si también es otra cosa ([ADR 291](../DECISIONS/291-el-servicio-por-su-nombre-corto.md)) |
 | Pagos fijos | `modules/ui/anotar-fijo.js`, `documentos/pago-dicho.js` | pagar uno que existe o crear uno ([`fijos-telefono.md`](fijos-telefono.md)) |
 | ¿Lo pagas cada mes? | `modules/infra/suele-ser-fijo.js` | puro: qué nombres suenan a fijo. La respuesta vive en `_e.cadaMes` y `_e.antes` guarda cómo volver |
-| En otra moneda | `modules/infra/cobro-textos.js`, `modules/ui/en-moneda.js` | [ADR 280](../DECISIONS/280-lo-que-cobran-en-dolares.md): el estimado y cómo se dice; "¿Cuánto te cobraron?" y "¿En qué moneda?", también en los recibos |
+| En otra moneda | `modules/infra/cobro-textos.js`, `modules/ui/en-moneda.js` | [ADR 280](../DECISIONS/280-lo-que-cobran-en-dolares.md): el estimado y cómo se dice; "¿Cuánto te cobraron?" y "¿En qué moneda?", también en los recibos. En Principiante se ofrece solo a quien ya la usa ([ADR 230](../DECISIONS/230-niveles-de-experiencia.md) D17) |
 | Colilla | `modules/dominio/documentos/colilla.js` | puro: neto, ganado, descuentos y fecha |
 | Oír | `modules/ui/voz.js` | la comparte la hoja de dictar |
 | Llenar un formulario | `modules/ui/formulario-sabido.js` | `ponerSabido(form, valores)` antes de abrirlo |
