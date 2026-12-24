@@ -4,7 +4,7 @@
 > Finko se trabaja desde dos cuentas de Claude, la de Esteban y la de Linay. Ninguna ve los chats de la otra: **lo que no queda acá, la otra no lo sabe.**
 > Cómo trabajamos está en [METODO](METODO.md); cómo se diseña, en [DISENO](DISENO.md).
 > NO contiene: tareas sin empezar ([BOARD](BOARD.md)), tareas cerradas ([CHANGELOG](CHANGELOG.md)) ni el porqué de una decisión ([DECISIONS](DECISIONS/README.md)). Techo: 9 KB.
-> Revisado: 2026-12-23.
+> Revisado: 2026-12-24.
 
 ---
 
@@ -51,6 +51,8 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 **Lienzo:** ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp). La página "Contexto" es la copia de [DISENO](DISENO.md) que lee Claude Design. **Lo tiene:** la cuenta de Esteban, desde el 2026-12-23.
 
+**Aparte, en su propio lienzo:** [tres diseños para elegir](relevo/tres-disenos.md), por pegar (cuenta de Esteban, 2026-12-24). No cambia nada aprobado hasta que el usuario elija uno.
+
 | Orden | Pedido | Estado | Texto |
 |---|---|---|---|
 | 1 | Tarjeta de crédito como medio de pago | por pegar, sin dibujar | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
@@ -64,6 +66,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 - **2026-12-23, Finko se comporta como la entidad real.** La tarjeta de crédito es un medio de pago: la deuda aparece sola al usarla y baja al pagarla. No se agrega a mano desde Deudas.
 - **2026-12-23, de la revisión como tres personas, primero los errores pequeños** ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). Lo demás (contar hasta el próximo sueldo, Metas y Reservas como el Fondo) se decide después.
 - **2026-12-23, antes de hacer un cambio pedido:** decir qué otra parte de la app toca y, si hay una idea mejor, proponerla. No se aplica tal cual sin pensarlo.
+- **2026-12-24, busca el mejor aspecto para Finko.** Quiere comparar tres diseños totalmente diferentes, sin que la app pierda velocidad. Solo una muestra (Inicio y Día a día), no todas las secciones. No le importa que lo ya dibujado se dibuje otra vez.
 - **2026-12-23, qué espera el usuario de cada nivel.** Principiante: guía, consejos y pistas. Intermedio: cosas como los pagos en dólares. Avanzado: estadísticas, análisis e inversión. **La app de hoy se aparta en dos puntos, y no se cambia hasta que el usuario decida:**
   1. Pagar en otra moneda sale en los tres niveles, también en Principiante.
   2. Inversión y el análisis completo salen desde Intermedio, y Avanzado todavía no tiene análisis propios (NIV.3 y NIV.4, [ADR 230](DECISIONS/230-niveles-de-experiencia.md)).
