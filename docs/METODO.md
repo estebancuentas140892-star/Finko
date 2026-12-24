@@ -1,7 +1,7 @@
 # Cómo trabajamos - Finko
 
 > Este archivo responde **una sola pregunta: cómo se lleva un pedido desde el chat hasta la app.** Es igual para las dos cuentas.
-> NO contiene: qué se busca y qué ya se decidió ([OBJETIVO](OBJETIVO.md)), qué se está haciendo ahora ([RELEVO](RELEVO.md)), cómo se ve la app ([DISENO](DISENO.md)), las reglas del código ([CLAUDE.md](../CLAUDE.md)) ni los comandos ([README](../README.md)). Techo: 8 KB.
+> NO contiene: qué se busca y qué ya se decidió ([OBJETIVO](OBJETIVO.md)), qué se está haciendo ahora ([RELEVO](RELEVO.md)), cómo se ve la app ([DISENO](DISENO.md)), las reglas del código ([CLAUDE.md](../CLAUDE.md)) ni los comandos ([README](../README.md)). Techo: 9 KB.
 > Revisado: 2026-12-24.
 
 ---
@@ -25,6 +25,7 @@
 2. Leer [OBJETIVO](OBJETIVO.md) y esta página. Si la tarea cambia lo que se ve, también [DISENO](DISENO.md) y las [capturas](capturas/README.md).
 3. Leer la ficha de la sección en [`contexto/`](contexto/README.md).
 4. **No pedirle al usuario que repita nada:** ni qué es Finko, ni cómo trabajamos, ni en qué quedó algo. Si no está escrito, se busca en los PR y en el historial. Si de verdad falta, se pregunta una vez y se escribe donde dice la sección 6.
+5. **Si dice "sigamos",** este es el orden: lo que quedó a medias ([RELEVO](RELEVO.md), sección 2), el siguiente pedido de Claude Design (sección 3) y la tarjeta más alta de [BOARD](BOARD.md) que no dependa de nada.
 
 ---
 
@@ -120,8 +121,8 @@ Una sesión se puede quedar sin uso a mitad de una tarea. **Lo que no está en G
    ```bash
    FK_AVANCE=1 git commit -m "wip(sección): qué ya funciona" && git push
    ```
-   Se guarda sin esperar las pruebas del navegador. No sirve en `main`, y el commit que cierra la tarea las pide igual.
-2. En el mismo momento, el bloque del [RELEVO](RELEVO.md) dice **el siguiente paso exacto**, con archivo y función.
+   Se guarda sin esperar las pruebas del navegador (las rápidas de lo que se tocó, sí). No sirve en `main`, y el commit que cierra la tarea las pide todas. En una copia nueva, antes: `pnpm run hooks:on`.
+2. En el mismo momento, el bloque del [RELEVO](RELEVO.md) dice **el siguiente paso exacto**, con archivo y función, y la fecha con la hora.
 
 **Para seguir lo que dejó la otra cuenta**
 
@@ -131,4 +132,4 @@ Una sesión se puede quedar sin uso a mitad de una tarea. **Lo que no está en G
    git fetch origin <su-rama> && git merge --no-edit FETCH_HEAD
    ```
 3. Abrir un PR en borrador que diga "Continúa el #N" y poner la rama nueva en el bloque. El PR anterior lo cierra el usuario, o Claude si él lo pide.
-4. Si la otra cuenta sigue trabajando en eso, no se toma: se le dice al usuario.
+4. **¿Ya paró?** Se toma si el usuario lo pide o dice que esa cuenta se quedó sin uso. Si solo parece quieta, se le pregunta a él. Lo que no alcanzó a subir se perdió: se sigue desde lo último de su rama.

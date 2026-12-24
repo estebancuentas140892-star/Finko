@@ -40,7 +40,7 @@ Una pantalla o una función está lista cuando cumple esto:
 
 **La regla de todas** ([DISENO](DISENO.md), sección 4): Inicio alerta, la sección guarda su historial y ahí se paga o se corrige, y el + anota lo nuevo.
 
-*En cursiva, lo que propone Claude y el usuario no ha confirmado.* Lo demás lo dijo él.
+*En cursiva, lo que propone Claude y el usuario no ha confirmado.* Lo demás lo dijo él. No se le pregunta aparte: el pedido de cada sección lleva su línea, y al aprobar ese diseño queda confirmada y sin cursiva.
 
 | Lugar | Qué responde | Qué va | Qué no va |
 |---|---|---|---|
@@ -62,6 +62,9 @@ Una pantalla o una función está lista cuando cumple esto:
 | **Mis cuentas** | *¿Cuánto tengo y dónde está?* | Bancos, billeteras, efectivo, tarjetas e ingresos; transferir y retirar | *Sumar lo propio con lo prestado* |
 | **Me deben** | ¿Quién me debe, cuánto y desde cuándo? | Lo que prestó, y marcar lo que le pagan | Lo que él debe: va en Deudas |
 | **Ajustes** | *¿Cómo quiero mi Finko?* | Nombre, nivel, valores al día, su información y la app | *Nada del día a día* |
+
+- **¿Reserva o meta?** Reserva es una compra que llega sola y se olvida; *meta, algo que la persona quiere lograr.*
+- En el código y en algunas fichas, Reservas se llama `apartados`, y Límites, `presupuesto`.
 
 ---
 
@@ -88,7 +91,7 @@ No se vuelve a proponer. Si parece buena idea otra vez, se dice y decide él.
 ## 5. Qué está aprobado y qué falta
 
 - **Con el aspecto aprobado:** Inicio, Primer uso, Más, Buscar, el + y Gastos (sus cuatro apartados). Así se ven: [`capturas/`](capturas/README.md).
-- **Sin diseño nuevo:** Ahorro, Mis cuentas, Movimientos, Me deben, Calendario, Análisis y Ajustes. Funcionan, pero **no se copia su aspecto**.
+- **Sin diseño nuevo:** Ahorro, Mis cuentas, Movimientos, Me deben, Calendario, Análisis y Ajustes. Funcionan con un diseño anterior, así que **no se copia su aspecto**, aunque el tablero diga que su lienzo quedó aplicado.
 - **Qué sigue y en qué orden:** [RELEVO](RELEVO.md), sección 3. Un estilo que se esté eligiendo no rige hasta que el usuario lo apruebe.
 
 ---

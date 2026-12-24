@@ -10,7 +10,7 @@
 
 PWA offline-first de gestión financiera personal para Colombia. Sin servidor, sin cuenta, sin sync: todo vive en `localStorage` (clave `fk_v1`), salvo los documentos que guarda el lector de recibos, en IndexedDB `fk_adjuntos` ([ADR 228](docs/DECISIONS/228-lector-de-documentos-en-el-telefono.md) D10). La cuenta opcional con nube en Supabase llega con la iniciativa NUBE ([ADR 096](docs/DECISIONS/096-finko-en-la-nube-con-supabase.md)). Vanilla JS con ES6 modules, **sin framework, sin build step, sin TypeScript**. Pensada para personas con poco conocimiento financiero, con normativa colombiana (SMMLV, UVT, GMF).
 
-Versión `v1.0.0`, estable y en producción. La fase actual es post-v1.0: mantenimiento y mejoras por sección, con un backlog que incluye dos decisiones de fondo aún abiertas (sincronización multidispositivo y tarjeta de crédito).
+Versión `v1.0.0`, estable y en producción. La fase actual es post-v1.0: mantenimiento y rediseño por sección.
 
 ---
 
@@ -51,7 +51,7 @@ Reglas del usuario. Aplican siempre, sin pedirlas en cada sesión.
 
 **Todo se entrega completo y un paso a la vez,** revisado contra [`OBJETIVO.md`](docs/OBJETIVO.md). Solo se pregunta lo que solo el usuario puede decidir ([`METODO.md`](docs/METODO.md), sección 5).
 
-**Una tarea a la vez.** No saltar al paso siguiente sin que la tarea activa esté verificada en la app y commiteada. La tarjeta "En proceso" no se abandona por ideas nuevas.
+**Una tarea a la vez.** No saltar al paso siguiente sin que la tarea activa esté verificada en la app y commiteada. El frente abierto en el relevo no se abandona por ideas nuevas.
 
 **Toda idea nueva pasa por triaje antes de implementarse:** ¿ya existe?, ¿modifica algo aprobado?, ¿se integra a una iniciativa?, ¿depende de algo?, ¿se difiere? Tres reglas siempre activas: **continuidad** (no cambiar de frente a mitad de tarea), **fuente única** (una funcionalidad, una sola entrada canónica en el tablero) y **nunca revertir un ADR en silencio** (se dice y se decide con el usuario). El procedimiento completo: skill `triaje-tarea`.
 
@@ -125,7 +125,7 @@ Tocar cualquiera de estas reglas requiere un ADR en `docs/DECISIONS/` y discusi�
 - **Commits:** `tipo(área): descripción`. Tipos: `feat`, `fix`, `refactor`, `test`, `docs`, `chore`, `style`, `perf`, `a11y`. Cuerpo en ASCII sin acentos.
 - **Commit y push autónomos:** no se pide permiso, pero solo con las compuertas en verde. Un avance a medias va como `wip` (`METODO.md`, sección 8).
 - **Naming:** dominios en español (`ingresos`, `compromisos`); infra y ui en inglés (`state`, `actions`).
-- **Tests verdes obligatorios** antes de cada commit.
+- **Tests verdes obligatorios** antes de cada commit; en un `wip`, los de lo que se tocó.
 - **CSS:** solo `var(--fk-*)`, nunca hardcodear colores ni tamaños.
 
 ---

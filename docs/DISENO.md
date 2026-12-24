@@ -23,7 +23,7 @@
 3. Antes de cada pedido se compara "Contexto" con este archivo. Lo que difiera va en el pedido.
 4. Si se contradicen y no está claro cuál vale, decide el usuario. Nunca se elige en silencio.
 
-El lienzo vigente es ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp). Si una tarjeta cita otro (como GAS.15), se confirma con el usuario antes de empezarla.
+El lienzo vigente es ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp). Si una tarjeta cita otro, se confirma con el usuario antes de empezarla.
 
 **Así se ve hoy lo aprobado:** [`capturas/`](capturas/README.md). Se miran antes de dibujar o programar una pantalla, y lo nuevo usa las mismas piezas. **Ninguna sesión inventa su propio estilo:** si algo no tiene diseño, se pide uno (sección 7).
 
@@ -62,7 +62,7 @@ Regla del usuario (2026-12-24, [ADR 298](DECISIONS/298-el-mas-solo-registra.md))
 - **Los avisos viven en Inicio** ([ADR 284](DECISIONS/284-los-avisos-viven-en-inicio.md)). Las secciones son tranquilas: dicen cómo va cada cosa, sin tarjetas de alerta.
 - **Un consejo a la vez** ([ADR 286](DECISIONS/286-finko-te-aconseja-en-inicio.md)), con los números de la persona, "Ver por qué" y "Ahora no". Nunca recomienda un banco.
 - **El + es el centro** ([ADR 293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)): en Inicio es "Apunte rápido"; en cada sección pregunta lo de esa sección. Solo salen las formas que sirven ahí.
-- **El + no ofrece pagar.** Si la persona dice "pagué la luz", Finko lo marca en ese pago y no crea otro. Una factura deja su valor, sin pagarla. Única excepción: sacar del fondo, mientras no exista en su sección.
+- **El + no ofrece pagar.** Si la persona dice "pagué la luz", Finko lo marca en ese pago y no crea otro. Una factura deja su valor, sin pagarla. Única excepción: guardar y sacar del fondo, mientras sacar no exista en su sección.
 - **La sección no repite el +** ([ADR 289](DECISIONS/289-la-seccion-no-repite-el-mas.md)). Solo una sección vacía lleva botón, y abre ese mismo +.
 
 ---

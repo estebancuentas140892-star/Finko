@@ -18,7 +18,7 @@
    ```
 2. **Si la otra cuenta ya tiene ese frente, no se hace.** Se le dice al usuario quién lo tiene y en qué va.
 3. Si está libre, escribir su bloque en la sección 2 y abrir **el PR en borrador antes de programar**. Ese PR es el aviso: la otra cuenta lo ve de inmediato, sin esperar a que se una. El bloque dice siempre lo mismo:
-   - **Rama** y PR. **Qué es,** en una línea.
+   - **Rama,** PR, cuenta y última subida, con hora. **Qué es,** en una línea.
    - **Ya funciona:** lo que está subido y probado.
    - **Siguiente paso:** uno, exacto, con archivo y función.
    - **Sin probar** y **decisión que se espera,** si hay.
@@ -29,7 +29,7 @@
 
 1. Escribirlo como dice [DISENO](DISENO.md), sección 7. Guardar el texto completo en [`relevo/`](relevo/) **antes** de pegarlo, y anotarlo en la sección 3.
 2. Mover su estado: `por pegar`, `pedido`, `dibujado`, `aprobado`, `en la app`. Solo el usuario aprueba.
-3. El lienzo lo edita **una cuenta a la vez**: la que figura en la sección 3.
+3. El lienzo lo edita **una cuenta a la vez**: la que figura en la sección 3. Si la otra lo necesita, se lo dice al usuario; cuando él lo pase, se cambia el nombre ahí.
 4. Todo pedido termina igual: "Actualiza la página Contexto con lo que quedó dibujado, lo aprobado y lo que falta".
 5. Con el diseño en la app y su ADR escrito, se borran el texto y su fila.
 
@@ -51,7 +51,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### Qué buscamos y cómo venimos trabajando (cuenta de Esteban)
 
-- **Rama:** `claude/project-thread-vixolq`, PR 132 en borrador, desde el 2026-12-24. Usa el ADR 300. La app no cambia.
+- **Rama:** `claude/project-thread-vixolq`, PR 132 en borrador, cuenta de Esteban, última subida el 2026-12-24 a las 9:20 a. m. Usa el ADR 300. La app no cambia.
 - **Qué es:** que toda sesión llegue sabiendo qué se busca, para qué sirve cada sección, qué está aprobado y qué se descartó.
 - **Ya funciona:** [OBJETIVO](OBJETIVO.md), la carga automática, [`capturas/`](capturas/README.md) y guardar avances (`FK_AVANCE=1`).
 - **Siguiente paso:** unirlo a `main` después de los PR 127 y 131, que cambian DISENO, METODO y este archivo.
@@ -72,7 +72,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ---
 
-## 4. Decidido en el chat y todavía sin ADR
+## 4. Decidido en el chat hace poco
 
 - **2026-12-24, tres lugares, tres oficios.** Inicio alerta, cada sección guarda su historial y ahí se paga, y el + llena un registro nuevo. Ya es regla en [DISENO](DISENO.md), sección 4, y [ADR 298](DECISIONS/298-el-mas-solo-registra.md). Vale para todo lo que se dibuje o programe desde hoy.
 - **2026-12-23, Finko se comporta como la entidad real.** La tarjeta de crédito es un medio de pago: la deuda aparece sola al usarla y baja al pagarla. No se agrega a mano desde Deudas.

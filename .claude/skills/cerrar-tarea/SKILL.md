@@ -13,7 +13,7 @@ Orden: compuertas, commit, capturas, documentos, techos, reporte. No saltarse el
 
 ## 1. Compuertas antes de commitear
 
-Las seis son obligatorias. Si alguna falla, se arregla la causa: no se commitea igual ni se salta con `--no-verify`.
+Las seis son obligatorias (un avance `wip`: `METODO.md` sección 8). Si alguna falla, se arregla la causa: nunca `--no-verify`.
 
 | # | Compuerta | Cómo se ejecuta | Cuándo aplica |
 |---|---|---|---|
@@ -81,9 +81,8 @@ Antes de cerrar, verificar que ningún archivo vivo superó su techo. Superarlo 
 |---|---|
 | `CLAUDE.md` | 12 |
 | `docs/HANDOFF.md` | 6 |
-| `docs/OBJETIVO.md` | 9 |
+| `docs/OBJETIVO.md`, `docs/METODO.md` | 9 |
 | `docs/RELEVO.md`, `docs/DISENO.md` | 10 |
-| `docs/METODO.md` | 8 |
 | `docs/BOARD.md` | 40 |
 | `docs/BUGS.md` | 9 |
 | `docs/CHANGELOG.md` (mes corriente) | 60 (fusible: forzar rotacion, no se sube aunque el mes lo supere) |
