@@ -1,6 +1,6 @@
 /**
  * inicio-plan.test.js - "Ver opciones" cuando el dinero no alcanza
- * (INI.9b, ADR 270 D8).
+ * (INI.9b, ADR 270 D8), y cuándo no falta porque llega un ingreso antes (ADR 302).
  */
 
 import { test, expect } from '@playwright/test';
@@ -34,5 +34,47 @@ test.describe('ADR 270 D8: ver opciones para pagar', () => {
     await expect.poll(async () => (await leerEstado(page)).config.planPagos).toBeTruthy();
     await page.reload();
     await expect(page.locator('#panel-atencion-hoy .ini-plan')).toBeVisible();
+  });
+});
+
+test.describe('ADR 302: lo que falta cuenta el ingreso que llega antes del pago', () => {
+  const abrir = async (page, nivel, { diaPago, monto = 900_000 }) => {
+    await page.clock.setFixedTime(new Date('2026-12-22T10:00:00-05:00'));
+    await sembrarSiVacio(page, estadoBase({
+      perfil: { nombre: 'Laura' }, config: { nivel },
+      cuentas: [{ id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 200_000, activa: true }],
+      ingresos: [{ id: 'i1', descripcion: 'Sueldo', categoria: 'Salario', monto, frecuencia: 'Mensual', diaPago, activo: true }],
+      compromisos: [{ id: 'k1', tipo: 'fijo', descripcion: 'Arriendo', monto: 500_000, frecuencia: 'Mensual', diaPago: 28, activo: true, fechaCreacion: '2026-12-01T00:00:00.000Z' }],
+    }));
+    await page.goto('/');
+    await page.waitForSelector('#sec-dash.active');
+    return page.locator('#panel-atencion-hoy');
+  };
+
+  for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
+    test(`en ${nivel}, si llega antes no hay alerta, y el Calendario dice con qué alcanza`, async ({ page }) => {
+      const inicio = await abrir(page, nivel, { diaPago: 25 });
+      await expect(inicio.locator('a[href="#agenda"]')).toContainText('1 pago hasta el 31. Te alcanza con tu ingreso del 25.');
+      await expect(inicio.locator('[data-action="inicio-opciones"]')).toHaveCount(0);
+      // Lo que se puede gastar sigue siendo solo lo que ya se tiene.
+      await expect(page.locator('#hero-saldo-label')).toContainText(/disponible/i);
+      await expect(page.locator('#saldo-total')).toHaveText('$200.000');
+    });
+
+    test(`en ${nivel}, si llega después sí falta, y la hoja dice lo mismo`, async ({ page }) => {
+      const inicio = await abrir(page, nivel, { diaPago: 30 });
+      await expect(inicio).toContainText('Te faltan $300.000 para tus pagos hasta el 29');
+      await inicio.locator('[data-action="inicio-opciones"]').click();
+      const hoja = page.locator('#modal-inicio-plan[data-open]');
+      await expect(hoja).toContainText('Te faltan $300.000');
+      await expect(hoja).toContainText('Para tus pagos hasta el 29');
+      await expect(hoja).toContainText('Esperar otro ingreso');
+    });
+  }
+
+  test('si llega antes y no alcanza, falta menos', async ({ page }) => {
+    const inicio = await abrir(page, 'principiante', { diaPago: 25, monto: 100_000 });
+    await expect(inicio).toContainText('Te faltan $200.000 para tus pagos hasta el 31');
+    await expect(inicio).toContainText('Ya cuenta lo que te llega antes.');
   });
 });

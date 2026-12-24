@@ -168,11 +168,14 @@ export function promedioDiario(a, gastos = [], hoyISO) {
   return antes > 0 ? { antes: Math.round(antes / dias), despues: Math.round((antes + a.monto) / dias) } : null;
 }
 
-/** El dinero antes y después de que algo entre (monto positivo) o salga (negativo). */
-export function dineroConEsto(monto, { cuentas, ahorro, compromisos, gastos, hoyISO }) {
+/**
+ * El dinero antes y después de que algo entre (monto positivo) o salga (negativo).
+ * @param {{ monto: number, fecha: string, ingresoId?: string|null }} [llego] El ingreso que se está anotando: ya no se espera (ADR 302).
+ */
+export function dineroConEsto(monto, { cuentas, ahorro, compromisos, gastos, ingresos, ingresosPuntuales = [], hoyISO }, llego) {
   const disponible = activas(cuentas).reduce((s, c) => s + (Number(c.saldo) || 0), 0);
-  const con = total => dineroDeInicio({ disponible: total, ahorro, compromisos, gastos, hoyISO });
-  return { antes: con(disponible), despues: con(disponible + monto) };
+  const con = (total, puntuales) => dineroDeInicio({ disponible: total, ahorro, compromisos, gastos, ingresos, ingresosPuntuales: puntuales, hoyISO });
+  return { antes: con(disponible, ingresosPuntuales), despues: con(disponible + monto, llego ? [...ingresosPuntuales, llego] : ingresosPuntuales) };
 }
 
 // ── EL INGRESO ───────────────────────────────────────────────────

@@ -1,6 +1,6 @@
 # Ficha de contexto: Tu semana con Tino
 
-> Revisado: 2026-12-22 (SEM.1).
+> Revisado: 2026-12-24 (BUG-041).
 
 > La tarjeta del lunes en Inicio y su hoja de tres pasos. Reglas de uso en [`README.md`](README.md).
 
@@ -28,4 +28,4 @@
 
 **Cambios pendientes**: ninguno.
 
-**Cambios realizados**: 2026-12-22 SEM.1.
+**Cambios realizados**: 2026-12-22 SEM.1. 2026-12-24 BUG-041 ([ADR 302](../DECISIONS/302-lo-que-falta-cuenta-lo-que-llega-antes.md)): los pagos de la semana cuentan el ingreso que llega antes.

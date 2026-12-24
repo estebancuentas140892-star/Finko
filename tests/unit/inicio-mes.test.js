@@ -6,12 +6,15 @@
  * - primeraCifra(): cuándo Principiante lee "Puedes gastar" (D2).
  * - pagosDeInicio(): lo de ahora, lo del mes y lo del otro mes, y que la
  *   lista suma lo mismo que se descontó (D3).
+ * - Lo que falta, con los ingresos que llegan antes (ADR 302).
  * - Las piezas de ui/inicio-mes.js: el Calendario, el límite que se acerca y
  *   los gastos del mes, con el ojo puesto y por nivel.
  */
 
 import { describe, it, expect } from 'vitest';
-import { DIAS_A_LA_VISTA, dineroDeInicio, pagosDeInicio, primeraCifra } from '../../modules/infra/inicio.js';
+import {
+  DIAS_A_LA_VISTA, conQueAlcanza, cualesPagos, dineroDeInicio, ingresosPorLlegar, loMasBajo, pagosDeInicio, primeraCifra, yaCuentaIngresos,
+} from '../../modules/infra/inicio.js';
 import { htmlCalendario, htmlLimite } from '../../modules/ui/inicio-mes.js';
 import { f } from '../../modules/infra/utils.js';
 
@@ -44,6 +47,109 @@ describe('dineroDeInicio()', () => {
 
   it('si no alcanza, queda en negativo: es lo que falta', () => {
     expect(dinero({ compromisos: [fijo('Arriendo', 28, 1_300_000)] }).queda).toBe(-300_000);
+  });
+});
+
+const ingreso = (id, diaPago, monto, o = {}) => ({ id, descripcion: id, monto, frecuencia: 'Mensual', diaPago, activo: true, ...o });
+
+describe('ingresosPorLlegar() (ADR 302 D3)', () => {
+  const llegan = (ingresos, ingresosPuntuales = [], o = {}) => ingresosPorLlegar({ ingresos, ingresosPuntuales, hoyISO: HOY_ISO, dias: 9, ...o }).map(i => [i.dias, i.monto]);
+  const sueldo = ingreso('Sueldo', 30, 2_000_000);
+
+  it('los fijos con día, de hoy a fin de mes y por fecha', () => {
+    expect(llegan([sueldo, ingreso('Arriendo', 22, 500_000), ingreso('Enero', 5, 900_000)])).toEqual([[0, 500_000], [8, 2_000_000]]);
+    expect(llegan([ingreso('Quincena', 15, 1_000_000, { frecuencia: 'Quincenal' })], [], { hoyISO: '2026-12-10', dias: 21 })).toEqual([[5, 1_000_000], [20, 1_000_000]]);
+  });
+
+  it('no cuenta lo que no tiene día, lo inactivo ni lo que ya debió llegar', () => {
+    expect(llegan([
+      ingreso('Semana', 5, 300_000, { frecuencia: 'Semanal' }), ingreso('Variable', null, 300_000, { frecuencia: 'Variable' }),
+      ingreso('Viejo', 30, 300_000, { activo: false }), ingreso('Atrasado', 15, 300_000), ingreso('Sin valor', 30, 0),
+    ])).toEqual([]);
+    expect(ingresosPorLlegar({ hoyISO: HOY_ISO, dias: 9 })).toEqual([]);
+  });
+
+  it('el que ya se anotó no se espera otra vez', () => {
+    const anotado = (fecha, o = {}) => ({ id: 'p', fecha, monto: 2_000_000, ingresoId: 'Sueldo', ...o });
+    expect(llegan([sueldo], [anotado('2026-12-22')])).toEqual([]);
+    expect(llegan([sueldo], [anotado('2026-11-30')])).toHaveLength(1);
+    expect(llegan([sueldo], [anotado('2026-12-22', { ingresoId: 'Otro' })])).toHaveLength(1);
+  });
+
+  it('años de sueldos anotados, o uno de más hace meses, no tapan el que viene', () => {
+    const meses = Array.from({ length: 30 }, (_, k) => { const d = new Date(Date.UTC(2026, 10 - k, 28)); return { id: `p${k}`, fecha: d.toISOString().slice(0, 10), monto: 2_000_000, ingresoId: 'Sueldo' }; });
+    expect(llegan([sueldo], meses)).toEqual([[8, 2_000_000]]);
+    expect(llegan([sueldo], [...meses, { id: 'x', fecha: '2026-06-29', monto: 900_000, ingresoId: 'Sueldo' }, { id: 'y', fecha: '2026-03-31', monto: 900_000, ingresoId: 'Sueldo' }])).toEqual([[8, 2_000_000]]);
+    // La prima de cada año, anotada un día después.
+    const prima = ingreso('Prima', 28, 1_000_000, { frecuencia: 'Anual', fechaCreacion: '2024-12-01T10:00:00.000Z' });
+    const cadaAnio = ['2024-12-29', '2025-12-29'].map((fecha, k) => ({ id: `a${k}`, fecha, monto: 1_000_000, ingresoId: 'Prima' }));
+    expect(llegan([prima], cadaAnio)).toEqual([[6, 1_000_000]]);
+  });
+
+  it('la quincena del 30 que pagan el 22 cuenta como la del 30', () => {
+    const quincena = ingreso('Quincena', 15, 1_000_000, { frecuencia: 'Quincenal' });
+    const anotado = fecha => ({ id: fecha, fecha, monto: 1_000_000, ingresoId: 'Quincena' });
+    expect(llegan([quincena], [anotado('2026-12-15')])).toEqual([[8, 1_000_000]]);
+    expect(llegan([quincena], [anotado('2026-12-15'), anotado('2026-12-22')])).toEqual([]);
+    expect(llegan([quincena], [anotado('2026-12-14'), anotado('2026-12-15')])).toHaveLength(1);
+  });
+
+  it('anotado sin decir de cuál es: cuenta si se parece y cae cerca', () => {
+    const suelto = (fecha, monto) => ({ id: 'p', fecha, monto, ingresoId: null });
+    expect(llegan([ingreso('Sueldo', 25, 2_000_000)], [suelto('2026-12-21', 1_950_000)])).toEqual([]);
+    expect(llegan([ingreso('Sueldo', 25, 2_000_000)], [suelto('2026-12-21', 400_000)])).toHaveLength(1);
+    expect(llegan([sueldo], [suelto('2026-12-14', 2_000_000)])).toHaveLength(1);
+  });
+});
+
+describe('lo que falta, con lo que llega antes (ADR 302)', () => {
+  const ARRIENDO = fijo('Arriendo', 28, 1_300_000);
+  const con = (ingresos, o = {}) => dinero({ compromisos: [ARRIENDO], ingresos, ...o });
+
+  it('sin ingresos anotados, lo que falta es lo mismo de siempre', () => {
+    const d = con([]);
+    expect(d).toMatchObject({ queda: -300_000, minimo: -300_000, minimoEl: 31, llegan: [] });
+    expect(cualesPagos(d)).toBe('hasta el 31');
+    expect(yaCuentaIngresos(d)).toBe(false);
+  });
+
+  it('un ingreso que llega antes o el mismo día cubre el pago; lo que puedes gastar no cambia', () => {
+    for (const dia of [25, 28]) {
+      const d = con([ingreso('Sueldo', dia, 2_000_000)]);
+      expect(d, dia).toMatchObject({ queda: -300_000, minimo: 1_000_000, minimoEl: dia - 1, llegan: [dia] });
+      expect(conQueAlcanza(d)).toBe(`tu ingreso del ${dia}`);
+    }
+  });
+
+  it('si llega después del pago, falta hasta ese día', () => {
+    const d = con([ingreso('Sueldo', 30, 2_000_000)]);
+    expect(d).toMatchObject({ minimo: -300_000, minimoEl: 29 });
+    expect(cualesPagos(d)).toBe('hasta el 29');
+    expect(yaCuentaIngresos(d)).toBe(false);
+  });
+
+  it('si llega antes y no alcanza, falta menos', () => {
+    const d = con([ingreso('Sueldo', 25, 100_000)]);
+    expect(d).toMatchObject({ minimo: -200_000, minimoEl: 31 });
+    expect(yaCuentaIngresos(d)).toBe(true);
+  });
+
+  it('lo vencido no espera al ingreso', () => {
+    const d = con([ingreso('Sueldo', 25, 2_000_000)], { compromisos: [fijo('Vencido', 20, 1_200_000)] });
+    expect(d).toMatchObject({ minimo: -200_000, minimoEl: 24 });
+  });
+
+  it('lo de hoy se dice como hoy, y varios ingresos como "lo que te llega antes"', () => {
+    const d = con([ingreso('Sueldo', 23, 2_000_000)], { compromisos: [fijo('Hoy', 22, 1_200_000)] });
+    expect(cualesPagos(d)).toBe('de hoy');
+    expect(conQueAlcanza(con([ingreso('Sueldo', 22, 2_000_000)]))).toBe('tu ingreso de hoy');
+    expect(conQueAlcanza(con([ingreso('Uno', 24, 200_000), ingreso('Dos', 26, 200_000)]))).toBe('lo que te llega antes');
+  });
+
+  it('loMasBajo() mira justo antes de cada ingreso y al final', () => {
+    const pagosHasta = d => (d >= 5 ? 900 : d >= 1 ? 400 : 0);
+    expect(loMasBajo({ libre: 300, llegan: [{ monto: 1_000, dias: 3 }], hasta: 9, pagosHasta })).toEqual({ minimo: -100, dias: 2 });
+    expect(loMasBajo({ libre: 300, llegan: [], hasta: 9, pagosHasta })).toEqual({ minimo: -600, dias: 9 });
   });
 });
 
@@ -111,7 +217,7 @@ describe('pagosDeInicio() (ADR 270 D3)', () => {
 });
 
 describe('htmlCalendario() (ADR 284 D5)', () => {
-  const plata = (queda, pagos = 100_000) => ({ pagos, queda, ultimoDia: 31 });
+  const plata = (queda, pagos = 100_000) => ({ pagos, queda, minimo: queda, llegan: [], dias: 10, ultimoDia: 31 });
   const texto = html => dom(html).textContent.replace(/\s+/g, ' ').trim();
 
   it('cuántos pagos faltan, cuánto suman y lo que queda', () => {
@@ -125,6 +231,14 @@ describe('htmlCalendario() (ADR 284 D5)', () => {
   it('si falta, o si ya se lee arriba, solo cuenta los pagos', () => {
     expect(dom(htmlCalendario(plata(-50_000), 2, { nivel: 'intermedio', oculto: false })).querySelector('.ini-fila__dato').textContent).toBe('2 pagos hasta el 31');
     expect(dom(htmlCalendario(plata(50_000), 2, { nivel: 'principiante', oculto: false })).querySelector('.ini-fila__dato').textContent).toBe('2 pagos hasta el 31');
+  });
+
+  it('si alcanza con un ingreso que llega antes, lo dice en los tres niveles, y no con el ojo puesto (ADR 302 D4)', () => {
+    const d = { ...plata(-50_000), minimo: 20_000, llegan: [25] };
+    for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
+      expect(dom(htmlCalendario(d, 2, { nivel, oculto: false })).querySelector('.ini-fila__dato').textContent, nivel).toBe('2 pagos hasta el 31. Te alcanza con tu ingreso del 25.');
+      expect(texto(htmlCalendario(d, 2, { nivel, oculto: true })), nivel).not.toContain('Te alcanza');
+    }
   });
 
   it('sin pagos lo dice', () => {

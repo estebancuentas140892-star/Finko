@@ -63,6 +63,9 @@ describe('las cuentas', () => {
     expect(pagoQueNoAlcanza(pagos, 907500)).toMatchObject({ id: 'f2', dias: 4 });
     expect(pagoQueNoAlcanza(pagos, 100000).id).toBe('f1');
     expect(pagoQueNoAlcanza(pagos, 9000000)).toBeNull();
+    // Con un ingreso que llega antes, ese pago sí alcanza; si llega después, no.
+    expect(pagoQueNoAlcanza(pagos, 907500, [{ monto: 900000, dias: 4 }])).toBeNull();
+    expect(pagoQueNoAlcanza(pagos, 907500, [{ monto: 900000, dias: 5 }]).id).toBe('f2');
   });
   it('el día de ir al banco es el último que abre antes del pago', () => {
     expect(diaDeBanco(4, HOY)).toMatchObject({ fecha: new Date(2026, 11, 24), tarde: false, festivo: new Date(2026, 11, 25) });
@@ -91,9 +94,15 @@ describe('las opciones', () => {
     const [banco] = opcionesParaPagar({ dinero: dinero({ acceso: 'banco' }), pago, hoyISO: HOY });
     expect(banco.texto).toBe('Ve al banco a más tardar el jueves 24. El viernes es festivo. Quedaría en $1.547.500.');
   });
-  it('si Finko sabe qué ingreso llega, lo nombra', () => {
-    const o = opcionesParaPagar({ dinero: dinero({ acceso: 'mano' }), pago, hoyISO: HOY, ingreso: { descripcion: 'Sueldo', dias: 1 } });
-    expect(o[1].texto).toBe('Sueldo llega mañana. Te lo recordamos aquí el viernes 25.');
+  it('si Finko ya espera un ingreso, lo que falta lo cuenta y se habla de otro (ADR 302)', () => {
+    const sueldo = { id: 'i1', descripcion: 'Sueldo', monto: 300000, frecuencia: 'Mensual', diaPago: 24, activo: true };
+    const con = dineroDeInicio({ disponible: 3307500, ahorro: fondo({ acceso: 'mano' }), compromisos: COMPROMISOS, gastos: [], ingresos: [sueldo], hoyISO: HOY });
+    const o = opcionesParaPagar({ dinero: con, pago, hoyISO: HOY });
+    expect(o[0].texto).toBe('Lo tienes a la mano. Pasa de $2.400.000 a $1.847.500 y luego lo repones.');
+    expect(o[1]).toMatchObject({ titulo: 'Esperar otro ingreso', texto: 'Si llega antes del pago, no tocas el fondo. Te lo recordamos aquí el viernes 25.' });
+    const html = htmlOpciones({ dinero: con, pago, hoyISO: HOY });
+    expect(html).toContain('Te faltan $552.500');
+    expect(html).toContain('Para tus pagos hasta el 31, con lo que te llega antes');
   });
   it('escapa el nombre del pago', () => {
     const html = htmlOpciones({ dinero: dinero({ acceso: 'fecha' }), pago: { ...pago, descripcion: '<img src=x>' }, hoyISO: HOY });

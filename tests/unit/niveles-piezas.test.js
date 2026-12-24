@@ -5,7 +5,7 @@
  * Avanzado con menos avisos (NIV.2c, D15 y D16).
  */
 
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { S } from '../../modules/core/state.js';
 import { ve, seMuestra, seOfreceLugar } from '../../modules/infra/nivel.js';
 import { sincronizarPiezas } from '../../modules/ui/piezas.js';
@@ -184,6 +184,23 @@ describe('Principiante con más ayuda, Avanzado con menos avisos (D15 y D16)', (
     updSaldo();
     expect(libre.hidden).toBe(true);
     S.cuentas = [];
+  });
+
+  it('el computador dice si alcanza con lo que llega antes o cuánto falta (ADR 302)', () => {
+    vi.useFakeTimers({ now: new Date('2026-12-22T10:00:00') });
+    document.body.innerHTML = '<p id="saldo-total"></p><p id="saldo-libre" hidden></p>';
+    const libre = document.getElementById('saldo-libre');
+    const texto = () => libre.textContent.replace(/\s+/g, ' ').trim();
+    S.cuentas = [{ id: 'c1', nombre: 'Nequi', tipo: 'Nequi', saldo: 1_000_000, activa: true }];
+    S.compromisos = [{ id: 'f1', tipo: 'fijo', descripcion: 'Arriendo', monto: 1_300_000, frecuencia: 'Mensual', diaPago: 28, activo: true, fechaCreacion: '2026-12-01' }];
+    S.config = { nivel: 'principiante' };
+    updSaldo();
+    expect(texto()).toBe('Tus pagos suman más que tu dinero libre Te faltan $300.000 para tus pagos hasta el 31');
+    S.ingresos = [{ id: 'i', descripcion: 'Sueldo', monto: 2_000_000, frecuencia: 'Mensual', diaPago: 27, activo: true }];
+    updSaldo();
+    expect(texto()).toBe('Te alcanza para tus pagos con tu ingreso del 27 Suman $1.300.000 hasta fin de mes');
+    Object.assign(S, { cuentas: [], compromisos: [], ingresos: [] });
+    vi.useRealTimers();
   });
 
   it('deudaPrimero dice lo mismo que la recomendación del motor', () => {

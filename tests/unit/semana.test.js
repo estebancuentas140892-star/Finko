@@ -156,6 +156,11 @@ describe('los pasos', () => {
     expect(ver({})).toContain('Ya venció');
     expect(ver({})).toContain('Después de pagarlo te quedan $900.');
     expect(ver({ disponible: 40 })).toContain('Te faltan $60 para pagarlo.');
+    // Lo que llega antes del pago lo cubre; lo que llega después, no (ADR 302).
+    const dosDias = [{ id: 'x', nombre: 'Luz', monto: 100, dias: 2 }];
+    expect(ver({ pagos: dosDias, disponible: 40, llegan: [{ monto: 500, dias: 2 }] })).toContain('Te alcanza con lo que te llega antes.');
+    expect(ver({ pagos: dosDias, disponible: 40, llegan: [{ monto: 500, dias: 3 }] })).toContain('Te faltan $60 para pagarlo.');
+    expect(ver({ pagos: dosDias, disponible: 40, llegan: [{ monto: 20, dias: 1 }] })).toContain('Te faltan $40 para pagarlo.');
     expect(ver({ pagos: [] })).toContain('No tienes pagos esta semana.');
     expect(ver({ pagos: p(5) })).toContain('Y 2 más. En total son $500. Después de pagarlos te quedan $500.');
     expect(ver({})).not.toContain('cuidar');

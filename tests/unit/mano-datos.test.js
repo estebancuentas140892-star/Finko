@@ -104,6 +104,18 @@ describe('comoQueda() y detalle()', () => {
     const con = datos({ compromisos: [{ id: 'arr', tipo: 'fijo', descripcion: 'Arriendo', monto: 1150000, frecuencia: 'Mensual', diaPago: 28, activo: true, fechaCreacion: '2026-12-01' }], ahorro: { fondoEmergencia: { activo: true, metaMeses: 3, montoActual: 0 }, aportes: [] } });
     expect(texto(md.detalle(m('fondo'), con, como()))).toBe('Si lo guardas, te faltarían $50.000 para tus pagos.');
   });
+  it('un ingreso dice qué falta con los que llegan antes, sin contar dos veces el que se anota (ADR 302)', () => {
+    const fijo = (monto, diaPago) => ({ id: 'arr', tipo: 'fijo', descripcion: 'Arriendo', monto, frecuencia: 'Mensual', diaPago, activo: true, fechaCreacion: '2026-12-01' });
+    const con = (monto, diaPago, ingresos = []) => datos({ compromisos: [fijo(monto, diaPago)], ingresos, ahorro: { fondoEmergencia: { activo: false, montoActual: 0 }, aportes: [] } });
+    const sueldo = [{ id: 'i', descripcion: 'Sueldo', monto: 500000, frecuencia: 'Mensual', diaPago: 26, activo: true }];
+    const dice = (x, s) => texto(md.detalle(m('ingreso', x), s, como()));
+    expect(dice({}, con(1500000, 28))).toBe('Va para tus pagos. Todavía te faltarían $200.000.');
+    expect(dice({ monto: 300000 }, con(1500000, 28))).toBe('Cubres los $300.000 que te faltaban para tus pagos.');
+    // El sueldo del 26 ya cubre el arriendo del 28: no falta nada.
+    expect(dice({}, con(1500000, 28, sueldo))).toBe('');
+    // El mismo sueldo, anotado hoy: de 1.900.000 siguen faltando los mismos 200.000 y no 700.000 menos.
+    expect(dice({ monto: 500000, frecuencia: 'Mensual', fijoId: 'i' }, con(1900000, 28, sueldo))).toBe('Va para tus pagos. Todavía te faltarían $200.000.');
+  });
 });
 
 describe('cambiar de tipo y seguir desde una frase', () => {
