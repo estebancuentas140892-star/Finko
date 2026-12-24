@@ -45,6 +45,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
+### BUG-058: Nu y Nubank son el mismo banco (cuenta de Esteban)
+- **Rama:** `claude/project-thread-8qjcbd`, PR en borrador, desde el 2026-12-24.
+- **Qué hace:** "pagué la tarjeta Nu", "debo 2 millones de la tarjeta Nu" y "con la Nu" encuentran la tarjeta, se llame "Nu" o "Nubank".
+- **Toca:** `apartado.js` y `dictado.js`, en `modules/dominio/documentos/`.
+
 ---
 
 ## 3. Claude Design
