@@ -49,6 +49,13 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
+### Adjuntar la foto o el documento (MEJ.7)
+
+- **Rama** `claude/project-thread-v2gfc0`, [PR 122](https://github.com/estebancuentas140892-star/Finko/pull/122) en borrador, cuenta de Esteban. Última subida: 2026-12-24, 19:15 (UTC). **Qué es:** varios documentos por gasto, deuda o cuenta, sin leerlos. **En pausa** hasta aprobar el dibujo (sección 3, el 10).
+- **Ya funciona:** `infra/adjuntos.js` junta los documentos de cada uno (`fichasDe()`) y borra los de lo que se borra (`fichasSueltas()`), con tests. Nada visible.
+- **Siguiente paso:** la ficha "Factura" del detalle del gasto (`dominio/gastos/detalle.js`, `htmlDocumentoDelGasto`) abre la lista de `fichasDe()`, solo con `var(--fk-*)`.
+- **Decisión que se espera:** Quitar con Deshacer en vez de la confirmación del [ADR 232](DECISIONS/232-guardar-documentos-en-el-telefono.md) D3, en el ADR 296 (reservado).
+
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`, cuenta de Esteban. El PR 131 se unió el 2026-12-24, 2:10 p. m.; lo que siga va en uno nuevo.
 - **Qué es:** los pedidos de todo lo que falta por dibujar, en orden (sección 3). Solo documentos: la app no cambia.

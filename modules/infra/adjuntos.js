@@ -105,19 +105,59 @@ export function fichaNueva(datos = {}, { id = genId(), ahora = new Date() } = {}
 }
 
 /**
+ * Las colecciones de `fk_v1` cuyos elementos pueden tener documentos (MEJ.7,
+ * ADR 296): un gasto, una deuda (o un fijo) y una cuenta. La ficha guarda a
+ * cuál pertenece en `movimiento`.
+ */
+export const COLECCIONES_CON_DOCUMENTOS = ['gastos', 'compromisos', 'cuentas'];
+
+/**
  * Los documentos que quedaron sueltos (ADR 228 D10, ADR 232 D6): los unidos
- * a un gasto que ya no existe (se borró o se deshizo, aquí o en otro
- * teléfono). Un documento guardado solo, o cuyo gasto todavía no se
- * confirmó, no está unido a nada y no cuenta.
+ * a un gasto, una deuda o una cuenta que ya no existe (se borró o se deshizo,
+ * aquí o en otro teléfono). Un documento guardado solo, o cuyo gasto todavía
+ * no se confirmó, no está unido a nada y no cuenta. Una colección que no se
+ * pasa no se revisa: lo que no se puede comprobar no se borra.
+ *
+ * Un gasto sostiene su documento de dos formas: por su id (MEJ.7, varios por
+ * gasto) y por `adjuntoId` (LEC.5b), que lo sigue sosteniendo en las partes
+ * de un gasto repartido.
  * @param {FichaAdjunto[]} fichas
- * @param {Array<{ adjuntoId?: string }>} gastos
+ * @param {Array<{ id?: string, adjuntoId?: string }>|Record<string, Array<{ id?: string, adjuntoId?: string }>>} colecciones
+ *   Las colecciones por nombre, o solo la lista de gastos (como en LEC.5b).
  * @returns {string[]} sus ids.
  */
-export function fichasSueltas(fichas, gastos) {
-  const conDocumento = new Set((gastos ?? []).map(g => g?.adjuntoId).filter(Boolean));
+export function fichasSueltas(fichas, colecciones) {
+  const porNombre = Array.isArray(colecciones) || colecciones == null ? { gastos: colecciones } : colecciones;
+  const existen = {};
+  for (const nombre of COLECCIONES_CON_DOCUMENTOS) {
+    if (Array.isArray(porNombre[nombre])) existen[nombre] = new Set(porNombre[nombre].map(x => x?.id).filter(Boolean));
+  }
+  const conDocumento = new Set((porNombre.gastos ?? []).map(g => g?.adjuntoId).filter(Boolean));
   return (fichas ?? [])
-    .filter(x => x?.movimiento?.coleccion === 'gastos' && !conDocumento.has(x.id))
+    .filter((x) => {
+      const mov = x?.movimiento;
+      if (!mov || !existen[mov.coleccion]) return false;
+      if (mov.coleccion === 'gastos' && conDocumento.has(x.id)) return false;
+      return !existen[mov.coleccion].has(mov.id);
+    })
     .map(x => x.id);
+}
+
+/**
+ * Los documentos de un gasto, una deuda o una cuenta (MEJ.7, ADR 296), del
+ * más nuevo al más viejo: los unidos a él por su id y, en un gasto, también
+ * el de `adjuntoId` (el recibo con que se registró, LEC.5b).
+ * @param {FichaAdjunto[]} fichas
+ * @param {string} coleccion Una de `COLECCIONES_CON_DOCUMENTOS`.
+ * @param {{ id?: string, adjuntoId?: string }} elemento
+ * @returns {FichaAdjunto[]}
+ */
+export function fichasDe(fichas, coleccion, elemento) {
+  if (!elemento?.id || !COLECCIONES_CON_DOCUMENTOS.includes(coleccion)) return [];
+  const delRecibo = coleccion === 'gastos' ? elemento.adjuntoId : null;
+  return ordenarFichas((fichas ?? []).filter(x =>
+    (x?.movimiento?.coleccion === coleccion && x.movimiento.id === elemento.id)
+    || (delRecibo && x?.id === delRecibo)));
 }
 
 /**

@@ -6,7 +6,9 @@
  * - pesoLegible(): KB y MB como se leen en Colombia.
  * - fichaNueva(): cada campo en su forma y nada completado.
  * - ordenarFichas(): de la más nueva a la más vieja.
- * - fichasSueltas() (LEC.5b): las unidas a un gasto que ya no existe.
+ * - fichasSueltas() (LEC.5b): las unidas a un gasto que ya no existe; desde
+ *   MEJ.7 (ADR 296), también a una deuda o una cuenta.
+ * - fichasDe() (MEJ.7): los documentos de un gasto, una deuda o una cuenta.
  * - Sin IndexedDB (happy-dom), listar da vacío y guardar falla con un
  *   código claro; borrar la base no se queda esperando.
  *
@@ -16,7 +18,7 @@
 
 import { describe, it, expect } from 'vitest';
 import {
-  motivoParaNoGuardar, pesoLegible, fichaNueva, ordenarFichas, fichasSueltas, MAX_BYTES_PDF,
+  motivoParaNoGuardar, pesoLegible, fichaNueva, ordenarFichas, fichasSueltas, fichasDe, MAX_BYTES_PDF,
   hayAlmacen, listarAdjuntos, guardarAdjunto, borrarBaseAdjuntos, vincularAdjunto, ErrorAdjunto,
 } from '../../modules/infra/adjuntos.js';
 
@@ -102,6 +104,57 @@ describe('fichasSueltas() (LEC.5b)', () => {
   it('una guardada sola, o cuyo gasto aún no se confirma, nunca está suelta', () => {
     expect(fichasSueltas([{ id: 'c', movimiento: null }, { id: 'd' }], [])).toEqual([]);
     expect(fichasSueltas(null, null)).toEqual([]);
+  });
+});
+
+describe('fichasSueltas() con deudas y cuentas (MEJ.7)', () => {
+  const de = (id, coleccion, elId) => ({ id, movimiento: { coleccion, id: elId } });
+
+  it('la de una deuda o una cuenta que ya no existe está suelta; la de una que sigue, no', () => {
+    const fichas = [de('a', 'compromisos', 'd1'), de('b', 'compromisos', 'd2'), de('c', 'cuentas', 'c1'), de('d', 'cuentas', 'c9')];
+    expect(fichasSueltas(fichas, { gastos: [], compromisos: [{ id: 'd1' }], cuentas: [{ id: 'c1' }] })).toEqual(['b', 'd']);
+  });
+
+  it('un gasto con varios documentos los sostiene por su id, aunque no sean su adjuntoId', () => {
+    const fichas = [de('a', 'gastos', 'g1'), de('b', 'gastos', 'g1'), de('c', 'gastos', 'g2')];
+    expect(fichasSueltas(fichas, { gastos: [{ id: 'g1', adjuntoId: 'a' }] })).toEqual(['c']);
+  });
+
+  it('una colección que no se pasa no se revisa: nada de ella se borra', () => {
+    const fichas = [de('a', 'compromisos', 'd1'), de('b', 'cuentas', 'c1')];
+    expect(fichasSueltas(fichas, { gastos: [] })).toEqual([]);
+    expect(fichasSueltas(fichas, [])).toEqual([]);
+  });
+
+  it('una colección que Finko no conoce tampoco', () => {
+    expect(fichasSueltas([de('a', 'ingresos', 'i1')], { gastos: [], ingresos: [] })).toEqual([]);
+  });
+});
+
+describe('fichasDe() (MEJ.7)', () => {
+  const de = (id, coleccion, elId, creado) => ({ id, creado, movimiento: { coleccion, id: elId } });
+  const fichas = [
+    de('a', 'gastos', 'g1', '2026-12-01T10:00:00Z'),
+    de('b', 'gastos', 'g1', '2026-12-03T10:00:00Z'),
+    { id: 'r', creado: '2026-12-02T10:00:00Z', movimiento: { coleccion: 'gastos', id: 'g0' } },
+    de('d', 'compromisos', 'g1', '2026-12-04T10:00:00Z'),
+    de('e', 'cuentas', 'c1', '2026-12-05T10:00:00Z'),
+  ];
+
+  it('los de un gasto, del más nuevo al más viejo, con el recibo de su adjuntoId', () => {
+    expect(fichasDe(fichas, 'gastos', { id: 'g1', adjuntoId: 'r' }).map(x => x.id)).toEqual(['b', 'r', 'a']);
+  });
+
+  it('el mismo id en otra colección no se mezcla', () => {
+    expect(fichasDe(fichas, 'compromisos', { id: 'g1' }).map(x => x.id)).toEqual(['d']);
+    expect(fichasDe(fichas, 'cuentas', { id: 'c1', adjuntoId: 'a' }).map(x => x.id)).toEqual(['e']);
+  });
+
+  it('sin elemento, sin id o con una colección desconocida, ninguno', () => {
+    expect(fichasDe(fichas, 'gastos', null)).toEqual([]);
+    expect(fichasDe(fichas, 'gastos', {})).toEqual([]);
+    expect(fichasDe(fichas, 'ingresos', { id: 'g1' })).toEqual([]);
+    expect(fichasDe(null, 'gastos', { id: 'g1' })).toEqual([]);
   });
 });
 
