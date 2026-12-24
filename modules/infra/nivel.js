@@ -17,6 +17,7 @@
 
 import { S, EventBus } from '../core/state.js';
 import { save } from '../core/storage.js';
+import { MONEDA_BASE } from './monedas.js';
 
 /**
  * Los tres niveles, de menos a más. `frase` es la de la pantalla de elegir
@@ -38,8 +39,8 @@ export const NIVELES = Object.freeze([
     id: 'intermedio',
     nombre: 'Intermedio',
     frase: 'Ya organizo mi dinero y quiero mejorar mi control.',
-    queCambia: 'Finko completo: límites, metas, comparaciones y la salud de tu dinero.',
-    corta: 'Finko completo: límites, metas y comparaciones.',
+    queCambia: 'Finko completo: límites, metas, pagos en otra moneda, comparaciones y la salud de tu dinero.',
+    corta: 'Finko completo: límites, comparaciones y pagos en otra moneda.',
     icono: 'i-presupuesto',
   }),
   Object.freeze({
@@ -89,6 +90,9 @@ const _IDS = new Set(NIVELES.map(n => n.id));
  *   `analisis-completo`. Lo guardado se conserva.
  * - `centavos`: ver y escribir centavos (ADR 265). Principiante ve todo
  *   redondeado aunque el interruptor esté encendido: `centavosActivos()`.
+ * - `otra-moneda`: que Finko ofrezca pagar en otra moneda (NIV.2e, D17). En
+ *   Principiante, solo a quien ya tiene un gasto o un pago así (`seMuestra`).
+ *   Lo que se escribe o se dicta en dólares se entiende en todos.
  *
  * @type {Readonly<Record<string, readonly string[]>>}
  */
@@ -103,6 +107,7 @@ const _PIEZAS = Object.freeze({
   'deuda-primero': Object.freeze(['principiante']),
   'impuestos': Object.freeze(['intermedio', 'avanzado']),
   'centavos': Object.freeze(['intermedio', 'avanzado']),
+  'otra-moneda': Object.freeze(['intermedio', 'avanzado']),
 });
 
 /**
@@ -113,6 +118,7 @@ const _PIEZAS = Object.freeze({
  */
 const _CON_DATOS = Object.freeze({
   'ahorro-inversion': state => (state?.inversiones ?? []).length > 0,
+  'otra-moneda': state => [...(state?.compromisos ?? []), ...(state?.gastos ?? [])].some(x => x.moneda && x.moneda !== MONEDA_BASE),
 });
 
 /** La pieza que gobierna un lugar de la navegación (su hash), si la hay. */

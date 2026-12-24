@@ -14,12 +14,22 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### fix(anotar): deber, pagar y comprar con la tarjeta de crédito, cada cosa donde va · 2026-12-24
 
-Cierra BUG-053 a 056 (el 056 se encontró probando); abre BUG-057. SW v1073. Ficha: [anotar](contexto/anotar.md).
+Cierra BUG-053 a 056 (el 056 se encontró probando); abre BUG-057. SW v1074. Ficha: [anotar](contexto/anotar.md).
 
 - "Con Bancolombia" es la cuenta; "con la Bancolombia", "la tarjeta Bancolombia" o a cuotas, la tarjeta (afina el D1 del [ADR 244](DECISIONS/244-compras-a-cuotas-dichas-y-a-la-vista.md)). La tarjeta débito, o la de otro banco, ya no va a la única que hay.
 - "Debo 2 millones de la tarjeta" abre la deuda, y si la tarjeta ya está lo avisa. "Me aprobaron una tarjeta de 2 millones" no toma el cupo como deuda.
 - El mensaje del banco por pagarla es un abono en cualquier parte, también pegado en "Apunte rápido": antes se cortaba a 60 letras y $250.000 quedaba en $250.
 - El mensaje de una compra con tarjeta de crédito no sale de la cuenta de ese banco: va a su tarjeta o pregunta (BUG-056).
+
+### feat(niveles): NIV.2e, pagar en otra moneda desde Intermedio · 2026-12-24
+
+[ADR 230](DECISIONS/230-niveles-de-experiencia.md) D17, ficha [`niveles.md`](contexto/niveles.md). SW v1072. Sin bump de esquema.
+
+- Principiante la ve solo si ya tiene un gasto o un pago en otra moneda. "Netflix 10 dólares" se entiende en los tres niveles y se puede corregir ahí mismo.
+- Ajustes la nombra en Intermedio, para que quien la busque sepa dónde está.
+- **De paso, un error real:** desde Chrome 159, deslizar una hoja hacia abajo no la cerraba en ninguna pantalla. El navegador ahora le da otro nombre a "pegada abajo" y `ui/hojas.js` acepta los dos.
+- El mes de Gastos se toca en sus 44 px completos (la cifra de abajo le tapaba 7). El ejemplo de "Crea tu categoría" ya no propone "Parqueadero", que Finko rechazaba porque ya existe.
+- Pruebas: las 8 que fallaban en `main` quedan al día. Las de dólares salían a internet detrás de un proxy: `playwright.config.js` ya no lo usa.
 
 ### fix(anotar): pagar la tarjeta de crédito baja la deuda · 2026-12-24
 
@@ -657,26 +667,3 @@ Prueba en un iPhone emulado de DIC.4, NIV.2, TRM.1, CUO.2 y ETP.2. Fichas [docum
 - Avanzado: sin felicitaciones ni sugerencias en Límites, sin "lo recomendado es el 20 %" en Ahorro, sin el aviso del costo del avance, sin el aviso "Tus avances" en Inicio y sin la razón al pie de la tarjeta de reparto. Los hechos siguen para todos.
 - Intermedio no cambia. Ajustes dice qué cambia en cada nivel.
 - Tests: 3 unitarios nuevos (`niveles-piezas.test.js`). SW v998.
-
-### fix(integraciones): TRM.1, el dólar de hoy es la TRM vigente · 2026-12-20
-
-[ADR 246](DECISIONS/246-trm-vigente-de-la-superfinanciera.md), ficha [configuracion](contexto/configuracion.md). El domingo mostraba $3.459,43 (TRM del viernes 18) y la vigente era $3.445,69 (19 al 21 de dic): Frankfurter no trae la TRM del fin de semana.
-- El dólar sale primero de datos.gov.co (`32sa-8pi3`, Superfinanciera), la fila con vigencia hasta hoy; Frankfurter queda de respaldo.
-- La cotización guarda `hasta`: con vigencia que cubre hoy no se pide otra vez, y se lee "TRM del 19 de dic al 21 de dic".
-- Tests: 7 unitarios (`trm-vigente.test.js`). SW v997.
-
-### feat(niveles): NIV.2a, Principiante no ve Inversión · 2026-12-20
-
-[ADR 230](DECISIONS/230-niveles-de-experiencia.md) D12, ficha [niveles](contexto/niveles.md). Pedido directo: quien elige Principiante seguía viendo Inversión.
-- Pieza `ahorro-inversion` (Intermedio y Avanzado): fuera del sidebar, la pestaña de Ahorro, la hoja "¿Para qué sirve?" de Ahorro ("tres lugares") y los accesos a Inversión del asistente de distribución.
-- Con una inversión ya anotada, Principiante la sigue viendo; `#inversion` y la lección de Aprende siguen abriendo (nada se bloquea, D2).
-- `seOfreceLugar()` en `infra/nivel.js` y `data-pieza` sincronizado por `ui/piezas.js` en cada render y al cambiar de nivel.
-- Tests: 7 unitarios (`niveles-piezas.test.js`). SW v996.
-### feat(documentos): DIC.4, cada apartado con su forma · 2026-12-20
-
-[ADR 245](DECISIONS/245-cada-apartado-con-su-forma.md), ficha [documentos](contexto/documentos.md). La hoja de la voz era igual en todas las secciones y el escáner ponía siempre "Registrar como gasto" primero.
-- **Tres formas de contarlo:** "Hablar", "Escanear un recibo" y "Pegar un mensaje" (el del banco, que no estaba en esta hoja); "Escribir a mano" al final. "Revisar" sale: "Listo" aparece solo con texto escrito, porque la voz ya lee sola al terminar. El recuadro trae el ejemplo de cada sección.
-- **Deudas pregunta primero** "¿Con quién es la deuda?" (entidad o persona) y Por pagar "¿Qué vas a agregar?"; lo dicho después ya es de ese tipo y "Escribir a mano" abre ese formulario.
-- **El escáner pone primero lo de la sección:** en Fijos, y en Gastos con una cuenta de servicios o de una empresa como EPM o Claro, el gasto fijo (su pago o crearlo) va antes que "Registrar como gasto"; en Deudas, el abono.
-- La fecha de la cuenta de Claro no cambia: el 1 es la fecha de factura; el fijo toma el 15 (pago oportuno) y el pago, la fecha de hoy (D4).
-- Tests: 9 unitarios nuevos (`apartado.test.js`, `dictado.test.js`). SW v995.

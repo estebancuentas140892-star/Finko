@@ -1060,10 +1060,11 @@ test.describe('MV2 - hojas con el dedo (ADR 118)', () => {
   test('deslizar la hoja hacia abajo la cierra; un tirón corto la deja en su sitio', async ({ page }) => {
     await seedConGastos(page);
     await page.goto('/#gast');
-    const fila = page.locator('#lista-gastos .list-item--detalle').first();
+    // DIA.1 (ADR 276): el gasto se toca y sube su recibo.
+    const fila = page.locator('#lista-gastos .dia-gasto').first();
     await expect(fila).toBeVisible({ timeout: 10_000 });
-    await fila.locator('.list-item__detalle').tap();
-    const hoja = page.locator('#modal-gasto[data-open] > .modal');
+    await fila.tap();
+    const hoja = page.locator('#modal-dia[data-open] > .modal');
     await expect(hoja).toBeVisible();
     // La hoja entra y vuelve con una transición: se mide quieta, cuando dos
     // lecturas seguidas dan la misma altura.
@@ -1091,14 +1092,14 @@ test.describe('MV2 - hojas con el dedo (ADR 118)', () => {
     };
 
     await arrastrar(30, 6);
-    await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(1);
+    await expect(page.locator('#modal-dia[data-open]')).toHaveCount(1);
     await expect(hoja).not.toHaveAttribute('data-arrastre');
     // Vuelve a su sitio: el siguiente dedo tiene que caer sobre ella.
     await quieta();
     expect(Math.round((await hoja.boundingBox()).y)).toBe(Math.round(caja.y));
 
     await arrastrar(220, 10);
-    await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(0);
+    await expect(page.locator('#modal-dia[data-open]')).toHaveCount(0);
   });
 });
 
@@ -1845,19 +1846,19 @@ test.describe('FORM.2f - Gasto fijo y cuenta por preguntas (ADR 142 D5)', () => 
     // Sin nombre ni ícono no sigue.
     await seguir.click();
     await expect(titulo).toHaveText('Crea tu categoría');
-    await form.locator('#gfijo-categoria-nueva-nombre').fill('Parqueadero');
+    await form.locator('#gfijo-categoria-nueva-nombre').fill('Clases de inglés');
     await form.locator('[data-pregunta-on] .icono-picker__btn[data-icon="c-carro"]').click();
     await seguir.click();
     await expect(titulo).toHaveText('¿Cada cuánto y qué día?');
-    await expect(form.locator('#gfijo-papel-que')).toHaveText('Parqueadero');
+    await expect(form.locator('#gfijo-papel-que')).toHaveText('Clases de inglés');
     await form.locator('[data-dia="10"]').click();
     await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
     await form.locator('button[type="submit"]').click();
     await expect(page.locator('#modal-gasto-fijo[data-open]')).toHaveCount(0);
-    await expect.poll(async () => (await leerEstado(page)).compromisos?.at(-1)?.descripcion).toBe('Parqueadero');
+    await expect.poll(async () => (await leerEstado(page)).compromisos?.at(-1)?.descripcion).toBe('Clases de inglés');
     const estado = await leerEstado(page);
-    expect(estado.compromisos.at(-1)).toMatchObject({ categoria: 'Parqueadero', monto: 40_000, diaPago: 10 });
-    expect(estado.categoriasPersonalizadas.at(-1)).toMatchObject({ nombre: 'Parqueadero', icono: 'c-carro', seccion: 'fijo' });
+    expect(estado.compromisos.at(-1)).toMatchObject({ categoria: 'Clases de inglés', monto: 40_000, diaPago: 10 });
+    expect(estado.categoriasPersonalizadas.at(-1)).toMatchObject({ nombre: 'Clases de inglés', icono: 'c-carro', seccion: 'fijo' });
   });
 
   test('la cuenta pregunta dónde, qué tipo y cuánto, y editar abre en el resumen', async ({ page }) => {

@@ -19,7 +19,7 @@ import { textoPorcentaje } from '../infra/indicadores.js';
 import { nombreMes, prefijoMesBloque, primerMesFinko } from '../infra/mes-bloque.js';
 import { desdeMiles, miles } from '../infra/miles.js';
 import { esFijoEnOtraMoneda, redondearEnMoneda, textoEnMoneda } from '../infra/monedas.js';
-import { nivelActual } from '../infra/nivel.js';
+import { nivelActual, seMuestra } from '../infra/nivel.js';
 import { fechaPagoDelMes } from '../infra/pago-compromiso.js';
 import { montosOcultos } from '../infra/privacidad.js';
 import { SALDO_MASCARA, renderAll } from '../infra/render.js';
@@ -314,7 +314,7 @@ const HOJAS = {
       ${esFijoEnOtraMoneda(c) ? vista.htmlCadaVez({ cuanto: textoEnMoneda(c.montoOriginal, c.moneda), pesos: pesosEstimados(cobroDelFijo(c)) }) : ''}
       ${_seCorrigeElValor(c, s) ? `<div class="dia-dato"><label for="fijo-corregir-monto">${s.pago ? 'Cuánto pagaste' : s.estimado ? 'Cuánto llega, más o menos' : 'Cuánto es'}</label><span class="dia-dato__valor"><span aria-hidden="true">$</span><input type="text" id="fijo-corregir-monto" inputmode="numeric" autocomplete="off" data-miles value="${esc(miles(s.monto))}"></span></div>` : ''}
       <div class="dia-dato"><label for="fijo-corregir-nombre">Cómo se llama</label><input type="text" id="fijo-corregir-nombre" maxlength="60" autocomplete="off" value="${esc(nombreDelFijo(c))}"></div>
-      ${!esFijoEnOtraMoneda(c) && !c.cuotasTotal && !cambiaElValor(c) ? anotar.htmlFichaDeLaMoneda(null, 'fijo-hoja') : ''}
+      ${!esFijoEnOtraMoneda(c) && !c.cuotasTotal && !cambiaElValor(c) && seMuestra('otra-moneda') ? anotar.htmlFichaDeLaMoneda(null, 'fijo-hoja') : ''}
       ${nivelActual() === 'principiante' ? '' : anotar.enlace({ texto: 'Ver todos los datos', accion: 'fijo-datos' })}`,
     pie: anotar.boton({ texto: 'Guardar', accion: 'fijo-guardar' }),
   }),

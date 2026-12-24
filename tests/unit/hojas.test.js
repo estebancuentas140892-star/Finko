@@ -106,6 +106,30 @@ describe('el atrás del sistema y Escape (ADR 118)', () => {
     expect(vigias[0].destruido).toBe(false);
   });
 
+  it('deslizar hacia abajo la cierra, con los dos nombres que da el navegador a "pegada abajo"; centrada, no', () => {
+    const dedo = (tipo, y) => hoja('hoja-a').querySelector('.modal').dispatchEvent(
+      Object.assign(new Event(tipo, { bubbles: true, cancelable: true }), { touches: tipo === 'touchend' ? [] : [{ clientX: 100, clientY: y }] }));
+    const estiloReal = window.getComputedStyle;
+    const deslizada = (alineada) => {
+      window.getComputedStyle = () => ({ alignItems: alineada });
+      abrirModal(hoja('hoja-a'));
+      dedo('touchstart', 100);
+      dedo('touchmove', 200);
+      dedo('touchmove', 320);
+      dedo('touchend');
+      const cerrada = !('open' in hoja('hoja-a').dataset);
+      cerrarModal(hoja('hoja-a'));
+      return cerrada;
+    };
+    try {
+      expect(deslizada('flex-end')).toBe(true);
+      expect(deslizada('flow-end')).toBe(true); // Chrome 159
+      expect(deslizada('center')).toBe(false);
+    } finally {
+      window.getComputedStyle = estiloReal;
+    }
+  });
+
   it('Escape cierra la de arriba, y el fondo sigue inerte mientras quede otra', async () => {
     abrirModal(hoja('hoja-a'));
     abrirModal(hoja('hoja-b'));
