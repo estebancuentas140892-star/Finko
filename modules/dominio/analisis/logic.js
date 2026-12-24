@@ -12,13 +12,13 @@ import { totalGastosMes, gastosMes, gastosPorCategoria, detectarHormigas }
   from '../gastos/logic.js';
 import { calcularTotalCompromisos, compromisosActivos, esDeuda } from '../compromisos/logic.js';
 import { calcularTotalCuentas }                         from '../tesoreria/logic.js';
-import { metasActivas }                                 from '../metas/logic.js';
+import { metasSinUsar }                                 from '../metas/logic.js';
 import { apartadosActivos }                             from '../apartados/logic.js';
 import { calcularTotalInvertido }                       from '../inversiones/logic.js';
 import { calcularTotalPorCobrar, calcularPrestamosSinCuenta } from '../personales/logic.js';
 import { UVT, TOPES_RENTA_UVT, UMBRAL_ALERTA_RENTA }    from '../../core/constants.js';
 import { estimarIngresoAnual, FACTOR_ANUAL_INGRESO }    from '../../infra/financiero.js';
-import { gastosDeConsumo, esConsumo, saleDelIngreso }  from '../../infra/naturaleza.js';
+import { gastosDeConsumo, esConsumo, saleDelIngreso, saleDeLoAhorrado } from '../../infra/naturaleza.js';
 import { pagosPendientesDelMes }                        from '../../infra/estado-obligacion.js';
 import { gastosHormiga }                                from '../../infra/hormiga.js';
 
@@ -84,6 +84,7 @@ export function repartirPorcentajes(valores) {
  *
  * Las metas/apartados se cuentan como activo porque, contablemente, ese dinero
  * pertenece al usuario aunque esté "comprometido" para un objetivo específico.
+ * Cumplirlos no lo gasta: salen del total con "Ya la usé" (ADR 295 D1).
  *
  * @param {import('../../core/state.js').Cuenta[]}    cuentas
  * @param {import('../../core/state.js').Meta[]}      metas
@@ -94,7 +95,7 @@ export function repartirPorcentajes(valores) {
  */
 export function calcularActivos(cuentas, metas, apartados = [], inversiones = [], personales = []) {
   const totalCuentas = calcularTotalCuentas(cuentas);
-  const totalMetas   = metasActivas(metas)
+  const totalMetas   = metasSinUsar(metas)
     .reduce((acc, m) => acc + (m.montoActual ?? 0), 0);
   const totalApartados = apartadosActivos(apartados)
     .reduce((acc, a) => acc + (Number(a.montoActual) || 0), 0);
@@ -965,6 +966,9 @@ export function calcularEstadoRenta(state, anio) {
   const valorPB = patrimonioBruto(s.cuentas, s.inversiones);
   const valorCG = totalGastosAnio(s.gastos, anio);
   const valorIB = estimarIngresosBrutosAnio(s.ingresos, s.ingresosPuntuales, anio);
+  const valorTC = (Array.isArray(s.gastos) ? s.gastos : [])
+    .filter(g => g?.consumoTC && String(g.fecha).startsWith(`${anio}-`))
+    .reduce((a, g) => a + (Number(g.monto) || 0), 0);
 
   // Valores manuales del año (K.4). Solo cuentan los campos efectivamente
   // registrados como número finito; un 0 explícito es "medido en cero".
@@ -975,7 +979,7 @@ export function calcularEstadoRenta(state, anio) {
     Object.prototype.hasOwnProperty.call(man, k) && Number.isFinite(Number(man[k])) && Number(man[k]) >= 0;
   const valorManual = (k) => (provisto(k) ? Number(man[k]) : 0);
   const tipManual = (k, base) =>
-    provisto(k) ? 'Valor que registraste manualmente en Configuración.' : base;
+    provisto(k) ? 'Valor que registraste manualmente en Ajustes.' : base;
 
   const construir = (id, etiqueta, topeUVT, valor, medible, tip) => {
     const tope = topeUVT * uvt;
@@ -1011,18 +1015,21 @@ export function calcularEstadoRenta(state, anio) {
         provisto('ingresosBrutos') ? valorManual('ingresosBrutos') : valorIB,
         provisto('ingresosBrutos') || valorIB > 0,
         tipManual('ingresosBrutos', valorIB > 0
-          ? `Estimación: tus ingresos registrados proyectados al año completo, más los ingresos puntuales de ${anio}. Regístralo en Configuración si tu año real fue otro.`
-          : 'Finko no ve ingresos registrados. Agrégalos en Ingresos, o escribe el total del año en Configuración.')),
+          ? `Estimación: tus ingresos registrados proyectados al año completo, más los ingresos puntuales de ${anio}. Regístralo en Ajustes si tu año real fue otro.`
+          : 'Finko no ve ingresos registrados. Agrégalos en Ingresos, o escribe el total del año en Ajustes.')),
       construir('patrimonioBruto', 'Patrimonio bruto a 31 dic',      t.patrimonioBruto, valorPB, true,
         'Saldos de cuentas activas más monto invertido.'),
       construir('consumosTotales', 'Compras y consumos totales',     t.consumosTotales, valorCG, true,
         'Suma de tus gastos registrados durante el año.'),
       construir('consumosTC',      'Consumos con tarjeta de crédito', t.consumosTC,
-        valorManual('consumosTC'), provisto('consumosTC'),
-        tipManual('consumosTC', 'Finko no distingue tarjeta de crédito. Regístralos en Configuración para incluirlos.')),
+        provisto('consumosTC') ? valorManual('consumosTC') : valorTC,
+        provisto('consumosTC') || valorTC > 0,
+        tipManual('consumosTC', valorTC > 0
+          ? `Suma de las compras con tarjeta que anotaste en ${anio}. Si faltan, escribe el total en Ajustes.`
+          : 'No tienes compras con tarjeta anotadas este año. Si las hubo, escribe el total en Ajustes.')),
       construir('consignaciones',  'Consignaciones y depósitos',     t.consignaciones,
         valorManual('consignaciones'), provisto('consignaciones'),
-        tipManual('consignaciones', 'Finko no separa consignaciones de otros ingresos. Regístralas en Configuración para incluirlas.')),
+        tipManual('consignaciones', 'Finko no separa consignaciones de otros ingresos. Regístralas en Ajustes para incluirlas.')),
     ],
   };
 }
@@ -1634,7 +1641,9 @@ export function datosCategoria(gastos, categoria, tipo, anclaISO, hoyISO, nombre
  *   consumo (ADR 266 D1): para quien empieza, lo que salió es todo lo que
  *   dejó su bolsillo, también la cuota de una deuda y el pago de un fijo. La
  *   compra con tarjeta de crédito no sale todavía: sale cuando se paga la
- *   tarjeta, y se dice aparte (`conTarjeta`). Así entró - salió = te queda.
+ *   tarjeta, y se dice aparte (`conTarjeta`). Lo que pagó una meta o una
+ *   reserva tampoco, y también se dice (`conAhorros`, ADR 295 D1). Así
+ *   entró - salió = te queda.
  * - **En qué se fue** reparte lo mismo que suma Salió: las barras cuadran
  *   con la cifra de arriba.
  * - `anterior` es lo que salió el mes pasado a la misma altura, para decir
@@ -1669,9 +1678,11 @@ export function tuMesEnTresRespuestas(gastos, ingresosPuntuales, hoyISO, opcione
   const salen = todos.filter(x => saleDelIngreso(x) && (Number(x?.monto) || 0) > 0);
   const delMes = salen.filter(x => enMes(x));
   const salio = delMes.reduce((s, x) => s + (Number(x.monto) || 0), 0);
-  const conTarjeta = todos
-    .filter(x => !saleDelIngreso(x) && enMes(x))
+  const sumaDelMes = (cual) => todos
+    .filter(x => cual(x) && enMes(x))
     .reduce((s, x) => s + (Number(x.monto) || 0), 0);
+  const conTarjeta = sumaDelMes(x => x?.consumoTC === true);
+  const conAhorros = sumaDelMes(saleDeLoAhorrado);
   const previo = periodoAnteriorALaAltura(rango, hoyISO);
   const anterior = _sumaEntre(salen, previo.desde, previo.hasta);
 
@@ -1693,6 +1704,7 @@ export function tuMesEnTresRespuestas(gastos, ingresosPuntuales, hoyISO, opcione
     categorias: categoriasDelPeriodo(delMes),
     quedan: entro - salio,
     conTarjeta,
+    conAhorros,
     anterior,
     diaDelMes,
     ultimoDia,
@@ -1746,6 +1758,8 @@ export function consejosDelMes(d) {
     const alCierre = Math.round((d.salio / d.diaDelMes) * d.ultimoDia);
     if (alCierre > d.entro) lista.push({ tipo: 'ritmo', tono: 'atencion', monto: alCierre, monto2: d.entro });
   }
+  // Lo que pagó con lo guardado: no está en Salió, y se dice por qué.
+  if (d.conAhorros > 0) lista.push({ tipo: 'ahorros', tono: 'bien', monto: d.conAhorros });
   // 5. Va más rápido que el mes pasado a esta misma fecha (10 % de margen).
   if (d.anterior > 0 && d.salio > d.anterior * 1.1) {
     lista.push({ tipo: 'mas-que-antes', tono: 'ojo', monto: d.salio - d.anterior });

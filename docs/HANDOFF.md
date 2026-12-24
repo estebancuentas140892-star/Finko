@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-24. Última tarea cerrada: ORD.2, documentos fáciles de leer. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-24. Última tarea cerrada: volver a aceptar la Política de privacidad (LEG.3). En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,32 +17,32 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8422/8423 (2026-12-23): falla solo `a11y.test.js`, el falso positivo de la axe-core 4.11 que fija `pnpm-lock.yaml` (con la 4.14 pasa) |
-| Tests E2E | 1.190 pasan, 8 fallan (2026-12-23), igual en `main`: `a11y-gastos`, `movil-mv2`; `anotar`, `monedas` e `integraciones` en dólares. `nube`, `primer-uso` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 8436/8436 (2026-12-24) |
+| Tests E2E | 1.196 pasan, 8 fallan (2026-12-24), las mismas en `main`: `a11y-gastos` (2), `anotar` (2), `integraciones` y `monedas` (dólares), `movil-mv2` (2). `nube` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
 | `onclick` / `window.X` en módulos | 0 / 0. `style=""` es 0 en HTML estático, no en el HTML que generan los módulos (29 usos) |
-| Errores abiertos | **0** (BUG-027 cerrado el 2026-11-15). Detalle: [`BUGS.md`](BUGS.md) |
+| Errores abiertos | **7** (BUG-041, 042, 044, 046, 047, 051 y 052). Detalle: [`BUGS.md`](BUGS.md) |
 
 ---
 
 ## 2. Últimas 5 tareas cerradas
 
+**Volver a aceptar la Política de privacidad - 2026-12-24**
+Paquete legal en Borrador v0.2: el aviso dice qué cambió; no se le pide al teléfono de un niño (LEG.3). SW v1069.
+
+**Seis errores de la revisión - 2026-12-23**
+Lo reunido cuenta hasta que se usa, y otros cinco ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). SW v1068.
+
 **Documentos fáciles de leer - 2026-12-24**
 Abren con "Para qué sirve", con pasos numerados, tablas y viñetas; la regla queda en [METODO](METODO.md), sección 7 (ORD.2).
-
-**Trabajar y diseñar igual en las dos cuentas - 2026-12-23**
-[METODO](METODO.md), [DISENO](DISENO.md) y pruebas en los tres niveles (REL.2).
 
 **El + pregunta lo de la sección - 2026-12-23**
 Y en Inicio abre "Apunte rápido" ([ADR 293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)). SW v1067.
 
 **Tus recordatorios en el Calendario - 2026-12-23**
 Lo que no es un pago, con hora, repetición y aviso; al teléfono con el archivo de los pagos ([ADR 292](DECISIONS/292-tus-recordatorios.md)). SW v1066.
-
-**Los archivos se juntan al publicar - 2026-12-23**
-Abrir baja de 3,5 a 1,1 s ([ADR 294](DECISIONS/294-los-archivos-se-juntan-al-publicar.md)). SW v1065.
 
 ---
 

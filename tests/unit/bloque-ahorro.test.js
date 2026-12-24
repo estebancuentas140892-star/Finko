@@ -81,11 +81,13 @@ describe('el punto de Reservas (ADR 104 D3)', () => {
     recurrente: true, periodoMeses: 12, ...extra,
   });
 
-  it('cuenta las reservas recurrentes que ya reunieron su dinero', () => {
+  it('cuenta las reservas que ya reunieron su dinero y no se han usado', () => {
     expect(estadoBloqueAhorro({ apartados: [reserva()] })).toEqual({ reservasListas: 1 });
     expect(estadoBloqueAhorro({ apartados: [reserva({ montoActual: 100_000 })] }))
       .toEqual({ reservasListas: 0 });
     expect(estadoBloqueAhorro({ apartados: [reserva({ recurrente: false, completado: true })] }))
+      .toEqual({ reservasListas: 1 });
+    expect(estadoBloqueAhorro({ apartados: [reserva({ recurrente: false, completado: true, usadaEl: '2026-12-20' })] }))
       .toEqual({ reservasListas: 0 });
     expect(estadoBloqueAhorro({})).toEqual({ reservasListas: 0 });
   });
@@ -94,13 +96,13 @@ describe('el punto de Reservas (ADR 104 D3)', () => {
     document.body.innerHTML = htmlBarraBloqueAhorro();
     sincronizarBloqueAhorro({ reservasListas: 1 });
     expect(celda('apartados').querySelector('.bloque-tabs__badge').hidden).toBe(false);
-    expect(celda('apartados').getAttribute('aria-label')).toBe('Reservas, una lista para reiniciar');
+    expect(celda('apartados').getAttribute('aria-label')).toBe('Reservas, una lista para usar');
   });
 
   it('sin reservas listas no hay punto y el nombre vuelve a ser el corto', () => {
     document.body.innerHTML = htmlBarraBloqueAhorro();
     sincronizarBloqueAhorro({ reservasListas: 2 });
-    expect(celda('apartados').getAttribute('aria-label')).toBe('Reservas, 2 listas para reiniciar');
+    expect(celda('apartados').getAttribute('aria-label')).toBe('Reservas, 2 listas para usar');
     sincronizarBloqueAhorro({ reservasListas: 0 });
     expect(celda('apartados').querySelector('.bloque-tabs__badge').hidden).toBe(true);
     expect(celda('apartados').getAttribute('aria-label')).toBe('Reservas');

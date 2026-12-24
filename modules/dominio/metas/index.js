@@ -22,7 +22,7 @@ import { f, hoy, esc as _esc } from '../../infra/utils.js';
 import { resolverPagoConPreferida, mensajeSinSaldo } from '../../infra/cuenta-helper.js';
 import { wireIconoPicker, resetIconoPicker } from '../../infra/icon-picker.js';
 import { validarGuardadoEn, cuentaDeGuardado } from '../../infra/guardado-en.js';
-import { validarMeta, normalizarMeta, validarAbono, calcularProgreso, avisoDeAporte, generarPlanAportes } from './logic.js';
+import { validarMeta, normalizarMeta, validarAbono, calcularProgreso, avisoDeAporte, generarPlanAportes, gastoDeMetaUsada } from './logic.js';
 import { renderListaMetas, renderFormMeta, renderFormAbonoMeta, metasEnTelefono } from './view.js';
 import { renderBannerProposito } from '../../ui/proposito.js';
 import { htmlDetalleMeta, htmlFechaMeta, planFechaMeta, htmlPlanFechaMeta, vivaNuevaMeta, fechaLargaMeta, fechaDiaMes, vivaAporteMeta } from './detalle.js';
@@ -191,6 +191,44 @@ async function _eliminarMeta(el) {
   eliminar('metas', id);
   renderListaMetas();
   announce(`Meta "${meta.nombre}" eliminada.`);
+}
+
+/**
+ * "Ya la usé" de una meta cumplida (ADR 295 D1): sale de lo que tienes y lo
+ * reunido queda como gasto en Otros, igual que en una reserva (ADR 145 D4).
+ * El aviso trae "Deshacer".
+ * @param {HTMLElement} el
+ */
+async function _usarMeta(el) {
+  const meta = S.metas.find(m => m.id === el.dataset.id);
+  if (!meta || meta.usadaEl) return;
+
+  const reunido = montosOcultos('metas') ? SALDO_MASCARA_CUENTA : f(Number(meta.montoActual) || 0);
+  const ok = await confirmar({
+    titulo:         'Ya usé este dinero',
+    mensaje:        `Los ${reunido} de "${meta.nombre}" quedan como un gasto en "Otros", sin tocar tus cuentas: ese dinero salió cuando lo apartaste. Puedes cambiarle la categoría en Gastos.`,
+    confirmarTexto: 'Sí, ya lo usé',
+  });
+  if (!ok) return;
+
+  const gasto = gastoDeMetaUsada(meta, hoy());
+  const gastoId = gasto ? guardar('gastos', gasto).id : null;
+  editar('metas', meta.id, { usadaEl: hoy() });
+  renderListaMetas();
+  mostrarToast({
+    titulo:  `Usaste ${reunido} de ${meta.nombre}`,
+    detalle: 'Quedó como gasto en Otros',
+    tono:    'ok',
+    accion:  {
+      texto: 'Deshacer',
+      alTocar: () => {
+        if (gastoId) eliminar('gastos', gastoId);
+        if (S.metas.some(m => m.id === meta.id)) editar('metas', meta.id, { usadaEl: undefined });
+        renderListaMetas();
+        announce('La meta vuelve a como estaba.');
+      },
+    },
+  });
 }
 
 /** @param {HTMLElement} el */
@@ -668,6 +706,7 @@ export function initMetas() {
   registrarAccion('editar-meta',   _editarMeta);
   registrarAccion('eliminar-meta', _eliminarMeta);
   registrarAccion('abonar-meta',   _abrirAbonoMeta);
+  registrarAccion('usar-meta',     _usarMeta);
   registrarAccion('meta-fecha',    (el) => _abrirFechaMeta(el.dataset.id));
 
   // ADR 133 D5: en el teléfono cada meta es una fila que abre su hoja

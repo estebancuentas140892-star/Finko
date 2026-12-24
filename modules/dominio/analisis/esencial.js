@@ -110,6 +110,11 @@ export function textoConsejo(c, m) {
         titulo: 'Compraste con tarjeta de crédito',
         texto: `Esas compras suman <strong>${m(c.monto)}</strong>. No salen hoy, pero las pagas después. Si las difieres a cuotas, te cobran intereses.`,
       };
+    case 'ahorros':
+      return {
+        titulo: 'Usaste lo que habías guardado',
+        texto: `Fueron <strong>${m(c.monto)}</strong>. No cuentan en lo que salió este mes, porque ya los tenías apartados. Para eso ahorraste.`,
+      };
     case 'sin-ingresos':
       return {
         titulo: 'Anota lo que te entra',

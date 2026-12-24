@@ -129,6 +129,32 @@ export function progresoDeBolsa(objetivo, actual) {
 }
 
 /**
+ * El gasto que deja "Ya la usé" en una reserva o en una meta cumplida
+ * ([ADR 145](../../docs/DECISIONS/145-los-aportes-de-metas-y-reservas-tienen-fecha.md) D4,
+ * ADR 295 D1): lo que se usó, en "Otros", con su nombre y sin efecto en el
+ * saldo de ninguna cuenta (ese dinero salió con cada aporte). `null` si no se
+ * usó nada. Sin `id`: lo pone quien lo guarda.
+ *
+ * @param {{ id: string, nombre?: string }|null} bolsa
+ * @param {number} liberado COP que la bolsa deja de tener.
+ * @param {string} hoyISO YYYY-MM-DD.
+ * @param {'apartadoId'|'metaId'} campo El campo del gasto que apunta a la bolsa.
+ * @returns {Omit<import('../core/state.js').Gasto, 'id'>|null}
+ */
+export function gastoDeBolsaUsada(bolsa, liberado, hoyISO, campo) {
+  const monto = Number(liberado) || 0;
+  if (!bolsa || monto <= 0) return null;
+  return {
+    monto,
+    categoria:      'Otros',
+    descripcion:    String(bolsa.nombre ?? '').trim() || (campo === 'metaId' ? 'Meta' : 'Reserva'),
+    fecha:          hoyISO,
+    [campo]:        bolsa.id,
+    sinEfectoSaldo: true,
+  };
+}
+
+/**
  * Reparte una lista de bolsas en dos grupos: las que tienen fecha, ordenadas
  * por la que vence primero, y las que no la tienen.
  *

@@ -93,6 +93,12 @@ describe('datosDelExtracto()', () => {
     expect(d.salio).toBe(0);
   });
 
+  it('una compra con tarjeta tampoco movió tus saldos (ADR 295 D3)', () => {
+    const d = datos([gasto('g1', '2026-11-05', 10_000, { cuentaId: null, compromisoId: 'd1', consumoTC: true })]);
+    expect(d.sinCuenta).toBe(1);
+    expect(d.salio).toBe(0);
+  });
+
   it('más de siete categorías: el resto se junta en "Otras"', () => {
     const cats = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'];
     const d = datos(cats.map((c, i) => gasto(`g${i}`, '2026-11-05', 1000 * (10 - i), { categoria: c })));

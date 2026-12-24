@@ -100,8 +100,13 @@ describe('lineasMas()', () => {
 describe('gastosDelMes()', () => {
   it('cuenta y suma solo el mes, y dice en qué más', () => {
     expect(gastosDelMes([gasto('1', 'A', 5), gasto('2', 'B', 7), gasto('3', 'A', 4), gasto('4', 'B', 99, '2026-11-01')], '2026-12'))
-      .toEqual({ cuantos: 3, total: 16, mayor: { nombre: 'A', monto: 9 } });
+      .toEqual({ cuantos: 3, total: 16, consumo: 16, mayor: { nombre: 'A', monto: 9 } });
     expect(gastosDelMes(undefined, '2026-12').mayor).toBeNull();
+  });
+
+  it('la compra con tarjeta y su pago no se suman dos veces (ADR 295 D3)', () => {
+    const r = gastosDelMes([{ ...gasto('1', 'Ropa', 90), consumoTC: true }, gasto('2', 'Deudas', 100), gasto('3', 'Mercado', 50)], '2026-12');
+    expect(r).toEqual({ cuantos: 3, total: 150, consumo: 140, mayor: { nombre: 'Ropa', monto: 90 } });
   });
 });
 

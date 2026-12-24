@@ -38,3 +38,4 @@
 
 - 2026-12-22 INI.11 (ADR 284): la lista, la hoja y el Calendario; salen los avisos repetidos de las secciones.
 - 2026-12-23 MEJ.6c ([ADR 292](../DECISIONS/292-tus-recordatorios.md)): tus recordatorios entran con los demás avisos, con "Ver" al Calendario.
+- 2026-12-23 ([ADR 295](../DECISIONS/295-errores-pequenos-de-la-revision.md) D7): el aviso de la copia abre "Guardar una copia"; "cuál deuda pagar primero" solo con más de una.

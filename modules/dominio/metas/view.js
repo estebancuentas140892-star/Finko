@@ -163,7 +163,7 @@ function _lineaFondo() {
   } else {
     const c = coberturaFondo(S.ahorro, S.compromisos);
     if (!c || c.meses >= c.metaMeses) return '';
-    frase = `Tu fondo de emergencia va en <b>${mesesEnPalabras(c.meses)} de ${c.metaMeses}</b>. Conviene completarlo primero.`;
+    frase = `Tu fondo de emergencia va en <b>${mesesEnPalabras(c.meses)} de ${c.metaMeses} ${c.metaMeses === 1 ? 'mes' : 'meses'}</b>. Conviene completarlo primero.`;
   }
   return `<p class="metas-fondo">${icon('ahorro')}<span class="metas-fondo__texto">${frase}</span> ${ir}</p>`;
 }
@@ -267,15 +267,23 @@ function _renderFilaCumplida(meta, oculto) {
     ? siluetaMeta(100, { forma, clave: `cumplida-${meta.id}`, decorativa: true })
     : _iconoMeta(meta, 'icon meta-fila__glifo');
 
+  // ADR 295 D1: la que ya se usó solo se lee; la otra se edita y ofrece usarla.
+  const usada = meta.usadaEl ? ` · usada el ${fechaLegible(meta.usadaEl)}` : '';
+  const datos = `
+        <span class="meta-fila__fig" aria-hidden="true">${figura}</span>
+        <span class="meta-fila__lb">${nombre}${usada}</span>
+        <span class="meta-fila__monto">${monto}</span>`;
+
   return `
     <div class="meta-fila" data-id="${id}" data-dom="metas">
-      <button class="meta-fila__btn" type="button"
+      ${usada ? `<div class="meta-fila__btn">${datos}
+      </div>` : `<button class="meta-fila__btn" type="button"
               data-action="editar-meta" data-id="${id}"
-              aria-label="Editar la meta cumplida ${nombre}, ${monto} logrados">
-        <span class="meta-fila__fig" aria-hidden="true">${figura}</span>
-        <span class="meta-fila__lb">${nombre}</span>
-        <span class="meta-fila__monto">${monto}</span>
+              aria-label="Editar la meta cumplida ${nombre}, ${monto} logrados">${datos}
       </button>
+      <button class="apartado-fila__accion" type="button"
+              data-action="usar-meta" data-id="${id}"
+              aria-label="Marcar ${nombre} como usada">Ya la usé</button>`}
       <button class="btn-icon meta-fila__eliminar" type="button"
               data-action="eliminar-meta" data-id="${id}"
               aria-label="Eliminar meta ${nombre}">

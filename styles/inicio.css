@@ -451,9 +451,11 @@
   }
 
   /* ── 10. LA LLEGADA (ADR 271) ─────────────────────────────── */
-  /* Mientras no hay casi nada anotado, solo la cifra y una cosa por hacer. */
-  #sec-dash[data-llegada] .bento--dash > :not(.banda-inicio, #panel-primeros-pasos) { display: none !important; }
+  /* Mientras no hay casi nada anotado, solo la cifra y una cosa por hacer. A
+     quien vuelve lo recibe "Qué bueno verte" y los primeros pasos esperan (ADR 295 D5). */
+  #sec-dash[data-llegada] .bento--dash > :not(.banda-inicio, #panel-regreso, #panel-primeros-pasos) { display: none !important; }
   .primeros-pasos:not([hidden]) { display: flex; flex-direction: column; gap: 8px; }
+  #panel-regreso:not([hidden]) + .primeros-pasos { display: none; }
 
   /* Sin cuentas: el saludo, la pregunta y los lugares. */
   #sec-dash .hero-inicio:has(> .hero-guia:not([hidden])) { padding: 0; }

@@ -7,7 +7,7 @@
  */
 
 import { esDeuda } from './modelo.js';
-import { estadoDelFijoEnMes } from '../../../infra/vencimientos.js';
+import { cuotaDelMes, estadoDelFijoEnMes } from '../../../infra/vencimientos.js';
 import { f } from '../../../infra/utils.js';
 
 // ── ABONOS A DEUDAS (ADR 002) ────────────────────────────────────
@@ -213,8 +213,9 @@ export function fechaUltimoAbono(gastos, compromisoId) {
  * Estado de pago de un compromiso en el mes indicado por `prefijoMes` ('YYYY-MM').
  *
  * - 'ninguno':  no hay abonos ese mes (una compra con la tarjeta no lo es).
- * - 'parcial':  hay abonos pero no cubren la cuotaMensual (solo aplica a deudas).
- * - 'completo': los abonos cubren o superan la cuotaMensual.
+ * - 'parcial':  hay abonos pero no cubren la cuota (solo aplica a deudas).
+ * - 'completo': los abonos cubren o superan la cuota de ese mes (`cuotaDelMes`:
+ *   comprar con la tarjeta después de pagarla no reabre el mes).
  *
  * Un gasto fijo (GAS.12b, ADR 187 D2): 'completo' si todos sus vencimientos
  * del mes tienen pago, contando que cada pago salda el vencimiento más viejo
@@ -234,7 +235,7 @@ export function estadoPagoMes(gastos, compromiso, prefijoMes) {
   if (totalAbonado <= 0) return 'ninguno';
 
   // Deudas: comparar abonos contra cuota mensual.
-  const cuota = Number(compromiso.cuotaMensual) || 0;
+  const cuota = cuotaDelMes(compromiso, gastos, prefijoMes);
   if (cuota <= 0) return 'completo';
   return totalAbonado >= cuota ? 'completo' : 'parcial';
 }
