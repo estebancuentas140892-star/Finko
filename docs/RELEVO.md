@@ -50,8 +50,8 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### BUG-041: "Te faltan" cuenta el ingreso que llega antes (ADR 302, cuenta de Esteban)
-- **Rama:** `claude/project-thread-8qjcbd`, [PR 135](https://github.com/estebancuentas140892-star/Finko/pull/135). Última subida: 2026-12-24, 1:58 p. m.
-- **Ya funciona:** terminado y probado en los tres niveles. SW v1078.
+- **Rama:** `claude/project-thread-8qjcbd`, [PR 135](https://github.com/estebancuentas140892-star/Finko/pull/135). Última subida: 2026-12-24, 6:07 p. m.
+- **Ya funciona:** terminado y probado en los tres niveles; 8.685 pruebas rápidas y 1.258 del navegador bien. SW v1078.
 - **Siguiente paso:** que Esteban decida si se publica. Al unirlo, el PR 134 lo trae a su rama.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
