@@ -13,7 +13,7 @@ import { miles } from '../infra/miles.js';
 import { esFijoEnOtraMoneda } from '../infra/monedas.js';
 import { parte } from '../infra/partes.js';
 import { SALDO_MASCARA } from '../infra/render.js';
-import { esc, f } from '../infra/utils.js';
+import { esc, f, htmlEnLineas } from '../infra/utils.js';
 import { cadaCuanto, cuandoSePaga, cuandoToca, diaDelMes, diaSemana, fechaLarga, mayuscula, mesDe, mesesEnPalabras, nombreDelFijo, textoCambia } from '../dominio/compromisos/fijos-textos.js';
 import { MESES_DE, cambiaElValor, mesMas } from '../dominio/compromisos/logic/fijos-mes.js';
 import { boton, enlace, filaPapel, htmlFicha, htmlFichaDeLaMoneda, htmlServicios } from './anotar-vista.js';
@@ -152,7 +152,7 @@ export const htmlCuantoLlego = ({ mes, valor, anterior, leer }) => ({
 /** El pago se lleva algo del fondo: se dice antes. */
 export const htmlUsaElFondo = ({ usa, queda }, oculto) => ({
   cuerpo: `
-    <p class="fijo-aviso">Para este pago usarías <b>${esc(_plata(usa, oculto))}</b> de tu fondo. Quedaría en <b>${esc(_plata(queda, oculto))}</b>.</p>
+    <p class="fijo-aviso">${htmlEnLineas([`Usarías <b>${esc(_plata(usa, oculto))}</b> de tu fondo`, `Quedaría en <b>${esc(_plata(queda, oculto))}</b>`])}</p>
     ${oculto ? '' : `<div class="fijo-barra" aria-hidden="true"><i style="flex-grow:${queda}"></i><i style="flex-grow:${usa}"></i></div>`}`,
   pie: boton({ texto: 'Sí, ya lo pagué', accion: 'fijo-si' }) + boton({ texto: 'Lo pagué con otra cuenta', accion: 'fijo-otra', principal: false }),
 });

@@ -115,7 +115,7 @@ function _htmlMasDetalle(state) {
       <div class="ini-detalle">
         ${icon('lightbulb')}
         <div>
-          <h2 class="ini-plan__titulo" id="primeros-pasos-t">¿Quieres ver más detalle?</h2>
+          <h2 class="ini-detalle__titulo" id="primeros-pasos-t">¿Quieres ver más detalle?</h2>
           <p>Ya anotaste ${state.gastos.length} gastos. Puedes ver límites, metas y comparaciones.</p>
         </div>
         <div class="ini-detalle__botones">

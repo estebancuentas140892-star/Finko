@@ -68,24 +68,14 @@ describe('pendientesDeInicio()', () => {
     expect(cuota).toMatchObject({ que: expect.stringMatching(/^La cuota /), pasa: 'vence mañana', botones: [{ texto: 'Ya la pagué' }] });
   });
 
-  it('si no alcanza dice cuánto falta; con un plan guardado ya no', () => {
-    const estado = { compromisos: [fijo('Arriendo', 31, 900_000)] };
-    const [falta] = lista(estado, { disponible: 500_000 });
-    expect(falta).toMatchObject({ clave: 'falta', tono: 'ambar', pasa: 'Te faltan', cifra: 400_000, luego: 'para tus pagos hasta el 31', botones: [{ accion: 'inicio-opciones' }] });
-    expect(lista(estado, { disponible: 500_000, conPlan: true })).toEqual([]);
-    expect(lista(estado, { disponible: 500_000, nivel: 'avanzado' })[0].cifra).toBe(400_000);
+  it('lo que falta para los pagos no está en la lista: va en la portada (ADR 301 D3)', () => {
+    for (const nivel of ['principiante', 'intermedio', 'avanzado']) expect(lista({ compromisos: [fijo('Arriendo', 31, 900_000)] }, { disponible: 500_000, nivel }), nivel).toEqual([]);
   });
 
-  it('no falta si un ingreso llega antes; si llega y no alcanza, dice cuánto falta con él (ADR 302)', () => {
-    const con = (diaPago, monto, nivel) => lista({
-      compromisos: [fijo('Arriendo', 31, 900_000)], ingresos: [{ id: 'i', descripcion: 'Sueldo', monto, frecuencia: 'Mensual', diaPago, activo: true }],
-    }, { disponible: 500_000, nivel });
-    for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
-      expect(con(30, 2_000_000, nivel), nivel).toEqual([]);
-      expect(con(30, 100_000, nivel)[0], nivel).toMatchObject({ clave: 'falta', cifra: 300_000, luego: 'para tus pagos hasta el 31', sub: 'Ya cuenta lo que te llega antes.' });
-    }
-    const [falta] = lista({ compromisos: [fijo('Arriendo', 30, 900_000)], ingresos: [{ id: 'i', descripcion: 'Sueldo', monto: 2_000_000, frecuencia: 'Mensual', diaPago: 31, activo: true }] }, { disponible: 500_000 });
-    expect(falta).toMatchObject({ cifra: 400_000, luego: 'para tus pagos hasta el 30', sub: '' });
+  it('un CDT sin plazo pide la fecha, y con la fecha ya no', () => {
+    const cdt = o => ({ inversiones: [{ id: 'v', nombre: 'CDT', tipo: 'CDT', monto: 2_000_000, tasa: 0.1, ...o }] });
+    expect(lista(cdt())).toMatchObject([{ clave: 'dato:plazo:v', parte: 'inversion', botones: [{ accion: 'resolver-dejar' }, { accion: 'inversion-editar', datos: { id: 'v' } }] }]);
+    expect(claves(cdt({ fechaInicio: '2026-07-04', plazoMeses: 6 }))).toEqual([]);
   });
 
   it('un límite pasado, hasta que se sube o se deja para otro mes', () => {
@@ -127,7 +117,7 @@ describe('pendientesDeInicio()', () => {
       otras: [{ clave: 'aviso:Ana', botones: [] }, { clave: 'aviso:debito', urgente: true, botones: [] }],
       repetido: { clave: 'gym', nombre: 'Gimnasio', veces: 3, frecuencia: 'Mensual', monto: 80_000 },
       completar: [{ tipo: 'gastos-sin-nombre', gastos: [gasto(5_000)], total: 5_000 }],
-    })).toEqual(['pago:Vencido', 'aviso:debito', 'falta', 'limite:p1', 'aviso:Ana', 'dato:interes:A', 'repetido:gym', 'sin-nombre']);
+    })).toEqual(['pago:Vencido', 'aviso:debito', 'limite:p1', 'aviso:Ana', 'dato:interes:A', 'repetido:gym', 'sin-nombre']);
   });
 
   it('la pregunta de un gasto que se repite trae sus dos respuestas', () => {
@@ -171,7 +161,7 @@ describe('la lista', () => {
 
   it('con el ojo puesto no hay ninguna cifra, tampoco en lo que oye el lector', () => {
     const todo = lista({ compromisos: [fijo('Arriendo', 18, 900_000)], presupuestos: [limite()], gastos: [gasto(136_000)] }, { disponible: 1_000 });
-    expect(todo).toHaveLength(3);
+    expect(todo).toHaveLength(2);
     expect(htmlPorResolver(todo, { oculto: true })).not.toMatch(/\$\s?\d/);
     expect(htmlLimitePasado(limite(), { gastado: 136_000, asignado: 100_000 }, { oculto: true })).not.toMatch(/\d{3}/);
   });

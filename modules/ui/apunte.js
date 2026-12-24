@@ -8,7 +8,7 @@
 
 import { icon } from '../infra/icons.js';
 import { parte } from '../infra/partes.js';
-import { esc, f } from '../infra/utils.js';
+import { esc, f, sinPunto } from '../infra/utils.js';
 import { boton, enlace, htmlFicha, htmlOido } from './anotar-vista.js';
 import * as datos from './mano-datos.js';
 import { FORMULARIOS } from './mano-tipos.js';
@@ -55,15 +55,20 @@ export function detalle(m, s, d) {
   }
 }
 
+const _PRESTAMO = new Set(['presto', 'deudas']);
+
 /** Cómo queda la cuenta, sobre el botón. */
 export function comoQueda(m, s, d) {
   if (!(m.monto > 0)) return '';
-  if (!['presto', 'deudas'].includes(m.tipo)) return datos.comoQueda(m, s, d);
+  if (!_PRESTAMO.has(m.tipo)) return datos.comoQueda(m, s, d);
   const c = datos.cuentaDe(m, s);
   if (!c) return 'Tus cuentas no cambian.';
   const saldo = Number(c.saldo) || 0;
   return m.tipo === 'presto' ? `En ${esc(c.nombre)} te quedan ${esc(d.plata(saldo - m.monto))}.` : `${esc(c.nombre)} sube a ${esc(d.plata(saldo + m.monto))}.`;
 }
+
+/** Lo mismo, para el aviso: cada dato en su línea. */
+export const lineasDeComoQueda = (m, s, d) => (m.monto > 0 && !_PRESTAMO.has(m.tipo) ? datos.lineasDeComoQueda(m, s, d) : sinPunto(comoQueda(m, s, d)));
 
 // ── LO QUE SE VE ─────────────────────────────────────────────────
 

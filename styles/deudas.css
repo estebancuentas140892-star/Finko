@@ -135,9 +135,6 @@
   .deu-fin p { margin: 0; font-size: 1.0625rem; line-height: 1.4; }
   .deu-fin .deu-fin__titulo { padding-bottom: 8px; font-family: var(--fk-font-display); font-size: 1.875rem; line-height: 1.15; font-weight: var(--fk-font-extrabold); letter-spacing: -0.03em; overflow-wrap: anywhere; }
 
-  .fk-toast__enlace { min-height: 44px; margin-top: 2px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fk-font-semibold); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-  .fk-toast__enlace:focus-visible { outline: 3px solid var(--fk-border-focus); outline-offset: 2px; }
-
   @media (prefers-reduced-motion: no-preference) {
     .deu-barra i { transition: width 350ms ease-out; }
     #modal-deuda .fijo-ficha { animation: dia-baja 280ms ease-out; }

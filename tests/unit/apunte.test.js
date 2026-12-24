@@ -43,7 +43,7 @@ describe('lo que queda y lo que no cuenta', () => {
     expect(apunte.comoQueda(m('presto', { cuentaId: null }), S, como())).toBe('Tus cuentas no cambian.');
   });
   it('sin valor no dice nada', () => expect(apunte.comoQueda(m('gasto', { monto: null }), S, como())).toBe(''));
-  it('pasar a una cuenta nueva la nombra', () => expect(apunte.comoQueda(m('transferir', { destinoId: cuentaNueva('Daviplata') }), S, como())).toContain(`Daviplata en ${f(50000)}`));
+  it('pasar a una cuenta nueva la nombra', () => expect(apunte.comoQueda(m('transferir', { destinoId: cuentaNueva('Daviplata') }), S, como())).toContain(`Daviplata queda en ${f(50000)}`));
   it('un préstamo no es un gasto ni un ingreso', () => {
     expect(texto(apunte.detalle(m('presto'), S, como()))).toBe(`Ana te debe ${f(50000)}. No cuenta como gasto.`);
     expect(texto(apunte.detalle(m('deudas'), S, como()))).toBe(`Le debes ${f(50000)} a Ana. No cuenta como ingreso.`);

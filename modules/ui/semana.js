@@ -27,6 +27,7 @@ import {
 import { calcularTotalCuentas } from '../dominio/tesoreria/logic.js';
 import { llegada } from './primeros-pasos.js';
 import { registrarAccion } from './actions.js';
+import { htmlRenglon } from './inicio-mes.js';
 import { abrirModal, cerrarModal } from './modales.js';
 
 const MQ_TELEFONO = '(max-width: 1023.98px)';
@@ -53,31 +54,30 @@ export function semanaALaVista() {
 
 // ── LA TARJETA ───────────────────────────────────────────────────
 
-/** La semana que pasó: "Del 14 al 20 de diciembre", con el primer día en grande. */
-function _htmlFecha() {
+/** La semana que pasó: "Del 14 al 20 de diciembre". */
+function _fechas() {
   const lunes = new Date(`${lunesDe(hoy())}T12:00:00`);
   const dia = (resta) => new Date(lunes.getFullYear(), lunes.getMonth(), lunes.getDate() - resta);
   const fin = dia(1);
-  return `<p class="semana-fecha">Del <b>${dia(7).getDate()}</b> al ${fin.getDate()} de ${fin.toLocaleDateString('es-CO', { month: 'long' })}</p>`;
+  const inicio = dia(7);
+  const mes = (d) => d.toLocaleDateString('es-CO', { month: 'long' });
+  return `Del ${inicio.getDate()}${inicio.getMonth() === fin.getMonth() ? '' : ` de ${mes(inicio)}`} al ${fin.getDate()} de ${mes(fin)}`;
 }
 
 const _htmlTarjeta = () => `
-      ${_htmlFecha()}
       <div class="regreso__textos">
+        <p class="regreso__d">${_fechas()}</p>
         <h2 class="regreso__titulo" id="semana-t">Tu semana está lista</h2>
         <p class="regreso__d">Mírala en un minuto.</p>
         <div class="regreso__botones">
-          <button type="button" class="btn btn-primary" data-action="semana-abrir">Ver mi semana</button>
+          <button type="button" class="btn btn-primary" data-action="semana-abrir" aria-haspopup="dialog">Verla</button>
           <button type="button" class="btn btn-secondary" data-action="semana-ahora-no">Ahora no</button>
         </div>
-      </div>`;
+      </div>
+      ${htmlTinoSol('con-calendario', { tamano: 104, clase: 'semana-tino' })}`;
 
 /** En Avanzado, una sola línea (ADR 270 D10). */
-const _HTML_LINEA = () => `
-      <button type="button" class="ini-pieza ini-fila ini-fila--semana" data-action="semana-abrir" aria-haspopup="dialog">
-        ${icon('agenda')}<span class="ini-fila__textos"><span class="ini-nombre" id="semana-t">Tu semana está lista</span></span>
-        <span class="ini-fila__fin">${icon('chevron-right', 'icon ini-chev')}</span>
-      </button>`;
+const _HTML_LINEA = () => htmlRenglon({ parte: 'gast', icono: icon('agenda'), titulo: '<span id="semana-t">Tu semana está lista</span>', accion: 'semana-abrir', ventana: true });
 
 /** Pinta `#panel-semana` en el teléfono; sin nada que decir queda oculta. */
 export function renderSemana() {

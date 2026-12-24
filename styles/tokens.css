@@ -388,6 +388,9 @@
   --fk-ini-guardado: linear-gradient(90deg, #a5e3be, #79cb9b);
   --fk-ini-falta: rgba(0, 0, 0, 0.2);                                 /* "Te faltan", sobre la portada */
   --fk-ini-falta-tinta: #ffe08a;
+  --fk-ini-plan-tinta: #a5ebbd;     /* el plan guardado y el fondo aparte, sobre la portada */
+  --fk-ini-filo: rgba(255, 255, 255, 0.25);
+  --fk-ini-dia-pago: linear-gradient(150deg, #e2f6fe, #bfe7f8);       /* el día de un pago, sobre la portada */
   --fk-ini-cuentas: #9db4fa;        /* el enlace a Mis cuentas */
   --fk-ini-marca: #5bdcb0;          /* Inicio, encendido en la barra */
   --fk-ini-apoyo: #aab5b0;          /* el texto de apoyo en el teléfono */

@@ -9,7 +9,7 @@ import { announce } from '../infra/a11y.js';
 import { desdeMiles, miles } from '../infra/miles.js';
 import { marcaPorId } from '../infra/marcas.js';
 import { SALDO_MASCARA } from '../infra/render.js';
-import { f, hoy } from '../infra/utils.js';
+import { f, hoy, sinPunto } from '../infra/utils.js';
 import { fijoPorId } from '../dominio/compromisos/acciones-fijo.js';
 import { nombreDelFijo } from '../dominio/compromisos/fijos-textos.js';
 import { hojaCual } from './anotar-fijo.js';
@@ -75,7 +75,7 @@ export function accionesDelReparto(en) {
     if (!soloValor && (c.cuentaId === '' || c.corto > 0)) { en.elegirCuenta(); return; }
     const { titulo, queda, detalle, deshacer } = reparto.guardarReparto(r, { ...a, cuentas: d.cuentas }, en.factura, { soloValor });
     en.cerrar();
-    mostrarToast({ titulo, detalle: `${d.ocultos ? '' : queda}${detalle}`, accion: { texto: 'Deshacer', alTocar: deshacer } });
+    mostrarToast({ titulo, detalle: sinPunto([d.ocultos ? '' : queda, detalle]), accion: { texto: 'Deshacer', alTocar: deshacer } });
   };
   /** "Listo" de la hoja del valor o del pago nuevo. */
   const dato = () => {

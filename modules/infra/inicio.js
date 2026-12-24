@@ -5,6 +5,7 @@
  *
  *   total        todo lo que suman tus cuentas activas
  *   guardado     lo que de ese dinero es tu fondo (vive dentro del saldo, ADR 020)
+ *   usado        lo que ya se gastó del fondo: lo marcado que las cuentas no tienen
  *   disponible   el total; sin el fondo si no se puede usar hoy (D9)
  *   libre        total - guardado
  *   pagos        lo vencido y lo que vence hasta el último día del mes
@@ -113,7 +114,7 @@ export function conQueAlcanza({ llegan, ultimoDia, dias }) {
  *   gastos?: import('../core/state.js').Gasto[], ingresos?: import('../core/state.js').Ingreso[],
  *   ingresosPuntuales?: import('../core/state.js').IngresoPuntual[], hoyISO: string }} datos
  *   Quien lee `minimo` pasa también los ingresos; sin ellos es igual a `queda`.
- * @returns {{ total: number, disponible: number, guardado: number, aLaMano: boolean,
+ * @returns {{ total: number, disponible: number, guardado: number, usado: number, aLaMano: boolean,
  *   acceso: 'mano'|'banco'|'fecha'|'', accesoHasta: string|null, libre: number, pagos: number,
  *   queda: number, minimo: number, minimoEl: number, llegan: number[], dias: number, porDia: number,
  *   ultimoDia: number, conPagos: boolean } | null}
@@ -126,6 +127,7 @@ export function dineroDeInicio({ disponible, ahorro, compromisos, gastos, ingres
   const marcado = fondo?.activo ? calcularMontoTotalFondo(fondo.montoActual, ahorro.aportes) : 0;
   // El fondo no puede ser más que el dinero que hay.
   const guardado = Math.min(marcado, Math.max(0, total));
+  const usado = marcado - guardado;
   const libre = total - guardado;
   const r = cuantoPuedesGastar({ disponible: libre, compromisos, gastos, hoyISO });
   if (!r) return null;
@@ -139,7 +141,7 @@ export function dineroDeInicio({ disponible, ahorro, compromisos, gastos, ingres
       .reduce((a, p) => a + (Number(p.monto) || 0), 0)),
   });
   return {
-    total, disponible: aLaMano ? total : libre, guardado, aLaMano,
+    total, disponible: aLaMano ? total : libre, guardado, usado, aLaMano,
     acceso: accesoAlFondo(fondo, hoyISO), accesoHasta: fondo?.accesoHasta ?? null, libre, pagos: r.pagos, queda: r.libre, dias: r.dias, porDia: r.porDia,
     minimo: bajo.minimo, minimoEl: hoy + bajo.dias, llegan: llegan.map(i => hoy + i.dias),
     ultimoDia: hoy + hasta,

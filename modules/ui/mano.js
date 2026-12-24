@@ -948,7 +948,7 @@ function _guardar() {
 /** Guarda, cierra y dice dónde quedó. */
 function _terminar(guardar, m = _m) {
   const rapido = _enElApunte();
-  const queda = _enTexto((rapido ? apunte : datos).comoQueda(m, S, _d()));
+  const queda = (rapido ? apunte : datos).lineasDeComoQueda(m, S, _d()).map(_enTexto);
   const antes = new Set((S.cuentas ?? []).map(c => c.id));
   const elegido = datos.deCuales(m.tipo, S).find(x => x.id === m.id);
   const nombre = elegido?.nombre ?? (rapido && !m.nombre.trim() ? _sinNombre(m) : m.nombre);
@@ -957,7 +957,7 @@ function _terminar(guardar, m = _m) {
   if (_volver) { _regresar(_volver, S.cuentas.find(c => !antes.has(c.id))?.id); announce('La cuenta quedó agregada.'); return; }
   _p.listo = true;
   cerrarModal(_overlay());
-  decirDondeQuedo({ detalle: [que && `${que}.`, queda].filter(Boolean).join(' '), ...r, ...(rapido ? { otro: () => abrirMano({ rapido: true, tipo: _m.tipo }) } : {}) });
+  decirDondeQuedo({ detalle: [que, ...queda].filter(Boolean), ...r, ...(rapido ? { otro: () => abrirMano({ rapido: true, tipo: _m.tipo }) } : {}) });
 }
 
 /** "De Bancolombia a Nequi" o "Sin nombre": así se dice en el aviso lo que no lleva nombre. */

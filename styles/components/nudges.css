@@ -399,7 +399,9 @@
 /* ADR 142 D4: "Deshacer" en el aviso de lo que se acaba de guardar. Botón de
    texto con su zona de 44 px; el aviso lo centra en vez de alinearlo arriba. */
 .fk-toast:has(.fk-toast__accion) { align-items: center; }
-.fk-toast__accion {
+.fk-toast__pie { display: contents; }
+.fk-toast__accion,
+.fk-toast__enlace {
   flex-shrink: 0;
   min-height: 44px;
   padding: 0 var(--fk-space-3);
@@ -412,7 +414,9 @@
   cursor: pointer;
 }
 .fk-toast__accion:hover,
-.fk-toast__accion:focus-visible { background: var(--fk-bg-hover); }
+.fk-toast__accion:focus-visible,
+.fk-toast__enlace:hover,
+.fk-toast__enlace:focus-visible { background: var(--fk-bg-hover); }
 .fk-toast:has(.fk-toast__accion) .fk-toast__cerrar { align-self: center; margin-left: 0; }
 /* MCD.1c (ADR 210 D13): en 320 px con la letra grande, la acción y la ✕
    bajan a su renglón antes que partir las palabras del aviso. */
