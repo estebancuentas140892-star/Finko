@@ -75,7 +75,7 @@ Regla del usuario ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de d
 - **Portada y hoja** ([ADR 285](DECISIONS/285-el-aspecto-del-telefono.md)): arriba, el degradado del color de la sección con la cifra en grande; encima sube una hoja clara y curva. Cómo se pone: [`contexto/aspecto-telefono.md`](contexto/aspecto-telefono.md).
 - **Un color para cada parte** ([ADR 272](DECISIONS/272-un-color-para-cada-parte.md)), igual en todas las pantallas y siempre con su nombre o ícono.
 - **Rojo** solo para lo vencido, **ámbar** para tener cuidado, **verde** para lo que va bien.
-- **Las puntas se acomodan al lugar:** las fichas juntas forman una figura, redonda por fuera como el marco y en punta entre una y otra. Sola, toda redonda. Los íconos conservan la forma del logo.
+- **Las puntas se acomodan al lugar:** las fichas juntas forman una figura, redonda por fuera como el marco y en punta entre una y otra. Sola, toda redonda; si ya está llena y trae opciones debajo, en punta abajo. Los íconos conservan la forma del logo.
 - **Botones redondos,** uno solo lleno por pantalla.
 - **Pocas cajas y cifras grandes.** Las fichas llenan el renglón y van juntas las que quepan.
 - **Logos de empresas y bancos** ([ADR 281](DECISIONS/281-el-logo-de-la-empresa.md)); sin logo oficial, las iniciales sobre su color.
@@ -128,4 +128,3 @@ El texto se guarda primero en [`relevo/`](relevo/) y su estado va en [RELEVO](RE
 2. Compararlo con la app y con este archivo. Decir qué contradice **antes** de programar.
 3. Usar las piezas que ya existen. Una pieza nueva entra a [DESIGN_SYSTEM](DESIGN_SYSTEM.md).
 4. Escribir el ADR, con lo que se apartó del lienzo y por qué. Desde ahí manda el ADR.
-5. Si cambió una regla, actualizar este archivo en el mismo PR.

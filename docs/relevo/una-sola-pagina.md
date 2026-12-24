@@ -1,7 +1,7 @@
 # Mensaje a Claude Design: una sola página por ventana y las puntas de las fichas
 
 > Revisado: 2026-12-24. **Estado: en espera, no se pega todavía.** Va cuando el usuario avise que Claude Design terminó [`despues-de-inicio.md`](despues-de-inicio.md), que está dibujando ahora. Antes se revisa el lienzo y se suma lo que salga.
-> **Se pega con** la imagen `esquinas-antes-y-despues`. Al pegarlo, el usuario aprueba cómo van las puntas (punto 4).
+> **Se pega con** la imagen `esquinas-antes-y-despues`. El usuario ya aprobó cómo van las puntas (punto 4).
 > **De dónde salió:** las páginas 2.1 a 2.5 y 1.1 a 1.4 las pidieron nuestros textos. El usuario las vio y quiere una sola página por ventana, que recoja todo.
 
 ```
@@ -36,7 +36,8 @@ Hoy todas las fichas tienen la punta arriba a la derecha y abajo a la izquierda.
 - Las fichas que van juntas forman una sola figura. Las esquinas de afuera del grupo son redondas, como el marco, y las que quedan entre una ficha y otra van en punta.
 - Una debajo de otra: la primera es redonda arriba, la última es redonda abajo, y las del medio llevan las cuatro en punta.
 - Lado a lado: una es el espejo de la otra. Si debajo hay una a lo ancho, esa cierra el grupo.
-- Una ficha sola: las cuatro redondas. Una tarjeta con varios renglones cuenta como una sola.
+- Una ficha que ya tiene su valor y trae opciones debajo, como Nequi con $420.000: redonda arriba y en punta abajo, aunque sea la única. Si se suma otra, la primera queda igual y la última cierra redonda.
+- Cualquier otra ficha sola: las cuatro redondas. Una tarjeta con varios renglones cuenta como una sola.
 - Fichas sueltas de distinto ancho, que bajan de renglón: las cuatro redondas.
 - Entre un grupo y otro va más espacio que entre las fichas del mismo grupo.
 - Una barra partida en dos sigue lo mismo: redonda en los extremos y en punta donde se parte.
