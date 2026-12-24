@@ -1,83 +1,88 @@
 # Diseño nuevo de Finko: revisión y ajustes
 
-> Revisado: 2026-12-24. **Estado: dibujado, sin aprobar. Ajustes listos para pegar** (sección 2). Pegarlos no aprueba el estilo: es para verlo corregido y decidir.
-> **Lienzo:** ["Finko · Tres diseños"](https://claude.ai/artifact/L6xhgqnbANG678imEM2R1S). Se pidieron tres diseños y trae uno: Inicio y Día a día, en claro y oscuro, y una comparación con el Inicio de hoy.
-> **Hasta que se apruebe, manda lo de hoy** ([DISENO](../DISENO.md), sección 1). El texto con el que se pidió está en la historia de este archivo.
+> Revisado: 2026-12-24. **Estado: dibujado y corregido, sin aprobar.** Claude recomienda aprobarlo. El usuario lo aprueba al pegar el texto de la sección 3.
+> **Lienzo:** ["Finko · Tres diseños"](https://claude.ai/artifact/L6xhgqnbANG678imEM2R1S). "Propuesta" trae Inicio y Día a día ya corregidos; "Ideas", una segunda ronda de mejoras; "Niveles", "Comparar" y "Pruebas" los acompañan.
+> **Hasta que se apruebe, manda lo de hoy** ([DISENO](../DISENO.md), sección 1). La primera revisión y sus ajustes están en la historia de este archivo.
 
-## 1. Lo que ya había pedido el usuario, contra la propuesta
+## 1. "Propuesta": cumple los diez puntos pedidos
 
-Sale de [DISENO](../DISENO.md), de la página "Contexto" de "Finko · Rediseño", de los ADR y de los pedidos que el usuario le hizo a Claude Design durante el rediseño.
+Medido con las pantallas del lienzo en 320, 360, 393 y 430 px, con la letra al 100 y al 130 %, en claro y oscuro, y en los tres niveles.
 
-| Lo pedido | ¿Cumple? | Qué se ve |
+| Lo pedido | Cómo quedó |
+|---|---|
+| Colores con vida | portada con degradado en verde y en durazno, piezas, íconos y barras con degradado suave |
+| Un color para cada parte ([272](../DECISIONS/272-un-color-para-cada-parte.md)) | el arriendo en cielo, el calendario en lila. Las categorías ya no llevan color propio |
+| Una protagonista y un solo botón lleno | la cuota vencida, con "Ya la pagué" |
+| "En qué se va" por piezas ([276](../DECISIONS/276-dia-a-dia-por-piezas.md)) | volvió |
+| Sin huecos | Inicio mide 1.881 px; el de hoy, 1.983 |
+| Textos de corrido | ninguna palabra sola en su renglón |
+| Forma del logo e íconos de Finko ([023](../DECISIONS/023-lenguaje-de-iconografia-propio.md)) | volvieron |
+| Celular pequeño con letra grande | nada se corta ni se monta. En la barra de abajo quedan pegados "Gastos", "Registrar" y "Ahorro" (3 px) |
+| Contraste y lo que se toca | mínimo 5 a 1 en textos, medido sobre los degradados. Todo de 44 px o más |
+| Movimientos cortos y daltonismo | dibujados en "Pruebas" |
+
+**Las sumas cuadran** en las dos pantallas y después de pagar la cuota.
+
+**Velocidad:** una sola letra de 19 KB (hoy, 76). En un celular lento simulado, cargar y bajar por el Inicio de "Ideas" cuesta cerca de 10 % más de dibujo que el de hoy: 241 contra 218 ms en total. Se mide otra vez al programarlo (`pnpm perf:fluidez`). Si pesa, lo primero que sale son las sombras.
+
+**Distinto de lo pedido, y conviene dejarlo:** en "Ten cuidado" cada fila lleva el color de su sección y el ámbar pasa al triángulo del título. Antes el ámbar iba en cada ícono.
+
+## 2. "Ideas": qué entra y qué no
+
+| Idea | Recomendación | Por qué |
 |---|---|---|
-| Inicio es un cartel, en su orden y sin estadísticas ([287](../DECISIONS/287-inicio-es-un-cartel.md)) | sí | suma una tira con los días del calendario |
-| Los avisos viven en Inicio; las secciones, tranquilas ([284](../DECISIONS/284-los-avisos-viven-en-inicio.md)) | sí | "Pasó su límite" va en su fila |
-| Rojo para lo vencido, ámbar para cuidado | sí | |
-| Un consejo a la vez ([286](../DECISIONS/286-finko-te-aconseja-en-inicio.md)) | sí | |
-| Logos de los bancos y Tino original, uno por pantalla | sí | |
-| Las cifras cuadran | sí | sumadas las dos pantallas |
-| Contraste y 44 px en lo que se toca | sí | medido en claro y oscuro |
-| El botón responde al tocarlo y la tarjeta entra con un movimiento corto, o ninguno si la persona pidió menos | sí | |
-| Sin perder velocidad | sí, en el dibujo | letra de 19 KB (hoy 76), un degradado en Inicio (hoy 2) y una sola sombra, como hoy. Falta medirlo programado |
-| Que los colores no sean planos, porque la hacen ver anticuada | **no** | solo Inicio abre con degradado. Las tarjetas, los íconos y las barras son de un color plano, y se pierde la portada del [285](../DECISIONS/285-el-aspecto-del-telefono.md) |
-| Una sola tarjeta protagonista por pantalla; lo demás, calmado | **no** | en Inicio compiten la roja, la verde oscura y la amarilla |
-| Aprovechar el espacio, sin huecos | **no** | "Dónde está tu dinero" ocupa el doble que hoy con lo mismo, y el botón del arriendo queda solo en su renglón |
-| Los textos van de corrido y solo bajan si no caben | **no** | "Tu semana está lista" iba en un renglón y ahora en dos. "atrás", "límite" y "Davivienda" quedan solas abajo |
-| Un color para cada parte, acorde a lo que es ([272](../DECISIONS/272-un-color-para-cada-parte.md)) | **no** | Día a día queda gris. El azul es a la vez el arriendo y "Carro o moto" |
-| El tamaño dice cuánto se gastó ([276](../DECISIONS/276-dia-a-dia-por-piezas.md)) | **no** | cambia las piezas por una barra y una lista, con un color por categoría, que el 276 descartó |
-| Un solo botón lleno por pantalla | **no** | en Inicio hay tres: "Ya la pagué", "Ver mi plan" y "Verla" |
-| Lo que informa lleva la forma del logo; lo que se toca es redondo | **no** | todo es redondo |
-| Pocas cajas | **a medias** | cada grupo va en su caja, e Inicio queda 10 % más largo (2.188 px contra 1.983) |
-| Íconos propios de Finko ([023](../DECISIONS/023-lenguaje-de-iconografia-propio.md)) | **no** | usa una familia genérica (Phosphor) |
-| Nada se monta ni se corta en 320 px con la letra al 130 % | **no** | "Davivienda" se monta sobre $410.000 y las cifras grandes se salen |
+| "Te faltan $852.500" sube a la portada | sí, con otro texto | explica por qué tiene $3.307.500 y le falta dinero. "Tu fondo alcanza" invita a gastar lo de emergencias: mejor "sin tocar tu fondo" |
+| Calendario, un renglón al final de los pagos | sí, con su nombre | la tarjeta repetía la suma de los dos pagos de encima |
+| El consejo, corto y sin "avalancha" | sí, y conserva "Ver por qué" | el usuario lo pidió, y no todos los consejos tienen un plan ([286](../DECISIONS/286-finko-te-aconseja-en-inicio.md)) |
+| Después de pagar, el arriendo es lo principal | sí | siempre hay un solo paso claro |
+| Quitar Novedades | no del todo | sale solo si hay algo útil hoy. El agua de enero va en Calendario |
+| Barra en Mercado y "Te pasaste $36.000" | sí | dice cuánto, sin hacer la resta |
+| Quitar las barritas por semana | sí | dejaban un hueco y no ayudan a decidir |
+| "Lo de siempre" en el + | después | es de Registrar. Finko ya sabe detectar lo que se repite (`gastosFrecuentes()`) |
 
-**Si se aprueba con los ajustes, toca:** el ADR 127 (las dos letras), parte del 285 (hojas, botones y barra de abajo) y todas las pantallas del teléfono que ya usan el aspecto de hoy. La portada, las piezas del 276, los colores del 272 y los íconos se quedan.
+**Falta en "Ideas":** "Ver todos (3)" muestra dos. La regla es mostrar hasta tres.
 
-## 2. Ajustes para Claude Design (listo para pegar)
+## 3. Texto final para Claude Design (listo para pegar)
 
 ```
-Trabaja en la propuesta de este lienzo: https://claude.ai/artifact/L6xhgqnbANG678imEM2R1S
-Antes de cambiar algo, lee completa la página "Contexto", en Sistema Finko, del lienzo "Finko · Rediseño": https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp
-Si no puedes abrirla, dímelo y detente. Si algo de acá choca con ella, dímelo antes de dibujar. Escríbeme en español sencillo.
+Trabaja en el lienzo "Finko · Tres diseños": https://claude.ai/artifact/L6xhgqnbANG678imEM2R1S
+Escríbeme en español sencillo.
 
-QUÉ QUIERO
-Ver esta propuesta con los colores y las piezas de Finko. Se queda lo limpio: la letra, las cifras grandes, la barra de abajo y lo fácil de leer. Cambia Inicio y Día a día en las mismas pantallas y borra lo que reemplaces. No cambies textos, cifras, el orden ni lo que ve cada nivel.
+APRUEBO EL ESTILO
+El estilo de la página "Propuesta" queda aprobado: la letra, los colores, las portadas, las piezas, las formas, los íconos, los botones y la barra de abajo. No lo cambies.
+Falta pasar a "Propuesta" lo bueno de la página "Ideas", para que quede una sola versión.
 
-1. COLORES CON VIDA, NO PLANOS
-- Los colores planos hacen que Finko se vea anticuada. Cada pantalla abre con una portada en degradado del color de su parte: Inicio en verde y Día a día en durazno. Encima sube la hoja clara con su curva. Que se note a primera vista: ahora Día a día es gris.
-- Las barras de avance y el fondo de los íconos llevan un degradado muy sutil de su mismo color. Las hojas, una sombra suave.
-- Cada sección y apartado tiene su propio color, acorde a lo que es, y no se repite. Son los de "Un color para cada parte", en el otro lienzo. Ahora el arriendo y "Carro o moto" tienen el mismo azul.
+1. PASA A "PROPUESTA" TAL COMO ESTÁ EN "IDEAS"
+- Al tocar "Ya la pagué" sale la confirmación con "Deshacer", y el arriendo pasa a ser lo principal, con el único botón lleno.
+- En Día a día: la barra de Mercado, "Te pasaste $36.000" en Restaurantes, las semanas sin barritas y "Ver todo en Movimientos" en un renglón.
 
-2. UNA SOLA PROTAGONISTA POR PANTALLA
-- En Inicio es la cuota vencida, con el único botón lleno: "Ya la pagué". "Finko te aconseja" y "Tu semana" van en tonos suaves, con sus botones suaves.
-- En Día a día es el total del mes, en la portada.
+2. PASA CON UN CAMBIO
+- "Te faltan $852.500" va en la portada. Cambia "Tu fondo alcanza" por este texto: "Te faltan $852.500 para tus pagos hasta el 31, sin tocar tu fondo". El fondo es para emergencias y no debe parecer una invitación a gastarlo. Si no falta dinero, ese espacio no aparece.
+- "Finko te aconseja" queda con el título corto y la explicación corta, y conserva "Ver por qué", porque no todos los consejos tienen un plan. Van "Ver mi plan", "Ver por qué" y "Ahora no".
+- Calendario es un renglón al final de los pagos, sin tarjeta. Dice "Calendario" y debajo "2 pagos hasta el 31".
+- "Novedades" sale solo si hay algo que sirva hoy. "El agua vuelve en enero" va en Calendario, así que en este ejemplo Novedades no aparece.
+- "Por resolver" muestra hasta tres. "Ver todos" sale solo si hay más de tres. Ahora dice "Ver todos (3)" y muestra dos: muestra también el que falta.
 
-3. "EN QUÉ SE VA" VUELVE A LAS PIEZAS
-La categoría que más se llevó es la pieza más grande. Todas en tonos de durazno, no un color por categoría: en Finko el color dice en qué parte estás. "Pasó su límite" sigue en ámbar.
+3. NO ENTRA AHORA
+"Lo de siempre, en el +" es buena idea, pero es de Registrar. Quítala de aquí. Se dibuja cuando le toque a esa sección.
 
-4. APROVECHA EL ESPACIO
-- En 393 px, Inicio no debe ser más largo que el de hoy. Ahora es 10 % más largo.
-- "Dónde está tu dinero": el logo al lado del valor, en un solo renglón. Ahora ocupa el doble.
-- El botón del arriendo comparte renglón con su valor, como hoy, sin dejar un hueco al lado.
-- Menos cajas dentro de cajas. No achiques la letra ni juntes lo que se toca: 44 px y 8 de separación.
+4. UN DETALLE
+En 320 px con la letra al 130 %, "Gastos", "Registrar" y "Ahorro" quedan pegados en la barra de abajo. Sepáralos, sin cortar palabras.
 
-5. TEXTOS DE CORRIDO
-Un texto solo baja de renglón si no cabe. Ninguna palabra queda sola abajo: si hacen falta dos renglones, repártelos parejo. Pasa en "La cuota de Davivienda", "Tu reserva para la matrícula va atrás", "Quedan $301.100 de tu límite" y "Tu semana está lista".
-
-6. LAS FORMAS Y LOS ÍCONOS DE FINKO
-Lo que solo informa lleva la forma del logo de Finko. Lo redondo queda para lo que se toca. Usa los íconos de Finko, los de "Inicio · Pantalla principal" del otro lienzo.
-
-7. CELULAR PEQUEÑO CON LETRA GRANDE
-En 320 px con la letra al 130 %, "Davivienda" se monta sobre $410.000 y las cifras grandes se salen. Ninguna cifra se corta ni se parte en dos renglones: la grande se achica hasta caber. Muéstralo.
-
-RÁPIDA EN CELULARES VIEJOS
-Degradados y sombras hechos con CSS, no con imágenes. Sin vidrio borroso, sin brillos y sin animaciones que no paran. Una sola letra.
+5. UNA SOLA VERSIÓN
+- Aplica todo en Inicio y Día a día: claro y oscuro, los tres niveles y las pruebas de 320 px. Cada nivel conserva lo que ya ve.
+- Actualiza "Niveles", "Comparar" y "Pruebas". Borra la página "Ideas" y lo que reemplaces.
 
 CÓMO REVISAR
-Claro y oscuro, en 320, 360, 393 y 430 px, y con la letra al 130 %. Todo texto sobre un degradado con contraste mínimo de 4,5 a 1. Las sumas cuadran en las dos pantallas.
+En 320, 360, 393 y 430 px, y con la letra al 130 %. Ninguna palabra se parte y ninguna cifra se corta. Contraste mínimo de 4,5 a 1. Las sumas cuadran antes y después de pagar.
 
 AL TERMINAR
-Actualiza "Comparar" con el Inicio de hoy y el nuevo, lado a lado. Dime en pocas líneas qué cambiaste. Detente ahí: no empieces otra sección.
-
-Muestra también cómo responde un botón al tocarlo y cómo entra una tarjeta: movimientos cortos, y ninguno si la persona pidió menos movimiento. Revisa que los colores de las secciones no se confundan entre sí, también como los ve una persona con daltonismo, y que el rosado de Deudas no parezca el rojo de "vencido".
+Dime en pocas líneas qué cambió. Detente ahí: no empieces otra sección.
 ```
+
+## 4. Cuando se apruebe
+
+- **ADR nuevo.** Cambia el [127](../DECISIONS/127-identidad-bosque-y-sol.md) (una letra en vez de dos), el [285](../DECISIONS/285-el-aspecto-del-telefono.md) (hojas, botones y barra de abajo), el [287](../DECISIONS/287-inicio-es-un-cartel.md) (Calendario, Novedades y "Te faltan"), el [286](../DECISIONS/286-finko-te-aconseja-en-inicio.md) (el texto del consejo) y el [276](../DECISIONS/276-dia-a-dia-por-piezas.md) (la barra y las semanas). Con el ojo cerrado, la barra de Mercado también se calla (276, D8).
+- **Pantallas:** todas las del teléfono que ya usan el aspecto de hoy.
+- **La letra** (Onest, licencia abierta) viene recortada y le falta el signo €. Al programar se incluye, porque Finko muestra cobros en euros.
+- **Al siguiente pedido** ([`correcciones-del-lienzo.md`](correcciones-del-lienzo.md)), en su parte 2, se le suman dos cosas: "Lo de siempre" en el +, y separar la claridad de Mis cuentas y Me deben, que con daltonismo se parecen y en Más salen juntas.
