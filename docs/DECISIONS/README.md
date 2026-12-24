@@ -295,3 +295,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 293 | [En el teléfono, el + pregunta lo de la sección donde se toca](293-el-mas-pregunta-lo-de-la-seccion.md) | Vigente (cambia el 288 D1; precisa el 275 y el 282) |
 | 294 | [Los archivos se juntan al publicar](294-los-archivos-se-juntan-al-publicar.md) | Vigente (cambia el 001 en lo que se publica y reemplaza el traspaso del 097) |
 | 295 | [Lo reunido cuenta hasta que se usa, y otros cinco arreglos de la revisión](295-errores-pequenos-de-la-revision.md) | Vigente (cambia AP.5 del 216, el 268 D2 y D3 y un caso del 271 D5; extiende el 145 D4; completa el 139) |
+| 297 | [Finko dice cuánto puede subir el arriendo](297-el-tope-del-arriendo-con-el-ipc.md) | Vigente (suma una fila al 284 y una ficha al 277; respeta el 225 D5) |

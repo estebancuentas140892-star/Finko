@@ -4,7 +4,7 @@
 > Finko se trabaja desde dos cuentas de Claude, la de Esteban y la de Linay. Ninguna ve los chats de la otra: **lo que no queda acá, la otra no lo sabe.**
 > Cómo trabajamos está en [METODO](METODO.md); cómo se diseña, en [DISENO](DISENO.md).
 > NO contiene: tareas sin empezar ([BOARD](BOARD.md)), tareas cerradas ([CHANGELOG](CHANGELOG.md)) ni el porqué de una decisión ([DECISIONS](DECISIONS/README.md)). Techo: 9 KB.
-> Revisado: 2026-12-23.
+> Revisado: 2026-12-24.
 
 ---
 
@@ -48,9 +48,9 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 ### Dólares desde Intermedio (NIV.2e)
 
 - **Cuenta:** Esteban, desde el 2026-12-23, en el [PR 121](https://github.com/estebancuentas140892-star/Finko/pull/121).
-- **Va en:** terminado, SW v1070 ([ADR 230](DECISIONS/230-niveles-de-experiencia.md) D17). Falta que Esteban lo pruebe y lo una.
+- **Va en:** terminado, SW v1072 ([ADR 230](DECISIONS/230-niveles-de-experiencia.md) D17). Falta que Esteban lo pruebe y lo una.
 
-### Guardar el total de cada fin de mes (NIV.3a, ADR 298)
+### Guardar el total de cada fin de mes (NIV.3a, ADR 299)
 
 - **Cuenta:** Esteban, desde el 2026-12-24. Sale en su propio PR cuando el 121 esté unido.
 - **Va en:** Finko guarda cada mes lo que tienes y lo que debes, sin mostrarlo, para la gráfica de Avanzado ([propuesta aprobada](relevo/estadisticas-avanzado.md), sección 4).

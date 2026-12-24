@@ -104,3 +104,64 @@ describe('entender: el servicio por su nombre corto (ADR 291)', () => {
     }
   });
 });
+
+describe('entender: pagar la tarjeta no es comprar con ella (BUG-042)', () => {
+  const NU = { id: 't1', descripcion: 'Nubank' };
+  const VISA = { id: 't2', descripcion: 'Visa Bancolombia' };
+  const DEBE = { nu: { id: 't1', label: 'Nubank', tarjeta: true }, visa: { id: 't2', label: 'Visa Bancolombia', tarjeta: true }, credito: { id: 'c1', label: 'Crédito de libre inversión' } };
+  const UNA = { tarjetas: [NU], deudas: [DEBE.nu, DEBE.credito] };
+  const DOS = { tarjetas: [NU, VISA], deudas: [DEBE.nu, DEBE.visa, DEBE.credito] };
+  const NINGUNA = { tarjetas: [], deudas: [DEBE.credito] };
+
+  it.each([
+    'Pagué la tarjeta de crédito 250 mil', 'pagué la tarjeta 250 mil', 'pagué 250 mil de mi tarjeta', 'le pagué 250 mil a la tarjeta',
+    'pagué el mínimo de la tarjeta 250 mil', 'pagué la cuota de la tarjeta de crédito, 250 mil', 'ayer pagué la tarjeta 250 mil con Nequi',
+    'pagué la tarjeta de este mes 250 mil', 'pagué con mi cuenta de ahorros la tarjeta 250 mil', 'cancelé la tarjeta de crédito 250 mil',
+    'aboné 250 mil a la tarjeta de crédito', 'pago de la tarjeta, 250 mil', 'Tarjeta de crédito 250 mil', 'pagué la Visa 250 mil', 'pagué la tarjeta Nubank 250 mil',
+  ])('"%s" baja lo que se debe', (frase) => {
+    expect(uno(frase, UNA)).toMatchObject({ tipo: 'abono', deudaId: 't1', nombre: 'Nubank', monto: 250000 });
+  });
+
+  it('con dos tarjetas no elige: pregunta cuál, salvo que se nombre', () => {
+    expect(uno('pagué la tarjeta de crédito 250 mil', DOS)).toMatchObject({ tipo: 'abono', deudaId: null, monto: 250000 });
+    // El banco es de donde salió el dinero, no la tarjeta.
+    expect(uno('pagué la tarjeta desde Bancolombia 250 mil', DOS)).toMatchObject({ tipo: 'abono', deudaId: null });
+    expect(uno('pagué la tarjeta Nubank con Bancolombia 250 mil', DOS)).toMatchObject({ tipo: 'abono', deudaId: 't1' });
+    expect(uno('pagué la Visa 250 mil', DOS)).toMatchObject({ tipo: 'abono', deudaId: 't2' });
+  });
+
+  it.each([
+    'pagué el almuerzo con la Nubank 30 mil', 'pagué 30 mil del almuerzo con Nubank', 'almuerzo 30 mil, pagué con la Nubank', 'pagué el almuerzo con tarjeta de crédito 30 mil',
+    'pagué el almuerzo con la tarjeta de crédito Nubank 30 mil', 'almuerzo 30 mil tarjeta de crédito', 'tarjeta de crédito, almuerzo 30 mil',
+  ])('"%s" es una compra con ella', (frase) => {
+    expect(uno(frase, UNA)).toMatchObject({ tipo: 'gasto', nombre: 'Almuerzo', monto: 30000, cuentaId: 'tc:t1' });
+  });
+
+  it.each([
+    ['pagué la tarjeta de Navidad 5 mil', 'Navidad'], ['pagué la tarjeta profesional 500 mil', 'Profesional'], ['pagué la tarjeta del metro 20 mil', 'Metro'],
+    ['pagué la visa americana 700 mil', 'Visa americana'], ['pagué la cuota de manejo de la tarjeta 20 mil', 'Manejo'], ['pagué la tarjeta de crédito de mi mamá 100 mil', 'Mi mamá'],
+  ])('"%s" es otra cosa: no toca la tarjeta', (frase, nombre) => {
+    expect(uno(frase, UNA)).toMatchObject({ tipo: 'gasto', nombre, cuentaId: 'n' });
+  });
+
+  it('sin la tarjeta en Finko, o si no debe nada, es un gasto con su nombre', () => {
+    for (const quien of [NINGUNA, { tarjetas: [NU], deudas: [] }]) {
+      expect(uno('pagué la tarjeta de crédito 250 mil con Bancolombia', quien)).toMatchObject({ tipo: 'gasto', nombre: 'Tarjeta de crédito', cuentaId: 'b', monto: 250000 });
+    }
+  });
+
+  it('empezando por un gasto también es un abono; si la persona insistió en que es un gasto, no', () => {
+    expect(uno('pagué la tarjeta de crédito 250 mil', { ...UNA, tipo: 'gasto' })).toMatchObject({ tipo: 'abono', deudaId: 't1' });
+    expect(uno('pagué la tarjeta de crédito 250 mil', { ...UNA, tipo: 'gasto', firme: true })).toMatchObject({ tipo: 'gasto', nombre: 'Tarjeta de crédito', cuentaId: 'n' });
+  });
+
+  it('la cuenta con que se pagó va en el abono; a quién se le pagó no es una cuenta', () => {
+    expect(uno('pagué la tarjeta de crédito 250 mil con Nequi', UNA)).toMatchObject({ tipo: 'abono', deudaId: 't1', cuentaId: 'n' });
+    expect(uno('pagué la tarjeta desde Bancolombia 250 mil', DOS)).toMatchObject({ tipo: 'abono', deudaId: null, cuentaId: 'b' });
+    expect(uno('aboné 250 mil a la Visa Bancolombia', DOS)).toMatchObject({ tipo: 'abono', deudaId: 't2', cuentaId: null });
+  });
+
+  it('pagar un crédito con la tarjeta sigue siendo un abono al crédito', () => {
+    expect(uno('pagué la cuota del crédito con la Nubank 300 mil', { ...UNA })).toMatchObject({ tipo: 'abono', deudaId: 'c1' });
+  });
+});

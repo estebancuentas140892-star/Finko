@@ -417,8 +417,10 @@ function _pensar(conValor = true) {
   if (conValor && !(_m.monto > 0) && cuanto > 0) _m.monto = _m.montoDicho = cuanto;
   if (_p.parece?.m) _p.parece.m.monto = _m.monto;
   if (!_p.parece && a.tipo === 'gasto') {
-    const cuenta = _m.cuentaDicha ? null : cuentaDicha(texto, _d().cuentas);
-    if (cuenta) _m.cuentaId = cuenta;
+    // "Con la tarjeta de crédito" también dice con qué: no sale de una cuenta.
+    const conTarjeta = a.cuentaDicha && sabe.esTarjeta(a.cuentaId);
+    const cuenta = _m.cuentaDicha ? null : conTarjeta ? a.cuentaId : cuentaDicha(texto, _d().cuentas);
+    if (cuenta) Object.assign(_m, { cuentaId: cuenta, cuotas: conTarjeta ? a.cuotas : null });
     if (a.fechaDicha && !_m.fechaDicha) _m.fecha = a.fecha;
   }
   _ponerValor();

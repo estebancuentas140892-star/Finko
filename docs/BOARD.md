@@ -58,7 +58,7 @@ Las tarjetas del tablero, **en orden de valor** desde la poda del 2026-11-13 ([A
 | ANA.2 | Análisis en el escritorio con la estructura del teléfono | Análisis | no iniciar | ANA.1 completa y un tablero de escritorio |
 | NUBE.4 | Bancos: extracto, conciliación y Finko Conectado (absorbe HF.4 y HF.5a) | Transversal | no iniciar | su propio ADR (finanzas abiertas) |
 | A.5 | Dominio custom en Vercel | Mantenimiento | baja | que el usuario tenga el dominio registrado |
-| E.2-2027 | Actualizar SMMLV + UVT a valores 2027 | Mantenimiento | alta (enero 2027) | publicación oficial de los decretos 2027 |
+| E.2-2027 | Actualizar SMMLV + UVT a valores 2027 y el IPC de 2026 | Mantenimiento | alta (enero 2027) | publicación oficial de los decretos 2027 y del boletín del IPC |
 | E.3 | Verificar GMF y otras tasas si hay reforma tributaria | Mantenimiento | baja | que ocurra una reforma |
 ---
 
@@ -150,10 +150,10 @@ Se listan solo para que una idea nueva de estas secciones no vuelva a generar un
 #### E.2-2027 - Actualizar SMMLV + UVT a valores 2027
 - Prioridad  : alta (cuando llegue la fecha)
 - Estado     : pendiente, programada para enero 2027
-- Objetivo   : reemplazar `2027: null` por la entrada completa en `LEGAL_POR_ANIO` con los valores oficiales de Mintrabajo (SMMLV) y DIAN (UVT). Procedimiento paso a paso: [`OPERACION.md`](OPERACION.md) runbook 2.
-- Secciones  : Transversal (constantes legales)
+- Objetivo   : confirmar la entrada 2027 de `LEGAL_POR_ANIO` (cargada con el acuerdo del 15-12-2026) contra el decreto de Mintrabajo y la resolución de la DIAN, con su número. Agregar el IPC de 2026 en `IPC_ARRIENDO_POR_ANIO` cuando el DANE publique el boletín (cerca del 8 de enero): sin él, el tope del arriendo espera ([ADR 297](DECISIONS/297-el-tope-del-arriendo-con-el-ipc.md)). Procedimiento paso a paso: [`OPERACION.md`](OPERACION.md) runbook 2.
+- Secciones  : Transversal (constantes legales), Inicio (Por resolver)
 - Archivos   : `modules/core/constants.js`
-- Depende de : publicación oficial de los decretos/resoluciones 2027
+- Depende de : publicación oficial de los decretos/resoluciones 2027 y del IPC de diciembre de 2026
 - Modelo     : Ligero
 
 #### E.3 - Verificar GMF y otras tasas si hay reforma tributaria
@@ -165,4 +165,4 @@ Se listan solo para que una idea nueva de estas secciones no vuelva a generar un
 - Depende de : que ocurra una reforma
 - Modelo     : Ligero
 
-_(Desde IND.2b ([ADR 225](DECISIONS/225-inflacion-y-usura-al-dia.md) D5) no hay tabla de IPC que cargar cada enero: se borró, y la inflación solo se muestra si llega de una fuente que se consulte sola.)_
+_(La inflación mensual solo se muestra si llega de una fuente que se consulte sola ([ADR 225](DECISIONS/225-inflacion-y-usura-al-dia.md) D5). El IPC anual de `IPC_ARRIENDO_POR_ANIO` es otra cifra: la que fija la ley para el arriendo, una al año ([ADR 297](DECISIONS/297-el-tope-del-arriendo-con-el-ipc.md) D1).)_

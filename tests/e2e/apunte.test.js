@@ -332,3 +332,34 @@ for (const tema of ['light', 'dark']) {
     await revisar('oyendo');
   });
 }
+
+test.describe('La tarjeta de crédito (BUG-042)', () => {
+  const TARJETA = {
+    id: 't', tipo: 'deuda-entidad', descripcion: 'Nubank', categoria: 'Tarjeta de crédito', saldoTotal: 900000, cuotaMensual: 100000, cupoTotal: 3000000,
+    tasaEA: 0, diaPago: 20, activo: true, fechaCreacion: '2026-11-01',
+  };
+  const NIVELES = ['principiante', 'intermedio', 'avanzado'];
+
+  for (const nivel of NIVELES) {
+    test(`en ${nivel}, pagarla baja la deuda y sale de la cuenta que se dijo`, async ({ page }) => {
+      await abrir(page, { compromisos: [TARJETA], config: { ...estadoBase().config, nivel } });
+      await nombre(page, 'Pagué la tarjeta de crédito 150 mil con Nequi');
+      await expect(page.locator('#mano-cuerpo')).toContainText('Esto parece un abono');
+      await boton(page).click();
+      await expect.poll(async () => (await datos(page)).compromisos[0].saldoTotal).toBe(750000);
+      expect((await datos(page)).cuentas.map(c => c.saldo)).toEqual([1000000, 50000]);
+    });
+
+    test(`en ${nivel}, comprar con ella sube la deuda y no toca las cuentas`, async ({ page }) => {
+      await abrir(page, { compromisos: [TARJETA], config: { ...estadoBase().config, nivel } });
+      await nombre(page, 'Pagué el almuerzo con la Nubank 30 mil');
+      await expect(page.locator('#mano-nombre')).toHaveValue('Almuerzo');
+      await expect(page.locator('#mano-cuerpo')).toContainText('Una cuota');
+      await boton(page).click();
+      await expect.poll(async () => (await datos(page)).compromisos[0].saldoTotal).toBe(930000);
+      const st = await datos(page);
+      expect(st.cuentas.map(c => c.saldo)).toEqual([1000000, 200000]);
+      expect(st.gastos).toMatchObject([{ monto: 30000, consumoTC: true, compromisoId: 't' }]);
+    });
+  }
+});

@@ -1,6 +1,6 @@
 # Changelog - Finko Claude
 
-> Revisado: 2026-12-23.
+> Revisado: 2026-12-24.
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/).
 Versiones en [Semantic Versioning](https://semver.org/lang/es/).
@@ -14,13 +14,29 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### feat(niveles): NIV.2e, pagar en otra moneda desde Intermedio · 2026-12-24
 
-[ADR 230](DECISIONS/230-niveles-de-experiencia.md) D17, ficha [`niveles.md`](contexto/niveles.md). SW v1070. Sin bump de esquema.
+[ADR 230](DECISIONS/230-niveles-de-experiencia.md) D17, ficha [`niveles.md`](contexto/niveles.md). SW v1072. Sin bump de esquema.
 
 - Principiante la ve solo si ya tiene un gasto o un pago en otra moneda. "Netflix 10 dólares" se entiende en los tres niveles y se puede corregir ahí mismo.
 - Ajustes la nombra en Intermedio, para que quien la busque sepa dónde está.
 - **De paso, un error real:** desde Chrome 159, deslizar una hoja hacia abajo no la cerraba en ninguna pantalla. El navegador ahora le da otro nombre a "pegada abajo" y `ui/hojas.js` acepta los dos.
 - El mes de Gastos se toca en sus 44 px completos (la cifra de abajo le tapaba 7). El ejemplo de "Crea tu categoría" ya no propone "Parqueadero", que Finko rechazaba porque ya existe.
 - Pruebas: las 8 que fallaban en `main` quedan al día. Las de dólares salían a internet detrás de un proxy: `playwright.config.js` ya no lo usa.
+
+### fix(anotar): pagar la tarjeta de crédito baja la deuda · 2026-12-24
+
+Cierra BUG-042; abre BUG-053 a 055. SW v1071. Ficha: [anotar](contexto/anotar.md).
+
+- También fallaba al revés: "pagué el almuerzo con la Nubank" bajaba la deuda, y con otro crédito anotado "pagué la tarjeta de crédito" le abonaba a ese.
+- Con varias tarjetas que deben no elige: pregunta. Sin tarjeta que deba, es un gasto llamado "Tarjeta de crédito".
+- El abono sale de la cuenta que se dice ("con Nequi"), y "Apunte rápido" reconoce la compra con tarjeta.
+
+### feat(inicio): ARR.1, cuánto puede subir el arriendo · 2026-12-24
+
+[ADR 297](DECISIONS/297-el-tope-del-arriendo-con-el-ipc.md), fichas [`por-resolver`](contexto/por-resolver.md) y [`fijos-telefono`](contexto/fijos-telefono.md). SW v1070. Sin el dibujo del lienzo: el usuario eligió las piezas que ya existen.
+- El IPC del año va a mano en `IPC_ARRIENDO_POR_ANIO` (2025: 5,10 %). El de 2026 entra en enero con la tarjeta E.2-2027.
+- El tope sale de lo último que se pagó antes de la fecha: si el valor ya se cambió por otro lado, no crece con él, y si pasa el tope sale en ámbar.
+- Un nombre con administración, local, oficina, bodega, parqueadero, garaje o consultorio no cuenta como vivienda.
+- Las pruebas de `por-resolver.test.js` fijan `contratoDesde` en su fijo de ejemplo: sin él, cada arriendo pedía el mes del contrato.
 
 ### feat(legal): LEG.3, volver a aceptar la Política de privacidad · 2026-12-24
 
