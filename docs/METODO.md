@@ -53,11 +53,17 @@ Un arreglo pequeño no necesita el paso 3, y uno de solo documentación tampoco 
 - **Claude hace sin preguntar:** ramas, commits, PR en borrador, pruebas, arreglos de lo que él mismo rompió y documentos.
 - **Una duda que no frena:** se sigue con lo recomendado y se dice. Solo se espera respuesta si no se puede deshacer.
 
-**Design, Code o ambos** depende de qué cambia la tarea, no de su nombre:
+**Claude Design dibuja y Claude Code programa** (regla del usuario, 2026-12-24):
 
-- **Design:** lo que se ve, los textos, los estilos, los dibujos y la forma de usarlo.
-- **Code:** la lógica, los datos, los cálculos, los eventos, el guardado y las pruebas.
-- **Ambos:** cambia la experiencia y también la lógica.
+| Quién | De qué se encarga |
+|---|---|
+| **Claude Design** | Toda la parte gráfica: pantallas, textos, estilos, íconos, estados, movimientos y la forma de usarlo |
+| **Claude Code** | Toda la lógica y el código: datos, cálculos, eventos, guardado y pruebas. También escribe los pedidos para Claude Design |
+| **El usuario** | Pega el pedido, lo revisa y lo aprueba. Dibuja a Tino |
+
+- **Claude Code no inventa pantallas.** Si falta un dibujo, escribe el pedido ([DISENO](DISENO.md), sección 7) y adelanta lo que no se ve.
+- **Sin pedido:** un arreglo que deja la pantalla como fue aprobada (algo que no cabe, un color que no se lee, una palabra mal escrita).
+- Una tarea que cambia la experiencia y la lógica pasa por los dos: primero el dibujo aprobado, después el código.
 
 ---
 
