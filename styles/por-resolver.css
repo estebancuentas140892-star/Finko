@@ -5,7 +5,7 @@
  * lo que se pasó o no alcanza. El primero lleva el botón fuerte.
  */
 @media (max-width: 1023.98px) {
-  ul.res-lista { margin: 0; padding: 4px 16px; border-radius: var(--fk-forma-pieza); background: var(--fk-pz-neutra); box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde); list-style: none; }
+  ul.res-lista { margin: 0; padding: 4px 16px; border-radius: var(--fk-forma-pieza); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); list-style: none; }
   .res-fila { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 12px; padding: 14px 0; color: var(--fk-text-primary); }
   .res-fila + .res-fila { border-top: 1.5px solid var(--fk-pz-borde); }
   .res-icono { --fk-icon-size: 22px; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: var(--fk-forma-icono); background: var(--fk-pz-suave); }

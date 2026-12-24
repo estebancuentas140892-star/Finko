@@ -1,9 +1,10 @@
 /* ============================================================
-   FINKO - EL ASPECTO DEL TELÉFONO (ADR 285)
+   FINKO - EL ASPECTO DEL TELÉFONO (ADR 285 y 301)
    Cada sección abre con una portada: un degradado del color de su
    parte, con el nombre y la cifra en grande. Encima sube una hoja
-   clara de bordes curvos con todo lo demás, sin tantas cajas. Lo que
+   clara de bordes curvos con tarjetas blancas de sombra suave. Lo que
    informa conserva la forma de las piezas; lo que se toca es redondo.
+   Una sola letra, Onest, y la barra de abajo flota.
 
    Es una capa aparte: sin su línea en main.css, el teléfono vuelve a
    las piezas de antes. Los colores están en tokens.css y themes.css
@@ -24,8 +25,19 @@
     --fk-forma-ficha: 22px 9px 22px 9px;
     --fk-forma-icono: 16px 6px 16px 6px;
     --fk-forma-boton: 999px;
-    /* Dos hojas del logo, casi transparentes, a la derecha de la portada. */
-    --portada-hojas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='430' fill='%23fff' fill-opacity='.055'%3E%3Cpath d='M170 0h96a34 34 0 0 1 34 34v16a120 120 0 0 1-120 120H84a34 34 0 0 1-34-34v-16A120 120 0 0 1 170 0zM184 182h62a24 24 0 0 1 24 24v12a84 84 0 0 1-84 84h-62a24 24 0 0 1-24-24v-12a84 84 0 0 1 84-84zM230 314h60a30 30 0 0 1 30 30v20a100 100 0 0 1-100 100h-60a30 30 0 0 1-30-30v-20a100 100 0 0 1 100-100z'/%3E%3C/svg%3E");
+    --fk-font-sans: var(--fk-font-telefono);
+    --fk-font-display: var(--fk-font-telefono);
+    --fk-font-mono: var(--fk-font-telefono);
+    --fk-font-bold: 600;
+    --fk-font-extrabold: 700;
+    --fk-text-secondary: var(--fk-ini-apoyo);
+    /* La barra flota: lo que mide (70) más el aire de abajo. De aquí salen el
+       final de las listas y la altura de los avisos. */
+    --barra-alto: 70px;
+    --fk-header-height: 86px;
+    --fk-fin-de-lista: calc(var(--fk-header-height) + 35px + var(--fk-zona-abajo));
+    /* La hoja del logo, casi transparente, en dos sitios de la portada. */
+    --portada-hojas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='176' height='170' fill='%23fff' fill-opacity='.07'%3E%3Cpath d='M120 0h96a34 34 0 0 1 34 34v16a120 120 0 0 1-120 120H34a34 34 0 0 1-34-34v-16A120 120 0 0 1 120 0z'/%3E%3C/svg%3E");
   }
   body:not(.kid) #sec-dash { --portada-1: var(--fk-portada-inicio-1); --portada-2: var(--fk-portada-inicio-2); }
   body:not(.kid) #sec-gast { --portada-1: var(--fk-portada-gast-1); --portada-2: var(--fk-portada-gast-2); }
@@ -58,7 +70,8 @@
     margin-left: -50vw;
     background:
       var(--portada-hojas) right 0 top calc(var(--portada-sube) - var(--hojas-suben, 40px)) no-repeat,
-      linear-gradient(0deg, var(--portada-2) 40px, var(--portada-1) calc(100% - var(--portada-sube) + var(--degrada-antes, 0px)));
+      var(--portada-hojas) left -90px top calc(var(--portada-sube) + 210px - var(--hojas-suben, 40px)) no-repeat,
+      linear-gradient(350deg, var(--portada-2) 40px, var(--portada-1) calc(100% - var(--portada-sube) + var(--degrada-antes, 0px)));
     content: '';
     pointer-events: none;
   }
@@ -87,10 +100,16 @@
   body:not(.kid) .pu > .pu__volver,
   body:not(.kid) .pu > .pu__titulo {
     --fk-text-primary: var(--fk-portada-tinta);
-    --fk-text-secondary: var(--fk-portada-tinta-2);
+    --fk-text-secondary: var(--fk-portada-tinta);
     --fk-border-focus: var(--fk-portada-tinta);
     color: var(--fk-portada-tinta);
   }
+
+  /* Las cifras grandes, con el ancho propio de cada número: en Onest, el 1 de
+     ancho fijo deja huecos. En las listas siguen de ancho fijo. */
+  body:not(.kid) #sec-dash .hero-inicio__valor,
+  body:not(.kid) .ini-cifra,
+  body:not(.kid) .dia-cifra { font-variant-numeric: proportional-nums; font-feature-settings: normal; }
 
   /* ── 3. BOTONES ───────────────────────────────────────────── */
   body:not(.kid) .boton-cab,
@@ -116,34 +135,64 @@
   body:not(.kid) .res-boton.ini-boton:not(.res-boton--principal),
   body:not(.kid) .deu-plan-boton,
   body:not(.kid) .fijo-suave {
-    background: none;
-    box-shadow: inset 0 0 0 1.5px var(--fk-ini-contorno);
+    background: var(--fk-pz-suave);
+    box-shadow: none;
     color: var(--fk-pz-tinta);
   }
 
-  /* ── 4. LA BARRA DE ABAJO ─────────────────────────────────── */
+  /* ── 4. LA BARRA DE ABAJO ─────────────────────────────────────
+     Flota sobre la página: a 8 px de los lados en 320 y a 12 desde 360. */
   body:not(.kid) .sidebar {
-    border-top: 0;
+    right: var(--barra-lado);
+    bottom: var(--barra-aire);
+    left: var(--barra-lado);
+    --barra-lado: clamp(8px, 10vw - 24px, 12px);
+    --barra-aire: max(16px, calc(var(--fk-zona-abajo) - 8px));
+    width: auto;
+    max-width: 480px;
+    height: var(--barra-alto);
+    margin-inline: auto;
+    padding: 0 clamp(3px, 10vw - 25px, 8px);
+    border: 0;
+    border-radius: 36px;
     background: var(--fk-ini-barra);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
-    box-shadow: 0 -12px 28px -20px rgba(23, 32, 29, 0.45);
+    box-shadow: var(--fk-pz-sombra);
   }
-  body:not(.kid) .sidebar .nav-item { color: var(--fk-text-secondary); }
-  body:not(.kid) .sidebar .nav-item::before { top: 0; width: 30px; height: 4px; border-radius: 0 0 4px 4px; background: var(--fk-nav-text); }
+  body:not(.kid) .sidebar .nav-item {
+    justify-content: flex-end;
+    gap: 4px;
+    padding: 0 0 10px;
+    color: var(--fk-text-secondary);
+    font-size: min(0.8125rem, 4.8vw);
+  }
+  body:not(.kid) .sidebar .nav-item::before { content: none; }
+  body:not(.kid) .sidebar .nav-item__icon.icon { --fk-icon-size: 25px; }
+  body:not(.kid) .sidebar .nav-item[data-section="dash"] { --fk-nav-text: var(--fk-ini-marca); }
+  body:not(.kid) .sidebar .nav-item[data-section="gast"] { --fk-nav-text: var(--fk-parte-gast-fuerte); }
+  body:not(.kid) .sidebar .nav-item[data-section="ahorro"] { --fk-nav-text: var(--fk-parte-fondo-fuerte); }
+  body:not(.kid) .sidebar .nav-item[data-section="mas"] { --fk-nav-text: var(--fk-text-primary); }
   body:not(.kid) .sidebar .nav-item.active,
   body:not(.kid) .sidebar .nav-item[aria-current="page"],
   body:not(.kid) .sidebar .nav-item--bloque-activo { color: var(--fk-nav-text); }
-  body:not(.kid) .sidebar .nav-item--registrar { color: var(--fk-text-primary); }
+  body:not(.kid) .sidebar .nav-item.active .nav-item__label,
+  body:not(.kid) .sidebar .nav-item[aria-current="page"] .nav-item__label,
+  body:not(.kid) .sidebar .nav-item--bloque-activo .nav-item__label { font-weight: var(--fk-font-extrabold); }
+  /* La barra mide lo mismo aunque la letra crezca: el + sobresale hacia arriba. */
+  body:not(.kid) .sidebar .nav-group > div { align-content: end; }
+  body:not(.kid) .sidebar .nav-item--registrar { margin-top: -22px; padding-inline: 4px; color: var(--fk-text-primary); }
   body:not(.kid) .sidebar .nav-item__fab {
-    width: 62px;
-    height: 58px;
-    margin-top: -30px;
-    border-radius: 28px 10px 28px 10px;
+    width: 60px;
+    height: 60px;
+    margin-top: 0;
+    border-radius: 50%;
     background: linear-gradient(150deg, var(--fk-mas-1), var(--fk-mas-2));
-    box-shadow: 0 0 0 6px var(--fk-ini-barra);
+    box-shadow: none;
   }
-  body:not(.kid) .sidebar .nav-item__fab .icon { --fk-icon-size: 29px; }
+  body:not(.kid) .sidebar .nav-item__fab .icon { --fk-icon-size: 30px; stroke-width: 2.8; }
+  /* La copia que va dentro del detalle de una deuda o un fijo. */
+  body:not(.kid) .modal > .sidebar.sidebar--hoja { inset: auto; width: calc(100% - 2 * var(--barra-lado)); margin: 24px auto var(--barra-aire); }
 
   /* ── 5. INICIO ────────────────────────────────────────────── */
   body:not(.kid) #sec-dash > .perfil-inicio { position: relative; z-index: 1; padding-inline: 4px 2px; }

@@ -5,7 +5,7 @@
  * que resolver siga mandando. Verde solo si es una buena noticia.
  */
 @media (max-width: 1023.98px) {
-  .cons-tarjeta { display: flex; flex-direction: column; gap: 12px; margin: 4px 0; padding: 16px 18px 12px; border-radius: var(--fk-forma-pieza); background: var(--fk-pz-neutra); box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde); color: var(--fk-text-primary); }
+  .cons-tarjeta { display: flex; flex-direction: column; gap: 12px; margin: 4px 0; padding: 16px 18px 12px; border-radius: var(--fk-forma-pieza); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); }
   .cons-tarjeta--buena { background: var(--fk-pz-bien); box-shadow: none; }
   .cons-cabeza { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--fk-pz-bien-icono); font-family: inherit; font-size: 1rem; line-height: 1.3; font-weight: var(--fk-font-bold); letter-spacing: 0; outline: none; }
   .cons-icono { --fk-icon-size: 21px; display: flex; flex: none; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 13px 5px; background: var(--fk-pz-bien-icono); color: var(--fk-pz-neutra); }

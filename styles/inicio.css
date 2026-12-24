@@ -71,7 +71,7 @@
     border: 0;
     border-radius: var(--fk-forma-icono);
     background: var(--fk-pz-neutra);
-    box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde);
+    box-shadow: var(--fk-pz-sombra);
     color: var(--fk-text-primary);
   }
   #sec-dash .perfil-inicio__acciones > .perfil-inicio__ojo[aria-pressed="true"] { background: var(--fk-pz-bien); }
@@ -185,7 +185,7 @@
     padding: 9px 13px;
     border-radius: var(--fk-forma-ficha);
     background: var(--fk-pz-neutra);
-    box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde);
+    box-shadow: var(--fk-pz-sombra);
     color: var(--fk-text-primary);
     text-decoration: none;
   }
@@ -297,7 +297,7 @@
   }
 
   /* Una fila que lleva a otra parte. */
-  .ini-fila { flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 68px; padding: 12px 14px 12px 18px; box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde); }
+  .ini-fila { flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 68px; padding: 12px 14px 12px 18px; box-shadow: var(--fk-pz-sombra); }
   .ini-fila > .icon:first-child { --fk-icon-size: 22px; flex: none; }
   .ini-fila__textos { display: flex; flex: 1 1 110px; flex-direction: column; gap: 1px; min-width: min-content; }
   .ini-fila__fin { display: flex; flex: none; align-items: center; gap: 8px; margin-left: auto; }
@@ -327,7 +327,7 @@
 
   /* La hoja de las opciones. */
   .modal.ini-hoja { position: relative; border: 0; border-radius: 44px 14px 0 0; background: var(--fk-bg-base); color: var(--fk-text-primary); }
-  .ini-hoja__cerrar.modal__close { position: absolute; top: 18px; right: 20px; z-index: 1; width: 44px; height: 44px; border-radius: var(--fk-forma-icono); background: var(--fk-pz-neutra); box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde); color: var(--fk-text-primary); }
+  .ini-hoja__cerrar.modal__close { position: absolute; top: 18px; right: 20px; z-index: 1; width: 44px; height: 44px; border-radius: var(--fk-forma-icono); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); }
   .ini-hoja__interior { max-height: 88dvh; overflow-y: auto; }
   .ini-hoja__cabeza { padding: 26px 76px 14px 26px; }
   .ini-hoja__titulo { margin: 0 0 4px; font-family: var(--fk-font-display); font-size: 1.625rem; line-height: 1.15; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; overflow-wrap: break-word; outline: none; }
@@ -337,7 +337,7 @@
   .ini-hoja__pie { display: flex; flex-direction: column; gap: 8px; padding: 6px 20px 20px; }
   .ini-boton--dinero { min-height: 60px; background: var(--fk-pz-dinero); color: var(--fk-pz-sobre); font-size: 1.125rem; }
   .ini-hoja__enlace { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 6px 8px; border: 0; background: none; color: var(--fk-text-primary); font: inherit; font-weight: var(--fk-font-semibold); text-decoration: none; cursor: pointer; }
-  .ini-opcion { position: relative; box-sizing: border-box; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 84px; margin: 0; padding: 14px 16px; border: 0; border-radius: var(--fk-forma-compacta); background: var(--fk-pz-neutra); box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde); color: var(--fk-text-primary); font: inherit; text-align: left; }
+  .ini-opcion { position: relative; box-sizing: border-box; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 84px; margin: 0; padding: 14px 16px; border: 0; border-radius: var(--fk-forma-compacta); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); font: inherit; text-align: left; }
   :is(button, label).ini-opcion { cursor: pointer; }
   .ini-opcion__icono { --fk-icon-size: 26px; flex: none; color: var(--fk-pz-bien-icono); }
   .ini-opcion__textos { display: flex; flex: 1; flex-direction: column; gap: 3px; min-width: 0; font-size: 1rem; line-height: 1.4; }
@@ -369,7 +369,7 @@
     border: 0;
     border-radius: var(--fk-forma-ficha);
     background: var(--fk-pz-neutra);
-    box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde);
+    box-shadow: var(--fk-pz-sombra);
     color: var(--fk-text-primary);
     font: inherit;
     text-align: left;
@@ -401,7 +401,7 @@
   .hero-inicio__teja-efectivo { background: var(--fk-pz-efectivo); color: var(--fk-pz-sobre); }
   .hero-inicio__teja-efectivo .icon { --fk-icon-size: 18px; }
 
-  .hero-inicio__detalle-caja:not([hidden]) { display: block; padding: 6px 0 0; border-radius: var(--fk-forma-compacta); background: var(--fk-pz-neutra); box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde); color: var(--fk-text-primary); }
+  .hero-inicio__detalle-caja:not([hidden]) { display: block; padding: 6px 0 0; border-radius: var(--fk-forma-compacta); background: var(--fk-pz-neutra); box-shadow: var(--fk-pz-sombra); color: var(--fk-text-primary); }
   .hero-inicio__detalle { margin: 0; padding: 0; border: 0; }
   .hero-inicio__grupo { margin: 0; padding: 10px 18px 2px; font-size: 0.875rem; font-weight: var(--fk-font-semibold); color: var(--fk-text-secondary); }
   .hero-inicio__grupo-lista { margin: 0; padding: 0; list-style: none; }
@@ -447,7 +447,7 @@
     border: 0;
     border-radius: var(--fk-forma-compacta);
     background: var(--fk-pz-neutra);
-    box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde);
+    box-shadow: var(--fk-pz-sombra);
   }
 
   /* ── 10. LA LLEGADA (ADR 271) ─────────────────────────────── */

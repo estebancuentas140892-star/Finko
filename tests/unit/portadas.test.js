@@ -26,7 +26,6 @@ const contraste = (a, b) => {
 const oscuro = tokens('tokens.css');
 const claro = { ...oscuro, ...tokens('themes.css') };
 const HOJAS = Number(css('aspecto.css').match(/fill-opacity='([.\d]+)'/)[1]);
-const TINTA_2 = Number(oscuro['portada-tinta-2'].match(/([\d.]+)\)$/)[1]);
 const PARTES = ['inicio', 'gast', 'fijos', 'deudas', 'presupuesto', 'mas', 'tesoreria', 'fondo', 'apartados', 'metas', 'inversion', 'personales'];
 
 describe.each([['oscuro', oscuro], ['claro', claro]])('portadas, tema %s', (_, t) => {
@@ -34,7 +33,6 @@ describe.each([['oscuro', oscuro], ['claro', claro]])('portadas, tema %s', (_, t
     for (const n of [1, 2]) {
       const fondo = sobre(BLANCO, HOJAS, rgb(t[`portada-${parte}-${n}`]));
       expect(contraste(rgb(t['portada-tinta']), fondo)).toBeGreaterThanOrEqual(4.5);
-      expect(contraste(sobre(BLANCO, TINTA_2, fondo), fondo)).toBeGreaterThanOrEqual(4.5);
     }
   });
 
