@@ -229,6 +229,11 @@ describe('8. deshacer con algo posterior que depende de la operación', () => {
     expect(planDeshacer(S, g.id)).toMatchObject({ ok: false, motivo: 'reserva' });
   });
 
+  it('ni el que dejó "Ya la usé" de una meta (ADR 295 D1)', () => {
+    const g = guardar('gastos', { monto: 300_000, categoria: 'Otros', descripcion: 'Viaje', fecha: HOY, metaId: 'm1', sinEfectoSaldo: true });
+    expect(planDeshacer(S, g.id)).toMatchObject({ ok: false, motivo: 'meta' });
+  });
+
   it('lo que pasó después en la misma cuenta se respeta: se devuelve el delta, no un saldo viejo', () => {
     const g = guardar('gastos', { monto: 50_000, categoria: 'Mercado', fecha: HOY, cuentaId: 'c1', nota: '' });
     editar('cuentas', 'c1', { saldo: 950_000 });

@@ -83,7 +83,7 @@ function _faltantes(state, hoyISO) {
     ...deudas.filter(c => Number(c.cuotaMensual) > 0 && !c.diaPago).map(c => ({ id: c.id, que: `el día de la cuota ${deQuien(c, deudas)}`, accion: 'deuda-dato', hoja: 'dia' })),
   ];
   const sinInteres = deudas.filter(c => tasaSabida(c) === null)
-    .map(c => ({ id: c.id, que: `el interés ${deQuien(c, deudas)}`, accion: 'deuda-dato', hoja: 'interes', para: 'Con ese dato, Finko sabe cuál deuda pagar primero.' }));
+    .map(c => ({ id: c.id, que: `el interés ${deQuien(c, deudas)}`, accion: 'deuda-dato', hoja: 'interes', para: deudas.length > 1 ? 'Con ese dato, Finko sabe cuál deuda pagar primero.' : '' }));
   return [sinDia, sinInteres].flatMap((lista) => {
     const x = lista.find(y => !_dejado(state, `dato:${y.hoja}:${y.id}`, hoyISO));
     if (!x) return [];

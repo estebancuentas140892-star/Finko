@@ -462,17 +462,20 @@ export function aplicarFiltros(movimientos, f, { sin = null } = {}) {
 
 /**
  * Lo que suman unos movimientos (lo que entró y lo que salió). Una
- * transferencia o un aporte (`neutro`) no suman a ningún lado.
+ * transferencia o un aporte (`neutro`) no suman a ningún lado. Lo comprado
+ * con tarjeta va aparte: sale cuando se paga la tarjeta (ADR 295 D3).
  */
 export function sumas(movimientos) {
   let entra = 0;
   let sale = 0;
+  let conTarjeta = 0;
   for (const m of movimientos ?? []) {
     const n = Number(m.monto) || 0;
     if (m.direccion === 'ingreso') entra += n;
     else if (m.direccion === 'egreso') sale += n;
+    else if (m.consumoTC) conTarjeta += n;
   }
-  return { entra, sale };
+  return { entra, sale, conTarjeta };
 }
 
 // ── LAS OPCIONES DE CADA CRITERIO, CON SU CONTEO (S1, 9) ────────
@@ -657,11 +660,12 @@ export function chipsActivos(f, ctx) {
 export function resumen(lista, dinero = plata) {
   const n = lista.length;
   const cuantos = `${n.toLocaleString('es-CO')} ${n === 1 ? 'movimiento' : 'movimientos'}`;
-  const { entra, sale } = sumas(lista);
+  const { entra, sale, conTarjeta } = sumas(lista);
   const partes = [];
   if (entra > 0) partes.push(`entraron ${dinero(entra)}`);
   if (sale > 0) partes.push(`salieron ${dinero(sale)}`);
-  return { cuantos, cuanto: partes.join(' y ') };
+  if (conTarjeta > 0) partes.push(`${dinero(conTarjeta)} con tarjeta de crédito`);
+  return { cuantos, cuanto: partes.length > 2 ? `${partes[0]}, ${partes[1]} y ${partes[2]}` : partes.join(' y ') };
 }
 
 /**

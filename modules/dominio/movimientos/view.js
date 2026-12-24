@@ -321,6 +321,7 @@ function _linea2(m, titulo) {
   const tipo = _tipoEnPalabras(m);
   if (m.grupo === 'gastos') partes.push(m.categoria && m.categoria !== titulo ? m.categoria : 'Gasto del día a día');
   else if (tipo) partes.push(tipo);
+  if (m.consumoTC) partes.push(_conQueTarjeta(m));
   if (m.grupo === 'fijos' && m.categoriaFiltro && m.categoriaFiltro !== titulo) partes.push(m.categoriaFiltro);
   if (m.grupo === 'ingresos' && m.categoriaIngreso && m.categoriaIngreso !== titulo) partes.push(m.categoriaIngreso);
   if (m.grupo === 'transferencias' && m.comision > 0) partes.push(`cajero ${plata(m.comision)}`);
@@ -347,6 +348,16 @@ function _tipoEnPalabras(m) {
 }
 
 /**
+ * ADR 295 D3: con qué tarjeta se compró. La fila no lleva signo (el dinero sale
+ * al pagar la tarjeta), y sin esto parecería un error (ADR 139).
+ */
+function _conQueTarjeta(m) {
+  const nombre = String(S.compromisos?.find(c => c.id === m.compromisoId)?.descripcion ?? '').trim();
+  if (!nombre) return 'Con tarjeta de crédito';
+  return /^tarjeta\b/i.test(nombre) ? `Con ${nombre}` : `Con la tarjeta ${nombre}`;
+}
+
+/**
  * MOV.5 (ADR 204, la recomendación del ADR 203 D10): lo que la fila del
  * teléfono dice bajo el nombre, como unidades. El gasto del día a día no dice
  * su tipo ni su categoría, como en Día a día (la dice la ilustración); el
@@ -359,6 +370,7 @@ function _datosTelefono(m) {
   if (m.agrupado) datos.push('Antes de este historial');
   const tipo = m.grupo === 'gastos' ? '' : _tipoEnPalabras(m);
   if (tipo) datos.push(tipo);
+  if (m.consumoTC) datos.push(_conQueTarjeta(m));
   if (m.grupo === 'transferencias' && m.comision > 0) datos.push(`cajero ${plata(m.comision)}`);
   if (m.costoGMF > 0) datos.push(`4x1000 ${plata(m.costoGMF)}`);
   return datos.map((d, i) => (i === 0 ? d.charAt(0).toUpperCase() + d.slice(1) : d.charAt(0).toLowerCase() + d.slice(1)));

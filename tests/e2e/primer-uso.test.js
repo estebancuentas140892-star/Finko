@@ -57,9 +57,12 @@ test.describe('primer uso (ADR 271)', () => {
   });
 
   test('con el primer gasto, Inicio lo muestra y se toca para corregirlo', async ({ page }) => {
+    // Recién anotado: a los 5 días saluda "Qué bueno verte" (ADR 295 D5).
+    const d = new Date();
+    const hoy = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     await sembrar(page, estadoBase({
       cuentas: [{ id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'Billetera digital', saldo: 180_000, activa: true }],
-      gastos: [{ id: 'g1', categoria: 'Restaurantes', nota: 'Almuerzo', monto: 20_000, fecha: '2026-11-14', cuentaId: 'c1' }],
+      gastos: [{ id: 'g1', categoria: 'Restaurantes', nota: 'Almuerzo', monto: 20_000, fecha: hoy, cuentaId: 'c1' }],
     }));
     await page.goto('/#dash');
     const fila = page.locator('#panel-primeros-pasos [data-action="editar-gasto"]');

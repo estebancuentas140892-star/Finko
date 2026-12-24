@@ -1,6 +1,6 @@
 # Registro de errores
 
-> Revisado: 2026-12-16.
+> Revisado: 2026-12-24 (quedan siete errores de la revisión de la app como tres personas).
 
 **Para qué sirve este archivo**
 
@@ -32,10 +32,80 @@
 ```
 
 - Numerar `BUG-001`, `BUG-002`... de forma consecutiva.
-- No reutilizar un número aunque su error se haya borrado. El último usado es `BUG-039`.
+- No reutilizar un número aunque su error se haya borrado. El último usado es `BUG-052`.
 
 ---
 
 ## Pendientes
 
-Ninguno. El último, BUG-027, se cerró el 2026-11-15 reconstruyendo el [ADR 059](DECISIONS/059-interfaz-de-escritorio.md).
+Vistos en la app con datos inventados y confirmados en el código el 2026-12-23 (revisión como tres personas). Ninguno tiene dueño: Esteban elige cuáles se hacen y en qué orden.
+
+### BUG-041 - "Te faltan" en Inicio no cuenta el ingreso que llega antes del pago
+- Estado    : pendiente
+- Prioridad : alta
+- Problema  : Ingreso quincenal el 15 y el 30, hoy día 10: Inicio dice "Te faltan $74.500 para tus pagos hasta el 31" y Calendario "Te queda en diciembre $1.656.200".
+- Causa     : la cuenta suma los pagos hasta fin de mes y ningún ingreso. Corregirlo cambia los ADR 230, 270 y 286: necesita ADR.
+- Archivo   : `modules/infra/estado-obligacion.js`, `modules/infra/inicio.js`
+- Función   : `cuantoPuedesGastar()`
+- Líneas    : 269
+- Secciones : Inicio, Calendario, Anotar
+
+### BUG-042 - "Pagué la tarjeta de crédito" se guarda como compra con la tarjeta
+- Estado    : pendiente
+- Prioridad : alta
+- Problema  : "pagué la tarjeta de crédito 250 mil" sube la deuda $250.000 en vez de bajarla. "pagué la tarjeta 250 mil" queda como "Gasto sin nombre". Con el nombre ("pagué nubank") sí es un abono.
+- Causa     : `_CON_TARJETA` toma "tarjeta de credito" suelto como medio de pago.
+- Archivo   : `modules/dominio/documentos/dictado.js`
+- Función   : `_CON_TARJETA`
+- Líneas    : 625
+- Secciones : Anotar, Deudas
+
+### BUG-044 - La salud de tu dinero cambia de extremo a extremo al empezar el mes
+- Estado    : pendiente
+- Prioridad : alta
+- Problema  : El día 2, sin gastos en el mes, Liquidez marca 0 y Control 100. Con un gasto de $2.500 pasan a 100 y 0.
+- Causa     : divide por lo gastado en el mes en curso.
+- Archivo   : `modules/dominio/analisis/logic.js`
+- Función   : `calcularScoreSalud()`
+- Líneas    : 327-400
+- Secciones : Análisis
+
+### BUG-046 - Invertir desde una cuenta no deja fila en Movimientos
+- Estado    : pendiente
+- Prioridad : media
+- Problema  : Registrar una inversión que salió de una cuenta baja el saldo y Movimientos no lo explica (R-HF2 del ADR 091).
+- Causa     : no hay una fuente `movimientosDesdeInversiones()`.
+- Archivo   : `modules/dominio/movimientos/logic.js`, `modules/dominio/inversiones/index.js`
+- Función   : fuentes del registro
+- Líneas    : 257-491
+- Secciones : Movimientos, Inversión
+
+### BUG-047 - Un CDT vencido no avisa
+- Estado    : pendiente
+- Prioridad : media
+- Problema  : Al día siguiente de vencer, la fila sigue en "vence el 10 de feb", e Inicio y Calendario no lo nombran. La única salida es eliminarlo.
+- Causa     : `fechaVencimientoInversion()` solo la usan las vistas de Inversión.
+- Archivo   : `modules/dominio/inversiones/logic.js`
+- Función   : `fechaVencimientoInversion()`
+- Líneas    : 591
+- Secciones : Inversión, Inicio, Calendario
+
+### BUG-051 - Retirar del cajero suma a otra cuenta, y Distribuir ignora la cuenta de un fijo
+- Estado    : pendiente
+- Prioridad : media
+- Problema  : "retiré 200 mil del cajero de Bancolombia" llega a Nequi, no a Efectivo. Y Distribuir paga un fijo desde la cuenta del ingreso aunque el fijo tenga otra elegida.
+- Causa     : el formulario no recibe `retiro` y toma la primera cuenta distinta; `distribucion.js` no lee `cuentaPagoId`.
+- Archivo   : `modules/ui/mano.js`, `modules/ui/mano-datos.js`, `modules/dominio/tesoreria/acciones/distribucion.js`
+- Función   : `_completar()`, `deLaAnotacion()`
+- Líneas    : 89-91, 366-376
+- Secciones : Anotar, Mis cuentas, Fijos
+
+### BUG-052 - El plan de deudas cree que la cuota de la tarjeta sube para siempre
+- Estado    : pendiente
+- Prioridad : media
+- Problema  : una compra a cuotas sube la cuota de la tarjeta, y el plan promete terminar antes de lo real. Era la segunda parte del BUG-043; va con el diseño nuevo de la tarjeta.
+- Causa     : el plan toma `cuotaMensual` de hoy para todos los meses, sin ver cuándo termina cada compra.
+- Archivo   : `modules/dominio/compromisos/logic/estrategia.js`, `motor-deudas.js` y `deudas-plan.js`, en la misma carpeta
+- Función   : `simularPagoDeuda()` y las que le pasan `cuotaMensual`
+- Líneas    : 33, 81-101 y 53
+- Secciones : Deudas

@@ -256,7 +256,8 @@ export function espacioEnPalabras(guardadoEn, cuenta) {
  *             fondo: { guardadoEn: GuardadoEn, monto: number }|null }}
  */
 export function guardadoEnCuenta(cuentaId, { metas, apartados, ahorro } = {}) {
-  const aqui = (x) => x?.guardadoEn?.cuentaId === cuentaId;
+  // La meta o la reserva ya usada no guarda nada (ADR 295 D1).
+  const aqui = (x) => x?.guardadoEn?.cuentaId === cuentaId && !x.usadaEl;
   const bolsas = [
     ...(metas ?? []).filter(aqui).map(m => ({ tipo: 'meta', nombre: m.nombre, guardadoEn: normalizarGuardadoEn(m.guardadoEn), monto: Number(m.montoActual) || 0 })),
     ...(apartados ?? []).filter(aqui).map(a => ({ tipo: 'reserva', nombre: a.nombre, guardadoEn: normalizarGuardadoEn(a.guardadoEn), monto: Number(a.montoActual) || 0 })),

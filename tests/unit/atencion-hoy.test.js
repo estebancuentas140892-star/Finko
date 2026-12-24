@@ -187,9 +187,16 @@ describe('contenidoGrupo()', () => {
     expect(c.detalle).toBe(`Te debe ${f(1_100_000)}, fecha acordada hace 12 días`);
   });
 
-  it('respaldo: el botón dice a qué lleva', () => {
-    const c = contenidoGrupo({ seccion: 'respaldo', severidad: 'media', avisos: [aviso({ tipo: 'respaldo-atrasado', seccion: 'respaldo', dias: 40 })] });
-    expect(c.grupo.cta).toBe('Ir a respaldar tus datos');
+  it('respaldo: en el teléfono abre "Guardar una copia", en escritorio va a Ajustes (ADR 295 D7)', () => {
+    const grupo = (extra = null) => contenidoGrupo({ seccion: 'respaldo', severidad: 'media', avisos: [{ ...aviso({ tipo: 'respaldo-atrasado', seccion: 'respaldo', dias: 40 }), extra }] });
+    const real = window.matchMedia;
+    window.matchMedia = () => ({ matches: false });
+    expect(grupo().cta).toMatchObject({ accion: 'copia-abrir', largo: 'Guardar una copia de tus datos' });
+    window.matchMedia = () => ({ matches: true });
+    expect(grupo().cta).toMatchObject({ href: '#config', largo: 'Ir a respaldar tus datos' });
+    window.matchMedia = real;
+    expect(grupo({ nunca: false }).detalle).toBe('Hace 40 días que no lo haces');
+    expect(grupo({ nunca: true }).detalle).toBe('Todavía no tienes ninguna copia');
   });
 
   it('ingreso: distribuir manda, con la acción del aviso de Inicio', () => {

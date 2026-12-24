@@ -16,7 +16,7 @@
 
 import { S, EventBus } from '../core/state.js';
 import { save } from '../core/storage.js';
-import { esc, f, hoy } from '../infra/utils.js';
+import { esc, f, hoy, fechaDiaMes } from '../infra/utils.js';
 import { icon } from '../infra/icons.js';
 import { htmlTinoSol } from '../infra/ilustraciones.js';
 import { registrarRender, programarRender, SALDO_MASCARA_CUENTA } from '../infra/render.js';
@@ -30,8 +30,8 @@ import { gastoDePagoCompromiso, bajarSaldoDeuda, esCompromisoDeuda, cambioDelPag
 import { situacionDelFijo } from '../infra/vencimientos.js';
 import { esFijoEnOtraMoneda } from '../infra/monedas.js';
 import { diaDelProximo } from '../infra/fila-pago.js';
-import { compromisosProximos } from '../dominio/compromisos/logic.js';
-import { regresoPendiente, planDelRegreso, fraseDelRegreso } from '../infra/regreso.js';
+import { compromisosProximos, pendientesDeObligacion } from '../dominio/compromisos/logic.js';
+import { regresoPendiente, cobrosSinAnotar, planDelRegreso, fraseDelRegreso } from '../infra/regreso.js';
 import { registrarAccion, dispatch } from './actions.js';
 import { abrirModal, cerrarModal } from './modales.js';
 
@@ -43,7 +43,10 @@ let _borrador = null;
 const _m = (n) => (montosOcultos('dash') ? SALDO_MASCARA_CUENTA : f(n));
 const _overlay = () => document.getElementById('modal-regreso');
 const _cuentas = () => (S.cuentas ?? []).filter(c => c.activa !== false);
-const _pagos = () => pagosPendientesDelMes(S.compromisos ?? [], S.gastos ?? [], hoy().slice(0, 7), hoy());
+/** Lo vencido o de hoy, con las fechas de cobro que siguen sin pagar. */
+const _pagos = () => pagosPendientesDelMes(S.compromisos ?? [], S.gastos ?? [], hoy().slice(0, 7), hoy())
+  .map(p => ({ ...p, fechas: pendientesDeObligacion(S.compromisos.find(c => c.id === p.id), S.gastos ?? [], hoy()).pendientes }));
+const _cobros = () => cobrosSinAnotar(S, hoy());
 
 // ── LA TARJETA ───────────────────────────────────────────────────
 
@@ -95,11 +98,12 @@ const _ancho = (valor) => Math.max(3, String(valor).length);
 
 /**
  * @param {{ tipo: 'corto'|'largo', cuentas: Array<{ id: string, nombre: string, saldo: number }>,
- *   pagos: Array<{ id: string, descripcion: string, monto: number, periodos?: number }>,
- *   borrador?: { saldos: Record<string, string>, pagados: string[] } | null }} datos
+ *   pagos: Array<{ id: string, descripcion: string, monto: number, periodos?: number, fechas?: string[] }>,
+ *   cobros?: Array<{ id: string, descripcion: string, monto: number, fecha: string }>,
+ *   borrador?: { saldos: Record<string, string>, pagados: string[], llegaron?: string[], fechas?: Record<string, string> } | null }} datos
  * @returns {string}
  */
-export function htmlPonteAlDia({ tipo, cuentas, pagos, borrador = null }) {
+export function htmlPonteAlDia({ tipo, cuentas, pagos, cobros = [], borrador = null }) {
   const filasCuenta = cuentas.map((c) => {
     const valor = borrador?.saldos?.[c.id] ?? miles(Math.round(c.saldo));
     return `
@@ -109,18 +113,28 @@ export function htmlPonteAlDia({ tipo, cuentas, pagos, borrador = null }) {
               data-miles data-regreso-cuenta="${esc(c.id)}" value="${esc(valor)}" aria-label="Cuánto tienes en ${esc(c.nombre)}">${icon('edit')}</span>
           </label>`;
   }).join('');
-  const filasPago = pagos.map((p) => {
-    const si = borrador?.pagados?.includes(p.id) === true;
+  const pregunta = ({ tipo: que, id, titulo, nombre, detalle, si, extra = '' }) => {
     const opcion = (valor, texto, marcada) => `
-              <label class="regreso__opcion"><input type="radio" class="sr-only" name="regreso-pago-${esc(p.id)}" value="${valor}"${marcada ? ' checked' : ''}><span>${icon('check')}${texto}</span></label>`;
+              <label class="regreso__opcion"><input type="radio" class="sr-only" name="regreso-${que}-${esc(id)}" value="${valor}"${marcada ? ' checked' : ''}><span>${icon('check')}${texto}</span></label>`;
     return `
-          <fieldset class="regreso__fila" data-regreso-pago="${esc(p.id)}">
-            <legend class="sr-only">¿Ya pagaste ${esc(p.descripcion)}?</legend>
-            <span class="regreso__nombre">${esc(p.descripcion)}<small>${p.periodos > 1 ? `${p.periodos} pagos, ` : ''}${f(p.monto)}</small></span>
+          <fieldset class="regreso__fila" data-regreso-${que}="${esc(id)}">
+            <legend class="sr-only">${esc(titulo)}</legend>
+            <span class="regreso__nombre">${esc(nombre)}<small>${detalle}</small></span>
             <span class="regreso__opciones">${opcion('si', 'Sí', si)}${opcion('no', 'Todavía no', !si && borrador !== null)}
-            </span>
+            </span>${extra}
           </fieldset>`;
-  }).join('');
+  };
+  const filasCobro = cobros.map(c => pregunta({
+    tipo: 'cobro', id: c.id, titulo: `¿Te llegó ${c.descripcion} del ${fechaDiaMes(c.fecha)}?`, nombre: c.descripcion,
+    detalle: `${f(c.monto)}, el ${esc(fechaDiaMes(c.fecha))}`, si: borrador?.llegaron?.includes(c.id) === true,
+  })).join('');
+  const filasPago = pagos.map(p => pregunta({
+    tipo: 'pago', id: p.id, titulo: `¿Ya pagaste ${p.descripcion}?`, nombre: p.descripcion,
+    detalle: `${p.periodos > 1 ? `${p.periodos} pagos, ` : ''}${f(p.monto)}`, si: borrador?.pagados?.includes(p.id) === true,
+    // ADR 295 D4: se anota el día en que vencía, y se puede cambiar.
+    extra: p.fechas?.length === 1 ? `
+            <label class="regreso__cuando">Lo pagaste el <input class="input" type="date" data-regreso-fecha max="${hoy()}" value="${esc(borrador?.fechas?.[p.id] ?? p.fechas[0])}" aria-label="Qué día pagaste ${esc(p.descripcion)}"></label>` : '',
+  })).join('');
   const fila = (accion, icono, titulo, sub) => `
           <button type="button" class="regreso__fila" data-action="regreso-ir" data-destino="${accion}">
             <span class="regreso__teja" aria-hidden="true">${icon(icono)}</span>
@@ -133,7 +147,12 @@ export function htmlPonteAlDia({ tipo, cuentas, pagos, borrador = null }) {
           <h3 class="regreso__pregunta">¿Tienes esto hoy?</h3>
           <div class="regreso__caja">${filasCuenta}
           </div>
-        </section>${pagos.length ? `
+        </section>${cobros.length ? `
+        <section>
+          <h3 class="regreso__pregunta">${cobros.length === 1 ? '¿Ya te llegó?' : '¿Ya te llegaron?'}</h3>
+          <div class="regreso__caja">${filasCobro}
+          </div>
+        </section>` : ''}${pagos.length ? `
         <section>
           <h3 class="regreso__pregunta">${pagos.length === 1 ? '¿Ya lo pagaste?' : '¿Ya los pagaste?'}</h3>
           <div class="regreso__caja">${filasPago}
@@ -178,19 +197,32 @@ function _leer(form) {
     const igual = escrito === '' || Number(escrito) === Math.round(saldo);
     return { id: c.id, saldo, real: igual ? saldo : Number(escrito) };
   });
-  const marcados = new Set([...form.querySelectorAll('[data-regreso-pago]')]
-    .filter(x => x.querySelector('input:checked')?.value === 'si').map(x => x.dataset.regresoPago));
-  const pendientes = _pagos();
-  return { cuentas, pendientes, pagos: pendientes.filter(p => marcados.has(p.id)) };
+  const marcados = que => new Map([...form.querySelectorAll(`[data-regreso-${que}]`)]
+    .filter(x => x.querySelector('input:checked')?.value === 'si')
+    .map(x => [x.getAttribute(`data-regreso-${que}`), x.querySelector('[data-regreso-fecha]')?.value ?? '']));
+  const pagados = marcados('pago');
+  const llegaron = marcados('cobro');
+  return {
+    cuentas,
+    cobros: _cobros().filter(c => llegaron.has(c.id))
+      .map(c => ({ ...c, cuentaId: S.ingresos.find(i => i.id === c.ingresoId)?.cuentaId ?? null })),
+    pagos: _pagos().filter(p => pagados.has(p.id)).map((p) => {
+      const dicha = pagados.get(p.id);
+      return dicha && dicha <= hoy() ? { ...p, fechas: [dicha] } : p;
+    }),
+  };
 }
+
+const _plan = ({ cuentas, pagos, cobros }) => planDelRegreso(cuentas, pagos, cobros);
 
 function _decirDiferencia() {
   const form = document.getElementById('form-regreso');
   const el = document.getElementById('regreso-diferencia');
   if (!form || !el) return;
   form.querySelectorAll('.regreso__campo').forEach((c) => { c.style.setProperty('--cifras', _ancho(c.value)); });
-  const { cuentas, pagos } = _leer(form);
-  const texto = fraseDelRegreso(planDelRegreso(cuentas, pagos), pagos.map(p => ({ id: p.id, nombre: p.descripcion })));
+  const dicho = _leer(form);
+  const nombres = lista => lista.map(x => ({ id: x.id, nombre: x.descripcion }));
+  const texto = fraseDelRegreso(_plan(dicho), nombres(dicho.pagos), nombres(dicho.cobros));
   if (el.textContent !== texto) el.textContent = texto;
 }
 
@@ -205,6 +237,7 @@ function _abrir() {
     tipo,
     cuentas: _cuentas().map(c => ({ id: c.id, nombre: nombreCortoCuenta(c), saldo: Number(c.saldo) || 0 })),
     pagos: _pagos(),
+    cobros: _cobros(),
     borrador: _borrador,
   });
   _borrador = null;
@@ -216,10 +249,13 @@ function _abrir() {
 function _irA(el, e) {
   const form = document.getElementById('form-regreso');
   if (!form) return;
-  const { cuentas, pagos } = _leer(form);
+  const { cuentas, pagos, cobros } = _leer(form);
   // Solo lo que cambió: el saldo de las demás puede moverse con lo que se anote.
   const saldos = Object.fromEntries(cuentas.filter(c => c.real !== c.saldo).map(c => [c.id, miles(c.real)]));
-  _borrador = { tipo: _overlay().dataset.tipo, saldos, pagados: pagos.map(p => p.id) };
+  _borrador = {
+    tipo: _overlay().dataset.tipo, saldos, pagados: pagos.map(p => p.id), llegaron: cobros.map(c => c.id),
+    fechas: Object.fromEntries(pagos.filter(p => p.fechas.length === 1).map(p => [p.id, p.fechas[0]])),
+  };
   cerrarModal(_overlay());
   renderRegreso();
   const b = document.createElement('button');
@@ -234,18 +270,32 @@ function _anotarVisto() {
   EventBus.emit('state:change', { section: 'config' });
 }
 
-/** Anota los pagos y deja cada cuenta en lo que la persona tiene. */
-function _guardar(plan, pagos) {
+const _moverSaldo = (id, monto) => editar('cuentas', id, { saldo: (Number(S.cuentas.find(c => c.id === id)?.saldo) || 0) + monto });
+
+/** Anota lo que llegó y los pagos, cada uno en su día, y deja cada cuenta en lo que la persona tiene. */
+function _guardar(plan, pagos, cobros) {
+  for (const { id, monto, cuentaId, enSaldo } of plan.ingresos) {
+    const { ingresoId, descripcion, fecha } = cobros.find(c => c.id === id);
+    const categoria = S.ingresos.find(i => i.id === ingresoId)?.categoria ?? null;
+    guardar('ingresosPuntuales', { descripcion, monto, categoria, cuentaId, fecha, ingresoId, ...(enSaldo ? { sinEfectoSaldo: true } : {}) });
+    if (!enSaldo) _moverSaldo(cuentaId, monto);
+  }
   for (const { id, monto, cuentaId } of plan.pagos) {
     const comp = S.compromisos.find(c => c.id === id);
     if (!comp) continue;
-    const periodos = pagos.find(p => p.id === id)?.periodos ?? 1;
-    const periodo = esFijoEnOtraMoneda(comp) ? situacionDelFijo(comp, S.gastos ?? [], hoy()).fecha : null;
-    // Sin 4x1000: la cuenta queda en el saldo que la persona dijo, que ya lo trae.
-    const g = gastoDePagoCompromiso(comp, { monto, fecha: hoy(), cuentaId, periodos, cambio: cambioDelPago(comp, { pesos: monto, total: monto, periodos, periodo }) });
-    if (esCompromisoDeuda(comp)) bajarSaldoDeuda(comp, loQueBaja(g));
-    const cuenta = cuentaId && S.cuentas.find(c => c.id === cuentaId);
-    if (cuenta) editar('cuentas', cuentaId, { saldo: (Number(cuenta.saldo) || 0) - monto });
+    const { fechas = [] } = pagos.find(p => p.id === id) ?? {};
+    // Un gasto fijo atrasado deja un pago por cada fecha. En una deuda, el de
+    // la última cubre lo de antes (`pendientesDeObligacion`).
+    const dias = esCompromisoDeuda(comp) ? [fechas.at(-1) ?? hoy()] : fechas.length ? fechas : [hoy()];
+    dias.forEach((fecha, i) => {
+      const parte = Math.round(monto / dias.length);
+      const pesos = i === dias.length - 1 ? monto - parte * i : parte;
+      const periodo = esFijoEnOtraMoneda(comp) ? situacionDelFijo(comp, S.gastos ?? [], hoy()).fecha : null;
+      // Sin 4x1000: la cuenta queda en el saldo que la persona dijo, que ya lo trae.
+      const g = gastoDePagoCompromiso(comp, { monto: pesos, fecha, cuentaId, cambio: cambioDelPago(comp, { pesos, total: pesos, periodos: 1, periodo }) });
+      if (esCompromisoDeuda(comp)) bajarSaldoDeuda(comp, loQueBaja(g));
+    });
+    if (cuentaId) _moverSaldo(cuentaId, -monto);
   }
   // Lo que queda sin explicar deja su fila, como igualar el saldo a mano (ADR 143 D3).
   for (const { cuentaId, monto } of plan.ajustes) {
@@ -260,8 +310,8 @@ function _listo() {
   const overlay = _overlay();
   const form = document.getElementById('form-regreso');
   if (!form) return;
-  const { cuentas, pagos } = _leer(form);
-  _guardar(planDelRegreso(cuentas, pagos), pagos);
+  const dicho = _leer(form);
+  _guardar(_plan(dicho), dicho.pagos, dicho.cobros);
   _anotarVisto();
   delete overlay.dataset.cambios;
 

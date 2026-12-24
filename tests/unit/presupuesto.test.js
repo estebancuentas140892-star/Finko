@@ -1530,7 +1530,7 @@ describe('renderPanelPresupuesto() - avisos del motor (LIM.1c, ADR 044)', () => 
     const cta = ctas()[0];
     expect(cta.dataset.categoria).toBe('Restaurantes');
     expect(panel().innerHTML).toContain('Gastas $200.000 al mes en Restaurantes.');
-    expect(panel().innerHTML).toContain('Un tope de $200.000 te avisa antes de pasarte.');
+    expect(panel().innerHTML).toContain('Con un tope de $200.000, verás en Inicio cuando te acerques.');
   });
 
   // El brief pidió avisos "nunca invasivos ni constantes" (ADR 044 D6).

@@ -1,6 +1,6 @@
 # Ficha de contexto: Por pagar (antes Deudas)
 
-> Revisado: 2026-12-22 (DEU.3).
+> Revisado: 2026-12-23.
 >
 > **En el teléfono, la sección vive en [`deudas-telefono.md`](deudas-telefono.md)** (ADR 283): acá quedan el computador, los formularios y la tarjeta de crédito. Lo que esta ficha dice de la lista, el inventario y el plan "en el teléfono" es anterior.
 
@@ -139,7 +139,7 @@ Fuera de esas dos, la iniciativa "Deudas v2: de registro a asesor" (brief 2026-0
 - 2026-12-01 (**GAS.20a**): el papel progresivo, la línea "Falta", la tira y quién es en tres columnas (ADR 209).
 - 2026-11-30 (**DEU.2**): papel y teclado, la Propuesta 2 del lienzo (ADR 208).
 - 2026-11-30 (**DEU.1**): el lienzo "Finko · Formularios de deuda", Propuesta 1 (ADR 207).
-- 2026-10-17 (**HF.0e**, BUG-025): "deudas durmiendo" y el descarte de vencimientos anteriores al alta leen `fechaCreacion` en hora local.
+- 2026-10-17 (HF.0e, BUG-025): los vencimientos anteriores al alta se descartan en hora local.
 - 2026-07-15 a 2026-08-11: GAS.2c, BUG-018, FORM.1b y D.14. Detalle en [2026-07](../changelog/2026-07.md), [2026-08](../changelog/2026-08.md).
 
 ---
@@ -194,7 +194,8 @@ Fuera de esas dos, la iniciativa "Deudas v2: de registro a asesor" (brief 2026-0
 **Cambios realizados** (detalle en el [CHANGELOG](../CHANGELOG.md)):
 
 - 2026-07-30 a 2026-07-31: 3 hitos resumidos el 2026-11-15 para que la ficha quepa en su techo (MC.16a, MC.16b, MC.16e). Detalle en [2026-07](../changelog/2026-07.md).
-- 2026-10-18 (BUG-037): una compra con la tarjeta deja de contar como pago de la tarjeta.
+- 2026-12-23 (ADR 295 D2, D6): `cuotaDelMes()`; sale "sin actividad".
+- 2026-10-18 (BUG-037): una compra con la tarjeta no es un pago.
 - 2026-11-18 PAG.1 ([ADR 175](../DECISIONS/175-a-donde-se-paga.md)): `datosPago` en el fijo y la deuda con una persona; "Para pagar" con Copiar en la ficha y en "¿Desde qué cuenta pagas?".
 - 2026-11-18 AVC.1d ([ADR 169](../DECISIONS/169-un-avance-no-es-un-gasto.md) D6): deshacer un avance desde la hoja de la tarjeta; cierra AVC.1.
 - 2026-11-18 AVC.1c ([ADR 169](../DECISIONS/169-un-avance-no-es-un-gasto.md) D8): el aviso de avances seguidos, en Novedades.
