@@ -82,13 +82,10 @@ const _VIVOS = {
   'pago-fijo': fijosParaPagar,
   abono: s => (s.compromisos ?? []).filter(c => String(c.tipo).startsWith('deuda') && c.activo !== false && _n(c.saldoTotal) > 0)
     .map(c => ({ id: c.id, nombre: nombreDeuda(c), debe: _n(c.saldoTotal), cuota: _n(c.cuotaMensual), aQuien: esTarjeta(c) ? 'tarjeta' : c.tipo === 'deuda-personal' ? 'persona' : c.categoria === 'Compra a cuotas' ? 'almacen' : 'banco' })),
-  'metas-aporte': s => (s.metas ?? []).filter(m => !m.completada).map(_bolsa),
-  'apartados-aporte': s => (s.apartados ?? []).filter(a => !a.completado).map(_bolsa),
   'me-pagaron': s => (s.personales ?? []).filter(p => !p.liquidado).map(p => ({ id: p.id, nombre: p.persona, debe: calcularPendiente(p) })),
 };
-function _bolsa(b) { return { id: b.id, nombre: b.nombre, lleva: _n(b.montoActual), meta: _n(b.montoObjetivo) }; }
 
-/** Entre qué se puede elegir en un pago, un abono, un aporte o un pago que llegó. */
+/** Entre qué se puede elegir en un pago, un abono o un pago que llegó. */
 export const deCuales = (tipo, s, hoyISO = hoy()) => _VIVOS[tipo]?.(s, hoyISO) ?? [];
 const _elegido = (m, s) => deCuales(m.tipo, s, m.desde).find(x => x.id === m.id) ?? null;
 
@@ -100,9 +97,6 @@ export function losQueSeOfrecen(tipo, s, hoyISO) {
 }
 
 export const totalDelFondo = s => calcularMontoTotalFondo(s.ahorro?.fondoEmergencia?.montoActual, s.ahorro?.aportes);
-
-/** ¿Hay algo a qué abonarle, de dónde sacar o a qué sumarle? */
-export const hayDe = (tipo, s) => (tipo === 'fondo-sacar' ? totalDelFondo(s) > 0 : deCuales(tipo, s).length > 0);
 
 /** ¿Se vino a cambiar el límite que ya tiene esa categoría? */
 export const cambiaSuLimite = m => m.tipo === 'presupuesto' && Boolean(m.cambia) && m.cambia === m.categoria;
@@ -140,7 +134,7 @@ export function bancoDelNombre(nombre) {
 // ── LO QUE SALE ──────────────────────────────────────────────────
 
 /** Los que sacan dinero de una cuenta. */
-const _SACAN = new Set(['gasto', 'transferir', 'pago-fijo', 'abono', 'metas-aporte', 'apartados-aporte', 'inversion', 'presto']);
+const _SACAN = new Set(['gasto', 'transferir', 'pago-fijo', 'abono', 'inversion', 'presto']);
 /** Los que lo suben. */
 const _SUBEN = new Set(['ingreso', 'me-pagaron']);
 
@@ -328,7 +322,7 @@ export function detalle(m, s, d) {
       return dinero(0).antes?.conPagos && queda < 0 ? `Si lo guardas, te faltarían ${_b(d.plata(-queda))} para tus pagos.` : '';
     }
     case 'apartados': case 'metas': return avanzado && m.hasta ? `Son cerca de ${_b(f(Math.round((_alMes(m) * 12) / 52)))} por semana.` : '';
-    case 'metas-aporte': case 'apartados-aporte': case 'presto': {
+    case 'presto': {
       const c = cuentaDe(m, s);
       return c ? `En ${esc(c.nombre)} te quedan ${_b(d.plata(_n(c.saldo) - m.monto))}.` : '';
     }
@@ -403,11 +397,6 @@ export function comoQueda(m, s, d) {
     case 'fondo-sacar': return `En tu fondo quedan ${esc(d.plata(totalDelFondo(s) - m.monto))}. El dinero sigue en tus cuentas.`;
     case 'apartados': case 'metas':
       return m.hasta ? `Guarda ${esc(f(Math.ceil(_alMes(m))))} al mes y en ${mesYAnio(m.hasta)} ${m.tipo === 'metas' ? 'la' : 'lo'} tienes.` : '¿Para cuándo es? Con la fecha te decimos cuánto guardar al mes.';
-    case 'metas-aporte': case 'apartados-aporte': {
-      if (!x) return '';
-      const lleva = x.lleva + m.monto;
-      return lleva >= x.meta ? `Con esto completas ${esc(x.nombre)}.` : `Llevas ${esc(f(lleva))} de ${esc(f(x.meta))}. Te faltan ${esc(f(x.meta - lleva))}.`;
-    }
     case 'inversion': return cuenta ? quedan(cuenta) : 'Tus cuentas no cambian.';
     case 'presto': return `${esc(m.nombre.trim() || 'Esa persona')} te debe ${esc(f(m.monto))}.`;
     case 'me-pagaron': return x ? (x.debe - m.monto > 0 ? `${esc(x.nombre)} te queda debiendo ${esc(d.plata(x.debe - m.monto))}.` : `${esc(x.nombre)} queda a paz y salvo.`) : '';

@@ -3,7 +3,7 @@
 > Este archivo responde **una sola pregunta: cómo se ve, habla y se comporta Finko hoy.** Lo leen las dos cuentas antes de tocar una pantalla o de pedirle algo a Claude Design.
 > Rige el **teléfono**. El computador sigue con [DESIGN_SYSTEM](DESIGN_SYSTEM.md) hasta que se diseñe.
 > NO contiene: los valores exactos (`styles/tokens.css` y `styles/themes.css`), las piezas y las reglas con número (R10 en adelante) ([DESIGN_SYSTEM](DESIGN_SYSTEM.md)), dónde vive cada pantalla ([`contexto/`](contexto/README.md)) ni el porqué ([DECISIONS](DECISIONS/README.md)). Techo: 9 KB.
-> Revisado: 2026-12-23. Comparado con la página "Contexto" del lienzo: 2026-12-23.
+> Revisado: 2026-12-24. Comparado con la página "Contexto" del lienzo: 2026-12-23.
 
 ---
 
@@ -48,10 +48,19 @@ El lienzo vigente es ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgM
 
 ## 4. Cada cosa en su lugar
 
+Regla del usuario (2026-12-24, [ADR 298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibujar o programar algo, se mira en cuál de los tres va:
+
+| Lugar | Para qué |
+|---|---|
+| **Inicio** | Alertar de lo importante y llevar a donde se resuelve |
+| **Cada sección y apartado** | Guardar el historial de lo que se hizo ahí. En ella se paga, se abona, se aporta, se cobra y se corrige |
+| **El +** | Llenar los datos de un registro nuevo, a mano, por voz o con el lector. Queda en el historial de su sección |
+
 - **Inicio es un cartel** ([ADR 287](DECISIONS/287-inicio-es-un-cartel.md)): cuánto dinero hay, Por resolver, Calendario, Ten cuidado, Finko te aconseja, Dónde está tu dinero, Tu semana y Novedades. Sin gastos del mes, estadísticas ni análisis.
 - **Los avisos viven en Inicio** ([ADR 284](DECISIONS/284-los-avisos-viven-en-inicio.md)). Las secciones son tranquilas: dicen cómo va cada cosa, sin tarjetas de alerta.
 - **Un consejo a la vez** ([ADR 286](DECISIONS/286-finko-te-aconseja-en-inicio.md)), con los números de la persona, "Ver por qué" y "Ahora no". Nunca recomienda un banco.
 - **El + es el centro** ([ADR 293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)): en Inicio es "Apunte rápido"; en cada sección pregunta lo de esa sección. Solo salen las formas que sirven ahí.
+- **El + no ofrece pagar.** Si la persona dice "pagué la luz", Finko lo marca en ese pago y no crea otro. Una factura deja su valor, sin pagarla. Única excepción: sacar del fondo, mientras no exista en su sección.
 - **La sección no repite el +** ([ADR 289](DECISIONS/289-la-seccion-no-repite-el-mas.md)). Solo una sección vacía lleva botón, y abre ese mismo +.
 
 ---

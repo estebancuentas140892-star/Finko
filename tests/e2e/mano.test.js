@@ -65,16 +65,30 @@ test('al cambiar de tipo queda lo que ya se llenó', async ({ page }) => {
   await expect.poll(async () => (await datos(page)).compromisos.filter(c => c.tipo === 'fijo').map(c => [c.descripcion, c.monto])).toEqual([['Plan del celular', 55000]]);
 });
 
-test('un abono: se elige cuál y se ofrece su cuota', async ({ page }) => {
+test('un abono: si se dice, se elige cuál y se ofrece su cuota', async ({ page }) => {
   await abrir(page);
-  await elegir(page, 'deudas');
-  await page.click('[data-action="mano-abrir"][data-tipo="abono"]');
+  await page.fill('#anotar-texto', 'Aboné a la deuda');
+  await page.click('[data-action="anotar-formulario"]');
   await expect(page.locator('.mano-cual .mano-opcion')).toContainText('Davivienda');
   await expect(page.locator('#mano-monto')).toHaveValue('150.000');
   await page.fill('#mano-monto', '100000');
   await expect(page.locator('#mano-queda')).toHaveText('Quedas debiendo $800.000.');
   await guardar(page);
   await expect.poll(async () => (await datos(page)).compromisos[0].saldoTotal).toBe(800000);
+});
+
+test('"Llenar a mano" no ofrece pagar, abonar ni aportar a lo que ya existe (ADR 298)', async ({ page }) => {
+  await abrir(page, {
+    metas: [{ id: 'v', nombre: 'Viaje', montoObjetivo: 1000000, montoActual: 200000, fechaCreacion: '2026-12-01' }],
+    apartados: [{ id: 'r', nombre: 'SOAT', montoObjetivo: 500000, montoActual: 0, activo: true }],
+    personales: [{ id: 'p', persona: 'Luis', monto: 150000, pagado: 0, pagos: [], liquidado: false }],
+  });
+  await elegir(page, 'gasto');
+  for (const tipo of ['fijos', 'deudas', 'metas', 'apartados', 'presto']) {
+    await cambiarA(page, tipo);
+    await expect(page.locator('#modal-mano')).not.toContainText(/Davivienda|Viaje|SOAT|Luis/);
+    await expect(page.locator('#modal-mano :is([data-action="mano-camino"], [data-tipo$="aporte"], [data-tipo="abono"], [data-tipo="pago-fijo"], [data-tipo="me-pagaron"])')).toHaveCount(0);
+  }
 });
 
 test('lo que no alcanza se corrige con un toque', async ({ page }) => {

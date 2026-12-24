@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-24. Última tarea cerrada: volver a aceptar la Política de privacidad (LEG.3). En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-24. Última tarea cerrada: el + solo registra (MANO.5). En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,7 +17,7 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 8436/8436 (2026-12-24) |
+| Tests unitarios + integración | 8443/8443 (2026-12-24) |
 | Tests E2E | 1.196 pasan, 8 fallan (2026-12-24), las mismas en `main`: `a11y-gastos` (2), `anotar` (2), `integraciones` y `monedas` (dólares), `movil-mv2` (2). `nube` y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v61 (categorías nuevas, CAT.5) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**El + solo registra - 2026-12-24**
+Pagar, abonar y aportar quedan en cada sección; una factura deja su valor sin pagarla ([ADR 298](DECISIONS/298-el-mas-solo-registra.md)). SW v1070.
 
 **Volver a aceptar la Política de privacidad - 2026-12-24**
 Paquete legal en Borrador v0.2: el aviso dice qué cambió; no se le pide al teléfono de un niño (LEG.3). SW v1069.
@@ -40,9 +43,6 @@ Abren con "Para qué sirve", con pasos numerados, tablas y viñetas; la regla qu
 
 **El + pregunta lo de la sección - 2026-12-23**
 Y en Inicio abre "Apunte rápido" ([ADR 293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)). SW v1067.
-
-**Tus recordatorios en el Calendario - 2026-12-23**
-Lo que no es un pago, con hora, repetición y aviso; al teléfono con el archivo de los pagos ([ADR 292](DECISIONS/292-tus-recordatorios.md)). SW v1066.
 
 ---
 

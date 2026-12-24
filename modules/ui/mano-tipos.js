@@ -19,8 +19,10 @@
  * @property {string} [faltaNombre]
  * @property {string} [titulo]  El de la pantalla, si no es su nombre: un abono es de Deuda.
  * @property {Array<{ tipo: string, titulo: string, para: string, icono: string }>} [caminos]
- *   Las dos cosas que se pueden anotar de esa parte; el segundo se ofrece si ya hay algo.
+ *   Del fondo, guardar o sacar: es uno solo y en su sección no se saca. En las
+ *   demás el + solo registra lo nuevo (ADR 298).
  * @property {string} [clases]  Con qué se elige lo nuevo (CLASES): entonces, siempre se pregunta.
+ * @property {string} [de]      El tipo que se marca en "¿Qué es?": un abono es de Deuda. No se ofrece solo: se llega con lo que se dijo.
  */
 
 /** @type {Readonly<Record<string, Formulario>>} */
@@ -40,26 +42,18 @@ export const FORMULARIOS = Object.freeze({
   fijos: {
     nombre: 'Pago fijo', parte: 'fijos', para: 'Se repite: arriendo, internet', cuanto: '¿Cuánto es?', que: '¿Qué pagas?', guardar: 'Guardar pago fijo',
     faltaValor: 'Escribe cuánto es.', faltaNombre: 'Escribe qué pagas.', clases: 'queEs',
-    caminos: [
-      { tipo: 'fijos', titulo: 'Crear uno nuevo', para: 'Se repite: arriendo, internet', icono: 'plus' },
-      { tipo: 'pago-fijo', titulo: 'Pagar uno que ya tengo', para: 'Pagaste uno que ya está en Fijos', icono: 'saldo' },
-    ],
   },
   'pago-fijo': {
     nombre: 'Pago fijo', parte: 'fijos', para: 'Pagaste uno que ya está en Fijos', cuanto: '¿Cuánto pagaste?', cual: '¿Cuál pagaste?', guardar: 'Guardar pago',
-    faltaValor: 'Escribe cuánto pagaste.', faltaNombre: 'Elige cuál pagaste.',
+    faltaValor: 'Escribe cuánto pagaste.', faltaNombre: 'Elige cuál pagaste.', de: 'fijos',
   },
   deudas: {
-    nombre: 'Deuda', parte: 'deudas', para: 'Lo que debes o un abono', cuanto: '¿Cuánto debes?', que: '¿A quién le debes?', guardar: 'Guardar deuda',
+    nombre: 'Deuda', parte: 'deudas', para: 'Lo que debes', cuanto: '¿Cuánto debes?', que: '¿A quién le debes?', guardar: 'Guardar deuda',
     faltaValor: 'Escribe cuánto debes.', faltaNombre: 'Escribe a quién le debes.', clases: 'aQuien',
-    caminos: [
-      { tipo: 'deudas', titulo: 'Agregar una deuda', para: 'Le debes a alguien, a un banco o a una tienda', icono: 'plus' },
-      { tipo: 'abono', titulo: 'Abonar', para: 'Pagaste una parte de lo que ya debes', icono: 'saldo' },
-    ],
   },
   abono: {
     nombre: 'Abono', titulo: 'Deuda', parte: 'deudas', icono: 'trending-down', para: 'Pagaste una parte de lo que ya debes', cuanto: '¿Cuánto abonaste?', cual: '¿Cuál pagaste?', guardar: 'Guardar abono',
-    faltaValor: 'Escribe cuánto abonaste.', faltaNombre: 'Elige cuál pagaste.',
+    faltaValor: 'Escribe cuánto abonaste.', faltaNombre: 'Elige cuál pagaste.', de: 'deudas',
   },
   presupuesto: {
     nombre: 'Límite', parte: 'presupuesto', para: 'Lo máximo que quieres gastar', cuanto: '¿Cuánto es lo máximo al mes?', cual: '¿En qué?', guardar: 'Guardar límite',
@@ -73,31 +67,15 @@ export const FORMULARIOS = Object.freeze({
     ],
   },
   'fondo-sacar': {
-    nombre: 'Fondo', parte: 'fondo', icono: 'sale', para: 'Usas una parte de tu fondo', cuanto: '¿Cuánto sacas?', guardar: 'Sacar del fondo', faltaValor: 'Escribe cuánto sacas.',
+    nombre: 'Fondo', parte: 'fondo', icono: 'sale', para: 'Usas una parte de tu fondo', cuanto: '¿Cuánto sacas?', guardar: 'Sacar del fondo', faltaValor: 'Escribe cuánto sacas.', de: 'fondo',
   },
   apartados: {
     nombre: 'Reserva', parte: 'apartados', para: 'Para un gasto que viene', cuanto: '¿Cuánto vas a necesitar?', que: '¿Para qué es?', guardar: 'Guardar reserva',
     faltaValor: 'Escribe cuánto vas a necesitar.', faltaNombre: 'Escribe para qué es.',
-    caminos: [
-      { tipo: 'apartados', titulo: 'Una reserva nueva', para: 'Para un gasto que viene', icono: 'apartados' },
-      { tipo: 'apartados-aporte', titulo: 'Dinero para una reserva', para: 'Guardas para una que ya tienes', icono: 'entra' },
-    ],
-  },
-  'apartados-aporte': {
-    nombre: 'Reserva', parte: 'apartados', icono: 'entra', para: 'Guardas para una que ya tienes', cuanto: '¿Cuánto guardas?', cual: '¿Para cuál reserva?', guardar: 'Guardar en la reserva',
-    faltaValor: 'Escribe cuánto guardas.', faltaNombre: 'Elige para cuál es.',
   },
   metas: {
     nombre: 'Meta', parte: 'metas', para: 'Algo que quieres lograr', cuanto: '¿Cuánto necesitas?', que: '¿Qué quieres lograr?', guardar: 'Guardar meta',
     faltaValor: 'Escribe cuánto necesitas.', faltaNombre: 'Escribe qué quieres lograr.',
-    caminos: [
-      { tipo: 'metas', titulo: 'Una meta nueva', para: 'Algo que quieres lograr', icono: 'metas' },
-      { tipo: 'metas-aporte', titulo: 'Dinero para una meta', para: 'Guardas para una que ya tienes', icono: 'entra' },
-    ],
-  },
-  'metas-aporte': {
-    nombre: 'Meta', parte: 'metas', icono: 'entra', para: 'Guardas para una que ya tienes', cuanto: '¿Cuánto guardas?', cual: '¿Para cuál meta?', guardar: 'Guardar en la meta',
-    faltaValor: 'Escribe cuánto guardas.', faltaNombre: 'Elige para cuál es.',
   },
   inversion: {
     nombre: 'Inversión', parte: 'inversion', para: 'Un CDT o algo parecido', cuanto: '¿Cuánto pusiste?', que: '¿En qué?', guardar: 'Guardar inversión',
@@ -106,14 +84,10 @@ export const FORMULARIOS = Object.freeze({
   presto: {
     nombre: 'Me deben', parte: 'personales', para: 'Dinero que prestaste', cuanto: '¿Cuánto prestaste?', que: '¿Quién te debe?', guardar: 'Guardar',
     faltaValor: 'Escribe cuánto prestaste.', faltaNombre: 'Escribe quién te debe.',
-    caminos: [
-      { tipo: 'presto', titulo: 'Alguien me debe', para: 'Prestaste dinero', icono: 'personales' },
-      { tipo: 'me-pagaron', titulo: 'Me pagaron', para: 'Te devolvieron todo o una parte', icono: 'entra' },
-    ],
   },
   'me-pagaron': {
     nombre: 'Me deben', parte: 'personales', icono: 'entra', para: 'Te devolvieron todo o una parte', cuanto: '¿Cuánto te pagaron?', cual: '¿Quién te pagó?', guardar: 'Guardar',
-    faltaValor: 'Escribe cuánto te pagaron.', faltaNombre: 'Elige quién te pagó.',
+    faltaValor: 'Escribe cuánto te pagaron.', faltaNombre: 'Elige quién te pagó.', de: 'presto',
   },
   cuenta: {
     nombre: 'Cuenta', parte: 'tesoreria', para: 'Un banco, una app o efectivo', cuanto: '¿Cuánto tienes ahí?', que: '¿Cómo se llama?', guardar: 'Guardar cuenta',
@@ -183,7 +157,4 @@ const _DE_LUGAR = { fijos: 'fijos', deudas: 'deudas', presupuesto: 'presupuesto'
 export const sugeridoEn = lugar => _DE_LUGAR[lugar] ?? 'gasto';
 
 /** El tipo que se marca en "¿Qué es?": un abono es de Deuda. */
-export const grandeDe = tipo => Object.keys(FORMULARIOS).find(t => FORMULARIOS[t].caminos?.some(c => c.tipo === tipo)) ?? tipo;
-
-/** Los que preguntan primero cuál de las dos cosas es. */
-export const loQueSeElige = tipo => FORMULARIOS[tipo].caminos?.[1].tipo ?? null;
+export const grandeDe = tipo => FORMULARIOS[tipo].de ?? tipo;

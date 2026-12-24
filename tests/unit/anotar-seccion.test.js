@@ -1,27 +1,27 @@
 /**
  * anotar-seccion.test.js - el + según la sección (ADR 293): lo que entiende
- * de una frase dicha ahí, y lo que ofrece con un toque.
+ * de una frase dicha ahí, y que solo ofrezca registrar (ADR 298).
  */
 import { describe, it, expect } from 'vitest';
-import { cuentaDicha } from '../../modules/dominio/documentos/entender.js';
 import { entender } from '../../modules/dominio/documentos/entender.js';
-import { deLaSeccion, desdeElLugar, htmlDeLaSeccion, htmlEsOtraCosa, SECCIONES } from '../../modules/ui/anotar-seccion.js';
+import { desdeElLugar, htmlDeLaSeccion, htmlEsOtraCosa, SECCIONES } from '../../modules/ui/anotar-seccion.js';
 
 const CUENTAS = [{ id: 'n', nombre: 'Nequi', banco: 'Nequi', saldo: 342500 }, { id: 'b', nombre: 'Bancolombia', banco: 'Bancolombia', saldo: 3e6 }];
 const DEUDAS = [{ id: 'd', label: 'Davivienda', monto: 900000 }, { id: 'v', label: 'Visa Bancolombia', monto: 200000 }];
 const FIJOS = [{ id: 'l', label: 'Luz', monto: 90000, categoria: 'Servicios públicos', pendiente: true, marca: null }];
-const ABONO = { tipo: 'abono', id: 'd', nombre: 'Davivienda', valor: 410000 };
-const PAGO = { tipo: 'pago-fijo', id: 'l', nombre: 'Luz', valor: 90000 };
 
-const _leer = lugar => texto => entender({ texto, enFijos: lugar === 'fijos', hoy: '2026-12-22', cuentas: CUENTAS, tarjetas: [], personales: [], deudas: DEUDAS, fijos: FIJOS, cuentaDeSiempre: () => 'n' }).lista[0];
-const dicho = (texto, lugar, elegido = null) => desdeElLugar(_leer(lugar)(texto), { texto, lugar, elegido, conCuenta: cuentaDicha(texto, CUENTAS), releer: _leer(lugar) });
+const _leer = lugar => (texto, tipo = '') => entender({ texto, tipo, enFijos: lugar === 'fijos', hoy: '2026-12-22', cuentas: CUENTAS, tarjetas: [], personales: [], deudas: DEUDAS, fijos: FIJOS, cuentaDeSiempre: () => 'n' }).lista[0];
+const dicho = (texto, lugar) => desdeElLugar(_leer(lugar)(texto), { texto, lugar, releer: _leer(lugar) });
 
 describe('la misma frase, según dónde se diga', () => {
   it.each([
-    ['fijos', 'Luz 95 mil', { tipo: 'pago-fijo', fijoId: 'l', monto: 95000 }],
     ['gast', 'Internet 95 mil', { tipo: 'gasto', monto: 95000 }],
-    ['fijos', 'Internet 95 mil', { tipo: 'pago-fijo', fijoId: null, monto: 95000 }],
-    ['deudas', 'Davivienda 410 mil', { tipo: 'abono', deudaId: 'd', monto: 410000 }],
+    ['fijos', 'Internet 95 mil', { tipo: 'fijos', nombre: 'Internet', monto: 95000 }],
+    ['fijos', 'Internet, 120 mil cada 6', { tipo: 'fijos', nombre: 'Internet', monto: 120000, diaPago: 6 }],
+    ['deudas', 'Le debo 300 mil a mi hermana', { tipo: 'deudas', monto: 300000 }],
+    ['deudas', 'Un crédito de 5 millones a 24 cuotas', { tipo: 'deudas', monto: 5000000 }],
+    ['deudas', '2 millones', { tipo: 'deudas', nombre: '', monto: 2000000 }],
+    ['deudas', 'Davivienda 410 mil', { tipo: 'deudas', nombre: 'Davivienda', monto: 410000 }],
     ['presupuesto', 'Restaurantes 300 mil', { tipo: 'presupuesto', categoria: 'Restaurantes', monto: 300000 }],
     ['presupuesto', '80 mil en domicilios', { tipo: 'presupuesto', categoria: 'Restaurantes', subcategoriaId: 'rest-domicilio', soloParte: true, monto: 80000 }],
     ['presupuesto', 'No más de 80 mil en domicilios', { tipo: 'presupuesto', subcategoriaId: 'rest-domicilio', soloParte: true }],
@@ -32,31 +32,25 @@ describe('la misma frase, según dónde se diga', () => {
   });
 });
 
-describe('con una deuda o un pago fijo ya elegido', () => {
-  it('un valor solo va a esa deuda, con la cuenta que se diga', () => {
-    expect(dicho('500 mil', 'deudas', ABONO)).toMatchObject({ tipo: 'abono', deudaId: 'd', nombre: 'Davivienda', monto: 500000, cuentaId: null });
-    expect(dicho('Aboné 500 mil con Bancolombia', 'deudas', ABONO)).toMatchObject({ tipo: 'abono', deudaId: 'd', monto: 500000, cuentaId: 'b' });
+describe('lo que ya existe no se paga desde aquí (ADR 298)', () => {
+  it.each(['Luz 95 mil', 'El recibo de la luz, 95 mil', 'Ya llegó el recibo de la luz, 95 mil'])('"%s" deja cuánto llegó: nadie dijo que lo pagó', (frase) => {
+    expect(dicho(frase, 'fijos')).toMatchObject({ tipo: 'pago-fijo', fijoId: 'l', monto: 95000, soloValor: true });
   });
-  it('sin valor, el abono es la cuota', () => {
-    expect(dicho('Ya pagué la cuota', 'deudas', ABONO)).toMatchObject({ tipo: 'abono', deudaId: 'd', monto: 410000 });
+  it('si dice que lo pagó, se le cree', () => {
+    expect(dicho('Pagué la luz, 95 mil con Nequi', 'fijos')).toMatchObject({ tipo: 'pago-fijo', fijoId: 'l', monto: 95000, cuentaId: 'n', soloValor: false });
+    expect(dicho('Aboné 500 mil a Davivienda', 'deudas')).toMatchObject({ tipo: 'abono', deudaId: 'd', monto: 500000 });
   });
-  it('"95 mil con Nequi" paga ese fijo', () => {
-    expect(dicho('95 mil con Nequi', 'fijos', PAGO)).toMatchObject({ tipo: 'pago-fijo', fijoId: 'l', monto: 95000, cuentaId: 'n' });
-  });
-  it('si se nombra otra cosa, no se le pega a la elegida', () => {
-    expect(dicho('Almuerzo 18 mil', 'deudas', ABONO)).toMatchObject({ tipo: 'gasto', nombre: 'Almuerzo' });
+  it('fuera de Fijos, la frase queda como la entendió', () => {
+    expect(dicho('Pagué la luz, 95 mil', 'gast')).not.toHaveProperty('soloValor');
   });
 });
 
 describe('lo que se ve', () => {
   const caja = html => { const el = document.createElement('div'); el.innerHTML = html; return el; };
-  const d = { opcion: '', elegido: null, hay: [], pendientes: false, cuentas: CUENTAS, tarjetas: [], ocultos: false, seguido: '' };
-  const que = [{ id: 'd', nombre: 'Davivienda <b>', valor: 410000, sub: 'Debes $900.000', son: '' }];
+  const d = { cuentas: CUENTAS, tarjetas: [], ocultos: false, seguido: '' };
 
   it('solo cuatro secciones preguntan lo suyo', () => {
     expect(Object.keys(SECCIONES)).toEqual(['gast', 'fijos', 'deudas', 'presupuesto']);
-    expect(deLaSeccion('metas')).toBeNull();
-    expect(deLaSeccion('deudas', ABONO).titulo).toBe('¿Cuánto abonaste?');
   });
 
   it('en Día a día, las cuentas con su saldo; con los valores ocultos, sin él', () => {
@@ -65,17 +59,21 @@ describe('lo que se ve', () => {
     expect(caja(htmlDeLaSeccion('gast', { ...d, cuentas: [] })).textContent).toContain('Llenar a mano');
   });
 
-  it('en Deudas, sin ninguna solo se crea; con una, se abona o se crea', () => {
-    expect(caja(htmlDeLaSeccion('deudas', d)).querySelectorAll('.ano-camino')).toHaveLength(0);
-    const con = caja(htmlDeLaSeccion('deudas', { ...d, hay: que, pendientes: true }));
-    expect(con.querySelector('.ano-camino[aria-pressed="true"]').dataset.valor).toBe('abono');
-    expect(con.querySelector('[data-tipo="abono"]').dataset.id).toBe('d');
-    expect(con.querySelector('.mano-opcion b').textContent).toBe('Davivienda <b>');
+  it.each([['fijos', '¿Qué quieres crear?'], ['deudas', '¿A quién le debes?']])('en #%s se elige qué se crea, y nada paga ni abona', (lugar, pregunta) => {
+    const html = caja(htmlDeLaSeccion(lugar, d));
+    expect(html.querySelector('h3').textContent).toBe(pregunta);
+    const tejas = [...html.querySelectorAll('[data-tipo]')];
+    expect(tejas.length).toBeGreaterThan(1);
+    expect(new Set(tejas.map(b => b.dataset.tipo))).toEqual(new Set([lugar]));
+    expect(html.textContent).not.toMatch(/pagar|pagaste|abon/i);
   });
 
-  it('con una elegida, su cuota a un toque u otro valor', () => {
-    const html = caja(htmlDeLaSeccion('deudas', { ...d, elegido: { ...ABONO, sub: '' } }));
-    expect([...html.querySelectorAll('[data-valor][data-id="d"]')].map(b => b.dataset.valor)).toEqual(['410000', '']);
+  it('sus formas y sus ejemplos tampoco hablan de pagar', () => {
+    for (const lugar of ['fijos', 'deudas']) {
+      const { titulo, ejemplos, formas } = SECCIONES[lugar];
+      expect([titulo, ...ejemplos, ...formas.map(x => x.texto)].join(' ')).not.toMatch(/pagué|pagaste|abon|comprobante/i);
+      for (const e of ejemplos) expect(dicho(e.replaceAll('"', ''), lugar).tipo, e).toBe(lugar);
+    }
   });
 
   it('"Esto parece un gasto" solo sale si no es de ahí', () => {

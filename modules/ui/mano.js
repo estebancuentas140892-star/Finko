@@ -48,7 +48,7 @@ import { htmlCuando } from './fijo-vista.js';
 import { leerFrase, noSeEntendio, queFalloAlOir } from './lo-dicho.js';
 import * as datos from './mano-datos.js';
 import { guardarLoDeMano, sumarALaDeuda } from './mano-guardar.js';
-import { CLASES, FORMULARIOS, claseDe, grandeDe, loQueSeElige } from './mano-tipos.js';
+import { CLASES, FORMULARIOS, claseDe, grandeDe } from './mano-tipos.js';
 import * as vista from './mano-vista.js';
 import { abrirMiniHoja, cerrarMiniHoja, htmlMiniHoja } from './mini-hoja.js';
 import { abrirModal, cerrarModal } from './modales.js';
@@ -103,7 +103,7 @@ const _d = () => ({
 });
 
 /** Si no se dice con cuál, la de siempre. */
-const _CON_CUENTA = new Set(['gasto', 'ingreso', 'transferir', 'fijos', 'pago-fijo', 'abono', 'fondo', 'metas-aporte', 'apartados-aporte', 'inversion', 'presto', 'me-pagaron']);
+const _CON_CUENTA = new Set(['gasto', 'ingreso', 'transferir', 'fijos', 'pago-fijo', 'abono', 'fondo', 'inversion', 'presto', 'me-pagaron']);
 
 /** Completa lo que la persona no tiene que decir. */
 function _completar(m) {
@@ -144,7 +144,7 @@ function _porElElegido(m) {
   if (!c) return;
   if (!m.cuentaDicha) m.cuentaId = (m.tipo === 'abono' ? cuentaDeLaDeuda(c) : cuentaDelFijo(c))?.id;
   if (esFijoEnOtraMoneda(c) && !m.pesosDichos) Object.assign(m, { moneda: c.moneda, montoOriginal: c.montoOriginal });
-  if (m.otroValor || (m.monto && m.monto !== m.montoPuesto)) return;
+  if (m.monto && m.monto !== m.montoPuesto) return;
   const { monto = null, cuota = 0, debe = 0 } = datos.deCuales(m.tipo, S, m.desde).find(x => x.id === m.id) ?? {};
   m.monto = m.montoPuesto = m.tipo === 'abono' ? Math.min(cuota, debe) || null : monto;
 }
@@ -191,22 +191,15 @@ function _pasarA(tipo, con = {}) {
 /** ¿Se ofrece? Inversión, por ejemplo, no se le ofrece a Principiante. */
 const _ofrece = tipo => (tipo === 'gasto' ? true : seOfreceLugar(FORMULARIOS[tipo].parte));
 
-/** ¿Hay que preguntar cuál de las dos cosas es? Si ya hay algo a qué sumarle o si lo nuevo puede ser de varias clases. */
-const _preguntaCual = (tipo) => { const otro = loQueSeElige(tipo); return Boolean(FORMULARIOS[tipo].clases) || (Boolean(otro) && datos.hayDe(otro, S)); };
+/** ¿Se pregunta algo antes? De qué clase es lo nuevo o, si hay dinero en el fondo, si se guarda o se saca. */
+const _preguntaCual = tipo => Boolean(FORMULARIOS[tipo].clases || (FORMULARIOS[tipo].caminos && datos.totalDelFondo(S) > 0));
 
-/** Lo que ya existe, con lo que se dice de cada uno. */
-export function losQueHay(tipo) {
-  const d = _d();
-  return datos.losQueSeOfrecen(tipo, S, d.hoyISO).map(x => _conSub(tipo, x, d));
-}
-const _conSub = (tipo, x, d) => ({ ...x, sub: vista.subDe(tipo, d.ocultos ? { ...x, son: '' } : x, d.plata) });
-
-/** Entre cuáles se elige: los que se ofrecen y el que ya se eligió, aunque no toque. */
+/** Entre cuáles se elige: los que se ofrecen y el que ya se eligió, aunque no toque. Con lo que se dice de cada uno. */
 function _entreCuales() {
-  const lista = losQueHay(_m.tipo);
-  if (!_m.id || lista.some(x => x.id === _m.id)) return lista;
   const d = _d();
-  return [...datos.deCuales(_m.tipo, S, d.hoyISO).filter(x => x.id === _m.id).map(x => _conSub(_m.tipo, x, d)), ...lista];
+  const lista = datos.losQueSeOfrecen(_m.tipo, S, d.hoyISO);
+  const suyo = lista.some(x => x.id === _m.id) ? [] : datos.deCuales(_m.tipo, S, d.hoyISO).filter(x => x.id === _m.id);
+  return [...suyo, ...lista].map(x => ({ ...x, sub: vista.subDe(_m.tipo, d.ocultos ? { ...x, son: '' } : x, d.plata) }));
 }
 
 /** La otra moneda, con sus pesos (ADR 280). */
@@ -251,14 +244,8 @@ function _fichas(d) {
     case 'presupuesto':
       lista.push(`<span class="mano-dicho">${icon('agenda')}Cada mes</span>`);
       break;
-    case 'abono': case 'pago-fijo':
-      lista.push(vista.ficha('cualDeLasDos', 'transferencia', m.tipo === 'abono' ? 'Es un abono' : 'Es un pago'));
-      if (d.cuentas.length) lista.push(cuenta());
-      lista.push(fecha());
-      break;
     case 'fondo': if (d.cuentas.length && !S.ahorro?.fondoEmergencia?.activo) lista.push(cuenta()); lista.push(fecha()); break;
     case 'metas': case 'apartados': lista.push(mes('Para', '¿Para cuándo?')); break;
-    case 'metas-aporte': case 'apartados-aporte': if (d.cuentas.length) lista.push(cuenta()); break;
     case 'inversion': if (d.cuentas.length) lista.push(cuenta()); lista.push(fecha(), mes('Hasta', 'Sin fecha de salida')); break;
     case 'presto': if (d.cuentas.length) lista.push(cuenta()); lista.push(fecha(), mes('Te paga en', 'Sin fecha de pago')); break;
     case 'cuenta': lista.push(hojas.htmlFicha('banco', m.banco ? `${vista.logoDelBanco(m.banco)}<span>${esc(m.banco)}</span>` : `${icon('cuentas')}<span>¿Dónde está?</span>`, { accion: 'mano-hoja' })); break;
@@ -644,7 +631,7 @@ function _pintar({ arriba = false, foco = '' } = {}) {
     camino: () => `<p class="mano-pregunta">${_QUE_ES[tipo] ?? '¿Qué vas a anotar?'}</p>`,
   };
   _el('mano-arriba').innerHTML = arribaDe[_p.pantalla]();
-  _el('mano-cuerpo').innerHTML = rapido ? _cuerpoDelApunte(d) : form ? _cuerpo(d) : _p.pantalla === 'camino' ? (FORMULARIOS[tipo].clases ? vista.htmlQueEs(tipo, losQueHay(loQueSeElige(tipo))) : vista.htmlCaminos(tipo)) : vista.htmlTodas({ elegido: _m ? grandeDe(tipo) : '', ofrece: _ofrece, delApunte: _p.rapido });
+  _el('mano-cuerpo').innerHTML = rapido ? _cuerpoDelApunte(d) : form ? _cuerpo(d) : _p.pantalla === 'camino' ? (FORMULARIOS[tipo].clases ? `<section class="mano-elegir">${vista.htmlClases(tipo)}</section>` : vista.htmlCaminos(tipo)) : vista.htmlTodas({ elegido: _m ? grandeDe(tipo) : '', ofrece: _ofrece, delApunte: _p.rapido });
   _el('mano-pie').innerHTML = rapido ? _pieDelApunte(d) : form ? _htmlPie(d) : '';
   _pintarTeclas();
   _crecer();
@@ -701,19 +688,16 @@ export function abrirMano({ tipo = '', con = null, eraDe = '', borrador = false,
   if (!overlay.hasAttribute('data-open')) abrirModal(overlay);
   _pintar({ arriba: true });
   if (borrador) olvidarBorrador();
-  if (_p.pantalla === 'form') _el(_m.otroValor || _p.rapido ? 'mano-monto' : 'mano-titulo').focus({ preventScroll: true });
+  if (_p.pantalla === 'form') _el(_p.rapido ? 'mano-monto' : 'mano-titulo').focus({ preventScroll: true });
 }
 
 /**
- * Lo que se tocó en una lista, en el + o en "¿Qué deuda es?": su formulario
- * con eso puesto. Lo que ya se llevaba queda.
- * @param {{ tipo?: string, id?: string, clase?: string, cuenta?: string, valor?: string, parte?: string }} dicho Sus `data-*`. `valor`: la cuota, o '' para escribir otro.
+ * Lo que se tocó en el + o en "¿Qué deuda es?": su formulario con eso puesto.
+ * Lo que ya se llevaba queda.
+ * @param {{ tipo?: string, clase?: string, cuenta?: string, solo?: string }} dicho Sus `data-*`.
  */
-function _abrirCon({ tipo = '', id, clase, cuenta, valor, solo }) {
-  const con = {
-    ...(id ? { id } : {}), ...(clase ? { [FORMULARIOS[tipo].clases]: clase } : {}), ...(cuenta ? { cuentaId: cuenta, cuentaDicha: true } : {}),
-    ...(valor ? { monto: Number(valor), montoPuesto: Number(valor) } : valor === '' ? { monto: null, otroValor: true } : {}), ...(solo ? { soloParte: solo === 'parte' } : {}),
-  };
+function _abrirCon({ tipo = '', clase, cuenta, solo }) {
+  const con = { ...(clase ? { [FORMULARIOS[tipo].clases]: clase } : {}), ...(cuenta ? { cuentaId: cuenta, cuentaDicha: true } : {}), ...(solo ? { soloParte: solo === 'parte' } : {}) };
   const anotar = _el('modal-anotar');
   if (anotar.hasAttribute('data-open')) cerrarModal(anotar);
   if (!_overlay().hasAttribute('data-open')) { abrirMano({ tipo, con: Object.keys(con).length ? con : null }); return; }
@@ -782,7 +766,7 @@ const _casilla = (titulo, tipo, rotulo, valor, sub = null) => ({ titulo, sub, cu
 
 const _TITULO_CUENTA = { ingreso: '¿A dónde llegó?', 'me-pagaron': '¿A dónde llegó?', transferir: '¿De dónde sale?', fondo: '¿Dónde está?', deudas: '¿A qué cuenta entró?' };
 /** Los que pueden salir de una cuenta que no está en Finko. */
-const _POR_FUERA = new Set(['fijos', 'abono', 'metas-aporte', 'apartados-aporte', 'inversion', 'presto']);
+const _POR_FUERA = new Set(['fijos', 'abono', 'inversion', 'presto']);
 
 const HOJAS = {
   cuenta: () => {
@@ -824,10 +808,6 @@ const HOJAS = {
     return { titulo: campo === 'aQuien' ? '¿A quién le debes?' : '¿Qué pagas?', cuerpo: _opciones(campo, Object.entries(CLASES[campo]).map(([id, c]) => [id, c.ficha, c.para]), _m[campo]) };
   },
   cual: () => ({ titulo: FORMULARIOS[_m.tipo].cual, cuerpo: vista.htmlHojaCual(_m, _entreCuales()) }),
-  cualDeLasDos: () => ({
-    titulo: '¿Qué vas a anotar?',
-    cuerpo: `<ul class="ano-opciones" role="list">${FORMULARIOS[grandeDe(_m.tipo)].caminos.map(c => hojas.opcion({ accion: 'mano-cual-de-las-dos', campo: 'tipo', valor: c.tipo, elegida: c.tipo === _m.tipo, html: `<b>${c.titulo}</b>` })).join('')}</ul>`,
-  }),
   parte: () => ({ titulo: '¿Cuál parte?', cuerpo: _opciones('subcategoriaId', _partesDe(_m.categoria).map(x => [x.id, x.nombre]), _m.subcategoriaId) }),
   claseInversion: () => ({ titulo: '¿Qué es?', cuerpo: _opciones('clase', TIPOS_INVERSION.map(t => [t, t === 'Otro' ? 'Otra cosa' : t]), _m.clase) }),
   cuota: () => _casilla('¿Cuánto pagas cada mes?', 'pesos', 'La cuota', _m.cuota),
@@ -996,20 +976,13 @@ export function registrarMano() {
     'mano-atras': () => { Object.assign(_p, { pantalla: _p.desde, cambiar: false }); _pintar({ arriba: true, foco: '#mano-cambiar' }); },
     'mano-tipo': ({ dataset: { tipo } }) => {
       _p.rapido = false;
-      if (_m && grandeDe(_m.tipo) === tipo && !_preguntaCual(tipo)) { Object.assign(_p, { pantalla: 'form', cambiar: false }); _pintar({ foco: '#mano-titulo' }); return; }
+      if (_m?.tipo === tipo && !_preguntaCual(tipo)) { Object.assign(_p, { pantalla: 'form', cambiar: false }); _pintar({ foco: '#mano-titulo' }); return; }
       _pasarA(tipo);
       if (_preguntaCual(tipo)) _p.pantalla = 'camino';
       _pintar({ arriba: true, foco: '#mano-titulo' });
     },
     'mano-camino': ({ dataset: { tipo } }) => { _pasarA(tipo); _pintar({ arriba: true, foco: '#mano-titulo' }); },
     'mano-abrir': el => _abrirCon(el.dataset),
-    'mano-cual-de-las-dos': ({ dataset: { valor } }) => {
-      _cerrarHoja();
-      if (valor === _m.tipo) return;
-      _pasarA(valor);
-      _p.pantalla = 'camino';
-      _pintar({ arriba: true, foco: '#mano-titulo' });
-    },
     'mano-hoja': el => _abrirHoja(el.dataset.hoja, el),
     [_PONER]: el => _poner(el.dataset.campo, el.dataset.valor),
     'mano-destino': el => _poner('destinoId', el.dataset.valor),

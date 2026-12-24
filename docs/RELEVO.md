@@ -4,7 +4,7 @@
 > Finko se trabaja desde dos cuentas de Claude, la de Esteban y la de Linay. Ninguna ve los chats de la otra: **lo que no queda acá, la otra no lo sabe.**
 > Cómo trabajamos está en [METODO](METODO.md); cómo se diseña, en [DISENO](DISENO.md).
 > NO contiene: tareas sin empezar ([BOARD](BOARD.md)), tareas cerradas ([CHANGELOG](CHANGELOG.md)) ni el porqué de una decisión ([DECISIONS](DECISIONS/README.md)). Techo: 9 KB.
-> Revisado: 2026-12-23.
+> Revisado: 2026-12-24.
 
 ---
 
@@ -45,13 +45,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
-### El + de cada sección, solo para registrar (MANO.5)
-
-- **Cuenta:** Esteban, desde el 2026-12-24.
-- **Va en:** sale del + todo lo que mueve algo que ya existe (pagar, abonar, aportar, sacar). Eso se hace en cada sección.
-- **Si alguien igual dice "Pagué la luz":** Finko lo reconoce y no crea otra Luz.
-- **Reservado:** ADR 298. Cambia el [293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md) D1, D2 y D4 y el [288](DECISIONS/288-un-solo-formulario-desde-el-mas.md) D4.
-- **Ojo:** el [PR 125](https://github.com/estebancuentas140892-star/Finko/pull/125) corrige cómo se lee "pagué la tarjeta de crédito" (BUG-042). No tocar `entender.js` ni `dictado.js` desde aquí.
+Ninguno de la cuenta de Esteban por ahora.
 
 ---
 
@@ -69,6 +63,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ## 4. Decidido en el chat y todavía sin ADR
 
+- **2026-12-24, tres lugares, tres oficios.** Inicio alerta, cada sección guarda su historial y ahí se paga, y el + llena un registro nuevo. Ya es regla en [DISENO](DISENO.md), sección 4, y [ADR 298](DECISIONS/298-el-mas-solo-registra.md). Vale para todo lo que se dibuje o programe desde hoy.
 - **2026-12-23, Finko se comporta como la entidad real.** La tarjeta de crédito es un medio de pago: la deuda aparece sola al usarla y baja al pagarla. No se agrega a mano desde Deudas.
 - **2026-12-23, de la revisión como tres personas, primero los errores pequeños** ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). Lo demás (contar hasta el próximo sueldo, Metas y Reservas como el Fondo) se decide después.
 - **2026-12-23, antes de hacer un cambio pedido:** decir qué otra parte de la app toca y, si hay una idea mejor, proponerla. No se aplica tal cual sin pensarlo.

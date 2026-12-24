@@ -4,8 +4,8 @@
  * ejemplos, sus formas de contarlo y lo que se elige con un toque. En las
  * demás sigue "¿Qué anotamos?". Puro: `ui/anotar.js` le da los datos.
  *
- * Abierto desde el detalle de una deuda o de un pago fijo, eso ya viene
- * elegido y solo falta cuánto fue.
+ * Solo registra lo nuevo: pagar y abonar está en cada pago fijo y en cada
+ * deuda (ADR 298).
  */
 
 import { SUBCATEGORIAS_GASTO, TARJETA_PREFIJO } from '../core/constants.js';
@@ -16,8 +16,7 @@ import { sueleSerFijo } from '../infra/suele-ser-fijo.js';
 import { esc, f } from '../infra/utils.js';
 import { normal } from '../dominio/documentos/entender.js';
 import { TIPOS } from './anotar-tipos.js';
-import { FORMULARIOS } from './mano-tipos.js';
-import { htmlClases, htmlLogoDe, htmlLosQueHay } from './mano-vista.js';
+import { htmlClases } from './mano-vista.js';
 
 /** Una forma de contarlo. @typedef {{ accion: string, icono: string, texto: string, datos?: Record<string, string> }} Forma */
 
@@ -35,8 +34,7 @@ export const FORMAS = [_HABLAR, _archivo('Foto o archivo'), _PEGAR];
  * @property {Forma[]} formas  La primera va en verde.
  * @property {string[]} suyos  Los tipos que son de aquí.
  * @property {string} no       "No, es ...": lo que se responde si Finko entendió otra cosa.
- * @property {string} [tipo]   Lo que se crea aquí, si también se puede pagar lo que ya hay.
- * @property {string} [nuevo]  La pregunta de lo que se crea.
+ * @property {string} [nuevo]  La pregunta de lo que se crea, si se elige por lo que es.
  */
 
 /** @type {Readonly<Record<string, Seccion>>} */
@@ -50,32 +48,18 @@ export const SECCIONES = Object.freeze({
     suyos: ['gasto'], no: 'un gasto',
   },
   fijos: {
-    titulo: '¿Qué pago fijo es?', ejemplos: ['"Pagué la luz, 95 mil"', '"Internet, 120 mil cada 6"', '"El arriendo, 900 mil, el 5"'],
-    formas: [_archivo('Foto o PDF de la factura'), _HABLAR, _PEGAR], suyos: ['fijos', 'pago-fijo'], no: 'un pago fijo', tipo: 'fijos', nuevo: '¿Qué quieres crear?',
+    titulo: '¿Qué pago fijo es?', ejemplos: ['"Internet, 120 mil cada 6"', '"El arriendo, 900 mil, el 5"', '"Netflix, 44.900 al mes"'],
+    formas: [_archivo('Foto o PDF de la factura'), _HABLAR, _PEGAR], suyos: ['fijos', 'pago-fijo'], no: 'un pago fijo', nuevo: '¿Qué quieres crear?',
   },
   deudas: {
-    titulo: '¿Qué deuda es?', ejemplos: ['"Aboné 200 mil a la tarjeta"', '"Le debo 300 mil a mi hermana"', '"Un crédito de 5 millones a 24 cuotas"'],
-    formas: [_HABLAR, _archivo('Extracto o comprobante'), _PEGAR], suyos: ['deudas', 'abono'], no: 'una deuda', tipo: 'deudas', nuevo: '¿A quién le debes?',
+    titulo: '¿Qué deuda es?', ejemplos: ['"Le debo 300 mil a mi hermana"', '"Un crédito de 5 millones a 24 cuotas"', '"Ana me prestó 50 mil"'],
+    formas: [_HABLAR, _archivo('Foto o PDF'), _PEGAR], suyos: ['deudas', 'abono'], no: 'una deuda', nuevo: '¿A quién le debes?',
   },
   presupuesto: {
     titulo: '¿Cuál es tu límite?', ejemplos: ['"Máximo 300 mil en restaurantes"', '"No más de 150 mil en ropa"', '"80 mil en domicilios"'],
     formas: [_HABLAR], suyos: ['presupuesto'], no: 'un límite',
   },
 });
-
-/** Con uno ya elegido: la pregunta, los ejemplos y cómo se llama lo de siempre. */
-const _ELEGIDO = {
-  abono: { ejemplos: ['"Aboné 500 mil con Bancolombia"', '"Ya pagué la cuota"'], valor: 'La cuota', formas: SECCIONES.deudas.formas },
-  'pago-fijo': { ejemplos: ['"Ya lo pagué"', '"95 mil con Nequi"'], valor: 'Lo de siempre', formas: [_HABLAR, _archivo('Factura o comprobante'), _PEGAR] },
-};
-
-/** Lo que cambia al abrir: el título, los ejemplos y las formas, según dónde se está y si ya hay uno elegido. */
-export function deLaSeccion(lugar, elegido = null) {
-  const s = SECCIONES[lugar];
-  if (!s || !elegido) return s ?? null;
-  const { ejemplos, formas } = _ELEGIDO[elegido.tipo];
-  return { ...s, ejemplos, formas, titulo: FORMULARIOS[elegido.tipo].cuanto };
-}
 
 // ── LO QUE SE DICE, LEÍDO DESDE AQUÍ ─────────────────────────────
 
@@ -91,27 +75,33 @@ function _limiteDeUnaParte(a, texto) {
   return suya ? { ...a, nombre: suya.nombre, categoria: suya.categorias[0], subcategoriaId: suya.id, soloParte: true } : a;
 }
 
+/** "El recibo de la luz" no dice que se pagó. */
+const _YA_PAGO = /\b(?:pague|pagamos|pagado|pagada)\b/;
+/** "Un crédito de 5 millones a 24 cuotas": es la deuda, no una compra con tarjeta. */
+const _UN_CREDITO = /^(?:un |mi |el |tengo un )?(?:credito|prestamo)\b/;
+
 /**
- * La frase, leída pensando en dónde se dijo: "Luz 95 mil" en Fijos es un
- * pago; "Restaurantes 300 mil" en Límites, un límite; "500 mil" con una deuda
- * elegida, un abono a esa.
+ * La frase, leída pensando en dónde se dijo. "Internet 95 mil" en Fijos es un
+ * pago fijo nuevo y, si ya existe, lo que llegó: nadie dijo que lo pagó.
+ * "Colpatria 2 millones" en Deudas, una deuda; "Restaurantes 300 mil" en
+ * Límites, un límite.
  * @param {object} a Lo que entendió `entender()`.
- * @param {{ texto: string, lugar: string, elegido?: { tipo: string, id: string, nombre: string, valor: number|null }|null, conCuenta: string|null, releer: (texto: string) => object }} d
- *   `conCuenta`: la cuenta que nombra la frase. `releer`: la entiende otra vez.
+ * @param {{ texto: string, lugar: string, releer: (texto: string, tipo?: string) => object }} d
+ *   `releer`: la entiende otra vez; con `tipo`, como eso.
  */
-export function desdeElLugar(a, { texto, lugar, elegido = null, conCuenta, releer }) {
-  const [abono, pago] = [elegido?.tipo === 'abono', elegido?.tipo === 'pago-fijo'];
-  if (abono && ((a.tipo === 'abono' && (conCuenta || !a.deudaId)) || (a.tipo === 'gasto' && !a.nombre))) {
-    return { ...a, tipo: 'abono', deudaId: elegido.id, nombre: elegido.nombre, monto: a.monto ?? elegido.valor, cuentaId: conCuenta };
-  }
-  if (pago && ((a.tipo === 'pago-fijo' && !a.fijoId) || (a.tipo === 'gasto' && !a.nombre))) {
-    return { ...a, tipo: 'pago-fijo', fijoId: elegido.id, cuales: [], nombre: elegido.nombre, cuentaId: conCuenta };
-  }
+export function desdeElLugar(a, { texto, lugar, releer }) {
+  if (lugar === 'fijos' && a.tipo === 'pago-fijo') return { ...a, soloValor: !_YA_PAGO.test(normal(texto)) };
   if (a.tipo !== 'gasto') return _limiteDeUnaParte(a, texto);
-  if (lugar === 'fijos' && a.nombre && sueleSerFijo(a.nombre, a.monto)) return releer(`Pagué ${texto}`);
+  if (lugar === 'fijos' && (!a.nombre || sueleSerFijo(a.nombre, a.monto))) {
+    const suyo = releer(`Pagué ${texto}`);
+    return suyo.fijoId || suyo.cuales?.length ? { ...suyo, soloValor: true } : releer(texto, 'fijos');
+  }
   if (lugar === 'deudas') {
-    const r = releer(`Aboné ${texto}`);
-    return r.deudaId && (!a.nombre || normal(r.nombre).includes(normal(a.nombre))) ? r : a;
+    // Si ya le debe, el formulario ofrece sumarlo a esa.
+    const ya = releer(`Aboné ${texto}`);
+    if (a.nombre && !_UN_CREDITO.test(normal(texto)) && !(ya.deudaId && normal(ya.nombre).includes(normal(a.nombre)))) return a;
+    const nueva = releer(texto, 'deudas');
+    return { ...nueva, nombre: nueva.nombre || (ya.deudaId ? ya.nombre : '') };
   }
   if (lugar === 'presupuesto' && a.nombre && ([a.categoria, _parteDicha(a.nombre)?.nombre].some(n => n && normal(a.nombre).startsWith(normal(n))))) {
     return _limiteDeUnaParte(releer(`Máximo ${texto}`), texto);
@@ -147,19 +137,6 @@ export function htmlEsOtraCosa(a, lugar) {
 const _otraCosa = '<button type="button" class="ano-enlace" data-action="anotar-otra-cosa">Anotar otra cosa</button>';
 const _titulo = texto => `<h3 class="ano-titulo">${texto}</h3>`;
 
-/** Pagar lo que ya existe o crear lo nuevo: las dos a la vista, una abierta. */
-function _htmlCaminos({ tipo, nuevo }, { opcion, hay, pendientes }) {
-  const [deNuevo, deSiempre] = FORMULARIOS[tipo].caminos;
-  if (!hay.length) return `<section>${_titulo(nuevo)}${htmlClases(tipo)}</section>`;
-  const abierta = opcion || (pendientes ? deSiempre.tipo : deNuevo.tipo);
-  const teja = c => `
-    <button type="button" class="ano-camino" data-action="anotar-opcion" data-valor="${c.tipo}" aria-pressed="${c.tipo === abierta}">
-      <span class="ano-camino__cab"><span class="parte-icono" aria-hidden="true">${icon(c.icono)}</span>${c.tipo === abierta ? `<span class="mano-listo">${icon('check')}</span>` : ''}</span><b>${c.titulo}</b>
-    </button>`;
-  return `<div class="ano-caminos" role="group" aria-label="Qué vas a anotar" data-parte="${FORMULARIOS[tipo].parte}">${teja(deSiempre)}${teja(deNuevo)}</div>
-  <section>${abierta === deSiempre.tipo ? _titulo('¿Cuál pagaste?') + htmlLosQueHay(deSiempre.tipo, hay) : _titulo(nuevo) + htmlClases(tipo)}</section>`;
-}
-
 /** "¿Con qué pagaste?": tocar una cuenta abre el gasto con ella puesta. */
 const _htmlConQue = ({ cuentas, tarjetas, ocultos }) => {
   const teja = (id, dibujo, nombre, sub) => `<button type="button" class="ano-cuenta" data-action="mano-abrir" data-tipo="gasto" data-cuenta="${esc(id)}">${dibujo}<span class="mano-textos"><b>${esc(nombre)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</span></button>`;
@@ -176,26 +153,15 @@ const _htmlQueIncluye = () => `
   <section>${_titulo('¿Qué incluye el límite?')}<div class="mano-tejas">${_INCLUYE.map(([solo, dibujo, titulo, texto]) => `
     <button type="button" class="mano-teja mano-teja--alta" data-action="mano-abrir" data-tipo="presupuesto" data-solo="${solo}" data-parte="presupuesto"><span class="parte-icono" aria-hidden="true">${iconoCategoria(dibujo)}</span><b>${titulo}</b><span>${texto}</span></button>`).join('')}</div></section>`;
 
-/** Con uno ya elegido: cuánto fue, a un toque. */
-function _htmlElegido({ tipo, id, nombre, valor, sub, aQuien }) {
-  const opcion = (dato, titulo, texto) => `<li><button type="button" class="mano-opcion ano-valor-dicho" data-action="mano-abrir" data-tipo="${tipo}" data-id="${esc(id)}" data-valor="${dato}"><span class="mano-textos"><b>${titulo}</b>${texto ? `<span>${texto}</span>` : ''}</span>${icon('chevron-right')}</button></li>`;
-  return `
-  <section class="ano-elegido" data-parte="${FORMULARIOS[tipo].parte}">
-    <div class="ano-elegido__cual">${htmlLogoDe(tipo, { nombre, aQuien })}<span class="mano-textos"><b>${esc(nombre)}</b><span>${sub}</span></span><button type="button" class="ano-enlace" data-action="anotar-opcion" data-valor="${tipo}" aria-label="Cambiar cuál">Cambiar</button></div>
-    <ul class="mano-lista" role="list">${valor > 0 ? opcion(valor, esc(f(valor)), _ELEGIDO[tipo].valor) : ''}${opcion('', valor > 0 ? 'Otro valor' : 'Escribir el valor', '')}</ul>
-  </section>`;
-}
-
 /**
  * Lo que va debajo de la caja, sin nada escrito.
  * @param {string} lugar
- * @param {{ opcion: string, elegido: object|null, hay: object[], pendientes: boolean, cuentas: object[], tarjetas: object[], ocultos: boolean, seguido: string }} d
- *   `hay`: lo que se puede pagar aquí. `seguido`: "Lo que más anotas", ya en HTML.
+ * @param {{ cuentas: object[], tarjetas: object[], ocultos: boolean, seguido: string }} d
+ *   `seguido`: "Lo que más anotas", ya en HTML.
  */
 export function htmlDeLaSeccion(lugar, d) {
-  const cuerpo = d.elegido ? _htmlElegido(d.elegido)
-    : lugar === 'gast' ? _htmlConQue(d) + d.seguido
-      : lugar === 'presupuesto' ? _htmlQueIncluye()
-        : _htmlCaminos(SECCIONES[lugar], d);
+  const cuerpo = lugar === 'gast' ? _htmlConQue(d) + d.seguido
+    : lugar === 'presupuesto' ? _htmlQueIncluye()
+      : `<section>${_titulo(SECCIONES[lugar].nuevo)}${htmlClases(lugar)}</section>`;
   return cuerpo + _otraCosa;
 }
