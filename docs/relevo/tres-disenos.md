@@ -10,7 +10,7 @@
 
 - Una sola letra, Onest, en vez de dos.
 - La portada con degradado del color de su sección, y encima la hoja con su curva.
-- Tarjetas blancas con sombra suave y la forma del logo. Lo que se toca es redondo, también el +.
+- Tarjetas blancas con sombra suave. Sus puntas se acomodan al lugar ([DISENO](../DISENO.md), sección 5). Los botones son redondos, también el +.
 - Íconos de Finko sobre un degradado suave del color de su sección. Los logos, con la misma forma.
 - La barra de abajo flota, blanca y redonda.
 - Un color para cada parte: el arriendo en cielo (Fijos), el calendario en lila.

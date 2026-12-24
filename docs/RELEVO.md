@@ -50,7 +50,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
-- **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131, ya unido), cuenta de Esteban. Última subida: 2026-12-24, 6:15 p. m.
+- **Rama:** `claude/project-thread-s4jpk7`, PR 136 en borrador (sigue al 131, ya unido), cuenta de Esteban. Última subida: 2026-12-24, 6:21 p. m.
 - **Qué es:** los pedidos de lo que falta por dibujar (sección 3), ya escritos. Inicio quedó ordenado y revisado contra la app.
 - **Se espera:** que Claude Design termine el 1b (ajustes de Inicio y Primera impresión). Lo dibuja ahora.
 - **Siguiente paso:** cuando el usuario avise, revisar el lienzo y cerrar el 1c, que deja una sola página por ventana. Después, Registrar. Cada ventana aprobada se programa en su propio frente.
@@ -68,7 +68,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 |---|---|---|---|
 | 1 | El lienzo ordenado como la app, con el estilo y las correcciones | parte 1 dibujada; las demás van una por una | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
 | 1b | Ajustes de Inicio, cada dato en su línea y la parte 2, Primera impresión | pedido el 2026-12-24 | [`despues-de-inicio.md`](relevo/despues-de-inicio.md) |
-| 1c | Una sola página por ventana, en Inicio y Primera impresión | en espera de que termine el 1b | [`una-sola-pagina.md`](relevo/una-sola-pagina.md) |
+| 1c | Una sola página por ventana y las puntas de las fichas, en Inicio y Primera impresión | en espera de que termine el 1b | [`una-sola-pagina.md`](relevo/una-sola-pagina.md) |
 | 2 | Tarjeta de crédito como medio de pago | por pegar, después del 1 | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
 | 3 | Ahorro (ventanas 8 a 11) | por pegar, después del 1 | [`ahorro.md`](relevo/ahorro.md) |
 | 4 | Mis cuentas (13) | por pegar, después del 2 | [`mis-cuentas.md`](relevo/mis-cuentas.md) |
@@ -84,6 +84,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 ## 4. Decidido en el chat hace poco
 
 - **2026-12-24, cada dato en su línea** ([DISENO](DISENO.md), sección 6). Máximo dos por ficha. La app cambia con el estilo nuevo.
+- **2026-12-24, las fichas no apuntan todas al mismo lado:** su forma se acomoda al lugar ([DISENO](DISENO.md), sección 5). La regla exacta la propuso Claude; queda aprobada cuando el usuario pegue el 1c.
 - **2026-12-24, una sola página por ventana** ([DISENO](DISENO.md), sección 7). Se borran las páginas sueltas y lo reemplazado, no lo aprobado que falta programar.
 - **2026-12-23, Finko se comporta como la entidad real.** La tarjeta de crédito es un medio de pago: la deuda aparece sola al usarla y baja al pagarla. No se agrega a mano desde Deudas.
 - **2026-12-23, de la revisión como tres personas, primero los errores pequeños** ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). Lo demás (contar hasta el próximo sueldo, Metas y Reservas como el Fondo) se decide después.
