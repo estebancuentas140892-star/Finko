@@ -45,6 +45,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
+### Volver a aceptar la Política de privacidad (LEG.3)
+
+- **Cuenta:** Esteban. Rama `claude/reaceptar-privacidad-179807198015778`.
+- **Qué:** sube el paquete legal a `Borrador v0.2` para que quien ya usa Finko acepte otra vez la Política de privacidad (tasas de cambio, usura y recibos con IA). Sin ADR nuevo.
+
 ### Documentos fáciles de leer (ORD.2)
 
 - **Cuenta:** Esteban. **Detenido** desde el 2026-12-16 en el [PR 4](https://github.com/estebancuentas140892-star/Finko/pull/4).
