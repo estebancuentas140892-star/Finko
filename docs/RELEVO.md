@@ -47,7 +47,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
 - **Rama:** `claude/project-thread-s4jpk7`, PR 131 en borrador, desde el 2026-12-24.
-- **Va en:** escritos los pedidos de todo lo que falta por dibujar, en orden (sección 3). Solo documentos: la app no cambia.
+- **Va en:** escritos los pedidos de todo lo que falta por dibujar, en orden (sección 3), y revisados contra los prompts que el usuario ya había dado y contra el lienzo. Solo documentos: la app no cambia.
 - **Se espera:** que el usuario elija el estilo y los vaya pegando. De ahí en adelante se programa cada sección aprobada en su propio frente.
 - **Las imágenes** de cómo se ve hoy cada sección no van en el repositorio: las tiene Esteban, y salen de la app con datos inventados.
 
@@ -65,7 +65,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 | 2 | Tarjeta de crédito como medio de pago | por pegar, después del 1 | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
 | 3 | Ahorro: Fondo, Reservas, Metas e Inversión | por pegar, después del 1 | [`ahorro.md`](relevo/ahorro.md) |
 | 4 | Mis cuentas | por pegar, después del 2 | [`mis-cuentas.md`](relevo/mis-cuentas.md) |
-| 5 | Movimientos | por pegar, después del 1 | [`movimientos.md`](relevo/movimientos.md) |
+| 5 | Movimientos | por pegar, después del 2 | [`movimientos.md`](relevo/movimientos.md) |
 | 6 | Me deben | por pegar, después del 1 | [`me-deben.md`](relevo/me-deben.md) |
 | 7 | Calendario | por pegar, después del 1 | [`calendario.md`](relevo/calendario.md) |
 | 8 | Análisis, con las estadísticas de Avanzado | por pegar, después del 1 | [`analisis.md`](relevo/analisis.md) |

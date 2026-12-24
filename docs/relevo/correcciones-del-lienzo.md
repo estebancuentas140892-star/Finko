@@ -3,7 +3,8 @@
 > Revisado: 2026-12-24. **Estado: por pegar, espera el estilo.** Va de primero: los demás pedidos se dibujan sobre lo que quede acá.
 > **Cuándo se pega:** al aprobar la propuesta de ["Finko · Tres diseños"](https://claude.ai/artifact/L6xhgqnbANG678imEM2R1S), con sus ajustes. Pegarlo es elegir ese estilo.
 > **Si se queda el estilo de hoy:** se quita la sección "EL ESTILO" y vuelven los colores exactos de Límites y Fondo, que están en la historia de este archivo.
-> **Qué cambió hoy:** se unió el estilo con las correcciones para que cada pantalla se dibuje otra vez una sola vez, y va por partes.
+> **Qué cambió hoy:** se unió el estilo con las correcciones para que cada pantalla se dibuje otra vez una sola vez, y va por partes. Recibió dos que venían con la tarjeta de crédito: el límite sugerido y el interés "Al año".
+> **Antes de pegarlo:** comparar "EL ESTILO" con lo que se apruebe en `tres-disenos.md` (PR 127).
 
 ```
 Trabaja en el lienzo "Finko · Rediseño": https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp
@@ -17,7 +18,9 @@ EL ESTILO
 Es el de la página "Propuesta" del lienzo "Finko · Tres diseños": https://claude.ai/artifact/L6xhgqnbANG678imEM2R1S
 - Letra, espacios, hojas, botones, barra de abajo y fondo salen de ahí.
 - Cada sección conserva su color, el de "Un color para cada parte".
-- Finko no puede perder velocidad: una sola letra, un degradado por pantalla, sin vidrio borroso, sin imágenes de fondo y sin movimientos que no paran.
+- Nada de colores planos: la portada lleva el degradado del color de su sección, y las barras y el fondo de los íconos, uno muy sutil de su mismo color.
+- El espacio se aprovecha: las fichas llenan el renglón, sin huecos. Un texto solo baja de renglón si no cabe, como "Win+ Fútbol", que va de corrido.
+- Finko no puede perder velocidad: una sola letra, degradados hechos con CSS, sin vidrio borroso, sin imágenes de fondo y sin movimientos que no paran.
 
 VAMOS POR PARTES
 Haz solo la primera y detente. Cuando te escriba "sigue", haces la siguiente.
@@ -32,7 +35,7 @@ REGLAS NUEVAS PARA "CONTEXTO"
 - "Claude Design se encarga de todo lo que se ve: pantallas, textos, íconos, estados y movimientos. Claude Code, de la lógica y el código. Si a Claude Code le falta un dibujo, lo pide; no lo inventa."
 - "Cada sección se entrega completa: la pantalla principal en los tres niveles, lo que se abre al tocar, cada acción con su resultado y su Deshacer, los casos especiales, el modo oscuro, los tamaños y el Tócalo. Al lado, los colores con su valor, los tamaños y cuánto dura cada movimiento."
 - "Las reglas de esta página son las mismas de docs/DISENO.md, en el repositorio de Finko. Si una cambia aquí, dímelo para cambiarla allá."
-- Punto 6: usa "A una entidad" y "A una persona", como en las pantallas.
+- Punto 6: quita "Abonar", pagar uno que ya existe y "ese ya viene elegido", porque el + solo registra. Usa "A una entidad" y "A una persona", como en las pantallas.
 - Punto 8: el fondo cuenta en el disponible solo si está a la mano. Si hay que ir al banco o esperar una fecha, va aparte.
 - Punto 9: el estilo nuevo.
 - Punto 13: Límites, el + según la sección y "Apunte rápido" ya están en la app.
@@ -49,7 +52,7 @@ En Sistema Finko
 - "El mapa de Finko": Registrar todavía dice "Contarle a Finko o llenar a mano".
 - "Ejemplos que cambian": la fila de Inicio lleva los ejemplos de "Apunte rápido".
 - "La regla del dinero": "Guardado" es solo el fondo. Quita "reservas y metas": ese dinero ya salió de la cuenta.
-- "Un color para cada parte": Límites lleva su propio amarillo, no el color de Gastos.
+- "Un color para cada parte" todavía dice que Límites lleva arriba el color de Gastos. Lleva su propio amarillo, el que ya aprobé. Si alguna pantalla de Límites quedó con el otro, corrígela.
 
 En Registrar: el + solo registra
 - Fijos: quita "Pagar" y la lista de lo que falta. Queda "¿Qué quieres crear?".
@@ -59,6 +62,10 @@ En Registrar: el + solo registra
 - Fondo queda igual, con "Guardar" y "Sacar".
 - Dibuja lo que sale al escribir "Luz 95 mil" o subir la factura en Fijos: "Queda su valor en Fijos, sin pagar. Cuando lo pagues, lo marcas ahí", con el botón "Guardar el valor".
 - En 320 px, las fichas de Fijos y Deudas van en una columna para que ninguna palabra se parta.
+- Interés de una deuda con una entidad: su hoja lleva "Al mes", ya marcada, y "Al año", como ya está en Deudas al corregir. Hay extractos que lo dicen al año (E.A.).
+
+En Registrar y en Límites: el límite sugerido
+Lo ya gastado queda por debajo del 80 % de lo que se sugiere, para que ninguno nazca en "Cerca de su límite". Ropa ($189.900 gastados): cambia $200.000 y $210.000 por $240.000. Mercado de Marta ($112.300 gastados): cambia $130.000 por $145.000.
 
 En las secciones vacías
 - El botón abre el + de esa sección. En Límites, "Poner mi primer límite" abre "¿Cuál es tu límite?", no el formulario. Muestra también qué abre en Día a día, Fijos y Deudas.

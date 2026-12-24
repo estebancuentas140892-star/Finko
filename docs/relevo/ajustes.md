@@ -9,6 +9,7 @@ Vas a continuar el rediseño de Finko en este lienzo: https://claude.ai/artifact
 Lee completa la página "Contexto", en Sistema Finko, antes de cambiar algo: esas reglas y ese estilo mandan. Escríbeme en español sencillo.
 Si no puedes editar este lienzo, dímelo y detente.
 Las imágenes adjuntas son la sección como está hoy, con datos inventados. Sirven para saber qué hay, no para copiar su aspecto ni sus cifras.
+No quites datos ni funciones que ya existen sin preguntarme. Si algo choca con lo ya dibujado o ves una forma más simple, dímelo antes de dibujar.
 
 QUÉ QUIERO
 Encontrar cualquier ajuste en un vistazo, y sentir que mis datos están seguros. Ajustes debe ser corto, claro y sin parecer un panel técnico.
@@ -50,8 +51,12 @@ LOS TRES NIVELES
 - Principiante: no ve centavos ni impuestos.
 - Intermedio y Avanzado: todo lo de arriba.
 
-CÓMO REVISAR
-Claro y oscuro, en 320, 360, 393 y 430 px, y con la letra al 130 %. Prueba nombres largos y cifras grandes. Ninguna palabra se parte y ninguna cifra se corta. Usa a las mismas personas y datos del lienzo; lo que inventes, súmalo a "Contexto". El nivel y la última copia deben decir lo mismo en Más.
+CÓMO ENTREGARLO
+- Las mismas páginas de las demás secciones: Tócalo, Pantalla principal, Acciones paso a paso, Casos especiales, En oscuro, Tamaños (320, 360, 393 y 430 px, y letra al 130 %) y Textos largos y cortos.
+- En Casos especiales van también los montos ocultos y algo que no se pudo guardar.
+- Con las personas del lienzo y sus mismos datos, también Camilo, que casi no ha anotado nada. Lo que inventes, súmalo a "Contexto".
+- Las fichas llenan el renglón, sin huecos. Los textos van de corrido y solo bajan si no caben. Ninguna palabra se parte y ninguna cifra se corta.
+- El nivel y la última copia deben decir lo mismo en Más.
 
 AL TERMINAR
 Trabaja en la misma pantalla y borra lo que reemplaces. Actualiza el "Tócalo" y "Contexto" con lo dibujado, lo aprobado y lo que falta. Dime qué decidiste, qué quitaste y qué otras pantallas se afectan, sin cambiarlas. Detente ahí y espera mi visto bueno.

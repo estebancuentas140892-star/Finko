@@ -10,6 +10,7 @@ Vas a continuar el rediseño de Finko en este lienzo: https://claude.ai/artifact
 Lee completa la página "Contexto", en Sistema Finko, antes de cambiar algo: esas reglas y ese estilo mandan. Escríbeme en español sencillo.
 Si no puedes editar este lienzo, dímelo y detente.
 Las imágenes adjuntas son la sección como está hoy, con datos inventados. Sirven para saber qué hay, no para copiar su aspecto ni sus cifras.
+No quites datos ni funciones que ya existen sin preguntarme. Si algo choca con lo ya dibujado o ves una forma más simple, dímelo antes de dibujar.
 
 QUÉ QUIERO
 Ahorro todavía no tiene el diseño nuevo. Quiero entender en segundos cuánto tengo guardado, para qué es y cuánto me falta, y poder aportar ahí mismo.
@@ -20,15 +21,16 @@ Son cuatro pestañas. Haz solo la primera y detente. Cuando te escriba "sigue", 
 REGLAS DE AHORRO (súmalas a "Contexto")
 - Aportar al fondo no saca dinero de ninguna cuenta: solo lo aparta. Aportar a una reserva, una meta o una inversión sí lo saca.
 - Completa no es gastada: una meta o una reserva completa sigue contando hasta que la persona toca "Ya la usé".
-- Aquí se aporta, se saca, se corrige y se ve el historial. Crear una nueva es del +, que ya está dibujado en Registrar: no lo repitas.
-- La sección es tranquila: dice cómo va cada cosa, sin tarjetas de aviso. "Conviene completar tu fondo primero", que hoy sale en Metas y en Inversión, pasa a ser un consejo de "Finko te aconseja". Dime cómo quedaría, sin cambiar Inicio.
+- Aquí se aporta, se saca, se corrige y se ve el historial. Crear una nueva es del +.
+- El + de cada pestaña lleva su título, su ejemplo y solo las formas que sirven ahí, como en Gastos. Reservas, Metas e Inversión abren directo lo nuevo. Sus formularios ya están en Registrar: no los repitas.
+- La sección es tranquila: dice cómo va cada cosa, sin tarjetas de aviso. En Inicio ya salen "Tu reserva para la matrícula va atrás" y "Tu CDT vence". "Conviene completar tu fondo primero", que hoy sale en Metas y en Inversión, pasa a ser un consejo de "Finko te aconseja". Dime cómo quedaría, sin cambiar Inicio.
 
 1. FONDO
 Es el dinero para una emergencia. Se mide en meses de gastos fijos.
 - No se puede perder: cuántos meses cubre y de cuántos; hasta qué fecha alcanzaría; cuánto tiene y cuánto falta; "Este dinero sigue en tus cuentas"; el compromiso del mes (cuánto lleva, cuántos días quedan y cambiarlo); la lista de aportes; y qué parte de lo que recibe le queda.
 - Acciones: "Aportar", "Sacar", que hoy solo está en el +, y "Ajustar" (cuántos meses, con cuánto empezó, dónde lo guarda, desactivarlo).
 - Al aportar se ofrece su compromiso o lo que falta, con fecha y nota. Al sacar se ve cuántos meses quedan cubiertos. Dime cómo queda el + de Fondo sin "Sacar", sin cambiarlo.
-- Casos: sin empezar, con un mes, tres o seis para elegir; sin gastos fijos anotados, porque no se puede medir en meses; completo; después de sacar una parte; guardado donde no está a la mano, que no cuenta en el disponible.
+- Casos: sin empezar, con un botón que abre su +, donde ya está dibujado elegir 1, 3 o 6 meses; sin gastos fijos anotados, con la meta en pesos, como en Registrar; completo; después de sacar una parte; guardado donde no está a la mano, que no cuenta en el disponible.
 
 2. RESERVAS
 Es dinero para un gasto que ya se sabe que viene: el SOAT, la matrícula.
@@ -54,8 +56,12 @@ LOS TRES NIVELES
 - Intermedio: todo lo de arriba.
 - Avanzado: porcentajes, tasas y lo que rinde de verdad después de la inflación. Sin consejos.
 
-CÓMO REVISAR
-Claro y oscuro, en 320, 360, 393 y 430 px, y con la letra al 130 %. Prueba nombres largos y cifras grandes. Ninguna palabra se parte y ninguna cifra se corta. Usa a las mismas personas y datos del lienzo; lo que inventes, súmalo a "Contexto". Lo guardado aquí debe dar igual en Inicio, Mis cuentas, Movimientos y Análisis.
+CÓMO ENTREGARLO
+- Las mismas páginas de las demás secciones: Tócalo, Pantalla principal, Acciones paso a paso, Casos especiales, En oscuro, Tamaños (320, 360, 393 y 430 px, y letra al 130 %) y Textos largos y cortos.
+- En Casos especiales van también los montos ocultos y algo que no se pudo guardar.
+- Con las personas del lienzo y sus mismos datos, también Camilo, que casi no ha anotado nada. Lo que inventes, súmalo a "Contexto".
+- Las fichas llenan el renglón, sin huecos. Los textos van de corrido y solo bajan si no caben. Ninguna palabra se parte y ninguna cifra se corta.
+- Lo guardado aquí debe dar igual en Inicio, Mis cuentas, Movimientos y Análisis.
 
 AL TERMINAR CADA PESTAÑA
 Trabaja en la misma pantalla y borra lo que reemplaces. Actualiza el "Tócalo" y "Contexto" con lo dibujado, lo aprobado y lo que falta. Dime qué decidiste, qué quitaste y qué otras pantallas se afectan, sin cambiarlas. Detente ahí y espera mi visto bueno.

@@ -1,75 +1,102 @@
 # Pedido a Claude Design: la tarjeta de crédito
 
 > Revisado: 2026-12-24. **Estado: por pegar, sin dibujar.** Va después de [`correcciones-del-lienzo.md`](correcciones-del-lienzo.md), para dibujarla una sola vez con el estilo elegido.
-> **Al pegarlo se acepta el punto 6:** las tres soluciones que propuso Claude Design. Nadie las había confirmado.
-> **Qué cambió hoy:** el caso de comprar después de pagar el mes (BUG-043, [ADR 295](../DECISIONS/295-errores-pequenos-de-la-revision.md) D2), dónde se crea y dónde se paga ([ADR 298](../DECISIONS/298-el-mas-solo-registra.md)), y dos tarjetas a la vez (BUG-057).
-> El texto original se perdió en un chat. Este se rearmó con el pedido anterior y la lista de lo que faltaba.
+> **De dónde sale:** del texto original del usuario, que se había perdido y apareció el 2026-12-24. Las cifras y los casos son los suyos.
+> **Al pegarlo se acepta el punto 12:** las tres soluciones que propuso Claude Design. Nadie las había confirmado.
+> **Lo que se sumó:** pagar es de Deudas y de Inicio, no del + ([ADR 298](../DECISIONS/298-el-mas-solo-registra.md)); comprar después de haber pagado (BUG-043, [ADR 295](../DECISIONS/295-errores-pequenos-de-la-revision.md) D2) y no decir cuál tarjeta (BUG-057).
+> **Lo que se movió:** el límite sugerido y el interés "Al año" pasaron a las correcciones, porque esas pantallas se dibujan otra vez ahí.
 
 ```
 Vas a continuar el rediseño de Finko en este lienzo: https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp
-Escríbeme en español sencillo.
+Lee completa la página "Contexto", en Sistema Finko, antes de cambiar algo: esas reglas y ese estilo mandan. Escríbeme en español sencillo.
+Si no puedes editar este lienzo, dímelo y detente.
 
-ANTES DE DIBUJAR
-- Lee completa la página "Contexto", en Sistema Finko, y revisa Registrar, Día a día, Fijos, Deudas, Límites e Inicio.
-- Lo dibujado y aprobado manda: mismo estilo, componentes, textos y datos.
-- "Apunte rápido", el + de Inicio, está aprobado. No lo cambies, salvo lo que pida la tarjeta.
-- Si algo de la tarjeta ya quedó dibujado, continúa desde ahí.
-- Si no puedes editar este lienzo, dímelo y detente.
-Trabaja en las mismas pantallas y borra lo que se reemplaza.
+Quiero que la tarjeta de crédito en Finko funcione como en la vida real. Es un medio de pago, igual que Nequi o el efectivo, no una deuda que se agrega. La deuda aparece sola cuando se usa.
+Hazlo en las mismas páginas que ya existen y borra lo que se reemplaza. No empieces otra sección. Del + de cada sección y de "Apunte rápido", aquí solo cambia lo de la tarjeta.
 
-A. LA TARJETA DE CRÉDITO
-Funciona como en la vida real: es un medio de pago, no una deuda que se agrega a mano. La deuda aparece sola cuando se usa y baja cuando se paga. Agrega esta regla a "Contexto".
+1. LA REGLA
+- Se crea una sola vez, desde "Cuenta" en el +.
+- Aparece en "¿Con qué pagaste?" en todas partes: Día a día, Fijos, la factura, el mensaje del banco y el apunte rápido de Inicio.
+- Al pagar con ella, el gasto cuenta en su categoría, tus cuentas no bajan y lo que debes sube solo.
+- Pagar la tarjeta baja la cuenta y lo que debes. Las compras no se cuentan otra vez como gasto.
+- El cupo nunca se suma a tu dinero disponible.
 
-1. Crearla
-- Una sola vez, desde "Cuenta" en el +, aunque no deba nada: banco, cupo, lo que ya debe, día de corte y día de pago. Solo el banco es obligatorio.
-- Lo que ya debía queda en una sola línea: "Lo que ya debías".
-- En Deudas, quita "Tarjeta de crédito" de "A una entidad". Quedan banco o préstamo, almacén y otra. Si escribe "tarjeta", Finko le ofrece crearla como medio de pago.
+2. QUÍTALA DE "AGREGAR UNA DEUDA"
+- En "¿A quién le debes?" queda: Banco, Almacén o tienda, Otra, y A una persona. Sale "Tarjeta de crédito" en el + de Deudas, en "Agregar" y en el sistema de Registrar.
+- Si escribe "debo 500 mil en la Visa" y no tiene esa tarjeta en Finko, le ofrece crearla con ese valor. Si ya la tiene, le pregunta si quiere corregir lo que debe.
 
-2. Pagar con ella
-- En "¿Con qué pagaste?" salen efectivo, cuentas y tarjetas, con el cupo disponible.
-- Al elegirla pregunta "¿A cuántas cuotas?", con 1 ya marcada.
-- Al guardar, el gasto cuenta en su categoría, la cuenta del banco no baja, el cupo baja y la deuda sube. Lo dice en una línea: "Quedó en tu tarjeta. Ahora debes $218.000".
-- También sirve para pagar un fijo.
-- Con dos tarjetas o más, si no dijo cuál, Finko pregunta. No escoge por la persona ni usa una cuenta.
-- Si no tiene tarjeta, la agrega ahí mismo sin perder el gasto. Si supera el cupo, avisa y deja guardar.
-- El día de corte define si la compra se paga este mes o el siguiente. Dilo en palabras simples.
+3. CREAR LA TARJETA
+En "Cuenta", "Tarjeta de crédito". Cambia "Es dinero prestado. Queda en Deudas" por "Para pagar ahora y devolver después".
+Pide:
+- Banco o nombre.
+- Cupo.
+- Cuánto debes hoy. Puede ser $0: una tarjeta nueva no debe nada. Lo que ya debía queda en una sola línea: "Lo que ya debías".
+- Día de corte y día de pago, con una línea: "Están en tu extracto".
+- Si debe algo, el pago mínimo del último extracto.
+En "Agregar más datos": interés al mes, cuota de manejo y "Me cobra interés desde el día de la compra" (apagado; algunas tarjetas lo hacen aunque sea a una cuota).
+Solo son obligatorios el nombre y el cupo. Lo que falte lo completa el extracto o se pide cuando haga falta.
+En "¿Con qué pagaste?" va al final "Otra cuenta o tarjeta", para crearla ahí mismo sin perder el gasto.
 
-3. En Deudas
-- Una fila por tarjeta, solo si debe algo: cuánto debe, cuánto pagar este mes y hasta cuándo. Al tocarla se ven sus compras.
-- En cero, sale de Deudas y sigue disponible para pagar. En Mis cuentas siempre se ve, con lo usado y lo disponible.
+4. CORTE Y PAGO: LO QUE HOY FALTA
+En el lienzo solo está el día de pago. Agrega el de corte. Tarjeta Bancolombia de Laura: corte el 20, pago el 10.
+- El extracto que cerró el 20 de diciembre se paga el 10 de enero: mínimo $162.000, total $722.000. Una compra de hoy, 22 de diciembre, ya no entra ahí.
+- Corrige los audífonos ($120.000 a 3 cuotas): lo que debe sube a $830.000, pero el pago del 10 de enero sigue igual. La primera cuota, de $40.000, llega el 10 de febrero. Hoy el lienzo sube el mínimo de enero a $204.000 y eso no pasa.
+- Haz lo mismo con el juego en dólares, el arriendo y la nevera.
+- "¿En cuántas cuotas?" ya viene con 1 marcada.
+- Al guardar, una línea corta: "La empiezas a pagar el 10 de febrero".
+- En la tarjeta, separa "Para pagar el 10 de enero" y "Lo que va para febrero".
+- Si ya pagó el extracto y vuelve a comprar, ese pago sigue hecho. La compra va para el siguiente.
 
-4. Pagar la tarjeta
-- Se paga desde Deudas o desde Inicio, si está por resolver. El + no ofrece pagarla.
-- Pago total, pago mínimo u otro valor, y de qué cuenta sale.
-- Bajan la cuenta y la deuda, y se libera cupo. No cuenta otra vez como gasto.
-- El pago del mes también baja al pagar una compra a una cuota.
-- El pago mínimo incluye cuota de manejo y seguros.
+5. PAGARLA
+Se paga en Deudas, dentro de la tarjeta, o desde "Por resolver" de Inicio. El + no ofrece pagarla, pero si la persona escribe "pagué la tarjeta", la entiende.
+Tres opciones: "Pago mínimo", "Total del extracto" y "Otro valor", hasta todo lo que debe hoy.
+- El mínimo trae las cuotas del mes, los intereses y, si los hay, la cuota de manejo, el seguro y la mora.
+- Mínimo: queda al día, pero sigue debiendo y paga intereses por lo que falta.
+- Total del extracto: queda en cero ese extracto. Lo comprado después sigue ahí.
+- Al pagar se libera cupo. Muéstralo.
+- Los intereses, el seguro y la cuota de manejo sí son un gasto nuevo, porque no compraron nada. Van en "Intereses y cobros". Ejemplo: "De este pago, $12.000 son intereses y cuentan como gasto. Tus compras ya estaban contadas".
+- Si no paga el mínimo a tiempo, queda vencida: en rojo en su fila y en Por resolver de Inicio.
 
-5. Otros casos
-- Comprar después de haber pagado el mes: el mes sigue pagado. Esa compra suma a lo que debe y queda para el siguiente. Dilo en una línea: "Diciembre ya está pagado. Esta compra va en el pago de enero".
-- Avance: en "Transferencia", la tarjeta aparece en "Sale de". Suben la deuda y el efectivo. No es un gasto.
-- Devolución: un botón "Me lo devolvieron" dentro del gasto. La deuda baja.
-- Intereses y cuota de manejo suben la deuda y cuentan como gasto.
-- El cupo nunca se suma al dinero disponible.
+6. DÓNDE SE VE
+- En Deudas, solo si debe algo: una fila por tarjeta, con cuánto debe y qué paga este mes. Sus compras van adentro.
+- Si solo tiene compras a una cuota y no paga intereses, no lleva número en el plan. Su fila dice "Págala completa el 10 de enero y no pagas intereses".
+- Si queda en $0, sale de Deudas y sigue en "¿Con qué pagaste?" y con las cuentas, con todo su historial.
+- Con las cuentas va en un grupo aparte, "Tarjetas de crédito": cupo que queda y cuánto debe. Mis cuentas no tiene diseño todavía: muéstrame solo esa fila.
 
-6. Los tres choques que encontraste: usa lo que propusiste
+7. CASOS DE LA VIDA REAL
+- Avance: "Saqué 200 mil con la tarjeta". No es un gasto: Efectivo sube de $95.000 a $295.000 y lo que debe, de $710.000 a $910.000. Dice antes de guardar que cobra interés desde hoy, y deja anotar la comisión. El gasto se cuenta cuando use ese efectivo.
+- Devolución: "Me devolvieron los audífonos". Baja lo que debe y el gasto sale de su categoría y de su límite. No es un ingreso. Si ya no debía nada, queda "A tu favor". También se puede desde el detalle de ese gasto.
+- Cuota de manejo: en un ejemplo aparte, $24.500. El mínimo sube a $186.500.
+- Un fijo que se cobra solo en la tarjeta, como una suscripción: "Se paga sola" también permite elegir la tarjeta. El día del cobro queda pagado en Fijos y sube lo que debe.
+- Dos tarjetas: primero la que más usa, cada una con su banco y su cupo. Si escribe "con tarjeta de crédito" y no dice cuál, Finko muestra las dos para elegir. No escoge por la persona ni saca el dinero de una cuenta.
+- Pasa el cupo: conserva "¿El valor está bien?".
+- Tarjeta débito: no es esta. Pagar con débito baja la cuenta del banco.
+- Mensaje o foto que dice tarjeta de crédito: ya la trae elegida.
+
+8. TARJETAS QUE YA ESTABAN EN DEUDAS
+No se pierde nada: conservan lo que deben, sus compras y sus pagos. No se borran ni se crean de nuevo.
+- Si ya tiene cupo, funciona de una vez. Solo falta el día de corte.
+- Si no tiene cupo, sigue en Deudas igual. Para pagar con ella, dentro de su ficha dice "Agrega el cupo para pagar con ella".
+Muéstrame esos dos casos.
+
+9. POR NIVEL
+- Principiante: cuánto debe, cuánto paga y qué día, y cuánto cupo queda. Explica en una línea el mínimo, el total y el corte.
+- Intermedio: también las compras a cuotas y qué trae el pago.
+- Avanzado: también interés, comisión y lo que va para el próximo extracto.
+
+10. MUÉSTRAME
+Crear una tarjeta en $0 y otra que ya debe. Pagar un gasto y un fijo con ella. Elegir entre dos tarjetas. La tarjeta por dentro. Pagar el mínimo y el total. Una compra después de haber pagado. Avance, devolución y cuota de manejo. La tarjeta en $0. Los dos casos del punto 8.
+Claro y oscuro, en 320, 360, 393 y 430 px, y con la letra al 130 %. Actualiza la versión para tocar y revisa que las sumas cuadren en todas las páginas donde sale la tarjeta.
+
+11. ACTUALIZA LA PÁGINA "CONTEXTO"
+- En el punto 6, "A una entidad" ya no incluye la tarjeta ni pide el cupo.
+- En el punto 8, agrega la regla del punto 1 de este mensaje.
+
+12. LOS TRES CHOQUES QUE ENCONTRASTE: USA LO QUE PROPUSISTE
 - "Debes $710.000 en compras, más $12.000 de intereses", y se puede pagar hasta $722.000.
-- Los intereses cuentan como gasto solo desde ahora. Los gastos de diciembre siguen en $1.286.700.
-- La regla es solo para la tarjeta. La cuota de Davivienda sigue igual.
+- Los intereses cuentan como gasto desde ahora. Los gastos de diciembre siguen en $1.286.700.
+- Esta regla es solo para la tarjeta. La cuota de Davivienda sigue igual.
 
-7. Muéstrame
-Un gasto con tarjeta de principio a fin, hasta verlo en Deudas; un fijo pagado con ella; pagarla; la tarjeta en cero; un avance; una devolución; una compra antes y otra después del corte; una compra después de haber pagado el mes; elegir entre dos tarjetas; y crearla en medio de un gasto.
-
-B. DOS CORRECCIONES PENDIENTES
-1. Límite sugerido para Ropa: cambia $200.000 y $210.000 por $240.000 en "Registrar · Llenar a mano, paso a paso" y en "Límites · Acciones". En toda sugerencia, lo gastado debe quedar por debajo del 80 %.
-2. Interés de una deuda con una entidad: agrega "Al mes", ya marcada, y "Al año", porque hay extractos en E.A.
-
-C. ESPACIOS Y TEXTOS, EN LO QUE TOQUES
-- Las fichas llenan el renglón, sin huecos a la derecha y sin achicar la letra ni lo que se toca.
-- Los textos van de corrido, como "Win+ Fútbol". Solo bajan de línea si no caben.
-
-AL TERMINAR
-- Revisa claro y oscuro, en 320, 360, 393 y 430 px, y letra al 130 %. Las cuentas deben cuadrar en todas las pantallas.
-- Actualiza las versiones para tocar y "Contexto".
-- Dime qué decidiste, qué choca, qué falta y qué otras pantallas se afectan, sin cambiarlas. Detente y espera mi visto bueno. No empieces Ahorro ni otra sección.
+Si algo de esto choca con lo ya dibujado o ves una forma más simple, dímelo antes de dibujar.
+Al terminar, dime qué decidiste y qué otras pantallas se afectan, sin cambiarlas. Detente ahí y espera mi visto bueno.
 ```

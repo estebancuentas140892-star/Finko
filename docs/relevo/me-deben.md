@@ -9,6 +9,7 @@ Vas a continuar el rediseño de Finko en este lienzo: https://claude.ai/artifact
 Lee completa la página "Contexto", en Sistema Finko, antes de cambiar algo: esas reglas y ese estilo mandan. Escríbeme en español sencillo.
 Si no puedes editar este lienzo, dímelo y detente.
 La imagen adjunta es la sección como está hoy, con datos inventados. Sirve para saber qué hay, no para copiar su aspecto ni sus cifras.
+No quites datos ni funciones que ya existen sin preguntarme. Si algo choca con lo ya dibujado o ves una forma más simple, dímelo antes de dibujar.
 
 QUÉ QUIERO
 Saber quién me debe, cuánto y desde cuándo, y anotar lo que me devuelven con un toque. Que se sienta amable: casi siempre es familia o un amigo.
@@ -28,6 +29,9 @@ NO SE PUEDE PERDER
 AL TOCAR UNA PERSONA
 Cuánto le prestó, para qué, cuándo y de qué cuenta salió; para cuándo quedaron; si le cobra interés; cada pago que ha hecho; corregir y eliminar.
 
+EL + DE ESTA SECCIÓN
+Abre directo un préstamo nuevo, con su título, su ejemplo ("Le presté 100 mil a Ana") y solo las formas que sirven aquí. El formulario ya está en Registrar: no lo repitas.
+
 CUANDO LE PAGAN
 "Todo lo que falta" u otro valor, y a qué cuenta entró. Al guardar se ve cuánto queda debiendo. Si terminó de pagar, se celebra en una línea y pasa a los que ya pagaron. Se puede deshacer.
 
@@ -36,6 +40,7 @@ CASOS
 - La misma persona con dos préstamos.
 - La fecha pasó: que se note sin regañar. Se puede acordar una fecha nueva.
 - Le pagaron más de lo que faltaba.
+- Se equivocó de lado y era la persona quien debía: se pasa a Deudas sin contar el dinero dos veces.
 - No le van a pagar: cerrarlo sin que parezca que entró dinero.
 - Le pagaron en efectivo, o a una cuenta que no está en Finko.
 
@@ -44,8 +49,12 @@ LOS TRES NIVELES
 - Intermedio: todo lo de arriba.
 - Avanzado: cuánto ha ganado en intereses y qué parte de lo prestado ha vuelto.
 
-CÓMO REVISAR
-Claro y oscuro, en 320, 360, 393 y 430 px, y con la letra al 130 %. Prueba nombres largos y cifras grandes. Ninguna palabra se parte y ninguna cifra se corta. Usa a las mismas personas y datos del lienzo; lo que inventes, súmalo a "Contexto". Lo que le deben debe dar igual en Análisis y en Movimientos.
+CÓMO ENTREGARLO
+- Las mismas páginas de las demás secciones: Tócalo, Pantalla principal, Acciones paso a paso, Casos especiales, En oscuro, Tamaños (320, 360, 393 y 430 px, y letra al 130 %) y Textos largos y cortos.
+- En Casos especiales van también los montos ocultos y algo que no se pudo guardar.
+- Con las personas del lienzo y sus mismos datos, también Camilo, que casi no ha anotado nada. Lo que inventes, súmalo a "Contexto".
+- Las fichas llenan el renglón, sin huecos. Los textos van de corrido y solo bajan si no caben. Ninguna palabra se parte y ninguna cifra se corta.
+- Lo que le deben debe dar igual en Análisis y en Movimientos.
 
 AL TERMINAR
 Trabaja en la misma pantalla y borra lo que reemplaces. Actualiza el "Tócalo" y "Contexto" con lo dibujado, lo aprobado y lo que falta. Dime qué decidiste, qué quitaste y qué otras pantallas se afectan, sin cambiarlas. Detente ahí y espera mi visto bueno.

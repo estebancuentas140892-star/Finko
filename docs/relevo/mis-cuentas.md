@@ -10,12 +10,13 @@ Vas a continuar el rediseño de Finko en este lienzo: https://claude.ai/artifact
 Lee completa la página "Contexto", en Sistema Finko, antes de cambiar algo: esas reglas y ese estilo mandan. Escríbeme en español sencillo.
 Si no puedes editar este lienzo, dímelo y detente.
 La imagen adjunta es la sección como está hoy, con datos inventados. Sirve para saber qué hay, no para copiar su aspecto ni sus cifras.
+No quites datos ni funciones que ya existen sin preguntarme. Si algo choca con lo ya dibujado o ves una forma más simple, dímelo antes de dibujar.
 
 QUÉ QUIERO
 Abrir Mis cuentas y ver en segundos cuánto dinero tengo y dónde está, y mover, corregir o revisar una cuenta sin buscar.
 
 REGLAS (súmalas a "Contexto")
-- El dinero propio y el prestado nunca se suman. Las tarjetas de crédito van aparte, con lo usado y lo disponible.
+- El dinero propio y el prestado nunca se suman. Las tarjetas de crédito van en su propio grupo, con el cupo que queda y cuánto debe.
 - Ninguna cuenta queda por debajo de cero.
 - Aquí se mueve, se corrige y se ve el historial. Crear algo nuevo es del +.
 
@@ -32,7 +33,7 @@ AL TOCAR UNA CUENTA
 Su saldo y cómo corregirlo, el 4x1000, la cuota de manejo y su día, la llave o el número con "Copiar", ver sus movimientos, archivarla o eliminarla. Se corrige tocando el dato.
 
 EL + DE ESTA SECCIÓN
-Pregunta "¿Qué quieres agregar?": una cuenta, un ingreso o una transferencia. Usa lo que ya está en Registrar y no lo repitas. Si falta, dibuja un ingreso que se repite y todavía no ha llegado: cuánto, cada cuánto y qué día.
+Pregunta "¿Qué quieres agregar?": una cuenta, un ingreso o una transferencia. Usa los formularios que ya están en Registrar y no los repitas. El ingreso que se repite y todavía no llega también está ahí, en "¿Ya te llegó?". Lleva su título, su ejemplo y solo las formas que sirven aquí.
 
 CASOS
 - Vacía: Finko ayuda a poner la primera cuenta, empezando por la que más usa.
@@ -46,10 +47,14 @@ CASOS
 LOS TRES NIVELES
 - Principiante: cuánto tiene, dónde está y cuándo le llega el siguiente ingreso. Las palabras del banco, explicadas en una línea.
 - Intermedio: todo lo de arriba.
-- Avanzado: qué parte del dinero está en cada cuenta y lo que se va en cuota de manejo y 4x1000.
+- Avanzado: qué parte del dinero está en cada cuenta, que antes salía en Inicio, y lo que se va en cuota de manejo y 4x1000.
 
-CÓMO REVISAR
-Claro y oscuro, en 320, 360, 393 y 430 px, y con la letra al 130 %. Prueba nombres largos y cifras grandes. Ninguna palabra se parte y ninguna cifra se corta. Usa a las mismas personas y datos del lienzo; lo que inventes, súmalo a "Contexto". El total debe dar igual en Inicio.
+CÓMO ENTREGARLO
+- Las mismas páginas de las demás secciones: Tócalo, Pantalla principal, Acciones paso a paso, Casos especiales, En oscuro, Tamaños (320, 360, 393 y 430 px, y letra al 130 %) y Textos largos y cortos.
+- En Casos especiales van también los montos ocultos y algo que no se pudo guardar.
+- Con las personas del lienzo y sus mismos datos, también Camilo, que casi no ha anotado nada. Lo que inventes, súmalo a "Contexto".
+- Las fichas llenan el renglón, sin huecos. Los textos van de corrido y solo bajan si no caben. Ninguna palabra se parte y ninguna cifra se corta.
+- El total debe dar igual en Inicio.
 
 AL TERMINAR
 Trabaja en la misma pantalla y borra lo que reemplaces. Actualiza el "Tócalo" y "Contexto" con lo dibujado, lo aprobado y lo que falta. Dime qué decidiste, qué quitaste y qué otras pantallas se afectan, sin cambiarlas. Detente ahí y espera mi visto bueno.
