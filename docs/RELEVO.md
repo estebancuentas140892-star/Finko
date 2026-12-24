@@ -50,11 +50,13 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### El estilo nuevo, en la app (ASP.2, ADR 301)
-- **Rama:** `claude/project-thread-lug3ai`, PR en borrador, cuenta de Esteban. Última subida: 2026-12-24, 1:45 p. m.
+- **Rama:** `claude/project-thread-lug3ai`, [PR 134](https://github.com/estebancuentas140892-star/Finko/pull/134) en borrador, cuenta de Esteban. Última subida: 2026-12-24, 1:30 p. m.
+- **En pausa desde el 2026-12-24, 1:27 p. m.:** Esteban pidió esperar a que Claude Design termine lo que está dibujando. Se retoma cuando él avise.
 - **Qué es:** programar el [estilo aprobado](relevo/estilo/README.md) en el teléfono, con lo que [cambia](relevo/tres-disenos.md) en Inicio y Día a día. Trae los documentos del PR 127.
-- **Ya funciona:** nada visible todavía.
-- **Siguiente paso:** letra, colores y formas en `styles/tokens.css`, `styles/themes.css` y `styles/aspecto.css`; después Inicio (`modules/ui/atencion-hoy.js`, `por-resolver.js`) y Día a día (`modules/dominio/gastos/dia.js`).
+- **Ya funciona:** nada visible todavía; no se ha tocado `modules/` ni `styles/`.
+- **Siguiente paso:** al retomar, leer otra vez los dos lienzos por si cambió algo. Después, letra, colores y formas en `styles/tokens.css`, `styles/themes.css` y `styles/aspecto.css`; después Inicio (`modules/ui/atencion-hoy.js`, `por-resolver.js`) y Día a día (`modules/dominio/gastos/dia.js`).
 - **No se une hasta que Esteban lo vea:** los dos estilos no se mezclan en la app publicada.
+- **Decisión que se espera:** si "Te faltan" cuenta el ingreso que llega antes del pago (BUG-041). Recomendado: sí.
 
 ---
 
