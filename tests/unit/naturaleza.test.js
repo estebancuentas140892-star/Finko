@@ -84,6 +84,12 @@ describe('las dos lentes (ADR 139 D2)', () => {
       .toEqual([false, true, true, true, true]);
   });
 
+  it('lo que pagó una meta o una reserva es consumo, y no sale del ingreso del mes (ADR 295 D1)', () => {
+    const usadas = [{ ...mercado, metaId: 'm1' }, { ...mercado, apartadoId: 'r1' }];
+    expect(usadas.map(esConsumo)).toEqual([true, true]);
+    expect(usadas.map(saleDelIngreso)).toEqual([false, false]);
+  });
+
   it('los filtros toleran algo que no es una lista', () => {
     expect(gastosDeConsumo(undefined)).toEqual([]);
     expect(gastosQueSalenDelIngreso(null)).toEqual([]);

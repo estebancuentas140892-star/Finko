@@ -18,7 +18,7 @@ import { calcularTotalInvertido }                       from '../inversiones/log
 import { calcularTotalPorCobrar, calcularPrestamosSinCuenta } from '../personales/logic.js';
 import { UVT, TOPES_RENTA_UVT, UMBRAL_ALERTA_RENTA }    from '../../core/constants.js';
 import { estimarIngresoAnual, FACTOR_ANUAL_INGRESO }    from '../../infra/financiero.js';
-import { gastosDeConsumo, esConsumo, saleDelIngreso }  from '../../infra/naturaleza.js';
+import { gastosDeConsumo, esConsumo, saleDelIngreso, saleDeLoAhorrado } from '../../infra/naturaleza.js';
 import { pagosPendientesDelMes }                        from '../../infra/estado-obligacion.js';
 import { gastosHormiga }                                from '../../infra/hormiga.js';
 
@@ -1641,7 +1641,9 @@ export function datosCategoria(gastos, categoria, tipo, anclaISO, hoyISO, nombre
  *   consumo (ADR 266 D1): para quien empieza, lo que salió es todo lo que
  *   dejó su bolsillo, también la cuota de una deuda y el pago de un fijo. La
  *   compra con tarjeta de crédito no sale todavía: sale cuando se paga la
- *   tarjeta, y se dice aparte (`conTarjeta`). Así entró - salió = te queda.
+ *   tarjeta, y se dice aparte (`conTarjeta`). Lo que pagó una meta o una
+ *   reserva tampoco, y también se dice (`conAhorros`, ADR 295 D1). Así
+ *   entró - salió = te queda.
  * - **En qué se fue** reparte lo mismo que suma Salió: las barras cuadran
  *   con la cifra de arriba.
  * - `anterior` es lo que salió el mes pasado a la misma altura, para decir
@@ -1676,9 +1678,11 @@ export function tuMesEnTresRespuestas(gastos, ingresosPuntuales, hoyISO, opcione
   const salen = todos.filter(x => saleDelIngreso(x) && (Number(x?.monto) || 0) > 0);
   const delMes = salen.filter(x => enMes(x));
   const salio = delMes.reduce((s, x) => s + (Number(x.monto) || 0), 0);
-  const conTarjeta = todos
-    .filter(x => !saleDelIngreso(x) && enMes(x))
+  const sumaDelMes = (cual) => todos
+    .filter(x => cual(x) && enMes(x))
     .reduce((s, x) => s + (Number(x.monto) || 0), 0);
+  const conTarjeta = sumaDelMes(x => x?.consumoTC === true);
+  const conAhorros = sumaDelMes(saleDeLoAhorrado);
   const previo = periodoAnteriorALaAltura(rango, hoyISO);
   const anterior = _sumaEntre(salen, previo.desde, previo.hasta);
 
@@ -1700,6 +1704,7 @@ export function tuMesEnTresRespuestas(gastos, ingresosPuntuales, hoyISO, opcione
     categorias: categoriasDelPeriodo(delMes),
     quedan: entro - salio,
     conTarjeta,
+    conAhorros,
     anterior,
     diaDelMes,
     ultimoDia,
@@ -1753,6 +1758,8 @@ export function consejosDelMes(d) {
     const alCierre = Math.round((d.salio / d.diaDelMes) * d.ultimoDia);
     if (alCierre > d.entro) lista.push({ tipo: 'ritmo', tono: 'atencion', monto: alCierre, monto2: d.entro });
   }
+  // Lo que pagó con lo guardado: no está en Salió, y se dice por qué.
+  if (d.conAhorros > 0) lista.push({ tipo: 'ahorros', tono: 'bien', monto: d.conAhorros });
   // 5. Va más rápido que el mes pasado a esta misma fecha (10 % de margen).
   if (d.anterior > 0 && d.salio > d.anterior * 1.1) {
     lista.push({ tipo: 'mas-que-antes', tono: 'ojo', monto: d.salio - d.anterior });

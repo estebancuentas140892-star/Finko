@@ -37,7 +37,7 @@ const _pagos = memoizar(pagosDeInicio, ['compromisos', 'gastos'],
 /**
  * Los gastos de este mes: cuántos, cuánto salió y en qué más se gastó. Un
  * recorrido. Con las dos lentes del ADR 139: al total no entra la compra con
- * tarjeta (sale con su pago) y a la categoría no entra el pago de una deuda,
+ * tarjeta (sale con su pago) ni lo que pagó una meta o una reserva, y a la categoría no entra el pago de una deuda,
  * como en Análisis.
  */
 export function gastosDelMes(gastos, prefijo) {

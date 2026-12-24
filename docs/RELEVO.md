@@ -46,11 +46,11 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### Errores pequeños de la revisión como tres personas
 
-- **Cuenta:** Esteban, desde el 2026-12-23. La revisión terminó: dejó BUG-040 a BUG-051 en [`BUGS.md`](BUGS.md), y Esteban eligió empezar por los pequeños.
-- **Va en:** programando BUG-040, 043, 045, 048, 049 y 050, y los textos que confunden.
-- **Fuera:** BUG-042 y el retiro del BUG-051 son del + (PR 115). BUG-041, 044, 046 y 047 esperan que Esteban los elija.
-- **Ojo:** al pedido de la tarjeta de crédito le falta el caso "compra después de haber pagado" (BUG-043 de raíz).
-- **Reservado:** ADR 295.
+- **Cuenta:** Esteban, desde el 2026-12-23, en el [PR 117](https://github.com/estebancuentas140892-star/Finko/pull/117).
+- **Va en:** terminado ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md), SW v1068). Falta que Esteban lo pruebe y lo una.
+- **Por decidir:** si se borra el código de "deudas sin actividad", que quedó sin uso (`compromisos/views/alertas.js`, `detectarDeudasDurmiendo()` y sus pruebas).
+- **Libres, sin dueño:** los errores de [`BUGS.md`](BUGS.md). El BUG-042 ("pagué la tarjeta de crédito" queda como compra) era del +, y el PR 115 entró sin él.
+- **Ojo:** el pedido de la tarjeta de crédito cubre comprar después del corte; al programarlo, cerrar también el BUG-052.
 
 ### Documentos fáciles de leer (ORD.2)
 
@@ -75,6 +75,7 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 - **2026-12-23, Finko se comporta como la entidad real.** La tarjeta de crédito es un medio de pago: la deuda aparece sola al usarla y baja al pagarla. No se agrega a mano desde Deudas.
 - **2026-12-23, de la revisión como tres personas, primero los errores pequeños.** Lo demás (contar hasta el próximo sueldo, Metas y Reservas como el Fondo) se decide después.
+- **2026-12-23, todo cambio se prueba en los tres niveles:** Principiante (se le guía con consejos), Intermedio (pagos en dólares y parecidos) y Avanzado (estadísticas, análisis, inversión).
 - **2026-12-23, antes de hacer un cambio pedido:** decir qué otra parte de la app toca y, si hay una idea mejor, proponerla. No se aplica tal cual sin pensarlo.
 
 ---

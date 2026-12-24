@@ -33,16 +33,6 @@ Numerar `BUG-001`, `BUG-002`... de forma consecutiva y sin reutilizar números a
 
 Vistos en la app con datos inventados y confirmados en el código el 2026-12-23 (revisión como tres personas). Falta que Esteban elija cuáles se hacen y en qué orden.
 
-### BUG-040 - Una reserva o una meta completa deja de contar en lo que tienes
-- Estado    : pendiente
-- Prioridad : alta
-- Problema  : Completar una reserva que no se repite la saca de Reservas; completar una meta la pasa a "Cumplidas". En las dos, Análisis baja "Lo que tienes" por ese monto, aunque el dinero ya salió de la cuenta. Al pagar lo que era, la cuenta baja otra vez.
-- Causa     : `calcularActivos()` suma solo las activas, y completa cuenta como inactiva. Es el riesgo 7 del [ADR 091](DECISIONS/091-un-hecho-financiero-se-informa-una-vez.md).
-- Archivo   : `modules/dominio/analisis/logic.js`, `modules/dominio/apartados/logic.js`, `modules/dominio/metas/logic.js`
-- Función   : `calcularActivos()`, `apartadosActivos()`, `metasActivas()`
-- Líneas    : 95-112, 138, 49
-- Secciones : Análisis, Reservas, Metas
-
 ### BUG-041 - "Te faltan" en Inicio no cuenta el ingreso que llega antes del pago
 - Estado    : pendiente
 - Prioridad : alta
@@ -63,16 +53,6 @@ Vistos en la app con datos inventados y confirmados en el código el 2026-12-23 
 - Líneas    : 625
 - Secciones : Anotar, Deudas
 
-### BUG-043 - Comprar con la tarjeta después de pagarla marca vencido el pago del mes
-- Estado    : pendiente
-- Prioridad : alta
-- Problema  : Cuota de $180.000 pagada con $250.000 el 16; el 22, una compra de $90.000 con la tarjeta. Inicio dice "El pago mínimo de la tarjeta venció el miércoles 16", $20.000.
-- Causa     : la compra sube `cuotaMensual` enseguida, y lo pagado este mes se compara contra la cuota nueva. El plan de deudas usa esa misma cuota para siempre y promete terminar antes.
-- Archivo   : `modules/dominio/gastos/index.js`, `modules/dominio/compromisos/logic/abonos.js`
-- Función   : `_ajustarCuotaMensual()`, `estadoPagoMes()`
-- Líneas    : 1075-1080, 230-242
-- Secciones : Inicio, Calendario, Deudas, Más
-
 ### BUG-044 - La salud de tu dinero cambia de extremo a extremo al empezar el mes
 - Estado    : pendiente
 - Prioridad : alta
@@ -82,16 +62,6 @@ Vistos en la app con datos inventados y confirmados en el código el 2026-12-23 
 - Función   : `calcularScoreSalud()`
 - Líneas    : 327-400
 - Secciones : Análisis
-
-### BUG-045 - "Ponte al día" guarda un pago vencido con la fecha de hoy
-- Estado    : pendiente
-- Prioridad : alta
-- Problema  : Un arriendo del 26 de diciembre, marcado como pagado el 4 de enero, queda en enero. El sueldo que faltaba queda como ajuste de saldo.
-- Causa     : `fecha: hoy()` al crear el pago; no pregunta por los ingresos esperados.
-- Archivo   : `modules/ui/regreso.js`
-- Función   : al guardar los pagos
-- Líneas    : 240-256
-- Secciones : Inicio, Análisis, Fijos
 
 ### BUG-046 - Invertir desde una cuenta no deja fila en Movimientos
 - Estado    : pendiente
@@ -113,36 +83,6 @@ Vistos en la app con datos inventados y confirmados en el código el 2026-12-23 
 - Líneas    : 591
 - Secciones : Inversión, Inicio, Calendario
 
-### BUG-048 - La compra con tarjeta resta dos veces en Movimientos y en Más
-- Estado    : pendiente
-- Prioridad : media
-- Problema  : El neto del mes resta la compra y también el pago de la tarjeta. El informe en PDF la cuenta una vez.
-- Causa     : las dos sumas toman la compra con tarjeta (`consumoTC`) como salida de dinero.
-- Archivo   : `modules/dominio/movimientos/logic.js`, `modules/ui/menu-mas.js`
-- Función   : `sumaDeMovimientos()`, `gastosDelMes()`
-- Líneas    : 765, 37
-- Secciones : Movimientos, Más
-
-### BUG-049 - "Qué bueno verte" queda tapada con un solo gasto anotado
-- Estado    : pendiente
-- Prioridad : alta
-- Problema  : Con un gasto y 12 días sin entrar, Inicio sigue en "Tu primer gasto". Con dos gastos la bienvenida sí sale.
-- Causa     : la regla de los primeros pasos (ADR 271) oculta todo lo demás de Inicio, también la tarjeta del ADR 268.
-- Archivo   : `styles/inicio.css`, `modules/ui/primeros-pasos.js`
-- Función   : `#sec-dash[data-llegada]`, `llegada()`
-- Líneas    : 455
-- Secciones : Inicio
-
-### BUG-050 - Escritorio dice "sin actividad" de deudas pagadas este mes
-- Estado    : pendiente
-- Prioridad : baja
-- Problema  : "2 deudas llevan tiempo sin actividad" al lado de "Pagado este mes".
-- Causa     : solo mira la fecha de creación de la deuda, nunca los pagos.
-- Archivo   : `modules/dominio/compromisos/logic/alertas.js`
-- Función   : `detectarDeudasDurmiendo()`
-- Líneas    : 154-190
-- Secciones : Por pagar (escritorio)
-
 ### BUG-051 - Retirar del cajero suma a otra cuenta, y Distribuir ignora la cuenta de un fijo
 - Estado    : pendiente
 - Prioridad : media
@@ -152,3 +92,13 @@ Vistos en la app con datos inventados y confirmados en el código el 2026-12-23 
 - Función   : `_completar()`, `deLaAnotacion()`
 - Líneas    : 89-91, 366-376
 - Secciones : Anotar, Mis cuentas, Fijos
+
+### BUG-052 - El plan de deudas cree que la cuota de la tarjeta sube para siempre
+- Estado    : pendiente
+- Prioridad : media
+- Problema  : una compra a cuotas sube la cuota de la tarjeta, y el plan promete terminar antes de lo real. Era la segunda parte del BUG-043; va con el diseño nuevo de la tarjeta.
+- Causa     : el plan toma `cuotaMensual` de hoy para todos los meses, sin ver cuándo termina cada compra.
+- Archivo   : `modules/dominio/compromisos/logic/estrategia.js`, `motor-deudas.js` y `deudas-plan.js`, en la misma carpeta
+- Función   : `simularPagoDeuda()` y las que le pasan `cuotaMensual`
+- Líneas    : 33, 81-101 y 53
+- Secciones : Deudas

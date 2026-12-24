@@ -1,6 +1,6 @@
 # Ficha de contexto: Análisis
 
-> Revisado: 2026-12-17 (NIV.1).
+> Revisado: 2026-12-23 (ADR 295).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md).
 
@@ -87,6 +87,7 @@
 - **Casos no ejercitados:** el score en bandas excelente, buena y crítica (se revisó ajustada); un criterio de renta en estado "supera"; el aviso de vigencia de la UVT; el panel con 10+ categorías; `proyectarPatrimonio` existe en `logic.js` y no aparece en el panel, y nadie averiguó si está desconectada a propósito.
 
 **Cambios realizados**:
+- 2026-12-23 ([ADR 295](../DECISIONS/295-errores-pequenos-de-la-revision.md) D1 y D7): "Lo que tienes" cuenta metas y reservas completas sin usar (`metasSinUsar()`, `apartadosActivos()`); la renta suma las compras con tarjeta.
 - 2026-12-03 (**CYA.2c**, ADR 211 D16, cierra el lienzo): Tu situación con la escala por tramos y "A 1 punto de Buena", los factores en la tarjeta (sale su hoja) y tienes y debes en la misma escala.
 - 2026-12-03 (**CYA.2b**, ADR 211 D15): el detalle de una categoría del lienzo: "En qué se va" con teja y barra, "Sin detalle" explicado, el promedio sin "los 1 meses" y los gastos más grandes con su día y su cuenta.
 - 2026-12-03 (**CYA.2a**, [ADR 211](../DECISIONS/211-calendario-y-analisis-en-el-telefono.md) D10 a D14): Tus gastos del lienzo "Calendario y Análisis": el periodo en una fila con su hoja, gráficas que se consultan, "Otras N" en su sitio, el primer mes y los vacíos. Escritorio no cambia.
