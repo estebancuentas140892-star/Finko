@@ -50,17 +50,20 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 ### El estilo nuevo, en la app (ASP.2, ADR 301)
-- **Rama:** `claude/project-thread-lug3ai`, [PR 134](https://github.com/estebancuentas140892-star/Finko/pull/134) en borrador, cuenta de Esteban. Última subida: 2026-12-24, 2:05 p. m.
-- **Qué es:** programar en el teléfono el [estilo aprobado](relevo/estilo/README.md): la base común (Sistema Finko) e Inicio, como quedaron dibujados en "Finko · Rediseño". Las demás ventanas esperan su dibujo: reciben la base, no una forma nueva. Trae los documentos del PR 127 y el cálculo del PR 135.
-- **Ya funciona:** la base en todo el teléfono, en claro y oscuro (letra Onest, colores en degradado, tarjetas con sombra, botones y barra flotante): `styles/tokens.css`, `themes.css` y `aspecto.css`.
-- **Siguiente paso:** Inicio, desde `modules/ui/por-resolver.js` y `modules/ui/atencion-hoy.js`: "Te faltan" a la portada y Calendario como último renglón de Por resolver.
-- **Sin probar:** las pruebas del navegador, los tres niveles y la velocidad.
+- **Rama:** `claude/project-thread-lug3ai`, [PR 134](https://github.com/estebancuentas140892-star/Finko/pull/134) en borrador, cuenta de Esteban. Última subida: 2026-12-24, 6:15 p. m.
+- **Qué es:** programar en el teléfono el [estilo aprobado](relevo/estilo/README.md): la base común (Sistema Finko) e Inicio, como quedaron dibujados en "Finko · Rediseño". Las demás ventanas esperan su dibujo: reciben la base, no una forma nueva.
+- **Ya funciona:** la base en todo el teléfono, en claro y oscuro, e Inicio completo en los tres niveles, con cada dato en su línea, también en los avisos de pagar y guardar. Pruebas rápidas en verde.
+- **Siguiente paso:** pasar y poner al día las pruebas del navegador (`pnpm run test:e2e`), medir la velocidad (`scripts/perf/fluidez.js`) y escribir el ADR 301.
 - **No se une hasta que Esteban lo vea:** los dos estilos no se mezclan en la app publicada.
 
-### BUG-041: "Te faltan" cuenta el ingreso que llega antes (ADR 302, cuenta de Esteban)
-- **Rama:** `claude/project-thread-8qjcbd`, [PR 135](https://github.com/estebancuentas140892-star/Finko/pull/135). Última subida: 2026-12-24, 1:58 p. m.
-- **Ya funciona:** terminado y probado en los tres niveles. SW v1078.
-- **Siguiente paso:** que Esteban decida si se publica. Al unirlo, el PR 134 lo trae a su rama.
+### Los prompts para Claude Design (cuenta de Esteban)
+- **Rama:** `claude/project-thread-s4jpk7`, cuenta de Esteban. El PR 131 se unió el 2026-12-24, 2:10 p. m.; lo que siga va en uno nuevo.
+- **Qué es:** los pedidos de todo lo que falta por dibujar, en orden (sección 3). Solo documentos: la app no cambia.
+- **Ya está:** los diez, las imágenes de la app de hoy en los tres niveles y el estilo aprobado, que venía del PR 127.
+- **En el lienzo:** Sistema Finko, "Contexto" e Inicio ya están en el estilo aprobado. Falta ordenarlo y seguir con las demás ventanas.
+- **Se espera:** que el usuario pegue el 1, con `hoy-1` a `hoy-7` y `hoy-12`, en el mismo chat donde trabaja con Claude Design.
+- **Siguiente paso:** cuando Claude Design termine la parte 1, revisar Inicio en la plantilla de cuatro filas contra la app. Cada ventana aprobada se programa en su propio frente.
+- **Las imágenes** no están en el repositorio: las tiene Esteban. Una por ventana, con datos inventados; al publicarla, se rehace la suya y se borra la anterior.
 
 ---
 
@@ -68,20 +71,28 @@ Un bloque por frente, para que dos cuentas puedan escribir a la vez sin chocar.
 
 **Lienzo:** ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp). La página "Contexto" es la copia de [DISENO](DISENO.md) que lee Claude Design. **Lo tiene:** la cuenta de Esteban, desde el 2026-12-23.
 
-**El estilo nuevo, aprobado el 2026-12-24:** nació en su propio lienzo, ["Finko · Tres diseños"](https://claude.ai/artifact/L6xhgqnbANG678imEM2R1S). Qué se aprobó: [`tres-disenos.md`](relevo/tres-disenos.md). Cómo se ve: [`estilo/`](relevo/estilo/README.md). Todo lo que se dibuje desde hoy lo usa.
+**El estilo aprobado el 2026-12-24** nació en ["Finko · Tres diseños"](https://claude.ai/artifact/L6xhgqnbANG678imEM2R1S), que queda de referencia. Qué se aprobó: [`tres-disenos.md`](relevo/tres-disenos.md). Cómo se ve: [`estilo/`](relevo/estilo/README.md). Todo se dibuja con él en "Finko · Rediseño". **Primero el 1,** que ordena el lienzo como la app ([DISENO](DISENO.md), sección 7).
 
 | Orden | Pedido | Estado | Texto |
 |---|---|---|---|
-| 1 | Tarjeta de crédito como medio de pago | por pegar, sin dibujar | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
-| 2 | Correcciones del lienzo | en espera de aprobar la 1 | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
-| 3 | Ahorro con el aspecto nuevo | sin pedir | se escribe al llegar |
-| 4 | Análisis, con las estadísticas de Avanzado | propuesta aprobada, sin pedir | [`estadisticas-avanzado.md`](relevo/estadisticas-avanzado.md) |
+| 1 | El lienzo ordenado como la app, con el estilo y las correcciones | entregado el 2026-12-24, por pegar | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
+| 2 | Tarjeta de crédito como medio de pago | por pegar, después del 1 | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
+| 3 | Ahorro (ventanas 8 a 11) | por pegar, después del 1 | [`ahorro.md`](relevo/ahorro.md) |
+| 4 | Mis cuentas (13) | por pegar, después del 2 | [`mis-cuentas.md`](relevo/mis-cuentas.md) |
+| 5 | Movimientos (14) | por pegar, después del 2 | [`movimientos.md`](relevo/movimientos.md) |
+| 6 | Me deben (15) | por pegar, después del 1 | [`me-deben.md`](relevo/me-deben.md) |
+| 7 | Calendario (16) | por pegar, después del 1 | [`calendario.md`](relevo/calendario.md) |
+| 8 | Análisis, con las estadísticas de Avanzado (17) | por pegar, después del 1 | [`analisis.md`](relevo/analisis.md) |
+| 9 | Ajustes (18) | por pegar, después del 1 | [`ajustes.md`](relevo/ajustes.md) |
+| 10 | Adjuntar la foto o el documento (MEJ.7) | por pegar, después del 4 | [`adjuntos.md`](relevo/adjuntos.md) |
 
 ---
 
 ## 4. Decidido en el chat hace poco
 
+- **2026-12-24, un solo lienzo, ordenado como la app.** Cada ventana lleva las mismas cuatro filas (hoy, claro, oscuro y tamaños), con los tres niveles. Nada de una fila interminable de diseños. Lo que cambia en una se corrige en las demás, y de cada pantalla queda una sola imagen vigente. Ya es regla en [DISENO](DISENO.md), sección 7.
 - **2026-12-24, tres lugares, tres oficios.** Inicio alerta, cada sección guarda su historial y ahí se paga, y el + llena un registro nuevo. Ya es regla en [DISENO](DISENO.md), sección 4, y [ADR 298](DECISIONS/298-el-mas-solo-registra.md). Vale para todo lo que se dibuje o programe desde hoy.
+- **2026-12-24, Claude Design dibuja y Claude Code programa.** Ya es regla en [METODO](METODO.md), sección 4.
 - **2026-12-23, Finko se comporta como la entidad real.** La tarjeta de crédito es un medio de pago: la deuda aparece sola al usarla y baja al pagarla. No se agrega a mano desde Deudas.
 - **2026-12-23, de la revisión como tres personas, primero los errores pequeños** ([ADR 295](DECISIONS/295-errores-pequenos-de-la-revision.md)). Lo demás (contar hasta el próximo sueldo, Metas y Reservas como el Fondo) se decide después.
 - **2026-12-23, antes de hacer un cambio pedido:** decir qué otra parte de la app toca y, si hay una idea mejor, proponerla. No se aplica tal cual sin pensarlo.

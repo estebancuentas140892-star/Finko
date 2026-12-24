@@ -42,9 +42,9 @@ Las nueve pantallas (los tres niveles, y antes y después de pagar) en 320, 360,
 
 ## 3. Lo que sigue
 
-1. **Llevarlo a "Finko · Rediseño",** con todas las pantallas que ya estaban dibujadas: [`correcciones-del-lienzo.md`](correcciones-del-lienzo.md). Ese pedido ya recoge dos cosas que salieron de esta revisión:
+1. **Llevarlo a "Finko · Rediseño",** ventana por ventana: [`correcciones-del-lienzo.md`](correcciones-del-lienzo.md). Sistema Finko e Inicio ya están allá.
    - "Lo de siempre", un toque para anotar lo que la persona repite, no se dibuja de nuevo: ya existe en el + de Día a día como "Lo que más anotas" (`loQueMasAnotas()`). Solo sube, antes de "¿Con qué pagaste?".
-   - Separar la claridad de Mis cuentas y Me deben: con daltonismo se parecen, y en Más salen juntas.
+   - Mis cuentas y Me deben se parecían con daltonismo. En el lienzo, Mis cuentas quedó más oscuro: fondo `#8FA9E6` a `#7996DB` en claro y `#15127A` a `#0A0756` en oscuro, con el ícono oscuro en `#627FE1`. Se aprueba con esa parte. En la app es `--fk-parte-tesoreria`.
 2. **Programarlo,** con su ADR. Cambia el [127](../DECISIONS/127-identidad-bosque-y-sol.md) (la letra), el [285](../DECISIONS/285-el-aspecto-del-telefono.md) (hojas, botones y barra), el [287](../DECISIONS/287-inicio-es-un-cartel.md) (Calendario, Novedades y "Te faltan"), el [286](../DECISIONS/286-finko-te-aconseja-en-inicio.md) (el texto del consejo) y el [276](../DECISIONS/276-dia-a-dia-por-piezas.md) (la barra y las semanas).
    - Medir con `pnpm perf:fluidez` antes y después. En el dibujo, Inicio costaba cerca de 10 % más que hoy en un celular lento simulado. Si pesa, lo primero que sale son las sombras.
    - Con el ojo cerrado, la barra de Mercado también se calla (276, D8).
