@@ -1,0 +1,11 @@
+#!/bin/sh
+#
+# commit-msg - Un avance a medias (FK_AVANCE=1) se llama "wip". Por ese nombre
+# lo reconoce scripts/necesita-e2e.js y pide la E2E antes del commit normal.
+#
+set -e
+
+if [ "$FK_AVANCE" = "1" ] && ! head -n 1 "$1" | grep -qE '^wip(\([^)]+\))?: '; then
+  echo "BLOQUEADO: un avance se escribe \"wip(area): que ya funciona\"."
+  exit 1
+fi

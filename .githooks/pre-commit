@@ -47,11 +47,21 @@ if [ -n "$GUION_HALLADOS" ]; then
   exit 1
 fi
 
+# Avance a medias (ver docs/METODO.md, seccion 8): sube a la rama lo que todavia
+# no tiene E2E, para que la otra cuenta lo pueda seguir. Nunca en main. No se
+# pierde la compuerta: el primer commit normal que siga la pide igual.
+RAMA=$(git symbolic-ref --short -q HEAD || true)
+
+if [ "$FK_AVANCE" = "1" ] && [ -n "$RAMA" ] && [ "$RAMA" != "main" ]; then
+  echo "Avance sin E2E en $RAMA. El PR sigue en borrador hasta probarlo."
+  exit 0
+fi
+
 SELLO=".e2e-sello.json"
 
 # Solo lo que esta en el index: da igual lo que quede sucio en el disco.
 if node scripts/necesita-e2e.js --cached >/dev/null 2>&1; then
-  exit 0   # exit 0 del detector = el diff no toca markup
+  exit 0   # exit 0 del detector = el diff no toca markup ni hay avance sin probar
 fi
 
 echo ""
