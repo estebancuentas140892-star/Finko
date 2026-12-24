@@ -26,7 +26,7 @@ const FORMULARIOS = [
   ['nuevo-gasto', {}, '#form-gasto'],
   ['nuevo-compromiso', {}, '#form-compromiso'],
   ['nuevo-gasto-fijo', {}, '#form-gasto-fijo'],
-  ['abrir-abono', { id: 'd1' }, '#form-abono'],
+  ['abrir-abono', { id: 'd1' }, '#modal-deuda'],
   ['nueva-meta', {}, '#form-meta'],
   ['nuevo-ingreso', {}, '#form-ingreso'],
   ['nuevo-ingreso-puntual', {}, '#form-ingreso-puntual'],
@@ -35,7 +35,8 @@ const FORMULARIOS = [
   ['nuevo-apartado', {}, '#form-apartado'],
   ['nuevo-personal', {}, '#form-personal'],
   ['inversion-nueva', {}, '#form-inversion'],
-  ['nuevo-presupuesto', {}, '#form-presupuesto'],
+  ['nuevo-presupuesto', {}, '#modal-mano'],
+  ['nuevo-presupuesto', { categoria: 'Restaurantes', sub: 'rest-domicilio' }, '#form-presupuesto'],
 ];
 
 test.describe('ADR 142 D2: en el teléfono, los controles son de Finko', () => {
@@ -72,12 +73,12 @@ test.describe('FORM.2h: Ajustes, la tasa alta y el banco (ADR 142 D2, D7, D9 y D
     await expect(form).toHaveAttribute('data-ajustes-montados', '');
     const fila = form.locator('.ajustes-lista .recibo__fila').first();
     await expect(fila).toContainText('Tu nombre');
-    // "Tu perfil" se abre en su sitio (ADR 112) y adentro es una lista.
-    await page.locator('[data-action="config-fila"][data-fila="perfil"]').click();
-    await fila.click();
+    // ADR 267: el lápiz de la tarjeta de arriba abre la mini-hoja.
+    await page.locator('.config-yo__editar').click();
     await form.locator('#config-nombre').fill('Ana de prueba');
     await form.locator('.mini-hoja:not([hidden]) .mini-hoja__pie [data-mini-cerrar]').click();
-    await expect(fila).toContainText('Ana de prueba');
+    await expect(page.locator('.config-yo__nombre')).toHaveText('Ana de prueba');
+    await expect(page.locator('.config-yo__inicial')).toHaveText('A');
     await expect.poll(async () => page.evaluate(() => JSON.parse(localStorage.getItem('fk_v1')).perfil?.nombre)).toBe('Ana de prueba');
   });
 
@@ -218,7 +219,7 @@ test.describe('Agregar cuenta por tipo y por entidad (GAS.8h, ADR 182 D8)', () =
     await expect(hoja.locator('[data-target-action="abrir-avance"]')).toHaveText('Sacar un avance');
     await hoja.locator('[data-action="tc-ver-deuda"]').click();
     await expect(page).toHaveURL(/#deudas$/);
-    await expect(page.locator('.deuda-inv__fila[data-id="t1"]')).toBeVisible();
+    await expect(page.locator('.deu-lista [data-id="t1"]')).toBeVisible();
   });
 
   test('"¿No está tu entidad?": se escribe y la cuenta lleva ese nombre', async ({ page }) => {

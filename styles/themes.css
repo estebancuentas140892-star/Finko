@@ -17,6 +17,15 @@ body.light-theme {
   /* Papel cálido (ADR 127 D1): misma luminancia que el gris anterior
      (#f6f7fa), así los -text de dominio siguen sobre 4,5:1. */
   --fk-bg-base:     #f8f7f3;
+  --fk-ini-papel:    #fffdf8;   /* la hoja, y el fondo del teléfono (ADR 285) */
+  --fk-ini-barra:    #ffffff;
+  --fk-ini-vencido:  #fbe8e6;
+  --fk-ini-semana:   #fcf1d0;
+  --fk-ini-contorno: #5e7f75;
+  --fk-ini-agenda:   #2f3e93;
+  --fk-pz-boton:     #184e40;
+  --fk-pz-boton-tinta: #ffffff;
+  --fk-pz-tinta:     #184e40;
   --fk-bg-surface:  #ffffff;
   --fk-bg-elevated: #f0eee8;
   --fk-bg-hover:    rgba(23, 32, 29, 0.04);
@@ -27,6 +36,88 @@ body.light-theme {
   --fk-papel-ranura: #c9c5bb;
   /* GAS.C: la hoja del comprobante de gasto es crema detrás del papel. */
   --fk-cmp-fondo:   #f6efe3;
+
+  /* ── PIEZAS (ADR 270 D7) ────────────────────────────────── */
+  --fk-pz-neutra:      #ffffff;
+  --fk-pz-borde:       #eae3d3;
+  --fk-pz-vencido:     #b4232f;
+  --fk-pz-aviso:       #fbebc0;
+  --fk-pz-bien:        #dcebe2;
+  --fk-pz-bien-icono:  #1b6a51;
+  --fk-pz-entra:       #cde6da;
+  --fk-pz-suave:       #efe7d6;
+  --fk-pz-limite:      #b97a08;
+  --fk-pz-limite-paso: #8a5200;
+  --fk-pz-aviso-rojo:  #b4232f;
+
+  /* ── UN COLOR PARA CADA PARTE (ADR 272) ─────────────────── */
+  --fk-parte-gast: #febe8d;
+  --fk-parte-gast-fuerte: #90461f;
+  --fk-dia-pieza: #ffdcc0;
+  --fk-dia-suave: #fbebdd;
+  --fk-dia-contorno: #c98a5c;
+  --fk-dia-raya: #eae3d3;
+  --fk-parte-fijos: #dcf4fd;
+  --fk-parte-fijos-fuerte: #1a7da9;
+  --fk-parte-deudas: #fccfdc;
+  --fk-parte-deudas-fuerte: #680835;
+  --fk-parte-presupuesto: #fdee86;
+  --fk-parte-presupuesto-fuerte: #837403;
+  --fk-parte-fondo: #c3fbce;
+  --fk-parte-fondo-fuerte: #1c7f4e;
+  --fk-parte-apartados: #c3c561;
+  --fk-parte-apartados-fuerte: #444600;
+  --fk-parte-metas: #c9a6dd;
+  --fk-parte-metas-fuerte: #441476;
+  --fk-parte-inversion: #79c8b4;
+  --fk-parte-inversion-fuerte: #005859;
+  --fk-parte-tesoreria: #97b6fd;
+  --fk-parte-tesoreria-fuerte: #0e34b9;
+  --fk-parte-movimientos: #c9b086;
+  --fk-parte-movimientos-fuerte: #4d2800;
+  --fk-parte-personales: #f8b4f8;
+  --fk-parte-personales-fuerte: #93207f;
+  --fk-parte-agenda: #dce0ff;
+  --fk-parte-agenda-fuerte: #665cd0;
+  --fk-parte-analisis: #b6c1d1;
+  --fk-parte-analisis-fuerte: #2a364b;
+  --fk-parte-config: #e4d8bb;
+  --fk-parte-config-fuerte: #64635e;
+  --fk-parte-sobre: #ffffff;
+
+  /* ── LA PORTADA DE CADA SECCIÓN (ADR 285) ───────────────── */
+  --fk-portada-inicio-1: #1d5c4b;
+  --fk-portada-inicio-2: #123f34;
+  --fk-portada-gast-1: #9a4a1d;
+  --fk-portada-gast-2: #66290b;
+  --fk-portada-fijos-1: #11678d;
+  --fk-portada-fijos-2: #0a4359;
+  --fk-portada-deudas-1: #7f1c4a;
+  --fk-portada-deudas-2: #560a31;
+  --fk-portada-presupuesto-1: #6b600a;
+  --fk-portada-presupuesto-2: #443c04;
+  --fk-portada-tesoreria-1: #2b4fa8;
+  --fk-portada-tesoreria-2: #132a66;
+  --fk-portada-fondo-1: #1d6e42;
+  --fk-portada-fondo-2: #0c3d22;
+  --fk-portada-apartados-1: #4f5c16;
+  --fk-portada-apartados-2: #2a330a;
+  --fk-portada-metas-1: #653396;
+  --fk-portada-metas-2: #361656;
+  --fk-portada-inversion-1: #0f6b66;
+  --fk-portada-inversion-2: #063b38;
+  --fk-portada-personales-1: #8c2a7c;
+  --fk-portada-personales-2: #4e1145;
+  --fk-portada-registrar-1: #ffda6b;
+  --fk-portada-registrar-2: #f3bc3a;
+  --fk-portada-registrar-tinta: #17201d;
+  --fk-portada-registrar-boton: rgba(255, 255, 255, 0.6);
+  --fk-portada-mas-1: #2f4640;
+  --fk-portada-mas-2: #1a2925;
+  --fk-lim-falta: #efe8c6;
+  --fk-lim-de-mas: #c98a00;
+  --fk-lim-pequenos: #ffdcc0;
+  --fk-deu-falta: #f3dce4;
 
   /* ── TEXTO ───────────────────────────────────────────────── */
   /* Contra base, surface y elevated: primario 15,5 / 16,7 / 14,4;

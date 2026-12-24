@@ -14,6 +14,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar } from './helpers/estado.js';
+import { hacer } from './helpers/registrar.js';
 import { SEMILLAS } from './helpers/semillas.js';
 
 test.use({ viewport: { width: 320, height: 568 } });
@@ -110,9 +111,7 @@ test.describe('Reflow a 320px (RWD.1, WCAG 1.4.10)', () => {
     await page.goto('/#dash');
     await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
 
-    // El ingreso puntual se abre desde la hoja "Registrar" del bottom nav.
-    await page.click('.nav-item--registrar');
-    await page.click('.registrar__tile[data-kind="ingreso"]');
+    await hacer(page, 'nuevo-ingreso-puntual');
     await page.waitForSelector('#modal-ingreso-puntual[data-open]', { timeout: 5_000 });
 
     const modal = page.locator('#modal-ingreso-puntual .modal');

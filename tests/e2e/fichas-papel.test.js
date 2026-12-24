@@ -14,6 +14,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
+import { abrirFichaDeLaDeuda } from './helpers/registrar.js';
 
 const CREADA = '2026-01-01T00:00:00.000Z';
 const CUENTA = { id: 'c1', nombre: 'Efectivo', banco: '', tipo: 'Efectivo', saldo: 95_000, activa: true, fechaCreacion: CREADA };
@@ -64,7 +65,7 @@ async function fichaDeLaDeuda(page) {
   }));
   await page.goto('/#deudas');
   await page.waitForSelector('#sec-compromisos.active', { timeout: 10_000 });
-  await abrir(page, 'compromiso-detalle', { id: 'd1' });
+  await abrirFichaDeLaDeuda(page, 'd1');
   const hoja = page.locator('#modal-detalle-fila[data-open]');
   await expect(hoja.locator('.ficha-papel')).toBeVisible();
   return hoja;
@@ -119,7 +120,7 @@ test.describe('GAS.20g - las fichas son el mismo papel (ADR 209 D13)', () => {
     // 2026-12-16: lo pagado y las cuotas que salen de la cuota y la tasa.
     await expect(papel.locator('.papel__cifra .papel-medidor__ley')).toHaveText('Llevas pagado $410.000 de $6.610.000 en 1 pago');
     await expect(papel.locator('[data-paso="Cuotas que faltan"] .papel__v-fila')).toHaveText('Unas 18 cuotas');
-    await expect(papel.locator('.papel__mas')).toHaveText(['Nota']);
+    await expect(papel.locator('.papel__mas')).toHaveText(['NotaAlgo que quieras recordar']);
     const acciones = hoja.locator('.ficha-papel__acciones .btn');
     await expect(acciones).toHaveText(['Abonar $410.000', 'Ver sus pagos']);
     expect(await fueraDeCaja(hoja)).toEqual([]);

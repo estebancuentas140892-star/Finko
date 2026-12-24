@@ -18,6 +18,8 @@
 
 export {
   cuentasActivas,
+  cuentasArchivadas,
+  unidosACuenta,
   calcularTotalCuentas,
   repartoBancosEfectivo,
   tarjetasCredito,
@@ -54,8 +56,10 @@ export {
   normalizarIngreso,
   calcularSalarioMinimo,
   montoSalarioMinimoPorPeriodo,
+  salarioMinimoAlDia,
   validarIngresoPuntual,
   normalizarIngresoPuntual,
+  puntualesDelMes,
 } from './logic/ingresos.js';
 
 export {

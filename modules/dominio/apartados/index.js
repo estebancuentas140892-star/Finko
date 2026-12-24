@@ -8,6 +8,7 @@
  * - Coordinar logic.js + view.js sin hacer cálculos ni generar HTML aquí.
  */
 
+import { ponerSabido } from '../../ui/formulario-sabido.js';
 import { validarGuardadoEn, cuentaDeGuardado } from '../../infra/guardado-en.js';
 import { S, EventBus } from '../../core/state.js';
 import { guardar, editar, eliminar, filasDeAporte, genId } from '../../infra/crud.js';
@@ -43,7 +44,7 @@ import {
 
 // ── HANDLERS: CREAR / ELIMINAR ───────────────────────────────────
 
-function _nuevoApartado() {
+function _nuevoApartado(el) {
   const overlay = document.getElementById('modal-apartado');
   if (!overlay) return;
 
@@ -53,6 +54,8 @@ function _nuevoApartado() {
   // Re-inyectar para actualizar la frecuencia pre-seleccionada según ingresos actuales.
   _inyectarFormApartado();
   _resetSugerenciaLive();
+  const { nombre, monto, fecha } = el?.dataset ?? {};
+  ponerSabido(overlay.querySelector('#form-apartado'), { nombre, montoObjetivo: monto, fechaObjetivo: fecha });
   abrirModal(overlay);
 }
 

@@ -2,7 +2,7 @@
  * shell-nav.test.js - navegación del shell (NAV2.1a, ADR 040).
  *
  * Cubre:
- * - markActiveNav(): marca .nav-item, .mas-tile Y .bloque-tabs__tab de la
+ * - markActiveNav(): marca .nav-item, .bloque-tabs__tab Y .bloque-tabs__tab de la
  *   sección activa (clase + aria-current), y resalta el botón "Más" cuando
  *   la sección vive detrás del menú (MAS_SECTIONS).
  * - El botón "Más" no cambia de identidad (ADR 069, hallazgo H5): siempre
@@ -23,16 +23,16 @@ describe('markActiveNav()', () => {
     document.body.innerHTML = `
       <a class="nav-item" data-section="gast"></a>
       <a class="nav-item" data-section="analisis"></a>
-      <button class="nav-item" data-modal="modal-mas"></button>
-      <a class="mas-tile" data-section="analisis"></a>
-      <a class="mas-tile" data-section="config"></a>
+      <button class="nav-item" data-section="mas"></button>
+      <a class="bloque-tabs__tab" data-section="analisis"></a>
+      <a class="bloque-tabs__tab" data-section="config"></a>
     `;
   });
 
-  it('marca el nav-item y el mas-tile de la sección activa con clase y aria-current', () => {
+  it('marca el nav-item y el bloque-tabs__tab de la sección activa con clase y aria-current', () => {
     markActiveNav('analisis');
     const navItem = document.querySelector('.nav-item[data-section="analisis"]');
-    const masTile = document.querySelector('.mas-tile[data-section="analisis"]');
+    const masTile = document.querySelector('.bloque-tabs__tab[data-section="analisis"]');
     expect(navItem.classList.contains('active')).toBe(true);
     expect(navItem.getAttribute('aria-current')).toBe('page');
     expect(masTile.classList.contains('active')).toBe(true);
@@ -43,8 +43,8 @@ describe('markActiveNav()', () => {
     markActiveNav('analisis');
     markActiveNav('gast');
     const navAnalisis = document.querySelector('.nav-item[data-section="analisis"]');
-    const tileAnalisis = document.querySelector('.mas-tile[data-section="analisis"]');
-    const tileConfig = document.querySelector('.mas-tile[data-section="config"]');
+    const tileAnalisis = document.querySelector('.bloque-tabs__tab[data-section="analisis"]');
+    const tileConfig = document.querySelector('.bloque-tabs__tab[data-section="config"]');
     expect(navAnalisis.classList.contains('active')).toBe(false);
     expect(navAnalisis.getAttribute('aria-current')).toBe('false');
     expect(tileAnalisis.classList.contains('active')).toBe(false);
@@ -53,7 +53,7 @@ describe('markActiveNav()', () => {
 
   it('resalta el botón "Más" cuando la sección activa vive detrás del menú', () => {
     markActiveNav('analisis');
-    const masBtn = document.querySelector('.nav-item[data-modal="modal-mas"]');
+    const masBtn = document.querySelector('.nav-item[data-section="mas"]');
     expect(masBtn.classList.contains('active')).toBe(true);
     expect(masBtn.getAttribute('aria-current')).toBe('page');
   });
@@ -61,7 +61,7 @@ describe('markActiveNav()', () => {
   it('apaga el botón "Más" cuando la sección activa está en la barra', () => {
     markActiveNav('analisis');
     markActiveNav('gast');
-    const masBtn = document.querySelector('.nav-item[data-modal="modal-mas"]');
+    const masBtn = document.querySelector('.nav-item[data-section="mas"]');
     expect(masBtn.classList.contains('active')).toBe(false);
     expect(masBtn.getAttribute('aria-current')).toBe('false');
   });
@@ -71,19 +71,18 @@ describe('el botón "Más" siempre se llama "Más" (ADR 069, hallazgo H5)', () =
   beforeEach(() => {
     document.body.innerHTML = `
       <a class="nav-item" data-section="gast"></a>
-      <button class="nav-item" data-modal="modal-mas" aria-label="Mas opciones">
+      <button class="nav-item" data-section="mas" aria-label="Mas opciones">
         <svg class="nav-item__icon icon"><use href="#i-mas"></use></svg>
         <span class="nav-item__label">Más</span>
       </button>
     `;
   });
 
-  const masBtn = () => document.querySelector('.nav-item[data-modal="modal-mas"]');
+  const masBtn = () => document.querySelector('.nav-item[data-section="mas"]');
 
   it('dentro de una sección del menú conserva nombre, ícono y nombre accesible', () => {
     markActiveNav('analisis');
     const btn = masBtn();
-    expect(btn.dataset.section).toBeUndefined();
     expect(btn.querySelector('.nav-item__label').textContent).toBe('Más');
     expect(btn.querySelector('use').getAttribute('href')).toBe('#i-mas');
     expect(btn.getAttribute('aria-label')).toBe('Mas opciones');
@@ -117,7 +116,7 @@ describe('el bloque Gastos y sus tres lentes (ADR 069)', () => {
       <a class="nav-item" href="#gast" data-section="gast">
         <span class="nav-item__label">Gastos</span>
       </a>
-      <button class="nav-item" data-modal="modal-mas"></button>
+      <button class="nav-item" data-section="mas"></button>
       <nav class="bloque-tabs">
         <a class="bloque-tabs__tab" href="#gast" data-section="gast"></a>
         <a class="bloque-tabs__tab" href="#compromisos" data-section="compromisos"></a>
@@ -163,7 +162,7 @@ describe('el sub-nivel del grupo Ahorro se despliega dentro del grupo (INT.1b)',
   beforeEach(() => {
     document.body.innerHTML = `
       <a class="nav-item" data-section="gast"></a>
-      <button class="nav-item" data-modal="modal-mas"></button>
+      <button class="nav-item" data-section="mas"></button>
       <a class="nav-item" href="#fondo" data-section="ahorro" aria-expanded="false" aria-controls="nav-subnav-ahorro"></a>
       <div class="nav-subnav" id="nav-subnav-ahorro" hidden>
         <a class="nav-item" data-section="fondo"></a>
@@ -212,7 +211,7 @@ describe('la pestaña Ahorro de la barra inferior se resalta en todo el grupo (A
   beforeEach(() => {
     document.body.innerHTML = `
       <a class="nav-item" data-section="gast"></a>
-      <button class="nav-item" data-modal="modal-mas"></button>
+      <button class="nav-item" data-section="mas"></button>
       <a class="nav-item nav-item--mobile-only" href="#fondo" data-section="ahorro"></a>
       <a class="nav-item nav-item--no-mobile" href="#fondo" data-section="ahorro"
          aria-expanded="false" aria-controls="nav-subnav-ahorro"></a>
@@ -310,7 +309,7 @@ describe('toggleTheme() sincroniza todos los toggles presentes', () => {
     document.body.classList.remove('light-theme');
     localStorage.removeItem('fk_theme');
     document.body.innerHTML = `
-      <button class="mas-sheet__theme" data-action="theme-toggle" aria-pressed="false">
+      <button class="section__tema" data-action="theme-toggle" aria-pressed="false">
         <svg class="icon"><use href="#i-moon"></use></svg>
       </button>
       <input type="checkbox" data-action="theme-toggle">
@@ -321,7 +320,7 @@ describe('toggleTheme() sincroniza todos los toggles presentes', () => {
     toggleTheme();
     expect(document.body.classList.contains('light-theme')).toBe(true);
 
-    const btn = document.querySelector('.mas-sheet__theme');
+    const btn = document.querySelector('.section__tema');
     expect(btn.querySelector('use').getAttribute('href')).toBe('#i-sun');
     expect(btn.getAttribute('aria-pressed')).toBe('true');
 
@@ -335,7 +334,7 @@ describe('toggleTheme() sincroniza todos los toggles presentes', () => {
     toggleTheme();
     expect(document.body.classList.contains('light-theme')).toBe(false);
 
-    const btn = document.querySelector('.mas-sheet__theme');
+    const btn = document.querySelector('.section__tema');
     expect(btn.querySelector('use').getAttribute('href')).toBe('#i-moon');
     expect(btn.getAttribute('aria-pressed')).toBe('false');
 
@@ -421,6 +420,18 @@ describe('jerarquía de primarios en la barra superior (DSK.10a)', () => {
     expect(top().textContent).toBe('Nueva cuenta');
   });
 
+  // MEJ.2a (ADR 227 D2): el aria-label del encabezado es del teléfono; con
+  // data-barra, la barra se nombra con lo que muestra.
+  it('con data-barra, su texto es también el nombre accesible de la barra', () => {
+    const btn = document.querySelector('#sec-gast .btn-primary');
+    btn.dataset.barra = 'Nueva cuenta';
+    btn.setAttribute('aria-label', 'Agregar una cuenta o un ingreso');
+    activar('sec-gast');
+    markActiveNav('gast');
+    expect(top().textContent).toBe('Nueva cuenta');
+    expect(top().hasAttribute('aria-label')).toBe(false);
+  });
+
   it('sin data-barra, copia el texto visible como siempre', () => {
     activar('sec-gast');
     markActiveNav('gast');
@@ -450,7 +461,7 @@ describe('la barra sigue al ancho: sin plegado y con el mapa entero (DSK.10b)', 
     localStorage.clear();
     document.body.innerHTML = `
       <a class="nav-item" data-section="gast"></a>
-      <button class="nav-item" data-modal="modal-mas"></button>
+      <button class="nav-item" data-section="mas"></button>
       <a class="nav-item" href="#ahorro" data-section="ahorro"
          aria-expanded="false" aria-controls="nav-subnav-ahorro"></a>
       <div class="nav-subnav" id="nav-subnav-ahorro" hidden>

@@ -17,8 +17,8 @@ import { htmlFacturaSello } from '../../../ui/factura.js';
 import { htmlCifraPapel, htmlFilaPapel, htmlRenglonPapel } from '../../../ui/papel.js';
 import { renderSelectorCuenta } from '../../../infra/cuenta-helper.js';
 import { SALDO_MASCARA_CUENTA } from '../../../infra/render.js';
-import { FRECUENCIAS, CATEGORIAS_INGRESO, CATEGORIA_INGRESO_ICONO } from '../../../core/constants.js';
-import { FRECUENCIAS_CON_DIA, calcularSalarioMinimo, montoSalarioMinimoPorPeriodo, detectarNudgeProximoIngreso, cuandoLlegaIngreso, lineaLlegaIngreso, cadaIngreso } from '../logic/ingresos.js';
+import { FRECUENCIAS, GRUPOS_INGRESO, CATEGORIA_INGRESO_ICONO } from '../../../core/constants.js';
+import { FRECUENCIAS_CON_DIA, calcularSalarioMinimo, montoSalarioMinimoPorPeriodo, detectarNudgeProximoIngreso, cuandoLlegaIngreso, lineaLlegaIngreso, cadaIngreso, puntualesDelMes } from '../logic/ingresos.js';
 import { nombreCortoCuenta } from '../logic/cuentas.js';
 import { montosOcultos } from '../../../infra/privacidad.js';
 
@@ -75,7 +75,11 @@ export function renderAltasIngreso() {
             aria-label="Registrar un ingreso de una vez">
       ${icon('plus')} De una vez
     </button>
-    <p class="ingresos-altas__nota">Fijo: tu salario o un arriendo que recibes. De una vez: una venta, un trabajo suelto o un regalo.</p>`;
+    <button class="btn btn-sm btn-secondary ingresos-altas__fuente" data-action="dictar-abrir" data-contexto="ingreso" data-a-mano="nuevo-ingreso"
+            aria-label="Contarle a Finko un ingreso con tu voz">
+      ${icon('micro')} Cuéntaselo a Finko
+    </button>
+    <p class="ingresos-altas__nota">Fijo: tu salario o un arriendo que recibes.<span class="ingresos-altas__suelto"> De una vez: una venta, un trabajo suelto o un regalo.</span></p>`;
 }
 
 /** Ingresos fijos que la lista muestra (los dados de baja no cuentan). */
@@ -116,6 +120,9 @@ function _renderEmptyStateIngresos() {
       <p class="ingresos-vacio__desc">Con tu ingreso, Finko te dice cuánto te queda en el mes y te ayuda a repartirlo.</p>
       <button type="button" class="btn btn-primary ingresos-vacio__fijo" data-action="nuevo-ingreso">
         ${icon('plus')} Agregar mi ingreso fijo
+      </button>
+      <button type="button" class="btn btn-secondary ingresos-vacio__voz" data-action="dictar-abrir" data-contexto="ingreso" data-a-mano="nuevo-ingreso">
+        ${icon('micro')} Cuéntaselo a Finko
       </button>
       <button type="button" class="btn btn-ghost ingresos-vacio__puntual" data-action="nuevo-ingreso-puntual">¿Te entró dinero una sola vez? Regístralo</button>
     </div>`;
@@ -305,9 +312,7 @@ export function renderFormIngreso(ingreso = null, { papel = false } = {}) {
     .map(fr => `<option value="${_esc(fr)}"${ingreso?.frecuencia === fr ? ' selected' : ''}>${_esc(fr)}</option>`)
     .join('');
 
-  const catOpts = CATEGORIAS_INGRESO
-    .map(c => `<option value="${_esc(c)}"${ingreso?.categoria === c ? ' selected' : ''}>${_esc(c)}</option>`)
-    .join('');
+  const catOpts = _opcionesCategoria(ingreso?.categoria);
 
   const esSalarioMin = ingreso?.categoria === 'Salario mínimo';
   const cuentaIngreso = _renderGrupoCuentaIngreso(ingreso);
@@ -385,15 +390,30 @@ const _FRECUENCIAS_PAPEL = ['Mensual', 'Quincenal', 'Semanal', 'Diario', 'Bimest
  * @param {object|null} ingreso
  * @returns {string}
  */
+/**
+ * Las opciones del selector de tipo en sus grupos (MEJ.2c, ADR 227 D4).
+ * @param {string|null} [elegida]
+ * @returns {string}
+ */
+function _opcionesCategoria(elegida = null) {
+  return GRUPOS_INGRESO.map(g => `
+          <optgroup label="${_esc(g.titulo)}">${g.categorias.map(c => `
+            <option value="${_esc(c)}"${elegida === c ? ' selected' : ''}>${_esc(c)}</option>`).join('')}
+          </optgroup>`).join('');
+}
+
 function _formIngresoPapel(ingreso) {
   const cat = ingreso?.categoria ?? '';
   const frec = ingreso?.frecuencia ?? '';
-  const tejas = CATEGORIAS_INGRESO.map(c => `
+  const teja = (c) => `
           <label class="teja-op ingreso-teja">
             <input type="radio" name="categoria" value="${_esc(c)}"${cat === c ? ' checked' : ''} />
             <span class="teja-op__teja" aria-hidden="true">${iconoCategoria(CATEGORIA_INGRESO_ICONO[c] ?? 'i-saldo')}</span>
             <span class="teja-op__t">${_esc(c)}</span>
-          </label>`).join('');
+          </label>`;
+  // MEJ.2c (ADR 227 D4): las tejas en sus tres grupos, cada uno con su frase.
+  const tejas = GRUPOS_INGRESO.map(g => `
+          <p class="ingreso-tejas__grupo" id="ingreso-grupo-${g.id}">${_esc(g.titulo)}<span class="ingreso-tejas__grupo-s">${_esc(g.sub)}</span></p>${g.categorias.map(teja).join('')}`).join('');
   const fichas = _FRECUENCIAS_PAPEL.map(fr => `
           <label class="chip-fecha">
             <input type="radio" name="frecuencia" class="chip-cat__radio" value="${_esc(fr)}" required${frec === fr ? ' checked' : ''} />
@@ -519,7 +539,8 @@ export function pintarPapelIngreso(form) {
 
 /**
  * Renderiza la lista de ingresos puntuales en `#lista-ingresos-puntuales`,
- * más recientes primero. No-op si el contenedor no existe.
+ * solo los del mes en curso (MES.1), más recientes primero. No-op si el
+ * contenedor no existe.
  *
  * MC.18d (ADR 035 D5): mismo enmascarado que `renderListaIngresos()`.
  */
@@ -527,22 +548,29 @@ export function renderListaIngresosPuntuales() {
   const el = document.getElementById('lista-ingresos-puntuales');
   if (!el) return;
 
-  const lista = [..._ingresosPuntuales()];
+  // MES.1 (ADR 235 D1): solo los del mes en curso. Al empezar el mes la
+  // lista arranca limpia; los anteriores viven en Movimientos.
+  const { delMes: lista, anteriores } = puntualesDelMes(_ingresosPuntuales());
   lista.sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
   const oculto = montosOcultos('tesoreria');
 
   // ADR 098 D7 (hallazgo N8): con 200 ingresos, Mis cuentas medía 29
   // pantallas en móvil. Ahí se ven los 5 más recientes (el resto lleva
   // `--extra` y lo oculta responsive.css) y una salida al historial, donde
-  // está el buscador. En escritorio la lista sigue completa.
+  // está el buscador. En escritorio la lista del mes sigue completa.
+  // Con meses anteriores, la salida se ve en los dos anchos (MES.1, ADR 235
+  // D1) y en móvil cubre también a los que pasan de 5: Movimientos los tiene.
   const visiblesMovil = 5;
-  const salida = lista.length > visiblesMovil
-    ? `<button type="button" class="btn btn-ghost lista-ingresos__ver-todos"
+  const salida = anteriores > 0
+    ? `<button type="button" class="btn btn-ghost lista-ingresos__anteriores"
+               data-action="ingresos-ver-historial">Ver meses anteriores en Movimientos</button>`
+    : lista.length > visiblesMovil
+      ? `<button type="button" class="btn btn-ghost lista-ingresos__ver-todos"
                data-action="ingresos-ver-historial">Ver los ${lista.length} en Movimientos</button>`
-    : '';
+      : '';
 
   el.innerHTML = lista.length === 0
-    ? _renderEmptyStateIngresosPuntuales()
+    ? _renderEmptyStateIngresosPuntuales() + salida
     : lista.map((i, n) => _renderIngresoPuntualItem(i, oculto, n >= visiblesMovil)).join('') + salida;
 }
 
@@ -622,9 +650,7 @@ export function renderFormIngresoPuntual() {
       </div>`;
   }
 
-  const catOpts = CATEGORIAS_INGRESO
-    .map(c => `<option value="${_esc(c)}">${_esc(c)}</option>`)
-    .join('');
+  const catOpts = _opcionesCategoria();
 
   return `
     <form id="form-ingreso-puntual" novalidate data-etapas-monto="¿Cuánto te llegó?">

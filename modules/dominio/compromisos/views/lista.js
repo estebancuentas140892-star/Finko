@@ -35,13 +35,16 @@ import {
 import {
   pagosPendientesDelMes, textoEstadoObligacion, resumenObligaciones, tituloObligaciones,
 } from '../../../infra/estado-obligacion.js';
-import { getEstrategiaUI, htmlEntradaPlanSalida } from './estrategia.js';
+import { getEstrategiaUI, htmlEntradaPlanSalida, htmlDeudaPrimero } from './estrategia.js';
 import { etiquetaCategoriaDeuda } from './formularios.js';
 import { prefijoMesBloque } from '../../../infra/mes-bloque.js';
 import { vigilarTejas } from '../../../ui/tejas.js';
-import { vencimientosSinPagarDelMes, ocurrenciasEnMes } from '../../../infra/vencimientos.js';
+import { vencimientosSinPagarDelMes, ocurrenciasEnMes, etapaDelFijo } from '../../../infra/vencimientos.js';
 import { CATEGORIA_DEUDA_ICONO, CATEGORIA_DEUDA_PERSONAL_ICONO, iconoDeCategoriaGasto } from '../../../core/constants.js';
 import { montosOcultos, ojoDePorPagar } from '../../../infra/privacidad.js';
+import { ve } from '../../../infra/nivel.js';
+import { htmlAbajoDeudas } from './deudas-telefono.js';
+import { htmlAbajoFijos } from './fijos.js';
 
 // Lookup unificado: producto (entidad) + relación (personal). Sin colisiones:
 // el único label compartido ('Otro'/'Otra') difiere y ambos usan c-otros.
@@ -305,6 +308,18 @@ export function renderListaCompromisos() {
   const el = document.getElementById('lista-compromisos');
   if (!el) return;
 
+  if (_enMovil() && filtroDeLente() === 'fijo') {
+    el.innerHTML = htmlAbajoFijos();
+    // El botón central abre "¿Qué pagaste?" y lo dice.
+    document.querySelector('#sec-compromisos [data-action="comp-elegir-tipo-nuevo"]')?.setAttribute('aria-label', 'Anotar un pago fijo');
+    return;
+  }
+  if (_enMovil() && filtroDeLente() === 'deuda') {
+    el.innerHTML = htmlAbajoDeudas();
+    document.querySelector('#sec-compromisos [data-action="comp-elegir-tipo-nuevo"]')?.setAttribute('aria-label', 'Agregar una deuda');
+    return;
+  }
+
   const activos    = compromisosActivos(S.compromisos);
   const fijosTodos = activos.filter(c => c.tipo === 'fijo');
   const deudasTodas = activos.filter(c => esDeuda(c.tipo));
@@ -356,31 +371,9 @@ export function renderListaCompromisos() {
   vigilarTejas(el);
 
   // ADR 137 D1: el "Agregar" del encabezado dice qué abre con el chip activo.
-  // DEU.1a (ADR 207 D1): en la pestaña Deudas del teléfono, el de la puerta
-  // que se ve; el botón central lo hereda (ADR 148 D4).
   const agregar = document.querySelector('#sec-compromisos [data-action="comp-elegir-tipo-nuevo"]');
-  const tipoPuerta = filtro === 'deuda' ? tipoDeLaPuertaVisible() : null;
   agregar?.setAttribute('aria-label', filtro === 'fijo' ? 'Agregar un gasto fijo'
-    : tipoPuerta ? _PUERTAS_DEUDAS.find(p => p.tipo === tipoPuerta).agregar
-      : filtro === 'deuda' ? 'Agregar una deuda' : 'Agregar un gasto fijo o una deuda');
-}
-
-/**
- * DEU.1a (ADR 207 D1): el tipo de deuda de la puerta que se ve en la pestaña
- * Deudas del teléfono. Null fuera de ella o sin deudas: ahí no hay pista y
- * el formulario pregunta "¿Con quién es?".
- *
- * @returns {'deuda-entidad'|'deuda-personal'|null}
- */
-export function tipoDeLaPuertaVisible() {
-  if (filtroDeLente() !== 'deuda' || !_enMovil()) return null;
-  const deudas = compromisosActivos(S.compromisos).filter(c => esDeuda(c.tipo));
-  if (deudas.length === 0) return null;
-  const grupo = grupoDeudasVisible(
-    deudas.filter(c => c.tipo === 'deuda-entidad').length,
-    deudas.filter(c => c.tipo === 'deuda-personal').length,
-  );
-  return _PUERTAS_DEUDAS.find(p => p.grupo === grupo)?.tipo ?? null;
+    : filtro === 'deuda' ? 'Agregar una deuda' : 'Agregar un gasto fijo o una deuda');
 }
 
 /**
@@ -484,8 +477,12 @@ function _renderFijoItem(compromiso, oculto, prefijoMes, atrasos) {
   const monto = Number(compromiso.monto) || 0;
   const montoTxt = oculto ? SALDO_MASCARA_CUENTA : f(monto);
 
-  const pagado = estadoPagoMes(S.gastos ?? [], compromiso, prefijoMes) === 'completo';
-  const { clase: chipClase, label: diasLabel } = _chipVencimiento(compromiso, prefijoMes, atrasos);
+  // ETP.1 (ADR 236 D2): en pausa o terminado, el chip lo dice y no se marca.
+  const enPausa = !Number.isInteger(atrasos.get(compromiso.id)) && etapaDelFijo(compromiso, hoy()).estado !== 'activo';
+  const pagado = enPausa || estadoPagoMes(S.gastos ?? [], compromiso, prefijoMes) === 'completo';
+  const { clase: chipClase, label: diasLabel } = enPausa
+    ? { clase: 'chip', label: _esc(textoEtapaFijo(compromiso)) }
+    : _chipVencimiento(compromiso, prefijoMes, atrasos);
 
   const catChipLabel = compromiso.categoria ? _esc(compromiso.categoria) : 'Gasto fijo';
   const catChipIcono = iconoCat
@@ -838,6 +835,10 @@ function _renderPorUrgencia(items, oculto, atrasos, prefijoMes) {
   const saldadas = g.saldadas.map(c =>
     fila(c, _subtituloSaldada(fechaUltimoAbono(S.gastos ?? [], c.id)), 'ok', 0, false));
 
+  // ETP.1 (ADR 236 D2): los fijos en pausa o terminados, al final y sin círculo.
+  const pausados = _grupoPorPagar('pausa', 'En pausa', g.pausados.map(c =>
+    _renderFila(c, { estado: textoEtapaFijo(c), tono: '', monto: 0, accion: false, oculto, prefijoMes, sinTipo: lente === 'fijo', pausa: true })));
+
   // GAS.7d (ADR 179 D4): en la pestaña Fijos los grupos van por semana y
   // sin la línea de orden; la fila no repite "gasto fijo". GAS.9b (ADR 183
   // D2): solo fijos, sin las cuotas que GAS.8d sumaba.
@@ -866,6 +867,7 @@ function _renderPorUrgencia(items, oculto, atrasos, prefijoMes) {
       _grupoPorPagar('adelante', 'Después', g.adelante.map(c => filaFijo(c, _cuandoVence(_diasAlProximo(c), false), ''))),
       _grupoPorPagar('pagado', esActual ? 'Pagado este mes' : `Pagado en ${mesNombre}`,
         g.pagado.map(c => filaFijo(c, _estadoPagado(c, prefijoMes), 'ok', calcularAbonosDelMes(S.gastos ?? [], c.id, prefijoMes), false))),
+      pausados,
     ].join('');
   }
 
@@ -891,7 +893,21 @@ function _renderPorUrgencia(items, oculto, atrasos, prefijoMes) {
     _grupoPorPagar('adelante', 'Más adelante', adelante, { orden: 'El más cercano primero' }),
     _grupoPorPagar('pagado', esActual ? 'Pagado este mes' : `Pagado en ${mes}`, pagado),
     _grupoPorPagar('saldadas', 'Saldadas', saldadas),
+    pausados,
   ].join('');
+}
+
+/**
+ * La etapa de un fijo en una frase (ETP.1, ADR 236 D2): la dicen la ficha y
+ * la fila de "En pausa". '' si está activo y sin último pago.
+ * @param {import('../../../core/state.js').Compromiso} c
+ * @returns {string}
+ */
+export function textoEtapaFijo(c) {
+  const e = etapaDelFijo(c, hoy());
+  if (e.estado === 'terminado') return `Terminó el ${fechaLegible(e.fin)}`;
+  if (e.estado === 'pausado') return e.hasta ? `En pausa hasta el ${fechaLegible(e.hasta)}` : 'En pausa hasta que lo reanudes';
+  return e.fin ? `Su último pago es el ${fechaLegible(e.fin)}` : '';
 }
 
 /** "noviembre" a partir de 'YYYY-MM'. */
@@ -915,10 +931,14 @@ function _agruparPorUrgencia(items, atrasos, prefijoMes) {
   const restanMes = new Date(ahora.getFullYear(), ahora.getMonth() + 1, 0).getDate() - ahora.getDate();
   const montosVencidos = esActual ? _montosVencidos(prefijoMes) : new Map();
 
-  const g = { vencidos: [], mes: [], adelante: [], pagado: [], saldadas: [] };
+  const g = { vencidos: [], mes: [], adelante: [], pagado: [], saldadas: [], pausados: [] };
   for (const c of items) {
     if (esDeuda(c.tipo) && (Number(c.saldoTotal) || 0) <= 0) g.saldadas.push(c);
     else if (estadoPagoMes(S.gastos ?? [], c, prefijoMes) === 'completo') g.pagado.push(c);
+    // ETP.1 (ADR 236 D2): en el mes en curso, un fijo en pausa o terminado
+    // sin nada vencido va aparte: no falta, pero se ve para reactivarlo.
+    else if (esActual && c.tipo === 'fijo' && !Number.isInteger(atrasos.get(c.id))
+      && etapaDelFijo(c, hoy()).estado !== 'activo') g.pausados.push(c);
     else if (!esActual) {
       // GAS.12a (ADR 187 D1): en otro mes, un fijo sin vencimiento sin pago
       // ese mes (creado después, o un anual fuera de su mes) no quedó sin pagar.
@@ -1102,7 +1122,7 @@ export function tejaCompromiso(c) {
  * pagó). Tocar la fila abre su hoja (`compromiso-detalle`), que se arma con
  * los datos del compromiso y trae editar y eliminar.
  */
-function _renderFila(c, { estado, tono, monto, accion, oculto, prefijoMes, sinTipo = false }) {
+function _renderFila(c, { estado, tono, monto, accion, oculto, prefijoMes, sinTipo = false, pausa = false }) {
   const desc = _esc(c.descripcion);
   const id = _esc(c.id);
   const m = (n) => (oculto ? SALDO_MASCARA_CUENTA : f(n));
@@ -1122,7 +1142,13 @@ function _renderFila(c, { estado, tono, monto, accion, oculto, prefijoMes, sinTi
   const claseMarca = `porpagar-marca${tono ? ` porpagar-marca--${tono}` : ''}`;
   // GAS.13e (ADR 188 D5): lo vencido lleva la pastilla "Pagar", no un círculo.
   const vencido = accion && tono === 'danger';
-  const marcaHtml = vencido
+  // PAU.1 (ADR 252 D4): en "En pausa", lo pausado se reanuda desde la fila.
+  const marcaHtml = pausa
+    ? (etapaDelFijo(c, hoy()).estado === 'pausado'
+      ? `<button type="button" class="porpagar-pagar porpagar-pagar--reanudar" data-dom="compromisos" data-action="fijo-reactivar"
+               data-id="${id}" aria-label="Reanudar ${desc}">Reanudar</button>`
+      : '')
+    : vencido
     ? `<button type="button" class="porpagar-pagar" data-action="${esFijo ? 'agenda-marcar-pagado-fijo' : 'abrir-abono'}"
                data-id="${id}"${esFijo ? ` data-mes="${_esc(prefijoMes)}"` : ''}
                aria-label="Pagar ${desc}">Pagar</button>`
@@ -1136,7 +1162,7 @@ function _renderFila(c, { estado, tono, monto, accion, oculto, prefijoMes, sinTi
                  data-id="${id}" aria-label="Abonar a ${desc}">${icon('check')}</button>`;
 
   return `
-    <article class="deuda-card deuda-card--fila list-item--detalle${accion ? '' : ' deuda-card--hecha'}" data-id="${id}">
+    <article class="deuda-card deuda-card--fila list-item--detalle${accion ? '' : ' deuda-card--hecha'}${pausa ? ' deuda-card--pausa' : ''}" data-id="${id}">
       <button type="button" class="list-item__detalle" data-action="compromiso-detalle"
               data-id="${id}" data-mes="${_esc(prefijoMes)}" data-monto="${monto}"
               aria-label="Ver el detalle de ${desc}"></button>
@@ -1236,7 +1262,7 @@ function _proximaCuota(dias) {
  *
  * @returns {{ pct: number, texto: string, neutra: boolean } | null}
  */
-function _barraDeuda(c) {
+function _barraDeuda(c, m = f) {
   const saldo = Math.max(0, Number(c.saldoTotal) || 0);
   if (saldo <= 0) return null;
   const cupo = Number(c.cupoTotal) || 0;
@@ -1246,7 +1272,8 @@ function _barraDeuda(c) {
   }
   const { total, pct } = avanceDeDeuda(c, S.gastos);
   if (total <= 0 || total - saldo <= 0) return null;
-  return { pct, texto: `${pct} % pagado`, neutra: false };
+  // ADR 230 D13: Principiante lo lee en pesos.
+  return { pct, texto: ve('porcentajes') ? `${pct} % pagado` : `${m(total - saldo)} pagado`, neutra: false };
 }
 
 /**
@@ -1278,7 +1305,7 @@ function _renderFilaInventario(c, { oculto, atraso }) {
   const m = (n) => (oculto ? SALDO_MASCARA_CUENTA : f(n));
   const saldo = Math.max(0, Number(c.saldoTotal) || 0);
   const saldada = saldo <= 0;
-  const barra = _barraDeuda(c);
+  const barra = _barraDeuda(c, m);
   // GAS.15c (ADR 191 D8): con una entidad, la barra va siempre con la cuota
   // ("Cuota $400.000") o el cupo ("Cupo $3.000.000") a su lado; con una
   // persona, como el lienzo, sin barra.
@@ -1405,7 +1432,7 @@ function _renderInventarioDeudas(deudas, oculto, atrasos) {
   // GAS.15c (ADR 191 D8): "Finko revisó tus N deudas" va bajo la tarjeta, en
   // las dos pestañas, como el lienzo.
   return `
-    ${htmlEntradaPlanSalida({ sugerencia: true })}
+    ${htmlEntradaPlanSalida({ sugerencia: true })}${htmlDeudaPrimero()}
     <div class="deudas-puertas" role="group" aria-label="Tipo de deuda">${puertas}</div>
     ${listaHtml}
     <button type="button" class="deudas-agregar" data-action="comp-elegir-tipo-nuevo-ir" data-tipo="${puerta.tipo}">
@@ -1419,7 +1446,7 @@ const _CAMINOS_DEUDAS = [
   // GAS.9d (ADR 183 D4): la tarjeta de crédito se agrega en Mis cuentas.
   // GAS.15b (ADR 191): los textos del lienzo (página 7).
   { tipo: 'deuda-entidad', icono: 'c-edificio', titulo: 'Con un banco o entidad', ejemplo: 'Créditos, libranzas, compras a cuotas' },
-  { tipo: 'deuda-personal', icono: 'i-personales', titulo: 'Con una persona', ejemplo: 'Familia, amigos, natillera, fiado' },
+  { tipo: 'deuda-personal', icono: 'i-personales', titulo: 'Con una persona', ejemplo: 'Familia, amigos, tu jefe, fiado' },
 ];
 
 /**

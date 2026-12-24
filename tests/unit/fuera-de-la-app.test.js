@@ -171,19 +171,20 @@ function cargarSW({ ventanas = [], cache = {} } = {}) {
       claim: async () => {},
     },
   };
+  const guardar = vi.fn();
   const caches = {
     match: vi.fn(async (req, opts) => {
       const u = new URL(typeof req === 'string' ? req : req.url, 'https://finko.test/');
       const clave = opts?.ignoreSearch ? u.pathname : `${u.pathname}${u.search}`;
       return cache[clave] ?? null;
     }),
-    open: vi.fn(async () => ({ put: vi.fn() })),
+    open: async () => ({ put: guardar, match: async () => undefined }),
     keys: async () => [],
   };
   const red = vi.fn(async () => ({ status: 200, type: 'basic', clone: () => ({}) }));
   const codigo = readFileSync(join(RAIZ, 'service-worker.js'), 'utf-8');
-  new Function('self', 'caches', 'fetch', codigo)(self, caches, red);
-  return { listeners, abiertas, caches, red };
+  new Function('self', 'caches', 'fetch', 'importScripts', codigo)(self, caches, red, () => {});
+  return { listeners, abiertas, caches, guardar, red };
 }
 
 /** Un evento de notificación con lo que el SW lee. */
@@ -281,7 +282,7 @@ describe('D4: los accesos directos', () => {
 
   it('el SW sirve el shell de / a una dirección con ?accion= y no guarda otra copia', async () => {
     const shell = { cuerpo: 'shell' };
-    const { listeners, caches, red } = cargarSW({ cache: { '/': shell } });
+    const { listeners, guardar, red } = cargarSW({ cache: { '/': shell } });
     let respuesta;
     listeners.fetch({
       request: { method: 'GET', mode: 'navigate', url: 'https://finko.test/?accion=nuevo-gasto' },
@@ -289,6 +290,6 @@ describe('D4: los accesos directos', () => {
     });
     expect(await respuesta).toBe(shell);
     expect(red).not.toHaveBeenCalled();
-    expect(caches.open).not.toHaveBeenCalled();
+    expect(guardar).not.toHaveBeenCalled();
   });
 });

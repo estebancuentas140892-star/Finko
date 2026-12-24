@@ -452,7 +452,7 @@ describe('MODALIDADES_AHORRO', () => {
     const paras = MODALIDADES_AHORRO.map(m => m.para);
     expect(paras).toEqual([
       'Para cuando algo se dañe o te quedes sin ingresos',
-      'Para pagos que ya sabes que llegan',
+      'Para lo que no tienes presente y suma mucho',
       'Para algo que quieres comprar o hacer',
       'Dinero que pusiste a crecer',
     ]);

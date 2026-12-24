@@ -7,16 +7,19 @@
  * - No usa EventBus (las mutaciones se manejan directamente aquí).
  */
 
-import { descargarCSV } from '../../infra/csv.js';
+import { descargarCSV, entregarArchivo } from '../../infra/csv.js';
+import { vencimientosParaCalendario, generarICS, nombreArchivoICS, HORA_AVISO } from '../../infra/calendario-ics.js';
+import { montosOcultos } from '../../infra/privacidad.js';
+import { esIOS } from '../../ui/install-prompt.js';
 import { S, EventBus } from '../../core/state.js';
 import { save, restaurarBlob, borrarTodo } from '../../core/storage.js';
+import { borrarBaseAdjuntos } from '../../infra/adjuntos.js';
 import { registrarAccion } from '../../ui/actions.js';
 import { renderSmart, renderAll } from '../../infra/render.js';
 import { announce } from '../../infra/a11y.js';
 import { hoy, esc } from '../../infra/utils.js';
-import { icon } from '../../infra/icons.js';
+import { APP_VERSION } from '../../core/constants.js';
 import { mdToHtml } from '../../infra/markdown.js';
-import { SITUACIONES_LABORALES } from '../../core/constants.js';
 import { confirmar } from '../../ui/confirm.js';
 import { pedirPermiso } from '../../infra/notificaciones.js';
 import { LABEL_SECCION_AVISO } from '../../infra/avisos.js';
@@ -28,17 +31,20 @@ import {
 } from '../../infra/cripto-respaldo.js';
 import { pedirContrasenaRespaldo } from '../../ui/contrasena-respaldo.js';
 import { abrirModal } from '../../ui/modales.js';
-import { toggleTheme } from '../../ui/shell.js';
-import { renderPanelConfig, renderModalFiscal, desdeMiles, textoUltimoRespaldo, alternarFila } from './view.js';
-import { gastosACSV } from '../export/logic.js';
+import { renderPanelConfig, renderModalFiscal, desdeMiles, textoUltimoRespaldo, lineaCopia, alternarFila, htmlResumenBorrado, htmlValoresAlDia } from './view.js';
 import { documentoLegalPorId, cargarDocumentoLegal, VERSION_LEGAL } from './legal.js';
-import { validarPin, crearBloqueo, verificarPin, limpiarFallos } from './bloqueo.js';
+import { validarPin, crearBloqueo, verificarPin, limpiarFallos, candadoActivo } from './bloqueo.js';
 import { confirmarPin } from '../../ui/bloqueo-acceso.js';
 import { mostrarErroresForm } from '../../infra/form-errors.js';
 import { mostrarToast } from '../../ui/toast.js';
 import { hayNinos } from '../../infra/perfiles.js';
+import { elegirNivel, datosNivel } from '../../infra/nivel.js';
+import { gastosACSV } from '../export/logic.js';
 import { initFamilia } from './familia.js';
+import { initCategorias } from './categorias.js';
 import { initNube } from './nube.js';
+import { leerSesion } from '../../infra/nube.js';
+import { resumenParaBorrar, PALABRA_BORRAR_TODO } from './borrado.js';
 
 // ── CONFIRMACIÓN VISIBLE DE GUARDADO (R14/R15) ───────────────────
 //
@@ -69,48 +75,177 @@ function _confirmarGuardado(id) {
 // ── HANDLERS DE ACCIÓN ───────────────────────────────────────────
 
 async function _exportarDatos() {
-  const ok = await confirmarPin();
-  if (!ok) return;
+  await _descargarRespaldo();
+}
+
+/**
+ * Descarga el respaldo completo (`finko-backup-<fecha>.json`, o el cifrado si
+ * la persona lo activó, CFG.4c) y sella `ultimoRespaldoISO`.
+ *
+ * Etapa 1 ([ADR 226](../../../docs/DECISIONS/226-proteger-y-arrancar-bien.md) D1):
+ * "Borrar todos mis datos" lo llama antes de borrar, con el PIN ya pedido.
+ *
+ * @param {{ pedirPin?: boolean }} [opciones] `pedirPin: false` cuando quien
+ *   llama ya confirmó el PIN.
+ * @returns {Promise<boolean>} true si el archivo salió.
+ */
+async function _descargarRespaldo(opciones) {
+  return (await _crearRespaldo(opciones)).como === 'lista';
+}
+
+/**
+ * "Guardar una copia" del teléfono (ADR 274): la contraseña ya viene de su
+ * hoja. En iPhone el archivo sale por "Compartir", que es donde se elige el
+ * lugar; en los demás se descarga.
+ *
+ * @param {string|null} contrasena
+ */
+export const guardarCopia = (contrasena) => _crearRespaldo({ compartir: esIOS(), contrasena });
+
+/**
+ * Crea el archivo y lo entrega.
+ *
+ * @param {{ pedirPin?: boolean, compartir?: boolean, contrasena?: string|null }} [opciones]
+ *   Sin `contrasena`, se pide si la persona activó el cifrado (CFG.4c).
+ * @returns {Promise<{ como: 'lista'|'cancelada'|'fallo', json?: string, nombre?: string }>}
+ */
+async function _crearRespaldo({ pedirPin = true, compartir = false, contrasena } = {}) {
+  if (pedirPin && !(await confirmarPin())) return { como: 'cancelada' };
 
   // Cifrado opcional (CFG.4c, ADR 043 D2.3). El PIN de arriba autoriza la
   // acción dentro de la app; esta contraseña abre el archivo. Son secretos
   // distintos y se piden por separado, en ese orden.
-  const cifrar = S.config?.respaldoCifrado === true && cifradoDisponible();
-  let contrasena = null;
-  if (cifrar) {
-    contrasena = await pedirContrasenaRespaldo({ modo: 'crear' });
-    if (contrasena === null) return; // canceló: no se exporta nada.
+  let clave = contrasena ?? null;
+  if (contrasena === undefined && S.config?.respaldoCifrado === true && cifradoDisponible()) {
+    clave = await pedirContrasenaRespaldo({ modo: 'crear' });
+    if (clave === null) return { como: 'cancelada' }; // no se exporta nada.
   }
 
   try {
-    const plano = JSON.stringify(S, null, 2);
-    const json  = contrasena === null ? plano : await cifrarRespaldo(plano, contrasena);
-    const blob  = new Blob([json], { type: 'application/json' });
-    const url   = URL.createObjectURL(blob);
     const fecha = hoy();
-    const a     = document.createElement('a');
-    a.href     = url;
+    // El archivo lleva su propia fecha: al recuperarlo se dice de cuándo es.
+    const plano = JSON.stringify({ ...S, config: { ...S.config, ultimoRespaldoISO: fecha } }, null, 2);
+    const json  = clave === null ? plano : await cifrarRespaldo(plano, clave);
     // El nombre distingue los dos archivos: restaurar el que no era pide la
     // contraseña equivocada y confunde justo cuando el usuario tiene prisa.
-    a.download = contrasena === null
+    const nombre = clave === null
       ? `finko-backup-${fecha}.json`
       : `finko-backup-cifrado-${fecha}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-
-    // Sello del último respaldo (CFG.4b, ADR 043 D2.2). Solo el respaldo
-    // completo lo actualiza: exportar gastos a CSV no cuenta, es parcial.
-    if (!S.config || typeof S.config !== 'object') S.config = {};
-    S.config.ultimoRespaldoISO = fecha;
-    save();
-    const sello = document.getElementById('config-ultimo-respaldo');
-    if (sello) sello.textContent = textoUltimoRespaldo(fecha).replace(/\.$/, '');
-
+    const envio = compartir ? await enviarCopia({ json, nombre }) : 'no';
+    if (envio === 'cancelada') return { como: 'cancelada' };
+    if (envio === 'no') _bajarRespaldo(json, nombre);
+    _sellarRespaldo(fecha);
     announce('Datos exportados correctamente.');
+    return { como: 'lista', json, nombre };
   } catch (err) {
     console.error('[config] exportarDatos falló:', err);
-    announce('No se pudo exportar. Intenta de nuevo.', 'assertive');
+    // La hoja del teléfono dice su error en la pantalla.
+    if (contrasena === undefined) announce('No se pudo exportar. Intenta de nuevo.', 'assertive');
+    return { como: 'fallo' };
   }
+}
+
+/**
+ * Sello del último respaldo (CFG.4b, ADR 043 D2.2). Solo el respaldo completo
+ * lo actualiza: exportar gastos a CSV no cuenta, es parcial.
+ */
+function _sellarRespaldo(fecha) {
+  if (!S.config || typeof S.config !== 'object') S.config = {};
+  S.config.ultimoRespaldoISO = fecha;
+  save();
+  const sello = document.getElementById('config-ultimo-respaldo');
+  if (!sello) return;
+  const fila = sello.closest('.config-accion');
+  sello.textContent = fila ? lineaCopia(fecha).texto : textoUltimoRespaldo(fecha).replace(/\.$/, '');
+  // ADR 267: en el teléfono la línea de "Guardar una copia" deja de avisar.
+  const linea = sello.closest('.config-fila__estado--aviso');
+  if (linea) {
+    linea.classList.remove('config-fila__estado--aviso');
+    linea.querySelector(':scope > .icon')?.remove();
+  }
+}
+
+function _bajarRespaldo(json, nombre) {
+  const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+  const a   = document.createElement('a');
+  a.href     = url;
+  a.download = nombre;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+/**
+ * El archivo como lo acepta el menú de compartir de este teléfono. Chrome en
+ * Android no comparte `.json` y sí `.txt`: el contenido es el mismo, y
+ * "Recuperar tus datos" lee los dos.
+ *
+ * @returns {File|null} null: este teléfono no comparte archivos.
+ */
+function _archivoParaEnviar({ json, nombre }) {
+  if (typeof globalThis.File !== 'function' || typeof navigator.share !== 'function') return null;
+  return [[nombre, 'application/json'], [nombre.replace(/json$/, 'txt'), 'text/plain']]
+    .map(([n, type]) => new globalThis.File([json], n, { type }))
+    .find(archivo => navigator.canShare?.({ files: [archivo] })) ?? null;
+}
+
+export const puedeEnviarCopia = (copia) => _archivoParaEnviar(copia) !== null;
+
+/**
+ * Abre el menú de compartir con la copia: correo, nube o la app que se use.
+ * @returns {Promise<'enviada'|'cancelada'|'no'>} "no": este teléfono no pudo.
+ */
+export async function enviarCopia(copia) {
+  const archivo = _archivoParaEnviar(copia);
+  if (!archivo) return 'no';
+  try {
+    await navigator.share({ files: [archivo], title: 'Copia de Finko' });
+    return 'enviada';
+  } catch (err) {
+    // Cerró el menú. Cualquier otra cosa (el PIN gastó el toque) no se pudo.
+    return err?.name === 'AbortError' ? 'cancelada' : 'no';
+  }
+}
+
+/**
+ * Lee el archivo que la persona escogió, sin tocar sus datos (ADR 274 D4).
+ * @param {File} archivo
+ * @returns {Promise<{ texto: string, cifrada: boolean, fecha: string }|null>} null: no es una copia de Finko.
+ */
+export async function leerCopia(archivo) {
+  const texto = await archivo.text();
+  const cifrada = esRespaldoCifrado(texto);
+  const datos = cifrada ? null : _datosDeCopia(texto);
+  if (!cifrada && !datos) return null;
+  const fecha = datos?.config?.ultimoRespaldoISO ?? /\d{4}-\d{2}-\d{2}/.exec(archivo.name)?.[0] ?? '';
+  return { texto, cifrada, fecha };
+}
+
+/** El contenido de una copia, o null si el archivo es otra cosa. */
+function _datosDeCopia(texto) {
+  try {
+    const datos = JSON.parse(texto);
+    return Array.isArray(datos?.cuentas) && Array.isArray(datos?.gastos) ? datos : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Reemplaza los datos de este teléfono por los de la copia. Quien llama recarga.
+ * @param {{ texto: string, cifrada: boolean }} copia
+ * @param {string} contrasena
+ * @returns {Promise<'ok'|'clave'|'danada'|'cancelada'|'espacio'>}
+ */
+export async function recuperarCopia({ texto, cifrada }, contrasena) {
+  let contenido = texto;
+  if (cifrada) {
+    const r = await descifrarRespaldo(texto, contrasena);
+    if (!r.ok) return r.motivo === 'contrasena-incorrecta' ? 'clave' : 'danada';
+    contenido = r.json;
+  }
+  if (!_datosDeCopia(contenido)) return 'danada';
+  if (!(await confirmarPin())) return 'cancelada';
+  return restaurarBlob(contenido) === 'ok' ? 'ok' : 'espacio';
 }
 
 /**
@@ -358,28 +493,75 @@ function _toggleCentavos(el) {
   announce(el.checked ? 'Ahora ves y escribes centavos.' : 'Ahora los valores van redondeados.');
 }
 
-/** @param {HTMLElement} el - el <input type="checkbox"> */
-function _toggleAtajos(el) {
-  if (!S.config) S.config = {};
-  S.config.atajosTeclado = el.checked;
-  save();
-  _repintarPanel();
-  announce(el.checked ? 'Atajos de teclado activados.' : 'Atajos de teclado desactivados.');
+/**
+ * ADR 267: el lápiz de la tarjeta de arriba abre la mini-hoja del nombre, la
+ * que `ui/captura-telefono.js` arma con el formulario del perfil. Si todavía
+ * no está armada, el foco va al campo.
+ */
+function _editarNombre() {
+  const fila = document.querySelector('#form-perfil .ajustes-lista .recibo__fila');
+  if (fila) fila.click();
+  else document.getElementById('config-nombre')?.focus();
 }
 
-function _exportarGastosCSV() {
-  const csv = gastosACSV(S.gastos ?? [], S.cuentas ?? []);
-  if (!csv) {
-    announce('No hay gastos para exportar.', 'assertive');
+/**
+ * NIV.1 (ADR 230 D4): "Cómo ves Finko". Toda la app se repinta con el nivel
+ * nuevo; el foco vuelve al radio elegido, que el repintado recrea.
+ * @param {HTMLInputElement} el - el radio del nivel
+ */
+function _elegirNivel(el) {
+  const nivel = el?.value ?? '';
+  if (!elegirNivel(nivel)) return;
+  renderAll();
+  _repintarPanel();
+  document.querySelector(`#panel-config [data-action="config-nivel"][value="${nivel}"]`)?.focus();
+  announce(`Ahora ves Finko en nivel ${datosNivel(nivel).nombre}.`);
+}
+
+/**
+ * INT.1 (ADR 223): consultar o no servicios externos. Apagado, ninguna
+ * fuente sale a la red (`infra/fuentes.js`) y lo guardado sigue sirviendo.
+ * @param {HTMLElement} el - el <input type="checkbox">
+ */
+function _toggleServiciosExternos(el) {
+  if (!S.config) S.config = {};
+  S.config.serviciosExternos = el.checked;
+  save();
+  _repintarPanel();
+  announce(el.checked
+    ? 'Finko consultará la tasa del día cuando la necesite.'
+    : 'Finko ya no consulta tasas en internet. Usará la última guardada o la que escribas.');
+}
+
+/**
+ * MEJ.6 (ADR 237): lleva los pagos al calendario del teléfono. Con el ojo o el
+ * candado puestos, los eventos no llevan el valor (D4). En iPhone el archivo
+ * sale por "Compartir", que ofrece Calendario y Guardar en Archivos; en el
+ * resto, se descarga como el respaldo (D5).
+ */
+async function _llevarAlCalendario() {
+  const vencimientos = vencimientosParaCalendario(S.compromisos ?? []);
+  if (vencimientos.length === 0) {
+    mostrarToast({ titulo: 'No hay pagos por recordar', detalle: 'Agrega un gasto fijo o una deuda y vuelve aquí.' });
+    announce('No tienes gastos fijos ni deudas con fecha de pago.', 'assertive');
     return;
   }
+  const avisoDias = Number(document.getElementById('config-calendario-aviso')?.value ?? 1);
+  const hora      = document.getElementById('config-calendario-hora')?.value || HORA_AVISO;
+  const conMonto  = !candadoActivo(S.config?.bloqueo) && !montosOcultos('dash');
+  const texto     = generarICS(vencimientos, { hora, avisoDias, conMonto });
+  const nombre    = nombreArchivoICS(hoy());
+
   try {
-    descargarCSV(`finko-gastos-${hoy()}.csv`, csv);
-    const n = S.gastos?.length ?? 0;
-    announce(`${n} gasto${n === 1 ? '' : 's'} exportado${n === 1 ? '' : 's'} a CSV.`);
+    const como = await entregarArchivo(nombre, texto, 'text/calendar;charset=utf-8', { titulo: 'Pagos de Finko', compartir: esIOS() });
+    if (como === 'cancelado') return; // cerró la hoja: no pasó nada.
+    mostrarToast(como === 'compartido'
+      ? { titulo: 'Archivo listo', detalle: 'Si lo guardaste en Archivos, tócalo allí y elige Agregar todo.' }
+      : { titulo: 'Archivo descargado', detalle: 'Ábrelo y elige agregar los eventos a tu calendario.' });
+    announce(`${vencimientos.length} pagos listos para tu calendario.`);
   } catch (err) {
-    console.error('[config] exportarGastosCSV falló:', err);
-    announce('No se pudo exportar. Intenta de nuevo.', 'assertive');
+    console.error('[config] llevarAlCalendario falló:', err);
+    announce('No se pudo crear el archivo del calendario. Intenta de nuevo.', 'assertive');
   }
 }
 
@@ -495,28 +677,36 @@ function _wireLegalLinks() {
 }
 
 async function _resetearApp() {
-  // ADR 136 D3: qué se borra, en frase; sin respaldo, el aviso con su
-  // salida: "Guardar respaldo primero" cierra la hoja y guarda el respaldo.
-  const sinRespaldo = !S.config?.ultimoRespaldoISO;
+  // ADR 226 D1 (amplía el ADR 136 D3): lo que se va, contado; un respaldo
+  // que se descarga solo antes de borrar (la casilla viene marcada); la
+  // palabra ELIMINAR; y el PIN si hay candado. Con la nube activa, la hoja
+  // dice que la copia de allá no se borra.
   const aqui = window.matchMedia?.('(max-width: 1023.98px)').matches === true ? 'este teléfono' : 'este dispositivo';
+  const conNube = leerSesion() !== null;
+  const respaldo = { texto: 'Descargar un respaldo antes de borrar', marcada: true };
   const ok = await confirmar({
     titulo:         '¿Borrar todos tus datos?',
-    mensaje:        `Se borran tus gastos, cuentas, metas, reservas, compromisos y préstamos de ${aqui}. No se puede deshacer.`,
-    confirmarTexto: 'Sí, borrar todo',
+    mensaje:        `Se borra todo lo tuyo de ${aqui} y no se puede deshacer.${conNube
+      ? ' Tu copia en la nube no se borra: para eso usa «Borrar de la nube» en Copia en la nube.' : ''}`,
+    tarjeta:        htmlResumenBorrado(resumenParaBorrar(S)),
+    confirmarTexto: 'Borrar todo',
     peligroso:      true,
-    aviso:          sinRespaldo ? {
-      titulo: 'Nunca has guardado un respaldo',
-      texto:  'Si cambias de opinión después, no habrá cómo recuperarlos.',
-      accion: 'Guardar respaldo primero',
-    } : null,
+    icono:          'trash',
+    apilado:        true,
+    palabra:        PALABRA_BORRAR_TODO,
+    casilla:        respaldo,
   });
-  if (ok === 'aviso') { await _exportarDatos(); return; }
   if (ok !== true) return;
-  const okPin = await confirmarPin();
+  const okPin = await confirmarPin({ mensaje: 'Escribe tu PIN para borrar todos tus datos.' });
   if (!okPin) return;
+  if (respaldo.marcada && !(await _descargarRespaldo({ pedirPin: false }))) {
+    announce('No se borró nada: el respaldo no se pudo descargar.', 'assertive');
+    return;
+  }
   borrarTodo();
   announce('App reseteada. Recargando…');
-  setTimeout(() => location.reload(), 800);
+  // Los documentos guardados viven en su propia base (ADR 228 D10): se van también.
+  borrarBaseAdjuntos().finally(() => setTimeout(() => location.reload(), 800));
 }
 
 // ── INIT ─────────────────────────────────────────────────────────
@@ -532,13 +722,19 @@ function _inyectarPanel() {
     e.preventDefault();
     const datos  = Object.fromEntries(new FormData(e.target));
     const nombre = datos.nombre?.trim();
-    const sit    = String(datos.situacionLaboral ?? '');
 
+    // ADR 263: el formulario ya no trae la situación laboral; la guardada
+    // no se toca.
     if (nombre) S.perfil.nombre = nombre;
-    // Solo se acepta un id conocido o '' (sin especificar): nunca un valor libre.
-    S.perfil.situacionLaboral = SITUACIONES_LABORALES.some(s => s.id === sit) ? sit : '';
 
     save();
+    // ADR 267: en el teléfono, la tarjeta de arriba dice el nombre y su inicial.
+    if (nombre) {
+      const titulo = panel.querySelector('.config-yo__nombre');
+      const inicial = panel.querySelector('.config-yo__inicial');
+      if (titulo) titulo.textContent = nombre;
+      if (inicial) inicial.textContent = nombre.charAt(0).toUpperCase();
+    }
     _confirmarGuardado('config-perfil-ok');
     announce('Perfil actualizado.');
   });
@@ -560,6 +756,27 @@ function _inyectarPanel() {
   _pintarVersion();
 }
 
+/**
+ * Exportar los gastos a CSV. ADR 265: ya no tiene botón en Ajustes (el
+ * respaldo lleva todo); la acción y sus pruebas quedan hasta decidir si el
+ * CSV se borra del todo.
+ */
+function _exportarGastosCSV() {
+  const csv = gastosACSV(S.gastos ?? [], S.cuentas ?? []);
+  if (!csv) {
+    announce('No hay gastos para exportar.', 'assertive');
+    return;
+  }
+  try {
+    descargarCSV(`finko-gastos-${hoy()}.csv`, csv);
+    const n = S.gastos?.length ?? 0;
+    announce(`${n} gasto${n === 1 ? '' : 's'} exportado${n === 1 ? '' : 's'} a CSV.`);
+  } catch (err) {
+    console.error('[config] exportarGastosCSV falló:', err);
+    announce('No se pudo exportar. Intenta de nuevo.', 'assertive');
+  }
+}
+
 // ── ACTUALIZAR APP (UPD.3) ───────────────────────────────────────
 
 /** Copy de cada resultado de `buscarActualizacion()` que deja al usuario en Ajustes. */
@@ -579,6 +796,9 @@ async function _pintarVersion() {
   const numero = await versionInstalada();
   const el = document.getElementById('config-version-instalada');
   if (el && numero) el.textContent = ` (${numero})`;
+  // ADR 265: la fila cerrada de "Acerca de Finko" dice también cuál es.
+  const fila = document.querySelector('[data-fila="acerca"] .config-fila__estado');
+  if (fila && numero) fila.textContent = `Versión ${APP_VERSION} (${numero})`;
 }
 
 /** @param {string} texto */
@@ -616,6 +836,9 @@ async function _buscarActualizacion() {
 
   if (boton) boton.disabled = false;
   _estadoActualizacion(_COPY_ACTUALIZACION[resultado]);
+  // ADR 267: en el teléfono "Reparar la app" sale solo cuando hace falta.
+  const reparar = document.getElementById('config-reparar-btn');
+  if (reparar) reparar.hidden = false;
 }
 
 /**
@@ -732,15 +955,18 @@ async function _quitarCandado(e) {
 export function initConfig() {
   initFamilia({ repintar: () => renderSmart(_inyectarPanel, 'config') });
   initNube({ repintar: () => renderSmart(_inyectarPanel, 'config') });
+  initCategorias({ repintar: () => renderSmart(_inyectarPanel, 'config') });
   registrarAccion('exportar-datos',         _exportarDatos);
   registrarAccion('importar-datos',         _abrirImportadorDatos);
   registrarAccion('exportar-gastos-csv',    _exportarGastosCSV);
+  registrarAccion('calendario-pagos',       _llevarAlCalendario);
   registrarAccion('resetear-app',           _resetearApp);
   registrarAccion('proteger-datos',         _protegerDatos);
   registrarAccion('activar-notificaciones', _activarNotificaciones);
   registrarAccion('toggle-notificaciones',  _toggleNotificaciones);
-  registrarAccion('toggle-atajos',          _toggleAtajos);
   registrarAccion('toggle-centavos',        _toggleCentavos);
+  registrarAccion('config-nivel',           _elegirNivel);
+  registrarAccion('toggle-servicios-externos', _toggleServiciosExternos);
   registrarAccion('toggle-aviso-seccion',   _toggleAvisoSeccion);
   registrarAccion('toggle-respaldo-cifrado', _toggleRespaldoCifrado);
   registrarAccion('abrir-legal', (el) => _mostrarDocumentoLegal(el.dataset.doc));
@@ -748,6 +974,7 @@ export function initConfig() {
   registrarAccion('buscar-actualizacion', _buscarActualizacion);
   registrarAccion('reparar-app',          _repararApp);
   registrarAccion('config-fila',          alternarFila);
+  registrarAccion('config-nombre',        _editarNombre);
   _wireLegalLinks();
 
   // El panel se inyecta la primera vez que la sección está activa.
@@ -777,53 +1004,17 @@ export function initConfig() {
     announce('No se pudo guardar: el almacenamiento del dispositivo está lleno. Exporta un respaldo desde Ajustes.', 'assertive');
     renderSmart(_inyectarPanel, 'config');
   });
+  // TRM.1: Ajustes abierto mientras llega el dólar del día lo muestra sin
+  // recargar (antes seguía con el de ayer hasta volver a entrar).
+  // Solo esas filas: rehacer Ajustes borraría lo que se esté escribiendo.
+  EventBus.on('indicadores:actualizados', () => {
+    const valores = document.querySelector('.config-section--tasas .config-info--valores, .config-valores__lista');
+    if (valores) valores.innerHTML = htmlValoresAlDia();
+  });
   EventBus.on('storage:cuota', ({ nivel }) => {
     if (nivel === 'critico') {
       announce('Tu almacenamiento local está casi lleno. Exporta un respaldo desde Ajustes.', 'assertive');
     }
     renderSmart(_inyectarPanel, 'config');
-  });
-
-  // Resyncar el toggle de tema cuando el usuario lo cambia (desde aqui,
-  // desde el sidebar o desde el modal Mas). El handler global `theme-toggle`
-  // ya hace el trabajo de aplicar el tema; aqui solo refrescamos el checkbox
-  // y el texto del label dentro del panel de config.
-  // setTimeout(0): el browser revierte `checked` asíncronamente después de
-  // e.preventDefault() en el click del checkbox; hay que esperar ese tick.
-  // ADR 136 D1: el interruptor de la fila del tema (teléfono) alterna el
-  // tema con su propio `change`; marcado es "tema oscuro encendido".
-  document.addEventListener('change', (e) => {
-    if (e.target?.matches?.('[data-tema-fila]')) toggleTheme();
-  });
-
-  EventBus.on('theme:change', ({ light }) => {
-    setTimeout(() => {
-      const toggle = document.getElementById('toggle-tema');
-      if (!toggle) return;
-      // ADR 136 D1: en la fila del teléfono, marcado es "tema oscuro
-      // encendido", que es lo que dice la fila; la línea y la teja siguen.
-      const fila = toggle.closest('.config-tema-fila');
-      if (fila) {
-        toggle.checked = !light;
-        const estado = fila.querySelector('.config-fila__estado');
-        if (estado) estado.textContent = light ? 'Apagado' : 'Encendido';
-        const teja = fila.querySelector('.config-fila__teja use');
-        if (teja) teja.setAttribute('href', light ? '#i-sun' : '#i-moon');
-        return;
-      }
-      toggle.checked = light;
-      // TX.11: el input vive dentro de un `.toggle` anidado (atoms.css), un
-      // nivel más profundo que antes; `closest('.config-toggle')` sube hasta
-      // la etiqueta contenedora sin importar cuántos envoltorios haya.
-      const labelEl = toggle.closest('.config-toggle')?.querySelector('.config-toggle__label');
-      if (labelEl) {
-        // B13: el mismo glifo del sprite que pinta `_renderTema()`. Antes se
-        // reescribía con emoji, que era la única iconografía de la app que no
-        // hereda currentColor ni responde al tema.
-        labelEl.innerHTML = light
-          ? `${icon('sun')} Tema claro activo`
-          : `${icon('moon')} Tema oscuro activo`;
-      }
-    }, 0);
   });
 }

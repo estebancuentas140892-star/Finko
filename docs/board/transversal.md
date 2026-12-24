@@ -1,6 +1,6 @@
 # Tablero - Transversal
 
-> Revisado: 2026-12-06.
+> Revisado: 2026-12-23.
 
 > Satélite de [`BOARD.md`](../BOARD.md) (afecta varias secciones). Reglas de uso, plantilla de tarjeta y skill `triaje-tarea`: ver el índice.
 
@@ -9,6 +9,16 @@
 ---
 
 ## Transversal (afecta varias secciones)
+
+### LIM.1 - Borrar la hamaca y lo que el primer uso dejó sin entrada
+- Prioridad  : baja
+- Estado     : pendiente, pide confirmación (borra archivos y pruebas)
+- Área       : code
+- Objetivo   : retirar `modules/ui/hamaca.js` con sus pruebas y `assets/tino/tino-hamaca.svg` (ADR 284, ya no se ven), `limiteDeLaAlerta()` de Límites y, si nadie la quiere en Mis cuentas, la oferta de salario al crear una cuenta de nómina (`_ofrecerSalario`, ADR 271); y lo que el [ADR 283](../DECISIONS/283-deudas-dice-por-cual-empezar.md) dejó sin entrada en el teléfono: `_renderInventarioDeudas`, `_renderFilaInventario`, `_renderVacioDeudas`, `setGrupoDeudas`, la acción `comp-ver-grupo`, la hoja del plan y el papel del abono del teléfono
+- Secciones  : Inicio, Mis cuentas, Deudas
+- Archivos   : `modules/ui/hamaca.js`, `modules/dominio/tesoreria/`, `modules/dominio/compromisos/views/`, `styles/identidad.css` (`.deudas-puerta*`, `.deuda-inv__*`: algunas clases siguen en uso)
+- Depende de : nada
+- Modelo     : baja, esfuerzo bajo
 
 > **Auditoría de rendimiento 2026-07 completa** (PERF.0 a PERF.4 cerradas, ver [`scripts/perf/BASELINE.md`](../../scripts/perf/BASELINE.md)). Los dos hallazgos que siguen mandando: `renderSmart()` ya evita el recálculo cruzado, y guardar cuesta ~5 ms debounced, así que la persistencia NO se reescribió ([ADR 030](../DECISIONS/030-persistencia-diferir-rewrite-salvaguarda-cuota.md); sus disparadores del D4 quedaron acotados a dos, T1 y T2, por el [ADR 068](../DECISIONS/068-perf5-sale-del-tablero-disparadores-verificables.md)). **Disciplina obligatoria de toda tarjeta PERF: correr `pnpm perf` antes y después y comparar contra BASELINE.md**, y `pnpm perf:fluidez` si la tarjeta toca CSS, modales, navegación o animaciones (PERF.11, 2026-10-28: lo que happy-dom no ve). Lo que PERF.11 y PERF.12 midieron y no corrigieron (PERF.13 a PERF.15) salió con el ADR 138 D4: el arranque quedó como umbral de MV2.28, y lo demás ya estaba bajo lo que se nota. Sus cifras son de ese instrumento (CPU 4x, 3.000 gastos).
 
@@ -29,6 +39,49 @@
 > **Iniciativa GUI: captura guiada, en curso** ([ADR 219](../DECISIONS/219-captura-guiada.md), pedido directo con el lienzo "Finko · Captura guiada"; sus CAP.0 a CAP.8 son aquí GUI.0 a GUI.8 porque "CAP.1" ya existía). GUI.1 y GUI.2 cerradas el 2026-12-06 (paso N de M, "Anterior", "Siguiente" entre preguntas y como cuarta columna del teclado); GUI.3, GUI.4, GUI.5a y GUI.7 cerradas el mismo día (teclado de letras de Finko en los nombres de Deudas y Me deben, sus sugerencias, las letras en Metas, Reservas e Inversiones, y la ayuda con Tino) y, el 2026-12-09, GUI.6 (el ingreso fijo con su papel, editar una reserva con la tarjeta viva y Agregar cuenta en el mismo progreso) y GUI.5b (las letras en Gastos fijos). Sigue GUI.5c (letras en la categoría nueva de un gasto). GUI.0 (medir en el teléfono) y GUI.8 (probar con personas) esperan el iPhone y el Redmi reales. Ficha: [`contexto/entrada.md`](../contexto/entrada.md).
 
 > **Iniciativa ORI.1: orientación, vacíos y Tino en el teléfono** ([ADR 215](../DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md), aceptada 2026-12-04, pedido directo con el lienzo "Finko · Orientación, vacíos y Tino (móvil)"). ORI.1a cerrada (D2 a D4: el (?), la hoja "¿Para qué sirve?", el puente y la primera visita como piezas); ORI.1b cerrada (D1, D4 y D6: los vacíos de Ahorro); ORI.1c cerrada (D1, D4 y D6: Mis cuentas y Me deben); ORI.1d cerrada (D3 y D4: los puentes de Gastos); ORI.1e cerrada (D1, D6 y D7: Más, Movimientos, Calendario y Análisis); ORI.1f cerrada (D5: la guía de Inicio, la hamaca y "Atención hoy"); ORI.1g cerrada (D5 a D7: el error de saldo, las poses y el riel). ORI.2a cerrada (seis dibujos); queda ORI.2b, cinco. Ficha: [`contexto/orientacion.md`](../contexto/orientacion.md).
+
+#### MEJ - Nueva etapa de mejoras (pedido de Esteban del 2026-12-17)
+- Prioridad  : alta
+- Estado     : MEJ.1 a MEJ.6 y MEJ.6c cerradas (2026-12-17, 18 y 23, [ADR 226](../DECISIONS/226-proteger-y-arrancar-bien.md), [227](../DECISIONS/227-primera-cuenta-e-ingresos.md), [229](../DECISIONS/229-tu-letra-y-tus-categorias.md), [231](../DECISIONS/231-los-pagos-que-avisa-tu-banco.md), [233](../DECISIONS/233-informes-en-excel-y-pdf.md), [237](../DECISIONS/237-recordatorios-en-el-calendario-del-telefono.md) y [292](../DECISIONS/292-tus-recordatorios.md)); siguen MEJ.6b, MEJ.7 y MEJ.8, una a la vez, cada una con su ADR
+- Área       : ambos
+- Objetivo   : las mejoras del pedido, en el orden del plan aprobado (documento "Finko: auditoría y plan de la nueva etapa de mejoras", cinco decisiones aprobadas en una tarjeta).
+- Secciones  : varias, según la etapa
+- Archivos   : según la etapa
+- Depende de : nada
+- Modelo     : capacidad alta, esfuerzo medio
+- Qué falta  :
+  1. MEJ.6b Web Push por Supabase solo con cuenta en la nube (reabre el ADR 066 D1); en iPhone, además, con Finko en la pantalla de inicio.
+  2. MEJ.7 Adjuntos: fotos y documentos en el teléfono (IndexedDB) para gastos, deudas y cuentas, sobre el almacén de documentos del escáner de recibos si ya está hecho (una sola base); la nube, con tope por persona, después (ADR nuevo).
+  3. MEJ.8 Pulido visual: íconos e indicadores con Tino al frente; el texto que no cabe se desplaza solo, con movimiento reducido.
+
+#### LEC - Lector de recibos y documentos (pedido de Esteban del 2026-12-17)
+- Prioridad  : alta
+- Estado     : LEC.1 a LEC.5b, LEC.6a y LEC.7 cerradas, [ADR 228](../DECISIONS/228-lector-de-documentos-en-el-telefono.md), [232](../DECISIONS/232-guardar-documentos-en-el-telefono.md) y [234](../DECISIONS/234-leer-documentos-reales.md); LEC.8 (IA con internet, [ADR 241](../DECISIONS/241-leer-recibos-con-ia-abierta.md)) en código, falta publicar la función; sigue LEC.6b
+- Área       : ambos
+- Objetivo   : escanear recibos, facturas y comprobantes en el teléfono, gratis y sin nube, y registrar el movimiento solo con la confirmación de la persona.
+- Secciones  : Registrar, Gastos, Gastos fijos, Deudas y Movimientos
+- Archivos   : `modules/dominio/documentos/`, `modules/infra/lector-pesos.js`, `vendor/`
+- Depende de : nada (corpus de precisión: `tests/unit/datos/lector-corpus.json`)
+- Modelo     : capacidad alta, esfuerzo medio
+- Qué falta  :
+  1. LEC.6b Calidad: tiempos y memoria en teléfono, 320 a 430 px, sin conexión e informe final; en Tesseract, la línea grande y suelta del total y las columnas de un tiquete angosto.
+  2. DIC.2 Cuéntale a Finko ([ADR 242](../DECISIONS/242-cuentale-a-finko.md) y [243](../DECISIONS/243-cuentale-a-finko-en-cada-apartado.md)) en un iPhone instalado y un Android reales (¿"Hablar" responde o solo el teclado?); afinar las reglas del apartado con frases reales; varios gastos en una frase, si las frases reales lo piden.
+
+#### NIV - Niveles de experiencia (pedido de Esteban del 2026-12-17, ADR 230)
+- Prioridad  : alta
+- Estado     : NIV.1 a NIV.2c cerradas ([ADR 230](../DECISIONS/230-niveles-de-experiencia.md)); siguen NIV.2d a NIV.5, una a la vez
+- Área       : ambos
+- Objetivo   : que cada nivel (Principiante, Intermedio, Avanzado) vea Finko con la profundidad que le sirve, sobre los mismos datos y sin bloquear nada.
+- Secciones  : Inicio, Gastos, Deudas y Análisis
+- Archivos   : `modules/infra/nivel.js` (la tabla `_PIEZAS`: cada rebanada suma sus piezas ahí y pregunta con `ve()`), más los de cada sección
+- Depende de : nada (NIV.4 lleva bump de schema)
+- Modelo     : capacidad alta, esfuerzo medio
+- Qué falta  :
+  1. NIV.2d La tarjeta de reparto del ingreso en pesos para Principiante (hoy dice "Hoy X% · lo recomendado es Y%").
+  2. NIV.3 Avanzado: flujo de caja de seis meses, nivel de endeudamiento y variación por categoría, en un panel de Análisis con enlace desde Inicio (D9); el lenguaje técnico explicado (D8). Ajustes deja de decir "por ahora ves lo mismo que en Intermedio".
+  3. NIV.4 Evolución del patrimonio: una foto mensual guardada desde que se publique (bump de schema); antes no hay datos que mostrar.
+  4. NIV.5 Finko sugiere avanzar de nivel, sin cambiarlo solo.
+- No duplicar: el informe en PDF y Excel ya existe (MEJ.5, [ADR 233](../DECISIONS/233-informes-en-excel-y-pdf.md); el PDF con forma de extracto desde el [ADR 240](../DECISIONS/240-el-pdf-del-informe-con-forma-de-extracto.md)); NIV.3 no arma otro.
 
 #### ORI.2 - Los dibujos nuevos de Tino (ADR 215 D7)
 - Prioridad  : media
@@ -93,5 +146,5 @@
 > Decisión, las cuatro razones del ADR 043 revisadas, seguridad y Ley 1581: **[ADR 096](../DECISIONS/096-finko-en-la-nube-con-supabase.md)**, fuente única, con su resolución en implementación. Cuenta opcional, copia local que manda (offline-first intacto). **NUBE.0 a NUBE.2 cerradas el 2026-10-27; NUBE.2b y NUBE.3 el 2026-10-28** (MOV.1 en pausa por decisión en chat): proyecto `finko-prueba` en São Paulo, cuenta por correo solo para invitados, sincronización por registro entre dispositivos, borrar la cuenta completa y el teléfono del niño vinculado con un código del padre; detalle en [`contexto/nube.md`](../contexto/nube.md). **Pendiente del dueño de la cuenta**: SMTP propio en Supabase para que el correo de acceso llegue a los probadores. Plan gratis mientras Finko es de prueba; plan pago antes de abrir cuentas a personas fuera del grupo de prueba.
 
 #### NUBE.4 - Bancos (absorbe HF.4a a HF.4f y HF.5a)
-- Estado : no iniciar; pide su propio ADR (finanzas abiertas en Colombia). **Absorbe** la Fase 4 del ADR 091 (movimiento externo, conciliación, bandeja, aprender la categoría por descripción, compartir texto) y la Fase 5 (Finko Conectado, que exige derogar el ADN 3, el ADR 043 D1 y D4 y el ADR 066 D1): las tres son traer movimientos del banco (ADR 138 D2). Si se retoma, empieza por importar el extracto CSV del banco (antes HF.4d), que no toca el ADN; el diseño de cada pieza sigue escrito en el 091.
+- Estado : no iniciar; pide su propio ADR (finanzas abiertas en Colombia). **Absorbe** la Fase 4 del ADR 091 (movimiento externo, conciliación, bandeja, aprender la categoría por descripción; compartir texto salió a MEJ.4, [ADR 231](../DECISIONS/231-los-pagos-que-avisa-tu-banco.md)) y la Fase 5 (Finko Conectado, que exige derogar el ADN 3, el ADR 043 D1 y D4 y el ADR 066 D1): las tres son traer movimientos del banco (ADR 138 D2). Leer el extracto en PDF (antes HF.4d) salió al [ADR 264](../DECISIONS/264-leer-el-extracto-del-banco.md): queda la conciliación, la bandeja y Finko Conectado; el diseño de cada pieza sigue escrito en el 091.
 

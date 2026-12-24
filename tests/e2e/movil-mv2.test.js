@@ -42,6 +42,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
+import { abrirFichaDeLaDeuda, hacer } from './helpers/registrar.js';
 
 /**
  * GAS.5c (ADR 162 D1): tras la categoría va "¿En qué fue?". Elige "Otra
@@ -180,7 +181,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     test.skip(new Date().getDate() < 8, 'la lista del mes aún no se desplaza');
     await seedConGastos(page);
     await page.goto('/#gast');
-    await page.waitForSelector('#sec-gast.active #lista-gastos .list-item', { timeout: 10_000 });
+    await page.waitForSelector('#sec-gast.active #lista-gastos .dia-gasto', { timeout: 10_000 });
 
     const historial = page.locator('#sec-gast [data-action="gastos-ver-historial"]');
     // Al fondo de la lista, y quieto: los días fuera de pantalla miden una
@@ -195,7 +196,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     expect(await scrollY(page)).toBeGreaterThan(300);
     // La fila que se estaba leyendo, y dónde estaba en la pantalla.
     const leida = await page.evaluate(() => {
-      const el = [...document.querySelectorAll('#lista-gastos .list-item[data-id]')]
+      const el = [...document.querySelectorAll('#lista-gastos .dia-gasto[data-id]')]
         .find(f => { const r = f.getBoundingClientRect(); return r.top >= 0 && r.bottom <= window.innerHeight; });
       return el ? { id: el.dataset.id, top: Math.round(el.getBoundingClientRect().top) } : null;
     });
@@ -215,13 +216,13 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect(page.locator('#sec-gast.active')).toBeVisible();
     // De vuelta en la misma fila, a la misma altura de la pantalla.
     await expect.poll(() => page.evaluate((id) => Math.round(
-      document.querySelector(`#lista-gastos .list-item[data-id="${id}"]`).getBoundingClientRect().top), leida.id))
+      document.querySelector(`#lista-gastos .dia-gasto[data-id="${id}"]`).getBoundingClientRect().top), leida.id))
       .toBeGreaterThan(leida.top - 4);
     // GAS.8b (ADR 182 D2): con las semanas anteriores plegadas la lista es
     // corta y la fila puede caer en el primer día, que entra con su cascada
     // (8 px que se asientan en ~100 ms): se mide ya quieta.
     await expect.poll(() => page.evaluate((id) => Math.round(
-      document.querySelector(`#lista-gastos .list-item[data-id="${id}"]`).getBoundingClientRect().top), leida.id))
+      document.querySelector(`#lista-gastos .dia-gasto[data-id="${id}"]`).getBoundingClientRect().top), leida.id))
       .toBeLessThan(leida.top + 4);
   });
 
@@ -234,17 +235,17 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect(page.locator('.section__volver--contexto')).toHaveCount(0);
   });
 
-  test('la fila mide una línea y abre la ficha del gasto, que es su formulario (D4, ADR 142 D6)', async ({ page }) => {
+  test('la fila abre el recibo y "Ver todos los datos" lleva a la ficha, que es su formulario (ADR 276 D4, ADR 142 D6)', async ({ page }) => {
     await seedConGastos(page);
     await page.goto('/#gast');
-    const fila = page.locator('#lista-gastos .list-item').first();
+    const fila = page.locator('#lista-gastos .dia-gasto').first();
     await expect(fila).toBeVisible({ timeout: 10_000 });
 
     const caja = await fila.boundingBox();
     expect(caja.height).toBeLessThan(90);
-    await expect(fila.locator('.list-item__action')).toBeHidden();
 
-    await fila.locator('.list-item__detalle').click();
+    await fila.click();
+    await page.locator('#modal-dia[data-open] [data-action="recibo-datos"]').click();
     // FORM.2d (ADR 142 D6): la ficha es el formulario; editar ya no reabre el de crear.
     const hoja = page.locator('#modal-gasto[data-open]');
     await expect(hoja).toHaveCount(1);
@@ -267,7 +268,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(1);
   });
 
-  test('el botón central abre el gasto por etapas y cada paso tiene su botón a la vista (ADR 148, 142 D4)', async ({ page }) => {
+  test('el gasto por etapas: cada paso tiene su botón a la vista (ADR 142 D4)', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 });
     await seedConGastos(page);
     await page.goto('/#gast');
@@ -276,7 +277,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect(page.locator('#sec-gast > .section__header')).toBeHidden();
     // GAS.4a (ADR 157 D1): el bloque ya no trae "+ Gasto"; registra el central.
     await expect(page.locator('#sec-gast .bloque-gastos__primario')).toHaveCount(0);
-    await page.click('.nav-item--registrar');
+    await hacer(page, 'nuevo-gasto');
     await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(1);
 
     // Monto con el teclado de Finko: "Continuar" y el teclado a la vista.
@@ -309,7 +310,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await seedConGastos(page);
     await page.goto('/#gast');
     await page.waitForSelector('#sec-gast.active', { timeout: 10_000 });
-    await page.click('.nav-item--registrar');
+    await hacer(page, 'nuevo-gasto');
     await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(1);
 
     // El monto no abre el teclado del sistema: la nota sí, en su mini-hoja.
@@ -345,13 +346,14 @@ test.describe('MV2 - móvil (ADR 098)', () => {
   test('Día a día no tiene chips de categoría: buscar es la lupa de la cabecera (GAS.18, ADR 205 D1)', async ({ page }) => {
     await seedConGastos(page);
     await page.goto('/#gast');
-    await expect(page.locator('#lista-gastos .list-item').first()).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('#lista-gastos .dia-gasto').first()).toBeVisible({ timeout: 10_000 });
     await expect(page.locator('#panel-filtros-gastos .filtros-bar')).toHaveCount(0);
     await expect(page.locator('#panel-filtros-gastos button.chip')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
     await page.locator('#tabs-gast .bloque-gastos__lupa').click();
-    await expect(page).toHaveURL(/#movimientos/);
-    await expect(page.locator('#movimientos-buscar')).toBeFocused();
+    // ADR 273 D4: la lupa abre "Buscar en Finko", la misma en toda la app.
+    await expect(page.locator('#modal-buscar[data-open]')).toHaveCount(1);
+    await expect(page.locator('#buscar-campo')).toBeFocused();
   });
 
   test('la fila del título: teja, nombre y ojo; crear es el botón central (GAS.4a, ADR 157 D2)', async ({ page }) => {
@@ -373,7 +375,6 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     const crear = propio.locator(':scope > .btn-primary');
     await expect(crear).toHaveAttribute('aria-label', 'Nueva meta de ahorro');
     await expect(crear).toBeHidden();
-    await expect(page.locator('.nav-item--registrar')).toHaveAttribute('aria-label', 'Nueva meta de ahorro');
     const caja = async (l) => l.boundingBox();
     const [h, t, o] = await Promise.all([hd, hd.locator('.bloque-ahorro__titulo'), hd.locator('.bloque-ahorro__ojo')].map(caja));
     // Una sola fila: el ojo a la altura del nombre y el encabezado no pasa de 60px.
@@ -385,8 +386,9 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await page.goto('/#personales');
     const hdP = page.locator('#sec-personales > .section__header');
     await expect(hdP.locator('.section__title')).toBeVisible({ timeout: 10_000 });
+    // El nombre va más grande desde el ADR 273 D3: una línea de 30 px cabe en 40.
     const tP = await hdP.locator('.section__title').boundingBox();
-    expect(tP.height).toBeLessThan(32);
+    expect(tP.height).toBeLessThan(40);
   });
 
   test('a 320 el nombre baja de línea sin puntos y Por pagar cae en su pestaña, sin chips (TEL.1a, ADR 199 D2; ADR 179 D1)', async ({ page }) => {
@@ -397,13 +399,15 @@ test.describe('MV2 - móvil (ADR 098)', () => {
       compromisos: [{ id: 'f1', tipo: 'fijo', descripcion: 'Arriendo', monto: 900_000, frecuencia: 'Mensual', diaPago: 28, activo: true }],
     }));
     await page.goto('/#dash');
-    const nombre = page.locator('#saludo-inicio');
+    // ADR 270 D1: el nombre va con la cifra ("Hola, María. Tu dinero...") y, si
+    // es largo, solo el primero.
+    const nombre = page.locator('#hero-saldo-label');
     await expect(nombre).toBeVisible({ timeout: 10_000 });
+    await expect(nombre).toHaveText('Hola, María. Tu dinero disponible');
     // TEL.1a (ADR 199 D2, supera el ADR 126 D1): el nombre va entero y, si no
     // cabe, baja de línea; ninguna palabra se parte ni se corta con puntos.
     expect(await nombre.evaluate(el => getComputedStyle(el).textOverflow)).not.toBe('ellipsis');
     expect(await nombre.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
-    expect(await nombre.evaluate(el => Math.round(el.getBoundingClientRect().height))).toBeGreaterThan(24);
     const partidas = await nombre.evaluate((el) => {
       const n = el.firstChild; const out = [];
       for (const m of n.nodeValue.matchAll(/\S+/g)) {
@@ -420,7 +424,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     // pagar ceden su lugar a las pestañas Fijos y Deudas.
     await page.goto('/#compromisos');
     await expect(page).toHaveURL(/#fijos$/, { timeout: 10_000 });
-    await expect(page.locator('#lista-compromisos .deuda-card').first()).toBeVisible();
+    await expect(page.locator('#sec-compromisos [data-action="fijo-ver"]').first()).toBeVisible();
     await expect(page.locator('#lista-compromisos > .filtros-bar')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   });
@@ -478,19 +482,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     for (const sec of ['movimientos', 'fondo', 'metas', 'apartados', 'inversion', 'tesoreria', 'personales', 'agenda', 'analisis']) {
       await page.goto(`/#${sec}`);
       await expect(page.locator(`#sec-${sec}.active`)).toBeVisible({ timeout: 10_000 });
-      // MCD.1f (ADR 210 D9): Me deben sin préstamos no tiene montos ni ojo.
-      if (sec === 'personales' && await page.locator('#sec-personales .medeben-vacio').count()) {
-        await expect(page.locator('#sec-personales > .section__header .section__ojo')).toBeHidden();
-        continue;
-      }
-      // CYA.1 (ADR 211 D2 y D9): en el Calendario el ojo vive en la banda del
-      // mes; sin nada con fecha no hay montos ni ojo (se mira con datos en
-      // "la banda, el mes y la agenda").
-      if (sec === 'agenda') {
-        await expect(page.locator('#sec-agenda .cal-vacio')).toBeVisible({ timeout: 10_000 });
-        await expect(page.locator('#sec-agenda > .section__header .section__ojo')).toBeHidden();
-        continue;
-      }
+      // ADR 273 D3: también en Me deben y en el Calendario, tengan o no datos.
       // AHO.1a (ADR 212 D1): en Ahorro el ojo va en la cabecera del bloque.
       if (['fondo', 'metas', 'apartados', 'inversion'].includes(sec)) {
         await expect(page.locator(`#sec-${sec} .bloque-ahorro__ojo`), sec).toBeVisible({ timeout: 10_000 });
@@ -523,16 +515,16 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect(sec.locator('.medeben-vacio__t')).toHaveText('Nadie te debe dinero', { timeout: 10_000 });
     await expect(sec.locator('.banner-proposito')).toBeHidden();
     await expect(sec.locator('.empty-state__title')).toBeHidden();
-    await expect(sec.locator('[data-action="nuevo-personal"]:visible')).toHaveCount(1);
-    await expect(sec.locator('.medeben-vacio [data-action="nuevo-personal"]')).toHaveText('Registrar un préstamo');
+    await expect(sec.locator('[data-action="registrar-segun-seccion"]:visible')).toHaveCount(1);
+    await expect(sec.locator('.medeben-vacio [data-action="registrar-segun-seccion"]')).toHaveText('Registrar un préstamo');
     await expect(sec.locator('.medeben-vacio .medeben-puente')).toBeVisible();
   });
 
   test('Movimientos desde "Más" no tiene volver: es nivel raíz (ADR 106 D6)', async ({ page }) => {
     await seedConTipos(page);
     await page.goto('/#dash');
-    await page.locator('.nav-item[data-modal="modal-mas"]').click();
-    await page.locator('#modal-mas .mas-tile[data-section="movimientos"]').click();
+    await page.locator('.nav-item[data-section="mas"]').click();
+    await page.locator('#sec-mas .mas-parte[data-parte="movimientos"]').click();
     await expect(page.locator('#sec-movimientos.active')).toBeVisible({ timeout: 10_000 });
     await expect(page.locator('#sec-movimientos > .section__volver:visible')).toHaveCount(0);
   });
@@ -727,28 +719,64 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect(page.locator('#sec-agenda .banner-proposito')).toHaveCount(0);
     await expect(page.locator('.cal-mes .cal-d:not(.cal-d--vacio)').first()).toBeVisible();
   });
-  test('Ajustes: un índice de filas que se abren en su sitio (ADR 112)', async ({ page }) => {
+  test('Ajustes: grupos con título, filas que se abren en su sitio y Borrar todo al final (ADR 267)', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: CUENTAS, perfil: { nombre: 'Laura', smmlv: 1750905 } }));
     await page.goto('/#config');
-    const filas = page.locator('#sec-config .config-fila__boton');
-    await expect(filas.first()).toBeVisible({ timeout: 10_000 });
-    // ADR 136 D1: "Tú y tu familia" primero, con la inicial en la teja.
-    await expect(page.locator('#sec-config .config-grupo__label').first()).toHaveText('Tú y tu familia');
-    await expect(filas.first()).toContainText('Laura');
+    await expect(page.locator('#sec-config .config-yo')).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('#sec-config .config-grupo__label')).toHaveText(['Tú', 'Valores al día', 'Tu información', 'Finko']);
+    await expect(page.locator('.config-yo__nombre')).toHaveText('Laura');
+    // ADR 267: todo cabe en unas dos pantallas de 844 px.
     const alto = await page.evaluate(() => document.querySelector('#sec-config').getBoundingClientRect().height);
-    expect(alto).toBeLessThan(1500);
+    expect(alto).toBeLessThan(1700);
+    // Cada fila que se toca mide al menos 44 px.
+    const bajas = await page.evaluate(() => [...document.querySelectorAll('#sec-config .config-fila__boton, #sec-config .config-yo__nivel, #sec-config .config-yo__editar')]
+      .filter(el => el.getBoundingClientRect().height < 44).length);
+    expect(bajas).toBe(0);
 
-    // El candado se abre en su sitio, con su formulario.
+    // Proteger tus datos se abre en su sitio, con el candado.
     await expect(page.locator('#form-bloqueo-crear')).toBeHidden();
     await page.locator('[data-fila="bloqueo"]').click();
     await expect(page.locator('#form-bloqueo-crear')).toBeVisible();
 
-    // Cambiar el tema, con el interruptor de su fila (ADR 136 D1), repinta el
-    // panel: lo abierto sigue abierto.
-    await page.locator('label[for="toggle-tema"]').click();
-    await expect(page.locator('.config-tema-fila .config-fila__estado')).toHaveText('Apagado');
+    // Abrir otra fila no cierra la que estaba abierta.
+    await page.locator('[data-fila="legal"]').click();
+    await expect(page.locator('#config-fila-legal [data-action="abrir-legal"]').first()).toBeVisible();
     await expect(page.locator('#form-bloqueo-crear')).toBeVisible();
+
+    // Borrar todo va aparte y al final.
+    await expect(page.locator('#panel-config > .config-peligro:last-child [data-action="resetear-app"]')).toBeVisible();
   });
+  for (const ancho of [320, 360, 393]) {
+    test(`Ajustes a ${ancho} px y letra al 130 %: los niveles y los nombres caben enteros (ADR 267)`, async ({ page }) => {
+      await page.setViewportSize({ width: ancho, height: 800 });
+      await page.addInitScript(() => {
+        document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '20.8px'; });
+      });
+      await sembrar(page, estadoBase({ cuentas: CUENTAS, perfil: { nombre: 'Esteban Restrepo', smmlv: 1750905 }, config: { ultimaVersionVista: 9999, nivel: 'avanzado' } }));
+      await page.goto('/#config');
+      await expect(page.locator('.config-yo')).toBeVisible({ timeout: 10_000 });
+      const problemas = await page.evaluate(() => {
+        const mal = [];
+        for (const t of document.querySelectorAll('.config-yo__nivel span')) {
+          const a = t.getBoundingClientRect(); const c = t.parentElement.getBoundingClientRect();
+          if (a.left < c.left - 0.5 || a.right > c.right + 0.5) mal.push(`nivel ${t.textContent}`);
+        }
+        for (const el of document.querySelectorAll('#panel-config *')) {
+          const r = el.getBoundingClientRect();
+          if (r.width > 0 && (r.right > window.innerWidth + 0.5 || r.left < -0.5)) mal.push(`fuera ${el.className}`);
+        }
+        // Ninguna palabra partida en dos renglones.
+        for (const el of document.querySelectorAll('.config-yo__nombre, .config-fila__nombre, .config-valor__nombre, .config-yo__nivel span')) {
+          const rango = document.createRange(); rango.selectNodeContents(el);
+          const renglones = new Set([...rango.getClientRects()].map(x => Math.round(x.top))).size;
+          if (renglones > el.textContent.trim().split(/\s+/).length) mal.push(`partida ${el.textContent.trim()}`);
+        }
+        return mal;
+      });
+      expect(problemas).toEqual([]);
+    });
+  }
+
   test('al bajar, la barra de lentes queda arriba y sigue llevando a su lente (ADR 113)', async ({ page }) => {
     test.skip(new Date().getDate() < 8, 'la lista del mes aún no se desplaza');
     await seedConGastos(page);
@@ -793,7 +821,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await page.locator('#modal-dia-calendario [data-action="agenda-ver-en-por-pagar"]').first().click();
     await expect(page.locator('#sec-compromisos.active')).toBeVisible();
     // D1 (N7): la tarjeta pedida se marca al llegar.
-    await expect(page.locator('#lista-compromisos .deuda-card.list-item--nuevo')).toHaveCount(1, { timeout: 3_000 });
+    await expect(page.locator('#sec-compromisos .list-item--nuevo')).toHaveCount(1, { timeout: 3_000 });
 
     // D7 (A2): un enlace de texto tiene zona táctil de 44.
     const zona = await page.evaluate(() => {
@@ -818,51 +846,28 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect(page.locator('#sec-metas .bloque-ahorro__para')).toHaveCount(0);
   });
 
-  test('Fijos y Deudas van por urgencia, marcan con un círculo y la fila abre su hoja (ADR 117 D1, ADR 132 D7, ADR 179 D1)', async ({ page }) => {
+  test('Fijos empieza por lo vencido; en Deudas la fila abre su hoja (ADR 117 D1, ADR 132 D7, ADR 179 D1)', async ({ page }) => {
     test.skip(new Date().getDate() < 3, 'hace falta que los días 1 y 2 del mes ya hayan pasado');
     await seedPorPagar(page);
     await page.goto('/#compromisos');
     // ADR 179 D1: en el teléfono Por pagar cae en la pestaña con algo vencido.
     await expect(page).toHaveURL(/#fijos$/, { timeout: 10_000 });
-    const grupos = page.locator('#lista-compromisos .porpagar-grupo__head span[id]');
-    // GAS.7d (ADR 179 D4): en Fijos el grupo es "Vencido", sin la línea de
-    // orden (OB.1 sigue en escritorio).
-    await expect(grupos.first()).toHaveText('Vencido', { timeout: 10_000 });
-    await expect(page.locator('.porpagar-grupo__orden')).toHaveCount(0);
-    // VIS.1b (ADR 168 D5): la semilla ya pagó Netflix, así que la línea de
-    // "Toca el círculo" no sale; quien no ha pagado nada la ve (unitaria).
-    await expect(page.locator('.porpagar-ayuda')).toHaveCount(0);
-    // GAS.9b (ADR 183 D2): la pestaña muestra solo su tipo; con un vencido no
-    // hay lote, y su tarjeta suelta sigue oculta.
-    await expect(page.locator('.deuda-card--fila[data-id="d1"]')).toHaveCount(0);
-    await expect(page.locator('.porpagar-grupo__pie [data-action="compromisos-pagar-lote"]')).toHaveCount(0);
+    // ADR 277 D1: lo vencido va primero, en rojo y con palabras.
+    await expect(page.locator('#sec-compromisos .fijo-grande--vencido')).toContainText('Venció', { timeout: 10_000 });
+    // GAS.9b (ADR 183 D2): la pestaña muestra solo su tipo.
+    await expect(page.locator('#sec-compromisos [data-action="fijo-ver"][data-id="d1"]')).toHaveCount(0);
     await expect(page.locator('#lote-compromisos')).toBeHidden();
 
     await page.locator('#sec-compromisos .bloque-tabs__tab[data-section="deudas"]').click();
     await expect(page).toHaveURL(/#deudas$/);
 
-    // GAS.8e (ADR 182 D5): Deudas es el inventario. La fila dice cómo se paga
-    // ("Cuota $X · día N", GAS.10g, ADR 185 D8) y lo que falta; la cuota
-    // vencida trae su pastilla roja, que abona.
-    const fila = page.locator('.deuda-inv__fila[data-id="d1"]');
-    // GAS.15c (ADR 191 D8): la entidad y el día; el aviso en su línea y "Pagar" aparte.
-    // SIT.1b (ADR 202 D6): la entidad sola y la cuota con palabras.
-    // SIT.2b (ADR 203 D6): la cuota sola; la entidad la dice el logo.
-    await expect(fila.locator('.deuda-inv__meta')).toHaveText(['Cuota de $420.000']);
-    await expect(fila.locator('.deuda-inv__monto')).toHaveText('$3.200.000');
-    await expect(fila.locator('.deuda-inv__vencida-texto')).toContainText('Cuota vencida hace');
-    const pagar = fila.locator('button.deuda-inv__pagar');
-    await expect(pagar).toHaveText('Pagar');
-    // Zona sensible de 44 (R4) por encima del botón de la fila.
-    const zona = await pagar.evaluate(el => getComputedStyle(el, '::before').height);
-    expect(zona).toBe('44px');
-    await pagar.click();
-    await expect(page.locator('#modal-abono[data-open]')).toBeVisible();
-    await page.keyboard.press('Escape');
-    await expect(page.locator('#modal-abono[data-open]')).toHaveCount(0);
+    // ADR 283: lo vencido va primero y "Ya lo pagué" pregunta de dónde salió si no se sabe.
+    await expect(page.locator('.deu-toca')).toContainText('Venció');
+    await expect(page.locator('.deu-toca')).toContainText('$420.000');
+    await expect(page.locator('.deu-lista [data-id="d1"]')).toContainText('$3.200.000');
 
-    // La fila entera abre la hoja de la deuda, armada con sus datos.
-    await fila.locator('.list-item__detalle').click();
+    // Su ficha completa, desde "Corregir".
+    await abrirFichaDeLaDeuda(page, 'd1');
     const hoja = page.locator('#modal-detalle-fila[data-open]');
     await expect(hoja.locator('.detalle-fila__titulo')).toHaveText('Tarjeta Visa Bancolombia');
     // GAS.20g (ADR 209 D13): su papel, con los renglones que se tocan.
@@ -870,42 +875,6 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect(hoja.locator('.papel__fila .papel__k-chico')).toHaveText([/^Cuota de /, 'Se paga', 'Tasa de interés', 'Cuotas que faltan']);
     await expect(hoja.locator('.ficha-papel__acciones [data-target-action="abrir-abono"]')).toHaveText('Abonar $420.000');
     await expect(hoja.locator('.ficha-fijo__papelera')).toHaveAttribute('aria-label', 'Eliminar esta deuda');
-  });
-
-  test('Límites: los topes son filas en una tarjeta y cada una abre su hoja (ADR 132 D8)', async ({ page }) => {
-    await sembrar(page, estadoBase({
-      cuentas: CUENTAS,
-      presupuestos: [
-        { id: 'p1', categoria: 'Restaurantes', montoMensual: 200_000, activo: true, fechaCreacion: '2026-01-01T00:00:00.000Z' },
-        { id: 'p2', categoria: 'Mercado', montoMensual: 600_000, activo: true, fechaCreacion: '2026-01-01T00:00:00.000Z' },
-      ],
-      gastos: [
-        { id: 'g1', categoria: 'Restaurantes', monto: 215_900, fecha: fechaDelMes(1), cuentaId: 'c1' },
-        { id: 'g2', categoria: 'Mercado', monto: 300_700, fecha: fechaDelMes(1), cuentaId: 'c1' },
-        { id: 'g3', categoria: 'Ropa', monto: 159_900, fecha: fechaDelMes(1), cuentaId: 'c1' },
-      ],
-    }));
-    await page.goto('/#presupuesto');
-    const filas = page.locator('.limites-lista .limite-fila');
-    await expect(filas).toHaveCount(2, { timeout: 10_000 });
-    await expect(page.locator('.envelope')).toHaveCount(0);
-    // GAS.15j (ADR 196 D1): una lista, lo usado y el estado en la barra, sin
-    // la suma de los límites al pie.
-    await expect(page.locator('.estilo-olla')).toHaveCount(0);
-    await expect(filas.first()).toHaveAttribute('data-estado', 'excedido');
-    await expect(filas.nth(1)).toHaveAttribute('data-estado', 'ok');
-    await expect(filas.first().locator('.limite-fila__queda')).toHaveText(/Te pasaste\s*\$15\.900/);
-    await expect(filas.first().locator('.limite-fila__uso')).toHaveText('$215.900 de $200.000');
-    await expect(page.locator('.envelope-huerfanas__btn').first()).toContainText('Límite');
-
-    await filas.first().locator('.list-item__detalle').click();
-    const hoja = page.locator('#modal-detalle-fila[data-open]');
-    await expect(hoja.locator('.detalle-fila__titulo')).toHaveText('Restaurantes');
-    await expect(hoja.locator('.detalle-limite__estado')).toHaveText('Pasó su límite por $15.900 · 108%');
-    await expect(hoja.locator('.detalle-fila__accion')).toHaveText(['Cambiar el límite', 'Quitar este límite']);
-    await hoja.locator('[data-target-action="editar-presupuesto"]').click();
-    await expect(page.locator('#modal-presupuesto[data-open]')).toBeVisible();
-    await expect(page.locator('#modal-detalle-fila[data-open]')).toHaveCount(0);
   });
 
   test('Nuevo gasto: pregunta en frase y "Sale de" se cambia en el desplegable de Finko (ADR 132 D9, 142 D4)', async ({ page }) => {
@@ -916,7 +885,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
       ],
     }));
     await page.goto('/#gast');
-    await page.locator('.nav-item--registrar').click();
+    await hacer(page, 'nuevo-gasto');
     const form = page.locator('#form-gasto');
     await expect(form.locator('.pmonto__q')).toHaveText('¿Cuánto gastaste?', { timeout: 10_000 });
     expect(await form.locator('.pmonto__q').evaluate(el => getComputedStyle(el).textTransform)).toBe('none');
@@ -994,17 +963,17 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await seedConGastos(page);
     await page.goto('/#gast');
     test.skip(!(await page.evaluate(() => Array.isArray(window.__vigias))), 'este Chromium no trae CloseWatcher');
-    const fila = page.locator('#lista-gastos .list-item--detalle').first();
+    const fila = page.locator('#lista-gastos .dia-gasto').first();
     await expect(fila).toBeVisible({ timeout: 10_000 });
-    await fila.locator('.list-item__detalle').click();
-    await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(1);
+    await fila.click();
+    await expect(page.locator('#modal-dia[data-open]')).toHaveCount(1);
 
     await page.evaluate(() => window.__vigias.at(-1).close());
-    await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(0);
+    await expect(page.locator('#modal-dia[data-open]')).toHaveCount(0);
     await expect(page).toHaveURL(/#gast$/);
   });
 
-  test('Deudas termina en "¿Cómo salir más rápido?" y el plan se abre en su hoja (ADR 119 D1, ADR 132 D10, ADR 182 D5)', async ({ page }) => {
+  test('Deudas recomienda cómo pagar y "Ver mi plan" abre el orden, lo de más y la comparación (ADR 283)', async ({ page }) => {
     await sembrar(page, estadoBase({
       cuentas: CUENTAS,
       compromisos: [
@@ -1014,59 +983,23 @@ test.describe('MV2 - móvil (ADR 098)', () => {
           cuotaMensual: 100_000, frecuencia: 'Mensual', diaPago: 28, activo: true, tasa: 0 },
       ],
     }));
-    // GAS.8d (ADR 182 D4): el plan para salir vive en Deudas, no en Por pagar.
-    // GAS.8e (D5): va en la puerta de las entidades, como sugerencia girasol.
     await page.goto('/#deudas');
-    const entrada = page.locator('#lista-compromisos .plan-salida--sugerencia');
-    await expect(entrada).toBeVisible({ timeout: 10_000 });
-    // GAS.13h (ADR 188 D7): la tarjeta "Finko revisó tus deudas".
-    // SIT.1b (ADR 202 D6): el rótulo, sin el conteo; el titular y el enlace debajo.
-    await expect(entrada.locator('.plan-salida__titulo')).toHaveText('Finko revisó tus deudas');
-    await expect(entrada.locator('.plan-salida__enlace')).toBeVisible();
+    const lista = page.locator('#lista-compromisos');
+    await expect(lista).toContainText('Qué pagar primero', { timeout: 10_000 });
     await expect(page.locator('#plan-salida-entrada')).toBeEmpty();
-    // El simulador ya no ocupa la sección: vive en la hoja.
     await expect(page.locator('#sec-compromisos > #estrategia-pago')).toHaveCount(0);
 
-    await entrada.click();
-    const hoja = page.locator('#modal-plan-salida[data-open]');
-    // GAS.15a (ADR 190): la página 8 del lienzo. La recomendación primero.
-    await expect(hoja.locator('#plan-hoja-titulo')).toHaveText('Tu plan para salir de deudas');
-    await expect(hoja.locator('.plan-reco__eyebrow')).toHaveText(/finko te recomienda/i);
-    await expect(hoja.locator('.plan-cambia__dato')).toHaveCount(3);
-    await expect(hoja.locator('.plan-orden__fila')).toHaveCount(2);
-    await expect(hoja.locator('.plan-hoja__aplicar')).toHaveText('Aplicar este plan');
-
-    // Comparar: el extra en chips y las formas de pagar. El préstamo del
-    // hermano no cobra interés: no hay qué unificar (ADR 189 D5, regla 6).
-    await hoja.locator('[data-action="plan-ver-comparar"]').click();
-    await expect(hoja.locator('#plan-hoja-titulo')).toHaveText('Compara formas de pagar');
-    await hoja.locator('.plan-cmp__chip[data-monto="100000"]').click();
-    await expect(hoja.locator('.plan-cmp__chip[data-monto="100000"]')).toHaveAttribute('aria-pressed', 'true');
-    await expect(hoja.locator('.plan-cmp__nombre')).toHaveText(['Avalancha', 'Bola de nieve', 'Seguir como vas']);
-    const otra = hoja.locator('.plan-cmp__opcion[aria-pressed="false"]');
-    const nombreOtra = (await otra.locator('.plan-cmp__nombre').textContent()).trim();
-    await otra.click();
-    await expect(hoja.locator('.plan-cmp__opcion--activa .plan-cmp__nombre')).toHaveText(nombreOtra);
-    await expect(hoja.locator('.plan-hoja__aplicar')).toHaveText(`Aplicar ${nombreOtra}`);
-
-    // De vuelta: es "Tu elección" y el extra va a la primera del orden.
-    await hoja.locator('[data-action="plan-volver"]').click();
-    await expect(hoja.locator('.plan-reco__eyebrow')).toHaveText(/tu elección/i);
-    await expect(hoja.locator('.plan-reco__nombre')).toHaveText(nombreOtra);
-    await expect(hoja.locator('.plan-orden__estado--primera')).toHaveText('Aquí va el extra');
-    await expect(hoja.locator('.plan-cambia__dato').nth(2)).toContainText('$100.000');
-
-    // Cómo funciona, mes a mes.
-    await hoja.locator('[data-action="plan-ver-como"]').click();
-    await expect(hoja.locator('.plan-hoja__subtitulo')).toHaveText('Cómo funciona, mes a mes');
-    await expect(hoja.locator('.plan-como__fila')).toHaveCount(2);
-
-    // Aplicar: con extra sube las cuotas, tras confirmar, y la hoja se cierra.
-    await hoja.locator('.plan-hoja__aplicar').click();
-    await page.locator('[data-role="confirmar"]').click();
-    await expect(page.locator('#modal-plan-salida[data-open]')).toHaveCount(0);
-    await expect.poll(async () => (await leerEstado(page)).compromisos
-      .reduce((a, c) => a + (Number(c.cuotaMensual) || 0), 0)).toBe(620_000);
+    await lista.locator('[data-action="deuda-plan"]').click();
+    const hoja = page.locator('#modal-deuda[data-open]');
+    await expect(hoja.locator('#deuda-hoja-titulo')).toHaveText('Qué pagar primero');
+    await expect(hoja.locator('.deu-orden li')).toHaveCount(2);
+    // $100.000 más viene elegido; otro valor cambia el plan y se guarda.
+    await expect(hoja.locator('[data-action="deuda-extra"][aria-pressed="true"]')).toHaveText('$100.000');
+    await hoja.locator('[data-action="deuda-extra"][data-valor="50000"]').click();
+    await expect(hoja.locator('[data-action="deuda-extra"][aria-pressed="true"]')).toHaveText('$50.000');
+    await expect.poll(async () => (await leerEstado(page)).config.planDeudas?.extra).toBe(50_000);
+    // El plan guía: no cambia las cuotas de nadie.
+    expect((await leerEstado(page)).compromisos.reduce((a, c) => a + (Number(c.cuotaMensual) || 0), 0)).toBe(520_000);
   });
 
   test('la ficha del gasto dice de qué cuenta salió, cómo va su límite y lleva a sus gastos del mes (ADR 119 D2, 142 D6)', async ({ page }) => {
@@ -1078,12 +1011,13 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await page.goto('/#gast');
     // GAS.7c (ADR 179 D3): la semilla junta varios gastos en el día de hoy y
     // el día se pliega; "N gastos más" lo abre.
-    await expect(page.locator('#lista-gastos .list-item--detalle').first()).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('#lista-gastos .dia-gasto').first()).toBeVisible({ timeout: 10_000 });
     const mas = page.locator('#lista-gastos [data-action="gastos-dia-mas"]');
     if (await mas.count()) await mas.first().click();
-    const fila = page.locator('#lista-gastos .list-item--detalle[data-id="g0"]');
+    const fila = page.locator('#lista-gastos .dia-gasto[data-id="g0"]');
     await expect(fila).toBeVisible({ timeout: 10_000 });
-    await fila.locator('.list-item__detalle').click();
+    await fila.click();
+    await page.locator('#modal-dia[data-open] [data-action="recibo-datos"]').click();
     const hoja = page.locator('#modal-gasto[data-open]');
     await expect(hoja.locator('#gasto-papel-categoria')).toHaveText('Mercado');
     await expect(hoja.locator('#gasto-papel-cuenta')).toContainText('Nequi');
@@ -1098,23 +1032,18 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await expect(page.locator('#lista-movimientos .list-item')).toHaveCount(4);
   });
 
-  test('con el texto al 200 %, el monto se queda arriba entero y las lentes van en dos líneas (ADR 117 D4, ADR 202 D1)', async ({ page }) => {
+  test('con el texto al 200 %, el monto del fijo sigue entero y las lentes van en dos líneas (ADR 117 D4, ADR 202 D1)', async ({ page }) => {
     await seedPorPagar(page);
     // GAS.8e (ADR 182 D5): las filas de una línea con su monto son las de
     // Fijos (GAS.9b, ADR 183 D2: solo fijos).
     await page.goto('/#fijos');
-    await expect(page.locator('.deuda-card--fila').first()).toBeVisible({ timeout: 10_000 });
+    const fila = page.locator('#compromisos-hero .fijo-cabeza');
+    await expect(fila).toBeVisible({ timeout: 10_000 });
     await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
-
-    const fila = page.locator('.deuda-card--fila[data-id="f1"]');
-    const nombre = await fila.locator('.deuda-card__nombre').boundingBox();
-    const monto = await fila.locator('.deuda-card__saldo').boundingBox();
-    // SIT.1b (ADR 202 R5): la cifra no se mueve: arriba a la derecha, aunque
-    // el nombre tenga que empezar debajo.
-    expect(monto.y).toBeLessThanOrEqual(nombre.y + 1);
+    const monto = await fila.locator('.dia-total').boundingBox();
     expect(monto.x + monto.width).toBeLessThanOrEqual(390);
     // El monto entero, sin cortes, y nada se desliza a lo ancho.
-    expect(await fila.locator('.deuda-card__saldo').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    expect(await fila.locator('.dia-total').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
     const lente = page.locator('#sec-compromisos .bloque-tabs__tab.active .bloque-tabs__label');
@@ -1238,13 +1167,16 @@ test.describe('MV2 - escritorio sin cambios', () => {
     await expect(page.locator('.cal-card__sub-mes')).toBeVisible();
   });
 
-  test('Ajustes conserva sus bloques abiertos y su orden (ADR 112)', async ({ page }) => {
+  test('Ajustes conserva sus bloques abiertos (ADR 112)', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: CUENTAS }));
     await page.goto('/#config');
     await expect(page.locator('#form-perfil')).toBeVisible({ timeout: 10_000 });
     await expect(page.locator('#sec-config .config-fila__boton')).toHaveCount(0);
-    await expect(page.locator('#sec-config .config-grupo__label').first()).toHaveText('La app');
-    await expect(page.locator('#toggle-atajos')).toBeAttached();
+    // ADR 250: el mismo orden del teléfono.
+    await expect(page.locator('#sec-config .config-grupo__label').first()).toHaveText('Tú y tu familia');
+    // ADR 265: el interruptor de los atajos vive en su lista, no en Ajustes.
+    await expect(page.locator('#panel-config #toggle-atajos')).toHaveCount(0);
+    await expect(page.locator('#modal-atajos #toggle-atajos')).toBeAttached();
   });
 
   test('Distribuir desde Inicio sigue llevando a Mis cuentas (ADR 110 D1)', async ({ page }) => {
@@ -1379,13 +1311,12 @@ test.describe('MV2.30 - Metas en el teléfono (ADR 133 D5)', () => {
     await page.keyboard.press('Escape');
     await expect(page.locator('#modal-abono-meta[data-open], #modal-aporte-meta[data-open]')).toHaveCount(0);
 
-    // El botón de la grande aporta; "Nueva meta" al final abre el formulario.
+    // El botón de la grande aporta; una nueva es del + (ADR 288).
     await page.locator('.meta-sig[data-id="m1"] .meta-sig__aportar').click();
     await expect(page.locator('#modal-abono-meta[data-open], #modal-aporte-meta[data-open]')).toHaveCount(1);
     await page.keyboard.press('Escape');
     await expect(page.locator('#modal-abono-meta[data-open], #modal-aporte-meta[data-open]')).toHaveCount(0);
-    await page.locator('.metas-nueva__btn').click();
-    await expect(page.locator('#modal-meta[data-open]')).toHaveCount(1);
+    await expect(page.locator('#sec-metas [data-action="nueva-meta"]:visible')).toHaveCount(0);
   });
 });
 
@@ -1405,7 +1336,6 @@ test.describe('MV2.30 - Inversión en el teléfono (ADR 133 D6)', () => {
     await expect(page.locator('.inv-etapa__tag')).toHaveText('Aprendiendo');
     // GAS.4a (ADR 157 D2): el primario del encabezado se oculta y el central lo dispara.
     await expect(page.locator('#sec-inversion .section__header [data-action="inversion-nueva"]')).toBeAttached();
-    await expect(page.locator('.nav-item--registrar')).toHaveAttribute('aria-label', 'Nueva inversión');
 
     await page.locator('.inv-fila[data-id="v1"] .list-item__detalle').click();
     const hoja = page.locator('#modal-detalle-fila');
@@ -1441,8 +1371,9 @@ test.describe('CYA.1 - Calendario en el teléfono (ADR 211)', () => {
     await expect(page.locator('#sec-agenda .section__linea')).toHaveText('Tus pagos e ingresos con fecha');
     await expect(page.locator('.cal-banda .hero-agenda__label')).toHaveText(/^Te (queda|falta) en [a-z]+$/);
     await expect(page.locator('.cal-banda .cal-banda__pill')).toHaveCount(2);
-    await expect(page.locator('.cal-banda .hero-agenda__ojo')).toBeVisible();
-    await expect(page.locator('#sec-agenda > .section__header .section__ojo')).toBeHidden();
+    // ADR 273 D3: el ojo va en el encabezado, como en todas; el de la banda se calla.
+    await expect(page.locator('.cal-banda .hero-agenda__ojo')).toBeHidden();
+    await expect(page.locator('#sec-agenda > .section__header .section__ojo')).toBeVisible();
     await expect(page.locator('.cal-mes__s')).toContainText('8 pagos');
     await expect(page.locator('.cal-ley')).toContainText('Sale un pago');
     expect(await page.locator('#panel-agenda .cal-agenda .cal-ev').count()).toBeGreaterThan(0);
@@ -1502,7 +1433,7 @@ test.describe('MV2.30 - Análisis en el teléfono (ADR 134 D7)', () => {
     await page.goto('/#analisis');
     await expect(page.locator('#sec-analisis.active')).toBeVisible({ timeout: 10_000 });
 
-    // ADR 211 D1: la línea del lienzo vuelve bajo el título.
+    // ADR 273 D3: la línea sigue en el DOM para escritorio; en el teléfono la dice el (?).
     await expect(page.locator('#sec-analisis .section__linea')).toHaveText('Qué pasa con tu dinero y por qué');
     await expect(page.locator('#panel-analisis details.analisis-grupo')).toHaveCount(0);
     // Entra por Tus gastos.
@@ -1668,7 +1599,7 @@ test.describe('MV2.30 - Mis cuentas en el teléfono (ADR 135 D1 a D3)', () => {
     // MCD.1a: en la fila, la línea corta; la larga sigue en la hoja.
     await expect(page.locator('#lista-ingresos .list-item__subtitle')).toHaveText(/Llega el 1$/);
     await expect(page.locator('#ingresos-nudge-proximo')).toBeHidden();
-    await expect(page.locator('#ingresos-altas [data-action="nuevo-ingreso-puntual"]')).toHaveText('De una vez');
+    await expect(page.locator('#ingresos-altas button:visible')).toHaveText(['Ingreso fijo']);
 
     // MCD.1a: "Reparte" se compacta en una fila; los grupos, en escritorio.
     const reparte = page.locator('.distribuir-card');
@@ -1738,7 +1669,7 @@ test.describe('FORM.2e - Nueva deuda por preguntas (ADR 142 D5; papel y teclado,
   test('GAS.15b (ADR 191): la deuda con una persona, sin volver a preguntar con quién; una cuota cada mes', async ({ page }) => {
     await sembrar(page, estadoBase({ cuentas: CUENTAS }));
     await page.goto('/#deudas');
-    await page.locator('.deudas-vacio [data-tipo="deuda-personal"]').click();
+    await page.locator('[data-quien="persona"]').click();
     const form = page.locator('#modal-compromiso[data-open] #form-compromiso');
     const titulo = form.locator('[data-preguntas-t]');
     await expect(titulo).toHaveText('¿A quién le debes?');
@@ -1841,7 +1772,7 @@ test.describe('FORM.2f - Gasto fijo y cuenta por preguntas (ADR 142 D5)', () => 
     await expect(form.locator('#gfijo-papel-cuando .papel__v-fila')).toHaveText('El 15 de cada mes');
     await expect(form.locator('#gfijo-papel-cuando .papel__sub')).toHaveText(/^El próximo, el 15 de /);
     await expect(falta).toBeHidden();
-    await expect(form.locator('.papel__mas-t')).toHaveText(['Débito automático', 'Número de contrato', 'Nota', 'Primer pago']);
+    await expect(form.locator('.papel__mas-t')).toHaveText([/^Pago automático/, /^Número de contrato/, /^Nota/]);
     await expect(form.locator('#gfijo-mas > .form-disclosure__trigger')).toBeHidden();
     await form.locator('button[type="submit"]').click();
     await expect(page.locator('#modal-gasto-fijo[data-open]')).toHaveCount(0);
@@ -1949,7 +1880,7 @@ test.describe('FORM.2f - Gasto fijo y cuenta por preguntas (ADR 142 D5)', () => 
     for (const t of ['5', '0', '0', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
     await form.locator('[data-preguntas-seguir]').click();
     // GMF.1 (ADR 165): una de ahorros dice si es la marcada exenta del 4x1000.
-    await expect(titulo).toHaveText('¿Es tu cuenta marcada del 4x1000?');
+    await expect(titulo).toHaveText('¿Esta cuenta está exenta del 4x1000 (GMF)?');
     await form.locator('#form-group-4x1000 .chip-cat:has(input[value="si"])').click();
     await expect(titulo).toHaveText('Así queda tu cuenta');
     await form.locator('button[type="submit"]').click();
@@ -2000,7 +1931,7 @@ test.describe('MV2.30 - Me deben en el teléfono (ADR 135 D7 y D8)', () => {
     await page.goto('/#personales');
     await expect(page.locator('#sec-personales.active')).toBeVisible({ timeout: 10_000 });
 
-    // MCD.1f (ADR 210 D8): la frase vuelve a la cabecera.
+    // ADR 273 D3: la frase sigue en el DOM para escritorio; en el teléfono la dice el (?).
     await expect(page.locator('#sec-personales .section__linea')).toHaveText('Dinero que prestaste y te van a devolver');
     await expect(page.locator('.medeben-total__cifra')).toHaveText('$270.000');
     await expect(page.locator('.medeben-grupo__titulo')).toHaveText(['Sin fecha pactada']);

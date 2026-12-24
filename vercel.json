@@ -1,4 +1,6 @@
 {
+  "buildCommand": "node scripts/publicar.js",
+  "outputDirectory": "dist",
   "headers": [
     {
       "source": "/(.*)\\.js",
@@ -18,9 +20,9 @@
         { "key": "X-Frame-Options",            "value": "DENY" },
         { "key": "X-Content-Type-Options",     "value": "nosniff" },
         { "key": "Referrer-Policy",            "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy",         "value": "notifications=(self), camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=()" },
+        { "key": "Permissions-Policy",         "value": "notifications=(self), camera=(), microphone=(self), geolocation=(), payment=(), usb=(), serial=()" },
         { "key": "Strict-Transport-Security",  "value": "max-age=63072000; includeSubDomains; preload" },
-        { "key": "Content-Security-Policy",    "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://dqfpryvnerbluxmboick.supabase.co https://api.frankfurter.dev; manifest-src 'self'; worker-src 'self'; frame-ancestors 'none'" }
+        { "key": "Content-Security-Policy",    "value": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://dqfpryvnerbluxmboick.supabase.co https://api.frankfurter.dev https://www.datos.gov.co; manifest-src 'self'; worker-src 'self'; frame-ancestors 'none'" }
       ]
     },
     {

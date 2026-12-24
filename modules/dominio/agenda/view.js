@@ -14,12 +14,15 @@
 import { S } from '../../core/state.js';
 import { f, esc as _esc, hoy, fechaLegible } from '../../infra/utils.js';
 import { icon, tejaCategoria } from '../../infra/icons.js';
-import { resolverMarca, tejaMarca } from '../../infra/marcas.js';
+import { marcaDePago } from '../../infra/fila-pago.js';
+import { tejaMarca } from '../../infra/marcas.js';
 import { CATEGORIA_INGRESO_ICONO, iconoDeCategoriaGasto } from '../../core/constants.js';
 import { SALDO_MASCARA, SALDO_MASCARA_CUENTA } from '../../infra/render.js';
 import { LABEL_TIPO, ICONO_TIPO, calcularAbonosDelMes, estadoPagoMes } from '../compromisos/logic.js';
 import { pagosPendientesDelMes, resumenObligaciones, tituloObligaciones } from '../../infra/estado-obligacion.js';
 import { eventosDelMes, eventosIngresosDelMes, eventosMetasDelMes, totalEventosDelMes, totalDia, tiposPresentesEnMes, flujoDelMes, pendientesDePagoDelMes } from './logic.js';
+import { recordatoriosDelMes } from './recordatorios.js';
+import { htmlRecordatorioDelDiaEscritorio, htmlNuevoRecordatorioDelDia, htmlTusRecordatorios } from './hoja-recordatorio.js';
 import { fraseLoProximo } from './listas.js';
 import { htmlCalendarioTelefono, htmlTacoDia } from './telefono.js';
 import { montosOcultos } from '../../infra/privacidad.js';
@@ -217,6 +220,12 @@ export function renderAgenda() {
     eventos[d] = eventos[d] ? [...eventos[d], ...evs] : [...evs];
   }
 
+  // MEJ.6c (ADR 292): los recordatorios propios van en su propio mapa. No son
+  // dinero: ninguna suma, ni el lote, ni lo vencido los ve.
+  const listaRecs = Array.isArray(S.recordatorios) ? S.recordatorios : [];
+  const recordatorios = recordatoriosDelMes(listaRecs, _viewYear, _viewMonth);
+  const nRecsMes = Object.values(recordatorios).reduce((n, rs) => n + rs.length, 0);
+
   // CAL.3: al entrar a la sección, si hoy tiene compromisos/ingresos y no
   // hay ningún día ya seleccionado, cargar su detalle automáticamente. Solo
   // se dispara si `marcarEntradaSeccion()` armó el flag (ver su doc); un
@@ -254,14 +263,14 @@ export function renderAgenda() {
   // día vacío), `_renderDetalleDia` muestra un estado vacío explícito en
   // vez de cerrarse solo (CAL.3).
   const detalleHtml = enEscritorio && _diaSeleccionado !== null
-    ? _renderDetalleDia(eventos[_diaSeleccionado] ?? [], _viewYear, _viewMonth, _diaSeleccionado)
+    ? _renderDetalleDia(eventos[_diaSeleccionado] ?? [], _viewYear, _viewMonth, _diaSeleccionado, recordatorios[_diaSeleccionado] ?? [])
     : '';
   // ADR 118: en el teléfono el detalle va en la hoja del día, no bajo el mes.
   // ADR 211 D6: y la hoja es un taco (agenda/telefono.js).
   const hojaDia = document.getElementById('dia-calendario-body');
   if (hojaDia) {
     hojaDia.innerHTML = !enEscritorio && _diaSeleccionado !== null
-      ? htmlTacoDia({ eventos, year: _viewYear, month: _viewMonth, dia: _diaSeleccionado, hoyISO: hoy() })
+      ? htmlTacoDia({ eventos, year: _viewYear, month: _viewMonth, dia: _diaSeleccionado, hoyISO: hoy(), recordatorios })
       : '';
   }
 
@@ -314,10 +323,11 @@ export function renderAgenda() {
   // banda en el bosque, el mes con cuatro marcas y la agenda partida por tu
   // próximo ingreso. Mismos mapas y el mismo lote; el día sigue en su hoja.
   if (!enEscritorio) {
-    const sinNada = compromisos.length === 0 && ingresos.length === 0 && totalEventosDelMes(eventos) === 0;
+    const sinNada = compromisos.length === 0 && ingresos.length === 0 && totalEventosDelMes(eventos) === 0
+      && listaRecs.length === 0;
     el.innerHTML = htmlCalendarioTelefono({
       eventos, year: _viewYear, month: _viewMonth, hoyISO: hoy(), diaSel: _diaSeleccionado,
-      vencidosPorDia, lote: vencidosBanda, pendientes, sinNada,
+      vencidosPorDia, lote: vencidosBanda, pendientes, sinNada, recordatorios, listaRecordatorios: listaRecs,
     });
     return;
   }
@@ -330,14 +340,15 @@ export function renderAgenda() {
     ${_renderBandaMes(eventos, _viewYear, _viewMonth, prefijoMes, vencidosBanda)}
     <div class="cal-fila">
       <article class="cal-card">
-        ${_renderCabecera(_viewYear, _viewMonth, eventosComp, eventosIng, eventosMeta)}
+        ${_renderCabecera(_viewYear, _viewMonth, eventosComp, eventosIng, eventosMeta, nRecsMes)}
         ${_renderDiasSemana()}
-        ${_renderGrid(_viewYear, _viewMonth, eventos, vencidosPorDia)}
-        ${_renderLeyenda(eventos, { vencidos: Object.keys(vencidosPorDia).length > 0, esMesEnCurso })}
+        ${_renderGrid(_viewYear, _viewMonth, eventos, vencidosPorDia, recordatorios)}
+        ${_renderLeyenda(eventos, { vencidos: Object.keys(vencidosPorDia).length > 0, esMesEnCurso, recordatorios: nRecsMes > 0 })}
       </article>
       ${detalleHtml}
     </div>
-    ${emptyMesHtml}`;
+    ${emptyMesHtml}
+    ${htmlTusRecordatorios(listaRecs, hoy())}`;
 }
 
 /** true si el mes visible es el de hoy. */
@@ -635,7 +646,7 @@ export function renderFormAutomaticos(items) {
     </div>`;
 }
 
-function _renderCabecera(year, month, eventos, eventosIng = {}, eventosMeta = {}) {
+function _renderCabecera(year, month, eventos, eventosIng = {}, eventosMeta = {}, nRecs = 0) {
   const total = totalEventosDelMes(eventos);
   // CAL.4b (ADR 037 D2): el subtítulo separa compromisos de ingresos; el
   // día de ingreso no es un pago y no debe contarse como tal (ADR 021).
@@ -655,6 +666,7 @@ function _renderCabecera(year, month, eventos, eventosIng = {}, eventosMeta = {}
   ];
   if (nIng > 0)  partes.push(nIng === 1 ? '1 ingreso' : `${nIng} ingresos`);
   if (nMeta > 0) partes.push(nMeta === 1 ? '1 aporte a meta' : `${nMeta} aportes a metas`);
+  if (nRecs > 0) partes.push(nRecs === 1 ? '1 recordatorio' : `${nRecs} recordatorios`);
   const subtitle = partes.join(' · ');
 
   return `
@@ -698,7 +710,7 @@ function _renderDiasSemana() {
  *   `renderAgenda()` a partir de `pendientesDePagoDelMes`.
  * @returns {string}
  */
-function _renderGrid(year, month, eventos, vencidosPorDia = {}) {
+function _renderGrid(year, month, eventos, vencidosPorDia = {}, recordatorios = {}) {
   const diasEnMes  = new Date(year, month + 1, 0).getDate();
   const firstDay   = new Date(year, month, 1).getDay();        // 0=Dom
   const startOffset = firstDay === 0 ? 6 : firstDay - 1;        // si dom, ponemos en col 7
@@ -718,7 +730,8 @@ function _renderGrid(year, month, eventos, vencidosPorDia = {}) {
 
   for (let d = 1; d <= diasEnMes; d++) {
     const evs       = eventos[d] || [];
-    const hayEvs    = evs.length > 0;
+    const nRec      = (recordatorios[d] ?? []).length;
+    const hayEvs    = evs.length > 0 || nRec > 0;
     const esHoy     = esMesActual && d === diaHoy;
     const esPasado  = esMesActual && d < diaHoy;
     const esSelecc  = d === _diaSeleccionado;
@@ -753,6 +766,7 @@ function _renderGrid(year, month, eventos, vencidosPorDia = {}) {
     if (nMeta > 0) partes.push(`${nMeta} ${nMeta === 1 ? 'aporte a meta' : 'aportes a metas'}`);
     if (nComp > 0) partes.push(`${nComp} ${nComp === 1 ? 'compromiso' : 'compromisos'}`);
     if (nVencidos > 0) partes.push(`${nVencidos} ${nVencidos === 1 ? 'vencido' : 'vencidos'}`);
+    if (nRec > 0) partes.push(`${nRec} ${nRec === 1 ? 'recordatorio' : 'recordatorios'}`);
     const aria = hayEvs
       ? `Día ${d}, ${partes.join(', ')}`
       : `Día ${d}, sin compromisos`;
@@ -768,8 +782,8 @@ function _renderGrid(year, month, eventos, vencidosPorDia = {}) {
               aria-label="${aria}"
               data-action="agenda-mostrar-dia" data-day="${d}">
         <span class="cal-day__num">${d}</span>
-        ${hayEvs ? _renderDots(evs) : '<div class="cal-day__dots" aria-hidden="true"></div>'}
-        ${hayEvs ? _renderEventosCelda(evs, prefijo, d) : ''}
+        ${hayEvs ? _renderDots(evs, nRec) : '<div class="cal-day__dots" aria-hidden="true"></div>'}
+        ${hayEvs ? _renderEventosCelda(evs, prefijo, d, recordatorios[d]) : ''}
       </button>`;
   }
 
@@ -781,15 +795,13 @@ function _renderGrid(year, month, eventos, vencidosPorDia = {}) {
  * Hasta 3 dots por celda, uno por compromiso, coloreado por tipo.
  * Si hay > 3, el último muestra "+N".
  */
-function _renderDots(evs) {
-  const visibles = evs.slice(0, 3);
-  let dots = visibles.map(c => {
-    const tipo = c.tipo ?? 'fijo';
-    return `<span class="cal-dot cal-dot--${tipo}" aria-hidden="true"></span>`;
-  }).join('');
+function _renderDots(evs, nRec = 0) {
+  // MEJ.6c (ADR 292): los recordatorios, después de los eventos.
+  const tipos = [...evs.map(c => c.tipo ?? 'fijo'), ...Array.from({ length: nRec }, () => 'recordatorio')];
+  let dots = tipos.slice(0, 3).map(tipo => `<span class="cal-dot cal-dot--${tipo}" aria-hidden="true"></span>`).join('');
 
-  if (evs.length > 3) {
-    dots += `<span class="cal-day__more" aria-hidden="true">+${evs.length - 3}</span>`;
+  if (tipos.length > 3) {
+    dots += `<span class="cal-day__more" aria-hidden="true">+${tipos.length - 3}</span>`;
   }
 
   return `<div class="cal-day__dots">${dots}</div>`;
@@ -827,7 +839,7 @@ const _MAX_FILAS_CELDA = 3;
  * @param {string} prefijo 'YYYY-MM' del mes visible.
  * @returns {string}
  */
-function _renderEventosCelda(evs, prefijo, dia) {
+function _renderEventosCelda(evs, prefijo, dia, recs = []) {
   const gastos = Array.isArray(S.gastos) ? S.gastos : [];
   const oculto = montosOcultos('agenda');
 
@@ -873,6 +885,9 @@ function _renderEventosCelda(evs, prefijo, dia) {
         <span class="cal-day__ev-monto">${suma}</span>
       </span>`);
   }
+
+  // MEJ.6c: el recordatorio dice su nombre y no lleva cifra (no es dinero).
+  for (const r of recs ?? []) filas.push(_filaCelda({ tipo: 'recordatorio', nombre: r.concepto, monto: '', clase: '' }));
 
   const visibles = filas.slice(0, _MAX_FILAS_CELDA);
   const resto    = filas.length - visibles.length;
@@ -921,9 +936,9 @@ const _LABEL_LEYENDA = {
  *
  * @param {ReturnType<import('./logic.js').eventosDelMes>} eventos
  */
-function _renderLeyenda(eventos, { vencidos = false, esMesEnCurso = false } = {}) {
+function _renderLeyenda(eventos, { vencidos = false, esMesEnCurso = false, recordatorios = false } = {}) {
   const tipos = tiposPresentesEnMes(eventos);
-  if (tipos.length === 0) return '';
+  if (tipos.length === 0 && !recordatorios) return '';
 
   // ADR 134 D3: la leyenda dice lo que sale y lo que entra, no los tipos de
   // pago (cada pago dice su tipo en su fila); el día vencido y hoy también.
@@ -932,6 +947,7 @@ function _renderLeyenda(eventos, { vencidos = false, esMesEnCurso = false } = {}
     sale && ['cal-dot cal-dot--sale', 'Sale un pago'],
     tipos.includes('ingreso') && ['cal-dot cal-dot--ingreso', 'Entra un ingreso'],
     tipos.includes('meta') && ['cal-dot cal-dot--meta', _LABEL_LEYENDA.meta],
+    recordatorios && ['cal-dot cal-dot--recordatorio', 'Recordatorio'],
     vencidos && ['cal-legend__dia cal-legend__dia--vencido', 'Vencido'],
     esMesEnCurso && ['cal-legend__dia cal-legend__dia--hoy', 'Hoy'],
   ].filter(Boolean).map(([cls, txt]) => `
@@ -985,7 +1001,7 @@ function _renderEmptyMes(month) {
  * el navegador lo trae a pantalla y el lector lo anuncia. Sin eso, tocar un
  * día no cambiaba nada visible: el panel nacía fuera del viewport.
  */
-function _renderDetalleDia(evs, year, month, dia) {
+function _renderDetalleDia(evs, year, month, dia, recs = []) {
   const fecha   = new Date(year, month, dia);
   const dow     = DOW_LARGO[fecha.getDay()];
   // MV2.27c (ADR 111 D5): el mes en minúscula, como en el resto de la app.
@@ -1000,19 +1016,26 @@ function _renderDetalleDia(evs, year, month, dia) {
   // CAL.3: día seleccionado sin compromisos ni ingresos (a propósito, o
   // porque se eliminó el compromiso desde otra sección). En vez de no
   // mostrar nada, decirlo explícito: mismo encabezado, sin total ni lista.
+  // MEJ.6c (ADR 292): los recordatorios del día y, de hoy en adelante, uno nuevo.
+  const isoDia = `${year}-${String(month + 1).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
+  const recsHtml = recs.map(htmlRecordatorioDelDiaEscritorio).join('');
+  const nuevoRec = dif >= 0 ? htmlNuevoRecordatorioDelDia(isoDia) : '';
+
   if (evs.length === 0) {
     return `
       <section class="cal-detail" aria-label="Compromisos del ${titulo}">
         <header class="cal-detail__header">
           <div class="cal-detail__title-wrap">
             <h3 class="cal-detail__title" id="cal-detail-titulo" tabindex="-1">${titulo}</h3>
-            <p class="cal-detail__subtitle">Sin compromisos ni ingresos este día</p>
+            <p class="cal-detail__subtitle">${recs.length ? (recs.length === 1 ? '1 recordatorio' : `${recs.length} recordatorios`) : 'Sin compromisos ni ingresos este día'}</p>
           </div>
           <button type="button" class="cal-detail__close"
                   data-action="agenda-mostrar-dia"
                   data-day="${dia}"
                   aria-label="Cerrar detalle del día"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
         </header>
+        ${recsHtml ? `<ul class="cal-detail__list">${recsHtml}</ul>` : ''}
+        ${nuevoRec}
       </section>`;
   }
 
@@ -1025,6 +1048,7 @@ function _renderDetalleDia(evs, year, month, dia) {
   if (nIng > 0)  partes.push('día de ingreso');
   if (nMeta > 0) partes.push(nMeta === 1 ? '1 aporte a meta' : `${nMeta} aportes a metas`);
   if (nComp > 0) partes.push(nComp === 1 ? '1 pago' : `${nComp} pagos`);
+  if (recs.length > 0) partes.push(recs.length === 1 ? '1 recordatorio' : `${recs.length} recordatorios`);
   // DSK.2c (ADR 071 D7): cuando el panel lo abrió la app (hoy no tenía nada),
   // el subtítulo lo dice. Sin eso, el usuario podría leer ese día como si
   // fuera hoy.
@@ -1096,9 +1120,10 @@ function _renderDetalleDia(evs, year, month, dia) {
                 aria-label="Cerrar detalle del día"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
       </header>
       <ul class="cal-detail__list">
-        ${items}
+        ${items}${recsHtml}
       </ul>
       ${comps.length > 0 ? '<p class="cal-detail__nota">Desde Por pagar lo marcas como pagado. Al volver, el día sigue abierto.</p>' : ''}
+      ${nuevoRec}
     </section>`;
 }
 
@@ -1195,7 +1220,7 @@ function _renderDetalleItem(c, viewYear, viewMonth, dia) {
   // categoría (dominio "presupuesto", igual que en Gastos); sin ella, el
   // círculo genérico de "fijo" usa el índigo propio del calendario
   // (IV.2c, ADR 031): el color que .cal-dot--fijo ya usa para "fijo".
-  const marca = resolverMarca(`${c.descripcion ?? ''} ${c.nota ?? ''}`);
+  const marca = marcaDePago(c);
   // CAT.2f: categoría "Otro" con ícono elegido por el usuario prevalece
   // sobre el fijo por categoría (mismo patrón que Deudas, CAT.2d).
   const simboloCategoria = (!marca && tipo === 'fijo')

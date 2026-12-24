@@ -3,7 +3,7 @@ name: triaje-tarea
 description: Decide qué hacer con una tarea o idea nueva de Finko antes de implementarla: si se ejecuta ahora, se integra a una tarjeta existente o se registra y se difiere. Incluye las preguntas de triaje, los criterios de priorización, la revisión de arquitectura previa y la plantilla de tarjeta. Usar cuando el usuario propone algo nuevo o cuando aparece trabajo no previsto.
 ---
 
-> Revisado: 2026-08-11.
+> Revisado: 2026-12-23.
 
 # Triaje de una tarea nueva en Finko
 
@@ -14,6 +14,8 @@ El asistente actúa como líder técnico y de producto del proyecto: administra 
 ---
 
 ## 1. Las cinco preguntas
+
+Primero, `docs/RELEVO.md` y los PR abiertos: **si la otra cuenta ya lo está haciendo, el triaje termina ahí** y se le dice al usuario.
 
 Antes de implementar, y antes incluso de crear la tarjeta, verificar contra `docs/BOARD.md`, los ADRs de `docs/DECISIONS/` y la ficha de la sección en `docs/contexto/`:
 
@@ -65,7 +67,7 @@ En cada tarea, antes de escribir nada:
 - ¿Será mantenible en dos o tres años?
 - ¿Se puede simplificar o automatizar en vez de agregar?
 
-Si la respuesta cambia el enfoque, **proponer antes de implementar**.
+Si la respuesta cambia el enfoque, o el cambio toca otra función de la app, **decirlo y proponer antes de implementar**.
 
 ---
 

@@ -28,7 +28,6 @@
      13. Gastos en el teléfono (ADR 132)
    ============================================================ */
 
-
 /* ════════════════════════════════════════════════════════════
    1. TIPOGRAFÍA (D2)
    Títulos y cifras en Plus Jakarta Sans; el cuerpo sigue en Inter.
@@ -68,7 +67,6 @@
 .list-item__value {
   letter-spacing: -0.025em;
 }
-
 
 /* ════════════════════════════════════════════════════════════
    2. BOTONES (D3)
@@ -130,7 +128,6 @@
   border-radius: var(--fk-radius-full);
 }
 
-
 /* ════════════════════════════════════════════════════════════
    3. TARJETAS Y SUPERFICIES (D4)
    En oscuro la profundidad la da un filo de luz arriba; en claro, una
@@ -149,7 +146,6 @@
   box-shadow: var(--fk-shadow-filo), var(--fk-shadow-sm);
 }
 
-
 /* ════════════════════════════════════════════════════════════
    4. ENCABEZADO DE SECCIÓN
    La teja de la sección crece y gana un degradado de su color; el título
@@ -161,7 +157,6 @@
   background:
     linear-gradient(150deg, color-mix(in srgb, var(--cat-dom) 30%, transparent), color-mix(in srgb, var(--cat-dom) 12%, transparent));
 }
-
 
 /* ════════════════════════════════════════════════════════════
    5. LENTES Y CHIPS
@@ -194,7 +189,6 @@
   box-shadow: 0 4px 12px -6px color-mix(in srgb, var(--fk-btn-primary-bg) 80%, transparent);
 }
 
-
 /* ════════════════════════════════════════════════════════════
    6. CAMPOS
    Rellenos, sin borde duro, con anillo de foco de marca.
@@ -219,7 +213,6 @@
   box-shadow: 0 0 0 3px var(--fk-accent-subtle);
 }
 
-
 /* ════════════════════════════════════════════════════════════
    7. FILAS DE LISTA
    Las tejas de categoría pasan a "squircle" de 12px y el monto va en la
@@ -229,7 +222,6 @@
 .cat-teja { border-radius: var(--fk-radius-md); }
 .list-item__amount,
 .list-item__value { font-weight: var(--fk-font-bold); }
-
 
 /* ════════════════════════════════════════════════════════════
    8. TARJETAS DE IDENTIDAD (D5)
@@ -322,7 +314,6 @@
   }
 }
 
-
 /* ════════════════════════════════════════════════════════════
    9. INICIO: LA BANDA DE MARCA (D7, bajo 1024px)
    El encabezado y el saldo viven sobre el bosque del isotipo, a sangre y
@@ -335,319 +326,6 @@
    ════════════════════════════════════════════════════════════ */
 
 @media (max-width: 1023px) {
-  #sec-dash { padding-top: 0; }
-
-  /* INI.2a (ADR 152 D1): la banda es un degradado de arriba abajo, del
-     bosque claro al profundo, con tres círculos centrados en el monto: el
-     disco de girasol y dos anillos. Las dos cajas (encabezado y saldo) pintan
-     los mismos círculos desde el mismo centro, así se leen como uno solo.
-     `--fk-banda-centro` es la distancia del borde de arriba del saldo al
-     centro del monto. */
-  #sec-dash {
-    --fk-banda-centro: 62px;
-    --fk-banda-junta: color-mix(in srgb, var(--fk-brand-bosque) 62%, var(--fk-brand-bosque-2));
-  }
-  #sec-dash :is(.perfil-inicio, .hero-inicio) {
-    --fk-banda-disco: radial-gradient(circle at 50% var(--fk-banda-y), color-mix(in srgb, var(--fk-brand-girasol) 7%, transparent) 117.5px, transparent 118px);
-    --fk-banda-anillos:
-      radial-gradient(circle at 50% var(--fk-banda-y), transparent 162.75px, rgba(255, 255, 255, 0.08) 163.25px, rgba(255, 255, 255, 0.08) 164.75px, transparent 165.25px),
-      radial-gradient(circle at 50% var(--fk-banda-y), transparent 230.75px, rgba(255, 255, 255, 0.05) 231.25px, rgba(255, 255, 255, 0.05) 232.75px, transparent 233.25px);
-  }
-  #sec-dash .perfil-inicio {
-    --fk-banda-y: calc(100% + var(--fk-banda-centro));
-    margin: 0 calc(-1 * var(--fk-space-4));
-    padding: calc(var(--fk-space-4) + env(safe-area-inset-top, 0px)) var(--fk-space-4) var(--fk-space-6);
-    background:
-      var(--fk-banda-anillos),
-      var(--fk-banda-disco),
-      linear-gradient(180deg, var(--fk-brand-bosque-2) 0%, var(--fk-banda-junta) 100%);
-    color: var(--fk-brand-on);
-  }
-  #sec-dash .perfil-inicio__franja { color: var(--fk-brand-on-2); }
-  #sec-dash .perfil-inicio__nombre { color: var(--fk-brand-on); font-family: var(--fk-font-display); }
-  #sec-dash .perfil-inicio__acciones > .perfil-inicio__buscar,
-  #sec-dash .perfil-inicio__acciones > .perfil-inicio__ojo { color: var(--fk-brand-on-2); }
-  #sec-dash .perfil-inicio__acciones > .perfil-inicio__buscar:hover,
-  #sec-dash .perfil-inicio__acciones > .perfil-inicio__ojo:hover { color: var(--fk-brand-on); }
-  #sec-dash .perfil-inicio__ojo[aria-pressed="true"],
-  #sec-dash .perfil-inicio__ojo[aria-pressed="true"]:hover {
-    background: radial-gradient(circle, var(--fk-hero-borde) 18px, transparent 18.5px);
-    color: var(--fk-brand-on);
-  }
-  #sec-dash .perfil-inicio__avatar-disco {
-    border: 0;
-    background: linear-gradient(150deg, var(--fk-avatar-grad-a), var(--fk-avatar-grad-b));
-    color: var(--fk-avatar-ink);
-    box-shadow: 0 0 0 2px var(--fk-hero-borde);
-  }
-  #sec-dash .perfil-inicio__marca { box-shadow: var(--fk-shadow-marca); }
-
-  /* La junta (INI.6d, ADR 181 D4): el saldo sube 1 px sobre el encabezado.
-     Con la densidad fraccionaria de muchos Android (2,625), el borde entre
-     las dos cajas caía a medio píxel físico y cada una pintaba media fila:
-     por ahí se veía el fondo de la página, una raya que aparecía al
-     desplazar. Montadas, la fila queda sobre el mismo verde. El relleno
-     sube 1 y el centro de los círculos baja 1: nada se mueve. */
-  /* INI.8 (ADR 201 D2): la banda es una celda del grid del bento (su
-     envoltorio es `display: contents`), y una celda con `min-width: auto`
-     ensancha su columna hasta lo que pida su contenido. Con 0, lo que no
-     quepa se acomoda adentro y la página nunca se corre de lado. */
-  #sec-dash .hero-inicio {
-    --fk-banda-y: calc(var(--fk-banda-centro) + 1px);
-    position: relative;
-    isolation: isolate;
-    min-width: 0;
-    align-items: center;
-    margin: -1px calc(-1 * var(--fk-space-4)) 0;
-    padding: 7px var(--fk-space-4) 22px;
-    border-radius: 0 0 var(--fk-radius-2xl) var(--fk-radius-2xl);
-    background:
-      var(--fk-banda-anillos),
-      var(--fk-banda-disco),
-      linear-gradient(180deg, var(--fk-banda-junta) 0%, var(--fk-brand-bosque) 27%, var(--fk-brand-bosque-3) 100%);
-    box-shadow: var(--fk-shadow-banda);
-    text-align: center;
-    overflow: visible;
-  }
-  /* Tampoco se levanta al pasar el puntero (INI.6d, ADR 181 D4): el
-     "levantar lo que se pulsa" de DSK.10c es de las tarjetas de escritorio, y
-     aquí despegaba el saldo 2 px del encabezado y abría la misma raya. */
-  #sec-dash .hero-inicio:hover { transform: none; }
-  /* Sin cuentas, la guía del usuario nuevo ocupa el saldo: se alinea como siempre. */
-  #sec-dash .hero-inicio:has(> .hero-guia:not([hidden])) {
-    align-items: stretch;
-    text-align: left;
-  }
-  #sec-dash .hero-inicio__label {
-    font-size: var(--fk-text-sm);
-    line-height: 18px;
-    font-weight: var(--fk-font-medium);
-    letter-spacing: 0.01em;
-    color: rgba(255, 255, 255, 0.84);
-  }
-  /* El monto: la cifra en 56 y el "$" volado en 28, como el tablero. Con más
-     de once caracteres (de mil millones para arriba) baja a 44 y cabe. */
-  #sec-dash .hero-inicio__valor {
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 3px;
-    margin-top: var(--fk-space-2);
-    color: var(--fk-brand-on);
-    font-family: var(--fk-font-display);
-    font-size: var(--fk-cifra-saldo); /* 56; si no cabe, baja de a 1 px (TEL.1b) */
-    /* La cifra no ensancha la portada: mide lo que le dan y se achica. */
-    contain: inline-size;
-    line-height: 1;
-    font-weight: 780;
-    letter-spacing: -0.035em;
-    font-variant-numeric: tabular-nums;
-  }
-  /* TEL.1b (ADR 199 D9): el tamaño lo ajusta cifra-que-cabe.js. */
-  #sec-dash .hero-inicio__signo {
-    margin-top: 5px;
-    font-size: 0.5em;
-    font-weight: var(--fk-font-bold);
-    letter-spacing: 0;
-    opacity: 0.92;
-  }
-  /* Dos fichas en la banda (INI.7a, ADR 184 D1, tablero "Mejoras visuales
-     de Inicio - Bancos, Efectivo y Atención hoy", la alternativa): Bancos y
-     Efectivo, cada una una píldora de 52 con su teja, su rótulo de 11,5 y su
-     monto de 15,5 en blanco, a 8 una de otra y sin flecha. Cada una abre su
-     grupo. La que no tiene cuentas se calla y la otra queda sola, centrada.
-     Con 4 de margen abajo, la banda sigue midiendo 268 a 390 x 844. En
-     pantallas angostas se encogen el relleno, el espacio y la letra; si aun
-     así no caben (letra del sistema muy grande), bajan a otra línea: los
-     montos nunca se cortan. */
-  #sec-dash .hero-inicio__fichas-banda {
-    align-self: stretch;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-    margin: 18px 0 4px;
-  }
-  #sec-dash .hero-inicio__fichas-banda[hidden] { display: none; }
-  #sec-dash .hero-inicio__lado {
-    display: flex;
-    flex: none;
-    align-items: center;
-    gap: clamp(6px, 2.6vw, 10px);
-    min-height: 52px;
-    margin: 0;
-    padding: 0 clamp(10px, 4.1vw, 16px) 0 8px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: var(--fk-radius-full);
-    background: rgba(255, 255, 255, 0.11);
-    color: var(--fk-brand-on);
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-    backdrop-filter: blur(6px);
-    transition: background var(--fk-transition-fast);
-  }
-  #sec-dash .hero-inicio__lado[hidden] { display: none; }
-  #sec-dash .hero-inicio__lado:hover { background: var(--fk-hero-borde); }
-  /* La ficha con su grupo abierto se nota más clara. */
-  #sec-dash .hero-inicio__lado[aria-expanded="true"] {
-    border-color: rgba(255, 255, 255, 0.34);
-    background: rgba(255, 255, 255, 0.2);
-  }
-  #sec-dash .hero-inicio__lado-textos {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
-  #sec-dash .hero-inicio__lado-rotulo {
-    font-size: 0.71875rem;
-    line-height: 14px;
-    font-weight: var(--fk-font-semibold);
-    color: rgba(255, 255, 255, 0.78);
-  }
-  #sec-dash .hero-inicio__lado-monto {
-    white-space: nowrap;
-    font-family: var(--fk-font-display);
-    font-size: min(0.96875rem, 4vw);
-    line-height: 20px;
-    font-weight: 750;
-    letter-spacing: -0.01em;
-    font-variant-numeric: tabular-nums;
-    color: var(--fk-brand-on);
-  }
-  /* Cifras largas: de diez caracteres para arriba, la letra baja a 14. */
-  #sec-dash .hero-inicio__lado-monto--largo { font-size: min(0.875rem, 3.6vw); }
-  /* La teja del efectivo: el disco verde billete de 34 con su billete. */
-  #sec-dash .hero-inicio__teja-efectivo {
-    display: flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    width: clamp(30px, 8.8vw, 34px);
-    height: clamp(30px, 8.8vw, 34px);
-    border-radius: var(--fk-radius-full);
-    background: #16a34a; /* el verde de la teja Efectivo del catálogo de bancos */
-    color: #ffffff;
-  }
-  #sec-dash .hero-inicio__teja-efectivo .icon { --fk-icon-size: 18px; }
-  /* Las tejas de los bancos: 26 en círculo (22 en las pantallas más
-     angostas), montadas 8 sobre la anterior, con un aro del color de la
-     banda. La primera queda encima. */
-  #sec-dash .hero-inicio__fichas > .bank-avatar,
-  #sec-dash .hero-inicio__fichas-mas {
-    width: clamp(22px, 6.7vw, 26px);
-    height: clamp(22px, 6.7vw, 26px);
-    border: 0;
-    font-size: 10px;
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--fk-brand-bosque-2) 50%, var(--fk-brand-bosque));
-  }
-  #sec-dash .hero-inicio__fichas > * + * { margin-left: -8px; }
-  #sec-dash .hero-inicio__fichas > :nth-child(1) { position: relative; z-index: 3; }
-  #sec-dash .hero-inicio__fichas > :nth-child(2) { position: relative; z-index: 2; }
-  #sec-dash .hero-inicio__fichas > :nth-child(3) { position: relative; z-index: 1; }
-
-  /* Las cuentas abiertas (INI.2a, ADR 152 D2): una caja translúcida sobre la
-     banda, una fila por cuenta con su logo de 40, el nombre y el tipo, y el
-     saldo; al pie, "Ver mis cuentas" centrado. Desde INI.6a (ADR 181 D1), en
-     dos grupos con su rótulo: "En bancos" y "En efectivo". */
-  #sec-dash .hero-inicio__detalle-caja {
-    align-self: stretch;
-    margin-top: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.13);
-    border-radius: 22px;
-    background: rgba(4, 24, 18, 0.36);
-    box-shadow: none;
-    color: var(--fk-brand-on);
-    text-align: left;
-  }
-  #sec-dash .hero-inicio__grupo {
-    margin: 0;
-    padding: 12px var(--fk-space-4) 2px;
-    font-size: 0.75rem;
-    line-height: 16px;
-    font-weight: var(--fk-font-semibold);
-    letter-spacing: 0.025em;
-    color: rgba(255, 255, 255, 0.64);
-  }
-  #sec-dash .hero-inicio__grupo-lista {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  #sec-dash .hero-inicio__grupo-lista + .hero-inicio__grupo { border-top: 1px solid rgba(255, 255, 255, 0.1); }
-  /* INI.8 (ADR 201 D1): como las filas de TEL.1a (ADR 199 D2), nombre y
-     tipo bajan de línea sin puntos ni palabras partidas, la columna de
-     textos no baja de su palabra más larga y el saldo baja a su renglón, a
-     la derecha, cuando no cabe al lado. Con `nowrap` la fila no se dejaba
-     encoger: "Depósito de bajo monto" con la letra del sistema grande
-     ensanchaba la columna del bento y la banda entera se corría a la
-     derecha al abrir el desplegable. */
-  #sec-dash .hero-inicio__cuenta {
-    flex-wrap: wrap;
-    gap: 4px 14px;
-    min-height: 0;
-    padding: 12px var(--fk-space-4);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  }
-  #sec-dash .hero-inicio__cuenta:last-child { border-bottom: 0; }
-  #sec-dash .hero-inicio__cuenta + .hero-inicio__cuenta { border-top: 0; }
-  #sec-dash .hero-inicio__cuenta > .bank-avatar {
-    flex: none;
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
-  }
-  .hero-inicio__cuenta-textos {
-    flex: 1 1 0;
-    min-width: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  #sec-dash .hero-inicio__cuenta-nombre {
-    display: block;
-    overflow: visible;
-    white-space: normal;
-    overflow-wrap: normal;
-    font-size: 1rem;
-    line-height: 1.3;
-    font-weight: var(--fk-font-semibold);
-    color: var(--fk-brand-on);
-  }
-  .hero-inicio__cuenta-tipo {
-    overflow-wrap: normal;
-    font-size: 0.8125rem;
-    line-height: 1.3;
-    color: rgba(255, 255, 255, 0.74);
-  }
-  #sec-dash .hero-inicio__cuenta-saldo {
-    flex: none;
-    margin-left: auto;
-    white-space: nowrap;
-    font-family: var(--fk-font-display);
-    font-size: 1rem;
-    line-height: 1.3;
-    font-weight: var(--fk-font-bold);
-    color: var(--fk-brand-on);
-    font-variant-numeric: tabular-nums;
-  }
-  #sec-dash .hero-inicio__ir-cuentas {
-    justify-content: center;
-    gap: 6px;
-    min-height: 52px;
-    padding: 0 var(--fk-space-4);
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    color: var(--fk-brand-on);
-    font-size: 0.9375rem;
-  }
-  #sec-dash .hero-inicio__ir-cuentas .icon { --fk-icon-size: 18px; }
-  #sec-dash .hero-guia__movil {
-    color: var(--fk-text-primary);
-    background: var(--fk-bg-surface);
-    border-color: transparent;
-    box-shadow: var(--fk-shadow-sobre-banda);
-  }
-
   /* La guía del usuario nuevo se apoya sobre la banda: Tino la presenta. */
   #sec-dash .hero-guia {
     margin-top: var(--fk-space-2);
@@ -671,22 +349,12 @@
   /* "Atención hoy" y "Esta semana" comparten grupo: entre ellos, los 28 del
      resto de Inicio. */
   #sec-dash .bento__group-cells:has(> #panel-atencion-hoy) { row-gap: 28px; }
-  #sec-dash :is(.atencion-hoy__titulo, .esta-semana__titulo) {
-    font-family: var(--fk-font-display);
-    font-size: 1.25rem;
-    line-height: 26px;
-    font-weight: var(--fk-font-bold);
-    letter-spacing: 0;
-  }
+  
   /* El título a 4 del borde de la tarjeta y la tarjeta a 12 del título. */
   #sec-dash .atencion-hoy__cabeza {
     min-height: 0;
     margin-bottom: 0;
     padding: 0 0 0 var(--fk-space-1);
-  }
-  #sec-dash :is(.atencion-hoy__lista, .atencion-hoy__ok) {
-    border-radius: 24px;
-    box-shadow: none;
   }
 
   /* El destacado se fue de "Atención hoy" con INI.7b (ADR 184 D2): queda
@@ -697,12 +365,6 @@
     color: var(--fk-text-primary);
   }
   #sec-dash .atencion-hoy__estado { font-weight: var(--fk-font-semibold); }
-  #sec-dash .atencion-hoy__boton {
-    min-height: 50px;
-    border-radius: var(--fk-radius-full);
-    font-size: 1rem;
-    font-weight: 650;
-  }
 
   /* Las filas que se tocan enteras. */
   #sec-dash .atencion-hoy__control {
@@ -726,231 +388,6 @@
   #sec-dash .atencion-hoy__verbo {
     font-size: var(--fk-text-sm);
     font-weight: 650;
-  }
-
-  /* "Atención hoy" en filas (INI.7b, ADR 184 D2, tablero "Mejoras visuales
-     de Inicio - Bancos, Efectivo y Atención hoy"). Debajo del título, "N
-     pagos · $X" en 14. Cada compromiso es una fila de 84 que se toca entera:
-     logo de 40 con radio 12, y a su lado el nombre (15, 600, una línea), el
-     estado con su ícono y su palabra en su color (12,5, 600) y el valor (15,5,
-     700, cifras tabulares); la flecha a la derecha. Entre filas, una raya
-     desde el texto; "N pagos más" va con raya entera y el botón al pie. Lo
-     que no es un pago va aparte, bajo "También necesita tu atención". */
-  #sec-dash .atencion-hoy__resumen {
-    margin: -6px 0 0 var(--fk-space-1);
-    font-size: var(--fk-text-sm);
-    line-height: 20px;
-    color: var(--fk-text-secondary);
-    font-variant-numeric: tabular-nums;
-  }
-  #sec-dash .atencion-hoy__resumen-total {
-    font-weight: 650;
-    color: var(--fk-text-primary);
-  }
-  #sec-dash .atencion-hoy__subtitulo {
-    margin: 6px 0 -4px var(--fk-space-1);
-    font-size: 0.8125rem;
-    line-height: 18px;
-    font-weight: var(--fk-font-semibold);
-    color: var(--fk-text-secondary);
-  }
-  #sec-dash .fila-atencion { position: relative; }
-  #sec-dash .fila-atencion + .fila-atencion { border-top: 0; }
-  #sec-dash .fila-atencion + .fila-atencion:not(.fila-atencion--mas)::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 70px;
-    right: 0;
-    height: 1px;
-    background: var(--fk-border-subtle);
-  }
-  #sec-dash .fila-atencion + .fila-atencion--mas { border-top: 1px solid var(--fk-border-subtle); }
-  #sec-dash .fila-atencion__control {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    width: 100%;
-    min-height: 84px;
-    margin: 0;
-    padding: 12px 14px 12px 16px;
-    border: 0;
-    background: none;
-    font: inherit;
-    color: inherit;
-    text-align: left;
-    text-decoration: none;
-    cursor: pointer;
-  }
-  #sec-dash .fila-atencion__control:hover { background: var(--fk-bg-hover); }
-  #sec-dash .fila-atencion__logo {
-    display: flex;
-    flex: none;
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
-    overflow: hidden;
-  }
-  #sec-dash .fila-atencion__logo > *,
-  #sec-dash .fila-atencion__logo > * > .bank-avatar {
-    width: 100%;
-    height: 100%;
-    border-radius: inherit;
-  }
-  #sec-dash .fila-atencion__logo:has(.bank-avatar) {
-    outline: 1px solid var(--fk-border-subtle);
-    outline-offset: -1px;
-  }
-  #sec-dash .fila-atencion__logo .cat-teja .icon { --fk-icon-size: 20px; width: 20px; height: 20px; }
-  /* TEL.1a (ADR 199 D2): nombre y estado bajan de línea, sin puntos. */
-  #sec-dash .fila-atencion__textos {
-    display: flex;
-    flex: 1 1 0;
-    flex-direction: column;
-  }
-  #sec-dash .fila-atencion__nombre {
-    overflow-wrap: normal;
-    font-size: 0.9375rem;
-    line-height: 19px;
-    font-weight: var(--fk-font-semibold);
-    color: var(--fk-text-primary);
-  }
-  #sec-dash .fila-atencion__estado {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    min-width: 0;
-    margin-top: 2px;
-    font-size: 0.78125rem;
-    line-height: 16px;
-    font-weight: var(--fk-font-semibold);
-  }
-  #sec-dash .fila-atencion__estado-icono { flex: none; --fk-icon-size: 14px; width: 14px; height: 14px; }
-  /* Cuatro estados que no se parecen: rojo con triángulo, ámbar con reloj,
-     gris con calendario y azul con círculo. */
-  #sec-dash .fila-atencion__estado--vencido { color: var(--fk-danger-text); }
-  #sec-dash .fila-atencion__estado--hoy     { color: var(--fk-warning-text); }
-  #sec-dash .fila-atencion__estado--proximo { color: var(--fk-text-secondary); }
-  #sec-dash .fila-atencion__estado--info    { color: var(--fk-info-text); }
-  #sec-dash .fila-atencion__valor {
-    margin-top: 3px;
-    font-family: var(--fk-font-display);
-    font-size: 0.96875rem;
-    line-height: 20px;
-    font-weight: var(--fk-font-bold);
-    letter-spacing: -0.01em;
-    font-variant-numeric: tabular-nums;
-    color: var(--fk-text-primary);
-  }
-  #sec-dash .fila-atencion__flecha {
-    flex: none;
-    --fk-icon-size: 18px;
-    width: 18px;
-    height: 18px;
-    color: var(--fk-text-secondary);
-  }
-  /* "N pagos más": los logos de los que no caben, 24 en círculo y montados
-     7, y la flecha (SIT.2c). */
-  #sec-dash .fila-atencion__control--mas {
-    gap: 10px;
-    min-height: 52px;
-    padding: 8px 14px 8px 16px;
-  }
-  #sec-dash .fila-atencion__mas-logos {
-    display: flex;
-    flex: none;
-    width: 54px;
-  }
-  #sec-dash .fila-atencion__mas-logo {
-    position: relative;
-    display: flex;
-    flex: none;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    overflow: hidden;
-    box-shadow: 0 0 0 2px var(--fk-bg-surface);
-  }
-  #sec-dash .fila-atencion__mas-logo + .fila-atencion__mas-logo { margin-left: -7px; }
-  #sec-dash .fila-atencion__mas-logo:nth-child(1) { z-index: 3; }
-  #sec-dash .fila-atencion__mas-logo:nth-child(2) { z-index: 2; }
-  #sec-dash .fila-atencion__mas-logo:nth-child(3) { z-index: 1; }
-  #sec-dash .fila-atencion__mas-logo > *,
-  #sec-dash .fila-atencion__mas-logo > * > .bank-avatar {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    font-size: 9px;
-  }
-  #sec-dash .fila-atencion__mas-logo .cat-teja .icon { --fk-icon-size: 13px; width: 13px; height: 13px; }
-  /* Una línea si cabe; si no (pantallas angostas, letra grande), baja de
-     línea sin puntos (TEL.1a, ADR 199 D2). */
-  #sec-dash .fila-atencion__mas-texto {
-    flex: 1 1 0;
-    font-size: var(--fk-text-sm);
-    line-height: 19px;
-    color: var(--fk-text-secondary);
-  }
-  #sec-dash .fila-atencion__mas-cuantos {
-    font-weight: var(--fk-font-semibold);
-    color: var(--fk-text-primary);
-  }
-  /* El botón al pie: 48 de alto, redondo, con el frambuesa de Por pagar, que
-     es la acción de la sección. */
-  #sec-dash .fila-atencion__pie { padding: 6px 16px 16px; }
-  #sec-dash .fila-atencion__pie .atencion-hoy__boton {
-    min-height: 48px;
-    border-radius: var(--fk-radius-full);
-    font-size: 0.96875rem;
-    font-weight: 650;
-  }
-
-  /* "Esta semana": el título con "Calendario", "Sale" debajo y la tarjeta. */
-  #sec-dash .esta-semana__cabeza { padding-left: var(--fk-space-1); }
-  #sec-dash .esta-semana__calendario {
-    padding: 0 var(--fk-space-1);
-    font-size: 0.9375rem;
-  }
-  #sec-dash .esta-semana__totales {
-    margin: 0 0 var(--fk-space-3) var(--fk-space-1);
-    line-height: 1.4;
-  }
-  #sec-dash .esta-semana__total { font-weight: 650; }
-  #sec-dash .esta-semana__cuerpo {
-    margin-top: 0;
-    border-radius: 24px;
-    box-shadow: none;
-  }
-  #sec-dash .esta-semana__cabeza + .esta-semana__cuerpo { margin-top: 6px; }
-  #sec-dash .esta-semana__fila {
-    column-gap: 14px;
-    padding: 14px 18px 14px 14px;
-  }
-  #sec-dash .esta-semana__cuando {
-    width: 48px;
-    height: 52px;
-    border-radius: 14px;
-    font-size: 0.6875rem;
-    line-height: 1.3;
-    font-weight: var(--fk-font-semibold);
-    color: var(--fk-text-muted);
-  }
-  #sec-dash .esta-semana__cuando b {
-    font-family: var(--fk-font-display);
-    font-size: 1.125rem;
-    line-height: 1.1;
-    font-weight: var(--fk-font-bold);
-  }
-  #sec-dash .esta-semana__nombre {
-    font-size: 1rem;
-    line-height: 1.3;
-    font-weight: var(--fk-font-semibold);
-  }
-  #sec-dash .esta-semana__monto {
-    font-family: var(--fk-font-display);
-    font-size: 1rem;
-    line-height: 1.3;
-    font-weight: var(--fk-font-bold);
   }
 }
 
@@ -1150,143 +587,6 @@
   opacity: 1;
 }
 
-/* ════════════════════════════════════════════════════════════
-   12. "TODO AL DÍA" (INI.2f, ADR 152 D8; la hamaca, INI.4, ADR 155;
-   bajo 1024px)
-   Sin nada en "Atención hoy" (su vacío, .atencion-hoy__ok) ni filas en
-   "Esta semana", las dos tarjetas se van y Tino descansa en su hamaca,
-   colgada del borde de abajo del saldo, con dos anillos detrás y el texto
-   debajo: "¡Fuera preocupaciones!". El disco crema es la luna, aparte y
-   quieta (INI.6c). Lo decide :has() sobre lo que pintaron las dos celdas:
-   no importa cuál se dibuja primero. Sin cuentas, "Atención hoy" no pinta
-   su vacío y manda la guía.
-   Las medidas van en fracciones de `--hamaca`, el ancho del dibujo (300
-   en una pantalla de 390, ADR 181 D2): los ganchos quedan sobre el borde del saldo (0,0347 del
-   ancho) y los anillos, centrados en el disco, miden 0,5375 y 0,75 del
-   ancho de radio.
-   ════════════════════════════════════════════════════════════ */
-.todo-al-dia { display: none; }
-
-@media (max-width: 1023px) {
-  #sec-dash .bento__group-cells:has(#panel-atencion-hoy:not([data-sin-hamaca]) .atencion-hoy__ok):not(:has(#panel-prioridades .esta-semana__lista)) > #panel-atencion-hoy,
-  #sec-dash .bento__group-cells:has(#panel-atencion-hoy:not([data-sin-hamaca]) .atencion-hoy__ok):not(:has(#panel-prioridades .esta-semana__lista)) #panel-prioridades {
-    display: none;
-  }
-  .todo-al-dia {
-    --hamaca: 200px;
-    --hamaca-anillo-1: rgba(255, 255, 255, 0.06);
-    --hamaca-anillo-2: rgba(255, 255, 255, 0.04);
-  }
-  body.light-theme .todo-al-dia {
-    --hamaca-anillo-1: color-mix(in srgb, var(--fk-brand-bosque) 10%, transparent);
-    --hamaca-anillo-2: color-mix(in srgb, var(--fk-brand-bosque) 6%, transparent);
-  }
-  /* La hamaca colgada (INI.6b, ADR 181 D2): 78 % del ancho, hasta 300 y no
-     menos de 120, y más chica si el alto no alcanza para que su mensaje
-     quede sobre "Registrar". Ese alto lo mide `ui/hamaca.js` en el teléfono
-     (`--hamaca-libre`); antes de medir, una cota por el alto de la ventana.
-     Sube 28 (el espacio del bento bajo el saldo) más lo que los ganchos
-     pisan el saldo. */
-  #sec-dash .bento__group-cells:has(#panel-atencion-hoy:not([data-sin-hamaca]) .atencion-hoy__ok):not(:has(#panel-prioridades .esta-semana__lista)) > #panel-todo-al-dia {
-    --hamaca: max(120px, min(78vw, 300px, var(--hamaca-libre, calc((100svh - 415px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) * 0.91))));
-    --hamaca-colgar: calc(-28px - var(--hamaca) * 0.0347);
-    display: block;
-  }
-  /* Los anillos: desde el borde del saldo hacia abajo, a lo ancho de la
-     pantalla, detrás del dibujo y del texto. */
-  #sec-dash .bento__group-cells:has(#panel-atencion-hoy:not([data-sin-hamaca]) .atencion-hoy__ok):not(:has(#panel-prioridades .esta-semana__lista)) > #panel-todo-al-dia .todo-al-dia__escena::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    top: -28px;
-    left: calc(50% - 50vw);
-    width: 100vw;
-    height: calc(var(--hamaca) * 1.4375 + 2px);
-    background:
-      radial-gradient(circle at 50% calc(var(--hamaca) * 0.6875), transparent calc(var(--hamaca) * 0.5375 - 0.75px), var(--hamaca-anillo-1) calc(var(--hamaca) * 0.5375 - 0.25px), var(--hamaca-anillo-1) calc(var(--hamaca) * 0.5375 + 0.75px), transparent calc(var(--hamaca) * 0.5375 + 1.25px)),
-      radial-gradient(circle at 50% calc(var(--hamaca) * 0.6875), transparent calc(var(--hamaca) * 0.75 - 0.75px), var(--hamaca-anillo-2) calc(var(--hamaca) * 0.75 - 0.25px), var(--hamaca-anillo-2) calc(var(--hamaca) * 0.75 + 0.75px), transparent calc(var(--hamaca) * 0.75 + 1.25px));
-    pointer-events: none;
-  }
-  /* INI.3 (ADR 153 D7): "Esta semana" vacía ya no pinta tarjeta. Si "Atención
-     hoy" trae algo que no es un pago (tu ingreso por distribuir, lo que te
-     deben), Tino dice "Todo al día" debajo de esa tarjeta, más chico y sin
-     colgar. Con un pago hoy o un débito sin saldo no aparece: no sería
-     cierto. */
-  #sec-dash .bento__group-cells:has(#panel-atencion-hoy:not([data-sin-hamaca]) .atencion-hoy__lista):not(:has(#panel-atencion-hoy [data-seccion="compromisos"], #panel-atencion-hoy [data-seccion="debitos"])):not(:has(#panel-prioridades .esta-semana__lista)) > #panel-todo-al-dia {
-    display: block;
-  }
-  .todo-al-dia__escena {
-    position: relative;
-    isolation: isolate;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-  /* La caja de la hamaca, del tamaño del dibujo. Decorativa: no recibe
-     toques (ni el menú de guardar imagen al dejar el dedo encima), como en
-     el tablero. Adentro, la luna quieta y Tino, que se mece. */
-  .todo-al-dia__mece {
-    position: relative;
-    width: var(--hamaca);
-    margin-top: var(--hamaca-colgar, 0px);
-    aspect-ratio: 918.31 / 1009.14;
-    pointer-events: none;
-  }
-  /* La luna (INI.6c, ADR 181 D3): el disco crema salió del dibujo para
-     quedarse quieta detrás de Tino. Centro y radio del viewBox (460,42;
-     667,56; 341,58) en fracciones de la caja. */
-  .todo-al-dia__luna {
-    position: absolute;
-    left: 12.9412%;
-    top: 32.3028%;
-    width: 74.3932%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--fk-tino-luna);
-  }
-  .todo-al-dia__tino {
-    position: relative;
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  /* El mensaje del tablero (INI.6b, ADR 181 D2): 22/28 a 12 del dibujo y el
-     texto de 14/20 a 4, equilibrado si no cabe en una línea. */
-  .todo-al-dia__titulo {
-    margin: 12px 0 0;
-    font-family: var(--fk-font-display);
-    font-size: 1.375rem;
-    line-height: 28px;
-    font-weight: var(--fk-font-extrabold);
-    letter-spacing: -0.02em;
-    color: var(--fk-text-primary);
-    text-wrap: balance;
-  }
-  .todo-al-dia__texto {
-    margin: 4px 0 0;
-    font-size: var(--fk-text-sm);
-    line-height: 20px;
-    color: var(--fk-text-secondary);
-    text-wrap: balance;
-  }
-}
-
-/* La hamaca se mece desde los ganchos (2,6 % del alto del dibujo), un
-   ladeo de 1,3 grados a cada lado en 5,6 s. Se mece la imagen de Tino, no
-   la caja: la luna queda quieta (INI.6c, ADR 181 D3). Con "reducir
-   movimiento" se queda quieta. */
-@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
-  .todo-al-dia__tino {
-    transform-origin: 50% 2.6%;
-    animation: todo-al-dia-mece 5.6s ease-in-out infinite;
-  }
-}
-@keyframes todo-al-dia-mece {
-  0%, 100% { transform: skewX(-1.3deg); }
-  50%      { transform: skewX(1.3deg); }
-}
-
 /* En escritorio la banda de contexto (ADR 070 D6: saldo y cuentas en una
    sola superficie) es la que se viste de bosque. Sus tokens se redefinen
    como en las tarjetas de identidad: las fichas de cuenta de adentro pasan
@@ -1316,13 +616,12 @@
   .banda-inicio .hero-inicio__valor { font-family: var(--fk-font-display); }
 }
 
-
 /* ════════════════════════════════════════════════════════════
    10. LA BARRA DE ABAJO (D8, bajo 1024px)
    Cristal sobre el contenido, la píldora del activo (ADR 126 D8) y
-   "Registrar" como el botón que sobresale: un círculo de 56px que sube
+   "Registrar" como el botón que sobresale: una pieza girasol que sube
    sobre la barra con un anillo del color del fondo, el único elemento
-   flotante de la app.
+   flotante de la app (ADR 270 D7).
    ════════════════════════════════════════════════════════════ */
 
 @media (max-width: 1023px) {
@@ -1332,7 +631,7 @@
     backdrop-filter: saturate(1.4) blur(16px);
     border-top: 1px solid var(--fk-border-subtle);
   }
-  .sidebar .nav-item::before { border-radius: var(--fk-radius-full); }
+  .sidebar .nav-item::before { border-radius: var(--fk-forma-icono); }
 
   /* TEL.1a (ADR 199 D4): "Registrar" en una columna del ancho de su texto;
      las otras cuatro reparten el resto. Así ninguna etiqueta se corta, ni
@@ -1350,26 +649,16 @@
     padding-bottom: var(--fk-space-2);
     gap: 2px;
   }
+  /* ADR 270 D7: girasol y con la forma de las piezas, en los dos temas. */
   .sidebar .nav-item__fab {
-    width: 56px;
-    height: 56px;
-    margin-top: -26px; /* sube 26px sobre la barra: la mitad del círculo */
-    border-radius: var(--fk-radius-full);
-    background: linear-gradient(150deg, var(--fk-accent-hover), var(--fk-accent) 60%);
-    color: var(--fk-text-on-accent);
-    box-shadow:
-      0 0 0 5px var(--fk-bg-base),
-      var(--fk-luz-filo-fuerte),
-      0 10px 22px -6px color-mix(in srgb, var(--fk-accent) 65%, transparent);
+    width: 60px;
+    height: 52px;
+    margin-top: -26px; /* sube 26px sobre la barra: la mitad del botón */
+    border-radius: var(--fk-forma-boton);
+    background: var(--fk-pz-girasol);
+    color: var(--fk-pz-girasol-tinta);
+    box-shadow: 0 0 0 5px var(--fk-bg-base);
     transition: transform var(--fk-transition-fast);
-  }
-  body.light-theme .sidebar .nav-item__fab {
-    background: linear-gradient(150deg, var(--fk-brand-bosque-2), var(--fk-brand-bosque) 60%);
-    color: var(--fk-brand-on);
-    box-shadow:
-      0 0 0 5px var(--fk-bg-base),
-      var(--fk-luz-filo),
-      var(--fk-shadow-fab-claro);
   }
   .sidebar .nav-item__fab .icon { --fk-icon-size: 26px; stroke-width: 2.6; }
   .sidebar .nav-item--registrar:active .nav-item__fab { transform: scale(0.92); }
@@ -1385,7 +674,6 @@
   }
 }
 
-
 /* ════════════════════════════════════════════════════════════
    11. AJUSTES DE CONTRASTE MEDIDOS (axe, 390 px, los dos temas)
    ════════════════════════════════════════════════════════════ */
@@ -1397,7 +685,6 @@
 body:not(.light-theme) .cov__fill {
   background: color-mix(in srgb, var(--fk-dom-ahorro) 50%, var(--fk-bg-elevated));
 }
-
 
 /* ════════════════════════════════════════════════════════════
    12. TINO (D6, ADR 220)
@@ -1443,10 +730,6 @@ body:not(.light-theme) .cov__fill {
   font-family: var(--fk-font-display);
   letter-spacing: -0.02em;
 }
-
-/* El paso del nombre del adulto (ADR 130 D1): Tino saluda centrado sobre
-   el título, en el lugar del isotipo. */
-.onboarding__tino { margin: 0 auto var(--fk-space-4); }
 
 /* Las novedades tras actualizar (ADR 130 D2): Tino explica arriba del
    título, los dos centrados. */
@@ -1605,7 +888,6 @@ body:not(.light-theme) .cov__fill {
 
 /* El vacío propio de Gastos y el banner (ADR 107 D5): desde GAS.3 (ADR 156
    D2) lo decide `domain.css`, junto al vacío. */
-
 
 /* ════════════════════════════════════════════════════════════
    13. GASTOS EN EL TELÉFONO (ADR 132, tablero "rediseño1")
@@ -1862,6 +1144,10 @@ body:not(.light-theme) .cov__fill {
 .detalle-compromiso__avance dt { flex: 1; min-width: 0; }
 .detalle-compromiso__avance dd { margin: 0; font-weight: var(--fk-font-semibold); font-variant-numeric: tabular-nums; }
 .detalle-compromiso__deshacer { flex: none; min-height: 44px; padding-inline: var(--fk-space-3); }
+
+/* ADR 244: las compras a cuotas de la tarjeta, debajo de sus avances. */
+.detalle-compromiso__compra-sub { display: block; font-size: var(--fk-text-xs); color: var(--fk-text-muted); }
+.detalle-compromiso__compras-nota { margin: 0; font-size: var(--fk-text-xs); color: var(--fk-text-muted); }
 
 /* D8 (tanda 3): Límites. La tarjeta del plan dice dónde se mide cada grupo
    y lleva sus avisos dentro; vale en los dos anchos porque es contenido. */
@@ -3272,49 +2558,6 @@ body:not(.light-theme) .cov__fill {
    ADR 134: Consultar del adulto en el teléfono (tablero "rediseño3")
    ════════════════════════════════════════════════════════════ */
 
-/* D1: la hoja Más. Rótulos en frase; cada destino con su estado debajo del
-   nombre y una flecha a la derecha. La teja ocupa las dos líneas. */
-/* ORI.1e (ADR 215 D1): cada grupo dice su regla a la derecha ("se llena
-   solo", "aquí anotas") y, sin datos, la línea de un destino es su
-   propósito: puede tomar dos renglones. */
-.mas-sheet__group-label { display: flex; align-items: baseline; justify-content: space-between; gap: var(--fk-space-2); }
-.mas-sheet__group-nota { font-size: var(--fk-text-xs); font-weight: var(--fk-font-regular); color: var(--fk-text-muted); }
-.mas-sheet__grid > .mas-tile .mas-tile__estado--proposito { white-space: normal; text-wrap: pretty; }
-/* Con dos renglones la hoja sigue bajo su techo de 444 px (R83): menos aire
-   entre los grupos (antes 16). */
-.mas-sheet__grid { margin-bottom: var(--fk-space-2); }
-.mas-sheet__group-label {
-  font-size: var(--fk-text-sm);
-  font-weight: var(--fk-font-semibold);
-  text-transform: none;
-  letter-spacing: 0;
-  color: var(--fk-text-secondary);
-}
-.mas-sheet__grid > .mas-tile,
-.mas-sheet__footer .mas-tile--full {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  column-gap: var(--fk-space-3);
-  row-gap: 0;
-  align-content: center;
-  padding-block: 3px; /* dos líneas sin pasar el techo de la hoja (R83); 3 desde ORI.1e, con el propósito de cada destino */
-}
-.mas-sheet__grid > .mas-tile .mas-tile__teja,
-.mas-sheet__footer .mas-tile--full .mas-tile__teja { grid-column: 1; grid-row: 1 / span 2; align-self: center; }
-.mas-sheet__grid > .mas-tile .mas-tile__label,
-.mas-sheet__footer .mas-tile--full .mas-tile__label { grid-column: 2; font-size: var(--fk-text-base); line-height: 1.25; font-weight: var(--fk-font-semibold); color: var(--fk-text-primary); }
-.mas-sheet__grid > .mas-tile .mas-tile__estado,
-.mas-sheet__footer .mas-tile--full .mas-tile__estado { grid-column: 2; text-align: left; font-size: var(--fk-text-xs); color: var(--fk-text-secondary); }
-.mas-sheet__grid > .mas-tile:has(.mas-tile__estado[hidden]) .mas-tile__label,
-.mas-sheet__footer .mas-tile--full:has(.mas-tile__estado[hidden]) .mas-tile__label { grid-row: 1 / span 2; align-self: center; }
-.mas-tile__ir { grid-column: 3; grid-row: 1 / span 2; align-self: center; width: 18px; height: 18px; color: var(--fk-text-muted); }
-/* A 320 la línea de Ajustes necesita el ancho de la flecha (ADR 108 D4): al
-   lado está el botón del tema. */
-@media (max-width: 359px) {
-  .mas-sheet__footer .mas-tile__ir { display: none; }
-  .mas-sheet__footer .mas-tile--full { grid-template-columns: auto minmax(0, 1fr); }
-}
-
 /* D3: lo que sale es un punto en el color de Por pagar, lo que entra un aro
    (DIS.11 C6); la leyenda lo dice así, con el día vencido y hoy. */
 .cal-dot--fijo,
@@ -3953,6 +3196,8 @@ body:not(.light-theme) .cov__fill {
 .ingresos-vacio__desc { margin: 0; font-size: var(--fk-text-sm); line-height: var(--fk-leading-snug); color: var(--fk-text-secondary); }
 .ingresos-vacio__fijo { width: 100%; min-height: 52px; margin-top: var(--fk-space-3); justify-content: center; }
 .ingresos-vacio__puntual { width: 100%; min-height: 44px; justify-content: center; color: var(--fk-text-accent); }
+/* DIC.3 (ADR 243 D3): contarle a Finko el ingreso, entre el fijo y el de una vez. */
+.ingresos-vacio__voz { width: 100%; min-height: 48px; margin-top: var(--fk-space-2); justify-content: center; }
 
 @media (max-width: 1023px) {
   /* D1: dentro de la tarjeta de identidad, la pastilla en vez de la barra. */
@@ -3990,6 +3235,10 @@ body:not(.light-theme) .cov__fill {
     gap: var(--fk-space-2);
   }
   #ingresos-altas .ingresos-altas__fuente { min-height: 48px; }
+  /* ADR 282: en el teléfono, contarlo es del botón Registrar. */
+  :is(#ingresos-altas, .ingresos-vacio) [data-action="dictar-abrir"],
+  #ingresos-altas [data-action="nuevo-ingreso-puntual"],
+  .ingresos-altas__suelto { display: none; }
   .ingresos-altas__nota { grid-column: 1 / -1; }
 
   /* D3: la tarjeta de reparto, con el aire de las demás. */
@@ -4236,7 +3485,6 @@ body:not(.light-theme) .cov__fill {
 
   /* El historial por persona, al pie y con el aire de los grupos. */
   #lista-personales > .personales-personas { margin-top: var(--fk-space-6); }
-
 }
 
 /* ════════════════════════════════════════════════════════════
@@ -4267,7 +3515,280 @@ body:not(.light-theme) .cov__fill {
   .config-fila__estado { font-size: var(--fk-text-sm); }
   .config-fila__estado--aviso { display: flex; align-items: center; gap: var(--fk-space-1); color: var(--fk-warning-text); }
   .config-fila__estado--aviso .icon { flex: none; width: 14px; height: 14px; } /* del alto del texto */
-  .config-tema-fila .toggle { flex: none; }
+}
+
+/* ════════════════════════════════════════════════════════════
+   ADR 267: Ajustes en el teléfono, el diseño nuevo. Solo existe bajo
+   1024px (`_renderTelefono()` en config/view.js): grupos con título,
+   la tarjeta de tu nombre y tu nivel, Valores al día para leer, filas
+   con su ícono y su línea, y "Borrar todo" aparte, en rojo. Vive acá y
+   no en config.css porque esa capa (components) pierde siempre contra
+   este archivo, sin capa (las tejas del ADR 136 están arriba).
+   ════════════════════════════════════════════════════════════ */
+.config-grupo--tel {
+  gap: var(--fk-space-3);
+}
+.config-grupo--tel > .config-grupo__label {
+  margin: 0 var(--fk-space-1);
+}
+
+/* Las filas de un grupo forman una tarjeta, con un filete entre filas. */
+.config-lista {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--fk-bg-surface);
+  border: 1px solid var(--fk-border-subtle);
+  border-radius: var(--fk-radius-xl);
+}
+.config-lista > * + * {
+  border-block-start: 1px solid var(--fk-border-subtle);
+}
+.config-lista > .config-section--fila {
+  border-width: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.config-lista > * + .config-section--fila {
+  border-block-start-width: 1px;
+}
+.config-lista .config-fila__boton {
+  padding-block: var(--fk-space-2); /* dos pantallas de 844 px como mucho */
+}
+.config-accion {
+  min-height: 60px;
+  border-radius: 0;
+}
+.config-accion:active,
+.config-lista .config-fila__boton:active {
+  background: var(--fk-bg-hover);
+}
+label.config-accion { cursor: pointer; }
+
+/* La teja verde de cada fila, como en el diseño. */
+#panel-config .config-grupo--tel .config-fila__teja {
+  width: var(--fk-space-10);
+  height: var(--fk-space-10);
+  background: var(--fk-accent-subtle);
+  color: var(--fk-text-accent);
+}
+#panel-config .config-grupo--tel .config-fila__estado { line-height: var(--fk-leading-snug); }
+
+/* Tu nombre y tu nivel: la tarjeta bosque de la marca. */
+.config-yo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fk-space-4);
+  padding: var(--fk-space-5);
+  border-radius: var(--fk-radius-2xl);
+  background: var(--fk-grad-bosque);
+  color: var(--fk-brand-on);
+}
+.config-yo__cabeza {
+  display: flex;
+  align-items: center;
+  gap: var(--fk-space-3);
+}
+.config-yo__inicial {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--fk-space-12);
+  height: var(--fk-space-12);
+  border-radius: var(--fk-radius-full);
+  background: color-mix(in srgb, var(--fk-brand-on) 16%, transparent);
+  font-size: var(--fk-text-lg);
+  font-weight: var(--fk-font-bold);
+}
+#panel-config .config-yo__nombre {
+  flex: 1;
+  color: var(--fk-brand-on);
+  min-width: 0;
+  margin: 0;
+  font-size: var(--fk-text-xl);
+  font-weight: var(--fk-font-bold);
+  line-height: var(--fk-leading-tight);
+  overflow-wrap: break-word; /* parte la palabra solo si no cabe sola */
+}
+.config-yo__editar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--fk-radius-full);
+  background: color-mix(in srgb, var(--fk-brand-on) 16%, transparent);
+  color: var(--fk-brand-on);
+  cursor: pointer;
+}
+/* El formulario del nombre vive como mini-hoja (captura-telefono.js): su
+   lista y su botón de guardar no se ven; el lápiz la abre. */
+.config-yo__form,
+.config-yo__form > form { display: contents; }
+.config-yo__form > form > .form-group,
+.config-yo__form .ajustes-lista,
+.config-yo__form .config-form__guardar { display: none; }
+#panel-config .config-yo__rotulo {
+  margin: 0 0 calc(var(--fk-space-2) * -1);
+  font-size: var(--fk-text-sm);
+  font-weight: var(--fk-font-semibold);
+  color: var(--fk-brand-on-2);
+}
+.config-yo__niveles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--fk-space-2);
+}
+.config-yo__nivel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fk-space-1);
+  min-height: 72px;
+  padding: var(--fk-space-2) var(--fk-space-1);
+  border: 0;
+  border-radius: var(--fk-radius-lg);
+  background: color-mix(in srgb, var(--fk-brand-on) 12%, transparent);
+  color: var(--fk-brand-on);
+  font: inherit;
+  font-size: var(--fk-text-sm);
+  font-weight: var(--fk-font-semibold);
+  cursor: pointer;
+}
+.config-yo__nivel[aria-pressed="true"] {
+  background: var(--fk-brand-on);
+  color: var(--fk-brand-bosque);
+}
+/* Celular angosto o letra grande: si los tres nombres no caben uno al
+   lado del otro, van uno debajo del otro, enteros. El corte va en em, así
+   que crece con la letra del teléfono. */
+.config-yo { container: yo / inline-size; }
+@container yo (max-width: 19.5em) {
+  .config-yo__niveles { grid-template-columns: minmax(0, 1fr); }
+  .config-yo__nivel {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--fk-space-3);
+    min-height: 48px;
+    padding-inline: var(--fk-space-4);
+  }
+  #panel-config .config-yo__nombre { font-size: var(--fk-text-lg); }
+  .config-yo__inicial { width: var(--fk-space-10); height: var(--fk-space-10); }
+}
+/* En Valores al día, la cifra baja debajo del nombre antes que partirlo. */
+.config-valores { container: valores / inline-size; }
+@container valores (max-width: 17em) {
+  #panel-config .config-valor { grid-template-columns: minmax(0, 1fr); }
+  #panel-config .config-valor__cifra { text-align: start; }
+}
+/* Lo mismo en las filas: menos aire a los lados antes que cortar un nombre. */
+.config-lista { container: lista / inline-size; }
+@container lista (max-width: 17em) {
+  #panel-config .config-lista .config-fila__boton { gap: var(--fk-space-2); padding-inline: var(--fk-space-3); }
+}
+.config-yo__barras {
+  width: var(--fk-space-6);
+  height: var(--fk-space-6);
+  fill: currentColor;
+}
+.config-yo__barra-off { opacity: 0.35; }
+#panel-config .config-yo__frase {
+  margin: 0;
+  font-size: var(--fk-text-sm);
+  line-height: var(--fk-leading-snug);
+  color: var(--fk-brand-on-2);
+}
+
+/* Valores al día: para leer, no para tocar. */
+.config-valores {
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--fk-space-4);
+  border: 1px solid var(--fk-border-subtle);
+  border-radius: var(--fk-radius-xl);
+  background: var(--fk-bg-elevated);
+}
+.config-valores__lista { margin: 0; }
+.config-valor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--fk-space-3);
+  row-gap: 2px;
+  padding: var(--fk-space-3) 0;
+  border-block-end: 1px solid var(--fk-border-subtle);
+}
+.config-valor__nombre {
+  font-weight: var(--fk-font-semibold);
+  color: var(--fk-text-primary);
+}
+.config-valor__cifra {
+  margin: 0;
+  font-family: var(--fk-font-display);
+  font-size: var(--fk-text-lg);
+  font-weight: var(--fk-font-bold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--fk-text-primary);
+  text-align: end;
+}
+.config-valor__unidad {
+  font-family: var(--fk-font-sans);
+  font-size: var(--fk-text-sm);
+  font-weight: var(--fk-font-medium);
+  color: var(--fk-text-secondary);
+}
+.config-valor__linea {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: var(--fk-text-sm);
+  line-height: var(--fk-leading-snug);
+  color: var(--fk-text-secondary);
+}
+.config-valores__pie {
+  display: flex;
+  align-items: center;
+  gap: var(--fk-space-3);
+  min-height: 52px;
+  cursor: pointer;
+}
+.config-valores__pie-txt {
+  flex: 1;
+  font-size: var(--fk-text-sm);
+  line-height: var(--fk-leading-snug);
+  color: var(--fk-text-secondary);
+}
+
+/* Buscar actualización: el resultado y "Reparar" debajo, solo si hacen falta. */
+.config-actualizar-tel__estado:empty { display: none; }
+.config-actualizar-tel__estado {
+  margin: 0;
+  padding: 0 var(--fk-space-4) var(--fk-space-2);
+}
+.config-actualizar-tel__reparar {
+  min-height: 44px;
+  margin: 0 var(--fk-space-4) var(--fk-space-3);
+}
+.config-actualizar-tel__reparar[hidden] { display: none; }
+
+/* Borrar todo: aparte, al final y en rojo. */
+.config-peligro {
+  overflow: hidden;
+  margin-block-start: var(--fk-space-2);
+  border: 1px solid color-mix(in srgb, var(--fk-danger) 35%, transparent);
+  border-radius: var(--fk-radius-xl);
+  background: var(--fk-bg-surface);
+}
+.config-peligro__boton { min-height: 72px; }
+.config-peligro__boton .config-fila__nombre { color: var(--fk-danger-text); }
+#panel-config .config-fila__teja--peligro {
+  width: var(--fk-space-10);
+  height: var(--fk-space-10);
+  background: var(--fk-danger-bg);
+  color: var(--fk-danger-text);
 }
 
 /* D3: Respaldo y exportación, en los dos anchos. */
@@ -4318,7 +3839,6 @@ body:not(.light-theme) .cov__fill {
   }
 }
 
-
 /* ════════════════════════════════════════════════════════════
    GAS.4a · ENCABEZADOS SIN BOTÓN DE REGISTRO (ADR 157 D1-D2)
    Tablero "Gastos · Rediseño integral", página "Encabezados sin botón de
@@ -4349,7 +3869,6 @@ body:not(.light-theme) .cov__fill {
 @media (max-width: 359px) {
   .section .section__title { font-size: var(--fk-text-xl); }
 }
-
 
 /* ════════════════════════════════════════════════════════════
    GAS.4b · LA LISTA DEL MES (ADR 157 D4-D6)
@@ -4405,7 +3924,6 @@ body:not(.light-theme) .cov__fill {
     color: var(--fk-text-secondary);
   }
 }
-
 
 /* ════════════════════════════════════════════════════════════
    GAS.7 (ADR 179): GASTOS EN CUATRO PESTAÑAS
@@ -4772,43 +4290,7 @@ body:not(.light-theme) .cov__fill {
   .gastos-dia__mas .icon { --fk-icon-size: var(--fk-icon-sm); color: var(--fk-text-secondary); }
 
   /* La tarjeta de una línea, fija bajo las pestañas al desplazar. */
-  #gastos-compacta {
-    position: fixed;
-    top: calc(env(safe-area-inset-top, 0px) + 64px);
-    left: var(--fk-space-4);
-    right: var(--fk-space-4);
-    z-index: calc(var(--fk-z-dropdown) - 2);
-  }
-  #gastos-compacta[hidden] { display: none; }
-  .gastos-compacta {
-    --hero-c: var(--fk-dom-gastos);
-    display: flex;
-    align-items: center;
-    gap: var(--fk-space-2);
-    min-height: 52px;
-    padding: var(--fk-space-2) var(--fk-space-3);
-    border-radius: var(--fk-radius-lg);
-    color: var(--fk-hero-texto);
-    background: linear-gradient(150deg,
-      color-mix(in srgb, var(--hero-c) 52%, var(--fk-hero-tinta)) 0%,
-      color-mix(in srgb, var(--hero-c) 30%, var(--fk-hero-tinta)) 100%);
-    box-shadow: var(--fk-hero-filo), 0 10px 24px -14px color-mix(in srgb, var(--hero-c) 55%, transparent);
-    --fk-text-secondary: var(--fk-hero-texto-2);
-  }
-  .gastos-compacta__mes { flex: 1; min-width: 0; font-weight: var(--fk-font-semibold); }
-  .gastos-compacta__valor {
-    font-family: var(--fk-font-mono);
-    font-size: var(--fk-text-lg);
-    font-weight: var(--fk-font-extrabold);
-    font-variant-numeric: tabular-nums;
-  }
-  .gastos-compacta__cuantos { font-size: var(--fk-text-sm); color: var(--fk-hero-texto-2); }
-  .gastos-compacta .hero-gastos__signo { font-size: 0.6em; }
 }
-@media (min-width: 1024px) {
-  #gastos-compacta { display: none; }
-}
-
 /* D4 (GAS.7d): Fijos. */
 @media (max-width: 1023px) {
   /* La tarjeta: el "$" chico, la barra de lo pagado y su línea. */
@@ -5260,7 +4742,6 @@ body:not(.light-theme) .cov__fill {
 .inv-fila__teja--marca { background: none; overflow: hidden; }
 .inv-fila__teja--marca > .bank-avatar { width: 100%; height: 100%; border-radius: inherit; }
 
-
 /* ════════════════════════════════════════════════════════════
    GAS.8 (ADR 182): CADA COSA CON SU FORMA Y SU COLOR
    Tablero "Gastos de Finko · Rediseño móvil". Bosque resume, rojo avisa,
@@ -5312,7 +4793,6 @@ body:not(.light-theme) .cov__fill {
     vertical-align: baseline;
     color: inherit;
   }
-
 }
 
 /* D2 (GAS.8b): Día a día. */
@@ -5467,66 +4947,8 @@ body:not(.light-theme) .cov__fill {
 
   /* Semanas anteriores: el encabezado y una tarjeta con una fila por
      semana; abierta, sus días van debajo de la fila. */
-  .gastos-semanas { margin-block-start: var(--fk-space-4); }
-  .gastos-semanas__head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    padding: 0 4px var(--fk-space-2);
-  }
-  .gastos-semanas__titulo {
-    margin: 0;
-    font-family: var(--fk-font-display);
-    font-size: 0.9375rem;
-    font-weight: var(--fk-font-extrabold);
-  }
-  .gastos-semanas__ayuda { font-size: 0.78125rem; color: var(--fk-text-muted); }
-  .gastos-semanas__lista {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border: 1px solid var(--fk-border-subtle);
-    border-radius: 18px; /* sin token: el radio de las tarjetas de la lista */
-    background: var(--fk-bg-surface);
-    box-shadow: var(--fk-shadow-sm);
-    overflow: hidden;
-  }
-  .gastos-semana + .gastos-semana { border-top: 1px solid var(--fk-border-subtle); }
-  .gastos-semana__fila {
-    display: flex;
-    align-items: center;
-    gap: var(--fk-space-3);
-    width: 100%;
-    min-height: 56px;
-    padding: var(--fk-space-3) 14px;
-    border: 0;
-    background: transparent;
-    color: var(--fk-text-primary);
-    font: inherit;
-    text-align: start;
-    cursor: pointer;
-  }
-  .gastos-semana__textos { display: flex; flex: 1; flex-direction: column; min-width: 0; }
-  .gastos-semana__rango { font-size: var(--fk-text-sm); font-weight: var(--fk-font-semibold); }
-  .gastos-semana__cuantos { margin-block-start: 2px; font-size: var(--fk-text-xs); color: var(--fk-text-muted); }
-  .gastos-semana__total {
-    font-family: var(--fk-font-display);
-    font-size: var(--fk-text-sm);
-    font-weight: var(--fk-font-bold);
-    color: var(--fk-text-secondary);
-    font-variant-numeric: tabular-nums;
-  }
-  .gastos-semana__chev { --fk-icon-size: 18px; color: var(--fk-text-muted); }
-  .gastos-semana--abierta .gastos-semana__chev { rotate: 180deg; }
-  .gastos-semana__dias { padding: 0 var(--fk-space-2) var(--fk-space-2); }
-  .gastos-semana__dias .gastos-dia { margin-block-start: var(--fk-space-2); }
 
   /* La tarjeta de una línea que queda pegada al desplazar, también bosque. */
-  .gastos-compacta {
-    background: var(--fk-resumen);
-    box-shadow: var(--fk-resumen-sombra);
-  }
-  .gastos-compacta .hero-gastos__signo { font-size: inherit; }
 
   /* Entre las pestañas y la tarjeta, el aire del tablero (16). */
   :is(.bloque-gastos, .bloque-ahorro) > .bloque-tabs { margin-bottom: var(--fk-space-4); }
@@ -5602,6 +5024,9 @@ body:not(.light-theme) .cov__fill {
     cursor: pointer;
   }
   .sugerencia__cerrar .icon { --fk-icon-size: 16px; }
+  /* ADR 230 D15: qué deuda atender primero, pegada al hero de Deudas como
+     la tarjeta de "Finko revisó tus deudas" que reemplaza. */
+  .sugerencia.deuda-primero { margin-block-start: 0; }
 
   /* El mes sin gastos: la tarjeta de Tino, las cuatro tejas y la pista. */
   .dia-nuevo { display: flex; flex-direction: column; gap: var(--fk-space-3); }
@@ -6874,11 +6299,6 @@ body:not(.light-theme) .cov__fill {
 @media (max-width: 1023px) {
   /* La compacta es el resumen de Día a día: bosque, como su tarjeta
      (ADR 182 D1), y no el coral de GAS.7c que se leía café. */
-  .gastos-compacta {
-    background: var(--fk-resumen);
-    box-shadow: var(--fk-resumen-sombra);
-    --fk-hero-texto-2: var(--fk-resumen-texto-2);
-  }
 }
 
 /* ════════════════════════════════════════════════════════════
@@ -6977,7 +6397,6 @@ body:not(.light-theme) .cov__fill {
 
 /* D2 (GAS.10a): la primera vez de Día a día. */
 @media (max-width: 1023px) {
-  #lista-gastos .dia-nuevo { gap: 0; }
   /* Tino al lado de la frase, sin el sol ni el botón. */
   .dia-nuevo__tarjeta--fila {
     flex-direction: row;
@@ -6994,26 +6413,12 @@ body:not(.light-theme) .cov__fill {
     font-size: 1.1875rem;
   }
   .dia-nuevo__tarjeta--fila .dia-nuevo__texto { margin-block-start: 6px; }
-  #lista-gastos .dia-nuevo__pregunta { margin: 22px 0 10px; }
-  #lista-gastos .dia-nuevo__teja {
-    min-height: 0;
-    padding: var(--fk-space-3) 2px 10px;
-    border-radius: var(--fk-space-4);
-    font-size: var(--fk-text-xs);
-    font-weight: var(--fk-font-semibold);
-  }
-  #lista-gastos .dia-nuevo__teja .cat-teja { width: 44px; height: 44px; border-radius: 14px; }
   /* GAS.13a (ADR 188 D1): "Bus, taxi y apps" va en dos renglones; las cuatro
      tejas miden lo mismo y el nombre va centrado. */
   .dia-nuevo__tejas > li { display: flex; }
   /* TEL.1b (ADR 199 D7): 2 x 2 hasta que las cuatro caben con su palabra
      más larga ("Restaurantes", 79,8 px a 12 px, más 2 de aire por lado):
      22,5 rem de ancho, que crecen con la letra del sistema. */
-  #lista-gastos .dia-nuevo { container: dia-nuevo / inline-size; }
-  #lista-gastos .dia-nuevo__tejas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  @container dia-nuevo (width >= 22.5rem) {
-    #lista-gastos .dia-nuevo__tejas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  }
   .dia-nuevo__teja > span { text-align: center; line-height: 1.2; text-wrap: balance; }
   /* La pista punteada, con el ícono de lo que se repite en frambuesa. */
   .dia-nuevo__pista--punteada {
@@ -7178,17 +6583,15 @@ body:not(.light-theme) .cov__fill {
 
 /* GAS.13c (ADR 188 D3): el dato para pagar del gasto fijo es un solo campo en
    el teléfono, con el nombre de su tipo; escritorio sigue con el bloque entero.
-   Lo que se cobra solo pide la cuenta sin el interruptor. */
+   Lo que se cobra solo usa el mismo interruptor del pago automático (ADR 254 D2). */
 .pago-datos__k-tel { display: none; }
 @media (max-width: 1023px) {
   .pago-datos--fijo > .pago-datos__extra { display: none; }
   .pago-datos--fijo .pago-datos__k-esc { display: none; }
   .pago-datos--fijo .pago-datos__k-tel { display: inline; }
-  [data-cobra-solo] .toggle-row { display: none; }
   /* El título de la pantalla ya nombra el dato: el rótulo del campo queda
      solo para el lector de pantalla. */
-  .pago-datos--fijo .pago-datos__dato > .label,
-  [data-cobra-solo] .cuenta-sel > .label {
+  .pago-datos--fijo .pago-datos__dato > .label {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -7285,6 +6688,13 @@ body:not(.light-theme) .cov__fill {
     flex: 1 1 0;
     grid-template-columns: 1fr 1fr;
     gap: 2px;
+  }
+  /* ADR 230 D12: un par con una pestaña que el nivel oculta (Inversión en
+     Principiante) queda de una columna y crece la mitad: las pestañas que
+     quedan llenan el riel a partes iguales, sin hueco. */
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__par:has(> .bloque-tabs__tab[hidden]) {
+    flex-grow: 0.5;
+    grid-template-columns: 1fr;
   }
   :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__tab {
     flex-wrap: nowrap;
@@ -7739,6 +7149,13 @@ body:not(.light-theme) .cov__fill {
   .porpagar-marca::before { inset: 5px; }
   .porpagar-marca--warning { color: var(--fk-text-muted); }
   .deuda-card--fila.deuda-card--hecha { opacity: 0.62; }
+  /* PAU.1 (ADR 252 D4): en "En pausa" se apaga lo de la fila, no "Reanudar". */
+  .deuda-card--fila.deuda-card--hecha.deuda-card--pausa { opacity: 1; }
+  .deuda-card--pausa :is(.deuda-card__icon, .deuda-card__nombre, .deuda-card__urgencia) { opacity: 0.62; }
+  .porpagar-pagar--reanudar {
+    background: var(--fk-accent-subtle);
+    color: var(--fk-text-accent);
+  }
 }
 
 /* GAS.13f (ADR 188 D6): el paso a paso dice lo elegido y se toca para volver;
@@ -8218,7 +7635,6 @@ body:not(.light-theme) .cov__fill {
 .modal__footer--apilado .btn-danger {
   color: var(--fk-on-danger);
 }
-
 
 /* ════════════════════════════════════════════════════════════
    MOVIMIENTOS: BUSCAR Y FILTRAR (MOV.4, ADR 200)
@@ -8922,6 +8338,9 @@ body:not(.light-theme) .cov__fill {
     overflow-wrap: normal;
     hyphens: manual;
   }
+  /* Un enlace o un código sin espacios baja de renglón en vez de salirse. Solo
+     él: junto a la cifra que flota, `break-word` partiría palabras comunes. */
+  .fila__nombre--enlace { overflow-wrap: break-word; }
   .fila__dato {
     margin-block-start: 3px;
     font-size: 0.8125rem;
@@ -8993,7 +8412,6 @@ body:not(.light-theme) .cov__fill {
     font-weight: var(--fk-font-regular);
     color: var(--fk-text-muted);
   }
-
 }
 
 @media (max-width: 1023.98px) {
@@ -9166,93 +8584,12 @@ body:not(.light-theme) .cov__fill {
   /* D1 en Atención hoy (cambia el ADR 184 D2): el valor y la flecha arriba
      a la derecha, el nombre a todo el ancho desde su segundo renglón y el
      estado en el suyo. */
-  #sec-dash .fila-atencion__control { align-items: flex-start; gap: 12px; min-height: 0; padding: 12px 14px; }
-  #sec-dash .fila-atencion__textos.fila__texto { display: flow-root; flex: 1 1 0; min-width: 0; }
-  #sec-dash .fila-atencion__nombre.fila__nombre { display: block; font-size: 0.9375rem; line-height: 1.25rem; }
-  #sec-dash .fila-atencion__estado { margin-top: 4px; font-size: 0.78125rem; line-height: 1.125rem; }
-  #sec-dash .fila-atencion__control > .fila-atencion__flecha { display: none; }
   /* SIT.2c (ADR 203 D8): "4 pagos más por $1.875.300" en un renglón, dos
      unidades que bajan enteras, y la flecha de las demás filas arriba a la
      derecha (antes, la cifra en su renglón y "Ver todos" escrito). */
-  #sec-dash .fila-atencion__control--mas { align-items: center; }
-  #sec-dash .fila-atencion__mas-texto.fila__texto {
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-    font-weight: var(--fk-font-semibold);
-    color: var(--fk-text-primary);
-  }
-  #sec-dash .fila-atencion__mas-monto { font-variant-numeric: tabular-nums; }
 }
 
 @media (max-width: 1023px) {
-  /* D7: la lista de bancos de la banda. El saldo arriba a la derecha, el
-     nombre a todo el ancho desde su segundo renglón y el tipo en el suyo. */
-  #sec-dash .hero-inicio__cuenta--fila { flex-wrap: nowrap; align-items: flex-start; gap: 12px; }
-  #sec-dash .hero-inicio__cuenta--fila .hero-inicio__cuenta-textos.fila__texto { display: flow-root; flex: 1 1 0; min-width: 0; }
-  #sec-dash .hero-inicio__cuenta--fila .hero-inicio__cuenta-nombre.fila__nombre {
-    font-size: 0.9375rem;
-    line-height: 1.25rem;
-    color: var(--fk-brand-on);
-  }
-  #sec-dash .hero-inicio__cuenta--fila .hero-inicio__cuenta-tipo.fila__dato {
-    display: block;
-    margin-block-start: 3px;
-    color: rgba(255, 255, 255, 0.74);
-  }
-  #sec-dash .hero-inicio__cuenta--fila .hero-inicio__cuenta-saldo.fila__cifra {
-    margin: 0;
-    font-size: 0.9375rem;
-    line-height: 1.25rem;
-    color: var(--fk-brand-on);
-  }
-
-  /* SIT.2c (ADR 203 D8, ajusta el D7 del ADR 202): Esta semana. La teja de
-     44 dice el día y el número ("Mañana" en el color de acción); sin "en N
-     días" ni el renglón del tipo. La teja se centra en la fila y el monto
-     flota arriba a la derecha. La teja va en rem: crece con la letra, así
-     "Mañana" cabe entero con la letra al 130 %. */
-  #sec-dash .esta-semana__fila { flex-wrap: nowrap; align-items: center; gap: 12px; padding: 10px 14px; min-height: 0; }
-  #sec-dash .esta-semana__cuando {
-    width: 2.75rem;
-    height: 2.75rem;
-    min-height: 0;
-    padding: 0;
-    gap: 0;
-    border-radius: 12px;
-  }
-  #sec-dash .esta-semana__cuando i {
-    font-style: normal;
-    font-size: 0.65625rem;
-    line-height: 0.75rem;
-    font-weight: var(--fk-font-semibold);
-    color: var(--fk-text-muted);
-    white-space: nowrap;
-  }
-  #sec-dash .esta-semana__cuando b { font-size: 1.0625rem; line-height: 1.25rem; }
-  #sec-dash .esta-semana__cuando--manana i { color: var(--fk-text-accent); }
-  #sec-dash .esta-semana__textos.fila__texto { display: flow-root; flex: 1 1 0; min-width: 0; }
-  #sec-dash .esta-semana__nombre.fila__nombre { font-size: 0.9375rem; line-height: 1.25rem; font-weight: var(--fk-font-semibold); }
-  #sec-dash .fila__der .esta-semana__monto { margin: 0; font-size: 0.9375rem; line-height: 1.25rem; }
-  /* "Entra $X" y "Sale $Y" en línea: dos unidades que envuelven. */
-  #sec-dash .esta-semana__totales {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 20px;
-    margin: 0 0 var(--fk-space-3) var(--fk-space-1);
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-    color: var(--fk-text-muted);
-  }
-  #sec-dash .esta-semana__par { margin: 0; line-height: 1.25rem; }
-  /* La cifra en Plus Jakarta con alto de línea 1: así no estira el renglón
-     de Inter (20 px). */
-  #sec-dash .esta-semana__par .esta-semana__total {
-    margin-inline-start: 2px;
-    font-family: var(--fk-font-display);
-    font-size: 0.9375rem;
-    line-height: 1;
-    font-weight: var(--fk-font-bold);
-  }
 
   /* D7: Novedades y lo que no es un pago. El estado en su renglón; sin
      "Ver" escrito, la flecha sola. */
@@ -9319,33 +8656,7 @@ body:not(.light-theme) .cov__fill {
     hyphens: manual;
   }
 
-  /* D9: Atención hoy sin nada hoy y con algo en la semana: una fila. */
-  #sec-dash .atencion-hoy__ok--fila {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 12px 14px;
-    text-align: start;
   }
-  #sec-dash .atencion-hoy__ok--fila .atencion-hoy__icono { flex: none; width: 40px; height: 40px; border-radius: 12px; }
-  #sec-dash .atencion-hoy__ok--fila .atencion-hoy__frase { margin: 0; }
-  #sec-dash .atencion-hoy__ok--fila .atencion-hoy__detalle { display: block; margin: 3px 0 0; }
-
-  /* D9: Esta semana sin pagos y con algo hoy: el título, el enlace y una
-     fila con lo próximo. Sin un pago hoy, la dice Tino (sección 12). */
-  .esta-semana__vacia { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; }
-  .esta-semana__vacia-icono { flex: none; width: 40px; height: 40px; border-radius: 12px; }
-  .esta-semana__vacia-titulo { margin: 0; }
-  #sec-dash .bento__group-cells:not(:has(#panel-atencion-hoy [data-seccion="compromisos"], #panel-atencion-hoy [data-seccion="debitos"])) #panel-prioridades:has(.esta-semana--vacia) {
-    display: none;
-  }
-
-  /* D9: Inicio sin cuentas. Tino (56 desde ORI.1f; antes 44) y su saludo
-     en una fila; el título debajo, a todo el ancho. */
-  #sec-dash .hero-guia__movil .hero-guia__bienvenida--fila { gap: 10px; }
-  #sec-dash .hero-guia__movil .hero-guia__bienvenida--fila .hero-guia__tino { --tino-sol: 56px; flex: none; }
-  #sec-dash .hero-guia__movil .hero-guia__bienvenida--fila .hero-guia__kicker { margin: 0; }
-}
 @media (max-width: 1023px) {
   .limites-cabeza__titulo .limites-cabeza__cuantos { display: inline-block; vertical-align: 2px; margin-inline-start: 4px; color: var(--fk-text-secondary); }
 }
@@ -9674,6 +8985,8 @@ body:not(.light-theme) .cov__fill {
     color: var(--fk-text-muted);
   }
   .agregar-cuenta__teja--efectivo { background: var(--fk-success-bg); color: var(--fk-success-text); }
+  /* MEJ.2a (ADR 227 D1): el dinero que entra lleva el verde de los ingresos. */
+  .agregar-cuenta__teja--ingreso { background: var(--fk-dom-ingresos-bg); color: var(--fk-dom-ingresos-text); }
 
   /* D1: "Transferir o retirar", una fila con su teja azul. */
   #tesoreria-transferir .transferir-entradas { display: none; }
@@ -9994,24 +9307,7 @@ body:not(.light-theme) .cov__fill {
   .medeben-fila__chev { display: grid; flex: none; align-self: center; place-items: center; color: var(--fk-text-muted); }
   .medeben-fila__chev .icon { width: 18px; height: 18px; }
 
-  /* La lista cierra con "+ Registrar un préstamo"; al final, el puente. */
-  .medeben-mas {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--fk-space-2);
-    width: 100%;
-    min-height: 52px;
-    margin-top: 12px;
-    border: 1px solid var(--fk-border-subtle);
-    border-radius: var(--fk-radius-xl);
-    background: var(--fk-bg-surface);
-    color: var(--fk-dom-personales-text);
-    font: inherit;
-    font-weight: var(--fk-font-semibold);
-    cursor: pointer;
-  }
-  .medeben-mas .icon { width: 18px; height: 18px; }
+  /* Al final, el puente. */
   .medeben-puente {
     display: flex;
     align-items: center;
@@ -10288,6 +9584,8 @@ body:not(.light-theme) .cov__fill {
   .cal-m--pagado { box-shadow: inset 0 0 0 1.5px var(--fk-dom-agenda-text); }
   .cal-m--entra { background: var(--fk-success-text); }
   .cal-m--meta { background: var(--fk-dom-metas-text); }
+  /* MEJ.6c (ADR 292): el recordatorio, un rombo gris: una nota, no dinero. */
+  .cal-m--aviso { border-radius: 1px; transform: rotate(45deg) scale(0.85); background: var(--fk-text-secondary); }
   .cal-ley {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -10693,6 +9991,10 @@ body:not(.light-theme) .cov__fill {
   }
   .taco-btn--azul { background: var(--fk-papel-azul); }
   .taco-btn--morado { background: var(--fk-papel-morado); }
+  /* MEJ.6c (ADR 292): el recordatorio del día, en el papel. */
+  .taco-btn--indigo { background: var(--fk-papel-indigo); }
+  .taco-btn--linea { background: none; box-shadow: inset 0 0 0 1.5px var(--fk-papel-tinta-2); color: var(--fk-papel-tinta); }
+  .taco .recordatorio-nuevo { border-color: var(--fk-papel-tinta-2); color: var(--fk-papel-indigo); }
   .taco__nota {
     margin: 10px 0 0;
     padding-top: 10px;
@@ -11421,27 +10723,7 @@ body:not(.light-theme) .cov__fill {
     #lista-metas .meta-linea__teja { width: 44px; height: 44px; padding: 6px; border-radius: 14px; }
   }
   .nw { white-space: nowrap; }
-
-  /* "Nueva meta" al final, en su tarjeta. */
-  .metas-nueva__btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: 100%;
-    min-height: 56px;
-    padding: 0;
-    border: 0;
-    background: none;
-    font: inherit;
-    font-weight: var(--fk-font-semibold);
-    color: var(--fk-success-text);
-    cursor: pointer;
-  }
-  .metas-nueva__btn .icon { --fk-icon-size: 20px; }
-
 }
-
 
 /* ════════════════════════════════════════════════════════════
    ORI.1 (ADR 215): la orientación del teléfono. El (?) del encabezado y
@@ -11510,12 +10792,20 @@ body:not(.light-theme) .cov__fill {
 
   /* D2: la hoja. Tino explica (la única pose que explica), el texto del
      ADR 016, lo que conviene saber y las filas que llevan a otro lugar. */
+  /* ADR 260 D1: la hoja tiene tope de alto (.modal) y el cuerpo es lo que
+     se desplaza; sin esto lo largo quedaba cortado y sin scroll. */
   .para-que__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     display: flex;
     flex-direction: column;
     gap: var(--fk-space-3);
     padding: var(--fk-space-2) var(--fk-space-5) var(--fk-space-5);
   }
+  /* Con el cuerpo de alto fijo, nada se encoge: se desplaza. */
+  .para-que__body > * { flex-shrink: 0; }
   .para-que__cab {
     display: flex;
     align-items: center;
@@ -11557,19 +10847,6 @@ body:not(.light-theme) .cov__fill {
     line-height: 1.45;
     color: var(--fk-text-secondary);
   }
-  .para-que__chips { display: flex; flex-wrap: wrap; gap: var(--fk-space-2); }
-  .para-que__chip {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 var(--fk-space-4);
-    border-radius: var(--fk-radius-full);
-    background: var(--fk-bg-elevated);
-    color: var(--fk-text-primary);
-    font-size: 0.875rem;
-    font-weight: var(--fk-font-semibold);
-    text-decoration: none;
-  }
   .para-que__filas {
     border: 1px solid var(--fk-border-subtle);
     border-radius: 18px;
@@ -11593,7 +10870,6 @@ body:not(.light-theme) .cov__fill {
   .para-que__textos { display: flex; flex-direction: column; min-width: 0; }
   .para-que__t { font-size: 0.9375rem; line-height: 1.3; font-weight: var(--fk-font-semibold); color: var(--fk-text-primary); }
   .para-que__s { font-size: 0.8125rem; line-height: 1.35; color: var(--fk-text-secondary); }
-  .para-que__nota { font-size: 0.75rem; line-height: 1.35; color: var(--fk-text-muted); }
   .para-que__seguir { --fk-icon-size: 16px; color: var(--fk-text-muted); }
   .para-que__boton { margin: var(--fk-space-1) 0 0; font-size: 0.8125rem; color: var(--fk-text-muted); }
 
@@ -11877,90 +11153,143 @@ body:not(.light-theme) .cov__fill {
     .ana-vacio--nunca .ana-vacio__titulo { margin-top: var(--fk-space-2); }
     .ana-vacio--nunca .ana-vacio__boton { margin-top: var(--fk-space-2); }
   }
-  /* D5 (ORI.1f): Inicio deja de celebrar antes de tiempo. La guía sin cuentas
-     dice "0 de 3"; con la primera cuenta, "Tus primeros pasos" sigue hasta
-     completar los tres, con el paso abierto en su caja y Tino (anima). Sin
-     fijos ni deudas, "Atención hoy" dice en una línea qué va a mostrar. */
-  #sec-dash .hero-guia__movil .hero-guia__bienvenida--fila + .hero-guia__cuenta { margin: 12px 0 0; }
-  #sec-dash .hero-guia__movil .hero-guia__cuenta + .hero-guia__title { margin: 4px 0 0; }
-  :is(.hero-guia__cuenta, .primeros-pasos__cuenta) {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 0;
-    font-size: 0.75rem;
-    font-weight: var(--fk-font-bold);
-    color: var(--fk-text-accent);
-  }
-  :is(.hero-guia__barra, .primeros-pasos__barra) {
-    flex: 1;
-    height: 4px;
-    border-radius: var(--fk-radius-full);
-    background: linear-gradient(to right, var(--fk-accent) var(--paso, 0%), var(--fk-border-subtle) 0);
-  }
-  .primeros-pasos__barra--1 { --paso: 33.4%; }
-  .primeros-pasos__barra--2 { --paso: 66.7%; }
-  .primeros-pasos__barra--3 { --paso: 100%; }
-
-  #panel-primeros-pasos.primeros-pasos {
+    #panel-primeros-pasos[hidden] { display: none; }
+  /* El cierre (3 de 3): Tino con su grano de café, una sola vez. */
+  
+  /* REG.1 (ADR 268): "Qué bueno verte" y la hoja "Ponte al día". Las filas
+     parten el valor o las respuestas a otra línea antes que desbordarse. */
+  :is(#panel-regreso, #panel-semana).regreso {
     margin-top: var(--fk-space-3);
-    padding: 14px 16px 16px;
+    padding: 16px;
     border: 1px solid var(--fk-border-subtle);
     border-radius: var(--fk-radius-xl);
     background: var(--fk-bg-surface);
     box-shadow: var(--fk-shadow-sm);
   }
-  #panel-primeros-pasos[hidden] { display: none; }
-  .primeros-pasos__titulo {
-    margin: 8px 0 8px;
-    font-size: 1rem;
-    font-weight: 750;
-    line-height: 1.3;
-    color: var(--fk-text-primary);
-  }
-  .primeros-pasos__lista { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
-  .primeros-pasos__paso { display: flex; align-items: center; gap: var(--fk-space-3); min-width: 0; }
-  .primeros-pasos__n {
-    flex: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    border: 1.5px solid var(--fk-border-default);
-    border-radius: var(--fk-radius-full);
-    font-size: var(--fk-text-sm);
-    font-weight: 650;
-    color: var(--fk-text-secondary);
-  }
-  .primeros-pasos__paso--hecho .primeros-pasos__n { border-color: transparent; background: var(--fk-success-bg); color: var(--fk-success-text); }
-  .primeros-pasos__n .icon { --fk-icon-size: 16px; }
-  .primeros-pasos__textos { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .primeros-pasos__t { font-size: 0.9375rem; font-weight: 650; line-height: 1.35; color: var(--fk-text-primary); }
-  .primeros-pasos__d { font-size: 0.8125rem; line-height: 1.35; color: var(--fk-text-secondary); }
-  .primeros-pasos__paso--ahora { display: block; }
-  .primeros-pasos__abierto {
+  :is(#panel-regreso, #panel-semana)[hidden] { display: none; }
+  /* Un solo Tino y una sola cosa por hacer: la guía espera a que se atienda. */
+  #panel-regreso:not([hidden]) + #panel-primeros-pasos { display: none; }
+  .regreso__cabeza { display: flex; align-items: center; gap: 14px; }
+  .regreso__tino { flex: none; }
+  .regreso__textos { min-width: 0; }
+  .regreso__titulo { margin: 0 0 4px; font-size: 1.125rem; font-weight: 750; line-height: 1.3; color: var(--fk-text-primary); overflow-wrap: anywhere; }
+  .regreso__d { margin: 0; font-size: 0.9375rem; line-height: 1.45; color: var(--fk-text-secondary); }
+  .regreso__botones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .regreso__botones .btn { flex: 1 1 auto; min-height: 48px; }
+
+  .regreso-hoja { display: flex; flex-direction: column; gap: 18px; }
+  .regreso__pregunta { margin: 0 0 8px; font-size: 0.9375rem; font-weight: 700; line-height: 1.35; color: var(--fk-text-primary); }
+  .regreso__caja { border: 1px solid var(--fk-border-subtle); border-radius: var(--fk-radius-lg); background: var(--fk-bg-elevated); }
+  .regreso__fila {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--fk-space-3);
+    gap: 4px 12px;
     width: 100%;
-    min-height: 64px;
-    padding: 10px 12px;
+    min-width: 0;
+    min-height: 56px;
+    margin: 0;
+    padding: 6px 14px;
     border: 0;
-    border-radius: var(--fk-radius-lg);
-    background: var(--fk-accent-subtle);
-    color: inherit;
+    background: none;
+    color: var(--fk-text-primary);
     font: inherit;
     text-align: left;
-    text-decoration: none;
-    cursor: pointer;
   }
-  .primeros-pasos__tino { flex: none; }
-  /* El cierre (3 de 3): Tino con su grano de café, una sola vez. */
-  .primeros-pasos__cierre { display: flex; align-items: center; gap: var(--fk-space-3); margin-top: 10px; }
-  .primeros-pasos__cierre .primeros-pasos__titulo { margin: 0 0 2px; }
-  .primeros-pasos__cierre .primeros-pasos__d { margin: 0; }
-  .primeros-pasos__listo { width: 100%; min-height: 44px; margin-top: var(--fk-space-3); }
+  .regreso__fila + .regreso__fila { border-top: 1px solid var(--fk-border-subtle); }
+  button.regreso__fila { cursor: pointer; }
+  .regreso__nombre { flex: 1 1 90px; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+  .regreso__nombre small { display: block; font-size: 0.8125rem; font-weight: 400; color: var(--fk-text-secondary); }
+  .regreso__monto { display: inline-flex; max-width: 100%; align-items: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .regreso__monto .icon { --fk-icon-size: 16px; flex: none; margin-left: 8px; color: var(--fk-text-accent); }
+  .regreso__campo {
+    box-sizing: content-box;
+    width: calc(var(--cifras, 7) * 1ch);
+    min-height: 44px;
+    padding: 0 3px;
+    border: 0;
+    border-radius: var(--fk-radius-sm);
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 1rem;
+    text-align: right;
+  }
+  .regreso__opciones { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+  .regreso__opcion { position: relative; cursor: pointer; }
+  .regreso__opcion span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--fk-border-default);
+    border-radius: var(--fk-radius-full);
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .regreso__opcion .icon { --fk-icon-size: 14px; display: none; }
+  .regreso__opcion input:checked + span { border-color: var(--fk-accent); background: var(--fk-accent-subtle); color: var(--fk-text-accent); }
+  .regreso__opcion input:checked + span .icon { display: block; }
+  .regreso__opcion input:focus-visible + span { outline: 2px solid var(--fk-accent); outline-offset: 2px; }
+  .regreso__teja { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--fk-radius-md); background: var(--fk-accent-subtle); color: var(--fk-text-accent); }
+  .regreso__diferencia { margin: -6px 2px 0; font-size: 0.875rem; line-height: 1.45; color: var(--fk-text-secondary); }
+  .regreso__diferencia:empty { display: none; }
+  .regreso__listo { width: 100%; min-height: 50px; }
+  .regreso-fin { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+  .regreso-fin__titulo { margin: 6px 0 0; font-size: 1.375rem; font-weight: 750; outline: none; }
+  .regreso-fin__d { margin: 0 0 10px; line-height: 1.5; color: var(--fk-text-secondary); }
+  .regreso-fin__d b { color: var(--fk-text-primary); white-space: nowrap; }
+  .regreso--fin .modal__title { visibility: hidden; }
+
+  /* SEM.1 (ADR 269): "Tu semana con Tino", con las piezas del regreso. */
+  .semana__avance { display: flex; align-items: center; gap: 6px; }
+  .semana__avance i { flex: 1; height: 5px; border-radius: var(--fk-radius-full); background: var(--fk-border-default); }
+  .semana__avance i.on { background: var(--fk-accent); }
+  .semana__avance > span { margin-left: 6px; font-size: 0.8125rem; color: var(--fk-text-secondary); white-space: nowrap; }
+  .semana__rotulo { margin: 0; font-size: 0.9375rem; font-weight: 400; line-height: 1.45; color: var(--fk-text-secondary); outline: none; }
+  .semana__titulo { min-width: 0; margin: 0; font-size: 1.25rem; font-weight: 750; line-height: 1.3; color: var(--fk-text-primary); outline: none; }
+  .regreso__pregunta:focus { outline: none; }
+  .semana__cifra { margin: 4px 0 8px; font-size: clamp(1.75rem, 11vw, 2.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; color: var(--fk-text-primary); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .semana__cambio {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 6px 12px;
+    border-radius: var(--fk-radius-lg);
+    background: var(--fk-bg-elevated);
+    color: var(--fk-text-primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .semana__cambio .icon { --fk-icon-size: 16px; flex: none; }
+  .semana__cambio--baja { background: var(--fk-accent-subtle); color: var(--fk-text-accent); }
+  .semana__barras { display: flex; gap: 8px; height: 128px; }
+  .semana__dia { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; min-width: 0; font-size: 0.8125rem; color: var(--fk-text-secondary); }
+  .semana__dia i { width: 100%; max-width: 34px; height: calc(var(--alto) * 96px); min-height: 4px; border-radius: 8px 8px 4px 4px; background: var(--fk-text-muted); opacity: 0.55; }
+  .semana__dia--mayor { font-weight: 700; color: var(--fk-text-primary); }
+  .semana__dia--mayor i { background: var(--fk-accent); opacity: 1; }
+  .semana__d { margin: 10px 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--fk-text-secondary); }
+  .regreso-hoja > .semana__d { margin: 0; }
+  .semana__d:empty { display: none; }
+  :is(.semana__d, .semana__cambio) b { white-space: nowrap; }
+  .semana__d b { color: var(--fk-text-primary); }
+  .semana__lista { margin: 0; padding: 0; list-style: none; }
+  .semana__cuidar { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .semana__opcion { flex-wrap: nowrap; cursor: pointer; }
+  .semana__opcion:has(input:checked) { background: var(--fk-accent-subtle); }
+  .semana__opcion:has(input:focus-visible) { outline: 2px solid var(--fk-accent); outline-offset: -2px; }
+  .semana__opcion:first-child { border-radius: var(--fk-radius-lg) var(--fk-radius-lg) 0 0; }
+  .semana__opcion:last-child { border-radius: 0 0 var(--fk-radius-lg) var(--fk-radius-lg); }
+  .semana__marca { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid var(--fk-text-muted); border-radius: var(--fk-radius-full); color: transparent; }
+  .semana__marca .icon { --fk-icon-size: 14px; }
+  input:checked + .semana__marca { border-color: var(--fk-accent); background: var(--fk-accent); color: var(--fk-bg-surface); }
+  .semana__botones { display: flex; gap: 8px; }
+  .semana__botones .btn { flex: 1; min-height: 50px; }
+  .semana__botones .btn-primary { flex: 2; }
 
   #sec-dash .atencion-hoy__explica {
     display: flex;
@@ -11973,13 +11302,6 @@ body:not(.light-theme) .cov__fill {
   }
   #sec-dash .atencion-hoy__explica .icon { --fk-icon-size: 20px; flex: none; color: var(--fk-text-muted); }
   #sec-dash .atencion-hoy__explica-t { margin: 0; font-size: 0.875rem; line-height: 1.45; }
-  /* A 320 px con la letra al 130 % (y donde la guía mida menos de 16em),
-     los pasos 2 y 3 van en una línea cada uno: su descripción se esconde y
-     el título dice lo que hay que hacer. */
-  #sec-dash .hero-guia__movil { container: guia / inline-size; }
-  @container guia (max-width: 16em) {
-    #sec-dash .hero-guia__hito:not(:first-child) .hero-guia__hito-d { display: none; }
-  }
   /* D5 (ORI.1g): con el error de saldo, "Elegir otra cuenta" va primero y
      "Guardar gasto" al lado, apagado. Si los dos no caben con su texto en
      una línea (320 px, letra al 130 %), se apilan. */
@@ -12032,6 +11354,7 @@ body:not(.light-theme) .cov__fill {
   }
   :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs::-webkit-scrollbar { display: none; }
   :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__par { flex: 1 0 auto; }
+  :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs__par:has(> .bloque-tabs__tab[hidden]) { flex-grow: 0.5; }
   :is(.bloque-gastos, .bloque-ahorro) .bloque-tabs[data-sigue] {
     -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
     mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);

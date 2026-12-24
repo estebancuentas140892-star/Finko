@@ -8,7 +8,8 @@
 
 import { leerDecimal, pesosDe, esCodigoMoneda, infoMoneda, MONEDA_BASE } from '../../../infra/monedas.js';
 import { FRECUENCIAS, CATEGORIAS_AGENDA_NO_ESENCIALES, CATEGORIAS_DEUDA, CATEGORIAS_DEUDA_PERSONAL, ICONOS_CATEGORIA_PERSONALIZADA, esCategoriaAgenda } from '../../../core/constants.js';
-import { ocurrenciasEnRango } from '../../../infra/vencimientos.js';
+import { ocurrenciasEnRango, etapaDelFijo } from '../../../infra/vencimientos.js';
+import { marcaDePago } from '../../../infra/fila-pago.js';
 import { marcaEnCategoriaAgenda, marcaPorId } from '../../../infra/marcas.js';
 import { pareceTarjeta, limpiarLlave, errorFormatoLlave, esTipoLlave } from '../../../infra/llaves.js';
 
@@ -133,12 +134,15 @@ export function compromisosActivos(compromisos) {
  * - Para deudas (entidad/personal): `cuotaMensual` ya es lo que se paga al mes.
  *
  * @param {import('../../../core/state.js').Compromiso} compromiso
+ * @param {string} [hoyISO] el día que se mira (inyectable).
  * @returns {number} COP / mes equivalente.
  */
-export function calcularCompromisoMensual(compromiso) {
+export function calcularCompromisoMensual(compromiso, hoyISO = _isoLocal(new Date())) {
   if (esDeuda(compromiso.tipo)) {
     return Number(compromiso.cuotaMensual) || 0;
   }
+  // ETP.1 (ADR 236 D7): un fijo en pausa o terminado hoy no cuesta este mes.
+  if (etapaDelFijo(compromiso, hoyISO).estado !== 'activo') return 0;
   const factor = FACTOR_MENSUAL[compromiso.frecuencia] ?? 0;
   return (compromiso.monto ?? 0) * factor;
 }
@@ -163,7 +167,7 @@ export function resumenSuscripciones(compromisos) {
   let mensual = 0;
   for (const c of activas) {
     mensual += calcularCompromisoMensual(c);
-    const clave = c.marcaId || c.id;
+    const clave = (c.marcaId && marcaDePago(c)?.id) || c.id;
     if (!porPlataforma.has(clave)) porPlataforma.set(clave, c.descripcion || c.categoria);
   }
   mensual = Math.round(mensual);
@@ -321,15 +325,21 @@ export const TASA_MUY_ALTA = Object.freeze({ EA: 200, mensual: 100 });
  * El aviso ámbar de una tasa muy alta (ADR 142 D9): se puede guardar, pero
  * conviene revisarla. Pura.
  *
- * @param {{ tipo?: string, tasa?: string|number }} datos
+ * IND.2 (ADR 225, supera el ADR 004): con la tasa de usura vigente (E.A.,
+ * decimal), una deuda con entidad que la supera lo dice. Sin usura (la fuente
+ * no la dio o ya venció) no hay aviso de usura: nunca con una cifra vieja.
+ *
+ * @param {{ tipo?: string, tasa?: string|number, usura?: number|null }} datos
  * @returns {string|null} El aviso, o null si no hay nada que revisar.
  */
-export function avisoTasaAlta({ tipo, tasa } = {}) {
+export function avisoTasaAlta({ tipo, tasa, usura = null } = {}) {
   const n = Number(String(tasa ?? '').replace(',', '.'));
   if (tasa === '' || tasa === undefined || tasa === null || !Number.isFinite(n)) return null;
   const t = String(n).replace('.', ',');
   if (tipo === 'deuda-entidad') {
     if (n > TASA_MUY_ALTA.EA && n <= TASA_IMPOSIBLE.EA) return `${t} % al año es muy alto para una deuda con un banco. Revisa tu extracto: quizá esa es la tasa de otro periodo. Puedes guardarla igual.`;
+    const tope = Math.round(Number(usura) * 10_000) / 100;
+    if (tope > 0 && n > tope && n <= TASA_MUY_ALTA.EA) return `${t} % E.A. supera la tasa de usura vigente (${String(tope).replace('.', ',')} %), el máximo que la ley permite cobrar. Revisa tu extracto: si es correcta, puedes reportarlo a la Superintendencia Financiera.`;
     return null;
   }
   if (n > TASA_MUY_ALTA.mensual && n <= TASA_IMPOSIBLE.mensual) return `${t} % al mes es muy alto. Revisa tu extracto: quizá es la tasa de un año.`;
@@ -528,6 +538,14 @@ export function validarCompromiso(datos, personalizadasFijo = []) {
     // GAS.12d (ADR 187 D4): la fecha del primer pago es opcional.
     if (String(datos.fechaInicio ?? '').trim() && !fechaInicioValida(datos.fechaInicio)) {
       errores.push('Elige la fecha del primer pago con el calendario.');
+    }
+    // ETP.2 (ADR 236 D9): el último pago, opcional desde el alta; no antes
+    // del primero (la misma regla que la ficha, D6).
+    const fin = String(datos.fechaFin ?? '').trim();
+    if (fin && !fechaInicioValida(fin)) {
+      errores.push('Elige la fecha del último pago con el calendario.');
+    } else if (fin && fechaInicioValida(datos.fechaInicio) && fin < datos.fechaInicio.trim()) {
+      errores.push('El último pago no puede ser antes del primero.');
     }
     if (datos.categoria && !esCategoriaAgenda(datos.categoria)
       && !personalizadasFijo.some(c => c.nombre === datos.categoria)) {
@@ -744,6 +762,9 @@ export function normalizarCompromiso(datos, personalizadasFijo = []) {
     // editar escribe el `null`.
     base.fechaInicio = fechaInicioValida(datos.fechaInicio);
     if (base.fechaInicio) base.diaPago = Number(base.fechaInicio.slice(8, 10));
+    // ETP.2 (ADR 236 D9): el último pago, si el formulario lo trae. Explícito
+    // como el primer pago: borrarlo al editar escribe el `null`.
+    if ('fechaFin' in datos) base.fechaFin = datos.frecuencia === 'Única vez' ? null : fechaInicioValida(datos.fechaFin);
     // GAS.10e (ADR 185 D6): sin empresa, el nombre del servicio si se escribió.
     const servicio = String(datos.nombreServicio ?? '').trim();
     base.descripcion = marca ? marca.nombre : (nombreAuto ? (servicio || categoria) : datos.descripcion.trim());

@@ -2086,6 +2086,18 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
   line-height: 1.4;
 }
 
+/* ADR 258: "Datos de la factura", cuatro casillas cortas; bajo "Pagaste
+   con", lo que te devolvieron. */
+#gasto-mini-compra .mini-compra__campo { margin-top: 0; margin-bottom: var(--fk-space-3); }
+#gasto-mini-compra .mini-compra__cambio {
+  min-height: 1.25em;
+  margin-top: var(--fk-space-1);
+  font-size: var(--fk-text-sm);
+  color: var(--fk-text-muted);
+}
+#gasto-mini-compra .mini-compra__cambio:empty { display: none; }
+[data-gasto-papel-extra] .papel__fila + .papel__agrega { margin-top: var(--fk-space-3); }
+
 /* ── GAS.10e (ADR 185 D6): el gasto fijo, qué es, empresa y sin empresa ──
    Sin "Pagas $X", sin el título ni el aviso: la barra de pasos dice dónde
    estás y la cifra va bajo el título de la hoja. */
@@ -2863,7 +2875,7 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
     font-size: 1.25rem;
     font-weight: var(--fk-font-extrabold);
     line-height: 1.2;
-    overflow-wrap: normal; /* TEL.1c (ADR 199 D2): baja de línea, sin puntos */
+    overflow-wrap: break-word; /* TEL.1c (ADR 199 D2): baja de línea, sin puntos; un enlace también */
   }
   #modal-gasto .modal__header[data-etapa-cab="ficha"] > .modal__sub {
     display: block;
@@ -2932,6 +2944,9 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
 .confirm__tarjeta-sub { color: var(--fk-text-secondary); font-size: 0.8125rem; }
 .confirm__tarjeta-monto { flex: none; color: var(--fk-text-primary); font-family: var(--fk-font-display); font-size: 1rem; font-weight: var(--fk-font-bold); font-variant-numeric: tabular-nums; }
 .modal--confirm-ficha .confirm__mensaje { margin: 0; color: var(--fk-text-secondary); font-size: 0.9375rem; line-height: 1.45; }
+/* ADR 226 D1: la casilla "Descargar un respaldo antes de borrar", con el texto pegado a la casilla. */
+.confirm__casilla .checkbox-row { justify-content: flex-start; gap: var(--fk-space-3); text-align: start; }
+.confirm__casilla .checkbox-row input[type="checkbox"] { flex: none; }
 .modal__footer--apilado { flex-direction: column; align-items: stretch; gap: 6px; border-top: 0; }
 .modal__footer--apilado .btn { width: 100%; min-height: 52px; justify-content: center; border-radius: var(--fk-radius-full); }
 .modal__footer--apilado .btn-danger { border-color: transparent; background: var(--fk-danger); color: #fff; font-size: 1rem; font-weight: var(--fk-font-bold); }
@@ -3019,7 +3034,7 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
 .ficha-fijo__txt { display: flex; flex: 1; flex-direction: column; min-width: 0; }
 .ficha-fijo__k { color: #5b6661; font-size: 0.71875rem; font-weight: var(--fk-font-semibold); letter-spacing: 0.02em; }
 .ficha-fijo__v { display: flex; align-items: center; gap: 6px; overflow: hidden; font-size: 0.9375rem; font-weight: var(--fk-font-bold); text-overflow: ellipsis; white-space: nowrap; }
-.ficha-fijo__fila--vacia .ficha-fijo__v { color: #5b6661; font-weight: var(--fk-font-medium); }
+.ficha-fijo__fila--vacia .ficha-fijo__v { overflow: visible; white-space: normal; line-height: 1.3; color: #5b6661; font-weight: var(--fk-font-medium); }
 .ficha-fijo__banco .bank-avatar { width: 22px; height: 22px; border-radius: 6px; }
 .ficha-fijo__chev { flex: none; --fk-icon-size: 16px; width: 16px; height: 16px; color: var(--fk-factura-tinta-2); opacity: 0.75; }
 .ficha-fijo__interruptor {
@@ -3073,6 +3088,20 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
 .ficha-fijo__pago-sub { overflow: hidden; color: var(--fk-text-secondary); font-size: 0.8125rem; text-overflow: ellipsis; white-space: nowrap; }
 .ficha-fijo__pago-monto { flex: none; color: var(--fk-text-primary); font-family: var(--fk-font-display); font-size: 0.9375rem; font-weight: var(--fk-font-bold); font-variant-numeric: tabular-nums; }
 .ficha-fijo__acciones { display: flex; flex-direction: column; gap: 8px; }
+/* ETP.1 (ADR 236): pausar o terminar el fijo, bajo sus acciones. */
+.ficha-fijo__etapas { display: flex; flex-direction: column; gap: var(--fk-space-2); margin-top: var(--fk-space-4); padding: var(--fk-space-4); border: 1px solid var(--fk-border-subtle); border-radius: var(--fk-radius-lg); }
+.ficha-fijo__etapas-t { margin: 0; font-size: var(--fk-text-base); font-weight: var(--fk-font-bold); color: var(--fk-text-primary); }
+.ficha-fijo__etapas-estado, .ficha-fijo__etapas-sub { margin: 0; color: var(--fk-text-secondary); font-size: var(--fk-text-sm); }
+.ficha-fijo__etapa-btn { width: 100%; }
+.ficha-fijo__etapas-dos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--fk-space-2); }
+.ficha-fijo__etapas-saltar { text-align: center; }
+.ficha-fijo__pausas { margin: 0; padding: 0; list-style: none; }
+.ficha-fijo__pausa { display: flex; align-items: center; justify-content: space-between; gap: var(--fk-space-2); color: var(--fk-text-primary); font-size: var(--fk-text-sm); }
+.ficha-fijo__etapas-abrir { min-height: 44px; padding: 0; border: 0; background: none; text-align: left; color: var(--fk-text-accent); font: inherit; font-weight: var(--fk-font-semibold); cursor: pointer; }
+.ficha-fijo__etapas-mas:not([hidden]) { display: flex; flex-direction: column; gap: var(--fk-space-2); }
+/* ETP.2 (ADR 236 D8): "Repetir cada año en estas fechas", a 44 px de alto. */
+.ficha-fijo__cada-anio { display: flex; align-items: center; gap: var(--fk-space-2); min-height: 44px; color: var(--fk-text-primary); font-size: var(--fk-text-sm); cursor: pointer; }
+.ficha-fijo__cada-anio > input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--fk-section-accent); }
 /* Con meses sin pagar, cuántos y desde cuándo (GAS.12b), sobre los pagos. */
 .ficha-fijo__vencido { margin: 0; padding: 10px 14px; border-radius: 14px; background: var(--fk-danger-bg); color: var(--fk-danger-text); font-size: 0.875rem; font-weight: var(--fk-font-semibold); }
 .ficha-fijo__registrar { width: 100%; min-height: 52px; border-radius: var(--fk-radius-full); font-size: 1rem; font-weight: var(--fk-font-bold); }
@@ -3242,7 +3271,9 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
 #form-gasto-fijo .gfijo-semana__dia:has(:checked) { background: var(--fk-section-accent); color: var(--fk-bg-surface); }
 /* La fila "Primer pago": el ícono, el rótulo, la fecha y la flecha. */
 #form-gasto-fijo.form-preguntas #gfijo-inicio > .label,
-#form-gasto-fijo.form-preguntas #gfijo-inicio-ayuda { display: none; }
+#form-gasto-fijo.form-preguntas #gfijo-inicio-ayuda,
+#form-gasto-fijo.form-preguntas #gfijo-fin > .label,
+#form-gasto-fijo.form-preguntas #gfijo-fin-ayuda { display: none; }
 .campo-finko--fila { gap: 12px; min-height: 52px; padding: 0 14px; border: 0; border-radius: 16px; }
 .campo-finko--fila .campo-finko__ico { flex: none; width: 20px; height: 20px; color: var(--fk-text-secondary); }
 .campo-finko--fila .campo-finko__k { flex: 1; min-width: 0; color: var(--fk-text-secondary); }
@@ -3528,6 +3559,22 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
   text-transform: uppercase;
   color: var(--fk-factura-tinta-2);
 }
+/* ADR 263: el negocio arriba, como en una factura de verdad. Va después de
+   .papel__l (que hereda la letra), por eso la clase doble. */
+.papel__l.papel__negocio {
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+  font-family: var(--fk-font-display);
+  font-size: 1.25rem;
+  font-weight: var(--fk-font-extrabold);
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  color: var(--fk-factura-tinta);
+}
+.papel__l.papel__negocio[hidden] { display: none; }
 .papel__corte { height: 3px; margin: 10px 0; }
 .papel__corte--puntos { background: radial-gradient(circle, var(--fk-factura-marco) 1.2px, transparent 1.6px) left center / 7px 3px repeat-x; }
 .papel__corte--guiones { margin: 12px 0 10px; background: repeating-linear-gradient(90deg, var(--fk-factura-marco) 0 11px, transparent 11px 19px); }
@@ -3900,6 +3947,23 @@ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { dis
 .bandeja--suelta { padding-top: 8px; gap: 0; }
 .bandeja--suelta .kp-zona { gap: 6px; }
 .bandeja.bandeja--suelta .kp__cab { position: static; order: -1; align-self: flex-end; margin-inline-end: -10px; }
+
+/* ADR 251: el teclado de Finko en un monto suelto. Va fijo abajo, como el
+   del teléfono, y la hoja abierta se pega encima (html[data-teclado], ADR
+   115), así que no tapa la casilla. En una página, el final gana su alto
+   para que el campo pueda subir. */
+.bandeja.bandeja--flotante {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: calc(var(--fk-z-modal) + 1);
+  width: min(100%, 560px);
+  margin-inline: auto;
+  padding-bottom: calc(var(--fk-space-4) + var(--fk-zona-abajo));
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+  box-shadow: 0 0 0 1px var(--fk-border-subtle), var(--fk-shadow-lg);
+}
+html[data-teclado="finko"] body { padding-bottom: var(--fk-kp-flotante); }
 
 /* D2: la cabecera de la bandeja, junto a la pregunta: el ícono del teclado
    del teléfono (en números) y "Ocultar". Dos botones de 44 px. */
@@ -5773,6 +5837,8 @@ button.calf__mes:focus-visible { outline: 2px solid var(--fk-border-focus); outl
 /* La ✕ sobre la tarjeta: al desplazar la hoja, la tarjeta (que aísla su
    pintura) pasaba por encima y la tapaba. */
 .detalle-fila:has(.meta-ficha) .mas-sheet__close { z-index: 2; }
+/* ETP.1 (ADR 236): la ficha del fijo con "Pausar o terminar" abierto se desplaza; su papel no tapa la X. */
+.detalle-fila:has(.ficha-fijo__etapas) .mas-sheet__close { z-index: 2; }
 
 /* AHO.4d (ADR 216 D6): activar y ajustar el fondo. El fondo se mide en
    tiempo: la tarjeta dibuja los meses que quieres cubrir y los llena con lo
@@ -6524,6 +6590,24 @@ html[data-teclado] .form-papel--escribe.form-papel--letras .papel-teclado { disp
    ════════════════════════════════════════════════════════════ */
 #form-ingreso .ingreso-tejas { gap: 8px; }
 #form-ingreso .ingreso-teja { min-height: 80px; padding: 8px 4px; }
+/* MEJ.2c (ADR 227 D4): fijos, variables y adicionales, cada grupo con su
+   rótulo a todo el ancho de la grilla y la frase que lo explica. */
+.ingreso-tejas__grupo {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: var(--fk-space-2) 2px 0;
+  font-size: 0.8125rem;
+  font-weight: var(--fk-font-bold);
+  color: var(--fk-text-secondary);
+}
+.ingreso-tejas__grupo:first-child { margin-top: 0; }
+.ingreso-tejas__grupo-s {
+  font-size: 0.75rem;
+  font-weight: var(--fk-font-regular);
+  color: var(--fk-text-muted);
+}
 
 /* ════════════════════════════════════════════════════════════
    GUI.6c (ADR 219 D8): "Agregar cuenta" entra al mismo progreso. Sus dos

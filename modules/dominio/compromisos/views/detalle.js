@@ -14,16 +14,17 @@
  */
 
 import { S } from '../../../core/state.js';
-import { f, esc as _esc, hoy, formateadorFecha, fechaLegible } from '../../../infra/utils.js';
+import { f, esc as _esc, hoy, formateadorFecha, fechaLegible, fechaDiaMes } from '../../../infra/utils.js';
 import { SALDO_MASCARA_CUENTA } from '../../../infra/render.js';
-import { tasaEADe, estadoPagoMes, vencidosSinPagar, esTarjetaOperable, avanceDeDeuda } from '../logic.js';
-import { situacionDelFijo } from '../../../infra/vencimientos.js';
-import { tejaCompromiso } from './lista.js';
+import { tasaEADe, estadoPagoMes, vencidosSinPagar, esTarjetaOperable, avanceDeDeuda, comprasACuotas } from '../logic.js';
+import { situacionDelFijo, etapaDelFijo, pausasDelFijo } from '../../../infra/vencimientos.js';
+import { proximoPagoParaSaltar, pausasAlReactivar } from '../logic.js';
+import { tejaCompromiso, textoEtapaFijo } from './lista.js';
 import { montosOcultos } from '../../../infra/privacidad.js';
 import { datosDePago, nombreDatoPago, textoLlave } from '../../../infra/llaves.js';
 import { esFijoEnOtraMoneda, textoEnMoneda, infoMoneda } from '../../../infra/monedas.js';
 import { textoCotizacion } from '../../../infra/cotizaciones.js';
-import { datoPagoDeFijo, DATO_PAGO_FIJO_OTROS } from '../../../core/constants.js';
+import { datoPagoDeFijo, DATO_PAGO_FIJO_OTROS, paraQueSirve } from '../../../core/constants.js';
 import { htmlFacturaSello, htmlFacturaBarras } from '../../../ui/factura.js';
 import { bancoAvatar } from '../../../infra/bancos.js';
 import { htmlCifraPapel, htmlFilaPapel, htmlTarjetaPapel, htmlMedidorPapel } from '../../../ui/papel.js';
@@ -118,7 +119,7 @@ export function cuandoCompromiso(c, prefijoMes) {
  * @param {boolean} oculto
  * @returns {string} '' sin dato para pagar.
  */
-function _htmlParaPagar(c, oculto) {
+export function htmlParaPagar(c, oculto) {
   const datos = datosDePago(c.datosPago);
   if (datos.length === 0) return '';
   const id = _esc(c.id);
@@ -183,6 +184,36 @@ function _htmlAvances(c, m) {
     </dl>`;
 }
 
+/** "diciembre de 2027" de 'YYYY-MM'. */
+const _mesLargo = (mes) => `${_MESES[Number(mes.slice(5, 7)) - 1] ?? ''} de ${mes.slice(0, 4)}`;
+
+/**
+ * Las compras a cuotas de una tarjeta en su hoja (ADR 244): en qué cuota va
+ * cada una, cuánto le falta y cuándo termina. Solo lectura: la tarjeta sigue
+ * siendo una deuda (ADR 051 D2) y cada compra se edita en Gastos.
+ *
+ * @param {import('../../../core/state.js').Compromiso} c
+ * @param {(n: number) => string} m el monto, o su máscara con el ojo cerrado
+ * @returns {string} '' si la tarjeta no tiene compras con cuotas por pagar.
+ */
+function _htmlComprasACuotas(c, m) {
+  const compras = comprasACuotas(c, S.gastos, hoy());
+  if (compras.length === 0) return '';
+  const filas = compras.map(x => {
+    const va = x.vas === 0 ? `Empieza en ${_mesLargo(x.empieza)}` : `Cuota ${x.vas} de ${x.cuotas}`;
+    return `
+      <div class="detalle-gasto__dato detalle-compromiso__avance detalle-compromiso__compra">
+        <dt>${_esc(x.nombre)} · ${_esc(va)}<span class="detalle-compromiso__compra-sub">Terminas en ${_esc(_mesLargo(x.termina))}</span></dt>
+        <dd>${m(x.falta)}</dd>
+      </div>`;
+  }).join('');
+  return `
+    <p class="detalle-compromiso__rotulo detalle-compromiso__rotulo--avances">${compras.length === 1 ? 'Tu compra a cuotas' : 'Tus compras a cuotas'}</p>
+    <dl class="detalle-gasto__datos detalle-compromiso__avances detalle-compromiso__compras">${filas}
+    </dl>
+    <p class="detalle-compromiso__compras-nota">Lo que falta de cada una, sin intereses: el banco los suma con la tasa de tu tarjeta.</p>`;
+}
+
 /**
  * Desde cuándo se paga un fijo y su último pago (GAS.14b, ADR 189 D2): el
  * motor los conoce y la hoja no los decía.
@@ -195,6 +226,83 @@ function _fechasDelFijo(c) {
     sit.inicio && ['Desde', _esc(fechaLegible(sit.inicio))],
     ['Último pago', sit.ultimoPago ? _esc(fechaLegible(sit.ultimoPago)) : 'Todavía ninguno'],
   ].filter(Boolean);
+}
+
+/**
+ * "Pausar o terminar" en la ficha del fijo (ETP.1, ADR 236 D3 a D6; PAU.1,
+ * ADR 252 D2 a D4): sin fechas. Activo: "Pausar" y "Ya no lo pago" a la
+ * vista, y saltar solo el próximo pago. En pausa: "Reanudar". Terminado:
+ * "Volver a pagarlo". Las pausas que vienen se listan con "Quitar" y las
+ * fechas (pausa por fechas, cada año, último pago) quedan plegadas en
+ * "Programar con fechas". Los campos se leen al tocar el botón.
+ * @param {import('../../../core/state.js').Compromiso} c
+ * @returns {string}
+ */
+function _htmlEtapas(c) {
+  const id = _esc(c.id);
+  const hoyIso = hoy();
+  const e = etapaDelFijo(c, hoyIso);
+  const btn = (accion, texto, clase = 'btn btn-secondary', extra = '') => `
+        <button type="button" class="${clase} ficha-fijo__etapa-btn" data-dom="compromisos" data-action="${accion}" data-id="${id}"${extra}>${texto}</button>`;
+  let cabeza;
+  if (e.estado === 'pausado') {
+    const vuelve = proximoPagoParaSaltar({ ...c, pausas: pausasAlReactivar(c, hoyIso) }, hoyIso);
+    cabeza = `
+      <h3 class="ficha-fijo__etapas-t" id="ficha-fijo-etapas-t">En pausa</h3>
+      <p class="ficha-fijo__etapas-estado">${_esc(textoEtapaFijo(c))}. No vence, no te avisa y no suma en tus gastos del mes.</p>${btn('fijo-reactivar', 'Reanudar', 'btn btn-primary')}${vuelve ? `
+      <p class="ficha-fijo__etapas-sub">Si lo reanudas hoy, el próximo pago es el ${_esc(fechaLegible(vuelve))}.</p>` : ''}`;
+  } else if (e.estado === 'terminado') {
+    cabeza = `
+      <h3 class="ficha-fijo__etapas-t" id="ficha-fijo-etapas-t">Ya no lo pagas</h3>
+      <p class="ficha-fijo__etapas-estado">${_esc(textoEtapaFijo(c))}. Su historia se queda en Movimientos.</p>${btn('fijo-quitar-fin', 'Volver a pagarlo', 'btn btn-primary')}`;
+  } else {
+    const saltar = proximoPagoParaSaltar(c, hoyIso);
+    const fin = textoEtapaFijo(c);
+    cabeza = `
+      <h3 class="ficha-fijo__etapas-t" id="ficha-fijo-etapas-t">¿Lo dejas de pagar un tiempo?</h3>
+      <p class="ficha-fijo__etapas-estado">${fin ? `${_esc(fin)}. ` : ''}Al pausarlo no vence, no te avisa y no suma en tus gastos del mes.</p>
+      <div class="ficha-fijo__etapas-dos">${btn('fijo-pausar-ya', 'Pausar')}${btn('fijo-terminar', 'Ya no lo pago')}
+      </div>${saltar ? `
+      <button type="button" class="ficha-fijo__etapas-abrir ficha-fijo__etapas-saltar" data-dom="compromisos" data-action="fijo-saltar" data-id="${id}"
+              data-fecha="${_esc(saltar)}">Solo saltar el pago del ${_esc(fechaLegible(saltar))}</button>` : ''}`;
+  }
+  // ETP.2 (ADR 236 D8): la de cada año se lista siempre, con sus días sin año.
+  const programadas = pausasDelFijo(c).filter(p => p.cadaAnio || p.desde > hoyIso).map(p => `
+        <li class="ficha-fijo__pausa">
+          <span>${p.cadaAnio ? `Cada año, del ${_esc(fechaDiaMes(p.desde))} al ${_esc(fechaDiaMes(p.hasta))}`
+            : p.hasta === p.desde ? `El ${_esc(fechaLegible(p.desde))}` : p.hasta ? `Del ${_esc(fechaLegible(p.desde))} al ${_esc(fechaLegible(p.hasta))}` : `Desde el ${_esc(fechaLegible(p.desde))}, sin fecha final`}</span>
+          <button type="button" class="btn btn-ghost" data-dom="compromisos" data-action="fijo-quitar-pausa" data-id="${id}" data-desde="${_esc(p.desde)}"
+                  aria-label="${p.cadaAnio ? `Dejar de repetir la pausa del ${_esc(fechaDiaMes(p.desde))}` : `Quitar la pausa que empieza el ${_esc(fechaLegible(p.desde))}`}">Quitar</button>
+        </li>`).join('');
+  return `
+    <section class="ficha-fijo__etapas" aria-labelledby="ficha-fijo-etapas-t">${cabeza}${programadas ? `
+      <p class="ficha-fijo__etapas-sub">Pausas programadas</p>
+      <ul class="ficha-fijo__pausas">${programadas}
+      </ul>` : ''}
+      <button type="button" class="ficha-fijo__etapas-abrir" data-dom="compromisos" data-action="fijo-etapas-mas"
+              aria-expanded="false" aria-controls="ficha-fijo-etapas-mas">Programar con fechas</button>
+      <div class="ficha-fijo__etapas-mas" id="ficha-fijo-etapas-mas" hidden>
+        <p class="ficha-fijo__etapas-sub">Para lo que ya sabes cuándo pasa, como las vacaciones del transporte escolar.</p>
+        <div class="form-group">
+          <label for="fijo-pausa-desde" class="label">Pausar desde</label>
+          <input id="fijo-pausa-desde" class="input" type="date" value="${_esc(hoyIso)}" />
+        </div>
+        <div class="form-group">
+          <label for="fijo-pausa-hasta" class="label">Hasta <span class="form-optional">Opcional</span></label>
+          <input id="fijo-pausa-hasta" class="input" type="date" aria-describedby="fijo-pausa-ayuda" />
+          <p class="form-hint" id="fijo-pausa-ayuda">Sin fecha final, queda en pausa hasta que lo reanudes. En la pausa no vence ni te avisa.</p>
+        </div>
+        <label class="ficha-fijo__cada-anio">
+          <input id="fijo-pausa-cada-anio" type="checkbox" />
+          <span>Repetir cada año en estas fechas</span>
+        </label>${btn('fijo-pausar', 'Pausar en esas fechas')}
+        <div class="form-group">
+          <label for="fijo-fecha-fin" class="label">Último pago</label>
+          <input id="fijo-fecha-fin" class="input" type="date" value="${_esc(e.fin ?? '')}" aria-describedby="fijo-fin-ayuda" />
+          <p class="form-hint" id="fijo-fin-ayuda">Después de esta fecha deja de vencer. Su historia se queda en Movimientos.</p>
+        </div>${btn('fijo-fin', 'Guardar el último pago')}${e.fin && e.estado !== 'terminado' ? btn('fijo-quitar-fin', 'Quitar el último pago', 'btn btn-ghost') : ''}
+      </div>
+    </section>`;
 }
 
 /**
@@ -325,7 +433,7 @@ export function htmlFichaDeuda(c, { prefijoMes, monto }) {
           ${corte('puntos')}
           <p class="papel__agrega">Agrega si quieres</p>
           <div class="papel__agregar">${agrega.map(r => _renglonDeuda(id, r,
-            `<span class="papel__mas-ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="papel__mas-t">${_esc(r)}</span>`,
+            `<span class="papel__mas-ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="papel__mas-t">${_esc(r)}${paraQueSirve(r) ? `<small class="papel__mas-s">${_esc(paraQueSirve(r))}</small>` : ''}</span>`,
             { clase: 'papel__mas', etiqueta: `Agregar: ${r}` })).join('')}
           </div>`;
 
@@ -347,8 +455,8 @@ export function htmlFichaDeuda(c, { prefijoMes, monto }) {
   const ir = !tarjeta ? '' : `
         <button type="button" class="btn btn-ghost" data-action="${enCuentas ? 'tc-ver-deuda' : 'tc-ver-en-cuentas'}"
                 data-id="${id}">${enCuentas ? 'Ver en Deudas' : 'Ver en Mis cuentas'}</button>`;
-  const paraPagar = _htmlParaPagar(c, oculto);
-  const avances = _htmlAvances(c, m);
+  const paraPagar = htmlParaPagar(c, oculto);
+  const avances = _htmlAvances(c, m) + (tarjeta ? _htmlComprasACuotas(c, m) : '');
   const papelera = saldada ? '' : `
       <button type="button" class="btn btn-icon btn-ghost ficha-fijo__papelera" data-dom="compromisos"
               data-action="registrar-abrir" data-target-action="eliminar-compromiso" data-id="${id}" aria-label="Eliminar esta deuda">${ico('i-trash')}</button>`;
@@ -443,14 +551,15 @@ export function htmlDetalleFijo(c, { prefijoMes }) {
   const cuentaDebito = c.debitoAutomatico ? (S.cuentas ?? []).find(x => x.id === c.cuentaDebitoId) : null;
   const debito = c.debitoAutomatico
     ? _filaFijo({
-      id, paso: 'Débito automático', icono: ico('i-bolt'), k: 'Débito automático',
-      v: cuentaDebito ? `<span class="ficha-fijo__banco">${bancoAvatar(cuentaDebito.banco, cuentaDebito.icono)}</span>Desde ${_esc(cuentaDebito.nombre)}` : 'Sí',
+      id, paso: 'Pago automático', icono: ico('i-bolt'), k: 'Pago automático',
+      v: cuentaDebito ? `<span class="ficha-fijo__banco">${bancoAvatar(cuentaDebito.banco, cuentaDebito.icono)}</span>Se descuenta de ${_esc(cuentaDebito.nombre)}` : 'Activado',
       fin: '<span class="ficha-fijo__interruptor ficha-fijo__interruptor--on" aria-hidden="true"></span>',
-      etiqueta: `Débito automático: sí${cuentaDebito ? `, desde ${cuentaDebito.nombre}` : ''}. Cambiar`,
+      etiqueta: `Pago automático: activado${cuentaDebito ? `, se descuenta de ${cuentaDebito.nombre}` : ''}. Cambiar`,
     })
     : (S.cuentas ?? []).some(x => x.activa !== false)
-      ? _filaFijo({ id, paso: 'Débito automático', icono: ico('i-bolt'), k: 'Débito automático', v: 'No', vacia: true,
-        fin: '<span class="ficha-fijo__interruptor" aria-hidden="true"></span>', etiqueta: 'Débito automático: no. Cambiar' })
+      // ADR 254 D1: apagado, dice para qué sirve.
+      ? _filaFijo({ id, paso: 'Pago automático', icono: ico('i-bolt'), k: 'Pago automático', v: 'Desactivado. Actívalo si tu banco lo descuenta solo', vacia: true,
+        fin: '<span class="ficha-fijo__interruptor" aria-hidden="true"></span>', etiqueta: 'Pago automático: desactivado. Cambiar' })
       : '';
   // Los datos para pagar (el contrato, la llave, la cuenta): cada uno se
   // cambia al tocarlo y se copia con su botón (PAG.1, ADR 175).
@@ -498,7 +607,8 @@ export function htmlDetalleFijo(c, { prefijoMes }) {
     }).join('')}
     </ul>`;
 
-  const registrar = pagado ? '' : `
+  // ETP.1 (ADR 236 D2): en pausa o terminado no hay pago que registrar.
+  const registrar = pagado || etapaDelFijo(c, hoy()).estado !== 'activo' ? '' : `
     <button type="button" class="btn btn-primary ficha-fijo__registrar detalle-fila__accion" data-dom="compromisos"
             data-action="registrar-abrir" data-target-action="agenda-marcar-pagado-fijo" data-id="${id}" data-mes="${_esc(prefijoMes)}">Registrar el pago de ${_esc(mes)}</button>`;
   const vencido = prefijoMes === hoy().slice(0, 7)
@@ -548,5 +658,5 @@ export function htmlDetalleFijo(c, { prefijoMes }) {
     <p class="ficha__pista ficha-fijo__pista" aria-hidden="true">Toca un dato para cambiarlo.</p>${vencido ? `
     <p class="detalle-fila__cuando ficha-fijo__vencido">${_esc(nPend > 1 ? cuandoCompromiso(c, prefijoMes).split(' · ')[0] : cuandoCompromiso(c, prefijoMes))}</p>` : ''}${listaPagos}
     <div class="detalle-fila__acciones ficha-fijo__acciones">${registrar}${porFuera}${verPagos}
-    </div>`;
+    </div>${_htmlEtapas(c)}`;
 }

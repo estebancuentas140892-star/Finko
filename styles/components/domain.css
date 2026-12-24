@@ -1981,6 +1981,23 @@ button.chip:focus-visible {
   color: var(--fk-text-secondary);
 }
 
+/* ADR 230 D15 (NIV.2c): "Puedes gastar $X hasta fin de mes", solo en
+   Principiante. Dos líneas: la cifra y cómo se reparte. Si los pagos pasan
+   el dinero, la primera línea va en el color de advertencia. */
+.hero-inicio__libre {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: var(--fk-space-3) 0 0;
+  font-size: var(--fk-text-sm);
+  color: var(--fk-text-primary);
+}
+.hero-inicio__libre-sub {
+  font-size: var(--fk-text-xs);
+  color: var(--fk-text-secondary);
+}
+.hero-inicio__libre--falta .hero-inicio__libre-t { color: var(--fk-warning-text); font-weight: var(--fk-font-bold); }
+
 /* Ojo de privacidad (IN.2 + ADR 034 D3): anclado a la esquina, fuera del
    flujo del monto: su posición nunca cambia al alternar visible/oculto.
    Botón propio (sin .btn): el min-height táctil de 44px que responsive.css
@@ -2341,7 +2358,7 @@ button.chip:focus-visible {
 .deuda-card__icon .bank-avatar {
   width: 2.75rem;
   height: 2.75rem;
-  font-size: 15px;
+  font-size: var(--fk-text-sm); /* ADR 229 D2: las iniciales crecen con su caja */
 }
 
 .deuda-card__info {
@@ -2553,6 +2570,42 @@ button.chip:focus-visible {
   gap: var(--fk-space-3);
 }
 
+/* MEJ.2d (ADR 227 D6): al pie de la lista, las cuentas archivadas. Una fila
+   callada: no compite con las cuentas ni con "Agregar cuenta". */
+.cuentas-archivadas {
+  display: flex;
+  align-items: center;
+  gap: var(--fk-space-2);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--fk-space-2) var(--fk-space-1);
+  border: 0;
+  background: none;
+  color: var(--fk-text-secondary);
+  font: inherit;
+  font-size: var(--fk-text-sm);
+  text-align: start;
+  cursor: pointer;
+}
+.cuentas-archivadas > span { flex: 1; min-width: 0; }
+.cuentas-archivadas .icon { --fk-icon-size: 18px; flex: none; color: var(--fk-text-muted); }
+.archivadas__nota { margin: 0 0 var(--fk-space-3); font-size: var(--fk-text-sm); color: var(--fk-text-secondary); }
+.archivadas { display: flex; flex-direction: column; gap: var(--fk-space-2); margin: 0; padding: 0; list-style: none; }
+.archivadas__fila {
+  display: flex;
+  align-items: center;
+  gap: var(--fk-space-3);
+  padding: var(--fk-space-3);
+  border: 1px solid var(--fk-border-subtle);
+  border-radius: var(--fk-radius-lg);
+  background: var(--fk-bg-surface);
+}
+.archivadas__logo { flex: none; }
+.archivadas__textos { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.archivadas__nombre { overflow-wrap: anywhere; color: var(--fk-text-primary); font-weight: var(--fk-font-semibold); }
+.archivadas__saldo { color: var(--fk-text-secondary); font-size: var(--fk-text-sm); font-variant-numeric: tabular-nums; }
+.archivadas__fila .btn { flex: none; }
+
 .cuenta-card {
   border-radius: var(--fk-radius-lg);
   padding: var(--fk-space-4);
@@ -2570,7 +2623,7 @@ button.chip:focus-visible {
 .cuenta-card__icon .bank-avatar {
   width: 2.75rem;   /* 44px, mockup aprobado: paso por encima de --fk-teja-lg (36px) */
   height: 2.75rem;
-  font-size: 15px;
+  font-size: var(--fk-text-sm); /* ADR 229 D2: las iniciales crecen con su caja */
 }
 
 .cuenta-card__info {
@@ -3393,6 +3446,10 @@ button.chip:focus-visible {
   min-block-size: var(--fk-space-10);
   margin-block: calc(-1 * var(--fk-space-2));
   color: var(--fk-text-muted);
+}
+/* MEJ.5 (ADR 235 D1): el extracto en PDF va pegado a "Descargar para Excel". */
+.movimientos-mes .movimientos-mes__descargar + .movimientos-mes__descargar {
+  margin-inline-start: calc(-1 * var(--fk-space-3));
 }
 .movimientos-resumen {
   margin: 0 0 var(--fk-space-2);
@@ -4952,3 +5009,535 @@ button.chip--gastos.chip--active {
   font-size: var(--fk-text-sm);
   color: var(--fk-text-muted);
 }
+
+/* ════════════════════════════════════════════════════════════
+   ESCÁNER DE DOCUMENTOS (ADR 228 D6)
+   La hoja "Escanear un recibo": inicio con Tino, lectura con
+   vista previa y barra, resultado y error. Una columna, centrada,
+   que cabe en 320 px sin desplazamiento lateral.
+   ════════════════════════════════════════════════════════════ */
+
+.escaner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--fk-space-4);
+  text-align: center;
+  padding-block: var(--fk-space-2) var(--fk-space-4);
+}
+
+.escaner__tino .tino-sol { display: block; }
+
+.escaner__lead {
+  margin: 0;
+  max-width: 34ch;
+  font-size: var(--fk-text-base);
+  color: var(--fk-text-primary);
+}
+
+.escaner__nota {
+  margin: 0;
+  max-width: 38ch;
+  font-size: var(--fk-text-sm);
+  color: var(--fk-text-muted);
+}
+
+.escaner__acciones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fk-space-3);
+  width: 100%;
+  max-width: 360px;
+}
+
+.escaner__boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fk-space-2);
+  width: 100%;
+  min-height: 44px;
+}
+
+.escaner__vista {
+  display: block;
+  max-width: 100%;
+  max-height: 40vh;
+  border: 1px solid var(--fk-border-subtle);
+  border-radius: var(--fk-radius-md);
+  object-fit: contain;
+  background: var(--fk-bg-elevated);
+}
+
+.escaner__vista--mini { max-height: 22vh; }
+
+.escaner__barra { max-width: 360px; }
+
+.escaner__estado {
+  margin: 0;
+  font-size: var(--fk-text-sm);
+  color: var(--fk-text-secondary);
+}
+
+.escaner__pct { font-variant-numeric: tabular-nums; }
+
+/* El extracto del banco (ADR 264): la lista para marcar lo que se agrega.
+   Cada fila: casilla, nombre con fecha y categoría debajo, y el valor a la
+   derecha. Lo que ya está en Finko se ve apagado. */
+.escaner--extracto { align-items: stretch; text-align: start; }
+.escaner--extracto .escaner__lead,
+.escaner--extracto .escaner__nota { max-width: none; }
+.extracto__cuenta { margin: 0; }
+.extracto__grupo { display: flex; flex-direction: column; gap: var(--fk-space-2); }
+.extracto__titulo {
+  margin: 0;
+  font-size: var(--fk-text-sm);
+  font-weight: 600;
+  color: var(--fk-text-secondary);
+}
+.extracto__cuantos { font-weight: 400; color: var(--fk-text-muted); }
+.extracto__lista {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--fk-border-subtle);
+  border-radius: var(--fk-radius-md);
+}
+.extracto__fila + .extracto__fila { border-top: 1px solid var(--fk-border-subtle); }
+.extracto__casilla {
+  min-height: 44px;
+  padding: var(--fk-space-2) var(--fk-space-3);
+}
+.extracto__texto { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.extracto__nombre { overflow-wrap: anywhere; }
+.extracto__detalle { font-size: var(--fk-text-xs); color: var(--fk-text-muted); }
+.extracto__monto {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  color: var(--fk-text-primary);
+}
+.extracto__monto--entra { color: var(--fk-success-text); }
+.extracto__fila--ya .extracto__nombre,
+.extracto__fila--ya .extracto__monto { color: var(--fk-text-muted); }
+.extracto__acciones {
+  position: sticky;
+  bottom: 0;
+  align-self: center;
+  padding-block: var(--fk-space-2);
+  background: var(--fk-bg-surface);
+}
+
+.escaner__avisos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fk-space-2);
+  width: 100%;
+  margin: 0;
+  padding: var(--fk-space-3) var(--fk-space-4);
+  list-style: none;
+  text-align: start;
+  font-size: var(--fk-text-sm);
+  color: var(--fk-warning-text);
+  background: var(--fk-warning-bg);
+  border-radius: var(--fk-radius-md);
+}
+
+.escaner__texto {
+  width: 100%;
+  text-align: start;
+}
+
+.escaner__texto > summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: var(--fk-text-sm);
+  font-weight: var(--fk-font-semibold);
+  color: var(--fk-text-secondary);
+}
+
+.escaner__copiar {
+  margin-block-start: var(--fk-space-2);
+  min-height: 44px;
+}
+
+/* Lo que Finko encontró (ADR 228 D9): el total arriba y cada dato en su fila. */
+.escaner__hallado {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fk-space-3);
+  width: 100%;
+  text-align: start;
+}
+
+.escaner__total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--fk-space-2) var(--fk-space-3);
+  margin: 0;
+  padding: var(--fk-space-3) var(--fk-space-4);
+  background: var(--fk-bg-elevated);
+  border-radius: var(--fk-radius-md);
+}
+
+.escaner__total-rotulo {
+  font-size: var(--fk-text-sm);
+  font-weight: var(--fk-font-semibold);
+  color: var(--fk-text-secondary);
+}
+
+.escaner__total-valor {
+  font-family: var(--fk-font-mono);
+  font-size: var(--fk-text-2xl);
+  font-weight: var(--fk-font-extrabold);
+  font-variant-numeric: tabular-nums;
+  color: var(--fk-text-primary);
+}
+
+.escaner__total-nada,
+.escaner__campo--vacio dd { color: var(--fk-text-muted); }
+
+.escaner__alternativas {
+  margin: 0;
+  font-size: var(--fk-text-sm);
+  color: var(--fk-text-muted);
+}
+
+.escaner__campos {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.escaner__campo {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--fk-space-3);
+  padding-block: var(--fk-space-2);
+  border-bottom: 1px solid var(--fk-border-subtle);
+  font-size: var(--fk-text-sm);
+}
+
+.escaner__campo dt {
+  flex: none;
+  color: var(--fk-text-secondary);
+}
+
+.escaner__campo dd {
+  min-width: 0;
+  margin: 0;
+  text-align: end;
+  overflow-wrap: anywhere;
+  color: var(--fk-text-primary);
+}
+
+.escaner__revisa {
+  display: inline-block;
+  padding: 0 var(--fk-space-2);
+  border-radius: var(--fk-radius-full);
+  font-size: var(--fk-text-xs);
+  font-weight: var(--fk-font-semibold);
+  white-space: nowrap;
+  color: var(--fk-warning-text);
+  background: var(--fk-warning-bg);
+}
+
+/* La colilla: lo leído como el recibo del formulario de gasto (captura.css,
+   `.recibo`), y cada dato se cambia con un toque. El lápiz cubre la fila. */
+.escaner__colilla {
+  gap: 0;
+  border-radius: var(--fk-radius-xl);
+  background: var(--fk-bg-elevated);
+  overflow: hidden;
+}
+.escaner__colilla .escaner__total {
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fk-space-1);
+  padding: var(--fk-space-5) var(--fk-space-5) var(--fk-space-4);
+  border-radius: 0;
+  border-bottom: 1.5px dashed var(--fk-border-default);
+  background: none;
+  text-align: center;
+}
+.escaner__colilla .escaner__total-valor {
+  font-family: var(--fk-font-display);
+  font-size: 2.25rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.escaner__colilla .escaner__alternativas {
+  padding: var(--fk-space-2) var(--fk-space-4) 0;
+  text-align: center;
+}
+.escaner__colilla .escaner__campos { padding: 0 var(--fk-space-4); }
+.escaner__colilla .escaner__campo {
+  position: relative;
+  align-items: center;
+  min-height: 52px;
+  padding-block: var(--fk-space-2);
+}
+.escaner__colilla .escaner__campo:last-child { border-bottom: 0; }
+.escaner__campo--cambia dd { padding-inline-end: var(--fk-space-6); }
+.escaner__editar {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fk-text-muted);
+  cursor: pointer;
+  pointer-events: auto;
+}
+.escaner__total .escaner__editar { padding-inline-end: var(--fk-space-4); align-items: flex-start; padding-block-start: var(--fk-space-4); }
+.escaner__editar .icon { width: var(--fk-icon-sm); height: var(--fk-icon-sm); }
+.escaner__editar:hover { background: var(--fk-bg-hover); }
+.escaner__editar:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: -2px; }
+.escaner__colilla .escaner__total-rotulo,
+.escaner__colilla .escaner__total-valor,
+.escaner__colilla .escaner__total-nada,
+.escaner__colilla .escaner__campo dt,
+.escaner__colilla .escaner__campo dd { pointer-events: none; }
+.escaner__campo--editando,
+.escaner__total--editando { display: block; }
+.escaner__editar-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fk-space-2);
+  width: 100%;
+  text-align: start;
+}
+.escaner__editar-rotulo {
+  font-size: var(--fk-text-sm);
+  font-weight: var(--fk-font-semibold);
+  color: var(--fk-text-secondary);
+}
+.escaner__editar-input { min-height: 44px; }
+.escaner__editar-botones {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--fk-space-2);
+}
+.escaner__editar-botones .btn { min-height: 44px; }
+.escaner__colilla-ayuda {
+  margin: 0;
+  padding: var(--fk-space-2) var(--fk-space-4) var(--fk-space-3);
+  text-align: center;
+  font-size: var(--fk-text-xs);
+  color: var(--fk-text-muted);
+}
+.escaner__colilla > .escaner__texto { padding: 0 var(--fk-space-4) var(--fk-space-3); }
+
+.escaner__productos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fk-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fk-text-sm);
+}
+
+.escaner__productos li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--fk-space-3);
+}
+
+.escaner__productos li > :last-child {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+/* LEC.5b: "Guardar también el documento", sobre los botones de registrar.
+   La fila entera se toca (--fk-toque) y el texto se alinea a la izquierda. */
+.escaner__casilla { text-align: start; }
+.escaner__casilla .checkbox-row { min-height: var(--fk-toque); gap: var(--fk-space-3); }
+.escaner__casilla .checkbox-row input[type="checkbox"] { flex: none; }
+
+/* ADR 231: el recuadro donde se pega el mensaje del banco. */
+.escaner__mensaje {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--fk-space-3);
+  width: 100%;
+  max-width: 360px;
+}
+
+.escaner__recuadro {
+  width: 100%;
+  min-height: calc(var(--fk-text-base) * 7);
+  resize: vertical;
+  text-align: start;
+  line-height: var(--fk-leading-snug);
+}
+
+/* ADR 242 D4: debajo de "dictar", el escáner y "Escribir a mano" como un
+   enlace: pequeño, pero con la zona de toque entera. */
+.escaner__otras {
+  padding-top: var(--fk-space-3);
+  border-top: 1px solid var(--fk-border-subtle);
+}
+
+.escaner__enlace {
+  min-height: var(--fk-toque);
+  font-size: var(--fk-text-sm);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* DIC.3 (ADR 243): dónde lo anota Finko, sobre la colilla, y "¿Va en
+   otro lado?" con los demás apartados, debajo de las acciones. */
+.escaner__apartado {
+  display: flex;
+  align-items: center;
+  gap: var(--fk-space-2);
+  align-self: stretch;
+  margin: 0;
+  padding: var(--fk-space-2) var(--fk-space-3);
+  border-radius: var(--fk-radius-md);
+  background: var(--fk-accent-subtle);
+  color: var(--fk-text-primary);
+  font-size: var(--fk-text-sm);
+  text-align: start;
+}
+.escaner__apartado .icon { flex: none; color: var(--fk-accent); }
+
+/* ADR 256 D2: la franja de lo dicho bajo el título de la factura: lo que
+   dijiste en una línea, "Cambiar" despliega "¿Va en otro lado?" y "Decirlo
+   otra vez". Un solo formulario: la colilla no vuelve. */
+.dicho-franja {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fk-space-2);
+  padding: 0 var(--fk-space-4) var(--fk-space-2);
+}
+.dicho-franja__mas { border-radius: var(--fk-radius-md); background: var(--fk-accent-subtle); }
+.dicho-franja__fila {
+  display: flex;
+  align-items: center;
+  gap: var(--fk-space-2);
+  min-height: 44px;
+  padding: var(--fk-space-1) var(--fk-space-3);
+  list-style: none;
+  cursor: pointer;
+  font-size: var(--fk-text-sm);
+  color: var(--fk-text-primary);
+}
+.dicho-franja__fila::-webkit-details-marker { display: none; }
+.dicho-franja__ico { flex: none; color: var(--fk-accent); }
+.dicho-franja__q {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fk-text-secondary);
+}
+.dicho-franja__cambiar { flex: none; font-weight: var(--fk-font-semibold); color: var(--fk-accent); }
+.dicho-franja__mas[open] .dicho-franja__q { white-space: normal; }
+.dicho-franja__cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fk-space-2);
+  padding: 0 var(--fk-space-3) var(--fk-space-3);
+}
+.dicho-franja__t { margin: 0; font-size: var(--fk-text-sm); font-weight: var(--fk-font-semibold); color: var(--fk-text-primary); }
+.dicho-franja__otra { align-self: stretch; }
+
+.escaner__otro-lado {
+  align-self: stretch;
+  padding-top: var(--fk-space-3);
+  border-top: 1px solid var(--fk-border-subtle);
+  text-align: start;
+}
+.escaner__otro-lado-t {
+  margin: 0 0 var(--fk-space-2);
+  font-size: var(--fk-text-sm);
+  font-weight: var(--fk-font-semibold);
+  color: var(--fk-text-secondary);
+}
+
+/* ADR 245 D2: "¿Con quién es la deuda?" antes de hablar; cada fila lleva
+   su ícono a la izquierda y el texto ocupa el resto. */
+.escaner--elegir .registrar__destino-item > .icon:first-child { flex: none; color: var(--fk-accent); }
+.escaner--elegir .registrar__destino-textos { flex: 1; }
+
+/* ADR 242: "Terminar" mientras Finko escucha; el borde late para que se
+   note que el micrófono está abierto. a11y.css quita el latido con
+   prefers-reduced-motion. */
+.escaner__boton--escuchando {
+  border-color: var(--fk-danger);
+  color: var(--fk-danger-text);
+  animation: escaner-escucha 1.4s var(--fk-ease-out) infinite;
+}
+
+@keyframes escaner-escucha {
+  0%, 100% { box-shadow: 0 0 0 0 var(--fk-danger-bg); }
+  50% { box-shadow: 0 0 0 var(--fk-space-2) var(--fk-danger-bg); }
+}
+
+/* LEC.4c: "¿Cuánto pagaste?" y la fecha del pago de un gasto fijo.
+   LEC.5a: los datos de un documento guardado. */
+.escaner__monto,
+.escaner__campos--pago,
+.escaner__campos--ficha {
+  width: 100%;
+  max-width: 360px;
+}
+
+.escaner__pre {
+  margin: 0;
+  max-height: 40vh;
+  overflow: auto;
+  padding: var(--fk-space-3);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--fk-font-mono);
+  font-size: var(--fk-text-xs);
+  color: var(--fk-text-primary);
+  background: var(--fk-bg-elevated);
+  border-radius: var(--fk-radius-md);
+}
+
+/* ════════════════════════════════════════════════════════════
+   TU INFORME (ADR 233 D1): la hoja con el periodo y la descarga.
+   ════════════════════════════════════════════════════════════ */
+.informe__lead {
+  margin: 0 0 var(--fk-space-4);
+  color: var(--fk-text-secondary);
+}
+.informe__fechas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0 var(--fk-space-3);
+}
+.informe__fechas[hidden] { display: none; }
+.informe__fechas > .form-group { margin: var(--fk-space-5) 0 0; }
+.informe__formato { min-width: 0; margin: var(--fk-space-5) 0 0; padding: 0; border: 0; }
+/* Le gana a las tres columnas de `.familia-segmento` (nino.css). */
+.informe .informe__formatos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.informe__cuenta {
+  margin: var(--fk-space-4) 0 var(--fk-space-3);
+  font-weight: var(--fk-font-semibold);
+  color: var(--fk-text-primary);
+}
+.informe__trae {
+  margin: 0 0 var(--fk-space-3);
+  padding-left: var(--fk-space-5);
+  color: var(--fk-text-secondary);
+  font-size: var(--fk-text-sm);
+}
+.informe__trae li + li { margin-top: var(--fk-space-1); }

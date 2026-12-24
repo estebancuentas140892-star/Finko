@@ -180,7 +180,8 @@ export function initTeclado(vv = window.visualViewport ?? null) {
       altoAnterior = area.alto;
     } else {
       altoAnterior = null;
-      if ('teclado' in raiz.dataset) {
+      // ADR 251: la bandeja flotante de Finko pone y quita su propia marca.
+      if (raiz.dataset.teclado === 'abierto') {
         raiz.style.removeProperty('--fk-vv-alto');
         raiz.style.removeProperty('--fk-vv-arriba');
         delete raiz.dataset.teclado;
@@ -192,7 +193,7 @@ export function initTeclado(vv = window.visualViewport ?? null) {
   // Con el teclado ya abierto, pasar a otro campo no cambia el alto: el
   // campo nuevo se sube aparte.
   document.addEventListener('focusin', (e) => {
-    if ('teclado' in raiz.dataset) alCuadroSiguiente(() => llevarCampoALaVista(e.target, vv));
+    if (raiz.dataset.teclado === 'abierto') alCuadroSiguiente(() => llevarCampoALaVista(e.target, vv));
   });
   // Un cuadro después (MV2.28): leer `visualViewport` obliga a maquetar la
   // página en el acto, y en pleno arranque eso eran 148 ms a 4x de un layout

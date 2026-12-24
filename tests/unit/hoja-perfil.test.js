@@ -7,7 +7,7 @@
  * - datosHojaPerfil(): nombre, niños y el correo de la nube si hay sesión.
  * - htmlHojaPerfil(): "Pasarle el teléfono" va primero, uno por niño, con
  *   el cambio de perfil de siempre; cada fila lleva a su bloque de Ajustes;
- *   los nombres se escapan.
+ *   "Comparte Finko" tiene su acción (ADR 226 D4); los nombres se escapan.
  */
 
 import { describe, it, expect } from 'vitest';
@@ -80,6 +80,16 @@ describe('htmlHojaPerfil()', () => {
     const d = div(htmlHojaPerfil(base));
     const bloques = [...d.querySelectorAll('[data-action="perfil-ir"]')].map(b => b.dataset.bloque);
     expect(bloques).toEqual(['perfil', 'familia', 'nube', '']);
+  });
+
+  it('"Comparte Finko" va antes de Ajustes, con su propia acción (ADR 226 D4)', () => {
+    const d = div(htmlHojaPerfil(base));
+    const fila = d.querySelector('[data-action="perfil-compartir"]');
+    expect(fila.textContent).toContain('Comparte Finko');
+    expect(fila.textContent).toContain('Recomiéndala a alguien');
+    const orden = [...d.querySelectorAll('.hoja-perfil__fila')]
+      .map(b => [b.dataset.action, b.dataset.bloque].filter(v => v !== undefined).join(':'));
+    expect(orden).toEqual(['perfil-ir:perfil', 'perfil-ir:familia', 'perfil-ir:nube', 'perfil-compartir', 'perfil-ir:']);
   });
 
   it('la copia en la nube dice el correo si hay sesión', () => {

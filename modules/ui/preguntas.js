@@ -7,7 +7,8 @@
  *
  * - `form[data-preguntas="Nueva deuda"]`: el nombre que dice el progreso.
  *   `data-resumen-titulo="Así queda tu deuda"`; `data-preguntas-inicio=
- *   "resumen"` abre en el resumen (editar).
+ *   "resumen"` abre en el resumen (editar); `"pendiente"` (DIC.3, ADR 243),
+ *   en la primera pregunta sin respuesta o, si no falta ninguna, en el resumen.
  * - `[data-pregunta="¿Cuánto debes hoy?"]` sobre cada bloque obligatorio, en
  *   el orden del DOM, con `data-ayuda` (una línea), `data-falta` (qué decir
  *   si se sigue sin responder) y `data-resumen` (su rótulo en el resumen).
@@ -211,6 +212,7 @@ import { vigilarToques } from './toque.js';
 import { vigilarTejas, medirTejas } from './tejas.js';
 import { ajustarCifra } from '../infra/cifra-que-cabe.js';
 import { htmlFacturaSello, htmlFacturaBarras } from './factura.js';
+import { paraQueSirve } from '../core/constants.js';
 
 /**
  * El ícono de contorno de una fila de la factura sin ícono propio, por lo
@@ -221,7 +223,7 @@ import { htmlFacturaSello, htmlFacturaBarras } from './factura.js';
 export function simboloDeFilaFactura(rotulo) {
   const r = String(rotulo ?? '').toLowerCase();
   if (/nota/.test(r)) return 'i-nota';
-  if (/d[eé]bito|se cobra/.test(r)) return 'i-bolt';
+  if (/d[eé]bito|se cobra|autom[aá]tico/.test(r)) return 'i-bolt';
   // DEU.1 (ADR 207 D10): la llave con la que se le paga a alguien.
   if (/para pagar/.test(r)) return 'i-key';
   if (/cada cu[aá]nto|frecuencia/.test(r)) return 'i-recurring';
@@ -305,6 +307,8 @@ export function valorDeBloque(bloque) {
     if (!casilla.checked) return '';
     const cuenta = bloque.querySelector('input[type="radio"]:checked')?.closest('label')
       ?.querySelector('.cuenta-picker__nombre')?.textContent.trim();
+    // ADR 254 D1: el pago automático dice de dónde se descuenta.
+    if (casilla.name === 'debitoAutomatico') return cuenta ? `Se descuenta de ${cuenta}` : 'Activado';
     return cuenta ? `Sí · ${cuenta}` : 'Sí';
   }
   const radio = bloque.querySelector('input[type="radio"]:checked');
@@ -655,27 +659,27 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     // GAS.10f: lo opcional como una línea de la factura.
     const enLinea = form.dataset.resumenOpcionales ? form.dataset.resumenOpcionales.split('|') : null;
     const filaOpcional = (b, rotulo, dicho, icono) => {
-      // GAS.13c (ADR 188 D3): lo que se cobra solo dice la cuenta, sin interruptor.
-      const cobra = 'cobraSolo' in b.dataset;
-      const casilla = cobra ? null : b.querySelector('input[type="checkbox"]');
-      const valor = cobra ? dicho.replace(/^Sí( · )?/, '') : dicho;
+      // ADR 254 D2: lo que se cobra solo también lleva su interruptor.
+      const casilla = b.querySelector('input[type="checkbox"]');
+      const valor = dicho;
       const fin = casilla
         ? `<span class="recibo__interruptor${casilla.checked ? ' recibo__interruptor--on' : ''}" aria-hidden="true"></span>`
         : valor ? `<span class="recibo__linea-v">${_esc(valor)}</span>`
           : '<span class="recibo__agregar"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Agregar</span>';
       const nombre = casilla ? `${rotulo}: ${valor || 'No'}` : valor ? `${rotulo}: ${valor}` : `Agregar ${rotulo.toLowerCase()}`;
+      // ADR 254 D1: para qué sirve, mientras esté vacía (o apagada).
+      const paraQue = b.dataset.resumenHint || b.dataset.papelMasSub || paraQueSirve(rotulo, b.dataset.opcional);
       // GAS.15i (ADR 195 D6): con `data-resumen-opcionales-dos`, en dos
       // líneas, como la ficha del fijo: el rótulo arriba y debajo lo dicho
       // ("Desde Bancolombia", el contrato) u "Opcional".
       if ('resumenOpcionalesDos' in form.dataset) {
-        const cuenta = casilla ? valor.replace(/^Sí( · )?/, '') : '';
-        const debajo = casilla ? (casilla.checked && cuenta ? `Desde ${cuenta}` : '') : (valor || 'Opcional');
+        const debajo = casilla ? (casilla.checked ? valor : paraQue) : (valor || paraQue || 'Opcional');
         const finDos = casilla || !valor ? fin : '<svg class="icon recibo__chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>';
         return `<button type="button" class="recibo__fila recibo__fila--dos${valor ? '' : ' recibo__fila--vacia'}" data-preguntas-ir="${idDe(b)}" aria-label="${_esc(nombre)}">${ico(rotulo, icono)}<span class="recibo__txt"><span class="recibo__k">${_esc(rotulo)}</span>${debajo ? `<span class="recibo__v">${_esc(debajo)}</span>` : ''}</span>${finDos}</button>`;
       }
       // DEU.1 (ADR 207 D6): `data-resumen-hint` dice para qué sirve, en un
       // renglón bajo el rótulo, mientras no tenga valor (o es un interruptor).
-      const hint = b.dataset.resumenHint && (casilla || !valor) ? `<span class="recibo__hint">${_esc(b.dataset.resumenHint)}</span>` : '';
+      const hint = paraQue && (casilla || !valor) ? `<span class="recibo__hint">${_esc(paraQue)}</span>` : '';
       return `<button type="button" class="recibo__fila recibo__fila--linea${valor ? '' : ' recibo__fila--vacia'}" data-preguntas-ir="${idDe(b)}" aria-label="${_esc(nombre)}">${ico(rotulo, icono)}<span class="recibo__txt"><span class="recibo__k">${_esc(rotulo)}</span>${hint}</span>${fin}</button>`;
     };
     const icono = (el) => {
@@ -927,7 +931,9 @@ export function montarPreguntas(form, overlay, { reabierta }) {
       const rotulo = b.dataset.papelMas || b.dataset.resumen || b.dataset.opcional;
       const id = idDe(b);
       const sugerida = 'papelSugerida' in b.dataset;
-      return `<button type="button" class="papel__mas${id === actual ? ' papel__mas--on' : ''}" data-preguntas-ir="${_esc(id)}" aria-label="${_esc(`Agregar ${rotulo.toLowerCase()}${sugerida ? ', sugerida' : ''}`)}"><span class="papel__mas-ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="papel__mas-t">${_esc(rotulo)}${b.dataset.papelMasSub ? `<small class="papel__mas-s">${_esc(b.dataset.papelMasSub)}</small>` : ''}</span>${sugerida ? '<span class="papel__sugerida" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Sugerida</span>' : ''}</button>`;
+      // ADR 254 D1: debajo, para qué sirve.
+      const sub = b.dataset.papelMasSub || paraQueSirve(rotulo, b.dataset.opcional);
+      return `<button type="button" class="papel__mas${id === actual ? ' papel__mas--on' : ''}" data-preguntas-ir="${_esc(id)}" aria-label="${_esc(`Agregar ${rotulo.toLowerCase()}${sub ? `: ${sub.toLowerCase()}` : ''}${sugerida ? ', sugerida' : ''}`)}"><span class="papel__mas-ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="papel__mas-t">${_esc(rotulo)}${sub ? `<small class="papel__mas-s">${_esc(sub)}</small>` : ''}</span>${sugerida ? '<span class="papel__sugerida" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Sugerida</span>' : ''}</button>`;
     });
     const corte = '<div class="papel__corte papel__corte--puntos" aria-hidden="true"></div>';
     extra.innerHTML = (filas.length ? `${corte}<div class="papel__filas">${filas.join('')}</div>` : '')
@@ -997,8 +1003,12 @@ export function montarPreguntas(form, overlay, { reabierta }) {
     // ya elegida abre en el saldo).
     if (!id) {
       const inicio = form.dataset.preguntasInicio;
+      // DIC.3 (ADR 243 D2): lo dicho o leído ya llenó parte; se abre en lo
+      // primero que falta o, con todo, en el resumen (la factura).
+      const falta = inicio === 'pendiente' ? lista.find(b => !respondido(b)) : null;
       id = inicio === 'resumen' ? 'resumen'
-        : (inicio && lista.some(b => idDe(b) === inicio)) ? inicio : idDe(lista[0]);
+        : inicio === 'pendiente' ? (falta ? idDe(falta) : 'resumen')
+          : (inicio && lista.some(b => idDe(b) === inicio)) ? inicio : idDe(lista[0]);
     }
     const antes = actual;
     actual = id;

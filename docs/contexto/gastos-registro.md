@@ -1,6 +1,6 @@
 # Ficha de contexto: Gastos, el registro
 
-> Revisado: 2026-12-01 (GAS.20g).
+> Revisado: 2026-12-21 (ADR 263, el negocio arriba en la factura).
 
 > Cómo se registra un gasto: el formulario, la confirmación tras guardar y "Repetir". Partida de [`gastos.md`](gastos.md) el 2026-11-19 (GAS.9a) por el techo de 40 KB; los bloques se movieron sin cambios. Reglas de uso en [`README.md`](README.md).
 
@@ -74,6 +74,10 @@
 
 **Cambios realizados**:
 
+- 2026-12-21 ([ADR 263](../DECISIONS/263-el-negocio-arriba-en-la-factura.md)): `compra.negocio` arriba del papel (`#gasto-papel-negocio`, abre `#gasto-mini-compra`); desde el recibo vacía la nota si dice lo mismo (`_mismoTexto`, solo con la casilla en el formulario). Riesgo: donde la nota era el nombre del gasto se lee `nota || compra.negocio`; un lector nuevo de la nota debe hacer lo mismo.
+- 2026-12-21 ([ADR 258](../DECISIONS/258-lo-que-sirve-de-la-factura.md)): `Gasto.compra` (hora, pagaste, factura, NIT) con la hoja `#gasto-mini-compra`, sus renglones en el papel (`_htmlExtrasPapel`) y en el detalle de escritorio; `_marcarCompra()` la pone al editar y desde el recibo (`data-compra-*`). Riesgo: el formulario de escritorio no trae esos campos, por eso editar solo borra `compra` si el formulario tiene `compraHora`.
+- 2026-12-18 LEC.5b ([ADR 232](../DECISIONS/232-guardar-documentos-en-el-telefono.md) D6, `faece8b`): `_nuevoGasto()` lee `data-adjunto-id` y el gasto nuevo guarda `adjuntoId` (editar lo conserva, repetir no lo copia); la ficha y la hoja del detalle muestran "Ver el documento" (`htmlDocumentoDelGasto()` en `detalle.js`).
+- 2026-12-17 LEC.4a ([ADR 228](../DECISIONS/228-lector-de-documentos-en-el-telefono.md) D9, `2b0dda7`): `_nuevoGasto()` recibe del lector de recibos `data-monto`, `data-nota` y `data-revisar-monto`; con el total confirmado y la categoría puesta, el teléfono salta al papel (`_prellenarCamposGasto`). `_marcarFechaGasto()` marca el atajo de fecha en escritorio, también al editar (detalle en [`documentos.md`](documentos.md)).
 - 2026-12-01 GAS.20e ([ADR 209](../DECISIONS/209-un-papel-para-cada-operacion.md) D6): en el teléfono, el gasto nuevo es papel y teclado, sin barra de pasos; si la cuenta no alcanza, se completa con otra (detalle en [`papel.md`](papel.md)).
 - 2026-11-17 GAS.5c ([ADR 162](../DECISIONS/162-en-que-fue-y-necesidad-o-deseo-en-cada-gasto.md)): "¿En qué fue?" es una etapa del teléfono (subcategoría con "Otra cosa"); "¿Fue una necesidad o un deseo?" obligatoria al registrar cuando lo elegido depende del día, y vale solo para ese gasto (`preguntaNecesidadODeseo`).
 - 2026-11-17 GAS.5b ([ADR 161](../DECISIONS/161-dia-a-dia-tino-anota-sin-flecha.md) D2): ningún gasto deja la cuenta bajo $0, en los dos anchos y al editar (`_gastoSinSaldo`, `planSiNoAlcanza` con el gasto anterior); sale "¿Registrar de todas formas?".
@@ -138,7 +142,7 @@
 
 - **Objetivo**          : el gasto cotidiano (almuerzo, café, Uber) es el registro más repetido de la app y se tecleaba entero cada vez. Dos entradas al mismo problema, patrón P2 de la auditoría de UX/producto: (1) chips derivados del historial en el formulario de "Nuevo gasto", que prellenan monto/categoría/cuenta y dejan solo confirmar; (2) botón "Repetir" en cada fila de la lista, que abre el formulario en modo creación prellenado con esa fila exacta (incluida su nota) y fecha de hoy.
 - **Estado actual**     : cerrado el 2026-07-23. Sin dato nuevo ni schema (mismo patrón que AP.5a/AH.5a): todo sale de `S.gastos` ya existente. **TX.12b** (2026-07-27) corrigió el monto que ofrece el chip.
-- **Verificado contra** : REC.1 (2026-12-16): `detectarGastosRecurrentes`, `_renderRecurrente` (`gastos/view.js`) y `porPagar:nuevo-fijo`. Antes: TX.12b (2026-07-27).
+- **Verificado contra** : REC.2 (2026-12-17, [ADR 223](../DECISIONS/223-integraciones-por-una-sola-puerta.md) D5): `detectarGastosRecurrentes` con `_conceptoDe` y `_yaEsFijo` (`gastos/logic.js`), `repetidos()`; la tarjeta es del teléfono ([`dia-a-dia.md`](dia-a-dia.md)). Antes: REC.1 (2026-12-16). Antes: TX.12b (2026-07-27).
 
 **Dónde vive**
 
@@ -160,10 +164,13 @@
 - **`renderFormGasto({ sugerencias })` cambia de firma**: acepta un objeto de opciones en vez de ningún argumento. Todos los call-sites existentes (incluidos los de los tests) seguían funcionando sin cambios porque el parámetro tiene default vacío; cualquier caller nuevo que quiera ocultar los chips (modo edición, "Repetir") debe pasar `sugerencias: false` explícitamente.
 - **El botón "Repetir" vive en Gastos, no en Movimientos**: MOV.1 delega `editar-gasto`/`eliminar-gasto` desde el ledger al dominio dueño, pero `repetir-gasto` no se sumó ahí (fuera de alcance de esta tarjeta). Si se pide "repetir" también desde el ledger, es una entrada más en `_ACCIONES_POR_TIPO` de `movimientos/logic.js`, sin lógica nueva.
 
-**Cambios pendientes**: ninguno conocido para esta pieza.
+**Cambios pendientes**: ninguno conocido para esta pieza. La sugerencia de un gasto recurrente sigue solo en el teléfono (`.sugerencia` tiene estilo bajo 1024 px).
+
+**Riesgo REC.2**: la clave de una sugerencia con concepto (`categoria|sub|c:concepto|frecuencia`) es nueva; lo descartado en REC.1 con un gasto que traía nota puede salir una vez más.
 
 **Cambios realizados**:
 
+- 2026-12-17 REC.2 (ADR 223 D5): el concepto (descripción o nota) separa los grupos; con el mismo concepto y cada mes el valor puede variar 20 % y se sugiere el promedio; no se sugiere lo que ya es un fijo activo (`opciones.fijos`).
 - 2026-12-16 REC.1: Día a día (teléfono) sugiere "¿Es un gasto fijo?" para lo que se repite 3 veces o más con el mismo valor cada quincena o cada mes (`detectarGastosRecurrentes`, `gastos/logic.js`); la respuesta queda en `S.config.recurrentesDescartados`.
 - 2026-07-27 (TX.12b): el chip frecuente ofrece el `monto` real del registro más reciente, no el redondeado a $1.000 que solo agrupa. SW v433.
 - 2026-07-26 (DIS.4/G9 y G3): los chips bajan **debajo** del monto hero (el label pasa a "O repite un gasto frecuente") y `.gastos-frecuentes__lista` cambia el scroll horizontal oculto por `flex-wrap`. Ver CHANGELOG.

@@ -1,10 +1,11 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { renderPanelConfig, renderModalFiscal, miles, desdeMiles, textoUltimoRespaldo, alternarFila } from '../../modules/dominio/config/view.js';
+import { renderPanelConfig, renderModalFiscal, miles, desdeMiles, textoUltimoRespaldo, alternarFila, htmlResumenBorrado } from '../../modules/dominio/config/view.js';
+import { resumenParaBorrar, PALABRA_BORRAR_TODO } from '../../modules/dominio/config/borrado.js';
 import { S, createInitialState } from '../../modules/core/state.js';
 import { DOCUMENTOS_LEGALES, documentoLegalPorId } from '../../modules/dominio/config/legal.js';
 import { confirmar } from '../../modules/ui/confirm.js';
 
-// ── PERFIL: situación laboral (CFG.1) ────────────────────────────
+// ── PERFIL (CFG.1; la situación laboral salió en el ADR 263) ────────────────────────────
 
 describe('renderPanelConfig() - perfil con situación laboral (CFG.1)', () => {
   beforeEach(() => {
@@ -20,49 +21,72 @@ describe('renderPanelConfig() - perfil con situación laboral (CFG.1)', () => {
     expect(html()).not.toContain('id="config-smmlv"');
   });
 
-  it('la situación laboral va en botones, con "Prefiero no decir" como respuesta vacía (ADR 136 D2)', () => {
-    renderPanelConfig();
-    const opciones = [...document.querySelectorAll('#config-situacion input[name="situacionLaboral"]')];
-    expect(opciones.map(o => o.value)).toEqual(['empleado', 'independiente', 'pensionado', 'mixto', 'otro', '']);
-    expect(document.querySelector('#config-situacion input[value=""]').closest('label').textContent.trim()).toBe('Prefiero no decir');
-    expect(document.querySelector('.config-situacion legend').textContent).toContain('¿Cómo recibes tus ingresos?');
-  });
-
-  it('sin situación laboral registrada, queda marcado "Prefiero no decir"', () => {
-    S.perfil.situacionLaboral = '';
-    renderPanelConfig();
-    expect([...document.querySelectorAll('#config-situacion input[checked]')].map(o => o.value)).toEqual(['']);
-  });
-
-  it('con una situación laboral registrada, la preselecciona', () => {
+  it('Ajustes ya no pregunta cómo recibes tus ingresos (ADR 263)', () => {
     S.perfil.situacionLaboral = 'independiente';
     renderPanelConfig();
-
-    // La opción correcta lleva el atributo `selected` (el comportamiento real de
-    // `select.value` lo verifica el E2E en Chromium: happy-dom no lo sincroniza
-    // desde el atributo puesto vía innerHTML).
-    const opcion = document.querySelector('#config-situacion input[value="independiente"]');
-    expect(opcion).not.toBeNull();
-    expect(opcion.hasAttribute('checked')).toBe(true);
-  });
-
-  it('una situación laboral corrupta (id desconocido) no preselecciona nada', () => {
-    S.perfil.situacionLaboral = 'valor-invalido';
-    renderPanelConfig();
-    expect(document.querySelector('#config-situacion input[checked]')).toBeNull();
+    expect(document.getElementById('config-situacion')).toBeNull();
+    expect(document.querySelector('#form-perfil input[name="situacionLaboral"]')).toBeNull();
+    expect(html()).not.toContain('¿Cómo recibes tus ingresos?');
   });
 
   // B3: el `<dl class="config-info">` del perfil repetía los mismos dos datos
-  // que el formulario de abajo ya muestra rellenados. La única `.config-info`
-  // que queda en el panel es la de "Acerca de".
+  // que el formulario de abajo ya muestra rellenados. Las `.config-info`
+  // que queda en el panel es la de "Valores al día" (IND.1), dentro de
+  // "Acerca de" (ADR 250).
   it('el perfil ya no repite nombre y situación en un resumen aparte', () => {
     S.perfil.nombre = 'Esteban';
     renderPanelConfig();
 
     const perfil = document.querySelector('section[aria-labelledby="config-perfil-title"]');
     expect(perfil.querySelector('.config-info')).toBeNull();
-    expect(document.querySelectorAll('#panel-config .config-info')).toHaveLength(1);
+    const infos = [...document.querySelectorAll('#panel-config .config-info')];
+    expect(infos.map(dl => dl.closest('section').getAttribute('aria-labelledby'))).toEqual(['config-tasas-title']);
     expect(document.querySelector('label[for="config-nombre"]').textContent.trim()).toBe('Tu nombre');
+  });
+});
+
+// ── VALORES AL DÍA: inflación y usura (IND.2, ADR 225) ────────
+
+describe('renderPanelConfig() - inflación y usura en Valores al día (IND.2)', () => {
+  beforeEach(() => {
+    Object.assign(S, createInitialState());
+    document.body.innerHTML = '<div id="panel-config"></div>';
+  });
+  afterEach(() => { vi.useRealTimers(); });
+
+  const valores = () => document.querySelector('section[aria-labelledby="config-tasas-title"] .config-info').textContent.replace(/\s+/g, ' ');
+
+  it('sin dato de la fuente: ni inflación ni usura, nada escrito a mano', () => {
+    renderPanelConfig();
+    expect(valores()).not.toContain('Inflación');
+    expect(valores()).not.toContain('usura');
+  });
+
+  it('con la cifra oficial vigente: la inflación del mes y la usura con su vigencia', () => {
+    vi.useFakeTimers({ now: new Date(2026, 11, 17, 10, 0), toFake: ['Date'] });
+    S.config.indicadores = {
+      inflacion: { valor: 0.0531, periodo: '2026-11', fuente: 'DANE', consultada: '2026-12-17T12:00:00Z' },
+      usura: { valor: 0.2502, desde: '2026-12-01', hasta: '2026-12-31', fuente: 'SFC', consultada: '2026-12-01T12:00:00Z' },
+    };
+    renderPanelConfig();
+    expect(valores()).toContain('Inflación anual 5,31 % IPC a noviembre de 2026, DANE');
+    expect(valores()).toContain('Tasa de usura 25,02 % E.A. Vigente en diciembre de 2026, Superintendencia Financiera');
+  });
+
+  it('el dólar dice que es el valor oficial y en diciembre se ve el salario del año siguiente', () => {
+    vi.useFakeTimers({ now: new Date(2026, 11, 21, 10, 0), toFake: ['Date'] });
+    S.config.cotizaciones = { tasas: { USD: { tasa: 3445.69, fecha: '2026-12-19', hasta: '2026-12-21', consultada: '2026-12-21T12:00:00Z', fuente: 'BANREP' } } };
+    renderPanelConfig();
+    expect(valores()).toContain('Dólar hoy (TRM oficial)');
+    expect(valores()).toContain('Google y las casas de cambio muestran el del mercado, que cambia a cada rato');
+    expect(valores()).toContain('Desde el 1 de enero de 2027 será $1.927.746');
+  });
+
+  it('una usura vencida no se muestra', () => {
+    vi.useFakeTimers({ now: new Date(2027, 0, 3, 10, 0), toFake: ['Date'] });
+    S.config.indicadores = { usura: { valor: 0.2502, desde: '2026-12-01', hasta: '2026-12-31', fuente: 'SFC' } };
+    renderPanelConfig();
+    expect(valores()).not.toContain('usura');
   });
 });
 
@@ -75,24 +99,27 @@ describe('renderPanelConfig() - grupos, jerarquía de botón y sprite (B1, B2, B
     renderPanelConfig();
   });
 
-  it('agrupa el panel en seis bloques rotulados, con "La app" primero', () => {
-    // Familia (APR.3a, ADR 093 D2) va después de Tu cuenta: el tutor
-    // administra ahí los perfiles de los niños.
+  it('agrupa el panel en los mismos cuatro grupos del teléfono (ADR 250)', () => {
     const rotulos = [...document.querySelectorAll('.config-grupo__label')].map(e => e.textContent.trim());
-    expect(rotulos).toEqual(['La app', 'Tu cuenta', 'Familia', 'Tus datos', 'Impuestos', 'Información']);
+    expect(rotulos).toEqual(['Tú y tu familia', 'Tus datos', 'La app', 'Información']);
   });
 
-  it('el interruptor de tema vive en el primer grupo, no a dos pantallas de scroll', () => {
-    const primerGrupo = document.querySelector('.config-grupo');
-    expect(primerGrupo.querySelector('#toggle-tema')).not.toBeNull();
+  it('sin Apariencia, letra ni atajos; centavos va con el nivel (ADR 265)', () => {
+    expect(document.getElementById('toggle-tema')).toBeNull();
+    expect(document.getElementById('config-letra-title')).toBeNull();
+    expect(document.getElementById('toggle-atajos')).toBeNull();
+    const perfil = document.querySelector('section[aria-labelledby="config-perfil-title"]');
+    expect(perfil.querySelector('#config-nivel-title').tagName).toBe('H3');
+    expect(perfil.querySelector('#toggle-centavos')).not.toBeNull();
   });
 
   it('deja un solo botón primario en reposo: el de guardar perfil', () => {
     // Los dos formularios de impuestos ya no viven montados en el panel
     // (CFG.2c: pasaron al asistente); los de instalar y activar recordatorios
     // pasaron a secundario (R11).
+    // "Compartir" es el único botón de su bloque (ADR 265) y no cuenta.
     const primarios = [...document.querySelectorAll('#panel-config .btn-primary')]
-      .filter(b => !b.closest('details'));
+      .filter(b => !b.closest('details') && b.dataset.action !== 'compartir-finko');
     expect(primarios).toHaveLength(1);
     expect(primarios[0].textContent.trim()).toBe('Guardar perfil');
     expect(document.querySelector('[data-action="install-pwa"]').className)
@@ -140,15 +167,16 @@ describe('renderPanelConfig() - gestión de datos (B5, B6)', () => {
     expect(input.classList.contains('sr-only')).toBe(false);
   });
 
-  it('guardar va primero; restaurar, exportar e importar en "Más opciones", y borrar aparte (ADR 136 D3)', () => {
+  it('guardar va primero; restaurar en "Más opciones", sin CSV ni informe, y borrar aparte (ADR 136 D3, ADR 265)', () => {
     const datos = document.querySelector('section[aria-labelledby="config-datos-title"]');
     expect(datos.querySelector('.respaldo-guardar').dataset.action).toBe('exportar-datos');
     expect(datos.querySelector('.respaldo-guardar').textContent.trim()).toBe('Guardar respaldo ahora');
     const filas = [...datos.querySelectorAll('.respaldo-mas .respaldo-fila')];
-    expect(filas.map(f => f.dataset.action)).toEqual(['importar-datos', 'exportar-gastos-csv', 'abrir-import']);
+    expect(filas.map(f => f.dataset.action)).toEqual(['importar-datos']);
     expect(filas.map(f => f.querySelector('.respaldo-fila__sub').textContent))
       // En escritorio (el ancho de este entorno) se dice "dispositivo".
-      .toEqual(['Reemplaza lo de este dispositivo', 'Para volver a importarlos', 'Desde tu banco u otra app']);
+      .toEqual(['Reemplaza lo de este dispositivo']);
+    expect(document.querySelector('#panel-config [data-action="exportar-gastos-csv"], #panel-config [data-action="abrir-import"], #panel-config [data-action="informe-abrir"]')).toBeNull();
     expect(datos.querySelector('.config-danger [data-action="resetear-app"]')).not.toBeNull();
   });
 });
@@ -421,11 +449,8 @@ describe('renderPanelConfig() - toggle de tema con el switch único (TX.11)', ()
     expect(label.querySelector('.toggle-switch')).toBeNull();
   });
 
-  it('el input real sigue siendo #toggle-tema con su data-action intacto', () => {
-    const input = document.getElementById('toggle-tema');
-    expect(input).not.toBeNull();
-    expect(input.closest('.toggle')).not.toBeNull();
-    expect(input.dataset.action).toBe('theme-toggle');
+  it('el tema ya no vive en Ajustes: se cambia con su botón de arriba (ADR 265)', () => {
+    expect(document.getElementById('toggle-tema')).toBeNull();
   });
 });
 
@@ -553,10 +578,10 @@ describe('renderPanelConfig() - candado de acceso (CFG.5a)', () => {
     expect(campo.type).toBe('password');
   });
 
-  it('el bloque vive en el grupo "Tu cuenta", junto al perfil', () => {
+  it('el bloque vive en el grupo "Tú y tu familia", junto al perfil', () => {
     renderPanelConfig();
     const grupo = document.getElementById('form-bloqueo-crear').closest('.config-grupo');
-    expect(grupo.querySelector('.config-grupo__label').textContent.trim()).toBe('Tu cuenta');
+    expect(grupo.querySelector('.config-grupo__label').textContent.trim()).toBe('Tú y tu familia');
   });
 });
 
@@ -583,62 +608,99 @@ describe('renderPanelConfig() - índice de filas bajo 1024px (ADR 112)', () => {
     window.matchMedia = original;
   });
 
-  it('cada bloque es una fila con su estado, cerrada, y lo tuyo va primero (D1, D3)', () => {
+  it('ADR 267: cuatro grupos, la tarjeta de tu nombre y "Borrar todo" aparte, al final', () => {
     anchoTelefono(true);
     renderPanelConfig();
     const rotulos = [...document.querySelectorAll('.config-grupo__label')].map(e => e.textContent.trim());
-    // ADR 136 D1: cuatro grupos en frase.
-    expect(rotulos).toEqual(['Tú y tu familia', 'Tus datos', 'La app en este teléfono', 'Información']);
-    const perfil = document.querySelector('.config-fila__boton[data-fila="perfil"]');
-    expect(perfil.querySelector('.config-fila__teja--inicial').textContent).toBe('L');
-    expect(perfil.closest('h2').id).toBe('config-perfil-title');
-    expect(perfil.getAttribute('aria-expanded')).toBe('false');
-    expect(perfil.querySelector('.config-fila__estado').textContent).toBe('Laura');
-    expect(document.getElementById('config-fila-perfil').hidden).toBe(true);
+    expect(rotulos).toEqual(['Tú', 'Valores al día', 'Tu información', 'Finko']);
+    // La tarjeta de arriba: inicial, nombre y el lápiz que abre la mini-hoja.
+    expect(document.querySelector('.config-yo__inicial').textContent).toBe('L');
+    expect(document.getElementById('config-perfil-title').textContent).toBe('Laura');
+    expect(document.querySelector('.config-yo__editar').dataset.action).toBe('config-nombre');
     // El formulario sigue dentro del panel, con su id: config/index.js lo cablea igual.
-    expect(document.querySelector('#panel-config #form-perfil')).not.toBeNull();
-    expect(document.querySelector('.config-fila__boton[data-fila="bloqueo"] .config-fila__estado').textContent).toBe('Apagado');
-    // ADR 136 D1: cada fila con la teja del tablero.
-    const teja = (fila) => document.querySelector(`.config-fila__boton[data-fila="${fila}"] .config-fila__teja use`)?.getAttribute('href');
-    expect(['familia', 'nube', 'datos', 'recordatorios', 'instalar', 'actualizar', 'legal'].map(teja))
-      .toEqual(['#i-users', '#i-cloud', '#i-archive', '#i-bell', '#i-download', '#i-refresh', '#i-doc']);
+    expect(document.querySelector('#panel-config #form-perfil #config-nombre')).not.toBeNull();
+    // Los tres niveles, el actual marcado.
+    const niveles = [...document.querySelectorAll('.config-yo__nivel')];
+    expect(niveles.map(n => n.value)).toEqual(['principiante', 'intermedio', 'avanzado']);
+    expect(niveles.map(n => n.getAttribute('aria-pressed'))).toEqual(['false', 'true', 'false']);
+    expect(niveles.every(n => n.dataset.action === 'config-nivel')).toBe(true);
+    // Lo que se hace de una vez es una fila que lo hace.
+    const acciones = [...document.querySelectorAll('.config-accion[data-action]')].map(b => b.dataset.action);
+    expect(acciones).toEqual(['abrir-perfil-fiscal', 'copia-abrir', 'recuperar-abrir', 'compartir-finko', 'buscar-actualizacion']);
+    // Lo que tiene más adentro se despliega en su sitio, por grupo.
+    const filas = (i) => [...document.querySelectorAll('.config-grupo--tel')[i].querySelectorAll('.config-fila__boton[data-fila]')].map(b => b.dataset.fila);
+    expect(filas(0)).toEqual(['familia']);
+    expect(filas(2)).toEqual(['nube', 'bloqueo']);
+    expect(filas(3)).toEqual(['recordatorios', 'app', 'legal']);
+    expect(document.querySelector('.config-fila__boton[data-fila="bloqueo"] .config-fila__nombre').textContent).toBe('Proteger tus datos');
+    // Borrar todo: fuera de los grupos y al final.
+    const ultimo = document.getElementById('panel-config').lastElementChild;
+    expect(ultimo.classList.contains('config-peligro')).toBe(true);
+    expect(ultimo.querySelector('[data-action="resetear-app"]')).not.toBeNull();
+    // Acerca de, el CSV y la versión en su propio bloque ya no están.
+    expect(document.querySelector('[data-fila="acerca"]')).toBeNull();
+    // El archivo se escoge en la hoja "Recuperar tus datos" (ADR 274).
+    expect(document.querySelector('#config-importar-json')).toBeNull();
   });
 
   it('una fila abierta sigue abierta después de repintar el panel (D2)', () => {
     anchoTelefono(true);
     renderPanelConfig();
-    alternarFila(document.querySelector('.config-fila__boton[data-fila="impuestos"]'));
-    expect(document.getElementById('config-fila-impuestos').hidden).toBe(false);
+    alternarFila(document.querySelector('.config-fila__boton[data-fila="nube"]'));
+    expect(document.getElementById('config-fila-nube').hidden).toBe(false);
     renderPanelConfig();
-    expect(document.querySelector('.config-fila__boton[data-fila="impuestos"]').getAttribute('aria-expanded')).toBe('true');
-    expect(document.getElementById('config-fila-impuestos').hidden).toBe(false);
+    expect(document.querySelector('.config-fila__boton[data-fila="nube"]').getAttribute('aria-expanded')).toBe('true');
+    expect(document.getElementById('config-fila-nube').hidden).toBe(false);
   });
 
-  it('el tema es un interruptor en la fila; lo que pide atención lleva su aviso (ADR 136 D1)', () => {
+  it('Valores al día es para leer; guardar una copia avisa si nunca guardaste (ADR 267)', () => {
     anchoTelefono(true);
     renderPanelConfig();
-    const tema = document.querySelector('.config-tema-fila #toggle-tema');
-    expect(tema.getAttribute('role')).toBe('switch');
-    expect(tema.hasAttribute('data-tema-fila')).toBe(true);
-    expect(tema.checked).toBe(true);
-    expect(document.querySelector('.config-fila__boton[data-fila="tema"]')).toBeNull();
-    const respaldo = document.querySelector('.config-fila__boton[data-fila="datos"]');
-    expect(respaldo.querySelector('.config-fila__nombre').textContent).toBe('Respaldo y exportación');
-    expect(respaldo.querySelector('.config-fila__estado--aviso').textContent).toBe('Nunca has guardado un respaldo');
-    expect(document.querySelector('.config-fila__boton[data-fila="nube"] .config-fila__nombre').textContent).toContain('Copia en la nube');
+    const valores = document.querySelector('.config-valores');
+    expect(valores.querySelector('button')).toBeNull();
+    expect([...valores.querySelectorAll('.config-valor__nombre')].map(e => e.textContent)).toContain('Salario mínimo');
+    expect(valores.querySelector('#toggle-servicios-externos')).not.toBeNull();
+    const copia = document.querySelector('.config-accion[data-action="copia-abrir"]');
+    expect(copia.querySelector('.config-fila__estado--aviso').textContent).toBe('Todavía no tienes ninguna');
+    expect(document.getElementById('config-ultimo-respaldo')).not.toBeNull();
+    const actualizar = document.getElementById('config-actualizar-btn');
+    expect(actualizar.textContent).toContain('Tienes la versión');
+    expect(document.getElementById('config-reparar-btn').hidden).toBe(true);
   });
 
-  it('desde 1024px el panel es el de siempre: sin filas y con "La app" primero (D6)', () => {
+  it('desde 1024px el panel se pinta abierto, sin filas (D6)', () => {
     anchoTelefono(false);
     renderPanelConfig();
     expect(document.querySelector('.config-fila__boton')).toBeNull();
-    expect(document.querySelector('.config-grupo__label').textContent.trim()).toBe('La app');
+    expect(document.querySelector('.config-grupo__label').textContent.trim()).toBe('Tú y tu familia');
   });
 
-  it('el bloque de atajos lleva la clase que lo esconde sin puntero fino (D4)', () => {
-    anchoTelefono(false);
+  it('"Tus categorías" sale solo con alguna tuya (ADR 265)', () => {
+    anchoTelefono(true);
+    const antes = S.categoriasPersonalizadas;
+    S.categoriasPersonalizadas = [];
     renderPanelConfig();
-    expect(document.getElementById('toggle-atajos').closest('.config-section').classList.contains('config-section--atajos')).toBe(true);
+    expect(document.querySelector('.config-fila__boton[data-fila="categorias"]')).toBeNull();
+    S.categoriasPersonalizadas = [{ id: 'cp1', nombre: 'Pilates', icono: 'c-pesa', seccion: 'gasto' }];
+    renderPanelConfig();
+    expect(document.querySelector('.config-fila__boton[data-fila="categorias"] .config-fila__estado').textContent).toBe('1 tuya');
+    S.categoriasPersonalizadas = antes;
+  });
+
+  it('Principiante no ve Impuestos ni Centavos; lo guardado se conserva (ADR 265)', () => {
+    anchoTelefono(true);
+    S.config.nivel = 'principiante';
+    S.config.centavos = true;
+    renderPanelConfig();
+    expect(document.querySelector('[data-action="abrir-perfil-fiscal"]')).toBeNull();
+    expect(document.getElementById('toggle-centavos')).toBeNull();
+    expect(S.config.centavos).toBe(true);
+    S.config.nivel = 'avanzado';
+    renderPanelConfig();
+    expect(document.querySelector('[data-action="abrir-perfil-fiscal"]')).not.toBeNull();
+    expect(document.getElementById('toggle-centavos')).not.toBeNull();
+    delete S.config.nivel;
+    delete S.config.centavos;
   });
 });
 
@@ -665,5 +727,85 @@ describe('confirmar() con aviso (ADR 136 D3)', () => {
     expect(document.querySelector('.confirm__aviso')).toBeNull();
     document.querySelector('[data-role="cancelar"]').click();
     expect(await promesa).toBe(false);
+  });
+});
+
+// ── BORRAR TODO CON SEGURIDAD (ADR 226 D1) ───────────────────────
+
+describe('resumenParaBorrar(): lo que se va, contado (ADR 226 D1)', () => {
+  it('cuenta cada colección con su nombre en singular o plural y deja fuera lo vacío', () => {
+    const r = resumenParaBorrar({
+      gastos: Array.from({ length: 312 }, (_, i) => ({ id: `g${i}` })),
+      cuentas: [{ id: 'c1' }],
+      ingresos: [{ id: 'i1' }], ingresosPuntuales: [{ id: 'p1' }, { id: 'p2' }],
+      compromisos: [], metas: [{ id: 'm1' }, { id: 'm2' }],
+    });
+    expect(r.map(x => x.texto)).toEqual(['312 gastos', '1 cuenta', '3 ingresos', '2 metas']);
+  });
+
+  it('los miles van con punto y un estado vacío o raro no rompe', () => {
+    expect(resumenParaBorrar({ gastos: Array.from({ length: 1200 }, () => ({})) })[0].texto).toBe('1.200 gastos');
+    expect(resumenParaBorrar({})).toEqual([]);
+    expect(resumenParaBorrar(null)).toEqual([]);
+    expect(resumenParaBorrar({ gastos: 'no es lista' })).toEqual([]);
+  });
+
+  it('la palabra que se pide es ELIMINAR', () => {
+    expect(PALABRA_BORRAR_TODO).toBe('ELIMINAR');
+  });
+});
+
+describe('htmlResumenBorrado(): la tarjeta de la hoja (ADR 226 D1)', () => {
+  it('un renglón por colección, con su ícono', () => {
+    document.body.innerHTML = htmlResumenBorrado([{ id: 'gastos', icono: 'gastos', texto: '3 gastos' }, { id: 'cuentas', icono: 'cuentas', texto: '1 cuenta' }]);
+    const filas = [...document.querySelectorAll('.confirm__efecto')];
+    expect(filas.map(f => f.textContent.trim())).toEqual(['3 gastos', '1 cuenta']);
+    expect(filas[0].querySelector('use').getAttribute('href')).toBe('#i-gastos');
+  });
+
+  it('sin registros dice qué se borra igual', () => {
+    document.body.innerHTML = htmlResumenBorrado([]);
+    expect(document.querySelector('.confirm__efecto').textContent).toContain('Todavía no tienes registros');
+  });
+});
+
+describe('confirmar() con palabra y casilla (ADR 226 D1)', () => {
+  afterEach(() => { document.body.innerHTML = ''; });
+
+  it('el botón sigue apagado hasta escribir ELIMINAR, sin importar mayúsculas', async () => {
+    const promesa = confirmar({ mensaje: 'Se borra todo.', palabra: 'ELIMINAR', confirmarTexto: 'Borrar todo' });
+    const boton = document.querySelector('[data-role="confirmar"]');
+    const campo = document.getElementById('confirm-palabra');
+    expect(boton.disabled).toBe(true);
+    campo.value = 'elimina';
+    campo.dispatchEvent(new Event('input'));
+    expect(boton.disabled).toBe(true);
+    boton.click();
+    campo.value = 'eliminar';
+    campo.dispatchEvent(new Event('input'));
+    expect(boton.disabled).toBe(false);
+    boton.click();
+    expect(await promesa).toBe(true);
+  });
+
+  it('la casilla viene como la pide quien llama y, al confirmar, deja en el objeto lo que la persona eligió', async () => {
+    const casilla = { texto: 'Descargar un respaldo antes de borrar', marcada: true };
+    const promesa = confirmar({ mensaje: 'Se borra todo.', casilla });
+    const input = document.getElementById('confirm-casilla');
+    expect(input.checked).toBe(true);
+    expect(input.closest('label').textContent.trim()).toBe('Descargar un respaldo antes de borrar');
+    input.checked = false;
+    document.querySelector('[data-role="confirmar"]').click();
+    expect(await promesa).toBe(true);
+    expect(casilla.marcada).toBe(false);
+  });
+
+  it('cancelar no toca la casilla', async () => {
+    const casilla = { texto: 'Descargar un respaldo antes de borrar', marcada: true };
+    const promesa = confirmar({ mensaje: 'Se borra todo.', casilla });
+    document.getElementById('confirm-casilla').checked = false;
+    document.querySelector('[data-role="cancelar"]').click();
+    expect(await promesa).toBe(false);
+    expect(casilla.marcada).toBe(true);
   });
 });

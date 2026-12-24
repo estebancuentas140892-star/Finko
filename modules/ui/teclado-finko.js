@@ -32,6 +32,7 @@ import { S } from '../core/state.js';
 import { save } from '../core/storage.js';
 import { miles, desdeMiles } from '../infra/miles.js';
 import { f } from '../infra/utils.js';
+import { centavosActivos } from '../infra/nivel.js';
 import { marcarCambios } from './hojas.js';
 
 const MQ_MOVIL = '(max-width: 1023.98px)';
@@ -220,7 +221,7 @@ export function cantidadEnPalabras(valor, unidad) {
 const _conComa = (modo) => modo === 'decimal' || modo === 'porcentaje';
 
 /** CEN.1 (ADR 221): el dinero lleva coma si se eligió "Mostrar centavos". */
-const _dineroConCentavos = (modo) => !modo && S.config?.centavos === true;
+const _dineroConCentavos = (modo) => !modo && centavosActivos();
 
 // ── DOM ──────────────────────────────────────────────────────────
 
@@ -473,6 +474,8 @@ export function tecladoALaVista(bandeja) {
  */
 export function montarTecladoFinko(raiz, campo, lectura = null, { vacio = '', sistema = true, modo = '', max = 3 } = {}) {
   if (!raiz || !campo) return;
+  // ADR 251: este campo ya tiene su teclado; la bandeja flotante no lo toma.
+  if (!raiz.closest('[data-kp-flotante]')) campo.dataset.kpMontado = '';
   const usarSistema = () => !_esMovil() || (sistema && S.config?.tecladoTelefono === true);
   const boton = raiz.querySelector('[data-kp-sistema]');
   // ENT.2: el porcentaje escribe con coma y deja punto en el campo.
@@ -480,7 +483,7 @@ export function montarTecladoFinko(raiz, campo, lectura = null, { vacio = '', si
   // CEN.1: con centavos, el dinero escribe la coma y hasta dos decimales.
   const centavos = _dineroConCentavos(modo);
   const coma = _conComa(modo) || centavos;
-  const decimales = modo === 'porcentaje' ? decimalesDe(campo) : modo === 'decimal' || centavos ? 2 : 0;
+  const decimales = modo === 'porcentaje' || modo === 'decimal' ? decimalesDe(campo) : centavos ? 2 : 0;
   const escrito = () => (modo === 'porcentaje' ? campo.value.replace('.', ',') : campo.value).replace(/[^\d,]/g, '');
   if (modo === 'porcentaje') entregarConPunto(campo);
   // La coma va una sola vez; con los decimales llenos, los números se apagan.

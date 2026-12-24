@@ -1,6 +1,6 @@
 # Operación: procedimientos (runbooks)
 
-> Revisado: 2026-12-16.
+> Revisado: 2026-12-24.
 
 **Para qué sirve este archivo**
 
@@ -86,7 +86,8 @@ Documentación de referencia: [dominios en Vercel](https://vercel.com/docs/conce
 
 - Las únicas constantes que vencen son anuales: **SMMLV**, **auxilio de transporte** y **UVT** (regla 12 del ADN).
 - Viven en la tabla `LEGAL_POR_ANIO` de `modules/core/constants.js`. Basta agregar la entrada del año: toda la app la toma sola.
-- La tasa de usura quedó **fuera a propósito** ([ADR 004](DECISIONS/004-eliminar-tasa-usura.md)): cambia cada trimestre y no compensa mantenerla. No volver a meterla sin un ADR nuevo.
+- **Regla del usuario** ([ADR 225](DECISIONS/225-inflacion-y-usura-al-dia.md) D5): un dato anual va a mano aquí solo si no hay API. Uno más frecuente (inflación, usura, dólar) llega solo por `infra/indicadores.js` o no se muestra. Nunca una tabla ni un respaldo a mano para esos.
+- No se crean exports `_20XX` sueltos. Con la entrada nueva, la app, los cálculos, los tests y el aviso de vigencia dejan de marcar "desactualizado".
 
 **Pasos**
 
@@ -115,9 +116,12 @@ Es una tarea mecánica: buscar tres cifras oficiales y agregar una entrada.
 **Por qué:** el Service Worker guarda los archivos en el teléfono. Si no se sube la versión, la gente **no ve el cambio** aunque la publicación haya salido bien.
 
 1. **Cuándo:** siempre que cambie un archivo que el Service Worker guarda: `.js`, `.css`, `index.html` o `docs/legal/*.md`. La documentación interna (BOARD, CHANGELOG, fichas) **no** lo necesita.
-2. **Cómo:** subir en uno el número de `CACHE_NAME` en `service-worker.js`. Es la última edición antes del commit.
-3. **Cómo verificar:** en DevTools, Application, Service Workers debe aparecer la versión nueva. Si la app sigue mostrando lo viejo, casi siempre falta este paso.
-4. **Aviso a la persona** ([ADR 097](DECISIONS/097-version-nueva-con-boton.md)): la app nunca se recarga sola; muestra el botón "Actualizar". Para contar qué hay de nuevo, agregar la entrada en `NOVEDADES_POR_VERSION` (`constants.js`) con la misma clave del `CACHE_NAME`.
+2. **Cómo:** subir en uno el número de `CACHE_NAME` en `service-worker.js`.
+3. **Después:** correr `node scripts/huellas.js` (PERF.18), que anota qué archivos cambiaron. Este paso y el anterior son lo último antes del commit.
+4. **Cómo verificar:** en DevTools, Application, Service Workers debe aparecer la versión nueva. Si la app sigue mostrando lo viejo, casi siempre falta este paso.
+5. **Aviso a la persona** ([ADR 097](DECISIONS/097-version-nueva-con-boton.md)): la app nunca se recarga sola; muestra el botón "Actualizar". Para contar qué hay de nuevo, agregar la entrada en `NOVEDADES_POR_VERSION` (`constants.js`) con la misma clave del `CACHE_NAME`.
+
+Vercel no publica los archivos sueltos: publica `dist/`, que arma `scripts/publicar.js` ([ADR 294](DECISIONS/294-los-archivos-se-juntan-al-publicar.md)).
 
 ---
 

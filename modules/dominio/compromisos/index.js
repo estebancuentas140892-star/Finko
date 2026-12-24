@@ -10,11 +10,13 @@
 
 import { esFijoEnOtraMoneda, decimalCO, textoTasa, textoEnMoneda, infoMoneda, leerDecimal, pesosDe, MONEDA_BASE } from '../../infra/monedas.js';
 import { cotizacionDe, debeConsultarse, actualizarCotizaciones, actualizarCatalogo, textoCotizacion, estadoCotizacion } from '../../infra/cotizaciones.js';
+import { usuraHoy } from '../../infra/indicadores.js';
 import { pedirCobroDeFijos } from '../../ui/cobro-moneda.js';
 import { miles, desdeMiles } from '../../infra/miles.js';
 import { S, EventBus } from '../../core/state.js';
 import { save } from '../../core/storage.js';
 import { guardar, editar, eliminar, genId } from '../../infra/crud.js';
+import { soltarLosDeAdentro } from './acciones-fijo.js';
 import { registrarAccion } from '../../ui/actions.js';
 import { prepararHojaTelefono, refrescarCampoFinko, fechaCorta } from '../../ui/captura-telefono.js';
 import { abrirModal, cerrarModal } from '../../ui/modales.js';
@@ -26,14 +28,16 @@ import { seccionDelHash } from '../../infra/router.js';
 import { announce } from '../../infra/a11y.js';
 import { resaltarFilaNueva } from '../../infra/animate.js';
 import { mostrarErroresForm } from '../../infra/form-errors.js';
-import { f, hoy, esc as _esc, fechaLegible } from '../../infra/utils.js';
+import { f, hoy, esc as _esc, fechaLegible, fechaDiaMes } from '../../infra/utils.js';
 import { confirmar } from '../../ui/confirm.js';
 import { mostrarToast } from '../../ui/toast.js';
 import { resolverPagoConPreferida, resolverPagoConSelector, wireToggleDebitoAutomatico, cuentaHabitualDe, cuentaPropuesta, nombreCortoCuenta, VOLVER, mensajeSinSaldo } from '../../infra/cuenta-helper.js';
 import { asignarSplitsPorItem } from '../../infra/distribuir-pago.js';
+import { interesDelPago, loQueBaja } from '../../infra/interes-deuda.js';
 import { gastoDePagoCompromiso, bajarSaldoDeuda, fechaPagoDelMes, aplicarPagosCompromisos, gmfDeRetiro, anotarPagadoPorFuera } from '../../infra/pago-compromiso.js';
 import { vencimientosSinPagar, ocurrenciasEnRango } from '../../infra/vencimientos.js';
 import { wireIconoPicker } from '../../infra/icon-picker.js';
+import { marcaDePago } from '../../infra/fila-pago.js';
 import { resolverMarca, marcaEnCategoriaAgenda, marcaPorId, tejaMarca } from '../../infra/marcas.js';
 import { htmlFilaPapel, fechaPapel, saleDePapel, apilarParPapel, htmlTarjetaPapel, htmlMedidorPapel } from '../../ui/papel.js';
 import { renderBannerProposito } from '../../ui/proposito.js';
@@ -43,6 +47,7 @@ import { prefijoMesBloque } from '../../infra/mes-bloque.js';
 import { esCategoriaAgenda, datoPagoDeFijo, DATO_PAGO_FIJO_OTROS } from '../../core/constants.js';
 import { validarCategoriaPersonalizada } from '../gastos/logic.js';
 import { pagosPendientesDelMes, resumenObligaciones, tituloObligaciones } from '../../infra/estado-obligacion.js';
+import { pausasConNueva, pausasAlReactivar, pausasSinLa, validarFechaFin, primerPagoTrasElFin } from './logic.js';
 import { validarCompromiso, datosDeFormaPago, avisoTasaAlta, avisoTasaBaja, normalizarCompromiso, validarAbono, ajustarMontoAbono, consecuenciaDeAbono, detectarDeudaCreciente, filtrarDeudasPagables, compararEstrategias, simularRenegociacion, simularConsolidacion, repartirExtraEnCuotas, tasaMensualToEA, tasaMensualDecimal, reversionAvancesAlBorrar, validarAvance, normalizarAvance, aplicarAvance, costoDeAvance, textoCostoDeAvance, leerTasaEscrita, erroresTasaEscrita, esTarjetaOperable, cuentaEfectivoNueva, EFECTIVO_NUEVO, tasaEADe, deudasSimulables, deudasUnibles, efectoAbonoUnico } from './logic.js';
 import {
   renderHeroCompromisos,
@@ -74,7 +79,6 @@ import {
   getEstrategiaUI,
   renderAlertaDeudasDurmiendo,
   renderPanelVencidos,
-  renderPanelPrioridades,
   renderLoteCard,
   renderFormPagoLote,
   setFiltroPorPagar,
@@ -82,10 +86,8 @@ import {
   filtroDeLente,
   lentePorPagar,
   setGrupoDeudas,
-  tipoDeLaPuertaVisible,
 } from './view.js';
 import { montarCalendario } from '../../ui/calendario-finko.js';
-import { sincronizarBotonCentral } from '../../ui/shell.js';
 import { renderResumenExtra, renderComparativaRenegociacion, renderComparativaConsolidacion } from './views/estrategia-impacto.js';
 import { htmlDetalleCompromiso } from './views/detalle.js';
 import { montoDeLaHoja } from './views/lista.js';
@@ -112,7 +114,6 @@ function _prefijoMesActual() {
  */
 function _renderDashboardPanels() {
   renderPanelVencidos();
-  renderPanelPrioridades();
 }
 
 /**
@@ -292,7 +293,10 @@ function _verCompromisoEnPorPagar({ id } = {}) {
   setTimeout(() => {
     renderSmart(_renderTodo, 'compromisos');
     if (!id) return;
-    const destino = document.querySelector(`#lista-compromisos .deuda-card[data-id="${CSS.escape(id)}"]`);
+    // En el teléfono, los fijos y las deudas van en su lista propia (ADR 277 y 283).
+    const destino = document.querySelector(`#lista-compromisos .deuda-card[data-id="${CSS.escape(id)}"]`)
+      ?? document.querySelector(`#sec-compromisos [data-action="fijo-ver"][data-id="${CSS.escape(id)}"]`)?.closest('li, section')
+      ?? document.querySelector(`#lista-compromisos .deu-lista [data-id="${CSS.escape(id)}"]`)?.closest('li');
     if (!destino) return;
     destino.scrollIntoView({ behavior: 'smooth', block: 'center' });
     // N7 (ADR 116 D1): con 20 filas a la vista nada decía cuál era la pedida.
@@ -779,12 +783,17 @@ function _wireCondicionesColapsable(body) {
   const tasa  = body.querySelector('#comp-tasa');
   const aviso = body.querySelector('#comp-tasa-aviso');
   const tipo  = body.querySelector('[name="tipo"]')?.value;
+  // IND.2 (ADR 225 D4): también si pasa la tasa de usura vigente, solo con
+  // la cifra oficial que llegó de la fuente.
   if (tasa && aviso) {
-    tasa.addEventListener('input', () => {
-      const texto = avisoTasaAlta({ tipo, tasa: tasa.value });
+    const usura = usuraHoy()?.valor ?? null;
+    const pintar = () => {
+      const texto = avisoTasaAlta({ tipo, tasa: tasa.value, usura });
       aviso.textContent = texto ?? '';
       aviso.hidden = !texto;
-    });
+    };
+    tasa.addEventListener('input', pintar);
+    pintar();
   }
   // ENT.2 (ADR 218 D6): 0,28 % E.A. es casi siempre 28 %.
   const baja = body.querySelector('#comp-tasa-baja');
@@ -852,6 +861,7 @@ async function _eliminarCompromiso(el) {
   for (const [cuentaId, delta] of reversion) _ajustarSaldoCuenta(cuentaId, delta);
   if (reversion.length) updSaldo();
 
+  soltarLosDeAdentro(id);
   eliminar('compromisos', id);
   _renderTodo();
   announce(`Compromiso "${compromiso.descripcion}" eliminado.`);
@@ -889,16 +899,24 @@ function _elegirTipoDeuda(el) {
  * una vez el gasto fijo; con "Deudas", el formulario de deuda, que ya pregunta
  * entidad o personal. Con "Todo" o "Pagado" no hay pista: la hoja de siempre.
  */
+/**
+ * "Agregar" de Por pagar (y el botón central en Fijos y Deudas): DIC.3 (ADR
+ * 243 D3) abre "Cuéntale a Finko" con la pista de la pestaña; "Escribir a
+ * mano" vuelve aquí, a `_elegirTipoNuevoAMano`. Ningún dominio importa a
+ * otro: la hoja llega por el bus.
+ */
 function _elegirTipoNuevo() {
+  const filtro = filtroDeLente() ?? getFiltroPorPagar();
+  const contexto = filtro === 'fijo' ? 'fijo' : filtro === 'deuda' ? 'deuda' : 'porpagar';
+  EventBus.emit('dictado:abrir', { contexto, aMano: 'comp-elegir-tipo-nuevo-mano' });
+}
+
+function _elegirTipoNuevoAMano() {
   // ADR 179 D1: la pestaña (Fijos o Deudas) también es pista, como el chip.
   const filtro = filtroDeLente() ?? getFiltroPorPagar();
   if (filtro === 'fijo')  { _nuevoGastoFijo(); return; }
   if (filtro === 'deuda') {
-    // DEU.1a (ADR 207 D1): en el teléfono, la puerta que se ve ya dice el
-    // tipo; sin deudas (o en escritorio) no hay puerta y se pregunta.
-    const tipo = tipoDeLaPuertaVisible();
-    if (tipo) _elegirTipoNuevoIr({ dataset: { tipo } });
-    else _nuevoCompromiso();
+    _nuevoCompromiso();
     return;
   }
   const overlay = document.getElementById('modal-compromiso-tipo');
@@ -937,7 +955,7 @@ function _elegirTipoNuevoIr(el) {
 
 // ── HANDLERS DEL MODAL "GASTO FIJO" (ficha 05: mudado desde Agenda) ──
 
-function _nuevoGastoFijo({ categoria = '', nombre = '', monto = 0, frecuencia = '', diaPago = 0 } = {}) {
+function _nuevoGastoFijo({ categoria = '', nombre = '', monto = 0, frecuencia = '', diaPago = 0, pendiente = false, marcaId = '' } = {}) {
   const overlay = document.getElementById('modal-gasto-fijo');
   if (!overlay) return;
 
@@ -973,6 +991,85 @@ function _nuevoGastoFijo({ categoria = '', nombre = '', monto = 0, frecuencia = 
   }
   const campoDia = form?.querySelector('[name="diaPago"]');
   if (campoDia && Number(diaPago) > 0) campoDia.value = String(diaPago);
+  // DIC.3 (ADR 243 D2): lo dicho o leído abre en lo que falta o, con todo,
+  // en la factura para revisarla casilla por casilla.
+  if (form && pendiente) {
+    form.dataset.preguntasInicio = 'pendiente';
+    // La empresa dicha o leída ("Netflix", "EPM", "COMCEL" es Claro) queda
+    // elegida en "¿Cuál plataforma?".
+    const marca = marcaPorId(marcaId) ?? (nombre ? resolverMarca(nombre) : null);
+    const radioMarca = marca ? form.querySelector(`fieldset:not([disabled]) [name="marcaId"][value="${CSS.escape(marca.id)}"]`) : null;
+    if (radioMarca) {
+      radioMarca.checked = true;
+      radioMarca.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    // Con categoría, el campo es la nota: no repite la empresa ni la categoría.
+    if (desc && (radioMarca || nombre.trim().toLowerCase() === String(categoria).toLowerCase())) desc.value = '';
+  }
+  abrirModal(overlay);
+}
+
+/**
+ * DIC.3 (ADR 243 D2): el gasto fijo que se le contó a Finko o que salió de
+ * una cuenta escaneada, con lo entendido puesto (`data-*` del botón).
+ * @param {HTMLElement} el
+ */
+function _nuevoGastoFijoConDatos(el) {
+  const d = el?.dataset ?? {};
+  _nuevoGastoFijo({
+    categoria: d.categoria ?? '', nombre: d.nombre ?? '', monto: Number(d.monto) || 0,
+    frecuencia: d.frecuencia ?? '', diaPago: Number(d.diaPago) || 0, pendiente: true, marcaId: d.marca ?? '',
+  });
+  const form = document.querySelector('#modal-gasto-fijo #form-gasto-fijo');
+  if (!form || !d.moneda) return;
+  // Dicho en dólares o euros: queda en su moneda, con la tasa del día.
+  form.querySelector('[name="montoOriginal"]').value = decimalCO(Number(d.original) || 0, 2);
+  _ponerMonedaGastoFijo(form, d.moneda);
+}
+
+/**
+ * DIC.3 (ADR 243 D2): la deuda que se le contó a Finko, con lo entendido
+ * puesto: la entidad o la persona, el tipo, cuánto se debe, la cuota, su día
+ * y las cuotas que faltan. Lo que no se dijo lo pregunta el formulario.
+ * @param {HTMLElement} el
+ */
+function _nuevaDeudaConDatos(el) {
+  const d = el?.dataset ?? {};
+  const tipo = d.tipo === 'deuda-personal' ? 'deuda-personal' : 'deuda-entidad';
+  const overlay = document.getElementById('modal-compromiso');
+  if (!overlay) return;
+  delete overlay.dataset.desde;
+  _rotularHojaDeuda(overlay, tipo, null);
+  _mostrarFormDeuda(overlay, tipo, null, { conTipo: true });
+  const form = overlay.querySelector('#form-compromiso');
+  if (form) {
+    const poner = (nombre, valor) => {
+      if (valor === undefined || valor === null || valor === '') return;
+      const radio = [...form.querySelectorAll(`input[type="radio"][name="${nombre}"]`)].find(r => r.value === String(valor));
+      const campo = radio ?? form.querySelector(`[name="${nombre}"]:not([type="radio"])`);
+      if (!campo) return;
+      if (radio) radio.checked = true;
+      else campo.value = String(valor);
+      campo.dispatchEvent(new Event('input', { bubbles: true }));
+      campo.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+    const pesos = v => (Number(v) > 0 ? miles(Math.round(Number(v))) : '');
+    if (tipo === 'deuda-entidad') {
+      poner('entidad', d.entidad);
+      poner('entidadOtra', d.entidadOtra);
+    } else {
+      poner('descripcion', d.nombre);
+      // ADR 253 D2: lo dicho trae la forma ("Cuando pueda" sin cuota ni día).
+      poner('formaPago', d.forma === 'cuando' || d.forma === 'cuota' ? d.forma
+        : (Number(d.cuota) > 0 || Number(d.diaPago) > 0 ? 'cuota' : ''));
+    }
+    poner('categoria', d.categoria);
+    poner('saldoTotal', pesos(d.saldo));
+    poner('cuotaMensual', pesos(d.cuota));
+    poner('diaPago', Number(d.diaPago) > 0 ? String(d.diaPago) : '');
+    poner('cuotasRestantes', Number(d.cuotas) > 0 ? String(d.cuotas) : '');
+    form.dataset.preguntasInicio = 'pendiente';
+  }
   abrirModal(overlay);
 }
 
@@ -1040,8 +1137,8 @@ function _inyectarFormGastoFijo(compromiso = null) {
     // propone la que su nombre o su nota ya mencionan (si es de su
     // categoría), y queda guardada solo si el usuario guarda.
     if (nombreAuto) {
-      const sugerida = resolverMarca(`${compromiso.nota ?? ''} ${compromiso.descripcion ?? ''}`)?.id;
-      const marcaId = compromiso.marcaId ?? (marcaEnCategoriaAgenda(sugerida, categoria) ? sugerida : null);
+      const sugerida = marcaDePago(compromiso)?.id;
+      const marcaId = marcaEnCategoriaAgenda(sugerida, categoria) ? sugerida : null;
       const f_marca = marcaId
         ? form.querySelector(`[data-plataforma-grupo="${CSS.escape(categoria)}"] [name="marcaId"][value="${CSS.escape(marcaId)}"]`)
         : null;
@@ -1121,11 +1218,6 @@ function _inyectarFormGastoFijo(compromiso = null) {
     // GF.2 (ADR 177 D3): en el teléfono la empresa es su propia pantalla; ya
     // no hace falta traerla a la vista al elegir la categoría.
     if (e.target.name === 'categoria') { _syncCategoriaGastoFijo(form); _pintarDatoPagoFijo(form); }
-    // GAS.13c: en lo que se cobra solo, elegir la cuenta ya es el débito.
-    if (e.target.name === 'cuentaDebitoId' && 'cobraSolo' in (form.querySelector('#gfijo-ranura-debito')?.dataset ?? {})) {
-      const check = form.querySelector('#gfijo-debito-check');
-      if (check) check.checked = true;
-    }
     if (e.target.name === 'categoria' || e.target.name === 'marcaId') _syncSinEmpresaGastoFijo(form);
     if (e.target.name === 'marcaId') _rotularQueEsGastoFijo(form);
     // GAS.10f (ADR 185 D7): un chip de "Otra" escribe la frecuencia.
@@ -1437,20 +1529,13 @@ function _syncCuandoGastoFijo(form) {
   }
   const rotulo = document.getElementById('gfijo-fecha-inicio-finko')?.querySelector('.campo-finko__k');
   if (rotulo) rotulo.textContent = frecuencia === 'Única vez' ? 'Fecha del pago' : 'Primer pago';
-  // GAS.20b (ADR 209 D7): en el papel, "Cada cuánto y qué día" solo pide la
-  // fecha de lo que se paga una vez o todos los días; para lo demás, el
-  // primer pago (ADR 187 D4) pasa a "Agrega si quieres". Se muda el mismo
-  // nodo: la fecha elegida no se pierde.
+  // GAS.20b (ADR 209 D7) y PAU.1 (ADR 252 D1): en el papel, "Cada cuánto y
+  // qué día" solo pide la fecha de lo que se paga una vez o todos los días.
+  // Lo demás empieza en su próximo día de pago, sin preguntar fechas: el
+  // primer pago ya no es un opcional de "Agrega si quieres".
   const bloqueInicio = form.querySelector('#gfijo-inicio');
-  const ranura = form.querySelector('#gfijo-ranura-inicio');
-  if (bloqueInicio && ranura && 'papel' in form.dataset && (window.matchMedia?.('(max-width: 1023px)').matches ?? false)) {
-    const enLaPregunta = frecuencia === 'Única vez' || frecuencia === 'Diario';
-    const destino = enLaPregunta ? form.querySelector('#gfijo-cuando') : ranura;
-    if (bloqueInicio.parentElement !== destino) {
-      if (enLaPregunta) destino.querySelector('.aviso-cal')?.before(bloqueInicio);
-      else destino.appendChild(bloqueInicio);
-    }
-    ranura.hidden = enLaPregunta;
+  if (bloqueInicio && 'papel' in form.dataset && (window.matchMedia?.('(max-width: 1023px)').matches ?? false)) {
+    bloqueInicio.hidden = frecuencia !== 'Única vez' && frecuencia !== 'Diario';
   }
 }
 
@@ -1679,8 +1764,8 @@ function _pintarTejaSinEmpresa(form) {
  * El dato para pagar del tipo de fijo (GAS.13c, ADR 188 D3), en el teléfono:
  * la fila y la pantalla llevan su nombre ("Número de contrato") y la ayuda va
  * dentro del campo. Lo que se cobra solo (Streaming, Suscripciones, Gimnasio,
- * Cuota de manejo) no pide dato: la fila del débito pasa a "Se cobra solo a"
- * (o "Se cobra en") y solo pide la cuenta. En escritorio no cambia nada.
+ * Cuota de manejo) no pide dato: el pago automático queda sugerido y se
+ * prende con su interruptor (ADR 254 D2). En escritorio no cambia nada.
  * @param {HTMLFormElement} form
  */
 function _pintarDatoPagoFijo(form) {
@@ -1702,17 +1787,11 @@ function _pintarDatoPagoFijo(form) {
   if (!debito) return;
   const grupo = debito.querySelector('#grupo-gfijo-debito-cuenta');
   const check = debito.querySelector('#gfijo-debito-check');
-  if (cobra) {
-    debito.dataset.resumen = dato.rotulo;
-    debito.dataset.tituloOpcional = dato.rotulo;
-    debito.dataset.cobraSolo = '';
-    if (grupo) grupo.hidden = false;
-  } else {
-    delete debito.dataset.resumen;
-    delete debito.dataset.tituloOpcional;
-    delete debito.dataset.cobraSolo;
-    if (grupo && check) grupo.hidden = !check.checked;
-  }
+  // ADR 254 D2: también lo que se cobra solo se prende con su interruptor;
+  // el papel lo marca como sugerido.
+  if (cobra) debito.dataset.papelSugerida = '';
+  else delete debito.dataset.papelSugerida;
+  if (grupo && check) grupo.hidden = !check.checked;
 }
 
 function _syncCategoriaGastoFijo(form) {
@@ -1914,6 +1993,14 @@ function _guardarGastoFijo() {
   const idEdit = form.dataset.id || null;
   const normalizado = normalizarCompromiso(datos, personalizadasFijo);
 
+  // ADR 236 D9: un fijo nuevo sin fecha de primer pago empieza en su próximo
+  // vencimiento; un último pago anterior lo dejaría sin pagos.
+  const primero = idEdit ? null : primerPagoTrasElFin(normalizado, hoy());
+  if (primero) {
+    mostrarErroresForm(form, [`El último pago no puede ser antes del primero, el ${fechaLegible(primero)}.`]);
+    return;
+  }
+
   // GAS.14b (ADR 189 D2): cambiar cada cuánto se paga un fijo con pagos. Con
   // vencimientos pendientes no se deja (repartiría los pagos de antes en el
   // calendario nuevo); al día, el calendario nuevo empieza hoy y lo pagado
@@ -1963,8 +2050,12 @@ function _abrirAbono(el) {
 
   const body = overlay.querySelector('.modal__body');
   if (body) {
-    body.innerHTML = renderFormAbono(deuda);
+    // LEC.4b (ADR 228 D9): el lector de recibos manda monto, fecha y nota.
+    const { monto, fecha, nota } = el.dataset;
+    body.innerHTML = renderFormAbono(deuda, { monto: Number(monto) || 0, fecha, nota });
     const form = body.querySelector('#form-abono');
+    // LEC.5b (ADR 232 D6): el documento del recibo viaja con el abono.
+    if (form && el.dataset.adjuntoId) form.dataset.adjuntoId = el.dataset.adjuntoId;
 
     form?.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -2008,7 +2099,8 @@ function _pintarPapelAbono(form, deuda) {
   const faltan = form.querySelector('#abono-papel-faltan');
   if (faltan) {
     faltan.hidden = !(monto > 0);
-    const despues = Math.max(saldo - monto, 0);
+    const fecha = form.querySelector('[name="fecha"]')?.value || hoy();
+    const despues = Math.max(saldo - monto + interesDelPago(deuda, S.gastos, monto, fecha), 0);
     const html = htmlFilaPapel({ icono: 'i-saldo', rotulo: despues > 0 ? 'Después te faltan' : 'Con este abono', valor: despues > 0 ? f(despues) : 'Saldas la deuda' });
     if (faltan.innerHTML !== html) faltan.innerHTML = html;
   }
@@ -2075,27 +2167,30 @@ async function _guardarAbono() {
   // Aplicar cada split: un gasto-abono vinculado + descuento de su cuenta.
   const repartido = splits.length > 1;
   const notaBase  = datos.nota?.trim() || '';
+  const adjuntoId = form.dataset.adjuntoId || null;
   // MOV.3 (ADR 154 D3): las partes del abono se deshacen juntas.
   const operacionId = repartido ? genId() : null;
+  let bajaLaDeuda = 0;
   for (const s of splits) {
     // GMF.1b (ADR 165 D4): el abono también paga su 4x1000.
     const gmf = gmfDeRetiro(s.cuentaId, s.monto, datos.fecha);
-    gastoDePagoCompromiso(deuda, {
+    bajaLaDeuda += loQueBaja(gastoDePagoCompromiso(deuda, {
       monto:    s.monto,
       fecha:    datos.fecha,
       cuentaId: s.cuentaId,
       nota:     repartido ? [notaBase, 'Abono repartido entre varias cuentas'].filter(Boolean).join(' · ') : notaBase,
       operacionId,
       costoGMF: gmf,
-    });
+      adjuntoId,
+    }));
     const cuenta = S.cuentas.find(x => x.id === s.cuentaId);
     if (cuenta) {
       editar('cuentas', s.cuentaId, { saldo: (cuenta.saldo ?? 0) - s.monto - gmf });
     }
   }
 
-  // Reducir el saldo de la deuda por el total abonado (ARQ.2 punto 2).
-  bajarSaldoDeuda(deuda, montoAjustado);
+  // El saldo baja una vez, sin el interés del mes (ARQ.2 punto 2, ADR 283).
+  bajarSaldoDeuda(deuda, bajaLaDeuda);
 
   const overlay = document.getElementById('modal-abono');
   if (overlay) cerrarModal(overlay);
@@ -3014,8 +3109,6 @@ export function initCompromisos() {
   registrarAccion('deudas-grupo', (el) => {
     setGrupoDeudas(el?.dataset?.grupo);
     _renderTodo();
-    // DEU.1a (ADR 207 D1): Registrar abre la deuda de la puerta nueva.
-    sincronizarBotonCentral();
   });
 
   // Ficha 05 (ADR 069): "Por pagar" es la única entrada para crear un
@@ -3023,6 +3116,11 @@ export function initCompromisos() {
   // elección; cada chip lleva a su modal (deuda reusa el ya existente; fijo
   // el suyo, mudado de Agenda).
   registrarAccion('comp-elegir-tipo-nuevo',    _elegirTipoNuevo);
+  registrarAccion('comp-elegir-tipo-nuevo-mano', _elegirTipoNuevoAMano);
+  // DIC.3 (ADR 243): lo que se le cuenta a Finko (o una cuenta escaneada)
+  // llega con sus datos por `registrar-abrir`.
+  registrarAccion('comp-nuevo-fijo-con-datos', _nuevoGastoFijoConDatos);
+  registrarAccion('comp-nueva-deuda-con-datos', _nuevaDeudaConDatos);
   registrarAccion('comp-elegir-tipo-nuevo-ir', _elegirTipoNuevoIr);
   // ORI.1d (ADR 215 D3): "¿Es la cuota de un crédito?" desde el fijo abre la
   // deuda con una entidad con lo que pagas ya puesto como cuota.
@@ -3108,6 +3206,87 @@ export function initCompromisos() {
     const id = el?.dataset?.id;
     if (id) EventBus.emit('movimientos:ver', { compromisoId: id });
   });
+  // ETP.1 (ADR 236 D3 a D6): pausar, saltar un pago, reactivar y el último
+  // pago, desde la ficha del fijo. Cada cambio repinta la ficha abierta y
+  // trae "Deshacer", que devuelve las pausas y el último pago de antes.
+  const _cambiarEtapa = (el, calcular) => {
+    const c = S.compromisos.find(x => x.id === el.dataset.id && x.tipo === 'fijo');
+    if (!c) return;
+    const r = calcular(c, el.closest('.ficha-fijo__etapas'));
+    if (!r) return;
+    if (r.error) {
+      announce(r.error);
+      mostrarToast({ titulo: r.error, tono: 'alerta' });
+      return;
+    }
+    const antes = { pausas: c.pausas ?? [], fechaFin: c.fechaFin ?? null };
+    editar('compromisos', c.id, r.cambios);
+    const repintar = () => {
+      _renderTodo();
+      _renderDashboardPanels();
+      const hoja = document.getElementById('modal-detalle-fila');
+      const cuerpo = document.getElementById('detalle-fila-body');
+      if (hoja?.hasAttribute('data-open') && cuerpo?.querySelector('.ficha-fijo__etapas')) {
+        const prefijoMes = prefijoMesBloque();
+        cuerpo.innerHTML = htmlDetalleCompromiso(c, { prefijoMes, monto: montoDeLaHoja(c, prefijoMes) });
+      }
+    };
+    repintar();
+    announce(`${r.texto}: ${c.descripcion}.`);
+    mostrarToast({
+      titulo: r.texto,
+      detalle: c.descripcion,
+      accion: { texto: 'Deshacer', alTocar: () => { editar('compromisos', c.id, antes); repintar(); } },
+    });
+  };
+  // Lo plegado de "Pausar o terminar": un botón con su panel, sin <details>.
+  registrarAccion('fijo-etapas-mas', (el) => {
+    const panel = document.getElementById(el.getAttribute('aria-controls'));
+    if (!panel) return;
+    const abrir = panel.hidden;
+    panel.hidden = !abrir;
+    el.setAttribute('aria-expanded', String(abrir));
+  });
+  registrarAccion('fijo-saltar', (el) => _cambiarEtapa(el, (c) => {
+    const r = pausasConNueva(c, el.dataset.fecha, el.dataset.fecha);
+    return r.error ? r : { cambios: { pausas: r.pausas }, texto: `Saltaste el pago del ${fechaLegible(el.dataset.fecha)}` };
+  }));
+  registrarAccion('fijo-pausar', (el) => _cambiarEtapa(el, (c, caja) => {
+    const desde = caja?.querySelector('#fijo-pausa-desde')?.value ?? '';
+    const hasta = caja?.querySelector('#fijo-pausa-hasta')?.value ?? '';
+    // ETP.2 (ADR 236 D8): "Repetir cada año en estas fechas".
+    const cadaAnio = Boolean(caja?.querySelector('#fijo-pausa-cada-anio')?.checked);
+    const r = pausasConNueva(c, desde, hasta, { cadaAnio });
+    if (r.error) return r;
+    if (cadaAnio) return { cambios: { pausas: r.pausas }, texto: `En pausa cada año del ${fechaDiaMes(desde)} al ${fechaDiaMes(hasta)}` };
+    return { cambios: { pausas: r.pausas }, texto: hasta ? `En pausa del ${fechaLegible(desde)} al ${fechaLegible(hasta)}` : `En pausa desde el ${fechaLegible(desde)}` };
+  }));
+  // PAU.1 (ADR 252 D2): pausar en un toque, desde hoy y hasta reanudarlo.
+  registrarAccion('fijo-pausar-ya', (el) => _cambiarEtapa(el, (c) => {
+    const r = pausasConNueva(c, hoy(), null);
+    return r.error ? r : { cambios: { pausas: r.pausas }, texto: 'En pausa hasta que lo reanudes' };
+  }));
+  // PAU.1 (ADR 252 D3): "Ya no lo pago" pone el último pago ayer: lo de hoy
+  // en adelante no vence y lo que ya se debía se sigue debiendo.
+  registrarAccion('fijo-terminar', (el) => _cambiarEtapa(el, (c) => {
+    const [a, m, d] = hoy().split('-').map(Number);
+    const x = new Date(a, m - 1, d - 1);
+    const ayer = `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
+    const r = validarFechaFin(c, ayer);
+    if (r.error) return { error: 'Todavía no empieza. Si ya no lo vas a pagar, elimínalo con la papelera.' };
+    return { cambios: { fechaFin: r.fechaFin }, texto: 'Ya no lo pagas: no vuelve a vencer' };
+  }));
+  registrarAccion('fijo-reactivar', (el) => _cambiarEtapa(el, (c) =>
+    ({ cambios: { pausas: pausasAlReactivar(c, hoy()) }, texto: 'Gasto fijo reanudado' })));
+  registrarAccion('fijo-quitar-pausa', (el) => _cambiarEtapa(el, (c) =>
+    ({ cambios: { pausas: pausasSinLa(c, el.dataset.desde, hoy()) }, texto: 'Pausa quitada' })));
+  registrarAccion('fijo-fin', (el) => _cambiarEtapa(el, (c, caja) => {
+    const r = validarFechaFin(c, caja?.querySelector('#fijo-fecha-fin')?.value ?? '');
+    return r.error ? r : { cambios: { fechaFin: r.fechaFin }, texto: `Último pago el ${fechaLegible(r.fechaFin)}` };
+  }));
+  registrarAccion('fijo-quitar-fin', (el) => _cambiarEtapa(el, () =>
+    ({ cambios: { fechaFin: null }, texto: 'Sin último pago' })));
+
   registrarAccion('fijo-ya-pagado', (el) => {
     const c = S.compromisos.find(x => x.id === el.dataset.id && x.tipo === 'fijo');
     if (!c) return;
@@ -3235,8 +3414,6 @@ export function initCompromisos() {
   // operarlo manda su id, y esta lente pone el chip y lo trae a pantalla. El
   // emisor no puede filtrar acá porque ningún dominio importa a otro (ADN 10).
   EventBus.on('porPagar:ver-compromiso', _verCompromisoEnPorPagar);
-  // REC.1: Gastos sugiere pasar a fijos un gasto que se repite.
-  EventBus.on('porPagar:nuevo-fijo', (datos) => _nuevoGastoFijo(datos ?? {}));
 
   // "Distribuir mi ingreso" (ADR 012, MC.4b): aplica los abonos extra a deudas
   // del plan. Registra el gasto-abono (mismo shape que el abono individual y que
@@ -3250,8 +3427,7 @@ export function initCompromisos() {
     for (const it of abonos) {
       const deuda = S.compromisos.find(c => c.id === it.id);
       if (!deuda) continue;
-      gastoDePagoCompromiso(deuda, { monto: it.monto, fecha: hoy(), cuentaId: cuentaOrigenId });
-      bajarSaldoDeuda(deuda, it.monto);
+      bajarSaldoDeuda(deuda, loQueBaja(gastoDePagoCompromiso(deuda, { monto: it.monto, fecha: hoy(), cuentaId: cuentaOrigenId })));
     }
   });
 

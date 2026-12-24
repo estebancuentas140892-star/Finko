@@ -27,6 +27,8 @@ import { f, esc, hoy } from '../infra/utils.js';
 import { ordenarBolsasPorFecha } from '../infra/bolsas.js';
 import { bancoClase } from '../infra/bancos.js';
 import { pagosPendientesDelMes } from '../infra/estado-obligacion.js';
+import { estadoDelFijoEnMes, vencimientosDelMes, vencimientosSinPagarDelMes } from '../infra/vencimientos.js';
+import { esFijoEnOtraMoneda } from '../infra/monedas.js';
 
 const TITULO_DEFECTO = '¿Qué quieres registrar?';
 
@@ -50,6 +52,34 @@ export function destinosAbono(compromisos) {
       label: c.descripcion || 'Deuda',
       monto: Number(c.saldoTotal) || 0,
     }));
+}
+
+/**
+ * Gastos fijos en pesos que tienen algo por pagar este mes: el mismo
+ * criterio con que "Marcar pagado" acepta el pago (el mes no está
+ * completo) y algo que vence en el mes, o un fijo sin día de pago. Los
+ * que vencen antes van primero. LEC.4c (ADR 228 D9): a cuál de ellos va
+ * el pago de un recibo escaneado. Los fijos en otra moneda quedan fuera:
+ * su pago pide la tasa ("¿Cuánto te cobraron?", MON.1).
+ *
+ * @param {Array} compromisos - S.compromisos
+ * @param {Array} gastos - S.gastos
+ * @param {string} prefijoMes 'YYYY-MM'
+ * @returns {Array<{ id: string, label: string, monto: number, vence: string|null }>}
+ */
+export function destinosPagoFijo(compromisos, gastos, prefijoMes) {
+  const gs = Array.isArray(gastos) ? gastos : [];
+  return (Array.isArray(compromisos) ? compromisos : [])
+    .filter(c => c && c.tipo === 'fijo' && c.activo !== false && !esFijoEnOtraMoneda(c)
+      && (vencimientosDelMes(c, prefijoMes).length > 0 || !(Number(c.diaPago) >= 1))
+      && estadoDelFijoEnMes(c, gs, prefijoMes) !== 'completo')
+    .map(c => ({
+      id:    c.id,
+      label: c.descripcion || 'Gasto fijo',
+      monto: Number(c.monto) || 0,
+      vence: vencimientosSinPagarDelMes(c, gs, prefijoMes)[0] ?? null,
+    }))
+    .sort((a, b) => (a.vence ?? '9999').localeCompare(b.vence ?? '9999') || a.label.localeCompare(b.label, 'es'));
 }
 
 /**
@@ -321,7 +351,7 @@ export function initRegistrar() {
   registrarAccion('registrar-abrir-hoja', _abrirHoja);
   registrarAccion('registrar-elegir-destino', (el) => _abrirPicker(el.dataset.picker));
   // MCD.1a (ADR 210 D1): "Transferir o retirar" de Mis cuentas abre la hoja
-  // ya en "¿A dónde fue el dinero?".
-  registrarAccion('registrar-transferir', () => { _abrirHoja(); _abrirPicker('transferir'); });
+  // ya en "¿A dónde fue el dinero?"; con `data-picker`, en otro selector.
+  registrarAccion('registrar-transferir', (el) => { _abrirHoja(); _abrirPicker(el?.dataset?.picker ?? 'transferir'); });
   registrarAccion('registrar-volver', _volverARaiz);
 }

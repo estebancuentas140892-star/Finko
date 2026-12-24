@@ -10,6 +10,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
+import { hacer } from './helpers/registrar.js';
 
 const CUENTAS = [
   { id: 'c1', nombre: 'Bancolombia', banco: 'Bancolombia', tipo: 'Ahorros', saldo: 3_000_000, activa: true, fechaCreacion: '2026-01-01T00:00:00.000Z' },
@@ -154,7 +155,7 @@ test.describe('AHO.4 (ADR 216 D14): a 320 px con la letra al 130 % nada se corta
     });
     await page.goto('/#metas');
     await page.waitForSelector('#sec-metas.active', { timeout: 10_000 });
-    await page.locator('[data-action="nueva-meta"]:visible').first().click();
+    await hacer(page, 'nueva-meta');
     const form = page.locator('#form-meta');
     await form.locator('#meta-nombre').fill('Emprendimiento de panadería artesanal');
     expect(await page.evaluate(cortados)).toEqual([]);
@@ -224,7 +225,7 @@ test.describe('AHO.4 (ADR 216 D14): a 320 px con la letra al 130 % nada se corta
     });
     await page.goto('/#apartados');
     await page.waitForSelector('#sec-apartados.active', { timeout: 10_000 });
-    await page.click('.nav-item--registrar');
+    await hacer(page, 'nuevo-apartado');
     const form = page.locator('#form-apartado');
     await expect(form).toHaveAttribute('data-pregunta-actual', 'plantilla');
     await form.locator('[data-reserva-mas]').click();
@@ -313,7 +314,7 @@ test.describe('AHO.4 (ADR 216 D14): a 320 px con la letra al 130 % nada se corta
     });
     await page.goto('/#inversion');
     await page.waitForSelector('#sec-inversion.active', { timeout: 10_000 });
-    await page.locator('.nav-item--registrar').click();
+    await hacer(page, 'inversion-nueva');
     const form = page.locator('#form-inversion');
     await expect(form).toHaveAttribute('data-pregunta-actual', 'clase');
     expect(await page.evaluate(cortados)).toEqual([]);
@@ -380,7 +381,7 @@ for (const tema of ['dark', 'light']) {
       await page.addInitScript((t) => { localStorage.setItem('fk_theme', t); }, tema);
       await page.goto('/#metas');
       await page.waitForSelector('#sec-metas.active', { timeout: 10_000 });
-      await page.locator('[data-action="nueva-meta"]:visible').first().click();
+      await hacer(page, 'nueva-meta');
       const form = page.locator('#form-meta');
       const malos = [];
       const revisar = async (pantalla) => {
@@ -470,7 +471,7 @@ for (const tema of ['dark', 'light']) {
       await page.addInitScript((t) => { localStorage.setItem('fk_theme', t); }, tema);
       await page.goto('/#apartados');
       await page.waitForSelector('#sec-apartados.active', { timeout: 10_000 });
-      await page.click('.nav-item--registrar');
+      await hacer(page, 'nuevo-apartado');
       const form = page.locator('#form-apartado');
       const malos = [];
       const revisar = async (pantalla) => {
@@ -481,7 +482,7 @@ for (const tema of ['dark', 'light']) {
       await expect(form).toHaveAttribute('data-pregunta-actual', 'plantilla');
       await revisar('las plantillas');
       await form.locator('[data-reserva-mas]').click();
-      await revisar('las 14 más');
+      await revisar('las 16 más');
       await form.locator('.reserva-teja--otro').click();
       await expect(form).toHaveAttribute('data-pregunta-actual', 'nombre');
       await revisar('escribir otro');
@@ -573,7 +574,7 @@ for (const tema of ['dark', 'light']) {
       await page.addInitScript((t) => { localStorage.setItem('fk_theme', t); }, tema);
       await page.goto('/#inversion');
       await page.waitForSelector('#sec-inversion.active', { timeout: 10_000 });
-      await page.locator('.nav-item--registrar').click();
+      await hacer(page, 'inversion-nueva');
       const form = page.locator('#form-inversion');
       const malos = [];
       const revisar = async (pantalla) => {

@@ -12,10 +12,12 @@
  */
 
 import { S } from '../core/state.js';
+import { interesDelPago, loQueBaja } from './interes-deuda.js';
 import { costoGMF, retirosGMFDelMes } from './gmf.js';
 import { guardar, editar, genId } from './crud.js';
 import { ocurrenciasEnMes, situacionDelFijo, NOTA_PAGO_REPARTIDO } from './vencimientos.js';
 import { esFijoEnOtraMoneda, pesosDe, redondearEnMoneda } from './monedas.js';
+import { cotizacionEnFecha } from './cotizaciones.js';
 import { hoy } from './utils.js';
 
 /** true si el compromiso es una deuda (cualquiera de sus dos tipos). */
@@ -35,12 +37,20 @@ export function esCompromisoDeuda(compromiso) {
  * GAS.12b (ADR 187 D2): `periodos` dice cuántos vencimientos de un fijo cubre
  * el pago (el lote paga todos los pendientes de una vez); con uno no se guarda.
  *
+ * LEC.5b (ADR 232 D6): `adjuntoId`, el documento con que se registró el
+ * pago (un recibo escaneado); el archivo vive en `infra/adjuntos.js`.
+ *
  * @param {import('../core/state.js').Compromiso} compromiso
- * @param {{monto:number, fecha:string, cuentaId:string|null, nota?:string, operacionId?:string|null, periodos?:number}} datos
+ * ADR 283: el pago de una deuda dice cuánto fue interés del mes; `cargo`, la
+ * mora o los seguros. Ninguno baja la deuda (`loQueBaja`).
+ *
+ * @param {{monto:number, fecha:string, cuentaId:string|null, nota?:string, operacionId?:string|null, periodos?:number, adjuntoId?:string|null, cargo?:{tipo:string, monto:number}|null}} datos
+ * @returns {import('../core/state.js').Gasto} Lo guardado.
  */
-export function gastoDePagoCompromiso(compromiso, { monto, fecha, cuentaId, nota = '', operacionId = null, costoGMF: gmf = 0, periodos = 1, cambio = null }) {
+export function gastoDePagoCompromiso(compromiso, { monto, fecha, cuentaId, nota = '', operacionId = null, costoGMF: gmf = 0, periodos = 1, cambio = null, adjuntoId = null, cargo = null }) {
   const deuda = esCompromisoDeuda(compromiso);
-  guardar('gastos', {
+  const interes = deuda ? interesDelPago(compromiso, S.gastos, monto - (Number(cargo?.monto) || 0), fecha) : 0;
+  return guardar('gastos', {
     descripcion:  `${deuda ? 'Abono' : 'Pago'}: ${compromiso.descripcion}`,
     monto,
     categoria:    deuda ? 'Deudas' : 'Gastos fijos',
@@ -56,6 +66,9 @@ export function gastoDePagoCompromiso(compromiso, { monto, fecha, cuentaId, nota
     // su fecha y lo estimado; `monto` es lo que de verdad te cobraron. Nunca
     // se recalcula aunque la tasa del fijo cambie después.
     ...(cambio ?? {}),
+    ...(adjuntoId ? { adjuntoId } : {}),
+    ...(interes > 0 ? { interes } : {}),
+    ...(cargo?.monto > 0 ? { cargo } : {}),
   });
 }
 
@@ -71,20 +84,28 @@ export const NOTA_PAGADO_POR_FUERA = 'Pagado por fuera de Finko';
  *
  * @param {import('../core/state.js').Compromiso} compromiso Un gasto fijo.
  * @param {string} fechaISO 'YYYY-MM-DD' del vencimiento que cubre.
+ * @param {{ monto?: number, adjuntoId?: string|null, periodos?: number }} [opciones] Lo que se pagó, si no
+ *   es el valor de siempre, su factura y cuántos vencimientos cubre (ADR 277).
  * @returns {string} El id del gasto, para deshacerlo.
  */
-export function anotarPagadoPorFuera(compromiso, fechaISO) {
-  // MON.1: en otra moneda, con la última tasa del fijo (no se preguntó otra).
-  const cambio = cambioDelPago(compromiso, { pesos: Number(compromiso.monto) || 0, total: Number(compromiso.monto) || 0, periodo: fechaISO });
+export function anotarPagadoPorFuera(compromiso, fechaISO, { monto, adjuntoId = null, periodos = 1 } = {}) {
+  // MON.1: en otra moneda, con la tasa de ese día si el historial la tiene
+  // (INT.2, sin red); si no, con la última del fijo (no se preguntó otra).
+  const delDia = esFijoEnOtraMoneda(compromiso) ? cotizacionEnFecha(compromiso.moneda, fechaISO) : null;
+  // ADR 280 D4: si se sabe cuánto cobraron, vale eso.
+  const pesos = delDia && !(monto > 0) ? pesosDe(compromiso.montoOriginal, delDia.tasa) : Number(monto ?? compromiso.monto) || 0;
+  const cambio = cambioDelPago(compromiso, { pesos, total: pesos, periodo: fechaISO, cotizacion: delDia });
   return guardar('gastos', {
     descripcion:    `Pago: ${compromiso.descripcion}`,
-    monto:          Number(compromiso.monto) || 0,
+    monto:          pesos,
     categoria:      'Gastos fijos',
     fecha:          fechaISO,
     cuentaId:       null,
     nota:           NOTA_PAGADO_POR_FUERA,
     compromisoId:   compromiso.id,
     sinEfectoSaldo: true,
+    ...(periodos > 1 ? { periodos } : {}),
+    ...(adjuntoId ? { adjuntoId } : {}),
     ...(cambio ?? {}),
   }).id;
 }
@@ -112,8 +133,9 @@ export function gmfDeRetiro(cuentaId, monto, fecha, { excluirId = null, disponib
 }
 
 /**
- * Baja el saldoTotal de una deuda por el total abonado (topado en 0). Se
- * llama una sola vez con el monto TOTAL del abono, aunque este se haya
+ * Baja el saldoTotal de una deuda por el total abonado (topado en 0), sin lo
+ * que fue interés o mora (`loQueBaja`, ADR 283). Se llama una sola vez con el
+ * TOTAL que baja la deuda, aunque este se haya
  * repartido en varios gastos vinculados (varias cuentas): el saldo de la
  * deuda no se descuenta por split.
  *
@@ -216,13 +238,16 @@ export function cambioDelPago(comp, { pesos, total, periodos = 1, periodo = null
  *   partes: Array<{cuentaId:string, monto:number}>,
  *   periodos?: number,
  *   cotizacion?: { tasa: number, fecha?: string, fuente?: string, indirecta?: boolean },
+ *   adjuntoId?: string|null,
+ *   cargo?: { tipo: string, monto: number }|null,
  * }>} pagos MON.1: `cotizacion`, la tasa con que se pagó un fijo en otra moneda.
+ *   LEC.5b: `adjuntoId`, el documento del pago, en cada gasto que deja.
  */
 export function aplicarPagosCompromisos(pagos) {
   /** @type {Map<string, number>} Total a descontar por cuenta. */
   const porCuenta = new Map();
 
-  for (const { comp, fecha, partes, periodos = 1, cotizacion = null } of pagos) {
+  for (const { comp, fecha, partes, periodos = 1, cotizacion = null, adjuntoId = null, cargo = null } of pagos) {
     const repartido = partes.length > 1;
     const operacionId = repartido ? genId() : null;
     let totalCompromiso = 0;
@@ -254,7 +279,7 @@ export function aplicarPagosCompromisos(pagos) {
       const yaSale = porCuenta.get(p.cuentaId) ?? 0;
       const cuenta = (S.cuentas ?? []).find(c => c.id === p.cuentaId);
       const gmf = p.cuentaId ? gmfDeRetiro(p.cuentaId, p.monto, fecha, { disponible: (Number(cuenta?.saldo) || 0) - yaSale }) : 0;
-      gastoDePagoCompromiso(comp, {
+      const g = gastoDePagoCompromiso(comp, {
         monto:    p.monto,
         fecha,
         cuentaId: p.cuentaId,
@@ -263,8 +288,10 @@ export function aplicarPagosCompromisos(pagos) {
         costoGMF: gmf,
         periodos,
         cambio,
+        adjuntoId,
+        cargo,
       });
-      totalCompromiso += p.monto;
+      totalCompromiso += loQueBaja(g);
       if (p.cuentaId) {
         porCuenta.set(p.cuentaId, yaSale + p.monto + gmf);
       }

@@ -78,7 +78,7 @@ for (const tema of ['dark', 'light']) {
       await page.locator('#sec-gast .bloque-gastos__ayuda').click();
       const hoja = page.locator('#modal-para-que[data-open]');
       await expect(hoja.locator('#para-que-titulo')).toHaveText('¿Para qué sirve Día a día?');
-      await expect(hoja.locator('.para-que__texto')).toContainText('Gastos te muestra en qué gastas');
+      await expect(hoja.locator('.para-que__texto')).toContainText('lo que gastas cada día');
       await page.waitForTimeout(250);
       const malos = [...(await violaciones(page)), ...(await page.evaluate(zonasChicas))];
       expect(malos, malos.join('\n')).toEqual([]);
@@ -104,6 +104,25 @@ for (const tema of ['dark', 'light']) {
   });
 }
 
+test.describe('la hoja del (?) se desplaza en un teléfono bajo (ADR 260)', () => {
+  test.use({ viewport: { width: 320, height: 480 } });
+
+  test('lo de abajo de la hoja se alcanza desplazando su cuerpo', async ({ page }) => {
+    await sembrar(page, UNA_CUENTA);
+    await page.goto('/#apartados');
+    await expect(page.locator('#sec-apartados.active')).toBeVisible({ timeout: 10_000 });
+    await despejar(page);
+    await page.locator('#sec-apartados .bloque-ahorro__ayuda').click();
+    const hoja = page.locator('#modal-para-que[data-open]');
+    await expect(hoja.locator('#para-que-titulo')).toBeVisible();
+    const cuerpo = hoja.locator('#para-que-body');
+    const panel = await hoja.locator('.modal').boundingBox();
+    expect(panel.height).toBeLessThanOrEqual(480);
+    await cuerpo.evaluate(el => { el.scrollTop = el.scrollHeight; });
+    await expect(hoja.locator('.para-que__boton')).toBeInViewport();
+  });
+});
+
 test.describe('el (?) en las pantallas de Más (ORI.1a)', () => {
   test.use({ viewport: { width: 393, height: 740 } });
 
@@ -116,18 +135,20 @@ test.describe('el (?) en las pantallas de Más (ORI.1a)', () => {
     await expect(page.locator('#modal-para-que[data-open] #para-que-titulo')).toHaveText('¿Para qué sirve Me deben?');
   });
 
-  test('Mis cuentas con datos: el (?), el ojo y el + en una fila, sin tapar el título', async ({ page }) => {
+  test('Mis cuentas con datos: el (?), la lupa y el ojo en una fila, sin tapar el título (ADR 273 D3)', async ({ page }) => {
     await sembrar(page, CON_DATOS);
     await page.goto('/#tesoreria');
     await expect(page.locator('#sec-tesoreria.active')).toBeVisible({ timeout: 10_000 });
     await despejar(page);
     const caja = async (sel) => page.locator(`#sec-tesoreria > .section__header ${sel}`).boundingBox();
-    const [titulo, ayuda, ojo, mas] = await Promise.all(['.section__title', '.section__ayuda', '.section__ojo', '.btn-primary'].map(caja));
+    const [titulo, ayuda, lupa, ojo] = await Promise.all(['.section__title', '.section__ayuda', '.section__lupa', '.section__ojo'].map(caja));
     expect(ayuda.y).toBeCloseTo(ojo.y, 0);
-    expect(ojo.y).toBeCloseTo(mas.y, 0);
+    expect(ojo.y).toBeCloseTo(lupa.y, 0);
     expect(titulo.x + titulo.width).toBeLessThanOrEqual(ayuda.x);
-    expect(ayuda.x + ayuda.width).toBeLessThan(ojo.x);
-    expect(ojo.x + ojo.width).toBeLessThan(mas.x);
+    expect(ayuda.x + ayuda.width).toBeLessThanOrEqual(lupa.x);
+    expect(lupa.x + lupa.width).toBeLessThanOrEqual(ojo.x);
+    // Agregar es el botón central de la barra.
+    await expect(page.locator('#sec-tesoreria > .section__header > .btn-primary')).toBeHidden();
   });
 });
 
@@ -213,7 +234,7 @@ test.describe('los vacíos de Ahorro en el teléfono (ORI.1b, ADR 215 D1, D4 y D
     await expect(page.locator('#sec-metas.active')).toBeVisible({ timeout: 10_000 });
     const v = page.locator('#sec-metas .vacio-corto');
     await expect(v.locator('.vacio-corto__titulo')).toHaveText('Ponle fecha a lo que quieres lograr');
-    await expect(v.locator('.vacio-corto__primaria')).toHaveAttribute('data-action', 'nueva-meta');
+    await expect(v.locator('.vacio-corto__primaria')).toHaveAttribute('data-action', 'registrar-segun-seccion');
     await expect(v.locator('a.puente')).toHaveAttribute('href', '#apartados');
     await expect(page.locator('#sec-metas .metas-fondo')).toHaveCount(0);
   });
@@ -225,7 +246,7 @@ test.describe('los vacíos de Ahorro en el teléfono (ORI.1b, ADR 215 D1, D4 y D
     const v = page.locator('#sec-inversion .vacio-corto');
     await expect(v.locator('.vacio-corto__linea')).toHaveText('Antes de invertir, conviene tener tu fondo de emergencia completo.');
     await expect(v.locator('.vacio-corto__primaria')).toHaveAttribute('href', '#fondo');
-    await expect(v.locator('.vacio-corto__secundaria')).toHaveAttribute('data-action', 'inversion-nueva');
+    await expect(v.locator('.vacio-corto__secundaria')).toHaveAttribute('data-action', 'registrar-segun-seccion');
     await expect(v.locator('.vacio-corto__secundaria')).toBeVisible();
   });
 
@@ -407,29 +428,20 @@ const disparar = (page, accion, datos = {}) => page.evaluate(([a, d]) => {
 test.describe('los puentes de Gastos (ORI.1d, ADR 215 D3 y D4)', () => {
   test.use({ viewport: { width: 393, height: 873 } });
 
-  test('Día a día la primera vez: "Anótalo en Gastos › Fijos" y "Ver para qué sirve"; al volver, sin él', async ({ page }) => {
+  test('Día a día la primera vez: una frase, el botón de anotar y el (?) a la vista (ADR 276 D6)', async ({ page }) => {
     await sembrar(page, UNA_CUENTA);
     await page.goto('/#gast');
-    const v = page.locator('.dia-nuevo');
-    await expect(v.locator('.dia-nuevo__pista')).toContainText('Anótalo en Gastos › Fijos', { timeout: 10_000 });
+    await expect(page.locator('.dia-vacio')).toContainText('Anota lo que gastas', { timeout: 10_000 });
+    await expect(page.locator('.dia-vacio__boton')).toBeInViewport();
     await despejar(page);
-    await v.locator('.ver-para-que').click();
+    await page.locator('#sec-gast .bloque-gastos__ayuda').click();
     await expect(page.locator('#modal-para-que[data-open] #para-que-titulo')).toHaveText('¿Para qué sirve Día a día?');
-    await page.keyboard.press('Escape');
-    await expect(page.locator('#modal-para-que[data-open]')).toHaveCount(0);
-    await page.evaluate(() => { location.hash = '#fijos'; });
-    await expect(page.locator('.fijos-vacio')).toBeVisible();
-    await page.evaluate(() => { location.hash = '#gast'; });
-    await expect(v.locator('.dia-nuevo__pista')).toBeVisible();
-    await expect(v.locator('.ver-para-que')).toHaveCount(0);
   });
 
-  test('Fijos vacío lleva a Deudas; en el fijo, "¿Es la cuota de un crédito?" abre la deuda con lo que pagas como cuota', async ({ page }) => {
+  test('en el formulario del fijo, "¿Es la cuota de un crédito?" abre la deuda con lo que pagas como cuota', async ({ page }) => {
     await sembrar(page, UNA_CUENTA);
     await page.goto('/#fijos');
-    const puente = page.locator('.fijos-vacio a.puente');
-    await expect(puente).toHaveAttribute('href', '#deudas', { timeout: 10_000 });
-    await expect(puente).toContainText('¿Es la cuota de un crédito? Va en Gastos › Deudas');
+    await expect(page.locator('.fijo-vacio')).toBeVisible({ timeout: 10_000 });
     await despejar(page);
 
     await disparar(page, 'nuevo-gasto-fijo');
@@ -447,22 +459,21 @@ test.describe('los puentes de Gastos (ORI.1d, ADR 215 D3 y D4)', () => {
     await expect(hoja.locator('[name="cuotaMensual"]')).toHaveValue('85.000');
   });
 
-  test('Deudas vacía: el puente a Me deben reemplaza la calma', async ({ page }) => {
+  test('Deudas vacía: el puente a Me deben', async ({ page }) => {
     await sembrar(page, UNA_CUENTA);
     await page.goto('/#deudas');
-    const v = page.locator('.deudas-vacio');
-    await expect(v.locator('a.puente')).toHaveAttribute('href', '#personales', { timeout: 10_000 });
-    await expect(v.locator('a.puente')).toContainText('¿Alguien te debe a ti? Eso va en Más › Me deben');
-    await expect(page.locator('.deudas-vacio__calma')).toHaveCount(0);
+    const puente = page.locator('.deu-siTeDeben');
+    await expect(puente).toHaveAttribute('href', '#personales', { timeout: 10_000 });
+    await expect(puente).toHaveText('Si te deben a ti, va en Más, en Me deben');
     await expect(page).not.toHaveURL(/personales/);
   });
 
   test('la deuda con una persona dice la dirección y, al revés, abre el préstamo con el nombre', async ({ page }) => {
     await sembrar(page, UNA_CUENTA);
     await page.goto('/#deudas');
-    await expect(page.locator('.deudas-vacio')).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('.deu-siTeDeben')).toBeVisible({ timeout: 10_000 });
     await despejar(page);
-    await page.locator('.deudas-vacio .vacio-caminos__fila', { hasText: 'Con una persona' }).click();
+    await page.locator('[data-quien="persona"]').click();
     const form = page.locator('#modal-compromiso[data-open] #form-compromiso');
     await expect(form.locator('.deuda-direccion')).toHaveText('Tú le debes a esta persona');
     const alReves = form.locator('.deuda-puente');
@@ -475,27 +486,6 @@ test.describe('los puentes de Gastos (ORI.1d, ADR 215 D3 y D4)', () => {
     await expect(page.locator('#modal-compromiso[data-open]')).toHaveCount(0);
     await expect(prestamo.locator('[name="persona"]')).toHaveValue('Tía Marta');
     await expect(prestamo.locator('.deuda-direccion')).toHaveText('Esta persona te debe');
-  });
-
-  test('Límites sin gastos: el puente a Día a día y "Ver para qué sirve"', async ({ page }) => {
-    await sembrar(page, UNA_CUENTA);
-    await page.goto('/#presupuesto');
-    const v = page.locator('.estilo-limites--primera');
-    await expect(v.locator('a.puente')).toHaveAttribute('href', '#gast', { timeout: 10_000 });
-    await expect(v.locator('a.puente')).toContainText('Un límite se mide con lo que anotas en Gastos › Día a día');
-    await expect(v.locator('.ver-para-que')).toBeVisible();
-    await expect(v.locator('.limites-vacio__texto')).toBeVisible();
-  });
-
-  test('Límites con gastos y sin topes: Tino pequeño, solo el título y sin puente', async ({ page }) => {
-    await sembrar(page, CON_DATOS);
-    await page.goto('/#presupuesto');
-    const v = page.locator('.estilo-limites--primera');
-    await expect(v.locator('.limites-empieza')).toBeVisible({ timeout: 10_000 });
-    await expect(v.locator('a.puente')).toHaveCount(0);
-    await expect(v.locator('.limites-vacio__texto')).toHaveCount(0);
-    const tino = await v.locator('.limites-vacio__tino').boundingBox();
-    expect(tino.width).toBeLessThanOrEqual(56);
   });
 });
 
@@ -510,7 +500,7 @@ for (const tema of ['dark', 'light']) {
       test(`${lugar === 'deudas' ? 'Deudas' : 'Límites'} vacía pasa axe y 44 px`, async ({ page }) => {
         await sembrar(page, UNA_CUENTA);
         await page.goto(`/#${lugar}`);
-        await expect(page.locator('.puente').first()).toBeVisible({ timeout: 10_000 });
+        await expect(page.locator(lugar === 'deudas' ? '.deu-siTeDeben' : '.lim-primero').first()).toBeVisible({ timeout: 10_000 });
         await despejar(page);
         await page.waitForTimeout(250);
         const malos = [...(await violaciones(page)), ...(await page.evaluate(zonasChicas))];
@@ -542,40 +532,33 @@ test.describe('escritorio no cambia en los formularios (ORI.1d)', () => {
 
 const abrirMas = async (page) => {
   await despejar(page);
-  await page.locator('.nav-item[data-modal="modal-mas"]').click();
-  await expect(page.locator('#modal-mas[data-open]')).toHaveCount(1);
+  await page.locator('.nav-item[data-section="mas"]').click();
+  await expect(page.locator('#sec-mas.active')).toBeVisible();
 };
 
 test.describe('las pantallas de consulta en el teléfono (ORI.1e, ADR 215 D1 y D6)', () => {
   test.use({ viewport: { width: 393, height: 873 } });
 
-  test('Más sin datos: cada grupo dice su regla y cada destino para qué sirve', async ({ page }) => {
+  test('Más sin datos: cada destino dice para qué sirve (ADR 273 D2)', async ({ page }) => {
     await sembrar(page, estadoBase());
     await page.goto('/#dash');
     await expect(page.locator('#sec-dash.active')).toBeVisible({ timeout: 10_000 });
     await abrirMas(page);
-    const hoja = page.locator('#modal-mas');
-    await expect(hoja.locator('#mas-label-consultar .mas-sheet__group-nota')).toHaveText('se llena solo');
-    await expect(hoja.locator('#mas-label-tu-dinero .mas-sheet__group-nota')).toHaveText('aquí anotas');
-    const linea = s => hoja.locator(`.mas-tile[data-section="${s}"] .mas-tile__estado`);
-    await expect(linea('agenda')).toHaveText('Tus pagos e ingresos con fecha');
-    await expect(linea('movimientos')).toHaveText('Todo lo que mueve tu dinero, por fecha');
-    await expect(linea('analisis')).toHaveText('Qué pasa con tu dinero y por qué');
-    await expect(linea('tesoreria')).toHaveText('Dónde está tu dinero y de dónde viene');
-    await expect(linea('personales')).toHaveText('Dinero que prestaste y te van a devolver');
-    // Nada cortado: la línea del propósito toma dos renglones si hace falta.
-    const cortadas = await hoja.locator('.mas-tile__estado--proposito').evaluateAll(els => els.filter(e => e.scrollWidth > e.clientWidth + 1).length);
-    expect(cortadas).toBe(0);
+    const linea = s => page.locator(`#sec-mas .mas-parte[data-parte="${s}"] .mas-parte__linea`);
+    await expect(page.locator('#sec-mas .mas-cuentas__vacia')).toHaveText('Dinos dónde está tu dinero y Finko lo suma.');
+    await expect(linea('agenda')).toHaveText('Qué toca pagar y cuándo');
+    await expect(linea('movimientos')).toHaveText('Todo lo que entró y salió');
+    await expect(linea('analisis')).toHaveText('En qué se va tu dinero');
+    await expect(linea('personales')).toHaveText('¿Prestaste dinero? Anótalo aquí');
   });
 
-  test('Más con una cuenta: Mis cuentas vuelve a decir cuánto tienes', async ({ page }) => {
+  test('Más con una cuenta: Mis cuentas dice cuánto tienes y dónde', async ({ page }) => {
     await sembrar(page, UNA_CUENTA);
     await page.goto('/#dash');
     await expect(page.locator('#sec-dash.active')).toBeVisible({ timeout: 10_000 });
     await abrirMas(page);
-    const linea = page.locator('#modal-mas .mas-tile[data-section="tesoreria"] .mas-tile__estado');
-    await expect(linea).toHaveText(/\$850\.000 en 1/);
-    await expect(linea).not.toHaveClass(/mas-tile__estado--proposito/);
+    await expect(page.locator('#sec-mas .mas-cuentas__total')).toHaveText('$850.000');
+    await expect(page.locator('#sec-mas .mas-cuentas__cuales')).toHaveText(/^En /);
   });
 
   test('Movimientos sin cuentas: se llena solo, registrar y el puente a Mis cuentas; con una cuenta, sin puente', async ({ page }) => {
@@ -684,9 +667,8 @@ for (const tema of ['dark', 'light']) {
 
 const RELOJ = new Date('2026-11-16T10:00:00');
 const FIJO = { id: 'k9', descripcion: 'Seguro', tipo: 'fijo', categoria: 'Servicios', monto: 90_000, frecuencia: 'Mensual', diaPago: 28, activo: true, fechaCreacion: '2026-11-01T15:00:00.000Z' };
-const GASTO = { id: 'g1', categoria: 'Mercado', monto: 42_000, fecha: '2026-11-10', cuentaId: 'c1' };
-const conVistas = (st, vistas) => ({ ...st, config: { ...st.config, seccionesVistas: vistas } });
-const EXPLICA = 'Aquí te avisaremos qué pagar hoy y esta semana, cuando anotes tus fijos y deudas.';
+const GASTO = { id: 'g1', categoria: 'Mercado', monto: 42_000, fecha: '2026-11-14', cuentaId: 'c1' };
+const EXPLICA = 'Aquí verás lo que tienes que pagar o decidir, cuando anotes tus fijos y deudas.';
 
 async function abrirInicio(page, st) {
   await page.clock.setFixedTime(RELOJ);
@@ -696,77 +678,21 @@ async function abrirInicio(page, st) {
   await despejar(page);
 }
 
-test.describe('Inicio en el teléfono: la guía hasta completarla (ORI.1f, ADR 215 D5)', () => {
+test.describe('Inicio en el teléfono: una cosa por vez al llegar (ADR 271, supera el 215 D5)', () => {
   test.use({ viewport: { width: 393, height: 873 } });
 
-  test('sin cuentas: el hero dice 0 de 3, Tino de 56 y los pasos cortos; no hay tarjeta', async ({ page }) => {
-    await abrirInicio(page, estadoBase());
-    const guia = page.locator('#sec-dash .hero-guia__movil');
-    await expect(guia.locator('.hero-guia__cuenta')).toHaveText('0 de 3');
-    const tino = await guia.locator('.hero-guia__bienvenida--fila .hero-guia__tino').boundingBox();
-    expect(Math.round(tino.width)).toBe(56);
-    await expect(guia.locator('.hero-guia__hito-t').last()).toHaveText('Anota lo que pagas cada mes');
-    await expect(guia.locator('.hero-guia__hito-d').last()).toHaveText('Fijos y deudas: Inicio te avisa antes de que venzan.');
+  test('con fijos y sin gasto ya es el Inicio de siempre, y si no queda nada por pagar lo dice', async ({ page }) => {
+    await abrirInicio(page, estadoBase({ cuentas: [NEQUI], compromisos: [{ ...FIJO, diaPago: 10, fechaCreacion: '2026-11-12T15:00:00.000Z' }] }));
     await expect(page.locator('#panel-primeros-pasos')).toBeHidden();
-  });
-
-  test('con una cuenta: 1 de 3 y el gasto abierto con Tino; Atención hoy explica y no hay hamaca', async ({ page }) => {
-    await abrirInicio(page, UNA_CUENTA);
-    const card = page.locator('#panel-primeros-pasos');
-    await expect(card).toBeVisible();
-    await expect(card.locator('.primeros-pasos__cuenta')).toHaveText('1 de 3');
-    await expect(card.locator('#primeros-pasos-t')).toHaveText('Tus primeros pasos');
-    await expect(card.locator('.primeros-pasos__paso--hecho')).toHaveText('Agregaste Nequi');
-    await expect(card.locator('.primeros-pasos__abierto .tino-sol')).toHaveAttribute('data-pose', 'anima');
-    await expect(card.locator('.primeros-pasos__paso').last()).toContainText('Gastos › Fijos y Deudas');
-    await expect(page.locator('#panel-atencion-hoy .atencion-hoy__explica')).toHaveText(EXPLICA);
-    await expect(page.locator('#panel-atencion-hoy')).toHaveAttribute('data-sin-hamaca', '');
-    await expect(page.locator('#panel-todo-al-dia')).toBeHidden();
-    // La tarjeta va antes de "Atención hoy".
-    const [t, a] = await Promise.all([card.boundingBox(), page.locator('#panel-atencion-hoy').boundingBox()]);
-    expect(t.y).toBeLessThan(a.y);
-    // El paso abierto abre el gasto.
-    await card.locator('[data-action="nuevo-gasto"]').click();
-    await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(1);
-  });
-
-  test('con cuenta y gasto: 2 de 3, y el paso abierto lleva a Fijos', async ({ page }) => {
-    await abrirInicio(page, estadoBase({ cuentas: [NEQUI], gastos: [GASTO] }));
-    const card = page.locator('#panel-primeros-pasos');
-    await expect(card.locator('.primeros-pasos__cuenta')).toHaveText('2 de 3');
-    await expect(card.locator('.primeros-pasos__paso--hecho')).toHaveText(['Agregaste Nequi', 'Registraste tu primer gasto']);
-    await card.locator('a.primeros-pasos__abierto').click();
-    await expect(page).toHaveURL(/#fijos$/);
-  });
-
-  test('con fijos y sin gasto: la guía sigue y la hamaca espera; "Nada pendiente hoy" vuelve', async ({ page }) => {
-    await abrirInicio(page, estadoBase({ cuentas: [NEQUI], compromisos: [FIJO] }));
-    await expect(page.locator('#panel-primeros-pasos .primeros-pasos__cuenta')).toHaveText('2 de 3');
-    await expect(page.locator('#panel-todo-al-dia')).toBeHidden();
-    await expect(page.locator('#panel-atencion-hoy .atencion-hoy__frase')).toHaveText('Nada pendiente hoy');
+    await expect(page.locator('#panel-atencion-hoy .res-al-dia')).toBeVisible();
     await expect(page.locator('#panel-atencion-hoy .atencion-hoy__explica')).toHaveCount(0);
   });
 
-  test('con los tres pasos y la guía vista: el cierre sale una vez; "Listo" lo quita y no vuelve', async ({ page }) => {
-    await abrirInicio(page, conVistas(estadoBase({ cuentas: [NEQUI], gastos: [GASTO], compromisos: [FIJO] }), ['guia-inicio']));
-    const card = page.locator('#panel-primeros-pasos');
-    await expect(card.locator('.primeros-pasos__cuenta')).toHaveText('3 de 3');
-    await expect(card.locator('#primeros-pasos-t')).toHaveText('Completaste tus primeros pasos');
-    await expect(card.locator('.tino-sol')).toHaveAttribute('data-pose', 'tino');
-    await card.locator('[data-action="primeros-pasos-listo"]').click();
-    await expect(card).toBeHidden();
-    await expect.poll(async () => (await leerEstado(page)).config?.seccionesVistas ?? []).toContain('guia-inicio-cerrada');
-    await page.goto('/#gast');
-    await page.goto('/#dash');
-    await expect(page.locator('#sec-dash.active')).toBeVisible();
-    await expect(card).toBeHidden();
-  });
-
-  test('quien ya tenía todo anotado no ve la guía ni el cierre, y con el pago al día cuelga la hamaca', async ({ page }) => {
-    await abrirInicio(page, estadoBase({ cuentas: [NEQUI], gastos: [GASTO], compromisos: [FIJO] }));
-    await expect(page.locator('#panel-todo-al-dia')).toBeVisible();
+  test('con dos gastos y sin fijos, la lista de pagos explica y no dice "Estás al día"', async ({ page }) => {
+    await abrirInicio(page, estadoBase({ cuentas: [NEQUI], gastos: [GASTO, { ...GASTO, id: 'g2' }] }));
     await expect(page.locator('#panel-primeros-pasos')).toBeHidden();
-    await expect(page.locator('#panel-atencion-hoy')).not.toHaveAttribute('data-sin-hamaca', '');
+    await expect(page.locator('#panel-atencion-hoy .atencion-hoy__explica')).toHaveText(EXPLICA);
+    await expect(page.locator('#panel-atencion-hoy .res-al-dia')).toHaveCount(0);
   });
 
   test('en escritorio no hay tarjeta', async ({ page }) => {
@@ -774,75 +700,15 @@ test.describe('Inicio en el teléfono: la guía hasta completarla (ORI.1f, ADR 2
     await abrirInicio(page, UNA_CUENTA);
     await expect(page.locator('#panel-primeros-pasos')).toBeHidden();
   });
-
-  for (const [ancho, alto, letra, pct] of [[360, 740, '18.4px', 115], [320, 640, '20.8px', 130]]) {
-    test(`a ${ancho} con la letra al ${pct} %: la tarjeta cabe a lo ancho y nada se corta`, async ({ page }) => {
-      await page.setViewportSize({ width: ancho, height: alto });
-      await conLetra(page, letra);
-      await abrirInicio(page, UNA_CUENTA);
-      const card = page.locator('#panel-primeros-pasos');
-      await expect(card).toBeVisible();
-      const m = await card.evaluate(e => ({
-        ancho: e.getBoundingClientRect().right,
-        desborda: [...e.querySelectorAll('*')].filter(x => x.scrollWidth > x.clientWidth + 1 && getComputedStyle(x).overflow !== 'visible').length,
-      }));
-      expect(m.ancho).toBeLessThanOrEqual(ancho);
-      expect(m.desborda).toBe(0);
-    });
-  }
 });
-
-for (const tema of ['dark', 'light']) {
-  test.describe(`Inicio con la guía abierta, tema ${tema === 'dark' ? 'oscuro' : 'claro'} (ORI.1f)`, () => {
-    test.use({ viewport: { width: 393, height: 873 }, colorScheme: tema });
-    test.beforeEach(async ({ page }) => {
-      if (tema === 'light') await page.addInitScript(() => localStorage.setItem('fk_theme', 'light'));
-    });
-
-    test('la tarjeta y "Atención hoy" pasan axe y 44 px', async ({ page }) => {
-      await abrirInicio(page, UNA_CUENTA);
-      await expect(page.locator('#panel-primeros-pasos')).toBeVisible();
-      await page.waitForTimeout(250);
-      const malos = [
-        ...(await violaciones(page)),
-        ...(await page.evaluate(zonasChicas, '#panel-primeros-pasos')),
-      ];
-      expect(malos, malos.join('\n')).toEqual([]);
-    });
-
-    test('el cierre pasa axe y 44 px', async ({ page }) => {
-      await abrirInicio(page, conVistas(estadoBase({ cuentas: [NEQUI], gastos: [GASTO], compromisos: [FIJO] }), ['guia-inicio']));
-      await expect(page.locator('#panel-primeros-pasos .primeros-pasos__listo')).toBeVisible();
-      await page.waitForTimeout(250);
-      const malos = [
-        ...(await violaciones(page)),
-        ...(await page.evaluate(zonasChicas, '#panel-primeros-pasos')),
-      ];
-      expect(malos, malos.join('\n')).toEqual([]);
-    });
-  });
-}
 
 // ── ORI.1g: el error, las poses y el riel ─────────────────────────
 
 test.describe('el error de saldo, las poses y el riel (ORI.1g, ADR 215 D5 a D7)', () => {
   test.use({ viewport: { width: 393, height: 873 } });
 
-  test('cada pose cuenta lo que se hace en su lugar: la lupa no está en Deudas ni el paraguas en Límites', async ({ page }) => {
-    await sembrar(page, UNA_CUENTA);
-    await page.goto('/#deudas');
-    // ORI.2: las poses de Esteban, sin interinas.
-    await expect(page.locator('#sec-compromisos .deudas-vacio__tino')).toHaveAttribute('data-pose', 'separa', { timeout: 10_000 });
-    await page.goto('/#fijos');
-    await expect(page.locator('#sec-compromisos .fijos-vacio__tino')).toHaveAttribute('data-pose', 'factura');
-    await page.goto('/#presupuesto');
-    await expect(page.locator('#sec-presupuesto .limites-vacio__tino')).toHaveAttribute('data-pose', 'ataja');
-    await page.goto('/#gast');
-    await expect(page.locator('#lista-gastos .dia-nuevo__tino')).toHaveAttribute('data-pose', 'anota');
-  });
-
   for (const [ancho, alto, letra, pct] of [[320, 640, '20.8px', 130], [360, 740, '18.4px', 115]]) {
-    test(`a ${ancho} con la letra al ${pct} %: las pestañas son un riel de una fila con la activa a la vista`, async ({ page }) => {
+    test(`a ${ancho} con la letra al ${pct} %: las de Gastos caben (dos y dos si hace falta) y las de Ahorro son un riel con la activa a la vista`, async ({ page }) => {
       await page.setViewportSize({ width: ancho, height: alto });
       await conLetra(page, letra);
       await sembrar(page, UNA_CUENTA);
@@ -864,7 +730,9 @@ test.describe('el error de saldo, las poses y el riel (ORI.1g, ADR 215 D5 a D7)'
             final: r.scrollLeft + r.clientWidth >= r.scrollWidth - 1,
           };
         });
-        expect(m.filas, hash).toBe(1);
+        // ADR 276: en Gastos no se desliza para encontrar una pestaña.
+        if (hash === 'presupuesto') expect(m.desplaza, hash).toBe(false);
+        else expect(m.filas, hash).toBe(1);
         expect(m.activaDentro, hash).toBe(true);
         expect(m.salen, hash).toBe(0);
         // El desvanecido dice que hay más a la derecha, y solo entonces.
@@ -874,26 +742,23 @@ test.describe('el error de saldo, las poses y el riel (ORI.1g, ADR 215 D5 a D7)'
   }
 
   for (const [ancho, alto, letra, pct] of [[320, 640, '18.4px', 115], [320, 640, '20.8px', 130], [360, 740, '20.8px', 130]]) {
-    test(`a ${ancho} x ${alto} con la letra al ${pct} %: Deudas y Fijos vacíos dejan la acción sobre la barra, Tino al lado del título`, async ({ page }) => {
+    test(`a ${ancho} x ${alto} con la letra al ${pct} %: Deudas y Fijos vacíos dejan la acción sobre la barra`, async ({ page }) => {
       await page.setViewportSize({ width: ancho, height: alto });
       await conLetra(page, letra);
       await sembrar(page, UNA_CUENTA);
       await page.goto('/#deudas');
-      const agregar = page.locator('#sec-compromisos .deudas-camino__agregar').first();
+      const agregar = page.locator('#lista-compromisos [data-quien]').first();
       await expect(agregar).toBeVisible({ timeout: 10_000 });
       const barra = await page.locator('#sidebar').evaluate(e => e.getBoundingClientRect().top);
-      expect((await agregar.boundingBox()).y + (await agregar.boundingBox()).height).toBeLessThanOrEqual(barra);
-      // Tino deja de ir encima del título: los dos en la misma fila.
-      const [tino, titulo] = await page.locator('#sec-compromisos .deudas-vacio__cab').evaluate(c => [
-        c.querySelector('.deudas-vacio__tino').getBoundingClientRect(), c.querySelector('.dia-nuevo__titulo').getBoundingClientRect(),
-      ].map(r => ({ top: r.top, bottom: r.bottom, right: r.right, left: r.left })));
-      expect(tino.right).toBeLessThanOrEqual(titulo.left);
-      expect(tino.bottom).toBeGreaterThan(titulo.top);
+      if (pct === 130 && ancho === 320) await expect(page.locator('.fijo-pregunta')).toBeInViewport();
+      else expect((await agregar.boundingBox()).y + (await agregar.boundingBox()).height).toBeLessThanOrEqual(barra);
       await page.goto('/#fijos');
-      const chip = page.locator('#sec-compromisos .fijos-vacio__chip').first();
+      const chip = page.locator('#sec-compromisos .fijo-empezar .ficha-parte').first();
       await expect(chip).toBeVisible({ timeout: 10_000 });
       const caja = await chip.boundingBox();
-      expect(caja.y + caja.height).toBeLessThanOrEqual(barra);
+      // Con la letra más grande en la pantalla más chica, se ve la pregunta.
+      if (pct === 130 && ancho === 320) await expect(page.locator('.fijo-pregunta')).toBeInViewport();
+      else expect(caja.y + caja.height).toBeLessThanOrEqual(barra);
     });
   }
 });

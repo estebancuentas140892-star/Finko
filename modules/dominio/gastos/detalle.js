@@ -19,7 +19,7 @@ import { icon, tejaCategoria } from '../../infra/icons.js';
 import { SALDO_MASCARA_CUENTA } from '../../infra/render.js';
 import { iconoDeCategoriaGasto, tonoDeCategoria } from '../../core/constants.js';
 import { calcularProgreso, presupuestosActivos } from '../presupuesto/logic.js';
-import { iconoPorOrigen, deltasPorEdicionDeGasto } from './logic.js';
+import { iconoPorOrigen, deltasPorEdicionDeGasto, horaDicha } from './logic.js';
 import { mismaOperacion } from '../../infra/deshacer.js';
 import { caracterDeGasto, aprendidosDe } from '../../infra/hormiga.js';
 import { naturalezaDeGasto, NATURALEZA_GASTO } from '../../infra/naturaleza.js';
@@ -85,10 +85,31 @@ export function htmlCaracterGasto(gasto) {
 }
 
 /**
+ * LEC.5b ([ADR 232](../../../docs/DECISIONS/232-guardar-documentos-en-el-telefono.md)
+ * D6): el gasto que se registró desde un recibo escaneado lo abre. Pasa por
+ * `registrar-abrir` a la hoja del escáner, sin importar `documentos/`.
+ *
+ * @param {import('../../core/state.js').Gasto} gasto
+ * @returns {string} '' si el gasto no tiene documento.
+ */
+export function htmlDocumentoDelGasto(gasto) {
+  if (!gasto?.adjuntoId) return '';
+  return `
+    <button type="button" class="detalle-gasto__ver detalle-gasto__documento" data-action="registrar-abrir"
+            data-target-action="escanear-ver-documento" data-id="${_esc(gasto.adjuntoId)}">
+      <span class="detalle-gasto__ver-textos">
+        <span class="detalle-gasto__ver-titulo">Ver el documento</span>
+        <span class="detalle-gasto__ver-sub">El recibo con que lo registraste</span>
+      </span>
+      ${icon('chevron-right')}
+    </button>`;
+}
+
+/**
  * Lo que la ficha editable del teléfono conserva de la hoja (FORM.2d, ADR
  * 142 D6): cómo va el límite de su categoría ese mes. GAS.15f (ADR 194 D1):
  * lo de hormiga va en el papel y la salida a Movimientos al pie
- * (`htmlSalidaFichaGasto`).
+ * (`htmlSalidaFichaGasto`). LEC.5b: el documento del recibo, si lo tiene.
  *
  * @param {import('../../core/state.js').Gasto} gasto
  * @returns {string}
@@ -108,7 +129,7 @@ export function htmlExtrasDetalleGasto(gasto) {
         return `<p class="detalle-gasto__limite">${cat} lleva <strong>${m(gastado)}</strong> de su límite de ${m(asignado)} en ${mes}.</p>`;
       })()
     : '';
-  return limite;
+  return limite + htmlDocumentoDelGasto(gasto);
 }
 
 /**
@@ -162,8 +183,14 @@ export function htmlDetalleGasto(gasto, { desdeMovimientos = false } = {}) {
   const datos = [
     cuenta && ['Salió de', cuenta],
     tarjeta && ['Con la tarjeta', tarjeta],
+    gasto.compra?.negocio && ['Negocio', gasto.compra.negocio],
     nota && ['Nota', nota],
     ['Categoría', catKey],
+    // ADR 258 D2: lo de la factura que la persona usa, solo si existe.
+    gasto.compra?.hora && ['Hora', horaDicha(gasto.compra.hora)],
+    gasto.compra?.pagaste > 0 && ['Pagaste con', `${m(gasto.compra.pagaste)}${gasto.compra.pagaste > gasto.monto ? `, te devolvieron ${m(gasto.compra.pagaste - gasto.monto)}` : ''}`],
+    gasto.compra?.factura && ['Factura', `N.º ${gasto.compra.factura}`],
+    gasto.compra?.nit && ['NIT', gasto.compra.nit],
   ].filter(Boolean).map(([k, v]) => `
       <div class="detalle-gasto__dato"><dt>${k}</dt><dd>${_esc(v)}</dd></div>`).join('');
 
@@ -217,7 +244,7 @@ export function htmlDetalleGasto(gasto, { desdeMovimientos = false } = {}) {
       <p class="detalle-fila__cuando">${_esc(cuandoGasto(gasto.fecha))}</p>
     </div>
     <dl class="detalle-gasto__datos">${datos}
-    </dl>${limite}${htmlCaracterGasto(gasto)}
+    </dl>${limite}${htmlCaracterGasto(gasto)}${htmlDocumentoDelGasto(gasto)}
     <div class="detalle-fila__acciones detalle-gasto__acciones">${boton('repetir-gasto', 'Repetir este gasto', 'i-recurring')}${boton('editar-gasto', 'Editar', 'i-edit')}
     </div>
     <button type="button" class="detalle-gasto__ver" data-action="gasto-ver-categoria"

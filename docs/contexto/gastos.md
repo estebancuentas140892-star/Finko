@@ -1,10 +1,12 @@
 # Ficha de contexto: Gastos
 
-> Revisado: 2026-11-28 (GAS.19r, GAS.19 revertida).
+> Revisado: 2026-12-18 (ETP.1).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md).
 
 > El registro de un gasto (el formulario, la confirmación tras guardar y "Repetir") vive en [`gastos-registro.md`](gastos-registro.md), partida el 2026-11-19 (GAS.9a) por el techo de 40 KB.
+
+> Pausar, reactivar y el último pago de un gasto fijo (ETP.1) viven en [`gastos-fijos.md`](gastos-fijos.md), nueva el 2026-12-18 porque esta ficha ya pasaba el techo.
 
 ---
 
@@ -98,7 +100,7 @@
 
 - **Objetivo**          : el pedido "Correcciones de cálculos y vencimientos" ([ADR 187](../DECISIONS/187-cada-pestana-con-su-cifra-y-cada-vencimiento-con-su-pago.md)): el resumen de cada pestaña habla solo de ella y cada vencimiento de un fijo se paga por separado.
 - **Estado actual**     : completa. GAS.12a a 12d cerradas (D1 a D4).
-- **Verificado contra** : MON.1 (2026-12-16). Antes: GAS.12b a 12d (2026-11-20).
+- **Verificado contra** : INT.1 e INT.2 (2026-12-17, ADR 223). Antes: MON.1 (2026-12-16).
 
 **Dónde vive**
 
@@ -114,6 +116,7 @@
 | Quién la usa | `compromisos/logic/alertas.js`, `logic/abonos.js`, `agenda/logic.js` | `pendientesDeObligacion()`, `estadoPagoMes()`, `compromisosProximos()`, `pendientesDePagoDelMes()` | las deudas siguen con la regla del ADR 183 D3 |
 | El lote paga todos | `infra/estado-obligacion.js`, `compromisos/index.js`, `infra/pago-compromiso.js` | `pagosPendientesDelMes()` (`periodos`), `_confirmarLote()`, `aplicarPagosCompromisos()` | un gasto por pago con su `periodos`; con uno no se guarda |
 | "Ya lo había pagado" | `compromisos/views/detalle.js`, `compromisos/index.js`, `infra/pago-compromiso.js` | `[data-action="fijo-ya-pagado"]`, `anotarPagadoPorFuera()`, `NOTA_PAGADO_POR_FUERA` | uno por toque, sin cuenta y con `sinEfectoSaldo`; el aviso trae "Deshacer" |
+| Tasas y su historial | `infra/cotizaciones.js`, `infra/fuentes.js` | `cotizacionEnFecha()`, `pedirFuente()` | "Pagado por fuera" usa la tasa de ese día |
 | La fecha del primer pago | `compromisos/views/formularios.js`, `compromisos/index.js`, `logic/modelo.js`, `infra/vencimientos.js` | `#gfijo-inicio` en `#gfijo-cuando`, `#gfijo-resumen-inicio` (`data-resumen-sub`), `fechaInicioValida()`, `_creacionLocal()`, `ocurrenciasEnMes()` | elegirla toca su día en la rejilla y sigue; `data-vacio` del campo de fecha (`ui/captura-telefono.js`) |
 | Lo que dicen las vistas | `compromisos/views/lista.js`, `detalle.js`, `lote.js`, `agenda/telefono.js`, `agenda/view.js`, `infra/notificaciones.js` | `_textoVencido()`, `cuandoCompromiso()`, `_rotuloDelMonto()`, `_subFilaLote()`, `htmlCalendarioTelefono()`, `_pagadoEnElDia()` | la lista del Calendario recibe el mapa del lote |
 
@@ -126,10 +129,11 @@
 
 **Cambios realizados**:
 
-- 2026-12-16 USD.1 a MON.1 (ADR 222): fijos en cualquier moneda con la tasa del día; el pago guarda lo real y lo estimado.
-- 2026-11-20 GAS.12c y 12d (ADR 187 D3 y D4): "Ya lo había pagado" sin mover dinero y la fecha del primer pago. Cierra GAS.12.
-- 2026-11-20 GAS.12b (ADR 187 D2): cada pago de un fijo salda el vencimiento más antiguo; lo vencido dice cuántos pagos y su suma en Fijos, la hoja, el lote, el Calendario e Inicio; el lote los paga todos.
-- 2026-11-20 GAS.12a (ADR 187 D1): la hoja de meses de cada pestaña, Fijos en un mes con solo sus vencimientos, "Pagaste" con todos los pagos de fijos y Límites con lo de Día a día.
+- 2026-12-17 INT.1 e INT.2 (ADR 223): tasas por `infra/fuentes.js` y con historial.
+- 2026-12-16 USD.1 a MON.1 (ADR 222): fijos en cualquier moneda con la tasa del día.
+- 2026-11-20 GAS.12c y 12d (ADR 187): "Ya lo había pagado" y la fecha del primer pago.
+- 2026-11-20 GAS.12b (ADR 187 D2): cada pago de un fijo salda el vencimiento más antiguo y el lote los paga todos.
+- 2026-11-20 GAS.12a (ADR 187 D1): la hoja de meses de cada pestaña y Fijos en un mes con solo sus vencimientos.
 
 ---
 

@@ -1,0 +1,4 @@
+# Copias de terceros (vendor/): se sirven tal cual, con su huella en vendor/SHA256SUMS
+vendor/ocr/
+vendor/pdf/
+vendor/qr/

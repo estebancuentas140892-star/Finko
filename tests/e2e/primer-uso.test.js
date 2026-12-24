@@ -1,0 +1,148 @@
+/**
+ * primer-uso.test.js - la primera vez en Finko, en el teléfono (ADR 271).
+ *
+ * Cubre en el navegador, desde un teléfono vacío:
+ * - El camino entero: nombre, dónde está el dinero, Inicio con la cifra y el
+ *   primer gasto.
+ * - Lo que falta se dice al lado de su campo, y nada de lo escrito se pierde
+ *   al cerrar a mitad de camino.
+ * - "Lo hago después": Inicio ofrece los mismos lugares para tocar.
+ * - Las dos pantallas y la llegada pasan axe, miden 44 px y no se salen, con
+ *   letra grande, en claro y en oscuro.
+ */
+
+import { test, expect } from '@playwright/test';
+import { estadoBase, leerEstado, sembrar } from './helpers/estado.js';
+
+test.use({ viewport: { width: 393, height: 873 }, hasTouch: true });
+
+const onb = (page) => page.locator('#onboarding');
+
+/** La primera pantalla completa; termina en "¿Dónde tienes tu dinero?". */
+async function pasarNombre(page, nombre = 'Camila') {
+  await page.goto('/');
+  await page.locator('#onboarding-nombre').fill(nombre);
+  await onb(page).locator('.pu-casilla label').click();
+  await page.locator('#form-onboarding [type="submit"]').click();
+  await expect(page.locator('#lugares-titulo')).toBeVisible();
+}
+
+const lugar = (page, id) => page.locator(`#onboarding [data-action="lugar-abrir"][data-lugar="${id}"]`);
+
+test.describe('primer uso (ADR 271)', () => {
+  test('nombre, dónde está el dinero e Inicio con la cifra; luego el primer gasto', async ({ page }) => {
+    await pasarNombre(page);
+    await lugar(page, 'nequi').click();
+    await page.locator('#lugar-monto').fill('420000');
+    await expect(page.locator('#lugar-monto')).toHaveValue('420.000');
+    await lugar(page, 'efectivo').click();
+    await page.locator('#lugar-monto').fill('60000');
+    await expect(page.locator('#lugares-suma')).toHaveText('$480.000');
+    await page.locator('#form-lugares [type="submit"]').click();
+
+    await expect(page.locator('#onboarding[data-open]')).toHaveCount(0);
+    await expect(page.locator('#sec-dash')).toHaveAttribute('data-llegada', 'empezar');
+    await expect(page.locator('#sec-dash')).toContainText('$480.000');
+    await expect(page.locator('#hero-en-donde')).toContainText('En 2 lugares');
+    await expect(page.locator('#panel-atencion-hoy')).toBeHidden();
+
+    await expect.poll(async () => (await leerEstado(page)).cuentas.map(c => [c.nombre, c.saldo]))
+      .toEqual([['Nequi', 420_000], ['Efectivo', 60_000]]);
+    const { config } = await leerEstado(page);
+    expect(config.nivel).toBe('principiante');
+    expect(config.primerUso).toBeUndefined();
+
+    await page.locator('#panel-primeros-pasos [data-action="nuevo-gasto"]').click();
+    await expect(page.locator('.modal-overlay[data-open]').first()).toBeVisible();
+  });
+
+  test('con el primer gasto, Inicio lo muestra y se toca para corregirlo', async ({ page }) => {
+    await sembrar(page, estadoBase({
+      cuentas: [{ id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'Billetera digital', saldo: 180_000, activa: true }],
+      gastos: [{ id: 'g1', categoria: 'Restaurantes', nota: 'Almuerzo', monto: 20_000, fecha: '2026-11-14', cuentaId: 'c1' }],
+    }));
+    await page.goto('/#dash');
+    const fila = page.locator('#panel-primeros-pasos [data-action="editar-gasto"]');
+    await expect(fila).toContainText('Almuerzo');
+    await expect(fila).toContainText('desde Nequi');
+    await fila.click();
+    await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(1);
+  });
+
+  test('dice qué falta junto a cada campo; 0 también es una respuesta', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('#form-onboarding [type="submit"]').click();
+    await expect(page.locator('#onboarding-falta-nombre')).toHaveText('Escribe tu nombre para seguir.');
+    await expect(page.locator('#onboarding-falta-casilla')).toBeVisible();
+    await expect(page.locator('#onboarding-nombre')).toBeFocused();
+
+    await pasarNombre(page);
+    await lugar(page, 'daviplata').click();
+    await page.locator('#form-lugares [type="submit"]').click();
+    await expect(onb(page).locator('.pu-falta')).toContainText('Escribe cuánto tienes.');
+    await page.locator('#lugar-monto').fill('0');
+    await page.locator('#form-lugares [type="submit"]').click();
+    await expect(page.locator('#primeros-pasos-t')).toHaveText('Anota el dinero que te llegue');
+  });
+
+  test('quien cierra a mitad de camino vuelve a la segunda pantalla con lo escrito', async ({ page }) => {
+    await pasarNombre(page);
+    await lugar(page, 'nequi').click();
+    await page.locator('#lugar-monto').fill('150000');
+    await expect.poll(async () => (await leerEstado(page)).config.primerUso?.lugares?.[0]?.monto).toBe(150_000);
+    await page.reload();
+    await expect(page.locator('#lugares-titulo')).toBeVisible();
+    await expect(page.locator('#lugar-monto')).toHaveValue('150.000');
+  });
+
+  test('"Lo hago después": Inicio ofrece los lugares y el que se toca se abre', async ({ page }) => {
+    await pasarNombre(page);
+    await page.locator('#onboarding [data-action="onboarding-despues"]').click();
+    await expect(page.locator('#sec-dash')).toHaveAttribute('data-llegada', 'lugares');
+    await expect(page.locator('#hero-lugares-nombre')).toHaveText('Hola, Camila');
+    await page.locator('#hero-lugares [data-lugar="bancolombia"]').click();
+    await expect(page.locator('#onboarding[data-open] #lugar-monto')).toBeVisible();
+    await page.locator('#lugar-monto').fill('90000');
+    await page.locator('#form-lugares [type="submit"]').click();
+    await expect(page.locator('#sec-dash')).toHaveAttribute('data-llegada', 'empezar');
+    await expect(page.locator('#sec-dash')).toContainText('$90.000');
+  });
+});
+
+for (const tema of ['light', 'dark']) {
+  test.describe(`primer uso accesible, tema ${tema === 'dark' ? 'oscuro' : 'claro'}`, () => {
+    test.use({ viewport: { width: 320, height: 640 }, colorScheme: tema });
+
+    test('las dos pantallas y la llegada, a 320 con la letra al 130 %', async ({ page }) => {
+      await page.addInitScript((t) => {
+        localStorage.setItem('fk_theme', t);
+        document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '20.8px'; });
+      }, tema);
+      const revisar = async (raiz) => {
+        await page.waitForTimeout(250);
+        await page.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' });
+        const malos = await page.evaluate(async (r) => {
+          const { violations } = await window.axe.run(r, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } });
+          return violations.map(v => `${v.id}: ${v.nodes[0].target}`);
+        }, raiz);
+        malos.push(...await page.locator(raiz).evaluate((r) => [...r.querySelectorAll('button, .pu-casilla label')]
+          .filter(b => b.offsetParent)
+          .map(b => [b, b.getBoundingClientRect()])
+          .filter(([, c]) => c.height < 43.5 || c.width < 43.5 || c.right > window.innerWidth + 0.5)
+          .map(([b, c]) => `${b.textContent.trim()}: ${Math.round(c.width)} x ${Math.round(c.height)}`)));
+        expect(malos, malos.join('\n')).toEqual([]);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+      };
+      await page.goto('/');
+      await page.locator('#form-onboarding [type="submit"]').click();
+      await revisar('#onboarding');
+      await pasarNombre(page, 'María Fernanda de los Ángeles');
+      await lugar(page, 'nequi').click();
+      await revisar('#onboarding');
+      await page.locator('#lugar-monto').fill('1234567890');
+      await page.locator('#form-lugares [type="submit"]').click();
+      await expect(page.locator('#sec-dash')).toHaveAttribute('data-llegada', 'empezar');
+      await revisar('#panel-primeros-pasos');
+    });
+  });
+}

@@ -1,6 +1,6 @@
 # Tablero de trabajo pendiente
 
-> Revisado: 2026-12-16.
+> Revisado: 2026-12-24.
 
 **Para qué sirve este archivo**
 
@@ -43,6 +43,12 @@ Las tarjetas del tablero, **en orden de valor** desde la poda del 2026-11-13 ([A
 
 | ID | Título | Sección | Prioridad | Depende de |
 |---|---|---|---|---|
+| MEJ | Nueva etapa de mejoras: MEJ.6b a MEJ.8 (pedido del 2026-12-17) | Transversal | alta | nada |
+| LEC | Lector de recibos y documentos: LEC.6b (pedido del 2026-12-17) | Transversal | alta | LEC.6b: tiempos en teléfono e informe final |
+| LIM.1 | Borrar el Inicio de Avanzado (`ui/inicio-avanzado.js`), la hamaca, la oferta de salario y las deudas de antes que quedaron sin entrada | Inicio, Deudas | baja | confirmación |
+| LIM.4 | Borrar los estilos y el código que la pantalla nueva de Límites dejó sin uso | Límites | baja | nada |
+| MANO.2 | Lo que falta en el + para quitar los últimos "Agregar" ([ADR 289](DECISIONS/289-la-seccion-no-repite-el-mas.md) D3) | Deudas, Mis cuentas, Fondo | media | dibujo de los datos nuevos |
+| NIV | Niveles de experiencia: NIV.2d a NIV.5 (reparto en pesos, Avanzado, evolución del patrimonio, sugerir avanzar) | Transversal | alta | nada |
 | ORI.2 | Los dibujos nuevos de Tino (faltan cinco SVG de once; mientras, interinas) | Transversal | media | SVG de Esteban |
 | REV.3b | La app instalada tiene tus datos y la versión publicada (absorbe REV.5) | Transversal | alta | una prueba en un iPhone real y los datos del teléfono de Esteban |
 | GAS.15 | Las pantallas del lienzo "Gastos · Rediseño integral" (páginas 3 a 7 y 9) | Gastos y Deudas | alta | nada |
@@ -98,7 +104,7 @@ Cuatro tarjetas: **GAS.15**, las pantallas del lienzo "Gastos · Rediseño integ
 
 ### Por pagar (dominio `compromisos`)
 
-Sin tarjetas: AVC.1 y PAG.1 cerradas el 2026-11-18. Detalle: [`board/deudas.md`](board/deudas.md).
+MANO.2: [`board/deudas.md`](board/deudas.md)
 
 ### Configuración (dominio `config`)
 
@@ -110,7 +116,7 @@ _(CFG.1 a CFG.6 cerraron completas. CFG.6, la auditoría móvil de Ajustes, cerr
 
 ## Transversal (afecta varias secciones)
 
-ORI.2, REV.3b, SUS.1d y NUBE.4 → [`board/transversal.md`](board/transversal.md) (GUI: iniciativa "captura guiada", en curso, [ADR 219](DECISIONS/219-captura-guiada.md); ENT: iniciativa "un teclado para cada dato", completa, [ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md); ORI: iniciativa "orientación, vacíos y Tino en el teléfono", [ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md); SIT: iniciativa "cada dato en su sitio", SIT.1 y SIT.2 completas, [ADR 202](DECISIONS/202-cada-dato-en-su-sitio.md); MK.3: iniciativa "las marcas que faltaban", [ADR 172](DECISIONS/172-las-marcas-que-faltaban.md); SUS: iniciativa "Finko reconoce el tipo de gasto", [ADR 146](DECISIONS/146-finko-reconoce-el-tipo-de-gasto.md); FORM: iniciativa "formularios por tarea", [ADR 142](DECISIONS/142-formularios-por-tarea.md); HF: iniciativa "un hecho financiero se informa una sola vez", [ADR 091](DECISIONS/091-un-hecho-financiero-se-informa-una-vez.md), seis tarjetas desde el [ADR 138](DECISIONS/138-la-poda-del-tablero-del-13-de-noviembre.md); APR: iniciativa "Aprende y aplícalo", [ADR 092](DECISIONS/092-aprende-y-aplicalo-la-capa-de-aprendizaje.md) y [ADR 093](DECISIONS/093-perfiles-en-el-dispositivo-y-modo-nino.md), en Propuesta)
+LEC, MEJ, NIV, ORI.2, REV.3b, SUS.1d y NUBE.4 → [`board/transversal.md`](board/transversal.md) (LEC: iniciativa "lector de recibos", en curso, [ADR 228](DECISIONS/228-lector-de-documentos-en-el-telefono.md); NIV: iniciativa "niveles de experiencia", en curso, [ADR 230](DECISIONS/230-niveles-de-experiencia.md); GUI: iniciativa "captura guiada", en curso, [ADR 219](DECISIONS/219-captura-guiada.md); ENT: iniciativa "un teclado para cada dato", completa, [ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md); ORI: iniciativa "orientación, vacíos y Tino en el teléfono", [ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md); SIT: iniciativa "cada dato en su sitio", SIT.1 y SIT.2 completas, [ADR 202](DECISIONS/202-cada-dato-en-su-sitio.md); MK.3: iniciativa "las marcas que faltaban", [ADR 172](DECISIONS/172-las-marcas-que-faltaban.md); SUS: iniciativa "Finko reconoce el tipo de gasto", [ADR 146](DECISIONS/146-finko-reconoce-el-tipo-de-gasto.md); FORM: iniciativa "formularios por tarea", [ADR 142](DECISIONS/142-formularios-por-tarea.md); HF: iniciativa "un hecho financiero se informa una sola vez", [ADR 091](DECISIONS/091-un-hecho-financiero-se-informa-una-vez.md), seis tarjetas desde el [ADR 138](DECISIONS/138-la-poda-del-tablero-del-13-de-noviembre.md); APR: iniciativa "Aprende y aplícalo", [ADR 092](DECISIONS/092-aprende-y-aplicalo-la-capa-de-aprendizaje.md) y [ADR 093](DECISIONS/093-perfiles-en-el-dispositivo-y-modo-nino.md), en Propuesta)
 
 ---
 
@@ -159,4 +165,4 @@ Se listan solo para que una idea nueva de estas secciones no vuelva a generar un
 - Depende de : que ocurra una reforma
 - Modelo     : Ligero
 
-_(Nota de mantenimiento anual: junto con E.2, cada enero agregar también la entrada del año en `IPC_OBSERVADO_POR_ANIO` con el cierre del DANE, ver E.5 en el CHANGELOG de 2026-07.)_
+_(Desde IND.2b ([ADR 225](DECISIONS/225-inflacion-y-usura-al-dia.md) D5) no hay tabla de IPC que cargar cada enero: se borró, y la inflación solo se muestra si llega de una fuente que se consulte sola.)_

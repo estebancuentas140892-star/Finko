@@ -20,12 +20,14 @@ import {
   calcularEstadoRenta, detectarNudgesRenta, inferirEstadoDeclarante,
   repartirPorcentajes,
   lecturaPatrimonio, lecturaTendencia, lecturaCategorias, lecturaComparacion,
-  datosPeriodo,
+  datosPeriodo, tuMesEnTresRespuestas, consejosDelMes,
 } from './logic.js';
 import {
   htmlAnalisisTelefono, htmlAnalisisVacioTelefono, htmlHojaSituacion, htmlHojaHormiga, htmlHojaPeriodo, SUB_DETALLE, subRenta,
 } from './telefono.js';
 import { montosOcultos } from '../../infra/privacidad.js';
+import { ve } from '../../infra/nivel.js';
+import { htmlTuMesEsencial, analisisCompletoAbierto, htmlVolverAEsencial } from './esencial.js';
 
 /**
  * DIS.10 (C8): chevron real del sprite para los dos colapsables del panel.
@@ -192,6 +194,28 @@ export function renderAnalisis() {
   const anio = Number(fechaHoy.slice(0, 4));
   const mes  = Number(fechaHoy.slice(5, 7));
 
+  // NIV.1 (ADR 230 D7): en Principiante, Análisis es "tu mes en tres
+  // respuestas", igual en teléfono y escritorio. "Ver el análisis completo"
+  // muestra lo de siempre con una franja para volver: nada se bloquea.
+  const principiante = ve('analisis-esencial');
+  if (principiante && !analisisCompletoAbierto()) {
+    const datos = tuMesEnTresRespuestas(S.gastos, S.ingresosPuntuales ?? [], fechaHoy, {
+      compromisos: S.compromisos,
+      tope: topeHormiga(S.config),
+      personalizadas: S.categoriasPersonalizadas ?? [],
+      aprendidos: aprendidosDe(S.config),
+    });
+    el.innerHTML = htmlTuMesEsencial({
+      datos,
+      consejos: consejosDelMes(datos),
+      hoyISO: fechaHoy,
+      oculto: montosOcultos('analisis'),
+      personalizadas: S.categoriasPersonalizadas ?? [],
+    });
+    return;
+  }
+  const volver = principiante ? htmlVolverAEsencial() : '';
+
   // ANL.3: el chip de mes ya no vive en el header (anclaba visualmente los 5
   // bloques de la página a un mes, cuando solo "Por categoría" lo mide). Se
   // arma acá y se inserta en el rótulo del grupo "A dónde va tu dinero", que
@@ -232,9 +256,9 @@ export function renderAnalisis() {
     && !tieneSenalFiscal;
   if (sinDatos) {
     // ADR 211 D9: en el teléfono, el vacío de Tus gastos con Tino.
-    el.innerHTML = window.matchMedia?.('(max-width: 1023.98px)').matches === true
+    el.innerHTML = volver + (window.matchMedia?.('(max-width: 1023.98px)').matches === true
       ? htmlAnalisisVacioTelefono(fechaHoy)
-      : _renderEmptyAnalisis();
+      : _renderEmptyAnalisis());
     return;
   }
 
@@ -273,13 +297,14 @@ export function renderAnalisis() {
   // hoja. Desde 1024 sigue el escritorio del ADR 078 (D10).
   const enTelefono = window.matchMedia?.('(max-width: 1023.98px)').matches === true;
   if (enTelefono) {
-    el.innerHTML = htmlAnalisisTelefono({
+    el.innerHTML = volver + htmlAnalisisTelefono({
       resumen, lecturas, anio, fechaHoy,
       criterios: _calcularEstadoRentaMemo(S, anio).criterios,
     });
     return;
   }
   el.innerHTML = `
+    ${volver}
     ${_renderScoreSalud(resumen)}
     ${_renderPatrimonio(resumen, lecturas.patrimonio)}
     <div class="analisis__group">

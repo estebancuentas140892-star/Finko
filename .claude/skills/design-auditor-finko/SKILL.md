@@ -3,7 +3,7 @@ name: design-auditor-finko
 description: Auditoría visual y UX/UI integral de Finko usando Claude Design. Analiza cada sección de la aplicación para detectar problemas de jerarquía visual, legibilidad, consistencia de componentes, formularios, textos, colores, tipografía, accesibilidad y experiencia del usuario. Usar al revisar diseño existente, antes de crear nuevas pantallas o para mejorar una sección completa de la aplicación.
 ---
 
-> Revisado: 2026-08-11.
+> Revisado: 2026-12-23.
 
 # Design Auditor Finko
 
@@ -26,7 +26,7 @@ Antes de analizar:
 - `docs/BOARD.md` para conocer trabajo registrado y no repetir propuestas.
 - `docs/contexto/` para entender la funcionalidad actual.
 - `docs/DECISIONS/` para respetar decisiones de producto.
-- Sistema visual existente para mantener coherencia.
+- `docs/DISENO.md`: cómo se ve, habla y se comporta Finko hoy, y quién manda si el lienzo y la app no coinciden. Las piezas, en `docs/DESIGN_SYSTEM.md`.
 
 Una decisión existente se respeta salvo que exista evidencia visual de un problema real.
 

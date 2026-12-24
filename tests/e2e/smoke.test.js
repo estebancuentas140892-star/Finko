@@ -21,6 +21,7 @@ import { test, expect } from '@playwright/test';
 import { SCHEMA_VERSION as SCHEMA_VERSION_VIGENTE } from '../../modules/core/storage.js';
 // PERF.10b: la clave del estado se nombra en un solo sitio de los tests E2E.
 import { sembrar, sembrarSiVacio, parchar, leerEstado } from './helpers/estado.js';
+import { abrirLote } from './helpers/lote.js';
 
 // ── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -28,25 +29,6 @@ import { sembrar, sembrarSiVacio, parchar, leerEstado } from './helpers/estado.j
  * Inyecta un estado inicial en localStorage para saltear el onboarding.
  * Se llama en `page.addInitScript` antes de que la app cargue.
  */
-/**
- * GAS.7b (ADR 179 D2): elige un mes en la hoja Resumen, que abre el mes del
- * rótulo de la tarjeta `chip`. GAS.15d (ADR 192 D1): la hoja muestra seis
- * meses; si el mes no está, "Meses anteriores" hasta que aparezca.
- */
-async function elegirMesEnHoja(page, chip, fecha) {
-  await chip.click();
-  const hoja = page.locator('#modal-elegir-mes[data-open]');
-  await expect(hoja).toBeVisible();
-  const barra = hoja.locator(`[data-action="bloque-ir-mes"][data-anio="${fecha.getFullYear()}"][data-mes="${fecha.getMonth()}"]`);
-  const antes = hoja.locator('[data-action="bloque-resumen-ventana"][data-delta="-6"]');
-  for (let i = 0; i < 12 && (await barra.count()) === 0 && (await antes.isEnabled()); i++) await antes.click();
-  await barra.click();
-  // GAS.13e (ADR 188 D5): tocar una barra cambia de mes y el resumen sigue abierto.
-  await expect(hoja).toBeVisible();
-  await hoja.locator('[data-action="modal-close"]').click();
-  await expect(page.locator('#modal-elegir-mes[data-open]')).toHaveCount(0);
-}
-
 async function saltearOnboarding(page) {
   await sembrar(page, {
     version: 1,
@@ -123,8 +105,9 @@ async function elegirCategoriaGasto(form, value) {
  */
 async function abrirFormGastoFijo(page) {
   await page.click('[data-action="comp-elegir-tipo-nuevo"]');
-  await page.waitForSelector('#modal-compromiso-tipo[data-open]', { timeout: 3_000 });
-  await page.click('#modal-compromiso-tipo [data-action="comp-elegir-tipo-nuevo-ir"][data-tipo="fijo"]');
+  // ADR 245 D2: "Agregar" pregunta qué es; luego "Cuéntale a Finko" y, a mano, ese formulario.
+  await page.click('#modal-escaner[data-open] [data-action="dictar-elegir-tipo"][data-tipo="fijo"]');
+  await page.click('#modal-escaner[data-open] [data-escaner-a-mano]');
   await expect(page.locator('#form-gasto-fijo')).toBeVisible({ timeout: 3_000 });
 }
 
@@ -351,7 +334,8 @@ test.describe('Ocultar/mostrar el dinero disponible (IN.2)', () => {
         { id: 'c2', nombre: 'Efectivo', banco: 'Efectivo', tipo: 'Efectivo', saldo: 350000, activa: true },
       ],
       ingresos: [],
-      gastos: [],
+      // Con dos gastos ya pasó la llegada (ADR 271 D5) y se ve dónde está el dinero.
+      gastos: ['g1', 'g2'].map(id => ({ id, categoria: 'Mercado', monto: 10_000, fecha: '2026-01-05', cuentaId: 'c1' })),
       compromisos: [],
       metas: [],
     });
@@ -503,10 +487,9 @@ test.describe('Ocultar/mostrar el dinero disponible (IN.2)', () => {
     await expect(panel).toContainText('$1.450.000');
   });
 
-  test('móvil: la banda de escritorio no existe, el saldo va sin tarjeta sobre la banda de marca y el ojo va en el encabezado (DSK.1b, ADR 070 D6, ADR 106 D3, ADR 126 D2, ADR 127 D7)', async ({ page }) => {
-    // Contracara del test anterior: el envoltorio `.banda-inicio` es
-    // `display: contents` bajo 1024px, así que sus dos hijos vuelven a ser
-    // celdas sueltas del bento. Si alguien quita ese `contents`, este test cae.
+  test('móvil: la banda de escritorio no existe, el saldo va suelto sobre el fondo y el ojo va en el encabezado (DSK.1b, ADR 070 D6, ADR 106 D3, ADR 270 D7)', async ({ page }) => {
+    // Contracara del test anterior: bajo 1024px `.banda-inicio` es la portada
+    // (ADR 285), sin las dos columnas ni la caja del computador.
     await page.setViewportSize({ width: 390, height: 844 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await sembrarSiVacio(page, {
@@ -517,7 +500,8 @@ test.describe('Ocultar/mostrar el dinero disponible (IN.2)', () => {
         { id: 'c1', nombre: 'Bancolombia', banco: 'Bancolombia', tipo: 'Ahorros', saldo: 1450000, activa: true },
       ],
       ingresos: [],
-      gastos: [],
+      // Con dos gastos ya pasó la llegada (ADR 271 D5) y se ve dónde está el dinero.
+      gastos: ['g1', 'g2'].map(id => ({ id, categoria: 'Mercado', monto: 10_000, fecha: '2026-01-05', cuentaId: 'c1' })),
       compromisos: [],
       metas: [],
     });
@@ -525,28 +509,22 @@ test.describe('Ocultar/mostrar el dinero disponible (IN.2)', () => {
     await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
 
     const banda = await page.locator('.banda-inicio')
-      .evaluate(el => getComputedStyle(el).display);
-    expect(banda).toBe('contents');
+      .evaluate(el => { const c = getComputedStyle(el); return [c.display, c.borderTopWidth, c.backgroundImage]; });
+    expect(banda).toEqual(['block', '0px', 'none']);
 
     const hero = await page.locator('.hero-inicio').evaluate(el => {
       const c = getComputedStyle(el);
       return {
         borde: c.borderTopWidth,
         fondo: c.backgroundImage,
-        radioArriba: c.borderTopLeftRadius,
-        ancho: Math.round(el.getBoundingClientRect().width),
         decor: el.querySelector('.decor') ? getComputedStyle(el.querySelector('.decor')).display : 'none',
       };
     });
-    // ADR 126 D2: en el teléfono el saldo va suelto, sin tarjeta: sin borde
-    // y sin la forma decorativa de escritorio. ADR 127 D7: lo que tiene
-    // detrás es la banda de marca, a sangre (los 390 px del ancho) y sin
-    // esquinas de arriba, que continúa el bosque del encabezado.
+    // ADR 270 D7: en el teléfono el saldo va suelto sobre el papel: sin
+    // borde, sin banda de marca y sin la forma decorativa de escritorio.
     expect(hero.borde).toBe('0px');
     expect(hero.decor).toBe('none');
-    expect(hero.fondo).toContain('linear-gradient');
-    expect(hero.radioArriba).toBe('0px');
-    expect(hero.ancho).toBe(390);
+    expect(hero.fondo).toBe('none');
 
     // El ojo no se movió del DOM: sigue siendo hermano de la etiqueta, no un
     // hijo suyo. En el teléfono se calla y manda el del encabezado, junto a
@@ -566,7 +544,7 @@ test.describe('Ocultar/mostrar el dinero disponible (IN.2)', () => {
     await expect(page.locator('#saldo-fichas')).toBeVisible();
   });
 
-  test('Pendientes del mes en móvil: lo vencido y lo de hoy viven en "Atención hoy" (IN.8e, ADR 099 D1)', async ({ page }) => {
+  test('Pendientes del mes en móvil: lo vencido y lo de hoy viven en los pagos del mes (IN.8e, ADR 270 D3)', async ({ page }) => {
     // La tarjeta "Pendientes del mes" de móvil (IN.8e) ya no se ve bajo
     // 1024px: la reemplaza la lista de "Atención hoy" (MV2.15a, ADR 099). El
     // caso es el mismo de siempre (uno vencido hace 2 días y uno que vence
@@ -607,18 +585,14 @@ test.describe('Ocultar/mostrar el dinero disponible (IN.2)', () => {
 
     await expect(page.locator('#panel-vencidos')).toBeHidden();
 
-    // Cada pago es una fila con su estado en su color, lo vencido primero
-    // (INI.7b, ADR 184 D2; sin línea roja, ADR 019).
-    const filas = page.locator('#panel-atencion-hoy .atencion-hoy__lista--pagos .fila-atencion');
-    await expect(filas).toHaveCount(2);
-    await expect(filas.nth(0).locator('.fila-atencion__nombre')).toHaveText('Tarjeta Visa');
-    await expect(filas.nth(0).locator('.fila-atencion__estado--vencido')).toBeVisible();
-    await expect(filas.nth(1).locator('.fila-atencion__estado--hoy')).toHaveText('Vence hoy');
+    // Cada pago dice cuándo, lo vencido primero y en rojo.
+    const filas = page.locator('#panel-atencion-hoy .res-fila');
+    await expect(filas.nth(0)).toContainText('Visa venció el viernes 13');
+    await expect(filas.nth(0)).toHaveClass(/res-fila--rojo/);
+    await expect(filas.nth(1)).toContainText('Netflix vence hoy');
 
-    // Y se pagan juntos: "Pagar los 2" abre el lote con exactamente esos dos.
-    const pagar = page.locator('#panel-atencion-hoy [data-action="inicio-pagar-lote"]');
-    await expect(pagar).toHaveText('Pagar los 2');
-    await pagar.click();
+    // Y el lote trae exactamente esos dos.
+    await abrirLote(page);
     await expect(page.locator('#modal-pago-lote')).toHaveAttribute('data-open', '');
     await expect(page.locator('#modal-pago-lote-body input[type="checkbox"]')).toHaveCount(2);
   });
@@ -714,7 +688,8 @@ test.describe('Ocultar/mostrar el dinero disponible (IN.2)', () => {
     // anatomia con la lista de obligaciones. Su casa es Movimientos, que sigue a
     // un toque desde "Mas".
     await expect(page.locator('#panel-actividad-reciente')).toHaveCount(0);
-    await expect(page.locator('.mas-tile[href="#movimientos"]')).toHaveCount(1);
+    await page.evaluate(() => { window.location.hash = '#mas'; });
+    await expect(page.locator('#sec-mas .mas-parte[href="#movimientos"]')).toHaveCount(1);
   });
 
   test('escritorio: Inicio avisa y no resume: sin Accesos rápidos, sin Actividad reciente y sin Resumen semanal (DSK.1a, ADR 070 D2 y D10)', async ({ page }) => {
@@ -1061,33 +1036,31 @@ test.describe.serial('Onboarding', () => {
     });
   });
 
-  test('se puede completar el wizard (nombre + aceptación legal, LEG.2) y no reaparece tras recarga', async ({ page }) => {
+  test('con el nombre y la casilla ya se puede entrar, y no reaparece tras recarga (ADR 271)', async ({ page }) => {
     // Cada test tiene su propio contexto de browser (localStorage limpio por defecto).
     // Solo navegamos directo; si hay contaminación por workers del SW, el retry
     // configurado en playwright.config.js lo resuelve.
     await page.goto('/');
 
-    // APR.6a (ADR 100 D1): primero, quién va a usar Finko.
-    await page.locator('#onboarding [data-action="onboarding-adulto"]').click();
-
-    // Paso 1: nombre. Tino saluda en el lugar del isotipo (ADR 130 D1), y su
-    // dibujo carga de verdad (un 404 dejaría el sol vacío).
-    const tino = page.locator('#form-onboarding .onboarding__tino[data-pose="saluda"] img');
+    // Tino saluda, y su dibujo carga de verdad (un 404 dejaría el sol vacío).
+    const tino = page.locator('#form-onboarding .pu__tino[data-pose="saluda"] img');
     await expect(tino).toBeVisible();
     await expect.poll(() => tino.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
-    await page.locator('#onboarding input[name="nombre"]').fill('María Camila');
-    await page.locator('#onboarding button[type="submit"]').click();
+    await page.locator('#onboarding-nombre').fill('María Camila');
+    await page.locator('#onboarding .pu-casilla label').click();
+    await page.locator('#form-onboarding [type="submit"]').click();
 
-    // Paso 2: aceptación obligatoria del paquete legal. El wizard sigue
-    // abierto (mismo overlay #onboarding, contenido reemplazado).
-    await expect(page.locator('#onboarding[data-open]')).toBeVisible({ timeout: 3_000 });
-    await page.locator('#form-onboarding-legal input[name="acepto"]').check();
-    await page.locator('#form-onboarding-legal button[type="submit"]').click();
-
-    // Ahora sí, el wizard debe cerrarse.
+    // La segunda pantalla se puede dejar para después.
+    await expect(page.locator('#lugares-titulo')).toHaveText('¿Dónde tienes tu dinero?');
+    await page.locator('#onboarding [data-action="onboarding-despues"]').click();
     await expect(page.locator(modalCerrado('onboarding'))).toBeAttached({
       timeout: 3_000,
     });
+
+    // ADR 226 D2: Inicio arranca arriba y sin el foco en un campo.
+    await expect(page.locator('#sec-dash.active')).toHaveCount(1);
+    expect(await page.evaluate(() => Math.round(window.scrollY))).toBe(0);
+    expect(await page.evaluate(() => document.activeElement?.name ?? '')).not.toBe('nombre');
 
     // Esperar que el debounce de save() (200ms) complete antes de recargar.
     await page.waitForTimeout(400);
@@ -1098,18 +1071,14 @@ test.describe.serial('Onboarding', () => {
     await expect(page.locator('#onboarding[data-open]')).toHaveCount(0);
   });
 
-  test('sin marcar la casilla de aceptación, el paso 2 no avanza', async ({ page }) => {
+  test('sin marcar la casilla de aceptación no avanza, y dice qué falta', async ({ page }) => {
     await page.goto('/');
+    await page.locator('#onboarding-nombre').fill('Julián');
+    await page.locator('#form-onboarding [type="submit"]').click();
 
-    await page.locator('#onboarding [data-action="onboarding-adulto"]').click();
-    await page.locator('#onboarding input[name="nombre"]').fill('Julián');
-    await page.locator('#onboarding button[type="submit"]').click();
-
-    await expect(page.locator('#onboarding[data-open]')).toBeVisible({ timeout: 3_000 });
-    await page.locator('#form-onboarding-legal button[type="submit"]').click();
-
-    // Sigue en el paso 2: el checkbox no se marcó, no hay forma de continuar.
-    await expect(page.locator('#form-onboarding-legal')).toBeVisible();
+    await expect(page.locator('#onboarding-falta-casilla')).toHaveText('Marca la casilla para seguir.');
+    await expect(page.locator('#onboarding-nombre')).toHaveValue('Julián');
+    await expect(page.locator('#onboarding-acepto')).not.toBeChecked();
     await expect(page.locator('#onboarding[data-open]')).toBeVisible();
   });
 });
@@ -1175,7 +1144,9 @@ test.describe('Gastos - CRUD', () => {
     await page.goto('/#gast');
     await page.waitForSelector('#sec-gast.active', { timeout: 10_000 });
 
-    await page.click('[data-action="nuevo-gasto"]');
+    await page.click('[data-action="gasto-elegir-forma"]');
+
+    await page.click('[data-escaner-a-mano]');
     await page.waitForSelector('#modal-gasto[data-open]');
 
     const form = page.locator('#modal-gasto-body form');
@@ -1205,7 +1176,8 @@ test.describe('Gastos - CRUD', () => {
 
     await page.goto('/#gast');
     await page.waitForSelector('#sec-gast.active', { timeout: 10_000 });
-    await page.click('[data-action="nuevo-gasto"]');
+    await page.click('[data-action="gasto-elegir-forma"]');
+    await page.click('[data-escaner-a-mano]');
     await page.waitForSelector('#modal-gasto[data-open]');
     const form = page.locator('#modal-gasto-body form');
     await elegirCategoriaGasto(form);
@@ -1235,7 +1207,8 @@ test.describe('Gastos - CRUD', () => {
     await page.waitForSelector('#sec-gast.active', { timeout: 10_000 });
 
     // Registrar un gasto de $150.000 (categoría = primer chip, fecha = Hoy).
-    await page.click('[data-action="nuevo-gasto"]');
+    await page.click('[data-action="gasto-elegir-forma"]');
+    await page.click('[data-escaner-a-mano]');
     await page.waitForSelector('#modal-gasto[data-open]');
     const form = page.locator('#modal-gasto-body form');
     await elegirCategoriaGasto(form);
@@ -1272,7 +1245,8 @@ test.describe('Gastos - CRUD', () => {
 
     // Dos gastos de hoy → un solo grupo "Hoy" con el total del día.
     for (const monto of ['85000', '32000']) {
-      await page.click('[data-action="nuevo-gasto"]');
+      await page.click('[data-action="gasto-elegir-forma"]');
+      await page.click('[data-escaner-a-mano]');
       await page.waitForSelector('#modal-gasto[data-open]');
       const form = page.locator('#modal-gasto-body form');
       await elegirCategoriaGasto(form);
@@ -1343,7 +1317,8 @@ test.describe('Gastos - CRUD', () => {
 
     await page.goto('/#gast');
     await page.waitForSelector('#sec-gast.active', { timeout: 10_000 });
-    await page.click('[data-action="nuevo-gasto"]');
+    await page.click('[data-action="gasto-elegir-forma"]');
+    await page.click('[data-escaner-a-mano]');
     await page.waitForSelector('#modal-gasto[data-open]');
 
     const form = page.locator('#modal-gasto-body form');
@@ -1371,7 +1346,8 @@ test.describe('Gastos - CRUD', () => {
 
     // Registrar un segundo gasto: "Suplementos" ya aparece como chip normal
     // (se comporta igual que una categoría nativa, sin duplicar el flujo).
-    await page.click('[data-action="nuevo-gasto"]');
+    await page.click('[data-action="gasto-elegir-forma"]');
+    await page.click('[data-escaner-a-mano]');
     await page.waitForSelector('#modal-gasto[data-open]');
     const form2 = page.locator('#modal-gasto-body form');
     await expect(form2.locator('input[name="categoria"][value="Suplementos"]')).toHaveCount(1);
@@ -1504,7 +1480,8 @@ test.describe('Tesorería - cuenta y saldo', () => {
     // Un gasto este mes desde esa cuenta genera el costo del gravamen.
     await page.goto('/#gast');
     await page.waitForSelector('#sec-gast.active', { timeout: 10_000 });
-    await page.click('[data-action="nuevo-gasto"]');
+    await page.click('[data-action="gasto-elegir-forma"]');
+    await page.click('[data-escaner-a-mano]');
     await page.waitForSelector('#modal-gasto[data-open]');
     const formGasto = page.locator('#modal-gasto-body form');
     await elegirCategoriaGasto(formGasto);
@@ -1673,7 +1650,9 @@ test.describe('Gastos-Cuenta (integrado)', () => {
     await page.goto('/#gast');
     await page.waitForSelector('#sec-gast.active', { timeout: 10_000 });
 
-    await page.click('[data-action="nuevo-gasto"]');
+    await page.click('[data-action="gasto-elegir-forma"]');
+
+    await page.click('[data-escaner-a-mano]');
     await page.waitForSelector('#modal-gasto[data-open]');
 
     const formGasto = page.locator('#modal-gasto-body form');
@@ -1719,7 +1698,8 @@ test.describe('Gastos-Cuenta (integrado)', () => {
     // Crear gasto
     await page.goto('/#gast');
     await page.waitForSelector('#sec-gast.active', { timeout: 10_000 });
-    await page.click('[data-action="nuevo-gasto"]');
+    await page.click('[data-action="gasto-elegir-forma"]');
+    await page.click('[data-escaner-a-mano]');
     await page.waitForSelector('#modal-gasto[data-open]');
     const formGasto = page.locator('#modal-gasto-body form');
     await elegirCategoriaGasto(formGasto);
@@ -1780,7 +1760,8 @@ test.describe('Gastos-Cuenta (integrado)', () => {
     // Crear gasto de 200000
     await page.goto('/#gast');
     await page.waitForSelector('#sec-gast.active', { timeout: 10_000 });
-    await page.click('[data-action="nuevo-gasto"]');
+    await page.click('[data-action="gasto-elegir-forma"]');
+    await page.click('[data-escaner-a-mano]');
     await page.waitForSelector('#modal-gasto[data-open]');
     const formGasto = page.locator('#modal-gasto-body form');
     await elegirCategoriaGasto(formGasto);
@@ -1830,11 +1811,8 @@ test.describe('Gastos-Cuenta (integrado)', () => {
 });
 
 // ── SUITE 8: Tema ────────────────────────────────────────────────────────────
-// El toggle de tema vive solo en la sección Ajustes (#config), visible en
-// todos los tamaños de pantalla. TX.11 (2026-07-15): el <input type="checkbox">
-// real queda visualmente oculto dentro de `.toggle` (mismo componente que
-// D.14/Deudas y los chips de otros formularios); se clickea la etiqueta
-// visible (`label[for="toggle-tema"]`), que reenvía el click al input anidado.
+// ADR 265: el tema ya no vive en Ajustes; se cambia con el botón de la barra
+// de arriba (`.topbar__theme`), visible en todas las secciones.
 
 test.describe('Tema claro/oscuro', () => {
   test.beforeEach(async ({ page }) => {
@@ -1844,7 +1822,7 @@ test.describe('Tema claro/oscuro', () => {
   });
 
   test('toggle cambia la clase light-theme en el body', async ({ page }) => {
-    const label = page.locator('label[for="toggle-tema"]');
+    const label = page.locator('.topbar__theme');
 
     // Estado inicial: oscuro (body sin light-theme)
     await expect(page.locator('body')).not.toHaveClass(/light-theme/);
@@ -1859,7 +1837,7 @@ test.describe('Tema claro/oscuro', () => {
   });
 
   test('el tema persiste tras recarga', async ({ page }) => {
-    await page.locator('label[for="toggle-tema"]').click();
+    await page.locator('.topbar__theme').click();
     await expect(page.locator('body')).toHaveClass(/light-theme/);
 
     await page.reload();
@@ -1870,40 +1848,37 @@ test.describe('Tema claro/oscuro', () => {
   });
 });
 
-// ── SUITE 8b: Perfil - situación laboral (CFG.1) ─────────────────────────────
-// El encabezado del perfil en Ajustes reemplazó el SMMLV muerto por un selector
-// de situación laboral. Verifica que se guarda y persiste tras recarga.
+// ── SUITE 8b: Perfil (CFG.1, ADR 263) ───────────────────────────────────────
+// "¿Cómo recibes tus ingresos?" salió de Ajustes. Guardar el perfil cambia el
+// nombre y no borra la situación laboral que ya estaba guardada: Renta la usa.
 
-test.describe('Perfil - situación laboral', () => {
+test.describe('Perfil - sin situación laboral en Ajustes', () => {
   test.beforeEach(async ({ page }) => {
     await saltearOnboarding(page);
     await page.goto('/#config');
     await page.waitForSelector('#sec-config.active', { timeout: 10_000 });
   });
 
-  test('el encabezado del perfil ya no muestra el campo SMMLV', async ({ page }) => {
-    await expect(page.locator('#config-situacion')).toBeVisible();
+  test('el perfil ya no muestra el SMMLV ni cómo recibes tus ingresos', async ({ page }) => {
+    await expect(page.locator('#config-nombre')).toBeAttached();
     await expect(page.locator('#config-smmlv')).toHaveCount(0);
+    await expect(page.locator('#config-situacion')).toHaveCount(0);
   });
 
-  test('guarda la situación laboral, confirma en pantalla y la persiste', async ({ page }) => {
-    // ADR 136 D2: la situación en botones.
-    await page.locator('#config-situacion label', { hasText: 'Independiente' }).click();
+  test('guardar el perfil conserva la situación laboral guardada', async ({ page }) => {
+    await parchar(page, { perfil: { nombre: 'TestUser', smmlv: 1750905, situacionLaboral: 'pensionado' } });
+    await page.reload();
+    await page.waitForSelector('#sec-config.active', { timeout: 10_000 });
+
+    await page.locator('#config-nombre').fill('Ana');
     await page.locator('#form-perfil button[type="submit"]').click();
-
-    // B12/R14: la confirmación es visible, no solo para lectores de pantalla, y
-    // el panel ya no se re-renderiza entero, así que el campo conserva su valor
-    // sin perder foco ni posición de scroll.
     await expect(page.locator('#config-perfil-ok')).toBeVisible();
-    await expect(page.locator('#config-situacion input[value="independiente"]')).toBeChecked();
 
-    // Persistencia real: el dato queda en localStorage (save debounced 200 ms).
-    // No se recarga porque el addInitScript de saltearOnboarding resembraría
-    // el estado en cada carga; el chequeo del store es la prueba de persistencia.
     await expect.poll(
-      async () => (await leerEstado(page))?.perfil?.situacionLaboral,
+      async () => (await leerEstado(page))?.perfil?.nombre,
       { timeout: 5_000 },
-    ).toBe('independiente');
+    ).toBe('Ana');
+    expect((await leerEstado(page))?.perfil?.situacionLaboral).toBe('pensionado');
   });
 });
 
@@ -2444,7 +2419,9 @@ test.describe('Agenda - marcar pagado usa el mes visible (BUG-015)', () => {
   // Ficha 08: el botón se mudó a la lista de "Por pagar", y el mes lo pone el
   // reloj del bloque. La garantía es la misma; cambia la superficie que la da.
   test('marcar pagado en el mes anterior fecha el gasto en ESE mes, no hoy', async ({ page }) => {
-    await sembrar(page, ESTADO_BUG015);
+    // El fijo existe desde el mes anterior: antes de nacer no debe nada.
+    const nace = new Date(new Date().getFullYear(), new Date().getMonth() - 1, 1, 12).toISOString();
+    await sembrar(page, { ...ESTADO_BUG015, compromisos: [{ ...ESTADO_BUG015.compromisos[0], fechaCreacion: nace }] });
     // El encabezado del bloque, con su selector de mes, solo existe bajo
     // 1024px: en escritorio cada lente conserva su propio hero.
     await page.setViewportSize({ width: 390, height: 844 });
@@ -2455,14 +2432,13 @@ test.describe('Agenda - marcar pagado usa el mes visible (BUG-015)', () => {
     const anterior  = new Date(hoy.getFullYear(), hoy.getMonth() - 1, 1);
     const prefijoAnt = `${anterior.getFullYear()}-${String(anterior.getMonth() + 1).padStart(2, '0')}`;
 
-    // GAS.7b (ADR 179 D2): el mes se elige desde el rótulo de la tarjeta.
-    await elegirMesEnHoja(page, page.locator('#compromisos-hero .mes-rotulo'), anterior);
-
-    const pagar = page.locator('[data-action="agenda-marcar-pagado-fijo"]');
-    await expect(pagar).toBeVisible();
-    await expect(pagar).toHaveAttribute('data-mes', prefijoAnt);
-
+    // ADR 277: el mes se elige desde su nombre, en la cabecera de Fijos.
+    await page.locator('#sec-compromisos [data-action="fijo-elegir-mes"]').click();
+    await page.locator(`[data-action="fijo-ir-mes"][data-anio="${anterior.getFullYear()}"][data-mes="${anterior.getMonth()}"]`).click();
+    const pagar = page.locator('#sec-compromisos [data-action="fijo-pagar"]').first();
     await pagar.click();
+    const conCuenta = page.locator('#modal-fijo[data-open] [data-action="fijo-con"]').first();
+    if (await conCuenta.count()) await conCuenta.click();
 
     // El gasto queda fechado en el mes anterior (save() es debounced 200ms).
     await expect.poll(async () => {
@@ -2472,27 +2448,23 @@ test.describe('Agenda - marcar pagado usa el mes visible (BUG-015)', () => {
     }, { timeout: 5_000 }).toBe(prefijoAnt);
 
     // El botón desaparece: no invita a re-pagar el mes que ya se pagó.
-    await expect(page.locator('[data-action="agenda-marcar-pagado-fijo"]')).toHaveCount(0);
+    await expect(page.locator('#sec-compromisos [data-action="fijo-pagar"]')).toHaveCount(0);
   });
 
-  test('el mes siguiente no se puede ni visitar: el reloj se corta en el actual', async ({ page }) => {
+  test('el mes siguiente se puede mirar, pero no pagar por error (ADR 277)', async ({ page }) => {
     await sembrar(page, ESTADO_BUG015);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/#compromisos');
     await page.waitForSelector('#lista-compromisos', { timeout: 10_000 });
-
-    // Antes el guardia vivía en el botón de pagar; ahora vive antes, en la
-    // navegación: la hoja de meses no ofrece un mes que aún no ha llegado.
     const hoy = new Date();
     const siguiente = new Date(hoy.getFullYear(), hoy.getMonth() + 1, 1);
-    await page.locator('#compromisos-hero .mes-rotulo').click();
-    const hoja = page.locator('#modal-elegir-mes[data-open]');
-    await expect(hoja.locator(`[data-action="bloque-ir-mes"][data-anio="${hoy.getFullYear()}"][data-mes="${hoy.getMonth()}"]`)).toHaveCount(1);
-    await expect(hoja.locator(`[data-action="bloque-ir-mes"][data-anio="${siguiente.getFullYear()}"][data-mes="${siguiente.getMonth()}"]`)).toHaveCount(0);
-    // GAS.15d (ADR 192 D1): en el mes tope no hay "Meses siguientes".
-    await expect(hoja.locator('[data-action="bloque-resumen-ventana"][data-delta="6"]')).toHaveCount(0);
-    await page.keyboard.press('Escape');
-    await expect(page.locator('[data-action="agenda-marcar-pagado-fijo"]')).toBeVisible();
+    const despues = new Date(hoy.getFullYear(), hoy.getMonth() + 2, 1);
+    await page.locator('#sec-compromisos [data-action="fijo-elegir-mes"]').click();
+    const ir = f => page.locator(`[data-action="fijo-ir-mes"][data-anio="${f.getFullYear()}"][data-mes="${f.getMonth()}"]`);
+    await expect(ir(despues)).toHaveCount(0);
+    await ir(siguiente).click();
+    await expect(page.locator('#sec-compromisos')).toContainText('Arriendo BUG015');
+    await expect(page.locator('#sec-compromisos [data-action="fijo-pagar"]')).toHaveCount(0);
   });
 
   test('el detalle del día del Calendario ya no ofrece pagar: solo su salida', async ({ page }) => {
@@ -3438,7 +3410,7 @@ test.describe('Por pagar - "Otros" y las empresas de Colombia (GF.1)', () => {
 // ── Bloque Gastos: un reloj y un número honesto (ficha 07, ADR 069 D8) ─────
 
 test.describe('Bloque Gastos - el encabezado del contenedor', () => {
-  test('un solo reloj gobierna las cuatro pestañas y vive en la tarjeta (ADR 069 D8, ADR 179 D2)', async ({ page }) => {
+  test('un solo reloj gobierna las cuatro pestañas (ADR 069 D8, ADR 179 D2)', async ({ page }) => {
     const hoy = new Date();
     const hoyIso = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}-${String(hoy.getDate()).padStart(2, '0')}`;
     await sembrar(page, {
@@ -3462,28 +3434,28 @@ test.describe('Bloque Gastos - el encabezado del contenedor', () => {
 
     const bloque = page.locator('#sec-gast .bloque-gastos');
     await expect(bloque).toBeVisible();
-    // GAS.10a (ADR 185 D1): el mes va en la tarjeta (un solo reloj, G4).
+    // ADR 276: en Día a día el mes va en la frase de la cifra y abre su hoja.
     // GAS.18 (ADR 205 D2): el ojo, en la cabecera junto a la lupa.
     await expect(bloque.locator('.bloque-tabs')).toBeVisible();
     await expect(bloque.locator('[data-action="bloque-saldo-visibilidad"]')).toBeVisible();
-    await expect(page.locator('#sec-gast .hero-gastos__mes')).toBeHidden();
-    await expect(page.locator('#sec-gast .hero-gastos__ojo')).toHaveCount(0);
 
-    const chip = page.locator('#sec-gast .hero-gastos .mes-rotulo');
-    const mesInicial = (await chip.textContent()).trim();
-    await elegirMesEnHoja(page, chip, new Date(hoy.getFullYear(), hoy.getMonth() - 1, 1));
-    await expect(chip).not.toHaveText(mesInicial);
+    const NOMBRES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    const anterior = new Date(hoy.getFullYear(), hoy.getMonth() - 1, 1);
+    const deLaTarjeta = page.locator('#sec-presupuesto .dia-mes');
+    await page.locator('#sec-gast .dia-mes').click();
+    await page.locator(`#modal-dia [data-action="dia-ir-mes"][data-anio="${anterior.getFullYear()}"][data-mes="${anterior.getMonth()}"]`).click();
+    await expect(page.locator('#sec-gast .dia-mes')).toContainText(NOMBRES[anterior.getMonth()]);
 
     // Y el mes viaja con el usuario a la otra pestaña: es lo único que un
     // contenedor tiene que garantizar.
-    const mesAtras = (await chip.textContent()).trim();
     await bloque.locator('.bloque-tabs__tab[data-section="presupuesto"]').click();
     await page.waitForSelector('#sec-presupuesto.active', { timeout: 5_000 });
-    await expect(page.locator('#sec-presupuesto .hero-limites .mes-rotulo')).toHaveText(mesAtras);
+    await expect(deLaTarjeta).toContainText(NOMBRES[anterior.getMonth()]);
 
     // Volver al mes de hoy desde la hoja de Límites.
-    await elegirMesEnHoja(page, page.locator('#sec-presupuesto .hero-limites .mes-rotulo'), hoy);
-    await expect(page.locator('#sec-presupuesto .hero-limites .mes-rotulo')).toHaveText(mesInicial);
+    await deLaTarjeta.click();
+    await page.locator(`#modal-limite [data-action="limite-ir-mes"][data-anio="${hoy.getFullYear()}"][data-mes="${hoy.getMonth()}"]`).click();
+    await expect(deLaTarjeta).toContainText(NOMBRES[hoy.getMonth()]);
   });
 
   test('G5: de un tope a los movimientos que lo forman, con el filtro puesto', async ({ page }) => {
@@ -3557,6 +3529,11 @@ test.describe('Por pagar - chips de la lente', () => {
     await expect(page.locator('#lista-compromisos .porpagar-vacio-filtro [data-tipo]')).toHaveCount(2);
     await expect(chips).toHaveCount(4);
     await page.locator('[data-action="comp-elegir-tipo-nuevo"]:visible').first().click();
+    // ADR 245 D2: con la pista de Deudas, primero "¿Con quién es la deuda?"; luego la voz.
+    await expect(page.locator('#modal-escaner[data-open] [data-escaner-estado="antes-de-dictar"]')).toHaveAttribute('data-contexto', 'deuda');
+    await page.click('#modal-escaner[data-open] [data-action="dictar-elegir-tipo"][data-tipo="deuda-entidad"]');
+    await expect(page.locator('#modal-escaner[data-open] [data-escaner-estado="dictar"]')).toHaveAttribute('data-contexto', 'deuda-entidad');
+    await page.click('#modal-escaner[data-open] [data-escaner-a-mano]');
     await expect(page.locator('#modal-compromiso[data-open] #form-compromiso')).toBeVisible();
     await expect(page.locator('#modal-compromiso-tipo[data-open]')).toHaveCount(0);
     await page.keyboard.press('Escape');
@@ -5160,7 +5137,8 @@ test.describe('Análisis v2 - score hero + chip de mes (ANL.2a)', () => {
     // tiene plegables, el detalle se abre en su hoja (ADR 134 D7).
     await page.click('.topbar__registrar');
     await page.waitForSelector('#modal-registrar[data-open]');
-    await page.click('[data-action="registrar-abrir"][data-target-action="nuevo-gasto"]');
+    await page.click('[data-action="registrar-abrir"][data-target-action="gasto-elegir-forma"]');
+    await page.click('[data-escaner-a-mano]');
     await page.waitForSelector('#modal-gasto[data-open]');
 
     const form = page.locator('#modal-gasto-body form');
@@ -5584,7 +5562,9 @@ test.describe('Gastos - gastos frecuentes y Repetir (TX.12)', () => {
     await page.goto('/#gast');
     await page.waitForSelector('#sec-gast.active', { timeout: 10_000 });
 
-    await page.click('[data-action="nuevo-gasto"]');
+    await page.click('[data-action="gasto-elegir-forma"]');
+
+    await page.click('[data-escaner-a-mano]');
     await page.waitForSelector('#modal-gasto[data-open]');
     const form = page.locator('#modal-gasto-body form');
 
@@ -6157,7 +6137,6 @@ test.describe('DSK.1d - "Lo que tienes que pagar" (ADR 070 D8/D9)', () => {
 
     const panel = page.locator('#panel-vencidos');
     await expect(panel.locator('.card__title')).toHaveText('Lo que tienes que pagar');
-    await expect(page.locator('#panel-prioridades')).toBeHidden();
 
     const grupos = panel.locator('.prioridades-card__group-label');
     await expect(grupos.first()).toHaveText('Pagos vencidos');
@@ -6305,7 +6284,7 @@ test.describe('DSK.1c - "Atención hoy" deja de ser un 2x2 dependiente del estad
 
     const orden = await page.evaluate(() => {
       const wrap = document.querySelector('.atencion-hoy__avisos');
-      const sel = '#panel-distribuir-inicio, #panel-vencidos, #panel-prioridades, #panel-avisos';
+      const sel = '#panel-distribuir-inicio, #panel-vencidos, #panel-donde, #panel-avisos';
       return {
         avisosEsContents: getComputedStyle(wrap).display === 'contents',
         secuencia: [...document.querySelectorAll(sel)].map(c => c.id),
@@ -6313,7 +6292,7 @@ test.describe('DSK.1c - "Atención hoy" deja de ser un 2x2 dependiente del estad
     });
     expect(orden.avisosEsContents).toBe(true);
     expect(orden.secuencia).toEqual([
-      'panel-distribuir-inicio', 'panel-avisos', 'panel-vencidos', 'panel-prioridades',
+      'panel-distribuir-inicio', 'panel-avisos', 'panel-vencidos', 'panel-donde',
     ]);
   });
 });

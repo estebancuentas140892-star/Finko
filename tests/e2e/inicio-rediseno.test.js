@@ -1,27 +1,26 @@
 /**
- * inicio-rediseno.test.js - Inicio en el teléfono según el tablero "Finko ·
- * Inicio, rediseño" (INI.2, ADR 152).
+ * inicio-rediseno.test.js - Inicio en el teléfono: el saldo, los pagos y las
+ * hojas del pago (INI.2, ADR 152; la pantalla, según el ADR 270).
  *
  * Cubre en el navegador lo que los unitarios no pueden medir:
- * - D1 (INI.2a): el saldo centrado, el "$" volado a la mitad de la cifra y la
- *   ficha "En N cuentas" centrada.
+ * - ADR 270 D7: el saludo y el saldo alineados con las piezas, y "Dónde está
+ *   tu dinero" con Bancos y Efectivo, cada uno abriendo su grupo.
  * - D2 (INI.2a): las cuentas abiertas con su tipo debajo del nombre y "Ver mis
  *   cuentas" al pie.
- * - D3 (INI.2b): "Atención hoy" resume los pagos con un botón "Pagar".
- * - D4 (INI.2b): "Esta semana" con "Calendario", "Sale" y el recuadro del día.
+ * - ADR 284: cada pago con su botón y "Ver todos", con el lote al pie.
  * - D5 (INI.2c): la hoja "Pagos para hoy", tarjetas que se tocan enteras.
  * - D6 (INI.2d): "¿Desde qué cuenta pagas?", el aviso de lo que falta, volver
  *   al lote con las mismas casillas y pagar desde la marcada.
  * - D7 (INI.2e): "Completa el pago" reparte en el orden en que se marcan las
  *   cuentas y paga solo con el pago cubierto.
- * - D8 (INI.2f): sin nada hoy ni esta semana, Tino duerme en lugar de las dos
- *   tarjetas; con algo en una de las dos, no.
+ * - "Estás al día": sin nada por resolver.
  *
  * Reloj fijo: lo vencido y lo de hoy dependen del día del mes.
  */
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
+import { abrirLote } from './helpers/lote.js';
 
 const HOY = new Date('2026-11-16T10:00:00');
 // GAS.9c (ADR 183 D3): sin pagos, lo que vence desde la creación está vencido;
@@ -38,10 +37,6 @@ const fijo = (id, descripcion, monto, diaPago, categoria = 'Servicios') => ({
   id, descripcion, tipo: 'fijo', categoria, monto, frecuencia: 'Mensual',
   diaPago, activo: true, fechaCreacion: FIJO_CREADO,
 });
-
-// ORI.1f (ADR 215 D5): la hamaca es un premio; sale con la guía de primeros
-// pasos completa (una cuenta, un gasto y un fijo o una deuda).
-const GASTO_VIEJO = { id: 'g0', descripcion: 'Mercado', categoria: 'Mercado', monto: 42_000, fecha: '2026-11-10', cuentaId: 'c1', caracter: 'necesidad' };
 
 /** El caso del tablero: un arriendo vencido ayer, Netflix y Claro hoy, el colegio el jueves. */
 function estado(extra = {}) {
@@ -65,40 +60,29 @@ async function abrir(page, st = estado()) {
   await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
 }
 
-test.describe('INI.2a - el saldo al centro (ADR 152 D1 y D2)', () => {
+test.describe('el saldo y dónde está (ADR 152 D2, ADR 270 D4 y D7)', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test('el saldo, centrado, con el "$" volado y la ficha de Bancos', async ({ page }) => {
+  test('el saludo y el saldo empiezan donde el texto de las piezas; sin efectivo, solo Bancos', async ({ page }) => {
     await abrir(page);
-    await expect(page.locator('#hero-saldo-label')).toHaveText('Tu dinero disponible');
+    await expect(page.locator('#hero-saldo-label')).toHaveText('Hola, Linay Muñoz. Tu dinero disponible');
     await expect(page.locator('#saldo-total')).toHaveText('$3.894.400');
-    // INI.6a (ADR 181 D1): sin efectivo, la ficha es solo Bancos.
     await expect(page.locator('#saldo-bancos')).toHaveText('$3.894.400');
     await expect(page.locator('#saldo-lado-efectivo')).toBeHidden();
+    await expect(page.locator('#donde-titulo')).toHaveText('Dónde está tu dinero');
 
-    const medidas = await page.evaluate(() => {
+    const m = await page.evaluate(() => {
       const caja = (s) => document.querySelector(s).getBoundingClientRect();
-      const centro = (b) => b.left + b.width / 2;
-      const signo = document.querySelector('#saldo-total .hero-inicio__signo');
       const cifra = document.querySelector('#saldo-total .hero-inicio__cifra');
-      const valor = caja('#saldo-total');
       return {
-        ancho: window.innerWidth,
-        label: centro(caja('#hero-saldo-label')),
-        pill: centro(caja('#saldo-lado-bancos')),
-        // El monto ocupa lo que mide, centrado: "$" más cifra.
-        monto: (signo.getBoundingClientRect().left + cifra.getBoundingClientRect().right) / 2,
-        valorDentro: valor.left >= 0 && valor.right <= window.innerWidth,
-        tamSigno: parseFloat(getComputedStyle(signo).fontSize),
-        tamCifra: parseFloat(getComputedStyle(cifra).fontSize),
+        izquierdas: ['#hero-saldo-label', '#saldo-total', '#atencion-hoy-titulo', '#donde-titulo'].map(s => Math.round(caja(s).left)),
+        dentro: cifra.getBoundingClientRect().right <= window.innerWidth,
+        tam: parseFloat(getComputedStyle(cifra).fontSize),
       };
     });
-    expect(Math.abs(medidas.label - medidas.ancho / 2)).toBeLessThan(2);
-    expect(Math.abs(medidas.pill - medidas.ancho / 2)).toBeLessThan(2);
-    expect(Math.abs(medidas.monto - medidas.ancho / 2)).toBeLessThan(3);
-    expect(medidas.valorDentro).toBe(true);
-    expect(medidas.tamCifra).toBe(56);
-    expect(medidas.tamSigno).toBe(28);
+    expect(new Set(m.izquierdas).size).toBe(1);
+    expect(m.dentro).toBe(true);
+    expect(m.tam).toBeGreaterThanOrEqual(56);
   });
 
   test('las cuentas abiertas dicen su tipo y llevan a Mis cuentas', async ({ page }) => {
@@ -116,12 +100,11 @@ test.describe('INI.2a - el saldo al centro (ADR 152 D1 y D2)', () => {
     expect(sobra).toBe(0);
   });
 
-  // INI.7a (ADR 184 D1, tablero "Mejoras visuales de Inicio - Bancos,
-  // Efectivo y Atención hoy", la alternativa): dos fichas en la banda, Bancos
-  // y Efectivo con su monto, que suman el saldo. Cada una abre su grupo. En
-  // una sola línea, centradas, con los montos enteros y la banda en 268.
+  // INI.7a (ADR 184 D1) y ADR 270 D4: Bancos y Efectivo con su monto, que
+  // suman el saldo. Cada uno abre su grupo. Lado a lado si caben; si no, uno
+  // debajo del otro, siempre con los montos enteros.
   for (const ancho of [390, 360, 320]) {
-    test(`a ${ancho}, dos fichas en la banda, en una línea, y cada una abre su grupo`, async ({ page }) => {
+    test(`a ${ancho}, Bancos y Efectivo enteros, y cada uno abre su grupo`, async ({ page }) => {
       await page.setViewportSize({ width: ancho, height: 844 });
       const efectivo = { id: 'c4', nombre: 'Efectivo', banco: 'Efectivo', tipo: 'Efectivo', saldo: 120_000, activa: true, fechaCreacion: '2025-01-01T00:00:00.000Z' };
       await abrir(page, estado({ cuentas: [...CUENTAS, efectivo] }));
@@ -136,26 +119,24 @@ test.describe('INI.2a - el saldo al centro (ADR 152 D1 y D2)', () => {
         const e = document.querySelector('#saldo-lado-efectivo').getBoundingClientRect();
         const entero = (s) => { const m = document.querySelector(s); return m.scrollWidth <= m.clientWidth; };
         return {
-          centro: (b.left + e.right) / 2 - window.innerWidth / 2,
           izquierda: b.left,
           derecha: window.innerWidth - e.right,
-          espacio: e.left - b.right,
+          espacio: b.top === e.top ? e.left - b.right : e.top - b.bottom,
           mismaLinea: b.top === e.top,
-          alto: [b.height, e.height],
+          alto: Math.min(b.height, e.height),
           enteros: entero('#saldo-bancos') && entero('#saldo-efectivo'),
           flecha: document.querySelector('#saldo-fichas use[href="#i-chevron-down"]') === null,
-          banda: document.querySelector('#sec-dash .hero-inicio').getBoundingClientRect().bottom,
         };
       });
-      expect(Math.abs(medidas.centro)).toBeLessThan(2);
-      expect(medidas.izquierda).toBeGreaterThanOrEqual(16);
-      expect(medidas.derecha).toBeGreaterThanOrEqual(16);
-      expect(medidas.espacio).toBeCloseTo(8, 0);
-      expect(medidas.mismaLinea).toBe(true);
-      expect(medidas.alto).toEqual([52, 52]);
+      const lado = ancho === 320 ? 8 : 10;
+      expect(medidas.izquierda).toBeCloseTo(lado, 0);
+      expect(medidas.derecha).toBeCloseTo(lado, 0);
+      // Sin aire: los separa una línea, no el hueco entre dos piezas (ADR 285 D2).
+      expect(medidas.espacio).toBeCloseTo(0, 0);
+      if (ancho === 390) expect(medidas.mismaLinea).toBe(true);
+      expect(medidas.alto).toBeGreaterThanOrEqual(52);
       expect(medidas.enteros).toBe(true);
       expect(medidas.flecha).toBe(true);
-      if (ancho === 390) expect(medidas.banda).toBe(268);
 
       await page.click('#saldo-lado-efectivo');
       await expect(page.locator('#saldo-lado-efectivo')).toHaveAttribute('aria-expanded', 'true');
@@ -203,134 +184,70 @@ test.describe('INI.2a - el saldo al centro (ADR 152 D1 y D2)', () => {
   });
 });
 
-// INI.6d (ADR 181 D4): a la densidad de muchos Android (2,625) la junta del
-// encabezado y el saldo caía a medio píxel físico y pintaba una raya oscura
-// que aparecía al desplazar. El saldo monta 1 px sobre el encabezado.
-test.describe('INI.6d - la junta del encabezado y el saldo sin raya', () => {
+// INI.6d (ADR 181 D4): entre el encabezado y el saldo no puede verse una raya.
+// Con el ADR 270 los dos van sobre el mismo papel, sin fondo propio.
+test.describe('INI.6d - el encabezado y el saldo sin junta', () => {
   test.use({ viewport: { width: 412, height: 640 }, deviceScaleFactor: 2.625 });
 
-  test('el saldo monta 1 px sobre el encabezado y ninguna fila de la junta es más oscura', async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await abrir(page);
-    await page.click('#saldo-lado-bancos');
-    const junta = await page.evaluate(() => ({
-      encabezado: document.querySelector('#sec-dash .perfil-inicio').getBoundingClientRect().bottom,
-      saldo: document.querySelector('#sec-dash .hero-inicio').getBoundingClientRect().top,
-    }));
-    expect(junta.saldo).toBe(junta.encabezado - 1);
-    // Con el puntero encima (una ventana angosta con mouse), el saldo no se
-    // levanta: "levantar lo que se pulsa" es de las tarjetas de escritorio.
-    await page.hover('#saldo-lado-bancos');
-    expect(await page.locator('#sec-dash .hero-inicio').evaluate(el => getComputedStyle(el).transform)).toBe('none');
-    await page.mouse.move(400, 600);
-    // Varias posiciones del desplazamiento: la raya dependía de la fase.
-    for (const y of [0, 7.3, 13.7, 30.1]) {
-      const sy = await page.evaluate((yy) => { window.scrollTo(0, yy); return window.scrollY; }, y);
-      // Una franja de 8 px centrada en la junta, a la izquierda: ahí no pasan
-      // los anillos ni el texto.
-      const png = await page.screenshot({ clip: { x: 8, y: junta.encabezado - sy - 4, width: 24, height: 8 } });
-      const filas = await page.evaluate(async (b64) => {
-        const img = document.createElement('img');
-        img.src = `data:image/png;base64,${b64}`;
-        await img.decode();
-        const c = document.createElement('canvas');
-        c.width = img.width; c.height = img.height;
-        const ctx = c.getContext('2d');
-        ctx.drawImage(img, 0, 0);
-        const datos = ctx.getImageData(0, 0, c.width, c.height).data;
-        const lum = [];
-        for (let f = 0; f < c.height; f++) {
-          let suma = 0;
-          for (let x = 0; x < c.width; x++) {
-            const i = (f * c.width + x) * 4;
-            suma += (datos[i] + datos[i + 1] + datos[i + 2]) / 3;
-          }
-          lum.push(suma / c.width);
-        }
-        return lum;
-      }, png.toString('base64'));
-      const media = filas.reduce((a, b) => a + b, 0) / filas.length;
-      for (const l of filas) expect(Math.abs(l - media), `desplazado ${y}`).toBeLessThan(8);
-    }
-  });
+  for (const tema of ['light', 'dark']) {
+    test(`tema ${tema}: ninguno de los dos pinta su fondo, ni borde ni sombra`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: tema });
+      await abrir(page);
+      const fondos = await page.evaluate(() => ['.perfil-inicio', '.hero-inicio'].map(s => {
+        const c = getComputedStyle(document.querySelector(`#sec-dash ${s}`));
+        return [c.backgroundImage, c.backgroundColor, c.borderBottomWidth, c.borderTopWidth, c.boxShadow].join(' ');
+      }));
+      const nada = 'none rgba(0, 0, 0, 0) 0px 0px none';
+      expect(fondos).toEqual([nada, nada]);
+    });
+  }
 });
 
-test.describe('INI.7b - Atención hoy en filas y Esta semana con el día (ADR 184 D2, ADR 152 D4)', () => {
+test.describe('INI.7b - los pagos de Inicio (ADR 284 D2)', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  // INI.7b (ADR 184 D2, tablero "Mejoras visuales de Inicio - Bancos,
-  // Efectivo y Atención hoy"): cada compromiso es una fila de 84 con logo,
-  // nombre, estado con ícono y palabra, y valor; "Pagar los N" al pie.
-  test('cada pago es una fila y "Pagar los 3" abre el lote', async ({ page }) => {
+  test('tres a la vista, cada uno con su botón; "Ver todos" los trae y ofrece marcar varios juntos', async ({ page }) => {
     await abrir(page);
-    const hoy = page.locator('#panel-atencion-hoy');
-    await expect(hoy.locator('.atencion-hoy__titulo')).toHaveText('Atención hoy');
-    await expect(hoy.locator('.atencion-hoy__resumen')).toHaveText('3 pagos por $1.453.900');
-    await expect(hoy.locator('[data-action="atencion-hoy-ver"]')).toHaveCount(0);
-    await expect(hoy.locator('.atencion-hoy__fila--destacada')).toHaveCount(0);
-    const filas = hoy.locator('.atencion-hoy__lista--pagos .fila-atencion');
-    await expect(filas.locator('.fila-atencion__nombre')).toHaveText(['Arriendo', 'Plan Claro', 'Netflix']);
-    await expect(filas.locator('.fila-atencion__estado')).toHaveText(['Venció ayer', 'Vence hoy', 'Vence hoy']);
-    // SIT.1b (ADR 202 D1): el valor arriba a la derecha; abajo, solo para el lector.
-    await expect(filas.locator('.fila__der .fila__cifra')).toHaveText(['$1.350.000', '$65.000', '$38.900']);
-    await expect(filas.locator('.fila-atencion__valor.sr-only')).toHaveText(['$1.350.000', '$65.000', '$38.900']);
-    await expect(filas.nth(0).locator('.fila-atencion__estado--vencido use')).toHaveAttribute('href', '#i-alert');
-    await expect(filas.nth(1).locator('.fila-atencion__estado--hoy use')).toHaveAttribute('href', '#i-clock');
-    const pagar = hoy.locator('[data-action="inicio-pagar-lote"]');
-    await expect(pagar).toHaveText('Pagar los 3');
-    await expect(pagar).toHaveAttribute('aria-label', 'Pagar los 3 pagos para hoy');
-    const medidas = await page.evaluate(() => {
-      const caja = (s) => document.querySelector(s).getBoundingClientRect();
-      const filas = [...document.querySelectorAll('#panel-atencion-hoy .fila-atencion__control')].map(b => Math.round(b.getBoundingClientRect().height));
-      const logo = caja('#panel-atencion-hoy .fila-atencion__logo');
-      const valor = document.querySelector('#panel-atencion-hoy .fila__cifra');
-      return {
-        filas,
-        logo: [Math.round(logo.width), Math.round(logo.height)],
-        boton: Math.round(caja('#panel-atencion-hoy [data-action="inicio-pagar-lote"]').height),
-        sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-        cifras: getComputedStyle(valor).fontVariantNumeric,
-      };
-    });
-    // SIT.1b (ADR 202 R8): la fila mide lo que trae; con nombres cortos, las tres igual.
-    expect(medidas).toEqual({ filas: [66, 66, 66], logo: [40, 40], boton: 48, sobra: 0, cifras: 'tabular-nums' });
-    await pagar.click();
+    const lista = page.locator('#panel-atencion-hoy');
+    await expect(lista.locator('.res-textos')).toHaveText(['El arriendo venció ayer', 'El plan Claro vence hoy', 'Netflix vence hoy']);
+    await expect(lista.locator('.res-monto')).toHaveText(['$1.350.000', '$65.000', '$38.900']);
+    await expect(lista.locator('.res-boton')).toHaveText(['Ya lo pagué', 'Ya lo pagué', 'Ya lo pagué']);
+    // Lo que queda: 3.894.400 menos 2.135.916.
+    await expect(lista.locator('a[href="#agenda"]')).toContainText('4 pagos hasta el 30. Te quedan libres $1.758.484.');
+    const m = await page.evaluate(() => ({
+      altos: [...document.querySelectorAll('#panel-atencion-hoy :is(a, button)')].map(b => Math.round(b.getBoundingClientRect().height)),
+      sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      cifras: getComputedStyle(document.querySelector('#panel-atencion-hoy .ini-cifra')).fontVariantNumeric,
+    }));
+    for (const alto of m.altos) expect(alto).toBeGreaterThanOrEqual(44);
+    expect(m.sobra).toBe(0);
+    expect(m.cifras).toContain('tabular-nums');
+
+    await lista.getByRole('button', { name: 'Ver todos (4)' }).click();
+    const hoja = page.locator('#modal-resolver[data-open]');
+    await expect(hoja.locator('.res-fila')).toHaveCount(4);
+    await expect(hoja.locator('.res-textos').last()).toContainText('El colegio vence el jueves');
+    await hoja.getByRole('button', { name: 'Marcar varios pagos juntos' }).click();
+    await expect(page.locator('#modal-resolver[data-open]')).toHaveCount(0);
     await expect(page.locator('#modal-pago-lote')).toHaveAttribute('data-open', '');
     await expect(page.locator('#modal-pago-lote .lote-row__check:checked')).toHaveCount(3);
   });
 
-  test('tocar un pago abre el lote con solo ese marcado', async ({ page }) => {
+  test('el botón de un pago lo paga solo a él y se puede deshacer (ADR 277 D2)', async ({ page }) => {
     await abrir(page);
-    const fila = page.locator('#panel-atencion-hoy .fila-atencion__control', { hasText: 'Netflix' });
+    const fila = page.locator('#panel-atencion-hoy .res-fila', { hasText: 'Netflix' });
+    const boton = fila.locator('button');
     // TEL.1c (ADR 199 D18): el nombre empieza por lo que se ve.
-    await expect(fila).toHaveAttribute('aria-label', 'Netflix, pagar');
-    await fila.click();
-    const lote = page.locator('#modal-pago-lote');
-    await expect(lote).toHaveAttribute('data-open', '');
-    await expect(lote.locator('.lote-row__check')).toHaveCount(3);
-    await expect(lote.locator('.lote-row__check:checked')).toHaveCount(1);
-    await expect(lote.locator('.lote-row', { has: page.locator('.lote-row__check:checked') })).toContainText('Netflix');
-    // GAS.20f (ADR 209 D12): en el teléfono, el total va en el papel.
-    await expect(lote.locator('[data-role="lote-cifra"] .papel__monto')).toHaveText('$38.900');
-  });
-
-  test('Esta semana: "Calendario", "Sale" y el día al lado, a 28 de Atención hoy', async ({ page }) => {
-    await abrir(page);
-    const semana = page.locator('#panel-prioridades');
-    await expect(semana.locator('.esta-semana__calendario')).toHaveAttribute('href', '#agenda');
-    await expect(semana.locator('.esta-semana__totales')).toHaveText(/^\s*Sale \$682\.016\s*$/);
-    const fila = semana.locator('.esta-semana__fila');
+    await expect(boton).toHaveAttribute('aria-label', 'Ya lo pagué. Netflix vence hoy');
+    await boton.click();
+    const hoja = page.locator('#modal-fijo[data-open]');
+    await expect(hoja).toBeVisible();
+    await expect(page.locator('#modal-pago-lote[data-open]')).toHaveCount(0);
+    await hoja.locator('[data-action="fijo-con"]').first().click();
+    await expect(page.locator('.fk-toast')).toContainText('Pagaste Netflix');
+    await expect(fila).toHaveCount(0);
+    await page.locator('.fk-toast__accion', { hasText: 'Deshacer' }).click();
     await expect(fila).toHaveCount(1);
-    // SIT.2c (ADR 203 D8): la teja dice el día y el número; "en 3 días" y
-    // el tipo solo los oye el lector.
-    await expect(fila.locator('.esta-semana__cuando')).toHaveText('Jue19');
-    await expect(fila.locator('.esta-semana__lector')).toHaveText(/^Gasto fijo, Jue 19, en 3 días: -\$682\.016$/);
-    await expect(fila.locator('.esta-semana__monto')).toHaveText('-$682.016');
-    // Las tarjetas entran con un desliz: se mide cuando ya se asentaron.
-    await expect.poll(() => page.evaluate(() => Math.round(
-      document.querySelector('#panel-prioridades').getBoundingClientRect().top
-      - document.querySelector('#panel-atencion-hoy').getBoundingClientRect().bottom,
-    ))).toBe(28);
   });
 });
 
@@ -339,7 +256,7 @@ test.describe('INI.2c - la hoja "Pagos para hoy" (ADR 152 D5; GAS.20f, ADR 209 D
 
   test('cada pago va en el papel con su logo y su estado; "Pagas en total" y "Sale de"', async ({ page }) => {
     await abrir(page);
-    await page.locator('#panel-atencion-hoy [data-action="inicio-pagar-lote"]').click();
+    await abrirLote(page);
     const hoja = page.locator('#modal-pago-lote');
     await expect(hoja).toHaveAttribute('data-open', '');
     await expect(hoja.locator('#modal-pago-lote-title')).toHaveText('Pagos para hoy');
@@ -383,7 +300,7 @@ test.describe('INI.2d - "¿Desde qué cuenta pagas?" (ADR 152 D6)', () => {
   // tocando "Sale de" en el papel del lote.
   async function hastaLaCuenta(page) {
     await abrir(page);
-    await page.locator('#panel-atencion-hoy [data-action="inicio-pagar-lote"]').click();
+    await abrirLote(page);
     await page.locator('#modal-pago-lote [data-action="compromisos-lote-cuenta"]').click();
     const hoja = page.locator('.modal--cuenta-pago');
     await expect(hoja.locator('#cuenta-pref-title')).toHaveText('¿Desde qué cuenta pagas?');
@@ -405,7 +322,7 @@ test.describe('INI.2d - "¿Desde qué cuenta pagas?" (ADR 152 D6)', () => {
 
   test('volver regresa al lote con las mismas casillas', async ({ page }) => {
     await abrir(page);
-    await page.locator('#panel-atencion-hoy [data-action="inicio-pagar-lote"]').click();
+    await abrirLote(page);
     const lote = page.locator('#modal-pago-lote');
     await lote.locator('.lote-row').nth(2).click();
     await lote.locator('[data-action="compromisos-lote-cuenta"]').click();
@@ -420,7 +337,7 @@ test.describe('INI.2d - "¿Desde qué cuenta pagas?" (ADR 152 D6)', () => {
 
   test('GAS.20f: "Pagar 3 pagos" sale de Bancolombia sin otra hoja, y Atención hoy queda sin pagos', async ({ page }) => {
     await abrir(page);
-    await page.locator('#panel-atencion-hoy [data-action="inicio-pagar-lote"]').click();
+    await abrirLote(page);
     const hoja = page.locator('#modal-pago-lote');
     await hoja.locator('[data-action="compromisos-confirmar-lote"]').click();
     await expect(hoja).not.toHaveAttribute('data-open', '');
@@ -436,7 +353,7 @@ test.describe('INI.2e - "Completa el pago" (ADR 152 D7)', () => {
 
   test('Bogotá no alcanza: Nequi completa los $80.000 y el pago sale de las dos', async ({ page }) => {
     await abrir(page);
-    await page.locator('#panel-atencion-hoy [data-action="inicio-pagar-lote"]').click();
+    await abrirLote(page);
     await page.locator('#modal-pago-lote [data-action="compromisos-lote-cuenta"]').click();
     const cuenta = page.locator('.modal--cuenta-pago').first();
     await cuenta.locator('.cuenta-pago__opcion').nth(0).click();
@@ -469,7 +386,7 @@ test.describe('INI.2e - "Completa el pago" (ADR 152 D7)', () => {
 
   test('volver desde "Completa el pago" regresa a la cuenta con Bogotá marcada', async ({ page }) => {
     await abrir(page);
-    await page.locator('#panel-atencion-hoy [data-action="inicio-pagar-lote"]').click();
+    await abrirLote(page);
     await page.locator('#modal-pago-lote [data-action="compromisos-lote-cuenta"]').click();
     await page.locator('.modal--cuenta-pago .cuenta-pago__opcion').nth(0).click();
     await page.locator('.modal--cuenta-pago [data-role="confirmar"]').click();
@@ -480,156 +397,28 @@ test.describe('INI.2e - "Completa el pago" (ADR 152 D7)', () => {
   });
 });
 
-test.describe('INI.2f - "Todo al día" (ADR 152 D8)', () => {
+test.describe('INI.2f - "Estás al día" (ADR 284 D4)', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  // INI.4 (ADR 155): la hamaca del tablero "Inicio · Tino descansa".
-  test('sin nada hoy ni esta semana, Tino descansa en su hamaca en lugar de las dos tarjetas', async ({ page }) => {
-    await abrir(page, estado({ compromisos: [fijo('k9', 'Seguro', 90_000, 28)], gastos: [GASTO_VIEJO] }));
-    const tino = page.locator('#panel-todo-al-dia');
-    await expect(tino).toBeVisible();
-    await expect(tino.getByRole('heading', { level: 2 })).toHaveText('¡Fuera preocupaciones!');
-    await expect(tino.locator('.todo-al-dia__texto')).toHaveText('No tienes pagos pendientes hoy ni esta semana.');
-    await expect(tino.locator('img')).toHaveAttribute('src', 'assets/tino/tino-hamaca.svg');
-    await expect(tino.locator('img')).toHaveAttribute('alt', '');
-    await expect(page.locator('#panel-atencion-hoy')).toBeHidden();
-    await expect(page.locator('#panel-prioridades')).toBeHidden();
-    // Como el tablero "Mejoras visuales de Inicio" a 390 x 844 (INI.6b, ADR
-    // 181 D2): la hamaca de 300, colgada 10 px sobre el borde del saldo,
-    // centrada; el título en 599 y nada que desplazar (las celdas entran con
-    // un desliz: se mide cuando se asientan). El ancho se lee sin el vaivén.
-    await expect.poll(() => page.evaluate(() => {
-      const caja = (s) => document.querySelector(s).getBoundingClientRect();
-      const saldo = caja('#sec-dash .hero-inicio');
-      const hamaca = caja('#panel-todo-al-dia .todo-al-dia__mece');
-      const ancho = document.querySelector('#panel-todo-al-dia .todo-al-dia__mece').offsetWidth;
-      const titulo = caja('#panel-todo-al-dia .todo-al-dia__titulo');
-      return Math.abs(saldo.bottom - 10.4 - hamaca.top) < 2
-        && Math.abs(hamaca.left + hamaca.width / 2 - 195) < 2
-        && ancho === 300
-        && Math.abs(titulo.top - 599) < 3
-        && document.scrollingElement.scrollHeight <= window.innerHeight;
-    })).toBe(true);
-    // La hamaca se pinta encima del saldo: los ganchos no quedan tapados. No
-    // recibe toques, así que se le prestan solo para preguntar qué se pinta.
-    const encima = await page.evaluate(() => {
-      const s = document.querySelector('#sec-dash .hero-inicio').getBoundingClientRect();
-      const mece = document.querySelector('#panel-todo-al-dia .todo-al-dia__mece');
-      const h = mece.getBoundingClientRect();
-      const toques = getComputedStyle(mece).pointerEvents;
-      mece.style.pointerEvents = 'auto';
-      const el = document.elementFromPoint(h.left + h.width * 0.044, s.bottom - 3);
-      mece.style.pointerEvents = '';
-      return toques === 'none' && (el?.classList.contains('todo-al-dia__tino') ?? false);
-    });
-    expect(encima).toBe(true);
-  });
+  // Pagado el 10: no queda nada en noviembre.
+  const PAGADO = { id: 'g9', descripcion: 'Seguro', categoria: 'Servicios', monto: 90_000, fecha: '2026-11-10', cuentaId: 'c1', compromisoId: 'k9', fechaCreacion: '2026-11-10T15:00:00.000Z' };
+  const alDia = () => estado({ compromisos: [fijo('k9', 'Seguro', 90_000, 10)], gastos: [PAGADO] });
 
-  // INI.6b (ADR 181 D2): Tino y su mensaje se ven enteros, sin desplazar,
-  // sobre "Registrar" con 12 de aire, en cualquier alto; la medida sale del
-  // navegador, así que también con la letra del sistema más grande y al
-  // cambiar el alto de la ventana.
-  const cabeSobreRegistrar = (page) => page.evaluate(() => {
-    const caja = (s) => document.querySelector(s).getBoundingClientRect();
-    const texto = caja('#panel-todo-al-dia .todo-al-dia__texto');
-    const fab = caja('.nav-item--registrar .nav-item__fab');
-    const saldo = caja('#sec-dash .hero-inicio');
-    const hamaca = caja('#panel-todo-al-dia .todo-al-dia__mece');
-    return window.scrollY === 0 && texto.bottom <= fab.top - 11 && hamaca.top < saldo.bottom && texto.height > 0;
-  });
-
-  for (const [ancho, alto] of [[360, 640], [375, 667], [412, 915]]) {
-    test(`a ${ancho} x ${alto}, Tino y su mensaje caben sobre "Registrar"`, async ({ page }) => {
-      await page.setViewportSize({ width: ancho, height: alto });
-      await abrir(page, estado({ compromisos: [fijo('k9', 'Seguro', 90_000, 28)], gastos: [GASTO_VIEJO] }));
-      await expect(page.locator('#panel-todo-al-dia')).toBeVisible();
-      await expect.poll(() => cabeSobreRegistrar(page)).toBe(true);
+  for (const [ancho, letra] of [[320, 16], [320, 20.8], [412, 16]]) {
+    test(`a ${ancho} con la letra a ${letra}, lo dice y nada se sale`, async ({ page }) => {
+      await page.setViewportSize({ width: ancho, height: 640 });
+      await abrir(page, alDia());
+      await page.addStyleTag({ content: `html { font-size: ${letra}px; }` });
+      await expect(page.locator('#atencion-hoy-titulo')).toHaveText('Estás al día');
+      await expect(page.locator('#panel-atencion-hoy .res-fila')).toHaveCount(0);
+      const sobra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(sobra).toBe(0);
     });
   }
 
-  // TEL.1b (ADR 199 D9 y D10): a 320 la cifra del saldo va a 51 (el lienzo
-  // pide 52; antes el 14,4 % del ancho la dejaba en 46) y la hamaca llega a
-  // su mínimo: como en el lienzo, se acepta desplazar unos px y al final el
-  // mensaje termina sobre "Registrar".
-  test('a 320 x 568 manda el mínimo de la hamaca y, al desplazar, el mensaje termina sobre "Registrar"', async ({ page }) => {
-    await page.setViewportSize({ width: 320, height: 568 });
-    await abrir(page, estado({ compromisos: [fijo('k9', 'Seguro', 90_000, 28)], gastos: [GASTO_VIEJO] }));
-    await expect(page.locator('#panel-todo-al-dia')).toBeVisible();
-    await page.waitForTimeout(400);
-    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    await page.waitForTimeout(300);
-    const m = await page.evaluate(() => {
-      const caja = (s) => document.querySelector(s).getBoundingClientRect();
-      return {
-        texto: caja('#panel-todo-al-dia .todo-al-dia__texto').bottom,
-        fab: caja('.nav-item--registrar .nav-item__fab').top,
-        hamaca: caja('#panel-todo-al-dia .todo-al-dia__mece').width,
-        desplaza: document.documentElement.scrollHeight - window.innerHeight,
-      };
-    });
-    expect(m.hamaca).toBeGreaterThanOrEqual(120);
-    expect(m.desplaza).toBeLessThan(80);
-    expect(m.texto).toBeLessThanOrEqual(m.fab - 8);
-  });
-
-  test('con la letra más grande y al cambiar el alto, la hamaca se vuelve a medir', async ({ page }) => {
-    await page.setViewportSize({ width: 375, height: 667 });
-    await abrir(page, estado({ compromisos: [fijo('k9', 'Seguro', 90_000, 28)], gastos: [GASTO_VIEJO] }));
-    await expect.poll(() => cabeSobreRegistrar(page)).toBe(true);
-    const anchoDe = () => page.locator('#panel-todo-al-dia .todo-al-dia__mece').evaluate(el => el.offsetWidth);
-    const antes = await anchoDe();
-    await page.addStyleTag({ content: 'html { font-size: 20px; }' });
-    await expect.poll(() => cabeSobreRegistrar(page)).toBe(true);
-    expect(await anchoDe()).toBeLessThan(antes);
-    await page.setViewportSize({ width: 375, height: 812 });
-    await expect.poll(anchoDe).toBeGreaterThan(antes);
-    await expect.poll(() => cabeSobreRegistrar(page)).toBe(true);
-  });
-
-  // INI.6c (ADR 181 D3): se mece Tino con su hamaca; la luna se queda quieta.
-  test('Tino se mece y la luna no; con "reducir movimiento" nada se mueve', async ({ page }) => {
-    await abrir(page, estado({ compromisos: [fijo('k9', 'Seguro', 90_000, 28)], gastos: [GASTO_VIEJO] }));
-    const tino = page.locator('#panel-todo-al-dia .todo-al-dia__tino');
-    const luna = page.locator('#panel-todo-al-dia .todo-al-dia__luna');
-    await expect(tino).toBeVisible();
-    expect(await tino.evaluate(el => getComputedStyle(el).animationName)).toBe('todo-al-dia-mece');
-    expect(await luna.evaluate(el => getComputedStyle(el).animationName)).toBe('none');
-    expect(await page.locator('#panel-todo-al-dia .todo-al-dia__mece').evaluate(el => getComputedStyle(el).animationName)).toBe('none');
-    // La luna es el disco del dibujo: centrada en la caja, el 74,4 % de su ancho.
-    const geo = await page.evaluate(() => {
-      const caja = document.querySelector('#panel-todo-al-dia .todo-al-dia__mece').getBoundingClientRect();
-      const l = document.querySelector('#panel-todo-al-dia .todo-al-dia__luna').getBoundingClientRect();
-      return { centro: l.left + l.width / 2 - (caja.left + caja.width / 2), ancho: l.width / caja.width, redonda: Math.abs(l.width - l.height) < 0.5 };
-    });
-    expect(Math.abs(geo.centro)).toBeLessThan(1);
-    expect(geo.ancho).toBeCloseTo(0.744, 2);
-    expect(geo.redonda).toBe(true);
-    // Mientras Tino cambia de ladeo, la luna no se mueve dentro de su caja
-    // (la caja entra con el desliz de las celdas, así que se mide contra ella).
-    const foto = () => page.evaluate(() => {
-      const caja = document.querySelector('#panel-todo-al-dia .todo-al-dia__mece').getBoundingClientRect();
-      const l = document.querySelector('#panel-todo-al-dia .todo-al-dia__luna').getBoundingClientRect();
-      return {
-        luna: [l.left - caja.left, l.top - caja.top, l.width, l.height].map(n => Math.round(n * 100) / 100).join(),
-        tino: getComputedStyle(document.querySelector('#panel-todo-al-dia .todo-al-dia__tino')).transform,
-      };
-    });
-    const antes = await foto();
-    await expect.poll(async () => (await foto()).tino).not.toBe(antes.tino);
-    expect((await foto()).luna).toBe(antes.luna);
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    expect(await tino.evaluate(el => getComputedStyle(el).animationName)).toBe('none');
-  });
-
-  test('con pagos hoy o algo esta semana, Tino no sale', async ({ page }) => {
-    await abrir(page);
-    await expect(page.locator('#panel-todo-al-dia')).toBeHidden();
-    await expect(page.locator('#panel-atencion-hoy')).toBeVisible();
-  });
-
-  test('escritorio no cambia: Tino no sale', async ({ page }) => {
+  test('escritorio no cambia: no sale', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await abrir(page, estado({ compromisos: [] }));
-    await expect(page.locator('#panel-todo-al-dia')).toBeHidden();
+    await expect(page.locator('#panel-atencion-hoy')).toBeHidden();
   });
 });

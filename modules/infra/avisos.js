@@ -34,9 +34,11 @@ import { apartadosProximos, estaListoParaReiniciar } from '../dominio/apartados/
 import { estadoPrestamo, calcularPendiente } from '../dominio/personales/logic.js';
 import { estadoDistribucion } from '../dominio/tesoreria/logic.js';
 import { estadosDebitosAutomaticos } from '../dominio/agenda/logic.js';
+import { recordatoriosParaAvisar } from '../dominio/agenda/recordatorios.js';
 import { fechaMetaAlcanzada } from '../dominio/metas/logic.js';
 import { progresoCompromiso, aportadoEnPeriodo } from '../dominio/ahorro/logic.js';
 import { diasHastaFecha } from './bolsas.js';
+import { ve, nivelActual } from './nivel.js';
 import { ocurrenciasEnMes, frecuenciaPrincipalIngresos } from './vencimientos.js';
 import { pagosPendientesDelMes } from './estado-obligacion.js';
 import { leerSesion } from './nube.js';
@@ -66,6 +68,9 @@ export const TIPOS_AVISO = Object.freeze([
   'meta-alcanzada',
   'avances-seguidos',
   'fondo-compromiso',
+  'cuota-terminada',
+  // MEJ.6c (ADR 292): los recordatorios que la persona puso en el Calendario.
+  'recordatorio',
 ]);
 
 /** Severidades de mayor a menor. El orden del array ES el ranking. */
@@ -102,6 +107,12 @@ export const DIAS_APARTADO_PROXIMO = 7;
  * va sola, sin pedir que nadie la descarte.
  */
 export const DIAS_META_ALCANZADA = 7;
+
+/**
+ * Días que una compra a cuotas recién pagada sigue siendo novedad (CUO.2,
+ * ADR 247 D3): la misma semana de la meta alcanzada, y por la misma razón.
+ */
+export const DIAS_CUOTA_TERMINADA = 7;
 
 /**
  * Días antes del cierre del período en que el compromiso del fondo que falta
@@ -338,6 +349,24 @@ function _deApartados(apartados, hoyISO) {
 }
 
 /**
+ * Los recordatorios propios (MEJ.6c, ADR 292), desde sus días de aviso hasta
+ * el día. Interrumpen (severidad alta): la persona pidió que le avisaran. No
+ * son de dinero: los pagos ya avisan por su lado.
+ */
+function _deRecordatorios(recordatorios, hoyISO) {
+  return recordatoriosParaAvisar(recordatorios, hoyISO).map(({ recordatorio: r, fecha, dias }) => _aviso({
+    tipo:      'recordatorio',
+    severidad: 'alta',
+    id:        r.id,
+    nombre:    r.concepto,
+    dias,
+    sentido:   'restante',
+    seccion:   'agenda',
+    extra:     { fecha, hora: r.hora ?? null },
+  }));
+}
+
+/**
  * Metas alcanzadas en la última semana (INI.1, ADR 149 D4). Revisa la
  * alternativa que el ADR 066 había rechazado ("meta alcanzada" como noticia
  * de hace un rato): ahora es una novedad con fecha de vencimiento, no un
@@ -360,6 +389,35 @@ function _deMetas(metas, hoyISO) {
       dias,
       sentido:   'atraso',
       seccion:   'metas',
+    }));
+  }
+  return out;
+}
+
+/**
+ * Compras a cuotas que terminaste de pagar en la última semana (CUO.2,
+ * ADR 247 D3). La fecha es el día en que Finko bajó la cuota de la tarjeta
+ * (`cuotaTerminada`, la pone `gastos/index.js`); `monto` es lo que bajó.
+ * Severidad baja: es para enterarse, nunca despierta el teléfono.
+ */
+function _deCuotasTerminadas(compromisos, gastos, hoyISO) {
+  const out = [];
+  for (const g of Array.isArray(gastos) ? gastos : []) {
+    if (!g?.consumoTC || !g.cuotaTerminada || !(Number(g.cuotas) > 1)) continue;
+    const tarjeta = (compromisos ?? []).find(c => c?.id === g.compromisoId);
+    if (!tarjeta) continue;
+    const dias = _diasTranscurridos(g.cuotaTerminada, hoyISO);
+    if (dias === null || dias > DIAS_CUOTA_TERMINADA || g.cuotaTerminada > hoyISO) continue;
+    out.push(_aviso({
+      tipo:      'cuota-terminada',
+      severidad: 'baja',
+      id:        g.id,
+      nombre:    String(g.nota ?? '').trim() || String(g.compra?.negocio ?? '').trim() || g.categoria || 'Tu compra',
+      monto:     Math.round((Number(g.monto) || 0) / Number(g.cuotas)),
+      dias,
+      sentido:   'atraso',
+      seccion:   'compromisos',
+      extra:     { tarjeta: tarjeta.descripcion ?? '', cuotas: Number(g.cuotas), cuotaNueva: Number(tarjeta.cuotaMensual) || 0 },
     }));
   }
   return out;
@@ -665,6 +723,7 @@ export function hayDatosParaRespaldar({
  *        el mes en que el usuario ya revisó sus suscripciones (SUS.1c).
  * @param {object|null} [params.ahorro] `S.ahorro`: el compromiso del fondo (AHO.3, ADR 214).
  *        Sin él no hay `fondo-compromiso`.
+ * @param {object[]} [params.recordatorios] `S.recordatorios` (MEJ.6c, ADR 292).
  * @param {string} params.hoyISO         'YYYY-MM-DD' de referencia (inyectable).
  * @returns {Aviso[]} `[]` si `hoyISO` no es una fecha con forma válida.
  */
@@ -684,6 +743,7 @@ export function recolectarAvisos({
   nubePorDecidir = false,
   suscripcionesRevisadas = null,
   ahorro       = null,
+  recordatorios = [],
   hoyISO,
 } = {}) {
   const m = _RX_HOY.exec(String(hoyISO ?? ''));
@@ -728,6 +788,8 @@ export function recolectarAvisos({
     ..._deNube(nubePorDecidir),
     ..._deSuscripciones(compromisos, hoyISO.slice(0, 7), suscripcionesRevisadas),
     ..._deAvances(compromisos, gastos, hoyISO),
+    ..._deCuotasTerminadas(compromisos, gastos, hoyISO),
+    ..._deRecordatorios(recordatorios, hoyISO),
   ];
 
   return avisos.sort((a, b) => {
@@ -815,8 +877,17 @@ export function avisosDeHoy(state, hoyISO) {
       nubePorDecidir: leerSesion()?.porDecidir === true,
       suscripcionesRevisadas: state.config?.suscripcionesRevisadas ?? null,
       ahorro:       state.ahorro ?? null,
+      recordatorios: state.recordatorios ?? [],
       hoyISO,
     }),
     state.config?.avisosPorSeccion,
-  );
+  ).filter(a => !_AVISOS_DE_CONSEJO.has(a.tipo) || ve('consejos', nivelActual(state.config)));
 }
+
+/**
+ * Avisos que son un consejo y no un hecho (ADR 230 D14): Avanzado no los ve.
+ * "Tus avances" cuenta un patrón para enseñar que cuesta; "Tus suscripciones"
+ * invita a revisar lo que se cobra solo (D16). Quien ya lo sabe no necesita
+ * que se lo repitan.
+ */
+const _AVISOS_DE_CONSEJO = new Set(['avances-seguidos', 'suscripciones-varias']);

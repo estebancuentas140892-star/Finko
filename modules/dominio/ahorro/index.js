@@ -11,6 +11,7 @@
  *   cambian compromisos (porque el objetivo del fondo depende de los gastos fijos).
  */
 
+import { ponerSabido } from '../../ui/formulario-sabido.js';
 import { leerGuardadoEn, validarGuardadoEn } from '../../infra/guardado-en.js';
 import { miles, desdeMiles } from '../../infra/miles.js';
 import { S, EventBus }              from '../../core/state.js';
@@ -380,7 +381,12 @@ function _guardarFondo(form) {
 
   const yaActivo = S.ahorro?.fondoEmergencia?.activo === true;
   // AH.9 (ADR 174 D2): dónde está, solo referencia.
-  S.ahorro.fondoEmergencia = { activo: true, metaMeses, montoActual, guardadoEn: leerGuardadoEn(datos) };
+  // Lo que se respondió en Inicio (si se puede usar hoy, ADR 270 D9) se conserva.
+  const { acceso, accesoHasta } = S.ahorro?.fondoEmergencia ?? {};
+  S.ahorro.fondoEmergencia = {
+    activo: true, metaMeses, montoActual, guardadoEn: leerGuardadoEn(datos),
+    ...(acceso ? { acceso, accesoHasta: accesoHasta ?? null } : {}),
+  };
   _actualizarCompletado();
   save();
   EventBus.emit('state:change', { section: 'ahorro' });
@@ -431,7 +437,7 @@ async function _desactivarFondo() {
 
 // ── ACCIONES: APORTES (J.1b) ─────────────────────────────────────
 
-function _nuevoAporte() {
+function _nuevoAporte(el) {
   const overlay = _getOverlay();
   if (!overlay) return;
 
@@ -451,6 +457,7 @@ function _nuevoAporte() {
       _guardarAporte(form);
     });
     if (papel) _wireAporteFondoPapel(form);
+    ponerSabido(form, { monto: el?.dataset?.monto });
   }
   abrirModal(overlay);
 }

@@ -1,190 +1,165 @@
 /**
- * primeros-pasos.js - "Tus primeros pasos" de Inicio en el teléfono (ORI.1f,
- * [ADR 215](../../docs/DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D5).
+ * primeros-pasos.js - lo que Inicio muestra en el teléfono mientras no hay
+ * casi nada anotado (INI.10,
+ * [ADR 271](../../docs/DECISIONS/271-primer-uso-nombre-y-donde-esta-tu-dinero.md)).
  *
- * La guía de tres pasos no se va con la primera cuenta. Sin cuentas la dice
- * el hero (index.html, "0 de 3"); con una cuenta y mientras falte un paso,
- * esta tarjeta dice "N de 3", los pasos hechos en una línea, el siguiente
- * abierto con Tino (anima, reconoce el avance sin celebrar) y lo que falta
- * con su ruta. Con los tres hechos no hay tarjeta.
+ * Una sola cosa por vez, según los datos y sin guardar marcas:
+ * - Sin cuentas: "¿Dónde tienes tu dinero?" y los lugares para tocar.
+ * - Con cuentas y nada más: la pieza de Tino con lo primero que conviene
+ *   anotar: un gasto o, si todo está en $0, el dinero que llegue.
+ * - Con el primer gasto: ese gasto y cómo corregirlo.
+ * Con algo más anotado, Inicio es el de siempre.
  *
- * El estado sale de los datos (cuentas, gastos, fijos y deudas). Lo único
- * que se guarda son dos marcas en `config.seccionesVistas` (la lectura
- * defensiva de orientacion.js, sin subir el esquema): que la guía se vio
- * abierta en Inicio y que ya se mostró su cierre. El cierre (3 de 3, Tino
- * ofrece su grano de café) sale una sola vez y solo a quien vio la guía
- * abierta: quien ya tenía todo anotado no lo ve. Mientras la guía está abierta, Inicio no cuelga la hamaca
- * (ui/atencion-hoy.js): la calma se nota cuando hay pagos y están al día.
- * Escritorio no cambia: la celda queda [hidden] desde 1024px.
+ * En la misma celda, a quien sigue en Principiante y ya anota seguido, Finko
+ * le propone una sola vez ver más detalle.
+ *
+ * Mientras tanto `#sec-dash` lleva `data-llegada` y styles/inicio.css deja a
+ * la vista solo la cifra y esta celda. El escritorio no cambia.
  */
 
 import { S, EventBus } from '../core/state.js';
 import { save } from '../core/storage.js';
-import { esc } from '../infra/utils.js';
-import { icon } from '../infra/icons.js';
+import { iconoDeCategoriaGasto, tonoDeCategoria } from '../core/constants.js';
+import { bancoAvatar } from '../infra/bancos.js';
+import { icon, tejaCategoria } from '../infra/icons.js';
 import { htmlTinoSol } from '../infra/ilustraciones.js';
-import { registrarRender, programarRender } from '../infra/render.js';
+import { elegirNivel, nivelActual } from '../infra/nivel.js';
+import { montosOcultos } from '../infra/privacidad.js';
+import { registrarRender, programarRender, SALDO_MASCARA_CUENTA } from '../infra/render.js';
+import { diasEntre } from '../infra/cotizaciones.js';
+import { esc, f, fechaLegible, hoy } from '../infra/utils.js';
 import { registrarAccion } from './actions.js';
-import { lugaresVistos } from './orientacion.js';
+import { htmlTejasLugares } from './lugares.js';
+import { mostrarToast } from './toast.js';
 
 const MQ_TELEFONO = '(max-width: 1023.98px)';
-const VISTA = 'guia-inicio';
-const CERRADA = 'guia-inicio-cerrada';
 
-/** El cierre que se está mostrando: sigue mientras no te vayas de Inicio. */
-let _cierre = false;
+/** Desde cuántos gastos y días tiene sentido proponer más detalle. */
+const GASTOS_PARA_MAS_DETALLE = 12;
+const DIAS_PARA_MAS_DETALLE = 14;
 
-const _enInicio = () => ['', '#', '#dash'].includes(window.location.hash);
-
-function _anotar(marca, state = S) {
-  const vistos = lugaresVistos(state);
-  if (vistos.includes(marca) || !state.config) return;
-  state.config.seccionesVistas = [...vistos, marca];
-  save();
-}
+const _activas = (state) => (state.cuentas ?? []).filter(c => c.activa !== false);
+const _hay = (lista) => (lista ?? []).length > 0;
 
 /**
- * Qué pasos ya están hechos. Puro.
+ * En qué momento de la llegada está la persona. Pura.
  * @param {typeof S} [state=S]
- * @returns {{ cuentas: Array<{ nombre?: string }>, gasto: boolean, pago: boolean, hechos: number }}
+ * @returns {'lugares' | 'empezar' | 'primer-gasto' | null}
  */
-export function pasosHechos(state = S) {
-  const cuentas = (state.cuentas ?? []).filter(c => c.activa !== false);
-  const gasto = (state.gastos ?? []).length > 0;
-  const pago = (state.compromisos ?? []).some(c => c.activo !== false);
-  return { cuentas, gasto, pago, hechos: Number(cuentas.length > 0) + Number(gasto) + Number(pago) };
+export function llegada(state = S) {
+  const algoMas = [state.ingresos, state.ingresosPuntuales, state.metas, state.apartados, state.inversiones, state.personales].some(_hay)
+    || (state.compromisos ?? []).some(c => c.activo !== false)
+    || Number(state.ahorro?.fondoEmergencia?.montoActual) > 0;
+  const gastos = (state.gastos ?? []).length;
+  if (algoMas || gastos > 1) return null;
+  if (_activas(state).length === 0) return gastos ? null : 'lugares';
+  return gastos ? 'primer-gasto' : 'empezar';
 }
 
-/**
- * ¿La tarjeta tiene algo que decir? Con al menos una cuenta y sin los tres
- * pasos hechos. Pura.
- * @param {typeof S} [state=S]
- */
-export function guiaAbierta(state = S) {
-  const { cuentas, hechos } = pasosHechos(state);
-  return cuentas.length > 0 && hechos < 3;
+/** "En Nequi", o "En 3 lugares", con sus logos: va al pie de la pieza verde. */
+export function htmlEnDonde(cuentas) {
+  if (!cuentas.length) return '';
+  const logos = cuentas.slice(0, 3).map(c => bancoAvatar(c.banco, c.icono)).join('');
+  return `<span class="ini-donde__logos" aria-hidden="true">${logos}</span><span>En ${cuentas.length === 1 ? esc(cuentas[0].nombre) : `${cuentas.length} lugares`}</span>`;
 }
 
-const _PASOS = [
-  { id: 'gasto', titulo: 'Registra tu primer gasto', detalle: 'Con el botón + de abajo. Solo cuánto y en qué.',
-    ruta: 'Con el botón + de abajo', listo: 'Registraste tu primer gasto' },
-  { id: 'pago', titulo: 'Anota lo que pagas cada mes', detalle: 'Fijos y deudas: Inicio te avisa antes de que venzan.',
-    ruta: 'Gastos › Fijos y Deudas', listo: 'Anotaste lo que pagas cada mes' },
-];
-
-/**
- * La tarjeta. '' si no tiene nada que decir. Pura respecto al DOM.
- * @param {typeof S} [state=S]
- * @returns {string}
- */
-export function htmlPrimerosPasos(state = S) {
-  if (!guiaAbierta(state)) return '';
-  const p = pasosHechos(state);
-  const hecho = { gasto: p.gasto, pago: p.pago };
-  const abierto = _PASOS.find(x => !hecho[x.id]);
-  const nombre = p.cuentas.length === 1 && p.cuentas[0].nombre
-    ? `Agregaste ${p.cuentas[0].nombre}` : `Agregaste ${p.cuentas.length} cuentas`;
-
-  const filaHecha = (texto) => `
-        <li class="primeros-pasos__paso primeros-pasos__paso--hecho">
-          <span class="primeros-pasos__n" aria-hidden="true">${icon('check')}</span>
-          <span class="primeros-pasos__t">${esc(texto)}</span>
-        </li>`;
-
-  const filas = [filaHecha(nombre)];
-  _PASOS.forEach((x, i) => {
-    if (hecho[x.id]) { filas.push(filaHecha(x.listo)); return; }
-    if (x === abierto) {
-      const cuerpo = `
-            ${htmlTinoSol('anima', { tamano: 56, clase: 'primeros-pasos__tino' })}
-            <span class="primeros-pasos__textos">
-              <span class="primeros-pasos__t">${x.titulo}</span>
-              <span class="primeros-pasos__d">${x.detalle}</span>
-            </span>`;
-      const control = x.id === 'gasto'
-        ? `<button type="button" class="primeros-pasos__abierto" data-action="nuevo-gasto">${cuerpo}
-          </button>`
-        : `<a class="primeros-pasos__abierto" href="#fijos">${cuerpo}
-          </a>`;
-      filas.push(`
-        <li class="primeros-pasos__paso primeros-pasos__paso--ahora">
-          ${control}
-        </li>`);
-      return;
-    }
-    filas.push(`
-        <li class="primeros-pasos__paso">
-          <span class="primeros-pasos__n" aria-hidden="true">${i + 2}</span>
-          <span class="primeros-pasos__textos">
-            <span class="primeros-pasos__t">${x.titulo}</span>
-            <span class="primeros-pasos__d">${x.ruta}</span>
-          </span>
-        </li>`);
-  });
-
+/** Lo primero que conviene anotar. */
+function _htmlEmpezar(state) {
+  const enCero = _activas(state).every(c => !(Number(c.saldo) > 0));
+  const [titulo, texto, accion, boton] = enCero
+    ? ['Anota el dinero que te llegue', 'Tu pago, una venta o un regalo.', 'nuevo-ingreso-puntual', 'Anotar un ingreso']
+    : ['Anota tu primer gasto', 'Un café, el bus o el almuerzo.', 'nuevo-gasto', 'Anotar un gasto'];
   return `
-      <p class="primeros-pasos__cuenta"><span class="fk-unidad">${p.hechos} de 3</span><span class="primeros-pasos__barra primeros-pasos__barra--${p.hechos}" aria-hidden="true"></span></p>
-      <h2 class="primeros-pasos__titulo" id="primeros-pasos-t">Tus primeros pasos</h2>
-      <ol class="primeros-pasos__lista">${filas.join('')}
-      </ol>`;
-}
-
-/**
- * El cierre de la guía (3 de 3): Tino con su grano de café, una sola vez.
- * @returns {string}
- */
-export function htmlCierrePasos() {
-  return `
-      <p class="primeros-pasos__cuenta"><span class="fk-unidad">3 de 3</span><span class="primeros-pasos__barra primeros-pasos__barra--3" aria-hidden="true"></span></p>
-      <div class="primeros-pasos__cierre">
-        ${htmlTinoSol('tino', { tamano: 56, clase: 'primeros-pasos__tino' })}
-        <div class="primeros-pasos__textos">
-          <h2 class="primeros-pasos__titulo" id="primeros-pasos-t">Completaste tus primeros pasos</h2>
-          <p class="primeros-pasos__d">Finko ya sabe cuánto tienes, en qué gastas y qué pagas cada mes. Tino te ofrece su grano de café.</p>
+      <div class="ini-empezar">
+        ${htmlTinoSol('anota', { tamano: 104, clase: 'ini-empezar__tino' })}
+        <div class="ini-empezar__textos">
+          <h2 class="ini-empezar__titulo" id="primeros-pasos-t">${titulo}</h2>
+          <p>${texto}</p>
         </div>
-      </div>
-      <button type="button" class="btn btn-secondary primeros-pasos__listo" data-action="primeros-pasos-listo">Listo</button>`;
+        <button type="button" class="ini-boton ini-boton--dinero" data-action="${accion}">${boton}</button>
+      </div>`;
+}
+
+function _htmlPrimerGasto(state, { oculto, hoyISO }) {
+  const [g] = state.gastos;
+  const cuenta = (state.cuentas ?? []).find(c => c.id === g.cuentaId);
+  const cuando = g.fecha === hoyISO ? 'Hoy' : fechaLegible(g.fecha);
+  return `
+      <h2 class="ini-titulo ini-primer__titulo" id="primeros-pasos-t">Tu primer gasto</h2>
+      <button type="button" class="ini-pieza ini-fila ini-primer" data-action="editar-gasto" data-id="${esc(g.id)}">
+        ${tejaCategoria(iconoDeCategoriaGasto(g.categoria, state.categoriasPersonalizadas), 'gastos', tonoDeCategoria(g.categoria))}
+        <span class="ini-fila__textos">
+          <span class="ini-nombre">${esc(g.nota || g.compra?.negocio || g.categoria)}</span>
+          <span class="ini-fila__dato">${cuando}${cuenta ? `, desde ${esc(cuenta.nombre)}` : ''}</span>
+        </span>
+        <span class="ini-fila__fin"><span class="ini-cifra">${oculto ? SALDO_MASCARA_CUENTA : f(g.monto)}</span></span>
+      </button>
+      <p class="ini-primer__nota">${icon('info')}<span>Si algo quedó mal, toca el gasto y corrígelo.</span></p>`;
 }
 
 /**
- * Qué va en la celda: la guía abierta, su cierre o nada. Anota las marcas
- * solo con Inicio a la vista: un repintado de fondo (un fijo nuevo desde
- * Gastos) no gasta el cierre.
- * @param {typeof S} [state=S]
- * @returns {string}
+ * ¿Toca proponer más detalle? Una vez, a quien lleva dos semanas anotando y
+ * sigue en Principiante. Pura.
+ * @param {typeof S} state
+ * @param {string} hoyISO
  */
-export function contenidoPrimerosPasos(state = S) {
-  if (guiaAbierta(state)) {
-    if (_enInicio()) _anotar(VISTA, state);
-    return htmlPrimerosPasos(state);
-  }
-  const vistos = lugaresVistos(state);
-  const toca = pasosHechos(state).hechos === 3 && vistos.includes(VISTA) && !vistos.includes(CERRADA);
-  if (!_cierre && !toca) return '';
-  if (!_cierre && _enInicio()) {
-    _cierre = true;
-    _anotar(CERRADA, state);
-  }
-  return htmlCierrePasos();
+export function tocaMasDetalle(state, hoyISO) {
+  const { masDetalleVisto, primerUsoISO } = state.config ?? {};
+  return nivelActual() === 'principiante' && !masDetalleVisto
+    && (state.gastos ?? []).length >= GASTOS_PARA_MAS_DETALLE
+    && (!primerUsoISO || diasEntre(primerUsoISO, hoyISO) >= DIAS_PARA_MAS_DETALLE);
+}
+
+function _htmlMasDetalle(state) {
+  return `
+      <div class="ini-detalle">
+        ${icon('lightbulb')}
+        <div>
+          <h2 class="ini-plan__titulo" id="primeros-pasos-t">¿Quieres ver más detalle?</h2>
+          <p>Ya anotaste ${state.gastos.length} gastos. Puedes ver límites, metas y comparaciones.</p>
+        </div>
+        <div class="ini-detalle__botones">
+          <button type="button" class="ini-boton" data-action="mas-detalle" data-probar>Probar</button>
+          <button type="button" class="ini-hoja__enlace" data-action="mas-detalle">Así estoy bien</button>
+        </div>
+        <p class="ini-detalle__nota">Lo cambias cuando quieras en Ajustes.</p>
+      </div>`;
 }
 
 /**
- * ¿El cierre está a la vista o por salir? Mientras tanto Inicio no cuelga la
- * hamaca (ui/atencion-hoy.js): el momento es del cierre. Pura salvo por el
- * cierre en curso.
+ * Lo que va en la celda, o ''.
  * @param {typeof S} [state=S]
+ * @param {{ oculto?: boolean, hoyISO?: string }} [opciones]
  */
-export function cierreEnCurso(state = S) {
-  if (_cierre) return true;
-  const vistos = lugaresVistos(state);
-  return pasosHechos(state).hechos === 3 && vistos.includes(VISTA) && !vistos.includes(CERRADA);
+export function htmlPrimerosPasos(state = S, { oculto = false, hoyISO = hoy() } = {}) {
+  const momento = llegada(state);
+  if (momento === 'empezar') return _htmlEmpezar(state);
+  if (momento === 'primer-gasto') return _htmlPrimerGasto(state, { oculto, hoyISO });
+  if (momento === null && tocaMasDetalle(state, hoyISO)) return _htmlMasDetalle(state);
+  return '';
 }
 
-/** Pinta `#panel-primeros-pasos` en el teléfono; desde 1024px la deja oculta. */
+/** Pinta los lugares, el pie de la cifra y la celda; en el computador, nada. */
 export function renderPrimerosPasos() {
+  const enTelefono = window.matchMedia?.(MQ_TELEFONO).matches === true;
+  const momento = enTelefono ? llegada(S) : null;
+  const seccion = document.getElementById('sec-dash');
+  if (momento) seccion?.setAttribute('data-llegada', momento);
+  else seccion?.removeAttribute('data-llegada');
+
+  const lugares = document.getElementById('hero-lugares');
+  if (lugares) lugares.innerHTML = enTelefono && _activas(S).length === 0 ? htmlTejasLugares() : '';
+  const nombre = document.getElementById('hero-lugares-nombre');
+  if (nombre) nombre.textContent = S.perfil?.nombre ? `Hola, ${S.perfil.nombre}` : 'Hola';
+  const donde = document.getElementById('hero-en-donde');
+  if (donde) {
+    donde.innerHTML = momento ? htmlEnDonde(_activas(S)) : '';
+    donde.hidden = !donde.innerHTML;
+  }
+
   const el = document.getElementById('panel-primeros-pasos');
   if (!el) return;
-  const html = window.matchMedia?.(MQ_TELEFONO).matches === true ? contenidoPrimerosPasos(S) : '';
+  const html = enTelefono ? htmlPrimerosPasos(S, { oculto: montosOcultos('dash') }) : '';
   el.hidden = !html;
   el.innerHTML = html;
   // El nombre de la celda es su título, que solo existe con contenido.
@@ -192,9 +167,13 @@ export function renderPrimerosPasos() {
   else el.removeAttribute('aria-labelledby');
 }
 
-/** Solo para pruebas: olvida el cierre en curso. */
-export function _reiniciarCierre() {
-  _cierre = false;
+function _responderMasDetalle(el) {
+  S.config.masDetalleVisto = true;
+  save();
+  if (el?.hasAttribute('data-probar') && elegirNivel('intermedio')) {
+    mostrarToast({ titulo: 'Ahora ves más detalle', detalle: 'Estás en Intermedio. Lo cambias en Ajustes.' });
+  }
+  EventBus.emit('state:change', { section: 'config' });
 }
 
 /** Identidad estable para el coalescer de renders (PERF.6). */
@@ -207,15 +186,5 @@ export function initPrimerosPasos() {
   registrarRender(_render);
   EventBus.on('state:change', () => programarRender(_render));
   window.matchMedia?.(MQ_TELEFONO).addEventListener?.('change', () => programarRender(_render));
-  // El cierre se va al salir de Inicio, o con "Listo".
-  window.addEventListener('hashchange', () => {
-    if (_cierre && !_enInicio()) { _cierre = false; programarRender(_render); }
-  });
-  registrarAccion('primeros-pasos-listo', () => {
-    _cierre = false;
-    _anotar(CERRADA);
-    renderPrimerosPasos();
-    // "Atención hoy" vuelve a mirar si cuelga la hamaca.
-    EventBus.emit('state:change', { section: 'config' });
-  });
+  registrarAccion('mas-detalle', _responderMasDetalle);
 }

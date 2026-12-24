@@ -221,8 +221,9 @@ async function _pedir(ruta, { token, headers = {}, ...resto } = {}) {
 }
 
 /**
- * Manda el correo de acceso. Solo a correos ya invitados: el registro
- * abierto está apagado en el proyecto y `create_user` va en falso.
+ * Manda el correo de acceso. Si el correo no tiene cuenta, la crea: el
+ * registro es abierto (ADR 096, resolución del 2026-12-19). Si el proyecto
+ * tiene el registro apagado, responde `no-invitado`.
  *
  * @param {string} email
  * @param {string} [volverA] - adónde lleva el enlace del correo.
@@ -230,7 +231,7 @@ async function _pedir(ruta, { token, headers = {}, ...resto } = {}) {
 export async function pedirAcceso(email, volverA = `${location.origin}${location.pathname}`) {
   await _pedir(`/auth/v1/otp?redirect_to=${encodeURIComponent(volverA)}`, {
     method: 'POST',
-    body: JSON.stringify({ email: String(email).trim(), create_user: false }),
+    body: JSON.stringify({ email: String(email).trim(), create_user: true }),
   });
 }
 
@@ -261,12 +262,8 @@ export async function sesionVigente(ahora = Math.floor(Date.now() / 1000)) {
   if (!s) throw new ErrorNube('sin-sesion');
   if (s.expires_at - _MARGEN_S > ahora) return s;
   try {
-    const r = await _pedir('/auth/v1/token?grant_type=refresh_token', {
-      method: 'POST',
-      body: JSON.stringify({ refresh_token: s.refresh_token }),
-    });
     // Conserva lo que el dispositivo anotó en la sesión (porDecidir, ultimaSubida).
-    const nueva = { ...s, ...sesionDesdeRespuesta(r, ahora) };
+    const nueva = { ...s, ...(await _renovar(s, ahora)) };
     guardarSesion(nueva);
     return nueva;
   } catch (err) {
@@ -276,6 +273,63 @@ export async function sesionVigente(ahora = Math.floor(Date.now() / 1000)) {
     }
     throw err;
   }
+}
+
+/** Pide un token nuevo con el de renovación. */
+async function _renovar(s, ahora) {
+  const r = await _pedir('/auth/v1/token?grant_type=refresh_token', {
+    method: 'POST',
+    body: JSON.stringify({ refresh_token: s.refresh_token }),
+  });
+  return sesionDesdeRespuesta(r, ahora);
+}
+
+// ── SESIÓN DEL LECTOR (ADR 241, resolución del 2026-12-19) ────────
+
+/**
+ * Clave de localStorage de la sesión anónima que solo usa el lector con IA.
+ * Va aparte de `fk_nube` a propósito: no es una cuenta, no sincroniza nada
+ * y no aparece en Ajustes.
+ */
+export const LECTOR_KEY = 'fk_nube_lector';
+
+function _leerLector() {
+  try {
+    const s = JSON.parse(localStorage.getItem(LECTOR_KEY) ?? 'null');
+    return s && s.access_token && s.refresh_token ? s : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Token para leer un recibo con IA, sin pedirle nada a la persona. Con cuenta,
+ * el de la cuenta. Sin cuenta, una sesión anónima que Finko crea sola la
+ * primera vez y renueva después. Así nadie tiene que registrarse para que la
+ * IA lea, y la función `leer-recibo` sigue cerrada a quien no traiga un token
+ * del proyecto.
+ *
+ * @param {number} [ahora] - segundos Unix.
+ * @returns {Promise<SesionNube>}
+ */
+export async function sesionParaLeer(ahora = Math.floor(Date.now() / 1000)) {
+  if (leerSesion()) return sesionVigente(ahora);
+  const s = _leerLector();
+  if (s && s.expires_at - _MARGEN_S > ahora) return s;
+  if (s) {
+    try {
+      const nueva = await _renovar(s, ahora);
+      localStorage.setItem(LECTOR_KEY, JSON.stringify(nueva));
+      return nueva;
+    } catch (err) {
+      if (err instanceof ErrorNube && err.codigo === 'sin-red') throw err;
+      localStorage.removeItem(LECTOR_KEY);
+    }
+  }
+  const r = await _pedir('/auth/v1/signup', { method: 'POST', body: '{}' });
+  const nueva = sesionDesdeRespuesta(r, ahora);
+  localStorage.setItem(LECTOR_KEY, JSON.stringify(nueva));
+  return nueva;
 }
 
 /**
@@ -398,6 +452,31 @@ export async function borrarCuenta() {
   const s = await sesionVigente();
   await _pedir('/rest/v1/rpc/borrar_mi_cuenta', { method: 'POST', token: s.access_token, body: '{}' });
   olvidarSesion();
+}
+
+// ── LEER UN RECIBO CON IA (LEC.8, ADR 241) ────────────────────────
+
+/**
+ * Manda la foto de un recibo a la función `leer-recibo`
+ * (supabase/funciones/leer-recibo.js), que la lee con un modelo de visión
+ * abierto (Qwen en Groq) y devuelve el texto. Va con un token del proyecto
+ * (`sesionParaLeer()`): la clave del modelo vive solo en Supabase.
+ *
+ * @param {string} imagen - data URL JPEG.
+ * @param {{ senal?: AbortSignal }} [opciones]
+ * @returns {Promise<string>} el texto del recibo, línea por línea.
+ */
+export async function leerReciboEnLaNube(imagen, { senal } = {}) {
+  const s = await sesionParaLeer();
+  const r = await _pedir('/functions/v1/leer-recibo', {
+    method: 'POST',
+    token: s.access_token,
+    body: JSON.stringify({ imagen }),
+    signal: senal,
+  });
+  const texto = typeof r?.texto === 'string' ? r.texto.trim() : '';
+  if (!texto) throw new ErrorNube('servidor', 'la función no devolvió texto');
+  return texto;
 }
 
 // ── FAMILIA (NUBE.3) ─────────────────────────────────────────────

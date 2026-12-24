@@ -273,8 +273,7 @@ describe('htmlTinoSol (ADR 127 D6)', () => {
 });
 
 // ADR 155: la hamaca de "Todo al día" no es una pose de htmlTinoSol (no va
-// sobre el sol): index.html la pide directo. Desde INI.6c (ADR 181 D3) su
-// disco es la luna, aparte y quieta.
+// sobre el sol). Desde el ADR 284 ninguna pantalla la pide: espera en LIM.1.
 describe('la hamaca de "Todo al día" (ADR 155)', () => {
   const SVG = readFileSync(resolve(ROOT, 'assets/tino/tino-hamaca.svg'), 'utf-8');
 
@@ -283,29 +282,6 @@ describe('la hamaca de "Todo al día" (ADR 155)', () => {
     expect(SVG.match(/<(?:path|polygon)\b/g)).toHaveLength(249);
     // El borde de abajo de la luna (su forma más grande) ya no está.
     expect(SVG).not.toContain('M798.17,718.87');
-  });
-
-  it('INI.6c: la luna va antes que Tino en la caja de la hamaca, con su color', () => {
-    const caja = INDEX.match(/<div class="todo-al-dia__mece"[\s\S]*?<\/div>/)[0];
-    expect(caja.indexOf('todo-al-dia__luna')).toBeGreaterThan(-1);
-    expect(caja.indexOf('todo-al-dia__luna')).toBeLessThan(caja.indexOf('todo-al-dia__tino'));
-    const tokens = readFileSync(resolve(ROOT, 'styles/tokens.css'), 'utf-8');
-    expect(tokens).toMatch(/--fk-tino-luna:\s*#f6e5c7;/);
-  });
-
-  it('index.html la pide decorativa y con el lienzo de su viewBox', () => {
-    const img = INDEX.match(/<img class="todo-al-dia__tino"[^>]*>/)[0];
-    expect(img).toContain('src="assets/tino/tino-hamaca.svg"');
-    expect(img).toContain('alt=""');
-    const [, , w, h] = SVG.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);
-    const [, ancho, alto] = img.match(/width="(\d+)" height="(\d+)"/).map(Number);
-    expect(Math.abs(w - ancho)).toBeLessThanOrEqual(1);
-    expect(Math.abs(h - alto)).toBeLessThanOrEqual(1);
-  });
-
-  it('el Service Worker la precachea', () => {
-    const sw = readFileSync(resolve(ROOT, 'service-worker.js'), 'utf-8');
-    expect(sw).toContain("'./assets/tino/tino-hamaca.svg'");
   });
 });
 

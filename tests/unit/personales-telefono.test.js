@@ -53,7 +53,7 @@ describe('htmlPersonalesTelefono (ADR 135 D7)', () => {
     expect(document.querySelector('.medeben-total__chip').textContent).toBe('Te han devuelto $180.000 de $450.000');
     expect(document.querySelector('.medeben-total__quienes').textContent).toBe('MA2 personas te deben');
     expect(document.querySelector('.medeben-nota')).toBeNull();
-    expect(document.querySelector('.medeben-mas').textContent).toBe('Registrar un préstamo');
+    expect(document.querySelector('[data-action="nuevo-personal"]')).toBeNull();
     expect(document.querySelector('.medeben-puente').getAttribute('href')).toBe('#deudas');
     const grupos = [...document.querySelectorAll('.medeben-grupo')].map(g => [
       g.querySelector('.medeben-grupo__titulo').textContent,

@@ -1,6 +1,6 @@
 # Ficha de contexto: Papel y teclado en Gastos
 
-> Revisado: 2026-12-04 (ORI.1g).
+> Revisado: 2026-12-20 (ADR 254).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md). El motor (`ui/preguntas.js`, modo `data-papel`) vive en [`captura.md`](captura.md); el papel de la deuda, en [`deudas.md`](deudas.md). Esta ficha junta lo de cada formulario de Gastos que pasa a papel y teclado con el [ADR 209](../DECISIONS/209-un-papel-para-cada-operacion.md).
 
@@ -53,6 +53,7 @@
 
 **Cambios realizados**:
 
+- 2026-12-20 ADR 254 D1: cada casilla de "Agrega si quieres" dice para qué sirve (`paraQueSirve()` en `core/constants.js`, lo leen `ui/preguntas.js` y las fichas).
 - 2026-12-01 GAS.20g (ADR 209 D13): las fichas del gasto y de la deuda son su papel; cierra GAS.20.
 - 2026-12-04 ORI.1g ([ADR 215](../DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D5): mientras la cuenta no alcance, "Elegir otra cuenta" (`.recibo__otra`, abre `#gasto-mini-cuenta`) es el primario; `_pintarCompleta()` la muestra y la esconde.
 - 2026-12-01 GAS.20e (ADR 209 D6): el nuevo gasto en papel, en coral, con la tira y completar con otra cuenta.

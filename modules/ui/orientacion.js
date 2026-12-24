@@ -5,9 +5,8 @@
  * vive en otro. Tres piezas, todas puras salvo el cableado del final:
  *
  * - La hoja "¿Para qué sirve?" (D2): la abre el (?) del encabezado, con datos
- *   o sin ellos. Arriba el texto aprobado del ADR 016 (que en el teléfono deja
- *   de ser el vacío), luego lo que conviene saber y las filas que llevan al
- *   lugar correcto.
+ *   o sin ellos. Una o dos frases de qué es, lo que conviene saber y las
+ *   filas que llevan al lugar correcto (corta desde el ADR 260).
  * - El puente (D3): una fila punteada que habla con la duda ("¿Alguien te
  *   debe a ti?") y nombra la ruta tal como se ve en la barra ("Más › Me
  *   deben"). La teja lleva el color y el ícono del destino.
@@ -19,12 +18,12 @@
  */
 
 import { S } from '../core/state.js';
+import { seOfreceLugar } from '../infra/nivel.js';
 import { save } from '../core/storage.js';
 import { esc } from '../infra/utils.js';
 import { icon } from '../infra/icons.js';
 import { htmlTinoSol } from '../infra/ilustraciones.js';
 import { navigate } from '../infra/router.js';
-import { PROPOSITOS_SECCION } from './proposito.js';
 import { registrarAccion } from './actions.js';
 import { abrirModal, cerrarModal } from './modales.js';
 
@@ -50,12 +49,15 @@ export const LUGARES = Object.freeze({
 
 /** Los cuatro lugares de Ahorro, con lo que los distingue (D2). */
 const _AHORRO = [
-  ['fondo', 'Para lo que no esperas', 'Aportar no descuenta saldo'],
-  ['apartados', 'Para lo que sabes que viene', 'Sale de la cuenta que elijas'],
-  ['metas', 'Para algo que quieres lograr', 'Sale de la cuenta que elijas · tus aportes salen en Calendario'],
-  ['inversion', 'Para hacer crecer lo que no necesitas pronto', 'Sale de la cuenta, si la eliges'],
+  ['fondo', 'Para lo que no esperas'],
+  ['apartados', 'Para lo que no tienes presente y suma mucho'],
+  ['metas', 'Para algo que quieres lograr'],
+  ['inversion', 'Para hacer crecer lo que no necesitas pronto'],
 ];
 const _GRUPO_AHORRO = { titulo: 'En Ahorro hay cuatro lugares', filas: _AHORRO, corto: true };
+
+/** Cuántos lugares, en palabras, para el título de Ahorro cuando el nivel deja menos (ADR 230 D12). */
+const _CUANTOS = ['', 'un lugar', 'dos lugares', 'tres lugares', 'cuatro lugares'];
 
 /** Lo que se llena solo dice de dónde se llena (D2): dónde se anota cada cosa. */
 const _SE_ANOTA = {
@@ -63,15 +65,15 @@ const _SE_ANOTA = {
 };
 
 /**
- * El contenido de cada hoja. `texto` es el aprobado del ADR 016 (Fijos y
- * Deudas parten el de "Por pagar" en sus dos mitades; Movimientos no tenía).
- * `tambien`: dónde más se ve lo que se anota aquí. `grupo`: filas que llevan
- * a otro lugar, cada una `[hash, para qué, nota?]`.
+ * El contenido de cada hoja (ADR 260: corta, para leerse de un vistazo en
+ * el teléfono). `texto`: qué es y para qué, en una o dos frases. `bueno`: a
+ * lo sumo dos datos que confunden. `grupo`: filas que llevan a otro lugar,
+ * cada una `[hash, para qué]`.
  */
 export const HOJAS_PARA_QUE = Object.freeze({
   gast: {
-    texto: PROPOSITOS_SECCION.gast.texto,
-    tambien: [['movimientos'], ['presupuesto'], ['analisis'], ['tesoreria', 'Saldo de tu cuenta']],
+    texto: 'Aquí queda lo que gastas cada día: comida, transporte, compras.',
+    bueno: ['Cada pieza es una categoría. Si es más grande, te llevó más dinero. Tócala y verás sus gastos.'],
     grupo: { titulo: 'No va aquí', filas: [
       ['fijos', 'Lo que pagas cada mes: arriendo, servicios'],
       ['deudas', 'Cuotas de créditos y lo que debes'],
@@ -80,19 +82,20 @@ export const HOJAS_PARA_QUE = Object.freeze({
     boton: 'El botón + de abajo registra un gasto aquí.',
   },
   fijos: {
-    texto: '¿Se te ha pasado un pago? Aquí está lo que pagas cada mes: el arriendo, los servicios y las suscripciones. Un solo lugar para saber qué falta pagar este mes.',
-    bueno: ['Cuando pagas un fijo, queda como gasto en Movimientos.'],
-    tambien: [['agenda'], ['movimientos'], ['fondo', 'Los meses del Fondo']],
+    texto: 'Aquí está lo que se repite: arriendo, luz, agua, SOAT. Cada mes, cada año o cada cuanto sea.',
+    bueno: [
+      'Cada hoja de arriba es un pago. Se llena cuando lo pagas.',
+      'Si dejas de usar algo por un tiempo, ponlo en pausa. No se suma ni te avisamos.',
+    ],
     grupo: { titulo: 'No va aquí', filas: [
-      ['deudas', 'La cuota de un crédito: ahí ves cuánto te falta'],
+      ['deudas', 'Créditos y lo que compraste a cuotas con la tarjeta'],
       ['gast', 'Lo que pagas una sola vez'],
     ] },
-    boton: 'El botón + de abajo agrega un gasto fijo o una deuda.',
+    boton: 'El botón + de abajo anota un pago fijo.',
   },
   deudas: {
-    texto: '¿Pagas y pagas y la deuda no baja? Aquí están tus deudas con su plan de salida para que pagues menos intereses. Un solo lugar para saber cuánto debes y en qué orden conviene pagar.',
-    bueno: ['Aquí va lo que tú debes. Lo que otros te deben va en Me deben.', 'La tarjeta de crédito también aparece en Mis cuentas.'],
-    tambien: [['agenda'], ['movimientos'], ['analisis', 'Tu situación']],
+    texto: 'Lo que debes: cuánto te falta, la cuota y cuándo se paga, para que ninguna se te pase.',
+    bueno: ['La tarjeta de crédito también sale en Mis cuentas.'],
     grupo: { titulo: 'No va aquí', filas: [
       ['personales', 'Lo que otros te deben a ti'],
       ['fijos', 'Un servicio que pagas cada mes'],
@@ -100,42 +103,41 @@ export const HOJAS_PARA_QUE = Object.freeze({
     boton: 'El botón + de abajo agrega un gasto fijo o una deuda.',
   },
   presupuesto: {
-    texto: PROPOSITOS_SECCION.presupuesto.texto,
-    bueno: ['Un límite se mide con lo que anotas en Día a día.', 'Finko te avisa cuando llegues al 75 % del límite.'],
+    texto: 'Un límite es lo máximo que quieres gastar en algo durante el mes. Tú lo decides.',
+    bueno: ['Cada mes empieza de nuevo el día 1.', 'Si te pasas, puedes seguir anotando. Inicio te lo muestra para que decidas qué hacer.'],
     grupo: { titulo: '¿Buscabas otra cosa?', filas: [
       ['gast', 'Donde anotas cada gasto'],
-      ['apartados', 'Para apartar dinero de un gasto que ya sabes que viene'],
+      ['apartados', 'Para apartar dinero de lo que compras de vez en cuando'],
     ] },
     boton: 'El botón + de abajo crea un límite aquí.',
   },
   fondo: {
-    texto: PROPOSITOS_SECCION.ahorro.texto,
-    bueno: ['Este dinero sigue en tus cuentas: solo queda apartado.', 'Los meses se miden con tus gastos fijos.'],
+    texto: 'Tu colchón para imprevistos: una enfermedad, quedarte sin trabajo, un daño en la casa. Ves cuántos meses de gastos fijos ya cubre.',
+    bueno: ['El dinero sigue en tus cuentas: aportar no descuenta saldo.'],
     grupo: _GRUPO_AHORRO,
     boton: 'El botón + de abajo empieza tu fondo o aporta a él.',
   },
   apartados: {
-    texto: PROPOSITOS_SECCION.apartados.texto,
+    texto: 'Lo que no tienes presente y al comprarlo suma mucho: el aseo personal, la ropa, los regalos. Separas poco a poco y lo tienes listo.',
     bueno: ['Al aportar, el dinero sale de la cuenta que elijas.'],
     grupo: _GRUPO_AHORRO,
     boton: 'El botón + de abajo crea una reserva aquí.',
   },
   metas: {
-    texto: PROPOSITOS_SECCION.metas.texto,
+    texto: 'Conviertes algo que quieres lograr en un plan: cuánto apartar y cuándo lo tendrás.',
     bueno: ['Al aportar, el dinero sale de la cuenta que elijas.'],
     grupo: _GRUPO_AHORRO,
     boton: 'El botón + de abajo crea una meta aquí.',
   },
   inversion: {
-    texto: PROPOSITOS_SECCION.inversion.texto,
+    texto: 'Llevas el registro de lo que inviertes y ves cómo crece.',
     bueno: ['Antes de invertir, conviene tener tu fondo de emergencia completo.'],
     grupo: _GRUPO_AHORRO,
     boton: 'El botón + de abajo registra una inversión aquí.',
   },
   tesoreria: {
-    texto: PROPOSITOS_SECCION.tesoreria.texto,
-    bueno: ['La tarjeta de crédito es dinero prestado: también aparece en Deudas.', 'Tu ingreso fijo también va aquí: Calendario e Inicio lo usan.'],
-    tambien: [['movimientos'], ['analisis', 'Tu situación']],
+    texto: 'Todo tu dinero y dónde está: cuentas, billeteras y efectivo. Aquí también va tu ingreso fijo.',
+    bueno: ['La tarjeta de crédito es dinero prestado: también sale en Deudas.'],
     grupo: { titulo: '¿Buscabas otra cosa?', filas: [
       ['deudas', 'Lo que debes, con su plan de salida'],
       ['personales', 'Dinero que prestaste'],
@@ -143,16 +145,15 @@ export const HOJAS_PARA_QUE = Object.freeze({
     boton: 'El botón + de abajo agrega una cuenta aquí.',
   },
   personales: {
-    texto: PROPOSITOS_SECCION.personales.texto,
-    bueno: ['Aquí va lo que otros te deben. Lo que tú debes va en Deudas.', 'Toca el círculo cuando te paguen, aunque sea una parte.'],
-    tambien: [['movimientos'], ['analisis', 'Tu situación']],
+    texto: 'El dinero que le prestaste a alguien: quién, cuánto y desde cuándo.',
+    bueno: ['Toca el círculo cuando te paguen, aunque sea una parte.'],
     grupo: { titulo: 'No va aquí', filas: [
       ['deudas', 'Lo que tú le debes a alguien'],
     ] },
     boton: 'El botón + de abajo registra un préstamo aquí.',
   },
   movimientos: {
-    texto: '¿Dónde quedó ese pago? Movimientos guarda todo lo que mueve tu dinero, por fecha: gastos, ingresos, pagos, transferencias, aportes y préstamos. Aquí no se anota: se llena solo con lo que registras en otros lugares, y después puedes buscar cualquiera.',
+    texto: 'Todo lo que mueve tu dinero, por fecha. Aquí no se anota: se llena solo y puedes buscar cualquier movimiento.',
     grupo: { ..._SE_ANOTA, filas: [
       ['gast', 'Lo que compras en el día'],
       ['fijos', 'Lo que pagas cada mes'],
@@ -161,7 +162,7 @@ export const HOJAS_PARA_QUE = Object.freeze({
     boton: 'El botón + de abajo abre Registrar.',
   },
   agenda: {
-    texto: PROPOSITOS_SECCION.agenda.texto,
+    texto: 'Tus pagos y cobros en un calendario, para que no se te pase ninguno.',
     grupo: { ..._SE_ANOTA, filas: [
       ['fijos', 'Lo que pagas cada mes'],
       ['deudas', 'Las cuotas de tus deudas'],
@@ -171,7 +172,7 @@ export const HOJAS_PARA_QUE = Object.freeze({
     boton: 'El botón + de abajo abre Registrar.',
   },
   analisis: {
-    texto: PROPOSITOS_SECCION.analisis.texto,
+    texto: 'Tus números convertidos en gráficas y señales claras para decidir mejor.',
     grupo: { ..._SE_ANOTA, filas: [
       ['gast', 'Tus gastos'],
       ['tesoreria', 'Lo que tienes'],
@@ -266,17 +267,18 @@ export function htmlHojaParaQue(lugar) {
   const bueno = h.bueno?.length ? `
     <h3 class="para-que__k">Bueno saber</h3>
     <ul class="para-que__bueno">${h.bueno.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : '';
-  const tambien = h.tambien?.length ? `
-    <h3 class="para-que__k">Lo verás también en</h3>
-    <div class="para-que__chips">${h.tambien.map(([l, etiqueta]) => `<a class="para-que__chip" href="#${esc(l)}" data-action="para-que-ir">${esc(etiqueta ?? LUGARES[l].nombre)}</a>`).join('')}</div>` : '';
-  const filas = (h.grupo?.filas ?? []).map(([l, para, nota]) => {
+  // ADR 230 D12: un lugar que el nivel no ofrece no se lista (el propio sí).
+  const filasGrupo = (h.grupo?.filas ?? []).filter(([l]) => l === lugar || seOfreceLugar(l));
+  const titulo = h.grupo === _GRUPO_AHORRO && filasGrupo.length !== _AHORRO.length
+    ? `En Ahorro hay ${_CUANTOS[filasGrupo.length]}`
+    : h.grupo?.titulo;
+  const filas = filasGrupo.map(([l, para]) => {
     const aqui = l === lugar;
     const nombre = h.grupo.corto ? LUGARES[l].nombre : LUGARES[l].ruta;
     const textos = `
           <span class="para-que__textos">
             <span class="para-que__t">${esc(nombre)}${aqui ? ' · estás aquí' : ''}</span>
-            <span class="para-que__s">${esc(para)}</span>${nota ? `
-            <span class="para-que__nota">${esc(nota)}</span>` : ''}
+            <span class="para-que__s">${esc(para)}</span>
           </span>`;
     return aqui
       ? `
@@ -288,7 +290,7 @@ export function htmlHojaParaQue(lugar) {
         </a>`;
   }).join('');
   const grupo = filas ? `
-    <h3 class="para-que__k">${esc(h.grupo.titulo)}</h3>
+    <h3 class="para-que__k">${esc(titulo)}</h3>
     <div class="para-que__filas">${filas}
     </div>` : '';
   return `
@@ -296,7 +298,7 @@ export function htmlHojaParaQue(lugar) {
       ${htmlTinoSol('explica', { tamano: 48, clase: 'para-que__tino' })}
       <h2 class="para-que__titulo" id="para-que-titulo">${esc(tituloParaQue(lugar))}</h2>
     </div>
-    <p class="para-que__texto">${esc(h.texto)}</p>${bueno}${tambien}${grupo}
+    <p class="para-que__texto">${esc(h.texto)}</p>${bueno}${grupo}
     <p class="para-que__boton">${esc(h.boton)}</p>`;
 }
 
@@ -430,7 +432,7 @@ function _abrir(el) {
 export function initOrientacion() {
   window.addEventListener('hashchange', alCambiarDeLugar);
   registrarAccion('para-que-sirve', _abrir);
-  // Las filas y chips de la hoja son enlaces: cierran la hoja y el hash hace
+  // Las filas de la hoja son enlaces: cierran la hoja y el hash hace
   // el resto. Si el destino es el lugar de la hoja, solo la cierra.
   registrarAccion('para-que-ir', (el, e) => {
     const overlay = el.closest('.modal-overlay');

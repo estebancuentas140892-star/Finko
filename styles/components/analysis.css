@@ -2339,3 +2339,286 @@
 .limite-sub-fila__cifra { color: var(--fk-text-secondary); font-variant-numeric: tabular-nums; }
 .progress--sub { height: 4px; }
 .limite-subs-lista__resto { margin: var(--fk-space-2) 0 0; font-size: var(--fk-text-xs); color: var(--fk-text-muted); }
+
+/* ── ASÍ VA TU MES (NIV.1, ADR 230 D7; ADR 266) ─────────────────
+   Análisis en el nivel Principiante: la misma pantalla en el teléfono y en
+   el escritorio, por eso vive acá y no en el bloque del teléfono de
+   identidad.css. Una columna de lectura; la receta de tarjeta es la de
+   `.catg-card`. Desde 1440 el panel es una rejilla de dos columnas
+   (responsive.css): la pantalla y su franja de volver cruzan las dos. */
+.ana-esencial,
+.ana-esencial__volver {
+  grid-column: 1 / -1;
+}
+.ana-esencial {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fk-space-4);
+  max-width: 44rem;
+  margin-inline: auto;
+  width: 100%;
+}
+.ana-esencial__cabeza {
+  display: flex;
+  align-items: center;
+  gap: var(--fk-space-4);
+}
+.ana-esencial__tino { flex-shrink: 0; }
+.ana-esencial__titulo {
+  margin: 0;
+  font-family: var(--fk-font-display);
+  font-size: var(--fk-text-xl);
+  font-weight: var(--fk-font-bold);
+  line-height: var(--fk-leading-snug);
+  color: var(--fk-text-primary);
+}
+.ana-esencial__intro {
+  margin: var(--fk-space-1) 0 0;
+  font-size: var(--fk-text-sm);
+  line-height: var(--fk-leading-snug);
+  color: var(--fk-text-secondary);
+}
+.ana-esencial__respuestas {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: var(--fk-space-2) var(--fk-space-4);
+  list-style: none;
+  background: var(--fk-bg-surface);
+  border: 1px solid var(--fk-border-subtle);
+  border-radius: var(--fk-radius-xl);
+  box-shadow: var(--fk-shadow-sm);
+}
+/* Las tres cifras como una cuenta: te entró, salió y, bajo la raya, te queda
+   (ADR 266 D1). El nombre a la izquierda y la cifra a la derecha. */
+.ana-esencial__respuesta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: var(--fk-space-3);
+  padding: var(--fk-space-3) 0;
+}
+.ana-esencial__respuesta .ana-esencial__nota,
+.ana-esencial__respuesta .ana-esencial__enlace { grid-column: 1 / -1; }
+.ana-esencial__respuesta--queda { border-top: 1px solid var(--fk-border-default); }
+.ana-esencial__respuesta .ana-esencial__cifra { font-size: var(--fk-text-xl); }
+.ana-esencial__respuesta--queda .ana-esencial__cifra { font-size: var(--fk-text-2xl); }
+.ana-esencial__respuesta--queda .ana-esencial__pregunta { color: var(--fk-text-primary); font-size: var(--fk-text-base); }
+.ana-esencial__bloque {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fk-space-2);
+  background: var(--fk-bg-surface);
+  border: 1px solid var(--fk-border-subtle);
+  border-radius: var(--fk-radius-xl);
+  padding: var(--fk-space-4);
+  box-shadow: var(--fk-shadow-sm);
+}
+.ana-esencial__pregunta {
+  margin: 0;
+  font-size: var(--fk-text-sm);
+  font-weight: var(--fk-font-semibold);
+  color: var(--fk-text-secondary);
+}
+.ana-esencial__cifra {
+  margin: 0;
+  font-family: var(--fk-font-display);
+  font-size: var(--fk-text-2xl);
+  font-weight: var(--fk-font-bold);
+  line-height: var(--fk-leading-tight);
+  font-variant-numeric: tabular-nums;
+  color: var(--fk-text-primary);
+}
+.ana-esencial__nota {
+  margin: 0;
+  font-size: var(--fk-text-sm);
+  line-height: var(--fk-leading-snug);
+  color: var(--fk-text-secondary);
+}
+.ana-esencial__nota strong { color: var(--fk-text-primary); }
+.ana-esencial__enlace {
+  align-self: flex-start;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fk-text-sm);
+  font-weight: var(--fk-font-semibold);
+  color: var(--fk-text-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.ana-esencial__cats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fk-space-3);
+  margin: var(--fk-space-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ana-esencial__cat {
+  display: flex;
+  align-items: center;
+  gap: var(--fk-space-3);
+}
+.ana-esencial__teja { flex-shrink: 0; display: inline-flex; }
+.ana-esencial__cat-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fk-space-1);
+  flex: 1;
+  min-width: 0;
+}
+.ana-esencial__cat-linea {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--fk-space-3);
+  font-size: var(--fk-text-sm);
+}
+.ana-esencial__cat-nombre {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fk-text-primary);
+}
+.ana-esencial__cat-monto {
+  flex-shrink: 0;
+  font-weight: var(--fk-font-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--fk-text-primary);
+}
+.ana-esencial__barra {
+  display: block;
+  height: 6px;
+  border-radius: var(--fk-radius-full);
+  background: var(--fk-bg-hover);
+  overflow: hidden;
+}
+.ana-esencial__barra > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--tramo, var(--fk-dom-gastos));
+}
+.ana-esencial__respuesta--falta .ana-esencial__cifra { color: var(--fk-warning-text); }
+/* Fíjate en esto (ADR 266 D2): cada consejo con su icono por tono. Gastar
+   no es incumplir (ADR 031 D5): la atención es ámbar, nunca rojo. */
+.ana-esencial__consejos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fk-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ana-esencial__consejo {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--fk-space-3);
+  padding: var(--fk-space-3);
+  border-radius: var(--fk-radius-lg);
+  border: 1px solid var(--fk-nudge-medium-border);
+  background: var(--fk-nudge-medium-bg);
+  --consejo-acento: var(--fk-warning-text);
+}
+.ana-esencial__consejo--ojo {
+  border-color: var(--fk-nudge-info-border);
+  background: var(--fk-nudge-info-bg);
+  --consejo-acento: var(--fk-info-text);
+}
+.ana-esencial__consejo--bien {
+  border-color: var(--fk-nudge-success-border);
+  background: var(--fk-nudge-success-bg);
+  --consejo-acento: var(--fk-success-text);
+}
+.ana-esencial__consejo-icono {
+  flex-shrink: 0;
+  display: inline-flex;
+  color: var(--consejo-acento);
+}
+.ana-esencial__consejo-textos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fk-space-1);
+  min-width: 0;
+}
+.ana-esencial__consejo-titulo {
+  font-size: var(--fk-text-base);
+  font-weight: var(--fk-font-semibold);
+  line-height: var(--fk-leading-snug);
+  color: var(--fk-text-primary);
+}
+.ana-esencial__mas {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fk-space-1);
+  min-height: 2.75rem;
+  padding: 0 var(--fk-space-4);
+  border: 1px solid var(--fk-border-default);
+  border-radius: var(--fk-radius-full);
+  background: none;
+  font: inherit;
+  font-size: var(--fk-text-sm);
+  font-weight: var(--fk-font-semibold);
+  color: var(--fk-text-primary);
+  cursor: pointer;
+}
+.ana-esencial__mas:hover { background: var(--fk-bg-hover); }
+.ana-esencial--vacio {
+  align-items: center;
+  text-align: center;
+  padding: var(--fk-space-8) var(--fk-space-4);
+}
+.ana-esencial--vacio .ana-esencial__intro { max-width: 36ch; }
+.ana-esencial__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--fk-space-3);
+}
+.ana-esencial__volver {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fk-space-1) var(--fk-space-3);
+  margin-bottom: var(--fk-space-4);
+  padding: var(--fk-space-1) var(--fk-space-4);
+  border-radius: var(--fk-radius-lg);
+  background: var(--fk-accent-subtle);
+  font-size: var(--fk-text-sm);
+  color: var(--fk-text-primary);
+}
+
+/* ── Tu informe (ADR 233 D1) ─────────────────────────────────
+   La tarjeta que abre la hoja del informe, al final de Análisis en todos
+   los niveles. Fuera de #panel-analisis: no la repinta su render. */
+.informe-entrada {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--fk-space-3);
+  margin-top: var(--fk-space-6);
+  padding: var(--fk-space-4);
+  background: var(--fk-bg-surface);
+  border: 1px solid var(--fk-border-subtle);
+  border-radius: var(--fk-radius-lg);
+  box-shadow: var(--fk-shadow-sm);
+}
+.informe-entrada__teja { flex: none; }
+.informe-entrada__textos { flex: 1 1 12rem; min-width: 0; }
+.informe-entrada__titulo {
+  margin: 0;
+  font-size: var(--fk-text-sm);
+  font-weight: var(--fk-font-semibold);
+  color: var(--fk-text-primary);
+}
+.informe-entrada__desc {
+  margin: var(--fk-space-1) 0 0;
+  font-size: var(--fk-text-sm);
+  color: var(--fk-text-secondary);
+}
+.informe-entrada__boton { flex: none; min-height: 44px; }

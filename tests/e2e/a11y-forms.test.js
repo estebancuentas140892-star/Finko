@@ -99,7 +99,8 @@ test.describe('A11Y.5 - axe sobre formularios dinámicos', () => {
   test('el modal "Nuevo gasto" no tiene violaciones graves', async ({ page }) => {
     await seedEstadoBase(page);
     await page.goto('/#gast');
-    await page.click('[data-action="nuevo-gasto"]');
+    await page.click('[data-action="gasto-elegir-forma"]');
+    await page.click('[data-escaner-a-mano]');
     await page.waitForSelector('#modal-gasto[data-open]');
 
     const violaciones = await violacionesGraves(page, '#modal-gasto');

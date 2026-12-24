@@ -403,3 +403,61 @@ Los 40 overlays cerrados, con sus formularios, eran ~310 ms: `visibility: hidden
 5. La primera apertura de una hoja que no sea Registrar, "Más" o gasto paga su estilo una vez: entre 4 y 44 ms a 4x, salvo la de reservas (120).
 
 **Validación:** `pnpm test` (`modales.test.js`: despertar antes de preparar y de abrir, idempotente, las tres hojas en idle), lint, E2E en Chromium real (476). La animación de entrada y de salida se muestreó cuadro a cuadro en teléfono y escritorio: igual que antes.
+
+---
+
+## PERF.17 (2026-12-19): la actualización y el arranque, medidos de nuevo
+
+**Por qué.** Pedido general: que la app cargue y corra más rápido sin cambiar funciones. Se midió antes de tocar nada.
+
+**Arranque** (Chromium, Pixel 5, CPU 4x, 3.000 gastos, medianas de 5 a 7 rondas; `pnpm perf:fluidez` ya no corre: el selector de Registrar en el sidebar no aparece, queda para quien lo retome):
+
+| Medida | sin SW | con SW, segunda carga |
+|---|---|---|
+| DOMContentLoaded (ms) | 1.069 a 1.192 | 849 a 967 |
+| bloqueo LoAF (ms) | 422 a 469 | 317 a 352 |
+| recursos pedidos | 250 | 250 |
+
+Del hilo principal (traza, sin SW): estilo y layout ~380 ms, módulos (`v8.evaluateModule`) ~340, HTML ~70, CSS ~36. Compilar JS: 24 ms. El JS propio del arranque suma ~200 ms (`renderAll` 81, avisos 32, rieles 34 por un `clientWidth`). Pesar menos JS (4,8 MB con comentarios) no movería el arranque: compilar es perezoso y barato.
+
+**Lo que se aplicó:** el precache de `install` con `cache: 'no-cache'` en vez de `reload`. Simulado con `python -m http.server` y `CACHE_NAME` subido sin cambiar archivos: antes 333 respuestas 200 (8,5 MB); después 1 de 200 (el SW) y 332 de 304. Tocando `core/state.js`, ese vuelve 200.
+
+**Medido y descartado:**
+
+1. Abrir el caché de la versión una vez en `fetch` en vez de `caches.match()`: DCL 849 y 948 contra 876 y 867. Ruido.
+2. Sacar el sprite de íconos del HTML (267 KB de 407): DCL 1.064 y 1.088 contra 1.153 y 1.189 (~8 %), bloqueo -15 a -40 ms. No se aplicó: `<use>` a un archivo externo tiene fallos conocidos en Safari con degradados y máscaras, y quien usa la app usa iPhone.
+
+---
+
+## PERF.18 (2026-12-23): publicar una versión
+
+**Por qué.** En Android la app tardaba en abrir, sobre todo después de publicar.
+
+**Cómo se midió.** Chromium como Pixel 7, con toda la CPU del navegador limitada (cgroup, 0,4 de un núcleo: también el SW y el disco, no solo la página), 20 Mbps y 60 ms, HTTP/2 y ETag como Vercel. 600 gastos.
+
+| Al llegar una versión nueva | antes | después |
+|---|---|---|
+| peticiones | 417 | 6 (3 archivos cambiados) |
+| instalar en segundo plano (s) | 9,9 | 2,1 |
+
+Abrir mientras el SW se activa espera a que termine (4,2 s contra 2,7): por eso el traspaso lee el caché nuevo una vez y no archivo por archivo.
+
+**Lo que esto no arregla:** abrir la app instalada cuesta unos 3 s en ese teléfono, haya versión nueva o no. Son los ~330 archivos leídos uno por uno: con los mismos módulos en un solo archivo baja a 1,1 s. Precargar todos (`modulepreload`) baja a 2,7 pero pinta más tarde (1,1 a 2,5 s), y quitar comentarios baja a 2,7.
+
+---
+
+## PERF.19 (2026-12-23): abrir la app instalada
+
+**Por qué.** Lo que PERF.18 dejó dicho: abrir costaba unos 3 s, con o sin versión nueva ([ADR 294](../../docs/DECISIONS/294-los-archivos-se-juntan-al-publicar.md)).
+
+**Cómo se midió.** Igual que PERF.18, con la app ya instalada y el navegador recién abierto en cada ronda (5 rondas, medianas).
+
+| Abrir la app (ms) | suelta | junta |
+|---|---|---|
+| archivos leídos | 250 | 13 |
+| primer texto en pantalla | 712 | 520 |
+| lista para usar (DCL) | 3.509 | 1.118 |
+
+**Cuánto comprimir** (lista para usar, otra corrida): tal cual, 1.314; sin comentarios ni espacios, 1.190; con nombres cortos además, 1.201. Los nombres cortos no abren antes y vuelven ilegible un error, así que no se usan.
+
+**En producción** (SW v1065): 931 KB el código y 194 KB los estilos, como los comprime Vercel. Abre sin red después de la primera visita.

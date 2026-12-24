@@ -9,11 +9,11 @@
  */
 
 import { miles, desdeMiles } from '../../infra/miles.js';
+import { redondearEnMoneda } from '../../infra/monedas.js';
 import { gmfDeRetiro } from '../../infra/pago-compromiso.js';
 import { S, EventBus } from '../../core/state.js';
 import { save } from '../../core/storage.js';
-import { TARJETA_PREFIJO, SUBCATEGORIAS_GASTO, iconoDeCategoriaGasto, tonoDeCategoria } from '../../core/constants.js';
-import { hijoPorId } from '../../infra/taxonomia.js';
+import { TARJETA_PREFIJO, iconoDeCategoriaGasto, tonoDeCategoria } from '../../core/constants.js';
 import { guardar, editar, genId } from '../../infra/crud.js';
 import { planDeshacer, aplicarDeshacer } from '../../infra/deshacer.js';
 import { deshacerConConfirmacion } from '../../ui/deshacer-movimiento.js';
@@ -24,14 +24,17 @@ import { tejaCategoria } from '../../infra/icons.js';
 import { announce } from '../../infra/a11y.js';
 import { mostrarErroresForm } from '../../infra/form-errors.js';
 import { hoy, f } from '../../infra/utils.js';
+import { vigilarCambioDeMes } from '../../infra/mes-bloque.js';
+import { ve } from '../../infra/nivel.js';
 import { mostrarToast } from '../../ui/toast.js';
 import { resolverPagoConPreferida } from '../../infra/cuenta-helper.js';
 import { wireIconoPicker } from '../../infra/icon-picker.js';
 import {
   validarGasto, normalizarGasto,
   deltasPorEdicionDeGasto, deltasPorEdicionEnDeuda, deltasPorEdicionEnCuotaMensual,
+  compraTerminada, cuotasPorBajar,
   validarCategoriaPersonalizada, excesoDeCupo, consecuenciaDeGasto, RESPUESTAS_CARACTER, planSiNoAlcanza,
-  preguntaNecesidadODeseo, detectarGastosRecurrentes,
+  preguntaNecesidadODeseo,
 } from './logic.js';
 // ADR 060: lectura cross-domain de solo lectura, desde index.js (no desde
 // logic.js, que cerraría un ciclo: presupuesto/logic.js ya importa
@@ -40,7 +43,8 @@ import { calcularProgreso, sugerenciaDeLimiteAlRegistrar } from '../presupuesto/
 import { renderBannerProposito } from '../../ui/proposito.js';
 import { htmlDetalleGasto, htmlExtrasDetalleGasto } from './detalle.js';
 import { conceptoDeGasto } from '../../infra/hormiga.js';
-import { renderListaGastos, renderFormGasto, textosFilaGasto, renderFiltrosGastos, setFiltroCategoria, navegarMesGastos, irAMesActual, ayerIso, CATEGORIA_NUEVA_VALUE, abrirDiaGastos, alternarSemanaGastos } from './view.js';
+import { renderListaGastos, renderFormGasto, textosFilaGasto, renderFiltrosGastos, setFiltroCategoria, navegarMesGastos, irAMesActual, ayerIso, CATEGORIA_NUEVA_VALUE } from './view.js';
+import { abrirDia, alternarSemana } from './dia.js';
 import {
   gastoPorEtapas, renderFormGastoTelefono, montarFormGastoTelefono, irAEtapaGasto,
   limpiarCabeceraGasto, pintarReciboGasto, fechaCortaGasto,
@@ -60,23 +64,87 @@ function _nuevoGasto(el) {
   _montarFormGasto({ titulo: 'Nuevo gasto' });
 
   // Pre-rellenar la fecha con hoy para mejor UX. Quien abre el alta desde un
-  // día pasado (Análisis, ADR 176 D7) la manda en `data-fecha`; nunca futura.
-  const fechaInput = overlay.querySelector('#gasto-fecha');
+  // día pasado (Análisis, ADR 176 D7; un recibo escaneado, LEC.4) la manda en
+  // `data-fecha`; nunca futura.
+  const form = overlay.querySelector('#form-gasto');
   const pedida = el?.dataset?.fecha;
-  if (fechaInput) fechaInput.value = /^\d{4}-\d{2}-\d{2}$/.test(pedida ?? '') && pedida <= hoy() ? pedida : hoy();
+  if (form) _marcarFechaGasto(form, /^\d{4}-\d{2}-\d{2}$/.test(pedida ?? '') && pedida <= hoy() ? pedida : hoy());
 
   const titulo = overlay.querySelector('.modal__title');
   if (titulo) titulo.textContent = 'Nuevo gasto';
 
+  // LEC.5b (ADR 232 D6): el documento del recibo escaneado viaja con el gasto.
+  if (form && el?.dataset?.adjuntoId) form.dataset.adjuntoId = el.dataset.adjuntoId;
+  // ADR 258 D3: la hora, con cuánto pagaste, la factura y el NIT del recibo;
+  // ADR 263: también el negocio, que la factura muestra arriba.
+  if (form) _marcarCompra(form, {
+    negocio: el?.dataset?.compraNegocio, hora: el?.dataset?.compraHora, pagaste: Number(el?.dataset?.compraPagaste) || 0,
+    factura: el?.dataset?.compraFactura, nit: el?.dataset?.compraNit,
+  });
+
   // GAS.8c (ADR 182 D3): las tejas de "¿En qué gastaste hoy?" llegan con su
   // categoría marcada; el monto sigue siendo lo primero que se pide.
   const categoria = el?.dataset?.categoria;
-  if (categoria) {
-    const radio = [...overlay.querySelectorAll('[name="categoria"]')].find(r => r.value === categoria);
-    if (radio) radio.checked = true;
+  const radio = categoria ? [...overlay.querySelectorAll('[name="categoria"]')].find(r => r.value === categoria) : null;
+  if (radio) radio.checked = true;
+
+  // LEC.4 (ADR 228 D9): el lector de recibos manda el total y una nota con el
+  // lugar. Con el total confirmado y la categoría puesta, el teléfono salta
+  // al recibo para revisar y guardar; si no, empieza por el monto.
+  // Un mensaje del banco (ADR 231) manda también la cuenta de la que salió.
+  const monto = Number(el?.dataset?.monto);
+  // ADR 244: lo dicho a Finko trae a cuántas cuotas; el chip queda marcado y
+  // se ve al elegir (o venir elegida) la tarjeta.
+  const cuotasDichas = el?.dataset?.cuotas;
+  const radioCuotas = cuotasDichas ? [...(form?.querySelectorAll('input[name="cuotas"]') ?? [])].find(r => r.value === cuotasDichas) : null;
+  if (radioCuotas) radioCuotas.checked = true;
+  if (form && monto > 0) {
+    // ADR 263: en el teléfono el negocio ya va arriba en la factura; no se
+    // repite en la nota. El formulario de escritorio no lo tiene: lo deja ahí.
+    const arriba = form.querySelector('[name="compraNegocio"]') && _mismoTexto(el.dataset.nota, el.dataset.compraNegocio);
+    const nota = arriba ? '' : el.dataset.nota ?? '';
+    const cuentaId = el.dataset.cuentaId ?? '';
+    // ADR 248 D3: lo dicho a Finko trae en qué fue y si fue necesidad o
+    // deseo: abre en la factura completa, y cada renglón se toca para cambiarlo.
+    if (radio && 'aLaFactura' in el.dataset) {
+      _prellenarCamposGasto(form, {
+        monto, categoria, nota, cuentaId, subcategoriaId: el.dataset.subcategoriaId ?? null, caracter: el.dataset.caracter ?? null,
+      });
+    } else if (radio && !('revisarMonto' in el.dataset)) {
+      _prellenarCamposGasto(form, { monto, categoria, nota, cuentaId });
+    } else {
+      const montoEl = form.querySelector('[name="monto"]');
+      if (montoEl) montoEl.value = miles(monto);
+      const notaEl = form.querySelector('[name="nota"]');
+      if (notaEl && nota) notaEl.value = nota;
+      const radioCuenta = cuentaId ? form.querySelector(`input[name="cuentaId"][value="${CSS.escape(cuentaId)}"]`) : null;
+      if (radioCuenta) {
+        radioCuenta.checked = true;
+        radioCuenta.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      if (radio) radio.dispatchEvent(new Event('change', { bubbles: true }));
+      montoEl?.dispatchEvent(new Event('input', { bubbles: true }));
+    }
   }
 
   abrirModal(overlay);
+}
+
+/**
+ * Pone la fecha de un gasto y marca su atajo: hoy o ayer como atajo,
+ * cualquier otra como "Otra fecha" con el campo a la vista. En el teléfono no
+ * hay atajos: basta el campo.
+ * @param {HTMLFormElement} form
+ * @param {string} fecha ISO.
+ */
+function _marcarFechaGasto(form, fecha) {
+  const fechaInput = form.querySelector('#gasto-fecha');
+  if (fechaInput) fechaInput.value = fecha;
+  const opcion = fecha === hoy() ? 'hoy' : (fecha === ayerIso() ? 'ayer' : 'otra');
+  const radioFecha = form.querySelector(`input[name="fechaOpcion"][value="${opcion}"]`);
+  if (radioFecha) radioFecha.checked = true;
+  const fechaOtra = form.querySelector('#gasto-fecha-otra');
+  if (fechaOtra) fechaOtra.hidden = opcion !== 'otra';
 }
 
 /**
@@ -121,6 +189,188 @@ function _completaDelGasto(datos, plan) {
   if (!plan || !datos.completa || datos.completa === plan.cuenta.id) return null;
   const c = (S.cuentas ?? []).find(x => x.id === datos.completa && x.activa !== false);
   return c && (Number(c.saldo) || 0) >= plan.falta ? c : null;
+}
+
+/**
+ * Guarda un gasto nuevo con todo lo que mueve: las cuentas y su 4x1000 o, con
+ * tarjeta, la deuda y su cuota. Es la única puerta: la usan el formulario y
+ * "¿Qué anotamos?" (ADR 275 D5).
+ * @param {ReturnType<typeof normalizarGasto> & { adjuntoId?: string }} base
+ * @param {{ cuentaId: string|null, monto: number }[]} [partes] De qué cuentas
+ *   sale. Sin esto, entero de la suya.
+ * @returns {string[]} Los ids de lo guardado.
+ */
+function _anotarGasto(base, partes = [{ cuentaId: base.cuentaId, monto: base.monto }]) {
+  if (base.consumoTC) {
+    // MC.16b (ADR 051 D3): un consumo con tarjeta no sale de ninguna cuenta,
+    // así que no pasa por el reparto ni por el aviso de sobregiro. Sube el
+    // saldo de la tarjeta y nada más; lo demás (categoría, límites, análisis)
+    // lo recibe como cualquier gasto.
+    // CUO.2 (ADR 247 D1): una compra de hace meses con sus cuotas ya
+    // pagadas entra sin subir la cuota. La marca es su fecha: no avisa.
+    if (compraTerminada(base, hoy())) base.cuotaTerminada = base.fecha;
+    const id = guardar('gastos', base).id;
+    _aplicarDeltasADeudas(deltasPorEdicionEnDeuda(null, base, S.compromisos));
+    // MC.16d: el consumo sube cuotaMensual en monto/cuotas (1 = pago único).
+    _aplicarDeltasACuotaMensual(deltasPorEdicionEnCuotaMensual(null, base));
+    return [id];
+  }
+  const repartido = partes.length > 1;
+  // ADR 280: lo cobrado en otra moneda se reparte igual que los pesos.
+  const enSuMoneda = p => (repartido && base.moneda ? {
+    montoOriginal: redondearEnMoneda(base.montoOriginal * (p.monto / base.monto), base.moneda), montoEstimado: base.montoEstimado ? Math.round(base.montoEstimado * (p.monto / base.monto)) : null,
+  } : {});
+  // MOV.3 (ADR 154 D3): las partes de un gasto repartido se deshacen juntas.
+  const operacionId = repartido ? genId() : null;
+  return partes.map((p) => {
+    // GMF.1b (ADR 165 D4): el 4x1000 de esta parte, con lo que la cuenta
+    // ya retiró en el mes.
+    const gmf = p.cuentaId ? gmfDeRetiro(p.cuentaId, p.monto, base.fecha) : 0;
+    const { id } = guardar('gastos', {
+      ...base, ...enSuMoneda(p),
+      cuentaId: p.cuentaId || null,
+      monto:    p.monto,
+      nota:     repartido ? [base.nota, 'Gasto repartido entre varias cuentas'].filter(Boolean).join(' · ') : base.nota,
+      ...(operacionId ? { operacionId } : {}),
+      ...(gmf > 0 ? { costoGMF: gmf } : {}),
+    });
+    _ajustarSaldoCuenta(p.cuentaId, -(p.monto + gmf));
+    return id;
+  });
+}
+
+/**
+ * Anota uno o varios gastos que ya se revisaron en "¿Qué anotamos?" (ADR 275
+ * D5). `partes` reparte un gasto entre dos cuentas (ADR 209 D6).
+ * @param {{ datos: Record<string, any>, adjuntoId?: string|null, partes?: { cuentaId: string, monto: number }[] }[]} gastos
+ * @returns {{ ids: string[], deshacer: () => void, sugerir: () => void }} `sugerir`: propone un
+ *   límite si va siendo hora (GAS.9e); se llama después del aviso.
+ */
+export function anotarGastos(gastos) {
+  const ids = gastos.flatMap(({ datos, adjuntoId = null, partes }) => _anotarGasto(
+    { ...normalizarGasto(datos), ...(adjuntoId ? { adjuntoId } : {}) }, partes,
+  ));
+  renderListaGastos();
+  updSaldo();
+  return {
+    ids, deshacer: () => _deshacerGastos(ids),
+    sugerir: () => { if (gastos.length === 1) _sugerirLimite(S.gastos.find(g => g.id === ids[0])); },
+  };
+}
+
+/**
+ * Deja un gasto como quedó corregido y mueve lo que haga falta: su cuenta o
+ * la de antes, la deuda y la cuota de la tarjeta.
+ * @param {import('../../core/state.js').Gasto|undefined} anterior
+ * @param {object} gasto De `normalizarGasto`.
+ */
+function _aplicarEdicion(anterior, gasto) {
+  if (!anterior) return;
+  // GAS.5c: lo contestado desde la ficha en un gasto cuya categoría no
+  // pregunta (el formulario no trae la pregunta) no se pierde al cambiar
+  // otro dato, mientras la categoría y la subcategoría sigan iguales.
+  if (gasto.caracter === null && RESPUESTAS_CARACTER.includes(anterior.caracter)
+    && anterior.categoria === gasto.categoria && (anterior.subcategoriaId ?? null) === gasto.subcategoriaId) {
+    gasto.caracter = anterior.caracter;
+  }
+  // Un gasto importado (`sinEfectoSaldo`, HF.0c) no genera deltas: editarlo
+  // no toca la cuenta. La marca sobrevive porque `editar` mezcla campos.
+  // GMF.1b (ADR 165 D4): el 4x1000 se recalcula con el gasto como queda;
+  // lo de antes vuelve entero a su cuenta. Explícito (0 incluido) para que
+  // editar() no deje el de antes.
+  const devuelve = anterior.cuentaId && anterior.cuentaId === gasto.cuentaId && !anterior.sinEfectoSaldo
+    ? (Number(anterior.monto) || 0) + (Number(anterior.costoGMF) || 0) : 0;
+  const cuentaDe = (S.cuentas ?? []).find(c => c.id === gasto.cuentaId);
+  gasto.costoGMF = gasto.cuentaId && !anterior.sinEfectoSaldo
+    ? gmfDeRetiro(gasto.cuentaId, gasto.monto, gasto.fecha, { excluirId: anterior.id, disponible: (Number(cuentaDe?.saldo) || 0) + devuelve })
+    : 0;
+  const deltas = deltasPorEdicionDeGasto(
+    { cuentaId: anterior.cuentaId, monto: anterior.monto, costoGMF: anterior.costoGMF, sinEfectoSaldo: anterior.sinEfectoSaldo },
+    { cuentaId: gasto.cuentaId,    monto: gasto.monto,    costoGMF: gasto.costoGMF },
+  );
+  _aplicarDeltasASaldos(deltas);
+
+  // Preservar el compromisoId del gasto-abono original: el formulario no lo
+  // expone. Un consumo con tarjeta (MC.16b) sí trae el suyo del selector,
+  // así que ahí manda lo que el usuario acaba de elegir.
+  if (!gasto.compromisoId && anterior.compromisoId && !anterior.consumoTC) {
+    gasto.compromisoId = anterior.compromisoId;
+  }
+
+  // Sincronizar saldoTotal si el gasto tocaba una deuda (abono o consumo).
+  // GAS.14a: lo importado (sin efecto en el saldo) tampoco toca una deuda. El
+  // formulario no muestra el interés ni otro cobro del pago: siguen siendo los suyos.
+  _aplicarDeltasADeudas(deltasPorEdicionEnDeuda(anterior, { ...gasto, interes: anterior.interes, cargo: anterior.cargo, sinEfectoSaldo: anterior.sinEfectoSaldo }, S.compromisos));
+  // CUO.2 (ADR 247 D1): una compra que queda pagada no suma a la cuota;
+  // si deja de estarlo (más cuotas, otra fecha), vuelve a sumar. El null
+  // es explícito para que editar() no deje la marca de antes.
+  if (compraTerminada(gasto, hoy())) gasto.cuotaTerminada = anterior.cuotaTerminada || gasto.fecha;
+  else if (anterior.cuotaTerminada) gasto.cuotaTerminada = null;
+  // MC.16d: sincronizar cuotaMensual si el consumo cambió de monto o de cuotas.
+  _aplicarDeltasACuotaMensual(deltasPorEdicionEnCuotaMensual(anterior, gasto));
+  // ADR 280 D4: otro valor es el que cobró el banco, no el calculado.
+  if (anterior.cobroEstimado && Number(gasto.monto) !== Number(anterior.monto)) gasto.cobroEstimado = null;
+  editar('gastos', anterior.id, gasto);
+}
+
+/**
+ * Corrige un gasto desde su recibo (ADR 276): lo que no viene en `cambios`
+ * queda igual. Ninguna cuenta baja de cero (ADR 163): si no alcanza, no
+ * cambia nada y lo dice.
+ * @param {string} id
+ * @param {{ monto?: number, nota?: string, categoria?: string, subcategoriaId?: string|null, caracter?: string|null, fecha?: string, cuentaId?: string, cuotas?: number, adjuntoId?: string|null, cobrado?: boolean }} cambios
+ *   `cuentaId` es el origen del selector: una cuenta o `tc:` y la tarjeta. `cobrado`: `monto` es lo que de verdad cobró el banco.
+ * @returns {{ ok: true } | { ok: false, falta: string }}
+ */
+export function corregirGasto(id, cambios) {
+  const anterior = S.gastos.find(g => g.id === id);
+  if (!anterior) return { ok: false, falta: 'Este gasto ya no está.' };
+  const datos = {
+    monto: anterior.monto, categoria: anterior.categoria ?? 'Otros', subcategoriaId: anterior.subcategoriaId, caracter: anterior.caracter,
+    fecha: anterior.fecha, nota: anterior.nota, cuentaId: _origenDeGasto(anterior), cuotas: anterior.cuotas, avanceTC: anterior.avanceTC ? '1' : '',
+    ...cambios,
+  };
+  const falta = _gastoSinSaldo(datos, id, true);
+  if (falta) return { ok: false, falta };
+  const gasto = normalizarGasto(datos);
+  delete gasto.compra;
+  // Ya se sabe cuánto cobraron: deja de ser un estimado (ADR 280).
+  if (cambios.cobrado) gasto.cobroEstimado = null;
+  // El nombre viejo (`descripcion`) y el del negocio mandan sobre la nota: al
+  // escribir otro nombre, la descripción se vacía.
+  if ('nota' in cambios && anterior.descripcion) gasto.descripcion = '';
+  if ('adjuntoId' in cambios) gasto.adjuntoId = cambios.adjuntoId;
+  _aplicarEdicion(anterior, gasto);
+  updSaldo();
+  return { ok: true };
+}
+
+/**
+ * Borra un gasto suelto desde su recibo, sin preguntar: se puede deshacer
+ * (ADR 276 D5). Lo que mueve más que su cuenta o su tarjeta (un pago
+ * repartido, un fijo) sigue con la confirmación de siempre: devuelve null.
+ * @param {string} id
+ * @returns {{ gasto: object, cuentaId: string|undefined, deshacer: () => void }|null}
+ */
+export function borrarGasto(id) {
+  const plan = planDeshacer(S, id);
+  if (!plan.ok || plan.registros.length !== 1 || plan.pendientes.length) return null;
+  const gasto = { ...S.gastos.find(g => g.id === id) };
+  if (!aplicarDeshacer(plan)) return null;
+  updSaldo();
+  return {
+    gasto,
+    cuentaId: Object.keys(plan.cuentas)[0],
+    deshacer: () => {
+      if (S.gastos.some(g => g.id === id)) return;
+      guardar('gastos', gasto);
+      for (const [c, d] of Object.entries(plan.cuentas)) _ajustarSaldoCuenta(c, -d);
+      for (const [c, d] of Object.entries(plan.deudas)) _ajustarSaldoDeuda(c, -d);
+      for (const [c, d] of Object.entries(plan.cuotas)) _ajustarCuotaMensual(c, -d);
+      updSaldo();
+      announce('Listo: el gasto volvió.');
+    },
+  };
 }
 
 async function _guardarGasto() {
@@ -227,6 +477,9 @@ async function _guardarGasto() {
     // contra el gasto anterior. Maneja cambios de monto y/o de cuenta.
     const gasto = normalizarGasto(datos);
     const anterior = S.gastos.find(g => g.id === idEdit);
+    // ADR 258 D1: la factura que se vació borra sus datos; un formulario sin
+    // esos campos (escritorio) los deja como estaban.
+    if (!gasto.compra && 'compraHora' in datos && anterior?.compra) gasto.compra = null;
     // GAS.14a (ADR 189 D1): un abono no pasa de lo que se debía cuando se
     // hizo (el saldo de hoy más el abono mismo), como al crearlo. Antes se
     // acotaba en 0 en silencio y al borrarlo la deuda volvía con de más.
@@ -241,60 +494,18 @@ async function _guardarGasto() {
         return;
       }
     }
-    // GAS.5c: lo contestado desde la ficha en un gasto cuya categoría no
-    // pregunta (el formulario no trae la pregunta) no se pierde al cambiar
-    // otro dato, mientras la categoría y la subcategoría sigan iguales.
-    if (anterior && gasto.caracter === null && RESPUESTAS_CARACTER.includes(anterior.caracter)
-      && anterior.categoria === gasto.categoria && (anterior.subcategoriaId ?? null) === gasto.subcategoriaId) {
-      gasto.caracter = anterior.caracter;
-    }
-    if (anterior) {
-      // Un gasto importado (`sinEfectoSaldo`, HF.0c) no genera deltas: editarlo
-      // no toca la cuenta. La marca sobrevive porque `editar` mezcla campos.
-      // GMF.1b (ADR 165 D4): el 4x1000 se recalcula con el gasto como queda;
-      // lo de antes vuelve entero a su cuenta. Explícito (0 incluido) para que
-      // editar() no deje el de antes.
-      const devuelve = anterior.cuentaId && anterior.cuentaId === gasto.cuentaId && !anterior.sinEfectoSaldo
-        ? (Number(anterior.monto) || 0) + (Number(anterior.costoGMF) || 0) : 0;
-      const cuentaDe = (S.cuentas ?? []).find(c => c.id === gasto.cuentaId);
-      gasto.costoGMF = gasto.cuentaId && !anterior.sinEfectoSaldo
-        ? gmfDeRetiro(gasto.cuentaId, gasto.monto, gasto.fecha, { excluirId: idEdit, disponible: (Number(cuentaDe?.saldo) || 0) + devuelve })
-        : 0;
-      const deltas = deltasPorEdicionDeGasto(
-        { cuentaId: anterior.cuentaId, monto: anterior.monto, costoGMF: anterior.costoGMF, sinEfectoSaldo: anterior.sinEfectoSaldo },
-        { cuentaId: gasto.cuentaId,    monto: gasto.monto,    costoGMF: gasto.costoGMF },
-      );
-      _aplicarDeltasASaldos(deltas);
-
-      // Preservar el compromisoId del gasto-abono original: el formulario no lo
-      // expone. Un consumo con tarjeta (MC.16b) sí trae el suyo del selector,
-      // así que ahí manda lo que el usuario acaba de elegir.
-      if (!gasto.compromisoId && anterior.compromisoId && !anterior.consumoTC) {
-        gasto.compromisoId = anterior.compromisoId;
-      }
-
-      // Sincronizar saldoTotal si el gasto tocaba una deuda (abono o consumo).
-      // GAS.14a: lo importado (sin efecto en el saldo) tampoco toca una deuda.
-      _aplicarDeltasADeudas(deltasPorEdicionEnDeuda(anterior, { ...gasto, sinEfectoSaldo: anterior.sinEfectoSaldo }, S.compromisos));
-      // MC.16d: sincronizar cuotaMensual si el consumo cambió de monto o de cuotas.
-      _aplicarDeltasACuotaMensual(deltasPorEdicionEnCuotaMensual(anterior, gasto));
-    }
-    editar('gastos', idEdit, gasto);
+    _aplicarEdicion(anterior, gasto);
   } else {
     // En creación: se usa la cuenta elegida. Si no alcanza, el reparto entre
     // varias se resuelve al confirmar, sin dejar ninguna en negativo. Un
     // registro por cuenta usada.
     const base = normalizarGasto(datos); // incluye la cuenta o la tarjeta elegida
+    // LEC.5b (ADR 232 D6): el documento del recibo con que se registró; si se
+    // reparte entre cuentas, cada parte lo lleva.
+    if (form.dataset.adjuntoId) base.adjuntoId = form.dataset.adjuntoId;
 
     if (base.consumoTC) {
-      // MC.16b (ADR 051 D3): un consumo con tarjeta no sale de ninguna cuenta,
-      // así que no pasa por el reparto ni por el aviso de sobregiro. Sube el
-      // saldo de la tarjeta y nada más; lo demás (categoría, límites, análisis)
-      // lo recibe como cualquier gasto.
-      guardados.push(guardar('gastos', base).id);
-      _aplicarDeltasADeudas(deltasPorEdicionEnDeuda(null, base, S.compromisos));
-      // MC.16d: el consumo sube cuotaMensual en monto/cuotas (1 = pago único).
-      _aplicarDeltasACuotaMensual(deltasPorEdicionEnCuotaMensual(null, base));
+      guardados.push(..._anotarGasto(base));
     } else {
       // GAS.3 (ADR 156 D6): en el teléfono el gasto sale entero de la cuenta
       // elegida, y solo si alcanza (`_gastoSinSaldo`, arriba). En escritorio,
@@ -312,25 +523,9 @@ async function _guardarGasto() {
       // GAS.5b: ya no hay "¿Registrar de todas formas?". Una sola cuenta que
       // no alcanza se detuvo arriba; el reparto nunca deja una en negativo.
 
-      const repartido = splits.length > 1;
       // GAS.2b: solo una cuenta real involucrada tiene "el" saldo que nombrar.
-      cuentaIdConsecuencia = repartido ? null : (splits[0]?.cuentaId || null);
-      // MOV.3 (ADR 154 D3): las partes de un gasto repartido se deshacen juntas.
-      const operacionId = repartido ? genId() : null;
-      for (const s of splits) {
-        // GMF.1b (ADR 165 D4): el 4x1000 de esta parte, con lo que la cuenta
-        // ya retiró en el mes.
-        const gmf = s.cuentaId ? gmfDeRetiro(s.cuentaId, s.monto, base.fecha) : 0;
-        guardados.push(guardar('gastos', {
-          ...base,
-          cuentaId: s.cuentaId || null,
-          monto:    s.monto,
-          nota:     repartido ? [base.nota, 'Gasto repartido entre varias cuentas'].filter(Boolean).join(' · ') : base.nota,
-          ...(operacionId ? { operacionId } : {}),
-          ...(gmf > 0 ? { costoGMF: gmf } : {}),
-        }).id);
-        _ajustarSaldoCuenta(s.cuentaId, -(s.monto + gmf));
-      }
+      cuentaIdConsecuencia = splits.length > 1 ? null : (splits[0]?.cuentaId || null);
+      guardados.push(..._anotarGasto(base, splits));
     }
   }
 
@@ -446,7 +641,8 @@ function _restaurarGasto(previo) {
   ));
   _aplicarDeltasADeudas(deltasPorEdicionEnDeuda(actual, previo, S.compromisos));
   _aplicarDeltasACuotaMensual(deltasPorEdicionEnCuotaMensual(actual, previo));
-  editar('gastos', previo.id, previo);
+  // ADR 258 D1: si antes no tenía datos de la factura, se quitan.
+  editar('gastos', previo.id, { compra: null, ...previo });
   renderListaGastos();
   updSaldo();
   const overlay = document.getElementById('modal-gasto');
@@ -518,16 +714,11 @@ function _editarGasto(el) {
 
   // Chips de fecha: hoy/ayer se marcan como atajo; cualquier otra fecha
   // marca "Otra fecha" y revela el input date con el valor del gasto.
-  const fecha = gasto.fecha ?? hoy();
-  form.querySelector('[name="fecha"]').value = fecha;
-  const opcion = fecha === hoy() ? 'hoy' : (fecha === ayerIso() ? 'ayer' : 'otra');
-  const radioFecha = form.querySelector(`input[name="fechaOpcion"][value="${opcion}"]`);
-  if (radioFecha) radioFecha.checked = true;
-  const fechaOtra = form.querySelector('#gasto-fecha-otra');
-  if (fechaOtra) fechaOtra.hidden = opcion !== 'otra';
+  _marcarFechaGasto(form, gasto.fecha ?? hoy());
 
   const notaEl = form.querySelector('[name="nota"]');
   if (notaEl) notaEl.value = gasto.nota ?? '';
+  _marcarCompra(form, gasto.compra);
 
   // Precargar el origen del gasto en el selector: su cuenta, o su tarjeta si
   // fue un consumo (MC.16b). Si el gasto venía sin origen (versiones previas),
@@ -553,7 +744,7 @@ function _editarGasto(el) {
   const avanceCheck = form.querySelector('[name="avanceTC"]');
   if (avanceCheck) avanceCheck.checked = gasto.avanceTC === true;
   const avanceNudge = form.querySelector('#gasto-avance-nudge');
-  if (avanceNudge) avanceNudge.hidden = gasto.avanceTC !== true;
+  if (avanceNudge) avanceNudge.hidden = gasto.avanceTC !== true || !ve('consejos');
   _actualizarNudgeSobrecupo();
 
   const titulo = overlay.querySelector('.modal__title');
@@ -629,6 +820,33 @@ function _prellenarCamposGasto(form, datos) {
   irAEtapaGasto(form, _faltaRespuesta(form) ? 'detalle' : 'revisar');
 
   form.querySelector('button[type="submit"]')?.focus();
+}
+
+/**
+ * ADR 263: dos textos que dicen lo mismo ("ÉXITO LAURELES" y "Éxito Laureles").
+ * @param {string|undefined} a
+ * @param {string|undefined} b
+ */
+function _mismoTexto(a, b) {
+  const plano = t => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+  return Boolean(plano(a)) && plano(a) === plano(b);
+}
+
+/**
+ * ADR 258 D1: pone los datos de la factura en sus campos (editar, el recibo).
+ * @param {HTMLFormElement} form
+ * @param {import('../../core/state.js').Gasto['compra']|null|undefined} compra
+ */
+function _marcarCompra(form, compra) {
+  const poner = (name, valor) => {
+    const campo = form.querySelector(`[name="${name}"]`);
+    if (campo) campo.value = valor ?? '';
+  };
+  poner('compraNegocio', compra?.negocio);
+  poner('compraHora', compra?.hora);
+  poner('compraPagaste', compra?.pagaste > 0 ? miles(compra.pagaste) : '');
+  poner('compraFactura', compra?.factura);
+  poner('compraNit', compra?.nit);
 }
 
 /**
@@ -873,6 +1091,32 @@ function _aplicarDeltasACuotaMensual(deltas) {
   }
 }
 
+/**
+ * CUO.2 (ADR 247 D1 y D2): cuando se paga la última cuota de una compra con
+ * tarjeta, su parte sale de la `cuotaMensual` de la tarjeta y el gasto queda
+ * marcado con el día (`cuotaTerminada`), que es lo que Inicio avisa en
+ * Novedades. Corre al abrir la app y cuando cambia el mes con la app
+ * abierta. La primera vez fija `config.cuotasAlDiaDesde`: lo que terminó
+ * antes del mes anterior no se toca.
+ */
+function _bajarCuotasTerminadas() {
+  const hoyIso = hoy();
+  if (!S.config) return;
+  if (!/^\d{4}-\d{2}$/.test(String(S.config.cuotasAlDiaDesde ?? ''))) {
+    S.config.cuotasAlDiaDesde = hoyIso.slice(0, 7);
+    save();
+  }
+  const porBajar = cuotasPorBajar(S.gastos ?? [], hoyIso, S.config.cuotasAlDiaDesde)
+    .filter(x => (S.compromisos ?? []).some(c => c.id === x.compromisoId));
+  if (porBajar.length === 0) return;
+  const deltas = {};
+  for (const { gasto, compromisoId, valorCuota } of porBajar) {
+    deltas[compromisoId] = (deltas[compromisoId] ?? 0) - valorCuota;
+    editar('gastos', gasto.id, { cuotaTerminada: hoyIso });
+  }
+  _aplicarDeltasACuotaMensual(deltas);
+}
+
 // ── INICIALIZACIÓN ───────────────────────────────────────────────
 
 /**
@@ -952,7 +1196,7 @@ function _montarFormGasto(opciones = {}) {
       }
     }
     if (t.name === 'avanceTC' && avanceNudge) {
-      avanceNudge.hidden = !t.checked;
+      avanceNudge.hidden = !t.checked || !ve('consejos');
     }
     if (t.name === 'cuentaId') _actualizarNudgeSobrecupo();
   });
@@ -1149,6 +1393,8 @@ function _registrarGastoExterno({ gasto } = {}) {
 }
 
 export function initGastos() {
+  _bajarCuotasTerminadas();
+  vigilarCambioDeMes(_bajarCuotasTerminadas);
   EventBus.on('gasto:registrar', _registrarGastoExterno);
   registrarAccion('nuevo-gasto', _nuevoGasto);
   registrarAccion('editar-gasto', _editarGasto);
@@ -1211,40 +1457,9 @@ export function initGastos() {
   // SUS.2d: lo mismo desde la hoja o la ficha de un gasto.
   registrarAccion('gasto-caracter', _corregirCaracterGasto);
 
-  // GAS.7g (ADR 179 D7): desde un mes pasado sin gastos, el mes siguiente.
-  registrarAccion('gastos-mes-siguiente', () => {
-    navegarMesGastos(1);
-    renderFiltrosGastos();
-    renderListaGastos();
-  });
-
   // GAS.7c (ADR 179 D3): "N gastos más del sábado" abre el día entero.
   registrarAccion('gastos-dia-mas', (el) => {
-    abrirDiaGastos(el?.dataset?.fecha);
-    renderSmart(renderListaGastos, 'gast');
-  });
-  // REC.1: la sugerencia de un gasto que se repite. Agregarlo abre el gasto
-  // fijo ya lleno (lo atiende compromisos por el bus, ADN 10); las dos
-  // respuestas dejan de sugerirlo.
-  const _respondeRecurrente = (clave) => {
-    if (!clave) return;
-    const lista = Array.isArray(S.config.recurrentesDescartados) ? S.config.recurrentesDescartados : [];
-    if (!lista.includes(clave)) S.config.recurrentesDescartados = [...lista, clave];
-    save();
-  };
-  registrarAccion('gastos-recurrente-agregar', (el) => {
-    const clave = el?.dataset?.clave ?? '';
-    const r = detectarGastosRecurrentes(S.gastos ?? [], hoy(), { descartados: S.config?.recurrentesDescartados ?? [] })
-      .find(x => x.clave === clave);
-    _respondeRecurrente(clave);
-    renderSmart(renderListaGastos, 'gast');
-    if (r) {
-      const nombre = hijoPorId(SUBCATEGORIAS_GASTO, r.subcategoriaId)?.nombre ?? r.categoria;
-      EventBus.emit('porPagar:nuevo-fijo', { monto: r.monto, frecuencia: r.frecuencia, diaPago: r.diaPago, nombre });
-    }
-  });
-  registrarAccion('gastos-recurrente-descartar', (el) => {
-    _respondeRecurrente(el?.dataset?.clave ?? '');
+    abrirDia(el?.dataset?.fecha);
     renderSmart(renderListaGastos, 'gast');
   });
   // GAS.8c (ADR 182 D3): la equis de Gastos fantasma la descarta en ese mes.
@@ -1256,7 +1471,7 @@ export function initGastos() {
   // GAS.8b (ADR 182 D2): una semana anterior se abre y se cierra en su sitio.
   registrarAccion('gastos-semana', (el) => {
     const clave = el?.dataset?.semana;
-    alternarSemanaGastos(clave);
+    alternarSemana(clave);
     renderSmart(renderListaGastos, 'gast');
     // El botón se vuelve a pintar: el foco vuelve a él (y el lector oye
     // su `aria-expanded` nuevo).

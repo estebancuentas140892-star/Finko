@@ -7,6 +7,7 @@
  * - resetModal: limpia campos del formulario interno.
  */
 
+import { EventBus } from '../core/state.js';
 import { trapFocus, releaseFocus, despertarOverlay } from '../infra/a11y.js';
 
 /**
@@ -43,6 +44,7 @@ export function abrirModal(overlay) {
   despertarOverlay(overlay);
   for (const fn of _alAbrir) fn(overlay);
   overlay.dataset.open = '';
+  EventBus.emit('modal:cambio');
   // Una hoja recién abierta no tiene cambios sin guardar (ADR 142 D8, hojas.js).
   delete overlay.dataset.cambios;
   overlay.removeAttribute('aria-hidden');
@@ -66,7 +68,7 @@ export function abrirModal(overlay) {
 }
 
 /** Las hojas que más se abren: se despiertan solas tras el arranque (PERF.16). */
-const _VIVOS_EN_IDLE = ['modal-registrar', 'modal-mas', 'modal-gasto'];
+const _VIVOS_EN_IDLE = ['modal-registrar', 'modal-buscar', 'modal-gasto'];
 
 /**
  * Despierta en idle las hojas más usadas, de a una y con un cuadro entre cada
@@ -99,6 +101,7 @@ export function cerrarModal(overlay) {
   delete overlay.dataset.open;
   delete overlay.dataset.cambios;
   overlay.setAttribute('aria-hidden', 'true');
+  EventBus.emit('modal:cambio');
   // Liberar el fondo ANTES de restaurar el foco: el botón que abrió el modal
   // vive dentro del fondo y no puede recibir foco mientras siga inerte. Si
   // queda otra hoja abierta debajo (Escape cierra solo la de arriba, ADR

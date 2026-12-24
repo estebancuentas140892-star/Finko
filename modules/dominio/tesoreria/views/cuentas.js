@@ -8,7 +8,7 @@
  */
 
 import { S } from '../../../core/state.js';
-import { regimenGMF, esBajoMonto, textoRegimenGMF, TOPE_GMF_MARCADA } from '../../../infra/gmf.js';
+import { regimenGMF, esBajoMonto, textoRegimenGMF, TOPE_GMF_MARCADA, AYUDA_GMF_EXENTA } from '../../../infra/gmf.js';
 import { f, hoy, esc as _esc } from '../../../infra/utils.js';
 import { icon, emptyArt } from '../../../infra/icons.js';
 import { htmlTinoSol } from '../../../infra/ilustraciones.js';
@@ -18,7 +18,7 @@ import { SALDO_MASCARA, SALDO_MASCARA_CUENTA } from '../../../infra/render.js';
 import { htmlCifraPapel, htmlFilaPapel } from '../../../ui/papel.js';
 import { htmlFacturaSello } from '../../../ui/factura.js';
 import { htmlVacioCorto } from '../../../ui/orientacion.js';
-import { BANCOS_CO, TIPOS_LLAVE, MAX_LLAVES_CUENTA, ICONOS_CATEGORIA_PERSONALIZADA } from '../../../core/constants.js';
+import { BANCOS_CO, TIPOS_LLAVE, MAX_LLAVES_CUENTA, ICONOS_CATEGORIA_PERSONALIZADA, paraQueSirve } from '../../../core/constants.js';
 import { renderIconoPicker } from '../../../infra/icon-picker.js';
 import { htmlAyudaTino } from '../../../ui/mini-hoja.js';
 import {
@@ -33,6 +33,7 @@ import {
   cuentasConGastoGMF,
   repartoBancosEfectivo,
   nombreCortoCuenta,
+  cuentasArchivadas,
 } from '../logic/cuentas.js';
 import { montosOcultos } from '../../../infra/privacidad.js';
 import { guardadoEnCuenta, espacioEnPalabras } from '../../../infra/guardado-en.js';
@@ -170,10 +171,56 @@ export function renderListaCuentas() {
   const oculto  = montosOcultos('tesoreria');
   // MCD.1a (ADR 210 D1): en el teléfono la lista cierra con "+ Agregar
   // cuenta"; en escritorio no se ve (el primario vive en la barra de arriba).
-  el.innerHTML = cuentas.length === 0
+  el.innerHTML = (cuentas.length === 0
     ? (window.matchMedia?.('(max-width: 1023.98px)').matches === true ? _vacioTelefono() : _renderEmptyState())
     : cuentas.map(c => _renderCuentaItem(c, oculto, c === nueva)).join('') + `
-    <button type="button" class="cuentas-mas" data-action="nueva-cuenta">${icon('plus')}Agregar cuenta</button>`;
+    <button type="button" class="cuentas-mas" data-action="nueva-cuenta">${icon('plus')}Agregar cuenta</button>`)
+    + _htmlEnlaceArchivadas();
+}
+
+/**
+ * MEJ.2d (ADR 227 D6): al pie de la lista, cuántas cuentas archivadas hay;
+ * abre la hoja que las reactiva. Sin archivadas, nada.
+ * @returns {string}
+ */
+function _htmlEnlaceArchivadas() {
+  const n = cuentasArchivadas(S.cuentas).length;
+  if (n === 0) return '';
+  return `
+    <button type="button" class="cuentas-archivadas" data-action="cuentas-archivadas">
+      ${icon('archive')}<span>${n === 1 ? '1 cuenta archivada' : `${n} cuentas archivadas`}</span>${icon('chevron-right')}
+    </button>`;
+}
+
+/**
+ * MEJ.2d (ADR 227 D6): la hoja de las cuentas archivadas, cada una con su
+ * saldo y "Reactivar". Va en `#modal-detalle-fila`.
+ * @returns {string}
+ */
+export function htmlCuentasArchivadas() {
+  const oculto = montosOcultos('tesoreria');
+  const filas = cuentasArchivadas(S.cuentas).map(c => {
+    const nombre = _esc(nombreCortoCuenta(c));
+    return `
+        <li class="archivadas__fila">
+          <span class="archivadas__logo" aria-hidden="true">${_bankAvatarHtml(c.banco, c.icono)}</span>
+          <span class="archivadas__textos">
+            <span class="archivadas__nombre">${nombre}</span>
+            <span class="archivadas__saldo">${oculto ? SALDO_MASCARA_CUENTA : f(Number(c.saldo) || 0)}</span>
+          </span>
+          <button type="button" class="btn btn-secondary btn-sm" data-action="reactivar-cuenta" data-id="${_esc(c.id)}"
+                  aria-label="Reactivar ${nombre}">Reactivar</button>
+        </li>`;
+  }).join('');
+  return `
+    <div class="ficha-fijo__cab">
+      <div class="ficha-fijo__cab-txt">
+        <h2 class="detalle-fila__titulo ficha-fijo__titulo" id="detalle-fila-titulo">Cuentas archivadas</h2>
+      </div>
+    </div>
+    <p class="archivadas__nota">No suman a tu dinero ni salen en los formularios. Sus movimientos siguen en tu historial.</p>
+    <ul class="archivadas">${filas}
+    </ul>`;
 }
 
 /**
@@ -299,6 +346,10 @@ function _renderCuentaItem(cuenta, oculto, nueva = false) {
                   data-action="editar-cuenta"
                   data-id="${_esc(cuenta.id)}"
                   aria-label="Editar cuenta: ${nombre}"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg></button>
+          <button class="btn btn-ghost btn-icon btn-sm"
+                  data-action="archivar-cuenta"
+                  data-id="${_esc(cuenta.id)}"
+                  aria-label="Archivar cuenta: ${nombre}"><svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg></button>
           <button class="btn btn-ghost btn-icon btn-sm cuenta-card__eliminar"
                   data-action="eliminar-cuenta"
                   data-id="${_esc(cuenta.id)}"
@@ -362,7 +413,7 @@ export function htmlDetalleCuenta(cuenta) {
   if (!efectivo) {
     const regimen = regimenGMF(cuenta);
     const marcada = regimen.tipo === 'exenta' && !esBajoMonto(cuenta);
-    const gmfRotulo = marcada ? '4x1000 · tu cuenta marcada' : '4x1000';
+    const gmfRotulo = marcada ? '4x1000 · tu cuenta exenta' : '4x1000';
     const gmfValor = marcada ? `Exenta hasta ${f(TOPE_GMF_MARCADA)} al mes` : (textoRegimenGMF(cuenta, f) || 'No aplica');
     filas.push(renglon('gmf', htmlFilaPapel({ icono: 'i-percent', rotulo: gmfRotulo, valor: gmfValor, chev: true }),
       { etiqueta: `${gmfRotulo}: ${gmfValor}. Cambiar` }));
@@ -422,7 +473,7 @@ export function htmlDetalleCuenta(cuenta) {
           ${corte('puntos')}
           <p class="papel__agrega">Agrega si quieres</p>
           <div class="papel__agregar">${agrega.map(r => renglon(pasoAgrega(r),
-            `<span class="papel__mas-ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="papel__mas-t">${_esc(rotuloAgrega(r))}</span>`,
+            `<span class="papel__mas-ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="papel__mas-t">${_esc(rotuloAgrega(r))}${paraQueSirve(pasoAgrega(r)) ? `<small class="papel__mas-s">${_esc(paraQueSirve(pasoAgrega(r)))}</small>` : ''}</span>`,
             { clase: 'papel__mas', etiqueta: `Agregar: ${rotuloAgrega(r)}` })).join('')}
           </div>`;
 
@@ -454,6 +505,7 @@ export function htmlDetalleCuenta(cuenta) {
       <div class="papel-teclado ficha-papel__bandeja">
         <div class="ficha-papel__acciones">
           <button type="button" class="btn btn-secondary" data-dom="tesoreria" ${puente('cuenta-ver-movimientos')}>${icon('doc')}Ver sus movimientos</button>
+          <button type="button" class="btn btn-ghost" data-dom="tesoreria" ${puente('archivar-cuenta')}>${icon('archive')}Archivar la cuenta</button>
         </div>
       </div>
     </div>`;
@@ -484,6 +536,39 @@ export function htmlEfectosEliminarCuenta(cuenta, { cuota = 0 } = {}) {
               <span class="confirm__efecto-ico confirm__efecto-ico--peligro" aria-hidden="true">${icon('agenda')}</span>
               <span class="confirm__efecto-t">Su cuota de manejo de ${m(cuota)} deja de estar en tus gastos fijos</span>
             </span>`);
+  }
+  return `<span class="confirm__efectos">${efectos.join('')}
+          </span>`;
+}
+
+/**
+ * MEJ.2d (ADR 227 D6): lo que cambia al archivar una cuenta, para la
+ * confirmación: su saldo sale de tu dinero, su cuota de manejo se apaga y lo
+ * que sigue llegando o saliendo de ella se nombra para cambiarlo después.
+ *
+ * @param {import('../../../core/state.js').Cuenta} cuenta
+ * @param {{ cuota?: number, unidos?: string[] }} [opciones]
+ * @returns {string} HTML ya escapado (la `tarjeta` de `confirmar`).
+ */
+export function htmlEfectosArchivarCuenta(cuenta, { cuota = 0, unidos = [] } = {}) {
+  const oculto = montosOcultos('tesoreria');
+  const m = (n) => (oculto ? SALDO_MASCARA_CUENTA : f(n));
+  const saldo = Number(cuenta.saldo) || 0;
+  const efecto = (ico, texto, valor = '') => `
+            <span class="confirm__efecto">
+              <span class="confirm__efecto-ico" aria-hidden="true">${ico}</span>
+              <span class="confirm__efecto-t">${texto}</span>${valor}
+            </span>`;
+  const efectos = [
+    efecto(_bankAvatarHtml(cuenta.banco, cuenta.icono), 'Sale de tu dinero en cuentas',
+      saldo !== 0 ? `
+              <span class="confirm__efecto-v confirm__efecto-v--menos">${saldo > 0 ? '\u2212' : ''}${m(saldo)}</span>` : ''),
+    efecto(icon('doc'), 'Sus movimientos se conservan'),
+  ];
+  if (cuota > 0) efectos.push(efecto(icon('agenda'), `Su cuota de manejo de ${m(cuota)} se apaga mientras esté archivada`));
+  if (unidos.length > 0) {
+    const nombres = unidos.map(_esc).join(', ');
+    efectos.push(efecto(icon('alert'), `${unidos.length === 1 ? 'Sigue unido a ella' : 'Siguen unidos a ella'}: ${nombres}. Cámbialos a otra cuenta cuando puedas`));
   }
   return `<span class="confirm__efectos">${efectos.join('')}
           </span>`;
@@ -755,7 +840,7 @@ function _htmlPapelCuenta() {
         ${corte('guiones')}
         <button type="button" class="papel__l papel__cifra" id="cuenta-papel-saldo" data-preguntas-ir="saldo" data-papel-de="saldo" data-papel-falta="cuánto tienes" data-papel-cifra></button>
         ${corte('guiones')}
-        <button type="button" class="papel__l papel__fila" id="cuenta-papel-gmf" data-preguntas-ir="gmf" data-papel-de="gmf" data-papel-falta="si es tu cuenta marcada del 4x1000"></button>
+        <button type="button" class="papel__l papel__fila" id="cuenta-papel-gmf" data-preguntas-ir="gmf" data-papel-de="gmf" data-papel-falta="si está exenta del 4x1000"></button>
         <button type="button" class="papel__l papel__fila" id="cuenta-papel-cuota" data-preguntas-ir="cuota" data-papel-de="cuota cuotaDia"></button>
         <button type="button" class="papel__l papel__fila" id="cuenta-papel-llaves" data-preguntas-ir="llaves" data-papel-de="llaves"></button>
         <div class="papel__extra" data-papel-extra></div>
@@ -787,7 +872,7 @@ export function renderFormCuenta() {
       ${htmlAyudaTino({
         id: 'cuenta-4x1000-ayuda',
         titulo: 'El 4x1000',
-        texto: `Es el impuesto de $4 por cada $1.000 que sacas o transfieres. Una sola cuenta puede ser la marcada, casi siempre la de nómina: no paga 4x1000 hasta ${f(TOPE_GMF_MARCADA)} al mes. Las demás pagan en cada retiro.`,
+        texto: `Es el impuesto de $4 por cada $1.000 que sacas o transfieres. Puedes inscribir en tu banco una sola cuenta como exenta, entre todos tus bancos; casi siempre es la de nómina. Esa no paga 4x1000 hasta ${f(TOPE_GMF_MARCADA)} al mes. Las demás pagan en cada retiro.`,
       })}
       ${htmlAyudaTino({
         id: 'cuenta-cuota-ayuda',
@@ -854,25 +939,25 @@ export function renderFormCuenta() {
         <input id="cuenta-saldo" name="saldo" class="input" type="text" inputmode="numeric" data-miles autocomplete="off" placeholder="0" value="0" />
       </div>
 
-      <div class="form-group" id="form-group-4x1000" data-pregunta="¿Es tu cuenta marcada del 4x1000?" data-pregunta-id="gmf" data-ayuda-tino="cuenta-4x1000-ayuda"
-           data-resumen="4x1000" data-falta="Dinos si es tu cuenta marcada exenta del 4x1000."
-           data-ayuda="Casi siempre es la de nómina. Solo puede haber una." hidden>
-        <span class="label" id="cuenta-4x1000-label">¿Es tu cuenta marcada exenta del 4x1000?</span>
+      <div class="form-group" id="form-group-4x1000" data-pregunta="¿Esta cuenta está exenta del 4x1000 (GMF)?" data-pregunta-id="gmf" data-ayuda-tino="cuenta-4x1000-ayuda"
+           data-resumen="4x1000" data-falta="Dinos si esta cuenta está exenta del 4x1000."
+           data-ayuda="Es la que inscribiste en tu banco, casi siempre la de nómina. Solo puede haber una." hidden>
+        <span class="label" id="cuenta-4x1000-label">¿Esta cuenta está exenta del 4x1000 (GMF)?</span>
         <div class="chips-cat chips-cat--2col" role="radiogroup" aria-labelledby="cuenta-4x1000-label">
           <label class="chip-cat cuenta-op">
             <input type="radio" name="exenta4x1000" value="si" class="chip-cat__radio" required />
             <span class="cuenta-op__ico" aria-hidden="true">${icon('check-circle')}</span>
-            <span class="chip-cat__label">Sí, es la marcada<span class="cuenta-op__sub">No paga 4x1000 hasta ${f(TOPE_GMF_MARCADA)} al mes</span></span>
+            <span class="chip-cat__label">Sí, está exenta<span class="cuenta-op__sub">No paga 4x1000 hasta ${f(TOPE_GMF_MARCADA)} al mes</span></span>
             <span class="cuenta-op__chev" aria-hidden="true">${icon('chevron-right')}</span>
           </label>
           <label class="chip-cat cuenta-op">
             <input type="radio" name="exenta4x1000" value="no" class="chip-cat__radio" />
             <span class="cuenta-op__ico cuenta-op__ico--gris" aria-hidden="true">${icon('percent')}</span>
-            <span class="chip-cat__label">No<span class="cuenta-op__sub">Paga 4x1000 en cada retiro</span></span>
+            <span class="chip-cat__label">No está exenta<span class="cuenta-op__sub">Paga 4x1000 en cada retiro</span></span>
             <span class="cuenta-op__chev" aria-hidden="true">${icon('chevron-right')}</span>
           </label>
         </div>
-        <p class="form-hint" id="cuenta-4x1000-hint">Casi siempre es la de nómina y solo puede haber una: no paga 4x1000 hasta ${f(TOPE_GMF_MARCADA)} al mes. Las demás pagan en cada retiro.</p>
+        <p class="form-hint" id="cuenta-4x1000-hint">${AYUDA_GMF_EXENTA}</p>
       </div>
 
       <!-- MCD.1d (ADR 210 D3): en el papel, "Agrega si quieres" abre la cuota
@@ -1025,8 +1110,8 @@ function _renderPreguntaMarcada() {
         <svg class="icon" aria-hidden="true"><use href="#i-percent"/></svg>
       </span>
       <div class="gmf-insight__body">
-        <p class="gmf-insight__title">¿Cuál es tu cuenta marcada exenta del 4x1000?</p>
-        <p class="gmf-insight__desc">Dínoslo para descontar el 4x1000 como tu banco: la marcada no lo paga hasta ${f(TOPE_GMF_MARCADA)} al mes.</p>
+        <p class="gmf-insight__title">¿Cuál de tus cuentas está exenta del 4x1000?</p>
+        <p class="gmf-insight__desc">Dínoslo para descontar el 4x1000 como tu banco: la exenta no lo paga hasta ${f(TOPE_GMF_MARCADA)} al mes.</p>
         <button type="button" class="btn btn-secondary btn-sm" data-action="editar-cuenta" data-id="${_esc(pendiente.id)}">Revisar ${_esc(pendiente.nombre)}</button>
       </div>
     </div>`;
@@ -1057,14 +1142,16 @@ function _renderGMFInsight(nudge) {
   const desde = nombres.length === 1 ? nombres[0]
     : nombres.length === 2 ? `${nombres[0]} y ${nombres[1]}`
     : `${nudge.cantidadCuentasGMF} cuentas`;
+  // El ojo de la sección tapa también lo que dice de tus gastos.
+  const m = (n) => (montosOcultos('tesoreria') ? SALDO_MASCARA_CUENTA : f(n));
   return `
     <div class="gmf-insight">
       <span class="gmf-insight__icon" aria-hidden="true">
         <svg class="icon" aria-hidden="true"><use href="#i-percent"/></svg>
       </span>
       <div class="gmf-insight__body">
-        <p class="gmf-insight__title">4x1000 estimado este mes: ${f(nudge.costoGMF)}</p>
-        <p class="gmf-insight__desc">Por ${f(nudge.gastosGravados)} en gastos desde ${_esc(desde)}.</p>
+        <p class="gmf-insight__title">4x1000 estimado este mes: ${m(nudge.costoGMF)}</p>
+        <p class="gmf-insight__desc">Por ${m(nudge.gastosGravados)} en gastos desde ${_esc(desde)}.</p>
       </div>
     </div>`;
 }
@@ -1095,16 +1182,27 @@ const _TIPOS_AGREGAR = {
 };
 
 /**
+ * MEJ.2a (ADR 227 D1): el dinero que entra, en la misma hoja. Cada fila
+ * cierra la hoja y abre el formulario de siempre (`registrar-abrir`): el
+ * ingreso de hoy se cuenta en "¿Qué anotamos?" (ADR 282 D2) y el que se
+ * repite es la fuente fija.
+ */
+const _INGRESOS_AGREGAR = [
+  { accion: 'dictar-abrir', datos: 'data-contexto="ingreso" data-a-mano="nuevo-ingreso-puntual"', titulo: 'Un ingreso', sub: 'Dinero que te llegó: una venta, un pago, un regalo', icono: 'i-saldo' },
+  { accion: 'nuevo-ingreso', titulo: 'Un ingreso que se repite', sub: 'Como tu sueldo o un arriendo que te pagan', icono: 'i-recurring' },
+];
+
+/**
  * Los tipos de "¿Qué quieres agregar?" en sus dos grupos (ADR 182 D8). MCD.1a
  * (ADR 210 D3): cada uno con su nota ("Solo te preguntamos cuánto tienes",
  * "También aparece en Deudas"). Los usa la hoja "Agregar"; el vacío de la
  * sección los pone en tejas (ORI.1c). `subtitulos` pone la frase de cada
- * grupo.
+ * grupo. `conIngresos` suma el tercero, "Dinero que entra" (MEJ.2a).
  *
- * @param {{ subtitulos?: boolean }} [opciones]
+ * @param {{ subtitulos?: boolean, conIngresos?: boolean }} [opciones]
  * @returns {string}
  */
-function _htmlTiposAgregar({ subtitulos = false } = {}) {
+function _htmlTiposAgregar({ subtitulos = false, conIngresos = false } = {}) {
   const fila = (clave) => {
     const x = _TIPOS_AGREGAR[clave];
     const teja = clave === 'tarjeta' ? _tarjetaDibujada('')
@@ -1132,6 +1230,27 @@ function _htmlTiposAgregar({ subtitulos = false } = {}) {
         <p class="agregar-cuenta__grupo-t" id="agregar-prestado">Dinero prestado</p>${subtitulos ? `
         <p class="agregar-cuenta__grupo-s">El banco te presta y tú le pagas después.</p>` : ''}
         <ul class="agregar-cuenta__lista agregar-cuenta__lista--sola">${fila('tarjeta')}</ul>
+      </section>${conIngresos ? _htmlIngresosAgregar(subtitulos) : ''}`;
+}
+
+/** El grupo "Dinero que entra" de la hoja (MEJ.2a, ADR 227 D1). */
+function _htmlIngresosAgregar(subtitulos) {
+  const fila = (x) => `
+          <li>
+            <button type="button" class="agregar-cuenta__tipo" data-action="registrar-abrir" data-target-action="${x.accion}"${x.datos ? ` ${x.datos}` : ''}>
+              <span class="agregar-cuenta__teja agregar-cuenta__teja--ingreso" aria-hidden="true"><svg class="icon"><use href="#${x.icono}"/></svg></span>
+              <span class="agregar-cuenta__textos">
+                <span class="agregar-cuenta__titulo">${x.titulo}</span>
+                <span class="agregar-cuenta__sub">${x.sub}</span>
+              </span>
+              ${icon('chevron-right')}
+            </button>
+          </li>`;
+  return `
+      <section class="agregar-cuenta__grupo" aria-labelledby="agregar-entra">
+        <p class="agregar-cuenta__grupo-t" id="agregar-entra">Dinero que entra</p>${subtitulos ? `
+        <p class="agregar-cuenta__grupo-s">Lo que recibes y entra a tus cuentas.</p>` : ''}
+        <ul class="agregar-cuenta__lista">${_INGRESOS_AGREGAR.map(fila).join('')}</ul>
       </section>`;
 }
 
@@ -1204,10 +1323,13 @@ function _entidadAgregar(b, elegido) {
  * contando desde ellos; "¿No está tu entidad?" abre en el formulario la
  * pregunta de su nombre, con las letras de Finko.
  *
- * @param {{ tipo?: string, banco?: string }} [estado]
+ * MEJ.2b (ADR 227 D3): `nomina` es la cuenta donde te pagan, elegida al
+ * empezar; el segundo paso la nombra así.
+ *
+ * @param {{ tipo?: string, banco?: string, nomina?: boolean }} [estado]
  * @returns {string}
  */
-export function htmlAgregarCuenta({ tipo = '', banco = '' } = {}) {
+export function htmlAgregarCuenta({ tipo = '', banco = '', nomina = false } = {}) {
   const t = _TIPOS_AGREGAR[tipo];
   // MCD.1c (ADR 210 D3): sin "Paso 1 de 3"; en el segundo paso queda la
   // pastilla de qué dinero es.
@@ -1221,7 +1343,7 @@ export function htmlAgregarCuenta({ tipo = '', banco = '' } = {}) {
     return `
     <div class="agregar-cuenta" data-paso="1">${_filaPasoAgregar(1, _PASOS_AGREGAR)}
       ${cabeza(1)}
-      <h3 class="limite-pasos__pregunta">¿Qué quieres agregar?</h3>${_htmlTiposAgregar({ subtitulos: true })}${tino}
+      <h3 class="limite-pasos__pregunta">¿Qué quieres agregar?</h3>${_htmlTiposAgregar({ subtitulos: true, conIngresos: !primera })}${tino}
     </div>`;
   }
 
@@ -1254,7 +1376,7 @@ export function htmlAgregarCuenta({ tipo = '', banco = '' } = {}) {
       </button>`;
   return `
     <div class="agregar-cuenta" data-paso="2" data-tipo="${_esc(tipo)}">${_filaPasoAgregar(2, _PASOS_AGREGAR, true)}
-      <div class="agregar-cuenta__titulo-fila"><p class="agregar-cuenta__nombre">${t.titulo}</p></div>
+      <div class="agregar-cuenta__titulo-fila"><p class="agregar-cuenta__nombre">${nomina ? 'Cuenta de nómina' : t.titulo}</p></div>
       ${cabeza(2, pastilla)}
       <h3 class="limite-pasos__pregunta">${conBilleteras ? '¿En qué banco o billetera está?' : '¿En qué banco está?'}</h3>
       <label class="agregar-cuenta__buscar">

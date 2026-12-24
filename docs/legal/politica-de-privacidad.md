@@ -10,7 +10,7 @@
 
 - **Tus datos financieros nunca salen de tu dispositivo.** Finko no tiene servidores, ni cuentas, ni bases de datos. Nadie en Finko puede ver lo que registras.
 - Finko **no recolecta nada**: sin analytics, sin rastreadores, sin publicidad, sin cookies.
-- Lo único que viaja por internet es la descarga de la app misma (los archivos que la componen), como al abrir cualquier página web.
+- Lo único que viaja por internet es la descarga de la app misma (los archivos que la componen), como al abrir cualquier página web. Si escaneas la foto de un recibo con internet, Finko la manda a leer con inteligencia artificial y no la guarda; sin internet, la lee en tu dispositivo (sección 4.6).
 - Tú controlas todo: exportas, importas o borras tu información desde Ajustes cuando quieras.
 
 ---
@@ -32,7 +32,7 @@ Finko fue construida para que la privacidad no dependa de promesas sino de arqui
 - No usa herramientas de analítica ni de medición de audiencia.
 - No usa cookies (ver el [Aviso de cookies y almacenamiento local](aviso-de-cookies.md)).
 - No muestra publicidad ni comparte información con anunciantes.
-- No incluye SDKs ni scripts de terceros. La única consulta a un servicio externo mientras la usas es la de las tasas de cambio (sección 4.4), y solo si tienes gastos fijos en otra moneda.
+- No incluye SDKs ni scripts de terceros. Las únicas consultas a servicios externos mientras la usas son las de los valores al día (sección 4.4): el dólar del día, la tasa de usura del mes y, si tienes gastos fijos en otra moneda, su tasa; y la lectura con IA de la foto de un recibo que escanees (sección 4.6).
 - No vende, alquila ni cede datos, porque no los tiene.
 
 ## 4. Lo único que viaja por internet: la descarga de la app
@@ -43,7 +43,11 @@ Finko fue construida para que la privacidad no dependa de promesas sino de arqui
 
 4.3. Una vez instalada, la app funciona sin conexión: el service worker guarda una copia local de los archivos y solo vuelve a la red para buscar actualizaciones de la propia app.
 
-4.4. **Tasas de cambio.** Si registras un gasto fijo que te cobran en otra moneda (por ejemplo, dólares o euros), Finko consulta la tasa de referencia del día en Frankfurter (`api.frankfurter.dev`), un servicio público y gratuito que publica tasas de bancos centrales, incluida la TRM del Banco de la República. La consulta solo dice qué moneda quieres convertir a pesos: **no lleva ninguno de tus datos financieros**, ni el valor de tus gastos, ni quién eres. Como cualquier conexión, ese servicio ve datos técnicos (la dirección IP y el navegador). Sin conexión, Finko usa la última tasa guardada en tu dispositivo o la que escribas tú.
+4.4. **Tasas de cambio.** Una vez al día, Finko consulta el dólar del día (la TRM) para mostrártelo en Ajustes, en "Valores al día". Y si registras un gasto fijo que te cobran en otra moneda (por ejemplo, euros), consulta también su tasa de referencia. Las dos consultas van a Frankfurter (`api.frankfurter.dev`), un servicio público y gratuito que publica tasas de bancos centrales, incluida la TRM del Banco de la República. La consulta solo dice qué moneda quieres convertir a pesos: **no lleva ninguno de tus datos financieros**, ni el valor de tus gastos, ni quién eres. Como cualquier conexión, ese servicio ve datos técnicos (la dirección IP y el navegador). Sin conexión, Finko usa la última tasa guardada en tu dispositivo o la que escribas tú. Puedes apagar estas consultas en Ajustes, en "Valores al día": desde ese momento Finko no se conecta a ningún servicio de tasas.
+
+4.5. **Tasa de usura.** Una vez al mes, Finko consulta la tasa de interés bancario corriente que certifica la Superintendencia Financiera, publicada en el portal de datos abiertos del Estado (`www.datos.gov.co`), para mostrarte la tasa de usura vigente y avisarte si una deuda la supera. La consulta es la misma para todos: **no lleva ninguno de tus datos**, ni tus deudas, ni sus tasas. Como cualquier conexión, ese servicio ve datos técnicos (la dirección IP y el navegador). Si la consulta falla, Finko no muestra la usura. Se apaga con el mismo interruptor de la sección 4.4.
+
+4.6. **Lector de recibos.** Si escaneas la foto de un recibo o una factura y tienes internet, Finko la envía, sin ningún otro dato tuyo, a una función propia en Supabase (servidores en São Paulo, Brasil), que la pasa a Groq (Estados Unidos) para que un modelo de inteligencia artificial abierto la lea y devuelva su texto. Para que esa función solo atienda a Finko, la app crea una sesión anónima en Supabase: no lleva tu nombre, tu correo ni tus datos financieros. Finko no guarda la foto en la nube; Groq la procesa según sus propias políticas. Sin internet, o si ese servicio no responde, Finko lee la foto **en tu dispositivo**. Un PDF siempre se lee en tu dispositivo y no se envía a nadie. La primera vez, la app descarga su lector propio (unos 4 MB) desde el mismo proveedor de hosting de la sección 4.1 y lo guarda para funcionar sin conexión. Finko no registra nada de lo que lee sin que tú lo confirmes.
 
 ## 5. Tus controles
 
@@ -52,6 +56,7 @@ Desde la sección Ajustes puedes, en cualquier momento:
 - **Exportar** un respaldo completo de tus datos (archivo JSON) o tus gastos (CSV).
 - **Importar** un respaldo para restaurar o mover tu información a otro dispositivo.
 - **Borrar todos los datos** de la app en el dispositivo.
+- **Apagar las consultas de valores al día** en internet: tasas de cambio y tasa de usura (secciones 4.4 y 4.5).
 
 Borrar los datos de navegación del sitio desde el navegador tiene el mismo efecto que borrar desde Ajustes: la información se elimina de forma definitiva, sin copia en ninguna parte.
 

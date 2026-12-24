@@ -1,37 +1,13 @@
 /**
- * dia-a-dia.test.js - Día a día en el teléfono (GAS.8b, ADR 182 D2): la
- * comparación en pesos a la misma altura del mes, el reparto por categoría y
- * las semanas del mes.
+ * dia-a-dia.test.js - Día a día en el teléfono (ADR 276): el reparto por
+ * categoría, las piezas y cómo se acomodan, las semanas, el ritmo y el límite.
  */
 
 import { describe, it, expect } from 'vitest';
-import { comparacionDelMes, repartoPorCategoria, semanasDelMes, agruparPorDia } from '../../modules/dominio/gastos/logic.js';
+import { acomodo, limiteDeLaCategoria, piezasDelMes, rangoDeLaSemana, ritmoDelMes, semanasDelDia } from '../../modules/dominio/gastos/dia-datos.js';
+import { repartoPorCategoria, semanasDelMes, agruparPorDia } from '../../modules/dominio/gastos/logic.js';
 
 const g = (fecha, monto, categoria = 'Mercado') => ({ fecha, monto, categoria });
-
-describe('comparacionDelMes', () => {
-  const hoy = new Date(2026, 10, 19); // jueves 19 de noviembre
-
-  it('en el mes corriente compara contra el anterior hasta el mismo día', () => {
-    const gastos = [g('2026-11-03', 100_000), g('2026-10-05', 120_000), g('2026-10-25', 500_000)];
-    expect(comparacionDelMes(gastos, 2026, 10, hoy)).toEqual({ diferencia: -20_000, mesPrevio: 9, aLaAltura: true });
-  });
-
-  it('en un mes cerrado compara contra el anterior entero', () => {
-    const gastos = [g('2026-10-05', 120_000), g('2026-10-25', 500_000), g('2026-09-30', 600_000)];
-    expect(comparacionDelMes(gastos, 2026, 9, hoy)).toEqual({ diferencia: 20_000, mesPrevio: 8, aLaAltura: false });
-  });
-
-  it('enero mira a diciembre del año anterior', () => {
-    expect(comparacionDelMes([g('2025-12-02', 50_000), g('2026-01-02', 80_000)], 2026, 0, new Date(2026, 0, 10)))
-      .toEqual({ diferencia: 30_000, mesPrevio: 11, aLaAltura: true });
-  });
-
-  it('sin base no hay comparación', () => {
-    expect(comparacionDelMes([g('2026-11-03', 100_000)], 2026, 10, hoy)).toBeNull();
-    expect(comparacionDelMes([g('2026-10-25', 100_000)], 2026, 10, hoy)).toBeNull();
-  });
-});
 
 describe('repartoPorCategoria', () => {
   it('de más a menos, con su porcentaje redondeado', () => {
@@ -63,5 +39,76 @@ describe('semanasDelMes', () => {
   it('la última semana del mes termina el último día', () => {
     const s = semanasDelMes(agruparPorDia([g('2026-09-30', 1)]), 2026, 8);
     expect([s[0].desde, s[0].hasta]).toEqual([28, 30]);
+  });
+});
+
+describe('piezasDelMes', () => {
+  const nombres = lista => piezasDelMes(lista).map(p => p.categoria ?? `Otras ${p.otras.length}`);
+
+  it('cuatro con nombre como mucho; las demás, juntas y con su total', () => {
+    const lista = [g('', 60, 'Mercado'), g('', 19, 'Ropa'), g('', 18, 'Restaurantes'), g('', 12, 'Carro o moto'), g('', 11, 'Mascotas'), g('', 5, 'Café')];
+    expect(nombres(lista)).toEqual(['Mercado', 'Ropa', 'Restaurantes', 'Carro o moto', 'Otras 2']);
+    const otras = piezasDelMes(lista).at(-1);
+    expect(otras.total).toBe(16);
+    expect(otras.otras.map(o => [o.categoria, o.total])).toEqual([['Mascotas', 11], ['Café', 5]]);
+  });
+
+  it('desde la tercera, solo si pesa; una suelta va con su nombre', () => {
+    expect(nombres([g('', 90, 'Mercado'), g('', 5, 'Ropa'), g('', 3, 'Café'), g('', 2, 'Salud')])).toEqual(['Mercado', 'Ropa', 'Otras 2']);
+    expect(nombres([g('', 90, 'Mercado'), g('', 8, 'Ropa'), g('', 2, 'Café')])).toEqual(['Mercado', 'Ropa', 'Café']);
+  });
+
+  it('las partes suman el mes entero, y sin gastos no hay piezas', () => {
+    const p = piezasDelMes([g('', 7, 'Mercado'), g('', 2, 'Ropa'), g('', 1, 'Café')]);
+    expect(p.reduce((t, x) => t + x.parte, 0)).toBeCloseTo(1);
+    expect(piezasDelMes([])).toEqual([]);
+  });
+});
+
+describe('acomodo', () => {
+  const partes = (...p) => p.map(parte => ({ parte }));
+
+  it('una sola; la que manda, arriba; y si no, dos columnas', () => {
+    expect(acomodo(partes(1)).forma).toBe('una');
+    expect(acomodo(partes(0.8, 0.1, 0.1)).forma).toBe('arriba');
+    expect(acomodo(partes(0.47, 0.2, 0.18, 0.15))).toMatchObject({ forma: 'lado', izquierda: 1 });
+    expect(acomodo(partes(0.3, 0.25, 0.25, 0.2))).toMatchObject({ forma: 'lado', izquierda: 2 });
+  });
+
+  it('ninguna columna queda tan angosta que no se lea', () => {
+    for (const p of [partes(0.36, 0.34, 0.3), partes(0.64, 0.3, 0.06)]) {
+      expect(acomodo(p).ancho).toBeGreaterThanOrEqual(0.44);
+      expect(acomodo(p).ancho).toBeLessThanOrEqual(0.56);
+    }
+  });
+});
+
+describe('semanasDelDia', () => {
+  const datos = { anio: 2026, mes: 11, hoyISO: '2026-12-22' };
+
+  it('esta semana abierta, las demás plegadas de la más nueva a la más vieja', () => {
+    const s = semanasDelDia([g('2026-12-21', 10), g('2026-12-19', 20), g('2026-12-08', 30)], datos);
+    expect(s.titulo).toBe('Esta semana');
+    expect(s.abierta.total).toBe(10);
+    expect(s.plegadas.map(x => [rangoDeLaSemana(x), x.total])).toEqual([['Del 14 al 20', 20], ['Del 7 al 13', 30]]);
+  });
+
+  it('en un mes que ya pasó no hay "Esta semana"', () => {
+    const s = semanasDelDia([g('2026-11-20', 10)], { ...datos, mes: 10 });
+    expect(s.titulo).not.toBe('Esta semana');
+  });
+});
+
+describe('ritmoDelMes y limiteDeLaCategoria', () => {
+  it('promedio por día y estimado; la primera semana no se estima', () => {
+    expect(ritmoDelMes([g('2026-12-02', 220)], { anio: 2026, mes: 11, hoyISO: '2026-12-22' })).toEqual({ promedio: 10, dias: 22, estimado: 310 });
+    expect(ritmoDelMes([g('2026-12-02', 30)], { anio: 2026, mes: 11, hoyISO: '2026-12-03' }).estimado).toBeNull();
+  });
+
+  it('lo que queda del límite; pasado, en negativo; sin límite, null', () => {
+    const con = monto => ({ presupuestos: [{ id: 'p', categoria: 'Mercado', montoMensual: monto, activo: true }], gastos: [g('2026-12-02', 150)], anio: 2026, mes: 11 });
+    expect(limiteDeLaCategoria('Mercado', con(200))).toEqual({ gastado: 150, limite: 200, queda: 50 });
+    expect(limiteDeLaCategoria('Mercado', con(100)).queda).toBe(-50);
+    expect(limiteDeLaCategoria('Ropa', con(100))).toBeNull();
   });
 });

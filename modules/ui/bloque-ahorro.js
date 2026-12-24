@@ -51,6 +51,9 @@ const HIJAS = MODALIDADES_BLOQUE_AHORRO.map(m => m.hash);
 /** La única modalidad que avisa desde la barra (ADR 104 D3). */
 const HASH_RESERVAS = 'apartados';
 
+/** La pestaña que depende del nivel (ADR 230 D12): `piezas.js` la oculta. */
+const PIEZA_DE_PESTANA = { inversion: 'ahorro-inversion' };
+
 // ── RENDER ───────────────────────────────────────────────────────
 
 /**
@@ -72,8 +75,9 @@ export function htmlBarraBloqueAhorro() {
     const punto = hash === HASH_RESERVAS
       ? '<span class="badge bloque-tabs__badge bloque-tabs__badge--punto" aria-hidden="true" hidden></span>'
       : '';
+    const pieza = PIEZA_DE_PESTANA[hash] ? ` data-pieza="${PIEZA_DE_PESTANA[hash]}"` : '';
     return `
-          <a class="bloque-tabs__tab" href="#${hash}" data-section="${hash}" aria-label="${etiqueta}">
+          <a class="bloque-tabs__tab" href="#${hash}" data-section="${hash}"${pieza} aria-label="${etiqueta}">
             <span class="bloque-tabs__label">${corto}</span>${punto}
           </a>`;
   };
@@ -102,6 +106,8 @@ export function htmlBloqueAhorro() {
         <span class="cat-teja bloque-ahorro__teja" data-dom="ahorro" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-ahorro"/></svg></span>
         <p class="bloque-ahorro__titulo">Ahorro</p>
         ${htmlBotonAyuda('bloque-ahorro__ayuda')}
+        <button type="button" class="bloque-ahorro__lupa" data-action="buscar-abrir"
+                aria-haspopup="dialog" aria-label="Buscar en Finko"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
         <button type="button" class="bloque-ahorro__ojo" data-action="bloque-saldo-visibilidad"
                 aria-pressed="false" aria-label="Ocultar tus saldos"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button>
       </div>
@@ -130,7 +136,7 @@ export function estadoBloqueAhorro(state = S) {
  */
 export function sincronizarBloqueAhorro(estado = estadoBloqueAhorro()) {
   pintarEstadoLente(HASH_RESERVAS, estado.reservasListas, 'Reservas',
-    n => (n === 1 ? 'una lista para reiniciar' : `${n} listas para reiniciar`), true);
+    n => (n === 1 ? 'una lista para reiniciar' : `${n} listas para reiniciar`), 'punto');
 }
 
 // ── INIT ─────────────────────────────────────────────────────────

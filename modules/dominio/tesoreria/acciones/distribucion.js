@@ -16,6 +16,7 @@ import { updSaldo } from '../../../infra/render.js';
 import { announce } from '../../../infra/a11y.js';
 import { f, hoy } from '../../../infra/utils.js';
 import { resolverCuenta } from '../../../infra/cuenta-helper.js';
+import { loQueBaja } from '../../../infra/interes-deuda.js';
 import { gastoDePagoCompromiso, bajarSaldoDeuda } from '../../../infra/pago-compromiso.js';
 import { abrirModal, cerrarModal } from '../../../ui/modales.js';
 import {
@@ -877,10 +878,11 @@ function _aplicarNecesidad(item, cuentaId) {
   const comp = (S.compromisos ?? []).find(c => c.id === item.id);
   if (!comp) return;
 
+  let baja = 0;
   for (const p of pagosDeNecesidadPorMes(item.monto, item.fechas, hoy())) {
-    if (p.monto > 0) gastoDePagoCompromiso(comp, { monto: p.monto, fecha: p.fecha, cuentaId });
+    if (p.monto > 0) baja += loQueBaja(gastoDePagoCompromiso(comp, { monto: p.monto, fecha: p.fecha, cuentaId }));
   }
-  if (item.tipo === 'necesidad-deuda') bajarSaldoDeuda(comp, item.monto);
+  if (item.tipo === 'necesidad-deuda') bajarSaldoDeuda(comp, baja);
 }
 
 /**

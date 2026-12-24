@@ -18,8 +18,10 @@
  */
 
 import { S } from '../../core/state.js';
-import { f, esc as _esc, formateadorFecha, hoy } from '../../infra/utils.js';
+import { f, esc as _esc, formateadorFecha, hoy, traeEnlaceLargo } from '../../infra/utils.js';
+import { marcaDePago, marcaPorNombre } from '../../infra/fila-pago.js';
 import { icon, tejaCategoria } from '../../infra/icons.js';
+import { tejaMarca } from '../../infra/marcas.js';
 import { htmlRenglonCuenta } from '../../infra/cuenta-helper.js';
 import { htmlTinoSol } from '../../infra/ilustraciones.js';
 import { htmlPuente } from '../../ui/orientacion.js';
@@ -298,7 +300,7 @@ function _neto(movs) {
  * fijo o la deuda, con su nombre vigente ("Microsoft 365", no "Pago:
  * Microsoft 365"): la segunda línea ya dice que es un gasto fijo (S1, 7).
  */
-function _tituloMovimiento(m) {
+export function tituloMovimiento(m) {
   if (m.tipo === 'gasto' && m.compromisoId && (m.grupo === 'fijos' || m.grupo === 'deudas')) {
     const nombre = String(S.compromisos?.find(c => c.id === m.compromisoId)?.descripcion ?? '').trim();
     if (nombre) return nombre;
@@ -432,7 +434,7 @@ function _renderMovimientoItem(m) {
   const claseMonto = esIngreso ? 'list-item__amount--ingreso' : '';
   // ADR 106 D3: el ojo del encabezado también enmascara el historial (R20).
   const monto      = montosOcultos('movimientos') ? SALDO_MASCARA_CUENTA : f(m.monto);
-  const titulo     = _tituloMovimiento(m);
+  const titulo     = tituloMovimiento(m);
   const desc       = _esc(titulo);
   // La transferencia no lleva cuenta: su nombre ya dice de dónde a dónde.
   const cuenta     = m.tipo === 'transferencia' ? null : _nombreCuenta(m.cuentaId);
@@ -442,6 +444,10 @@ function _renderMovimientoItem(m) {
 
   // ADR 098 D4: con acciones, en móvil la fila abre la hoja de detalle
   // (ui/detalle-fila.js) y los botones salen de la fila. En escritorio no.
+  // ADR 281: la empresa, si se conoce; si no, el dibujo de lo que es.
+  const marca = m.grupo === 'gastos' ? marcaPorNombre(titulo) : ['fijos', 'deudas'].includes(m.grupo) ? marcaDePago(null, titulo) : null;
+  const teja  = marca ? tejaMarca(marca) : tejaCategoria(m.icono, dom === 'neutro' ? '' : dom);
+
   const conAcciones = Boolean(_ACCIONES_POR_TIPO[m.tipo]);
   // ADR 134 D6: un gasto abre la hoja del gasto; el resto, la de la fila.
   const accionHoja  = m.tipo === 'gasto' ? 'gasto-detalle' : 'fila-detalle';
@@ -468,9 +474,9 @@ function _renderMovimientoItem(m) {
     return `
     <article class="list-item mov-fila list-item--fila${conAcciones ? ' list-item--detalle' : ''}" data-id="${_esc(m.id)}">
       ${detalle}
-      <div class="list-item__icon" aria-hidden="true">${tejaCategoria(m.icono, dom === 'neutro' ? '' : dom)}</div>
+      <div class="list-item__icon" aria-hidden="true">${teja}</div>
       <div class="list-item__body fila__texto">
-        <span class="fila__der" aria-hidden="true"><span class="fila__cifra list-item__amount ${claseMonto}">${signo}${monto}</span>${conAcciones ? icon('chevron-right', 'icon fila__chev') : ''}</span><p class="list-item__title fila__nombre">${_resaltar(titulo)}${lector}</p>
+        <span class="fila__der" aria-hidden="true"><span class="fila__cifra list-item__amount ${claseMonto}">${signo}${monto}</span>${conAcciones ? icon('chevron-right', 'icon fila__chev') : ''}</span><p class="list-item__title fila__nombre${traeEnlaceLargo(titulo) ? ' fila__nombre--enlace' : ''}">${_resaltar(titulo)}${lector}</p>
         ${queEs}
         ${cuentaFila}
       </div>
@@ -481,7 +487,7 @@ function _renderMovimientoItem(m) {
   return `
     <article class="list-item mov-fila${conAcciones ? ' list-item--detalle' : ''}" data-id="${_esc(m.id)}">
       ${detalle}
-      <div class="list-item__icon" aria-hidden="true">${tejaCategoria(m.icono, dom === 'neutro' ? '' : dom)}</div>
+      <div class="list-item__icon" aria-hidden="true">${teja}</div>
       <div class="list-item__body">
         <p class="list-item__title">${_resaltar(titulo)}</p>
         <p class="list-item__subtitle">${_esc(_linea2(m, titulo))}</p>
@@ -687,8 +693,14 @@ function _renderEntrada(entrada) {
     return `<div class="movimientos-dia" role="presentation"><span>${_esc(entrada.label)}</span>${entrada.total ? `<span class="movimientos-dia__total">${entrada.total}</span>` : ''}</div>`;
   }
   return entrada.tipo === 'divisor'
-    ? `<div class="movimientos-mes"><span class="movimientos-mes__nombre">${_esc(entrada.label)}</span>${entrada.total ? `<span class="movimientos-mes__total">${entrada.total}</span>` : ''}${_botonDescargarMes(entrada)}</div>`
+    ? `<div class="movimientos-mes"><span class="movimientos-mes__nombre">${_esc(entrada.label)}</span>${entrada.total ? `<span class="movimientos-mes__total">${entrada.total}</span>` : ''}${_botonExtractoMes(entrada)}${_botonDescargarMes(entrada)}</div>`
     : _renderMovimientoItem(entrada.mov);
+}
+
+/** ADR 240 D1: el informe del mes en PDF (lo arma informes), junto a "Descargar para Excel". */
+function _botonExtractoMes({ label, clave }) {
+  if (!clave) return '';
+  return `<button type="button" class="btn btn-ghost btn-icon btn-sm movimientos-mes__descargar" data-action="informe-pdf-mes" data-mes="${_esc(clave)}" aria-label="Informe de ${_esc(label)} en PDF" title="Informe en PDF"><svg class="icon" aria-hidden="true"><use href="#i-doc"></use></svg></button>`;
 }
 
 /** REV.3a: descargar el mes para Excel, junto a su total. */

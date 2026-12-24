@@ -1,0 +1,31 @@
+/*
+ * por-resolver.css - "Por resolver" de Inicio y su hoja, en el teléfono (ADR 284).
+ *
+ * Una sola pieza con todo lo pendiente. Rojo solo para lo vencido; ámbar para
+ * lo que se pasó o no alcanza. El primero lleva el botón fuerte.
+ */
+@media (max-width: 1023.98px) {
+  ul.res-lista { margin: 0; padding: 4px 16px; border-radius: var(--fk-forma-pieza); background: var(--fk-pz-neutra); box-shadow: inset 0 0 0 1.5px var(--fk-pz-borde); list-style: none; }
+  .res-fila { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 12px; padding: 14px 0; color: var(--fk-text-primary); }
+  .res-fila + .res-fila { border-top: 1.5px solid var(--fk-pz-borde); }
+  .res-icono { --fk-icon-size: 22px; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: var(--fk-forma-icono); background: var(--fk-pz-suave); }
+  .res-fila--pago .res-icono { background: var(--fk-parte-agenda); color: var(--fk-ini-agenda); }
+  .res-fila--rojo .res-icono { background: var(--fk-pz-vencido); color: var(--fk-pz-sobre); }
+  .res-fila--ambar .res-icono { background: var(--fk-pz-aviso); }
+  .res-textos { align-self: center; min-width: 0; }
+  .res-textos p { margin: 0; color: inherit; font-size: 1.0625rem; line-height: 1.35; overflow-wrap: break-word; hyphens: none; }
+  .res-textos .res-enlace { overflow-wrap: anywhere; }
+  .res-textos .res-sub { margin-top: 3px; font-size: 1rem; color: var(--fk-text-secondary); }
+  .res-fila--rojo .res-pasa { color: var(--fk-danger-text); }
+  .res-fila--ambar .res-pasa { color: var(--fk-pz-limite-paso); }
+  .res-cifra { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .res-pie { display: flex; flex-wrap: wrap; grid-column: 1 / -1; align-items: center; justify-content: space-between; gap: 8px 12px; }
+  .res-monto { margin: 0; }
+  .res-monto small { font-family: var(--fk-font-sans); font-size: 0.875rem; font-weight: var(--fk-font-regular); letter-spacing: 0; }
+  .res-botones { display: flex; flex: 1 1 auto; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+  .res-boton.ini-boton { display: inline-flex; align-items: center; justify-content: center; padding: 6px 18px; background: var(--fk-pz-suave); color: var(--fk-text-primary); text-decoration: none; }
+  .res-boton--principal.ini-boton { background: var(--fk-pz-dinero); color: var(--fk-pz-sobre); }
+  .res-todos { border: 0; background: none; font-family: inherit; cursor: pointer; }
+  .res-al-dia { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 0 0 10px; }
+  .res-al-dia .icon { --fk-icon-size: 24px; flex: none; color: var(--fk-pz-bien-icono); }
+}

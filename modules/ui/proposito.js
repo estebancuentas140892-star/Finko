@@ -23,7 +23,7 @@ import { htmlTinoSol } from '../infra/ilustraciones.js';
 export const PROPOSITOS_SECCION = {
   apartados: {
     titulo: '¿Para qué sirve Reservas?',
-    texto: '¿Te ha pasado que de un momento a otro debes pagar el SOAT o cubrir otro gasto que no esperabas? Aunque son previsibles, es fácil no prepararte y terminar usando tus ahorros o endeudándote. Reservas te ayuda a evitarlo: separa poco a poco el dinero de cada gasto futuro, y cuando llegue el momento ya lo tendrás listo.',
+    texto: '¿Te ha pasado que se acaban a la vez el champú, el desodorante y el talco, y la compra sale más cara de lo que pensabas? Lo que compras de vez en cuando no lo tienes presente, pero junto suma mucho. Reservas te ayuda a evitarlo: separa poco a poco el dinero de esas compras, y cuando llegue el momento ya lo tendrás listo.',
   },
   gast: {
     titulo: '¿Para qué sirve Gastos?',
@@ -42,7 +42,7 @@ export const PROPOSITOS_SECCION = {
     // ADR 137 D6: acota el ADR 017 D7 solo en este banner. Quien lo lee no
     // tiene ingresos ni límites, así que tampoco tiene un plan: el texto habla
     // del problema y de lo que hace un límite, sin pedir el plan primero.
-    texto: '¿Gastas más de lo que pensabas y no sabes en qué se fue el dinero? Es común: las compras del día a día se suman sin que lo notes. Límites de gasto te deja decidir cuánto quieres gastar en cada cosa, como restaurantes o transporte, y te avisa antes de pasarte, no después.',
+    texto: '¿Gastas más de lo que pensabas y no sabes en qué se fue el dinero? Es común: las compras del día a día se suman sin que lo notes. Límites de gasto te deja decidir cuánto quieres gastar en cada cosa, como restaurantes o transporte, y te muestra cuánto te queda antes de pasarte.',
   },
   metas: {
     titulo: '¿Para qué sirve Metas?',

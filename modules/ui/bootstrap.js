@@ -14,8 +14,9 @@
  *                          la primera pasada del router.
  * 4. initRouter()    - activa la sección del hash actual y escucha hashchange.
  * 4b. initVolver()   - en móvil, volver al origen real y recuperar el scroll
- *                      (ADR 098). Detrás del router: su hashchange corre con
- *                      la sección ya visible.
+ *                      (ADR 098), y a Inicio tras 30 minutos fuera (ADR 226
+ *                      D2). Detrás del router: su hashchange corre con la
+ *                      sección ya visible.
  * 5. initOnboarding()      - wizard si es primera vez, no-op si ya completó.
  * 5b. initPerfiles() o initBloqueoAcceso() - con niños, "¿Quién usa Finko?"
  *                            (APR.3a); si no, el candado de acceso (CFG.5a) si
@@ -40,17 +41,21 @@ import { initAceptacionLegal, faltaAceptarLegal } from './aceptacion-legal.js';
 import { initBloqueoAcceso, faltaDesbloquear } from './bloqueo-acceso.js';
 import { initPerfiles } from './quien-usa.js';
 import { renderAll } from '../infra/render.js';
+import { vigilarCambioDeMes } from '../infra/mes-bloque.js';
 import { verificarYNotificar, initInsignia } from '../infra/notificaciones.js';
 import { tomarAccionDeArranque, ejecutarAccionDeArranque } from './accion-arranque.js';
 import { precalentarAnalisis } from '../dominio/analisis/view.js';
 import { precalentarMovimientos } from '../dominio/movimientos/view.js';
 import { initTesoreria } from '../dominio/tesoreria/index.js';
 import { initGastos } from '../dominio/gastos/index.js';
+import { initDocumentos } from '../dominio/documentos/index.js';
+import { initInformes } from '../dominio/informes/index.js';
 import { initMetas } from '../dominio/metas/index.js';
 import { initApartados } from '../dominio/apartados/index.js';
 import { initAhorro } from '../dominio/ahorro/index.js';
 import { initInversiones } from '../dominio/inversiones/index.js';
 import { initCompromisos } from '../dominio/compromisos/index.js';
+import { actualizarIndicadores } from '../infra/indicadores.js';
 import { initResumen } from '../dominio/resumen/index.js';
 import { initMovimientos } from '../dominio/movimientos/index.js';
 import { initAgenda, revisarDebitosAutomaticos } from '../dominio/agenda/index.js';
@@ -63,26 +68,39 @@ import { initLogros } from '../dominio/logros/index.js';
 import { initAprende } from '../dominio/aprende/index.js';
 import { initNino } from '../dominio/nino/index.js';
 import { initMenuMas, precalentarMas } from './menu-mas.js';
+import { initBuscar } from './buscar.js';
+import { initCopia } from './copia.js';
 import { despertarOverlaysEnIdle } from './modales.js';
 import { initBloqueGastos } from './bloque-gastos.js';
 import { initBloqueAhorro } from './bloque-ahorro.js';
+import { initPiezas } from './piezas.js';
 import { initVolver } from './volver.js';
 import { initDetalleFila } from './detalle-fila.js';
 import { initAtencionHoy } from './atencion-hoy.js';
 import { vigilarCifras } from '../infra/cifra-que-cabe.js';
 import { vigilarEnvios } from './toque.js';
-import { initHamaca } from './hamaca.js';
 import { initPorCompletar } from './por-completar.js';
 import { initPrimerosPasos } from './primeros-pasos.js';
+import { initRegreso } from './regreso.js';
+import { initSemana } from './semana.js';
+import { initInicioPlan } from './inicio-plan.js';
 import { initHojaPerfil } from './hoja-perfil.js';
+import { initCompartirFinko } from './compartir-finko.js';
 import { initOrientacion } from './orientacion.js';
 import { initTeclado } from './teclado.js';
+import { initTecladoFlotante } from './teclado-flotante.js';
+import { initSinZoom } from './sin-zoom.js';
 import { initHojas } from './hojas.js';
 import { initCapturaTelefono } from './captura-telefono.js';
 import { initMiniHojas } from './mini-hoja.js';
 import { initMiles } from './miles.js';
 import { initTelefonoAdulto } from './telefono-adulto.js';
 import { initRegistrar } from './registrar.js';
+import { initAnotar } from './anotar-puerta.js';
+import { initReciboGasto } from './recibo-gasto.js';
+import { initReciboFijo } from './recibo-fijo.js';
+import { initReciboDeuda } from './recibo-deuda.js';
+import { initReciboLimite } from './recibo-limite.js';
 import { initInstallPrompt } from './install-prompt.js';
 import { initSwAviso } from './sw-aviso.js';
 import { mostrarNovedadesSiHay } from './novedades.js';
@@ -101,6 +119,8 @@ initAcciones();
 // Dominios: registran sus acciones antes de que el usuario pueda interactuar.
 initTesoreria();
 initGastos();
+initDocumentos();
+initInformes();
 initMetas();
 initApartados();
 initAhorro();
@@ -116,6 +136,12 @@ initConfig();
 initImport();
 initAprende();
 initNino();
+// IND.1 (ADR 224): el dólar y los demás valores que cambian, una vez al día y
+// sin frenar el arranque; al volver la conexión, otra vez (si toca).
+// Lo que llegó se avisa: Ajustes ya pintado con lo de ayer se repinta.
+const _indicadoresAlDia = () => actualizarIndicadores().then(() => EventBus.emit('indicadores:actualizados'));
+setTimeout(_indicadoresAlDia, 0);
+window.addEventListener('online', _indicadoresAlDia);
 
 initShell();
 initSidebarCollapse();
@@ -124,6 +150,7 @@ initSidebarCollapse();
 // las pestañas ya en el DOM para marcar la activa.
 initBloqueGastos();
 initBloqueAhorro();
+initPiezas(); // ADR 230 D12: despues de inyectar las pestanas de Ahorro
 initRouter(markActiveNav);
 // ADR 098 D1-D2: el volver de móvil (origen real y scroll recuperado). Va
 // detrás del router para que su `hashchange` corra con la sección ya visible.
@@ -136,6 +163,9 @@ vigilarEnvios();
 // ADR 115 (MV2.5): con el teclado abierto, la hoja se apoya encima y su pie
 // con "Guardar" queda a la vista.
 initTeclado();
+initTecladoFlotante();
+// ADR 249: la pantalla no se agranda con los dedos (pellizco de Safari).
+initSinZoom();
 // ADR 118 (RN8): toda hoja se cierra también deslizándola y con el atrás del
 // sistema en Android.
 initHojas();
@@ -151,12 +181,16 @@ initMiles();
 initAtencionHoy();
 // ADR 149 D3: "Por completar" de Inicio, en los dos anchos.
 initPorCompletar();
-// ORI.1f (ADR 215 D5): "Tus primeros pasos" sigue hasta completar los tres.
+// ADR 271 D5: lo que Inicio muestra mientras no hay casi nada anotado.
 initPrimerosPasos();
-// ADR 181 D2 (INI.6b): la hamaca de "Todo al día" mide el alto que le queda.
-initHamaca();
+// REG.1 (ADR 268): "Qué bueno verte", para quien vuelve tras varios días.
+initRegreso();
+initSemana();
+initInicioPlan();
 // ADR 099 D6: el avatar de Inicio en móvil abre la hoja de perfil.
 initHojaPerfil();
+// ADR 226 D4: "Comparte Finko", en Ajustes y en la hoja de perfil.
+initCompartirFinko();
 initOrientacion();
 // ADR 100 D5: "Este teléfono es de un adulto" desde la app del niño.
 initTelefonoAdulto();
@@ -165,9 +199,19 @@ initOnboarding();
 // Finko?" y el adulto da su PIN ahí; sin niños, el candado de siempre.
 if (!initPerfiles()) initBloqueoAcceso();
 initMenuMas();
+initBuscar();
+initCopia();
 initRegistrar();
+initAnotar();
+initReciboGasto();
+initReciboFijo();
+initReciboDeuda();
+initReciboLimite();
 initInstallPrompt();
 renderAll();
+// MES.1 (ADR 235 D3): la app que vuelve a la vista en otro mes se repinta
+// sola, sin esperar a que la persona toque algo.
+vigilarCambioDeMes(renderAll);
 // ADR 127 D9: la foto de los logros se toma antes de que initLogros evalúe,
 // para que el logro que se gana al abrir la app también se celebre.
 initCelebraciones();

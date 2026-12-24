@@ -1,6 +1,6 @@
 # Índice de decisiones (ADR)
 
-> Generado desde la primera línea y el campo **Estado** de cada ADR. Revisado: 2026-12-16.
+> Generado desde la primera línea y el campo **Estado** de cada ADR. Revisado: 2026-12-23.
 > Para buscar por tema: `git grep -il "<tema>" docs/DECISIONS/`.
 
 Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron. No se reescribe: si una decisión cambia, se escribe uno nuevo que la supera y este índice cambia su estado.
@@ -9,10 +9,10 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 
 | N.º | Decisión | Estado |
 |---|---|---|
-| 001 | [Sin build step en runtime](001-no-build-step.md) | Vigente |
-| 002 | [Abono de deudas con selector de cuenta](002-abono-deudas.md) | Vigente |
+| 001 | [Sin build step en runtime](001-no-build-step.md) | Vigente (el 294 junta los archivos al publicar) |
+| 002 | [Abono de deudas con selector de cuenta](002-abono-deudas.md) | Vigente (D3 cambiado por el 283: el interés no baja la deuda) |
 | 003 | [Tono de voz neutral y profesional (refinamiento de la regla 11)](003-tono-neutral-profesional.md) | Vigente |
-| 004 | [Eliminar la tasa de usura (refinamiento de la regla 12)](004-eliminar-tasa-usura.md) | Vigente |
+| 004 | [Eliminar la tasa de usura (refinamiento de la regla 12)](004-eliminar-tasa-usura.md) | Superada |
 | 005 | [No desglozar IVA ni propina en el registro de gastos](005-no-desglose-iva-servicio.md) | Vigente |
 | 006 | [Recomendación de estrategia de deudas basada en simulación](006-recomendacion-deudas-por-simulacion.md) | Vigente |
 | 007 | [Apartados: dominio nuevo para gastos previsibles](007-dominio-apartados.md) | Vigente |
@@ -116,7 +116,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 105 | [Movimientos: los filtros en una fila](105-movimientos-los-filtros-en-una-fila.md) | Vigente |
 | 106 | [Un encabezado, tres niveles](106-un-encabezado-tres-niveles.md) | Vigente |
 | 107 | [El peso de cada cosa: botones, avisos y vacíos](107-el-peso-de-cada-cosa.md) | Vigente |
-| 108 | ["Más" dice cómo está cada destino](108-mas-dice-como-esta-cada-destino.md) | Vigente |
+| 108 | ["Más" dice cómo está cada destino](108-mas-dice-como-esta-cada-destino.md) | Superada por el [ADR 273](273-ubicarse-mas-y-buscar.md) |
 | 109 | [Mis cuentas en filas con hoja](109-mis-cuentas-en-filas-con-hoja.md) | Vigente |
 | 110 | [Distribuir sin salir de donde estás](110-distribuir-sin-salir-de-donde-estas.md) | Vigente |
 | 111 | [Calendario: el mes entero en el teléfono](111-calendario-el-mes-entero-en-el-telefono.md) | Vigente |
@@ -163,7 +163,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 152 | [Inicio, rediseño: el saldo al centro, "Atención hoy" resumida y el pago en hojas](152-inicio-rediseno-saldo-al-centro-y-pago-en-hojas.md) | Vigente |
 | 153 | [Inicio: el desplegable de cuentas se cierra solo y el pago queda en manos del usuario](153-inicio-control-del-pago-y-desplegable-de-cuentas.md) | Vigente |
 | 154 | [Deshacer un movimiento: quitarlo como si nunca se hubiera registrado](154-deshacer-un-movimiento.md) | Vigente |
-| 155 | [Inicio: Tino descansa en su hamaca cuando todo está al día](155-inicio-tino-descansa-en-la-hamaca.md) | Vigente |
+| 155 | [Inicio: Tino descansa en su hamaca cuando todo está al día](155-inicio-tino-descansa-en-la-hamaca.md) | Superado por el 284 |
 | 156 | [Registrar gasto en el teléfono: la hoja del tablero integral y lo que la hacía fallar](156-registrar-gasto-en-el-telefono-tablero-integral.md) | Vigente |
 | 157 | [Gastos: encabezados sin botón de registro y la lista del mes](157-gastos-encabezados-sin-registro-y-lista-del-mes.md) | Vigente |
 | 158 | [El recibo de "Registrar gasto" es un comprobante](158-el-recibo-de-gasto-es-un-comprobante.md) | Vigente |
@@ -229,4 +229,68 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 219 | [Captura guiada: siempre hay un control abierto y una sola manera de avanzar](219-captura-guiada.md) | Vigente |
 | 220 | [Tino sin fondo en toda la app](220-tino-sin-fondo.md) | Vigente |
 | 221 | [Mostrar centavos, una opción de Configuración](221-mostrar-centavos.md) | Vigente |
-| 222 | [Gastos fijos en cualquier moneda, con la tasa del día](222-gastos-en-cualquier-moneda.md) | Vigente |
+| 222 | [Gastos fijos en cualquier moneda, con la tasa del día](222-gastos-en-cualquier-moneda.md) | Vigente (fuente del dólar cambiada por el 246) |
+| 223 | [Integraciones gratuitas: una sola puerta a internet y lo demás dentro de Finko](223-integraciones-por-una-sola-puerta.md) | Vigente |
+| 224 | [Valores al día: lo que cambia con el tiempo, sin escribirlo](224-valores-al-dia.md) | Vigente |
+| 225 | [Inflación y tasa de usura al día (reabre el ADR 004)](225-inflacion-y-usura-al-dia.md) | Propuesta o parcial |
+| 226 | [Proteger tus datos y arrancar bien (Etapa 1 de la nueva etapa de mejoras)](226-proteger-y-arrancar-bien.md) | Vigente |
+| 227 | [Primera cuenta e ingresos (Etapa 2 de la nueva etapa de mejoras)](227-primera-cuenta-e-ingresos.md) | Vigente |
+| 228 | [Lector de documentos en el teléfono, gratuito y sin nube](228-lector-de-documentos-en-el-telefono.md) | Propuesta o parcial |
+| 229 | [Tu letra y tus categorías (Etapa 3 de la nueva etapa de mejoras)](229-tu-letra-y-tus-categorias.md) | Vigente |
+| 230 | [Niveles de experiencia: Principiante, Intermedio y Avanzado](230-niveles-de-experiencia.md) | Propuesta o parcial |
+| 231 | [Los pagos que avisa tu banco (Etapa 4 de la nueva etapa de mejoras)](231-los-pagos-que-avisa-tu-banco.md) | Vigente |
+| 232 | [Guardar documentos en el teléfono](232-guardar-documentos-en-el-telefono.md) | Vigente |
+| 233 | [Informes en Excel y PDF hechos por Finko (Etapa 5 de la nueva etapa de mejoras)](233-informes-en-excel-y-pdf.md) | Vigente (D4 superada por el 240) |
+| 234 | [Leer documentos reales: limpiar la foto y entender cualquier cuenta](234-leer-documentos-reales.md) | Vigente |
+| 235 | [Cada mes empieza limpio: los ingresos de una vez y el reloj del mes](235-cada-mes-empieza-limpio.md) | Vigente |
+| 236 | [Gastos fijos por etapas: pausar, reactivar y un último pago](236-gastos-fijos-por-etapas.md) | Vigente |
+| 237 | [Recordatorios en el calendario del teléfono (MEJ.6)](237-recordatorios-en-el-calendario-del-telefono.md) | Vigente |
+| 240 | [El PDF del informe con forma de extracto](240-el-pdf-del-informe-con-forma-de-extracto.md) | Vigente |
+| 242 | [Cuéntale a Finko: anotar un gasto diciéndolo](242-cuentale-a-finko.md) | Vigente |
+| 243 | [Cuéntale a Finko en cada apartado](243-cuentale-a-finko-en-cada-apartado.md) | Vigente |
+| 244 | [Compras a cuotas: dichas a Finko y a la vista en la tarjeta](244-compras-a-cuotas-dichas-y-a-la-vista.md) | Vigente |
+| 245 | [Cada apartado con su forma de contarle a Finko](245-cada-apartado-con-su-forma.md) | Vigente |
+| 246 | [El dólar de hoy es la TRM vigente de la Superfinanciera](246-trm-vigente-de-la-superfinanciera.md) | Vigente |
+| 248 | [De lo dicho a la factura en un paso](248-de-lo-dicho-a-la-factura-en-un-paso.md) | Vigente (D3 cambia el 162 D2 en lo dicho) |
+| 249 | [La pantalla no se agranda con los dedos](249-la-pantalla-no-se-agranda-con-los-dedos.md) | Vigente |
+| 251 | [El teclado de Finko en cada monto: la bandeja flotante](251-el-teclado-de-finko-en-cada-monto.md) | Vigente |
+| 253 | [Finko llena y la persona corrige: lo que no se dijo sale con un valor sensato](253-finko-llena-y-la-persona-corrige.md) | Vigente (supera el 243 D2 en el ingreso fijo y la deuda dichos) |
+| 256 | [Un solo formulario: la colilla no vuelve y cambiar un dato de la factura cambia solo ese](256-un-solo-formulario-al-hablar.md) | Vigente (supera el 248 D2) |
+| 257 | [La cuenta que cambia cada mes deja su valor nuevo en el fijo](257-la-cuenta-que-cambia-deja-su-valor-nuevo.md) | Vigente (cambia el 228 D9 en las cuentas de servicios) |
+| 258 | [Lo que sirve de la factura, y nada más: hora, pagaste con, factura y NIT](258-lo-que-sirve-de-la-factura.md) | Vigente |
+| 259 | [Las categorías que Finko reconoce solo, y la natillera es ahorro](259-las-categorias-que-finko-reconoce.md) | Vigente (cambia la lista de fijos no esenciales del 014) |
+| 260 | [La ayuda del (?) cabe en la pantalla y se lee de un vistazo](260-la-ayuda-del-signo-cabe-y-se-lee-rapido.md) | Vigente (cambia el 215 D2) |
+| 261 | [Reservas es para lo que no tienes presente y suma mucho](261-reservas-para-lo-que-no-tienes-presente.md) | Vigente (precisa el propósito de Reservas) |
+| 262 | [Ajustes sin cómo recibes tus ingresos](262-ajustes-sin-como-recibes-tus-ingresos.md) | Vigente (cambia el 136 D2) |
+| 263 | [El negocio, arriba en la factura del gasto](263-el-negocio-arriba-en-la-factura.md) | Vigente (extiende el 258 y revierte su alternativa "lugar aparte de la nota") |
+| 264 | [Leer el extracto del banco](264-leer-el-extracto-del-banco.md) | Vigente (saca HF.4d de NUBE.4; extiende el 091 P4 a `IngresoPuntual`) |
+| 265 | [Ajustes, solo lo que sirve](265-ajustes-solo-lo-que-sirve.md) | Vigente (retira el 229 D1-D2; cambia el 250, 226 D4, 136 D3 y 112 D4; extiende el 230) |
+| 266 | [Análisis sencillo para Principiante](266-analisis-sencillo-para-principiante.md) | Vigente (cambia el 230 D7) |
+| 267 | [Ajustes con el diseño nuevo](267-ajustes-con-el-diseno-nuevo.md) | Vigente |
+| 268 | [Regreso sin regaño: ponerse al día en un minuto](268-regreso-sin-regano.md) | Vigente (amplía el 127 D6) |
+| 269 | [Tu semana con Tino: un motivo para volver cada lunes](269-tu-semana-con-tino.md) | Vigente (modifica el 087 D1) |
+| 270 | [Inicio por niveles en el teléfono: una cifra, una lista y dónde está tu dinero](270-inicio-por-niveles-en-el-telefono.md) | Vigente (la lista y su cierre, D3 y D5, cambian con el 284; en el teléfono sustituye partes del 034, 099, 126, 152, 155, 181, 184, 202 y 203; corrige el 230 D15) |
+| 271 | [Primer uso: tu nombre y dónde está tu dinero](271-primer-uso-nombre-y-donde-esta-tu-dinero.md) | Vigente (sustituye el 227 D3, el 100 D1 a D3 y partes del 230 D4 y el 215 D5) |
+| 272 | [Un color para cada parte de Finko](272-un-color-para-cada-parte.md) | Vigente (amplía el 270 D7; convive con el 031) |
+| 273 | [Ubicarse: Más en tres grupos y buscar en todo Finko](273-ubicarse-mas-y-buscar.md) | Vigente (en el teléfono sustituye el 069 D6, el 108 y partes del 098, 106 y 188; su D5 lo sustituye el 274) |
+| 274 | [Guardar una copia y recuperarla en otro celular](274-guardar-una-copia-y-recuperarla.md) | Vigente (sustituye el 273 D5; en el teléfono cambia el 043 D2.3) |
+| 275 | [Una sola pantalla para anotar: "¿Qué anotamos?"](275-una-sola-pantalla-para-anotar.md) | Vigente (en el teléfono sustituye las tejas del 040 y la hoja de voz del gasto y el ingreso de los 242, 248 y 256) |
+| 276 | [Día a día por piezas, y el gasto como un recibo que se toca](276-dia-a-dia-por-piezas.md) | Vigente (en el teléfono sustituye el 182 D3 y partes del 183 y el 192; el límite pasado pasa a ámbar) |
+| 277 | [Fijos: cuánto falta este mes, y pagar contándolo](277-fijos-se-pagan-contandolo.md) | Vigente (en el teléfono sustituye el resumen, las filas y la ficha de Fijos del 182 y el 183; amplía el 275) |
+| 278 | [Una factura con varios servicios se reparte o se guarda como un solo pago](278-una-factura-con-varios-servicios.md) | Vigente (amplía el 275 y el 277) |
+| 279 | [Un gasto pasa a Fijos, o un fijo a Día a día, sin mover el dinero](279-fijo-o-del-dia-a-dia.md) | Vigente (amplía el 276 y el 277) |
+| 280 | [Lo que cobran en otra moneda se cuenta en pesos, y al final vale lo que cobró el banco](280-lo-que-cobran-en-dolares.md) | Vigente (en el teléfono amplía el 222, 275, 276, 277 y 279) |
+| 281 | [El logo de la empresa acompaña su nombre en las pantallas del teléfono](281-el-logo-de-la-empresa.md) | Vigente (amplía el 025, 276 y 277; ajusta el 151 D6) |
+| 282 | [En el teléfono, contar algo es del botón Registrar](282-registrar-es-la-puerta-para-contar.md) | Vigente (ajusta el 277, 243 D3 y 227 D1) |
+| 283 | [Deudas: qué pagar este mes, por cuál empezar y cuánto baja cada pago](283-deudas-dice-por-cual-empezar.md) | Vigente (en el teléfono sustituye las deudas del 182, 189, 190, 191, 202, 203, 209 y 215 D3; cambia el 002 D3) |
+| 284 | [En el teléfono, lo que hay que resolver está en Inicio](284-los-avisos-viven-en-inicio.md) | Vigente (en el teléfono sustituye partes del 099, 149, 150, 184, 188, 270, 276, 279 y 283; retira la hamaca del 155) |
+| 285 | [En el teléfono, cada sección abre con una portada de su color](285-el-aspecto-del-telefono.md) | Vigente (cambia el aspecto del 270, 271, 273 y 275 en adelante) |
+| 286 | [En el teléfono, Inicio da un consejo a la vez](286-finko-te-aconseja-en-inicio.md) | Vigente (sustituye partes del 270) |
+| 287 | [En el teléfono, Inicio es un cartel de lo importante](287-inicio-es-un-cartel.md) | Vigente (sustituye partes del 270 y 284) |
+| 288 | [En el teléfono, el + abre todos los formularios y son uno solo](288-un-solo-formulario-desde-el-mas.md) | Vigente (en el teléfono supera el 148 y sustituye partes del 275; D1 cambiado por el 293) |
+| 289 | [En el teléfono, una sección no repite lo que hace el +](289-la-seccion-no-repite-el-mas.md) | Vigente (completa el 288; retira botones del 135, 212 y 277) |
+| 290 | [En el teléfono, Límites dice cuánto queda y qué no tiene límite](290-limites-dice-cuanto-queda.md) | Vigente (en el teléfono sustituye partes del 085, 132, 179, 182, 187, 196, 203 y 215; cambia el umbral del 019) |
+| 291 | [Finko reconoce un servicio por su nombre corto](291-el-servicio-por-su-nombre-corto.md) | Vigente (amplía el 025 y el 281) |
+| 292 | [Tus recordatorios en el Calendario](292-tus-recordatorios.md) | Vigente (completa el 237; suma una fuente al 066 y al 284; revisa cuándo se pide el permiso del 066 y 144) |
+| 293 | [En el teléfono, el + pregunta lo de la sección donde se toca](293-el-mas-pregunta-lo-de-la-seccion.md) | Vigente (cambia el 288 D1; precisa el 275 y el 282) |
+| 294 | [Los archivos se juntan al publicar](294-los-archivos-se-juntan-al-publicar.md) | Vigente (cambia el 001 en lo que se publica y reemplaza el traspaso del 097) |

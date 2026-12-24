@@ -753,7 +753,7 @@ describe('catálogos', () => {
   });
 
   it('PLANTILLAS_APARTADO trae 20 plantillas sin nombres duplicados (AP.2 + TX.2 + CAT.1b)', () => {
-    expect(PLANTILLAS_APARTADO).toHaveLength(20);
+    expect(PLANTILLAS_APARTADO).toHaveLength(22);
     const nombres = PLANTILLAS_APARTADO.map(p => p.nombre);
     expect(new Set(nombres).size).toBe(nombres.length);
   });
@@ -980,7 +980,7 @@ describe('renderFormApartado() - plantillas plegadas (T4)', () => {
     for (const n of PLANTILLAS_APARTADO_FRECUENTES) expect(nombres).toContain(n);
   });
 
-  it('el catálogo completo sigue disponible: 6 arriba y las otras 14 dentro del details', () => {
+  it('el catálogo completo sigue disponible: 6 arriba y las otras 16 dentro del details', () => {
     const html = renderFormApartado();
     const chips = html.match(/data-action="apartado-plantilla"/g) ?? [];
     expect(chips).toHaveLength(PLANTILLAS_APARTADO.length);
@@ -1815,7 +1815,7 @@ describe('renderListaApartados() en el teléfono (ADR 133 D4)', () => {
     expect(document.querySelector('.bolsa-grupo__sub').textContent).toBe('Ponles fecha y Finko calcula cuánto separar');
   });
 
-  it('AHO.1g (ADR 212 D10): la pista de la rayita va al pie, y al final "Nueva reserva"', () => {
+  it('AHO.1g (ADR 212 D10): la pista de la rayita va al pie; una nueva es del + (ADR 288)', () => {
     renderListaApartados();
     const lista = document.getElementById('lista-apartados');
     const pista = lista.querySelector('.bolsa-pista--pie');
@@ -1823,8 +1823,7 @@ describe('renderListaApartados() en el teléfono (ADR 133 D4)', () => {
     const grupos = [...lista.querySelectorAll('.bolsa-grupo')];
     const hijos = [...lista.children];
     expect(hijos.indexOf(pista)).toBeGreaterThan(hijos.indexOf(grupos.at(-1).closest('#lista-apartados > *')));
-    const nueva = lista.lastElementChild.querySelector('[data-action="nuevo-apartado"]');
-    expect(nueva.textContent).toBe('Nueva reserva');
+    expect(lista.querySelector('[data-action="nuevo-apartado"]')).toBeNull();
   });
 
   it('cada fila abre su hoja; el círculo aporta o, si está lista, la marca como usada', () => {
@@ -1960,7 +1959,7 @@ describe('PLANTILLAS_APARTADO con íconos de Finko (AHO.4f)', () => {
 
   it('las seis frecuentes llevan los íconos del lienzo', () => {
     const icono = (n) => PLANTILLAS_APARTADO.find(p => p.nombre === n).icono;
-    expect(PLANTILLAS_APARTADO_FRECUENTES.map(icono)).toEqual(['c-carro', 'c-recibo', 'c-edificio', 'c-birrete', 'c-regalo', 'i-star']);
+    expect(PLANTILLAS_APARTADO_FRECUENTES.map(icono)).toEqual(['c-cuidado', 'c-hogar', 'c-ropa', 'c-regalo', 'c-carro', 'c-birrete']);
   });
 });
 
@@ -2031,17 +2030,17 @@ describe('vivaNuevaReserva() (AHO.4f, ADR 216 D10)', () => {
 describe('renderFormApartado({ papel }) - la reserva nueva con la tarjeta viva (AHO.4f)', () => {
   const armar = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
 
-  it('la tarjeta viva de reservas, las seis plantillas a la vista y las demás detrás de "14 más"', () => {
+  it('la tarjeta viva de reservas, las seis plantillas a la vista y las demás detrás de "16 más"', () => {
     const d = armar(renderFormApartado(null, 'Quincenal', { papel: true }));
     const form = d.querySelector('#form-apartado');
     expect(form.dataset.papelViva).toBe('reservas');
-    expect(d.querySelector('#reserva-viva-lema').textContent).toBe('Un pago que ya sabes que llega');
+    expect(d.querySelector('#reserva-viva-lema').textContent).toBe('Lo que no tienes presente y suma mucho');
     const tejas = [...d.querySelectorAll('.reserva-que .reserva-teja:not([hidden])')];
     expect(tejas.map(t => t.querySelector('.teja-op__t').textContent)).toEqual([
-      'SOAT', 'Impuestos', 'Impuesto predial', 'Útiles y uniformes', 'Regalos', 'Navidad', '14 más', 'Escribir otro',
+      'Aseo personal', 'Aseo del hogar', 'Ropa y zapatos', 'Regalos', 'SOAT', 'Útiles y uniformes', '16 más', 'Escribir otro',
     ]);
-    expect(tejas.slice(-2).map(t => t.querySelector('.reserva-teja__s').textContent)).toEqual(['Arriendo, matrícula…', 'Con tu nombre']);
-    expect(d.querySelectorAll('.reserva-teja--extra[hidden]')).toHaveLength(14);
+    expect(tejas.slice(-2).map(t => t.querySelector('.reserva-teja__s').textContent)).toEqual(['Impuestos, mascotas…', 'Con tu nombre']);
+    expect(d.querySelectorAll('.reserva-teja--extra[hidden]')).toHaveLength(16);
     expect(d.querySelector('.reserva-teja input[value="SOAT"]').dataset.icono).toBe('c-carro');
     expect(d.querySelector('.reserva-teja--otro input').value).toBe('');
   });

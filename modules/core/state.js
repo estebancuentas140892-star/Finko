@@ -137,6 +137,10 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  *                                          un ingreso fijo, mismo criterio que
  *                                          `Gasto.compromisoId` (ADR 002). Ausente = entrada
  *                                          manual, la mayoría hoy.
+ * @property {boolean}     [sinEfectoSaldo] ADR 264 D4: entró por el extracto del banco
+ *                                          y registra historia que el saldo de la cuenta
+ *                                          ya refleja: crearlo o quitarlo no la toca.
+ *                                          Mismo criterio que `Gasto.sinEfectoSaldo`.
  * @property {'distribucion'} [origen]     Opcional (HF.1d-2, ADR 143 D6). Lo escribió
  *                                          "Distribuir mi ingreso" al acreditar el cobro:
  *                                          la hoja de créditos automáticos lo descarta por
@@ -202,11 +206,44 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  *                                    el mismo compromisoId. Deducirlo de la ausencia de
  *                                    cuentaId sería frágil: un gasto sin cuenta ya es
  *                                    legal (efectivo no registrado).
+ * @property {string} [adjuntoId]     LEC.5b (ADR 232 D6): el documento (recibo escaneado)
+ *                                    con que se registró, guardado en IndexedDB
+ *                                    `fk_adjuntos` (`infra/adjuntos.js`). Solo el id: el
+ *                                    archivo no viaja en `fk_v1`, el respaldo ni la nube.
+ *                                    Sin migración: falta en los demás gastos.
+ * @property {{ id: string, de: string, total: number, fecha: string }} [cobro]
+ *                                    ADR 278: la factura o el pago con varios servicios del
+ *                                    que salió: todos los que salieron de él llevan el mismo
+ *                                    `id`. `de`: la empresa. Sin migración.
+ * @property {{ categoria: string|null, subcategoriaId: string|null, caracter: string|null }|null} [eraGasto]
+ *                                    ADR 279: lo que era en Día a día antes de pasar a ser el
+ *                                    pago de un fijo, por si vuelve. Sin migración.
+ * @property {{ nombre: string, monto: number }[]} [servicios] ADR 278: lo que traía una
+ *                                    factura guardada como un solo pago.
+ * @property {{ negocio?: string, hora?: string, pagaste?: number, factura?: string, nit?: string }} [compra]
+ *                                    ADR 258 D1: lo que una persona usa de su factura: la
+ *                                    hora (`HH:MM`), con cuánto pagó en efectivo (el cambio
+ *                                    se calcula), el número de la factura y el NIT. Cada
+ *                                    dato solo si existe. Sin migración: falta en los demás.
+ * @property {string} [moneda]        ADR 280 (y ADR 222 en el pago de un fijo): ISO 4217 si se
+ *                                    cobró en otra moneda. Con `montoOriginal`, `tasaCambio`,
+ *                                    `tasaFecha`, `tasaFuente`, `tasaIndirecta` y `montoEstimado`,
+ *                                    los de ese día: no se recalculan. Sin migración.
+ * @property {boolean|null} [cobroEstimado] ADR 280: `monto` son los pesos calculados con la
+ *                                    tasa; falta lo que cobró el banco.
+ * @property {number} [interes]       ADR 283, en el pago de una deuda: lo que se fue en el
+ *                                    interés del mes y no bajó la deuda. Sin migración.
+ * @property {{ tipo: 'mora'|'seguros'|'otro', monto: number }} [cargo] ADR 283: lo que
+ *                                    el banco cobró de más. Va dentro de `monto`.
  * @property {number} [cuotas]        MC.16d. Solo con `consumoTC`: a cuántas cuotas se
  *                                    difirió el consumo (1 = pago único). Sube
  *                                    `cuotaMensual` de la tarjeta en `monto / cuotas`; no
  *                                    crea un plan de pagos por compra (ADR 051 D2), el
  *                                    saldo sigue siendo revolvente.
+ * @property {string|null} [cuotaTerminada] CUO.2 (ADR 247 D1). Solo con `cuotas` > 1: el
+ *                                    día ('YYYY-MM-DD') en que Finko bajó la cuota de la
+ *                                    tarjeta porque la compra ya se pagó. Desde ahí el
+ *                                    gasto no suma a `cuotaMensual`. Sin migración.
  * @property {boolean} [avanceTC]     MC.16e (ADR 051 D7). Solo con `consumoTC`: el
  *                                    consumo fue un avance en efectivo, no una compra.
  *                                    Solo dispara el aviso de costo en el formulario:
@@ -268,8 +305,29 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  *                                       `fechaCreacion` para desde cuándo hay vencimientos y
  *                                       para el ciclo; `diaPago` sale de ella. null o ausente:
  *                                       cuenta desde el alta, como antes. Sin migración.
+ * @property {string|null} [fechaFin]    ETP.1 (ADR 236): solo tipo='fijo'. 'YYYY-MM-DD' del
+ *                                       último pago: después no hay vencimientos. Ausente: sin fin.
+ * @property {Array<{desde:string, hasta:string|null}>} [pausas] ETP.1 (ADR 236): solo
+ *                                       tipo='fijo'. Días sin vencimientos; `hasta` null es
+ *                                       "hasta que lo reactives". Ausente: ninguna. Sin migración.
  *
  * @property {number} [monto]            COP. Cuota fija mensual. Solo para tipo='fijo'.
+ * @property {boolean} [montoVariable]   ADR 277, solo tipo='fijo': llega distinto cada vez y
+ *                                       `monto` es lo que suele llegar. Ausente: los servicios
+ *                                       públicos sí, lo demás no. Sin migración.
+ * @property {string|null} [valorDe]     ADR 277: el vencimiento ('YYYY-MM-DD') para el que
+ *                                       `monto` ya es lo que llegó, aunque falte pagarlo.
+ * @property {string|null} [dentroDe]    ADR 278, solo tipo='fijo' con `activo` en false: el pago
+ *                                       fijo que ahora lo incluye (la luz, dentro de EPM). FK a
+ *                                       Compromiso.id. Sin migración.
+ * @property {number} [cuotasTotal]      ADR 277, solo tipo='fijo': cuántas cuotas tiene una
+ *                                       compra que se paga aparte; la última es `fechaFin`.
+ * @property {string|null} [cuentaPagoId] ADR 277, solo tipo='fijo': la cuenta con que se paga
+ *                                       (sin pago automático). FK a Cuenta.id.
+ * @property {number|null} [interesRevisado] ADR 283, solo en deudas: la tasa con la que la
+ *                                       persona ya dijo "Ya lo revisé" al aviso del máximo legal.
+ * @property {Object|null} [eraDeuda]   ADR 283, solo tipo='fijo': los datos que tenía como
+ *                                       deuda y los ids de sus `pagos`, por si vuelve.
  * @property {string|null} [moneda]     MON.1 (ADR 222), solo tipo='fijo': ISO 4217 del
  *                                       cobro ('USD', 'EUR'...). Ausente o null: en pesos.
  * @property {number|null} [montoOriginal] MON.1: el valor en esa moneda. `monto` son sus
@@ -360,6 +418,9 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  * @property {boolean} [soloParte]       GAS.8g (ADR 182 D7): con `subcategorias`, el
  *                                      límite es solo de esas partes y lo demás de la
  *                                      categoría no cuenta. Ausente: lo del ADR 164.
+ * @property {{ hasta: string, monto: number }[]} [montosAntes] ADR 290: lo que valía
+ *                                      antes de cambiarlo, hasta qué mes (`YYYY-MM`): así un
+ *                                      mes pasado se mira con el límite que tenía entonces.
  * @property {boolean} activo
  * @property {string} fechaCreacion      ISO 8601.
  */
@@ -469,6 +530,13 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  *                                           del monitor de renta, keados por año (K.4).
  *                                           Se añaden en v10. Solo contienen los campos
  *                                           que el usuario registró explícitamente.
+ * @property {string[]} [noSonFijos]         ADR 279: los gastos que la persona dijo que no paga
+ *                                           cada mes (`claveDelGasto()`): no se pregunta otra vez.
+ * @property {boolean} [fijoExplicado]       ADR 279: ya respondió una vez, y no hace falta decirle
+ *                                           qué es un fijo.
+ * @property {Record<string, { modo: 'repartir'|'uno', fijoId?: string|null, sueltos?: string[] }>} [facturas]
+ *                                           ADR 278: cómo se guarda la factura con varios
+ *                                           servicios de cada empresa, por el id de su marca.
  * @property {AceptacionLegal|null} legalAceptado - Registro de aceptación versionada
  *                                           del paquete legal (LEG.2, schema v33). `null`
  *                                           = todavía no aceptó la versión vigente
@@ -493,6 +561,11 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  *                                           el aviso de respaldo atrasado cuando nunca
  *                                           exportó uno: el reloj arranca cuando empezó a
  *                                           haber algo que perder, no antes.
+ * @property {{ lugares: Array<{id: string, monto: number|null, nombre: string}>, abierto: string|null, despues?: boolean }} [primerUso]
+ *                                           Lo escrito en "¿Dónde tienes tu dinero?"
+ *                                           mientras no se crean las cuentas (ADR 271 D3).
+ * @property {boolean} [masDetalleVisto] - true si ya respondió a "¿Quieres ver más
+ *                                           detalle?" (ADR 271 D7).
  * @property {boolean} [respaldoCifrado] - true si el usuario quiere que el respaldo
  *                                           salga cifrado con contraseña (CFG.4c, ADR 043
  *                                           D2.3, schema v43). Ausente = false: el respaldo
@@ -514,6 +587,10 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  *   saldo o separado, en qué espacio de la entidad (`ESPACIOS_AHORRO`) y el
  *   nombre que le puso la persona. Solo referencia: ningún cálculo lo lee. Sin
  *   migración; una cuenta eliminada se ignora.
+ * @property {'mano'|'banco'|'fecha'} [acceso]
+ *   INI.9b (ADR 270 D9): si se puede usar hoy, si hay que ir al banco o si
+ *   tiene una fecha. Ausente = no se ha preguntado; cuenta como a la mano.
+ * @property {string|null} [accesoHasta]  Con `acceso: 'fecha'`, el día en que se libera (ISO).
  */
 
 /**
@@ -573,6 +650,7 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  *   transferencias: Transferencia[],
  *   gastos: Gasto[],
  *   compromisos: Compromiso[],
+ *   recordatorios: object[],
  *   metas: Meta[],
  *   apartados: Apartado[],
  *   presupuestos: Presupuesto[],
@@ -626,11 +704,49 @@ export function createInitialState() {
        */
       tecladoTelefono: false,
       /**
+       * Nivel de experiencia del adulto (NIV.1, ADR 230): 'principiante',
+       * 'intermedio' o 'avanzado'. Decide qué se muestra, nunca qué se
+       * guarda. Sin bump de schema: ausente se lee como 'intermedio', que es
+       * Finko tal como era (`infra/nivel.js`, `nivelActual()`).
+       */
+      nivel: 'intermedio',
+      /**
        * Los lugares del teléfono ya abiertos (ORI.1a, ADR 215 D4), para
        * separar la primera visita del vacío de siempre. Sin bump de schema:
        * ausente se lee como `[]` (`lugaresVistos`).
        */
       seccionesVistas: [],
+      /**
+       * El día en que se atendió "Qué bueno verte" (REG.1, ADR 268): "Ahora
+       * no" o "Listo". Sin bump de schema: ausente se lee como `null`.
+       */
+      regresoVisto: null,
+      /**
+       * "Tu semana con Tino" (SEM.1, ADR 269): el lunes de la última semana
+       * atendida, y lo que se eligió cuidar, `{ categoria, base, desde }` con
+       * lo gastado como punto de partida y su lunes. Sin bump de schema:
+       * ausentes se leen como `null`.
+       */
+      semanaVista: null,
+      semanaCuidar: null,
+      /**
+       * Cómo quiere salir de sus deudas (ADR 283): `{ forma: 'avalancha' |
+       * 'bolaNieve' | null, extra }`. Solo ordena y calcula; no cambia ninguna
+       * cuota. Sin bump de schema: ausente se lee como la forma recomendada.
+       */
+      planDeudas: null,
+      /**
+       * Lo que la persona decidió hacer cuando no le alcanza para los pagos
+       * del mes (INI.9b, ADR 270 D8): `{ tipo: 'fondo'|'esperar'|'fecha', mes,
+       * hasta }`. No mueve dinero. Sin bump de schema: ausente es `null`.
+       */
+      planPagos: null,
+      /**
+       * Lo que la persona dejó para otro mes en "Por resolver" (ADR 284 D4):
+       * `{ clave: 'YYYY-MM' }`. Solo oculta el recordatorio ese mes. Sin bump
+       * de schema: ausente se lee como nada dejado.
+       */
+      dejadoEsteMes: {},
       /**
        * Candado de acceso local (CFG.5a, schema v36, ADR 063). null = sin
        * candado (default). Activo: `{ hash, salt, creado }`. Es pantalla de
@@ -655,6 +771,13 @@ export function createInitialState() {
        * aviso (SUS.1c, schema v54, ADR 146 D6): el aviso calla ese mes. null = nunca.
        */
       suscripcionesRevisadas: null,
+      /**
+       * Mes ('YYYY-MM') desde el que Finko baja sola la cuota de la tarjeta
+       * cuando termina una compra a cuotas (CUO.2, ADR 247 D2). Se fija la
+       * primera vez; lo que terminó antes del mes anterior no se toca. Sin
+       * migración: ausente = primera vez.
+       */
+      cuotasAlDiaDesde: null,
       /** Último respaldo (JSON) exportado (CFG.4b, schema v42). null = nunca. */
       ultimoRespaldoISO: null,
       /** Fin del onboarding (CFG.4b, schema v42): referencia si nunca respaldó. */
@@ -704,6 +827,12 @@ export function createInitialState() {
 
     /** Compromisos: gastos fijos, deudas y agenda de pagos. */
     compromisos: [],
+
+    /**
+     * Recordatorios del Calendario (MEJ.6c, ADR 292). Sin bump de schema:
+     * ausente se lee como `[]` (`_applyToS`). Forma en `agenda/recordatorios.js`.
+     */
+    recordatorios: [],
 
     /** Metas de ahorro. */
     metas: [],

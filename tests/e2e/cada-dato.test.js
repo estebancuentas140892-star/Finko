@@ -20,6 +20,7 @@
 import { test, expect } from '@playwright/test';
 import { sembrar } from './helpers/estado.js';
 import { estadoMovimientos } from './helpers/movimientos.js';
+import { abrirFichaDelFijo } from './helpers/registrar.js';
 
 const hoy = new Date();
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -154,21 +155,20 @@ for (const ancho of ANCHOS) {
   }
 }
 
-test.describe('Día a día del teléfono (SIT.1a, ADR 202 D1 y D3)', () => {
+test.describe('Día a día del teléfono (ADR 276)', () => {
   test.use({ viewport: { width: 360, height: 800 } });
 
-  test('la fila dice lo que fue, la clasificación y la cuenta; el día, "Hoy jueves 26" sin punto', async ({ page }) => {
+  test('la fila dice lo que fue entero y cuánto; el día, "Hoy"', async ({ page }) => {
     test.skip((hoy.getDay() + 6) % 7 < 2, 'el gasto de hace dos días tiene que caer en esta semana');
     await sembrar(page, ESCENARIO_LARGO);
     await page.goto('/#gast');
     await page.waitForSelector('#sec-gast.active', { timeout: 15_000 });
-    const fila = page.locator('#lista-gastos .list-item--fila[data-id="g5"]');
-    await expect(fila.locator('.fila__nombre')).toHaveText('Mercado quincenal en el Éxito de Laureles');
-    // SIT.2a (ADR 203 D2): la clasificación va a la factura; queda la cuenta.
-    await expect(fila.locator('.fila__dato')).toHaveText(['Davivienda Cuenta de Nómina Empresarial Ahorros']);
-    await expect(fila.locator('.fila__cifra')).toHaveText('$385.500');
-    const encabezado = page.locator('#lista-gastos .gastos-dia').first().locator('.gastos-dia__label');
-    await expect(encabezado).toHaveText(/^Hoy, [a-záéíóú]+ \d{1,2}$/);
+    const fila = page.locator('#lista-gastos .dia-gasto[data-id="g5"]');
+    const nombre = fila.locator('.dia-gasto__textos b');
+    await expect(nombre).toHaveText('Mercado quincenal en el Éxito de Laureles');
+    expect(await nombre.evaluate(e => e.scrollWidth <= e.clientWidth + 1)).toBe(true);
+    await expect(fila.locator('.dia-gasto__monto')).toHaveText('$385.500');
+    await expect(page.locator('#lista-gastos .dia-dia h3').first()).toHaveText(/^Hoy/);
   });
 });
 
@@ -177,76 +177,64 @@ test.describe('Inicio sin información (SIT.1d, ADR 202 D9)', () => {
   const enDiasExactos = (n) => { const d = new Date(hoy); d.setDate(hoy.getDate() + n); return d.getDate(); };
   const cuenta = { id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 500_000, activa: true, fechaCreacion: creada };
 
-  test('sin nada hoy y con algo en la semana: "Nada pendiente hoy" y lo próximo', async ({ page }) => {
+  test('sin nada hoy y con un solo pago esta semana: se lee cuál, cuándo y cuánto (ADR 284)', async ({ page }) => {
     test.skip(hoy.getDate() > 24, 'el pago de dentro de dos días tiene que caer en este mes');
     await sembrar(page, { ...ESCENARIO_LARGO, gastos: [], presupuestos: [], cuentas: [cuenta],
       // Creado hoy: sin pagos de meses pasados que hoy aparezcan vencidos.
       compromisos: [{ id: 'f1', tipo: 'fijo', descripcion: 'Administración', monto: 320_000, frecuencia: 'Mensual', diaPago: enDiasExactos(2), categoria: 'Arriendo', activo: true, fechaCreacion: iso(hoy) }],
       ingresos: [] });
     await page.goto('/#dash');
-    const hoyBloque = page.locator('#panel-atencion-hoy');
-    await expect(hoyBloque.locator('.atencion-hoy__ok .atencion-hoy__frase')).toHaveText('Nada pendiente hoy', { timeout: 15_000 });
-    await expect(hoyBloque.locator('.atencion-hoy__ok .atencion-hoy__detalle')).toHaveText(/^Lo próximo es el [a-záéíóú]+ \d{1,2}$/);
-    await expect(hoyBloque).toBeVisible();
-    await expect(page.locator('#panel-prioridades .esta-semana__lista')).toBeVisible();
+    const fila = page.locator('#panel-atencion-hoy .res-fila');
+    await expect(fila.locator('.res-textos')).toHaveText(new RegExp(`La administración vence el\\s[a-záéíóú]+\\s${enDiasExactos(2)}`), { timeout: 15_000 });
+    await expect(fila.locator('.res-monto')).toHaveText('$320.000');
   });
 
-  test('con un pago hoy y nada en la semana: "Nada más esta semana" con su enlace', async ({ page }) => {
+  test('con un pago hoy y nada más: su botón, el enlace al Calendario y ningún "Estás al día"', async ({ page }) => {
     await sembrar(page, { ...ESCENARIO_LARGO, gastos: [], presupuestos: [], cuentas: [cuenta], ingresos: [],
-      compromisos: [{ id: 'f1', tipo: 'fijo', descripcion: 'Netflix', monto: 38_900, frecuencia: 'Mensual', diaPago: hoy.getDate(), categoria: 'Suscripciones', activo: true, fechaCreacion: '2026-01-01' }] });
+      compromisos: [{ id: 'f1', tipo: 'fijo', descripcion: 'Netflix', monto: 38_900, frecuencia: 'Mensual', diaPago: hoy.getDate(), categoria: 'Suscripciones', activo: true, fechaCreacion: iso(hoy) }] });
     await page.goto('/#dash');
-    const semana = page.locator('#panel-prioridades');
-    await expect(semana.locator('.esta-semana__vacia-titulo')).toHaveText('Nada más esta semana', { timeout: 15_000 });
-    await expect(semana).toBeVisible();
-    await expect(semana.locator('.esta-semana__calendario')).toHaveAttribute('href', '#agenda');
-    await expect(page.locator('#panel-todo-al-dia')).toBeHidden();
+    const lista = page.locator('#panel-atencion-hoy');
+    await expect(lista.locator('.res-boton')).toHaveText('Ya lo pagué', { timeout: 15_000 });
+    await expect(lista.locator('.res-monto')).toHaveText('$38.900');
+    await expect(lista.locator('.ini-fila')).toHaveAttribute('href', '#agenda');
+    await expect(lista.locator('.res-al-dia')).toHaveCount(0);
   });
 });
 
 test.describe('Lo esencial en la fila (SIT.2, ADR 203)', () => {
   test.use({ viewport: { width: 393, height: 900 } });
 
-  test('Día a día: dos renglones con la cuenta; la categoría no se escribe (SIT.2a, D2)', async ({ page }) => {
+  test('Día a día: la fila es corta y se toca en 44 o más (ADR 276)', async ({ page }) => {
     test.skip((hoy.getDay() + 6) % 7 < 2, 'el gasto de hace dos días tiene que caer en esta semana');
     await sembrar(page, ESCENARIO_LARGO);
     await page.goto('/#gast');
     await page.waitForSelector('#sec-gast.active', { timeout: 15_000 });
-    const alto = (id) => page.locator(`#lista-gastos .list-item--fila[data-id="${id}"]`).evaluate(e => e.getBoundingClientRect().height);
+    const fila = (id) => page.locator(`#lista-gastos .dia-gasto[data-id="${id}"]`);
+    const alto = (id) => fila(id).evaluate(e => e.getBoundingClientRect().height);
+    expect(await alto('g1')).toBeGreaterThanOrEqual(44);
     expect(await alto('g1')).toBeLessThanOrEqual(66);
     expect(await alto('g5')).toBeLessThanOrEqual(104);
-    // Tinto (Café) y Transporte público (Bus, taxi y apps): la ilustración dice la categoría.
-    await expect(page.locator('#lista-gastos .list-item--fila[data-id="g2"] .fila__texto')).not.toContainText('Café');
-    await expect(page.locator('#lista-gastos .list-item--fila[data-id="g3"] .fila__texto')).not.toContainText('Bus, taxi y apps');
   });
 
-  test('"Pagar" dibuja 30 px y se toca en 44 (SIT.2a, D1)', async ({ page }) => {
+  test('"Ya lo pagué" y la casilla de las otras cuotas se tocan en 44 o más (ADR 283)', async ({ page }) => {
     await sembrar(page, ESCENARIO_LARGO);
-    await page.goto('/#fijos');
-    const pagar = page.locator('.deuda-card--fila .porpagar-pagar').first();
-    await expect(pagar).toBeVisible({ timeout: 15_000 });
-    const caja = await pagar.boundingBox();
-    expect(Math.round(caja.height)).toBe(30);
-    // El toque 6 px por encima y por debajo del dibujo sigue cayendo en el botón.
-    const toca = await page.evaluate(({ x, y1, y2 }) => [y1, y2].map(y => document.elementFromPoint(x, y)?.classList.contains('porpagar-pagar')),
-      { x: caja.x + caja.width / 2, y1: caja.y - 6, y2: caja.y + caja.height + 6 });
-    expect(toca).toEqual([true, true]);
+    await page.goto('/#deudas');
+    const pagar = page.locator('#lista-compromisos [data-action="deuda-pagar"]');
+    await expect(pagar.first()).toBeVisible({ timeout: 15_000 });
+    const chicos = await pagar.evaluateAll(els => els.map(e => e.getBoundingClientRect()).filter(r => r.height < 44 || r.width < 44).length);
+    expect(chicos).toBe(0);
   });
 });
 
 test.describe('Fijos, Deudas y la factura del fijo (SIT.2b, ADR 203 D5 a D7)', () => {
   test.use({ viewport: { width: 393, height: 900 } });
 
-  test('la fila de un fijo con "Pagar" y nombre de un renglón mide hasta 66 px; el total de Deudas sin barra vacía', async ({ page }) => {
+  test('Fijos no dice "N pagos de"; Deudas dice cuánto se debe en total', async ({ page }) => {
     await sembrar(page, ESCENARIO_LARGO);
     await page.goto('/#fijos');
-    const sura = page.locator('.deuda-card--fila[data-id="f3"]');
-    await expect(sura.locator('.porpagar-pagar')).toBeVisible({ timeout: 15_000 });
-    expect(await sura.evaluate(e => e.getBoundingClientRect().height)).toBeLessThanOrEqual(66);
-    await expect(sura).not.toContainText('pagos de');
-    await expect(page.locator('.porpagar-grupo__pie .btn-dominio')).toHaveText(/^Pagar los \d+ por \$[\d.]+$/);
+    await expect(page.locator('#sec-compromisos')).not.toContainText('pagos de', { timeout: 15_000 });
     await page.evaluate(() => { location.hash = '#deudas'; });
-    await expect(page.locator('#compromisos-hero .hero-deudas')).toBeVisible({ timeout: 10_000 });
-    await expect(page.locator('#compromisos-hero .hero-deudas__barra')).toHaveCount(0);
+    await expect(page.locator('#compromisos-hero')).toContainText('Debes en total', { timeout: 10_000 });
   });
 
   for (const ancho of ANCHOS) {
@@ -254,9 +242,7 @@ test.describe('Fijos, Deudas y la factura del fijo (SIT.2b, ADR 203 D5 a D7)', (
       await page.setViewportSize({ width: ancho, height: 900 });
       await sembrar(page, ESCENARIO_LARGO);
       await page.goto('/#fijos');
-      const epm = page.locator('.deuda-card--fila[data-id="f2"] .list-item__detalle');
-      await expect(epm).toBeVisible({ timeout: 15_000 });
-      await epm.click();
+      await abrirFichaDelFijo(page, 'f2');
       const nombre = page.locator('#modal-detalle-fila[data-open] .ficha-fijo__nombre-t');
       await expect(nombre).toHaveText('Empresas Públicas de Medellín EPM');
       expect(await nombre.evaluate(e => getComputedStyle(e).textOverflow !== 'ellipsis' && e.scrollWidth <= e.clientWidth + 1)).toBe(true);
@@ -269,74 +255,48 @@ test.describe('Fijos, Deudas y la factura del fijo (SIT.2b, ADR 203 D5 a D7)', (
 test.describe('Inicio y Tu plan: lo esencial (SIT.2c, ADR 203 D8 y D9)', () => {
   test.use({ viewport: { width: 393, height: 900 } });
   const fijoHoy = (id, descripcion, monto) => ({ id, tipo: 'fijo', descripcion, monto, frecuencia: 'Mensual', diaPago: hoy.getDate(), categoria: 'Suscripciones', activo: true, fechaCreacion: '2026-01-01' });
-  const manana = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + 1);
-
-  test('Esta semana: filas de hasta 66 px, teja de 44 sin "en N días" ni tipo, y los totales en un renglón (D8)', async ({ page }) => {
-    await sembrar(page, ESCENARIO_LARGO);
-    await page.goto('/#dash');
-    const semana = page.locator('#panel-prioridades');
-    await expect(semana.locator('.esta-semana__fila').first()).toBeVisible({ timeout: 15_000 });
-    const m = await semana.evaluate(el => ({
-      filas: [...el.querySelectorAll('.esta-semana__fila')].map(f => f.getBoundingClientRect().height),
-      tejas: [...el.querySelectorAll('.esta-semana__cuando')].map(t => [Math.round(t.getBoundingClientRect().width), Math.round(t.getBoundingClientRect().height)]),
-      totales: el.querySelector('.esta-semana__totales').getBoundingClientRect().height,
-    }));
-    for (const alto of m.filas) expect(alto).toBeLessThanOrEqual(66);
-    for (const teja of m.tejas) expect(teja).toEqual([44, 44]);
-    expect(m.totales).toBeLessThanOrEqual(21);
-    await expect(semana.locator('.esta-semana__cuando em, .esta-semana__tipo')).toHaveCount(0);
-  });
 
   for (const raiz of ['16px', '20.8px']) {
-    test(`con la raíz a ${raiz}, "Mañana" cabe entero en la teja, en el color de acción (D8)`, async ({ page }) => {
-      test.skip(manana.getMonth() !== hoy.getMonth(), 'mañana tiene que caer en este mes');
+    test(`con la raíz a ${raiz}, cada pendiente se lee entero y se toca en 44 o más (ADR 284)`, async ({ page }) => {
       await page.addInitScript((tam) => {
         document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = tam; });
       }, raiz);
-      await sembrar(page, { ...ESCENARIO_LARGO, ingresos: [],
-        compromisos: [{ id: 'f9', tipo: 'fijo', descripcion: 'Servicio de internet', monto: 139_900, frecuencia: 'Mensual', diaPago: manana.getDate(), categoria: 'Servicios públicos', activo: true, fechaCreacion: '2026-01-01' }] });
+      await sembrar(page, ESCENARIO_LARGO);
       await page.goto('/#dash');
-      const teja = page.locator('#panel-prioridades .esta-semana__cuando--manana');
-      await expect(teja).toHaveText(`Mañana${manana.getDate()}`, { timeout: 15_000 });
-      const cabe = await teja.evaluate(t => {
-        const r = t.getBoundingClientRect();
-        const i = t.querySelector('i').getBoundingClientRect();
-        return i.left >= r.left - 0.5 && i.right <= r.right + 0.5;
-      });
-      expect(cabe).toBe(true);
-      const colores = await teja.evaluate(t => [getComputedStyle(t.querySelector('i')).color, getComputedStyle(document.querySelector('.esta-semana__calendario')).color]);
-      expect(colores[0]).toBe(colores[1]);
+      const lista = page.locator('#panel-atencion-hoy');
+      await expect(lista.locator('.res-fila').first()).toBeVisible({ timeout: 15_000 });
+      const m = await lista.evaluate(el => ({
+        chicos: [...el.querySelectorAll('.res-boton')].filter(b => b.getBoundingClientRect().height < 44).length,
+        cortados: [...el.querySelectorAll('.res-textos p, .res-monto, .res-boton')].filter(x => x.scrollWidth > x.clientWidth + 1).length,
+      }));
+      expect(m).toEqual({ chicos: 0, cortados: 0 });
     });
   }
 
-  test('Atención hoy: "N pagos más por $X" en un renglón con la flecha, sin "Ver todos" (D8)', async ({ page }) => {
+  test('con cinco pagos para hoy: tres a la vista y los cinco en "Ver todos"', async ({ page }) => {
+    const nuevo = (...datos) => ({ ...fijoHoy(...datos), fechaCreacion: iso(hoy) });
     await sembrar(page, { ...ESCENARIO_LARGO, compromisos: [
-      fijoHoy('a', 'Netflix', 38_900), fijoHoy('b', 'Spotify', 16_900), fijoHoy('c', 'Gimnasio Bodytech', 129_900),
-      fijoHoy('d', 'Plan Claro Hogar internet y TV', 139_900), fijoHoy('e', 'Administración conjunto residencial', 320_000),
+      nuevo('a', 'Netflix', 38_900), nuevo('b', 'Spotify', 16_900), nuevo('c', 'Gimnasio Bodytech', 129_900),
+      nuevo('d', 'Plan Claro Hogar internet y TV', 139_900), nuevo('e', 'Administración conjunto residencial', 320_000),
     ] });
     await page.goto('/#dash');
-    const mas = page.locator('#panel-atencion-hoy .fila-atencion__control--mas');
-    await expect(mas).toBeVisible({ timeout: 15_000 });
-    await expect(mas).not.toContainText('Ver todos');
-    const texto = mas.locator('.fila-atencion__mas-texto');
-    await expect(texto).toHaveText(/^\d+ pagos? más por \$[\d.]+$/);
-    expect(await texto.evaluate(e => e.getBoundingClientRect().height)).toBeLessThanOrEqual(21);
-    await expect(mas.locator('.fila__chev')).toBeVisible();
+    await expect(page.locator('#panel-atencion-hoy .res-fila')).toHaveCount(3, { timeout: 15_000 });
+    await page.locator('[data-action="resolver-todos"]').click();
+    const hoja = page.locator('#modal-resolver[data-open]');
+    await expect(hoja.locator('[data-action="inicio-pagar-uno"]')).toHaveCount(5);
+    await hoja.locator('[data-action="inicio-pagar-lote"]').click();
+    await expect(page.locator('#modal-pago-lote-body input[type="checkbox"]')).toHaveCount(5);
   });
 
-  test('Tu plan sin datos: una fila que dice cuándo se llena; escritorio sigue con sus tres grupos (D9)', async ({ page }) => {
+  test('Tu plan solo está en el computador, con sus tres grupos (ADR 290)', async ({ page }) => {
     await sembrar(page, { ...ESCENARIO_LARGO, gastos: [], compromisos: [] });
     await page.goto('/#presupuesto');
-    const plan = page.locator('#sec-presupuesto .plan-franja');
-    await expect(plan.locator('.plan-franja__vacio')).toHaveText('Se llena cuando registres gastos: estilo de vida, necesidades y ahorro.', { timeout: 15_000 });
-    await expect(plan.locator('.plan-franja__fila')).toHaveCount(0);
-    await expect(plan.locator('.plan-franja__link')).toBeVisible();
-    expect(await plan.evaluate(e => e.getBoundingClientRect().height)).toBeLessThanOrEqual(110);
+    await expect(page.locator('#sec-presupuesto .lim-hoja')).toBeVisible({ timeout: 15_000 });
+    await expect(page.locator('#sec-presupuesto .plan-franja')).toHaveCount(0);
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.reload();
     await page.waitForSelector('#sec-presupuesto.active', { timeout: 15_000 });
     await expect(page.locator('#sec-presupuesto .plan-franja .plan-franja__fila')).toHaveCount(3, { timeout: 10_000 });
-    await expect(page.locator('#sec-presupuesto .plan-franja__vacio')).toHaveCount(0);
   });
 });
 

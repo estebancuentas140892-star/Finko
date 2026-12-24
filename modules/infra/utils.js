@@ -4,10 +4,10 @@
  * Reglas:
  * - Sin DOM.
  * - Todas las funciones son puras o tienen efectos acotados y documentados.
- * - CEN.1 (ADR 221): `f()` lee `S.config.centavos` (Configuración).
+ * - CEN.1 (ADR 221): `f()` lee `centavosActivos()` (el interruptor y el nivel, ADR 265).
  */
 
-import { S } from '../core/state.js';
+import { centavosActivos } from './nivel.js';
 
 // ── ESCAPE HTML ──────────────────────────────────────────────────
 
@@ -22,6 +22,18 @@ export function esc(str) {
   return String(str ?? '')
     .replace(/&/g, '&amp;').replace(/</g, '&lt;')
     .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+/**
+ * Dice si el texto trae un tramo sin espacios más largo que cualquier palabra
+ * común ("Electroencefalograma" tiene 20 letras): un enlace o un código. Ese
+ * sí puede partirse para no salirse de su fila; las palabras, no (ADR 199 D2).
+ *
+ * @param {string | null | undefined} texto
+ * @returns {boolean}
+ */
+export function traeEnlaceLargo(texto) {
+  return /\S{21,}/.test(String(texto ?? ''));
 }
 
 // ── FORMATO MONEDA ───────────────────────────────────────────────
@@ -52,7 +64,7 @@ export function f(monto) {
  * @returns {number}
  */
 export function centavosDe(monto) {
-  if (S.config?.centavos !== true) return 0;
+  if (!centavosActivos()) return 0;
   const n = Math.abs(Number(monto));
   if (!Number.isFinite(n)) return 0;
   // 5000,996 se redondea a 500100 centavos: $5.001, sin centavos que decir.
@@ -206,4 +218,18 @@ export function fechaLegible(iso) {
   if (!diaMes) return '';
   const anio = String(iso).slice(0, 4);
   return anio === hoy().slice(0, 4) ? diaMes : `${diaMes} de ${anio}`;
+}
+
+const _alMediodia = iso => new Date(`${iso}T12:00:00`);
+
+/** "Hoy", "Ayer", "Viernes 18" (esta semana) o "18 de noviembre". */
+export function diaCorto(iso, hoyISO) {
+  const dias = Math.round((_alMediodia(hoyISO) - _alMediodia(iso)) / 86_400_000);
+  if (dias === 0) return 'Hoy';
+  if (dias === 1) return 'Ayer';
+  if (dias > 1 && dias < 7) {
+    const dia = formateadorFecha('es-CO', { weekday: 'long', day: 'numeric' }).format(_alMediodia(iso)).replace(',', '');
+    return dia[0].toUpperCase() + dia.slice(1);
+  }
+  return formateadorFecha('es-CO', { day: 'numeric', month: 'long', ...(iso.slice(0, 4) === hoyISO.slice(0, 4) ? {} : { year: 'numeric' }) }).format(_alMediodia(iso));
 }

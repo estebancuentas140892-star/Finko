@@ -1,6 +1,6 @@
 # Ficha de contexto: Nube (cuenta, sincronización y familia)
 
-> Revisado: 2026-11-04.
+> Revisado: 2026-12-19.
 
 > La cuenta opcional y el respaldo en Supabase. Decisiones: [ADR 096](../DECISIONS/096-finko-en-la-nube-con-supabase.md). Tarjetas: iniciativa NUBE en [`board/transversal.md`](../board/transversal.md). Reglas de seguridad: [SECURITY.md](../SECURITY.md) sección 8. Reglas de uso y plantilla en [`README.md`](README.md).
 >
@@ -11,13 +11,14 @@
 ## Cuenta, sincronización y familia en la nube (NUBE.1 a NUBE.3)
 
 - **Objetivo**          : no perder los datos al perder el teléfono y tenerlos iguales en todos los dispositivos, sin que la cuenta sea obligatoria.
-- **Estado actual**     : prueba cerrada, solo invitados. **NUBE.1** (cuenta por correo), **NUBE.2** (sincronización por registro: lo de un dispositivo llega a los otros, también los borrados), **NUBE.2b** (borrar la cuenta completa desde Ajustes, con BORRAR y el PIN; los datos del dispositivo se quedan) y **NUBE.3** (el teléfono del niño, vinculado con un código del padre).
+- **Estado actual**     : registro abierto desde el 2026-12-19 (cualquier correo crea su cuenta); se activa al encender el registro y el SMTP en el panel ([`supabase/README.md`](../../supabase/README.md)). **NUBE.1** (cuenta por correo), **NUBE.2** (sincronización por registro: lo de un dispositivo llega a los otros, también los borrados), **NUBE.2b** (borrar la cuenta completa desde Ajustes, con BORRAR y el PIN; los datos del dispositivo se quedan) y **NUBE.3** (el teléfono del niño, vinculado con un código del padre).
 - **Verificado contra** : commit de PERF.11 (2026-10-28).
 
 **Dónde vive**
 
 | Pieza | Archivo | Ancla |
 |---|---|---|
+| Sesión anónima del lector con IA (no es cuenta, no sincroniza) | `modules/infra/nube.js`, `supabase/004-lector-sin-cuenta.sql` | `sesionParaLeer()`, `LECTOR_KEY` (`fk_nube_lector`) |
 | Cliente REST de Supabase (sin librería), sesión y libro | `modules/infra/nube.js` | `pedirAcceso()`, `entrarConCodigo()`, `capturarEnlaceDeAcceso()`, `sesionVigente()`, `hayRegistros()`, `bajarRegistros()`, `subirRegistros()`, `borrarRegistros()`, `borrarCuenta()`, `leerLibro()`, `decidirAlEntrar()` |
 | Motor de sincronización (puro) | `modules/infra/nube-sync.js` | `registrosDe()`, `marcarCambios()`, `aplicarRemotas()`, `filasPendientes()`, `confirmarSubidas()`, `estadoDesdeNube()`, `libroParaReemplazarNube()`, `huella()` |
 | Acciones de Ajustes y ciclo de sincronización | `modules/dominio/config/nube.js` | `initNube()`, `estadoNube()`, `_sincronizar()`, `data-action="nube-*"`, escucha `state:save`, `online` y `visibilitychange`, y cada minuto |
@@ -51,10 +52,11 @@
 - **Tras borrar la cuenta, los otros dispositivos** siguen con su token hasta que vence (hasta una hora); lo que intenten subir lo rechaza la llave foránea y al vencer vuelven al modo sin cuenta.
 - **`borrar_mi_cuenta()` escribe en el esquema `auth` de Supabase**: si el proveedor quita ese permiso, falla entera y hay que pasar a una Edge Function (ADR 096, resolución de NUBE.2b). Una tabla nueva sin `on delete cascade` a `auth.users` quedaría atrás: lo vigila un test unitario.
 
-**Cambios pendientes**: SMTP propio para invitar a los probadores. El inicio de sesión real, el borrado de la cuenta y el vínculo del teléfono de un niño no se probaron de punta a punta con un usuario real: falta el primer usuario invitado (las funciones se probaron en el servidor dentro de transacciones deshechas).
+**Cambios pendientes**: en el panel, encender sesiones anónimas y registro, correr `004`, y SMTP con Brevo (pasos en [`supabase/README.md`](../../supabase/README.md)). El inicio de sesión real, el borrado de la cuenta y el vínculo del teléfono de un niño no se probaron de punta a punta con un usuario real: falta el primer usuario invitado (las funciones se probaron en el servidor dentro de transacciones deshechas).
 
 **Cambios realizados**:
 
+- 2026-12-19: registro abierto (`create_user: true`) y sesión anónima para el lector con IA, sin acceso a `registros` (ADR 096 y 241, resoluciones del día).
 - 2026-11-04 (MV2.3 segunda pasada, [ADR 122](../DECISIONS/122-lo-que-faltaba-del-canvas-segunda-pasada.md) D6): con `porDecidir` en la sesión, el motor de avisos emite `nube-por-decidir` (severidad media, sin interruptor) y Atención hoy lo muestra una vez con "Decidir", que lleva a Ajustes.
 - 2026-11-04 (MV2.3 tanda 6, [ADR 121](../DECISIONS/121-buscar-la-nube-en-el-avatar-y-las-pruebas-del-canvas.md) D2): `config/nube.js` anota el estado de la sincronización en `infra/nube.js` (`anotarEstadoSync`, `estadoSync`) y la fila "Copia en la nube" de la hoja del avatar lo dice (`textoNube`): sin conexión, cambios por subir o "En la nube hace 2 min". Ajustes pasa de "Sincronizado hace..." a "En la nube hace...". `haceCuanto` sube a infra.
 - 2026-10-28 (PERF.11): la pasada sin guardados de por medio ya no huella el estado entero (27,4 → 6,5 ms con 3.000 gastos, en Node).

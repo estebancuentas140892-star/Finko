@@ -647,9 +647,9 @@ export function repartirExtraEnCuotas(deudas, extra, estrategia = 'avalancha') {
 
 /**
  * Umbral de tasa efectiva anual a partir del cual una deuda se considera "cara"
- * para la recomendación de palanca. Es una heurística de producto, NO una
- * constante legal: la tasa de usura se eliminó del proyecto a propósito (ADR 004)
- * por su costo de mantenimiento. 25% EA separa con holgura la deuda bancaria de
+ * para la recomendación de palanca. Es una heurística de producto, NO la tasa
+ * de usura: esa llega de la fuente oficial solo cuando está vigente (ADR 225) y
+ * la palanca no puede depender de ella. 25% EA separa con holgura la deuda bancaria de
  * consumo típica de la deuda claramente costosa (tarjetas al límite, crédito
  * informal) donde renegociar o consolidar rinde de verdad.
  */

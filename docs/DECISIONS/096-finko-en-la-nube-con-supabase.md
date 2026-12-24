@@ -157,3 +157,9 @@ Lo que la implementación de NUBE.1 fijó o corrigió de este ADR. El ADR no se 
 - **Los otros dispositivos** se enteran cuando vence su sesión (hasta una hora): el servidor ya no la renueva y vuelven al modo sin cuenta. Lo que intenten subir mientras tanto lo rechaza la llave foránea.
 - **En el dispositivo** quedan los datos (D7); se olvidan la sesión, el libro y la autorización de la nube, que era de esa cuenta. Confirmar pide escribir BORRAR y el PIN, como el texto de [`legal/nube/autorizaciones.md`](../legal/nube/autorizaciones.md) sección 4.
 
+
+## Resolución en implementación (registro abierto, 2026-12-19)
+
+- **D1, sin invitación:** cualquiera crea su cuenta escribiendo su correo en Ajustes: `pedirAcceso()` manda `create_user: true`. Pedido explícito: que las personas no tengan que hacer nada técnico ni pedir acceso. Si el proyecto tiene el registro apagado, la app dice "Por ahora no se pueden crear cuentas nuevas".
+- **Requisitos en el panel de Supabase**, todos gratis: "Allow new users to sign up" encendido y un SMTP propio (Brevo, plan gratis de 300 correos al día, sin dominio propio), porque el correo por defecto de Supabase solo entrega al equipo del proyecto. Pasos en [`supabase/README.md`](../../supabase/README.md).
+- **Se mantiene el plan gratis** (sin tarjeta, no puede cobrar): el paso al plan pago de D3 queda sujeto a que haya financiación, no a abrir las cuentas.

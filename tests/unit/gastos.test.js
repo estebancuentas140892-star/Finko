@@ -8,6 +8,8 @@ import {
   detectarHormigas,
   validarGasto,
   normalizarGasto,
+  compraDelGasto,
+  horaDicha,
   aplicarGastoASaldo,
   revertirGastoDeSaldo,
   deltasPorEdicionDeGasto,
@@ -360,6 +362,41 @@ describe('validarCategoriaPersonalizada()', () => {
   it('puede tener múltiples errores a la vez', () => {
     const errores = validarCategoriaPersonalizada({ nombre: '', icono: '' }, []);
     expect(errores.length).toBeGreaterThanOrEqual(2);
+  });
+});
+
+// ── ADR 258: los datos de la factura ──────────────────────────────
+
+describe('compraDelGasto() y horaDicha() (ADR 258)', () => {
+  it('guarda solo lo que tiene algo, con el pago en efectivo en pesos', () => {
+    expect(compraDelGasto({ compraHora: '08:05', compraPagaste: '50.000', compraFactura: ' FE-1 ', compraNit: '900.123.456-8' }, 33_100))
+      .toEqual({ hora: '08:05', pagaste: 50_000, factura: 'FE-1', nit: '900123456-8' });
+    expect(compraDelGasto({ compraHora: '', compraPagaste: '', compraFactura: '', compraNit: '' }, 1000)).toBeNull();
+    expect(compraDelGasto({}, 1000)).toBeNull();
+  });
+
+  it('descarta una hora rara, un pago menor que el gasto y un NIT sin número', () => {
+    expect(compraDelGasto({ compraHora: '25:00', compraPagaste: '10000', compraNit: 'abc' }, 12_000)).toBeNull();
+    expect(compraDelGasto({ compraPagaste: '12000' }, 12_000)).toEqual({ pagaste: 12_000 });
+  });
+
+  it('normalizarGasto() lleva la compra solo si hay algo', () => {
+    const base = { monto: '12000', categoria: 'Mercado', fecha: '2026-12-20', cuentaId: 'c1' };
+    expect(normalizarGasto(base)).not.toHaveProperty('compra');
+    expect(normalizarGasto({ ...base, compraHora: '18:42' }).compra).toEqual({ hora: '18:42' });
+  });
+
+  it('ADR 263: el negocio, sin espacios de más y hasta 60 letras', () => {
+    expect(compraDelGasto({ compraNegocio: '  Éxito   Laureles ' }, 1000)).toEqual({ negocio: 'Éxito Laureles' });
+    expect(compraDelGasto({ compraNegocio: 'x'.repeat(80) }, 1000).negocio).toHaveLength(60);
+    expect(compraDelGasto({ compraNegocio: '   ' }, 1000)).toBeNull();
+  });
+
+  it('la hora como se dice en Colombia', () => {
+    expect(horaDicha('00:10')).toBe('12:10 a. m.');
+    expect(horaDicha('12:00')).toBe('12:00 p. m.');
+    expect(horaDicha('18:42')).toBe('6:42 p. m.');
+    expect(horaDicha('')).toBe('');
   });
 });
 

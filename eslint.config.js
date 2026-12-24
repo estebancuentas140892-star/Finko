@@ -69,6 +69,15 @@ export default [
         TextEncoder:     'readonly',
         // CSSOM - usada en tests/e2e para medir contraste tras el fundido
         getComputedStyle: 'readonly',
+        // El lector de documentos (ADR 228): workers, imagen y cancelación
+        Worker:            'readonly',
+        createImageBitmap: 'readonly',
+        Image:             'readonly',
+        AbortController:   'readonly',
+        // Los documentos guardados en el teléfono (ADR 228 D10): infra/adjuntos.js
+        indexedDB:         'readonly',
+        // Node.js - el recibo de prueba de tests/e2e/escaner.test.js
+        Buffer:            'readonly',
       },
     },
   },

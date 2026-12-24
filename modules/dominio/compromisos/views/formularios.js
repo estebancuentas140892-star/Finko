@@ -21,6 +21,7 @@ import {
   CATEGORIAS_AGENDA_RETIRADAS,
   CATEGORIAS_DEUDA,
   CATEGORIAS_DEUDA_PERSONAL,
+  CATEGORIAS_DEUDA_PERSONAL_USUARIO,
   CATEGORIA_DEUDA_ICONO,
   CATEGORIA_DEUDA_PERSONAL_ICONO,
   ICONOS_CATEGORIA_PERSONALIZADA,
@@ -33,6 +34,7 @@ import { marcasDeCategoriaAgenda, tejaMarca, resolverMarca } from '../../../infr
 import { atributoSugerencias, fuentesEntidades, fuentesPersonas } from '../../../infra/sugerencias-nombres.js';
 import { renderSelectorCuenta, renderBloqueDebitoAutomatico, cuentaHabitualDe } from '../../../infra/cuenta-helper.js';
 import { renderIconoPicker } from '../../../infra/icon-picker.js';
+import { propiasParaElegir } from '../../../infra/categorias-propias.js';
 import { htmlTinoSol } from '../../../infra/ilustraciones.js';
 import { htmlMiniHoja, htmlAyudaTino } from '../../../ui/mini-hoja.js';
 import { htmlCalendario } from '../../../ui/calendario-finko.js';
@@ -305,12 +307,12 @@ export function htmlCamposMoneda(codigos = []) {
         </div>
         <div class="form-group">
           <label for="gfijo-original" class="label" id="gfijo-original-label">Valor</label>
-          <input id="gfijo-original" name="montoOriginal" class="input" type="text" inputmode="decimal" autocomplete="off" placeholder="Ej. 15,99" required />
+          <input id="gfijo-original" name="montoOriginal" class="input" type="text" inputmode="decimal" data-teclado-flotante="decimal" autocomplete="off" placeholder="Ej. 15,99" required />
         </div>
         <p class="form-hint gfijo-otra__cuenta" id="gfijo-otra-cuenta" aria-live="polite"></p>
         <div class="form-group" id="gfijo-tasa-grupo" hidden>
           <label for="gfijo-tasa" class="label" id="gfijo-tasa-label">A cuánto está, en pesos</label>
-          <input id="gfijo-tasa" name="tasaCambio" class="input" type="text" inputmode="decimal" autocomplete="off" placeholder="Ej. 4.000" required />
+          <input id="gfijo-tasa" name="tasaCambio" class="input" type="text" inputmode="decimal" data-teclado-flotante="decimal" data-teclado-decimales="4" autocomplete="off" placeholder="Ej. 4.000" required />
         </div>
         <input type="hidden" name="tasaFecha" value="" />
         <input type="hidden" name="tasaFuente" value="" />
@@ -542,7 +544,8 @@ export function renderFormGastoFijo({ categoriaActual = '' } = {}) {
   // contrato FormData y validarCompromiso() no cambian. CAT.3c: las
   // personalizadas de sección 'fijo' y "Crear categoría" (el sentinela).
   // GF.2 (ADR 177 D2): agrupadas en familias.
-  const personalizadasFijo = (S.categoriasPersonalizadas ?? []).filter(c => c.seccion === 'fijo');
+  // ADR 229 D4: sin las archivadas, salvo la que el fijo ya tiene.
+  const personalizadasFijo = propiasParaElegir((S.categoriasPersonalizadas ?? []).filter(c => c.seccion === 'fijo'), categoriaActual);
   const retirada = CATEGORIAS_AGENDA_RETIRADAS.includes(categoriaActual) ? [categoriaActual] : [];
   const familias = _familiasCategoria([...retirada, ...personalizadasFijo.map(c => c.nombre)]);
 
@@ -575,7 +578,7 @@ export function renderFormGastoFijo({ categoriaActual = '' } = {}) {
   return `
     <form id="form-gasto-fijo" novalidate data-preguntas="Nuevo gasto fijo" data-papel data-papel-color="indigo"
           data-resumen-titulo="Así queda tu gasto fijo" data-resumen-agregar="También puedes hacerlo después."
-          data-factura-titulo="Nuevo gasto fijo" data-resumen-opcionales="Débito automático|Para pagar|Nota|Primer pago" data-resumen-opcionales-dos>
+          data-factura-titulo="Nuevo gasto fijo" data-resumen-opcionales="Pago automático|Para pagar|Nota" data-resumen-opcionales-dos>
       <input type="hidden" name="tipo" value="fijo" />
       <div hidden data-factura-quien id="gfijo-factura-quien"></div>
       ${_htmlPapelFijo()}
@@ -705,15 +708,14 @@ export function renderFormGastoFijo({ categoriaActual = '' } = {}) {
           <svg class="icon" aria-hidden="true"><use href="#i-mas"/></svg>
           <span class="form-disclosure__text">
             <span class="form-disclosure__title">Más opciones</span>
-            <span class="form-disclosure__desc" id="gfijo-mas-desc">${debito ? 'Débito automático' : 'Nota'} &middot; opcional</span>
+            <span class="form-disclosure__desc" id="gfijo-mas-desc">${debito ? 'Pago automático' : 'Nota'} &middot; opcional</span>
           </span>
           <svg class="icon form-disclosure__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
         </button>
         <div class="form-disclosure__panel" id="gfijo-mas-panel" hidden>
           <div id="gfijo-ranura-nota" data-opcional="Nota" hidden></div>
-          <div id="gfijo-ranura-inicio" data-opcional="Primer pago" data-titulo-opcional="¿Desde cuándo lo pagas?" hidden></div>
           ${htmlCamposPago('gfijo')}
-          ${debito ? `<div id="gfijo-ranura-debito" data-opcional="Débito automático">${debito}</div>` : ''}
+          ${debito ? `<div id="gfijo-ranura-debito" data-opcional="Pago automático" data-titulo-opcional="¿Se descuenta solo de tu cuenta?">${debito}</div>` : ''}
         </div>
       </div>
 
@@ -735,10 +737,15 @@ export function renderFormGastoFijo({ categoriaActual = '' } = {}) {
  * dejar ninguna en negativo. Si no hay ninguna cuenta activa, muestra un
  * estado vacío con instrucción.
  *
+ * LEC.4b (ADR 228 D9): desde un recibo escaneado llegan el monto, la fecha y
+ * una nota; el abono se guarda solo cuando la persona lo confirma.
+ *
  * @param {import('../../../core/state.js').Compromiso} deuda
+ * @param {{ monto?: number, fecha?: string, nota?: string }} [recibo] lo que
+ *   trae un recibo escaneado; sin él, la cuota y hoy, como siempre.
  * @returns {string}
  */
-export function renderFormAbono(deuda) {
+export function renderFormAbono(deuda, recibo = {}) {
   const cuentas = (S.cuentas ?? []).filter(c => c.activa !== false);
   if (cuentas.length === 0) {
     return `
@@ -757,12 +764,14 @@ export function renderFormAbono(deuda) {
   // UTC ya es mañana, así que el abono quedaba guardado un día adelante
   // (BUG-018). El helper usa los getters locales de Date.
   const fechaHoy = hoy();
+  const fechaRecibo = /^\d{4}-\d{2}-\d{2}$/.test(recibo.fecha ?? '') && recibo.fecha <= fechaHoy ? recibo.fecha : '';
+  const montoRecibo = Number(recibo.monto) > 0 ? Number(recibo.monto) : 0;
 
   const atajos = _esc(JSON.stringify([
     ...(cuota > 0 && cuota < saldo ? [{ t: 'La cuota', v: cuota }] : []),
     ...(saldo > 0 ? [{ t: 'Toda la deuda', v: saldo }] : []),
   ]));
-  const montoInicial = cuota > 0 ? Math.min(cuota, saldo) : 0;
+  const montoInicial = montoRecibo || (cuota > 0 ? Math.min(cuota, saldo) : 0);
 
   return `
     <form id="form-abono" novalidate
@@ -787,7 +796,7 @@ export function renderFormAbono(deuda) {
                value="${montoInicial > 0 ? miles(montoInicial) : ''}"
                required aria-required="true"
                autocomplete="off" inputmode="numeric" data-miles />
-        <p class="form-hint form-hint--muted">${cuota > 0 ? `Pre-llenado con tu cuota mensual. ` : ''}Máximo ${f(saldo)}.</p>
+        <p class="form-hint form-hint--muted">${montoRecibo ? 'El valor del recibo. ' : (cuota > 0 ? `Pre-llenado con tu cuota mensual. ` : '')}Máximo ${f(saldo)}.</p>
         <p id="abono-tip-proyeccion" class="form-hint form-hint--muted" aria-live="polite"></p>
       </div>
 
@@ -804,13 +813,13 @@ export function renderFormAbono(deuda) {
       <div class="form-group" data-pregunta="¿Cuándo abonaste?" data-pregunta-id="fecha" data-resumen="" data-falta="Elige la fecha del abono.">
         <label for="abono-fecha" class="label">Fecha del abono</label>
         <input id="abono-fecha" name="fecha" class="input" type="date"
-               value="${_esc(fechaHoy)}" required aria-required="true" />
+               value="${_esc(fechaRecibo || fechaHoy)}" required aria-required="true" />
       </div>
 
       <div class="form-group" data-opcional="Nota">
         <label for="abono-nota" class="label">Nota <span class="form-optional">Opcional</span></label>
         <input data-texto="nota" id="abono-nota" name="nota" class="input" type="text"
-               placeholder="Ej. Cuota extra de mayo" autocomplete="off" />
+               placeholder="Ej. Cuota extra de mayo" autocomplete="off" value="${_esc(recibo.nota ?? '')}" />
       </div>
 
       <p class="form-hint form-hint--info">
@@ -1299,7 +1308,9 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
   const vNota  = modoEdit ? _esc(deuda.nota ?? '') : '';
   const catSel = modoEdit ? deuda.categoria : null;
 
-  const catalogo  = !esEntidad ? CATEGORIAS_DEUDA_PERSONAL
+  // CAT.5 (ADR 259 D5): la natillera ya no se ofrece; la que ya la tiene la conserva.
+  const catalogo  = !esEntidad
+    ? CATEGORIAS_DEUDA_PERSONAL.filter(c => CATEGORIAS_DEUDA_PERSONAL_USUARIO.includes(c) || c === catSel)
     : ofreceTarjeta ? CATEGORIAS_DEUDA : CATEGORIAS_DEUDA.filter(c => c !== 'Tarjeta de crédito');
   const iconoCat  = esEntidad ? CATEGORIA_DEUDA_ICONO : CATEGORIA_DEUDA_PERSONAL_ICONO;
   const categoriaOtra = esEntidad ? 'Otra' : 'Otro';
@@ -1321,7 +1332,7 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
   // D.14: solo al crear y con cuentas activas: el dinero de la deuda entró a una cuenta.
   const cuentasActivas = (S.cuentas ?? []).filter(c => c.activa !== false);
   const bloqueOrigen = (modoEdit || tarjeta || cuentasActivas.length === 0) ? '' : `
-      <div data-opcional="Recibí este dinero" data-resumen-hint="Si llegó a una de tus cuentas">
+      <div data-opcional="Recibí este dinero">
       <div class="form-group">
         <label class="toggle-row">
           <span class="toggle">
@@ -1364,7 +1375,7 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
                 data-action="comp-elegir-tipo" data-tipo="deuda-personal" data-pregunta-avanza aria-pressed="${!esEntidad}">
           <span class="deuda-con__ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-personales"/></svg></span>
           <span class="deuda-con__txt"><span class="deuda-con__t">Con una persona</span>
-          <span class="deuda-con__s">Familia, amigos, natillera, prestamista o la tienda que fía</span>
+          <span class="deuda-con__s">Familia, amigos, tu jefe, prestamista o la tienda que fía</span>
           <span class="deuda-con__fila" aria-hidden="true">${avatares}</span></span>
           <svg class="icon deuda-con__chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>
         </button>
@@ -1423,7 +1434,7 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
           ${frecOpts}
         </select>
       </div>`;
-  const debito = debitoHtml ? `<div data-opcional="Débito automático">${debitoHtml}</div>` : '';
+  const debito = debitoHtml ? `<div data-opcional="Pago automático" data-titulo-opcional="¿Se descuenta solo de tu cuenta?">${debitoHtml}</div>` : '';
   const pie = `
       <div class="modal__footer modal__footer--principal">
         <button type="button" class="btn btn-ghost" data-action="modal-close">Cancelar</button>
@@ -1457,7 +1468,7 @@ export function renderFormDeuda(tipo, deuda = null, { sinTarjeta = false, conTip
     <form id="form-compromiso" novalidate
           data-preguntas="${modoEdit ? 'Tu deuda' : 'Nueva deuda'}" data-resumen-titulo="Así queda tu deuda"
           data-preguntas-inicio="${modoEdit ? 'resumen' : tarjeta ? 'cupo' : ''}" data-papel
-          data-factura-tipo="Deuda" data-resumen-opcionales="Tasa de interés|Cuotas que faltan|Cupo de la tarjeta|Frecuencia|Débito automático|Recibí este dinero|Nota|Ícono">
+          data-factura-tipo="Deuda" data-resumen-opcionales="Tasa de interés|Cuotas que faltan|Cupo de la tarjeta|Frecuencia|Pago automático|Recibí este dinero|Nota|Ícono">
       <input type="hidden" name="tipo" value="${_esc(tipo)}" />
       <input type="hidden" id="comp-descripcion" name="descripcion" value="${_esc(vDesc)}"${auto ? ' data-auto' : ''} />
       ${_htmlPapelDeuda(true, { tarjeta })}
@@ -1581,7 +1592,7 @@ ${tarjeta ? '' : cupoHtml}
     <form id="form-compromiso" novalidate
           data-preguntas="${modoEdit ? 'Tu deuda' : 'Nueva deuda'}" data-resumen-titulo="Así queda tu deuda"
           data-preguntas-inicio="${modoEdit ? 'resumen' : ''}" data-papel
-          data-factura-tipo="Deuda personal" data-resumen-opcionales="Te prestó el|Te cobra interés|Para pagar|Frecuencia|Débito automático|Recibí este dinero|Nota|Ícono">
+          data-factura-tipo="Deuda personal" data-resumen-opcionales="Te prestó el|Te cobra interés|Para pagar|Frecuencia|Pago automático|Recibí este dinero|Nota|Ícono">
       <input type="hidden" name="tipo" value="${_esc(tipo)}" />
       ${_htmlPapelDeuda(false)}
       <p class="deuda-direccion"><svg class="icon" aria-hidden="true"><use href="#i-sale"/></svg>Tú le debes a esta persona</p>

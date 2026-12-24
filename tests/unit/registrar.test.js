@@ -7,7 +7,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { destinosAbono, destinosAporte, cuentasActivasParaTransferir, opcionesTransferirORetirar } from '../../modules/ui/registrar.js';
+import { destinosAbono, destinosPagoFijo, destinosAporte, cuentasActivasParaTransferir, opcionesTransferirORetirar } from '../../modules/ui/registrar.js';
 import { ordenarMetasPorPlazo } from '../../modules/dominio/metas/logic.js';
 
 describe('destinosAbono', () => {
@@ -28,6 +28,39 @@ describe('destinosAbono', () => {
     expect(destinosAbono([])).toEqual([]);
     expect(destinosAbono(undefined)).toEqual([]);
     expect(destinosAbono(null)).toEqual([]);
+  });
+});
+
+describe('destinosPagoFijo (LEC.4c)', () => {
+  const fijo = (id, descripcion, extra) => ({
+    id, tipo: 'fijo', descripcion, monto: 100_000, frecuencia: 'Mensual', fechaCreacion: '2026-12-01', ...extra,
+  });
+  const compromisos = [
+    fijo('f2', 'Internet', { monto: 95_000, diaPago: 20 }),
+    fijo('f1', 'Arriendo', { monto: 1_200_000, diaPago: 5 }),
+    fijo('f3', 'Energía', { diaPago: 10 }),                                          // ya pagado este mes
+    fijo('f4', 'SOAT', { frecuencia: 'Anual', diaPago: 15, fechaCreacion: '2026-03-15' }), // no vence en diciembre
+    fijo('f5', 'Streaming', { moneda: 'USD', montoOriginal: 10, diaPago: 8 }),        // otra moneda
+    fijo('f6', 'Gimnasio', { diaPago: 3, activo: false }),                            // archivado
+    fijo('f7', 'Mercado del mes', { frecuencia: 'Variable' }),                        // sin día de pago
+    { id: 'd1', tipo: 'deuda-entidad', descripcion: 'Tarjeta', saldoTotal: 900_000, cuotaMensual: 100_000, diaPago: 12 },
+  ];
+  const gastos = [{ id: 'g1', compromisoId: 'f3', fecha: '2026-12-09', monto: 118_000, categoria: 'Gastos fijos' }];
+
+  it('trae los fijos en pesos con algo por pagar este mes, el que vence antes primero', () => {
+    const r = destinosPagoFijo(compromisos, gastos, '2026-12');
+    expect(r.map(d => d.id)).toEqual(['f1', 'f2', 'f7']);
+    expect(r[0]).toEqual({ id: 'f1', label: 'Arriendo', monto: 1_200_000, vence: '2026-12-05' });
+    expect(r[2].vence).toBeNull();
+  });
+
+  it('sin el pago de Energía, Energía vuelve a estar por pagar', () => {
+    expect(destinosPagoFijo(compromisos, [], '2026-12').map(d => d.id)).toEqual(['f1', 'f3', 'f2', 'f7']);
+  });
+
+  it('devuelve [] con entrada vacía o no-array', () => {
+    expect(destinosPagoFijo([], [], '2026-12')).toEqual([]);
+    expect(destinosPagoFijo(undefined, undefined, '2026-12')).toEqual([]);
   });
 });
 

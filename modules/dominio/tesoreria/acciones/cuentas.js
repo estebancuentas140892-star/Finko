@@ -20,12 +20,13 @@ import { save } from '../../../core/storage.js';
 import { announce } from '../../../infra/a11y.js';
 import { mostrarErroresForm } from '../../../infra/form-errors.js';
 import { esc as _esc, hoy, f } from '../../../infra/utils.js';
-import { puedeSerMarcada, esBajoMonto, TOPE_GMF_MARCADA } from '../../../infra/gmf.js';
+import { puedeSerMarcada, esBajoMonto, TOPE_GMF_MARCADA, AYUDA_GMF_EXENTA } from '../../../infra/gmf.js';
 import { BANCOS_CO, TIPOS_POR_CLASE, MAX_LLAVES_CUENTA } from '../../../core/constants.js';
 import { copiarTexto } from '../../../infra/portapapeles.js';
 import { mostrarToast } from '../../../ui/toast.js';
 import { wireIconoPicker, resetIconoPicker, setIconoPickerValor } from '../../../infra/icon-picker.js';
 import { icon, iconoCategoria } from '../../../infra/icons.js';
+import { htmlTinoSol } from '../../../infra/ilustraciones.js';
 import { bancoAvatar } from '../../../infra/bancos.js';
 import { desdeMiles } from '../../../infra/miles.js';
 import { htmlCifraPapel, htmlFilaPapel, htmlRenglonPapel } from '../../../ui/papel.js';
@@ -38,8 +39,9 @@ import {
   textoLlave,
   nombreCortoCuenta,
   calcularTotalCuentas,
+  unidosACuenta,
 } from '../logic/cuentas.js';
-import { renderFormCuenta, renderTesoreria, htmlDetalleCuenta, htmlEfectosEliminarCuenta, marcarCuentaNueva, htmlFilaLlave, datosParaRecibir, nombreDatoRecibir, htmlAgregarCuenta } from '../view.js';
+import { renderFormCuenta, renderTesoreria, htmlDetalleCuenta, htmlEfectosEliminarCuenta, marcarCuentaNueva, htmlFilaLlave, datosParaRecibir, nombreDatoRecibir, htmlAgregarCuenta, htmlEfectosArchivarCuenta, htmlCuentasArchivadas } from '../view.js';
 import { alternarMontosOcultos } from '../../../infra/privacidad.js';
 import { vestirTexto } from '../../../ui/texto-telefono.js';
 
@@ -55,6 +57,35 @@ function _nuevaCuenta() {
   }
   _abrirFormNuevaCuenta();
 }
+
+/**
+ * MEJ.2b (ADR 227 D3): `cuenta:crear` puede traer lo que la persona ya
+ * eligió al empezar (el tipo, y si es la cuenta donde le pagan). En el
+ * teléfono la hoja abre en su entidad; el efectivo va directo a sus datos;
+ * en escritorio abre el formulario de siempre. Sin tipo, como siempre.
+ *
+ * @param {{ tipo?: string, nomina?: boolean }} [datos]
+ */
+function _crearCuenta({ tipo = '', nomina = false } = {}) {
+  if (tipo === 'efectivo') {
+    _agregar = { tipo: '', banco: '' };
+    _seguirConCuenta({ banco: 'Efectivo', tipo: '', antes: 1 });
+    return;
+  }
+  const hoja = document.getElementById('modal-agregar-cuenta');
+  const telefono = window.matchMedia?.('(max-width: 1023.98px)').matches === true;
+  if (!_TIPOS_CON_ENTIDAD.includes(tipo) || !telefono || !hoja) {
+    if (!nomina || telefono) { _nuevaCuenta(); return; }
+    _abrirFormNuevaCuenta({ antesDeAbrir: (form) => { form.dataset.nomina = '1'; } });
+    return;
+  }
+  _agregar = { tipo, banco: '', nomina };
+  _pintarAgregar('[data-agregar-buscar]');
+  if (!hoja.hasAttribute('data-open')) abrirModal(hoja);
+}
+
+/** Los tipos de la hoja que siguen con la entidad (la tarjeta no: es una deuda). */
+const _TIPOS_CON_ENTIDAD = ['ahorros', 'corriente'];
 
 /** El formulario de la cuenta nueva, vacío (escritorio, o el paso 3). */
 function _abrirFormNuevaCuenta({ antesDeAbrir } = {}) {
@@ -110,6 +141,7 @@ function _abrirAgregarCuenta() {
 function _sinPasosPrevios(form) {
   delete form.dataset.pasosAntes;
   delete form.dataset.pasosFuera;
+  delete form.dataset.nomina;
   _preguntaEntidad(form, false);
 }
 
@@ -173,7 +205,7 @@ function _filtrarEntidades(body, texto) {
  * pasos) y no vuelve a contar lo que ella respondió; con `escribe`, abre en
  * el nombre de la entidad.
  */
-function _seguirConCuenta({ banco, tipo, antes = 0, escribe = false }) {
+function _seguirConCuenta({ banco, tipo, antes = 0, escribe = false, nomina = false }) {
   const hoja = document.getElementById('modal-agregar-cuenta');
   if (hoja) cerrarModal(hoja);
   _abrirFormNuevaCuenta({
@@ -192,6 +224,8 @@ function _seguirConCuenta({ banco, tipo, antes = 0, escribe = false }) {
       form.dataset.preguntasInicio = escribe ? 'entidad' : 'saldo';
       form.dataset.pasosAntes = String(antes);
       form.dataset.pasosFuera = tipo ? 'banco tipo' : 'banco';
+      // MEJ.2b (ADR 227 D3): la cuenta donde le pagan ofrece el salario al guardarse.
+      if (nomina) form.dataset.nomina = '1';
       const titulo = overlay.querySelector('.modal__title');
       if (titulo) titulo.textContent = _queEsCuenta(banco, sel?.value || tipo || '');
       _pintarPapelCuenta();
@@ -272,7 +306,7 @@ function _registrarAgregarCuenta() {
   // con las letras de Finko, como el siguiente paso.
   registrarAccion('cuenta-agregar-escribir', () => {
     _agregar = { ..._agregar, banco: '' };
-    _seguirConCuenta({ banco: 'Otro', tipo: _tipoDeCuenta(_agregar.tipo, 'Otro'), antes: 2, escribe: true });
+    _seguirConCuenta({ banco: 'Otro', tipo: _tipoDeCuenta(_agregar.tipo, 'Otro'), antes: 2, escribe: true, nomina: _agregar.nomina });
   });
   registrarAccion('cuenta-agregar-entidad', (el) => {
     const banco = el?.dataset?.banco ?? '';
@@ -282,7 +316,7 @@ function _registrarAgregarCuenta() {
       return;
     }
     _agregar = { ..._agregar, banco };
-    _seguirConCuenta({ banco, tipo: _tipoDeCuenta(_agregar.tipo, banco), antes: 2 });
+    _seguirConCuenta({ banco, tipo: _tipoDeCuenta(_agregar.tipo, banco), antes: 2, nomina: _agregar.nomina });
   });
   registrarAccion('cuenta-agregar-continuar', () => {
     if (_agregar.tipo === 'tarjeta') {
@@ -374,8 +408,8 @@ function _sincronizarGMF() {
   const otra = (S.cuentas ?? []).find(c => c.exenta4x1000 === true && c.activa !== false && c.id !== form.dataset.id);
   if (hint) {
     hint.textContent = otra
-      ? `Tu cuenta marcada hoy es ${otra.nombre}. Solo puede haber una: no paga 4x1000 hasta ${f(TOPE_GMF_MARCADA)} al mes.`
-      : `Casi siempre es la de nómina y solo puede haber una: no paga 4x1000 hasta ${f(TOPE_GMF_MARCADA)} al mes. Las demás pagan en cada retiro.`;
+      ? `Tu cuenta exenta hoy es ${otra.nombre}. Solo puede haber una entre todos tus bancos.`
+      : AYUDA_GMF_EXENTA;
   }
 }
 
@@ -435,9 +469,23 @@ function _validarConGMF(form, datos) {
   const errores = validarCuenta(datos, { cuentas: S.cuentas ?? [], idEdit: form.dataset.id || null });
   const grupo = document.getElementById('form-group-4x1000');
   if (grupo && !grupo.hidden && datos.exenta4x1000 !== 'si' && datos.exenta4x1000 !== 'no') {
-    errores.push('Dinos si es tu cuenta marcada exenta del 4x1000.');
+    errores.push('Dinos si esta cuenta está exenta del 4x1000.');
   }
   return errores;
+}
+
+/**
+ * Iguala el saldo de una cuenta con lo que hay de verdad ("¿Qué anotamos?",
+ * ADR 275 D5) y deja su registro en el historial (ADR 143 D3).
+ * @param {string} cuentaId
+ * @param {number} saldo
+ */
+export function igualarSaldo(cuentaId, saldo) {
+  const saldoAntes = Number(S.cuentas.find(c => c.id === cuentaId)?.saldo) || 0;
+  if (saldo === saldoAntes) return;
+  editar('cuentas', cuentaId, { saldo });
+  guardar('ajustesSaldo', { cuentaId, fecha: hoy(), monto: saldo - saldoAntes, saldoAntes, saldoDespues: saldo });
+  updSaldo();
 }
 
 /** Lee el formulario, valida, guarda (o edita) y actualiza el DOM. */
@@ -455,6 +503,7 @@ async function _guardarCuenta() {
 
   const idEdit  = form.dataset.id || null;
   const cuenta  = normalizarCuenta(datos);
+  const nomina  = !idEdit && form.dataset.nomina === '1';
 
   // GMF.1: un Nequi o Daviplata que antes decía pagar 4x1000 lo sigue
   // diciendo al editarlo (el formulario ya no trae esa casilla).
@@ -470,8 +519,8 @@ async function _guardarCuenta() {
     const otra = (S.cuentas ?? []).find(c => c.exenta4x1000 === true && c.activa !== false && c.id !== idEdit);
     if (otra) {
       const ok = await confirmar({
-        titulo:         'Cuenta marcada',
-        mensaje:        `${otra.nombre} es hoy tu cuenta marcada exenta del 4x1000. Solo puede haber una: ¿la cambiamos por esta?`,
+        titulo:         'Cuenta exenta del 4x1000',
+        mensaje:        `${otra.nombre} es hoy tu cuenta exenta del 4x1000. Solo puede haber una: ¿pasamos la exención a esta?`,
         confirmarTexto: 'Sí, esta',
         cancelarTexto:  'Dejar la de antes',
       });
@@ -510,7 +559,9 @@ async function _guardarCuenta() {
   if (!idEdit && persistida) marcarCuentaNueva(persistida.id);
   updSaldo();
   renderTesoreria();
-  if (!idEdit && persistida) {
+  if (nomina && persistida) {
+    _ofrecerSalario(persistida);
+  } else if (!idEdit && persistida) {
     const total = calcularTotalCuentas(S.cuentas);
     mostrarToast({
       titulo:  `Guardaste ${nombreCortoCuenta(persistida)}`,
@@ -520,6 +571,31 @@ async function _guardarCuenta() {
   } else {
     announce('Cuenta actualizada.');
   }
+}
+
+/**
+ * MEJ.2b (ADR 227 D3): guardada la cuenta donde te pagan, Tino ofrece anotar
+ * el salario. "Anotar mi salario" abre el ingreso fijo con el tipo, el
+ * nombre y la cuenta puestos: solo falta cuánto y cada cuánto.
+ * @param {{ id: string }} cuenta
+ */
+async function _ofrecerSalario(cuenta) {
+  const ok = await confirmar({
+    titulo:         '¿Anotamos tu salario?',
+    mensaje:        'Si anotas cuánto te pagan y cada cuánto, Finko te avisa cuándo llega y te ayuda a repartirlo.',
+    tarjeta:        `${htmlTinoSol('celebra', { tamano: 56 })}
+          <span class="confirm__tarjeta-info">
+            <span class="confirm__tarjeta-nombre">Guardaste ${_esc(nombreCortoCuenta(cuenta))}</span>
+            <span class="confirm__tarjeta-sub">Aquí te pagan el salario</span>
+          </span>`,
+    confirmarTexto: 'Anotar mi salario',
+    cancelarTexto:  'Ahora no',
+    apilado:        true,
+  });
+  if (ok !== true) return;
+  const b = document.createElement('button');
+  Object.assign(b.dataset, { action: 'nuevo-ingreso', categoria: 'Salario', cuentaId: cuenta.id });
+  dispatch(b, new Event('click'));
 }
 
 /**
@@ -680,7 +756,8 @@ async function _eliminarCuenta(el) {
   const compromisoVinc = compromisoCuotaManejoDeCuenta(S.compromisos, id);
   const ok = await confirmar({
     titulo:         `¿Eliminar ${nombreCortoCuenta(cuenta)}?`,
-    mensaje:        'No se puede deshacer.',
+    // MEJ.2d (ADR 227 D6): archivar es la salida que se puede deshacer.
+    mensaje:        'No se puede deshacer. Si solo dejaste de usarla, mejor archívala: sus movimientos se conservan y puedes reactivarla.',
     confirmarTexto: 'Eliminar la cuenta',
     peligroso:      true,
     icono:          'trash',
@@ -696,6 +773,80 @@ async function _eliminarCuenta(el) {
   updSaldo();
   renderTesoreria();
   announce(`Cuenta "${cuenta.nombre}" eliminada.`);
+}
+
+/**
+ * MEJ.2d (ADR 227 D6): archivar una cuenta que ya no usas. Sale de tu dinero
+ * y de los formularios, su cuota de manejo se apaga y sus movimientos se
+ * conservan. El aviso trae "Deshacer"; después se reactiva desde "Cuentas
+ * archivadas", al pie de la lista.
+ * @param {HTMLElement} el
+ */
+async function _archivarCuenta(el) {
+  const cuenta = (S.cuentas ?? []).find(c => c.id === el?.dataset?.id);
+  if (!cuenta || cuenta.activa === false) return;
+  const vinc = compromisoCuotaManejoDeCuenta(S.compromisos, cuenta.id);
+  const ok = await confirmar({
+    titulo:         `¿Archivar ${nombreCortoCuenta(cuenta)}?`,
+    mensaje:        'Puedes reactivarla cuando quieras desde "Cuentas archivadas", al final de tus cuentas.',
+    confirmarTexto: 'Archivar la cuenta',
+    icono:          'archive',
+    apilado:        true,
+    tarjeta:        htmlEfectosArchivarCuenta(cuenta, {
+      cuota:  vinc ? (cuenta.cuotaManejo?.monto ?? vinc.monto) : 0,
+      unidos: unidosACuenta(cuenta.id, { ingresos: S.ingresos, compromisos: S.compromisos }),
+    }),
+  });
+  if (ok !== true) return;
+  _cambiarActiva(cuenta.id, false);
+  mostrarToast({
+    titulo:  `Archivaste ${nombreCortoCuenta(cuenta)}`,
+    detalle: 'Ya no suma a tu dinero en cuentas',
+    accion:  { texto: 'Deshacer', alTocar: () => _cambiarActiva(cuenta.id, true) },
+  });
+}
+
+/**
+ * Archiva o reactiva: la marca `activa`, su cuota de manejo con ella y, al
+ * volver, la exención del 4x1000 solo si ninguna otra la tiene (una sola,
+ * ADR 165).
+ * @param {string} id
+ * @param {boolean} activa
+ */
+function _cambiarActiva(id, activa) {
+  const cuenta = (S.cuentas ?? []).find(c => c.id === id);
+  if (!cuenta) return;
+  const cambios = { activa };
+  if (activa && cuenta.exenta4x1000 === true
+      && (S.cuentas ?? []).some(c => c.id !== id && c.activa !== false && c.exenta4x1000 === true)) {
+    cambios.exenta4x1000 = false;
+    cambios.aplica4x1000 = true;
+  }
+  const persistida = editar('cuentas', id, cambios);
+  if (persistida) _sincronizarCuotaManejo(persistida);
+  updSaldo();
+  renderTesoreria();
+}
+
+/** MEJ.2d: la hoja de las cuentas archivadas. */
+function _abrirArchivadas() {
+  const hoja   = document.getElementById('modal-detalle-fila');
+  const cuerpo = document.getElementById('detalle-fila-body');
+  if (!hoja || !cuerpo) return;
+  cuerpo.innerHTML = htmlCuentasArchivadas();
+  if (!hoja.hasAttribute('data-open')) abrirModal(hoja);
+}
+
+/** MEJ.2d: "Reactivar" vuelve a sumarla; la hoja sigue con las que queden. */
+function _reactivarCuenta(el) {
+  const cuenta = (S.cuentas ?? []).find(c => c.id === el?.dataset?.id);
+  if (!cuenta || cuenta.activa !== false) return;
+  _cambiarActiva(cuenta.id, true);
+  const quedan = (S.cuentas ?? []).some(c => c.activa === false);
+  const hoja = document.getElementById('modal-detalle-fila');
+  if (quedan) _abrirArchivadas();
+  else if (hoja) cerrarModal(hoja);
+  mostrarToast({ titulo: `Reactivaste ${nombreCortoCuenta(cuenta)}`, detalle: 'Vuelve a sumar a tu dinero en cuentas' });
 }
 
 /**
@@ -866,16 +1017,16 @@ function _pintarPapelCuenta() {
 
   const marcada = form.querySelector('input[name="exenta4x1000"]:checked')?.value ?? '';
   const gmf = marcada === 'si'
-    ? htmlFilaPapel({ icono: 'i-percent', rotulo: '4x1000 · tu cuenta marcada', valor: `Exenta hasta ${f(TOPE_GMF_MARCADA)} al mes`, chev: true })
+    ? htmlFilaPapel({ icono: 'i-percent', rotulo: '4x1000 · tu cuenta exenta', valor: `Exenta hasta ${f(TOPE_GMF_MARCADA)} al mes`, chev: true })
     : marcada === 'no'
       ? htmlFilaPapel({ icono: 'i-percent', rotulo: '4x1000', valor: 'Paga 4x1000 en cada retiro', chev: true })
       : '<span class="papel__ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-percent"/></svg></span><span class="papel__barra" aria-hidden="true"></span><span class="papel__txt"><span class="papel__k-fila">4x1000</span><span class="papel__puntos" aria-hidden="true"></span></span>';
-  renglon('#cuenta-papel-gmf', gmf, marcada ? `4x1000: ${marcada === 'si' ? 'tu cuenta marcada' : 'paga en cada retiro'}. Cambiar` : '4x1000: sin responder');
+  renglon('#cuenta-papel-gmf', gmf, marcada ? `4x1000: ${marcada === 'si' ? 'cuenta exenta' : 'no está exenta, paga en cada retiro'}. Cambiar` : '4x1000: sin responder');
   // Sin la pregunta (efectivo, cuenta corriente), el 4x1000 no falta.
   const gmfEl = form.querySelector('#cuenta-papel-gmf');
   if (gmfEl) {
     if (form.querySelector('#form-group-4x1000')?.hidden) delete gmfEl.dataset.papelFalta;
-    else gmfEl.dataset.papelFalta = 'si es tu cuenta marcada del 4x1000';
+    else gmfEl.dataset.papelFalta = 'si está exenta del 4x1000';
   }
 
   // MCD.1d (ADR 210 D3 y D4): la cuota y los datos para recibir, con la
@@ -1245,6 +1396,9 @@ export function initAccionesCuentas() {
   });
   registrarAccion('editar-cuenta', _editarCuenta);
   registrarAccion('eliminar-cuenta', _eliminarCuenta);
+  registrarAccion('archivar-cuenta', _archivarCuenta);
+  registrarAccion('reactivar-cuenta', _reactivarCuenta);
+  registrarAccion('cuentas-archivadas', _abrirArchivadas);
 
   // MC.19 (ADR 170 D4 a D6): las llaves de la cuenta.
   registrarAccion('cuenta-llave-agregar', (el) => {
@@ -1298,5 +1452,5 @@ export function initAccionesCuentas() {
   // emite 'cuenta:crear' para abrir directo el formulario de nueva cuenta, sin
   // que el shell ni infra importen este dominio. Ver `ir-a-crear-cuenta` en
   // ui/actions.js y `_mostrarGuiadoCero` en infra/cuenta-helper.js.
-  EventBus.on('cuenta:crear', _nuevaCuenta);
+  EventBus.on('cuenta:crear', _crearCuenta);
 }

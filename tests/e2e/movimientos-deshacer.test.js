@@ -101,7 +101,7 @@ test.describe('MOV.3 - deshacer en escritorio (ADR 154)', () => {
 test.describe('MOV.3 - deshacer en el teléfono (ADR 154)', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test('un pago desde dos cuentas sale entero y Netflix vuelve a "Atención hoy"', async ({ page }) => {
+  test('un pago desde dos cuentas sale entero y Netflix vuelve a los pagos de Inicio', async ({ page }) => {
     const parte = (id, cuentaId, monto) => ({
       id, monto, cuentaId, fecha: '2026-11-16', categoria: 'Gastos fijos', descripcion: 'Pago: Netflix',
       nota: 'Pago repartido entre varias cuentas', compromisoId: 'k1', operacionId: 'op-1', fechaCreacion: '2026-11-16T09:00:00.000Z',
@@ -130,9 +130,7 @@ test.describe('MOV.3 - deshacer en el teléfono (ADR 154)', () => {
 
     await page.evaluate(() => { location.hash = '#dash'; });
     await page.waitForSelector('#sec-dash.active');
-    // INI.7b (ADR 184 D2): un pago es una fila con su nombre y su estado.
-    await expect(page.locator('#panel-atencion-hoy .fila-atencion__nombre')).toHaveText(['Netflix']);
-    await expect(page.locator('#panel-atencion-hoy .fila-atencion__estado')).toHaveText(['Vence hoy']);
+    await expect(page.locator('#panel-atencion-hoy .res-textos')).toHaveText(['Netflix vence hoy']);
   });
 
   test('una transferencia se deshace desde su hoja: vuelven los dos saldos', async ({ page }) => {

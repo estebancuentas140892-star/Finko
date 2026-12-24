@@ -12,6 +12,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
+import { abrirFichaDelFijo, hacer } from './helpers/registrar.js';
 
 const CUENTA = { id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'Nequi', saldo: 3_000_000, activa: true, fechaCreacion: '2026-01-01T00:00:00.000Z' };
 const hoy = new Date();
@@ -120,7 +121,7 @@ for (const tema of ['dark', 'light']) {
       }));
       const malos = [];
       await page.goto('/#gast');
-      await page.locator('.nav-item--registrar').click({ timeout: 10_000 });
+      await hacer(page, 'nuevo-gasto');
       const g = page.locator('#form-gasto');
       for (const t of ['4', '5', '0', '0']) await g.locator(`[data-tecla="${t}"]`).first().click();
       await g.locator('[data-gasto-seguir="monto"]').click();
@@ -130,12 +131,10 @@ for (const tema of ['dark', 'light']) {
       await page.keyboard.press('Escape');
       await page.goto('about:blank');
       await page.goto('/#presupuesto');
-      await page.locator('.limites-cabeza__nuevo').click({ timeout: 10_000 });
-      await revisar(page, 'límite categoría', malos);
-      await page.locator('#form-presupuesto [data-categoria="Café"]').click();
-      await revisar(page, 'límite monto', malos);
-      // GAS.20d (ADR 209 D10): "Solo una parte" se pide tocando lo que abarca.
-      await page.locator('#form-presupuesto .papel [data-paso="alcance"]').click();
+      await page.waitForSelector('#sec-presupuesto.active', { timeout: 10_000 });
+      // ADR 293: la sugerencia de una parte abre su formulario; de ahí se llega a lo que abarca.
+      await hacer(page, 'nuevo-presupuesto', { categoria: 'Café', sub: 'cafe-tinto' });
+      await page.locator('#form-presupuesto [data-action="limite-paso"][data-paso="alcance"]').first().click();
       await page.locator('#form-presupuesto [data-modo="parte"]').click();
       await revisar(page, 'límite parte', malos);
       expect(malos, malos.join('\n')).toEqual([]);
@@ -156,8 +155,11 @@ for (const tema of ['dark', 'light']) {
         await revisar(page, `#${h}`, malos);
       }
       await page.goto('/#fijos');
-      await page.locator('.deuda-card--fila [data-action="compromiso-detalle"]').first().click({ timeout: 10_000 });
+      await abrirFichaDelFijo(page);
       await revisar(page, 'ficha del fijo', malos);
+      // ETP.1 (ADR 236) y PAU.1 (ADR 252): "Programar con fechas" desplegado.
+      await page.locator('[data-action="fijo-etapas-mas"]').click();
+      await revisar(page, 'ficha del fijo, pausar por fechas', malos);
       await page.goto('about:blank');
       await page.goto('/#deudas');
       await page.waitForTimeout(700);
@@ -212,6 +214,10 @@ for (const tema of ['dark', 'light']) {
       await page.goto('/#deudas');
       await page.waitForTimeout(700);
       await abrir(page, 'compromiso-detalle', { id: 'd1' });
+      await expect(page.locator('#modal-deuda[data-open]')).toBeVisible();
+      await revisar(page, 'el detalle de la deuda', malos);
+      await page.locator('#modal-deuda [data-hoja="corregir"]').click();
+      await page.locator('#deuda-mini [data-action="deuda-datos"]').click();
       await expect(page.locator('#modal-detalle-fila .ficha-papel')).toBeVisible();
       await revisar(page, 'ficha de la deuda', malos);
       expect(malos, malos.join('\n')).toEqual([]);

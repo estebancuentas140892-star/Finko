@@ -14,6 +14,7 @@
  * están en el [ADR 053](../../../docs/DECISIONS/053-invariante-de-patrimonio.md).
  */
 
+import { ponerSabido } from '../../ui/formulario-sabido.js';
 import { S, EventBus }               from '../../core/state.js';
 import { guardar, editar, eliminar } from '../../infra/crud.js';
 import { registrarAccion }           from '../../ui/actions.js';
@@ -233,7 +234,7 @@ function _pintarVivaInversion(form, inversion) {
 
 // ── HANDLERS DE ACCIÓN ───────────────────────────────────────────
 
-function _nuevaInversion() {
+function _nuevaInversion(el) {
   const overlay = _getOverlay();
   if (!overlay) return;
 
@@ -256,6 +257,8 @@ function _nuevaInversion() {
     });
     if (papel) {
       _wireInversionPapel(form, null);
+      const { nombre, monto } = el?.dataset ?? {};
+      ponerSabido(form, { nombre, monto });
     } else {
       _wireOrigen(form);
       _wireEntidad(form);

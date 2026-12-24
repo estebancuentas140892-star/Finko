@@ -11,6 +11,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
+import { hacer } from './helpers/registrar.js';
 
 const CREADA = '2026-01-01T00:00:00.000Z';
 const hoyIso = () => {
@@ -41,10 +42,9 @@ test.describe('MCD.1a - la vista de Mis cuentas (ADR 210 D1)', () => {
     await expect(page.locator('#sec-tesoreria.active')).toBeVisible({ timeout: 10_000 });
 
     const cab = page.locator('#sec-tesoreria > .section__header');
-    await expect(cab.locator('.section__linea')).toBeVisible();
-    await expect(cab.locator('.section__linea')).toHaveText('Dónde está tu dinero y de dónde viene');
-    await expect(cab.locator('[data-action="nueva-cuenta"]')).toBeVisible();
-    await expect(cab.locator('[data-action="nueva-cuenta"] .btn__texto')).toBeHidden();
+    // ADR 273 D3: la frase vive en el (?) y agregar, en el botón central.
+    await expect(cab.locator('.section__linea')).toBeHidden();
+    await expect(cab.locator('[data-action="nueva-cuenta"]')).toBeHidden();
 
     await expect(page.locator('.hero-tesoreria__parte')).toHaveText([/Bancos y billeteras\s*\$3\.080\.000/, /Efectivo\s*\$95\.000/]);
     await expect(page.locator('.tesoreria-sec--cuentas .tesoreria-sec__s')).toHaveText('Suman a tu dinero');
@@ -66,6 +66,29 @@ test.describe('MCD.1a - la vista de Mis cuentas (ADR 210 D1)', () => {
     await expect(page.locator('.tesoreria-lb--informativo')).toBeVisible();
     await expect(page.locator('#tesoreria-gmf .gmf-insight__desc')).toHaveText('Por $680.000 en gastos desde Davivienda.');
     await expect(page.locator('#lista-ingresos .ingreso-fijo__corto')).toHaveText('Llega el 28 · a Bancolombia');
+  });
+
+  test('el ojo del encabezado tapa los saldos de Mis cuentas al tocarlo (ADR 166)', async ({ page }) => {
+    // Bug: el ojo del teléfono se encendía y la sección no se repintaba, así
+    // que el total, las cuentas y el ingreso seguían a la vista.
+    await sembrar(page, ESTADO());
+    await page.goto('/#tesoreria');
+    await expect(page.locator('#sec-tesoreria.active')).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('.hero-tesoreria__valor')).toHaveText('$3.175.000');
+
+    const ojo = page.locator('#sec-tesoreria > .section__header [data-action="bloque-saldo-visibilidad"]');
+    await ojo.tap();
+    await expect(ojo).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.hero-tesoreria__valor')).toHaveText('$••••••');
+    await expect(page.locator('.hero-tesoreria__parte-v')).toHaveText(['••••', '••••']);
+    await expect(page.locator('#lista-tesoreria')).not.toContainText('$2.400.000');
+    await expect(page.locator('#sec-tesoreria')).not.toContainText('$3.200.000');
+    await expect(page.locator('#sec-tesoreria')).not.toContainText('$680.000');
+
+    // Tocarlo de nuevo los vuelve a mostrar.
+    await ojo.tap();
+    await expect(ojo).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('.hero-tesoreria__valor')).toHaveText('$3.175.000');
   });
 
   test('"Transferir o retirar" abre "¿A dónde fue el dinero?" y "+ Agregar cuenta", la hoja de agregar', async ({ page }) => {
@@ -99,7 +122,8 @@ test.describe('MCD.1a - la vista de Mis cuentas (ADR 210 D1)', () => {
     await expect(page.locator('.cuentas-vacio .vacio-corto__titulo')).toHaveText('Empieza por dónde tienes tu dinero');
     await expect(page.locator('#lista-tesoreria > .empty-state')).toBeHidden();
     await expect(page.locator('#sec-tesoreria > .section__header > .btn-primary')).toBeHidden();
-    await expect(page.locator('#sec-tesoreria > .section__header > .section__ojo')).toBeHidden();
+    // ADR 273 D3: el ojo va siempre en el encabezado, también sin cuentas.
+    await expect(page.locator('#sec-tesoreria > .section__header > .section__ojo')).toBeVisible();
     await expect(page.locator('.tesoreria-sec--cuentas')).toBeHidden();
 
     await page.locator('.cuentas-vacio [data-tipo="ahorros"]').click();
@@ -156,7 +180,7 @@ test.describe('MCD.1b - la ficha de una cuenta es su papel (ADR 210 D6)', () => 
     await expect(hoja.locator('[data-paso="gmf"] .papel__v-fila')).toHaveText('Exenta hasta $18.330.900 al mes');
     await expect(hoja.locator('[data-paso="Cuota de manejo"] .papel__v-fila')).toHaveText('$18.000 el día 5');
     await expect(hoja.locator('.papel__fila--copia .papel__copiar')).toHaveText('Copiar');
-    await expect(hoja.locator('.papel__mas')).toHaveText(['Número de cuenta']);
+    await expect(hoja.locator('.papel__mas')).toHaveText([/^Número de cuenta/]);
 
     await hoja.locator('[data-paso="saldo"]').click();
     const form = page.locator('#modal-cuenta[data-open] #form-cuenta');
@@ -220,7 +244,7 @@ test.describe('MCD.1c - agregar una cuenta en papel (ADR 210 D3 a D5)', () => {
   test('ahorros: el papel crece, el 4x1000 con lo que significa y, al guardar, "Guardaste" y la fila "Nueva"', async ({ page }) => {
     await sembrar(page, ESTADO());
     await page.goto('/#tesoreria');
-    await page.locator('#sec-tesoreria > .section__header > .btn-primary').click({ timeout: 10_000 });
+    await hacer(page, 'nueva-cuenta');
     const hoja = page.locator('#modal-agregar-cuenta[data-open]');
     await expect(hoja.locator('.modal__title')).toHaveText('Agregar');
     await expect(hoja.locator('.limite-pasos__paso')).toHaveCount(0);
@@ -234,14 +258,14 @@ test.describe('MCD.1c - agregar una cuenta en papel (ADR 210 D3 a D5)', () => {
     await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cuánto tienes hoy en esta cuenta?');
     await teclear(form.locator('[data-pregunta-on]'), ['1', '5', '0', '0', '000']);
     await expect(form.locator('#cuenta-papel-saldo .papel__monto')).toHaveText('$1.500.000');
-    await expect(form.locator('[data-papel-falta-t]')).toHaveText('Falta si es tu cuenta marcada del 4x1000');
+    await expect(form.locator('[data-papel-falta-t]')).toHaveText('Falta si está exenta del 4x1000');
     await form.locator('[data-preguntas-seguir]:visible').click();
 
-    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Es tu cuenta marcada del 4x1000?');
+    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Esta cuenta está exenta del 4x1000 (GMF)?');
     await expect(form.locator('#form-group-4x1000 .cuenta-op__sub')).toHaveText(['No paga 4x1000 hasta $18.330.900 al mes', 'Paga 4x1000 en cada retiro']);
     await form.locator('#form-group-4x1000 .cuenta-op', { hasText: 'Paga 4x1000 en cada retiro' }).click();
     await expect(form.locator('#cuenta-papel-gmf .papel__v-fila')).toHaveText('Paga 4x1000 en cada retiro');
-    await expect(form.locator('.papel__mas')).toHaveText(['Cuota de manejo', 'Datos para que te consignen']);
+    await expect(form.locator('.papel__mas')).toHaveText([/^Cuota de manejo/, /^Datos para que te consignen/]);
     await form.locator('button[type="submit"]:visible').click();
 
     await expect(page.locator('#modal-cuenta[data-open]')).toHaveCount(0);
@@ -261,7 +285,7 @@ test.describe('MCD.1c - agregar una cuenta en papel (ADR 210 D3 a D5)', () => {
     e.cuentas = e.cuentas.filter(c => c.banco !== 'Efectivo');
     await sembrar(page, e);
     await page.goto('/#tesoreria');
-    await page.locator('#sec-tesoreria > .section__header > .btn-primary').click({ timeout: 10_000 });
+    await hacer(page, 'nueva-cuenta');
     await page.locator('#modal-agregar-cuenta[data-open] [data-tipo="efectivo"]').click();
     const form = page.locator('#modal-cuenta[data-open] #form-cuenta');
     await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cuánto efectivo tienes hoy?');
@@ -286,7 +310,7 @@ test.describe('MCD.1d - la cuota de manejo y los datos para recibir en el papel 
   const hastaElPapel = async (page) => {
     await sembrar(page, ESTADO());
     await page.goto('/#tesoreria');
-    await page.locator('#sec-tesoreria > .section__header > .btn-primary').click({ timeout: 10_000 });
+    await hacer(page, 'nueva-cuenta');
     const hoja = page.locator('#modal-agregar-cuenta[data-open]');
     await hoja.locator('[data-tipo="ahorros"]').click();
     await hoja.locator('[data-banco="Banco de Bogotá"]').click();
@@ -294,7 +318,7 @@ test.describe('MCD.1d - la cuota de manejo y los datos para recibir en el papel 
     await teclear(form.locator('[data-pregunta-on]'), ['9', '0', '0', '000']);
     await form.locator('[data-preguntas-seguir]:visible').click();
     await form.locator('#form-group-4x1000 .cuenta-op', { hasText: 'Paga 4x1000 en cada retiro' }).click();
-    await expect(form.locator('.papel__mas')).toHaveText(['Cuota de manejo', 'Datos para que te consignen']);
+    await expect(form.locator('.papel__mas')).toHaveText([/^Cuota de manejo/, /^Datos para que te consignen/]);
     return form;
   };
 
@@ -309,7 +333,7 @@ test.describe('MCD.1d - la cuota de manejo y los datos para recibir en el papel 
     await form.locator('[data-pregunta-on] [data-dia="5"]').first().click();
     await expect(form.locator('#cuenta-papel-cuota .papel__v-fila')).toHaveText('$18.000 el día 5');
     // Ya no se ofrece: tiene su renglón.
-    await expect(form.locator('.papel__mas')).toHaveText(['Datos para que te consignen']);
+    await expect(form.locator('.papel__mas')).toHaveText([/^Datos para que te consignen/]);
 
     await form.locator('.papel__mas', { hasText: 'Datos para que te consignen' }).click();
     await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Qué llave de Bre‑B compartes?');
@@ -342,7 +366,7 @@ test.describe('MCD.1d - la cuota de manejo y los datos para recibir en el papel 
     await form.locator('[data-preguntas-saltar]:visible').click();
     await expect(form.locator('#cuenta-papel-cuota')).toBeHidden();
     await expect(form.locator('[data-papel-falta-linea]')).toBeHidden();
-    await expect(form.locator('.papel__mas')).toHaveText(['Cuota de manejo', 'Datos para que te consignen']);
+    await expect(form.locator('.papel__mas')).toHaveText([/^Cuota de manejo/, /^Datos para que te consignen/]);
     await expect(form.locator('#cuenta-cuota-toggle')).not.toBeChecked();
   });
 
@@ -373,7 +397,7 @@ test.describe('MCD.1e - la tarjeta de crédito en su papel (ADR 210 D7)', () => 
   test('agregarla: el cupo primero, lo que debes con el medidor, la cuota y su día, y "Guardar tarjeta"', async ({ page }) => {
     await sembrar(page, ESTADO());
     await page.goto('/#tesoreria');
-    await page.locator('#sec-tesoreria > .section__header > .btn-primary').click({ timeout: 10_000 });
+    await hacer(page, 'nueva-cuenta');
     const hoja = page.locator('#modal-agregar-cuenta[data-open]');
     await hoja.locator('[data-tipo="tarjeta"]').click();
     await hoja.locator('[data-banco="Davivienda"]').click();
@@ -453,7 +477,8 @@ test.describe('MCD.1f - la vista de Me deben (ADR 210 D8 y D9)', () => {
     await expect(page.locator('#sec-personales.active')).toBeVisible({ timeout: 10_000 });
     const cab = page.locator('#sec-personales > .section__header');
     await expect(cab.locator('.section__linea')).toHaveText('Dinero que prestaste y te van a devolver');
-    await expect(cab.locator('[data-action="nuevo-personal"]')).toBeVisible();
+    // ADR 273 D3: registrar es el botón central.
+    await expect(cab.locator('[data-action="nuevo-personal"]')).toBeHidden();
 
     await expect(page.locator('.medeben-total__cifra')).toHaveText('$550.000');
     await expect(page.locator('.medeben-total__quienes')).toContainText('2 personas te deben');
@@ -469,9 +494,7 @@ test.describe('MCD.1f - la vista de Me deben (ADR 210 D8 y D9)', () => {
     await expect(marta.locator('.medeben-fila__etiqueta')).toHaveText('Solo seguimiento');
     await expect(page.locator('.medeben-fila--pagado .medeben-fila__linea')).toHaveText('$150.000 · te pagó todo');
 
-    await page.locator('.medeben-mas').click();
-    await expect(page.locator('#modal-personal[data-open]')).toHaveCount(1);
-    await page.keyboard.press('Escape');
+    await expect(page.locator('#sec-personales [data-action="nuevo-personal"]:visible')).toHaveCount(0);
     await page.locator('.medeben-puente').click();
     await expect(page).toHaveURL(/#deudas$/);
   });
@@ -482,7 +505,7 @@ test.describe('MCD.1f - la vista de Me deben (ADR 210 D8 y D9)', () => {
     const sec = page.locator('#sec-personales');
     await expect(sec.locator('.medeben-vacio__t')).toHaveText('Nadie te debe dinero', { timeout: 10_000 });
     await expect(sec.locator('.section__header [data-action="nuevo-personal"]')).toBeHidden();
-    await expect(sec.locator('[data-action="nuevo-personal"]:visible')).toHaveCount(1);
+    await expect(sec.locator('[data-action="registrar-segun-seccion"]:visible')).toHaveCount(1);
     await expect(sec.locator('.medeben-vacio .medeben-puente')).toBeVisible();
   });
 });
@@ -500,7 +523,7 @@ test.describe('MCD.1f - Me deben a 320 px con la letra al 130 % (ADR 210 D13)', 
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
     const cortados = await page.evaluate(() => [...document.querySelectorAll(
       '.medeben-total__cifra, .medeben-total__chip, .medeben-total__quienes, .medeben-fila__nombre, .medeben-fila__linea, '
-      + '.medeben-fila__etiqueta, .medeben-fila__pago-t, .medeben-grupo__titulo, .medeben-grupo__suma, .medeben-mas, .medeben-puente__t',
+      + '.medeben-fila__etiqueta, .medeben-fila__pago-t, .medeben-grupo__titulo, .medeben-grupo__suma, .medeben-puente__t',
     )].filter(e => e.getBoundingClientRect().width > 0)
       .filter(e => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().right > 320)
       .map(e => e.textContent.trim()));
@@ -567,7 +590,7 @@ test.describe('MCD.1h - registrar un préstamo en el vale (ADR 210 D11)', () => 
   test('a quién (con sus fichas), cuánto, de dónde salió y el vale completo con su talón', async ({ page }) => {
     await sembrar(page, ESTADO_MD());
     await page.goto('/#personales');
-    await page.locator('#sec-personales > .section__header [data-action="nuevo-personal"]').click({ timeout: 10_000 });
+    await hacer(page, 'nuevo-personal');
     const form = page.locator('#modal-personal[data-open] #form-personal');
     await expect(form.locator('[data-papel-hoja] .factura__tipo')).toHaveText('Préstamo');
     await expect(form.locator('.pers-ficha')).toHaveText(['AGAndrés Gómez', 'TMTía Marta', 'LLaura']);
@@ -584,7 +607,7 @@ test.describe('MCD.1h - registrar un préstamo en el vale (ADR 210 D11)', () => 
     await expect(form.locator('[data-pregunta-on] .pers-cuenta__no')).toContainText('No salió de una cuenta');
     await form.locator('[data-pregunta-on] .cuenta-sel__row', { hasText: 'Bancolombia' }).first().click();
     await expect(form.locator('#pers-papel-cuenta .papel__sub')).toHaveText('Te quedan $1.900.000');
-    await expect(form.locator('.papel__mas')).toHaveText(['Cuándo te lo devuelve', 'Para qué fue', 'Le cobras interés']);
+    await expect(form.locator('.papel__mas')).toHaveText([/^Cuándo te lo devuelve/, /^Para qué fue/, /^Le cobras interés/]);
     const guardar = form.locator('button[type="submit"]:visible');
     await expect(guardar).toHaveText('Guardar préstamo');
     await guardar.click();
@@ -602,7 +625,7 @@ test.describe('MCD.1h - registrar un préstamo en el vale (ADR 210 D11)', () => 
   test('"No salió de una cuenta": solo seguimiento, no mueve saldos', async ({ page }) => {
     await sembrar(page, ESTADO_MD());
     await page.goto('/#personales');
-    await page.locator('#sec-personales > .section__header [data-action="nuevo-personal"]').click({ timeout: 10_000 });
+    await hacer(page, 'nuevo-personal');
     const form = page.locator('#modal-personal[data-open] #form-personal');
     await form.locator('[name="persona"]').fill('Sebas');
     await form.locator('[data-preguntas-seguir]:visible').click();

@@ -1,6 +1,6 @@
 # Ficha de contexto: la orientación del teléfono
 
-> Revisado: 2026-12-05 (ORI.2a).
+> Revisado: 2026-12-21 (ADR 260).
 
 > Cómo cada lugar del teléfono se explica solo y dice a dónde ir cuando lo que se busca vive en otro (iniciativa ORI.1, [ADR 215](../DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md), lienzo "Finko · Orientación, vacíos y Tino (móvil)"). Transversal: cada vacío sigue en la ficha de su sección; acá van las piezas comunes y dónde viven. Reglas de uso en [`README.md`](README.md).
 >
@@ -12,7 +12,7 @@
 
 - **Objetivo**          : que la explicación de cada lugar quede a un toque, con datos o sin ellos (ADR 215 D2).
 - **Estado actual**     : estable. ORI.1 aplicada entera (1a a 1g, 2026-12-04); de los dibujos nuevos de Tino llegaron seis (ORI.2a) y cinco esperan en ORI.2b.
-- **Verificado contra** : ORI.1a (2026-12-04, ADR 215), capturas a 393 px en los dos temas.
+- **Verificado contra** : ADR 260 (2026-12-21), E2E a 320 x 480 que desplaza la hoja hasta el pie. Antes: ORI.1a, capturas a 393 px en los dos temas.
 
 **Dónde vive**
 
@@ -30,11 +30,11 @@
 
 **Recursos**: símbolo `i-ayuda` (`assets/svg/iconos/simbolos/ayuda.svg`, al sprite con `scripts/sync-sprite.py`). Tino `explica` de 48 px en la cabecera de la hoja.
 
-**Dependencias y relaciones**: el texto de diez lugares sale de `PROPOSITOS_SECCION` (`ui/proposito.js`); las pruebas comparan uno con otro para que no se separen. La hoja usa `abrirModal`/`cerrarModal` y la cáscara de `ui/hoja-perfil.js`. Sin `data-lugar`, el (?) abre la hoja del hash actual; "Ver para qué sirve" la pide por `data-lugar`.
+**Dependencias y relaciones**: desde el ADR 260 el texto de la hoja es propio y corto (tope de 140 letras y dos "Bueno saber", lo mide `orientacion.test.js`); ya no copia `PROPOSITOS_SECCION`, que sigue siendo el banner de escritorio. La hoja usa `abrirModal`/`cerrarModal` y la cáscara de `ui/hoja-perfil.js`. Sin `data-lugar`, el (?) abre la hoja del hash actual; "Ver para qué sirve" la pide por `data-lugar`.
 
-**Riesgos**: el (?) solo existe bajo 1024px (`display: none` fuera del media query). El encabezado de las cinco secciones de Más pasa a columnas explícitas (título, (?), ojo, +): con columnas implícitas la línea de la sección no alcanzaba el ancho.
+**Riesgos**: el (?) solo existe bajo 1024px (`display: none` fuera del media query). La hoja tiene tope de alto: lo que se desplaza es `.para-que__body` (ADR 260 D1); quitarle `min-height: 0` u `overflow-y` vuelve a cortar el pie sin scroll. El encabezado de las cinco secciones de Más pasa a columnas explícitas (título, (?), ojo, +): con columnas implícitas la línea de la sección no alcanzaba el ancho.
 
-**Cambios realizados**: 2026-12-04 ORI.1a: el (?), la hoja y sus piezas (detalle en CHANGELOG).
+**Cambios realizados**: 2026-12-21 ADR 260: la hoja se desplaza y es corta; 2026-12-04 ORI.1a: el (?), la hoja y sus piezas (detalle en CHANGELOG).
 
 ---
 
@@ -82,7 +82,7 @@
 | Movimientos (con su puente a Mis cuentas) | `modules/dominio/movimientos/view.js` | `_vacioTelefono()` (`.mov-vacio--telefono`) |
 | Calendario, la semana de hoy | `modules/dominio/agenda/telefono.js` | `_htmlVacio()`, `_htmlSemanaVacia()` (`.cal-mes--semana`) |
 | Análisis | `modules/dominio/analisis/telefono.js` | `_htmlNuncaGastos()` (pose `grafica`), `_htmlSinGastos()` |
-| Para qué sirve cada destino de Más | `modules/ui/menu-mas.js`, `index.html` | `PROPOSITO_MAS`, `sincronizarEstadosMas()`; `.mas-sheet__group-nota` |
+| Para qué sirve cada parte: Más y el buscador ([ADR 273](../DECISIONS/273-ubicarse-mas-y-buscar.md)) | `modules/infra/partes.js`, `modules/ui/menu-mas.js`, `modules/ui/buscar.js` | `PARTES` (`para`), `lineasMas()`, `htmlFichas()` |
 | Deudas y Fijos con la letra grande (ORI.1g) | `styles/identidad.css` | contenedores `deudasv` (16.5em y 14.5em) y `fijos` (19em y 15em) |
 | Las poses de cada lugar y sus interinas | `modules/infra/ilustraciones.js` | `POSE_TINO_INTERINA` (`anota`, `separa`, `factura`, `ataja` y las de ORI.1b a 1e) |
 | Estilos | `styles/identidad.css` | `.vacio-corto*`, contenedor `vacio` |

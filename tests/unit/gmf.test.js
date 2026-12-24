@@ -45,7 +45,7 @@ describe('regimenGMF()', () => {
   });
 
   it('lo dice en una línea', () => {
-    expect(textoRegimenGMF(ahorros({ exenta4x1000: true }), f)).toBe('Cuenta marcada: no paga 4x1000 hasta $18.330.900 al mes');
+    expect(textoRegimenGMF(ahorros({ exenta4x1000: true }), f)).toBe('Cuenta exenta: no paga 4x1000 hasta $18.330.900 al mes');
     expect(textoRegimenGMF({ banco: 'Daviplata', tipo: 'Daviplata' }, f)).toBe('Bajo monto: no paga 4x1000 hasta $3.404.310 al mes');
     expect(textoRegimenGMF(ahorros({ exenta4x1000: false }), f)).toBe('Paga 4x1000 en cada retiro');
     expect(textoRegimenGMF({ banco: 'Efectivo' }, f)).toBe('');

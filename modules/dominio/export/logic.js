@@ -35,7 +35,7 @@ export function gastosACSV(gastos, cuentas = []) {
   const filas = ordenados.map(g => ({
     fecha:       String(g.fecha ?? ''),
     monto:       String(g.monto ?? 0),
-    descripcion: String(g.descripcion ?? ''),
+    descripcion: String(g.descripcion || g.compra?.negocio || ''),
     categoria:   String(g.categoria ?? ''),
     cuenta:      cuentasMap.get(g.cuentaId) ?? '',
     nota:        String(g.nota ?? ''),

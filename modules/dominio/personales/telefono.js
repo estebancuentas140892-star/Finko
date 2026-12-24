@@ -16,6 +16,7 @@
 import { S } from '../../core/state.js';
 import { f, fechaLegible, esc as _esc, tiempoRelativo } from '../../infra/utils.js';
 import { icon } from '../../infra/icons.js';
+import { paraQueSirve } from '../../core/constants.js';
 import { SALDO_MASCARA, SALDO_MASCARA_CUENTA } from '../../infra/render.js';
 import {
   calcularPendiente, estadoPrestamo, porcentajePagado, calcularResumen, agruparPersonalesPorUrgencia,
@@ -191,7 +192,6 @@ export function htmlPersonalesTelefono({ lista, hoy, oculto, porPersona = '' }) 
     ${grupo('Sin fecha pactada', sinFecha)}
     ${grupo('Con fecha por delante', adelante)}
     ${grupo('Ya te pagaron', liquidados, false)}
-    <button type="button" class="medeben-mas" data-action="nuevo-personal">${icon('plus')}Registrar un préstamo</button>
     ${porPersona}
     ${htmlPuenteDeudas()}`;
 }
@@ -277,7 +277,7 @@ export function htmlDetallePrestamo(prestamo, hoy = new Date()) {
           ${corte('puntos')}
           <p class="papel__agrega">Agrega si quieres</p>
           <div class="papel__agregar">${agrega.map(([paso, r]) => _renglonVale(id, paso,
-            `<span class="papel__mas-ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="papel__mas-t">${_esc(r)}</span>`,
+            `<span class="papel__mas-ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="papel__mas-t">${_esc(r)}${paraQueSirve(r, paso) ? `<small class="papel__mas-s">${_esc(paraQueSirve(r, paso))}</small>` : ''}</span>`,
             { clase: 'papel__mas', etiqueta: `Agregar: ${r}` })).join('')}
           </div>`;
 

@@ -1,6 +1,6 @@
 # Seguridad
 
-> Revisado: 2026-12-16.
+> Revisado: 2026-12-24.
 
 **Para qué sirve este archivo**
 
@@ -36,6 +36,7 @@ Desde el [ADR 096](DECISIONS/096-finko-en-la-nube-con-supabase.md) Finko tiene d
 **Riesgos que se vigilan**
 
 - **Siempre:** una dependencia de desarrollo comprometida (Vitest, Playwright, ESLint). Corren en la máquina de quien desarrolla, con sus permisos.
+- **Al publicar:** esbuild escribe lo que se publica ([ADR 294](DECISIONS/294-los-archivos-se-juntan-al-publicar.md)). Va con versión fija, y subirla se revisa como un cambio de la app.
 - **Con cuenta:**
   - Reglas de acceso (RLS) mal escritas: la fuga más común en Supabase.
   - Robo de la sesión por XSS.
@@ -84,6 +85,10 @@ Desde el [ADR 096](DECISIONS/096-finko-en-la-nube-con-supabase.md) Finko tiene d
    Si los tiene, evaluar si es legítimo o agregarlo a `only-built-dependencies`.
 4. **`pnpm audit`** después de instalar.
 
+### Librerías copiadas en `vendor/`
+
+El lector (ADR 228) trae Tesseract.js, PDF.js y jsQR copiados de npm, sin instalar: no corren scripts. `tests/unit/vendor.test.js` verifica cada archivo contra `vendor/SHA256SUMS`. Cómo actualizar: `vendor/README.md`.
+
 ### Antes de cada release
 
 ```bash
@@ -107,9 +112,9 @@ Viven en `vercel.json` (la app se publica en Vercel). Las de hoy:
 - `X-Frame-Options: DENY` - bloquea iframes externos
 - `X-Content-Type-Options: nosniff` - desactiva MIME sniffing
 - `Referrer-Policy: strict-origin-when-cross-origin` - limita info en referer
-- `Permissions-Policy: notifications=(self), camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=()` - bloquea APIs no usadas
+- `Permissions-Policy: notifications=(self), camera=(), microphone=(self), geolocation=(), payment=(), usb=(), serial=()` - bloquea APIs no usadas. El micrófono queda solo para Finko: "Hablar" lo necesita ([ADR 242](DECISIONS/242-cuentale-a-finko.md)); con `microphone=()` el navegador respondía `not-allowed` y la hoja mandaba al teclado (2026-12-20)
 - `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload` - HSTS explícito
-- `Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-ancestors 'none'` - XSS hardening. `style-src` admite `'unsafe-inline'` por los `style=""` que generan los módulos; `script-src` no. Con cuenta, `connect-src` suma el dominio del proyecto de Supabase (sección 8)
+- `Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-ancestors 'none'` - XSS hardening. `style-src` admite `'unsafe-inline'` por los `style=""` que generan los módulos; `script-src` no: solo suma `'wasm-unsafe-eval'` (WebAssembly del lector, ADR 228 D7; `eval()` sigue bloqueado). Con cuenta, `connect-src` suma el dominio del proyecto de Supabase (sección 8)
 
 _(todos los hallazgos críticos del audit 2026-05-18 resueltos - H1, H2, H3 ✅)_
 
@@ -142,7 +147,7 @@ Rige desde NUBE.1. Cada regla con test o verificación propia; una que falte blo
 
 1. **RLS en toda tabla, sin excepción.** Política por dueño y por familia, con un test por regla contra el proyecto de prueba: el dueño lee y escribe; otro usuario no; el niño no lee al padre; ninguna familia lee a otra.
 2. **Claves.** La pública (anon o publishable) va en el cliente: la barrera es RLS. La secreta (service_role) vive solo como secreto de las funciones del servidor: nunca en el repo, el chat, un issue ni un log. Si se filtra, se rota de inmediato.
-3. **Sesión.** El riesgo es el XSS: `script-src 'self'` sin excepciones, todo dato del usuario pasa por `esc()` antes de ir al HTML, y Ajustes permite cerrar la sesión en todos los dispositivos.
+3. **Sesión.** El riesgo es el XSS: `script-src 'self'` sin `'unsafe-eval'` (solo `'wasm-unsafe-eval'`), todo dato del usuario pasa por `esc()` antes de ir al HTML, y Ajustes permite cerrar la sesión en todos los dispositivos.
 4. **Inicio de sesión** por correo (enlace o código), por Supabase Auth: Finko no guarda contraseñas. Registro abierto apagado: solo correos invitados. Límites de intentos del proveedor activos.
 5. **Código de vinculación del niño**: lo genera el servidor, a pedido de la cuenta del padre y solo para un niño que ya está en su nube; 8 letras de 31 posibles (unos 850 mil millones), un solo uso y vence en 10 minutos. El token que entrega se guarda solo como huella SHA-256 y únicamente abre las funciones del niño, que rechazan lo que no es suyo.
 6. **Dispositivo perdido**: el PIN local ([ADR 063](DECISIONS/063-candado-de-acceso-local.md)) sigue cerrando la app; desde otro dispositivo se cierran todas las sesiones.

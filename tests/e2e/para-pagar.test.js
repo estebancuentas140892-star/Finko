@@ -9,6 +9,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
+import { abrirFichaDelFijo } from './helpers/registrar.js';
 
 const CREADA = '2025-01-01T00:00:00.000Z';
 const CUENTAS = [
@@ -30,7 +31,7 @@ test.describe('PAG.1 - "Para pagar" a 390 px', () => {
     await sembrar(page, estadoBase({ cuentas: CUENTAS, compromisos: [ARRIENDO] }));
     await page.goto('/#compromisos');
     await page.waitForSelector('#sec-compromisos.active', { timeout: 10_000 });
-    await page.locator('#lista-compromisos [data-id="f1"] .list-item__detalle').first().click();
+    await abrirFichaDelFijo(page, 'f1');
 
     const hoja = page.locator('#modal-detalle-fila');
     // GAS.13c (ADR 188 D3): el arriendo nombra su dato.

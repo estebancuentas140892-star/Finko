@@ -1,6 +1,6 @@
 # Fichas de contexto: cómo funciona cada sección por dentro
 
-> Revisado: 2026-12-16.
+> Revisado: 2026-12-24.
 
 **Para qué sirve esta carpeta**
 
@@ -105,23 +105,35 @@ Una ficha por sección de la app (mismo agrupamiento que [`BOARD.md`](../BOARD.m
 | Gastos | [`gastos.md`](gastos.md) | activa (la pantalla, sus cuatro pestañas y sus resúmenes) |
 | Papel y teclado en Gastos | [`papel.md`](papel.md) | activa (GAS.20, ADR 209: un papel para cada operación; nace el 2026-12-01) |
 | Gastos, el registro | [`gastos-registro.md`](gastos-registro.md) | activa (formulario de gasto, confirmación tras guardar y "Repetir"; partida de `gastos.md` el 2026-11-19) |
+| Gastos fijos, sus etapas | [`gastos-fijos.md`](gastos-fijos.md) | activa (pausar, reactivar y el último pago de un fijo; aparte de `gastos.md` desde el 2026-12-18) |
 | Calendario | [`calendario.md`](calendario.md) | activa (calendario mensual, CAL.2 leyenda dinámica) |
 | Deudas | [`deudas.md`](deudas.md) | activa (registro de deudas, D.14 acreditar cuenta de origen) |
+| Deudas en el teléfono | [`deudas-telefono.md`](deudas-telefono.md) | activa (ADR 283: qué pagar, por cuál empezar, cuánto baja) |
+| Por resolver (avisos en Inicio, teléfono) | [`por-resolver.md`](por-resolver.md) | activa (ADR 284: una lista, lo urgente primero) |
+| Finko te aconseja (Inicio, teléfono) | [`consejos.md`](consejos.md) | activa (ADR 286: un consejo a la vez) |
+| Aspecto del teléfono (portadas) | [`aspecto-telefono.md`](aspecto-telefono.md) | activa (ADR 285: portada de color, hoja y botones redondos) |
 | Mis cuentas | [`mis-cuentas.md`](mis-cuentas.md) | activa (cuentas, MC.14 datos de transferencia) |
 | Apartados | [`apartados.md`](apartados.md) | activa (aportar a un apartado, AP.5a monto prellenado) |
 | Metas | [`metas.md`](metas.md) | activa (metas de ahorro, EDIT.1a editar sin destruir el progreso) |
 | Ahorro | [`ahorro.md`](ahorro.md) | activa (fondo de emergencia, AH.5a monto prellenado en Registrar aporte) |
 | Inversión | [`inversion.md`](inversion.md) | activa (la sección por momentos, DIS.17 arquitectura O) |
+| Límites en el teléfono | [`limites-telefono.md`](limites-telefono.md) | activa (ADR 290: cuánto queda, cada límite, lo que no tiene) |
 | Límites de gasto | [`limites.md`](limites.md) | activa (tres grupos por rol, DIS.7 auditoría de diseño) |
 | Me deben | [`me-deben.md`](me-deben.md) | activa (préstamos conectados a cuentas y patrimonio, PE.7) |
 | Movimientos | [`movimientos.md`](movimientos.md) | activa (ledger unificado y accionable; buscador que entiende criterios y hoja de filtros, MOV.4) |
 | Análisis | [`analisis.md`](analisis.md) | activa (panel de análisis, PERF.2) |
-| Configuración | [`configuracion.md`](configuracion.md) | activa (panel de Ajustes, CFG.1a situación laboral) |
+| Configuración | [`configuracion.md`](configuracion.md) | activa (panel de Ajustes) |
 | Transversal no visual (persistencia y cuota, pipeline de render, CTA de cuenta, motor de avisos, infra compartida, aviso de versión, guía, legal) | [`transversal.md`](transversal.md) | activa |
 | Sistema visual (identidad de color por sección, tejas de marca y biblioteca gráfica, navegación) | [`sistema-visual.md`](sistema-visual.md) | activa (partida de `transversal.md` el 2026-07-24) |
 | Identidad visual v3 (paleta del isotipo, tipografía, tarjetas de identidad, banda de marca, barra de abajo) y Tino en el adulto | [`identidad.md`](identidad.md) | activa (ADR 127, 2026-11-05) |
 | En todos los teléfonos (cómo se adaptan Inicio, Gastos y Movimientos al ancho, al alto y a la letra del sistema) | [`telefonos.md`](telefonos.md) | activa (ADR 199, 2026-11-25) |
 | La orientación del teléfono (el (?) y la hoja "¿Para qué sirve?", los puentes, la primera visita, los vacíos cortos) | [`orientacion.md`](orientacion.md) | activa (ORI.1, ADR 215, 2026-12-04) |
+| Volver después de varios días ("Qué bueno verte" y la hoja "Ponte al día") | [`regreso.md`](regreso.md) | estable (REG.1, ADR 268, 2026-12-22) |
+| "Llenar a mano" (el + en el teléfono) | [`mano.md`](mano.md) | activa (MANO.1, ADR 288, 2026-12-23) |
+| "¿Qué anotamos?" (Registrar en el teléfono) | [`anotar.md`](anotar.md) | activa (REG.2, ADR 275, 2026-12-22) |
+| Día a día en el teléfono (las piezas, la semana y el recibo que se corrige) | [`dia-a-dia.md`](dia-a-dia.md) | activa (DIA.1, ADR 276, 2026-12-22) |
+| Fijos en el teléfono (cuánto falta, pagar contándolo, corregir dato por dato) | [`fijos-telefono.md`](fijos-telefono.md) | activa (FIJ.1, ADR 277, 2026-12-22) |
+| Resumen semanal ("Tu semana con Tino") | [`semana.md`](semana.md) | estable (SEM.1, ADR 269, 2026-12-22) |
 | Captura (lenguaje de formularios v2, selector compacto de ícono) | [`captura.md`](captura.md) | activa (partida de `transversal.md` el 2026-07-24) |
 | Un teclado para cada dato (la bandeja única del teclado de Finko, los juegos de teclas, el teclado del teléfono por propósito) | [`entrada.md`](entrada.md) | activa (ENT, ADR 218, 2026-12-06) |
 | Categorías (taxonomía global CAT.1, categorías personalizadas del usuario) | [`categorias.md`](categorias.md) | activa (partida de `transversal.md` el 2026-08-14) |
@@ -129,6 +141,9 @@ Una ficha por sección de la app (mismo agrupamiento que [`BOARD.md`](../BOARD.m
 | Aprende (ruta de unidades y lección a pantalla completa, iniciativa APR) | [`aprende.md`](aprende.md) | activa (APR.1a, 2026-10-24) |
 | Perfil niño y Familia (perfiles en el dispositivo, "¿Quién usa Finko?", tutor) | [`nino.md`](nino.md) | activa (APR.3a, 2026-10-25) |
 | Nube (cuenta opcional y respaldo en Supabase, iniciativa NUBE) | [`nube.md`](nube.md) | activa (NUBE.1, 2026-10-27) |
+| Lector de documentos (escanear recibos y facturas, iniciativa LEC; los mensajes del banco, MEJ.4) | [`documentos.md`](documentos.md) | activa (LEC.6a y MEJ.4, ADR 228, 231, 232 y 234, 2026-12-18) |
+| Niveles de experiencia (Principiante, Intermedio y Avanzado sobre los mismos datos, iniciativa NIV) | [`niveles.md`](niveles.md) | activa (NIV.1, ADR 230, 2026-12-17) |
+| Tu informe (el informe de un periodo en PDF y en Excel, Etapa 5 de la nueva etapa de mejoras) | [`informes.md`](informes.md) | activa (MEJ.5, ADR 233, 2026-12-18) |
 | Escritorio (shell de escritorio: sidebar, barra superior, atajos, iniciativa INT.1) | [`escritorio.md`](escritorio.md) | activa (partida de `transversal.md` el 2026-08-14) |
 
 Al crear una ficha: actualizar su fila a "activa" y ordenar los bloques dentro del archivo por importancia de la funcionalidad.

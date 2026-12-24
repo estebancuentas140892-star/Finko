@@ -120,7 +120,7 @@ export function metasEnTelefono() {
  * identidad, el aviso del fondo y los grupos en frase. "Con plazo" abre con
  * la meta más cercana en grande (`htmlSiguienteMeta`) y sigue con las demás
  * en filas; "Sin plazo" ofrece ponerles fecha; "Cumplidas" dice cuándo se
- * lograron. Al final, "Nueva meta". La pista "Toca + para aportar" sale: el
+ * lograron. Una nueva se agrega con el + (ADR 288). La pista "Toca + para aportar" sale: el
  * botón de la siguiente meta ya lo dice.
  */
 function _listaTelefono({ conPlazo, sinPlazo, cumplidas, hayActivas, frecuenciaIngresos, oculto }) {
@@ -142,8 +142,7 @@ function _listaTelefono({ conPlazo, sinPlazo, cumplidas, hayActivas, frecuenciaI
   return `
     ${hayActivas ? _renderFranjaMetas(oculto, true) : ''}
     ${hayActivas ? _lineaFondo() : ''}
-    ${grupos}
-    <div class="bolsa-lista metas-nueva"><button type="button" class="metas-nueva__btn" data-action="nueva-meta">${icon('plus')}Nueva meta</button></div>`;
+    ${grupos}`;
 }
 
 /**
@@ -431,9 +430,9 @@ function _vacioTelefono() {
     pose: 'catalejo',
     titulo: 'Ponle fecha a lo que quieres lograr',
     linea: 'Un viaje, un computador: Finko te dice cuánto apartar y cuándo llegas.',
-    primaria: { texto: 'Crear mi primera meta', accion: 'nueva-meta' },
+    primaria: { texto: 'Crear mi primera meta', accion: 'registrar-segun-seccion' },
     puentes: [htmlPuente({
-      lugar: 'apartados', pregunta: '¿Un gasto que ya sabes que viene, como el SOAT?', destino: 'Va en Ahorro › Reservas',
+      lugar: 'apartados', pregunta: '¿Algo que compras de vez en cuando, como el aseo personal?', destino: 'Va en Ahorro › Reservas',
     })],
   });
 }
@@ -443,9 +442,9 @@ function _renderEmptyState() {
     <div class="empty-state pattern-dots">
       <div class="empty-state__icon">${emptyArt('metas')}</div>
       <p class="empty-state__title">Sin metas de ahorro</p>
-      <p class="empty-state__desc">Crea tu primera meta: un viaje, una laptop, la boda o lo que quieras. Para gastos que ya sabes que vienen (SOAT, impuestos, arriendo), usa Reservas.</p>
+      <p class="empty-state__desc">Crea tu primera meta: un viaje, una laptop, la boda o lo que quieras. Para lo que compras de vez en cuando y suma mucho (aseo personal, SOAT, impuestos), usa Reservas.</p>
       <button class="btn btn-primary" data-action="nueva-meta">+ Crear meta</button>
-      <p class="empty-state__tip">Para gastos que ya sabes que vienen (SOAT, impuestos, arriendo), usa <a class="link" href="#apartados">Reservas</a>.</p>
+      <p class="empty-state__tip">Para lo que compras de vez en cuando y suma mucho (aseo personal, SOAT, impuestos), usa <a class="link" href="#apartados">Reservas</a>.</p>
     </div>`;
 }
 

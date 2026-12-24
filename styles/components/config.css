@@ -18,10 +18,8 @@
    Ajustes era una pila plana de diez tarjetas idénticas: 4.577px de
    scroll sin un solo punto de referencia, con el interruptor de tema a
    1.580px del tope. Ahora son cinco grupos (La app · Tu cuenta · Tus
-   datos · Impuestos · Información) y el rótulo copia la receta de
-   `.mas-sheet__group-label` (modals.css), el patrón que NAV2.1a ya usa
-   para agrupar la hoja "Más": mismo tamaño, mismo color, mismas
-   mayúsculas. El orden lo decide `renderPanelConfig()`. */
+   datos · Impuestos · Información) y el orden lo
+   decide `renderPanelConfig()`. */
 .config-grupo {
   display: flex;
   flex-direction: column;
@@ -115,6 +113,21 @@
   margin: 0;
 }
 
+/* ADR 250: un bloque unido a otro (`_unir()` en config/view.js) deja de ser
+   tarjeta: va dentro de la del primero, separado por un filete, con su
+   subtítulo un punto más chico. */
+.config-section.config-section--parte {
+  background: none;
+  border: 0;
+  border-block-start: 1px solid var(--fk-border-subtle);
+  border-radius: 0;
+  box-shadow: none;
+  padding: var(--fk-space-4) 0 0;
+}
+.config-section__title--parte {
+  font-size: var(--fk-text-base);
+}
+
 .config-section__desc {
   font-size: var(--fk-text-sm);
   color: var(--fk-text-secondary);
@@ -160,6 +173,37 @@
   color: var(--fk-text-primary);
   margin: 0;
   font-weight: var(--fk-font-semibold);
+}
+
+/* IND.1 (ADR 224): "Valores al día", cada cifra con su fecha y fuente debajo. */
+.config-info--valores {
+  margin-bottom: var(--fk-space-4);
+}
+
+.config-info__nota {
+  display: block;
+  font-size: var(--fk-text-xs);
+  color: var(--fk-text-muted);
+  font-weight: var(--fk-font-regular);
+}
+
+/* Etapa 1 (ADR 226 D4): "Comparte Finko". Tino y la frase lado a lado; los
+   destinos en dos columnas para que quepan desde 320px. */
+.compartir-finko__tino {
+  display: flex;
+  align-items: center;
+  gap: var(--fk-space-3);
+}
+
+.compartir-finko__tino .tino-sol {
+  flex: none;
+}
+
+.compartir-finko__txt {
+  margin: 0;
+  font-size: var(--fk-text-sm);
+  line-height: var(--fk-leading-relaxed);
+  color: var(--fk-text-secondary);
 }
 
 /* Form de perfil */
@@ -291,14 +335,6 @@
   min-width: 160px;
 }
 
-/* D4: los atajos solo existen con mouse o trackpad (ui/actions.js), y su
-   interruptor se ve con la misma condición, en todos los anchos. */
-@media not all and (any-pointer: fine) {
-  .config-section--atajos {
-    display: none;
-  }
-}
-
 /* Fila del botón de guardar + la confirmación visible (B12/R14). El chip
    verde es el mismo `.chip-success` de atoms.css; nace apagado y
    `config/index.js` lo enciende unos segundos tras persistir. `.chip`
@@ -370,6 +406,85 @@
   font-weight: var(--fk-font-medium);
   color: var(--fk-text-primary);
 }
+
+/* Tus categorías (MEJ.3b y 3c, ADR 229 D3 a D5): una fila por categoría
+   propia, que abre su ficha; la archivada, más tenue. */
+.cats-propias {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fk-space-2);
+  margin: 0 0 var(--fk-space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.cats-propias__fila {
+  display: flex;
+  align-items: center;
+  gap: var(--fk-space-3);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--fk-space-3);
+  border: 1px solid var(--fk-border-subtle);
+  border-radius: var(--fk-radius-lg);
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.cats-propias__fila .cat-teja { flex: none; }
+.cats-propias__fila--archivada .cat-teja { opacity: 0.55; }
+
+.cats-propias__textos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cats-propias__nombre {
+  overflow-wrap: anywhere;
+  font-weight: var(--fk-font-semibold);
+  color: var(--fk-text-primary);
+}
+
+.cats-propias__sub,
+.cats-propias__vacio {
+  font-size: var(--fk-text-sm);
+  color: var(--fk-text-secondary);
+}
+
+.cats-propias__vacio { margin: 0 0 var(--fk-space-3); }
+.cats-propias__flecha { flex: none; color: var(--fk-text-muted); }
+.cats-propias__nueva { margin-bottom: var(--fk-space-2); }
+
+/* La ficha y la hoja nueva, dentro de #modal-detalle-fila. */
+.cats-ficha {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fk-space-3);
+}
+
+.cats-ficha__sub {
+  margin: 0;
+  font-size: var(--fk-text-sm);
+  color: var(--fk-text-secondary);
+}
+
+.cats-ficha__seccion { min-width: 0; margin: 0; padding: 0; border: 0; }
+.cats-ficha .cats-ficha__segmento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.cats-ficha__acciones,
+.cats-ficha__pie {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fk-space-2);
+}
+
+.cats-ficha__acciones .btn,
+.cats-ficha__pie .btn { width: 100%; }
+.cats-ficha__borrar { color: var(--fk-danger-text); }
 
 /* Interruptores por sección de aviso (CFG.3c): mismo `.config-toggle` de
    arriba, uno por fila; solo agrega el layout que un <fieldset> no trae. */
@@ -613,6 +728,12 @@
 }
 
 .install-banner[hidden] {
+  display: none;
+}
+
+/* Con una hoja abierta el aviso se esconde: en Safari del iPhone quedaba
+   encima de sus botones ("Con una entidad", "Seguir") y no se podían tocar. */
+body:has(.modal-overlay[data-open]) .install-banner {
   display: none;
 }
 
@@ -2056,3 +2177,169 @@
 .nube-codigo-input { letter-spacing: 0.12em; text-transform: uppercase; }
 .nube-vinculos { margin: 0 0 var(--fk-space-3); padding-left: var(--fk-space-5); color: var(--fk-text-secondary); }
 
+
+/* ── NIV.1 (ADR 230 D4): "Cómo ves Finko" ───────────────────────
+   Los tres niveles como tarjetas que se eligen. El radio se ve (la
+   selección no la dice solo el color, R49) y la tarjeta elegida toma el
+   acento, el mismo que marca progreso en toda la app. */
+.config-nivel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fk-space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.config-nivel__ayuda {
+  margin-bottom: var(--fk-space-2);
+  padding: 0;
+}
+.config-nivel__opcion {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--fk-space-3);
+  min-height: var(--fk-space-12);
+  padding: var(--fk-space-3) var(--fk-space-4);
+  border: 1px solid var(--fk-border-subtle);
+  border-radius: var(--fk-radius-lg);
+  background: var(--fk-bg-surface);
+  cursor: pointer;
+}
+.config-nivel__opcion:hover { border-color: var(--fk-border-accent); }
+.config-nivel__opcion:has(.config-nivel__radio:checked) {
+  border-color: var(--fk-accent-border);
+  background: var(--fk-accent-subtle);
+}
+.config-nivel__radio {
+  width: var(--fk-icon-sm);
+  height: var(--fk-icon-sm);
+  margin: 0;
+  accent-color: var(--fk-accent);
+  cursor: pointer;
+}
+.config-nivel__teja {
+  display: grid;
+  place-items: center;
+  width: var(--fk-space-10);
+  height: var(--fk-space-10);
+  border-radius: var(--fk-radius-md);
+  background: var(--fk-bg-elevated);
+  color: var(--fk-text-accent);
+}
+.config-nivel__teja .icon { width: var(--fk-icon-sm); height: var(--fk-icon-sm); }
+.config-nivel__textos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fk-space-1);
+  min-width: 0;
+}
+.config-nivel__nombre {
+  font-weight: var(--fk-font-bold);
+  color: var(--fk-text-primary);
+}
+.config-nivel__frase {
+  font-size: var(--fk-text-sm);
+  color: var(--fk-text-secondary);
+}
+
+/* ════════════════════════════════════════════════════════════
+   RECORDATORIOS DEL CALENDARIO (MEJ.6c, ADR 292)
+   "Tus recordatorios" al pie del Calendario, el botón del día y el
+   paso de después de guardar. Teléfono y escritorio; el taco del
+   teléfono ajusta sus colores al papel en identidad.css.
+   ════════════════════════════════════════════════════════════ */
+/* Un rombo gris: no es dinero, es una nota con fecha. */
+.cal-dot--recordatorio {
+  border-radius: 1px;
+  transform: rotate(45deg);
+  background: var(--fk-text-secondary);
+  color: var(--fk-text-secondary);
+}
+.recordatorios {
+  margin-top: var(--fk-space-5);
+  padding: var(--fk-space-4);
+  border-radius: var(--fk-radius-xl);
+  background: var(--fk-bg-elevated);
+}
+.recordatorios__cab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fk-space-3);
+}
+.recordatorios__titulo {
+  margin: 0;
+  font-size: var(--fk-text-base);
+  font-weight: var(--fk-font-bold);
+  color: var(--fk-text-primary);
+}
+.recordatorios__cab .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fk-space-1);
+  min-height: 44px;
+}
+.recordatorios__lista { margin: var(--fk-space-2) 0 0; padding: 0; list-style: none; }
+.recordatorios__fila {
+  display: flex;
+  align-items: center;
+  gap: var(--fk-space-3);
+  width: 100%;
+  min-height: 56px;
+  padding: var(--fk-space-2) 0;
+  border: 0;
+  border-top: 1px solid var(--fk-border-subtle);
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: var(--fk-text-primary);
+  cursor: pointer;
+}
+.recordatorios__lista li:first-child .recordatorios__fila { border-top: 0; }
+.recordatorios__fila > .icon { flex: none; width: 16px; height: 16px; color: var(--fk-text-secondary); }
+.recordatorios__teja { flex: none; }
+.recordatorios__txt { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.recordatorios__n { font-weight: var(--fk-font-semibold); overflow-wrap: anywhere; }
+.recordatorios__l { font-size: var(--fk-text-sm); color: var(--fk-text-secondary); }
+.recordatorios__vacio {
+  margin: var(--fk-space-2) 0 0;
+  font-size: var(--fk-text-sm);
+  line-height: var(--fk-leading-relaxed);
+  color: var(--fk-text-secondary);
+}
+.recordatorio-nuevo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fk-space-2);
+  width: 100%;
+  min-height: 48px;
+  margin-top: var(--fk-space-3);
+  border: 1.5px dashed var(--fk-border-strong);
+  border-radius: var(--fk-radius-lg);
+  background: none;
+  font: inherit;
+  font-weight: var(--fk-font-bold);
+  color: var(--fk-text-accent);
+  cursor: pointer;
+}
+.recordatorio-nuevo .icon { width: 18px; height: 18px; }
+.cal-detail .recordatorio-nuevo { margin: var(--fk-space-3) var(--fk-space-4) var(--fk-space-4); width: auto; }
+.recordatorio-listo__t {
+  margin: 0;
+  font-size: var(--fk-text-lg);
+  font-weight: var(--fk-font-bold);
+  overflow-wrap: anywhere;
+  color: var(--fk-text-primary);
+}
+.recordatorio-listo__l { margin: var(--fk-space-2) 0 var(--fk-space-3); color: var(--fk-text-secondary); }
+.recordatorio-listo .modal__footer .btn-primary .icon { width: 18px; height: 18px; }
+/* Día y hora, repetición y aviso: cada par a la misma altura. Le gana a
+   `form:not(.config-form) .form-group:not(:first-child)` (forms.css), que
+   bajaba el segundo de cada par 20px en el computador. */
+.recordatorio .recordatorio__cuando > .form-group:not(:first-child) { margin-top: 0; }
+/* Dos por fila si caben; con la letra grande o a 320 px, uno debajo del otro. */
+.recordatorio .recordatorio__cuando { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); }
+.recordatorio .recordatorio__cuando .input { width: 100%; min-width: 0; }

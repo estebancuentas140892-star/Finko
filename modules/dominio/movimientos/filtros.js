@@ -13,7 +13,8 @@
  */
 
 import { SUBCATEGORIAS_GASTO } from '../../core/constants.js';
-import { marcaPorId, resolverMarca } from '../../infra/marcas.js';
+import { marcaDePago } from '../../infra/fila-pago.js';
+import { resolverMarca } from '../../infra/marcas.js';
 import { vencimientoDeCadaPago } from '../../infra/vencimientos.js';
 import { f as plata } from '../../infra/utils.js';
 import { claseMovimiento, descripcionMovimiento } from './logic.js';
@@ -337,14 +338,14 @@ export function prepararMovimientos(movimientos, { compromisos = [], gastos = []
       categoriaFiltro = m.categoria ?? null;
     } else if (grupo === 'fijos' && c) {
       categoriaFiltro = c.categoria ?? null;
-      const marca = marcaPorId(c.marcaId) ?? resolverMarca(c.descripcion);
+      const marca = marcaDePago(c);
       if (marca) { empresa = marca.nombre; marcaId = marca.id; }
     } else if (grupo === 'deudas' && c) {
       categoriaFiltro = c.categoria ?? null;
       const nombre = String(c.descripcion ?? '').trim() || null;
       if (c.tipo === 'deuda-personal') persona = nombre;
       else {
-        const marca = marcaPorId(c.marcaId) ?? resolverMarca(c.descripcion);
+        const marca = resolverMarca(c.descripcion);
         empresa = marca?.nombre ?? nombre;
         marcaId = marca?.id ?? null;
       }
@@ -810,12 +811,13 @@ export function conSugerencia(f, { clave, valor }, hoyISO) {
 /**
  * Los filtros de una llegada desde otra sección (`movimientos:ver`): la
  * reemplazan todos (S2, "Cuánto duran"). Lo que llega es un filtro más.
- * @param {{ categoria?: string|null, subcategoriaId?: string|null, compromisoId?: string|null, dominio?: string|null, cuentaId?: string|null, desde?: string, hasta?: string }} payload
+ * @param {{ categoria?: string|null, subcategoriaId?: string|null, compromisoId?: string|null, dominio?: string|null, cuentaId?: string|null, desde?: string, hasta?: string, texto?: string }} payload
  * @param {string} hoyISO
  * @returns {FiltrosMov}
  */
-export function filtrosDeLlegada({ categoria = null, subcategoriaId = null, compromisoId = null, dominio = null, cuentaId = null, desde = '', hasta = '' } = {}, hoyISO) {
+export function filtrosDeLlegada({ categoria = null, subcategoriaId = null, compromisoId = null, dominio = null, cuentaId = null, desde = '', hasta = '', texto = '' } = {}, hoyISO) {
   const f = filtrosVacios();
+  if (texto) f.texto = texto;
   if (subcategoriaId) f.subcategorias = [subcategoriaId];
   else if (categoria) f.categorias = [categoria];
   if (compromisoId) f.compromisoId = compromisoId;

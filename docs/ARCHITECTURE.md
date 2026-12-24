@@ -1,12 +1,12 @@
 # Arquitectura
 
-> Revisado: 2026-12-16.
+> Revisado: 2026-12-24.
 
 **Para qué sirve este archivo**
 
 - **Secciones 1 a 12:** cómo está construida la app.
-- **Sección 13:** dónde está cada cosa. Si vienes a arreglar algo y no sabes por dónde empezar, ve directo a la 13.
-- Se actualiza cuando cambia una capa, entra un dominio o aparece un patrón nuevo. Historia: `git log -- docs/ARCHITECTURE.md`.
+- **Sección 13:** dónde está cada cosa. Si vienes a arreglar algo, empieza por ahí.
+- Se actualiza al cambiar una capa o al entrar un dominio o un patrón nuevo. Historia: `git log`.
 
 ## Índice
 
@@ -38,11 +38,11 @@ Navegador
   ├─ index.html          → Shell (estructura, modales, navegación, sprite SVG)
   ├─ service-worker.js   → Cache-first (offline garantizado)
   ├─ styles/main.css     → Design system vía @layer
-  └─ modules/            → ES6 modules (sin bundler)
+  └─ modules/            → ES6 modules (juntos al publicar)
        ├─ core/          → Estado + persistencia + constantes
        ├─ infra/         → Utilidades transversales
        ├─ ui/            → Navegación + eventos + shell
-       └─ dominio/       → Lógica financiera por área (19 dominios)
+       └─ dominio/       → Lógica financiera por área (21 carpetas)
 ```
 
 ---
@@ -78,8 +78,11 @@ Utilidades transversales sin dependencias de dominio.
 | `bolsas.js` | El plan de aportes de una bolsa con fecha: `diasHastaFecha`, `planDeReferencia`, `estadoDeBolsa`. Lo lee Apartados (ARQ.1) |
 | `portafolio.js` | Lo invertido, su proyección al vencimiento y la geometría del gráfico de dos columnas: de `esProyectable` a `columnasPortafolio`. Lo lee Inversión |
 | `taxonomia.js` | La estructura de dos niveles, una sola vez ([ADR 064](DECISIONS/064-estructura-de-dos-niveles.md)): `hijosDeCategoria`, `hijoPorId`, `categoriasConHijos`. Recibe el catálogo por parámetro |
-| `csv.js` | Parser/serializador CSV para importar/exportar gastos |
+| `partes.js`, `buscar.js`, `ejemplos.js` | Las partes de Finko, sus palabras y buscar en ellas (ADR 273) |
+| `csv.js` | CSV para importar/exportar gastos |
 | `notificaciones.js` | Web Notifications API para recordatorios |
+| `fuentes.js` | La única puerta a datos externos ([ADR 223](DECISIONS/223-integraciones-por-una-sola-puerta.md)): `pedirFuente()` con interruptor, tope, pausa y tiempo límite. Ninguna pantalla llama a `fetch` de un tercero |
+| `indicadores.js` | Los valores que cambian con el tiempo, al día ([ADR 224](DECISIONS/224-valores-al-dia.md)): `actualizarIndicadores()` al abrir (hoy, la TRM por `cotizaciones.js`) y `dolarHoy()` para leer. |
 | `form-errors.js` | Mensajes de error en formularios |
 | `bancos.js` | Catálogo de bancos colombianos + resolución de ícono por banco |
 | `animate.js` | Animación (count-up, llenado) con `prefers-reduced-motion` |
@@ -92,6 +95,8 @@ Utilidades transversales sin dependencias de dominio.
 | `sugerencias-categoria.js` | Motor único de sugerencia por categoría ([ADR 044](DECISIONS/044-motor-unico-de-sugerencia-por-categoria.md)) |
 | `memo.js` | Memoización de derivaciones puras, invalidada por `state:change` |
 | `marcas.js` | Resolución de identidad de marca desde texto libre ([ADR 025](DECISIONS/025-logotipos-de-marca-y-tejas.md) D4) |
+| `lector-pesos.js` | Montos, fechas, horas y NIT en un texto leído (puro, ADR 228) |
+| `adjuntos.js` | El único almacén de archivos: IndexedDB `fk_adjuntos` (ADR 228 D10, [ADR 232](DECISIONS/232-guardar-documentos-en-el-telefono.md)) |
 | `icon-picker.js` | Selector compacto de ícono para categorías y entidades personalizadas (CAT.2) |
 | `markdown.js` | Conversor mínimo de Markdown a HTML, solo el subconjunto que usan los documentos legales |
 | `hormiga.js` | Criterio único de gasto hormiga (tope y resumen del mes) |
@@ -108,10 +113,10 @@ Bootstrap y orquestación de la interfaz.
 | `actions.js` | Delegador central de `data-action` - único lugar con `addEventListener('click', ...)` en `document` |
 | `modales.js` | Factory de modales: `abrirModal()` (trapFocus + `inert` en el fondo), `cerrarModal()` (releaseFocus), `resetModal()` |
 | `confirm.js` | Overlay de confirmación (reemplaza `confirm()` nativo) |
-| `onboarding.js` | Wizard de bienvenida para usuario nuevo (`!S.onboarded`) |
+| `onboarding.js` | Primer uso (`!S.onboarded`) |
 | `proposito.js` | Banner de "propósito de sección" (qué resuelve cada sección), patrón de [ADR 016](DECISIONS/016-banner-proposito-de-seccion.md). Desde la revisión del ADR ya no colapsa: es divulgación progresiva, sin acciones de colapsar/expandir |
 | `comparador.js` | Columnas comparables de varias bolsas contra la marca de su plan: `htmlComparador()` + `pieComparador()`. Puro, sin DOM. Lo usa la lista de Apartados |
-| `menu-mas.js` | Menú "Más" (secciones que no caben en la bottom nav móvil) |
+| `menu-mas.js`, `buscar.js`, `copia.js` | Más, buscar y guardar copia en el teléfono (ADR 273) |
 | `bloque-gastos.js` | Franja de lentes del bloque Gastos en móvil ([ADR 069](DECISIONS/069-bloque-gastos-en-la-barra-movil.md)): inyecta las pestañas "Lo que gastaste" / "Por pagar" / "Límites" en las tres secciones y pinta su estado. Navegación por hash, sin contenedor de estado nuevo |
 | `bloque-ahorro.js` | Barra de lentes de Ahorro en móvil (ADR 104): la de Gastos, en las cuatro secciones; sin casa es la única forma de recorrer el bloque (ADR 125). Orden: `MODALIDADES_AHORRO` |
 | `install-prompt.js` | Prompt de instalación de la PWA (`beforeinstallprompt`) |
@@ -148,7 +153,7 @@ dominio/nombre/
 
 Los barrels mantienen la API estable: tests y consumidores siguen importando de `logic.js`/`view.js` sin enterarse del corte. Los archivos nuevos deben agregarse al precache de `service-worker.js`.
 
-19 carpetas bajo `dominio/` (algunas sin `logic.js` porque son de solo lectura o coordinación):
+21 carpetas bajo `dominio/` (algunas sin `logic.js` porque son de solo lectura o coordinación):
 
 | Dominio | Área funcional | Notas |
 |---|---|---|
@@ -158,21 +163,21 @@ Los barrels mantienen la API estable: tests y consumidores siguen importando de 
 | `analisis/` | Salud financiera, patrimonio neto, gráficos, comparaciones | |
 | `apartados/` | Sobres para gastos previsibles (SOAT, impuestos, etc.) | |
 | `compromisos/` | Gastos fijos + deudas (Avalancha/Bola de nieve) + pago en lote (sección visible "Por pagar") | `view.js` partido en `views/` (alertas, dashboard, estrategia, estrategia-impacto, formularios, lista, lote); `logic.js` partido en `logic/` (modelo, alertas, estrategia, abonos), ambos con barrel |
+| `documentos/` | Lector de recibos (ADR 228) | `imagen.js` y `logic.js` puros; `motor.js` llega con `import()` |
 | `config/` | Ajustes, perfil, exportar/importar backup completo | sin `logic.js` propio; suma `bloqueo.js` (candado con PIN) y `legal.js` (aceptación versionada) |
 | `export/` | Serialización de gastos a CSV (`gastosACSV`) | solo `logic.js`, sin UI propia (se invoca desde `config`) |
 | `gastos/` | Gastos variables, categorías, detector de hormigas | |
 | `import/` | Importación de gastos desde CSV con preview y detección de duplicados | |
+| `informes/` | "Tu informe": un periodo en PDF o Excel ([ADR 233](DECISIONS/233-informes-en-excel-y-pdf.md)); PDF tipo extracto (ADR 240) | `extracto.js`, `excel.js` y `pdf.js` puros, con `import()`; sobre `infra/zip.js`, `xlsx.js` y `pdf.js` |
 | `inversiones/` | Portafolio real (CDT, fondo, cripto, acciones) | |
-| `logros/` | Sistema de logros y rachas (gamificación) | `view.js` llena la lente `#progreso` (APR.1d) |
+| `logros/` | Sistema de logros y rachas (gamificación) | se guardan en silencio, sin pantalla (ADR 101) |
 | `metas/` | Objetivos de ahorro con fecha límite | |
 | `movimientos/` | Ledger unificado: deriva la actividad de gastos, ingresos puntuales, aportes y transferencias | sin colección propia, es una vista derivada; las acciones de cada fila las delega al dominio dueño según `m.tipo` |
-| `nino/` | La app del niño: sus pantallas y su barra cuando Finko entra a su perfil ([ADR 093](DECISIONS/093-perfiles-en-el-dispositivo-y-modo-nino.md) D9) | el niño nunca ve nada del adulto; quién está activo lo dice `infra/perfiles.js` |
+| `nino/` | La app del niño (ADR 093 D9) | quién está activo lo dice `infra/perfiles.js` |
 | `personales/` | Préstamos que el usuario otorga a terceros ("Me deben") | |
 | `presupuesto/` | Límites de gasto (envelope budgeting) por categoría y por grupo financiero | |
-| `resumen/` | Card de resumen semanal en Inicio (agregación de solo lectura) | |
+| `resumen/` | Panel de avisos de Inicio (solo lectura) | sin `logic.js` |
 | `tesoreria/` | Cuentas bancarias, ingresos, "Distribuir mi ingreso" (sección visible "Mis cuentas") | dividido por subsistema: `logic/`, `views/` y `acciones/` con `cuentas.js`, `ingresos.js`, `distribucion.js` y `transferencias.js` cada una; `logic.js`/`view.js` son barrels |
-
-> Para ubicar rápido qué archivo tocar por sección visible, estilos y test, ver la **sección 13 (mapa operativo)** de este mismo documento.
 
 ---
 
@@ -233,6 +238,7 @@ export const EventBus = {
 ## 5. Persistencia - `storage.js`
 
 - Clave en localStorage: **`fk_v1`** (`STORAGE_KEY`).
+- Los documentos guardados (fotos y PDF) no van en `fk_v1`: viven en IndexedDB `fk_adjuntos` (`infra/adjuntos.js`, [ADR 228](DECISIONS/228-lector-de-documentos-en-el-telefono.md) D10); `fk_v1` guarda a lo sumo su id.
 - `loadData()` aplica todas las migraciones en orden al cargar, hasta `SCHEMA_VERSION` (bump con cada migración; ver el archivo para el valor actual).
 - `save()` está debounced 200ms para no saturar escrituras.
 - `initFlushOnHide()` (registrado en `bootstrap.js`) fuerza un flush inmediato en `visibilitychange` (hidden) y `pagehide`, para no perder el último cambio si la pestaña se cierra antes de que corra el debounce.
@@ -273,6 +279,7 @@ Los eventos del sistema (verificados el 2026-10-24):
 | `distribucion:aplicar` | `tesoreria/index.js` al confirmar "Distribuir mi ingreso" | `ahorro/`, `metas/`, `apartados/`, `inversiones/`, `compromisos/` (cada uno aplica su porción de `items`) |
 | `distribuir:abrir` | `agenda/index.js` y `tesoreria/acciones/distribucion.js` | `tesoreria/index.js` (abre el asistente de distribución desde otra sección sin importarla) |
 | `cuenta:crear` | `infra/cuenta-helper.js` y `ui/actions.js` cuando una acción necesita una cuenta y no hay ninguna | `tesoreria/acciones/cuentas.js` (abre el formulario de cuenta nueva) |
+| `indicadores:actualizados` | `ui/bootstrap.js` cuando terminan de llegar el dólar, la inflación y la usura | `config/index.js` (repinta solo las filas de Valores al día) |
 | `storage:cuota` | `core/storage.js` cuando el uso de `localStorage` deja el nivel `ok` | `config/index.js` (aviso de cuota en Ajustes) |
 | `storage:error` | `core/storage.js` cuando un guardado falla | `config/index.js` (aviso de error de persistencia) |
 | `bloqueo:abierto` | `ui/bloqueo-acceso.js` o `ui/quien-usa.js` cuando el PIN libera la app | `bootstrap.js` (encadena el gate legal detrás del candado) |
@@ -283,6 +290,7 @@ Los eventos del sistema (verificados el 2026-10-24):
 | `familia:agregar` | `ui/quien-usa.js` ("Agregar un niño") | `config/familia.js` (abre el alta) |
 | `nino:vista` | `aprende/index.js` (cierre del niño) | `nino/index.js` (cambia de pantalla) |
 | `gasto:registrar` | `config/familia.js` (mesada, premio) | `gastos/index.js` (guarda y descuenta) |
+| `nivel:cambio` | `infra/nivel.js` (`elegirNivel()`, NIV.1) | `analisis/index.js` (vista del nivel) |
 
 `distribucion:aplicar` es el ejemplo canónico de orquestación cross-dominio sin acoplar dominios: `tesoreria` no importa `metas` ni `apartados`, solo emite un evento con la lista de `items`; cada dominio destino decide si le corresponde algo y lo aplica.
 
@@ -313,7 +321,7 @@ document.addEventListener('click', e => {
 ## 8. CSS - capas `@layer`
 
 ```css
-@layer reset, base, tokens, layout, components, modals, themes, a11y, responsive, utils;
+@layer reset, base, tokens, layout, components, modals, themes, a11y, responsive, identidad, inicio, captura, utils;
 ```
 
 | Capa | Contenido |
@@ -327,6 +335,7 @@ document.addEventListener('click', e => {
 | `themes` | Modo oscuro (default) y claro (`body.light-theme`) |
 | `a11y` | `prefers-reduced-motion`, alto contraste, `forced-colors` |
 | `responsive` | Breakpoints: 1680px / 1440px / 1024px / 768px / 540px / 360px |
+| `inicio` | Teléfono: `inicio.css` (ADR 270), `primer-uso.css` (271), `ubicarse.css` (273) |
 | `utils` | `.sr-only`, `.visually-hidden`, helpers de display |
 
 ### 8.1 Sistema de íconos SVG
@@ -347,18 +356,14 @@ Una sola fuente: **Inter Variable**, self-hosted (`assets/fonts/inter-variable.w
 
 ## 9. PWA y Service Worker
 
-- `service-worker.js` implementa **cache-first**.
-- Al instalar: precachea `index.html`, todos los CSS, todos los JS, íconos y manifest.
-- Al activar: limpia caches viejos.
-- **Regla crítica:** cada vez que cambien assets (JS, CSS, HTML), bumpear `CACHE_NAME`.
+- **Cache-first.** Precachea todo menos `vendor/`, que va a `fk-lector-*` (ADR 228 D5).
+- Cada cambio de JS, CSS o HTML sube `CACHE_NAME`. `publicar.js` arma `dist/` (ADR 294).
 
 ---
 
 ## 10. Reglas innegociables (ADN del proyecto)
 
-Ver [`/CLAUDE.md`](../CLAUDE.md) sección 4, fuente única de las reglas ADN. Resumen:
-
-1. Vanilla JS sin build step. 2. Offline-first. 3. Sin servidor propio; nube opcional (`localStorage`, clave `fk_v1`). 4. Singleton `S` mutable. 5. `save()` debounced. 6. Migraciones idempotentes. 7. Cero `onclick=""`. 8. Cero `window.X`. 9. `logic.js` sin DOM. 10. Ningún dominio importa a otro. 11. Lenguaje humano, neutral y profesional. 12. Constantes legales con fecha de revisión.
+Ver [`/CLAUDE.md`](../CLAUDE.md) sección 4, fuente única de las reglas ADN (aquí no se repiten: la copia se desactualizaba).
 
 Cambiar cualquiera de estas reglas requiere crear un ADR en `docs/DECISIONS/`.
 
@@ -410,7 +415,7 @@ dominio/*/index.js  ← logic.js, view.js, EventBus
 
 ## 13. Mapa operativo: dónde vive cada cosa
 
-Índice de navegación rápida. Mientras las secciones 1 a 12 explican **cómo está construido** el sistema, esta responde **dónde está** y **qué mirar primero**, sin depender de memoria. Absorbe el ex `docs/MAPA.md` (fusionado el 2026-07-24).
+Las secciones 1 a 12 explican **cómo está construido**; esta responde **dónde está** y **qué mirar primero**. Absorbe el ex `docs/MAPA.md` (2026-07-24).
 
 ### 13.1 Sección visible → carpeta real
 
@@ -427,11 +432,11 @@ En la app, el nombre visible de una sección casi nunca coincide con el nombre d
 
 ### 13.2 "Inicio" no es un dominio
 
-El dashboard (`#dash`) no tiene carpeta propia en `modules/dominio/`: es una composición de widgets que sí pertenecen a otros dominios (`resumen/`, `movimientos/`, alertas de `presupuesto/`, vencidos de `compromisos/` + `agenda/`, nudge de distribución de `tesoreria/`). Si algo se ve mal en Inicio, casi siempre hay que mirar el dominio dueño del dato, no un archivo "dash" que no existe.
+El dashboard (`#dash`) no tiene carpeta propia: compone widgets de otros dominios (`resumen/`, `movimientos/`, alertas de `presupuesto/`, vencidos de `compromisos/` + `agenda/`, nudge de distribución de `tesoreria/`). Si algo se ve mal en Inicio, mirar el dominio dueño del dato: no hay un archivo "dash".
 
 ### 13.3 Dónde tocar por sección: archivos, estilos y test
 
-**Convención de la columna "Archivos clave":** "los 3 estándar" significa `logic.js`, `view.js` e `index.js`, el patrón universal descrito en la sección 2.4. Solo se detalla cuando el dominio se aparta de ese patrón, y el detalle del corte (qué archivo hay dentro de cada carpeta) vive en la tabla de dominios de la 2.4, no acá: esta columna dice **qué abrir primero**, no cómo está partido.
+**"Archivos clave":** "los 3 estándar" son `logic.js`, `view.js` e `index.js` (sección 2.4). La columna dice **qué abrir primero**; cómo está partido cada dominio vive en la tabla de la 2.4.
 
 | Sección visible | Carpeta (`modules/dominio/`) | Archivos clave | Estilos (`styles/components/`) | Test unitario |
 |---|---|---|---|---|
@@ -448,6 +453,8 @@ El dashboard (`#dash`) no tiene carpeta propia en `modules/dominio/`: es una com
 | Inversiones | `inversiones/` | los 3 estándar | `analysis.css` (bloque J.2a/J.2b/J.2c) | `inversiones.test.js` |
 | Análisis | `analisis/` | los 3 estándar | `analysis.css` (panel completo: bento, métricas, salud, patrimonio, proyección) | `analisis.test.js` |
 | Configuración | `config/` | `index.js`, `view.js`, `bloqueo.js`, `legal.js` (sin `logic.js` propio) | `config.css` (bloques CONFIGURACION y AGENDA) | `config.test.js`, `bloqueo.test.js` |
+| Escanear (hoja Registrar) | `documentos/` | `index.js`, `view.js`, `logic.js`, `motor.js`, `imagen.js` | `domain.css` (ESCÁNER) | `documentos-*.test.js` |
+| Tu informe (Análisis y Ajustes) | `informes/` | los 3 estándar + `extracto.js`, `excel.js`, `pdf.js` | `domain.css` (TU INFORME), `analysis.css` (`.informe-entrada`) | `informes.test.js`, `informes-extracto.test.js` |
 | *(sin sección propia)* | `export/` | `logic.js` (invocado desde `config`) | | `export.test.js` |
 | *(sin sección propia)* | `import/` | los 3 estándar | `charts.css` (bloque IMPORT CSV) | `import.test.js` |
 | Aprende (`#aprende` y `#modal-leccion`) | `aprende/` | los 3 estándar + `lecciones/` | `aprende.css`; overlay en `modals.css` | `aprende.test.js` |
@@ -457,7 +464,7 @@ El dashboard (`#dash`) no tiene carpeta propia en `modules/dominio/`: es una com
 
 ### 13.4 Índice de estilos por widget (`styles/components/`)
 
-Estos archivos **no están organizados por dominio**, sino por tipo de widget o patrón visual, y varios widgets se comparten entre secciones a propósito (evita duplicar CSS). Antes de buscar a ciegas, revisar esta tabla:
+Estos archivos **no están organizados por dominio**, sino por tipo de widget o patrón visual, y varios widgets se comparten entre secciones a propósito. Revisar esta tabla antes de buscar:
 
 | Archivo | Qué agrupa |
 |---|---|
@@ -465,15 +472,15 @@ Estos archivos **no están organizados por dominio**, sino por tipo de widget o 
 | `buttons.css` | Botones y cards genéricas |
 | `charts.css` | Sparkline + donut, modal de importar CSV, chooser entidad/personal, estrategia de pago de deudas |
 | `config.css` | Configuración (perfil, notificaciones, datos, acerca de), install PWA, Agenda/Calendario |
-| `domain.css` | Grupo grande y heterogéneo: calculadoras (posible código muerto, ver nota abajo), herramienta-inline, ingresos-card, mes-nav, filtros-bar/chip, distribución de ingreso, gastos-resumen, apartados, abono a deudas, cuenta-picker/multi/sel (compartido por Gastos/Deudas/Apartados/Metas), widgets de Inicio (hero-saldo, vencidos-card, prioridades-card, actividad-reciente, resumen-card, balance-tira), personales-resumen, form de apartados, casa de Ahorro, banner-propósito (compartido por las 11 secciones con propósito declarado) |
+| `domain.css` | Grupo grande y heterogéneo: calculadoras (ver nota), herramienta-inline, ingresos-card, mes-nav, filtros-bar/chip, distribución de ingreso, gastos-resumen, apartados, abono a deudas, cuenta-picker/multi/sel, widgets de Inicio, personales-resumen, form de apartados, casa de Ahorro, banner-propósito, escáner de documentos (ADR 228) |
 | `forms.css` | Sistema de íconos SVG de línea, inputs/formularios |
 | `nudges.css` | Sistema de nudges (5 niveles), logro toast, bank avatar/picker, badges de dominio |
 | `analysis.css` | Todo el panel de Análisis: bento, métricas, salud financiera, presupuesto, ahorro, inversión, gastos, patrimonio |
 | `aprende.css` | Ruta de Aprende y lección a pantalla completa |
 
-Capas base (sin agrupar por widget, aplican a toda la app): `reset.css`, `base.css`, `tokens.css`, `layout.css`, `modals.css`, `themes.css`, `a11y.css`, `responsive.css`, `utils.css`. Ver el orden de cascada en [`styles/main.css`](../styles/main.css) y la tabla de `@layer` en la sección 8.
+Las capas base llevan el nombre de su archivo: ver [`styles/main.css`](../styles/main.css) y la sección 8.
 
-**Nota:** `.calc-*` en `domain.css` (líneas 7-190) puede ser código muerto desde que se retiraron las Calculadoras (2026-06-07). Verificar antes de borrar.
+**Nota:** `.calc-*` en `domain.css` (líneas 7-190) puede ser código muerto (2026-06-07). Verificar antes de borrar.
 
 ### 13.5 Síntoma → dónde mirar
 
@@ -496,9 +503,9 @@ Capas base (sin agrupar por widget, aplican a toda la app): `reset.css`, `base.c
 
 ### 13.6 Cómo agregar un dominio nuevo
 
-1. Crear `modules/dominio/<nombre>/` con los 3 archivos del patrón estándar de la sección 2.4. Ver un dominio existente como referencia, ej. `gastos/`.
+1. Crear `modules/dominio/<nombre>/` con los 3 archivos del patrón estándar de la sección 2.4. Referencia: `gastos/`.
 2. Si la vista supera ~300 líneas, o si el dominio entero crece, aplicar el corte que describe la sección 2.4 (`views/` con barrel, o las tres capas por subsistema) y sumar los archivos nuevos al precache de `service-worker.js`.
-3. Agregar los estilos nuevos: si son exclusivos del dominio, en un bloque nuevo dentro del archivo de `styles/components/` que mejor encaje temáticamente (ver 13.4); si son un patrón reutilizable, considerar si ya existe algo similar antes de duplicar.
+3. Estilos: los del dominio, en un bloque nuevo del archivo de `styles/components/` que mejor encaje (13.4); antes de un patrón nuevo, buscar si ya existe.
 4. Registrar el dominio en `ui/bootstrap.js` y la navegación en `index.html`.
 5. Crear `tests/unit/<nombre>.test.js`.
 6. Actualizar la tabla de dominios de la sección 2.4 y las tablas 13.3 y 13.4 de este documento.

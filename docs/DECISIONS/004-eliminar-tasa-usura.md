@@ -1,6 +1,6 @@
 # ADR 004 - Eliminar la tasa de usura (refinamiento de la regla 12)
 
-**Estado:** Aceptada
+**Estado:** Superada por el [ADR 225](225-inflacion-y-usura-al-dia.md) (2026-12-17): la usura vuelve, tomada sola de la fuente oficial y sin tabla que mantener; si la fuente falla, no hay aviso. Antes: Aceptada.
 **Fecha:** 2026-06-07
 **Autores:** Esteban (producto), Claude Opus 4.8 (implementación)
 

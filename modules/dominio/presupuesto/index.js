@@ -25,7 +25,8 @@ import { renderPanelPresupuesto, renderFormPresupuesto, renderFormHormiga, rende
 import { htmlCifraPapel, htmlFilaPapel } from '../../ui/papel.js';
 import { vigilarTejas, medirTejas } from '../../ui/tejas.js';
 import { topeHormiga, aprendidosDe, conRespuesta } from '../../infra/hormiga.js';
-import { f } from '../../infra/utils.js';
+import { f, hoy } from '../../infra/utils.js';
+import { conMontoNuevo } from './limites-mes.js';
 import { renderBannerProposito } from '../../ui/proposito.js';
 import { rangoMesBloque, mesBloque } from '../../infra/mes-bloque.js';
 import { htmlDetalleLimite, htmlDetalleHormiga } from './detalle.js';
@@ -141,7 +142,7 @@ function _nuevoPresupuesto(el) {
     const categoria = el?.dataset.categoria ?? '';
     // GAS.15k (ADR 196 D3): con la categoría ya dicha ("Poner límite"), la
     // hoja abre en el monto.
-    _hojaNueva = { categoria, modo: sub ? 'parte' : 'categoria', sub, paso: categoria ? 2 : 1, monto: null };
+    _hojaNueva = { categoria, modo: sub ? 'parte' : 'categoria', sub, paso: categoria ? 2 : 1, monto: Number(el?.dataset.monto) || null };
     _pintarHojaNueva();
     _setTitulo(overlay, 'Nuevo límite');
     abrirModal(overlay);
@@ -255,7 +256,7 @@ function _guardarPresupuesto(form) {
   if (idActual) {
     // LIM.2: el monto y los máximos por subcategoría (null al volver al único).
     const { montoMensual, subcategorias } = normalizarPresupuesto(datos);
-    editar('presupuestos', idActual, { montoMensual, subcategorias });
+    editar('presupuestos', idActual, { ...conMontoNuevo(S.presupuestos.find(p => p.id === idActual), montoMensual, hoy()), subcategorias });
     announce('Límite de gasto actualizado.');
   } else {
     guardar('presupuestos', normalizarPresupuesto(datos));

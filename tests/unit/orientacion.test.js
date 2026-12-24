@@ -4,7 +4,6 @@ import {
   htmlVerParaQue, htmlBotonAyuda, lugaresVistos, esPrimeraVisita, alCambiarDeLugar, _reiniciarPrimeraVisita,
   htmlVacioCorto,
 } from '../../modules/ui/orientacion.js';
-import { PROPOSITOS_SECCION } from '../../modules/ui/proposito.js';
 
 const _dom = (html) => {
   const div = document.createElement('div');
@@ -17,7 +16,6 @@ describe('LUGARES y HOJAS_PARA_QUE (ORI.1a, ADR 215)', () => {
     for (const [lugar, h] of Object.entries(HOJAS_PARA_QUE)) {
       expect(LUGARES[lugar], lugar).toBeDefined();
       for (const [l] of h.grupo?.filas ?? []) expect(LUGARES[l], `${lugar} > ${l}`).toBeDefined();
-      for (const [l] of h.tambien ?? []) expect(LUGARES[l], `${lugar} > ${l}`).toBeDefined();
       expect(h.texto.length).toBeGreaterThan(40);
       expect(h.boton).toMatch(/^El botón \+ de abajo /);
     }
@@ -27,12 +25,12 @@ describe('LUGARES y HOJAS_PARA_QUE (ORI.1a, ADR 215)', () => {
     for (const l of Object.values(LUGARES)) expect(l.ruta).toMatch(/^(Gastos|Ahorro|Más) › /);
   });
 
-  it('el texto del ADR 016 no se pierde: pasa entero a la hoja de su lugar', () => {
-    const pares = { gast: 'gast', presupuesto: 'presupuesto', fondo: 'ahorro', apartados: 'apartados',
-      metas: 'metas', inversion: 'inversion', tesoreria: 'tesoreria', personales: 'personales',
-      agenda: 'agenda', analisis: 'analisis' };
-    for (const [lugar, seccion] of Object.entries(pares)) {
-      expect(HOJAS_PARA_QUE[lugar].texto).toBe(PROPOSITOS_SECCION[seccion].texto);
+  it('la hoja es corta (ADR 260): texto de a lo sumo 140 letras, dos "Bueno saber" y sin chips', () => {
+    for (const [lugar, h] of Object.entries(HOJAS_PARA_QUE)) {
+      expect(h.texto.length, lugar).toBeLessThanOrEqual(140);
+      expect(h.bueno?.length ?? 0, lugar).toBeLessThanOrEqual(2);
+      expect(h.tambien, lugar).toBeUndefined();
+      for (const fila of h.grupo?.filas ?? []) expect(fila, lugar).toHaveLength(2);
     }
   });
 
@@ -65,13 +63,12 @@ describe('htmlHojaParaQue', () => {
     expect(htmlHojaParaQue('dash')).toBe('');
   });
 
-  it('Día a día: el texto, "Lo verás también en", "No va aquí" y la línea del botón', () => {
+  it('Día a día: el texto, "No va aquí" y la línea del botón', () => {
     const d = _dom(htmlHojaParaQue('gast'));
     expect(d.querySelector('#para-que-titulo').textContent).toBe('¿Para qué sirve Día a día?');
-    expect(d.querySelector('.para-que__texto').textContent).toContain('Gastos te muestra en qué gastas');
-    expect([...d.querySelectorAll('.para-que__k')].map(k => k.textContent)).toEqual(['Lo verás también en', 'No va aquí']);
-    expect([...d.querySelectorAll('.para-que__chip')].map(c => c.getAttribute('href')))
-      .toEqual(['#movimientos', '#presupuesto', '#analisis', '#tesoreria']);
+    expect(d.querySelector('.para-que__texto').textContent).toContain('lo que gastas cada día');
+    expect(d.textContent).toContain('Si es más grande, te llevó más dinero.');
+    expect([...d.querySelectorAll('.para-que__k')].map(k => k.textContent)).toEqual(['Bueno saber', 'No va aquí']);
     const rutas = [...d.querySelectorAll('.para-que__fila .para-que__t')].map(t => t.textContent);
     expect(rutas).toEqual(['Gastos › Fijos', 'Gastos › Deudas', 'Más › Me deben']);
     expect(d.querySelector('.para-que__boton').textContent).toBe('El botón + de abajo registra un gasto aquí.');
@@ -86,11 +83,12 @@ describe('htmlHojaParaQue', () => {
     expect(aqui.tagName).toBe('DIV');
     expect(aqui.textContent).toContain('Metas · estás aquí');
     expect(d.querySelectorAll('a.para-que__fila')).toHaveLength(3);
-    // La diferencia que más confunde: el Fondo no descuenta saldo.
-    expect(d.textContent).toContain('Aportar no descuenta saldo');
+    expect(d.querySelector('.para-que__fila[href="#fondo"]').textContent).toContain('Para lo que no esperas');
+    // La diferencia que más confunde, en la hoja del Fondo: no descuenta saldo.
+    expect(htmlHojaParaQue('fondo')).toContain('aportar no descuenta saldo');
   });
 
-  it('las filas y los chips cierran la hoja al ir (para-que-ir)', () => {
+  it('las filas cierran la hoja al ir (para-que-ir)', () => {
     const d = _dom(htmlHojaParaQue('deudas'));
     for (const a of d.querySelectorAll('a')) expect(a.dataset.action).toBe('para-que-ir');
   });

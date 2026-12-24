@@ -12,6 +12,7 @@
  * `faltantes`; una deuda sin cuota tampoco se simula.
  */
 
+import { loQueBaja } from '../../../infra/interes-deuda.js';
 import { f } from '../../../infra/utils.js';
 import { compromisosActivos, esDeuda, tasaEADe } from './modelo.js';
 import { simularPagoDeuda, simularEstrategiaPago, compararEstrategias } from './estrategia.js';
@@ -68,7 +69,7 @@ export function avanceDeDeuda(c, gastos) {
   let pagos = 0;
   for (const g of Array.isArray(gastos) ? gastos : []) {
     if (!c?.id || g?.compromisoId !== c.id || g.consumoTC) continue;
-    pagado += Number(g.monto) || 0;
+    pagado += loQueBaja(g);
     pagos += 1;
   }
   const total = Math.max(saldo + pagado, Number(c?.montoAcreditado) || 0);
@@ -206,6 +207,37 @@ export function efectoAbonoUnico(deuda, monto) {
     plazo: { mesesMenos: hoy.meses - plazo.meses, interesesMenos: Math.max(0, hoy.intereses - plazo.intereses) },
     cuota: { cuotaNueva: Math.ceil(cuotaNueva), interesesMenos: Math.max(0, hoy.intereses - conCuota.intereses) },
   };
+}
+
+/**
+ * Qué deuda atender primero, para decirlo en una frase a quien empieza
+ * (ADR 230 D15). No calcula nada nuevo: traduce la recomendación principal de
+ * `analizarDeudas`, así dice lo mismo que "Finko revisó tus deudas".
+ *
+ * - `crece`: la recomendación es frenar lo que crece (la cuota no cubre los
+ *   intereses). Es lo más urgente.
+ * - `cara`: Avalancha. La que recibe primero lo que sobra es la de mayor tasa.
+ * - `pequena`: Bola de nieve con dos deudas o más: la de menor saldo.
+ * - `null`: una sola deuda, faltan datos o no hay deudas: no hay qué elegir,
+ *   o decirlo sería inventar.
+ *
+ * @param {ReturnType<typeof analizarDeudas>} analisis
+ * @returns {{ tipo: 'crece', nombres: string[] } | { tipo: 'cara'|'pequena', nombre: string } | null}
+ */
+export function deudaPrimero(analisis) {
+  const id = analisis?.principal?.id;
+  const simulables = analisis?.simulables ?? [];
+  if (id === 'detener-crecimiento') {
+    return { tipo: 'crece', nombres: simulables.filter(d => d.crece).map(d => d.descripcion) };
+  }
+  if (simulables.length < 2) return null;
+  if (id === 'avalancha') {
+    return { tipo: 'cara', nombre: [...simulables].sort((a, b) => b.tasaEA - a.tasaEA)[0].descripcion };
+  }
+  if (id === 'bolaNieve') {
+    return { tipo: 'pequena', nombre: [...simulables].sort((a, b) => a.saldo - b.saldo)[0].descripcion };
+  }
+  return null;
 }
 
 /**

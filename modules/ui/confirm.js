@@ -35,6 +35,7 @@ import { icon } from '../infra/icons.js';
  *   icono?:           string,
  *   tarjeta?:         string,
  *   apilado?:         boolean,
+ *   casilla?:         { texto: string, marcada: boolean },
  * }} OpcionesConfirmar
  *
  * `palabra` (APR.3a, ADR 093 P1): el botón de confirmar queda apagado hasta
@@ -52,6 +53,11 @@ import { icon } from '../infra/icons.js';
  * `icono` (el ícono del sprite en un círculo, sobre el título), `tarjeta`
  * (HTML ya escapado de lo que se va a tocar, entre el título y el mensaje) y
  * `apilado` (el botón de confirmar a todo el ancho y "Cancelar" debajo).
+ *
+ * `casilla` (Etapa 1, [ADR 226](../../docs/DECISIONS/226-proteger-y-arrancar-bien.md) D1):
+ * una casilla sobre los botones ("Descargar un respaldo antes de borrar").
+ * El objeto es de quien llama: al confirmar, `casilla.marcada` queda con lo
+ * que la persona dejó. Así la promesa sigue resolviendo `true` o `false`.
  */
 
 /**
@@ -73,6 +79,7 @@ export function confirmar(opciones) {
     icono          = '',
     tarjeta        = '',
     apilado        = false,
+    casilla        = null,
   } = opciones;
   const _coincide = (texto) => String(texto ?? '').trim().toLocaleUpperCase('es') === palabra.toLocaleUpperCase('es');
 
@@ -107,6 +114,13 @@ export function confirmar(opciones) {
             <label for="confirm-palabra" class="label">Escribe ${_esc(palabra)} para confirmar</label>
             <input id="confirm-palabra" class="input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" />
           </div>` : ''}
+          ${casilla ? `
+          <div class="form-group form-group--checkbox confirm__casilla">
+            <label class="checkbox-row">
+              <input type="checkbox" id="confirm-casilla"${casilla.marcada ? ' checked' : ''} />
+              <span>${_esc(casilla.texto)}</span>
+            </label>
+          </div>` : ''}
         </div>
         <div class="modal__footer${apilado ? ' modal__footer--apilado' : ''}">
           ${apilado ? '' : soloAceptar ? '' : `<button type="button" class="btn btn-ghost" data-role="cancelar">${_esc(cancelarTexto)}</button>`}
@@ -135,6 +149,7 @@ export function confirmar(opciones) {
     const _puedeConfirmar = () => !palabra || _coincide(overlay.querySelector('#confirm-palabra')?.value);
 
     function _cerrar(valor) {
+      if (casilla && valor === true) casilla.marcada = overlay.querySelector('#confirm-casilla')?.checked === true;
       releaseFocus();
       overlay.remove();
       document.removeEventListener('keydown', _onKey);

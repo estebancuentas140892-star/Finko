@@ -1,6 +1,6 @@
 # Guía de contribución
 
-> Revisado: 2026-12-16.
+> Revisado: 2026-12-24.
 
 **Este archivo cubre solo dos cosas**
 
@@ -60,7 +60,7 @@ a11y(modales): implementar focus trap en todos los modales
 
 ## Qué se exige antes de commitear
 
-Son cinco compuertas. Aquí está **qué** se exige; el paso a paso está en la skill `cerrar-tarea`.
+Son seis compuertas. Aquí está **qué** se exige; el paso a paso está en la skill `cerrar-tarea`.
 
 | # | Compuerta | Cuándo aplica |
 |---|---|---|
@@ -69,6 +69,7 @@ Son cinco compuertas. Aquí está **qué** se exige; el paso a paso está en la 
 | 3 | Cero guion largo y guion medio (U+2014, U+2013) | siempre, también en tareas de solo documentación |
 | 4 | Bump de `CACHE_NAME` | cambió un archivo que el SW precachea |
 | 5 | E2E en verde | el cambio toca runtime. Lo responde `pnpm run e2e:check` |
+| 6 | Probado en los tres niveles (cómo: [`contexto/niveles.md`](contexto/niveles.md)) | igual que la 5 |
 
 - Ninguna se salta con `--no-verify`.
 - Si una queda en rojo, se arregla la causa o se reporta sin hacer el commit.

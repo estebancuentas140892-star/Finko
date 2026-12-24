@@ -11,7 +11,8 @@
 import { S } from '../../core/state.js';
 import { esc as _esc, fechaLegible, formateadorFecha } from '../../infra/utils.js';
 import { tejaCategoria } from '../../infra/icons.js';
-import { resolverMarca, tejaMarca } from '../../infra/marcas.js';
+import { marcaDePago } from '../../infra/fila-pago.js';
+import { tejaMarca } from '../../infra/marcas.js';
 import { iconoDeCategoriaGasto } from '../../core/constants.js';
 import { ICONO_TIPO } from '../compromisos/logic.js';
 import { pendientesDePagoDelMes, eventosIngresosDelMes } from './logic.js';
@@ -36,7 +37,7 @@ function _diaSemana(iso, largo = false) {
 export function iconoEvento(c) {
   const tipo = c.tipo ?? 'fijo';
   if (tipo === 'ingreso') return tejaCategoria('i-saldo', 'ahorro');
-  const marca = resolverMarca(`${c.descripcion ?? ''} ${c.nota ?? ''}`);
+  const marca = marcaDePago(c);
   if (marca) return tejaMarca(marca);
   const simbolo = tipo === 'fijo'
     ? (c.icono || (c.categoria ? iconoDeCategoriaGasto(c.categoria, S.categoriasPersonalizadas) : null))

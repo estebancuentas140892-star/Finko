@@ -3,7 +3,7 @@
  * novedades tras actualizar (ADR 130).
  *
  * Cubre:
- * - htmlPasoNombre(): Tino saluda en el lugar del isotipo (D1).
+ * - htmlPasoNombre(): Tino saluda al empezar (D1, ADR 271 D1).
  * - mostrarNovedadesSiHay(): Tino explica arriba del título (D2) y la
  *   primera entrada del catálogo, la identidad v3 (D3).
  */
@@ -16,20 +16,14 @@ import { mostrarNovedadesSiHay } from '../../modules/ui/novedades.js';
 
 const div = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
 
-describe('el paso del nombre del adulto (ADR 130 D1)', () => {
-  it('Tino saluda sobre su sol, en el lugar del isotipo', () => {
+describe('la primera pantalla (ADR 130 D1, ADR 271 D1)', () => {
+  it('Tino saluda junto a la pregunta', () => {
     const d = div(htmlPasoNombre());
-    const tino = d.querySelector('.tino-sol.onboarding__tino');
+    const tino = d.querySelector('.tino-sol.pu__tino');
     expect(tino?.dataset.pose).toBe('saluda');
     expect(tino.getAttribute('aria-hidden')).toBe('true');
     expect(tino.querySelector('img').getAttribute('src')).toBe('assets/tino/tino-saluda.svg');
-    expect(d.querySelector('.onboarding__hero')).toBeNull();
-  });
-
-  it('el formulario del nombre sigue igual', () => {
-    const d = div(htmlPasoNombre());
-    expect(d.querySelector('#form-onboarding input[name="nombre"]')).not.toBeNull();
-    expect(d.querySelector('.onboarding__title').textContent).toBe('¡Bienvenido a Finko!');
+    expect(d.querySelector('#onboarding-titulo').textContent).toBe('¿Cómo te llamas?');
   });
 });
 
@@ -43,7 +37,7 @@ describe('las novedades tras actualizar (ADR 130 D2 y D3)', () => {
   });
 
   it('la primera entrada del catálogo anuncia la identidad v3', () => {
-    expect(Object.keys(NOVEDADES_POR_VERSION)).toEqual(['672', '764', '768', '777', '790']);
+    expect(Object.keys(NOVEDADES_POR_VERSION)).toEqual(['672', '764', '768', '777', '790', '953']);
     expect(NOVEDADES_POR_VERSION[672].titulo).toBe('Finko estrena imagen');
     expect(NOVEDADES_POR_VERSION[672].items.some((i) => i.includes('Tino'))).toBe(true);
   });

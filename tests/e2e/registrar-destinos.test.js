@@ -9,6 +9,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar } from './helpers/estado.js';
+import { abrirHojaDelComputador } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -38,8 +39,7 @@ async function seed(page, extra) {
 }
 
 async function abrirHoja(page) {
-  await page.click('.nav-item--registrar');
-  await expect(page.locator('#modal-registrar[data-open]')).toHaveCount(1);
+  await abrirHojaDelComputador(page);
 }
 
 test.describe('NAV.A2b - destinos de la hoja Registrar', () => {
@@ -50,7 +50,10 @@ test.describe('NAV.A2b - destinos de la hoja Registrar', () => {
     const labels = await page.$$eval('#registrar-vista-raiz .registrar__tile .menu-mas__label',
       els => els.map(e => e.textContent.trim()));
     // MC.20b (ADR 171 D2): con una cuenta ya está "Transferir o retirar".
-    expect(labels).toEqual(['Gasto', 'Ingreso', 'Transferir o retirar']);
+    // ADR 228 D6: "Escanear un recibo" va siempre al final, en su propia lista;
+    // ADR 231: "Un mensaje que te llegó" va junto a él. ADR 242 D4: "Gasto"
+    // abre "Cuéntale a Finko", que no tiene fila propia.
+    expect(labels).toEqual(['Gasto', 'Ingreso', 'Transferir o retirar', 'Escanear un recibo', 'Un mensaje que te llegó']);
   });
 
   test('con 2 deudas y 3 destinos de ahorro aparecen las 4 tejas como selector', async ({ page }) => {
@@ -59,7 +62,7 @@ test.describe('NAV.A2b - destinos de la hoja Registrar', () => {
 
     const labels = await page.$$eval('#registrar-vista-raiz .registrar__tile .menu-mas__label',
       els => els.map(e => e.textContent.trim()));
-    expect(labels).toEqual(['Gasto', 'Ingreso', 'Abono a deuda', 'Transferir o retirar', 'Aporte a ahorro']);
+    expect(labels).toEqual(['Gasto', 'Ingreso', 'Abono a deuda', 'Transferir o retirar', 'Aporte a ahorro', 'Escanear un recibo', 'Un mensaje que te llegó']);
 
     // 2+ destinos → la teja es un selector, no enruta directo.
     const abono = page.locator('.registrar__tile[data-kind="abono"]');
@@ -81,11 +84,9 @@ test.describe('NAV.A2b - destinos de la hoja Registrar', () => {
     // Elegir una cierra la hoja y abre el modal de abono de esa deuda.
     await items.first().click();
     await expect(page.locator('#modal-registrar[data-open]')).toHaveCount(0);
-    await expect(page.locator('#modal-abono[data-open]')).toHaveCount(1);
-    // GAS.20c (ADR 209 D9): en el teléfono la hoja dice la operación y el
-    // papel del abono, la deuda.
-    await expect(page.locator('#modal-abono .modal__title')).toHaveText('Abonar a una deuda');
-    await expect(page.locator('#modal-abono .papel__quien')).toContainText('Tarjeta Bancolombia');
+    await expect(page.locator('#modal-deuda[data-open]')).toHaveCount(1);
+    // ADR 283: en el teléfono la hoja pregunta cuánto y dice a cuál.
+    await expect(page.locator('#deuda-hoja-titulo')).toContainText(/tarjeta/i);
   });
 
   test('Aporte con fondo, meta y apartado lista los 3 y enruta al fondo', async ({ page }) => {
@@ -103,8 +104,9 @@ test.describe('NAV.A2b - destinos de la hoja Registrar', () => {
     await expect(page.locator('#modal-ahorro[data-open]')).toHaveCount(1);
   });
 
-  test('"Volver" regresa del selector a las tejas de registro', async ({ page }) => {
+  test('"Volver" regresa del selector: en el computador a las tejas, en el teléfono a "¿Qué anotamos?" (ADR 275)', async ({ page }) => {
     await seed(page, { compromisos: DOS_DEUDAS });
+    await page.setViewportSize({ width: 1280, height: 800 });
     await abrirHoja(page);
 
     await page.click('.registrar__tile[data-kind="abono"]');
@@ -113,6 +115,12 @@ test.describe('NAV.A2b - destinos de la hoja Registrar', () => {
     await expect(page.locator('#registrar-vista-destino')).toBeHidden();
     await expect(page.locator('#registrar-vista-raiz')).toBeVisible();
     await expect(page.locator('#modal-registrar-title')).toHaveText('¿Qué quieres registrar?');
+
+    await page.click('.registrar__tile[data-kind="abono"]');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.click('.registrar__volver');
+    await expect(page.locator('#modal-registrar[data-open]')).toHaveCount(0);
+    await expect(page.locator('#modal-anotar[data-open]')).toHaveCount(1);
   });
 
   test('un solo destino enruta directo, sin pasar por el selector', async ({ page }) => {
@@ -126,6 +134,6 @@ test.describe('NAV.A2b - destinos de la hoja Registrar', () => {
 
     await abono.click();
     await expect(page.locator('#modal-registrar[data-open]')).toHaveCount(0);
-    await expect(page.locator('#modal-abono[data-open]')).toHaveCount(1);
+    await expect(page.locator('#modal-deuda[data-open]')).toHaveCount(1);
   });
 });

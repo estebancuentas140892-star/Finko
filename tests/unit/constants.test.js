@@ -9,9 +9,6 @@ import {
   TIPOS_POR_CLASE,
   CATEGORIAS_GASTO,
   CATEGORIAS_GASTO_USUARIO,
-  INFLACION_OBJETIVO,
-  IPC_OBSERVADO_POR_ANIO,
-  ipcObservadoVigente,
   CATEGORIA_ICONO,
   CATEGORIA_AGENDA_ICONO,
   CATEGORIA_INGRESO_ICONO,
@@ -53,23 +50,25 @@ describe('legalVigente', () => {
   });
 
   it('cae al último año publicado cuando el año en curso no tiene entrada', () => {
-    const v = legalVigente(enAnio(2027));
-    expect(v.anio).toBe(2026);
-    expect(v.smmlv).toBe(1_750_905);
+    const v = legalVigente(enAnio(2028));
+    expect(v.anio).toBe(2027);
+    expect(v.smmlv).toBe(1_927_746);
   });
 
   it('mantiene el fallback varios años hacia adelante', () => {
-    expect(legalVigente(enAnio(2030)).anio).toBe(2026);
+    expect(legalVigente(enAnio(2030)).anio).toBe(2027);
   });
 });
 
 describe('legalDelAnio', () => {
   it('devuelve el objeto de un año publicado', () => {
     expect(legalDelAnio(2026)?.uvt).toBe(52_374);
+    expect(legalDelAnio(2027)?.smmlv).toBe(1_927_746);
+    expect(legalDelAnio(2027)?.auxilioTransporte).toBe(294_254);
   });
 
   it('devuelve null para un año sin valores cargados', () => {
-    expect(legalDelAnio(2027)).toBeNull();
+    expect(legalDelAnio(2028)).toBeNull();
     expect(legalDelAnio(1999)).toBeNull();
   });
 });
@@ -79,7 +78,8 @@ describe('aniosPublicados', () => {
     const anios = aniosPublicados();
     expect(anios).toContain(2025);
     expect(anios).toContain(2026);
-    expect(anios).not.toContain(2027); // 2027 está como null
+    expect(anios).toContain(2027);
+    expect(anios).not.toContain(2028); // 2028 está como null
     expect([...anios]).toEqual([...anios].sort((a, b) => a - b));
   });
 });
@@ -99,17 +99,17 @@ describe('estadoVigenciaLegal', () => {
   });
 
   it('marca desactualizado cuando el año en curso aún no tiene valores', () => {
-    const e = estadoVigenciaLegal(enAnio(2027));
+    const e = estadoVigenciaLegal(enAnio(2028));
     expect(e.desactualizado).toBe(true);
-    expect(e.anioActual).toBe(2027);
-    expect(e.anioVigente).toBe(2026); // referencia provisional
+    expect(e.anioActual).toBe(2028);
+    expect(e.anioVigente).toBe(2027); // referencia provisional
   });
 
   it('sigue marcando desactualizado varios años después', () => {
     const e = estadoVigenciaLegal(enAnio(2031));
     expect(e.desactualizado).toBe(true);
     expect(e.anioActual).toBe(2031);
-    expect(e.anioVigente).toBe(2026);
+    expect(e.anioVigente).toBe(2027);
   });
 
   it('usa la fecha actual por defecto y retorna las tres claves', () => {
@@ -284,30 +284,6 @@ describe('CATEGORIAS_META_USUARIO (taxonomía CAT.1c)', () => {
 // como dato del usuario (ADR 025 D3), ya no comparte formato con el sprite.
 // Se ignoran etiquetas internas de Gastos (Deudas, Ahorro, Alimentación).
 // La comparación es por nombre exacto (case-sensitive): "Otro" ≠ "Otros".
-
-describe('E.5 - IPC observado como constante anual', () => {
-  it('tiene el cierre oficial del DANE para 2024 y 2025', () => {
-    expect(IPC_OBSERVADO_POR_ANIO[2024]).toBe(0.0520);
-    expect(IPC_OBSERVADO_POR_ANIO[2025]).toBe(0.0510);
-  });
-
-  it('ipcObservadoVigente devuelve el año más reciente publicado', () => {
-    const v = ipcObservadoVigente();
-    expect(v.anio).toBe(2025);
-    expect(v.valor).toBe(0.0510);
-  });
-
-  it('todos los valores son decimales razonables (entre 0 y 30%)', () => {
-    for (const [anio, valor] of Object.entries(IPC_OBSERVADO_POR_ANIO)) {
-      expect(valor, `IPC de ${anio}`).toBeGreaterThan(0);
-      expect(valor, `IPC de ${anio}`).toBeLessThan(0.30);
-    }
-  });
-
-  it('la meta de BanRep sigue disponible como referencia aparte', () => {
-    expect(INFLACION_OBJETIVO).toBe(0.03);
-  });
-});
 
 describe('TX.3 - Café y Gastos hormiga en el catálogo de gastos', () => {
   it('las dos categorías existen; Café se ofrece y Gastos hormiga ya no (SUS.1b, ADR 146 D5)', () => {

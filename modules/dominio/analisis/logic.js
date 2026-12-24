@@ -18,7 +18,8 @@ import { calcularTotalInvertido }                       from '../inversiones/log
 import { calcularTotalPorCobrar, calcularPrestamosSinCuenta } from '../personales/logic.js';
 import { UVT, TOPES_RENTA_UVT, UMBRAL_ALERTA_RENTA }    from '../../core/constants.js';
 import { estimarIngresoAnual, FACTOR_ANUAL_INGRESO }    from '../../infra/financiero.js';
-import { gastosDeConsumo, esConsumo }                  from '../../infra/naturaleza.js';
+import { gastosDeConsumo, esConsumo, saleDelIngreso }  from '../../infra/naturaleza.js';
+import { pagosPendientesDelMes }                        from '../../infra/estado-obligacion.js';
 import { gastosHormiga }                                from '../../infra/hormiga.js';
 
 // Regex reutilizada en funciones de deteccion.
@@ -1043,9 +1044,11 @@ const ENCUADRE_LABORAL = {
   otro:          'Antes de declarar, reúne los soportes de todo lo que recibiste durante el año.',
 };
 
-/** Encuadre cuando el usuario no registró su situación laboral. */
-const ENCUADRE_SIN_SITUACION =
-  'Registra tu situación laboral en Ajustes y Finko ajusta esta explicación a tu caso.';
+/**
+ * Encuadre cuando no hay situación laboral guardada. ADR 263: ya no se pide en
+ * Ajustes, así que no invita a registrarla; da el consejo que sirve a todos.
+ */
+const ENCUADRE_SIN_SITUACION = ENCUADRE_LABORAL.otro;
 
 /** Une etiquetas en una enumeración legible: "A", "A y B", "A, B y C". */
 function _enumerar(etiquetas) {
@@ -1616,4 +1619,153 @@ export function datosCategoria(gastos, categoria, tipo, anclaISO, hoyISO, nombre
     mesesPromedio: base.length,
     mayores: [...propios].sort((a, b) => (Number(b.monto) || 0) - (Number(a.monto) || 0)).slice(0, 5),
   };
+}
+
+// ── TU MES, EN SENCILLO (NIV.1, ADR 230 D7; ADR 266) ─────────────
+
+/**
+ * Lo que el nivel Principiante ve en Análisis, del primer día del mes hasta
+ * hoy: cuánto te entró, cuánto salió, cuánto te queda y en qué se fue.
+ *
+ * - **Te entró** suma los ingresos anotados del mes (`S.ingresosPuntuales`,
+ *   que también guarda el crédito de un ingreso fijo). Un ingreso con fecha
+ *   futura no cuenta todavía.
+ * - **Salió** es la lente del ingreso (ADR 139, `saleDelIngreso`), no la de
+ *   consumo (ADR 266 D1): para quien empieza, lo que salió es todo lo que
+ *   dejó su bolsillo, también la cuota de una deuda y el pago de un fijo. La
+ *   compra con tarjeta de crédito no sale todavía: sale cuando se paga la
+ *   tarjeta, y se dice aparte (`conTarjeta`). Así entró - salió = te queda.
+ * - **En qué se fue** reparte lo mismo que suma Salió: las barras cuadran
+ *   con la cifra de arriba.
+ * - `anterior` es lo que salió el mes pasado a la misma altura, para decir
+ *   si este mes va más rápido.
+ * - `faltaPagar` es lo que aún falta pagar del mes (cuentas fijas y cuotas),
+ *   con el mismo motor de "Puedes gastar" en Inicio (ADR 230 D15).
+ *
+ * @param {Array<object>} gastos
+ * @param {Array<{ monto?: unknown, fecha?: unknown }>} ingresosPuntuales
+ * @param {string} hoyISO
+ * @param {{ compromisos?: Array<object>, tope?: number,
+ *   personalizadas?: ReadonlyArray<object>, aprendidos?: Readonly<Record<string, string>> }} [opciones]
+ */
+export function tuMesEnTresRespuestas(gastos, ingresosPuntuales, hoyISO, opciones = {}) {
+  const todos = Array.isArray(gastos) ? gastos : [];
+  const rango = rangoPeriodo('mes', hoyISO);
+  const corte = hoyISO >= rango.desde && hoyISO <= rango.hasta ? hoyISO : rango.hasta;
+  const enMes = (x, desde = rango.desde, hasta = corte) => {
+    const f = String(x?.fecha ?? '').slice(0, 10);
+    return f >= desde && f <= hasta;
+  };
+
+  let entro = 0;
+  let cuantosIngresos = 0;
+  for (const i of ingresosPuntuales ?? []) {
+    const monto = Number(i?.monto) || 0;
+    if (!enMes(i) || monto <= 0) continue;
+    entro += monto;
+    cuantosIngresos += 1;
+  }
+
+  const salen = todos.filter(x => saleDelIngreso(x) && (Number(x?.monto) || 0) > 0);
+  const delMes = salen.filter(x => enMes(x));
+  const salio = delMes.reduce((s, x) => s + (Number(x.monto) || 0), 0);
+  const conTarjeta = todos
+    .filter(x => !saleDelIngreso(x) && enMes(x))
+    .reduce((s, x) => s + (Number(x.monto) || 0), 0);
+  const previo = periodoAnteriorALaAltura(rango, hoyISO);
+  const anterior = _sumaEntre(salen, previo.desde, previo.hasta);
+
+  const ultimoDia = Number(rango.hasta.slice(8, 10));
+  const diaDelMes = Number(corte.slice(8, 10));
+  const faltaPagar = opciones.compromisos
+    ? pagosPendientesDelMes(opciones.compromisos, todos, rango.desde.slice(0, 7), rango.hasta)
+      .reduce((s, p) => s + (Number(p.monto) || 0), 0)
+    : 0;
+  const hormiga = hormigaEnRango(todos, rango.desde, corte, opciones);
+
+  return {
+    desde: rango.desde,
+    hasta: corte,
+    entro,
+    cuantosIngresos,
+    salio,
+    cuantos: delMes.length,
+    categorias: categoriasDelPeriodo(delMes),
+    quedan: entro - salio,
+    conTarjeta,
+    anterior,
+    diaDelMes,
+    ultimoDia,
+    faltaPagar,
+    hormiga: { total: hormiga.total, cuantos: hormiga.cuantos },
+    primerGasto: primerGastoDe(todos),
+  };
+}
+
+/** Desde qué día del mes el ritmo dice algo: antes, un mercado grande lo dispara. */
+export const DIA_MINIMO_RITMO = 7;
+
+/** Lo que salió y no se baja de un día para otro: pagos de fijos y de deudas. */
+const _NO_RECORTABLES = new Set(['Gastos fijos', 'Deudas']);
+
+/** Cuántos consejos ve la persona: más que eso ya no se lee. */
+export const MAXIMO_CONSEJOS = 3;
+
+/**
+ * Lo que Finko le dice a quien empieza sobre su mes (ADR 266 D2): hasta tres
+ * consejos, primero lo que pide atención y después lo que va bien. Cada uno
+ * nombra un hecho de su dinero, en pesos, y qué puede hacer con él; ninguno
+ * usa porcentajes ni palabras de finanzas.
+ *
+ * Tonos: `atencion` (algo que conviene mirar ya), `ojo` (un hábito que se
+ * nota) y `bien` (va bien, o un paso siguiente sencillo).
+ *
+ * @param {ReturnType<typeof tuMesEnTresRespuestas>} d
+ * @returns {Array<{ tipo: string, tono: 'atencion'|'ojo'|'bien', monto: number, categoria?: string, monto2?: number }>}
+ */
+export function consejosDelMes(d) {
+  if (!d || (d.cuantos === 0 && d.cuantosIngresos === 0)) return [];
+  const lista = [];
+  // Lo que se puede bajar: el pago de un fijo o de una deuda no se recorta
+  // de un día para otro, así que el consejo nombra lo que sí.
+  const mayor = (d.categorias ?? []).find(c => !_NO_RECORTABLES.has(c.categoria)) ?? null;
+  const conIngresos = d.entro > 0;
+
+  // 1. Sin ingresos anotados no hay cómo saber si alcanza: eso va primero.
+  if (!conIngresos) lista.push({ tipo: 'sin-ingresos', tono: 'ojo', monto: 0 });
+  // 2. Salió más de lo que entró.
+  if (conIngresos && d.quedan < 0) {
+    lista.push({ tipo: 'gasta-mas', tono: 'atencion', monto: -d.quedan, categoria: mayor?.categoria ?? '' });
+  }
+  // 3. Lo que falta pagar del mes no cabe en lo que queda.
+  if (conIngresos && d.quedan >= 0 && d.faltaPagar > d.quedan) {
+    lista.push({ tipo: 'no-alcanza', tono: 'atencion', monto: d.faltaPagar, monto2: d.quedan });
+  }
+  // 4. A este ritmo, el mes cierra con más salida que entrada.
+  if (conIngresos && d.quedan >= 0 && d.diaDelMes >= DIA_MINIMO_RITMO && d.diaDelMes < d.ultimoDia) {
+    const alCierre = Math.round((d.salio / d.diaDelMes) * d.ultimoDia);
+    if (alCierre > d.entro) lista.push({ tipo: 'ritmo', tono: 'atencion', monto: alCierre, monto2: d.entro });
+  }
+  // 5. Va más rápido que el mes pasado a esta misma fecha (10 % de margen).
+  if (d.anterior > 0 && d.salio > d.anterior * 1.1) {
+    lista.push({ tipo: 'mas-que-antes', tono: 'ojo', monto: d.salio - d.anterior });
+  }
+  // 6. Las compras pequeñas de gusto que se repiten.
+  if (d.hormiga?.cuantos >= 3) {
+    lista.push({ tipo: 'hormiga', tono: 'ojo', monto: d.hormiga.total, monto2: d.hormiga.cuantos });
+  }
+  // 7. Una sola cosa se lleva casi la mitad (con dos categorías o más).
+  if (mayor && (d.categorias?.length ?? 0) >= 2 && d.salio > 0 && mayor.total >= d.salio * 0.4) {
+    lista.push({ tipo: 'una-cosa', tono: 'ojo', monto: mayor.total, monto2: d.salio, categoria: mayor.categoria });
+  }
+  // 8. Compras con tarjeta que se pagan después.
+  if (d.conTarjeta > 0) lista.push({ tipo: 'tarjeta', tono: 'ojo', monto: d.conTarjeta });
+
+  const atencion = lista.some(c => c.tono === 'atencion');
+  // 9. Va bien: le queda algo y nada pide atención.
+  if (conIngresos && !atencion && d.quedan > 0) {
+    lista.push({ tipo: 'ahorra', tono: 'bien', monto: d.quedan });
+  }
+  if (lista.length === 0) lista.push({ tipo: 'sigue', tono: 'bien', monto: 0 });
+  return lista.slice(0, MAXIMO_CONSEJOS);
 }

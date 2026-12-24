@@ -1,12 +1,15 @@
 # Guía de la documentación de Finko
 
-> Revisado: 2026-12-16. Para personas que llegan al proyecto. Las reglas para asistentes de IA están en [`../CLAUDE.md`](../CLAUDE.md).
+> Revisado: 2026-12-23. Para personas que llegan al proyecto. Las reglas para asistentes de IA están en [`../CLAUDE.md`](../CLAUDE.md).
 
 ## Empieza aquí
 
 1. [`../README.md`](../README.md): qué es Finko y los comandos para correrla.
-2. [`HANDOFF.md`](HANDOFF.md): dónde está el proyecto hoy y las últimas tareas cerradas.
-3. [`BOARD.md`](BOARD.md): qué falta por hacer.
+2. [`METODO.md`](METODO.md): cómo trabajamos, de un pedido en el chat a la app.
+3. [`DISENO.md`](DISENO.md): cómo se ve, habla y se comporta Finko.
+4. [`RELEVO.md`](RELEVO.md): qué está haciendo cada cuenta ahora.
+5. [`HANDOFF.md`](HANDOFF.md): dónde está el proyecto hoy y las últimas tareas cerradas.
+6. [`BOARD.md`](BOARD.md): qué falta por hacer.
 
 ## Dónde buscar cada cosa
 
@@ -15,10 +18,12 @@
 | Cómo está construida la app (capas, datos, eventos) | [`ARCHITECTURE.md`](ARCHITECTURE.md) |
 | En qué archivo vive una pantalla o dónde mirar ante un error | [`ARCHITECTURE.md`](ARCHITECTURE.md), sección 13 |
 | Cómo funciona una sección por dentro, sus riesgos y pendientes | [`contexto/`](contexto/README.md), una ficha por sección |
+| Qué está haciendo cada cuenta ahora y qué se le pidió a Claude Design | [`RELEVO.md`](RELEVO.md); los textos, en [`relevo/`](relevo/) |
 | Por qué se decidió algo | [`DECISIONS/`](DECISIONS/README.md), índice de los ADR |
 | Qué cambió y cuándo | [`CHANGELOG.md`](CHANGELOG.md) (mes corriente) y [`changelog/`](changelog/README.md) (meses anteriores) |
 | Qué errores conocidos hay | [`BUGS.md`](BUGS.md) |
 | Las tareas pendientes de una sección | [`BOARD.md`](BOARD.md) y su detalle en [`board/`](board/) |
+| Cómo se pide un diseño y quién manda si el lienzo y la app no coinciden | [`DISENO.md`](DISENO.md), secciones 1 y 7 |
 | Colores, tipografía y componentes | [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md); los valores, en `styles/tokens.css` |
 | Cómo proponer un cambio y qué se exige antes de commitear | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 | Publicar, dominio, constantes legales del año, Service Worker | [`OPERACION.md`](OPERACION.md) |

@@ -1,6 +1,6 @@
 # Finko - Tu dinero, tu control
 
-> Revisado: 2026-12-16.
+> Revisado: 2026-12-24.
 
 Finko es una app (PWA) para organizar el dinero personal en Colombia.
 
@@ -80,6 +80,7 @@ pnpm run hooks:on     # activa la revisión automática antes de cada commit
 | Comando | Qué hace |
 |---|---|
 | `pnpm run serve` | Arranca el servidor local en http://localhost:8080 |
+| `pnpm run publicado` | Sirve la app tal como la recibe el teléfono: la versión armada en `dist/` ([ADR 294](docs/DECISIONS/294-los-archivos-se-juntan-al-publicar.md)) |
 | `pnpm capturas` | Toma capturas del teléfono (modo claro y oscuro) en `../Capturas de la app`. Para otra carpeta: `pnpm capturas <ruta>` |
 
 ---

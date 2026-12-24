@@ -7,7 +7,7 @@
  * - Testeable en Node/Vitest sin ningun mock de navegador.
  */
 
-import { FRECUENCIAS, CATEGORIAS_INGRESO, SMMLV, AUXILIO_TRANSPORTE } from '../../../core/constants.js';
+import { FRECUENCIAS, CATEGORIAS_INGRESO, SMMLV, AUXILIO_TRANSPORTE, legalVigente, legalDelAnio, aniosPublicados } from '../../../core/constants.js';
 import { FACTOR_MENSUAL_INGRESO } from '../../../infra/financiero.js';
 import { FRECUENCIAS_DATABLES, ultimoVencimientoHasta } from '../../../infra/vencimientos.js';
 
@@ -370,6 +370,34 @@ export function normalizarIngreso(datos) {
 }
 
 /**
+ * IND.1 (ADR 224 D3): el salario mínimo sube cada enero por decreto y nadie
+ * debería tener que corregirlo a mano. Si un ingreso "Salario mínimo" todavía
+ * tiene el monto que Finko le puso con los valores de un año anterior (con o
+ * sin auxilio, para su frecuencia), devuelve el de los valores vigentes en
+ * `fecha`. Un monto escrito a mano, uno inactivo o uno ya al día: null.
+ *
+ * @param {import('../../../core/state.js').Ingreso|null} ingreso
+ * @param {Date} [fecha]
+ * @returns {{ monto: number, anio: number, conAuxilio: boolean }|null}
+ */
+export function salarioMinimoAlDia(ingreso, fecha = new Date()) {
+  if (ingreso?.categoria !== 'Salario mínimo' || ingreso.activo === false) return null;
+  const vigente = legalVigente(fecha);
+  const factor = FACTOR_MENSUAL[ingreso.frecuencia || 'Mensual'] ?? 1;
+  const monto = Number(ingreso.monto) || 0;
+  const porPeriodo = (v, con) => Math.round((v.smmlv + (con ? v.auxilioTransporte : 0)) / factor);
+  for (const anio of aniosPublicados()) {
+    if (anio >= vigente.anio) continue;
+    const valores = legalDelAnio(anio);
+    for (const conAuxilio of [true, false]) {
+      if (monto !== porPeriodo(valores, conAuxilio)) continue;
+      return { monto: porPeriodo(vigente, conAuxilio), anio: vigente.anio, conAuxilio };
+    }
+  }
+  return null;
+}
+
+/**
  * Calcula el monto del salario mínimo legal vigente con o sin subsidio de
  * transporte. Pura: lee las constantes legales exportadas.
  *
@@ -428,6 +456,45 @@ export function validarIngresoPuntual(datos) {
   return errores;
 }
 
+/** MEJ.2c (ADR 227 D5): cuánto puede variar un ingreso fijo y seguir siendo él. */
+export const TOLERANCIA_INGRESO_PARECIDO = 0.15;
+
+/** Frecuencias que se cobran como mucho una vez al mes en la cuenta del mes. */
+const _FRECUENCIAS_DE_MES = ['Quincenal', 'Mensual', 'Bimestral', 'Trimestral', 'Semestral', 'Anual'];
+
+/**
+ * MEJ.2c (ADR 227 D5): el ingreso fijo que un ingreso de una vez parece
+ * repetir. Un fijo es "el mismo" si está activo, aún no se cobró en el mes
+ * del puntual (ningún puntual de ese mes lo lleva en `ingresoId`), su tipo
+ * no choca con el del puntual y su valor está a un 15 % o menos. De varios,
+ * el de valor más cercano. Puro.
+ *
+ * @param {{ monto?: number, fecha?: string, categoria?: string|null, ingresoId?: string }} puntual
+ * @param {Array<{ id?: string, monto?: number, categoria?: string|null, frecuencia?: string, activo?: boolean }>} [ingresos]
+ * @param {Array<{ ingresoId?: string, fecha?: string }>} [puntuales]
+ * @returns {object|null} el ingreso fijo, o null.
+ */
+export function ingresoFijoParecido(puntual, ingresos = [], puntuales = []) {
+  const monto = Number(puntual?.monto);
+  const mes = String(puntual?.fecha ?? '').slice(0, 7);
+  if (!(monto > 0) || !/^\d{4}-\d{2}$/.test(mes) || puntual?.ingresoId) return null;
+  const cobrados = new Set((puntuales ?? [])
+    .filter(p => p?.ingresoId && String(p.fecha ?? '').startsWith(mes))
+    .map(p => p.ingresoId));
+  let mejor = null;
+  let distancia = Infinity;
+  for (const ing of ingresos ?? []) {
+    if (!ing?.id || ing.activo === false || cobrados.has(ing.id)) continue;
+    if (!_FRECUENCIAS_DE_MES.includes(ing.frecuencia)) continue;
+    if (puntual.categoria && ing.categoria && puntual.categoria !== ing.categoria) continue;
+    const base = Number(ing.monto);
+    if (!(base > 0)) continue;
+    const d = Math.abs(monto - base) / base;
+    if (d <= TOLERANCIA_INGRESO_PARECIDO && d < distancia) { mejor = ing; distancia = d; }
+  }
+  return mejor;
+}
+
 /**
  * Convierte los datos crudos del formulario al shape de S.ingresosPuntuales[].
  * Asume que los datos ya pasaron `validarIngresoPuntual()`. Si la descripción
@@ -449,4 +516,27 @@ export function normalizarIngresoPuntual(datos) {
     cuentaId:  datos.cuentaId.trim(),
     fecha:     datos.fecha,
   };
+}
+
+/**
+ * Parte los ingresos puntuales en los del mes en curso y los de meses
+ * anteriores (MES.1, ADR 235 D1). "Tu ingreso" en Mis cuentas muestra solo
+ * los del mes; los anteriores se consultan en Movimientos. Lo fechado en un
+ * mes futuro cuenta como del mes: no es historia y no debe esconderse.
+ *
+ * Pura: no lee `S` ni el DOM. No reordena.
+ *
+ * @param {Array<{fecha?: string}>} puntuales
+ * @param {Date} [hoy=new Date()]
+ * @returns {{ delMes: Array, anteriores: number }}
+ */
+export function puntualesDelMes(puntuales = [], hoy = new Date()) {
+  const mes = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}`;
+  const delMes = [];
+  let anteriores = 0;
+  for (const p of Array.isArray(puntuales) ? puntuales : []) {
+    if (String(p?.fecha ?? '').slice(0, 7) < mes) anteriores += 1;
+    else delMes.push(p);
+  }
+  return { delMes, anteriores };
 }

@@ -150,29 +150,33 @@ export function renderSeccionGMF(origen) {
  *
  * @returns {string}
  */
-export function renderFormTransferencia() {
+export function renderFormTransferencia({ origenId = null, intro = '' } = {}) {
   const activas = cuentasActivas(S.cuentas ?? []);
   if (activas.length < 2) return '';
 
   // El origen inicial es la cuenta de mayor saldo, tanto en el widget de par
   // (par ordenado desc → origen = primera) como en los selectores 3+
   // (renderSelectorCuenta pre-selecciona la de mayor saldo). Con eso se decide
-  // si la sección de GMF aparece de entrada.
+  // si la sección de GMF aparece de entrada. LEC.7: quien abre la hoja con
+  // `origenId` (el cambio de un recibo) fija el origen; con 3+ el destino
+  // nace sin elegir, para que la persona diga adónde.
   const ordenadas     = [...activas].sort((a, b) => (b.saldo ?? 0) - (a.saldo ?? 0));
+  const pedido        = origenId ? activas.find(c => c.id === origenId) : null;
+  if (pedido) ordenadas.unshift(...ordenadas.splice(ordenadas.indexOf(pedido), 1));
   const origenInicial = ordenadas[0];
   // REV.2c: la nota depende del destino. Con dos cuentas es la otra; con 3+,
   // el selector "Entra a" también nace en la de mayor saldo.
-  const destinoInicial = activas.length === 2 ? ordenadas[1] : ordenadas[0];
+  const destinoInicial = activas.length === 2 || pedido ? ordenadas[1] : ordenadas[0];
 
   const seccionCuentas = activas.length === 2
     ? renderParTransferencia(...ordenadas)
     : `
-      ${renderSelectorCuenta(activas, { label: 'Sale de', name: 'cuentaOrigenId' })}
-      ${renderSelectorCuenta(activas, { label: 'Entra a', name: 'cuentaDestinoId' })}`;
+      ${renderSelectorCuenta(activas, { label: 'Sale de', name: 'cuentaOrigenId', selectedId: origenInicial.id })}
+      ${renderSelectorCuenta(activas, { label: 'Entra a', name: 'cuentaDestinoId', preseleccionar: !pedido })}`;
 
   return `
     <form id="form-transferencia" novalidate data-etapas-monto="¿Cuánto vas a pasar?">
-      <p class="modal__intro">Pasa dinero de una cuenta a otra.</p>
+      <p class="modal__intro">${_esc(intro || 'Pasa dinero de una cuenta a otra.')}</p>
       ${seccionCuentas}
       <div class="monto-hero">
         <label for="transferencia-monto" class="monto-hero__label">¿Cuánto vas a pasar?</label>

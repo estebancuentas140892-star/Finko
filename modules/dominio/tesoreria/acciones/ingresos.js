@@ -24,7 +24,10 @@ import {
   normalizarIngreso,
   validarIngresoPuntual,
   normalizarIngresoPuntual,
+  ingresoFijoParecido,
   montoSalarioMinimoPorPeriodo,
+  salarioMinimoAlDia,
+  cadaIngreso,
   FRECUENCIAS_CON_DIA,
 } from '../logic/ingresos.js';
 import {
@@ -36,6 +39,8 @@ import {
   renderFormIngresoPuntual,
 } from '../view.js';
 import { montosOcultos } from '../../../infra/privacidad.js';
+import { planDeshacer, aplicarDeshacer } from '../../../infra/deshacer.js';
+import { nombreMes } from '../../../infra/mes-bloque.js';
 
 // ── INGRESOS RECURRENTES ─────────────────────────────────────────
 
@@ -154,8 +159,15 @@ function _conectarFormIngreso(form) {
   pintar();
 }
 
-/** Abre el modal de ingreso en modo creación. */
-function _nuevoIngreso() {
+/**
+ * Abre el modal de ingreso en modo creación. MEJ.2b (ADR 227 D3): quien lo
+ * abre puede traer el tipo y la cuenta (`data-categoria`, `data-cuenta-id`,
+ * como la cuenta de nómina recién guardada): el tipo también es su nombre y
+ * el formulario abre en cuánto, sin volver a preguntar lo que ya se sabe.
+ *
+ * @param {HTMLElement} [el]
+ */
+function _nuevoIngreso(el) {
   const overlay = document.getElementById('modal-ingreso');
   if (!overlay) return;
   const titulo = overlay.querySelector('.modal__title');
@@ -170,9 +182,57 @@ function _nuevoIngreso() {
     });
     if (form) {
       _conectarFormIngreso(form);
+      _ponerIngresoSabido(form, el?.dataset ?? {});
     }
   }
   abrirModal(overlay);
+}
+
+/**
+ * Pone en el formulario nuevo el tipo y la cuenta que ya se saben. DIC.3
+ * (ADR 243 D2): lo que se le contó a Finko trae también el nombre, cuánto,
+ * cada cuánto y el día; el formulario abre en lo que falta o, con todo, en
+ * su factura.
+ */
+function _ponerIngresoSabido(form, { categoria = '', cuentaId = '', nombre = '', monto = '', frecuencia = '', diaPago = '' }) {
+  if (cuentaId) _ponerValor(form, 'cuentaId', cuentaId);
+  const conTipo = Boolean(categoria) && _ponerValor(form, 'categoria', categoria);
+  const campoNombre = form.querySelector('[name="descripcion"]');
+  const nombreFinal = nombre || (conTipo ? categoria : '');
+  if (campoNombre && !campoNombre.value && nombreFinal) {
+    campoNombre.value = nombreFinal;
+    campoNombre.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  if (Number(monto) > 0) {
+    const campoMonto = form.querySelector('[name="monto"]');
+    if (campoMonto) {
+      campoMonto.value = miles(Math.round(Number(monto)));
+      campoMonto.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    if (frecuencia) _ponerValor(form, 'frecuencia', frecuencia);
+    if (Number(diaPago) > 0) _ponerValor(form, 'diaPago', String(diaPago));
+    form.dataset.preguntasInicio = 'pendiente';
+    return;
+  }
+  if (!conTipo) return;
+  form.dataset.preguntasInicio = 'monto';
+  form.dataset.pasosFuera = 'tipo nombre';
+}
+
+/**
+ * Marca la opción `valor` del campo `nombre` (radio, select u oculto) y
+ * avisa el cambio. false si el campo no la tiene.
+ */
+function _ponerValor(form, nombre, valor) {
+  const radio = [...form.querySelectorAll(`input[type="radio"][name="${nombre}"]`)].find(r => r.value === valor);
+  const campo = radio ?? form.querySelector(`[name="${nombre}"]`);
+  if (!campo) return false;
+  if (radio) radio.checked = true;
+  else if (campo.tagName === 'SELECT' && ![...campo.options].some(o => o.value === valor)) return false;
+  else if (campo.type === 'hidden' && campo.value !== valor) return false;
+  else campo.value = valor;
+  campo.dispatchEvent(new Event('change', { bubbles: true }));
+  return true;
 }
 
 /** Lee el formulario, valida y guarda (o edita) el ingreso. */
@@ -267,8 +327,48 @@ function _ajustarSaldoCuenta(cuentaId, delta) {
   editar('cuentas', cuentaId, { saldo: (cuenta.saldo ?? 0) + delta });
 }
 
+/** Acredita la cuenta destino (espejo de un gasto, que la descuenta) y guarda el ingreso. */
+function _acreditarIngreso(ingreso) {
+  _ajustarSaldoCuenta(ingreso.cuentaId, +ingreso.monto);
+  return guardar('ingresosPuntuales', ingreso);
+}
+
+/**
+ * Anota un ingreso que ya se revisó en "¿Qué anotamos?" (ADR 275 D5).
+ * @param {Record<string, any>} datos Lo de `normalizarIngresoPuntual`.
+ * @param {{ repite?: { frecuencia: string, diaPago: number|null }|null, fijoId?: string|null,
+ *   cuentaNueva?: object|null }} [opciones] `repite`: además lo deja como
+ *   ingreso fijo. `fijoId`: es el de este mes de un fijo que ya existe (ADR
+ *   227 D5). `cuentaNueva`: la cuenta que hay que crear, con saldo 0.
+ * @returns {{ cuenta: string, deshacer: () => void }}
+ */
+export function anotarIngreso(datos, { repite = null, fijoId = null, cuentaNueva = null } = {}) {
+  const creada = cuentaNueva ? guardar('cuentas', cuentaNueva) : null;
+  const ingreso = normalizarIngresoPuntual({ ...datos, cuentaId: creada?.id ?? datos.cuentaId });
+  const fijo = repite ? guardar('ingresos', normalizarIngreso({
+    descripcion: ingreso.descripcion, monto: ingreso.monto, categoria: ingreso.categoria, cuentaId: ingreso.cuentaId, ...repite,
+  })) : null;
+  if (fijo || fijoId) ingreso.ingresoId = fijo?.id ?? fijoId;
+  const { id } = _acreditarIngreso(ingreso);
+  const pintar = () => { updSaldo(); renderListaIngresos(); renderListaIngresosPuntuales(); };
+  pintar();
+  return {
+    cuenta: (S.cuentas ?? []).find(c => c.id === ingreso.cuentaId)?.nombre ?? '',
+    deshacer: () => {
+      const plan = planDeshacer(S, id);
+      if (!plan.ok) { announce(plan.mensaje, 'assertive'); return; }
+      aplicarDeshacer(plan);
+      if (fijo) eliminar('ingresos', fijo.id);
+      // La cuenta que nació con este ingreso se va con él, si nada más la usa.
+      if (creada && !(S.cuentas.find(c => c.id === creada.id)?.saldo)) eliminar('cuentas', creada.id);
+      pintar();
+      announce('Listo: el ingreso no quedó anotado.');
+    },
+  };
+}
+
 /** Abre el modal de ingreso puntual en modo creación. */
-function _nuevoIngresoPuntual() {
+function _nuevoIngresoPuntual(el) {
   const overlay = document.getElementById('modal-ingreso-puntual');
   if (!overlay) return;
   const body = document.getElementById('modal-ingreso-puntual-body');
@@ -276,9 +376,21 @@ function _nuevoIngresoPuntual() {
     body.innerHTML = renderFormIngresoPuntual();
     const form = body.querySelector('#form-ingreso-puntual');
     if (form) {
-      // La fecha por defecto es hoy (se puede cambiar).
+      // La fecha por defecto es hoy (se puede cambiar). Un mensaje del banco
+      // (ADR 231 D2) manda el monto, la fecha (nunca futura), de quién y, si
+      // el banco que escribe tiene una sola cuenta tuya, esa cuenta.
+      const { monto, fecha, nota, cuentaId } = el?.dataset ?? {};
+      const radioCuenta = cuentaId ? form.querySelector(`input[name="cuentaId"][value="${CSS.escape(cuentaId)}"]`) : null;
+      if (radioCuenta) {
+        radioCuenta.checked = true;
+        radioCuenta.dispatchEvent(new Event('change', { bubbles: true }));
+      }
       const inputFecha = form.querySelector('[name="fecha"]');
-      if (inputFecha) inputFecha.value = hoy();
+      if (inputFecha) inputFecha.value = /^\d{4}-\d{2}-\d{2}$/.test(fecha ?? '') && fecha <= hoy() ? fecha : hoy();
+      const inputMonto = form.querySelector('[name="monto"]');
+      if (inputMonto && Number(monto) > 0) inputMonto.value = miles(Number(monto));
+      const inputDesc = form.querySelector('[name="descripcion"]');
+      if (inputDesc && nota) inputDesc.value = nota;
       form.addEventListener('submit', (e) => {
         e.preventDefault();
         _guardarIngresoPuntual();
@@ -300,7 +412,7 @@ function _nuevoIngresoPuntual() {
  * disponible, pero como acceso manual desde Mis cuentas (MC.18e), nunca
  * como oferta automática tras este formulario.
  */
-function _guardarIngresoPuntual() {
+async function _guardarIngresoPuntual() {
   const form = document.getElementById('form-ingreso-puntual');
   if (!form) return;
 
@@ -313,9 +425,22 @@ function _guardarIngresoPuntual() {
 
   const ingreso = normalizarIngresoPuntual(datos);
 
-  // Acreditar la cuenta destino (espejo de un gasto, que la descuenta).
-  _ajustarSaldoCuenta(ingreso.cuentaId, +ingreso.monto);
-  guardar('ingresosPuntuales', ingreso);
+  // MEJ.2c (ADR 227 D5): si parece un ingreso fijo que aún no llegó este
+  // mes, se pregunta si es ese. Unido (`ingresoId`), Finko lo da por
+  // recibido y no lo vuelve a pedir ni a proponer.
+  const fijo = ingresoFijoParecido(ingreso, S.ingresos, S.ingresosPuntuales);
+  if (fijo) {
+    const mes = nombreMes(Number(ingreso.fecha.slice(5, 7)) - 1).toLowerCase();
+    const es = await confirmar({
+      titulo:         `¿Es tu ${fijo.descripcion} de ${mes}?`,
+      mensaje:        'Lo tienes como ingreso fijo. Si es ese, Finko lo da por recibido este mes y no te lo vuelve a pedir.',
+      confirmarTexto: 'Sí, es ese',
+      cancelarTexto:  'No, es otro',
+    });
+    if (es === true) ingreso.ingresoId = fijo.id;
+  }
+
+  _acreditarIngreso(ingreso);
 
   const overlay = document.getElementById('modal-ingreso-puntual');
   if (overlay) cerrarModal(overlay);
@@ -348,7 +473,27 @@ async function _eliminarIngresoPuntual(el) {
 // ── REGISTRO ─────────────────────────────────────────────────────
 
 /** Registra los data-action del subsistema de ingresos. */
+/**
+ * IND.1 (ADR 224 D3): al abrir, los ingresos "Salario mínimo" que siguen con
+ * el valor de un año anterior pasan al del año vigente, con o sin auxilio
+ * según lo tenían. Lo ya recibido no cambia. Un aviso por ingreso actualizado.
+ *
+ * @param {Date} [fecha]
+ */
+export function ponerSalarioMinimoAlDia(fecha = new Date()) {
+  for (const ing of S.ingresos ?? []) {
+    const nuevo = salarioMinimoAlDia(ing, fecha);
+    if (!nuevo) continue;
+    editar('ingresos', ing.id, { monto: nuevo.monto });
+    mostrarToast({
+      titulo: `Tu salario mínimo ya tiene el valor de ${nuevo.anio}`,
+      detalle: `${ing.descripcion}: ahora recibes ${f(nuevo.monto)} ${cadaIngreso(ing.frecuencia)}${nuevo.conAuxilio ? ', con el auxilio de transporte' : ''}.`,
+    });
+  }
+}
+
 export function initAccionesIngresos() {
+  setTimeout(() => ponerSalarioMinimoAlDia(), 0);
   registrarAccion('nuevo-ingreso',   _nuevoIngreso);
   registrarAccion('editar-ingreso',  _editarIngreso);
   registrarAccion('eliminar-ingreso', _eliminarIngreso);

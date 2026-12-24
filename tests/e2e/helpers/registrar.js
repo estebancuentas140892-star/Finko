@@ -1,0 +1,85 @@
+/**
+ * helpers/registrar.js - llegar a las hojas de Registrar desde un test.
+ *
+ * Desde el ADR 275, en el teléfono el botón central abre "¿Qué anotamos?".
+ * La hoja de tejas y las hojas de voz, escáner y mensaje siguen siendo las
+ * del computador. Muchos tests las recorren con medidas de teléfono, porque
+ * también son las de una ventana angosta: se abren con el ancho del
+ * computador y enseguida vuelven al ancho del test.
+ */
+
+import { expect } from '@playwright/test';
+
+/**
+ * Abre la hoja de tejas y, si se pide, toca una.
+ * @param {import('@playwright/test').Page} page
+ * @param {string} [teja] El `data-kind` de la teja: 'gasto', 'escanear'...
+ */
+export async function abrirHojaDelComputador(page, teja = '') {
+  const antes = page.viewportSize();
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.evaluate(() => {
+    const b = document.createElement('button');
+    b.dataset.action = 'registrar-abrir-hoja';
+    document.body.appendChild(b);
+    b.click();
+    b.remove();
+  });
+  await expect(page.locator('#modal-registrar[data-open]')).toHaveCount(1);
+  if (teja) {
+    await page.click(`.registrar__tile[data-kind="${teja}"]`);
+    await expect(page.locator('#modal-registrar[data-open]')).toHaveCount(0);
+  }
+  await page.setViewportSize(antes);
+}
+
+/**
+ * Desde #fijos en el teléfono, abre un fijo y su ficha completa: las pausas
+ * con fechas, saltar un pago, lo que se copia y editar (ADR 277 D4).
+ * @param {import('@playwright/test').Page} page
+ * @param {string} [id] Sin él, el primero de la lista.
+ */
+export async function abrirFichaDelFijo(page, id = '') {
+  await page.locator(`#sec-compromisos [data-action="fijo-ver"]${id ? `[data-id="${id}"]` : ''}`).first().click({ timeout: 10_000 });
+  await page.locator('#modal-fijo [data-hoja="corregir"]').first().click();
+  await page.locator('#fijo-mini [data-action="fijo-datos"]').click();
+  await expect(page.locator('#modal-detalle-fila[data-open]')).toHaveCount(1);
+}
+
+/**
+ * Desde #deudas en el teléfono, abre una deuda y su ficha completa: el cupo,
+ * los avances, sus pagos y editar todo (ADR 283).
+ * @param {import('@playwright/test').Page} page
+ * @param {string} id
+ */
+export async function abrirFichaDeLaDeuda(page, id) {
+  await page.locator(`.deu-lista [data-id="${id}"]`).click({ timeout: 10_000 });
+  await page.locator('#modal-deuda[data-open] [data-hoja="corregir"]').click();
+  await page.locator('#deuda-mini [data-action="deuda-datos"]').click();
+  await expect(page.locator('#modal-detalle-fila[data-open]')).toHaveCount(1);
+}
+
+/** Desde #deudas en el teléfono, "Agregar una deuda" y con quién es. */
+export async function agregarDeuda(page, tipo = 'deuda-entidad') {
+  await page.locator('#lista-compromisos [data-action="deuda-agregar"]:not([data-quien])').click({ timeout: 10_000 });
+  await page.locator('#modal-compromiso[data-open] .deuda-con__op').nth(tipo === 'deuda-entidad' ? 0 : 1).click();
+}
+
+/**
+ * Hace una acción de Finko como si se tocara su botón. Desde el ADR 288 el +
+ * del teléfono ya no abre los formularios de cada sección, que siguen siendo
+ * los del computador y los de "Agregar".
+ * @param {import('@playwright/test').Page} page
+ * @param {string} accion
+ * @param {Record<string, string>} [datos] Los `data-` del botón.
+ */
+export async function hacer(page, accion, datos = {}) {
+  await page.waitForSelector('.section.active', { timeout: 10_000 });
+  await page.evaluate(([a, d]) => {
+    const b = document.createElement('button');
+    Object.assign(b.dataset, { action: a }, d);
+    document.body.appendChild(b);
+    b.click();
+    b.remove();
+  }, [accion, datos]);
+}

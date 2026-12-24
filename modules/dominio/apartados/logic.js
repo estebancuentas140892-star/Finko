@@ -64,7 +64,9 @@ export const PLANTILLAS_APARTADO = [
   { nombre: 'Alimento para mascotas',      icono: 'c-mascotas' },
   { nombre: 'Arena para gatos',            icono: 'c-mascotas' },
   { nombre: 'Veterinario',                 icono: 'c-salud' },
-  { nombre: 'Productos personales',        icono: 'c-cuidado' },
+  { nombre: 'Aseo personal',               icono: 'c-cuidado' },
+  { nombre: 'Aseo del hogar',              icono: 'c-hogar' },
+  { nombre: 'Ropa y zapatos',              icono: 'c-ropa' },
   { nombre: 'Útiles y uniformes',          icono: 'c-birrete' },
   { nombre: 'Matrícula escolar',           icono: 'c-libro' },
   { nombre: 'Mantenimiento del hogar',     icono: 'i-ajustes' },
@@ -78,19 +80,19 @@ export const PLANTILLAS_APARTADO = [
 
 /**
  * Las 6 plantillas que quedan a la vista al abrir el formulario (T4, hallazgo
- * A8, decisión V3). Las otras 14 siguen disponibles, plegadas en el
+ * A8, decisión V3). Las demás siguen disponibles, plegadas en el
  * `.form-details` que el mismo formulario ya usa para la recurrencia: veinte
  * chips medían 420px, el 34% de un formulario de 1.235px dentro de una hoja de
  * 776px, y empujaban "¿Cuánto necesitas reunir?" al borde del pliegue.
  * El catálogo completo no cambia: esto es composición, no curaduría.
  */
 export const PLANTILLAS_APARTADO_FRECUENTES = [
-  'SOAT',
-  'Impuestos',
-  'Impuesto predial',
-  'Útiles y uniformes',
+  'Aseo personal',
+  'Aseo del hogar',
+  'Ropa y zapatos',
   'Regalos',
-  'Navidad',
+  'SOAT',
+  'Útiles y uniformes',
 ];
 
 /** Icono por defecto cuando el usuario no elige uno. */

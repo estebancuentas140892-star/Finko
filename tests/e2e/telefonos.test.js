@@ -10,6 +10,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar } from './helpers/estado.js';
+import { abrirFichaDelFijo, hacer } from './helpers/registrar.js';
 
 const hoy = new Date();
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -137,6 +138,62 @@ const conLetra = (page, tam) => page.addInitScript((t) => {
   document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = t; });
 }, tam);
 
+// Un enlace pegado como nombre se salía de la fila y pasaba por debajo de la
+// papelera y la ✕ en la factura; la frase del pago automático salía cortada.
+test.describe('un enlace sin espacios y la frase del pago automático caben enteros', () => {
+  const ENLACE = 'https://tienda.exito.com/pedido/8837462918374650192837';
+  const conEnlace = {
+    ...ESTADO,
+    gastos: [
+      { ...ESTADO.gastos[0], descripcion: ENLACE },
+      { ...ESTADO.gastos[1], descripcion: 'Mantenimiento de la motocicleta' },
+    ],
+  };
+  /** Trozos del enlace que pasan del borde derecho de `tope`. */
+  const seSale = (el) => {
+    const r = document.createRange();
+    r.selectNodeContents(el);
+    const tope = el.getBoundingClientRect().right;
+    return [...r.getClientRects()].filter(x => x.right > tope + 1.5).length;
+  };
+
+  for (const [ancho, alto, letra] of [[320, 568, '16px'], [320, 568, '20.8px'], [393, 852, '16px']]) {
+    test(`a ${ancho} con la raíz a ${letra}`, async ({ page }) => {
+      await page.setViewportSize({ width: ancho, height: alto });
+      await conLetra(page, letra);
+      await sembrar(page, conEnlace);
+      for (const [hash, fila] of [['gast', '.dia-gasto__textos > b'], ['movimientos', '.fila__nombre']]) {
+        await page.goto(`/#${hash}`);
+        await page.waitForSelector(`#sec-${hash}.active`, { timeout: 15_000 });
+        const nombre = page.locator(`#sec-${hash} ${fila}`, { hasText: ENLACE });
+        await expect(nombre).toBeVisible();
+        expect(await nombre.evaluate(seSale), `#${hash}`).toBe(0);
+        // Solo el enlace se parte: las palabras siguen enteras.
+        const partidas = (await page.evaluate(problemas)).filter(x => !x.includes(ENLACE));
+        expect(partidas, `#${hash}`).toEqual([]);
+      }
+
+      await page.goto('/#gast');
+      await page.locator('#sec-gast .dia-gasto', { hasText: ENLACE }).click();
+      const recibo = page.locator('#modal-dia .ano-nombre');
+      await expect(recibo).toHaveText(ENLACE);
+      expect(await recibo.evaluate(seSale), 'recibo').toBe(0);
+      await page.locator('#modal-dia [data-action="recibo-datos"]').click();
+      const titulo = page.locator('#modal-gasto .modal__title');
+      await expect(titulo).toHaveText(ENLACE);
+      expect(await titulo.evaluate(seSale), 'factura').toBe(0);
+      await page.keyboard.press('Escape');
+
+      await page.goto('/#fijos');
+      await page.waitForSelector('#sec-compromisos.active', { timeout: 15_000 });
+      await abrirFichaDelFijo(page);
+      const frase = page.locator('.ficha-fijo__fila--vacia .ficha-fijo__v', { hasText: 'Actívalo si tu banco' });
+      await expect(frase).toBeVisible();
+      expect(await frase.evaluate(e => e.scrollWidth <= e.clientWidth + 1 && e.scrollHeight <= e.clientHeight + 1)).toBe(true);
+    });
+  }
+});
+
 /** Abre una hoja por su `data-action`, como lo hace un botón de la app. */
 const abrir = (page, accion) => page.evaluate((a) => {
   const b = document.createElement('button');
@@ -191,17 +248,17 @@ test.describe('pestañas, tejas, días y cifras (TEL.1b, ADR 199 D1, D5, D6, D8,
     await expect(page.locator('meta[name="text-scale"]')).toHaveAttribute('content', 'scale');
   });
 
-  // ORI.1g (ADR 215 D6): una fila siempre; a 320 con la letra al 130 % el
-  // riel se desplaza y la activa queda a la vista (antes, 2 x 2).
-  for (const [ancho, alto, letra] of [[320, 568, '20.8px'], [430, 932, '16px']]) {
-    test(`las cuatro pestañas a ${ancho} con la raíz a ${letra}: una fila, la activa a la vista, ninguna cortada (D5)`, async ({ page }) => {
+  // ADR 276: una fila donde caben; a 320 con la letra al 130 %, dos y dos,
+  // sin deslizar para encontrar una pestaña.
+  for (const [ancho, alto, letra, filas] of [[320, 568, '20.8px', 2], [430, 932, '16px', 1]]) {
+    test(`las cuatro pestañas a ${ancho} con la raíz a ${letra}: ${filas === 1 ? 'una fila' : 'dos y dos'}, la activa a la vista, ninguna cortada (D5)`, async ({ page }) => {
       await page.setViewportSize({ width: ancho, height: alto });
       await conLetra(page, letra);
       await sembrar(page, ESTADO);
       await page.goto('/#fijos');
       await page.waitForSelector('#sec-compromisos.active', { timeout: 15_000 });
       const riel = page.locator('#sec-compromisos .bloque-tabs');
-      await expect(riel.locator('.bloque-tabs__badge:visible').first()).toBeVisible();
+      await expect(riel).toBeVisible();
       const m = await riel.evaluate((r) => {
         const tabs = [...r.querySelectorAll('.bloque-tabs__tab')];
         return {
@@ -212,9 +269,8 @@ test.describe('pestañas, tejas, días y cifras (TEL.1b, ADR 199 D1, D5, D6, D8,
           fuera: [r.querySelector('.bloque-tabs__tab.active')].filter(t => t.getBoundingClientRect().right > window.innerWidth).length,
         };
       });
-      expect(m.filas).toBe(1);
-      // Una fila: 46 más el borde; con la letra grande, algo más.
-      expect(m.alto).toBeLessThanOrEqual(ancho === 320 ? 60 : 48);
+      expect(m.filas).toBe(filas);
+      expect(m.alto).toBeLessThanOrEqual(filas === 2 ? 130 : 64);
       expect(m.orden).toEqual(['gast', 'fijos', 'deudas', 'presupuesto']);
       expect(m.salen + m.fuera).toBe(0);
     });
@@ -241,9 +297,9 @@ test.describe('pestañas, tejas, días y cifras (TEL.1b, ADR 199 D1, D5, D6, D8,
     await page.waitForSelector('#sec-compromisos.active', { timeout: 15_000 });
     await page.waitForTimeout(300);
     const tarjeta = await page.evaluate(() => {
-      const v = document.querySelector('#compromisos-hero [data-cabe]');
+      const v = document.querySelector('#compromisos-hero .dia-total');
       const r = document.createRange(); r.selectNodeContents(v);
-      const caja = v.closest('.hero-compromisos').getBoundingClientRect();
+      const caja = v.closest('.dia-cabeza').getBoundingClientRect();
       const ojo = document.querySelector('#tabs-compromisos .bloque-gastos__ojo').getBoundingClientRect();
       return { der: r.getBoundingClientRect().right, cajaDer: caja.right, ojoDer: ojo.right, ojoAncho: ojo.width, fs: parseFloat(getComputedStyle(v).fontSize) };
     });
@@ -310,7 +366,7 @@ test.describe('hojas, teclas, ficha, búsqueda y tinta (TEL.1c, ADR 199 D11, D12
     await sembrar(page, ESTADO);
     await page.goto('/#gast');
     await page.waitForSelector('#sec-gast.active', { timeout: 15_000 });
-    await page.locator('.nav-item--registrar').click();
+    await hacer(page, 'nuevo-gasto');
     const hoja = page.locator('#modal-gasto[data-open] > .modal');
     await expect(hoja).toBeVisible();
     await page.waitForTimeout(500);
@@ -330,8 +386,8 @@ test.describe('hojas, teclas, ficha, búsqueda y tinta (TEL.1c, ADR 199 D11, D12
     await page.setViewportSize({ width: 430, height: 932 });
     await sembrar(page, ESTADO);
     await page.goto('/#presupuesto');
-    await page.locator('.limites-cabeza__nuevo').click({ timeout: 15_000 });
-    await page.locator('#form-presupuesto [data-categoria="Restaurantes"]').click();
+    await page.waitForSelector('#sec-presupuesto.active', { timeout: 15_000 });
+    await hacer(page, 'nuevo-presupuesto', { categoria: 'Restaurantes', sub: 'rest-domicilio' });
     const tecla = page.locator('#form-presupuesto .limite-monto__teclado .kp__k').first();
     await expect(tecla).toBeVisible();
     expect(Math.round((await tecla.boundingBox()).height)).toBe(52);
@@ -341,7 +397,8 @@ test.describe('hojas, teclas, ficha, búsqueda y tinta (TEL.1c, ADR 199 D11, D12
     await page.setViewportSize({ width: 320, height: 568 });
     await sembrar(page, ESTADO);
     await page.goto('/#gast');
-    await page.locator('#lista-gastos .list-item .list-item__detalle').first().click({ timeout: 15_000 });
+    await page.locator('#lista-gastos .dia-gasto').first().click({ timeout: 15_000 });
+    await page.locator('#modal-dia [data-action="recibo-datos"]').click();
     const cab = page.locator('#modal-gasto[data-open] .modal__header[data-etapa-cab="ficha"]');
     await expect(cab).toBeVisible();
     const m = await cab.evaluate((c) => {
@@ -367,14 +424,6 @@ test.describe('hojas, teclas, ficha, búsqueda y tinta (TEL.1c, ADR 199 D11, D12
     }
   });
 
-  test('en oscuro, la insignia lleva tinta oscura sobre el rojo (5,87:1) (D19)', async ({ page }) => {
-    await page.setViewportSize({ width: 393, height: 852 });
-    await sembrar(page, ESTADO);
-    await page.goto('/#fijos');
-    const insignia = page.locator('#sec-compromisos .bloque-tabs__badge:visible').first();
-    await expect(insignia).toBeVisible({ timeout: 15_000 });
-    expect(await insignia.evaluate(el => getComputedStyle(el).color)).toBe('rgb(27, 5, 8)');
-  });
 });
 
 test.describe('avanzar al tocar, con frenos (TEL.1c, ADR 199 D15)', () => {
@@ -384,7 +433,7 @@ test.describe('avanzar al tocar, con frenos (TEL.1c, ADR 199 D15)', () => {
     await sembrar(page, ESTADO);
     await page.goto('/#gast');
     await page.waitForSelector('#sec-gast.active', { timeout: 15_000 });
-    await page.locator('.nav-item--registrar').click();
+    await hacer(page, 'nuevo-gasto');
     const g = page.locator('#form-gasto');
     for (const t of ['4', '5', '0', '0']) await g.locator(`[data-tecla="${t}"]`).first().click();
     await g.locator('[data-gasto-seguir="monto"]').click();

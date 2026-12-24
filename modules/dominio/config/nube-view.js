@@ -7,7 +7,7 @@
 
 import { esc } from '../../infra/utils.js';
 import { haceCuanto } from '../../infra/nube.js';
-import { icon, isotipo } from '../../infra/icons.js';
+import { icon } from '../../infra/icons.js';
 
 /**
  * @typedef {Object} EstadoNubeVista
@@ -25,7 +25,7 @@ import { icon, isotipo } from '../../infra/icons.js';
 
 /** Mensaje humano de cada error. */
 export const MENSAJES_NUBE = {
-  'no-invitado':         'Ese correo no está invitado a la prueba. Pídele acceso a quien te compartió Finko.',
+  'no-invitado':         'Por ahora no se pueden crear cuentas nuevas. Inténtalo más tarde.',
   'codigo-invalido':     'El código no es válido o ya venció. Pide uno nuevo.',
   'demasiados-intentos': 'Muchos intentos seguidos. Espera unos minutos y vuelve a intentar.',
   'sin-red':             'Sin conexión. Revisa tu internet y vuelve a intentar.',
@@ -39,7 +39,7 @@ export const MENSAJES_NUBE = {
   'nino-sin-sincronizar': 'Este perfil todavía no llegó a la nube. Espera unos segundos y vuelve a intentar.',
   'fuera-del-nino':      'La nube no aceptó el cambio. Intenta de nuevo en un momento.',
   'autorizacion-nino':   'Marca las dos casillas para generar el código.',
-  'codigo-vacio':        'Escribe el código de 8 letras.',
+  'codigo-vacio':        'Escribe el código para entrar.',
 };
 
 // "Hace cuánto" vive en infra desde el ADR 121 (también lo usa la hoja del
@@ -64,7 +64,7 @@ function _accesoCorreo(e) {
           <label for="nube-correo" class="label">Tu correo</label>
           <input id="nube-correo" name="correo" class="input" type="email" inputmode="email"
                  autocomplete="email" placeholder="tucorreo@ejemplo.com" value="${esc(e.correo)}" required />
-          <p class="form-hint">Por ahora solo entran los correos invitados a la prueba.</p>
+          <p class="form-hint">Si aún no tienes cuenta, se crea sola con este correo.</p>
         </div>
         <div class="form-group form-group--checkbox">
           <label class="checkbox-row">
@@ -151,8 +151,8 @@ function _conectado(e) {
       </div>
       <div class="config-danger">
         <h3 class="config-danger__title">${icon('alert')} Borrar mi cuenta</h3>
-        <p class="config-danger__desc">Borra tu cuenta y todo lo que hay en la nube, también lo de tus niños. Para volver
-          a usarla necesitas una invitación nueva. Lo de este dispositivo se queda.</p>
+        <p class="config-danger__desc">Borra tu cuenta y todo lo que hay en la nube, también lo de tus niños. Puedes crear
+          otra cuando quieras. Lo de este dispositivo se queda.</p>
         <button type="button" class="btn btn-danger" data-action="nube-borrar-cuenta">Borrar mi cuenta</button>
       </div>`;
 }
@@ -252,33 +252,28 @@ export function htmlVincularNino(e) {
 }
 
 /**
- * La pantalla del teléfono del niño para entrar con el código (va dentro
- * del onboarding). Voz del niño: frases cortas (ADR 093 D6).
- * @param {{ error?: string, ocupado?: boolean }} e
+ * La hoja "Entra con tu familia": el código que saca el adulto en Ajustes,
+ * Familia. Sube sobre la primera pantalla de Finko (ui/onboarding.js).
+ * @param {{ error?: string, ocupado?: boolean, codigo?: string }} e
  * @returns {string}
  */
 export function htmlCodigoNino(e) {
   return `
-    <form id="form-nube-codigo-nino" novalidate>
-      <div class="onboarding__hero" aria-hidden="true">${isotipo()}</div>
-      <h2 class="onboarding__title">Entra con tu código</h2>
-      <p class="onboarding__desc">
-        Pídele a quien te cuida que abra Finko y vaya a Ajustes, Familia, Su teléfono.
-        Te va a dar un código de 8 letras.
-      </p>
-      <div class="form-group">
-        <label for="nube-codigo-nino" class="label">Tu código</label>
-        <input id="nube-codigo-nino" name="codigo" class="input nube-codigo-input" type="text"
-               autocomplete="one-time-code" autocapitalize="characters" spellcheck="false"
-               maxlength="12" placeholder="ABCD-2345" required />
+    <div class="pu-velo"></div>
+    <form class="pu-hoja" id="form-nube-codigo-nino" aria-labelledby="nube-codigo-titulo" novalidate>
+      <div class="pu-hoja__cabeza">
+        <h2 id="nube-codigo-titulo">Entra con tu familia</h2>
+        <button type="button" class="pu-hoja__cerrar" data-action="nube-codigo-nino-volver" aria-label="Cerrar">${icon('x')}</button>
       </div>
-      ${_error(e.error)}
-      <div class="onboarding__footer">
-        <button type="submit" class="btn btn-primary btn-lg" ${e.ocupado ? 'disabled' : ''}>
-          ${e.ocupado ? 'Entrando…' : 'Entrar'}
-        </button>
-        <button type="button" class="btn btn-ghost" data-action="nube-codigo-nino-volver">Volver</button>
+      <div class="pu-codigo">
+        <label for="nube-codigo-nino">Código</label>
+        <input id="nube-codigo-nino" name="codigo" type="text" value="${esc(e.codigo ?? '')}"
+               autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="12"
+               aria-required="true"${e.error ? ' aria-invalid="true" aria-describedby="nube-codigo-error"' : ''} />
+        ${e.error ? `<p class="pu-falta" id="nube-codigo-error" role="alert">${icon('alert')}<span>${esc(MENSAJES_NUBE[e.error] ?? MENSAJES_NUBE.servidor)}</span></p>` : ''}
       </div>
+      <p class="pu-hoja__ayuda">Son 8 letras o números. Pídelo a quien ya usa Finko en tu familia: está en Ajustes, Familia, Su teléfono.</p>
+      <button type="submit" class="pu-boton"${e.ocupado ? ' disabled' : ''}>${e.ocupado ? 'Entrando…' : 'Entrar'}</button>
     </form>`;
 }
 

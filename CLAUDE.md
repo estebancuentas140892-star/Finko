@@ -2,13 +2,13 @@
 
 > Punto de entrada para Claude Code y cualquier asistente de IA al abrir esta carpeta.
 > Acá vive la **norma**. Los procedimientos viven en `.claude/skills/`; la referencia, en `docs/`.
-> Revisado: 2026-12-16.
+> Revisado: 2026-12-24.
 
 ---
 
 ## 0. Qué es Finko
 
-PWA offline-first de gestión financiera personal para Colombia. Sin servidor, sin cuenta, sin sync: todo vive en `localStorage` (clave `fk_v1`). La cuenta opcional con nube en Supabase llega con la iniciativa NUBE ([ADR 096](docs/DECISIONS/096-finko-en-la-nube-con-supabase.md)). Vanilla JS con ES6 modules, **sin framework, sin build step, sin TypeScript**. Pensada para personas con poco conocimiento financiero, con normativa colombiana (SMMLV, UVT, GMF).
+PWA offline-first de gestión financiera personal para Colombia. Sin servidor, sin cuenta, sin sync: todo vive en `localStorage` (clave `fk_v1`), salvo los documentos que guarda el lector de recibos, en IndexedDB `fk_adjuntos` ([ADR 228](docs/DECISIONS/228-lector-de-documentos-en-el-telefono.md) D10). La cuenta opcional con nube en Supabase llega con la iniciativa NUBE ([ADR 096](docs/DECISIONS/096-finko-en-la-nube-con-supabase.md)). Vanilla JS con ES6 modules, **sin framework, sin build step, sin TypeScript**. Pensada para personas con poco conocimiento financiero, con normativa colombiana (SMMLV, UVT, GMF).
 
 Versión `v1.0.0`, estable y en producción. La fase actual es post-v1.0: mantenimiento y mejoras por sección, con un backlog que incluye dos decisiones de fondo aún abiertas (sincronización multidispositivo y tarjeta de crédito).
 
@@ -20,15 +20,17 @@ Leer solo lo que la tarea pide. La columna de la derecha evita el error más car
 
 | Documento | Cuándo leerlo | Qué NO buscar ahí |
 |---|---|---|
-| [`docs/README.md`](docs/README.md) | guía para personas: dónde buscar cada cosa | reglas, estado |
 | [`docs/HANDOFF.md`](docs/HANDOFF.md) | siempre, al arrancar: dónde estamos hoy, métricas, últimas 5 tareas | historia, workflow, comandos, runbooks |
+| [`docs/RELEVO.md`](docs/RELEVO.md) | **siempre, al arrancar y al parar:** qué está haciendo cada cuenta, pedidos a Claude Design, lo decidido en el chat | tareas sin empezar, historia |
+| [`docs/METODO.md`](docs/METODO.md) | **siempre, al arrancar:** el camino de un cambio, del chat a la app, y quién decide qué | qué se está haciendo hoy |
+| [`docs/DISENO.md`](docs/DISENO.md) | **antes de tocar una pantalla o pedirle algo a Claude Design:** cómo se ve, habla y se comporta Finko, y quién manda entre el lienzo y la app | valores exactos, componentes |
 | [`docs/BOARD.md`](docs/BOARD.md) | al elegir en qué trabajar | tareas cerradas: se borran al cerrar |
 | [`docs/contexto/`](docs/contexto/README.md) | **antes de tocar una sección**: qué piezas la componen, riesgos, pendientes | prioridades, cronología |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | secciones 1 a 12: capas, flujo de datos, EventBus, convenciones técnicas. **Sección 13 (mapa operativo):** sección visible → carpeta → archivos clave, índice de estilos y síntoma → dónde mirar | el inventario archivo por archivo: eso lo responde `ls` |
 | [`docs/BUGS.md`](docs/BUGS.md) | errores abiertos, verificados contra el código | sospechas sin verificar: esas son tarjetas |
 | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | qué cambió y cuándo (mes corriente; meses cerrados en `docs/changelog/`) | por qué se decidió algo |
 | [`docs/DECISIONS/`](docs/DECISIONS/) | **por qué** se decidió algo, con alternativas rechazadas | estado de avance |
-| [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) | tarea de UI: tokens, componentes, tipografía | los valores exactos: están en `styles/tokens.css` |
+| [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) | el catálogo: tokens, componentes, reglas con número | los valores exactos: están en `styles/tokens.css` |
 | [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) | cómo se propone un cambio y qué se exige antes de commitear | arquitectura, runbooks |
 | [`docs/OPERACION.md`](docs/OPERACION.md) | deploy, dominio, constantes anuales, bump del SW, harness de perf | decisiones, estado |
 | [`docs/SECURITY.md`](docs/SECURITY.md) | **obligatorio antes de tocar dependencias** | otras operaciones |
@@ -40,31 +42,29 @@ Leer solo lo que la tarea pide. La columna de la derecha evita el error más car
 
 Reglas del usuario. Aplican siempre, sin pedirlas en cada sesión.
 
+**Dos cuentas, un solo hilo.** Finko se trabaja desde la cuenta de Esteban y la de Linay, que no ven los chats de la otra. Antes de empezar: leer [`docs/RELEVO.md`](docs/RELEVO.md) y los PR abiertos, también los borradores; si la otra cuenta ya tiene ese frente, no se repite. Al empezar, PR en borrador antes de programar. Al terminar o hacer una pausa, todo en GitHub y el relevo al día.
+
 **Una tarea a la vez.** No saltar al paso siguiente sin que la tarea activa esté verificada en la app y commiteada. La tarjeta "En proceso" no se abandona por ideas nuevas.
 
 **Toda idea nueva pasa por triaje antes de implementarse:** ¿ya existe?, ¿modifica algo aprobado?, ¿se integra a una iniciativa?, ¿depende de algo?, ¿se difiere? Tres reglas siempre activas: **continuidad** (no cambiar de frente a mitad de tarea), **fuente única** (una funcionalidad, una sola entrada canónica en el tablero) y **nunca revertir un ADR en silencio** (se dice y se decide con el usuario). El procedimiento completo: skill `triaje-tarea`.
 
 **Al cerrar, reportar para supervisar en la app**, en este orden: (1) qué archivos cambiaron, (2) qué cambió en cada uno, (3) cómo verificarlo en la app paso a paso, (4) qué tests lo cubren. Alcance honesto: lo que quedó fuera se dice.
 
+**Ningún pedido se aplica tal cual.** Antes de programar: decir qué otra función de la app toca y, si hay una idea mejor, proponerla con su porqué. Decide el usuario.
+
+**Todo cambio se prueba varias veces en los tres niveles** (Principiante, Intermedio y Avanzado), como lo usaría cada persona. Cómo: [`contexto/niveles.md`](docs/contexto/niveles.md).
+
 **El cierre de documentos y las compuertas de verificación:** skill `cerrar-tarea`. Es el punto único de ejecución; no se improvisa la secuencia.
 
 **Confirmar antes de cambios destructivos.** Eliminar archivos, force push, reescribir historial o borrar tests existentes: siempre confirmar antes.
 
-### Área responsable: Design vs. Code
-
-La clasificación depende de **qué cambia la tarea, no del nombre de la tarea**:
-
-- **Design:** cambios visuales, UX/UI, estilos, assets, interacción visual.
-- **Code:** lógica, datos, arquitectura, eventos, almacenamiento, cálculos, tests.
-- **Ambos:** cuando cambia experiencia y lógica a la vez.
-
-**El ADR es el único sobreviviente del handoff de diseño:** un mockup de Claude Design deja de mandar en cuanto su ADR se acepta; lo que queda como fuente de verdad es el ADR, no el archivo de diseño. Plantilla de tarjeta y detección de mala asignación: skill `triaje-tarea`.
+**Design, Code o ambos** lo decide qué cambia la tarea ([`METODO.md`](docs/METODO.md), sección 4). Un mockup deja de mandar cuando su ADR se acepta ([`DISENO.md`](docs/DISENO.md), sección 1).
 
 ### Estándar de comunicación
 
-Vigente desde 2026-07-25. Aplica a **toda respuesta en chat**, con cualquier interlocutor. Sustituye por completo la versión anterior de este bloque y deroga el "Bloque de cierre bajo demanda".
+Vigente desde 2026-07-25. Aplica a **toda respuesta en chat**, con cualquier interlocutor.
 
-**Estilo Carver Nicola: decisiones antes que explicaciones.** Escribir para acelerar la siguiente decisión, no para demostrar conocimiento. Una idea fuerte vale más que diez explicaciones.
+**Estilo Carver Nicola: decisiones antes que explicaciones.** Escribir para acelerar la siguiente decisión, no para demostrar conocimiento.
 
 - No narrar el razonamiento. No repetir contexto ya conocido. No resumir lo que el usuario acaba de pegar.
 - Si una frase no cambia una decisión, se elimina.
@@ -95,7 +95,7 @@ Si no existe, el primer paso de la tarea es el análisis profundo y **escribir e
 
 ## 4. Reglas innegociables (ADN)
 
-1. **Vanilla JS sin build step** - no agregar bundlers, TS, frameworks.
+1. **Vanilla JS sin build step** - no agregar bundlers, TS, frameworks. Única excepción: al publicar, `scripts/publicar.js` junta los archivos ([ADR 294](docs/DECISIONS/294-los-archivos-se-juntan-al-publicar.md)).
 2. **Offline-first** - el SW garantiza operación sin red.
 3. **Sin servidor propio; nube opcional** - cada dispositivo guarda todo en `localStorage` (clave `fk_v1`) y es la copia que manda. Con cuenta, Supabase sincroniza una copia ([ADR 096](docs/DECISIONS/096-finko-en-la-nube-con-supabase.md), rige desde NUBE.1).
 4. **Singleton `S` mutable** - no reactivity, no proxies.
@@ -106,7 +106,7 @@ Si no existe, el primer paso de la tarea es el análisis profundo y **escribir e
 9. **`logic.js` sin DOM** - funciones puras, testeables en happy-dom/Node.
 10. **Ningún dominio importa a otro** - comunicación por EventBus.
 11. **Lenguaje humano, neutral y profesional** - claro y sin jerga, pero serio y accesible para cualquier edad. Voz "tú" (tuteo, no voseo ni usted), "dinero" (no "plata"). Ej: "Tu dinero disponible hoy" antes que "Saldo disponible". Ver [ADR 003](docs/DECISIONS/003-tono-neutral-profesional.md).
-12. **Constantes legales con fecha de revisión** - SMMLV, UVT y auxilio de transporte (anuales). Los indicadores de alta frecuencia (ej. usura trimestral) quedan fuera del alcance por costo de mantenimiento (ver [ADR 004](docs/DECISIONS/004-eliminar-tasa-usura.md)).
+12. **Datos externos según cada cuánto cambian** - primero se busca una API. **Anuales** (SMMLV, UVT, auxilio de transporte): si no hay API, a mano en `constants.js` con fecha de revisión. **Más frecuentes** (inflación, usura, dólar): si no hay API, no se implementan; nunca una tabla ni una cifra fija de respaldo (ver [ADR 225](docs/DECISIONS/225-inflacion-y-usura-al-dia.md) D5, que supera el 004).
 
 Tocar cualquiera de estas reglas requiere un ADR en `docs/DECISIONS/` y discusión explícita.
 
@@ -142,15 +142,7 @@ Aplica a **todo texto** del proyecto: respuestas en chat, commits, comentarios d
 
 **Estado:** limpieza terminada, cero U+2014 y U+2013 en archivos trackeados. La verificación es la compuerta 3 de la skill `cerrar-tarea`.
 
-**Formato de los documentos.** Que cualquier persona entienda un documento de un vistazo:
-
-1. Abrir con **"Para qué sirve este archivo"** en 2 a 4 viñetas.
-2. Pasos en orden: lista numerada. Elementos sueltos: viñetas. Datos con columnas: tabla.
-3. Párrafos de 3 líneas como máximo; lo que pase de ahí se parte en viñetas.
-4. Un documento con más de 5 secciones lleva una lista **"Contenido"** al principio.
-5. La historia (qué cambió y cuándo) va al CHANGELOG, nunca al encabezado del documento.
-
-Aplica a lo que se escriba o reescriba desde el 2026-12-16 (ORD.2). ADR, CHANGELOG y fichas de contexto conservan su plantilla.
+**Formato de los documentos** (desde ORD.2): [METODO](docs/METODO.md), sección 7.
 
 ---
 

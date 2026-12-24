@@ -9,6 +9,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
+import { hacer } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -36,7 +37,7 @@ test.describe('AHO.4b (ADR 216): nueva meta con la tarjeta viva', () => {
     await sembrar(page, estadoBase({ cuentas: CUENTAS, ingresos: INGRESOS, metas: [] }));
     await page.goto('/#metas');
     await page.waitForSelector('#sec-metas.active', { timeout: 10_000 });
-    await page.locator('[data-action="nueva-meta"]:visible').first().click();
+    await hacer(page, 'nueva-meta');
     const form = page.locator('#form-meta');
     await expect(form).toHaveAttribute('data-pregunta-actual', 'nombre');
     await expect(form).toHaveAttribute('data-papel-viva', 'metas');
@@ -106,7 +107,7 @@ test.describe('AHO.4b (ADR 216): nueva meta con la tarjeta viva', () => {
     await sembrar(page, estadoBase({ cuentas: CUENTAS, ingresos: INGRESOS, metas: [] }));
     await page.goto('/#metas');
     await page.waitForSelector('#sec-metas.active', { timeout: 10_000 });
-    await page.locator('[data-action="nueva-meta"]:visible').first().click();
+    await hacer(page, 'nueva-meta');
     const form = page.locator('#form-meta');
     await form.locator('#meta-nombre').fill('Bicicleta de ruta');
     await form.locator('[data-preguntas-seguir]').click();

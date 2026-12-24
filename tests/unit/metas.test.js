@@ -1628,11 +1628,11 @@ describe('renderListaMetas() en el teléfono (ADR 133 D5)', () => {
     expect(maestria.querySelector('.bolsa-circulo')).toBeNull();
   });
 
-  it('sin aportes con fecha, la cumplida dice "Meta lograda"; al final va "Nueva meta"', () => {
+  it('sin aportes con fecha, la cumplida dice "Meta lograda"; una nueva es del + (ADR 288)', () => {
     renderListaMetas();
     expect(document.querySelector('.meta-linea[data-id="maestria"] .meta-linea__dato').textContent).toBe('Meta lograda');
     const lista = document.getElementById('lista-metas');
-    expect(lista.lastElementChild.querySelector('.metas-nueva__btn').dataset.action).toBe('nueva-meta');
+    expect(lista.querySelector('[data-action="nueva-meta"]')).toBeNull();
     expect(lista.querySelector('.bolsa-pista')).toBeNull();
   });
 
@@ -1642,7 +1642,7 @@ describe('renderListaMetas() en el teléfono (ADR 133 D5)', () => {
     const lista = document.getElementById('lista-metas');
     expect(lista.querySelector('.vacio-corto .tino-sol')).not.toBeNull();
     expect(lista.querySelector('.vacio-corto__titulo').textContent).toBe('Ponle fecha a lo que quieres lograr');
-    expect(lista.querySelector('.vacio-corto__primaria').dataset.action).toBe('nueva-meta');
+    expect(lista.querySelector('.vacio-corto__primaria').dataset.action).toBe('registrar-segun-seccion');
     expect(lista.querySelector('.vacio-corto__primaria').textContent).toBe('Crear mi primera meta');
     expect(lista.querySelector('.puente').getAttribute('href')).toBe('#apartados');
     expect(lista.querySelector('.empty-state')).toBeNull();

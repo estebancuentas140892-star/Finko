@@ -38,12 +38,12 @@
 | Ancho de contenido y su centrado (INT.1a, D7, regla R77) | `styles/layout.css` | `.section { max-width: var(--fk-content-max); margin-inline: auto }` |
 | Tope de ancho (único consumidor: `.section`) | `styles/tokens.css` | `--fk-content-max: 1440px` |
 | Entrada de Movimientos en el sidebar (INT.1a, D6; movida de grupo por DSK.10b) | `index.html` | `.nav-item--no-mobile` con `href="#movimientos"`, grupo `nav-label-diario` |
-| Entrada de Movimientos en móvil (sin cambios desde DIS.6/C6) | `index.html` | `.mas-tile` con `href="#movimientos"` |
+| Entrada de Movimientos en móvil (sin cambios desde DIS.6/C6) | `index.html` | `.mas-parte` con `href="#movimientos"`, en `ui/menu-mas.js` |
 | Sub-nivel de las 4 hijas de Ahorro (INT.1b, D6) | `index.html` | `.nav-subnav#nav-subnav-ahorro`, `[hidden]` por defecto |
 | Despliegue del sub-nivel según el hash activo (INT.1b) | ver [`sistema-visual.md`](sistema-visual.md), dueño único de las anclas de navegación de `ui/shell.js` | `markActiveNav()`, `GRUPO_AHORRO` |
 | Indentación y borde del sub-nivel (INT.1b) | `styles/layout.css` | `.nav-subnav`, `.nav-item--sub` |
 | Clases de plataforma del nav | `styles/responsive.css` | `.nav-item--mobile-only`, `.nav-item--no-mobile` |
-| Disparador de Registrar en móvil: abre el alta de la sección activa o, sin alta, la hoja (NAV.D, [ADR 148](../DECISIONS/148-el-boton-central-registra-segun-la-seccion.md)) | `index.html`, `modules/ui/shell.js`, `modules/ui/actions.js` | `.nav-item--registrar.nav-item--mobile-only`, `altaDeSeccion()`, `_syncBotonCentral()`, acción `registrar-segun-seccion` |
+| Disparador de Registrar en móvil: abre "¿Qué anotamos?" en todas partes ([ADR 288](../DECISIONS/288-un-solo-formulario-desde-el-mas.md)) | `index.html`, `modules/ui/anotar-puerta.js` | `.nav-item--registrar.nav-item--mobile-only`, acción `registrar-segun-seccion` |
 | Hoja de registrar (existe en el DOM en las dos plataformas) | `index.html` | `#modal-registrar` |
 | Ancho de modal en escritorio (INT.1f, D8): 840px, `--onboarding` se excluye a mano | `styles/modals.css` | `.modal`, `.modal--sm/--lg/--xl/--mas/--onboarding` |
 | Grid de 2 columnas del `<form>` en escritorio (INT.1f, D8): emparejamiento vía `:has()` | `styles/responsive.css` | bloque "ESCRITORIO (>= 1024px): formulario de modal a dos columnas" |

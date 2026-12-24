@@ -36,6 +36,7 @@ import { registrarAccion } from '../../ui/actions.js';
 import { abrirModal, cerrarModal } from '../../ui/modales.js';
 import { hoy, f } from '../../infra/utils.js';
 import { confirmar } from '../../ui/confirm.js';
+import { mostrarToast } from '../../ui/toast.js';
 import { resolverPagoConSelector, cuentaHabitualDe, mensajeSinSaldo } from '../../infra/cuenta-helper.js';
 import { tejaDePago } from '../../infra/fila-pago.js';
 import { htmlPapelPago } from '../../ui/papel.js';
@@ -43,6 +44,7 @@ import { renderBannerProposito } from '../../ui/proposito.js';
 import { debitosAutomaticosVencidos, creditosAutomaticosVencidos, resolverDebitosContraCuentas, MESES_CATCHUP_AUTOMATICOS } from './logic.js';
 import { renderAgenda, renderFormAutomaticos, navegarMes, mostrarDia, abrirDia, soltarDia, marcarEntradaSeccion, resumenMesVisible, diaSeleccionado, resetearVistaAlMesActual } from './view.js';
 import { alternarPagados, cerrarPagados } from './telefono.js';
+import { initRecordatorios } from './hoja-recordatorio.js';
 import { alternarMontosOcultos } from '../../infra/privacidad.js';
 
 // ── HANDLERS DE NAVEGACIÓN ───────────────────────────────────────
@@ -160,6 +162,14 @@ function _mostrarDia(el) {
  * realidad del banco. No "corregir" esto descontando en la fecha del gasto: los
  * saldos no son históricos.
  *
+ * LEC.4c (ADR 228 D9): desde un recibo escaneado, el botón trae además
+ * `data-monto` y `data-fecha`: el pago lleva el valor del recibo (el fijo
+ * sigue con el suyo) y su fecha si es de ese mes y no es futura.
+ *
+ * ADR 257: con `data-actualizar-valor` (la factura de una cuenta que cambia
+ * cada mes, como la luz o el internet), el fijo queda además con el valor
+ * pagado, y un aviso dice "Antes $X, ahora $Y" con "Deshacer".
+ *
  * @param {HTMLElement} el - botón con data-id del compromiso y data-mes del mes visible.
  */
 const _MESES_LARGOS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -177,8 +187,12 @@ async function _marcarPagadoGastoFijo(el) {
   // mes visible no viraba y el botón seguía invitando a re-clickear.
   const prefijo = el.dataset.mes || _prefijoMesActual();
 
-  const fechaPago = fechaPagoDelMes(comp, prefijo);
-  if (!fechaPago) return; // mes futuro o prefijo inválido: no hay nada que pagar
+  const fechaDelMes = fechaPagoDelMes(comp, prefijo);
+  if (!fechaDelMes) return; // mes futuro o prefijo inválido: no hay nada que pagar
+  const fechaRecibo = String(el.dataset.fecha ?? '');
+  const fechaPago = /^\d{4}-\d{2}-\d{2}$/.test(fechaRecibo) && fechaRecibo.startsWith(`${prefijo}-`) && fechaRecibo <= hoy()
+    ? fechaRecibo
+    : fechaDelMes;
 
   // Verificar que no esté pagado ya ese mes (defensa ante doble clic).
   // GAS.12b (ADR 187 D2): pagado es que todos sus vencimientos del mes tengan
@@ -197,7 +211,9 @@ async function _marcarPagadoGastoFijo(el) {
     cobro = await pedirCobroDeFijos([{ comp }]);
     if (!cobro) return;
   }
-  const monto = cobro ? cobro.reales[comp.id] : (Number(comp.monto) || 0);
+  // Un fijo en otra moneda no toma el valor del recibo: lo dice "¿Cuánto te cobraron?".
+  const delRecibo = cobro ? 0 : Number(el.dataset.monto) || 0;
+  const monto = cobro ? cobro.reales[comp.id] : (delRecibo > 0 ? delRecibo : Number(comp.monto) || 0);
 
   // Elegir la cuenta preferida (si hay varias) y resolver el reparto-fallback.
   // HF.2a: el selector abre en la cuenta del último pago de este compromiso.
@@ -240,11 +256,42 @@ async function _marcarPagadoGastoFijo(el) {
     }
   }
 
-  aplicarPagosCompromisos([{ comp, fecha: fechaPago, partes: splits, ...(cobro ? { cotizacion: cobro.cotizaciones[comp.moneda] } : {}) }]);
+  // LEC.5b (ADR 232 D6): el documento del recibo con que se pagó.
+  const adjuntoId = el.dataset.adjuntoId || null;
+  aplicarPagosCompromisos([{ comp, fecha: fechaPago, partes: splits, adjuntoId, ...(cobro ? { cotizacion: cobro.cotizaciones[comp.moneda] } : {}) }]);
+
+  const antes = Number(comp.monto) || 0;
+  const actualiza = 'actualizarValor' in el.dataset && delRecibo > 0 && delRecibo !== antes;
+  if (actualiza) editar('compromisos', comp.id, { monto: delRecibo });
 
   renderAgenda();
   updSaldo();
   announce(`Pago de ${f(monto)} registrado para "${comp.descripcion}".`);
+  if (actualiza) _avisarValorNuevo(comp, antes, delRecibo);
+}
+
+/**
+ * ADR 257: el fijo tomó el valor de su factura. El aviso lo dice y
+ * "Deshacer" le devuelve el de antes (el pago queda registrado).
+ * @param {{ id: string, descripcion: string }} comp
+ * @param {number} antes
+ * @param {number} ahora
+ */
+function _avisarValorNuevo(comp, antes, ahora) {
+  mostrarToast({
+    titulo: `${comp.descripcion}: antes ${f(antes)}, ahora ${f(ahora)}`,
+    detalle: 'Tu gasto fijo quedó con el valor de esta factura.',
+    accion: {
+      texto: 'Deshacer',
+      alTocar: () => {
+        const c = S.compromisos.find(x => x.id === comp.id);
+        if (!c || Number(c.monto) !== ahora) return;
+        editar('compromisos', comp.id, { monto: antes });
+        renderAgenda();
+        announce(`${comp.descripcion} vuelve a ${f(antes)}.`);
+      },
+    },
+  });
 }
 
 // ── HANDLERS: PAGOS AUTOMÁTICOS (PA.1a, ADR 052) ────────────────
@@ -496,6 +543,8 @@ export function initAgenda() {
   registrarAccion('agenda-mostrar-dia',       _mostrarDia);
   registrarAccion('agenda-marcar-pagado-fijo', _marcarPagadoGastoFijo);
   registrarAccion('agenda-distribuir-ingreso', _distribuirDesdeAgenda);
+  // MEJ.6c (ADR 292): crear, cambiar y llevar al teléfono un recordatorio.
+  initRecordatorios();
 
   // ADR 211 D8: fuera del mes en curso, "Volver a hoy" trae el mes de hoy.
   registrarAccion('agenda-volver-hoy', () => {
@@ -593,7 +642,9 @@ export function initAgenda() {
   EventBus.on('state:change', ({ section }) => {
     // MT.6d: el plan de aportes de una meta (generado/regenerado por Metas)
     // también se pinta acá, así que un cambio de metas repinta el calendario.
-    if (section === 'compromisos' || section === 'ingresos' || section === 'gastos' || section === 'metas') {
+    // MEJ.6c: y los recordatorios propios.
+    if (section === 'compromisos' || section === 'ingresos' || section === 'gastos' || section === 'metas'
+      || section === 'recordatorios') {
       programarRender(_renderReactivo);
     }
   });

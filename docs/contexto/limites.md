@@ -1,12 +1,14 @@
 # Ficha de contexto: Límites de gasto
 
-> Revisado: 2026-12-04 (ORI.1d).
+> Revisado: 2026-12-23 (LIM.3).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md).
 > El dominio se llama `presupuesto` en el código; "Límites de gasto" es el nombre de cara al usuario (para no confundirlo con Apartados: guardar dinero vs. vigilar cuánto sale).
 
 ---
 
+> **LIM.3 (2026-12-23, [ADR 290](../DECISIONS/290-limites-dice-cuanto-queda.md)):** el teléfono tiene su propia pantalla ([`limites-telefono.md`](limites-telefono.md)). Lo que esta ficha dice bajo 1024 px es historia, salvo el formulario de una sola parte. "Cerca" es desde el 80 % en toda la app.
+>
 > **GAS.7b (2026-11-18, [ADR 179](../DECISIONS/179-gastos-en-cuatro-pestanas.md) D2 y D6):** bajo 1024 px la lente abre con su tarjeta dorada ("Te queda en noviembre", la barra y "Usaste $X de $Y · N límite pasado"), con el mes del bloque y el ojo de la sección: `_renderHeroLimites()` en `presupuesto/view.js` y `resumenLimitesDelMes()` en `logic.js`. Los grupos por estado llegan con GAS.7f.
 
 ## La sección completa: tres grupos con tratamiento asimétrico por rol (MC.8, ADR 019)
@@ -37,12 +39,12 @@
 | Fijos no esenciales, fuente única | `modules/core/constants.js` | `CATEGORIAS_AGENDA_NO_ESENCIALES` | LIM.1b: Streaming y Suscripciones, lista cerrada del [ADR 014](../DECISIONS/014-taxonomia-categorias-transversal.md) |
 | Lado ejecutado (puro) | `modules/dominio/presupuesto/logic.js` | `idsFijosNoEsenciales()` | Set de ids que `ejecutadoPorGrupoDelMes` y `desgloseNecesidadesDelMes` usan para mandar el pago a Estilo de vida |
 | Lado asignado (puro) | `modules/dominio/tesoreria/logic/distribucion.js` | `calcularFijosNoEsencialesMensuales()` | subconjunto de `calcularGastosFijosMensuales`; `sugerirDistribucionIngreso` lo resta del piso de Necesidades |
-| Límite pasado o al 75 % en Inicio | `modules/ui/atencion-hoy.js` | `_contenidoLimites()`, bloque "Novedades" | el motor de avisos (`limite-excedido`, `limite-alerta`); `renderPanelLimites()` se retiró con INI.1 ([ADR 149](../DECISIONS/149-inicio-centro-de-atencion-rapida.md) D2) |
+| Límite pasado o al 80 % en Inicio | `modules/ui/atencion-hoy.js` | `_contenidoLimites()`, bloque "Novedades" | el motor de avisos (`limite-excedido`, `limite-alerta`); `renderPanelLimites()` se retiró con INI.1 ([ADR 149](../DECISIONS/149-inicio-centro-de-atencion-rapida.md) D2) |
 | Abrir modal (crear / editar) | `modules/dominio/presupuesto/index.js` | `_nuevoPresupuesto(el)`, `_editarPresupuesto(el)`, `_setTitulo()` | el título del modal se escribe al abrir, como en el resto de los dominios |
 | Cableado del formulario | `modules/dominio/presupuesto/index.js` | `_wireForm()` | submit + listener de `change` en `.chips-cat` que actualiza la pista del monto |
 | Guardar | `modules/dominio/presupuesto/index.js` | `_guardarPresupuesto(form)` | pasa `S.categoriasPersonalizadas` a `validarPresupuesto` |
 | Mensajes por rol (puro) | `modules/dominio/presupuesto/logic.js` | `generarMensajesLimites()` | ids `categoria-<nombre>` para los de categoría; `grupo-*` para los de grupo |
-| Progreso y estado de un tope | `modules/dominio/presupuesto/logic.js` | `calcularProgreso()`, `UMBRAL_ALERTA`, `UMBRAL_EXCEDIDO` | 75% / 100% |
+| Progreso y estado de un tope | `modules/dominio/presupuesto/logic.js` | `calcularProgreso()`, `UMBRAL_ALERTA`, `UMBRAL_EXCEDIDO` | 80 % / 100 % |
 | Categorías huérfanas (puro) | `modules/dominio/presupuesto/logic.js` | `categoriasSinPresupuesto()` | agrupa **cualquier** categoría con gasto del mes, incluidas las internas |
 | Validación | `modules/dominio/presupuesto/logic.js` | `validarPresupuesto(datos, existentes, idActual, personalizadas)` | 4.º parámetro para las categorías propias del usuario |
 | Estilos de la sección | `styles/components/analysis.css` | `.grupos-resumen*`, `.grupo-card*`, `.estilo-limites*`, `.envelope*` | comparte `.analisis-grupo` con Análisis |

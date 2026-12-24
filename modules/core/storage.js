@@ -12,6 +12,7 @@ import { S, EventBus, createInitialState } from './state.js';
 import {
   ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida, CATEGORIAS_AGENDA, RENOMBRES_CATEGORIA_AGENDA, TIPOS_LLAVE,
   RENOMBRES_CATEGORIA_GASTO_V59, RENOMBRES_CATEGORIA_GASTO, SUBCATEGORIAS_A_CARRO, SUBCATEGORIAS_UNIDAS,
+  CATEGORIAS_NUEVAS_V61,
 } from './constants.js';
 
 /** Clave de localStorage. Bumpear con cuidado: implica migración. */
@@ -21,10 +22,19 @@ const STORAGE_KEY = 'fk_v1';
 const DEBOUNCE_MS = 200;
 
 /** Versión esperada del schema en memoria. */
-const SCHEMA_VERSION = 60;
+const SCHEMA_VERSION = 61;
 
 /** Timer interno del debounce. Variable de módulo - nunca en window. */
 let _saveTimer = null;
+
+/**
+ * true tras borrar todo o restaurar un respaldo: la página se recarga y, hasta
+ * entonces, ningún save() escribe (Etapa 1, ADR 226 D1). Cancelar el guardado
+ * pendiente no alcanzaba: una tarea en segundo plano (el dólar del día, la
+ * nube) llamaba a save() en los 800 ms previos a la recarga, el `pagehide` lo
+ * escribía y la recarga resucitaba los datos borrados. `loadData()` lo reabre.
+ */
+let _sellado = false;
 
 /**
  * Límite conservador de caracteres (UTF-16) que asumimos para localStorage
@@ -944,6 +954,35 @@ function _migrate(raw) {
     }
   }
 
+  // v60 → v61: categorías nuevas (CAT.5, ADR 259 D7). Una categoría propia
+  // que se llama como una de las nuevas de su sección ("Tecnología" en
+  // Gastos, "Parqueadero" en fijos) se retira y sus registros toman la de
+  // Finko, como hizo v55. Idempotente: sin propias que choquen, no hace nada.
+  if ((typeof data._version === 'number' ? data._version : 1) < 61 && Array.isArray(data.categoriasPersonalizadas)) {
+    const clave = (s) => String(s ?? '').trim().toLocaleLowerCase('es').normalize('NFD').replace(/\p{Diacritic}/gu, '');
+    const nativas = { gasto: new Map(), fijo: new Map() };
+    for (const [seccion, lista] of Object.entries(CATEGORIAS_NUEVAS_V61)) for (const c of lista) nativas[seccion].set(clave(c), c);
+    const cambio = { gasto: new Map(), fijo: new Map() };
+    data.categoriasPersonalizadas = data.categoriasPersonalizadas.filter(c => {
+      const seccion = c?.seccion === 'fijo' ? 'fijo' : 'gasto';
+      const nativa = c && nativas[seccion].get(clave(c.nombre));
+      if (nativa) cambio[seccion].set(c.nombre, nativa);
+      return !nativa;
+    });
+    for (const g of Array.isArray(data.gastos) ? data.gastos : []) {
+      if (g && cambio.gasto.has(g.categoria)) g.categoria = cambio.gasto.get(g.categoria);
+    }
+    for (const p of Array.isArray(data.presupuestos) ? data.presupuestos : []) {
+      if (p && cambio.gasto.has(p.categoria)) p.categoria = cambio.gasto.get(p.categoria);
+    }
+    for (const c of Array.isArray(data.compromisos) ? data.compromisos : []) {
+      if (!c || c.tipo !== 'fijo' || !cambio.fijo.has(c.categoria)) continue;
+      const nativa = cambio.fijo.get(c.categoria);
+      if (c.descripcion === c.categoria) c.descripcion = nativa;
+      c.categoria = nativa;
+    }
+  }
+
   if (typeof data._version !== 'number' || data._version < SCHEMA_VERSION) {
     data._version = SCHEMA_VERSION;
   }
@@ -960,6 +999,7 @@ function _migrate(raw) {
  * Nunca lanza excepción al caller.
  */
 export function loadData() {
+  _sellado = false;
   const stored = localStorage.getItem(STORAGE_KEY);
 
   if (stored == null) {
@@ -984,6 +1024,7 @@ export function loadData() {
  * Llamadas sucesivas reinician el temporizador - sólo el último estado se escribe.
  */
 export function save() {
+  if (_sellado) return;
   if (_saveTimer != null) clearTimeout(_saveTimer);
   _saveTimer = setTimeout(_flush, DEBOUNCE_MS);
 }
@@ -1024,6 +1065,7 @@ export function estadoCuota() {
 /** Escribe S a localStorage inmediatamente. Sólo se invoca desde el timer. */
 function _flush() {
   _saveTimer = null;
+  if (_sellado) return;
   const serializado = JSON.stringify(S);
   try {
     localStorage.setItem(STORAGE_KEY, serializado);
@@ -1114,6 +1156,8 @@ export function restaurarBlob(texto) {
   }
 
   _falloUltimoGuardado = false;
+  // Quien llama recarga: hasta entonces, nada escribe S encima del respaldo.
+  _sellado = true;
   return 'ok';
 }
 
@@ -1125,10 +1169,13 @@ export function restaurarBlob(texto) {
  *
  * Cancelar el guardado pendiente es parte del contrato: sin eso, un save()
  * agendado antes del borrado reescribía `fk_v1` en los 200 ms siguientes y la
- * recarga resucitaba los datos que el usuario acababa de borrar.
+ * recarga resucitaba los datos que el usuario acababa de borrar. Y sellar
+ * también (ADR 226 D1): un save() posterior, de una tarea en segundo plano,
+ * hacía lo mismo.
  */
 export function borrarTodo() {
   _cancelarPendiente();
+  _sellado = true;
   localStorage.clear();
   _falloUltimoGuardado = false;
   _ultimoNivelCuota = 'ok';

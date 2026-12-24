@@ -14,7 +14,7 @@
  *   lupa y el ojo; sin frase ni primario espejo (crear es el botón central).
  */
 
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import {
   LENTES_BLOQUE_GASTOS,
   htmlBloqueGastos,
@@ -22,7 +22,6 @@ import {
   sincronizarBloqueGastos,
   sincronizarOjos,
   initBloqueGastos,
-  irABuscar,
   primerMesFinko,
   filasHojaMeses,
   irAMesDelBloque,
@@ -35,10 +34,11 @@ import { totalesDiaADiaDelAnio } from '../../modules/dominio/gastos/logic.js';
 import { htmlMesDelRotulo } from '../../modules/infra/mes-bloque.js';
 import { htmlOjoTarjeta } from '../../modules/infra/privacidad.js';
 import { resumenLimitesDelMes } from '../../modules/dominio/presupuesto/logic.js';
-import { EventBus, S } from '../../modules/core/state.js';
+import { S } from '../../modules/core/state.js';
 import {
   mesBloque, navegarMesBloque, irAMesActualBloque,
   prefijoMesBloque, rangoMesBloque, etiquetaMesBloque, etiquetaCortaMesBloque, esMesActualBloque,
+  vigilarCambioDeMes,
 } from '../../modules/infra/mes-bloque.js';
 
 const HOY = '2026-08-15';
@@ -114,6 +114,54 @@ describe('mes-bloque', () => {
     const { anio, mes } = mesBloque();
     navegarMesBloque((2028 - anio) * 12 + (1 - mes));
     expect(rangoMesBloque().hasta).toBe('2028-02-29');
+  });
+});
+
+describe('mes-bloque: el mes nuevo llega solo (MES.1, ADR 235 D2 y D3)', () => {
+  afterEach(() => { vi.useRealTimers(); irAMesActualBloque(); });
+
+  it('con la app abierta del 30 de noviembre al 1 de diciembre, el reloj pasa a diciembre', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 10, 30, 22, 0));
+    irAMesActualBloque();
+    expect(prefijoMesBloque()).toBe('2026-11');
+    vi.setSystemTime(new Date(2026, 11, 1, 7, 0));
+    expect(prefijoMesBloque()).toBe('2026-12');
+    expect(esMesActualBloque()).toBe(true);
+  });
+
+  it('un mes elegido a mano se respeta mientras el calendario siga en el mismo mes', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 10, 10));
+    irAMesActualBloque();
+    navegarMesBloque(-2);
+    vi.setSystemTime(new Date(2026, 10, 20));
+    expect(prefijoMesBloque()).toBe('2026-09');
+    vi.setSystemTime(new Date(2026, 11, 2));
+    expect(prefijoMesBloque()).toBe('2026-12');
+  });
+
+  it('vigilarCambioDeMes() repinta al volver a la vista en otro mes, y solo entonces', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 10, 30, 22, 0));
+    const repintar = vi.fn();
+    const doc = new globalThis.EventTarget();
+    doc.visibilityState = 'visible';
+    doc.defaultView = null;
+    vigilarCambioDeMes(repintar, doc);
+
+    doc.dispatchEvent(new Event('visibilitychange'));
+    expect(repintar).not.toHaveBeenCalled();
+
+    vi.setSystemTime(new Date(2026, 11, 1, 7, 0));
+    doc.visibilityState = 'hidden';
+    doc.dispatchEvent(new Event('visibilitychange'));
+    expect(repintar).not.toHaveBeenCalled();
+
+    doc.visibilityState = 'visible';
+    doc.dispatchEvent(new Event('visibilitychange'));
+    doc.dispatchEvent(new Event('visibilitychange'));
+    expect(repintar).toHaveBeenCalledTimes(1);
   });
 });
 
@@ -203,14 +251,15 @@ describe('sincronizarBloqueGastos()', () => {
 
   // GAS.13d (ADR 188 D4): una insignia roja con el número; el conteo
   // también lo dice el nombre accesible.
-  it('avisa lo vencido con una insignia con el número y lo cuenta en el nombre accesible', () => {
+  it('avisa lo vencido con un ícono (ADR 276 D6) y lo cuenta en el nombre accesible', () => {
     sincronizarBloqueGastos({ vencidosFijos: 2, vencidasDeudas: 1, excedidos: 1 });
 
     expect(badge('fijos').hidden).toBe(false);
-    expect(badge('fijos').textContent).toBe('2');
+    expect(badge('fijos').querySelector('.icon')).not.toBeNull();
+    expect(badge('fijos').textContent).toBe('');
     expect(badge('fijos').classList.contains('bloque-tabs__badge--punto')).toBe(false);
     expect(tab('fijos').getAttribute('aria-label')).toBe('Fijos, 2 vencidos');
-    expect(badge('deudas').textContent).toBe('1');
+    expect(badge('deudas').querySelector('.icon')).not.toBeNull();
     expect(tab('deudas').getAttribute('aria-label')).toBe('Deudas, 1 cuota vencida');
   });
 
@@ -218,7 +267,7 @@ describe('sincronizarBloqueGastos()', () => {
     sincronizarBloqueGastos({ vencidosFijos: 0, vencidasDeudas: 0, excedidos: 3 });
 
     expect(badge('presupuesto').hidden).toBe(false);
-    expect(badge('presupuesto').textContent).toBe('3');
+    expect(badge('presupuesto').querySelector('.icon')).not.toBeNull();
     expect(tab('presupuesto').getAttribute('aria-label')).toBe('Límites, 3 límites pasados');
   });
 
@@ -234,7 +283,7 @@ describe('sincronizarBloqueGastos()', () => {
     sincronizarBloqueGastos({ vencidosFijos: 0, vencidasDeudas: 0, excedidos: 0 });
 
     expect(badge('fijos').hidden).toBe(true);
-    expect(badge('fijos').textContent).toBe('');
+    expect(badge('fijos').innerHTML).toBe('');
     expect(tab('fijos').getAttribute('aria-label')).toBe('Fijos');
     expect(tab('deudas').getAttribute('aria-label')).toBe('Deudas');
     expect(tab('presupuesto').getAttribute('aria-label')).toBe('Límites');
@@ -300,7 +349,7 @@ describe('cabecera en una fila (GAS.4a, ADR 157 D1)', () => {
     expect([...bloque.children].map(el => el.className)).toEqual(['bloque-gastos__cab', 'bloque-tabs']);
     expect(bloque.querySelector('.bloque-gastos__titulo').textContent).toBe('Gastos');
     expect([...bloque.querySelectorAll('.bloque-gastos__cab button')].map(b => b.dataset.action))
-      .toEqual(['para-que-sirve', 'bloque-buscar', 'bloque-saldo-visibilidad']);
+      .toEqual(['para-que-sirve', 'buscar-abrir', 'bloque-saldo-visibilidad']);
   });
 
   it('GAS.18 (ADR 205 D2): el ojo de la cabecera tapa su pestaña; Fijos y Deudas, cada una el suyo', () => {
@@ -326,30 +375,9 @@ describe('cabecera en una fila (GAS.4a, ADR 157 D1)', () => {
     }
   });
 
-  it('GAS.13d: la lupa de una pestaña abre Movimientos con su apartado y el mes', () => {
-    montar();
-    const oyente = vi.fn();
-    EventBus.on('movimientos:ver', oyente);
-    irABuscar(document.querySelector('#tabs-gast [data-action="bloque-buscar"]'));
-    EventBus.off?.('movimientos:ver', oyente);
-    expect(oyente).toHaveBeenCalledTimes(1);
-    const filtros = oyente.mock.calls[0][0];
-    expect(filtros.dominio).toBe('gastos');
-    expect(filtros.desde).toMatch(/^\d{4}-\d{2}-01$/);
-    expect(filtros.hasta).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-  });
-
   it('el ojo de una tarjeta tapa la sección donde está (ADR 166)', () => {
     document.body.innerHTML = '<section id="sec-presupuesto"><div class="hero-limites"><button data-action="bloque-saldo-visibilidad"></button></div></section>';
     expect(claveDelOjo(document.querySelector('[data-action="bloque-saldo-visibilidad"]'))).toBe('presupuesto');
-  });
-
-  it('la lupa de Inicio va al historial sin filtros por EventBus', () => {
-    const oyente = vi.fn();
-    EventBus.on('movimientos:ver', oyente);
-    irABuscar();
-    expect(oyente).toHaveBeenCalledWith({});
-    EventBus.off('movimientos:ver', oyente);
   });
 });
 

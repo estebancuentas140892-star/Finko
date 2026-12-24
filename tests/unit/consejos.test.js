@@ -1,0 +1,274 @@
+/**
+ * consejos.test.js - "Finko te aconseja" de Inicio en el teléfono (ADR 286).
+ *
+ * Cubre:
+ * - consejoDeHoy(): cuál sale, en qué orden y por nivel; los siete primeros
+ *   días sin ritmo; quien no anota no recibe cuentas inventadas; las cifras
+ *   de las deudas son las de Deudas.
+ * - "Ahora no": una semana, y ese día no sale otro.
+ * - El HTML: una frase o explicado según el nivel, y nada de dinero con el ojo puesto.
+ * - Los botones: guardar en el fondo, poner un límite, y deshacer los dos.
+ */
+
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { S } from '../../modules/core/state.js';
+import { f } from '../../modules/infra/utils.js';
+import { dineroDeInicio } from '../../modules/infra/inicio.js';
+import { planDeDeudas } from '../../modules/dominio/compromisos/logic/deudas-plan.js';
+import { miles } from '../../modules/dominio/compromisos/deudas-textos.js';
+import { dispatch } from '../../modules/ui/actions.js';
+import { comoVaElMes, consejoDeHoy, cuantoGuardar, dejadosVigentes, limiteParaEmpezar } from '../../modules/ui/consejos-cuales.js';
+import { mostrarToast } from '../../modules/ui/toast.js';
+import { htmlConsejo, htmlPorque, htmlVideo, initConsejos } from '../../modules/ui/consejos.js';
+
+vi.mock('../../modules/ui/toast.js', () => ({ mostrarToast: vi.fn() }));
+
+const HOY = '2026-12-22'; // martes
+const dom = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
+const limpio = el => el.textContent.replace(/\s+/g, ' ').trim();
+
+let n = 0;
+const gasto = (categoria, monto, fecha, o = {}) => ({ id: `g${++n}`, categoria, monto, fecha, cuentaId: 'a', ...o });
+const fijo = (id, diaPago, monto = 45_000, o = {}) => ({ id, descripcion: id, tipo: 'fijo', categoria: 'Celular', monto, frecuencia: 'Mensual', diaPago, activo: true, fechaCreacion: '2026-12-20', ...o });
+const deuda = (id, saldo, cuota, tasa, diaPago, o = {}) => ({ id, descripcion: id, tipo: 'deuda-entidad', categoria: 'Libre inversión', saldoTotal: saldo, cuotaMensual: cuota, tasa, tasaUnidad: 'EA', diaPago, frecuencia: 'Mensual', activo: true, fechaCreacion: '2026-12-20', ...o });
+const cuenta = (id, nombre, saldo) => ({ id, nombre, banco: nombre, tipo: 'Ahorros', saldo, activa: true });
+const dosDeudas = () => [deuda('Davivienda', 5_856_000, 410_000, 0.182, 28), deuda('Bancolombia', 710_000, 162_000, 0.253, 29, { categoria: 'Tarjeta de crédito' })];
+const conMama = () => [...dosDeudas(), deuda('Mi mamá', 300_000, 0, 0, null, { tipo: 'deuda-personal' })];
+const deTodo = () => [gasto('Mercado', 120_000, '2026-12-01'), gasto('Salud', 44_000, '2026-12-10'), gasto('Ropa', 50_000, '2026-12-21')];
+const cafes = (dias = ['09', '14', '18', '22']) => dias.map(d => gasto('Café', 9_500, `2026-12-${d}`, { nota: 'Café con pan' }));
+
+function estado(o = {}) {
+  return { config: {}, cuentas: [cuenta('a', 'Nequi', 420_000), cuenta('b', 'Efectivo', 60_000)], compromisos: [fijo('Celular', 26)], gastos: deTodo(), presupuestos: [], ahorro: { fondoEmergencia: { activo: false, metaMeses: 3, montoActual: 0 }, aportes: [] }, ...o };
+}
+function consejo(st, { nivel = 'principiante', hoyISO = HOY, ...o } = {}) {
+  const datos = { compromisos: st.compromisos, gastos: st.gastos, hoyISO };
+  return consejoDeHoy(st, {
+    hoyISO, nivel, dinero: dineroDeInicio({ disponible: st.cuentas.reduce((s, c) => s + c.saldo, 0), ahorro: st.ahorro, ...datos }), deudas: () => planDeDeudas(datos), ...o,
+  });
+}
+
+describe('consejoDeHoy(): las deudas', () => {
+  it('dice la forma que conviene con las cifras de Deudas', () => {
+    const st = estado({ compromisos: conMama() });
+    const { plan, debes } = planDeDeudas({ ...st, hoyISO: HOY });
+    const c = consejo(st);
+    expect(c).toMatchObject({ clave: 'deudas', titulo: 'Te conviene la avalancha', boton: { texto: 'Ver mi plan' } });
+    expect(c.parrafos[0]).toContain(`Debes ${f(debes)}. Si sigues igual, pagarías ${f(miles(plan.solo.intereses))} en intereses`);
+    expect(c.parrafos[1]).toBe(`Es pagar primero la deuda que más interés cobra: la tarjeta. Cuando puedas poner ${f(100_000)} más al mes, ahorrarías cerca de ${f(miles(plan.ahorra))}.`);
+    expect(c.frase).toContain('más al mes a la tarjeta, ahorrarías');
+  });
+
+  it('si las dos formas dan el mismo orden, dice cuál pagar', () => {
+    expect(consejo(estado({ compromisos: dosDeudas() })).titulo).toBe('Te conviene pagar primero la tarjeta');
+  });
+
+  it('con una vencida, primero ponerse al día', () => {
+    const compromisos = conMama();
+    compromisos[0] = { ...compromisos[0], diaPago: 18, fechaCreacion: '2026-12-01' };
+    const c = consejo(estado({ compromisos }));
+    expect(c).toMatchObject({ clave: 'deudas-vencida', titulo: 'Primero ponte al día con Davivienda' });
+    expect(c.porque.textos[0]).toBe('Davivienda va primero porque ya venció. Después sigue la tarjeta, que es la que más interés cobra.');
+    expect(consejo(estado({ compromisos }), { nivel: 'avanzado' }).frase).toBe('Davivienda venció y ahora va primero en tu plan. Cuando te pongas al día, sigue la tarjeta.');
+  });
+
+  it('si el dinero no alcanza, la hoja pide no abonar de más', () => {
+    expect(consejo(estado({ compromisos: dosDeudas() })).porque.aviso).toMatch(/^Este mes te faltan .* No abones de más todavía\.$/);
+  });
+
+  it('calla si ya eligió una forma, si falta un interés o si es Avanzado y nada cambió', () => {
+    const compromisos = dosDeudas();
+    expect(consejo(estado({ compromisos, config: { planDeudas: { forma: 'bolaNieve' } } }))?.clave).not.toBe('deudas');
+    expect(consejo(estado({ compromisos: [compromisos[0], { ...compromisos[1], tasa: null }] }))?.clave).not.toBe('deudas');
+    expect(consejo(estado({ compromisos }), { nivel: 'avanzado' })).toBeNull();
+  });
+});
+
+describe('consejoDeHoy(): los gastos', () => {
+  it('lo pequeño que se repite, con su ritmo desde el día 8', () => {
+    const c = consejo(estado({ gastos: [...deTodo(), ...cafes()] }));
+    expect(c).toMatchObject({ clave: 'hormiga:Café', titulo: `Llevas 4 cafés este mes: ${f(38_000)}` });
+    expect(c.parrafos[0]).toBe(`A este ritmo serían cerca de ${f(54_000)} en diciembre.`);
+    expect(c.porque.filas[0]).toEqual({ nombre: 'Café con pan', dato: 'Martes 22', monto: 9_500 });
+  });
+
+  it('del 1 al 7 no calcula a cuánto llegaría', () => {
+    const gastos = [...['20', '27'].map(d => gasto('Café', 9_500, `2026-12-${d}`)), ...['02', '04'].map(d => gasto('Café', 9_500, `2027-01-${d}`))];
+    const c = consejo(estado({ gastos }), { hoyISO: '2027-01-05' });
+    expect(c.titulo).toBe(`Llevas 2 cafés este mes: ${f(19_000)}`);
+    expect(c.parrafos[0]).toBe('Enero apenas empieza. Desde el día 8 te decimos a cuánto llegarías.');
+    expect(c.porque.compara.barras).toHaveLength(1);
+  });
+
+  it('no insiste si ya tiene límite o si dijo que es una necesidad', () => {
+    const gastos = [...deTodo(), ...cafes()];
+    expect(consejo(estado({ gastos, presupuestos: [{ id: 'p', categoria: 'Café', montoMensual: 60_000 }] })).clave).not.toBe('hormiga:Café');
+    expect(consejo(estado({ gastos: [...deTodo(), ...cafes().map(g => ({ ...g, caracter: 'necesidad' }))] })).clave).not.toBe('hormiga:Café');
+  });
+
+  it('tres servicios de video, por mes y por año', () => {
+    const video = [['Netflix', 44_900], ['Disney+', 27_200], ['Prime Video', 22_900]].map(([d, m]) => fijo(d, 30, m, { categoria: 'Streaming' }));
+    const c = consejo(estado({ compromisos: video }));
+    expect(c).toMatchObject({ clave: 'video', titulo: `Pagas tres servicios de video: ${f(95_000)} al mes`, parrafos: [`En un año son ${f(1_140_000)}.`, expect.any(String)] });
+    expect(consejo(estado({ compromisos: video.slice(1) })).clave).not.toBe('video');
+  });
+
+  it('gastó menos que el mes pasado, a la misma fecha; y no lo celebra si en total gastó más', () => {
+    const antes = [gasto('Restaurantes', 186_000, '2026-11-10'), gasto('Restaurantes', 90_000, '2026-11-28')];
+    const ahora = [gasto('Restaurantes', 150_000, '2026-12-02'), gasto('Mercado', 5_000, '2026-12-21')];
+    const cuentas = [cuenta('a', 'Nequi', 60_000)];
+    const c = consejo(estado({ cuentas, gastos: [...antes, ...ahora] }));
+    expect(c).toMatchObject({ buena: true, cerrar: 'Cerrar', titulo: `Gastaste ${f(36_000)} menos en restaurantes que el mes pasado` });
+    expect(c.parrafos[0]).toBe(`Vas en ${f(150_000)}. En noviembre, a esta fecha, ibas en ${f(186_000)}.`);
+    expect(consejo(estado({ cuentas, gastos: [...antes, ...ahora, gasto('Ropa', 300_000, '2026-12-20')] }))?.buena).toBeUndefined();
+  });
+});
+
+describe('consejoDeHoy(): lo que sobra', () => {
+  it('guardar una parte chica, y cuánto le queda por día', () => {
+    const c = consejo(estado());
+    expect(c).toMatchObject({ clave: 'emergencia', guarda: 50_000 });
+    expect(c.parrafos).toEqual([`Has gastado ${f(214_000)} en 22 días. Si sigues igual, te sobrarían cerca de ${f(338_000)} este mes.`, `Con ${f(50_000)} guardados te quedan ${f(38_500)} para cada día.`]);
+    expect([30_000, 338_000, 90_000_000].map(cuantoGuardar)).toEqual([0, 50_000, 500_000]);
+  });
+
+  it('no lo pide con un pago vencido, con el fondo completo ni si ya guardó este mes', () => {
+    const fondo = o => estado({ ahorro: { fondoEmergencia: { activo: true, metaMeses: 3, montoActual: 10_000 }, aportes: [], ...o } });
+    expect(consejo(fondo()).clave).toBe('emergencia');
+    expect(consejo(estado(), { hayVencidos: true })).toBeNull();
+    expect(consejo(fondo({ aportes: [{ id: 'x', monto: 1, fecha: '2026-12-03' }] }))).toBeNull();
+    expect(consejo(fondo({ fondoEmergencia: { activo: true, metaMeses: 3, montoActual: 200_000 } }))).toBeNull();
+  });
+
+  it('quien no anota no recibe cuentas inventadas: se le dice qué falta', () => {
+    expect(consejo(estado({ gastos: [] }))).toMatchObject({ clave: 'pocos', titulo: 'Todavía no podemos aconsejarte', boton: { accion: 'nuevo-gasto' } });
+    // Dejó de anotar hace diez días: no es que gaste poco.
+    expect(consejo(estado({ gastos: [gasto('Mercado', 90_000, '2026-11-20'), gasto('Mercado', 90_000, '2026-12-12')] })).clave).toBe('pocos');
+    expect(comoVaElMes([gasto('Mercado', 1, '2026-12-12'), gasto('Mercado', 1, '2026-12-21')], HOY)).toMatchObject({ anota: true, conRitmo: false });
+  });
+
+  it('Intermedio: cuánto queda por día; Principiante ya lo lee arriba', () => {
+    expect(consejo(estado({ gastos: [] }), { nivel: 'intermedio' }).frase).toBe(`Te quedan ${f(435_000)} para 10 días: cerca de ${f(43_500)} por día.`);
+  });
+});
+
+describe('consejoDeHoy(): lo que también está en "Ten cuidado"', () => {
+  const avances = { tipo: 'avances-seguidos', monto: 800_000, extra: { cuantos: 2 } };
+  const ropa = (monto = 85_000) => ({ tipo: 'limite-alerta', nombre: 'Ropa', monto, extra: { asignado: 100_000 } });
+
+  it('avances seguidos: qué puede esperar, antes que lo demás', () => {
+    const c = consejo(estado(), { nivel: 'intermedio', avisos: [ropa(), avances] });
+    expect(c).toMatchObject({ clave: 'avances', boton: { texto: 'Ver gastos', href: '#gast' } });
+    expect(c.frase).toBe('Antes de pedir otro avance, mira qué gasto puede esperar a enero. El avance cobra interés desde el primer día.');
+    expect(limpio(dom(htmlPorque(c, { oculto: false })))).toContain(`2 avances con tarjetaEn los últimos tres meses${f(800_000)}`);
+  });
+
+  it('un límite que se acerca: cuánto queda; el último día del mes ya no', () => {
+    expect(consejo(estado(), { nivel: 'intermedio', avisos: [ropa()] }).frase).toBe(`En Ropa te quedan ${f(15_000)} hasta el 31. Si no es urgente, deja la próxima compra para enero.`);
+    expect(consejo(estado(), { avisos: [ropa(100_000)] }).clave).toBe('emergencia');
+    expect(consejo(estado(), { hoyISO: '2026-12-31', avisos: [ropa()] })?.clave).not.toBe('limite:Ropa');
+    const o = consejo(estado(), { oculto: true, avisos: [ropa()] });
+    expect(htmlConsejo(o, { nivel: 'principiante' }) + htmlPorque(o, { oculto: true })).not.toMatch(/\$\s?\d/);
+  });
+});
+
+describe('"Ahora no"', () => {
+  const con = consejosDejados => estado({ config: { consejosDejados } });
+  it('una semana sin ese consejo, y ese día ninguno', () => {
+    expect(consejo(con({ otro: HOY }))).toBeNull();
+    expect(consejo(con({ emergencia: '2026-12-16' }))).toBeNull();
+    expect(consejo(con({ emergencia: '2026-12-15' })).clave).toBe('emergencia');
+  });
+  it('dejadosVigentes(): bota lo viejo y guarda un mes la buena noticia', () => {
+    expect(dejadosVigentes({ video: '2026-12-10', deudas: '2026-12-20', 'menos:Ropa': '2026-12-01', futuro: '2027-01-02' }, HOY)).toEqual({ deudas: '2026-12-20', 'menos:Ropa': '2026-12-01' });
+  });
+});
+
+describe('el HTML', () => {
+  it('Principiante lee título y explicación; Intermedio, una frase', () => {
+    const c = consejo(estado());
+    expect(dom(htmlConsejo(c, { nivel: 'principiante' })).querySelector('.cons-titulo').textContent).toBe(c.titulo);
+    const i = dom(htmlConsejo(c, { nivel: 'intermedio' }));
+    expect(i.querySelector('.cons-titulo')).toBeNull();
+    expect(i.querySelector('.cons-frase').textContent).toBe(c.frase);
+    expect([...i.querySelectorAll('button')].map(b => b.textContent)).toEqual(['Guardarlos', 'Ver por qué', 'Ahora no']);
+    expect(htmlConsejo(null, { nivel: 'intermedio' })).toBe('');
+  });
+
+  it('con el ojo puesto no sale ninguna cifra, en ningún consejo', () => {
+    const video = ['Netflix', 'Disney+', 'Prime Video'].map(d => fijo(d, 30, 44_900, { categoria: 'Streaming' }));
+    const casos = [estado(), estado({ compromisos: dosDeudas() }), estado({ gastos: [...deTodo(), ...cafes()] }), estado({ compromisos: video })];
+    for (const st of casos) {
+      for (const nivel of ['principiante', 'intermedio']) {
+        const c = consejo(st, { nivel, oculto: true });
+        expect(htmlConsejo(c, { nivel }), c.clave).not.toMatch(/\$\s?\d/);
+        expect(htmlPorque(c, { oculto: true }), c.clave).not.toMatch(/\$\s?\d|width:/);
+      }
+    }
+    expect(htmlVideo([{ c: video[0], id: 'x', nombre: 'Netflix', cuando: 'Cada mes, el 30', monto: 44_900, alMes: 44_900 }], { oculto: true })).not.toMatch(/\$\s?\d/);
+  });
+
+  it('un nombre escrito por la persona se escapa', () => {
+    const compromisos = dosDeudas();
+    compromisos[0].descripcion = '<img src=x>';
+    expect(dom(htmlPorque(consejo(estado({ compromisos })), { oculto: false })).querySelector('img')).toBeNull();
+  });
+});
+
+it('limiteParaEmpezar(): entre lo que lleva y lo que llegaría a ser', () => {
+  expect(limiteParaEmpezar([...deTodo(), ...cafes()], 'Café', HOY)).toEqual({ gastado: 38_000, propuesto: 45_000 });
+});
+
+describe('los botones', () => {
+  let antes;
+  const toca = (accion, datos = {}) => dispatch({ dataset: { action: accion, ...datos } }, new Event('click'));
+  const deshacer = () => mostrarToast.mock.lastCall[0].accion.alTocar();
+  beforeEach(() => {
+    vi.useFakeTimers({ now: new Date(`${HOY}T10:00:00`) });
+    antes = { ...S };
+    document.body.innerHTML = '<div id="inicio"></div><div class="modal-overlay" id="modal-consejo"><div class="modal"><div id="consejo-cuerpo"></div></div></div>';
+    Object.assign(S, estado());
+    const pintar = () => { document.getElementById('inicio').innerHTML = htmlConsejo(consejo(S), { nivel: 'principiante' }); };
+    initConsejos(() => ({ consejo: consejo(S), dinero: dineroDeInicio({ disponible: 480_000, ahorro: S.ahorro, compromisos: S.compromisos, gastos: S.gastos, hoyISO: HOY }), oculto: false }), pintar);
+  });
+  afterEach(() => { vi.runAllTimers(); vi.useRealTimers(); Object.assign(S, antes); document.body.innerHTML = ''; });
+
+  it('guardar: empieza el fondo sin mover la cuenta, y se puede deshacer', () => {
+    toca('consejo-guardar');
+    expect(limpio(document.getElementById('consejo-resultado'))).toContain(`Te quedan ${f(385_000)}: ${f(38_500)} para cada día, hasta el 31.`);
+    toca('consejo-guardar-listo');
+    expect(S.ahorro.aportes).toMatchObject([{ monto: 50_000, fecha: HOY }]);
+    expect(S.ahorro.fondoEmergencia).toMatchObject({ activo: true, guardadoEn: { cuentaId: 'a' } });
+    expect(S.cuentas[0].saldo).toBe(420_000);
+    expect(S.config.consejosDejados).toEqual({ emergencia: HOY });
+    deshacer();
+    expect(S.ahorro).toEqual({ fondoEmergencia: { activo: false, metaMeses: 3, montoActual: 0 }, aportes: [] });
+    expect(S.config.consejosDejados).toBeUndefined();
+  });
+
+  it('guardar más de lo que hay en la cuenta no se puede', () => {
+    toca('consejo-guardar');
+    const campo = document.getElementById('consejo-monto');
+    campo.value = '500000';
+    campo.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(limpio(document.getElementById('consejo-resultado'))).toBe(`En Nequi tienes ${f(420_000)}. Escribe un valor menor o elige otra cuenta.`);
+    toca('consejo-guardar-listo');
+    expect(S.ahorro.aportes).toEqual([]);
+  });
+
+  it('ponerle un límite lo crea, y deshacer lo quita', () => {
+    S.gastos = [...deTodo(), ...cafes()];
+    toca('consejo-limite');
+    expect(document.getElementById('consejo-resultado').textContent).toBe(`Te quedarían ${f(7_000)} hasta el 31.`);
+    toca('consejo-limite-listo');
+    expect(S.presupuestos).toMatchObject([{ categoria: 'Café', montoMensual: 45_000, activo: true }]);
+    deshacer();
+    expect(S.presupuestos).toEqual([]);
+  });
+
+  it('"Ahora no" y deshacer', () => {
+    toca('consejo-dejar');
+    expect(S.config.consejosDejados).toEqual({ emergencia: HOY });
+    toca('consejo-deshacer');
+    expect(S.config.consejosDejados).toBeUndefined();
+  });
+});

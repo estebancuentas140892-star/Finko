@@ -8,6 +8,7 @@
  * - Coordinar logic.js + view.js sin hacer cálculos ni generar HTML aquí.
  */
 
+import { ponerSabido } from '../../ui/formulario-sabido.js';
 import { S, EventBus } from '../../core/state.js';
 import { guardar, editar, eliminar, genId } from '../../infra/crud.js';
 import { registrarAccion } from '../../ui/actions.js';
@@ -73,7 +74,7 @@ function _enfocarTrasRender(id) {
 
 // ── HANDLERS NUEVO / GUARDAR ─────────────────────────────────────
 
-function _nuevoPersonal() {
+function _nuevoPersonal(el) {
   const overlay = document.getElementById('modal-personal');
   if (!overlay) return;
   const titulo = overlay.querySelector('.modal__title');
@@ -94,6 +95,8 @@ function _nuevoPersonal() {
     for (const r of document.querySelectorAll('#form-personal input[name="cuentaId"]')) r.checked = false;
     _pintarPapelPrestamo(document.getElementById('form-personal'));
   }
+  const { nombre, monto, fecha } = el?.dataset ?? {};
+  ponerSabido(document.getElementById('form-personal'), { persona: nombre, monto, fechaLimite: fecha });
   abrirModal(overlay);
 }
 
@@ -362,33 +365,19 @@ function _pintarPapelPago(form, prestamo) {
     : '', cuenta ? `Entra a ${cuenta.nombre}. Cambiar` : null);
 }
 
-function _confirmarPagoPersonal() {
-  const form = document.getElementById('form-pago-personal');
-  if (!form) return;
-
-  const datosForm = new FormData(form);
-  const id    = form.dataset.id;
-  const monto = Number(datosForm.get('monto'));
-  const cuentaDestinoId = String(datosForm.get('cuentaId') ?? '').trim() || null;
-
-  const prestamo = S.personales.find(p => p.id === id);
-  if (!prestamo) return;
-
-  if (!Number.isFinite(monto) || monto <= 0) {
-    announce('Pon un monto mayor a 0.', 'assertive');
-    return;
-  }
-
-  const pendiente = calcularPendiente(prestamo);
-  if (pendiente <= 0) {
-    announce('Este préstamo ya está liquidado.', 'assertive');
-    return;
-  }
-
-  const desglose    = desglosarPago(prestamo, monto);
+/**
+ * Guarda el pago de un préstamo y lo suma a la cuenta donde entró.
+ * @param {object} prestamo
+ * @param {number} monto
+ * @param {string|null} cuentaDestinoId
+ * @param {string} [fecha]
+ */
+function _aplicarPagoPersonal(prestamo, monto, cuentaDestinoId, fecha) {
+  const { id } = prestamo;
+  const desglose    = desglosarPago(prestamo, monto, fecha);
   // PE.6b: la cuenta destino entra al abono del historial, no solo al saldo. Es
   // lo que permite saber después por dónde volvió el dinero de cada cobro.
-  const actualizado = aplicarPago(prestamo, monto, undefined, cuentaDestinoId);
+  const actualizado = aplicarPago(prestamo, monto, fecha, cuentaDestinoId);
   // ADR 143 D5: el abono nuevo trae su id (su fila en Movimientos lo usa).
   const abonoNuevo = actualizado.abonos?.at(-1);
   if (abonoNuevo && !abonoNuevo.id && abonoNuevo !== prestamo.abonos?.at(-1)) abonoNuevo.id = genId();
@@ -412,6 +401,57 @@ function _confirmarPagoPersonal() {
     _ajustarSaldoCuenta(cuentaDestinoId, desglose.aplicado);
     updSaldo();
   }
+
+  return { desglose, actualizado };
+}
+
+/**
+ * Anota lo que alguien pagó de lo que debe, ya revisado en "¿Qué anotamos?"
+ * (ADR 275 D5).
+ * @param {{ id: string, monto: number, cuentaId: string|null, fecha: string }} pago
+ * @returns {{ deshacer: () => void }}
+ */
+export function anotarPagoPersonal({ id, monto, cuentaId, fecha }) {
+  const antes = { ...S.personales.find(p => p.id === id) };
+  const { desglose } = _aplicarPagoPersonal(antes, monto, cuentaId, fecha);
+  renderListaPersonales();
+  return {
+    deshacer: () => {
+      editar('personales', id, {
+        abonos: [], liquidado: false, ultimoPago: null, capitalPagado: 0, interesPagado: 0, interesPendiente: 0, ...antes,
+      });
+      if (cuentaId) _ajustarSaldoCuenta(cuentaId, -desglose.aplicado);
+      updSaldo();
+      renderListaPersonales();
+      announce('Listo: el pago no quedó anotado.');
+    },
+  };
+}
+
+function _confirmarPagoPersonal() {
+  const form = document.getElementById('form-pago-personal');
+  if (!form) return;
+
+  const datosForm = new FormData(form);
+  const id    = form.dataset.id;
+  const monto = Number(datosForm.get('monto'));
+  const cuentaDestinoId = String(datosForm.get('cuentaId') ?? '').trim() || null;
+
+  const prestamo = S.personales.find(p => p.id === id);
+  if (!prestamo) return;
+
+  if (!Number.isFinite(monto) || monto <= 0) {
+    announce('Pon un monto mayor a 0.', 'assertive');
+    return;
+  }
+
+  const pendiente = calcularPendiente(prestamo);
+  if (pendiente <= 0) {
+    announce('Este préstamo ya está liquidado.', 'assertive');
+    return;
+  }
+
+  const { desglose, actualizado } = _aplicarPagoPersonal(prestamo, monto, cuentaDestinoId);
 
   const overlay = document.getElementById('modal-pago-personal');
   if (overlay) cerrarModal(overlay);

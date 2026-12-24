@@ -1,6 +1,8 @@
 # Ficha de contexto: Por pagar (antes Deudas)
 
-> Revisado: 2026-12-04 (ORI.1d).
+> Revisado: 2026-12-22 (DEU.3).
+>
+> **En el teléfono, la sección vive en [`deudas-telefono.md`](deudas-telefono.md)** (ADR 283): acá quedan el computador, los formularios y la tarjeta de crédito. Lo que esta ficha dice de la lista, el inventario y el plan "en el teléfono" es anterior.
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md).
 
@@ -48,15 +50,14 @@
 
 **Cambios realizados**:
 
+- 2026-12-22 DEU.3 ([ADR 283](../DECISIONS/283-deudas-dice-por-cual-empezar.md) D4): un pago baja la deuda sin su interés (`infra/interes-deuda.js`), también en el computador.
+- 2026-12-17 IND.2a ([ADR 225](../DECISIONS/225-inflacion-y-usura-al-dia.md) D4): una deuda con entidad cuya tasa supera la usura vigente lo dice en el aviso ámbar (`avisoTasaAlta(..., usura)`, `logic/modelo.js`; `usuraHoy()` en `compromisos/index.js`); sin usura vigente, no hay aviso.
 - 2026-12-16 USD.2 y MON.1: "Pagar varios" pide una tasa por moneda y lo que de verdad te cobraron por cada fijo en otra moneda.
 - 2026-12-16 DEU.1: la ficha de la deuda dice "Llevas pagado $X de $Y en N pagos" con su medidor y estima "Unas N cuotas" con la cuota y la tasa (`avanceDeDeuda`, `logic/motor-deudas.js`).
 - 2026-12-04 ORI.1d ([ADR 215](../DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md) D3): en el teléfono, Deudas vacía lleva el puente a Me deben en lugar de la calma; el fijo nuevo ofrece "¿Es la cuota de un crédito?" y la deuda con una persona dice la dirección y ofrece "¿Es al revés?".
 - 2026-12-01 GAS.20f ([ADR 209](../DECISIONS/209-un-papel-para-cada-operacion.md) D12): en el teléfono, el lote es un papel con "Pagas en total" y "Sale de", y "Marcar pagado" un fijo abre su papel (detalle en [`papel.md`](papel.md)).
 - 2026-11-16 OB.1 ([ADR 151](../DECISIONS/151-el-estado-de-una-obligacion-se-decide-una-vez.md)): el lote, "Por pagar" y sus textos leen `pagosPendientesDelMes` y `textoEstadoObligacion`; `marcaDeGasto` hereda la plataforma del fijo por `compromisoId` (desde OB.1b vive en `infra/fila-pago.js`, con la regla de la teja, `marcaDePago`).
-- 2026-11-15: 2 hitos resumidos el 2026-11-18 para que la ficha quepa en su techo (SUS.1a, la plataforma del fijo, y FORM.2h, la tasa muy alta en ámbar). Detalle en [2026-11](../changelog/2026-11.md).
-- 2026-11-13 a 2026-11-14: 4 hitos resumidos el 2026-11-18 para que la ficha quepa en su techo (FORM.2e, REV.2b con ADR 141, REV.2a con ADR 140, REV.1 con ADR 137). Detalle en [2026-11](../changelog/2026-11.md) y el [CHANGELOG](../CHANGELOG.md).
-- 2026-11-04 a 2026-11-06: 3 hitos resumidos el 2026-11-18 para que la ficha quepa en su techo (MV2.3 tanda 4, ADR 132 tandas 2 y 5: el plan de salida en hoja, los grupos en frase y el círculo del pago). Detalle en [2026-11](../changelog/2026-11-a.md).
-- 2026-08-18 a 2026-11-03: 5 hitos resumidos el 2026-11-18 para que la ficha quepa en su techo (dos de agosto, MOV.1 ficha 08, HF.0d y MV2.3 tanda 2). Detalle en [2026-08](../changelog/2026-08.md), [2026-10](../changelog/2026-10.md) y el [CHANGELOG](../CHANGELOG.md).
+- 2026-08-18 a 2026-11-15: 14 hitos resumidos. Detalle en [2026-08](../changelog/2026-08.md), [2026-10](../changelog/2026-10.md), [2026-11](../changelog/2026-11.md) y [2026-11-a](../changelog/2026-11-a.md).
 
 ---
 
@@ -147,7 +148,7 @@ Fuera de esas dos, la iniciativa "Deudas v2: de registro a asesor" (brief 2026-0
 
 - **Objetivo**          : la tarjeta es un producto de Deudas, no una `Cuenta`: cupo más deuda, nunca dinero disponible. `cupoTotal` es el único campo nuevo del modelo (D1) y el `disponible` se deriva, nunca se almacena.
 - **Estado actual**     : **MC.16 CERRADA (2026-07-31)**. La tarjeta es operable de punta a punta: se registra con cupo, se paga con ella (el consumo sube el saldo), difiere a cuotas (sube `cuotaMensual`), se ve en su bloque de Mis cuentas y avisa su costo en cuatro situaciones (MC.16e). Con MC.16b, `consumosTC` del monitor de renta deja de ser captura manual (CFG.2a). **AVC.1a y 1b (2026-11-18, [ADR 169](../DECISIONS/169-un-avance-no-es-un-gasto.md))**: "Sacar un avance" en la hoja de la tarjeta (y "Avance" en escritorio) lleva el dinero a una cuenta (crea Efectivo si falta) y dice el costo en pesos antes de guardar; vive en `avances` de la tarjeta (v56), sube deuda, cuota (con intereses) y cuenta, y se deshace desde Movimientos. **AVC.1c**: dos o más avances en 90 días dan el aviso `avances-seguidos` en Novedades de Inicio (`avancesRecientes`), con "Ver tu plan de salida". **AVC.1d**: la hoja de la tarjeta lista sus avances con "Deshacer" (el de Movimientos). La iniciativa AVC.1 queda completa.
-- **Verificado contra** : AVC.1d (2026-11-18): `_htmlAvances` en `views/detalle.js` y la acción `deshacer-avance`. AVC.1c (2026-11-18): `avancesRecientes`, `_deAvances` en `infra/avisos.js`, `_contenidoAvances` en `ui/atencion-hoy.js` y `_verPlanSalida`. Antes: AVC.1b (2026-11-18), AVC.1a (2026-11-18), BUG-037 (2026-10-18).
+- **Verificado contra** : CUO.2 (2026-12-20, [ADR 247](../DECISIONS/247-la-cuota-baja-cuando-terminas-una-compra.md)): `compraTerminada` y `cuotasPorBajar` (`gastos/logic.js`), `_bajarCuotasTerminadas` en `gastos/index.js` (al abrir y al cambiar de mes), `_deCuotasTerminadas` en `infra/avisos.js` y `_contenidoCuotas` en `ui/atencion-hoy.js`: la compra pagada sale de `cuotaMensual`, el gasto guarda `cuotaTerminada` y Novedades lo avisa una semana. Antes: CUO.1 (`comprasACuotas`, la lista de la hoja), AVC.1a a AVC.1d (2026-11-18), BUG-037 (2026-10-18).
 
 **`cupoTotal` es dato y discriminador a la vez** (misma economía que `esCuotaManejo`): una deuda con `categoria: 'Tarjeta de crédito'` **con** `cupoTotal` es una tarjeta operable (recibe consumos, muestra disponible); **sin** `cupoTotal` es una deuda vieja capturada a posteriori y se comporta como cualquier otra. No hay campo `esTarjeta` ni bandera paralela.
 
@@ -222,13 +223,3 @@ Fuera de esas dos, la iniciativa "Deudas v2: de registro a asesor" (brief 2026-0
 **Cambios realizados**:
 
 - 2026-07-10 a 2026-07-25: 11 hitos resumidos el 2026-11-15 para que la ficha quepa en su techo (DIS.2, D.15a, D.15b, D.15d-2, D.15e, D.15d-1, D.16d, D.16, D.16c, D.16b, D.16a, BUG-011, D.14). Detalle en [2026-07](../changelog/2026-07.md).
-
-
-
-
-
-
-
-
-
-

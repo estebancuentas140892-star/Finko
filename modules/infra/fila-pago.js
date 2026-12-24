@@ -17,7 +17,7 @@
 import { CATEGORIA_DEUDA_ICONO, iconoDeCategoriaGasto } from '../core/constants.js';
 import { esc } from './utils.js';
 import { icon, tejaCategoria } from './icons.js';
-import { marcaPorId, resolverMarca, tejaMarca } from './marcas.js';
+import { marcaPorId, normalizarAlias, resolverMarca, servicioPorNombre, tejaMarca } from './marcas.js';
 
 /** Los tres estados de un pago y el ícono que los acompaña (D1). */
 export const ICONO_ESTADO_PAGO = Object.freeze({
@@ -27,8 +27,10 @@ export const ICONO_ESTADO_PAGO = Object.freeze({
 });
 
 /**
- * La marca (el servicio) de un pago: la guardada (`marcaId`) o la que
- * menciona su nombre o su nota. Es la regla de la teja (D2); OB.1b la expone
+ * La marca (el servicio) de un pago: la que menciona su nombre, la guardada
+ * (`marcaId`) o la de su nota. El nombre va primero porque se puede corregir:
+ * uno que pasó de Netflix a ViX es ViX. Si no menciona ninguna ("Plan
+ * familiar"), sigue la guardada. Un fijo que se llama "Max" es HBO Max (ADR 291). Es la regla de la teja (D2); OB.1b la expone
  * para que el servicio de un gasto (`marcaDeGasto`) se lea igual.
  *
  * @param {{ descripcion?: string, nota?: string, marcaId?: string|null } | null | undefined} compromiso
@@ -37,8 +39,8 @@ export const ICONO_ESTADO_PAGO = Object.freeze({
  */
 export function marcaDePago(compromiso, nombre = '') {
   const c = compromiso ?? {};
-  return (c.marcaId ? marcaPorId(c.marcaId) : null)
-    ?? resolverMarca(`${c.descripcion ?? nombre ?? ''} ${c.nota ?? ''}`);
+  const corto = c.tipo === 'fijo' ? servicioPorNombre(c.descripcion, { fijo: true }) : null;
+  return resolverMarca(c.descripcion ?? nombre) ?? corto ?? marcaPorId(c.marcaId) ?? resolverMarca(c.nota);
 }
 
 /**
@@ -69,9 +71,26 @@ export function marcaDeGasto(gasto, compromisos) {
   return c ? marcaDePago(c) : resolverMarca(gasto.descripcion);
 }
 
+/** "Claro" también es un color: solo es la empresa si se nombra como tal. */
+const _ES_CLARO = /^claro\b|\b(?:de|con|en|a|plan|internet|celular|recarga|factura|pago|datos) claro\b/;
+
 /**
- * La teja de un pago: la marca guardada (`marcaId`), la que menciona su
- * nombre o, sin marca, el ícono de su categoría sobre el tinte de Por pagar.
+ * La empresa que nombra un gasto suelto ("Netflix", "Domicilio de Rappi"):
+ * solo para pintar su logo, no se guarda. Los bancos no cuentan: ahí dicen con
+ * qué se pagó (ADR 281).
+ * @param {string} nombre
+ * @returns {ReturnType<typeof marcaPorId>}
+ */
+export function marcaPorNombre(nombre) {
+  const marca = marcaPorId(resolverMarca(nombre)?.id);
+  return marca?.id === 'claro' && !_ES_CLARO.test(normalizarAlias(nombre)) ? null : marca;
+}
+
+/** El logo que va delante de un nombre, del alto de su letra; '' sin empresa conocida. */
+export const logoEnElNombre = marca => (marca ? `<span class="logo-marca" aria-hidden="true">${tejaMarca(marca)}</span>` : '');
+
+/**
+ * La teja de un pago: su marca (`marcaDePago`) o, sin marca, el ícono de su categoría sobre el tinte de Por pagar.
  *
  * @param {{ descripcion?: string, nota?: string, tipo?: string, categoria?: string,
  *           icono?: string, marcaId?: string|null } | null | undefined} compromiso

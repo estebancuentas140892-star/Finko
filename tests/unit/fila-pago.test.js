@@ -12,7 +12,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { tejaDePago, chipEstadoPago, ICONO_ESTADO_PAGO, marcaDePago, marcaDeGasto } from '../../modules/infra/fila-pago.js';
+import { tejaDePago, chipEstadoPago, ICONO_ESTADO_PAGO, marcaDePago, marcaDeGasto, logoEnElNombre, marcaPorNombre } from '../../modules/infra/fila-pago.js';
 
 const div = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
 const simbolo = (html) => div(html).querySelector('use')?.getAttribute('href');
@@ -76,6 +76,11 @@ describe('marcaDePago() / marcaDeGasto()', () => {
     expect(marcaDePago({ ...disney, descripcion: 'Plan familiar' }).id).toBe('disneyplus');
   });
 
+  it('si el nombre menciona otra empresa, gana el nombre: era Netflix y ahora es ViX', () => {
+    expect(marcaDePago({ ...netflix, descripcion: 'VIX' }).id).toBe('vix');
+    expect(marcaDePago({ ...netflix, descripcion: 'VIX', nota: 'Antes Netflix' }).id).toBe('vix');
+  });
+
   it('sin marcaId cae al nombre o la nota; sin compromiso, al nombre de la fila', () => {
     expect(marcaDePago({ id: 'x', descripcion: 'HBO Max' }).id).toBe('hbomax');
     expect(marcaDePago({ id: 'x', descripcion: 'Plan', nota: 'Prime Video' }).id).toBe('primevideo');
@@ -101,5 +106,26 @@ describe('marcaDePago() / marcaDeGasto()', () => {
   it('un gasto suelto no tiene servicio, aunque su nota mencione una marca', () => {
     expect(marcaDeGasto({ id: 'g', categoria: 'Entretenimiento', descripcion: 'Netflix', nota: 'Bancolombia' }, compromisos)).toBeNull();
     expect(marcaDeGasto(null, compromisos)).toBeNull();
+  });
+});
+
+it('un fijo que se llama "Max" es HBO Max; un gasto o una persona, no (ADR 291)', () => {
+  expect(marcaDePago({ tipo: 'fijo', descripcion: 'Max' })?.id).toBe('hbomax');
+  expect(marcaDePago({ tipo: 'deuda-personal', descripcion: 'Max' })).toBeNull();
+  expect(marcaPorNombre('Max')).toBeNull();
+});
+
+describe('el logo por el nombre (ADR 281)', () => {
+  it.each([
+    ['Netflix', 'netflix'], ['Prime', 'primevideo'], ['Domicilio de Rappi', 'rappi'], ['Recarga Tigo', 'tigo'], ['Factura EPM', 'epm'],
+    ['Claro', 'claro'], ['Plan Claro', 'claro'], ['Vestido azul claro', undefined], ['Almuerzo', undefined], ['Taxi con Nequi', undefined], ['', undefined],
+  ])('%s', (nombre, id) => { expect(marcaPorNombre(nombre)?.id).toBe(id); });
+
+  it('va delante del nombre y no se lee en voz alta; sin empresa no hay nada', () => {
+    const html = logoEnElNombre(marcaPorNombre('Netflix'));
+    expect(html).toContain('#b-netflix');
+    expect(html).toContain('aria-hidden="true"');
+    expect(logoEnElNombre(marcaPorNombre('Enel'))).toContain('>EN</span>');
+    expect(logoEnElNombre(null)).toBe('');
   });
 });

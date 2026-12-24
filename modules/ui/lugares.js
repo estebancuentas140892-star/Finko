@@ -1,0 +1,230 @@
+/**
+ * lugares.js - "¿Dónde tienes tu dinero?" (INI.10,
+ * [ADR 271](../../docs/DECISIONS/271-primer-uso-nombre-y-donde-esta-tu-dinero.md)).
+ *
+ * La segunda pantalla del primer uso: se toca un lugar, se escribe cuánto hay
+ * y Finko crea la cuenta. No pregunta número ni tipo de cuenta. onboarding.js
+ * la muestra; Inicio la vuelve a abrir desde sus lugares mientras no haya
+ * cuentas (ui/primeros-pasos.js).
+ *
+ * Lo escrito vive en `S.config.primerUso` hasta guardarlo, así que cerrar la
+ * app a la mitad no pierde nada:
+ *   { lugares: [{ id, monto: number|null, nombre }], abierto: id|null, despues?: true }
+ *
+ * Arriba lo puro (borrador y HTML); al final, lo que crea las cuentas.
+ */
+
+import { S, EventBus } from '../core/state.js';
+import { _flushNow, estadoCuota } from '../core/storage.js';
+import { guardar } from '../infra/crud.js';
+import { bancoAvatar } from '../infra/bancos.js';
+import { icon } from '../infra/icons.js';
+import { miles } from '../infra/miles.js';
+import { esc, f } from '../infra/utils.js';
+import { ejemploQueToca } from '../infra/ejemplos.js';
+import { normalizarCuenta } from '../dominio/tesoreria/logic/cuentas.js';
+
+/** Los seis lugares de la primera vez. `banco` es el id de BANCOS_CO. */
+export const LUGARES = Object.freeze([
+  { id: 'nequi',       nombre: 'Nequi',       banco: 'Nequi' },
+  { id: 'daviplata',   nombre: 'Daviplata',   banco: 'Daviplata' },
+  { id: 'bancolombia', nombre: 'Bancolombia', banco: 'Bancolombia' },
+  { id: 'davivienda',  nombre: 'Davivienda',  banco: 'Davivienda' },
+  { id: 'efectivo',    nombre: 'Efectivo',    banco: 'Efectivo' },
+  { id: 'otro',        nombre: 'Otro lugar',  banco: 'Otro' },
+]);
+
+/** Largo máximo del nombre de "Otro lugar". */
+const NOMBRE_LUGAR_MAX = 40;
+
+// "Otro lugar" se puede usar varias veces: otro, otro-2, otro-3.
+const _base = (id) => LUGARES.find(l => l.id === String(id).split('-')[0]) ?? null;
+const _esOtro = (id) => _base(id)?.id === 'otro';
+
+// ── EL BORRADOR (puro) ───────────────────────────────────────────
+
+/**
+ * Lee el borrador guardado. Lo que no se reconoce se descarta.
+ * @param {unknown} crudo - `S.config.primerUso`
+ */
+export function leerBorrador(crudo) {
+  const lugares = (Array.isArray(crudo?.lugares) ? crudo.lugares : [])
+    .filter(l => _base(l?.id))
+    .map(l => ({
+      id: String(l.id),
+      monto: Number.isFinite(l.monto) && l.monto >= 0 ? l.monto : null,
+      nombre: typeof l.nombre === 'string' ? l.nombre.slice(0, NOMBRE_LUGAR_MAX) : '',
+    }));
+  const abierto = lugares.some(l => l.id === crudo?.abierto) ? crudo.abierto : null;
+  return { lugares, abierto };
+}
+
+/**
+ * Qué le falta a un lugar para poder guardarse.
+ * @returns {'nombre' | 'monto' | null}
+ */
+export function faltaEnLugar(lugar) {
+  if (_esOtro(lugar.id) && !lugar.nombre.trim()) return 'nombre';
+  return lugar.monto === null ? 'monto' : null;
+}
+
+/** Lo que falta en el lugar abierto, o null. */
+export function faltaEnBorrador(b) {
+  const abierto = b.lugares.find(l => l.id === b.abierto);
+  return abierto ? faltaEnLugar(abierto) : null;
+}
+
+/**
+ * Abre un lugar, nuevo o ya escrito. El que estaba abierto se guarda en su
+ * fila; si no se escribió nada en él, se quita.
+ */
+export function abrirLugar(b, id) {
+  const lugares = b.lugares.filter(l => l.id === id || l.id !== b.abierto || l.monto !== null || l.nombre.trim());
+  if (_esOtro(id) && !lugares.some(l => l.id === id)) id = _otroLibre(lugares);
+  if (!lugares.some(l => l.id === id)) lugares.push({ id, monto: null, nombre: '' });
+  return { lugares, abierto: id };
+}
+
+function _otroLibre(lugares) {
+  let id = 'otro';
+  for (let n = 2; lugares.some(l => l.id === id); n++) id = `otro-${n}`;
+  return id;
+}
+
+export function quitarLugar(b, id) {
+  return { lugares: b.lugares.filter(l => l.id !== id), abierto: b.abierto === id ? null : b.abierto };
+}
+
+/** La cuenta que se crea con un lugar: solo lo que la persona dijo. */
+export function cuentaDelLugar(lugar) {
+  const { nombre, banco } = _base(lugar.id);
+  // Un banco pide tipo; de ahorros es la que casi todos tienen y se cambia en Mis cuentas.
+  const tipo = banco === 'Bancolombia' || banco === 'Davivienda' ? 'Ahorros' : banco === 'Otro' ? 'Otro' : '';
+  return normalizarCuenta({
+    banco, tipo, saldo: lugar.monto,
+    nombre: _esOtro(lugar.id) ? lugar.nombre : nombre,
+    icono: _esOtro(lugar.id) ? 'c-edificio' : null,
+  });
+}
+
+// ── EL HTML (puro) ───────────────────────────────────────────────
+
+const _teja = (id) => (_esOtro(id)
+  ? `<span class="pu-teja pu-teja--otro" aria-hidden="true">${icon('plus')}</span>`
+  : `<span class="pu-teja" aria-hidden="true">${bancoAvatar(_base(id).banco)}</span>`);
+
+const _nombre = (l) => l.nombre.trim() || _base(l.id).nombre;
+
+/** Un aviso de lo que falta: ícono y texto, sin rojo. */
+export const htmlFalta = (id, texto) =>
+  `<p class="pu-falta" id="${id}" role="alert">${icon('alert')}<span>${texto}</span></p>`;
+
+const _FALTA = {
+  nombre: 'Escribe cómo lo llamas.',
+  monto: 'Escribe cuánto tienes. Si no hay nada, escribe 0.',
+};
+
+/** El ejemplo del nombre, uno por lugar: repintar no lo cambia (ADR 273 D6). */
+const _ejemplos = new Map();
+function _ejemplo(id) {
+  if (!_ejemplos.has(id)) _ejemplos.set(id, ejemploQueToca('lugar', ['alcancía', 'Nu', 'cooperativa']));
+  return _ejemplos.get(id);
+}
+
+/** Los lugares que se pueden tocar: los que no se han usado, y siempre "Otro lugar". */
+export function htmlTejasLugares(usados = []) {
+  return `<div class="pu-lugares">${LUGARES
+    .filter(l => l.id === 'otro' || !usados.some(u => u.id === l.id))
+    .map(l => `<button type="button" class="pu-lugar" data-action="lugar-abrir" data-lugar="${l.id}">${_teja(l.id)}<span>${l.nombre}</span></button>`)
+    .join('')}</div>`;
+}
+
+function _htmlListo(l) {
+  return `
+      <button type="button" class="pu-listo" data-action="lugar-abrir" data-lugar="${l.id}">
+        ${_teja(l.id)}<span class="sr-only">Cambiar </span><span class="pu-listo__nombre">${esc(_nombre(l))}</span>
+        <span class="pu-listo__monto">${f(l.monto)}</span>
+      </button>`;
+}
+
+/** Cuántas letras tiene el monto, para que la cifra larga baje de tamaño. */
+export const largoDelMonto = (monto) => {
+  const n = miles(monto ?? '').length;
+  return n > 10 ? 'largo' : n > 7 ? 'medio' : 'corto';
+};
+
+function _htmlAbierto(l, falta) {
+  const nombre = esc(_base(l.id).nombre);
+  const aviso = (campo) => (falta === campo ? htmlFalta('lugar-falta', _FALTA[campo]) : '');
+  const invalido = (campo) => (falta === campo ? ' aria-invalid="true" aria-describedby="lugar-falta"' : '');
+  return `
+      <section class="pu-abierto" aria-label="${nombre}">
+        <div class="pu-abierto__cabeza">
+          ${_teja(l.id)}<b>${nombre}</b>
+          <button type="button" class="pu-abierto__quitar" data-action="lugar-quitar" data-lugar="${l.id}" aria-label="Quitar ${nombre}">Quitar</button>
+        </div>
+        ${_esOtro(l.id) ? `
+        <div class="pu-campo">
+          <label for="lugar-nombre">¿Cómo lo llamas?</label>
+          <input class="pu-campo__texto" id="lugar-nombre" name="lugar-nombre" type="text" maxlength="${NOMBRE_LUGAR_MAX}" value="${esc(l.nombre)}" placeholder="${_ejemplo(l.id)}" autocomplete="off"${invalido('nombre')} />
+          ${aviso('nombre')}
+        </div>` : ''}
+        <div class="pu-campo">
+          <label for="lugar-monto">¿Cuánto tienes ahí?</label>
+          <span class="pu-monto" data-largo="${largoDelMonto(l.monto)}"><span aria-hidden="true">$</span><input id="lugar-monto" name="lugar-monto" type="text" inputmode="numeric" data-miles value="${miles(l.monto ?? '')}" placeholder="0" autocomplete="off"${invalido('monto')} /></span>
+          ${aviso('monto')}
+          <p class="pu-campo__nota" id="lugar-cero"${l.monto === 0 ? '' : ' hidden'}>Está bien empezar en cero.</p>
+        </div>
+      </section>`;
+}
+
+/** Cuánto suman, desde dos lugares con monto. '' con menos. */
+export function textoSuma(b) {
+  const conMonto = b.lugares.filter(l => l.monto !== null);
+  return conMonto.length < 2 ? '' : f(conMonto.reduce((s, l) => s + l.monto, 0));
+}
+
+/**
+ * La pantalla completa.
+ * @param {ReturnType<typeof leerBorrador>} b
+ * @param {{ volver?: string, falta?: 'nombre' | 'monto' | null, fallo?: boolean }} [opciones]
+ *   `volver`: a dónde lleva la flecha. `fallo`: el celular no pudo guardar.
+ */
+export function htmlPasoLugares(b, { volver = 'Tu nombre', falta = null, fallo = false } = {}) {
+  const suma = textoSuma(b);
+  return `
+    <form class="pu" id="form-lugares" novalidate>
+      <button type="button" class="pu__volver" data-action="onboarding-volver">${icon('arrow-left')}<span>${volver}</span></button>
+      <h2 class="pu__titulo portada" id="lugares-titulo" tabindex="-1">¿Dónde tienes tu dinero?</h2>
+      ${fallo ? `
+      <div class="pu-fallo" role="alert">${icon('alert')}<p><b>No se guardó tu dinero</b> A tu celular le falta espacio. Libera un poco e intenta otra vez. Lo que escribiste sigue aquí.</p></div>` : ''}
+      ${b.lugares.map(l => (l.id === b.abierto ? _htmlAbierto(l, falta) : _htmlListo(l))).join('')}
+      ${htmlTejasLugares(b.lugares)}
+      ${b.lugares.length ? `
+      <div class="pu__pie">
+        <p class="pu-suma"${suma ? '' : ' hidden'}><span>Suman</span> <b id="lugares-suma">${suma}</b></p>
+        <button type="submit" class="pu-boton">${fallo ? 'Intentar otra vez' : 'Ver mi dinero'}</button>
+      </div>` : ''}
+      <div class="pu__salidas">
+        <button type="button" class="pu-enlace" data-action="onboarding-despues">Lo hago después</button>
+      </div>
+    </form>`;
+}
+
+// ── GUARDAR ──────────────────────────────────────────────────────
+
+/**
+ * Crea una cuenta por lugar y comprueba que el celular las guardó. Si no
+ * pudo, las quita y deja el borrador como estaba.
+ * @returns {boolean} si quedó guardado
+ */
+export function guardarLugares(b) {
+  const nuevas = b.lugares.map(l => guardar('cuentas', cuentaDelLugar(l)).id);
+  delete S.config.primerUso;
+  _flushNow();
+  if (!estadoCuota().falloUltimoGuardado) return true;
+  S.cuentas = S.cuentas.filter(c => !nuevas.includes(c.id));
+  S.config.primerUso = b;
+  EventBus.emit('state:change', { section: 'cuentas' });
+  return false;
+}

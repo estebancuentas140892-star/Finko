@@ -55,10 +55,23 @@ async function abrir(page, st, hash = '#config') {
 const dineroTotal = async (page) =>
   ((await leerEstado(page)).cuentas ?? []).reduce((s, c) => s + (c.saldo ?? 0), 0);
 
-/** Abre el importador desde Ajustes, carga el CSV y deja la vista previa. */
+/**
+ * Toca una acción. ADR 265: el CSV ya no tiene botón en Ajustes; el
+ * importador y el exportador siguen en el código mientras se decide si se
+ * borran, y estas pruebas los cubren sin pasar por la pantalla.
+ */
+const tocar = (page, accion) => page.evaluate((a) => {
+  const b = document.createElement('button');
+  b.dataset.action = a;
+  document.body.appendChild(b);
+  b.click();
+  b.remove();
+}, accion);
+
+/** Abre el importador, carga el CSV y deja la vista previa. */
 async function cargarCSV(page, texto) {
   await page.goto('/#config');
-  await page.click('[data-action="abrir-import"]');
+  await tocar(page, 'abrir-import');
   await page.waitForSelector('#modal-import[data-open]', { timeout: 5_000 });
   await page.locator('[data-action="seleccionar-csv"]').setInputFiles({
     name: 'gastos-prueba.csv', mimeType: 'text/csv', buffer: Buffer.from(texto, 'utf8'),
@@ -145,7 +158,7 @@ test.describe('BUG-029 - el gasto importado no toca el saldo', () => {
 
     const [descarga] = await Promise.all([
       page.waitForEvent('download'),
-      page.click('[data-action="exportar-gastos-csv"]'),
+      tocar(page, 'exportar-gastos-csv'),
     ]);
     const exportado = readFileSync(await descarga.path(), 'utf8');
 

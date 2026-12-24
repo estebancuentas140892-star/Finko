@@ -5,6 +5,7 @@
 import { EventBus } from '../core/state.js';
 import { updSaldo } from '../infra/render.js';
 import { seccionDelHash } from '../infra/router.js';
+import { initLetra } from './letra.js';
 
 const THEME_KEY    = 'fk_theme';
 const LIGHT_CLASS  = 'light-theme';
@@ -131,17 +132,39 @@ function _ponerTema(light, { alArrancar = false } = {}) {
  * ADR 098 D11 (hallazgo N15): las dos `<meta name="theme-color">` siguen el
  * tema del sistema operativo, no el de Finko. Con el teléfono en oscuro y
  * Finko en claro, la barra de estado quedaba negra sobre una app blanca. En
- * móvil las dos pasan a decir el fondo vigente (`--fk-bg-base`, que también
- * cambia con la piel del perfil niño); en escritorio se dejan como estaban.
+ * móvil las dos pasan a decir lo que se ve arriba: el color de la portada
+ * (`--portada-1`, ADR 285) o, sin portada, el fondo vigente (`--fk-bg-base`,
+ * que también cambia con la piel del perfil niño); en escritorio se dejan
+ * como estaban.
  */
 export function sincronizarColorBarra() {
   if (!window.matchMedia?.('(max-width: 1023px)').matches) return;
-  const color = getComputedStyle(document.body).getPropertyValue('--fk-bg-base').trim();
+  const arriba = [...document.querySelectorAll('.con-portada[data-open]')].pop()
+    ?? document.querySelector('.section.active')
+    ?? document.body;
+  const estilo = getComputedStyle(arriba);
+  const color = (document.body.classList.contains('kid') ? '' : estilo.getPropertyValue('--portada-1').trim())
+    || estilo.getPropertyValue('--fk-bg-base').trim();
   if (!color) return;
   document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
     m.setAttribute('content', color);
   });
 }
+
+/**
+ * Lo mismo al cambiar de sección o abrir una pantalla completa. Después de
+ * pintar: leer el estilo en el toque obligaría a calcularlo dos veces.
+ */
+let _barraPedida = false;
+export function pedirColorBarra() {
+  if (_barraPedida || typeof requestAnimationFrame !== 'function') return;
+  _barraPedida = true;
+  requestAnimationFrame(() => setTimeout(() => {
+    _barraPedida = false;
+    if (typeof document !== 'undefined') sincronizarColorBarra();
+  }, 0));
+}
+EventBus.on('modal:cambio', pedirColorBarra);
 
 /**
  * Aplica un cambio de piel con el fundido del cambio de tema (CFG.7): lo usan
@@ -200,13 +223,11 @@ export function toggleTheme() {
 // ── ACTIVE NAV ──────────────────────────────────────────────────
 
 export function markActiveNav(hash) {
-  // .nav-item: sidebar + barra inferior. .mas-tile: tiles del menú "Más"
-  // v2 (NAV2.1a, ADR 040 D2), que resaltan la sección activa con el
-  // tinte de su dominio igual que el nav. .bloque-tabs__tab: las tres lentes
-  // del bloque Gastos (ADR 069) y las cuatro modalidades de Ahorro (ADR 104),
+  pedirColorBarra();
+  // .nav-item: sidebar + barra inferior. .bloque-tabs__tab: las lentes del bloque Gastos (ADR 069) y las cuatro modalidades de Ahorro (ADR 104),
   // que son navegación y ya traen data-section.
   document.querySelectorAll(
-    '.nav-item[data-section], .mas-tile[data-section], .bloque-tabs__tab[data-section]'
+    '.nav-item[data-section], .bloque-tabs__tab[data-section]'
   ).forEach(item => {
     // ADR 179 D1: una pestaña se enciende con su hash exacto (Fijos no es
     // Deudas); una fila del sidebar, con su sección (`#fijos` y `#deudas`
@@ -218,20 +239,14 @@ export function markActiveNav(hash) {
     item.setAttribute('aria-current', active ? 'page' : 'false');
   });
 
-  // El botón "Más" (barra inferior móvil) se resalta cuando el hash actual
-  // pertenece a una sección que vive dentro del menú "Más", para que el
-  // usuario nunca pierda el "estás aquí" al navegar en móvil.
-  //
-  // Ya no toma el nombre ni el ícono de esa sección (hallazgo H5 de la ficha
-  // 01, ADR 069): el único rótulo estable del menú no puede cambiar de
-  // palabra según dónde estés, o el control que abre el mapa deja de
-  // reconocerse. Quién dice el lugar: el encabezado de sección (R33), que ya
-  // es obligatorio y ya alimenta la barra superior.
-  const masBtn = document.querySelector('.nav-item[data-modal="modal-mas"]');
-  if (masBtn) {
-    const enMas = MAS_SECTIONS.has(hash);
-    masBtn.classList.toggle('active', enMas);
-    masBtn.setAttribute('aria-current', enMas ? 'page' : 'false');
+  // "Más" (barra inferior móvil, ADR 273) se enciende también en las
+  // secciones que viven adentro, para no perder el "estás aquí". No toma el
+  // nombre de esa sección (hallazgo H5 de la ficha 01, ADR 069): el lugar lo
+  // dice el encabezado (R33).
+  const masBtn = document.querySelector('.nav-item[data-section="mas"]');
+  if (masBtn && MAS_SECTIONS.has(hash)) {
+    masBtn.classList.add('active');
+    masBtn.setAttribute('aria-current', 'page');
   }
 
   // La entrada de Gastos en la barra inferior (ADR 069) se resalta en las
@@ -263,7 +278,6 @@ export function markActiveNav(hash) {
   ajustarRieles();
 
   _syncTopbar(hash);
-  _syncBotonCentral(document.querySelector('.section.active'));
 
   // Cinta de saldo de la barra (INT.1d): su visibilidad depende del hash
   // (no se pinta en Inicio) y no todos los dominios llaman updSaldo() en su
@@ -349,70 +363,15 @@ function _syncTopbar(_hash) {
 }
 
 /**
- * Secciones cuyo encabezado no lleva primario pero sí tienen algo que
- * registrar (ADR 148 D3). Por cada una, las acciones a buscar dentro de la
- * sección, en orden: la primera que esté pintada gana. El Fondo no se "crea"
- * muchas veces: se aporta, y sin fondo se empieza.
- */
-const _ALTA_SIN_ENCABEZADO = {
-  'sec-fondo': ['ahorro-nuevo-aporte', 'ahorro-activar-fondo'],
-};
-
-/**
- * El botón de alta de una sección (ADR 148): el que dispara el botón central
- * de la barra de abajo. Es el mismo `.btn-primary` del encabezado que copia
- * la barra superior, así que no hay un mapa sección a acción que mantener.
- * A diferencia de la barra superior, acá sí cuenta el primario que solo
- * existe en el teléfono (`data-solo-movil`, ADR 133 D6).
- *
- * @param {Element|null} activo - `.section.active`.
- * @returns {HTMLElement|null} El botón con su `data-action`, o null si la
- *   sección no tiene alta a la vista (el botón central abre la hoja).
- */
-export function altaDeSeccion(activo) {
-  if (!activo) return null;
-  const primario = activo.querySelector('.section__header > .btn-primary[data-action]');
-  if (primario) return primario.hidden ? null : primario;
-  for (const accion of _ALTA_SIN_ENCABEZADO[activo.id] ?? []) {
-    const el = activo.querySelector(`[data-action="${accion}"]`);
-    if (el) return el;
-  }
-  return null;
-}
-
-/**
- * ADR 148 D4: el nombre accesible del botón central dice lo que va a abrir.
- * Donde abre la hoja vuelve al que trae en el HTML, que se guarda la primera
- * vez en `data-aria-base`.
- *
- * @param {Element|null} activo - `.section.active`.
- */
-/**
- * DEU.1a (ADR 207 D1): para quien cambia lo que abre el alta sin navegar ni
- * guardar (la puerta de Deudas que se ve).
- */
-export function sincronizarBotonCentral() {
-  _syncBotonCentral(document.querySelector('.section.active'));
-}
-
-function _syncBotonCentral(activo) {
-  const boton = document.querySelector('.nav-item--registrar');
-  if (!boton) return;
-  boton.dataset.ariaBase ??= boton.getAttribute('aria-label') ?? '';
-  const alta = altaDeSeccion(activo);
-  const nombre = alta
-    ? (alta.getAttribute('aria-label') || alta.dataset.barra || alta.textContent.trim())
-    : '';
-  boton.setAttribute('aria-label', nombre || boton.dataset.ariaBase);
-}
-
-/**
  * Espeja el primario del encabezado de la sección activa en la barra
  * (INT.1e, ADR 059 D3), en secundario. No duplica un mapa de acciones por
  * sección: lee el único `.btn-primary` que cada encabezado ya declara (R1,
  * un solo primario por pantalla) y copia texto + aria-label + data-action.
  * El texto sale de `data-barra` cuando el botón lo trae: en móvil ese botón
  * lleva el nombre corto ("+ Cuenta", ADR 106 D4) y acá va el completo.
+ * MEJ.2a (ADR 227 D2): con `data-barra`, ese texto es también su nombre
+ * accesible; el `aria-label` del encabezado es del teléfono, donde el botón
+ * puede abrir otra cosa (en Mis cuentas, la hoja con ingresos).
  * Sin ese botón (Análisis, Ahorro, Movimientos, Fondo, Inversión, Ajustes)
  * o con `hidden` propio del dominio (ej. Deudas sin deudas activas), el
  * botón de la barra se oculta.
@@ -432,7 +391,7 @@ function _syncPrimarioTopbar(activo) {
   }
 
   btnTop.textContent = origen.dataset.barra || origen.textContent.trim();
-  const aria = origen.getAttribute('aria-label');
+  const aria = origen.dataset.barra ? null : origen.getAttribute('aria-label');
   if (aria) btnTop.setAttribute('aria-label', aria);
   else btnTop.removeAttribute('aria-label');
   btnTop.dataset.action = origen.dataset.action;
@@ -566,6 +525,8 @@ export function initShell() {
   // de oscuro a claro en cada apertura) y, con la página oculta o el hilo
   // ocupado, la transición se abortaba con error en consola (PERF.11).
   _ponerTema(saved === 'light', { alArrancar: true });
+  // ADR 265: borra el tamaño de letra que hubiera quedado de MEJ.3a.
+  initLetra();
 
   // El primario de la barra (INT.1e) puede quedar desactualizado sin
   // navegar: Deudas oculta "+ Nueva deuda" al saldar la última, Límites
@@ -576,7 +537,6 @@ export function initShell() {
   EventBus.on('state:change', () => {
     const activo = document.querySelector('.section.active');
     _syncPrimarioTopbar(activo);
-    _syncBotonCentral(activo);
   });
 
   // ORI.1g (ADR 215 D6): el desvanecido sigue al dedo y al ancho.

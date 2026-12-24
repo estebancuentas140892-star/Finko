@@ -84,7 +84,8 @@ export function movimientosDesdeGastos(gastos, categoriasPersonalizadas = []) {
 function _movimientoDeGasto(g, categoriasPersonalizadas) {
   const sub = hijoPorId(SUBCATEGORIAS_GASTO, g.subcategoriaId);
   const subcategoria = sub && sub.categorias.includes(g.categoria) ? sub : null;
-  const nota = g.nota?.trim() || null;
+  // ADR 263: sin nota, el negocio de la factura.
+  const nota = g.nota?.trim() || g.compra?.negocio?.trim() || null;
   return {
     id:          g.id,
     fecha:       g.fecha,
@@ -236,6 +237,8 @@ export function movimientosDesdeIngresosPuntuales(ingresosPuntuales) {
     dominio:     'ingresos',
     // MOV.4 (ADR 200 D4): "Ingreso · Salario" en la fila y en la búsqueda.
     categoriaIngreso: i.categoria ?? null,
+    // ADR 264 D4: lo que entró según el extracto del banco no movió la cuenta.
+    ...(i.sinEfectoSaldo ? { sinEfectoSaldo: true } : {}),
   }));
 }
 
@@ -506,7 +509,8 @@ export function movimientosDesdeAjustes(ajustes) {
  * Lo que las filas dicen que le pasó a una cuenta (R-HF2, ADR 143 D1): entra
  * suma, sale resta; una transferencia resta del origen lo enviado más su
  * 4x1000 y suma al destino lo que llegó. Un gasto importado (`sinEfectoSaldo`,
- * HF.0c) no movió la cuenta y no cuenta. Pura.
+ * HF.0c) no movió la cuenta y no cuenta, ni un ingreso del extracto (ADR 264).
+ * Pura.
  *
  * El saldo de hoy de una cuenta es su saldo de apertura más este número.
  *
@@ -677,7 +681,7 @@ export function movimientosCompletos(fuentes = {}) {
 export const COLUMNAS_EXCEL = ['Fecha', 'Descripción', 'Categoría', 'Cuenta', 'Entrada', 'Salida'];
 
 /** Qué es la fila cuando no es un gasto con categoría: la columna Categoría no queda vacía. */
-const _CATEGORIA_POR_TIPO = {
+export const CATEGORIA_POR_TIPO = Object.freeze({
   gasto:         'Gasto',
   ingreso:       'Ingreso',
   aporte:        'Ahorro',
@@ -687,7 +691,7 @@ const _CATEGORIA_POR_TIPO = {
   recibido:      'Préstamo recibido',
   ajuste:        'Ajuste de saldo',
   avance:        'Avance de tarjeta',
-};
+});
 
 /**
  * Las filas de un mes para Excel (REV.3a), de la más vieja a la más reciente,
@@ -705,23 +709,33 @@ const _CATEGORIA_POR_TIPO = {
  * @returns {Array<Record<string, string|number>>}
  */
 export function filasDelMesParaExcel(movimientos, prefijoMes, cuentas = []) {
-  const nombreCuenta = (id) => (cuentas ?? []).find(c => c.id === id)?.nombre ?? '';
   return (movimientos ?? [])
     .filter(m => typeof m?.fecha === 'string' && m.fecha.startsWith(`${prefijoMes}-`))
     .reverse()
     .sort((a, b) => a.fecha.localeCompare(b.fecha))
-    .map(m => {
-      const monto = Number(m.monto) || 0;
-      const desc  = descripcionMovimiento(m, cuentas);
-      return {
-        Fecha:         m.fecha,
-        'Descripción': m.direccion === 'neutro' ? `${desc}: ${f(monto)}` : desc,
-        'Categoría':   m.categoria || _CATEGORIA_POR_TIPO[m.tipo] || '',
-        Cuenta:        m.tipo === 'transferencia' ? '' : nombreCuenta(m.cuentaId),
-        Entrada:       m.direccion === 'ingreso' ? monto : '',
-        Salida:        m.direccion === 'egreso' ? monto : '',
-      };
-    });
+    .map(m => filaParaExcel(m, cuentas));
+}
+
+/**
+ * Un movimiento como fila de Excel, con las columnas de `COLUMNAS_EXCEL`.
+ * La comparten el mes de Movimientos (REV.3a) y el informe (ADR 233). Pura.
+ *
+ * @param {Movimiento} m
+ * @param {Array<{id:string, nombre:string}>} [cuentas]
+ * @returns {Record<string, string|number>}
+ */
+export function filaParaExcel(m, cuentas = []) {
+  const nombreCuenta = (id) => (cuentas ?? []).find(c => c.id === id)?.nombre ?? '';
+  const monto = Number(m.monto) || 0;
+  const desc  = descripcionMovimiento(m, cuentas);
+  return {
+    Fecha:         m.fecha,
+    'Descripción': m.direccion === 'neutro' ? `${desc}: ${f(monto)}` : desc,
+    'Categoría':   m.categoria || CATEGORIA_POR_TIPO[m.tipo] || '',
+    Cuenta:        m.tipo === 'transferencia' ? '' : nombreCuenta(m.cuentaId),
+    Entrada:       m.direccion === 'ingreso' ? monto : '',
+    Salida:        m.direccion === 'egreso' ? monto : '',
+  };
 }
 
 /**

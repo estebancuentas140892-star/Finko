@@ -1,11 +1,12 @@
 /**
  * limite-sugerencia.test.js - GAS.9e (ADR 183 D5): al registrar el tercer
  * gasto del mes en una categoría sin límite, Finko sugiere ponerle uno, una
- * sola vez, y "Poner límite" abre Nuevo límite con la categoría elegida.
+ * sola vez, y "Poner límite" abre el límite del + con la categoría elegida.
  */
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
+import { hacer } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -25,7 +26,7 @@ const DOS = [1, 2].map(i => ({
 }));
 
 async function registrarRestaurante(page, monto = ['3', '0', '000']) {
-  await page.click('.nav-item--registrar');
+  await hacer(page, 'nuevo-gasto');
   const form = page.locator('#modal-gasto[data-open] #form-gasto');
   for (const t of monto) await form.locator(`[data-tecla="${t}"]`).click();
   await form.locator('[data-gasto-seguir="monto"]').click();
@@ -53,9 +54,8 @@ test('el tercer gasto en Restaurantes sugiere un límite una vez y "Poner límit
   await expect(sugerencia.locator('.fk-toast__titulo')).toHaveText('Has hecho 3 gastos en Restaurantes este mes');
   await expect(sugerencia.locator('.fk-toast__detalle')).toContainText('¿Quieres ponerle un límite');
   await sugerencia.locator('.fk-toast__accion').click();
-  await expect(page.locator('#modal-presupuesto[data-open]')).toHaveCount(1);
-  await expect(page.locator('#modal-presupuesto .modal__title')).toHaveText('Nuevo límite');
-  await expect(page.locator('#modal-presupuesto')).toContainText('Restaurantes');
+  await expect(page.locator('#modal-mano[data-open] #mano-titulo')).toHaveText('Límite');
+  await expect(page.locator('#mano-cuerpo [data-valor="Restaurantes"]')).toHaveAttribute('aria-pressed', 'true');
   await page.keyboard.press('Escape');
 
   // Un cuarto gasto el mismo mes ya no la repite.

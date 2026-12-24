@@ -5,19 +5,22 @@
 
 import { S } from '../../core/state.js';
 import { f, hoy, formateadorFecha, esc as _esc } from '../../infra/utils.js';
+import { ve } from '../../infra/nivel.js';
+import { marcaDeGasto, marcaPorNombre } from '../../infra/fila-pago.js';
 import { icon, tejaCategoria } from '../../infra/icons.js';
+import { tejaMarca } from '../../infra/marcas.js';
 import { SALDO_MASCARA, SALDO_MASCARA_CUENTA } from '../../infra/render.js';
-import { CATEGORIAS_GASTO_USUARIO, ICONOS_CATEGORIA_GASTO_PROPIA, SUBCATEGORIAS_GASTO, iconoDeCategoriaGasto, tonoDeCategoria } from '../../core/constants.js';
+import { CATEGORIAS_GASTO_USUARIO, ICONOS_CATEGORIA_GASTO_PROPIA, SUBCATEGORIAS_GASTO, iconoDeCategoriaGasto, tonoDeCategoria, CUOTAS_COMPRA } from '../../core/constants.js';
 import { categoriasConHijos, hijosDeCategoria, hijoPorId } from '../../infra/taxonomia.js';
-import { renderSelectorCuenta, htmlRenglonCuenta } from '../../infra/cuenta-helper.js';
+import { renderSelectorCuenta } from '../../infra/cuenta-helper.js';
 import { presupuestosActivos } from '../presupuesto/logic.js';
 import { renderIconoPicker } from '../../infra/icon-picker.js';
 import { htmlTinoSol } from '../../infra/ilustraciones.js';
-import { esPrimeraVisita, htmlVerParaQue } from '../../ui/orientacion.js';
 import { topeHormiga, aprendidosDe, preguntaHormiga, gastosHormiga, caracterDeGasto } from '../../infra/hormiga.js';
-import { mesBloque, navegarMesBloque, irAMesActualBloque, htmlMesDelRotulo, primerMesFinko } from '../../infra/mes-bloque.js';
-import { CATEGORIAS_INTERNAS_GASTO, esDelDiaADia, gastosMes, filtrarGastos, ordenarRecientesPrimero, agruparPorDia, totalGastos, variacionMensualGasto, detectarHormigas, iconoPorOrigen, gastosFrecuentes, tarjetasDeCredito, comparacionDelMes, repartoPorCategoria, semanasDelMes, detectarGastosRecurrentes } from './logic.js';
+import { mesBloque, navegarMesBloque, irAMesActualBloque } from '../../infra/mes-bloque.js';
+import { CATEGORIAS_INTERNAS_GASTO, esDelDiaADia, gastosMes, filtrarGastos, ordenarRecientesPrimero, agruparPorDia, totalGastos, variacionMensualGasto, detectarHormigas, iconoPorOrigen, gastosFrecuentes, tarjetasDeCredito } from './logic.js';
 import { montosOcultos } from '../../infra/privacidad.js';
+import { htmlAbajo, htmlArriba } from './dia.js';
 
 // ── CONSTANTES ───────────────────────────────────────────────────
 
@@ -66,35 +69,9 @@ function _mesVisible() { return mesBloque(); }
 /** Categoría activa en el filtro de chips. `null` = "Todos". */
 let _filtroCategoria = null;
 
-/**
- * GAS.7c (ADR 179 D3): los días largos que la persona abrió con "N gastos
- * más". Estado de esta visita, como el filtro: no se persiste.
- * @type {Set<string>}
- */
-const _diasAbiertos = new Set();
-
-/**
- * GAS.8b (ADR 182 D2): las semanas anteriores que la persona abrió (por la
- * fecha de su lunes). Estado de esta visita, como los días largos.
- * @type {Set<string>}
- */
-const _semanasAbiertas = new Set();
-
-/** El teléfono, donde va la anatomía del tablero (ADR 179). */
+/** El teléfono, donde Día a día es otra pantalla (`dia.js`, ADR 276). */
 function _enTelefono() {
   return window.matchMedia?.(MQ_TELEFONO).matches === true;
-}
-
-/** Abre un día largo (acción `gastos-dia-mas`). */
-export function abrirDiaGastos(fecha) {
-  if (fecha) _diasAbiertos.add(fecha);
-}
-
-/** Abre o cierra una semana anterior (acción `gastos-semana`, GAS.8b). */
-export function alternarSemanaGastos(clave) {
-  if (!clave) return;
-  if (_semanasAbiertas.has(clave)) _semanasAbiertas.delete(clave);
-  else _semanasAbiertas.add(clave);
 }
 
 /**
@@ -176,6 +153,8 @@ function _mesTope() {
 export function renderFiltrosGastos() {
   const el = document.getElementById('panel-filtros-gastos');
   if (!el) return;
+  if (_enTelefono()) { _filtroCategoria = null; _pintarDia(el, htmlArriba()); return; }
+  _pintado.delete(el);
 
   const { anio: _viewYear, mes: _viewMonth } = _mesVisible();
 
@@ -183,11 +162,8 @@ export function renderFiltrosGastos() {
 
   // Chips primero (solo si hay gastos en el mes): normalizan el filtro
   // activo antes de que el hero calcule el total de lo visible.
-  // GAS.18 (ADR 205 D1): en el teléfono Día a día no filtra. Buscar es la
-  // lupa de la cabecera, que abre Movimientos con Gastos y el mes; un filtro
-  // que venía de escritorio no sobrevive.
   let chipsHtml = '';
-  if (delMes.length > 0 && !_enTelefono()) {
+  if (delMes.length > 0) {
     const cats = [...new Set(delMes.map(g => g.categoria ?? 'Otros'))].sort();
 
     // Si la categoría activa desapareció, resetear a "Todos".
@@ -236,94 +212,10 @@ export function renderFiltrosGastos() {
   // queda aunque el mes visible esté vacío (ahí $0 sí es un dato).
   const sinHistorial = (S.gastos ?? []).length === 0;
 
-  // GAS.7g (ADR 179 D7): un mes pasado sin gastos cambia la tarjeta por
-  // "Estás viendo agosto 2026 ⌄": un $0 grande no dice nada.
-  const hoyDate = new Date();
-  const mesPasadoVacio = !sinHistorial && delMes.length === 0 && _enTelefono()
-    && (_viewYear !== hoyDate.getFullYear() || _viewMonth !== hoyDate.getMonth());
-  const tarjeta = sinHistorial ? ''
-    : mesPasadoVacio ? `<div class="mes-viendo">Estás viendo ${htmlMesDelRotulo(hoyDate, { conAnio: true })}</div>`
-    : _renderHeroGastos(delMes);
+  const tarjeta = sinHistorial ? '' : _renderHeroGastos(delMes);
   // GAS.10a (ADR 185 D1): lo vencido ya no tiene franja en Día a día: lo
   // avisan Atención hoy, en Inicio, y el punto rojo de su pestaña.
   el.innerHTML = tarjeta + chipsHtml;
-  _pintarCompacta(sinHistorial ? null : delMes);
-}
-
-// ── LA TARJETA COMPACTA (GAS.7c, ADR 179 D3) ──
-
-/** El observador que enciende la tarjeta compacta al pasar la grande. */
-let _observadorHero = null;
-
-/**
- * La tarjeta de una línea que queda pegada bajo las pestañas al desplazar
- * ("Noviembre ⌄ $1.284.600 38 gastos"). Vive en `#gastos-compacta`, hija de la
- * sección, y se enciende cuando la tarjeta grande sale por arriba.
- *
- * @param {import('../../core/state.js').Gasto[] | null} delMes null sin historial.
- */
-function _pintarCompacta(delMes) {
-  const slot = document.getElementById('gastos-compacta');
-  if (!slot) return;
-  if (!delMes || !_enTelefono()) {
-    slot.innerHTML = '';
-    slot.hidden = true;
-    return;
-  }
-  const oculto = montosOcultos('gast');
-  const n = delMes.length;
-  const { mes } = _mesVisible();
-  slot.innerHTML = `
-    <div class="gastos-compacta">
-      <span class="gastos-compacta__mes">${_mesCompacto(mes)}</span>
-      <span class="gastos-compacta__valor">${_conSigno(oculto ? SALDO_MASCARA : f(totalGastos(delMes)))}</span>
-      <span class="gastos-compacta__cuantos">${n === 1 ? '1 gasto' : `${n} gastos`}</span>
-    </div>`;
-
-  const hero = document.querySelector('#panel-filtros-gastos .hero-gastos');
-  _observadorHero?.disconnect();
-  if (!hero || typeof IntersectionObserver !== 'function') { slot.hidden = true; return; }
-  // GAS.9a: la compacta solo existe cuando la tarjeta grande salió por
-  // arriba. Con Día a día oculta (otra pestaña) la tarjeta mide 0 y el
-  // observador avisaba "no se cruza, top 0": la compacta quedaba encendida y
-  // al volver se pintaba un cuadro bajo las pestañas (la raya café).
-  _observadorHero = new IntersectionObserver(([e]) => {
-    const r = e.boundingClientRect;
-    slot.hidden = e.isIntersecting || r.height === 0 || r.top > 0;
-  }, { rootMargin: '-64px 0px 0px 0px' });
-  _observadorHero.observe(hero);
-  _enlazarCompactaAlNavegar();
-}
-
-let _compactaEnlazada = false;
-
-/**
- * GAS.9a: el observador solo avisa cuando cambia el cruce. Si la tarjeta ya
- * estaba fuera al cambiar de pestaña, no avisa nada y la compacta seguía
- * encendida en Día a día oculta. Al navegar se apaga en el acto y se vuelve
- * a observar desde cero, que siempre entrega un primer aviso con el estado
- * de la pestaña a la que se llegó (el listener del router ya mostró la
- * sección: se registró antes).
- */
-function _enlazarCompactaAlNavegar() {
-  if (_compactaEnlazada) return;
-  _compactaEnlazada = true;
-  window.addEventListener('hashchange', () => {
-    const slot = document.getElementById('gastos-compacta');
-    if (slot) slot.hidden = true;
-    const hero = document.querySelector('#panel-filtros-gastos .hero-gastos');
-    if (_observadorHero && hero) {
-      _observadorHero.unobserve(hero);
-      _observadorHero.observe(hero);
-    }
-  });
-}
-
-/** El mes de la tarjeta compacta: el botón de la hoja con el nombre en mayúscula. */
-function _mesCompacto(mes) {
-  const html = htmlMesDelRotulo();
-  const nombre = MONTHS[mes];
-  return html.replace(`>${nombre.toLowerCase()}`, `>${nombre}`);
 }
 
 /**
@@ -351,9 +243,7 @@ function _renderHeroGastos(delMes) {
   const total      = totalGastos(visibles);
   const oculto     = montosOcultos('gast');
   const totalTxt   = oculto ? SALDO_MASCARA : f(total);
-  // GAS.7b (ADR 179 D2): en el teléfono el mes es la palabra del rótulo y
-  // abre la hoja de meses; en escritorio sigue siendo texto.
-  const mesVisible = htmlMesDelRotulo();
+  const mesVisible = MONTHS[_viewMonth].toLowerCase();
   const label      = _filtroCategoria
     ? `${_esc(_filtroCategoria)} en ${mesVisible}`
     : `Gastaste en ${mesVisible}`;
@@ -361,9 +251,6 @@ function _renderHeroGastos(delMes) {
   const tope   = _mesTope();
   const enTope = _viewYear === tope.anio && _viewMonth === tope.mes;
 
-  // GAS.18 (ADR 205 D2): en el teléfono el ojo sube a la cabecera, junto a
-  // la lupa (ui/bloque-gastos.js); este es el de escritorio, en la fila de
-  // arriba con el mes y el enlace.
   const ojo = `
         <button class="hero-gastos__ojo" type="button" id="gastos-saldo-ojo"
                 data-action="gastos-saldo-visibilidad"
@@ -371,14 +258,6 @@ function _renderHeroGastos(delMes) {
                 aria-label="${oculto ? 'Mostrar tus saldos' : 'Ocultar tus saldos'}">
           <svg class="icon" aria-hidden="true"><use href="#i-eye${oculto ? '-off' : ''}"/></svg>
         </button>`;
-  if (_enTelefono()) {
-    return `
-    <div class="hero-gastos">
-      <p class="hero-gastos__label">${label}</p>
-      <p class="hero-gastos__valor" data-cabe="tarjeta">${_conSigno(totalTxt)}</p>
-      ${_lecturaTelefono(delMes, oculto)}
-    </div>`;
-  }
   return `
     <div class="hero-gastos">
       <div class="hero-gastos__top">
@@ -400,71 +279,6 @@ function _renderHeroGastos(delMes) {
       ${_filtroCategoria ? _lecturaFiltro(visibles.length, _filtroCategoria, oculto) : ''}
       ${_renderComparativo(delMes)}
     </div>`;
-}
-
-/**
- * GAS.8b (ADR 182 D2): lo que va bajo la cifra en el teléfono: la
- * comparación en pesos ("$48.000 menos que octubre a esta altura del mes"),
- * la barra por categoría en su tono y la leyenda de las dos primeras con
- * "Resumen ›". El ojo tapa los montos y la barra (como la hoja de meses, ADR
- * 179 D2). GAS.18 (ADR 205 D1): sin chips, la lectura con una categoría y su
- * ficha de límite salen.
- *
- * @param {import('../../core/state.js').Gasto[]} delMes
- * @param {boolean} oculto
- * @returns {string} HTML.
- */
-function _lecturaTelefono(delMes, oculto) {
-  // SIT.1a (ADR 202 D4): el mes corriente sin gastos lo dice con palabras, sin
-  // barra ni leyenda vacías.
-  if (delMes.length === 0) {
-    const { anio, mes } = _mesVisible();
-    const ahora = new Date();
-    return anio === ahora.getFullYear() && mes === ahora.getMonth()
-      ? '<p class="hero-gastos__lectura fk-balance">Aún no anotas gastos este mes.</p>'
-      : '';
-  }
-  // GAS.13d (ADR 188 D4): con el ojo puesto salen la comparación, la barra y
-  // la leyenda; queda la cifra tapada.
-  if (oculto) return '';
-  return `${_comparacionTelefono(f)}${_repartoTelefono(delMes)}`;
-}
-
-/**
- * "$48.000 menos que a esta altura de octubre", o la cuenta de gastos sin
- * base. SIT.1a (ADR 202 D4): la frase termina en el mes y se reparte con
- * `balance`, así ninguna palabra queda sola en su renglón.
- */
-function _comparacionTelefono(m) {
-  const { anio, mes } = _mesVisible();
-  const delMes = _sinInternas(S.gastos ?? []);
-  const c = comparacionDelMes(delMes, anio, mes);
-  if (!c) {
-    const n = gastosMes(delMes, anio, mes + 1).length;
-    return `<p class="hero-gastos__lectura fk-balance">${n === 1 ? '1 gasto' : `${n} gastos`}, sin contar fijos ni deudas</p>`;
-  }
-  const nombre = MONTHS[c.mesPrevio].toLowerCase();
-  const cola = c.aLaAltura ? `a esta altura de ${nombre}` : nombre;
-  // GAS.10a (ADR 185 D1): la diferencia en negrita, el resto en la línea.
-  const frase = c.diferencia === 0
-    ? `Lo mismo que ${cola}`
-    : `<strong class="fk-unidad">${m(Math.abs(c.diferencia))} ${c.diferencia < 0 ? 'menos' : 'más'}</strong> que ${cola}`;
-  return `<p class="hero-gastos__lectura fk-balance">${frase}</p>`;
-}
-
-/** La barra por categoría, cada una en su tono, y la leyenda de las dos primeras. */
-function _repartoTelefono(delMes) {
-  const reparto = repartoPorCategoria(delMes);
-  if (reparto.length === 0) return '';
-  const tramos = reparto.map(r =>
-    `<span class="hero-gastos__tramo" style="flex-grow:${r.total};--tramo:var(--fk-cat-${tonoDeCategoria(r.categoria)}-barra)"></span>`).join('');
-  const leyenda = reparto.slice(0, 2).map(r => `
-        <span class="hero-gastos__ley"><span class="hero-gastos__punto" style="--tramo:var(--fk-cat-${tonoDeCategoria(r.categoria)}-barra)"></span>${_esc(r.categoria)} ${r.pct} %</span>`).join('');
-  return `
-      <div class="hero-gastos__reparto" aria-hidden="true">${tramos}</div>
-      <div class="hero-gastos__leyenda">${leyenda}
-        <button type="button" class="hero-gastos__categorias" data-action="bloque-elegir-mes" aria-haspopup="dialog">Resumen${icon('chevron-right')}</button>
-      </div>`;
 }
 
 /**
@@ -504,7 +318,7 @@ function _lecturaFiltro(n, categoria, oculto) {
  * @param {import('../../core/state.js').Gasto[]} delMes gastos del mes visible, sin internas.
  * @returns {string}
  */
-function _renderComparativo(delMes, corto = false) {
+function _renderComparativo(delMes) {
   if (_filtroCategoria || delMes.length === 0) return '';
 
   const { anio: _viewYear, mes: _viewMonth } = _mesVisible();
@@ -512,18 +326,22 @@ function _renderComparativo(delMes, corto = false) {
   const prevYear  = _viewMonth === 0 ? _viewYear - 1 : _viewYear;
   const totalPrev = totalGastos(_sinInternas(gastosMes(S.gastos, prevYear, prevMonth + 1)));
 
-  const v = variacionMensualGasto(totalGastos(delMes), totalPrev);
+  const totalMes = totalGastos(delMes);
+  const v = variacionMensualGasto(totalMes, totalPrev);
   if (v === null) return '';
+  // ADR 230 D13: Principiante lee la diferencia en pesos; con el ojo puesto, nada.
+  const enPesos = !ve('porcentajes');
+  if (enPesos && montosOcultos('gast')) return '';
+  const cuanto = enPesos ? f(Math.abs(totalMes - totalPrev)) : `${v.pct}%`;
 
   const mesPrev = MONTHS[prevMonth].toLowerCase();
   const baja    = v.direccion === 'menos';
   const icono   = v.direccion === 'igual'
     ? ''
     : icon(baja ? 'trending-down' : 'trending-up', 'icon');
-  // GAS.7c (ADR 179 D3): en el teléfono la flecha ya dice si sube o baja.
   const texto   = v.direccion === 'igual'
     ? `Igual que ${mesPrev}`
-    : corto ? `${v.pct}% vs. ${mesPrev}` : `${v.pct}% ${baja ? 'menos' : 'más'} que ${mesPrev}`;
+    : `${cuanto} ${baja ? 'menos' : 'más'} que ${mesPrev}`;
 
   return `
     <p class="hero-gastos__comp">
@@ -543,6 +361,8 @@ function _renderComparativo(delMes, corto = false) {
 export function renderListaGastos() {
   const el = document.getElementById('lista-gastos');
   if (!el) return;
+  if (_enTelefono()) { _pintarDia(el, htmlAbajo(_sugerencia())); return; }
+  _pintado.delete(el);
 
   const { anio: _viewYear, mes: _viewMonth } = _mesVisible();
 
@@ -565,72 +385,28 @@ export function renderListaGastos() {
   // dejarlos visibles reconstruiría el total oculto sumándolos). El insight
   // de hormigas solo aparece en la vista "Todos" (GAS.1c, D4).
   const oculto    = montosOcultos('gast');
-  const plegar = _enTelefono();
   const insight   = _filtroCategoria ? '' : _renderInsightHormigas(delMes, oculto);
-  // GAS.8c (ADR 182 D3): en el teléfono, la sugerencia de Gastos fantasma va
-  // después del primer día (lo de hoy se lee primero); la pregunta de SUS.2c
-  // sigue arriba.
-  const fantasma = plegar && insight.includes('gastos-fantasma');
-  const ordenados = ordenarRecientesPrimero(filtrados);
-  const dias = agruparPorDia(ordenados);
-  const cuerpo = plegar
-    ? _renderPorSemanas(dias, oculto, _viewYear, _viewMonth, fantasma ? insight : '')
-    : dias.map(grupo => _renderGrupoDia(grupo, oculto)).join('');
-  // REC.1: en el teléfono, con el mes en curso y sin filtro, Finko sugiere
-  // pasar a fijos un gasto que se repite.
-  const recurrente = plegar && !_filtroCategoria ? _renderRecurrente(oculto) : '';
-  el.innerHTML = recurrente + (fantasma ? '' : insight) + cuerpo + _renderSalidaHistorial();
+  const dias = agruparPorDia(ordenarRecientesPrimero(filtrados));
+  el.innerHTML = insight + dias.map(grupo => _renderGrupoDia(grupo, oculto)).join('') + _renderSalidaHistorial();
 }
 
-/**
- * GAS.8b (ADR 182 D2): en el teléfono la semana más reciente va día por día
- * y las anteriores del mes se pliegan bajo "Semanas anteriores": una fila
- * por semana ("Del 9 al 15 de noviembre", cuántos gastos y cuánto) que al
- * tocarla muestra sus días debajo. Con una sola semana no hay pliegue.
- *
- * @param {{ fecha: string, items: import('../../core/state.js').Gasto[], total: number }[]} dias
- * @param {boolean} oculto
- * @param {number} anio
- * @param {number} mes 0-indexado.
- * @returns {string}
- */
-function _renderPorSemanas(dias, oculto, anio, mes, trasElPrimero = '') {
-  const semanas = semanasDelMes(dias, anio, mes);
-  const [actual, ...anteriores] = semanas;
-  const deDias = (lista) => lista.map(grupo => _renderGrupoDia(grupo, oculto, true)).join('');
-  if (!actual) return trasElPrimero;
-  const [primero, ...resto] = actual.dias;
-  const recientes = deDias([primero]) + trasElPrimero + deDias(resto);
-  if (anteriores.length === 0) return recientes;
-  const nombreMes = MONTHS[mes].toLowerCase();
-  const filas = anteriores.map((s) => {
-    const abierta = _semanasAbiertas.has(s.clave);
-    const rango = s.desde === s.hasta ? `El ${s.desde} de ${nombreMes}` : `Del ${s.desde} al ${s.hasta} de ${nombreMes}`;
-    const cuantos = s.cantidad === 1 ? '1 gasto' : `${s.cantidad} gastos`;
-    const monto = oculto ? SALDO_MASCARA_CUENTA : f(s.total);
-    return `
-        <li class="gastos-semana${abierta ? ' gastos-semana--abierta' : ''}">
-          <button type="button" class="gastos-semana__fila" data-action="gastos-semana" data-semana="${_esc(s.clave)}"
-                  aria-expanded="${abierta}" aria-label="${_esc(rango)}, ${cuantos}, ${_esc(monto)}">
-            <span class="gastos-semana__textos">
-              <span class="gastos-semana__rango">${_esc(rango)}</span>
-              <span class="gastos-semana__cuantos">${cuantos}</span>
-            </span>
-            <span class="gastos-semana__total">${monto}</span>
-            ${icon('chevron-down', 'icon gastos-semana__chev')}
-          </button>
-          ${abierta ? `<div class="gastos-semana__dias">${deDias(s.dias)}</div>` : ''}
-        </li>`;
-  }).join('');
-  return `${recientes}
-    <section class="gastos-semanas" aria-labelledby="gastos-semanas-t">
-      <div class="gastos-semanas__head">
-        <h2 class="gastos-semanas__titulo" id="gastos-semanas-t">Semanas anteriores</h2>
-        <span class="gastos-semanas__ayuda" aria-hidden="true">Toca para abrir</span>
-      </div>
-      <ul class="gastos-semanas__lista">${filas}
-      </ul>
-    </section>`;
+const _pintado = new WeakMap();
+
+/** Pinta un pedazo de Día a día solo si cambió; las piezas crecen una vez por mes visto. */
+function _pintarDia(el, html) {
+  if (_pintado.get(el) === html) return;
+  const { anio, mes } = _mesVisible();
+  el.classList.toggle('dia-quieto', el.dataset.mes === `${anio}-${mes}`);
+  el.dataset.mes = `${anio}-${mes}`;
+  el.innerHTML = html;
+  _pintado.set(el, html);
+}
+
+/** Lo que Finko propone en Día a día del teléfono, una sola cosa por vez. */
+function _sugerencia() {
+  const oculto = montosOcultos('gast');
+  const { anio, mes } = _mesVisible();
+  return _renderInsightHormigas(_sinInternas(gastosMes(S.gastos, anio, mes + 1)), oculto);
 }
 
 /**
@@ -679,7 +455,11 @@ function _renderInsightHormigas(delMes, oculto) {
   // todavía no dijo qué es, se pregunta antes de mostrar cifras.
   const { anio, mes } = _mesVisible();
   const pregunta = preguntaHormiga(S.gastos ?? [], `${anio}-${String(mes + 1).padStart(2, '0')}`, opciones);
-  if (pregunta) return htmlPreguntaHormiga(pregunta, oculto);
+  // En el teléfono se pregunta en Inicio (ADR 284) y aquí se espera la respuesta.
+  if (pregunta) return _enTelefono() ? '' : htmlPreguntaHormiga(pregunta, oculto);
+  // ADR 230 D16: Gastos fantasma es un consejo; Avanzado ya sabe qué es y no
+  // lo ve. La pregunta de arriba sí: es un dato que falta, no un consejo.
+  if (!ve('consejos')) return '';
 
   const hormigas = detectarHormigas(delMes, opciones.tope, undefined, {
     historial: S.gastos ?? [],
@@ -701,40 +481,6 @@ function _renderInsightHormigas(delMes, oculto) {
         <p class="gastos-insight__title">Gastos hormiga: ${_esc(top.categoria)}</p>
         <p class="gastos-insight__desc">${top.cantidad} compras pequeñas suman <strong>${totalTxt}</strong> este mes. Pequeñas, pero se acumulan.</p>
       </div>
-    </div>`;
-}
-
-/**
- * REC.1: "¿Es un gasto fijo?", la sugerencia girasol con Tino para un gasto
- * que se repite con el mismo valor cada quincena o cada mes
- * (`detectarGastosRecurrentes`). Solo en el mes en curso; una a la vez.
- * "Agregar a mis fijos" abre el gasto fijo ya lleno y "No es fijo" no lo
- * vuelve a sugerir (los dos guardan la clave en
- * `S.config.recurrentesDescartados`).
- *
- * @param {boolean} oculto
- * @returns {string}
- */
-function _renderRecurrente(oculto) {
-  const { anio, mes } = _mesVisible();
-  const hoyDate = new Date();
-  if (anio !== hoyDate.getFullYear() || mes !== hoyDate.getMonth()) return '';
-  const [r] = detectarGastosRecurrentes(S.gastos ?? [], hoy(), { descartados: S.config?.recurrentesDescartados ?? [] });
-  if (!r) return '';
-  const nombre = hijoPorId(SUBCATEGORIAS_GASTO, r.subcategoriaId)?.nombre ?? r.categoria;
-  const cada = r.frecuencia === 'Quincenal' ? 'cada quincena' : 'cada mes';
-  const valor = oculto ? SALDO_MASCARA_CUENTA : f(r.monto);
-  const clave = _esc(r.clave);
-  return `
-    <div class="sugerencia gastos-recurrente" role="note" aria-labelledby="gastos-recurrente-t">
-      ${htmlTinoSol('pensando', { tamano: 58, clase: 'sugerencia__tino' })}
-      <div class="sugerencia__textos">
-        <p class="sugerencia__titulo" id="gastos-recurrente-t">¿Es un gasto fijo?</p>
-        <p class="sugerencia__texto">Pagas ${valor} en ${_esc(nombre)} ${cada}: ya van ${r.veces} veces. Si lo agregas a tus fijos, Finko te lo recuerda.</p>
-        <button type="button" class="sugerencia__enlace" data-action="gastos-recurrente-agregar" data-clave="${clave}">Agregar a mis fijos</button>
-      </div>
-      <button type="button" class="sugerencia__cerrar" data-action="gastos-recurrente-descartar" data-clave="${clave}"
-              aria-label="No es un gasto fijo">${icon('x')}</button>
     </div>`;
 }
 
@@ -816,44 +562,19 @@ export function htmlPreguntaHormiga(pregunta, oculto) {
  * @param {boolean} oculto flag de privacidad ya leído por el caller.
  * @returns {string}
  */
-/** Cuántas filas muestra un día antes de "N gastos más" (ADR 179 D3). */
-const FILAS_POR_DIA = 4;
-
-function _renderGrupoDia(grupo, oculto, plegar = false) {
+function _renderGrupoDia(grupo, oculto) {
   const label    = labelDiaGastos(grupo.fecha);
   const totalTxt = oculto ? SALDO_MASCARA_CUENTA : f(grupo.total);
   // GAS.7c (ADR 179 D3): con un chip, la fila no repite la categoría.
   const conCategoria = !_filtroCategoria;
-  const plegado = plegar && grupo.items.length > FILAS_POR_DIA + 1 && !_diasAbiertos.has(grupo.fecha);
-  const filas = plegado ? grupo.items.slice(0, FILAS_POR_DIA) : grupo.items;
-  const resto = plegado ? grupo.items.slice(FILAS_POR_DIA) : [];
-  const mas = resto.length === 0 ? '' : `
-      <button type="button" class="gastos-dia__mas" data-action="gastos-dia-mas" data-fecha="${_esc(grupo.fecha)}">
-        <span class="gastos-dia__mas-txt">${resto.length} gastos más ${_delDia(label)}</span>
-        <span class="gastos-dia__mas-total">${oculto ? SALDO_MASCARA_CUENTA : f(totalGastos(resto))}</span>
-        ${icon('chevron-down')}
-      </button>`;
-
-  // GAS.10a (ADR 185 D1): en el teléfono el rótulo lleva su complemento.
-  // SIT.2a (ADR 203 D3): "Hoy, jueves 26" en un solo rótulo (antes "Hoy" y
-  // "jueves 26" en dos pesos); los demás días ya lo dicen ("Martes 24").
-  const complemento = plegar ? complementoDiaGastos(grupo.fecha) : '';
-  const extra = complemento ? `<span class="gastos-dia__extra">, ${_esc(complemento)}</span>` : '';
   return `
     <section class="gastos-dia" aria-label="${_esc(label)}, total ${_esc(totalTxt)}">
       <div class="gastos-dia__header" aria-hidden="true">
-        <span class="gastos-dia__label">${_esc(label)}${extra}</span>
+        <span class="gastos-dia__label">${_esc(label)}</span>
         <span class="gastos-dia__total">${totalTxt}</span>
       </div>
-      ${filas.map(g => _renderGastoItem(g, oculto, conCategoria, plegar)).join('')}${mas}
+      ${grupo.items.map(g => _renderGastoItem(g, oculto, conCategoria)).join('')}
     </section>`;
-}
-
-/** "de hoy", "de ayer" o "del sábado", a partir del rótulo del día. */
-function _delDia(label) {
-  if (label === 'Hoy') return 'de hoy';
-  if (label === 'Ayer') return 'de ayer';
-  return `del ${label.split(' ')[0].toLowerCase()}`;
 }
 
 /**
@@ -892,22 +613,6 @@ export function labelDiaGastos(iso) {
 }
 
 /**
- * Lo que acompaña al rótulo del día en el teléfono (GAS.10a, ADR 185 D1).
- * SIT.1a (ADR 202 D3): con "Hoy" y "Ayer", el día entero y su número
- * ("jueves 26"); con el nombre del día no lleva nada, porque "Martes 24" ya lo
- * dice y la lista es la del mes del selector.
- *
- * @param {string} iso 'YYYY-MM-DD'
- * @returns {string} '' si no hay complemento.
- */
-export function complementoDiaGastos(iso) {
-  if (iso !== hoy() && iso !== ayerIso()) return '';
-  const d = new Date(`${iso}T12:00:00Z`);
-  return formateadorFecha('es-CO', { weekday: 'long', day: 'numeric', timeZone: 'UTC' })
-    .format(d).replace(/[.,]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
-}
-
-/**
  * Título y subtítulo de la fila de un gasto (ADR 132 D4). Lo que la persona
  * escribió (la descripción de antes de TX.9a o la nota) es lo que distingue
  * dos gastos de la misma categoría el mismo día, así que va arriba; debajo,
@@ -934,7 +639,7 @@ export function complementoDiaGastos(iso) {
 export function textosFilaGasto(gasto, cuentas = [], { conCategoria = true } = {}) {
   const categoria = gasto?.categoria ?? 'Otros';
   const laCuenta = gasto?.cuentaId ? cuentas.find(c => c.id === gasto.cuentaId) ?? null : null;
-  const propios = [gasto?.descripcion, gasto?.nota].map(t => String(t ?? '').trim()).filter(Boolean);
+  const propios = [gasto?.descripcion, gasto?.nota || gasto?.compra?.negocio].map(t => String(t ?? '').trim()).filter(Boolean);
   const sub = nombreSubcategoriaGasto(gasto);
   const titulo = propios[0] ?? sub ?? categoria;
   const subtitulo = [
@@ -1028,33 +733,15 @@ function _preguntaCaracter(gasto) {
   return _preguntan.ids.has(gasto.id);
 }
 
-function _renderGastoItem(gasto, oculto, conCategoria = true, telefono = false) {
+function _renderGastoItem(gasto, oculto, conCategoria = true) {
   const catKey = gasto.categoria ?? 'Otros';
-  const textos = textosFilaGasto(gasto, Array.isArray(S.cuentas) ? S.cuentas : [], { conCategoria });
-  const { titulo, subtitulo: detalle } = textos;
+  const { titulo, subtitulo: detalle } = textosFilaGasto(gasto, Array.isArray(S.cuentas) ? S.cuentas : [], { conCategoria });
   const cat = _esc(titulo);
   const pregunta = _preguntaCaracter(gasto);
   const montoTxt  = oculto ? SALDO_MASCARA_CUENTA : f(gasto.monto);
-  // SIT.1a (ADR 202 D1): en el teléfono, cada dato en su renglón y la cifra
-  // arriba a la derecha (flota antes del título para que el título use todo
-  // el ancho desde su segundo renglón). Escritorio sigue con su subtítulo.
-  // SIT.2a (ADR 203 D2): en el teléfono la fila dice qué fue, cuánto y de
-  // qué cuenta salió; la categoría la dice la ilustración y la subcategoría
-  // vive en la factura (el lector la oye en el nombre del botón).
-  const subtitulo = telefono
-    ? (pregunta
-      ? `<p class="list-item__subtitle fila__dato list-item__subtitle--pregunta">¿Necesidad o deseo?</p>`
-      : htmlRenglonCuenta(textos.cuenta))
-    : pregunta
-      ? `<p class="list-item__subtitle list-item__subtitle--pregunta">¿Necesidad o deseo?</p>`
-      : detalle ? `<p class="list-item__subtitle">${_esc(detalle)}</p>` : '';
-  const cifra = telefono
-    ? `<span class="fila__der" aria-hidden="true"><span class="fila__cifra">${montoTxt}</span>${icon('chevron-right', 'icon fila__chev')}</span>`
-    : '';
-  const meta = telefono ? '' : `
-      <div class="list-item__meta">
-        <p class="list-item__amount">${montoTxt}</p>
-      </div>`;
+  const subtitulo = pregunta
+    ? `<p class="list-item__subtitle list-item__subtitle--pregunta">¿Necesidad o deseo?</p>`
+    : detalle ? `<p class="list-item__subtitle">${_esc(detalle)}</p>` : '';
 
   // TX.6/TX.7: un gasto nacido de un fijo o de un abono a deuda hereda el
   // ícono de su compromiso de origen (categoría de Agenda, o i-cuentas /
@@ -1063,18 +750,23 @@ function _renderGastoItem(gasto, oculto, conCategoria = true, telefono = false) 
   // en la teja teñida del dominio.
   const simbolo = iconoPorOrigen(gasto, S.compromisos, S.categoriasPersonalizadas) ?? iconoDeCategoriaGasto(catKey, S.categoriasPersonalizadas);
 
+  const marca = marcaDeGasto(gasto, S.compromisos) ?? marcaPorNombre(gasto.nota || gasto.descripcion || gasto.compra?.negocio);
+
   // ADR 098 D4: en móvil la fila entera abre la hoja de detalle y las tres
   // acciones viven ahí. En escritorio el botón no se ve. ADR 119 D2: la hoja
   // del gasto la arma `detalle.js` con sus datos, no la copia de la fila.
   return `
-    <article class="list-item list-item--detalle${telefono ? ' list-item--fila' : ''}" data-id="${_esc(gasto.id)}">
+    <article class="list-item list-item--detalle" data-id="${_esc(gasto.id)}">
       <button class="list-item__detalle" type="button" data-action="gasto-detalle"
-              data-id="${_esc(gasto.id)}" aria-label="Ver detalle: ${cat}${telefono && textos.clasificacion ? `, ${_esc(textos.clasificacion)}` : ''}, ${montoTxt}"></button>
-      <div class="list-item__icon" aria-hidden="true">${tejaCategoria(simbolo, 'gastos', tonoDeCategoria(catKey))}</div>
-      <div class="list-item__body${telefono ? ' fila__texto' : ''}">
-        ${cifra}<p class="list-item__title${telefono ? ' fila__nombre' : ''}">${cat}</p>
+              data-id="${_esc(gasto.id)}" aria-label="Ver detalle: ${cat}, ${montoTxt}"></button>
+      <div class="list-item__icon" aria-hidden="true">${marca ? tejaMarca(marca) : tejaCategoria(simbolo, 'gastos', tonoDeCategoria(catKey))}</div>
+      <div class="list-item__body">
+        <p class="list-item__title">${cat}</p>
         ${subtitulo}
-      </div>${meta}
+      </div>
+      <div class="list-item__meta">
+        <p class="list-item__amount">${montoTxt}</p>
+      </div>
       <div class="list-item__action">
         <button class="btn btn-ghost btn-icon"
                 data-action="repetir-gasto"
@@ -1111,10 +803,6 @@ function _renderEmptyState() {
   const hoyDate      = new Date();
   const mesCorriente = MONTHS[hoyDate.getMonth()].toLowerCase();
 
-  if ((_viewYear !== hoyDate.getFullYear() || _viewMonth !== hoyDate.getMonth()) && _enTelefono()) {
-    return _renderMesSinGastos(_viewYear, _viewMonth, hoyDate);
-  }
-
   if (_viewYear !== hoyDate.getFullYear() || _viewMonth !== hoyDate.getMonth()) {
     return `
     <div class="gastos-empty">
@@ -1124,10 +812,6 @@ function _renderEmptyState() {
       <button type="button" class="btn btn-secondary" data-action="gastos-mes-actual">Volver a ${mesCorriente}</button>
     </div>`;
   }
-
-  // GAS.8c (ADR 182 D3): en el teléfono el mes corriente sin gastos es la
-  // tarjeta de Tino con "Registrar", las cuatro tejas y la pista de Por pagar.
-  if (_enTelefono()) return _renderDiaNuevo();
 
   // GAS.3 (ADR 156 D2): sin botón propio. Registrar es del botón central de
   // la barra (ADR 148), y el halo late en él; en escritorio, del primario
@@ -1141,87 +825,6 @@ function _renderEmptyState() {
       <p class="gastos-empty__desc gastos-empty__desc--movil">Toca el botón <b class="gastos-empty__mas">+</b> de abajo y regístrala en tres pasos.</p>
       <p class="gastos-empty__desc gastos-empty__desc--escritorio">Usa «Registrar gasto», arriba, y verás aquí a dónde se va tu dinero.</p>
       <span class="gastos-empty__guia gastos-empty__guia--halo" aria-hidden="true"></span>
-    </div>`;
-}
-
-/**
- * Un mes pasado sin gastos en el teléfono (ADR 179 D7): lo dice, explica que
- * un gasto cae en el mes de su fecha y ofrece volver al mes corriente o ver
- * el siguiente. Si fue el primer mes en Finko, lo dice también.
- */
-function _renderMesSinGastos(anio, mes, hoyDate) {
-  const corriente = MONTHS[hoyDate.getMonth()].toLowerCase();
-  const primero = primerMesFinko(S, hoyDate);
-  const esPrimero = primero.anio === anio && primero.mes === mes;
-  const sig = new Date(anio, mes + 1, 1);
-  const sigEsCorriente = sig.getFullYear() === hoyDate.getFullYear() && sig.getMonth() === hoyDate.getMonth();
-  const verSiguiente = sigEsCorriente ? '' : `
-      <button type="button" class="btn btn-ghost mes-vacio__siguiente" data-action="gastos-mes-siguiente">Ver ${MONTHS[sig.getMonth()].toLowerCase()}</button>`;
-  return `
-    <div class="pestana-vacia mes-vacio">
-      <span class="mes-vacio__teja" aria-hidden="true">${icon('agenda')}</span>
-      <p class="pestana-vacia__titulo">No registraste gastos en ${MONTHS[mes].toLowerCase()}</p>
-      <p class="pestana-vacia__texto">${esPrimero ? 'Fue tu primer mes en Finko. ' : ''}Cuando registras un gasto, aparece en el mes de su fecha.</p>
-      <button type="button" class="btn btn-primary mes-vacio__volver" data-action="gastos-mes-actual">Volver a ${corriente}</button>${verSiguiente}
-    </div>`;
-}
-
-/** Las cuatro tejas de "¿En qué gastaste hoy?": etiqueta, categoría e ícono. */
-const _TEJAS_HOY = [
-  ['Mercado', 'Mercado'],
-  ['Restaurantes', 'Restaurantes'],
-  ['Bus, taxi y apps', 'Bus, taxi y apps'],
-  ['Café', 'Café'],
-];
-
-/**
- * El mes corriente sin gastos en el teléfono (GAS.8c, ADR 182 D3; cambia el
- * ADR 179 D7): Tino explica qué se verá aquí y lleva a registrar; debajo,
- * "¿En qué gastaste hoy?" con cuatro tejas que abren el gasto con su
- * categoría y, si todavía no hay nada que se pague cada mes, la pista de Por
- * pagar. Sin ningún gasto en Finko es "el primero"; con historia, el del mes.
- *
- * @returns {string}
- */
-function _renderDiaNuevo() {
-  const primero = _sinInternas(S.gastos ?? []).length === 0;
-  const tejas = _TEJAS_HOY.map(([etiqueta, categoria]) => `
-        <li>
-          <button type="button" class="dia-nuevo__teja" data-action="nuevo-gasto" data-categoria="${_esc(categoria)}"
-                  aria-label="Registrar un gasto en ${_esc(categoria)}">
-            ${tejaCategoria(iconoDeCategoriaGasto(categoria), 'gastos', tonoDeCategoria(categoria))}
-            <span>${etiqueta}</span>
-          </button>
-        </li>`).join('');
-  const sinFijos = !(S.compromisos ?? []).some(c => c.activo !== false && c.tipo === 'fijo');
-  // GAS.10a (ADR 185 D2): la pista va punteada, con el ícono de lo que se
-  // repite, y dice el verbo.
-  const pista = !sinFijos ? '' : `
-      <a class="dia-nuevo__pista dia-nuevo__pista--punteada" href="#fijos">
-        ${icon('recurring', 'icon dia-nuevo__pista-ciclo')}
-        <span class="dia-nuevo__pista-texto fk-balance">¿Pagas algo cada mes? <strong class="fk-unidad">Anótalo en Gastos › Fijos</strong></span>
-        ${icon('chevron-right')}
-      </a>`;
-  // GAS.10a (ADR 185 D2): Tino al lado de la frase y sin botón: registrar
-  // es el botón central y las cuatro tejas de abajo. SIT.1a (ADR 202 D4):
-  // con historial, la tarjeta del mes ya dice "Aún no anotas gastos este
-  // mes."; la de Tino solo queda la primera vez, cuando no hay tarjeta.
-  const tarjeta = !primero ? '' : `
-      <div class="dia-nuevo__tarjeta dia-nuevo__tarjeta--fila">
-        ${htmlTinoSol('anota', { tamano: 76, clase: 'dia-nuevo__tino' })}
-        <div class="dia-nuevo__textos">
-          <p class="dia-nuevo__titulo fk-balance">Aquí verás en qué se va tu dinero</p>
-          <p class="dia-nuevo__texto">Cada gasto que registres aparece aquí, ordenado por día.</p>
-        </div>
-      </div>`;
-  // ORI.1d (ADR 215 D4): la primera vez, "Ver para qué sirve" al pie.
-  const verParaQue = primero && esPrimeraVisita('gast') ? `
-      ${htmlVerParaQue('gast')}` : '';
-  return `
-    <div class="dia-nuevo">${tarjeta}
-      <p class="dia-nuevo__pregunta" id="dia-nuevo-q">¿En qué gastaste hoy?</p>
-      <ul class="dia-nuevo__tejas" aria-labelledby="dia-nuevo-q">${tejas}
-      </ul>${pista}${verParaQue}
     </div>`;
 }
 
@@ -1333,8 +936,10 @@ export function renderFormGasto({ sugerencias = true, categoriaFija = null } = {
   // visible (nativas + personalizadas TX.9b) y "Otra categoría" al final
   // revela los campos de categoría nueva, igual que antes.
   const personalizadas = S.categoriasPersonalizadas ?? [];
-  const chipCat = (valor, etiqueta, simbolo, checked = false) => `
-        <label class="chip-cat">
+  // ADR 229 D4: una propia archivada va con `data-archivada`: el CSS la
+  // esconde salvo que el gasto que se edita ya la tenga elegida.
+  const chipCat = (valor, etiqueta, simbolo, checked = false, archivada = false) => `
+        <label class="chip-cat"${archivada ? ' data-archivada' : ''}>
           <input type="radio" name="categoria" class="chip-cat__radio" value="${_esc(valor)}"${checked ? ' checked' : ''} />
           <svg class="icon" aria-hidden="true"><use href="#${_esc(simbolo)}"/></svg>
           <span class="chip-cat__label">${_esc(etiqueta)}</span>
@@ -1343,7 +948,7 @@ export function renderFormGasto({ sugerencias = true, categoriaFija = null } = {
     ? chipCat(categoriaFija, categoriaFija, iconoDeCategoriaGasto(categoriaFija, personalizadas), true)
     : [
       ...CATEGORIAS_GASTO_USUARIO.map(c => chipCat(c, c, iconoDeCategoriaGasto(c, personalizadas))),
-      ...personalizadas.map(c => chipCat(c.nombre, c.nombre, iconoDeCategoriaGasto(c.nombre, personalizadas))),
+      ...personalizadas.map(c => chipCat(c.nombre, c.nombre, iconoDeCategoriaGasto(c.nombre, personalizadas), false, c.archivada === true)),
       chipCat(CATEGORIA_NUEVA_VALUE, 'Otra categoría', 'i-plus'),
     ].join('');
   const hintCategoriaFija = categoriaFija
@@ -1388,7 +993,7 @@ export function renderFormGasto({ sugerencias = true, categoriaFija = null } = {
       <div class="form-group" id="grupo-gasto-cuotas" hidden>
         <span class="label" id="gasto-cuotas-label">¿A cuántas cuotas?</span>
         <div class="fecha-chips" role="radiogroup" aria-labelledby="gasto-cuotas-label">
-          ${[1, 2, 3, 6, 9, 12, 18, 24].map(n => `
+          ${CUOTAS_COMPRA.map(n => `
           <label class="chip-fecha">
             <input type="radio" name="cuotas" class="chip-cat__radio" value="${n}"${n === 1 ? ' checked' : ''} />
             ${n === 1 ? '1 cuota' : `${n} cuotas`}

@@ -20,12 +20,13 @@
 
 import { S, EventBus } from '../core/state.js';
 import { save } from '../core/storage.js';
+import { icon } from '../infra/icons.js';
 import { hoy, f } from '../infra/utils.js';
 import { registrarRender, renderAll, SALDO_MASCARA_CUENTA } from '../infra/render.js';
 import { registrarAccion } from './actions.js';
 import { htmlBotonAyuda } from './orientacion.js';
 import { abrirModal, cerrarModal } from './modales.js';
-import { mesBloque, primerMesFinko, rangoMesBloque } from '../infra/mes-bloque.js';
+import { mesBloque, primerMesFinko } from '../infra/mes-bloque.js';
 import {
   RESUMEN_DE_LA_LENTE, finDeVentana, moverVentana, mesesDeLaVentana,
   htmlGraficaResumen, htmlCuerpoDiaADia, htmlCuerpoLimites, htmlCuerpoFijos, htmlCuerpoDeudas, familiaDeFijo,
@@ -102,7 +103,7 @@ const SLOTS_BLOQUE_GASTOS = ['gast', 'compromisos', 'presupuesto'];
  */
 export function htmlBloqueGastos() {
   const tab = ({ hash, etiqueta }) => `
-          <a class="bloque-tabs__tab" href="#${hash}" data-section="${hash}" aria-label="${etiqueta}">
+          <a class="bloque-tabs__tab" href="#${hash}" data-section="${hash}" data-parte="${hash}" aria-label="${etiqueta}">
             <span class="bloque-tabs__label">${etiqueta}</span>
             <span class="badge bloque-tabs__badge" aria-hidden="true" hidden></span>
           </a>`;
@@ -125,8 +126,8 @@ export function htmlBloqueGastos() {
         <span class="cat-teja bloque-gastos__teja" data-dom="gastos" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-gastos"/></svg></span>
         <p class="bloque-gastos__titulo">Gastos</p>
         ${htmlBotonAyuda('bloque-gastos__ayuda')}
-        <button type="button" class="bloque-gastos__lupa" data-action="bloque-buscar"
-                aria-label="Buscar en Movimientos"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
+        <button type="button" class="bloque-gastos__lupa" data-action="buscar-abrir"
+                aria-haspopup="dialog" aria-label="Buscar en Finko"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
         <button type="button" class="bloque-gastos__ojo" data-action="bloque-saldo-visibilidad"
                 aria-pressed="false" aria-label="Ocultar tus saldos"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button>
       </div>
@@ -196,16 +197,18 @@ export function claveDelOjo(el) {
 export function sincronizarBloqueGastos(estado = estadoLentesGastos()) {
   sincronizarOjos();
 
-  // GAS.13d (ADR 188 D4): una insignia roja con el número: pagos vencidos en
-  // Fijos, cuotas vencidas en Deudas, límites pasados en Límites. Sin
-  // pendientes no hay insignia; Día a día no la lleva.
-  pintarEstadoLente('fijos', estado.vencidosFijos ?? 0,
-    'Fijos', n => `${n} ${n === 1 ? 'vencido' : 'vencidos'}`);
-  pintarEstadoLente('deudas', estado.vencidasDeudas ?? 0,
-    'Deudas', n => `${n} ${n === 1 ? 'cuota vencida' : 'cuotas vencidas'}`);
-  pintarEstadoLente('presupuesto', estado.excedidos,
-    'Límites', n => `${n === 1 ? 'un límite pasado' : `${n} límites pasados`}`);
+  // ADR 284: en el teléfono las pestañas no avisan; lo pendiente está en
+  // Inicio y su estado, en cada fila.
+  const n = _enEscritorio() ? estado : {};
+  pintarEstadoLente('fijos', n.vencidosFijos ?? 0,
+    'Fijos', x => `${x} ${x === 1 ? 'vencido' : 'vencidos'}`, 'aviso');
+  pintarEstadoLente('deudas', n.vencidasDeudas ?? 0,
+    'Deudas', x => `${x} ${x === 1 ? 'cuota vencida' : 'cuotas vencidas'}`, 'aviso');
+  pintarEstadoLente('presupuesto', n.excedidos ?? 0,
+    'Límites', x => `${x === 1 ? 'un límite pasado' : `${x} límites pasados`}`, 'aviso');
 }
+
+const _enEscritorio = () => window.matchMedia?.('(min-width: 1024px)').matches === true;
 
 /**
  * OJO.1 (ADR 166): cada ojo dice el de su lente o su sección (los
@@ -231,14 +234,15 @@ export function sincronizarOjos() {
  * @param {number} n
  * @param {string} etiqueta
  * @param {(n:number) => string} frase
- * @param {boolean} [comoPunto=false] Muestra un punto en vez del número.
+ * @param {''|'punto'|'aviso'} [como=''] Un punto o un ícono de aviso en vez del número.
  */
-export function pintarEstadoLente(hash, n, etiqueta, frase, comoPunto = false) {
+export function pintarEstadoLente(hash, n, etiqueta, frase, como = '') {
   document.querySelectorAll(`.bloque-tabs__tab[data-section="${hash}"]`).forEach((tab) => {
     const badge = tab.querySelector('.bloque-tabs__badge');
     if (badge) {
-      badge.textContent = n > 0 && !comoPunto ? String(n) : '';
-      badge.classList.toggle('bloque-tabs__badge--punto', comoPunto);
+      if (como === 'aviso') badge.innerHTML = n > 0 ? icon('alert') : '';
+      else badge.textContent = n > 0 && !como ? String(n) : '';
+      badge.classList.toggle('bloque-tabs__badge--punto', como === 'punto');
       badge.hidden = n === 0;
     }
     tab.setAttribute('aria-label', n > 0 ? `${etiqueta}, ${frase(n)}` : etiqueta);
@@ -573,21 +577,6 @@ export function irAMesDelBloque(anio, mes) {
   if (delta !== 0) navegarMesGastos(delta);
 }
 
-/**
- * Va a Movimientos sin filtros y pone el foco en la búsqueda. La lupa del
- * bloque y la de Inicio comparten esta salida (ADR 098 D5). El foco espera a
- * que Movimientos pinte su barra: `movimientos:ver` la repinta en un timeout.
- */
-export function irABuscar(el) {
-  // GAS.13d (ADR 188 D4): desde la cabecera de Gastos, con el apartado de la
-  // pestaña y el mes a la vista; desde Inicio, sin filtros.
-  const enBloque = Boolean(el?.closest?.('[id^="tabs-"]'));
-  const lente = enBloque ? lenteDeLaHoja(el) : null;
-  const dominio = { gast: 'gastos', fijos: 'fijos', deudas: 'deudas', presupuesto: 'gastos' }[lente] ?? null;
-  EventBus.emit('movimientos:ver', dominio ? { dominio, ...rangoMesBloque() } : {});
-  setTimeout(() => document.getElementById('movimientos-buscar')?.focus(), 60);
-}
-
 // ── INIT ─────────────────────────────────────────────────────────
 
 /**
@@ -600,11 +589,6 @@ export function initBloqueGastos() {
     const slot = document.getElementById(`tabs-${hash}`);
     if (slot) slot.innerHTML = htmlBloqueGastos();
   }
-
-  // La lupa busca en todo el historial: Movimientos con los filtros limpios y
-  // el foco en el campo de búsqueda. Va por EventBus (ADN 10), igual que la
-  // salida de un tope de Límites.
-  registrarAccion('bloque-buscar', irABuscar);
 
   // El reloj manda sobre las tres lentes (G4), así que repinta todo: cada
   // dominio decide con `renderSmart` si le toca. Delega en navegarMesGastos

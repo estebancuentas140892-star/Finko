@@ -10,6 +10,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
+import { hacer } from './helpers/registrar.js';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -34,7 +35,7 @@ test.describe('ENT.5 - el texto por propósito y saltar a mes y año', () => {
     await sembrar(page, estadoBase({ cuentas: CUENTAS, metas: [] }));
     await page.goto('/#metas');
     await page.waitForSelector('#sec-metas.active', { timeout: 10_000 });
-    await page.locator('[data-action="nueva-meta"]:visible').first().click();
+    await hacer(page, 'nueva-meta');
     const form = page.locator('#form-meta');
     await expect(form).toHaveAttribute('data-pregunta-actual', 'nombre');
 

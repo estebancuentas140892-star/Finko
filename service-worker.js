@@ -3,14 +3,34 @@
  *
  * Estrategia: Cache First.
  *   install  → precachea CORE_ASSETS; OPTIONAL_ASSETS se cachean sin bloquear.
- *   activate → elimina caches de versiones anteriores.
+ *              Lo que no cambió se copia del caché anterior, sin red (PERF.18).
+ *   activate → deja el caché de la versión anterior y borra los demás.
  *   fetch    → sirve desde cache; si no está, va a red y actualiza cache.
+ *
+ * Este archivo lista los módulos sueltos. Al publicar, `scripts/publicar.js` los
+ * cambia en la copia de `dist/` por los dos archivos juntos (ADR 294).
  *
  * ⚠️  Bumpear CACHE_NAME cada vez que cambien assets en producción,
  *     o los usuarios seguirán viendo la versión vieja.
  */
 
-const CACHE_NAME = 'finko-v942';
+const CACHE_NAME = 'finko-v1067';
+
+// ── Qué cambió entre versiones (PERF.18) ──────────────────────────────────
+// `huellas.js` trae `self.HUELLAS`: ruta → huella del contenido. Cada caché
+// guarda la suya en HUELLAS_CLAVE, y la versión siguiente las compara.
+importScripts('./huellas.js');
+const HUELLAS_CLAVE = './__huellas';
+
+// ── El lector de documentos (ADR 228 D5) ──────────────────────────────────
+// Tesseract.js, su núcleo, el idioma, pdf.js y jsQR pesan unos 4 MB (más el
+// PDF): no se precachean, porque frenarían la instalación de quien nunca
+// escanea. Se guardan en un caché propio la primera vez que se piden, y ese
+// caché no se borra al cambiar de versión (no empieza por `finko-`): una
+// actualización de Finko no obliga a bajarlos otra vez. Se sube solo cuando
+// cambian los archivos de `vendor/` (ver vendor/README.md).
+const LECTOR_CACHE = 'fk-lector-1';
+const LECTOR_RUTA = new URL('./vendor/', self.registration.scope).pathname;
 
 // ── Assets críticos - si falla uno, el install falla (correcto) ───────────
 const CORE_ASSETS = [
@@ -48,6 +68,20 @@ const CORE_ASSETS = [
   './styles/utils.css',
   './styles/responsive.css',
   './styles/identidad.css',
+  './styles/inicio.css',
+  './styles/aspecto.css',
+  './styles/por-resolver.css',
+  './styles/consejos.css',
+  './styles/primer-uso.css',
+  './styles/ubicarse.css',
+  './styles/anotar.css',
+  './styles/mano.css',
+  './styles/apunte.css',
+  './styles/dia.css',
+  './styles/fijos.css',
+  './styles/deudas.css',
+  './styles/limites.css',
+  './styles/reparto.css',
 
   // Core
   './modules/core/state.js',
@@ -56,16 +90,22 @@ const CORE_ASSETS = [
 
   // Infra
   './modules/infra/miles.js',
+  './modules/infra/lector-pesos.js',
   './modules/infra/utils.js',
   './modules/infra/crud.js',
+  './modules/infra/adjuntos.js',
   './modules/infra/taxonomia.js',
   './modules/infra/cuenta-helper.js',
   './modules/infra/pago-compromiso.js',
+  './modules/infra/interes-deuda.js',
   './modules/infra/deshacer.js',
   './modules/infra/credito-ingreso.js',
+  './modules/infra/regreso.js',
+  './modules/infra/semana.js',
   './modules/infra/render.js',
   './modules/infra/memo.js',
   './modules/infra/hormiga.js',
+  './modules/infra/nivel.js',
   './modules/infra/pendientes.js',
   './modules/infra/ruta-aprende.js',
   './modules/infra/ilustraciones.js',
@@ -80,7 +120,11 @@ const CORE_ASSETS = [
   './modules/infra/portafolio.js',
   './modules/infra/router.js',
   './modules/infra/a11y.js',
+  './modules/infra/calendario-ics.js',
   './modules/infra/csv.js',
+  './modules/infra/zip.js',
+  './modules/infra/xlsx.js',
+  './modules/infra/pdf.js',
   './modules/infra/svg.js',
   './modules/infra/icons.js',
   './modules/infra/icon-picker.js',
@@ -91,9 +135,16 @@ const CORE_ASSETS = [
   './modules/infra/sugerencias-nombres.js',
   './modules/infra/avisos.js',
   './modules/infra/estado-obligacion.js',
+  './modules/infra/festivos.js',
+  './modules/infra/inicio.js',
+  './modules/infra/partes.js',
+  './modules/infra/buscar.js',
+  './modules/infra/ejemplos.js',
+  './modules/infra/plan-pagos.js',
   './modules/infra/distribuir-pago.js',
   './modules/infra/animate.js',
   './modules/infra/cifra-que-cabe.js',
+  './modules/infra/categorias-propias.js',
   './modules/infra/notificaciones.js',
   './modules/infra/sw-register.js',
   './modules/infra/actualizacion.js',
@@ -105,6 +156,9 @@ const CORE_ASSETS = [
   './modules/infra/llaves.js',
   './modules/infra/monedas.js',
   './modules/infra/cotizaciones.js',
+  './modules/infra/cobro-textos.js',
+  './modules/infra/fuentes.js',
+  './modules/infra/indicadores.js',
   './modules/infra/markdown.js',
   './modules/infra/persistencia.js',
   './modules/infra/cripto-respaldo.js',
@@ -113,12 +167,46 @@ const CORE_ASSETS = [
   './modules/ui/actions.js',
   './modules/ui/accion-arranque.js',
   './modules/ui/bootstrap.js',
+  './modules/ui/anotar-datos.js',
+  './modules/ui/anotar-puerta.js',
+  './modules/ui/recibo-gasto.js',
+  './modules/ui/pasar-a-fijos.js',
+  './modules/infra/suele-ser-fijo.js',
+  './modules/ui/recibo-fijo.js',
+  './modules/ui/fijo-vista.js',
+  './modules/ui/recibo-deuda.js',
+  './modules/ui/recibo-limite.js',
+  './modules/ui/deuda-vista.js',
+  './modules/ui/anotar-reparto.js',
+  './modules/ui/reparto.js',
+  './modules/ui/reparto-vista.js',
+  './modules/infra/servicios-publicos.js',
+  './modules/dominio/documentos/servicios.js',
+  './modules/dominio/compromisos/logic/reparto.js',
+  './modules/ui/anotar-fijo.js',
+  './modules/ui/anotar-seccion.js',
+  './modules/ui/anotar-tipos.js',
+  './modules/ui/anotar-vista.js',
+  './modules/ui/barra-en-hoja.js',
+  './modules/ui/quedo-en.js',
+  './modules/ui/mano.js',
+  './modules/ui/apunte.js',
+  './modules/ui/lo-dicho.js',
+  './modules/ui/mano-tipos.js',
+  './modules/ui/mano-datos.js',
+  './modules/ui/mano-guardar.js',
+  './modules/ui/mano-vista.js',
+  './modules/ui/anotar.js',
+  './modules/ui/formulario-sabido.js',
+  './modules/ui/voz.js',
   './modules/ui/toast.js',
   './modules/ui/celebraciones.js',
   './modules/ui/modales.js',
   './modules/ui/confirm.js',
   './modules/ui/cobro-moneda.js',
+  './modules/ui/en-moneda.js',
   './modules/ui/deshacer-movimiento.js',
+  './modules/ui/lugares.js',
   './modules/ui/onboarding.js',
   './modules/ui/onboarding-nino.js',
   './modules/ui/telefono-adulto.js',
@@ -128,15 +216,20 @@ const CORE_ASSETS = [
   './modules/ui/contrasena-respaldo.js',
   './modules/ui/shell.js',
   './modules/ui/menu-mas.js',
+  './modules/ui/buscar.js',
+  './modules/ui/copia.js',
   './modules/ui/bloque-gastos.js',
   './modules/ui/resumen-apartado.js',
   './modules/ui/bloque-ahorro.js',
+  './modules/ui/piezas.js',
   './modules/ui/volver.js',
   './modules/ui/teclado.js',
+  './modules/ui/sin-zoom.js',
   './modules/ui/factura.js',
   './modules/ui/papel.js',
   './modules/ui/tarjeta-viva.js',
   './modules/ui/teclado-finko.js',
+  './modules/ui/teclado-flotante.js',
   './modules/ui/teclado-letras.js',
   './modules/ui/mini-hoja.js',
   './modules/ui/calendario-finko.js',
@@ -153,7 +246,18 @@ const CORE_ASSETS = [
   './modules/ui/hamaca.js',
   './modules/ui/por-completar.js',
   './modules/ui/primeros-pasos.js',
+  './modules/ui/regreso.js',
+  './modules/ui/semana.js',
+  './modules/ui/inicio-avanzado.js',
+  './modules/ui/inicio-cuidado.js',
+  './modules/ui/inicio-mes.js',
+  './modules/ui/inicio-plan.js',
+  './modules/ui/por-resolver.js',
+  './modules/ui/consejos.js',
+  './modules/ui/consejos-cuales.js',
   './modules/ui/hoja-perfil.js',
+  './modules/ui/compartir-finko.js',
+  './modules/ui/letra.js',
   './modules/ui/orientacion.js',
   './modules/ui/registrar.js',
   './modules/ui/install-prompt.js',
@@ -165,9 +269,40 @@ const CORE_ASSETS = [
   // Dominios
   './modules/dominio/gastos/logic.js',
   './modules/dominio/gastos/view.js',
+  './modules/dominio/gastos/dia.js',
+  './modules/dominio/compromisos/acciones-fijo.js',
+  './modules/dominio/compromisos/acciones-deuda.js',
+  './modules/dominio/compromisos/deudas-textos.js',
+  './modules/dominio/compromisos/logic/deudas-plan.js',
+  './modules/dominio/compromisos/views/deudas-telefono.js',
+  './modules/dominio/compromisos/fijos-textos.js',
+  './modules/dominio/compromisos/logic/fijos-mes.js',
+  './modules/dominio/compromisos/views/fijos.js',
+  './modules/dominio/gastos/dia-datos.js',
   './modules/dominio/gastos/detalle.js',
   './modules/dominio/gastos/telefono.js',
   './modules/dominio/gastos/index.js',
+  // ADR 228: la hoja del escáner y su motor (livianos). Las librerías de
+  // `vendor/` NO van acá: llegan al primer escaneo y viven en LECTOR_CACHE.
+  './modules/dominio/informes/index.js',
+  './modules/dominio/informes/view.js',
+  './modules/dominio/informes/logic.js',
+  './modules/dominio/informes/extracto.js',
+  './modules/dominio/informes/excel.js',
+  './modules/dominio/informes/pdf.js',
+  './modules/dominio/documentos/index.js',
+  './modules/dominio/documentos/colilla.js',
+  './modules/dominio/documentos/entender.js',
+  './modules/dominio/documentos/pago-dicho.js',
+  './modules/dominio/documentos/view.js',
+  './modules/dominio/documentos/motor.js',
+  './modules/dominio/documentos/imagen.js',
+  './modules/dominio/documentos/logic.js',
+  './modules/dominio/documentos/mensajes.js',
+  './modules/dominio/documentos/extracto.js',
+  './modules/dominio/documentos/dictado.js',
+  './modules/dominio/documentos/apartado.js',
+  './modules/dominio/documentos/qr-worker.js',
   './modules/dominio/compromisos/logic.js',
   './modules/dominio/compromisos/logic/modelo.js',
   './modules/dominio/compromisos/logic/alertas.js',
@@ -175,6 +310,8 @@ const CORE_ASSETS = [
   './modules/dominio/compromisos/logic/motor-deudas.js',
   './modules/dominio/compromisos/logic/abonos.js',
   './modules/dominio/compromisos/logic/avances.js',
+  './modules/dominio/compromisos/logic/compras.js',
+  './modules/dominio/compromisos/logic/etapas.js',
   './modules/dominio/compromisos/view.js',
   './modules/dominio/compromisos/views/alertas.js',
   './modules/dominio/compromisos/views/lista.js',
@@ -199,6 +336,8 @@ const CORE_ASSETS = [
   './modules/dominio/agenda/view.js',
   './modules/dominio/agenda/listas.js',
   './modules/dominio/agenda/telefono.js',
+  './modules/dominio/agenda/recordatorios.js',
+  './modules/dominio/agenda/hoja-recordatorio.js',
   './modules/dominio/agenda/index.js',
   './modules/dominio/personales/logic.js',
   './modules/dominio/personales/view.js',
@@ -230,14 +369,18 @@ const CORE_ASSETS = [
   './modules/dominio/analisis/logic.js',
   './modules/dominio/analisis/view.js',
   './modules/dominio/analisis/telefono.js',
+  './modules/dominio/analisis/esencial.js',
   './modules/dominio/analisis/index.js',
   './modules/infra/financiero.js',
   './modules/dominio/config/view.js',
+  './modules/dominio/config/borrado.js',
   './modules/dominio/config/index.js',
   './modules/dominio/config/legal.js',
   './modules/dominio/config/bloqueo.js',
   './modules/dominio/config/familia.js',
   './modules/dominio/config/familia-view.js',
+  './modules/dominio/config/categorias.js',
+  './modules/dominio/config/categorias-view.js',
   './modules/dominio/config/nube.js',
   './modules/dominio/config/nube-view.js',
 
@@ -256,6 +399,8 @@ const CORE_ASSETS = [
   './modules/dominio/import/view.js',
   './modules/dominio/import/index.js',
   './modules/dominio/export/logic.js',
+  './modules/dominio/presupuesto/limites-mes.js',
+  './modules/dominio/presupuesto/telefono.js',
   './modules/dominio/presupuesto/logic.js',
   './modules/dominio/presupuesto/view.js',
   './modules/dominio/presupuesto/detalle.js',
@@ -332,7 +477,6 @@ const OPTIONAL_ASSETS = [
   './assets/tino/tino-frasco.svg',
   './assets/tino/tino-cuenta.svg',
   // ADR 155: "Todo al día" en Inicio.
-  './assets/tino/tino-hamaca.svg',
 
   './assets/icons/favicon.svg',
   './assets/icons/icon-192.png',
@@ -351,25 +495,19 @@ const OPTIONAL_ASSETS = [
 
 // ── INSTALL ────────────────────────────────────────────────────────────────
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(async (cache) => {
-      // Core: fallo aquí = install falla = SW no se activa (comportamiento correcto).
-      // `cache: 'reload'` evita servir versiones obsoletas del HTTP cache del browser
-      // o CDN intermedio - fuerza un fetch fresco contra origen al instalar.
-      await cache.addAll(
-        CORE_ASSETS.map((url) => new Request(url, { cache: 'reload' })),
-      );
+  event.waitUntil((async () => {
+    const cache  = await caches.open(CACHE_NAME);
+    const previo = await _versionAnterior();
 
-      // Opcionales: ignorar individualmente para no bloquear el install.
-      await Promise.allSettled(
-        OPTIONAL_ASSETS.map((url) =>
-          cache.add(new Request(url, { cache: 'reload' })).catch(() => {
-            // Íconos pueden no existir aún; no es crítico para funcionar offline.
-          })
-        )
-      );
-    })
-  );
+    // Core: fallo aquí = install falla = SW no se activa (comportamiento correcto).
+    await Promise.all(CORE_ASSETS.map((url) => _guardar(cache, previo, url)));
+
+    // Opcionales: un ícono que falte no bloquea el install.
+    await Promise.allSettled(OPTIONAL_ASSETS.map((url) => _guardar(cache, previo, url)));
+
+    // Al final: una instalación a medias no deja huellas en las que confiar.
+    await cache.put(HUELLAS_CLAVE, new Response(JSON.stringify(self.HUELLAS)));
+  })());
 
   // skipWaiting() SÍ, y acá está el porqué (UPD.1, revisa la decisión anterior
   // de este mismo bloque, que decía lo contrario).
@@ -396,81 +534,99 @@ self.addEventListener('install', (event) => {
   self.skipWaiting();
 });
 
+/**
+ * El caché de la versión anterior que terminó de instalarse, con sus huellas;
+ * `null` si no hay (instalación nueva, o versión anterior a PERF.18).
+ *
+ * @returns {Promise<{ nombre: string, cache: Cache, huellas: Record<string, string> } | null>}
+ */
+async function _versionAnterior() {
+  const nombres = (await caches.keys())
+    .filter((n) => n.startsWith('finko-') && n !== CACHE_NAME)
+    .reverse(); // `keys()` va en orden de creación: la más nueva primero
+  for (const nombre of nombres) {
+    const cache = await caches.open(nombre);
+    const huellas = await cache.match(HUELLAS_CLAVE);
+    if (huellas) return { nombre, cache, huellas: await huellas.json() };
+  }
+  return null;
+}
+
+/**
+ * Deja `url` en el caché nuevo: copiada del anterior si su huella es la misma,
+ * de la red si no.
+ *
+ * `cache: 'no-cache'` (PERF.17) pregunta siempre al origen, así que nunca sirve
+ * una versión vieja del HTTP cache, pero con la copia que ya tiene: si no
+ * cambió vuelve como 304, sin cuerpo.
+ */
+async function _guardar(cache, previo, url) {
+  if (previo && self.HUELLAS[url] && previo.huellas[url] === self.HUELLAS[url]) {
+    const copia = await previo.cache.match(url);
+    if (copia) return cache.put(url, copia);
+  }
+  return cache.add(new Request(url, { cache: 'no-cache' }));
+}
+
 // ── ACTIVATE ───────────────────────────────────────────────────────────────
 self.addEventListener('activate', (event) => {
-  // El claim va DESPUÉS del traspaso, no en paralelo (UPD.2): reclamar la
-  // página con el cache a medio poblar es justamente el hueco por el que se
-  // colaba el 503. Cuesta los pocos cientos de milisegundos del traspaso y
-  // garantiza que cuando esta versión toma el control, su cache está completo.
-  event.waitUntil(_traspasarYPurgar().then(() => self.clients.claim()));
+  event.waitUntil(_purgarViejos().then(() => self.clients.claim()));
 
   // clients.claim() hace que este SW controle la página apenas se activa.
   // En la PRIMERA instalación (no había SW antes) eso habilita el modo offline
   // de inmediato. En una ACTUALIZACIÓN, junto con el skipWaiting del install,
   // es lo que hace que la página en curso pase a este SW y que se dispare
-  // 'controllerchange': la señal que sw-register.js usa para recargar una sola
-  // vez y con guardas.
+  // 'controllerchange': la señal que sw-register.js usa para avisar.
 });
 
 /**
- * Traspasa al cache nuevo lo que el viejo tenía y este no, y solo después
- * borra los caches de versiones anteriores (UPD.2).
+ * Borra los cachés de versiones viejas, menos el de la anterior (ADR 294 D3).
  *
- * ## El defecto que corrige
+ * El anterior se queda porque sus archivos todavía hacen falta: los pide una
+ * página que abrió antes de que esta versión tomara el control. Cada una recibe
+ * así los archivos de su propia versión, nunca una mezcla de dos. También cubre
+ * lo que cubría el traspaso de UPD.2: si a la lista le falta un archivo, el que
+ * ya estaba en el teléfono sigue sirviendo sin red.
  *
- * La estrategia es Cache First con relleno en `fetch`: un asset que NO está en
- * `CORE_ASSETS` igual termina cacheado la primera vez que el navegador lo pide.
- * Durante meses eso tapó una omisión: siete módulos que la app importa de forma
- * estática nunca estuvieron en la lista de precache, entre ellos
- * `infra/cuenta-helper.js`, que importan 18 módulos.
+ * Antes esos archivos se copiaban al caché nuevo, uno por uno. Abrir la app
+ * mientras tanto esperaba a que la copia terminara: era parte de la demora
+ * después de cada publicación.
  *
- * Mientras la instalación no se actualizaba, funcionaba: esos siete vivían en
- * el cache por relleno. Al actualizar, el `activate` borraba el cache anterior
- * **con ellos dentro** y el cache nuevo no los traía, así que una instalación
- * existente quedaba con menos assets que antes de actualizar. Con red no se
- * notaba (el relleno los volvía a pedir); sin red, cada uno devolvía el 503 de
- * más abajo, y como el grafo de imports es estático y no hay ningún
- * `import()` dinámico en el proyecto, un solo 503 impide que `bootstrap.js`
- * llegue a correr: la app queda en el HTML estático, sin nada de lo que
- * pintan los módulos. Se lee como "volví a una versión vieja".
- *
- * ## Por qué el traspaso y no solo completar la lista
- *
- * La lista ya está completa y un test la guarda (`tests/unit/sw-precache.test.js`).
- * Pero la lista se mantiene a mano, y este mismo error tardó meses en verse.
- * El traspaso es la red de abajo: **una actualización nunca puede dejar a una
- * instalación con menos de lo que ya tenía**, aunque la lista vuelva a quedar
- * corta. No borra nada del usuario, no depende de la red y no cambia el
- * comportamiento de una instalación nueva (no hay cache anterior que traspasar).
- *
- * Solo traspasa respuestas del mismo origen: lo de terceros no se sirve desde
- * acá (la CSP lo prohíbe) y no tiene por qué sobrevivir a una versión.
+ * Si ninguno trae huellas (instalación anterior a PERF.18) no se sabe cuál
+ * terminó de instalarse: se quedan todos hasta la próxima versión.
  */
-async function _traspasarYPurgar() {
-  const nombres = await caches.keys();
-  const viejos  = nombres.filter((n) => n !== CACHE_NAME && n.startsWith('finko-'));
-  if (viejos.length === 0) return;
-
-  const nuevo = await caches.open(CACHE_NAME);
-
-  for (const nombre of viejos) {
-    const viejo = await caches.open(nombre);
-    const claves = await viejo.keys();
-
-    for (const req of claves) {
-      try {
-        if (new URL(req.url).origin !== self.location.origin) continue;
-        if (await nuevo.match(req)) continue;      // la versión nueva ya lo trae
-        const res = await viejo.match(req);
-        if (res && res.ok) await nuevo.put(req, res.clone());
-      } catch {
-        // Una entrada ilegible no puede bloquear la activación: el relleno de
-        // `fetch` la recupera en la primera carga con red.
-      }
-    }
+async function _purgarViejos() {
+  const anterior = await _versionAnterior();
+  if (anterior) {
+    const sobran = (await caches.keys())
+      .filter((n) => n.startsWith('finko-') && n !== CACHE_NAME && n !== anterior.nombre);
+    await Promise.all(sobran.map((n) => caches.delete(n)));
   }
+  await _purgarLectoresViejos();
+}
 
-  await Promise.all(viejos.map((n) => caches.delete(n)));
+/** Borra las copias del lector de versiones anteriores de `vendor/` (ADR 228 D5). */
+async function _purgarLectoresViejos() {
+  const nombres = await caches.keys();
+  await Promise.all(nombres
+    .filter((n) => n.startsWith('fk-lector-') && n !== LECTOR_CACHE)
+    .map((n) => caches.delete(n)));
+}
+
+/**
+ * Un archivo del lector: primero su caché propio; si no está, la red, y se
+ * guarda. Sin red y sin copia, el error llega al motor, que le explica a la
+ * persona que la primera lectura necesita internet.
+ */
+async function _desdeLector(request) {
+  const cache = await caches.open(LECTOR_CACHE);
+  const guardada = await cache.match(request);
+  if (guardada) return guardada;
+  const respuesta = await fetch(request);
+  if (respuesta && respuesta.status === 200 && respuesta.type !== 'opaque') {
+    await cache.put(request, respuesta.clone());
+  }
+  return respuesta;
 }
 
 // ── NOTIFICATIONCLICK ──────────────────────────────────────────────────────
@@ -508,6 +664,17 @@ function _rutaDeNotificacion(data) {
 }
 
 // ── FETCH ──────────────────────────────────────────────────────────────────
+
+/**
+ * Lo guardado para `request`: lo de esta versión y, si no lo trae, lo de la
+ * anterior. El orden va escrito porque `caches.match()` solo empieza por el
+ * caché más viejo.
+ */
+async function _guardado(request, opciones) {
+  const propio = await caches.open(CACHE_NAME);
+  return (await propio.match(request, opciones)) ?? caches.match(request, opciones);
+}
+
 self.addEventListener('fetch', (event) => {
   // Solo interceptar GETs del mismo origen.
   if (event.request.method !== 'GET') return;
@@ -515,20 +682,25 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
+  // ADR 228 D5: los archivos del lector viven en su caché propio.
+  if (url.pathname.startsWith(LECTOR_RUTA)) {
+    event.respondWith(_desdeLector(event.request));
+    return;
+  }
+
   // ADR 144 D4: un acceso directo del ícono abre `/?accion=...`. Es el mismo
-  // shell que `/`: se sirve ese y no se guarda una copia aparte, que el
-  // traspaso de `activate` arrastraría vieja de una versión a la siguiente.
+  // shell que `/`: se sirve ese y no se guarda una copia aparte.
   if (event.request.mode === 'navigate' && url.search) {
     event.respondWith(
-      caches.match(event.request, { ignoreSearch: true })
+      _guardado(event.request, { ignoreSearch: true })
         .then((cached) => cached || fetch(event.request))
-        .catch(() => caches.match('./')),
+        .catch(() => _guardado('./')),
     );
     return;
   }
 
   event.respondWith(
-    caches.match(event.request).then((cached) => {
+    _guardado(event.request).then((cached) => {
       // Cache hit → devolver inmediatamente.
       if (cached) return cached;
 
@@ -554,7 +726,7 @@ self.addEventListener('fetch', (event) => {
         .catch(() => {
           // Sin red y sin cache: para navegación, devolver el shell.
           if (event.request.mode === 'navigate') {
-            return caches.match('./');
+            return _guardado('./');
           }
           // Para otros recursos: dejar que el error llegue al cliente.
           return new Response('Sin conexión', {
